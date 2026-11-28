@@ -852,10 +852,9 @@ rdDef("nc_vuong",6,{t:"Triều đình chia phe",w:"emp",sj:"việc Đại Hy đ�
 rdDef("nc_vuong",7,{t:"Thư cầu cứu của mẹ",w:"maid",sj:"thư cầu cứu của {mh}",cast(A){return rdCast(A,["v"])},
  g:"Phe thua ngôi dấy binh ở biên {land}. {mh} kẹt lại trong một tòa thành cũ, lương cạn, thuốc hết. Thư bà viết: đường qua đèo chỉ còn đi được đến cuối tháng này; sang tháng, đèo đóng, không ai vào được nữa.",
  p:[["s1","s2"],["c1","c2"],["t1"],["x1"]],
- B:{s1:{h:"Tin dữ giữa lúc yên",w:"maid",if:RDW(1),t:"Biên ải vừa yên được ít ngày thì tin dữ đến: phe thua ngôi dấy binh lần nữa, và {mh} kẹt trong thành cũ đúng lúc vây kín.",o:[
+ B:{s1:{h:"Tin dữ giữa lúc yên",w:"maid",if:RDW(1),t:"Biên ải vừa yên được ít ngày thì tin dữ đến: phe thua ngôi dấy binh lần nữa, và {mh} kẹt trong thành cũ đúng lúc vây kín.",om3:"010",o:[
   {n:"Đếm lại bạc riêng trong cung",f:"silver",wx:"biết mình có bao nhiêu",lx:"đếm xong mới thấy không đủ",rt:"Rương bạc riêng của ngươi vơi quá nửa."},
-  {n:"Xin vào gặp Hoàng thượng ngay đêm nay",f:"court",wx:"ngài biết sớm",lx:"ngài đang bận, thấy phiền",rt:"Hoàng thượng nghe hết, hứa nghĩ cách.",rf:"Thái giám bảo ngài đã nghỉ."},
-  {n:"Hỏi thương nhân {land} ở kinh",f:"silver",wx:"có một đường đưa lương",lx:"thương nhân đòi giá cao",rt:"Thương nhân nói: có đường, có giá."}]},
+  {n:"Xin vào gặp Hoàng thượng ngay đêm nay",f:"court",wx:"ngài biết sớm",lx:"ngài đang bận, thấy phiền",rt:"Hoàng thượng nghe hết, hứa nghĩ cách.",rf:"Thái giám bảo ngài đã nghỉ."}]},
  s2:{h:"Tin dữ dồn tin dữ",w:"maid",if:RDW(0),t:"Đại Hy đang ép {land} nhượng đất, thì phe thua ngôi lại dấy binh. {mh} viết thư bằng nét chữ run: bà kẹt trong thành cũ, không biết còn trụ được bao lâu.",o:[
   {n:"Khóc một đêm, sáng ra tính việc",wx:"lòng định lại",lx:"mất một đêm quý",rt:"Sáng ra ngươi rửa mặt, gọi cung nữ thân tín."},
   {n:"Xin Nội vụ phủ ứng trước bổng lộc",f:"silver",wx:"Bạc +",lx:"kỳ bổng tới bị khấu, cả cung biết ngươi túng",go:()=>{cutPayOn(S,1,"Nội vụ phủ (ứng trước)")/* her own card option (the card names it): the core falls at once */;return ""},rt:"Nội vụ phủ ứng bạc, ghi khoản khấu vào sổ bổng."},
