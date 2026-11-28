@@ -250,7 +250,7 @@ function rcpTchCons(k){const l=S.arts[k]||0;if(!rcpConsTeach())return[];return l
  .sort((a,b)=>(b.arts[k]||0)-(a.arts[k]||0)).slice(0,3)}
 /* j23 calls these: the fee shown / charged, and the favour paid once the session starts */
 tchFee=function(k){return RCPT.k===k&&rcpTchV()?0:rcpFeeNq()};
-tchPaid=function(k){try{const v=RCPT.k===k?rcpTchV():null;if(v){const gt=affGot(v,S,()=>relAdd(S,v,-BAL.rcp.tFavor));S.askAt=S.askAt||{};S.askAt[v.id]=wk();log(`${rkName(v)} ${v.name} dạy ta ${ARTS.find(a=>a.k===k).n}: ta nợ nàng ta một ân (thiện cảm ${balSg(gt)}).`)}}catch(e){}RCPT.started=1;RCPT.k=null;RCPT.t=null};
+tchPaid=function(k){try{const v=RCPT.k===k?rcpTchV():null;if(v){const gt=affGot(v,S,()=>relAdd(S,v,-BAL.rcp.tFavor));S.askAt=S.askAt||{};S.askAt[v.id]=wk();log(`${rkName(v)} ${v.name} dạy ta ${ARTS.find(a=>a.k===k).n}: ta nợ nàng ta một ân (thiện cảm ${affTxt(gt)}).`)}}catch(e){}RCPT.started=1;RCPT.k=null;RCPT.t=null};
 function rcpTchAsk(k,then){const a=ARTS.find(x=>x.k===k),fee=rcpFeeNq(),O=[];const t2=whyTime(BAL.artLes.k);
  O.push(kitOffBac({n:rcpTchName(k),fx:{},x:`tốn: ${BAL.artLes.k} khắc, Sức -${BAL.artLes.tch}, Bạc -${fee} · thành: tiến bộ ${crsGainW("teacher",S.arts[k]||0)}, dạy được mọi lối`,go:()=>{RCPT.k=k;RCPT.t="nq";then()}},fee));
  for(const v of rcpTchCons(k))O.push({n:`${rkName(v)} ${v.name} (${a.n} bậc ${v.arts[k]})`,fx:{},x:`tốn: ${BAL.artLes.k} khắc, Sức -${BAL.artLes.tch} · thành: tiến bộ ${crsGainW("teacher",S.arts[k]||0)}, dạy các lối nàng ta biết · kèm: nợ nàng ta một ân, thiện cảm ${affSg(v,S,-BAL.rcp.tFavor)}, ${BAL.gift.askW} tuần quà tặng nàng ta không thành chân tình`,go:()=>{RCPT.k=k;RCPT.t=String(v.id);then()}});
