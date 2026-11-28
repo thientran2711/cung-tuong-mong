@@ -82,7 +82,10 @@ const D=o=>o.p.evaluate(()=>({w:COOP.state.week,b:S.buoi||0,used:typeof used==='
   if(how==='drift')console.log(tag,'drift',JSON.stringify(await X.p.evaluate(()=>{const a=S.turn*3+S.tuan;if(S.tuan<2)S.tuan++;else{S.tuan=0;S.turn++}return{from:a,to:S.turn*3+S.tuan}})));
   if(how==='giftrl'||how==='giftrl0'){const HP=()=>(S.inv||[]).filter(e=>e.k==='tramngoc').length;
    await X.p.evaluate(()=>{S.inv=S.inv||[];S.inv.push({k:'tramngoc'});render();COOPW.snapNow&&COOPW.snapNow()});await sleep(1500);
-   {const t0=Date.now();while(Date.now()-t0<15000&&!await X.p.evaluate(()=>!!COOPW.friend()))await sleep(300)}/* her entry is in his world (B r5 run g3-b: friend() still null right after the warm-up → runAct crashed in whereOf) */
+   {const t0=Date.now();while(Date.now()-t0<90000&&!await X.p.evaluate(()=>!!COOPW.friend())){await clear(X);await clear(Y);await sleep(500)}}
+   if(!await X.p.evaluate(()=>!!COOPW.friend())){/* B r5: a friend who is a SERVANT (jcoopworld placeFriend → friendSrv: she stands in a consort's staff, not in rivals) is no gift target of runAct — that start cannot run this case; anywhere else she must exist */
+    const w=await X.p.evaluate(()=>({riv:(rivals||[]).filter(r=>r&&r.coop).length,srv:(rivals||[]).some(r=>(r.staff||[]).some(x=>x&&x.coop))||(S.staff||[]).some(x=>x&&x.coop),on:COOPW.on}));
+    if(w.srv)console.log('SKIP '+name+': the friend is a servant this start (no runAct gift target) '+JSON.stringify(w));else ok(false,name+': her entry is in the giver\'s world',w);continue}/* her entry is in his world (B r5 run g3-b: friend() still null right after the warm-up → runAct crashed in whereOf) */
    const x0=await X.p.evaluate(HP),y0=await Y.p.evaluate(HP);
    const r=await X.p.evaluate(()=>{const f=COOPW.friend();const ix=S.inv.findIndex(e=>e.k==='tramngoc');return String(runAct(S,f,'gift',ix))});
    /* B r5 (run g1-1): the random start can put both seats in ONE house — the game's own rule refuses (j9 sameHouse «Người cùng cung, ngươi không thể ra tay hay lấy lòng»); that start cannot run this case (moving a house by hand broke whereOf) → say so, no FAIL */
