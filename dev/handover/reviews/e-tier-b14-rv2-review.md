@@ -1,0 +1,67 @@
+# E-TIER-B14-RV2 — fresh BIG review of review/e-tier-b14 @ cc9eee64 (part-1 fixes + part 2) — VERDICT: PASS **930f9e69**
+
+depth 6 · START_CTX ≈ 4 % (1M; get_session read 0, own estimate) · reviewer for FOREMAN E C14 (session_01DgYSWpyWaZcbKbAEmW6RjE) · session_01DgYSWoEwxV3Dmf82Bi5pDk
+
+PRIORITY #1 CHECK ('e-tier-b14 tier twin j70c kyngo'): OD 27/11 ~00:46Z law 2 canon overwrite | main LIVE e1130869 (unchanged during the review) | review/* e-tier-b14 cc9eee64 (this) + e-tier-b14-rv-m 4c9d3dc6 (FAIL part 1) | claims E-TIER-B14f session_01DgYSWmTK3Su37GYkf6hpT6 (no other reviewer).
+KIT CHECK: reuses the kit choice card (Fold hanging plaques / iPad fanned cards), option plaques with the «Tốn» line, oddsChip on «Ra tay ngay», the ✕ on «Bày mưu»; no UI part added or changed. kit-std-scan Fold + iPad total 6 (baseline 28) {X06 4, X08 2}. dev/kit/KIT_CHECKLIST.md: no line touched.
+
+**Land sha: 930f9e69 on review/e-tier-b14-rv2-m** = cc9eee64 + ONE test-only commit (below). LIVE e1130869 is already in cc9eee64 (no merge needed). Rebuilding cc9eee64 with dev/site/build_site.sh changes only the build line of index.html → the committed build is the sources' build.
+
+## Fix I made (test-only, law 14)
+dev/test/kyngo-unit.js test 14 still held the old r2 F5 rule «vat_ngu not eligible when Bạc < price» and **FAILed on cc9eee64** (LIVE PASS): the worker's last kyngo-unit run was f8319748, before the buy twin e39bddb3; the B14f gate list does not include it. With the C14 buy ruling every buy option has its «…, không dùng bạc» twin paid in Sức, and a Sức price never disables a button (checked: 0 Bạc + 0 Sức → the twin plaques stay enabled, only the Bạc plaques are disabled → no dead card, F5's purpose holds). Test 14 overwritten in place: poor → eligible through the twin; BAL.twin.on=false → not eligible; rich → eligible. Branch PASS · LIVE FAIL 14 (= the old rule fails the new line) ✔.
+
+## (1) Part-1 FAIL list — fixed
+| item | result (my run on cc9eee64) |
+|---|---|
+| FIX 1 twin cap vs reviews/e-tier-b14-twincap.tsv | bac-twin-scan ALL PASS: 145/145 rows laddered and rising (4 rows j68c-day-010 / j68c-kid-011 «from seed», not castable); ladder 0 not rising · MUT=twinoff FAIL 6 ✔ · MUT=flatcap FAIL 2 ✔ |
+| FIX 2 KIND 18 → 0 | tier-text-scan KIND 0 · MUT=dropkind FAIL ✔ |
+| RULING passive NẶNG 61 → 0 | PASSIVE 0 · MUT=passive FAIL ✔; my own scan: 98 Sức-only-gain ways, 0 on NẶNG, 19 on VỪA (ruled «not touched») |
+| FIX 3 gates not run | run below (button-crawl alone, hooks 93–96, kit-std-scan, quickcheck, q-softlock A/B) |
+
+## (2) Gates (re-run by me)
+| check | result |
+|---|---|
+| build reproducible | build_site.sh on cc9eee64 → only the build line differs |
+| validators j7 / j68 / fseeds / wseeds / j72 / j70 / kyseeds | 0 errors each (fseeds 31, kyseeds 18 old warnings) |
+| tier-text-scan + MUT passive / dropkind / floor | ALL PASS (968 sets, 2777 ways, all matched to the writer by text) · FAIL ✔ ×3 |
+| bac-twin-scan + MUT twinoff / flatcap | ALL PASS (ky 8 buy encounters listed with twin) · FAIL ✔ / FAIL ✔ |
+| tier-b14-oldsave vs LIVE + MUT wcOm=id / wcOm=first / j7c4 | ALL PASS (j7/j68/j71 12 each, wc 91, j72 256) · 91 / 230 / 12 FAIL ✔ |
+| j70-tier vs LIVE + MUT=all | ALL PASS (130 routes, 11 acts, old save 121 plots) · 28 FAIL ✔ |
+| kyngo-oldsave · kyngo-eq · KY_BUILD=LIVE build | ALL PASS 12 saves · PASS · FAIL 304 ✔ |
+| kyngo-unit | **FAIL 14 on cc9eee64** → fixed in 930f9e69 (above): PASS; LIVE FAILs the new 14 ✔ |
+| play: j7c / j68c (460) / j71c / wc (91) / j72c (256) / j70c (78) / kyc | ALL PASS (j7c-play 1 flake «choice applies real changes» in the first run; then 2/2 PASS on branch and 2/2 on LIVE) |
+| ag-paywin | FAIL 2, 3, 5 on branch = the SAME 3 on LIVE (pre-existing) |
+| scent.test | «seed 2: T6b npc→npc copy mai/tram» on branch = LIVE (pre-existing) |
+| time-spill-guard | PASS |
+| button-crawl ALONE | GATE PASS · 615 s · taps 106 · 0 sure faults |
+| coregates G1 / G2 / G3 | PASS (G3 Fold MISSING 328, floats none) |
+| G4 hooks 30–85, 92, 94 q-softlock, 95, 96 kit-std-scan / noise-hygiene | PASS; kit-std-scan 6 (baseline 28); noise-day ADVISORY |
+| G4 90 button-crawl in the sequence | crawler killed at the 600 s cap («page closed») — the known cap; alone PASS (above) |
+| G4 93 press-keep | FAIL 1 «Tuyển chọn · Cúi đầu chờ xét · row covered by #kveil» in the sequence; A/B alone ×2: branch FAIL 1 / PASS, LIVE PASS / FAIL 1 (same row, iPad) → the load-veil flake, pre-existing |
+| q-softlock A/B | branch 3/3 PASS (1 in coregates + 2 alone) · LIVE 2/2 PASS |
+| kit-tier-lead + KMUT | ALL OK 7 tier leads · KMUT=1 FAIL 4/10 ✔ |
+| quickcheck.js (old save from LIVE + perf), 3 runs | old save ok in all 3. Run 1 (while my shot script loaded) PASS 676 s: new/live tasks>200 ms 32/73. Run 2 alone FAIL: tasks>200 ms 61 vs 33 (limit 50) — per life new [61,57,69] live [32,33,65]. Run 3 alone FAIL on absolute ceilings: day life longTasks200 77 > 72, longTaskMaxMs 5057 > 5000 — LIVE in the SAME run had a 78-long-task life (would break the same ceiling); per life new [77,38,65] live [78,24,52]. Pooled 9 lives each: new [68,30,32,61,57,69,77,38,65] vs LIVE [73,67,…,32,33,65,78,24,52] = the same bimodal ~30/~65 spread on this shared 4-core box; render/tab/buổi ms equal or better. The branch changes seed data + choice rules only (no render path). → judged NOISE, not branch-born; Foreman E may rerun quickcheck on a quiet box before landing. |
+
+## (3) Law scan on a real sample — text READ
+Sample 45 converted sets, LIVE vs branch side by side (my dump of j7sd/j68sd/j71sd/jwsd/j72sd): j7 10 (incl. j7-009, j7-030, j7-050), j68 10 (incl. j68c-day-001, j68c-sea-003), j71 8 (incl. fc-xb-c02, fc-newyear-c02), wc 8 (incl. wc-ngoai-003, wc-tang-001), j72 9 (incl. j72c-court-049, j72c-court-061). Plus my own structural check over ALL 968 sets: ≤3 ways, way i Σgain == Σloss == i+1 steps, every way has gain AND loss, cost in points strictly rising in tier order (0 exceptions), no Sức-only way on NẶNG.
+- Law 2: every set ≤3 tiers, Tốn and Được rise by tier (1/2/3 steps; NẶNG strictly highest in cost and gain); merged stances recorded in `om` (old saves read the sibling: oldsave gate). Bạc ways all carry a matching-tier twin (scan + cards seen: j7-030 «…, không dùng bạc», j68c-day-001 NẶNG Bạc 80 → twin Sức 20).
+- Law 3: no cost-only way (check over all 968). Law 4: every number = steps × BAL.<fam>.fx / BAL.altK / BAL.j70c.tier; cards print BAL values (Sức 16 = 2×8, Danh 9 = 3×3 on fc-newyear-c01). Law 7: no % on any card; odds in words («Mong manh» on «Ra tay ngay»). Law 1: wc NPC round uses the same stances + twinNpc by tier; j70 NPC plotters on the same ladder (j70-tier), kỳ ngộ NPC takes the twin (bac-twin-scan).
+- Writer oddities kept from LIVE (not tier faults, already ticketed by the worker): j7-030 «lanh» friend.X gain + grudge.X loss on the same person; j72c-court-023 «Từ chối thẳng» costs Bạc; j70c-poison-002 «thuê thợ bạc» route has bạc 0.
+- **REST FLOOR (33 sets) — judged OK**: one named condition (cseeds_rise.rest_floor = classify.js): exactly 3 ways, the cheapest way's whole gain is Sức; it only skips the NHẸ-vs-VỪA gain comparison; cost still strictly rising and NẶNG gain > both others (my recompute of the 33: e.g. j7-009 cost 4 / 4.5 / 12, gain 2.5 / 2 / 3; j68c-sea-037 3 / 10 / 12, gain 4 / 2 / 18). Narrow (33 of 968, all listed by name), and on the card the NHẸ «back off» way reads as the floor (j7-009 «Bảo {target} ghép lại hai nhánh gãy…» Sức 1 vs «Nhờ {maid} lấy bùn…» proof 2).
+- **j72c-court-061#1 «Bổ huyết»** (LIVE +Danh 1 −Tai mắt 1 → now VỪA +Danh 2 −Sức 2): the writer's loss kind is replaced by Sức — one listed exemption. Accepted: the option text («Bổ huyết», choosing the herb) names no loss, so text = effect still holds; the worker shows no text-true placement keeps cost strictly rising. Not a FAIL; it stays listed in tier-text-scan.
+- j70 routes (≥10 read in dev/tools/j70tier/before_after.tsv + the «Bày mưu» dialog): ladder = one route per tier, fresh-first; Fold/iPad card «Bày mưu» for vu oan: «Ra tay ngay» (Đức 5, Mong manh) · «dựng bài vị» Tốn không (NHẸ) · «chôn hình nhân gỗ» Bạc 20 (VỪA) · «giả thư tư thông» Bạc 40 (NẶNG) · twins Sức 11 (VỪA band 11–15) and Sức 19 (NẶNG band 16–20). Rising ✔.
+- Kỳ ngộ (≥10: dev/tools/kyseeds_tier/before_after.tsv 83 choices + cards vat_ngu, kyc-vat-009, ma_giao …): NHẸ/VỪA by ×1.5 ± 1.15 (kyngo-eq PASS); all 8 buy encounters carry a twin on every buy option (bac-twin-scan table). Seen on the card: vat_ngu «Nhận về dùng» Bạc 33 · «Tiến lên Thái hậu» Bạc 33 · «Nhận về dùng, không dùng bạc» Sức 15 · «Tiến lên Thái hậu, không dùng bạc» Sức 10. Note (ruling-conformant, C14 buy ruling: one runtime price per real object): the two Bạc buys cost the same while their twins differ by kyTier.
+
+## (4) Law 12 shots (Fold 755×1000@2 + iPad 1180×820@2, looked 3×; scratch only, not in git)
+j7c j7-030 (j7) · j68c-day-001 (j68) · fc-newyear-c01 (j71) · «Bày mưu» (j70, vu oan) · vat_ngu (buy twin): every option inside its frame, no horizontal or vertical overflow (scrollWidth = clientWidth, scrollHeight = clientHeight on every shot), 0 page errors. Harness note: the repo's j7c-shots / kyngo-shots flows leave the first-load screen (#kload «Lần đầu nhập cung», no CDN) or the origin picker on top — my script waits for jload then removes the veil (button-crawl's waitLoad way); a forced rank-up shows the «Tấn phong» notice on top (no rank change used for the final vat_ngu shot).
+
+## (5) Old saves
+My own gate: ONE LIVE e1130869 save holding running plots (48–50 per save, p.r) AND an open kỳ ngộ card (ma_giao, vat_ngu, kyc-vat-009; de_den did not fire, its save held plots only) → new build: every plot keeps p.r and its route by name, j70Tick ok, renders, a buổi passes, **0 page errors**. Plus the worker's gates re-run: tier-b14-oldsave, j70-tier F (121 plots), kyngo-oldsave (12 open cards) all PASS.
+
+## Advisories / tickets (not blocking)
+- Kit «Tốn» lead (pre-existing, c6 unchanged; kit keeper): on j68c-day-001 iPad both «Sai … sang đòi lại» and «Im lặng ghi nhớ» print «Tốn không» although «Im lặng» loses Danh 1 step (and both lose thiện cảm, shown by the person chip); fc-newyear-c01 «Cười bảo vô ý» prints «Tốn Danh 9». Law 7 «text = effect» check of the plaque lead across families → kit ticket.
+- «Bày mưu» plaques show Tốn only; the rising Được (how hidden) is not on the plaque (pre-existing kit).
+- dev/test/kyngo-unit.js is not in the worker's gate list — add it to the B14 gate list (it is the test that caught this).
+- Flakes seen: press-keep #kveil row (both builds), j7c-play «choice applies real changes» (1 of 5 runs).
+
+Rollover: none needed (finished below START + 25 %).
