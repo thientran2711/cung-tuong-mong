@@ -33,10 +33,10 @@ const CASES=[
 const ONLY=KV.cases?KV.cases.split(','):null;const DL=(KV.devs||'fold,cover,ipad').split(',');
 function serve(file){const root=path.dirname(path.resolve(file)),idx=path.basename(file);const T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css'};
  return new Promise(res=>{const sv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')u='/'+idx;const f=path.join(root,u);if(!f.startsWith(root)){r.writeHead(403);return r.end()}fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});r.end(d)})});sv.listen(0,'127.0.0.1',()=>{sv.unref();res('http://127.0.0.1:'+sv.address().port+'/'+idx)})})}
-let fails=0;const rows=[];const ok=(c,msg,x)=>{console.log((c?'PASS ':'FAIL ')+msg+(x!==undefined?' · '+JSON.stringify(x).slice(0,400):''));if(!c)fails++;return c};
+let fails=0;const rows=[];const ok=(c,msg,x)=>{console.log((c?'PASS ':'FAIL ')+msg+(x!==undefined?' · '+JSON.stringify(x).slice(0,c?400:4000):''));if(!c)fails++;return c};
 /* READ the screen (no click): the one thing a person would press now. Marks it data-lfe="1" so the node side taps it by selector. */
-const LOOK=(exitSrc)=>{const EX=new RegExp(exitSrc,'i');document.querySelectorAll('[data-lfe]').forEach(e=>e.removeAttribute('data-lfe'));
- const vis=e=>{if(!e||!e.isConnected)return false;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return false;const cs=getComputedStyle(e);return cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>0.05};
+const LOOK=(exitSrc,allowNew)=>{const EX=new RegExp(exitSrc,'i');document.querySelectorAll('[data-lfe]').forEach(e=>e.removeAttribute('data-lfe'));
+ const vis=e=>{if(!e||!e.isConnected)return false;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return false;const cs=getComputedStyle(e);return cs.visibility!=='hidden'&&cs.display!=='none'&&(+cs.opacity>0.05||!!e.closest('.khand'))};
  const lab=e=>(e.getAttribute('aria-label')||e.textContent||'').replace(/\s+/g,' ').trim();
  const mark=(e,why)=>{e.setAttribute('data-lfe','1');return {sel:'[data-lfe="1"]',label:lab(e).slice(0,70),why}};
  const st=typeof S!=='undefined'&&S?{dead:!!S.dead,turn:S.turn,buoi:S.buoi||0,name:S.name,origin:S.origin&&S.origin.k,mg:!!S.mg}:null;
@@ -44,9 +44,9 @@ const LOOK=(exitSrc)=>{const EX=new RegExp(exitSrc,'i');document.querySelectorAl
  const pick=(root,screen)=>{const B=[...root.querySelectorAll('button,[role=button],.opt')].filter(b=>vis(b)&&!b.disabled&&!b.closest('[hidden]')&&!b.closest('.kmeta,.khd,.kchips,.kname,.kpst,[data-leg],.kobang,.kopinfo')&&(lab(b)||b.matches('.kx,.x,.close,[data-x]')));if(!B.length)return null;
   const mc=root.querySelector('#mclose');if(mc&&vis(mc)&&!root.querySelector('.opts button:not(:disabled)'))return mark(mc,screen+':mclose');
   /* entry screens (title / Chọn sổ / Thân phận): continue first, else a solo new life */
-  for(const re of [/^tiếp tục kiếp/i,/^chơi một mình/i,/^nhận thân phận/i,/^vào cung ngay/i,/^bắt đầu kiếp mới/i]){const e=B.find(b=>re.test(lab(b)));if(e)return mark(e,screen+':entry')}
+  for(const re of [/^tiếp tục kiếp/i,/^chơi một mình/i,/^nhận thân phận/i,/^vào cung ngay/i].concat(allowNew&&!B.some(b=>/^tiếp tục/i.test(lab(b)))?[/^bắt đầu kiếp mới/i]:[])){const e=B.find(b=>re.test(lab(b)));if(e)return mark(e,screen+':entry')}
   const opt=B.filter(b=>b.matches('.opt,.kopt,button.ka')&&!EX.test(lab(b)));if(opt.length)return mark(opt[0],screen+':opt');
-  const conf=B.find(b=>/^(nhận|xác nhận|bắt đầu|đồng ý|xong|tiếp|vào cung|chấp thuận|đã rõ|đã hiểu|tạ ơn|chuyển kiếp|được|ừ|vâng|ok)/i.test(lab(b)));if(conf)return mark(conf,screen+':confirm');
+  const conf=B.find(b=>/^(nhận|xác nhận|bắt đầu|đồng ý|xong|tiếp|vào cung|chấp thuận|đã rõ|đã hiểu|ra mắt|tạ ơn|chuyển kiếp|được|ừ|vâng|ok)/i.test(lab(b)));if(conf)return mark(conf,screen+':confirm');
   const cl=B.find(b=>/^(✕|×|đóng|lui|thôi|quay lại|trở về|để sau|bỏ qua)$/i.test(lab(b))||b.matches('.kx,.x,.close,[data-x]'));if(cl)return mark(cl,screen+':close');
   const any=B.find(b=>!EX.test(lab(b))&&(screen.startsWith('ov')||b.closest('#mr,.opts,.kpopts,.k3btns,.nlopts,.kpmenu,.kpb,#mb')));return any?mark(any,screen+(any.closest('#mb')&&!any.closest('#mr')?':opt':':any')):null};
  const M0=document.getElementById('modal');const T=document.getElementById('title');if(M0&&!M0.hidden)out.btns=[...M0.querySelectorAll('button')].filter(vis).map(b=>lab(b).slice(0,16)).slice(0,8).join('/');if(T&&!T.hidden&&vis(T)&&!(M0&&!M0.hidden)){out.screen='title';const c=[...T.querySelectorAll('button')].filter(b=>vis(b)&&!b.disabled);
@@ -55,7 +55,8 @@ const LOOK=(exitSrc)=>{const EX=new RegExp(exitSrc,'i');document.querySelectorAl
  const M=document.getElementById('modal');
  const ov=[...document.querySelectorAll('body > *')].filter(e=>e.id!=='modal'&&e.id!=='title'&&vis(e)&&getComputedStyle(e).position==='fixed'&&+getComputedStyle(e).zIndex>=(M&&!M.hidden?+getComputedStyle(M).zIndex||0:0)&&e.getBoundingClientRect().width>innerWidth*0.6&&e.getBoundingClientRect().height>innerHeight*0.5);
  if(ov.length){const o=ov[ov.length-1];out.screen='ov#'+(o.id||o.className).toString().slice(0,30);out.btns=[...o.querySelectorAll('button,[role=button]')].map(b=>lab(b).slice(0,14)+(vis(b)?'':'~h')+(b.disabled?'~d':'')).join('/');const t=pick(o,out.screen);if(t){out.tap=t;return out}out.tap={pt:[innerWidth/2,innerHeight/2],label:'(tap overlay)',why:'ov-centre'};return out}
- if(M&&!M.hidden&&vis(M)){out.screen='modal:'+out.qt;out.kes=M.className;const t=pick(M,'modal');if(t){out.tap=t;return out}const fb=[...M.querySelectorAll('button,[role=button]')].filter(b=>vis(b)&&!b.disabled&&lab(b)&&!EX.test(lab(b)));if(fb.length){out.tap=mark(fb[0],'modal:opt');out.fb=fb[0].className;return out}out.screen+=' (NOTHING TO TAP)';return out}
+ if(M&&!M.hidden&&vis(M)){out.screen='modal:'+out.qt;out.kes=M.className;const t=pick(M,'modal');if(t){out.tap=t;return out}if(!M.querySelector('button:not([hidden])')||![...M.querySelectorAll('button')].some(vis)){const d=M.querySelector('.dlg');const r=d&&d.getBoundingClientRect();if(r&&r.width>0){out.tap={pt:[r.left+r.width/2,r.top+r.height*.45],label:'(tap stage)',why:'stage'};return out}}
+  const fb=[...M.querySelectorAll('button,[role=button]')].filter(b=>vis(b)&&!b.disabled&&lab(b)&&!EX.test(lab(b)));if(fb.length){out.tap=mark(fb[0],'modal:opt');out.fb=fb[0].className;return out}out.screen+=' (NOTHING TO TAP)';return out}
  const N=document.getElementById('next');out.screen='board';
  if(N&&vis(N)&&!N.disabled){out.tap=mark(N,'next');return out}
  out.nextOff=N?{dis:N.disabled,vis:vis(N),txt:lab(N)}:null;
@@ -72,13 +73,14 @@ const LOOK=(exitSrc)=>{const EX=new RegExp(exitSrc,'i');document.querySelectorAl
    const dead=[];const rt=RT.make(p,{dev:D.touch?'fold':'ipad',shots:OUT,log:x=>{if(/DEAD/.test(JSON.stringify(x)))dead.push(x)}});
    const shot=async n=>{if(OUT)await p.screenshot({path:path.join(OUT,`${dn}-${C.k}-${n}.png`)}).catch(()=>{})};
    const boot=async()=>{await p.goto(URL,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof geS==='function'&&typeof kitEndType==='function',null,{timeout:0});await p.waitForTimeout(2500)};
-   const look=()=>p.evaluate(LOOK,EXIT_RE.source);
+   let ALLOW_NEW=true;const look=()=>p.evaluate(([x,a])=>(0,eval)('('+x+')')(a[0],a[1]),[LOOK.toString(),[EXIT_RE.source,ALLOW_NEW]]);
    const step=async L=>{if(!L.tap)return false;if(L.tap.pt){await (D.touch?p.touchscreen.tap(L.tap.pt[0],L.tap.pt[1]):p.mouse.click(L.tap.pt[0],L.tap.pt[1]));return true}
     const r=/:opt$/.test(L.tap.why)?await rt.choose(L.tap.sel,{screen:L.screen,label:L.tap.label}):await rt.tap(L.tap.sel,{screen:L.screen,label:L.tap.label});return r!==false};
    /* play until cond() or n buổi; returns {buoi, stuck, trail} */
    const play=async(nb,stopIf,maxSteps=600)=>{let buoi=0,last=null,same=0,trail=[],head=[];for(let i=0;i<maxSteps;i++){const L=await look();const key=L.st?`${L.st.turn}.${L.st.buoi}`:'';
      if(last!==null&&key&&key!==last)buoi++;last=key||last;const tl=`${L.screen}|${L.tap?L.tap.label:'-'}|${L.btns||''}`;trail.push(tl);if(head.length<14&&head[head.length-1]!==tl)head.push(tl);if(trail.length>6)trail.shift();
-     if(stopIf&&await stopIf(L))return {buoi,L,trail,head};if(nb&&buoi>=nb)return {buoi,L,trail,head};
+     if(stopIf&&await stopIf(L))return {buoi,L,trail,head};
+     if(!stopIf&&L.st&&L.st.dead){await p.waitForTimeout(1500);const k=await p.evaluate(()=>{const M=document.getElementById('modal');const b=document.getElementById('mclose');const r=b&&b.getBoundingClientRect();const h=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {t:Q[0]&&Q[0].t,kes:!!M&&!M.hidden&&/\bkes\b/.test(M.className),btn:b&&b.textContent.trim(),hit:!!h&&(h===b||(b&&b.contains(h))),fate:S.fate}});return {buoi,L,trail,head,ended:k}}if(nb&&buoi>=nb)return {buoi,L,trail,head};
      if(!L.tap){same++;await p.waitForTimeout(600);if(same>=20)return {buoi,stuck:true,L,trail,head};continue}same=0;
      await step(L);await p.waitForTimeout(L.tap.why==='next'?900:350)}return {buoi,stuck:true,trail,head,cap:true}};
    const R={dev:dn,k:C.k};
@@ -88,7 +90,7 @@ const LOOK=(exitSrc)=>{const EX=new RegExp(exitSrc,'i');document.querySelectorAl
     await p.evaluate(o=>{localStorage.removeItem('ctm-ge');if(o)window.__forceOrigin=o;else window.__forceOrigin=undefined},C.origin||null);
     let L=await look();const e0=await play(0,async L=>L.screen==='board'&&L.st&&L.st.origin&&!L.st.dead,200);
     ok(e0.L&&e0.L.screen==='board','['+N+'] first life reached the board by real taps',{scr:e0.L&&e0.L.screen,trail:e0.trail});
-    await p.evaluate(()=>{window.__forceOrigin=undefined});
+    await p.evaluate(()=>{window.__forceOrigin=undefined});ALLOW_NEW=false;
     const p3=await play(3);ok(!p3.stuck,'['+N+'] first life plays 3 buổi',{b:p3.buoi,trail:p3.trail});
     const s1=await p.evaluate(()=>({name:S.name,lives:(typeof lifeLog==='function'?lifeLog().length:-1),slot:SLOT,has:!!localStorage.getItem(SK(SLOT)),srv:typeof isSrv==='function'&&isSrv()}));R.s1=s1;
     /* the ending */
@@ -115,13 +117,17 @@ const LOOK=(exitSrc)=>{const EX=new RegExp(exitSrc,'i');document.querySelectorAl
     ok(E.lives===s1.lives+1,'['+N+'] Sổ luân hồi got this life',{before:s1.lives,after:E.lives});
     ok(!E.ox,'['+N+'] no horizontal overflow on the ending screen');
     /* real tap «Chuyển kiếp» */
-    const tb=await rt.tap('#mclose',{screen:'ending',label:E.btn});ok(tb!==false,'['+N+'] real tap on «'+E.btn+'» landed');await p.waitForTimeout(1500);
+    const lifeNo0=await p.evaluate(()=>S.lifeN||null);const tb=await rt.tap('#mclose',{screen:'ending',label:E.btn});ok(tb!==false,'['+N+'] real tap on «'+E.btn+'» landed');await p.waitForTimeout(1500);
     const e1=await play(0,async L=>L.screen==='board'&&L.st&&L.st.origin&&!L.st.dead,250);await shot('2-newlife');
     const s2=await p.evaluate(()=>({name:S&&S.name,dead:S&&S.dead,turn:S&&S.turn,origin:S&&S.origin&&S.origin.k,lives:(typeof lifeLog==='function'?lifeLog().length:-1)}));R.s2=s2;
     ok(e1.L&&e1.L.screen==='board'&&s2.origin&&!s2.dead,'['+N+'] NEW LIFE started (board, alive)',{s2,scr:e1.L&&e1.L.screen,head:e1.head,trail:e1.trail});
     /* NB buổi of the new life */
     const pn=await play(NB);R.buoi=pn.buoi;await shot('3-after');
-    ok(!pn.stuck&&pn.buoi>=NB,`[${N}] new life: ${NB} buổi by real taps, no stuck screen`,{b:pn.buoi,L:pn.L,trail:pn.trail});
+    if(pn.ended){R.ended=pn.ended;await shot('3-natural-end');console.log('NOTE ['+N+'] the new life ENDED by itself at buổi '+pn.buoi+': '+JSON.stringify(pn.ended));
+     ok(pn.ended.kes&&pn.ended.btn&&pn.ended.hit,'['+N+'] natural ending in the new life shows the ending screen with a live button',pn.ended);
+     ok(!pn.stuck,`[${N}] new life: played to its natural end with no stuck screen`,{b:pn.buoi,trail:pn.trail})}
+    else ok(!pn.stuck&&pn.buoi>=NB,`[${N}] new life: ${NB} buổi by real taps, no stuck screen`,{b:pn.buoi,L:pn.L,trail:pn.trail});
+    if(pn.ended){R.errs=errs;rows.push(R);if(OUT)fs.appendFileSync(path.join(OUT,'lifeend.jsonl'),JSON.stringify({sha:SHA,...R})+'\n');ok(!errs.length,'['+N+'] no page error',errs.slice(0,4));await ctx.close();continue}
     await p.waitForTimeout(800);
     const s3=await p.evaluate(()=>{try{save()}catch(e){}const raw=localStorage.getItem(SK(SLOT));return {name:S.name,turn:S.turn,buoi:S.buoi||0,year:S.year,month:S.month,tuan:S.tuan,slot:SLOT,has:!!raw,dead:!!S.dead}});R.s3=s3;
     ok(s3.has&&!s3.dead,'['+N+'] the new life is in its slot',s3);
