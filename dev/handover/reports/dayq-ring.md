@@ -58,7 +58,7 @@ turns» FAIL 1 is a busy-box flake (same window as the q-softlock / charge-trinh
 - KK75 item 0 (review/kk75-qsoftlock: q-softlock FRESH `__kringOff=1`) is compatible: with the wrapper off the ring never opens there.
 
 ## Handover (if rolled)
-Not rolled. Worktree removed after push; everything is on review/dayq-ring.
+Not rolled (past the START+25 % mark in r2 because no coordinator was up to open a successor: MAIN 189 stopped, MAIN 190 not announced; well under the 60 % ceiling). Everything is on review/dayq-ring; worktree /home/user/wt/dayq-ring kept for a possible r3.
 
 ## r2 — RV-193 FAIL 1 (F1) fixed
 RV-193 (dev/handover/reports/rv-193.md, handover branch): 2/16 Fold runs, after «Trò chuyện» in the FOCUSED ring, cards hidden ≥ 4–5 s with NO plaques and
@@ -77,3 +77,18 @@ Fix (jkring `actWatch`, run by the ring's own 250 ms `watch` tick; jdayq `dqRing
   centre card is hidden on purpose) counts as shown (as dayq-hold `__T.card`). New R4: plaques removed with nothing on screen → back within ringBack;
   same with a game card held behind the focus → plaques back, the card still waits. Fixture: `#kpop` info tip left by a test tap on a locked option is
   closed in clean().
+- Also r2: the plaque watchdog does not ask WHICH gate keeps a queued card hidden — no card on screen + no plaques + no speech + not busy → plaques back
+  (a game card held behind the focus keeps waiting; she can act on or ✕).
+- Merged LIVE 51a310e2 (LR-RULES-3 unit E) into the branch: built-only conflicts, rebuilt (a06ee2c8 = merge + r2 + harness commits).
+
+### r2 test table (branch a06ee2c8 = LIVE 51a310e2 + r2, quiet box, one suite at a time)
+| run | result |
+|---|---|
+| dayq-ring Fold + iPad ×10 | **9/9 valid runs PASS 28** (D1, R0, R1×4, R2.1/R2.2 «Trò chuyện» or the first act, R3, R4×2, 0 errors per device); 1 run died in kit-ring-boot (harness, no result line — RV-193 saw the same) |
+| same before the final watchdog change (a 2nd ×10 on 5522133d/old test) | 8/8 valid PASS + 2 harness timeouts (reopen waitForFunction → fixed by re-open retry) |
+| KMUT=1 | **FAIL 6** = R1 hold + R1 ✕ + R4b (held card) on both devices |
+| dayq-hold (`http://127.0.0.1:8793 index.html`) | FAIL 2 = N2×next-tap both devices — **pre-existing on LIVE** (r1 table: LIVE FAIL 3) |
+| dayq-order (`<base> index.html <out>`) | PASS |
+| quickcheck ALONE #1 on a06ee2c8 | CORE GATES FAIL only on G4 95-next-dead: «fold B real then Sang buổi turns» FAIL 1 (the same line unit B bbecc248 had at the lander); every other hook PASS |
+| next-dead Fold ×3 LIVE 51a310e2 vs ×3 branch (alternating) | **LIVE 3/3 PASS · branch 3/3 PASS** → intermittent, pre-existing family since unit B (part B has no ring / person view: stale S.mg → lesson → close → «Sang buổi»); NOT this unit's root — ticket for the rules lane (look at what comes up on the single «Sang» tap of part B: part B, unlike part A, does not retry after closing a card) |
+| quickcheck ALONE #2 | **QUICKCHECK PASS · 590 s · open 2354 ms · old save ok · perf (median of 3, new/live): render 357/303 ms, tab 644/600 ms, buổi 2333/1833 ms, tasks>200ms 62/49** · core gates PASS · G4 95-next-dead FIX-6 PASS (vs live 7bf48fc5 — LIVE moved during the run; the branch is on 51a310e2, sources merge clean) |
