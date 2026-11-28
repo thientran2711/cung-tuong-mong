@@ -39,7 +39,7 @@ for(let seed=1;seed<=SEEDS;seed++){
    if(tp){await p.mouse.click(tp.x,tp.y);await p.waitForTimeout(350);if(++TAPS>1500){note('STOP tap-loop',`${tag} ${ctxName}: tap-to-continue > 400`);return 'stuck'}continue}
    const kr=await p.evaluate(()=>{const e=[...document.querySelectorAll('.krbox button')].filter(x=>x.offsetParent&&!x.disabled);const sk=e.find(x=>/Bỏ qua/.test(x.innerText))||e[0];if(sk){sk.click();return true}return false});
    if(kr){await p.waitForTimeout(250);continue}
-   if(!st.vis){if(st.q>0){let s2;for(let w=0;w<14;w++){await p.waitForTimeout(250);s2=await p.evaluate(()=>({v:!document.getElementById('modal').hidden||!!document.querySelector('.krbox button'),q:Q.length,qt:Q.map(m=>m.t||'?').join('/')}));if(s2.v||!s2.q)break}if(!s2.v&&s2.q>0){note('STOP hidden-queue',`${tag} ${ctxName}: Q=${s2.q} [${s2.qt}] no dialog on screen`);await p.evaluate(()=>{Q.length=0});return 'stuck'}continue}return 'ok'}
+   if(!st.vis){if(st.q>0){let s2;for(let w=0;w<14;w++){await p.waitForTimeout(250);s2=await p.evaluate(()=>({v:!document.getElementById('modal').hidden||!!document.querySelector('.krbox button'),q:Q.length,qt:Q.map(m=>m.t||'?').join('/')}));if(s2.v||!s2.q)break}if(!s2.v&&s2.q>0){const nx=await p.evaluate(()=>{const e=document.getElementById('next');return e?{t:e.innerText.replace(/\s+/g,' '),d:e.disabled}:null});await p.screenshot({path:'/tmp/claude-0/s/hq-'+DEV+seed+'.png'});await clickAt('#next',0);await p.waitForTimeout(1500);const af=await p.evaluate(()=>({v:!document.getElementById('modal').hidden,q:Q.length}));note('info',`${tag} ${ctxName}: hidden Q [${s2.qt}] #next=${JSON.stringify(nx)} -> after one #next tap: dialog=${af.v} Q=${af.q}`);note('STOP hidden-queue',`${tag} ${ctxName}: Q=${s2.q} [${s2.qt}] no dialog on screen`);await p.evaluate(()=>{Q.length=0});return 'stuck'}continue}return 'ok'}
    if(!st.bt.length){note('STOP dead-dialog',`${tag} ${ctxName}: «${st.title}» no enabled button`);await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true});return 'stuck'}
    const n=st.bt.length;const k=(pick++)%n;const r=await clickAt('#modal button',k);
    if(!r){continue}
@@ -48,7 +48,7 @@ for(let seed=1;seed<=SEEDS;seed++){
   note('STOP dialog-loop',`${tag} ${ctxName}: dialog chain > 260`);return 'stuck'};
  await settle('intro');
  await p.evaluate(()=>{S.bac=9999;try{render()}catch(e){}});
- const clicked=new Set();
+ const clicked=new Set(),bclicks=new Set();
  for(let round=0;round<BUOI;round++){
   await settle('buổi'+round);
   /* her own people on the stage: open each servant's pop card (popIdx, the same call the figure tap makes) and press every enabled button with a real mouse click */
@@ -73,6 +73,16 @@ for(let seed=1;seed<=SEEDS;seed++){
    }
    await p.evaluate(()=>{try{popIdx=null;renderStage()}catch(e){}})
   }
+  /* phase B: EVERY act of every servant card by the engine's own path (talkOpts → talk(oi), what a plaque pick runs), one fresh visit per act; dialogs settled by real taps */
+  const nOpt=await p.evaluate(()=>curPeople().map((x,i)=>({i,k:x.kind,n:(x.ref&&x.ref.name)||x.name,c:(()=>{try{return talkOpts(x).length}catch(e){return -1}})()})).filter(x=>x.k==='serv'));
+  for(const w of nOpt.slice(0,4)){for(let oi=0;oi<Math.min(w.c,14);oi++){
+   await dismissCatch('B '+w.n);
+   const info=await p.evaluate(([i,oi])=>{try{const pp=curPeople();const x=pp[i];if(!x||x.kind!=='serv')return null;const a=talkOpts(x)[oi];if(!a)return null;if(a.lock||a.off)return{n:a.n,skip:1};S.visit=S.visit||{};S.visit.talked=false;S.visit.tk={};popIdx=i;if(Q.length)return{n:a.n,skip:2};const bac=S.bac;talk(oi);return{n:a.n,q:Q.length}}catch(e){return{err:String(e.message).slice(0,100)}}},[w.i,oi]);
+   if(!info||info.skip)continue;if(info.err){note('STOP js-error',`${tag} b${round} B ${w.n} act#${oi}: ${info.err}`);continue}
+   note('click',`${tag} b${round} B ${w.n}: ${info.n}`);bclicks.add(w.n+'|'+info.n);
+   const res=await settle('B «'+info.n+'» on '+w.n);if(res==='stuck')break;
+   await p.evaluate(()=>{try{render()}catch(e){}});
+  }}
   /* turn the buổi */
   const adv=await p.evaluate(()=>{const e=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&!x.disabled&&x.id==='next');if(!e)return null;const t=e.innerText.replace(/\s+/g,' ');e.click();return t});
   if(adv===null){const d=await p.evaluate(()=>({dead:!!S.dead,q:Q.length,txt:[...document.querySelectorAll('button')].filter(x=>x.offsetParent).map(x=>x.innerText.slice(0,16)).slice(0,12)}));note(d.dead?'info':'STOP no-sang-buoi',`${tag} b${round}: no «Sang buổi» button; dead=${d.dead} Q=${d.q} ${d.txt.join('|')}`);if(d.dead)break}
@@ -81,7 +91,7 @@ for(let seed=1;seed<=SEEDS;seed++){
   if(adv&&!stq.q&&!stq.v){/* buổi turned silently: ok */}
  }
  for(const e of errs.slice(0,6))note('STOP js-error',`${tag}: ${e}`);
- const fin=await p.evaluate(()=>({wk:typeof wk==='function'?wk():null,staff:S.staff.length,dead:!!S.dead,bac:S.bac}));note('end',`${tag} ${JSON.stringify(fin)} clicks=${clicked.size}`);
+ const fin=await p.evaluate(()=>({wk:typeof wk==='function'?wk():null,staff:S.staff.length,dead:!!S.dead,bac:S.bac}));note('end',`${tag} ${JSON.stringify(fin)} clicks=${clicked.size} acts=${bclicks.size}`);
  await ctx.close()}
 await b.close();
-const cl=rows.filter(r=>r[0]==='click').length;console.log(rows.filter(r=>r[0]!=='click').map(r=>r.join(' ')).join('\n'));console.log(`clicks=${cl} stoppers=${stops.length}`);process.exit(stops.length?1:0)})();
+const cl=rows.filter(r=>r[0]==='click').length;console.log(rows.filter(r=>process.env.SHOWCLICK||r[0]!=='click').map(r=>r.join(' ')).join('\n'));console.log(`clicks=${cl} stoppers=${stops.length}`);process.exit(stops.length?1:0)})();
