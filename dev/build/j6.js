@@ -43,7 +43,7 @@ function renderPanel0(){const el=$("panel");let h="";faceInit();const gm=documen
  if(tab==="art")h=artTabHTML();
  if(tab==="story"){const s=STORY[S.origin.k];if(s.calc)S.st.step=s.calc();
    h=`<div class="story"><h3>${s.t}</h3><p style="margin:0 0 4px">${s.goal}</p><p style="margin:0"><b>${typeof lab67==="function"&&lab67()||`Bước ${S.st.step}/${s.n}`}</b> · ${S.st.done===1?`<span class="g">Thành: ${S.st.tag}</span>`:S.st.done===-1?`<span class="r">Bại: ${S.st.tag}</span>`:s.hint()}</p></div>`;
-   h+=S.rank>=7?`<div class="req"><h3>Ngươi là Hoàng hậu</h3>Đưa con mình lên ngôi để thành Hoàng thái hậu.</div>`:S.out?`<div class="req"><h3>Lãnh cung</h3>Không bàn chuyện sắc phong. Được minh oan thì phục vị ${RANKS[Math.max(0,Math.min(6,S.coldRank||0))].n} (hoặc thấp hơn một bậc).</div>`:`<div class="req"><h3>Điều kiện sắc phong ${RANKS[S.rank+1].n}</h3>${kitReqRows(promoReq())}<span class="past">Ngôi Hoàng hậu về sau cần: ngôi bỏ trống, có hoàng tử và Thái hậu ${BAL.hhTh} (không con trai: Thái hậu ${has("hieuthao")?BAL.hhThNoSonHieu:BAL.hhThNoSon}), và <b class="${S.duc>=hhNeed(S).duc?"g":"r"}">Đức ${S.duc} (cần ${hhNeed(S).duc})</b> (mẹ Thái tử chỉ cần ${BAL.hhDucHeir}). Khi ngôi trống, Hoàng thượng chọn trong những người đủ điều kiện (nặng ở hoàng tử, Thái hậu, Danh).</span><br><span class="past">Đủ điều kiện thì được dự khảo hạch tấn phong; đỗ thì có thánh chỉ. ${typeof promoRuleTxt==="function"?promoRuleTxt():""}</span></div>`}
+   h+=S.rank>=7?`<div class="req"><h3>Ngươi là Hoàng hậu</h3>Đưa con mình lên ngôi để thành Hoàng thái hậu.</div>`:S.out?`<div class="req"><h3>Lãnh cung</h3>Không bàn chuyện sắc phong. Được minh oan thì phục vị ${RANKS[Math.max(0,Math.min(6,S.coldRank||0))].n} (hoặc thấp hơn một bậc).</div>`:`<div class="req"><h3>Điều kiện sắc phong ${RANKS[S.rank+1].n}</h3>${kitReqRows(promoReq())}<span class="past">Ngôi Hoàng hậu về sau cần: ngôi bỏ trống, có hoàng tử và Thái hậu ${hhThNeed(true)} (không con trai: Thái hậu ${hhThNeed(false,has("hieuthao"))}), và <b class="${S.duc>=hhNeed(S).duc?"g":"r"}">Đức ${S.duc} (cần ${hhNeed(S).duc})</b> (mẹ Thái tử chỉ cần ${BAL.hhDucHeir}). Khi ngôi trống, Hoàng thượng chọn trong những người đủ điều kiện (nặng ở hoàng tử, Thái hậu, Danh).</span><br><span class="past">Đủ điều kiện thì được dự khảo hạch tấn phong; đỗ thì có thánh chỉ. ${typeof promoRuleTxt==="function"?promoRuleTxt():""}</span></div>`}
  if(tab==="inv")h=invHTML();
  if(tab==="rel")h=relHTML();
  if(tab==="staff")h=staffTabHTML();
@@ -94,7 +94,15 @@ function slotDec(z){
 /* every reader/writer of a big life store goes through these two (j6 save/loadSlot, j16 Sổ › export/import, jcloud rawSlot/writeSlot,
    jcoopworld week copy, jcoopthine guest copy); the text handed around (cloud, export code, hash) stays the plain JSON */
 function slotGet(k){let r=null;try{r=localStorage.getItem(k)}catch(e){return null}if(r==null)return null;try{return slotDec(r)}catch(e){console.error("slotDec",k,e);return null}}
-function slotPut(k,json){localStorage.setItem(k,json==null?json:slotEnc(json))}
+/* flight-save (FLIGHT-OFFLINE A2, owner flight 29/11): a sổ written by an OLD build (plain JSON, up to ~5.2 M chars) stays plain until that very
+   sổ is saved again — an untouched old Ô 2/3 or an old co-op copy kept the site store full, so EVERY new write of the life she plays was refused.
+   When a write is refused, every OTHER big plain store (sổ slots, co-op week copy, guest copies) is packed in place — lossless: written only when
+   slotDec(packed) gives back the exact text — and the write is tried once more. Nothing is ever dropped. */
+const SLOTBIG=k=>/^hclh-save-v2-\d+$|^ctm-coop-wk$|^ctm-thin-e:/.test(k);
+function slotRepack(skip){let n=0;try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k!==skip&&SLOTBIG(k))ks.push(k)}
+ for(const k of ks){try{const v=localStorage.getItem(k);if(!v||v.length<4096||v.slice(0,4)===SLOTZ)continue;JSON.parse(v);const z=slotEnc(v);if(z.length>=v.length||slotDec(z)!==v)continue;localStorage.setItem(k,z);n++}catch(e){}}}catch(e){}return n}
+function slotPut(k,json){if(json==null){localStorage.setItem(k,json);return}const z=slotEnc(json);try{localStorage.setItem(k,z)}catch(e){if(!slotRepack(k))throw e;localStorage.setItem(k,z)}}
+window.slotRepack=slotRepack;
 window.slotGet=slotGet;window.slotPut=slotPut;window.slotEnc=slotEnc;window.slotDec=slotDec;
 function ser(){const rs=new Set(rivals),ks=new Set(allKids().map(x=>x[0]));
  const walk=(o,top)=>{if(o===null||typeof o!=="object")return o;if(!top&&rs.has(o))return{$r:o.id};if(!top&&ks.has(o))return{$k:o.name};
