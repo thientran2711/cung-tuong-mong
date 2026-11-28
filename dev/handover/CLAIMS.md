@@ -824,3 +824,4 @@ E-TIER-B14e (part 2b: j70c routes + kỳ ngộ old-save/shots + merge LIVE + gat
 Review of review/f-tier-b2 3f37d9d6 (F-TIER-B2-RV, BIG) | review/f-tier-b2-rv 4a1e2e24 | session_01UV1SzhMB53aDYf9KByobNA (Foreman F ROOT 8 c3) | PASS → LAND READY (LR-RULES-2) | 28/11 15:21Z
 B-ROW11 BIG RV r2 (successor of rv 4V3Ffc1N; re-gate review/row11-law1-r3 702fc54f on LIVE 42b55b80) | review/row11-law1-r3 | session_01N1tNP4w3gRbPBxAYmwvgcw (opus) | RUNNING | 28/11 15:25Z (Foreman B ROOT 3 child 4)
 Robot life flight2-s20i iPad greedy seed 2026112584 (F seat s20 #3) | review/flight2-s20 | (opening) Foreman F ROOT 8 c3 | RUNNING | 28/11 15:26Z
+Robot life flight2-s20i iPad greedy seed 2026112584 (F seat s20 #3) | review/flight2-s20 | session_01UV1SzkEVKye2yLrovDUiiH (sonnet, Foreman F ROOT 8 c3) | RUNNING | 28/11 15:23Z
