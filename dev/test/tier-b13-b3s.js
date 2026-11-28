@@ -20,7 +20,7 @@ let fail=0;const ok=(c,m,x)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m+(x!
    let best=P[0];for(const x of P)if(x.p>best.p||(x.p===best.p&&x.l>best.l))best=x;
    out.push({k,arts,err,n:d&&d.o.length,names:d&&d.o.map(o=>o.n),cand:P,best:best&&best.n})}
   S.origin=o0;S.arts=a0;S.selx=s0;S.selx2=s2;return out});
- for(const r of R)ok(!r.err&&r.n===2&&r.names[0]===r.best&&r.names[1]==='Cúi đầu chờ xét',`Lễ ra mắt ${r.k} ${JSON.stringify(r.arts)}: ${r.cand.length} art way(s) → «${r.names&&r.names[0]}» (odds ${r.cand.map(c=>c.n.replace(/^Dâng /,'')+' '+c.p).join(' / ')}) + «Cúi đầu chờ xét»`,r);
+ for(const r of R)ok(!r.err&&r.n===2&&r.names[0]==='Cúi đầu chờ xét'&&r.names[1]===r.best/* F-TIER-B5 (law 2): NHẸ «Cúi đầu chờ xét» first, then the best-fit art (LR-RULES-3 unit D) */,`Lễ ra mắt ${r.k} ${JSON.stringify(r.arts)}: ${r.cand.length} art way(s) → «${r.names&&r.names[1]}» (odds ${r.cand.map(c=>c.n.replace(/^Dâng /,'')+' '+c.p).join(' / ')}) + «Cúi đầu chờ xét»`,r);
  /* (2) d_thi «Ngày tuyển cung nữ» (cung nữ home road) */
  const T=await g.evaluate(()=>{const out=[];const k0=S.kc,a0=S.arts;
   for(const kim of [0,3,5]){S.kc={kd:'dan',kim,ev:{},evT:{},fam:[]};S.arts={kim:1,theu:3};let d=null,err=null;try{d=KCE.d_thi.b({})}catch(e){err=e.message}
