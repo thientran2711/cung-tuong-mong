@@ -164,3 +164,21 @@ Commits (new, no rewrite): d6be1dab (fixes 1–5 + gate) · 055ee5f0 (merge LIVE
 | law 12 shots Fold 755×1000 + iPad 1180×820 (outside git, /home/user/wt/etb13d-shots, looked 3×) | 4 cards Để mộc «Tốn không» · Điểm trang «Tốn Bạc 5» · Tập trước Cầm «Rất vững» «Tốn Sức 5» · Tắm «Tốn Bạc 15»; body «Trang sức ta đang đeo thêm được ưa +3 ở mọi cách»; card art blank only because the probe blocks images |
 | emotion-acts-2 | NOT RUN on the merge (file = reviewer's resolution, LIVE unchanged since) |
 Note (not changed, for the foreman): her «Tập trước» odds read `(b.l||0)*8` (typed 8, LIVE-own since before batch 3b) while the NPC road reads artOE (BAL.art.odds table) — a law 1/4 gap in odds only; left as is (changes her shown odds = balance), ticket for E row 42.
+
+## RV3 BATCH-3 FIXES 1–5 (E-TIER-B13d, same session; scope add by FOREMAN E C13 14:37Z) → review/e-tier-b13 **447fffb0** (on top of 055ee5f0 = RV3B fixes + LIVE 42b55b80)
+PRIORITY #1 CHECK ('rdAlt|om3|oa:|alt:{n'): OD 27/11 ~01:00Z/~01:03Z (one general button, result names the real cause) + 168 ~01:12Z (KEEP-CHOICE) | main LIVE 42b55b80 (no rdAlt / om3) | review/* e-tier-b13 31f91836 (batch 3) + e-tier-b13-rv3-m c89c1d7f (verdict FAIL) | claims E-TIER-B13d.
+KIT CHECK: kit event frame (j67 story card), kit option cards, kitRiskOpt odds word; no UI part added.
+| fix | after |
+|---|---|
+| 1 + 2 lying button / Tốn·Mất ignored | the 4 folds with a different Tốn / Mất or a real choice are KEEP again — text + BAL rows exactly as 6738c302, om3 off: nc_tuc_11 x1/x2 (+ bd_tuc_11, same beat) Sức 5 vs 3 · bd_san_11 c1 Mất Danh 2 vs Sức 3 · td_song_9 x1 KEEP-CHOICE («Em sẽ đứng dưới cái tên nào?») · thd_tho_11 x1 KEEP-CHOICE («nàng muốn gì đi kèm?»); bdA helper removed (now unused). The one best-fit fold left, tt_tranh_9 s1 (same Tốn {} / Được Sủng 2 / Mất Sủng 2), is ONE general button «Đáp lời ngài» (wx ngài yên lòng / lx ngài không yên lòng về phủ Tể tướng); o.m = the kept method, so the result ALWAYS names the method used («Thưa thật mọi chuyện. …» / «Đáp đùa lại. …»). The 5 plain folds (tt_oan_11 c2, dtq_bien_11 c3, nc_vuong_7 s1, bd_hoang_7 s1, ch_benh_10 c3) checked on Tốn/Mất: the removed way is identical or dominated (same Tốn, lower or riskier Được) → stay folded. decisions tsv updated (handover reports/e-tier-b13-b3-decisions.tsv). |
+| 3 flaky gate | tier-b13-b3 uses the b3s wait (S && S.origin, then clear kroul/dawn/kload): ALL PASS ×4 in a row |
+| 4 law 12 | Fold 755×1000 + iPad 1180×820 (outside git, /home/user/wt/etb13d-shots, card on top: boot / life-intro / screen-veil layers cleared, looked 3×): C41 «Dâng Cầm» + «Cúi đầu chờ xét» (Rất vững, Tốn Sức 5); d_thi «Thêu một mảnh khăn» + «Cúi đầu chờ ma ma xét»; tt_tranh_9 s1 «Đáp lời ngài» (Tùy duyên / Có cơ by her stats) + «Lảng đi» (Tốn Sủng 2); td_song_9 x1 3 ways (Tên mới Sức 4 · Họ cha Sức 5 · Giữ tên Tiểu Thạch Danh 3); nc_tuc_11 x1 3 ways (Sức 5 · không · Sức 3). No overflow, 0 page errors. Card art blank only because the probe blocks images |
+| 5 nit | rdAlt `x.o||[100]` gone: a fold needs both odds rows (`x.oa&&x.o`) |
+Gate tier-b13-b3 now also checks: 7 KEEP beats have every way back, no om3, no alt; exactly ONE best-fit fold left in BAL; the general label; both outcomes name the method. Mutants: result drops the kept-method name → 1 FAIL ✓; kept way's specific label back → 1 FAIL ✓.
+| check on 447fffb0 | result |
+|---|---|
+| tier-b13-b3 ×4 · b3s · b3b · oldsave (LIVE 42b55b80 save) | ALL PASS |
+| one-core ×5 · time-spill | PASS |
+| quickcheck step 2 (live 42b55b80) | **PASS** · open 2086 ms · old save ok · render 346/286 · tab 521/593 · buổi 1778/1866 ms |
+| LIVE merge | 42b55b80 already in (055ee5f0); origin/main unchanged at push time |
+Not run on 447fffb0: core-gates button-crawl (see the RV3B section: 65/65 PASS then the 590 s limit), emotion-acts-2, rdc-play.
