@@ -51,3 +51,4 @@ LIVE e1130869 · ROLLBACK 42b55b80. Landed by LC36 today: dayq 8a30664e, ui14 8a
 - Reviewers often hand a ready merge «<review>-on-<my tip>»: verify FF on LIVE + identical resolution, then just push it under review/lc3x-uiNN (no new commit needed).
 - Parallel quickchecks in different containers (mine + LR-RULES-2) were fine; READYs stay one at a time.
 - q-softlock fails were the ring-intercept test flake; fixed by 4ffb6f6d (now LIVE).
+- 15:50Z ROLLED → LC37 session_01Rc5AsHqCw95ryXRKjYCjZC (child, depth 6). MAIN 189 + LR-RULES-2 told.
