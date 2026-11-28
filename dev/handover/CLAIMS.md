@@ -855,7 +855,7 @@ E-FS3 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS3
 E-FS4 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS4 | session_01DgYSWqDkaN2NSGAHQNnDPd (sonnet) | RUNNING | 28/11 19:05Z (Foreman E C14)
 D-PS-rank (flight play-stopper hunt, D area rank) | review/d-ps-rank | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izEH4T3x5ThYdK1ZXRR | DONE no play-stopper (reports/d-ps-rank.md; harness review/d-ps-rank 417c28f7 test-only) | 28/11 20:28Z
 D-PS-gift (flight play-stopper hunt, D area gift) | review/d-ps-gift | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izG7fhu2EhY1mGVtKAn | DONE no play-stopper (reports/d-ps-gift.md; review/d-ps-gift 1e68da79 tests-only; K-EF-REL kit request) | 28/11 20:30Z
-D-PS-oan (flight play-stopper hunt, D area oan) | review/d-ps-oan | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izBpSk9ESQNqimAGDiD | RUNNING | 28/11 18:50Z
+D-PS-oan (flight play-stopper hunt, D area oan) | review/d-ps-oan | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izBpSk9ESQNqimAGDiD | DONE fix → rv PASS 29b8b570 | 28/11 18:50Z
 D-FAMILY-GIFT-FIX (one-core roll(50) + d19-gift; dropped from LR-RULES-3 unit D) | review/d-family-gift-fix | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izEj2uB8dbtRoKjZJK3 | SSK 602f9e91 → BIG rv BmHFhTgB (fixer archived) | 28/11 20:55Z
 B-ROW26 DELTA RV (review/row26-talk-r3 385d8ec5, 3 hand-merged hunks; briefs/b-row26-talk-r3-delta-review.md) | review/row26-talk-r3 | session_01N1tNP3zT47KbrWydXuXuXy (opus) | RUNNING | 28/11 19:45Z (Foreman B ROOT 3 child 5)
 E-TIER-B14-RV2b (final merge review/e-tier-b14 → LIVE) | review/e-tier-b14-rv2-m2 | (opening) | RUNNING | 2026-11-28T19:50Z | Foreman E C15
@@ -865,7 +865,7 @@ Robot life flight2-s24a iPad sens seed 2026112598 on LIVE 81f9733c+ (F seat s24 
 F-OFFLINE-QA (flight offline test only: «Tải hết để chơi offline» + network cut, Fold + iPad; fixes stay with MAIN FLIGHT-OFFLINE) | reports/f-offline-qa.md | session_01UV1Szj6udj7geU814uUSAL (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 20:57Z
 | D-PS-heir (flight play-stopper hunt, D area heir; opus) | review/d-ps-heir | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izG24MtreGwBsCTHA94 | RUNNING | 28/11 21:00Z |
 | D-PS-maid (flight play-stopper hunt, D area maid; sonnet) | review/d-ps-maid | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izFnWmm4EaEq3aNbHCJ | DONE no stopper 2f297691 | 28/11 21:00Z |
-| BIG rv d-ps-oan (opus; briefs/d-ps-oan-rv.md) | review/d-ps-oan-rv | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izFDWuUDRiqjdJuapAy | RUNNING | 28/11 21:33Z |
+| BIG rv d-ps-oan (opus; briefs/d-ps-oan-rv.md) | review/d-ps-oan-rv | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izFDWuUDRiqjdJuapAy | PASS 29b8b570 LAND READY | 28/11 21:33Z |
 F-TWOTAP-ROOT-RV (BIG review review/f-twotap-root dea421d5 → review/f-twotap-root-rv on LIVE) | review/f-twotap-root-rv | session_01UV1Szj7y8njHoKXxuUpLqN (opus, Foreman F ROOT 8 c4→c5) | RUNNING | 28/11 21:37Z
 B-PLAYSTOP-ROLES r2 (successor of 5VRbxaSZ; flight; §D + reports/b-ps-roles.md HANDOVER) | review/b-ps-roles | session_01N1tNP6LizvyyEapSN4YQds (opus) | RUNNING | 28/11 21:43Z (Foreman B ROOT 3 child 5)
 | B-OLDSAVE-LOAD (flight; old B-state saves load on newest LIVE; briefs/b-flight-seats.md §F) | review/b-oldsave-load | Foreman B ROOT 3 child 6 session_01N1tNP3KWVWxkbubdLFW6hs / session_01N1tNP3JRFmhCsbuC5PgwLV | RUNNING | 28/11 22:00Z |
