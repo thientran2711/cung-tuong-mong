@@ -865,3 +865,4 @@ Robot life flight2-s24a iPad sens seed 2026112598 on LIVE 81f9733c+ (F seat s24 
 F-OFFLINE-QA (flight offline test only: «Tải hết để chơi offline» + network cut, Fold + iPad; fixes stay with MAIN FLIGHT-OFFLINE) | reports/f-offline-qa.md | session_01UV1Szj6udj7geU814uUSAL (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 20:57Z
 | D-PS-heir (flight play-stopper hunt, D area heir; opus) | review/d-ps-heir | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izG24MtreGwBsCTHA94 | RUNNING | 28/11 21:00Z |
 | D-PS-maid (flight play-stopper hunt, D area maid; sonnet) | review/d-ps-maid | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izFnWmm4EaEq3aNbHCJ | RUNNING | 28/11 21:00Z |
+| BIG rv d-ps-oan (opus; briefs/d-ps-oan-rv.md) | review/d-ps-oan-rv | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izFDWuUDRiqjdJuapAy | RUNNING | 28/11 21:33Z |
