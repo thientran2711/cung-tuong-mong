@@ -1,4 +1,4 @@
-# E-TIER-B14-RV2 — fresh BIG review of review/e-tier-b14 @ cc9eee64 (part-1 fixes + part 2) — VERDICT: PASS **930f9e69**
+# E-TIER-B14-RV2 — fresh BIG review of review/e-tier-b14 @ cc9eee64 (part-1 fixes + part 2) — VERDICT: PASS **930f9e69** vs LIVE e1130869 · NOT LAND-READY on LIVE 51a310e2 (merge + delta gates, see the end)
 
 depth 6 · START_CTX ≈ 4 % (1M; get_session read 0, own estimate) · reviewer for FOREMAN E C14 (session_01DgYSWpyWaZcbKbAEmW6RjE) · session_01DgYSWoEwxV3Dmf82Bi5pDk
 
@@ -64,4 +64,9 @@ My own gate: ONE LIVE e1130869 save holding running plots (48–50 per save, p.r
 - dev/test/kyngo-unit.js is not in the worker's gate list — add it to the B14 gate list (it is the test that caught this).
 - Flakes seen: press-keep #kveil row (both builds), j7c-play «choice applies real changes» (1 of 5 runs).
 
-Rollover: none needed (finished below START + 25 %).
+## ★ LIVE moved during the review (found at the end): e1130869 → **51a310e2** (180 commits) — NOT land-ready until merged
+Trial merge of origin/main 51a310e2 into 930f9e69 (aborted, nothing pushed): CONFLICTS dev/handover/content/thin/j72seeds_a.md + j72seeds_b.md, dev/build/j72sd.js, index.html, sw.js.
+Cause (checked per id): LIVE (97552f62 LAND-REMERGE titles-daycard) only ADDED one field `dh` («day-card title/short», e.g. j72c-court-001 dh «Thỏi mực ngự thư/Mực ngự sai thỏi») to all 129+ j72 seeds; this branch changed only the pick `opts` (tiers). → mechanical union per seed id: the branch's seed + LIVE's `dh`; rebuild dev/build/j72sd.js with dev/build/j72sd_build.py (must be byte-identical to a build from the merged md), then dev/site/build_site.sh for index.html / sw.js.
+After the merge, re-run on the merge (and A/B vs LIVE 51a310e2 where listed): j72seeds_validate + tier-text-scan (+3 MUT) · bac-twin-scan (+2 MUT) · tier-b14-oldsave (+3 MUT) · j70-tier (+MUT) · kyngo-oldsave · kyngo-eq (+KY_BUILD) · kyngo-unit (930f9e69 version) · j72c-play · coregates (button-crawl alone if it caps) · q-softlock A/B · quickcheck (quiet box). Then push the merge to review/e-tier-b14-rv2-m (or the worker's branch) and a delta reviewer confirms.
+
+## Handover — ROLLOVER (context ≈ START 4 % + 25 %), FOR FOREMAN E (C15 session_01DgYSWnTXDSciYd2r1G7UtT): open the successor for the LIVE-51a310e2 merge above (or give it to E-TIER-B14f). Everything else in this review is done; scratch scripts (combo-oldsave.js, shots*.js, order.py) were in this container only.
