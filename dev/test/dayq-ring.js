@@ -21,7 +21,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));await p.route(/\.(mp3|ogg|m4a|mp4|webm|wav)(\?|$)/i,r=>r.abort());
   await boot(p,{url:URL});
   if(KMUT)await p.evaluate(()=>{window.dqRingEl=()=>null});
-  await p.evaluate(()=>{window.__dqrV={v:S.visit,place:S.place}});
+  await p.evaluate(()=>{window.__dqrV={v:S.visit,place:S.place,people:(S.visit&&S.visit.people||[]).slice()}});
   const tapXY=async(x,y)=>{await p.touchscreen.tap(x,y)};
   const tapSel=async sel=>{const r=await p.evaluate(sel=>{const e=[...document.querySelectorAll(sel)].find(e=>{const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=='hidden'});if(!e)return null;const r=e.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const t=document.elementFromPoint(x,y);return{x,y,top:!!t&&(t===e||e.contains(t))}},sel);if(!r)return null;await tapXY(r.x,r.y);return r};
   const st=()=>p.evaluate(()=>{const M=document.getElementById('modal');const hid=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden').get.call(M);const R=kitRing.cur;
@@ -32,7 +32,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
   /* a card the GAME posts by itself (timer context, no tap) */
   const gameCard=t=>p.evaluate(t=>{setTimeout(()=>{Q.push({t,must:1,h:'<p>Có tin từ Nội vụ phủ.</p>',opts:[{n:'Đã rõ',fx:{},x:'',go:()=>{}}]});showModal()},0);return 1},t);
   const front=()=>p.evaluate(()=>{const R=kitRing.cur;if(!R)return null;const s=R.slots[KRING_MATH.front(R.rot,R.slots.length)];const r=s.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height*.45}});
-  const reopen=async()=>{await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}try{used=0}catch(e){}/* fixture: an act / card that ended the garden visit (left the place, buổi turned) — back to the same garden visit the boot made */try{if(window.__dqrV&&(S.visit!==window.__dqrV.v||S.place!==window.__dqrV.place)){S.place=window.__dqrV.place;S.visit=window.__dqrV.v;tab='act';render()}}catch(e){}/* a fresh khắc budget: her act never ends the buổi here (that unfocuses the ring by itself) */});await clean();await sleep(400);
+  const reopen=async()=>{await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}try{used=0}catch(e){}/* fixture: an act / card that ended the garden visit (left the place, buổi turned) — back to the same garden visit the boot made */try{if(window.__dqrV&&(S.visit!==window.__dqrV.v||S.place!==window.__dqrV.place)){S.place=window.__dqrV.place;S.visit=window.__dqrV.v;tab='act';render()}if(S.visit&&curPeople().filter(x=>kitRing.ringable(x)).length<3){S.visit.people=window.__dqrV.people.slice();render()}}catch(e){}/* the NPC day plan moved the people on as khắc passed: the boot's 6 consorts stand here again *//* a fresh khắc budget: her act never ends the buổi here (that unfocuses the ring by itself) */});await clean();await sleep(400);
    await p.evaluate(()=>{const P=curPeople();const i=P.findIndex(x=>kitRing.ringable(x));kitRing.open({mode:'person',people:P})});
    /* harness: a ring whose figures did not load in time (kitRing.open → null) is opened again (RV-193 / r2 saw boot-side timeouts) */
    for(let k=0;k<3;k++){const ok1=await p.waitForFunction(()=>kitRing.cur&&kitRing.cur.slots.length,null,{timeout:20000}).then(()=>true,()=>false);if(ok1)break;await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}kitRing.open({mode:'person',people:curPeople()})})}await sleep(1200)};
