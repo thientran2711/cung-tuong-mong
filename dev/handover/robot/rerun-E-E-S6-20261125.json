@@ -95894,5 +95894,6720 @@
   "row": "R6·greedy·4:56038910 (rerun on LIVE github.io, ipad)",
   "game": "github.io LIVE, ≈ 38 h wall (11-27 06:30Z start build 07fd4084f856 b16b4b93+; parked at b350 on the thêu-board stall; resumed 11-28 09:25Z on Pages 166bd0a3 (b ab73feec1114) with ckpt build0 synced → flag «mixed build»; ended 20:33Z); harness f65d019b then 97e55a45 at the end; packed save after the resume (≈ 0.35M), no quota error; no save rewind after the resume except 1 buổi at the resume itself",
   "audit": "VALID (natural Lãnh cung «Tuổi xuân qua đi» age 40 year 23, real taps, github.io) — COUNTED with flag «mixed build (pin-server resume)»"
+ },
+ {
+  "job": {
+   "id": "ES8-bd_san-skilled2-h",
+   "origin": "bd",
+   "road": "bd_san",
+   "pick": null,
+   "bot": "sens",
+   "seed": 1014930890,
+   "dev": "ipad",
+   "url": "https://thientran2711.github.io/cung-tuong-mong/"
+  },
+  "harness": {
+   "kind": "realtap",
+   "sha": "f65d019b",
+   "realtap": true,
+   "jsClicks": 0,
+   "deadButtons": 3,
+   "cap": null,
+   "stuck": 0,
+   "unstick": 32,
+   "slice": null,
+   "mgBackN": 249,
+   "mgBackQuitN": 0,
+   "builds": [
+    {
+     "s": "166bd0a3",
+     "b": "ab73feec1114",
+     "where": "start"
+    },
+    {
+     "s": "7be54246",
+     "b": "1ac67ee47871",
+     "where": "unstick reload"
+    }
+   ],
+   "build0": {
+    "s": "166bd0a3",
+    "b": "ab73feec1114",
+    "t": "2026-11-28T07:32Z",
+    "at": "2026-11-28T09:42:25.535Z"
+   },
+   "build": {
+    "s": "166bd0a3",
+    "b": "ab73feec1114",
+    "t": "2026-11-28T07:32Z"
+   },
+   "areaTaps": 21142,
+   "consoleErrN": 1478,
+   "ident": {
+    "name": "Mã Khê Nguyệt",
+    "org": "Công chúa Ba Tư hòa thân",
+    "born": -17,
+    "at": 1
+   },
+   "skipLayerTaps": 853,
+   "cardWay": 28,
+   "backdropTaps": 9,
+   "deadEndUnstick": 10,
+   "nocloseRetract": 11,
+   "infoTaps": 2446,
+   "mgReady": 270,
+   "mgMiss": 5026,
+   "boards": [
+    {
+     "at": 19663,
+     "buoi": 1265,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 19752,
+     "buoi": 1269,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 158,
+     "area": 0,
+     "s": 22,
+     "res": "8/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 19843,
+     "buoi": 1273,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 110,
+     "area": 0,
+     "s": 22,
+     "res": "8/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 19972,
+     "buoi": 1277,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 121,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 20025,
+     "buoi": 1278,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 29,
+     "area": 1,
+     "s": 31,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 20131,
+     "buoi": 1281,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 156,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 20212,
+     "buoi": 1285,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 115,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 20354,
+     "buoi": 1289,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 137,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 20457,
+     "buoi": 1293,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 20524,
+     "buoi": 1297,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 20732,
+     "buoi": 1309,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 20809,
+     "buoi": 1313,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 20891,
+     "buoi": 1317,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 107,
+     "area": 0,
+     "s": 21,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 21012,
+     "buoi": 1321,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 21197,
+     "buoi": 1333,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 21329,
+     "buoi": 1341,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 238,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 21378,
+     "buoi": 1345,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 191,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 21467,
+     "buoi": 1349,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 213,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 21556,
+     "buoi": 1353,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 21646,
+     "buoi": 1357,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 21811,
+     "buoi": 1365,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 29,
+     "area": 0,
+     "s": 29,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 21874,
+     "buoi": 1365,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 22180,
+     "buoi": 1381,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 22332,
+     "buoi": 1389,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 22383,
+     "buoi": 1393,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 227,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 22455,
+     "buoi": 1397,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 22549,
+     "buoi": 1401,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 22856,
+     "buoi": 1421,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 23042,
+     "buoi": 1433,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 23211,
+     "buoi": 1445,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 138,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 23307,
+     "buoi": 1453,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 217,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 23397,
+     "buoi": 1457,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 23486,
+     "buoi": 1461,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 23708,
+     "buoi": 1469,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 23837,
+     "buoi": 1473,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 160,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 23949,
+     "buoi": 1477,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 24094,
+     "buoi": 1481,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 166,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 24170,
+     "buoi": 1485,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 24337,
+     "buoi": 1493,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 88,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 24614,
+     "buoi": 1513,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 24866,
+     "buoi": 1529,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 25021,
+     "buoi": 1537,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 25369,
+     "buoi": 1557,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 25449,
+     "buoi": 1561,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 25563,
+     "buoi": 1568,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 25731,
+     "buoi": 1577,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 25826,
+     "buoi": 1581,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 116,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 25895,
+     "buoi": 1585,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 200,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 26005,
+     "buoi": 1589,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 191,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 26216,
+     "buoi": 1605,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 29,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 26291,
+     "buoi": 1609,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 184,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 26391,
+     "buoi": 1613,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 131,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 26458,
+     "buoi": 1617,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 214,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 26534,
+     "buoi": 1621,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 186,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 26624,
+     "buoi": 1625,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 26725,
+     "buoi": 1629,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 26912,
+     "buoi": 1637,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 26980,
+     "buoi": 1641,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 27141,
+     "buoi": 1649,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 27404,
+     "buoi": 1661,
+     "kind": "banh",
+     "layer": "#kg82",
+     "moves": 0,
+     "area": 33,
+     "s": 56,
+     "res": "0/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 27857,
+     "buoi": 1689,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 27930,
+     "buoi": 1693,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 28022,
+     "buoi": 1697,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 169,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 28131,
+     "buoi": 1701,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 28411,
+     "buoi": 1712,
+     "kind": "dauho",
+     "layer": "#kg82",
+     "moves": 0,
+     "area": 55,
+     "s": 98,
+     "res": "0/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 28501,
+     "buoi": 1713,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 28616,
+     "buoi": 1717,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 28749,
+     "buoi": 1721,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 28873,
+     "buoi": 1725,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 28962,
+     "buoi": 1729,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 139,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 29065,
+     "buoi": 1733,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 156,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 29241,
+     "buoi": 1741,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 29432,
+     "buoi": 1749,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 29560,
+     "buoi": 1757,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 213,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 29622,
+     "buoi": 1761,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 28,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 29757,
+     "buoi": 1769,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 29822,
+     "buoi": 1769,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 29913,
+     "buoi": 1773,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 29,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 29988,
+     "buoi": 1777,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 30091,
+     "buoi": 1781,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 30155,
+     "buoi": 1785,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 30495,
+     "buoi": 1805,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 138,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 30622,
+     "buoi": 1813,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 30733,
+     "buoi": 1817,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 30821,
+     "buoi": 1821,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 185,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 30920,
+     "buoi": 1825,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 131,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 31099,
+     "buoi": 1833,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 112,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 31211,
+     "buoi": 1837,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 31412,
+     "buoi": 1845,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 31618,
+     "buoi": 1857,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 198,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 31709,
+     "buoi": 1861,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 31949,
+     "buoi": 1869,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 32020,
+     "buoi": 1873,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 191,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 32093,
+     "buoi": 1877,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 32673,
+     "buoi": 1913,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 136,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 33442,
+     "buoi": 1973,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 151,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 33520,
+     "buoi": 1977,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 33598,
+     "buoi": 1981,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 33738,
+     "buoi": 1985,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 33930,
+     "buoi": 1997,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 34022,
+     "buoi": 2001,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 34193,
+     "buoi": 2013,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 194,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 34412,
+     "buoi": 2025,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 34542,
+     "buoi": 2029,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 34668,
+     "buoi": 2033,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 122,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 34913,
+     "buoi": 2041,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 35006,
+     "buoi": 2045,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 203,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 35093,
+     "buoi": 2049,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 190,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 35173,
+     "buoi": 2053,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 35352,
+     "buoi": 2061,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 28,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 35562,
+     "buoi": 2069,
+     "kind": "co",
+     "layer": "#kg82",
+     "moves": 5,
+     "area": 0,
+     "s": 6,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 35700,
+     "buoi": 2073,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 35773,
+     "buoi": 2077,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 144,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 36020,
+     "buoi": 2089,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 36131,
+     "buoi": 2093,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 36232,
+     "buoi": 2097,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 36425,
+     "buoi": 2105,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 36805,
+     "buoi": 2129,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 36933,
+     "buoi": 2133,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 37005,
+     "buoi": 2137,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 168,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 37495,
+     "buoi": 2177,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 188,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 37549,
+     "buoi": 2179,
+     "kind": "td_dung",
+     "layer": "#kg82",
+     "moves": 136,
+     "area": 0,
+     "s": 21,
+     "res": "0/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 37686,
+     "buoi": 2185,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 37813,
+     "buoi": 2193,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 38055,
+     "buoi": 2205,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 38387,
+     "buoi": 2221,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 38468,
+     "buoi": 2225,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 195,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 38544,
+     "buoi": 2229,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 156,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 38621,
+     "buoi": 2233,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 38926,
+     "buoi": 2249,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 39073,
+     "buoi": 2257,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 39235,
+     "buoi": 2265,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 39414,
+     "buoi": 2277,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 109,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 39528,
+     "buoi": 2281,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 39840,
+     "buoi": 2293,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 39960,
+     "buoi": 2297,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 22,
+     "area": 0,
+     "s": 26,
+     "res": "8/10 raw 9.33",
+     "raw": 9.333333333333334
+    },
+    {
+     "at": 40054,
+     "buoi": 2301,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 40226,
+     "buoi": 2309,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 40340,
+     "buoi": 2313,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 40419,
+     "buoi": 2317,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 40685,
+     "buoi": 2333,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 194,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 40807,
+     "buoi": 2341,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 41101,
+     "buoi": 2361,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 171,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 41379,
+     "buoi": 2373,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 41434,
+     "buoi": 2377,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 41829,
+     "buoi": 2397,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 203,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 41931,
+     "buoi": 2401,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 42011,
+     "buoi": 2405,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 204,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 42070,
+     "buoi": 2409,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 42142,
+     "buoi": 2413,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 177,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 42332,
+     "buoi": 2421,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 42544,
+     "buoi": 2433,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 211,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 42747,
+     "buoi": 2445,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 157,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 42828,
+     "buoi": 2449,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 43060,
+     "buoi": 2457,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 143,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 43674,
+     "buoi": 2497,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 189,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 43800,
+     "buoi": 2505,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 208,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 43867,
+     "buoi": 2509,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 142,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 44015,
+     "buoi": 2516,
+     "kind": "duho",
+     "layer": "#kg82",
+     "moves": 12,
+     "area": 0,
+     "s": 24,
+     "res": "6/10 raw 7.25",
+     "raw": 7.25
+    },
+    {
+     "at": 44056,
+     "buoi": 2517,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 44120,
+     "buoi": 2521,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 44198,
+     "buoi": 2525,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 44258,
+     "buoi": 2529,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 44340,
+     "buoi": 2533,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 149,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 44432,
+     "buoi": 2537,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 141,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 44555,
+     "buoi": 2541,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 226,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 44615,
+     "buoi": 2545,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 44776,
+     "buoi": 2553,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 45074,
+     "buoi": 2569,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 45520,
+     "buoi": 2597,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 154,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 45600,
+     "buoi": 2601,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 179,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 45661,
+     "buoi": 2605,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 203,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 45809,
+     "buoi": 2613,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 194,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 45879,
+     "buoi": 2617,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 46059,
+     "buoi": 2625,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 46151,
+     "buoi": 2629,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 46366,
+     "buoi": 2637,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 46497,
+     "buoi": 2645,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 206,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 46556,
+     "buoi": 2649,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 202,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 46645,
+     "buoi": 2657,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 179,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 46814,
+     "buoi": 2665,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 46963,
+     "buoi": 2669,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 47097,
+     "buoi": 2673,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 28,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 47336,
+     "buoi": 2685,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 47420,
+     "buoi": 2689,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 47883,
+     "buoi": 2729,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 47942,
+     "buoi": 2733,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 236,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 48334,
+     "buoi": 2757,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 48421,
+     "buoi": 2761,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 137,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 48577,
+     "buoi": 2769,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 27,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 48680,
+     "buoi": 2773,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 48797,
+     "buoi": 2777,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 48853,
+     "buoi": 2781,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 208,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 48913,
+     "buoi": 2785,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 49018,
+     "buoi": 2789,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 49097,
+     "buoi": 2793,
+     "kind": "hat",
+     "layer": "#kg82",
+     "moves": 149,
+     "area": 0,
+     "s": 22,
+     "res": "9/10 raw 0.00",
+     "raw": 0
+    },
+    {
+     "at": 49162,
+     "buoi": 2797,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 24,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 49270,
+     "buoi": 2801,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 49426,
+     "buoi": 2809,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 25,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    },
+    {
+     "at": 49712,
+     "buoi": 2821,
+     "kind": "mua",
+     "layer": "#kg82",
+     "moves": 24,
+     "area": 0,
+     "s": 26,
+     "res": "9/10 raw 10.00",
+     "raw": 10
+    }
+   ],
+   "boardN": 249,
+   "mgPeekTaps": 20076,
+   "boardTaps": 20076,
+   "mgBackWhy": [
+    {
+     "at": 44120,
+     "buoi": 2521,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 44198,
+     "buoi": 2525,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 44258,
+     "buoi": 2529,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 44340,
+     "buoi": 2533,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 44432,
+     "buoi": 2537,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 44555,
+     "buoi": 2541,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 44615,
+     "buoi": 2545,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 44776,
+     "buoi": 2553,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 45074,
+     "buoi": 2569,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 45520,
+     "buoi": 2597,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 45600,
+     "buoi": 2601,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 45661,
+     "buoi": 2605,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 45809,
+     "buoi": 2613,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 45879,
+     "buoi": 2617,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 46059,
+     "buoi": 2625,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 46151,
+     "buoi": 2629,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 46366,
+     "buoi": 2637,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 46497,
+     "buoi": 2645,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 46556,
+     "buoi": 2649,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 46645,
+     "buoi": 2657,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 46814,
+     "buoi": 2665,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 46963,
+     "buoi": 2669,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 47097,
+     "buoi": 2673,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 47336,
+     "buoi": 2685,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 47421,
+     "buoi": 2689,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 47883,
+     "buoi": 2729,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 47942,
+     "buoi": 2733,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 48334,
+     "buoi": 2757,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 48421,
+     "buoi": 2761,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 48577,
+     "buoi": 2769,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 48680,
+     "buoi": 2773,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 48797,
+     "buoi": 2777,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 48853,
+     "buoi": 2781,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 48913,
+     "buoi": 2785,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 49018,
+     "buoi": 2789,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 49097,
+     "buoi": 2793,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 49162,
+     "buoi": 2797,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 49270,
+     "buoi": 2801,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 49426,
+     "buoi": 2809,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    },
+    {
+     "at": 49712,
+     "buoi": 2821,
+     "ph": "result",
+     "res": true,
+     "long": false,
+     "btns": [
+      "Quay lại"
+     ]
+    }
+   ],
+   "dlgClose": 986,
+   "dlgScroll": 530,
+   "scrolls": 880,
+   "nextNoTurn": 66,
+   "loops": 22,
+   "dressPut": 163,
+   "mgQuickSkipped": 723,
+   "bareCovered": 352,
+   "bareCoveredBy": {
+    "div#kdaytc.on over div#rtoast.rtoast.karesult.sure": 1,
+    "div#kdaytc over img#mefig.kfxon.j59sz": 2,
+    "div#kdaytc over section#panel.panel.kpane": 2,
+    "div#kdaytc over div#rtoast.rtoast.karesult.sure": 1,
+    "div#kdaytc over button.k3r.kasr": 1,
+    "not on the layer scanned": 315,
+    "top changed div.kscrv-l → div.kne.kne-beat": 6,
+    "div.kne.kne-beat over section#panel.panel.kpane.kpfr": 8,
+    "div.kne.kne-beat over button.mspot.sm": 1,
+    "top changed div.kscrv-l → div.kbk-cv": 5,
+    "div.kscrv-l over section#panel.panel.kpane": 1,
+    "div.kbk-cv over button.mspot.mzone": 1,
+    "div.kbk-cv over section#panel.panel": 1,
+    "div.kbk-cv over section#panel.panel.kpane.kpfr": 1,
+    "div.kne.kne-beat over section#panel.panel.kpane": 3,
+    "div.kne.kne-beat over button.mspot.mzone": 1,
+    "div.kbk-cv over section#panel.panel.kpane": 2
+   },
+   "kfocVisits": 67,
+   "skipCoverTaps": 33,
+   "saveStale": [
+    {
+     "at": 1003,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 50,
+     "liveClk": "1.4.0.1",
+     "chars": 84820,
+     "err": null
+    },
+    {
+     "at": 3039,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 150,
+     "liveClk": "2.12.1.1",
+     "chars": 119039,
+     "err": null
+    },
+    {
+     "at": 4664,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 250,
+     "liveClk": "2.20.2.0",
+     "chars": 141909,
+     "err": null
+    },
+    {
+     "at": 6145,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 350,
+     "liveClk": "3.29.0.0",
+     "chars": 179665,
+     "err": null
+    },
+    {
+     "at": 7607,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 450,
+     "liveClk": "4.37.1.0",
+     "chars": 193472,
+     "err": null
+    },
+    {
+     "at": 8917,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 550,
+     "liveClk": "4.45.2.0",
+     "chars": 205710,
+     "err": null
+    },
+    {
+     "at": 10312,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 650,
+     "liveClk": "5.54.0.0",
+     "chars": 222544,
+     "err": null
+    },
+    {
+     "at": 11966,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 750,
+     "liveClk": "6.62.1.0",
+     "chars": 226062,
+     "err": null
+    },
+    {
+     "at": 13234,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 850,
+     "liveClk": "7.70.2.0",
+     "chars": 235298,
+     "err": null
+    },
+    {
+     "at": 14478,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 950,
+     "liveClk": "7.79.0.0",
+     "chars": 244912,
+     "err": null
+    },
+    {
+     "at": 15867,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 1050,
+     "liveClk": "8.87.1.0",
+     "chars": 250664,
+     "err": null
+    },
+    {
+     "at": 17548,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 1150,
+     "liveClk": "9.95.2.0",
+     "chars": 253448,
+     "err": null
+    },
+    {
+     "at": 19312,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 1250,
+     "liveClk": "9.104.0.0",
+     "chars": 266288,
+     "err": null
+    },
+    {
+     "at": 21469,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 1350,
+     "liveClk": "10.112.1.0",
+     "chars": 274075,
+     "err": null
+    },
+    {
+     "at": 23251,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 1450,
+     "liveClk": "11.120.2.0",
+     "chars": 283265,
+     "err": null
+    },
+    {
+     "at": 25211,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 1550,
+     "liveClk": "11.129.0.0",
+     "chars": 286049,
+     "err": null
+    },
+    {
+     "at": 27147,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 1650,
+     "liveClk": "12.137.1.0",
+     "chars": 292249,
+     "err": null
+    },
+    {
+     "at": 29433,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 1750,
+     "liveClk": "13.145.2.0",
+     "chars": 299423,
+     "err": null
+    },
+    {
+     "at": 31468,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 1850,
+     "liveClk": "14.154.0.0",
+     "chars": 302837,
+     "err": null
+    },
+    {
+     "at": 33055,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 1950,
+     "liveClk": "14.162.1.0",
+     "chars": 310049,
+     "err": null
+    },
+    {
+     "at": 35095,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 2050,
+     "liveClk": "15.170.2.0",
+     "chars": 316760,
+     "err": null
+    },
+    {
+     "at": 37163,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 2150,
+     "liveClk": "16.179.0.0",
+     "chars": 321759,
+     "err": null
+    },
+    {
+     "at": 38930,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 2250,
+     "liveClk": "16.187.1.0",
+     "chars": 332383,
+     "err": null
+    },
+    {
+     "at": 40932,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 2350,
+     "liveClk": "17.195.2.0",
+     "chars": 343524,
+     "err": null
+    },
+    {
+     "at": 42845,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 2450,
+     "liveClk": "18.204.0.0",
+     "chars": 357559,
+     "err": null
+    },
+    {
+     "at": 44688,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 2550,
+     "liveClk": "18.212.1.0",
+     "chars": 365576,
+     "err": null
+    },
+    {
+     "at": 46558,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 2650,
+     "liveClk": "19.220.2.0",
+     "chars": 369988,
+     "err": null
+    },
+    {
+     "at": 48202,
+     "stored": null,
+     "storedClk": "unreadable",
+     "live": 2750,
+     "liveClk": "20.229.0.0",
+     "chars": 378808,
+     "err": null
+    }
+   ],
+   "closeOwnLayer": 15,
+   "kipScroll": 16,
+   "deadChecks": 18,
+   "deadCheckDefer": 6,
+   "deadCheckMs": 56828,
+   "pinUrl": "http://127.0.0.1:8892/",
+   "autoServe": [
+    {
+     "at": "2026-11-28T10:39:37.249Z",
+     "where": "unstick reload",
+     "from": "1ac67ee47871",
+     "to": "http://127.0.0.1:8892/",
+     "carried": 20
+    }
+   ],
+   "kipGo": 1,
+   "noHitScroll": 9,
+   "taps": 34847
+  },
+  "life": {
+   "id": "Xuất gia",
+   "type": "end",
+   "fate": "Xuất gia làm ni cô",
+   "death": false,
+   "age": 37,
+   "year": 20,
+   "rank": 0,
+   "card": [],
+   "duringArea": false,
+   "lastTaps": [
+    ".dlg «Bạc» «Lui»",
+    "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»",
+    "page «Ngọc Thanh các · Ở đây còn 1 người.» «Hành sự»",
+    "page «Ngọc Thanh các · Ở đây còn 1 người.» «Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngnhẹ: Nghỉ ngơi »",
+    ".dlg «Nghỉ ngơi» «Nghỉ ngơi một lát · nhẹRất vữngTốn1 khắcThànhSức +»",
+    "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»",
+    "page «Ngọc Thanh các · Ở đây còn 2 người.» «Nghỉ ngơiNghỉ ngơiDưỡng nhanRất vữngNgọc trai nghi»",
+    "page «Ngọc Thanh các · Ở đây còn 3 người.» «Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngnhẹ: Nghỉ ngơi »",
+    ".dlg «Nghỉ ngơi» «Nghỉ ngơi dưỡng sức · vừaRất vữngTốn1 khắc·Bạc 3Th»",
+    ".kmov «Ta biết rồi»",
+    ".kmov «Ta biết rồi»",
+    "page «Ngọc Thanh các · Ở đây còn 3 người.» «Sang ngày mới»"
+   ]
+  },
+  "exitPick": null,
+  "bugs": [
+   {
+    "k": "game|softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Một ánh mắt)",
+    "type": "game",
+    "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Một ánh mắt)",
+    "n": 3,
+    "at": 287,
+    "shot": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/noturn-1.png",
+    "dump": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/noturn-1-dump.json",
+    "S": {
+     "dead": false,
+     "y": 1,
+     "t": 0,
+     "w": 2,
+     "b": 3,
+     "age": 18,
+     "rank": 2,
+     "name": "Mã Khê Nguyệt",
+     "org": "Công chúa Ba Tư hòa thân",
+     "kend": "",
+     "fate": ""
+    },
+    "trace": [
+     ".dlg «Việc của kẻ hầu» «Thưởng vì làm việc chăm chỉTốnBạc 10Đượcthiện cảm »",
+     ".dlg «Việc của kẻ hầu» «Chọn lá này»",
+     ".dlg «Lời ra tiếng vào» «Nhẫn nhịnTốnkhôngĐượcgiữ tiếng hiền đức,Mấtngười t»",
+     ".dlg «Lời ra tiếng vào» «Tùy duyênĐáp lạiTốnSức 2Thànhđáp khéo thì Danh +, »",
+     ".dlg «Lời ra tiếng vào» «Cười trừTốnkhôngĐượccho qua, không đổi gìGợi ýcho »",
+     ".dlg «Lời ra tiếng vào» «Cười trừTốnkhôngĐượccho qua, không đổi gìGợi ýcho »",
+     ".dlg «Lời ra tiếng vào» «Chọn lá này»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 5 ngườ» «Xem đủ trong Sổ ghi»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 5 ngườ» «Thái hậu 9»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 5 ngườ» «Sang buổi»",
+     ".dlg «Áo trái mùa» «Lui»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Hôm nay mặt mộc»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Quẻ Hạ hạ (Hung)»",
+     ".dlg «Quẻ Hạ hạ · Hung» «Lui»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Sang buổi»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Giao tình»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «sương đêm»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Sang ngày mới»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Sang ngày mới»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Sang ngày mới»"
+    ]
+   },
+   {
+    "k": "game|softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Kẻ hầu xin)",
+    "type": "game",
+    "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Kẻ hầu xin)",
+    "n": 1,
+    "at": 452,
+    "shot": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/noturn-2.png",
+    "dump": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/noturn-2-dump.json",
+    "S": {
+     "dead": false,
+     "y": 1,
+     "t": 1,
+     "w": 1,
+     "b": 3,
+     "age": 18,
+     "rank": 2,
+     "name": "Mã Khê Nguyệt",
+     "org": "Công chúa Ba Tư hòa thân",
+     "kend": "",
+     "fate": ""
+    },
+    "trace": [
+     ".dlg «Lễ Phật đản» «Ngồi tụng kinh cùng Tần Đoan Mộc Nhã NinhTốnSức 5Đ»",
+     ".dlg «Lễ Phật đản» «Chọn lá này»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 5 ngườ» «Xem đủ trong Sổ ghi»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 5 ngườ» «Lịch tháng»",
+     ".dlg «Lịch tháng» «mồng 3: Nguyệt tín»",
+     ".dlg «Lịch tháng» «ngày 11»",
+     ".dlg «Lịch tháng» «ngày 26»",
+     ".dlg «Lịch tháng» «mồng 1: Lĩnh bổng lộc · Nội vụ phủ phát đồ»",
+     ".dlg «Lịch tháng» «Lui»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 5 ngườ» «Sang buổi»",
+     ".dlg «Phụ tuyến · Tân quân lập uy · Chương 1 · Hồi 1/2» «Có cơKhuyên ngài dựa vào lớp quan trẻ ở Hàn lâm vi»",
+     ".dlg «Phụ tuyến · Tân quân lập uy · Chương 1 · Hồi 1/2» «Có cơKhuyên ngài dựa vào lớp quan trẻ ở Hàn lâm vi»",
+     ".dlg «Phụ tuyến · Tân quân lập uy · Chương 1 · Hồi 1/2» «Có cơKhuyên ngài dựa vào lớp quan trẻ ở Hàn lâm vi»",
+     ".dlg «Phụ tuyến · Tân quân lập uy · Chương 1 · Hồi 1/2» «Khuyên ngài nhẫn nại chờ thờiTốnkhôngĐượcSủng +, Đ»",
+     ".dlg «Phụ tuyến · Tân quân lập uy · Chương 1 · Hồi 1/2» «Khuyên ngài nhẫn nại chờ thờiTốnkhôngĐượcSủng +, Đ»",
+     ".dlg «Phụ tuyến · Tân quân lập uy · Chương 1 · Hồi 1/2» «Chọn lá này»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Xem đủ trong Sổ ghi»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Sang ngày mới»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Sang ngày mới»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Sang ngày mới»"
+    ]
+   },
+   {
+    "k": "game|SAVE STALE: the stored save stopped following the live game (no setItem error seen)",
+    "type": "game",
+    "msg": "SAVE STALE: the stored save stopped following the live game (no setItem error seen)",
+    "n": 28,
+    "at": 1003,
+    "line": "SAVE STALE stored b<1 live b50 chars 84820"
+   },
+   {
+    "k": "game|item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
+    "type": "game",
+    "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
+    "n": 2,
+    "at": 1746,
+    "screen": ".kscn"
+   },
+   {
+    "k": "game|softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Việc của kẻ hầu)",
+    "type": "game",
+    "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Việc của kẻ hầu)",
+    "n": 2,
+    "at": 3319,
+    "shot": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/noturn-3.png",
+    "dump": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/noturn-3-dump.json",
+    "S": {
+     "dead": false,
+     "y": 2,
+     "t": 13,
+     "w": 2,
+     "b": 3,
+     "age": 19,
+     "rank": 1,
+     "name": "Mã Khê Nguyệt",
+     "org": "Công chúa Ba Tư hòa thân",
+     "kend": "",
+     "fate": ""
+    },
+    "trace": [
+     ".dlg «Việc khó xử» «Rất vữngKêu oan, xin tra người đưa quàTốnkhôngThàn»",
+     ".dlg «Việc khó xử» «Rất vữngKêu oan, xin tra người đưa quàTốnkhôngThàn»",
+     ".dlg «Việc khó xử» «Rất vữngKêu oan, xin tra người đưa quàTốnkhôngThàn»",
+     ".dlg «Việc khó xử» «Đẩy tội cho cung nữTốnkhôngĐượcthoát nạn ngay, khỏ»",
+     ".dlg «Việc khó xử» «Nhờ Thái hậu đứng raTốnkhôngĐượcthoát nạn ngay, kh»",
+     ".dlg «Việc khó xử» «Nhờ Thái hậu đứng raTốnkhôngĐượcthoát nạn ngay, kh»",
+     ".dlg «Việc khó xử» «Chọn lá này»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 3 ngườ» «Xem đủ trong Sổ ghi»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 3 ngườ» «Chọn chính mình»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 3 ngườ» «Sang buổi»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Cung nữ thân tín tam đẳngHàm Tiếu»",
+     "GONE Tài nghệ",
+     ".kfoc «Mưu kế 1/1»",
+     ".kfoc «Dò la tin tức · Tốn 1 khắc»",
+     ".kfoc «Dò la tin tức · Tốn 1 khắc»",
+     ".dlg «Dò la tin tức» «Nghe ngóng chung · nhẹRất vữngTốn1 khắc·chờ 2 khắc»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Xem đủ trong Sổ ghi»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Sang ngày mới»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Sang ngày mới»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Sang ngày mới»"
+    ]
+   },
+   {
+    "k": "game|softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Nghe đồn)",
+    "type": "game",
+    "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Nghe đồn)",
+    "n": 3,
+    "at": 3667,
+    "shot": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/noturn-4.png",
+    "dump": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/noturn-4-dump.json",
+    "S": {
+     "dead": false,
+     "y": 2,
+     "t": 14,
+     "w": 2,
+     "b": 3,
+     "age": 19,
+     "rank": 1,
+     "name": "Mã Khê Nguyệt",
+     "org": "Công chúa Ba Tư hòa thân",
+     "kend": "",
+     "fate": ""
+    },
+    "trace": [
+     ".dlg «Ta bắt gặp» «VữngNghe lénTốn1 khắcThànhbiết rõ nàng ta phát chẩ»",
+     ".dlg «Ta bắt gặp» «VữngNghe lénTốn1 khắcThànhbiết rõ nàng ta phát chẩ»",
+     ".dlg «Ta bắt gặp» «VữngNghe lénTốn1 khắcThànhbiết rõ nàng ta phát chẩ»",
+     ".dlg «Ta bắt gặp» «VữngNghe lénTốn1 khắcThànhbiết rõ nàng ta phát chẩ»",
+     ".dlg «Ta bắt gặp» «Thôi, lui về cungTốn2 khắc đi đườngĐượcta lui về c»",
+     ".dlg «Ta bắt gặp» «VữngNghe lénTốn1 khắcThànhbiết rõ nàng ta phát chẩ»",
+     ".dlg «Ta bắt gặp» «Mặc kệTốnkhôngĐượcSức ++·giữ sứcGhi chúkhông dính »",
+     ".dlg «Ta bắt gặp» «Thôi, lui về cungTốn2 khắc đi đườngĐượcta lui về c»",
+     ".dlg «Ta bắt gặp» «Thôi, lui về cungTốn2 khắc đi đườngĐượcta lui về c»",
+     ".dlg «Ta bắt gặp» «Thôi, lui về cungTốn2 khắc đi đườngĐượcta lui về c»",
+     ".dlg «Ta bắt gặp» «Mặc kệTốnkhôngĐượcSức ++·giữ sứcGhi chúkhông dính »",
+     ".dlg «Ta bắt gặp» «Mặc kệTốnkhôngĐượcSức ++·giữ sứcGhi chúkhông dính »",
+     ".dlg «Ta bắt gặp» «Chọn lá này»",
+     "page «Càn Ninh cung · Ở đây còn 5 người. Càn Ninh cung: » «Sang buổi»",
+     ".dlg «Ra ngoài khi mặc trung y?» «Ở lạiTốnkhôngĐượckhôngGhi chú(thay y phục trong Tư»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Xem đủ trong Sổ ghi»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Mưu hại 1»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Sang ngày mới»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Sang ngày mới»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Sang ngày mới»"
+    ]
+   },
+   {
+    "k": "game|softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Có người đến)",
+    "type": "game",
+    "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Có người đến)",
+    "n": 11,
+    "at": 4640,
+    "shot": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/noturn-5.png",
+    "dump": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/noturn-5-dump.json",
+    "S": {
+     "dead": false,
+     "y": 2,
+     "t": 20,
+     "w": 1,
+     "b": 3,
+     "age": 19,
+     "rank": 1,
+     "name": "Mã Khê Nguyệt",
+     "org": "Công chúa Ba Tư hòa thân",
+     "kend": "",
+     "fate": ""
+    },
+    "trace": [
+     ".dlg «Tin báo» «Để ta xemTốnkhôngĐượckhông»",
+     ".mapsc «Ty sở, 8 bóng, chạm để xem gần»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» «Sang buổi»",
+     ".dlg «Việc khó xử» «Không dính vàoTốnkhôngĐượckhôngGợi ýkhông được mất»",
+     ".dlg «Việc khó xử» «Không dính vàoTốnkhôngĐượckhôngGợi ýkhông được mất»",
+     ".dlg «Việc khó xử» «Góp bạc, giấu cả thẻ nàng taTốnBạc 30Đượctuần này »",
+     ".dlg «Việc khó xử» «Mách Gia tần La Doanh NguyệtTốnkhôngĐượcGia tần La»",
+     ".dlg «Việc khó xử» «Góp bạc, giấu cả thẻ nàng taTốnBạc 30Đượctuần này »",
+     ".dlg «Việc khó xử» «Không dính vàoTốnkhôngĐượckhôngGợi ýkhông được mất»",
+     ".dlg «Việc khó xử» «Góp bạc, giấu cả thẻ nàng taTốnBạc 30Đượctuần này »",
+     ".dlg «Việc khó xử» «Chọn lá này»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 3 ngườ» «Hậu cung»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 3 ngườ» «Cung nhân»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 3 ngườ» «Sang buổi»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Cung nhân»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Có thaiRất thấp»",
+     ".dlg «Có thai: Rất thấp» «Lui»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Sang ngày mới»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Sang ngày mới»",
+     "page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» «Sang ngày mới»"
+    ]
+   },
+   {
+    "k": "stuck|no-clock loop: 150 taps without a clock step on page «Ngọc Thanh các · Ở đây còn 1 người.»",
+    "type": "stuck",
+    "msg": "no-clock loop: 150 taps without a clock step on page «Ngọc Thanh các · Ở đây còn 1 người.»",
+    "n": 1,
+    "at": 11732,
+    "shot": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/loop-11.png",
+    "dump": null,
+    "S": {
+     "dead": false,
+     "y": 6,
+     "t": 61,
+     "w": 1,
+     "b": 3,
+     "age": 23,
+     "rank": 0,
+     "name": "Mã Khê Nguyệt",
+     "org": "Công chúa Ba Tư hòa thân",
+     "kend": "",
+     "fate": ""
+    },
+    "buttons": [
+     "Ô lưu",
+     "Xem bản thân",
+     "Sắc99Tài51Tâm cơ67Đức20Danh3Sủng0",
+     "Bạc11Sức85/98",
+     "Buổi tối, còn 4 khắc",
+     "Phong hàn · nhẹ",
+     "Hôm nay mặt mộc",
+     "đom đóm",
+     "Quẻ Thượng (Sức khỏe)",
+     "Tâm trạngBình thản+14",
+     "Về phòng, Ngọc Thanh các",
+     "Tin báo"
+    ],
+    "trace": [
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Thông tin»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Cung nữ thân tín tam đẳngTư Kỳ»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Phong hàn · nhẹ»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Túi thơm»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Hành sự»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Phong hàn · nhẹ»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Dư đồ»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Tin báo»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Về phòng, Ngọc Thanh các»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Lẻn vào Rất vững3 khắc · bắt: Danh -12»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Lẻn vào Rất vững3 khắc · bắt: Danh -12»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Lẻn vào Rất vững3 khắc · bắt: Danh -12»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Lẻn vào Rất vững3 khắc · bắt: Danh -12»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Lẻn vào Rất vững3 khắc · bắt: Danh -19»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Lẻn vào Rất vững3 khắc · bắt: Danh -19»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Lẻn vào Rất vững3 khắc · bắt: Danh -19»"
+    ],
+    "next": {
+     "dis": true,
+     "q": 4,
+     "mg": false,
+     "qt": [
+      "Tin báo",
+      "Lịch tháng",
+      "Tin chờ người sai đi",
+      "Có người đến"
+     ],
+     "t": "Chờ tin"
+    }
+   },
+   {
+    "k": "game|softlock: «Chờ tin» disabled with no dialog on screen (dialog queue Q=4: Tin báo / Lịch tháng / Tin chờ người sai đi / Có người đến)",
+    "type": "game",
+    "msg": "softlock: «Chờ tin» disabled with no dialog on screen (dialog queue Q=4: Tin báo / Lịch tháng / Tin chờ người sai đi / Có người đến)",
+    "n": 1,
+    "at": 11732,
+    "shot": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/loop-11.png",
+    "S": {
+     "dead": false,
+     "y": 6,
+     "t": 61,
+     "w": 1,
+     "b": 3,
+     "age": 23,
+     "rank": 0,
+     "name": "Mã Khê Nguyệt",
+     "org": "Công chúa Ba Tư hòa thân",
+     "kend": "",
+     "fate": ""
+    }
+   },
+   {
+    "k": "game|softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=2: Xét phẩm cuối tháng · Thường tại / Có người đến)",
+    "type": "game",
+    "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=2: Xét phẩm cuối tháng · Thường tại / Có người đến)",
+    "n": 1,
+    "at": 17580,
+    "shot": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/noturn-12.png",
+    "dump": null,
+    "S": {
+     "dead": false,
+     "y": 9,
+     "t": 95,
+     "w": 2,
+     "b": 3,
+     "age": 26,
+     "rank": 0,
+     "name": "Mã Khê Nguyệt",
+     "org": "Công chúa Ba Tư hòa thân",
+     "kend": "",
+     "fate": ""
+    },
+    "trace": [
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»",
+     ".dlg «Chuyện trong cung» «Gửi bạc về nhàTốnBạc 20ĐượcĐức ++, nhà yên lòngGợi»",
+     ".dlg «Chuyện trong cung» «Viết thư an ủiTốnSức 2ĐượcĐức +, Tài +Gợi ýĐức +, »",
+     ".dlg «Chuyện trong cung» «Khó lườngXin Hoàng thượng ân điểnTốnkhôngThànhÂn t»",
+     ".dlg «Chuyện trong cung» «Gửi bạc về nhàTốnBạc 20ĐượcĐức ++, nhà yên lòngGợi»",
+     ".dlg «Chuyện trong cung» «Gửi bạc về nhàTốnBạc 20ĐượcĐức ++, nhà yên lòngGợi»",
+     ".dlg «Chuyện trong cung» «Chọn lá này»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»",
+     "page «Ngọc Thanh các · Ở đây còn 3 người.» «Cung nữ thân tín tam đẳngTư Kỳ»",
+     ".kfoc «Đi lại 0/1»",
+     ".kfoc «Đi lại 0/1»",
+     ".kfoc «Mưu kế 1/1»",
+     ".kfoc «Lui»",
+     "page «Ngọc Thanh các · Ở đây còn 3 người.» «Sang buổi»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xét phẩmthiếu 5»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Quẻ Thượng (Danh)»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»",
+     "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
+    ]
+   }
+  ],
+  "dead": [
+   {
+    "k": "DEAD BUTTON",
+    "screen": ".mapsc",
+    "label": "Phật đường1 bóng",
+    "cover": "button.k3r.kasr in #kshR",
+    "shot": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/dead-ipad-1795881570309.png",
+    "dev": "ipad",
+    "at": 22630,
+    "S": {
+     "dead": false,
+     "y": 10,
+     "t": 117,
+     "w": 0,
+     "b": 1,
+     "age": 27,
+     "rank": 0,
+     "name": "Mã Khê Nguyệt",
+     "org": "Công chúa Ba Tư hòa thân",
+     "kend": "",
+     "fate": ""
+    }
+   },
+   {
+    "k": "DEAD BUTTON",
+    "screen": ".mapsc",
+    "label": "Trường Môn viện3 bóng",
+    "cover": "button.k3r.kasr in #kshR",
+    "shot": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/dead-ipad-1795907242066.png",
+    "dev": "ipad",
+    "at": 48302,
+    "S": {
+     "dead": false,
+     "y": 20,
+     "t": 229,
+     "w": 1,
+     "b": 3,
+     "age": 37,
+     "rank": 0,
+     "name": "Mã Khê Nguyệt",
+     "org": "Công chúa Ba Tư hòa thân",
+     "kend": "",
+     "fate": ""
+    }
+   },
+   {
+    "k": "DEAD BUTTON",
+    "screen": ".mapsc",
+    "label": "Trường Môn viện2 bóng",
+    "cover": "button.k3r.kasr in #kshR",
+    "shot": "/home/user/wt/out/run/shots-ES8-bd_san-skilled2-h/dead-ipad-1795907287648.png",
+    "dev": "ipad",
+    "at": 48347,
+    "S": {
+     "dead": false,
+     "y": 20,
+     "t": 229,
+     "w": 2,
+     "b": 0,
+     "age": 37,
+     "rank": 0,
+     "name": "Mã Khê Nguyệt",
+     "org": "Công chúa Ba Tư hòa thân",
+     "kend": "",
+     "fate": ""
+    }
+   }
+  ],
+  "buoi": 2833,
+  "steps": 43471,
+  "status": [
+   "STATUS ES8-bd_san-skilled2-h · buổi 177 · year 2 · rank 1 · bugs 5 · stuck 0 · dead buttons 0",
+   "STATUS ES8-bd_san-skilled2-h · buổi 421 · year 4 · rank 1 · bugs 7 · stuck 0 · dead buttons 0",
+   "STATUS ES8-bd_san-skilled2-h · buổi 683 · year 5 · rank 1 · bugs 7 · stuck 0 · dead buttons 0",
+   "STATUS ES8-bd_san-skilled2-h · buổi 942 · year 7 · rank 0 · bugs 9 · stuck 0 · dead buttons 0",
+   "STATUS ES8-bd_san-skilled2-h · buổi 1178 · year 9 · rank 0 · bugs 10 · stuck 0 · dead buttons 0",
+   "STATUS ES8-bd_san-skilled2-h · buổi 1357 · year 10 · rank 0 · bugs 10 · stuck 0 · dead buttons 0",
+   "STATUS ES8-bd_san-skilled2-h · buổi 1550 · year 11 · rank 0 · bugs 10 · stuck 0 · dead buttons 1",
+   "STATUS ES8-bd_san-skilled2-h · buổi 1724 · year 13 · rank 0 · bugs 10 · stuck 0 · dead buttons 1",
+   "STATUS ES8-bd_san-skilled2-h · buổi 1897 · year 14 · rank 0 · bugs 10 · stuck 0 · dead buttons 1",
+   "STATUS ES8-bd_san-skilled2-h · buổi 2089 · year 15 · rank 0 · bugs 10 · stuck 0 · dead buttons 1",
+   "STATUS ES8-bd_san-skilled2-h · buổi 2285 · year 17 · rank 0 · bugs 10 · stuck 0 · dead buttons 1",
+   "STATUS ES8-bd_san-skilled2-h · buổi 2466 · year 18 · rank 0 · bugs 10 · stuck 0 · dead buttons 1",
+   "STATUS ES8-bd_san-skilled2-h · buổi 2665 · year 19 · rank 0 · bugs 10 · stuck 0 · dead buttons 1"
+  ],
+  "offers": [
+   {
+    "buoi": 26,
+    "y": 1,
+    "rank": 2,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Lưu Lạc Y»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 26,
+    "y": 1,
+    "rank": 2,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Lưu Lạc Y»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 184)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 26,
+    "y": 1,
+    "rank": 2,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Lưu Lạc Y»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 26,
+    "y": 1,
+    "rank": 2,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Lưu Lạc Y»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 26,
+    "y": 1,
+    "rank": 2,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Lưu Lạc Y»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 39,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Lưu Thư Dao»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 39,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Lưu Thư Dao»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 219)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 39,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Lưu Thư Dao»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 39,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Lưu Thư Dao»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 39,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Lưu Thư Dao»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 74,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Hiền phi Lưu Thư Dao»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 74,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Hiền phi Lưu Thư Dao»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 250)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 74,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Hiền phi Lưu Thư Dao»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 74,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Hiền phi Lưu Thư Dao»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 74,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Hiền phi Lưu Thư Dao»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 87,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thục hoàng quý phi Đào Ngọc Chiêu»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 87,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thục hoàng quý phi Đào Ngọc Chiêu»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 147)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 87,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thục hoàng quý phi Đào Ngọc Chiêu»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 87,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thục hoàng quý phi Đào Ngọc Chiêu»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 87,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thục hoàng quý phi Đào Ngọc Chiêu»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 99,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Uông Tuyết Cầu»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 99,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Uông Tuyết Cầu»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 112)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 99,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Uông Tuyết Cầu»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 99,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Uông Tuyết Cầu»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 99,
+    "y": 1,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Uông Tuyết Cầu»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 123,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Phi La Thục Ý»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 123,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Phi La Thục Ý»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 125)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 123,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Phi La Thục Ý»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 123,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Phi La Thục Ý»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 123,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Phi La Thục Ý»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 135,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Bành Lưu Ly»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 135,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Bành Lưu Ly»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 157)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 135,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Bành Lưu Ly»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 135,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Bành Lưu Ly»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 135,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Bành Lưu Ly»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 184,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Hách Tuyết Nhạn»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 184,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Hách Tuyết Nhạn»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 91)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 184,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Hách Tuyết Nhạn»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 184,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Hách Tuyết Nhạn»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 184,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Hách Tuyết Nhạn»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 207,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Nhâm Hương Lăng»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 207,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Nhâm Hương Lăng»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 174)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 207,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Nhâm Hương Lăng»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 207,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Nhâm Hương Lăng»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 207,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Nhâm Hương Lăng»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 221,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Phú Sát Châu Nhi»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 221,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Phú Sát Châu Nhi»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 144)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 221,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Phú Sát Châu Nhi»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 221,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Phú Sát Châu Nhi»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 221,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Phú Sát Châu Nhi»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 243,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Ý quý nhân Phú Sát Châu Nhi»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 243,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Ý quý nhân Phú Sát Châu Nhi»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 211)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 243,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Ý quý nhân Phú Sát Châu Nhi»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 243,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Ý quý nhân Phú Sát Châu Nhi»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 243,
+    "y": 2,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Ý quý nhân Phú Sát Châu Nhi»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 279,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Gia tần La Doanh Nguyệt»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 279,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Gia tần La Doanh Nguyệt»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 233)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 279,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Gia tần La Doanh Nguyệt»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 279,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Gia tần La Doanh Nguyệt»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 279,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Gia tần La Doanh Nguyệt»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 292,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Hiền hoàng quý phi Lưu Thư Dao»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 292,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Hiền hoàng quý phi Lưu Thư Dao»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 250)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 292,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Hiền hoàng quý phi Lưu Thư Dao»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 292,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Hiền hoàng quý phi Lưu Thư Dao»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 292,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Hiền hoàng quý phi Lưu Thư Dao»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 303,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Linh Tê»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 303,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Linh Tê»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 140)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 303,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Linh Tê»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 303,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Linh Tê»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 303,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Linh Tê»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 315,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hoa Chỉ Nhược»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm +·lì xì Bạc +Cần✓ Sức ≥5 ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 315,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hoa Chỉ Nhược»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 115)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 315,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hoa Chỉ Nhược»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 315,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hoa Chỉ Nhược»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 315,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hoa Chỉ Nhược»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 327,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Lưu Lạc Y»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 327,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Lưu Lạc Y»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 82)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 327,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Lưu Lạc Y»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 327,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Lưu Lạc Y»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 327,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Lưu Lạc Y»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 352,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Trinh phi Đoan Mộc Nhã Ninh»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 352,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Trinh phi Đoan Mộc Nhã Ninh»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 48)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 352,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Trinh phi Đoan Mộc Nhã Ninh»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 352,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Trinh phi Đoan Mộc Nhã Ninh»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 352,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Trinh phi Đoan Mộc Nhã Ninh»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 364,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần La Doanh Nguyệt»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 364,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần La Doanh Nguyệt»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 63)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 364,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần La Doanh Nguyệt»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 364,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần La Doanh Nguyệt»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 364,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần La Doanh Nguyệt»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 387,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại La Thục Ý»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 387,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại La Thục Ý»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 128)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 387,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại La Thục Ý»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 387,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại La Thục Ý»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 387,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại La Thục Ý»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 399,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Đức phi Nhâm Hương Lăng»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 399,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Đức phi Nhâm Hương Lăng»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 145)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 399,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Đức phi Nhâm Hương Lăng»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 399,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Đức phi Nhâm Hương Lăng»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 399,
+    "y": 3,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Đức phi Nhâm Hương Lăng»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 411,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 411,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 153)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 411,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 411,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 411,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 423,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 423,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 180)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 423,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 423,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 423,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 471,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hoa Chỉ Nhược»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm +·lì xì Bạc +Cần✓ Sức ≥5 ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 471,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hoa Chỉ Nhược»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 212)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 471,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hoa Chỉ Nhược»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 471,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hoa Chỉ Nhược»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 471,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hoa Chỉ Nhược»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 507,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Hách Tuyết Nhạn»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 507,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Hách Tuyết Nhạn»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 246)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 507,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Hách Tuyết Nhạn»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 507,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Hách Tuyết Nhạn»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 507,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Hách Tuyết Nhạn»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 531,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Giang Uyển Hề»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 531,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Giang Uyển Hề»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 226)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 531,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Giang Uyển Hề»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 531,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Giang Uyển Hề»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 531,
+    "y": 4,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Giang Uyển Hề»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 559,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Huệ phi Lưu Lạc Y»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 559,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Huệ phi Lưu Lạc Y»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 63)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 559,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Huệ phi Lưu Lạc Y»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 559,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Huệ phi Lưu Lạc Y»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 559,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Huệ phi Lưu Lạc Y»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 568,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Linh Tê»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 568,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Linh Tê»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 103)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 568,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Linh Tê»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 568,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Linh Tê»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 568,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Linh Tê»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 580,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Lâm Hàm Tiếu»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 580,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Lâm Hàm Tiếu»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 154)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 580,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Lâm Hàm Tiếu»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 580,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Lâm Hàm Tiếu»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 580,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Lâm Hàm Tiếu»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 604,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý phi Bành Lưu Ly»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 604,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý phi Bành Lưu Ly»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 82)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 604,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý phi Bành Lưu Ly»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 604,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý phi Bành Lưu Ly»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 604,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý phi Bành Lưu Ly»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 615,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Huệ phi Lưu Lạc Y»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 615,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Huệ phi Lưu Lạc Y»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 57)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 615,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Huệ phi Lưu Lạc Y»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 615,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Huệ phi Lưu Lạc Y»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 615,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Huệ phi Lưu Lạc Y»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 639,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Triệu Ý Hoan»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 639,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Triệu Ý Hoan»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 124)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 639,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Triệu Ý Hoan»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 639,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Triệu Ý Hoan»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 639,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Tần Triệu Ý Hoan»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 652,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Giang Uyển Hề»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 652,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Giang Uyển Hề»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 28)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 652,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Giang Uyển Hề»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 652,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Giang Uyển Hề»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 652,
+    "y": 5,
+    "rank": 1,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Giang Uyển Hề»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 714,
+    "y": 6,
+    "rank": 1,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Góp một đĩa bánh vào cuộcTốnBạc 20ĐượcPhi Bành Lưu Ly thiện ",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 714,
+    "y": 6,
+    "rank": 1,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Can rằng không nên đặt cuộcTốnkhôngĐượcĐức ++MấtPhi Bành Lưu",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 714,
+    "y": 6,
+    "rank": 1,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Ngồi nghe, giữ ý riêngTốnDanh 2ĐượcTâm cơ +",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 714,
+    "y": 6,
+    "rank": 1,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Nhắc khéo Hoàng hậu về cuộc đặtTốnĐức 2ĐượcHoàng hậu → ta: t",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 714,
+    "y": 6,
+    "rank": 1,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Chọn lá này",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 759,
+    "y": 6,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 759,
+    "y": 6,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 63)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 759,
+    "y": 6,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 759,
+    "y": 6,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 759,
+    "y": 6,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân La Thục Ý»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 963,
+    "y": 7,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Phó Nghi Tu»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 963,
+    "y": 7,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Phó Nghi Tu»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 111)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 963,
+    "y": 7,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Phó Nghi Tu»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 963,
+    "y": 7,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Phó Nghi Tu»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 963,
+    "y": 7,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Phó Nghi Tu»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1035,
+    "y": 8,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Hoa Chỉ Nhược»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm +·lì xì Bạc +Cần✓ Sức ≥5 ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1035,
+    "y": 8,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Hoa Chỉ Nhược»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 106)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1035,
+    "y": 8,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Hoa Chỉ Nhược»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1035,
+    "y": 8,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Hoa Chỉ Nhược»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1035,
+    "y": 8,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Hoa Chỉ Nhược»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1084,
+    "y": 8,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Phó Nghi Tu»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1084,
+    "y": 8,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Phó Nghi Tu»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 126)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1084,
+    "y": 8,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Phó Nghi Tu»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1084,
+    "y": 8,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Phó Nghi Tu»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1084,
+    "y": 8,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Phó Nghi Tu»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1144,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lưu Lạc Y»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1144,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lưu Lạc Y»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 267)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1144,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lưu Lạc Y»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1144,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lưu Lạc Y»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1144,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lưu Lạc Y»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1146,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Nhường gian phòng của cung taTốnSức 8·Danh 3ĐượcĐức ++·Đáp ứ",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1146,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Nói giúp Đáp ứng Thượng Quan Cẩm Tâm với ma maTốnHoàng hậu →",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1146,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Cười đùa, đề nghị bốc thăm chiaTốnTâm cơ 2ĐượcĐức ++·Hoàng h",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1146,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Đứng ngoài xem rồi lui vềTốnDanh 3·Đức 3ĐượcSức +++",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1146,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Chọn lá này",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1216,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lương Nghiên Thu»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1216,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lương Nghiên Thu»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 76)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1216,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lương Nghiên Thu»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1216,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lương Nghiên Thu»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1216,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lương Nghiên Thu»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1228,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Đoan Mộc Nhã Ninh»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1228,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Đoan Mộc Nhã Ninh»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 116)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1228,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Đoan Mộc Nhã Ninh»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1228,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Đoan Mộc Nhã Ninh»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1228,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Đoan Mộc Nhã Ninh»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1251,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Bành Lưu Ly»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1251,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Bành Lưu Ly»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 136)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1251,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Bành Lưu Ly»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1251,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Bành Lưu Ly»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1251,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Bành Lưu Ly»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1264,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Tiết Tịnh Dung»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1264,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Tiết Tịnh Dung»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 62)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1264,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Tiết Tịnh Dung»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1264,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Tiết Tịnh Dung»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1264,
+    "y": 9,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Tiết Tịnh Dung»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1276,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Đức phi Nhâm Hương Lăng»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1276,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Đức phi Nhâm Hương Lăng»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 47)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1276,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Đức phi Nhâm Hương Lăng»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1276,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Đức phi Nhâm Hương Lăng»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1276,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Đức phi Nhâm Hương Lăng»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1323,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Vương Nhâm Uyên Ương»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1323,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Vương Nhâm Uyên Ương»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 78)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1323,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Vương Nhâm Uyên Ương»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1323,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Vương Nhâm Uyên Ương»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1323,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Vương Nhâm Uyên Ương»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1335,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lương Nghiên Thu»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1335,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lương Nghiên Thu»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 43)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1335,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lương Nghiên Thu»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1335,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lương Nghiên Thu»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1335,
+    "y": 10,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Lương Nghiên Thu»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1420,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Hứa Quách Thải Bình»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1420,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Hứa Quách Thải Bình»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 66)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1420,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Hứa Quách Thải Bình»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1420,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Hứa Quách Thải Bình»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1420,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Hứa Quách Thải Bình»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1431,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hứa Quách Thải Bình»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1431,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hứa Quách Thải Bình»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 144)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1431,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hứa Quách Thải Bình»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1431,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hứa Quách Thải Bình»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1431,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Hứa Quách Thải Bình»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1443,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Liễu Cố Tiểu Đào»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1443,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Liễu Cố Tiểu Đào»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 181)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1443,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Liễu Cố Tiểu Đào»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1443,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Liễu Cố Tiểu Đào»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1443,
+    "y": 11,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Liễu Cố Tiểu Đào»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1576,
+    "y": 12,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Liễu Cố Tiểu Đào»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1576,
+    "y": 12,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Liễu Cố Tiểu Đào»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 496)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1576,
+    "y": 12,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Liễu Cố Tiểu Đào»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1576,
+    "y": 12,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Liễu Cố Tiểu Đào»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1576,
+    "y": 12,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Liễu Cố Tiểu Đào»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1578,
+    "y": 12,
+    "rank": 0,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Xin ma ma tha cho nàng taTốnHoàng hậu → ta: thiện cảm 4·Danh",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1578,
+    "y": 12,
+    "rank": 0,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Nhân tiện dạy nàng ta lại thứ tự lễTốnSức 8·Bạc 40ĐượcDanh +",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1578,
+    "y": 12,
+    "rank": 0,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Đứng yên xem, không nói gìTốnĐức 3ĐượcSức ++·Tâm cơ ++MấtĐức",
+    "kind": "select",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1578,
+    "y": 12,
+    "rank": 0,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Bí mật cho nàng ta bánh ngọtTốnHoàng hậu → ta: thiện cảm 4·D",
+    "kind": "select",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1578,
+    "y": 12,
+    "rank": 0,
+    "screen": ".dlg «Đại tuyển tú nữ»",
+    "label": "Chọn lá này",
+    "kind": "select",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1708,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1708,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 348)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1708,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1708,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1708,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1719,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Diệp Liêu Liên Tâm»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1719,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Diệp Liêu Liên Tâm»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 289)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1719,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Diệp Liêu Liên Tâm»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1719,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Diệp Liêu Liên Tâm»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1719,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Diệp Liêu Liên Tâm»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1839,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1839,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 117)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1839,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 1839,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 1839,
+    "y": 13,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2008,
+    "y": 15,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2008,
+    "y": 15,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 212)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2008,
+    "y": 15,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2008,
+    "y": 15,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2008,
+    "y": 15,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Diệp Liêu Liên Tâm»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2055,
+    "y": 15,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2055,
+    "y": 15,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 219)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2055,
+    "y": 15,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2055,
+    "y": 15,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2055,
+    "y": 15,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2187,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mã Đổng Hồng Tiêu»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2187,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mã Đổng Hồng Tiêu»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 154)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2187,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mã Đổng Hồng Tiêu»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2187,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mã Đổng Hồng Tiêu»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2187,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mã Đổng Hồng Tiêu»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2199,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Mã Đổng Hồng Tiêu»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2199,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Mã Đổng Hồng Tiêu»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 135)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2199,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Mã Đổng Hồng Tiêu»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2199,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Mã Đổng Hồng Tiêu»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2199,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Mã Đổng Hồng Tiêu»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2211,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Mã Đổng Hồng Tiêu»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2211,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Mã Đổng Hồng Tiêu»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 58)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2211,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Mã Đổng Hồng Tiêu»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2211,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Mã Đổng Hồng Tiêu»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2211,
+    "y": 16,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Mã Đổng Hồng Tiêu»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2296,
+    "y": 17,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2296,
+    "y": 17,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 137)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2296,
+    "y": 17,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2296,
+    "y": 17,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2296,
+    "y": 17,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2355,
+    "y": 17,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Trưởng Tôn Trình Cận Tịch»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2355,
+    "y": 17,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Trưởng Tôn Trình Cận Tịch»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 53)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2355,
+    "y": 17,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Trưởng Tôn Trình Cận Tịch»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2355,
+    "y": 17,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Trưởng Tôn Trình Cận Tịch»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2355,
+    "y": 17,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Trưởng Tôn Trình Cận Tịch»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2439,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Thẩm Tưởng Huệ Tâm»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2439,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Thẩm Tưởng Huệ Tâm»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 147)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2439,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Thẩm Tưởng Huệ Tâm»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2439,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Thẩm Tưởng Huệ Tâm»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2439,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Thường tại Thẩm Tưởng Huệ Tâm»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2487,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Thẩm Tưởng Huệ Tâm»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2487,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Thẩm Tưởng Huệ Tâm»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 112)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2487,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Thẩm Tưởng Huệ Tâm»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2487,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Thẩm Tưởng Huệ Tâm»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2487,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Thẩm Tưởng Huệ Tâm»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2524,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·lì xì Bạc +Cần✓ Sức ≥5",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2524,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 157)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2524,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2524,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2524,
+    "y": 18,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Quý nhân Mộ Dung Ôn Ngọc Tranh»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2668,
+    "y": 19,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Khương Hạ Đông Tuyết»",
+    "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2668,
+    "y": 19,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Khương Hạ Đông Tuyết»",
+    "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 59)!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2668,
+    "y": 19,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Khương Hạ Đông Tuyết»",
+    "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+    "kind": "decree",
+    "rule": 2,
+    "picked": false
+   },
+   {
+    "buoi": 2668,
+    "y": 19,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Khương Hạ Đông Tuyết»",
+    "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta +!",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   },
+   {
+    "buoi": 2668,
+    "y": 19,
+    "rank": 0,
+    "screen": ".dlg «Lễ tấn phong Tần Khương Hạ Đông Tuyết»",
+    "label": "Chọn lá này",
+    "kind": "decree",
+    "rule": 2,
+    "picked": true
+   }
+  ],
+  "t": {
+   "total": 49876416
+  },
+  "unit": "E-S8 (row ES8-bd_san-skilled2-h, run by the E-S6 seat)",
+  "row": "ES8·bd/bd_san·skilled2-h:1014930890 (fresh, iPad, unpinned Pages 166bd0a3)",
+  "game": "github.io Pages 166bd0a3 (b ab73feec1114, 2026-11-28T07:32Z), unpinned, clean profile, no resume / no crash for the whole life (≈ 13 h, 28/11 10:00Z → 23:20Z); harness f65d019b; packed save (stays ≈ 0.38M); no quota, no save rewind",
+  "audit": "VALID (game-imposed «Xuất gia làm ni cô» age 37 year 20, last bot tap a non-exit option «Sang ngày mới», real taps, github.io) — for E-S8's column, no flags"
  }
 ]
