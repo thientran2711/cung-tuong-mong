@@ -113,9 +113,9 @@ const VP=[[755,1000,2],[1180,820,2]].filter(v=>!process.env.VP||process.env.VP.s
     const c=await push(kind);let seen=false,how='',taps=0;
     /* OUR card (marked __ps) must be the card on top: by itself within BAL.dayq.wake + 2 s, or after ONE real tap on #next. Cards queued before it
        (arrival events) are tapped through like a player (they are on top themselves, else that is the bug too) */
-    const t9=Date.now()+BAL_W+2000;let hid=0;
+    const t9=Date.now()+BAL_W+2000;let hid=0,lastT=null;
     while(!seen){const t=await topOf();if(t.ours){seen=true;how=taps?'after '+taps+' tap(s) on #next':'by itself';break}
-     if(t.gone){r=`card «${c}» left the queue without being on top`;break}
+     if(t.gone){const dx=await p.evaluate(()=>({st:DQ.stat,kfoc:[...document.querySelectorAll('.kfoc')].map(e=>e.className+' '+e.getClientRects().length),ring:!!kitRing.cur,log:(S.log||[]).slice(-4).map(x=>typeof x==='string'?x:JSON.stringify(x).slice(0,120))}));r=`card «${c}» left the queue without being on top (last look ${JSON.stringify(lastT)}; ${JSON.stringify(dx).slice(0,700)})`;break}lastT=t;
      if(t.seen&&!t.ours){if(!(await tapAny()))await sleep(300);continue}/* an earlier card is on top: she answers it */
      if(Date.now()<t9){await sleep(250);continue}
      if(taps>=3)break;taps++;try{await p.tap('#next',{timeout:2000,force:true})}catch(e){}await sleep(1500)}
