@@ -14,7 +14,7 @@ for(let seed=1;seed<=SEEDS;seed++){
  const ctx=await b.newContext({viewport:VP,hasTouch:false});const p=await ctx.newPage();const errs=[];
  p.on('pageerror',e=>errs.push('pageerror: '+String(e.message).slice(0,140)));
  p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|Fetch API cannot load|net::/.test(m.text()))errs.push('console: '+m.text().slice(0,140))});
- await p.route(u=>!/^file:/.test(String(u)),r=>r.abort());await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());
+ await p.route(u=>!/^file:/.test(String(u))&&!/\.(webp|png|jpg)(\?.*)?$/.test(String(u)),r=>r.abort());const PNG=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==','base64');await p.route(/\.(webp|png|jpg)(\?.*)?$/,r=>r.fulfill({status:200,contentType:'image/png',body:PNG}));await p.route(/\.(mp3|ogg|mp4|webm)(\?.*)?$/,r=>r.abort());
  await p.addInitScript(s=>{let x=s*7919+13;Math.random=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648}},seed);
  await p.goto('file://'+GAME,{waitUntil:'domcontentloaded'});await p.waitForTimeout(600);await p.evaluate(()=>localStorage.clear());
  await p.reload({waitUntil:'domcontentloaded'});await p.waitForTimeout(600);
@@ -22,11 +22,12 @@ for(let seed=1;seed<=SEEDS;seed++){
  const tag=`${DEV} s${seed}`;
  /* click a locator-ish by index with a covered check */
  const clickAt=async(sel,idx)=>{let r;for(let t=0;t<8;t++){r=await clickAt1(sel,idx);if(!r||!r.covered)break;await p.waitForTimeout(300)}return r};
- const clickAt1=async(sel,idx)=>{const r=await p.evaluate(([sel,idx])=>{const els=[...document.querySelectorAll(sel)].filter(e=>e.offsetParent&&!e.disabled);const e=els[idx];if(!e)return null;e.scrollIntoView({block:'center'});const q=e.getBoundingClientRect();const x=q.x+q.width/2,y=q.y+q.height/2;const t=document.elementFromPoint(x,y);return{x,y,covered:!(t&&(t===e||e.contains(t))),by:t&&((t.id?'#'+t.id:'')+'.'+String(t.className).slice(0,30)),txt:e.innerText.replace(/\s+/g,' ').slice(0,40)}},[sel,idx]);if(!r)return null;if(!r.covered){await p.mouse.click(r.x,r.y);await p.waitForTimeout(120)}return r};
+ const clickAt1=async(sel,idx)=>{const r=await p.evaluate(([sel,idx])=>{const els=[...document.querySelectorAll(sel)].filter(e=>e.offsetParent&&!e.disabled);const e=els[idx];if(!e)return null;e.scrollIntoView({block:'center'});const q=e.getBoundingClientRect();const x=q.x+q.width/2,y=q.y+q.height/2;const t=document.elementFromPoint(x,y);return{x,y,w:q.width,covered:!(t&&(t===e||e.contains(t))),by:t&&((t.id?'#'+t.id:'')+'.'+String(t.className).slice(0,30)),geo:JSON.stringify([e.getBoundingClientRect().toJSON(),t&&t.getBoundingClientRect().toJSON(),getComputedStyle(e).visibility,getComputedStyle(e).opacity,e.parentElement.className,e.className]).replace(/"([a-z]+)":(-?[\d.]+)/g,(m,a,b)=>a+':'+Math.round(b)),txt:e.innerText.replace(/\s+/g,' ').slice(0,40)}},[sel,idx]);if(!r)return null;if(!r.covered){await p.mouse.click(r.x,r.y);await p.waitForTimeout(120)}return r};
  /* settle: dismiss whatever dialogs are up, by clicking an enabled uncovered button of #modal (rotate the choice so each seed tries different options) */
  let pick=seed,TAPS=0;
- const byText=async(sel,txt)=>{const r=await p.evaluate(([sel,txt])=>{const e=[...document.querySelectorAll(sel)].find(x=>x.offsetParent&&!x.disabled&&x.innerText.replace(/\s+/g,' ').trim().replace(/^\d+ /,'')===txt);if(!e)return null;const q=e.getBoundingClientRect();const x=q.x+q.width/2,y=q.y+q.height/2;const t=document.elementFromPoint(x,y);return{x,y,covered:!(t&&(t===e||e.contains(t)))}},[sel,txt]);if(!r)return null;if(r.covered)return r;await p.mouse.click(r.x,r.y);await p.waitForTimeout(150);return r};
- const openStaff=async()=>{let r=await byText('button.ksubb','Cung nhân');if(!r){await byText('button','Hậu cung');r=await byText('button.ksubb','Cung nhân')}if(!r){await p.screenshot({path:'/tmp/claude-0/s/ns.png'});note('info',tag+' openStaff: not found');return false}if(r.covered){note('STOP covered-tab',`${tag}: «Cung nhân» sub-tab covered`);return false}return true};
+ const byText=async(sel,txt)=>{let r;for(let t=0;t<8;t++){r=await byText1(sel,txt);if(!r||!r.covered)break;await p.waitForTimeout(400)}if(r&&!r.covered){await p.mouse.click(r.x,r.y);await p.waitForTimeout(150)}return r};
+ const byText1=async(sel,txt)=>{const r=await p.evaluate(([sel,txt])=>{const e=[...document.querySelectorAll(sel)].find(x=>x.offsetParent&&!x.disabled&&x.innerText.replace(/\s+/g,' ').trim().replace(/^\d+ /,'')===txt);if(!e)return null;const q=e.getBoundingClientRect();const x=q.x+q.width/2,y=q.y+q.height/2;const t=document.elementFromPoint(x,y);return{x,y,w:q.width,covered:!(t&&(t===e||e.contains(t))),by:t&&((t.id?'#'+t.id:'')+'.'+String(t.className).slice(0,40))}},[sel,txt]);return r};
+ const openStaff=async()=>{let r=await byText('button.ksubb','Cung nhân');if(!r){await byText('button','Hậu cung');r=await byText('button.ksubb','Cung nhân')}if(!r){await p.screenshot({path:'/tmp/claude-0/s/ns.png'});note('info',tag+' openStaff: not found');return false}if(r.covered){await p.screenshot({path:'/tmp/claude-0/s/ct-'+DEV+seed+'.png'});note('STOP covered-tab',`${tag}: «Cung nhân» sub-tab covered by ${r.by}`);return false}return true};
  const settle=async(ctxName)=>{for(let i=0;i<260;i++){
    const st=await p.evaluate(()=>{const M=document.getElementById('modal');const vis=M&&!M.hidden;const bt=vis?[...M.querySelectorAll('button')].filter(e=>e.offsetParent&&!e.disabled).map(e=>e.innerText.replace(/\s+/g,' ').slice(0,28)):[];const x=document.querySelector('#modal .kit-x,#modal #mx');return{vis,q:Q.length,bt,title:vis?(document.getElementById('mt')||{}).innerText:'',dead:!!S.dead,mg:!!document.querySelector('.mgov:not([hidden]),#mg:not([hidden])')}});
    const tp=await p.evaluate(()=>{const nb=[...document.querySelectorAll('.kmrew button')].find(x=>x.offsetParent&&!x.disabled);if(nb){const q=nb.getBoundingClientRect();return{x:q.x+q.width/2,y:q.y+q.height/2}}const e=[...document.querySelectorAll('*')].find(x=>x.children.length===0&&/Chạm để (tiếp|mở)/.test(x.textContent)&&x.offsetParent);if(!e)return false;const c=e.closest('.kscn,.kcard,[class*=kev],[class*=scn]')||e;const q=e.getBoundingClientRect();return{x:q.x+q.width/2,y:q.y+q.height/2}});
@@ -45,27 +46,27 @@ for(let seed=1;seed<=SEEDS;seed++){
  const clicked=new Set();
  for(let round=0;round<BUOI;round++){
   await settle('buổi'+round);
-  /* the Kẻ hầu tab */
-  const hasTab=await openStaff();
-  if(!hasTab){note('info',`${tag} b${round}: no staff tab visible`)}
-  else{await p.waitForTimeout(150);
-   const nFaces=await p.evaluate(()=>[...document.querySelectorAll('.pface[data-pg="staff"]')].length);
-   const lim=Math.min(nFaces,6);
-   for(let f=0;f<lim;f++){
-    await p.evaluate(f=>{const e=document.querySelectorAll('.pface[data-pg="staff"]')[f];e&&e.click()},f);await p.waitForTimeout(80);
-    for(let g=0;g<12;g++){
-     const nxt=await p.evaluate(done=>{const sel='button[data-sv],button[data-hire],button[data-j70o],button[data-svlook],button[data-elder]';const els=[...document.querySelectorAll(sel)].filter(e=>e.offsetParent&&!e.disabled);for(let i=0;i<els.length;i++){const e=els[i];const key=[...e.attributes].filter(a=>/^data-(sv|hire|j70o|svlook|elder|sid|eid)$/.test(a.name)).map(a=>a.name+'='+a.value).join('&');if(!done.includes(key))return{i,key,txt:e.innerText.replace(/\s+/g,' ').slice(0,40)}}return null},[...clicked]);
-     if(!nxt)break;clicked.add(nxt.key);
-     const r=await clickAt('button[data-sv],button[data-hire],button[data-j70o],button[data-svlook],button[data-elder]',nxt.i);
-     if(!r){continue}
-     if(r.covered){note('STOP covered-button',`${tag} b${round}: «${r.txt}» covered by ${r.by}`);continue}
-     note('click',`${tag} b${round} f${f}: «${nxt.txt}» ${nxt.key.slice(0,40)}`);
-     const res=await settle('after «'+nxt.txt+'»');
-     /* re-open the tab if the dialog flow left it */
-     await openStaff();
-     if(res==='stuck')break;
-     const nf=await p.evaluate(()=>[...document.querySelectorAll('.pface[data-pg="staff"]')].length);if(nf<=f)break}
-   }}
+  /* her own people on the stage: open each servant's pop card (popIdx, the same call the figure tap makes) and press every enabled button with a real mouse click */
+  await byText('button','Hành sự');await p.waitForTimeout(200);
+  const who=await p.evaluate(()=>curPeople().map((x,i)=>({i,k:x.kind,n:(x.ref&&x.ref.name)||x.name})).filter(x=>/^(serv|maid|ty|eunuch|ksp)$/.test(x.k)||(x.k==='serv')));
+  if(!who.length)note('info',`${tag} b${round}: no servant on this stage`);
+  for(const w of who.slice(0,6)){
+   for(let g=0;g<14;g++){
+    const ok=await p.evaluate(i=>{const pp=curPeople();if(!pp[i])return false;popIdx=i;renderStage();return true},w.i);if(!ok)break;await p.waitForTimeout(900);
+    if(process.env.DUMP&&round===0&&g===0)console.log('HOST '+w.n+': '+await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.offsetParent&&!e.closest('.kpc-src')&&e.children.length<4&&/Thưởng phạt|Tâm sự|Trò chuyện|Tiến cử/.test(e.innerText||'')&&e.getBoundingClientRect().width>40).slice(0,6).map(e=>{let c='',a=e;for(let i=0;i<5&&a;i++){c+=a.tagName+'.'+String(a.className).split(' ').slice(0,2).join('.')+(a.getAttribute('role')?'[r='+a.getAttribute('role')+']':'')+' < ';a=a.parentElement}return c}).join('\n')));if(process.env.DUMP&&round===0&&g===0)console.log('DUMP '+w.n+': '+await p.evaluate(()=>[...document.querySelectorAll('.pcpop button')].filter(e=>e.offsetParent).map(e=>e.innerText.replace(/\s+/g,' ').slice(0,24)+(e.disabled?'(DIS)':'')).join(' ; ')));
+    const nxt=await p.evaluate(done=>{const els=[...document.querySelectorAll('.pcpop button')].filter(e=>e.offsetParent&&!e.disabled&&!e.classList.contains('kit-x')&&e.id!=='popx');for(let i=0;i<els.length;i++){const e=els[i];const key=e.innerText.replace(/\s+/g,' ').slice(0,30)+'|'+[...e.attributes].filter(a=>/^data-/.test(a.name)).map(a=>a.name+'='+a.value).join('&');if(!done.includes(key))return{i,key,txt:e.innerText.replace(/\s+/g,' ').slice(0,40)}}return null},[...clicked].filter(k=>k.startsWith(w.n+'#')).map(k=>k.slice(w.n.length+1)));
+    if(!nxt)break;clicked.add(w.n+'#'+nxt.key);
+    /* an act whose button is a hidden kitPick source (.kpc-src): the plaque calls b.click() on it, so do the same; any other button gets a real mouse click */
+    const src=await p.evaluate(i=>{const e=[...document.querySelectorAll('.pcpop button')].filter(e=>e.offsetParent&&!e.disabled&&!e.classList.contains('kit-x')&&e.id!=='popx')[i];if(e&&e.closest('.kpc-src')){e.click();return true}return false},nxt.i);
+    const r=src?{covered:false,txt:nxt.txt}:await clickAt('.pcpop button:not(.kit-x):not(#popx)',nxt.i);
+    if(!r)continue;
+    if(r.covered){await p.screenshot({path:'/tmp/claude-0/s/cb-'+DEV+seed+'-'+(++SHOT)+'.png'});note('STOP covered-button',`${tag} b${round} ${w.n}: «${r.txt}» covered by ${r.by} ${r.geo}`);continue}
+    note('click',`${tag} b${round} ${w.n}: «${nxt.txt}»`);
+    const res=await settle('after «'+nxt.txt+'» on '+w.n);
+    if(res==='stuck')break;
+   }
+   await p.evaluate(()=>{try{popIdx=null;renderStage()}catch(e){}})
+  }
   /* turn the buổi */
   const adv=await p.evaluate(()=>{const e=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&!x.disabled&&x.id==='next');if(!e)return null;const t=e.innerText.replace(/\s+/g,' ');e.click();return t});
   if(adv===null){const d=await p.evaluate(()=>({dead:!!S.dead,q:Q.length,txt:[...document.querySelectorAll('button')].filter(x=>x.offsetParent).map(x=>x.innerText.slice(0,16)).slice(0,12)}));note(d.dead?'info':'STOP no-sang-buoi',`${tag} b${round}: no «Sang buổi» button; dead=${d.dead} Q=${d.q} ${d.txt.join('|')}`);if(d.dead)break}
