@@ -17,6 +17,7 @@ const DCL={waitUntil:'domcontentloaded'};
 const REALL=require('./lib/coop-real.js');async function mk(b,name,vp){const ctx=await b.newContext({viewport:{width:vp[0],height:vp[1]},deviceScaleFactor:vp[2],hasTouch:true,isMobile:vp[0]<1100,reducedMotion:'reduce'});
   await serve(ctx);await REALL.origin(ctx,name==='host'?'a':'b');await ctx.addInitScript(u=>{window.COOP_URL=u},WURL);
   /* RV-195 (test harness drift, LIVE coop-real lives() borrows coop-e2e's clear, which calls the page helper __co): the same __co view as coop-e2e.js (copied unchanged) */
+  await require('./lib/kopts').install(ctx);/* RV-195: __koptsOn / __koptGo for the borrowed coop-e2e clear (as coop-e2e.js) */
   await ctx.addInitScript(()=>{window.__co=()=>{const c=window.COOP;if(!c)return{};const s=c.state||{};const you=c.seat||s.you||null;const ended=c.ended||s.ended||{};
       const online=c.online||(s.seats?{a:!!(s.seats.a&&s.seats.a.online),b:!!(s.seats.b&&s.seats.b.online)}:{});
       const on=typeof c.on==='boolean'?c.on:(c.active!=null?!!c.active:!!(s.playing||(s.status&&s.status!=='off')));
