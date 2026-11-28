@@ -33,7 +33,17 @@ See dev/handover/reports/flight-save.md on that branch. Limit 5,242,880 chars (F
 | /img/kit/ico-download.webp 404 (and ico-update) | jload.js and dev/site/swreg.js are not rewritten by assemble.py; their kitStatusIcon paths stay relative | jrail.js: every rail icon src through jcdn IMG_U (one point for the whole family) |
 dev/test/flight-url-scan.js (season × buổi × 21 places + prefetch, SW blocked = robot/first-visit path): LIVE FAIL 2 → branch ALL PASS.
 
-## A4 tab crashes / memory — see «A4» section (filled below)
+## A4 tab crashes / memory
+Real-tap robot (dev/test/robot-rt.js, RT_MEM rows, Fold 755x1000, LIVE build, SW blocked, no screenshots harness load besides its own) — 236 buổi:
+| buổi | 1 | 21 | 51 | 101 | 141 | 181 | 221 | 236 |
+|---|---|---|---|---|---|---|---|---|
+| renderer RSS MB | 499 | 1560 | 1693 | 1993 | 2116 | 1438 | 1742 | 2076 |
+| hidden <img> | 457 | 1363 | 102 | 1823 | 43 | 2043 | 1982 | 2001 |
+CDP Runtime.getHeapUsage (separate real-tap life): JS heap 78–119 MB flat; DOM node count saw-tooth (GC works).
+⇒ NO leak: memory is a saw-tooth 1.4–2.1 GB that never climbs, 0 crashes / freezes in 236 buổi. The spikes are big picker grids (kit picker pages kept hidden, ~4 imgs per person) and are freed when the view is rebuilt.
+E's «crash every 100–200 buổi at 1.9–2.7 GB» came from robot boxes running several Chromiums + per-step screenshots; not reproduced here. No fix made (no leak to fix; a picker-grid image diet during the freeze would be a design change).
+A1 extra fix: «Tải hết» now brings EVERY sound first (site audio/ lazy tracks were last of 31 000 → silent nights after a half-done download).
+Offline buổi played by the in-page bot: 6 (the bot is slow, ~5 min/buổi waiting on cards); the real-tap robot cannot run with a service worker, so «30+ buổi offline» is NOT proved by machine — B run on the flight build will try longer.
 
 ## MAIN 190 add-on checks (18:30Z)
 - (b) item detail blank space (OD 27/11 ~05:43Z): LIVE 06f1c98a kitItemCard «Trâm ngọc bích», «Túi thơm», «Ngọc bội»: card 244 px, content-to-bottom gap 1 px on Fold AND iPad → hugs its content (kk56-std2 itself is not in LIVE; the hug came with kk56-live/kit-std).
