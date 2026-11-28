@@ -1,0 +1,5 @@
+# flight2-s21l - FLIGHT-SWITCH (not LIFE DONE)
+PRIORITY #1 CHECK: F c4 order (FLIGHT PLAN MAIN 190 18:10Z); LIVE moved to 06f1c98a, this life pinned e1130869.
+Life: ipad 1180x820, bot=sens, seed 2026112586, pick "Tinh duong|Truyen thai y", build b=8e2d2fd0c020 s=2813f28d+ (= main e1130869), harness robot-rt.js e1130869. Maid start (rank maid 0..4), y6, STOPPED BY ME at buoi 720 (18:31Z). 0 NO-TURN on e1130869 in 720 buoi (491 at the 18:04Z ping). 0 bugs, 0 stuck, 0 dead buttons, 0 clipped-dialog buttons. Promo 51 seen / 39 picked (exam 43, decree 1, select 7). Leading-slash image 404: 2 console lines (the 2 spring scenes style paths). Gift grid re-open via "Gui qua mung": not reached. No own-illness dialog, no "Cho tin".
+The single bug row "runner error: page.waitForTimeout: Target page ... closed" is MY pkill of the runner at the stop, not a game bug.
+Resume (if ever): serve rt-serve-build.sh e113086949e82a006fa726594fb7ab88cbb8a2b1 8767, then robot-rt.js ... resume=1 life=flight2-s21l (ckpt pushed).
