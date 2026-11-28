@@ -154,14 +154,18 @@ function buyPr(c){try{if(c.X.box)return Math.round(ilVal(c.X.box.e)*KB().cuPr/10
 KY.buyPr=buyPr;
 /* the Bạc an option asks (its cost × V + a buy price): the card disables it when she holds less (j3) */
 /* law 2 tiers (E-TIER-B14d): of a choice the lighter option by Tốn (Σ costs × vw) is NHẸ (tier 0), the other VỪA (tier 1) — the same rule as
-   dev/test/kyngo-eq.js; a bạc option (its own cost, not a piece's buy price) has its twin «…, không dùng bạc» (jstory twinN / twinSuc: the Bạc
-   paid as Sức in the Sức band of its tier, BAL.altK.sucMax), shown after the two options; an NPC who cannot pay the Bạc takes the twin (law 1). */
+   dev/test/kyngo-eq.js; a bạc option — its own cost AND / OR a piece's buy price (buyOf: cuPr / nguPr at runtime, Foreman E C14 «buy» ruling) — has
+   its twin «…, không dùng bạc» (jstory twinN / twinSuc: ALL that Bạc paid as Sức in the Sức band of its tier, BAL.altK.sucMax), shown after the two
+   options; the piece still moves (law 6c), the twin taker pays no Bạc and gets none back (c.tw); an NPC who cannot pay the Bạc takes the twin (law 1). */
 function kyTier(E,i){const B=KB(),T=E.o.map(O=>{let v=0;for(const k in O.c||{})v+=O.c[k]*(B.vw[k]||0);return v}),V=E.o.map((O,j)=>optVal(E,j,0)+T[j]);
  const l=T[0]<T[1]||T[0]===T[1]&&V[0]<=V[1]?0:1;return i===l?0:1}
-function kyTwOk(c,i){try{return typeof twinOn==="function"&&twinOn()&&!!c.E.o&&(sc(c.E.o[i].c||{},c.b).bac||0)>0}catch(e){return false}}
-function kyTw(C,c,i){if(!C.bac)return C;const F=c.F;C.suc=(C.suc||0)+twinSuc(C.bac,F===S?S.rank:(F&&F.rank)||0,kyTier(c.E,i));delete C.bac;return C}
-function optBac(c,i,tw){const O=c.E.o[i];let n=tw?0:sc(O.c||{},c.b).bac||0;if(O.buy||O.s==="item"&&(c.X.box||c.X.rr)){const pr=buyPr(c);if(pr&&!(c.X.box&&i===1))n+=pr}return n}
-KY.optBac=optBac;Object.assign(KY,{sc,kyTier,kyTwOk,kyTw,runOpt:(c,i,tw)=>runOpt(c,i,tw)});/* the bạc-twin scan reads the same rules */
+/* the buy price option i adds (0 when it buys nothing: the box's «dâng» option, no piece) */
+function buyOf(c,i){const O=c.E.o[i];if(O.buy||O.s==="item"&&(c.X.box||c.X.rr)){const pr=buyPr(c);if(pr&&!(c.X.box&&i===1))return pr}return 0}
+function kyTwOk(c,i){try{return typeof twinOn==="function"&&twinOn()&&!!c.E.o&&optBac(c,i,0)>0}catch(e){return false}}
+/* C = option i's scaled own cost; the twin pays its own Bạc + the buy price as Sức (one twinSuc on the whole Bạc), no Bạc */
+function kyTw(C,c,i){const b=(C.bac||0)+buyOf(c,i);if(!b)return C;const F=c.F;C.suc=(C.suc||0)+twinSuc(b,F===S?S.rank:(F&&F.rank)||0,kyTier(c.E,i));delete C.bac;return C}
+function optBac(c,i,tw){return tw?0:(sc(c.E.o[i].c||{},c.b).bac||0)+buyOf(c,i)}
+KY.optBac=optBac;Object.assign(KY,{sc,kyTier,kyTwOk,kyTw,buyOf,runOpt:(c,i,tw)=>runOpt(c,i,tw)});/* the bạc-twin scan reads the same rules */
 const ART_N=k=>{try{const a=ARTS.find(x=>x.k===k);return a?a.n:k}catch(e){return k}};
 /* the third person who grudges her for it: a consort present, else the WHO's own mistress */
 function third(c){try{const L=kyPpl(c.k).filter(w=>w.kind==="rv"&&w.ref!==c.F&&w.ref!==(c.W&&c.W.ref));if(L.length)return L[0].ref;if(c.W&&c.W.own&&c.W.own!==c.F)return c.W.own;const q=liveRivals(true).filter(v=>v!==c.F).sort((a,b)=>oan(b,c.F)-oan(a,c.F));return q[0]||null}catch(e){return null}}
@@ -176,7 +180,7 @@ function relTo(F,W,n){if(!W||!n)return;const r=W.ref;try{if(W.kind==="th"){ap(F,
 const gW=t=>`<span class="g">${t}</span>`,rW=t=>`<span class="r">${t}</span>`;
 function costText(C){const L=[];if(C.kh)L.push(`${C.kh} khắc`);if(C.suc)L.push(rW(`Sức -${C.suc}`));if(C.bac)L.push(rW(`Bạc -${C.bac}`));if(C.danh)L.push(rW(`Danh -${C.danh}`));return L.join(", ")}
 /* run one option for finder F (her or an NPC): costs, gains, the special, the risk roll; returns the result words */
-function runOpt(c,i,tw){const F=c.F,E=c.E,O=E.o?E.o[i]:E.plain,G=sc(O.g,c.b),C=sc(O.c||{},c.b),g=gm(c),out=[];c.oi=i;if(tw)kyTw(C,c,i);
+function runOpt(c,i,tw){const F=c.F,E=c.E,O=E.o?E.o[i]:E.plain,G=sc(O.g,c.b),C=sc(O.c||{},c.b),g=gm(c),out=[];c.oi=i;c.tw=tw?1:0;if(tw)kyTw(C,c,i);
  if(C.kh&&F===S)spend(C.kh);
  if(F!==S){const x={};if(C.suc)x.suc=-C.suc;if(C.bac)x.bac=-C.bac;ap(F,x)}
  if(C.danh)ap(F,{danh:-C.danh});
@@ -201,7 +205,7 @@ function kyLive(L){if(!L||typeof loGet!=="function")return L||null;const c=loGet
    moves nothing (the option charged her Bạc through fx before the special ran: never a cost with nothing for it, law 3) */
 function kyBox(x){const B=ilS().box;return B.includes(x)?x:(x&&x.e&&x.e.iu&&B.find(y=>y&&y.e&&y.e.iu===x.e.iu))||null}
 function kyRr(r){const a=S.adRare;return a&&a!==r&&a.w===r.w&&a.k===r.k?a:r}
-function kyBack(c,F){const pr=buyPr(c);if(F===S&&pr&&!(c.X.box&&c.oi===1))ap(S,{bac:pr});return""}
+function kyBack(c,F){const pr=buyPr(c);if(F===S&&pr&&!c.tw&&!(c.X.box&&c.oi===1))ap(S,{bac:pr});/* a twin taker paid Sức, no Bạc: nothing back */return""}
 function kyLc(L){/* the dialog was built earlier: a case closed (or held by someone) meanwhile moves nothing */const c=kyLive(L);return c&&c.st==="lost"&&c.e?Object.assign({},c.e,{lo:c.id}):null}
 /* ---------- specials: every piece only moves (jil / jlost), every fact is a real one ---------- */
 const SPEC=KY.SPEC={
@@ -213,8 +217,8 @@ const SPEC=KY.SPEC={
       dialog-time L with no state check (a case closed / held meanwhile → a 2nd copy, the real case object left behind) */
    const lc=kyLive(L);return lc&&typeof loKeepBy==="function"&&loKeepBy(lc,F,"kyngo: giữ lại")?`${loNm(L.k)} nằm trong rương ${nm(F)}`:""}
   if(c.X.box){const x=kyBox(c.X.box);/* ky-keeper-f2: the piece left the box meanwhile (bought / ransomed / taken by a later card): nothing moves, nothing is paid */if(!x)return kyBack(c,F);if(c.oi===1){ilTake(x,F,"kyngo");const i=F.inv.indexOf(x.e);if(i>=0)F.inv.splice(i,1);ilGone(F,x.e,"th");return `${itm(x.e.k).n} dâng lên Đức Thọ cung`}
-   const pr=buyPr(c);if(F!==S){if((F.bac||0)<pr)return"";ap(F,{bac:-pr})}ilTake(x,F,"kyngo: chuộc di vật");return `${itm(x.e.k).n} vào rương`}
-  if(c.X.rr){const r=kyRr(c.X.rr),pr=buyPr(c);/* ky-keeper-f2: sold meanwhile (another card / the shop): no second piece made from nothing */if(r.sold)return kyBack(c,F);if(F!==S){if((F.bac||0)<pr)return"";ap(F,{bac:-pr})}r.sold=1;const e={k:r.k,from:"nvp",own:key(F),d:S.turn};F.inv=F.inv||[];invAdd(F,e);
+   const pr=buyPr(c);if(F!==S&&!c.tw){if((F.bac||0)<pr)return"";ap(F,{bac:-pr})}ilTake(x,F,"kyngo: chuộc di vật");return `${itm(x.e.k).n} vào rương`}
+  if(c.X.rr){const r=kyRr(c.X.rr),pr=buyPr(c);/* ky-keeper-f2: sold meanwhile (another card / the shop): no second piece made from nothing */if(r.sold)return kyBack(c,F);if(F!==S&&!c.tw){if((F.bac||0)<pr)return"";ap(F,{bac:-pr})}r.sold=1;const e={k:r.k,from:"nvp",own:key(F),d:S.turn};F.inv=F.inv||[];invAdd(F,e);
    try{ilUid(e);ilLog(e,"nvp",key(F),"kyngo: Nội vụ phủ")}catch(x){}
    if(c.oi===1){F.inv.splice(F.inv.indexOf(e),1);ilGone(F,e,"th");return `${itm(r.k).n} dâng lên Đức Thọ cung`}return `${itm(r.k).n} vào rương`}
   return""},
@@ -232,7 +236,7 @@ const SPEC=KY.SPEC={
  rk:c=>{try{if(S.srv&&!S.srv.risen){const old=S.srv.rk||0;S.srv.rk=Math.max(old,Math.min(BAL.srvRk.nq,old+KB().rkStep));if(S.srv.rk>old)return `được thăng ${SRK.maid[S.srv.rk]}`}}catch(e){}return""}
 };
 /* ---------- her card ---------- */
-function optX(c,i,tw){const O=c.E.o[i],C=sc(O.c||{},c.b),L=[];if(tw)kyTw(C,c,i);if(O.buy||O.s==="item"&&(c.X.box||c.X.rr)){const pr=buyPr(c);if(pr&&!(c.X.box&&i===1))C.bac=(C.bac||0)+pr}if(O.od&&C.seen)L.push(word(seenOd(Object.assign({},c,{oi:i}))));const t=costText(C);if(t)L.push("tốn: "+t);
+function optX(c,i,tw){const O=c.E.o[i],C=sc(O.c||{},c.b),L=[];if(tw)kyTw(C,c,i);else{const pr=buyOf(c,i);if(pr)C.bac=(C.bac||0)+pr}if(O.od&&C.seen)L.push(word(seenOd(Object.assign({},c,{oi:i}))));const t=costText(C);if(t)L.push("tốn: "+t);
  const G=sc(O.g,c.b),W=[];/* review/net-ghen-2 (law 11): the same numbers runOpt applies — Danh and thiện cảm × the place grade gm(c), thiện cảm of a consort through the nết preview */const gq=gm(c);const SE=(k,n)=>typeof spSee!=="function"?n:k==="rel"&&c.W&&c.W.kind==="th"?spSee("th",n):k==="rel"&&c.W&&c.W.kind==="emp"?n:spSee(k,n,k==="rel"&&c.W?c.W.ref:null);/* stat-pace: the button shows the REAL rise (jstatpace spSee) */if(G.danh)W.push(`Danh +${SE("danh",Math.round(G.danh*gq))}`);if(G.sung){const w=sgNow(G.sung),r=SE("sung",w);W.push(r!==w?statTxt("sung",r):sgStat(G.sung))}if(G.th)W.push(`Thái hậu thiện cảm +${SE("th",G.th)}`);if(G.duc)W.push(`Đức +${SE("duc",G.duc)}`);if(G.tamco)W.push(`Tâm cơ +${G.tamco}`);if(G.rel)W.push(jkyRelW(c,SE("rel",Math.round(G.rel*gq))));if(G.art&&O.a)W.push(`${ART_N(O.a)} tiến bộ ${G.art} phần`);
  const sw=specW(c,O,i);if(sw)W.push(sw);for(let j=0;j<W.length;j++)W[j]=gW(W[j]);
  if(W.length)L.push("thành: "+W.join(", "));return L.join(" · ")}
@@ -246,9 +250,9 @@ function ctx(c){c.wn=wName(c.W);return c}
 function fireMe(c){ctx(c);const D=c.D;KY.cur=c;const title="Kỳ ngộ";
  if(!c.E.o){const r=runOpt(c,0);const h=D.t(c)+`<p class="past">${r}.</p>`;Q.unshift({t:title,h,who:face(c.W),evId:"kyngo:"+c.id,ky:1});log(`Kỳ ngộ: ${String(D.t(c)).replace(/<[^>]+>/g,"").slice(0,80)}… ${r}.`);meet(c);return}
  const opts=c.E.o.map((O,i)=>{const C=sc(O.c||{},c.b);const fx={};if(C.suc)fx.suc=-C.suc;if(C.bac)fx.bac=-C.bac;
-  if(O.buy||O.s==="item"&&(c.X.box||c.X.rr)){const pr=buyPr(c);if(pr&&!(c.X.box&&i===1))fx.bac=(fx.bac||0)-pr}
+  {const pr=buyOf(c,i);if(pr)fx.bac=(fx.bac||0)-pr}
   return{n:D.n[i],fx,x:optX(c,i),ev:1,go:()=>{const r=runOpt(c,i);log(`Kỳ ngộ «${D.n[i]}»: ${r||"xong"}.`);Q.unshift({t:title,h:`<p>${r||"Việc đã xong."}</p>`,who:face(c.W),evId:"kyngo:"+c.id,ky:1});meet(c,D.n[i])}}});
- c.E.o.forEach((O,i)=>{if(!kyTwOk(c,i))return;const o=opts[i],fx=Object.assign({},o.fx),C=kyTw(sc(O.c||{},c.b),c,i);fx.bac=(fx.bac||0)+sc(O.c||{},c.b).bac;if(!fx.bac)delete fx.bac;fx.suc=-(C.suc||0);const n=twinN(D.n[i]);
+ c.E.o.forEach((O,i)=>{if(!kyTwOk(c,i))return;const o=opts[i],fx=Object.assign({},o.fx),C=kyTw(sc(O.c||{},c.b),c,i);fx.bac=(fx.bac||0)+optBac(c,i,0);if(!fx.bac)delete fx.bac;fx.suc=-(C.suc||0);const n=twinN(D.n[i]);
   opts.push({n,fx,x:optX(c,i,1),ev:1,twin:1,tier:kyTier(c.E,i),go:()=>{const r=runOpt(c,i,1);log(`Kỳ ngộ «${n}»: ${r||"xong"}.`);Q.unshift({t:title,h:`<p>${r||"Việc đã xong."}</p>`,who:face(c.W),evId:"kyngo:"+c.id,ky:1});meet(c,D.n[i])}})});
  Q.unshift({t:title,h:D.t(c),opts,who:face(c.W),pid:"kyngo",pp:{id:c.id},evId:"kyngo:"+c.id,ky:1,ev:1})}
 /* a save made with a kỳ ngộ card open: the card is not rebuilt (its people may have moved); the encounter stays used */
@@ -257,7 +261,7 @@ PEND.kyngo=()=>null;
 function optVal(E,i,b){const B=KB(),O=E.o?E.o[i]:E.plain;let v=0;const G=O.g||{},C=O.c||{};for(const k in G)v+=G[k]*(k==="sucR"?B.sucRest:1)*(B.vw[k]||0);if(O.s)v+=B.sv[O.s]||0;for(const k in C)v-=C[k]*(B.vw[k]||0);return v*(B.V[b]||1)}
 KY.optVal=optVal;
 function fireNpc(c){ctx(c);const F=c.F;let i=0;try{if(c.E.o){const P=c.E.o.map((O,j)=>[j,Math.max(1,optVal(c.E,j,c.b))]);const j=mindPick(P,F);i=j==null?0:j}}catch(e){}
- const r=runOpt(c,i,c.E.o&&kyTwOk(c,i)&&(F.bac||0)<(sc(c.E.o[i].c||{},c.b).bac||0)/* law 1: she cannot pay the Bạc → the twin */);const touchMe=(c.W&&c.W.ref===S)||(c.X.lc&&c.X.lc.own==="me")||(c.W&&c.W.own===S);
+ const r=runOpt(c,i,c.E.o&&kyTwOk(c,i)&&(F.bac||0)<optBac(c,i,0)/* law 1: she cannot pay the Bạc → the twin */);const touchMe=(c.W&&c.W.ref===S)||(c.X.lc&&c.X.lc.own==="me")||(c.W&&c.W.own===S);
  try{const txt=`Nghe nói ${F.name} gặp kỳ ngộ${c.W&&c.W.ref&&!c.W.hide?` với ${wName(c.W)===S.name?"ngươi":wName(c.W)}`:""}${r?": "+r:""}.`;newsAdd(F,"ky",txt,touchMe)/* KNOW-NOTICE: newsAdd raises the ONE notice (was a second kitNotice here) */}catch(e){kerr("news",e)}}
 /* ---------- Sổ luân hồi (memory only) ---------- */
 function book(){try{return JSON.parse(localStorage.getItem("ctm-kyngo")||"{}")||{}}catch(e){return{}}}
