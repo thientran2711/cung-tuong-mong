@@ -28,8 +28,8 @@ function kipLocked(c){return !!(c&&(c.lock||(c.fx&&c.fx.bac&&S.bac+c.fx.bac<0)))
 function kipCanPick(c){return !!(c&&c.ik!=null&&S.inv[c.ik]&&!kipLocked(c)&&!c.tsDis&&!c.off&&!(c.need&&c.need.some(n=>n&&!n.ok))&&!(typeof c.lk==="function"&&c.lk()))}
 const KIP_USE={k:"",t:0,r:null};
 function kipUsable(pid,pp){if(typeof S==="undefined"||!S)return{n:0,why:""};
- const key=pid+"|"+JSON.stringify(pp||{})+"|"+(S.inv||[]).length+"|"+S.bac+"|"+(typeof used!=="undefined"?used:"")+"|"+(S.week||0)+"|"+(S.turn||0)+"|"+((S.away||[]).length);
- const now=Date.now();if(KIP_USE.k===key&&now-KIP_USE.t<1500&&KIP_USE.r)return KIP_USE.r;
+ const key=pid+"|"+JSON.stringify(pp||{})+"|"+(S.inv||[]).length+"|"+S.bac+"|"+(typeof used!=="undefined"?used:"")+"|"+(S.week||0)+"|"+(S.turn||0)+"|"+((S.away||[]).length)+"|"+(typeof ptOn==="function"&&ptOn()?1:0)+"|"+(((typeof bestSent==="function"&&bestSent(S))||{}).sid||"")+"|"+(S.staff||[]).length+"|"+Q.length;
+ const now=Date.now();if(KIP_USE.k===key&&now-KIP_USE.t<500&&KIP_USE.r)return KIP_USE.r;/* one render pass */
  let d=null;try{d=typeof PEND!=="undefined"&&PEND[pid]?PEND[pid](Object.assign({},pp||{})):null}catch(e){console.error("kipUsable",pid,e)}
  const T=d&&d.o?d.o.filter(o=>o&&o.ik!=null&&S.inv[o.ik]):[];const n=T.filter(kipCanPick).length;let why="";
  if(!n){why=d&&d.kipWhy||"";if(!why&&T.length&&typeof giftWhyTop==="function")why=giftWhyTop(T.map(c=>({why:c.kgwhy||((c.need||[]).find(x=>x&&!x.ok)||{}).t||c.x||""})));
