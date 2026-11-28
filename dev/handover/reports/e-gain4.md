@@ -210,3 +210,57 @@ Kept from E-GAIN4/4B unchanged (LIVE has no version): tab data lines + P13r cat 
 ## HANDOVER (worker roll at ≈START_CTX + 25 %; the coordinator opens the successor)
 Open: (1) answer the QUESTION, then door-row-hint Fold + iPad + MUTANT=1; (2) iPad gain-empty / door-loss / poptab (re-run: this container's lane files /home/user/wt/eg4c-out/{fold,ipad}/sum.txt die with it); (3) quickcheck vs aecbc267, q-softlock A/B ×2 (HTTP), act-audit cao Fold, kit-std-scan REPORT_ONLY SUBS=0 Fold + iPad (= LIVE); (4) law-12 shots of the 3 items (pop-up plaque board shows no rows — shoot the hand / hint the owner sees, deck «Nghỉ ngơi» tab with 3 khắc spent). Then «RV READY BIG (delta) review/e-gain4c <sha>».
 Tools: mut.py (5 source mutants), mutrun.sh, mutscan.sh, lane.sh, probe.js / kp.js (kitParse of any line), shots2.js — under /home/user/wt/eg4c-tools (copy them out if the container is reused).
+
+---
+
+# E-GAIN4D — finish the e-gain4c gates on LIVE 8a1a71de (worker report)
+
+PRIORITY #1 CHECK ('e-gain4c|K-DRH|optK|kring-band'): OD 0 new | main LIVE **8a1a71de** (LC36 ui14 on 7d7c6886; incl. K-KHAC-COST optK) | review/e-gain4c 012cb189 (E-GAIN4C) | claims E-GAIN4D = this (CLAIMS 28/11 12:40Z) | KIT_REQUESTS: no K-DRH before this.
+KIT CHECK: reuses kaRows / kcls (j63 untouched), j25 optLine, jone door fold, jdoor doorGain, Ghi chú note row; no kit module, CSS or part changed → only new KIT REQUEST = K-DRH-ONETAP (below).
+Worker: E-GAIN4D session_01DgYSWnu1ts4by24nsYc7eM, **depth 3**, START_CTX ≈3 % (used_tokens read 0 at start; own estimate). Coordinators: C11 → C12 → C13 → **C14 session_01DgYSWpyWaZcbKbAEmW6RjE** (each checked in FOREMAN_E_STATUS).
+
+Branch **review/e-gain4c** head **ac406091** = merge of 012cb189 + origin/main **8a1a71de** (no rebase / force). Only source conflict **dev/build/j25.js**: LIVE K-KHAC-COST (KK70) made optLine read `tc=optK(a)` (deck card → cardCost) — kept, together with E-GAIN4C's kemG/kem insert before «hỏng:» (two matters, one writer each). index.html / sw.js rebuilt (build_site.sh), assets.json = LIVE. One design per family unchanged from E-GAIN4C.
+
+## Gates on ac406091 (Fold 755×1000, iPad 1180×820)
+| gate | result |
+|---|---|
+| e-gain4-unit Fold / iPad | **28 ok / 0 fail** both |
+| e-gain4b-scan Fold / iPad (6 states) | WORD 0 · TOILNOTE 0 · TOILMISS 0 — 2089 / 2159 cards |
+| row-law3-scan per state Fold | dau 584 · toi 990 · cao 548 · con 786 · hh 450 → 0/0/0; hau 454 **PLUS 1** «Hãm hại › Hạ độc · nặng … Bị phạt +» = LIVE-own (E-GAIN4C proved on LIVE) |
+| row-law3-scan per state iPad | dau 211 · toi 922 · con 683 · hau 418 · hh 605 → 0/0/0; cao 662 **PLUS 1** = the same «Hạ độc · nặng» line, LIVE-own |
+| gain-empty Fold / iPad | 1177 / 1116 cards, **0 empty** |
+| door-loss Fold / iPad | 503 / 410 ways, **0 bad** |
+| poptab-scan Fold / iPad | 1439 / 1479 cards, **0 wrong-tab** |
+| door-row-hint Fold / iPad | exit 1: 19 / 17 distinct rows, two families «P5 › Dò la» (one-tap) + «P11 › Tố xa xỉ». **A/B vs LIVE 8a1a71de** (same script, LIVE Fold 18 / iPad 15 distinct): hints normalised (odds word, base text) → branch set ⊆ LIVE set (11 distinct, 0 branch-only) → **PASS by the C11 ruling** (every BAD row also BAD on LIVE). Bases differ only where the branch fix moved the dress praise out of Bại. → KIT REQUEST **K-DRH-ONETAP** |
+| door-row-hint MUTANT=1 | **exit 1**, self cases bad 2 (normal run 0 / 24), distinct rows 19 → 26 |
+| act-audit cao Fold | done **errs=0** (874 s) |
+| kit-std-scan REPORT_ONLY SUBS=0 Fold + iPad | branch **FAIL 6 (2 rules: X06 4, X08 2, all tab:court)** = LIVE 8a1a71de **identical line by line** → nothing branch-born |
+| kit-khac-cost (LIVE's K-KHAC-COST test) | ALL OK (10) |
+| webkit-syntax | 492 modules, parse-level 0 |
+| time-spill-guard | PASS static + runtime |
+| q-softlock A/B (HTTP) | see QSL below |
+| quickcheck vs LIVE 8a1a71de | see QC below |
+| page errors | 0 in every run |
+
+QSL (HTTP, Fold + iPad per run): branch **2 PASS / 7** (FAIL 4,4,5,PASS,4,PASS(rev),4(file)) · LIVE 8a1a71de **5 PASS / 6** (PASS,PASS,PASS,FAIL 1,PASS,PASS(rev)). Every FAIL on both builds has realtap DEAD BUTTON under div.kring-band (5–19×) and ran slow (189–255 s vs 124–135 s for passes, under parallel lanes); LIVE run 4 failed the same way. Not proven equal to LIVE (branch fails more often) → **flagged for the reviewer**; cause of the ring opening not found (no code in the diff touches it). Every branch FAIL is openView()=false — the person view never opens because the real tap on the stage figure lands on **div.kring-band** (realtap DEAD BUTTON, 6–19× per failing run) = the known LIVE fault «ring band eats taps» (promo-stack-lr4-review.md: same signature on both builds, branch 0/4 vs LIVE 1/4 alone; with MAIN 181 + KK62). The branch touches no ring / DF / kfoc code (diff = j9 j10 j15 j25 j83 jdoor jone jrcv jtoil).
+
+Law-12 shots (Fold 755×1000 @2 + iPad 1180×820 @2, looked 3×, scratch /home/user/wt/eg4d-shots/final, not in git), real taps on the plaque board (dress verdict stubbed on so the card carries it):
+- Giao hảo door dialog: «Ghé chơi · nhẹ» (rolled, Rất vững) — the praise «nàng ta chuộng giản dị: quý ta +» prints under **Thành**; LIVE prints it in the red **Bại** row (shot L4). «Giúp đỡ nàng ta · vừa» / «Tặng quà · nặng» door cards fine.
+- «!» info of that card (the hint the owner reads): Tốn + Gợi ý, praise inside the gain part.
+- deck «Nghỉ ngơi» tab (3 khắc spent): «nhẹ: Nghỉ ngơi một lát · vừa: chỉ buổi tối» (no «—»), Thành / Bại rows clean.
+- Seen on both builds (LIVE-own, in K-DRH-ONETAP): the door row text glues a member's kit label into the line — «… quý ta +Bạichỉ uổng công·không mất gì khác» on the card and in Gợi ý.
+- Note: tapping a door card plays it at once (no hand plate in the door dialog); the plaque board shows name + cost only.
+
+## LIVE-own (for Foreman E)
+- **K-DRH-ONETAP** (KIT_REQUESTS.md, kit keeper): one-tap door hint reads the old d.x («chẳng được gì; nhưng Chứng cứ −») while the card prints k/tgt «chứng cứ +, Tâm cơ ++»; same gate: «Tố xa xỉ» hint reads the target's «Bị phạt» as her stat. Not fixed here (ruling: no second writer in jone, law 14).
+- Door row line glues member labels («+Bạichỉ uổng công», «Danh ++Bạinàng không quá mức», «…Kèmhoặc bị bỏ qua») — owner-visible on door cards + «!» Gợi ý, LIVE the same.
+- «Hãm hại › Hạ độc · nặng … Bị phạt +» (row-law3 PLUS), kcls frown verdict as gain (E-GAIN4C list) — unchanged.
+- q-softlock kring-band dead tap (above).
+
+QC: quickcheck vs 8a1a71de under load (lanes running): **FAIL** — G3 kit-conform «floats: kveil» (Fold), G4 button-crawl (detail file lost), perf day-life longTasks200 74 > 72 and longTaskMax 4004 vs live 2382; time-spill PASS, open 2599 ms, **old save ok** (load + buổi, 0 errors). kit-conform alone (no load) on ac406091 and LIVE 8a1a71de: both exit 0, «floats: none». Clean rerun alone (15:40Z, LIVE had moved to 42b55b80): G3 «floats: kveil» again + press-keep FAIL 1 (Tuyển chọn row covered by #kveil) + q-softlock FAIL 8 → stopped (LIVE moved, see handover). NOT compared A/B on LIVE.
+
+## HANDOVER (worker roll: context ≈33 %, START ≈3 % → past +25 %; the coordinator opens the successor)
+**NOT RV READY.** Branch review/e-gain4c ac406091 (pushed). LIVE moved to **e1130869** (51 dev/build files since 8a1a71de), incl.:
+- **K-TIER-LEAD ab58247e** (KK73): «a closed tier names its road on the lead, never a bare «—»» = the SAME family as E-GAIN4 (b) ONE.lockW / tierW (jone doorFold + deckPaint). Law 14: on the re-merge keep ONE design (likely LIVE's kit part; drop lockW/tierW if LIVE covers both summaries; adapt e-gain4-unit (b)/(b2) and its source mutant).
+- **e1130869** q-softlock test fix: FRESH sets window.__kringOff=1 (the stage ring opened instead of the jdfv person view) → the kring-band FAILs above are the test flaw, both builds; rerun q-softlock A/B on the new LIVE.
+Successor: (1) merge origin/main e1130869 (or newer) into review/e-gain4c (no rebase/force), one design per family (K-TIER-LEAD!), rebuild; (2) rerun unit + e-gain4b-scan + row-law3 per state + gain-empty / door-loss / poptab / door-row-hint (+ A/B vs LIVE, MUTANT) Fold + iPad; (3) quickcheck ALONE (nothing else running) on the branch AND on LIVE — the G3 «floats: kveil» / press-keep #kveil cover seen on the branch twice must be compared with LIVE (kveil = scene curtain jscrv; not in the branch diff); q-softlock A/B ×2; kit-std-scan = LIVE; act-audit cao; (4) shots again only if the door / deck lines change. Gates on ac406091 above stay valid for 8a1a71de. Tools /home/user/wt/eg4d-tools (probe.js, try.sh, shots.sh, ringprobe.js), lanes /home/user/wt/eg4d-out (lane*.sh) — this container only.
