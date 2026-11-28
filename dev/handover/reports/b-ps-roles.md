@@ -22,3 +22,16 @@ Seat: session_01N1tNP5VRbxaSZKxTkAhSFv · depth 6 · START_CTX ~4 % (rollover at
     law1-gifts: only the known law-1 one-way scan gaps (3: gift-disliked regard, RITE guest gift, jveil.js:211 unclassified) — parity, not a stopper (T3 family).
   - person-frame-tap.js FAILS on LIVE 3211955a AND 51a310e2 = TEST DRIFT: its forced nextBuoi now lands on the night card-flip scene «Thẻ bài được dâng lên
     Hoàng thượng» (kcf-cards, «Chạm để bỏ qua» present) which covers the focus ✕ the test probes; not a player stopper. → test owner (sansang-music-fix family) to add the flip skip.
+- 28/11 21:45Z (LIVE 51a310e2):
+  - tt consort Fold sens s21: 305 buổi, 0 stoppers. Bugs logged are all KNOWN / owned: gift picker «kipgo» off-screen + «Gửi quà mừng» re-open ×3 (KK77 family);
+    «Xóa dấu vết» / «Xử nhân chứng» plaque «lift stays» (two-tap «Xóa dấu vết» family, MAIN_STATUS 17:09Z; same result-play false-positive pattern).
+  - cnv maid iPad rand s14: 400/400 buổi, 0 bugs, 0 unsticks.
+  - cn consort iPad sens s22 with pick= NPC acts (Trò chuyện|Biếu|Tố cáo|Mật báo|Hành lễ|Thỉnh an|Nương theo|Giao hảo|Hầu chuyện|Rỉ tai|Mua chuộc): 72 buổi, 18 forced picks,
+    «Trò chuyện với cung nữ» plaque «lift stays» = false positive (trace: next .kfoc «Bỏ qua · kết quả thường», then the room); Đông sở hand «nothing lifted» = the iPad Đông sở harness family.
+  - RESULT SO FAR: 0 game play-stoppers in B's role/NPC area on LIVE 3211955a + 51a310e2 (≈1 300 buổi over 6 lives, Fold + iPad, maid + consort + tú nữ days). No fix branch opened (nothing to fix).
+
+## HANDOVER (21:45Z, context 28 % ≥ START_CTX 4 % + 25 %) — for the successor the coordinator opens
+- Not yet covered: Fold cover 904 wide; eunuch-side roads only met as NPCs (no eunuch player origin exists: ORIGINS = tt dtq muoi cn nc td ch thd + cnv); Thái hậu/Hoàng hậu standing deep states (row 9 net lands via LR-RULES-3).
+- Next lives to run (robot-rt.js on a sparse worktree of LIVE, python3 -m http.server, ≤ 2 browsers): Fold-cover 904×? maid life; iPad td/ch consort to year 3+; pick= «Tố cáo|Mật báo|Mua chuộc» on a cnv life (maid betrayal / accuse road, j42 srvTalk).
+- iPad consort lives: robot-rt loops on the tú nữ «Đông sở» kstage (harness, FOR FOREMAN E) — use Fold for consort lives, or bot=sens (s22 passed it).
+- Probe kept for re-use: the real-tap stage walker (copy in this report's text above: load robot ckpt → reload → tap hand/✓/plaques/«Tiếp ▸»/kscn).
