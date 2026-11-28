@@ -207,7 +207,7 @@ function selxAskLvl(mode,ma){const A=BAL.selx.ask;if(mode==="bac")return 2;let m
 function selxAskTell(k,lvl){const Z=S.selx2;const ry=selxRoyals().find(x=>x[0]===k);if(!ry)return[];const [kk,nm,tok]=ry;const tr=selxTrong(tok);const out=[];Z.know=Z.know||{};Z.knowT=Z.knowT||{};
  if(lvl>=1&&tr.length){Z.know[kk]=1;out.push(lvl>=2?`Ma ma kể: ${nm} trọng chữ ${tr.join(" và chữ ")}.`:`Ma ma chỉ nói một ý: ${nm} trọng chữ ${tr[0]}.`)}
  if(lvl>=2){Z.knowT[kk]=1;let hk="normal";try{hk=toilHostKind(tok==="th"?"th":tok===S.emp?"emp":tok)}catch(e){}const w=(typeof TOIL_HK==="object"&&TOIL_HK[hk])||"";
-  out.push(w?`Ma ma dặn: ${nm} ${w}, ăn vận ra mắt phải liệu cho hợp.`:`Ma ma dặn: ${nm} không khắt khe chuyện y phục, chỉ cần đúng phép.`)}return out}
+  out.push(w?`Ma ma dặn: ${nm} ${w}, ăn vận cho hợp.`:`Ma ma dặn: ${nm} không khắt khe y phục, chỉ cần đúng phép.`)}return out}
 function selxAskOpts(o,back){const Z=S.selx2;if(Z.days>2)return;const L=selxRoyals().filter(x=>!(Z.know||{})[x[0]]||!(Z.knowT||{})[x[0]]);if(!L.length)return;
  o.push(selxO("Dò hỏi ma ma về các vị chí tôn",()=>selxAsk(back)))}
 function selxAsk(back){const Z=S.selx2;const A=BAL.selx.ask;const L=selxRoyals().filter(x=>!(Z.know||{})[x[0]]||!(Z.knowT||{})[x[0]]);const o=[];
