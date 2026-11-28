@@ -67,11 +67,7 @@ const fs=require('fs');
  /* 14: lantern */
  await p.evaluate(()=>{S.month=1;S.tuan=(FEST.nguyentieu.t||[0])[0];S.buoi=BUOI.length-1;used=0;deal();render();const f=festToday();TSA.denWish(f||{k:'nguyentieu',name:'Nguyên tiêu'});showModal()});await check('14-tha-den');
  await p.evaluate(()=>{document.querySelector('#modal .opt[data-m="2"]').click()});await p.waitForTimeout(1500);await p.evaluate(()=>{const g=document.getElementById('kg82go');if(g)g.click()});await p.waitForTimeout(4000);await check('14-tha-den-choi');await clear();
- /* 2: dress contest */
- await p.evaluate(()=>{['tramngoc','vongngoc','luahang','tuithom','boodieu'].forEach(k=>S.inv.push({k,from:'shop'}));S.month=3;S.tuan=1;TSA.dressAnnounce();showModal()});await check('2-bao-de');await clear();
- await p.evaluate(()=>{S.month=4;S.tuan=1;S.ts.dress.m=4;S.ts.dress.y=S.year;TSA.dressHold();showModal()});await p.evaluate(()=>{document.querySelector('#modal .opt[data-m="0"]').click()});await p.waitForTimeout(1500);
- await p.evaluate(()=>{const it=[...document.querySelectorAll('[data-tsi]')];if(it[0])it[0].click()});await p.waitForTimeout(300);await p.evaluate(()=>{const it=[...document.querySelectorAll('[data-tsi]')];if(it[1])it[1].click();const it2=[...document.querySelectorAll('[data-tsi]')];if(it2[2])it2[2].click()});await check('2-phoi-do');
- await p.evaluate(()=>{document.getElementById('tsdgo').click()});await p.waitForTimeout(2500);await check('2-buc-vinh-danh');await clear();
+ /* 2: dress contest — contest removed 28/11 (owner), dress-contest-off.js */
  /* HUD chips: on the Fold panel view ("‹ Phòng" shown) the top bar must keep its height and the date its one line */
  await p.evaluate(()=>{tab="inv";render()});await p.waitForTimeout(500);await check('hud');
  await p.evaluate(()=>{tab="act";render()});await p.waitForTimeout(500);await check('hud-room');
