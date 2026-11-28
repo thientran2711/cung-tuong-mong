@@ -140,7 +140,7 @@ RGBT.c5a={w:()=>({emp:"th",th:"emp",quyen:"emp"})[rgSideNow()]||"emp",pre:()=>{c
   quyen:"Giặc phương bắc phá ải. {dadq} muốn cháu ruột cầm quân; nếu chiếu thư được ban, binh quyền thuộc về nhà Tể tướng. Ngươi có ra tay giúp một phen không?"})[rgSideNow()]||"Giặc phương bắc phá ải, cả cung lo âu. Ai cũng chờ xem binh quyền vào tay phe nào. Ngươi nên làm gì lúc này?",
  o:()=>{const s=rgSideNow();
   if(s==="emp")return[{n:"Quỳ trước Đức Thọ cung xin Thái hậu ủng hộ bệ hạ",c:{suc:-15},p:35,sk:[["duc",2]],w:{danh:3,th:-2},pw:7,tr:10,s,l:{th:-6},wx:"Thái hậu gật đầu, binh quyền về tay người của bệ hạ",lx:"Thái hậu không lay chuyển, còn phật ý"},
-   {n:"Nhờ Hoàng hậu nói giúp một lời",if:()=>typeof qOn==="function"&&qOn()&&S.hh>=15,p:40,sk:[["hh",2]],w:{hh:-3},pw:5,tr:8,s,l:{hh:-6},wx:"Hoàng hậu lên tiếng",lx:"Hoàng hậu phật ý vì bị kéo vào"},
+   {n:"Nhờ Hoàng hậu nói giúp một lời",if:()=>typeof qOn==="function"&&qOn()&&S.hh>=netHh("quen"),p:40,sk:[["hh",2]],w:{hh:-3},pw:5,tr:8,s,l:{hh:-6},wx:"Hoàng hậu lên tiếng",lx:"Hoàng hậu phật ý vì bị kéo vào"},
    {n:"Không dám can dự binh quyền",w:{},tr:-8,wx:"giữ mình"}];
   if(s==="th")return[{n:"Dâng lời hòa nghị lúc hầu bệ hạ dùng bữa",p:35,sk:[["sung",2],["tamco",4]],w:{th:6},pw:7,tr:10,s,l:{sung:-6},wx:"bệ hạ nghe theo, hai phe đều không độc chiếm binh quyền",lx:"bệ hạ nổi giận vì hậu cung bàn binh sự"},
    {n:"Chép kinh cầu an biên ải, mời bệ hạ đến nghe tụng",c:{suc:-12},p:40,sk:[["tai",3],["duc",4]],w:{th:4,duc:2},pw:5,tr:8,s,l:{},wx:"bệ hạ mềm lòng",lx:"bệ hạ không đến"},
@@ -307,7 +307,7 @@ function rgLOk(k){if(k==="th")return !S.thDead;if(k==="hh")return typeof qOn==="
  const h0=q72Home;q72Home=function(a){if(a&&a.k==="ly")return"lc";return h0.apply(this,arguments)};
  const k0=q72Key;q72Key=function(a){if(a&&a.k==="ly")return"ly";return k0.apply(this,arguments)};
  const H0=q72Host;q72Host=function(k,X){if(X&&X.A&&X.A.k==="ly"&&k==="lc")return true;return H0.apply(this,arguments)};
- const r0=q72Rel;q72Rel=function(a,n){if(a&&a.k==="ly"){spAdd(a.o,"rel",n);return}return r0.apply(this,arguments)};
+ const r0=q72Rel;q72Rel=function(a,n){if(a&&a.k==="ly"){if(n<0)affAdd(a.o,S,n);else spAdd(a.o,"rel",n);return}/* D-ROW37 rv: a fall goes through the ghét pace door */return r0.apply(this,arguments)};
  const t0=q72Tok;q72Tok=function(a,n){if(a&&a.k==="ly")return n?(n>0?G72:R72)(`${a.n} với ngươi ${n>0?"+":""}${n}`):"";return t0.apply(this,arguments)};
  const p0=q72Pick;q72Pick=function(sp,not,ff){if(sp==="ly"){const a=q72A("ly");return a&&!(not||[]).includes("ly")?a:null}return p0.apply(this,arguments)}})();
 (function(){if(typeof T7!=="function")return;const G=q72G,W=q72W,C=q72C,O=q72O;

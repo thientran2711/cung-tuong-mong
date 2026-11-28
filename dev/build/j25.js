@@ -12,7 +12,11 @@ const RISKRE=/(lộ:|mách lại|nắm thóp|có thể (mách|nắm|bị|lật)|
   if(a.n==="Khiêu khích"){a.risk=a.x;a.x=""}
   return a})}})();
 /* the talk line: cost in khắc, gains green, risks and failure red, needs as disabled reasons */
-optLine=function(a){const o=oddsOf(a),capd=oddsCapped(a);const rolled=o<100&&!a.lock;const tc=talkK(a);
+/* K-KHAC-COST (KK70, law 4): this line serves talk options AND deck cards (Hành sự, doors' members via jdoor/jone); a deck card costs cardCost (j2, what act() spends),
+   a talk option talkK. A deck card = a member of deck, or a copy that carries its khắc as a number in k (talk options keep k for the AOUT key). */
+function optK(a){try{if(a&&(typeof a.k==="number"||(typeof deck!=="undefined"&&Array.isArray(deck)&&deck.includes(a))))return cardCost(a)}catch(e){}return talkK(a)}
+window.optK=optK;
+optLine=function(a){const o=oddsOf(a),capd=oddsCapped(a);const rolled=o<100&&!a.lock;const tc=optK(a);
  const kx=a.kem?" · kèm: "+a.kem:"";/* ACT-MOVE-6: a side effect that comes either way (jtoil look reaction) */
  if(a.k&&AOUT[a.k]){return kitParse(actLineRaw(a.k,rolled?word(o):"",[`${tc} khắc`,fmt(a.c||{})].filter(Boolean).join(", "))+kx)}/* ACT-MOVE-6: kit rows like every other path (was the raw line: an empty card body where the frame does not re-parse) */
  /* ACT-MOVE-6 law 3: an x that already carries its own kit labels (odds word · thành: … · hỏng: …, e.g. jration «Lấy trộm son phấn») is passed whole — never nested inside one «thành:» row */
@@ -96,7 +100,7 @@ Object.assign(ITIMG,{tramngoc:"tram-phuong",vongvang:"vong-ngoc",gamvang:"gam-to
 (function(){const a1=approachOne;approachOne=function(){if(!facOf(S)&&(S.facs||[]).length&&roll(BAL.cv.facAsk)){const oa=npcWhy("facAsk",{minAff:0});/* npc-purpose G2: the leader who most needs her (liking, a shared foe, a thin faction) */const l=oa&&oa.who,f=l&&facOf(l);if(l&&f&&l!==S){const m=facAskCard(l,String(oa.why||""));if(m)return m}}return a1.apply(this,arguments)}})();
 /* save-unseen-lists r4 (LAW 11 / 6c): the faction invitation «Có người đến» (an approach, made at the step) is BUILT by a registered generator from the
    leader (id) and the reason; her faction is found again from the live state — written into the sổ and made again on load */
-const facAskCard=rcpReg("facAsk",(l,why)=>{const f=l&&facOf(l);if(!f||l===S||facOf(S))return null;return{ev:1,t:"Có người đến",who:pv(l),h:`<p>${l.name}, người đứng đầu ${f.name}, mời ngươi vào phe (${why}).</p>`,opts:[{n:"Nhận lời vào phe",fx:{},x:`nàng ${pvQuy(l,BAL.eff.j25.go,"quý ngươi")} · kẻ thù của phe oán ngươi`,go:()=>{f.m.push(key(S));relAdd(S,l,BAL.eff.j25.go)}},{n:"Khéo từ chối",fx:{suc:BAL.cv.rest},x:`giữ sức, không dính vào phe ai · nàng quý ngươi ${balSg(spSee("rel",BAL.eff.j25.go_2))}`,go:()=>relAdd(S,l,BAL.eff.j25.go_2)}]}});
+const facAskCard=rcpReg("facAsk",(l,why)=>{const f=l&&facOf(l);if(!f||l===S||facOf(S))return null;return{ev:1,t:"Có người đến",who:pv(l),h:`<p>${l.name}, người đứng đầu ${f.name}, mời ngươi vào phe (${why}).</p>`,opts:[{n:"Nhận lời vào phe",fx:{},x:`nàng ${pvQuy(l,BAL.eff.j25.go,"quý ngươi")} · kẻ thù của phe oán ngươi`,go:()=>{f.m.push(key(S));relAdd(S,l,BAL.eff.j25.go)}},{n:"Khéo từ chối",fx:{suc:BAL.cv.rest},x:`giữ sức, không dính vào phe ai · nàng quý ngươi ${affSg(l,S,BAL.eff.j25.go_2)}`,go:()=>relAdd(S,l,BAL.eff.j25.go_2)}]}});
 /* card sub-tabs: one group at a time, remembered per role */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pct]");if(!b)return;e.stopPropagation();e.preventDefault();window.__pcTab=window.__pcTab||{};window.__pcTab[b.dataset.role]=b.dataset.pct;const c=b.closest(".pcr");c.querySelectorAll(".pct").forEach(x=>x.classList.toggle("on",x===b));c.querySelectorAll(".pcg").forEach(g=>g.classList.toggle("on",g.dataset.g===b.dataset.pct))},true);
 /* consort faces by DRESS TIER (picked by rank), reviewed by eye: only serene, slim, adult, approved-style faces; stern, plump, sad or childlike ones are left out */
@@ -122,6 +126,6 @@ function rankBoard(){const L=consorts().concat(rivals.filter(v=>v.alive&&v.out))
   const known=me||knows(p);const req=me&&r<7?promoReqP(S).filter(x=>!x[0]).map(x=>x[1]):[];
   return `<div class="rrow2">${mdH(me?pMe():pv(p),"sm")}<div><b>${me?"Ngươi":p.name}</b> <span class="past">${r>=7?"Hoàng hậu":RANKS[r].n}${p.out?" · lãnh cung":""}</span>
    <div class="rl">${me?`${ic("sung",14)}Sủng ${S.sung} · Danh ${S.danh}`:favLine(p)} · ${since} tháng từ lần sắc phong trước</div>
-   ${r<7&&!p.out?`<div class="rl">Lên ${nx}: ${me?(req.length?`<span class="ef r">còn thiếu: ${req.join("; ")}</span>`:`<span class="ef g">đủ điều kiện</span>`):known?`cần Sủng ${RANKS[r+1].s}, Danh ${RANKS[r+1].d}${p.hh<=-40&&r+1>=2?' · <span class="ef r">Hoàng hậu chặn</span>':""}`:'<span class="ef n">chưa rõ</span>'}</div>`:""}</div></div>`}).join("")}</div>`}
+   ${r<7&&!p.out?`<div class="rl">Lên ${nx}: ${me?(req.length?`<span class="ef r">còn thiếu: ${req.join("; ")}</span>`:`<span class="ef g">đủ điều kiện</span>`):known?`cần Sủng ${RANKS[r+1].s}, Danh ${RANKS[r+1].d}${p.hh<=qBlockAt(p)&&r+1>=2?' · <span class="ef r">Hoàng hậu chặn</span>':""}`:'<span class="ef n">chưa rõ</span>'}</div>`:""}</div></div>`}).join("")}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rboard]");if(b){e.stopPropagation();window.__rb=!window.__rb;render()}},true);
 (function(){const r0=rvTabHTML;rvTabHTML=function(){const btn=`<button class="pct${window.__rb?" on":""}" data-rboard="1">${window.__rb?"Về hồ sơ từng người":"Bảng phẩm vị"}</button>`;if(window.__rb)return `<div class="pgwrap"><div class="pctabs">${btn}</div><div style="overflow:auto;min-height:0">${rankBoard()}</div></div>`;return r0.apply(this,arguments).replace('<div class="pgwrap">',`<div class="pgwrap"><div class="pctabs">${btn}</div>`)}})();
