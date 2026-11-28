@@ -849,3 +849,7 @@ B-REGATE-SAVE (save-fail-warn-r2 + kk77 onto LIVE; §B) | review/save-fail-warn-
 B-PLAYSTOP-PUNISH (flight; §C) | review/b-ps-punish | session_01N1tNP4rVLdsuNd9Cqs8QMV (opus) | RUNNING | 28/11 18:55Z (Foreman B ROOT 3 child 5)
 B-PLAYSTOP-ROLES (flight; §D) | review/b-ps-roles | session_01N1tNP5VRbxaSZKxTkAhSFv (opus) | RUNNING | 28/11 18:55Z (Foreman B ROOT 3 child 5)
 B-PLAYSTOP-DLG (flight; §E) | review/b-ps-dlg | session_01N1tNP54RCNMDukxZ9cvaSv (sonnet) | RUNNING | 28/11 18:55Z (Foreman B ROOT 3 child 5)
+E-FS1 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS1 | (opening) | RUNNING | 28/11 19:05Z (Foreman E C14)
+E-FS2 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS2 | (opening) | RUNNING | 28/11 19:05Z (Foreman E C14)
+E-FS3 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS3 | (opening) | RUNNING | 28/11 19:05Z (Foreman E C14)
+E-FS4 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS4 | (opening) | RUNNING | 28/11 19:05Z (Foreman E C14)
