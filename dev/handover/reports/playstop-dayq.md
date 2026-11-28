@@ -58,3 +58,13 @@ Paint / navigation only: no S key, no random draw, no number, no player-visible 
 | `selx-rest-full.js` | FAIL | PASS | |
 | `dayq-layer-scan.js` | ring rule MISSING (exit 1) | PRESENT (exit 0) | |
 | test-side notes | the jevc daily big-event cap defers a test visitor to a later day BY DESIGN (EVCW, not lost) — lifted in the test setup; arrival cards the tapper cannot answer («Kỳ ngộ» two-tap) cleared in setup only | | |
+
+### Final build (review/playstop-dayq on LIVE 51a310e2, rebuilt)
+| test | result |
+|---|---|
+| playstop-dayq.js R1–R4 Fold + iPad | **ALL PASS 8/8** |
+| q-softlock.js | Q-SOFTLOCK PASS (Fold + iPad, 0 page errors) |
+| next-dead.js | FIX-6 PASS (Fold + iPad) |
+| dayq-hold.js | PASS 50 cases |
+| dayq-order.js | PASS |
+Not run here: quickcheck alone (slow suite) and dayq-noturn.js (night gate untouched) — for the reviewer if wanted.
