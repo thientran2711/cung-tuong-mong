@@ -1,4 +1,5 @@
-# ~86% xong · còn 37 việc không tính hình nhân vật (LIVE e1130869)
+# ~87% xong · còn 32 việc không tính hình nhân vật (LIVE 3211955a)
+Recount MAIN 191 28/11 18:58Z: rows 39 Hậu cung card, 42b tai mắt, 45 Lãnh cung/dead lists, 46 chest one-by-one, 47 allotment verified LIVE by finishers (HAU-CUNG2, TAI-MAT-KNOW2, OWNER-UI-A2, allot-pace-r3 in 06f1c98a) → struck → 32 open, ~87 %. (Row 45 PHÚC DUYÊN deck stays: EMP-DAY-B parked till after flight.)
 Recount MAIN 188 28/11 08:38Z: row 22 THIN P4/P6/P8 already LIVE (B verified) → struck → 37 open, ~86 %.
 Recount MAIN 188 28/11 08:21Z: a96564ad lr-rules-r2 (rules-r1 = lc34-b3a + B f14role-inherit + D rank-pace + f14role-rows + tuantang-warn) → LIVE; no row closed (rules work, parts of 4/11/12) → 38 open, ~86 %.
 Recount MAIN 187 28/11 07:36Z: 22afefb4 lc35-ui (ui6 incl. kk66-ui5 + webkit-lb + tsg-kpk time-spill fix + kit-screenveil + kk67 figplaque) → LIVE; row 23 screen veil closed → 38 open, ~86 %.
@@ -55,14 +56,9 @@ State: LIVE = on main · partly = some pieces LIVE · open.
 | 36 | Wording/hint batch: odds wording 43, WORDING-GAIN 53, closing-chip 39, buy-where links 41, OB-VERDICT-3 (42), kit-bac-progress 36, kit-name-stranger 22 | various | open/queue |
 | 37 | Oán rate (OB 55) + daily noise (qc-noise r10b) | D | open |
 | 38 | Found on LIVE: «Hội phối đồ: báo đề» empty-list stuck modal (Fold); ob-oan-enc «Nguy hiểm chung» FAIL | DRESS-FIX (Hội phối đồ) + OAN-PACE-2 (ob-oan-enc) | open |
-| 39 | Hậu cung card = info only + big frame + «Tìm gặp»/«Ghé cung» + round picker avatars (OD 27/11 00:05–00:42Z) | KK51-P2 | open: round avatars done 052433a5 |
 | ~~40~~ | ~~ACT-MOVE: person acts only where she really is (Dư đồ meet / Hành sự / her palace), Emperor 6 moves (OD 00:32–00:54Z)~~ | ACT-MOVE-3 | LIVE 0562e15f (act-move-5 batch 1+2 via door-onetap land) |
 | ~~41~~ | ~~DOOR-ONETAP: all 58 merged doors → one-tap best-fit acts, tier bounds outcome, NPC + co-op same (OD 01:03–01:14Z)~~ | DOOR-ONETAP | LIVE 0562e15f (lc28-do); door-onetap-hs delta f984a862 at RV-163F |
 | 42 | Whole-game 3-tier Nhẹ/Vừa/Nặng audit + convert (law 2 rewritten, OD 00:46–00:50Z) | Foreman E | open: audit running |
 | 43 | Witness 3 tiers (Đe dọa/Mua chuộc/Thủ tiêu), Xóa dấu vết, exposure line, Đức vs Danh (OD 00:13–00:57Z) | PUNISH-TIER-5 | open: real-proof a2902d43 RV PASS |
 | 45 | «PHÚC DUYÊN» = her own deck of EARNED cards (ban thưởng / bought / favours), two natures: DÙNG MỘT LẦN (ân tình, miễn tử/hộ mệnh, tokens: used = gone, unused = back) vs THƯỜNG TRỰC (identity/signature/network/skill: always back), ân tình fades if its NPC dies/turns enemy (OD ~02:30Z → ~02:35Z); APPROVED ~02:32Z; 2 PHASES (phase 1 core deck · phase 2 trade/found/signatures/rare card-acts 10–15) ~02:45Z; a card NEVER replaces an action: buttons stay for everyone, cards only BOOST named actions (+bậc / better tier / protection / hộ mệnh), named by the advantage (OD ~02:40Z, ablation dropped) (OD ~01:50Z → ~02:00Z → ~02:10Z; families CÔNG/THỦ/THỜI CƠ, grades Phàm/Lương/Thượng/Tuyệt ngà/bạc/vàng/ngọc, max 1 card per act ~02:15Z; Kho bài store + carried deck 10, season 3 months draw 3, trade/find, signature not tradeable ~02:25Z (KIT_REQUESTS «KHO BÀI», icon → C); starter deck per identity 4–6 cards + 1 signature card per road (40), robot ±10 %, NPC consorts same ~02:20Z; later kit card face → KK53) | Foreman E | open: card→action boost table first → show sếp |
 - LIVE since 24/11 not above: ACT-MERGE b881686f, ctp 639455a2, os 504d2e6a (one-sieve, ob-verdict, kem-row = OB 19/20/38), oan 53319e6f (OB 37), stat-pace 4cfcda61 (OB 15), audio-ipad 4fae357a, tinbao 50f8a13b, tainghe e4314b74, place-rules 9812646a.
-| 42b | TAI-MAT-KNOW owner bug 04:16Z (oán only when master knows; her turned servant unknown until Tra xét) | MAIN | RUNNING session_01Rc5AsLs77k5Zjpz1euhJR4 |
-| 45 | Lãnh cung faded-sepia + dead kept in lists (Hưởng dương/thọ, Nguyên do) owner 05:10Z | MAIN | RUNNING OWNER-UI-A session_01Rc5AsL76TjyWixB9Lf5iWr |
-| 46 | Chest items pop one by one, no list frame, owner 05:10Z | MAIN | RUNNING OWNER-UI-A |
-| 47 | Allotment by season / unused items (vải, phấn, than) — expert first, owner 05:10Z | C | ORDER 05:12Z |
