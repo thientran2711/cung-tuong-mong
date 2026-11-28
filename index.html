@@ -1546,6 +1546,9 @@ function runOpt(a){if(!canPay(a))return null;window.__oddsSoft="";const capd=odd
   if(ok){if(a.go)a.go()}else if(a.fail)a.fail();
   return ok}
 function cardCost(a){return a.k||(a.c&&a.c.suc<=-20?4:a.c&&(a.c.suc||a.c.bac||a.c.duc)?2:1)}
+/* K-GROUP-COST (RV-188 note a, laws 2/4): a door group card (jdoor DOOR.deck fold) carries its members' cost span: k = the cheapest usable way, kHi = the dearest way it lists;
+   the card prints «1–4 khắc», never only the cheapest way while a dearer one sits inside */
+function cardCostW(a){const k=cardCost(a);return a&&typeof a.kHi==="number"&&a.kHi>k?`${k}–${a.kHi}`:String(k)}
 function act(i){const a=deck[i];if(!a||(a.b!=null&&(S.buoi||0)!==a.b)||!can(cardCost(a))||a.done||S.dead||Q.length||!canPay(a))return;a.done=1;spend(cardCost(a));runOpt(a);render()}
 
 /* places */
@@ -1905,8 +1908,12 @@ function nightRg(){return harsh()?1:4}
 /* empty-modal (MAIN 167): the ONE queue dialog always follows the queue — if any code took the shown card out of Q (spread, splice, Q=[]), the next
    render shows Q[0] or closes the dialog; a stale card over an empty queue (no way out) cannot stay. Wrapped after every module has loaded. */
 function kitModalLive(m){if(!m||!m.opts)return true;const ci=kitCancelIx(m);return m.opts.some((c,i)=>c&&i!==ci&&!c.off&&!(c.fx&&c.fx.bac&&S.bac+c.fx.bac<0))}
-setTimeout(()=>{try{/* the empty state goes in AFTER every dialog wrapper has drawn (kit dialog frames rebuild the body) */const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);try{const M=document.getElementById("modal"),m=Q[0];
-  if(M&&!M.hidden&&m&&!kitModalLive(m)&&!M.querySelector(".kempty")&&typeof kitEmpty==="function"){const host=M.querySelector(".opts")||document.getElementById("mb");if(host)host.insertAdjacentHTML("beforeend",kitEmpty("Lúc này không còn việc để chọn",["Đóng thẻ này; khi đủ điều kiện, việc sẽ mở lại."],{topic:m.t,noart:true}))}}catch(e){}return r};window.showModal=showModal}catch(e){console.error("modal empty",e)}
+/* K-EMPTY-UNDER (RV-183 P2): the panel goes in the stage text bubble (.kstage .k3right>.kpmain), else BEFORE the option list — never inside it — a dealt hand (.opts.khand, jkhand) is a fixed-height box of absolutely
+   placed cards that covered a panel appended inside. Frame wrappers that run after this one (jksize k3 frame) rebuild the body and keep only .opts, so the put
+   is idempotent and runs again after the next two frames. */
+function kitModalEmptyPut(){try{const M=document.getElementById("modal"),m=Q[0];if(!M||M.hidden||!m||kitModalLive(m)||M.querySelector(".kempty")||typeof kitEmpty!=="function")return;
+  const t=M.querySelector(".dlg.kstage .k3right>.kpmain"),g=!t&&M.querySelector(".opts"),host=t||g||document.getElementById("mb");if(host)host.insertAdjacentHTML(g?"beforebegin":"beforeend",kitEmpty("Lúc này không còn việc để chọn",["Đóng thẻ này; khi đủ điều kiện, việc sẽ mở lại."],{topic:m.t,noart:true}))}catch(e){}}
+setTimeout(()=>{try{/* the empty state goes in AFTER every dialog wrapper has drawn (kit dialog frames rebuild the body) */const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);kitModalEmptyPut();requestAnimationFrame(()=>requestAnimationFrame(kitModalEmptyPut));return r};window.showModal=showModal}catch(e){console.error("modal empty",e)}
  try{if(typeof render!=="function")return;const r0=render;render=function(){const r=r0.apply(this,arguments);try{const M=document.getElementById("modal");if(M&&!M.hidden&&M.__m&&M.__m!==Q[0])showModal()}catch(e){}return r};window.render=render}catch(e){console.error("modal sync",e)}},0);
 
 /* origin storylines */
@@ -5407,7 +5414,7 @@ function kemCol(h){return String(h).replace(/<span class="ef ([gn])">([\s\S]*?)<
 /* the act card */
 function cardH(a,i){const poor=!a.lock&&!canPay(a),o=oddsOf(a),capd=oddsCapped(a),sft=capd||agSoft(o+lotB(S,a.dom));/* AG soft fail at the cap: one rule with runOpt */const dis=!can(cardCost(a))||a.done||poor||a.lock||S.dead||(a.b!=null&&(S.buoi||0)!==a.b);const rolled=o<100&&!a.lock;
  const ow=rolled?(capd?capW():word(optOdds(a))+lotTag(a.dom,o)):"";
- return `<button class="card kcard" data-i="${i}" ${dis?"disabled":""}><h4>${a.n}</h4><span class="ktime">${pips(cardCost(a))} ${cardCost(a)} khắc${a.b!=null?` · Chỉ ${BUOI[a.b].toLowerCase()}`:""}</span><p>${a.t||""}</p><span class="krow">${oddsChip(ow)}</span>
+ return `<button class="card kcard" data-i="${i}" ${dis?"disabled":""}><h4>${a.n}</h4><span class="ktime">${pips(cardCost(a))} ${cardCostW(a)} khắc${a.b!=null?` · Chỉ ${BUOI[a.b].toLowerCase()}`:""}</span><p>${a.t||""}</p><span class="krow">${oddsChip(ow)}</span>
  <span class="kgrid"><span class="kl">Tốn</span><span>${effList([fmt(a.c)||"không",ducWarnTxt(a.c)])}</span><span class="kl">Thành</span><span>${effList([fmt(a.w||{}),String(a.x||"").split(/ · kèm: /)[0]],"g")}</span>${/ · kèm: /.test(a.x||"")?`<span class="kl">Kèm</span><span>${kemCol(effList(String(a.x).split(/ · kèm: /)[1],"r"))}</span>`:""}${rolled?`<span class="kl">Bại</span><span>${effList(sft?kitSoftW(a.c):payWinFail(a,failTxt(a))||"không mất gì","r")}</span>`:""}</span></button>`}
 /* route the older line builders through the kit */
 function ducWarnTxt(c){const d=c&&c.duc;if(!d||d>=0||!S||S.rank>=7)return"";const after=S.duc+d,nd=hhNeed(S).duc;return after<nd?`Đức ${S.duc} → ${after}`:""}/* owner 07:05Z: the card shows only "Đức a → b"; the threshold lives in the top-bar Đức chip (jk3), read from BAL */
@@ -72666,7 +72673,7 @@ function kitOptUnify0(c){if(KIT_OPT_UNI)return;try{KIT_OPT_UNI=1;const sib=[...c
 function kitOptFinal(b){try{if(!b||!b.matches||!b.matches("button.ka.kopt")||b.classList.contains("kcard")||b.closest(".pc")||b.classList.contains("kbare"))return;/* KIT §93.7 bare selection card: no rows */
 
  {const k1=b.querySelector("small.kb");if(b.__kofSig&&k1&&b.__kofSig===kitOptSig(b,k1))return}/* idempotent: our own DOM edits must not re-trigger the observers that call us */
- b.querySelectorAll(".kfill,.kobang,.kdup").forEach(e=>e.remove());b.querySelectorAll(".kofold").forEach(e=>e.classList.remove("kofold"));
+ b.querySelectorAll(".kfill,.kobang,.kdup").forEach(e=>e.remove());b.querySelectorAll(".kofold").forEach(e=>e.classList.remove("kofold"));b.querySelectorAll(".kcpsrc").forEach(e=>e.classList.remove("kcpsrc"));
  const body=b.querySelector(":scope > .kabody")||b;let kb=body.querySelector(":scope > small.kb, :scope > .kb");if(!kb){kb=document.createElement("small");kb.className="kb";body.appendChild(kb)}
  const row=(cls,lab,chips)=>{const r=document.createElement("span");r.className="kr "+cls;r.innerHTML=`<span class="krl">${lab}</span><span class="krv"></span>`;const v=r.querySelector(".krv");chips.forEach((c,i)=>{if(i){const sp=document.createElement("span");sp.className="ksep kdup";sp.textContent="·";v.appendChild(sp)}v.appendChild(c)});return r};
  const chipsOf=r=>r?[...r.querySelectorAll(":scope > .krv > .ef, :scope > .krv > .kwhy")]:[];
@@ -72690,7 +72697,7 @@ function kitOptFinal(b){try{if(!b||!b.matches||!b.matches("button.ka.kopt")||b.c
    if(l0)loss.push(cp(l0.replace(/(^|;\s*)hỏng thì\s+/g,"$1"),"r"))/* the Bại / Mất label says it: never «hỏng thì …» inside a row (OD 27/11 ~05:27Z) */}
   else{const e=document.createElement("span");e.className="ef n kdup";e.textContent="không";gain.querySelector(".krv").appendChild(e);try{(window.__kitNoGain=window.__kitNoGain||[]).push((b.querySelector(".kan,b")||b).textContent.trim().slice(0,60))}catch(x){}/* KK54 (law 3 census, MAIN 171): every card whose Được falls back to «không» is listed here (test hook, no effect) */}}
  const matRow=loss.length?row("kr-mat2 kdup","Mất",loss):null;if(matRow)kb.appendChild(matRow);const keep=new Set([ton,gain,matRow]);const dis=b.classList.contains("kdis");
- let extra=false;[...kb.children].forEach(r=>{if(keep.has(r)||r.classList.contains("kdup0"))return;r.classList.add("kofold");if(!(r.classList.contains("kr-mat")||(sure&&r.classList.contains("kr-bai"))||gains.includes(r)))extra=true});
+ let extra=false;[...kb.children].forEach(r=>{if(keep.has(r)||r.classList.contains("kdup0"))return;r.classList.add("kofold");if(!(r.classList.contains("kr-mat")||(sure&&r.classList.contains("kr-bai"))||gains.includes(r)))extra=true;else r.classList.add("kcpsrc")/* K-HAND-DUPMAT (KK70): a source row whose chips the face copies (Mất → the Mất/Bại row, a sure card's Bại, the extra Được rows) — kitOptCopy(face) drops it */});
  /* order: Tốn · Được · the folded rest; the Được slot is ALWAYS labelled Được (a rolled card's Thành row, Được ngay …) */
  {const l=gain.querySelector(":scope > .krl");if(l)l.textContent=sure?"Được":"Thành";/* OD 27/11 ~05:27Z (owner approved 05:29Z): a card with ODDS reads «Thành:» (green) + «Bại:» (red) on its own line; only a SURE card reads «Được:» / «Mất:» — kaRows labels, as the act cards */if(!sure){gain.classList.remove("kr-duoc");gain.classList.add("kr-thanh");if(matRow){matRow.classList.remove("kr-mat2");matRow.classList.add("kr-bai");const ml=matRow.querySelector(":scope > .krl");if(ml)ml.textContent="Bại"}}}gain.classList.toggle("kwinrow",!sure&&gain.classList.contains("kr-thanh"))/* K-WIN-PAY (KIT_REQUESTS 21/11 econ-tamco F1): on a rolled card the Được slot IS the Thành row, so a red item there (a price paid only when it works, §88 THÀNH Mất) reads «… khi thành» */;kb.insertBefore(ton,kb.firstChild);ton.after(gain);if(matRow)gain.after(matRow);
  if(free){ton.remove();gain.remove();if(!b.classList.contains("kfree"))b.classList.add("kfree")}else if(b.classList.contains("kfree"))b.classList.remove("kfree");
@@ -72791,7 +72798,7 @@ window.kitOptTier=kitOptTier;window.kitOptCards=kitOptCards;
    (j63 «button.ka:disabled .kr-mat / .kr-kem / .kr-bai {display:none}») hid EVERY Mất / Kèm / Bại row on it — the player read only Được on a card
    whose model held 5 Mất rows («Nhận bạc, làm tai mắt»). Now the copy is .kopinfo (exempt from that rule) and only a copy of a LOCKED card
    (disabled / .kdis) carries .khlock, which keeps the locked look. A no-roll card's Bại row is a certain loss: it is labelled Mất, as on the card. */
-function kitOptCopy(b,face){const c=b.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));c.querySelectorAll(face?".kaart,.kobang":".kaart,.kobang,.kfill,.kdup,.kdup0").forEach(e=>e.remove());/* face = the hand's enlarged card (jkhand kitHandBigBuild, KIT §101.10 «info on the FRONT»): it keeps the card face's own Tốn / Được rows (.kfill / .kdup) and shows the hint only when no row says it; every source row (Được, Mất, Kèm, Bại) is kept either way */c.querySelectorAll(".kofold").forEach(e=>e.classList.remove("kofold"));
+function kitOptCopy(b,face){const c=b.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));c.querySelectorAll(face?".kaart,.kobang,.kcpsrc":".kaart,.kobang,.kfill,.kdup,.kdup0").forEach(e=>e.remove());/* K-HAND-DUPMAT (KK70, TMK-WARN-3): the face keeps the face rows (.kfill / .kdup copies), so the SOURCE rows those copy (.kcpsrc, kitOptFinal) go — a sure card's «Mất» printed twice (kr-mat2 copy + the unfolded kr-mat / kr-bai); the plain copy keeps the sources and drops the copies *//* face = the hand's enlarged card (jkhand kitHandBigBuild, KIT §101.10 «info on the FRONT»): it keeps the card face's own Tốn / Được rows (.kfill / .kdup) and shows the hint only when no row says it; every source row (Được, Mất, Kèm, Bại) is kept either way */c.querySelectorAll(".kofold").forEach(e=>e.classList.remove("kofold"));
  c.querySelectorAll(".kr-ton,.kr-duoc").forEach(r=>{if(!r.querySelector(".krv > *")&&!(r.querySelector(".krv")||{}).textContent)r.remove()});
  if(!b.querySelector(".kat .kodds"))c.querySelectorAll(".kr-bai > .krl").forEach(l=>{l.textContent="Mất"});
  ["--kx","--ky","--kr","--k3s","min-height"].forEach(p=>c.style.removeProperty(p));c.classList.remove("kopt","kart","klift","kfdown");c.classList.add("kopinfo");if(b.disabled||b.classList.contains("kdis"))c.classList.add("khlock");
@@ -103283,7 +103290,7 @@ DOOR.road=function(){try{if(typeof isKc==="function"&&isKc())return"kc";if(typeo
    const host=P;/* one door per key on the panel: the kit panes wrap cards one by one (kpanec), so siblings are not a list; the door stands where its first way stood */let hm=grp.get(host);if(!hm){hm=new Map();grp.set(host,hm)}if(!hm.has(k))hm.set(k,{k,r,mem:[]});hm.get(k).mem.push(b)}
   for(const hm of grp.values())for(const g of hm.values()){if(g.mem.length<2)continue;
    const W=g.mem.map(b=>({i:+b.dataset.i,dis:!!(b.disabled||b.classList.contains("kdis"))}));const ok=W.filter(w=>!w.dis);const lead=deck[(ok[0]||W[0]).i];DART[g.k]=lead.n;
-   const o={n:g.k,t:g.r.h||"",k:Math.min(...(ok.length?ok:W).map(w=>cardCost(deck[w.i]))),c:{},w:{},x:W.map(w=>String(deck[w.i].n).split(", ")[0]).join(" · "),dom:lead.dom,lock:!ok.length};
+   /* K-GROUP-COST: k = the cheapest usable way (what she can do now), kHi = the dearest way the card lists (its Thành names every way) */const KW=(ok.length?ok:W).map(w=>cardCost(deck[w.i])),KA=W.map(w=>cardCost(deck[w.i]));const o={n:g.k,t:g.r.h||"",k:Math.min(...KW),kHi:Math.max(...KA),c:{},w:{},x:W.map(w=>String(deck[w.i].n).split(", ")[0]).join(" · "),dom:lead.dom,lock:!ok.length};
    try{const Ro=ok.map(w=>deck[w.i]).filter(a=>a.o!=null&&a.o<100);if(ok.length&&Ro.length===ok.length)o.o=Math.max(...Ro.map(a=>a.o))}catch(e){}/* every usable way rolls: the best way's odds; a sure way keeps the sure look */
    const tp=document.createElement("template");tp.innerHTML=cardH(o,W[0].i).trim();const b=tp.content.querySelector("button");if(!b)continue;
    b.removeAttribute("data-i");b.dataset.ddoor=g.k;b.dataset.ddh=g.r.h||"";b.dataset.ddi=W.map(w=>w.i).join(",");b.dataset.ddx=W.map(w=>w.dis?0:1).join(",");
@@ -105374,7 +105381,7 @@ function kitHandBigPlace(b,z,dl,top0,L,R){try{const K=KIT_HAND.big,ip=kitHandWid
   /* a hand that stands at the very top of its pane (outside #modal: no story above it) has no room above: the card goes UNDER the row instead, still never over it */
   if(above<K.tall&&under>above){below=true;top=Math.round(gr.bottom+K.gapHand)}else bot=Math.min(bot,Math.round(gr.top-lf-K.gapHand));
   /* a hand that fills its whole pane (iPad side panel, 4 × 3 cards): neither side has room → the WHOLE hand shrinks toward its top (every card still visible, in its slot) to free the room for the card under it, never under the card */
-  g.style.transform="";g.style.transformOrigin="";if(Math.max(above,under)<K.minHw+20&&g.offsetHeight>0){const H0=g.offsetHeight,need=K.minHw+60,k=Math.max(K.shrinkMin,Math.min(1,(bot0-gr.top-K.gapHand-need)/H0));if(k<1){g.style.transformOrigin="50% 0";g.style.transform=`scale(${k.toFixed(3)})`;below=true;bot=bot0;top=Math.round(gr.top+H0*k+K.gapHand)}}}catch(e){}
+  g.style.transform="";g.style.transformOrigin="";if(Math.max(above,under)<K.minHw+20&&g.offsetHeight>0){const H0=g.offsetHeight,need=K.minHw+60,k=Math.max(K.shrinkMin,Math.min(1,(bot0-gr.top-K.gapHand-need)/H0));/* K-HAND-CLIP (KK71, law 10 «text never clipped»): shrink only when the room it frees UNDER the hand beats the room above it — a short dialog (Fold) left 127 px under the shrunk hand while 186 px stood free above, and the wide card clipped its last line */if(k<1&&Math.round(bot0-(gr.top+H0*k+K.gapHand))>above){g.style.transformOrigin="50% 0";g.style.transform=`scale(${k.toFixed(3)})`;below=true;bot=bot0;top=Math.round(gr.top+H0*k+K.gapHand)}}}catch(e){}
  const room=Math.max(80,Math.round(bot-top-4));let w=Math.round(Math.min(K.w[ip],R-L)),h=Math.round(w*K.asp);const wide=room<K.tall;
  if(wide){w=Math.round(Math.min(K.ww[ip],R-L));h=Math.min(room,Math.max(K.minHw,Math.round(w*.62)))}else if(h>room){h=room;w=Math.round(h/K.asp)}
  z.classList.toggle("khwide",wide);window.__khdbg={top,bot,room,wide,below,w,h};
@@ -110422,7 +110429,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="fcc53f70a54d";window.CTM_BUILD=BUILD;
+const BUILD="cce5cc8c1794";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
