@@ -167,3 +167,20 @@ Tests that exist: dev/test/kyc-play.js + kyc-fixture.jsonl, kyngo-unit.js, kyngo
 ### ITEM 0 for the successor (Foreman E C13 RULING 28/11 14:48Z on note (b), received after my rollover line) — do FIRST, small commit, «RV READY (delta twin cap)» to C13 + reviewer E-TIER-B14-RV session_01DgYSWmZMw21UJhXnWG9JaT
 Ruling (C13): «law 2 wins over the old number. Replace BAL.altK.sucMax 20 IN PLACE with a per-tier cap (a ladder NHẸ < VỪA < NẶNG, read from BAL, nothing typed), so that the twins of NHẸ/VỪA/NẶNG bạc cost Sức that rises by tier at every rank. Also do j67 altOf67 on the same helper (one core). Extend bac-twin-scan: twin Sức strictly rising by tier at ranks 0..max, plus a mutant (flat cap) that must FAIL.»
 Where (review/e-tier-b14 2487e9fa, dev/build/jstory.js L43–65): altCost(bac,rk,suc0,pen0) reads K.sucMax; twinSuc(bac,rk) → twinC(c,rk) → twin6(n,s) and twinNpc(v,loss,rk) do NOT receive the way's tier today. Callers: j7c twin6(j7cFill…) inside twinsLast(ids.map(…)); j68c / j71c / jworldc twinsLast(Object.entries(sd.stances)…twin6(…)) — the stance's index in the entries = its tier i (BAL.<fam>.tier[i]); jworldc twinNpc(v,loss…) per stance. j67 (opts67 wrapper L66–70): bạc ways `silver` have no tier field → one rule needed (e.g. tier = rank of the way's Bạc among the hồi's bạc ways, cheapest = NHẸ; state it in the report, ask C13 if unsure). Note a cap alone cannot make Sức rise when uncapped values are equal — the scan must check the final Sức per tier (floor BAL.alt67Suc 6 also flattens at high rank: rank 6–7 Bạc 20 → 6), so the ladder likely needs a per-tier floor too (sucMin by tier) — check the table in note (b).
+
+---
+# E-TIER-B14d (successor) — session_01DgYSWkTUS9Q9Ngw8Z2bkzM · depth 5 · START_CTX ≈ 4 % (1M; get_session read 0, own estimate) → roll at 29 %
+PRIORITY #1 CHECK ('e-tier-b14 jkyc j70c altK.sucMax'): OD 27/11 ~00:46Z law 2 | main LIVE 42b55b80 | review/e-tier-b14 2487e9fa (part 1 under review by E-TIER-B14-RV) | claims E-TIER-B14c (rolled; this is its successor).
+KIT CHECK: no UI part added or changed (BAL + rule helpers + scan only).
+
+## STEP A — twin Sức cap by tier (Foreman E C13 ruling 28/11 14:48Z) — commit 58fd714c on review/e-tier-b14
+- BAL.altK.sucMax 20 replaced IN PLACE by ONE ladder [10, 15, 20] (NHẸ · VỪA · NẶNG). jstory sucBand(t): the twin of a tier-t way costs Sức in [sucMax[t−1]+1, sucMax[t]] (tier 0 floor = the caller's floor, BAL.alt67Suc 6) — so the bands never overlap and the twins rise strictly by tier at every rank. A road with no tier (one bạc way on its hồi, j72 alt72, jeitem, jnolock) keeps the old span (floor … top 20): their numbers are unchanged.
+- altCost / twinSuc / twinC / twin6 / twinNpc / altOf67 take the way's tier; j7c / j68c / j71c / jworldc pass the stance index (= BAL.<fam>.tier index); jworldc NPC round passes it to twinNpc (law 1).
+- j67 rule (hồi ways carry no tier): tier67 = the way's place among the hồi's bạc ways by Bạc (cheapest = NHẸ, ties keep the hồi's order, a 4th and later = NẶNG; 4 hồi dtq_*_6.c1 have 4 bạc ways); a hồi with ONE bạc way has nothing to rank → no tier. Hồi with hand-written ALT67 routes keep them (not laddered).
+- Twin Sức now (Bạc step × rank 0..7):
+| way | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| NHẸ Bạc 20 | 10 | 10 | 10 | 10 | 9 | 8 | 6 | 6 |
+| VỪA Bạc 40 | 15 | 15 | 15 | 15 | 15 | 15 | 13 | 11 |
+| NẶNG Bạc 60 | 20 | 20 | 20 | 20 | 20 | 20 | 19 | 16 |
+- Gates (58fd714c): bac-twin-scan ALL PASS (j7c 111 · j68c 302 · j71c 58 · wc 41 twins, each = own Sức + altCost of its tier; j67 2932 hồi; NPC round paid Sức, none < 0; **tier ladder 876 sets with ≥2 bạc tiers, 0 not rising at ranks 0..7**) · MUT=flatcap (sucMax [20]) FAIL 84 sets ✔ · MUT=twinoff FAIL ✔ · j7c-play / j68c-play (460) / j71c-play / wc-play (91) ALL PASS · one-core guard / text / bind / text-rule PASS · time-spill PASS · hardlock-choice FAIL 10 on the branch AND on 2487e9fa without this change (pre-existing harness: «card shown with its 4 roads (4; Q [])») → ticket, not from this delta.
