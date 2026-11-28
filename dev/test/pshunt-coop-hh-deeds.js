@@ -53,6 +53,7 @@ async function week(A,B,tag){for(let i=0;i<3;i++){await clear(A);await clear(B)}
  const sync=async(ms=15000)=>{const t0=Date.now();while(Date.now()-t0<ms){await H.p.evaluate(()=>{try{COOPW.thin.flush()}catch(e){}});await sleep(500);
    const [hv,gv]=[await H.p.evaluate(()=>COOPW.thin.hv),await G.p.evaluate(()=>COOPW.thin.view&&COOPW.thin.view.v)];if(hv===gv)return true}return false};
  /* B-PLAYSTOP-PUNISH r2: NPC Hoàng hậu deeds ON the co-op guest (seat b): tịch thu with a real jewel + khất bổng; the guest's phone must show the loss, the week must merge, no page error */
+ if(!process.env.NODEEDS){
  const qid=await H.p.evaluate(()=>{let q=liveRivals(false).find(x=>!x.coop&&!x.out&&x.queen)||liveRivals(false).find(x=>!x.coop&&!x.out);q.queen=true;q.rank=6;return q.id});
  await H.p.evaluate(()=>COOPW.thin.withSeat('b',()=>{invAdd(S,{k:'tramngoc'});invAdd(S,{k:'vongngoc'})}));
  const rd=()=>COOPW.thin.withSeat?COOPW.thin.withSeat('b',()=>({inv:(S.inv||[]).length,jew:(S.inv||[]).filter(e=>(IT[e.k]||{}).kd==='Trang sức'&&!e.h).length,bac:S.bac,cut:S.cutPay||0,out:S.out||0,dead:!!S.dead})):null;
@@ -64,7 +65,8 @@ async function week(A,B,tag){for(let i=0;i<3;i++){await clear(A);await clear(B)}
  const gv=await G.p.evaluate(()=>({inv:(S.inv||[]).length,jew:(S.inv||[]).filter(e=>(IT[e.k]||{}).kd==='Trang sức'&&!e.h).length,bac:S.bac,cut:S.cutPay||0,dead:!!S.dead,Q:Q.length}));
  ok(gv.jew===B1.jew&&gv.cut===1,'D3 the guest phone shows the same loss + cut (no desync)',[gv,B1]);
  if(process.env.SHOTS){await G.p.screenshot({path:path.join(process.env.SHOTS,'deeds-guest-1.png')});await H.p.screenshot({path:path.join(process.env.SHOTS,'deeds-host-1.png')})}
- const bacG0=gv.bac;await week(H,G,'deed-week');await week(H,G,'deed-week2');
+ }
+await week(H,G,'deed-week');await week(H,G,'deed-week2');
  const g2=await G.p.evaluate(()=>({bac:S.bac,cut:S.cutPay||0,logs:(S.logs||[]).slice(0,6).map(l=>String(l).replace(/<[^>]+>/g,'').slice(0,120)),Q:Q.length,modal:!!document.querySelector('.dlg,#modal.on')}));
  console.log('guest after 2 weeks',JSON.stringify(g2));
  ok(g2.cut===0,'D4 the cut was consumed at a pay-day (no stuck flag)',g2);
