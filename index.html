@@ -4636,7 +4636,15 @@ function slotDec(z){
 /* every reader/writer of a big life store goes through these two (j6 save/loadSlot, j16 Sổ › export/import, jcloud rawSlot/writeSlot,
    jcoopworld week copy, jcoopthine guest copy); the text handed around (cloud, export code, hash) stays the plain JSON */
 function slotGet(k){let r=null;try{r=localStorage.getItem(k)}catch(e){return null}if(r==null)return null;try{return slotDec(r)}catch(e){console.error("slotDec",k,e);return null}}
-function slotPut(k,json){localStorage.setItem(k,json==null?json:slotEnc(json))}
+/* flight-save (FLIGHT-OFFLINE A2, owner flight 29/11): a sổ written by an OLD build (plain JSON, up to ~5.2 M chars) stays plain until that very
+   sổ is saved again — an untouched old Ô 2/3 or an old co-op copy kept the site store full, so EVERY new write of the life she plays was refused.
+   When a write is refused, every OTHER big plain store (sổ slots, co-op week copy, guest copies) is packed in place — lossless: written only when
+   slotDec(packed) gives back the exact text — and the write is tried once more. Nothing is ever dropped. */
+const SLOTBIG=k=>/^hclh-save-v2-\d+$|^ctm-coop-wk$|^ctm-thin-e:/.test(k);
+function slotRepack(skip){let n=0;try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k!==skip&&SLOTBIG(k))ks.push(k)}
+ for(const k of ks){try{const v=localStorage.getItem(k);if(!v||v.length<4096||v.slice(0,4)===SLOTZ)continue;JSON.parse(v);const z=slotEnc(v);if(z.length>=v.length||slotDec(z)!==v)continue;localStorage.setItem(k,z);n++}catch(e){}}}catch(e){}return n}
+function slotPut(k,json){if(json==null){localStorage.setItem(k,json);return}const z=slotEnc(json);try{localStorage.setItem(k,z)}catch(e){if(!slotRepack(k))throw e;localStorage.setItem(k,z)}}
+window.slotRepack=slotRepack;
 window.slotGet=slotGet;window.slotPut=slotPut;window.slotEnc=slotEnc;window.slotDec=slotDec;
 function ser(){const rs=new Set(rivals),ks=new Set(allKids().map(x=>x[0]));
  const walk=(o,top)=>{if(o===null||typeof o!=="object")return o;if(!top&&rs.has(o))return{$r:o.id};if(!top&&ks.has(o))return{$k:o.name};
@@ -54759,7 +54767,7 @@ let STALE=null;
 /* with Sổ mây on, a solo life is not written while the title is up: she left the game (☰ saved it), "Tiếp tục" reloads it from
    the sổ, and a background save there would only make a false "changed on this device" (→ a needless conflict) */
 {const f=save;save=function(){if(STALE&&S&&S===STALE.s&&SLOT===STALE.n)return;if(C.k&&!T.hidden&&S&&typeof S==="object"&&!S.coopRoom&&!S.dead)return;return f.apply(this,arguments)}}
-function writeSlot(n,raw){if(raw==null)LS.del(SK(n));else if(!LS.set(SK(n),slotEnc(slotDec(raw)))&&typeof saveBlocked==="function")saveBlocked()/* E-FIX-3: a refused write is told (one notice for every save writer) */;if(n===SLOT&&S&&typeof S==="object"&&!S.coopRoom)STALE={s:S,n}}
+function writeSlot(n,raw){if(raw==null)LS.del(SK(n));else{try{slotPut(SK(n),slotDec(raw))}catch(e){if(typeof saveBlocked==="function")saveBlocked()}}/* E-FIX-3: a refused write is told (one notice for every save writer); RV-196 flight-save family: through slotPut so a refused cloud restore also packs other old plain stores and retries */;if(n===SLOT&&S&&typeof S==="object"&&!S.coopRoom)STALE={s:S,n}}
 const playing=()=>T.hidden&&typeof S==="object"&&S&&!S.dead;
 let BUSY=null,AGAIN=false,STATE="";
 function sync(o){if(!C.k)return Promise.resolve("");if(BUSY){AGAIN=true;return BUSY}
@@ -111700,7 +111708,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="21f7e1317e2a";window.CTM_BUILD=BUILD;
+const BUILD="0b035a672ea9";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
