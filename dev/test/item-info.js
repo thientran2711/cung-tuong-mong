@@ -1,7 +1,7 @@
 /* KIT §70 item detail (review/item-info): every item cell → tap shows the same kitItemDetail.
    usage: node dev/test/item-info.js <url> <outdir> [WxH,WxH…] [save]
    Per viewport: dress pick (tap = select + strip with Mặc/Cài/Tháo, no blind wear; Mặc bộ này still works), Tư trang bag INLINE strip (§70.6) rows,
-   Bên mình slot panel pick tile → card, shop picture → card, reward box row → card, event item tag → card, Hội phối đồ board → strip,
+   Bên mình slot panel pick tile → card, shop picture → card, reward box row → card, event item tag → card, (Hội phối đồ board: contest removed 28/11 (owner), dress-contest-off.js),
    other people's worn slot → card, veil picker. Checks: same .kidrows labels everywhere, no horizontal overflow, card inside the viewport. */
 const {chromium}=require('playwright');const fs=require('fs');
 const [,,URL,DIR,SIZES,SAVE]=process.argv;fs.mkdirSync(DIR,{recursive:true});
@@ -75,11 +75,7 @@ const R={};
   out.tagTap=await p.evaluate(()=>!!document.querySelector('.kiev [data-kid]'));
   await p.evaluate(()=>{const t=document.querySelector('.kiev [data-kid]');t&&t.click()});await p.waitForTimeout(300);out.tagCard=await card();await shot('6-event-tag-card');
   await p.evaluate(()=>{kitItemCardClose();Q.length=0;try{closeModal()}catch(e){}render()});await p.waitForTimeout(200);
-  step(7);/* 7. Hội phối đồ board */
-  await p.evaluate(()=>{tsDressGame('thanh',()=>{})});await p.waitForTimeout(400);
-  await p.evaluate(()=>{const t=document.querySelector('#kg82 [data-tsi]');t&&t.click()});await p.waitForTimeout(250);
-  out.tsStrip=await p.evaluate(()=>{const d=document.querySelector('#kg82 .ts-det .kidet');return d?{name:d.querySelector('.kidn').textContent,acts:[...d.querySelectorAll('[data-tsact]')].map(b=>b.firstChild.textContent),placed:document.querySelectorAll('#kg82 .ts-slot .kitem:not(.kitem-empty)').length}:null});
-  await shot('7-hoi-phoi-do');await p.evaluate(()=>{try{kg82Close()}catch(e){}});await p.waitForTimeout(200);
+  step(7);/* 7. Hội phối đồ board (out.tsStrip): contest removed 28/11 (owner), dress-contest-off.js */
   step(8);/* 8. another consort's worn slot → card */
   await p.evaluate(()=>{const v=rivals.find(r=>r.alive!==false&&typeof wdSlots==='function'&&wdSlots(r).some(s=>!s.empty));window.__kv=v;if(v)document.body.insertAdjacentHTML('beforeend',`<div id="kvt">${kitWearSlots(v,{size:'sm'})}</div>`)});
   await p.evaluate(()=>{const t=document.querySelector('#kvt [data-kwear]');t&&t.click()});await p.waitForTimeout(300);out.npcCard=await card();out.npcDbg=await p.evaluate(()=>{const v=window.__kv;try{const R=kitItemRef({wdSlot:'tram',who:v});return [!!R,R&&R.k,JSON.stringify(wdOf(v)),(document.querySelector('#modal:not([hidden]) .kph')||{}).textContent].join('|')}catch(e){return e.message}});out.npcWho=await p.evaluate(()=>window.__kv?window.__kv.name+':'+document.querySelectorAll('#kvt [data-kwear]').length:'none');

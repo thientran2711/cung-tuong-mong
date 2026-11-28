@@ -1,6 +1,6 @@
 /* review/makeup-lux (owner 17/11 ~15:35Z, OD L1638): five makeup levels (Diêm dúa dropped, Khuynh thành = max), each level's beauty points +
    xa xỉ from BAL.toil.lv shown with kit chips, the makeup level's xa xỉ inside the ONE luxury total (luxOf) at events only (month tick = clothes),
-   "diêm dúa" = the word for a total far above the occasion (BAL.lux.diem), per-person liked LEVEL (jmkt taste), Hội phối đồ counts the face,
+   "diêm dúa" = the word for a total far above the occasion (BAL.lux.diem), per-person liked LEVEL (jmkt taste), (Hội phối đồ: contest removed 28/11 (owner), dress-contest-off.js),
    NPC + co-op friend the same way, an old save holding the dropped level.
    usage: node dev/test/makeup-lux.js <url of dev/index.html> <WxH@dpr> <shotdir>   (prints JSON; exit 1 on a failed check) */
 const {chromium}=require('./lib/pw-roulette');const fs=require('fs');
@@ -44,11 +44,7 @@ fs.mkdirSync(DIR,{recursive:true});
  const O=await p.evaluate(()=>{const raw=JSON.parse(JSON.stringify(ser()));raw.S.toilette={day:toilWk()*10,wk:toilWk(),score:72,makeup:true,style:"showy",dv:"hopdip",F:1,occ:["th"],look:"diem",col:{mat:"hongmai",ma:"yenchi",son:"dotham",may:"den",want:"diem",seed:3}};
   let ok=true,err="";try{deser(raw);render()}catch(e){ok=false;err=String(e)}const c=toilChip();return{ok,err,mk:toilMk(S.toilette),face:toilLookRec(S.toilette),art:toilArt("tuyet"),chip:c&&c.full,d:luxOf(S).sc-luxOf(S,{noMk:1}).sc}});
  ck('oldSave',O.ok&&O.mk==="tuyet"&&O.face===O.art&&!!O.art&&/Khuynh thành/.test(O.chip||"")&&O.d===L.lv.tuyet.lux,O);
- /* 5. Hội phối đồ: the face's xa xỉ joins the outfit total; the level's contest points = dep − lvBase (bare face = pts.moc) */
- const C=await p.evaluate(()=>{const f={makeup:true,score:92,look:"tuyet",col:{}};const a=tsDressPts(S,{},"phu"),b=tsDressPts(S,{},"phu",f);const w=tsMkWant("phu",4);
-  const pts={};for(const k of TOIL_LVS){const r=k==="moc"?{makeup:false}:{makeup:true,score:k==="tuyet"?92:k==="dep"?75:k==="vua"?50:20,look:k==="vung"?"vung":k==="vua"?null:k,col:{}};pts[k]=tsMkPts(r,w);}
-  return{d:b.lux-a.lux,mkLux:b.mkLux,lvPts:Object.fromEntries(TOIL_LVS.filter(k=>k!=="moc").map(k=>[k,BAL.toil.lv[k].dep-BAL.toil.lvBase])),moc:pts.moc.pts,vung:pts.vung.pts,mocKey:BAL.toil.taste.pts.moc}});
- ck('contest',C.d===L.lv.tuyet.lux&&C.mkLux===L.lv.tuyet.lux&&C.moc===C.mocKey&&C.vung===C.lvPts.vung,C);
+ /* 5. Hội phối đồ (ck contest): contest removed 28/11 (owner), dress-contest-off.js */
  /* 6. per-person liked LEVEL: by nết, else hash; liked = +, two steps away = −; known → on the card; the Emperor's likes row exists */
  const K=await p.evaluate(()=>{const B=BAL.toil.taste;S.toilette={day:toilWk()*10,wk:toilWk(),score:92,makeup:true,style:"fit",dv:"hopdip",F:1,occ:["th"],look:"tuyet"};
   const v=liveRivals(true).find(v=>!v.out&&!v.queen);const t0=traitsOf;let tr=["Kiêu ngạo"];traitsOf=x=>x===v?tr:t0(x);let likeA,nA,likeB,nB,fx;

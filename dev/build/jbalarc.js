@@ -178,7 +178,7 @@ BAL.arc.trig={on:1,fb:[2,3],fr:[2,2],st:[3,1,3,3],min:1,early:2,debtK:.5,fac:1,f
 /* typed-stat-bal GROUP C block (law 4): new amounts of group-C modules — Object.assign(BAL.eff.<module>,{…}) or new keys, never a key set twice */
 Object.assign(BAL.eff.jpetcare,{babySuc:1/* Sức a week at least from a Non-stage pet (petcStageT X.suc + its text) */,playSuc:1/* Sức from the «Chơi» care game (petcBody text + petc result) */});
 Object.assign(BAL.eff.jrcp,{danhLose:-4,danhWin:1/* «dâng đồ kiêng» accusation (PEND.rcpacc): Danh when punished / cleared — rule + option texts */});
-Object.assign(BAL.eff.jts,{ducDenMiss:1/* hoa đăng «Cầu thánh ân» unseen: Đức (jts) */,dressVp:-3,dressTop3:2/* dress contest: Danh for over-rank pieces / for 2nd–3rd (jts finish + option + result texts) */});
+Object.assign(BAL.eff.jts,{ducDenMiss:1/* hoa đăng «Cầu thánh ân» unseen: Đức (jts) */});
 Object.assign(BAL.eff.jtsb,{danhBulRefuse:-2/* bully (batnat) refused: the bully's Danh (NPC rule + AOUT) */,danhReportOk:2,danhReportFail:-2/* «Báo lên» the bully: Danh */,
  bacProtect:-20/* «Nhờ người che chở» gift (cost, need, text) */,danhEvFail:-2/* «Dùng chứng cứ đáp trả» failed */,ducNhin:2,danhNhin:-1/* «Nhịn» a mocking rival */,
  danhDap:2,danhDapHi:3,danhDapFail:-1,ducDapFail:-1/* «Đáp trả sắc sảo»: win (vs higher rank: Hi) / fail (Đức only vs higher rank) */});
