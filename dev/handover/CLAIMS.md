@@ -820,4 +820,4 @@ Robot life flight2-s18g (Fold greedy seed 2026112582, LIVE 5fc4bc79) | review/fl
 B-COOP-REBIRTH-RESYNC r5 (successor of r4 4FALSWeN; room-e co-op hang + G1 lost gift + owed gates) | review/coop-rebirth-resync 505849c6 | session_01N1tNP4oKMF6wSsRrcwUM5v (opus) | RUNNING | 28/11 14:25Z (Foreman B ROOT 3 child 4)
 B-ROW12 r3 BIG RV (FRESH; review/row12-leave-r3 8ac4954c) | review/row12-leave-r3 | session_01N1tNP36wSzhy68qmWqHTX3 (opus) | RUNNING | 28/11 14:40Z (Foreman B ROOT 3 child 4)
 E-TIER-B14-RV | review/e-tier-b14 2487e9fa (part 1) → review/e-tier-b14-rv-m | (opening) | RUNNING | 2026-11-28T14:50Z | Foreman E C13
-E-TIER-B14e (part 2b: j70c routes + kỳ ngộ old-save/shots + merge LIVE + gates → RV READY part 2; buy ruling) | review/e-tier-b14 (after f8319748) | (opening) | RUNNING | 28/11 15:12Z (Foreman E C14)
+E-TIER-B14e (part 2b: j70c routes + kỳ ngộ old-save/shots + merge LIVE + gates → RV READY part 2; buy ruling) | review/e-tier-b14 (after f8319748) | session_01DgYSWp1uREUcdU4JD7Jw5M (opus) | RUNNING | 28/11 15:12Z (Foreman E C14)
