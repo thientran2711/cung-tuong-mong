@@ -114,7 +114,7 @@ function kitToastPeopleRects(el){const H=innerHeight,out=[];
  return out}
 function kitToastKeepRects(el,relax){const H=innerHeight,W=innerWidth,out=kitToastPeopleRects(el);
  if(relax){for(const e of document.querySelectorAll('header.hud,#tabs,#krail')){if(!e.getClientRects().length)continue;const r=e.getBoundingClientRect();out.push({left:r.left,right:r.right,top:r.top,bottom:r.bottom})}return out}
- for(const e of document.querySelectorAll(KIT_TOAST_KEEP)){if(el&&(el===e||el.contains(e)))continue;if(e.closest("#ktbtoast,#kupdline"))continue;if(!e.getClientRects().length)continue;
+ for(const e of document.querySelectorAll(KIT_TOAST_KEEP)){if(el&&(el===e||el.contains(e)))continue;if(e.closest("#ktbtoast,#kupdline,[data-kyield]"))continue;/* KIT §42.2c: a quiet top-edge chip yields its place (kitYieldFix moves it) */if(!e.getClientRects().length)continue;
   const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>H)continue;
   /* a big box: an action card / tappable row counts WHOLE (ROOT-57: never over an action card); a big non-tappable box (panel, list) does not */
   if(r.height>H*.4||r.width*r.height>W*H*.15){if(e.matches('button,[role="button"],.card,.kcard,a[href],[onclick]'))out.push({left:r.left,right:r.right,top:Math.max(r.top,0),bottom:Math.min(r.bottom,H)});continue}
@@ -136,9 +136,9 @@ function kitToastPlace(el,dir,relax){try{const C=kitToastCol(),R=kitToastKeepRec
   let hit=null;
   scan:for(const y of ys)for(const x of xs){const a=ov(x,y,w,h);if(!a){hit={x,y,w,h,mw,A,B};break scan}}
   if(hit&&(!best||(dir==="down"?hit.y<best.y:hit.y>best.y)))best=hit}
- const c=best;if(!c){el.style.visibility="hidden";if(!relax)kitToastCollapse(el);return false}el.style.maxWidth=Math.floor(c.mw/s)+"px";el.style.left=((c.x-c.A)/s).toFixed(1)+"px";el.style.top=((c.y-c.B)/s).toFixed(1)+"px";
+ const c=best;if(!c){el.style.visibility="hidden";if(!relax)kitToastCollapse(el);kitYieldFix();return false}el.style.maxWidth=Math.floor(c.mw/s)+"px";el.style.left=((c.x-c.A)/s).toFixed(1)+"px";el.style.top=((c.y-c.B)/s).toFixed(1)+"px";
  /* no free spot on this screen (a map full of hotspots, a dense list): the toast waits hidden and comes back when a refit finds room (the "!" icon shows it again) */
- el.style.visibility="";if(el.id==="ktbtoast"&&kitToastPend.t===el.textContent)kitToastPendSet("");return true}catch(e){return false}}
+ el.style.visibility="";if(el.id==="ktbtoast"&&kitToastPend.t===el.textContent)kitToastPendSet("");kitYieldFix();return true}catch(e){return false}}
 /* NO FREE SPOT (owner rule via ROOT-56): the alert does not float. It collapses into the stage rail «!» (KIT §77 kitStageRail, glyph mode +
    kbusy + kbadge, the same button family as the closing alert §77.2); tapping it shows the same line as the toast if a free spot exists now, else
    as a kit dialog card «Tin báo» (never floated over a person or a card). While the closing alert «!» is up, that button carries it (one «!»).
@@ -151,6 +151,17 @@ function kitToastTap(t){try{if(!t)return;kitToastPendSet("");const el=typeof kit
  if(el)el.remove();if(typeof Q!=="undefined"&&typeof showModal==="function"){for(let i=Q.length-1;i>=0;i--)if(Q[i]&&Q[i].__once==="toast")Q.splice(i,1);/* one copy (news-sieve) */Q.push({__once:"toast",t:"Tin báo",h:`<p>${typeof esc==="function"?esc(t):t}</p>`});showModal()}}catch(e){}}
 window.kitToastPend=kitToastPend;window.kitToastTap=kitToastTap;window.kitToastPeopleRects=kitToastPeopleRects;window.KIT_TOAST_PEOPLE=KIT_TOAST_PEOPLE;
 function kitToastClear(el,dir){return kitToastPlace(el,dir)}/* old name kept for callers */
+/* KIT §42.2c QUIET TOP-EDGE CHIPS YIELD (KK77, Foreman B 28/11 15:40Z, law 11): a quiet, not-tappable info chip on the stage's top edge
+   (`[data-kyield]`: §77c kitPromoChip «Kỳ thăng») is never an obstacle for a notice chip / toast (#kntchip §42.2, #ktbtoast §87, #kupdline §42.2);
+   when one lands over it, the quiet chip moves along the top edge (its own placer `el.__kyPlace(avoidRects)` → true when free), then one row
+   under the notice; no free place → it hides until the notice goes, then comes back by itself. Called after every notice/toast placement. */
+function kitYieldFix(force){try{const A=[];for(const id of ["kntchip","ktbtoast","kupdline"]){const t=document.getElementById(id);if(!t||t.classList.contains("out")||!t.getClientRects().length||getComputedStyle(t).visibility==="hidden")continue;const r=t.getBoundingClientRect();if(r.width>2)A.push({left:r.left,right:r.right,top:r.top,bottom:r.bottom})}
+ const key=A.map(r=>[r.left,r.top,r.right,r.bottom].map(Math.round).join(",")).join("|");
+ for(const e of document.querySelectorAll("[data-kyield]")){if(!force&&e.__kyKey===key&&e.isConnected)continue;e.__kyKey=key;e.style.visibility="";
+  const free=typeof e.__kyPlace==="function"?e.__kyPlace(A):true;const r=e.getBoundingClientRect();
+  const over=A.some(a=>Math.min(a.right,r.right)-Math.max(a.left,r.left)>0&&Math.min(a.bottom,r.bottom)-Math.max(a.top,r.top)>0);
+  if(over){e.style.visibility="hidden";e.dataset.kyhid="1"}else delete e.dataset.kyhid}}catch(x){}}
+window.kitYieldFix=kitYieldFix;
 window.kitToastClear=kitToastClear;window.kitToastPlace=kitToastPlace;window.kitToastKeepRects=kitToastKeepRects;window.kitToastCol=kitToastCol;window.kitLinePos=kitLinePos;window.KIT_TOAST_KEEP=KIT_TOAST_KEEP;
 /* refit after a screen change (tab switch, shell swap) */
 function kitToastRefit(){try{const a=document.getElementById("ktbtoast");if(a)kitToastPlace(a,"down");const b=document.getElementById("kupdline");if(b)kitLinePos(b)}catch(e){}}
@@ -190,3 +201,5 @@ window.kitLine=kitLine;
    "cần Sức ≥5 (có 3)" — was "kiệt sức (Sức 3, cần 5) — nghỉ ngơi trước" beside the chip "Sức ≥5 (có 3)" */
 if(typeof j76sucWhy==="function"){j76sucWhy=function(c){if(!S||S.dead||c<=1||window.__j76rest||window.__j76trip)return"";const cs=window.__j76cs||0;const fl=BAL.time.sucMin;
  if(cs&&S.suc+cs<=0&&-cs+1>fl)return `cần Sức trên ${-cs} (có ${S.suc})`;return S.suc<fl?`cần Sức ≥${fl} (có ${S.suc})`:(cs&&S.suc+cs<=0?`cần Sức trên ${-cs} (có ${S.suc})`:"")}}
+try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§42.2c",title:"chip lặng ở mép trên sân khấu nhường chỗ cho tin báo (kitYieldFix)",where:"<b>Mép trên sân khấu</b> (chip «Kỳ thăng» §77c)",note:"Tin báo đặt như không có chip lặng; chip lặng trượt sang bên / xuống một hàng, hết chỗ thì ẩn tới khi tin báo đi.",
+ html:()=>`<div class="kitpg-row" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px"><span class="ktbt kntc" style="position:static;visibility:visible"><i class="khap" aria-hidden="true">!</i><span>Không ghi được sổ (chỗ cất trong máy bị chặn hoặc đã đầy).</span></span>${typeof kitPromoChip==="function"?kitPromoChip({months:2,rank:"Tần"}):""}</div>`})}catch(e){}
