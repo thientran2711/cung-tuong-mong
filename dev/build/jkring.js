@@ -237,11 +237,11 @@ async function runAct(R,x,id,a){closePk(R);R.last=a&&a.n;R.actOn=1;R.actT=Date.n
 /* DAYQ-RING r2 (RV-193 F1): (1) HER ACT owns what it queues: R.actOn from her pick (runAct / an in-ring choice) until the ring is idle again — her plaques
    back, no speech, not busy — for BAL.dayq.ringMine ms (jdayq dqRingMine reads R.actOn / R.actT: such a card paints over the ring, DQ.mine). A reaction
    that comes late (jtoil toilFlush) or the khắc cards of the khắc her act spent are hers. (2) Her plaques ALWAYS come back: a focused person with no
-   plaques, no speech, nothing busy and no card on screen (the queue empty, or only cards held behind THIS ring) for BAL.dayq.ringBack ms gets them
+   plaques, no speech, nothing busy and no card on screen (the queue empty, or cards some gate keeps hidden) for BAL.dayq.ringBack ms gets them
    again (personPick) — never «big figure, no plaques» with ✕ the only way out. */
 function actWatch(R){if(R.sel<0){R.actOn=0;R.np=0;return}const now=Date.now(),idle=!R.saying&&!!R.pk&&!R.busy;
  if(R.actOn){if(!idle)R.actT=now;else if(now-R.actT>=((BAL.dayq&&BAL.dayq.ringMine)||3000))R.actOn=0}
- const x=R.who,M=document.getElementById("modal");if(!x||R.pk||R.saying||R.busy||!M||!M.hidden||(typeof Q!=="undefined"&&Q.length&&!heldBy(R))){R.np=0;return}
+ const x=R.who,M=document.getElementById("modal");if(!x||R.pk||R.saying||R.busy||!M||!M.hidden){R.np=0;return}/* no card ON SCREEN: whatever gate keeps a queued card hidden, she gets her plaques (✕ / acts) */
  if(!R.np){R.np=now;return}if(now-R.np<((BAL.dayq&&BAL.dayq.ringBack)||1200))return;R.np=0;if(R.o.acts){personPick(R,x);return}const G=acts(R,x);if(G.length)personPick(R,x,G)}
 function heldBy(R){try{return typeof dqRingEl==="function"&&dqRingEl()===R.L&&document.getElementById("modal").hidden}catch(e){return false}}
 /* the light speech bubble beside the big figure (kit speech look of §102.2 .ksay: soft paper, thin gold edge; no panel) */
