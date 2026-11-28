@@ -29,9 +29,9 @@ agReg("consort","study",(v,N,need)=>{if(need&&need!=="danh"&&need!=="duc")return
 agRunReg("cx:study",(v)=>{const D=BAL.ag.cx.study;if((v.suc||0)<D.suc)return"";ap(v,{suc:-D.suc});npcStudyDo(v);return `${v.name} chăm chỉ học tập`});
 /* Xin Thái hậu đỡ lời / Xin Hoàng hậu che chở (j2 talkOpts; same odds od(o + regard/div), same gates, same gains) */
 agReg("consort","ask",(v,N,need)=>{const O=[];const X=BAL.ag.cx;
- if(!S.thDead&&(v.th||0)>=X.thHelp.min&&(!need||need==="hh"||need==="danh")){const o=odA(v,X.thHelp.o+(v.th||0)/X.thHelp.div);const u=agcU(v,N,o,{hh:X.thHelp.w.hh,danh:X.thHelp.w.danh},{},"greet",{th:X.thHelp.l.th});if(u>0)O.push({k:"cx:thHelp",t:null,u,tag:"greet",act:"xin Thái hậu đỡ lời",at:(kh)=>{const k=agThAt(kh);return k==="tn"?k:null}})}
+ if(!S.thDead&&(v.th||0)>=netTh("th","than")&&(!need||need==="hh"||need==="danh")){const o=odA(v,X.thHelp.o+(v.th||0)/X.thHelp.div);const u=agcU(v,N,o,{hh:X.thHelp.w.hh,danh:X.thHelp.w.danh},{},"greet",{th:X.thHelp.l.th});if(u>0)O.push({k:"cx:thHelp",t:null,u,tag:"greet",act:"xin Thái hậu đỡ lời",at:(kh)=>{const k=agThAt(kh);return k==="tn"?k:null}})}
  let q=null;try{q=queenP()}catch(e){}
- if(q&&q!==v&&!v.queen&&(v.hh||0)>=X.hhShield.min&&!v.shield&&(!need||need==="safe")){const o=odA(v,X.hhShield.o+(v.hh||0)/X.hhShield.div);const u=agcU(v,N,o,{safe:X.hhShield.g},{},"greet",{hh:X.hhShield.l.hh});if(u>0)O.push({k:"cx:hhShield",t:q,u,tag:"greet",act:"xin Hoàng hậu che chở",at:(kh,vv,t)=>t===S?"home":palaceOf(t)})}
+ if(q&&q!==v&&!v.queen&&(v.hh||0)>=netTh(q,"than")&&!v.shield&&(!need||need==="safe")){const o=odA(v,X.hhShield.o+(v.hh||0)/X.hhShield.div);const u=agcU(v,N,o,{safe:X.hhShield.g},{},"greet",{hh:X.hhShield.l.hh});if(u>0)O.push({k:"cx:hhShield",t:q,u,tag:"greet",act:"xin Hoàng hậu che chở",at:(kh,vv,t)=>t===S?"home":palaceOf(t)})}
  return O});
 agRunReg("cx:thHelp",(v)=>{const X=BAL.ag.cx.thHelp,o=odA(v,X.o+(v.th||0)/X.div);if(agTry(o)){ap(v,X.w);return `Thái hậu đỡ lời cho ${v.name}`}if(agSoft(o))return agSoftTxt(v);ap(v,X.l);return `${v.name} xin Thái hậu đỡ lời, Thái hậu không vui`});
 agRunReg("cx:hhShield",(v,q)=>{const X=BAL.ag.cx.hhShield,o=odA(v,X.o+(v.hh||0)/X.div);if(agTry(o)){ap(v,X.w);v.shield=X.sh;return `${agcNm(q)} nhận che chở cho ${v.name}`}if(agSoft(o))return agSoftTxt(v);ap(v,X.l);return `${v.name} xin ${agcNm(q)} che chở nhưng bị từ chối`});
@@ -72,8 +72,8 @@ function hhAct(a,v,k){const me=a===S;const nm=me?"Ngươi":`Hoàng hậu ${a.nam
  return""}
 const AGHH={judge:{act:"xử tội",n:"spite"},conf:{act:"tịch thu trang sức",n:"spite"},reward:{act:"ban thưởng",n:"ally"},pardon:{act:"ân xá",n:"ally"},cutpay:{act:"khất bổng lộc",n:"spite"}};
 /* the gate of each of her buttons (the player-as-Empress sees the same: empAct below) — ONE list read by her options and by her duty need */
-const AGHHG={judge:(q,p)=>!p.out&&chOK(q,p)&&rel(q,p)<0,conf:(q,p)=>!p.out&&(p.hh||0)<=BAL.ag.hh.confHh&&p.inv.some(e=>(IT[e.k]||{}).kd==="Trang sức"&&!e.h),
- reward:(q,p)=>!p.out&&(p.hh||0)>=BAL.ag.hh.rewardHh&&(q.bac||0)>=-BAL.tw.reward.bac,cutpay:(q,p)=>!p.out&&rel(q,p)<=netTh(q,"ghet")&&!p.cutPay,
+const AGHHG={judge:(q,p)=>!p.out&&chOK(q,p)&&rel(q,p)<0,conf:(q,p)=>!p.out&&(p.hh||0)<=netThK(q,"ghet","deep")&&p.inv.some(e=>(IT[e.k]||{}).kd==="Trang sức"&&!e.h),
+ reward:(q,p)=>!p.out&&(p.hh||0)>=netTh(q,"than2")&&(q.bac||0)>=-BAL.tw.reward.bac,cutpay:(q,p)=>!p.out&&rel(q,p)<=netTh(q,"ghet")&&!p.cutPay,
  pardon:(q,p)=>(p.confined||p.out)&&aff(q,p)>=netTh(q,"than")};
 /* AG-ALL r1 F5: the Empress's DUTY need "order" (keeping the inner palace in order): grows with the cases her buttons can act on now
    (min(1, cases / BAL.ag.hh.orderN) × orderW); every Empress act also serves it. Before, her acts served only spite / ally, which a seated
@@ -100,14 +100,14 @@ for(const k in AGHH)agRunReg("hh:"+k,(q,t)=>{if(!q||!q.queen||!t)return"";return
 
 /* ---------------- 3. THÁI HẬU: her acts (gift, admonish, release from lãnh cung) chosen by her needs ---------------- */
 agRegNeeds("th",()=>{const T=BAL.ag.th;let fav=null;try{fav=favNow()}catch(e){}let q=null;try{q=queenP()}catch(e){}
- const C=consorts().filter(p=>p===S||p.alive);const fond=C.filter(p=>(p.th||0)>=T.fondTh&&!(p.thGiftWk!=null&&wk()-p.thGiftWk<T.giftCd)).length;
- const mercy=C.some(p=>p.out&&(p.th||0)>=T.mercyTh);
+ const C=consorts().filter(p=>p===S||p.alive);const fond=C.filter(p=>(p.th||0)>=netTh("th","than")&&!(p.thGiftWk!=null&&wk()-p.thGiftWk<T.giftCd)).length;
+ const mercy=C.some(p=>p.out&&(p.th||0)>=netTh("th","than2"));
  return{order:fav&&!(q&&q!==S&&q!==fav.p)?T.w.order:0,fond:fond?T.w.fond:0,mercy:mercy?T.w.mercy:0}});
 agReg("th","acts",(th,N,need)=>{const T=BAL.ag.th;const O=[];const u=(n)=>(N[n]||0)*T.g[n];
- if((!need||need==="fond")&&N.fond){const L=consorts().filter(p=>(p===S||p.alive)&&!p.out&&(p.th||0)>=T.fondTh&&!(p.thGiftWk!=null&&wk()-p.thGiftWk<T.giftCd));
+ if((!need||need==="fond")&&N.fond){const L=consorts().filter(p=>(p===S||p.alive)&&!p.out&&(p.th||0)>=netTh("th","than")&&!(p.thGiftWk!=null&&wk()-p.thGiftWk<T.giftCd));
   const t=L.length?mindPickBy(L,x=>BAL.mind.pick.ag.base+(x.th||0),null):null;if(t)O.push({k:"th:gift",t,u:u("fond"),tag:"help",act:"ban thưởng",at:()=>"tn"})}
  if((!need||need==="order")&&N.order){const f=favNow();if(f&&!(f.p.admonWk!=null&&wk()-f.p.admonWk<BAL.tw.g.admonCd))O.push({k:"th:admon",t:f.p,u:u("order"),tag:"greet",act:"khuyên Hoàng thượng mưa móc đều khắp",at:kh=>agEmpAt(kh)||"dtd"})}
- if((!need||need==="mercy")&&N.mercy){const L=consorts().filter(p=>p.out&&(p.th||0)>=T.mercyTh&&(p===S||p.alive));/* G3: mercy goes to the one she regards most (Thái hậu favour), near-best */const t=npwPick(L,x=>1+Math.max(0,x.th||0));if(t)O.push({k:"th:release",t,u:u("mercy"),tag:"help",act:"mở lòng từ bi, tha khỏi lãnh cung",at:()=>"tn"})}
+ if((!need||need==="mercy")&&N.mercy){const L=consorts().filter(p=>p.out&&(p.th||0)>=netTh("th","than2")&&(p===S||p.alive));/* G3: mercy goes to the one she regards most (Thái hậu favour), near-best */const t=npwPick(L,x=>1+Math.max(0,x.th||0));if(t)O.push({k:"th:release",t,u:u("mercy"),tag:"help",act:"mở lòng từ bi, tha khỏi lãnh cung",at:()=>"tn"})}
  return O});
 agRunReg("th:gift",(th,p)=>{if(!p||S.thDead)return"";/* G3: what the favoured one does not have yet */const k=npwPick(BAL.ag.th.items,x=>100/(1+invCount(p,e=>e&&e.k===x))/* inv-stack: stacked ones count */);invAdd(p,{k,from:"th"});try{if(typeof giftTaste==="function")giftTaste("th",p,{k})}catch(e){}p.thGiftWk=wk();
  if(p===S)Q.push({t:"Thái hậu ban thưởng",who:pTH(),h:`<p>Đức Thọ cung sai người mang đến <b>${itm(k).n}</b>.</p><p class="past">${itm(k).d}</p>`});return `Thái hậu ban ${itm(k).n} cho ${NM(p)}`});
