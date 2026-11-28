@@ -868,3 +868,5 @@ F-OFFLINE-QA (flight offline test only: «Tải hết để chơi offline» + ne
 | BIG rv d-ps-oan (opus; briefs/d-ps-oan-rv.md) | review/d-ps-oan-rv | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izFDWuUDRiqjdJuapAy | RUNNING | 28/11 21:33Z |
 F-TWOTAP-ROOT-RV (BIG review review/f-twotap-root dea421d5 → review/f-twotap-root-rv on LIVE) | review/f-twotap-root-rv | session_01UV1Szj7y8njHoKXxuUpLqN (opus, Foreman F ROOT 8 c4→c5) | RUNNING | 28/11 21:37Z
 B-PLAYSTOP-ROLES r2 (successor of 5VRbxaSZ; flight; §D + reports/b-ps-roles.md HANDOVER) | review/b-ps-roles | session_01N1tNP6LizvyyEapSN4YQds (opus) | RUNNING | 28/11 21:43Z (Foreman B ROOT 3 child 5)
+| B-OLDSAVE-LOAD (flight; old B-state saves load on newest LIVE; briefs/b-flight-seats.md §F) | review/b-oldsave-load | Foreman B ROOT 3 child 6 session_01N1tNP3KWVWxkbubdLFW6hs / (opening) | RUNNING | 28/11 22:00Z |
+| B-PLAYSTOP-LIFEEND (flight; solo ending → new life → save; §G) | review/b-ps-lifeend | Foreman B ROOT 3 child 6 session_01N1tNP3KWVWxkbubdLFW6hs / (opening) | RUNNING | 28/11 22:00Z |
