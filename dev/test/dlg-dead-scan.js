@@ -217,7 +217,12 @@ async function runRing(p, dev, name, rows) {
   const rt = RT.make(p, { dev, touch: true, shots: OUT });
   await clean(p); const D0 = await dayScene(p, rt, name, 6000, true); await p.evaluate(() => { window.__kriOff = 0 });
   await p.evaluate(`(()=>{const f=${RINGS[name].toString()};try{if(window.DQ)DQ.user=(DQ.user||0)+1;f();showModal()}finally{if(window.DQ)DQ.user--}})()`);
-  let n = 0; for (let k = 0; k < 16; k++) { await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll('.kfgain').forEach(e => e.remove())); n = await p.$$eval('.kri .kri-t', L => L.length).catch(() => 0); if (n) break }
+  /* KK83 (RV-202: iPad ring_tangqua SKIP «ring did not open»): the ring opens behind the kit veil / a day scene / the day-title curtain — a person waits them out
+     (veil ≤ BAL.kscrv.cap, a day scene she ends with real taps) — so the open wait runs 8 s PLUS while one of those is up (bounded 60 s) */
+  let n = 0; const tO = Date.now(); for (let k = 0; k < 120; k++) { await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll('.kfgain').forEach(e => e.remove())); n = await p.$$eval('.kri .kri-t', L => L.length).catch(() => 0); if (n) break;
+    if (process.env.KK82_MUT) { if (k >= 15) break; continue }
+    const busy = await p.evaluate(() => { const v = document.getElementById('kveil'), c = document.getElementById('kdaytc'), d = document.getElementById('dawn'); return !!((v && !v.hidden && !v.classList.contains('out')) || (c && !c.hidden) || (d && !d.hidden && d.classList.contains('on'))) }).catch(() => false);
+    if (busy) { const Dq = await dayScene(p, rt, name, 0); if (Dq.n) D0.n += Dq.n } else if (k >= 15) break; if (Date.now() - tO > 60000) break }
   const offered = await p.evaluate(() => { const m = Q[0]; return m && m.opts ? m.opts.filter(o => o && o.ik != null && S.inv[o.ik]).length : 0 });
   if (!n) { rows.push({ dev, name, verdict: 'SKIP', why: 'ring did not open', offered, day: D0.n }); return }
   /* KK83 --forceday <ms>: a new-day scene (jne kitNewDay over j18 dawn, the real path of a day turn) lands <ms> after the ring opened — the RV-199/RV-201 case on demand (setup only) */
