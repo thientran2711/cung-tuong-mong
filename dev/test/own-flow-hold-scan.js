@@ -29,8 +29,7 @@ const FLOWS=[
   taps:async p=>{const r=[];for(const tb of ['y','tram','trang']){r.push(`#kg82 [data-kinvtab="${tb}"]`);
    const i=await p.evaluate(tb=>{const o=KINV.reg.toil;return [...document.querySelectorAll('#kg82 .toilinv [data-kinvi]')].map(e=>+e.dataset.kinvi)},tb);r.push('ITEM')}return r},
   close:`(()=>{try{kg82Close()}catch(e){}})()`},
- {n:'Phối đồ (Hội phối đồ board, kg82)',root:`()=>!!document.querySelector('#kg82')`,sel:'#kg82',
-  open:`(()=>{try{kg82Close()}catch(e){}tsDressGame(Object.keys(TS_THEME)[0],()=>{});const g=document.getElementById('kg82go');if(g)g.click()})()`,close:`(()=>{try{kg82Close()}catch(e){}})()`},
+ /* 'Phối đồ (Hội phối đồ board, kg82)': contest removed 28/11 (owner), dress-contest-off.js */
  {n:'Mini-game (openMG, #ov)',root:`()=>{const o=document.getElementById('ov');return !!o&&!o.hidden}`,sel:'#ov',
   open:`(()=>{try{kg82Close()}catch(e){}const k=Object.keys(MG)[0];openMG(k,1,()=>{});const g=document.getElementById('kg82go');if(g)g.click()})()`,close:`(()=>{const o=document.getElementById('ov');o.hidden=true;try{document.getElementById('mgb').innerHTML='';kg82Close()}catch(e){}})()`},
  {n:'Shop (Nhờ thái giám mua đồ, kitShop)',root:`()=>!!document.querySelector('#modal .kshop,#modal [data-kshop],#modal [data-shop]')||!!(Q[0]&&/mua/i.test(String(Q[0].t||Q[0].title||'')))`,sel:'#modal',

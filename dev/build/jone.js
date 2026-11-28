@@ -150,9 +150,13 @@ function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>t
   let x="",n=`${r.n} · ${t}`;if(m){const ln=String(m.x||"");/* the member's own kit line (optLine HTML: odds · tốn · được · hỏng), unchanged */
    if(harm&&free.length>1)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
   const why0=(T[0]&&T[0].why)||"chưa làm được";
+  /* KK79 (RV-196 FAIL-1 on K-HINT-KNOW, laws 3 + 4 + 11): a tier with NO free member read «Tốn: không · Được: Bạc +» — its line was only the lock
+     words «chưa làm được: Thiếu bạc (cần 20)», and the kit hint read «(cần 20)» as a gain. A locked tier shows its first member's OWN kit line (its
+     real Tốn / Được / Mất), locked with the why; the hint is the kit's reading of that line */
+  const lm=!m&&T[0]&&String(T[0].x||"").trim()?T[0]:null;if(lm){x=String(lm.x);n=`${txt(lm.n)} · ${t}`}
   /* E-GAIN3-LIVE law 3: a row that IS one member carries that member's price + «Gợi ý» (jdoor doorHint, the J2 / talk door rows' own rule): the dialog
      kit reads its Được from the hint; with the line alone a deck row («Nghỉ ngơi một lát · nhẹ») read «chẳng được gì; nhưng Sức −» */
-  let c,hint;if(m&&x===String(m.x||"")&&x){c=m.a?m.a.c:m.c;hint=memberHint(m,n,x)}
+  let c,hint;const mm=m||lm;if(mm&&x===String(mm.x||"")&&x){c=mm.a?mm.a.c:mm.c;hint=memberHint(mm,n,x)}
   rows.push({t,m,T,n,x:x||(m?"chọn rồi xem kết quả ở bước sau":`chưa làm được: ${txt(why0)}`),c,hint,off:m?null:{why:why0}})}return rows}
 ONE.tierRows=tierRows;
 /* K-TIER-LEAD (kit keeper KK73 28/11, RV-190 follow-up; laws 2 / 11): a tier whose way is not open NOW (wrong buổi, not enough Sức, …) still
