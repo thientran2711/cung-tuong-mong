@@ -167,6 +167,10 @@
 "reason": "«Đề bạt lên …» (jaudit dbsv, servant promotion): her button and every NPC master run the SAME dbDo(o,s,road) with dbOdds / dbCost / dbNeed (BAL.db*); the NPC side is the monthly world pass (jaudit npcWhy «dbPromo» → dbDo, lót tay or favour road) — not a day-plan provider (row11-law1 r2)"
 },
 {
+"key": "harm:tyrobl",
+"reason": "LIVE 42b55b80 DRESS-FIX (jty, not this branch): «Sai cung nữ thân tín giật y phục» (ACT.tyrobl) is the maid road INSIDE the one act «Giật y phục» (ACT.tyrob: ok = tyBac(a) || tyM(a), f picks the Bạc road or the trusted-maid road tyActDo(a,t,true) for ANY doer, her and every NPC); tyrobl itself stays internal (jagharm HA_VAR note «tyrobl stays internal», jty «not offered: Giật y phục is the one road»); the NPC side holds it through tyrob (BANDS[2][2] push, dress-fix-n1). RV row11-law1-r3 code read"
+},
+{
 "key": "harm:road",
 "reason": "«Chặn ngự giá» (j8 ACT.road, jsteal): ONE stealNight(a,t,\"road\") for her and every NPC consort; the NPC side is the NIGHT FLIP pass (jsteal stealPass: whoever wants the holder's night most tries, mode feign | road by stealWant, her night included) — never a day-plan option (jagharm HA_NO), so the AGREG probe cannot see it. Her old card button (ACT-MOVE keeps it as a door member) made it P-ONLY by probe only (row11-law1 r2)"
 },
