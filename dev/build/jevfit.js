@@ -17,8 +17,6 @@ const KIT_EVFIT=[
    const bad=/chê|vượt phẩm|giản dị quá|chẳng ra dáng|quê|lòe loẹt|sai phẩm|mặt mộc|cười khẽ|mỉa/i.test(b);
    const k=who==="emp"?(bad?"emp-dislike":"emp-like"):who==="rival"?(bad?"rival-tease":"rival-praise"):who+(bad?"-scold":"-praise");
    return{src:`img/ev-toil-${k}.webp`,lab:bad?"Lời chê y phục":"Lời khen y phục"}},/^(Lời nhận xét|Thái hậu chê dung nhan|Hoàng hậu chê dung nhan)$/i,null],
- ["dress-contest",{src:"img/ev-toil-crowd-jealous.webp",lab:"Hội phối đồ"},/^Hội phối đồ ·/i,null],
- ["dress-contest-call","hh-viec",/^Hội phối đồ: báo đề/i,null],
  ["guard","canh-phong",/^Phòng bị$/i,null],
  /* Lập công (j71m): each task by its own meaning */
  ["merit-rite","te-le",/^Lập công · (Lễ|Chép kinh)/i,null],
@@ -92,7 +90,7 @@ const KIT_EVFIT=[
  ["pardon","dai-xa",/^Minh oan$/i,null],
  ["mourning","quoc-tang",/^Quốc tang$/i,null],
  /* rank, promotion, seat contest */
- ["contest-art","tai-nghe",/^Vòng 1: Tài nghệ|dùng vật liệu gì\?$|^Hội phối đồ/i,null],
+ ["contest-art","tai-nghe",/^Vòng 1: Tài nghệ|dùng vật liệu gì\?$/i,null],
  ["promotion","tan-phong",/^(Thăng bậc|Lễ tấn phong|Tranh ghế|Kết quả tranh ghế|Vòng 2: Đức hạnh|Ban cung)/i,null],
  /* the bedchamber office (pictures owned by review/night-end-r1: the existing "ngự giá" group only) */
  ["night-stolen","tranh-sung",/^Kính sự phòng$/i,/báo đau|giành|cướp|sai người báo/i],

@@ -21,7 +21,7 @@ const SP13SLOT=[ /* [slot 0 sáng | 1 trưa | 2 chiều | 3 tối, regex on titl
  [0,/( · Lời mời| · Lễ$| · Dâng lễ|^(Tết|Tiết|Lễ|Hội) [^·]+$)/,null],
  [1,/ · (Trò vui|Đặt cược)/,null],
  [2,/ · Thi /,null],
- [0,/^(Điềm báo|Thỉnh bình an mạch|Bổng lộc tháng|Hội phối đồ: báo đề|Sắp tới|Xét phẩm|Ban cung|Lễ tấn phong|Thánh chỉ|Ý chỉ|Kính sự phòng báo tin|Tin triều đình)/,/^(kspo?)$/],
+ [0,/^(Điềm báo|Thỉnh bình an mạch|Bổng lộc tháng|Sắp tới|Xét phẩm|Ban cung|Lễ tấn phong|Thánh chỉ|Ý chỉ|Kính sự phòng báo tin|Tin triều đình)/,/^(kspo?)$/],
  [3,/(Mưu hại|Yến tiệc|tiệc tối|Hoàng thượng đến|Đèn nến|Hỏa hoạn|Đêm |thị tẩm|Thị tẩm|Mật hội|Hẹn hò)/,/^(e68emp|e68night)/],
  [2,/(ban thưởng|Tin đồn|Lời nhận xét|Hàng chợ đen|Bổng lộc bị cắt xén|Tai mắt báo tin|Quà tặng|Thái hậu khen|Hoàng hậu khen)/,/^(e68rumor|giftin)/],
  [1,/^(Lời cảnh báo|Có người đến|Kẻ hầu xin|Kẻ hầu|Việc của kẻ hầu|Chuyện trong cung|Một ánh mắt|Thái hậu triệu|Phụ tuyến|Việc khó xử|Lập công|Hoàng thượng)/,/^(e68|rgo?|eunuch|rcp|j71m)/]];

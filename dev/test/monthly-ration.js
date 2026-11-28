@@ -57,7 +57,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(n,c,x)=>{if(!
     const old={k:"lxmat1",from:"noivu"};S.inv.push(old);delete S.lxInit;lxFix(S);o.oldFix=!!old.c&&old.u===BAL.ration.uses[1];
     /* fix 4: the old Son phấn Dương Châu is folded in: alias, givers, taint */
     o.alias=IT_ALIAS.sonphan==="lxson0";const op={k:"sonphan",t:"chi",by:"x"};S.inv.push(op);itClean();lxFix(S);o.oldSonphan=op.k==="lxson0"&&op.t==="chi"&&!!op.c&&op.u===BAL.ration.uses[0];S.inv.splice(S.inv.indexOf(op),1);
-    o.noGiver=!SHOP_ALL.includes("sonphan")&&!Object.values(BEST).some(L=>L.includes("sonphan"))&&!TAINT.chi.on.includes("sonphan")&&!Object.values(CU_POOL).some(L=>L.includes("sonphan"))&&!Object.values(TS_THEME).some(x=>x.tags.includes("sonphan"));
+    o.noGiver=!SHOP_ALL.includes("sonphan")&&!Object.values(BEST).some(L=>L.includes("sonphan"))&&!TAINT.chi.on.includes("sonphan")&&!Object.values(CU_POOL).some(L=>L.includes("sonphan"));/* TS_THEME clause: contest removed 28/11 (owner), dress-contest-off.js */
     /* fix 2: law C — a box of her own rank's tier costs the same share of her bổng at every rank (±0.1) */
     const r0=S.rank;const sh=[];for(let r=0;r<8;r++){S.rank=r;sh.push(+(lxPrice(S,BAL.ration.tier[r])/BAL.pay[r]).toFixed(3))}S.rank=r0;o.lawC=Math.max(...sh)-Math.min(...sh)<=.1&&new Set(BAL.ration.uses).size===1&&new Set(BAL.ration.n).size===1;o.shares=sh;
     /* fix 1: a missing part is recorded on the look (col.no) and is in the layer key */
