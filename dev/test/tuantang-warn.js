@@ -16,7 +16,7 @@ const R=path.resolve(__dirname,'../..');const PAGE=process.argv[2]||'dev/index.h
   function setA(){SLOT=3;try{store.set(NL_KEY,null)}catch(e){}start();quiet();S.srv=null;S.tho=99;rivals.forEach(v=>v.kids=[]);S.kids=[];S.vgAlly=null;S.rank=3;S.duc=10;S.sung=30;S.bac=500;S.suc=90;
    const v=liveRivals(false)[0];const k=mkKid("m",6);v.kids=[k];S.heir={k,v};v.rel=-60;S.emp.pre=1;if(S.mort)S.mort.empDue=null;
    PIN=()=>{S.tho=99;S.srv=null;S.rank=RK;S.duc=10;S.sung=30;if(QUIET){S.emp.pre=0;S.emp.ill=null}if(S.mort)S.mort.plot=null;S.kids=[];S.vgAlly=null;k.alive=true;S.heir={k,v};v.alive=true;v.out=false;v.rel=-60;S.emp.tho=99;if(S.mort)S.mort.empDue=null};return v}
-  let PIN=()=>{},RK=3,QUIET=0;
+  let PIN=()=>{},RK=3,QUIET=0;const NOW=()=>(S.year||1)*12+(S.month||1);
   /* test world: no random accidents / plots (they would end the life mid-test); the rules under test are untouched */
   BAL.mort.acc={me:0,npc:0,emp:0};BAL.mort.emp.ass=0;BAL.mort.emp.poi=0;
   /* path B: childless favourite, no heir */
@@ -51,17 +51,22 @@ const R=path.resolve(__dirname,'../..');const PAGE=process.argv[2]||'dev/index.h
    setA();const s0=S.suc,d0=S.duc;roll=()=>false;try{mkP("ttw",{}).o[0].go()}finally{roll=r0}quiet();ok("failed NHẸ: Sức paid, Đức +",S.suc<s0&&S.duc>d0,`${s0}->${S.suc} duc ${d0}->${S.duc}`);ok("failed road gives no protection",!S.ttw.pz);
    /* bạc gate */
    setA();S.bac=0;const dd=mkP("ttw",{});ok("bạc road shows need when short",dd.o[1].need&&dd.o[1].need[0].ok===false,JSON.stringify(dd.o[1].need))}
+  /* r5: each day test below starts from a card shown this month (signs first); no card ever = spared (OD L2531) */
   /* 3. on the day, path A: the roads add to the odds base; the end can still happen at the cap */
-  {const nc0=succNpcClaims;succNpcClaims=()=>false;setA();let got=[];const od0=od;od=function(b){got.push(b);return od0(b)};S.ttw={pz:0,last:-999,n:0};let d1;try{d1=dieDay(p=>false)}finally{od=od0}
-   const b0=got[got.length-1];setA();got=[];od=function(b){got.push(b);return od0(b)};S.ttw={pz:B.cap,last:-999,n:0};let d2;try{d2=dieDay(p=>p>=100)}finally{od=od0}
+  {const nc0=succNpcClaims;succNpcClaims=()=>false;setA();let got=[];const od0=od;od=function(b){got.push(b);return od0(b)};S.ttw={pz:0,last:NOW(),n:0};let d1;try{d1=dieDay(p=>false)}finally{od=od0}
+   const b0=got[got.length-1];setA();got=[];od=function(b){got.push(b);return od0(b)};S.ttw={pz:B.cap,last:NOW(),n:0};let d2;try{d2=dieDay(p=>p>=100)}finally{od=od0}
    ok("A day odds base + pz (±2: same-month drift of Đức / tie)",Math.abs(got[got.length-1]-b0-B.cap)<=2,b0+" vs "+got[got.length-1]);ok("A at cap the death can still happen",d2.dead&&/tuẫn táng/.test(d2.t),d2.t);
    ok("A death text says the roads were not enough",/lo liệu trước không đủ/.test(d2.t),d2.t);
-   RK=4;setA();S.ttw={pz:B.cap,last:-999,n:0};const d3=dieDay(p=>p>=5);RK=3;succNpcClaims=nc0;ok("A spared text mentions the roads",!/tuẫn táng theo tiên đế$/.test(d3.t)&&/lo liệu trước/.test(d3.t),d3.fate+" | "+d3.t)}
+   RK=4;setA();S.ttw={pz:B.cap,last:NOW(),n:0};const d3=dieDay(p=>p>=5);RK=3;succNpcClaims=nc0;ok("A spared text mentions the roads",!/tuẫn táng theo tiên đế$/.test(d3.t)&&/lo liệu trước/.test(d3.t),d3.fate+" | "+d3.t)}
   /* path B on the day */
-  {setB();BAL.mort.fate.tuanP=100;S.ttw={pz:0,last:-999,n:0};const a=dieDay(p=>p>=100);ok("B no roads: tuẫn táng (unchanged)",/Tuẫn táng/.test(a.fate),a.fate);
-   setB();S.ttw={pz:B.cap,last:-999,n:0};const c=dieDay(p=>p>=100||p===B.cap);ok("B roads avert the hit",!/Tuẫn táng/.test(c.fate)&&/sớm lo liệu/.test(c.t),c.fate+" | "+c.t);
-   setB();S.ttw={pz:B.cap,last:-999,n:0};const e=dieDay(p=>p>=100);ok("B at cap the end can still happen",/Tuẫn táng/.test(e.fate),e.fate);BAL.mort.fate.tuanP=25;
+  {setB();BAL.mort.fate.tuanP=100;S.ttw={pz:0,last:NOW(),n:0};const a=dieDay(p=>p>=100);ok("B no roads: tuẫn táng (unchanged)",/Tuẫn táng/.test(a.fate),a.fate);
+   setB();S.ttw={pz:B.cap,last:NOW(),n:0};const c=dieDay(p=>p>=100||p===B.cap);ok("B roads avert the hit",!/Tuẫn táng/.test(c.fate)&&/sớm lo liệu/.test(c.t),c.fate+" | "+c.t);
+   setB();S.ttw={pz:B.cap,last:NOW(),n:0};const e=dieDay(p=>p>=100);ok("B at cap the end can still happen",/Tuẫn táng/.test(e.fate),e.fate);BAL.mort.fate.tuanP=25;
    setB();const seen=months(2);ok("B card before the day",seen.length>=1&&/không con/.test(seen[0].h),seen[0]&&seen[0].h)}
+  /* r5 (ROW 12, OD L2531): no «Lời đồn hậu sự» card shown before the day → no tuẫn táng, both paths, rolls forced to the worst */
+  {const nc0=succNpcClaims;succNpcClaims=()=>false;setA();S.ttw={pz:0,last:-999,n:0};const a=dieDay(p=>p>=100);succNpcClaims=nc0;ok("A no card before: spared (r5)",!/tuẫn táng|lụa trắng/i.test(a.fate+a.t)/* spared → jmort mortFate picks her life fate (Thái phi / ni cô / …) */,a.fate+" | "+a.t);
+   setB();BAL.mort.fate.tuanP=100;S.ttw={pz:0,last:-999,n:0};const b=dieDay(p=>p>=100);BAL.mort.fate.tuanP=25;ok("B no card before: no tuẫn táng (r5)",!/Tuẫn táng/.test(b.fate),b.fate+" | "+b.t);
+   setA();S.ttw={pz:0,last:NOW()-B.cd.quiet-3,n:0};const c=dieDay(p=>p>=100);ok("A card too long ago: spared (r5)",!/tuẫn táng|lụa trắng/i.test(c.fate+c.t),c.fate)}
   /* no risk: her own son is heir · Hoàng hậu · low Sủng childless */
   {setA();const k=mkKid("m",3);S.kids=[k];S.heir={k,v:null};ok("no card: her son is heir",!ttwRisk());setA();S.rank=7;ok("no card: Hoàng hậu",!ttwRisk());setB();S.sung=10;ok("no card: childless, low Sủng",!ttwRisk());
    setB();S.duc=80;ok("no card: Đức already saves her (B)",!ttwRisk())}

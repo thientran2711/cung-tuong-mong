@@ -10,12 +10,15 @@
    performance.now and the wall clock (Date.now / new Date()) are fixed step counters and crypto.getRandomValues draws from the seeded Math.random, so the agent slices (BAL.ag.perf.slice budget) cut at the same place on every box:
    the same seed = the same life = the same verdict. Traps widened: khất bổng (S.cutPay up) and every item take on her (ilSeize / vpSeize /
    confJewel). Consort lives also spend a stretch in lãnh cung (her own tap sends her there) while the NPCs keep acting on her.
+   r5: the death trap skips the jcover witness murder «sai người thủ tiêu» (same exemption as accw-scan DIE_OK; a crime on her, not a sentence);
+   ONLY=consort:11,servant:2 reruns single lives (the dead line then prints S.ttw). Tuẫn táng (j3) runs inside awOk after a TUANTANG-WARN card.
    usage: node dev/test/accw-fuzz.js [index.html] [buổi=300] [consort seeds=12] [servant seeds=4]   → exit 1 on FAIL or page error */
 const {chromium}=require('playwright');const path=require('path');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const A=process.argv[2]||path.join(__dirname,'..','..','index.html');const URL=/^(file|https?):/.test(A)?A:'file://'+path.resolve(A);
 const NB=+(process.argv[3]||300),NS=+(process.argv[4]||12),NV=+(process.argv[5]||4);
 (async()=>{const b=await chromium.launch();let fail=0;const errs=[];
  for(const life of ['consort','servant'])for(let sd=1;sd<=(life==='servant'?NV:NS);sd++){
+  if(process.env.ONLY&&!process.env.ONLY.split(',').includes(life+':'+sd))continue/* r5: ONLY=consort:11,servant:2 reruns single lives */;
   const ctx=await b.newContext({viewport:{width:755,height:1000}});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
   await p.addInitScript(sd0=>{let s=sd0;Math.random=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}},(sd*104729+(life==='servant'?7:0))%2147483646+1);
   await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());await p.goto(URL,{waitUntil:'domcontentloaded'});
@@ -35,7 +38,8 @@ const NB=+(process.argv[3]||300),NS=+(process.argv[4]||12),NV=+(process.argv[5]|
    trap(S,"cutPay",(a,x)=>(x|0)>(a|0),"khất bổng");
    for(const nm of ["ilSeize","vpSeize"]){const g=window[nm];if(typeof g!=="function")continue;window[nm]=function(t){if(t===S){const L=nm==="vpSeize"?(typeof vpItems==="function"?vpItems(S).length:0):1;if(L)note("item take",nm)}return g.apply(this,arguments)}}
    const PW=/dìm|giếng|trượng|đánh đòn|đòn roi|sai người|sai đánh|ban chết|xử tử|xử trảm|đánh chết|tru di|rượu độc|lụa trắng|treo cổ|thắt cổ|phạt|trị tội|đuổi/i;
-   const d0=die;die=function(w){if(PW.test(String(w||"")))note("death",String(w).slice(0,60));return d0.apply(this,arguments)};
+   const DIE_OK=/sai người thủ tiêu/i/* r5: the same death exemption as accw-scan DIE_OK jcover.js «sai người thủ tiêu» — a witness murdered by the accused (jcover covKill; a crime on her, the cover-up road, not a sentence; review/d-ps-oan adds kietSave «Sắp kiệt sức» before it, both fine) */;
+   const d0=die;die=function(w){const s=String(w||"");if(PW.test(s)&&!DIE_OK.test(s))note("death",s.slice(0,60));return d0.apply(this,arguments)};
    const q0=Q.push;Q.push=function(m){try{if(m&&m.t==="Bị đánh đòn")note("beating",String(m.h||"").replace(/<[^>]+>/g,"").slice(0,50));if(m&&m.t==="Sắp bị trị tội"||m&&m.pid==="accw")seen.held++}catch(e){}return q0.apply(this,arguments)};
    for(const v of liveRivals(true))try{if(!v.coop){v.malice=Math.max(v.malice||0,80);affAdd(v,S,-60);oanAdd(v,S,60)}}catch(e){}
    /* her open cards (the turn's own: Kính sự phòng, a borrow …) answered by their LAST option, as her own tap (gate context «her»); held-punishment cards by ✕ (wait) */
@@ -54,9 +58,9 @@ const NB=+(process.argv[3]||300),NS=+(process.argv[4]||12),NV=+(process.argv[5]|
     if(life==='consort'){try{awInW(()=>rivalsBuoi());if(n%4===3)for(let k=0;k<10;k++){const t=S.turn+"/"+S.tuan;ans();S.mg=0;S.buoi=0;endTurn();if(S.dead||S.turn+"/"+S.tuan!==t)break}}catch(e){bad.push("EXC "+e.message.slice(0,80));break}continue}
     try{nextBuoi()}catch(e){bad.push("EXC "+e.message.slice(0,80));break}Q.length=0;try{if(typeof DIL!=="undefined"&&Array.isArray(DIL))DIL.length=0}catch(e){}
     for(const id in (S.accw||{})){if(id.startsWith("pre:"))seen.pre++;else if(!HS[id]){HS[id]=1;seen.held++}}}
-   return {n,ym:`năm ${S.year} tháng ${S.month}`,acc:Object.keys(ACCN).length?ACCN:{},dead:!!S.dead,why:S.deathWhy||"",srv:isSrv(),bad:bad.slice(0,12),nb:bad.length,seen}},[life,sd,NB,!!process.env.MUTATE]);
+   return {n,ym:`năm ${S.year} tháng ${S.month}`,acc:Object.keys(ACCN).length?ACCN:{},dead:!!S.dead,why:S.deathWhy||"",ttw:S.ttw?JSON.stringify(S.ttw):"",srv:isSrv(),bad:bad.slice(0,12),nb:bad.length,seen}},[life,sd,NB,!!process.env.MUTATE]);
   if(r.skip){console.log(`skip ${life} seed ${sd} (no such life drawn)`);await ctx.close();continue}
-  const okR=r.nb===0;if(!okR)fail++;console.log(`${okR?'PASS':'FAIL'} ${life} seed ${sd}: ${r.n} buổi → ${r.ym} · NPC acts on her ${JSON.stringify(r.acc).slice(0,120)}${r.dead?' (dead: '+String(r.why).slice(0,40)+')':''} · held cards ${r.seen.held} · her own ${r.seen.her} · warned/fired writes ${r.seen.ok} · UNWARNED ${r.nb}`);
+  const okR=r.nb===0;if(!okR)fail++;console.log(`${okR?'PASS':'FAIL'} ${life} seed ${sd}: ${r.n} buổi → ${r.ym} · NPC acts on her ${JSON.stringify(r.acc).slice(0,120)}${r.dead?' (dead: '+String(r.why).slice(0,40)+(process.env.ONLY?' ttw '+r.ttw:'')+')':''} · held cards ${r.seen.held} · her own ${r.seen.her} · warned/fired writes ${r.seen.ok} · UNWARNED ${r.nb}`);
   for(const x of r.bad)console.log('   '+x);await ctx.close()}
  if(errs.length){console.log('FAIL page errors: '+errs.slice(0,5).join(' | '));fail++}else console.log('ok   no page errors');
  console.log(fail?`accw-fuzz: FAIL ${fail}`:'accw-fuzz: PASS');await b.close();process.exit(fail?1:0)})().catch(e=>{console.error(e);process.exit(2)});

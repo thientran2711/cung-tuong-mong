@@ -17,6 +17,9 @@
    F. (r4, rv r3 FAIL 2) PAY / ITEM TAKES: every khất bổng write («.cutPay =» up, not a release to 0 / a countdown) must sit inside a core
       (cutPayOn / punish) — and every seizure call (ilSeize / vpSeize / dhConfiscate) inside a core (confJewel / chPunishX …) or in TAKE_OK with
       its reason (her own card / act, a follow-on of an already-gated punishment, the definitions). A new one → FAIL.
+   G. (r5) the string bodies are template-aware (SB: ${…} with quotes inside is read as text — the old [^`"] missed «… ${pz?", …":""}, ban lụa trắng»),
+      and a life ENDING with punishment words that is not a die() (over(…, false), jmort o0.call(this,…, false)) must be reasoned (OVER_OK);
+      tuẫn táng (j3 path A, jmort path B) falls only after a TUANTANG-WARN «Lời đồn hậu sự» card (ttwWarned).
    usage: node dev/test/accw-scan.js [--table]   → exit 1 on FAIL */
 const fs=require('fs'),path=require('path');const D=path.join(__dirname,'..','build');const tab=process.argv.includes('--table');
 const F=fs.readdirSync(D).filter(f=>f.endsWith('.js')&&f!=='all.js').sort();let fail=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail++};
@@ -54,11 +57,12 @@ const BYPASS=[
  ['jstagehere.js',/place-close: overstay confined/,'place-close undo of a wrongful cấm túc (a release)'],
  ['jworld.js',/start\(w\)\{const b=B\(\)\.xa|for\(const v of rivals\)\{if\(!v\.alive\)continue;if\(v\.confined\)/,'đại xá (amnesty, a release)'],
 ];
-const BX=/(?<![\w.])(\w+\.)?confined\s*=(?!=)|(?<![\w.])(S|p|t|v|a|m|x)\.out\s*=\s*(1|true)|seatPut\(|\.rank\s*=\s*(punDown|Math\.max\(0,[^)]*-)|over\("Bị đuổi|(?<![\w.])(die|kill)\(\s*[`"][^`"]{0,80}(ban chết|xử tử|xử trảm|đánh chết|tru di|chém|rượu độc|lụa trắng)/g;
+const SB='(?:[^`"$\\\\]|\\\\.|\\$(?!\\{)|\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})'/* r5: a string body, template-aware: ${…} with quotes inside is part of the text (the old [^`"] stopped at the first quote inside ${…}) */;
+const BX=new RegExp(/(?<![\w.])(\w+\.)?confined\s*=(?!=)|(?<![\w.])(S|p|t|v|a|m|x)\.out\s*=\s*(1|true)|seatPut\(|\.rank\s*=\s*(punDown|Math\.max\(0,[^)]*-)|over\("Bị đuổi/.source+'|(?<![\\w.])(die|kill)\\(\\s*[`"]'+SB+'{0,400}?(ban chết|xử tử|xử trảm|đánh chết|tru di|chém|rượu độc|lụa trắng)','g');
 /* D: the enclosing function name of an offset (the last «function NAME(» before it) */
 const encl=(T,i)=>{const m=[...T.slice(Math.max(0,i-6000),i).matchAll(/function\s+(\w+)\s*\(/g)].pop();return m?m[1]:''};
 const PW=/dìm|giếng|trượng|đánh đòn|đòn roi|sai người|sai đánh|ban chết|xử tử|xử trảm|đánh chết|tru di|chém|rượu độc|lụa trắng|treo cổ|thắt cổ|phạt|trị tội|giết/i;
-const DX=/(?<![\w.$])(die|kill)\(\s*[`"]([^`"]{0,140})/g;
+const DX=new RegExp('(?<![\\w.$])(die|kill)\\(\\s*[`"]('+SB+'{0,400})','g');
 const BEAT=/(apply\(\s*\{|ap\(\s*S\s*,\s*\{)[^}]*\bsuc\s*:\s*-/g;
 /* E: same-person writes before a core call */
 const NEG=/(?<![\w.])(ap\(\s*([\w.]+)\s*,\s*\{|apply\(\s*\{)[^}]*?\b(danh|sung|bac|suc)\s*:/g;
@@ -75,7 +79,9 @@ const SPLIT_OK=[
 const DIE_OK=[['j4.js',/Mưu phản cùng cha/,'her own story card option (warned)'],['j42.js',/Bụng mang dạ chửa|Chuyện dính vào mưu|chết dưới đòn roi/,'inside srvAffairCaught() (a core)'],['j42.js',/function srvKill/,'srvKill (a core)'],
  ['j42.js',/kèm: bị phạt quỳ|Quỳ phạt đến kiệt sức|Bị đánh đòn vì tội trộm cắp|bị đánh đòn Sức/,'her own servant card option (cnvOrdOpts «Từ chối» / cnvScoldOpts «Cãi lại» / cnvFrameOpts «Thanh minh»: the card names the beating / kneeling risk)'],
  ['j42.js',/chủ giết ngươi trước ngày sắc phong|Trước ngày sắc phong/,'her own card option «Cúi đầu thưa tên» (the card names the risk: chủ giết ngươi trước ngày sắc phong)'],
- ['jcover.js',/sai người thủ tiêu/,'a witness murdered by the accused (a crime on her, the cover-up road; not a sentence)']];
+ ['jcover.js',/sai người thủ tiêu/,'a witness murdered by the accused (a crime on her, the cover-up road; not a sentence)'],
+ ['j3.js',/ttwW=typeof ttwWarned|awOk:f=>f\(\)\)\(\(\)=>die\(`\$\{pre\}Tân Thái hậu/,'r5: TUANTANG-WARN road (jttw): the lụa trắng falls only after a «Lời đồn hậu sự» card (ttwWarned, else spared) and runs inside awOk (an already-warned road)'],
+ ['j42.js',/if\(roll\(BAL\.odb\.j42\.rlSrvDoOrder_2\)\)\{die\(`Bị bắt quả tang/,'r5: her own servant order card option (cnvOrd «Giúp hết lòng», j42 / jptime): the card says «bị bắt thì 3 phần bị đánh chết ở Thận Hình ti» (the spy road is turned into a Sức hit by jbal2)']];
 const BEAT_OK=[['jbal2.js',/Bị bắt quả tang khi dò la/,'her own order card (cnvOrd «Giúp hết lòng»: «bị bắt thì … bị đánh chết ở Thận Hình ti»)']];let nDie=0,nDieP=0;const drow=[],srow=[];
 let nCore=0,nBy=0;const rows=[],brow=[];
 for(const f of F){const L=fs.readFileSync(path.join(D,f),'utf8').split('\n');L.forEach((l,i)=>{
@@ -114,6 +120,17 @@ for(const f of F){if(f==='jaccw.js')continue;const T=fs.readFileSync(path.join(D
  for(const m of T.matchAll(SEIZ)){const pre=T.slice(Math.max(0,m.index-9),m.index);if(/function\s*$/.test(pre))continue;nTake++;const fn=encl(T,m.index);const ctx=T.slice(Math.max(0,m.index-200),m.index+60);
   const hit=CORE.includes(fn)?`inside core ${fn}()`:(TAKE_OK.find(([ff,rx])=>ff===f&&rx.test(ctx))||[])[2];trow.push([`${f}:${ln(m.index)}`,m[1],hit||'— UNKNOWN —']);
   ok(!!hit,`seizure ${f}:${ln(m.index)} ${m[1]}() — ${hit||'an item take outside a core: route it through confJewel() / a core (jaccw gate), or review + add its reason'}`)}}
+/* G (r5, law 11 re-sweep): a life ENDING with punishment words that is not a die() — over(…, false) (and jmort's o0.call(this,…, false)) — must be
+   reasoned: her own act card that names the end, or an already-warned road. A new one → FAIL. */
+const OVER_OK=[['jpq.js',/function pqDoom|if\(a===S\)\{over\("Ban chết"/,'her own poison act (jpq «Dâng món có độc»): her card row says «hỏng mà bị lần ra (khả năng …): ban chết» and «thành rồi vẫn có thể bị tra ra»; the later inquiry rolls add up to that shown chance'],
+ ['jmort.js',/awOk:f=>f\(\)\)\(\(\)=>o0\.call\(this,"Tuẫn táng"/,'r5: TUANTANG-WARN path B: only after a «Lời đồn hậu sự» card (ttwWarned) and inside awOk (an already-warned road)']];
+const OX=new RegExp('(?<![\\w.$])(over\\(|o0\\.call\\(this,)\\s*([`"](?:'+SB+'|[`"]){0,900}?)\\s*,\\s*false\\s*\\)','g');let nOv=0;const orow=[];
+const PWO=new RegExp(PW.source+'|tuẫn táng|theo hầu nơi Hoàng lăng','i');
+for(const f of F){if(f==='jaccw.js')continue;const T=fs.readFileSync(path.join(D,f),'utf8');const ln=i=>T.slice(0,i).split('\n').length;
+ for(const m of T.matchAll(OX)){if(!PWO.test(m[2]))continue;nOv++;const ctx=T.slice(Math.max(0,m.index-500),m.index+80);const hit=(OVER_OK.find(([ff,rx])=>ff===f&&rx.test(ctx))||[])[2];orow.push([`${f}:${ln(m.index)}`,m[2].slice(0,50),hit||'— UNKNOWN —']);
+  ok(!!hit,`ending ${f}:${ln(m.index)} «${m[2].slice(0,50)}» — ${hit||'a punishment ending outside a core / warned road: route it through a core or a warning, or review + add its reason'}`)}}
+{const jm=fs.readFileSync(path.join(D,'jmort.js'),'utf8'),j3=fs.readFileSync(path.join(D,'j3.js'),'utf8');ok(/S\.sung>=F\.tuanSung&&\(typeof ttwWarned!=="function"\|\|ttwWarned\(\)\)/.test(jm)&&/if\(!ttwW\|\|roll\(o\)\)/.test(j3),'tuẫn táng (j3 path A + jmort path B) only after a «Lời đồn hậu sự» card (ttwWarned)')}
+ok(nOv>=2,`punishment endings (over …, false) found: ${nOv} (jpq Ban chết + jmort Tuẫn táng at least)`);
 /* C: assembly order + wraps */
 const asm=fs.readFileSync(path.join(D,'assemble.py'),'utf8');const list=(asm.match(/for f in \[([^\]]+)\]/)||[])[1]||'';const mods=[...list.matchAll(/'([^']+)'/g)].map(x=>x[1]);
 ok(mods.length>100&&mods[mods.length-1]==='jaccw.js',`jaccw.js is the LAST module (outermost wrap): last = ${mods[mods.length-1]} (${mods.length} modules)`);
@@ -128,6 +145,6 @@ for(const k of ['punish','fall','demote','chPunishX','chPunish','framed','deathS
 const src=F.map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n');
 for(const [k,inner] of [['chPunish','chPunishX'],['chConfess','chPunishX'],['chLie','chPunishX'],['chBack','chPunishX'],['framed','punish']]){const d=(src.match(new RegExp(`function ${k}\\([^)]*\\)\\{[^\\n]*`))||[''])[0];ok(d.includes(inner+'('),`${k}() falls through the wrapped ${inner}()`)}
 ok(nCore>=150,`core call sites found: ${nCore} (all through the wrapped cores)`);
-console.log(`\nLAW 11 SCAN: ${nCore} core call sites → gate; ${nBy} direct writes → ${brow.filter(r=>r[2]!=='— UNKNOWN —').length} reasoned, ${brow.filter(r=>r[2]==='— UNKNOWN —').length} unknown; die() ${nDie} (${nDieP} punishment words → ${drow.filter(r=>r[2]!=='— UNKNOWN —'&&r[2]!=='death by cause (not a punishment)').length} in a core / reasoned, ${drow.filter(r=>r[2]==='— UNKNOWN —').length} unknown); split sites ${srow.length} (${srow.filter(r=>r[2]!=='— SPLIT —').length} reasoned, ${srow.filter(r=>r[2]==='— SPLIT —').length} split); pay / item takes ${nTake} (${trow.filter(r=>r[2]!=='— UNKNOWN —').length} in a core / reasoned, ${trow.filter(r=>r[2]==='— UNKNOWN —').length} unknown)`);
+console.log(`\nLAW 11 SCAN: ${nCore} core call sites → gate; ${nBy} direct writes → ${brow.filter(r=>r[2]!=='— UNKNOWN —').length} reasoned, ${brow.filter(r=>r[2]==='— UNKNOWN —').length} unknown; die() ${nDie} (${nDieP} punishment words → ${drow.filter(r=>r[2]!=='— UNKNOWN —'&&r[2]!=='death by cause (not a punishment)').length} in a core / reasoned, ${drow.filter(r=>r[2]==='— UNKNOWN —').length} unknown); split sites ${srow.length} (${srow.filter(r=>r[2]!=='— SPLIT —').length} reasoned, ${srow.filter(r=>r[2]==='— SPLIT —').length} split); punishment endings ${nOv}; pay / item takes ${nTake} (${trow.filter(r=>r[2]!=='— UNKNOWN —').length} in a core / reasoned, ${trow.filter(r=>r[2]==='— UNKNOWN —').length} unknown)`);
 if(tab){console.log('\n| site | core | road |\n|---|---|---|');rows.forEach(r=>console.log(`| ${r.join(' | ')} |`));console.log('\n| site | write | why it is not a bypass |\n|---|---|---|');brow.forEach(r=>console.log(`| ${r.join(' | ')} |`));console.log('\n| die() site | reason | class |\n|---|---|---|');drow.forEach(r=>console.log(`| ${r.join(' | ')} |`));console.log('\n| split site | write before the core | why |\n|---|---|---|');srow.forEach(r=>console.log(`| ${r.join(' | ')} |`));console.log('\n| take site | write | why |\n|---|---|---|');trow.forEach(r=>console.log(`| ${r.join(' | ')} |`))}
 console.log(fail?`accw-scan: FAIL ${fail}`:'accw-scan: PASS');process.exit(fail?1:0);
