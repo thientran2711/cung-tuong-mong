@@ -140,3 +140,27 @@ Successor (same branch, new commits only, never rebase/force; base e3c1f982; bra
 2. LAW-11 GROUP (j7c / j68c / j71c / j72c / jworldc, old «4 equal-value stances») = NOT here: FOREMAN E C11 12:12Z moved it to its own worker E-TIER-B14.
 3. Batch 3b is complete and sent RV READY (see the FOR FOREMAN E line); a successor only fixes reviewer FAILs.
 Helpers (this container only, rebuild from the branch): /home/user/wt/etb13c-work (shot scripts _rdcshots-tmp.js / shot3b2.js, tierscan before/after).
+
+## RV3B FIXES 1–5 (E-TIER-B13d, session_01DgYSWkUAMvt1eDDJ2dLmEn, depth 4, START_CTX ≈ 3 % (used_tokens read 0; own estimate)) → review/e-tier-b13 **055ee5f0**
+PRIORITY #1 CHECK ('tier.prep|PEND.prep|rivalNight|prepJb|odOP'): OD 27/11 ~00:46Z law 2 + FOREMAN E C11 ruling 28/11 11:48Z | main LIVE 42b55b80 (old 5-way prep j75, no BAL.tier.prep) | review/* e-tier-b13 e3c1f982 (base) + e-tier-b13-rv3b-m b4309b04 (verdict FAIL, fix list = scope) | claims E-TIER-B13d (me).
+KIT CHECK: reuses the kit event frame + kit option cards (kitRiskOpt odds word, Tốn row); no UI part added or changed.
+Commits (new, no rewrite): d6be1dab (fixes 1–5 + gate) · 055ee5f0 (merge LIVE 42b55b80; index.html/sw.js rebuilt, assets.json = LIVE, dev/test/emotion-acts-2.js = reviewer's resolution 3806760f: LIVE STALE-TESTS-7 setup + branch one-tap checks; LIVE did not touch that file after 8a1a71de).
+| fix | before | after |
+|---|---|---|
+| 1 law 2 «Tập trước <art>» | thành = được ưa +(1+lv), out-gave NẶNG from lv 2 | VỪA rung: thành = TP.q[1] (= Điểm trang), hỏng = TP.q[0] (= Để mộc), cost TP.suc, odds unchanged; x line + log the same; NPC Sức road the same |
+| 2 law 1 NPC rivalNight | NẶNG bạc → Sức road → nothing (no VỪA, no Sức on NHẸ) | NẶNG bạc (≥TP.bac[2]) → VỪA bạc (≥TP.bac[1], TP.q[1]) → VỪA Sức road (Sức ≥ TP.sucMin; thành VỪA / hỏng NHẸ) → NHẸ rest + Sức BAL.eff.j75.sucFx (as her «Để mộc»); npcWhy("nightPrep") gates both bạc rungs |
+| 3 law 4 | jb formula typed in 2 places; NPC road typed 40 / 30 | ONE helper prepJb(p) (jbal.js) reading NEW-KEY BAL.tier.prep.jb {min:2,base:1,per:3}; NPC odds read BAL.odb.j75.odOP; Sức floor = NEW-KEY BAL.tier.prep.sucMin 30 |
+| 4 law 14 | old 4-way PEND.prep in j8.js (dead, typed bạc 10 / Sức 5) | deleted (grep: nothing between j8 and j75 reads/wraps PEND.prep) |
+| 5 gate tier-b13-b3b | compares card to BAL only; j71x odds all 5/5/5 | + BAL ladder strictly rising (bạc, q) + card cost/result rise together + «Tập trước» thành = VỪA / hỏng = NHẸ at art levels 1..5 + 8 NPC rung cases (q, bạc, Sức vs her card) + one jb formula her = NPC; j71x forces each art's score → odds 5/95/5 etc. (8/8 cases move) |
+### Proof
+| check | result |
+|---|---|
+| tier-b13-b3b on d6be1dab and on the merge 055ee5f0 | ALL PASS |
+| mutants (source, rebuilt, gate run) | A jewellery only on NHẸ → 1 FAIL ✓ · B BAL bac [0,15,5] → 5 FAIL ✓ · C Điểm trang reads TP.bac[2] → 2 FAIL ✓ · D old «Tập trước» 1+lv → 1 FAIL ✓ · E NPC without the VỪA rung → 2 FAIL ✓ · F NPC NHẸ without Sức → 2 FAIL ✓ |
+| one-core-guard / -text / -bind / -text-rule / -khac · time-spill-guard | PASS (merge) |
+| core gates (quickcheck 1b) | G1 / G2 rules-one-source / G3 kit-conform / G4 webkit-syntax+boot, odds-cap, coop-one-world, mk-layer, manifest, npc-purpose, dialog-fixed, dead-card PASS; button-crawl: under gate load killed by the 590 s cap; ALONE 65 taps 65 PASS 0 dead, then the 590 s command limit killed it before the ring walk (crash + «ring floor» lines = the kill, same pattern RV3B/B13c saw) — not branch-born as far as seen; a reviewer may rerun it with the full 600 s+ |
+| quickcheck step 2 (node quickcheck.js, live = origin/main 42b55b80) | **PASS** · open 2373 ms · old save ok · render 328/268 · tab 795/621 · buổi 4224/3855 ms (within perfgate) |
+| old save with a PENDING card (own probe, LIVE 42b55b80 save → new build, Fold + iPad) | prep (LIVE 5 ways) → 4 ways, every way taps → night1 ✓; night1 (4 topics) → ONE «Hầu chuyện» → night2 ✓; no overflow, 0 page errors |
+| law 12 shots Fold 755×1000 + iPad 1180×820 (outside git, /home/user/wt/etb13d-shots, looked 3×) | 4 cards Để mộc «Tốn không» · Điểm trang «Tốn Bạc 5» · Tập trước Cầm «Rất vững» «Tốn Sức 5» · Tắm «Tốn Bạc 15»; body «Trang sức ta đang đeo thêm được ưa +3 ở mọi cách»; card art blank only because the probe blocks images |
+| emotion-acts-2 | NOT RUN on the merge (file = reviewer's resolution, LIVE unchanged since) |
+Note (not changed, for the foreman): her «Tập trước» odds read `(b.l||0)*8` (typed 8, LIVE-own since before batch 3b) while the NPC road reads artOE (BAL.art.odds table) — a law 1/4 gap in odds only; left as is (changes her shown odds = balance), ticket for E row 42.
