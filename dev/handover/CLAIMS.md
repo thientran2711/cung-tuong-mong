@@ -864,7 +864,7 @@ D-FAMILY-GIFT-FIX BIG RV | review/d-family-gift-fix-rv | FOREMAN D c1 session_01
 Robot life flight2-s24a iPad sens seed 2026112598 on LIVE 81f9733c+ (F seat s24 #1) | review/flight2-s24 | session_01UV1SzkPxqAAcQ7q29WsNdS (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 20:57Z
 F-OFFLINE-QA (flight offline test only: «Tải hết để chơi offline» + network cut, Fold + iPad; fixes stay with MAIN FLIGHT-OFFLINE) | reports/f-offline-qa.md | session_01UV1Szj6udj7geU814uUSAL (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 20:57Z
 | D-PS-heir (flight play-stopper hunt, D area heir; opus) | review/d-ps-heir | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izG24MtreGwBsCTHA94 | RUNNING | 28/11 21:00Z |
-| D-PS-maid (flight play-stopper hunt, D area maid; sonnet) | review/d-ps-maid | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izFnWmm4EaEq3aNbHCJ | RUNNING | 28/11 21:00Z |
+| D-PS-maid (flight play-stopper hunt, D area maid; sonnet) | review/d-ps-maid | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izFnWmm4EaEq3aNbHCJ | DONE no stopper 2f297691 | 28/11 21:00Z |
 | BIG rv d-ps-oan (opus; briefs/d-ps-oan-rv.md) | review/d-ps-oan-rv | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izFDWuUDRiqjdJuapAy | RUNNING | 28/11 21:33Z |
 F-TWOTAP-ROOT-RV (BIG review review/f-twotap-root dea421d5 → review/f-twotap-root-rv on LIVE) | review/f-twotap-root-rv | session_01UV1Szj7y8njHoKXxuUpLqN (opus, Foreman F ROOT 8 c4→c5) | RUNNING | 28/11 21:37Z
 B-PLAYSTOP-ROLES r2 (successor of 5VRbxaSZ; flight; §D + reports/b-ps-roles.md HANDOVER) | review/b-ps-roles | session_01N1tNP6LizvyyEapSN4YQds (opus) | RUNNING | 28/11 21:43Z (Foreman B ROOT 3 child 5)
