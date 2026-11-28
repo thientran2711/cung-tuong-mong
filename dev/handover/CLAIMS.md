@@ -853,3 +853,7 @@ E-FS1 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS1
 E-FS2 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS2 | (opening) | RUNNING | 28/11 19:05Z (Foreman E C14)
 E-FS3 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS3 | (opening) | RUNNING | 28/11 19:05Z (Foreman E C14)
 E-FS4 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS4 | (opening) | RUNNING | 28/11 19:05Z (Foreman E C14)
+D-PS-rank (flight play-stopper hunt, D area rank) | review/d-ps-rank | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm | OPENING | 28/11 19:00Z
+D-PS-gift (flight play-stopper hunt, D area gift) | review/d-ps-gift | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm | OPENING | 28/11 19:00Z
+D-PS-oan (flight play-stopper hunt, D area oan) | review/d-ps-oan | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm | OPENING | 28/11 19:00Z
+D-FAMILY-GIFT-FIX (one-core roll(50) + d19-gift; dropped from LR-RULES-3 unit D) | review/d-family-gift-fix | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm | OPENING | 28/11 19:00Z
