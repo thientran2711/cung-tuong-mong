@@ -20,7 +20,7 @@
         cn-force, coop-night only; the other bots sat on its intro for ever (x.st "mg": pool-face / room-faces / emo-seat / guest-names r3)
    tap(o)  → 'x' when it tapped something, '' otherwise (page closed / navigating = '').
    first(o, fn [, arg]) → 'x' after a tap, else the bot's own step o.p.evaluate(fn, arg).
-   Count: window.__kfocN = taps of 3 + 4 (coop-room-faces prints it). */
+   Count: window.__kfocN = taps of 3 + 4 (coop-room-faces prints it); window.__kpkN = taps of 4c (plaques). */
 const TAP=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
  /* 0. a HELD result card (jverdict ob-verdict-3: «KẾT QUẢ … Tiếp ▸», the next card waits until she taps it away) — tapped only when its «Tiếp ▸» is really
     the top of the screen at its centre (a player cannot tap a card another layer covers; COOP-QCARD RV-173: the card sat under the selection scene) */
@@ -46,6 +46,11 @@ const TAP=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
  const kf=[...document.querySelectorAll('.kfoc-next')].find(x=>x.offsetParent!==null);if(kf){window.__kfocN=(window.__kfocN||0)+1;kf.click();return'x'}
  const q=typeof Q!=='undefined'&&Q[0];const kb=q&&q.dfSeen?[...document.querySelectorAll('.kfoc-b:not(.kfoc-off)')].find(x=>x.offsetParent!==null&&/^m\d+$/.test(x.dataset.id||'')):null;
  if(kb){window.__kfocN=(window.__kfocN||0)+1;kb.click();return'x'}
+ /* 4c. a card played as kit PLAQUES on the focus scene (jkpick kitPick, KIT §98: .kpk-b plaques; a tap lifts one, its ✓ «Chọn» chip .kpk-gob picks it) —
+    B r6 coop-e2e s0-3 on LIVE c2ac3711: a servant guest's cnvScold «… quở mắng» stood as 3 plaques, the bot knew only «Tiếp ▸» / m<k> → seat stuck for good */
+ {const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled&&!x.closest('[hidden]');const go=[...document.querySelectorAll('.kfoc .kpk-gob,.kpk-go .kpk-gob')].find(vis);
+  if(go){window.__kpkN=(window.__kpkN||0)+1;go.click();return'x'}
+  const pk=[...document.querySelectorAll('.kfoc .kpk-b')].find(x=>vis(x)&&!x.classList.contains('kfoc-off')&&x.getAttribute('aria-pressed')!=='true');if(pk){window.__kpkN=(window.__kpkN||0)+1;pk.click();return'x'}}
  /* 5. the steal mini-game window (jsmg herGame after «Tranh sủng» / «Chặn ngự giá», kg82): «Thôi, không chơi» on its intro, the result frame's kit ✕
     — never under a full-screen scene (a player touches the scene first) */
  if(![...document.querySelectorAll('.kmov')].some(x=>!x.classList.contains('km-out')&&getComputedStyle(x).display!=='none'&&getComputedStyle(x).visibility!=='hidden')){const kg=[...document.querySelectorAll('#kg82skip')].find(x=>x.offsetParent!==null&&!x.disabled&&!x.closest('[hidden]'))||/* KK76 (K-OPTS-READER coop-pool-face): herGame has NO «Thôi, không chơi» since owner 26/11 ~22:43Z (jsmg.js:65 «the kg82 ✕ gives up», KIT 32.10) → on its rules screen a player who will not play taps the frame's kit ✕ «Quay lại» */(typeof KG82!=='undefined'&&KG82.ready?[...document.querySelectorAll('#ov .kit-x[data-kitx=kgback]')].find(x=>x.offsetParent!==null):null)||(typeof KG82!=='undefined'&&KG82.phase==='result'?[...document.querySelectorAll('#ov .kit-x[data-kitx=kgback],#ov .kit-x[data-kitx=ov]')].find(x=>x.offsetParent!==null):null)||(typeof window.stealMgBusy==='function'&&window.stealMgBusy()&&!document.getElementById('kg82skip')?[...document.querySelectorAll('#ov .kit-x')].find(x=>x.offsetParent!==null):null)/* B r5: any other kg82 steal screen: its ✕ gives up (KIT 32.10) */;if(kg){kg.click();return'x'}}
