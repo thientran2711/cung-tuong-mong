@@ -517,3 +517,23 @@ K-DEAD-PORTRAIT = already built: §84b .kst-dead (review/owner-ui-a 9724b12d, MA
 
 ## 28/11 LRM6 (nhv-areas-lrm6, MAIN 186 ruling «name plates stay ONE size», law 10)
 - **K-TAG-OWNSCALE (report only, worked around in jnhv tagsFix):** kitTagKeepIn (jkitsel.js, KIT 93.5b) converts its screen dx to a translate with `sc = r.width / el.offsetWidth` = the plate's TOTAL scale. A plate that is counter-scaled (own CSS `scale` 1/s inside a figure scaled s, so it keeps the standard size) has total scale 1 while its translate moves ×s on screen → the clamp under-corrects. Wanted in the kit: divide by the ANCESTOR scale = total / own scale (`parseFloat(getComputedStyle(el).scale)||1`). jnhv multiplies the kit's dx by the plate's own scale after the call until then.
+## 28/11 TMK-WARN-3 (MAIN 188) — K-HAND-DUPMAT: the hand plate shows a card's Mất row twice (law 3 + 9 + 11)
+- **Seen:** servant bribe take card «Nhận bạc, làm tai mắt» (review/tmk-warn-r2 7ba5cb7d, `node dev/test/kit-hand-rows.js index.html <out>`),
+  Fold 755x1000 and iPad 1180x820: the enlarged hand card lists the whole Mất block twice.
+- **Root:** dev/build/jopic.js kitOptCopy(b, face=1) (used by jkhand kitHandBigBuild) keeps `.kdup` rows on purpose (face Tốn / Được copies),
+  but the face fold (jopic ~:325) builds `kr-mat2 kdup` = a whole copy of the source `kr-mat` (and, on a sure card, `kr-bai`) rows; the plate
+  removes `.kofold`, so the source row AND its copy both show.
+- **Family:** every SURE card with a Mất (or sure-Bại) row inside a kit hand. Today 1 card (base fcbc1992: 0); the scan = kit-hand-mat-scan
+  plus a «same visible row text twice in one plate» count (TMK-WARN-3 scratch probe; worth adding to kit-hand-mat-scan as `dup`).
+- **Wanted (kit keeper):** in face mode drop the `.kr-mat2` copy when a source kr-mat / kr-bai row is kept (or keep only the copy), so each loss
+  reads once; extend kit-hand-mat-scan to fail on doubled rows.
+
+## K-HINT-KEM (28/11, TMK-WARN-5 for RV-189; BUILT by kit keeper KK73 = review/kk73-hintkem 874cac12 (+ LIVE merge 44cfa57d), KIT.md §6.2b + census test dev/test/kit-hint-kem.js; review RV-190; merged into review/tmk-warn-r4 by TMK-WARN-6)
+- **Fault:** a ROLLED hidden-outcome card (every PEND / event choice, hideOut → kitHideOut keeps only Tốn + the hint) reads its plaques from the
+  hint in jopic kitOptFinal: part 1 = Thành, EVERYTHING else = Bại. The hint's «nhưng …» part is what comes WITH the deed (jk2b kitHint puts the
+  kèm / side losses there; on a rolled card nothing else), so an either-way loss read as a failure and the success looked free (RV-189: the
+  «Xử nhân chứng» door card showed the deed's Đức in Bại on all three tiers).
+- **Wanted (jopic kitOptFinal, hint branch only; draft in 4838f246):** on a rolled card the «nhưng …» clauses go to their own red row `.kr-kem .kdup` «Kèm» (kept on
+  the face), under Thành when the hint writes it before «hỏng thì», under Bại when after; Bại keeps only «hỏng thì …». A SURE card is unchanged
+  (its «nhưng …» is the sure loss in Mất); KIT.md §6.2b ROWS to be updated in place by the kit keeper. Test: dev/test/tmk-warn-witcard.js (MUTATE=nokem must fail).
+- **Kit keeper:** confirm or move it; whole group = every rolled hint-mode card whose hint carries «nhưng …».
