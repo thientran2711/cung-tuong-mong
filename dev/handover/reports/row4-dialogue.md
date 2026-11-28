@@ -87,3 +87,46 @@ Fold 755x1000 + iPad 1180x820: scene line 1, line 2, card after the scene, 3 sce
 ### State
 LIVE moved to e1130869 during the run: merge-tree = built-only conflicts (index.html, sw.js) → lander rebuilds.
 SẴN SÀNG KIỂM review/sideline-dlg-4 c01c437b8e53b445da80afe9a0baa484a3cf635f (BIG; on LIVE 5fc4bc79; LIVE now e1130869, built-only conflicts)
+
+## REVIEW r2 (B BIG REVIEWER sideline-dlg-4, FRESH, opus, session_01N1tNP3fFtVMKCPHQLMpm8y) — 28/11
+START_CTX ~5 % of 1M window (estimate).
+PRIORITY #1 CHECK ('sideline-dlg|row4|side lines'): row 4 WORKLIST_OPEN | main LIVE e1130869 → 81f9733c → c2ac3711 during the review | review/* sideline-dlg-4 c01c437b (earlier BIG PASS 02842ca2 re-merged) | claims B ROWS 4+22 2GvCVsyL → r2 5BGCjSbd → this rv.
+KIT CHECK: reuses kitScene (KIT §93) + kitDialogue (KIT §95) only; no UI part added or changed (jdlgs draws nothing of its own). kit-std-scan REPORT_ONLY Fold+iPad: branch 16 (X06 12, X08 4 — all tab:court, untouched) vs LIVE 18 (3 rules) → not worse.
+
+### VERDICT: PASS → review/sideline-dlg-6 528af5ca33f6b15a868050ab83b7d2acae25ca34 (base LIVE 81f9733c; LIVE now c2ac3711 = built-only conflicts index.html/sw.js)
+
+### Branches
+- review/sideline-dlg-5 = c01c437b + merge LIVE e1130869 (built-only) → e02047e3 guards LIVE's aff-preview.js + kit-hint-kem.js (lib/dlgs-off 'off'; guard-scan UNGUARDED 2 → 0) → 815beb7b scene fix wc:wc-away-004 (her line addressed the host as the guest: «{A} gan thật, mời cả {goi} lẫn {B}» → «{Goi} gan thật, mời cả {xung} lẫn {B}»; family scan of her lines with {goi} in the invitee slot 1 → 0).
+- review/sideline-dlg-6 = 815beb7b + merge LIVE 81f9733c with REAL conflicts, resolved: assemble.py (LIVE list + jdlgsd/jdlgs after jkitsel); j72seeds_a/b.md per seed = LIVE (new «dh» field) + the branch's 16 seed asks ({xung}/{goi}, review r1 F1/F2), j72sd.js rebuilt (256 seeds, j72seeds_validate 0 errors); kit-hint-kem.js = LIVE + 'off'. LIVE's new tests guarded: 11 browser tests 'off' + 3 static scripts EXEMPT (UNGUARDED 14 → 0). Site rebuilt.
+- LANDING NOTE: LIVE c2ac3711 adds dev/test/wx-garden-acts.js (turn drive) → dlgs-guard-scan UNGUARDED 1 after the land merge: guard it with lib/dlgs-off 'tap' (one line, test only).
+
+### Extra checks (brief)
+| # | Check | Result |
+|---|---|---|
+| 1 | dlgs-play caster sets window.__sqoff | HONEST. __sqoff = LIVE jsideq's existing content-test switch (q72Fit «asker she knows at her band»; 7 LIVE tests use it; the rank gate has its own test sideq-optscan). A/B q72Make(nr_*, forced consort asker, q72PlOk lifted): LIVE 81f9733c tries 24 · null without __sqoff 24 · with 0; branch identical 24/24/0 → the refusal is LIVE's gate, not a scene fault. |
+| 2 | text-hygiene skips object «id» values | HIDES NOTHING. Every string id value with Vietnamese letters/space in dev/build: LIVE 9 (j70 route id «dọa», KIT_SAMPLES ids «§84 tạm» …), branch +1 (DLGS_DATA unit id «j70:catswap:dọa»); all internal keys (display uses n/title). Static: branch scanner on LIVE 291 = LIVE scanner on LIVE 291; LIVE scanner on branch = 1 new (that id) → branch scanner 0 new. |
+| 3a | j70c-play 1 FAIL | = LIVE: «old j70 count unchanged (52/52)», test hard-codes 51; same on branch (sd5 + sd6) and LIVE e1130869. Pre-existing test drift. |
+| 3b | dayq-noturn «crash after N3» | NOT a fault: the «Target page closed» is the runner's timeout (25 min) killing the browser (EXIT 124, both builds). Run without limit on branch: ALL PASS (Fold N1–N3 + iPad N1–N3, 61 min). |
+| 3c | coop-e2e SWAP0 | = LIVE: branch FAIL «buổi 0:3 advanced for both» («Chờ hảo hữu…») + week 1 fold/ipad advanced + same-world (coop-host-lag); LIVE e1130869 the same 4 FAIL lines in the same order. Pre-existing family (COOP-REBIRTH-RESYNC). SWAP1 not run (same family; 1 h each). |
+| 3d | q-softlock | PASS on branch (sd5 + sd6) and LIVE e1130869 (LIVE fixed it: __kringOff). |
+| 3e | j68c-play | flaky on BOTH: j68c-fx-visit-001 «rel.A 0≠-4 fx {}» branch 4/6 FAIL, LIVE 4/6 FAIL (6+6 runs) → pre-existing LIVE flake (report to its owner); sd6 run ALL PASS. |
+| 3f | aff-preview (LIVE's new test) | FAIL on sd6 (20: POST j9 «Nhún nhường» / «Cảnh báo nàng» no number) = LIVE fc921460 FAIL 21 same lines → pre-existing LIVE. |
+| 4 | law 7 wording | 2076 scenes / 10 320 lines: 0 «%», 0 digits; sample 24 scenes across all 8 families read: cổ trang, xưng hô right except wc-away-004 (fixed). Content otherwise unchanged since BIG PASS 02842ca2 (1 line j72_old). Law 9: kit only. Law 4: no typed numbers. Law 6b: roles cast from the family's live people (unchanged engine). |
+| 4 | law 12 shots | Fold 755x1000 + iPad 1180x820, 8 scenes each (line 1, line 2, card after), looked at 3×: kit box + names, speaker lit / her dimmed, no cut text, no overflow, the card with its choices after the last line. |
+
+### Gates on 528af5ca (sd6)
+| Gate | Result |
+|---|---|
+| quickcheck.sh ALONE (vs live 81f9733c) | QUICKCHECK PASS · core gates PASS · old save ok · perf new/live render 311/306, tab 603/592, buổi 1909/1960, tasks>200 35/45 |
+| dlgs_validate (plain / --strict / --cover) | 2076 scenes 0 errors / 0 / ALL 100 % |
+| dlgs-guard-scan | PASS |
+| text-hygiene --static | PASS (0 new) |
+| dlgs-play STEP=40 Fold+iPad | ALL PASS 4032; STEP=200 shots ALL PASS 862 |
+| j72c / j68c / kyc / j71c / wc / j7c play | ALL PASS |
+| j70c-play | 1 FAIL = LIVE (52/52) |
+| q-softlock, dead-card, d-row37 (13), kit-hint-kem (329/329), titles2-unit (84) | PASS |
+| oldsave-r1 | 16/16 |
+| norep-oldsave | ALL PASS |
+| kit-std-scan REPORT_ONLY | 16 (LIVE 18) |
+| aff-preview | FAIL = LIVE |
+(also on 815beb7b/e02047e3: quickcheck PASS 504 s, dayq-noturn ALL PASS, coop-e2e SWAP0 = LIVE.)
