@@ -23,7 +23,8 @@ Object.assign(BAL,{ad:{hapP:65,hap2:35,strollP:80,rareMinGrade:3,nightSneak:10,n
 /* balance-pass 15/11: bar [22,27,31] -> [22,25,28]: at a sensible player's level (arts 1-2, Đức 45-60) the mid exam passed 52-56 % and the
    high one 27-40 % (cooldown 3 months), so Quý phi -> Hoàng hậu took years; now mid ~75-93 %, high ~64-72 % (the odds the exam was designed
    for, PROGRESS_promo-exam). dev/tmp probe: exChance at ranks 0/3/5. */
-BAL.ex={win:3/* review/rank-pace: 2 → 3 tuần = one whole month (robot: a 2-tuần window was missed by every player who did not open Hành sự in time) */,cdLapse:1/* review/rank-pace: months a window NEVER SAT waits (a fail keeps cd[]) */,cd:[1,1,1,1,2,2,3,3],bar:[22,25,28],wPlay:6,wVir:2,wArt:2,attDiv:10,attMax:6,k:2,suc:8,mc:240,
+/* PACE-SPEED (owner OD 26/11 ~19:10Z (D) «điều kiện để lên những bậc cao phải khó hơn», law 5; (A) the low ranks quicker): bar [22,25,28] -> [21,26,30]. */
+BAL.ex={win:3/* review/rank-pace: 2 → 3 tuần = one whole month (robot: a 2-tuần window was missed by every player who did not open Hành sự in time) */,cdLapse:1/* review/rank-pace: months a window NEVER SAT waits (a fail keeps cd[]) */,cd:[1,1,1,1,2,2,3,3],bar:[21,26,30],wPlay:6,wVir:2,wArt:2,attDiv:10,attMax:6,k:2,suc:8,mc:240,
  /* servant / ma ma road (review/promo-rules; maid-ladder-6: six rungs): bar and wait by target, index 1..5 = SRK.maid rank, 6 = ma ma (BAL.srvRk.mama) */
  srvBar:[0,18,19,20,22,24,24],srvCd:[1,1,1,1,2,2,3]};
 /* NO-WORD-GAMES family C (jnwq, owner 16/11 07:20Z): the four promotion-exam games (le lay · tc sort · xa clue · thq seat). tier = level tier 0..2 (+shift;
@@ -120,7 +121,7 @@ Object.assign(BAL,{srvSpyHit:25});
 Object.assign(BAL,{pace:1.75});
 function kitPace(ms){try{return typeof kfStill==="function"&&kfStill()?ms:Math.round(ms*(BAL.pace||1))}catch(e){return ms}}
 try{document.documentElement.style.setProperty("--pace",String(BAL.pace))}catch(e){}
-Object.assign(BAL,{reveal:{shake:Math.round(420*BAL.pace),pause:Math.round(700*BAL.pace),rise:Math.round(550*BAL.pace),hold:Math.round(1300*BAL.pace),shelf:Math.round(380*BAL.pace),list:Math.round(350*BAL.pace),gainMin:900,fall:Math.round(1300*BAL.pace),coins:Math.round(900*BAL.pace)}});
+Object.assign(BAL,{dth:{thoAge:60},reveal:{shake:Math.round(420*BAL.pace),pause:Math.round(700*BAL.pace),rise:Math.round(550*BAL.pace),hold:Math.round(1300*BAL.pace),shelf:Math.round(380*BAL.pace),list:Math.round(350*BAL.pace),total:8000,minScale:.3,fast:.12,page:12,gainMin:900,fall:Math.round(1300*BAL.pace),coins:Math.round(900*BAL.pace)}});
 /* TRUE EVIDENCE (jtruth, owner 15/11): a spy who finds no wrong learns her habits instead: +spyKnowB on the next scheme against her for
    spyKnowW weeks. Frame defence (the framed one clears herself): clearBase + Tai mắt × clearMat, + ksB with a Kính sự phòng night in the
    last ksW weeks, + wB a loyal (≥60) maid as witness, + tyB Thái y (own doctor or Y thuật ≥3), + evB per evidence (max 2) on the framer;
@@ -179,21 +180,53 @@ Object.assign(BAL,{dis:{n:[1,2],aff:4,sung:1,refuse:35,refAff:2,refSung:1,talk:2
         emp = his choice, % giữ mẹ = base + sung×(Sủng−50) + th×Thái hậu (×hieuthao if Hiếu thảo) − heirNeed (no living prince) − boy (the Thái y guesses
         a boy: boyGuess % of hard births) + his traits (nhantu, datinh, mesac, lanhlung, chamchinh); 5–95
    fate (Emperor dies, her son not the heir): phiRank+ or a daughter → Thái phi; a son → theo con ra phủ; childless: rank ≤ homeRank, age < homeAge → về quê (homeP %),
-        else xuất gia; childless favourite (Sủng ≥ tuanSung) faces tuẫn táng (tuanP %), averted by Đức ≥ tuanDuc or Thái hậu ≥ tuanTh */
+        else xuất gia; childless favourite (Sủng ≥ tuanSung) faces tuẫn táng (tuanP %), averted by Đức ≥ tuanDuc or Thái hậu ≥ netTh("th","than") (her nết, ROW 9) */
 BAL.mort={on:1,playerFloorYears:0,
  life:{show:0,care:1,careAdd:1,careMax:3,cureTy:40,careYt:1,cureOther:20,cureSuc:5,careSuc:70,careP:12,careLapse:40,careIll:15,floorMe:0,floorEmp:0,minMo:3,
-  dice:{adult:{mean:45,sd:15,lo:15,hi:85},me:"adult",emp:"adult",
+  /* emp = the Emperor's OWN natural-death curve (owner 26/11 ~21:20Z via MAIN 163, replaces the 36/7 «reign ~14 y» curve of the same day): natural
+     death is RARE and on a WIDE curve (mean far past the play horizon: ~6 % die naturally within 20 years of reign, ~10 % within 25); the reign
+     ends instead through game-state events (nhường ngôi / phế / lật đổ — REIGN-END worker). Plots (BAL.mort.emp) unchanged. Everyone else keeps
+     adult 45/15; her age-40 end (j3) unchanged. A save whose Emperor already rolled his lifespan keeps it (no reroll, jmort rule). */
+  dice:{adult:{mean:45,sd:15,lo:15,hi:85},me:"adult",emp:{mean:70,sd:18,lo:30,hi:95},
         kid:{risk:12,early:[[1,3,5],[3,6,3],[6,10,2]],adult:"adult"}}},
  oldFloor:0,thIllKeep:30,sudden:15,omen:[2,6],omenSt:[1,3],oldAge:55,thDanh:5,maidLoy:40,repl:{young:[22,8],adult:[40,10]},pre:{mo:12,ill:6,suc:2,omenSuc:3},acc:{me:.05,npc:.08,emp:.15},oddP:30,
  emp:{ass:.45,poi:.3,weak:1.2,foil:60,foilLo:20,foilHi:90,rumour:50,rumourMat:2,plotMo:[1,2]},
  illAge:[35,25,1.5],dieAge:[45,15,25],tired:{from:35,per:5,min:4},griefMo:6,griefIll:12,
  birth:{misX:.62,hardX:2,choiceP:35,hardDie:45,hardSuc:35,barrenP:8,stillP:3,stillSuc:20,stillAge:.5,newbornP:3,
   emp:{base:50,sung:.5,th:.2,heirNeed:15,boyGuess:50,boy:10,nhantu:10,datinh:5,mesac:5,lanhlung:-10,chamchinh:-5,hieuthao:2}},
- fate:{phiRank:4,homeRank:1,homeAge:30,homeP:50,tuanSung:60,tuanP:25,tuanDuc:50,tuanTh:40},
+ fate:{phiRank:4,homeRank:1,homeAge:30,homeP:50,tuanSung:60,tuanP:25,tuanDuc:50},
  /* D4 review/npc-death (owner OD:L641–643): ly = Phế phi họ Tần in Trường Môn viện: age when the game starts, floor = minimum years she lives
     (her rửa oan story needs time), lcShow = fallen consorts shown with her in a visit; dead = faces / figures / names of the dead kept (newest) so
     no new person ever gets them (owner: a NEW person, never the dead person's picture) */
  ly:{age:34,floor:3,lcShow:3},dead:{keep:400}};
+/* REIGN-END (owner OD 26/11 ~21:20Z «Làm theo khuyên nghị hoàng thượng trên đi»; jreignend.js): the Emperor's reign ends by game state.
+   minY = no reign end by these events before this many reign years. abd = NHƯỜNG NGÔI pressure (0..100, at = he abdicates, warn = the court
+   petitions → her card): per month heir (crown prince ≥ heirAge) + th (Thái hậu alive presses, with a grown heir) / noHeir (no son: a hoàng đệ) +
+   heirK × heir's years over heirAge, th × hieu when he is Hiếu thảo; petP % a month (× 1 + misrule) the court petitions, +pet;
+   ill × st≥2 illness (×2 the lifespan omen) + old × years over age + yr × reign years over yrs + court (the heir's house power ≥ courtPow);
+   × temper (his ETRAITS: Chăm chính clings, Đa tình / Mê sắc let go) × max(gripMin, 1 − gripK × (grip − 50)/50) (jreign rg.p); decay = fall per month with no pressure.
+   phe = PHẾ per court house: evidence +1 a month at evP % × misrule count (biên cương / kho lúa < bad, black mood, illness) × house drive, once
+   power ≥ pow − evLead; fades evFade % a month with no misrule; cap evMax. Case opens when power ≥ pow, best consort's Sủng ≥ sung, evidence
+   ≥ ev and the house has a prince; vote after mo months at odds base + (power − grip)/powD + (evidence − ev)·evK + th (Thái hậu alive) + her push;
+   lose: house power −fail, its women's Sủng −sungLoss.
+   coup = LẬT ĐỔ per house: plots while power ≥ pow, power − grip ≥ gap, drive ≥ amb; rumour at rum months (her card if eyes ≥ eyes, or rumP %,
+   or it is her father's house), strikes at mo months at odds base + (gap over)·k + army (Đại tướng quân) + her push; lose: power −fail, women's
+   Sủng −sungLoss and rank (punish 2), the throne's grip +gripWin.
+   amb = a house's drive: 1 + corrupt (a greedy head) + sk × (head skill − 50) + prince (a prince of its blood).
+   omenX = the lifespan-omen illness weighs omenX × ill; gripMid = the grip where the damping is neutral (and its span); skMid = a head's
+   neutral skill. npc.max = NPC consorts with a stake who take a road per case (law 1: the same roads, same numbers as her).
+   her = the three roads, ONE rule for her and NPCs, tiers Nhẹ · Vừa · Nặng (owner OD 27/11 ~00:46Z: cost and result rise together):
+   t1 = Nhẹ «giữ mình» (no cost, Đức t1.duc); t2 = Vừa (a stat cost of size t2 → a stat gain of size t2: abd block Danh→Sủng, abd help
+   Sủng→Thái hậu (Danh once she is gone), phế/lật đổ block Danh→Sủng); t3 = Nặng phế/lật đổ help (Bạc t3.bac, or Sủng t3.stat — the matching road, law 2 — → Danh t3.danh + the house's
+   backing); blk / psh = abdication pressure moved; od = odds moved on a phế / coup case; evCut = evidence a mật tấu takes away; af / rel =
+   the house's favour / its women's relation; lose = what every helper of a failed case loses (loseMine × lose when it is only her father's house). */
+BAL.re={on:1,minY:7,
+ abd:{heirAge:10,heir:.35,heirK:.05,th:.45,hieu:1.5,noHeir:.15,petP:3,pet:5,temper:{chamchinh:.7,nongnay:.85,datinh:1.25,mesac:1.15,nhantu:1.1},ill:2.5,omenX:2,old:.3,age:45,yr:.1,yrs:10,court:.4,courtPow:55,gripK:.5,gripMid:50,gripMin:.4,decay:.5,warn:55,at:100},
+ phe:{pow:60,evLead:8,sung:45,ev:4,evMax:8,evP:5,evFade:4,bad:40,mo:3,base:60,powD:2,evK:5,th:5,fail:25,sungLoss:15},
+ coup:{pow:65,gap:15,amb:1,rum:2,mo:3,eyes:2,rumP:50,base:35,k:1.5,army:10,fail:35,sungLoss:15,gripWin:8},
+ amb:{corrupt:.3,sk:.01,skMid:50,prince:.4},
+ npc:{max:3},
+ her:{t1:{duc:2},t2:4,t3:{bac:60,stat:8,danh:8},blk:25,psh:20,od:15,evCut:2,af:20,rel:6,lose:6,loseMine:.5}};
 /* TUANTANG-WARN (MAIN 183, 28/11; jttw.js): signs + tiered roads before a tuẫn táng. warnO = warn while her chance to be spared is below
    this (odds %, the «Rất vững» cut BAL.odds.cut[5]: any real risk warns); cd.sign / cd.quiet = months between «Lời đồn hậu sự» cards while the Emperor shows a sign / not; cap = the most the
    roads can protect (j3 odds base points, and the % a jmort hit is averted) so the end can still happen; npcP = % an NPC consort at risk takes
@@ -233,7 +266,11 @@ Object.assign(BAL,{rg:{at:[1,5,10,18,27,37],decideAfter:2,decideWait:3,catchUp:2
 Object.assign(BAL,{coopEmpY:12});
 /* co-op part 2 (review/coop-b1b5-p2): a player buys the friend who serves as a cung nữ (the same pay as an NPC's bribe card, j42 cnvBribe);
    tin = her Chủ tin gain when she refuses and tells her mistress */
-Object.assign(BAL,{coopBribe:{pay:20,tin:5,grudge:5}});/* grudge: the briber's thiện cảm for the servant, −grudge when she tells her mistress, +grudge when she refuses quietly (law 2 «Bạc lạ», j42 + jcoopworld twins) */
+Object.assign(BAL,{coopBribe:{pay:20,tin:5,grudge:5}});
+/* TMK-WARN (owner-facing play-stopper, F seat s21e; laws 6a / 2 / 1): the tai mắt who took bạc hears it first when someone holds a piece of the «Mua chuộc người hầu» charge on her buyer (jmcwarn).
+   npcCut = odds an NPC bought servant quietly cuts ties on such news (two-way: the same road as her «nhẹ»); conf = her «nặng» road «Bẩm chủ, khai kẻ mua chuộc»:
+   odds base + (Chủ tin − tinMid) / tinD, holds → Chủ tin +tin and her master gets ev pieces of the mc charge on the buyer (spyLearn: she learns who); fails → Tân Giả khố (BAL.ag.why.srv.pun.lauWk). */
+Object.assign(BAL,{mcw:{npcCut:50,conf:{base:50,tinMid:50,tinD:2,tin:10,ev:1}}});/* grudge: the briber's thiện cảm for the servant, −grudge when she tells her mistress, +grudge when she refuses quietly (law 2 «Bạc lạ», j42 + jcoopworld twins) */
 /* review/emperor-visit (owner OD:L603): the Emperor comes to HER palace and stays the night (event "empnight", j7 + jvisit).
    visit: a daily roll after the tablet flip, % = base + slope × (Sủng − minSung) + anK × Ân tình, × the Emperor's nature (datinh / lanhlung),
    capped; none within gap days of the last visit, none while she is pregnant, in lãnh cung, or he is gravely ill. On top of the night
@@ -384,7 +421,7 @@ Object.assign(BAL.mgTier.lev.kim,{folds:[8,4],holes:[2,2],size:[.11,.13],place:[
    support / opposition, npc* = an NPC dowager's claim, rareCDanh: the rare end check of succRareOK. */
 Object.assign(BAL,{danhG:{srvRise:.2,/* review/balance-2: share of a serving maid's Danh kept when she is raised to Đáp ứng (jagmaid riseCore, every rise) */forget:5,/* promo-root: months after palace entry / leaving lãnh cung before «Bị bỏ quên» can fire */forgetGrace:6,fatherBook:40,thdBook:40,srvWed:20,kcVihanh:60,kcR5:50},
  charity:{khac:1,bac:35,duc:3,danh:5},/* "Phát bạc cứu giúp cung nhân nghèo" (j85 charity, once a month; two doors: Tài nghệ · Tứ đức button + Hành sự card jact adCharityCard, one lock S.charM). danh-p1 (owner P1 16/11 12:55Z): bac 20→35, danh 1→5 */
- succN:{bAge:BAL.age.reign/* one-core: same concept as age.reign */,bDanh:50,bTam:35,bBac:100,cRank:4,cDanh:70,cTam:60,cTh:60,cBac:300,thB:50,thOpp:20,npcDanh:50,npcTam:35,rareCDanh:80}});
+ succN:{bAge:BAL.age.reign/* one-core: same concept as age.reign */,bDanh:50,bTam:35,bBac:100,cRank:4,cDanh:70,cTam:60,cBac:300,npcDanh:50,npcTam:35,rareCDanh:80}});
 /* CLOSE MAID BY ORIGIN (jcmaid.js, D58 review/close-maid, owner approved table v2 16/11). % per month unless named; loy = loyalty range at
    arrival by source; pickN candidates, the picked one's talent works after pickAlone months, pickKeep % a month her decay is undone;
    kinSave % a "kín miệng" maid refuses a buyer; talents: talBac bạc, talSuc Sức, talSpy % a true fact, while her loyalty ≥ talLoy;
@@ -473,7 +510,7 @@ Object.assign(BAL,{psk:{ghen:10,son1:{hhOan:15,momOan:8},emp:{th:8,oan:10},th:{s
      Hoàng hậu / Thái hậu block rows, cấm túc, lãnh cung still apply). A FAILED or missed special exam USES UP that chance (OD ~09:50Z).
      sung (Hoàng thượng sủng ái): Sủng ≥ RANKS[next].s + the mean add of THIS Emperor's traits (def when a trait is not listed); ≤ 1 per every months,
        ≤ life per life (OD ~09:15Z).
-     th (Thái hậu ân điển): Thái hậu quý ≥ cut[her archetype TH_ARCH] (def), once per life per Thái hậu (life), a new Thái hậu = a new chance.
+     th (Thái hậu ân điển): Thái hậu quý ≥ netTh("th","than2") (her archetype nết, the ONE level table BAL.net — ROW 9), once per life per Thái hậu (life), a new Thái hậu = a new chance.
      hh (Hoàng hậu đề cử): Hoàng hậu quý ≥ cut[the Hoàng hậu's tính tình: her trait, else the first listed of her nết] (def), target rank ≤ maxTo, once per life per Hoàng hậu.
      birth = special exams per birth (later sons and every daughter; the FIRST son = direct, PROMO_SRC.son1).
      cost (law 3): sungGhen = palace ghen at her favour exam (NPC: the others oán sungOan); thSung = Sủng − (Bệ hạ sees a Thái hậu person);
@@ -489,11 +526,11 @@ Object.assign(BAL,{psk:{ghen:10,son1:{hhOan:15,momOan:8},emp:{th:8,oan:10},th:{s
      Emperor's hall) − 1 (−1..1); kind = −2..2 per tính tình (÷2); a reason line names a royal when |x'| ≥ why. */
 Object.assign(BAL,{promoR:{ky:{p:{newyear:85,doanngo:20,vantho:75,thanhtho:55,dongchi:20},gapMin:3,gapMax:8,hold:2},mourn:27,
  sp:{sung:{add:{datinh:4,mesac:6,nongnay:6,nhantu:8,trongtai:8,hieuthao:10,danghi:12,chamchinh:14,lanhlung:16},def:8,every:24,life:2},
-  th:{cut:{tuai:40,phat:45,nghiem:60,quyen:62,danghi:68},def:55,life:1},
+  th:{life:1},
   hh:{cut:{"Ân cần":40,"Khiêm nhường":45,"Điềm tĩnh":50,"Nhiều chuyện":50,"Nóng nảy":55,"Kín đáo":60,"Lạnh lùng":65,"Tham vọng":62,"Xảo quyệt":66,"Kiêu ngạo":70},def:55,maxTo:4,life:1},
   birth:1,cost:{sungGhen:10,sungOan:6,thSung:4,hhOwe:1,hhOan:4,deathHhOan:10,meAff:5,mePassOan:4},meMax:4,meK:1,death:{life:1},tp:{on:1,okK:["ill","birth","age","murder","tuan","other"]/* death kinds (j8 dieMk) that may be examined for truy phong; crime / disgrace / left / unmarked never (fix r1) */}},
  dl:{on:1,minGap:24,bacM:1,ghen:6,oan:3,thTho:[50,60,70,80],empTho:[30,40,50,60],duc:[0,0,10,15,20,30,40,50]},
- pc:{wE:1,wH:1,wT:1,load:.6,why:.25,mid:{sung:30,hh:0,th:0},span:{sung:40,hh:40,th:40},
+ pc:{wE:1,wH:1,wT:1,wC:.5/* D-ROW8: the host chủ vị and the girl's own liking for each other (aff − oán, both ways, jpromob pcMut) — under the royals' weights */,load:.6,why:.25,mid:{sung:30,hh:0,th:0},span:{sung:40,hh:40,th:40,c:40},
   kind:{"Ân cần":2,"Khiêm nhường":1,"Điềm tĩnh":1,"Rộng lượng":2,"Nhiều chuyện":0,"Kín đáo":0,"Lạnh lùng":-1,"Tham vọng":-1,"Xảo quyệt":-2,"Nóng nảy":-2,"Kiêu ngạo":-2}}}});
 /* BAL.il — ITEM LEDGER + ITEM CONSERVATION (owner 16/11 13:30Z (3) + 13:40Z ONE LEDGER; jil.js reads only these):
    no item ever vanishes. Sold → the market ("mkt"): each week it may show up in her Nội vụ phủ tray (shopP), and at the latest by the ceiling
@@ -839,7 +876,7 @@ BAL.entry.phuc={lv:[11,12,5],sp:4,max:10,duc:[30,30],pow:[40,30],foul:{od:40,oan
    cond = the condition titles: han.rank = «Sen nở trong bùn» (first place at this rank or below, or while punished), th.v = «Thái hậu ưu ái» (her liking ≥ v
    for n months in a row). «Sớm viếng chiều thăm» counts DAYS IN A ROW with a Thỉnh an (a streak), not tries.
    Bonus v per step [s1,s2,s3]: s2 clearly above s1 (the harder bar pays more), s3 ≈ s2 + a little (the top step is mostly beauty: a higher colour tier). */
-BAL.dh={n0:[2,6,12],step:2,artLv:[4,5],q:{wk:2},note:{per:1},cond:{han:{rank:1},th:{v:60}},
+BAL.dh={n0:[2,6,12],step:2,artLv:[4,5],q:{wk:2},note:{per:1},cond:{han:{rank:1}},/* c_th streak: Thái hậu regard ≥ netTh("th","than2") (ROW 9) */
  B:{sac:{v:[1,2,2]},danh:{v:[1,2,2]},sung:{v:[1,2,2]},duc:{v:[1,2,2]},tai:{v:[1,2,2]},tamco:{v:[1,2,2]},
   gSung:{v:[20,12,10]},gDanh:{v:[20,12,10]},gBac:{v:[12,7,6]},gTren:{v:[12,7,6]},gHau:{v:[12,7,6]},gTrung:{v:[10,6,5]},
   phuc:{v:[1,2,3]},thai:{v:[0,1,1]},nghe:{v:[10,20,25]},thi:{v:[1,2,3]},suc:{v:[1,2,2]},don:{v:[4,8,10]}},
@@ -864,6 +901,62 @@ BAL.dh={n0:[2,6,12],step:2,artLv:[4,5],q:{wk:2},note:{per:1},cond:{han:{rank:1},
  hieu:{minRank:3,sung:10,danh:8,gapM:2,p:25,danhG:5},
  conf:{p:{cold:[100,100],giang:[50,35],cam:[0,40]},danh:5,sung:3,wait:3,kinh:3,cong:12,top:100},
  it:{lose:2,lostDanh:8,backW:[4,10]}};
+/* TITLES2 (jdh3.js, review/titles2; owner OD 23/11 ~22:45Z + ~22:55Z; expert report dev/handover/reports/titles2-expert.md). Every number of jdh3 is here.
+   rp  «DANH TIẾNG» reputation titles: gán by public opinion from state + deeds, held while the rule holds, LOST when it reverses; her and every NPC consort by
+       the SAME rule (rpSync). Never worn; while HELD each gives ONE gain g and ONE loss l (laws 2/3). Effect kinds:
+         share kinds (a share d of each gain: +d = a share 1/d more, −d = 1/d less): sung, danh, bac, tren (Thái hậu + Hoàng hậu), trung (her maid), hau (consorts' liking);
+         danhLoss d = each Danh loss is 1/d heavier;
+         additive kinds (the jdh bonus hooks): phuc (luck of rolled acts), thi (contest talent), suc (Sức on waking), nghe (self-study chance), don (rumours against her: + harder, − easier);
+         muu = the eyes on her (caughtOdds when she is the TARGET: + schemes against her are caught more, − land easier); kin = caughtOdds when she is the DOER (+ her own schemes caught less).
+       Thresholds: stats 0..100, bạc in bạc, months on the calendar (year×12+month). mem = deeds kept per kind. tier b = plate tier (t good, a bad). top = "highest among
+       all living consorts in the palace" (her included). night = months of the nights window for chuyensung.
+       seen (E-TITLES3 F2, TITLE REBALANCE rec (5)): months the palace must watch her before ANY reputation title is given (her clock starts on her
+       first month in the palace; ≈ buổi 96, the LIVE TITLE-BAL first-title target ≈ buổi 95+). LADDERS (jdh3 RPF, law 2): one matter = one ladder
+       NHẸ · VỪA · NẶNG — sắc quocsac→phonghoa→khuynh, sủng chuyensung→homi→hoathuy, đức trithu→khiem→hien, ác kieu→thatduc→docphu,
+       mưu truongthiet→dophu→thambat, con phuctinh→maubang, nhẫn nhannhuc→niebann; only the highest rung is held; bar AND effect rise by rung
+       (share kinds: smaller d = bigger share; muu / kin: bigger |v| = bigger). grow (cankiem / tham) = bạc she gathered since that first watched
+       month (rep.b0), so a dowry she entered with is not her own «bạc chất đầy». */
+BAL.dh.rp={b:{t:4,a:4},mem:8,night:3,seen:8,per:1/* new reputation names a sync (her: each turn end) */,deg:[4,8]/* additive effect size words: ≤ deg[0] «hơn một chút», ≤ deg[1] «hơn», else «hơn hẳn» */,
+ T:{hien:{duc:80,danh:70,offDuc:70,offDanh:60,clean:12,g:["tren",6],l:["danhLoss",2]},
+  quocsac:{sac:85,off:80,g:["sung",12],l:["muu",-4]},
+  vinhnhu:{tai:80,off:70,g:["thi",2],l:["suc",-1]},
+  trithu:{tai:70,duc:65,offDuc:55,clean:12,g:["nghe",15],l:["sung",-10]},
+  khoan:{loy:85,duc:60,offLoy:70,offDuc:50,g:["trung",8],l:["muu",-4]},
+  cankiem:{bac:250,grow:100,duc:55,offBac:150,offDuc:45,g:["bac",10],l:["hau",-10]},
+  phuctinh:{kids:2,clean:24,g:["phuc",2],l:["don",-4]},
+  maubang:{g:["tren",10],l:["muu",-8]},
+  nhannhuc:{win:6,keep:12,g:["phuc",2],l:["sung",-10]},
+  niebann:{rank:5,offRank:4,g:["danh",10],l:["muu",-8]},
+  trungcan:{n:2,win:24,duc:50,g:["tren",10],l:["muu",-4]},
+  phonghoa:{sac:85,tai:85,off:75,g:["sung",10],l:["hau",-8]},
+  khiem:{rank:5,sung:70,duc:70,offDuc:60,clean:12,g:["tren",10],l:["muu",-4]},
+  hoathuy:{sung:90,th:0,offSung:80,offTh:10,g:["sung",6],l:["tren",-4]},
+  khuynh:{sac:95,off:88,sung:85,offSung:70,g:["sung",6],l:["muu",-12]},
+  docphu:{win:24,offDuc:40,g:["muu",8],l:["sung",-4]},
+  vuco:{win:24,g:["muu",4],l:["tren",-5]},
+  kieu:{rank:5,sung:70,duc:35,offDuc:45,offSung:60,g:["muu",4],l:["hau",-6]},
+  chuyensung:{nights:5,off:2,g:["sung",12],l:["muu",-4]},
+  homi:{sung:75,rank:2,offSung:65,offRank:4,g:["sung",10],l:["tren",-6]},
+  thatduc:{duc:15,win:12,offDuc:30,g:["kin",4],l:["danh",-5]},
+  tham:{bac:300,grow:150,duc:40,offBac:200,offDuc:50,g:["bac",8],l:["danhLoss",2]},
+  truongthiet:{n:3,win:12,quiet:6,g:["muu",4],l:["danh",-8]},
+  dophu:{ghen:70,win:6,off:50,g:["sung",10],l:["hau",-6]},
+  tuhoa:{sac:80,tai:30,duc:40,tamco:30,offSac:70,offTai:40,offDuc:50,offTam:40,g:["muu",8],l:["danh",-6]},
+  thambat:{tamco:85,n:3,win:24,off:75,g:["muu",12],l:["sung",-5]},
+  hamoan:{win:12,keep:18,g:["tren",8],l:["danh",-6]},
+  bacmenh:{sac:70,win:18,g:["tren",8],l:["phuc",-2]}}};
+/* cp  CHAPTER / SIDE-LINE titles (achievement titles of jdh, worn like them; tone t = kept faith, a = won by betrayal or cruelty).
+       ch    EACH main-road chapter (.4 premise to .11, every road): its own good + bad title (names DH3N, jdh3n.js), once at that chapter's close (FIX r1): n = steps, b tier, ch = bonus choices;
+       road  OLD SAVES ONLY: the one-pair-per-road title stepped per chapter before FIX r1 (never given now; kept so an old save keeps it);
+       arc   one good + one bad title per side arc (shared s_*, late st_*, thanh mai tm96*, end arcs *14), once;  vn  EACH j72 việc nhờ chain template (T7 id), once (ok = good, fail / bại lộ = bad);
+       vnK   OLD SAVES ONLY: the per-kind việc nhờ pair before FIX r1;
+       mh    j70 mưu hại roles PER METHOD GROUP (target who foiled / schemer caught / schemer unseen: độc, vu, đồn, ngáng trở, hại thân) + the method-free exposer / framed-and-cleared / warner;
+       lc    j71 lập công per family + every bad way (hush money, standing by, borrowed hand, partiality, closed door).
+       lean  how she closed HER chapter: (Σ good − bad option tags of the jge lean during the chapter) × lt + (Đức now − Đức at the chapter's first choice) × duc;
+             > 0 good, < 0 bad, 0 → the ending's own sign (lost = bad). An NPC's off-screen road chapter (jnroad, no options): its ending sign, 0 → Đức ≥ npcDuc good. */
+BAL.dh.cp={ch:{b:3,n:[1],chT:["danh","gTren","duc"],chA:["tamco","don","gBac"]},road:{b:3,n:[1,4,8],chT:["danh","gTren","duc"],chA:["tamco","don","gBac"]},arc:{b:4,n:[1],chT:["danh","gHau"],chA:["tamco","don"]},
+ vn:{b:2,n:[1],chT:["gHau","danh"],chA:["tamco","gBac"]},vnK:{b:2,n:[1,5,10],chT:["gHau","danh"],chA:["tamco","gBac"]},mh:{b:3,n:[1,3,6],chT:["don","danh"],chA:["tamco","don"]},lc:{b:3,n:[1,3,6],chT:["danh","gTren"],chA:["gBac","tamco"]},
+ lean:{lt:1,duc:.5},npcDuc:50};
 
 /* review/suc-khoe (jkh.js, owner 16/11 18:05–19:00Z; spec dev/handover/reports/suc-khoe.md §4.1–4.7 with the owner changes):
    kh  SỨC KHỎE = ONLY the Sức MAX ceiling (owner 18:05Z: "giữ cái trần của cái sức"; Sức regen unchanged, no second cut; jmort `tired` folded in).
@@ -1158,7 +1251,7 @@ Object.assign(BAL.kc2,{"detVaiBan_od":60,"soiBongNuocChai_od":65,"raRuongGiupCha
    Starts / set-values / Gia tư cuts (PART 3, values unchanged): kgt / kap = [base, random span] at the start, kgtBr = [tt / ch house, td house] Gia thanh bonus;
    gtuPoor = Gia tư below this adds 1 to the monthly Áp lực; gtuRich = Gia tư from this opens the rare muối event (kcR6); chaYes = Áp lực after cha
    agrees to the tuyển tú; mienSo = Áp lực at least this when a miễn tuyển girl's Sơ tuyển comes (cha then định hôn). */
-Object.assign(BAL.kc2.st,{kc:{moi:40,hot:60,mien:50,nhan:70,dinh:90,kgt:[40,20],kgtBr:[10,-10],kap:[10,10],gtuPoor:40,gtuRich:90,chaYes:40,mienSo:85,
+Object.assign(BAL.kc2.st,{kc:{nuPhuTu:60/* F-TIER-B5: Tài she needs to stay unmarried and teach (a thầy đồ house always may) — the card shows it as its Cần line */,moi:40,hot:60,mien:50,nhan:70,dinh:90,kgt:[40,20],kgtBr:[10,-10],kap:[10,10],gtuPoor:40,gtuRich:90,chaYes:40,mienSo:85,
  /* review/one-core-jkc-2: bạc of the tiểu thư dialog options (the option cost and its lock read the same key): bacHuynh = «Đưa bạc» to the elder brother,
     bacThu = «Hồi âm, gửi kèm quà», bacMien = «Xin cha lo cho được miễn tuyển», bacMama = «Dúi bạc cho ma ma khám tuyển» */
  bacHuynh:50,bacThu:15,bacMien:40,bacMama:60}});
@@ -1255,20 +1348,20 @@ BAL.talk={health:4,praise:{o:60,div:5},praiseFail:2,secret:10,secretBond:30,goss
 BAL.ag.day={on:1,replan:{need:25,touch:40},redecideScope:"consort"/* "consort" = cap on consorts; "far" = only far staff (no consort master, not hers) are filtered + capped, consorts and their servants pick every buổi */,redecideCap:0/* ag2-perf A (owner OD L1637): >0 = at most this many consorts pick their buổi deed again per buổi, only those with a cause (jagday agRdcCause); 0 = OFF: every consort picks every buổi (MAIN ROOT-52 18/11: no cap kept NPC deeds >= 95 % of 02466132 — 12/16/24/inf all ~78-85 %, the cause filter itself drops them — so consorts are never capped; 4x per-khắc still below live) */};
 /* AG-ALL part A acts (jagacts.js): cx = the consort cards of j2 the loop lacked — c cost, o odds, w gain (the player's card reads the SAME
    entry), need = what the act serves in BAL.ag.unit points (the agent's utility); maidR.below = her maid's lòng under which a reward is worth it;
-   study = Sức for a lesson, g = points; thHelp / hhShield = Xin Thái hậu đỡ lời / Xin Hoàng hậu che chở (odds o + regard / div, gate min);
+   study = Sức for a lesson, g = points; thHelp / hhShield = Xin Thái hậu đỡ lời / Xin Hoàng hậu che chở (odds o + regard / div; gate = netTh("th","than"), her nết, ROW 9);
    buy.keep = bạc she keeps after a purchase; gift.g / ally.g = points of a gift / Kết giao (ally: cost bạc, friendship rel above).
    hh = the Empress's acts (Xử tội, Tịch thu, Ban thưởng, Ân xá, Khất bổng lộc, Khuyên mưa móc): g = points per act, gates = the old roll's
-   gates (confHh, rewardHh, cutRelMax), cutRel relation lost, pardonAff / pardonRel / pardonDuc.
-   th = Thái hậu: w = need weights (order: one consort holds his nights; fond: consorts she favours, th ≥ fondTh, not gifted for giftCd tuần;
-   mercy: a favoured consort in lãnh cung, th ≥ mercyTh), g = utility per need, items = what she gives (the old j8 list) */
+   gates (her own levels netThK(q,"ghet","deep") / netTh(q,"than2"), cutRelMax), cutRel relation lost, pardonAff / pardonRel / pardonDuc.
+   th = Thái hậu: w = need weights (order: one consort holds his nights; fond: consorts she favours, th ≥ netTh("th","than") (her nết, ROW 9), not gifted for giftCd tuần;
+   mercy: a favoured consort in lãnh cung, th ≥ netTh("th","than2")), g = utility per need, items = what she gives (the old j8 list) */
 Object.assign(BAL.ag,{cx:{face:{c:{"bac":-30},get o(){return BAL.odb.j2.odO_9},w:{"sac":3},need:{"sung":2}},arts:{c:{"suc":-10},o:100,w:{"tai":2},need:{"danh":2}},book:{c:{"suc":-5},o:100,w:{"tamco":2},need:{safe:2}},
   alms:{c:{"bac":-40},get o(){return BAL.odb.j2.odO_8},w:{"danh":7,"mat":1,"duc":3},need:{"danh":5,"duc":3}},sutra:{c:{"bac":-10},o:100,w:{"duc":3},need:{"duc":3}},maidR:{c:{"bac":-20},o:100,w:{"maid":20},need:{safe:3},below:60},
-  rest:{c:{},o:100,w:{"suc":20},need:{rest:6}},study:{"suc":10,g:3},thHelp:{get o(){return BAL.odb.j2.odO_17},div:3,min:30,w:{"danh":4,"hh":5},l:{"th":-5}},hhShield:{get o(){return BAL.odb.j2.odO_20},div:3,min:20,g:6,w:{"hh":3},l:{"hh":-5},sh:2},
+  rest:{c:{},o:100,w:{"suc":20},need:{rest:6}},study:{"suc":10,g:3},thHelp:{get o(){return BAL.odb.j2.odO_17},div:3,w:{"danh":4,"hh":5},l:{"th":-5}},hhShield:{get o(){return BAL.odb.j2.odO_20},div:3,/* min 20 → netHh("than") / netTh(q,"than") (ROW 9 r3) */g:6,w:{"hh":3},l:{"hh":-5},sh:2},
   buy:{keep:20,g:2},gift:{g:4},ally:{"bac":30,g:4}},
- hh:{g:{judge:6,conf:4,reward:4,pardon:4,cutpay:3,admon:5},orderW:.35,orderN:3,confHh:-40,rewardHh:50,cutRel:15,pardonRel:30,pardonDuc:2,kh:2},
- th:{w:{order:1,fond:.6,mercy:.8},g:{order:10,fond:6,mercy:8},fondTh:40,giftCd:6,mercyTh:50,items:["nhansam","yensao","vongngoc","huongtram"]}});
+ hh:{g:{judge:6,conf:4,reward:4,pardon:4,cutpay:3,admon:5},orderW:.35,orderN:3,/* confHh −40 / rewardHh 50 → netThK(q,"ghet","deep") / netTh(q,"than2") (ROW 9 r3) */cutRel:15,pardonRel:30,pardonDuc:2,kh:2},
+ th:{w:{order:1,fond:.6,mercy:.8},g:{order:10,fond:6,mercy:8},giftCd:6,items:["nhansam","yensao","vongngoc","huongtram"]}});
 /* AG-ALL r1 F5 weight pass (needs × traits, no dice): spiteD = hostility that makes the spite need whole (agSpN; was a typed 100);
-   hh.orderW / orderN = the Empress's duty need (jagacts agHhCases); th.fondTh 60 → 40 = the Thái hậu's regard at which she favours a consort
+   hh.orderW / orderN = the Empress's duty need (jagacts agHhCases)
    (one number with the old j8 gift gate). Measured with the 60-day bot (report §17). */
 BAL.ag.spiteD=35;BAL.ag.favAsk=40;
 BAL.ag.day.worldPull=2;/* weight of a world window place against her own "no goal" place, per × above 1 (worldPlanW place) */
@@ -1295,7 +1388,7 @@ BAL.ag.harm={spiteD:100,needs:["spite","sung","kid","safe","danh","ally"],
  g:{_:{g:{spite:4},f:2},spy:{g:{safe:3}},rumor:{g:{spite:4},f:2},trip:{g:{spite:5},f:2},pushp:{g:{spite:9},f:6},frame:{g:{spite:8,"danh":1},l:{"danh":4},f:5},
   plant:{g:{spite:7},f:4},block:{g:{"sung":4,spite:3},f:2},bribe:{g:{spite:3,safe:2},f:1},accuse:{g:{spite:10,safe:5,"danh":2},l:{"danh":3}},vp:{g:{spite:5,"danh":1},l:{"danh":2}},
   xx:{g:{spite:5,"danh":1},l:{"danh":2}},ksab:{g:{spite:5},f:4},takeaway:{g:{kid:10}},poison:{g:{spite:12,safe:3},f:12},kpoison:{g:{spite:10},f:12},pond:{g:{spite:10},f:8},
-  musk:{g:{spite:10,"sung":2},f:6},catswap:{g:{spite:8,"sung":2},f:6},kframe:{g:{spite:10},f:12},pgift:{g:{spite:10},f:8},petsteal:{g:{spite:4},f:2},laydo:{g:{spite:4},f:2},tieuhuy:{g:{safe:5,ally:2}}},
+  musk:{g:{spite:10,"sung":2},f:6},catswap:{g:{spite:8,"sung":2},f:6},kframe:{g:{spite:10},f:12},pgift:{g:{spite:10},f:8},petsteal:{g:{spite:4},f:2},laydo:{g:{spite:4},f:2},tyrob:{g:{spite:4},f:2},tieuhuy:{g:{safe:5,ally:2}}},
  tw:{"sung":.3,kid:10,seat:2},guard:.5,pen:.5,fail:{fool:.6,wise:.5},pat:[35,60],due:1,steal:{no:1.6/* G1 #9: 4 → 1.6 — G3 made a mindPick slip pick her near-best option instead of a uniform random one (the random "yes" was 6 of the 11 % steal tries); her "no" weight now leaves the steal-night tries to her want at the old rate (12 × 200: tries 602 base, 230 at 4) */},prep:{taint:3,cook:3},
  hap:{wit:["provoke","humil","gossip","flaunt","effort","mediate","ksp","pray","harm:trip","harm:pushp","harm:rumor","harm:pond","harm:accuse","harm:vp","harm:xx","harm:takeaway"],pub:{effort:["vuon"],flaunt:["vuon"]}}};
 /* AG-ALL HYBRID day: intentW = × on the weight of a need that is part of her day intent when she picks her buổi */
@@ -1617,7 +1710,7 @@ BAL.ag.par3={on:1,
    fest = Rót rượu (odds o + Sắc/sacD + Tài/taiD; his regard +nt, fail Chủ tin −tin), Đứng sau (tin); black = Đút bạc (pay), Mặc kệ (odds the threatener keeps quiet), caught (NPC đối thực told: lòng −tin, odds tgk);
    aff = Dọa tố (odds o + Tâm cơ/tcD, Bạc, fail: odds lau of Tân Giả khố lauW tuần), Bẩm chủ (Chủ tin), w = worth weights of an NPC maid's pick */
 BAL.ag.par3.cnv={scold:{humble:{tin:1,duc:1},beg:{get o(){return BAL.odb.j42.odO_8},sacD:3,get tin(){return BAL.eff.j42.tinGo},get tinL(){return BAL.eff.j42.tinGo_2}},talk:{danh:2,tin:8,kneel:40,get suc(){return -BAL.eff.j42.sucGo}}},fest:{pour:{get o(){return BAL.odb.j42.odO_11},sacD:3,taiD:10,nt:12,get tin(){return -BAL.eff.j42.tinGo_7}},stand:{tin:3}},
- black:{pay:20,ignore:{o:40},caught:{tin:10,tgk:30}},aff:{threat:{get o(){return BAL.odb.j42.odTop_4},tcD:3,get bac(){return BAL.eff.j42.bacTop},lau:35,lauW:8},tell:{get tin(){return BAL.eff.j42.tinTop}}}};
+ black:{ignore:{o:40},caught:{tin:10,tgk:30}},aff:{threat:{get o(){return BAL.odb.j42.odTop_4},tcD:3,get bac(){return BAL.eff.j42.bacTop},lau:35,lauW:8},tell:{get tin(){return BAL.eff.j42.tinTop}}}};
 /* 2e4: Đánh đàn chờ ngự giá (qinCard, her garden pop-up and NPC cx3:qin): odds o + Tài/taiD + cầm × cam (× tt with Trống tài) + like when she knows his music; Sủng w / wLike, fail −l; Sức suc; NPC needs cầm ≥ minCam
    study: an NPC lesson (j85 npcStudyDo) — pays a teacher only keeping keep bạc; teacher / self weights for mindPick */
 Object.assign(BAL.ag.par3,{qin:{get o(){return BAL.odb.jact.odO},taiD:3,cam:4,tt:2,like:15,w:7,wLike:9,get l(){return -BAL.eff.jact.sungGo},suc:10,minCam:1,g:{"sung":2}},study:{keep:40,teach:1,self:1}});
@@ -1637,7 +1730,11 @@ BAL.talk.secretMal=50;BAL.talk.secretGrab=50;
    servant at lòng ≥ BAL.loy.mid reports the attempt to her master (oan = the master's regard lost toward the recruiter). cap = most Tai mắt one can hold. */
 BAL.ag.know.tm={cap:10,want:{bac:15,protect:15,post:10,revenge:20},post:3,loyalMul:.35,tell:50,oan:6,
  /* 2f2: threat = fear bonus on tmOdds for Dọa tố (threatServ); vol = the j7 volunteer comes only when her odds for him reach min, she pays bac */
- threat:20,vol:{min:55,bac:30}};
+ threat:20,vol:{min:55,bac:30,danh:3/* j7 «Thử lòng trước» failed: the two-faced one sells her palace's talk (was typed −3) */},
+ /* TAI-MAT-KNOW (owner OD 27/11 ~04:16Z): a master's feeling toward a spymaster changes ONLY when that master LEARNS it (spyLearn, jagknow):
+    learn.oan = oán added at that moment; the thiện cảm drop is tm.oan (the old refusal-report number, one number for every learning road);
+    def.bac = what the j24 «Có người đến» defecting maid costs (was typed 20; the jtsb card reads it too) */
+ learn:{oan:8},def:{bac:20}};
 /* AG-MOODKNOW (owner OD 17/11 ~17:55Z (1)): who knows the CAUSE of a mood (jmoodknow). pub = morning "Tin trong cung" leak odds per cause event
    (def for others; clamped BAL.odds.lo/hi; max lines a morning); pubEv = PUBLIC cause events (jemo EMO_EV keys), the rest SECRET; pubRe = PUBLIC cause
    words for causes set without an event key (old saves too); spy = a Tai mắt inside that person's household learns it; eye = % of oSee for the
@@ -1718,16 +1815,16 @@ Object.assign(BAL.ag.why,{dil:{gap:4,world:25,arsonBar:45,omenBar:40,greed:30,gr
  emp:{want:8,k:6},cold:{base:15,aff:.5,duc:.1},love:{base:30,eye:4}}});
 /* npc-purpose G1 part 3 (j24 visitors, jagwhy1): fr / ally / gift = her liking; poor = bac under which a friend borrows; sorry = oán to apologise;
    th = Thái hậu regard to call her; poem = a man's tình ý for the 'đem lòng thương' line (+ poemSeen if he met her, + poemFancy for a romantic nature; only a man with one of those pulls writes; cd.manPoem is palace-wide: the old slot drew 1–3 visitors a tuần (mean 1.75) × 40 % × one card type in ~6 ≈ a poem every ~8–10 tuần (G1 #11: base e16e1d6 59–90 cards per ~700 consort tuần; cd 20 gave ~1 per 24 tuần, 0.32–0.40 of base) → cd 7); repay = silver a debtor needs to repay; max = visitors a tuần (old 1-3, mean 1.75) */
-Object.assign(BAL.ag.why,{ap:{max:2,poor:40,th:10,poem:10,poemSeen:10,poemFancy:10,repay:40}});
+Object.assign(BAL.ag.why,{ap:{max:2,poor:40,poem:10,poemSeen:10,poemFancy:10,repay:40}});
 Object.assign(BAL.ag.why.cd,{apFriend:4,apTaunt:4,apSorry:8,empTea:3,thCall:4,svAsk:6,maidWarn:6,manPoem:7,svDefect:8,repay:2,svSell:12,svCause:8});
 Object.assign(BAL.ag.why.cd,{meHarm:6,thdTaunt:30,meAlly:24,hhCane:8,hhMe:12,hhGreed:24,empAsk:24,coldAsk:12,loveFound:12,arson:24,rvHarm:6,rvFeud:6,omen:36});
 /* npc-purpose G1 part 4 (j68 life events, j72 favours; jagwhy1). e68: gap = tuần between two j68 events (≈ the old 25 %/tuần), visitGap = tuần between two
    j68 situations that take the stock visit slot (old 15 % swap ≈ one per 3 tuần; G1 #7), greed = weight of a greedy servant as the thief. fav: aff = liking to ask / be asked,
-   max = favours a month (old 2 × 55 %), w = weight of each need, jobW = tuần an errand stays to do, thLow / th = cold vs warm Thái hậu regard, host = grudge
+   max = favours a month (old 2 × 55 %), w = weight of each need, jobW = tuần an errand stays to do, cold vs warm Thái hậu regard = under / at netTh("th","than") (her nết, ROW 9), host = grudge
    to want news, tai / taiB = weak art vs a teacher, home = Sủng under which she is homesick. job: th / aff = trust of the Thái hậu / Hoàng hậu, tai = gift for
    the banquet. q72: gap = tuần between two requests to her (≈ the old 30 %/tuần), debt = weight per favour owed */
-Object.assign(BAL.ag.why,{e68:{gap:4,visitGap:3,greed:40},fav:{max:2,jobW:4,thLow:20,th:40,tai:40,taiB:60,home:15,
- w:{poor:60,ill:55,job:50,th:35,spy:40,preg:30,love:45,maid:25,art:20,home:25}},job:{th:20,tai:60},q72:{gap:3,debt:10}});
+Object.assign(BAL.ag.why,{e68:{gap:4,visitGap:3,greed:40},fav:{max:2,jobW:4,tai:40,taiB:60,home:15,
+ w:{poor:60,ill:55,job:50,th:35,spy:40,preg:30,love:45,maid:25,art:20,home:25}},job:{tai:60},q72:{gap:3,debt:10}});
 Object.assign(BAL.ag.why.cd,{npcFavor:6,ladyJob:12,q72Collect:4});
 /* npc-purpose G1 part 5 (jgift NPC day with the Emperor, j92 wardrobe; jagwhy1). seekEmp: (want − Sủng) × k + amb (ambT nết), cd 16 ≈ the old 6 %/tuần each;
    wd: th = Thái hậu's push on a wrong outfit, thOk = her regard to praise, queen = Empress's push, host / fr = grudge to sneer / liking to praise, gap = tuần
@@ -1835,7 +1932,7 @@ Object.assign(BAL.ag.why,{g2b:{
  vo:{w:100,fMul:.25,no:40},       /* j53 martial tutor: yes = ktPT[2] × w (× fMul for a daughter), no = no */
  rev:{base:30,tut:10,quiet:40},   /* j53 tutor's private report to the player: tell = base + tutor tier × tut, quiet = quiet */
  plot:{d:.7},                     /* j70 j70Plot: a plot starts only from a motive: s = danger × d (band ≥ 1 ⇒ s ≥ 21) */
- guard:{sung:70,th:60,base:20},   /* j70 j70Guard: Emperor guards her at Sủng ≥ sung, Thái hậu at regard ≥ th: s = base + excess */
+ guard:{sung:70,base:20},   /* j70 j70Guard: Emperor guards her at Sủng ≥ sung, Thái hậu at regard ≥ netTh("th","than2") (her nết, ROW 9): s = base + excess */
  face:{sac:.4,sev:5,cureSev:2,cureBac:120},  /* j70 j70Face: scarred NPC seeks a physician / buys the cure: s = Sắc × sac + severity × sev; cure needs severity ≥ cureSev, bạc ≥ cureBac */
  joint:{min:25,w:1},              /* j10 facJoint: joint scheme only on a foe the faction's average grudge ≥ min; s = that average × w */
  ask:{size:6,need:6,aff:.6,foe:.6},          /* j10/j25 facAsk: leader invites her: liking × aff + (size − members) × need + shared grudge × foe */
@@ -1852,15 +1949,15 @@ Object.assign(BAL.ag.why.cd,{fxSrvHarm:3,fxRivSrv:3,fxRivSrv2:3,fxSlapBack:1,emo
 Object.assign(BAL.ag.why,{
  fxSrv:{p:8,rivP:6,hot2:25,hostAdd:3,grudge:40,loyW:2,spite:30,penLow:30,timid:30,slapBase:20,timidSl:20},  /* jface: p/rivP = success of the chosen strike (old monthly odds); hot = grudge needed to strike at her servants; hot2 = dislike needed to strike at another consort's servants (fxRivSrv2; the old line had no gate at all); hostAdd = old +3 for a target she hates (≥ hot); servant s = grudge + (disloyal: why.min + (loy.out−loyal)×loyW, so every servant below loy.out has her reason, as in the old 'grudge or loyal < loy.out' gate; G1 #12: without why.min a servant just under loy.out scored < min and servant-on-servant harm fell to 0.3 of base) + spite×netQ; punished consort lies low with penLow + timid×netQ vs her grudge; mistress slaps back: slapBase + spite − timidSl×timid + dislike */
  emo:{goBase:20,angW:1,timid:40,calm:20,ofEmp:30,ofAf:40,ofP:6,manMet:20,manDt:5,kidSib:25,kidPet:25},  /* jemo: sad consort alone (mood v) vs goBase+liking; servant fear = anger×angW + timid×netQ vs calm + loyalty above mid; officials: Emperor's temper ofEmp, patron with af ≥ ofAf, it reaches him this tuần with ofP % (the old weekly 6 %; without it every official turned glad/worried every tuần); men: met/letters manMet+tình, tình moved ≥ manDt; child: siblings ×kidSib, pets ×kidPet */
- cmood:{thHi:70,base:20,kidsFew:2,kidW:25,hhSad:20,hhFav:15,busy:3,busyW:10}  /* jcmood: TH glad when her regard th ≥ thHi; worried while heirs < kidsFew; HH jealous anger = grudge vs hhSad+liking; glad when her favour leads by hhFav; tired when ≥ busy pairs of consorts bear oán ≥ oan */
+ cmood:{thHi:70,base:20,kidsFew:2,kidW:25,hhSad:20,hhFav:15,busy:3,busyW:10}  /* jcmood: TH glad when her regard th ≥ netAt("th","than2",thHi) (thHi moved by her nết, ROW 9); worried while heirs < kidsFew; HH jealous anger = grudge vs hhSad+liking; glad when her favour leads by hhFav; tired when ≥ busy pairs of consorts bear oán ≥ oan */
 });
 Object.assign(BAL.ag.why.cd,{ilBack:2,ilBuy:4,ilConf:2,wkUse:6,rcpAcc:1,rcpGos:3,rcpGift:3,rcpTh:3,petHh:0,petMan:3,thyLeak:2,thyTell:1,thyBribe:3});  /* jil/j83/jrcp/jpet/jthaiy cadence in tuần per person */
 Object.assign(BAL.ag.why,{
  g2lux:{gos:20,praise:20},  /* jinv: the dress gossip needs hostility > gos toward the wearer; the praise needs liking > praise */
  g2il:{back:30,valDiv:10,conf:30,timid:20,spare:20,lack:30,hostW:.5},  /* jil: owner buys back back+value/valDiv; asks back conf+value/valDiv−timid×netQ; buyer needs bạc ≥ price+spare, wants it when she has none (lack) + grudge vs the old owner ×hostW */
- g2wk:{poisonP:15,malice:70,host:50,sungHi:70,emp:30,th:25,thWant:70,gift:20,sell:15,poor:40},  /* j83: her work's use: poison (malice > malice, grudge > host; success poisonP), to the Emperor while Sủng < sungHi (emp + gap), to Thái hậu while her regard < thWant (th + gap/2), a friend (gift + liking; the player needs rel > relMe), sell only while bạc < poor (sell + shortfall) */
- g2rcp:{acc:30,gos:20,emp:60,th:40,best:30,other:10,gift:10,thHi:60,thBase:20,thKinh:20,thTheu:10},  /* jrcp: accuser = the harmed (acc+grudge), Hoàng hậu (acc), a rival with grudge ≥ accHost; maid gossip gos+loyalty above mid, asks about emp/th/others by care; a friend shares her best art (best) over others (other), s = gift+liking; Thái hậu thBase + (th − thHi), sutra thKinh over embroidery thTheu */
- g2pet:{hhP:2.5,manP:5,hac:20,ky:20,kyTh:85,kyRk:4,hhMin:60,base:20,manTinh:50},  /* jpet: hhP/manP = success of the chosen gift (old odds); Thái hậu: hạc (hac) vs kỳ lân when th ≥ kyTh and rank ≥ kyRk (ky + surplus); Hoàng hậu base + (hh − hhMin); a man with tình ≥ manTinh */
+ g2wk:{poisonP:15,malice:70,host:50,sungHi:70,emp:30,th:25,thWant:70,gift:20,sell:15,poor:40},  /* j83: her work's use: poison (malice > malice, grudge > host; success poisonP), to the Emperor while Sủng < sungHi (emp + gap), to Thái hậu while her regard < netAt("th","than2",thWant) (th + gap/2; her nết, ROW 9), a friend (gift + liking; the player needs rel > relMe), sell only while bạc < poor (sell + shortfall) */
+ g2rcp:{acc:30,gos:20,emp:60,th:40,best:30,other:10,gift:10,thBase:20,thKinh:20,thTheu:10},  /* jrcp: accuser = the harmed (acc+grudge), Hoàng hậu (acc), a rival with grudge ≥ accHost; maid gossip gos+loyalty above mid, asks about emp/th/others by care; a friend shares her best art (best) over others (other), s = gift+liking; Thái hậu thBase + (th − netTh("th","than2")) (her nết, ROW 9), sutra thKinh over embroidery thTheu */
+ g2pet:{hhP:2.5,manP:5,hac:20,ky:20,kyTh:85,kyRk:4,hhMin:60,base:20,manTinh:50},  /* jpet: hhP/manP = success of the chosen gift (old odds); Thái hậu: hạc (hac) vs kỳ lân when th ≥ netAt("th","than2",kyTh) and rank ≥ kyRk (ky + surplus); Hoàng hậu base + (hh − hhMin); a man with tình ≥ manTinh */
  g2thy:{leak:20,tell:10}  /* jthaiy: tell = base push of a physician who likes her (s = tell + his liking); the physician leaks when leak + his liking for the briber − his liking for the player > 0 */
 });
 //
@@ -2213,7 +2310,7 @@ Object.assign(BAL.eff.j85,{
     /* Hạnh bậc 3: Đức each month up to BAL.virx.hanhCap (j85 v85Month, VIRFX.hanh, Đức panel) */
            /* Đức ≥ ducLv.up / < ducLv.down: Thái hậu, Hoàng hậu regard ± each month (j85 v85Month, Đức panel) */
         /* Đức ≥ ducLv.staffUp / < staffDown: servants' Thiện cảm ± each month (j85 v85Month, Đức panel) */
- caughtDanh:-5     /* a scheme caught (j85 caught wrap): the schemer's Danh */
+ caughtDanh:-5     /* a scheme caught (j85 caught wrap): the schemer's Danh — REAL-PROOF-2 canon overwrite: read through a getter from BAL.charge.cover.danh by the weight of the act caught (jcover); this literal is only the fallback before jcover loads */
 });
 Object.assign(BAL.eff.j23,{
  camSucMonth:1     /* Cầm bậc 1: her Sức each month (j23 artMonth, ARTFX.cam) */
@@ -2326,11 +2423,11 @@ BAL.kdlg.tapArm=320;BAL.kdlg.tapNear=40;/* px: the 2nd tap lands within this dis
    (BAL.net words; the highest score wins, ties keep the order of clsOrd); mod[cls] = y (years ×), k (children ±), w (cause weights ×).
    suc: her Sức shifts the years (y × (sucA + Sức/sucD)); maxAge caps the age at death; old = from this age a death is «tuổi già». */
 /* MAIN 118 06:16Z (OD 24/11 ~07:55Z severity): crime tiers for deathSentence (j8). first = the first-year mercy applies; mercy = what the nhân từ
-   Emperor commutes death to (cold = lãnh cung, dan = phế làm thứ dân, out of the palace). nghich = gián điệp, hại Hoàng hậu / hoàng tự, vu cổ. */
+   Emperor commutes death to (cold = lãnh cung; phe = phế vị + lãnh cung chung thân, PUNISH-TIER OD 26/11 ~20:35Z — the old «dan» thứ dân is void). nghich = gián điệp, hại Hoàng hậu / hoàng tự, vu cổ. */
 /* E74 (law 11, one tier for every proven treason deed, she and NPCs the same): nghichK = act / plot kinds that are «nghịch» whatever the target
    (gián điệp, hại hoàng tự: kpoison / pond / musk / catswap, vu cổ: kframe / vuco); queenK = kinds that are «nghịch» when the target is Hoàng hậu
    (hạ độc / đẩy xuống hồ Hoàng hậu). j8 crimeTier() reads these; convict() is the one road (deathSentence «nghich» or punish). */
-BAL.crime={thuong:{first:1,mercy:"cold"},nghich:{first:0,mercy:"dan"},nghichK:["spy","kpoison","pond","musk","catswap","kframe","vuco"],queenK:["poison","pushp"]};
+BAL.crime={thuong:{first:1,mercy:"cold"},nghich:{first:0,mercy:"phe"},nghichK:["spy","kpoison","pond","musk","catswap","kframe","vuco"],queenK:["poison","pushp"]};
 /* thất sủng (j8 tsMonth, MAIN 118 P3): enter at Sủng ≤ sung, Danh ≤ BAL.danhG.forget, rank ≤ rank; Sủng −decay a month while in it; back at Sủng ≥ back */
 /* E74 (law 1, MAIN 118 «she can win him back … same for NPCs»): recall = the monthly chance (%) that Hoàng thượng chợt nhớ a thất sủng consort,
    EVERY consort the same (her too, besides her own Sủng roads): base + Danh/danhD + Đức/ducD + kid × living children, at most max; she comes back
@@ -2371,8 +2468,12 @@ BAL.leave={maxAge:84,old:62,sucA:.7,sucD:200,birthAge:42,
    open nết show their hand early, hidden ones late — the open ones gain elsewhere: they act and forgive sooner; the hidden ones befriend later). */
 BAL.net.th={quen:10,than:30,than2:50,ky:-10,ghet:-30,oan:15,act:30,thu:45,host:45,tell:40,nguoi:30,repay:1,sign:0};
 BAL.net.thFrom={than2:["than",1],ky:["ghet",.5],oan:["act",.5],thu:["act",1],host:["act",1]};
+/* ROW 9 r3 (rv FAIL 3): a Thái hậu mark above «than2» (netAt) never lies above the regard she can be brought to and hold: her thỉnh an / gift gains fade
+   to 0 at A.cap + BAL.trong.thGiftCap + thGiftSpan (jtrong trThDeed, her archetype's cap), and at the rank the mark is asked at the stat pace stops a rise
+   at spTop("th",rank) (jstatpace). netAt("th",..) ≤ the lower of the two − atGap (room to reach it in play, not only at the very edge). */
+BAL.net.atGap=8;
 BAL.net.thClamp={quen:[0,30],than:[15,60],than2:[35,80],ky:[-30,-5],ghet:[-60,-10],oan:[5,30],act:[10,60],thu:[25,75],host:[25,75],tell:[15,70],nguoi:[10,60],repay:[1,3],sign:[-20,20]};
-BAL.net.thK={provoke:.34,humiliate:.6,feign:.67,hostLo:.5,hostMid:.67,hostHi:1.33};
+BAL.net.thK={provoke:.34,humiliate:.6,feign:.67,hostLo:.5,hostMid:.67,hostHi:1.33,/* ROW 9 r3: deep = a deep dislike, 4/3 of her «ghet» level (−40 at base; the Hoàng hậu block, her seizing a consort's jewellery) */deep:1.33};
 BAL.net.bandHi=.5;
 BAL.net.heat={ghenK:.45,affK:.6};
 /* promo-stack-lr4 merge (LAW 4 one core, LAW 14 canon overwrite): review/net-ghen BAL.net.ghenOanK / ghenCool and review/net-thresholds BAL.net.oanCool
@@ -2425,11 +2526,11 @@ BAL.kmus={holdMs:6000};
 /* PUNISH-REASON (review/punish-reason, D1; owner 26/11 ~01:25Z + ~04:15Z): coldMinDays = days (tuần, wk()) in lãnh cung before any release
    (ân xá, đại xá, cầu xin, minh oan — hers and an NPC's); gapDays = no second rank punishment on one person within this many days (it becomes
    cấm túc); fallSung = Sủng lost with a one-rank fall (was the typed 15 in j8 fall); evShow = most evidence lines a notice lists */
-BAL.pun={coldMinDays:3,gapDays:1,fallSung:15,evShow:4,npcOneBelow:false/* PENDING OWNER (law 16, asked via MAIN 152): false = today's rule (an NPC always comes back as Đáp ứng); true = release one rank below the old rank */};
+BAL.pun={coldMinDays:3,gapDays:1,fallSung:15,evShow:4,oneBelow:1/* PUNISH-TIER rule (4), OD 26/11 ~19:05Z MAIN rec applied (canon overwrite of the old npcOneBelow question): leaving lãnh cung, her and an NPC alike, she takes back the rank she is owed when its seat is free, else this many ranks lower */};
 /* CHARGE-EVIDENCE (review/charge-evidence, D4 option A; owner 26/11 ~05:15Z «D4 A» + ~05:35Z find-odds formula, verbatim in OD): evidence is kept
-   PER CHARGE (tội danh) — each charge needs its own pieces of its own kind, never a total count (jcharge.js). C[id]: n = player text, need = pieces
-   to accuse (Hoàng hậu target + queenPlus), band = base find odds (index into BAL.odds.cut bands: 0 Mong manh … 6 Rất vững; lighter crime easier),
-   pk = the kinds of piece, in the order found (the record and the evidence card name each piece «deed · kind», table A rule 4; rv); pun = what a proven charge brings (light = phạt bổng + Danh −, cam = cấm túc, giang = one rank, cold = lãnh cung; one punishment, D1).
+   PER CHARGE (tội danh) — each charge needs its own pieces of its own kind, never a total count (jcharge.js). C[id]: n = player text, tier = the weight (PUNISH-TIER, BAL.charge.tier: need = its
+   pieces, the same for every rank), band = base find odds (index into BAL.odds.cut bands: 0 Mong manh … 6 Rất vững; lighter crime easier),
+   pk = the kinds of piece, in the order found (the record and the evidence card name each piece «deed · kind», table A rule 4; rv); lite = the nhẹ penalty (bong = phạt bổng + Danh −, cam = cấm túc); vừa / nặng penalties: BAL.charge.tier note below.
    deed = jtruth deed key → charge. FIND ODDS per search (chFind): band + Tâm cơ of the MASTER vs the target (±1 band per tcStep, cap tcCap) +
    sent servant (±1 only at the extremes: sharp & bậc ≥ srvHi / timid & bậc ≤ srvLo) + TAI MẮT (master's real eyes ≥ matMid +1, ≥ matHigh +2, a planted
    eye in the target's palace +plantB, eye bonus cap eyeCap) + guard (target Phi+ = rank ≥ guardRk: guard) + each miss on that charge +missStep
@@ -2437,31 +2538,33 @@ BAL.pun={coldMinDays:3,gapDays:1,fallSung:15,evShow:4,npcOneBelow:false/* PENDIN
    count that warns her when someone searches HER (once a day per searcher). EIGHT charges = the owner's approved list (OD 26/11 ~05:15Z «D4 A»);
    the former 9th «Bày mưu hại người» (a plot begun / caught in the act / an old scheme) is folded into «Ức hiếp quấy phá» (same 2 pieces, same cấm túc).
    deed map completed by D4 #3 from dup-report §4.1: rash → hd, xa xỉ → vp, laydo/laydol/tat/phatquy/nuoc/tea/ink/mlbeat → uh, maid-line frame → vo,
-   maid-line poison → mh, ls (sổ Kính sự phòng lệch ngày) → tt like pm; pushp (đẩy xuống hồ, can drown) → mh like pond; phonghoa (burns a store) → uh. */
+   maid-line poison → mh, ls (sổ Kính sự phòng lệch ngày) → tt like pm; pushp (đẩy xuống hồ, can drown) → mh like pond; phonghoa (arson: a palace fire endangers lives) → mh (OD 27/11 ~00:09Z, split-merge P3). */
 BAL.charge={C:{
- vp:{n:"Vượt phẩm xa xỉ",need:1,band:6,pun:"light",pk:["tận mắt thấy món vượt phẩm"]},
- il:{n:"Giấu đồ cấm",need:2,band:5,pun:"cam",pk:["đồ cấm thấy trong rương","lời khai kẻ mua hộ"]},
- uh:{n:"Ức hiếp quấy phá",need:2,band:5,pun:"cam",pk:["lời khai người bị hại","người tận mắt chứng kiến"]},
- mc:{n:"Mua chuộc người hầu",need:2,band:4,pun:"light",pk:["bạc đút lót tìm thấy","lời khai người hầu bị mua"]},
- hd:{n:"Hại dung nhan",need:2,band:3,pun:"giang",pk:["tang vật","lời khai người hầu"]},
- mh:{n:"Mưu hại tính mạng",need:3,band:2,pun:"cold",pk:["tang vật","lời khai người hầu","dấu vết nơi ra tay"]},
- vo:{n:"Vu oan giá họa",need:3,band:2,pun:"cold",pk:["thư từ giả mạo","lời khai kẻ được sai","dấu vết đồ bị cài"]},
- tt:{n:"Tư thông",need:3,band:1,pun:"cold",pk:["tín vật, thư từ","lời khai kẻ canh cửa","sổ Kính sự phòng"]}},
+ vp:{n:"Vượt phẩm xa xỉ",tier:"nhe",lite:"bong",band:6,pk:["món vượt phẩm thấy tận nơi"],wk:["người tận mắt chứng kiến"]},
+ il:{n:"Giấu đồ cấm",tier:"nhe",lite:"cam",band:5,pk:["đồ cấm thấy trong rương"],wk:["lời khai kẻ mua hộ"]},
+ uh:{n:"Ức hiếp quấy phá",tier:"nhe",lite:"cam",band:5,pk:["dấu vết nơi ra tay"],wk:["lời khai người bị hại","người tận mắt chứng kiến"]},
+ mc:{n:"Mua chuộc người hầu",tier:"nhe",lite:"bong",band:4,pk:["bạc đút lót tìm thấy"],wk:["lời khai người hầu bị mua"]},
+ hd:{n:"Hại dung nhan",tier:"vua",band:3,pk:["tang vật"],wk:["lời khai người hầu"]},
+ mh:{n:"Mưu hại tính mạng",tier:"nang",band:2,pk:["tang vật","dấu vết nơi ra tay"],wk:["lời khai người hầu","người tận mắt chứng kiến"]},
+ vo:{n:"Vu oan giá họa",tier:"vua",band:2,pk:["thư từ giả mạo","dấu vết đồ bị cài"],wk:["lời khai kẻ được sai"]},
+ tt:{n:"Tư thông",tier:"nang",band:1,pk:["tín vật, thư từ","sổ Kính sự phòng"],wk:["lời khai kẻ canh cửa","người tận mắt chứng kiến"]}},
  order:["tt","mh","vo","hd","mc","uh","il","vp"],
  deed:{vp:"vp",il:"il",illbuy:"il",trip:"uh",batnat:"uh",uyhiep:"uh",steal:"uh",petsteal:"uh",thaopet:"uh",block:"uh",blockf:"uh",ksab:"uh",rumor:"uh",lygian:"uh",story:"uh",
-  bribe:"mc",sbribe:"mc",sthreat:"mc",plot:"uh",old:"uh",caught:"uh",huydung:"hd",thathu:"hd",rash:"hd",pushp:"mh",phonghoa:"uh",
-  xx:"vp",laydo:"uh",laydol:"uh",tat:"uh",phatquy:"uh",nuoc:"uh",tea:"uh",ink:"uh",
+  bribe:"mc",sbribe:"mc",sthreat:"mc",plot:"uh",old:"uh",caught:"uh",huydung:"hd",thathu:"hd",rash:"hd",pushp:"mh",phonghoa:"mh",
+  xx:"vp",laydo:"uh",laydol:"uh",tyrob:"uh",tyrobl:"uh",tat:"uh",phatquy:"uh",nuoc:"uh",tea:"uh",ink:"uh",
   poison:"mh",kpoison:"mh",slowpoison:"mh",pgift:"mh",musk:"mh",pond:"mh",catswap:"mh",frame:"vo",kframe:"vo",giahoa:"vo",plant:"vo",
   tryst:"tt",pm:"tt",flirt:"tt",mangift:"tt",
   /* charge-evidence rv (whole family: every key deedAdd / deedOnce / cyDeed / mlCaught writes): maid-line deeds = the act ordered, the pregnancy-register
      deeds = the «thai không khớp sổ» row of Tư thông (table A, H), bribing Kính sự phòng = Mua chuộc */
-  mlpoison:"mh",mlframe:"vo",mlhframe:"vo",mlbeat:"uh",ls:"tt",cyfake:"tt",cylie:"tt",cyforge:"mc"},
- queenPlus:1,tcStep:20,tcCap:2,bandWord:[2,5]/* chFind weight words: band ≤ [0] «tội nặng» · ≥ [1] «tội nhẹ» · else «tội vừa» */,srvHi:3,srvLo:1,matMid:2,matHigh:4,plantB:1,eyeCap:2,guardRk:4/* Phi (RANKS[4]) and up = Cung chủ, owner canon «Phi+ −1»; rv: was 5 = Quý phi */,guard:-1,missStep:1,missCap:6,
+  mlpoison:"mh",mlframe:"vo",mlhframe:"vo",mlbeat:"uh",ls:"tt",cyfake:"tt",cylie:"tt",cyforge:"mc",
+  /* REAL-PROOF-2 (jcover): dealing with a witness is itself a deed — threat = Ức hiếp quấy phá, bribe = Mua chuộc, the attempt on a life = Mưu hại tính mạng */
+  wthreat:"uh",wbribe:"mc",wkill:"mh"},
+ tcStep:20,tcCap:2,bandWord:[2,5]/* chFind weight words: band ≤ [0] «tội nặng» · ≥ [1] «tội nhẹ» · else «tội vừa» */,srvHi:3,srvLo:1,matMid:2,matHigh:4,plantB:1,eyeCap:2,guardRk:4/* Phi (RANKS[4]) and up = Cung chủ, owner canon «Phi+ −1»; rv: was 5 = Quý phi */,guard:-1,missStep:1,missCap:6,
  fine:20,danh:-3,duc:-3,warnMat:2,accW:15/* Tố giác odds per piece of the proven charge (the j8 accuse weight per piece; rv: was typed in jcharge) */,
  /* charge-followups (b), D4 table A (reports/punish-reason.md): beside the charge's one punishment — Ức hiếp quấy phá: bồi uhPay lượng bạc to each person
     she harmed (victims of her uh deeds, at most «need» people); Mua chuộc người hầu: the servants she bought (spyFor = her) are dismissed from the palace
     (jagstaff asOut "expel"), those named by her mc deeds first, at most mcFire. Same for every consort (law 1). */
- uhPay:20,mcFire:2,
+ uhPay:20,uhMax:2/* most people paid (PUNISH-TIER: was the charge need) */,mcFire:2,
  /* charge-followups (c): «Trình Hoàng hậu» odds = base + the Hoàng hậu's thiện cảm to the one presenting / affD + per × the pieces of the PROVEN charge
     (jaudit card + j78 legacy; was 35 + aff/2 + 8 × the TOTAL pieces, typed) — like Tố giác (accW per piece of the proven charge) */
  trinh:{base:35,affD:2,per:8},
@@ -2469,8 +2572,8 @@ BAL.charge={C:{
     (was jtruth DEEDW, now an alias of this table: a key here makes runAct record a deed); w = every other deed kind (was typed in each
     deedAdd / deedOnce / mlCaught call). The weight = the evidence cap of that deed (jcharge chCapC) and its share of the «old» schemes. */
  actW:{poison:2,kpoison:2,slowpoison:2,pgift:2,musk:2,catswap:2,pond:2,pushp:2,kframe:2,frame:2,giahoa:2,plant:2,huydung:2,thathu:2,phonghoa:2,ksab:2,
-  rumor:1,trip:1,lygian:1,bribe:1,block:1,blockf:1,steal:1,uyhiep:1,batnat:1,petsteal:1,thaopet:1,rash:2,laydo:1,laydol:1,tat:1,phatquy:1,nuoc:1,tea:1,ink:1},
- w:{tryst:2,pm:2,caught:2,old:2,il:1,vp:1,xx:1,plot:1,illbuy:1,flirt:1,mangift:1,sbribe:1,sthreat:1,mlbeat:1,mlframe:1,mlhframe:1,cyfake:1,cylie:1,cyforge:1}};
+  rumor:1,trip:1,lygian:1,bribe:1,block:1,blockf:1,steal:1,uyhiep:1,batnat:1,petsteal:1,thaopet:1,rash:2,laydo:1,laydol:1,tyrob:1,tyrobl:1,tat:1,phatquy:1,nuoc:1,tea:1,ink:1},
+ w:{tryst:2,pm:2,caught:2,old:2,il:1,vp:1,xx:1,plot:1,illbuy:1,flirt:1,mangift:1,sbribe:1,sthreat:1,mlbeat:1,mlframe:1,mlhframe:1,cyfake:1,cylie:1,cyforge:1,wthreat:1,wbribe:1,wkill:2}};
 /* PLAYER-NOISE BUDGET + TEXT HYGIENE (owner OD 26/11 ~06:50Z (A)+(D); review/qc-noise-hygiene; gate dev/tools/quickcheck.d/96-noise-hygiene.sh).
    Read ONLY by the QC tools (dev/measure/noise-day.js, dev/test/text-hygiene.js); the game itself never reads it.
    day = one game day (wk(), tuần) of a real-tap robot life; a channel above its budget on ANY measured day FAILS the build.
@@ -2515,3 +2618,69 @@ Object.assign(BAL,{svt:{on:1,
  npc:{talk:25,srvAsk:50,len:30,lenSharp:25},
  k:2/* khắc the open talk «Hỏi chuyện» takes (her button) */,
  kLen:3/* review/talk-others-people: khắc the covert talk «Hỏi lén» takes; len rows of tin / rel = its heavier loss when seen; npc.len + lenSharp × nết «sharp» = the odds an NPC talks covertly */}});
+/* SIDEQ-TRIM (owner OD 26/11 ~19:15Z «phụ tuyến nhiều quá … phẩm bậc nó phải tương ứng với nhau … ngắn gọn … không xuyên suốt cả game»):
+   the ONE table of who may bring her a Việc nhờ / Phụ tuyến, read by jsideq.js for EVERY offer site (random tick, follow-ups, NPC-road help hồi,
+   Tâm nguyện lines, meetings on the map, NPC visits, exam errors, debts collected, her own «Hỏi han»).
+   band = her rank index (j1 RANKS) → band 0 «≤ Quý nhân» · 1 «Tần, Phi» · 2 «Quý phi, Hoàng quý phi, Hoàng hậu»; as she rises the pool moves up.
+   who[kind] = [lowest band, highest band] at which that kind of person may ask her ("man:<role>" before "man"); a kind not listed asks at every band.
+     own maid / own staff / own family / own child / the Emperor: every band (her own people). Another house's cung nữ or thái giám (rsv): band 0 only.
+     Court eunuchs (Tổng quản, Kính sự phòng), thái y, painters, musicians, guards, a woman in lãnh cung: bands 0–1.
+     Hoàng hậu, Thái hậu, a prince / princess not hers, a foreign envoy: bands 1–2. Ministers (off: Tể tướng, Thượng thư…): band 2 only, never a Quý nhân.
+   rvDn / rvUp = a consort asks her only when her rank is at most rvDn below / rvUp above her own (nobody far below asks a Hoàng hậu).
+   know = the net threshold a consort (or the mistress of a servant who asks, or a fallen woman) must feel for her: only people who know her ask.
+   knowSt = the j61 reveal stage she must have of any asker (2 = she knows the name; 0 = «Người lạ»): a stranger never asks. offKnow = a minister's regard for her (trS().H[c].af) needed to ask. open = most open quests at once per band (2 at every band: MAIN 162 LOOK «2/2 max, never /3»).
+   mo = new asks a month; gapW = tuần between two new asks from anyone (her own «Hỏi han» is exempt); dlMax = longest deadline in tuần (a short
+   errand done within about a tuần; never under its own waits + 1); stepMax = most steps; lateR = the asker's small regard loss when she accepted
+   and never began before the deadline (the asker took it to someone else). */
+BAL.sideq={band:[0,0,0,1,1,2,2,2],
+ who:{maid:[0,2],sv:[0,2],kid:[0,2],fam:[0,2],emp:[0,2],rsv:[0,0],eun:[0,1],ksp:[0,1],doc:[0,1],fallen:[0,1],ly:[0,1],
+  hh:[1,2],th:[1,2],ak:[1,2],off:[2,2],"man:sứ thần":[1,2],man:[0,1]},
+ rvDn:2,rvUp:2,know:"quen",knowSt:2,offKnow:0,open:[2,2,2],mo:2,gapW:2,dlMax:2,stepMax:3,lateR:-2};
+/* PUNISH-TIER (review/punish-tier, owner OD 26/11 ~20:35Z + MAIN recs, ~20:40Z, ~21:00Z; canon overwrite of ~19:05Z / ~19:10Z / ~19:50Z; history note
+   dev/handover/reports/punish-tier.md): the CRIME decides the penalty, the SAME for every rank; the evidence only decides whether it sticks.
+   nhẹ = C[c].lite «bong» phạt bổng (fine, Danh, Đức) / «cam» cấm túc ngắn (punish weight 1), no rank change;
+   vừa = giáng 1 bậc (the seat frees); nặng = giáng 1 bậc + lãnh cung (jpun punTier / punCold);
+   tu = TỬ TỘI, rare: ban chết, or the Emperor commutes it to phế vị + lãnh cung chung thân (only minh oan opens it) — odds tu.spare:
+   base + Sủng / sungD + who pleads (Thái hậu favour ≥ netTh("th","than2") — her nết, ROW 9: th; the Hoàng hậu at «thân»: hh; family dad ≥ dadMin: dad).
+   tier[x].need = pieces (C[c].need reads it) + rkPlus[the accused's rank group] — a plain count, no kinds of proof (owner ~21:00Z).
+   tuDeed = deeds that make their charge TỬ TỘI (khi quân trọng tội: giả thai, tráo hoàng tự); tuTgt = a mưu hại aimed at these (Hoàng thượng).
+   rep: a 3rd nhẹ conviction within win wk() (one year = 12 months × 3 tuần) counts as vừa. conf: tự thú lowers the weight by one step, a lie
+   under a proven charge raises it by one. PHẢN TỌA: a failed accusation puts the same weight back on the accuser (jcharge chBack).
+   defer: a pregnant consort's vừa / nặng / tử penalty waits until after the birth (待产; jpun punDefer, j8 birthP). */
+BAL.charge.tier={nhe:{n:"nhẹ",need:1},vua:{n:"vừa",need:2},nang:{n:"nặng",need:3},tu:{n:"tử tội",need:4}};
+BAL.charge.tierOrd=["nhe","vua","nang","tu"];
+BAL.charge.tuDeed=["cyfake","catswap"];
+BAL.charge.tuTgt=["emp"];
+BAL.charge.ttProven="tu";/* MAIN 179 ruling 27/11 ~17:56Z: tư thông PROVEN (j22 ttExposed: caught, its letter, the book) = tử tội; suspected (charge road) stays C.tt.tier */
+BAL.charge.tu={spare:{base:10,sungD:4,th:20,hh:15,dadMin:60,dad:10}};
+BAL.charge.rkPlus=[0,0,0,1,1,1,2,2];/* owner 26/11 ~21:00Z: a plain COUNT by the ACCUSED's rank group — ≤ Quý nhân +0 · Tần / Phi / Quý phi +1 · Hoàng quý phi / Hoàng hậu +2 (index 7 = Hoàng hậu); with tier need: nhẹ 1/2/3 · vừa 2/3/4 · nặng 3/4/5 · tử tội 4/5/6 */
+/* PUNISH-TIER-3 WITNESSES (owner OD 26/11 ~21:10Z + ~21:17Z as overwritten ~21:40Z, verbatim on the handover branch): NHÂN CHỨNG is a SEPARATE
+   count from CHỨNG CỨ, kept in its own store (holder h → target t → charge c: h.ewc[key(t)][c], jcharge chWit). need[tier] = witnesses a charge of that
+   weight needs beside its evidence count: nhẹ / vừa none, nặng 1, tử tội 2 — the same for every rank group (do not over-split). Witnesses are only a
+   count: no buy-off / recant / silence (owner ~21:35Z). C[c].wk = the witness kinds of each charge (the «lời khai …» / «người tận mắt chứng kiến»
+   names moved out of the evidence kinds pk). A found piece of a charge that still lacks witnesses goes to the witness store every other find
+   (and always once its evidence is at the cap); presenting the charge spends its witnesses with its pieces. Same for her and for every NPC (law 1). */
+BAL.charge.wit={need:{nhe:0,vua:0,nang:1,tu:2},keep:8/* REAL-PROOF (owner 27/11 ~00:10Z): the most people kept per person and charge as «who really saw it» (t.wsee[c], jcharge chSawAdd); oldest drop first */};
+/* REAL-PROOF-2 COVER (owner OD 27/11 ~00:15Z / ~00:24Z / ~00:38Z / ~00:50Z / ~00:57Z; jcover.js): every number of covering one's tracks, the same for her
+   and every NPC. duc = Đức on ANY wicked deed (known or not) by the deed's weight — only where the road has no Đức cost of its own (ownDuc + ACT c.duc);
+   danh = Danh when the deed is EXPOSED (caught red-handed / proven), by weight; trace.band = odds band (BAL.odds.cut) that a deed done in an action leaves
+   a trace, minus the doer's Tâm cơ bands (tcStep / tcCap); wipe = «Xóa dấu vết»: bạc by the deed's weight, odds band + Tâm cơ, only deeds of the last win
+   wk(); wit = a named witness: nhe «Đe dọa bịt miệng» (Sức suc; aff lost on failure), vua «Mua chuộc nhân chứng» (bạc by the gravest weight the witness saw,
+   paid ONLY on acceptance), nang «Thủ tiêu nhân chứng» (band high; hit = her Sức when she is the one); names = most names on the «Ẩn lộ» line;
+   npc = per week: wipe / wit odds, the Đức that picks the tier (≥ ducHi nhẹ, < ducLo nặng, else bạc → vừa), cap = NPC moves per week. Measured by
+   dev/measure/cover-scan.js (every scheme, before / after): one nặng deed = Đức −8 known or not, and Danh −10 (+ the high-rank watch) only when it comes
+   out, on stats of 0–100 — felt, never game-ending; the old flat caught Danh −5 now runs nhẹ −3 · vừa −6 · nặng −10. */
+BAL.charge.cover={duc:{nhe:-2,vua:-4,nang:-8,tu:-12},danh:{nhe:-3,vua:-6,nang:-10,tu:-15},trace:{band:{nhe:3,vua:4,nang:5,tu:6}},
+ wipe:{bac:{nhe:10,vua:20,nang:40,tu:60},suc:{nhe:5,vua:10,nang:20,tu:30}/* the matching road (law 2 / OD:L582): no Bạc → she does it herself, Sức by the same weight */,band:3,win:6},
+ wit:{nhe:{suc:10,band:2,aff:6},vua:{bac:{nhe:15,vua:30,nang:50,tu:80},band:3,aff:4},nang:{band:5,hit:30,ev:1/* a failed attempt: the witness holds this many pieces of «mưu hại» */}},
+ names:2,ownDuc:["caught","story","ls","mlframe","mlhframe","mlpoison","giahoa","laydo","laydol","tat"]/* roads that already take Đức themselves (jmline mlCaught) or are not her choice (story = the past, ls = a birth off the register, caught = the record of an act already paid); giahoa / laydo / laydol / tat take Đức inside their own act (cover-scan before/after) */,npc:{wipe:40,wit:25,ducHi:60,ducLo:30,cap:3}};
+BAL.charge.rep={n:3,win:36};
+BAL.charge.conf={down:1,up:1};
+for(const c in BAL.charge.C)Object.defineProperty(BAL.charge.C[c],"need",{configurable:true,enumerable:true,get(){return BAL.charge.tier[this.tier].need}});
+/* D-ROW37 (OB 55 «điểm ghét, điểm oán tăng quá nhanh», law 11 + law 4): the liking falls toward HER that were typed straight into v.rel
+   (outside j9 affAdd, so outside the ghét pace joanpace opDn + stat-pace) now go through affAdd with these sizes (old typed numbers kept):
+   frame = an accuser who sets out to frame her (j4 accuse); retort = «Đáp trả sắc sảo» (j4 poet quarrel); poetWin = the loser of the poem contest (j4);
+   giftFail = the sender of a tainted gift when she cannot clear herself (j7); tell = «Mật báo Hoàng hậu» on a consort (j7); cookFail = the poisoner
+   not found (j7); side = the one she did not stand with in a quarrel (j7 «Báo cho» / «Đứng về phía»), warn = the one she warned against (j7 «Cảnh báo»);
+   favour = the daily small dislike of a consort she out-favours (j8 rivalsTurn); maidMock = a consort hurt by her maid's act for her (jagacts3 X.rel stays). */
+BAL.ghetHit={frame:10,retort:20,poetWin:10,giftFail:20,tell:30,cookFail:10,side:15,warn:20,favour:1};

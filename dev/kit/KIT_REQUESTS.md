@@ -247,6 +247,24 @@ K-FOCUS-1b SPEC (append to kitFocus; pure display, no numbers of its own, knobs 
 
 - MG-SKIN (MAIN 113 22:39Z; owner OD 23/11 ~23:05Z real): «skin» slot on the kg82 frame {bg picture, board/piece art keys, button palette}, ≥4 palettes from the kit palette, Fold + iPad readable → DONE by KIT KEEPER #14 on review/kit-mgskin (KIT.md §MG-SKIN, test dev/test/kit-mgskin.js). Art: Foreman C paints img/mg/<kind>-<id>.webp (+ img/mg/<sprite>-<id>.webp); wiring: THIN P1 (kitMgSkinAdd + KG82.preSkin).
 
+## 27/11 OWNER-UI-C (for MAIN 172 → KK56 session_01Rc5AsJ6UhcqbDDXVR7k7Bq) — KIT REQUEST «person-card relation rows visible without scroll on iPad 1180x820» (law 10, whole person-card family)
+KIT CHECK: reuses pcard `.pc.kpwide`, `.kpkey` (kitPcKey / pcfKey kitRelTable compact), `--kpcw`, `data-kpcw0`, `kitPcKeyFit` call site jk2b.js:1001 — no new part, one lever changed.
+- Fault: iPad 1180x820, every person card (Phi tần living / lãnh cung / dead, Cung nhân; Nam nhân + Hoàng tự use the same `.pc.kpwide`): card box 564x410, portrait 209x394 fills the column (KIT §6.3e, owner 21/11), the key block (acquaintance chip + «Nàng → ta» / «Ta → nàng» rows, 119 px) starts at y≈704 and ends at y≈822 while the card ends at y=750 → the rows are under the card's «more below» fade, one scroll away. MAIN 172: «YES compact, rows visible without scroll, law 10». Fold 755x1000 is fine (key bottom 844–866 ≤ card bottom 898) and must stay as is.
+- Root cause: jk4.js §6.3e REPLACED jk2b's `kitPcKeyFit` with «always --kpcw = natural width». The jk2b original was the shrink-to-fit lever, but it over-shrinks (needs 83 px, shrank to the 112 px floor: its `over` counts the portrait's negative bottom margin twice).
+- ⚠ OWNER-RULE CONFLICT FOR KK56/MAIN (law 14/16): §6.3e (owner 21/11 ~02:12Z/~02:30Z) said the figure ALWAYS fills the column because a 100 px portrait left empty bands. This patch brings back a shrink, but only when the card is too short, MEASURED (not estimated) and with a floor of 65 % of the natural width (iPad: 209 → 137–164 px, never the 100 px of 21/11). If the owner's 21/11 line stands as «never shrink», the alternative is to let the key block sit BESIDE the portrait on iPad (needs a layout change, not this patch) — MAIN decides.
+- Patch (jk4.js, the §6.3e override `kitPcKeyFit=function…` line, replace its body; jk2b's old function can then be deleted, it is dead code):
+```js
+(function(){if(typeof kitPcKeyFit==="function")kitPcKeyFit=function(pc){try{const nat=+pc.dataset.kpcw0||0;if(!nat||!pc.classList.contains("kpwide"))return;
+ const L=pc.querySelector(":scope > .pcl"),key=L&&L.querySelector(":scope > .kpkey"),pcp=L&&L.querySelector(":scope > .pcp");
+ pc.style.setProperty("--kpcw",nat+"px");if(!key||!pcp)return;
+ const floor=Math.ceil(nat*.65);let cw=nat;
+ for(let i=0;i<4;i++){const over=key.getBoundingClientRect().bottom-(pc.getBoundingClientRect().bottom-26);/* 26 = the card's bottom fade */
+  if(over<=0||cw<=floor)break;cw=Math.max(floor,Math.floor(cw-over/((pcp.offsetHeight||1)/cw)));pc.style.setProperty("--kpcw",cw+"px")}}catch(e){}};window.kitPcKeyFit=kitPcKeyFit;
+```
+  (the rest of that IIFE — the `kit-pc-fill` style — unchanged.) Needs `.kwear` NOT counted (it sits below the rows and is 280 px tall; counting it forced the floor).
+- Verified by runtime injection of exactly this body (dev/test/pckey-fit.inject.js) + `node dev/test/pckey-scan.js all [inject.js]` (table per card: portrait width · key bottom · card bottom · visible): iPad before 17 cards NO → after all yes (portrait 137 Phi tần / 139–174 Cung nhân); Fold before and after all yes (one Cung nhân card 240 → 229 px).
+- Also re-run on resize/orientation + font load: kitPcKeyFit is already called from jk2b.js:1001 after `--kpcmax`; no new call site.
+- Status: WITHDRAWN (MAIN 172 ruling 27/11 ~06:28Z: KEEP owner 21/11 KIT §6.3e «figure fills the column», law 17; the card scroll + «more below» fade cue stays). No kit change; dev/test/pckey-scan.js stays as a measuring tool only.
 ## 24/11 KK16 audit (MAIN 116 order: mark built requests DONE)
 - K-BADGE-HAOHUU → DONE KIT §77b kitStBadge (jrail.js, on main). K-ICO-HAOHUU → DONE (KIT §69.2). `kitColDot` → DONE KIT §60.1 (review/kit-e-rows). KR home-stat rows / «quý nhau» / «thế lực nhà» → DONE (review/kit-cost-rows-home 3332c63b, KIT §13.14–15). K-PM-1 `kitGameVs` → DONE (KIT §13.8, kit-gamevs.js). K-GE-1 `kitBranchMap` → DONE (kit-ge.js). K-FOCUS-1/1b kitFocus + kitIdle + kitMoodSay → DONE (KIT §92). chapter-card kitSlide → on main. MG-SKIN → DONE (kit-mgskin). K-DH-CAPFIT → PASS 9b487835 (LC9).
 - «Chủ tin» / «Hoàng thượng để ý» hint words → DONE KIT §13.16 (review/kit-framefit). Timed choice countdown (night-final) → DONE KIT §32.5c/§69.4.
@@ -439,6 +457,14 @@ Info on the card FRONT (hand face: picture · name · Tốn; enlarged: plaque na
 - Checks: one-core-guard PASS; kit-mark, marks-choice-scan (40 turns: 0 numbers left on choices, 0 errors), kit-pair, badge-scope, kit-plaque-post, kit-notice-action PASS.
 - K-FRAME-HOME (ART, Foreman C; KK40 26/11, KIT §4.3a, OB-NGOAICUNG pre-palace): her portrait frame before the palace is the plain consort-0 frame with crest + gem removed. Wanted: `img/kit/frame-home.webp` (tiểu thư: plain warm lacquer + silk, no crest, no gem, NO consort ornament; same 550x1037 canvas, opening 384x506 at (83,214), cut with Magnific background removal) and `frame-dan.webp` (thôn nữ: simple wood + cloth). Kit wiring when they land: kitDecor player + kitPrePal → frame-home / frame-dan by placeCtx (kc / kc:dan); KIT_FRW + KIT_PFO numbers measured from the files. — DONE 26/11 (KK41): frame-home + frame-dan on the CDN, wired on review/kit-home-frame (KIT §4.3a).
 
+## 27/11 PUNISH-TIER-8 — K-DEAD-PORTRAIT + K-NOTICE-SUBJECT-FREE — FILLED (filed on review/kitreq-dead-portrait 3b2a9ef3)
+K-DEAD-PORTRAIT = already built: §84b .kst-dead (review/owner-ui-a 9724b12d, MAIN 177). K-NOTICE-SUBJECT-FREE + dialog-figure state + staff kitFigOf = built here, KIT §84b.2 (kitDeadWho, kitStageFig / kstPaint dialog pass, who:[] fact line). Kit sign-off: KK57.
+
+## 27/11 COOP-QCARD r2 (B FIXER session_01N1tNP6CnG19ENjNV3yVmkj, Foreman B ROOT 2 child 6) — K-RES-OVER-SCN: result card over the kit scene layer + body.kscn-on two owners (needs kit keeper sign-off, law 9)
+- WHY (RV-173 LIVE fault, co-op + solo): the result card (`#rtoast.karesult` z 47) sat UNDER the kit scene layer (`.kscn`, `KIT_SCN.z` 57) — the selection-day roll-call opened over the HELD card «KẾT QUẢ … Tiếp ▸» (unreachable for the whole scene, «Dưỡng Tú viện» hidden), and a plain result card / `kitResultCard` §93.8 shown before a scene was hidden by it. Second: jkstage dropped `body.kscn-on` whenever #modal hid while a kit scene still played (the mood seal `.kemo-big` popped over the scene).
+- CHANGE (review/coop-qcard-r2, no new part, no private CSS, no variant): (1) jverdict kit 7.4 CSS: `.rtoast.karesult{z-index:KIT_SCN.z+1}` — ONE rule for every result card (was 47; the r1 held-only rule merged into it); (2) jkstage `kstgScnOff()` + jkitsel `kitScene.close` off(): `body.kscn-on` is dropped only when the other owner is not up. KIT.md §7.4 + §93.1 lines rewritten in place.
+- PROOF: dev/test/coop-qcard.js (A held never covered, B kscn-on while a scene is open, C next card reached, D every result card over an open scene) Fold + iPad; COOP_QCARD_MUT=1 FAIL; dev/measure/coop-qcard-scan.py F-HOLD 8 unsafe 0, F-SCN 2 unsafe 0, F-Z unsafe 3 (LIVE) → 0.
+- STATUS: SIGNED by KIT KEEPER KK60 (MAIN 179, FOREMAN_B_STATUS 27/11 ~19:00Z) on d144959a — B keeps ownership of the change as written; KIT.md §7.4 / §93.1 in-place rewrite accepted.
 ## 27/11 LIVE-BUGS-2711 — K-PICK-LIVE: §28.13i item pick grid shows ONLY pickable tiles (kit keeper KK54 sign-off, law 9/14)
 - Fault (F 27/11 03:12Z s16c «Biếu quà làm lành» 326 tiles all disabled; s2f 686, s14 794): dialogs listed every chest entry and greyed those she can NEVER pick
   there. review/live-bugs-2711 (D-LIVEBUGS3) changed the DATA side (jts tsgiftpick, jgift giftto, jptime giftpick/plantpick; jgpick.js untouched):
@@ -488,3 +514,30 @@ Info on the card FRONT (hand face: picture · name · Tốn; enlarged: plaque na
 
 ## 27/11 TMK-WARN (F seat s21e, MAIN 181/182) — K-HAND-MAT: kit hand plate drops the option's Mất rows (law 3 + 9 + 11)
 - **K-HAND-MAT (BUILT KK63 on review/kk63, KIT §6.2o):** root = the hand plate and the «!» overlay are DISABLED copies of the card, and the locked-card CSS (j63 `button.ka:disabled .kr-mat/.kr-kem/.kr-bai` + `.kr.kb-b`) hid every Mất / Kèm / Bại row on them. Fix in the kit part: one copy builder `kitOptCopy` (jopic) for both copies, the hide rules skip `.kopinfo` unless the copy is of a locked card (`.khlock`). Family scan `dev/test/kit-hand-mat-scan.js`: before Fold lost «!» 43 / plate 24 rows on 35 cards → after 0 / 0 (Fold + iPad).
+
+## 28/11 TMK-WARN-3 (MAIN 188) — K-HAND-DUPMAT: the hand plate shows a card's Mất row twice (law 3 + 9 + 11)
+- **Seen:** servant bribe take card «Nhận bạc, làm tai mắt» (review/tmk-warn-r2 7ba5cb7d, `node dev/test/kit-hand-rows.js index.html <out>`),
+  Fold 755x1000 and iPad 1180x820: the enlarged hand card lists the whole Mất block twice.
+- **Root:** dev/build/jopic.js kitOptCopy(b, face=1) (used by jkhand kitHandBigBuild) keeps `.kdup` rows on purpose (face Tốn / Được copies),
+  but the face fold (jopic ~:325) builds `kr-mat2 kdup` = a whole copy of the source `kr-mat` (and, on a sure card, `kr-bai`) rows; the plate
+  removes `.kofold`, so the source row AND its copy both show.
+- **Family:** every SURE card with a Mất (or sure-Bại) row inside a kit hand. Today 1 card (base fcbc1992: 0); the scan = kit-hand-mat-scan
+  plus a «same visible row text twice in one plate» count (TMK-WARN-3 scratch probe; worth adding to kit-hand-mat-scan as `dup`).
+- **Wanted (kit keeper):** in face mode drop the `.kr-mat2` copy when a source kr-mat / kr-bai row is kept (or keep only the copy), so each loss
+  reads once; extend kit-hand-mat-scan to fail on doubled rows.
+
+## K-HINT-KEM (28/11, TMK-WARN-5 for RV-189; BUILT by kit keeper KK73 = review/kk73-hintkem 874cac12 (+ LIVE merge 44cfa57d), KIT.md §6.2b + census test dev/test/kit-hint-kem.js; review RV-190; merged into review/tmk-warn-r4 by TMK-WARN-6)
+- **Fault:** a ROLLED hidden-outcome card (every PEND / event choice, hideOut → kitHideOut keeps only Tốn + the hint) reads its plaques from the
+  hint in jopic kitOptFinal: part 1 = Thành, EVERYTHING else = Bại. The hint's «nhưng …» part is what comes WITH the deed (jk2b kitHint puts the
+  kèm / side losses there; on a rolled card nothing else), so an either-way loss read as a failure and the success looked free (RV-189: the
+  «Xử nhân chứng» door card showed the deed's Đức in Bại on all three tiers).
+- **Wanted (jopic kitOptFinal, hint branch only; draft in 4838f246):** on a rolled card the «nhưng …» clauses go to their own red row `.kr-kem .kdup` «Kèm» (kept on
+  the face), under Thành when the hint writes it before «hỏng thì», under Bại when after; Bại keeps only «hỏng thì …». A SURE card is unchanged
+  (its «nhưng …» is the sure loss in Mất); KIT.md §6.2b ROWS to be updated in place by the kit keeper. Test: dev/test/tmk-warn-witcard.js (MUTATE=nokem must fail).
+- **Kit keeper:** confirm or move it; whole group = every rolled hint-mode card whose hint carries «nhưng …».
+
+## 28/11 F-TIER-B5 (Foreman F ROOT 8, row 42 batch 5 exit marks) — two kit faults in the §6.2b-END life-option reader / hint reader (for KK70)
+- **K-END-RE-TU:** `KIT_END_RE` (dev/build/jk2b.js:336, used by `kitLifeOpt` → `kitChoiceWarn`) has `đi tu\b`; in a JS regex without the `u` flag `\b` is ASCII, so «đi tu**ần**» matches. LIVE fault: j7 «jealousprince» option «Xin cho con đi tuần biên» puts a false «Cẩn thận khi lựa chọn» on the card. Wanted: `đi tu(?![\p{L}])` with the `u` flag (one kit line; every caller). Proof: `node dev/test/f-tier-b5/exit-scan.js dev/build` (row j7-jealous, the only FAIL left on review/f-tier-b5).
+- **K-GAIN-DEADLY:** `kitHintSign` / `KIT_DEADLY` (jk2b.js:239–240, `\bchết\b`) read a GAIN phrase that NEGATES a death as a loss, so it is dropped from the Thành / Được row and the hint. LIVE fault (FOR MAIN find): kc3 «Đến bến sông» (jkc3b.js x1, wx «thoát chết, bị người nhà kéo về») read «Vững · kết: Bị ép chia lìa» with no word that «Vững» is her chance to LIVE. Worked around on review/f-tier-b5 by wording (wx «giữ được mạng, về lại nhà»). Same family, still on LIVE (composed-road wx, E batch 1 regenerates them): jrd_bd.js:221, jrd_bd2.js:69/419/557, jrd_ch.js:97, jrd_dtq.js:923, jrd_muoi.js:539, jrd_nc.js:573, jrd_pt.js:246/308, jrd_td.js:94 (scan: `grep -n -o -E 'wx:"[^"]*\bchết\b[^"]*"' dev/build/j*.js`). Wanted: «thoát chết / không ai chết / không … chết / tự chết (lời đồn)» = not deadly in a gain row.
+- **K-LIFE-NOT-HERS (proposal):** `kitLifeOpt` reads the option NAME with KIT_END_RE, so an option about ANOTHER person leaving («Tha cho … cho xuất gia», j99succ) warns as if HER life ended. Worked around on the branch by wording; wanted: an explicit `life:0` on an option = never a life option (one kit line in kitLifeOpt).
+- **K-WARN-UNDER-PILL (F-TIER-B5-RV, LIVE fault, for KK70):** on the picture-card event layout the §6.2k line «Cẩn thận khi lựa chọn» (`.kwarnl`) is drawn BEHIND the event title pill (only a ghost of the text shows above/behind «VIỆC <title>»), Fold 755x1000 and iPad 1180x820 alike (seen on Trả thẻ bài, Thuở thanh mai, Máu không hòa, Mưu đại sự). The hand-face warning every exit card relies on is therefore unreadable. Wanted: the kit places `.kwarnl` in its own row below the title pill / above the hand (one kit rule, every caller).
