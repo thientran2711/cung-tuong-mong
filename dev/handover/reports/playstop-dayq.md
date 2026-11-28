@@ -1,7 +1,7 @@
 # PLAYSTOP-DAYQ — hidden-queue «Sang ngày mới» softlock (the people-ring family)
 
 Worker PLAYSTOP-DAYQ session_018GAZkBA9R93L2vgkoC1Fn9 (child of MAIN 190; now reports to MAIN 191 session_018GAZkBQYb6NHjKfDrE1TPD).
-Branch **review/playstop-dayq** on LIVE b9ec6aa2 (= LR-RULES-3 unit D on LC38 3211955a). START_CTX ~4 %.
+Branch **review/playstop-dayq** on LIVE **51a310e2** (restacked from b9ec6aa2; built files rebuilt, assets.json = LIVE). START_CTX ~4 %.
 
 PRIORITY #1 CHECK: MAIN_STATUS FLIGHT PLAN 18:10Z + 15:21Z ruling (gate (c) focused ring = person view) + robot digest E §3 / bug families |
 origin/main jdayq.js (gates a/b/c, nets dqWake / dqBring / dqNextHeal), jdfv.js:81 encounter wrapper, jkring.js (adapter, dfOpen wrap) |
@@ -41,5 +41,20 @@ Paint / navigation only: no S key, no random draw, no number, no player-visible 
 | KNOWN to jdayq / REVIEWED (own way out) / UNKNOWN full-screen | 4 / 8 / 0 (the scan cannot see `.kscn` — its CSS is a template) | 4 / 8 / 0 |
 | ring rule (focused ring = view; nothing painted under the ring; unseen encounter taken back) | **MISSING** (exit 1) | **PRESENT** (exit 0) |
 
+## E-FS2 evidence (FOREMAN_E 19:50Z + 19:55Z, iPad seed 20704, build accaaef0, «Đông sở — Ngày thứ ba»)
+- Dump: Q = ["Đông sở"], `modalHidden: false` — the blocking card IS the Đông sở selection panel, ON SCREEN (not a hidden queue). The robot clock
+  (robot-rt clockKey = year.turn.tuần.buổi) does not see selection-day time (S.selx2.kh / its own buổi: the panel says «Buổi trưa» while S.buoi = 0),
+  so «150 taps never move the clock» is most likely the harness reading the wrong clock; «Tin sắc phong» after the unstick = the normal end of the
+  selection days. Not proven by a real-tap selection-day run here (a synthetic panel could not be built; noted for the reviewer / E).
+- REAL dead card fixed (law 3): «Nghỉ một lát» on a selection day at full Sức was live and did nothing → `jselxday.js` dims it with its reason
+  (kitOffIf: «Sức đã đầy · khi Sức hao bớt»). `dev/test/selx-rest-full.js`: LIVE FAIL (live at full) / fix PASS (dimmed at full, live below).
+
 ## Tests
-(filled below)
+| test | LIVE | fix | note |
+|---|---|---|---|
+| `playstop-dayq.js` R1–R4 Fold 755x1000 + iPad 1180x820 (real taps) | **FAIL 3** (R2 Fold+iPad: visitor .kfoc under the ring, «Sang buổi» ×3 dead; R4 iPad) | **ALL PASS 8/8** (fix3 = fix on b9ec6aa2) | LIVE = b9ec6aa2; 06f1c98a also FAIL R2 |
+| same, **KMUT=1** (rule off in page) | – | **FAIL 2** (R2 Fold+iPad) | MUTATE fails without the fix |
+| `dayq-ring.js` (DAYQ-RING gate c) | – | PASS 11 Fold (rerun; 1st run R2 = known reaction-pop timing flake, ring-only build same PASS 11) + iPad all PASS | |
+| `selx-rest-full.js` | FAIL | PASS | |
+| `dayq-layer-scan.js` | ring rule MISSING (exit 1) | PRESENT (exit 0) | |
+| test-side notes | the jevc daily big-event cap defers a test visitor to a later day BY DESIGN (EVCW, not lost) — lifted in the test setup; arrival cards the tapper cannot answer («Kỳ ngộ» two-tap) cleared in setup only | | |
