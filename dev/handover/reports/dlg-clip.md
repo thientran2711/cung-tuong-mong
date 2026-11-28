@@ -11,7 +11,7 @@ Repro (needs no robot): `dev/handover/robot/...` stills vs a page whose rAF is d
 jkstage's figure wait used the same rAF×2.
 
 ## FIX (kit level, law 9; jkhand.js + jkstage.js; KIT.md §101 «NEVER HIDDEN BY A STARVED FRAME»)
-- `kitRaf2(cb)`: rAF×2 **or** `KIT_HAND.rafMs` (160 ms) timer, once. Used by deal, mount, long-name relay, showModal re-pass, jkstage figure wait.
+- `kitRaf2(cb)`: rAF×2 **or** `KIT_HAND.rafMs` (1200 ms) timer, once. Used by deal, mount, long-name relay, showModal re-pass, jkstage figure wait.
 - `kitHandRelease(M,m)`: hard cap — a frame on screen `readyMs + holdMs` (700 + 900 ms) never keeps `khpre`.
 - Knobs `rafMs`, `holdMs` live in KIT_HAND with the other layout numbers (no game number).
 
