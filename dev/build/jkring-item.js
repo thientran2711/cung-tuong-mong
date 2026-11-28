@@ -225,10 +225,18 @@ function kriBg(){try{const c=[...document.querySelectorAll("#stage, #stage *")].
 (function(){const st=document.createElement("style");st.textContent=`#modal.kri-hide{visibility:hidden!important}#modal.kri-hide *{pointer-events:none!important}/* a title plate on the ring: the kit plate (kitTitlePlate) at the ring's tile size — size only */.kri-t.kri-tile{display:flex;justify-content:center}.kri-t.kri-tile .kdh{font-size:${KIT_RINGI.plateRem}rem;max-width:none;white-space:nowrap}.kri.kri-nog .kgchip,.kri.kri-nog .kri-gr{display:none}#kg82.kri-hide{visibility:hidden!important}#kg82.kri-hide *{pointer-events:none!important}`;document.head.appendChild(st)})();
 /* ---- (1) jgpick family: giftpick / giftto / plantpick (+ wkgive when it carries items): the #modal dialog stays the engine (every wrapper, cost, odds, item hook);
         the ring is its face. Act = the dialog's own option (chooseM). ---- */
+/* K-KRI-RING-BIEU (HAU-CUNG2, E-S5 stuck/E-S5-kipgo-kri-xl, law 11 = every ring that hides #modal: gift / titles / face): showModal (j3) rebuilds
+   #modal.className, so a re-show of the SAME dialog under the open ring (tsOpener's second showModal, any re-render) dropped .kri-hide — the old grid and
+   its backdrop came back UNDER the ring (veil over its «Biếu», HUD tinted, a bot tapped the dead grid confirm and re-opened the picker ×3–×86).
+   ONE hold: kriMH(on) records the dialog it hides (Q[0]); the showModal wrapper puts .kri-hide back while that SAME dialog is up and the ring is open;
+   a ring whose layer was removed by another kitScene (no onClose) is closed for real (its onClose runs) and the same picker re-opens its ring. */
+let KRI_MH=null;
+function kriMH(on){const M=$("modal");KRI_MH=on?{d:Q[0]||null}:null;if(M)M.classList.toggle("kri-hide",!!on)}
+function kriLive(){const C=kitRingItem.cur;return !!(C&&C.L&&C.L.isConnected)}
 let KRI_DLG=null;
-function kriGiftOpen(){const m=Q[0],M=$("modal");if(!m||!M||M.hidden||typeof kipOn!=="function"||!kipOn(m)||KRI_DLG===m)return;KRI_DLG=m;
+function kriGiftOpen(){const m=Q[0],M=$("modal");if(!m||!M||M.hidden||typeof kipOn!=="function"||!kipOn(m)||(KRI_DLG===m&&kriLive()))return;KRI_DLG=m;
  const ops=M.querySelector(".opts");const L=m.opts.map((c,i)=>[c,i]).filter(([c,i])=>c&&c.ik!=null&&S.inv[c.ik]&&ops&&ops.querySelector(`.opt[data-m="${i}"]`));
- L.sort((a,b)=>(kipLocked(a[0])-kipLocked(b[0]))||(a[1]-b[1]));M.classList.add("kri-hide");
+ L.sort((a,b)=>(kipLocked(a[0])-kipLocked(b[0]))||(a[1]-b[1]));kriMH(1);
  const verb=(typeof KIP_VERB!=="undefined"&&KIP_VERB[m.pid])||"Chọn";let V=m.pp&&m.pp.v;try{if(V!=null&&typeof V!=="object")V=(typeof byKey==="function"&&byKey(V))||liveRivals(true).find(x=>x.id===V)||null}catch(e){V=null}
  const who=V&&V.name?(typeof kitKnownName!=="function"||kitKnownName(V)?(typeof rkName==="function"&&V!==S?rkName(V)+" ":"")+V.name/* MAIN 186 ruling 28/11 ~06:44Z: rank title + name, as the card's title and Ghi chú */:""):m.pid==="giftto"?(m.pp&&m.pp.t==="emp"?"Hoàng thượng":m.pp&&m.pp.t==="th"?"Thái hậu":""):"";/* KK62 (RV-176 §7 c): Dâng quà names the receiver from its own pp.t (jgift «Dâng quà lên Hoàng thượng / Thái hậu»), never the dialog title («Dâng cho Dâng quà») */
  /* KIT-KRI-XL (E-S5 kipgo-ui3 «re-opened, no gift»): the dialog's option buttons are looked up LIVE — an opener (jts tsOpener) or any re-render shows the SAME dialog again with NEW .opts nodes, and the ring's «Chọn» clicked the stale detached button: no chooseM, the picker stayed queued and re-opened forever */
@@ -243,12 +251,12 @@ function kriGiftOpen(){const m=Q[0],M=$("modal");if(!m||!M||M.hidden||typeof kip
   /* info = the item's kit detail + the option's own kit card (odds · Tốn · Được · Mất · Kèm) — the same display copy as the old grid detail (kipDetail) */
   info:it=>{try{kipSelect(M,m,it.i);const d=M.querySelector(".kipd");if(d){const c=d.cloneNode(true);c.querySelectorAll(".kipgo").forEach(x=>x.remove());c.classList.remove("kipd");return c.innerHTML}}catch(e){}return""},
   acts:it=>[{n:verb,main:1,off:it.lock||"",fn:()=>{if(!Q[0]||Q[0].pid!==m.pid)return"close";/* the picker is no longer the open dialog */const b=optB(it.i);if(!b||b.disabled)return null;const a=kriSnap(V),l0=kriLogMark(),bn=kriBaseName(it);giveTo.out=null;if(typeof plantItem==="function")plantItem.out=null;window.__kriAct=1;try{b.click()}finally{window.__kriAct=0}
-   M.classList.remove("kri-hide");KRI_DLG=null;/* a follow-up dialog of the act → the ring steps aside for it */if(Q.length&&!$("modal").hidden){return"close"}
+   kriMH(0);KRI_DLG=null;/* a follow-up dialog of the act → the ring steps aside for it */if(Q.length&&!$("modal").hidden){return"close"}
    /* K-GIFT-OUT (KK64, KIT-KRI-XL leftover 2): the seal comes from what really became of the piece (giveTo.out / plantItem.out), never from log words —
       a world line written in the same tick («… phát hiện …», «… không thành …» of someone else) sealed a kept gift BẠI. Ghi chú = only the lines about THIS piece. */
    const L0=kriLogSince(l0).filter(x=>!bn||x.includes(bn)),ok=kriGiftOk(m.pid,L0),L=kriNoteLines(L0,bn,who);return{ok,who,title:`${verb} ${it.name}${who?" · "+who:""}`,rows:kriDiffRows(a,V,who).concat(L.length?[{k:"note",label:"Ghi chú",items:L}]:[])}}}],
-  onClose:()=>{M.classList.remove("kri-hide");if(KRI_DLG===m&&Q[0]===m&&!M.hidden){KRI_DLG=null;const x=M.querySelector(".kit-x");if(x)x.click();else if(typeof closeModal==="function")closeModal()}KRI_DLG=null}})}
-(function(){const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);try{if(kriOn())kriGiftOpen()}catch(e){console.error("kri gift",e)}return r}})();
+  onClose:()=>{kriMH(0);if(KRI_DLG===m&&Q[0]===m&&!M.hidden){KRI_DLG=null;const x=M.querySelector(".kit-x");if(x)x.click();else if(typeof closeModal==="function")closeModal()}KRI_DLG=null}})}
+(function(){const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);try{if(kitRingItem.cur&&!kriLive()){KRI_DLG=null;kitRingItem.close(true)}const M=$("modal");if(KRI_MH&&kriLive()&&M&&!M.hidden&&Q[0]===KRI_MH.d)M.classList.add("kri-hide");if(kriOn())kriGiftOpen()}catch(e){console.error("kri gift",e)}return r}})();
 /* the carried-gift flight of the old grid points at a hidden dialog: with the ring its result shows in place instead */
 if(typeof kitFxGiftCarry==="function"){const f0=kitFxGiftCarry;kitFxGiftCarry=function(){if(window.__kriAct||kitRingItem.cur)return;return f0.apply(this,arguments)}}
 /* ---- (5)(6) kitShop: buy + sell (Nội vụ phủ, pet shop, every kitShop caller and its wrappers jact / jil / jtq14; co-op data mode untouched) ---- */
@@ -366,8 +374,8 @@ function kriDhOpen(key0){if(typeof dhPick!=="function"||typeof kitTitlePlate!=="
     try{if(op.one)dhPick(k,0);else if(op.go)op.go()}finally{window.__kriAct=0}try{render()}catch(e){}const L=kriLogSince(l0);
     return{ok:true,title:`Đeo «${it.name}»`,rows:kriDiffRows(s,null).concat(L.length?[{k:"note",label:"Ghi chú",items:L}]:[])}}}));
    if(k===kriDhWorn())A.push({n:"Tháo danh hiệu",fn:()=>{const s=kriSnap(null);dhWear(S,null);try{render()}catch(e){}return{ok:true,title:`Tháo «${it.name}»`,rows:kriDiffRows(s,null)}}});return A},
-  empty:"Ta chưa có danh hiệu nào.",onClose:()=>{if(M)M.classList.remove("kri-hide");try{if(Q.length&&/^Danh hiệu/.test(((M&&M.querySelector(".kptitle"))||{}).textContent||"")){Q.shift();dhPanel()}}catch(e){console.error("kri dh",e)}}});
- if(!R)return false;if(M)M.classList.add("kri-hide");const C=kitRingItem.cur;const i=C.items.findIndex(y=>y.key===key0);if(i>=0){C.rot=i;kriPlace(C);setTimeout(()=>kriFocus(C),kriCalm()?0:180)}return true}
+  empty:"Ta chưa có danh hiệu nào.",onClose:()=>{kriMH(0);try{if(Q.length&&/^Danh hiệu/.test(((M&&M.querySelector(".kptitle"))||{}).textContent||"")){Q.shift();dhPanel()}}catch(e){console.error("kri dh",e)}}});
+ if(!R)return false;kriMH(1);const C=kitRingItem.cur;const i=C.items.findIndex(y=>y.key===key0);if(i>=0){C.rot=i;kriPlace(C);setTimeout(()=>kriFocus(C),kriCalm()?0:180)}return true}
 window.addEventListener("click",ev=>{if(!kriOn()||window.__kriAct)return;const b=ev.target.closest&&ev.target.closest("#modal .opt[data-m]");if(!b||!Q[0])return;const M=$("modal");
  if(!/^Danh hiệu/.test(((M&&M.querySelector(".kptitle"))||{}).textContent||""))return;const op=Q[0].opts&&Q[0].opts[+b.dataset.m];const m=op&&/^(?:Đeo|Đổi phần thưởng) «(.+)»$/.exec(op.n||"");if(!m)return;
  const k=kriDhKeys().find(k=>dhObj(S,k).name===m[1]);if(k==null)return;try{if(kriDhOpen(k)){ev.stopImmediatePropagation();ev.preventDefault()}}catch(e){console.error("kri dh",e)}},true);
@@ -390,8 +398,8 @@ function kriFaceOpen(k0){if(typeof fpItems!=="function"||typeof fpPick!=="functi
    tileBig:typeof kitItem==="function"?kitItem({src:(x.face&&(x.face.big||x.face.src)),name:x.label||x.k,grade:0,size:"md"}):"",x})),
   info:it=>`<div class="kpmain"><b>${kriE(it.name)}</b><p>Dung mạo chỉ để nhìn, không đổi tư chất.</p></div>`,
   acts:it=>[{n:"Chọn",main:1,off:it.k===S.pid?"Đang là dung mạo này":"",fn:()=>{fpPick(it.k);return{ok:null,title:`Chọn · ${it.name}`,rows:[{k:"note",label:"Ghi chú",items:["Dung mạo đã đổi; về thẻ thân phận mà xem."]}]}}}],
-  onClose:()=>{if(M)M.classList.remove("kri-hide");try{if(typeof fpRedraw==="function")fpRedraw()}catch(e){}}});
- if(!R)return false;kitRingItem.cur.L.classList.add("kri-nog");/* a face has no grade */if(M)M.classList.add("kri-hide");const C=kitRingItem.cur;const i=C.items.findIndex(y=>String(y.k)===String(k0));if(i>=0){C.rot=i;kriPlace(C);setTimeout(()=>kriFocus(C),kriCalm()?0:180)}return true}
+  onClose:()=>{kriMH(0);try{if(typeof fpRedraw==="function")fpRedraw()}catch(e){}}});
+ if(!R)return false;kitRingItem.cur.L.classList.add("kri-nog");/* a face has no grade */kriMH(1);const C=kitRingItem.cur;const i=C.items.findIndex(y=>String(y.k)===String(k0));if(i>=0){C.rot=i;kriPlace(C);setTimeout(()=>kriFocus(C),kriCalm()?0:180)}return true}
 /* the new-game card has no game HUD yet: this one caller only needs kitScene + a living S (bots keep the old picker) */
 window.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closest('.kpick[data-pick="face"] [data-pk]');if(!t||window.__bot||window.__kriOff||window.__kriAct||typeof S==="undefined"||!S)return;
  try{if(kriFaceOpen(t.dataset.pk)){ev.stopImmediatePropagation();ev.preventDefault()}}catch(e){console.error("kri face",e)}},true);
