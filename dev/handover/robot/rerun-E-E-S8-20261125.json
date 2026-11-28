@@ -788,6 +788,56 @@
    "exitPick": null,
    "review": "dev/handover/robot/review/E-S8-bd_san-R7-skilled5-review.md",
    "moments": "dev/handover/robot/review/E-S8-bd_san-R7-skilled5-moments.md"
+  },
+  {
+   "life": "E-S8-bd_san-R7-random4",
+   "origin": "bd",
+   "road": "bd_san",
+   "dev": "ipad",
+   "bot": "rand",
+   "seed": 1630107947,
+   "harness": {
+    "realtap": true,
+    "jsClicks": 0,
+    "sha": "f65d019b"
+   },
+   "ending": "Thái phi — Thái phi theo con ra phủ (age 31 y14; mixed build 8a171afc+→166bd0a3, LIVE moved)",
+   "age": 31,
+   "buoi": 1993,
+   "valid": true,
+   "exitPick": null,
+   "review": "dev/handover/robot/review/E-S8-bd_san-R7-random4-review.md",
+   "moments": "dev/handover/robot/review/E-S8-bd_san-R7-random4-moments.md"
+  },
+  {
+   "life": "ES8-bd_tuyet-greedy5-h",
+   "note": "run by E-S2, counted once in E-S8",
+   "valid": "EXTRA",
+   "dev": "ipad",
+   "road": "bd",
+   "seed": 172611648,
+   "ending": "Hồng nhan bạc mệnh — Lao phổi (mixed build)",
+   "age": 29,
+   "buoi": 1694,
+   "origin": "bd",
+   "bot": "",
+   "review": "see the E-S2 rerun file",
+   "moments": ""
+  },
+  {
+   "life": "ES8-bd_san-skilled3-h",
+   "note": "run by E-S3, counted once in E-S8",
+   "valid": "EXTRA",
+   "dev": "ipad",
+   "road": "bd",
+   "seed": 3086072713,
+   "ending": "Lãnh cung — Tuổi xuân qua đi y21 (LIVE 8af7b3429f38)",
+   "age": 40,
+   "buoi": 2862,
+   "origin": "bd",
+   "bot": "",
+   "review": "see the E-S3 rerun file",
+   "moments": ""
   }
  ],
  "parked": [
