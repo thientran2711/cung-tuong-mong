@@ -20,10 +20,12 @@ const GAME=process.argv[2]||path.join(__dirname,'..','index.html');
   const force=(rf,lk,sn,g)=>{B.npcGreet.min=B.npcGreet.max=g?100:0/* d-followups-1: an NPC greets first only when asked (g) */;B.ref.min=B.ref.max=rf?100:0;B.leak.base=lk?999:-999;for(const k of ['near','eyeB','talk','tell'])B.seen[k]=sn?999:-999;window.eyes=sn?()=>5:()=>0;Math.random=()=>.01};
   const unforce=()=>{Object.assign(B.npcGreet,B0.npcGreet);Object.assign(B.ref,B0.ref);Object.assign(B.leak,B0.leak);Object.assign(B.seen,B0.seen);window.eyes=eyes0;window.npcTell=tell0;window.netIs=net0;Math.random=R0};
   const noNum=t=>!/[0-9%]/.test(String(t).replace(/<[^>]*>/g,''));
+  /* row26: thiện cảm below 0 is paced by stat-pace (jstatpace spG, owner OD 26/11 ~04:20Z: dislike grows the same way as liking) — a fall of n is exact while it stays ≥ 0, a paced share (≥ 1, ≤ n) past 0 */
+  const fell=(a,b,n)=>{a=Math.round(a);b=Math.round(b);if(a-n>=0)return b===a-n;return b<a&&a-b<=n&&b>=-100};
   // (1) tables
   for(const k of ['ref','seen','tin','rel','leak','greet','npc'])ok(B[k]&&typeof B[k]==='object','BAL.svt.'+k);
   for(const k of ['talk','bribe','threat','tm','plot','friend'])ok(B.tin[k]>0&&B.rel[k]>0,'tin/rel per kind: '+k);
-  const V=liveRivals(true).filter(v=>v.staff&&v.staff.length);ok(V.length>=2,'two NPC households with servants ('+V.length+')');
+  const V=liveRivals(true).filter(v=>v.staff&&v.staff.length&&!(typeof sameHouse==='function'&&sameHouse(S,v)))/* row26: never her housemate (same palace = no other house, svTouch exempt by design) */;ok(V.length>=2,'two NPC households with servants ('+V.length+')');
   const v=V[0],u=V[1];const sv=v.staff[0],su=u.staff[0];if(!S.staff.length){const m=mkServ('maid');S.staff.push(m);try{OWN_C.set(m,S)}catch(e){}}const mine=S.staff[0];ok(!!mine,'she has a servant');
   // (2) refusal odds
   const s0={sid:-1,role:'maid',loyal:90,tin:80,trait:null,traits:[]};const s1=Object.assign({},s0,{loyal:10,tin:20});
@@ -44,10 +46,10 @@ const GAME=process.argv[2]||path.join(__dirname,'..','index.html');
   const t1=tinOf(sv);force(0,1,1);svTalk(S,sv);ok(tinOf(sv)===t1,'same buổi, same servant: the effect lands once');
   // (5) law 1: an NPC talks to HER servant
   const tm=tinOf(mine),am=aff(S,v);mine.svtK=null;force(0,0,1);r=svTalk(v,mine);
-  ok(tinOf(mine)===Math.max(0,tm-B.tin.talk),'NPC talks to her servant: her Chủ tin drops');ok(Math.round(aff(S,v))===Math.max(-100,Math.round(am-B.rel.talk)),'… her thiện cảm toward that NPC drops');
+  ok(tinOf(mine)===Math.max(0,tm-B.tin.talk),'NPC talks to her servant: her Chủ tin drops');ok(fell(am,aff(S,v),B.rel.talk),'… her thiện cảm toward that NPC drops');
   ok(/bắt đầu nghi/.test(r)&&noNum(r),'she is told after, in words: '+r.slice(0,90));
   // NPC ↔ NPC
-  const tu=tinOf(su),au=aff(u,v);su.svtK=null;force(0,0,1);svTalk(v,su);ok(tinOf(su)===Math.max(0,tu-B.tin.talk)&&Math.round(aff(u,v))===Math.max(-100,Math.round(au-B.rel.talk)),'NPC ↔ NPC: same effect');
+  const tu=tinOf(su),au=aff(u,v);su.svtK=null;force(0,0,1);svTalk(v,su);ok(tinOf(su)===Math.max(0,tu-B.tin.talk)&&fell(au,aff(u,v),B.rel.talk),'NPC ↔ NPC: same effect');
   // not seen: nothing for the master
   const t2=tinOf(su);su.svtK=null;const vv=liveRivals(true).find(x=>x!==u&&x!==v);if(vv){force(0,0,0);svTalk(vv,su);ok(tinOf(su)===t2,'not seen: master knows nothing')}
   // (5b) fix r1 law 6: the WITNESS rule — no witness → never known; each real source alone → known, and the line names the «kẻ»
@@ -98,6 +100,13 @@ const GAME=process.argv[2]||path.join(__dirname,'..','index.html');
   // wrapper: a bribe that lands → effect once
   const s3=u.staff[1]||su;s3.spyFor=null;s3.svtK=null;const c0=SVT.stat.touch.bribe||0;const f0=svtWrap(function(a,s){s.spyFor=key(a);return 'x'},'bribe');force(0,0,1);f0(v,s3);ok((SVT.stat.touch.bribe||0)===c0+1,'a bribe that lands calls svTouch once');
   const f1=svtWrap(function(a,s){return 'refused'},'bribe');s3.spyFor=null;s3.svtK=null;f1(v,s3);ok((SVT.stat.touch.bribe||0)===c0+1,'a refused bribe changes nothing');
+  // row26 (law 11): a servant of another house comes to sell out (j24 svDefect → jtsb tsbApCard «sv»): the card arriving changes nothing; «Đuổi về» nothing; «Thu làm tai mắt» → svTouch (her master may come to know), told as «… tìm gặp ngươi»
+  {const s4=v.staff[1]||sv;s4.spyFor=null;s4.svtK=null;force(0,0,1);const t4=tinOf(s4),a4=aff(v,S),k4=SVT.stat.touch.bribe||0;const c4=tsbApCard('sv','<p>'+s4.name+' xin theo ngươi</p>',v,s4);
+   ok(c4&&c4.opts&&c4.opts.length===2,'defect card built');ok(![...document.scripts].some(x=>/xin theo ngươi[\s\S]{0,500}?tsbApCard\("sv",H[^\n]{0,160}svTouch\(/.test(x.textContent)),'arrival path (approachOne wrapper) calls no svTouch — only the «Thu làm tai mắt» go() does');ok([...document.scripts].some(x=>/svDefect:[^\n]*go:\(\)=>\{[^\n]*svTouch\(S,s,"bribe",undefined,s\)/.test(x.textContent)),'j24 svDefect fallback card: same kind, mv = the servant who came, inside go()');ok(tinOf(s4)===t4&&aff(v,S)===a4&&(SVT.stat.touch.bribe||0)===k4,'the card arriving: no change yet');
+   if(c4.opts[1].go)c4.opts[1].go();ok(tinOf(s4)===t4&&aff(v,S)===a4&&(SVT.stat.touch.bribe||0)===k4,'«Đuổi về»: no change');
+   const L4=[];const lg0=window.log;window.log=x=>{L4.push(String(x))};try{c4.opts[0].go()}finally{window.log=lg0}
+   ok((SVT.stat.touch.bribe||0)===k4+1&&tinOf(s4)===Math.max(0,t4-B.tin.bribe),'«Thu làm tai mắt»: svTouch once, '+v.name+' trusts '+s4.name+' less ('+t4+'→'+tinOf(s4)+')');
+   ok(L4.some(x=>/tìm gặp ngươi|sinh nghi/.test(x))&&!L4.some(x=>/ngươi tìm gặp/.test(x)),'after-line names the one who came: '+(L4.join(' | ').slice(0,140)));unforce();window.knAt=knAt0}
   // (8) real effect
   for(const x of allServ())if(tinOf(x)<B.tin.out)x.tin=50;const p=u,low=p.staff[p.staff.length-1];low.tin=0;low.spyFor=null;const n0=p.staff.length;const oR=B.tin.outRoll,oN=B.npc.talk;B.tin.outRoll=100;B.npc.talk=0;Math.random=()=>0;svtMonth();B.tin.outRoll=oR;B.npc.talk=oN;
   for(const x of allServ())if(x!==low&&tinOf(x)<B.tin.out)x.tin=50;ok(!p.staff.includes(low)&&p.staff.length===n0-1,'NPC master returns the servant she no longer trusts to Nội vụ phủ');
