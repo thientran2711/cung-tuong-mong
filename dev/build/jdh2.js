@@ -43,7 +43,7 @@ const rkNm=p=>{try{return rkName(p)}catch(e){return ""}};
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* ---------- the item ledger (jil) or its record shape ---------- */
 function box(){if(!S.il||typeof S.il!=="object")S.il={};const L=S.il;L.box=L.box||[];L.log=L.log||[];return L.box}
-function lgr(e,f,t,how){try{if(typeof ilLog==="function")return ilLog(e,f,t,how)}catch(x){}try{const L=S.il;L.log.push([wk(),e.dhid||0,e.k,f||"",t||"",how||""]);if(L.log.length>600)L.log.splice(0,L.log.length-600)}catch(x){}}
+window.lgr=lgr;function lgr(e,f,t,how){try{if(typeof ilLog==="function")return ilLog(e,f,t,how)}catch(x){}try{const L=S.il;L.log.push([wk(),e.dhid||0,e.k,f||"",t||"",how||""]);if(L.log.length>600)L.log.splice(0,L.log.length-600)}catch(x){}}
 function toStore(p,e,why,o){o=o||{};const x={e,at:"nvp",why,own:o.own||pk(p),w:wk(),by:"",rel:1e9,dh:1};if(o.back)x.back=o.back;box().push(x);lgr(e,o.from||pk(p),"nvp",why==="conf"?"bị tịch thu":"Nội vụ phủ nhặt được");return x}
 function fromStore(x,p,how){const L=box(),i=L.indexOf(x);if(i<0||!p)return false;L.splice(i,1);p.inv=p.inv||[];invAdd(p,x.e);lgr(x.e,"nvp",pk(p),how||"về");return true}
 /* ---------- where a piece is ---------- */
@@ -75,7 +75,12 @@ function dhHieuGrant(p,why,o){o=o||{};if(!p||!alive(p)||p.hieu||(p.dhConf&&p.dhC
 window.dhHieuGrant=dhHieuGrant;
 function itTag(e){try{if(typeof kitItemTag==="function"&&typeof kitItemInfo==="function")return kitItemTag(kitItemInfo(e)).replace('class="kiev"','class="kiev kiev-own kiev-txt"')}catch(x){}return""}
 const WHYW={son:"mừng hoàng tử ra đời",promo:"nhân dịp tấn phong",contest:"vì tài nghệ hơn người",month:"vì ân sủng, thanh danh đều đủ",seat:"thay cho ghế chưa trống"};
+/* E-TITLES3 F1 (law 11): the decree panel goes through the ONE title gate (jdh dhNoteGate "hieu:<why>", BAL.dh.note.per a buổi); the log line now */
 function dhHieuNotice(h,it,why){const d=H().danhG;log(`Hoàng thượng ban hiệu ${h}: từ nay gọi là ${rkNm(S)}. Danh +${d}.`);
+ if(typeof window.dhNoteGate==="function")window.dhNoteGate("hieu:"+(why||"month"));else dhHieuPanel(h,it,why)}
+window.DH_NOTE=window.DH_NOTE||{};window.DH_NOTE.hieu=function(why){const h=S&&S.hieu;if(!h)return false;/* taken back while waiting → no panel */
+ const it=(S.inv||[]).filter(e=>e&&e.from==="emp"&&e.hieu===h&&DK.includes(e.k));dhHieuPanel(h,it,why);return true};
+function dhHieuPanel(h,it,why){const d=H().danhG;
  if(typeof kitPanel!=="function")return;kitPanel({kind:"reward",title:"Sắc phong ban hiệu",sub:typeof VP==="object"&&VP.date?VP.date(S.month,S.year):"",subject:typeof pEmp==="function"?pEmp():null,
   sections:[{h:"",html:it.map(itTag).join("")},{h:"",rows:[["Hiệu ban",`«${esc(h)}» · gọi là ${esc(rkNm(S))}`],["Vì sao",esc(WHYW[why]||WHYW.month)],["Được",`Danh +${d} · Sắc phong và Ngọc ấn cất trong rương`],
    ["Giữ gìn","không bán, không tặng; mất là bị trách, có lỗi lớn thì bị thu"]]}],btn:"Tạ ơn"})}
@@ -201,7 +206,7 @@ window.dh2Secs=function(){if(!S)return[];const out=[],ok=dhHieuOK(S);const rows=
   out.push({h:"Bị thu · đường sám hối",rows:R2})}
  return out};
 /* NPC wear after restore: jdh's own rule (earned + highest tier) */
-window.dhAutoWear0=function(p){try{if(typeof dhSync==="function")dhSync(p,true);const L=Object.keys(window.DH_CAT||{}).filter(k=>p.dh&&p.dh[k]&&p.dh[k].i>=0&&!p.dh[k].conf);if(!wornK(p)&&L.length&&typeof dhObj==="function"){const o=L.map(k=>dhObj(p,k)).filter(Boolean).sort((a,b)=>b.tier-a.tier)[0];if(o)dhWear(p,o.key,true)}}catch(e){}};
+window.dhAutoWear0=function(p){try{if(typeof dhSync==="function")dhSync(p,true);const L=Object.keys(window.DH_CAT||{}).filter(k=>p.dh&&p.dh[k]&&p.dh[k].i>=0&&!p.dh[k].conf&&!DH_CAT[k].rep/* jdh3 reputation titles are never worn */);if(!wornK(p)&&L.length&&typeof dhObj==="function"){const o=L.map(k=>dhObj(p,k)).filter(Boolean).sort((a,b)=>b.tier-a.tier)[0];if(o)dhWear(p,o.key,true)}}catch(e){}};
 /* §64: the dialogs show the piece in the kit item frame */
 setTimeout(()=>{try{if(typeof IEV_PID==="object"){IEV_PID.dhlost=pp=>{const c=typeof loGet==="function"?loGet(pp&&pp.id):null;return c&&c.e?{e:c.e,acts:[null,null,null]}:false};IEV_PID.dhatone=()=>false}}catch(e){}},0);
 }catch(e){console.error("jdh2",e)}})();

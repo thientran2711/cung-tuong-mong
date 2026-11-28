@@ -83,10 +83,11 @@ function alEvening(){try{return (S.buoi||0)===(typeof B4L!=="undefined"?B4L:3)}c
 /* p studied (act key k of BAL.ag.cx) — in the evening with a candle: burn it, add light.add to each stat the act gains */
 function alLight(p,k){try{const L=BAL.allot.light;if(!alOn()||!p||!L.acts.includes(k)||!alEvening())return 0;const C=alCandle(p);if(!C.length)return 0;
  const e=C.slice().sort((a,b)=>a.k<b.k?-1:1)[0];typeof ilUsedUp==="function"&&ilUsedUp(e,p);p.inv.splice(p.inv.indexOf(e),1);const D=BAL.ag.cx[k];const fx={};for(const s in D.w)if(s!=="maid"&&D.w[s]>0)fx[s]=L.add;
- if(p===S)apply(fx);else ap(p,fx);return {e,fx}}catch(x){console.error("al light",x);return 0}}
+ /* PACE-SPEED (RV-163E): the rise goes through the one stat-pace funnel (apply / ap → spG), so the candle's real gain is the paced one; got = what truly rose (text = effect) */
+ const b0={};for(const s in fx)b0[s]=+p[s]||0;if(p===S)apply(fx);else ap(p,fx);const got={};for(const s in fx){const d=(+p[s]||0)-b0[s];if(d>0)got[s]=d}return {e,fx,got}}catch(x){console.error("al light",x);return 0}}
 /* her deck: the two study cards of j2 carry cx:"arts"/"book"; the card says what a candle adds (text = effect) */
 (function(){if(typeof runOpt!=="function")return;const r0=runOpt;runOpt=function(a){const r=r0.apply(this,arguments);try{if(r===true&&a&&a.cx&&p0ok()){const R=alLight(S,a.cx);
-  if(R)log(`Ngươi thắp ${IT[R.e.k].n} học đến khuya: ${Object.keys(R.fx).map(s=>`${NAMES[s]||s} +${R.fx[s]}`).join(", ")} thêm.`)}}catch(e){console.error("al runOpt",e)}return r}})();
+  if(R){const G=Object.keys(R.got||{});log(G.length?`Ngươi thắp ${IT[R.e.k].n} học đến khuya: ${G.map(s=>`${NAMES[s]||s} +${R.got[s]}`).join(", ")} thêm.`:`Ngươi thắp ${IT[R.e.k].n} học đến khuya: ${Object.keys(R.fx).map(s=>NAMES[s]||s).join(", ")} thêm chút ít.`)/* the paced rise was under one point: it waits in the carry (spc) and counts with the next rise, never lost */}}}catch(e){console.error("al runOpt",e)}return r}})();
 function p0ok(){return !!(S&&!S.dead&&!(typeof isSrv==="function"&&isSrv()))}
 function alLightNote(k){const L=BAL.allot.light;if(!alOn()||!L.acts.includes(k))return"";const D=BAL.ag.cx[k];const s=Object.keys(D.w).filter(x=>x!=="maid"&&D.w[x]>0).map(x=>`${NAMES[x]||x} +${L.add}`).join(", ");
  return `buổi tối có nến thì thắp học khuya: ${s} thêm · kèm: cháy một cây nến`}/* " · kèm: " = the card's red Kèm row (j19 cardH): the candle is the cost */
@@ -98,7 +99,7 @@ function alSrvList(rk,lau){const B=BAL.allot.srv;if(lau)return B.lau.map(x=>x.sl
 function alSrvSkim(L){const D=BAL.stip.down;const ix=L.map((x,i)=>i).filter(i=>L[i][0] in D).sort((a,b)=>((IT[L[b][0]]&&itm(L[b][0]).pr)||0)-((IT[L[a][0]]&&itm(L[a][0]).pr)||0))[0];
  if(ix==null)return {L,cut:null};const k0=L[ix][0],k=D[k0];const M=L.slice();if(k)M[ix]=[k,M[ix][1]];else M.splice(ix,1);return {L:M,cut:{k0,k}}}
 function alSrvTxt(rk){const B=BAL.allot.srv;const L=B.goods[Math.max(0,Math.min(B.goods.length-1,rk|0))];
- return L.map(([k,n])=>(IT[k]&&IT[k].kd==="Vải vóc"?"đầu mùa ":"")+stipNm(k,n)).join(" · ")+` · mùa đông ${stipNm("thanden",B.coal)}`}
+ return L.map(([k,n])=>(IT[k]&&IT[k].kd==="Vải vóc"?"đầu mùa ":"")+stipNm(k,n)).join(", ")+`, mùa đông ${stipNm("thanden",B.coal)}`}/* BIG #10 1c: commas, not a «·» chain */
 /* the player maid: after her wage (j42 srvMonth) */
 function alSrvMonth(){try{if(!alOn()||!S||S.dead||!(typeof isSrv==="function"&&isSrv())||!S.srv)return;const m=typeof srvM==="function"?srvM():null;
  let L=alSrvList(S.srv.rk,(S.srv.lau||0)>0);let cut=null;if(m&&alSkimmed(m)&&!(S.srv.lau>0)){const x=alSrvSkim(L);L=x.L;cut=x.cut}
