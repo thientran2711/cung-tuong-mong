@@ -62,3 +62,30 @@ Not branch-born (no fix here): q-softlock fold rows (fail on LIVE too), rdc-play
 Batch-1 parts are out of scope (E-TIER-B13-RV). C41 / d_thi (kc2Best) are correct and gated (mutant caught) — keep them.
 
 Rollover: none needed (reviewer; context well under START_CTX + 25 %). Worktrees /home/user/wt/rv3, rv3m, rv3mut, livem, b13base, rv3ho + scratch /home/user/wt/rv3w (shots, outside git) — removed after this verdict.
+
+## RV3 DELTA re-review — review/e-tier-b13 447fffb0 (055ee5f0..447fffb0, my batch-3 list 1–5) → **PASS**
+PRIORITY #1 CHECK ('rdAlt|o.m|om3|oa:|tier-b13-b3'): OD 27/11 ~01:00Z/~01:03Z/~01:12Z (167+168) re-read | LIVE 42b55b80 → e1130869: no rdAlt | review/e-tier-b13 447fffb0 (B13d, also carries RV3B 3b fixes d6be1dab + LIVE 42b55b80 merge 055ee5f0) | claims: this review (Foreman E C14 session_01DgYSWpyWaZcbKbAEmW6RjE).
+KIT CHECK: no UI part added or changed (kit event frame, kit option cards, kitRiskOpt odds word). kit-std-scan branch 18 → rerun 16 = LIVE 42b55b80 16 {X06 12, X08 4}; the +2 of run 1 = random NPC text on the iPad person screen (not touched).
+| fix | checked | result |
+|---|---|---|
+| 1 button lies | tt_tranh_9 s1 = ONE general button «Đáp lời ngài» (wx/lx general), o.m = «Thưa thật mọi chuyện»; rdAlt prefixes o.m or alt.n on BOTH outcomes; gate checks both (Đức high → «Thưa thật mọi chuyện. …», Tài high → «Đáp đùa lại. …»); MUTANT (km = "") → b3 1 FAIL | OK |
+| 2 Tốn/Mất | nc_tuc_11 x1/x2 (+bd_tuc_11), bd_san_11 c1 (jbalbd bdA gone), td_song_9 x1, thd_tho_11 x1: BAL rows and text byte-equal to 6738c302 (my diff script: no change), om3 removed; 5 plain folds: removed way identical or dominated (same Tốn, smaller/sure Được) — agree; decisions.tsv (handover 1b03d297) rows KEEP / KEEP-CHOICE with reasons | OK |
+| 3 gate flake | tier-b13-b3 has the b3s start wait: ALL PASS ×3 (447fffb0) + ×2 (merge) | OK |
+| 4 law 12 | Fold 755×1000@2 + iPad 1180×820@2, card on top, looked 3×: C41 «Dâng Cầm» + «Cúi đầu chờ xét» (Rất vững, Tốn Sức 5) both devices; d_thi «Làm bài khéo tay» + «Cúi đầu chờ ma ma xét» both; tt_tranh_9 s1 «Đáp lời ngài · Tùy duyên · Tốn không» + «Lảng đi» both; td_song_9 x1 3 ways «Tên mới / Họ cha / Giữ tên Tiểu Thạch» (Sức 4 / Sức 5 / Danh 3) iPad; nc_tuc_11 x1 3 ways (Sức 5 / không / Sức 3) Fold — no cut text, no overflow (shots outside git, deleted) | OK |
+| 5 [100] | gone: rdAlt only when the row has both o and oa | OK |
+Law scan of the delta: law 2 (only same Tốn/Được/Mất folds left; one best-fit row in BAL), law 3, law 4 (one-core PASS), law 6, law 7 (odds words), law 11 (all 7 mis-folds reverted, none left) — OK.
+
+### Gates (me)
+| gate | 447fffb0 | merge **53619d73** (447fffb0 + LIVE e1130869) | LIVE |
+|---|---|---|---|
+| merge | — | only index.html + sw.js conflicted (rebuilt), assets.json = LIVE; LIVE's jroad.js change (sab oan line) auto-merged, unrelated to rdAlt | — |
+| tier-b13-b3 / b3s / oldsave (save from LIVE) | ALL PASS ×3 / PASS / PASS | ALL PASS ×2 / PASS / PASS | — |
+| quickcheck step 2 | PASS · old save ok · render 302/301 · tab 569/509 · buổi 1522/2410 ms | PASS · old save ok · render 322/292 · tab 555/576 · buổi 1844/1602 ms | — |
+| button-crawl ALONE (limit 700–900 s) | PASS 80 taps 0 faults (583 s) | PASS 77 taps 0 faults (622 s) | — |
+| q-softlock alone | PASS | PASS | — |
+| time-spill / one-core | PASS / PASS | PASS / PASS | — |
+| rdc-play tt_ruong | PASS 17 | PASS 17 | — |
+| emotion-acts-2 (Fold + iPad) | FAIL 1 (case kinds, r0 rows 0) | FAIL 2 (same r0) | 42b55b80 FAIL 4 (same r0) → LIVE-own |
+| rdc-play nc_kinh «rival same person while alive» | FAIL 5/5 | — | 42b55b80 FAIL 2/4 (8a30664e FAIL 1/2) → LIVE-own; batch 3 does not touch nc_kinh (composed road = batch 1) — the higher rate on the branch is a note for E-TIER-B13-RV / batch 1, not a batch-3 item |
+
+VERDICT: **LAND READY BIG review/e-tier-b13-rv3-m2 53619d73 (batch 1+3; batch 1 needs E-TIER-B13-RV PASS too)** — = review/e-tier-b13 447fffb0 + LIVE e1130869. (review/e-tier-b13-rv3-m c89c1d7f is superseded.)
