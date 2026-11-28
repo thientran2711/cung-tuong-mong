@@ -829,3 +829,4 @@ B-ROW12 r4 FIXER (rv r3 36wSzhy6 FAIL: lãnh cung S.out exemption + hh:cutpay/hh
 D-BANHOA-SOLO BIG RV | review/d-banhoa-solo-rv | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / rv session_01964izC16hcxQSs3nP3R7VZ | RUNNING | 28/11 15:35Z (worker ESVUdBrh SSK f27899d6, archived)
 E-TIER-B14f (part 2c: buy twin + B14-RV FIX 1–3 + passive ruling + merge LIVE + gates → RV READY) | review/e-tier-b14 (after abf4b608) | session_01DgYSWmTK3Su37GYkf6hpT6 (opus) | RUNNING | 28/11 15:40Z (Foreman E C14)
 Robot life flight2-s18h Fold greedy seed 2026112585 (F seat s18 #3) | review/flight2-s18 | session_01UV1SzjyecRXJPT2o5RCSXo (sonnet, Foreman F ROOT 8 c3) | RUNNING | 28/11 15:48Z
+B-ROW9 BIG RV r2 (FRESH; review/row9-net-r3 bbc8b739) | review/row9-net-r3 | <pending> (opus) | RUNNING | 28/11 15:50Z (Foreman B ROOT 3 child 4)
