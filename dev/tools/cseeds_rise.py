@@ -8,6 +8,8 @@ the common costs Sức / Bạc, then the small gains Tai mắt / Tâm cơ for NH
 rises strictly from NHẸ to NẶNG; a way never gains and loses the same thing and never turns its own gain into a loss (or back); no two ways end with the same kind of
 result (law 2: those would be one tier); NHẸ keeps a real (non-liking) cost when it had one; a set that had a
 bạc-free way keeps one (the j68 soft-lock rule). Ties → change the heavier tier first, then the writer's first keys.
+KEY PICK REPLACED (E-TIER-B14c, law 14): its mechanical key swap broke «text = effect» on some ways; the 70 sets it touched were re-solved by
+dev/tools/cseeds_textrise/ (writer's own kinds + Sức, tier order may change). Keep rises() / audit_ok() (shared); do not re-run fix() on writer data.
 usage: python3 dev/tools/cseeds_rise.py <fam> <files…> [--dry]     fam = j68 | j72       (idempotent: a set that already rises is left as it is)"""
 import json, os, sys, itertools
 sys.path.insert(0, os.path.dirname(__file__))
