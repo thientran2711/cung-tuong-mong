@@ -3,7 +3,7 @@
    inside the header, hit box ≥ 44 px tall, tap → hook tap (mood box NOT opened), tap on the mood bar → mood box still opens, no §77c stage chip. Shots per wording. */
 const {chromium}=require('playwright');const fs=require('fs');const D=require('./lib/device');
 const OUT=process.argv[2]||'/home/user/wt/khs-shots';const DEV=process.argv.slice(3);const devices=DEV.length?DEV:['fold','ipadAir'];fs.mkdirSync(OUT,{recursive:true});
-const W=[["Sắc phong","5/32 tuần"],["Đại lễ","32/32 tuần"],["Sắc phong","tạm hoãn"]];
+const W=[["Sắc phong","5/32 tuần"],["Đại lễ","32/32 tuần"],["Sắc phong:","tạm hoãn"],["Sắc phong","129/129 tuần"]];/* rv197: 3 digits after a quốc tang must still fit the one width */
 (async()=>{const srv=await D.serveRoot();const b=await chromium.launch({proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}:undefined});const res=[];let fail=0;
  for(const d of devices){const ctx=await D.newDeviceContext(b,d,{});const p=await ctx.newPage();p.setDefaultTimeout(120000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
   const g=await D.openHost(p,srv.url);await g.waitForFunction(()=>typeof start==='function',null,{timeout:60000});await p.waitForTimeout(1500);

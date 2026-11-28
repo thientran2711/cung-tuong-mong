@@ -34,7 +34,10 @@ window.kitStatCell=kitStatCell;window.kitStatSet=kitStatSet;window.kitStatRow=ki
    Tap target ≥ 44 px tall (an invisible hit box, 6 px up / 18 px down, never over the stat cells' numbers).
    Data (worker, never the kit): window.kitHudSlotHook = () => ({l:"Sắc phong", v:"5/32 tuần", s:"Sắc phong 5/32 tuần", tap:fn(e)}) | null (null = no slot).
    When a slot is mounted the old stage chip kitPromoChip §77c is RETIRED (MAIN 166 ruling): kitPromoMount shows nothing while the hook exists. */
-window.KIT_HUD_SLOT={samples:[["Sắc phong","32/32 tuần"],["Đại lễ","32/32 tuần"],["Sắc phong:","tạm hoãn"]],hit:44};
+/* rv197: the width samples come from the DATA side (window.kitHudSlotSamples, from BAL: law 4, no typed number here) so the slot is as wide as the
+   widest wording the data can ever give (3 digits after a quốc tang); without that hook the kit measures only what it shows now. */
+window.KIT_HUD_SLOT={get samples(){try{const f=window.kitHudSlotSamples;const s=typeof f==="function"?f():null;if(Array.isArray(s)&&s.length)return s}catch(e){}
+ const d=kitHudSlotData();return d?[[d.l,d.v==null?"":d.v]]:[]},hit:44};
 function kitHudSlot(d){if(!d||d.l==null)return"";return kitStatCell(null,kitStatEsc(d.l),kitStatEsc(d.v==null?"":d.v),{tag:"button",cls:"kst-chip khslot",nobar:true,title:(d.s||(d.l+" "+(d.v||"")))+(d.tap?" · chạm để xem":"")})}
 function kitHudSlotData(){try{const f=window.kitHudSlotHook;const r=typeof f==="function"?f():null;return r&&r.l!=null?r:null}catch(e){return null}}
 /* one width per device: measure every sample once in a hidden slot inside the row (same font as the live slot) */
