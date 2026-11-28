@@ -40,7 +40,7 @@ HER death calls die()/kcDie(): 44 sites.
 | NPC Sức-0 (j8 dieIf) | 1 | NPC only | n/a |
 | option outcomes she picks (j4 «Theo cha mưu đại sự» «hỏng: … ngươi cũng chết», jpoison pgin eat/test card, jroute escape/fake-death, deathSentence after a chosen crime road) | ~17 | the option's own Mất line / j79 risk «chết: …» | no |
 | tử tội while pregnant (jpun punDefer → after birth) | 1 | «Hoãn hình phạt» notice names the tier + «sau khi sinh» | no |
-| tuẫn táng (j3:241) | 1 | TUANTANG-WARN (jttw) | no |
+| tuẫn táng (j3:241) | 1 | TUANTANG-WARN (jttw) — PARTIAL (corrected 22:00Z): no card while spared chance ≥ warnO 83 (probe Đức 200 → 95, no card, forced fail → lụa trắng) and none when the risk first appears in the death month (emperorDies inside monthTick before ttwMonth) | YES, gap → B-ROW12 r5 FIXER 42andPHC owns the fix (evidence sent) |
 | illness nguy kịch (j13:21, jmort:154) | 2 | stage lines «trở nguy kịch», illness-cure landed (rv195) | no (illness seat) |
 | childbirth (j8:476, jmort:195/197) | 3 | pregnancy risk (illness/birth seat) | not this seat |
 | servant roads j42 / jmline (9) | 9 | servant area = B-PLAYSTOP-ROLES | not this seat |
