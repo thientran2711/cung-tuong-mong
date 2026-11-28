@@ -1,0 +1,40 @@
+TRUE RELOAD at buổi 16 clock 1.2.0.2
+BUG coop friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)
+TRUE RELOAD done {"buoi":16,"clock":"1.2.0.2","at":"2026-11-28T18:47:03.152Z","after":"1.2.0.2"}
+TRUE RELOAD at buổi 17 clock 1.2.0.3
+BUG coop friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)
+TRUE RELOAD done {"buoi":17,"clock":"1.2.0.3","at":"2026-11-28T18:47:47.377Z","after":"1.2.0.3"}
+BUG game two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)
+BOARD dan 18 moves 9/10 raw 9.00 (21 s, area 0, drag 0, hold 0, btn 0, sens)
+CP buổi 50 year 1 save 0 chars
+CP buổi 50 year 1 save 0 chars
+BOARD co 5 moves 10/10 raw 10.00 (5 s, area 0, drag 0, hold 0, btn 0, sens)
+CP buổi 100 year 1 save 0 chars
+CP buổi 100 year 1 save 0 chars
+BUG game two-tap plaque «Nhấp trà, không động đến khay bánh và kh»: «Chọn» tapped for real, the lift stays (does nothing)
+NO-EXIT DIALOG .dlg «Việc khó xử» div.kbk.art-cover.art-left — no button at all for 31 s (taps on the scene / backdrop did not close it)
+BUG harness NO-EXIT DIALOG .dlg «Việc khó xử» (div.kbk.art-cover.art-left): no button at all for 31 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps
+BUG SAVE REWIND: reload went back from b114 (clock 1.10.1.0) to the stored b110 (clock 1.10.0.0) (4 buổi lost)
+BUG game SAVE REWIND: the game went back to an older save (the buổi since its last good save are lost)
+BUG SAVE REWIND: reload went back from b114 (clock 1.10.1.0) to the stored b113 (clock 1.10.0.3) (1 buổi lost)
+DEAD BUTTON .kmov «?» cover span.kin
+BOARD co 5 moves 10/10 raw 10.00 (6 s, area 0, drag 0, hold 0, btn 0, sens)
+BOARD huong 0 moves 0/10 raw 0.00 (71 s, area 0, drag 0, hold 0, btn 0, blocked 309, sens)
+BUG game softlock: «Chờ hảo hữu…» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=0)
+BUG stuck no-clock loop: 150 taps without a clock step on page «Chính sảnh · Ở đây có 1 người.»
+BUG game softlock: «Chờ hảo hữu…» disabled with no dialog on screen (dialog queue Q=0: )
+BUG stuck no-clock loop: 150 taps without a clock step on page «Hoa viên nhà · Ở đây có 1 người.»
+BUG game softlock: «Đợi hảo hữu» disabled with no dialog on screen (dialog queue Q=0: )
+BUG stuck no-clock loop: 150 taps without a clock step on .dlg «Tin báo»
+STATUS coop-rt-flight2-coop1j-g-host-k1 · buổi 146 · year 2 · rank 0 · bugs 4 · stuck 0 · dead buttons 1
+STATUS coop-rt-flight2-coop1j-g-guest-k1 · buổi 135 · year 2 · rank 0 · bugs 8 · stuck 0 · dead buttons 0
+BUG stuck no-clock loop: 150 taps without a clock step on .dlg «tối · còn»
+BUG stuck no-clock loop: 150 taps without a clock step on .dlg «»
+CP buổi 150 year 2 save 0 chars
+BUG stuck no-clock loop: 150 taps without a clock step on page «Chính sảnh · Ở đây có 3 người.»
+SEAT LIFE DONE guest k1 HARNESS
+SEAT LIFE DONE host k1 HARNESS
+browserContext.close: Target page, context or browser has been closed
+    at async /home/user/wt/coop1j-r22/dev/test/robot-rt-coop.js:106:34 {
+  log: []
+}

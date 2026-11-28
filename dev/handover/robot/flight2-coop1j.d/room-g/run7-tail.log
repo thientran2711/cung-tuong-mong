@@ -1,0 +1,40 @@
+BUG game two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 10 bạ»: «Chọn» tapped for real, the lift stays (does nothing)
+CP buổi 262 year 2 save 0 chars
+CP buổi 299 year 2 save 0 chars
+BOARD co 5 moves 10/10 raw 10.00 (6 s, area 0, drag 0, hold 0, btn 0, sens)
+BOARD doden 11 moves 10/10 raw 10.00 (5 s, area 0, drag 0, hold 0, btn 0, sens)
+LIFE DONE coop-rt-flight2-coop1j-g-guest-k1 Vợ quan thanh liêm age 20 · buổi 287 · taps 1509 · dead buttons 6 · stuck 0 · bugs 16
+SEAT LIFE DONE guest k1 Vợ quan thanh liêm
+REBIRTH guest tap «Chuyển kiếp»
+BUILD PIN: life coop-rt-flight2-coop1j-g-guest-k2 already on the pinned http://127.0.0.1:8865/ (noBoot: the page is kept — a co-op in-room «Chuyển kiếp» is never reloaded away)
+GAME BUILD {"s":"b1b1323d","b":"66feb9cc6a7c","t":"2026-11-28T15:49Z"}
+BUG harness picker stalled 15 steps / 22 s on .kscn «» without a real tap (area 16) → tapped «Quay phải»
+BUG SAVE REWIND: reload went back from b323 (clock 3.24.0.0) to the stored b319 (clock 3.23.2.0) (4 buổi lost)
+BUG game SAVE REWIND: the game went back to an older save (the buổi since its last good save are lost)
+NO-EXIT DIALOG .kscn «» div.dlg.kpanel.kscn-box — no button at all for 32 s (taps on the scene / backdrop did not close it)
+BUG harness NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 32 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps
+LIFE DONE coop-rt-flight2-coop1j-g-guest-k2 Ban hoa age 18 · buổi 1 · taps 107 · dead buttons 0 · stuck 0 · bugs 2
+SEAT LIFE DONE guest k2 Ban hoa
+REBIRTH guest: no «Chuyển kiếp» on screen in 90 s — next kiếp goes by the title (resumePre)
+BUILD PIN: life coop-rt-flight2-coop1j-g-guest-k3 already on the pinned http://127.0.0.1:8865/ (noBoot: the page is kept — a co-op in-room «Chuyển kiếp» is never reloaded away)
+GAME BUILD {"s":"b1b1323d","b":"66feb9cc6a7c","t":"2026-11-28T15:49Z"}
+AREA BLOCKED {"screen":".dlg «Đông sở»","x":292,"y":468,"ev":"touchstart","hit":"section#panel.panel","tgt":"section#panel.panel","dt":83,"top0":"img"}
+BUG harness area tap would have landed on a button (it appeared under the point) — blocked: «Dưỡng Tú viện Ba ngày tuyển tú, mọi việc theo lời »
+NO-EXIT DIALOG .dlg «Đông sở» div.dlg.kpsc.kpanel — no close / next after scrolling to its end
+BUG harness NO-EXIT DIALOG .dlg «Đông sở» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps
+BUG game dialog scrolled to the end has no close / next button: .dlg «Đông sở»
+NO-EXIT DIALOG .kscn «» div.dlg.kpanel.kscn-box — no button at all for 31 s (taps on the scene / backdrop did not close it)
+BUG harness NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 31 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":39,"top0":"header.hud.has-kseal"}
+BUG harness area tap would have landed on a button (it appeared under the point) — blocked: «☰»
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":150,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":149,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":155,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":45,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":48,"top0":"header.hud.has-kseal"}
+SEAT LIFE DONE host k1 HARNESS
+SEAT LIFE DONE guest k3 HARNESS
+browserContext.close: Target page, context or browser has been closed
+    at async /home/user/wt/coop1j-r22/dev/test/robot-rt-coop.js:106:34 {
+  log: []
+}

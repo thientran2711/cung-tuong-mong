@@ -1,0 +1,15 @@
+RESUME coop-rt-flight2-coop1j-g-host-k1 from 2026-11-28T19:56:27.130Z buổi 152
+RESUME coop-rt-flight2-coop1j-g-guest-k1 from 2026-11-28T19:56:26.700Z buổi 135
+RESUME: NO SAVE IN CKPT (28 keys, page holds 0 chars) — the life restarts from whatever the page has
+BUG harness RESUME: NO SAVE IN CKPT — the ckpt holds no game save (hclh-save-*), the resume cannot reopen the same life
+RESUME: NO SAVE IN CKPT (29 keys, page holds 0 chars) — the life restarts from whatever the page has
+BUG harness RESUME: NO SAVE IN CKPT — the ckpt holds no game save (hclh-save-*), the resume cannot reopen the same life
+BUG SAVE REWIND: reload went back from b135 (clock 2.11.2.3) to the stored b132 (clock 2.11.2.0) (3 buổi lost)
+CP buổi 136 year 2 save 0 chars
+CP buổi 153 year 2 save 0 chars
+SEAT LIFE DONE host k1 HARNESS
+SEAT LIFE DONE guest k1 HARNESS
+browserContext.close: Target page, context or browser has been closed
+    at async /home/user/wt/coop1j-r22/dev/test/robot-rt-coop.js:106:34 {
+  log: []
+}

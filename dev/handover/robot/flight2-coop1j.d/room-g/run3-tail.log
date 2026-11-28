@@ -1,0 +1,11 @@
+RESUME coop-rt-flight2-coop1j-g-guest-k1 from 2026-11-28T20:10:22.925Z buổi 136
+RESUME coop-rt-flight2-coop1j-g-host-k1 from 2026-11-28T20:10:24.968Z buổi 153
+RESUME: NO SAVE IN CKPT (28 keys, page holds 0 chars) — the life restarts from whatever the page has
+RESUME: NO SAVE IN CKPT (29 keys, page holds 0 chars) — the life restarts from whatever the page has
+CP buổi 137 year 2 save 0 chars
+CP buổi 154 year 2 save 0 chars
+BUG harness build gate: no window.CTM_BI on the page at unstick reload (http://127.0.0.1:8865/) — the build of this load is unknown
+SEAT LIFE DONE host k1 HARNESS
+BUG harness build gate: no window.CTM_BI on the page at unstick reload (http://127.0.0.1:8865/) — the build of this load is unknown
+SEAT LIFE DONE guest k1 HARNESS
+ROOM DONE flight2-coop1j-g · host k1 HARNESS · guest k1 HARNESS

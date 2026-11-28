@@ -1,0 +1,3940 @@
+{
+ "run": {
+  "tag": "flight2-coop1j-g",
+  "url": "http://127.0.0.1:8865/",
+  "harness": "realtap",
+  "args": {
+   "host": "ipad",
+   "guest": "fold",
+   "kiep": "50",
+   "seed": "2026112594",
+   "tag": "flight2-coop1j-g",
+   "pin": "1",
+   "trueReload": "1"
+  },
+  "at": "2026-11-28T18:40:23.994Z"
+ },
+ "pairs": [
+  {
+   "job": {
+    "id": "coop-rt-flight2-coop1j-g",
+    "kiep": 50,
+    "seed": 2026112594
+   },
+   "lives": [
+    {
+     "seat": "guest",
+     "dev": "fold",
+     "kiep": 1,
+     "extra": false,
+     "room": "89MS",
+     "life": {
+      "id": "HARNESS",
+      "type": "harness"
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "f33a0d21",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 63,
+        "lvl": 1,
+        "layer": "#modal",
+        "title": "Đợi hảo hữu chọn thân phận",
+        "skipped": "co-op lobby: wait for the friend, never «Lui»"
+       },
+       {
+        "at": 282,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 372,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 400,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 443,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Viện mẫu thân · Ở đây có 1 người."
+       },
+       {
+        "at": 505,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 516,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 648,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 659,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 670,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 681,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 693,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 897,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 908,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 966,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1054,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1117,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1128,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1218,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1295,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1306,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1316,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1463,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1510,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1654,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1665,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1676,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1722,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1733,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1744,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1755,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1767,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1953,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1964,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2073,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2084,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2135,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2146,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2157,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2164,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2189,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2201,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2212,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2224,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2320,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2331,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2532,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2600,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2628,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Viện mẫu thân · Ở đây có 2 người."
+       },
+       {
+        "at": 2640,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Viện mẫu thân · Ở đây có 2 người."
+       },
+       {
+        "at": 2673,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2702,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Viện mẫu thân · Ở đây có 2 người."
+       },
+       {
+        "at": 2732,
+        "lvl": 3,
+        "layer": "#kveil",
+        "title": ""
+       },
+       {
+        "at": 2761,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Chính sảnh · Ở đây có 1 người."
+       },
+       {
+        "at": 2791,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2822,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2850,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Chính sảnh · Ở đây có 1 người."
+       },
+       {
+        "at": 2857,
+        "lvl": 3,
+        "layer": "#klife",
+        "title": ""
+       },
+       {
+        "at": 2888,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2918,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2947,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2977,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Sắc"
+       },
+       {
+        "at": 3007,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Chính sảnh · Ở đây có 3 người."
+       },
+       {
+        "at": 3037,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3067,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Chính sảnh · Ở đây có 3 người."
+       },
+       {
+        "at": 3098,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3127,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3156,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3185,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3214,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Hoa viên nhà · Ở đây có 1 người."
+       },
+       {
+        "at": 3229,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Hoa viên nhà · Ở đây có 1 người."
+       },
+       {
+        "at": 3261,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3291,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3322,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3351,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3380,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3409,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Tâm trạng · Ta"
+       },
+       {
+        "at": 3439,
+        "lvl": 3,
+        "layer": "#kveil",
+        "title": ""
+       },
+       {
+        "at": 3459,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Tin báo"
+       },
+       {
+        "at": 3468,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3498,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3528,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3558,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Phòng học · Ở đây có 5 người."
+       },
+       {
+        "at": 3589,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3618,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3640,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "tối · còn"
+       },
+       {
+        "at": 3648,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3678,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3706,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": ""
+       },
+       {
+        "at": 3735,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Sắc"
+       },
+       {
+        "at": 3764,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Phòng học · Ở đây có 5 người."
+       },
+       {
+        "at": 3792,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3801,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": ""
+       },
+       {
+        "at": 3815,
+        "lvl": 3,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 3846,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3874,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3902,
+        "lvl": 3,
+        "layer": "#kveil",
+        "title": ""
+       },
+       {
+        "at": 3932,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3945,
+        "lvl": 3,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 3975,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Chính sảnh · Ở đây có 3 người."
+       },
+       {
+        "at": 4005,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4033,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": ""
+       },
+       {
+        "at": 4063,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4093,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4123,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4152,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4163,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Chính sảnh · Ở đây có 3 người."
+       },
+       {
+        "at": 4195,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Chính sảnh · Ở đây có 3 người."
+       },
+       {
+        "at": 4223,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Chính sảnh · Ở đây có 3 người."
+       },
+       {
+        "at": 4253,
+        "lvl": 3,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 4282,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Chính sảnh · Ở đây có 3 người."
+       },
+       {
+        "at": 4312,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4342,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4371,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4391,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 4401,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4430,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4460,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4489,
+        "lvl": 3,
+        "layer": ".mapsc",
+        "title": ""
+       },
+       {
+        "at": 4519,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Chính sảnh · Ở đây có 3 người."
+       },
+       {
+        "at": 4550,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Chính sảnh · Ở đây có 3 người."
+       }
+      ],
+      "slice": null,
+      "mgBackN": 2,
+      "mgBackQuitN": 0,
+      "consoleErrN": 910,
+      "builds": [
+       {
+        "s": "b1b1323d",
+        "b": "66feb9cc6a7c",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "b1b1323d",
+       "b": "66feb9cc6a7c",
+       "t": "2026-11-28T15:49Z",
+       "at": "2026-11-28T18:40:30.056Z"
+      },
+      "pinUrl": "http://127.0.0.1:8865/",
+      "build": {
+       "s": "b1b1323d",
+       "b": "66feb9cc6a7c",
+       "t": "2026-11-28T15:49Z"
+      },
+      "areaTaps": 136,
+      "bareCovered": 45,
+      "bareCoveredBy": {
+       "top changed div#kload.modal.kpscene.kload → div#modal.modal.kptitle.kpthome": 1,
+       "moving button.tok.fig.bob": 7,
+       "div#kdaytc over button.card.kcard.ka": 4,
+       "b.kdt1 over button.card.kcard.ka": 1,
+       "div#kdaytc over section#panel.panel.kpane": 1,
+       "not on the layer scanned": 30,
+       "moving img.kemo.kemo-binh.kfseal": 1
+      },
+      "typed": 1,
+      "ident": {
+       "name": "Triệu Nghiên Thu",
+       "org": "Con gái tội thần",
+       "born": -18,
+       "at": 1
+      },
+      "twoTap": {
+       "hand": 25,
+       "plaque": 5,
+       "chosen": 30,
+       "liftOnly": 0,
+       "chipFail": 0,
+       "reLaid": 1
+      },
+      "reLaidLog": [
+       "1 · .dlg «Thân phận kiếp này» · Vào cung ngayTốnkhôngĐượcvào cung ngay·đ"
+      ],
+      "skipLayerTaps": 18,
+      "dlgClose": 284,
+      "nextNoTurn": 86,
+      "infoTaps": 143,
+      "dlgScroll": 24,
+      "scrolls": 25,
+      "peerRejoin": 66,
+      "offSkip": 69,
+      "offSkipLog": [
+       "16 · .kscn «» · Thỉnh an mẫu thân · Rất vững · Tốn 1 khắ",
+       "21 · .kscn «» · Hầu mẫu thân trọn buổi · Vững · Tốn 1 kh",
+       "21 · .kscn «» · Làm vừa lòng mẫu thân · Vững · Tốn 1 khắ",
+       "77 · .kscn «» · Hầu cầm sư Uyển Ninh · Rất vững · Tốn 1 ",
+       "77 · .kscn «» · Biếu cầm sư lễ tết · Rất vững · Tốn 1 kh",
+       "134 · .kscn «» · Thỉnh an tổ mẫu · Rất vững · Tốn 1 khắc"
+      ],
+      "trueReload": {
+       "buoi": 17,
+       "clock": "1.2.0.3",
+       "at": "2026-11-28T18:47:47.377Z",
+       "after": "1.2.0.3"
+      },
+      "mgQuickSkipped": 2,
+      "mgReady": 2,
+      "mgMiss": 2,
+      "boards": [
+       {
+        "at": 845,
+        "buoi": 34,
+        "kind": "dan",
+        "layer": "#kg82",
+        "moves": 18,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 21,
+        "res": "9/10 raw 9.00",
+        "raw": 9
+       },
+       {
+        "at": 2457,
+        "buoi": 123,
+        "kind": "huong",
+        "layer": "#kg82",
+        "moves": 0,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 71,
+        "res": "0/10 raw 0.00",
+        "raw": 0
+       }
+      ],
+      "boardN": 2,
+      "mgPeekTaps": 18,
+      "boardTaps": 18,
+      "mgBackWhy": [
+       {
+        "at": 845,
+        "buoi": 34,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 2457,
+        "buoi": 123,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       }
+      ],
+      "skipCoverTaps": 6,
+      "kresTaps": 3,
+      "saveRewind": [
+       {
+        "at": 2172,
+        "buoi": 115,
+        "from": 114,
+        "fromClk": "1.10.1.0",
+        "to": 110,
+        "toClk": "1.10.0.0",
+        "lost": 4
+       }
+      ],
+      "loops": 7,
+      "skipTaps": 4,
+      "deadEndUnstick": 3,
+      "cardWay": 3,
+      "nocloseRetract": 6
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "coop|friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "type": "coop",
+       "msg": "friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "n": 66,
+       "at": 400
+      },
+      {
+       "k": "game|SAVE REWIND: the game went back to an older save (the buổi since its last good save are lost)",
+       "type": "game",
+       "msg": "SAVE REWIND: the game went back to an older save (the buổi since its last good save are lost)",
+       "n": 1,
+       "at": 2172,
+       "line": "SAVE REWIND: reload went back from b114 (clock 1.10.1.0) to the stored b110 (clock 1.10.0.0) (4 buổi lost)",
+       "lost": 4
+      },
+      {
+       "k": "game|softlock: «Chờ hảo hữu…» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=0)",
+       "type": "game",
+       "msg": "softlock: «Chờ hảo hữu…» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=0)",
+       "n": 1,
+       "at": 2640,
+       "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/noturn-1.png",
+       "dump": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/noturn-1-dump.json",
+       "S": {
+        "dead": false,
+        "y": 2,
+        "t": 11,
+        "w": 2,
+        "b": 2,
+        "age": 19,
+        "rank": 0,
+        "name": "Triệu Nghiên Thu",
+        "org": "Con gái tội thần",
+        "kend": "",
+        "fate": ""
+       },
+       "trace": [
+        "page «Khải Tường cung · Tĩnh Nghi trai · Không gặp ai.» «Dư đồ»",
+        ".mapsc «Nhà họ (về phủ)Phủ đệ nhà ta»",
+        ".mapsc «Viện di nương1 bóng»",
+        "page «Viện di nương · Ở đây có 1 người.» «Tư trang»",
+        "page «Viện di nương · Ở đây có 1 người.» «Bạc33Sức97/100»",
+        ".dlg «Bạc» «Lui»",
+        "page «Viện di nương · Ở đây có 1 người.» «Túi đồ»",
+        "page «Viện di nương · Ở đây có 1 người.» «Tác phẩm 1»",
+        "page «Viện di nương · Ở đây có 1 người.» «trời quang»",
+        "page «Viện di nương · Ở đây có 1 người.» «Dư đồ»",
+        ".mapsc «Viện mẫu thân2 bóng»",
+        "page «Viện mẫu thân · Ở đây có 2 người.» «Tài nghệ»",
+        "page «Viện mẫu thân · Ở đây có 2 người.» «Cầm kỳ thi họa»",
+        "page «Viện mẫu thân · Ở đây có 2 người.» «Tư trang»",
+        "page «Viện mẫu thân · Ở đây có 2 người.» «trời quang»",
+        "page «Viện mẫu thân · Ở đây có 2 người.» «Hành sự»",
+        "page «unstick Tài nghệ»",
+        "title (unstick reload) «cùng hảo hữu»",
+        "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»",
+        "page «Viện mẫu thân · Ở đây có 2 người.» «Sẵn sàng»"
+       ]
+      },
+      {
+       "k": "stuck|no-clock loop: 150 taps without a clock step on page «Chính sảnh · Ở đây có 1 người.»",
+       "type": "stuck",
+       "msg": "no-clock loop: 150 taps without a clock step on page «Chính sảnh · Ở đây có 1 người.»",
+       "n": 1,
+       "at": 2850,
+       "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-2.png",
+       "dump": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-2-dump.json",
+       "S": {
+        "dead": false,
+        "y": 2,
+        "t": 11,
+        "w": 2,
+        "b": 2,
+        "age": 19,
+        "rank": 0,
+        "name": "Triệu Nghiên Thu",
+        "org": "Con gái tội thần",
+        "kend": "",
+        "fate": ""
+       },
+       "buttons": [
+        "Ô lưu",
+        "Xem bản thân",
+        "Sắc86Tài47Tâm cơ33Đức30Danh12Gia thanh28",
+        "Bạc7Sức77/100",
+        "Buổi chiều, còn 0 khắc",
+        "Tuyển túcòn 13 tháng",
+        "trời quang",
+        "Tâm trạngBình thản0",
+        "Về phòng",
+        "Tin báo",
+        "Hảo hữu của ta: Đang bận",
+        "Hoàng tựTa chưa vào cung, chưa có con."
+       ],
+       "trace": [
+        "title (unstick reload) «cùng hảo hữu»",
+        "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»",
+        "page «Chính sảnh · Ở đây có 1 người.» «Hoàng tự»",
+        "page «Chính sảnh · Ở đây có 1 người.» «Hành sự»",
+        "page «Chính sảnh · Ở đây có 1 người.» «trời quang»",
+        "page «Chính sảnh · Ở đây có 1 người.» «Tuyển túcòn 13 tháng»",
+        "page «Chính sảnh · Ở đây có 1 người.» «Bạc7Sức77/100»",
+        ".dlg «Bạc» «»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        ".dlg «Bạc» «»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        ".dlg «Bạc» «»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        ".dlg «Bạc» «»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        ".dlg «Bạc» «Lui»",
+        "page «Chính sảnh · Ở đây có 1 người.» «Về phòng»",
+        "page «Chính sảnh · Ở đây có 1 người.» «Hoàng tự»",
+        "page «Chính sảnh · Ở đây có 1 người.» «Tâm trạngBình thản0»",
+        ".dlg «Tâm trạng · Ta» «Lui»"
+       ],
+       "next": {
+        "dis": true,
+        "q": 0,
+        "mg": false,
+        "qt": [],
+        "t": "Chờ hảo hữu…"
+       }
+      },
+      {
+       "k": "game|softlock: «Chờ hảo hữu…» disabled with no dialog on screen (dialog queue Q=0: )",
+       "type": "game",
+       "msg": "softlock: «Chờ hảo hữu…» disabled with no dialog on screen (dialog queue Q=0: )",
+       "n": 1,
+       "at": 2850,
+       "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-2.png",
+       "S": {
+        "dead": false,
+        "y": 2,
+        "t": 11,
+        "w": 2,
+        "b": 2,
+        "age": 19,
+        "rank": 0,
+        "name": "Triệu Nghiên Thu",
+        "org": "Con gái tội thần",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "stuck|no-clock loop: 150 taps without a clock step on page «Hoa viên nhà · Ở đây có 1 người.»",
+       "type": "stuck",
+       "msg": "no-clock loop: 150 taps without a clock step on page «Hoa viên nhà · Ở đây có 1 người.»",
+       "n": 1,
+       "at": 3229,
+       "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-3.png",
+       "dump": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-3-dump.json",
+       "S": {
+        "dead": false,
+        "y": 2,
+        "t": 11,
+        "w": 2,
+        "b": 3,
+        "age": 19,
+        "rank": 0,
+        "name": "Triệu Nghiên Thu",
+        "org": "Con gái tội thần",
+        "kend": "",
+        "fate": ""
+       },
+       "buttons": [
+        "Ô lưu",
+        "Xem bản thân",
+        "Sắc86Tài47Tâm cơ34Đức30Danh12Gia thanh28",
+        "Bạc1Sức77/100",
+        "Buổi tối, còn 0 khắc",
+        "Tuyển túcòn 13 tháng",
+        "trời trong, sao sáng",
+        "Tâm trạngBình thản+6",
+        "Tin báo",
+        "Hảo hữu của ta: Đang bận",
+        "Người lạ",
+        "Chọn chính mình"
+       ],
+       "trace": [
+        "page «Hoa viên nhà · Ở đây có 1 người.» «Sắc86Tài47Tâm cơ34Đức30Danh12Gia thanh28»",
+        ".dlg «Sắc» «Lui»",
+        "page «Hoa viên nhà · Ở đây có 1 người.» «Giao tình»",
+        "page «Hoa viên nhà · Ở đây có 1 người.» «Bạc1Sức77/100»",
+        ".dlg «Bạc» «»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        ".dlg «Bạc» «»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        ".dlg «Bạc» «»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        ".dlg «Bạc» «Lui»",
+        "page «Hoa viên nhà · Ở đây có 1 người.» «Tuyển túcòn 13 tháng»",
+        "page «Hoa viên nhà · Ở đây có 1 người.» «Sắc86Tài47Tâm cơ34Đức30Danh12Gia thanh28»",
+        ".dlg «Sắc» «Lui»",
+        "page «Hoa viên nhà · Ở đây có 1 người.» «Mệnh truyện»",
+        "page «unstick Hoàng tự»",
+        "title (unstick reload) «cùng hảo hữu»",
+        "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»",
+        "page «Hoa viên nhà · Ở đây có 1 người.» «Tin báo»",
+        ".dlg «Tin báo» «Lui»"
+       ],
+       "next": {
+        "dis": true,
+        "q": 0,
+        "mg": false,
+        "qt": [],
+        "t": "Đợi hảo hữu"
+       }
+      },
+      {
+       "k": "game|softlock: «Đợi hảo hữu» disabled with no dialog on screen (dialog queue Q=0: )",
+       "type": "game",
+       "msg": "softlock: «Đợi hảo hữu» disabled with no dialog on screen (dialog queue Q=0: )",
+       "n": 2,
+       "at": 3229,
+       "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-3.png",
+       "S": {
+        "dead": false,
+        "y": 2,
+        "t": 11,
+        "w": 2,
+        "b": 3,
+        "age": 19,
+        "rank": 0,
+        "name": "Triệu Nghiên Thu",
+        "org": "Con gái tội thần",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "stuck|no-clock loop: 150 taps without a clock step on .dlg «Tin báo»",
+       "type": "stuck",
+       "msg": "no-clock loop: 150 taps without a clock step on .dlg «Tin báo»",
+       "n": 1,
+       "at": 3459,
+       "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-4.png",
+       "dump": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-4-dump.json",
+       "S": {
+        "dead": false,
+        "y": 2,
+        "t": 11,
+        "w": 2,
+        "b": 3,
+        "age": 19,
+        "rank": 0,
+        "name": "Triệu Nghiên Thu",
+        "org": "Con gái tội thần",
+        "kend": "",
+        "fate": ""
+       },
+       "buttons": [
+        "Lui"
+       ],
+       "trace": [
+        ".dlg «Tứ đức» «Lui»",
+        "page «Phòng học · Ở đây có 5 người.» «Tứ đứcCầm kỳ thi họaVũ · Y · Nữ côngTác phẩmⓘ Cách»",
+        ".dlg «Tứ đức» «Lui»",
+        "page «Phòng học · Ở đây có 5 người.» «Tâm trạngBình thản+6»",
+        "title (unstick reload) «cùng hảo hữu»",
+        "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»",
+        "page «Phòng học · Ở đây có 5 người.» «Thư từ»",
+        ".dlg «Lui»",
+        "page «Phòng học · Ở đây có 5 người.» «Hậu cung»",
+        "page «Phòng học · Ở đây có 5 người.» «Thư từGia tộcNgười nhàKhuê hữuThầy dạy 0/10Người n»",
+        "page «Phòng học · Ở đây có 5 người.» «Thư từGia tộcNgười nhàKhuê hữuThầy dạy 0/10Người n»",
+        "page «Phòng học · Ở đây có 5 người.» «Thư từGia tộcNgười nhàKhuê hữuThầy dạy 0/10Người n»",
+        "page «Phòng học · Ở đây có 5 người.» «Thư từGia tộcNgười nhàKhuê hữuThầy dạy 0/10Người n»",
+        "page «Phòng học · Ở đây có 5 người.» «Hậu cung»",
+        "page «Phòng học · Ở đây có 5 người.» «Chọn chính mình»",
+        "page «Phòng học · Ở đây có 5 người.» «3Trưởng bối»",
+        "page «Phòng học · Ở đây có 5 người.» «Tuyển túcòn 13 tháng»",
+        "page «Phòng học · Ở đây có 5 người.» «Mệnh truyện»",
+        "page «Phòng học · Ở đây có 5 người.» «Hành sự»",
+        "page «Phòng học · Ở đây có 5 người.» «Tin báo: 1 tin mới»"
+       ],
+       "next": {
+        "dis": true,
+        "q": 1,
+        "mg": false,
+        "qt": [
+         "Tin báo"
+        ],
+        "t": "Đợi hảo hữu"
+       }
+      },
+      {
+       "k": "stuck|no-clock loop: 150 taps without a clock step on .dlg «tối · còn»",
+       "type": "stuck",
+       "msg": "no-clock loop: 150 taps without a clock step on .dlg «tối · còn»",
+       "n": 1,
+       "at": 3640,
+       "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-5.png",
+       "dump": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-5-dump.json",
+       "S": {
+        "dead": false,
+        "y": 2,
+        "t": 11,
+        "w": 2,
+        "b": 3,
+        "age": 19,
+        "rank": 0,
+        "name": "Triệu Nghiên Thu",
+        "org": "Con gái tội thần",
+        "kend": "",
+        "fate": ""
+       },
+       "buttons": [
+        "Lui"
+       ],
+       "trace": [
+        "page «Phòng học · Ở đây có 5 người.» «Sắc86Tài47Tâm cơ34Đức30Danh12Gia thanh28»",
+        ".dlg «Sắc» «Lui»",
+        "page «Phòng học · Ở đây có 5 người.» «Hậu cung»",
+        "page «Phòng học · Ở đây có 5 người.» «Thư từGia tộcNgười nhàKhuê hữuThầy dạy 0/10Người n»",
+        "page «Phòng học · Ở đây có 5 người.» «Tài nghệ»",
+        "page «Phòng học · Ở đây có 5 người.» «Tứ đức»",
+        "page «Phòng học · Ở đây có 5 người.» «Cầm kỳ thi họa»",
+        "page «Phòng học · Ở đây có 5 người.» «Tứ đứcCầm kỳ thi họaVũ · Y · Nữ côngTác phẩmⓘ Cách»",
+        "title (unstick reload) «cùng hảo hữu»",
+        "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»",
+        "page «Phòng học · Ở đây có 5 người.» «Buổi tối, còn 0 khắc»",
+        ".dlg «tối · còn» «Lui»",
+        "page «Phòng học · Ở đây có 5 người.» «Thư từ»",
+        ".dlg «Lui»",
+        "page «Phòng học · Ở đây có 5 người.» «trời trong, sao sáng»",
+        "page «Phòng học · Ở đây có 5 người.» «trời trong, sao sáng»",
+        "page «Phòng học · Ở đây có 5 người.» «3Trưởng bối»",
+        "page «Phòng học · Ở đây có 5 người.» «Hành sự»",
+        "page «Phòng học · Ở đây có 5 người.» «Về phòng»",
+        "page «Phòng học · Ở đây có 5 người.» «Buổi tối, còn 0 khắc»"
+       ],
+       "next": {
+        "dis": true,
+        "q": 1,
+        "mg": false,
+        "qt": [
+         "tối · còn"
+        ],
+        "t": "Đợi hảo hữu"
+       }
+      },
+      {
+       "k": "stuck|no-clock loop: 150 taps without a clock step on .dlg «»",
+       "type": "stuck",
+       "msg": "no-clock loop: 150 taps without a clock step on .dlg «»",
+       "n": 1,
+       "at": 3801,
+       "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-6.png",
+       "dump": null,
+       "S": {
+        "dead": false,
+        "y": 2,
+        "t": 11,
+        "w": 2,
+        "b": 3,
+        "age": 19,
+        "rank": 0,
+        "name": "Triệu Nghiên Thu",
+        "org": "Con gái tội thần",
+        "kend": "",
+        "fate": ""
+       },
+       "buttons": [
+        "Lui",
+        "Thư",
+        "Gửi"
+       ],
+       "trace": [
+        "page «Phòng học · Ở đây có 5 người.» «Giao tình»",
+        "GONE Giao thiệp 0/6",
+        "page «Phòng học · Ở đây có 5 người.» «trời trong, sao sáng»",
+        "page «Phòng học · Ở đây có 5 người.» «Tin báo»",
+        ".dlg «Tin báo» «Lui»",
+        "page «Phòng học · Ở đây có 5 người.» «Lễ nghi 0/1»",
+        "page «Phòng học · Ở đây có 5 người.» «Tài nghệ»",
+        "page «Phòng học · Ở đây có 5 người.» «Giao tình»",
+        "page «Phòng học · Ở đây có 5 người.» «Tư trang»",
+        "page «Phòng học · Ở đây có 5 người.» «Dư đồ»",
+        "page «Phòng học · Ở đây có 5 người.» «Giao tình»",
+        "page «Phòng học · Ở đây có 5 người.» «Lễ nghi 0/1»",
+        "page «Phòng học · Ở đây có 5 người.» «Hoàng tự»",
+        "page «Phòng học · Ở đây có 5 người.» «Dư đồ»",
+        ".mapsc «Chính sảnh3 bóng»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Hậu cung»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Tuyển túcòn 13 tháng»",
+        "title (unstick reload) «cùng hảo hữu»",
+        "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Thư từ»"
+       ],
+       "next": {
+        "dis": true,
+        "q": 0,
+        "mg": false,
+        "qt": [],
+        "t": "Đợi hảo hữu"
+       }
+      },
+      {
+       "k": "stuck|no-clock loop: 150 taps without a clock step on page «Chính sảnh · Ở đây có 3 người.»",
+       "type": "stuck",
+       "msg": "no-clock loop: 150 taps without a clock step on page «Chính sảnh · Ở đây có 3 người.»",
+       "n": 1,
+       "at": 4163,
+       "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-guest-k1/loop-7.png",
+       "dump": null,
+       "S": {
+        "dead": false,
+        "y": 2,
+        "t": 11,
+        "w": 2,
+        "b": 3,
+        "age": 19,
+        "rank": 0,
+        "name": "Triệu Nghiên Thu",
+        "org": "Con gái tội thần",
+        "kend": "",
+        "fate": ""
+       },
+       "buttons": [
+        "Ô lưu",
+        "Xem bản thân",
+        "Sắc86Tài47Tâm cơ34Đức30Danh12Gia thanh28",
+        "Bạc1Sức77/100",
+        "Buổi tối, còn 0 khắc",
+        "Tuyển túcòn 13 tháng",
+        "trời trong, sao sáng",
+        "Tâm trạngBình thản+6",
+        "Về phòng",
+        "Tin báo",
+        "Hảo hữu của ta: Đang bận",
+        "Túi đồThú cưngViệcTất cả 21Trang sức 3Y phục 3Vải vóc 0Thuốc men 0Hương liệu 0Lễ vật 1Thư "
+       ],
+       "trace": [
+        ".mapsc «Tư trang»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Túi đồ»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Hậu cung»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Mệnh truyện»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Tâm trạngBình thản+6»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Giao tình»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Tư trang»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Bạc1Sức77/100»",
+        ".dlg «Bạc» «Lui»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Y phục 3»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Hành sự»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Hoàng tự»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Hành sự»",
+        "title (unstick reload) «cùng hảo hữu»",
+        "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Tư trang»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Tác phẩm 1»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Y phục 3»",
+        "page «Chính sảnh · Ở đây có 3 người.» «Cài tóc: Trâm hoa lụa»"
+       ],
+       "next": {
+        "dis": true,
+        "q": 0,
+        "mg": false,
+        "qt": [],
+        "t": "Đợi hảo hữu"
+       }
+      },
+      {
+       "type": "harness",
+       "msg": "runner error: page.evaluateHandle: Target page, context or browser has been closed",
+       "n": 1
+      }
+     ],
+     "dead": [],
+     "buoi": 135,
+     "saves": [
+      {
+       "buoi": 50,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 100,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      }
+     ]
+    },
+    {
+     "seat": "host",
+     "dev": "ipad",
+     "kiep": 1,
+     "extra": false,
+     "room": "89MS",
+     "life": {
+      "id": "HARNESS",
+      "type": "harness"
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "f33a0d21",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 398,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Trường Môn viện · Ở đây còn 1 người. Có người thấy"
+       },
+       {
+        "at": 449,
+        "lvl": 3,
+        "layer": ".kmov",
+        "title": ""
+       },
+       {
+        "at": 2160,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2160,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2161,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2162,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2163,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2163,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2470,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2594,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2595,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2595,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2596,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2597,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2623,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2624,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2625,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2626,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2627,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2642,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2667,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2668,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2669,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2670,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2671,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2697,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2698,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2699,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2700,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2701,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2726,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2727,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2728,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2729,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2730,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2756,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2757,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2758,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2759,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2760,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2785,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2786,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2787,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2789,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2816,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2817,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2818,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2819,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2820,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2846,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2847,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2847,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2848,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2850,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2857,
+        "lvl": 3,
+        "layer": "#klife",
+        "title": ""
+       },
+       {
+        "at": 2882,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2883,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2884,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2885,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2886,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2912,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2913,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2914,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2915,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2916,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2941,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2942,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2943,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2944,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2946,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2972,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2973,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2974,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2975,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 2976,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3002,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3003,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3004,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3005,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3006,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3032,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3033,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3034,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3035,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3036,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3062,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3063,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3064,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3065,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3066,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3092,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3093,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3094,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3095,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3096,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3121,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3122,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3123,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3124,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3125,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3150,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3151,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3152,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3153,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3154,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3179,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3180,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3182,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3183,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3184,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3209,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3210,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3211,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3212,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3213,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3231,
+        "lvl": 3,
+        "layer": "#kveil",
+        "title": ""
+       },
+       {
+        "at": 3255,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3256,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3257,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3258,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3260,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3285,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3286,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3287,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3288,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3289,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3314,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3315,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3316,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3318,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3319,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3345,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3346,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3347,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3348,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3349,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3374,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3375,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3376,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3377,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3378,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3404,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3405,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3406,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3407,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3408,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3434,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3434,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3435,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3436,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3437,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3463,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3464,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3465,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3466,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3467,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3493,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3494,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3495,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3496,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3497,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3522,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3523,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3524,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3525,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3526,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3552,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3554,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3555,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3556,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3557,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3583,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3584,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3585,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3586,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3587,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3613,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3614,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3615,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3616,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3616,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3642,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3643,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3644,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3645,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3646,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3671,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3672,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3673,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3674,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3675,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3701,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3702,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3703,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3704,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3705,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3730,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3731,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3732,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3733,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3734,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3759,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3760,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3761,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3762,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3763,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3786,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3787,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3788,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3789,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3790,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3814,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3815,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3816,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3840,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3841,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3842,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3843,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3844,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3869,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3870,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3871,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3872,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3898,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3899,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3900,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3901,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3926,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3927,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3928,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3929,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3930,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3946,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3970,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3971,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3972,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3973,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3974,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 3999,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4000,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4001,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4002,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4003,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4028,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4029,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4030,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4031,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4032,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4057,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4058,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4060,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4061,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4062,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4087,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4088,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4089,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4090,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4091,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4116,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4117,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4118,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4119,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4120,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4127,
+        "lvl": 1,
+        "layer": ".dlg",
+        "title": "Mời hảo hữu",
+        "skipped": "co-op lobby: wait for the friend, never «Lui»"
+       },
+       {
+        "at": 4146,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4148,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4149,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4150,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4150,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4164,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4189,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4190,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4191,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4192,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4193,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4218,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4219,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4220,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4221,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4222,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4247,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4248,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4249,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4250,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4251,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4277,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4278,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4279,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4280,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4281,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4306,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4307,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4308,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4309,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4310,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4336,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4337,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4338,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4339,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4340,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4366,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4367,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4368,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4369,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4370,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4395,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4396,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4397,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4398,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4399,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4424,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4425,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4426,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4427,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4428,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4454,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4455,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4456,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4457,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4458,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4484,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4485,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4486,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4487,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4488,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4514,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4515,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4516,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4517,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4518,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4544,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4545,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4546,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4548,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       },
+       {
+        "at": 4549,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Việc khó xử"
+       }
+      ],
+      "slice": null,
+      "mgBackN": 3,
+      "mgBackQuitN": 0,
+      "consoleErrN": 238,
+      "builds": [
+       {
+        "s": "b1b1323d",
+        "b": "66feb9cc6a7c",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "b1b1323d",
+       "b": "66feb9cc6a7c",
+       "t": "2026-11-28T15:49Z",
+       "at": "2026-11-28T18:40:29.455Z"
+      },
+      "pinUrl": "http://127.0.0.1:8865/",
+      "build": {
+       "s": "b1b1323d",
+       "b": "66feb9cc6a7c",
+       "t": "2026-11-28T15:49Z"
+      },
+      "areaTaps": 724,
+      "ident": {
+       "name": "Phó Thanh Hoan",
+       "org": "Con gái nhà buôn muối",
+       "born": -19,
+       "at": 1
+      },
+      "bareCovered": 58,
+      "bareCoveredBy": {
+       "top changed img.kmeg-d.kmeg-dr → div.kmeg-gate": 1,
+       "div.kscn-veil over button.k3r.kasr": 1,
+       "div.kscn-veil over button.k3r.ok": 1,
+       "div.kscn-veil over section#panel.panel": 14,
+       "div.kscn-veil over img#mefig.j59sz": 1,
+       "moving button.opt.ka.kart": 1,
+       "not on the layer scanned": 10,
+       "top changed div#klife.modal.kpscene.kload → div.kpmain": 6,
+       "top changed div.kpnote → div#mb.body": 1,
+       "top changed div#klife.modal.kpscene.kload → div.opts.kpopts.khand": 3,
+       "top changed div#klife.modal.kpscene.kload → span.kft": 2,
+       "top changed div.kph → div#mb.body": 3,
+       "top changed div#klife.modal.kpscene.kload → div#mb.body": 10,
+       "div.kph over button.card.kcard.ka": 1,
+       "top changed div.kph → span.kptitle": 1,
+       "top changed div#klife.modal.kpscene.kload → div.kfact.kfworld.kfnodot": 1,
+       "top changed div#klife.modal.kpscene.kload → div.kfact.kfnodot": 1
+      },
+      "skipLayerTaps": 92,
+      "twoTap": {
+       "hand": 103,
+       "plaque": 7,
+       "chosen": 107,
+       "liftOnly": 0,
+       "chipFail": 0,
+       "oneTap": 1,
+       "closeNoFx": 2,
+       "chipNoFx": 2
+      },
+      "infoTaps": 115,
+      "kresTaps": 45,
+      "oneTapLog": [
+       "1 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ·  frame changed"
+      ],
+      "dlgScroll": 12,
+      "scrolls": 12,
+      "deadChecks": 1,
+      "deadCheckMs": 3010,
+      "mgReady": 4,
+      "mgQuickSkipped": 68,
+      "mgMiss": 4,
+      "boards": [
+       {
+        "at": 182,
+        "buoi": 1,
+        "kind": "co",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 6,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 1722,
+        "buoi": 90,
+        "kind": "co",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 5,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 2423,
+        "buoi": 124,
+        "kind": "co",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 6,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       }
+      ],
+      "boardN": 3,
+      "mgPeekTaps": 15,
+      "boardTaps": 15,
+      "mgBackWhy": [
+       {
+        "at": 182,
+        "buoi": 1,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 1732,
+        "buoi": 90,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại",
+         "✕",
+         "✕",
+         "✕"
+        ]
+       },
+       {
+        "at": 2433,
+        "buoi": 124,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại",
+         "✕",
+         "✕",
+         "✕"
+        ]
+       }
+      ],
+      "dlgClose": 52,
+      "nextNoTurn": 18,
+      "trueReload": {
+       "buoi": 16,
+       "clock": "1.2.0.2",
+       "at": "2026-11-28T18:47:03.152Z",
+       "after": "1.2.0.2"
+      },
+      "peerRejoin": 7,
+      "dressPut": 44,
+      "kfocVisits": 3,
+      "offSkip": 10,
+      "offSkipLog": [
+       "25 · .kfoc «» · Thêm cung nữ · Tốn Bạc 20",
+       "25 · .kfoc «» · Thêm thái giám · Tốn Bạc 20",
+       "25 · .kfoc «» · Chọn làm cung nữ thân cận · Tốn Bạc 30",
+       "33 · .kfoc «» · Trò chuyện với cung nữ · Tốn 1 khắc"
+      ],
+      "closeNoFxLog": [
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 193515:1233592727→193515:1233592727 screen .kfoc «»",
+       "Nhấp trà, không động đến khay bánh và kh · S 251185:-150728886→251185:-150728886 screen .dlg «Việc khó xử»"
+      ],
+      "skipCoverTaps": 2,
+      "backdropTaps": 66,
+      "noExit": [
+       {
+        "k": "nx|.dlg|Việc khó xử",
+        "at": 2156,
+        "buoi": 114,
+        "screen": ".dlg «Việc khó xử»",
+        "selector": "div.kbk.art-cover.art-left",
+        "why": "no button at all for 31 s (taps on the scene / backdrop did not close it)",
+        "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-host-k1/noexit-1795893380495.png",
+        "buttons": [],
+        "trace": [
+         [
+          2148,
+          "AREA 798,611"
+         ],
+         [
+          2148,
+          "AREA 535,428"
+         ],
+         [
+          2149,
+          "AREA 590,143"
+         ],
+         [
+          2149,
+          "BACKDROP .dlg «Việc khó xử» tap"
+         ],
+         [
+          2150,
+          "AREA 678,607"
+         ],
+         [
+          2150,
+          "AREA 409,346"
+         ],
+         [
+          2150,
+          "AREA 590,143"
+         ],
+         [
+          2150,
+          "BACKDROP .dlg «Việc khó xử» tap"
+         ],
+         [
+          2151,
+          "AREA 683,425"
+         ],
+         [
+          2152,
+          "AREA 732,381"
+         ],
+         [
+          2152,
+          "AREA 590,143"
+         ],
+         [
+          2152,
+          "BACKDROP .dlg «Việc khó xử» tap"
+         ],
+         [
+          2153,
+          "AREA 394,504"
+         ],
+         [
+          2153,
+          "AREA 429,671"
+         ],
+         [
+          2154,
+          "AREA 590,143"
+         ],
+         [
+          2154,
+          "BACKDROP .dlg «Việc khó xử» tap"
+         ],
+         [
+          2154,
+          "AREA 544,564"
+         ],
+         [
+          2155,
+          "AREA 835,320"
+         ],
+         [
+          2155,
+          "AREA 590,143"
+         ],
+         [
+          2155,
+          "BACKDROP .dlg «Việc khó xử» tap"
+         ]
+        ],
+        "topHtml": "<div class=\"kbk art-cover art-left art-right art-end art-title spread\" role=\"dialog\" aria-label=\"Tuần lục\" style=\"--pw: 570px; --ph: 750px; --fs: 16.76px; --por: 215px; --porf: 183px;\"><div class=\"kbk-stage\"><div class=\"kbk-book closed\"><div class=\"kbk-sheet\" data-i=\"0\" style=\"z-index: 16; visibility: visible;\"><div class=\"kbk-face kbk-front\"><div class=\"kbk-pg k-cover r\"><div class=\"kbk-in\"><div class=\"kbk-body\"><div class=\"kbk-cv\"><div class=\"kbk-stitch\"></div><div class=\"kbk-label\"><img class=\"kbk-ltimg\" src=\"https://ctm-img.victoria-tntt.workers.dev/img/title-tuanluc-d4s.webp\" alt=\"Tuần lục\" draggable=\"false\" decoding=\"sync\" data-kld=\"1\"><b class=\"kbk-lt has-img\"><span>Tuần</span> <span>lục</span></b></div><div class=\"kbk-cmeta\"><span class=\"kbk-ls\">Tháng chạp, năm thứ nhất, trung tuần</span><span class=\"kbk-cn\">Đông · tuyết dày</span></div><b class=\"kbk-cseal\">TUẦN</b><span class=\"kbk-hint\">Vuốt trang hoặc chạm mép phải để lật</span></div></div></div></div><i class=\"kbk-sh\"></i></div><div class=\"kbk-face kbk-back\"><div class=\"kbk-pg k-person l\"><div class=\"kbk-in\"><div class=\"kbk-rh\">Tuần lục · Tháng chạp, năm thứ nhất, trung tuần</div><div class=\"kbk-body\"><div class=\"kbk-person kbk-full kfshost\" style=\"--kfr:0.935\"><div class=\"kbk-por\"><figure class=\"kesf kesme\"><span class=\"kesfi\" data-kshift=\"0\" data-kbody=\"533.5\" style=\"height: 553.5px; width: 247.2px; transform-origin: 50% 100%; transform: translate(-16.1px, 0px);\"><img class=\"kesimg\" data-kfsp=\"1023\" style=\"--kfr:0.935\" data-sil=\"https://ctm-img.victoria-tntt.workers.dev/img/kit/unknown-fig-f.webp\" src=\"https://ctm-img.victoria-tntt.workers.dev/img/fig-consort-c02-t1-a18.webp\" alt=\"\" crossorigin=\"anonymous\" decoding=\"sync\" onerror=\"kitStageFigErr(this)\" data-kld=\"1\" srcset=\"https://ctm-img.victoria-tntt.workers.dev/img/fig-consort-c02-t1-a18.webp 331w, https://ctm-img.victoria-tntt.workers.dev/img/hd/fig-consort-c02-t1-a18.webp 662w\" data-kfhd=\"fig-consort-c02-t1-a18.webp\" sizes=\"248px\" data-kfhdw=\"1\"><span class=\"kmemark\" aria-hidden=\"true\" style=\"left: 104.9px; top: -24.6px; width: 14px; height: 18px;\" data-at=\"slot0\" data-r=\"0\" data-gap=\"6.6\"><img alt=\"\" draggable=\"false\" src=\"https://ctm-img.victoria-tntt.workers.dev/img/kit/me-mark-0.webp\" data-kld=\"1\"><img class=\"kmglw\" alt=\"\" draggable=\"false\" src=\"https://ctm-img.victoria-tntt.workers.dev/img/kit/me-mark-0.webp\" data-kld=\"1\"></span></span></figure></div><div class=\"kbk-phead\"><div class=\"kbk-th\"><h3 class=\"kbk-t\">Tổng lược</h3><small cl",
+        "mid": "div#mb.body < div.dlg.kpsc.kgiftdlg < div#modal.modal.kstg"
+       }
+      ],
+      "noExitFast": 1524,
+      "saveRewind": [
+       {
+        "at": 2175,
+        "buoi": 115,
+        "from": 114,
+        "fromClk": "1.10.1.0",
+        "to": 113,
+        "toClk": "1.10.0.3",
+        "lost": 1
+       }
+      ],
+      "lobbyWait": 29
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "coop|friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "type": "coop",
+       "msg": "friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "n": 7,
+       "at": 449
+      },
+      {
+       "k": "game|two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 1,
+       "at": 795,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "game|two-tap plaque «Nhấp trà, không động đến khay bánh và kh»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Nhấp trà, không động đến khay bánh và kh»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 1,
+       "at": 2130,
+       "screen": ".dlg «Việc khó xử»"
+      },
+      {
+       "k": "harness|NO-EXIT DIALOG .dlg «Việc khó xử» (div.kbk.art-cover.art-left): no button at all for 31 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps",
+       "type": "harness",
+       "msg": "NO-EXIT DIALOG .dlg «Việc khó xử» (div.kbk.art-cover.art-left): no button at all for 31 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps",
+       "n": 1,
+       "at": 2156,
+       "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-host-k1/noexit-1795893380495.png",
+       "selector": "div.kbk.art-cover.art-left",
+       "buttons": [],
+       "S": {
+        "dead": false,
+        "y": 1,
+        "t": 10,
+        "w": 1,
+        "b": 0,
+        "age": 20,
+        "rank": 0,
+        "name": "Phó Thanh Hoan",
+        "org": "Con gái nhà buôn muối",
+        "kend": "",
+        "fate": ""
+       },
+       "trace": [
+        [
+         2148,
+         "AREA 798,611"
+        ],
+        [
+         2148,
+         "AREA 535,428"
+        ],
+        [
+         2149,
+         "AREA 590,143"
+        ],
+        [
+         2149,
+         "BACKDROP .dlg «Việc khó xử» tap"
+        ],
+        [
+         2150,
+         "AREA 678,607"
+        ],
+        [
+         2150,
+         "AREA 409,346"
+        ],
+        [
+         2150,
+         "AREA 590,143"
+        ],
+        [
+         2150,
+         "BACKDROP .dlg «Việc khó xử» tap"
+        ],
+        [
+         2151,
+         "AREA 683,425"
+        ],
+        [
+         2152,
+         "AREA 732,381"
+        ],
+        [
+         2152,
+         "AREA 590,143"
+        ],
+        [
+         2152,
+         "BACKDROP .dlg «Việc khó xử» tap"
+        ],
+        [
+         2153,
+         "AREA 394,504"
+        ],
+        [
+         2153,
+         "AREA 429,671"
+        ],
+        [
+         2154,
+         "AREA 590,143"
+        ],
+        [
+         2154,
+         "BACKDROP .dlg «Việc khó xử» tap"
+        ],
+        [
+         2154,
+         "AREA 544,564"
+        ],
+        [
+         2155,
+         "AREA 835,320"
+        ],
+        [
+         2155,
+         "AREA 590,143"
+        ],
+        [
+         2155,
+         "BACKDROP .dlg «Việc khó xử» tap"
+        ]
+       ],
+       "topHtml": "<div class=\"kbk art-cover art-left art-right art-end art-title spread\" role=\"dialog\" aria-label=\"Tuần lục\" style=\"--pw: 570px; --ph: 750px; --fs: 16.76px; --por: 215px; --porf: 183px;\"><div class=\"kbk-stage\"><div class=\"kbk-book closed\"><div class=\"kbk-sheet\" data-i=\"0\" style=\"z-index: 16; visibility: visible;\"><div class=\"kbk-face kbk-front\"><div class=\"kbk-pg k-cover r\"><div class=\"kbk-in\"><div class=\"kbk-body\"><div class=\"kbk-cv\"><div class=\"kbk-stitch\"></div><div class=\"kbk-label\"><img class=\"kbk-ltimg\" src=\"https://ctm-img.victoria-tntt.workers.dev/img/title-tuanluc-d4s.webp\" alt=\"Tuần lục\" draggable=\"false\" decoding=\"sync\" data-kld=\"1\"><b class=\"kbk-lt has-img\"><span>Tuần</span> <span>lục</span></b></div><div class=\"kbk-cmeta\"><span class=\"kbk-ls\">Tháng chạp, năm thứ nhất, trung tuần</span><span class=\"kbk-cn\">Đông · tuyết dày</span></div><b class=\"kbk-cseal\">TUẦN</b><span class=\"kbk-hint\">Vuốt trang hoặc chạm mép phải để lật</span></div></div></div></div><i class=\"kbk-sh\"></i></div><div class=\"kbk-face kbk-back\"><div class=\"kbk-pg k-person l\"><div class=\"kbk-in\"><div class=\"kbk-rh\">Tuần lục · Tháng chạp, năm thứ nhất, trung tuần</div><div class=\"kbk-body\"><div class=\"kbk-per",
+       "mid": "div#mb.body < div.dlg.kpsc.kgiftdlg < div#modal.modal.kstg"
+      },
+      {
+       "type": "harness",
+       "msg": "runner error: page.waitForTimeout: Target page, context or browser has been closed",
+       "n": 1
+      }
+     ],
+     "dead": [
+      {
+       "k": "DEAD BUTTON",
+       "screen": ".kmov",
+       "label": "?",
+       "cover": "span.kin",
+       "shot": "/home/user/wt/out-coop1j-g/shots-coop-rt-flight2-coop1j-g-host-k1/dead-ipad-1795893421665.png",
+       "dev": "ipad",
+       "at": 2197,
+       "S": {
+        "dead": false,
+        "y": 1,
+        "t": 10,
+        "w": 1,
+        "b": 0,
+        "age": 20,
+        "rank": 0,
+        "name": "Phó Thanh Hoan",
+        "org": "Con gái nhà buôn muối",
+        "kend": "",
+        "fate": ""
+       }
+      }
+     ],
+     "buoi": 152,
+     "saves": [
+      {
+       "buoi": 50,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 100,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 150,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      }
+     ]
+    }
+   ],
+   "partial": false,
+   "bugs": [
+    {
+     "type": "harness",
+     "msg": "browserContext.close: Target page, context or browser has been closed"
+    }
+   ]
+  }
+ ]
+}
