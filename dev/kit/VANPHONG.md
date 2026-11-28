@@ -100,7 +100,7 @@ Thi hành: `dev/build/j84.js` (module cuối trong assemble.py) sửa dữ liệ
 - **diêm dúa** is no longer a level: it is the WORD people say when the whole look (y phục + trang sức + son phấn, the ONE total `luxOf`) is far above the occasion (`BAL.lux.diem` × its ceiling) — `TOIL_DV.diem`, in a reason line "ăn vận diêm dúa". Old saves holding the `diem` level read as Khuynh thành.
 
 - Preset groups the player picks from (`TOIL_STY`): **Kiểu thanh nhã** · **Kiểu cầu kỳ** (bold, elaborate, NOT negative; owner 03:38Z). A preset shows ONLY its own name (owner 03:35Z: never "(sắc lạnh)" / "(sắc ấm)").
-- The hidden tone a person / a Hội phối đồ đề likes, once she learns it (`TOIL_TONE`): **tông đào cam** · **tông hồng tím**. Hoàng thượng's row in "Điều ngài thích": **Son phấn**.
+- The hidden tone a person likes (the Hội phối đồ đề half: REMOVED 28/11 with the Hội phối đồ contest (owner ~19:02Z «Bỏ thi mặc đồ theo màu gì đó đi»; review/dress-contest-off)), once she learns it (`TOIL_TONE`): **tông đào cam** · **tông hồng tím**. Hoàng thượng's row in "Điều ngài thích": **Son phấn**.
 - The liked LEVEL a person has (makeup-lux, jmkt): "ưa dung nhan Đoan trang / Kiều diễm / Khuynh thành"; Hoàng thượng's row: **Dung nhan**.
 - Never use "đẹp / tuyệt / vừa / vụng" as a level name on screen; "đoan trang" is not used for dress hints any more (dress: "chỉnh tề", "y phục đoan trang" for the dress taste).
 

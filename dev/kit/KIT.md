@@ -2465,7 +2465,7 @@ Owner 11/15 02:00Z (Top 15 of dev/research/TRUNGSINH_COMPARE.md). Everything is 
   the date line and the top bar grew). Tap → their panels (Nguy hiểm chung: bar value, people the player knows AND can name (k61Named; never "Phi ???"), unknown count, Cách
   tính, actions, closed by the kit ✕ (32.10, no "Lui");
   Xét phẩm: promoReqP rows Đủ / Thiếu).
-- **Dressing board** (Hội phối đồ): four slots (Cài tóc · Đeo tay · Áo · Hương, phấn) as `kitItem` tiles, inventory tiles as buttons aligned to the
+- ~~**Dressing board** (Hội phối đồ)~~ — REMOVED 28/11 with the Hội phối đồ contest (owner ~19:02Z «Bỏ thi mặc đồ theo màu gì đó đi»; review/dress-contest-off). History: four slots (Cài tóc · Đeo tay · Áo · Hương, phấn) as `kitItem` tiles, inventory tiles as buttons aligned to the
   TOP of their grid row (`align-self:start`, flex column: pictures and names line up whatever the name length); selected tile =
   the one kit selected look (31.13: `--k-glow` glow, ×1.06, others opacity .75; class `.ts-on`, no box). HUD: Phần x/10 · Hồi n/4 chỗ. Result → `kitPodiumShow`.
 - **Lễ tấn phong**: the guests come to her palace, so she meets each (k61Meet: name + face, never a named grey stranger); the still-life
@@ -2473,7 +2473,7 @@ Owner 11/15 02:00Z (Top 15 of dev/research/TRUNGSINH_COMPARE.md). Everything is 
   an NPC's rite the host's person dialog — nobody stands on a still life.
   Relation words: "khách quý ngươi +4", "nàng quý ngươi +5", "Nàng quý ngươi: Quý mến · 34" (VANPHONG §1), never a bare "thiện cảm".
 - Pictures used: ev-tai-nghe (đàn), ev-hoang-de-vui-2 (cờ), ev-le-ha (du hồ), ev-sinh-no (ân thưởng sau sinh),
-  ev-le-xuan-2 / ev-le-thu-2 (thả đèn), ev-yen-tiec (báo đề), ev-dieu-lanh / ev-le-thu-3 (hội phối đồ). No new art.
+  ev-le-xuan-2 / ev-le-thu-2 (thả đèn). (ev-yen-tiec «báo đề» / ev-dieu-lanh · ev-le-thu-3 «hội phối đồ»: REMOVED 28/11 with the Hội phối đồ contest (owner ~19:02Z «Bỏ thi mặc đồ theo màu gì đó đi»; review/dress-contest-off).) No new art.
 
 ## OWNER POINTS 14/11 (fold-layout) — checklist (✔ = verified in screenshots dev/shots/fold-layout/ at 686x880@2.2 + 1180x820@2)
 | time | point | component | status |
@@ -4203,7 +4203,7 @@ never a private item card. Reuses §54.1 kitItemInfo (picture, name, grade), §5
 |---|---|
 | Phẩm | grade word in the KIT_GRADE colour (works: tier + "(N phần)") |
 | Loại | kind · slot: "Trâm cài · cài tóc", "Y phục · mặc", "Trang sức · đeo tay", "Vải vóc · may áo", "Tác phẩm tự tay · Thêu", "Mạng che mặt · che mặt" |
-| Hợp đề | theme tags: Hội phối đồ đề (jts TS_THEME: Thanh nhã · Phú quý · Hương sắc) + an item's own `th` list (future dress-contest themes) |
+| ~~Hợp đề~~ | REMOVED 28/11 with the Hội phối đồ contest (owner ~19:02Z «Bỏ thi mặc đồ theo màu gì đó đi»; review/dress-contest-off): the row is gone from kitItemDetailRows (dress-contest-off.js checks it stays gone) |
 | Được / Mất | the effects (jinv kitItemLists / jwdinv wdItemLists — the old builders, now lists) |
 | Xa xỉ | wearables of the player: "món này N · Bên mình A → B · hạn mức phẩm ta M"; B over M → red "…: quá hạn mức". `BAL.itd.allow=false` hides the allowance (owner 08:10Z rule) |
 | Lai lịch | origin / giver: "Hoàng hậu ban", "X tặng", "Nội vụ phủ cấp…", "tự tay ta làm" |
