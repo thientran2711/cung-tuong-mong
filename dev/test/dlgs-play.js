@@ -143,7 +143,8 @@ let fail=0,pass=0;const ok=(c,m)=>{if(c)pass++;else fail++;if(!c||process.env.V)
    if(e.playing||e.scene){const t0=Date.now();e.anim=await g.evaluate(()=>{const L=document.querySelector('.kscn');return L?L.getAnimations().map(a=>a.playState+":"+Math.round(a.currentTime)):null});
     await g.waitForFunction(()=>!DLGS.playing,null,{timeout:15000,polling:100}).catch(()=>{});e.stuckMs=Date.now()-t0}
    ok(!e.scene&&e.modal&&e.dlg&&e.opts>=2&&!e.playing,`${dev} ${id}: after the last line the card shows with its choices ${JSON.stringify(e)}`);
-   if(k<NSHOT)await p.screenshot({path:path.join(OUT,`dlgs-${k}-card-${dev}.png`)});
+   /* the shot is for eyes: let LIVE's screen-change veil (#kveil, KIT §97 — the card's event picture is still coming from the CDN) lift first (≤ BAL.kscrv.cap) */
+   if(k<NSHOT){await g.waitForFunction(()=>{const v=document.getElementById('kveil');return !v||v.hidden},null,{timeout:12000,polling:100}).catch(()=>{});await p.screenshot({path:path.join(OUT,`dlgs-${k}-card-${dev}.png`)})}
    await g.evaluate(()=>{showModal()});await g.waitForTimeout(200);const again=await g.evaluate(()=>!!document.querySelector('.kscn:not(.kring)'));ok(!again,`${dev} ${id}: the scene never plays twice`);
    await g.evaluate(()=>{Q.length=0;showModal()});k++}
   ok(errs.length===0,`${dev} no page errors ${JSON.stringify(errs.slice(0,3))}`);await ctx.close()}
