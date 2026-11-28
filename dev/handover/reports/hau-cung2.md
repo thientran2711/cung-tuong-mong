@@ -37,3 +37,7 @@ Gate dev/test/wx-garden-acts.js (12 cases: real dialogs dhNotice / dhPick(back 1
 | MUTATE −(dlg real-act rule) | FAIL 3 | — |
 | MUTATE −WX_UI | FAIL 1 | — |
 one-core-guard PASS; ag-wx ALL 6 PASS. Looked: Fold «Đeo «Tuệ nhãn»» in Ngự hoa viên, giông tố — LIVE every option carries the «!» Kèm chip; fix: none on the 3 bonus picks. Residual (LIVE, not weather): «Quay lại» still shows a «!» chip (opts reader), unchanged.
+
+## ROLLOVER (28/11 ~19:18Z, ctx 31 % ≥ START 4 % + 25 %) → HAU-CUNG3
+Open: (a) review/wx-garden-acts 8e1f09c3 at RV-195 (await verdict; restack on LIVE if it moves: merge origin/main, rebuild, rerun dev/test/wx-garden-acts.js Fold+iPad). (b) NEW JOB from MAIN 191 19:16Z (verbatim): «play-stopper hunt on LIVE b9ec6aa2 — one full life Fold 755×1000 + one iPad 1180×820, newest build; look for softlock / dead or covered button / JS error / notice hidden / life ending with no warning. Fix what is in your area (Hậu cung, gift, garden, weather), RV READY → RV-195; others: one line «FOR MAIN 191 PLAYSTOP» in MAIN_STATUS + tell me.» Harness: dev/test/robot-rt.js (robot real taps; Foreman E uses it) — note it does not drive the item ring (kitRingItem): a picker ring = tap the bright item, then the act button; the hidden #modal grid under the ring is NOT a game fault (see JOB 2).
+Worktrees: /home/user/wt/hc2 (branch review/wx-garden-acts), /home/user/wt/hc2-live (LIVE detached), /home/user/wt/hc2-ho (handover sparse). Scratch tests /tmp/claude-0/hc2/.
