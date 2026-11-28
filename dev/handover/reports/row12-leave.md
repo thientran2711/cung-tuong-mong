@@ -185,3 +185,44 @@ Ancestry: aecbc267 IS an ancestor of 0654c1cc (so psl4 57f6e2c4 content is insid
 | own shots Fold 755x1000 + iPad 1180x820 (scratch, not uploaded; looked at 3×) | fall card (3 tiers, Tùy duyên / Vững, Bạc 20 / 150) OK, no overflow, 0 page errors; punTier card «tội nang» (FAIL 3); srvLaundry card empty-option box (FAIL 4) |
 Not run after the FAIL was clear (the r3 rv runs them all on the final sha): accw ×3 / MUTATE / LIVE, punish-tier, punish-wit, charge-smoke/taps, dup-piece-scan, leave-palace, one-core-guard, q-softlock alone, oldsave-r1, quickcheck ALONE, «Phế» seal on cấm túc nhẹ on LIVE (item 10, unverified). r3 must also merge LIVE 8a30664e (built files only conflict).
 Shots: scratch only, deleted with this verdict (nothing on the CDN, nothing to wipe).
+
+## r3 (B FIXER ROW 12 leave r3, session_01N1tNP4aRxWePPt3XzDdaaU, opus; START_CTX ~3 %; depth 4) — 11/28/2026
+PRIORITY #1 CHECK ('row12|accw|chPunish|framed|srvBeat|punPlus|warning before punishment|OD L2531'): OD L2531 (25/11 ~23:33Z) + row 12 WORKLIST_OPEN | main LIVE 7d7c6886 (⊃ 8a30664e) | review/* row12-leave-r2 0654c1cc (FAIL, «## REVIEW r2») → review/row12-leave-r3 | claims B-ROW12 r3 FIXER = this session.
+KIT CHECK: reuses pushDil / PEND standard dialog (card-flip options) + j67 «tốn · được» line + Tốn row + pv() figure + oddsCl words + kitNotice; the «no way out» answer is a plain standard option «Cúi đầu chờ ngày ấy» (the j42 «Cúi đầu thưa tên» kind) — no new kit part, no KIT REQUEST.
+Base: review/row12-leave-r2 0654c1cc + merge LIVE origin/main 7d7c6886 (⊃ 8a30664e; only index.html / sw.js conflicted, rebuilt).
+
+### What changed (rv r2 FAIL 1–4, each as a family)
+1. **No penalty split (FAIL 1 + family).** `chPunish` and `framed` are now gate cores (the OUTERMOST penalty entries): a held chPunish holds its jcharge extras (Ức hiếp bồi thường, Mua chuộc dismissals) and its notice rows; a held framed holds its Danh / Sủng (with a framer named, jtruth's «Bị vu oan» defence card stays the warning). `chPunish(t,c,why,by,x)` takes an optional weight so «Nhẹ · Nhận tội trước» goes through the SAME entry one step lighter (extras kept). Family: the widened scan found 14 more sites writing Danh / Sủng on the same person just before a core (j8 vượt phẩm / search / birth omen, j92 ×6, jdress, jshelf, j13 giả bệnh, j4 story, jmen, jreign) → new shared `punPlus(p,fx,()=>core)` (jpun fallback; jaccw: fx held into the core's record and paid when it fires / on Nhẹ; paid just before the core when it falls now; the card names it). `__awoff` removed from charge-followups + charge-trinh-punish: they now assert «held whole first (no bạc paid, no rows)» then fire the record and check the rows.
+2. **Servant life (FAIL 2).** j42 srvMoodEvent «beat» → new core `srvBeat(why,n,mid)` (BAL.accw.beat {n:20,d:20,r:15}; Sức cạn → death inside the core); betrayFind «dìm xuống giếng» → `srvKill`. accw-scan widened: (D) EVERY die()/kill() with a reason is classed — punishment words (dìm, giếng, trượng, đánh đòn, sai người, ban chết …) must be inside a core or reasoned (4 her own servant card options naming the risk, 1 witness murder); a beating (Sức − next to trượng / đòn) outside a core FAILs; (E) a core call with a same-person Danh/Sủng/bạc/Sức write just before it FAILs unless punPlus / inside a core / her own card or act (reasoned).
+3. **Matter words (FAIL 3).** awWhy reads each core's own reason argument (AWWHY table: punTier → A[2], chPunish → A[2], framed → A[1] …). accw.test asserts every held card: no tier key (nhe/vua/nang/tu), no «xét tội <sentence>», no undefined/NaN.
+4. **No empty fallback (FAIL 4).** A held core with no tier option gets one plain standard option «Cúi đầu chờ ngày ấy / ngày xét» (được: biết trước ngày ấy, kịp thu xếp việc riêng). Servant cores say a whole sentence: «Tin dữ: <what the master does>. Trong N buổi tới, ngươi <penalty>.» and get «Nhẹ · Quỳ xin giảm tội» where a lighter step exists (srvBeat half the strokes, srvLaundry half the weeks, srvKill → Tân giả khố; BAL.accw.srvLite 2).
+
+### LAW 11 family — before / after (dev/test/accw-scan.js run on each build)
+| check | r2 0654c1cc | r3 |
+|---|---|---|
+| gate cores wrapped | 11 (no chPunish / framed / srvBeat) | 14 |
+| core call sites → gate | 169 | 171 |
+| die() with punishment words outside a core / unreasoned | 2 (j42:301 betrayFind dìm giếng, j42:330 đánh trượng đến chết) | 0 (9 → in a core / reasoned) |
+| beating outside a core | 1 (j42:329 srvMoodEvent) | 0 |
+| penalty split (same-person write before a core) | 14 split + framed/chPunish extras | 0 (18 sites reasoned: punPlus / inside a core / her own act) |
+| scan result | **FAIL 20** | **PASS** |
+| accw-fuzz unwarned writes (consort 2×300 buổi + servant 4×300 buổi, NPC accusations every 15 buổi) | — (r2 rv fuzz: «Bị đánh đòn» 3–5×/run) | **0** (held cards 5–12 per life) · MUTATE=1 (gate off) **FAIL 2** |
+
+### Tests (this box, ONE browser process at a time)
+| test | result |
+|---|---|
+| accw.test.js (Fold) | **74/74 ×3** (+ final sha 74/74) · LIVE 7d7c6886 **FAIL 2/9** · MUTATE (BAL.accw renamed) **FAIL 2/9** |
+| accw-scan.js | PASS (171 → gate; 47/47 direct writes reasoned; die() 28, 9 punishment → 9 in a core / reasoned; split 18/18 reasoned) |
+| accw-fuzz.js 300 buổi × (2 consort + 4 servant) | PASS 0 unwarned · MUTATE=1 FAIL |
+| punish-tier Fold + iPad · punish-wit · charge-smoke · charge-taps · dup-piece-scan | ALL PASS |
+| charge-followups (no __awoff) | ALL PASS (held whole → fired: «Bồi thường» / «Người hầu bị mua» rows) |
+| charge-trinh-punish (no __awoff) | PASS 9/10 runs; 1 run FAILed «tomuu with the pieces» + «j95 plot odds 83.75 → 83.75» — random world draw (unseeded start(); odds at the clamp), no gate path in that block; LIVE run FAILs only the new «held whole first» line |
+| leave-palace.test | 135/135 |
+| one-core-guard | PASS |
+| q-softlock (alone) | PASS |
+| oldsave-r1 (LIVE 7d7c6886 save → branch) | 16 / 16 |
+| quickcheck ALONE | **FAIL** 2235 s (busy box: fuzz/test runs just before): core gate G4 q-softlock FAIL (4) — the same test on LIVE 7d7c6886 on this box FAILs 3 of 4 runs («view parked by a tab change»), branch alone FAILs 2 of 5 (timing: the person view not yet open), PASS in the suite run; perf median of 3 new/live: render 319/340 ms, tab 618/587, buổi 1744/2252, longTasks>200ms 39/52 (better than live) but longTaskMaxMs 3619 vs live 2095 (limit 3352) — one max outlier; open 2308 ms 0 errors · old save from LIVE loads + plays a buổi OK. → the rv should rerun quickcheck ALONE on a quiet box |
+Shots (scratch /home/user/wt/r12r3-shots, not uploaded; Fold 755x1000@2 + iPad 1180x820@2, looked at 3×): fall card 3 tiers (Nhẹ Tốn không / Vừa Khó lường Bạc 20 / Nặng Có cơ Bạc 150); chPunish Ức hiếp «… tội ức hiếp quấy phá … cấm túc 1 tháng, bồi bạc cho người bị hại»; punTier «sắp bị xét tội tàng trữ độc vật … giáng một bậc và đày vào lãnh cung» (no «nang»); punPlus search «…; Danh −10»; servant srvLaundry «Tin dữ: … Trong 2 buổi tới, ta bị đày xuống Tân giả khố 3 tuần» + «Nhẹ · Quỳ xin giảm tội»; chSrvEnd «Không có đường lui» + «Cúi đầu chờ ngày ấy»; no overflow, 0 page errors.
+Not changed (advisory r2, for MAIN): Vừa/Nặng prices not scaled by the held penalty; NPC victims of world roads still fall at once; j20 payCuts dead while agDOn(). Pre-existing «Phế» seal on cấm túc nhẹ not touched.
+
+SẴN SÀNG KIỂM review/row12-leave-r3 8ac4954cf4f0cbc0ffcc285fecad071438b59b88 (BIG; on LIVE 7d7c6886).
