@@ -13,7 +13,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
    for(let i=0;i<cards.length;i+=4){const grp=cards.slice(i,i+4);Q.length=0;try{$("modal").hidden=true}catch(e){}
     DOOR.card("Quét Tốn","",grp.map(a=>({n:a.n,x:optLine(a),c:a.c,hint:""})));await new Promise(r=>setTimeout(r,500));
     for(const a of grp){const btn=[...document.querySelectorAll('#modal button')].find(e=>{const k=e.querySelector('.kan');return (k?k.textContent:e.textContent).trim().startsWith(a.n)});const t=btn&&btn.querySelector('.kr-ton')?btn.querySelector('.kr-ton').textContent:'';
-     for(const k of Object.keys(a.c)){if(!(a.c[k]<0)||!LBL[k])continue;out.n++;if(!new RegExp(LBL[k]+"\\s*"+(-a.c[k])).test(t)){out.miss[LBL[k]]=(out.miss[LBL[k]]||0)+1;if(out.ex.length<8)out.ex.push(a.n+" → "+(t||"(no Tốn)"))}}}}
+     for(const k of Object.keys(a.c)){if(!(a.c[k]<0)||!LBL[k])continue;out.n++;if(!new RegExp(LBL[k]+"\\s*"+(k==="sung"&&typeof sgNow==="function"?-sgNow(a.c[k]):-a.c[k])+"(?!\\d)")/* RV-193: Sủng is shown AND charged through sg() (trait nồng nảy ×1.3) */.test(t)){out.miss[LBL[k]]=(out.miss[LBL[k]]||0)+1;if(out.ex.length<8)out.ex.push(a.n+" → "+(t||"(no Tốn)"))}}}}
    Q.length=0;try{$("modal").hidden=true}catch(e){}S.ill=null;return out});
   md+=`| ${name} | ${R.n} | ${Object.entries(R.miss).map(([k,v])=>k+" "+v).join(" · ")||"0"} | ${R.ex.join(" ; ")||"—"} |\n`;await p.close()}
  md='| device | priced stats checked | missing on the Tốn row | examples |\n|---|---|---|---|\n'+md;console.log(md);if(OUTF)fs.writeFileSync(OUTF,md);await b.close()})();
