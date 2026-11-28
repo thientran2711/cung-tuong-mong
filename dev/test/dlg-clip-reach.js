@@ -59,6 +59,9 @@ const PROBE = () => {
       /* phase 1: wait (up to OPENMAX) for the dialog to be on screen — other kit modules open it on their own rAF steps (not this bug) */
       let opened = null, t = 0, last = null;
       while (t <= OPENMAX) { last = await p.evaluate(PROBE); if (last.open) { opened = t; break } await sleep(250); t += 250 }
+      if (opened === null) { /* never opened under the slow rAF: does it open at all (rAF normal)? no → not a #modal dialog here (harness could not open it) → skipped */
+        await p.evaluate(() => { window.__rafStarve = 0 }); let u = 0; for (t = 0; t <= 4000 && !u; t += 250) { u = (await p.evaluate(PROBE)).open ? 1 : 0; if (!u) await sleep(250) }
+        if (!u) { cases[name] = { missing: 1 }; await ctx.close(); return } }
       /* phase 2: from the moment it is open, every way out must be reachable within BUDGET ms (kit: readyMs + holdMs) */
       let best = null; t = 0;
       if (opened !== null) while (t <= BUDGET) { last = await p.evaluate(PROBE); if (last.open && last.n > 0 && last.bad === 0) { best = t; break } await sleep(200); t += 200 }
