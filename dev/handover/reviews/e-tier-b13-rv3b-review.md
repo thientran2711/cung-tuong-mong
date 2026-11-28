@@ -1,4 +1,4 @@
-# E-TIER-B13-RV3B — BIG review of review/e-tier-b13 batch 3b (delta 31f91836..e3c1f982) — **FAIL** (5 fixes)
+# E-TIER-B13-RV3B — BIG review of review/e-tier-b13 batch 3b (delta 31f91836..e3c1f982) — FAIL (5 fixes) → delta 055ee5f0 **PASS** (see the end)
 depth 4 · START_CTX ≈ 3 % (used_tokens read 0; own estimate) · reviewer E-TIER-B13-RV3B session_01DgYSWpnmuF9tYPent3ayoL for FOREMAN E C12
 PRIORITY #1 CHECK ('tier.prep|Hầu chuyện|Ghi tên dâng|night1|vnight|j71x|rivalNight'): OD 27/11 ~00:46Z law 2 + FOREMAN E C11 rulings 28/11 10:25Z / 11:48Z | main LIVE 8a1a71de (old 5-way prep j75, 4-topic night1, 3× «Ghi tên dâng») | review/* e-tier-b13 e3c1f982 (scope), e-tier-b13-rv3-m 48a33cb7 (batch 3 merge, RV3) | claims E-TIER-B13c done, no other reviewer on 3b.
 KIT CHECK: reuses the kit event frame / VIỆC card hand + kit option cards (kitRiskOpt odds word, Tốn/Được rows); no UI part added or changed (dev/kit/KIT_CHECKLIST.md). kit-std-scan on the merge: total 6 (X06 4 · X08 2) = the batch-3b report's figure, baseline file 28.
@@ -49,3 +49,17 @@ KIT CHECK: reuses the kit event frame / VIỆC card hand + kit option cards (kit
 - C53 vlget KEEP agreed (different costs/results).
 - The «Hầu chuyện» card row shows «Sủng +» without the number (kit card row compaction; the full x line has «Sủng +6, Ân tình +9»): the same kit row as every one-way VIỆC card on LIVE — not this branch.
 - After the fixes: re-merge LIVE, rerun tier-b13-b3b + mutants A/B/C, quickcheck, emotion-acts-2, law 12 shots of the prep card.
+
+## DELTA RE-REVIEW (28/11 ~15:30Z) — review/e-tier-b13 055ee5f0 (E-TIER-B13d: d6be1dab fixes + merge LIVE 42b55b80) — **PASS**
+PRIORITY #1 CHECK ('tier.prep|prepJb|rivalNight|Tập trước'): RV3B FAIL list above | main LIVE 42b55b80 (⊂ 055ee5f0) | review/* e-tier-b13 055ee5f0, e-tier-b13-rv3-m c89c1d7f | claims E-TIER-B13d (fixer, done).
+KIT CHECK: same kit VIỆC card hand + kit option cards; no UI part touched by the delta.
+**Lander takes 055ee5f0** (LIVE 42b55b80 is its ancestor; merge-tree onto review/e-tier-b13-rv3-m c89c1d7f = index.html + sw.js only, built files). 055ee5f0's merge: conflicts index.html + sw.js rebuilt (build_site.sh here → only the window.CTM_BI build line differs), assets.json = LIVE, dev/test/emotion-acts-2.js = byte-identical to my 3806760f resolution; vs a fresh `git merge-tree d6be1dab LIVE` the tree differs only in those 3 conflict files.
+| fix | code (read) | proof |
+|---|---|---|
+| 1 law 2 «Tập trước» = VỪA | j75 PEND.prep: thành TP.q[1], hỏng TP.q[0], Sức TP.suc; card x, log and NPC road the same | gate «Tập trước = VỪA at every art level 1..5» ✓; mutant H (thành = TP.q[2]) → 2 FAIL ✓; probe: thành +1 = Điểm trang (+3 jewellery) |
+| 2 law 1 NPC ladder | rivalNight: NẶNG bạc → VỪA bạc → VỪA Sức road → NHẸ rest + BAL.eff.j75.sucFx | gate 8 NPC rung cases = her card ✓; mutant G (VỪA bạc → q[2]) → 2 FAIL ✓; own probe: bạc 20 → −15, bạc 8 → −5, bạc 2/Sức 50 → Sức −5, Sức 10 → rest Sức +3 |
+| 3 law 4 one formula | prepJb(p) in jbal.js reading BAL.tier.prep.jb {min,base,per}; sucMin 30 and odds base BAL.odb.j75.odOP in BAL | gate «prepJb her = NPC» ✓; mutant J (NPC without prepJb) → 1 FAIL ✓; one-core guard/text/bind/text-rule/khac PASS |
+| 4 law 14 | the old j8.js PEND.prep is deleted; `git grep 'PEND.prep\s*='` = j75 only | ✓ |
+| 5 gate | strictly rising ladder, card cost/result, Tập trước per art level, NPC rungs, prepJb parity, j71x cases with odds 5/95/5 … | mutant B (bac [0,15,5]) → 5 FAIL ✓; A (+jb only NHẸ) → 1 FAIL ✓; G/H/J above ✓ |
+Other checks on 055ee5f0: tier-b13-b3b ALL PASS (33 ok) · time-spill PASS · emotion-acts-2 (Fold): only «kinds» fails (= LIVE) · old saves from LIVE 42b55b80 with a pending prep / night1 card, Fold + iPad: every way taps → night1 / night2, 0 page errors · law 12 shots of the prep card, Fold 755×1000 + iPad 1180×820, looked at 3×: no overflow, same layout as round 1 · button-crawl run alone: **PASS** (107 taps, 0 faults, 0 dead, 620 s).
+Open TICKETS (not FAIL): NPC jb = 0 without worn pieces (law 6c data gap, worker); her prep odds type `(b.l||0)*8` where NPCs read artOE (LIVE-own, fixer's ticket).
