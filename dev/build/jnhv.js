@@ -165,7 +165,7 @@ function layout(re){if(!CUR||!L)return;const D0=geo();if(D0.H<80||D0.W<80){/* th
  const span=D.x1-D.x0,need=G.reduce((s,g)=>s+g.wU,0);let fh=D.fh;const gapMin=12;if(need*fh+gapMin*(G.length+1)>span)fh=Math.max(D.H*.34,(span-gapMin*(G.length+1))/need);CUR.fh=fh;
  const gap=(span-need*fh)/(G.length+1);let x=D.x0+gap;
  G.forEach(g=>{const cx=x+g.wU*fh/2;g.cx=cx;g.top=1e9;g.P.forEach(p=>{const m=p.m,h=fh*p.s,w=h*m.w0,mx=cx+(p.ux-g.cU)*fh;m.x=mx-w/2;m.y=D.feet-h;m.w=w;m.h=h;m.z=p.z;m.g=g;
-   const t=`translate(${m.x}px,${m.y}px)`;Object.assign(m.el.style,{width:w+"px",height:h+"px",zIndex:String(10+p.z)});if(!(SELM===m||(SEL===g&&SELM))){m.el.style.transform=t;plateS(m,1)}m.el.__t=t;m.img.style.transform=p.flip?"scaleX(-1)":"";g.top=Math.min(g.top,m.y)});
+   const t=`translate(${m.x}px,${m.y}px)`;/* LRM8: a re-layout while she has stepped out keeps the speaker in front (z 30) and her followers (z 29), as stepOut set them — it reset them to 10+z while their step-out place stayed (the speaker drawn behind bystanders) */Object.assign(m.el.style,{width:w+"px",height:h+"px",zIndex:SELM===m?"30":(SEL===g&&SELM&&SELM.g===g)?"29":String(10+p.z)});if(!(SELM===m||(SEL===g&&SELM))){m.el.style.transform=t;plateS(m,1)}m.el.__t=t;m.img.style.transform=p.flip?"scaleX(-1)":"";g.top=Math.min(g.top,m.y)});
   x+=g.wU*fh+gap;capPut(g)});
  bgPut();/* LRM6: a re-layout (resize) put the bystanders back on their slots — while the board is up they yield again */G.forEach(g=>g.P.forEach(p=>{if(p.m)p.m.yd=null}));if(KP&&SELM&&liveM(SELM)){try{yieldFaces(SELM)}catch(e){}}tagsFix()}
 function tamPut(){try{if(!L)return;let e=L.querySelector(".nhv-tam");if(CUR&&CUR.tam&&typeof kitTam==="function"){if(!e){e=document.createElement("div");e.className="nhv-tam";e.innerHTML=kitTam(true);L.appendChild(e)}}else if(e)e.remove()}catch(x){}}
@@ -266,14 +266,19 @@ function yieldFaces(m,n){if(!CUR||!liveM(m)||!KP||!AB().face)return;/* BAL.area.
      at the floor's left end, over a bystander left in place — Fold Ngự đạo) */
   const fh=Q.some(q=>hit(faceOf(q,0,1)));if(fh||Q.some(q=>ovS(q))){Q.fh=fh;Y.push(Q)}else{Q.forEach(q=>{occ.push(span(q,1));if(q.yd){q.yd=null;plateS(q,1);an(q.el,[{transform:q.el.__t}],{duration:still()?1:320})}})}});
  /* nearest the board first (it has the least way to go) */Y.sort((a,b)=>(b.fh?1:0)-(a.fh?1:0)||Math.max(...b.map(q=>q.x))-Math.max(...a.map(q=>q.x)));/* LRM7: face-hit groups take the free floor FIRST, overlap-only groups after (an overlap-only group took the only gap → Fold Đình cờ Emperor stayed behind the board) */
+ /* LRM8: a person who stays where she stands — but a group placed before her may already stand on her spot (it did not count her: she was still to yield → Fold Thủy tạ «fol / Người lạ» 7 px):
+    then she steps back about her own feet (smaller) until her body crosses no one already placed (people never cross), never below BAL.area.faceMin */
+ const stay=q=>{const cr=s=>{const w=q.w*s,b=body(q.x+(q.w-w)/2,w);return occ.some(o=>Math.min(b.r,o.r)-Math.max(b.l,o.l)>1)};let s=1;while(cr(s)&&s>sMin+1e-6)s=+(s-.04).toFixed(2);
+  if(s<1){const w=q.w*s;occ.push(body(q.x+(q.w-w)/2,w));q.yd={T:q.x,s};plateS(q,s);an(q.el,[{transform:`translate(${q.x}px,${q.y}px) scale(${s.toFixed(3)})`}],{duration:still()?1:420});return}
+  occ.push(span(q,1));if(q.yd){q.yd=null;plateS(q,1);an(q.el,[{transform:q.el.__t}],{duration:still()?1:320})}};
  const place=Q=>{const l0=Math.min(...Q.map(q=>q.x+q.w*.22)),r0=Math.max(...Q.map(q=>q.x+q.w*.78)),Wg=r0-l0;let pl=null,s=1;
   const ext=s=>{const c=Q.map(q=>(q.x+q.w/2-l0)*s);return{a:Math.min(...Q.map((q,i)=>c[i]-he(q,s))),b:Math.max(...Q.map((q,i)=>c[i]+he(q,s)))}},R0=Math.max(...Q.map(q=>span(q,1).r));let E=ext(1);
   for(PW=1;PW>=0&&pl==null;PW--)/* LRM7: plates clear first; if no free floor fits them at any size, bodies only (faces clear of the board come before a plate edge) */for(s=1;s>=sMin-1e-6&&pl==null;s=+(s-.05).toFixed(2)){E=ext(s);const w=E.b-E.a;const O=occ.filter(o=>o.r>6&&o.l<lim).sort((a,b)=>a.l-b.l);let a=6;const gaps=[];O.forEach(o=>{if(o.l-3>a)gaps.push([a,o.l-3]);a=Math.max(a,o.r+3)});if(lim>a)gaps.push([a,lim]);
    for(let i=gaps.length-1;i>=0;i--){const [gl,gr]=gaps[i];if(gr-gl>=w){const rr=Math.min(gr,Math.max(R0,gl+w));pl=rr-E.b;break}}if(pl!=null)break}PW=1;
   let up=(1-s)*(AB().faceRise||0)*CUR.D.H;/* further back = smaller AND standing higher on the floor (BAL.area.faceRise), never a doll on the front line */
   if(pl==null&&Q.length>1){/* LRM7: the whole group fits no free floor (Fold Thủy tạ: 84.5 px wanted, 83 px gap) → each person finds her own place (a face-hit or crossing one moves, the others stay) */
-   Q.forEach(q=>{const one=[q];one.fh=hit(faceOf(q,0,1));if(one.fh||ovS(q))place(one);else{occ.push(span(q,1));if(q.yd){q.yd=null;plateS(q,1);an(q.el,[{transform:q.el.__t}],{duration:still()?1:320})}}});return}
-  if(pl==null){if(!Q.fh){/* LRM7: overlap-only and no free floor → stays where she stands (no move) */Q.forEach(q=>{occ.push(span(q,1));if(q.yd){q.yd=null;plateS(q,1);an(q.el,[{transform:q.el.__t}],{duration:still()?1:320})}});return}
+   /* LRM8: the members who stay are on the floor FIRST, then the moving ones look for a gap (moved first, Quý phi Nghiêm Hàn landed on her own staying follower — Fold Thủy tạ 2 px) */const mv=[];Q.forEach(q=>{const one=[q];one.fh=hit(faceOf(q,0,1));if(one.fh||ovS(q))mv.push(one);else stay(q)});mv.forEach(place);return}
+  if(pl==null){if(!Q.fh){/* LRM7: overlap-only and no free floor → stays where she stands (no move) */Q.forEach(stay);return}
    /* LRM7: no free floor for a face-hit group → each figure steps back about her OWN feet (the same box faceOf(q,0,s) the face check reads), faces clear of the board */
    const crossAt=s=>Q.some(q=>{const w=q.w*s,b=body(q.x+(q.w-w)/2,w);return occ.some(o=>Math.min(b.r,o.r)-Math.max(b.l,o.l)>1)});/* LRM7: also smaller until her body crosses no one already placed (people never cross) */
    s=1;while((Q.some(q=>hit(faceOf(q,0,s)))||crossAt(s))&&s>sMin+1e-6)s=+(s-.04).toFixed(2);

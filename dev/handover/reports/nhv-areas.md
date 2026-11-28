@@ -70,3 +70,24 @@ Grep `unknown-fig | .ksil | j59sil | j59unkSrc(` in dev/build/j*.js:
 - Seen but outside jnhv: the «Buổi chiều» curtain (LIVE curtain() over the place painting) and kitFocus's blurred backdrop use the place painting `ngu-hoa-vien`, not the area painting (kit family).
 
 ~92% xong / ~80% chơi được (Ngự hoa viên khu vườn).
+
+## LRM8 (session_01Rc5AsJkM2D2QUEQz6uUx4W, 28/11) — r4 on LIVE 5fc4bc79
+PRIORITY #1 CHECK: land-remerge «LAND-REMERGE-7» OPEN (a)/(b) | main LIVE 5fc4bc79 | review/nhv-areas-lrm6-wip d9bddc97 | claims LRM7 → LRM8.
+KIT CHECK: reuses kitTagKeepIn (§93.5b, own-scale K-TAG-OWNSCALE 4f752a6c, test dev/test/kit/tag-ownscale.js PASS), kitPick + kitPick.postBox (§98.1), figFor (§95.4). No new kit part.
+- Merge LIVE 5fc4bc79 (built-only conflicts, index.html/sw.js rebuilt, assets.json = LIVE; MODGATE = LIVE + jnhv.js; 0 deletions).
+- (a) LRM7 Fold Thủy tạ crossings (2 px / 7 px): two holes in jnhv yieldFaces, found by reading the code (the drifting life no longer reproduces the case on LIVE 5fc4bc79 nor on the rebuilt LRM7 life):
+  1. per-person split: the moving members were placed BEFORE the staying members of the same group were on the floor (occ) → a mover could land on her own staying follower. Now stayers first, movers after.
+  2. a group placed earlier never counted a later group that ends up staying where it stands (overlap-only with no gap, or a split stayer) → `stay(q)`: a stayer whose body crosses someone already placed steps back about her own feet (smaller) until she crosses no one (≥ BAL.area.faceMin).
+- NEW (found by the FACE family on the rebuilt life): NHV.layout() during a step-out reset the speaker's z to 10+z (and her followers') while their step-out place stayed → the speaker could be drawn behind bystanders, and the scan counted her as a bystander («FACE-COVERED Hoàng hậu Hứa Thải Vi» 7 % BEFORE / 4 % with (a) only). layout keeps z 30 / 29 for the stepped-out group.
+- NEW test dev/test/nhv/yield-fuzz.js (seeded, both devices, every area, first/last group as speaker): moves every bystander group by a random offset (BIAS, PACK=1 packed side by side) and re-runs the board's yield; checks OVERLAP + FACE rules. NOYIELD=1 sensitivity: 8 crossings + 27 faces in 48 trials (the test bites).
+| run (life2 = mklife KSEED=4 on eaa84645, life4 = mklife KSEED=4 on 188c1da7) | BEFORE 188c1da7 | AFTER |
+|---|---|---|
+| plate-edge-scan life2: OVERLAP · FACE · plates off · size off | 0 · 1 (z reset) · 0/255 · 0 | 0 · 0 · 0/270 · 0 (KK60 idem 0 changed) |
+| plate-edge-scan life4 | 0 · 0 · 0/243 · 0 | 0 · 0 · 0/256 · 0 |
+| yield-fuzz BIAS (180 + 240 trials) | PASS | PASS |
+| yield-fuzz PACK (180 + 240 trials; 280 + 343 yields) | PASS | PASS (295 + 344 yields) |
+| yield-fuzz NOYIELD=1 PACK (sensitivity, 48 trials) | 8 crossing · 27 face | – |
+| area-test life2 · life4 | – | 69/69 (a first run 63/64 = clock moved mid-test, stamp 1/3/0/1→1/3/0/2) · 55/55 |
+| tag-ownscale.js | – | PASS |
+(a)-only build showed the z-reset face 4 %; gone with the z fix.
+- (b) for RV: «plate yielded 17–32 % behind the speaker's stepped-out follower» stays listed as design (PLATE-COVER «by follower/speaker group»: 3–7 per life). Cause = LRM5 stepOut puts the follower row at the floor's left end; not changed here.
