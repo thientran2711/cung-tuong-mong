@@ -857,3 +857,4 @@ D-PS-rank (flight play-stopper hunt, D area rank) | review/d-ps-rank | FOREMAN D
 D-PS-gift (flight play-stopper hunt, D area gift) | review/d-ps-gift | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izG7fhu2EhY1mGVtKAn | RUNNING | 28/11 18:50Z
 D-PS-oan (flight play-stopper hunt, D area oan) | review/d-ps-oan | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izBpSk9ESQNqimAGDiD | RUNNING | 28/11 18:50Z
 D-FAMILY-GIFT-FIX (one-core roll(50) + d19-gift; dropped from LR-RULES-3 unit D) | review/d-family-gift-fix | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izEj2uB8dbtRoKjZJK3 | RUNNING | 28/11 18:50Z
+B-ROW26 DELTA RV (review/row26-talk-r3 385d8ec5, 3 hand-merged hunks; briefs/b-row26-talk-r3-delta-review.md) | review/row26-talk-r3 | (opening) | RUNNING | 28/11 19:45Z (Foreman B ROOT 3 child 5)
