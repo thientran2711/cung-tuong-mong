@@ -285,6 +285,9 @@ async function play(p) {
      Before: a life started on a harness without build0 (pre-pin, e.g. s14 b300) was restored on LIVE github.io, then the reload's boot() pinned it to
      127.0.0.1:<port> → another origin, «save 0 chars», Chọn sổ showed only «Bắt đầu kiếp mới». Now: restore → reload → boot (may pin) → if the origin moved,
      restore again on the new origin → reload; then the game's save key must hold the ckpt's save, else a clear line + harness bug (never a silent new life). */
+  /* A-COOP #5 coop1j room g (11/28): a co-op ckpt holds NO game save (hclh-save-*) but ~28 other keys incl. the co-op seat/room state; writing them back
+     on resume rolled the seat to the ckpt moment (host «Việc khó xử» came back after every runner restart = harness-made SAVE REWIND). No save in the ckpt → restore nothing. */
+  if (ck && ck.ls && !Object.keys(ck.ls).some(k => /^hclh-save/.test(k) && String(ck.ls[k]).length > 0)) { console.log('RESUME: no game save in ckpt — localStorage NOT restored (' + Object.keys(ck.ls).length + ' keys kept as the page has them)'); R.harness.resumeNoRestore = (R.harness.resumeNoRestore || 0) + 1; ck.ls = null }
   if (ck && ck.ls) { const put = async () => { const o = await p.evaluate(ls => { for (const [k, v] of Object.entries(ls)) localStorage.setItem(k, v); return location.origin }, ck.ls); return o };
     const want = Object.entries(ck.ls).filter(([k]) => /^hclh-save/.test(k)).reduce((m, [, v]) => Math.max(m, String(v).length), 0);
     let o1 = await put(); await p.reload({ waitUntil: 'load' }); await boot(); let o2 = await p.evaluate(() => location.origin);
