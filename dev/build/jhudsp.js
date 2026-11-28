@@ -25,6 +25,10 @@
  /* the slot's tap = the EXISTING promotion info (jts tsPromoPanel: the «Xét phẩm» box, conditions she still lacks); no panel of its own. Same guard as the «Xét phẩm» chip tap (jts) */
  window.hudSacphongTap=function(e){try{if(e){e.stopPropagation();e.preventDefault()}const md=document.getElementById("modal");if(md&&!md.hidden)return false;
   if(typeof tsPromoPanel!=="function"||(typeof tsBoxOn==="function"&&!tsBoxOn()))return false;tsPromoPanel(false);return true}catch(x){console.error("hudSacphongTap",x);return false}};
+ /* rv197: the slot's width samples (KIT §32.1s one width per device): the widest the data can give — the longest gap = quốc tang (BAL.promoR.mourn)
+    + one longest kỳ gap on each side (BAL.promoR.ky.gapMax), in tuần (law 4, all from BAL) */
+ window.kitHudSlotSamples=function(){const R=BAL.promoR||{},M=((+R.mourn||0)+2*((R.ky&&+R.ky.gapMax)||0))*W(),v=`${M}/${M} tuần`;
+  return[["Sắc phong",v],["Đại lễ",v],["Sắc phong:","tạm hoãn"]]};
  /* KIT §32.1s kitHudSlot (KK50): the kit mounts one fixed slot at the right end of the mood row from this hook; no CSS here. Retires the §77c stage chip while it returns data (MAIN 166). */
  window.kitHudSlotHook=()=>{const t=hudSacphongText();return t?{l:t.l,v:t.v,s:t.s,tap:hudSacphongTap}:null};
 })();
