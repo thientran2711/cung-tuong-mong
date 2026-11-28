@@ -326,3 +326,89 @@ GAME (law 1, family «an NPC's target list drops HER», scan: grep target filter
 
 ## HANDOVER (worker rollover at ~30 %)
 Worktree /home/user/wt/r11, scratch /home/user/wt/r11tools (scan3.json, dir3.md). Next: verify the open notes (drop hh, maid:beside, maid elder Biếu / Hỏi chuyện vs NPC maids, up invite2 / kidGuard, follow, hh:conf), close or fix by family; then BIG rv.
+
+
+## REVIEW (B BIG RV row11-law1 = session_01N1tNP4V3Ffc1NsTGUrjVEE, opus, FRESH; depth 4; START_CTX ~3 %)
+PRIORITY #1 CHECK ('row11 law1 role-parity'): OD law 1 = OD:L33, L1534 | main none (law1-land-lrm + law1-gifts LIVE via lr-rules-r2 a96564ad) | review/* review/row11-law1 2c6b14a9 (this) | claims B-ROW11 2pyGSYRn → 445am54W.
+KIT CHECK: reuses the jrcv receiver card (kit option sheet «Lời hòa giải»), kitNotice («Tin báo»), the top stat bar; no UI changed by this branch or by r2 (no kit-std-scan needed: no CSS / HTML builder touched).
+VERDICT: PASS on r2 (every check below) — but LIVE moved to 42b55b80 during the review: r3 702fc54f = r2 merged onto it (one real conflict, jagacts3 P3C.tell) is RE-GATE PENDING (see HANDOVER); NOT land-ready yet — review/row11-law1-r2 6b2103d9e3d751c3004f8c8008b65c77a066a2f1 (on LIVE 8a30664e); review/row11-law1-r3 702fc54f4f9b7710a9f5b1d3746e731673d08f34 (on LIVE 42b55b80).
+
+### Merge onto LIVE
+merge-tree origin/main 2c6b14a9: index.html + sw.js + dev/tools/role-parity-scan.js conflicted → merged myself on review/row11-law1-r2 (0644cbef): scan = branch addT + LIVE RAWP (oan-pace-2), both kept. **assets.json: the branch's rebuild had DROPPED 83 audio entries (v 7312119ada6b; sparse worktree without audio/) — r2 takes LIVE assets.json (v 72b0ba7be7d3), the rebuild in a full tree reproduces it byte-identical.** index.html + sw.js rebuilt.
+
+### (1) Source hunks vs a96564ad
+| hunk | verdict |
+|---|---|
+| jagacts3 P3C.tell: told on, she pays Sủng via apply(+log), early return | OK (law 4: BAL.ag.par3.tell.sung; law 7 wording «kể tội ngươi với Thái hậu; ngươi bị quở trách, mất sủng»; seen on Fold: Sủng 18 → 8) |
+| jagacts3 tell target list: her included (not Hoàng hậu, rank < 7, proof + spite) | OK = her j78 button gate |
+| jagacts3 p3PetFr: her pet too | OK (ACT.petcare gate unchanged) |
+| j28 SOC.mediate ok → TW rule (twFoeOf), run = twDo → rcvAsk | OK; seen on iPad: «Lời hòa giải» receiver card to her (Nghe lời, bỏ qua / Nguôi một nửa / Từ chối / Mách lẻo với Hoàng hậu), Fold «Tin báo: Một vị Quý phi sai người sang: Lời hòa giải» |
+| tools / tests | read; see (2)–(3) |
+
+### (2) The 24 open notes + 2 direction rows, verified one by one (3 seeded role-parity runs on r2: 66 → 19 → 19 rows)
+| rows | worker note | truth (code read + runs) | action |
+|---|---|---|---|
+| cx3:hire t1–t7, hh (8) | expected to close | CLOSED (staff-room world refills npool) | trimmed |
+| cx4:illCho t1–t7, hh, up (9) | expected to close | CLOSED (greyed ways skipped; same IROUTE.cho need both sides) | trimmed |
+| up cx3:invite2, up cx4:kidGuard | TO VERIFY / probe | CLOSED | trimmed |
+| hh drop N-ONLY | TO VERIFY | CLOSED | trimmed |
+| maid maid:beside N-ONLY | TO VERIFY | CLOSED | trimmed |
+| maid cx3:staffHoi / cx3:tyGift / cx:tqGift | TO VERIFY real vs label | LABEL COLLISION: her maid-life elder card (jstaff giaoBtns «Biếu» / «Hỏi chuyện» a ma ma) read as consort keys; underneath, the elder act is PLAYER-ONLY in every role (no NPC courts an elder). Pre-existing, not this branch; an NPC road = new feature | kept, note rewritten → ticket T2 |
+| direction follow NOHER | TO VERIFY (rank-flip world) | **REAL law-1 gap**: jtwoway twFollowT / j28 SOC.follow picked from liveRivals only — an NPC never leans on HER when she sits two ranks above | **fixed on r2** (twFollowT includes her; SOC.follow.ok = !!twFollowT); law1-r2 case (4) |
+| direction hh:conf NONPC | TO VERIFY | harness: AGHHG.conf same gate (jewel + Hoàng hậu regard ≤ confHh) for every consort; consorts() includes her | none (row gone in r2 runs) |
+| NEW after the LIVE merge: harm:expose / trinhhh / trinhth ×24 | — | LIVE split-merge B1 folded them into ONE «Tố giác» (accuse via chTo) for both sides; only the ACT gate probe saw her | exempt with reason |
+| NEW: label Thủ tiêu nhân chứng / Đe dọa bịt miệng / Xóa dấu vết ×20 | — | LIVE jcover: NPC side = covNpcTurn (same covWitDo / covWipe, end of turn) | exempt with reason |
+| NEW: hh label Hoàng hậu đề cử | — | jpromob: her card = the NPC route pbTry «hh» (monthly pass) | exempt with reason |
+| NEW: apol P-RANK t2–t7 | — | on LIVE already (oan-pace-ghen report: LIVE 4cfcda61 run 1); j28 SOC.apologise needs oán ≥ «oan» level, her TW apol oán > 0 | listed → ticket T3 |
+| NEW: maid cx2:bribeSrv, up cx2:plantSrv, up cx3:hire | — | after LIVE merge, stable runs 2+3; maid-life «Mua chuộc» (j10 servAct) has no NPC-maid road; up = one-world promotion column | listed → ticket T3 |
+| direction (r2 run 1) harm:laydol / harm:pushp NOHER | — | probe world: haTargets includes her; laydol needs a stealable valuable in the TARGET's chest (loStealOk), pushp needs the target in the garden (haPlace) — same gates both ways | law1-dir-exempt with reason |
+
+### (3) OPEN_MAX
+31 was a loosened gate (21 of its 24 new rows were already closed by the harness). Lowered to the true count **19** (role-parity-open.json = exactly the 19 rows of runs 2 + 3, each with a note).
+
+### (4) LAW 11 family «NPC target list drops her» — own scan
+Scan: `.filter(...(t|x|y|m|c|o)!==S...)` in every j*.js that registers NPC acts (agReg / agRunReg / SOC / mindPick). a96564ad 23 hits → r2 21 hits (+ the follow list, which used liveRivals without S).
+| hit | kind | verdict |
+|---|---|---|
+| jagacts3 tell, p3PetFr | NPC act target lists | FIXED (branch) |
+| jtwoway twFollowT / j28 follow | NPC act target (liveRivals, no S) | FIXED (r2) |
+| j28 mediate | target rule «only her grudge» | FIXED (branch) |
+| j95:59/163/165 | NPC schedule intent (ally / avoid); her own rows «visit me» / «ambush me» beside | not a target list of a two-way act |
+| j22:105, j8:469 | who learns / who plots (doer lists) | no change |
+| j34:36, j10:186/187/204/205 | contest card / faction internals / display | no change |
+| j70:241 | HER scheme's alt list | no change |
+| jagacts3:147 par3talk | her road = jgreet (proven by worker) | no change |
+| jgreet:109/126, jmend:16, jpma:212/218, jshelf:328, jagemp:72, jagent:135/143 | third party / go-between / witness lists, or her included explicitly | no change |
+Result: no other NPC act skips her.
+
+### (5) Laws
+law 1: tell / petcare / Hòa giải / Nương theo now two-way (law1-r2 4 cases). law 2: no new choice set. law 3: tell / follow keep gain + loss (Sủng / regard). law 4: all numbers BAL (par3.tell.sung, tw.g.follow). riseCore ghen 4 vs BAL 5: NOT a fail on r2 — LIVE oan-pace-2 changed the test's want; role-parity riseCore rows PASS on r2. law 6b: real people only (targets from liveRivals + S). law 7: new text «kể tội ngươi với Thái hậu; ngươi bị quở trách, mất sủng», «nép theo ngươi» — cổ trang, no %.
+
+### (6) Ticket T1 — jagstaff hh!==S (CONFIRMED)
+jagstaff.js:74 `if(hh&&hh!==m&&hh!==S&&…)X(asOpt(s,"accuse",…,{t:hh}))`: an NPC maid never brings an accusation to HER when she is Hoàng hậu. Needs a receiver card (new) → feature freeze (law 18), not a break of an existing card. → Foreman B parking lot.
+### Ticket T2 — palace-elder courtship is player-only (jstaff giaoBtns «Biếu» / «Hỏi chuyện», st.af.me); no NPC road. Pre-existing. → parking lot (role parity).
+### Ticket T3 — LIVE role-parity rows: apol P-RANK ×6 (SOC.apologise oán ≥ «oan» vs her oán > 0: owner/MAIN to rule whether one gate), maid «Mua chuộc» (j10 servAct mua) without an NPC-maid road, up plantSrv / hire (one-world promotion column).
+
+### (7) A/B + mutation
+law1-r2: a96564ad **6 FAIL** (1,1,2,3,3,4) / r2 **ALL PASS**; MUTATE p3PetFr back to `t!==S` → **1 FAIL** (2); restored → ALL PASS.
+
+### (8) Devices (dev/index.html, CDN images on; shots looked at, then deleted)
+iPad 1180x820: «Lời hòa giải» card from Quý phi Lưu Tĩnh Thù for her grudge on Phi Thạch Uyển Thanh — 4 kit cards, tap «Nghe lời, bỏ qua» → kit preview Tốn Sức 4 · Được thiện cảm ++ · Mất oán ++ ✓. Fold 755x1000: «Tin báo» lists «Một vị Quý phi sai người sang: Lời hòa giải, trả lời trước khắc 3»; told on → Sủng 18 → 8 in the top bar. No page errors. (The NPC's twDo rolled the odds-cap soft fail in the seeded day; the card was opened through the same rcvAsk the success path calls.)
+Old save: oldsave-r1 16/16 (LIVE build save → r2: 755x1000, 1180x820, 1366x1024).
+
+### TESTS (r2 6b2103d9 unless named)
+- node dev/test/law1-r2.test.js index.html → ALL PASS (a96564ad: 6 FAIL)
+- node dev/test/law1-audit.test.js dev/index.html → law1-audit: 13/13 PASS
+- node dev/test/law1-gifts.js dev/index.html → LAW1-GIFTS PASS
+- node dev/tools/law1-dir-scan.js index.html → LAW-1 DIRECTION: rows 84 between-person acts · gaps 0
+- node dev/test/role-parity.test.js dev/index.html → ALL ok (open baseline 19 ≤ 19, no NEW gap, riseCore ok ×2, no page errors), exit 0, 25 min
+- node dev/test/oldsave-r1.js → RESULT 16 / 16
+- bash dev/tools/quickcheck.sh → QUICKCHECK PASS (open 2244 ms, old save ok, perf new/live render 268/302 · tab 580/668 · buổi 1680/1954) but CORE GATE G4 94-q-softlock FAIL (4, fold person-view rows) under the full run; the gate test ALONE (node dev/test/q-softlock.js): LIVE 8a30664e PASS and r2 PASS → load flake, not this branch (no Q / view code touched)
+- r3 702fc54f: node dev/test/law1-r2.test.js index.html → ALL PASS (only test run on r3 so far)
+
+### r3 (LIVE moved 8a30664e → 42b55b80 during the review: LC36 kit stack + LR-RULES-2 unit A)
+merge-tree: index.html / sw.js + **dev/build/jagacts3.js** (LIVE changed P3C.tell `t.rel-=X.rel` → `affAdd(t,S,-X.rel)`; resolved = LIVE line + branch's her-target lines). assets.json = LIVE; index.html + sw.js rebuilt (build_site.sh rc 0).
+
+## HANDOVER (RV rollover: context 30 % ≥ START_CTX ~3 % + 25 %; depth 4)
+Successor reviewer (opened by Foreman B): worktree /home/user/wt/rv on review/row11-law1-r3 702fc54f (or re-create sparse). Re-gate r3 on LIVE 42b55b80 ONE browser process at a time:
+law1-audit (dev/index.html), law1-gifts, `node dev/tools/law1-dir-scan.js index.html` (want gaps 0), role-parity.test.js dev/index.html (25 min; want ok ≤ 19 and no NEW gap — LIVE unit A D-MAID-ROAD / row 37 may move rows: judge each like §2, never raise OPEN_MAX without a reason per row), oldsave-r1 (needs .tmp/old.html = `git show origin/main:index.html`), quickcheck ALONE (if q-softlock fails again, run dev/test/q-softlock.js alone on LIVE and on r3). All PASS → «LAND READY review/row11-law1-r3 <sha>» line + send_message Foreman B. Tickets T1–T3 above go to Foreman B's parking lot.
