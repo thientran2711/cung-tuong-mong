@@ -214,7 +214,20 @@ function kitNumVi(n){const D=["không","một","hai","ba","bốn","năm","sáu",
  const two=x=>{if(x<10)return D[x];const t=Math.floor(x/10),u=x%10;const a=t===1?"mười":D[t]+" mươi";return u===0?a:a+" "+(u===1&&t>1?"mốt":u===5?"lăm":u===4&&t>1?"tư":D[u])};
  if(n<100)return two(n);const h=Math.floor(n/100),r=n%100;return D[h]+" trăm"+(r===0?"":r<10?" lẻ "+D[r]:" "+two(r))}
 /* the option's raw kit line (the same text its act card would read), split into labelled items */
-function kitOptModel(o){let raw="";try{raw=o&&o.j67?oddsLead(o,o.j67):(o&&o.w&&typeof optLine==="function"&&Object.keys(o.w).length)?optLine(o)/* KK56 (E-GAIN3b #5): a talk option with gains in `w` reads the line its act card draws */:typeof dilLineRaw==="function"?dilLineRaw(o):String(o&&o.x||"")}catch(e){raw=String(o&&o.x||"")}if(typeof sgTxt==="function")raw=sgTxt(raw);/* SG-CARD: the hint reads the same Sủng the card draws */
+/* K-DOLA-HINT (kit keeper KK73 28/11, MAIN 189 ruling; laws 3 / 11): an option whose line (o.x) is a PREBUILT kit card — odds meter
+   (.kodds) + rows (.kb > .kr: Tốn / Thành / Được / Bại / Mất / Kèm / Ghi chú …), e.g. the «Sai đi dò la» spy door (jwhy) — was split on « · »
+   and flattened by kaPlain: the hint read «VữngTốnmột khắc…Thành nhắm…Bại…Kèm…» (glued labels in Thành / Bại / Kèm). The rows are read back
+   into the line grammar the model parses («Tùy duyên · thành: … · hỏng: … · kèm: …»); notes / reasons / needs and the Tốn price
+   (the card shows its own price; a hint tells outcomes) are dropped; any plain text after the card is kept. A line with no kit rows is returned unchanged. */
+const KIT_ROWS_LAB={"thành":"thành","được":"thành","thắng":"thành","được ngay":"ngay","ngay":"ngay","bại":"hỏng","mất":"hỏng","hỏng":"hỏng","kèm":"kèm"};
+function kitRowsLine(raw){try{raw=String(raw||"");if(!/class="(kb|kr\b|kodds)/.test(raw)||typeof document==="undefined")return raw;
+ const t=document.createElement("template");t.innerHTML=raw;const seg=[];
+ const od=t.content.querySelector(".kodds b,.kodds [title]");if(od){const w=(od.textContent||od.getAttribute("title")||"").trim();if(w)seg.push(w)}
+ t.content.querySelectorAll(".kr").forEach(r=>{const l=((r.querySelector(":scope > .krl")||{}).textContent||"").trim().toLowerCase();const lab=KIT_ROWS_LAB[l];if(!lab)return;
+  const v=[...r.querySelectorAll(":scope > .krv .ef, :scope > .krv .kwhy")].map(e=>e.textContent.replace(/\s+/g," ").trim()).filter(Boolean);if(v.length)seg.push(lab+": "+v.join("; "))});
+ t.content.querySelectorAll(".kodds,.kb").forEach(e=>e.remove());const rest=(t.content.textContent||"").replace(/^\s*·\s*|\s*·\s*$/g,"").trim();if(rest)seg.push(rest);
+ return seg.join(" · ")}catch(e){return raw}}
+function kitOptModel(o){let raw="";try{raw=o&&o.j67?oddsLead(o,o.j67):(o&&o.w&&typeof optLine==="function"&&Object.keys(o.w).length)?optLine(o)/* KK56 (E-GAIN3b #5): a talk option with gains in `w` reads the line its act card draws */:typeof dilLineRaw==="function"?dilLineRaw(o):String(o&&o.x||"")}catch(e){raw=String(o&&o.x||"")}const raw0=raw;raw=kitRowsLine(raw);const pre=raw!==raw0;if(typeof sgTxt==="function")raw=sgTxt(raw);/* SG-CARD: the hint reads the same Sủng the card draws */
  raw=raw.replace(/(nàng |hắn )?thù -(\d+)/g,(m,p,n)=>`${p||""}oán ta +${spSee("oan",+n)}`);
  const M={odds:"",items:[],notes:[]};let lab="";
  for(const s0 of raw.split(/ · (?![^<]*>)/)){const s=kaPlain(s0);if(!s)continue;
@@ -226,7 +239,15 @@ function kitOptModel(o){let raw="";try{raw=o&&o.j67?oddsLead(o,o.j67):(o&&o.w&&t
   if(cont&&(lab==="hỏng"||lab==="kèm")&&!/\d/.test(body)&&/^(ngài |an toàn$)/i.test(body)){M.notes.push(body);continue}/* K-OPT-KEM: ONLY the night «reading of the moment» (nx: «ngài …, rất hợp», «an toàn») is a note; every other number-less kèm / hỏng phrase («ít gặp Hoàng thượng», «chủ ít thấy mặt ngươi») is a real side effect and gets its row */
   for(const sc of body.split(/; /)){const P=[];for(const v of sc.split(/, (?![^(]*\))/)){const p=v.trim();if(!p)continue;if(P.length&&!/\d/.test(p)&&!/\d/.test(P[P.length-1])&&!/^(Sủng|Danh|Đức|Bạc|Sức|Ân tình|Thái hậu|Hoàng hậu|chứng cứ|nàng|hắn|các)/.test(p))P[P.length-1]+=", "+p;else P.push(p)}
    P.forEach(p=>M.items.push({p,l:lab||"thành"}))}}
- return M}
+ if(pre)M.pre=1;return kitPreNotes(M)}
+/* K-DOLA-HINT root (KK75 28/11, RV-190 §5, laws 3 / 11): on a PREBUILT card line (kitRowsLine read it back) an item that carries no mark of a
+   change — no number, no + / − marks, no loss / gain word, no death — is the card's own prose (the target «nhắm: …», «Tìm chứng: Tùy duyên»,
+   «tội nặng thì khó tìm hơn, tội nhẹ thì dễ hơn», «mỗi lần dò hụt, lần sau dễ hơn»): it is a NOTE (sign 0), never a red Kèm / Bại or a gain.
+   Hand-written line grammar (not prebuilt) is untouched: there a number-less kèm («ít gặp Hoàng thượng») stays a real side effect (K-OPT-KEM). */
+const KIT_MARKED=/\d|[+−]|(^|\s)-\s?\d|(^|[\s:])(oán|ghen|ghét|mất|hận|giận|trách|phạt|cấm túc|giáng|nghi|thất sủng|có thai|mang thai|long thai)(\s|$|,)/i;
+function kitPreNotes(M){if(!M||!M.pre)return M;const keep=[];for(const it of M.items){if(KIT_MARKED.test(it.p)||KIT_DEADLY.test(it.p))keep.push(it);else M.notes.push(it.p)}M.items=keep;return M}
+/* how many phrases of one kind a hint names: 2 on hand-written lines; a prebuilt card's every marked item (its rows are already the card's own short list) */
+function kitHintCut(M){return M&&M.pre?99:2}
 /* her side of a phrase: +1 good for her, -1 bad, 0 neutral (the kit colour rule kcls/kaSent + story words) */
 function kitHintSign(p,l){if(/^(không (mất|được|tốn)[^,]*gì|không được không mất)/i.test(p))return 0;
  if(((/^(một phi tần khác|một người khác|phi tần khác)\s/i.test(p)&&/[-−]\s?\d/.test(p))||/^(Danh|Đức|Sủng|Sức|Tài|Sắc) nàng\s*[-−]\s?\d/i.test(p))&&!/(quý|thiện cảm|tin|mến) ngươi/i.test(p))return 1;/* KK56 (E-GAIN3b #4): a stat drop of ANOTHER consort is a gain for her */
@@ -244,7 +265,7 @@ const KIT_DEADLY=/(tru di|ban chết|mất mạng|lộ là chết|là chết|b�
    a loss −, −−, −−−; the size bands are BAL.mark.cut, ONE CORE). Clarity: lv 0 = name + one mark; lv 1 = name + the real size; lv 2 = also the person by name. */
 const KIT_HINT_MAG=[[/Áp lực hôn sự|Lời đồn|Gia thanh|thế lực nhà/i,"hon"],[/Hồi môn/i,"hoi"],[/Thái hậu|Hoàng hậu|thiện cảm|thân\b|quý|tình ý|(^|\s|\()lòng\s|ghen|oán/i,"rel"],[/được ưa/i,"uu"],[/Sủng/i,"sung"],[/Danh|Đức|Ân tình/i,"dan"],[/Bạc/i,"bac"],[/Sức/i,"suc"],[/chứng cứ|Tai mắt|Tâm cơ|Sắc|Tài\b/i,"cc"]];
 /* the marks of a change: n = the amount in the phrase (null = none named), sgn = +1 / −1 the stat's OWN direction, lv = clarity */
-function kitMk(sgn,p,lv){const n=(String(p).match(/[+−-]\s?(\d+)/)||[])[1];let m=1;if(n&&lv>=1){const v=+n;const g=(KIT_HINT_MAG.find(r=>r[0].test(p))||[0,"cc"])[1];const big=BAL.mark.cut.big[g];m=v>=big*BAL.mark.cut.hi?3:v<=Math.max(1,Math.floor(big*BAL.mark.cut.lo))?1:2}return (sgn>0?"+":"−").repeat(m)}
+function kitMk(sgn,p,lv){const n=(String(p).match(/[+−-]\s?(\d+)/)||[])[1];let m=1;if(!n){const k=String(p).match(/(?:^|\s)([+]{1,3}|[−-]{1,3})\s*$/);if(k)m=k[1].length}/* K-DOLA-HINT: «oán ta ++» (already marks, spSee) keeps its two marks, never shrinks to one */if(n&&lv>=1){const v=+n;const g=(KIT_HINT_MAG.find(r=>r[0].test(p))||[0,"cc"])[1];const big=BAL.mark.cut.big[g];m=v>=big*BAL.mark.cut.hi?3:v<=Math.max(1,Math.floor(big*BAL.mark.cut.lo))?1:2}return (sgn>0?"+":"−").repeat(m)}
 /* THE ONE CHOICE FORMATTER (owner OD 26/11 ~21:55Z, law 4 + 11): every CHOICE surface says a stat change as marks «Danh ++» / «Sủng −» (table BAL.mark.cut, kitMk); the TỐN row (row==='ton') and counts with a unit (khắc, người…) keep their exact number; the result card + Sổ ghi never call it. Idempotent (marks hold no digit). Text in, text out (HTML spans pass through). */
 const MARK_NUM=/([+\-−])\s?(\d+)(?:,\d+)?(?:(?: đến |\.\.)[+\-−]?\s?(\d+))?(?![\d.]|,\d|\s?%)/g;/* KK56 (E-GAIN3b #2): a Vietnamese decimal comma belongs to the number («+1,1» reads as +1, never «+,1») */
 const MARK_UNIT=/^\s?(khắc|lượng|người|việc|món|lần|ngày|tuần|tháng|năm|tuổi|buổi|lá|thẻ|cái|vị)(?![\p{L}])/u;
@@ -309,14 +330,14 @@ function kitHint(o,m,lv){if(lv==null)lv=kitHintLevel();if(!o)return{hint:""};
   const isFail=it.l==="hỏng";if(KIT_DEADLY.test(it.p)&&(isFail||it.l==="kèm"||sg<0))deadly=true;
   if(it.l==="kèm"){side.push([w,sg]);continue}
   if(isFail&&!M.odds){if(sg<0)sure.push([w,sg]);continue}/* a CERTAIN option cannot fail: its "Mất:" is a sure price ("nhưng …"), never "hỏng thì …" (review pets-fix r6) */
-  if(isFail){if(sg<0)fail.push(w);continue}
+  if(isFail){if(sg<0||M.pre)fail.push(w);continue}/* K-DOLA-HINT: a prebuilt card names EVERY marked Bại item, a gain too */
   (od?win:sure).push([w,sg])}
- const good=uniq(sure.concat(win).filter(x=>x[1]>0).map(x=>x[0])).slice(0,2),bad=uniq(sure.concat(side).filter(x=>x[1]<0).map(x=>x[0])).slice(0,2),sideGood=uniq(side.filter(x=>x[1]>0).map(x=>x[0])).slice(0,1);
+ const cut=kitHintCut(M);const good=uniq(sure.concat(win).filter(x=>x[1]>0).map(x=>x[0])).slice(0,cut),bad=uniq(sure.concat(side,M.pre?win:[]/* K-DOLA-HINT: a loss on a prebuilt card's Thành row comes WITH the deed («nhưng …») */).filter(x=>x[1]<0).map(x=>x[0])).slice(0,cut),sideGood=uniq(side.filter(x=>x[1]>0).map(x=>x[0])).slice(0,1);
  const parts=[];parts.push(good.length?good.concat(sideGood).join(", "):sideGood.length?sideGood.join(", "):bad.length||fail.length?"chẳng được gì":"không được mất gì");
  if(od&&lv>=1)parts.push(od);/* WORDING-GAIN: the chance is the card's own odds ladder word (BAL.odds.cut), not a private 3-word map */
  if(bad.length)parts.push("nhưng "+bad.join(", "));
- const fl=uniq(fail).slice(0,2);if(fl.length&&(lv>=1||deadly))parts.push("hỏng thì "+(lv===0?(deadly?"mất mạng":fl[0]):fl.join(", ")));
- if(lv===2&&M.notes.length){const n=uniq(M.notes.filter(x=>!/^an toàn$/i.test(x))).slice(0,1);if(n.length)parts.push(n[0])}
+ const fl=uniq(fail).slice(0,cut);if(fl.length&&(lv>=1||deadly))parts.push("hỏng thì "+(lv===0?(deadly?"mất mạng":fl[0]):fl.join(", ")));
+ if(lv===2&&M.notes.length){const n=uniq(M.notes.filter(x=>!/^an toàn$/i.test(x)&&!/^nhắm:/i.test(x)/* a prebuilt card's target line is not a reading */)).slice(0,1);if(n.length)parts.push(n[0])}
  return{hint:parts.join("; ")}}
 /* the DOM fallback (a hidden-outcome button with no option object): its rows as a pseudo option */
 function kitHintOf(b,o){if(o)return kitHint(o,typeof Q!=="undefined"?Q[0]:null);const rows={};b.querySelectorAll(".kb .kr").forEach(r=>{const l=((r.querySelector(".krl")||{}).textContent||"").trim();const v=r.querySelector(".krv");if(v)(rows[l]=rows[l]||[]).push(...[...v.querySelectorAll(".ef")].map(e=>e.textContent.trim()))});
