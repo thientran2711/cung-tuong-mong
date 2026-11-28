@@ -102429,7 +102429,7 @@ function fgReply(){const q=S.fgq;if(!q||S.turn<q.w)return false;S.fgq=null;const
 /* Nặng: the home money (jecon econHome) is larger for a few rounds */
 (function(){if(typeof econHome!=="function")return;const h0=econHome;econHome=function(p){const r=h0.apply(this,arguments);try{if(p===S&&S.fgUp&&S.turn<S.fgUp.u&&S.origin&&!S.out&&!S.homeCut&&(S.month%BAL.homeEvery)===1)return r+S.fgUp.n}catch(e){}return r}})();
 /* law 1: NPC consorts send home too, same act; a stopped NPC parcel is palace news she hears */
-function fgNpcMonth(){const N=fgF().npc;for(const v of (typeof liveRivals==="function"?liveRivals(true):[])){if(!v||v===S||!v.alive||v.out||!roll(N.p))continue;
+function fgNpcMonth(){if(typeof worldOn==="function"&&!worldOn())return;/* co-op ONE WORLD (OD:L96): NPC parcels are world rolls — the host rolls them once, never the guest seat (jcoopone) */const N=fgF().npc;for(const v of (typeof liveRivals==="function"?liveRivals(true):[])){if(!v||v===S||!v.alive||v.out||!roll(N.p))continue;
  const t=roll(N.nang)?"nang":"vua";const way=fgPiece(v,t)&&roll(N.item)?"item":"bac";if(!fgCan(v,t,way))continue;const r=fgGo(v,t,way);if(r&&!r.ok)log(r.txt)}}
 (function(){const e0=endTurn;endTurn=function(){const t0=S&&S.turn;const r=e0.apply(this,arguments);try{if(S&&!S.dead&&S.turn!==t0&&!(typeof isKc==="function"&&isKc())){const sh=fgReply();fgNpcMonth();if(sh&&Q.length&&$("modal").hidden)showModal()/* rv: open the queue only for the family letter just pushed */}}catch(e){console.error("fg month",e)}return r}})();
 window.fgGo=fgGo;window.fgHome=fgHome;
@@ -111404,7 +111404,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="bf82519986e5";window.CTM_BUILD=BUILD;
+const BUILD="c7b18db335f8";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
