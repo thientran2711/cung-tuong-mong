@@ -59,3 +59,21 @@ turns» FAIL 1 is a busy-box flake (same window as the q-softlock / charge-trinh
 
 ## Handover (if rolled)
 Not rolled. Worktree removed after push; everything is on review/dayq-ring.
+
+## r2 — RV-193 FAIL 1 (F1) fixed
+RV-193 (dev/handover/reports/rv-193.md, handover branch): 2/16 Fold runs, after «Trò chuyện» in the FOCUSED ring, cards hidden ≥ 4–5 s with NO plaques and
+NO speech (run A: her own reaction «Phi tần khen giản dị» later than ringMine; run B: khắc cards «Nam nhân nơi cấm địa» / «Ngươi bắt gặp»).
+Root: (1) r1 tied «hers» to a fixed 3 s after her last tap — the reaction pop (jtoil toilFlush, re-armed by jtoilr) and the khắc cards of the khắc her
+act spent can come later; (2) the plaques came back only through `again()` (ONE look at 700 ms, returns for good when the speech is up) or jdfv's
+`F.setGroups` — when both were missed the focus stood bare.
+Fix (jkring `actWatch`, run by the ring's own 250 ms `watch` tick; jdayq `dqRingMine`; BAL.dayq.ringBack):
+- (a) **plaques ALWAYS come back**: a focused person with no plaques, no speech, not busy, nothing on screen (Q empty, or only cards held behind THIS
+  ring) for BAL.dayq.ringBack (1200 ms) → `personPick` (o.acts rings: their own pick; a person with no acts left: nothing, as before).
+- (b) **her act owns its cards, tied to the act**: `R.actOn` from her pick (runAct, an in-ring choice) and kept while the ring is busy (speech up,
+  plaques gone, busy); it ends only after the ring has been idle (plaques back, no speech) for BAL.dayq.ringMine. `dqRingMine()` = tap window OR
+  `R.actOn` → such a card paints over the ring and is DQ.mine. A game card posted while she only stands there (no act running) still waits (R1, R4b).
+- test: R2 = «Trò chuyện» when offered, 2 rounds (fresh ring + fresh khắc each), 16 samples/8 s: FAIL on a card hidden ≥ 3 samples, on «hidden card +
+  no plaques + no speech» ≥ 3 samples, or a bare focus at the end. A card PLAYING as the in-view speech (DF.encM === Q[0], jdfv encounter route — the
+  centre card is hidden on purpose) counts as shown (as dayq-hold `__T.card`). New R4: plaques removed with nothing on screen → back within ringBack;
+  same with a game card held behind the focus → plaques back, the card still waits. Fixture: `#kpop` info tip left by a test tap on a locked option is
+  closed in clean().

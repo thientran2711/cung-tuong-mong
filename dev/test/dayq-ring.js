@@ -32,7 +32,9 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
   const gameCard=t=>p.evaluate(t=>{setTimeout(()=>{Q.push({t,must:1,h:'<p>Có tin từ Nội vụ phủ.</p>',opts:[{n:'Đã rõ',fx:{},x:'',go:()=>{}}]});showModal()},0);return 1},t);
   const front=()=>p.evaluate(()=>{const R=kitRing.cur;if(!R)return null;const s=R.slots[KRING_MATH.front(R.rot,R.slots.length)];const r=s.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height*.45}});
   const reopen=async()=>{await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}try{used=0}catch(e){}/* a fresh khắc budget: her act never ends the buổi here (that unfocuses the ring by itself) */});await clean();await sleep(400);
-   await p.evaluate(()=>{const P=curPeople();const i=P.findIndex(x=>kitRing.ringable(x));kitRing.open({mode:'person',people:P})});await p.waitForFunction(()=>kitRing.cur&&kitRing.cur.slots.length,null,{timeout:30000});await sleep(1200)};
+   await p.evaluate(()=>{const P=curPeople();const i=P.findIndex(x=>kitRing.ringable(x));kitRing.open({mode:'person',people:P})});
+   /* harness: a ring whose figures did not load in time (kitRing.open → null) is opened again (RV-193 / r2 saw boot-side timeouts) */
+   for(let k=0;k<3;k++){const ok1=await p.waitForFunction(()=>kitRing.cur&&kitRing.cur.slots.length,null,{timeout:20000}).then(()=>true,()=>false);if(ok1)break;await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}kitRing.open({mode:'person',people:curPeople()})})}await sleep(1200)};
   const focus=async()=>{for(let k=0;k<5;k++){/* the ring at rest (a tap on a turning ring turns it) */await p.waitForFunction(()=>{const R=kitRing.cur;return !R||(!R.busy&&Math.abs(R.rot-Math.round(R.rot))<.02&&Math.abs(R.v||0)<.001)},null,{timeout:5000}).catch(()=>{});const f=await front();if(f)await tapXY(f.x,f.y);await sleep(1800);const s=await st();if(s.sel>=0&&s.pk)return s}return st()};
   /* ---------- D1 jdfv person view ---------- */
   {await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}window.__kringOff=1});await clean();await sleep(500);
