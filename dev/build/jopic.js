@@ -483,6 +483,15 @@ html body .kit-x.kxov{position:fixed!important;top:calc(12px + env(safe-area-ins
 html body .kpop>.kit-x.kxpop{position:absolute!important;top:4px;right:4px;width:28px;height:28px;min-width:28px;min-height:28px;font-size:14px;padding:0}
 html body .kpop:has(>.kit-x.kxpop){padding-right:36px}
 #kpinfo>button.kopinfo{width:min(560px,92vw);max-height:calc(86*var(--kvh,1vh));overflow:auto;text-align:left;cursor:zoom-out;opacity:1!important;pointer-events:none;background:var(--k-card,#fffaf0)!important;color:var(--ink,#2a1a12)!important;filter:none!important}`;document.head.appendChild(st)})();
+/* K-FRAME-BLEED (KK74 found, KK75 built option B = MAIN 189 ruling 28/11; RV-186 iPad gift picker recheck on LIVE with art; laws 9 / 10 / 11; KIT «PERSON OPTION CARD» + §4.2 «tassel whole»):
+   a PERSON option card (button.ka.kopt.kopav, kitOptAvatar) holds the WHOLE kit frame cell (.kfc, 550:1037, crest + pendant + tassel) INSIDE its picture box: the box is the slot
+   width (--ko-pw) × the card's OWN inner height (the slot stretches to it, never below the tier square --ko-ph; M 104 px card → 66 x 88), the frame is laid over that box
+   (absolute, so it never sizes the card) and fits it by height, never wider than the slot (M ≈ 47 x 88); the card keeps the height its text gives it. Before: the «big» cell (84 x 158) sat in the 66 px square slot and bled 13–27 px out of the card (Hoàng thượng's crest over «Hợp nhất», frames over
+   the neighbour cards). Whole group: every kopav card in every dialog, page and scene box (the same three scopes as kit-opt-final); the small-thumb fit (.kofit1/2) too. */
+(function(){const R=1037/550;const st=document.createElement("style");st.id="kit-opt-avframe";
+ const mk=O=>`${O}.kopav>.kaart.kaav{position:relative!important;align-self:stretch!important;height:auto!important;min-height:var(--ko-ph,66px)!important;aspect-ratio:auto!important;overflow:visible!important}
+${O}.kopav>.kaart.kaav>span.md.kfc.kfc.kfc{position:absolute!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;height:min(100%,calc(var(--ko-pw,66px) * ${R.toFixed(5)}))!important;width:auto!important;max-width:none!important;aspect-ratio:550/1037!important;margin:0!important}`;
+ st.textContent=["html body #modal#modal button.ka.kart.kopt.kopt","html body .kitpg-opts>button.ka.kart.kopt.kopt","html body .kscn-box button.ka.kart.kopt.kopt"].map(mk).join("\n");document.head.appendChild(st)})();
 /* §6.2e A SHORT PHRASE NEVER BREAKS (KK35; MAIN 149 «Tin báo» Fold: «Để / ta / xem» one word per line beside the big thumbnail; law 11 = every LIST option card,
    hand cards §101 have their own face): a card name of ≤ 4 words that wraps, or any name broken one word per line, first gets the SMALL thumbnail (.kofit1),
    still broken → the name goes UNDER the thumbnail row (.kofit2, full card width). Measured after layout (rAF) on every open / re-render / resize. */
