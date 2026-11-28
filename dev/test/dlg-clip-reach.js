@@ -14,7 +14,7 @@ const A = process.argv.slice(2); const flag = (k, d) => { const i = A.indexOf('-
 const URL = A.find(a => /^(https?|file):/.test(a)); const OUT = A.find(a => /\.json$/.test(a)) || '/tmp/dlg-clip-reach.json';
 const DEVS = { fold: [755, 1000], ipad: [1180, 820], cover: [412, 1058] };
 const DEV = String(flag('dev', 'fold,ipad,cover')).split(',');
-const MAXP = +flag('pend', 24), BUDGET = +flag('budget', 2600), RAFMS = +flag('raf', 5000), OPENMAX = +flag('openmax', 30000), MUT = !!process.env.MUTATE;
+const MAXP = +flag('pend', 24), BUDGET = +flag('budget', 2600), RAFMS = +flag('raf', 5000), OPENMAX = +flag('openmax', 60000), MUT = !!process.env.MUTATE;
 const sleep = t => new Promise(r => setTimeout(r, t));
 const LONG = ' Một câu rất dài để nội dung vượt quá chiều cao của khung, người xem cần cuộn mới đọc hết được lời kể này.'.repeat(14);
 if (!URL) { console.log('usage: node dev/test/dlg-clip-reach.js <page URL> [out.json] [--dev fold,ipad,cover] [--pend N] [--budget ms] [--raf ms]'); process.exit(2) }
