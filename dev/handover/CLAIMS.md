@@ -859,3 +859,4 @@ D-PS-oan (flight play-stopper hunt, D area oan) | review/d-ps-oan | FOREMAN D c1
 D-FAMILY-GIFT-FIX (one-core roll(50) + d19-gift; dropped from LR-RULES-3 unit D) | review/d-family-gift-fix | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izEj2uB8dbtRoKjZJK3 | RUNNING | 28/11 18:50Z
 B-ROW26 DELTA RV (review/row26-talk-r3 385d8ec5, 3 hand-merged hunks; briefs/b-row26-talk-r3-delta-review.md) | review/row26-talk-r3 | session_01N1tNP3zT47KbrWydXuXuXy (opus) | RUNNING | 28/11 19:45Z (Foreman B ROOT 3 child 5)
 E-TIER-B14-RV2b (final merge review/e-tier-b14 → LIVE) | review/e-tier-b14-rv2-m2 | (opening) | RUNNING | 2026-11-28T19:50Z | Foreman E C15
+F-TWOTAP-ROOT (plaque «Chọn» no-op / lift stays up — game-side root + whole family, flight play-stopper) | review/f-twotap-root | session_01UV1SzkxEYj6qAXKHivpSyf (opus, Foreman F ROOT 8 c4) | RUNNING | 28/11 20:01Z
