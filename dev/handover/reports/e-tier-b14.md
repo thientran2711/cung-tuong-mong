@@ -100,3 +100,58 @@ Branch review/e-tier-b14 tip **bf360722** (pushed). Work files of this container
 2. Re-run bac-twin-scan + MUT=twinoff, tier-b14-oldsave + its 3 mutants on the final tip.
 3. Then «RV READY BIG (part 1) review/e-tier-b14 <sha>» to Foreman E + FOR FOREMAN E line in FOREMAN_E_STATUS.md, quoting the two REVIEW NOTES above.
 4. Part 2 after that (own RV READY): j70c routes + jkyc kỳ ngộ (kyngo-eq.js), same 3-tier rule (C11 Q3); the twin hook (twin6/twinsLast) applies to their bạc ways too.
+
+---
+# E-TIER-B14c (successor) — session_01DgYSWkd96xfXaNY2VJS4fA · depth 4 · START_CTX ≈ 4 % (1M; get_session read 0, own estimate)
+PRIORITY #1 CHECK ('cseeds_rise|twinSuc|altK.sucMax|kyngo-eq|j70 cost points'): OD 27/11 ~00:46Z law 2 + C11 rulings 12:22Z/12:28Z | main LIVE 5fc4bc79 (no twin / tier change since 8a1a71de) | review/e-tier-b14 bf360722 (part 1) | claims E-TIER-B14c (Foreman E C12 91fe660).
+KIT CHECK: no UI part added or changed (seed data + tools only).
+
+Branch review/e-tier-b14 (new commits only, after bf360722): a77be7d5 merge LIVE 5fc4bc79 (built-only conflicts, rebuilt) · 2487e9fa review note (a) text-true re-solve (**tip, pushed**)
+
+## Review note (a) — Q1 swaps vs card text (laws 4 / 7: text = effect), FIXED
+B14b's cseeds_rise picked the new keys mechanically: of its 170 changed ways many no longer said what they did (j68c-day-042 «Nói thật là hơi nồng» Đức/thiện cảm → Tai mắt/Bạc; j68c-serv-040 «Thưởng bạc cho nàng thật thà» thiện cảm → Tâm cơ; j68c-visit-040 «Hỏi con muốn thưởng gì» now cost Danh …).
+Fix (one rule for the 70 sets, law 11; dev/tools/cseeds_textrise/ search.py + apply.py): every way keeps the WRITER's own gain / loss kinds (LIVE seeds, matched by way text; its steps may split over them), may pay part of its cost in Sức (effort / time — the one text-neutral cost), and only WHICH way is NHẸ / VỪA / NẶNG may change. Cost and gain still rise strictly on the audit scale, no two ways share a result kind, a bạc-free way is kept.
+Result: 68 sets by search, 2 hand-picked (j68c-serv-035: «Bảo nàng đi nghỉ» Sức 2 / thiện cảm 1 + Tâm cơ 1, «Kể lại chuyện của ngươi» thiện cảm 3 / Tâm cơ 1 + Sức 2; j72c-fam-040: «Khuyên nô tỳ nhổ luôn» pays Ân tình 2 + Bạc 1 for the extraction). Reorder alone solved 0 (most sets had two ways that both cost her liking).
+Audit after: j68 460 sets FLAT 0 · j72 256 FLAT 0; validators j68seeds a–d / j72seeds a,b 0 errors. Per-way before/after: dev/handover/reports/e-tier-b14/textrise.tsv. cseeds_rise.py docstring now says its key pick is replaced (law 14).
+Example (j68c-serv-040, tier s): NHẸ «Nhờ nàng giữ giùm đồ quý» Tâm cơ 1 / thiện cảm 1 · VỪA «Khen trước mặt cả cung» Danh 2 / Sức 2 · NẶNG «Thưởng bạc cho nàng thật thà» thiện cảm 3 / Bạc 3.
+
+## Review note (b) — twin Sức and law 2 «matching tier»: DOES NOT HOLD at low ranks → QUESTION for Foreman E
+The twin's Sức = canon altCost (jstory: bạc × 16 / BAL.bacTuan[rank] × BAL.altK.suc, floor BAL.alt67Suc 6, cap BAL.altK.sucMax 20). E.g. VỪA Bạc 40 → Sức 20 at rank 0 (fc-newyear-c02).
+Twin Sức by Bạc of the way × rank (BAL numbers):
+| Bạc \ rank | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| 20 (one s step) | 20 | 19 | 15 | 10 | 9 | 8 | 6 | 6 |
+| 40 | 20 | 20 | 20 | 19 | 17 | 15 | 13 | 11 |
+| 60 | 20 | 20 | 20 | 20 | 20 | 20 | 19 | 16 |
+| 80+ | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+So at ranks 0–2 the NHẸ, VỪA and NẶNG bạc ways' twins all cost Sức 20 (≈ 20): the non-bạc roads do not rise by tier (law 2 «cost rises together by tier» / «road of matching tier» broken among the twins), and a NẶNG twin is much cheaper than the Bạc it replaces is worth (the cap). Not changed (no new rule invented).
+QUESTION (FOR FOREMAN E): keep the canon cap (twins equal at low rank), or bound the twin's Sức by tier — e.g. a per-tier cap BAL.altK.sucMax = [NHẸ, VỪA, NẶNG] (one altCost, cap read by the way's tier) so the twin of tier i costs between the twins of tier i−1 and i+1? This is a BAL.altK ruling (it also touches j67 altOf67, which shares altCost).
+
+## Gates on 2487e9fa (the tip)
+| check | result |
+|---|---|
+| merge LIVE 5fc4bc79 | a77be7d5, built-only conflicts (index.html / sw.js), rebuilt |
+| validators j68seeds a–d · j72seeds a,b | 0 errors |
+| tier audit (cseeds_rise.audit_ok = classify mono rule) | j68 460 sets FLAT 0 · j72 256 FLAT 0 |
+| tier-b14-oldsave vs LIVE 5fc4bc79 | ALL PASS · mutants wcOm=id 91 FAIL ✔ · wcOm=first 224 FAIL ✔ · j7c4 12 FAIL ✔ |
+| bac-twin-scan / MUT=twinoff | ALL PASS / 2 FAIL ✔ |
+| j68c-play · j72c-play | ALL PASS (460 / 256 built) |
+| G1 one-core guard · text · khắc · bind · text-rule · c6-cancel | PASS (c6-cancel 0 cards) |
+| G2 rules-one-source (old save from LIVE) | PASS (old ok, rules bad 0, core bad 0, no overflow, 0 page errors) |
+| G3 kit-conform Fold | 1st run float «kveil» under load (the «Đang bày cảnh…» veil); 2 re-runs PASS, floats none, MISSING 338 / 333 ≤ LIVE 341 (same run) |
+| G4 90 button-crawl (alone, then again in the sequence) | PASS ×2 · 0 sure faults |
+| G4 92 look-dedupe · 93 press-keep · 95 next-dead | PASS |
+| G4 94 q-softlock A/B (5 runs each) | branch 3 PASS / 2 FAIL · LIVE 4 PASS / 1 FAIL — every FAIL the same 4 lines: the figure tap lands on div.kring-band, the person view never opens (view «»), so the test's cards show at once = harness flake LIVE shares (ql5), not branch-born → ticket |
+| G4 96 kit-std-scan Fold + iPad | total 6 (baseline 28) {X06 4, X08 2} = within baseline per rule |
+| G4 96 noise-hygiene | text-hygiene static + runtime PASS · vp-doubled PASS · sampler-pure 9 PASS · noise-day ADVISORY (0 full days: robot lives ended early; advisory by design) |
+| time-spill-guard | PASS (static + runtime) |
+| quickcheck.js old save from LIVE + perf | PASS 557 s · old save ok · perf median new/live: render 391/366 ms, tab 698/664, buổi 2394/2710, tasks>200 ms 68/68 |
+| law-12 shots | not redone (B14b did j7-030 / j68c-day-001 / fc-newyear-c01/c02 on Fold + iPad; this pass changes j68 / j72 data only, no UI) |
+
+## Part 2 (j70c routes + jkyc kỳ ngộ) — recon (not started in code)
+see «## Handover / part 2» below.
+
+### Part 2 recon (E-TIER-B14c, for whoever builds it; nothing coded yet)
+- j70c: 78 composed routes (dev/handover/content/thin/j70seeds_a/b.md on THIS handover branch only — not on main/review; j70sd.js is built from them) over 17 methods (≈5 each) + the hand-written M70 routes. Her plot dialog (j70.js ~L306, ch70 «Bày mưu: …») lists EVERY route of the method; NPC plotters pick by pickRoute70 weights. Old equal-value rule = dev/test/j70seeds_validate.py L79 «law 2 cost points vis+need+bac+acc must be 2..3» (PTS L18). Law-2 rewrite to decide: Tốn = need + bac + acc, Được = hidden (lo vis) → tier i = BAL.j70c.tier[i] on both; ≤3 tiers per method → her dialog offers one route per tier (fresh-first among that tier's routes, jnorep), NPCs the same ladder (law 1); old saves: a running plot keeps p.r (route id) — still in M70[m].R, so nothing to map unless routes are removed.
+- jkyc kỳ ngộ: BAL.kyngo.E (jbalky.js hand + jbalkyc.js composed, 305 encounter × band rows), 2 options kept within eqTol 1.25 by dev/test/kyngo-eq.js and dev/test/kyseeds_validate.py L141 (value = Σg×vw + sv − Σc×vw, × V[band]; NPCs pick by the same optVal). Law-2 rewrite: opt i = tier i — Tốn (Σc×vw) and Được (Σg×vw + sv) both rise by BAL.kyngo.tier (e.g. [1,2]) instead of «equal within eqTol»; kyngo-eq + kyseeds_validate rule replaced in place; seeds kyseeds_a/b.md (on main) re-sized by a converter (cseeds_tier pattern); old save: an open encounter keeps its option index (2 options stay 2) — prove by name; mutant = old eqTol rule passes → must FAIL.
+- Twin hook: any Bạc cost in these options gets twin6/twinsLast (jstory) like part 1.
