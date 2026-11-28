@@ -15,7 +15,7 @@
 const {chromium}=require('playwright');const path=require('path');
 const arg=process.argv[2]||path.resolve(__dirname,'../..');const URL=/^(https?|file):/.test(arg)?arg:'file://'+path.resolve(arg,'index.html');
 const [W,H]=(process.argv[3]||'1180x820').split('x').map(Number);
-(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:W,height:H},serviceWorkers:'block'});const p=await ctx.newPage();
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:W,height:H},serviceWorkers:'block'});const p=await ctx.newPage();await p.addInitScript(s=>{let a=s>>>0;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},+(process.env.SEED||2026112595));/* a fixed life per state (seat s2o seed) */
  const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
  const STATES=['fresh','servant busy','only tainted','chest empty','out of khắc'];const rows=[];
  for(const st of STATES){
@@ -28,6 +28,7 @@ const [W,H]=(process.argv[3]||'1180x820').split('x').map(Number);
    document.querySelectorAll('.kroul,#kroul,#kroulw').forEach(e=>e.remove());Q.length=0;const M=document.getElementById('modal');M.hidden=true;S.rank=Math.max(S.rank,2);S.bac=500;used=0;S.suc=Math.max(S.suc||0,60);
    const v=liveRivals(true).find(x=>!x.queen&&!(typeof sameHouse==='function'&&sameHouse(S,x)))||liveRivals(true)[0];
    for(const k of ["tramngoc","vongngoc","sonphan"])if(IT[k])S.inv.push({k,from:"me"});
+   if(st!=='servant busy'&&typeof bestSent==='function'&&!bestSent(S)){try{S.staff=S.staff||[];const x=mkServ('maid');if(x)S.staff.push(x)}catch(e){}}/* every other state: one servant free (the game's own hire), so only the state under test differs */
    if(st==='servant busy'){for(let n=0;n<12&&typeof bestSent==='function'&&bestSent(S);n++){const d=PEND.giftpick({v:v.id});const o=d&&d.o&&d.o.find(o=>o.ik!=null&&!o.lock);if(!o)break;o.go()}}
    if(st==='only tainted'){const t=Object.keys(TAINT||{})[0];S.inv=S.inv.filter(e=>e.h);for(const k of ["tramngoc","sonphan"])if(IT[k])S.inv.push({k,from:"me",t})}
    if(st==='chest empty')S.inv=S.inv.filter(e=>e.h);
