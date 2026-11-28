@@ -9,7 +9,7 @@
      4. REAL-TAP the way out (realtap.js tap; option cards via rt.choose = lift → ✓) and check the dialog closed or moved on within 2.5 s.
    A case FAILs when after scrolling to the end NO way out is reachable, or the tapped way out leaves the same dialog up (dead button).
    Item pickers: every tile of the grid must be reachable by real scrolling (+ pager) and its tap must choose it; the confirm (kipgo) must be reachable.
-   usage: node dev/test/dlg-dead-scan.js [--root <worktree>] [--dev fold,ipad] [--only a,b] [--out dir]   (exit 1 on any FAIL)
+   usage: node dev/test/dlg-dead-scan.js [--root <worktree>] [--dev fold,ipad] [--only a,b] [--out dir] [--slowimg ms]   (exit 1 on any FAIL)
    Never uses .click() / dispatchEvent to PRESS a button: page.evaluate only opens the dialog (setup) and READS the screen. */
 'use strict';
 const { chromium } = (require('./lib/bigpage'),require('playwright')); const fs = require('fs'); const path = require('path');
@@ -175,18 +175,42 @@ async function runPicker(p, dev, name, rows) {
    button must be reachable and run (result in place or the dialog moves on). Pieces offered beyond the ring's cut (KIT_RINGI.maxN) are COUNTED
    (K-RING-ALL, kit keeper KK59) — reported, not judged here. */
 const RINGS = { ring_bieuqua: PICKERS.pick_bieuqua, ring_tangqua: PICKERS.pick_tangqua, ring_dangqua: PICKERS.pick_dangqua };
+/* KK82 (RV-199 «ring_tangqua» FAIL: «div.kne.kne-beat in #dawn» over the front tile): the case before (ring_bieuqua) runs a real act that spends khắc; when
+   the day turns, the new-day scene (jne kitNewDay in #dawn: pictures preloaded FIRST, then shown) can arrive seconds later — after clean() — and lie over the
+   next ring. A person meets that scene first: she taps it (skip to the last beat) and taps its ONE kit button «Tiếp theo» (.kmend), then plays on.
+   dayScene(): wait up to 6 s for a pending day scene, and end it with real taps the way she does (never removes it). → number of scenes ended */
+async function dayScene(p, rt, name) {
+  let n = 0; if (process.env.KK82_MUT) return 0;/* the old harness (mutant) */
+  for (let k = 0; k < 30; k++) {
+    const up = await p.evaluate(() => { const d = document.getElementById('dawn'); if (!d || d.hidden) return 0; const cs = getComputedStyle(d); return (d.classList.contains('on') || d.classList.contains('kne-day')) && cs.display !== 'none' && +cs.opacity > 0.05 ? 1 : 0 });
+    if (!up) { if (n || k >= 12) break; await p.waitForTimeout(500); continue }
+    const end = await p.$('#dawn > .kmend button, #dawn .kmend button, #dawn-go');
+    if (end) { await rt.tap(end, { screen: name, label: 'Tiếp theo (day scene)', wait: 3000 }); n++ } else await rt.tap('#dawn', { screen: name, label: 'day scene (skip)', settled: true });
+    await p.waitForTimeout(900);
+  }
+  if (n) await clean(p);
+  return n;
+}
+/* KK82: the kit screen-change veil #kveil (jscrv §97) is up while the new view's pictures decode (≤ BAL.kscrv.cap): a person waits for it; probes made under it
+   are not dead tiles. veilGone(p) waits until it is hidden / fading (cap + fade + margin). */
+async function veilGone(p) {
+  if (process.env.KK82_MUT) return true;
+  const cap = await p.evaluate(() => { try { return (BAL.kscrv.cap || 10000) + (BAL.kscrv.fade || 160) + 600 } catch (e) { return 11000 } }).catch(() => 11000);
+  const t0 = Date.now(); while (Date.now() - t0 < cap) { const up = await p.evaluate(() => { const v = document.getElementById('kveil'); return !!(v && !v.hidden && !v.classList.contains('out')) }).catch(() => false); if (!up) return true; await p.waitForTimeout(300) } return false;
+}
 async function runRing(p, dev, name, rows) {
   const rt = RT.make(p, { dev, touch: true, shots: OUT });
-  await clean(p); await p.evaluate(() => { window.__kriOff = 0 });
+  await clean(p); const day0 = await dayScene(p, rt, name); await p.evaluate(() => { window.__kriOff = 0 });
   await p.evaluate(`(()=>{const f=${RINGS[name].toString()};try{if(window.DQ)DQ.user=(DQ.user||0)+1;f();showModal()}finally{if(window.DQ)DQ.user--}})()`);
   let n = 0; for (let k = 0; k < 16; k++) { await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll('.kfgain').forEach(e => e.remove())); n = await p.$$eval('.kri .kri-t', L => L.length).catch(() => 0); if (n) break }
   const offered = await p.evaluate(() => { const m = Q[0]; return m && m.opts ? m.opts.filter(o => o && o.ik != null && S.inv[o.ik]).length : 0 });
-  if (!n) { rows.push({ dev, name, verdict: 'SKIP', why: 'ring did not open', offered }); return }
-  await p.waitForTimeout(900);
+  if (!n) { rows.push({ dev, name, verdict: 'SKIP', why: 'ring did not open', offered, day0 }); return }
+  await p.waitForTimeout(900); const day1 = await dayScene(p, rt, name); await veilGone(p);/* a day scene that came over the open ring: she ends it first (the ring stays under it) */
   await p.screenshot({ path: path.join(OUT, `${dev}-${name}-open.jpg`), type: 'jpeg', quality: 50 });
   const dead = []; const seen = new Set();
   for (let k = 0; k < n; k++) {
     const fi = await p.evaluate(() => { const f = document.querySelector('.kri .kri-t.kri-front'); return f ? f.__i : null });
+    await veilGone(p);
     if (fi != null) { seen.add(fi); const pr = await p.$eval('.kri .kri-t.kri-front', RT.PROBE).catch(() => ({ gone: true })); if (!pr || !pr.ok) dead.push(fi + ':' + (pr && (pr.cover || (pr.zero ? 'zero' : pr.gone ? 'gone' : 'covered')) || '?')) }
     const ok = await rt.tap('.kri .kri-ar[aria-label]:last-of-type', { screen: name, label: '›' }).catch(() => false);
     if (!ok) { dead.push('arrow ›'); break }
@@ -201,7 +225,7 @@ async function runRing(p, dev, name, rows) {
   else if (main) { const before = await p.evaluate(() => (document.querySelector('.kri .kri-pane') || {}).textContent || ''); const r = await rt.tap('.kri .kri-acts .kbtn.kri-main', { screen: name, label: 'act' }); await p.waitForTimeout(2200); const after = await p.evaluate(() => ({ t: (document.querySelector('.kri .kri-pane') || {}).textContent || '', ring: !!document.querySelector('.kri') })); act = r && (!after.ring || after.t !== before) ? 'ok' : 'DEAD'; if (act === 'DEAD') actWhy = r ? 'act tapped, nothing changed' : 'act button not reachable' }
   else act = 'locked';
   if (dead.length || act === 'DEAD') await p.screenshot({ path: path.join(OUT, `${dev}-${name}-dead.jpg`), type: 'jpeg', quality: 55 });
-  rows.push({ dev, name, offered, ring: n, cut: Math.max(0, offered - n), fronts: seen.size, dead: dead.length, deadList: dead.slice(0, 8), act, verdict: dead.length || act === 'DEAD' ? 'FAIL' : 'ok', why: [dead.length ? dead.length + ' ring tile(s) / arrows dead' : '', actWhy].filter(Boolean).join('; ') });
+  rows.push({ dev, name, offered, ring: n, day: day0 + day1, cut: Math.max(0, offered - n), fronts: seen.size, dead: dead.length, deadList: dead.slice(0, 8), act, verdict: dead.length || act === 'DEAD' ? 'FAIL' : 'ok', why: [dead.length ? dead.length + ' ring tile(s) / arrows dead' : '', actWhy].filter(Boolean).join('; ') });
 }
 
 /* STALE HAND LIFT (law 11, F «Tin báo» «Để sau» → «Đặt lại» / «Chọn lá này» dead): she lifts a card of queue card A, then A is REPLACED by the next card
@@ -267,6 +291,7 @@ async function runCase(p, dev, name, C, rows) {
   await p.screenshot({ path: path.join(OUT, `${dev}-${name}-open.jpg`), type: 'jpeg', quality: 50 });
   const ended = await scrollEnd(p, true);
   await p.screenshot({ path: path.join(OUT, `${dev}-${name}-end.jpg`), type: 'jpeg', quality: 50 });
+  await veilGone(p);
   const ways = await p.evaluate(WAYS);
   const reach = [];
   for (const w of ways) { const pr = await p.$eval(`[data-ddsw="${w.tag}"]`, RT.PROBE).catch(() => null); reach.push(Object.assign({}, w, { pr })) }
@@ -296,6 +321,9 @@ async function runCase(p, dev, name, C, rows) {
   for (const dev of DEVS) {
     const ctx = await b.newContext({ viewport: VP[dev], serviceWorkers: 'block', hasTouch: true, isMobile: false });
     await ctx.route('http://localhost:8817/**', r => { const u = new URL(r.request().url()); const f = path.join(ROOT, decodeURIComponent(u.pathname)); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' }); return r.fulfill({ status: 200, contentType: f.endsWith('.html') ? 'text/html; charset=utf-8' : f.endsWith('.js') ? 'application/javascript' : 'application/octet-stream', body: fs.readFileSync(f) }) });
+    /* KK82 --slowimg <ms>: every CDN picture answers <ms> late (a cold CDN / slow phone), so the kit screen-change veil #kveil stays up over the next view —
+       the condition RV-199 met under load («dongso» tap landed on #kveil.kscrv). Pictures still arrive (the real request, only held back). */
+    const SLOW = +arg('slowimg', 0); if (SLOW) await ctx.route(u => /ctm-img\.|\.(webp|png|jpe?g)(\?|$)/.test(String(u)) && !/localhost:8817/.test(String(u)), async r => { await new Promise(z => setTimeout(z, SLOW)); return r.continue().catch(() => { }) });
     const p = await ctx.newPage();await require('./lib/kopts').install(p); p.setDefaultTimeout(240000); const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 160)));
     await p.goto('http://localhost:8817/index.html', { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => typeof start === 'function' && typeof deser === 'function' && typeof kitNoticeOpen === 'function', null, { timeout: 240000 });
