@@ -875,3 +875,4 @@ F-GIFTPICK | review/f-giftpick | session_01UV1Szgp4K8F2Xhpm26gTrp | RUNNING | 28
 | B-PLAYSTOP-PUNISH r2 (flight; successor of 4rVLdsuN, leftovers natural life / tịch thu / cutpay / co-op HH deeds; §C) | review/b-ps-punish | Foreman B ROOT 3 child 6 session_01N1tNP3KWVWxkbubdLFW6hs / session_01N1tNP5aQVqzPPy6TMk8wgX (sonnet) | RUNNING | 28/11 22:48Z |
 PICKER-DOM RV r7b | review/picker-dom-rv | session_01964izCV9AozA9BcDFaCR5t | RUNNING | 28/11 23:28Z | Foreman D c3
 D-PS-heir RV | review/d-ps-heir-rv | session_01964izFgqxATNyWuiMUAHtF | RUNNING | 28/11 23:40Z | Foreman D c3
+E-FS8 Fold 755x1000 speed flight seat | robot/flight/E-FS8 | session_01DgYSWmTAckru4sQtg6WADQ | RUNNING | 2026-11-28T23:36Z (Foreman E C16)
