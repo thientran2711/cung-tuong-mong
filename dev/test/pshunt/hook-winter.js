@@ -1,0 +1,1 @@
+(function(){if(typeof isKc==='function'&&isKc()||S.dead)return 'WAIT kc';if(!S.out)cold('Bị vu cáo dùng bùa ếm');S.suc=24;S.month=Math.max(S.month||1,9);try{if(typeof deal==='function')deal()}catch(e){}render();return 'out='+S.out+' suc='+S.suc+' month='+S.month})()
