@@ -244,3 +244,56 @@ Branch review/e-tier-b14 tip **8b20d500** (pushed). Work files of this container
 3. Gates on the final tip: j70-tier.js <old.html> + MUT=all · kyngo-oldsave.js <old.html> · j70c-play · ag-paywin (= LIVE 3) · coregates (each hook ≤10 min) · quickcheck.js old save + perf · q-softlock A/B vs LIVE · kit-std-scan vs baseline · time-spill · bac-twin-scan + MUT=twinoff + MUT=flatcap · tier-b14-oldsave + mutants · kyngo-eq + KY_BUILD mutant · kawhy-verdict + scent.test vs LIVE.
 4. Then «RV READY BIG part 2 <sha>» to Foreman E (quote the «buy» table above).
 5. (E-TIER-B14e, added at rollover) Foreman E C14 message 15:14Z (read after my rollover, NOT started): E-TIER-B14-RV FAILed part 1 2487e9fa — read reviews/e-tier-b14-review.md on review/e-tier-b14-rv-m 4c9d3dc6 in full. FIX 1 prove the twin cap (58fd714c) against reviews/e-tier-b14-twincap.tsv in bac-twin-scan · FIX 2 the 18 textrise ways that drop the writer's loss kind keep it (scale, never replace) + a scan that FAILs a lost text-named loss kind · FIX 3 run + paste button-crawl alone, hooks 93–96, kit-std-scan, quickcheck.js, q-softlock A/B · RULING: a passive «back off / rest» way whose only gain is Sức is never NẶNG — re-place the 61 sets (passive → NHẸ, others re-solved text-true) + scan + mutant. Then ONE «RV READY BIG (part 1 fixes + part 2) <sha>» to Foreman E C14.
+
+---
+# E-TIER-B14f (successor, part 2c + part 1 fixes) — session_01DgYSWmTK3Su37GYkf6hpT6 · depth 6 · START_CTX ≈ 4 % (1M; get_session read 0, own estimate) → no rollover (≈ 22 % at the end)
+PRIORITY #1 CHECK ('j70c kyngo buy tier'): OD 27/11 ~00:46Z law 2 canon overwrite | main LIVE e1130869 (merged) | review/* e-tier-b14 abf4b608 → cc9eee64+, e-tier-b14-rv-m 4c9d3dc6 (RV FAIL part 1) | claims E-TIER-B14f (Foreman E C14 b83be99).
+KIT CHECK: reuses the kit kỳ ngộ choice card + option plaques (the buy twin is one more plaque «…, không dùng bạc», as in part 1); no UI part added or changed; kit-std-scan 6 (baseline 28).
+
+Branch review/e-tier-b14 (new commits only): e39bddb3 buy twin + FIX 1 · b567efb9 FIX 2 + passive ruling (78 sets) · 19575b97 merge LIVE e1130869 (jky optX hand-merged: twin arg + LIVE's PVQUY-POST gain line; built) · **cc9eee64 tip** REST FLOOR (ruling (a)). Handover branch 1aeeb965: tier-audit/classify.js REST FLOOR.
+
+## A. «buy» twin (Foreman E C14 buy ruling) — jky.js
+buyOf(c,i) = the piece's runtime price (cuPr of the dead consort's piece in the box / nguPr of the Nội vụ phủ rare, law 4 + 6c); kyTwOk / kyTw / optBac / optX / fireMe / fireNpc count it as Bạc → every buy option that costs Bạc gets its twin: all its Bạc (own + price) paid as Sức in its tier's band (twinSuc, kyTier), the piece still moves (law 6c), c.tw: a twin taker pays no Bạc and gets none back (kyBack); an NPC who cannot pay takes the twin (law 1). Law 3: every option gains (the piece / Thái hậu thiện cảm / rel / danh).
+| id | opt0 (special · price · twin · tier) | opt1 |
+|---|---|---|
+| vat_cu | item · 12 · twin · NHẸ | give · 0 · — (non-bạc road) · VỪA |
+| vat_ngu | item · 17 · twin · VỪA | buy · 17 · twin · NHẸ |
+| kyc-vat-006 | item · 12 · twin · NHẸ | give · 0 · — · VỪA |
+| kyc-vat-007 | item · 12 · twin · VỪA | give · 0 · — · NHẸ |
+| kyc-vat-008 | item · 12 · twin · NHẸ | give · 0 · — · VỪA |
+| kyc-vat-009 / 010 / 011 | item · 17 · twin · VỪA | buy · 17 · twin · NHẸ |
+(prices = the scan's test piece at rank 3; bac-twin-scan prints this table and FAILs if one is missing.) Law 12: vat_ngu shot on Fold 755×1000@2 + iPad 1180×820@2, looked 3×: «Nhận về dùng» Bạc 17 · «Tiến lên Thái hậu» Bạc 17 · «Nhận về dùng, không dùng bạc» Sức 15 · «Tiến lên Thái hậu, không dùng bạc» Sức 10; no overflow, plaques inside (option art «Đang thỉnh tranh…» = harness, no CDN). vat_cu / kyc-vat-009 would not fire in the shot harness (not shot).
+
+## B. FIX 1 — twin cap proved against the reviewer's list
+dev/test/data/e-tier-b14-twincap.tsv (RV file, copied) read by bac-twin-scan: 145 set×rank rows (55/45/45 at ranks 0/1/2) all laddered and rising (j68c-day-010 / j68c-kid-011 cannot be cast in the harness → laddered from their seed by the same rule, listed «from seed»). MUT=flatcap → these rows FAIL ✔ (and 88 ladder sets). j68c-day-001 NẶNG Bạc 80 → twin Sức 20 (NẶNG band 16..20), fc-newyear-c02 VỪA Bạc 40 → Sức 15 (VỪA band).
+
+## C. FIX 2 + RULING — dev/tools/cseeds_textrise/passive.py (one rule), gate dev/test/tier-text-scan.py
+- Scan (vs the writer's seeds, way matched by text): KIND = a way that lost ALL the writer's loss kinds (was 18 = RV list) · PASSIVE = a Sức-only rest way on NẶNG (was 61 = RV) · RISE = tier audit (audit_ok + REST FLOOR). Before: KIND 18 · PASSIVE 61. After: 0 · 0 · 0 → ALL PASS. Mutants: MUT=passive (rest way back on NẶNG) FAIL ✔ · MUT=dropkind FAIL ✔ · MUT=floor (non-passive NHẸ gaining more than VỪA) FAIL ✔.
+- Re-solve: 78 sets (17 KIND + 61 PASSIVE): rest way → NHẸ; every way keeps the writer's own loss kinds (as many as its steps hold, ≥1; Sức only ADDED), own gain keys only; cost rises strictly; fewest changed ways. Per way: dev/tools/cseeds_textrise/passive.tsv. E.g. «Nói thật là hơi nồng» Đức 1 / thiện cảm 1 (NHẸ) · «Quở nhẹ và bắt giặt lại áo» Danh 2 / Sức 1 + thiện cảm 1 · wc-ngoai-003 «Chúc nàng ngủ ngon rồi về» NẶNG → NHẸ Sức 1 / Đức 1.
+- Not touched (ruling): the 19 Sức-only ways on VỪA.
+- EXEMPT, listed for the reviewer: j72c-court-061#1 «Bổ huyết» stays Sức 2 (no writer Tai mắt): RV (2) put it among the «weaker, Sức acceptable» ways and no text-true placement exists (writer keys only: «An thần» thiện cảm 1 = 4 points is dearer than any 2-step Tai mắt + Sức cost).
+- RULING (a) (Foreman E C14 16:0xZ) — REST FLOOR, one named condition in cseeds_rise.rest_floor + tier-audit/classify.js (handover 1aeeb965): 3 ways and the cheapest way's whole gain is Sức → its gain is not compared with VỪA's; cost still strictly rising, NẶNG gains ≥ VỪA and more than every other way; it only turns FLAT into OK. **33 sets use it** (my question said 23 — that count used size m; with each set's real size it is 33): j7-009 010 014 019 020 021 022 025 029 032 035 043 044 049 050 051 052 057 060 062 · j68c-day-033 · j68c-sea-003 007 011 026 032 037 · j68c-court-038 · fc-xb-c02 c09 · j72c-court-049#1 050#1 · j72c-fam-040#1.
+
+## Gates on the tip (merge LIVE e1130869 built; cc9eee64 changes only python tools / scan)
+| check | result |
+|---|---|
+| validators j7 / j68 a–d / fseeds / wseeds / j72 | 0 errors (fseeds 31 old warnings) |
+| tier-text-scan + MUT passive / dropkind / floor | ALL PASS / FAIL ✔ ×3 |
+| bac-twin-scan · MUT=twinoff · MUT=flatcap | ALL PASS (ky 91 cards, 28 bạc ways incl. buy, all twinned; ladder 879 sets 0 not rising; twincap 145/145) · FAIL 6 ✔ · FAIL 2 ✔ |
+| tier-b14-oldsave vs LIVE · wcOm=id / wcOm=first / j7c4 | ALL PASS · 91 / 230 / 12 FAIL ✔ |
+| j70-tier vs LIVE · MUT=all | ALL PASS (130 routes, old save 122 plots) · 28 FAIL ✔ |
+| kyngo-oldsave · kyngo-eq · KY_BUILD=LIVE data + tier keys | ALL PASS (12 saves) · PASS · FAIL 279 ✔ |
+| j7c / j7c-reach / j68c (460) / j71c / wc (91) / j72c (256) / j70c (78) play | ALL PASS · reach 0 errors |
+| ag-paywin | 2 FAIL (2, 5) ⊂ LIVE e1130869 3 FAIL (2, 3, 5) — pre-existing |
+| time-spill-guard | PASS |
+| coregates G1 / G2 | PASS |
+| G3 kit-conform Fold | in the sequence: float «kveil» (the load veil, B14c's flake); alone: floats none, MISSING 331 ≤ LIVE 339 (same session) |
+| G4 30–85 · 92 look-dedupe · 93 press-keep · 94 q-softlock · 95 next-dead | PASS |
+| G4 96 kit-std-scan Fold + iPad | total 6 (baseline 28) {X06 4, X08 2} |
+| G4 96 noise-hygiene | static PASS · vp-doubled PASS · sampler-pure 9 PASS · runtime text-hygiene NEW 1 «124>110» [tinbao] «Sang buổi trưa, ngươi vẫn ở Tân Giả khố…» from j42/jplx/jstaff (no diff vs LIVE; a random robot-life line) → ticket, not branch-born · noise-day ADVISORY |
+| G4 90 button-crawl | capped at 600 s in the sequence; ALONE (1800 s limit): GATE PASS · 0 sure faults |
+| q-softlock A/B (LIVE e1130869 has __kringOff) | branch 3/3 PASS · LIVE 3/3 PASS |
+| kit-tier-lead (K-TIER-LEAD, LIVE's jone; branch never touches jone → one version) | ALL OK 7 tier leads · KMUT=1 FAIL 4/10 ✔ |
+| quickcheck.js old save from LIVE + perf | PASS 652 s · old save ok · perf new/live render 358/334 ms, tab 495/633, buổi 1819/6014, tasks>200 ms 50/58 |
+| kawhy-verdict · scent.test vs LIVE | KAWHY_LINE |
+Tickets: text-hygiene NEW «124>110» tinbao line (j42/jplx/jstaff, LIVE text); hardlock-choice FAIL 10 pre-existing (B14d).
