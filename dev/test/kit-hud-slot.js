@@ -1,7 +1,7 @@
 /* KIT §32.1s kitHudSlot check (KK50): node dev/test/kit-hud-slot.js <outdir> [device…]  (default fold ipadAir)
    Mock hook with the three wordings; per device: slot at the RIGHT END of the mood row (#hud-mood), ONE width for all three, one line (no wrap),
    inside the header, hit box ≥ 44 px tall, tap → hook tap (mood box NOT opened), tap on the mood bar → mood box still opens, no §77c stage chip. Shots per wording. */
-const {chromium}=require('playwright');const fs=require('fs');const D=require('./lib/device');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const fs=require('fs');const D=require('./lib/device');
 const OUT=process.argv[2]||'/home/user/wt/khs-shots';const DEV=process.argv.slice(3);const devices=DEV.length?DEV:['fold','ipadAir'];fs.mkdirSync(OUT,{recursive:true});
 const W=[["Sắc phong","5/32 tuần"],["Đại lễ","32/32 tuần"],["Sắc phong:","tạm hoãn"],["Sắc phong","129/129 tuần"]];/* rv197: 3 digits after a quốc tang must still fit the one width */
 (async()=>{const srv=await D.serveRoot();const b=await chromium.launch({proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}:undefined});const res=[];let fail=0;

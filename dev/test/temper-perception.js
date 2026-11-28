@@ -15,7 +15,7 @@
      npcMood  the motive gate adds BAL.tp.moodM for a heavily angry NPC (law 1: the same term as hers).
      oldsave  a save without S.tp loads and the rule runs.
    Checks per case: no page error, no horizontal page overflow, the case's expectation (ok); dead buttons counted by realtap. */
-const {chromium}=require('playwright');const fs=require('fs');const RT=require('./realtap.js');
+const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs');const RT=require('./realtap.js');
 const [,,URL,OUT,SIZES]=process.argv;fs.mkdirSync(OUT,{recursive:true});const sleep=t=>new Promise(r=>setTimeout(r,t));
 (async()=>{const b=await chromium.launch();const R={};let bad=0;
  for(const sz of (SIZES||"755x1000@2,1180x820@2").split(",")){const [wh,dpr]=sz.split("@");const [W,H]=wh.split("x").map(Number);const res={},errs=[];

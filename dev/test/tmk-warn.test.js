@@ -1,7 +1,7 @@
 /* TMK-WARN (F seat s21e; laws 6a / 2 / 1 / 7): the tai mắt who took bạc is warned before the «Mua chuộc người hầu» charge on her buyer ends her
    life, and has a tiered way out; NPC bought servants hear the same; her as the buyer is told. Real game functions.
    usage: node dev/test/tmk-warn.test.js [index.html]   MUTATE=nowarn | notext | nocut → must FAIL (exit 1) */
-const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const A=process.argv[2]||require('path').join(__dirname,'..','index.html');const URL=/^(file|https?):/.test(A)?A:'file://'+require('path').resolve(A);const MUT=process.env.MUTATE||"";
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:755,height:1000}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());
