@@ -92,7 +92,7 @@ const DQ_OWN=".kfoc,#popw,.kfoc-ov,.kfintro";
 /* her act in the focused ring runs through the ring's own steps (plaque lift → «Chọn» → in-ring speech → the game's reaction pop: jtoil toilFlush ~1 s
    later): a card queued within BAL.dayq.ringMine ms of her last tap inside the focused ring is HERS (painted over the ring, marked DQ.mine so a re-show
    keeps it) — the ring's mineLook (DIALOG-ORDER); a card that was already waiting before her tap stays held (dqPull/showModal «old») */
-function dqRingMine(){return !!(DQ.ringT&&Date.now()-DQ.ringT<BAL.dayq.ringMine)}
+function dqRingMine(){try{if(DQ.ringT&&Date.now()-DQ.ringT<BAL.dayq.ringMine)return true;const R=window.kitRing&&kitRing.cur;/* r2: her act owns its cards until the ring is idle again (jkring actWatch: R.actOn / R.actT) */return !!(R&&R.actOn&&Date.now()-(R.actT||0)<BAL.dayq.ringMine)}catch(e){return false}}
 function dqRingTap(t){try{const L=dqRingEl();return !!(L&&t&&t.nodeType===1&&L.contains(t)&&!(t.closest&&t.closest(".kring-band")))}catch(e){return false}}
 function dqTapIn(t){try{return !!(t&&t.nodeType===1&&t.closest&&t.closest(DQ_OWN))||dqRingTap(t)}catch(e){return false}}
 /* DIALOG-ORDER r2 (E96r FAIL 1 + OO-SWEEP root, owner rule via MAIN 156: «a dialog she opens from a tap goes to the FRONT; cards the game

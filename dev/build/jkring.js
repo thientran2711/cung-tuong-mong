@@ -229,11 +229,20 @@ function personPick(R,x,G){closePk(R);R.who=x;focusTag(R,x);
  if(!G.length){try{kitResultCard({title:x.p.name,ok:true,rows:[{k:"note",label:"",items:["Lúc này không có việc gì để làm với người này."]}]})}catch(e){}return}
  R.repick=()=>personPick(R,x);R.pk=pickOpen(R,{host:R.L,anchor:unionBox(R),avoid:others,side:"r",noLap:true,groups:G.map(g=>({k:g.k,n:g.n,acts:g.acts})),dismiss:false,onPick:(id,a)=>runAct(R,x,id,a)});return R.pk}
 function showQ(){try{if(typeof Q!=="undefined"&&Q.length&&document.getElementById("modal").hidden){if(typeof render==="function")render();if(Q.length&&document.getElementById("modal").hidden&&typeof showModal==="function")showModal()}}catch(e){console.error("kitRing frame",e)}}
-async function runAct(R,x,id,a){closePk(R);R.last=a&&a.n;try{if(typeof dfTap==="function"&&DF.F===R.F)dfTap(id);else dfRun(x.i,id)}catch(e){console.error("kitRing act",e)}
+async function runAct(R,x,id,a){closePk(R);R.last=a&&a.n;R.actOn=1;R.actT=Date.now();try{if(typeof dfTap==="function"&&DF.F===R.F)dfTap(id);else dfRun(x.i,id)}catch(e){console.error("kitRing act",e)}
  /* an event frame the act queued (Q): show it now (the place stage under the ring would have shown it on its next render) */await wait(60);showQ();
  const again=()=>{if(CUR!==R||R.sel<0||R.who!==x)return;if(R.saying||R.pk)return;if(typeof Q!=="undefined"&&Q.length&&!heldBy(R)||!document.getElementById("modal").hidden){showQ();setTimeout(again,400);return}personPick(R,x)};setTimeout(again,700)}
 /* DAYQ-RING: a card the GAME posted while she stands in the focused ring waits behind it (jdayq gate (c), the ring = the ONE person view): her plaques come
    back (she acts on, or ✕ leaves the focus and the card shows) — never a big figure with no plaques until the card she cannot see is answered */
+/* DAYQ-RING r2 (RV-193 F1): (1) HER ACT owns what it queues: R.actOn from her pick (runAct / an in-ring choice) until the ring is idle again — her plaques
+   back, no speech, not busy — for BAL.dayq.ringMine ms (jdayq dqRingMine reads R.actOn / R.actT: such a card paints over the ring, DQ.mine). A reaction
+   that comes late (jtoil toilFlush) or the khắc cards of the khắc her act spent are hers. (2) Her plaques ALWAYS come back: a focused person with no
+   plaques, no speech, nothing busy and no card on screen (the queue empty, or only cards held behind THIS ring) for BAL.dayq.ringBack ms gets them
+   again (personPick) — never «big figure, no plaques» with ✕ the only way out. */
+function actWatch(R){if(R.sel<0){R.actOn=0;R.np=0;return}const now=Date.now(),idle=!R.saying&&!!R.pk&&!R.busy;
+ if(R.actOn){if(!idle)R.actT=now;else if(now-R.actT>=((BAL.dayq&&BAL.dayq.ringMine)||3000))R.actOn=0}
+ const x=R.who,M=document.getElementById("modal");if(!x||R.pk||R.saying||R.busy||!M||!M.hidden||(typeof Q!=="undefined"&&Q.length&&!heldBy(R))){R.np=0;return}
+ if(!R.np){R.np=now;return}if(now-R.np<((BAL.dayq&&BAL.dayq.ringBack)||1200))return;R.np=0;if(R.o.acts){personPick(R,x);return}const G=acts(R,x);if(G.length)personPick(R,x,G)}
 function heldBy(R){try{return typeof dqRingEl==="function"&&dqRingEl()===R.L&&document.getElementById("modal").hidden}catch(e){return false}}
 /* the light speech bubble beside the big figure (kit speech look of §102.2 .ksay: soft paper, thin gold edge; no panel) */
 function sayBox(R,x){let b=R.say;if(!b){b=document.createElement("div");b.className="kring-say";R.L.appendChild(b);R.say=b}const m=kv(),B=R.sel>=0?unionBox(R):boxOf(R,x),W=R.L.g.w,H=R.L.g.H;
@@ -247,7 +256,7 @@ function adapter(R,x){const F={get el(){return R.L},get figEl(){return x.el&&x.e
    R.tl=typeof kitTypeLine==="function"?kitTypeLine(st,l.text):(st.textContent=l.text,{done:true,finish(){}});if(!calm())b.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:200,fill:"both"})};
   const next=e=>{if(e){e.stopPropagation();e.preventDefault()}if(R.tl&&!R.tl.done){R.tl.finish();return}k++;if(k<L.length){show();return}R.L.removeEventListener("pointerup",next,true);R.saying=0;b.remove();R.say=null;o.onDone&&o.onDone()};
   R.L.addEventListener("pointerup",next,true);show()},
- choices(list,cb){closePk(R);R.repick=()=>F.choices(list,cb);R.pk=pickOpen(R,{host:R.L,anchor:unionBox(R),side:"r",noLap:true,acts:(list||[]).map(a=>({id:a.id,n:a.n,pic:a.pic||"",word:a.word||"",ton:a.ton||"",off:!!a.off,why:a.why||""})),dismiss:false,onPick:id=>{closePk(R);cb&&cb(id);setTimeout(()=>{showQ()},60)}})},
+ choices(list,cb){closePk(R);R.repick=()=>F.choices(list,cb);R.pk=pickOpen(R,{host:R.L,anchor:unionBox(R),side:"r",noLap:true,acts:(list||[]).map(a=>({id:a.id,n:a.n,pic:a.pic||"",word:a.word||"",ton:a.ton||"",off:!!a.off,why:a.why||""})),dismiss:false,onPick:id=>{closePk(R);R.actOn=1;R.actT=Date.now();cb&&cb(id);setTimeout(()=>{showQ()},60)}})},
  setGroups(G){if(CUR!==R||R.sel<0||R.who!==x||R.saying)return;if(typeof Q!=="undefined"&&Q.length&&!heldBy(R))return;personPick(R,x,(G||[]).filter(g=>g.acts&&g.acts.length))},
  react(o){try{const ln=o&&o.line;if(!ln)return;const b=sayBox(R,x);b.innerHTML=`<span class="kring-st">${esc(ln)}</span>`;if(!calm())b.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.85},{opacity:0}],{duration:2600,fill:"both"}).onfinish=()=>{if(R.say===b&&!R.saying){b.remove();R.say=null}}}catch(e){}},
  open(){},close(){if(CUR===R&&R.sel>=0)back(R)},destroy(){closePk(R)}};return F}
@@ -274,7 +283,7 @@ function personPickScaled(R,x,k){const fw=x.fw,fh=x.fh,l=x.left,lf=x.lift||0;x.l
        (scaled from their head line until the feet clear the card top); back to full size when the card goes. Never over the card, never over a button. */
 function geoSig(){try{const g=kscnGeo();return [g.t,g.H,g.L,g.R,g.w].join(",")}catch(e){return ""}}
 function cardBox(){const t=document.getElementById("rtoast");if(!t||!t.classList.contains("on"))return null;try{const c=getComputedStyle(t);if(c.display==="none"||c.visibility==="hidden"||+c.opacity<.05)return null}catch(e){return null}const r=t.getBoundingClientRect();return r.width>4&&r.height>4?r:null}
-function watch(R){if(CUR!==R){clearInterval(R.watch);return}try{const gs=geoSig();if(gs&&gs!==R.gsig){const first=R.gsig==null;R.gsig=gs;if(!first)refit(R)}
+function watch(R){if(CUR!==R){clearInterval(R.watch);return}try{actWatch(R)}catch(e){console.error("kitRing act watch",e)}try{const gs=geoSig();if(gs&&gs!==R.gsig){const first=R.gsig==null;R.gsig=gs;if(!first)refit(R)}
  const c=cardBox(),cs=c?[c.left,c.top,c.width,c.height].map(Math.round).join(","):"";if((cs!==R.csig||(cs&&++R.ct%4===0))&&!R.busy&&!raf){R.csig=cs;yieldCard(R)}}catch(e){console.error("kitRing watch",e)}}
 function refit(R){if(CUR!==R||typeof kscnGeo!=="function")return;const g=kscnGeo(),L=R.L;L.style.left=g.L+"px";L.style.right=g.R+"px";L.style.top=g.t+"px";L.style.height=g.H+"px";L.g=g;
  if(R.sel<0){place(R)}else{const s=R.slots[R.sel];s.getAnimations().forEach(a=>{if(a.effect&&a.effect.getKeyframes().some(k=>k.transform))a.cancel()});const FG=focusGeo(R,s);R.fSc=FG.sc;R.fCx=FG.cx;R.fFeet=FG.feet;
