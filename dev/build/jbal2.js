@@ -1676,7 +1676,6 @@ Object.assign(BAL,{odb:{
  jmen:{odOh:35,odO:35,odO_2:45},
  jpet:{rbGo:100},
  jroute:{odRtSeeO:80,odO:62,odO_2:55,odO_3:55,odO_4:55,odO_5:42,odO_6:85,odO_7:50,odO_8:35,odO_9:22,odO_10:14,odO_11:38,odOA:30,odO_12:35,odOT:55,odOB:45,odOM:40,odO_13:45,odO_14:50,odO_15:30,odOV:45,odOR:38,odRtMgO:62},
- jts:{rbSmart:40},
  jtsb:{odOr:30,orPer:12,orWit:12,orDanhD:6/* «Báo lên Hoàng hậu / Thái hậu» (her and an NPC victim, tsbRepO): + orPer × the ức hiếp pieces, + orWit with a trusted witness, + Danh/orDanhD (were typed 12 / 12 / 6) */,odTd:38,odTc:34,odTsbMockO:44,leakO:35 /* Thu làm tai mắt: the turned servant also sells HER news (side chance) */},
  j95:{dcPrepTell:80,dcJ95drift:15,dcJ95week:15,dcJ95weekEye:12,dcJ95weekSpy:30,dcN:35,dcJ95week_2:15,dcC:70,dcJ95intent:40,dcJ95planTH:15,dcJ95watch:35,dcJ95watch_2:35,dcJ95caught:50,dcJ95npcCatch:35},
  j95b:{dcJ95bWeek:30},

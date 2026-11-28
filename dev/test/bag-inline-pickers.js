@@ -1,4 +1,4 @@
-/* (bag-inline-3 pickers) KIT §70.6 strip in every OTHER item picker: dress chest (toil), Hội phối đồ (ts), veil, gift picker, others' worn slots; scan: no item pop-up left on a tap.
+/* (bag-inline-3 pickers) KIT §70.6 strip in every OTHER item picker: dress chest (toil), (Hội phối đồ: contest removed 28/11 (owner), dress-contest-off.js), veil, gift picker, others' worn slots; scan: no item pop-up left on a tap.
    usage: node dev/test/bag-inline-pickers.js <outdir> [WxH,WxH…]. Original header of bag-inline.js follows: (review/bag-inline-rv): Tư trang › Túi đồ tap = strip UNDER the grid, no pop-up, no ✕; swap on 2nd tap;
    chips in the right column; Việc act pictures; action pop-ups stay. usage: node dev/test/bag-inline.js <outdir> [WxH,WxH…]
    Serves the repo root itself (no network). Replaces the pop-up checks of item-info.js for the bag site. Exit 1 on any failed check. */
@@ -38,13 +38,7 @@ const R={},FAIL=[];const chk=(tag,n,ok,d)=>{(R[tag].checks=R[tag].checks||{})[n]
   await p.evaluate(()=>{const ts=[...document.querySelectorAll('#kg82 [data-kinvkey="toil"][data-kinvi]:not(.kitem-empty)')];ts[ts.length>1?1:0].click()});await p.waitForTimeout(300);
   const s1b=await stripOf('#kg82 .toildet .kinldet');chk(tag,'toil-swap-in-place',s1b&&s1b.name&&s&&s1b.name!==s.name,[s&&s.name,s1b&&s1b.name]);
   await p.evaluate(()=>{try{kg82Close()}catch(e){}TOIL.st=null});await p.waitForTimeout(300);
-  /* 2. Hội phối đồ */
-  await p.evaluate(()=>{tsDressGame('thanh',()=>{})});await p.waitForTimeout(500);
-  s=await stripOf('#kg82 .ts-det .kinldet');chk(tag,'ts-strip-empty',s&&s.empty,s);
-  await p.evaluate(()=>{const t=document.querySelector('#kg82 [data-tsi]');t&&t.click()});await p.waitForTimeout(300);
-  s=await stripOf('#kg82 .ts-det .kinldet');chk(tag,'ts-strip-named',s&&!s.empty&&s.name&&s.picL&&!s.x&&!s.card&&s.acts.length>0,s);chk(tag,'ts-nooverflowX',s&&!s.over,s);chk(tag,'ts-acts-have-words',s&&s.acts.length>0&&s.acts.every(t=>/\p{L}/u.test(t||'')),s&&s.acts);chk(tag,'ts-no-old-strip',await p.evaluate(()=>!document.querySelector('#kg82 .kidet-strip')));
-  await shot('t2-hoi-phoi-do','#kg82 .ts-det .kinldet');
-  await p.evaluate(()=>{try{kg82Close()}catch(e){}});await p.waitForTimeout(300);
+  /* 2. Hội phối đồ (ts-strip-*): contest removed 28/11 (owner), dress-contest-off.js */
   /* 3. veil picker */
   await p.evaluate(()=>{S.inv.push({k:'mcnt'});S.inv.push({k:'mcnt'});window.__vlPick=null;S.scar={sev:1,need:6,pg:0,d:3,veil:0};tab='inv';try{localStorage.setItem('hclh-inv-sub','tui')}catch(e){}render()});await p.waitForTimeout(800);await p.evaluate(()=>{KMQ.length=0;document.querySelectorAll('.kmov').forEach(e=>e.remove());try{kmBusy=false}catch(e){}});
   const hasVeil=await p.evaluate(()=>typeof vlInvHTML==='function'&&!!document.querySelector('[data-vlpick]'));

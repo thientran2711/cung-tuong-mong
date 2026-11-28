@@ -293,7 +293,7 @@ try{if(typeof giveTo==="function"&&window.giveTo!==giveTo){giveTo=window.giveTo;
  if(typeof loLoseE==="function"){const l0=loLoseE;loLoseE=function(p,e){if(e&&e.bor)return null;return l0.apply(this,arguments)}}}catch(e){}})();
 (function(){if(typeof wdActBtns!=="function")return;const b0=wdActBtns;wdActBtns=function(e){try{if(e&&e.bor)return[]}catch(x){}return b0.apply(this,arguments)};window.wdActBtns=wdActBtns})();
 function dcNm(k){try{return (WD_ITEMS[k]||{}).n||itm(k).n||"Món đồ"}catch(x){return"Món đồ"}}
-function dcLoanRow(e){if(!e||!e.bor)return null;const o=dcByKey(e.bor.from);return["Mượn",`của ${o?dcName(o):"người khác"} · ${e.bor.why==="ts"?"xong hội phối đồ thì trả":"qua tuần sau trả"}`,"n"]}
+function dcLoanRow(e){if(!e||!e.bor)return null;const o=dcByKey(e.bor.from);return["Mượn",`của ${o?dcName(o):"người khác"} · qua tuần sau trả`,"n"]}
 /* ---------- co-op host: the guest's requests (jcoopask H, PROTOCOL §4.1); 1 = done, 0 = refused ---------- */
 (function(){const CW=window.COOPW;if(!CW||!CW.askH)return;
  const npc=id=>(typeof rivals!=="undefined"?rivals:[]).find(v=>v&&v.id===id&&!v.coop)||null;

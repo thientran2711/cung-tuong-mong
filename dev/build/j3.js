@@ -86,7 +86,12 @@ function deserQ(L){const out=[],seen=new Set();for(const e of L||[]){try{if(e.la
    a forced choice: no ✕, no tap-outside, no Esc. */
 const KIT_CLOSE_W=/^(?:✕\s*)?(?:‹\s*)?(Thôi|Lui|Đóng|Đã hiểu|Đã rõ|OK|Xong)$/;
 function kitCloseTxt(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim()}
-function kitCancelIx(m){if(!m||!m.opts||m.mustChoose)return -1;return m.opts.findIndex(c=>c&&KIT_CLOSE_W.test(kitCloseTxt(c.n))&&(!c.fx||Object.keys(c.fx).every(k=>!c.fx[k])))}
+/* THOI-CARDS (owner OD 26/11 ~22:43Z verbatim «lá bài thôi thì dẹp, để đó chi vô ích»; family law 11): a «Thôi, để dịp khác» / «Thôi, không hỏi nữa» /
+   bare «Để sau» / «Bỏ qua» option that carries NO effect (empty fx) and NO consequence line (x / j67 / wx / lx / risk / hint) only closes → it is the
+   cancel too (✕ + tap outside + Esc run it through chooseM, its go kept), never drawn as a card. One that says what it costs or loses stays. */
+const KIT_CLOSE_SOFT=/^(?:Thôi,? (?:để (?:dịp|lúc|hôm) khác|để sau|không (?:hỏi|làm gì|chơi|làm)(?: nữa)?)|Để sau|Bỏ qua)$/;
+function kitCloseSoft(c){return KIT_CLOSE_SOFT.test(kitCloseTxt(c.n))&&!["x","j67","wx","lx","risk","hint","sub","gain","loss","w","wt","k"].some(k=>c[k]&&String(c[k]).trim())}
+function kitCancelIx(m){if(!m||!m.opts||m.mustChoose)return -1;const nofx=c=>!c.fx||Object.keys(c.fx).every(k=>!c.fx[k]);const i=m.opts.findIndex(c=>c&&KIT_CLOSE_W.test(kitCloseTxt(c.n))&&nofx(c));return i>=0?i:m.opts.findIndex(c=>c&&nofx(c)&&kitCloseSoft(c))}
 /* KIT §6.2i ONE COPY OF A DIALOG (KK44, owner ruling 26/11 ~17:55Z via MAIN 161: fix the dead-close family at the ROOT): every dialog in the game becomes
    visible through showModal, so the one-copy guard runs at its ONE outer entry (jnolock, the outermost showModal wrapper, calls kitDlgFold before any
    inner wrapper rewrites the front card), not in each opener. An IDENTICAL waiting copy of the dialog in front (same title, class,
