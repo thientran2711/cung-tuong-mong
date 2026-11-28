@@ -854,7 +854,7 @@ E-FS2 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS2
 E-FS3 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS3 | session_01DgYSWnh7HGJ9YZMPdyJWAR (sonnet) | RUNNING | 28/11 19:05Z (Foreman E C14)
 E-FS4 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS4 | session_01DgYSWqDkaN2NSGAHQNnDPd (sonnet) | RUNNING | 28/11 19:05Z (Foreman E C14)
 D-PS-rank (flight play-stopper hunt, D area rank) | review/d-ps-rank | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izEH4T3x5ThYdK1ZXRR | DONE no play-stopper (reports/d-ps-rank.md; harness review/d-ps-rank 417c28f7 test-only) | 28/11 20:28Z
-D-PS-gift (flight play-stopper hunt, D area gift) | review/d-ps-gift | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izG7fhu2EhY1mGVtKAn | RUNNING | 28/11 18:50Z
+D-PS-gift (flight play-stopper hunt, D area gift) | review/d-ps-gift | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izG7fhu2EhY1mGVtKAn | DONE no play-stopper (reports/d-ps-gift.md; review/d-ps-gift 1e68da79 tests-only; K-EF-REL kit request) | 28/11 20:30Z
 D-PS-oan (flight play-stopper hunt, D area oan) | review/d-ps-oan | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izBpSk9ESQNqimAGDiD | RUNNING | 28/11 18:50Z
 D-FAMILY-GIFT-FIX (one-core roll(50) + d19-gift; dropped from LR-RULES-3 unit D) | review/d-family-gift-fix | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izEj2uB8dbtRoKjZJK3 | RUNNING | 28/11 18:50Z
 B-ROW26 DELTA RV (review/row26-talk-r3 385d8ec5, 3 hand-merged hunks; briefs/b-row26-talk-r3-delta-review.md) | review/row26-talk-r3 | session_01N1tNP3zT47KbrWydXuXuXy (opus) | RUNNING | 28/11 19:45Z (Foreman B ROOT 3 child 5)
