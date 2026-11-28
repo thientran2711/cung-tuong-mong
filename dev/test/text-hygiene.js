@@ -61,8 +61,8 @@ function statics() { const hits = [], files = fs.readdirSync(BUILD).filter(f => 
     const DEV = []; walk.full(ast, nd => { if (nd.type !== 'CallExpression') return; const c = nd.callee;
       if (c.type === 'MemberExpression' && c.object.type === 'Identifier' && c.object.name === 'KIT_SAMPLES' && c.property.name === 'push') DEV.push([nd.start, nd.end]);
       else if (c.type === 'Identifier' && c.name === 'lifeStore' && nd.arguments[0]) DEV.push([nd.arguments[0].start, nd.arguments[0].end]) });
-      /* a data id ({"id":"j70:catswap:dọa"} in the scene table jdlgsd.js) is a lookup key, never shown: skipped like the lifeStore label (review/road-dialogue) */
-    walk.full(ast, nd => { if (nd.type === 'Property' && !nd.computed && ((nd.key.type === 'Identifier' && nd.key.name === 'id') || (nd.key.type === 'Literal' && nd.key.value === 'id')) && nd.value.type === 'Literal' && typeof nd.value.value === 'string' && /^[a-z0-9_]+:\S+$/.test(nd.value.value)) DEV.push([nd.value.start, nd.value.end]) });
+    /* an object's «id» value is an internal key, never player text (sideline-dlg-4: DLGS_DATA unit id "j70:catswap:dọa" = family:plot:route, the route id is Vietnamese) */
+    walk.full(ast, nd => { if (nd.type === 'Property' && !nd.computed && ((nd.key.type === 'Identifier' && nd.key.name === 'id') || (nd.key.type === 'Literal' && nd.key.value === 'id')) && nd.value.type === 'Literal' && typeof nd.value.value === 'string') DEV.push([nd.value.start, nd.value.end]) });
     const isDev = nd => DEV.some(([a, b]) => nd.start >= a && nd.end <= b);
     const T = []; walk.full(ast, nd => { if ((nd.type === 'Literal' || nd.type === 'TemplateLiteral') && DEV.length && isDev(nd)) return; if (nd.type === 'Literal' && typeof nd.value === 'string') T.push([nd.value, nd.loc.start.line]);
       else if (nd.type === 'TemplateLiteral') T.push([nd.quasis.map(q => q.value.cooked == null ? q.value.raw : q.value.cooked).join('§'), nd.loc.start.line]) });
