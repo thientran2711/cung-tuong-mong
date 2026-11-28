@@ -79,7 +79,7 @@ const KR_KINDS=["rival","hh","emp","th","ty","ksp","lc","man","official"];
 function ringable(p){return !!p&&p.kind!=="chest"&&(KR_KINDS.includes(p.kind)||!!p.ref)}
 /* ---------- picture loading (figure painting + painted bbox) ---------- */
 async function loadFig(p){let src="";try{const q=p&&p.ref||p;src=typeof kitFigOf==="function"?kitFigOf(q):figFor(q)}catch(e){}if(!src)return null;
- const im=new Image();im.crossOrigin="anonymous";im.alt="";im.src=src;try{await im.decode()}catch(e){return null}
+ const im=new Image();im.crossOrigin="anonymous";im.alt="";im.src=src;/* KK83: capped decode (a stalled picture never freezes the ring) */try{if(typeof kitDecodeCap==="function"){if(!await kitDecodeCap(im))return null}else await im.decode()}catch(e){return null}
  const ob=typeof kscnOpaque==="function"?kscnOpaque(im):{l:0,r:1,t:0,b:1};return {src,ob,ar:im.naturalWidth/Math.max(1,im.naturalHeight)}}
 function memberEl(x,fh){const d=document.createElement("div");d.className="kring-m";const fw=fh*x.f.ar;d.style.cssText=`width:${fw}px;height:${fh}px`;
  const s=esc(x.f.src);d.innerHTML=`<img src="${s}" alt=""><img class="kring-dim" src="${s}" alt="" style="filter:brightness(${(BAL.kring||BAL.kdim).dimB||BAL.kdim.b}) saturate(${(BAL.kring||BAL.kdim).dimS||BAL.kdim.s})">`;x.el=d;x.dim=d.querySelector(".kring-dim");x.fw=fw;x.fh=fh;return d}
