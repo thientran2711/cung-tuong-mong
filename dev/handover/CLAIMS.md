@@ -819,3 +819,4 @@ B-ROW9 r2 FIXER (rv FAIL 4 items, reports/row9-net.md «## REVIEW») | review/ro
 Robot life flight2-s18g (Fold greedy seed 2026112582, LIVE 5fc4bc79) | review/flight2-s18 | seat s18 #3 (sonnet, Foreman F ROOT 8 c2) | RUNNING | 28/11 14:11Z
 B-COOP-REBIRTH-RESYNC r5 (successor of r4 4FALSWeN; room-e co-op hang + G1 lost gift + owed gates) | review/coop-rebirth-resync 505849c6 | session_01N1tNP4oKMF6wSsRrcwUM5v (opus) | RUNNING | 28/11 14:25Z (Foreman B ROOT 3 child 4)
 B-ROW12 r3 BIG RV (FRESH; review/row12-leave-r3 8ac4954c) | review/row12-leave-r3 | session_01N1tNP36wSzhy68qmWqHTX3 (opus) | RUNNING | 28/11 14:40Z (Foreman B ROOT 3 child 4)
+E-TIER-B14-RV | review/e-tier-b14 2487e9fa (part 1) → review/e-tier-b14-rv-m | (opening) | RUNNING | 2026-11-28T14:50Z | Foreman E C13
