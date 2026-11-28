@@ -5,7 +5,7 @@
    her life ending with no warning (S.dead after an option that showed no odds word and no death word).
    + C1: covKill on her at low Sức (jcover «sai người thủ tiêu») → «Sắp kiệt sức» first, alive (law: no life ending with no warning).
    usage: node dev/test/d-ps-oan-sweep.js [dev/index.html] [ids=a,b] [devs=fold,ipad] [roll=fail|ok]   → exit 1 on a FAIL
-          MUTATE=nowarn … ids=caning devs=fold → C1 must FAIL (exit 1). DPSDBG=1 → screenshot + state dump on a stuck run; RTLOG=1 → realtap log.
+          MUTATE=nowarn … ids=caning devs=fold → C1 must FAIL (exit 1); MUTATE=nokill → C1b must FAIL (rv: the second Sức-0 kills). DPSDBG=1 → screenshot + state dump on a stuck run; RTLOG=1 → realtap log.
    TEST SETUP ONLY (not game changes): entry roulette / boot title / evGate pacing off; a card's actor handed over when no NPC had a motive this run. */
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),http=require('http');
 const RT=require('./realtap.js');
@@ -66,9 +66,14 @@ const BUILD=id=>{const e=EVI[id];let pp=null,gate=true;try{gate=!!e.ok()}catch(x
   await settle();
   /* C1: covKill on her at low Sức */
   if(process.env.MUTATE==='nowarn')await p.evaluate(()=>{/* MUTATE: the old unguarded line (no «Sắp kiệt sức» first) → C1 must FAIL */window.kietSave=()=>false});
+  if(process.env.MUTATE==='nokill')await p.evaluate(()=>{/* MUTATE (rv): a guard that spares her every time (no real end, law 6a) → C1b must FAIL */const k0=window.kietSave;window.kietSave=()=>{k0();return true}});
   const c1=await p.evaluate(()=>{try{const a=liveRivals(false)[0];S.kiet=null;const s0=S.suc;S.suc=3;const r=covKill(a,ledgerId(S));const o={r:String(r).slice(0,90),dead:!!S.dead,suc:S.suc,card:Q.some(c=>/kiệt sức/i.test((c.t||'')+(c.h||'')))};return o}catch(e){return{err:String(e)}}});
   ok(!c1.err&&!c1.dead&&c1.card,`${dev} C1 covKill on her at Sức 3 → «Sắp kiệt sức» first, alive ${JSON.stringify(c1)}`);
-  await drain('C1');await p.evaluate(()=>{S.suc=60});
+  await drain('C1');
+  /* C1b (rv d-ps-oan): law 6a — after the warning, the NEXT Sức-0 blow still kills (the end really happens); then a fresh life for the sweep */
+  const c1b=await p.evaluate(()=>{try{const a=liveRivals(false)[0];if(S.kiet)S.kiet.w=1;S.suc=3;covKill(a,ledgerId(S));return{dead:!!S.dead,suc:S.suc}}catch(e){return{err:String(e)}}});
+  ok(!c1b.err&&c1b.dead,`${dev} C1b covKill again after the warning → the second Sức-0 kills (law 6a) ${JSON.stringify(c1b)}`);
+  if(c1b.dead)await settle();await p.evaluate(()=>{S.suc=60});
   const ids=KV.ids?KV.ids.split(','):await p.evaluate(()=>EV.map(e=>e.id));
   for(const id of ids)for(let i=0;i<5;i++){
    if(await p.evaluate(()=>!!S.dead))await settle();
