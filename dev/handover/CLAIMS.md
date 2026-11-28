@@ -861,3 +861,5 @@ B-ROW26 DELTA RV (review/row26-talk-r3 385d8ec5, 3 hand-merged hunks; briefs/b-r
 E-TIER-B14-RV2b (final merge review/e-tier-b14 → LIVE) | review/e-tier-b14-rv2-m2 | (opening) | RUNNING | 2026-11-28T19:50Z | Foreman E C15
 F-TWOTAP-ROOT (plaque «Chọn» no-op / lift stays up — game-side root + whole family, flight play-stopper) | review/f-twotap-root | session_01UV1SzkxEYj6qAXKHivpSyf (opus, Foreman F ROOT 8 c4) | RUNNING | 28/11 20:01Z
 D-FAMILY-GIFT-FIX BIG RV | review/d-family-gift-fix-rv | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / rv session_01964izBmHFhTgBbLEobioyq | RUNNING | 28/11 20:55Z (fixer Ej2uB8db SSK 602f9e91, archived)
+Robot life flight2-s24a iPad sens seed 2026112598 on LIVE 81f9733c+ (F seat s24 #1) | review/flight2-s24 | session_01UV1SzkPxqAAcQ7q29WsNdS (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 20:57Z
+F-OFFLINE-QA (flight offline test only: «Tải hết để chơi offline» + network cut, Fold + iPad; fixes stay with MAIN FLIGHT-OFFLINE) | reports/f-offline-qa.md | session_01UV1Szj6udj7geU814uUSAL (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 20:57Z
