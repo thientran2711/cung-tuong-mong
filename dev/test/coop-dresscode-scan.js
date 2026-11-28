@@ -113,13 +113,10 @@ const INST=([seat,world])=>{window.__T={};window.__st={her:0,lend:0,npc:0,fail:0
  const TR=Object.keys(BAL.dc.piece).filter(k=>WD_ITEMS[k]&&WD_ITEMS[k].sl==='tram'&&!WD_ITEMS[k].nt);
  window.__stock=(r,nv)=>{nv=nv||2;const fams=[...new Set(TR.map(k=>BAL.dc.piece[k][0]))];S.inv=S.inv||[];let n=0;for(const f of fams)if((r*7+n++)%10<3){const k=TR.find(k=>BAL.dc.piece[k][0]===f);if(!S.inv.some(e=>e&&e.k===k))S.inv.push({k,from:'emp'})}
   if(world)for(const v of rivals)if(v&&!v.coop&&v.alive){v.inv=v.inv||[];if(v.inv.filter(e=>e&&WD_ITEMS[e.k]&&WD_ITEMS[e.k].sl==='tram').length<nv)for(let i=0;i<nv;i++)v.inv.push({k:TR[(v.id*13+i*7+r)%TR.length],from:'emp'})}};
- /* r4b (F1): the Hội phối đồ pieces in the NPC chests (host world) and her pieces a visit may ask for (each seat her own S) */
- window.__stockTs=()=>{const tags=[...new Set(Object.values(TS_THEME).flatMap(t=>t.tags))].filter(k=>IT[k]);let n=0;if(world)for(const v of rivals)if(v&&!v.coop&&v.alive){v.inv=v.inv||[];for(let i=0;i<2;i++)v.inv.push({k:tags[(v.id*5+i*11+n++)%tags.length],from:'emp'})}
-  S.inv=S.inv||[];for(const k of [Object.keys(IT).find(k=>IT[k].kd==='Y phục'),'dancoc',Object.keys(IT).find(k=>IT[k].kd==='Trâm cài')])if(k&&!S.inv.some(e=>e&&e.k===k))S.inv.push({k,from:'emp'})};
- /* her two new loan roads this week: the Hội phối đồ «Mượn» (a contest announced: month 4 / 10) and the «Cho mượn» visit */
- window.__tsRoads=(r1,r2,r3)=>{try{const s=tsS();if(!s.dress){const m=S.month<4?4:S.month<10?10:16;const ths=Object.keys(TS_THEME);s.dress={th:ths[Math.floor(r1*ths.length)],m:(m-1)%12+1,y:S.year+(m>12?1:0)}}
-  if(!s.borrow&&r2<.5){const o=tsBorrowOpts(s.dress.th).find(o=>!o.tsDis);if(o)o.go()}
-  if(r3<.25){const L=rivals.filter(v=>v&&!v.coop&&v.alive&&!v.out);const v=L[Math.floor(r1*L.length)];const vi=Math.floor(r2*3);const d=v&&PEND.e68borrowDress({a0:v.id,vi});if(d&&d.o)d.o[r3<.12?0:1].go()}}catch(e){return String(e)}return null};
+ /* r4b (F1): her pieces a visit may ask for (each seat her own S); the Hội phối đồ pieces in the NPC chests: contest removed 28/11 (owner), dress-contest-off.js */
+ window.__stockTs=()=>{S.inv=S.inv||[];for(const k of [Object.keys(IT).find(k=>IT[k].kd==='Y phục'),'dancoc',Object.keys(IT).find(k=>IT[k].kd==='Trâm cài')])if(k&&!S.inv.some(e=>e&&e.k===k))S.inv.push({k,from:'emp'})};
+ /* her loan road this week: the «Cho mượn» visit (the Hội phối đồ «Mượn»: contest removed 28/11 (owner), dress-contest-off.js) */
+ window.__tsRoads=(r1,r2,r3)=>{try{if(r3<.25){const L=rivals.filter(v=>v&&!v.coop&&v.alive&&!v.out);const v=L[Math.floor(r1*L.length)];const vi=Math.floor(r2*3);const d=v&&PEND.e68borrowDress({a0:v.id,vi});if(d&&d.o)d.o[r3<.12?0:1].go()}}catch(e){return String(e)}return null};
  return true};
 (async()=>{const b=await chromium.launch();
  const A=await mk(b,'fold',[755,1000,2]),B=await mk(b,'ipad',[1180,820,2]);ALL.push(A,B);
@@ -169,7 +166,7 @@ const INST=([seat,world])=>{window.__T={};window.__st={her:0,lend:0,npc:0,fail:0
   prev=now;if(w%8===7)console.log('week',w,'tags',Object.keys(all).length,'persist',persist.length,'trans',trans,Math.round((Date.now()-t0)/1000)+'s')}
  const sa=await A.p.evaluate(()=>__st),sb=await B.p.evaluate(()=>__st);
  ok(weeksOk>=72,`≥ 2 bot years merged (${weeksOk}/${NW} weeks advanced for both)`);
- ok((sa.w_ts||0)+(sb.w_ts||0)>=2&&(sb.w_ts||0)>=1&&(sa.w_ev||0)+(sb.w_ev||0)>=3,`r4b: the Hội phối đồ loans (host ${sa.w_ts||0} · guest ${sb.w_ts||0}) and «Cho mượn» visit loans (host ${sa.w_ev||0} · guest ${sb.w_ev||0}) through the one loan rule`,{sa,sb});
+ ok((sa.w_ev||0)+(sb.w_ev||0)>=3,`r4b: (Hội phối đồ loans: contest removed 28/11 (owner), dress-contest-off.js) the «Cho mượn» visit loans (host ${sa.w_ev||0} · guest ${sb.w_ev||0}) through the one loan rule`,{sa,sb});
  ok(sa.her+sb.her>=3&&sa.lend+sb.lend>=3&&sa.npc>=10&&sb.her>=1,`loans on every road (host her ${sa.her} lend ${sa.lend} NPC↔NPC ${sa.npc} · guest her ${sb.her} lend ${sb.lend})`,{sa,sb,dist});
  if(!+process.env.COOP_SKEW)ok(!clk.length,`both seats on the same loan clock (dcWk) after every merged week (${clk.length} weeks differ)`,clk.slice(0,4));
  ok(!persist.length,`every lent piece in exactly ONE place over both seats after each merged week (${persist.length} persistent, ${trans} one-week transients, ${ghosts} refused-race ghost weeks ≤ 3, ${refused} refused guest borrows dropped, ${flight} in-flight requests)`,persist.slice(0,6));
