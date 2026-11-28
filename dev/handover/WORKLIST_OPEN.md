@@ -51,11 +51,9 @@ State: LIVE = on main · partly = some pieces LIVE · open.
 | ~~30~~ | ~~Tốn no-minus~~ | KK56 | LIVE d95b4db4 (tốn piece always a cost) |
 | ~~31~~ | ~~B save stack (silent save loss + reload rewind) — PLAY-STOPPER~~ | B | CLOSED: rv26 bd47c753 LIVE 27/11 ~19:24Z |
 | ~~33~~ | ~~mg-trim-r6 group: Trang điểm một chạm, Học nhanh, Chăm nhanh (OB 14/21/27) + srv-rank, parity-facfix, help-housemate, selx-fair~~ | D lead | LIVE d9ca7892 (Bundle 2: srv-rank, help-housemate, selx-fair; mg-trim 0b43ee55, parity-facfix 066d9af0) |
-| 34 | DRESS-FIX: Trang điểm chọn áo/hoa, ô gộp, xa xỉ, thay đồ ngang giá, NPC-driven lột đồ (OB 48–52, 56) | DRESS-FIX | open |
 | 35 | KK44 kit sweep: map icons big (44), buổi tint (45), old frames → kit (57), map-zones-r7 (5/31) | KK44 | open |
 | 36 | Wording/hint batch: odds wording 43, WORDING-GAIN 53, closing-chip 39, buy-where links 41, OB-VERDICT-3 (42), kit-bac-progress 36, kit-name-stranger 22 | various | open/queue |
 | 37 | Oán rate (OB 55) + daily noise (qc-noise r10b) | D | open |
-| 38 | Found on LIVE: «Hội phối đồ: báo đề» empty-list stuck modal (Fold); ob-oan-enc «Nguy hiểm chung» FAIL | DRESS-FIX (Hội phối đồ) + OAN-PACE-2 (ob-oan-enc) | open |
 | ~~40~~ | ~~ACT-MOVE: person acts only where she really is (Dư đồ meet / Hành sự / her palace), Emperor 6 moves (OD 00:32–00:54Z)~~ | ACT-MOVE-3 | LIVE 0562e15f (act-move-5 batch 1+2 via door-onetap land) |
 | ~~41~~ | ~~DOOR-ONETAP: all 58 merged doors → one-tap best-fit acts, tier bounds outcome, NPC + co-op same (OD 01:03–01:14Z)~~ | DOOR-ONETAP | LIVE 0562e15f (lc28-do); door-onetap-hs delta f984a862 at RV-163F |
 | 42 | Whole-game 3-tier Nhẹ/Vừa/Nặng audit + convert (law 2 rewritten, OD 00:46–00:50Z) | Foreman E | open: audit running |
