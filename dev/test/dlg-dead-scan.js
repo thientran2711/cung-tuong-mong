@@ -9,6 +9,9 @@
      4. REAL-TAP the way out (realtap.js tap; option cards via rt.choose = lift → ✓) and check the dialog closed or moved on within 2.5 s.
    A case FAILs when after scrolling to the end NO way out is reachable, or the tapped way out leaves the same dialog up (dead button).
    Item pickers: every tile of the grid must be reachable by real scrolling (+ pager) and its tap must choose it; the confirm (kipgo) must be reachable.
+   KK78 K-DH-LATER: + danhhieu_up / danhhieu_pick / danhhieu_back / danhhieu_worn (every title dialog way out). PLAIN=1: a way out that is an option
+   card gets ONE plain real tap (a person who does not look for ✓) instead of rt.choose. MUTATE=1: the picker's «Để sau» re-opens the same picker
+   (the robots' «close does nothing») → danhhieu_pick FAILs.
    usage: node dev/test/dlg-dead-scan.js [--root <worktree>] [--dev fold,ipad] [--only a,b] [--out dir]   (exit 1 on any FAIL)
    Never uses .click() / dispatchEvent to PRESS a button: page.evaluate only opens the dialog (setup) and READS the screen. */
 'use strict';
@@ -101,6 +104,12 @@ const CASES = {
   toast: { way: /./, open: () => { Q.push({ __once: 'toast', t: 'Tin báo', h: '<p>Nơi này sắp đóng cửa, mời tiểu chủ rời đi.</p>' }); showModal() } },
   /* «Danh hiệu mới» (jdh dhNotice): «Để sau» (F 12:20Z: dead) */
   danhhieu: { way: /^(✕|Để sau|Đóng|Lui)$/, open: () => { const k = Object.keys(DH_CAT).find(x => !(S.dh && S.dh[x] && S.dh[x].i >= 0)); S.dh = S.dh || {}; S.dh[k] = { n: 1, i: 0, at: [''] }; dhNotice(k); showModal() } },
+  /* KK78 K-DH-LATER (law 11, the whole title-dialog family): «Danh hiệu lên bậc» (i>0), the bonus picker «Đeo «X»» «Để sau» (from the notice) and
+     «Quay lại» (from Nhiệm vụ › Danh hiệu), and the worn title's «Đã hiểu». dhKey2 = a title with ≥ 2 bonuses (the picker is a real dialog). */
+  danhhieu_up: { leave: true, way: /^(✕|Để sau|Đóng|Lui|Thôi)$/, open: () => { const k = Object.keys(DH_CAT).find(x => !(S.dh && S.dh[x])); S.dh = S.dh || {}; S.dh[k] = { n: 3, i: 1, at: [''] }; dhNotice(k); showModal() } },
+  danhhieu_pick: { leave: true, way: /^(Để sau)$/, choose: true, open: () => { const k = window.__dhK2 || (window.__dhK2 = Object.keys(DH_CAT).find(x => { S.dh = S.dh || {}; const had = S.dh[x]; S.dh[x] = had || { n: 3, i: 0, at: [''] }; const w = S.titleWorn; Q.length = 0; dhPick(x); const ok = !!(Q[0] && Q[0].opts && Q[0].opts.length >= 3); Q.length = 0; try { closeModal() } catch (e) { } S.titleWorn = w; if (!ok && !had) delete S.dh[x]; return ok })); dhPick(k); if (window.__MUT) { const m = Q[0], o = m.opts[m.opts.length - 1]; o.go = () => { dhPick(k) } } } },
+  danhhieu_back: { leave: true, way: /^(Quay lại)$/, choose: true, open: () => { const k = window.__dhK2 || (window.__dhK2 = Object.keys(DH_CAT).find(x => { S.dh = S.dh || {}; const had = S.dh[x]; S.dh[x] = had || { n: 3, i: 0, at: [''] }; const w = S.titleWorn; Q.length = 0; dhPick(x); const ok = !!(Q[0] && Q[0].opts && Q[0].opts.length >= 3); Q.length = 0; try { closeModal() } catch (e) { } S.titleWorn = w; if (!ok && !had) delete S.dh[x]; return ok })); dhPick(k, true) } },
+  danhhieu_worn: { leave: true, way: /^(✕|Đã hiểu|Lui)$/, open: () => { const k = window.__dhK2 || (window.__dhK2 = Object.keys(DH_CAT).find(x => { S.dh = S.dh || {}; const had = S.dh[x]; S.dh[x] = had || { n: 3, i: 0, at: [''] }; const w = S.titleWorn; Q.length = 0; dhPick(x); const ok = !!(Q[0] && Q[0].opts && Q[0].opts.length >= 3); Q.length = 0; try { closeModal() } catch (e) { } S.titleWorn = w; if (!ok && !had) delete S.dh[x]; return ok })); dhWear(S, k); dhNotice(k); showModal() } },
   /* a long event card with 6 options (S/M/L frames; options at the end of the scroller) */
   eventlong: { way: /^(Thôi|✕)$/, open: () => { const L = []; for (let i = 0; i < 18; i++)L.push('<p>Trong cung lời đồn lan nhanh như gió, người này nói với người kia, chẳng ai biết thật giả ra sao, chỉ thấy lòng người xao động không yên.</p>'); Q.push({ t: 'Lời đồn trong cung', h: L.join(''), opts: [1, 2, 3, 4, 5].map(i => ({ n: 'Cách thứ ' + i, fx: { danh: 1 }, x: 'thành: Danh +1', go: () => { } })).concat([{ n: 'Thôi', fx: {}, go: () => { } }]) }); showModal() } },
   /* VIEW panels (kit.view: one copy in Q, never saved): «Lịch tháng», «Tin chờ người sai đi» (robots: «Lui» no effect on a duplicated queued copy) */
@@ -263,7 +272,7 @@ async function runCase(p, dev, name, C, rows) {
   let st = null; for (let k = 0; k < 10; k++) { await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll('.kfgain').forEach(e => e.remove())); st = await p.evaluate(READ); if (st.up) break }
   await p.waitForTimeout(600); st = await p.evaluate(READ);
   if (!st.up) { st.dbg = await p.evaluate(() => { const M = document.getElementById('modal'); let dawn = null; try { dawn = dqDawn() } catch (e) { dawn = 'x' } return { hid: M.hidden, dawn, dtc: !!document.getElementById('kdaytc'), dawnEl: !!document.getElementById('dawn'), rf: window.RF ? { held: RF.held, depth: RF.depth } : null, dq: window.DQ ? DQ.stat.modalHeld : null, dlg: (() => { const d = M.querySelector('.dlg'); if (!d) return null; const r = d.getBoundingClientRect(), cs = getComputedStyle(d), mc = getComputedStyle(M); return [Math.round(r.width), Math.round(r.height), cs.visibility, cs.opacity, cs.display, mc.display, mc.visibility, M.className, d.className] })(), user: window.DQ && DQ.user, mst: M.getAttribute('style'), bcl: document.body.className, kf: document.querySelectorAll('.kfgain,.kmov').length, ancV: (() => { let a = []; for (let e = M; e; e = e.parentElement) a.push(e.tagName + ':' + getComputedStyle(e).visibility); return a.join('>') })(), kids: [...document.body.children].filter(x => !x.hidden && getComputedStyle(x).display !== 'none').map(x => x.id).join(',') } }); rows.push({ dev, name, verdict: 'SKIP', why: 'dialog did not open', st }); return }
-  const t0 = st.t, sig0 = st.sig;
+  const t0 = st.t, sig0 = st.sig, tq0 = st.t || st.q0;
   await p.screenshot({ path: path.join(OUT, `${dev}-${name}-open.jpg`), type: 'jpeg', quality: 50 });
   const ended = await scrollEnd(p, true);
   await p.screenshot({ path: path.join(OUT, `${dev}-${name}-end.jpg`), type: 'jpeg', quality: 50 });
@@ -277,14 +286,16 @@ async function runCase(p, dev, name, C, rows) {
   let ok = false, taps = 0;
   for (let k = 0; k < 3 && !ok; k++) {
     const sel = `[data-ddsw="${pick.tag}"]`;
-    const alive = await p.$(sel); if (!alive) { ok = true; break }
+    /* KK78: a way that must LEAVE the dialog (C.leave) is ok only when the dialog is gone or another one is up — the same dialog made again
+       (new nodes, same title) is the robots' «close does nothing» */
+    const alive = await p.$(sel); if (!alive) { if (C.leave) { const s1 = await p.evaluate(READ); ok = !s1.up || (s1.t || s1.q0) !== tq0 } else ok = true; break }
     /* KK65 (RV-178 nit b): an OPTION card is chosen the way a person does (rt.choose: hand = lift → ✓), even when its label reads like a close
        («Để sau!» of «Danh hiệu mới» is a hand card: tapping its body only lifts it — KIT §101 / realtap rt.choose) */
-    const r = (C.choose || pick.opt) ? await rt.choose(sel, { screen: name, label: pick.lab }) : await rt.tap(sel, { screen: name, label: pick.lab });
+    const r = (C.choose || pick.opt) && !process.env.PLAIN ? await rt.choose(sel, { screen: name, label: pick.lab }) : await rt.tap(sel, { screen: name, label: pick.lab });
     taps++;
     await p.waitForTimeout(2500);
     const s2 = await p.evaluate(READ);
-    ok = !s2.up || s2.sig !== sig0;
+    ok = C.leave ? (!s2.up || (s2.t || s2.q0) !== tq0) : (!s2.up || s2.sig !== sig0);
     if (!r && !ok) break;
   }
   if (!ok) await p.screenshot({ path: path.join(OUT, `${dev}-${name}-dead.jpg`), type: 'jpeg', quality: 55 });
@@ -294,7 +305,7 @@ async function runCase(p, dev, name, C, rows) {
 (async () => {
   const b = await chromium.launch(); const rows = []; let fails = 0;
   for (const dev of DEVS) {
-    const ctx = await b.newContext({ viewport: VP[dev], serviceWorkers: 'block', hasTouch: true, isMobile: false });
+    const ctx = await b.newContext({ viewport: VP[dev], serviceWorkers: 'block', hasTouch: true, isMobile: false }); if (process.env.MUTATE) await ctx.addInitScript(() => { window.__MUT = 1 });
     await ctx.route('http://localhost:8817/**', r => { const u = new URL(r.request().url()); const f = path.join(ROOT, decodeURIComponent(u.pathname)); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' }); return r.fulfill({ status: 200, contentType: f.endsWith('.html') ? 'text/html; charset=utf-8' : f.endsWith('.js') ? 'application/javascript' : 'application/octet-stream', body: fs.readFileSync(f) }) });
     const p = await ctx.newPage(); p.setDefaultTimeout(240000); const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 160)));
     await p.goto('http://localhost:8817/index.html', { waitUntil: 'domcontentloaded' });
