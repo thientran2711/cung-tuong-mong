@@ -842,3 +842,4 @@ F-FIRSTCARD-CHK (first-card «Rất vững» ends life, law 7; check LIVE, fix l
 Robot life flight2-s22a Fold cover cautious seed 2026112592 on LIVE 06f1c98a+ (F seat s22 #1) | review/flight2-s22 | session_01UV1SzjYRnxkPUrtFWtNUra (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:30Z
 Robot life flight2-s23a Fold cautious seed 2026112593 on LIVE 06f1c98a+ (F seat s23 #1) | review/flight2-s23 | session_01UV1SzjWv1v4Btg2bsta22F (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:30Z
 Robot life flight2-s21m iPad sens seed 2026112591 on LIVE 06f1c98a+ (F seat s21 #4) | review/flight2-s21 | session_01UV1SzkCmeM3d6nqKyUdCXD (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:32Z
+A-COOP #5 co-op room flight2-coop1j-g seed 2026112594 on LIVE 06f1c98a+ | review/flight2-coop | session_01UV1SzjgCNthhDdsCj8mdmB (opus, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:34Z
