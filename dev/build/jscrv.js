@@ -59,7 +59,7 @@ function scrvEl(dest){let v=document.getElementById("kveil");if(!v){v=document.c
  /* a veil already up keeps its line (the place line stays when the event of that place comes in under it) */
  if(v.hidden||v.classList.contains("out")){v.style.setProperty("--kscrv-word",KIT_SCRV.word+"ms");const l=v.querySelector(".kscrv-l");l.textContent=kitScrvWord(dest);l.style.animation="none";void l.offsetWidth;l.style.animation=""}
  v.classList.remove("out");v.hidden=false;return v}
-let SCRV_RUN=null;
+let SCRV_RUN=null;let SCRV_UP0=0;/* when the veil last went up (K-VEIL-CAP) */
 function scrvReveal(){const v=document.getElementById("kveil");if(!v||v.hidden||v.classList.contains("out"))return;v.classList.add("out");setTimeout(()=>{if(v.classList.contains("out")){v.hidden=true;v.classList.remove("out")}},KIT_SCRV.fade+20)}
 /* at the safety cap a picture still loading is NOT shown half-painted: it stays invisible until it is loaded AND decoded (a hole for a moment, never a stand-in).
    RV-174 FAIL-1 (LRM3): one pass + polling missed pictures attached / changed between polls → once the cap fires a LATE GUARD (MutationObserver on root:
@@ -98,7 +98,10 @@ async function scrvWaitAll(root,t0,P){const raf=()=>new Promise(r=>requestAnimat
   await Promise.race([Promise.all(P),new Promise(r=>setTimeout(r,left))]);await raf();P=scrvPend(root);if(!P.length){/* settle: portraits / figures some views set a few frames later */await new Promise(r=>setTimeout(r,90));P=scrvPend(root);if(!P.length)return "ok"}}return "loop"}
 function kitScreenVeilUntil(root,dest){root=root||document.body;KIT_SCRV.stat.n++;const P=scrvPend(root);
  if(!P.length){if(!SCRV_RUN)scrvReveal();scrvPrefetch();return Promise.resolve(false)}
- const t0=performance.now();scrvEl(dest);KIT_SCRV.stat.veiled++;(KIT_SCRV.stat.log=KIT_SCRV.stat.log||[]).push(dest);if(KIT_SCRV.stat.log.length>40)KIT_SCRV.stat.log.shift();const run={t0};SCRV_RUN=run;
+ /* K-VEIL-CAP (KK82, HAU-CUNG3 22:01Z «Đang bày tranh…» >20 s, iPad, CDN stalls): the safety cap counts from the moment the veil went UP, not per view —
+    a new view that comes under a veil already up (arriving at a place → its event card) used to restart the cap (2 views = 20 s with no button). */
+ const v0=document.getElementById("kveil"),upNow=!!(v0&&!v0.hidden&&!v0.classList.contains("out"));if(!upNow||!SCRV_UP0)SCRV_UP0=performance.now();
+ const t0=KIT_SCRV.capFromUp===false?performance.now():SCRV_UP0;scrvEl(dest);KIT_SCRV.stat.veiled++;(KIT_SCRV.stat.log=KIT_SCRV.stat.log||[]).push(dest);if(KIT_SCRV.stat.log.length>40)KIT_SCRV.stat.log.shift();const run={t0};SCRV_RUN=run;
  return scrvWaitAll(root,t0,P).then(why=>{if(SCRV_RUN!==run)return true;SCRV_RUN=null;const ms=Math.round(performance.now()-t0);KIT_SCRV.stat.ms.push(ms);KIT_SCRV.stat.last={dest,word:kitScrvWord(dest),ms,why,n:P.length};scrvReveal();if(why!=="cap"&&KIT_SCRV.after)scrvHideLate(root,1);scrvPrefetch();return true})}
 /* 97.7 IDLE PREFETCH (MAIN 118, 24/11): once a view is settled, the room pictures of the places one walk away (nearest KIT_SCRV.pre,
    by travel time, reachable now) are fetched + decoded one at a time when the device is idle, so most moves find them ready (no veil). */
