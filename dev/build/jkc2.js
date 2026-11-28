@@ -92,7 +92,7 @@ function kc2Words(){try{const W=(S&&S.kc&&S.kc.kd)?KC2W[S.kc.kd]:(typeof NLP!=="
 (function(){const r0=render;render=function(){kc2Words();return r0.apply(this,arguments)}})();
 
 /* ---------- title words: at home she is a Thôn nữ / a Công chúa, never a palace rank, never "Tiểu thư" ---------- */
-(function(){const t0=kcTitle;kcTitle=function(){const d=kc2D();if(d==="dan")return `Thôn nữ ${S.kc&&S.kc.vil?S.kc.vil:"họ "+tdSur(S.name)}`;if(d==="nc")return kc2L().title;return t0.apply(this,arguments)}})();
+(function(){const t0=kcTitle;kcTitle=function(){const d=kc2D();if(d==="dan")return S.kc&&S.kc.vil?`Thôn nữ ${S.kc.vil}`:"Thôn nữ";/* KC-TITLE-DUP (G4 text-hygiene «Thôn nữ họ Đoan Mộc Đoan Mộc Lạc Y»): the title sits beside her full name, so never «họ <surname>» */if(d==="nc")return kc2L().title;return t0.apply(this,arguments)}})();
 (function(){const p0=pMe;pMe=function(){const f=p0.apply(this,arguments);try{if(isKc())f.rw=meRankN()}catch(e){}return f}})();
 (function(){const r0=rkOfFace;rkOfFace=function(kind,o){if(o===S&&kc2On())return["c0",meRankN()];if(o===S&&isKc()){const g=r0.apply(this,arguments);return Array.isArray(g)?[g[0],meRankN()]:g}return r0.apply(this,arguments)}})();
 (function(){const r0=rkName;rkName=function(p){if(p===S&&isKc())return meRankN();return r0.apply(this,arguments)}})();
@@ -446,7 +446,7 @@ function kc2EnterNc(tier,sc,raw){const K=S.kc;const top=(S.origin&&S.origin.r)||
 
 /* ---------- endings at home (life ends: the jkc end card, with this road's words) ---------- */
 try{Object.assign(PD_END,{"Ở lại quê nhà":12,"Làm thiếp nhà phú hộ":5,"Làm người ở nhà lý trưởng":3,"Công chúa ở lại cố quốc":12})}catch(e){}
-function kc2End(h,t){if(S.dead)return;S.kc.end=h;Q=Q.filter(m=>m.cls==="end"||m.nl);over(h,t+` <span class="past">(${S.kc.kd==="dan"?"Thôn nữ chờ tuyển":"Công chúa chờ hòa thân"} · ${kcTitle()})</span>`,h);try{showModal()}catch(e){}}
+function kc2End(h,t){if(S.dead)return;S.kc.end=h;Q=Q.filter(m=>m.cls==="end"||m.nl);over(h,t+` <span class="past">(${kcTitle()} · ${S.kc.kd==="dan"?"chờ tuyển":"chờ hòa thân"})</span>`,h);try{showModal()}catch(e){}}
 (function(){if(typeof kpWhy!=="function")return;const w0=kpWhy;kpWhy=function(){if(S&&S.kc&&S.kc.kd&&!S.kc.inPal)return `mới ${S.turn||0}/${KIEP.mo} tháng ở nhà, chưa vào cung`;return w0.apply(this,arguments)}})();
 (function(){if(typeof lifeSave!=="function")return;const l0=lifeSave;lifeSave=function(f){const r=l0.apply(this,arguments);try{if(S&&S.kc&&S.kc.kd&&!S.kc.inPal){const p=lifeLog();if(p[0]&&p[0].n===S.name&&p[0].kc===1&&!p[0].kc2){p[0].kc2=1;p[0].f=String(p[0].f||"").replace("Tiểu thư ngoài cung",S.kc.kd==="dan"?"Thôn nữ chờ tuyển":"Công chúa chờ hòa thân");store.set("cung-luanhoi",p)}}}catch(e){}return r}})();
 /* the Chọn sổ rows say who the sổ is through j74 slotWho (one place, kd lives included); the old #slots .slot text patch is gone with the old rows */

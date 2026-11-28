@@ -36,11 +36,6 @@ const HELP=H.replace(/\);\s*$/,'');/* "()=>{window.T=…}" */
    "j8 base feast (j71 off)":(W,A,B)=>{const C=consorts();C.forEach(p=>{if(p!==W){p.sac=0;p.tai=0;p.arts={}}});if(W===S){S.sac=999;S.tai=999}else{W.sac=999;W.tai=999}window.__j71off=1;try{festival("Yến tiệc đầu xuân","sac","Sắc và điệu múa")}finally{window.__j71off=0}},
    "j34 Tranh ghế (contestEnd)":(W,A,B)=>{const r=Math.max(1,rkOf(S)+1);for(const p of [S,A,B]){if(p===S)S.rank=r-1;else p.rank=r-1}
      S.contest={r,c:[S,A,B].map(key),t0:wk(),len:1,round:3,sc:{},bk:{},bp:{},pr:{},sab:{},cut:{},dq:[],hint:0};for(const p of [S,A,B])S.contest.sc[key(p)]=p===W?[10,10,10]:[1,1,1];const q=window.quiet;contestEnd()},
-   "jts Hội phối đồ (dress contest)":(W,A,B)=>{const th=Object.keys(TS_THEME)[0];const s=tsS();s.dress={m:S.month,y:S.year,th};const tt=tsDressTotal;tsDressTotal=function(p){return p===W?999:0};
-     const dg=tsDressGame;tsDressGame=(th,done)=>done({},0);const ms=tsMkSit;tsMkSit=(th,m,f)=>f();
-     try{tsDressHold();if(W===S){const m=Q.find(x=>x&&x.opts&&x.opts.some(o=>/^Tự tay phối đồ/.test(o.n||"")));if(m){const i=m.opts.findIndex(o=>/^Tự tay phối đồ/.test(o.n||""));Q.splice(Q.indexOf(m),1);Q.unshift(m);chooseM(i)}}
-      else{const m=Q.find(x=>x&&x.opts&&x.opts.some(o=>/^Cáo bệnh, không dự/.test(o.n||"")));if(m){const i=m.opts.findIndex(o=>/^Cáo bệnh, không dự/.test(o.n||""));Q.splice(Q.indexOf(m),1);Q.unshift(m);chooseM(i)}}}
-     finally{tsDressTotal=tt;tsDressGame=dg;tsMkSit=ms}},
    "jrd_thd Xuân thí round (thd_tho_7 ending)":(W,A,B)=>{const E=ARC67.thd_tho_7.E;if(W===S)E.win.go({act:{v:A.id},f:{}});else E.lose.go({act:{v:W.id},f:{}})},
    "jrd_thd Xuân thí final board (thd_tho_10 ending)":(W,A,B)=>{const E=ARC67.thd_tho_10.E;if(W===S)E.win.go({act:{v:A.id},f:{}});else E.lose.go({act:{v:W.id},f:{}})},
    "jrd_bd Hội bắn xuân, her own last shot (bd_san_9 ending)":(W)=>{if(W!==S)throw new Error("her shot only");ARC67.bd_san_9.E.win.go({act:{},f:{ctnself:1}})},

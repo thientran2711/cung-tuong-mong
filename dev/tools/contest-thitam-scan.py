@@ -5,7 +5,7 @@ that should be wired is not). Run it on LIVE (origin/main checkout) for the BEFO
 
 How a contest is found (every marker, so a new contest kind shows up here even if nobody lists it):
   M1 bestow(<w>,"contest")   — every contest winner's Emperor gift (j8 / j71 / jcui / jts …)
-  M2 the contest finish functions by name: cRun7 cFin7 fxFin7 festival contestEnd tsDressHold selxContest
+  M2 the contest finish functions by name: cRun7 cFin7 fxFin7 festival contestEnd selxContest
   M3 story contests: an ending text «đứng đầu» inside a «Kỳ thi / Hội thi / khảo» node (j67 ARC67, jgedata)
   M4 children's contests (j53 khảo thí hoàng tử, j54 công chúa dâng nghệ): the CHILD places, not a consort (no night: listed, not wired)
 Each site is classified (KIND table below); a site the table does not know is printed as UNKNOWN (exit 1) so nobody misses one."""
@@ -20,7 +20,6 @@ KIND = [
  ('j71.js', r'const L=capRank7\(cScore7\(E,p=>p===S\?me\.a:fxBest7', 'Yến tiệc đầu xuân / Thi tài Thất tịch, no mini-game (j71 festival wrapper)', True, ''),
  ('j8.js', r'^function festival\(', 'base feast (j8 festival, when j71 is off)', True, ''),
  ('j34.js', r'^function contestEnd', 'Tranh ghế (j34 seat contest, 3 rounds)', True, ''),
- ('jts.js', r'if\(x\.place===1\)', 'Hội phối đồ (jts dress contest)', True, ''),
  ('j67.js', r'tag:"Tài nữ số một"', 'Kỳ thi Tài nữ (j67 ARC67 thd_tho story contest, her first place)', True, ''),
  ('jrd_thd.js', r'tag:"Đứng đầu vòng thi"', 'Xuân thí round «Vòng thi Ngự hoa viên» (jrd_thd thd_tho 7) — her first place', True, ''),
  ('jrd_thd.js', r'lose:\{tag:"\{v\} đứng đầu",t:"\{v\} đứng đầu vòng Xuân thí', 'Xuân thí round — the NPC {v} first (two-way)', True, ''),
