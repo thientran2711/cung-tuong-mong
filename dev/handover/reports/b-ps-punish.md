@@ -48,3 +48,14 @@ HER death calls die()/kcDie(): 44 sites.
 NEW punishment-area death without warning: 0.
 
 PUNISHMENT PLAY-STOPPERS FOUND (cumulative): 0. No code fix → nothing for SSK yet.
+
+## Report 3 + HANDOVER (22:25Z, ROLLOVER: ctx 33 % ≥ START ~3 % + 25 %)
+REAL-TAP iPad life confhh-ipad-52 (LIVE 51a310e2, origin hoa, seed 52): cấm túc b3 → HH khất bổng b40 (tịch thu: she had no jewel → no-op, judge: no case → no-op) → giáng Quý nhân b80 → lãnh cung b120 (Bước vào) → «Rời lãnh cung» b218 (Tạ ơn) → plays on to b223+; 0 stuck, 0 dead buttons, 0 page errors.
+False alarms closed (NOT game faults, robot harness): (a) «two-tap plaque «Đưa cơm áo» Chọn no-op» Fold+iPad: real touchscreen / mouse repro → ✓ → «LUẬT CHƠI · KÉO» → Bỏ qua → Bạc −20, Đức +4, 1 khắc = works (dev/test/pshunt/comao.js). (b) robot end.png of «Bị ban hoa, xuất cung» shows no end screen: the robot shoots at once after over(); repro (pshunt/banhoa.js) shows «Duyên cung lỡ hẹn» end card + «Chuyển kiếp» on Fold and iPad after 0.5 s. → harness note for the robot owner: end.png should wait for the end card; plaque ✓ timing.
+CUMULATIVE: 0 play-stoppers of the punishment area on LIVE 3211955a / 51a310e2 / c2ac3711. 1 real gap found in the death family = tuẫn táng j3:241 (jttw warnO 83 + same-month order) → owned by B-ROW12 r5 FIXER 42andPHC (evidence sent; I changed nothing).
+Branch review/b-ps-punish d926ef6a = LIVE c2ac3711 + test-only: robot-rt RT_TEST_PUN hook + dev/test/pshunt/ scratch probes (paths inside point to /home/user/wt/psp; not gates). No game code → nothing to SSK.
+
+### HANDOVER for the successor (opened by the COORDINATOR)
+- Not yet covered: (1) natural punishment (no hooks) in a long bold-persona real-tap life (robot-rt bot=bold, origin=hoa avoids the frequent tú nữ «Ban hoa» end at b1); (2) Hoàng hậu «tịch thu» with a real jewel in her inventory (hook hh.js gave none); (3) phạt bổng/cutpay month-end effect on Bạc shown to her; (4) NPC Hoàng hậu deeds in co-op (not touched).
+- Method: robot-rt.js with RT_TEST_PUN=<b>:<hook.js>,…, a copied image profile (cp an old profile-*, delete Default/Local Storage + Session Storage, RT_PROFILE_WIPE=0) saves the 1.2 GB first-run download; ≤2 browsers.
+- Probe caveats: with images aborted the jdayq queue holds cards (use window.__bot=1); in bot mode answer «Kính sự phòng» (pid nfch) like lib/qdrain.
