@@ -2759,6 +2759,10 @@ kitBook, game / lesson results in #ov and the person card opened from the room #
   wrapper run as before) or clicks that button (`onClose` runs; title pages go home). A button that MEANS something stays
   ("Tạ ơn", "Tuân chỉ", "Cúi đầu", "Bước vào", "Chuyển kiếp", "Đầu thai kiếp sau", "Tiếp tục", "Vào ngày mới", "Để sau", "Bỏ qua"…), and
   so do story choices that begin with "Thôi," (they carry an outcome: "Thôi, không đào sâu" Đức +2…).
+  THOI-CARDS (owner OD 26/11 ~22:43Z «lá bài thôi thì dẹp, để đó chi vô ích»): a SOFT close word — «Thôi, để dịp khác / để lúc khác / để sau»,
+  «Thôi, không hỏi / làm gì / chơi (nữa)», a bare «Để sau» / «Bỏ qua» — with no effect (empty fx) AND no consequence line (x / j67 / wx / lx / risk /
+  hint / sub / gain / loss) only closes too: `kitCancelIx` (j3, `KIT_CLOSE_SOFT` + `kitCloseSoft`) takes it as the cancel when no hard close word
+  exists, so it is never a card; ✕ runs its go. «Để sau» / «Bỏ qua» that SAY what is lost stay cards. Test `dev/test/thoi-cards.js` (Fold/cover/iPad).
 - TAP OUTSIDE: a tap on the dimmed ground around the box closes a closable panel exactly like ✕. Only a real tap: the press must START on the
   ground and end there, moved < 10 px, within 0.9 s — a drag or scroll that starts in the box and ends on the ground never closes, a swipe on
   the book never closes. The room person card (docked beside the stage) closes on a tap on the empty scene (not on a person, a button or
