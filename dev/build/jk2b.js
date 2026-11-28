@@ -276,6 +276,9 @@ function markTxt(h,row){h=String(h==null?"":h);if(row==="ton")return h.replace(/
   const L=lab[1].trim();if(!L||/^\(|\($/.test(pre.trim().slice(-1))||MARK_UNIT.test(post.replace(/^<[^>]*>/,"")))return m;
   const n=Math.max(+a,b==null?0:+b);return kitMk(sg==="+"?1:-1,L.split(/\s+/).slice(-4).join(" ")+" "+sg+n,1)})}
 window.KIT_HINT_KNOW=/^(rõ|biết|thấy|hiểu|dò ra|đoán ra|nhận ra|tìm ra)\s|hay chưa|hay không/i;
+/* KK79 (RV-196 FAIL-1, laws 3 + 4): a NEED phrase («Thiếu bạc (cần 20)», «chưa làm được: …», «cần 20 bạc») is a lock, never a gain — the kit hint read
+   «(cần 20)» as «Bạc +» on a locked tier row */
+window.KIT_HINT_NEED=/^(thiếu|chưa làm được|chưa đủ|không đủ)\s|\(cần\s*\d|^cần\s+\d/i;
 function kitHintPhrase(p,sg,nm,lv){const who=nm||"";
  const story=()=>{const t=p.replace(/\s*\([^()]*\d[^()]*\)/g,"").replace(/(\d+)/g,(m,d)=>kitNumVi(d)).replace(/\s*\(\s*\)/g,"").trim();return [t,t,t]};
  if(KIT_DEADLY.test(p))return lv===0?["mất mạng","mất mạng","mất mạng"]:story();
@@ -283,7 +286,7 @@ function kitHintPhrase(p,sg,nm,lv){const who=nm||"";
  if(/(kẻ hầu|cung nhân) khác/i.test(p))return story();
  /* KK78 (RV-195 «Được: Có thai +» on the pulse rows, law 11 + 3): a KNOWING phrase («rõ bệnh và có thai hay chưa», «biết …», «thấy …») tells what she will
     LEARN — no stat moves, so it keeps its own words; the no-number stat labels below («có thai», «bệnh», «chứng cứ», «nghi») never read it as a gain */
- if(window.KIT_HINT_KNOW.test(p)&&!/\d/.test(p))return story();/* "kẻ hầu khác giữ kỷ cương (lòng +1)": the others, in the story's words */
+ if(window.KIT_HINT_KNOW.test(p)&&!/\d/.test(p))return story();if(window.KIT_HINT_NEED.test(p))return null;/* a lock is no piece of the hint *//* "kẻ hầu khác giữ kỷ cương (lòng +1)": the others, in the story's words */
  const T=[/* [re, label(who), flags]: "w" may match a phrase without a number; "i" = the stat moves AGAINST her side (hostility, pressure, a rival's rise: her gain is the stat falling) */
   [/chứng cứ/i,w=>w?`Chứng cứ về ${w}`:"Chứng cứ","w"],
   [/long thai|có thai|mang thai|\bthai\b/i,()=>"Có thai","w"],
