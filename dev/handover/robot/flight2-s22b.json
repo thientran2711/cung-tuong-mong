@@ -1,0 +1,3562 @@
+{
+ "job": {
+  "id": "flight2-s22b",
+  "origin": null,
+  "road": null,
+  "pick": "Tĩnh dưỡng|Truyền thái y",
+  "bot": "cautious",
+  "seed": 2026113592,
+  "dev": "cover",
+  "url": "http://127.0.0.1:8767/"
+ },
+ "harness": {
+  "kind": "realtap",
+  "sha": "b9ec6aa2",
+  "realtap": true,
+  "jsClicks": 0,
+  "deadButtons": 0,
+  "cap": null,
+  "stuck": 0,
+  "unstick": [],
+  "slice": null,
+  "mgBackN": 7,
+  "mgBackQuitN": 0,
+  "saveDecErr": "ENOENT: no such file or directory, open '/home/user/wt/rt/dev/build/j6.js'",
+  "profileWipe": {
+   "dir": "/home/user/out/profile-flight2-s22b",
+   "mode": "storage",
+   "wiped": 0,
+   "kept": 0,
+   "existed": false
+  },
+  "builds": [
+   {
+    "s": "accaaef0",
+    "b": "f4933e96831b",
+    "where": "start"
+   }
+  ],
+  "build0": {
+   "s": "accaaef0",
+   "b": "f4933e96831b",
+   "t": "2026-11-28T18:06Z",
+   "at": "2026-11-28T18:54:42.786Z"
+  },
+  "pinUrl": "http://127.0.0.1:8808/",
+  "build": {
+   "s": "accaaef0",
+   "b": "f4933e96831b",
+   "t": "2026-11-28T18:06Z"
+  },
+  "areaTaps": 211,
+  "bareCovered": 2,
+  "bareCoveredBy": {
+   "top changed div#kload.modal.kpscene.kload → div#modal.modal.kptitle.kpthome": 1,
+   "top changed div#klife.modal.kpscene.kload → span.krn": 1
+  },
+  "consoleErrN": 245,
+  "ident": {
+   "name": "Khổng Nghê Thường",
+   "org": "Cháu gái Thái hậu",
+   "born": -19,
+   "at": 1
+  },
+  "pick": {
+   "re": "Tĩnh dưỡng|Truyền thái y",
+   "n": 0,
+   "exitRefused": 0,
+   "log": []
+  },
+  "twoTap": {
+   "hand": 32,
+   "plaque": 3,
+   "chosen": 35,
+   "liftOnly": 0,
+   "chipFail": 0
+  },
+  "skipLayerTaps": 13,
+  "dlgScroll": 1,
+  "scrolls": 1,
+  "infoTaps": 49,
+  "dlgClose": 53,
+  "nextNoTurn": 4,
+  "mgQuickSkipped": 7,
+  "mgReady": 7,
+  "mgMiss": 10,
+  "boards": [
+   {
+    "at": 174,
+    "buoi": 17,
+    "kind": "dan",
+    "layer": "#kg82",
+    "moves": 18,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 22,
+    "res": "7/10 raw 9.00",
+    "raw": 9
+   },
+   {
+    "at": 209,
+    "buoi": 21,
+    "kind": "tho",
+    "layer": "#kg82",
+    "moves": 10,
+    "area": 0,
+    "drags": 10,
+    "holds": 0,
+    "btns": 0,
+    "s": 16,
+    "res": "10/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 332,
+    "buoi": 45,
+    "kind": "dan",
+    "layer": "#kg82",
+    "moves": 18,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 22,
+    "res": "7/10 raw 9.00",
+    "raw": 9
+   },
+   {
+    "at": 411,
+    "buoi": 60,
+    "kind": "kim",
+    "layer": "#kg82",
+    "moves": 14,
+    "area": 0,
+    "drags": 11,
+    "holds": 0,
+    "btns": 3,
+    "s": 15,
+    "res": "6/10 raw 8.44",
+    "raw": 8.444444444444445
+   },
+   {
+    "at": 324,
+    "buoi": 126,
+    "kind": "doden",
+    "layer": "#kg82",
+    "moves": 11,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 4,
+    "res": "10/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 135,
+    "buoi": 147,
+    "kind": "tho",
+    "layer": "#kg82",
+    "moves": 10,
+    "area": 0,
+    "drags": 10,
+    "holds": 0,
+    "btns": 0,
+    "s": 19,
+    "res": "8/10 raw 9.47",
+    "raw": 9.466583374459129
+   },
+   {
+    "at": 275,
+    "buoi": 171,
+    "kind": "dan",
+    "layer": "#kg82",
+    "moves": 19,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 22,
+    "res": "9/10 raw 9.50",
+    "raw": 9.5
+   }
+  ],
+  "boardN": 7,
+  "mgPeekTaps": 100,
+  "boardTaps": 100,
+  "mgBackWhy": [
+   {
+    "at": 174,
+    "buoi": 17,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 209,
+    "buoi": 21,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 332,
+    "buoi": 45,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 411,
+    "buoi": 60,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 324,
+    "buoi": 126,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 135,
+    "buoi": 147,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 275,
+    "buoi": 171,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   }
+  ],
+  "taps0": 0,
+  "resumed": [
+   {
+    "at": "2026-11-28T19:13:29.036Z",
+    "buoi": 66,
+    "from": "2026-11-28T19:01:54.056Z"
+   },
+   {
+    "at": "2026-11-28T19:26:53.515Z",
+    "buoi": 127,
+    "from": "2026-11-28T19:18:57.067Z"
+   },
+   {
+    "at": "2026-11-28T19:38:47.928Z",
+    "buoi": 178,
+    "from": "2026-11-28T19:32:01.699Z"
+   }
+  ],
+  "resumeRestore": [
+   {
+    "at": "2026-11-28T19:13:44.905Z",
+    "origin": "http://127.0.0.1:8808",
+    "from": "http://127.0.0.1:8808",
+    "want": 46979,
+    "got": 46979,
+    "keys": 14
+   },
+   {
+    "at": "2026-11-28T19:27:06.519Z",
+    "origin": "http://127.0.0.1:8808",
+    "from": "http://127.0.0.1:8808",
+    "want": 57406,
+    "got": 57406,
+    "keys": 16
+   },
+   {
+    "at": "2026-11-28T19:39:01.334Z",
+    "origin": "http://127.0.0.1:8808",
+    "from": "http://127.0.0.1:8808",
+    "want": 62145,
+    "got": 62145,
+    "keys": 16
+   }
+  ],
+  "resumeHash": [
+   {
+    "k": "hclh-save-v2-1",
+    "ckpt": "4deb6ef9",
+    "page": "4deb6ef9",
+    "same": true,
+    "ckClk": "?",
+    "pageClk": "?"
+   },
+   {
+    "k": "hclh-save-v2-1",
+    "ckpt": "1a66ae70",
+    "page": "1a66ae70",
+    "same": true,
+    "ckClk": "?",
+    "pageClk": "?"
+   },
+   {
+    "k": "hclh-save-v2-1",
+    "ckpt": "250fd580",
+    "page": "250fd580",
+    "same": true,
+    "ckClk": "?",
+    "pageClk": "?"
+   }
+  ],
+  "offSkip": 74,
+  "offSkipLog": [
+   "100 · .kscn «» · Nghe nhũ mẫu kể chuyện xưa · Rất vững · ",
+   "100 · .kscn «» · Gối đầu lên lòng nhũ mẫu · Rất vững · Tố",
+   "100 · .kscn «» · Nhờ nhũ mẫu dò la viện di nương · Có cơ "
+  ],
+  "taps": 25
+ },
+ "life": {
+  "id": "Bỏ trốn",
+  "type": "death",
+  "fate": "Chết đuối khi bỏ trốn",
+  "death": true,
+  "age": 19,
+  "year": 2,
+  "rank": 0,
+  "text": "Đêm ấy thuyền đi được nửa sông thì đuốc nhà quan đuổi kịp. Người ta vớt được chiếc khăn của nàng ở bến. (Tiểu thư ngoài cung · Tiểu thư phủ Quốc cữu)",
+  "card": [
+   "Tùy duyên Giữ tín vật, hồi thư hẹn kiếp sau TốnSức 5",
+   "Đốt thư, gửi trả tín vật Tốnkhông",
+   "Vững Đến bến sông TốnSức 20"
+  ],
+  "duringArea": false,
+  "lastTaps": [
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»",
+   "AREA 226,579",
+   "SKIP TAP #kdaytc «» tap",
+   ".kbk «Tổng lược» «Trang sau»",
+   ".kbk «Tổng lược» «Trang sau»",
+   ".kbk «Tổng lược» «Trang sau»",
+   ".kbk «Tổng lược» «Vào ngày mới»",
+   ".kbk «Tổng lược» «Lui»",
+   "page «Khuê phòng · Không gặp ai.» «Xem đủ trong Sổ ghi»",
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»",
+   ".dlg «Thuở thanh mai» «VữngĐến bến sôngTốnSức 20Thànhgiữ được mạng, về lạ»",
+   ".dlg «Thuở thanh mai» «VữngĐến bến sôngTốnSức 20Thànhgiữ được m › ✓»"
+  ]
+ },
+ "exitPick": null,
+ "bugs": [],
+ "dead": [],
+ "saves": [
+  {
+   "buoi": 50,
+   "year": 1,
+   "chars": 45159,
+   "key": "hclh-save-v2-1",
+   "stored": "1.4.0.1",
+   "err": 0
+  },
+  {
+   "buoi": 67,
+   "year": 1,
+   "chars": 47049,
+   "key": "hclh-save-v2-1",
+   "stored": "1.5.1.1",
+   "err": 0
+  },
+  {
+   "buoi": 117,
+   "year": 1,
+   "chars": 59864,
+   "key": "hclh-save-v2-1",
+   "stored": "1.9.1.3",
+   "err": 0
+  },
+  {
+   "buoi": 128,
+   "year": 2,
+   "chars": 57470,
+   "key": "hclh-save-v2-1",
+   "stored": "2.10.1.1",
+   "err": 0
+  },
+  {
+   "buoi": 178,
+   "year": 2,
+   "chars": 62145,
+   "key": "hclh-save-v2-1",
+   "stored": "2.14.1.3",
+   "err": 0
+  },
+  {
+   "buoi": 179,
+   "year": 2,
+   "chars": 62258,
+   "key": "hclh-save-v2-1",
+   "stored": "2.14.1.3",
+   "err": 0
+  }
+ ],
+ "buoi": 185,
+ "steps": 971,
+ "status": [],
+ "_loopAt": 1795894775076,
+ "_bootFirst": 1,
+ "_scr": "#kveil «»",
+ "_snapAt": 1795894741368,
+ "trace": [
+  [
+   198,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   200,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   200,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   200,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   200,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   201,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   202,
+   "page «Khuê phòng · Ở đây có 1 người.» «Mục tiêu chương (có mới)»"
+  ],
+  [
+   203,
+   ".dlg «Chương 1 · Chờ kỳ tuyển tú» «Danh hiệu 0/37»"
+  ],
+  [
+   203,
+   ".dlg «Danh hiệu» «Thiên mệnh»"
+  ],
+  [
+   204,
+   ".dlg «Thiên mệnh» «Mục tiêu»"
+  ],
+  [
+   205,
+   ".dlg «Chương 1 · Chờ kỳ tuyển tú» «Thiên mệnh»"
+  ],
+  [
+   205,
+   ".dlg «Thiên mệnh» «Thiên mệnh»"
+  ],
+  [
+   205,
+   ".dlg «Thiên mệnh» «Thiên mệnh»"
+  ],
+  [
+   205,
+   ".dlg «Thiên mệnh» «Danh hiệu 0/37»"
+  ],
+  [
+   206,
+   ".dlg «Danh hiệu» «Mục tiêu»"
+  ],
+  [
+   206,
+   ".dlg «Chương 1 · Chờ kỳ tuyển tú» «Danh hiệu 0/37»"
+  ],
+  [
+   206,
+   ".dlg «Danh hiệu» «Danh hiệu 0/37»"
+  ],
+  [
+   207,
+   ".dlg «Danh hiệu» «Mục tiêu»"
+  ],
+  [
+   207,
+   ".dlg «Chương 1 · Chờ kỳ tuyển tú» «Thiên mệnh»"
+  ],
+  [
+   207,
+   ".dlg «Thiên mệnh» «Lui»"
+  ],
+  [
+   209,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   211,
+   ".dlg «Cha say rượu» «Thưa: con muốn vào cung, làm rạng danh nhàTốnkhông»"
+  ],
+  [
+   211,
+   ".dlg «Cha say rượu» «Thưa: con muốn vào cung, làm rạng danh n › ✓»"
+  ],
+  [
+   212,
+   "page «Khuê phòng · Không gặp ai.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   213,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   214,
+   "page «Khuê phòng · Không gặp ai.» «chiều giá lạnh»"
+  ],
+  [
+   217,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   219,
+   "page «Khuê phòng · Ở đây có 1 người.» «Viên thị»"
+  ],
+  [
+   219,
+   ".kscn «Từng người»"
+  ],
+  [
+   219,
+   ".kscn «Từng người»"
+  ],
+  [
+   220,
+   ".kscn «Từng người»"
+  ],
+  [
+   220,
+   ".kscn «Nghe nhũ mẫu kể chuyện xưa · Rất vững · Tốn 1 khắc»"
+  ],
+  [
+   221,
+   ".kscn «Nghe nhũ mẫu kể chuyện xưa · Rất vững ·  › Chọn»"
+  ],
+  [
+   221,
+   "page «Khuê phòng · Ở đây có 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   221,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   222,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   222,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   222,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   222,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   223,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   223,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   223,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   224,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   224,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   224,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   224,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   225,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   225,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   225,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   225,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   226,
+   ".kscn «Lui»"
+  ],
+  [
+   227,
+   ".kscn «Lui»"
+  ],
+  [
+   229,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   231,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   231,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   231,
+   ".kbk «Tổng lược» «Vào ngày mới»"
+  ],
+  [
+   232,
+   "page «Khuê phòng · Ở đây có 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   232,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   234,
+   "page «Khuê phòng · Không gặp ai.» «Hoàng tự»"
+  ],
+  [
+   235,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   237,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   239,
+   "page «Khuê phòng · Không gặp ai.» «Dư đồ»"
+  ],
+  [
+   240,
+   ".mapsc «Sang ngày mới»"
+  ],
+  [
+   242,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   242,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   243,
+   ".kbk «Tổng lược» «Vào ngày mới»"
+  ],
+  [
+   245,
+   ".mapsc «Bạc240Sức100/100»"
+  ],
+  [
+   245,
+   ".dlg «Bạc» «Lui»"
+  ],
+  [
+   247,
+   ".mapsc «Sang buổi»"
+  ],
+  [
+   249,
+   ".dlg «Hôn sự» «Im lặng, để cha tự quyếtTốnkhôngĐượckhông trái ý c»"
+  ],
+  [
+   250,
+   ".dlg «Hôn sự» «Im lặng, để cha tự quyếtTốnkhôngĐượckhôn › ✓»"
+  ],
+  [
+   253,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   255,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   257,
+   "page «Khuê phòng · Không gặp ai.» «Buổi tối, còn 4 khắc»"
+  ],
+  [
+   257,
+   ".dlg «tối · còn» «Lui»"
+  ],
+  [
+   259,
+   "page «Khuê phòng · Không gặp ai.» «Sang ngày mới»"
+  ],
+  [
+   261,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   261,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   262,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   262,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   262,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   264,
+   "page «Khuê phòng · Không gặp ai.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   264,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   266,
+   "page «Khuê phòng · Không gặp ai.» «3Trưởng bối»"
+  ],
+  [
+   266,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   269,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   270,
+   "page «Khuê phòng · Không gặp ai.» «Bạc240Sức100/100»"
+  ],
+  [
+   271,
+   ".dlg «Bạc» «Lui»"
+  ],
+  [
+   272,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   274,
+   "page «Khuê phòng · Ở đây có 1 người.» «Tâm trạngBình thản-2»"
+  ],
+  [
+   275,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   276,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   278,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   279,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   279,
+   ".kbk «Tổng lược» «Vào ngày mới»"
+  ],
+  [
+   279,
+   "page «Khuê phòng · Không gặp ai.» «1Người hầu»"
+  ],
+  [
+   279,
+   ".kscn «Lui»"
+  ],
+  [
+   281,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   283,
+   "page «Khuê phòng · Ở đây có 1 người.» «Bạc240Sức100/100»"
+  ],
+  [
+   283,
+   ".dlg «Bạc» «Lui»"
+  ],
+  [
+   285,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   287,
+   "page «Khuê phòng · Không gặp ai.» «Hậu cung»"
+  ],
+  [
+   288,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   290,
+   "page «Khuê phòng · Ở đây có 1 người.» «Học tập · Tài nghệHọc tập · Tài nghệĐọc sách, chép»"
+  ],
+  [
+   293,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   295,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   295,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   295,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   295,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   296,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   300,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   302,
+   ".dlg «Hôn sự» «Tùy duyênTrả sính lễ, xin cha cho đi tuyển túTốnSứ»"
+  ],
+  [
+   302,
+   ".dlg «Hôn sự» «Tùy duyênTrả sính lễ, xin cha cho đi tuy › ✓»"
+  ],
+  [
+   303,
+   "page «Khuê phòng · Không gặp ai.» «Tiếp ▸»"
+  ],
+  [
+   304,
+   ".dlg «Cha định hôn» «Rất vữngQuỳ xin cha cho đi tuyển túTốnSức 10Thànhc»"
+  ],
+  [
+   304,
+   ".dlg «Cha định hôn» «Rất vữngQuỳ xin cha cho đi tuyển túTốnSứ › ✓»"
+  ],
+  [
+   304,
+   "page «Khuê phòng · Không gặp ai.» «Tiếp ▸»"
+  ],
+  [
+   305,
+   ".dlg «Hôn sự» «Lui»"
+  ],
+  [
+   307,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   309,
+   "page «Khuê phòng · Không gặp ai.» «Mệnh truyện»"
+  ],
+  [
+   309,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   311,
+   "page «Khuê phòng · Ở đây có 1 người.» «Học tập · Tài nghệHọc tập · Tài nghệĐọc sách, chép»"
+  ],
+  [
+   314,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   316,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   316,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   316,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   317,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   317,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   318,
+   ".dlg «Tết Thượng nguyên» «Có cơRa phố thắp đèn thiTốnSức 15Thànhthắp đèn giỏ»"
+  ],
+  [
+   319,
+   ".dlg «Tết Thượng nguyên» «Có cơRa phố thắp đèn thiTốnSức 15Thànhth › ✓»"
+  ],
+  [
+   319,
+   "#kg82 «Sẵn sàngtừ lúc này mới tính giờ»"
+  ],
+  [
+   324,
+   "BOARD doden 11 moves 10/10 raw 10.00"
+  ],
+  [
+   324,
+   "#kg82 «Quay lại»"
+  ],
+  [
+   326,
+   "page «Khuê phòng · Ở đây có 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   326,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   13,
+   "#modal «Cung Tường Mộng» «Chơi một mìnhTiếp tục: Tiểu thư ngoài cung Khổng N»"
+  ],
+  [
+   14,
+   ".dlg «Chọn sổ» «Tiếp tục kiếp này»"
+  ],
+  [
+   16,
+   "page «Khuê phòng · Ở đây có 1 người.» «Người lạ???»"
+  ],
+  [
+   17,
+   ".kscn «Từng người»"
+  ],
+  [
+   17,
+   ".kscn «Lui»"
+  ],
+  [
+   19,
+   ".kscn «Nghe nhũ mẫu kể chuyện xưa · Rất vững · Tốn 1 khắc»"
+  ],
+  [
+   19,
+   ".kscn «Nghe nhũ mẫu kể chuyện xưa · Rất vững ·  › Chọn»"
+  ],
+  [
+   20,
+   "page «Khuê phòng · Ở đây có 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   20,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   20,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   21,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   21,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   21,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   22,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   22,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   22,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   22,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   23,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   23,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   23,
+   ".kscn «Mưu kế»"
+  ],
+  [
+   23,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   24,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   24,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   24,
+   ".kscn «Giao thiệp»"
+  ],
+  [
+   25,
+   ".kscn «Lui»"
+  ],
+  [
+   26,
+   ".kscn «Từng nhóm»"
+  ],
+  [
+   26,
+   ".kscn «Từng người»"
+  ],
+  [
+   27,
+   ".kscn «Lui»"
+  ],
+  [
+   29,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   31,
+   "page «Khuê phòng · Ở đây có 1 người.» «trời quang»"
+  ],
+  [
+   34,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   36,
+   "page «Khuê phòng · Ở đây có 1 người.» «Tâm trạngBình thản+1»"
+  ],
+  [
+   37,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   39,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   41,
+   "AREA 226,579"
+  ],
+  [
+   41,
+   "SKIP TAP #kdaytc «» tap"
+  ],
+  [
+   42,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   43,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   43,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   44,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   44,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   46,
+   "page «Khuê phòng · Ở đây có 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   47,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   49,
+   "page «Khuê phòng · Không gặp ai.» «Tuyển túcòn 13 tháng»"
+  ],
+  [
+   50,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   52,
+   "page «Khuê phòng · Không gặp ai.» «Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngBuông rèm, ngủ »"
+  ],
+  [
+   55,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   57,
+   "page «Khuê phòng · Không gặp ai.» «Tư trang»"
+  ],
+  [
+   58,
+   "page «Khuê phòng · Không gặp ai.» «Sang ngày mới»"
+  ],
+  [
+   60,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   60,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   61,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   61,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   61,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   63,
+   "page «Khuê phòng · Không gặp ai.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   64,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   66,
+   ".dlg «Bà mối đến nhà» «Có cơThưa: con đợi kỳ tuyển túTốnkhôngThànhcha có »"
+  ],
+  [
+   66,
+   ".dlg «Bà mối đến nhà» «Có cơThưa: con đợi kỳ tuyển túTốnkhôngTh › ✓»"
+  ],
+  [
+   67,
+   "page «Khuê phòng · Ở đây có 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   67,
+   ".dlg «Thuở thanh mai» «Nhận tín vậtTốnkhôngĐượclời hẹn có vật làm tinMấtg»"
+  ],
+  [
+   68,
+   ".dlg «Thuở thanh mai» «Nhận tín vậtTốnkhôngĐượclời hẹn có vật l › ✓»"
+  ],
+  [
+   71,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   73,
+   "page «Khuê phòng · Không gặp ai.» «Tâm trạngBình thản-12»"
+  ],
+  [
+   74,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   76,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   77,
+   "page «Khuê phòng · Ở đây có 1 người.» «Mệnh truyện»"
+  ],
+  [
+   78,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   80,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   80,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   80,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   81,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   81,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   82,
+   "page «Khuê phòng · Không gặp ai.» «Tâm trạngBình thản-3»"
+  ],
+  [
+   83,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   85,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   87,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   89,
+   "page «Khuê phòng · Không gặp ai.» «Sắc82Tài82Tâm cơ12Đức44Danh21Gia thanh62»"
+  ],
+  [
+   90,
+   ".dlg «Sắc» «Lui»"
+  ],
+  [
+   91,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   93,
+   "page «Khuê phòng · Ở đây có 1 người.» «Bạc276Sức100/100»"
+  ],
+  [
+   94,
+   ".dlg «Bạc» «Lui»"
+  ],
+  [
+   95,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   97,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   97,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   98,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   98,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   98,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   100,
+   "page «Khuê phòng · Ở đây có 1 người.» «3Trưởng bối»"
+  ],
+  [
+   100,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   102,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   104,
+   "page «Khuê phòng · Không gặp ai.» «Dư đồ»"
+  ],
+  [
+   105,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   107,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   109,
+   "page «Khuê phòng · Ở đây có 1 người.» «Hành sự»"
+  ],
+  [
+   110,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   112,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   112,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   112,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   113,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   113,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   114,
+   ".dlg «Hội thơ xuân» «Rất vữngDự hội, làm thơTốnSức 15Thànhthơ hay thì n»"
+  ],
+  [
+   115,
+   ".dlg «Hội thơ xuân» «Rất vữngDự hội, làm thơTốnSức 15Thànhthơ › ✓»"
+  ],
+  [
+   115,
+   "#kg82 «Sẵn sàngtừ lúc này mới tính giờ»"
+  ],
+  [
+   135,
+   "BOARD tho 10 moves 8/10 raw 9.47"
+  ],
+  [
+   135,
+   "#kg82 «Quay lại»"
+  ],
+  [
+   137,
+   "page «Khuê phòng · Ở đây có 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   138,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   140,
+   ".dlg «Bà mối đến nhà» «Có cơThưa: con đợi kỳ tuyển túTốnkhôngThànhcha có »"
+  ],
+  [
+   140,
+   ".dlg «Bà mối đến nhà» «Có cơThưa: con đợi kỳ tuyển túTốnkhôngTh › ✓»"
+  ],
+  [
+   140,
+   "page «Khuê phòng · Ở đây có 1 người.» «Tiếp ▸»"
+  ],
+  [
+   141,
+   ".dlg «Thuở thanh mai» «Cãi lại chaTốnkhôngĐượclòng chàng càng vữngMấtÁp l»"
+  ],
+  [
+   142,
+   ".dlg «Thuở thanh mai» «Cãi lại chaTốnkhôngĐượclòng chàng càng v › ✓»"
+  ],
+  [
+   142,
+   "page «Khuê phòng · Ở đây có 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   143,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   145,
+   "page «Khuê phòng · Ở đây có 1 người.» «mưa phùn»"
+  ],
+  [
+   148,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   150,
+   "page «Khuê phòng · Ở đây có 1 người.» «Áp lực hôn sự41»"
+  ],
+  [
+   151,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   152,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   153,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   153,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   153,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   153,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   155,
+   "page «Khuê phòng · Không gặp ai.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   156,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   158,
+   "page «Khuê phòng · Ở đây có 1 người.» «3Trưởng bối»"
+  ],
+  [
+   158,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   160,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   162,
+   "page «Khuê phòng · Không gặp ai.» «Bạc294Sức99/100»"
+  ],
+  [
+   162,
+   ".dlg «Bạc» «Lui»"
+  ],
+  [
+   164,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   166,
+   "page «Khuê phòng · Không gặp ai.» «1Người hầu»"
+  ],
+  [
+   166,
+   ".kscn «Lui»"
+  ],
+  [
+   168,
+   "page «Khuê phòng · Không gặp ai.» «Sang ngày mới»"
+  ],
+  [
+   170,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   170,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   171,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   171,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   171,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   173,
+   "page «Khuê phòng · Không gặp ai.» «Giao tình»"
+  ],
+  [
+   173,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   175,
+   "page «Khuê phòng · Không gặp ai.» «Học tập · Tài nghệHọc tập · Tài nghệĐọc sách, chép»"
+  ],
+  [
+   178,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   180,
+   "page «Khuê phòng · Ở đây có 1 người.» «Tâm trạngBình thản+1»"
+  ],
+  [
+   180,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   182,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   184,
+   "page «Khuê phòng · Ở đây có 1 người.» «Tâm trạngBình thản+1»"
+  ],
+  [
+   185,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   187,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   188,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   189,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   189,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   189,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   190,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   193,
+   "page «Khuê phòng · Không gặp ai.» «Sắc82Tài83Tâm cơ12Đức44Danh25Gia thanh62»"
+  ],
+  [
+   194,
+   ".dlg «Sắc» «Lui»"
+  ],
+  [
+   196,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   197,
+   ".dlg «Cha say rượu» «Thưa: con chỉ muốn ở gần cha mẹTốnkhôngĐượccha sẽ »"
+  ],
+  [
+   198,
+   ".dlg «Cha say rượu» «Thưa: con chỉ muốn ở gần cha mẹTốnkhôngĐ › ✓»"
+  ],
+  [
+   198,
+   "page «Khuê phòng · Không gặp ai.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   199,
+   ".dlg «Thuở thanh mai» «Quỳ xin cha thaTốnSức 10Đượcchẳng được gìMấtÁp lực»"
+  ],
+  [
+   199,
+   ".dlg «Thuở thanh mai» «Quỳ xin cha thaTốnSức 10Đượcchẳng được g › ✓»"
+  ],
+  [
+   202,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   204,
+   "page «Khuê phòng · Không gặp ai.» «Tài nghệ»"
+  ],
+  [
+   206,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   208,
+   "page «Khuê phòng · Ở đây có 1 người.» «Học tập · Tài nghệHọc tập · Tài nghệĐọc sách, chép»"
+  ],
+  [
+   211,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   212,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   213,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   213,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   213,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   214,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   215,
+   "page «Khuê phòng · Ở đây có 1 người.» «Lịch tháng»"
+  ],
+  [
+   215,
+   ".dlg «Lịch tháng» «ngày 13: Nguyệt tín»"
+  ],
+  [
+   216,
+   ".dlg «Lịch tháng» «Luyện đàn»"
+  ],
+  [
+   216,
+   ".dlg «Lịch tháng» «Luyện đàn»"
+  ],
+  [
+   216,
+   ".dlg «Lịch tháng» «Ghi vào sổ»"
+  ],
+  [
+   217,
+   ".dlg «Lịch tháng» «Lui»"
+  ],
+  [
+   218,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   220,
+   "page «Khuê phòng · Không gặp ai.» «Sắc82Tài83Tâm cơ12Đức45Danh25Gia thanh62»"
+  ],
+  [
+   221,
+   ".dlg «Sắc» «Lui»"
+  ],
+  [
+   223,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   224,
+   "page «Khuê phòng · Không gặp ai.» «chiều âm u»"
+  ],
+  [
+   227,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   229,
+   "page «Khuê phòng · Không gặp ai.» «Bạc312Sức99/100»"
+  ],
+  [
+   229,
+   ".dlg «Bạc» «Lui»"
+  ],
+  [
+   231,
+   "page «Khuê phòng · Không gặp ai.» «Sang ngày mới»"
+  ],
+  [
+   233,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   233,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   234,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   234,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   234,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   236,
+   "page «Khuê phòng · Ở đây có 1 người.» «Tâm trạngBình thản-2»"
+  ],
+  [
+   236,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   238,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   240,
+   "page «Khuê phòng · Không gặp ai.» «Dư đồ»"
+  ],
+  [
+   240,
+   ".mapsc «Sang buổi»"
+  ],
+  [
+   242,
+   "page «Khuê phòng · Ở đây có 1 người.» «Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngBuông rèm, ngủ »"
+  ],
+  [
+   245,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   248,
+   "page «Khuê phòng · Không gặp ai.» «Sang ngày mới»"
+  ],
+  [
+   249,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   250,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   250,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   250,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   250,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   252,
+   ".dlg «Hội ngắm mẫu đơn» «Rất vữngĐi, đánh đàn góp vuiTốnSức 15Thànhđàn hay »"
+  ],
+  [
+   252,
+   ".dlg «Hội ngắm mẫu đơn» «Rất vữngĐi, đánh đàn góp vuiTốnSức 15Thà › ✓»"
+  ],
+  [
+   253,
+   "#kg82 «Sẵn sàngtừ lúc này mới tính giờ»"
+  ],
+  [
+   275,
+   "BOARD dan 19 moves 9/10 raw 9.50"
+  ],
+  [
+   275,
+   "#kg82 «Quay lại»"
+  ],
+  [
+   277,
+   "page «Khuê phòng · Ở đây có 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   278,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   280,
+   ".dlg «Mẫu thân lâm bệnh» «Tùy duyênTự tay hầu thuốc ngày đêmTốnSức 30Thànhmẫ»"
+  ],
+  [
+   280,
+   ".dlg «Mẫu thân lâm bệnh» «Tùy duyênTự tay hầu thuốc ngày đêmTốnSức › ✓»"
+  ],
+  [
+   281,
+   "page «Khuê phòng · Ở đây có 1 người.» «Tiếp ▸»"
+  ],
+  [
+   281,
+   ".dlg «Lời trăng trối» «Nhận trâm, hỏi mẹ điều người còn giấuTốnkhôngĐượcT»"
+  ],
+  [
+   281,
+   ".dlg «Lời trăng trối» «Nhận trâm, hỏi mẹ điều người còn giấuTốn › ✓»"
+  ],
+  [
+   282,
+   "#kmrew «Nhận»"
+  ],
+  [
+   284,
+   "page «Khuê phòng · Ở đây có 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   284,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   286,
+   "page «Khuê phòng · Không gặp ai.» «Tuyển túcòn 9 tháng»"
+  ],
+  [
+   287,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   289,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   291,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   291,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   292,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   292,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   292,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   296,
+   "page «Khuê phòng · Ở đây có 1 người.» «Tâm trạngBình thản-3»"
+  ],
+  [
+   296,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   298,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang buổi»"
+  ],
+  [
+   300,
+   "page «Khuê phòng · Không gặp ai.» «Tâm trạngBình thản-3»"
+  ],
+  [
+   300,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   302,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   304,
+   "page «Khuê phòng · Không gặp ai.» «Buổi chiều, còn 4 khắc»"
+  ],
+  [
+   304,
+   ".dlg «chiều · còn» «Lui»"
+  ],
+  [
+   306,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   14,
+   "#modal «Cung Tường Mộng» «Chơi một mìnhTiếp tục: Tiểu thư ngoài cung Khổng N»"
+  ],
+  [
+   15,
+   ".dlg «Chọn sổ» «Tiếp tục kiếp này»"
+  ],
+  [
+   17,
+   "page «Khuê phòng · Ở đây có 1 người.» «Tài nghệ»"
+  ],
+  [
+   19,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   21,
+   "AREA 226,579"
+  ],
+  [
+   21,
+   "SKIP TAP #kdaytc «» tap"
+  ],
+  [
+   22,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   22,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   22,
+   ".kbk «Tổng lược» «Vào ngày mới»"
+  ],
+  [
+   23,
+   ".kbk «Tổng lược» «Vào ngày mới»"
+  ],
+  [
+   23,
+   "page «Khuê phòng · Không gặp ai.» «Sắc82Tài83Tâm cơ13Đức45Danh29Gia thanh62»"
+  ],
+  [
+   23,
+   ".dlg «Sắc» «Lui»"
+  ],
+  [
+   25,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   28,
+   "page «Khuê phòng · Không gặp ai.» «Học tập · Tài nghệHọc tập · Tài nghệĐọc sách, chép»"
+  ],
+  [
+   31,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   33,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   35,
+   "page «Khuê phòng · Ở đây có 1 người.» «Tài nghệ»"
+  ],
+  [
+   36,
+   "page «Khuê phòng · Ở đây có 1 người.» «Sang ngày mới»"
+  ],
+  [
+   38,
+   "AREA 226,579"
+  ],
+  [
+   39,
+   "SKIP TAP #kdaytc «» tap"
+  ],
+  [
+   39,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   40,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   40,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   41,
+   ".kbk «Tổng lược» «Vào ngày mới»"
+  ],
+  [
+   41,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   43,
+   "page «Khuê phòng · Không gặp ai.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   44,
+   "page «Khuê phòng · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   46,
+   ".dlg «Thuở thanh mai» «VữngĐến bến sôngTốnSức 20Thànhgiữ được mạng, về lạ»"
+  ],
+  [
+   46,
+   ".dlg «Thuở thanh mai» «VữngĐến bến sôngTốnSức 20Thànhgiữ được m › ✓»"
+  ]
+ ],
+ "_lastOpen": "VữngĐến bến sôngTốnSức 20Thànhgiữ được m",
+ "_lastOpenScr": ".dlg «Thuở thanh mai»",
+ "consoleErr": [
+  {
+   "at": 57,
+   "buoi": 0,
+   "t": "Failed to load resource: the server responded with a status of 404 (File not found) — /img/kit/ico-download.webp"
+  },
+  {
+   "at": 66,
+   "buoi": 1,
+   "t": "Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/phi-tan-cung-xuan-sang.webp"
+  },
+  {
+   "at": 21,
+   "buoi": 67,
+   "t": "Failed to load resource: the server responded with a status of 404 (File not found) — /%23n"
+  },
+  {
+   "at": 23,
+   "buoi": 67,
+   "t": "Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/phi-tan-cung-thu-chieu.webp"
+  },
+  {
+   "at": 16,
+   "buoi": 128,
+   "t": "Failed to load resource: the server responded with a status of 404 (File not found) — /%23n"
+  },
+  {
+   "at": 18,
+   "buoi": 128,
+   "t": "Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/phi-tan-cung-xuan-trua.webp"
+  },
+  {
+   "at": 17,
+   "buoi": 179,
+   "t": "Failed to load resource: the server responded with a status of 404 (File not found) — /%23n"
+  },
+  {
+   "at": 20,
+   "buoi": 180,
+   "t": "Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/phi-tan-cung-ha-sang.webp"
+  }
+ ],
+ "_started": true,
+ "_clk": {
+  "1.0.0.0": 1,
+  "1.0.0.1": 2,
+  "1.0.0.2": 3,
+  "1.0.0.3": 4,
+  "1.0.1.0": 5,
+  "1.0.1.1": 6,
+  "1.0.1.2": 7,
+  "1.0.1.3": 8,
+  "1.0.2.0": 9,
+  "1.0.2.1": 10,
+  "1.0.2.2": 11,
+  "1.0.2.3": 12,
+  "1.1.0.0": 13,
+  "1.1.0.1": 14,
+  "1.1.0.2": 15,
+  "1.1.0.3": 16,
+  "1.1.1.0": 17,
+  "1.1.1.1": 18,
+  "1.1.1.2": 19,
+  "1.1.1.3": 20,
+  "1.1.2.0": 21,
+  "1.1.2.1": 22,
+  "1.1.2.2": 23,
+  "1.1.2.3": 24,
+  "1.2.0.0": 25,
+  "1.2.0.1": 26,
+  "1.2.0.2": 27,
+  "1.2.0.3": 28,
+  "1.2.1.0": 29,
+  "1.2.1.1": 30,
+  "1.2.1.2": 31,
+  "1.2.1.3": 32,
+  "1.2.2.0": 33,
+  "1.2.2.1": 34,
+  "1.2.2.2": 35,
+  "1.2.2.3": 36,
+  "1.3.0.0": 37,
+  "1.3.0.1": 38,
+  "1.3.0.2": 39,
+  "1.3.0.3": 40,
+  "1.3.1.0": 41,
+  "1.3.1.1": 42,
+  "1.3.1.2": 43,
+  "1.3.1.3": 44,
+  "1.3.2.0": 45,
+  "1.3.2.1": 46,
+  "1.3.2.2": 47,
+  "1.3.2.3": 48,
+  "1.4.0.0": 49,
+  "1.4.0.1": 50,
+  "1.4.0.2": 51,
+  "1.4.0.3": 52,
+  "1.4.1.0": 53,
+  "1.4.1.1": 54,
+  "1.4.1.2": 55,
+  "1.4.1.3": 56,
+  "1.4.2.0": 57,
+  "1.4.2.1": 58,
+  "1.4.2.2": 59,
+  "1.4.2.3": 60,
+  "1.5.0.0": 61,
+  "1.5.0.1": 62,
+  "1.5.0.2": 63,
+  "1.5.0.3": 64,
+  "1.5.1.0": 65,
+  "1.5.1.1": 66,
+  "1.5.1.2": 68,
+  "1.5.1.3": 69,
+  "1.5.2.0": 70,
+  "1.5.2.1": 71,
+  "1.5.2.2": 72,
+  "1.5.2.3": 73,
+  "1.6.0.0": 74,
+  "1.6.0.1": 75,
+  "1.6.0.2": 76,
+  "1.6.0.3": 77,
+  "1.6.1.0": 78,
+  "1.6.1.1": 79,
+  "1.6.1.2": 80,
+  "1.6.1.3": 81,
+  "1.6.2.0": 82,
+  "1.6.2.1": 83,
+  "1.6.2.2": 84,
+  "1.6.2.3": 85,
+  "1.7.0.0": 86,
+  "1.7.0.1": 87,
+  "1.7.0.2": 88,
+  "1.7.0.3": 89,
+  "1.7.1.0": 90,
+  "1.7.1.1": 91,
+  "1.7.1.2": 92,
+  "1.7.1.3": 93,
+  "1.7.2.0": 94,
+  "1.7.2.1": 95,
+  "1.7.2.2": 96,
+  "1.7.2.3": 97,
+  "1.8.0.0": 98,
+  "1.8.0.1": 99,
+  "1.8.0.2": 100,
+  "1.8.0.3": 101,
+  "1.8.1.0": 102,
+  "1.8.1.1": 103,
+  "1.8.1.2": 104,
+  "1.8.1.3": 105,
+  "1.8.2.0": 106,
+  "1.8.2.1": 107,
+  "1.8.2.2": 108,
+  "1.8.2.3": 109,
+  "1.9.0.0": 110,
+  "1.9.0.1": 111,
+  "1.9.0.2": 112,
+  "1.9.0.3": 113,
+  "1.9.1.0": 114,
+  "1.9.1.1": 115,
+  "1.9.1.2": 116,
+  "1.9.1.3": 117,
+  "1.9.2.0": 118,
+  "1.9.2.1": 119,
+  "1.9.2.2": 120,
+  "1.9.2.3": 121,
+  "2.10.0.0": 122,
+  "2.10.0.1": 123,
+  "2.10.0.2": 124,
+  "2.10.0.3": 125,
+  "2.10.1.0": 126,
+  "2.10.1.1": 127,
+  "2.10.1.2": 129,
+  "2.10.1.3": 130,
+  "2.10.2.0": 131,
+  "2.10.2.1": 132,
+  "2.10.2.2": 133,
+  "2.10.2.3": 134,
+  "2.11.0.0": 135,
+  "2.11.0.1": 136,
+  "2.11.0.2": 137,
+  "2.11.0.3": 138,
+  "2.11.1.0": 139,
+  "2.11.1.1": 140,
+  "2.11.1.2": 141,
+  "2.11.1.3": 142,
+  "2.11.2.0": 143,
+  "2.11.2.1": 144,
+  "2.11.2.2": 145,
+  "2.11.2.3": 146,
+  "2.12.0.0": 147,
+  "2.12.0.1": 148,
+  "2.12.0.2": 149,
+  "2.12.0.3": 150,
+  "2.12.1.0": 151,
+  "2.12.1.1": 152,
+  "2.12.1.2": 153,
+  "2.12.1.3": 154,
+  "2.12.2.0": 155,
+  "2.12.2.1": 156,
+  "2.12.2.2": 157,
+  "2.12.2.3": 158,
+  "2.13.0.0": 159,
+  "2.13.0.1": 160,
+  "2.13.0.2": 161,
+  "2.13.0.3": 162,
+  "2.13.1.0": 163,
+  "2.13.1.1": 164,
+  "2.13.1.2": 165,
+  "2.13.1.3": 166,
+  "2.13.2.0": 167,
+  "2.13.2.1": 168,
+  "2.13.2.2": 169,
+  "2.13.2.3": 170,
+  "2.14.0.0": 171,
+  "2.14.0.1": 172,
+  "2.14.0.2": 173,
+  "2.14.0.3": 174,
+  "2.14.1.0": 175,
+  "2.14.1.1": 176,
+  "2.14.1.2": 177,
+  "2.14.1.3": 178,
+  "2.14.2.0": 180,
+  "2.14.2.1": 181,
+  "2.14.2.2": 182,
+  "2.14.2.3": 183,
+  "2.15.0.0": 184,
+  "2.15.0.1": 185
+ },
+ "_maxClk": "2.15.0.1",
+ "_ckAt": 1795894766028,
+ "_ckB": 184,
+ "rss": [
+  {
+   "buoi": 1,
+   "y": 1,
+   "totalMB": 1513,
+   "rendererMB": 538,
+   "heapMB": 111,
+   "dom": 2560,
+   "q": 3,
+   "lsK": 17
+  },
+  {
+   "buoi": 6,
+   "y": 1,
+   "totalMB": 2293,
+   "rendererMB": 1039,
+   "heapMB": 111,
+   "dom": 957,
+   "q": 0,
+   "lsK": 24
+  },
+  {
+   "buoi": 11,
+   "y": 1,
+   "totalMB": 2348,
+   "rendererMB": 1098,
+   "heapMB": 111,
+   "dom": 971,
+   "q": 0,
+   "lsK": 30
+  },
+  {
+   "buoi": 16,
+   "y": 1,
+   "totalMB": 2364,
+   "rendererMB": 1122,
+   "heapMB": 111,
+   "dom": 979,
+   "q": 0,
+   "lsK": 37
+  },
+  {
+   "buoi": 21,
+   "y": 1,
+   "totalMB": 2481,
+   "rendererMB": 1229,
+   "heapMB": 111,
+   "dom": 1230,
+   "q": 2,
+   "lsK": 40
+  },
+  {
+   "buoi": 26,
+   "y": 1,
+   "totalMB": 2515,
+   "rendererMB": 1260,
+   "heapMB": 111,
+   "dom": 1019,
+   "q": 1,
+   "lsK": 41
+  },
+  {
+   "buoi": 31,
+   "y": 1,
+   "totalMB": 2530,
+   "rendererMB": 1286,
+   "heapMB": 111,
+   "dom": 999,
+   "q": 0,
+   "lsK": 43
+  },
+  {
+   "buoi": 36,
+   "y": 1,
+   "totalMB": 2508,
+   "rendererMB": 1266,
+   "heapMB": 111,
+   "dom": 909,
+   "q": 0,
+   "lsK": 43
+  },
+  {
+   "buoi": 41,
+   "y": 1,
+   "totalMB": 2536,
+   "rendererMB": 1282,
+   "heapMB": 111,
+   "dom": 1011,
+   "q": 0,
+   "lsK": 44
+  },
+  {
+   "buoi": 46,
+   "y": 1,
+   "totalMB": 2544,
+   "rendererMB": 1292,
+   "heapMB": 111,
+   "dom": 997,
+   "q": 0,
+   "lsK": 44
+  },
+  {
+   "buoi": 51,
+   "y": 1,
+   "totalMB": 2589,
+   "rendererMB": 1339,
+   "heapMB": 111,
+   "dom": 977,
+   "q": 0,
+   "lsK": 46
+  },
+  {
+   "buoi": 56,
+   "y": 1,
+   "totalMB": 2545,
+   "rendererMB": 1296,
+   "heapMB": 111,
+   "dom": 1011,
+   "q": 0,
+   "lsK": 47
+  },
+  {
+   "buoi": 61,
+   "y": 1,
+   "totalMB": 2593,
+   "rendererMB": 1324,
+   "heapMB": 111,
+   "dom": 1161,
+   "q": 0,
+   "lsK": 48
+  },
+  {
+   "buoi": 66,
+   "y": 1,
+   "totalMB": 2549,
+   "rendererMB": 1286,
+   "heapMB": 111,
+   "dom": 997,
+   "q": 1,
+   "lsK": 47
+  },
+  {
+   "buoi": 67,
+   "y": 1,
+   "totalMB": 1366,
+   "rendererMB": 661,
+   "heapMB": 190,
+   "dom": 966,
+   "q": 1,
+   "lsK": 47
+  },
+  {
+   "buoi": 72,
+   "y": 1,
+   "totalMB": 1691,
+   "rendererMB": 1012,
+   "heapMB": 190,
+   "dom": 988,
+   "q": 0,
+   "lsK": 46
+  },
+  {
+   "buoi": 77,
+   "y": 1,
+   "totalMB": 1732,
+   "rendererMB": 1043,
+   "heapMB": 190,
+   "dom": 1020,
+   "q": 0,
+   "lsK": 51
+  },
+  {
+   "buoi": 82,
+   "y": 1,
+   "totalMB": 1790,
+   "rendererMB": 1075,
+   "heapMB": 190,
+   "dom": 1163,
+   "q": 0,
+   "lsK": 52
+  },
+  {
+   "buoi": 87,
+   "y": 1,
+   "totalMB": 1930,
+   "rendererMB": 1191,
+   "heapMB": 190,
+   "dom": 1050,
+   "q": 1,
+   "lsK": 53
+  },
+  {
+   "buoi": 92,
+   "y": 1,
+   "totalMB": 1909,
+   "rendererMB": 1204,
+   "heapMB": 190,
+   "dom": 1006,
+   "q": 0,
+   "lsK": 55
+  },
+  {
+   "buoi": 97,
+   "y": 1,
+   "totalMB": 1924,
+   "rendererMB": 1217,
+   "heapMB": 190,
+   "dom": 1031,
+   "q": 0,
+   "lsK": 55
+  },
+  {
+   "buoi": 102,
+   "y": 1,
+   "totalMB": 1702,
+   "rendererMB": 972,
+   "heapMB": 190,
+   "dom": 1267,
+   "q": 0,
+   "lsK": 56
+  },
+  {
+   "buoi": 107,
+   "y": 1,
+   "totalMB": 1913,
+   "rendererMB": 1218,
+   "heapMB": 190,
+   "dom": 982,
+   "q": 0,
+   "lsK": 55
+  },
+  {
+   "buoi": 112,
+   "y": 1,
+   "totalMB": 1945,
+   "rendererMB": 1255,
+   "heapMB": 190,
+   "dom": 1021,
+   "q": 0,
+   "lsK": 58
+  },
+  {
+   "buoi": 117,
+   "y": 1,
+   "totalMB": 1918,
+   "rendererMB": 1225,
+   "heapMB": 190,
+   "dom": 926,
+   "q": 0,
+   "lsK": 60
+  },
+  {
+   "buoi": 122,
+   "y": 2,
+   "totalMB": 2017,
+   "rendererMB": 1303,
+   "heapMB": 190,
+   "dom": 1186,
+   "q": 0,
+   "lsK": 59
+  },
+  {
+   "buoi": 127,
+   "y": 2,
+   "totalMB": 1989,
+   "rendererMB": 1291,
+   "heapMB": 190,
+   "dom": 997,
+   "q": 0,
+   "lsK": 57
+  },
+  {
+   "buoi": 128,
+   "y": 2,
+   "totalMB": 1499,
+   "rendererMB": 786,
+   "heapMB": 273,
+   "dom": 873,
+   "q": 0,
+   "lsK": 57
+  },
+  {
+   "buoi": 133,
+   "y": 2,
+   "totalMB": 1431,
+   "rendererMB": 786,
+   "heapMB": 273,
+   "dom": 932,
+   "q": 0,
+   "lsK": 57
+  },
+  {
+   "buoi": 138,
+   "y": 2,
+   "totalMB": 1536,
+   "rendererMB": 895,
+   "heapMB": 273,
+   "dom": 982,
+   "q": 0,
+   "lsK": 60
+  },
+  {
+   "buoi": 143,
+   "y": 2,
+   "totalMB": 1635,
+   "rendererMB": 980,
+   "heapMB": 273,
+   "dom": 1066,
+   "q": 0,
+   "lsK": 59
+  },
+  {
+   "buoi": 148,
+   "y": 2,
+   "totalMB": 1680,
+   "rendererMB": 1019,
+   "heapMB": 273,
+   "dom": 1013,
+   "q": 2,
+   "lsK": 60
+  },
+  {
+   "buoi": 153,
+   "y": 2,
+   "totalMB": 1702,
+   "rendererMB": 1042,
+   "heapMB": 273,
+   "dom": 1009,
+   "q": 0,
+   "lsK": 60
+  },
+  {
+   "buoi": 158,
+   "y": 2,
+   "totalMB": 1762,
+   "rendererMB": 1098,
+   "heapMB": 273,
+   "dom": 972,
+   "q": 0,
+   "lsK": 61
+  },
+  {
+   "buoi": 163,
+   "y": 2,
+   "totalMB": 1854,
+   "rendererMB": 1174,
+   "heapMB": 273,
+   "dom": 1275,
+   "q": 2,
+   "lsK": 61
+  },
+  {
+   "buoi": 168,
+   "y": 2,
+   "totalMB": 1813,
+   "rendererMB": 1137,
+   "heapMB": 273,
+   "dom": 968,
+   "q": 0,
+   "lsK": 60
+  },
+  {
+   "buoi": 173,
+   "y": 2,
+   "totalMB": 1861,
+   "rendererMB": 1187,
+   "heapMB": 273,
+   "dom": 980,
+   "q": 0,
+   "lsK": 61
+  },
+  {
+   "buoi": 178,
+   "y": 2,
+   "totalMB": 1565,
+   "rendererMB": 901,
+   "heapMB": 273,
+   "dom": 934,
+   "q": 0,
+   "lsK": 62
+  },
+  {
+   "buoi": 179,
+   "y": 2,
+   "totalMB": 1358,
+   "rendererMB": 657,
+   "heapMB": 179,
+   "dom": 875,
+   "q": 0,
+   "lsK": 62
+  },
+  {
+   "buoi": 184,
+   "y": 2,
+   "totalMB": 1622,
+   "rendererMB": 925,
+   "heapMB": 179,
+   "dom": 1566,
+   "q": 0,
+   "lsK": 62
+  }
+ ],
+ "promo": {
+  "raw": 0,
+  "real": 0,
+  "picked": 0,
+  "by": {}
+ },
+ "_momSeen": [
+  "#klife|",
+  "#kroul|",
+  ".dlg|Thân phận kiếp này",
+  "#kveil|",
+  "#kmrew|",
+  ".dlg|",
+  ".dlg|Tiền truyện · Cháu gái Thái hậu · #/#",
+  ".dlg|Khuê các",
+  "page|Khuê phòng · Không gặp ai.",
+  "page|Khuê phòng · Ở đây có # người.",
+  "#kdaytc|",
+  ".kbk|Tổng lược",
+  ".mapsc|",
+  ".dlg|Bạc",
+  ".dlg|Cha say rượu",
+  ".dlg|Hội ngắm mẫu đơn",
+  "#kg82|",
+  ".kscn|",
+  ".dlg|Hội thơ xuân",
+  ".dlg|Thư của cô mẫu",
+  ".dlg|Sắc",
+  ".dlg|Chương # · Chờ kỳ tuyển tú",
+  ".dlg|Bức thêu mừng thọ",
+  ".dlg|Tâm trạng · Ta",
+  ".dlg|Đêm Thất tịch",
+  ".dlg|Huynh trưởng thua bạc",
+  ".dlg|Lịch tháng",
+  ".dlg|Tết Trùng dương",
+  ".dlg|Hôn sự",
+  ".dlg|Danh hiệu",
+  ".dlg|Thiên mệnh",
+  ".dlg|tối · còn",
+  ".dlg|Cha định hôn",
+  ".dlg|Tết Thượng nguyên",
+  ".dlg|Bà mối đến nhà",
+  ".dlg|Thuở thanh mai",
+  ".dlg|Mẫu thân lâm bệnh",
+  ".dlg|Lời trăng trối",
+  ".dlg|chiều · còn"
+ ],
+ "_momRank": 0,
+ "_kipG": {},
+ "_kipOpen": null,
+ "_unsFail": {
+  ".dlg|Thân phận kiếp này": {},
+  ".dlg|Tiền truyện · Cháu gái Thái hậu · #/#": {},
+  ".dlg|Cha say rượu": {},
+  ".dlg|Hội ngắm mẫu đơn": {},
+  ".dlg|Hội thơ xuân": {},
+  ".dlg|Thư của cô mẫu": {},
+  ".dlg|Chương # · Chờ kỳ tuyển tú": {},
+  ".dlg|Bức thêu mừng thọ": {},
+  ".dlg|Đêm Thất tịch": {},
+  ".dlg|Huynh trưởng thua bạc": {},
+  ".dlg|Tết Trùng dương": {},
+  ".dlg|Danh hiệu": {},
+  ".dlg|Cha định hôn": {},
+  ".dlg|Tết Thượng nguyên": {},
+  ".dlg|Bà mối đến nhà": {},
+  ".dlg|Thuở thanh mai": {},
+  ".dlg|Mẫu thân lâm bệnh": {},
+  ".dlg|Lời trăng trối": {}
+ },
+ "_scrW": {
+  ".dlg|Tiền truyện · Cháu gái Thái hậu · #/#|297,671": {
+   "left": 39,
+   "n": 1
+  }
+ },
+ "choicePts": [
+  {
+   "k": ".dlg|Thân phận kiếp này|Nhận thân phậnTốnkhôngĐượcbắt đầu kiếp này/Vào cung ngayTốnkhôngĐượcvào cung ngay·được phong tối đa tới Quý nhân (định ở kỳ/Ở nhà chờ tuyển túTốnkhôngĐượchai năm ở nhà học tài nghệ để nâng Tư chất·hồi môn",
+   "screen": ".dlg «Thân phận kiếp này»",
+   "opts": [
+    "Vào cung ngayTốnkhôngĐượcvào cung ngay·được phong tối đa tới Quý nhân (định ở kỳ",
+    "Ở nhà chờ tuyển túTốnkhôngĐượchai năm ở nhà học tài nghệ để nâng Tư chất·hồi môn",
+    "Nhận thân phậnTốnkhôngĐượcbắt đầu kiếp này"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Ở nhà chờ tuyển túTốnkhôngĐượchai năm ở nhà học tài nghệ để nâng Tư chất·hồi môn": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".kbk|Tổng lược|Trang sau/Trang trước",
+   "screen": ".kbk «Tổng lược»",
+   "opts": [
+    "Trang trước",
+    "Trang sau"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Trang trước": 38,
+    "Trang sau": 36
+   },
+   "n": 74
+  },
+  {
+   "k": ".kbk|Tổng lược|Trang sau/Trang trước/Vào ngày mới",
+   "screen": ".kbk «Tổng lược»",
+   "opts": [
+    "Vào ngày mới",
+    "Trang trước",
+    "Trang sau"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Vào ngày mới": 5,
+    "Trang trước": 1,
+    "Trang sau": 2
+   },
+   "n": 8
+  },
+  {
+   "k": ".kbk|Tổng lược|Trang trước/Vào ngày mới",
+   "screen": ".kbk «Tổng lược»",
+   "opts": [
+    "Vào ngày mới",
+    "Trang trước"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Vào ngày mới": 9,
+    "Trang trước": 6
+   },
+   "n": 15
+  },
+  {
+   "k": ".dlg|Cha say rượu|Lắng nghe, hỏi chuyện các nhà trên triềuTốnkhôngĐượcTâm cơ tăng, biết thêm tin t/Thưa: con chỉ muốn ở gần cha mẹTốnkhôngĐượccha sẽ lo chuyện gả ta sớmGợi ýcha sẽ/Thưa: con muốn vào cung, làm rạng danh nhàTốnkhôngĐượccha hài lòng, ủng hộ ta đi",
+   "screen": ".dlg «Cha say rượu»",
+   "opts": [
+    "Thưa: con muốn vào cung, làm rạng danh nhàTốnkhôngĐượccha hài lòng, ủng hộ ta đi",
+    "Thưa: con chỉ muốn ở gần cha mẹTốnkhôngĐượccha sẽ lo chuyện gả ta sớmGợi ýcha sẽ",
+    "Lắng nghe, hỏi chuyện các nhà trên triềuTốnkhôngĐượcTâm cơ tăng, biết thêm tin t"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Thưa: con muốn vào cung, làm rạng danh nhàTốnkhôngĐượccha hài lòng, ủng hộ ta đi": 2,
+    "Thưa: con chỉ muốn ở gần cha mẹTốnkhôngĐượccha sẽ lo chuyện gả ta sớmGợi ýcha sẽ": 2
+   },
+   "n": 4
+  },
+  {
+   "k": ".dlg|Hội ngắm mẫu đơn|Rất vữngĐi, đánh đàn góp vuiTốnSức 15Thànhđàn hay thì nổi danh; kém thì mất chút/Đi, chỉ ngắm hoaTốnSức 10ĐượcDanh tăng chút ít,Mấtáp lực hôn sự tăngGợi ýDanh tă/Ở nhàTốnkhôngĐượckhông được gìGợi ýkhông được gì!",
+   "screen": ".dlg «Hội ngắm mẫu đơn»",
+   "opts": [
+    "Rất vữngĐi, đánh đàn góp vuiTốnSức 15Thànhđàn hay thì nổi danh; kém thì mất chút",
+    "Đi, chỉ ngắm hoaTốnSức 10ĐượcDanh tăng chút ít,Mấtáp lực hôn sự tăngGợi ýDanh tă",
+    "Ở nhàTốnkhôngĐượckhông được gìGợi ýkhông được gì!"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Rất vữngĐi, đánh đàn góp vuiTốnSức 15Thànhđàn hay thì nổi danh; kém thì mất chút": 3
+   },
+   "n": 3
+  },
+  {
+   "k": ".dlg|Hội thơ xuân|Cáo bệnh ở nhàTốnkhôngĐượcở nhà đọc sách, không được gìGợi ýở nhà đọc sách, khôn/Rất vữngDự hội, làm thơTốnSức 15Thànhthơ hay thì nổi danh; kém thì mất chút Danh",
+   "screen": ".dlg «Hội thơ xuân»",
+   "opts": [
+    "Rất vữngDự hội, làm thơTốnSức 15Thànhthơ hay thì nổi danh; kém thì mất chút Danh",
+    "Cáo bệnh ở nhàTốnkhôngĐượcở nhà đọc sách, không được gìGợi ýở nhà đọc sách, khôn"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Rất vữngDự hội, làm thơTốnSức 15Thànhthơ hay thì nổi danh; kém thì mất chút Danh": 2
+   },
+   "n": 2
+  },
+  {
+   "k": ".dlg|Thư của cô mẫu|Chép Nữ tắc gửi vào cungTốnSức 10ĐượcĐức +, cô mẫu khen ta giữ lễMấtchép đến mỏi/Có cơGửi kèm một bài thơ mừng thọTốnSức 5ThànhTài +, cô mẫu nhớ đến tài taGợi ýT/Viết thư kể chuyện nhàTốnSức 5ĐượcTâm cơ +, cô mẫu thấy ta gần gũiMấtbà có thể c",
+   "screen": ".dlg «Thư của cô mẫu»",
+   "opts": [
+    "Chép Nữ tắc gửi vào cungTốnSức 10ĐượcĐức +, cô mẫu khen ta giữ lễMấtchép đến mỏi",
+    "Viết thư kể chuyện nhàTốnSức 5ĐượcTâm cơ +, cô mẫu thấy ta gần gũiMấtbà có thể c",
+    "Có cơGửi kèm một bài thơ mừng thọTốnSức 5ThànhTài +, cô mẫu nhớ đến tài taGợi ýT"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Có cơGửi kèm một bài thơ mừng thọTốnSức 5ThànhTài +, cô mẫu nhớ đến tài taGợi ýT": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Thư của cô mẫu|Khó lườngKhông đọc, trả lại tổ mẫuTốnSức 5Thànhgiữ mình ngoài chuyện cũGợi ýgiữ /Đọc kỹ rồi giữ lạiTốnSức 5ĐượcTâm cơ +, biết một bí mật năm xưa của cô mẫuMấttổ /Đọc rồi đốt như lời tổ mẫuTốnkhôngĐượcĐức +, tổ mẫu tin taMấtkhông giữ được gì l",
+   "screen": ".dlg «Thư của cô mẫu»",
+   "opts": [
+    "Đọc kỹ rồi giữ lạiTốnSức 5ĐượcTâm cơ +, biết một bí mật năm xưa của cô mẫuMấttổ ",
+    "Đọc rồi đốt như lời tổ mẫuTốnkhôngĐượcĐức +, tổ mẫu tin taMấtkhông giữ được gì l",
+    "Khó lườngKhông đọc, trả lại tổ mẫuTốnSức 5Thànhgiữ mình ngoài chuyện cũGợi ýgiữ "
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Đọc rồi đốt như lời tổ mẫuTốnkhôngĐượcĐức +, tổ mẫu tin taMấtkhông giữ được gì l": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Chương 1 · Chờ kỳ tuyển tú|Danh hiệu 0/37/Mục tiêu/Thiên mệnh/Đi làm: Giữ lòng cha mẹTốnkhôngĐượctới Hậu cung › Gia tộc/Đi làm: Học một môn tài nghệTốnkhôngĐượctới Tài nghệ",
+   "screen": ".dlg «Chương 1 · Chờ kỳ tuyển tú»",
+   "opts": [
+    "Mục tiêu",
+    "Danh hiệu 0/37",
+    "Thiên mệnh",
+    "Đi làm: Học một môn tài nghệTốnkhôngĐượctới Tài nghệ",
+    "Đi làm: Giữ lòng cha mẹTốnkhôngĐượctới Hậu cung › Gia tộc"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Mục tiêu": 1,
+    "Đi làm: Giữ lòng cha mẹTốnkhôngĐượctới Hậu cung › Gia tộc": 1,
+    "Đi làm: Học một môn tài nghệTốnkhôngĐượctới Tài nghệ": 1,
+    "Danh hiệu 0/37": 2,
+    "Thiên mệnh": 2
+   },
+   "n": 7
+  },
+  {
+   "k": ".dlg|Bức thêu mừng thọ|Tùy duyênMua bức thêu ngoài phốTốnBạc 25Thànhtổ mẫu có thể vui, cũng có thể nhận/VữngThức đêm thêu bách thọ đồTốnSức 30Thànhtự tay thêu: khéo thì tổ mẫu rất vuiG",
+   "screen": ".dlg «Bức thêu mừng thọ»",
+   "opts": [
+    "VữngThức đêm thêu bách thọ đồTốnSức 30Thànhtự tay thêu: khéo thì tổ mẫu rất vuiG",
+    "Tùy duyênMua bức thêu ngoài phốTốnBạc 25Thànhtổ mẫu có thể vui, cũng có thể nhận"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "VữngThức đêm thêu bách thọ đồTốnSức 30Thànhtự tay thêu: khéo thì tổ mẫu rất vuiG": 2
+   },
+   "n": 2
+  },
+  {
+   "k": ".dlg|Đêm Thất tịch|Ngồi xemTốnkhôngĐượckhông được gìGợi ýkhông được gì!/Rất vữngThi xâu kimTốnSức 10Thànhkhéo tay thì nổi danhGợi ýkhéo tay thì nổi danh",
+   "screen": ".dlg «Đêm Thất tịch»",
+   "opts": [
+    "Rất vữngThi xâu kimTốnSức 10Thànhkhéo tay thì nổi danhGợi ýkhéo tay thì nổi danh",
+    "Ngồi xemTốnkhôngĐượckhông được gìGợi ýkhông được gì!"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Rất vữngThi xâu kimTốnSức 10Thànhkhéo tay thì nổi danhGợi ýkhéo tay thì nổi danh": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Thư của cô mẫu|Biếu ma ma một lễTốnBạc 30ĐượcSắc +, ma ma nói tốt cho taGợi ýSắc +, ma ma nói t/Cư xử như mọi ngàyTốnSức 5ĐượcĐức +, ma ma thấy ta thật thàMấtkhông có gì nổi bậ/VữngĐánh một khúc đàn cho ma ma ngheTốnSức 10Thànhma ma kể lại với cô mẫuGợi ýma",
+   "screen": ".dlg «Thư của cô mẫu»",
+   "opts": [
+    "Cư xử như mọi ngàyTốnSức 5ĐượcĐức +, ma ma thấy ta thật thàMấtkhông có gì nổi bậ",
+    "VữngĐánh một khúc đàn cho ma ma ngheTốnSức 10Thànhma ma kể lại với cô mẫuGợi ýma",
+    "Biếu ma ma một lễTốnBạc 30ĐượcSắc +, ma ma nói tốt cho taGợi ýSắc +, ma ma nói t"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "VữngĐánh một khúc đàn cho ma ma ngheTốnSức 10Thànhma ma kể lại với cô mẫuGợi ýma": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Huynh trưởng thua bạc|Có cơTừ chối, giữ kínTốnkhôngThànhcó thể chủ sòng đến đòi nợ, cả phố biếtGợi ýcó/Mách chaTốnkhôngĐượchuynh trưởng mang oán; cha vừa lòngGợi ýhuynh trưởng mang oá/Xin tổ mẫu đứng ra trả nợTốnSức 10Đượchuynh trưởng mang ơn ta; tổ mẫu phật ý (nh/Đưa bạcTốnBạc 50Đượchuynh trưởng mang ơn taGợi ýhuynh trưởng mang ơn ta!",
+   "screen": ".dlg «Huynh trưởng thua bạc»",
+   "opts": [
+    "Đưa bạcTốnBạc 50Đượchuynh trưởng mang ơn taGợi ýhuynh trưởng mang ơn ta!",
+    "Mách chaTốnkhôngĐượchuynh trưởng mang oán; cha vừa lòngGợi ýhuynh trưởng mang oá",
+    "Có cơTừ chối, giữ kínTốnkhôngThànhcó thể chủ sòng đến đòi nợ, cả phố biếtGợi ýcó",
+    "Xin tổ mẫu đứng ra trả nợTốnSức 10Đượchuynh trưởng mang ơn ta; tổ mẫu phật ý (nh"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Xin tổ mẫu đứng ra trả nợTốnSức 10Đượchuynh trưởng mang ơn ta; tổ mẫu phật ý (nh": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Lịch tháng|Tháng sau/Tháng trước/mồng 10/mồng 1: Lĩnh bổng lộc · Nội vụ phủ phát đồ/mồng 2/mồng 3/mồng 4/mồng 5/mồng 6/mồng 7/mồng 8/mồng 9: Tết Trùng cửu/ngày 11/ngày 12/ngày 13: Nguyệt tín/ngày 14: Nguyệt tín/ngày 15: Nguyệt tín/ngày 16: Nguyệt tín/ngày 17: Nguyệt tín/ngày 18: Nguyệt tín/ngày 19/ngày 20/ngày 21/ngày 22/ngày 23/ngày 24/ngày 25",
+   "screen": ".dlg «Lịch tháng»",
+   "opts": [
+    "Tháng trước",
+    "Tháng sau",
+    "mồng 1: Lĩnh bổng lộc · Nội vụ phủ phát đồ",
+    "mồng 2",
+    "mồng 3",
+    "mồng 4",
+    "mồng 5",
+    "mồng 6",
+    "mồng 7",
+    "mồng 8",
+    "mồng 9: Tết Trùng cửu",
+    "mồng 10",
+    "ngày 11",
+    "ngày 12",
+    "ngày 13: Nguyệt tín",
+    "ngày 14: Nguyệt tín",
+    "ngày 15: Nguyệt tín",
+    "ngày 16: Nguyệt tín",
+    "ngày 17: Nguyệt tín",
+    "ngày 18: Nguyệt tín",
+    "ngày 19",
+    "ngày 20",
+    "ngày 21",
+    "ngày 22",
+    "ngày 23",
+    "ngày 24",
+    "ngày 25"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "ngày 14: Nguyệt tín": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Lịch tháng|Dâng quà Thái hậu/Ghi vào sổ/Luyện đàn/Lễ Phật/ngày 16: Nguyệt tín/ngày 17: Nguyệt tín/ngày 18: Nguyệt tín/ngày 19/ngày 20/ngày 21/ngày 22/ngày 23/ngày 24/ngày 25/ngày 26/ngày 27/ngày 28/ngày 29/ngày 30/Đến thăm Hoàng hậu",
+   "screen": ".dlg «Lịch tháng»",
+   "opts": [
+    "ngày 16: Nguyệt tín",
+    "ngày 17: Nguyệt tín",
+    "ngày 18: Nguyệt tín",
+    "ngày 19",
+    "ngày 20",
+    "ngày 21",
+    "ngày 22",
+    "ngày 23",
+    "ngày 24",
+    "ngày 25",
+    "ngày 26",
+    "ngày 27",
+    "ngày 28",
+    "ngày 29",
+    "ngày 30",
+    "Dâng quà Thái hậu",
+    "Đến thăm Hoàng hậu",
+    "Lễ Phật",
+    "Luyện đàn",
+    "Ghi vào sổ"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "ngày 18: Nguyệt tín": 1,
+    "Đến thăm Hoàng hậu": 2
+   },
+   "n": 3
+  },
+  {
+   "k": ".dlg|Hôn sự|Biếu bà mối, nhờ bà đánh tiếng nhà khácTốnBạc 15Đượcbà mối đứng về phía taGợi ýb/Có cơThưa: con xin đợi kỳ tuyển túTốnkhôngThànhÁp lực hôn sự −, nhà thôi giụcGợi/Tiếp bà mối, hỏi kỹ về nhà traiTốnSức 5ĐượcTâm cơ +, biết rõ nhà ấyMấtÁp lực hôn",
+   "screen": ".dlg «Hôn sự»",
+   "opts": [
+    "Tiếp bà mối, hỏi kỹ về nhà traiTốnSức 5ĐượcTâm cơ +, biết rõ nhà ấyMấtÁp lực hôn",
+    "Có cơThưa: con xin đợi kỳ tuyển túTốnkhôngThànhÁp lực hôn sự −, nhà thôi giụcGợi",
+    "Biếu bà mối, nhờ bà đánh tiếng nhà khácTốnBạc 15Đượcbà mối đứng về phía taGợi ýb"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Có cơThưa: con xin đợi kỳ tuyển túTốnkhôngThànhÁp lực hôn sự −, nhà thôi giụcGợi": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Hôn sự|Nhờ bà mối nói khéo, kèm lễ vậtTốnBạc 20ĐượcÁp lực hôn sự −, nhà trai chịu chờGợ/Ra mắt nhà trai đường hoàng, hẹn sau kỳ tuyểnTốnkhôngĐượcGia thanh +, được tiếng/Tùy duyênGiả bệnh, nằm liệt giườngTốnSức 10ThànhÁp lực hôn sự −, nhà trai lùi ng",
+   "screen": ".dlg «Hôn sự»",
+   "opts": [
+    "Tùy duyênGiả bệnh, nằm liệt giườngTốnSức 10ThànhÁp lực hôn sự −, nhà trai lùi ng",
+    "Nhờ bà mối nói khéo, kèm lễ vậtTốnBạc 20ĐượcÁp lực hôn sự −, nhà trai chịu chờGợ",
+    "Ra mắt nhà trai đường hoàng, hẹn sau kỳ tuyểnTốnkhôngĐượcGia thanh +, được tiếng"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Tùy duyênGiả bệnh, nằm liệt giườngTốnSức 10ThànhÁp lực hôn sự −, nhà trai lùi ng": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".kscn||Từng người/Từng nhóm",
+   "screen": ".kscn «»",
+   "opts": [
+    "Từng người",
+    "Từng nhóm"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Từng nhóm": 5,
+    "Từng người": 8
+   },
+   "n": 13
+  },
+  {
+   "k": ".kscn||Giao thiệp/Gối đầu lên lòng nhũ mẫu · Rất vững · Tốn 1 khắc/Mưu kế/Nghe nhũ mẫu kể chuyện xưa · Rất vững · Tốn 1 khắc",
+   "screen": ".kscn «»",
+   "opts": [
+    "Giao thiệp",
+    "Mưu kế",
+    "Nghe nhũ mẫu kể chuyện xưa · Rất vững · Tốn 1 khắc",
+    "Gối đầu lên lòng nhũ mẫu · Rất vững · Tốn 1 khắc"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Gối đầu lên lòng nhũ mẫu · Rất vững · Tốn 1 khắc": 1,
+    "Nghe nhũ mẫu kể chuyện xưa · Rất vững · Tốn 1 khắc": 2
+   },
+   "n": 3
+  },
+  {
+   "k": ".kscn||Giao thiệp/Mưu kế",
+   "screen": ".kscn «»",
+   "opts": [
+    "Giao thiệp",
+    "Mưu kế"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Giao thiệp": 13,
+    "Mưu kế": 20
+   },
+   "n": 33
+  },
+  {
+   "k": ".dlg|Danh hiệu|Danh hiệu 0/37/Mục tiêu/Thiên mệnh",
+   "screen": ".dlg «Danh hiệu»",
+   "opts": [
+    "Mục tiêu",
+    "Danh hiệu 0/37",
+    "Thiên mệnh"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Thiên mệnh": 1,
+    "Mục tiêu": 2,
+    "Danh hiệu 0/37": 1
+   },
+   "n": 4
+  },
+  {
+   "k": ".dlg|Thiên mệnh|Danh hiệu 0/37/Mục tiêu/Thiên mệnh",
+   "screen": ".dlg «Thiên mệnh»",
+   "opts": [
+    "Mục tiêu",
+    "Danh hiệu 0/37",
+    "Thiên mệnh"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Mục tiêu": 1,
+    "Thiên mệnh": 2,
+    "Danh hiệu 0/37": 1
+   },
+   "n": 4
+  },
+  {
+   "k": ".dlg|Hôn sự|Im lặng, để cha tự quyếtTốnkhôngĐượckhông trái ý chaMấtÁp lực hôn sự +, cha giục/Khó lườngThưa: con muốn vào cung làm rạng danh nhàTốnSức 5Thànhcha nhìn ta khác /Thưa: con nghe theo chaTốnkhôngĐượcĐức +, cha yên lòngMấtlời đã nói khó rút lạiG",
+   "screen": ".dlg «Hôn sự»",
+   "opts": [
+    "Thưa: con nghe theo chaTốnkhôngĐượcĐức +, cha yên lòngMấtlời đã nói khó rút lạiG",
+    "Khó lườngThưa: con muốn vào cung làm rạng danh nhàTốnSức 5Thànhcha nhìn ta khác ",
+    "Im lặng, để cha tự quyếtTốnkhôngĐượckhông trái ý chaMấtÁp lực hôn sự +, cha giục"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Im lặng, để cha tự quyếtTốnkhôngĐượckhông trái ý chaMấtÁp lực hôn sự +, cha giục": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Hôn sự|Tùy duyênTrả sính lễ, xin cha cho đi tuyển túTốnSức 10Thànhgiữ mình cho kỳ tuyển/Xin hoãn hôn ước đến sau kỳ tuyểnTốnkhôngĐượcĐức +, cả hai đường vẫn cònMấtGia t",
+   "screen": ".dlg «Hôn sự»",
+   "opts": [
+    "Tùy duyênTrả sính lễ, xin cha cho đi tuyển túTốnSức 10Thànhgiữ mình cho kỳ tuyển",
+    "Xin hoãn hôn ước đến sau kỳ tuyểnTốnkhôngĐượcĐức +, cả hai đường vẫn cònMấtGia t"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Tùy duyênTrả sính lễ, xin cha cho đi tuyển túTốnSức 10Thànhgiữ mình cho kỳ tuyển": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Tết Thượng nguyên|Có cơRa phố thắp đèn thiTốnSức 15Thànhthắp đèn giỏi thì nổi danh; có khi gặp ngư/Ở nhà cùng mẫu thânTốnkhôngĐượcmẫu thân vuiGợi ýmẫu thân vui!",
+   "screen": ".dlg «Tết Thượng nguyên»",
+   "opts": [
+    "Có cơRa phố thắp đèn thiTốnSức 15Thànhthắp đèn giỏi thì nổi danh; có khi gặp ngư",
+    "Ở nhà cùng mẫu thânTốnkhôngĐượcmẫu thân vuiGợi ýmẫu thân vui!"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Có cơRa phố thắp đèn thiTốnSức 15Thànhthắp đèn giỏi thì nổi danh; có khi gặp ngư": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Bà mối đến nhà|Có cơThưa: con đợi kỳ tuyển túTốnkhôngThànhcha có thể đồng ý, hoặc phật ýGợi ých/Xin cha cho xem mặt trướcTốnkhôngĐượcnhà trai hẹn ngày đến; áp lực hôn sự tăngGợ",
+   "screen": ".dlg «Bà mối đến nhà»",
+   "opts": [
+    "Xin cha cho xem mặt trướcTốnkhôngĐượcnhà trai hẹn ngày đến; áp lực hôn sự tăngGợ",
+    "Có cơThưa: con đợi kỳ tuyển túTốnkhôngThànhcha có thể đồng ý, hoặc phật ýGợi ých"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Có cơThưa: con đợi kỳ tuyển túTốnkhôngThànhcha có thể đồng ý, hoặc phật ýGợi ých": 2
+   },
+   "n": 2
+  },
+  {
+   "k": ".dlg|Thuở thanh mai|Nhận tín vậtTốnkhôngĐượclời hẹn có vật làm tinMấtgiữ vật của nam nhân là chuyện /Trả lại, giữ lễTốnkhôngĐượcĐức +, không ai nói được gìMấtchàng buồnGợi ýĐức +, k/Tùy duyênHẹn chàng ngày rằm ở hậu viện chùaTốnSức 5ThànhTâm cơ +, có lời hẹn riê",
+   "screen": ".dlg «Thuở thanh mai»",
+   "opts": [
+    "Nhận tín vậtTốnkhôngĐượclời hẹn có vật làm tinMấtgiữ vật của nam nhân là chuyện ",
+    "Trả lại, giữ lễTốnkhôngĐượcĐức +, không ai nói được gìMấtchàng buồnGợi ýĐức +, k",
+    "Tùy duyênHẹn chàng ngày rằm ở hậu viện chùaTốnSức 5ThànhTâm cơ +, có lời hẹn riê"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Nhận tín vậtTốnkhôngĐượclời hẹn có vật làm tinMấtgiữ vật của nam nhân là chuyện ": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Thuở thanh mai|Cãi lại chaTốnkhôngĐượclòng chàng càng vữngMấtÁp lực hôn sự +, cha giận, gọi bà /Cúi đầu vâng lờiTốnkhôngĐượccha yên lòngMấtlời hẹn nhạt điGợi ýcha yên lòng; như/Khó lườngNhờ nhũ mẫu nói đỡ với chaTốnSức 5Thànhcha dịu lạiGợi ýcha dịu lại!",
+   "screen": ".dlg «Thuở thanh mai»",
+   "opts": [
+    "Cúi đầu vâng lờiTốnkhôngĐượccha yên lòngMấtlời hẹn nhạt điGợi ýcha yên lòng; như",
+    "Cãi lại chaTốnkhôngĐượclòng chàng càng vữngMấtÁp lực hôn sự +, cha giận, gọi bà ",
+    "Khó lườngNhờ nhũ mẫu nói đỡ với chaTốnSức 5Thànhcha dịu lạiGợi ýcha dịu lại!"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Cãi lại chaTốnkhôngĐượclòng chàng càng vữngMấtÁp lực hôn sự +, cha giận, gọi bà ": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Thuở thanh mai|Khó lườngBảo gia nhân trông lầm ngườiTốnSức 5Thànhgiữ được tiếngGợi ýgiữ được ti/Nhận hết, xin gả cho chàngTốnkhôngĐượclòng chàng không còn ngờ vựcMấtGia thanh −/Quỳ xin cha thaTốnSức 10Đượcchẳng được gìMấtÁp lực hôn sự +, cha nguôi giậnGợi ý",
+   "screen": ".dlg «Thuở thanh mai»",
+   "opts": [
+    "Quỳ xin cha thaTốnSức 10Đượcchẳng được gìMấtÁp lực hôn sự +, cha nguôi giậnGợi ý",
+    "Nhận hết, xin gả cho chàngTốnkhôngĐượclòng chàng không còn ngờ vựcMấtGia thanh −",
+    "Khó lườngBảo gia nhân trông lầm ngườiTốnSức 5Thànhgiữ được tiếngGợi ýgiữ được ti"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Quỳ xin cha thaTốnSức 10Đượcchẳng được gìMấtÁp lực hôn sự +, cha nguôi giậnGợi ý": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Lịch tháng|Tháng sau/Tháng trước/mồng 10/mồng 1: Lĩnh bổng lộc · Nội vụ phủ phát đồ/mồng 2/mồng 3/mồng 4/mồng 5/mồng 6/mồng 7/mồng 8/mồng 9/ngày 11/ngày 12: Nguyệt tín/ngày 13: Nguyệt tín/ngày 14: Nguyệt tín/ngày 15: Nguyệt tín/ngày 16: Nguyệt tín/ngày 17: Nguyệt tín/ngày 18: Nguyệt tín/ngày 19/ngày 20/ngày 21/ngày 22/ngày 23/ngày 24/ngày 25",
+   "screen": ".dlg «Lịch tháng»",
+   "opts": [
+    "Tháng trước",
+    "Tháng sau",
+    "mồng 1: Lĩnh bổng lộc · Nội vụ phủ phát đồ",
+    "mồng 2",
+    "mồng 3",
+    "mồng 4",
+    "mồng 5",
+    "mồng 6",
+    "mồng 7",
+    "mồng 8",
+    "mồng 9",
+    "mồng 10",
+    "ngày 11",
+    "ngày 12: Nguyệt tín",
+    "ngày 13: Nguyệt tín",
+    "ngày 14: Nguyệt tín",
+    "ngày 15: Nguyệt tín",
+    "ngày 16: Nguyệt tín",
+    "ngày 17: Nguyệt tín",
+    "ngày 18: Nguyệt tín",
+    "ngày 19",
+    "ngày 20",
+    "ngày 21",
+    "ngày 22",
+    "ngày 23",
+    "ngày 24",
+    "ngày 25"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "ngày 13: Nguyệt tín": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Lịch tháng|Dâng quà Thái hậu/Ghi vào sổ/Luyện đàn/Lễ Phật/ngày 21/ngày 22/ngày 23/ngày 24/ngày 25/ngày 26/ngày 27/ngày 28/ngày 29/ngày 30/Đến thăm Hoàng hậu",
+   "screen": ".dlg «Lịch tháng»",
+   "opts": [
+    "ngày 21",
+    "ngày 22",
+    "ngày 23",
+    "ngày 24",
+    "ngày 25",
+    "ngày 26",
+    "ngày 27",
+    "ngày 28",
+    "ngày 29",
+    "ngày 30",
+    "Dâng quà Thái hậu",
+    "Đến thăm Hoàng hậu",
+    "Lễ Phật",
+    "Luyện đàn",
+    "Ghi vào sổ"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Luyện đàn": 2,
+    "Ghi vào sổ": 1
+   },
+   "n": 3
+  },
+  {
+   "k": ".dlg|Mẫu thân lâm bệnh|Tùy duyênMời danh y trong kinh, bán đồ trang sức lấy tiền thuốcTốnBạc 40Thànhmẫu/Tùy duyênTự tay hầu thuốc ngày đêmTốnSức 30Thànhmẫu thân qua khỏi, thiện cảm +Gợ",
+   "screen": ".dlg «Mẫu thân lâm bệnh»",
+   "opts": [
+    "Tùy duyênMời danh y trong kinh, bán đồ trang sức lấy tiền thuốcTốnBạc 40Thànhmẫu",
+    "Tùy duyênTự tay hầu thuốc ngày đêmTốnSức 30Thànhmẫu thân qua khỏi, thiện cảm +Gợ"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Tùy duyênTự tay hầu thuốc ngày đêmTốnSức 30Thànhmẫu thân qua khỏi, thiện cảm +Gợ": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Lời trăng trối|Nhận trâm, hỏi mẹ điều người còn giấuTốnkhôngĐượcTrâm bạc của mẫu thân, Tâm cơ +/Nhận trâm, hứa sống cho mẹ yên lòngTốnkhôngĐượcTrâm bạc của mẫu thân, Đức +Mấtkh",
+   "screen": ".dlg «Lời trăng trối»",
+   "opts": [
+    "Nhận trâm, hứa sống cho mẹ yên lòngTốnkhôngĐượcTrâm bạc của mẫu thân, Đức +Mấtkh",
+    "Nhận trâm, hỏi mẹ điều người còn giấuTốnkhôngĐượcTrâm bạc của mẫu thân, Tâm cơ +"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Nhận trâm, hỏi mẹ điều người còn giấuTốnkhôngĐượcTrâm bạc của mẫu thân, Tâm cơ +": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Thuở thanh mai|Tùy duyênGiữ tín vật, hồi thư hẹn kiếp sauTốnSức 5Thànhlời hẹn còn nguyên, kết: /VữngĐến bến sôngTốnSức 20Thànhgiữ được mạng, về lại nhà, kết: Bị ép chia lìaBạim/Đốt thư, gửi trả tín vậtTốnkhôngĐượcĐức +, dứt được, không ai nói được gìMấtchàn",
+   "screen": ".dlg «Thuở thanh mai»",
+   "opts": [
+    "Tùy duyênGiữ tín vật, hồi thư hẹn kiếp sauTốnSức 5Thànhlời hẹn còn nguyên, kết: ",
+    "Đốt thư, gửi trả tín vậtTốnkhôngĐượcĐức +, dứt được, không ai nói được gìMấtchàn",
+    "VữngĐến bến sôngTốnSức 20Thànhgiữ được mạng, về lại nhà, kết: Bị ép chia lìaBạim"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "VữngĐến bến sôngTốnSức 20Thànhgiữ được mạng, về lại nhà, kết: Bị ép chia lìaBạim": 1
+   },
+   "n": 1
+  }
+ ],
+ "_tsW": {
+  "ts|#kmrew|": {
+   "n": 2,
+   "t": 1795892145623,
+   "last": 1795892146607
+  },
+  "ts|#kdaytc|": {
+   "n": 1,
+   "t": 1795894766073,
+   "last": 1795894766073
+  }
+ },
+ "_dress": {
+  "k": "#kg82|",
+  "put": 0,
+  "look": 0
+ },
+ "_bdCdp": {
+  "_type": "CDPSession",
+  "_guid": "cdp-session@0c295667e5feb28de01e1a8528c02c04"
+ },
+ "_bdCdpP": {
+  "_type": "Page",
+  "_guid": "page@1a43541d2924eae9ac52c0a70cc17cd9"
+ },
+ "_mvMs": 33,
+ "t": {
+  "total": 47630
+ }
+}

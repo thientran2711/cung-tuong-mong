@@ -1,0 +1,54 @@
+# flight2-s22b moment log (bot cautious, cover, seed 2026113592, real-tap harness b9ec6aa2)
+Format: game date · screen · feeling · what happened · shot (relative to the out dir). Lines written by the harness; the runner adds its own feelings from the shots (ROBOT-PLAYER-REVIEW.md §A).
+
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 2 · #klife «» · NEW SCREEN · first time on this screen; buttons:  · shots-flight2-s22b/m-new-1-1.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 2 · #kroul «» · NEW SCREEN · first time on this screen; buttons: Tiếp | Bỏ qua · shots-flight2-s22b/m-new-1-2.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 2 · .dlg «Thân phận kiếp này» · NEW SCREEN · first time on this screen; buttons: Lui | Vào cung ngayTốnkhôngĐượcvào | Ở nhà chờ tuyển túTốnkhôngĐư | Trang trước | Dung mạo 13 | Dung mạo 14 | Dung mạo 15 | Dung mạo 16 · shots-flight2-s22b/m-new-1-3.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · #kveil «» · EVENT · rank 2 → 0 · shots-flight2-s22b/m-rank-1-4.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · #kveil «» · NEW SCREEN · first time on this screen; buttons: Ô lưu | Xem bản thân | Sắc82Tài78Tâm cơ10Đức30Danh1 | Bạc108Sức80/100 | Buổi sáng, còn 4 khắc | Tuyển túcòn 23 tháng | sương sớm | Tâm trạngBình thản0 · shots-flight2-s22b/m-rank-1-4.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · #kmrew «» · NEW SCREEN · first time on this screen; buttons:  · shots-flight2-s22b/m-new-1-5.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · .dlg «» · NEW SCREEN · first time on this screen; buttons: Lui · shots-flight2-s22b/m-new-1-6.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · .dlg «Tiền truyện · Cháu gái Thái hậu · 1/3» · NEW SCREEN · first time on this screen; buttons: Tiếp theo · shots-flight2-s22b/m-new-1-7.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · .dlg «Khuê các» · NEW SCREEN · first time on this screen; buttons: Lui · shots-flight2-s22b/m-new-1-8.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · page «Khuê phòng · Không gặp ai.» · NEW SCREEN · first time on this screen; buttons: Ô lưu | Xem bản thân | Sắc82Tài78Tâm cơ10Đức30Danh8 | Bạc78Sức80/100 | Buổi sáng, còn 4 khắc | Tuyển túcòn 23 tháng | sương sớm | Tâm trạngBình thản0 · shots-flight2-s22b/m-new-1-9.png
+- year 1 · turn 0 · tuần 0 · buổi 2 · rank 0 · page «Khuê phòng · Ở đây có 1 người.» · NEW SCREEN · first time on this screen; buttons: Ô lưu | Xem bản thân | Sắc82Tài78Tâm cơ10Đức31Danh8 | Bạc78Sức75/100 | Buổi chiều, còn 4 khắc | Tuyển túcòn 23 tháng | gió lớn | Tâm trạngBình thản0 · shots-flight2-s22b/m-new-2-10.png
+- year 1 · turn 0 · tuần 1 · buổi 0 · rank 0 · #kdaytc «» · NEW SCREEN · first time on this screen; buttons: Ô lưu | Xem bản thân | Sắc82Tài78Tâm cơ10Đức31Danh8 | Bạc78Sức84/100 | Buổi sáng, còn 4 khắc | Tuyển túcòn 23 tháng | trời quang | Tâm trạngBình thản+2 · shots-flight2-s22b/m-new-4-11.png
+- year 1 · turn 0 · tuần 1 · buổi 0 · rank 0 · .kbk «Tổng lược» · NEW SCREEN · first time on this screen; buttons: Trang sau | Lui · shots-flight2-s22b/m-new-5-12.png
+- year 1 · turn 0 · tuần 1 · buổi 1 · rank 0 · .mapsc «» · NEW SCREEN · first time on this screen; buttons: Ô lưu | Xem bản thân | Sắc82Tài78Tâm cơ10Đức31Danh8 | Bạc78Sức84/100 | Buổi trưa, còn 4 khắc | Tuyển túcòn 23 tháng | trời quang | Tâm trạngBình thản+2 · shots-flight2-s22b/m-new-6-13.png
+- year 1 · turn 0 · tuần 2 · buổi 3 · rank 0 · .dlg «Bạc» · NEW SCREEN · first time on this screen; buttons: Lui · shots-flight2-s22b/m-new-12-14.png
+- year 1 · turn 1 · tuần 0 · buổi 1 · rank 0 · .dlg «Cha say rượu» · NEW SCREEN · first time on this screen; buttons: Thưa: con muốn vào cung, làm | Thưa: con chỉ muốn ở gần cha | Lắng nghe, hỏi chuyện các nh · shots-flight2-s22b/m-new-13-15.png
+- year 1 · turn 1 · tuần 1 · buổi 0 · rank 0 · .dlg «Hội ngắm mẫu đơn» · NEW SCREEN · first time on this screen; buttons: Rất vữngĐi, đánh đàn góp vui | Đi, chỉ ngắm hoaTốnSức 10Đượ | Ở nhàTốnkhôngĐượckhông được  · shots-flight2-s22b/m-new-17-16.png
+- year 1 · turn 1 · tuần 1 · buổi 0 · rank 0 · #kg82 «» · NEW SCREEN · first time on this screen; buttons: Quay lại | Sẵn sàngtừ lúc này mới tính | Hướng dẫnchơi thử một hồi dễ | Bỏ quakết quả khá, tự thi gi · shots-flight2-s22b/m-new-17-17.png
+- year 1 · turn 1 · tuần 1 · buổi 3 · rank 0 · page «Khuê phòng · Không gặp ai.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s22b/m-look-20.png
+- year 1 · turn 1 · tuần 1 · buổi 3 · rank 0 · .kscn «» · NEW SCREEN · first time on this screen; buttons: Lui · shots-flight2-s22b/m-new-20-18.png
+- year 1 · turn 1 · tuần 2 · buổi 0 · rank 0 · .dlg «Hội thơ xuân» · NEW SCREEN · first time on this screen; buttons: Rất vữngDự hội, làm thơTốnSứ | Cáo bệnh ở nhàTốnkhôngĐượcở  · shots-flight2-s22b/m-new-21-19.png
+- year 1 · turn 2 · tuần 0 · buổi 1 · rank 0 · .dlg «Thư của cô mẫu» · NEW SCREEN · first time on this screen; buttons: Chép Nữ tắc gửi vào cungTốnS | Viết thư kể chuyện nhàTốnSức | Có cơGửi kèm một bài thơ mừn · shots-flight2-s22b/m-new-25-20.png
+- year 1 · turn 2 · tuần 2 · buổi 2 · rank 0 · .dlg «Sắc» · NEW SCREEN · first time on this screen; buttons: Lui · shots-flight2-s22b/m-new-35-21.png
+- year 1 · turn 3 · tuần 0 · buổi 3 · rank 0 · page «Khuê phòng · Ở đây có 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s22b/m-look-40.png
+- year 1 · turn 3 · tuần 2 · buổi 1 · rank 0 · .dlg «Chương 1 · Chờ kỳ tuyển tú» · NEW SCREEN · first time on this screen; buttons: Lui | Mục tiêu | Danh hiệu 0/37 | Thiên mệnh | Đi làm: Học một môn tài nghệ | Đi làm: Giữ lòng cha mẹTốnkh | Đi làm: Giữ danh tiếng trong · shots-flight2-s22b/m-new-46-22.png
+- year 1 · turn 4 · tuần 0 · buổi 1 · rank 0 · .dlg «Bức thêu mừng thọ» · NEW SCREEN · first time on this screen; buttons: VữngThức đêm thêu bách thọ đ | Tùy duyênMua bức thêu ngoài  · shots-flight2-s22b/m-new-49-23.png
+- year 1 · turn 4 · tuần 0 · buổi 3 · rank 0 · .dlg «Tâm trạng · Ta» · NEW SCREEN · first time on this screen; buttons: Lui · shots-flight2-s22b/m-new-52-24.png
+- year 1 · turn 4 · tuần 2 · buổi 3 · rank 0 · .dlg «Đêm Thất tịch» · NEW SCREEN · first time on this screen; buttons: Rất vữngThi xâu kimTốnSức 10 | Ngồi xemTốnkhôngĐượckhông đư · shots-flight2-s22b/m-new-59-25.png
+- year 1 · turn 4 · tuần 2 · buổi 3 · rank 0 · .dlg «Đêm Thất tịch» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s22b/m-look-60.png
+- year 1 · turn 6 · tuần 0 · buổi 1 · rank 0 · .dlg «Huynh trưởng thua bạc» · NEW SCREEN · first time on this screen; buttons: Đưa bạcTốnBạc 50Đượchuynh tr | Mách chaTốnkhôngĐượchuynh tr | Có cơTừ chối, giữ kínTốnkhôn | Xin tổ mẫu đứng ra trả nợTốn · shots-flight2-s22b/m-new-74-1.png
+- year 1 · turn 6 · tuần 0 · buổi 2 · rank 0 · .dlg «Lịch tháng» · NEW SCREEN · first time on this screen; buttons: Lui | Tháng trước | Tháng sau | mồng 1: Lĩnh bổng lộc · Nội | mồng 2 | mồng 3 | mồng 4 | mồng 5 · shots-flight2-s22b/m-new-76-2.png
+- year 1 · turn 6 · tuần 1 · buổi 2 · rank 0 · page «Khuê phòng · Không gặp ai.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s22b/m-look-80.png
+- year 1 · turn 7 · tuần 0 · buổi 0 · rank 0 · .dlg «Tết Trùng dương» · NEW SCREEN · first time on this screen; buttons: Đi cùng cả nhàTốnSức 10Đượcc · shots-flight2-s22b/m-new-86-3.png
+- year 1 · turn 7 · tuần 0 · buổi 1 · rank 0 · .dlg «Hôn sự» · NEW SCREEN · first time on this screen; buttons: Tiếp bà mối, hỏi kỹ về nhà t | Có cơThưa: con xin đợi kỳ tu | Biếu bà mối, nhờ bà đánh tiế · shots-flight2-s22b/m-new-86-4.png
+- year 1 · turn 8 · tuần 0 · buổi 2 · rank 0 · page «Khuê phòng · Ở đây có 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s22b/m-look-100.png
+- year 1 · turn 8 · tuần 1 · buổi 0 · rank 0 · .dlg «Danh hiệu» · NEW SCREEN · first time on this screen; buttons: Lui | Mục tiêu | Danh hiệu 0/37 | Thiên mệnh · shots-flight2-s22b/m-new-102-5.png
+- year 1 · turn 8 · tuần 1 · buổi 0 · rank 0 · .dlg «Thiên mệnh» · NEW SCREEN · first time on this screen; buttons: Lui | Mục tiêu | Danh hiệu 0/37 | Thiên mệnh · shots-flight2-s22b/m-new-102-6.png
+- year 1 · turn 9 · tuần 0 · buổi 3 · rank 0 · .dlg «tối · còn» · NEW SCREEN · first time on this screen; buttons: Lui · shots-flight2-s22b/m-new-113-7.png
+- year 1 · turn 9 · tuần 2 · buổi 2 · rank 0 · page «Khuê phòng · Không gặp ai.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s22b/m-look-120.png
+- year 2 · turn 10 · tuần 0 · buổi 1 · rank 0 · .dlg «Cha định hôn» · NEW SCREEN · first time on this screen; buttons: Vâng lời chaTốnkhôngĐượcxuất | Rất vữngQuỳ xin cha cho đi t · shots-flight2-s22b/m-new-123-8.png
+- year 2 · turn 10 · tuần 1 · buổi 0 · rank 0 · .dlg «Tết Thượng nguyên» · NEW SCREEN · first time on this screen; buttons: Có cơRa phố thắp đèn thiTốnS | Ở nhà cùng mẫu thânTốnkhôngĐ · shots-flight2-s22b/m-new-126-9.png
+- year 2 · turn 11 · tuần 0 · buổi 1 · rank 0 · .dlg «Bà mối đến nhà» · NEW SCREEN · first time on this screen; buttons: Xin cha cho xem mặt trướcTốn | Có cơThưa: con đợi kỳ tuyển  · shots-flight2-s22b/m-new-135-1.png
+- year 2 · turn 11 · tuần 0 · buổi 1 · rank 0 · .dlg «Thuở thanh mai» · NEW SCREEN · first time on this screen; buttons: Nhận tín vậtTốnkhôngĐượclời | Trả lại, giữ lễTốnkhôngĐượcĐ | Tùy duyênHẹn chàng ngày rằm  · shots-flight2-s22b/m-new-136-2.png
+- year 2 · turn 11 · tuần 1 · buổi 1 · rank 0 · page «Khuê phòng · Không gặp ai.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s22b/m-look-140.png
+- year 2 · turn 13 · tuần 0 · buổi 1 · rank 0 · .dlg «Cha say rượu» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s22b/m-look-160.png
+- year 2 · turn 14 · tuần 0 · buổi 1 · rank 0 · .dlg «Mẫu thân lâm bệnh» · NEW SCREEN · first time on this screen; buttons: Tùy duyênMời danh y trong ki | Tùy duyênTự tay hầu thuốc ng · shots-flight2-s22b/m-new-171-3.png
+- year 2 · turn 14 · tuần 0 · buổi 1 · rank 0 · .dlg «Lời trăng trối» · NEW SCREEN · first time on this screen; buttons: Nhận trâm, hứa sống cho mẹ y | Nhận trâm, hỏi mẹ điều người · shots-flight2-s22b/m-new-172-4.png
+- year 2 · turn 14 · tuần 1 · buổi 2 · rank 0 · .dlg «chiều · còn» · NEW SCREEN · first time on this screen; buttons: Lui · shots-flight2-s22b/m-new-177-5.png
+- year 2 · turn 14 · tuần 2 · buổi 1 · rank 0 · page «Khuê phòng · Không gặp ai.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s22b/m-look-180.png
+- year 2 · turn 14 · tuần 2 · buổi 0 · rank 0 · #kdaytc «» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s22b/m-look-180.png
+- year 2 · turn 15 · tuần 0 · buổi 1 · rank 0 · ending · EVENT · life over: Bỏ trốn — Chết đuối khi bỏ trốn · age 19 · buổi 185 · bugs 0 · stuck 0 · dead buttons 0 · shots-flight2-s22b/end.png

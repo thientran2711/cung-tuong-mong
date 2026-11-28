@@ -1,0 +1,12 @@
+# flight2-s22b record (seat s22 #1, cover 452x1158 touch, bot cautious, seed 2026113592, build b=f4933e96831b = main b9ec6aa2)
+Harness: robot-rt.js at b9ec6aa2 + LOCAL dev=cover patch (452x1158). `dev/measure/robot-audit.js` does not exist on main / handover / review/flight2-s21 (no -audit.md written). CTMZ saves unreadable (sparse worktree lacks dev/build/j6.js).
+## Result
+LIFE DONE: «Bỏ trốn — Chết đuối khi bỏ trốn» age 19, year 2, buổi 185, 25 taps (+ many AREA skips), 0 dead buttons, 0 stuck, 0 harness bugs, rank 0 whole life (origin Tiểu thư ngoài cung · phủ Quốc cữu, never entered the palace as a rank), promotion roads seen/picked 0/0. Passed Điện tuyển (BANHOA pass, s22b).
+Process: runner + server died 4× when the container idled between turns (ckpt buổi 66, 127, 178); each resume=1 OK, same build.
+## Ending path (no warning issue?)
+Tiểu thư ngoài cung flow: «Cha định hôn» → «Tết Thượng nguyên» → «Bà mối đến nhà» → «Thuở thanh mai» (buổi 135/136, rank 0): options [Nhận tín vật · Trả lại, giữ lễ · Tùy duyên Hẹn chàng ngày rằm…]; later «Thuở thanh mai» card: [Tùy duyên Giữ tín vật, hồi thư hẹn kiếp sau (Tốn Sức 5) | Đốt thư, gửi trả tín vật (Tốn không) | Vững Đến bến sông (Tốn Sức 20; Thành «giữ được mạng, về lạ…»)]. PICKED «Vững — Đến bến sông» → death by drowning (nhà quan đuổi kịp). Observation for MAIN: the one road labelled «Vững» (second-highest band) ended the life in death; the card text says Thành = «giữ được mạng». Check that Vững band odds vs this death roll is intended (rare, not a play-stopper by itself). Death had a visible odds word, so it was not an unwarned ending.
+Shots: flight2-s22b-shots/m-new-136-2.png («Thuở thanh mai»), end.png, m-new-123-8.png («Cha định hôn»), m-new-171-3.png («Mẫu thân lâm bệnh» — family illness dialog, options Tùy duyên Mời danh y… / Tự tay hầu thuốc…, not the player's own illness).
+## Illness / cure
+Player illness dialog + Tĩnh dưỡng / Truyền thái y: NOT seen (life was outside the palace, 185 buổi). «Mẫu thân lâm bệnh» (mother) appeared.
+## Watch list
+Ban hoa: passed. NO-TURN: 0. Chờ tin: 0. Two-tap plaques: 0 filed. Dead buttons: 0. Off-screen button dialogs: 0. Gift grid reopen: n/a. Console: 404 leading-slash «/https://ctm-img.victoria-tntt.workers.dev/img/…webp» = 3 distinct lines (phi-tan-cung-xuan-sang, ngu-hoa-vien-xuan-sang, ngu-thu-phong-xuan-sang, kinh-su-phong-xuan-sang; ×2–3 each per run segment), «/img/kit/ico-download.webp» 404 ×1, «/%23n» 404 ×5, «/hello» 429 ×3 (CDN, harness).
