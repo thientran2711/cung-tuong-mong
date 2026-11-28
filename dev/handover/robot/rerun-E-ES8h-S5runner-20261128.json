@@ -183,6 +183,55 @@
    "flags": [
     "profile reuse"
    ]
+  },
+  {
+   "life": "ES8-bd_san-greedy2-h",
+   "dev": "fold",
+   "bot": "bold",
+   "seed": 2482496702,
+   "ending": "Hồng nhan bạc mệnh",
+   "type": "death",
+   "fate": "Bà đỡ quỳ ngoài điện: ngươi khó sinh, chỉ giữ được một. Hoàng thượng lặng đi hồi lâu rồi phán: “Giữ con.” Ngươi gắng sinh hạ hài nhi rồi nhắm mắt",
+   "age": 22,
+   "year": 3,
+   "rank": 2,
+   "buoi": 312,
+   "harness": "f65d019b",
+   "builds": [
+    {
+     "s": "5fc4bc79+",
+     "b": "62cf09ce1877",
+     "where": "start"
+    }
+   ],
+   "bugs": [
+    {
+     "type": "harness",
+     "n": 1,
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Trân phẩm Vòng vàng xoắn xâu ngọc»"
+    },
+    {
+     "type": "game",
+     "n": 3,
+     "msg": "SAVE STALE: the stored save stopped following the live game (no setItem error seen)"
+    },
+    {
+     "type": "harness",
+     "n": 2,
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Thường Phấn gạo»"
+    },
+    {
+     "type": "game",
+     "n": 1,
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()"
+    },
+    {
+     "type": "harness",
+     "n": 1,
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Thường Son sáp»"
+    }
+   ],
+   "flags": []
   }
  ]
 }
