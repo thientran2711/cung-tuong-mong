@@ -1,1 +1,1 @@
-Lưu trò chơi vững hơn: khi bộ nhớ máy đầy, các bản lưu cũ được nén gọn lại để bản mới vẫn ghi được, cả khi lấy bản lưu từ mây về.
+Khi trình duyệt không cho lưu (bộ nhớ đầy hay bị chặn), game báo ngay để ngươi biết tiến trình chưa được giữ lại.
