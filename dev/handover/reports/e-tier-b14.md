@@ -246,7 +246,7 @@ Branch review/e-tier-b14 tip **8b20d500** (pushed). Work files of this container
 5. (E-TIER-B14e, added at rollover) Foreman E C14 message 15:14Z (read after my rollover, NOT started): E-TIER-B14-RV FAILed part 1 2487e9fa — read reviews/e-tier-b14-review.md on review/e-tier-b14-rv-m 4c9d3dc6 in full. FIX 1 prove the twin cap (58fd714c) against reviews/e-tier-b14-twincap.tsv in bac-twin-scan · FIX 2 the 18 textrise ways that drop the writer's loss kind keep it (scale, never replace) + a scan that FAILs a lost text-named loss kind · FIX 3 run + paste button-crawl alone, hooks 93–96, kit-std-scan, quickcheck.js, q-softlock A/B · RULING: a passive «back off / rest» way whose only gain is Sức is never NẶNG — re-place the 61 sets (passive → NHẸ, others re-solved text-true) + scan + mutant. Then ONE «RV READY BIG (part 1 fixes + part 2) <sha>» to Foreman E C14.
 
 ---
-# E-TIER-B14f (successor, part 2c + part 1 fixes) — session_01DgYSWmTK3Su37GYkf6hpT6 · depth 6 · START_CTX ≈ 4 % (1M; get_session read 0, own estimate) → no rollover (≈ 22 % at the end)
+# E-TIER-B14f (successor, part 2c + part 1 fixes) — session_01DgYSWmTK3Su37GYkf6hpT6 · depth 6 · START_CTX ≈ 4 % (1M; get_session read 0, own estimate) → no rollover (≈ 24 % at the end)
 PRIORITY #1 CHECK ('j70c kyngo buy tier'): OD 27/11 ~00:46Z law 2 canon overwrite | main LIVE e1130869 (merged) | review/* e-tier-b14 abf4b608 → cc9eee64+, e-tier-b14-rv-m 4c9d3dc6 (RV FAIL part 1) | claims E-TIER-B14f (Foreman E C14 b83be99).
 KIT CHECK: reuses the kit kỳ ngộ choice card + option plaques (the buy twin is one more plaque «…, không dùng bạc», as in part 1); no UI part added or changed; kit-std-scan 6 (baseline 28).
 
@@ -295,5 +295,6 @@ dev/test/data/e-tier-b14-twincap.tsv (RV file, copied) read by bac-twin-scan: 14
 | q-softlock A/B (LIVE e1130869 has __kringOff) | branch 3/3 PASS · LIVE 3/3 PASS |
 | kit-tier-lead (K-TIER-LEAD, LIVE's jone; branch never touches jone → one version) | ALL OK 7 tier leads · KMUT=1 FAIL 4/10 ✔ |
 | quickcheck.js old save from LIVE + perf | PASS 652 s · old save ok · perf new/live render 358/334 ms, tab 495/633, buổi 1819/6014, tasks>200 ms 50/58 |
-| kawhy-verdict · scent.test vs LIVE | KAWHY_LINE |
-Tickets: text-hygiene NEW «124>110» tinbao line (j42/jplx/jstaff, LIVE text); hardlock-choice FAIL 10 pre-existing (B14d).
+| kawhy-verdict vs LIVE | FAIL 10/25 = LIVE 10/25, the SAME 10 lines (diffed). The unmodified test dies on the branch at iPad «lo»: its 3rd «Ra tay ngay» click lands while the 6 Bày mưu plaques are still visibility:hidden (kit deal animation; the branch dialog has 3 routes + 2 twins + the act, LIVE lists every route) — harness click without waiting for the deal → ticket; with the click caught the run completes |
+| scent.test dev/index.html vs LIVE | FAIL «seed 2: T6b npc→npc copy mai/tram» on both = LIVE's |
+Tickets: kawhy-verdict vuTap clicks plaques before the deal animation ends (iPad «lo», branch dialog shape) · text-hygiene NEW «124>110» tinbao line (j42/jplx/jstaff, LIVE text); hardlock-choice FAIL 10 pre-existing (B14d).
