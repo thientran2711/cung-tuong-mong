@@ -226,3 +226,36 @@ Shots (scratch /home/user/wt/r12r3-shots, not uploaded; Fold 755x1000@2 + iPad 1
 Not changed (advisory r2, for MAIN): Vừa/Nặng prices not scaled by the held penalty; NPC victims of world roads still fall at once; j20 payCuts dead while agDOn(). Pre-existing «Phế» seal on cấm túc nhẹ not touched.
 
 SẴN SÀNG KIỂM review/row12-leave-r3 8ac4954cf4f0cbc0ffcc285fecad071438b59b88 (BIG; on LIVE 7d7c6886).
+
+## REVIEW r3 (B BIG RV row12-leave r3, session_01N1tNP36wSzhy68qmWqHTX3, opus, FRESH; depth 5; START_CTX ~4 %) — 11/28/2026
+PRIORITY #1 CHECK ('row12|leave-palace|accw|warning before punishment|PUNISH-TIER'): OD L2531 (25/11 ~23:33Z) + row 12 WORKLIST_OPEN | main LIVE now 42b55b80 (⊃ 7d7c6886, 73 commits ahead) | review/* row12-leave 4480ae6e (r1 FAIL), row12-leave-r2 0654c1cc (r2 FAIL), row12-leave-r3 8ac4954c (this) | claims B-ROW12 r3 FIXER 4aRxWePP.
+KIT CHECK: reuses pushDil / PEND standard dialog + j67 line + Tốn row + pv() + oddsCl + kitNotice; «Cúi đầu chờ ngày ấy/xét» = a plain option of the standard dialog (static read; no device shots taken, see below) — no new part.
+Ancestry: 7d7c6886 is an ancestor of 8ac4954c; `git merge-tree --write-tree --name-only origin/main(42b55b80) 8ac4954c` → conflicts index.html (+ sw.js) only = built files, OK.
+
+**VERDICT: FAIL review/row12-leave-r3 8ac4954cf4f0cbc0ffcc285fecad071438b59b88** (2 items, both LAW 11 / OD L2531; the gate design needs them, back to the fixer).
+
+### What is sound (re-checked, keep it)
+- r2 FAIL 1 (split): chPunish + framed are gate cores; A/B without __awoff: charge-followups ALL PASS, charge-trinh-punish 5/5 PASS on the branch, LIVE 42b55b80 5/5 FAIL only on the new «held whole first» line (records 0) = the test sees the gate, no flake on the branch (brief check 7 OK). punPlus holds/pays the side fx once (read: awHold/awPfxPay/finally; same matter twice keeps one record).
+- r2 FAIL 2: srvBeat core (BAL.accw.beat) + betrayFind/spyFind via srvKill; servant fuzz 4 × 300 buổi PASS (held 7–14 per life).
+- r2 FAIL 3/4: awWhy per-core reason; servant «Tin dữ: …» + «Nhẹ · Quỳ xin giảm tội» / «Cúi đầu chờ ngày ấy» (read; accw.test asserts no tier key / no «xét tội <sentence>»).
+- accw.test 74/74 ×6 (two runs of 3) · LIVE 2/9 FAIL · MUTATE (jaccw off in a copy of the page) 2/9 FAIL · accw-scan PASS · punish-tier · punish-wit · charge-smoke · charge-taps · dup-piece-scan · leave-palace 135/135 · one-core-guard: ALL PASS. accw-fuzz MUTATE=1: FAIL 3 (good).
+
+### FAIL list (numbered, for the fixer)
+1. **Gate hole while she is in lãnh cung (S.out) — unwarned cấm túc; the fixer's own accw-fuzz FAILs.** awNeed() returns false when S.out («already in lãnh cung: the cores refuse it themselves») and awOn() is false when !awLive(S) (= S.out). The claim is not true: own probe (real page, cold() first, then world context awInW): `punish(S,…,1)` → **confined 0→2, held 0**; `chPunish(S,"uh",…,v)` → confined 2, held 0; the cấm túc stays after a release try. accw-fuzz on this box: consort runs **FAIL 4 of 12** (runner seed 2: UNWARNED 3; own deep-stack runs 2/6 and 1/4), every one «cấm túc 0→1 · ctx «npc»»: (a) NPC Trình Hoàng hậu → jaudit rcvJudge go → punish(t,"bị Hoàng hậu xét tội theo chứng cứ",1) passing the punish gate; (b) NPC accuse with awOn false → A.f straight to f0 → chPunish → passing the gate. Timer-dependent (agent slices), so «0 unwarned» on one box is not proof. Fix (whole group): either the cores really refuse every penalty on her while S.out (punish / chPunish / chPunishX / punTier / demote … — one guard, and a test), or the gate holds them like any other (drop the S.out exemption); same for awOn (an act whose penalty still lands must prepare). Rerun accw-fuzz ≥ 10 consort seeds.
+2. **LAW 11 family — the NPC Hoàng hậu's agent acts «khất bổng lộc» and «tịch thu trang sức» on HER fall at once, unwarned.** jagacts.js:66-69 hhAct k="cutpay" (v.cutPay=1) / k="conf" (ilSeize her jewel), registered as agent deeds «hh:cutpay» / «hh:conf» (tag "punish", targets include S: `if(p===q||(p!==S&&!p.alive))continue`), live while agDOn() (default). They write the penalty directly, no core → the gate never sees them; accw-scan B lists only confined/rank/out/die/over writes and the fuzz traps only rank/confined/out/lau/beat/death, so neither can catch them. Own probe (world ctx): `AGRUN["hh:cutpay"](queen,S)` → «Hoàng hậu … sai Nội vụ phủ khất bổng lộc của ngươi tháng tới», cutPay 0→1, held 0; `AGRUN["hh:conf"](queen,S)` → «… tịch thu Vòng bạc hoa mai của ngươi», inv 20→19, held 0. (The r2 advisory «j20 payCuts dead while agDOn()» — this is its live successor; j8.js:580 tịch thu is the same, dead while agDOn().) Fix: route both (and j20 payCuts / j8:580 for agDOn off) through a named gated core (e.g. a «khất bổng» / «tịch thu» core with awPen / awLite words), widen accw-scan B with cutPay= / ilSeize(…,"conf") / vpSeize, and add cutPay + inv seizure to the fuzz traps.
+
+### Advisory (not blocking)
+- r2 advisories unchanged (Vừa/Nặng prices not scaled by the held tier; NPC victims of world roads fall at once). Thái hậu «th:admon» (Sủng − on her, unwarned) reads as a rumour-class hit (by design not a punishment) — MAIN to confirm.
+
+### Tests run (this box, ONE browser process at a time)
+| test | result |
+|---|---|
+| accw.test.js | 74/74 ×6 · LIVE 42b55b80 2/9 FAIL · MUTATE 2/9 FAIL |
+| accw-scan.js | PASS (misses FAIL 2: no cutPay / seizure rule) |
+| accw-fuzz.js 300 × (2 consort + 4 servant) | **FAIL 1** (consort seed 2 UNWARNED 3); own deep-stack reruns consort 2/6 and 1/4 FAIL; servant 4/4 PASS · MUTATE=1 FAIL 3 |
+| punish-tier · punish-wit · charge-smoke · charge-taps · charge-followups · dup-piece-scan · one-core-guard | ALL PASS |
+| charge-trinh-punish ×5 branch / ×5 LIVE | 5/5 PASS / 5/5 FAIL (only the new held line) — no branch flake |
+| leave-palace.test | 135/135 |
+| own probes (dev scratch) | FAIL 1 + FAIL 2 above |
+Not run after the FAIL was clear (the r4 rv runs them on the final sha): quickcheck ALONE, q-softlock alone ×3 branch/LIVE, oldsave-r1, device shots Fold 755x1000 + iPad 1180x820. r4 must also merge LIVE 42b55b80 (built files only conflict).
+Shots: none taken (nothing on the CDN, nothing to wipe).
