@@ -124,12 +124,12 @@ function lkOutdoor(p,o){if(!lkLive(p)||p.coop)return"";   /* a co-op friend's we
  try{if(roll(B.env.bun)&&(typeof wxDayAny==="function"?wxDayAny(1):S.wx&&S.wx.f===1)){const g=lkGive(p,"bun",1,null,"bun");if(g)said.push(lkWord("bun",g))}}catch(e){}
  return said.length?lkSay(p,said):""}
 /* her outdoor acts: the same detection as jweather (wxOutActAny), every weather; cooking acts: kitchen smoke */
-function lkAfterAct(o){try{if(!S||S.dead||!o)return;const n=String(o.n||"");let t="";
- if(typeof wxOutActAny==="function"&&wxOutActAny(o))t+=lkOutdoor(S,{garden:S.place==="vuon"});
+function lkAfterAct(o,dlg){try{if(!S||S.dead||!o)return;const n=String(o.n||"");let t="";
+ if(typeof wxOutActAny==="function"&&wxOutActAny(o,dlg))t+=lkOutdoor(S,{garden:S.place==="vuon"});
  if(/nấu|bếp|hầm canh|sắc thuốc|nướng/i.test(n)&&roll(lkB().env.khoi)){lkGive(S,"muoi",1,null,"khoi");lkGive(S,"khoi",1,null,"khoi");t+="Khói bếp ám mặt, ám áo. "}
  if(t)log(t)}catch(e){console.error("looks act",e)}}
 (function(){if(typeof runOpt!=="function")return;const r0=runOpt;runOpt=function(a){const r=r0.apply(this,arguments);if(r!==null)lkAfterAct(a);return r}})();
-(function(){if(typeof chooseM!=="function")return;const c0=chooseM;chooseM=function(i){const m=Q[0];const o=m&&m.opts&&m.opts[i];const r=c0.apply(this,arguments);if(o&&Q[0]!==m)lkAfterAct(o);return r}})();
+(function(){if(typeof chooseM!=="function")return;const c0=chooseM;chooseM=function(i){const m=Q[0];const o=m&&m.opts&&m.opts[i];const r=c0.apply(this,arguments);if(o&&Q[0]!==m)lkAfterAct(o,1)/* a dialog option (WX-GARDEN-ACTS) */;return r}})();
 /* NPCs in Ngự hoa viên each buổi (the same place rule as jweather's NPC weather) */
 (function(){if(typeof placeWhere!=="function")return;const p0=placeWhere;placeWhere=function(){const r=p0.apply(this,arguments);try{const W=S.where||{};
  for(const v of (typeof liveRivals==="function"?liveRivals(true):rivals)||[]){if(!v||!v.alive||v.out||v.confined||W[v.id]!=="vuon")continue;lkOutdoor(v,{garden:true})}}catch(e){console.error("looks npc",e)}return r}})();

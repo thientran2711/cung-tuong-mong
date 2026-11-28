@@ -79,9 +79,16 @@ const WX_OUT=wxRe("dạo|ngắm|hái|vườn|hoa viên|hồ sen|săn|ngự giá|
 /* acts that are indoor work even when she stands in the garden (the place fallback skips them) */
 const WX_IN=wxRe("điểm trang|nghỉ ngơi|ngủ|tắm|học|luyện|đọc|thêu|viết|chép|đàn|vẽ|nấu|sổ sách|thuốc|dưỡng|thiền|tụng|cầu phúc|trang điểm");
 /* wxOutActAny: is this act OUTDOORS, whatever the weather (jlooks reads it for every weather kind); wxOutAct = outdoors AND bad weather */
-function wxOutAct(o){return !!o&&!!wxSev()&&wxOutActAny(o)}
-function wxOutActAny(o){if(!o)return false;const n=String(o.n||"");if(/Thôi|Đợi|ở lại|trong phòng|^Về |về phòng|về cung|hồi cung|quay về|chờ tạnh|lui về|đứng ngoài nhìn|đứng ngoài,? giữ mình|đứng ngoài$/i.test(n)&&!/quỳ/i.test(n))return false;
- const w=wxActName(n);return WX_OUT.test(w)||(S&&S.place==="vuon"&&!o.indoor&&!WX_IN.test(w))}
+/* WX-GARDEN-ACTS (HAU-CUNG2, MAIN 190 28/11 ~18:46Z; law 3 + OD 15/11 «the risk belongs to OUTDOOR ACTS», «indoor acts … nothing»): in Ngự hoa viên
+   the place rule («every act there is outdoors») tagged EVERY dialog option with «Kèm cảm lạnh / trơn ngã» — Danh hiệu «Đeo ngay», the title bonus picks,
+   «Quay lại», «Để sau» … — and jlooks ran its garden outing on them. ONE rule now: (1) a screen button (back / later / close / see / wear / take off /
+   receive) is never an act; (2) the place rule counts for a DIALOG option (dlg) only when that option really does something in the world
+   (an Được/Mất fx or a time cost); act cards (runOpt) and deck cards (cardH) are acts by themselves. Named outdoor acts (WX_OUT) stay outdoors everywhere. */
+const WX_UI=/^\s*(?:(?:Quay lại|Để sau|Đã hiểu|Đóng|Xem|Xem lại|Đeo|Đeo ngay|Tháo|Tháo danh hiệu|Nhận|Bỏ qua|Hủy|Lui|Tiếp theo|Trở lại)\s*$|(?:Đeo|Đổi phần thưởng) «)/i;/* the WHOLE label is a screen button (a story act «Nhận tội, …» / «Đeo miếng ngọc …» is not) */
+function wxRealAct(o){const f=o&&o.fx;return !!(f&&Object.keys(f).some(k=>f[k]))||(+o.k>0)||(+o.khac>0)}
+function wxOutAct(o,dlg){return !!o&&!!wxSev()&&wxOutActAny(o,dlg)}
+function wxOutActAny(o,dlg){if(!o)return false;const n=String(o.n||"");if(WX_UI.test(n))return false;if(/Thôi|Đợi|ở lại|trong phòng|^Về |về phòng|về cung|hồi cung|quay về|chờ tạnh|lui về|đứng ngoài nhìn|đứng ngoài,? giữ mình|đứng ngoài$/i.test(n)&&!/quỳ/i.test(n))return false;
+ const w=wxActName(n);return WX_OUT.test(w)||(S&&S.place==="vuon"&&!o.indoor&&!WX_IN.test(w)&&(!dlg||wxRealAct(o)))}
 /* kit price-line format (kitParse): "kèm: a, b (note)" -> red Kèm row + the trailing note in Ghi chú; no commas / nested brackets inside the note */
 function wxMat(R){const pg=S&&S.preg&&!S.fake;return `kèm: cảm lạnh: ${wxRiskWord(R.cold)}, trơn ngã: ${wxRiskWord(R.slip)}${pg?", ngã có thể sảy thai":""} · (vì sao: ${R.why.join(" / ")})`}
 function wxAfter(){try{if(!S||S.dead)return;const R=wxRisk(S);if(R.kieu)ap(S,{bac:-BAL.wx.kieuBac});const t=wxHit(S,R);if(t){log(t);Q.push({t:"Gió lạnh, đường trơn",who:typeof pMe==="function"?pMe():null,h:`<p>${t}</p><p class="past">Vì sao: ${R.why.join(" · ")}.</p>`});showModal()}}catch(e){console.error("wx",e)}}
@@ -90,7 +97,7 @@ function wxAfter(){try{if(!S||S.dead)return;const R=wxRisk(S);if(R.kieu)ap(S,{ba
   try{return c0.apply(this,arguments)}finally{if(mod)a.x=x0}}})();
 (function(){const r0=runOpt;runOpt=function(a){const out=wxOutAct(a);const r=r0.apply(this,arguments);if(out&&r!==null)wxAfter();return r}})();
 /* dilemma / event options: the option text gets the Mất, the roll after she picks it */
-(function(){const s0=showModal;showModal=function(){try{const m=Q[0];if(m&&m.opts&&!m.__wx)m.opts.forEach(o=>{if(wxOutAct(o)&&!o.__wx){o.__wx=1;const R=wxRisk(S);o.x=(o.x?o.x+" · ":"")+wxMat(R)}})}catch(e){}return s0.apply(this,arguments)}})();
+(function(){const s0=showModal;showModal=function(){try{const m=Q[0];if(m&&m.opts&&!m.__wx)m.opts.forEach(o=>{if(wxOutAct(o,1)&&!o.__wx){o.__wx=1;const R=wxRisk(S);o.x=(o.x?o.x+" · ":"")+wxMat(R)}})}catch(e){}return s0.apply(this,arguments)}})();
 (function(){const c0=chooseM;chooseM=function(i){const m=Q[0];const o=m&&m.opts&&m.opts[i];const out=!!(o&&o.__wx&&wxSev());const r=c0.apply(this,arguments);if(out&&Q[0]!==m)wxAfter();return r}})();
 /* NPCs: the same rule for an NPC out in the garden (dạo vườn) in bad weather, once per buổi (her gear, kiệu, servants); into the news */
 function wxNpcHit(){try{if(!wxSev())return;const W=S.where||{};let news="";
