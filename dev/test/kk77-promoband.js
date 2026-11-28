@@ -1,0 +1,45 @@
+/* kk77-promoband (KK77; Foreman B 28/11 15:40Z BLOCKING law 11): since cc86c635 the §77c kitPromoChip «Kỳ thăng» took the only free band under
+   the top bar on Fold → chipPlace found no spot → every §42.2a HELD notice on the Fold home was hidden. KIT §42.2c: a QUIET top-edge chip
+   ([data-kyield]) is never an obstacle for a notice chip; it slides along the top edge / one row down, or hides until the notice goes.
+   Family check: every bottom tab (Hành sự, Dư đồ, Hậu cung, …) on Fold 755x1000 + iPad 1180x820 (+ phone 412x915), promo chip off vs on,
+   HELD notice (the longest live line, CTM_WAIT.saveBlocked) + a normal notice: SEEN (viewport, on top at its centre), never over the promo chip,
+   and with the promo chip on never worse than with it off; the promo chip comes back once the notice goes.
+   usage: node dev/test/kk77-promoband.js [root]   MUTATE=1: the promo chip is no quiet chip (no data-kyield, LIVE form) → Fold rows FAIL. */
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const SV=path.join(__dirname,'fixtures/world30-met.json');const ROOT=process.argv[2]||null;const MUT=process.env.MUTATE||'';
+const {serve,BASE}=require('./coop-serve.js');let bad=0;const ok=(c,m,x)=>{if(!c)bad++;console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
+const T=[];
+(async()=>{const b=await chromium.launch();
+ for(const [W,H,dev] of [[755,1000,'Fold'],[1180,820,'iPad'],[412,915,'phone']]){
+  const ctx=await b.newContext({viewport:{width:W,height:H},reducedMotion:'reduce'});await serve(ctx,ROOT);
+  await ctx.addInitScript(()=>{window.COOP_URL='http://127.0.0.1:9/'});const p=await ctx.newPage();const pe=[];p.on('pageerror',e=>pe.push(String(e)));
+  await p.goto(BASE,{waitUntil:'domcontentloaded',timeout:180000});await p.waitForFunction(()=>typeof start==='function'&&typeof kitNotice==='function',null,{timeout:180000});await p.waitForTimeout(800);
+  await p.evaluate(d=>{document.querySelectorAll('#kload,#kroul,#kroulw,#klife').forEach(e=>e.remove());document.getElementById('title').hidden=true;SLOT=3;Q=[];quiet=true;deser(JSON.parse(d));quiet=false;try{Q.length=0;closeModal()}catch(e){}render()},fs.readFileSync(SV,'utf8'));
+  await p.waitForTimeout(1500);
+  if(MUT)await p.evaluate(()=>{const f=window.kitPromoChip;window.kitPromoChip=r=>f(r).replace(' data-kyield="1"','');window.kitYieldFix=()=>{}});
+  const tabs=await p.evaluate(()=>[...document.querySelectorAll('#tabs [data-tab]')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>e.dataset.tab));
+  const base={};
+  for(const tb of tabs){
+   for(const promo of [0,1]){
+    await p.evaluate(([on,tb])=>{window.kitPromoHook=on?()=>({months:2,rank:"Tần"}):()=>null;try{Q.length=0;closeModal()}catch(e){}const b=document.querySelector(`#tabs [data-tab="${tb}"]`);if(b)b.click();try{render()}catch(e){}try{kitPromoMount()}catch(e){}},[promo,tb]);await p.waitForTimeout(900);
+    for(const hold of [1,0]){
+     await p.evaluate(h=>{try{kitNoticeDrop('kk77*')}catch(e){}kitNotice({id:'kk77'+h,line:h?((typeof CTM_WAIT!=='undefined'&&CTM_WAIT.saveBlocked)||'Nơi này sắp đóng cửa, mời tiểu chủ rời đi'):'Trong cung có tin mới',sticky:!!h,hold:!!h,pulse:!!h,again:true})},hold);
+     await p.waitForTimeout(900);
+     const s=await p.evaluate(()=>{const c=document.getElementById('kntchip');if(!c)return{seen:false,why:'none'};const st=getComputedStyle(c),r=c.getBoundingClientRect();
+      const inV=r.width>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;const t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+      const k=document.querySelector('#stage>.kpromo');let ov=0,pv=null;if(k&&k.getClientRects().length){pv=getComputedStyle(k).visibility!=='hidden';if(pv){const q=k.getBoundingClientRect();ov=Math.max(0,Math.min(r.right,q.right)-Math.max(r.left,q.left))*Math.max(0,Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top))}}
+      return{seen:st.visibility!=='hidden'&&inV&&!!t&&(t===c||c.contains(t)),slot:c.dataset.slot,ov:Math.round(ov),promoVis:pv,r:[r.left,r.top,r.width,r.height].map(Math.round)}});
+     const k=dev+tb+hold;if(!promo)base[k]=s.seen;
+     const good=s.seen&&!s.ov||(promo&&!base[k]&&!s.ov);T.push([dev,tb,promo?'on':'off',hold?'held':'normal',s.seen?'SEEN':'hidden',s.slot||'-',promo?(s.promoVis===null?'not on this screen':s.promoVis?'shown':'stepped aside'):'-']);
+     /* gated: Fold + iPad, every row where the promo chip is on this screen (stage tabs) or off; a tab without the stage (no promo chip) with the
+        chip on, and the phone, are INFO rows: their hidden notices are the same on LIVE 06f1c98a (Dư đồ top-bar flip / chip wider than 412 px) */
+     const gate=dev!=='phone'&&(!promo||s.promoVis!==null);
+     if(!gate&&!good){console.log(`INFO ${dev} tab ${tb}: promo ${promo?'ON':'off'} · ${hold?'HELD':'normal'} notice hidden (no promo chip on this screen / phone — same on LIVE)`)}else
+     ok(good,`${dev} tab ${tb}: promo ${promo?'ON':'off'} · ${hold?'HELD':'normal'} notice ${s.seen?'SEEN':(promo&&!base[k]?'hidden = same as promo off (pre-existing)':'hidden')}${s.ov?' OVER the promo chip':''}`,s);
+     if(process.env.SHOT&&(tb===tabs[0]||tb==='map'))await p.screenshot({path:`${process.env.SHOT}/${dev}-${tb}-p${promo}-h${hold}.png`});
+     await p.evaluate(()=>{try{kitNoticeDrop('kk77*')}catch(e){}});await p.waitForTimeout(800);
+     if(promo){const back=await p.evaluate(()=>{const k=document.querySelector('#stage>.kpromo');return !k||!k.getClientRects().length||getComputedStyle(k).visibility!=='hidden'});ok(back,`${dev} tab ${tb}: notice gone → promo chip back`)}}}}
+  ok(!pe.length,`${dev}: no page error`,pe.slice(0,3));await ctx.close()}
+ await b.close();
+ console.log('\n| device | tab | promo | notice | chip | slot | promo chip |\n|---|---|---|---|---|---|---|\n'+T.map(r=>'| '+r.join(' | ')+' |').join('\n'));
+ console.log(bad?`FAIL ${bad}`:'ALL OK');process.exit(bad?1:0)})();
