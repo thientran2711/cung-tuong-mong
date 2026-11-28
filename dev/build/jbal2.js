@@ -2628,3 +2628,17 @@ for(const c in BAL.charge.C)Object.defineProperty(BAL.charge.C[c],"need",{config
    not found (j7); side = the one she did not stand with in a quarrel (j7 «Báo cho» / «Đứng về phía»), warn = the one she warned against (j7 «Cảnh báo»);
    favour = the daily small dislike of a consort she out-favours (j8 rivalsTurn); maidMock = a consort hurt by her maid's act for her (jagacts3 X.rel stays). */
 BAL.ghetHit={frame:10,retort:20,poetWin:10,giftFail:20,tell:30,cookFail:10,side:15,warn:20,favour:1};
+
+/* D-FAMILY-GIFT (OD 26/11 (c), expert table dev/handover/reports/d-family-gift.md §EXPERT): gifts / silver she (or an NPC consort) sends to her OWN family
+   through a eunuch and the palace gate (jfamg). Tiers Nhẹ · Vừa · Nặng (law 2): k = khắc; fee = Bạc to the eunuch who carries it; Nhẹ = a little thing she
+   makes herself (Sức suc, item k "khantay", no gate check); Vừa / Nặng = a chest piece of value v[0]..v[1] OR Bạc bac; o = gate odds base (+ (Tâm cơ − tcMid) × tcK);
+   af = the family person's liking; duc / danh on success; lost* = loss when the gate stops it (the piece goes to the Nội vụ phủ store, jil «conf»).
+   wait = months until the family answers; cd = months between two parcels; nang.up = extra home money (BAL.home) for nang.m months; orig = origins whose family
+   at home is a real person (td: family executed; nc/bd/pf: abroad; cnv: servant road — none). npc.p = monthly odds an NPC consort sends home, npc.nang = share of Nặng,
+   npc.dad = her house standing (p.dad) by tier on success; keep = rows kept in the Thư nhà list. */
+BAL.gift=BAL.gift||{};
+BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","muoi","cn","ch","thd"],
+ nhe:{suc:8,item:"khantay",af:3,duc:1},
+ vua:{v:[15,59],bac:30,o:72,af:6,duc:1,danh:1,lostDanh:2},
+ nang:{v:[60,9999],bac:90,o:60,af:12,duc:2,danh:3,lostDanh:3,lostDuc:1,up:20,m:3},/* BIG rv (law 2): Nặng must clearly out-gain Vừa — at base odds the expected liking / Đức / Danh of Nặng (7.2 / 0.8 / 0.6) beat Vừa (4.3 / 0.7 / 0.2); was o 50, af 10, danh 2, lost 4 / 2, up 10 = Nặng worse than Vừa in expected Danh and Đức for 60 more Bạc */
+ npc:{p:6,nang:30,dad:[0,2,4]}};
