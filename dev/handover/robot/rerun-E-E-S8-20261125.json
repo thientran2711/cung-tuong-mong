@@ -838,6 +838,26 @@
    "bot": "",
    "review": "see the E-S3 rerun file",
    "moments": ""
+  },
+  {
+   "life": "E-S8-bd_tuyet-R8-greedy2",
+   "origin": "bd",
+   "road": "bd_tuyet",
+   "dev": "ipad",
+   "bot": "bold",
+   "seed": 2330018193,
+   "harness": {
+    "realtap": true,
+    "jsClicks": 0,
+    "sha": "f65d019b"
+   },
+   "ending": "Lãnh cung — Tuổi xuân qua đi (age 40 y23; mixed build, last part on LIVE 5fb13d60+)",
+   "age": 40,
+   "buoi": 3212,
+   "valid": true,
+   "exitPick": null,
+   "review": "dev/handover/robot/review/E-S8-bd_tuyet-R8-greedy2-review.md",
+   "moments": "dev/handover/robot/review/E-S8-bd_tuyet-R8-greedy2-moments.md"
   }
  ],
  "parked": [
