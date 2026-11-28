@@ -1,0 +1,24 @@
+/* kk78-hint-know (KK78; RV-195 note «pulse rows' kit hint reads «Được: Có thai +»», law 11 + 3 + 7): a KNOWING phrase of a «thành:» line
+   («rõ Sức · rõ bệnh và có thai hay chưa», «biết …», «thấy mưu hại ngầm (nếu có)») tells what she will LEARN, not a stat that moves. The kit hint
+   (jk2b kitHintPhrase) matched its words against the no-number stat labels («có thai» → «Có thai +», «bệnh / thuốc» → «Thân thể +», «chứng cứ»,
+   «nghi / quở / giáng») and printed a gain that does not exist. Fix: a knowing phrase with no number is a story phrase (its own words).
+   Scan: every «thành: …» / «được: …» piece in dev/build/j*.js (static), each run through kitHintPhrase in the page; a KNOWING piece that comes out
+   as a stat mark (+ / −) = BAD. Also the real thái y pulse cards (illCards) through kitHint: no «Có thai +».
+   usage: node dev/test/kk78-hint-know.js [root]   MUTATE=1: the knowing guard off (LIVE 06f1c98a form) → FAIL. */
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'../..'));const {serve,BASE}=require('./coop-serve.js');
+const KNOW=/^(rõ|biết|thấy|hiểu|dò ra|đoán ra|nhận ra|tìm ra)\s|hay chưa|hay không/i;
+const P=new Set();for(const f of fs.readdirSync(path.join(ROOT,'dev/build')).filter(f=>/^j.*\.js$/.test(f))){const s=fs.readFileSync(path.join(ROOT,'dev/build',f),'utf8');
+ for(const m of s.matchAll(/(?:thành|được):\s*([^`"'<>]{3,240})/g)){const seg=m[1].split(/\s·\s(?:kèm|hỏng|tốn|nhưng|bại|mất):/)[0];for(const piece of seg.split(/\s·\s|,\s|;\s/)){const t=piece.replace(/\$\{[^}]*\}?/g,'').replace(/[:\s]+$/,'').trim();if(t&&KNOW.test(t)&&!/\d/.test(t))P.add(t)}}}
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:755,height:1000}});await serve(ctx,ROOT);const p=await ctx.newPage();
+ await p.goto(BASE,{waitUntil:'domcontentloaded',timeout:180000});await p.waitForFunction(()=>typeof kitHintPhrase==='function'&&typeof kitHint==='function',null,{timeout:180000});
+ const SV=path.join(ROOT,'dev/handover/fixtures/save-growth/y05-ncBtuc-035.json');if(fs.existsSync(SV)){await p.waitForFunction(()=>typeof deser==='function');await p.evaluate(d=>{SLOT=3;Q=[];quiet=true;deser(JSON.parse(d));quiet=false},fs.readFileSync(SV,'utf8'))}
+ if(process.env.MUTATE)await p.evaluate(()=>{window.KIT_HINT_KNOW=/^\b$/});
+ const R=await p.evaluate(L=>L.map(t=>{const out=[0,1,2].map(lv=>{try{const r=kitHintPhrase(t,1,"",lv);return r?r[lv]:null}catch(e){return 'ERR '+e}});return{t,out,bad:out.some(x=>x&&/[+−]$/.test(String(x).trim()))}}),[...P]);
+ let bad=0;const rows=R.map(r=>{if(r.bad)bad++;return `| ${r.t.slice(0,60)} | ${String(r.out[1]).slice(0,60)} | ${r.bad?'BAD (stat mark)':'ok (own words)'} |`});
+ /* the real pulse cards */
+ const pulse=await p.evaluate(()=>{const xs=["self","pay"].map(k=>{try{return (window.illCards?illCards():[]).map(a=>a.n+' → '+[0,1,2].map(l=>kitHint({n:a.n,x:a.x},null,l).hint).join(" ‖ "))}catch(e){return['ERR '+e]}});return [...new Set(xs.flat())]});
+ const pb=pulse.filter(h=>/Có thai [+−]|Thân thể [+−]/.test(h));bad+=pb.length;
+ console.log('| knowing phrase | hint (lv1) | verdict |\n|---|---|---|\n'+rows.join('\n'));console.log('\npulse cards:',JSON.stringify(pulse));
+ console.log(`${P.size} knowing phrases, ${R.filter(r=>r.bad).length} read as a stat; pulse cards with a made-up gain: ${pb.length}`);
+ await b.close();console.log(bad?`FAIL ${bad}`:'ALL OK');process.exit(bad?1:0)})();

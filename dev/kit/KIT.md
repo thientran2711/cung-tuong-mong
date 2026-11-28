@@ -1394,6 +1394,7 @@ so stage blocks may stand beside a head or between figures, never over the paint
   mode run through the real modal markup + kaNorm → kitHideOut: odds meter + Tốn + kitHintRow, no Tốn when free, a certain option at «Rất vững»;
   kitResultSeal ×3, kitKemRow).
   (The duplicate `?kit` / `kitSample()` page of review/opt-render was dropped by reviewer r7.)
+- K-HINT-KNOW (KK78 28/11, RV-195 note, laws 3 + 11): a KNOWING phrase with no number («rõ bệnh và có thai hay chưa», «biết …», «thấy …», «… hay không»; `window.KIT_HINT_KNOW`) is a story phrase in the hint — its own words, never a stat mark (was «Được: Có thai +» on both pulse rows). «Thái y» alone (a place / a person: «thái y đến tận cung», «thái y tâm phúc») is «Thân thể» only with a number; «thuốc / bệnh / ốm» keep the no-number reading. TEST `node dev/test/kk78-hint-know.js` (31 knowing phrases scanned from dev/build + the two pulse cards at hint levels 0/1/2; MUTATE=1 → FAIL).
 
 ### 28.7 PERSON CARD: portrait and bars always in view (owner D)
 - Left column = portrait cell, name, rank title, the BARS (`.kpbars`: Ghen, Ngươi với nàng · thiện cảm, Oán, Nàng với ngươi, Sủng).

@@ -254,11 +254,15 @@ function markTxt(h,row){h=String(h==null?"":h);if(row==="ton")return h.replace(/
   const lab=pre.replace(/<[^>]*>/g,"").match(/([\p{L}][\p{L}\s]*?)\s*$/u);if(!lab||!/\s$/.test(pre.replace(/<[^>]*>$/,"").slice(-2)+" ")&&!/\s$/.test(pre))return m;
   const L=lab[1].trim();if(!L||/^\(|\($/.test(pre.trim().slice(-1))||MARK_UNIT.test(post.replace(/^<[^>]*>/,"")))return m;
   const n=Math.max(+a,b==null?0:+b);return kitMk(sg==="+"?1:-1,L.split(/\s+/).slice(-4).join(" ")+" "+sg+n,1)})}
+window.KIT_HINT_KNOW=/^(rõ|biết|thấy|hiểu|dò ra|đoán ra|nhận ra|tìm ra)\s|hay chưa|hay không/i;
 function kitHintPhrase(p,sg,nm,lv){const who=nm||"";
  const story=()=>{const t=p.replace(/\s*\([^()]*\d[^()]*\)/g,"").replace(/(\d+)/g,(m,d)=>kitNumVi(d)).replace(/\s*\(\s*\)/g,"").trim();return [t,t,t]};
  if(KIT_DEADLY.test(p))return lv===0?["mất mạng","mất mạng","mất mạng"]:story();
  if(/^(Sức|Bạc)\s*[-−]\s*\d+$/.test(p)||/^\d+\s*khắc$/.test(p)||/^an toàn$/i.test(p))return null;
- if(/(kẻ hầu|cung nhân) khác/i.test(p))return story();/* "kẻ hầu khác giữ kỷ cương (lòng +1)": the others, in the story's words */
+ if(/(kẻ hầu|cung nhân) khác/i.test(p))return story();
+ /* KK78 (RV-195 «Được: Có thai +» on the pulse rows, law 11 + 3): a KNOWING phrase («rõ bệnh và có thai hay chưa», «biết …», «thấy …») tells what she will
+    LEARN — no stat moves, so it keeps its own words; the no-number stat labels below («có thai», «bệnh», «chứng cứ», «nghi») never read it as a gain */
+ if(window.KIT_HINT_KNOW.test(p)&&!/\d/.test(p))return story();/* "kẻ hầu khác giữ kỷ cương (lòng +1)": the others, in the story's words */
  const T=[/* [re, label(who), flags]: "w" may match a phrase without a number; "i" = the stat moves AGAINST her side (hostility, pressure, a rival's rise: her gain is the stat falling) */
   [/chứng cứ/i,w=>w?`Chứng cứ về ${w}`:"Chứng cứ","w"],
   [/long thai|có thai|mang thai|\bthai\b/i,()=>"Có thai","w"],
@@ -290,7 +294,8 @@ function kitHintPhrase(p,sg,nm,lv){const who=nm||"";
   [/Tai mắt/i,()=>"Tai mắt"],
   [/Tâm cơ/i,()=>"Tâm cơ"],
   [/Sắc|Tài\b|tài nghệ/i,(w,l,p)=>/Sắc/.test(p)?"Sắc":"Tài"],
-  [/Thái y|thuốc|bệnh|ốm/i,()=>"Thân thể","w"]];
+  [/Thái y|thuốc|bệnh|ốm/i,()=>"Thân thể"],/* KK78: with a number only — «thái y đến tận cung», «thấy ngươi ở Thái y viện» name a place / a person, not her body */
+  [/thuốc|bệnh|ốm/i,()=>"Thân thể","w"]];
  const num=/\d/.test(p)||/^(nàng|hắn|con nàng)\s/.test(p);
  for(const [re,lab,fl] of T)if(re.test(p)&&(num||/w/.test(fl||""))){/* the sign printed is the stat's OWN: hostility «oán +» is bad for her, «oán −» is her gain */
    const sgn=/i/.test(fl||"")?-sg:sg;const L=l=>/n/.test(fl||"")?lab(l>=2?who:"",l,p):`${lab(l>=2?who:"",l,p)} ${kitMk(sgn,p,l)}`;
