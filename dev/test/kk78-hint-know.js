@@ -5,7 +5,7 @@
    Scan: every «thành: …» / «được: …» piece in dev/build/j*.js (static), each run through kitHintPhrase in the page; a KNOWING piece that comes out
    as a stat mark (+ / −) = BAD. Also the real thái y pulse cards (illCards) through kitHint: no «Có thai +».
    usage: node dev/test/kk78-hint-know.js [root]   MUTATE=1: the knowing guard off (LIVE 06f1c98a form) → FAIL. */
-const {chromium}=require('playwright');/* KK79: + the real «Chọn mức» tier dialog (deck card «Bắt mạch, chữa bệnh», Fold + iPad, real taps, Bạc 0 → nặng locked) — see the block at the end */const fs=require('fs'),path=require('path');
+const {chromium}=require('playwright');/* KK79: + the real «Chọn mức» tier dialog (deck card «Bắt mạch, chữa bệnh», Fold + iPad, real taps, ILL, Bạc 0 · Sức 6 → vừa + nặng/Truyền locked) — see the block at the end */const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'../..'));const {serve,BASE}=require('./coop-serve.js');
 const KNOW=/^(rõ|biết|thấy|hiểu|dò ra|đoán ra|nhận ra|tìm ra)\s|hay chưa|hay không/i;
 const P=new Set();for(const f of fs.readdirSync(path.join(ROOT,'dev/build')).filter(f=>/^j.*\.js$/.test(f))){const s=fs.readFileSync(path.join(ROOT,'dev/build',f),'utf8');
@@ -24,10 +24,12 @@ const P=new Set();for(const f of fs.readdirSync(path.join(ROOT,'dev/build')).fil
  /* KK79 (RV-196 FAIL-1): the REAL tier dialog the player sees — Hành sự deck card «Bắt mạch, chữa bệnh» → «Chọn mức» (jone tierRows), real taps,
     Fold 755x1000 + iPad 1180x820: the visible Được row and the «Gợi ý» row of every tier never read a made-up gain («Có thai ±», «Thân thể ±», «Bạc +»),
     and a LOCKED tier (Bạc 0) shows its member's own price (Tốn has «Bạc», never «không») — law 3 + 4 + 11 */
- const DT=[];if(fs.existsSync(SV))for(const [W,H,dev] of [[755,1000,'Fold'],[1180,820,'iPad']]){const c2=await b.newContext({viewport:{width:W,height:H},hasTouch:true});await serve(c2,ROOT);const q=await c2.newPage();
+ const DT=[];if(fs.existsSync(SV))/* KK81: on LIVE 51a310e2 (unit E, RV-195) the WELL door has ONE tier (the two pulse roads share «vừa», side by side) → no «Chọn mức» dialog; the dialog with a
+    LOCKED tier is the ILL door (nhẹ · vừa · nặng cure roads; Bạc 0 → «Sang Thái y viện xin thuốc · vừa» and «Truyền thái y · nặng» locked) — the gate drives that one */
+ for(const [W,H,dev] of [[755,1000,'Fold'],[1180,820,'iPad']]){const c2=await b.newContext({viewport:{width:W,height:H},hasTouch:true});await serve(c2,ROOT);const q=await c2.newPage();
   await q.goto(BASE,{waitUntil:'domcontentloaded',timeout:180000});await q.waitForFunction(()=>typeof deser==='function'&&typeof PEND==='object'&&typeof illCards==='function'&&typeof kitRingItem==='object',null,{timeout:180000});await q.waitForTimeout(1500);
   if(process.env.MUTATE)await q.evaluate(()=>{window.KIT_HINT_KNOW=/^\b$/;window.KIT_HINT_NEED=/^\b$/});
-  await q.evaluate(d=>{document.querySelectorAll('#kload,#kroul,#kroulw,#klife').forEach(e=>e.remove());document.getElementById('title').hidden=true;SLOT=3;Q=[];quiet=true;deser(JSON.parse(d));quiet=false;S.bac=0;deck=illCards().concat(deck);Q.length=0;try{closeModal()}catch(e){}const M=document.getElementById('modal');if(M)M.hidden=true;render();document.querySelectorAll('#kload,#kroul,#kroulw,#klife').forEach(e=>e.remove())},fs.readFileSync(SV,'utf8'));
+  await q.evaluate(d=>{document.querySelectorAll('#kload,#kroul,#kroulw,#klife').forEach(e=>e.remove());document.getElementById('title').hidden=true;SLOT=3;Q=[];quiet=true;deser(JSON.parse(d));quiet=false;S.ill={k:"lao",st:1,known:true};S.bac=0;S.suc=6;deck=illCards().concat(deck);Q.length=0;try{closeModal()}catch(e){}const M=document.getElementById('modal');if(M)M.hidden=true;render();document.querySelectorAll('#kload,#kroul,#kroulw,#klife').forEach(e=>e.remove())},fs.readFileSync(SV,'utf8'));
   await q.waitForTimeout(1500);await q.evaluate(()=>{Q.length=0;try{closeModal()}catch(e){}const M=document.getElementById('modal');if(M)M.hidden=true;render();document.querySelectorAll('#kload,#kroul,#kroulw,#klife').forEach(e=>e.remove())});await q.waitForTimeout(800);const tp=async f=>{const pt=await q.evaluate(f);if(pt){await q.touchscreen.tap(pt[0],pt[1]);await q.waitForTimeout(1500)}return pt};
   await tp(()=>{const e=[...document.querySelectorAll('nav.bar button, nav.bar [data-tab]')].find(x=>/Hành sự/.test(x.textContent));if(!e)return null;const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]});
   const fc=()=>{const all=[...document.querySelectorAll('button.card')].filter(e=>/Bắt mạch, chữa bệnh/.test(e.textContent)&&e.getClientRects().length);const e=all[all.length-1];if(!e)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]};let cd=await tp(fc);if(!cd){await q.waitForTimeout(2000);await tp(()=>{const e=[...document.querySelectorAll('nav.bar button, nav.bar [data-tab]')].find(x=>/Hành sự/.test(x.textContent));if(!e)return null;const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]});cd=await tp(fc)}
@@ -38,8 +40,8 @@ const P=new Set();for(const f of fs.readdirSync(path.join(ROOT,'dev/build')).fil
     return{n:T(o).split(/T[Ốố]N/i)[0].slice(0,60),ton:row('Tốn').replace(/^Tốn/i,''),duoc:row('Được').replace(/^Được/i,''),hint:T(o.querySelector('.kr-hint')).replace(/^Gợi ý/,''),off:o.disabled||o.classList.contains('off')||o.getAttribute('aria-disabled')==='true'}}).filter(o=>/·\s*(nhẹ|vừa|nặng)/.test(o.n))});
   if(process.env.SHOT)await q.screenshot({path:`${process.env.SHOT}/hint-${dev}.png`});
   if(!ok(D&&D.length>=2,`${dev}: «Chọn mức» tier dialog open (${D&&D.length} tiers)`,D))continue;
-  for(const o of D){const madeUp=/Có thai [+−]|Thân thể [+−]|Bạc \+/.test(o.duoc+' '+o.hint);ok(!madeUp,`${dev} ${o.n}: Được / Gợi ý own words (no made-up gain)`,{duoc:o.duoc,hint:o.hint.slice(0,80)});
-   if(/nặng/.test(o.n))ok(/Bạc/.test(o.ton)&&!/không$/.test(o.ton),`${dev} ${o.n}: locked tier shows its price (Tốn ${o.ton})`);DT.push([dev,o.n,o.ton,o.duoc.slice(0,50),o.off?'locked':'open'])}
+  for(const o of D){const madeUp=/Có thai [+−]|Bạc \+|Sức \+/.test(o.duoc+' '+o.hint)||/bắt mạch/i.test(o.n)&&/Thân thể [+−]/.test(o.duoc+' '+o.hint);/* KK81: a cure road's «Thân thể +» is real; a pulse road's is made up; Bạc 0 · Sức 6 → no row gains the Bạc / Sức it costs */ok(!madeUp,`${dev} ${o.n}: Được / Gợi ý own words (no made-up gain)`,{duoc:o.duoc,hint:o.hint.slice(0,80)});
+   if(o.off)ok(o.ton&&!/^\s*không\s*$/.test(o.ton)&&!/chưa làm được|Thiếu|cần\s*\d/i.test(o.ton+' '+o.duoc),`${dev} ${o.n}: locked tier shows its member's own price (Tốn ${o.ton})`);DT.push([dev,o.n,o.ton,o.duoc.slice(0,50),o.off?'locked':'open'])}
   await c2.close()}
  console.log('\n| device | tier row | Tốn | Được | |\n|---|---|---|---|---|\n'+DT.map(r=>'| '+r.join(' | ')+' |').join('\n'));
  await b.close();console.log(bad?`FAIL ${bad}`:'ALL OK');process.exit(bad?1:0)})();
