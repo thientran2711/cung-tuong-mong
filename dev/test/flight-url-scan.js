@@ -37,4 +37,8 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let fails=0;const ok=(c,m,x)=>{co
  ok(!so.length,'no same-origin img/ request (pictures live on the CDN)',so.slice(0,25));
  ok(!c4.length,'no CDN 404',c4.slice(0,25));
  ok(!errs.length,'no page error',errs.slice(0,8));
+ /* offline art list (FLIGHT-OFFLINE A1): the CDN index out of reach (as in the plane) → KIT_CDNHAVE still knows the paintings (from assets.json) */
+ {const c2=await D.newDeviceContext(b,A.dev||'fold');await c2.route(/_index\.json/,r=>r.abort('internetdisconnected'));const p2=await c2.newPage();await D.openDirect(p2,srv.url);
+  let n=0;for(let i=0;i<40&&!n;i++){await sleep(500);n=await p2.evaluate(()=>typeof KIT_CDNHAVE!=='undefined'&&KIT_CDNHAVE?KIT_CDNHAVE.size:0).catch(()=>0)}
+  ok(n>1000,'CDN index unreachable: the art list still fills (from assets.json)',{size:n});await c2.close()}
  console.log(fails?'FLIGHT-URL-SCAN FAIL '+fails:'FLIGHT-URL-SCAN ALL PASS');await b.close();srv.close();process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});
