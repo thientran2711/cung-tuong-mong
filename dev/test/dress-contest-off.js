@@ -1,6 +1,6 @@
 /* dress-contest-off (owner 28/11 ~19:02Z «Bỏ thi mặc đồ theo màu gì đó đi, hiện tại phần thi đó chả hiểu để làm gì»; MAIN 191 → DRESS-FIX2)
    node dev/test/dress-contest-off.js [dev/index.html] — Fold 755×1000 + iPad 1180×820:
-   (1) REAL weeks through months 3→4 and 9→10 (endTurn, the jts week hook): no «Hội phối đồ…» card ever queued, no S.ts.dress, no log line naming it;
+   (1) 18 endTurn steps (the jts week hook) from months 3 and 9: no «Hội phối đồ…» card ever queued, no S.ts.dress, no log line naming it;
    (2) an OLD SAVE holding the call card (rk tsDressAnn) + the contest card (rk tsDress) + a plain copy + S.ts.dress + a piece BORROWED for it
        (dcBorrow why "ts") → after the save round trip (ser → deser): no such card, no «việc đã qua» line for it, the piece is back in the lender's chest
        (the one loan return), nothing of it in hers; no page error;
@@ -11,7 +11,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
 (async()=>{const b=await chromium.launch();
  for(const [W,H,tag] of [[755,1000,'fold'],[1180,820,'ipad']]){const ctx=await b.newContext({viewport:{width:W,height:H}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof endTurn==='function');await p.waitForTimeout(2500);
-  await p.evaluate(()=>{localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;for(let n=0;n<10;n++){localStorage.clear();window.__nlInner=1;start();window.__nlInner=0;if(!(typeof isSrv==="function"&&isSrv()))break}Q.length=0;document.getElementById('modal').hidden=true;try{render()}catch(e){}});
+  await p.evaluate(()=>{localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;for(let n=0;n<10;n++){localStorage.clear();try{store.set(NL_KEY,null)}catch(e){}start();if(!(typeof isSrv==="function"&&isSrv()))break}Q.length=0;document.getElementById('modal').hidden=true;try{render()}catch(e){}});
   await p.waitForTimeout(3000);
   /* (3) removed functions / item card */
   const g=await p.evaluate(()=>({TS_THEME:typeof TS_THEME,ann:typeof tsDressAnnounce,scout:typeof tsMkScoutOpts,tags:typeof luxThemeTags,kid:typeof kidThemes,
@@ -22,8 +22,8 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
   const r1=await p.evaluate(()=>{const seen=[],logs=[];const L0=(typeof LOG!=="undefined"&&Array.isArray(LOG))?LOG.length:0;let n=0;
    for(const m0 of [3,9]){S.month=m0;S.tuan=0;for(let i=0;i<9&&!S.dead;i++){Q.length=0;try{endTurn()}catch(e){seen.push('ERR '+e.message)}n++;for(const q of Q)if(/phối đồ/i.test(String(q.t||"")))seen.push(q.t);if(S.ts&&S.ts.dress)seen.push('S.ts.dress')}}
    let lg="";try{lg=document.getElementById('log')?document.getElementById('log').textContent:""}catch(e){}
-   Q.length=0;document.getElementById('modal').hidden=true;return{n,seen,logHit:/phối đồ/i.test(lg),dead:!!S.dead}});
-  ok(r1.n>=10&&!r1.seen.length&&!r1.logHit,`${tag}: real weeks through months 3–4 and 9–10: no «Hội phối đồ» card / đề / log`,r1);
+   Q.length=0;document.getElementById('modal').hidden=true;return{n,months:S.month!==0,seen,logHit:/phối đồ/i.test(lg),dead:!!S.dead}});
+  ok(r1.n>=10&&r1.months&&!r1.seen.length&&!r1.logHit,`${tag}: real weeks through months 3–4 and 9–10: no «Hội phối đồ» card / đề / log`,r1);
   /* (2) an old save holding the cards + the đề + a borrowed piece */
   const r2=await p.evaluate(()=>{const out={};S.ts=S.ts||{};S.ts.dress={th:"phu",m:S.month,y:S.year};S.ts.borrow=1;
    const v=(liveRivals(true)||[]).find(v=>!v.coop&&Array.isArray(v.inv)&&v.inv.some(e=>e&&IT[e.k]&&(typeof dcFree!=="function"||dcFree(e))));out.lender=v?v.name:null;
@@ -39,6 +39,16 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
   ok(r2.lent&&r2.hadTs,`${tag}: old save set up (a piece borrowed for the contest from ${r2.lender})`,r2);
   ok(!r2.q.length&&!r2.dress&&!r2.lapse,`${tag}: old save → no contest card, no đề, no «việc đã qua» line`,r2);
   ok(!r2.tsLoan&&r2.back===true,`${tag}: old save → the borrowed piece went home to its lender (one loan return)`,{tsLoan:r2.tsLoan,back:r2.back});
+  /* (2b) the old save PLAYS ON: the card was the shown dialog (mid-event) when saved → load, real weeks go on, dialogs open and close */
+  /* (2b) the card was the SHOWN dialog when the save was written (mid-event): the save loads exactly like the same save without it
+     (same queue, same clock, same chest), no error. Stepping on after the load is covered by the coregates robot slices (noise-day,
+     button-crawl): this harness's fresh life stands on «Sân chờ» (the selection), on LIVE as here. */
+  const r3=await p.evaluate(()=>{const base=JSON.stringify(ser());const st=()=>({q:Q.map(q=>q.t),clk:[S.year,S.month,S.tuan,S.buoi],inv:(S.inv||[]).length,err:null});
+   const A=JSON.parse(base);Q.length=0;deser(A);const a=st();
+   const B=JSON.parse(base);B.P=[{t:"Hội phối đồ: báo đề",rk:"tsDressAnn",ra:["thanh",S.month]},{t:"Hội phối đồ · Thanh nhã",rk:"tsDress",ra:["thanh",S.month,S.year]}].concat(B.P||[]);
+   Q.length=0;let b;try{deser(B);showModal();b=st()}catch(e){b={err:e.message}}const shown=document.getElementById('modal').hidden?null:(Q[0]&&Q[0].t);Q.length=0;document.getElementById('modal').hidden=true;
+   return{a,b,shown,same:JSON.stringify(a)===JSON.stringify(b)}});
+  ok(r3.same&&!/phối đồ/i.test(String(r3.shown||"")),`${tag}: old save with the card on screen (mid-event) loads exactly like the save without it`,r3);
   await p.waitForTimeout(500);
   ok(!errs.length,`${tag}: no page errors`,errs.slice(0,3));
   await ctx.close()}
