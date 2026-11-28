@@ -2,7 +2,7 @@
    1. KIND: a tú nữ's board mark reads her level on the board KIND for every plain art name the game sets (S.selx.art «cam» / «ky» / «vu» / «nau» …) — never level 0.
    2. ONE BUILDER: the contest (jselxday selxContestRun) and the told chance (jselx selxOddsP) build the girls' tests with the same selxDaysT; a bow judges the
       girls on selxArtAll() (her best board kind), the kind her own bow mark is read on.
-   3. HONEST ODDS: with every mark known, selxOddsP == the share of real contests she wins (400 contests on the game's Math.random, same marks) within 10 points,
+   3. HONEST ODDS: with every mark known, selxOddsP == the share of real contests she wins (2000 contests on the game's Math.random, same marks): the model at 2000 sims within 5 points, the shown chance (BAL.odds.simN sims) within 10,
       on several fresh lives (bow and board).
    4. NO SIDE EFFECT: selxOddsP changes nothing in the save (S.selx2, the girls' marks) and leaves Math.random as it was.
    5. FAMILY SCAN (law 11): every selxContest( call site in dev/build passes tests from selxDaysT or the direct road's own t, and every kg82LvFor( in jselx*.js reads a kind.
@@ -35,10 +35,14 @@ const ROOT=path.resolve(__dirname,'..');const PAGE=process.argv[2]||'index.html'
    if(!hold){continue}hold=null;
    const snap=JSON.stringify({z:Z,g:selxAll().map(v=>[v.__impMk,v.__fav,v.__marks,v.__sc])});const mr=Math.random;
    const p=selxOddsP(Z.mk.mini,S.selx.art||undefined);const after=JSON.stringify({z:Z,g:selxAll().map(v=>[v.__impMk,v.__fav,v.__marks,v.__sc])});out.side.push({same:snap===after,rnd:Math.random===mr});
-   const t=selxDaysT(S.selx.art||selxArtAll(),false);let w=0;const n=400;for(let i=0;i<n;i++){const C=selxContest(selxAll(),{marks:Z.mk,t});const me=C.find(x=>x.v===S);if(me.place<=BAL.selx.yard.kept)w++}
-   out.cal.push({board,told:p,real:Math.round(w*100/n),mk:Object.assign({},Z.mk)})}
+   /* RV d-banhoa-solo: the shown chance runs BAL.odds.simN (200) sims — its sampling noise alone (~3.5 points SE at ½) made a 400-contest ±10 check fail ~1 run in 3.
+      So: the MODEL is checked at 2000 sims vs 2000 real contests (±5), and the shown chance (game N) vs those real contests (±10). */
+   const n0=BAL.odds.simN;BAL.odds.simN=2000;let pm=null;try{pm=selxOddsP(Z.mk.mini,S.selx.art||undefined)}finally{BAL.odds.simN=n0}
+   const t=selxDaysT(S.selx.art||selxArtAll(),false);let w=0;const n=2000;for(let i=0;i<n;i++){const C=selxContest(selxAll(),{marks:Z.mk,t});const me=C.find(x=>x.v===S);if(me.place<=BAL.selx.yard.kept)w++}
+   out.cal.push({board,told:p,model:pm,real:Math.round(w*100/n),mk:Object.assign({},Z.mk)})}
   window.selxContestRun=selxContestRun=cr0;return out});
  const kb=r.kind.filter(x=>x.got!==x.want);ok(r.kind.length>0&&kb.length===0,`1. a girl's board mark reads the KIND for every plain art name (${r.kind.length} checks)`,kb.slice(0,5));
- ok(r.cal.length>=6,'3. lives reached the contest',r.cal.length);const cb=r.cal.filter(x=>x.told==null||Math.abs(x.told-x.real)>10);ok(cb.length===0,'3. told chance = real contests within 10 points (bow and board)',r.cal.map(x=>[x.board?'board':'bow',x.told,x.real]));
+ ok(r.cal.length>=6,'3. lives reached the contest',r.cal.length);const cm=r.cal.filter(x=>x.model==null||Math.abs(x.model-x.real)>5);ok(cm.length===0,'3. odds model (2000 sims) = 2000 real contests within 5 points (bow and board)',r.cal.map(x=>[x.board?'board':'bow',x.model,x.real]));
+ const cb=r.cal.filter(x=>x.told==null||Math.abs(x.told-x.real)>10);ok(cb.length===0,'3. shown chance (BAL.odds.simN sims) = real contests within 10 points (bow and board)',r.cal.map(x=>[x.board?'board':'bow',x.told,x.real]));
  ok(r.side.length>0&&r.side.every(x=>x.same&&x.rnd),'4. selxOddsP leaves the save and Math.random unchanged',r.side);
  ok(errs.length===0,'no page errors',errs.slice(0,3));console.log(fail?`FAIL ${fail}`:'ALL PASS');await b.close();process.exit(fail?1:0)})();
