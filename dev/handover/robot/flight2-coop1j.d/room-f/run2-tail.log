@@ -1,9 +1,3 @@
-DEAD BUTTON #kveil «Mệnh truyệnViệc nhờSổ ghiCon gái Tể tướng 0/16Con » cover div#mb.body
-DEAD BUTTON #kveil «Mệnh truyện» cover span.kptitle in #modal
-DEAD BUTTON #kveil «Việc nhờ» cover div#mb.body
-DEAD BUTTON #kveil «Sổ ghi» cover div#mb.body
-DEAD BUTTON #kveil «Con gái Tể tướng 0/16» cover span.kft in #mb
-DEAD BUTTON #kveil «Con gái Đại tướng quân 0/16» cover span.kft in #mb
 BOARD co 5 moves 9/10 raw 10.00 (13 s, area 0, drag 0, hold 0, btn 0, sens)
 CP buổi 300 year 8 save 0 chars
 CP buổi 1071 year 8 save 0 chars
@@ -28,3 +22,9 @@ BOARD hat 4 moves 5/10 raw 2.08 (22 s, area 0, drag 0, hold 4, btn 0, sens)
 STATUS coop-rt-flight2-coop1j-f-guest-k1 · buổi 408 · year 9 · rank 0 · bugs 3 · stuck 0 · dead buttons 0
 STATUS coop-rt-flight2-coop1j-f-host-k1 · buổi 1177 · year 9 · rank 0 · bugs 9 · stuck 0 · dead buttons 11
 BOARD dan 18 moves 3/10 raw 5.60 (21 s, area 0, drag 0, hold 0, btn 0, sens)
+SEAT LIFE DONE guest k1 HARNESS
+SEAT LIFE DONE host k1 HARNESS
+browserContext.close: Target page, context or browser has been closed
+    at async /home/user/wt/coop1j-r22/dev/test/robot-rt-coop.js:106:34 {
+  log: []
+}

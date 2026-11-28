@@ -1,0 +1,4208 @@
+{
+ "run": {
+  "tag": "flight2-coop1j-f",
+  "url": "http://127.0.0.1:8892/",
+  "harness": "realtap",
+  "args": {
+   "host": "ipad",
+   "guest": "fold",
+   "kiep": "50",
+   "seed": "2026112574",
+   "tag": "flight2-coop1j-f",
+   "pin": "1",
+   "trueReload": "1",
+   "resume": "1",
+   "room": "G3GT"
+  },
+  "at": "2026-11-28T14:26:34.604Z"
+ },
+ "pairs": [
+  {
+   "job": {
+    "id": "coop-rt-flight2-coop1j-f",
+    "kiep": 50,
+    "seed": 2026112574
+   },
+   "lives": [
+    {
+     "seat": "guest",
+     "dev": "fold",
+     "kiep": 1,
+     "extra": false,
+     "room": "G3GT",
+     "life": {
+      "id": "HARNESS",
+      "type": "harness"
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "f33a0d21",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 358,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 370,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 652,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 770,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 781,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 792,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 803,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 814,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 825,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 836,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 847,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 859,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 870,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 881,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 892,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1071,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1084,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1202,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1511,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Cảnh Phúc cung · Dưỡng Xuân hiên · Ở đây còn 1 ngư"
+       },
+       {
+        "at": 2770,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3469,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3481,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3492,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3736,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3748,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3759,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3771,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3782,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3793,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3804,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3815,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3827,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4665,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4739,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4750,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4761,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4987,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4998,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5273,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5284,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5723,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5734,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6094,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6237,
+        "lvl": 3,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 6932,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6943,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7395,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7406,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7417,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7428,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8443,
+        "lvl": 3,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 8582,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8593,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8604,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9694,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9857,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9868,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9879,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10737,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10748,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10759,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10771,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10782,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10793,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10804,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11046,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11060,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11277,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11288,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11535,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11946,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 12195,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 12885,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13292,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13408,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13419,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13430,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13441,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13452,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13634,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13714,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 13800,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13811,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14203,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14214,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14356,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14367,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14378,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14389,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14937,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14949,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 15226,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 15237,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 15248,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 15259,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       }
+      ],
+      "slice": null,
+      "mgBackN": 12,
+      "mgBackQuitN": 0,
+      "taps0": 0,
+      "resumed": [
+       {
+        "at": "2026-11-28T14:26:39.857Z",
+        "buoi": 0,
+        "from": "2026-11-28T09:16:06.384Z"
+       }
+      ],
+      "builds": [
+       {
+        "s": "166bd0a3",
+        "b": "ab73feec1114",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "166bd0a3",
+       "b": "ab73feec1114",
+       "t": "2026-11-28T07:32Z",
+       "at": "2026-11-28T14:26:46.054Z"
+      },
+      "build": {
+       "s": "166bd0a3",
+       "b": "ab73feec1114",
+       "t": "2026-11-28T07:32Z"
+      },
+      "consoleErrN": 378,
+      "ident": {
+       "name": "Phùng Diệu Hoa",
+       "org": "Con gái nhà buôn muối",
+       "born": -18,
+       "at": 1
+      },
+      "dlgClose": 322,
+      "areaTaps": 263,
+      "skipLayerTaps": 137,
+      "twoTap": {
+       "hand": 283,
+       "plaque": 8,
+       "chosen": 284,
+       "liftOnly": 0,
+       "chipFail": 1,
+       "chipNoFx": 3,
+       "oneTap": 3,
+       "closeNoFx": 2,
+       "reLaid": 1
+      },
+      "nextNoTurn": 224,
+      "infoTaps": 348,
+      "kresTaps": 111,
+      "dlgScroll": 221,
+      "scrolls": 228,
+      "bareCovered": 268,
+      "bareCoveredBy": {
+       "not on the layer scanned": 260,
+       "div.kne.kne-beat over section#panel.panel.kpane.kpfr": 1,
+       "top changed b.kdt1 → div.kne.kne-beat": 1,
+       "top changed div.kscrv-l → div.kne.kne-beat": 5,
+       "top changed b.kdt1 → div.kscrv-l": 1
+      },
+      "skipCoverTaps": 46,
+      "kfocVisits": 27,
+      "dressPut": 65,
+      "mgQuickSkipped": 264,
+      "trueReload": {
+       "buoi": 39,
+       "clock": "6.67.1.1",
+       "at": "2026-11-28T14:51:51.258Z",
+       "after": "6.67.1.1"
+      },
+      "pinUrl": "http://127.0.0.1:8892/",
+      "kipGo": 1,
+      "offSkip": 89,
+      "offSkipLog": [
+       "83 · .kfoc «» · Cài người vào cung khác · Tốn Bạc 40 · 2",
+       "90 · .kfoc «» · Thêm cung nữ · Tốn Bạc 20",
+       "90 · .kfoc «» · Thêm thái giám · Tốn Bạc 20",
+       "90 · .kfoc «» · Chọn làm cung nữ thân cận · Tốn Bạc 30",
+       "132 · .kfoc «» · Trò chuyện với cung nữ · Tốn 1 khắc",
+       "133 · .kfoc «» · Đổi việc phòng bị · Tốn 1 khắc",
+       "133 · .kfoc «» · Dò la tin tức · Tốn 1 khắc"
+      ],
+      "closeOwnLayer": 5,
+      "bareBlocked": 4,
+      "bareBlockedWhy": [
+       {
+        "at": 3444,
+        "buoi": 97,
+        "screen": ".kmov «»",
+        "x": 378,
+        "y": 500,
+        "ev": "touchstart",
+        "hit": "button.tok.fig.bob",
+        "tgt": "img.figimg.j59sz",
+        "dt": 334,
+        "top0": "main#stage.stage.sc-home.night"
+       },
+       {
+        "at": 4825,
+        "buoi": 141,
+        "screen": ".kmov «»",
+        "x": 378,
+        "y": 500,
+        "ev": "touchstart",
+        "hit": "button.tok.fig.bob",
+        "tgt": "img.figimg.j59sz",
+        "dt": 689,
+        "top0": "main#stage.stage.sc-home.night"
+       }
+      ],
+      "deadChecks": 3,
+      "deadCheckDefer": 2,
+      "deadCheckMs": 9034,
+      "oneTapLog": [
+       "113 · Làm lễ giải hạn nhỏTốnBạc 20ĐượcThái hậu · S moved",
+       "427 · Rất vữngTập trước Y thuật & điều hươngTố · S moved frame changed",
+       "435 · Cáo bệnhTốnkhôngĐượcSức ++, nghỉ trọn mộ · S moved"
+      ],
+      "closeNoFxLog": [
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 374413:-513224138→374413:-513224138 screen .kfoc «»",
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 457932:1379236450→457932:1379236450 screen .kfoc «»"
+      ],
+      "mgReady": 24,
+      "skipTaps": 44,
+      "deadEndUnstick": 4,
+      "lobbyWait": 8,
+      "mgMiss": 8,
+      "boards": [
+       {
+        "at": 6471,
+        "buoi": 185,
+        "kind": "huong",
+        "layer": "#kg82",
+        "moves": 17,
+        "area": 0,
+        "drags": 14,
+        "holds": 0,
+        "btns": 3,
+        "s": 13,
+        "res": "10/10 raw 9.67",
+        "raw": 9.674535007501389
+       },
+       {
+        "at": 6739,
+        "buoi": 191,
+        "kind": "huong",
+        "layer": "#kg82",
+        "moves": 12,
+        "area": 0,
+        "drags": 9,
+        "holds": 0,
+        "btns": 3,
+        "s": 10,
+        "res": "10/10 raw 9.65",
+        "raw": 9.654538190156712
+       },
+       {
+        "at": 10384,
+        "buoi": 312,
+        "kind": "dauho",
+        "layer": "#kg82",
+        "moves": 6,
+        "area": 0,
+        "drags": 6,
+        "holds": 0,
+        "btns": 0,
+        "s": 15,
+        "res": "10/10 raw 9.50",
+        "raw": 9.5
+       },
+       {
+        "at": 11209,
+        "buoi": 335,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 19,
+        "btns": 0,
+        "s": 23,
+        "res": "3/10 raw 3.84",
+        "raw": 3.8447060589339186
+       },
+       {
+        "at": 11712,
+        "buoi": 347,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 1,
+        "area": 0,
+        "drags": 0,
+        "holds": 1,
+        "btns": 0,
+        "s": 24,
+        "res": "0/10 raw 0.37",
+        "raw": 0.37048014226437465
+       },
+       {
+        "at": 12114,
+        "buoi": 355,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 4,
+        "area": 0,
+        "drags": 0,
+        "holds": 4,
+        "btns": 0,
+        "s": 19,
+        "res": "2/10 raw 1.18",
+        "raw": 1.1788840395671039
+       },
+       {
+        "at": 12477,
+        "buoi": 363,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 4,
+        "area": 0,
+        "drags": 0,
+        "holds": 4,
+        "btns": 0,
+        "s": 22,
+        "res": "2/10 raw 1.07",
+        "raw": 1.0657574931064266
+       },
+       {
+        "at": 12787,
+        "buoi": 371,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 2,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 41,
+        "res": "0/10 raw 0.00",
+        "raw": 0
+       },
+       {
+        "at": 13011,
+        "buoi": 375,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 13,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 50,
+        "res": "4/10 raw 3.37",
+        "raw": 3.371428571428571
+       },
+       {
+        "at": 13988,
+        "buoi": 399,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 1,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 52,
+        "res": "1/10 raw 0.00",
+        "raw": 0
+       },
+       {
+        "at": 14175,
+        "buoi": 403,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 5,
+        "btns": 0,
+        "s": 22,
+        "res": "4/10 raw 1.81",
+        "raw": 1.8053617550238676
+       },
+       {
+        "at": 14311,
+        "buoi": 407,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 4,
+        "area": 0,
+        "drags": 0,
+        "holds": 4,
+        "btns": 0,
+        "s": 22,
+        "res": "5/10 raw 2.08",
+        "raw": 2.082763198834471
+       }
+      ],
+      "boardN": 12,
+      "mgPeekTaps": 88,
+      "boardTaps": 88,
+      "mgBackWhy": [
+       {
+        "at": 6472,
+        "buoi": 185,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 6739,
+        "buoi": 191,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 10394,
+        "buoi": 312,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại",
+         "✕",
+         "✕"
+        ]
+       },
+       {
+        "at": 11213,
+        "buoi": 335,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 11731,
+        "buoi": 347,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 12116,
+        "buoi": 355,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 12482,
+        "buoi": 363,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 12794,
+        "buoi": 371,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 13019,
+        "buoi": 375,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14013,
+        "buoi": 399,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14179,
+        "buoi": 403,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14316,
+        "buoi": 407,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       }
+      ],
+      "reLaidLog": [
+       "251 · page «Dực Khôn cung · Mặc Hương trai» · Chọn"
+      ],
+      "nocloseRetract": 15,
+      "stallForce": 1
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Cung nữ thân tín tam đẳng Tô Hoán Bích»",
+       "type": "harness",
+       "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Cung nữ thân tín tam đẳng Tô Hoán Bích»",
+       "n": 2,
+       "at": 3444,
+       "screen": ".kmov «»",
+       "why": {
+        "screen": ".kmov «»",
+        "x": 378,
+        "y": 500,
+        "ev": "touchstart",
+        "hit": "button.tok.fig.bob",
+        "tgt": "img.figimg.j59sz",
+        "dt": 334,
+        "top0": "main#stage.stage.sc-home.night"
+       }
+      },
+      {
+       "k": "game|two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 3,
+       "at": 3511,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "harness|picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Hôm nay mặt mộc») → tapped «Y phục»",
+       "type": "harness",
+       "msg": "picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Hôm nay mặt mộc») → tapped «Y phục»",
+       "n": 1,
+       "at": 13714,
+       "S": {
+        "dead": false,
+        "y": 9,
+        "t": 96,
+        "w": 2,
+        "b": 0,
+        "age": 27,
+        "rank": 0,
+        "name": "Phùng Diệu Hoa",
+        "org": "Con gái nhà buôn muối",
+        "kend": "",
+        "fate": ""
+       },
+       "screen": ".kscn «»",
+       "kinds": {
+        "noclose": 16
+       },
+       "buttons": [
+        "Lui",
+        "Tất cả",
+        "Trâm cài",
+        "Y phục",
+        "Trang sức",
+        "Quay trái",
+        "Quay phải"
+       ]
+      },
+      {
+       "type": "harness",
+       "msg": "runner error: page.waitForTimeout: Target page, context or browser has been closed",
+       "n": 1
+      }
+     ],
+     "dead": [],
+     "buoi": 436,
+     "saves": [
+      {
+       "buoi": 50,
+       "year": 6,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 100,
+       "year": 7,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 150,
+       "year": 7,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 200,
+       "year": 7,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 250,
+       "year": 8,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 300,
+       "year": 8,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 350,
+       "year": 8,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 400,
+       "year": 9,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      }
+     ]
+    },
+    {
+     "seat": "host",
+     "dev": "ipad",
+     "kiep": 1,
+     "extra": false,
+     "room": "G3GT",
+     "life": {
+      "id": "HARNESS",
+      "type": "harness"
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "f33a0d21",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 190,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Phòng của ta · Không gặp ai."
+       },
+       {
+        "at": 309,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 342,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 349,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Phòng của ta · Không gặp ai."
+       },
+       {
+        "at": 461,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Phòng của ta · Không gặp ai."
+       },
+       {
+        "at": 537,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 575,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 600,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Danh hiệu"
+       },
+       {
+        "at": 616,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 668,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 689,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 729,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 734,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Phòng của ta · Không gặp ai."
+       },
+       {
+        "at": 772,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 791,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 827,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 854,
+        "lvl": 1,
+        "layer": "#kchatp",
+        "title": ""
+       },
+       {
+        "at": 964,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1004,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1074,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1170,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1184,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Phòng của ta · Ở đây có 1 người."
+       },
+       {
+        "at": 1270,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Phòng của ta · Không gặp ai."
+       },
+       {
+        "at": 1334,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1437,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1558,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1652,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1692,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1704,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1795,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1855,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1892,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1954,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2057,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2168,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2179,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2278,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2322,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2384,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2484,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2495,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2589,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2706,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2809,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2906,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2997,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3008,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3052,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3123,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3134,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3226,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6613,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6624,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6636,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6647,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6658,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8061,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8072,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8560,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9319,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9330,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9341,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9352,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10563,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10574,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10757,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10768,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10779,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10789,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10800,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10811,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13658,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13669,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14217,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14229,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14408,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14419,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14430,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14441,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 16022,
+        "lvl": 3,
+        "layer": "#kveil",
+        "title": ""
+       },
+       {
+        "at": 16218,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 16272,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 16432,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 16443,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 16454,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 18103,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 18759,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 18770,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1326,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1336,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1469,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1481,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1493,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1515,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Có người đến"
+       },
+       {
+        "at": 1763,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1774,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2450,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2944,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2955,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3133,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3147,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3160,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3174,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3188,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3201,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4562,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4573,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6016,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6241,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6351,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6362,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6373,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6384,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6396,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7583,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8445,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8735,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8746,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8757,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8768,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8958,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8969,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9343,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9355,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9366,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11799,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11811,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11822,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11834,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14061,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       }
+      ],
+      "slice": null,
+      "mgBackN": 73,
+      "mgBackQuitN": 0,
+      "builds": [
+       {
+        "s": "166bd0a3",
+        "b": "ab73feec1114",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "166bd0a3",
+       "b": "ab73feec1114",
+       "t": "2026-11-28T07:32Z",
+       "at": "2026-11-28T09:12:31.479Z"
+      },
+      "pinUrl": "http://127.0.0.1:8892/",
+      "build": {
+       "s": "166bd0a3",
+       "b": "ab73feec1114",
+       "t": "2026-11-28T07:32Z"
+      },
+      "areaTaps": 1599,
+      "consoleErrN": 1176,
+      "ident": {
+       "name": "Đoan Mộc Thanh Uyển",
+       "org": "Công chúa Phù Tang hòa thân",
+       "born": -17,
+       "at": 1
+      },
+      "twoTap": {
+       "hand": 771,
+       "plaque": 26,
+       "chosen": 783,
+       "liftOnly": 0,
+       "chipFail": 2,
+       "chipNoFx": 10,
+       "reLaid": 1,
+       "oneTap": 1,
+       "closeNoFx": 6,
+       "noLift": 1
+      },
+      "nextNoTurn": 508,
+      "dlgClose": 690,
+      "infoTaps": 799,
+      "dlgScroll": 383,
+      "scrolls": 397,
+      "loops": 5,
+      "cardWay": 3,
+      "kresTaps": 263,
+      "bareCovered": 419,
+      "bareCoveredBy": {
+       "not on the layer scanned": 401,
+       "top changed div.kbk-cv → div#coopfz.modal.kpscene": 1,
+       "div.kscrv-l over button.opt.ka.kart": 1,
+       "div.kscrv-l over section#panel.panel.kpane.kpfr": 1,
+       "div.kne.kne-beat over section#panel.panel.kpane": 2,
+       "top changed div.kscrv-l → div.kne.kne-beat": 4,
+       "div.kne.kne-beat over button.opt.ka.kart": 1,
+       "div.kscrv-l over button.mspot.sm": 1,
+       "moving button.tok.fig.j59sel": 2,
+       "top changed div#klife.modal.kpscene.kload → div#mb.body": 1,
+       "div.kne.kne-beat over section#panel.panel.kpane.kpfr": 1,
+       "b.kdt1 over section#panel.panel.kpane": 3
+      },
+      "skipLayerTaps": 322,
+      "trueReload": {
+       "buoi": 38,
+       "clock": "1.3.0.1",
+       "at": "2026-11-28T09:32:10.481Z",
+       "after": "1.3.0.1"
+      },
+      "offSkip": 193,
+      "offSkipLog": [
+       "39 · .kscn «» · Vấn an mẫu hậu · Rất vững · Tốn 1 khắc",
+       "39 · .kscn «» · Cùng mẫu hậu may áo cưới · Rất vững · Tố",
+       "276 · .kfoc «» · Thêm cung nữ · Tốn Bạc 20",
+       "276 · .kfoc «» · Thêm thái giám · Tốn Bạc 20",
+       "437 · .kfoc «» · Cài người vào cung khác · Tốn Bạc 40 · 2",
+       "437 · .kfoc «» · Trò chuyện với cung nữ · Tốn 1 khắc",
+       "438 · .kfoc «» · Đổi việc phòng bị · Tốn 1 khắc",
+       "438 · .kfoc «» · Dò la tin tức · Tốn 1 khắc",
+       "659 · .kfoc «» · Giao việc phòng bị · Tốn 1 khắc",
+       "659 · .kfoc «» · Thôi làm cung nữ thân cận",
+       "678 · .kfoc «» · Chọn làm cung nữ thân cận · Tốn Bạc 30"
+      ],
+      "peerRejoin": 5,
+      "skipCoverTaps": 67,
+      "mgQuickSkipped": 422,
+      "mgReady": 88,
+      "mgMiss": 221,
+      "boards": [
+       {
+        "at": 3258,
+        "buoi": 265,
+        "kind": "dan",
+        "layer": "#kg82",
+        "moves": 16,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 21,
+        "res": "2/10 raw 5.20",
+        "raw": 5.199999999999998
+       },
+       {
+        "at": 3692,
+        "buoi": 292,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 10,
+        "area": 0,
+        "drags": 0,
+        "holds": 10,
+        "btns": 0,
+        "s": 22,
+        "res": "8/10 raw 8.14",
+        "raw": 8.140820322262313
+       },
+       {
+        "at": 3789,
+        "buoi": 296,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 11,
+        "area": 0,
+        "drags": 0,
+        "holds": 11,
+        "btns": 0,
+        "s": 23,
+        "res": "8/10 raw 8.23",
+        "raw": 8.232965162531684
+       },
+       {
+        "at": 3893,
+        "buoi": 300,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 3,
+        "area": 0,
+        "drags": 0,
+        "holds": 3,
+        "btns": 0,
+        "s": 22,
+        "res": "3/10 raw 2.43",
+        "raw": 2.42679835768802
+       },
+       {
+        "at": 4055,
+        "buoi": 304,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 24,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 40,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 4251,
+        "buoi": 308,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 15,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 55,
+        "res": "6/10 raw 6.67",
+        "raw": 6.666666666666667
+       },
+       {
+        "at": 4364,
+        "buoi": 312,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 10,
+        "area": 0,
+        "drags": 0,
+        "holds": 10,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 8.02",
+        "raw": 8.02330994703943
+       },
+       {
+        "at": 4752,
+        "buoi": 328,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 8,
+        "area": 0,
+        "drags": 0,
+        "holds": 8,
+        "btns": 0,
+        "s": 22,
+        "res": "9/10 raw 6.81",
+        "raw": 6.8070052115021475
+       },
+       {
+        "at": 4874,
+        "buoi": 332,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 24,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 39,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 4953,
+        "buoi": 336,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 24,
+        "area": 1,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 30,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 5189,
+        "buoi": 344,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 24,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 41,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 5387,
+        "buoi": 356,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 31,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 5458,
+        "buoi": 360,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 12,
+        "area": 0,
+        "drags": 0,
+        "holds": 12,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 9.51",
+        "raw": 9.510854976809638
+       },
+       {
+        "at": 7117,
+        "buoi": 424,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 33,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 7248,
+        "buoi": 432,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 58,
+        "area": 0,
+        "drags": 0,
+        "holds": 58,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 7361,
+        "buoi": 436,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 24,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 7471,
+        "buoi": 440,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 24,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 7640,
+        "buoi": 444,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 1,
+        "area": 0,
+        "drags": 0,
+        "holds": 1,
+        "btns": 0,
+        "s": 26,
+        "res": "1/10 raw 0.00",
+        "raw": 0
+       },
+       {
+        "at": 7926,
+        "buoi": 452,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 25,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 8267,
+        "buoi": 460,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 50,
+        "res": "1/10 raw 2.10",
+        "raw": 2.1
+       },
+       {
+        "at": 8504,
+        "buoi": 464,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 10,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 70,
+        "res": "6/10 raw 5.50",
+        "raw": 5.5
+       },
+       {
+        "at": 8720,
+        "buoi": 468,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 7,
+        "area": 0,
+        "drags": 0,
+        "holds": 7,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 8.06",
+        "raw": 8.058202322259508
+       },
+       {
+        "at": 9029,
+        "buoi": 472,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 7,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 57,
+        "res": "4/10 raw 3.00",
+        "raw": 3
+       },
+       {
+        "at": 9282,
+        "buoi": 480,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 32,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 9458,
+        "buoi": 484,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 32,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 9526,
+        "buoi": 486,
+        "kind": "td_dung",
+        "layer": "#kg82",
+        "moves": 23,
+        "area": 0,
+        "drags": 0,
+        "holds": 23,
+        "btns": 0,
+        "s": 21,
+        "res": "7/10 raw 6.81",
+        "raw": 6.808174999998904
+       },
+       {
+        "at": 10533,
+        "buoi": 516,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 9,
+        "area": 0,
+        "drags": 0,
+        "holds": 9,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 9.62",
+        "raw": 9.616145082922403
+       },
+       {
+        "at": 10735,
+        "buoi": 520,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 35,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 11053,
+        "buoi": 532,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 10,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 49,
+        "res": "5/10 raw 4.50",
+        "raw": 4.5
+       },
+       {
+        "at": 11373,
+        "buoi": 540,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 2,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 43,
+        "res": "2/10 raw 0.90",
+        "raw": 0.9
+       },
+       {
+        "at": 11799,
+        "buoi": 548,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 3,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 64,
+        "res": "4/10 raw 1.57",
+        "raw": 1.5666666666666664
+       },
+       {
+        "at": 11975,
+        "buoi": 553,
+        "kind": "co",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 7,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 12256,
+        "buoi": 560,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 35,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 12453,
+        "buoi": 564,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 10,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 68,
+        "res": "6/10 raw 4.20",
+        "raw": 4.2
+       },
+       {
+        "at": 13317,
+        "buoi": 592,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 12,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 61,
+        "res": "9/10 raw 5.67",
+        "raw": 5.666666666666666
+       },
+       {
+        "at": 13619,
+        "buoi": 600,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 33,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 13865,
+        "buoi": 604,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 14,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 72,
+        "res": "9/10 raw 6.83",
+        "raw": 6.833333333333333
+       },
+       {
+        "at": 14191,
+        "buoi": 616,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 32,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 14374,
+        "buoi": 624,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 32,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 14816,
+        "buoi": 636,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 23,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 42,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 14951,
+        "buoi": 640,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 24,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 16534,
+        "buoi": 700,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 33,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 16640,
+        "buoi": 704,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 35,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 16765,
+        "buoi": 708,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 34,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 17138,
+        "buoi": 720,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 8,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 52,
+        "res": "4/10 raw 3.60",
+        "raw": 3.6
+       },
+       {
+        "at": 17566,
+        "buoi": 732,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 12,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 57,
+        "res": "7/10 raw 5.83",
+        "raw": 5.833333333333333
+       },
+       {
+        "at": 17904,
+        "buoi": 738,
+        "kind": "td_dung",
+        "layer": "#kg82",
+        "moves": 18,
+        "area": 0,
+        "drags": 0,
+        "holds": 18,
+        "btns": 0,
+        "s": 21,
+        "res": "8/10 raw 8.07",
+        "raw": 8.066349999999995
+       },
+       {
+        "at": 18303,
+        "buoi": 752,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 17,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 49,
+        "res": "10/10 raw 9.00",
+        "raw": 9
+       },
+       {
+        "at": 18604,
+        "buoi": 760,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 31,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 18684,
+        "buoi": 764,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 27,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 482,
+        "buoi": 783,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 37,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 520,
+        "buoi": 784,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 55,
+        "area": 0,
+        "drags": 0,
+        "holds": 55,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 826,
+        "buoi": 792,
+        "kind": "co",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 7,
+        "res": "9/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 1014,
+        "buoi": 795,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 25,
+        "area": 0,
+        "drags": 0,
+        "holds": 25,
+        "btns": 0,
+        "s": 29,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 1281,
+        "buoi": 803,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 32,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 1619,
+        "buoi": 811,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 32,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 1724,
+        "buoi": 815,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 36,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 2723,
+        "buoi": 847,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 16,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 74,
+        "res": "9/10 raw 8.50",
+        "raw": 8.5
+       },
+       {
+        "at": 2822,
+        "buoi": 848,
+        "kind": "td_dung",
+        "layer": "#kg82",
+        "moves": 15,
+        "area": 0,
+        "drags": 0,
+        "holds": 15,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 9.76",
+        "raw": 9.757483333333356
+       },
+       {
+        "at": 2899,
+        "buoi": 851,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 11,
+        "area": 0,
+        "drags": 0,
+        "holds": 11,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 8.47",
+        "raw": 8.472503883784391
+       },
+       {
+        "at": 4125,
+        "buoi": 887,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 0,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 9,
+        "res": "3/10 raw 1.52",
+        "raw": 1.524390243902439
+       },
+       {
+        "at": 4470,
+        "buoi": 899,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 30,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 4844,
+        "buoi": 911,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 9,
+        "area": 0,
+        "drags": 0,
+        "holds": 9,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 8.82",
+        "raw": 8.818933443571916
+       },
+       {
+        "at": 5210,
+        "buoi": 923,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 13,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 71,
+        "res": "6/10 raw 6.03",
+        "raw": 6.033333333333333
+       },
+       {
+        "at": 5679,
+        "buoi": 931,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 12,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 68,
+        "res": "7/10 raw 6.10",
+        "raw": 6.1
+       },
+       {
+        "at": 5826,
+        "buoi": 935,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 33,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 5996,
+        "buoi": 943,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 7,
+        "area": 0,
+        "drags": 0,
+        "holds": 7,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 9.19",
+        "raw": 9.189661547849703
+       },
+       {
+        "at": 6846,
+        "buoi": 965,
+        "kind": "td_cong",
+        "layer": "#kg82",
+        "moves": 65,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 41,
+        "res": "9/10 raw 9.45",
+        "raw": 9.453623188405798
+       },
+       {
+        "at": 7344,
+        "buoi": 984,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 27,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 7866,
+        "buoi": 996,
+        "kind": "td_cong",
+        "layer": "#kg82",
+        "moves": 61,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 35,
+        "res": "10/10 raw 9.83",
+        "raw": 9.833333333333334
+       },
+       {
+        "at": 8264,
+        "buoi": 1012,
+        "kind": "td_ngon",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 5,
+        "btns": 0,
+        "s": 21,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 9896,
+        "buoi": 1056,
+        "kind": "co",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 13,
+        "res": "9/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 14612,
+        "buoi": 1180,
+        "kind": "dan",
+        "layer": "#kg82",
+        "moves": 18,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 21,
+        "res": "3/10 raw 5.60",
+        "raw": 5.599999999999999
+       }
+      ],
+      "boardN": 73,
+      "mgPeekTaps": 1232,
+      "boardTaps": 1232,
+      "mgBackWhy": [
+       {
+        "at": 12469,
+        "buoi": 564,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 13327,
+        "buoi": 592,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 13620,
+        "buoi": 600,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 13883,
+        "buoi": 604,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14194,
+        "buoi": 616,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14375,
+        "buoi": 624,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14819,
+        "buoi": 636,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14951,
+        "buoi": 640,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 16535,
+        "buoi": 700,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 16643,
+        "buoi": 704,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 16767,
+        "buoi": 708,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 17149,
+        "buoi": 720,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 17574,
+        "buoi": 732,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 17904,
+        "buoi": 738,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 18313,
+        "buoi": 752,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 18605,
+        "buoi": 760,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 18686,
+        "buoi": 764,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 484,
+        "buoi": 783,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 529,
+        "buoi": 784,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại",
+         "✕",
+         "✕",
+         "✕"
+        ]
+       },
+       {
+        "at": 855,
+        "buoi": 792,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại",
+         "✕",
+         "✕",
+         "✕"
+        ]
+       },
+       {
+        "at": 1020,
+        "buoi": 795,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 1282,
+        "buoi": 803,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 1624,
+        "buoi": 811,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 1724,
+        "buoi": 815,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 2744,
+        "buoi": 847,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 2822,
+        "buoi": 848,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 2900,
+        "buoi": 851,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 4133,
+        "buoi": 887,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 4471,
+        "buoi": 899,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 4846,
+        "buoi": 911,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 5223,
+        "buoi": 923,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 5690,
+        "buoi": 931,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 5828,
+        "buoi": 935,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 5997,
+        "buoi": 943,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 6846,
+        "buoi": 965,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 7376,
+        "buoi": 984,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại",
+         "✕",
+         "✕",
+         "✕"
+        ]
+       },
+       {
+        "at": 7866,
+        "buoi": 996,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 8264,
+        "buoi": 1012,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 9902,
+        "buoi": 1056,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14612,
+        "buoi": 1180,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       }
+      ],
+      "kfocVisits": 52,
+      "closeOwnLayer": 11,
+      "dressPut": 102,
+      "reLaidLog": [
+       "396 · page «Khải Tường cung · Nhã Vận hiên» · Dò la tin tức · Tốn 1 khắc"
+      ],
+      "deadChecks": 6,
+      "deadCheckMs": 36360,
+      "deadCheckDefer": 4,
+      "noHitScroll": 1,
+      "oneTapLog": [
+       "488 · Khó lườngChặn ngự giáTốnkhôngThànhdựa và · S moved frame changed"
+      ],
+      "closeNoFxLog": [
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 439863:-91284694→439863:-91284694 screen .kfoc «»",
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 574825:-937439723→574825:-937439723 screen .kfoc «»",
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 566251:-2144442170→566251:-2144442170 screen .kfoc «»",
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 602338:2025683177→602338:2025683177 screen .kfoc «»",
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 608679:1957987306→608679:1957987306 screen .kfoc «»",
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 619509:1756926574→619509:1756926574 screen .kfoc «»"
+      ],
+      "backdropTaps": 2,
+      "taps0": 0,
+      "resumed": [
+       {
+        "at": "2026-11-28T14:26:40.091Z",
+        "buoi": 770,
+        "from": "2026-11-28T14:25:33.036Z"
+       }
+      ],
+      "resumeRestore": [
+       {
+        "at": "2026-11-28T14:26:49.375Z",
+        "origin": "http://127.0.0.1:8892",
+        "from": "http://127.0.0.1:8892",
+        "want": 0,
+        "got": 0,
+        "keys": 36
+       }
+      ]
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "stuck|no-clock loop: 150 taps without a clock step on page «Phòng của ta · Không gặp ai.»",
+       "type": "stuck",
+       "msg": "no-clock loop: 150 taps without a clock step on page «Phòng của ta · Không gặp ai.»",
+       "n": 4,
+       "at": 190,
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/loop-1.png",
+       "dump": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/loop-1-dump.json",
+       "S": {
+        "dead": false,
+        "y": 1,
+        "t": 0,
+        "w": 0,
+        "b": 0,
+        "age": 18,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       },
+       "buttons": [
+        "Ô lưu",
+        "Xem bản thân",
+        "Sắc47Tài71Tâm cơ28Đức30Danh12Hòa ước64",
+        "Bạc60Sức90/100",
+        "Buổi sáng, còn 0 khắc",
+        "Ngày lên đườngcòn 22 tháng",
+        "hoa đào bay",
+        "Tâm trạngBình thản-3",
+        "Về phòng",
+        "Hảo hữu của ta: Đang bận",
+        "Chọn chính mình",
+        "Lịch tháng"
+       ],
+       "trace": [
+        ".mapsc «Danh sách»",
+        "page «Phòng của ta · Không gặp ai.» «Chọn chính mình»",
+        "page «Phòng của ta · Không gặp ai.» «Bạc60Sức90/100»",
+        ".dlg «Bạc» «»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        ".dlg «Bạc» «»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        ".dlg «Bạc» «»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        ".dlg «Bạc» «»",
+        ".dlg «Tâm trạng · Ta» «Lui»",
+        ".dlg «Bạc» «Lui»",
+        "page «Phòng của ta · Không gặp ai.» «Bạc60Sức90/100»",
+        ".dlg «Bạc» «Lui»",
+        "page «Phòng của ta · Không gặp ai.» «Ngày lên đườngcòn 22 tháng»",
+        "page «Phòng của ta · Không gặp ai.» «Buổi sáng, còn 0 khắc»",
+        ".dlg «sáng · còn» «Lui»",
+        "page «Phòng của ta · Không gặp ai.» «Lịch tháng»",
+        ".dlg «Lịch tháng» «ngày 15: Nguyệt tín»",
+        ".dlg «Lịch tháng» «Lui»"
+       ],
+       "next": {
+        "dis": true,
+        "q": 0,
+        "mg": false,
+        "qt": [],
+        "t": "Chờ hảo hữu…"
+       }
+      },
+      {
+       "k": "game|softlock: «Chờ hảo hữu…» disabled with no dialog on screen (dialog queue Q=0: )",
+       "type": "game",
+       "msg": "softlock: «Chờ hảo hữu…» disabled with no dialog on screen (dialog queue Q=0: )",
+       "n": 4,
+       "at": 190,
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/loop-1.png",
+       "S": {
+        "dead": false,
+        "y": 1,
+        "t": 0,
+        "w": 0,
+        "b": 0,
+        "age": 18,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "stuck|no-clock loop: 150 taps without a clock step on .dlg «Danh hiệu»",
+       "type": "stuck",
+       "msg": "no-clock loop: 150 taps without a clock step on .dlg «Danh hiệu»",
+       "n": 1,
+       "at": 600,
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/loop-4.png",
+       "dump": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/loop-4-dump.json",
+       "S": {
+        "dead": false,
+        "y": 1,
+        "t": 0,
+        "w": 0,
+        "b": 0,
+        "age": 18,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       },
+       "buttons": [
+        "Lui",
+        "Mục tiêu",
+        "Danh hiệu 0/37",
+        "Thiên mệnh"
+       ],
+       "trace": [
+        "page «Phòng của ta · Không gặp ai.» «1Người hầu»",
+        ".kscn «Lui»",
+        "page «Phòng của ta · Không gặp ai.» «Tài nghệ»",
+        "page «Phòng của ta · Không gặp ai.» «ⓘ Bảng tài nghệ»",
+        ".dlg «Bảng tài nghệ» «Đã xemTốnkhôngĐượckhôngGợi ýkhông được mất gì!»",
+        "page «Phòng của ta · Không gặp ai.» «Xem đủ trong Sổ ghi»",
+        "page «Phòng của ta · Không gặp ai.» «Tư trang»",
+        "page «Phòng của ta · Không gặp ai.» «1Người hầu»",
+        ".kscn «Lui»",
+        "page «Phòng của ta · Không gặp ai.» «hoa đào bay»",
+        "page «Phòng của ta · Không gặp ai.» «Bạc50Sức90/100»",
+        ".dlg «Bạc» «Lui»",
+        "page «Phòng của ta · Không gặp ai.» «3Vương tộc»",
+        "page «Phòng của ta · Không gặp ai.» «Mục tiêu chương»",
+        ".dlg «Chương 1 · Chờ ngày hòa thân» «Mục tiêu»",
+        ".dlg «Chương 1 · Chờ ngày hòa thân» «Mục tiêu»",
+        ".dlg «Chương 1 · Chờ ngày hòa thân» «Danh hiệu 0/37»",
+        ".dlg «Danh hiệu» «Thiên mệnh»",
+        ".dlg «Thiên mệnh» «Thiên mệnh»",
+        ".dlg «Thiên mệnh» «Danh hiệu 0/37»"
+       ],
+       "next": {
+        "dis": true,
+        "q": 1,
+        "mg": false,
+        "qt": [
+         "Danh hiệu"
+        ],
+        "t": "Chờ hảo hữu…"
+       }
+      },
+      {
+       "k": "coop|friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "type": "coop",
+       "msg": "friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "n": 5,
+       "at": 1270
+      },
+      {
+       "k": "game|two-tap plaque «Thôi làm cung nữ thân cận»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Thôi làm cung nữ thân cận»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 3,
+       "at": 3754,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "game|two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 6,
+       "at": 15224,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "game|two-tap hand «Không cược, chỉ xemTốnkhôngĐượckhôngGợi »: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "type": "game",
+       "msg": "two-tap hand «Không cược, chỉ xemTốnkhôngĐượckhôngGợi »: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "n": 1,
+       "at": 16549,
+       "screen": ".dlg «Tết Nguyên tiêu · Đặt cược»",
+       "S": "443918:-688319743",
+       "frame": "VIỆC Tết Nguyên tiêu · Đặt cược Tết Nguyên tiêu Hồ Thái Dịch còn lớp băng mỏng; thị vệ kéo xe trượt chở đèn đua nhau, các cung đặt cược xe nào về trước. Đội Kiện Duệ: phong độ tốt · đội Hộ Quân: phong"
+      },
+      {
+       "k": "harness|RESUME: NO SAVE IN CKPT — the ckpt holds no game save (hclh-save-*), the resume cannot reopen the same life",
+       "type": "harness",
+       "msg": "RESUME: NO SAVE IN CKPT — the ckpt holds no game save (hclh-save-*), the resume cannot reopen the same life",
+       "n": 1,
+       "at": 9,
+       "S": null
+      },
+      {
+       "k": "game|two-tap plaque «Giao việc phòng bị · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Giao việc phòng bị · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 1,
+       "at": 11619,
+       "screen": ".kfoc «»"
+      },
+      {
+       "type": "harness",
+       "msg": "runner error: page.waitForTimeout: Target page, context or browser has been closed",
+       "n": 1
+      }
+     ],
+     "dead": [
+      {
+       "k": "DEAD BUTTON",
+       "screen": ".kfoc",
+       "label": "Thôi làm cung nữ thân cận › Chọn",
+       "cover": "div#mb.body",
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/dead-ipad-1795864547187.png",
+       "dev": "ipad",
+       "at": 7401,
+       "S": {
+        "dead": false,
+        "y": 4,
+        "t": 36,
+        "w": 1,
+        "b": 0,
+        "age": 21,
+        "rank": 1,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "DEAD BUTTON",
+       "screen": "#kveil",
+       "label": "Tai mắt3",
+       "cover": "div#mb.body",
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/dead-ipad-1795885400665.png",
+       "dev": "ipad",
+       "at": 9401,
+       "S": {
+        "dead": false,
+        "y": 8,
+        "t": 87,
+        "w": 0,
+        "b": 0,
+        "age": 25,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "DEAD BUTTON",
+       "screen": "#kveil",
+       "label": "Ân tình (đêm)0",
+       "cover": "div#mb.body",
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/dead-ipad-1795885401124.png",
+       "dev": "ipad",
+       "at": 9401,
+       "S": {
+        "dead": false,
+        "y": 8,
+        "t": 87,
+        "w": 0,
+        "b": 0,
+        "age": 25,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "DEAD BUTTON",
+       "screen": "#kveil",
+       "label": "Bổng lộcsau 3 tuần",
+       "cover": "div#mb.body",
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/dead-ipad-1795885402631.png",
+       "dev": "ipad",
+       "at": 9403,
+       "S": {
+        "dead": false,
+        "y": 8,
+        "t": 87,
+        "w": 0,
+        "b": 0,
+        "age": 25,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "DEAD BUTTON",
+       "screen": "#kveil",
+       "label": "Nguy hiểm chung16",
+       "cover": "div#mb.body",
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/dead-ipad-1795885403843.png",
+       "dev": "ipad",
+       "at": 9404,
+       "S": {
+        "dead": false,
+        "y": 8,
+        "t": 87,
+        "w": 0,
+        "b": 0,
+        "age": 25,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "DEAD BUTTON",
+       "screen": "#kveil",
+       "label": "Mệnh truyệnViệc nhờSổ ghiCon gái Tể tướng 0/16Con ",
+       "cover": "div#mb.body",
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/dead-ipad-1795885404974.png",
+       "dev": "ipad",
+       "at": 9405,
+       "S": {
+        "dead": false,
+        "y": 8,
+        "t": 87,
+        "w": 0,
+        "b": 0,
+        "age": 25,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "DEAD BUTTON",
+       "screen": "#kveil",
+       "label": "Mệnh truyện",
+       "cover": "span.kptitle in #modal",
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/dead-ipad-1795885406403.png",
+       "dev": "ipad",
+       "at": 9407,
+       "S": {
+        "dead": false,
+        "y": 8,
+        "t": 87,
+        "w": 0,
+        "b": 0,
+        "age": 25,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "DEAD BUTTON",
+       "screen": "#kveil",
+       "label": "Việc nhờ",
+       "cover": "div#mb.body",
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/dead-ipad-1795885407631.png",
+       "dev": "ipad",
+       "at": 9408,
+       "S": {
+        "dead": false,
+        "y": 8,
+        "t": 87,
+        "w": 0,
+        "b": 0,
+        "age": 25,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "DEAD BUTTON",
+       "screen": "#kveil",
+       "label": "Sổ ghi",
+       "cover": "div#mb.body",
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/dead-ipad-1795885408917.png",
+       "dev": "ipad",
+       "at": 9409,
+       "S": {
+        "dead": false,
+        "y": 8,
+        "t": 87,
+        "w": 0,
+        "b": 0,
+        "age": 25,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "DEAD BUTTON",
+       "screen": "#kveil",
+       "label": "Con gái Tể tướng 0/16",
+       "cover": "span.kft in #mb",
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/dead-ipad-1795885410438.png",
+       "dev": "ipad",
+       "at": 9411,
+       "S": {
+        "dead": false,
+        "y": 8,
+        "t": 87,
+        "w": 0,
+        "b": 0,
+        "age": 25,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "DEAD BUTTON",
+       "screen": "#kveil",
+       "label": "Con gái Đại tướng quân 0/16",
+       "cover": "span.kft in #mb",
+       "shot": "/home/user/wt/out-coop1j-f/shots-coop-rt-flight2-coop1j-f-host-k1/dead-ipad-1795885411955.png",
+       "dev": "ipad",
+       "at": 9412,
+       "S": {
+        "dead": false,
+        "y": 8,
+        "t": 87,
+        "w": 0,
+        "b": 0,
+        "age": 25,
+        "rank": 0,
+        "name": "Đoan Mộc Thanh Uyển",
+        "org": "Công chúa Phù Tang hòa thân",
+        "kend": "",
+        "fate": ""
+       }
+      }
+     ],
+     "buoi": 1204,
+     "saves": [
+      {
+       "buoi": 50,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 100,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 150,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 200,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 250,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 300,
+       "year": 3,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 350,
+       "year": 3,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 400,
+       "year": 3,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 450,
+       "year": 4,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 500,
+       "year": 4,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 550,
+       "year": 4,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 600,
+       "year": 5,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 650,
+       "year": 5,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 700,
+       "year": 6,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 750,
+       "year": 6,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 771,
+       "year": 6,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 821,
+       "year": 6,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 871,
+       "year": 7,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 921,
+       "year": 7,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 971,
+       "year": 7,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 1021,
+       "year": 8,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 1071,
+       "year": 8,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 1121,
+       "year": 8,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 1171,
+       "year": 9,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      }
+     ]
+    }
+   ],
+   "partial": false,
+   "bugs": [
+    {
+     "type": "harness",
+     "msg": "browserContext.close: Target page, context or browser has been closed"
+    }
+   ]
+  }
+ ]
+}
