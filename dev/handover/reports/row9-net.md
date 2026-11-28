@@ -98,3 +98,84 @@ Not run (FAIL already decided): oldsave-r1, coop-e2e (worker: same FAIL on LIVE,
    Above the plateau only one-off events help (paced to dm.min), so the road is effectively closed. Fix: a mark above than2 may move with her nết but never above what that archetype can hold (e.g. cap netAt at the archetype's gift plateau minus a margin, one BAL key), + a row9-net check «every netAt mark ≤ plateau for all 5 archetypes».
 4. **Law 11 family not complete: the Hoàng hậu's regard gates are still typed / BAL copies** (she holds a pool nết via queenP(); row 9 = «every NPC's nết must change her thresholds»): j19:102 `S.hh>20 / <-20`, j2:171 `S.hh<BAL.ag.cx.hhShield.min`, j25:129 + j8:585 `p.hh<=-40`, j8:496 `p.hh>BAL.hiOppHh`, j8:586 `p.hh>=50`, jagacts:75/76 `BAL.ag.hh.confHh / rewardHh`, jpet:140 `p.hh>=60`, jreign:143 `S.hh>=15`, jbal qBlockHh −40 (≈11 sites). Same treatment as th: `netTh(queenP(),key)` (base when no Hoàng hậu), an hh-scan like th-scan = 0, before/after table. (Emperor Sủng stays with row 7 favK — not counted.)
 Nit (not blocking): netThCross has no hysteresis — regard wobbling around her «than» level (gift up / monthly cooling down) can repeat the warm line; consider a gap before re-arming.
+
+## r3 (B FIXER ROW 9 nết r2, session_01N1tNP6wtqPU4fRJgcjfXRP, 28/11) — the 4 BIG rv FAIL items fixed as whole families
+PRIORITY #1 CHECK: brief b-row9-net.md + this report (incl. «## REVIEW») read in full; git grep LIVE 42b55b80 + review/row9-net-r2 cfa630d1: `hhThEase|hhThNeed|netHh|thHold|atGap` = 0 hits before this job (nothing to reuse); BAL.trong.thGiftCap/Span (jtrong) and spTop (jstatpace) reused as the plateau source; queenP() reused as the Hoàng hậu holder. KIT CHECK: no UI part touched (texts only: needs print the rule's own level).
+Branch **review/row9-net-r3** head **bbc8b739bcef963cf4574dc7a6cd73d088acb74d** from review/row9-net-r2 cfa630d1 + LIVE 42b55b80 merged (only built index.html / sw.js conflicted → rebuilt). START_CTX ≈ 3 %.
+
+### FAIL 1 — «Dễ» easing (jdiff knob on a deleted key)
+- New ONE knob `BAL.hhThEase` (jbal, Vừa 0) and ONE function `hhThNeed(son,hieu)` (jbal) = her need (son: netTh("th","than2"); no son: netAt(…hhThNoSon / Hiếu thảo, rank 6)) − hhThEase. hhNeed (→ promoReqP / candOK) and both «Ngôi Hoàng hậu» prints (j6 story tab, jtabs KIT_GLOSS) read hhThNeed — no second formula left.
+- jdiff Dễ: `hhTh:[1,-5]` → `hhThEase:[1,5]` (Dễ −5 on the need, as LIVE's Dễ −5 on hhTh; now on both son / no-son needs).
+- row9-net (9): Vừa son 65 / no son 84 → Dễ 60 / 79, back to Vừa 65 / 84 (Quyền uy).
+
+### FAIL 2 — readers of deleted keys (dev/build + dev/test + dev/measure + dev/tools)
+| file | read (r2) | now |
+|---|---|---|
+| test/title-bal.js ×4 | BAL.dh.cond.th.v (crash) | netTh("th","than2") (= jdh dhThMonth) |
+| test/title-parity.js ×3 | BAL.dh.cond.th.v (crash) | netTh("th","than2") |
+| test/npc-purpose-g1d.test.js | BAL.ag.why.job.th (FAIL 3a) | netTh("th","than") (= jagwhy1 ladyJob) |
+| test/ag-all.test.js F5 ×4 | BAL.ag.th.fondTh | netTh("th","than") (= jagacts fond) |
+| test/stat-pace.js | BAL.ag.hh.rewardHh (deleted in r3) | the hardest Hoàng hậu «than2» over every nết (80) |
+| test/pace-speed.js ×7, test/promo-build.js ×4 | BAL.qBlockHh (deleted in r3) | netThK(hhHolder(),"ghet","deep") |
+| build/jdiff.js | hhTh knob | hhThEase (FAIL 1) |
+row9-net now scans every .js/.py/.sh under dev/build + dev/test + dev/measure + dev/tools (comments stripped; docs = history) for every deleted key: **0 readers**. title-bal PASS · title-parity PASS · npc-purpose-g1d PASS ×3 (LIVE: check 2 flaky, FAIL 2 of 3 runs on LIVE too — not this branch) · ag-all PASS.
+
+### FAIL 3 — every Thái hậu road reachable (law 5 / playability)
+- The plateau has two sources, both already in BAL: her gift gains end at A.cap + BAL.trong.thGiftCap + thGiftSpan (jtrong trThDeed; TH_ARCH cap) and the stat pace stops a rise at spTop("th",rank) (jstatpace). `netAt("th",key,v,rk)` is now capped at `thHold(rk)` = min(gift end, spTop at the rank the mark is asked) − **BAL.net.atGap 8**, never below her own «key» level. Callers pass their rank: hh seat RANKS.length−2 (6), kỳ lân kyRk (4), cmood thHi S.rank, j83 thWant spRk(v).
+- Measured (row9-net (8), real trThDeed + apply/stat pace + monthly cooling 1, 3 un-repeated +10 gifts a week, 2 years):
+| archetype | plateau r6 / r4 | no son (r2 → r3) | + Hiếu thảo | kyTh (r4) |
+|---|---|---|---|---|
+| Từ ái | 97 / 85 | 70 → 70 | 60 → 60 | 75 → 75 |
+| Nghiêm khắc | 88 / 85 | 80 → 80 | 70 → 70 | 85 → **77** |
+| Đa nghi | 85 / 85 | **88 ✗ → 77** | 78 → 77 | **93 ✗ → 77** |
+| Quyền uy | 92 / 85 | **95 ✗ → 84** | 85 → 84 | **100 ✗ → 77** |
+| Sùng Phật | 95 / 85 | 80 → 80 | 70 → 70 | 85 → **77** |
+  Every road need ≤ plateau − 4 at its rank and reached in the best-case run (weeks 3–5). (kyTh 85 at rank 4 was AT the rank-4 plateau 85 already on LIVE for Nghiêm khắc / Sùng Phật — fixed with the family.)
+
+### FAIL 4 — Hoàng hậu regard gates (law 4 / 11)
+- jnet: `hhHolder()` (the reigning NPC Hoàng hậu; none / the player → base) and `netHh(key)` = netTh(hhHolder(),key); NPC-side gates use netTh(q,..) of the Hoàng hậu in scope; new share BAL.net.thK.deep 1.33 (4/3 of her «ghet» = −40 at base, the old −40 copies).
+- th-scan.py now scans the Hoàng hậu too (second TOTAL line; nested-paren aware, a local set from her level on the line is not a copy):
+| site | LIVE 42b55b80 | r3 |
+|---|---|---|
+| j19:102 status colour | S.hh<-20 / >20 | ≤ netHh("ghet") / ≥ netHh("than") |
+| j2:174 Xin Hoàng hậu che chở (+ printed need) | BAL.ag.cx.hhShield.min 20 | netHh("than") |
+| jagacts:34 same act, NPC side | X.hhShield.min | netTh(q,"than") |
+| jagacts:75 / j8:585 seize jewellery | BAL.ag.hh.confHh −40 / typed −40 | netThK(q,"ghet","deep") |
+| jagacts:76 / j8:586 Ban thưởng | BAL.ag.hh.rewardHh 50 / typed 50 | netTh(q,"than2") |
+| j8:496 Phi+: Hoàng hậu không phản đối | BAL.hiOppHh −30 | netHh("ghet") |
+| j8:501 qBlockAt (Hoàng hậu chặn) | BAL.qBlockHh −40 | netThK(hhHolder(),"ghet","deep") (− monthly ease, unchanged) |
+| j25:129 «Hoàng hậu chặn» on the rank row | typed −40 | p.hh ≤ qBlockAt(p) (one rule with promoReqP) |
+| jpet:140 + jagwhyg2c:32 pet gift | typed 60 / B.hhMin | netAt(q,"than2",hhMin,rank,"hh") (capped at the pace stop − atGap) |
+| jreign:143 Nhờ Hoàng hậu nói giúp | typed 15 | netHh("quen") |
+| j97:52 + jrd_tt:1016 tt_mat rare endings | AR/RR(..).bar 40 | netHh("than") (load-time x text in words, like r1's Thái hậu ones) |
+| **total (th-scan Hoàng hậu)** | **14 + qBlockAt body = 15** | **0** |
+- 7 BAL copies deleted in place (law 14): qBlockHh, hiOppHh, ag.hh.confHh, ag.hh.rewardHh, ag.cx.hhShield.min, arc.rare.tt_mat.bar, road.rare.tt_mat_11.bar. BAL.stp.floor.hh 60 → 80 (= the hardest Hoàng hậu «than2», her Ban thưởng gate; was «jpet 60») so stat-pace keeps every hh gate reachable at every rank (same move as r1's floor.th 65).
+- row9-net (10): Ân cần Hoàng hậu «than» 20 < Kiêu ngạo 45; same S.hh 33 → «Xin Hoàng hậu che chở» open under the first, shut under the second; no NPC Hoàng hậu → base (block −40).
+- Emperor Sủng stays with row 7 favK (not counted).
+
+### Tests (r3 head, built dev/index.html; one browser process at a time)
+| gate | LIVE 42b55b80 | r3 |
+|---|---|---|
+| row9-net.js (now 109 checks: + (8) plateau ×20, (9) Dễ ×3, (10) Hoàng hậu ×4, hh-scan, deleted-key scan) | **FAIL** (8/12, test throws: no netAt / netHh) | **PASS 109/109 ×3** |
+| MUTATE atGap −20 (built) | – | **FAIL** ×6+ (Đa nghi 88 / 93, Quyền uy 95 / 100 > plateau — the rv numbers) |
+| MUTATE Dễ knob back to hhTh (built) | – | **FAIL** ×2 |
+| MUTATE hhHolder → null (built) | – | **FAIL** ×3 |
+| MUTATE jreign S.hh>=15 typed back (source) | – | th-scan Hoàng hậu **1** → row9-net FAIL |
+| th-scan (Thái hậu / Hoàng hậu) | 65 / 15 | **0 / 0** |
+| net-scan-rv | – | **0** |
+| net-build | – | PASS |
+| stat-pace (dev/index.html) | – | PASS (hh gate 80 reachable at every rank) |
+| pace-speed | – | PASS |
+| promo-build | 2 FAIL («special keeps the block», «host rule») | same 2 FAIL, same lines — pre-existing on LIVE, nothing else |
+| one-core guard / text / text-rule / bind | – | PASS ×4 |
+| title-bal · title-parity · npc-purpose-g1d · ag-all | PASS (g1d flaky 2/3 FAIL) | PASS · PASS · PASS ×3 · PASS |
+| oldsave-r1 (LIVE save → r3, 3 devices) | – | 16/16 |
+| quickcheck ALONE (`bash dev/tools/quickcheck.sh`, 2307 s) | – | CORE GATES PASS (one-core-guard · rules-one-source · kit-conform · hooks 17) · TIME-SPILL PASS · open 2540 ms · old save loads + plays a buổi · perf medians new/live render 368/409, tab 690/754, buổi 2350/2621, tasks>200 72/73; **FAIL only on «day life longTasks200 76 > day ceiling 72»** — box load: the LIVE build breaks the same ceiling in the same run (81) and in a perf re-run (live 90, new 88; medians 79/79) |
+Shots (looked at 3×): Fold 755x1000 + iPad 1180x820, Mệnh truyện → Sắc phong → Hoàng hậu, Thái hậu Quyền uy: «Chưa có hoàng tử ✕ Thái hậu phải hết lòng, thiện cảm 70 (cần 84)» (r2: 95, out of reach); 2-column iPad layout, no overflow, no cut text, no page error. CDN img/_review/row9-net-r3/ (fold-755x1000-sacphong-hh.jpg, ipad-1180x820-sacphong-hh.jpg). Not in git.
+Nit (hysteresis of netThCross) not taken: not blocking, kept out of scope (law 18).
+
+### Laws
+1 ✓ one netTh / netHh rule for her S.hh and every consort's p.hh; Dễ eases the seat for everyone (world rule) · 2/3 ✓ no option values changed · 4 ✓ th-scan 0 / 0, 0 readers of deleted keys, needs print the rule's own level · 5 ✓ every road need under what each archetype can hold, measured · 7 ✓ new x texts in words, no number / % · 9 ✓ no UI part · 11 ✓ 4 families, scans + before/after · 14 ✓ 7 more copies deleted in place · 16 ✓ nết-open rule kept · 18 ✓ nothing new.
+
+### Handover
+Done in this session; no successor needed. Re-merge: take LIVE's side, re-run `python3 dev/measure/th-scan.py dev/build` (both lines 0) + row9-net + net-build + stat-pace.
