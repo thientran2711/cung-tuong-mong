@@ -150,7 +150,7 @@ function kstgIn(dl){try{const still=typeof kitHandStill==="function"&&kitHandSti
  /* KK36 (MAIN 151 look, figure-wait family): no cap — a figure shows ONLY once its painting is decoded (a slow network never shows a half-painted
     or grey figure); a picture that fails stays hidden (kstg-nofig) */
  const dec=i=>!i.decode?Promise.resolve(i.complete&&i.naturalWidth>0):i.decode().then(()=>i.naturalWidth>0,()=>false);void cap;
- const ready=new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))).then(()=>Promise.all(ims().map(i=>dec(i).then(ok=>{if(!ok)try{i.parentNode.classList.add("kstg-nofig")}catch(e){}}))));
+ const ready=new Promise(r=>typeof kitRaf2==="function"?kitRaf2(r):requestAnimationFrame(()=>requestAnimationFrame(r))).then(()=>Promise.all(ims().map(i=>dec(i).then(ok=>{if(!ok)try{i.parentNode.classList.add("kstg-nofig")}catch(e){}}))));
  const pm=mb.querySelector(".kpmain");if(pm&&!still)pm.animate([{transform:"translateY(-14px)",opacity:0},{transform:"none",opacity:1}],{duration:KIT_STAGE.inMs[2],delay:380,easing:"ease-out",fill:"backwards"});
  ready.then(()=>{dl.__kstHold=0;try{kstgPlace(dl)}catch(e){}const F=figsNow().filter(f=>!f.classList.contains("kstg-nofig"));F.forEach(f=>f.style.visibility="");if(still)return;const [a,b]=KIT_STAGE.inMs,E="cubic-bezier(.2,.8,.3,1)";
   const bg=dl.querySelector(":scope>.kstg-bg");if(bg)bg.animate([{transform:"scale(1.05)"},{transform:"none"}],{duration:900,easing:"ease-out"});
