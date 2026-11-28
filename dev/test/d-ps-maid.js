@@ -39,7 +39,7 @@ for(let seed=1;seed<=SEEDS;seed++){
    if(tp){await p.mouse.click(tp.x,tp.y);await p.waitForTimeout(350);if(++TAPS>1500){note('STOP tap-loop',`${tag} ${ctxName}: tap-to-continue > 400`);return 'stuck'}continue}
    const kr=await p.evaluate(()=>{const e=[...document.querySelectorAll('.krbox button')].filter(x=>x.offsetParent&&!x.disabled);const sk=e.find(x=>/Bỏ qua/.test(x.innerText))||e[0];if(sk){sk.click();return true}return false});
    if(kr){await p.waitForTimeout(250);continue}
-   if(!st.vis){if(st.q>0){let s2;for(let w=0;w<14;w++){await p.waitForTimeout(250);s2=await p.evaluate(()=>({v:!document.getElementById('modal').hidden||!!document.querySelector('.krbox button'),q:Q.length}));if(s2.v||!s2.q)break}if(!s2.v&&s2.q>0){note('STOP hidden-queue',`${tag} ${ctxName}: Q=${s2.q} no dialog on screen`);await p.evaluate(()=>{Q.length=0});return 'stuck'}continue}return 'ok'}
+   if(!st.vis){if(st.q>0){let s2;for(let w=0;w<14;w++){await p.waitForTimeout(250);s2=await p.evaluate(()=>({v:!document.getElementById('modal').hidden||!!document.querySelector('.krbox button'),q:Q.length,qt:Q.map(m=>m.t||'?').join('/')}));if(s2.v||!s2.q)break}if(!s2.v&&s2.q>0){note('STOP hidden-queue',`${tag} ${ctxName}: Q=${s2.q} [${s2.qt}] no dialog on screen`);await p.evaluate(()=>{Q.length=0});return 'stuck'}continue}return 'ok'}
    if(!st.bt.length){note('STOP dead-dialog',`${tag} ${ctxName}: «${st.title}» no enabled button`);await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true});return 'stuck'}
    const n=st.bt.length;const k=(pick++)%n;const r=await clickAt('#modal button',k);
    if(!r){continue}
