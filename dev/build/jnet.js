@@ -129,4 +129,4 @@ function netThCross(){if(!S||S.thDead||S.dead)return;const v=S.th||0,th=netTh("t
  else if(st===-1){const L=NET_TH_TH.ghet;log(`Thái hậu ${tv(L,"th",L._)}.`)}}
 (function(){const a0=apply;apply=function(o){const r=a0.apply(this,arguments);try{if(o&&o.th)netThCross()}catch(e){}return r}})();
 (function(){const e0=endTurn;endTurn=function(){const r=e0.apply(this,arguments);try{netThCross()}catch(e){}return r}})();
-(function(){const a0=affAdd;affAdd=function(x,y,n){let b=null;try{if(n&&x&&y&&x!==y&&x!==S)b=aff(x,y)}catch(e){}const r=a0.apply(this,arguments);try{if(b!=null)netCross(x,y,b,aff(x,y))}catch(e){}return r}})();
+(function(){const a0=affAdd;affAdd=function(x,y,n){let b=null;try{if(!AFF_DRY&&n&&x&&y&&x!==y&&x!==S)b=aff(x,y)}catch(e){}const r=a0.apply(this,arguments);try{if(b!=null)netCross(x,y,b,aff(x,y))}catch(e){}return r}})();
