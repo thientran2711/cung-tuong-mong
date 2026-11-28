@@ -1,0 +1,1 @@
+(function(){if(typeof isKc==='function'&&isKc()||S.dead||S.out&&!/phe|cold/.test('demo.js'))return 'WAIT kc';if(S.rank<3)S.rank=3;const t=demote(S,'thất lễ trước Thái hậu');render();return 'rank='+S.rank+' '+String(t).replace(/<[^>]+>/g,'')})()

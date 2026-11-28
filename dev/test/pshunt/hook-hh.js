@@ -1,0 +1,1 @@
+(function(){if(typeof isKc==='function'&&isKc()||S.dead||S.out&&!/phe|cold/.test('hh.js'))return 'WAIT kc';let q=queenP();if(!q||q===S){q=liveRivals(true).find(x=>!x.out);q.queen=true;q.rank=6}const r=[];for(const k of ['cutpay','conf','judge']){try{r.push(k+':'+String(hhAct(q,S,k)).slice(0,80))}catch(e){r.push(k+' ERR '+e.message)}}render();return r.join(' | ')})()

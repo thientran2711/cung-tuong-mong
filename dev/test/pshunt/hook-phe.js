@@ -1,0 +1,1 @@
+(function(){if(typeof isKc==='function'&&isKc()||S.dead||S.out&&!/phe|cold/.test('phe.js'))return 'WAIT kc';cold('mưu hại hoàng tự',null,'phe');try{if(typeof deal==='function')deal()}catch(e){}render();return 'out='+S.out+' life='+!!S.coldLife+' rank='+S.rank})()

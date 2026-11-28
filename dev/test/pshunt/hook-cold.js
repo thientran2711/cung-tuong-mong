@@ -1,0 +1,1 @@
+(function(){if(typeof isKc==='function'&&isKc()||S.dead||S.out&&!/phe|cold/.test('cold.js'))return 'WAIT kc';cold('Bị vu cáo dùng bùa ếm');try{if(typeof deal==='function')deal()}catch(e){}render();return 'out='+S.out+' place='+S.place+' coldWk='+S.coldWk+' life='+!!S.coldLife})()
