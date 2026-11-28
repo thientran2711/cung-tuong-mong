@@ -836,3 +836,8 @@ Robot life flight2-s16d RESUME b2575 iPad bold pin 8af7b3429f38 (F seat s16 #3) 
 B-COOP-REBIRTH-RESYNC r6 (successor of r5 4oKMF6wS; servant-host gift lost law 6c + merge LIVE e1130869 + owed gates) | review/coop-rebirth-resync 9c723336 | session_01N1tNP5xWmkovHpQb6ZsWyE (opus) | RUNNING | 28/11 16:58Z (Foreman B ROOT 3 child 4)
 Robot life flight2-s21l iPad sens seed 2026112586 (F seat s21 #3) | review/flight2-s21 | session_01UV1SzgkGcHw51mKk4RevBb (sonnet, Foreman F ROOT 8 c3) | RUNNING | 28/11 17:09Z
 E-TIER-B14-RV2 | review/e-tier-b14 cc9eee64 (part 1 fixes + part 2) → review/e-tier-b14-rv2-m | session_01DgYSWoEwxV3Dmf82Bi5pDk (opus) | RUNNING | 28/11 17:32Z (Foreman E C14)
+F-REGATE-B2 (row 42 b2 4a1e2e24 onto LIVE 06f1c98a) | review/f-tier-b2-rv2 | session_01UV1SzjqXhYULF1YzESDKdV (opus, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:30Z
+F-REGATE-B5 (row 42 b5 5cceaebe + tdworks f193df6e onto LIVE 06f1c98a) | review/f-tier-b5-rv2 (+ review/f-tdworks-rv2) | session_01UV1SzjPoeE5NgZK3xLSpm2 (opus, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:30Z
+F-FIRSTCARD-CHK (first-card «Rất vững» ends life, law 7; check LIVE, fix label/exit-mark only) | review/f-firstcard-chk | session_01UV1SzhXVC2gQ5mTwmHwder (opus, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:30Z
+Robot life flight2-s22a Fold cover cautious seed 2026112592 on LIVE 06f1c98a+ (F seat s22 #1) | review/flight2-s22 | session_01UV1SzjYRnxkPUrtFWtNUra (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:30Z
+Robot life flight2-s23a Fold cautious seed 2026112593 on LIVE 06f1c98a+ (F seat s23 #1) | review/flight2-s23 | session_01UV1SzjWv1v4Btg2bsta22F (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:30Z
