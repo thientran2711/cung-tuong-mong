@@ -28,7 +28,7 @@ AA.scan3=async(s,dt)=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const fresh
  return out};`;
 const isGainTxt=t=>/\+\s*\d|\+$|\+\s*\(/.test(t)&&!/(ghen|oán|nghi|giận|ghét)[^·]*\+/i.test(t);
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:+(DPR||1),reducedMotion:'reduce',serviceWorkers:'block'});
- const p=await ctx.newPage();p.setDefaultTimeout(0);const perr=[];p.on('pageerror',e=>perr.push(e.message.slice(0,200)));
+ const p=await ctx.newPage();await require('./lib/kopts').install(p);/* E-GAIN4E: LIVE K-OPTS-READER (the act-audit LIB reads __kopts) */p.setDefaultTimeout(0);const perr=[];p.on('pageerror',e=>perr.push(e.message.slice(0,200)));
  await p.goto(URL,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function',null,{timeout:0});await p.waitForTimeout(1500);
  await p.evaluate(LIB);await p.evaluate(PROBE);
  /* E-GAIN4E: env MUTANT=b removed — E-GAIN4 ONE.lockW deleted (law 14, LIVE K-TIER-LEAD tierOffTxt kept); the lead is proven by kit-tier-lead KMUT=1 */
