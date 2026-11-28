@@ -1,5 +1,5 @@
 TASK FOR CHATGPT: Condense the FULL prompt below into ONE prompt for Magnific gpt-2-6 (one reference image IMAGE1).
-HARD LIMIT: at most 7,500 characters including spaces and line breaks (Magnific's limit is 10,000 but it counts longer than a normal counter: a 23,000-character prompt was counted as 30,474; a 7,200-character prompt was accepted). Count it and print "Characters: N" at the end.
+HARD LIMIT: at most 9,500 characters including spaces and line breaks (Magnific gpt-2-6 rejects prompts over 10,000 characters; the full prompt below is about 30,000 characters / 4,300 words).
 YOU choose what to merge/shorten. Keep EVERY distinct requirement of all parts: (A) the face/identity/body-proportion/painting-style part (same woman, same face, same proportion, same soft 2D guofeng painting of IMAGE1), (B) the whole costume, (C) the pose slot line exactly as written (keep the {POSE_CODE} {POSE_GROUP} {POSE_TEXT} placeholders). Remove only repetition. Output ONE plain-text code block with the final prompt, then "Characters: N", then a short list of what you shortened heavily.
 
 ===== FULL PROMPT (face + costume + pose slot) =====
