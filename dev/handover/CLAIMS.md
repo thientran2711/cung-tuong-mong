@@ -835,4 +835,4 @@ B-ROW4 side lines BIG RV r2 (FRESH; review/sideline-dlg-4 c01c437b) | review/sid
 Robot life flight2-s16d RESUME b2575 iPad bold pin 8af7b3429f38 (F seat s16 #3) | review/flight2-s16 | session_01UV1SzkGYMNqGC625GgZpqV (sonnet, Foreman F ROOT 8 c3) | RUNNING | 28/11 16:32Z
 B-COOP-REBIRTH-RESYNC r6 (successor of r5 4oKMF6wS; servant-host gift lost law 6c + merge LIVE e1130869 + owed gates) | review/coop-rebirth-resync 9c723336 | session_01N1tNP5xWmkovHpQb6ZsWyE (opus) | RUNNING | 28/11 16:58Z (Foreman B ROOT 3 child 4)
 Robot life flight2-s21l iPad sens seed 2026112586 (F seat s21 #3) | review/flight2-s21 | session_01UV1SzgkGcHw51mKk4RevBb (sonnet, Foreman F ROOT 8 c3) | RUNNING | 28/11 17:09Z
-E-TIER-B14-RV2 | review/e-tier-b14 cc9eee64 (part 1 fixes + part 2) → review/e-tier-b14-rv2-m | (opening) | RUNNING | 28/11 17:32Z (Foreman E C14)
+E-TIER-B14-RV2 | review/e-tier-b14 cc9eee64 (part 1 fixes + part 2) → review/e-tier-b14-rv2-m | session_01DgYSWoEwxV3Dmf82Bi5pDk (opus) | RUNNING | 28/11 17:32Z (Foreman E C14)
