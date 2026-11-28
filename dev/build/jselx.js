@@ -120,8 +120,12 @@ function selxOddsP(raw,art){try{const Z=S&&S.selx2;if(!Z)return null;const girls
     so the told chance is the chance of the contest she will really meet; the girls' marks are put back after (no save change). */
  const dz=!!(Z.days&&typeof selxDaysT==="function");const imp0=dz&&!Z.impDone&&typeof selxImpAll==="function";const keep=[];
  if(imp0){try{if(mk.imp==null)mk.imp=selxImpAll(S).mk;for(const v of girls){keep.push([v,v.__impMk]);if(v.__impMk==null)v.__impMk=selxImpAll(v).mk}}catch(e){console.error("selxOddsP imp",e)}}
- let ok=0;try{for(let i=0;i<N;i++){if(ht){const L=selxContest(girls,null);if(selxHtMe(L,mk).step>=0)ok++}else{const tt=dz?selxDaysT(t.art,true):t;const L=selxContest(girls,{marks:mk,t:tt});const me=L.find(x=>x.v===S);if(me&&me.place<=kept)ok++}}}finally{Math.random=r0;for(const [v,x] of keep){if(x==null)delete v.__impMk;else v.__impMk=x}}
+ let ok=0;try{for(let i=0;i<N;i++){if(ht){const L=selxContest(girls,null);if(selxHtMe(L,mk).step>=0)ok++}else{const tt=dz?selxDaysT(t.art,true):t;const L=selxContest(girls,{marks:dz?selxBlindMk(mk,tt):mk,t:tt});const me=L.find(x=>x.v===S);if(me&&me.place<=kept)ok++}}}finally{Math.random=r0;for(const [v,x] of keep){if(x==null)delete v.__impMk;else v.__impMk=x}}
  return Math.round(ok*100/N)}catch(e){console.error("selxOddsP",e);return null}}
+/* BANHOA-KEEP4 (law 7): a test she has NOT answered yet is not «the middle mark» — she will pick one of its real answers. Each sim draws that answer
+   (every answer alike, the royal's own reaction selxReactR → selxMark, the same rule as her real answer), so the hall chance «Cơ ta được giữ …» is the true
+   chance of a player who has not yet read the royals; before this the middle mark made it read far too low (robot: bow road told .13 vs kept .40). */
+function selxBlindMk(mk,tt){const m=Object.assign({},mk);for(const [k,e,rf] of [["dd",tt.dd,tt.rdd],["hx",tt.hx,tt.rhx]])if(m[k]==null&&e&&e.options&&e.options.length&&rf)m[k]=selxMark(rf(e.options[R(e.options.length)]));return m}
 /* the loss words of the selection (VANPHONG cổ trang, no numbers): what «hỏng» means on her road */
 function selxLossW(){if(selxHoaThan())return "bị phong thấp hơn hòa ước một bậc";const n=BAL.selx.yard.kept;return `không lọt vào ${typeof selxNumW==="function"?selxNumW(n):n} người đứng đầu thì bị ban hoa, kiếp này dừng`}
 function selxSelDo(raw){if(S.selx2&&S.selx2.days&&typeof selxMiniDone==="function")return selxMiniDone(raw);/* SELSCENE-4: the 3 days — the mini-game is Hoàng thượng's test of DAY 2 (jselxday) */const X=S.selx;const Z=S.selx2=S.selx2||{v:SELX_V};const t={art:X.art||(()=>{try{return entKind(entBest())}catch(e){return""}})()};/* a skipped round: everyone on her own best board kind, the same board for all */
