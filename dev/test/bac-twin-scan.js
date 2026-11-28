@@ -47,6 +47,15 @@ let fail=0;const ok=(c,m,x)=>{if(!c)fail++;if(!c||process.env.V)console.log((c?'
     const alts=L.filter(o=>o&&o.alt67),first=L.findIndex(o=>o&&o.alt67);const tail=first<0||L.slice(first).every(o=>o.alt67);
     if(twinOn()&&!(ALT67[aid+'.'+bid]||[]).length){const tr=tier67(sil);ladder('j67',aid+'.'+bid,sil.map((o,j)=>[-o.c.bac,tr[j]]).filter(x=>x[1]!=null))}
     if(alts.length>=sil.length&&alts.every(o=>!(o.c&&o.c.bac<0))&&tail)out.j67.ok++;else out.bad.push(['j67',aid+'.'+bid,'bạc ways '+sil.length+' twins '+alts.length+(tail?'':' (alts not last)')])}}if(!ok67)out.err.push('j67 v267 off')}catch(e){out.err.push('j67 '+e.message)}
+  /* kỳ ngộ (jky, E-TIER-B14d): every BAL.kyngo.E choice option with its own Bạc cost has a twin (kyTwOk) whose cost carries no Bạc and more Sức
+     (own Sức + twinSuc of its tier, kyTier = the NHẸ / VỪA rule of kyngo-eq); encounters with 2 bạc options are laddered like the cards */
+  try{const {sc,kyTier,kyTwOk,kyTw}=KY;const t=T('ky');for(const [id,E] of Object.entries(BAL.kyngo.E)){if(!E.o)continue;const b=+String(E.b)[0];const c={id,E,b,F:S,X:{},W:null};t.cards++;const L=[];
+   E.o.forEach((O,i)=>{const C=sc(O.c||{},b);if(!(C.bac>0))return;t.bacWays++;if(!kyTwOk(c,i)){out.bad.push(['ky',id,'no twin opt'+i]);return}
+    const T2=kyTw(Object.assign({},C),c,i);if(T2.bac||!((T2.suc||0)===(C.suc||0)+twinSuc(C.bac,S.rank,kyTier(E,i))&&T2.suc>(C.suc||0)))out.bad.push(['ky',id,'twin cost',C,T2]);else t.twins++;L.push([C.bac,kyTier(E,i)])});
+   if(twinOn())ladder('ky',id,L.map(([bb,ti])=>[bb,ti]))}
+   /* law 1: an NPC with 0 bạc on a bạc option pays Sức, never Bạc */
+   const id=Object.keys(BAL.kyngo.E).find(k=>{const E=BAL.kyngo.E[k];return E.o&&E.o.some(O=>(O.c||{}).bac&&!O.buy&&!O.s)});const E=BAL.kyngo.E[id];const i=E.o.findIndex(O=>(O.c||{}).bac&&!O.buy&&!O.s);
+   const v=liveRivals(true).find(x=>x&&x.alive);if(v){v.bac=0;v.suc=60;const E1={w:1,b:'0',o:[E.o[i],E.o[1-i]]};const c1={id,E:E1,b:0,F:v,X:{},W:null};const tw=kyTwOk(c1,0)&&(v.bac||0)<(sc(E1.o[0].c||{},0).bac||0);KY.runOpt(c1,0,tw);out.kyNpc={id,bac:v.bac,suc:v.suc,tw}}}catch(e){out.err.push('ky '+e.message)}
   /* jworldc NPC round: an NPC with no bạc picks only bạc stances → pays the twin's Sức */
   try{const X_=window.WC_X;const sd=Object.values(window.WC_SEEDS).find(s=>s.scope!=='srv'&&Object.values(s.stances).some(st=>(st.loss||{}).bac));
    if(sd){const L=liveRivals(true).filter(v=>v&&v.alive&&!v.confined&&!v.out);L.forEach(v=>{v.bac=0;v.suc=Math.max(v.suc||0,60)});const s0=L.map(v=>v.suc);
@@ -55,8 +64,8 @@ let fail=0;const ok=(c,m,x)=>{if(!c)fail++;if(!c||process.env.V)console.log((c?'
     const who=(r&&r[bk])||[];const P=L.filter(v=>who.includes(window.WORLD_X.pid(v)));out.npc={sd:sd.id,n:P.length,neg:P.filter(v=>(v.bac||0)<0).length,paidSuc:P.filter(v=>v.suc<s0[L.indexOf(v)]).length}}}catch(e){out.err.push('npc '+e.message)}
   tr6=tr0;return out},MUT);
  for(const [f,t] of Object.entries(R.card))console.log(`${f}: cards ${t.cards} · bạc ways ${t.bacWays} · with twin ${t.twins}${t.skip?' · not castable '+t.skip:''}`);
- console.log(`j67: hồi with bạc ${R.j67.hoi} · bạc ways ${R.j67.bac} · hồi with a twin per bạc way ${R.j67.ok}`);console.log('npc round: '+JSON.stringify(R.npc));console.log(`tier ladder: sets with ≥2 bạc tiers ${R.lad.sets} · not rising ${R.lad.bad.length}`);
- ok(R.err.length===0,'harness errors',R.err);for(const f of ['j7c','j68c','j71c','wc'])ok(R.card[f]&&R.card[f].cards>0&&R.card[f].bacWays>0,f+' has cards with bạc ways',R.card[f]);
+ console.log(`j67: hồi with bạc ${R.j67.hoi} · bạc ways ${R.j67.bac} · hồi with a twin per bạc way ${R.j67.ok}`);console.log('npc round: '+JSON.stringify(R.npc));console.log('kỳ ngộ NPC: '+JSON.stringify(R.kyNpc));ok(R.kyNpc&&R.kyNpc.tw&&R.kyNpc.bac===0&&R.kyNpc.suc<60,'kỳ ngộ: an NPC with 0 bạc takes the twin (Sức), keeps 0 bạc',R.kyNpc);console.log(`tier ladder: sets with ≥2 bạc tiers ${R.lad.sets} · not rising ${R.lad.bad.length}`);
+ ok(R.err.length===0,'harness errors',R.err);for(const f of ['j7c','j68c','j71c','wc','ky'])ok(R.card[f]&&R.card[f].cards>0&&R.card[f].bacWays>0,f+' has cards with bạc ways',R.card[f]);
  ok(R.j67.hoi>0,'j67 hồi with bạc found');ok(R.lad.sets>0&&R.lad.bad.length===0,'twin Sức rises strictly by tier at every rank 0..'+(R.RK-1)+' ('+R.lad.bad.length+' sets not rising)',R.lad.bad.slice(0,6));ok(R.bad.length===0,'every bạc way has its twin ('+R.bad.length+' bad)',R.bad.slice(0,12));
  ok(R.npc&&R.npc.n>0&&R.npc.neg===0&&R.npc.paidSuc===R.npc.n,'NPC who cannot pay bạc takes the twin (Sức), none below 0 bạc',R.npc);
  ok(errs.length===0,'page errors '+errs.length+' '+(errs[0]||''));
