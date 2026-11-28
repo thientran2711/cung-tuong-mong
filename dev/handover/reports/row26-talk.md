@@ -69,3 +69,27 @@ TESTS (reviewer, own runs):
 Shots looked at 3× (scratch, not in git): /home/user/wt/r26-shots/{fold,ipad}-{duoi,thu}-{1-card,2-after}.png — kit thẻ gỗ hand «Thu làm tai mắt / Tốn Bạc 20» «Đuổi về / Tốn không»; after: kit KẾT QUẢ «Được Tai mắt +1 · Mất Bạc −20» / «ta không được gì, cũng không mất gì».
 TICKETS (not blockers, all pre-existing on LIVE): T1 greet_check AG-MEET: NPCs approach her 0× in 80 buổi (LIVE same) — AG-MEET owner. T2 time-spill guard runtime «greet inside» flake ~30 % on LIVE (test harness timing; owner time-spill). T3 «Đuổi về» result says «không mất gì» while the top bar shows «Bạc −6» (LIVE identical, same −6 on «Thu» = 20+6): an unexplained −6 bạc on answering the card (law 3 / law 7 wording) — find its source. T4 j24 svDefect fallback fx bac:-20 literal (law 4), dead path while jtsb finds the victim.
 LAND READY review/row26-talk-r2 8f62a546a0a18d9c520d220180f1b53c3d9aed18 (BIG; rules; on LIVE a96564ad; Worker deploy: no).
+
+## DELTA REVIEW r3 (B-ROW26 DELTA RV, session_01N1tNP3zT47KbrWydXuXuXy, opus, fresh; START_CTX ~4 %; 28/11)
+PRIORITY #1 CHECK ('row26'): claims ROW 26 worker/rv done; r2 8f62a546 rv PASS (this file «REVIEW»); seat A re-gate reports/b-regate-rules.md; review/row26-talk-r3 385d8ec5 | LIVE moved to 51a310e2 (unit E illness-cure). No other seat on it.
+KIT CHECK: no UI change in the delta (card body = LIVE kit text + row26 svTouch call; shots show the kit thẻ gỗ hand + KẾT QUẢ).
+VERDICT: **PASS on review/row26-talk-r4 4ecc50a6d5febab1edc96f33c42402090d11d94a** (= r3 385d8ec5 + merge LIVE 51a310e2, built-only conflicts index.html/sw.js, rebuilt, assets.json = LIVE).
+(1) Hunks. `git diff b9ec6aa2 385d8ec5 -- dev/build` = exactly 2 files / 4 lines = the r2 row26 change, nothing else: jtsb «sv» go() = LIVE TAI-MAT-KNOW body (cost −BAL.ag.know.tm.def.bac, mcwBuyX, deedAdd sbribe, spyLearn(v,S) inside the leak roll) + ONE svTouch(S,s,"bribe",undefined,s) after the leak block; approach2 wrapper free of svTouch; j24 svDefect = LIVE body + svTouch kind tm→bribe, mv = s; j24 svSell = LIVE body (spyLeak(S,1)) + mv = g. Counts r2 / LIVE / r3: svTouch( jtsb 1/1/1, j24 2/2/2; spyLearn(v,S) 0/1/1; spyLeak(S,1) 0/1/1; BAL.ag.know.tm.def.bac 0/3/3; the three svTouch call texts identical r2 ↔ r3. No lost line, no double cost (fx bac only), no double svTouch, every number from BAL (law 4). servant-trust.js r3 vs LIVE = +15/−3 = r2's arrival-wrapper + j24 fallback checks kept on LIVE's paced checks.
+(2)+(3) Gates on r4 4ecc50a6 (one browser at a time):
+| gate | r4 |
+|---|---|
+| tai-mat-know.test.js | 24/24 PASS |
+| tai-mat-know-scan.js | 0 breach (recruit 15, kỳ ngộ 3, learn 25) |
+| tmk-warn.test.js | 17/17 PASS |
+| tmk-warn-scan.js | 0 gap (26 sites) |
+| servant-trust.js | 108/108 PASS ×2 |
+| row26-defect-tap.js (y05, Fold 755x1000 + iPad 1180x820, real taps) | ALL PASS 16/16, 0 dead taps, 0 page errors (Chủ tin 47→47, Bạc 200→174 «Thu», 200→194 «Đuổi về») |
+| greet_check.js | 12 PASS + 1 FAIL AG-MEET (her 2 meets, 0 kit cards) = known T1 flake, pre-existing on LIVE (seat A: LIVE FAIL / r3 PASS) — ticket, not this delta |
+| greet-stranger.js | PASS |
+| one-core-guard.js | PASS (fails 0) |
+| q-softlock.js alone | PASS |
+| oldsave-r1.js (old = LIVE 51a310e2) | 16/16 |
+| quickcheck.sh ALONE | CORE GATES PASS · QUICKCHECK PASS (open 2580 ms, old save ok, perf new/live render 325/370, tab 648/635, buổi 2309/6541, tasks>200 64/65) · 2226 s |
+Shots looked at (scratch, not in git): fold-thu-2-after (KẾT QUẢ Được Tai mắt +1 · Mất Bạc −20 · Đức −2 = LIVE sbribe deed · Ẩn lộ «Để lại dấu vết»), ipad-thu-1-card (kit hand «Thu làm tai mắt / Tốn Bạc 20», «Đuổi về / Tốn không»).
+Laws touched: 1 (same svTouch rule her ↔ NPC, servant-trust (5)), 4 (BAL only), 6b (real staff member), 7 (no %, no «ngươi tìm gặp»), 11 (svt family unchanged from r2: 0 arrival-time, 0 wrong mover). Open tickets unchanged: T1 AG-MEET, T2 time-spill flake, T3 «Đuổi về» unexplained Bạc −6 (LIVE same), T4 dead j24 fallback.
+LAND READY review/row26-talk-r4 4ecc50a6d5febab1edc96f33c42402090d11d94a (BIG rules; delta rv PASS; base LIVE 51a310e2; row 26 closes on land).
