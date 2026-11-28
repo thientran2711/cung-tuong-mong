@@ -35,3 +35,8 @@ Seat: session_01N1tNP5VRbxaSZKxTkAhSFv · depth 6 · START_CTX ~4 % (rollover at
 - Next lives to run (robot-rt.js on a sparse worktree of LIVE, python3 -m http.server, ≤ 2 browsers): Fold-cover 904×? maid life; iPad td/ch consort to year 3+; pick= «Tố cáo|Mật báo|Mua chuộc» on a cnv life (maid betrayal / accuse road, j42 srvTalk).
 - iPad consort lives: robot-rt loops on the tú nữ «Đông sở» kstage (harness, FOR FOREMAN E) — use Fold for consort lives, or bot=sens (s22 passed it).
 - Probe kept for re-use: the real-tap stage walker (copy in this report's text above: load robot ckpt → reload → tap hand/✓/plaques/«Tiếp ▸»/kscn).
+
+## r2 (successor session_01N1tNP6LizvyyEapSN4YQds · depth 6 · START_CTX ~4 % (rollover ~29 %, ceiling 60 %) · LIVE c2ac3711, build b 821503c9766f)
+PRIORITY #1 CHECK ('playstop' roles): reuse predecessor report above + robot-rt.js (review/robot-realtap f65d019b, local copy; only local patch = dev=cover viewport 904x2316 touch, as kit-std-scan names the 904 cover).
+- 28/11 21:58Z start. Lives on LIVE c2ac3711 (local serve 127.0.0.1:8811, pin=0): c31 = cnv maid, Fold COVER 904x2316, bot=rand s31, pick=«Tố cáo|Mật báo|Mua chuộc» (maid betrayal / accuse road); t32 = td consort, iPad, bot=sens s32, slice 900 (aim year 3+).
+- Known LIVE 404s again (FLIGHT-OFFLINE owns): /img/kit/ico-download.webp, leading-slash «/https://ctm-img…». Also seen «/%23n» 404 (a "#n" used as a URL) — checking source.
