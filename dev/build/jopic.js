@@ -489,7 +489,7 @@ html body .kpop:has(>.kit-x.kxpop){padding-right:36px}
    (absolute, so it never sizes the card) and fits it by height, never wider than the slot (M ≈ 47 x 88); the card keeps the height its text gives it. Before: the «big» cell (84 x 158) sat in the 66 px square slot and bled 13–27 px out of the card (Hoàng thượng's crest over «Hợp nhất», frames over
    the neighbour cards). Whole group: every kopav card in every dialog, page and scene box (the same three scopes as kit-opt-final); the small-thumb fit (.kofit1/2) too. */
 (function(){const R=1037/550;const st=document.createElement("style");st.id="kit-opt-avframe";
- const mk=O=>`${O}.kopav>.kaart.kaav{position:relative!important;align-self:stretch!important;height:auto!important;min-height:var(--ko-ph,66px)!important;aspect-ratio:auto!important;overflow:visible!important}
+ const mk=O=>`${O}.kopav>.kaart.kaav{position:relative!important;align-self:stretch!important;height:auto!important;min-height:calc(var(--ko-pw,66px) * 4 / 3)!important;aspect-ratio:auto!important;overflow:visible!important}
 ${O}.kopav>.kaart.kaav>span.md.kfc.kfc.kfc{position:absolute!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;height:min(100%,calc(var(--ko-pw,66px) * ${R.toFixed(5)}))!important;width:auto!important;max-width:none!important;aspect-ratio:550/1037!important;margin:0!important}`;
  st.textContent=["html body #modal#modal button.ka.kart.kopt.kopt","html body .kitpg-opts>button.ka.kart.kopt.kopt","html body .kscn-box button.ka.kart.kopt.kopt"].map(mk).join("\n");document.head.appendChild(st)})();
 /* §6.2e A SHORT PHRASE NEVER BREAKS (KK35; MAIN 149 «Tin báo» Fold: «Để / ta / xem» one word per line beside the big thumbnail; law 11 = every LIST option card,
@@ -498,7 +498,11 @@ ${O}.kopav>.kaart.kaav>span.md.kfc.kfc.kfc{position:absolute!important;top:50%!i
 function kitOptNameBad(b){try{const kan=b.querySelector(".kat>.kan");if(!kan||!b.querySelector(":scope>.kaart"))return false;const c=kan.cloneNode(true);c.querySelectorAll(".kodds,.khnx,small,.kb,.kwhy").forEach(e=>e.remove());const t=(c.textContent||"").replace(/\s+/g," ").trim();if(!t)return false;const nw=t.split(" ").length;
  const lh=parseFloat(getComputedStyle(kan).lineHeight)||(parseFloat(getComputedStyle(kan).fontSize)||14)*1.15;const n=Math.round(kan.getBoundingClientRect().height/lh);return n>1&&(nw<=4||(nw>=2&&n>=nw))}catch(e){return false}}
 /* ONE thumbnail size per option list (law 10): the step a card needs is given to every card of its list */
-function kitOptNameFit(g){try{if(!g||!g.isConnected||g.classList.contains("khand"))return;const bs=[...g.children].filter(b=>b.matches&&b.matches("button.ka.kart.kopt")&&b.getClientRects().length);if(!bs.length)return;
+function kitOptNameFit(g){try{if(!g||!g.isConnected||g.classList.contains("khand"))return;/* K-FRAME-BLEED B' (MAIN 189 ruling 28/11 16:22Z; KK76): a PERSON card (.kopav, kitOptAvatar) is EXEMPT from both steps — it keeps its tier slot and the portrait box
+   slot × 4/3 (owner §6.2c «66x88, same box in every dialog»; M 66 x 88, frame ≈ 47 x 88) and its height. Why: its name is a STACKED rank-name (rank row over name row, KIT 48.1),
+   which the measure read as one short phrase broken in two («Quý nhân»+«Tiêu Hàm Hương») → every person list got the 40 x 40 thumb = a 21 x 40 frame on Fold (KK75 finding);
+   the name-under step (.kofit2) would make the card a tall half-empty box. Other cards of the same list still take the steps. */
+ const bs=[...g.children].filter(b=>b.matches&&b.matches("button.ka.kart.kopt")&&!b.classList.contains("kopav")&&b.getClientRects().length);g.querySelectorAll(":scope>button.kopav.kofit1,:scope>button.kopav.kofit2").forEach(b=>b.classList.remove("kofit1","kofit2"));if(!bs.length)return;
  bs.forEach(b=>b.classList.remove("kofit1","kofit2"));if(!bs.some(kitOptNameBad))return;bs.forEach(b=>b.classList.add("kofit1"));if(!bs.some(kitOptNameBad))return;bs.forEach(b=>{b.classList.remove("kofit1");b.classList.add("kofit2")})}catch(e){}}
 function kitOptNameFitAll(){try{document.querySelectorAll("#modal:not([hidden]) .opts:not(.khand),.kitpg-opts,.kscn-box .opts:not(.khand)").forEach(kitOptNameFit)}catch(e){}}
 let KONF_T=0;function kitOptNameFitSoon(){if(KONF_T)return;KONF_T=requestAnimationFrame(()=>{KONF_T=0;kitOptNameFitAll()})}
