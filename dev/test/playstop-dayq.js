@@ -94,30 +94,37 @@ const VP=[[755,1000,2],[1180,820,2]].filter(v=>!process.env.VP||process.env.VP.s
   const topOf=()=>p.evaluate(()=>{const hid=el=>Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden').get.call(el);const on=e=>{if(!e||!e.getClientRects().length)return false;const r=e.getBoundingClientRect();if(r.width<4||r.height<4)return false;const t=document.elementFromPoint(Math.min(innerWidth-2,Math.max(2,r.left+r.width/2)),Math.min(innerHeight-2,Math.max(2,r.top+r.height/2)));return !!t&&(t===e||e.contains(t))};
     const M=document.getElementById('modal');const mod=!hid(M)&&[...M.querySelectorAll('button,.opt,.kopt')].some(on);
     const say=[...document.querySelectorAll('.kring-say,.kfoc .kfoc-say,.kfoc .ksay,.kfoc button,.kpk-n')].some(on);
-    const n=document.getElementById('next');return {mod,say,seen:mod||say,Q:Q.map(m=>m.t),ring:!!kitRing.cur,rsel:kitRing.cur?kitRing.cur.sel:null,enc:!!(window.DF&&DF.encM&&DF.encM===Q[0]),kfoc:!!document.querySelector('.kfoc'),
+    const n=document.getElementById('next');const q0=Q[0],ours=!!(q0&&q0.__ps),gone=!Q.some(m=>m&&m.__ps);return {mod,say,seen:mod||say,ours:ours&&(mod||say),gone,Q:Q.map(m=>m.t),ring:!!kitRing.cur,rsel:kitRing.cur?kitRing.cur.sel:null,enc:!!(window.DF&&DF.encM&&DF.encM===Q[0]),kfoc:!!document.querySelector('.kfoc'),
      next:n.textContent+(n.disabled?'(dis)':''),nextOn:on(n),bk:(typeof wk==='function'?wk():S.turn)+'.'+S.buoi}});
   /* SETUP: walk to the place with the most rivals (no retinue card: S.ent set for today), tap through what the arrival brings */
   const walk=async()=>{const r=await p.evaluate(()=>{window.__walkFree=1;const W=S.where||{};let best=null,bn=0;for(const k of places().map(x=>x.k)){const n=liveRivals(true).filter(v=>W[v.id]===k).length;if(n>bn){bn=n;best=k}}
      if(!best)return 'none';KIT_RING.min=99/* the case opens the ring itself */;try{S.ent={d:j95sDay(),ids:[],at:best}}catch(e){}goTo(best);return best+':'+bn});
-   await drain();for(let i=0;i<20;i++){const t=await topOf();if(!t.Q.length)break;await tapAny();await sleep(500)}return r};
+   let quiet=0;for(let i=0;i<80&&quiet<8;i++){const t=await topOf();if(!t.Q.length){quiet++;await sleep(500)}else{quiet=0;if(!(await tapAny()))await sleep(500)}}return r};
   const openRing=async focus=>{await p.evaluate(()=>kitRing.open({mode:'person'}));await sleep(2600);if(focus){await p.evaluate(()=>kitRing.focus());await sleep(1800)}};
   const push=kind=>p.evaluate(kind=>{const P=curPeople();const R=kitRing.cur;const fr=R&&R.sel>=0&&R.list[R.sel]?R.list[R.sel].p.ref:null;
     const vs=P.map(x=>x.ref).filter(x=>x&&rivals.includes(x));const v=kind==='vB'?(vs.find(x=>x!==fr)||vs[0]):(vs[0]);
     const m=kind==='plain'?{t:'Nghe đồn',h:'<p>Thử: tin đồn trong cung.</p>',opts:[{n:'Đã rõ',fx:{}}]}:{ev:1,t:'Có người đến',who:pv(v),h:`<p>${v.name} sang thăm, nói vài lời.</p>`,opts:[{n:'Nhận lời',fx:{}},{n:'Thôi',fx:{}}]};
-    Q.push(m);showModal();return m.t+' '+(v&&v.name)},kind);
+    m.__ps=1;Q.push(m);showModal();return m.t+' '+(v&&v.name)},kind);
   const CASES={R1:[false,'plain'],R2:[false,'vA'],R3:[true,'plain'],R4:[true,'vB']};
   const order=(process.env.CASES||'R1,R2,R3,R4').split(',');
   for(const k of order){const [foc,kind]=CASES[k];let r='';try{
     if((await st()).buoi>=2)await newLife();const w=await walk();console.log(k,'walk',w,JSON.stringify(await topOf()));if(w==='none'){rows.push(`${W}x${H} ${k}: SKIP no rival placed`);continue}
     await openRing(foc);const t0=await topOf();console.log(k,'ring',JSON.stringify(t0));if(!t0.ring){r='setup: ring did not open';throw 0}
-    const c=await push(kind);const bk0=t0.bk;let seen=false,how='';
-    for(let i=0;i<((BAL_W+2000)/250|0)&&!seen;i++){await sleep(250);const t=await topOf();if(t.seen){seen=true;how='by itself'}}
-    let taps=0;while(!seen&&taps<3){taps++;try{await p.tap('#next',{timeout:2000,force:true})}catch(e){}await sleep(1500);const t=await topOf();if(t.seen){seen=true;how='after '+taps+' tap(s) on #next'}}
+    const c=await push(kind);let seen=false,how='',taps=0;
+    /* OUR card (marked __ps) must be the card on top: by itself within BAL.dayq.wake + 2 s, or after ONE real tap on #next. Cards queued before it
+       (arrival events) are tapped through like a player (they are on top themselves, else that is the bug too) */
+    const t9=Date.now()+BAL_W+2000;let hid=0;
+    while(!seen){const t=await topOf();if(t.ours){seen=true;how=taps?'after '+taps+' tap(s) on #next':'by itself';break}
+     if(t.gone){r=`card «${c}» left the queue without being on top`;break}
+     if(t.seen&&!t.ours){if(!(await tapAny()))await sleep(300);continue}/* an earlier card is on top: she answers it */
+     if(Date.now()<t9){await sleep(250);continue}
+     if(taps>=3)break;taps++;try{await p.tap('#next',{timeout:2000,force:true})}catch(e){}await sleep(1500)}
     const t1=await topOf();if(OUT)await p.screenshot({path:`${OUT}/${W}x${H}-${k}.png`});
-    if(!seen)r=`card «${c}» never on top (Q ${JSON.stringify(t1.Q)}, ring ${t1.ring} sel ${t1.rsel}, enc ${t1.enc}, kfoc ${t1.kfoc}, next «${t1.next}» onTop ${t1.nextOn}) after ${taps} taps`;
-    else if(taps>1)r=`card «${c}» on top only ${how} (dead taps before)`;
-    else {await drain();for(let i=0;i<3;i++){const s=await st();if(s.bk!==bk0)break;if(!s.Q.length&&s.next){try{await p.tap('#next',{timeout:2000,force:true})}catch(e){}await sleep(1500);await drain()}}
-     const s=await st();if(s.bk===bk0)r=`seen (${how}) but the buổi did not turn after she tapped through (Q ${JSON.stringify(s.Q)})`}
+    if(!r&&!seen)r=`card «${c}» never on top (Q ${JSON.stringify(t1.Q)}, ring ${t1.ring} sel ${t1.rsel}, enc ${t1.enc}, kfoc ${t1.kfoc}, next «${t1.next}» onTop ${t1.nextOn}) after ${taps} taps`;
+    else if(!r&&taps>1)r=`card «${c}» on top only ${how} (dead taps before)`;
+    else if(!r){/* she taps through everything; the queue must never sit HIDDEN (cards in Q, nothing on top) for longer than wake + 2 s */
+     let hidFor=0,end=Date.now()+60000;while(Date.now()<end){const t=await topOf();if(!t.Q.length)break;if(t.seen||t.ring){hidFor=0;if(t.seen){if(!(await tapAny()))await sleep(300)}else{await p.evaluate(()=>{try{kitRing.close()}catch(e){}});await sleep(300)}continue}
+      hidFor+=300;await sleep(300);if(hidFor>BAL_W+2000){r=`after «${c}»: queue ${JSON.stringify(t.Q)} hidden (nothing on top) for ${hidFor} ms`;break}}}
     rows.push(`${W}x${H} ${k}: ${r?'FAIL '+r:'PASS'} [${c}; ${how||'-'}]`)}catch(e){if(!r)r='error '+(e&&e.message||e);rows.push(`${W}x${H} ${k}: FAIL ${r}`)}
    if(r)fails++;console.log(rows[rows.length-1]);await p.evaluate(()=>{try{kitRing.close()}catch(e){}});await drain()}
   if(errs.length){fails++;rows.push(`${W}x${H} page errors: ${errs.slice(0,3).join(' | ')}`)}
