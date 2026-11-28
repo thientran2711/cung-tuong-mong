@@ -35,3 +35,10 @@ Owner verbatim 23/11 ~23:43Z: "Có mỗi một cái màn nhập cung này á, l�
 - Reviewer note: the brief said «BAL only»; fix 2 (selxBlindMk, no number) is the law-7 part «check the hall word reads true after retune» (MAIN 191 ~19:46Z). Without it the hall word on the bow road reads ~.13 for a true ~.40.
 
 RV READY → RV-198 session_018GAZkBENuqkL5eSQmKsj2h · review/banhoa-keep4 6cdc9f36 (FF from LIVE 51a310e2).
+
+## RV-198 VERDICT (28/11 ~23:55Z, rules lane, MAIN 194) — review/banhoa-keep4 6cdc9f36 → **PASS → LAND review/banhoa-keep4-rv198 edcf8a5f** (= 6cdc9f36 + merges LIVE c2ac3711 / b6d0d649, built files only; FF-able)
+PRIORITY #1 CHECK: OD 28/11 ~19:25Z «Giữ 4, chỉnh số lại đi» + OD 23/11 ~23:43Z / ~23:47Z (c) (no gain/loss on nhập cung answers; ratio ½·¼·¼) | main jselx/jselxday/jbal2 BAL.selx | review/d-banhoa-solo-rv a253108e (included, PASS by its reviewer) | claims: BANHOA-KEEP4.
+- Code read: BAL only for the numbers (npcMini.base 3→2, w.mini/dd/hx 2/1/1→3/1.5/1.5, ratio kept); selxBlindMk draws an unanswered test's answer through the royal's own reaction (selxReactR→selxMark), same rule as her real answer; selxOddsP keeps its private seeded generator and restores the girls' __impMk; selxDaysT is the ONE tests builder for the contest and the odds; selxTestPick / selxImpAll are pure reads. kept = 4 of 12 unchanged.
+- Gates on the LIVE merge: selx-banhoa / selx-rules / selx-days / selx-days2 / selx-wire ALL PASS (10/16/12/20/44 ok; banhoa, rules, days2 again on edcf8a5f) · one-core-guard PASS · MODGATE (single-quote list) LIVE 504 = branch 504 · quickcheck PASS (core gates PASS, old save ok, perf new/live render 278/352, tab 545/601, buổi 1598/1885 ms).
+- Laws: 1 ✓ same formula and same tests for every girl · 2/3 n/a (no new choice; owner ruled no gain/loss on the answers) · 4 ✓ every number in BAL.selx · 5 n/a · 7 ✓ the hall's told chance is now the real contest's chance (worker robot: bow told .49 vs kept .58, greedy .68/.68, perfect .97/.95) · 16/17 ✓ keeps the owner's «4» and retunes only.
+- Not re-run by me: the 80-life robot measure (dev/measure/selx-banhoa.js) — worker's numbers taken as reported.
