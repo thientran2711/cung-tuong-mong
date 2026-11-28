@@ -181,6 +181,14 @@ function kriDiffRows(a,v,who){const b=kriSnap(v),D=[],M=[];try{const one=a.__aff
  const DL=typeof kitInvDelta==="function"?kitInvDelta(a.__inv,b.__inv):{gone:a.__inv.filter(e=>!b.__inv.includes(e)),add:b.__inv.filter(e=>!a.__inv.includes(e))};
  DL.gone.forEach(e=>M.push(kriE(nm(e))));DL.add.forEach(e=>D.push(kriE(nm(e))+" vào Tư trang"))}catch(e){}
  return[{k:"duoc",label:"Được",items:D},{k:"mat",label:"Mất",items:M}]}
+/* K-KRI-TGT (KK78, K-KRI-RING-BIEU family, laws 4 + 6 + 11): the ring's result and the act result card (j63 kaLastResult, the ONE result of the act)
+   must say the same about the OTHER person. The ring's own diff only sees «→ ta: thiện cảm», so a gift read «Được: không · Mất: không» on BẠI while the
+   card said «Người ấy: quý nàng −9, oán +2», and «ghen −8» was missing on THÀNH. When the act made a result card, its «Người ấy» rows (k tgt) ARE the
+   person rows of the ring; the ring's own thiện cảm line for that person goes (one change, one row). No card made (an errand, an old path) → as before. */
+function kriTgtRows(rows,kr0,who){try{const K=window.kaLastResult;if(!K||K===kr0||!Array.isArray(K.rows))return rows;const T=K.rows.filter(x=>x&&x.k==="tgt"&&x.items&&x.items.length);if(!T.length)return rows;
+ const pre=kriE(who||"Người nhận")+" → ta: thiện cảm";rows.forEach(r=>{if(r&&r.items)r.items=r.items.filter(v=>!String(v).startsWith(pre))});
+ return rows.concat(T.map(x=>({k:"tgt",label:x.label||"Người ấy",items:x.items.slice()})))}catch(e){return rows}}
+window.kriTgtRows=kriTgtRows;
 /* SENT-OFF ACTS (MAIN look note 26/11: «THÀNH · Được: không» while the card promised thiện cảm): an act that sends someone on an errand (jptime ptSend:
    gifts carried by a servant, …) has no result yet. The seal is KẾT QUẢ (not THÀNH), Được = the card's own Được row (what the errand brings when it lands),
    Ghi chú = who went and when they are back (the ptSend notice words). Whole family: every kitRingItem act runs through kriAct → kriPending. */
@@ -242,11 +250,11 @@ function kriGiftOpen(){const m=Q[0],M=$("modal");if(!m||!M||M.hidden||typeof kip
    return L.filter(([c])=>S.inv[c.ik]).map(([c,i])=>{const I=kipItem(S.inv[c.ik]);const w=why(c,i);const s=sg(c);return{id:i,src:I.src,name:I.name,grade:I.grade,qty:s?QN.get(s)||1:1,sub:[I.kind,I.use].filter(Boolean).join(" · "),lock:w||false,ref:{e:S.inv[c.ik]},c,i}})},
   /* info = the item's kit detail + the option's own kit card (odds · Tốn · Được · Mất · Kèm) — the same display copy as the old grid detail (kipDetail) */
   info:it=>{try{kipSelect(M,m,it.i);const d=M.querySelector(".kipd");if(d){const c=d.cloneNode(true);c.querySelectorAll(".kipgo").forEach(x=>x.remove());c.classList.remove("kipd");return c.innerHTML}}catch(e){}return""},
-  acts:it=>[{n:verb,main:1,off:it.lock||"",fn:()=>{if(!Q[0]||Q[0].pid!==m.pid)return"close";/* the picker is no longer the open dialog */const b=optB(it.i);if(!b||b.disabled)return null;const a=kriSnap(V),l0=kriLogMark(),bn=kriBaseName(it);giveTo.out=null;if(typeof plantItem==="function")plantItem.out=null;window.__kriAct=1;try{b.click()}finally{window.__kriAct=0}
+  acts:it=>[{n:verb,main:1,off:it.lock||"",fn:()=>{if(!Q[0]||Q[0].pid!==m.pid)return"close";/* the picker is no longer the open dialog */const b=optB(it.i);if(!b||b.disabled)return null;const a=kriSnap(V),l0=kriLogMark(),bn=kriBaseName(it);giveTo.out=null;if(typeof plantItem==="function")plantItem.out=null;const kr0=window.kaLastResult;window.__kriAct=1;try{b.click()}finally{window.__kriAct=0}
    M.classList.remove("kri-hide");KRI_DLG=null;/* a follow-up dialog of the act → the ring steps aside for it */if(Q.length&&!$("modal").hidden){return"close"}
    /* K-GIFT-OUT (KK64, KIT-KRI-XL leftover 2): the seal comes from what really became of the piece (giveTo.out / plantItem.out), never from log words —
       a world line written in the same tick («… phát hiện …», «… không thành …» of someone else) sealed a kept gift BẠI. Ghi chú = only the lines about THIS piece. */
-   const L0=kriLogSince(l0).filter(x=>!bn||x.includes(bn)),ok=kriGiftOk(m.pid,L0),L=kriNoteLines(L0,bn,who);return{ok,who,title:`${verb} ${it.name}${who?" · "+who:""}`,rows:kriDiffRows(a,V,who).concat(L.length?[{k:"note",label:"Ghi chú",items:L}]:[])}}}],
+   const L0=kriLogSince(l0).filter(x=>!bn||x.includes(bn)),ok=kriGiftOk(m.pid,L0),L=kriNoteLines(L0,bn,who);return{ok,who,title:`${verb} ${it.name}${who?" · "+who:""}`,rows:kriTgtRows(kriDiffRows(a,V,who),kr0,who).concat(L.length?[{k:"note",label:"Ghi chú",items:L}]:[])}}}],
   onClose:()=>{M.classList.remove("kri-hide");if(KRI_DLG===m&&Q[0]===m&&!M.hidden){KRI_DLG=null;const x=M.querySelector(".kit-x");if(x)x.click();else if(typeof closeModal==="function")closeModal()}KRI_DLG=null}})}
 (function(){const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);try{if(kriOn())kriGiftOpen()}catch(e){console.error("kri gift",e)}return r}})();
 /* the carried-gift flight of the old grid points at a hidden dialog: with the ring its result shows in place instead */
