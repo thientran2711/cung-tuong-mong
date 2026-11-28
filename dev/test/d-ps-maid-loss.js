@@ -5,7 +5,7 @@
    and a loss is announced (a line or a card) — «WARN» column = the loss is preceded by a shown risk/cost on the button that caused it.
    usage: python3 dev/build/assemble.py && node dev/test/d-ps-maid-loss.js [fold|ipad] → table, exit 1 on a stopper */
 const {chromium}=require('playwright');const path=require('path');
-const DEV=process.argv[2]||'fold';const VP={fold:{width:755,height:1000},ipad:{width:1180,height:820}}[DEV];
+const DEV=process.argv[2]||'fold';const ONLY=process.env.CASE!=null?+process.env.CASE:null,OPT=+(process.env.OPT||0);const PREF={i:0};const VP={fold:{width:755,height:1000},ipad:{width:1180,height:820}}[DEV];
 const GAME=path.resolve(__dirname,'..','index.html');const out=[];const stops=[];
 const row=(c,r)=>{out.push([c,r]);if(/^STOP/.test(r))stops.push(c+' '+r)};
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:VP});const p=await ctx.newPage();const errs=[];
@@ -26,7 +26,7 @@ const row=(c,r)=>{out.push([c,r]);if(/^STOP/.test(r))stops.push(c+' '+r)};
    if(st.kr){await p.evaluate(()=>{const e=[...document.querySelectorAll('.kmrew button,.krbox button')].find(e=>e.offsetParent);e&&e.click()});await p.waitForTimeout(300);continue}
    if(!st.v){if(st.q){let s2;for(let w=0;w<12;w++){await p.waitForTimeout(250);s2=await p.evaluate(()=>({v:!document.getElementById('modal').hidden||[...document.querySelectorAll('.krbox button,.kmrew button')].some(e=>e.offsetParent),q:Q.length}));if(s2.v||!s2.q)break}const _=await p.evaluate(()=>({v:!document.getElementById('modal').hidden,q:Q.length}));if(!s2.v&&s2.q){row(label,'STOP hidden-queue Q='+s2.q+' ['+(await p.evaluate(()=>Q.map(m=>m.t).join('/')))+']');await p.evaluate(()=>{Q.length=0});return seen}continue}return seen}
    seen.push(st.t+' ['+st.bt.join(' | ')+']');if(!st.bt.length){row(label,'STOP dead-dialog «'+st.t+'»');await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true});return seen}
-   const first=(st.bt[0]||'').replace(/Tốn.*$/,'').trim();const tl=first?await tapLabel(first.slice(0,14)):null;if(tl&&!tl.cov){await p.waitForTimeout(200);continue}
+   const first=(st.bt[Math.min(PREF.i,st.bt.length-1)]||'').replace(/Tốn.*$/,'').trim();const tl=first?await tapLabel(first.slice(0,14)):null;if(tl&&!tl.cov){await p.waitForTimeout(200);continue}
    const r=await p.evaluate(k=>{const e=[...document.querySelectorAll('#modal button')].filter(e=>e.offsetParent&&!e.disabled)[0];e.scrollIntoView({block:'center'});const q=e.getBoundingClientRect();const x=q.x+q.width/2,y=q.y+q.height/2;const t=document.elementFromPoint(x,y);return{x,y,cov:!(t&&(t===e||e.contains(t)))}},0);
    if(r.cov){await p.waitForTimeout(500);continue}await p.mouse.click(r.x,r.y);await p.waitForTimeout(200)}
   return seen};
@@ -39,16 +39,8 @@ const row=(c,r)=>{out.push([c,r]);if(/^STOP/.test(r))stops.push(c+' '+r)};
   ['svAsk (Kẻ hầu xin)',()=>{const s=S.staff[0];const m=AP_MK.svAsk({who:s});return m?(Q.push(m),showModal(),m.opts?m.opts.length:0):-1}],
   ['svMarket (Hàng chợ đen)',()=>{const s=S.staff[0];const k=Object.keys(IT).find(k=>IT[k]&&IT[k].pr&&!IT[k].ban)||Object.keys(IT)[0];const m=svMarketCard(s,k);return m?(showModal(),m.opts.length):-1}],
   ['svDefect (spy defects to her)',()=>{const v=liveRivals(true).find(x=>x.staff&&x.staff.length);const s=v&&v.staff[0];if(!s)return -1;const m=AP_MK.svDefect({who:s,tgt:v});Q.push(m);showModal();return m.opts.length}]];
- for(const [name,mk] of CASES){let n=await p.evaluate(()=>0);const cnt=await p.evaluate(mk);n=cnt;if(n<0){row(name,'info not buildable here');continue}await p.waitForTimeout(900);const seen0=await settleAll(name+' (first pass)');row(name,'info seen: '+seen0.join(' ;; ').slice(0,300));
-  for(let oi=0;oi<n;oi++){const b0=await snap();
-   await p.evaluate(mk);await p.waitForTimeout(900);/* tap option oi with a real click */
-   const lab=await p.evaluate(oi=>{const e=[...document.querySelectorAll('#modal button')].filter(e=>!e.classList.contains('kit-x')&&e.id!=='mx')[oi];return e?e.innerText.replace(/\s+/g,' ').replace(/Tốn.*$/,'').trim():null},oi);
-   const r=await p.evaluate(oi=>{const e=[...document.querySelectorAll('#modal button')].filter(e=>!e.classList.contains('kit-x')&&e.id!=='mx')[oi];if(!e)return null;e.scrollIntoView({block:'center'});const q=e.getBoundingClientRect();const x=q.x+q.width/2,y=q.y+q.height/2;const t=document.elementFromPoint(x,y);return{x,y,dis:e.disabled,cov:!(t&&(t===e||e.contains(t))),txt:e.innerText.replace(/\s+/g,' ').slice(0,50)}},oi);
-   if(!r){row(name,'info option #'+oi+' not on screen '+await p.evaluate(()=>JSON.stringify({q:Q.map(m=>m.t),h:document.getElementById('modal').hidden,b:[...document.querySelectorAll('#modal button')].map(e=>e.innerText.slice(0,15)+(e.offsetParent?'V':'h'))})));continue}if(r.dis){row(name,'info option «'+r.txt+'» disabled (reason shown)');continue}
-   if(r.dis){row(name,'info option «'+r.txt+'» disabled (reason shown)');continue}const tl=lab?await tapLabel(lab.slice(0,14)):null;if(!tl||tl.cov){row(name,'STOP option card «'+(lab||r.txt)+'» not tappable ('+(tl?'covered':'not found')+')');continue}
-   if(process.env.SHOT&&oi===0)await p.screenshot({path:'/tmp/claude-0/s/lo-'+name.slice(0,5)+DEV+'.png'});await p.waitForTimeout(500);await settleAll(name+' / '+r.txt);const b1=await snap();
-   if(process.env.DBG)console.log('DBG',name,oi,JSON.stringify(b0),JSON.stringify(b1));
-   row(name,`ok «${r.txt}» → bac ${b0.bac}→${b1.bac} danh ${b0.danh}→${b1.danh} staff ${b0.staff.length}→${b1.staff.length} inv ${b0.inv}→${b1.inv} log+${b1.logs-b0.logs}`)}}
+ if(ONLY!=null){const [name,mk]=CASES[ONLY];const b0=await snap();const cnt=await p.evaluate(mk);if(cnt<0){row(name,'info not buildable here')}else{PREF.i=OPT;const t0=await p.evaluate(()=>Q.map(m=>m.t).join('/'));await p.waitForTimeout(600);const seen=await settleAll(name+' opt'+OPT);const b1=await snap();
+   row(name,`ok option#${OPT}/${cnt} seen=[${seen.join(' ;; ').slice(0,200)}] → bac ${b0.bac}→${b1.bac} danh ${b0.danh}→${b1.danh} duc ${b0.duc}→${b1.duc} staff ${b0.staff.length}→${b1.staff.length} inv ${b0.inv}→${b1.inv} log+${b1.logs-b0.logs} :: ${b1.top[0]||''}`)}}
  /* forced logic cases: result goes to the Sổ ghi / result card; check trace + warning */
  const ENS=()=>{while(S.staff.length<2){const m=mkServ(S.staff.length?'eunuch':'maid');S.staff.push(m);try{OWN_C.set(m,S)}catch(e){}}};
  const LOGIC=[
@@ -57,7 +49,7 @@ const row=(c,r)=>{out.push([c,r]);if(/^STOP/.test(r))stops.push(c+' '+r)};
   ['Tra khảo found spy → Đuổi khỏi cung',()=>{const s=mkServ('maid');S.staff.push(s);try{OWN_C.set(s,S)}catch(e){}const v=liveRivals(true)[0];s.spyFor=key(v);const w=window.roll;window.roll=()=>true;try{knSoldFound(s);const r=servDo(S,'phat',s);log(r);return{id:s.sid,nm:s.name,r:String(r).replace(/<[^>]*>/g,'').slice(0,240)}}finally{window.roll=w}}],
   ['spyFound (spy reveal)',()=>{const s=mkServ('maid');S.staff.push(s);try{OWN_C.set(s,S)}catch(e){}const v=liveRivals(true)[0];s.spyFor=key(v);const r=spyFound(s);return{id:s.sid,nm:s.name,r:typeof r==='string'?r.replace(/<[^>]*>/g,'').slice(0,240):'(no text returned; see log: '+(S.logs[0]||'').replace(/<[^>]*>/g,'').slice(0,120)+')'}}],
   ['Phạt vô cớ → servant sells her out later',()=>{const s=S.staff[0]||mkServ('maid');if(!S.staff.length){S.staff.push(s);OWN_C.set(s,S)}const r=svPunishNoCause(S,s);log(r);return{id:s.sid,nm:s.name,r:String(r).replace(/<[^>]*>/g,'').slice(0,240)}}]];
- for(const [name,fn] of LOGIC){const b0=await snap();let info;try{await p.evaluate(()=>{while(S.staff.length<2){const m=mkServ('maid');S.staff.push(m);try{OWN_C.set(m,S)}catch(e){}}});info=await p.evaluate(fn)}catch(e){row(name,'STOP js-error '+e.message.slice(0,100));continue}
+ for(const [name,fn] of (ONLY!=null?[]:LOGIC)){const b0=await snap();let info;try{await p.evaluate(()=>{while(S.staff.length<2){const m=mkServ('maid');S.staff.push(m);try{OWN_C.set(m,S)}catch(e){}}});info=await p.evaluate(fn)}catch(e){row(name,'STOP js-error '+e.message.slice(0,100));continue}
   await settleAll(name);const b1=await snap();const traced=await p.evaluate(([id,nm])=>({reg:!!servById(id),inLog:S.logs.some(l=>l.includes(nm)),inNews:JSON.stringify(S.news||[]).includes(nm)}),[info.id,info.nm]);
   const loss=!traced.reg;const told=/Trả|đánh chết|Đuổi|khai|bán|kể/.test(info.r);
   row(name,`${loss&&!(traced.inLog||traced.inNews||told)?'STOP no-trace ':'ok '}${info.nm}: still in a household=${traced.reg}, named in Sổ ghi=${traced.inLog}, news=${traced.inNews}, told in the result line=${told} | inv ${b0.inv}→${b1.inv}, bac ${b0.bac}→${b1.bac} | «${info.r}»`)}
