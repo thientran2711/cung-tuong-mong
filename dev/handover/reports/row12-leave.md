@@ -259,3 +259,49 @@ Ancestry: 7d7c6886 is an ancestor of 8ac4954c; `git merge-tree --write-tree --na
 | own probes (dev scratch) | FAIL 1 + FAIL 2 above |
 Not run after the FAIL was clear (the r4 rv runs them on the final sha): quickcheck ALONE, q-softlock alone ×3 branch/LIVE, oldsave-r1, device shots Fold 755x1000 + iPad 1180x820. r4 must also merge LIVE 42b55b80 (built files only conflict).
 Shots: none taken (nothing on the CDN, nothing to wipe).
+
+## r4 (B FIXER ROW 12 leave r4, session_01N1tNP41iCMTUkrqnYpFw4d, opus; START_CTX ~3 %; depth 6) — 11/28/2026
+PRIORITY #1 CHECK ('row12|accw|warning before punishment|cutPay|tịch thu|lãnh cung gate'): OD L2531 (25/11 ~23:33Z) + row 12 WORKLIST_OPEN | main LIVE 51a310e2 (⊃ 06f1c98a ⊃ 42b55b80) | review/* row12-leave-r3 8ac4954c (FAIL, «## REVIEW r3») → review/row12-leave-r4 | claims B-ROW12 r4 FIXER = this session.
+KIT CHECK: reuses pushDil / PEND standard dialog (card-flip options) + j67 «tốn · được» line + Tốn row + pv() figure + oddsCl words — no new kit part, no KIT REQUEST. The two new cores say their matter as a whole sentence «Tin dữ: … Trong N buổi tới, ngươi …» (the r3 servant-core form).
+Base: review/row12-leave-r3 8ac4954c + merges of LIVE 42b55b80, 06f1c98a, 51a310e2 (code conflicts only in assemble.py (union, jaccw.js kept LAST), j42.js (main's mcwMonth + our srvKill), j8.js (main's netThK threshold + our confJewel); built files rebuilt).
+
+### What changed (rv r3 FAIL 1–2, each as a family)
+1. **Lãnh cung gate hole (FAIL 1).** The blanket «S.out → the cores refuse it themselves» exemption is gone. New `awOutNoop(fn,A)`: in lãnh cung only a core that REALLY lands nothing passes unheld — fall · demote · cold (they return on S.out), punTier vừa / nặng (punGiang / punCold return; not when pregnant: punDefer stores it), chPunishX / chPunish of those weights when nothing is seized (vp / il) and no extras are paid (uh / mc). Everything else on her in lãnh cung (punish's cấm túc, a nhẹ charge, framed, a death sentence, khất bổng, a seizure, a deferral) is HELD + warned like anywhere. `awLive(S)` = alive (no longer «not in lãnh cung»), so an NPC act on her there prepares 2 buổi with the three ways out (law 1 unchanged).
+2. **Pay / item takes are punishments (FAIL 2 + whole-game sweep).** Two new named cores in jpun.js, wrapped by the gate: `cutPayOn(p,m,by,why)` (khất bổng) and `confJewel(a,v)` (tịch thu one plain jewel; unfounded = BAL.tw.confNo on the taker; the piece → Nội vụ phủ store by ilSeize "conf", law 6c traceable; same code for her as Empress and the NPC Empress, law 1). Routed through them: jagacts hhAct «hh:cutpay» / «hh:conf» (the live agent deeds), j20 payCuts and j8 monthly tịch thu (agDOn off), j8 empAct cutpay / conf (her own act), jration lxCaught, jrd_cn CN_PAY, jrd_muoi MUOI_PAY, jrd_nc «ứng trước bổng lộc» (her own card). Held card: «Tin dữ: Hoàng hậu X truyền Nội vụ phủ khất bổng lộc của ngươi. Trong 2 buổi tới, ngươi bị khất bổng lộc một tháng.» / «… bị thu <món> về kho Nội vụ phủ.» + Vừa · Dàn xếp với Hoàng hậu (Bạc 20) · Nặng · Cầu Thái hậu che chở (Bạc 150).
+3. **accw-scan F (new) + C.** F: every `.cutPay =` raise must sit inside a core (cutPayOn / punish); every seizure call (ilSeize / vpSeize / dhConfiscate / ilGone(…,"conf") / toStore(…,"conf")) inside a core or reasoned (TAKE_OK: her own night card vpSeize, dhConfiscate = follow-on of an already-gated punishment, wkSell = the seller's own act, the machinery). C: no blanket S.out exemption in awNeed; awLive(S) does not read S.out.
+4. **accw-fuzz deterministic + widened.** Seeded Math.random from the first page script (addInitScript) and inside the run; crypto.getRandomValues (j52 nlSeed, j67 rnd67) from the same seed; performance.now and Date.now / new Date() = fixed step counters (agent slices cut by count, not box speed); 2.5 s settle after load so every load-timer re-wrap has run. Proof: the same seeds run twice → identical result lines (before the clock/crypto lock 2 of 3 seeds differed). Traps added: S.cutPay up, ilSeize / vpSeize on her. Each consort life now spends 30 %→60 % of its buổi in lãnh cung (her own tap sends her; NPCs keep acting on her). Default 12 consort + 4 servant seeds. The house quarantine of an epidemic (j13, not a punishment; same reason as scan BYPASS j13) is recognised by its stack.
+5. accw.test sections F (lãnh cung: world punish held, NPC chPunish held, fall/demote land nothing → nothing held, NPC Tố giác lands nothing unwarned) + G (hh:cutpay / hh:conf held → fall on their day, the jewel to a real place; NPC victim falls at once; her own «ứng trước» falls at once).
+
+### LAW 11 family — before / after
+| check | r3 8ac4954c | r4 |
+|---|---|---|
+| gate cores | 14 | 16 (+cutPayOn, confJewel) |
+| core call sites → gate | 171 | 184 |
+| khất bổng writes outside a core | 7 (j20, jagacts hh, j8 empAct, jration, jrd_cn, jrd_muoi, jrd_nc) | 0 |
+| item seizures outside a core / unreasoned | 3 (j8 monthly conf, j8 empAct conf, jagacts hh:conf) | 0 (11 takes: in a core / reasoned) |
+| blanket S.out exemption in awNeed / awLive(S) reads S.out | yes / yes | no / no |
+| accw-scan (new version run on each tree) | **FAIL 14** | **PASS** |
+| own probe: world punish / NPC chPunish on her in lãnh cung | cấm túc 0→2, held 0 | held 1, cấm túc unchanged |
+| own probe: AGRUN hh:cutpay / hh:conf on her | cutPay 0→1 / inv −1, held 0 | held 1, nothing taken until its day |
+| accw-fuzz consort | FAIL 4/12 (timer-dependent) | 12/12 PASS, deterministic |
+
+### Tests (this box, ONE browser process at a time) — on 505fee3f (LIVE 06f1c98a merged); rerun on d183b4af (LIVE 51a310e2) see HANDOVER
+| test | result |
+|---|---|
+| accw.test.js (Fold) | **85/85 ×3** · LIVE **FAIL 2/9** · MUTATE (__awoff page) **FAIL 3/9** |
+| accw-scan.js | PASS (184 → gate; 47/47 direct writes; die() 9/9; split 17/17; takes 11/11) |
+| accw-fuzz.js 300 buổi × 12 consort + 4 servant | **16/16 PASS** · MUTATE=1 **FAIL 4** · determinism: 3 seeds × 2 runs identical |
+| punish-tier Fold + iPad · punish-wit · charge-smoke · charge-taps · charge-followups | ALL PASS |
+| charge-trinh-punish ×5 | 5/5 PASS |
+| leave-palace.test | 135/135 |
+| one-core-guard | PASS |
+| oldsave-r1 (LIVE save → branch) | 16 / 16 |
+| q-softlock alone ×3 branch / ×3 LIVE | 3/3 PASS / 3/3 PASS (an earlier run before the 06f1c98a merge FAILed once on «view parked by a tab change», the known flaky line r3 saw on LIVE too) |
+| quickcheck ALONE (quiet box) | run 1 (median of 3): FAIL perf only — longTaskMaxMs 5974 vs live 2526 (core gates PASS, open 2819 ms 0 errors, old save ok); run 2 `--runs 5`: **PASS** 1214 s · render 353/355 · tab 687/649 · buổi 2372/2011 · tasks>200ms 37/59 → the max was a single outlier (as r3's 3619) |
+Shots (scratch /home/user/wt/r12r4-out/shots, not uploaded; Fold 755x1000@2 + iPad 1180x820@2; looked at 3×): khất bổng card (Tin dữ … một tháng; Vừa Khó lường Bạc 20 · Nặng Có cơ Bạc 150), tịch thu card (… bị thu vòng bạc hoa mai về kho Nội vụ phủ), lãnh cung punish card («Quý nhân · lãnh cung»; Nhẹ Tốn không · Nặng Có cơ Bạc 150); no overflow, 0 page errors.
+Not changed (advisory r2/r3, for MAIN): Vừa/Nặng prices not scaled by the held tier; NPC victims of world roads fall at once; Thái hậu «th:admon» (Sủng −) read as rumour-class.
+
+## HANDOVER r4
+- Head: review/row12-leave-r4 **d183b4af5a615fa8a4e8e08a9ff187223334c00e** (pushed) = r4 fixes + merge LIVE 51a310e2. Worktree /home/user/wt/r12r4; scratch /home/user/wt/r12r4-out.
+- Fixed: rv r3 FAIL 1 (lãnh cung hole, deterministic fuzz) + FAIL 2 (khất bổng / tịch thu cores + whole-game sweep). Everything above passed on 505fee3f (LIVE 06f1c98a).
+- Running at 20:40Z on d183b4af: /home/user/wt/r12r4-out/run.sh (full gate list; one line per gate in /home/user/wt/r12r4-out/res/SUMMARY, «exit=0» = pass, details res/<name>.txt) then quickcheck `--runs 5` → res/qc3.txt (last «QUICKCHECK» line). No new code is expected; if a gate FAILs on d183b4af, the successor compares with the 505fee3f results above (same code, only the LIVE merge differs).
