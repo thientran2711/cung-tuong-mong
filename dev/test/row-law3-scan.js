@@ -31,7 +31,7 @@ const isGainTxt=t=>/\+\s*\d|\+$|\+\s*\(/.test(t)&&!/(ghen|oán|nghi|giận|ghét
  const p=await ctx.newPage();p.setDefaultTimeout(0);const perr=[];p.on('pageerror',e=>perr.push(e.message.slice(0,200)));
  await p.goto(URL,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function',null,{timeout:0});await p.waitForTimeout(1500);
  await p.evaluate(LIB);await p.evaluate(PROBE);
- if(process.env.MUTANT==='b')await p.evaluate(()=>{if(window.ONE)ONE.lockW=()=>"—"});
+ /* E-GAIN4E: env MUTANT=b removed — E-GAIN4 ONE.lockW deleted (law 14, LIVE K-TIER-LEAD tierOffTxt kept); the lead is proven by kit-tier-lead KMUT=1 */
  /* E-GAIN4C: (c) is proven by a SOURCE mutant (jtoil verdict back on «risk», the pre-ACT-MOVE-6 line), no env mutant */
  const ALL=[];const DT=(process.env.DRAWS||'0,1,2').split(',').map(Number);
  for(const sc of (SC||'dau,toi,cao,con,hau,hh').split(',')){await p.evaluate(n=>AA.scen(n),sc);const SF=await p.evaluate(()=>AA.surfaces().filter(s=>s.tab==="act"));

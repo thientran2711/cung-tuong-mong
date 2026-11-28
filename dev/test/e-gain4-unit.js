@@ -1,7 +1,7 @@
 /* E-GAIN4 UNIT (laws 3 / 4 / 7 / 11): fixed SELF cases, one block per item, on the real page code (no rolls).
    (a) WRONG TAB: kitActCat of «Đổi người chạy việc» and every «Đổi người …» guard choice ≠ Trừng phạt / Buôn bán; «Hỏi người hầu: đó là ai?» ≠ Hầu hạ;
        «Cài người vào cung khác» / «Chưởng sự tra xét cung nữ» ≠ Đi lại; the «Ban thưởng» door (P13r) → Ban thưởng; a child pop-up's «Chăm sóc» → tab Chăm con.
-   (b) LOCKED TIER: a tier row with no way that can run reads its lock reason (ONE.tierW / ONE.lockW, the reader both summaries use), never «—», no «%».
+   (b) LOCKED TIER: a tier with no way that can run NOW names its road (LIVE K-TIER-LEAD ONE.tierOffTxt, the one reader both summaries use: deck lead «vừa: <way> (chưa làm được)», pop-up line «vừa chưa làm được»), never «—», no «%». (E-GAIN4E: E-GAIN4's ONE.lockW / tierW deleted, law 14.)
    (c) BẠI CARRIES NO GAIN: a consort's dress verdict that is HER gain («nàng ta chuộng giản dị: quý ta +N», «bớt ghen») goes to Được (x), never to risk (Bại).
    (d) ĐƯỢC ON EVERY RESULT: «Nhờ giúp đỡ» names Được + Mất from BAL (Bạc + BAL.ag.cx2.help.bac, Danh − BAL.rcv.help.danh); every one-tap pop-up door whose
        picked way has a gain shows that gain (doorGain of the button line non-empty, never only its price) — every rival / hh at every place, 3 draws.
@@ -18,7 +18,7 @@ const src=fs.readFileSync(__dirname+'/act-audit.js','utf8');const LIB=src.slice(
  await p.evaluate(LIB);const MU=process.env.MUTANT||'';
  const R=await p.evaluate(async(MU)=>{const F=[],OK=[];const T=h=>String(h==null?"":h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();const chk=(c,m)=>(c?OK:F).push(m);
   if(MU==='a')KIT_ACT_CATS.unshift(["trung-phat",/đổi người/i],["di-lai",/vào |ra /i],["hau-ha",/người hầu/i]);
-  if(MU==='b'&&window.ONE)ONE.lockW=()=>"—";
+  if(MU==='b'&&window.ONE)ONE.tierOffTxt=()=>"—";
   if(MU==='d'){if(typeof rcvHelpX==="function")window.rcvHelpX=()=>({x:"nàng có thể giúp hết lòng, làm qua loa, từ chối, hoặc đem chuyện đi mách",risk:""})}
   /* (a) */
   const CN=c=>(KIT_CAT[c]||[c])[0];
@@ -29,9 +29,9 @@ const src=fs.readFileSync(__dirname+'/act-audit.js','utf8');const LIB=src.slice(
   await new Promise(r=>setTimeout(r,0));
   /* (b) */
   {const r={k:"hs-nghi",n:"Nghỉ ngơi"};const L=[{id:"d:a",n:"Nghỉ ngơi một lát",x:"",off:false},{id:"d:b",n:"Nghỉ ngơi dưỡng sức",x:"",off:true,why:"Chỉ buổi tối — chờ đến tối"}];
-   let Rw=[];try{Rw=ONE.tierRows(r,L,"me")}catch(e){}const v=Rw.find(x=>x.t==="vừa");const w=v&&typeof ONE.tierW==="function"?ONE.tierW(v,m=>T(m.n)):"—";
-   chk(v&&w&&w!=="—"&&!/%/.test(w)&&/buổi tối/.test(w),`b: locked tier «vừa» reads «${w}»`);
-   const w2=typeof ONE.lockW==="function"?ONE.lockW(""):"—";chk(w2&&w2!=="—",`b: lock reason without text reads «${w2}»`)}
+   let Rw=[];try{Rw=ONE.tierRows(r,L,"me")}catch(e){}const v=Rw.find(x=>x.t==="vừa");const F=typeof ONE.tierOffTxt==="function"?ONE.tierOffTxt:()=>"—";const w=v?T(F(v,1)):"—";
+   chk(v&&w&&w!=="—"&&!/%/.test(w)&&/Nghỉ ngơi dưỡng sức/.test(w),`b: locked tier «vừa» deck lead reads «${w}»`);
+   const w2=v?T(F(v,0)):"—";chk(w2&&w2!=="—"&&!/%/.test(w2),`b: locked tier «vừa» pop-up line reads «${w2}»`)}
   /* (c) */
   {const tr0=window.toilRival,to0=window.toilOn;let Lr=[];try{window.toilOn=()=>true;window.toilRival=(v,d)=>d?null:{txt:"nàng ta chuộng giản dị: quý ta +"+BAL.toil.praisePlain,aff:BAL.toil.praisePlain,g:0};
     /* a world with a consort met at some place (AA.scen worlds are drawn: try states in turn) */

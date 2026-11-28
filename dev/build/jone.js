@@ -132,11 +132,6 @@ ONE.runM=runM;
 function goOne(pp,r,tier){const {p,L}=members(pp,r);if(!p)return false;const T=tier?L.filter(m=>tierOf(r,m)===tier):L;const m=pick(r,T,seedOf(r,who(p),tier));if(!m)return false;runM(r,m,T,tier);return true}
 ONE.go=goOne;
 const wordOf=o=>o>=100?"":(typeof dfWord==="function"?dfWord(o):"");
-/* E-GAIN4 (b), law 3 / VANPHONG: a tier none of whose ways can run now says WHY in the summary line (the lock reason of its first way: cardWhy / a.lock text /
-   «không đủ bạc» / whyTime — the same words its row shows), never a bare «—». The reason's head only (before « — » and any «(…)» count), first letter small. */
-function lockW(why){let w=txt(why).replace(/\s*\([^)]*\)/g,"").split(" — ")[0].replace(/[.;:,\s]+$/,"").trim();if(!w)w="chưa làm được";return w.charAt(0).toLowerCase()+w.slice(1)}
-ONE.lockW=lockW;
-const tierW=(x,f)=>x.m&&!x.off?f(x.m):ONE.lockW(x.off&&x.off.why);ONE.tierW=tierW;
 function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>tierOf(r,m)===t);if(!T.length)continue;const m=pick(r,T,seedOf(r,wh,t));
   const free=T.filter(x=>!x.off);const harm=(M[r.k]||{}).harm;
   let x="",n=`${r.n} · ${t}`;if(m){const ln=String(m.x||"");/* the member's own kit line (optLine HTML: odds · tốn · được · hỏng), unchanged */
@@ -149,6 +144,11 @@ function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>t
    hint=dh?lv=>{let b="";try{b=kitHint({n:rn,x:rx},null,lv).hint}catch(e){}if(b&&!/^(chẳng được gì|không được mất gì)/.test(b))return b;try{return dh(lv)}catch(e){return b}}:undefined}
   rows.push({t,m,T,n,x:x||(m?"chọn rồi xem kết quả ở bước sau":`chưa làm được: ${txt(why0)}`),c,hint,off:m?null:{why:why0}})}return rows}
 ONE.tierRows=tierRows;
+/* K-TIER-LEAD (kit keeper KK73 28/11, RV-190 follow-up; laws 2 / 11): a tier whose way is not open NOW (wrong buổi, not enough Sức, …) still
+   names its road on the lead — «vừa: Nghỉ ngơi dưỡng sức (chưa làm được)» on the deck card, «vừa chưa làm được» on the dialog line — never a bare «—»
+   that reads as «no dearer road» (the tier has one; its own row says why it is closed). «—» only when the tier really has no member. */
+function tierOffTxt(x,named){const T=(x&&x.T)||[];if(!T.length)return "—";return named?`${txt(T[0].n)} (chưa làm được)`:"chưa làm được"}
+ONE.tierOffTxt=tierOffTxt;/* E-GAIN4E: read by dev/test/e-gain4-unit (b) */
 /* perf: one paint asks the same person + door many times (render → dfActs → card); the members list is kept for that paint only (state stamp) */
 const MC={c:new Map(),t:0};
 function stamp(){try{return [S.turn||0,S.buoi||0,typeof used!=="undefined"?used:0,S.logSeq||0,S.bac|0,S.suc|0,S.place,Q.length,S.visit&&S.visit.talked,JSON.stringify(S.visit&&S.visit.tk||{}),JSON.stringify(S.arts||{}),(S.emp&&S.emp.known)?Object.keys(S.emp.known).length:0].join(":")}catch(e){return Math.random()}}
@@ -166,7 +166,7 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
       acts only carries none); a one-tap door then takes its picked member's own (the copy below) */
    {const U=f=>[...new Set(L.flatMap(m=>m&&m.a&&m.a[f]?String(m.a[f]).split(", "):[]))].join(", ")||undefined;d.kemG=U("kemG");d.kem=U("kem")}
    const md=ONE.mode(r.k);if(md==="keep")continue;const tiers=TI.filter(t=>L.some(m=>tierOf(r,m)===t));
-   if(md==="tier"&&tiers.length>=2){const R=tierRows(r,L,who(p));d.x=R.map(x=>x.m&&!x.off?`${x.t} ${wordOf(oddsM(x.m))||txt(x.m.n)}`:`${x.t}: ${tierW(x)}`).join(" · ");d.one="tier";
+   if(md==="tier"&&tiers.length>=2){const R=tierRows(r,L,who(p));d.x=R.map(x=>`${x.t} ${x.m&&!x.off?wordOf(oddsM(x.m))||txt(x.m.n):tierOffTxt(x,0)}`).join(" · ");d.one="tier";
     if(R.every(x=>x.off)){d.lock=true;d.t=R[0].off.why}continue}
    const m=pick(r,L,seedOf(r,who(p)));d.one="one";
    if(!m){d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được";continue}
@@ -209,7 +209,7 @@ window.addEventListener("click",e=>{if(!ONE.on)return;const b=e.target.closest&&
 /* the deck door's small line: the pick (ONE) or the 3 tier words (TIER) */
 function deckPaint(){const P=document.getElementById("panel");if(!P||!Array.isArray(deck))return;for(const b of P.querySelectorAll("button[data-ddoor]")){if(b.dataset.one)continue;b.dataset.one=1;
  try{const r=deckRowR(b);const md=ONE.mode(r.k);if(md==="keep")continue;const L=deckM(b);const p=b.querySelector("p");
-  if(md==="tier"){const R=tierRows(r,L,"me");if(R.length>=2){if(p)p.textContent=R.map(x=>`${x.t}: ${tierW(x,m=>txt(m.n))}`).join(" · ");continue}}
+  if(md==="tier"){const R=tierRows(r,L,"me");if(R.length>=2){if(p)p.textContent=R.map(x=>`${x.t}: ${x.m&&!x.off?txt(x.m.n):tierOffTxt(x,1)}`).join(" · ");continue}}
   const m=pick(r,L,seedOf(r,"me"));if(!m)continue;const i=deck.indexOf(m.a);if(p)p.textContent=txt(m.n);
   /* the pick's own odds chip + Tốn/Thành/Bại grid (the kit card of that way), so the word she sees is the way that will run */
   const tp=document.createElement("template");tp.innerHTML=String(cardH(m.a,i)).trim();const nb=tp.content.querySelector("button");if(!nb)continue;
