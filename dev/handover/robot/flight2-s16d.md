@@ -9,3 +9,7 @@ Expect «RESUME: save restored … content identical». If the save is not ident
 Lessons: (1) pinned port must answer BEFORE launch (pre-serve with --t) or the harness' own spawn walks slowly and the loop piles up servers; (2) do not pkill chrome while runner is starting; (3) run lives with setsid nohup, check pid + port each ping.
 Bugs so far: dev/handover/robot/flight2-s16d-bugs.md. Illness scan: not yet done on moments (4 illness-word lines at buoi 123; grep moments for bệnh/ốm/thái y/Tĩnh dưỡng at the end).
 At LIFE DONE: node dev/measure/robot-audit.js (handover branch) → -audit.md, push on review/flight2-s16, send «LIFE DONE flight2-s16d …».
+
+## s16 #3 END — 11/28 18:35Z
+FLIGHT-SWITCH (not LIFE DONE): stopped by order of F c4 (MAIN 190). Resumed twice from ckpt (content identical each time, hashes a53da201, 6dce662c, 5b309ccb, f3ea4f10). Last ckpt buoi ~2700, year 19, bugs 24, stuck 0, dead 0. Idle kill: container froze whenever the session was idle; a run_in_background watcher kept it alive.
+Resume command and pin: see s16 #2 END above (b 8af7b3429f38, t 2026-11-27T21:15Z, harness 795f87ec).

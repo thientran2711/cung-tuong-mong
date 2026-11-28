@@ -27,3 +27,7 @@
 - {"type": "harness", "msg": "runner error: page.waitForTimeout: Target page, context or browser has been closed", "n": 1}
 
 ## dead buttons
+
+## FLIGHT-SWITCH (not LIFE DONE) — 11/28 18:35Z (s16 #3)
+Ordered by F c4 (FLIGHT PLAN MAIN 190 18:10Z): flight2-s16d stopped on old pin b 8af7b3429f38 (it kept dying in idle gaps). The life is NOT finished and NOT a valid life result.
+State at last ckpt 18:30:25Z: buoi ~2700+ (year 19), bugs 24, stuck 0, dead 0. Ckpt in flight2-s16d-ckpt/ (resume=1 possible on the same pin).
