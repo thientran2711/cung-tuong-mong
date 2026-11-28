@@ -61,4 +61,11 @@ function kitNoLock(m){try{if(!m||!m.opts||!m.opts.length||typeof S==="undefined"
   try{const M=document.getElementById("modal");if(m&&m===Q[0]&&m.opts&&M&&!M.hidden&&!m.opts.some(c=>c&&(c.__nlAdd||c.kgx))&&!(typeof kitCancelIx==="function"&&kitCancelIx(m)>=0)&&kitDomDead()){
    m.__nlDom=1;kitNoLock(m);if(m.opts.some(c=>c&&c.__nlAdd))return s0.apply(this,arguments)}}catch(e){console.error("kitNoLock dom",e)}return r}}
  if(typeof chooseM==="function"){const c0=chooseM;chooseM=function(i){try{const m=typeof Q!=="undefined"?Q[0]:null;if(m&&m.opts){kitNoLock(m);const c=m.opts[i];if(c&&c.__nlAdd)return closeModal()}}catch(e){console.error(e)}return c0.apply(this,arguments)}}})();
-window.kitNoLock=kitNoLock;window.kitCancelIx=kitCancelIx;window.kitLockWhy=kitLockWhy;window.kitTakeable=kitTakeable;window.kitBacSub=kitBacSub;window.kitFloorOk=kitFloorOk;window.kitDomDead=kitDomDead;
+/* d-ps-heir (flight play-stopper, LAW 11 «null card» family, dev/test/qnull-scan.py): a card builder that may answer null (every j3 rcpReg builder,
+   jdc dcGateK, j95b rumour, jeitem pilfer) pushed straight into Q left a null at Q[0]: j3 showModal threw on m.cls, j68 evGate on m.__seen,
+   no dialog came and «Chờ tin» stayed greyed for ever (softlock, Fold kids-grow run 28/11). The call sites are guarded; this is the net on the
+   ONE draw path: every non-object entry leaves Q before a card is drawn (logged once for the robots, like __deadCards). */
+function kitQClean(){try{if(typeof Q==="undefined"||!Q||!Q.length)return 0;let n=0;for(let i=Q.length-1;i>=0;i--){const m=Q[i];if(!m||typeof m!=="object"){Q.splice(i,1);n++}}
+ if(n){(window.__nullCards=window.__nullCards||[]).push({n,turn:typeof S==="object"&&S?S.turn:null});console.warn("null card net:",n)}return n}catch(e){return 0}}
+(function(){if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){kitQClean();return s0.apply(this,arguments)}})();
+window.kitQClean=kitQClean;window.kitNoLock=kitNoLock;window.kitCancelIx=kitCancelIx;window.kitLockWhy=kitLockWhy;window.kitTakeable=kitTakeable;window.kitBacSub=kitBacSub;window.kitFloorOk=kitFloorOk;window.kitDomDead=kitDomDead;

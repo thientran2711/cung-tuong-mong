@@ -145,7 +145,7 @@ function bk6(){return wk()*B4N+(S.buoi||0)}
 let EVHOLD=[],EVLAST=null;lifeStore("EVHOLD held events",()=>{EVHOLD=[];EVLAST=null});/* was reset by start() only: a slot load released the OLD life's held events into the loaded one */
 function evDropInfo(m){if(!m.opts&&m.h){try{log(evTxt(m).slice(0,200))}catch(e){}}}
 /* dry=1 (D13 jspread, during a buổi change): hold / drop the optional cards exactly as at a real show, but mark nothing as shown */
-function evGate(dry){if(!S||S.dead||window.__e68off||!Q.length||E68LD)return;const sc=evS();const b=bk6(),day=wk();if(sc.day!==day){sc.day=day;sc.dn=0}
+function evGate(dry){if(typeof kitQClean==="function")kitQClean();/* d-ps-heir: no null card (jnolock) */if(!S||S.dead||window.__e68off||!Q.length||E68LD)return;const sc=evS();const b=bk6(),day=wk();if(sc.day!==day){sc.day=day;sc.dn=0}
  const now=wk();let keepOpt=Q[0]&&Q[0]===EVLAST&&evOptional(Q[0]);const hasMust=Q.some(m=>!evOptional(m)&&!m.__seen);
  for(let i=0;i<Q.length;i++){const m=Q[i];if(m===EVLAST&&i===0)continue;if(!evOptional(m))continue;
   const K=evKeys(m);const tl=sc.tpl[K.tpl],kl=sc.key[K.key];
