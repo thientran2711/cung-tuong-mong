@@ -849,10 +849,10 @@ B-REGATE-SAVE (save-fail-warn-r2 + kk77 onto LIVE; §B) | review/save-fail-warn-
 B-PLAYSTOP-PUNISH (flight; §C) | review/b-ps-punish | session_01N1tNP4rVLdsuNd9Cqs8QMV (opus) | RUNNING | 28/11 18:55Z (Foreman B ROOT 3 child 5)
 B-PLAYSTOP-ROLES (flight; §D) | review/b-ps-roles | session_01N1tNP5VRbxaSZKxTkAhSFv (opus) | RUNNING | 28/11 18:55Z (Foreman B ROOT 3 child 5)
 B-PLAYSTOP-DLG (flight; §E) | review/b-ps-dlg | session_01N1tNP54RCNMDukxZ9cvaSv (sonnet) | RUNNING | 28/11 18:55Z (Foreman B ROOT 3 child 5)
-E-FS1 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS1 | (opening) | RUNNING | 28/11 19:05Z (Foreman E C14)
-E-FS2 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS2 | (opening) | RUNNING | 28/11 19:05Z (Foreman E C14)
-E-FS3 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS3 | (opening) | RUNNING | 28/11 19:05Z (Foreman E C14)
-E-FS4 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS4 | (opening) | RUNNING | 28/11 19:05Z (Foreman E C14)
+E-FS1 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS1 | session_01DgYSWm77rKt6H5Na7mtJ6F (sonnet) | RUNNING | 28/11 19:05Z (Foreman E C14)
+E-FS2 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS2 | session_01DgYSWonpcfNV4feRPA7cei (sonnet) | RUNNING | 28/11 19:05Z (Foreman E C14)
+E-FS3 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS3 | session_01DgYSWnh7HGJ9YZMPdyJWAR (sonnet) | RUNNING | 28/11 19:05Z (Foreman E C14)
+E-FS4 (flight play-stopper seat, full lives on newest LIVE) | robot/flight/E-FS4 | session_01DgYSWqDkaN2NSGAHQNnDPd (sonnet) | RUNNING | 28/11 19:05Z (Foreman E C14)
 D-PS-rank (flight play-stopper hunt, D area rank) | review/d-ps-rank | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izEH4T3x5ThYdK1ZXRR | RUNNING | 28/11 18:50Z
 D-PS-gift (flight play-stopper hunt, D area gift) | review/d-ps-gift | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izG7fhu2EhY1mGVtKAn | RUNNING | 28/11 18:50Z
 D-PS-oan (flight play-stopper hunt, D area oan) | review/d-ps-oan | FOREMAN D c1 session_01964izEjgq1QpDxptm42Ftm / session_01964izBpSk9ESQNqimAGDiD | RUNNING | 28/11 18:50Z
