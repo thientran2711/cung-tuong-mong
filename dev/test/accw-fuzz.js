@@ -7,7 +7,7 @@
    Consort life: the NPC buổi (rivalsBuoi) + the month (endTurn) are driven straight (her own day cards would hold nextBuoi in a bot run).
    MUTATE=1 turns the gate off (window.__awoff) — the fuzz must then FAIL.
    r4 (rv r3 FAIL 1 + 2): DETERMINISTIC — Math.random is seeded from the first script of the page (addInitScript), and the frame clock
-   performance.now is a fixed step counter inside the run, so the agent slices (BAL.ag.perf.slice budget) cut at the same place on every box:
+   performance.now and the wall clock (Date.now / new Date()) are fixed step counters and crypto.getRandomValues draws from the seeded Math.random, so the agent slices (BAL.ag.perf.slice budget) cut at the same place on every box:
    the same seed = the same life = the same verdict. Traps widened: khất bổng (S.cutPay up) and every item take on her (ilSeize / vpSeize /
    confJewel). Consort lives also spend a stretch in lãnh cung (her own tap sends her there) while the NPCs keep acting on her.
    usage: node dev/test/accw-fuzz.js [index.html] [buổi=300] [consort seeds=12] [servant seeds=4]   → exit 1 on FAIL or page error */
@@ -20,7 +20,8 @@ const NB=+(process.argv[3]||300),NS=+(process.argv[4]||12),NV=+(process.argv[5]|
   await p.addInitScript(sd0=>{let s=sd0;Math.random=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}},(sd*104729+(life==='servant'?7:0))%2147483646+1);
   await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());await p.goto(URL,{waitUntil:'domcontentloaded'});
   for(let i=0;i<300;i++){if(await p.evaluate(()=>typeof start==='function'&&!!window.__ctmBuilt).catch(()=>false))break;await sleep(300)}
-  const r=await p.evaluate(([life,sd,NB,MUT])=>{let seed=sd*7919;Math.random=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};let clk=0;performance.now=()=>(clk+=0.01)/* a fixed frame clock: slices cut by count, not by the box's speed */;
+  await sleep(2500)/* r4: every load timer (the 0 / 400 ms re-wraps of the gate, j95 / jagent wraps) has run before the life starts — same wrap order on every box */;
+  const r=await p.evaluate(([life,sd,NB,MUT])=>{let seed=sd*7919;Math.random=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};let clk=0;performance.now=()=>(clk+=0.01)/* a fixed frame clock: slices cut by count, not by the box's speed */;let dk=1.8e12;const D0=Date;const DN=()=>(dk+=7);window.Date=class extends D0{constructor(...a){super(...(a.length?a:[DN()]))}static now(){return DN()}}/* the wall clock too (Date.now / new Date() drive some timers and marks) */;try{crypto.getRandomValues=a=>{const m=a.BYTES_PER_ELEMENT===1?256:a.BYTES_PER_ELEMENT===2?65536:4294967296;for(let i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*m);return a}}catch(e){}/* j52 nlSeed (a new life) and j67 rnd67 (road events) draw from crypto: seeded too */;
    window.__bot=1;if(MUT)window.__awoff=1/* MUTATE=1: the gate off → the fuzz must FAIL */;localStorage.clear();SLOT=4;document.getElementById('title').hidden=true;window.__nlInner=1;start();
    for(let i=0;i<80&&(life==='servant'?!isSrv():isSrv());i++)start();window.__nlInner=0;quiet=false;if(life==='servant'?!isSrv():isSrv())return {skip:1};
    const bad=[],seen={held:0,fired:0,her:0,ok:0,pre:0};let FIRE=0,OKW=0;

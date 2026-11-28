@@ -2,7 +2,8 @@
    Owner OD 25/11 ~23:33Z (L2531, verbatim part): "a punishment never falls without a prior visible warning. Whole family: every forced
    move (giải ra, cấm túc, lãnh cung, đuổi về, triệu kiến)".
    ONE rule, ONE path (law 11). Every punishment core — punish · fall · demote · chPunishX (chPunish / chConfess / chLie / chBack) ·
-   deathSentence · cold · punTier · srvAffairCaught · chSrvEnd · srvLaundry · srvKill — is wrapped here (this file is assembled LAST, so this wrapper is the
+   deathSentence · cold · punTier · srvAffairCaught · chSrvEnd · srvLaundry · srvKill · srvBeat · cutPayOn (khất bổng) · confJewel (tịch thu)
+   (r4) — is wrapped here (this file is assembled LAST, so this wrapper is the
    outermost one). When a core would land on HER and the road is not her own choice, nothing falls now:
      · «her own choice» = inside her tap on a card option (chooseM: the card already said «hỏng / lộ: bị phạt …») or her own act (runAct a===S);
      · «not hers» = an NPC is the doer (runAct of an NPC, a «by» / ACTX / CHX accuser who is not her), or the world turn (nextBuoi / endTurn:

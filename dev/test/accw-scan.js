@@ -119,6 +119,11 @@ const asm=fs.readFileSync(path.join(D,'assemble.py'),'utf8');const list=(asm.mat
 ok(mods.length>100&&mods[mods.length-1]==='jaccw.js',`jaccw.js is the LAST module (outermost wrap): last = ${mods[mods.length-1]} (${mods.length} modules)`);
 const J=fs.readFileSync(path.join(D,'jaccw.js'),'utf8');const C=(J.match(/const CORE=\[([^\]]+)\]/)||[])[1]||'';const wr=[...C.matchAll(/"([^"]+)"/g)].map(x=>x[1]);
 for(const k of ['punish','fall','demote','chPunishX','chPunish','framed','deathSentence','cold','punTier','srvAffairCaught','chSrvEnd','srvLaundry','srvKill','srvBeat','cutPayOn','confJewel'])ok(wr.includes(k),`core «${k}» is wrapped by the gate`);
+/* r4 (rv r3 FAIL 1): no blanket lãnh cung exemption — the gate's awNeed passes a core on her in lãnh cung only through awOutNoop (cores that land
+   nothing there), and awLive(S) does not read S.out (an NPC act on her in lãnh cung prepares like any other) */
+{const nd=(J.match(/function awNeed\([^)]*\)\{[\s\S]*?\n(?=function |\/\*)/)||[''])[0],lv=(J.match(/function awLive\(p\)\{[^\n]*/)||[''])[0];
+ ok(nd.length>50&&!/S\.out\)return false/.test(nd)&&/awOutNoop\(fn,A\)/.test(nd),'gate: no blanket S.out exemption in awNeed (only awOutNoop: cores that land nothing in lãnh cung)');
+ ok(/p===S\?!S\.dead:/.test(lv),'gate: awLive(S) = alive (lãnh cung does not switch the act-level warning off)')}
 /* chPunish / chConfess / chLie / chBack / punLight / framed reach a wrapped core inside (one penalty = one gate) */
 const src=F.map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n');
 for(const [k,inner] of [['chPunish','chPunishX'],['chConfess','chPunishX'],['chLie','chPunishX'],['chBack','chPunishX'],['framed','punish']]){const d=(src.match(new RegExp(`function ${k}\\([^)]*\\)\\{[^\\n]*`))||[''])[0];ok(d.includes(inner+'('),`${k}() falls through the wrapped ${inner}()`)}
