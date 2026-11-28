@@ -591,7 +591,7 @@ rdDef("tt_tranh",9,{t:"Gia ấn phủ Tể tướng",w:"emp",sj:"cuộc tranh gi
  g:"Chuyện ai giữ gia ấn phủ Tể tướng lọt ra triều. Hoàng thượng để ý: phủ Tể tướng nghiêng về ai, triều nghiêng theo đó.",
  p:[["s1","s2"],["c1","c2"],["t1"],["x1"]],
  B:{s1:{h:"Hoàng thượng hỏi",w:"emp",if:RDW(1),t:"Hoàng thượng hỏi như đùa: “Nghe nói nàng sắp làm Tể tướng?”",om3:"001",o:[
-  {alt:{n:"Đáp đùa lại",rt:"Ngài cười: “Nàng mà làm Tể tướng thì trẫm khỏi lo.”",rf:"Ngài im lặng."},n:"Thưa thật mọi chuyện",wx:"ngài tin",lx:"ngài lo, thấy phủ Tể tướng quá gần hậu cung",rt:"Ngài nghe, gật đầu.",rf:"Ngài nhíu mày."},
+  {alt:{n:"Đáp đùa lại",rt:"Ngài cười: “Nàng mà làm Tể tướng thì trẫm khỏi lo.”",rf:"Ngài im lặng."},n:"Đáp lời ngài",m:"Thưa thật mọi chuyện",wx:"ngài yên lòng",lx:"ngài không yên lòng về phủ Tể tướng",rt:"Ngài nghe, gật đầu.",rf:"Ngài nhíu mày."},
   {n:"Lảng đi",wx:"không lộ",lx:"ngài nghi ngươi giấu",rt:"Ngươi nói sang chuyện khác."}]},
  s2:{h:"Hoàng thượng không hỏi",w:"emp",if:RDW(0),t:"Hoàng thượng không hỏi gì, nhưng ngài ghé cung {v} nhiều hơn.",o:[
   {n:"Gửi canh",wx:"ngài nhớ",lx:"canh nguội",rt:"Ngài ghé.",rf:"Ngài không ghé."},
