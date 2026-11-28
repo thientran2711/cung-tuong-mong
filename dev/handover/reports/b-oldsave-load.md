@@ -4,7 +4,7 @@ depth 7 (limit 8). START_CTX ~4 % (used_tokens reads 0; own estimate, 1M window)
 LIVE = c2ac3711 (git ls-remote 28/11 ~21:55Z). OLD builds: 5e013076 (25/11 20:28Z), 4cfcda61 (26/11 20:39Z), 772bee4f (27/11 14:33Z), 3211955a (28/11 17:50Z).
 Cases: base, lc (lãnh cung), ct (cấm túc), giang, phe, srv (cung nữ life), srvold (cung nữ age 29, xuất cung road), tn (tú nữ selection days), coop (guest room tag + room list), reb (after death → Chuyển kiếp), big (~4.8 M chars).
 
-## REPORT 1 (28/11 ~22:40Z)
+## REPORT 1 (28/11 22:17Z)
 - oldsave-r1.js (old = 5e013076 → LIVE c2ac3711): **16/16**.
 - Driver proven on 3211955a→LIVE Fold base (5 buổi): load ok, state kept, reload keeps progress, 0 page errors. One card the driver could not close in 3 answers: «Hội phối đồ: báo đề» (already a known family: MAIN 167 empty-modal / WORKLIST row 38) — checking by real tap whether it is a real stuck card on LIVE.
 - Full matrix running now (2 browsers): 5e013076 + 3211955a × all 11 cases × Fold + iPad; 4cfcda61 Fold / 772bee4f iPad × lc,ct,srv,reb,big. 50 buổi each.
