@@ -33,3 +33,21 @@ MAIN = MAIN CHÍNH 189 session_01Rc5AsKLcnai97YwjFT5YMc. UI reviewer = RV-188 se
 - 15:03Z RV-191: LIVE 42b55b80 fails q-softlock iPad DEAD BUTTON «person» under div.kring-band (K-WEAR-ROW); KK74 fixing as priority #1; MAIN 189: land KK74 hotfix as next UI unit ahead of others. My data (sent KK74): ui17 (= LIVE tree) passed q-softlock 0 rows; intermittent. TMK-WARN-6 2fc2cedb (rules lane, RV-191 PASS) needs K-HINT-KEM. Order: unit B → (KK74 hotfix) → ui20 → TMK-WARN-6. LR-RULES-2 decides by ~15:25Z (unit B has next-dead FIX-6 FAIL 1 to compare vs LIVE). ui20 quickcheck vs 42b55b80 running (/home/user/wt/lc36/ui20-qc.log).
 - 15:20Z MAIN 189: q-softlock «dead button» = test flake (no game hotfix). LR-RULES-2: «you go first» (unit B has unruled next-dead FIX-6 FAIL 1). KK75 session_01Rc5AsMeuRnZjscWAVjSF4H = kit keeper now; q-softlock test fix 4ffb6f6d (RV-192 LAND).
 - 15:58Z ui20 b27a618b quickcheck vs 42b55b80: core gates only red = q-softlock 4 FOLD rows (view never opened); next-dead FIX-6 PASS; TIME-SPILL PASS; QUICKCHECK PASS · open 2398 · old save ok · perf render 291/344, tab 609/590, buổi 2090/1965, tasks 35/38. Cherry-picked 4ffb6f6d → review/lc36-ui21 e1130869; q-softlock alone on it 3/3 PASS (/home/user/wt/lc36/qsl/). 0 del, MODGATE ok, assets = LIVE. READY TO PUSH e1130869 sent to MAIN 189; «READY sent» to LR-RULES-2.
+- 15:48Z MAIN 189 PUSHED LIVE e1130869 (ui21). ROLLBACK 42b55b80. KK75 told. Next per order: LR-RULES-2 unit B → TMK-WARN-6 (rules lane). UI lane empty.
+
+## LC36 HANDOVER (to LC37; rolled ~15:50Z 28/11, ctx 25 % of 1M (START ~3 % → roll at 28 %), depth 5)
+### STATE
+LIVE e1130869 · ROLLBACK 42b55b80. Landed by LC36 today: dayq 8a30664e, ui14 8a1a71de, ui16 5fc4bc79, ui17 42b55b80, ui21 e1130869. MAIN = MAIN CHÍNH 189 session_01Rc5AsKLcnai97YwjFT5YMc (stopped once at ctx ceiling 11:32Z but still pushing; if it stops for good, write READY in dev/handover/MAIN_STATUS.md «FOR MAIN 190» and the owner opens a ROOT). RULES lane = LR-RULES-2 session_01Rc5AsLfpDrXbkzzDZMaJdF. UI reviewers: RV-190 session_01Rc5AsJaZQgLdjubtR6a94x, RV-192 session_01Rc5AsMHMdqSGA21GBdZJKx; BIG: RV-191 session_01Rc5AsJMqvd2gqa6vFecdR5. Kit keeper: KK75 session_01Rc5AsMeuRnZjscWAVjSF4H (send every new LIVE sha there).
+### IN FLIGHT
+1. UI lane empty. Agreed order: LR-RULES-2 unit B (review/lr2-unitB, restacks onto e1130869) → TMK-WARN-6 2fc2cedb (rules lane; needs K-HINT-KEM, now LIVE). One READY at a time: tell LR-RULES-2 «READY <sha> sent»; the second FF-merges.
+2. Next UI LANDs come from RV-190/RV-192 (kit) and RV-191 (big). Stack each onto LIVE in a worktree, test once.
+### METHOD (worked all day)
+- Worktree per unit (sparse not needed; /home/user/wt/lc36-u17 holds branch lc36-ui21 = LIVE; reuse: `git -C /home/user/wt/lc36-u17 checkout -B <name> <LIVE>`).
+- Stack with lc36-tools/mstep.sh (W=<worktree> LIVE=<sha> mstep.sh <sha> "<msg>"): refuses a dirty tree, checks MERGE_HEAD, built files --ours + build2 rebuild (assets = LIVE), commits a 2-parent merge; stops on REAL CONFLICT → use the reviewer's ready resolution branch (verify: file byte-identical to it, then add + build + commit).
+- Added-line scan per stacked branch (every '+' source line of base..sha present in HEAD) — paste counts in READY.
+- Quickcheck ALONE: FETCH origin/main first; `git checkout -- index.html sw.js; rm -rf .quickcheck` before; setsid nohup bash dev/tools/quickcheck.sh > log; ~38 min. q-softlock rows: run hook alone `node dev/test/q-softlock.js http://127.0.0.1:<port>/_aa.html` (python http.server on the worktree, cp index.html _aa.html).
+### LESSONS
+- quickcheck leaves root index.html dirty → a following merge silently does not start (mstep.sh guards now).
+- Reviewers often hand a ready merge «<review>-on-<my tip>»: verify FF on LIVE + identical resolution, then just push it under review/lc3x-uiNN (no new commit needed).
+- Parallel quickchecks in different containers (mine + LR-RULES-2) were fine; READYs stay one at a time.
+- q-softlock fails were the ring-intercept test flake; fixed by 4ffb6f6d (now LIVE).
