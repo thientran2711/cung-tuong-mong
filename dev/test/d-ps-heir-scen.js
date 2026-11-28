@@ -86,7 +86,7 @@ module.exports = [
     C.res.qtrace = await C.p.evaluate(() => window.__qtr); C.note('kids: ' + JSON.stringify(s) + ' :: ' + JSON.stringify(L).slice(0, 1200)) } },
   { k: 'cycle-months', run: async C => { /* Kính sự phòng monthly cycle (jcycle) left ON: 4 months of real buổi (each tuần's evening) */
     await C.p.evaluate(() => { S.preg = 0; S.block = 0; S.confined = 0; render() }); const L = [];
-    for (let i = 0; i < 12; i++) { const d = await C.drive({ pick: PICK, max: 60 }); if (!d.free) break; L.push(d.log.map(x => x.split(' → ')[0]).slice(0, 4).join('/'));
+    for (let i = 0; i < 12; i++) { const d = await C.drive({ pick: /^Bỏ qua|^✕$|Nhận|Đã hiểu|Tạ ơn|Tiếp|Ta biết rồi|Chuẩn bị thị tẩm|Tắm gội|Đồng ý|Xong|Được/, max: 60 }); /* a mini-game on the way (Phối đồ): she lets the maid pick («Bỏ qua») */ if (!d.free) break; L.push(d.log.map(x => x.split(' → ')[0]).slice(0, 4).join('/'));
       await C.p.evaluate(() => { if (!S.dead) { S.buoi = B4L; used = 4; render() } }); const ok = await C.rt.tap('#next', { screen: 'page', label: 'Sang ngày mới' });
       if (!ok) { const lr = C.res.rtlog[C.res.rtlog.length - 1] || {}; if (lr.k === 'disabled') { await C.p.waitForTimeout(2500); const d2 = await C.drive({ max: 20 }); if (d2.free && await C.p.evaluate(() => { const b = document.getElementById('next'); return b && b.disabled && !S.dead })) { await C.stop('hidden-queue', '«Sang ngày mới» disabled in the cycle months'); break } continue } await C.stop('covered', '«Sang ngày mới» covered (' + (lr.cover || lr.k) + ')'); break } }
     const s = await C.p.evaluate(() => ({ turn: S.turn, cyc: S.cyc ? Object.keys(S.cyc) : null, preg: S.preg, dead: !!S.dead }));
