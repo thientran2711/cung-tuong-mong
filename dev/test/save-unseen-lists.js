@@ -181,7 +181,7 @@ const FAMJS=`(()=>{const R=liveRivals(true).filter(v=>v&&v.alive&&!v.out);const 
  /* a generator that lives inside its module's closure: called through the registry as its registered wrapper does (rk + ra) */
  const K=(k,...a)=>{const m=QRC[k].apply(null,a);if(m&&m.opts&&m.opts.length){m.rk=k;m.ra=rcpEnc(a)}return m};
  mk('tsWarn',()=>tsWarnCard(v));mk('tsLeMe',()=>tsLeMeCard(Math.min(7,(S.rank||0)+1),[v,v2],[{who:v,text:kitName(v)+' chúc theo lễ.'}],[]));mk('tsLeNpc',()=>tsLeNpcCard(v,3,'lễ',true));
- mk('tsSummon',()=>tsSummonMe('dan'));mk('tsDressAnn',()=>tsDressAnnCard('thanh',S.month%12+1));mk('tsDress',()=>tsDressCard('thanh',S.month,S.year));
+ mk('tsSummon',()=>tsSummonMe('dan'));/* tsDressAnn/tsDress: contest removed 28/11 (owner), dress-contest-off.js */
  mk('eaHitMine',()=>K('eaHitMine',v,S.maid));mk('eaHoi',()=>K('eaHoi',v));mk('eaMe',()=>{const O=eaOpts(S,null,'gian');return O.length?K('eaMe',O.map(r=>[r.k,r.g,r.w0]),'giận','','gian','gian',''):null});
  S.pregUnk=S.pregUnk||1;mk('thNausea',()=>K('thNausea'));mk('svMarket',()=>svMarketCard(sv,Object.keys(IT).find(k=>itm(k).il)));
  mk('banCung',()=>bcCard(S.pal!=null?S.pal:0));
