@@ -39,17 +39,23 @@ for(const k in BAL.arc.alt)BAL.arc.alt[k].forEach((x,i)=>{if(x&&ALT67[k]&&ALT67[
    the price in khắc at her rank (BAL.bacTuan = bạc she earns per tuần of 16 khắc at each rank, measured by the sensible bot,
    dev/measure/bacroad.js) — paid as Sức (BAL.altK.suc per khắc of price), a lower chance (BAL.altK.pen points per khắc) and, on a phụ tuyến step, khắc of
    asking around (BAL.altK.k72 per khắc of price), between the
-   old flat road (floor) and BAL.altK.sucMax / penMax. Small prices keep the old road; big ones get a dearer road, so she hesitates. */
-Object.assign(BAL,{bacTuan:[17,20,25,40,45,51,60,70],altK:{suc:1.2,pen:1.6,sucMax:20,penMax:40,k72:.5}});
+   old flat road (floor) and the cap BAL.altK.sucMax / penMax. Small prices keep the old road; big ones get a dearer road, so she hesitates.
+   sucMax = ONE Sức ladder by tier NHẸ · VỪA · NẶNG (law 2 «cost rises together by tier» + «a bạc road has another road of matching tier»,
+   owner OD 27/11 ~00:46Z; Foreman E C13 ruling 28/11 14:48Z, replaces the flat cap 20 in place): the twin of a tier-t way costs Sức between
+   sucMax[t-1]+1 (tier 0: the caller's floor) and sucMax[t], so the twins of NHẸ / VỪA / NẶNG rise by tier at every rank; a road with no tier
+   (one bạc road on its hồi, the j72 alt72, the item / no-lock roads) keeps the whole span: caller's floor … the top of the ladder. */
+Object.assign(BAL,{bacTuan:[17,20,25,40,45,51,60,70],altK:{suc:1.2,pen:1.6,sucMax:[10,15,20],penMax:40,k72:.5}});
 function bacK(bac,rk){const T=BAL.bacTuan;return Math.abs(bac||0)*16/T[Math.max(0,Math.min(T.length-1,rk==null?3:rk|0))]}
-function altCost(bac,rk,suc0,pen0){const k=bacK(bac,rk),K=BAL.altK;return{suc:Math.max(Math.abs(suc0),Math.min(K.sucMax,Math.round(k*K.suc))),pen:Math.max(pen0,Math.min(K.penMax,Math.round(k*K.pen)))}}
-function altOf67(A,bid,o,named){const base=typeof o.o==="function"?o.o:(o.o==null?80:o.o);const AC=altCost(o.c&&o.c.bac,S&&S.rank,BAL.alt67Suc,BAL.alt67Pen);
+/* the Sức band of tier t (null = no tier): [floor, cap] from the ONE ladder BAL.altK.sucMax */
+function sucBand(t,suc0){const M=[].concat(BAL.altK.sucMax),n=M.length;if(t==null||!(t>=0))return[Math.abs(suc0||0),M[n-1]];const i=Math.min(n-1,t|0);return[i?M[i-1]+1:Math.abs(suc0||0),M[i]]}
+function altCost(bac,rk,suc0,pen0,t){const k=bacK(bac,rk),K=BAL.altK,B=sucBand(t,suc0);return{suc:Math.max(B[0],Math.min(B[1],Math.round(k*K.suc))),pen:Math.max(pen0,Math.min(K.penMax,Math.round(k*K.pen)))}}
+function altOf67(A,bid,o,named,t){const base=typeof o.o==="function"?o.o:(o.o==null?80:o.o);const AC=altCost(o.c&&o.c.bac,S&&S.rank,BAL.alt67Suc,BAL.alt67Pen,t);
  return{n:named?twinN(o.n):"Nhờ người quen lo liệu, không dùng bạc",c:{suc:-AC.suc},o:A2=>{let x=typeof base==="function"?base(A2):base;return x-AC.pen+eyes(S)*4+(S.maid?((S.maid.loyal||0)-50)/5:0)},
   w:o.w,sc:o.sc,f:o.f,wx:o.wx,l:Object.assign({},o.l||{},{danh:((o.l||{}).danh||0)-2}),lx:[o.lx,"người được nhờ lỡ việc"].filter(Boolean).join(", "),
   rt:o.rt,rf:o.rf||"Người được nhờ làm hỏng việc.",e:o.e,to:o.to,tf:o.tf,go:o.go,need:o.need}}
 /* ONE bạc twin (law 2 «a bạc road always has another road of matching tier», owner OD 27/11 ~00:46Z; Foreman E C11 ruling Q4 (a), 28/11 12:28Z):
    EVERY way that costs Bạc gets its twin «…, không dùng bạc»: the same way and the same result, the Bạc paid instead as Sức by the ONE bạc→Sức
-   rule above (altCost: BAL.bacTuan + BAL.altK at her rank, floor BAL.alt67Suc) — the non-bạc road of THAT tier, never a 4th tier.
+   rule above (altCost: BAL.bacTuan + BAL.altK at her rank, floor BAL.alt67Suc, Sức band of the way's tier BAL.altK.sucMax) — the non-bạc road of THAT tier, never a 4th tier.
    j67 hồi: one twin per bạc way (altOf67, appended after the hồi's ways so a kept way's index S.pl67.i never moves; a hồi with hand-written
    ALT67 routes keeps them as the twins of its first bạc ways). Composed cards j7c / j68c / j71c / jworldc: twin6 builds the c6 way and its
    twin, twinsLast puts every twin after the card's NHẸ · VỪA · NẶNG ways (option i stays stance i for the saved card, bots and co-op). NPCs too (law 1): an NPC in the jworldc round who cannot pay a stance's Bạc takes its twin (twinNpc). j72 keeps alt72.
@@ -57,16 +63,19 @@ function altOf67(A,bid,o,named){const base=typeof o.o==="function"?o.o:(o.o==nul
 BAL.twin={on:true};
 function twinOn(){return !!(BAL.twin&&BAL.twin.on)}
 function twinN(n){return `${n}, không dùng bạc`}/* no brackets: the kit plaque drops a «(…)» tail */
-function twinSuc(bac,rk){return altCost(bac,rk==null?(S&&S.rank):rk,BAL.alt67Suc,0).suc}
-function twinC(c,rk){const x=Object.assign({},c);const b=x.bac;delete x.bac;x.suc=(x.suc||0)-twinSuc(b,rk);return x}
+function twinSuc(bac,rk,t){return altCost(bac,rk==null?(S&&S.rank):rk,BAL.alt67Suc,0,t).suc}
+function twinC(c,rk,t){const x=Object.assign({},c);const b=x.bac;delete x.bac;x.suc=(x.suc||0)-twinSuc(b,rk,t);return x}
 function twinsLast(A){return A.map(x=>x[0]).concat(A.flatMap(x=>x.slice(1)))}
-function twin6(n,s){const o=c6(n,s);if(!twinOn()||!s||!s.c||!(s.c.bac<0))return[o];return[o,Object.assign(c6(twinN(n),Object.assign({},s,{c:twinC(s.c)})),{twin:1})]}
+function twin6(n,s,t){const o=c6(n,s);if(!twinOn()||!s||!s.c||!(s.c.bac<0))return[o];return[o,Object.assign(c6(twinN(n),Object.assign({},s,{c:twinC(s.c,null,t)})),{twin:1,tier:t})]}
 /* an NPC's stance loss (stat → amount, positive = paid): Bạc she cannot pay becomes the twin's Sức at her own rank */
-function twinNpc(v,loss,rk){if(!twinOn()||!loss||!(loss.bac>0)||(v&&v.bac||0)>=loss.bac)return loss;const x=Object.assign({},loss);const b=x.bac;delete x.bac;x.suc=(x.suc||0)+twinSuc(-b,rk);return x}
+function twinNpc(v,loss,rk,t){if(!twinOn()||!loss||!(loss.bac>0)||(v&&v.bac||0)>=loss.bac)return loss;const x=Object.assign({},loss);const b=x.bac;delete x.bac;x.suc=(x.suc||0)+twinSuc(-b,rk,t);return x}
+/* j67 hồi ways carry no tier field: the tier of a bạc way = its place among the hồi's bạc ways by Bạc (cheapest = NHẸ, ties keep the
+   hồi's order, a 4th and later = NẶNG); a hồi with ONE bạc way has nothing to rank → no tier (the whole span, as before) */
+function tier67(sil){if(sil.length<2)return sil.map(()=>null);const ix=sil.map((o,i)=>i).sort((a,b)=>(-sil[a].c.bac)-(-sil[b].c.bac)||a-b);const top=[].concat(BAL.altK.sucMax).length-1,t=[];ix.forEach((i,r)=>t[i]=Math.min(top,r));return t}
 (function(){const o0=opts67;opts67=function(A,b){let L=o0.apply(this,arguments);try{if(!v267()||!A||!b||!Array.isArray(L))return L;
  L=L.map(o=>o&&o.c&&typeof o.c==="object"&&o.c.bac<0?Object.assign({},o,{c:Object.assign({},o.c,{bac:price67(o.c.bac)}),c0:o.c.bac}):o);
  const silver=L.filter(o=>o.c&&o.c.bac<0);if(!silver.length)return L;const bid=beatId67(A,b);
- const hand=ALT67[A.a+"."+bid]||[];const alts=hand.concat(twinOn()?silver.slice(hand.length).map(o=>altOf67(A,bid,o,silver.length>1)):hand.length?[]:[altOf67(A,bid,silver[0])]).map(x=>Object.assign({},x,{alt67:1}));
+ const hand=ALT67[A.a+"."+bid]||[];const tr=tier67(silver);const alts=hand.concat(twinOn()?silver.slice(hand.length).map((o,j)=>altOf67(A,bid,o,silver.length>1,tr[j+hand.length])):hand.length?[]:[altOf67(A,bid,silver[0])]).map(x=>Object.assign({},x,{alt67:1}));
  return L.concat(alts.filter(x=>{try{return oNeed67(x)}catch(e){return true}}))}catch(e){console.error("jstory opts",e);return L}}})();
 /* ---------- the dialog: label, pledge option, "để sau" ---------- */
 function quest67(){try{return (QUEST67[S.origin.k]||QUEST67.tt).t}catch(e){return"Mệnh truyện"}}

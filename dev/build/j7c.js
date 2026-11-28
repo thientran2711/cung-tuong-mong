@@ -48,7 +48,7 @@ function j7cDil(){try{if(!S||S.dead||!(BAL.j7c&&BAL.j7c.on))return null;const D=
 /* step value: BAL.j7c.fx[tier][stat]; relations use the rel row */
 function j7cStep(tier,k){const F=BAL.j7c.fx[tier]||BAL.j7c.fx.m;return F[k]==null?F.rel:F[k]}
 const J7C_STAT=["sung","danh","bac","suc","mat","th","hh","duc","maid"];
-function j7cOpt(sd,id,X,pp){const st=sd.stances[id],tier=sd.tier||"m";const c={},w={},r=[],k=[],wt=[];let proof=null;
+function j7cOpt(sd,id,X,pp,ti){const st=sd.stances[id],tier=sd.tier||"m";const c={},w={},r=[],k=[],wt=[];let proof=null;
  const put=(o,key,n)=>{o[key]=(o[key]||0)+n};
  for(const [key,n] of Object.entries(st.gain||{})){const [a,b]=key.split(".");
   if(J7C_STAT.includes(a))put(w,a,n*j7cStep(tier,a));else if(a==="friend"&&X[b])r.push([X[b],n*j7cStep(tier,"rel")]);else if(a==="grudge"&&X[b])r.push([X[b],-n*j7cStep(tier,"rel")]);
@@ -57,11 +57,11 @@ function j7cOpt(sd,id,X,pp){const st=sd.stances[id],tier=sd.tier||"m";const c={}
   if(J7C_STAT.includes(a))put(c,a,-n*j7cStep(tier,a));else if(a==="friend"&&X[b])r.push([X[b],n*j7cStep(tier,"rel")]);else if(a==="grudge"&&X[b])r.push([X[b],-n*j7cStep(tier,"rel")])}
  return twin6(j7cFill(st.text,X),{c,w,r,k,wt,ok:()=>{const j=j7c();if(proof)try{evStory(proof[0].o,proof[1],j7cFill(sd.incident.text,X).slice(0,60))}catch(e){}
   const o=sd.incident&&sd.incident.object;if(o){const own=o.owner==="me"?(S.name||"ngươi"):(X[o.owner]?X[o.owner].n:"");j.ob.push({sid:sd.id,name:j7cFill(o.name,X),owner:own,trace:j7cFill(st.trace||o.trace,X),turn:S.turn})}
-  return j7cFill((sd.outcomes||{})[id],X)+(o?`<br>${G6(j7cFill(o.name,X))}: ${j7cFill(st.trace||o.trace,X)}`:"")}})}
+  return j7cFill((sd.outcomes||{})[id],X)+(o?`<br>${G6(j7cFill(o.name,X))}: ${j7cFill(st.trace||o.trace,X)}`:"")}},ti)}/* ti = the stance's tier (its place, BAL.j7c.tier[ti]): the twin's Sức band */
 function j7cBuild(pp){j7cSeeds();if(!pp.sid){/* first build: pick the seed through jnorep and save the cast in pp (mkP keeps pp for reload) */
   const R=j7cReady();if(!R.length)return null;const x=nrPick("j7",R,y=>y.sd.id);if(!x)return null;pp.sid=x.sd.id;pp.c=x.C;const j=j7c();j.seen[x.sd.id]=S.turn;j.n++;nrMark("j7",x.sd.id)}
  const sd=J7I[pp.sid];if(!sd)return null;const X=j7cActors(sd,pp.c||{});if(!X||!j7cGround(sd,X))return null;
  const ids=Object.keys(sd.stances||{});if(ids.length!==BAL.j7c.tier.length)return null;const first=Object.values(X).find(a=>a&&a.f);
  const ob=sd.incident.object;const clue=ob&&ob.clue?`<br><i>${j7cFill(ob.clue,X)}</i>`:"";
- return{who:first?first.f:null,t:`${sd.place?j7cFill(sd.place,X)+": ":""}${j7cFill(sd.incident.text,X)}${clue}`,o:twinsLast(ids.map(id=>j7cOpt(sd,id,X,pp)))/* + the bạc twin of each bạc way (jstory twin6, law 2) */}}
+ return{who:first?first.f:null,t:`${sd.place?j7cFill(sd.place,X)+": ":""}${j7cFill(sd.incident.text,X)}${clue}`,o:twinsLast(ids.map((id,i)=>j7cOpt(sd,id,X,pp,i)))/* + the bạc twin of each bạc way (jstory twin6, law 2) */}}
 PEND.j7c=pp=>{try{return j7cBuild(pp)}catch(e){console.error(e);return null}};
