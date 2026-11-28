@@ -136,3 +136,4 @@ REIGN-END (⊂ LIVE) · D-MAID-ROAD + row 37 (LIVE 7d7c6886) · allot-pace-r3 + 
 - When LIVE moves under you: restack (merge new LIVE into the unit), rebuild, re-quickcheck; coordinate with the UI lander by message (one READY in flight).
 - next-dead.js needs quickcheck's http server (file:// times out) — compare LIVE vs unit only inside quickcheck runs.
 - Worktrees: /home/user/wt/lr2h (= 06f1c98a), ho (handover sparse). Tools: /home/user/wt/lrtools/shot-take.js (Fold+iPad «Nhận bạc» card), wc-dbg.js. Logs /home/user/wt/logs.
+- (28/11 17:45Z) LIVE → **06f1c98a** (unit C: allot-pace-r3 + stale-tests-9 + TMK-WARN-6) · ROLLBACK e1130869. CLOSED. LC37 READY 2c767741 (UI bundle) now in flight — the next rules unit (LR-RULES-3) FF-merges onto it after it lands.
