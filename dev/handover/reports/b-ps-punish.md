@@ -26,5 +26,25 @@ PUNISHMENT PLAY-STOPPERS FOUND: 0 so far.
 - robot cold-fold-21 y2 t15: two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc» «Chọn» real tap, lift stays (no shot) → FOR KK78 (kit plaque).
 - Parking lot (not a stopper): «Lãnh cung chung thân» notice names «Đường ra: tìm chứng cứ minh oan», but that option only exists when S.framedBy is set; a phế with no accuser has only Xuất gia.
 
-## Next
-winter death road (warning «Sắp kiệt sức» before «Chết rét» in lãnh cung), more real-tap lives (iPad cấm túc, Hoàng hậu deeds), xuất cung endings.
+
+## Report 2 (21:55Z, LIVE 51a310e2 → c2ac3711; Foreman B child 6 = session_01N1tNP3KWVWxkbubdLFW6hs)
+REAL-TAP lives on LIVE 51a310e2: winter-fold-43 (Fold, seed 43, hook cold + Sức 24 + autumn → winter inside): «Lãnh cung» notice (Bước vào) → inside ~146 buổi through winter, Sức recovered (rest) → «Rời lãnh cung» (Đại xá Vạn thọ) → Tạ ơn → plays on to buổi 300; 0 stuck, 0 page errors, notices fit Fold (looked: m-new-3-40.png, m-new-146-107.png). confhh-ipad-52 (iPad, origin hoa, hooks cấm túc b3 → HH khất bổng/tịch thu/xét xử b40 → giáng b80 → lãnh cung b120): running.
+Probe: winter death road (lãnh cung, Sức 22, tháng 10) Fold s31 / iPad s32 150 buổi each: she does not die (rest heals), 0 errors; Sức 12 at home Fold s33: 0 errors.
+Repro of the robot «two-tap plaque Chọn no-op» in lãnh cung («Đưa cơm áo», person view of a Phế phi, Fold, real touchscreen taps): plaque tap → lifted with ✓ → ✓ tap → «LUẬT CHƠI · KÉO / Sẵn sàng» opens = WORKS. The robot line is a harness timing miss (✓ appears after the card grows), not a game fault; KK79 told (same family as the «Trò chuyện với cung nữ» line).
+
+### Death-road family scan (law 11; script /home/user/wt/psp-out/scan/death-scan.py + dev/test/kiet-scan.py on LIVE c2ac3711)
+HER death calls die()/kcDie(): 44 sites.
+| class | n | warned by | play-stopper? |
+|---|---|---|---|
+| Sức-0 deaths (kiet-scan) | 15 + 1 | «Sắp kiệt sức» card (jsign Q3, kietDue/kietSave) on 15; jcover covKill = D's fix review/d-ps-oan 51f9f3da (not duplicated) | no (after D lands) |
+| NPC Sức-0 (j8 dieIf) | 1 | NPC only | n/a |
+| option outcomes she picks (j4 «Theo cha mưu đại sự» «hỏng: … ngươi cũng chết», jpoison pgin eat/test card, jroute escape/fake-death, deathSentence after a chosen crime road) | ~17 | the option's own Mất line / j79 risk «chết: …» | no |
+| tử tội while pregnant (jpun punDefer → after birth) | 1 | «Hoãn hình phạt» notice names the tier + «sau khi sinh» | no |
+| tuẫn táng (j3:241) | 1 | TUANTANG-WARN (jttw) | no |
+| illness nguy kịch (j13:21, jmort:154) | 2 | stage lines «trở nguy kịch», illness-cure landed (rv195) | no (illness seat) |
+| childbirth (j8:476, jmort:195/197) | 3 | pregnancy risk (illness/birth seat) | not this seat |
+| servant roads j42 / jmline (9) | 9 | servant area = B-PLAYSTOP-ROLES | not this seat |
+| kỳ tuyển jkc/jkc2 (7) | 7 | tú nữ area = ROLES | not this seat |
+NEW punishment-area death without warning: 0.
+
+PUNISHMENT PLAY-STOPPERS FOUND (cumulative): 0. No code fix → nothing for SSK yet.
