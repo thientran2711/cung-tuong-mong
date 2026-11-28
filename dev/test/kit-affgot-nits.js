@@ -43,12 +43,12 @@ if(KST){let f=0;for(const [c,m] of out){console.log((c?'PASS ':'FAIL ')+m);if(!c
    const C=(liveRivals(true)||[]).filter(v=>v&&v!==S&&v.alive!==false&&!v.coop);const x=C[0],y=S;let thrown=null,moved=null;try{affGot(x,y,()=>{affAdd(x,y,5);throw new Error("probe")})}catch(e){thrown=e.message}moved=aff(x,y);r.thrown=thrown;r.moved=moved;
    let thO=null,dO=null;const o0=oan(x,y);try{dO=oanGot(x,y,()=>{oanAdd(x,y,4);throw new Error("probeO")})}catch(e){thO=e.message}r.thO=thO;r.oMoved=oan(x,y)-o0;
    /* (a) the real gift line when the rise is rescaled to 0 (relAdd held still) */
-   const q=C.find(c=>c&&c!==S&&!c.queen)||C[1];const k=Object.keys(IT).find(k=>IT[k]&&IT[k].pr>0&&!IT[k].h&&Array.isArray(IT[k].tg));
+   const QS=C.filter(c=>c&&c!==S&&!c.queen);let q=QS[0]||C[1];/* RV-192: a recipient may hand the gift back (giveTo.out «back», random) — try the next one until she takes it, never a false FAIL */const k=Object.keys(IT).find(k=>IT[k]&&IT[k].pr>0&&!IT[k].h&&Array.isArray(IT[k].tg));
    S.inv=S.inv||[];S.inv.push({k});const ix=S.inv.length-1;const RA=window.relAdd,AP=window.ap,AA=window.affAdd,OA=window.oanAdd;let line="";
-   try{window.relAdd=()=>{};window.ap=(o,d)=>{if(d&&"hh" in d)return;return AP(o,d)};line=giveTo(S,q,ix)||""}catch(e){line="ERR "+e.message}finally{window.relAdd=RA;window.ap=AP}
+   try{window.relAdd=()=>{};window.ap=(o,d)=>{if(d&&"hh" in d)return;return AP(o,d)};for(let a=0;a<24;a++){q=QS[a%Math.max(1,QS.length)]||q;if(a){S.inv.push({k})}line=giveTo(S,q,S.inv.length-1)||"";if(giveTo.out==="take")break}}catch(e){line="ERR "+e.message}finally{window.relAdd=RA;window.ap=AP}
    r.line=line;r.q=q&&q.name;
    /* the same gift with the real rise: a signed number */
-   S.inv.push({k});let line2="";try{line2=giveTo(S,q,S.inv.length-1)||""}catch(e){line2="ERR "+e.message}r.line2=line2;
+   let line2="";try{for(let a=0;a<24;a++){S.inv.push({k});line2=giveTo(S,q,S.inv.length-1)||"";if(giveTo.out==="take")break}}catch(e){line2="ERR "+e.message}r.line2=line2;
    /* pattern «Nàng quý ngươi ${balSg(d)}» (j9 topicOpts «Cảnh báo nàng», affAdd held still) */
    const v=C[0];try{window.affAdd=()=>{};const w=topicOpts(v).find(a=>a.n==="Cảnh báo nàng");r.warn=w?String(w.run()||""):"(no option)"}catch(e){r.warn="ERR "+e.message}finally{window.affAdd=AA}
    /* an outburst target for her (jemoact eaRival: her S.ro grudge; mockOK: rank at or below hers) */
