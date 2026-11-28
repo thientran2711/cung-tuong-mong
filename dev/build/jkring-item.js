@@ -253,7 +253,8 @@ function kriGiftOpen(){const m=Q[0],M=$("modal");if(!m||!M||M.hidden||typeof kip
    /* K-GIFT-OUT (KK64, KIT-KRI-XL leftover 2): the seal comes from what really became of the piece (giveTo.out / plantItem.out), never from log words —
       a world line written in the same tick («… phát hiện …», «… không thành …» of someone else) sealed a kept gift BẠI. Ghi chú = only the lines about THIS piece. */
    const L0=kriLogSince(l0).filter(x=>!bn||x.includes(bn)),ok=kriGiftOk(m.pid,L0),L=kriNoteLines(L0,bn,who);return{ok,who,title:`${verb} ${it.name}${who?" · "+who:""}`,rows:kriDiffRows(a,V,who).concat(L.length?[{k:"note",label:"Ghi chú",items:L}]:[])}}}],
-  onClose:()=>{M.classList.remove("kri-hide");if(KRI_DLG===m&&Q[0]===m&&!M.hidden){KRI_DLG=null;const x=M.querySelector(".kit-x");if(x)x.click();else if(typeof closeModal==="function")closeModal()}KRI_DLG=null}})}
+  onClose:()=>{if(KRI_DLG&&KRI_DLG!==m)return;/* r7b: a STALE ring (its dialog left the queue under it) closed by the NEXT dialog's kitRingItem.open → that dialog owns KRI_DLG and kri-hide now; clearing them re-opened the ring and its onClose shut the new dialog (kit-pick-go ring_tangqua / ring_dangqua ERR, Q empty) */
+   M.classList.remove("kri-hide");if(KRI_DLG===m&&Q[0]===m&&!M.hidden){KRI_DLG=null;const x=M.querySelector(".kit-x");if(x)x.click();else if(typeof closeModal==="function")closeModal()}KRI_DLG=null}})}
 (function(){const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);try{if(kriOn())kriGiftOpen()}catch(e){console.error("kri gift",e)}return r}})();
 /* the carried-gift flight of the old grid points at a hidden dialog: with the ring its result shows in place instead */
 if(typeof kitFxGiftCarry==="function"){const f0=kitFxGiftCarry;kitFxGiftCarry=function(){if(window.__kriAct||kitRingItem.cur)return;return f0.apply(this,arguments)}}

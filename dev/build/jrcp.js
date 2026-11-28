@@ -250,7 +250,7 @@ function rcpTchCons(k){const l=S.arts[k]||0;if(!rcpConsTeach())return[];return l
  .sort((a,b)=>(b.arts[k]||0)-(a.arts[k]||0)).slice(0,3)}
 /* j23 calls these: the fee shown / charged, and the favour paid once the session starts */
 tchFee=function(k){return RCPT.k===k&&rcpTchV()?0:rcpFeeNq()};
-tchPaid=function(k){try{const v=RCPT.k===k?rcpTchV():null;if(v){const gt=affGot(v,S,()=>relAdd(S,v,-BAL.rcp.tFavor));S.askAt=S.askAt||{};S.askAt[v.id]=wk();log(`${rkName(v)} ${v.name} dạy ta ${ARTS.find(a=>a.k===k).n}: ta nợ nàng ta một ân (thiện cảm ${balSg(gt)}).`)}}catch(e){}RCPT.started=1;RCPT.k=null;RCPT.t=null};
+tchPaid=function(k){try{const v=RCPT.k===k?rcpTchV():null;if(v){const gt=affGot(v,S,()=>relAdd(S,v,-BAL.rcp.tFavor));S.askAt=S.askAt||{};S.askAt[v.id]=wk();log(`${rkName(v)} ${v.name} dạy ta ${ARTS.find(a=>a.k===k).n}: ta nợ nàng ta một ân (thiện cảm ${affTxt(gt)}).`)}}catch(e){}RCPT.started=1;RCPT.k=null;RCPT.t=null};
 function rcpTchAsk(k,then){const a=ARTS.find(x=>x.k===k),fee=rcpFeeNq(),O=[];const t2=whyTime(BAL.artLes.k);
  O.push(kitOffBac({n:rcpTchName(k),fx:{},x:`tốn: ${BAL.artLes.k} khắc, Sức -${BAL.artLes.tch}, Bạc -${fee} · thành: tiến bộ ${crsGainW("teacher",S.arts[k]||0)}, dạy được mọi lối`,go:()=>{RCPT.k=k;RCPT.t="nq";then()}},fee));
  for(const v of rcpTchCons(k))O.push({n:`${rkName(v)} ${v.name} (${a.n} bậc ${v.arts[k]})`,fx:{},x:`tốn: ${BAL.artLes.k} khắc, Sức -${BAL.artLes.tch} · thành: tiến bộ ${crsGainW("teacher",S.arts[k]||0)}, dạy các lối nàng ta biết · kèm: nợ nàng ta một ân, thiện cảm ${affSg(v,S,-BAL.rcp.tFavor)}, ${BAL.gift.askW} tuần quà tặng nàng ta không thành chân tình`,go:()=>{RCPT.k=k;RCPT.t=String(v.id);then()}});
@@ -312,7 +312,7 @@ function rcpSpyO(){return oddsCl(Math.round(BAL.rcp.spyO+((S.maid&&S.maid.loyal)
   for(const v of liveRivals(true)){if(!v.alive||v.out||(rel(v,S)||0)<netTh(v,"than"))continue;const L=[];
    for(const kind in RCP_ST){const sc=WK[kind].a===wkBestArt(v)?BAL.ag.why.g2rcp.best:BAL.ag.why.g2rcp.other;RCP_ST[kind].forEach((s,i)=>{if(i&&rcpNpcKnows(v,kind,s[0])&&!rcpKnows(S,kind,s[0]))L.push({k:rcpBookK(kind,s[0],1),s:sc})})}
    if(L.length&&npcWhy("rcpGift",{p:v},()=>roll(BAL.rcp.giftP))){const g=npwPick(L,x=>x.s);pushDil(mkP("giftin",{f:key(v),e:{k:g.k,from:key(v)}}),"Quà tặng");break}}/* npc-purpose G2c: a friend shares what she knows best */
-  if(!S.thDead&&(S.th||0)>=60&&npcWhy("rcpTh",{},()=>roll(BAL.rcp.thGiftP))){const L=[];for(const kind of ["kinh","theu"])RCP_ST[kind].forEach((s,i)=>{if(i&&!rcpKnows(S,kind,s[0]))L.push({k:rcpBookK(kind,s[0],1),s:kind==="kinh"?BAL.ag.why.g2rcp.thKinh:BAL.ag.why.g2rcp.thTheu})});
+  if(!S.thDead&&(S.th||0)>=netTh("th","than2")&&npcWhy("rcpTh",{},()=>roll(BAL.rcp.thGiftP))){const L=[];for(const kind of ["kinh","theu"])RCP_ST[kind].forEach((s,i)=>{if(i&&!rcpKnows(S,kind,s[0]))L.push({k:rcpBookK(kind,s[0],1),s:kind==="kinh"?BAL.ag.why.g2rcp.thKinh:BAL.ag.why.g2rcp.thTheu})});
    if(L.length){const k=npwPick(L,x=>x.s).k;/* npc-purpose G2c: Thái hậu gives from her regard; a sutra first */invAdd(S,{k,from:"th"});log(`<span class="g">Thái hậu ban ta ${itm(k).n}.</span> Cất vào rương.`)}}}}catch(e){console.error("rcp month",e)}return ev}})();
 /* a ma ma of the imperial kitchen / workshops offers to copy out a sub-style (a small story reward with two roads: bạc or Sức) */
 if(typeof ev==="function")ev("rcpMama",()=>S.rank>=0&&!S.out&&["mon","huong","theu","ao"].some(k=>RCP_ST[k].some(s=>!rcpKnows(S,k,s[0]))),
