@@ -23,3 +23,4 @@ PRIORITY #1 CHECK: OD (GROUP LANDING OD 27/11 ~06:38Z; GO-LIVE OD 26/11 ~04:30Z)
 
 ## LC37 HANDOVER (stand-down, ~18:05Z 28/11, depth 6, ctx well under roll)
 No successor needed: UI lane belongs to LC38 (MAIN 190, new account). Branches left: review/lc37-ui3 2c767741 (in lc38-ui1), review/lc37-ui6 49f395e6 (= ui3 + a61b6dd2 + a4272aad; full quickcheck PASS — evidence only). Lesson: quickcheck.sh is started as «bash dev/tools/quickcheck.sh» (relative) — watch with pgrep -f "dev/tools/quickcheck.sh", not the absolute path; compare shas by prefix (short sha length varies 8/9).
+- ~18:15Z LIVE = 3211955a (LC38 bundle ⊃ lc37-ui3 2c767741 + a4272aad + a61b6dd2 + titles). All LC37 units are LIVE. LC37 done.
