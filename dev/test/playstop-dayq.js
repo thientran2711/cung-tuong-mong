@@ -99,7 +99,9 @@ const VP=[[755,1000,2],[1180,820,2]].filter(v=>!process.env.VP||process.env.VP.s
   /* SETUP: walk to the place with the most rivals (no retinue card: S.ent set for today), tap through what the arrival brings */
   const walk=async()=>{const r=await p.evaluate(()=>{window.__walkFree=1;const W=S.where||{};let best=null,bn=0;for(const k of places().map(x=>x.k)){const n=liveRivals(true).filter(v=>W[v.id]===k).length;if(n>bn){bn=n;best=k}}
      if(!best)return 'none';KIT_RING.min=99/* the case opens the ring itself */;try{S.ent={d:j95sDay(),ids:[],at:best}}catch(e){}goTo(best);return best+':'+bn});
-   let quiet=0;for(let i=0;i<80&&quiet<8;i++){const t=await topOf();if(!t.Q.length){quiet++;await sleep(500)}else{quiet=0;if(!(await tapAny()))await sleep(500)}}return r};
+   let quiet=0;for(let i=0;i<80&&quiet<8;i++){const t=await topOf();if(!t.Q.length){quiet++;await sleep(500)}else{quiet=0;if(!(await tapAny()))await sleep(500)}}
+   /* SETUP only: arrival cards the test tapper cannot answer (two-tap hand cards «Kỳ ngộ») are cleared in the page — the case starts from an empty queue */
+   if((await topOf()).Q.length){await p.evaluate(()=>{Q.length=0;const M=document.getElementById('modal');M.hidden=true;M.classList.remove('kring-held');try{render()}catch(e){}});await sleep(1500)}return r};
   const openRing=async focus=>{await p.evaluate(()=>kitRing.open({mode:'person'}));await sleep(2600);if(focus){await p.evaluate(()=>kitRing.focus());await sleep(1800)}};
   const push=kind=>p.evaluate(kind=>{const P=curPeople();const R=kitRing.cur;const fr=R&&R.sel>=0&&R.list[R.sel]?R.list[R.sel].p.ref:null;
     const vs=P.map(x=>x.ref).filter(x=>x&&rivals.includes(x));const v=kind==='vB'?(vs.find(x=>x!==fr)||vs[0]):(vs[0]);
@@ -114,7 +116,8 @@ const VP=[[755,1000,2],[1180,820,2]].filter(v=>!process.env.VP||process.env.VP.s
     /* OUR card (marked __ps) must be the card on top: by itself within BAL.dayq.wake + 2 s, or after ONE real tap on #next. Cards queued before it
        (arrival events) are tapped through like a player (they are on top themselves, else that is the bug too) */
     const t9=Date.now()+BAL_W+2000;let hid=0,lastT=null;
-    while(!seen){const t=await topOf();if(t.ours){seen=true;how=taps?'after '+taps+' tap(s) on #next':'by itself';break}
+    const tEnd=Date.now()+90000;
+    while(!seen&&Date.now()<tEnd){const t=await topOf();if(t.ours){seen=true;how=taps?'after '+taps+' tap(s) on #next':'by itself';break}
      if(t.gone){const dx=await p.evaluate(()=>({st:DQ.stat,kfoc:[...document.querySelectorAll('.kfoc')].map(e=>e.className+' '+e.getClientRects().length),ring:!!kitRing.cur,log:(S.log||[]).slice(-4).map(x=>typeof x==='string'?x:JSON.stringify(x).slice(0,120))}));r=`card «${c}» left the queue without being on top (last look ${JSON.stringify(lastT)}; ${JSON.stringify(dx).slice(0,700)})`;break}lastT=t;
      if(t.seen&&!t.ours){if(!(await tapAny()))await sleep(300);continue}/* an earlier card is on top: she answers it */
      if(Date.now()<t9){await sleep(250);continue}
