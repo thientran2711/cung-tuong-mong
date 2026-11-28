@@ -21,6 +21,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));await p.route(/\.(mp3|ogg|m4a|mp4|webm|wav)(\?|$)/i,r=>r.abort());
   await boot(p,{url:URL});
   if(KMUT)await p.evaluate(()=>{window.dqRingEl=()=>null});
+  await p.evaluate(()=>{window.__dqrV={v:S.visit,place:S.place}});
   const tapXY=async(x,y)=>{await p.touchscreen.tap(x,y)};
   const tapSel=async sel=>{const r=await p.evaluate(sel=>{const e=[...document.querySelectorAll(sel)].find(e=>{const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=='hidden'});if(!e)return null;const r=e.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const t=document.elementFromPoint(x,y);return{x,y,top:!!t&&(t===e||e.contains(t))}},sel);if(!r)return null;await tapXY(r.x,r.y);return r};
   const st=()=>p.evaluate(()=>{const M=document.getElementById('modal');const hid=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden').get.call(M);const R=kitRing.cur;
@@ -31,7 +32,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
   /* a card the GAME posts by itself (timer context, no tap) */
   const gameCard=t=>p.evaluate(t=>{setTimeout(()=>{Q.push({t,must:1,h:'<p>Có tin từ Nội vụ phủ.</p>',opts:[{n:'Đã rõ',fx:{},x:'',go:()=>{}}]});showModal()},0);return 1},t);
   const front=()=>p.evaluate(()=>{const R=kitRing.cur;if(!R)return null;const s=R.slots[KRING_MATH.front(R.rot,R.slots.length)];const r=s.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height*.45}});
-  const reopen=async()=>{await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}try{used=0}catch(e){}/* a fresh khắc budget: her act never ends the buổi here (that unfocuses the ring by itself) */});await clean();await sleep(400);
+  const reopen=async()=>{await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}try{used=0}catch(e){}/* fixture: an act / card that ended the garden visit (left the place, buổi turned) — back to the same garden visit the boot made */try{if(window.__dqrV&&(S.visit!==window.__dqrV.v||S.place!==window.__dqrV.place)){S.place=window.__dqrV.place;S.visit=window.__dqrV.v;tab='act';render()}}catch(e){}/* a fresh khắc budget: her act never ends the buổi here (that unfocuses the ring by itself) */});await clean();await sleep(400);
    await p.evaluate(()=>{const P=curPeople();const i=P.findIndex(x=>kitRing.ringable(x));kitRing.open({mode:'person',people:P})});
    /* harness: a ring whose figures did not load in time (kitRing.open → null) is opened again (RV-193 / r2 saw boot-side timeouts) */
    for(let k=0;k<3;k++){const ok1=await p.waitForFunction(()=>kitRing.cur&&kitRing.cur.slots.length,null,{timeout:20000}).then(()=>true,()=>false);if(ok1)break;await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}kitRing.open({mode:'person',people:curPeople()})})}await sleep(1200)};
@@ -61,7 +62,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
   {await reopen();let s=await focus();if(!(s.sel>=0&&s.pk)){ok(false,`${wh} R2 focus (${JSON.stringify(s)})`)}else for(let round=1;round<=2;round++){
     if(round>1){await reopen();s=await focus()}if(!s.pk){for(let k=0;k<8&&!s.pk;k++){await sleep(500);s=await st()}}
     const pk=await p.evaluate(()=>{const B=[...document.querySelectorAll('.kpk .kpk-b')].filter(e=>e.getBoundingClientRect().width>2&&!e.disabled&&!e.classList.contains('off'));const i=Math.max(0,B.findIndex(e=>/Trò chuyện/.test(e.textContent)));const e=B[i];if(!e)return null;e.dataset.dqrPick='1';return e.textContent.trim().replace(/\s+/g,' ').slice(0,30)});
-    if(!pk){ok(false,`${wh} R2.${round} no plaque to tap (${JSON.stringify(s)})`);break}
+    if(!pk){ok(false,`${wh} R2.${round} no plaque to tap (${JSON.stringify(s)} place ${JSON.stringify(await p.evaluate(()=>({place:S.place,visit:!!S.visit,ppl:curPeople().length,ring:curPeople().filter(x=>kitRing.ringable(x)).length,buoi:S.buoi,used,tab})))})`);break}
     await tapSel('.kpk .kpk-b[data-dqr-pick="1"]');await sleep(500);await tapSel('.kpk-conf .khok');
     let hid=0,bare=0,worst=0,worstB=0,last;const seen=[];for(let k=0;k<16;k++){await sleep(500);last=await st();const say=await p.evaluate(()=>!!document.querySelector('.kring-say'));
      const hidden=last.q.length&&!last.shown;hid=hidden?hid+1:0;bare=hidden&&last.sel>=0&&!last.pk&&!say?bare+1:0;worst=Math.max(worst,hid);worstB=Math.max(worstB,bare);seen.push([hidden?1:0,last.pk,say?1:0,last.q.length])
