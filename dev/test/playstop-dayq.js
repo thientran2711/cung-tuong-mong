@@ -89,6 +89,7 @@ const VP=[[755,1000,2],[1180,820,2]].filter(v=>!process.env.VP||process.env.VP.s
     if(s.buoi!==1&&await p.evaluate(()=>{const n=document.getElementById('next');return !n.disabled&&!Q.length})){try{await p.tap('#next',{timeout:2000,force:true})}catch(e){}}await sleep(900)}
    console.log('newLife: no quiet buổi 1 after '+NL_MS+' ms '+JSON.stringify(await st()))};
   /* KMUT=1: the PLAYSTOP-DAYQ rule switched off in the page (LIVE behaviour) — the cases must FAIL */
+  if(process.env.PSDBG)await p.evaluate(()=>{window.__psDbg=1});
   if(process.env.KMUT==='1')await p.evaluate(()=>{window.dqEncGhost=()=>false;window.dqUnderRing=()=>false;window.dqRingOwn=()=>false});
   await newLife();console.log(`${W}x${H} life ready`,JSON.stringify((await st()).bk));
   const topOf=()=>p.evaluate(()=>{const hid=el=>Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden').get.call(el);const on=e=>{if(!e||!e.getClientRects().length)return false;const r=e.getBoundingClientRect();if(r.width<4||r.height<4)return false;const t=document.elementFromPoint(Math.min(innerWidth-2,Math.max(2,r.left+r.width/2)),Math.min(innerHeight-2,Math.max(2,r.top+r.height/2)));return !!t&&(t===e||e.contains(t))};
@@ -106,7 +107,7 @@ const VP=[[755,1000,2],[1180,820,2]].filter(v=>!process.env.VP||process.env.VP.s
   const push=kind=>p.evaluate(kind=>{const P=curPeople();const R=kitRing.cur;const fr=R&&R.sel>=0&&R.list[R.sel]?R.list[R.sel].p.ref:null;
     const vs=P.map(x=>x.ref).filter(x=>x&&rivals.includes(x));const v=kind==='vB'?(vs.find(x=>x!==fr)||vs[0]):(vs[0]);
     const m=kind==='plain'?{t:'Nghe đồn',h:'<p>Thử: tin đồn trong cung.</p>',opts:[{n:'Đã rõ',fx:{}}]}:{ev:1,t:'Có người đến',who:pv(v),h:`<p>${v.name} sang thăm, nói vài lời.</p>`,opts:[{n:'Nhận lời',fx:{}},{n:'Thôi',fx:{}}]};
-    m.__ps=1;Q.push(m);showModal();return m.t+' '+(v&&v.name)},kind);
+    m.__ps=1;/* SETUP: the daily big-event cap (jevc, by design) would defer a test visitor to a later day — lifted for the case */try{BAL.evc.cap=99;for(const k in BAL.evc.q)BAL.evc.q[k]=99}catch(e){}if(window.__psDbg){window.__psRm=[];const real=Q;const mkp=a=>new Proxy(a,{set(t,k,v){if(k==='length'&&v<t.length&&t.some(x=>x&&x.__ps))window.__psRm.push('len '+(new Error().stack||'').split('\n').slice(2,7).map(l=>l.trim().replace(/\(file:[^)]*\.html:(\d+):\d+\)/,'@$1').slice(3,50)).join(' < '));t[k]=v;return true},deleteProperty(t,k){t.splice?delete t[k]:0;return true}});Q=mkp(real);const sp=real.splice,sh=real.shift;real.splice=function(){const r=sp.apply(this,arguments);if(r.some(x=>x&&x.__ps))window.__psRm.push('splice '+(new Error().stack||'').split('\n').slice(2,7).map(l=>l.trim().replace(/\(file:[^)]*\.html:(\d+):\d+\)/,'@$1').slice(3,50)).join(' < '));return r};real.shift=function(){const r=sh.apply(this,arguments);if(r&&r.__ps)window.__psRm.push('shift '+(new Error().stack||'').split('\n').slice(2,7).map(l=>l.trim().replace(/\(file:[^)]*\.html:(\d+):\d+\)/,'@$1').slice(3,50)).join(' < '));return r}}Q.push(m);showModal();return m.t+' '+(v&&v.name)},kind);
   const CASES={R1:[false,'plain'],R2:[false,'vA'],R3:[true,'plain'],R4:[true,'vB']};
   const order=(process.env.CASES||'R1,R2,R3,R4').split(',');
   for(const k of order){const [foc,kind]=CASES[k];let r='';try{
@@ -118,7 +119,7 @@ const VP=[[755,1000,2],[1180,820,2]].filter(v=>!process.env.VP||process.env.VP.s
     const t9=Date.now()+BAL_W+2000;let hid=0,lastT=null;
     const tEnd=Date.now()+90000;
     while(!seen&&Date.now()<tEnd){const t=await topOf();if(t.ours){seen=true;how=taps?'after '+taps+' tap(s) on #next':'by itself';break}
-     if(t.gone){const dx=await p.evaluate(()=>({st:DQ.stat,kfoc:[...document.querySelectorAll('.kfoc')].map(e=>e.className+' '+e.getClientRects().length),ring:!!kitRing.cur,log:(S.log||[]).slice(-4).map(x=>typeof x==='string'?x:JSON.stringify(x).slice(0,120))}));r=`card «${c}» left the queue without being on top (last look ${JSON.stringify(lastT)}; ${JSON.stringify(dx).slice(0,700)})`;break}lastT=t;
+     if(t.gone){const dx=await p.evaluate(()=>({rm:window.__psRm,qIsArr:Array.isArray(Q),st:DQ.stat,kfoc:[...document.querySelectorAll('.kfoc')].map(e=>e.className+' '+e.getClientRects().length),ring:!!kitRing.cur,log:(S.log||[]).slice(-4).map(x=>typeof x==='string'?x:JSON.stringify(x).slice(0,120))}));r=`card «${c}» left the queue without being on top (last look ${JSON.stringify(lastT)}; ${JSON.stringify(dx).slice(0,700)})`;break}lastT=t;
      if(t.seen&&!t.ours){if(!(await tapAny()))await sleep(300);continue}/* an earlier card is on top: she answers it */
      if(Date.now()<t9){await sleep(250);continue}
      if(taps>=3)break;taps++;try{await p.tap('#next',{timeout:2000,force:true})}catch(e){}await sleep(1500)}
