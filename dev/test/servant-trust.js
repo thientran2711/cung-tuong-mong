@@ -7,7 +7,7 @@
    tmTake wrapped, j70 / j24 / j42 / jagknow / jky / jtsb / j10 friend call svTouch); (8) a low Chủ tin has a real effect (NPC returns her to Nội
    vụ phủ; bestSent skips); (9) her button «Hỏi chuyện» on another house's servant (card + staff list) runs svTalk, words only (no digit, no %);
    (10) old save without the new fields loads, 8 weeks played without a page error. */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const path=require('path');
 const GAME=process.argv[2]||path.join(__dirname,'..','index.html');
 (async()=>{const b=await chromium.launch();const page=await (await b.newContext({viewport:{width:755,height:1000}})).newPage();const errs=[];
  page.on('pageerror',e=>errs.push(String(e.message).slice(0,160)));page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|Fetch API cannot load/.test(m.text()))errs.push('console: '+m.text().slice(0,160))});
