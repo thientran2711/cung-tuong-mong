@@ -9,7 +9,7 @@
      4. REAL-TAP the way out (realtap.js tap; option cards via rt.choose = lift → ✓) and check the dialog closed or moved on within 2.5 s.
    A case FAILs when after scrolling to the end NO way out is reachable, or the tapped way out leaves the same dialog up (dead button).
    Item pickers: every tile of the grid must be reachable by real scrolling (+ pager) and its tap must choose it; the confirm (kipgo) must be reachable.
-   usage: node dev/test/dlg-dead-scan.js [--root <worktree>] [--dev fold,ipad] [--only a,b] [--out dir] [--slowimg ms]   (exit 1 on any FAIL)
+   usage: node dev/test/dlg-dead-scan.js [--root <worktree>] [--dev fold,ipad] [--only a,b] [--out dir] [--slowimg ms] [--forceday ms]   (exit 1 on any FAIL)
    Never uses .click() / dispatchEvent to PRESS a button: page.evaluate only opens the dialog (setup) and READS the screen. */
 'use strict';
 const { chromium } = (require('./lib/bigpage'),require('playwright')); const fs = require('fs'); const path = require('path');
@@ -179,17 +179,32 @@ const RINGS = { ring_bieuqua: PICKERS.pick_bieuqua, ring_tangqua: PICKERS.pick_t
    the day turns, the new-day scene (jne kitNewDay in #dawn: pictures preloaded FIRST, then shown) can arrive seconds later — after clean() — and lie over the
    next ring. A person meets that scene first: she taps it (skip to the last beat) and taps its ONE kit button «Tiếp theo» (.kmend), then plays on.
    dayScene(): wait up to 6 s for a pending day scene, and end it with real taps the way she does (never removes it). → number of scenes ended */
-async function dayScene(p, rt, name) {
-  let n = 0; if (process.env.KK82_MUT) return 0;/* the old harness (mutant) */
-  for (let k = 0; k < 30; k++) {
-    const up = await p.evaluate(() => { const d = document.getElementById('dawn'); if (!d || d.hidden) return 0; const cs = getComputedStyle(d); return (d.classList.contains('on') || d.classList.contains('kne-day')) && cs.display !== 'none' && +cs.opacity > 0.05 ? 1 : 0 });
-    if (!up) { if (n || k >= 12) break; await p.waitForTimeout(500); continue }
-    const end = await p.$('#dawn > .kmend button, #dawn .kmend button, #dawn-go');
-    if (end) { await rt.tap(end, { screen: name, label: 'Tiếp theo (day scene)', wait: 3000 }); n++ } else await rt.tap('#dawn', { screen: name, label: 'day scene (skip)', settled: true });
-    await p.waitForTimeout(900);
+async function dayScene(p, rt, name, wait = 6000, before = false) {
+  /* KK83 (RV-201 FAIL-1): the #dawn host plays TWO layers in turn — the new-day scene (.kne-day + .kne-beat; a tap skips to the last beat, then ONE kit
+     button .kmend «Tiếp theo») and then the week panel (j18: .on + #dawn-go «Vào ngày mới»; closing drops .on and hides #dawn). State is read each step;
+     a tap counts only when it succeeded; the loop stops when #dawn is gone, or after 12 steps with no change (→ 'stuck', logged as a FAIL cause).
+     wait = ms to wait for a scene that is still on its way (6 s before the ring; 0 before each tile probe = one quick look). → {n, stuck} */
+  const R = { n: 0, stuck: '' }; if (process.env.KK82_MUT) return R;/* the old harness (mutant) */
+  const ST = () => p.evaluate(() => { const d = document.getElementById('dawn'); if (!d || d.hidden) return 'none'; const cs = getComputedStyle(d); if (cs.display === 'none' || +cs.opacity <= 0.05) return 'none';
+    /* on top = what her finger meets: a #dawn layer painted UNDER the ring (the j18 week panel sits below the dialog layers) is not in her way */
+    const top = el => { if (!el) return false; const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; const h = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2))); return !!(h && d.contains(h)) };
+    if (d.classList.contains('kne-day') || d.querySelector(':scope > .kne-beat')) { const e = d.querySelector(':scope > .kmend'); return e && top(e) ? 'scene-end' : top(d) ? 'scene' : 'none' }
+    const g = document.getElementById('dawn-go'); if (d.classList.contains('on') && g) return top(g) ? 'week' : 'none'; return d.classList.contains('on') && top(d) ? 'other' : 'none' }).catch(() => 'none');
+  const t0 = Date.now(); let st = await ST(); while (st === 'none' && Date.now() - t0 < wait) { await p.waitForTimeout(500); st = await ST() }
+  let same = 0, last = '';
+  for (let k = 0; st !== 'none' && k < 24; k++) {
+    let ok = false;
+    if (st === 'scene') ok = await rt.tap('#dawn', { screen: name, label: 'day scene (skip)', settled: true }).catch(() => false);
+    else if (st === 'scene-end') ok = await rt.tap('#dawn > .kmend', { screen: name, label: 'Tiếp theo (day scene)', wait: 3000 }).catch(() => false);
+    else if (st === 'week') ok = await rt.tap('#dawn-go', { screen: name, label: 'Vào ngày mới (week)', wait: 3000 }).catch(() => false);
+    else ok = await rt.tap('#dawn', { screen: name, label: 'dawn (close)', settled: true }).catch(() => false);
+    if (ok) R.n++; if (process.env.DDS_DBG) console.log('dayScene', name, k, st, ok);
+    await p.waitForTimeout(900); const nx = await ST();
+    same = nx === st && !ok ? same + 1 : nx === st ? same + 0.5 : 0; last = st; st = nx; if (same >= 6) { R.stuck = last; break }
   }
-  if (n) await clean(p);
-  return n;
+  if (st !== 'none' && !R.stuck) R.stuck = st;
+  if (R.n && before) await clean(p);/* only before the ring opens: mid-ring the ring under the scene must stay (clean() would remove it) */
+  return R;
 }
 /* KK82: the kit screen-change veil #kveil (jscrv §97) is up while the new view's pictures decode (≤ BAL.kscrv.cap): a person waits for it; probes made under it
    are not dead tiles. veilGone(p) waits until it is hidden / fading (cap + fade + margin). */
@@ -200,19 +215,26 @@ async function veilGone(p) {
 }
 async function runRing(p, dev, name, rows) {
   const rt = RT.make(p, { dev, touch: true, shots: OUT });
-  await clean(p); const day0 = await dayScene(p, rt, name); await p.evaluate(() => { window.__kriOff = 0 });
+  await clean(p); const D0 = await dayScene(p, rt, name, 6000, true); await p.evaluate(() => { window.__kriOff = 0 });
   await p.evaluate(`(()=>{const f=${RINGS[name].toString()};try{if(window.DQ)DQ.user=(DQ.user||0)+1;f();showModal()}finally{if(window.DQ)DQ.user--}})()`);
   let n = 0; for (let k = 0; k < 16; k++) { await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll('.kfgain').forEach(e => e.remove())); n = await p.$$eval('.kri .kri-t', L => L.length).catch(() => 0); if (n) break }
   const offered = await p.evaluate(() => { const m = Q[0]; return m && m.opts ? m.opts.filter(o => o && o.ik != null && S.inv[o.ik]).length : 0 });
-  if (!n) { rows.push({ dev, name, verdict: 'SKIP', why: 'ring did not open', offered, day0 }); return }
-  await p.waitForTimeout(900); const day1 = await dayScene(p, rt, name); await veilGone(p);/* a day scene that came over the open ring: she ends it first (the ring stays under it) */
+  if (!n) { rows.push({ dev, name, verdict: 'SKIP', why: 'ring did not open', offered, day: D0.n }); return }
+  /* KK83 --forceday <ms>: a new-day scene (jne kitNewDay over j18 dawn, the real path of a day turn) lands <ms> after the ring opened — the RV-199/RV-201 case on demand (setup only) */
+  const FD = +arg('forceday', 0); if (FD) await p.evaluate(ms => setTimeout(() => { try { let w = document.getElementById('dawn'); if (!w) { w = document.createElement('div'); w.id = 'dawn'; w.className = 'dawn'; document.body.appendChild(w) }
+    /* the jne dawn wrapper's own call (it skips while a dialog is up: screenOff), then the j18 week panel as its then() does */
+    kitNewDay({ host: w, night: null, day: { k: 'xuan', src: IMG_BASE + 'img/kit/ne-dawn-xuan.webp', t: 'Bình minh mùa xuân', sub: 'Tháng 1' }, wx: S.wx, then: () => { w.classList.remove('on'); PREV = null; dawn() } }); window.__ddsForced = 1 } catch (e) { console.error('forceday', e); window.__ddsForced = String(e) } }, ms), FD);
+  await p.waitForTimeout(900); const D1 = await dayScene(p, rt, name); await veilGone(p); let dayN = D0.n + D1.n; const stuck = [D0.stuck, D1.stuck].filter(Boolean);/* a day scene that came over the open ring: she ends it first (the ring stays under it) */
   await p.screenshot({ path: path.join(OUT, `${dev}-${name}-open.jpg`), type: 'jpeg', quality: 50 });
   const dead = []; const seen = new Set();
   for (let k = 0; k < n; k++) {
     const fi = await p.evaluate(() => { const f = document.querySelector('.kri .kri-t.kri-front'); return f ? f.__i : null });
-    await veilGone(p);
-    if (fi != null) { seen.add(fi); const pr = await p.$eval('.kri .kri-t.kri-front', RT.PROBE).catch(() => ({ gone: true })); if (!pr || !pr.ok) dead.push(fi + ':' + (pr && (pr.cover || (pr.zero ? 'zero' : pr.gone ? 'gone' : 'covered')) || '?')) }
-    const ok = await rt.tap('.kri .kri-ar[aria-label]:last-of-type', { screen: name, label: '›' }).catch(() => false);
+    await veilGone(p); { const Dk = await dayScene(p, rt, name, 0); dayN += Dk.n; if (Dk.stuck) stuck.push(Dk.stuck); if (Dk.n) await veilGone(p) }/* KK83 (RV-201 FAIL-1): a day scene that lands over the ring between probes is met first */
+    if (fi != null) { seen.add(fi); let pr = await p.$eval('.kri .kri-t.kri-front', RT.PROBE).catch(() => ({ gone: true }));
+      if (pr && !pr.ok && /#dawn|\.kne/.test(pr.cover || '') && !process.env.KK82_MUT) { const Dc = await dayScene(p, rt, name, 0); dayN += Dc.n; if (Dc.stuck) stuck.push(Dc.stuck); await veilGone(p); pr = await p.$eval('.kri .kri-t.kri-front', RT.PROBE).catch(() => ({ gone: true })) } if (!pr || !pr.ok) dead.push(fi + ':' + (pr && (pr.cover || (pr.zero ? 'zero' : pr.gone ? 'gone' : 'covered')) || '?')) }
+    { const Da = await dayScene(p, rt, name, 0); dayN += Da.n; if (Da.stuck) stuck.push(Da.stuck); if (Da.n) await veilGone(p) }
+    let ok = await rt.tap('.kri .kri-ar[aria-label]:last-of-type', { screen: name, label: '›' }).catch(() => false);
+    if (!ok && !process.env.KK82_MUT) { const Db = await dayScene(p, rt, name, 1500); dayN += Db.n; if (Db.stuck) stuck.push(Db.stuck); if (Db.n) { await veilGone(p); ok = await rt.tap('.kri .kri-ar[aria-label]:last-of-type', { screen: name, label: '›' }).catch(() => false) } }
     if (!ok) { dead.push('arrow ›'); break }
     await p.waitForTimeout(450);
   }
@@ -225,7 +247,7 @@ async function runRing(p, dev, name, rows) {
   else if (main) { const before = await p.evaluate(() => (document.querySelector('.kri .kri-pane') || {}).textContent || ''); const r = await rt.tap('.kri .kri-acts .kbtn.kri-main', { screen: name, label: 'act' }); await p.waitForTimeout(2200); const after = await p.evaluate(() => ({ t: (document.querySelector('.kri .kri-pane') || {}).textContent || '', ring: !!document.querySelector('.kri') })); act = r && (!after.ring || after.t !== before) ? 'ok' : 'DEAD'; if (act === 'DEAD') actWhy = r ? 'act tapped, nothing changed' : 'act button not reachable' }
   else act = 'locked';
   if (dead.length || act === 'DEAD') await p.screenshot({ path: path.join(OUT, `${dev}-${name}-dead.jpg`), type: 'jpeg', quality: 55 });
-  rows.push({ dev, name, offered, ring: n, day: day0 + day1, cut: Math.max(0, offered - n), fronts: seen.size, dead: dead.length, deadList: dead.slice(0, 8), act, verdict: dead.length || act === 'DEAD' ? 'FAIL' : 'ok', why: [dead.length ? dead.length + ' ring tile(s) / arrows dead' : '', actWhy].filter(Boolean).join('; ') });
+  rows.push({ dev, name, offered, ring: n, day: dayN, dayStuck: stuck.join(','), cut: Math.max(0, offered - n), fronts: seen.size, dead: dead.length, deadList: dead.slice(0, 8), act, verdict: dead.length || act === 'DEAD' || stuck.length ? 'FAIL' : 'ok', why: [dead.length ? dead.length + ' ring tile(s) / arrows dead' : '', stuck.length ? 'day scene would not end (' + stuck.join(',') + ')' : '', actWhy].filter(Boolean).join('; ') });
 }
 
 /* STALE HAND LIFT (law 11, F «Tin báo» «Để sau» → «Đặt lại» / «Chọn lá này» dead): she lifts a card of queue card A, then A is REPLACED by the next card
