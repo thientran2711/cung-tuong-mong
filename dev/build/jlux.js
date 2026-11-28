@@ -42,8 +42,7 @@ Object.assign(BAL,{lux:{
  edictN:4,edictNF:3,edictP:25,edictM:3,edictCd:24,edictTh:-2,
  plainP:33,plainDuc:1,/* under the edict, plain dress within its range: chance a month of praise, and the Đức it gives */
  lanhDuc:-1,          /* lavish dress in lãnh cung (monthly) */
- /* Hội phối đồ: theme range is absolute (4 pieces), capped by her allowance; a floor never above capLo × allowance */
- capLo:.45,ctFit:3,ctShow:1,ctOver:-2,ctPlainK:4,ctPlainMin:-1,ctDuc:-1,
+ ctDuc:-1,
  /* gifts (D19 Biếu quà làm lành): piece luxury vs the receiver's allowance — below lo = mọn, above hi = quá hậu (đút lót / vượt lễ) */
  gift:{lo:.08,fit:[.15,.45],hi:.6},
  /* makeup-lux (OD L1638): the total xa xỉ above diem × the occasion's ceiling (hi) reads "diêm dúa" (people's word; Thỉnh an: 1.3 × allowance) */
@@ -175,25 +174,6 @@ function luxMonthX(p){const B=BAL.lux;let r="";const me=p===S;if(!p||p.alive===f
 if(typeof luxMonth==="function"){const lm0=luxMonth;luxMonth=function(p){let r="";try{r=lm0.apply(this,arguments)||""}catch(e){}try{r+=luxMonthX(p);if(p===S)r+=luxEdictTry()}catch(e){console.error("luxMonth",e)}return r}}
 /* co-op: one edict for the palace — "luxEdict" is in jcoopworld W_KEYS */
 
-/* ---------- theme tags for EVERY wearable, derived from colour / material / name (no hand list), read by kidThemes + Hội phối đồ ---------- */
-const LUX_TH={thanh:{col:["xanh","trang","lam"],re:/ngọc|lụa|lan|trúc|bạc|thúy|thủy/i},
- phu:{col:["vang","do"],re:/vàng|gấm|phượng|kim|minh hoàng|bộ diêu|long|triều/i},
- huong:{col:["hong","tim"],re:/son|phấn|hương|thơm|hồng|mẫu đơn/i},
- xuan:{col:["hong"],re:/hoa|đào|mai|hải đường|xuân|điệp|lụa/i},
- co:{col:["nau"],re:/gỗ|đồng|cổ|vân|hạc|điền|chồn|bông|lam/i}};
-/* whole words only ("thạch" is not "hạc", "Hòa Điền" stays a place): letters on either side break the match */
-for(const t in LUX_TH)LUX_TH[t].re=kRx(`(?<!\\p{L})(?:${LUX_TH[t].re.source})(?!\\p{L})`,"iu");
-function luxThemesOf(k){const L=[];try{const w=typeof WD_ITEMS==="object"?WD_ITEMS[k]:null,it=IT[k];const nm=(w&&w.n)||(it&&it.n)||"",col=w?w.col:"";
- for(const t in LUX_TH){const D=LUX_TH[t];if((col&&D.col.includes(col))||D.re.test(nm))L.push(t)}}catch(e){}return L}
-window.luxThemesOf=luxThemesOf;
-/* fills TS_THEME[t].tags (jts) with every wearable that fits, keeping the hand-picked ones */
-function luxThemeTags(TH){try{const keys=new Set(Object.keys(IT).filter(k=>IT[k]&&(itm(k).sl||itm(k).dr||itm(k).wsl||["tuithom","huongtram"].includes(k)||(typeof lxOf==="function"&&!!lxOf(k)))));
- if(typeof WD_ITEMS==="object")for(const k in WD_ITEMS)if(k!=="y_tang")keys.add(k);
- for(const k of keys)for(const t of luxThemesOf(k))if(TH[t]&&!TH[t].tags.includes(k))TH[t].tags.push(k)}catch(e){console.error("luxThemeTags",e)}}
-window.luxThemeTags=luxThemeTags;
-/* Hội phối đồ range for this person: the theme's absolute range, capped by her allowance (floor ≤ capLo × allowance) */
-function luxThemeRange(p,T){let bud=1;try{bud=luxOf(p).bud}catch(e){}const r=T&&T.r||[40,120];const hi=Math.min(r[1],bud),lo=Math.min(r[0],Math.round(bud*BAL.lux.capLo),hi);return{lo,hi,bud,r}}
-window.luxThemeRange=luxThemeRange;
 
 /* ---------- gifts (for D19 Biếu quà làm lành): a piece's luxury vs the receiver's allowance ---------- */
 function luxGift(k,from,to){const G=BAL.lux.gift;const v=typeof k==="number"?k:luxPiece(k);let bud=1;try{bud=luxOf(to||S).bud||1}catch(e){}const r=v/bud;
