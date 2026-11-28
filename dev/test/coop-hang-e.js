@@ -15,12 +15,12 @@ const WURL=process.argv[3]||'http://127.0.0.1:8799';const ROOT=process.env.CTM_R
 const res=[];const ok=(c,m,x)=>{res.push([!!c,m]);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x).slice(0,3000):''))};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));const DCL={waitUntil:'domcontentloaded'};
 async function mk(b,name,vp){const ctx=await b.newContext({viewport:{width:vp[0],height:vp[1]},deviceScaleFactor:vp[2],hasTouch:true,isMobile:vp[0]<1100,reducedMotion:'reduce'});
-  await serve(ctx,ROOT);await ctx.addInitScript(u=>{window.COOP_URL=u;
+  await serve(ctx,ROOT);await ctx.addInitScript(([u,th])=>{window.COOP_URL=u;/* HE_THIN=<level> (B r5): the host asks for a thin guest room (jcoopthin want() ← localStorage ctm-thin) — the G3 thin D road */if(th)try{localStorage.setItem('ctm-thin',th)}catch(e){}
     window.__co=()=>{const c=window.COOP;if(!c)return{};const s=c.state||{};const you=c.seat||s.you||null;const ended=c.ended||s.ended||{};
       const online=c.online||(s.seats?{a:!!(s.seats.a&&s.seats.a.online),b:!!(s.seats.b&&s.seats.b.online)}:{});
       const on=typeof c.on==='boolean'?c.on:(c.active!=null?!!c.active:!!(s.playing||(s.status&&s.status!=='off')));
       return{code:c.code||s.room||'',seat:you,week:c.week!=null?c.week:(s.week||0),online,ended,on,
-        frozen:!!(on&&(s.status!=='open'||!s.peerOnline)),waiting:!!(window.COOPW&&COOPW.on&&(COOPW.sent===(s.week||0)||(you&&ended[you]))),world:typeof S!=='undefined'&&!!S&&!!(window.COOPW&&COOPW.base)}}},WURL);const o={ctx,name,errs:[]};
+        frozen:!!(on&&(s.status!=='open'||!s.peerOnline)),waiting:!!(window.COOPW&&COOPW.on&&(COOPW.sent===(s.week||0)||(you&&ended[you]))),world:typeof S!=='undefined'&&!!S&&!!(window.COOPW&&COOPW.base)}}},[WURL,process.env.HE_THIN||'']);const o={ctx,name,errs:[]};
   o.page=async()=>{const p=await ctx.newPage();p.setDefaultTimeout(30000);p.setDefaultNavigationTimeout(120000);
     p.on('pageerror',e=>o.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|favicon|navigator.vibrate|WebSocket/.test(m.text()))o.errs.push('console: '+m.text())});o.p=p;return p};return o}
 async function until(o,fn,arg,ms=30000){try{await o.p.waitForFunction(fn,arg,{timeout:ms,polling:250});return true}catch(e){return false}}
@@ -80,23 +80,34 @@ const D=o=>o.p.evaluate(()=>({w:COOP.state.week,b:S.buoi||0,used:typeof used==='
   if(st){const r=await SET[st](X);console.log(tag,'set',JSON.stringify(r))}
   /* drift (room e: guest day 317, host day 314 → 315 in the same room week 306): the late seat's calendar is one tuần off the room's */
   if(how==='drift')console.log(tag,'drift',JSON.stringify(await X.p.evaluate(()=>{const a=S.turn*3+S.tuan;if(S.tuan<2)S.tuan++;else{S.tuan=0;S.turn++}return{from:a,to:S.turn*3+S.tuan}})));
-  if(how==='giftrl'){const HP=()=>(S.inv||[]).filter(e=>e.k==='tramngoc').length;
+  if(how==='giftrl'||how==='giftrl0'){const HP=()=>(S.inv||[]).filter(e=>e.k==='tramngoc').length;
    await X.p.evaluate(()=>{S.inv=S.inv||[];S.inv.push({k:'tramngoc'});render();COOPW.snapNow&&COOPW.snapNow()});await sleep(1500);
+   {const t0=Date.now();while(Date.now()-t0<15000&&!await X.p.evaluate(()=>!!COOPW.friend()))await sleep(300)}/* her entry is in his world (B r5 run g3-b: friend() still null right after the warm-up → runAct crashed in whereOf) */
    const x0=await X.p.evaluate(HP),y0=await Y.p.evaluate(HP);
-   const r=await X.p.evaluate(()=>{const f=COOPW.friend();const ix=S.inv.findIndex(e=>e.k==='tramngoc');return String(runAct(S,f,'gift',ix))});ok(/ngỏ ý/.test(r),name+': the gift invite goes out',r);
+   const r=await X.p.evaluate(()=>{const f=COOPW.friend();const ix=S.inv.findIndex(e=>e.k==='tramngoc');return String(runAct(S,f,'gift',ix))});
+   /* B r5 (run g1-1): the random start can put both seats in ONE house — the game's own rule refuses (j9 sameHouse «Người cùng cung, ngươi không thể ra tay hay lấy lòng»); that start cannot run this case (moving a house by hand broke whereOf) → say so, no FAIL */
+   if(/^Người cùng cung/.test(r)){console.log('SKIP '+name+': both seats live in one house (game rule refuses the gift) — case not run this start');continue}
+   ok(/ngỏ ý/.test(r),name+': the gift invite goes out',r);
    /* the friend accepts (the invite card «Nhận», then her own «Quà tặng» keep) */
-   {const t0=Date.now();while(Date.now()-t0<30000){await tapText(Y,/^Nhận/,800);await clear(Y);if(await Y.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length>n,y0))break;await sleep(300)}}
-   const got=await Y.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length===n+1,y0);ok(got,name+': the friend holds the piece');
+   /* G3 (B r5, law 6c): the host's page dies BEFORE his act's result data (jcoopthin D.kind → D.later, a setTimeout) has run: the test drops every later D.later
+      on his page (= the timer never fires), then closes it the moment the piece leaves him. LIVE: his loss saved, her gain never made = the piece LOST. */
+   if(how==='giftrl0')await X.p.evaluate(()=>{const D=COOPW.thin&&COOPW.thin.D;if(D){window.__heL0=0;D.later=function(){window.__heL0++}}});
+   {const t0=Date.now();while(Date.now()-t0<30000){await tapText(Y,/^Nhận/,800);/* B r5: her «Quà tặng» card is answered «Nhận» (cất vào rương) only — clear() rotates a card's options and could pick «Trả lại quà» (the piece → Nội vụ phủ kho: still exists, but not the road under test; g3-fix / r4 s0c «lost») */if(!await Y.p.evaluate(()=>{const m=document.getElementById('modal');return !!(m&&!m.hidden&&[...m.querySelectorAll('button')].some(x=>/^Trả lại quà/.test(x.textContent.trim())))}).catch(()=>false))await clear(Y);if(how==='giftrl0'?await X.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length<n,x0):await Y.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length>n,y0))break;await sleep(300)}}
+   if(process.env.HE_DBG)console.log(tag,'gift road',JSON.stringify(await X.p.evaluate(()=>({dOn:!!(COOPW.thin&&COOPW.thin.D&&COOPW.thin.D.on&&COOPW.thin.D.on()),ctx:COOPW.ctx||null,log:(COOPW.thin&&COOPW.thin.D?COOPW.thin.D.log:[]).slice(-12),rq:(COOPW.rq||[]).map(x=>x.msg&&x.msg.k),kp:COOPW.thin&&COOPW.thin.D?Object.keys(COOPW.thin.D.KP||{}).length:null}))).slice(0,1500));
+   if(how==='giftrl0')ok(await X.p.evaluate(()=>window.__heL0>0),name+': his result data was cut before it ran',await X.p.evaluate(()=>window.__heL0));
+   else{const got=await Y.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length===n+1,y0);ok(got,name+': the friend holds the piece')}
    /* the giver's page is gone at once (within the snapshot delay) */
    {const t0=Date.now();while(Date.now()-t0<8000&&await X.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length>=n,x0))await sleep(50)}
    await X.p.close();await sleep(1500);ok(await rejoin(X,seat==='a'),name+': giver back in the room');await sleep(3000);
+   if(how==='giftrl0'){const t0=Date.now();while(Date.now()-t0<20000&&!await Y.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length>n,y0)){await clear(Y);await sleep(500)}
+    ok(await Y.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length===n+1,y0),name+': after his reload the friend holds the piece (his cut result ran once)')}
    const x1=await X.p.evaluate(HP),y1=await Y.p.evaluate(HP);
    ok(x1===x0-1&&y1===y0+1,name+': (5) after the reload ONE piece moved: giver '+x0+'→'+x1+', friend '+y0+'→'+y1,{x0,x1,y0,y1});X.__gift=x0+y0}
   if(!await toNight()){ok(false,name+': both at tối',[await D(A),await D(B)]);continue}
   if(st==='cold')ok((await D(X)).out,name+': in lãnh cung at tối');
   const w0=(await D(A)).w;const u0=(await D(X)).used;
   /* rejoin / dlg: she is ready at tối first (the host's tối waits for her ready by design, nReady; only the room clock overrides it = L3) */
-  if(how==='rd'||how==='rejoin'||how==='dlg'||how==='giftrl'){let rd=false;const t0=Date.now();while(Date.now()-t0<20000&&!rd){await clear(X);await press(X);await sleep(400);rd=await X.p.evaluate(()=>!!(COOPW.nReady&&COOPW.nReady()))}ok(rd,name+': late seat ready at tối')}
+  if(how==='rd'||how==='rejoin'||how==='dlg'||how==='giftrl'||how==='giftrl0'){let rd=false;const t0=Date.now();while(Date.now()-t0<20000&&!rd){await clear(X);await press(X);await sleep(400);rd=await X.p.evaluate(()=>!!(COOPW.nReady&&COOPW.nReady()))}ok(rd,name+': late seat ready at tối')}
   if(how==='dlg')await X.p.evaluate(()=>{Q.push({t:'Thẻ thử',h:'<p>Thử</p>'});try{showModal()}catch(e){}});
   if(how==='clock'){await A.p.evaluate(()=>{BAL.coopTm.buoiMs=9000;COOPW.tm.reset()})}
   if(how==='reborn'||how==='rdreborn'){if(how==='rdreborn'){let rd=false;const t0=Date.now();while(Date.now()-t0<20000&&!rd){await clear(X);await press(X);await sleep(400);rd=await X.p.evaluate(()=>!!(COOPW.nReady&&COOPW.nReady()))}ok(rd,name+': late seat ready at tối')}
@@ -125,7 +136,7 @@ const D=o=>o.p.evaluate(()=>({w:COOP.state.week,b:S.buoi||0,used:typeof used==='
   const okM=await merged(w0,150000,X,Y,how==='clock');if(how==='nofin')await A.p.evaluate(()=>{window.__nfDrop=0});if(how==='clock')await A.p.evaluate(()=>{BAL.coopTm.buoiMs=300000;COOPW.tm.reset()});
   if(!okM){await A.p.screenshot({path:OUT+'/'+tag+'-host.png'}).catch(()=>{});await B.p.screenshot({path:OUT+'/'+tag+'-guest.png'}).catch(()=>{})}
   ok(okM,name+': the late seat ends too, the week merges on both seats',okM?undefined:[await D(A),await D(B)]);
-  if(okM&&how==='giftrl'){await sleep(3000);const HP=()=>(S.inv||[]).filter(e=>e.k==='tramngoc').length;const x=await X.p.evaluate(HP),y=await Y.p.evaluate(HP);ok(x+y===X.__gift,name+': (5) after the merge the piece exists ONCE (never twice, never lost)',{giver:x,friend:y,before:X.__gift})}
+  if(okM&&(how==='giftrl'||how==='giftrl0')){await sleep(3000);const HP=()=>(S.inv||[]).filter(e=>e.k==='tramngoc').length;const x=await X.p.evaluate(HP),y=await Y.p.evaluate(HP);ok(x+y===X.__gift,name+': (5) after the merge the piece exists ONCE (never twice, never lost)',{giver:x,friend:y,before:X.__gift})}
   if(okM){const a=await D(A),c=await D(B);ok(a.w===c.w,name+': same room week on both',{a:a.w,b:c.w});ok(a.day===c.day,name+': one calendar on both seats after the merge (jnf day)',{a:a.day,b:c.day})}
  }
  for(const o of [A,B])ok(!o.errs.length,o.name+': no page errors',o.errs.slice(0,5));

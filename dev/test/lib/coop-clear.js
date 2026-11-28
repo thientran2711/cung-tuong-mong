@@ -26,6 +26,13 @@ const TAP=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
     the top of the screen at its centre (a player cannot tap a card another layer covers; COOP-QCARD RV-173: the card sat under the selection scene) */
  {const t=document.getElementById('rtoast'),b=t&&t.classList.contains('kres-hold')&&t.classList.contains('on')?t.querySelector('.kres-next'):null;
   if(b){const r=b.getBoundingClientRect();const h=r.width?document.elementFromPoint(r.left+r.width/2,r.top+r.height/2):null;if(h&&(t.contains(h)||h.id==='kxcatch')){window.__kresN=(window.__kresN||0)+1;b.click();return'x'}}}
+ /* 0b. a CARD shown as the vòng người (jkring modalRing, KIT §104: a card whose choices are ≥ 2 people — «Việc khó xử» kopav, offer / spy / hire … — is
+    held hidden under the ring): the player taps the bright front person, then her «Chọn» plaque; a locked «Chọn» → back + turn to the next person.
+    Before (B r5; coop-hang-e R1/H1/H2/HK, 108/116): no bot knew the ring → the seat sat on that card for ever (top of the screen = kring-band) */
+ {const R=typeof kitRing!=='undefined'&&kitRing.cur;if(R&&R.o&&R.o.modal){window.__kringN=(window.__kringN||0)+1;
+  const pb=[...R.L.querySelectorAll('.kpk .kpk-b')].find(x=>x.offsetParent!==null);
+  if(pb){if(!pb.disabled&&!pb.classList.contains('kfoc-off')){pb.click();return'x'}try{kitRing.back();setTimeout(()=>{try{kitRing.turnBy(1)}catch(e){}},700)}catch(e){}return'x'}
+  if(!R.busy&&!(R.sel>=0))try{kitRing.focus()}catch(e){}return'x'}}
  const rs=document.querySelector('#kroul .krskip');if(rs&&rs.offsetParent!==null){rs.click();return'x'}
  /* 1a. the roulette's picture wait (jk2b kitRoulette: ≤ 8 s cover #kroulw «Tranh luân hồi đang trải…», no button on it): a player waits — 'x' keeps
     the bot's clear() polling, so the roulette's «Bỏ qua» is tapped the moment it shows (coop-title-leave guest ☰ race, SANGBUOI r4 25/11) */
