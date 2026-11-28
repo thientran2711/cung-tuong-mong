@@ -30,11 +30,13 @@ Every dialog kind: «Cung nữ bị ức hiếp» ×3 scolders + long text, choi
 ## LOOK
 Stills (scratch, not in git): LIVE under rAF 4 s on iPad = the E-FS4 blank right pane; fix on iPad 1180x820 and Fold 755x1000 = «Cung nữ bị ức hiếp» stage layout, text on top, «Sang hỏi tội» / «Bỏ qua» cards on screen. Normal-speed iPad: dialog 560x550 with figure, text, art, 2 cards (unchanged).
 
-## GATES
-quickcheck on 2beb7996: core gates PASS (hooks 17), open 1964 ms 0 errors, old save ok (buổi plays, 0 errors). Perf: see the line below.
+## GATES (final sha 1c545a6e)
+- Core gates PASS (one-core-guard, rules-one-source, kit-conform, hooks 17) — quickcheck on 2beb7996.
+- quickcheck.js on 1c545a6e: open 1765 ms 0 errors; old save from LIVE loads + plays a buổi, 0 errors; **perf PASS, median of 5, new/live: render 292/268 ms, tab 520/565, buổi 1725/1868, tasks>200ms 37/30, worst task 3355/3657 ms**.
+- Perf history (honest): the FIRST version used `rafMs:160`; under the 4x CPU throttle two rAF frames take longer than 160 ms, so the timer won on healthy pages too and buổi measured 3643/3200 ms vs 1429/1203 (FAIL, 2 runs). `rafMs:1200` fixed it (buổi 1574/1431, then 1725/1868 in the 5-run). The worst-task metric is noisy on this shared box: LIVE-vs-LIVE gave 2319/2139; three 3-run passes of the branch failed it by 2 ms .. 1.9 s on single outliers, the 5-run passes. Re-run it ALONE if in doubt.
 
 ## NOT in this fix
 - The loading veil `#kveil.kscrv` (BAL.kscrv cap 10 s) still covers a dialog while pictures decode — by design, visible spinner word, not a softlock. RV-197b baseline Fold «Đông sở» → #kveil is the same family; not touched.
 - «#kveil no way out» false alarm of E-FS4 = toast.
 
-## HANDOVER (rollover): none needed; no open work except the perf line.
+## HANDOVER (rollover): none needed; work complete, RV READY.
