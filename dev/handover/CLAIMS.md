@@ -844,3 +844,8 @@ Robot life flight2-s23a Fold cautious seed 2026112593 on LIVE 06f1c98a+ (F seat 
 Robot life flight2-s21m iPad sens seed 2026112591 on LIVE 06f1c98a+ (F seat s21 #4) | review/flight2-s21 | session_01UV1SzkCmeM3d6nqKyUdCXD (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:32Z
 A-COOP #5 co-op room flight2-coop1j-g seed 2026112594 on LIVE 06f1c98a+ | review/flight2-coop | session_01UV1SzjgCNthhDdsCj8mdmB (opus, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:34Z
 Robot life flight2-s2o Fold greedy seed 2026112595 on LIVE 06f1c98a+ (F seat s2 #4) | review/flight2-s2 | session_01UV1SzkjRN5QUC5XLLEExHK (sonnet, Foreman F ROOT 8 c4) | RUNNING | 28/11 18:39Z
+B-REGATE-RULES (row9-net-r4 + row26-talk-r2 onto LIVE 3211955a; briefs/b-flight-seats.md §A) | review/row9-net-r5 + review/row26-talk-r3 | (opening) | RUNNING | 28/11 18:55Z (Foreman B ROOT 3 child 5)
+B-REGATE-SAVE (save-fail-warn-r2 + kk77 onto LIVE; §B) | review/save-fail-warn-r3 | (opening) | RUNNING | 28/11 18:55Z (Foreman B ROOT 3 child 5)
+B-PLAYSTOP-PUNISH (flight; §C) | review/b-ps-punish | (opening) | RUNNING | 28/11 18:55Z (Foreman B ROOT 3 child 5)
+B-PLAYSTOP-ROLES (flight; §D) | review/b-ps-roles | (opening) | RUNNING | 28/11 18:55Z (Foreman B ROOT 3 child 5)
+B-PLAYSTOP-DLG (flight; §E) | review/b-ps-dlg | (opening) | RUNNING | 28/11 18:55Z (Foreman B ROOT 3 child 5)
