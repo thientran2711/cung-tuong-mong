@@ -189,14 +189,20 @@ async function dayScene(p, rt, name, wait = 6000, before = false) {
     /* on top = what her finger meets: a #dawn layer painted UNDER the ring (the j18 week panel sits below the dialog layers) is not in her way */
     const top = el => { if (!el) return false; const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; const h = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2))); return !!(h && d.contains(h)) };
     if (d.classList.contains('kne-day') || d.querySelector(':scope > .kne-beat')) { const e = d.querySelector(':scope > .kmend'); return e && top(e) ? 'scene-end' : top(d) ? 'scene' : 'none' }
-    const g = document.getElementById('dawn-go'); if (d.classList.contains('on') && g) return top(g) ? 'week' : 'none'; return d.classList.contains('on') && top(d) ? 'other' : 'none' }).catch(() => 'none');
+    /* the week layer = j87 «Tuần lục» book (kitBook in #dawn.kbkdawn; she closes it with its ✕, or «Vào ngày mới» #dawn-go on the last page) or the old j18 panel (#dawn-go) */
+    if (!d.classList.contains('on')) return 'none';
+    document.querySelectorAll('[data-ddsx]').forEach(e => e.removeAttribute('data-ddsx'));
+    const g = document.getElementById('dawn-go'); if (g && top(g)) { g.setAttribute('data-ddsx', '1'); return 'week' }
+    const x = [...d.querySelectorAll('button,[role=button]')].find(e => /^[✕×]$/.test((e.textContent || '').trim()) || /đóng|close/i.test(e.getAttribute('aria-label') || ''));
+    if (x && top(x)) { x.setAttribute('data-ddsx', '1'); return 'week' }
+    return top(d) ? 'other' : 'none' }).catch(() => 'none');
   const t0 = Date.now(); let st = await ST(); while (st === 'none' && Date.now() - t0 < wait) { await p.waitForTimeout(500); st = await ST() }
   let same = 0, last = '';
   for (let k = 0; st !== 'none' && k < 24; k++) {
     let ok = false;
     if (st === 'scene') ok = await rt.tap('#dawn', { screen: name, label: 'day scene (skip)', settled: true }).catch(() => false);
     else if (st === 'scene-end') ok = await rt.tap('#dawn > .kmend', { screen: name, label: 'Tiếp theo (day scene)', wait: 3000 }).catch(() => false);
-    else if (st === 'week') ok = await rt.tap('#dawn-go', { screen: name, label: 'Vào ngày mới (week)', wait: 3000 }).catch(() => false);
+    else if (st === 'week') ok = await rt.tap('[data-ddsx]', { screen: name, label: 'week book ✕ / Vào ngày mới', wait: 3000 }).catch(() => false);
     else ok = await rt.tap('#dawn', { screen: name, label: 'dawn (close)', settled: true }).catch(() => false);
     if (ok) R.n++; if (process.env.DDS_DBG) console.log('dayScene', name, k, st, ok);
     await p.waitForTimeout(900); const nx = await ST();
