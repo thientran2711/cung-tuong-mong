@@ -29,7 +29,7 @@ const TAP=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
  /* 0b. a CARD shown as the vòng người (jkring modalRing, KIT §104: a card whose choices are ≥ 2 people — «Việc khó xử» kopav, offer / spy / hire … — is
     held hidden under the ring): the player taps the bright front person, then her «Chọn» plaque; a locked «Chọn» → back + turn to the next person.
     Before (B r5; coop-hang-e R1/H1/H2/HK, 108/116): no bot knew the ring → the seat sat on that card for ever (top of the screen = kring-band) */
- {const R=typeof kitRing!=='undefined'&&kitRing.cur;if(R&&R.o&&R.o.modal){window.__kringN=(window.__kringN||0)+1;
+ {const R=typeof kitRing!=='undefined'&&kitRing.cur;if(R&&R.o&&R.o.modal&&!window.__noRing0b/* B r6 proof switch: COOP_NORING=1 = the bot without this step (LIVE harness) */){window.__kringN=(window.__kringN||0)+1;
   const pb=[...R.L.querySelectorAll('.kpk .kpk-b')].find(x=>x.offsetParent!==null);
   if(pb){if(!pb.disabled&&!pb.classList.contains('kfoc-off')){pb.click();return'x'}try{kitRing.back();setTimeout(()=>{try{kitRing.turnBy(1)}catch(e){}},700)}catch(e){}return'x'}
   if(!R.busy&&!(R.sel>=0))try{kitRing.focus()}catch(e){}return'x'}}
@@ -50,7 +50,7 @@ const TAP=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
     — never under a full-screen scene (a player touches the scene first) */
  if(![...document.querySelectorAll('.kmov')].some(x=>!x.classList.contains('km-out')&&getComputedStyle(x).display!=='none'&&getComputedStyle(x).visibility!=='hidden')){const kg=[...document.querySelectorAll('#kg82skip')].find(x=>x.offsetParent!==null&&!x.disabled&&!x.closest('[hidden]'))||(typeof KG82!=='undefined'&&KG82.phase==='result'?[...document.querySelectorAll('#ov .kit-x[data-kitx=kgback],#ov .kit-x[data-kitx=ov]')].find(x=>x.offsetParent!==null):null)||(typeof window.stealMgBusy==='function'&&window.stealMgBusy()&&!document.getElementById('kg82skip')?[...document.querySelectorAll('#ov .kit-x')].find(x=>x.offsetParent!==null):null);/* the steal game has no «Thôi, không chơi» card any more (owner 26/11 ~22:43Z, jsmg quick:false): its kg82 ✕ gives up (KIT 32.10) */if(kg){kg.click();return'x'}}
  return''};
-async function tap(o){try{return await o.p.evaluate(TAP)}catch(e){return''}}
+async function tap(o){try{if(process.env.COOP_NORING)await o.p.evaluate(()=>{window.__noRing0b=1});return await o.p.evaluate(TAP)}catch(e){return''}}
 /* a kit selection scene covers the game (body.kscn-on): a player can only touch the scene — the bot's own step (cards, #next, tabs) waits (2b) */
 /* RV-173: body.kscn-on is ALSO set by the kit STAGE dialog (jkstage, Bundle 1: #modal.kstg is the card itself) — only a real scene layer (.kscn) covers the game */
 const SCN=()=>{try{return document.body.classList.contains('kscn-on')&&!!document.querySelector('.kscn')}catch(e){return false}};
