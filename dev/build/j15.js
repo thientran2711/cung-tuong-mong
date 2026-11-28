@@ -44,7 +44,7 @@ function shortN(nm){const a=String(nm).split(" ");return a.length>2?a.slice(-2).
 const RVGRP=[["Giao thiệp",["ally","gift"]],["Hại nhỏ",["rumor","spy","trip"]],["Hại nặng",["frame","plant","block","bribe","accuse","vp","ksab","takeaway","steal","road"]],["Sát hại",["poison","kpoison","pond","pushp","musk","catswap","kframe"]]];
 function rvGroups(v,i){const G=[];
  const b=k=>{const a=ACT[k];if(!a||(a.kid&&!a.ok(S,v)))return"";const ok=a.ok(S,v),o=a.o?actOdds(S,v,k):null;
-  const hk=typeof harmK==="function"?harmK(v,k):2;const why=!v.alive?"đã khuất":v.out?"ở lãnh cung":whyTime(hk)||(S.confined&&CRIME.includes(k)?"đang cấm túc: cung bị canh giữ":"")||(!ok?(a.x||"chưa đủ điều kiện"):"");
+  const hk=typeof harmK==="function"?harmK(v,k):2;const why=!v.alive?"đã khuất":v.out?"ở lãnh cung":whyTime(hk)||(S.confined&&CRIME.includes(k)?"đang cấm túc: cung bị canh giữ":"")||(!ok?(a.x||"chưa đủ điều kiện"):"")||((k==="gift"||k==="plant")&&typeof kipUsable==="function"?kipUsable(k==="plant"?"plantpick":"giftpick",{v:v.id}).why:"")/* F-GIFTPICK: the picker's own gate */;
   const deadly=/ban chết/.test(a.x||"");const ow=o!=null?word(oddsCl(o)):"";const sm=actLineRaw(k,ow+(o!=null?lotTag(ACTDOM[k],o-lotB(S,ACTDOM[k])):""),fmt(a.c))+(deadly?" · bị lộ: ban chết":"")+(a.x&&!AOUT[k]?" · "+a.x:"")+(ducWarnTxt(a.c)?" · "+ducWarnTxt(a.c):"")+(typeof ptHarmX==="function"?ptHarmX(v,k):"");
   return pbtn(`data-r="${i}" data-a="${k}"`,(k==="poison"||k==="kpoison"?ic("doc",14):"")+a.n,sm,why)};
  if(!sameHouse(S,v))for(const [hd,ks] of RVGRP)G.push([hd,ks.map(b)]);
