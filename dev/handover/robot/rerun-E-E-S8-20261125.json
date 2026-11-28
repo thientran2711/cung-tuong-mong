@@ -858,6 +858,21 @@
    "exitPick": null,
    "review": "dev/handover/robot/review/E-S8-bd_tuyet-R8-greedy2-review.md",
    "moments": "dev/handover/robot/review/E-S8-bd_tuyet-R8-greedy2-moments.md"
+  },
+  {
+   "life": "ES8-bd_san-greedy2-h",
+   "note": "run by E-S5 (Fold 2482496702), counted once in E-S8 (C14 17:26Z)",
+   "valid": "EXTRA",
+   "dev": "fold",
+   "road": "bd_san",
+   "seed": 2482496702,
+   "ending": "see rerun-E-ES8h-S5runner-*",
+   "age": null,
+   "buoi": null,
+   "origin": "bd",
+   "bot": "bold",
+   "review": "see rerun-E-ES8h-S5runner-*",
+   "moments": ""
   }
  ],
  "parked": [
