@@ -41,7 +41,7 @@ function awPunTxt(t,c,x){const C=chC(c)||{};if(x==="nhe")return C.lite==="bong"?
 function awId(a,t){return `${a===S?"me":a.id}>${key(t)}`}
 function awRec(a,t){const R=(S.accw||{})[awId(a,t)]||null;if(R&&a!==S&&R.k!=="judge"&&!(a.plan&&a.plan.aw)&&bq()>R.due+W().due){delete S.accw[awId(a,t)];return null}return R}
 function awDel(a,t){if(S.accw)delete S.accw[awId(a,t)];if(a&&a!==S&&a.plan&&a.plan.aw)a.plan=null}
-function awLive(p){return p===S?!S.dead&&!S.out:!!p&&p.alive!==false&&!p.out}
+function awLive(p){return p===S?!S.dead:!!p&&p.alive!==false&&!p.out}/* r4 (rv r3 FAIL 1): she is still alive in lãnh cung (S.out) — an NPC road whose penalty still lands on her there prepares + warns like any other */
 function awWorld(){try{return !(typeof worldOn==="function"&&!worldOn())}catch(e){return true}}
 function awOn(a,t,k){if(window.__awoff/* the penalty-core tests (punish-tier) call the acts' f() directly: the warning step is tested in accw.test.js */||!S||S.dead||!a||!t||a===t||a.coop||t.coop||!AWK.includes(k))return false;if(!awLive(a)||!awLive(t)||!awWorld())return false;
  try{if(typeof isSrv==="function"&&isSrv())return false}catch(e){}try{return !!ACT[k].ok(a,t)}catch(e){return false}}
@@ -107,15 +107,25 @@ if(typeof judge==="function"){const j0=judge;judge=function(q,p){if(AWRUN||windo
 /* r3 (rv FAIL 1, law 11 «no penalty split»): chPunish and framed are cores too — they are the OUTERMOST penalty entries (chPunish's jcharge wrap
    pays the Ức hiếp bồi thường / expels the bought servants, framed takes Danh / Sủng) before the inner chPunishX / punish: held at the entry,
    the whole penalty waits and falls together, with its notice rows. srvBeat = the master's trượng (r3 FAIL 2). */
-const CORE=["punish","fall","demote","chPunishX","chPunish","framed","deathSentence","cold","punTier","srvAffairCaught","chSrvEnd","srvLaundry","srvKill","srvBeat"];const SRVF=["srvAffairCaught","chSrvEnd","srvLaundry","srvKill","srvBeat"];const CORE0={};
+/* r4 (rv r3 FAIL 2): cutPayOn (khất bổng lộc) and confJewel (tịch thu trang sức) are cores too — a pay / item take on her is a punishment */
+const CORE=["punish","fall","demote","chPunishX","chPunish","framed","deathSentence","cold","punTier","srvAffairCaught","chSrvEnd","srvLaundry","srvKill","srvBeat","cutPayOn","confJewel"];const SNTF=["cutPayOn","confJewel"]/* said as a whole sentence («Tin dữ: …»), like the servant cores */;const SRVF=["srvAffairCaught","chSrvEnd","srvLaundry","srvKill","srvBeat"];const CORE0={};
 /* the target of a core call (arguments as each core takes them) */
-function awTgt(fn,A){if(fn==="punish"||fn==="deathSentence")return typeof A[0]==="string"?S:A[0];if(fn==="cold"||SRVF.includes(fn))return S;return A[0]}
+function awTgt(fn,A){if(fn==="punish"||fn==="deathSentence")return typeof A[0]==="string"?S:A[0];if(fn==="confJewel")return A[1];if(fn==="cold"||SRVF.includes(fn))return S;return A[0]}
 /* the accuser: an explicit «by», the doer of the running act (ACTX), the charge context (CHX) — never her */
 function awBy(fn,A){const npc=x=>x&&typeof x==="object"&&x!==S&&x.id!=null&&x.alive!==false&&!x.coop&&(rivals||[]).includes(x)?x:null;let by=null;
- if(fn==="fall")by=A[2];else if(fn==="chPunishX"||fn==="chPunish")by=A[3];else if(fn==="punTier")by=A[3];else if(fn==="cold")by=A[1];
+ if(fn==="fall")by=A[2];else if(fn==="chPunishX"||fn==="chPunish")by=A[3];else if(fn==="punTier")by=A[3];else if(fn==="cold")by=A[1];else if(fn==="cutPayOn")by=A[2];else if(fn==="confJewel")by=A[0];
  if(typeof by==="string")by=byKey(by);return npc(by)||(typeof ACTX!=="undefined"&&ACTX?npc(ACTX.a):null)||(typeof CHX!=="undefined"&&CHX&&CHX.t===S?npc(CHX.a):null)}
+/* r4 (rv r3 FAIL 1): in lãnh cung (S.out) the cores that refuse her (fall · demote · cold, and punGiang / punCold behind punTier vừa / nặng,
+   chPunishX / chPunish of those weights when nothing is seized and no extras are paid) land NOTHING — they need no warning. Every other core
+   (punish's cấm túc, a nhẹ charge, framed's Danh / Sủng, a death sentence, a khất bổng, a seizure, a pregnancy deferral …) still lands → held. */
+function awOutNoop(fn,A){if(!S||!S.out||(typeof isSrv==="function"&&isSrv())||(typeof isKc==="function"&&isKc()))return false;
+ const preg=typeof punPreg==="function"&&punPreg(S),hard=x=>(x==="vua"||x==="nang")&&!preg;
+ if(fn==="fall"||fn==="demote"||fn==="cold")return true;if(fn==="punTier")return hard(A[1]);
+ if(fn==="chPunishX")return hard(A[4])&&(A[5]||(A[1]!=="vp"&&A[1]!=="il"));
+ if(fn==="chPunish"){let x=A[4];try{x=x||chTier(S,A[1])}catch(e){}return hard(x)&&!["vp","il","uh","mc"].includes(A[1])}
+ return false}
 function awNeed(fn,A){if(window.__awoff||AWRUN||AWIN||AWOKN||!S||S.dead||!awWorld())return false;if(awTgt(fn,A)!==S)return false;
- if(!SRVF.includes(fn)&&fn!=="deathSentence"&&S.out)return false/* already in lãnh cung: the cores refuse it themselves */;
+ if(awOutNoop(fn,A))return false/* r4 (rv r3 FAIL 1): only a core that REALLY lands nothing on her in lãnh cung passes unheld; every other is held + warned */;
  const c=awCtx();if(c==="her")return false;
  /* framed with a framer named (ACTX.a): jtruth opens her «Bị vu oan» defence card first — that card IS the warning */
  if(fn==="framed"&&typeof ACTX!=="undefined"&&ACTX&&ACTX.a&&ACTX.a!==S&&!window.__truthAuto)return false;
@@ -129,17 +139,21 @@ function awPlainWhy(w){w=String(w==null?"":w).replace(/<[^>]+>/g,"").trim();w=w.
 function awSay(why,n,cn){cn=cn||"";return /^bị /.test(why)?`ngươi ${why}${cn}. Trong ${n} buổi tới Cung Chính ti sẽ xét`:`ngươi sắp bị xét tội <b>${why}</b>${cn}, trong ${n} buổi tới`}
 /* r3 (rv FAIL 3): each core's reason argument by its own signature — punTier(p,x,why,by) has it at A[2] (A[1] is the tier key) */
 const AWWHY={punish:A=>typeof A[0]==="string"?A[0]:A[1],deathSentence:A=>typeof A[0]==="string"?A[0]:A[1],cold:A=>A[0],chPunishX:A=>A[2],chPunish:A=>A[2],punTier:A=>A[2],fall:A=>A[1],demote:A=>A[1],framed:A=>A[1]};
+/* r4: the pay / item cores said as what is done to her (a whole sentence) */
+function awSntWhy(fn,A){const by=A[fn==="cutPayOn"?2:0],bn=by&&typeof by==="object"?(by.queen?`Hoàng hậu ${by.name}`:by.name):String(by||"Nội vụ phủ");
+ if(fn==="cutPayOn")return A[3]?String(A[3]):`${bn} truyền Nội vụ phủ khất bổng lộc của ngươi`;return `${bn} sai người sang tịch thu trang sức của ngươi`}
 /* the servant cores say a whole sentence (what the master does to her), not an offence: «Tin dữ: <sentence>.» (rv FAIL 4) */
 function awSrvWhy(fn,A){if(fn==="srvAffairCaught")return "chuyện tư tình của ngươi khi đang là cung nữ bị phát giác";if(fn==="chSrvEnd")return "chuyện ngươi nhận bạc mua chuộc, làm tai mắt cho người bị phơi ra";
  return String(A[0]==null?"":A[0]).replace(/<[^>]+>/g,"").trim().replace(/[.;,]+$/,"")}
-function awWhy(fn,A){if(SRVF.includes(fn))return awSrvWhy(fn,A);return awPlainWhy((AWWHY[fn]||(X=>X[1]))(A))}
+function awWhy(fn,A){if(SRVF.includes(fn))return awSrvWhy(fn,A);if(SNTF.includes(fn))return awSntWhy(fn,A);return awPlainWhy((AWWHY[fn]||(X=>X[1]))(A))}
 /* the penalty words and the one-step-lighter penalty of a held core (both read the core's own rule texts) */
 function awSev(A){const s=typeof A[0]==="string"?A[1]:A[2];return s==null?1:s}
 function awPen(fn,A){try{if(fn==="punish")return aaPunishTxt(awSev(A)).replace(/^bị phạt: /,"bị ");if(fn==="fall")return punTierTxt(S,A[3]||"vua");if(fn==="punTier")return punTierTxt(S,A[1]);
  if(fn==="chPunishX")return awPunTxt(S,A[1],A[4]);if(fn==="chPunish")return awChTxt(A[1],A[4]);
  if(fn==="framed")return `${aaPunishTxt(2).replace(/^bị phạt: /,"bị ")}; Danh và Sủng cùng sụt`;
  if(fn==="srvBeat")return `bị đánh ${A[1]|0} trượng; Sức cạn thì mất mạng`;if(fn==="demote")return "bị giáng một bậc";if(fn==="deathSentence")return punTierTxt(S,"tu");if(fn==="cold")return A[2]==="phe"?punTierTxt(S,"tu"):"bị đày vào lãnh cung";
- if(fn==="srvAffairCaught")return "bị trị tội tư tình: đòn roi, có khi bị đuổi khỏi cung";if(fn==="srvLaundry")return `bị đày xuống Tân giả khố ${A[1]|0} tuần`;if(fn==="srvKill")return "mất mạng";if(fn==="chSrvEnd")return "bị đuổi khỏi cung"}catch(e){}return "bị trị tội"}
+ if(fn==="srvAffairCaught")return "bị trị tội tư tình: đòn roi, có khi bị đuổi khỏi cung";if(fn==="srvLaundry")return `bị đày xuống Tân giả khố ${A[1]|0} tuần`;if(fn==="srvKill")return "mất mạng";if(fn==="chSrvEnd")return "bị đuổi khỏi cung";
+ if(fn==="cutPayOn")return `bị khất bổng lộc ${kitNumVi(Math.max(1,A[1]|0))} tháng`;if(fn==="confJewel"){const n=confJewelN(S);return n?`bị thu ${n} về kho Nội vụ phủ`:"bị thu một món trang sức về kho Nội vụ phủ"}}catch(e){}return "bị trị tội"}
 /* chPunish's penalty words: the weight's words + its extras (bồi bạc / người hầu bị đuổi), as jcharge chPunTxt says them */
 function awChTxt(c,x){const r=awPunTxt(S,c,x||chTier(S,c));return c==="uh"?`${r}, bồi bạc cho người bị hại`:c==="mc"?`${r}, người hầu bị mua bị đuổi khỏi cung`:r}
 function awLite(fn,A){const st=x=>{const y=punStep(x,-1);return y!==x?y:null};const w=typeof A[0]==="string"?A[0]:A[1];
@@ -151,7 +165,7 @@ function awLite(fn,A){const st=x=>{const y=punStep(x,-1);return y!==x?y:null};co
  if(fn==="srvBeat"){const k=Math.max(1,Math.round((A[1]|0)/W().srvLite));return k<(A[1]|0)?{fn:"srvBeat",A:[A[0],k,A[2]]}:null}
  if(fn==="srvLaundry"){const k=Math.max(1,Math.ceil((A[1]|0)/W().srvLite));return k<(A[1]|0)?{fn:"srvLaundry",A:[A[0],k]}:null}
  if(fn==="demote")return {fn:"punish",A:[S,A[1],1]};if(fn==="deathSentence")return {fn:"fall",A:[S,w,null,"nang"]};
- if(fn==="cold")return {fn:"fall",A:[S,A[0],A[1],A[2]==="phe"?"nang":"vua"]};if(fn==="srvKill")return {fn:"srvLaundry",A:[A[0],BAL.ag.why.srv.pun.lauWk]};return null}
+ if(fn==="cold")return {fn:"fall",A:[S,A[0],A[1],A[2]==="phe"?"nang":"vua"]};if(fn==="cutPayOn"){const m=A[1]|0;return m>1?{fn:"cutPayOn",A:[S,m-1,A[2],A[3]]}:null}if(fn==="confJewel")return null;if(fn==="srvKill")return {fn:"srvLaundry",A:[A[0],BAL.ag.why.srv.pun.lauWk]};return null}
 /* punPlus (jpun fallback): the side penalty fx of the core f() calls on p — ONE penalty: held into the core's record with it, or paid just before
    the core when it falls now (order as before), or paid after f() when no core was reached (r3, law 11 «no penalty split»: j8 search / birth omen /
    vượt phẩm, j92 / jdress / jshelf hặc ăn mặc, j13 giả bệnh, j4 story, jmen, jreign wrote Danh / Sủng before the gated core) */
@@ -183,8 +197,9 @@ function awCoreCard(id){const R=(S.accw||{})[id];if(!S||!R||R.k!=="core"||S.dead
   go:()=>{if(!(S.accw||{})[id]){awPay(S,-Sh.bac);return}ap(P.to,{bac:Sh.bac});if(!roll(awShieldO(al,S,P))){log(`${P.n} nhận lễ của ngươi nhưng không ra mặt; việc vẫn tới ngày xét.`);return}
    delete S.accw[id];let k=0;if(al){k=awAll(al,S);if(k)evA(al,S,-k);ap(al,{danh:-Sh.foeDanh});try{oanAdd(al,S,Sh.oan)}catch(e){}}log(`${P.n} gác việc ấy lại${al?`; mọi chứng cứ ${al.name} nắm về ngươi bị đốt, ${al.name} Danh ${balSg(-Sh.foeDanh)}`:""}.`)}});
  /* rv FAIL 4: a held core with no way out gets one plain acknowledge option (the standard dialog's «Cúi đầu …» kind, as j42 cnvName), never the empty fallback */
+ const way=O.length>0;
  if(!O.length)O.push({n:srv?"Cúi đầu chờ ngày ấy":"Cúi đầu chờ ngày xét",fx:{},j67:"được: biết trước ngày ấy, kịp thu xếp việc riêng",go:()=>{}});
- if(srv){const w=String(R.why||"");return {who:undefined,t:`<p>Tin dữ: ${w.charAt(0).toUpperCase()+w.slice(1)}.</p><p>Trong ${n} buổi tới, ngươi ${pen}.${L?"":" Không có đường lui; chỉ còn chờ ngày ấy."}</p>`,o:O}}
+ if(srv||SNTF.includes(R.fn)){const w=String(R.why||"");return {who:srv?undefined:al?pv(al):undefined,t:`<p>Tin dữ: ${w.charAt(0).toUpperCase()+w.slice(1)}.</p><p>Trong ${n} buổi tới, ngươi ${pen}.${way?(srv?"":" Không làm gì thì chờ ngày ấy."):" Không có đường lui; chỉ còn chờ ngày ấy."}</p>`,o:O}}
  const cn=c&&!/tội /.test(R.why)?`, tội <b>${chName(c).toLowerCase()}</b>`:"";
  return {who:al?pv(al):undefined,t:`<p>Cung Chính ti báo tin: ${al?`${al.name} đã đứng ra tố ngươi: `:""}${awSay(R.why,n,cn)}.</p><p>Nếu tội thành, ngươi ${pen}. Không làm gì thì chờ ngày xét.</p>`,o:O}}
 /* the wrap: outermost (this file is assembled last); an inner core called by an outer one is part of the same penalty (AWIN) */

@@ -14,10 +14,13 @@
    E. (r3, rv FAIL 1) NO PENALTY SPLIT: a core call with a Danh / Sủng / bạc / Sức write on the SAME person just before it (same statement run)
       = part of the penalty falling before the gate → FAIL, unless routed through punPlus(p,fx,()=>core) (held with it) or reasoned in SPLIT_OK
       (her own card / her own act: nothing is held there).
+   F. (r4, rv r3 FAIL 2) PAY / ITEM TAKES: every khất bổng write («.cutPay =» up, not a release to 0 / a countdown) must sit inside a core
+      (cutPayOn / punish) — and every seizure call (ilSeize / vpSeize / dhConfiscate) inside a core (confJewel / chPunishX …) or in TAKE_OK with
+      its reason (her own card / act, a follow-on of an already-gated punishment, the definitions). A new one → FAIL.
    usage: node dev/test/accw-scan.js [--table]   → exit 1 on FAIL */
 const fs=require('fs'),path=require('path');const D=path.join(__dirname,'..','build');const tab=process.argv.includes('--table');
 const F=fs.readdirSync(D).filter(f=>f.endsWith('.js')&&f!=='all.js').sort();let fail=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail++};
-const CORE=['punish','fall','demote','chPunishX','chPunish','chConfess','chLie','chBack','deathSentence','cold','punTier','punLight','framed','srvAffairCaught','chSrvEnd','srvLaundry','srvKill','srvBeat'];
+const CORE=['punish','fall','demote','chPunishX','chPunish','chConfess','chLie','chBack','deathSentence','cold','punTier','punLight','framed','srvAffairCaught','chSrvEnd','srvLaundry','srvKill','srvBeat','cutPayOn','confJewel'];
 const RX=new RegExp(`(?<![\\w.$])(${CORE.join('|')})\\(`,'g');
 /* B: reasons for the known direct writes (file → [regex on the 120 chars before, reason]) */
 const BYPASS=[
@@ -95,15 +98,31 @@ for(const f of F){if(f==='jaccw.js')continue;const T=fs.readFileSync(path.join(D
   const same=[...w.matchAll(NEG)].filter(h=>h.index>cut&&(h[1].startsWith('apply')?(tg==='S'||/^["`]/.test(tg)):h[2]===tg));if(!same.length)continue;
   const ctx=T.slice(Math.max(0,m.index-260),m.index+80);const ef=encl(T,m.index);const hit=CORE.includes(ef)?[0,0,`inside core ${ef}() (held whole at its entry)`]:SPLIT_OK.find(([ff,rx])=>ff===f&&rx.test(ctx));srow.push([`${f}:${ln(m.index)}`,`${m[1]}(${tg}) ← ${same.map(h=>w.slice(h.index,h.index+30)).join(' | ')}`,hit?hit[2]:'— SPLIT —']);
   ok(!!hit,`split ${f}:${ln(m.index)} ${m[1]}(${tg}) after ${same.map(h=>w.slice(h.index,h.index+30)).join(' | ')} — ${hit?hit[2]:'part of the penalty falls before the gate: punPlus(p,fx,()=>core)'}`)}}
+/* F (r4): pay / item takes */
+const TAKE_OK=[['jil.js',/function ilSeize|function vpSeize|const L=typeof vpItems|ilSeize\(t,e,"conf"\);out\.push/,'the seizure machinery itself (called by the cores)'],
+ ['j8.js',/p\.vp&&roll\(BAL\.rk\.vpTake\)/,'her own night card option (she chose to wear the over-rank piece; chooseM): not held'],
+ ['jdh2.js',/function dhCheck|if\(kind\)window\.dhConfiscate/,'follow-on of an already-gated punishment (giáng / lãnh cung / cấm túc fell through the gate the week before)'],
+ ['jdh2.js',/window\.dhConfiscate=dhConfiscate/,'export'],
+ ['jcharge.js',/if\(!back\)\{if\(c==="vp"\)vpSeize/,'inside chPunishX() (the core)'],
+ ['j83.js',/wkSellO\(p\)|function wkSell/,'the seller\'s own act (wkSell: her own tap «bán ra ngoài», or an NPC\'s own deed) caught at the gate: the piece to the Nội vụ phủ store'],
+ ['jdh2.js',/toStore\(p,y\.e,"conf"\)/,'inside dhConfiscate() (follow-on of an already-gated punishment)'],
+ ['jil.js',/ilGone\(p,e,how\|\|"conf",o\)|ilGone\(t,e,"conf"\)/,'the seizure machinery itself']];
+const CUTX=/(?<![\w.])([\w.]+)\.cutPay\s*=(?!=)\s*([^;,)}]*)/g,SEIZ=/(?<![\w.$])(ilSeize|vpSeize|dhConfiscate|ilGone(?=\([^)]*"conf")|toStore(?=\([^)]*"conf"))\(/g;let nTake=0;const trow=[];
+for(const f of F){if(f==='jaccw.js')continue;const T=fs.readFileSync(path.join(D,f),'utf8');const ln=i=>T.slice(0,i).split('\n').length;
+ for(const m of T.matchAll(CUTX)){const v=m[2].trim();if(/^0\b/.test(v))continue/* a release */;nTake++;const fn=encl(T,m.index);const hit=CORE.includes(fn)?`inside core ${fn}()`:null;trow.push([`${f}:${ln(m.index)}`,m[0].slice(0,40),hit||'— UNKNOWN —']);
+  ok(!!hit,`khất bổng ${f}:${ln(m.index)} «${m[0].slice(0,40)}» — ${hit||'a pay cut written outside a core: route it through cutPayOn() (jaccw gate)'}`)}
+ for(const m of T.matchAll(SEIZ)){const pre=T.slice(Math.max(0,m.index-9),m.index);if(/function\s*$/.test(pre))continue;nTake++;const fn=encl(T,m.index);const ctx=T.slice(Math.max(0,m.index-200),m.index+60);
+  const hit=CORE.includes(fn)?`inside core ${fn}()`:(TAKE_OK.find(([ff,rx])=>ff===f&&rx.test(ctx))||[])[2];trow.push([`${f}:${ln(m.index)}`,m[1],hit||'— UNKNOWN —']);
+  ok(!!hit,`seizure ${f}:${ln(m.index)} ${m[1]}() — ${hit||'an item take outside a core: route it through confJewel() / a core (jaccw gate), or review + add its reason'}`)}}
 /* C: assembly order + wraps */
 const asm=fs.readFileSync(path.join(D,'assemble.py'),'utf8');const list=(asm.match(/for f in \[([^\]]+)\]/)||[])[1]||'';const mods=[...list.matchAll(/'([^']+)'/g)].map(x=>x[1]);
 ok(mods.length>100&&mods[mods.length-1]==='jaccw.js',`jaccw.js is the LAST module (outermost wrap): last = ${mods[mods.length-1]} (${mods.length} modules)`);
 const J=fs.readFileSync(path.join(D,'jaccw.js'),'utf8');const C=(J.match(/const CORE=\[([^\]]+)\]/)||[])[1]||'';const wr=[...C.matchAll(/"([^"]+)"/g)].map(x=>x[1]);
-for(const k of ['punish','fall','demote','chPunishX','chPunish','framed','deathSentence','cold','punTier','srvAffairCaught','chSrvEnd','srvLaundry','srvKill','srvBeat'])ok(wr.includes(k),`core «${k}» is wrapped by the gate`);
+for(const k of ['punish','fall','demote','chPunishX','chPunish','framed','deathSentence','cold','punTier','srvAffairCaught','chSrvEnd','srvLaundry','srvKill','srvBeat','cutPayOn','confJewel'])ok(wr.includes(k),`core «${k}» is wrapped by the gate`);
 /* chPunish / chConfess / chLie / chBack / punLight / framed reach a wrapped core inside (one penalty = one gate) */
 const src=F.map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n');
 for(const [k,inner] of [['chPunish','chPunishX'],['chConfess','chPunishX'],['chLie','chPunishX'],['chBack','chPunishX'],['framed','punish']]){const d=(src.match(new RegExp(`function ${k}\\([^)]*\\)\\{[^\\n]*`))||[''])[0];ok(d.includes(inner+'('),`${k}() falls through the wrapped ${inner}()`)}
 ok(nCore>=150,`core call sites found: ${nCore} (all through the wrapped cores)`);
-console.log(`\nLAW 11 SCAN: ${nCore} core call sites → gate; ${nBy} direct writes → ${brow.filter(r=>r[2]!=='— UNKNOWN —').length} reasoned, ${brow.filter(r=>r[2]==='— UNKNOWN —').length} unknown; die() ${nDie} (${nDieP} punishment words → ${drow.filter(r=>r[2]!=='— UNKNOWN —'&&r[2]!=='death by cause (not a punishment)').length} in a core / reasoned, ${drow.filter(r=>r[2]==='— UNKNOWN —').length} unknown); split sites ${srow.length} (${srow.filter(r=>r[2]!=='— SPLIT —').length} reasoned, ${srow.filter(r=>r[2]==='— SPLIT —').length} split)`);
-if(tab){console.log('\n| site | core | road |\n|---|---|---|');rows.forEach(r=>console.log(`| ${r.join(' | ')} |`));console.log('\n| site | write | why it is not a bypass |\n|---|---|---|');brow.forEach(r=>console.log(`| ${r.join(' | ')} |`));console.log('\n| die() site | reason | class |\n|---|---|---|');drow.forEach(r=>console.log(`| ${r.join(' | ')} |`));console.log('\n| split site | write before the core | why |\n|---|---|---|');srow.forEach(r=>console.log(`| ${r.join(' | ')} |`))}
+console.log(`\nLAW 11 SCAN: ${nCore} core call sites → gate; ${nBy} direct writes → ${brow.filter(r=>r[2]!=='— UNKNOWN —').length} reasoned, ${brow.filter(r=>r[2]==='— UNKNOWN —').length} unknown; die() ${nDie} (${nDieP} punishment words → ${drow.filter(r=>r[2]!=='— UNKNOWN —'&&r[2]!=='death by cause (not a punishment)').length} in a core / reasoned, ${drow.filter(r=>r[2]==='— UNKNOWN —').length} unknown); split sites ${srow.length} (${srow.filter(r=>r[2]!=='— SPLIT —').length} reasoned, ${srow.filter(r=>r[2]==='— SPLIT —').length} split); pay / item takes ${nTake} (${trow.filter(r=>r[2]!=='— UNKNOWN —').length} in a core / reasoned, ${trow.filter(r=>r[2]==='— UNKNOWN —').length} unknown)`);
+if(tab){console.log('\n| site | core | road |\n|---|---|---|');rows.forEach(r=>console.log(`| ${r.join(' | ')} |`));console.log('\n| site | write | why it is not a bypass |\n|---|---|---|');brow.forEach(r=>console.log(`| ${r.join(' | ')} |`));console.log('\n| die() site | reason | class |\n|---|---|---|');drow.forEach(r=>console.log(`| ${r.join(' | ')} |`));console.log('\n| split site | write before the core | why |\n|---|---|---|');srow.forEach(r=>console.log(`| ${r.join(' | ')} |`));console.log('\n| take site | write | why |\n|---|---|---|');trow.forEach(r=>console.log(`| ${r.join(' | ')} |`))}
 console.log(fail?`accw-scan: FAIL ${fail}`:'accw-scan: PASS');process.exit(fail?1:0);

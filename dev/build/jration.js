@@ -184,7 +184,7 @@ function lxStealCard(p,v){const M=lxMiss(p);const L=BAL.ration.parts.map(part=>l
   if(p&&(p.kind==="hh"||p.kind==="th"))A.push(lxBegCard(S,p.kind));
   if(p&&p.kind==="chest"&&p.ref&&!sameHouse(S,p.ref))A.push(lxStealCard(S,p.ref));
  }catch(e){console.error("rt talk",e)}return A}})();
-function lxCaught(a,v){const ST=BAL.ration.steal;ap(a,{danh:ST.danh});if(typeof ducAdd==="function")ducAdd(a,ST.duc,"trộm son phấn");else ap(a,{duc:ST.duc});try{oanAdd(v,a,ST.oan)}catch(e){}a.cutPay=Math.max(a.cutPay||0,ST.cut);a.cutBy="Nội vụ phủ"}
+function lxCaught(a,v){const ST=BAL.ration.steal;ap(a,{danh:ST.danh});if(typeof ducAdd==="function")ducAdd(a,ST.duc,"trộm son phấn");else ap(a,{duc:ST.duc});try{oanAdd(v,a,ST.oan)}catch(e){}cutPayOn(a,ST.cut,"Nội vụ phủ")/* row 12 r4: the khất bổng core (gate) */}
 /* ---------- NPCs: the same rule at the month tick (spend, run out → buy / borrow / steal, ask her) ---------- */
 function lxNpcOk(v){return !!v&&v!==S&&!v.coop&&v.alive!==false&&!v.out&&!(typeof mlGuest==="function"&&mlGuest())}
 /* the past month's sittings (BAL.ration.npc.use lượt per part), spent before the new issue */

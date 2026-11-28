@@ -136,6 +136,27 @@ const A=process.argv[2]||path.join(__dirname,'..','..','index.html');const URL=/
   S.sung=Math.max(0,fl-5);awInW(()=>demoteReview());ok(S.rank<rE&&!awPreHas("lowS")&&!cores().length,`month 2 (warned): the demotion falls at once (rank ${rE}→${S.rank})`);
   S.accw={};S.rank=3;S.lowS=1;S.sung=Math.max(0,fl-5);awInW(()=>demoteReview());ok(S.rank===3&&cores().length===1,"an old save already at month 1 with no notice: the fall is held and warned instead");
   S.accw={};clean(S);S.rank=3;S.lowS=0;S.sung=99;S.sick=2;S.suc=10;awInW(()=>demoteReview());ok(awPreHas("sick")&&S.rank===3,"long illness: warned a month ahead");awInW(()=>demoteReview());ok(S.rank<3&&!awPreHas("sick"),`… then the illness demotion falls (rank 3→${S.rank})`);S.suc=80;S.accw={};
+  /* ---- F (r4, rv r3 FAIL 1): in lãnh cung (S.out) every core that still lands on her is held + warned; only a core that lands nothing passes ---- */
+  {S.accw={};clean(S);clean(v);S.rank=3;const cF=prove(v,S,"mh");awInHer(()=>cold("Ngươi bị đày vào lãnh cung vì thử",null,"nang"));Q.length=0;const inCold=!!S.out;
+   const sF=st2();awInW(()=>punish(S,"lục lọi trong lãnh cung",1));ok(inCold&&cores().length===1&&JSON.stringify(st2())===JSON.stringify(sF),`lãnh cung: world punish() on her is HELD (cấm túc ${sF.conf}→${st2().conf}, records ${cores().length})`);
+   const dF=cores().length?PEND.accw({id:cores()[0][0]}):null;ok(cardOk(dF),`… her card «${dF?String(dF.t).replace(/<[^>]+>/g," ").slice(0,120):""}»`);
+   S.accw={};awInW(()=>chPunish(S,"uh","bị tố ức hiếp trong lãnh cung",v));ok(cores().length===1&&(S.confined||0)===sF.conf,`lãnh cung: an NPC chPunish (ức hiếp) on her is HELD (records ${cores().length})`);
+   S.accw={};const sF2=st2();awInW(()=>fall(S,"bị tố trong lãnh cung",v,"vua"));awInW(()=>demote(S,"thử"));ok(!cores().length&&JSON.stringify(st2())===JSON.stringify(sF2),"lãnh cung: fall / demote land nothing on her (the cores refuse) → nothing held, nothing changed");
+   S.accw={};const sF3=st2();let rF="";if(cF)rF=fix(0,()=>runAct(v,S,"accuse"));const st3=st2();const held=Object.keys(S.accw||{}).length;
+   ok(st3.conf===sF3.conf&&st3.rank===sF3.rank&&!st3.dead,`lãnh cung: an NPC «Tố giác» on her lands nothing unwarned (cấm túc ${sF3.conf}→${st3.conf}, rank ${sF3.rank}→${st3.rank}, records ${held}, act «${String(rF).slice(0,50)}»)`);
+   S.accw={};clean(S);S.rank=3}
+  /* ---- G (r4, rv r3 FAIL 2): the NPC Hoàng hậu's khất bổng / tịch thu go through the gate cores (cutPayOn / confJewel) ---- */
+  {const qq=queenP();if(qq&&qq!==S&&typeof AGRUN==="object"&&AGRUN["hh:cutpay"]){S.accw={};clean(S);S.cutPay=0;const r1=awInW(()=>AGRUN["hh:cutpay"](qq,S));
+    const C1=cores();const d1=C1.length?PEND.accw({id:C1[0][0]}):null;const t1=d1?String(d1.t).replace(/<[^>]+>/g," "):"";
+    ok((S.cutPay|0)===0&&C1.length===1&&C1[0][1].fn==="cutPayOn"&&cardOk(d1)&&/khất bổng/.test(t1)&&/^\s*Tin dữ: Hoàng hậu/.test(t1),`hh:cutpay on her: HELD (cutPay ${S.cutPay|0}), card «${t1.slice(0,150)}» · ${d1&&d1.o.map(x=>x.n).join(" | ")}`);
+    C1[0][1].due=bq();fix(0,()=>rivalsBuoi());ok((S.cutPay|0)===1&&!cores().length,`… falls on its day (cutPay → ${S.cutPay|0})`);S.cutPay=0;
+    const JK=Object.keys(IT).find(k=>IT[k].kd==="Trang sức"&&!IT[k].il&&!IT[k].vp);if(JK){S.inv=(S.inv||[]).filter(e=>(IT[e.k]||{}).kd!=="Trang sức");invAdd(S,{k:JK});const e0=S.inv.find(e=>e.k===JK);const n0=S.inv.length;S.accw={};awInW(()=>AGRUN["hh:conf"](qq,S));
+     const C2=cores();const d2=C2.length?PEND.accw({id:C2[0][0]}):null;const t2=d2?String(d2.t).replace(/<[^>]+>/g," "):"";
+     ok(S.inv.length===n0&&C2.length===1&&C2[0][1].fn==="confJewel"&&cardOk(d2)&&/tịch thu/.test(t2)&&t2.includes(itm(JK).n),`hh:conf on her: HELD (inv ${n0}→${S.inv.length}), card «${t2.slice(0,160)}»`);
+     C2[0][1].due=bq();fix(0,()=>rivalsBuoi());const at=typeof ilAt==="function"?ilAt(e0):null;ok(S.inv.length===n0-1&&!S.inv.includes(e0)&&!!at,`… falls on its day: the piece leaves her (inv ${n0}→${S.inv.length}) to a real place (law 6c: ${JSON.stringify(at).slice(0,60)})`)}
+    clean(w);w.cutPay=0;S.accw={};awInW(()=>AGRUN["hh:cutpay"](qq,w));ok((w.cutPay|0)===1&&!cores().length,"hh:cutpay on an NPC: the same core falls at once (no player to warn)");
+    S.accw={};S.cutPay=0;awInHer(()=>cutPayOn(S,1,"Nội vụ phủ (ứng trước)"));ok((S.cutPay|0)===1&&!cores().length,"her own card «ứng trước bổng lộc»: the khất bổng core falls at once");S.cutPay=0}
+   else ok(true,"(no NPC Hoàng hậu in this draw: G skipped)")}
   ok(JSON.stringify(BAL.accw).length>20&&!/[0-9]{2,} lượng/.test(document.body.innerHTML.slice(0,0)),"numbers from BAL.accw");
   }catch(e){o.push([false,'EXC '+e.message+' '+String(e.stack||'').split('\n')[1]])}return o});
  let f=0;for(const [c,m] of out){console.log((c?'ok  ':'FAIL')+' '+m);if(!c)f++}
