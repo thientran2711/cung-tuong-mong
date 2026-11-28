@@ -4,8 +4,9 @@ against the WRITER's seeds (j68 / j72: origin/main = LIVE; j7 / fseeds / wseeds:
   KIND  (text = effect): every way keeps at least one of the writer's own loss kinds (Sức / Bạc / a person's liking / Danh …, base key) — its cost may be
         scaled or get Sức ADDED, never replaced. A way whose writer loss kinds are ALL gone → FAIL (the 18 ways of the RV (2) list).
   PASSIVE (RULING C14, law 2 «NẶNG must cost more AND gain more»): a «back off / rest» way whose only gain is Sức (gain keys == {suc}) is never NẶNG (tier 2 of 3) → FAIL.
-  RISE  (law 2): every set passes the tier audit (cseeds_rise.audit_ok = classify mono), or — a set with a Sức-only rest way on NHẸ — floor_ok (option (a)).
-usage: python3 dev/test/tier-text-scan.py [--list]      MUT=passive (move one passive way to NẶNG) / MUT=dropkind (replace one way's loss by Sức) must FAIL"""
+  RISE  (law 2): every set passes the tier audit (cseeds_rise.audit_ok = classify mono), with its one named exemption REST FLOOR (cseeds_rise.rest_floor, Foreman E C14 ruling).
+usage: python3 dev/test/tier-text-scan.py [--list]      MUT=passive (move one passive way to NẶNG) / MUT=dropkind (replace one way's loss by Sức) /
+       MUT=floor (a REST FLOOR set's NHẸ gains thiện cảm instead of Sức: non-passive NHẸ above VỪA) must FAIL"""
 import json, os, sys, subprocess, copy
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'dev/tools')); import cseeds_tier as C, cseeds_rise as Rr
@@ -26,12 +27,6 @@ def sets(fam, r):
     return [(r['id'], [w for w in r['stances'].values() if w.get('gain') is not None], 'text')]
 def kinds(d): return {C.base(k) for k in (d or {})}
 def passive(w): return kinds(w['gain']) == {'suc'}
-def floor_ok(F, W, tier):
-    """option (a) (E-TIER-B14f, asked Foreman E C14): a Sức-only rest way on NHẸ is the floor — cost rises strictly NHẸ < VỪA < NẶNG, gain rises from VỪA up
-    and NẶNG gains more than every other way; NHẸ's Sức gain is not compared with VỪA's (a Sức step outweighs a proof / Ân / Tâm cơ step on the audit scale)"""
-    if not (len(W) == 3 and passive(W[0])): return False
-    c = [F.pts(w['loss'], tier) for w in W]; g = [F.pts(w['gain'], tier) for w in W]
-    return c[0] < c[1] < c[2] and g[2] >= g[1] - 0.01 and g[2] > max(g[:2])
 bad = {'KIND': [], 'PASSIVE': [], 'RISE': []}; n = {'sets': 0, 'ways': 0, 'matched': 0, 'passive': 0}; mut_done = False
 for fam, (fs, wrev) in FILES.items():
     F = C.Fam(fam)
@@ -44,6 +39,9 @@ for fam, (fs, wrev) in FILES.items():
                 ways = copy.deepcopy(ways)
                 if MUT == 'passive' and not mut_done and passive(ways[0]) and len(ways) == 3: ways = ways[1:] + ways[:1]; mut_done = True
                 if MUT == 'dropkind' and not mut_done and sid == 'j68c-day-042': ways[0]['loss'] = {'suc': sum(ways[0]['loss'].values())}; ways[1]['loss'] = {'suc': sum(ways[1]['loss'].values())}; ways[2]['loss'] = {'suc': sum(ways[2]['loss'].values())}; mut_done = True
+                if MUT == 'floor' and not mut_done and len(ways) == 3 and passive(ways[0]):
+                    P = [F.pts(w['gain'], tier) for w in ways]
+                    if P[0] > P[1]: ways[0]['gain'] = {'rel.A' if fam != 'j7' else 'friend.target': sum(ways[0]['gain'].values())}; mut_done = True
                 n['sets'] += 1
                 wm = {}
                 if w0:
@@ -60,8 +58,11 @@ for fam, (fs, wrev) in FILES.items():
                     ol = kinds(o['loss'])
                     if ol and not (ol & kinds(w['loss'])) and (sid, w.get(tk)) in EXEMPT: n.setdefault('exempt', []).append(f"{sid} «{w.get(tk)}»: {EXEMPT[(sid, w.get(tk))]}"); continue
                     if ol and not (ol & kinds(w['loss'])): bad['KIND'].append((sid, w.get(tk), 'writer', o['gain'], o['loss'], 'now', w['gain'], w['loss']))
-                if not (Rr.audit_ok(F, ways, tier) or floor_ok(F, ways, tier)): bad['RISE'].append((sid, [(w['gain'], w['loss']) for w in ways]))
+                W_ = sorted(ways, key=lambda w: F.pts(w['loss'], tier))
+                if Rr.rest_floor(W_) and F.pts(W_[0]['gain'], tier) > F.pts(W_[1]['gain'], tier): n.setdefault('floor', []).append(sid)
+                if not Rr.audit_ok(F, ways, tier): bad['RISE'].append((sid, [(w['gain'], w['loss']) for w in ways]))
 for x in n.get('exempt', []): print('  exempt (listed):', x)
+print(f"  REST FLOOR used (NHẸ = Sức-only rest way gains more than VỪA on the rough scale): {len(n.get('floor', []))} sets: {' '.join(n.get('floor', []))}")
 print(f"TIER-TEXT: sets {n['sets']} · ways {n['ways']} · matched to the writer by text {n['matched']} · passive (Sức-only gain) ways {n['passive']}")
 fail = 0
 for k, L in bad.items():

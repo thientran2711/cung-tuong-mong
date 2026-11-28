@@ -19,10 +19,18 @@ def rises(F, ways, tier):
     c = [F.pts(w['loss'], tier) for w in ways]; g = [F.pts(w['gain'], tier) for w in ways]
     return all(c[i] < c[i + 1] for i in range(len(c) - 1)) and all(g[i] < g[i + 1] for i in range(len(g) - 1))
 
+def rest_floor(ways_by_cost):
+    """REST FLOOR (Foreman E C14 ruling 28/11, law 2; the same named condition as tier-audit/classify.js): 3 ways and the CHEAPEST way's whole gain is
+    Sức (the passive «back off / rest» way on NHẸ) → its gain is not compared with VỪA's (Sức vs proof / Ân / Tâm cơ are different kinds; the 2.5-vs-1
+    point weight is rough); NẶNG must still gain more than every other way. Any other NHẸ is compared as usual."""
+    return len(ways_by_cost) == 3 and {C.base(k) for k, v in ways_by_cost[0]['gain'].items() if v > 0} == {'suc'}
+
 def audit_ok(F, ways, tier):
-    """the tier-audit verdict (classify.js): OK = costs all different AND, by cost, the gain never falls (ties allowed) — else FLAT"""
-    P = sorted((F.pts(w['loss'], tier), F.pts(w['gain'], tier)) for w in ways)
-    return len({round(c * 10) for c, _ in P}) == len(P) and all(P[i][1] >= P[i - 1][1] - 0.01 for i in range(1, len(P)))
+    """the tier-audit verdict (classify.js): OK = costs all different AND, by cost, the gain never falls (ties allowed) — else FLAT; REST FLOOR above"""
+    W = sorted(ways, key=lambda w: F.pts(w['loss'], tier)); P = [(F.pts(w['loss'], tier), F.pts(w['gain'], tier)) for w in W]
+    if not len({round(c * 10) for c, _ in P}) == len(P): return False
+    if all(P[i][1] >= P[i - 1][1] - 0.01 for i in range(1, len(P))): return True
+    return rest_floor(W) and P[2][1] >= P[1][1] - 0.01 and P[2][1] > max(P[0][1], P[1][1])    # the exemption only ever turns FLAT into OK
 
 def fix(F, ways, tier, more=(), lmore=()):
     """ways = list of {gain, loss} in NHẸ → NẶNG order (already tier-sized). → new list or None (cannot)"""
