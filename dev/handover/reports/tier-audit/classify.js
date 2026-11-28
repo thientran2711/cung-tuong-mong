@@ -26,6 +26,11 @@ for(const s of reg){const R=s.o.filter(o=>!CANCEL.test(o.n));if(R.length<2)conti
   if(L.length)dup.push(L.map(p=>p.n));else ladder=1}
  const exMix=P.some(p=>p.ex)&&P.some(p=>!p.ex);
  const byC=[...P].sort((a,b)=>a.cost-b.cost);let mono=true;for(let i=1;i<byC.length;i++)if(byC[i].gain<byC[i-1].gain-0.01)mono=false;
+ /* REST FLOOR (Foreman E C14 ruling 28/11, law 2; same named condition as dev/tools/cseeds_rise.py rest_floor): 3 options and the CHEAPEST option's whole
+    gain is Sức (the passive «back off / rest» way on NHẸ) → its gain is not compared with VỪA's (different kinds; these weights are rough); NẶNG must still
+    gain more than every other option. It only turns FLAT into OK; any other NHẸ is compared as usual. */
+ const restFloor=byC.length===3&&Object.keys(byC[0].w).filter(k=>byC[0].w[k]>0).join()==='suc';
+ if(!mono&&restFloor&&byC[2].gain>=byC[1].gain-0.01&&byC[2].gain>Math.max(byC[0].gain,byC[1].gain))mono=true;
  const distinctC=new Set(P.map(p=>Math.round(p.cost*10))).size===P.length;
  let st=P.length>3?'CAP':dup.length?'MERGE':exMix?'UNEQUAL':((mono&&distinctC)||ladder)?'OK':'FLAT';
  const where=(idx[s.h]||[])[0]||idL[s.id]||idL[s.id.replace(/_\d+$/,'')]||rdFile[s.id]||'';
