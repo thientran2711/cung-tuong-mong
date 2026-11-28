@@ -106,6 +106,9 @@ function pullFriend(){T("pull");const out=[];for(let i=rivals.length-1;i>=0;i--)
 function pushFriend(L){for(const [i,v,m] of L.reverse()){if(i<0){if(m&&m.staff&&!m.staff.includes(v))m.staff.push(v)}else if(!rivals.includes(v))rivals.splice(Math.min(i,rivals.length),0,v)}}
 function withoutFriend(f){if(!CW.on||!S||CW.pulled)return f();const L=pullFriend();CW.pulled=L;try{return f()}finally{CW.pulled=null;pushFriend(L)}}
 function friendEntry(){return rivals.find(isF)||null}
+/* B r6 (law 6c + law 1): the friend WHEREVER she stands in my world — a consort in rivals, or a SERVANT in a consort's staff / my own staff
+   (placeFriend → buildFriendSrv: sid = her seat id, no id, no rank) */
+function friendAny(){const f=friendEntry();if(f)return f;try{for(const v of rivals||[])for(const s of (v&&v.staff)||[])if(isF(s))return s;for(const s of (S&&S.staff)||[])if(isF(s))return s}catch(e){}return null}
 /* knowledge (owner 14/11): the friend follows j61 like any NPC — "Người lạ" until met. Her new life (rebirth) is a new person:
    forget what I knew of the old one (j61 stage, my Thiện cảm / Oán / chứng cứ toward that id). */
 function forgetFriend(o){const id=fp(),k="r"+id;if(!o)return;try{if(o.known)delete o.known[k];if(o.nkn)delete o.nkn[k]}catch(e){}
@@ -865,6 +868,16 @@ function invRun(id,ok,pp,lv){let a=CW.acts[id];delete CW.acts[id];
  if(!ok||!v||!v.alive){pushModal({t:"Hảo hữu từ chối",h:`<p><b>${esc(friendName())}</b> không nhận.</p>`});showModal();render();return}
  CW.inv=m.id;CW.yd=ok==="yield";let r="";try{r=runAct(S,v,a.k,pmLvX(a.extra,lv))}finally{CW.inv=false;CW.yd=false}if(r)log(r);
  pushModal({t:"Hảo hữu nhận lời",h:`<p>${r||"Hảo hữu đã nhận."}</p>`});showModal();render()}
+/* B r6 (law 6c, r5 he-s1g2): a piece from a SERVANT friend. Her «Quà tặng» card (j8 PEND.giftin; food → jpoison PEND.pgin; jrcp / j83 wrap both)
+   finds the giver by byKey → RV (rivals only): a servant friend stands in a consort's staff → no giver → no card → the piece had left her seat
+   («sang hảo hữu») and never reached mine = GONE. Now the card is built for her wherever she stands: a consort view of her seat (id = her seat
+   id, the key every co-op row uses: S.rl / S.ro[fp]) with her servant face (pServ); «Nhận» keeps it, «Trả lại quà» → Nội vụ phủ kho (f.coop,
+   as from a consort friend). Wrapped OUTERMOST (after every file has loaded), so the whole card chain sees her. */
+function giftFrom(g0){return function(p){if(!CW.on||!p||p.f!==fp()||RV(p.f))return g0.apply(this,arguments);
+ const f=friendAny();if(!f||!isF(f)||f.id!=null)return g0.apply(this,arguments);
+ const fx=Object.assign(Object.create(f),{id:fp(),rank:0,queen:false,out:false});const b0=byKey;byKey=k=>k===p.f?fx:b0(k);
+ let c=null;try{c=g0.apply(this,arguments)}finally{byKey=b0}if(c&&c.who)try{c.who=pServ(f)}catch(e){}return c}}
+setTimeout(()=>{try{for(const k of ["giftin","pgin"])if(typeof PEND[k]==="function")PEND[k]=giftFrom(PEND[k])}catch(e){console.error("giftFrom",e)}},0);
 COOP.on("act",onAct);COOP.on("res",onRes);COOP.on("actr",onActr);
 /* the week's end goes out once her dialogs are read: checked after each render / presence change (event-driven) */
 /* my acts on her not yet acknowledged (10 s at most: she may have dropped; the freeze covers that) */

@@ -66,6 +66,8 @@ const D=o=>o.p.evaluate(()=>({w:COOP.state.week,b:S.buoi||0,used:typeof used==='
  const SET={
   cold:o=>o.p.evaluate(()=>{if(!S.out){cold('Thử: bị đày vào lãnh cung')}try{render()}catch(e){}return{out:S.out,place:S.place}}),
   sick:o=>o.p.evaluate(()=>{try{if(typeof sickOn==='function')sickOn(S,'phong');else S.ill={k:'phong',d:3}}catch(e){S.ill={k:'phong',d:3}}try{render()}catch(e){}return{ill:S.ill}}),
+  /* B r6 (law 6c, servant giver): the giver is turned into a cung nữ the game's own way (j42 srvInit: a maid of a live consort) — r5 he-s1g2 lost the piece on a servant host */
+  srv:o=>o.p.evaluate(()=>{if(!S.srv)srvInit();try{render()}catch(e){}const f=COOPW.friend();return{srv:!!S.srv,isSrv:isSrv(),mid:S.srv&&S.srv.mid,fid:f&&f.id,master:!!(f&&S.srv&&S.srv.mid===f.id)}}),
   away:o=>o.p.evaluate(()=>{try{const ks=['vuon','tyv','ksp'];for(const k of ks){try{goTo(k);if(S.place===k)break}catch(e){}}}catch(e){}try{render()}catch(e){}return{place:S.place}}),
  };
  /* one case: X = the late seat (state st), Y = ends first. how: 'rd' = X pressed ready before Y ends, 'idle' = X never pressed (spends her
@@ -73,7 +75,7 @@ const D=o=>o.p.evaluate(()=>({w:COOP.state.week,b:S.buoi||0,used:typeof used==='
  const ALL=[['M1','b','cold','nofin'],['D1','b','','drift'],['D2','a','','drift'],['F1','b','cold','nfn'],['F2','b','','nfn'],['FH','a','','nfnG'],['K1','b','cold','reborn'],['K2','b','cold','rdreborn'],['L1','b','cold','rd'],['L3','b','cold','clock'],['L4','b','cold','rejoin'],['L5','b','cold','dlg'],
   ['S1','b','sick','rd'],['W1','b','away','rd'],['R1','b','','rejoin'],['H1','a','cold','rd'],['H2','a','cold','clock'],['HK','a','cold','reborn'],
   /* r4 item (5) (law 6c): the late seat X gives the friend a piece and reloads at once (inside the 1 s snapshot delay): one piece, never two */
-  ['G1','a','','giftrl'],['G2','b','','giftrl']];
+  ['G1','a','','giftrl'],['G2','b','','giftrl'],['G1S','a','srv','giftrl'],['G2S','b','srv','giftrl']];
  const pick=(process.env.CASES||'').split(',').filter(Boolean);const CASES=pick.length?ALL.filter(c=>pick.includes(c[0])):ALL;
  for(const [tag,seat,st,how] of CASES){let X=seat==='a'?A:B;const Y=seat==='a'?B:A;const name=tag+' ('+(seat==='a'?'host':'guest')+' '+(st||'plain')+', '+how+')';
   for(let i=0;i<3;i++){await clear(A);await clear(B);await sleep(300)}
@@ -87,6 +89,10 @@ const D=o=>o.p.evaluate(()=>({w:COOP.state.week,b:S.buoi||0,used:typeof used==='
     const w=await X.p.evaluate(()=>({riv:(rivals||[]).filter(r=>r&&r.coop).length,srv:(rivals||[]).some(r=>(r.staff||[]).some(x=>x&&x.coop))||(S.staff||[]).some(x=>x&&x.coop),on:COOPW.on}));
     if(w.srv)console.log('SKIP '+name+': the friend is a servant this start (no runAct gift target) '+JSON.stringify(w));else ok(false,name+': her entry is in the giver\'s world',w);continue}/* her entry is in his world (B r5 run g3-b: friend() still null right after the warm-up → runAct crashed in whereOf) */
    const x0=await X.p.evaluate(HP),y0=await Y.p.evaluate(HP);
+   /* B r6 (law 6c, r5 he-s1g2): on the RECEIVER's side the giver stands as a SERVANT (jcoopworld placeFriend → buildFriendSrv: in a consort's staff, not in rivals),
+      as in a real servant start; LIVE: her «Quà tặng» card (j8 PEND.giftin byKey → RV) found nobody → no card, the piece gone */
+   if(st==='srv')console.log(tag,'receiver sees a servant giver',JSON.stringify(await Y.p.evaluate(()=>{const f=COOPW.friend();if(!f)return{moved:false};const m=rivals.find(v=>v&&!v.coop&&v.alive&&!v.out);if(!m)return{moved:false};rivals.splice(rivals.indexOf(f),1);m.staff=m.staff||[];m.staff.push(COOPW.X.buildFriendSrv({S:{srv:{mid:m.id},name:f.name,fc:f.fc,fk:f.fk,age:f.age},name:f.name}));return{moved:true,m:m.id,inRivals:!!COOPW.friend()}})));
+   if(process.env.HE_DBG)await Y.p.evaluate(()=>{window.__heRes=[];COOP.on('res',m=>window.__heRes.push({k:m.k,id:m.id,from:m.from,items:(m.items||[]).map(e=>e&&e.k),fam:(m.fam||[]).length}))});
    const r=await X.p.evaluate(()=>{const f=COOPW.friend();const ix=S.inv.findIndex(e=>e.k==='tramngoc');return String(runAct(S,f,'gift',ix))});
    /* B r5 (run g1-1): the random start can put both seats in ONE house — the game's own rule refuses (j9 sameHouse «Người cùng cung, ngươi không thể ra tay hay lấy lòng»); that start cannot run this case (moving a house by hand broke whereOf) → say so, no FAIL */
    if(/^Người cùng cung/.test(r)){console.log('SKIP '+name+': both seats live in one house (game rule refuses the gift) — case not run this start');continue}
@@ -98,7 +104,7 @@ const D=o=>o.p.evaluate(()=>({w:COOP.state.week,b:S.buoi||0,used:typeof used==='
    {const t0=Date.now();while(Date.now()-t0<30000){await tapText(Y,/^Nhận/,800);/* B r5: her «Quà tặng» card (j8 PEND.giftin) is answered «Nhận» (cất vào rương) — clear() rotates a card's options and could pick «Trả lại quà» (the piece → Nội vụ phủ kho: still exists, not the road under test; r4 s0c «lost»); the card's own «Nhận» is tapped, else the bot's normal clear */if(!await Y.p.evaluate(()=>{const m=document.getElementById('modal');if(!m||m.hidden)return false;const B=[...m.querySelectorAll('button')];if(!B.some(x=>/^Trả lại quà/.test(x.textContent.trim())))return false;const b=B.find(x=>/^Nhận/.test(x.textContent.trim())&&!x.disabled);if(!b)return false;b.click();return true}).catch(()=>false))await clear(Y);if(how==='giftrl0'?await X.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length<n,x0):await Y.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length>n,y0))break;await sleep(300)}}
    if(process.env.HE_DBG)console.log(tag,'gift road',JSON.stringify(await X.p.evaluate(()=>({dOn:!!(COOPW.thin&&COOPW.thin.D&&COOPW.thin.D.on&&COOPW.thin.D.on()),ctx:COOPW.ctx||null,log:(COOPW.thin&&COOPW.thin.D?COOPW.thin.D.log:[]).slice(-12),rq:(COOPW.rq||[]).map(x=>x.msg&&x.msg.k),kp:COOPW.thin&&COOPW.thin.D?Object.keys(COOPW.thin.D.KP||{}).length:null}))).slice(0,1500));
    if(how==='giftrl0')ok(await X.p.evaluate(()=>window.__heL0>0),name+': his result data was cut before it ran',await X.p.evaluate(()=>window.__heL0));
-   else{const got=await Y.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length===n+1,y0);ok(got,name+': the friend holds the piece');if(!got||process.env.HE_DBG){const L=()=>({logs:(S.logs||[]).slice(0,8).map(x=>String(x).replace(/<[^>]+>/g,'')),inv:(S.inv||[]).filter(e=>e.k==='tramngoc').length,out:!!S.out,srv:!!S.srv,rank:S.rank,Q:(Q||[]).map(m=>m&&(m.t||m.title)).slice(0,4),rq:(COOPW.rq||[]).map(x=>x.msg&&[x.msg.t,x.msg.k,!!x.msg.items]),il:((S.il&&S.il.log)||[]).filter(r=>/tramngoc/.test(JSON.stringify(r))),box:((S.il&&S.il.box)||[]).filter(r=>/tramngoc/.test(JSON.stringify(r))),Qx:(Q||[]).slice(0,4).map(m=>m&&String(m.h||'').replace(/<[^>]+>/g,'').slice(0,120))});console.log(tag,'gift dump',JSON.stringify({Y:await Y.p.evaluate(L),X:await X.p.evaluate(L)}).slice(0,6000))}}
+   else{const got=await Y.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length===n+1,y0);ok(got,name+': the friend holds the piece');if(!got||process.env.HE_DBG){const L=()=>({logs:(S.logs||[]).slice(0,8).map(x=>String(x).replace(/<[^>]+>/g,'')),inv:(S.inv||[]).filter(e=>e.k==='tramngoc').length,out:!!S.out,srv:!!S.srv,rank:S.rank,Q:(Q||[]).map(m=>m&&(m.t||m.title)).slice(0,4),rq:(COOPW.rq||[]).map(x=>x.msg&&[x.msg.t,x.msg.k,!!x.msg.items]),il:((S.il&&S.il.log)||[]).filter(r=>/tramngoc/.test(JSON.stringify(r))),box:((S.il&&S.il.box)||[]).filter(r=>/tramngoc/.test(JSON.stringify(r))),Qx:(Q||[]).slice(0,4).map(m=>m&&String(m.h||'').replace(/<[^>]+>/g,'').slice(0,120)),res:window.__heRes||null,srvS:!!S.srv});console.log(tag,'gift dump',JSON.stringify({Y:await Y.p.evaluate(L),X:await X.p.evaluate(L)}).slice(0,6000))}}
    /* the giver's page is gone at once (within the snapshot delay) */
    {const t0=Date.now();while(Date.now()-t0<8000&&await X.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length>=n,x0))await sleep(50)}
    await X.p.close();await sleep(1500);ok(await rejoin(X,seat==='a'),name+': giver back in the room');await sleep(3000);
@@ -106,6 +112,7 @@ const D=o=>o.p.evaluate(()=>({w:COOP.state.week,b:S.buoi||0,used:typeof used==='
     ok(await Y.p.evaluate(n=>(S.inv||[]).filter(e=>e.k==='tramngoc').length===n+1,y0),name+': after his reload the friend holds the piece (his cut result ran once)')}
    const x1=await X.p.evaluate(HP),y1=await Y.p.evaluate(HP);
    ok(x1===x0-1&&y1===y0+1,name+': (5) after the reload ONE piece moved: giver '+x0+'→'+x1+', friend '+y0+'→'+y1,{x0,x1,y0,y1});X.__gift=x0+y0}
+  if(st==='srv'){console.log(tag,'servant giver: the hand-made servant world (srvInit mid-week, receiver entry moved by hand) is not played on to the week end');continue}
   if(!await toNight()){ok(false,name+': both at tối',[await D(A),await D(B)]);continue}
   if(st==='cold')ok((await D(X)).out,name+': in lãnh cung at tối');
   const w0=(await D(A)).w;const u0=(await D(X)).used;
