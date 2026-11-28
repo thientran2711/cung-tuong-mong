@@ -14,3 +14,11 @@ Seat: session_01N1tNP5VRbxaSZKxTkAhSFv · depth 6 · START_CTX ~4 % (rollover at
   - Parking lot (wording, not a stopper): a tú nữ is named «Đáp ứng Độc Cô Dung Âm» in the Trò chuyện result card while still a tú nữ (rank title before she holds it).
   - Known LIVE 404s seen (owned by FLIGHT-OFFLINE): /img/kit/ico-download.webp, leading-slash «/https://ctm-img…», plus NEW /img/kit/emo-fx/binh.webp ×100.
   - Now running: cnv iPad sens s13.
+- 28/11 20:45Z (LIVE now 51a310e2, served from a sparse worktree):
+  - tt (consort) Fold sens s21: 57+ buổi, tú nữ days passed on Fold, 0 bugs. cnv (maid) iPad rand s14: 161 buổi, 0 bugs, 0 unsticks.
+  - Old-LIVE cnv iPad sens s13 (76 buổi): one «two-tap plaque … «Chọn» … lift stays» on .kfoc «Cúi đầu lui tránh» (meeting Hoàng thượng) = FALSE POSITIVE:
+    the act ran (trace: next screen «Bỏ qua · kết quả thường» = its result play); plaque stays lifted while the result plays. → harness (posted FOR FOREMAN E in MAIN_STATUS 20:02Z).
+  - Forced-state tests on LIVE dev/index.html: npc-harm-heat ALL PASS · charge-followups (accuse / mua chuộc / pieces) ALL PASS · maid-mis-away PASS ·
+    law1-gifts: only the known law-1 one-way scan gaps (3: gift-disliked regard, RITE guest gift, jveil.js:211 unclassified) — parity, not a stopper (T3 family).
+  - person-frame-tap.js FAILS on LIVE 3211955a AND 51a310e2 = TEST DRIFT: its forced nextBuoi now lands on the night card-flip scene «Thẻ bài được dâng lên
+    Hoàng thượng» (kcf-cards, «Chạm để bỏ qua» present) which covers the focus ✕ the test probes; not a player stopper. → test owner (sansang-music-fix family) to add the flip skip.
