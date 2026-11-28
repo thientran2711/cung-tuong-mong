@@ -31,7 +31,7 @@ const P3C={
  /* Kể tội {X} with the Thái hậu: odds from her evidence on X (evG) and her Thái hậu regard; X loses the teller's liking, one piece of evidence, Sủng */
  tell:(p,t)=>{const X=BAL.ag.par3.tell;if(!t)return{n:"Kể tội một phi tần",lock:true,t:"cần chứng cứ",o:0,w:{...X.w},x:"nàng bị phạt",l:{...X.l}};
   return{n:`Kể tội ${t.name}`,lock:false,t:"cần chứng cứ",o:odA(p,X.o+evG(p,t)*X.ev+(p.th||0)/X.thD),w:{...X.w},x:"nàng bị phạt",l:{...X.l},
-   go:()=>{if(p===S){t.rel-=X.rel;t.ev--}else{affAdd(t,p,-X.rel);evA(p,t,-BAL.ag.ev.one)}
+   go:()=>{if(p===S){affAdd(t,S,-X.rel);t.ev--}else{affAdd(t,p,-X.rel);evA(p,t,-BAL.ag.ev.one)}
     /* row11-law1 r2: told on, she pays the same Sủng through apply (her bar + log), the NPC target straight */if(t===S){apply({sung:-X.sung});log(`${p.name} kể tội ngươi với Thái hậu; ngươi bị quở trách, mất sủng.`);return `${p.name} kể tội ngươi với Thái hậu; ngươi bị quở trách, mất sủng`}t.sung=cl((t.sung||0)-X.sung,0,100);
     const who=typeof j78Who==="function"?j78Who(t):t.name;if(p===S)log(`${who} bị Thái hậu quở trách, mất sủng.`);return `${p.name} kể tội ${t.name} với Thái hậu; ${t.name} bị quở trách, mất sủng`}}},
  treat:p=>({n:"Xin chữa bệnh",c:{...BAL.ag.par3.treat.c},o:100,inner:1,oi:treatO(p,"ty"),x:illName(p),run:()=>treat(p,"ty")})};
