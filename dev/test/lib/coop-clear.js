@@ -16,7 +16,7 @@
         layer for the next line (selx-flow.js does the same). Before (SELSCENE-15, coop-e2e a1 138/149): no bot tapped it — kept lives only got past because
         the bot clicked the HIDDEN card under the scene (visibility:hidden keeps offsetParent), which no player can do; her own ban hoa scene has no card
         under it → the guest sat on «Chạm để tiếp» for ever (the ending + rebirth wait for the scene to end)
-     5. the steal mini-game window kg82 (jsmg, night bundle): «Thôi, không chơi» #kg82skip / the result frame's kit ✕ — was pasted in coop-e2e,
+     5. the steal mini-game window kg82 (jsmg, night bundle): «Thôi, không chơi» #kg82skip (gone from herGame since owner 26/11: its rules screen's kit ✕ «Quay lại» = give up) / the result frame's kit ✕ — was pasted in coop-e2e,
         cn-force, coop-night only; the other bots sat on its intro for ever (x.st "mg": pool-face / room-faces / emo-seat / guest-names r3)
      0. (first) a SIDE-LINE DIALOGUE SCENE (jdlgs.js, KIT §95 kitDialogue) plays before a side-line card and hides it until read: a player taps
         the scene (one tap finishes the typing line, the next moves on; after the last line the card shows). While its figures load
@@ -44,7 +44,7 @@ const TAP0=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
  if(kb){window.__kfocN=(window.__kfocN||0)+1;kb.click();return'x'}
  /* 5. the steal mini-game window (jsmg herGame after «Tranh sủng» / «Chặn ngự giá», kg82): «Thôi, không chơi» on its intro, the result frame's kit ✕
     — never under a full-screen scene (a player touches the scene first) */
- if(![...document.querySelectorAll('.kmov')].some(x=>!x.classList.contains('km-out')&&getComputedStyle(x).display!=='none'&&getComputedStyle(x).visibility!=='hidden')){const kg=[...document.querySelectorAll('#kg82skip')].find(x=>x.offsetParent!==null&&!x.disabled&&!x.closest('[hidden]'))||(typeof KG82!=='undefined'&&KG82.phase==='result'?[...document.querySelectorAll('#ov .kit-x[data-kitx=kgback],#ov .kit-x[data-kitx=ov]')].find(x=>x.offsetParent!==null):null);if(kg){kg.click();return'x'}}
+ if(![...document.querySelectorAll('.kmov')].some(x=>!x.classList.contains('km-out')&&getComputedStyle(x).display!=='none'&&getComputedStyle(x).visibility!=='hidden')){const kg=[...document.querySelectorAll('#kg82skip')].find(x=>x.offsetParent!==null&&!x.disabled&&!x.closest('[hidden]'))||/* KK76 (K-OPTS-READER coop-pool-face): herGame has NO «Thôi, không chơi» since owner 26/11 ~22:43Z (jsmg.js:65 «the kg82 ✕ gives up», KIT 32.10) → on its rules screen a player who will not play taps the frame's kit ✕ «Quay lại» */(typeof KG82!=='undefined'&&KG82.ready?[...document.querySelectorAll('#ov .kit-x[data-kitx=kgback]')].find(x=>x.offsetParent!==null):null)||(typeof KG82!=='undefined'&&KG82.phase==='result'?[...document.querySelectorAll('#ov .kit-x[data-kitx=kgback],#ov .kit-x[data-kitx=ov]')].find(x=>x.offsetParent!==null):null);if(kg){kg.click();return'x'}}
  return''};
 /* step 0 is THE shared side-line scene tap of lib/dlgs-off.js (one copy), run first in the same in-page call */
 const DLG=require('./dlgs-off.js');
