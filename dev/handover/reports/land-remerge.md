@@ -245,3 +245,13 @@ OPEN for LRM8:
 Then: re-run area-test + plate-edge-scan (KSEED 2 = lifeB2, 4, 6; SHOTCLEAN=1), look at the Fold + iPad stills, gate, push review/nhv-areas-lrm6, RV READY RV-179 session_01Rc5AsK15XmpbEGvfze2dzo (or RV-185 session_01Rc5AsK4sVjLnHkNTJxZv5B) + MAIN 189 + KK70 (kit part 4f752a6c + tag-ownscale). If LIVE moves again: merge + MODGATE. Stills I looked at: /home/user/wt/l7out/edgeB2/*.png (container-local). Wipe CDN img/_review/nhv-lrm6 after the fix round (RV asked).
 ### ROLLOVER
 Context 25 % of 1M (START ≈ 5 % → roll line 30 %, not enough for another ~40-min test cycle + report) → LRM7 stops; MAIN 189 opens LRM8. Container-local (lost with the box): worktree /home/user/wt/l7nhv (= d9bddc97 built), /home/user/wt/l7old (eaa84645 + new scan = BEFORE), lives /home/user/wt/l7out/{lifeB2,life2(K4),life5(K6)}.json, tools /home/user/wt/l7tools (probe-dc.js). A new box: rebuild lifeB2 with mklife KSEED=2 on a 2601bafc worktree; KSEED 4/6 with mklife on the WIP.
+
+## LAND-REMERGE-8 (LRM8) session_01Rc5AsJkM2D2QUEQz6uUx4W — 28/11 13:05Z– (MAIN 189 worker; START_CTX ≈ 9 %, depth 3)
+PRIORITY #1 CHECK: «LAND-REMERGE-7» OPEN (a)/(b) | main LIVE 8a1a71de → 5fc4bc79 → e1130869 → 06f1c98a | review/nhv-areas-lrm6-wip d9bddc97 | claims LRM7 → LRM8.
+KIT CHECK: kitTagKeepIn (§93.5b + K-TAG-OWNSCALE 4f752a6c), kitPick.postBox (§98.1), figFor (§95.4); no new part.
+**nhv r4 → review/nhv-areas-lrm6 = review/nhv-areas-lrm6-wip 96a05910** (RV READY written in MAIN_STATUS «FOR MAIN 190»; MAIN 190 is on a new account and cannot message this seat).
+- Merges: LIVE 5fc4bc79 (built-only) · e1130869 (built-only) · 06f1c98a (assemble list union + KIT_REQUESTS union). Gate each time: ancestor, 0 deletions, MODGATE = LIVE + jnhv.js, assets = LIVE.
+- (a) Not reproducible any more (lives drift: rebuilt LRM7 life = mklife KSEED=4 on eaa84645 → /home/user/wt/l8out/life2.json; new life4 = KSEED=4 on 188c1da7). Root by code reading, 2 holes in yieldFaces fixed (stayers first in a split; stay() steps back when crossed). Found + fixed on the way: layout() reset the stepped-out group's z.
+- New test dev/test/nhv/yield-fuzz.js (seeded offsets / PACK / NOYIELD sensitivity). Results table: dev/handover/reports/nhv-areas.md «LRM8».
+- (b) open for RV (design list, still on Fold Thủy tạ person1).
+Container-local: worktrees /home/user/wt/l8nhv (96a05910 built), l8pre (188c1da7 = BEFORE), l8old (eaa84645), l8ho; lives + logs /home/user/wt/l8out.
