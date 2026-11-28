@@ -10,7 +10,7 @@
  ],
  "note": "flagged lives left #kg82 mini-game boards unplayed per audit (mg quit); verdict INVALID under Foreman E rule 26/11 until F posts the board-play PASS; audit script verdict stays VALID",
  "game": "LIVE github.io",
- "finished": 39,
+ "finished": 40,
  "lives": [
   {
    "life": "E-S5-R5-cautious-1",
@@ -28879,6 +28879,4971 @@
    "exitPick": null,
    "mgDragSkip": null,
    "mgReady": 13
+  },
+  {
+   "life": "E-S5-R5-speed-1",
+   "dev": "fold",
+   "bot": "bold",
+   "seed": 2289644890,
+   "origin": "pf",
+   "road": "pt_su",
+   "ending": "Hồng nhan bạc mệnh",
+   "type": "death",
+   "death": true,
+   "age": 31,
+   "buoi": 1654,
+   "harness": {
+    "kind": "realtap",
+    "sha": "f65d019b",
+    "realtap": true,
+    "jsClicks": 0,
+    "deadButtons": 0,
+    "cap": null,
+    "stuck": 7,
+    "unstick": [
+     {
+      "at": 1305,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1316,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1327,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1338,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1349,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1360,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1371,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1383,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1394,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1405,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1416,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1427,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1439,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1450,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1461,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1472,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1483,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1495,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1506,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1517,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1528,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1540,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1551,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1562,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1573,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1584,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1595,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1607,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1618,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1629,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1640,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1651,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1663,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1674,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1685,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1696,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1707,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1718,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1730,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1741,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1752,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1763,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1774,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1786,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1797,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1808,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1820,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1831,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1842,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1854,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1865,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1876,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1887,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1898,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1910,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1921,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1932,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1943,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1954,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1965,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1976,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1988,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 1999,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2010,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2021,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2032,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2044,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2055,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2066,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2077,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2088,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2100,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2111,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2122,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2133,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2144,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2155,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2167,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2178,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2189,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 2194,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 3243,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 3 người."
+     },
+     {
+      "at": 3499,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3510,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3521,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3532,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3544,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3555,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3566,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3577,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3588,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3600,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3611,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3622,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3633,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3644,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3655,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3667,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3678,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3689,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3700,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3711,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3722,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3734,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3745,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3756,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3767,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3778,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3789,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3801,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3812,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3823,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3834,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3845,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3856,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3868,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3879,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3890,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3901,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3913,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3924,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3935,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3946,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3957,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3968,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3979,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 3990,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4002,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4013,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4024,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4035,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4046,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4057,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4069,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4080,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4091,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4102,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4113,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4125,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4136,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4147,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4158,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4169,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4181,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4192,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4203,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4214,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4225,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4236,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4247,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4259,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4270,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4281,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4292,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4303,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4314,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4326,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4337,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4348,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4359,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4370,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4382,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4387,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 2 người."
+     },
+     {
+      "at": 4462,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4473,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4484,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4495,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4507,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4518,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4529,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4540,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4551,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4562,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4573,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4585,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4596,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4607,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4618,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4630,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4641,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4652,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4663,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4674,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4686,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4697,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4708,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4719,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4730,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4741,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4752,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4763,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4774,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4786,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4797,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4808,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4819,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4830,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4841,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4853,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4864,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4875,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4886,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4897,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4908,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4919,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4930,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4941,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4952,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4963,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4974,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4985,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 4996,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5008,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5019,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5030,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5041,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5052,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5063,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5074,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5085,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5096,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5107,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5119,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5130,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5141,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5152,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5163,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5174,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5185,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5196,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5208,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5219,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5230,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5241,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5252,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5264,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5275,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5286,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5297,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5309,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5320,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5331,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5342,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5348,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Ngọc Thanh các · Ở đây còn 4 người."
+     },
+     {
+      "at": 5994,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6005,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6017,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6028,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6039,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6050,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6061,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6073,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6084,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6095,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6107,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6118,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6129,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6140,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6151,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6163,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6174,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6185,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6197,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6208,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6219,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6230,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6242,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6253,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6265,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6276,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6287,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6298,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6309,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6321,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6332,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6343,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6355,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6366,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6377,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6388,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6400,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6411,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6422,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6433,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6444,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6456,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6467,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6478,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6489,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6501,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6512,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6523,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6534,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6545,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6558,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6569,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6580,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6591,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6602,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6614,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6625,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6636,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6648,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6659,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6670,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6681,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6693,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6704,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6715,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6726,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6738,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6749,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6760,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6771,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6782,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6794,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6805,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6816,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6827,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6838,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6850,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6862,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6873,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6883,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 7200,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 968,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1038,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1050,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1061,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1072,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1083,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 178,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 190,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 201,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 212,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 224,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 236,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 247,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 258,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 270,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 281,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 293,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 304,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 315,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 327,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 338,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 349,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 360,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 372,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 383,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 394,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 405,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 417,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 428,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 439,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 450,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 461,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 473,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 484,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 495,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 506,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 517,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 529,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 540,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 551,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 563,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 574,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 585,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 597,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 608,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 619,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 631,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 642,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 653,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 664,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 676,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 687,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 698,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 709,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 720,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 732,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 743,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 754,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 765,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 777,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 788,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 799,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 810,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 822,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 833,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 844,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 855,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 867,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 878,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 889,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 900,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 912,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 923,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 934,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 945,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 957,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 968,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 979,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 990,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1002,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1013,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1024,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1035,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1046,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1058,
+      "lvl": 1,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 1065,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 42,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Hoàng thượng"
+     },
+     {
+      "at": 94,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Hoàng thượng"
+     },
+     {
+      "at": 141,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Hoàng thượng"
+     },
+     {
+      "at": 2335,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 2363,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Nghe đồn"
+     },
+     {
+      "at": 2376,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Nghe đồn"
+     },
+     {
+      "at": 2386,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Nghe đồn"
+     },
+     {
+      "at": 5992,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 6073,
+      "lvl": 2,
+      "layer": "#kload",
+      "title": ""
+     },
+     {
+      "at": 6074,
+      "lvl": 2,
+      "layer": "#kload",
+      "title": ""
+     },
+     {
+      "at": 6074,
+      "lvl": 2,
+      "layer": "#kload",
+      "title": ""
+     },
+     {
+      "at": 6075,
+      "lvl": 2,
+      "layer": "#kload",
+      "title": ""
+     },
+     {
+      "at": 6075,
+      "lvl": 2,
+      "layer": "#kload",
+      "title": ""
+     },
+     {
+      "at": 6076,
+      "lvl": 2,
+      "layer": "#kload",
+      "title": ""
+     },
+     {
+      "at": 6076,
+      "lvl": 2,
+      "layer": "#kload",
+      "title": ""
+     },
+     {
+      "at": 6077,
+      "lvl": 3,
+      "layer": "#kload",
+      "title": ""
+     },
+     {
+      "at": 6179,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Hỏa hoạn lớn"
+     },
+     {
+      "at": 6191,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Hỏa hoạn lớn"
+     },
+     {
+      "at": 6202,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Hỏa hoạn lớn"
+     },
+     {
+      "at": 14948,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 17201,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng"
+     },
+     {
+      "at": 23472,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 23480,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 23488,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 25713,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 25714,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 25715,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 25716,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27870,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27871,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27872,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27873,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27874,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27896,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27897,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27898,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27900,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27900,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27923,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27924,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27925,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27926,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 27927,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29069,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29070,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29071,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29072,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29073,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29248,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29249,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29250,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29251,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29585,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29586,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29587,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29588,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29983,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29984,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29985,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29986,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 29987,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 30692,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 30693,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 30694,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 30944,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 30945,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 30946,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 32421,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 32422,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 32423,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 32424,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 32705,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 32706,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 32707,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 32708,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 32709,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 32748,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Tiết Thanh minh · Lễ"
+     },
+     {
+      "at": 32756,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Tiết Thanh minh · Lễ"
+     },
+     {
+      "at": 32764,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Tiết Thanh minh · Lễ"
+     },
+     {
+      "at": 33112,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 33113,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 33114,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 34454,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 34455,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 34456,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 34457,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 34458,
+      "lvl": 3,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 34480,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 34481,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 35358,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 35359,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 35360,
+      "lvl": 2,
+      "layer": ".dlg",
+      "title": "Phòng bị"
+     },
+     {
+      "at": 35553,
+      "lvl": 3,
+      "layer": "page",
+      "title": "Khải Tường cung · Nhã Vận hiên · Ở đây còn 1 người"
+     }
+    ],
+    "slice": null,
+    "mgBackN": 74,
+    "mgBackQuitN": 0,
+    "builds": [
+     {
+      "s": "cf61b8e4",
+      "b": "1b04f52f65fd",
+      "where": "start"
+     },
+     {
+      "s": "28d8bd1e",
+      "b": "c701d39f1073",
+      "where": "unstick reload"
+     },
+     {
+      "s": "8a171afc+",
+      "b": "08960515ebeb",
+      "where": "start"
+     },
+     {
+      "s": "166bd0a3",
+      "b": "ab73feec1114",
+      "where": "reload"
+     },
+     {
+      "s": "7be54246",
+      "b": "1ac67ee47871",
+      "where": "unstick reload"
+     }
+    ],
+    "build": {
+     "s": "cf61b8e4",
+     "b": "1b04f52f65fd",
+     "t": "2026-11-27T10:29Z"
+    },
+    "areaTaps": 5569,
+    "consoleErrN": 1358,
+    "ident": {
+     "name": "Lưu Nhược Lan",
+     "org": "Công chúa Phù Tang hòa thân",
+     "born": -19,
+     "at": 1
+    },
+    "backdropTaps": 37,
+    "skipLayerTaps": 492,
+    "infoTaps": 1410,
+    "dlgScroll": 272,
+    "scrolls": 457,
+    "dlgClose": 599,
+    "mgQuickSkipped": 421,
+    "mgReady": 80,
+    "mgMiss": 1020,
+    "boards": [
+     {
+      "at": 344,
+      "buoi": 8,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 152,
+      "area": 0,
+      "s": 22,
+      "res": "0/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 447,
+      "buoi": 12,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 26,
+      "res": "10/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 724,
+      "buoi": 20,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 27,
+      "res": "9/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 883,
+      "buoi": 24,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 154,
+      "area": 0,
+      "s": 22,
+      "res": "1/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 5704,
+      "buoi": 69,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 27,
+      "res": "9/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 5749,
+      "buoi": 72,
+      "kind": "co",
+      "layer": "#kg82",
+      "moves": 5,
+      "area": 0,
+      "s": 6,
+      "res": "10/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 143,
+      "buoi": 87,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 80,
+      "area": 0,
+      "s": 22,
+      "res": "2/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 409,
+      "buoi": 121,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 91,
+      "area": 0,
+      "s": 22,
+      "res": "3/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 536,
+      "buoi": 125,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 24,
+      "area": 3,
+      "s": 29,
+      "res": "6/10 raw 8.00",
+      "raw": 8
+     },
+     {
+      "at": 625,
+      "buoi": 129,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 28,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 1368,
+      "buoi": 157,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 58,
+      "area": 0,
+      "s": 24,
+      "res": "4/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 1741,
+      "buoi": 165,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 35,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 5144,
+      "buoi": 289,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 29,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 5306,
+      "buoi": 293,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 125,
+      "area": 0,
+      "s": 22,
+      "res": "4/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 5447,
+      "buoi": 297,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 29,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 5596,
+      "buoi": 301,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 94,
+      "area": 0,
+      "s": 22,
+      "res": "5/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 5702,
+      "buoi": 305,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 31,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 10502,
+      "buoi": 482,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 1,
+      "s": 31,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 11060,
+      "buoi": 509,
+      "kind": "dan",
+      "layer": "#kg82",
+      "moves": 17,
+      "area": 0,
+      "s": 22,
+      "res": "4/10 raw 7.30",
+      "raw": 7.299999999999999
+     },
+     {
+      "at": 11967,
+      "buoi": 546,
+      "kind": "tho",
+      "layer": "#kg82",
+      "moves": 0,
+      "area": 45,
+      "s": 85,
+      "res": "0/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 12043,
+      "buoi": 546,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 29,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 12127,
+      "buoi": 550,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 94,
+      "area": 0,
+      "s": 22,
+      "res": "5/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 12285,
+      "buoi": 554,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 28,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 12403,
+      "buoi": 558,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 110,
+      "area": 0,
+      "s": 22,
+      "res": "5/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 12492,
+      "buoi": 562,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 27,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 14158,
+      "buoi": 653,
+      "kind": "theu",
+      "layer": "#kg82",
+      "moves": 32,
+      "area": 0,
+      "s": 22,
+      "res": "10/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 14908,
+      "buoi": 689,
+      "kind": "doi",
+      "layer": "#kg82",
+      "moves": 0,
+      "area": 45,
+      "s": 83,
+      "res": "0/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 15444,
+      "buoi": 710,
+      "kind": "kim",
+      "layer": "#kg82",
+      "moves": 0,
+      "area": 52,
+      "s": 98,
+      "res": "0/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 16854,
+      "buoi": 782,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 24,
+      "area": 3,
+      "s": 27,
+      "res": "6/10 raw 8.00",
+      "raw": 8
+     },
+     {
+      "at": 16981,
+      "buoi": 786,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 29,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 17068,
+      "buoi": 790,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 136,
+      "area": 0,
+      "s": 22,
+      "res": "5/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 17305,
+      "buoi": 802,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 115,
+      "area": 0,
+      "s": 22,
+      "res": "5/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 17657,
+      "buoi": 814,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 125,
+      "area": 0,
+      "s": 22,
+      "res": "5/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 17813,
+      "buoi": 818,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 158,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 17916,
+      "buoi": 822,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 28,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 17983,
+      "buoi": 826,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 102,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 18232,
+      "buoi": 834,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 27,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 18312,
+      "buoi": 838,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 147,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 18515,
+      "buoi": 846,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 28,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 18567,
+      "buoi": 849,
+      "kind": "dan",
+      "layer": "#kg82",
+      "moves": 16,
+      "area": 0,
+      "s": 21,
+      "res": "3/10 raw 6.20",
+      "raw": 6.199999999999999
+     },
+     {
+      "at": 18623,
+      "buoi": 850,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 179,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 18755,
+      "buoi": 854,
+      "kind": "doi",
+      "layer": "#kg82",
+      "moves": 0,
+      "area": 44,
+      "s": 84,
+      "res": "2/10 raw 0.23",
+      "raw": 0.2307692307692308
+     },
+     {
+      "at": 18900,
+      "buoi": 858,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 114,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 18993,
+      "buoi": 862,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 98,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 19224,
+      "buoi": 870,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 28,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 19308,
+      "buoi": 874,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 93,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 19488,
+      "buoi": 878,
+      "kind": "ve",
+      "layer": "#kg82",
+      "moves": 2,
+      "area": 23,
+      "s": 98,
+      "res": "0/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 19544,
+      "buoi": 878,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 29,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 19871,
+      "buoi": 894,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 109,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 19967,
+      "buoi": 898,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 29,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 20191,
+      "buoi": 906,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 29,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 20328,
+      "buoi": 910,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 30,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 20556,
+      "buoi": 918,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 147,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 20768,
+      "buoi": 930,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 27,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 20964,
+      "buoi": 938,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 109,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 21087,
+      "buoi": 942,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 29,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 21201,
+      "buoi": 946,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 115,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 21452,
+      "buoi": 958,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 129,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 21569,
+      "buoi": 962,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 27,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 21754,
+      "buoi": 966,
+      "kind": "ve",
+      "layer": "#kg82",
+      "moves": 1,
+      "area": 28,
+      "s": 97,
+      "res": "2/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 21803,
+      "buoi": 966,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 135,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 21883,
+      "buoi": 970,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 105,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 22003,
+      "buoi": 974,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 116,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 22124,
+      "buoi": 978,
+      "kind": "hat",
+      "layer": "#kg82",
+      "moves": 148,
+      "area": 0,
+      "s": 22,
+      "res": "6/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 22579,
+      "buoi": 999,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 30,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 25325,
+      "buoi": 1137,
+      "kind": "mua",
+      "layer": "#kg82",
+      "moves": 29,
+      "area": 0,
+      "s": 30,
+      "res": "8/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 26872,
+      "buoi": 1212,
+      "kind": "kim",
+      "layer": "#kg82",
+      "moves": 0,
+      "area": 53,
+      "s": 98,
+      "res": "2/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 28452,
+      "buoi": 1274,
+      "kind": "hoa",
+      "layer": "#kg82",
+      "moves": 2,
+      "area": 0,
+      "s": 98,
+      "res": "0/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 28816,
+      "buoi": 1286,
+      "kind": "dauho",
+      "layer": "#kg82",
+      "moves": 0,
+      "area": 55,
+      "s": 98,
+      "res": "0/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 29513,
+      "buoi": 1310,
+      "kind": "dauho",
+      "layer": "#kg82",
+      "moves": 0,
+      "area": 57,
+      "s": 97,
+      "res": "2/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 30451,
+      "buoi": 1346,
+      "kind": "theu",
+      "layer": "#kg82",
+      "moves": 32,
+      "area": 0,
+      "s": 23,
+      "res": "9/10 raw 10.00",
+      "raw": 10
+     },
+     {
+      "at": 31227,
+      "buoi": 1382,
+      "kind": "doi",
+      "layer": "#kg82",
+      "moves": 0,
+      "area": 48,
+      "s": 83,
+      "res": "3/10 raw 0.00",
+      "raw": 0
+     },
+     {
+      "at": 33835,
+      "buoi": 1505,
+      "kind": "huong",
+      "layer": "#kg82",
+      "moves": 0,
+      "area": 35,
+      "s": 64,
+      "res": "0/10 raw 0.23",
+      "raw": 0.23079809958476583
+     },
+     {
+      "at": 37000,
+      "buoi": 1650,
+      "kind": "kim",
+      "layer": "#kg82",
+      "moves": 0,
+      "area": 53,
+      "s": 98,
+      "res": "3/10 raw 0.00",
+      "raw": 0
+     }
+    ],
+    "boardN": 74,
+    "mgPeekTaps": 4247,
+    "boardTaps": 4247,
+    "mgBackWhy": [
+     {
+      "at": 17916,
+      "buoi": 822,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 17983,
+      "buoi": 826,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 18232,
+      "buoi": 834,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 18312,
+      "buoi": 838,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 18515,
+      "buoi": 846,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 18577,
+      "buoi": 849,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 18623,
+      "buoi": 850,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 18773,
+      "buoi": 854,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 18900,
+      "buoi": 858,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 18993,
+      "buoi": 862,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 19224,
+      "buoi": 870,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 19308,
+      "buoi": 874,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 19505,
+      "buoi": 878,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 19544,
+      "buoi": 878,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 19871,
+      "buoi": 894,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 19967,
+      "buoi": 898,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 20191,
+      "buoi": 906,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 20328,
+      "buoi": 910,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 20556,
+      "buoi": 918,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 20768,
+      "buoi": 930,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 20964,
+      "buoi": 938,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 21087,
+      "buoi": 942,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 21201,
+      "buoi": 946,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 21452,
+      "buoi": 958,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 21569,
+      "buoi": 962,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 21763,
+      "buoi": 966,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 21803,
+      "buoi": 966,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 21883,
+      "buoi": 970,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 22003,
+      "buoi": 974,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 22124,
+      "buoi": 978,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại"
+      ]
+     },
+     {
+      "at": 22597,
+      "buoi": 999,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 25335,
+      "buoi": 1137,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 26890,
+      "buoi": 1212,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 28470,
+      "buoi": 1274,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 28835,
+      "buoi": 1286,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 29522,
+      "buoi": 1310,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 30471,
+      "buoi": 1346,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 31236,
+      "buoi": 1382,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 33851,
+      "buoi": 1505,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     },
+     {
+      "at": 37017,
+      "buoi": 1650,
+      "ph": "result",
+      "res": true,
+      "long": false,
+      "btns": [
+       "Quay lại",
+       "✕",
+       "✕"
+      ]
+     }
+    ],
+    "dressPut": 122,
+    "bareBlocked": 13,
+    "bareBlockedWhy": [
+     {
+      "at": 945,
+      "buoi": 26,
+      "screen": ".kscn «»",
+      "x": 378,
+      "y": 538,
+      "ev": "mousedown",
+      "hit": "span.kobang",
+      "tgt": "span.kobang",
+      "dt": 47,
+      "top0": "div.kri-t.kri-front"
+     },
+     {
+      "at": 1072,
+      "buoi": 34,
+      "screen": ".kscn «»",
+      "x": 378,
+      "y": 538,
+      "ev": "mousedown",
+      "hit": "button.opt.ka.kodw",
+      "tgt": "span.krl",
+      "dt": 31,
+      "top0": "div.kri-t.kri-front"
+     },
+     {
+      "at": 1268,
+      "buoi": 42,
+      "screen": ".kscn «»",
+      "x": 378,
+      "y": 538,
+      "ev": "mousedown",
+      "hit": "button.opt.ka.kodw",
+      "tgt": "span.krl",
+      "dt": 48,
+      "top0": "div.kri-t.kri-front"
+     },
+     {
+      "at": 3372,
+      "buoi": 49,
+      "screen": ".kscn «»",
+      "x": 378,
+      "y": 538,
+      "ev": "mousedown",
+      "hit": "button.opt.ka.kodw",
+      "tgt": "span.krl",
+      "dt": 56,
+      "top0": "div.kri-t.kri-front"
+     },
+     {
+      "at": 3457,
+      "buoi": 52,
+      "screen": ".kscn «»",
+      "x": 378,
+      "y": 538,
+      "ev": "mousedown",
+      "hit": "button.opt.ka.kodw",
+      "tgt": "span.krl",
+      "dt": 23,
+      "top0": "div.kri-t.kri-front"
+     },
+     {
+      "at": 5913,
+      "buoi": 78,
+      "screen": ".kscn «»",
+      "x": 378,
+      "y": 538,
+      "ev": "mousedown",
+      "hit": "button.opt.ka.kodw",
+      "tgt": "span.krl",
+      "dt": 39,
+      "top0": "div.kri-t.kri-front"
+     },
+     {
+      "at": 5956,
+      "buoi": 79,
+      "screen": ".kscn «»",
+      "x": 378,
+      "y": 538,
+      "ev": "mousedown",
+      "hit": "button.opt.ka.kodw",
+      "tgt": "span.krl",
+      "dt": 49,
+      "top0": "div.kri-t.kri-front"
+     },
+     {
+      "at": 97,
+      "buoi": 87,
+      "screen": ".kscn «»",
+      "x": 378,
+      "y": 538,
+      "ev": "mousedown",
+      "hit": "button.opt.ka.kodw",
+      "tgt": "span.krl",
+      "dt": 154,
+      "top0": "div.kri-t.kri-front"
+     },
+     {
+      "at": 105,
+      "buoi": 103,
+      "screen": ".kscn «»",
+      "x": 378,
+      "y": 538,
+      "ev": "mousedown",
+      "hit": "button.opt.ka.kodw",
+      "tgt": "span.krl",
+      "dt": 52,
+      "top0": "div.kri-t.kri-front"
+     },
+     {
+      "at": 37,
+      "buoi": 111,
+      "screen": ".dlg «Hoàng thượng»",
+      "x": 274,
+      "y": 703,
+      "ev": "touchstart",
+      "hit": "button.opt.ka.kart",
+      "tgt": "button.opt.ka.kart",
+      "dt": 12,
+      "top0": "div.opts.kpopts.khand"
+     },
+     {
+      "at": 16325,
+      "buoi": 756,
+      "screen": "#kmrew «»",
+      "x": 378,
+      "y": 500,
+      "ev": "touchstart",
+      "hit": "div.kmrow",
+      "tgt": "small",
+      "dt": 25,
+      "top0": "div.kmlist"
+     }
+    ],
+    "kipScroll": 104,
+    "kipLoopBan": 6,
+    "kipBanSkip": 16408,
+    "autoServe": [
+     {
+      "at": "2026-11-27T12:39:21.068Z",
+      "where": "unstick reload",
+      "from": "c701d39f1073",
+      "to": "http://127.0.0.1:8763/",
+      "carried": 16
+     },
+     {
+      "at": "2026-11-28T08:23:56.423Z",
+      "where": "reload",
+      "from": "ab73feec1114",
+      "to": "http://127.0.0.1:8942/",
+      "carried": 18
+     },
+     {
+      "at": "2026-11-28T10:08:56.103Z",
+      "where": "unstick reload",
+      "from": "1ac67ee47871",
+      "to": "http://127.0.0.1:8892/",
+      "carried": 22
+     }
+    ],
+    "bareCovered": 251,
+    "bareCoveredBy": {
+     "not on the layer scanned": 225,
+     "top changed div.kscrv-l → div.kne.kne-beat": 5,
+     "img over img#mefig.kfxon.j59sz": 1,
+     "top changed div#kveil.kscrv → div#mb.body": 1,
+     "top changed div.kscrv-l → div.kbk-cv": 3,
+     "div.kne.kne-beat over button.tok.fig.bob": 1,
+     "top changed div#kload.modal.kpscene.kload → div#modal.modal.kptitle.kpscene": 1,
+     "moving button.kbtn": 3,
+     "top changed div#kveil.kscrv → span.ksart-ph": 2,
+     "top changed div#kveil.kscrv → div#modal.modal": 1,
+     "moving button.opt.ka.kart": 1,
+     "moving div#rtoast.rtoast.karesult.sure": 1,
+     "top changed canvas.kg82cv → div#kveil.kscrv": 2,
+     "div.kne.kne-beat over button.mspot.mzone.mzme": 1,
+     "top changed div#kveil.kscrv → span.kft": 1,
+     "div.khbc over img#mefig.j59sz": 1,
+     "img over img#mefig.j59sz": 1
+    },
+    "skipCoverTaps": 35,
+    "taps0": 0,
+    "resumed": [
+     {
+      "at": "2026-11-27T21:25:01.218Z",
+      "buoi": 80,
+      "from": "2026-11-27T14:11:03.214Z"
+     },
+     {
+      "at": "2026-11-27T22:55:05.885Z",
+      "buoi": 84,
+      "from": "2026-11-27T21:43:11.813Z"
+     },
+     {
+      "at": "2026-11-28T07:54:53.325Z",
+      "buoi": 92,
+      "from": "2026-11-27T23:16:16.658Z"
+     },
+     {
+      "at": "2026-11-28T08:22:12.514Z",
+      "buoi": 98,
+      "from": "2026-11-28T07:56:49.964Z"
+     },
+     {
+      "at": "2026-11-28T08:24:28.808Z",
+      "buoi": 99,
+      "from": "2026-11-28T08:24:04.229Z"
+     },
+     {
+      "at": "2026-11-28T08:28:48.208Z",
+      "buoi": 109,
+      "from": "2026-11-28T08:28:00.202Z"
+     }
+    ],
+    "resumeRestore": [
+     {
+      "at": "2026-11-27T21:25:07.096Z",
+      "origin": "http://127.0.0.1:8763",
+      "from": "http://127.0.0.1:8763",
+      "want": 704458,
+      "got": 704458,
+      "keys": 18
+     },
+     {
+      "at": "2026-11-27T22:55:12.241Z",
+      "origin": "http://127.0.0.1:8763",
+      "from": "http://127.0.0.1:8763",
+      "want": 698160,
+      "got": 698160,
+      "keys": 18
+     },
+     {
+      "at": "2026-11-28T07:55:03.818Z",
+      "origin": "https://thientran2711.github.io",
+      "from": "http://127.0.0.1:8763",
+      "want": 742384,
+      "got": 742384,
+      "keys": 18
+     },
+     {
+      "at": "2026-11-28T08:24:01.073Z",
+      "origin": "http://127.0.0.1:8942",
+      "from": "https://thientran2711.github.io",
+      "want": 103487,
+      "got": 103487,
+      "keys": 18
+     },
+     {
+      "at": "2026-11-28T08:24:35.985Z",
+      "origin": "https://thientran2711.github.io",
+      "from": "http://127.0.0.1:8942",
+      "want": 103700,
+      "got": 103700,
+      "keys": 18
+     },
+     {
+      "at": "2026-11-28T08:28:54.906Z",
+      "origin": "https://thientran2711.github.io",
+      "from": "https://thientran2711.github.io",
+      "want": 109284,
+      "got": 109284,
+      "keys": 18
+     }
+    ],
+    "resumeHash": [
+     {
+      "k": "hclh-save-v2-1",
+      "ckpt": "5f9fbecc",
+      "page": "5f9fbecc",
+      "same": true,
+      "ckClk": "1.6.1.2",
+      "pageClk": "1.6.1.2"
+     },
+     {
+      "k": "hclh-save-v2-1",
+      "ckpt": "45b26a9e",
+      "page": "45b26a9e",
+      "same": true,
+      "ckClk": "1.6.2.1",
+      "pageClk": "1.6.2.1"
+     },
+     {
+      "k": "hclh-save-v2-1",
+      "ckpt": "934574cc",
+      "page": "934574cc",
+      "same": true,
+      "ckClk": "1.7.0.2",
+      "pageClk": "1.7.0.2"
+     },
+     {
+      "k": "hclh-save-v2-1",
+      "ckpt": "a841c653",
+      "page": "a841c653",
+      "same": true,
+      "ckClk": "?",
+      "pageClk": "?"
+     },
+     {
+      "k": "hclh-save-v2-1",
+      "ckpt": "6f8f653a",
+      "page": "6f8f653a",
+      "same": true,
+      "ckClk": "?",
+      "pageClk": "?"
+     },
+     {
+      "k": "hclh-save-v2-1",
+      "ckpt": "5ee6e308",
+      "page": "5ee6e308",
+      "same": true,
+      "ckClk": "?",
+      "pageClk": "?"
+     }
+    ],
+    "saveRewind": [
+     {
+      "at": 1074,
+      "buoi": 89,
+      "from": 88,
+      "fromClk": "1.7.0.0",
+      "to": 87,
+      "toClk": "1.6.2.3",
+      "lost": 1
+     }
+    ],
+    "saveStale": [
+     {
+      "at": 12,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 93,
+      "liveClk": "1.7.0.2",
+      "chars": 103872,
+      "err": null
+     },
+     {
+      "at": 3018,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 210,
+      "liveClk": "2.16.2.0",
+      "chars": 134459,
+      "err": null
+     },
+     {
+      "at": 5847,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 310,
+      "liveClk": "3.25.0.0",
+      "chars": 163571,
+      "err": null
+     },
+     {
+      "at": 8468,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 410,
+      "liveClk": "3.33.0.3",
+      "chars": 181608,
+      "err": null
+     },
+     {
+      "at": 11096,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 510,
+      "liveClk": "4.41.1.3",
+      "chars": 190149,
+      "err": null
+     },
+     {
+      "at": 13389,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 610,
+      "liveClk": "5.49.2.3",
+      "chars": 203069,
+      "err": null
+     },
+     {
+      "at": 15329,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 710,
+      "liveClk": "6.58.0.3",
+      "chars": 210521,
+      "err": null
+     },
+     {
+      "at": 17556,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 810,
+      "liveClk": "6.66.1.3",
+      "chars": 228816,
+      "err": null
+     },
+     {
+      "at": 20268,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 910,
+      "liveClk": "7.74.2.3",
+      "chars": 238469,
+      "err": null
+     },
+     {
+      "at": 22831,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 1010,
+      "liveClk": "8.83.0.3",
+      "chars": 240920,
+      "err": null
+     },
+     {
+      "at": 24844,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 1110,
+      "liveClk": "8.91.1.3",
+      "chars": 249600,
+      "err": null
+     },
+     {
+      "at": 26698,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 1210,
+      "liveClk": "9.99.2.3",
+      "chars": 249781,
+      "err": null
+     },
+     {
+      "at": 29408,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 1310,
+      "liveClk": "10.108.0.3",
+      "chars": 259102,
+      "err": null
+     },
+     {
+      "at": 31816,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 1410,
+      "liveClk": "10.116.1.3",
+      "chars": 267207,
+      "err": null
+     },
+     {
+      "at": 33947,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 1510,
+      "liveClk": "11.124.2.3",
+      "chars": 263236,
+      "err": null
+     },
+     {
+      "at": 36190,
+      "stored": null,
+      "storedClk": "unreadable",
+      "live": 1610,
+      "liveClk": "12.133.0.3",
+      "chars": 270213,
+      "err": null
+     }
+    ],
+    "build0": {
+     "s": "166bd0a3",
+     "b": "ab73feec1114",
+     "t": "2026-11-28T07:32Z",
+     "at": "2026-11-28T08:24:31.185Z"
+    },
+    "cardWay": 49,
+    "deadEndUnstick": 15,
+    "kipGo": 39,
+    "nocloseRetract": 9,
+    "closeOwnLayer": 3,
+    "nextNoTurn": 15,
+    "loops": 5,
+    "kfocVisits": 13,
+    "pinUrl": "http://127.0.0.1:8892/",
+    "noExit": [
+     {
+      "k": "nx|#kload|",
+      "at": 6070,
+      "buoi": 317,
+      "screen": "#kload «»",
+      "selector": "div.dlg.kpanel.kpsc",
+      "why": "no button at all for 30 s (taps on the scene / backdrop did not close it)",
+      "shot": "/home/user/wt/es5-out/shots-E-S5-R5-speed-1/noexit-1795860597572.png",
+      "buttons": []
+     },
+     {
+      "k": "nx|.dlg|Phòng bị",
+      "at": 23492,
+      "buoi": 1042,
+      "screen": ".dlg «Phòng bị»",
+      "selector": "div.dlg.kpsc.kpanel",
+      "why": "no close / next after scrolling to its end",
+      "shot": "/home/user/wt/es5-out/shots-E-S5-R5-speed-1/noclose-1795878019716.png",
+      "buttons": [
+       "Bãi lệnh: Cung nữ thân tín tam",
+       "Giữ nguyênTốnkhôngĐượckẻ hầu y",
+       "Chọn lá này"
+      ]
+     }
+    ],
+    "noExitFast": 1961,
+    "taps": 25133
+   },
+   "bugs": [
+    {
+     "type": "harness",
+     "n": 1,
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «!»"
+    },
+    {
+     "type": "game",
+     "n": 13,
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()"
+    },
+    {
+     "type": "harness",
+     "n": 8,
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Lụa Hàng Châu Rất vững TỐN 2 khắc, lụa Hàng Châu 1»"
+    },
+    {
+     "type": "game",
+     "n": 4,
+     "msg": "item pick grid «» re-opened 3× by «Tiếp ▸» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi"
+    },
+    {
+     "type": "stuck",
+     "n": 2,
+     "msg": "no progress 15 min on page «Ngọc Thanh các · Ở đây còn 3 người.»"
+    },
+    {
+     "type": "stuck",
+     "n": 1,
+     "msg": "no progress 15 min on page «Ngọc Thanh các · Ở đây còn 2 người.»"
+    },
+    {
+     "type": "stuck",
+     "n": 1,
+     "msg": "no progress 15 min on page «Ngọc Thanh các · Ở đây còn 4 người.»"
+    },
+    {
+     "type": "game",
+     "n": 1,
+     "msg": "item pick grid «» re-opened 3× by «Chọn lá này» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi"
+    },
+    {
+     "type": "stuck",
+     "n": 3,
+     "msg": "no progress 15 min on page «Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng»"
+    },
+    {
+     "type": "game",
+     "n": 16,
+     "msg": "SAVE STALE: the stored save stopped following the live game (no setItem error seen)"
+    },
+    {
+     "type": "game",
+     "n": 1,
+     "msg": "item pick grid «» re-opened 3× by «Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi"
+    },
+    {
+     "type": "harness",
+     "n": 1,
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Từ chối khéo, nhắc lễ Hoàng hậu Tốnkhông»"
+    },
+    {
+     "type": "game",
+     "n": 2,
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Nghe đồn)"
+    },
+    {
+     "type": "harness",
+     "n": 1,
+     "msg": "NO-EXIT DIALOG #kload «» (div.dlg.kpanel.kpsc): no button at all for 30 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps"
+    },
+    {
+     "type": "game",
+     "n": 2,
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Có người đến)"
+    },
+    {
+     "type": "harness",
+     "n": 1,
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Thường Phấn gạo Hộp phấn mắt dùng khi điểm trang: »"
+    },
+    {
+     "type": "game",
+     "n": 1,
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=2: Tin báo / Có người đến)"
+    },
+    {
+     "type": "harness",
+     "n": 1,
+     "msg": "NO-EXIT DIALOG .dlg «Phòng bị» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps"
+    },
+    {
+     "type": "game",
+     "n": 1,
+     "msg": "dialog scrolled to the end has no close / next button: .dlg «Phòng bị»"
+    }
+   ],
+   "exitPick": null,
+   "mgDragSkip": null,
+   "mgReady": 80
   },
   {
    "life": "E-S5-R5-speed-2",
