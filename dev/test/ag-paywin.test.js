@@ -35,8 +35,10 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
    let c1=0;try{const t0=okAct70;okAct70=()=>true;try{c1=cost(a,()=>{exec70(pp,"night")})}finally{okAct70=t0}}finally{runAct=ra;if(mr)window.mindRun=mr;const i=z.pl.indexOf(pp);if(i>=0)z.pl.splice(i,1);if(a!==S&&a.plan)a.plan=null}return{start:c0,strike:c1}};
   o.bs={meNo:ex(S,A,false),meYes:ex(S,A,true),npcNo:ex(A,B,false),npcYes:ex(A,B,true)};
   /* 6 her card */
-  S.bac=500;const d=PEND.j70start({v:T.id,k:M70[mT].k});const cT=d&&d.o.find(x=>x.n.toLowerCase().includes(rT.n.toLowerCase()));o.card=cT?{fx:cT.fx,x:cT.x,off:!!cT.off}:null;
-  S.bac=0;const d2=PEND.j70start({v:T.id,k:M70[mT].k});const c2=d2&&d2.o.find(x=>x.n.toLowerCase().includes(rT.n.toLowerCase()));o.card0=c2?{off:!!(c2.off||c2.dis||c2.no),keys:Object.keys(c2)}:null;S.bac=500;
+  /* law 2 (E-TIER-B14e): the card shows ONE route per tier (drawn among the tier's routes), so it is drawn again until rT holds its tier's slot */
+  const draw=()=>{for(let i=0;i<80;i++){const d=PEND.j70start({v:T.id,k:M70[mT].k});const c=d&&d.o.find(x=>!x.twin&&x.n.toLowerCase()===("Bày mưu: "+rT.n).toLowerCase());if(c)return c}return null};
+  S.bac=500;const cT=draw();o.card=cT?{fx:cT.fx,x:cT.x,off:!!cT.off}:null;
+  S.bac=0;const c2=draw();o.card0=c2?{off:!!(c2.off||c2.dis||c2.no),keys:Object.keys(c2)}:null;S.bac=500;
   /* 7 a preparation route still pays at the start */
   const mP=Object.keys(M70).find(m=>M70[m].k!=="bribe"&&M70[m].k!=="block"&&M70[m].R.some(r=>r.bac>0&&!r.acc));const rP=M70[mP].R.find(r=>r.bac>0&&!r.acc);
   o.prep={route:[mP,rP.id,rP.bac],npc:plot(N,T,mP,rP.id,null).c};

@@ -2275,8 +2275,13 @@ BAL.wc={on:true,tier:[1,2,3],npcMax:8,rankHi:3,seen:.15,obKeep:60,
      m:{sung:3,danh:3,bac:40,suc:8,mat:1,th:4,hh:4,duc:3,tamco:2,an:2,rel:6},
      l:{sung:5,danh:5,bac:60,suc:12,mat:2,th:6,hh:6,duc:5,tamco:3,an:3,rel:9}}};
 /* ORDER THIN P6 (j70c.js composed j70 routes): on = composed routes live; vis/need/bac = the route tiers (tell visibility, prep weeks, price — the same
-   ranges as the 51 hand-written routes); obKeep = object traces kept (S.j70.ob); law 2 (validator): vis lo0/mid1/hi2 + need s0/m1/l2 + bac 0:0/s0/m1/l2 + acc 1 = 2..3 cost points. */
-BAL.j70c={on:true,obKeep:60,vis:{lo:2,mid:5,hi:8},need:{s:2,m:3,l:4},bac:{"0":0,s:20,m:40,l:60}};
+   ranges, now read by the hand-written routes of j70.js too: every route names its tiers, nothing typed, law 4); obKeep = object traces kept (S.j70.ob);
+   tier = law 2 NHẸ · VỪA · NẶNG (owner OD 27/11 ~00:46Z; replaces in place the old «vis+need+bac+acc = 2..3 cost points» equal-value rule, law 14):
+   a route's Được = how hidden it is (tier.vis: hi NHẸ 0 · mid VỪA 1 · lo NẶNG 2) and its Tốn = tier.pts need + bac + acc; Tốn must fall in the band
+   of the SAME tier (cut: Tốn < cut[0] NHẸ · < cut[1] VỪA · else NẶNG), so cost and result rise together. «Bày mưu» (her) and every NPC plotter
+   (law 1) choose among ONE route per tier of the method (fresh-first), never the whole list. */
+BAL.j70c={on:true,obKeep:60,vis:{lo:2,mid:5,hi:8},need:{s:2,m:3,l:4},bac:{"0":0,s:20,m:40,l:60},
+ tier:{vis:{hi:0,mid:1,lo:2},pts:{need:{s:0,m:1,l:2},bac:{"0":0,s:1,m:2,l:3},acc:1},cut:[2,3]}};
 /* ORDER THIN P7 (j71c.js composed festivals): on = composed stages / complications / prizes live; fx[tier] = what ONE gain/loss step of a
    complication stance is worth (laws 2/3/4: seeds count steps; rel = the rival's thiện cảm); obKeep = object traces kept;
    tier = steps per way by tier (law 2 TIERED CHOICES, owner OD 27/11 ~00:46Z: 3 ways NHẸ · VỪA · NẶNG, way i Σgain == Σloss == tier[i], Tốn and Được rise together; the seed's s/m/l picks the fx row = the size of ONE step); */
@@ -2343,7 +2348,7 @@ BAL.j7c={on:true,tier:[1,2,3],share:1,rest:12,loose:true,  /* loose: no one fits
    doc: TAINT «tẩm hương độc» on a box (c = bạc to taint one herself, suc = Sức lost by the one who burns that box). */
 BAL.scent={list:{tram:{n:"trầm",g:{duc:1}},lan:{n:"lan",g:{sac:1}},que:{n:"quế",g:{suc:5}},mai:{n:"mai",g:{danh:1}}},
  pr:12,npcStock:[2,4],keep:10,like:{sung:3,tell:15},dis:{sung:-3,tell:-15},
- tell:{base:20,eye:4,tm:15,rk:3,ghen:4,rel:3},copy:{p:10,ghen:40},poison:{bac:35,vis:2,need:2},doc:{c:5,suc:-8}};
+ tell:{base:20,eye:4,tm:15,rk:3,ghen:4,rel:3},copy:{p:10,ghen:40},poison:{bac:"m",vis:"lo",need:"s"},doc:{c:5,suc:-8}};
 
 /* NEWS SIEVE (owner OD 26/11 ~04:40Z, jnsieve): the daily «Tin trong cung» / «Tin báo» keep only news that touches HER or her choices;
    NPC ↔ NPC drama keeps running (law 6b) and reaches her as ONE monthly summary (jnsieve nsMonth). on: the sieve; netOpen: every consort's
