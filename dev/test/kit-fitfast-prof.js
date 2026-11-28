@@ -29,7 +29,7 @@ const CASES=(process.env.ONLY||'many,choice,visit,two,night,fest').split(',');co
     const realEv=(n,skip)=>{const l=POOL.filter(m=>!(skip||[]).includes(m)).sort((a,b)=>Math.abs(a.opts.length-n)-Math.abs(b.opts.length-n));return l[0]||mR};
     const realOpts=m=>m.opts.map(o=>Object.assign({},o,{go:o.go||(()=>{})}));
     if(k==='mat'||k==='mat2'){const arts=ARTS.filter(a=>wkKindsOf(a.k).some(x=>WKR[x]));const a=arts[k==='mat'?0:Math.min(2,arts.length-1)];if(!a)return'none';S.arts[a.k]=S.arts[a.k]||1;const kind=wkKindsOf(a.k).find(x=>WKR[x]);Object.assign(KWR,{k:a.k,mode:'self',run:()=>{},kind});wkrMat(kind,WKR[kind][0].id)}
-    else if(k==='dress'){tsDressAnnounce()}
+    /* case 'dress' (tsDressAnnounce): contest removed 28/11 (owner), dress-contest-off.js */
     else if(k==='info'){kitModal({kind:'info',title:'Thông tin ngắn',sub:'',sections:[{h:'',html:'<p>Nội dung ngắn.</p>'}],btn:'Đã rõ'});return document.getElementById('modal').hidden?'hidden':true}
     else if(k==='result'){kitModal({kind:'result',title:'Kết quả',sub:'',sections:[{h:'',html:'<p>Đã xong.</p>'}],btn:'Tiếp'});return document.getElementById('modal').hidden?'hidden':true}
     else if(k==='choice'){const m=realEv(2);Q.push(Object.assign({},m,{kit:{kind:'choice'}}))}
