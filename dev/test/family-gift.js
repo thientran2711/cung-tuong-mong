@@ -36,7 +36,7 @@ const F=[];const ck=(ok,m)=>{console.log((ok?'PASS ':'FAIL ')+m);if(!ok)F.push(m
   /* NPC (law 1): same act */const v=liveRivals(true).find(x=>!x.queen&&x.alive);v.bac=400;v.dad=40;const vb=v.bac,vd0=v.duc||0,vn0=v.danh||0;SP_OFF=(typeof SP_OFF==="number"?SP_OFF:0)+1;const r5=fgGo(v,"nang","bac");SP_OFF--;o.npcB={ok:r5&&r5.ok,bac:vb-v.bac,dad:v.dad-40,duc:(v.duc||0)-vd0,danh:(v.danh||0)-vn0};
   v.inv=(v.inv||[]).filter(z=>!fit(z));const ve={k,from:"mkt"};invAdd(v,ve);const r6=fgGo(v,"vua","item");o.npcI={ok:r6&&r6.ok,inInv:v.inv.includes(ve),at:box(ve),own:String(v.id)};
   roll=()=>false;const ve2={k,from:"mkt"};invAdd(v,ve2);const vd=v.danh||0;const r7=fgGo(v,"vua","item");o.npcStop={ok:r7&&r7.ok,at:box(ve2),danh:(v.danh||0)-vd};
-  roll=()=>true;let nN=0;const p0=BAL.gift.fam.npc.p;BAL.gift.fam.npc.p=100;for(const x of liveRivals(true))x.bac=500;const lb=liveRivals(true).map(x=>x.bac);fgNpcMonth();nN=liveRivals(true).filter((x,i)=>x.bac<lb[i]).length;BAL.gift.fam.npc.p=p0;o.npcMonth=nN;
+  roll=()=>true;let nN=0;const p0=BAL.gift.fam.npc.p;BAL.gift.fam.npc.p=100;for(const x of liveRivals(true))x.bac=500;const lb=liveRivals(true).map(x=>x.bac);const cf=liveRivals(true).find(x=>!x.queen&&x.alive);const cf0=cf.coop;cf.coop=true;cf.bac=500;fgNpcMonth();nN=liveRivals(true).filter((x,i)=>x!==cf&&x.bac<lb[i]).length;o.coopSkip=cf.bac===500;cf.coop=cf0;BAL.gift.fam.npc.p=p0;o.npcMonth=nN;/* rv2: the co-op friend's proxy (coop:true) is a real player — never an NPC parcel */
   roll=r0;
   /* the dialog renders through the kit (Fold) */Q.length=0;S.fgT=null;S.fgq=null;used=0;pushDil(mkP("fgSend",{}),"Gửi quà về nhà");showModal();o.modal=(document.getElementById('modal').innerText||"").slice(0,1500);
  }catch(e){o.err=String(e.stack||e).slice(0,400)}return o});
@@ -64,6 +64,7 @@ const F=[];const ck=(ok,m)=>{console.log((ok?'PASS ':'FAIL ')+m);if(!ok)F.push(m
   console.log('\nLAW 2 EXPECTED | Vừa | Nặng');for(const r of rowsEv)console.log(`${r[0]} | ${r[1].toFixed(2)} | ${r[2].toFixed(2)}`);
   ck(rowsEv.every(r=>r[2]>r[1])&&F.nang.bac>F.vua.bac&&F.nang.v[0]>F.vua.v[1],'B law 2: Nặng costs more AND its expected Được beats Vừa (liking, Đức, Danh)')}
  ck(R.npcMonth>0,'B NPC monthly sending runs');
+ ck(R.coopSkip===true,'B co-op: the friend proxy entry (coop:true) never sends an NPC parcel (her own seat only)');
  ck(/Nhẹ/.test(R.modal||"")&&/Thôi|✕/.test(R.modal||""),'B dialog renders');
  ck(!errs.length,'B no page error '+errs.join(' | '));
  await b.close();srv.close();console.log(`\nfamily-gift: ${F.length?'FAIL '+F.length:'PASS'}`);process.exit(F.length?1:0)})().catch(e=>{console.error(e);process.exit(1)});
