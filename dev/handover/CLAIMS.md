@@ -866,3 +866,4 @@ F-OFFLINE-QA (flight offline test only: «Tải hết để chơi offline» + ne
 | D-PS-heir (flight play-stopper hunt, D area heir; opus) | review/d-ps-heir | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izG24MtreGwBsCTHA94 | RUNNING | 28/11 21:00Z |
 | D-PS-maid (flight play-stopper hunt, D area maid; sonnet) | review/d-ps-maid | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izFnWmm4EaEq3aNbHCJ | RUNNING | 28/11 21:00Z |
 | BIG rv d-ps-oan (opus; briefs/d-ps-oan-rv.md) | review/d-ps-oan-rv | FOREMAN D c2 session_01964izGXrzuwvuQ8y8m8TGv / session_01964izFDWuUDRiqjdJuapAy | RUNNING | 28/11 21:33Z |
+F-TWOTAP-ROOT-RV (BIG review review/f-twotap-root dea421d5 → review/f-twotap-root-rv on LIVE) | review/f-twotap-root-rv | session_01UV1Szj7y8njHoKXxuUpLqN (opus, Foreman F ROOT 8 c4→c5) | RUNNING | 28/11 21:37Z
