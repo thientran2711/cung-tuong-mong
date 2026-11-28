@@ -1,0 +1,319 @@
+{
+ "job": {
+  "id": "coop-rt-flight2-coop1j-f-guest-k3",
+  "origin": null,
+  "road": null,
+  "pick": null,
+  "bot": "sens",
+  "seed": 20261126042,
+  "dev": "fold",
+  "url": "http://127.0.0.1:8892/"
+ },
+ "harness": {
+  "kind": "realtap",
+  "sha": "f33a0d21",
+  "realtap": true,
+  "jsClicks": 0,
+  "deadButtons": 0,
+  "cap": null,
+  "stuck": 0,
+  "unstick": [
+   {
+    "at": 21,
+    "lvl": 3,
+    "layer": "#kroul",
+    "title": ""
+   }
+  ],
+  "slice": null,
+  "mgBackN": 0,
+  "mgBackQuitN": 0,
+  "builds": [
+   {
+    "s": "166bd0a3",
+    "b": "ab73feec1114",
+    "where": "start"
+   }
+  ],
+  "build0": {
+   "s": "166bd0a3",
+   "b": "ab73feec1114",
+   "t": "2026-11-28T07:32Z",
+   "at": "2026-11-28T09:21:20.479Z"
+  },
+  "pinUrl": "http://127.0.0.1:8892/",
+  "build": {
+   "s": "166bd0a3",
+   "b": "ab73feec1114",
+   "t": "2026-11-28T07:32Z"
+  },
+  "areaTaps": 31,
+  "bareCovered": 7,
+  "bareCoveredBy": {
+   "div.kscn-veil over button.card.kcard.ka": 4,
+   "div.kscn-veil over img#mefig.j59sz.kfxon": 3
+  },
+  "peerRejoin": 1,
+  "ident": {
+   "name": "Bành Kính Nghi",
+   "org": "Cung nữ được sủng hạnh",
+   "born": -19,
+   "at": 0
+  },
+  "taps": 5
+ },
+ "life": {
+  "id": "Ban hoa",
+  "type": "end",
+  "fate": "Bị ban hoa, xuất cung",
+  "death": false,
+  "age": 20,
+  "year": 1,
+  "rank": 1,
+  "card": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "duringArea": false,
+  "lastTaps": [
+   "AREA 489,327",
+   "AREA 513,505",
+   "AREA 338,525",
+   "AREA 600,572",
+   "AREA 513,751",
+   "AREA 125,395",
+   "AREA 136,503",
+   ".dlg «Duyên cung lỡ hẹn» «Chuyển kiếp»",
+   "#kroul «unstick Bỏ qua»",
+   "title (unstick reload) «cùng hảo hữu»",
+   "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»",
+   ".dlg «Thái hậu» «Thần thiếp thưa với Thái hậu rằng nền gạch trơn nê»"
+  ]
+ },
+ "exitPick": null,
+ "bugs": [
+  {
+   "k": "coop|friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+   "type": "coop",
+   "msg": "friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+   "n": 1,
+   "at": 21
+  }
+ ],
+ "dead": [],
+ "saves": [],
+ "buoi": 0,
+ "steps": 41,
+ "status": [],
+ "_loopAt": 1795857709591,
+ "_bootFirst": 1,
+ "_scr": ".kscn «»",
+ "_snapAt": 1795857680631,
+ "trace": [
+  [
+   2,
+   "AREA 499,502"
+  ],
+  [
+   3,
+   "AREA 300,794"
+  ],
+  [
+   3,
+   "AREA 340,354"
+  ],
+  [
+   4,
+   "AREA 394,569"
+  ],
+  [
+   4,
+   "AREA 351,552"
+  ],
+  [
+   5,
+   "AREA 499,628"
+  ],
+  [
+   5,
+   "AREA 484,725"
+  ],
+  [
+   6,
+   "AREA 476,433"
+  ],
+  [
+   6,
+   "AREA 505,536"
+  ],
+  [
+   7,
+   "AREA 616,479"
+  ],
+  [
+   7,
+   "AREA 237,453"
+  ],
+  [
+   8,
+   "AREA 325,737"
+  ],
+  [
+   8,
+   "AREA 558,637"
+  ],
+  [
+   8,
+   "AREA 309,486"
+  ],
+  [
+   9,
+   "AREA 512,459"
+  ],
+  [
+   9,
+   "AREA 606,757"
+  ],
+  [
+   10,
+   "AREA 325,517"
+  ],
+  [
+   10,
+   "AREA 562,628"
+  ],
+  [
+   11,
+   "AREA 208,793"
+  ],
+  [
+   11,
+   "AREA 564,545"
+  ],
+  [
+   12,
+   "AREA 209,721"
+  ],
+  [
+   12,
+   "AREA 610,778"
+  ],
+  [
+   13,
+   "AREA 265,623"
+  ],
+  [
+   13,
+   "AREA 251,465"
+  ],
+  [
+   13,
+   "AREA 489,327"
+  ],
+  [
+   14,
+   "AREA 513,505"
+  ],
+  [
+   14,
+   "AREA 338,525"
+  ],
+  [
+   15,
+   "AREA 600,572"
+  ],
+  [
+   15,
+   "AREA 513,751"
+  ],
+  [
+   16,
+   "AREA 125,395"
+  ],
+  [
+   16,
+   "AREA 136,503"
+  ],
+  [
+   18,
+   ".dlg «Duyên cung lỡ hẹn» «Chuyển kiếp»"
+  ],
+  [
+   21,
+   "#kroul «unstick Bỏ qua»"
+  ],
+  [
+   24,
+   "title (unstick reload) «cùng hảo hữu»"
+  ],
+  [
+   25,
+   "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+  ],
+  [
+   29,
+   ".dlg «Thái hậu» «Thần thiếp thưa với Thái hậu rằng nền gạch trơn nê»"
+  ]
+ ],
+ "_unsFail": {
+  ".dlg|Duyên cung lỡ hẹn": {},
+  ".dlg|Thái hậu": {}
+ },
+ "_lastOpen": "Thần thiếp thưa với Thái hậu rằng nền gạ",
+ "_lastOpenScr": ".dlg «Thái hậu»",
+ "_started": true,
+ "_ckAt": 1795857699707,
+ "_ckB": 0,
+ "rss": [
+  {
+   "buoi": 0,
+   "y": 1,
+   "totalMB": 3991,
+   "rendererMB": 1569,
+   "heapMB": 111,
+   "dom": 2661,
+   "q": 1,
+   "lsK": 21
+  }
+ ],
+ "promo": {
+  "raw": 0,
+  "real": 0,
+  "picked": 0,
+  "by": {}
+ },
+ "_trB": 17,
+ "_momSeen": [
+  "#klife|",
+  ".dlg|Thái hậu",
+  ".kscn|"
+ ],
+ "_momRank": 1,
+ "_kipG": {},
+ "_kipOpen": null,
+ "choicePts": [
+  {
+   "k": ".dlg|Thái hậu|Thần thiếp khẽ cúi xuống giúp thái giám nhặt mảnh vỡ để người khỏi bị cắt tay./Thần thiếp thưa với Thái hậu rằng nền gạch trơn nên người vấp, xin người miễn tộ/Thần thiếp đứng yên theo phép, không tự tiện tiến lên trước mặt Thái hậu.",
+   "screen": ".dlg «Thái hậu»",
+   "opts": [
+    "Thần thiếp thưa với Thái hậu rằng nền gạch trơn nên người vấp, xin người miễn tộ",
+    "Thần thiếp khẽ cúi xuống giúp thái giám nhặt mảnh vỡ để người khỏi bị cắt tay.",
+    "Thần thiếp đứng yên theo phép, không tự tiện tiến lên trước mặt Thái hậu."
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Thần thiếp thưa với Thái hậu rằng nền gạch trơn nên người vấp, xin người miễn tộ": 1
+   },
+   "n": 1
+  }
+ ],
+ "t": {
+  "total": 30643
+ }
+}

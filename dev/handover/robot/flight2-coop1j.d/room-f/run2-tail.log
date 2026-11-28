@@ -1,0 +1,30 @@
+DEAD BUTTON #kveil «Mệnh truyệnViệc nhờSổ ghiCon gái Tể tướng 0/16Con » cover div#mb.body
+DEAD BUTTON #kveil «Mệnh truyện» cover span.kptitle in #modal
+DEAD BUTTON #kveil «Việc nhờ» cover div#mb.body
+DEAD BUTTON #kveil «Sổ ghi» cover div#mb.body
+DEAD BUTTON #kveil «Con gái Tể tướng 0/16» cover span.kft in #mb
+DEAD BUTTON #kveil «Con gái Đại tướng quân 0/16» cover span.kft in #mb
+BOARD co 5 moves 9/10 raw 10.00 (13 s, area 0, drag 0, hold 0, btn 0, sens)
+CP buổi 300 year 8 save 0 chars
+CP buổi 1071 year 8 save 0 chars
+BOARD dauho 6 moves 10/10 raw 9.50 (15 s, area 0, drag 6, hold 0, btn 0, sens)
+STATUS coop-rt-flight2-coop1j-f-guest-k1 · buổi 324 · year 8 · rank 0 · bugs 2 · stuck 0 · dead buttons 0
+STATUS coop-rt-flight2-coop1j-f-host-k1 · buổi 1092 · year 8 · rank 0 · bugs 8 · stuck 0 · dead buttons 11
+BOARD hat 19 moves 3/10 raw 3.84 (23 s, area 0, drag 0, hold 19, btn 0, sens)
+BUG game two-tap plaque «Giao việc phòng bị · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)
+BOARD hat 1 moves 0/10 raw 0.37 (24 s, area 0, drag 0, hold 1, btn 0, sens)
+CP buổi 350 year 8 save 0 chars
+CP buổi 1121 year 8 save 0 chars
+BOARD hat 4 moves 2/10 raw 1.18 (19 s, area 0, drag 0, hold 4, btn 0, sens)
+BOARD hat 4 moves 2/10 raw 1.07 (22 s, area 0, drag 0, hold 4, btn 0, sens)
+BOARD mua 2 moves 0/10 raw 0.00 (41 s, area 0, drag 0, hold 0, btn 0, sens)
+BOARD mua 13 moves 4/10 raw 3.37 (50 s, area 0, drag 0, hold 0, btn 0, sens)
+BUG harness picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Hôm nay mặt mộc») → tapped «Y phục»
+BOARD mua 1 moves 1/10 raw 0.00 (52 s, area 0, drag 0, hold 0, btn 0, sens)
+CP buổi 400 year 9 save 0 chars
+CP buổi 1171 year 9 save 0 chars
+BOARD hat 5 moves 4/10 raw 1.81 (22 s, area 0, drag 0, hold 5, btn 0, sens)
+BOARD hat 4 moves 5/10 raw 2.08 (22 s, area 0, drag 0, hold 4, btn 0, sens)
+STATUS coop-rt-flight2-coop1j-f-guest-k1 · buổi 408 · year 9 · rank 0 · bugs 3 · stuck 0 · dead buttons 0
+STATUS coop-rt-flight2-coop1j-f-host-k1 · buổi 1177 · year 9 · rank 0 · bugs 9 · stuck 0 · dead buttons 11
+BOARD dan 18 moves 3/10 raw 5.60 (21 s, area 0, drag 0, hold 0, btn 0, sens)

@@ -1,0 +1,416 @@
+{
+ "run": {
+  "tag": "flight2-coop1j-f",
+  "url": "http://127.0.0.1:8892/",
+  "harness": "realtap",
+  "args": {
+   "host": "ipad",
+   "guest": "fold",
+   "kiep": "50",
+   "seed": "2026112574",
+   "tag": "flight2-coop1j-f",
+   "pin": "1",
+   "trueReload": "1"
+  },
+  "at": "2026-11-28T09:12:26.516Z"
+ },
+ "pairs": [
+  {
+   "job": {
+    "id": "coop-rt-flight2-coop1j-f",
+    "kiep": 50,
+    "seed": 2026112574
+   },
+   "lives": [
+    {
+     "seat": "guest",
+     "dev": "fold",
+     "kiep": 1,
+     "extra": false,
+     "room": "G3GT",
+     "life": {
+      "id": "Ban hoa",
+      "type": "end",
+      "fate": "Bị ban hoa, xuất cung",
+      "death": false,
+      "age": 19,
+      "year": 1,
+      "rank": 1,
+      "card": [
+       "",
+       "",
+       "",
+       ""
+      ],
+      "duringArea": false,
+      "lastTaps": [
+       "AREA 378,538",
+       "SKIP TAP .kscn «» tap",
+       "AREA 378,538",
+       "SKIP TAP .kscn «» tap",
+       "AREA 378,538",
+       "SKIP TAP .kscn «» tap",
+       "AREA 378,538",
+       "SKIP TAP .kscn «» tap",
+       ".dlg «Điện tuyển» «Quỳ xuống thỉnh an»",
+       ".dlg «Thái hậu» «Con sẽ giữ đúng lời hứa với họ, hẹn thưởng thì thư»",
+       ".dlg «Hoàng thượng» «Cúi đầu chờ xét»",
+       ".dlg «Thái hậu» «Thần thiếp đỡ nàng ta nằm xuống nơi thoáng gió, nớ»"
+      ]
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "f33a0d21",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 57,
+        "lvl": 1,
+        "layer": "#modal",
+        "title": "Đợi hảo hữu chọn thân phận",
+        "skipped": "co-op lobby: wait for the friend, never «Lui»"
+       },
+       {
+        "at": 192,
+        "lvl": 3,
+        "layer": "#kveil",
+        "title": ""
+       }
+      ],
+      "slice": null,
+      "mgBackN": 0,
+      "mgBackQuitN": 0,
+      "builds": [
+       {
+        "s": "166bd0a3",
+        "b": "ab73feec1114",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "166bd0a3",
+       "b": "ab73feec1114",
+       "t": "2026-11-28T07:32Z",
+       "at": "2026-11-28T09:12:31.214Z"
+      },
+      "pinUrl": "http://127.0.0.1:8892/",
+      "build": {
+       "s": "166bd0a3",
+       "b": "ab73feec1114",
+       "t": "2026-11-28T07:32Z"
+      },
+      "areaTaps": 123,
+      "typed": 1,
+      "consoleErrN": 197,
+      "ident": {
+       "name": "Cố Kính Nghi",
+       "org": "Cung nữ được sủng hạnh",
+       "born": -18,
+       "at": 1
+      },
+      "dlgClose": 1,
+      "skipLayerTaps": 41,
+      "bareCovered": 6,
+      "bareCoveredBy": {
+       "div.kscn-veil over button.tok.fig.bob": 4,
+       "div.kscn-veil over img#mefig.j59sz": 1,
+       "div.kscn-veil over button.k3r.kasr": 1
+      },
+      "twoTap": {
+       "hand": 11,
+       "plaque": 0,
+       "chosen": 8,
+       "liftOnly": 0,
+       "chipFail": 0,
+       "oneTap": 2,
+       "noLift": 1
+      },
+      "infoTaps": 7,
+      "kresTaps": 5,
+      "oneTapLog": [
+       "1 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ·  frame changed",
+       "1 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ·  frame changed"
+      ],
+      "dlgScroll": 1,
+      "scrolls": 1,
+      "mgReady": 1,
+      "peerRejoin": 1,
+      "taps": 87
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "game|two-tap hand «Trò chuyện với Tề Nghê ThườngTốn1 khắcĐư»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "type": "game",
+       "msg": "two-tap hand «Trò chuyện với Tề Nghê ThườngTốn1 khắcĐư»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "n": 1,
+       "at": 164,
+       "screen": ".dlg «Tây sở»",
+       "S": "34140:2053527429",
+       "frame": "VIỆC Tây sở Ngày thứ nhất — Nhập cung · Buổi chiều · còn tám khắc Ở Tây sở lúc này có Tề Nghê Thường, hai vị tú nữ. Làm quen với tú nữ Tốn1 khắc Trò chuyện với Tề Nghê Thường Tốn1 khắc Ra Dư đồ Tốnkhô"
+      },
+      {
+       "k": "coop|friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "type": "coop",
+       "msg": "friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "n": 1,
+       "at": 192
+      }
+     ],
+     "dead": [],
+     "buoi": 1,
+     "saves": []
+    },
+    {
+     "seat": "guest",
+     "dev": "fold",
+     "kiep": 2,
+     "extra": false,
+     "room": "G3GT",
+     "life": {
+      "id": "Ban hoa",
+      "type": "end",
+      "fate": "Bị ban hoa, xuất cung",
+      "death": false,
+      "age": 20,
+      "year": 1,
+      "rank": 1,
+      "card": [
+       "",
+       "",
+       "",
+       ""
+      ],
+      "duringArea": false,
+      "lastTaps": [
+       "AREA 378,538",
+       "SKIP TAP .kscn «» tap",
+       "AREA 378,538",
+       "SKIP TAP .kscn «» tap",
+       "AREA 378,538",
+       "SKIP TAP .kscn «» tap",
+       "AREA 378,538",
+       "SKIP TAP .kscn «» tap",
+       ".dlg «Điện tuyển» «Quỳ xuống thỉnh an»",
+       ".dlg «Thái hậu» «Con đi chùa để cầu cho cha mẹ bình an, sống lâu.»",
+       ".dlg «Hoàng thượng» «Cúi đầu chờ xét»",
+       ".dlg «Thái hậu» «Thần thiếp gọi nhũ mẫu của đứa nhỏ đến, vì việc ch»"
+      ]
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "f33a0d21",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 41,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       }
+      ],
+      "slice": null,
+      "mgBackN": 0,
+      "mgBackQuitN": 0,
+      "builds": [
+       {
+        "s": "166bd0a3",
+        "b": "ab73feec1114",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "166bd0a3",
+       "b": "ab73feec1114",
+       "t": "2026-11-28T07:32Z",
+       "at": "2026-11-28T09:17:36.734Z"
+      },
+      "pinUrl": "http://127.0.0.1:8892/",
+      "build": {
+       "s": "166bd0a3",
+       "b": "ab73feec1114",
+       "t": "2026-11-28T07:32Z"
+      },
+      "areaTaps": 62,
+      "bareCovered": 12,
+      "bareCoveredBy": {
+       "div.kscn-veil over img#mefig.j59sz": 1,
+       "div.kscn-veil over button.card.kcard.ka": 1,
+       "div.kscn-veil over button.pct": 2,
+       "div.kscn-veil over button.tok.fig.bob": 1,
+       "top changed div.kscn-veil → div#kveil.kscrv": 1,
+       "top changed div#kveil.kscrv → div.kscn-veil": 1,
+       "top changed div.kscn-veil → span.kft": 1,
+       "not on the layer scanned": 4
+      },
+      "consoleErrN": 65,
+      "ident": {
+       "name": "Bành Kính Nghi",
+       "org": "Cung nữ được sủng hạnh",
+       "born": -19,
+       "at": 0
+      },
+      "skipCoverTaps": 1,
+      "skipLayerTaps": 27,
+      "peerRejoin": 1,
+      "twoTap": {
+       "hand": 10,
+       "plaque": 0,
+       "chosen": 9,
+       "liftOnly": 0,
+       "chipFail": 0,
+       "oneTap": 1
+      },
+      "infoTaps": 12,
+      "kresTaps": 12,
+      "oneTapLog": [
+       "0 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ·  frame changed"
+      ],
+      "dlgScroll": 2,
+      "scrolls": 2,
+      "mgReady": 1,
+      "dlgClose": 3,
+      "taps": 84
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "coop|friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "type": "coop",
+       "msg": "friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "n": 1,
+       "at": 41
+      }
+     ],
+     "dead": [],
+     "buoi": 0,
+     "saves": []
+    },
+    {
+     "seat": "guest",
+     "dev": "fold",
+     "kiep": 3,
+     "extra": false,
+     "room": "G3GT",
+     "life": {
+      "id": "Ban hoa",
+      "type": "end",
+      "fate": "Bị ban hoa, xuất cung",
+      "death": false,
+      "age": 20,
+      "year": 1,
+      "rank": 1,
+      "card": [
+       "",
+       "",
+       "",
+       ""
+      ],
+      "duringArea": false,
+      "lastTaps": [
+       "AREA 489,327",
+       "AREA 513,505",
+       "AREA 338,525",
+       "AREA 600,572",
+       "AREA 513,751",
+       "AREA 125,395",
+       "AREA 136,503",
+       ".dlg «Duyên cung lỡ hẹn» «Chuyển kiếp»",
+       "#kroul «unstick Bỏ qua»",
+       "title (unstick reload) «cùng hảo hữu»",
+       "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»",
+       ".dlg «Thái hậu» «Thần thiếp thưa với Thái hậu rằng nền gạch trơn nê»"
+      ]
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "f33a0d21",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 21,
+        "lvl": 3,
+        "layer": "#kroul",
+        "title": ""
+       }
+      ],
+      "slice": null,
+      "mgBackN": 0,
+      "mgBackQuitN": 0,
+      "builds": [
+       {
+        "s": "166bd0a3",
+        "b": "ab73feec1114",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "166bd0a3",
+       "b": "ab73feec1114",
+       "t": "2026-11-28T07:32Z",
+       "at": "2026-11-28T09:21:20.479Z"
+      },
+      "pinUrl": "http://127.0.0.1:8892/",
+      "build": {
+       "s": "166bd0a3",
+       "b": "ab73feec1114",
+       "t": "2026-11-28T07:32Z"
+      },
+      "areaTaps": 31,
+      "bareCovered": 7,
+      "bareCoveredBy": {
+       "div.kscn-veil over button.card.kcard.ka": 4,
+       "div.kscn-veil over img#mefig.j59sz.kfxon": 3
+      },
+      "peerRejoin": 1,
+      "ident": {
+       "name": "Bành Kính Nghi",
+       "org": "Cung nữ được sủng hạnh",
+       "born": -19,
+       "at": 0
+      },
+      "taps": 5
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "coop|friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "type": "coop",
+       "msg": "friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "n": 1,
+       "at": 21
+      }
+     ],
+     "dead": [],
+     "buoi": 0,
+     "saves": []
+    }
+   ],
+   "partial": true,
+   "bugs": [
+    {
+     "type": "coop",
+     "msg": "rebirth guest: no end card, title path",
+     "at": "2026-11-28T09:17:36.720Z"
+    },
+    {
+     "type": "coop",
+     "msg": "rebirth guest: no end card, title path",
+     "at": "2026-11-28T09:21:20.468Z"
+    }
+   ]
+  }
+ ]
+}

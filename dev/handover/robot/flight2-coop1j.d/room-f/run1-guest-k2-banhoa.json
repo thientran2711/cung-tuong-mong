@@ -1,0 +1,1652 @@
+{
+ "job": {
+  "id": "coop-rt-flight2-coop1j-f-guest-k2",
+  "origin": null,
+  "road": null,
+  "pick": null,
+  "bot": "sens",
+  "seed": 20261125942,
+  "dev": "fold",
+  "url": "http://127.0.0.1:8892/"
+ },
+ "harness": {
+  "kind": "realtap",
+  "sha": "f33a0d21",
+  "realtap": true,
+  "jsClicks": 0,
+  "deadButtons": 0,
+  "cap": null,
+  "stuck": 0,
+  "unstick": [
+   {
+    "at": 41,
+    "lvl": 3,
+    "layer": "#coopfz",
+    "title": ""
+   }
+  ],
+  "slice": null,
+  "mgBackN": 0,
+  "mgBackQuitN": 0,
+  "builds": [
+   {
+    "s": "166bd0a3",
+    "b": "ab73feec1114",
+    "where": "start"
+   }
+  ],
+  "build0": {
+   "s": "166bd0a3",
+   "b": "ab73feec1114",
+   "t": "2026-11-28T07:32Z",
+   "at": "2026-11-28T09:17:36.734Z"
+  },
+  "pinUrl": "http://127.0.0.1:8892/",
+  "build": {
+   "s": "166bd0a3",
+   "b": "ab73feec1114",
+   "t": "2026-11-28T07:32Z"
+  },
+  "areaTaps": 62,
+  "bareCovered": 12,
+  "bareCoveredBy": {
+   "div.kscn-veil over img#mefig.j59sz": 1,
+   "div.kscn-veil over button.card.kcard.ka": 1,
+   "div.kscn-veil over button.pct": 2,
+   "div.kscn-veil over button.tok.fig.bob": 1,
+   "top changed div.kscn-veil → div#kveil.kscrv": 1,
+   "top changed div#kveil.kscrv → div.kscn-veil": 1,
+   "top changed div.kscn-veil → span.kft": 1,
+   "not on the layer scanned": 4
+  },
+  "consoleErrN": 65,
+  "ident": {
+   "name": "Bành Kính Nghi",
+   "org": "Cung nữ được sủng hạnh",
+   "born": -19,
+   "at": 0
+  },
+  "skipCoverTaps": 1,
+  "skipLayerTaps": 27,
+  "peerRejoin": 1,
+  "twoTap": {
+   "hand": 10,
+   "plaque": 0,
+   "chosen": 9,
+   "liftOnly": 0,
+   "chipFail": 0,
+   "oneTap": 1
+  },
+  "infoTaps": 12,
+  "kresTaps": 12,
+  "oneTapLog": [
+   "0 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ·  frame changed"
+  ],
+  "dlgScroll": 2,
+  "scrolls": 2,
+  "mgReady": 1,
+  "dlgClose": 3,
+  "taps": 84
+ },
+ "life": {
+  "id": "Ban hoa",
+  "type": "end",
+  "fate": "Bị ban hoa, xuất cung",
+  "death": false,
+  "age": 20,
+  "year": 1,
+  "rank": 1,
+  "card": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "duringArea": false,
+  "lastTaps": [
+   "AREA 378,538",
+   "SKIP TAP .kscn «» tap",
+   "AREA 378,538",
+   "SKIP TAP .kscn «» tap",
+   "AREA 378,538",
+   "SKIP TAP .kscn «» tap",
+   "AREA 378,538",
+   "SKIP TAP .kscn «» tap",
+   ".dlg «Điện tuyển» «Quỳ xuống thỉnh an»",
+   ".dlg «Thái hậu» «Con đi chùa để cầu cho cha mẹ bình an, sống lâu.»",
+   ".dlg «Hoàng thượng» «Cúi đầu chờ xét»",
+   ".dlg «Thái hậu» «Thần thiếp gọi nhũ mẫu của đứa nhỏ đến, vì việc ch»"
+  ]
+ },
+ "exitPick": null,
+ "bugs": [
+  {
+   "k": "coop|friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+   "type": "coop",
+   "msg": "friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+   "n": 1,
+   "at": 41
+  }
+ ],
+ "dead": [],
+ "saves": [],
+ "buoi": 0,
+ "steps": 169,
+ "status": [],
+ "_loopAt": 1795857589359,
+ "_bootFirst": 1,
+ "_scr": "#kveil «»",
+ "_snapAt": 1795857578094,
+ "trace": [
+  [
+   3,
+   "AREA 495,722"
+  ],
+  [
+   3,
+   "AREA 291,793"
+  ],
+  [
+   3,
+   "AREA 625,800"
+  ],
+  [
+   4,
+   "AREA 229,776"
+  ],
+  [
+   4,
+   "AREA 589,475"
+  ],
+  [
+   5,
+   "AREA 243,472"
+  ],
+  [
+   5,
+   "AREA 152,557"
+  ],
+  [
+   6,
+   "AREA 365,800"
+  ],
+  [
+   6,
+   "AREA 325,750"
+  ],
+  [
+   6,
+   "AREA 423,625"
+  ],
+  [
+   7,
+   "AREA 516,740"
+  ],
+  [
+   7,
+   "AREA 139,661"
+  ],
+  [
+   8,
+   "AREA 487,649"
+  ],
+  [
+   8,
+   "AREA 159,412"
+  ],
+  [
+   9,
+   "AREA 549,511"
+  ],
+  [
+   9,
+   "AREA 491,379"
+  ],
+  [
+   10,
+   "AREA 412,621"
+  ],
+  [
+   10,
+   "AREA 312,725"
+  ],
+  [
+   11,
+   "AREA 161,361"
+  ],
+  [
+   11,
+   "AREA 293,406"
+  ],
+  [
+   11,
+   "AREA 595,352"
+  ],
+  [
+   12,
+   "AREA 578,512"
+  ],
+  [
+   12,
+   "AREA 484,336"
+  ],
+  [
+   13,
+   "AREA 172,723"
+  ],
+  [
+   13,
+   "AREA 420,570"
+  ],
+  [
+   14,
+   "AREA 451,358"
+  ],
+  [
+   14,
+   "AREA 359,393"
+  ],
+  [
+   15,
+   "AREA 228,298"
+  ],
+  [
+   15,
+   "AREA 420,428"
+  ],
+  [
+   16,
+   "AREA 431,578"
+  ],
+  [
+   17,
+   "AREA 628,299"
+  ],
+  [
+   18,
+   ".dlg «Duyên cung lỡ hẹn» «Chuyển kiếp»"
+  ],
+  [
+   20,
+   "#kroul «Tiếp»"
+  ],
+  [
+   21,
+   "#kroul «Bỏ qua»"
+  ],
+  [
+   23,
+   "AREA 378,500"
+  ],
+  [
+   23,
+   "SKIP TAP #kdaytc «» tap"
+  ],
+  [
+   24,
+   ".dlg «Thân phận kiếp này» «Nhận thân phậnTốnkhôngĐượcbắt đầu kiếp này»"
+  ],
+  [
+   26,
+   ".dlg «Tiền truyện · Cung nữ được sủng hạnh · 1/4» «Tiếp theo»"
+  ],
+  [
+   27,
+   ".dlg «Tiền truyện · Cung nữ được sủng hạnh · 2/4» «Tiếp theo»"
+  ],
+  [
+   28,
+   ".dlg «Tiền truyện · Cung nữ được sủng hạnh · 3/4» «Tiếp theo»"
+  ],
+  [
+   28,
+   ".dlg «Tiền truyện · Cung nữ được sủng hạnh · 3/4» «Tiếp theo»"
+  ],
+  [
+   28,
+   ".dlg «Tiền truyện · Cung nữ được sủng hạnh · 4/4» «Vào cung»"
+  ],
+  [
+   29,
+   "AREA 378,500"
+  ],
+  [
+   29,
+   "SKIP TAP .kmov «» tap"
+  ],
+  [
+   30,
+   ".kmov «Tiếp theo»"
+  ],
+  [
+   32,
+   ".dlg «Ngày thứ nhất — Nhập cung» «Theo thái giám vào cửa việnTốn2 khắcĐượcvào Dưỡng »"
+  ],
+  [
+   33,
+   "AREA 378,538"
+  ],
+  [
+   33,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   34,
+   "AREA 378,538"
+  ],
+  [
+   34,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   35,
+   "AREA 378,538"
+  ],
+  [
+   35,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   36,
+   "AREA 378,538"
+  ],
+  [
+   36,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   37,
+   "AREA 378,538"
+  ],
+  [
+   37,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   38,
+   "AREA 378,538"
+  ],
+  [
+   38,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   39,
+   "AREA 378,538"
+  ],
+  [
+   39,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   40,
+   "AREA 378,538"
+  ],
+  [
+   40,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   43,
+   "title (unstick reload) «cùng hảo hữu»"
+  ],
+  [
+   44,
+   "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+  ],
+  [
+   49,
+   ".dlg «Dưỡng Tú viện» «Tập cho thuộc rồi thôiTốn2 khắcĐượcĐức +Gợi ýĐức +»"
+  ],
+  [
+   49,
+   ".dlg «Dưỡng Tú viện» «Tập cho thuộc rồi thôiTốn2 khắcĐượcĐức + › ✓»"
+  ],
+  [
+   53,
+   ".dlg «Đông sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, n»"
+  ],
+  [
+   54,
+   ".dlg «Đông sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt  › ✓»"
+  ],
+  [
+   57,
+   ".dlg «Đông sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, n»"
+  ],
+  [
+   57,
+   ".dlg «Đông sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt  › ✓»"
+  ],
+  [
+   61,
+   ".dlg «Đông sở» «Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sa»"
+  ],
+  [
+   64,
+   ".mapsc «Bắc sở2 bóng ngườitốn: một khắc»"
+  ],
+  [
+   64,
+   ".dlg «Bắc sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, n»"
+  ],
+  [
+   65,
+   ".dlg «Bắc sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt  › ✓»"
+  ],
+  [
+   68,
+   ".dlg «Bắc sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, n»"
+  ],
+  [
+   68,
+   ".dlg «Bắc sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt  › ✓»"
+  ],
+  [
+   71,
+   ".dlg «Bắc sở» «Trò chuyện với Ôn Lang HoaTốn1 khắcĐượcÔn Lang Hoa»"
+  ],
+  [
+   71,
+   ".dlg «Bắc sở» «Trò chuyện với Ôn Lang HoaTốn1 khắcĐượcÔ › ✓»"
+  ],
+  [
+   72,
+   ".dlg «Bắc sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, n»"
+  ],
+  [
+   72,
+   ".dlg «Bắc sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt  › ✓»"
+  ],
+  [
+   75,
+   ".dlg «Bắc sở» «Trò chuyện với Ôn Lang HoaTốn1 khắcĐượcÔn Lang Hoa»"
+  ],
+  [
+   75,
+   ".dlg «Bắc sở» «Trò chuyện với Ôn Lang HoaTốn1 khắcĐượcÔ › ✓»"
+  ],
+  [
+   76,
+   "AREA 378,538"
+  ],
+  [
+   76,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   77,
+   "AREA 378,538"
+  ],
+  [
+   77,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   78,
+   ".dlg «Bắc sở» «Ta xoay người ngủ.TốnkhôngĐượcngười đứng xem có th»"
+  ],
+  [
+   78,
+   ".dlg «Bắc sở» «Ta xoay người ngủ.TốnkhôngĐượcngười đứng › ✓»"
+  ],
+  [
+   82,
+   ".dlg «Đêm» «NgủTốnkhôngĐượcSức +Gợi ýSức +!»"
+  ],
+  [
+   84,
+   ".dlg «Ngày thứ hai — Điện tuyển» «Dò hỏi ma ma về các vị chí tôn»"
+  ],
+  [
+   85,
+   ".dlg «Dò hỏi ma ma» «Hỏi về Thái hậu»"
+  ],
+  [
+   86,
+   ".dlg «Dò hỏi ma ma» «Giúp ma ma việc vặt cho bà vui lòng rồi mới hỏi»"
+  ],
+  [
+   88,
+   ".dlg «Ngày thứ hai — Điện tuyển» «Ngồi trước gương điểm trang»"
+  ],
+  [
+   89,
+   "#kg82 «Sẵn sàngbắt đầu chơi»"
+  ],
+  [
+   89,
+   "#kg82 «Áo gấm hoa mai»"
+  ],
+  [
+   89,
+   ".kscn «Trâm cài»"
+  ],
+  [
+   90,
+   ".kscn «Trang sức»"
+  ],
+  [
+   90,
+   ".kscn «Trang sức»"
+  ],
+  [
+   90,
+   ".kscn «Y phục»"
+  ],
+  [
+   91,
+   ".kscn «Y phục»"
+  ],
+  [
+   91,
+   ".kscn «Trâm cài»"
+  ],
+  [
+   91,
+   ".kscn «Tất cả»"
+  ],
+  [
+   91,
+   ".kscn «Y phục»"
+  ],
+  [
+   92,
+   ".kscn «Tất cả»"
+  ],
+  [
+   92,
+   ".kscn «Trang sức»"
+  ],
+  [
+   92,
+   ".kscn «Y phục»"
+  ],
+  [
+   93,
+   ".kscn «Trang sức»"
+  ],
+  [
+   93,
+   ".kscn «Tất cả»"
+  ],
+  [
+   93,
+   ".kscn «Tất cả»"
+  ],
+  [
+   93,
+   ".kscn «Quay phải»"
+  ],
+  [
+   94,
+   ".kscn «Y phục»"
+  ],
+  [
+   94,
+   ".kscn «Trâm cài»"
+  ],
+  [
+   94,
+   ".kscn «Trâm cài»"
+  ],
+  [
+   94,
+   ".kscn «Trang sức»"
+  ],
+  [
+   95,
+   ".kscn «Trâm cài»"
+  ],
+  [
+   95,
+   ".kscn «Lui»"
+  ],
+  [
+   97,
+   "#kg82 «Trang sức 0»"
+  ],
+  [
+   97,
+   "#kg82 «Áo gấm hoa mai»"
+  ],
+  [
+   97,
+   ".kscn «Lui»"
+  ],
+  [
+   99,
+   "#kg82 «Áo gấm hoa mai · Y phục»"
+  ],
+  [
+   99,
+   ".kscn «Lui»"
+  ],
+  [
+   100,
+   "#kg82 «Mặc bộ này»"
+  ],
+  [
+   101,
+   "#kg82 «Tự tay điểm trangkẻ mày, đánh phấn, chấm son»"
+  ],
+  [
+   101,
+   "#kg82 «Tự tay điểm trangkẻ mày, đánh phấn, chấm son»"
+  ],
+  [
+   102,
+   "#kg82 «Kẻ xong»"
+  ],
+  [
+   102,
+   "#kg82 «Đánh xong»"
+  ],
+  [
+   102,
+   "#kg82 «Đánh xong»"
+  ],
+  [
+   103,
+   "AREA 343,538"
+  ],
+  [
+   103,
+   "AREA 493,514"
+  ],
+  [
+   104,
+   "AREA 165,538"
+  ],
+  [
+   105,
+   "AREA 327,472"
+  ],
+  [
+   105,
+   "AREA 378,500"
+  ],
+  [
+   105,
+   "SKIP TAP .kmov «» tap"
+  ],
+  [
+   106,
+   ".kmov «Tiếp theo»"
+  ],
+  [
+   107,
+   "#kg82 «Đã hiểu»"
+  ],
+  [
+   107,
+   ".dlg «Sân chờ» «Làm quen với tú nữ»"
+  ],
+  [
+   108,
+   "AREA 378,538"
+  ],
+  [
+   108,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   109,
+   "AREA 378,538"
+  ],
+  [
+   109,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   110,
+   "AREA 378,538"
+  ],
+  [
+   110,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   111,
+   "AREA 378,538"
+  ],
+  [
+   111,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   114,
+   ".dlg «Sân chờ» «Ta mỉm cười, đứng xa.»"
+  ],
+  [
+   116,
+   ".dlg «Sân chờ» «Đứng yên giữ sức»"
+  ],
+  [
+   117,
+   ".dlg «Sân chờ» «Đứng yên giữ sức»"
+  ],
+  [
+   117,
+   ".dlg «Sân chờ» «Đứng yên giữ sức»"
+  ],
+  [
+   118,
+   ".dlg «Sân chờ» «Đứng yên giữ sức»"
+  ],
+  [
+   119,
+   "AREA 378,538"
+  ],
+  [
+   119,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   120,
+   "AREA 378,538"
+  ],
+  [
+   120,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   121,
+   "AREA 378,538"
+  ],
+  [
+   121,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   122,
+   "AREA 378,538"
+  ],
+  [
+   122,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   123,
+   "AREA 378,538"
+  ],
+  [
+   123,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   124,
+   "AREA 378,538"
+  ],
+  [
+   124,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   125,
+   "AREA 378,538"
+  ],
+  [
+   125,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   125,
+   "AREA 378,538"
+  ],
+  [
+   125,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   126,
+   "AREA 378,538"
+  ],
+  [
+   126,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   127,
+   "AREA 378,538"
+  ],
+  [
+   127,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   129,
+   ".dlg «Điện tuyển» «Quỳ xuống thỉnh an»"
+  ],
+  [
+   129,
+   ".dlg «Thái hậu» «Con đi chùa để cầu cho cha mẹ bình an, sống lâu.»"
+  ],
+  [
+   129,
+   ".dlg «Hoàng thượng» «Cúi đầu chờ xét»"
+  ],
+  [
+   132,
+   ".dlg «Thái hậu» «Thần thiếp gọi nhũ mẫu của đứa nhỏ đến, vì việc ch»"
+  ]
+ ],
+ "_unsFail": {
+  ".dlg|Duyên cung lỡ hẹn": {},
+  ".dlg|Thân phận kiếp này": {},
+  ".dlg|Tiền truyện · Cung nữ được sủng hạnh · #/#": {},
+  ".dlg|Ngày thứ nhất — Nhập cung": {},
+  "#coopfz|": {},
+  ".dlg|Dưỡng Tú viện": {},
+  ".dlg|Đông sở": {},
+  ".mapsc|": {},
+  ".dlg|Bắc sở": {},
+  ".dlg|Đêm": {},
+  ".dlg|Ngày thứ hai — Điện tuyển": {},
+  ".dlg|Dò hỏi ma ma": {},
+  "#kg82|": {},
+  ".kmov|": {},
+  ".dlg|Sân chờ": {},
+  ".dlg|Điện tuyển": {},
+  ".dlg|Thái hậu": {},
+  ".dlg|Hoàng thượng": {}
+ },
+ "_lastOpen": "Thần thiếp gọi nhũ mẫu của đứa nhỏ đến, ",
+ "_lastOpenScr": ".dlg «Thái hậu»",
+ "_started": true,
+ "_ckAt": 1795857475434,
+ "_ckB": 0,
+ "rss": [
+  {
+   "buoi": 0,
+   "y": 1,
+   "totalMB": 3544,
+   "rendererMB": 1116,
+   "heapMB": 111,
+   "dom": 2595,
+   "q": 1,
+   "lsK": 20
+  }
+ ],
+ "promo": {
+  "raw": 0,
+  "real": 0,
+  "picked": 0,
+  "by": {}
+ },
+ "_trB": 28,
+ "consoleErr": [
+  {
+   "at": 19,
+   "buoi": 0,
+   "t": "Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/kinh-su-phong-xuan-sang.webp"
+  },
+  {
+   "at": 21,
+   "buoi": 0,
+   "t": "Failed to load resource: the server responded with a status of 404 (File not found) — /%23n"
+  }
+ ],
+ "_momSeen": [
+  "#klife|",
+  "#kroul|",
+  "#kdaytc|",
+  ".dlg|Thân phận kiếp này",
+  "#kveil|",
+  ".dlg|Tiền truyện · Cung nữ được sủng hạnh · #",
+  ".kmov|",
+  ".dlg|Ngày thứ nhất — Nhập cung",
+  ".kscn|",
+  ".dlg|Dưỡng Tú viện",
+  "page|Dưỡng Tú viện · Đông sở · Ở đây có # ngư",
+  ".dlg|Đông sở",
+  ".mapsc|",
+  ".dlg|Bắc sở",
+  "page|Dưỡng Tú viện · Bắc sở · Ở đây có # ngườ",
+  ".dlg|Đêm",
+  ".dlg|Ngày thứ hai — Điện tuyển",
+  ".dlg|Dò hỏi ma ma",
+  "#kg82|",
+  ".dlg|Sân chờ",
+  "page|Dưỡng Tú viện · Tiền sảnh · Ở đây có # n",
+  ".dlg|Điện tuyển",
+  ".dlg|Thái hậu",
+  ".dlg|Hoàng thượng"
+ ],
+ "_momRank": 1,
+ "_kipG": {},
+ "_kipOpen": null,
+ "_tsW": {
+  "ts|#kdaytc|": {
+   "n": 1,
+   "t": 1795857478969,
+   "last": 1795857478969
+  },
+  "ts|.kmov|": {
+   "n": 1,
+   "t": 1795857562021,
+   "last": 1795857562021
+  },
+  "ts|.kscn|": {
+   "n": 14,
+   "t": 1795857564604,
+   "last": 1795857583988
+  }
+ },
+ "_scrW": {
+  ".mapsc||378,537": {
+   "left": 100,
+   "n": 1
+  },
+  "#kg82||378,500": {
+   "left": 93,
+   "n": 1
+  }
+ },
+ "choicePts": [
+  {
+   "k": ".dlg|Thân phận kiếp này|Dung mạo 25/Dung mạo 26/Dung mạo 27/Dung mạo 28/Dung mạo 29/Dung mạo 30/Nhận thân phậnTốnkhôngĐượcbắt đầu kiếp này",
+   "screen": ".dlg «Thân phận kiếp này»",
+   "opts": [
+    "Dung mạo 25",
+    "Dung mạo 26",
+    "Dung mạo 27",
+    "Dung mạo 28",
+    "Dung mạo 29",
+    "Dung mạo 30",
+    "Nhận thân phậnTốnkhôngĐượcbắt đầu kiếp này"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Nhận thân phậnTốnkhôngĐượcbắt đầu kiếp này": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Dưỡng Tú viện|Tập cho thuộc rồi thôiTốn2 khắcĐượcĐức +Gợi ýĐức +!/Tập qua loa, để sức cho ngày maiTốn1 khắcĐượcSức +Mấtma ma không vừa ý taGợi ýSứ/Tập thật kỹ từng bước, từng lạyTốn3 khắcĐượcGiáo tập ma ma để ý tới ta hơn, có k",
+   "screen": ".dlg «Dưỡng Tú viện»",
+   "opts": [
+    "Tập thật kỹ từng bước, từng lạyTốn3 khắcĐượcGiáo tập ma ma để ý tới ta hơn, có k",
+    "Tập cho thuộc rồi thôiTốn2 khắcĐượcĐức +Gợi ýĐức +!",
+    "Tập qua loa, để sức cho ngày maiTốn1 khắcĐượcSức +Mấtma ma không vừa ý taGợi ýSứ"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Tập cho thuộc rồi thôiTốn2 khắcĐượcĐức +Gợi ýĐức +!": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Đông sở|Dò hỏi ma ma về các vị chí tônTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ých/Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi/Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức +!/Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối, không phải chờGợi ýtới ngay b/Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở b",
+   "screen": ".dlg «Đông sở»",
+   "opts": [
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi",
+    "Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở b",
+    "Dò hỏi ma ma về các vị chí tônTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ých",
+    "Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức +!",
+    "Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối, không phải chờGợi ýtới ngay b"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Đông sở|Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi/Trò chuyện với Thôi Hải LanTốn1 khắcĐượcThôi Hải Lan thân với ta hơnGợi ýThôi Hả",
+   "screen": ".dlg «Đông sở»",
+   "opts": [
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi",
+    "Trò chuyện với Thôi Hải LanTốn1 khắcĐượcThôi Hải Lan thân với ta hơnGợi ýThôi Hả"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Đông sở|Dò hỏi ma ma về các vị chí tônTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ých/Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi/Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức +!/Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở b/Trò chuyện với Thôi Hải LanTốn1 khắcĐượcThôi Hải Lan thân với ta hơnGợi ýThôi Hả/Trò chuyện với Tần Yên NhiênTốn1 khắcĐượcTần Yên Nhiên thân với ta hơnGợi ýTần Y",
+   "screen": ".dlg «Đông sở»",
+   "opts": [
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi",
+    "Trò chuyện với Thôi Hải LanTốn1 khắcĐượcThôi Hải Lan thân với ta hơnGợi ýThôi Hả",
+    "Trò chuyện với Tần Yên NhiênTốn1 khắcĐượcTần Yên Nhiên thân với ta hơnGợi ýTần Y",
+    "Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở b",
+    "Dò hỏi ma ma về các vị chí tônTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ých",
+    "Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức +!"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở b": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".mapsc||Buổi sáng, còn 4 khắc/Bạc120Sức90/100/Bắc sở2 bóng người/Bắc sở2 bóng ngườitốn: một khắc/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Chưa điểm trang/Cung nhân · chạm để mở danh sách/Có thaiThấp/Dư đồ/Giao tình/Hoàng tự/Hành sự/Hậu cung/Lật thẻVừa/Lịch tháng/Mệnh truyện/Mục tiêu chương (có mới)/Nguy hiểm chung0/Quẻ Trung (Giao thiệp)/Sắc83Tài53Tâm cơ13Đức31Danh14Sủng28/Số lần ân thưởng0/Tai mắt0/Thư từ/Tiền sảnh3 bóng người/Tiền sảnh3 bóng ngườitốn: một khắc/Tài nghệ/Tâm trạngBình thản+8/Tây sở3 bóng người/Tây sở3 bóng ngườitốn: một khắc/Tư trang/Về Dư đồ/Xem bản thân/Xét phẩmthiếu 3/hoa đào bay/Ân tình (đêm)0/Đông sở4 bóng người/‹ Dư đồDưỡng Tú viện · ta đang ở Đông sở · còn mười khắc Đông sở4 bóng ngườiTây ",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc83Tài53Tâm cơ13Đức31Danh14Sủng28",
+    "Bạc120Sức90/100",
+    "Buổi sáng, còn 4 khắc",
+    "Chưa điểm trang",
+    "hoa đào bay",
+    "Quẻ Trung (Giao thiệp)",
+    "Tâm trạngBình thản+8",
+    "‹ Dư đồDưỡng Tú viện · ta đang ở Đông sở · còn mười khắc Đông sở4 bóng ngườiTây ",
+    "Tây sở3 bóng người",
+    "Bắc sở2 bóng người",
+    "Tiền sảnh3 bóng người",
+    "Đông sở4 bóng người",
+    "Tây sở3 bóng ngườitốn: một khắc",
+    "Bắc sở2 bóng ngườitốn: một khắc",
+    "Tiền sảnh3 bóng ngườitốn: một khắc",
+    "Về Dư đồ",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương (có mới)",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiThấp",
+    "Lật thẻVừa",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 3",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Bắc sở2 bóng ngườitốn: một khắc": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Bắc sở|Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi/Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở b",
+   "screen": ".dlg «Bắc sở»",
+   "opts": [
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi",
+    "Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở b"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Bắc sở|Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi/Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở b/Trò chuyện với Đổng Ngưng SươngTốn1 khắcĐượcĐổng Ngưng Sương thân với ta hơnGợi ",
+   "screen": ".dlg «Bắc sở»",
+   "opts": [
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi",
+    "Trò chuyện với Đổng Ngưng SươngTốn1 khắcĐượcĐổng Ngưng Sương thân với ta hơnGợi ",
+    "Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở b"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Bắc sở|Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi/Trò chuyện với Ôn Lang HoaTốn1 khắcĐượcÔn Lang Hoa thân với ta hơnGợi ýÔn Lang H/Trò chuyện với Đổng Ngưng SươngTốn1 khắcĐượcĐổng Ngưng Sương thân với ta hơnGợi ",
+   "screen": ".dlg «Bắc sở»",
+   "opts": [
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi",
+    "Trò chuyện với Ôn Lang HoaTốn1 khắcĐượcÔn Lang Hoa thân với ta hơnGợi ýÔn Lang H",
+    "Trò chuyện với Đổng Ngưng SươngTốn1 khắcĐượcĐổng Ngưng Sương thân với ta hơnGợi "
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Trò chuyện với Ôn Lang HoaTốn1 khắcĐượcÔn Lang Hoa thân với ta hơnGợi ýÔn Lang H": 1,
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi": 1
+   },
+   "n": 2
+  },
+  {
+   "k": ".dlg|Bắc sở|Trò chuyện với Ôn Lang HoaTốn1 khắcĐượcÔn Lang Hoa thân với ta hơnGợi ýÔn Lang H/Trò chuyện với Đoan Mộc Nhã NhưTốn1 khắcĐượcĐoan Mộc Nhã Như thân với ta hơnGợi /Trò chuyện với Đổng Ngưng SươngTốn1 khắcĐượcĐổng Ngưng Sương thân với ta hơnGợi ",
+   "screen": ".dlg «Bắc sở»",
+   "opts": [
+    "Trò chuyện với Ôn Lang HoaTốn1 khắcĐượcÔn Lang Hoa thân với ta hơnGợi ýÔn Lang H",
+    "Trò chuyện với Đổng Ngưng SươngTốn1 khắcĐượcĐổng Ngưng Sương thân với ta hơnGợi ",
+    "Trò chuyện với Đoan Mộc Nhã NhưTốn1 khắcĐượcĐoan Mộc Nhã Như thân với ta hơnGợi "
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Trò chuyện với Ôn Lang HoaTốn1 khắcĐượcÔn Lang Hoa thân với ta hơnGợi ýÔn Lang H": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Bắc sở|Ta bảo: «Mở xem biết chủ, lỡ có đồ quý thì sao.»Tốn1 khắcĐượcTần Yên Nhiên có th/Ta nói: «Đồ người ta, chưa ai nhận, không nên mở.»Tốn1 khắcĐượcmột vị tú nữ có t/Ta xoay người ngủ.TốnkhôngĐượcngười đứng xem có thiện cảm với ta hơnMấtmột vị tú/Ta đề nghị báo ma ma cùng mở cho đàng hoàng.Tốn3 khắcĐượcGiáo tập ma ma có thiện",
+   "screen": ".dlg «Bắc sở»",
+   "opts": [
+    "Ta nói: «Đồ người ta, chưa ai nhận, không nên mở.»Tốn1 khắcĐượcmột vị tú nữ có t",
+    "Ta bảo: «Mở xem biết chủ, lỡ có đồ quý thì sao.»Tốn1 khắcĐượcTần Yên Nhiên có th",
+    "Ta đề nghị báo ma ma cùng mở cho đàng hoàng.Tốn3 khắcĐượcGiáo tập ma ma có thiện",
+    "Ta xoay người ngủ.TốnkhôngĐượcngười đứng xem có thiện cảm với ta hơnMấtmột vị tú"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Ta xoay người ngủ.TốnkhôngĐượcngười đứng xem có thiện cảm với ta hơnMấtmột vị tú": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Ngày thứ hai — Điện tuyển|Dò hỏi ma ma về các vị chí tôn/Ngồi trước gương điểm trang/Theo ma ma ra sân chờ, để mặt mộc",
+   "screen": ".dlg «Ngày thứ hai — Điện tuyển»",
+   "opts": [
+    "Theo ma ma ra sân chờ, để mặt mộc",
+    "Ngồi trước gương điểm trang",
+    "Dò hỏi ma ma về các vị chí tôn"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Dò hỏi ma ma về các vị chí tôn": 1,
+    "Ngồi trước gương điểm trang": 1
+   },
+   "n": 2
+  },
+  {
+   "k": ".dlg|Dò hỏi ma ma|Hỏi về Hoàng thượng/Hỏi về Thái hậu/Thôi, không hỏi nữa",
+   "screen": ".dlg «Dò hỏi ma ma»",
+   "opts": [
+    "Hỏi về Thái hậu",
+    "Hỏi về Hoàng thượng",
+    "Thôi, không hỏi nữa"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Hỏi về Thái hậu": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Dò hỏi ma ma|Cứ hỏi thẳng/Dúi bạc vào tay ma ma/Giúp ma ma việc vặt cho bà vui lòng rồi mới hỏi",
+   "screen": ".dlg «Dò hỏi ma ma»",
+   "opts": [
+    "Dúi bạc vào tay ma ma",
+    "Giúp ma ma việc vặt cho bà vui lòng rồi mới hỏi",
+    "Cứ hỏi thẳng"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Giúp ma ma việc vặt cho bà vui lòng rồi mới hỏi": 1
+   },
+   "n": 1
+  },
+  {
+   "k": "#kg82||Giữ đồ hôm quamặc như cũ/Mặc bộ này/Thoa bạc song điệp/Thoa bạc song điệp · Trâm cài/Trang sức 0/Trâm cài 1/Tất cả 3/Váy sa xanh ngọc · Y phục/Y phục 2/Áo gấm hoa mai/Áo gấm hoa mai · Y phục",
+   "screen": "#kg82 «»",
+   "opts": [
+    "Tất cả 3",
+    "Trâm cài 1",
+    "Y phục 2",
+    "Trang sức 0",
+    "Thoa bạc song điệp",
+    "Áo gấm hoa mai",
+    "Thoa bạc song điệp · Trâm cài",
+    "Áo gấm hoa mai · Y phục",
+    "Váy sa xanh ngọc · Y phục",
+    "Mặc bộ này",
+    "Giữ đồ hôm quamặc như cũ"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Áo gấm hoa mai": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".kscn||Trang sức/Trâm cài/Tất cả/Y phục",
+   "screen": ".kscn «»",
+   "opts": [
+    "Tất cả",
+    "Trâm cài",
+    "Y phục",
+    "Trang sức"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Trâm cài": 1,
+    "Trang sức": 3,
+    "Y phục": 4,
+    "Tất cả": 2
+   },
+   "n": 10
+  },
+  {
+   "k": ".kscn||Quay phải/Quay trái/Trang sức/Trâm cài/Tất cả/Y phục",
+   "screen": ".kscn «»",
+   "opts": [
+    "Tất cả",
+    "Trâm cài",
+    "Y phục",
+    "Trang sức",
+    "Quay trái",
+    "Quay phải"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Trâm cài": 1,
+    "Quay phải": 1,
+    "Y phục": 1,
+    "Trang sức": 1
+   },
+   "n": 4
+  },
+  {
+   "k": ".kscn||Trang sức/Trâm cài/Tất cả",
+   "screen": ".kscn «»",
+   "opts": [
+    "Tất cả",
+    "Trâm cài",
+    "Trang sức"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Trang sức": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".kscn||Trâm cài/Tất cả",
+   "screen": ".kscn «»",
+   "opts": [
+    "Tất cả",
+    "Trâm cài"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Tất cả": 2
+   },
+   "n": 2
+  },
+  {
+   "k": "#kg82||Giữ đồ hôm quamặc như cũ/Mặc bộ này/Thoa bạc song điệp/Thoa bạc song điệp · Trâm cài/Trang sức 0/Trâm cài 1/Tất cả 3/Y phục 2/Áo gấm hoa mai",
+   "screen": "#kg82 «»",
+   "opts": [
+    "Tất cả 3",
+    "Trâm cài 1",
+    "Y phục 2",
+    "Trang sức 0",
+    "Thoa bạc song điệp",
+    "Áo gấm hoa mai",
+    "Thoa bạc song điệp · Trâm cài",
+    "Mặc bộ này",
+    "Giữ đồ hôm quamặc như cũ"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Trang sức 0": 1
+   },
+   "n": 1
+  },
+  {
+   "k": "#kg82||Giữ đồ hôm quamặc như cũ/Mặc bộ này/Thoa bạc song điệp/Trang sức 0/Trâm cài 1/Tất cả 3/Y phục 2/Áo gấm hoa mai",
+   "screen": "#kg82 «»",
+   "opts": [
+    "Tất cả 3",
+    "Trâm cài 1",
+    "Y phục 2",
+    "Trang sức 0",
+    "Thoa bạc song điệp",
+    "Áo gấm hoa mai",
+    "Mặc bộ này",
+    "Giữ đồ hôm quamặc như cũ"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Áo gấm hoa mai": 1
+   },
+   "n": 1
+  },
+  {
+   "k": "#kg82||Giữ đồ hôm quamặc như cũ/Mặc bộ này/Thoa bạc song điệp/Trang sức 0/Trâm cài 1/Tất cả 3/Váy sa xanh ngọc · Y phục/Y phục 2/Áo gấm hoa mai/Áo gấm hoa mai · Y phục",
+   "screen": "#kg82 «»",
+   "opts": [
+    "Tất cả 3",
+    "Trâm cài 1",
+    "Y phục 2",
+    "Trang sức 0",
+    "Thoa bạc song điệp",
+    "Áo gấm hoa mai",
+    "Áo gấm hoa mai · Y phục",
+    "Váy sa xanh ngọc · Y phục",
+    "Mặc bộ này",
+    "Giữ đồ hôm quamặc như cũ"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Áo gấm hoa mai · Y phục": 1,
+    "Mặc bộ này": 1
+   },
+   "n": 2
+  },
+  {
+   "k": "#kg82||Tự tay điểm trangkẻ mày, đánh phấn, chấm son/Điểm trangĐoan trang: Có cơ · Kiều diễm: Khó lường · Khuynh thành: Mong manh/Để mặt mộc",
+   "screen": "#kg82 «»",
+   "opts": [
+    "Điểm trangĐoan trang: Có cơ · Kiều diễm: Khó lường · Khuynh thành: Mong manh",
+    "Tự tay điểm trangkẻ mày, đánh phấn, chấm son",
+    "Để mặt mộc"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Tự tay điểm trangkẻ mày, đánh phấn, chấm son": 1
+   },
+   "n": 1
+  },
+  {
+   "k": "#kg82||Sương mai/Tự tay điểm trangkẻ mày, đánh phấn, chấm son/hoa đào/hoa đào/hồng sen/hồng đào/khói/nâu trầm/tử vi/Điểm trangĐoan trang: Có cơ · Kiều diễm: Khó lường · Khuynh thành: Mong manh/Đào hoa/Để mặt mộc",
+   "screen": "#kg82 «»",
+   "opts": [
+    "Sương mai",
+    "Đào hoa",
+    "hoa đào",
+    "tử vi",
+    "hoa đào",
+    "hồng sen",
+    "hồng đào",
+    "nâu trầm",
+    "khói",
+    "Điểm trangĐoan trang: Có cơ · Kiều diễm: Khó lường · Khuynh thành: Mong manh",
+    "Tự tay điểm trangkẻ mày, đánh phấn, chấm son",
+    "Để mặt mộc"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Tự tay điểm trangkẻ mày, đánh phấn, chấm son": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Sân chờ|Làm quen với tú nữ/Đứng yên giữ sức",
+   "screen": ".dlg «Sân chờ»",
+   "opts": [
+    "Làm quen với tú nữ",
+    "Đứng yên giữ sức"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Làm quen với tú nữ": 1,
+    "Đứng yên giữ sức": 4
+   },
+   "n": 5
+  },
+  {
+   "k": ".dlg|Sân chờ|Ta cười: «Kết nghĩa nhanh, tan cũng nhanh.»/Ta mỉm cười, đứng xa./Ta nói với Thôi Hải Lan: «Quen nhanh hay chậm, lòng thành là được.»/Ta đề nghị: «Hay ta kết nghĩa cả ba?»",
+   "screen": ".dlg «Sân chờ»",
+   "opts": [
+    "Ta nói với Thôi Hải Lan: «Quen nhanh hay chậm, lòng thành là được.»",
+    "Ta cười: «Kết nghĩa nhanh, tan cũng nhanh.»",
+    "Ta đề nghị: «Hay ta kết nghĩa cả ba?»",
+    "Ta mỉm cười, đứng xa."
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Ta mỉm cười, đứng xa.": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Thái hậu|Con cầu cho Hoàng thượng và Thái hậu được khỏe mạnh, quốc thái dân an./Con cầu cho người nghèo khó có được cơm no áo ấm./Con không cầu gì cho riêng mình, chỉ thắp một nén hương để lòng yên./Con đi chùa để cầu cho cha mẹ bình an, sống lâu.",
+   "screen": ".dlg «Thái hậu»",
+   "opts": [
+    "Con cầu cho Hoàng thượng và Thái hậu được khỏe mạnh, quốc thái dân an.",
+    "Con không cầu gì cho riêng mình, chỉ thắp một nén hương để lòng yên.",
+    "Con đi chùa để cầu cho cha mẹ bình an, sống lâu.",
+    "Con cầu cho người nghèo khó có được cơm no áo ấm."
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Con đi chùa để cầu cho cha mẹ bình an, sống lâu.": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Hoàng thượng|Cúi đầu chờ xét/Pha một chén trà dâng lên",
+   "screen": ".dlg «Hoàng thượng»",
+   "opts": [
+    "Cúi đầu chờ xét",
+    "Pha một chén trà dâng lên"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Cúi đầu chờ xét": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Thái hậu|Thần thiếp cúi xuống đỡ đứa nhỏ dậy, phủi áo cho cháu rồi dắt về phía bề trên./Thần thiếp gọi nhũ mẫu của đứa nhỏ đến, vì việc chăm trẻ thuộc về người hầu của /Thần thiếp thưa với Thái hậu rằng đứa nhỏ không sao, chỉ ngã nhẹ, người đừng lo./Thần thiếp đứng yên theo phép, đợi người của bề trên đến đỡ trẻ nhỏ.",
+   "screen": ".dlg «Thái hậu»",
+   "opts": [
+    "Thần thiếp gọi nhũ mẫu của đứa nhỏ đến, vì việc chăm trẻ thuộc về người hầu của ",
+    "Thần thiếp đứng yên theo phép, đợi người của bề trên đến đỡ trẻ nhỏ.",
+    "Thần thiếp thưa với Thái hậu rằng đứa nhỏ không sao, chỉ ngã nhẹ, người đừng lo.",
+    "Thần thiếp cúi xuống đỡ đứa nhỏ dậy, phủi áo cho cháu rồi dắt về phía bề trên."
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Thần thiếp gọi nhũ mẫu của đứa nhỏ đến, vì việc chăm trẻ thuộc về người hầu của ": 1
+   },
+   "n": 1
+  }
+ ],
+ "_dress": {
+  "k": "#kg82|",
+  "put": 0,
+  "look": 0
+ },
+ "t": {
+  "total": 133464
+ }
+}
