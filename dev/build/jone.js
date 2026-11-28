@@ -39,7 +39,13 @@ const M={
  s_gh:{mode:"tier",t:[["nhẹ",/^Trò chuyện$/],["vừa",/^Biếu quà nhỏ$/]]},
  /* deck doors (DOOR.D k) */
  "hs-nghi":{mode:"tier",t:[["nhẹ",/^Nghỉ ngơi một lát$/],["vừa",/^Nghỉ ngơi dưỡng sức$/]]},
- "hs-thaiy":{mode:"tier",t:[["nhẹ",/^(Tĩnh dưỡng|Tự bốc thuốc)$/],["vừa",/^Sang Thái y viện/],["nặng",/^(Mời thái y bắt mạch|Truyền thái y)$/]]},
+ /* ILLNESS-CURE (MAIN 182): while she is ill the door is ONE matter, the cure (law 2): nhẹ rest / own medicine · vừa thuốc from Thái y viện · nặng thái y (bạc) or
+    ngự y (cầu xin, no bạc); the pulse-reading roads (no cure) stay off the tiers then — they hid the cure (the favour pick took «Mời thái y bắt mạch», read as sure) */
+ /* RV-195 (law 2 «options leading to the same kind of result are merged into one tier», MAIN 189 12:33Z «nặng 1 khắc < vừa 3»): well, the two pulse roads are
+    jthaiy's «two roads of equal weight» (the same reading; Bạc + 1 khắc vs 3 khắc + Sức) → ONE tier, both rows side by side, each its own Tốn (as the nặng cure pair) */
+ "hs-thaiy":{mode:"tier",get both(){let ill=false;try{ill=!!(S&&typeof illOf==="function"&&illOf(S))}catch(e){}return ill?["nặng"]:["vừa"]},get t(){let ill=false;try{ill=!!(S&&typeof illOf==="function"&&illOf(S))}catch(e){}
+  return ill?[["nhẹ",/^(Tĩnh dưỡng|Tự bốc thuốc)$/],["vừa",/^Sang Thái y viện xin thuốc$/],["nặng",/^(Truyền thái y|Cầu xin ngự y)$/]]
+   :[["nhẹ",/^(Tĩnh dưỡng|Tự bốc thuốc)$/],["vừa",/^(Sang Thái y viện xin bắt mạch|Mời thái y bắt mạch)$/],["nặng",/^Truyền thái y$/]]}},
  "hs-soksp":{mode:"tier",t:[["nhẹ",/^Xem lén sổ nguyệt sự$/],["vừa",/^Xem sổ nguyệt sự$/]]},
  "hs-docsach":{mode:"tier",t:[["nhẹ",/^Đọc sách giải khuây$/],["vừa",/^Đọc binh thư/]]},
  "hs-tainghe":{mode:"one",pref:"art"},
@@ -127,16 +133,26 @@ ONE.runM=runM;
 function goOne(pp,r,tier){const {p,L}=members(pp,r);if(!p)return false;const T=tier?L.filter(m=>tierOf(r,m)===tier):L;const m=pick(r,T,seedOf(r,who(p),tier));if(!m)return false;runM(r,m,T,tier);return true}
 ONE.go=goOne;
 const wordOf=o=>o>=100?"":(typeof dfWord==="function"?dfWord(o):"");
-function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>tierOf(r,m)===t);if(!T.length)continue;const m=pick(r,T,seedOf(r,wh,t));
+/* E-GAIN3-LIVE law 3: a row that IS one member carries «Gợi ý» (jdoor doorHint, the J2 / talk door rows' own rule): base first (the E-GAIN3b-FIX rule) —
+   the row's own line read by the kit; doorHint only when that says nothing gained. RV-183 (law 4 / 3, family): the kit read of the optLine HTML took a
+   COST for a gain («Truyền thái y» Tốn Bạc 40 → «Thành: Bạc +»; Hối lộ Kính sự phòng, Dưỡng nhan, Sang Thái y viện xin thuốc «Sức +», Cầu xin ngự y «Sủng +»):
+   a base read that only names one of the row's own costs as «+» is not a gain → the doorHint gate (DOOR.hintGain) answers instead. */
+const HINT_ST={bac:"Bạc",suc:"Sức",sung:"Sủng",danh:"Danh",duc:"Đức",sac:"Sắc",tai:"Tài",tamco:"Tâm cơ"};
+function costRead(b,c){const g=String(b||"").split(/[;,]/)[0].trim();if(!c)return false;for(const k in c)if((c[k]||0)<0&&HINT_ST[k]&&new RegExp("^"+HINT_ST[k]+" \\+").test(g))return true;return false}
+function memberHint(m,n,x){const a=m.a||{n:m.n,x:m.x,c:m.c,o:m.o};const dh=typeof doorHint==="function"?doorHint(a,x):null,rn=n,rx=x,c=a.c;/* every row through the gate (E-GAIN3c-RV 6) */
+ return dh?lv=>{let b="";try{b=kitHint({n:rn,x:rx},null,lv).hint}catch(e){}if(b&&!/^(chẳng được gì|không được mất gì)/.test(b)&&!costRead(b,c))return b;try{return dh(lv)}catch(e){return b}}:undefined}
+function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>tierOf(r,m)===t);if(!T.length)continue;
+  /* law 2 (owner 27/11 ~00:46Z «a bạc road always has another road of matching tier»): a tier listed in the row's `both` shows EVERY way of that tier side by side
+     (each its own Tốn / odds; greyed with the reason when she cannot take it) — never one picked by what she can pay (ILLNESS-CURE: nặng = Truyền thái y + Cầu xin ngự y) */
+  const bo=(M[r.k]||{}).both;if(bo&&bo.includes(t)&&T.length>1&&!(M[r.k]||{}).harm){for(const m of T){const n=`${txt(m.n)} · ${t}`,x=String(m.x||"");rows.push({t,m,T:[m],n,x,c:m.a?m.a.c:m.c,hint:x?memberHint(m,n,x):undefined,off:m.off?{why:m.why||"chưa làm được"}:null})}continue}
+  const m=pick(r,T,seedOf(r,wh,t));
   const free=T.filter(x=>!x.off);const harm=(M[r.k]||{}).harm;
   let x="",n=`${r.n} · ${t}`;if(m){const ln=String(m.x||"");/* the member's own kit line (optLine HTML: odds · tốn · được · hỏng), unchanged */
    if(harm&&free.length>1)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
   const why0=(T[0]&&T[0].why)||"chưa làm được";
   /* E-GAIN3-LIVE law 3: a row that IS one member carries that member's price + «Gợi ý» (jdoor doorHint, the J2 / talk door rows' own rule): the dialog
      kit reads its Được from the hint; with the line alone a deck row («Nghỉ ngơi một lát · nhẹ») read «chẳng được gì; nhưng Sức −» */
-  let c,hint;if(m&&x===String(m.x||"")&&x){c=m.a?m.a.c:m.c;const dh=typeof doorHint==="function"?doorHint(m.a||{n:m.n,x:m.x,c:m.c,o:m.o},x):null,rn=n,rx=x;/* every row through the gate (E-GAIN3c-RV 6) */
-   /* base first (the E-GAIN3b-FIX rule): the row's own line read by the kit; doorHint only when that says nothing gained */
-   hint=dh?lv=>{let b="";try{b=kitHint({n:rn,x:rx},null,lv).hint}catch(e){}if(b&&!/^(chẳng được gì|không được mất gì)/.test(b))return b;try{return dh(lv)}catch(e){return b}}:undefined}
+  let c,hint;if(m&&x===String(m.x||"")&&x){c=m.a?m.a.c:m.c;hint=memberHint(m,n,x)}
   rows.push({t,m,T,n,x:x||(m?"chọn rồi xem kết quả ở bước sau":`chưa làm được: ${txt(why0)}`),c,hint,off:m?null:{why:why0}})}return rows}
 ONE.tierRows=tierRows;
 /* K-TIER-LEAD (kit keeper KK73 28/11, RV-190 follow-up; laws 2 / 11): a tier whose way is not open NOW (wrong buổi, not enough Sức, …) still

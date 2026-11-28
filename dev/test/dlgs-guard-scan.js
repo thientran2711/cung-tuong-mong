@@ -19,6 +19,9 @@ const SL=/evRelease|approaches\(|q72|e68|E68|j7c|J7I|J7SEEDS|kyngo|KY\.|j70|P70|
 const TURN=/nextBuoi|#next|\(["']next["']\)|Sang buổi|Sang ngày mới|endTurn|endWeek|inpage[0-9]|measure\//;
 const G=new RegExp(/q72Offer|q72o|e68c|j7c|kyngo|j70|compCard|jworldc|showModal|Sang buổi/.source+'|'+SL.source+'|'+TURN.source);
 const EXEMPT={
+'f-tier-b5/exit-scan.js':'static source scan of option literals (node, no browser)',
+'f-tier-b5/sets.js':'data module of F-TIER-B5 sets (no browser)',
+'tmk-warn-scan.js':'static scan of the build source (node only, no browser)',
 'hand-max-hook.js':'in-page census hook loaded by dev/measure/evbot.js (that runner owns the browser); opens no page',
 'kit-ring-boot.js':'helper: boots a page the CALLING test made (the caller holds the guard); launches no browser',
 'lib/qdrain.js':'in-page init script lib (ctx.addInitScript by the calling test); launches no browser',

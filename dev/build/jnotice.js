@@ -139,8 +139,9 @@ function boxPaint(){try{const hud=hudEl();let b=$("kntbox");const L=NT.list,U=un
 /* ---------- the CHIP ---------- */
 function chipEl(it){let el=$("kntchip");if(!el){el=document.createElement("div");el.id="kntchip";el.className="ktbt kntc";el.setAttribute("role","status");document.body.appendChild(el)}
  el.dataset.id=it.id;el.innerHTML=`<i class="khap" aria-hidden="true">!</i><span>${esc(it.line)}${it.chipGo&&it.goLabel?` · <b>${esc(it.goLabel)}</b>`:""}</span>`;el.classList.remove("out");el.classList.toggle("kntpulse",!!it.pulse);el.classList.toggle("kntred",it.tone==="red");el.classList.toggle("knthold",!!it.hold);return el}
-function chipHide(el){el=el||$("kntchip");if(!el)return;el.classList.add("out");clearTimeout(NT.t);setTimeout(()=>{if(el.classList.contains("out"))el.remove()},500)}
-function chipPlace(el){try{el.style.transform="none";el.style.maxWidth="none";const c=cal(el);const w=c.w,h=c.h;const hud=hudEl();
+function chipHide(el){el=el||$("kntchip");if(!el)return;el.classList.add("out");clearTimeout(NT.t);try{if(window.kitYieldFix)kitYieldFix()}catch(e){}setTimeout(()=>{if(el.classList.contains("out"))el.remove()},500)}
+function chipPlace(el){const ok=chipPlace0(el);try{if(window.kitYieldFix)kitYieldFix()}catch(e){}return ok}/* KIT §42.2c: a quiet top-edge chip under it moves / hides */
+function chipPlace0(el){try{el.style.transform="none";el.style.maxWidth="none";const c=cal(el);const w=c.w,h=c.h;const hud=hudEl();
  const keep=(typeof kitToastKeepRects==="function"?kitToastKeepRects(el):[]);const box=$("kntbox");
  if(!hud){const p=scan({left:6,right:innerWidth-6,top:6,bottom:6+3*h},w,h,keep,4);if(p){setAt(el,c,p.x,p.y);el.style.visibility="";el.dataset.slot="top";return true}el.style.visibility="hidden";return false}
  const H=hud.getBoundingClientRect();const HR=hudRects(hud,null);
