@@ -91,3 +91,24 @@ Done so far:
 3. D-PS-heir kitQClean (null card net) NOT yet tested on G; it targets null entries (jdc dcGateK null) — a different member; both traces above show a
    valid object Q[0], so heir alone will not change them.
 4. «Hàng chợ đen → Mua» (Nội vụ phủ điều người, Q=1): not run yet (D caveat: forced servant count > rank cap) — same harness, check for .kmov first.
+
+## PLAYSTOP-DAYQ-2 (successor session_018GAZk8fPinTF4SnQKEu7TR; MAIN 194 → 195) — VERDICT: HARNESS GAP, no game change
+PRIORITY #1 CHECK: OD flight plan 28/11 | main LIVE b6d0d649 jdayq gate (c) dqActEl / dqDawn, jk4 kitCatchOn (KIT 32.10), j29 svMarketCard, jflip cfDemo |
+review/playstop-dayq2 bd3a470a (predecessor traces) on unit G 35bc7b3d | claims: this session only.
+KIT CHECK: no UI part touched (tests only); reuses realtap.js.
+
+Proven end-to-end with REAL taps (Fold 755x1000 + iPad 1180x820): in every reported case the queued card is HELD BY DESIGN behind a layer that is
+ON SCREEN and tappable; a person plays that layer and the card shows, «Sang buổi» comes back live and the buổi turns. `dqActEl` was never null
+with nothing paintable in any run.
+| report | what is on top (trace) | person's way out | proof |
+|---|---|---|---|
+| d-ps-maid «Áo trái mùa» (Q 1) | night «Lật thẻ bài» flip scene `.kmov.kcf` (dqActEl) | tap the scene → «Ta biết rồi» / «Chuẩn bị thị tẩm» | playstop-q2 A + d-ps-maid «card ON SCREEN» lines |
+| d-ps-oan-sweep empnight #0 (Q 2–3 «Việc khó xử») | dawn «Tuần lục» book `#dawn.kbkdawn` (dqDawn true, shot looked at) | ✕ of the book | sweep empnight 5/5 runs × 2 devices clean |
+| «Hàng chợ đen → Mua» (Q 1) | the act result card #rtoast over the kit tap catcher #kxcatch (first tap only closes it, KIT 32.10) | one tap outside the card | playstop-q2 B: Mua → piece in her chest → 1 tap → «Sang buổi» turns |
+| d-ps-maid «Kính sự phòng báo tin» buttons covered by `.kcf-cards` | the same flip scene over the dialog | play the scene first | d-ps-maid rerun |
+
+Harness fixes (tests only): d-ps-maid — before calling «hidden queue» it plays the on-screen layer (dqActEl / dqDawn host: its kit button, ✕ or a tap
+on the scene) and reports it; a dialog covered by a `.kmov` scene plays the scene first; the catcher tap aims at a point that IS #kxcatch; settle
+before «Sang buổi»; richer «no Sang buổi» line. d-ps-oan-sweep — waiting for the swept card and the final «disabled with nothing on screen» check
+first close what is on top (drain: book ✕ / result «Tiếp» / scene), so only a truly empty screen is a stopper. New `dev/test/playstop-q2.js`.
+Side finding (not this order, for D / MAIN): d-ps-oan-sweep C1 «covKill on her at Sức 3 → Sắp kiệt sức first» FAILS every run (dead, no card).
