@@ -1,0 +1,664 @@
+{
+ "at": "2026-11-29T16:08:35.461Z",
+ "url": "http://127.0.0.1:8780/?khost=1&krot=1",
+ "S": {
+  "name": "Lục Hàm Yên",
+  "year": 3,
+  "turn": 25,
+  "tuan": 2,
+  "buoi": 1,
+  "dead": false,
+  "rank": 0,
+  "place": "home"
+ },
+ "top": {
+  "cls": "dlg kpsc kpanel",
+  "id": "",
+  "els": [
+   {
+    "tag": "SPAN",
+    "cls": "kdh kdh-t3 kdh-still kdh-cap",
+    "ds": "kdh",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thư hương",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "I",
+    "cls": "kdh-s",
+    "ds": "",
+    "dis": false,
+    "pe": "none",
+    "t": "",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thư hương",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kdh kdh-t3 kdh-still kdh-cap",
+    "ds": "kdh",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thư hương",
+    "r": [
+     542,
+     1097,
+     97,
+     20
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "kdh-s",
+    "ds": "",
+    "dis": false,
+    "pe": "none",
+    "t": "",
+    "r": [
+     541,
+     1096,
+     99,
+     22
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thư hương",
+    "r": [
+     555,
+     1099,
+     71,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt khideout kodw",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,khide,khid,kbs,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tĩnh dưỡng · nhẹMong manhTốn4 khắcThànhS",
+    "r": [
+     325,
+     1058,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1094,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-tall kartf2 kopic kok",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1094,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "ds": "kld",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1094,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kabody",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tĩnh dưỡng · nhẹMong manhTốn4 khắcThànhS",
+    "r": [
+     406,
+     1082,
+     438,
+     53
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kat",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tĩnh dưỡng · nhẹMong manh",
+    "r": [
+     406,
+     1082,
+     438,
+     20
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kan",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tĩnh dưỡng · nhẹ",
+    "r": [
+     406,
+     1083,
+     287,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kodds",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Mong manh",
+    "r": [
+     699,
+     1082,
+     121,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kodm oc",
+    "ds": "kodds",
+    "dis": false,
+    "pe": "auto",
+    "t": "Mong manh",
+    "r": [
+     699,
+     1082,
+     121,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kseg",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     699,
+     1083,
+     50,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     702,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     709,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     715,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     722,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     728,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     735,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     741,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Mong manh",
+    "r": [
+     754,
+     1082,
+     66,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SMALL",
+    "cls": "kb",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn4 khắcThànhSức +++Gợi ýSức +++; Mong ",
+    "r": [
+     406,
+     1102,
+     438,
+     34
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-ton",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn4 khắc",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn",
+    "r": [
+     406,
+     1102,
+     39,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "4 khắc",
+    "r": [
+     451,
+     1102,
+     393,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef t kef1",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "4 khắc",
+    "r": [
+     451,
+     1102,
+     42,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kfill kr-thanh kwinrow",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "ThànhSức +++",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thành",
+    "r": [
+     406,
+     1119,
+     39,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức +++",
+    "r": [
+     451,
+     1119,
+     393,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef g kdup",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức +++",
+    "r": [
+     451,
+     1119,
+     47,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-hint kofold",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Gợi ýSức +++; Mong manh",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Gợi ý",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức +++; Mong manh",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef i",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức +++; Mong manh",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kobang",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "!",
+    "r": [
+     826,
+     1064,
+     22,
+     22
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt khideout kodw",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,khide,khid,kbs,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sang Thái y viện xin thuốc · vừaHiểmTốn2",
+    "r": [
+     325,
+     1198,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1234,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   }
+  ]
+ },
+ "Q": [
+  "Việc khó xử",
+  "Lễ Phật đản"
+ ]
+}
