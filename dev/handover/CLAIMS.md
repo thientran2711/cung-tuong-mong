@@ -897,4 +897,4 @@ F-KIPUSABLE-RV (BIG rv, gift gate vs carrier) | review/f-kipusable-rv | session_
 F-HARNESS-P2 (map pan + wardrobe season) | review/flight2-harness-p2 | session_01UV1SzgetQf7zoK3gYJTWtj (sonnet, Foreman F ROOT 9) | DONE HARNESS READY 2e01affc (kept idle for T4 fixes) | 29/11 09:58Z
 COOP-REBIRTH-RESYNC BIG RV | review/coop-rebirth-resync 4b6a8989 | (Foreman B ROOT 4 opening) | RUNNING | 29/11 08:55Z
 F-DEMOTE-RV (BIG rv, rank drops no visible reason) | review/f-demote-rv | session_01UV1SzhBnWykmzuHYqXq6Jm (opus, Foreman F ROOT 9) | RUNNING | 29/11 09:50Z
-F-CHONSO-RV (BIG rv, empty Chọn sổ dead ✕ mid-life) | review/f-chonso-rv | (opening, Foreman F ROOT 9) | RUNNING | 29/11 10:00Z
+F-CHONSO-RV (BIG rv, empty Chọn sổ dead ✕ mid-life) | review/f-chonso-rv | session_01UV1SziWt1XYfFSDFztEsED (opus, Foreman F ROOT 9) | RUNNING | 29/11 10:00Z
