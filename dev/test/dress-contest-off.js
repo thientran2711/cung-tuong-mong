@@ -5,7 +5,7 @@
        (dcBorrow why "ts") → after the save round trip (ser → deser): no such card, no «việc đã qua» line for it, the piece is back in the lender's chest
        (the one loan return), nothing of it in hers; no page error;
    (3) the item card (kitItemDetailRows) has no «Hợp đề» row; the removed functions are gone (TS_THEME, tsDressAnnounce, tsMkScoutOpts, luxThemeTags). */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const path=require('path');
 const U0=process.argv[2]||'dev/index.html';const URL=/^(https?|file):/.test(U0)?U0:'file://'+path.resolve(U0);
 const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
 (async()=>{const b=await chromium.launch();

@@ -35,7 +35,7 @@ let fail=0,pass=0;const ok=(c,m,x)=>{if(!c){fail++;console.log('FAIL '+m+(x!==un
     const same=(a,b)=>JSON.stringify(Object.entries(a||{}).filter(([,v])=>v).sort())===JSON.stringify(Object.entries(b||{}).filter(([,v])=>v).sort());
     for(;mon<400&&!S.st.ch.all&&!(window.__stop12&&S.st.ch.n>BAL.road.last&&S.st.ch.fin);mon++){const c=S.st.ch;if(mon%25===0)console.log('[rdc] month',mon,'chapter',c.n,S.st.M&&S.st.M.a);if(c.n!==lastN){seq.push(c.n+':'+(S.st.ms?S.st.ms.id:S.st.M?S.st.M.a:'?'));lastN=c.n;stuck=0}
      if(S.dead||S.out){S.dead=false;S.out=0;S.suc=60}
-     const A=S.st.M;try{if(A&&A.act&&A.act.v!=null){const v=RV(A.act.v);vs.push({a:A.a,v:A.act.v,alive:!!(v&&v.alive&&!v.out)})}
+     const A=S.st.M;try{if(A&&A.act&&A.act.v!=null){const v=RV(A.act.v);let pv=null;for(let j=vs.length-1;j>=0;j--)if(vs[j].a.startsWith(road)){pv=vs[j].v;break}let pa=null;if(pv!=null&&pv!==A.act.v){const o=RV(pv);pa=!!(o&&o.alive&&!o.out)}vs.push({a:A.a,v:A.act.v,alive:!!(v&&v.alive&&!v.out),pa})/* pa = was the OLD rival still alive at the moment she was recast (jroad rdCast recasts only a person who died or left; the last sample's «alive» can be a chapter old) */}
       if(A&&!A.done&&!A.cur&&A.nb){A.due=0;fireBeat67(A)}
       if(A&&A.cur){const a=ARC67[A.a],bd=beatDef67(A,A.cur);const O=opts67(A,bd);
        if(a&&a.rdc&&(a.o==='rd'?a.road===road:A.a===road)){
@@ -91,7 +91,7 @@ let fail=0,pass=0;const ok=(c,m,x)=>{if(!c){fail++;console.log('FAIL '+m+(x!==un
    ok(R.num.length>=60&&R.num.every(x=>x.ok),`${rd} L${L+1}: ${R.num.length} options = steps × BAL.road.c`,R.num.filter(x=>!x.ok).slice(0,4));
    ok(R.marks.length>=36&&R.marks.every(x=>x[1]),`${rd} L${L+1}: opened chapters mark ${R.marks.length} parts in P0 rdc:${k}`,R.marks.filter(x=>!x[1]).slice(0,4));
    ok(R.reload,`${rd} L${L+1}: composition survives a reload (JSON round trip)`);
-   let bad=[],last=null;for(const x of R.vs){if(!x.a.startsWith(rd))continue;if(last&&x.v!==last.v&&last.alive)bad.push([last.a,last.v,x.a,x.v]);last=x}
+   let bad=[],last=null;for(const x of R.vs){if(!x.a.startsWith(rd))continue;if(last&&x.v!==last.v&&(x.pa!=null?x.pa:last.alive))bad.push([last.a,last.v,x.a,x.v,x.pa]);last=x}
    ok(!bad.length,`${rd} L${L+1}: the road's rival is the same person while alive`,bad.slice(0,3));
    if(seen[rd]){const o=R.parts.filter(x=>seen[rd].includes(x)).length;console.log(`  parts met again from life ${L}: ${o}/42 (fresh-first, pool-bound)`)}seen[rd]=R.parts}
   await boot()}

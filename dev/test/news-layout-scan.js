@@ -8,7 +8,7 @@
      guess a VIEW panel (the «Tin báo» list / status panel) stands a person figure that no spec named
      fx    weather / season / effect particles drawn (alpha > 0) over the open dialog box
    usage: node dev/test/news-layout-scan.js [builtRoot] [shotDir]   (builtRoot default = repo root; run bash dev/site/build_site.sh first). exit 1 on FAIL. */
-const {chromium}=require('playwright');const path=require('path');const D=require('./lib/device');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const path=require('path');const D=require('./lib/device');
 const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'../..'));const SHOT=process.argv[3]||'';
 const DEVS=(process.env.DEVS||'ipadAir,fold').split(',');
 const CASES=['list','one','status','person','result','choice','news'];

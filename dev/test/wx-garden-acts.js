@@ -5,7 +5,7 @@
               dialog options with no Được/Mất and no time cost; jlooks' garden outing (lkAfterAct) is not run for them.
    RISK KEPT: a named outdoor act anywhere («Dạo vườn», «Ngắm hoa»), a garden dialog option that really does something (fx), a garden act card (runOpt / cardH, no dlg).
    Exit 1 on any wrong case or page error. LIVE 3211955a fails the NO RISK rows. */
-const {chromium}=(require('./lib/bigpage'),require('playwright'));const fs=require('fs');
+const {chromium}=(require('./lib/bigpage'),require('./lib/dlgs-off').pw('tap'));/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs');
 const [,,BASE,SZ,OUT,TAG]=process.argv;const [W,H]=SZ.split('x').map(Number);fs.mkdirSync(OUT,{recursive:true});
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:W<1100,deviceScaleFactor:1,reducedMotion:'reduce'});
  await ctx.addInitScript(()=>{setInterval(()=>{document.querySelectorAll(".krskip").forEach(b=>b.click())},300);window.kitRoulette=function(){}});

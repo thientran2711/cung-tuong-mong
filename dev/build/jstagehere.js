@@ -119,7 +119,7 @@ function pcTurn(k,bk0,fin){try{if(!S||S.dead||S.out||S.confined||!k||k==="home"|
  S.plGrace={bk,k,end:again?0:Math.max(P.grace,u>0?u+P.leave:0),nf:warned(bk0,k)||again?0:1};if(!fin)S.plGrace.t=1}catch(e){console.error("pcTurn",e)}}
 window.pcTurn=pcTurn;
 function pcCheck(){try{if(typeof S==="undefined"||!S||S.dead||S.out||S.confined||Q.length||S.mg)return;const k=S.place;if(!k||k==="home")return;
- const G=pcG(k);if(!G||G.t)return;try{const w=typeof homeWay==="function"?homeWay():null;if(w&&!w.at&&w.ok)window.__hwCan=pcBk()+"|"+k}catch(e){}/* this render's way home counts before the check */
+ const G=pcG(k);if(!G||G.t)return;try{const w=typeof homeWay==="function"?homeWay():null;if(w&&!w.at&&(w.fit!=null?w.fit:w.ok))window.__hwCan=pcBk()+"|"+k}catch(e){}/* this render's way home counts before the check */
  if((typeof used==="number"?used:0)<G.end)return;stayPen(k,G)}catch(e){console.error("pcCheck",e)}}
 window.pcCheck=pcCheck;
 function stayPen(k,G){try{if(!S||S.dead||S.out||S.confined||!k||k==="home"||S.place!==k)return;if(typeof isSrv==="function"&&isSrv())return;
@@ -144,7 +144,7 @@ window.stayPen=stayPen;
 window.stayRoll=function(k,bk0){return pcTurn(k,bk0)};
 /* RV-HOME-WAY r6: «no way home» = she NEVER had the khắc to walk home while at this place in this buổi. If the «Về phòng» button was enabled
    at some render and she spent the khắc on something else, staying was her choice: the caught roll stands. */
-if(typeof render==="function"){const rn0=render;render=function(){const r=rn0.apply(this,arguments);try{const w=typeof homeWay==="function"?homeWay():null;if(w&&!w.at&&w.ok)window.__hwCan=(typeof bkey==="function"?bkey():"")+"|"+S.place}catch(e){}return r}}
+if(typeof render==="function"){const rn0=render;render=function(){const r=rn0.apply(this,arguments);try{const w=typeof homeWay==="function"?homeWay():null;if(w&&!w.at&&(w.fit!=null?w.fit:w.ok))window.__hwCan=(typeof bkey==="function"?bkey():"")+"|"+S.place}catch(e){}return r}}
 if(typeof nextBuoi==="function"){const nb0=nextBuoi;nextBuoi=function(){const k=S&&S.place,bk0=pcBk(),T0=window.__pcT;window.__pcT={k,bk0};let r;try{r=nb0.apply(this,arguments)}finally{window.__pcT=T0}try{pcTurn(k,bk0,1)}catch(e){}return r}}
 /* the pending trip runs when the act's cards are closed, in the same buổi (a day/buổi turn in between cancels it: she is elsewhere by then) */
 window.actPendRun=function(){return actPendRun()};
