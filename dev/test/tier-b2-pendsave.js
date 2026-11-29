@@ -1,7 +1,7 @@
 /* tier-b2-pendsave (review/f-tier-b2): a j67 beat left PENDING in a save made on the LIVE build resolves on the retuned build (no option removed,
    indices stable; the save's option snapshot keeps its old numbers). Starts a life on OLD, fires the beat, saves sổ 3; loads it on NEW and
    picks the named option with the game's own chooseM. usage: node dev/test/tier-b2-pendsave.js <old site url> <new site url> */
-const {chromium}=require('playwright');const [,,OLD,NEW]=process.argv;
+const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const [,,OLD,NEW]=process.argv;
 (async()=>{const b=await chromium.launch();const errs=[];
  const mk=async url=>{const ctx=await b.newContext({viewport:{width:755,height:1000},serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(url+' '+e.message.slice(0,200)));
   await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function',null,{timeout:120000});await p.waitForTimeout(1500);return p};

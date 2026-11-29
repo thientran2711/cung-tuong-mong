@@ -11,7 +11,7 @@
    T2b / T5b / T6b (review r1): no second box burnt by stop + pick in one month; his liked scent is never a disliked one; NPC→NPC copy; T7b the Thái y pulse check knows the doc taint + lohuong route.
    T8 old save: emp without likes.scent / rivals without sc load; normAll fills; scOf works.
    usage: python3 dev/build/assemble.py && node dev/test/scent.test.js dev/index.html [lives=2]   → PASS / FAIL (exit 0 / 1) */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const path=require('path');
 const [,,F,L0]=process.argv;const LIVES=+L0||2;
 (async()=>{const b=await chromium.launch();const fails=[];
 for(let seed=1;seed<=LIVES;seed++){const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));

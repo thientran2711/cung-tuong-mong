@@ -2,7 +2,7 @@
    (j9 affAdd → joanpace ghét pace opDn + stat-pace): one incident (same buổi) never stacks; rollback BAL.oanPace.on = 0 gives the raw size;
    the static family scan dev/measure/ghet-door-scan.py exits 0. (B) trung y: once she chose «Vẫn đi», the next walks of the SAME buổi ask
    no more but still cost Danh (tyCharge); a new buổi asks again. usage: node dev/test/d-row37.js [dev/index.html] → last line ALL PASS n / FAIL n */
-const {chromium}=require('playwright');const path=require('path');const {execFileSync}=require('child_process');
+const {chromium}=require('./lib/dlgs-off').pw('tap');const path=require('path');const {execFileSync}=require('child_process');
 const PAGE=process.argv[2]||'dev/index.html';let pass=0,fail=0;const ok=(c,m)=>{if(c){pass++;console.log('PASS '+m)}else{fail++;console.log('FAIL '+m)}};
 (async()=>{
  try{execFileSync('python3',[path.join(__dirname,'..','measure','ghet-door-scan.py')],{stdio:'pipe'});ok(true,'S1 ghet-door-scan: 0 FALL / 0 RAISE-OAN outside the doors')}catch(e){ok(false,'S1 ghet-door-scan: '+String(e.stdout||'').split('\n').slice(-2).join(' '))}

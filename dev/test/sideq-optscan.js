@@ -3,7 +3,7 @@
    «null», «NaN». Fresh lives at ranks 1 / 3 / 5, every template tried with any asker (window.__sqoff) so the text of every card is seen.
    node dev/test/sideq-optscan.js [index.html] [lives=3]   exit 1 on any leak. env VAGUE=1 also lists vague gain words left in option rows
    (owner 26/11 ~18:50Z (7) — the WORDING-GAIN helper kitHintPhrase/kitMk owns those words; this only counts them). */
-const {chromium}=require('playwright');const path=require('path');const ROOT=path.resolve(__dirname,'../..');
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const path=require('path');const ROOT=path.resolve(__dirname,'../..');
 const PAGE=process.argv[2]||path.join(ROOT,'index.html');const LIVES=+(process.argv[3]||3);
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
  await p.route(/\.(webp|png|jpg|jpeg|mp3|ogg|mp4|webm)(\?.*)?$/,r=>r.abort());await p.goto('file://'+path.resolve(PAGE),{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
