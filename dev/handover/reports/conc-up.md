@@ -43,3 +43,22 @@ Nights by rank (her): before r2 17–30, r3 23–27, r5 29, r6 24; after r2 19�
 3. Pre-existing fails (same on LIVE be5d963e): preg-rate «peak notice not logged», title-sys fail list (gSung, gDanh…), suc-khoe.js crashes on load.
 
 Tests: ledger.js ALL PASS (×3); preg-rate only the pre-existing notice fail; title-sys fail list identical to LIVE; 0 page errors.
+
+# conc-up2 (MAIN 202 recs, on top of b81df0ab) — nights by Sủng + the «Có thai» row
+
+## (2) Row — chance over a YEAR of her nights, 7 odds words
+- jledger seasonNights(p) (her nightLog over BAL.conceive.rateTu 36 tuần → nights in seasonTu; short life → seasonN0 20) and seasonConcCh(p) = 1 − (1 − c̄)^n with c̄ = the per-night roll averaged over the cycle phases; seasonConcW = word() (BAL.odds.cut), «Không có» at 0. Two-way (any p).
+- MAIN asked a SEASON; measured: a season holds ≈ 5 nights → 2–12 % → «Mong manh» for EVERYONE (no information). A YEAR gives a real spread, so seasonTu = 36 (BAL key; set 9 for a season if MAIN prefers).
+- Labels: HUD + status rows «Có thai (năm)» (same length as «Ân tình (đêm)», fits KIT_RCOLW); Hành sự line, Cầu tự note, Ma ma peak notice «Có thai trong năm: <word>»; HX.con help text; VANPHONG row added. Per-night wording stays only where ONE night is meant (Tranh sủng / stolen night chanceW).
+- Row words now (probe, age 19, no pray): Sủng 25 «Mong manh» (15) · Sủng 60 «Khó lường» (34) · Sủng 98 Sắc 99 «Tùy duyên» (55) · + Cầu tự «Có cơ».
+
+## (1) Nights
+- nightCh Sủng term sung/4 → sung/BAL.flipSungD (2): her lật thẻ weight Sủng 25 → 90 goes 12 → 22 before, ≈ 16 → 38 now (same rule for every consort).
+- Bot (8 lives × 36 mo): nights/yr Sủng 25 24.3 · Sủng 90 26.2 — still flat, because the favoured are PREGNANT ≈ half the time now (conceptions .75/yr × 9 months; nightCh = 0 while pregnant). Not a pick flattener left to fix.
+| run (after conc-up2) | her nights/yr | %/night | conceptions/yr | births/yr | NPC conceptions/consort-yr | NPC births/yr palace | kids alive 3 y |
+|---|---|---|---|---|---|---|---|
+| Sủng 25 | 24.3 | 1.55 | 0.27 | 0.09 | 0.38 | 1.59 | 8.4 |
+| Sủng 90 | 26.2 | 2.85 | 0.75 | 0.52 | 0.26 | 1.22 | 8.0 |
+| (LIVE Sủng 90) | 26.7 | 1.20 | 0.41 | 0.18 | 0.24 | 1.00 | 6.9 |
+Favoured (Sủng 90): first conception ≈ 16 months on average → a child in ≈ 2 years (LIVE ≈ 5+). NPC palace births 1.0 → 1.2–1.6 a year: no flood.
+Tests: ledger.js ALL PASS; preg-rate only the pre-existing LIVE notice fail; 0 page errors. Not done: Fold/iPad screenshot of the new row label (13 chars, same as «Ân tình (đêm)»).

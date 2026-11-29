@@ -190,3 +190,13 @@ function conceiveWhy(p){p=p||S;const o={raw:0,conc:BAL.conc,emp:1,cyc:1,phase:nu
  try{o.emp=(S&&S.emp&&S.emp.fert)||1}catch(e){}try{o.phase=typeof cyPhase==="function"?cyPhase(p):null;const F=(BAL.cyc&&BAL.cyc.fert)||{};if(o.phase&&F[o.phase]!=null)o.cyc=F[o.phase]}catch(e){}
  try{const nt=BAL.nt||{};if((typeof window.ldOn==="function"&&window.ldOn())||window.__ldNt)o.night=nt.concF==null?1:nt.concF}catch(e){}try{o.final=conceiveCh(p)}catch(e){}return o}
 window.conceiveWhy=conceiveWhy;
+/* conc-up2 (MAIN 202 rec, owner 29/11): the «Có thai» row reads the chance over BAL.conceive.seasonTu tuần (a year: MAIN asked a season, but ≈ 5 nights a season read «Mong manh» for all) at her own recent
+   night rate (nightLog over the last BAL.conceive.rateTu tuần; too short a life → BAL.conceive.seasonN0 nights), on the 7 odds words
+   (word / BAL.odds.cut). The per-night roll is unchanged (conceiveWhy keeps it for the «why» breakdown). Two-way: any p (her or an NPC). */
+function seasonNights(p){p=p||S;const K=BAL.conceive;try{const w=wk(),win=Math.min(K.rateTu,w+1);if(win<K.seasonTu)return K.seasonN0;
+  const n=(p.nightLog||[]).filter(x=>w-x>=0&&w-x<win).length;return n*K.seasonTu/win}catch(e){return K.seasonN0}}
+function seasonConcCh(p){p=p||S;const W=conceiveWhy(p);let c=W.final||0;if(c<=0)return 0;
+  try{const F=(BAL.cyc&&BAL.cyc.fert)||{};if(W.phase&&W.cyc>0){const ks=Object.keys(F);const m=ks.reduce((a,k)=>a+F[k],0)/ks.length;c=c/W.cyc*m}}catch(e){}
+  const n=seasonNights(p);return 100*(1-Math.pow(1-Math.min(c,100)/100,n))}
+function seasonConcW(p){const v=seasonConcCh(p);return v<=0?"Không có":word(v)}
+window.seasonConcCh=seasonConcCh;window.seasonConcW=seasonConcW;
