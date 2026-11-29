@@ -1,4 +1,4 @@
-/* ================= jvfrz: KIT §105 kitCover — WHILE A VEIL COVERS THE STAGE, THE GAME UNDER IT HOLDS STILL (review/veil-freeze) =================
+/* ================= jvfrz: KIT §106 kitCover — WHILE A VEIL COVERS THE STAGE, THE GAME UNDER IT HOLDS STILL (review/veil-freeze) =================
    Owner 29/11 18:01Z (iPad 1180x820, «Đêm mặn nồng» over Hành sự): «Vô màn này, mấy cái nút ở tab hành sự đang màu xám ở dưới cứ nháy nháy».
    Cause: under every veil the game kept living — the figure idle sway (kidl), the mood seals (kemoIdle, lean clone kemo-big), the «ta ở đây» mark (kmmBob)
    and two placement loops (jfigseal kitFigSeal + jmark kitMeMark) re-measured the swaying figures and rewrote style + data-* many times a second
@@ -39,12 +39,12 @@ let kcovQ=0;function kcovKick(){if(!kcovQ)kcovQ=requestAnimationFrame(()=>{kcovQ
 const kcovMO=new MutationObserver(kcovKick);
 (function(){const go=()=>{if(!document.body)return setTimeout(go,50);try{new MutationObserver(kcovKick).observe(document.body,{childList:true})}catch(e){}kcovCheck();setInterval(kcovCheck,KIT_COVER.tick)};go()})();
 addEventListener("resize",kcovKick);document.addEventListener("visibilitychange",kcovKick);
-/* KIT §105.2 WRITE ONLY ON CHANGE (the placement loops: jfigseal kitFigSeal, jmark kitMeMark). An equal write is still a DOM mutation, and
+/* KIT §106.2 WRITE ONLY ON CHANGE (the placement loops: jfigseal kitFigSeal, jmark kitMeMark). An equal write is still a DOM mutation, and
    el.style.cssText!==css was ALWAYS true (the browser reads cssText back as «left: 12.3px; …», never the «left:12.3px;…» that was written), so every pass
    rewrote the style; each loop's MutationObserver then woke the other one = a loop at frame rate (≈ 24 writes / s on her iPad). */
 function kitSetCss(el,css){if(!el)return false;if(el.__kcss===css&&el.getAttribute("style")===el.__ksty)return false;el.style.cssText=css;el.__kcss=css;el.__ksty=el.getAttribute("style");return true}
 function kitSetData(el,o){if(!el)return;for(const k in o){const v=String(o[k]);if(el.dataset[k]!==v)el.dataset[k]=v}}
-/* KIT §105.3 STILL BOX: a stage figure carries an idle sway (jfocus kidl: rotate ±.35°, breath scale, a 2 px turn). Marks measured off its MOVING box
+/* KIT §106.3 STILL BOX: a stage figure carries an idle sway (jfocus kidl: rotate ±.35°, breath scale, a 2 px turn). Marks measured off its MOVING box
    (getBoundingClientRect includes the sway) stepped after it 0.1–4 px at random moments = a rewrite each time something woke the loop. The marks (mood seal,
    her mark, speech bubbles) are placed from the figure's RESTING box: its layout box (offsets inside its offsetParent, scaled like the parent's box). */
 function kitStillRect(el){const r=el.getBoundingClientRect();try{if(!el.classList||!el.classList.contains("kidl"))return r;const op=el.offsetParent;if(!op||!op.offsetWidth||!op.offsetHeight)return r;

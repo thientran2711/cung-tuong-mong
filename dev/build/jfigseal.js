@@ -25,14 +25,14 @@ function kfsPerson(fig){try{if(fig.id==="mefig")return S;const id=fig.dataset&&f
  if(tok){const ppl=typeof curPeople==="function"?curPeople():[];return ppl[+tok.dataset.p]||null}}catch(e){}return null}
 function kfsFigs(){return[...document.querySelectorAll("#mefig,#tokens .tok.fig img.figimg,img.kesimg,.kszfs>img")].filter(e=>!e.closest(".kgfig,.kpfig,.kidfig2,.kfsno")&&!(e.closest(".dlg")&&!e.closest(".kbk-pg")&&e.closest("#modal")))/* owner 21/11 #73: a person frame shows the person ONCE: the left figure of a dialog carries no round head seal (it read as a second portrait of the same person); the feeling of a mood event sits on the event picture corner (KIT 28.19b mark) */}
 /* the drawn picture box inside the <img> (object-fit: contain, picture centred) */
-function kfsBox(fig){const r=typeof kitStillRect==="function"?kitStillRect(fig):fig.getBoundingClientRect();/* KIT §105.3 */let bx=r.left,by=r.top,bw=r.width,bh=r.height;const nw=fig.naturalWidth,nh=fig.naturalHeight;
+function kfsBox(fig){const r=typeof kitStillRect==="function"?kitStillRect(fig):fig.getBoundingClientRect();/* KIT §106.3 */let bx=r.left,by=r.top,bw=r.width,bh=r.height;const nw=fig.naturalWidth,nh=fig.naturalHeight;
  if(nw&&nh&&bw>0&&bh>0){const ar=nw/nh;if(bw/bh>ar){const w=bh*ar;bx+=(bw-w)/2;bw=w}else{const h=bw/ar;by+=(bh-h)/2;bh=h}}return{bx,by,bw,bh}}
 const KFS_SEAL=new WeakMap();
 /* the element the seal is a child of: the nearest ancestor of the figure that does not clip its children (a figure picture box such as .kszfs is overflow:hidden), made a positioning parent (.kfshost) when it is static */
 function kfsHost(fig){{const bk=fig.closest&&fig.closest(".kbk-person.kbk-full");if(bk){if(getComputedStyle(bk).position==="static")bk.classList.add("kfshost");return bk}}/* KIT 34.6 r5: on a book person page the seal belongs to the page, not to the clipped figure column */let e=fig.parentElement;while(e&&e!==document.body){const c=getComputedStyle(e);if(c.overflowX==="visible"&&c.overflowY==="visible"){if(c.position==="static")e.classList.add("kfshost");return e}e=e.parentElement}return fig.offsetParent||fig.parentElement}
 function kfsDrop(fig){const s=KFS_SEAL.get(fig);if(s){s.remove();KFS_SEAL.delete(fig)}}
 function kitFigSeal(fig){try{
- if(fig&&window.kitUnderCover&&kitUnderCover(fig))return;/* KIT §105 (review/veil-freeze, owner 29/11 «nháy nháy»): a figure under a veil keeps its seal exactly as it is (no re-measure of a covered stage) */
+ if(fig&&window.kitUnderCover&&kitUnderCover(fig))return;/* KIT §106 (review/veil-freeze, owner 29/11 «nháy nháy»): a figure under a veil keeps its seal exactly as it is (no re-measure of a covered stage) */
  if(!fig||!fig.isConnected||typeof emoOn!=="function"||!emoOn())return kfsDrop(fig);
  const src=fig.currentSrc||fig.getAttribute("src")||"";if(!src||/unknown-fig/.test(src))return kfsDrop(fig);
  if(!fig.getClientRects().length||fig.classList.contains("j59off")||fig.closest(".j59off"))return kfsDrop(fig);
@@ -75,7 +75,7 @@ function kitFigSeal(fig){try{
    if(!best){let d0=1e9;Z.forEach(q=>[[q.left-pad-s,T],[L,q.bottom+pad]].forEach(([l,t])=>{l=cl(l);t=ct(t);const d=Math.hypot(l-L,t-T);if(!hit(l,t)&&d<d0){d0=d;best=[l,t]}}))}
    if(best){L=best[0];T=best[1];kitSetData(el,{kfscol:"1"})}else delete el.dataset.kfscol}else delete el.dataset.kfscol}
  const css=`left:${(L-hr.left+host.scrollLeft).toFixed(1)}px;top:${(T-hr.top+host.scrollTop).toFixed(1)}px;width:${s}px;height:${s}px`;
- kitSetCss(el,css)/* KIT §105.2 */
+ kitSetCss(el,css)/* KIT §106.2 */
  kitSetData(el,{kfsb:body.toFixed(0),kfsa:ax.toFixed(1),kfsf:feet.toFixed(1)})}catch(e){console.error("kitFigSeal",e)}}
 function kfsSweep(){document.querySelectorAll("img.kfseal").forEach(s=>{const f=s.__fig;if(!f||!f.isConnected||(s.classList.contains("kfseal-old")&&performance.now()-(s.__t||0)>3000))s.remove()})}
 function kfsAll(){kfsSweep();kfsFigs().forEach(kitFigSeal)}
