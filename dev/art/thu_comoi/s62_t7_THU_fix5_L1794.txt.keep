@@ -1,9 +1,0 @@
-base: dev/art/thu_comoi/s62_t7_THU_fix4_L1776.txt
-# owner L1794 + L1799 (via Foreman C #22): t7 tassels + pearl swag; jade/pearl/gold; red gems only on the crown, never on clothing
-allow: a jewelled cloud-collar cape edged with pearls and gold over the shoulders  # owner L1794/L1799
-allow: strands of pearls across the chest  # owner L1794/L1799
-allow: more jewels on the phoenix crown  # owner L1794/L1799
-allow: pearls and jade  # owner L1794/L1799
-allow: All gems are smooth polished CABOCHON stones  # owner L1794/L1799
-allow: never sparkling or brilliant-cut  # owner L1794/L1799
-allow: "Mùa Thu · Hoàng quý phi · cổ vuông L1776"  # owner L1794/L1799

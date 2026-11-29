@@ -1,7 +1,0 @@
-()=>{const d=[...document.querySelectorAll('.dlg.kpsc,.dlg.kpanel')].filter(x=>x.getClientRects().length).pop(); if(!d) return null;
- const cs=e=>{const s=getComputedStyle(e);return {tag:e.tagName,cls:e.className,r:[...Object.values(e.getBoundingClientRect().toJSON())].slice(0,4).map(Math.round),sh:e.scrollHeight,ch:e.clientHeight,ovY:s.overflowY,ov:s.overflow,disp:s.display,fd:s.flexDirection,h:s.height,minH:s.minHeight,maxH:s.maxHeight,flex:s.flex,pos:s.position}};
- const ttl=(d.querySelector('h2,h3,.kptitle,.dlg-t,b')||{}).innerText;
- const all=[d,...d.querySelectorAll('*')]; const chain=[]; for(let e=d.parentElement;e&&e!==document.body;e=e.parentElement) chain.push(cs(e));
- const big=all.filter(e=>e.children.length&&(e.scrollHeight>e.clientHeight+2||e===d||e.contains(d.querySelector('.kopt'))&&e.querySelector('.kopt'))).slice(0,25).map(cs);
- const opts=[...d.querySelectorAll('.kopt,button.opt,button')].map(b=>{const r=b.getBoundingClientRect();const cx=r.x+r.width/2,cy=Math.min(r.y+r.height/2,819);const h=document.elementFromPoint(cx,Math.max(0,cy));return {t:b.innerText.replace(/\s+/g,' ').slice(0,50),cls:b.className,r:[r.x,r.y,r.width,r.height].map(Math.round),hit:!!h&&(h===b||b.contains(h)),at:h&&(h.tagName+'.'+h.className).slice(0,60)}});
- return {title:d.innerText.split('\n')[0].slice(0,80),cls:d.className,panel:cs(d),vars:{kpw:getComputedStyle(d).getPropertyValue('--kpw'),kph:getComputedStyle(d).getPropertyValue('--kph')},chain,big,opts,vh:innerHeight,vw:innerWidth,dvh:visualViewport&&visualViewport.height}}
