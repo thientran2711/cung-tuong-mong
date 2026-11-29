@@ -138,3 +138,9 @@ quickcheck confirmed the build). Scope: kit panel options (`button.opt` in `#mod
 kdtx, kipdlg stage hand, plain kpanel, forced dead ends) reachable by REAL TOUCH on the cover host 452x1158 + 412x1058, Fold 755 + iPad 1180
 unchanged. Not in scope / open: kipgo grid confirm, .kdreach figure overlap, s22p illness card not replayed (covered by the plain-kpanel FORCE row).
 Lands AFTER the flight, ALONE (Foreman F ruling).
+
+# ROUND 3 — review/f-khost2-rb d0ecc8b3 (rebase of d94ae1e7 onto LIVE be5d963e) — PASS 18:00Z
+Base be5d963e is an ancestor. Source delta (all but index.html / sw.js) identical line-for-line to 64444069..d94ae1e7. sw.js vs LIVE = build hash V
+only (FIG-NEVER-GREY changes kept). build_site.sh on d0ecc8b3 reproduces index.html except the build line. Real touch (khrv.js): SAVE nohit-5
+«Hoàng thượng» cover 452x1158 + 412x1058 3/3 + real tap moves the life on; Fold 755 + iPad 1180 3/3; «Lễ Phật đản» 4/4 on all four sizes, Fold/iPad
+positions = LIVE; 0 page errors. Scope and open items as round 2. LAND sha d0ecc8b3 (sent to Foreman F c6 session_01UV1SziUojQhbktZiJEx35z).
