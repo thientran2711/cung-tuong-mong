@@ -877,3 +877,4 @@ PICKER-DOM RV r7b | review/picker-dom-rv | session_01964izCV9AozA9BcDFaCR5t | RU
 D-PS-heir RV | review/d-ps-heir-rv | session_01964izFgqxATNyWuiMUAHtF | RUNNING | 28/11 23:40Z | Foreman D c3
 E-FS8 Fold 755x1000 speed flight seat | robot/flight/E-FS8 | session_01DgYSWmTAckru4sQtg6WADQ | RUNNING | 2026-11-28T23:36Z (Foreman E C16)
 | B-QCARD-RELOAD (flight; exAsk «Khảo hạch tấn phong» code card lost on true reload + family scan; §H) | review/b-qcard-reload | Foreman B ROOT 3 child 6 session_01N1tNP3KWVWxkbubdLFW6hs / session_01N1tNP3Kr5pSa3nVVDXLBRq | RUNNING | 28/11 23:50Z |
+F-KITHAND-SPLIT | review/f-kithand (if real) | session_01UV1SzhGz4roPUJcMdYo5nx | RUNNING | 29/11 00:19Z (Foreman F c5)
