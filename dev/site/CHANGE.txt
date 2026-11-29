@@ -1,1 +1,1 @@
-Thẻ mời dự khảo hạch tấn phong không còn mất khi tải lại trò chơi giữa chừng: tải lại vẫn thấy thẻ, đúng hạn đang mở.
+«Chờ tin» không còn xám mãi: một tin hỏng trong hàng chờ nay bị bỏ qua, các thẻ sau vẫn hiện ra như thường.
