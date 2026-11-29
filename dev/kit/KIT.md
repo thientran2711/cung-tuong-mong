@@ -46,6 +46,7 @@ equal, every grid same columns x rows, ≥95 % of first-screen element rects equ
 - TAB MODE (j6 `KIT_TABMODE` = maptab, cardtab): every tab-dependent class of `.game` is reset before EVERY panel render; the open tab's renderer
   sets its own. Test: `dev/test/tab-pairs.js` (every tab→tab pair, real taps, 1180x820 + 755x1000).
 - OPEN (design-scale-p2 review, phase 4): kit modals / page content still carry per-mode `:where(.kv1/.kv2)` rules carried over by the phase-3 codemod, which this RULE forbids: jpdlg `.kpdlg` grid, j79 dawn `.kpanel` paddings + `.kpsc` scene-person card (kpid grid, kstgrid, kpfaces, modal placement), j93 kitReward `.kmtabs/.kmbloom/.kmbox`, jpm `.kpm-list`, jgpick `.kipd2` two-column, p1 `.art .pcb` (kv2), jtoil `.toilw` (KIT REQUEST: one-page toilette), jcooptimer chip. Each must become ONE rule for both modes (the spread's); `grep -n 'kv3:.kv' dev/build` lists them.
+- OLD-SAFARI GUARD (review/result-panel-fit, owner 29/11 ~19:20Z iPad: the night card's words column pushed past the right edge, title «Đ…»): a browser that cannot read `dvh` (iPadOS < 15.4, some in-app views) DROPS every `dvh` declaration; `jdvh.js` (2nd module) rewrites `dvh` → `vh` in every game `<style>` when added / changed on such a browser only (inside the host frame vh = the frame height, so the kit's sizes stay the same); modern browsers untouched. New CSS still sizes by `--kvh` (above); test `dev/test/result-panel-fit.js` NODVH mode.
 - Audit: `node dev/measure/media-audit.js 590` (must list ENV only). Tests: `dev/test/design-scale.js` (right/left page rects equal within 1 px), `dev/test/page-scale.js` (every tab, §0.0a).
 
 The game is laid out at exactly TWO design sizes and never reflows on a device: the picture is scaled uniformly, like resizing a window.
@@ -4086,6 +4087,7 @@ mood (liked / did not like) and the rewards; sound + light by mood; a new-day pi
   landscape, high-res (≥ 1536 px wide), the subject inside a centred safe zone; store a focal point per picture and crop portrait screens
   (755x1000 = 3:4, 9:16) around it with `object-position`. **Painted only (owner):** every picture, light and particle here is PAINTED art
   (Magnific gpt-2-6); code only animates painted sprites (transform / opacity / filter) — no CSS-gradient glows, CSS dots or lines as art.
+- FIT (review/result-panel-fit, owner 29/11 ~19:20Z, law 10): once the words are shown every part of the night card lies on the screen; while it does not, or the list still scrolls, the PICTURE steps down (90 % a step, never under `BAL.nightEnd.picMin` 140 px, kit max-height transition off while it fits); only then may the list scroll. Test `dev/test/result-panel-fit.js`.
 - Kit sample page: §62 (all 9 pictures + "Xem thẻ đêm" opens a sample card). Test: `node dev/test/night-end.js <url> <outdir> <WxH,…>`.
 
 ## 67. LẬT THẺ BÀI · kitCardFlip — the end-of-day card-flip scene (owner 15/11 20:50Z, review/cardflip) — `dev/build/jflip.js` (after jsfx, before j84)
