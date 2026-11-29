@@ -19,12 +19,20 @@ const still=()=>{if(KIT_PLAQUE.motion===true)return false;try{return matchMedia(
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DIM=()=>BAL.kdim;/* law 4: the numbers live in BAL.kdim only */
 let CUR=null;
+/* §98.1g BOARD BACK (KK83, flight PLAYSTOP 29/11 ~01:25Z, Foreman B b-ps-lifeend Report 3: the tú nữ «Đông sở» stage card lost its thẻ gỗ — kitPick keeps ONE board,
+   another kitPick.open destroyed it, nothing hung it again → «Sang buổi» grey, ☰ refused, stuck until reload). A board whose owner still needs it gives
+   o.back = () => bool (re-hang my board if I still stand; true = re-hung). When a board is pushed out by another open(), it waits here; when the board on
+   screen is gone (CUR null), the waiting owners are asked again, newest first, until one re-hangs. Whole family: stage talk / place card (jkstage), place card +
+   entry-line plaques (jkpcard), person focus view (jfocus). */
+const BACK=[];
+function backKeep(E){if(E&&E.o&&typeof E.o.back==="function"){const i=BACK.indexOf(E);if(i>=0)BACK.splice(i,1);BACK.push(E);if(BACK.length>6)BACK.shift()}}
+function backAsk(){setTimeout(()=>{if(CUR)return;while(BACK.length){const P=BACK.pop();try{if(P.o.back&&P.o.back())return}catch(e){console.error("kitPick back",e)}}},0)}
 function btn(a,i){return typeof kitFocus!=="undefined"&&kitFocus.btn?kitFocus.btn(a,i):`<button type="button" class="kfoc-b" data-i="${i}" data-id="${esc(a.id)}"><span class="kfoc-t"><b>${esc(a.n)}</b></span></button>`}
 /* anchor of a stage figure inside the host (host px) */
 function rect(el,host){host=host||document.getElementById("stage")||document.body;const h=host.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height}}
 /* the kit parts of the stage that a plaque band must never cover, as rects in host px (visible, not inside the picker, not a whole-stage container) */
 function obstacles(host,raw){const K=KIT_PLAQUE,h=host.getBoundingClientRect(),out=[];try{host.querySelectorAll(K.obst).forEach(e=>{if(e.closest(".kpk")||e.hidden||getComputedStyle(e).visibility==="hidden")return;const r=e.getBoundingClientRect();if(r.width<6||r.height<6||r.width*r.height>.55*h.width*h.height)return;out.push({x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height+(!raw&&e.classList.contains("krail")?K.railPad:0),n:(e.id||e.className||"").toString().slice(0,30)+"|"+(e.textContent||"").trim().slice(0,12)})})}catch(e){}return out}
-function open(o){if(CUR)CUR.destroy();o=o||{};const host=o.host||document.getElementById("stage")||document.body,m=kv(),K=KIT_PLAQUE;
+function open(o){o=o||{};if(CUR){const E=CUR;if(E.host!==o.host)backKeep(E);E.destroy()}const host=o.host||document.getElementById("stage")||document.body,m=kv(),K=KIT_PLAQUE;
  const P={o,host,m,anims:[],open:true,up:null};CUR=P;
  const gs=(o.groups&&o.groups.length?o.groups:[{k:"",n:"",acts:o.acts||[]}]).map(g=>Object.assign({},g,{acts:(g.acts||[]).map((a,i)=>[a,i]).sort((x,y)=>(x[0].off?1:0)-(y[0].off?1:0)||x[1]-y[1]).map(x=>x[0])}))/* KK56 (X12 / C6): the enabled plaques come first, the dimmed ones after, each keeping the caller's order */;P.groups=gs;P.group=o.group||gs[0].k;
  P.obst=obstacles(host);const el=P.el=document.createElement("div");el.className="kpk kpk-"+m+(still()?" kpk-still":"");el.setAttribute("role","group");el.setAttribute("aria-label","Chọn việc");host.appendChild(el);
@@ -136,7 +144,7 @@ function lift(P,id){const K=KIT_PLAQUE,n=P.el.querySelector(`.kpk-n[data-id="${C
  if(!still()&&n.animate){const a=n.animate([{transform:"none"},{transform:`translateY(${K.liftDy}px) scale(${K.liftScale})`}],{duration:K.liftMs,easing:"cubic-bezier(.3,.8,.4,1)",fill:"forwards"});P.anims.push(a)}else n.style.transform=`translateY(${K.liftDy}px) scale(${K.liftScale})`}
 function close(P){if(!P||!P.open)return;P.open=false;document.removeEventListener("pointerdown",P.away,true);document.removeEventListener("pointerdown",P.dropAway,true);const K=KIT_PLAQUE,N=[...P.el.querySelectorAll(".kpk-n,.kpk-tabs,.kpk-rail,.kpk-post")];
  if(!still()&&N[0]&&N[0].animate){N.forEach(x=>x.animate([{opacity:1},{opacity:0}],{duration:K.closeMs,fill:"forwards"}));setTimeout(()=>destroy(P,true),K.closeMs+20)}else destroy(P,true)}
-function destroy(P,fromClose){if(!P)return;P.open=false;try{P.__nmo&&P.__nmo.disconnect()}catch(e){}document.removeEventListener("pointerdown",P.away,true);document.removeEventListener("pointerdown",P.dropAway,true);P.anims.forEach(a=>{try{a.cancel()}catch(e){}});P.anims.length=0;try{P.el.remove()}catch(e){}if(CUR===P){CUR=null;document.body.classList.remove("kpk-open");yieldCard();if(P.o.onClose&&fromClose!==false)try{P.o.onClose()}catch(e){}}}
+function destroy(P,fromClose){if(!P)return;P.open=false;try{P.__nmo&&P.__nmo.disconnect()}catch(e){}document.removeEventListener("pointerdown",P.away,true);document.removeEventListener("pointerdown",P.dropAway,true);P.anims.forEach(a=>{try{a.cancel()}catch(e){}});P.anims.length=0;try{P.el.remove()}catch(e){}if(CUR===P){CUR=null;document.body.classList.remove("kpk-open");yieldCard();backAsk();if(P.o.onClose&&fromClose!==false)try{P.o.onClose()}catch(e){}}}
 /* §98.1b RESULT CARD YIELDS TO THE PLAQUE BOARD (owner OD 26/11 ~21:41Z (b) «khung kết quả … che»; KK47): while a board is open, the kit result card (#rtoast, resultShow + kitResultCard)
    sits in the free span LEFT of the band (bottom unchanged), narrowed to that span when needed; the board never moves for the card. Restored when the board closes. */
 function yieldCard(){try{const t=document.getElementById("rtoast");if(!t)return;const P=CUR,on=t.classList.contains("on");
@@ -147,7 +155,7 @@ function yieldCard(){try{const t=document.getElementById("rtoast");if(!t)return;
  if(r.width>span){t.style.maxWidth=Math.floor(span*sc)+"px";t.style.minWidth="0";r=t.getBoundingClientRect()}
  const cx=r.left+r.width/2,want=r.left>=L&&r.right<=R?cx:(L+R)/2;t.style.setProperty("--kyx",Math.round((want-cx)*sc)+"px")}catch(e){console.error("kitPick yieldCard",e)}}
 setTimeout(()=>{for(const f of ["resultShow","kitResultCard"]){const f0=window[f];if(typeof f0!=="function"||f0.__ky)continue;const w=function(){const r=f0.apply(this,arguments);try{yieldCard()}catch(e){}return r};w.__ky=1;window[f]=w;try{if(f==="resultShow")resultShow=w;else kitResultCard=w}catch(e){}}},0);
-window.kitPick={open,postBox,yieldCard,drop:()=>{if(CUR)drop(CUR)},rect,obstacles,current:()=>CUR,close:()=>{if(CUR)CUR.close()},destroy:()=>{if(CUR)CUR.destroy()}};
+window.kitPick={open,postBox,yieldCard,drop:()=>{if(CUR)drop(CUR)},rect,obstacles,current:()=>CUR,close:()=>{if(CUR){backKeep(CUR);CUR.close()}},destroy:()=>{if(CUR){backKeep(CUR);CUR.destroy()}}};/* §98.1g: a board closed from OUTSIDE (not by its owner's own P.destroy) waits for its owner's back() */
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§98.1",title:"kitPick · cột treo thẻ lụa MỘT chỗ (1–4 thẻ một cột, 5–7 hai cột, 8+ ba cột mọc sang trái) · MỘT nút «Chọn» dưới thẻ đang nâng",where:"mọi bảng chọn thẻ gỗ: vòng người, vòng nhóm, bảo vật, lời đáp, việc với một người",
  html:()=>`<div data-kpkdemo style="position:relative;height:540px;border-radius:8px;background:linear-gradient(#efe4cf,#d9c7a4);overflow:hidden"></div><div class="kitpg-row"><button type="button" class="kbtn alt" data-kpkd="2">2 thẻ</button><button type="button" class="kbtn alt" data-kpkd="4">4 thẻ</button><button type="button" class="kbtn alt" data-kpkd="7">7 thẻ</button><button type="button" class="kbtn alt" data-kpkd="7" data-kpkup="a2">7 thẻ · nâng một thẻ</button></div>`});
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#kitpage [data-kpkd]");if(!b)return;e.stopPropagation();const h=document.querySelector("#kitpage [data-kpkdemo]");if(!h)return;

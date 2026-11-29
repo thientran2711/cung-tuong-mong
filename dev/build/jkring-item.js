@@ -242,23 +242,29 @@ let KRI_MH=null;
 function kriMH(on){const M=$("modal");KRI_MH=on?{d:Q[0]||null}:null;if(M)M.classList.toggle("kri-hide",!!on)}
 function kriLive(){const C=kitRingItem.cur;return !!(C&&C.L&&C.L.isConnected)}
 let KRI_DLG=null;
-function kriGiftOpen(){const m=Q[0],M=$("modal");if(!m||!M||M.hidden||typeof kipOn!=="function"||!kipOn(m)||(KRI_DLG===m&&kriLive()))return;KRI_DLG=m;
- const ops=M.querySelector(".opts");const L=m.opts.map((c,i)=>[c,i]).filter(([c,i])=>c&&c.ik!=null&&S.inv[c.ik]&&ops&&ops.querySelector(`.opt[data-m="${i}"]`));
- L.sort((a,b)=>(kipLocked(a[0])-kipLocked(b[0]))||(a[1]-b[1]));kriMH(1);
+function kriGiftOpen(){const m=Q[0],M=$("modal");if(!m||!M||M.hidden||typeof kipOn!=="function"||!kipOn(m))return;
+ /* picker-dom (K-LIST-PAGE) + kk81 (KRI_MH): a page turn / a card drawn for the ring redraws the SAME dialog (j3 resets #modal's class) while its ring is live → it stays hidden behind its ring; a ring whose layer is gone re-opens */
+ if(KRI_DLG===m&&kriLive()){kriMH(1);return}KRI_DLG=m;
+ /* the ring lists EVERY piece of the chest (kipList: all options, doable first), not only the cards of the drawn page (law 6c: no item vanishes) */
+ const L=kipList(m).map(x=>[x[0],x[1],x[2]]);kriMH(1);
  const verb=(typeof KIP_VERB!=="undefined"&&KIP_VERB[m.pid])||"Chọn";let V=m.pp&&m.pp.v;try{if(V!=null&&typeof V!=="object")V=(typeof byKey==="function"&&byKey(V))||liveRivals(true).find(x=>x.id===V)||null}catch(e){V=null}
  const who=V&&V.name?(typeof kitKnownName!=="function"||kitKnownName(V)?(typeof rkName==="function"&&V!==S?rkName(V)+" ":"")+V.name/* MAIN 186 ruling 28/11 ~06:44Z: rank title + name, as the card's title and Ghi chú */:""):m.pid==="giftto"?(m.pp&&m.pp.t==="emp"?"Hoàng thượng":m.pp&&m.pp.t==="th"?"Thái hậu":""):"";/* KK62 (RV-176 §7 c): Dâng quà names the receiver from its own pp.t (jgift «Dâng quà lên Hoàng thượng / Thái hậu»), never the dialog title («Dâng cho Dâng quà») */
  /* KIT-KRI-XL (E-S5 kipgo-ui3 «re-opened, no gift»): the dialog's option buttons are looked up LIVE — an opener (jts tsOpener) or any re-render shows the SAME dialog again with NEW .opts nodes, and the ring's «Chọn» clicked the stale detached button: no chooseM, the picker stayed queued and re-opened forever */
  const optB=i=>{const M2=$("modal"),o2=M2&&M2.querySelector(".opts");return(o2&&o2.querySelector(`.opt[data-m="${i}"]`))||null};
- const why=(c,i)=>{const b=optB(i);return c.kgwhy||(b&&b.disabled?((b.querySelector(".kwhy")||{}).textContent||"Chưa được"):kipLocked(c)?"Thiếu bạc":"")};
+ const why=(c,i)=>{const b=optB(i);if(c.kgwhy)return c.kgwhy;if(b)return b.disabled?((b.querySelector(".kwhy")||{}).textContent||"Chưa được"):kipLocked(c)?"Thiếu bạc":"";
+  /* a card not drawn (another page): the same reason j3 gives it when drawn (c.off from kitOff / kitOffBac) */
+  const poor=c.fx&&c.fx.bac&&S.bac+c.fx.bac<0;if(poor&&!c.off&&typeof kitOffBac==="function")kitOffBac(c,-c.fx.bac);
+  /* every hold-back the kit knows (jnolock kitLockWhy: kitOff · bạc · lock · khắc · unmet Cần · lk · temper) → its words */
+  const k=typeof kitLockWhy==="function"?kitLockWhy(c,m):c.off?(c.off.why||"off"):kipLocked(c)?"bac":"";if(!k)return"";
+  /* the same words the drawn card shows: its unmet Cần row first (j63 kr-why), then bạc / lock = «Thiếu bạc» (as the drawn path above) */
+  const n=Array.isArray(c.need)&&c.need.find(n=>n&&!n.ok);if(n&&n.t)return n.t;if(k==="bac"||k==="lock")return c.off&&c.off.why||"Thiếu bạc";
+  return /^(off|time|none|need)$/.test(k)?"Chưa được":k};
  kitRingItem.open({key:"gift:"+m.pid,title:(M.querySelector(".kptitle")||{}).textContent||verb,sub:who?`${verb} ${m.pid==="plantpick"?"của":"cho"} ${kriE(who)}`:""/* KK62: «Cài vào rương của <người>» (planting goes INTO her chest), every other verb «… cho <người>»; no name known = no line (never the dialog title) */,bg:kriBg(),
-  items:()=>{/* K-RING-QTY (KK61, RV-176 nit, law 6c): the grid folds same-kind same-offer twins into ONE tile ×N (jgpick inv-stack) and removes their cards —
-    the ring shows the same count on that tile (kit stack badge), so no piece of her chest is out of sight */
-   const sg=c=>{const e=S.inv[c.ik];return typeof invCan==="function"&&invCan(e)?[invSig(e),kipLocked(c),c.n||"",c.x||""].join("#"):null};const QN=new Map(),SEEN=new Set();
-   m.opts.forEach(c=>{if(!c||c.ik==null||!S.inv[c.ik])return;const s=sg(c);if(!s)return;QN.set(s,QN.has(s)?QN.get(s)+1:1+(typeof invMoreOnce==="function"?invMoreOnce(S,S.inv[c.ik],SEEN):0))});
-   return L.filter(([c])=>S.inv[c.ik]).map(([c,i])=>{const I=kipItem(S.inv[c.ik]);const w=why(c,i);const s=sg(c);return{id:i,src:I.src,name:I.name,grade:I.grade,qty:s?QN.get(s)||1:1,sub:[I.kind,I.use].filter(Boolean).join(" · "),lock:w||false,ref:{e:S.inv[c.ik]},c,i}})},
+  /* K-RING-QTY (KK61/KK62, law 6c): a stacked tile shows its ×N — the count kipList gives that tile (jgpick inv-stack: real pieces + her stack, the same count the grid tile shows) */
+  items:()=>L.filter(([c])=>S.inv[c.ik]).map(([c,i,q])=>{const I=kipItem(S.inv[c.ik]);const w=why(c,i);return{id:i,src:I.src,name:I.name,grade:I.grade,qty:q||1,sub:[I.kind,I.use].filter(Boolean).join(" · "),lock:w||false,ref:{e:S.inv[c.ik]},c,i}}),
   /* info = the item's kit detail + the option's own kit card (odds · Tốn · Được · Mất · Kèm) — the same display copy as the old grid detail (kipDetail) */
   info:it=>{try{kipSelect(M,m,it.i);const d=M.querySelector(".kipd");if(d){const c=d.cloneNode(true);c.querySelectorAll(".kipgo").forEach(x=>x.remove());c.classList.remove("kipd");return c.innerHTML}}catch(e){}return""},
-  acts:it=>[{n:verb,main:1,off:it.lock||"",fn:()=>{if(!Q[0]||Q[0].pid!==m.pid)return"close";/* the picker is no longer the open dialog */const b=optB(it.i);if(!b||b.disabled)return null;const a=kriSnap(V),l0=kriLogMark(),bn=kriBaseName(it);giveTo.out=null;if(typeof plantItem==="function")plantItem.out=null;const kr0=window.kaLastResult;window.__kriAct=1;try{b.click()}finally{window.__kriAct=0}
+  acts:it=>[{n:verb,main:1,off:it.lock||"",fn:()=>{if(!Q[0]||Q[0].pid!==m.pid)return"close";/* the picker is no longer the open dialog */let b=optB(it.i);if(!b){kipSelect($("modal"),m,it.i);b=optB(it.i)}/* not on the drawn page → draw it (the real dialog path), then click the real option, looked up live */if(!b||b.disabled)return null;const a=kriSnap(V),l0=kriLogMark(),bn=kriBaseName(it);giveTo.out=null;if(typeof plantItem==="function")plantItem.out=null;const kr0=window.kaLastResult;window.__kriAct=1;try{b.click()}finally{window.__kriAct=0}
    kriMH(0);KRI_DLG=null;/* a follow-up dialog of the act → the ring steps aside for it */if(Q.length&&!$("modal").hidden){return"close"}
    /* K-GIFT-OUT (KK64, KIT-KRI-XL leftover 2): the seal comes from what really became of the piece (giveTo.out / plantItem.out), never from log words —
       a world line written in the same tick («… phát hiện …», «… không thành …» of someone else) sealed a kept gift BẠI. Ghi chú = only the lines about THIS piece. */
@@ -266,7 +272,8 @@ function kriGiftOpen(){const m=Q[0],M=$("modal");if(!m||!M||M.hidden||typeof kip
    /* KK79 (K-KRI-RING-BIEU nit, law 11 — one act, one seal): a gift the act left undone (capped act slipped: the act card seals BỎ DỞ, nothing given, nothing
       lost) read BẠI on the ring. The act's own fresh result card says it; the ring takes BỎ DỞ from it (kitResultSeal "soft") */
    const K1=window.kaLastResult;if(K1&&K1!==kr0&&K1.ok==="soft")ok="soft";return{ok,who,title:`${verb} ${it.name}${who?" · "+who:""}`,rows:kriTgtRows(kriDiffRows(a,V,who),kr0,who).concat(L.length?[{k:"note",label:"Ghi chú",items:L}]:[])}}}],
-  onClose:()=>{kriMH(0);if(KRI_DLG===m&&Q[0]===m&&!M.hidden){KRI_DLG=null;const x=M.querySelector(".kit-x");if(x)x.click();else if(typeof closeModal==="function")closeModal()}KRI_DLG=null}})}
+  onClose:()=>{if(KRI_DLG&&KRI_DLG!==m)return;/* r7b: a STALE ring (its dialog left the queue under it) closed by the NEXT dialog's kitRingItem.open → that dialog owns KRI_DLG and kri-hide (KRI_MH) now; clearing them re-opened the ring and its onClose shut the new dialog (kit-pick-go ring_tangqua / ring_dangqua ERR, Q empty) */
+   kriMH(0);if(KRI_DLG===m&&Q[0]===m&&!M.hidden){KRI_DLG=null;const x=M.querySelector(".kit-x");if(x)x.click();else if(typeof closeModal==="function")closeModal()}KRI_DLG=null}})}
 (function(){const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);try{if(kitRingItem.cur&&!kriLive()){KRI_DLG=null;kitRingItem.close(true)}const M=$("modal");if(KRI_MH&&kriLive()&&M&&!M.hidden&&Q[0]===KRI_MH.d)M.classList.add("kri-hide");if(kriOn())kriGiftOpen()}catch(e){console.error("kri gift",e)}return r}})();
 /* the carried-gift flight of the old grid points at a hidden dialog: with the ring its result shows in place instead */
 if(typeof kitFxGiftCarry==="function"){const f0=kitFxGiftCarry;kitFxGiftCarry=function(){if(window.__kriAct||kitRingItem.cur)return;return f0.apply(this,arguments)}}
