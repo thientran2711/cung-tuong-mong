@@ -283,5 +283,79 @@ function nsCard(per,K,why,title,tgt){const B=(on()&&BAL.news.card)||null;if(!B)r
 /* «VÌ SAO» (kitWhy, j63 kaWhyCl): the reasons of a card come from the span's log clauses; a clause that is other people's business only never
    becomes a reason on her card (it stays in the Sổ ghi) */
 if(typeof kaWhyCl==="function"){const w0=kaWhyCl;kaWhyCl=function(){const L=w0.apply(this,arguments);try{if(on()&&Array.isArray(L)){const F=L.filter(c=>!nsNpcLine(c));F.side=L.side;return F}/* keep the kwside set (KAWHY-VERDICT: a side clause is never a cause) */}catch(e){}return L}}
-Object.assign(window,{nsSieve,nsCard,nsHouse,nsHerLine,nsNpcLine,nsMonth,nsSieveQ:sieveQ,nsGossipSkip,nsOpen,nsRecMerge:recMerge,nsMask:maskNames});
+/* RESULT-GON (owner 29/11 19:34Z, iPad, shot of a Hành sự result: ~20 lines of palace chatter above MẤT / KÈM — «Tôi đã nói cái danh sách này phải làm
+   gọn lại rồi mà»; her standing rule OD 26/11 ~04:40Z «tràn lan đại hải»). A result card shows ONLY (1) her act's own Được / Mất / Kèm and (2) at most
+   BAL.news.card.newsMax lines of NEWS that touch HER play (evidence on / against her, her people, rank changes of the consorts she knows, danger),
+   ranked by weight; every other line is only in the Sổ ghi, behind ONE «Xem đủ trong Sổ ghi (+n)» line. Never «???» (kitNoUnkDom).
+   The news lines of a card are the KAK knowledge lines (j63 kaKnowSince: kitKnow / noteAdd / intelAdd) that are NOT her act's own learning:
+   a palace record (hr:), a rank change (rk:), a person met / «xưng danh» (id:, the «biết tên» row already tells it), and every line learned in a
+   LATER buổi than the act's snapshot (time passing: the buổi / day / tuần change after the act). Her act's own learning (same buổi) stays a gain. */
+const NWS={more:0,kept:[],fold:[]};window.NSV.news=NWS;
+const bK=()=>{try{return [S.year,S.month,S.tuan,S.buoi||0].join(":")}catch(e){return""}};
+try{if(typeof KAK!=="undefined"&&KAK&&Array.isArray(KAK.L)){const L=KAK.L;L.push=function(){for(const x of arguments)if(x&&typeof x==="object"&&x.b==null)x.b=bK();return Array.prototype.push.apply(this,arguments)}}}catch(e){}
+if(typeof rsnap==="function"){const r0=rsnap;rsnap=function(){const b=r0.apply(this,arguments);try{if(b&&b.nsB==null)b.nsB=bK()}catch(e){}return b}}
+const NW_NEWSK=/^(hr|rk|id):/;
+const NW_DANGER=/chứng cứ|bằng chứng|tang vật|nhân chứng|tố giác|tố cáo|vu (cho|khống|oan)|hãm hại|hại |độc|nhắm vào|bị phạt|cấm túc|nghi ngờ|dò xét|theo dõi/i;
+const NW_RANK=/tấn phong|sắc phong|thăng phẩm|giáng|bị phế|phế ngôi|lãnh cung|cấm túc|lập .*Hoàng hậu/i;
+const NW_LIFE=/mang thai|có thai|hạ sinh|sinh hạ|sảy thai|băng hà|qua đời|mà chết/i;
+function nsDirect(t){return /(^|[^\p{L}])(ngươi|Ngươi)([^\p{L}]|$)/u.test(t)||hasAny(t,herWords())}
+/* weight of one news line for HER play; 0 = the Sổ ghi only */
+function nsNewsW(t,k){t=txtOf(t);k=String(k||"");if(!t)return 0;if(/^id:/.test(k))return 0;/* a face met / a name told: the «biết tên» row */
+ const d=nsDirect(t);if(d&&NW_DANGER.test(t))return 6;if(d)return 5;if(NW_DANGER.test(t)&&/chứng cứ|bằng chứng|tang vật|độc|tố giác|tố cáo/.test(t))return 3;
+ if(NW_RANK.test(t)&&hasAny(t,npcWords()))return 3;if(NW_LIFE.test(t)&&hasAny(t,npcWords()))return 2;if(/^i:/.test(k))return 2;return 0}
+/* the card form of a news line: its first sentence, no «(…)» aside, no «Lý do: …» (the Sổ ghi keeps the whole line) */
+function nsNewsShort(t){let s=txtOf(t).replace(/\s*\([^()]*(\([^()]*\)[^()]*)*\)/g,"").replace(/\s*Lý do:.*$/,"").trim();const m=s.match(/^(.+?[.!?…])(\s|$)/);if(m&&m[1].length>=12)s=m[1];return s}
+const nwKey=t=>nsNewsShort(t).toLowerCase().replace(/\bnay\s+/g,"").replace(/[.!?…\s]+$/,"").replace(/\s+/g," ");
+/* split the KAK lines of a span: [own lines (gains), kept news (≤ newsMax, by weight), folded news] */
+function nsNewsSplit(n,before){const own=[],nw=[];try{if(n==null||typeof KAK==="undefined")return null;const B=(BAL.news&&BAL.news.card)||{};const b0=before&&before.nsB;
+  const m=new Map();for(const x of KAK.L.slice(Math.max(0,n-KAK.base))){const e=m.get(x.k);if(!e||x.p>=e.p)m.set(x.k,x)}
+  const V=[...m.values()];const T=V.map(x=>x.t);const V2=V.filter((x,i)=>!T.some((u,j)=>j!==i&&u!==x.t&&x.t.includes(u)));
+  for(const x of V2){const later=b0!=null&&x.b!=null&&x.b!==b0;const tt=txtOf(x.t);if(NW_NEWSK.test(String(x.k||""))||later||(NW_RANK.test(tt)||NW_LIFE.test(tt)||nsNpcLine(tt)||NS_NPC_LEAD.test(tt))&&!nsDirect(tt))nw.push(x);/* a rumour / other people's business is news even inside her act's buổi */else own.push(x.t)}
+  const seen=new Set(),kept=[],fold=[];const sc=nw.map((x,i)=>({x,i,w:nsNewsW(x.t,x.k)})).sort((a,b)=>b.w-a.w||a.i-b.i);
+  const mx=B.newsMax!=null?B.newsMax:3,mn=B.newsMin!=null?B.newsMin:2;
+  for(const o of sc){const k=nwKey(o.x.t);if(seen.has(k)){continue}seen.add(k);if(o.w>=mn&&kept.length<mx)kept.push(nsNewsShort(o.x.t));else fold.push(o.x.t)}
+  return {own,kept,fold}}catch(e){console.error("nsNewsSplit",e);return null}}
+/* the folded news lines reach the Sổ ghi (S.hrec, shown by recMerge) when the log itself does not already hold them */
+function nsNewsRec(fold,before){try{if(!fold||!fold.length)return;const n=Math.max(0,(S.logSeq||0)-((before&&before.seq)||0));const LG=(S.logs||[]).slice(0,Math.min(n+40,(S.logs||[]).length)).map(txtOf).join(" \n ");
+  for(const t of fold){const s=nsNewsShort(t);if(!s||LG.includes(s.replace(/[.!?…]+$/,"")))continue;if(!(hasAny(txtOf(t),npcWords())||nsDirect(txtOf(t))))continue;/* a fragment naming nobody («Sủng 65, 0 đêm tháng này») is the Tin báo's, not a record */recPush({t:txtOf(t)})}}catch(e){console.error("nsNewsRec",e)}}
+if(typeof kaKnowSince==="function"){const k0=kaKnowSince;kaKnowSince=function(n){NWS.more=0;NWS.kept=[];NWS.fold=[];if(!on())return k0.apply(this,arguments);
+ const R=nsNewsSplit(n,NWS.before);if(!R)return k0.apply(this,arguments);NWS.kept=R.kept;NWS.fold=R.fold;NWS.more=R.fold.length;nsNewsRec(R.fold,NWS.before);NSV.stat.newsFold=(NSV.stat.newsFold||0)+R.fold.length;
+ return R.own.concat(R.kept)}}
+/* familiarity rows («Liêu ma ma: biết tên», kaMorePeople / kaKnRows) are people news too: at most BAL.news.card.knowMax on a card, the rest
+   counted in «(+n)» and written ONE line in the Sổ ghi («Biết tên: A, B, C.»); her chosen target and people named in the title stay */
+const NW_KN=/^(thấy mặt|biết tên|quen biết)$/i;
+function nsCardKn(SV,title){try{const B=(BAL.news&&BAL.news.card)||{};const mx=B.knowMax!=null?B.knowMax:2;if(!SV||!Array.isArray(SV.keep))return SV;
+  const ttl=txtOf(title);const isKn=x=>x&&Array.isArray(x[1])&&x[1].length&&x[1].every(t=>NW_KN.test(txtOf(t)))&&!(x[2]&&x[2].length);
+  const K=SV.keep.filter(isKn);if(K.length<=mx)return SV;const drop=K.filter(x=>!ttl.includes(txtOf(x[0]))).slice(Math.max(0,mx-K.filter(x=>ttl.includes(txtOf(x[0]))).length));
+  if(!drop.length)return SV;SV.keep=SV.keep.filter(x=>!drop.includes(x));NWS.kn=(NWS.kn|0)+drop.length;
+  const by=new Map();for(const x of drop){const w=txtOf(x[1][0]);w&&(by.has(w)||by.set(w,[]),by.get(w).push(txtOf(x[0])))}
+  for(const [w,L] of by)recPush({t:`${title?txtOf(title)+" — ":""}${w.charAt(0).toUpperCase()+w.slice(1)}: ${L.join(", ")}.`});return SV}catch(e){console.error("nsCardKn",e);return SV}}
+const nsCard0=nsCard;const nsCardW=function(per,K,why,title,tgt){const P=Array.isArray(per)?per:[];
+ /* no person row to fold → nsCard returns null and j63 keeps `per`: run the familiarity cap on `per` itself */
+ const SV=nsCard0.apply(this,arguments);if(SV)return nsCardKn(SV,title);if(!on())return SV;const R=nsCardKn({keep:P.slice()},title);if(R.keep.length!==P.length){P.length=0;P.push(...R.keep)}return SV};
+/* Tin báo «Ngươi biết thêm N điều» (jnotice kitKnowFlush → kitNotice kind know): her own learning stays whole; the palace news inside it (rank
+   changes, births / deaths, the big-harm records of others) keeps at most BAL.news.card.newsMax lines by weight, the rest is in the Sổ ghi only */
+if(typeof kitKnowMany==="function"){const m0=kitKnowMany;kitKnowMany=function(){NWS.many=(NWS.many|0)+1;try{return m0.apply(this,arguments)}finally{NWS.many--}}}/* a LIST told on purpose (the sắc phong of SELSCENE) is never cut */
+/* nsKnowCap(L): called by jnotice kitKnowFlush on the batch of lines (L = texts) before the notice is made; returns the lines to show */
+function nsKnowCap(L){try{if(!on()||NWS.many>0||!Array.isArray(L)||L.length<2)return L;
+  const B=(BAL.news&&BAL.news.card)||{};const mx=B.newsMax!=null?B.newsMax:3,mn=B.newsMin!=null?B.newsMin:2;
+  const isNews=t=>{t=txtOf(t);return !nsDirect(t)&&(NW_RANK.test(t)||NW_LIFE.test(t)||nsNpcLine(t))};
+  const keep=new Set(),nw=[];L.forEach((t,i)=>isNews(t)?nw.push({t,i,w:nsNewsW(t,"")}):keep.add(i));
+  const seen=new Set();let k=0,cut=0;
+  for(const o of nw.slice().sort((a,b)=>b.w-a.w||a.i-b.i)){const key=nwKey(o.t);if(seen.has(key)){cut++;continue}seen.add(key);if(o.w>=mn&&k<mx){keep.add(o.i);k++}else cut++}
+  /* many «X xưng danh với ngươi.» = ONE line «X, Y, Z xưng danh với ngươi.» (every name kept, one row) */
+  const XD=/^(.+?) xưng danh với ngươi\.?$/;const xd=L.map((t,i)=>[txtOf(t).match(XD),i]).filter(x=>x[0]);const L0=L.slice();
+  if(xd.length>=2){L0[xd[0][1]]=`${xd.map(x=>x[0][1]).join(", ")} xưng danh với ngươi.`;for(const x of xd.slice(1))keep.delete(x[1])}
+  if(cut)NSV.stat.knowCut=(NSV.stat.knowCut||0)+cut;
+  const out=L0.map((t,i)=>keep.has(i)?(isNews(t)?nsNewsShort(t):t):null).filter(t=>t!=null);return out}catch(e){console.error("nsKnowCap",e);return L}}
+/* the card: «Xem đủ trong Sổ ghi (+n)» (n = news lines + people kept off the card), and no «???» anywhere in its prose */
+if(typeof resultShow==="function"){const s0=resultShow;resultShow=function(title,before){NWS.before=before||null;NWS.more=0;NWS.kn=0;let r;try{r=s0.apply(this,arguments)}finally{NWS.before=null}
+ try{const t=document.getElementById("rtoast");if(t&&t.classList.contains("karesult")&&t.classList.contains("on")){const L=window.kaLastResult||{};const n=(NWS.more|0)+(NWS.kn|0)+((L.fold&&L.fold.length)|0);
+  /* the kept news is not a gain: its own row «Tin» (the same kit row .kr / .krl / .krv / .kitem as Được / Mất), after Mất */
+  if(NWS.kept.length){const D=t.querySelector(".kb .kr-duoc");const keys=new Set(NWS.kept.map(nwKey));const mv=D?[...D.querySelectorAll(".kitem")].filter(x=>keys.has(nwKey(x.textContent))):[];
+   if(mv.length){const row=document.createElement("span");row.className="kr kr-tin";row.innerHTML='<span class="krl">Tin</span><span class="krv"></span>';const V=row.querySelector(".krv");mv.forEach(x=>V.appendChild(x));
+    const M=t.querySelector(".kb .kr-mat")||D;M.after(row);if(D&&!D.querySelector(".kitem"))D.remove();
+    try{if(Array.isArray(L.rows)){const dr=L.rows.find(r=>r.k==="duoc");if(dr){dr.items=dr.items.filter(x=>!keys.has(nwKey(x)));if(!dr.items.length)L.rows.splice(L.rows.indexOf(dr),1)}const at=L.rows.findIndex(r=>r.k==="mat");L.rows.splice(at>=0?at+1:L.rows.length,0,{k:"tin",label:"Tin",items:mv.map(x=>txtOf(x.innerHTML))})}}catch(e){}}}
+  const a=t.querySelector(".kalog");if(a)a.textContent=`Xem đủ trong Sổ ghi${n>0?` (+${n})`:""}`;if(typeof kitNoUnkDom==="function")kitNoUnkDom(t);L.newsMore=n;L.news=NWS.kept.slice()}}catch(e){console.error("nsNews card",e)}return r}}
+Object.assign(window,{nsSieve,nsCard:nsCardW,nsKnowCap,nsNewsW,nsNewsSplit,nsHouse,nsHerLine,nsNpcLine,nsMonth,nsSieveQ:sieveQ,nsGossipSkip,nsOpen,nsRecMerge:recMerge,nsMask:maskNames});
 })();
