@@ -55,7 +55,9 @@ html.kpnarrow button.ka.kbare.kbare{--kasq:${KIT_SQOPT.narrow}px}
 .kscn-tag{display:inline-block;width:max-content;max-width:12em;text-align:center;font-size:.82rem;line-height:1.2;color:var(--ink,#3a2a1c);padding:2px 6px;border-radius:8px;background:#fffaf0e8;border:1px solid color-mix(in srgb,var(--tc,#5a6878) 70%,#fff);box-shadow:0 2px 6px #0003}
 /* §93.5a FIXED-SIZE NAME PLATE: one width + one height (2 lines) for every plate of a row of figures (law 10); a long name wraps inside it, never runs on, never cut (OD:L177) */
 html .kscn-tag.kscn-fix{width:var(--kscn-fixW,7.6em);max-width:none;min-height:calc(2.3em + 4px);display:inline-flex;flex-direction:column;justify-content:center;white-space:normal;overflow-wrap:anywhere;font-size:.74rem;line-height:1.15;box-sizing:border-box}
-html.kv2 .kscn-tag.kscn-fix{--kscn-fixW:8.4em}`;document.head.appendChild(st)}catch(e){}})();
+html.kv2 .kscn-tag.kscn-fix{--kscn-fixW:8.4em}
+/* KK84 K-RING-PLATE (OWNER 29/11 «Lỗi tên dưới chân kìa»: «Trăng soi rèm ngọc» squeezed to 3 lines in the 7.6em plate): the title plate on a fixed name plate takes its ONE-LINE width, centred, and may stand out of the plate sideways (like the stage tag); only a name longer than 16em wraps (balanced, §82.2) */
+html .kscn-tag.kscn-fix>.kdh{align-self:center;width:max-content;max-width:16em;margin:0 0 2px}`;document.head.appendChild(st)}catch(e){}})();
 function kscnGeo(){const h=document.querySelector("header.hud"),b=document.querySelector("nav.bar");const hr=h?h.getBoundingClientRect():{bottom:0,left:0,right:innerWidth},br=b?b.getBoundingClientRect():{top:innerHeight};
  const t=Math.round(hr.bottom+4),bt=Math.round(br.top-4),L=Math.round(hr.left),R=Math.round(innerWidth-hr.right);return{t,H:bt-t,L,R,w:innerWidth-L-R}}
 function kscnCalm(){try{return(typeof reducedMotion==="function"&&reducedMotion())||(typeof kfStill==="function"&&kfStill())}catch(e){return false}}
