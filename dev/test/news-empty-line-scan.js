@@ -31,6 +31,7 @@ for(const dev of DEVS){const ctx=await D.newDeviceContext(b,dev,{deviceScaleFact
   let m=await meas();if(m.none){await p.waitForTimeout(2500);m=await meas()}/* a cold panel may open after its veil */
   const ctrl=cs.startsWith('control:');const bad=m.none?(opened===true&&!cs.startsWith('board')?'not opened':''):ctrl?(m.empty?'':'note missing'):(m.empty?'stray note':'')+((m.x||m.btns.length)?'':' no way out')+(/^Đã (hiểu|rõ)$/.test(m.mr)?' close-only card':'');
   n++;if(bad)fails++;console.log(`${bad?'FAIL':'ok  '} ${dev} ${cs} ${bad} ${JSON.stringify(m)}`);
+  if(SHOT&&!m.none){await g.waitForFunction(()=>{const v=document.getElementById('kveil');return !v||v.hidden},null,{timeout:15000}).catch(()=>{});await p.waitForTimeout(400)}/* RV-202 nit: the still is taken after the screen veil is gone */
   if(SHOT&&!m.none)await p.screenshot({path:`${SHOT}/${dev}-${cs.replace(/[:]/g,'-')}.png`})}
  if(errs.length)console.log('pageerrors',dev,errs.slice(0,5));await ctx.close()}
 await b.close();srv.close();console.log(`\n${n} cases, ${fails} FAIL`);process.exit(fails?1:0)})();
