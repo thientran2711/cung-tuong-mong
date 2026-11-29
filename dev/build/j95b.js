@@ -214,7 +214,7 @@ function spyOther95b(y){try{return typeof spyIn70==="function"&&spyIn70(S,y)}cat
 function j95bHear(r){const y=RV(r.y);if(!y||!y.alive)return;r.known=1;J95B.stat.heard++;const x=r.x!=null?RV(r.x):null;
  const src=x?`người bên cung ${x.name}`:"có kẻ";const txt=`Nghe đồn ${src} đã rỉ tai ${y.name} rằng ngươi ${r.txt}. Dạo này ${y.name} nhìn ngươi lạnh hẳn đi.`;
  try{noteAdd(y.id,`Nghe đồn: ${src} rỉ tai nàng rằng ngươi ${r.txt} (lời đồn)`,1)}catch(e){}J95B.notes.push(txt);if(J95B.notes.length>100)J95B.notes.splice(0,50);
- Q.push(j95bRumCard(r.u))}
+ {const c=j95bRumCard(r.u);if(c)Q.push(c)}}
 /* save-unseen-lists r2 (rv r2 FIX 1, LAW 11): «Nghe đồn» is carried by the rumour id (j3 rcpReg) and made again from S.j95b.rum on load */
 const j95bRumCard=rcpReg("j95bRum",u=>{const z=j95bZ();const r=z.rum.find(q=>q.u===u);if(!r||r.cleared)return null;const y=RV(r.y);if(!y||!y.alive)return null;const x=r.x!=null?RV(r.x):null;
  const src=x?`người bên cung ${x.name}`:"có kẻ";const txt=`Nghe đồn ${src} đã rỉ tai ${y.name} rằng ngươi ${r.txt}. Dạo này ${y.name} nhìn ngươi lạnh hẳn đi.`;
