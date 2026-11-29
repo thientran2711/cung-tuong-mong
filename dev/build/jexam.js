@@ -199,14 +199,18 @@ function exDrop(){try{if(Array.isArray(deck))deck=deck.filter(a=>!(a&&a.exam))}c
    window (exSrvOpen) — now also puts the ONE kit event card in front of her: «Thi ngay» (the same exam as the Hành sự card: its Sức and khắc,
    then the board) / «Để sau» (the card stays in Hành sự to the end of the window). On the window's last tuần the same card comes once more
    (last=1) with one log line. ex: 1 = consort exam card (exCard), 2 = Nội vụ phủ maid exam card (exSrvCard). No chance is rolled here. */
-function exAsk(ex,last){try{if(!S||S.dead||(typeof quiet!=="undefined"&&quiet)||(typeof NLP!=="undefined"&&NLP))return;
- const a=ex===2?exSrvCard():exCard();if(!a||a.lock)return;const e=ex===2?exSrvS():exS(S);if(e.pend)return;
- if(Q.some(m=>m&&m.exAsk===ex))return;const k=BAL.ex.k,ok=can(k)&&canPay(a);const rk=ex===2?exSrvName(e.to):exRk(e.to);
+/* b-qcard-reload (LAW 11, reports/b-qcard-reload.md): the card is MADE by one generator carried as data (j3 rcpReg: ex + last) — the step that opens
+   the window writes the sổ at once with code cards left out (jqsave), so a true reload at that step LOST it (T1, SUL Fold year flip); now serQ writes
+   {rk:"exAsk",ra:[ex,last]} and the load makes it again against the loaded window (a window gone, sat or mid-board → no card, rcpMk lapses it). */
+const exAskCard=rcpReg("exAsk",(ex,last)=>{if(!S||S.dead||!exLive(ex))return null;
+ const a=ex===2?exSrvCard():exCard();if(!a||a.lock)return null;const e=ex===2?exSrvS():exS(S);if(e.pend)return null;const k=BAL.ex.k,ok=can(k)&&canPay(a);const rk=ex===2?exSrvName(e.to):exRk(e.to);
  const names=a.t.replace(/^[^:]*:\s*/,"").replace(/\.\s.*$/,"");
  const h=`<p>${last?`Hạn khảo hạch ${ex===2?"":"tấn phong "}${rk} chỉ còn tuần này (đến hết ${exDateW(e.w1)}).`:`Nội vụ phủ báo: ngươi được dự khảo hạch ${ex===2?"":"tấn phong "}${rk}, hạn đến hết ${exDateW(e.w1)}.`} Thi: ${names}.</p>`;
- Q.push({ev:1,exAsk:ex,t:last?"Sắp hết hạn khảo hạch":(ex===2?"Khảo hạch Nội vụ phủ":"Khảo hạch tấn phong"),who:pMe(),h,opts:[
+ return{ev:1,exAsk:ex,t:last?"Sắp hết hạn khảo hạch":(ex===2?"Khảo hạch Nội vụ phủ":"Khảo hạch tấn phong"),who:pMe(),h,opts:[
   {n:"Thi ngay",fx:Object.assign({},a.c),off:!ok,x:`${word(a.o)} · tốn: ${k} khắc${ok?"":" (hôm nay không đủ, thi ở Hành sự)"} · được: ${a.x} · hỏng: chờ ${exAskCdW(ex,e)} tuần mới được thi lại`,go:()=>{try{if(!exLive(ex)){exStale(ex);return}spend(k);exGo(ex)}catch(x){console.error("exAsk",x)}}},
-  {n:"Để sau",x:last?"được: giữ sức hôm nay · mất: hết tuần này không thi là lỡ hạn":`được: giữ sức hôm nay · thẻ «${a.n}» ở Hành sự đến hết hạn`,go:()=>{if(!exLive(ex)){exStale(ex);return}if(ex===2)exSrvAdd();else exAdd()}}]});
+  {n:"Để sau",x:last?"được: giữ sức hôm nay · mất: hết tuần này không thi là lỡ hạn":`được: giữ sức hôm nay · thẻ «${a.n}» ở Hành sự đến hết hạn`,go:()=>{if(!exLive(ex)){exStale(ex);return}if(ex===2)exSrvAdd();else exAdd()}}]}});
+function exAsk(ex,last){try{if(!S||S.dead||(typeof quiet!=="undefined"&&quiet)||(typeof NLP!=="undefined"&&NLP))return;
+ if(Q.some(m=>m&&m.exAsk===ex))return;const m=exAskCard(ex,last?1:0);if(!m)return;Q.push(m);
  try{showModal()}catch(x){}}catch(x){console.error("exAsk",x)}}
 /* d-maid-road (MAIN 181 / F s21e, whole family of exam doors): ONE live check for every way into an exam — the «Thi ngay» / «Để sau» card
    (exAsk), the Hành sự card (exCard / exSrvCard) and their re-add (exAdd / exSrvAdd). Before: sitting from the Hành sự card left the queued

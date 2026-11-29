@@ -13,6 +13,7 @@
      nl-4s      after «Nhận thân phận» she answers what comes for 4 s → reload → every top-bar number + date exactly as on screen.
      drift      a seeded life, taps over the new year with one act after each: after every moment the sổ equals the screen (Danh, Sủng, Bạc, Đức, Tài, Sắc,
                 Tâm cơ, Sức, Thái hậu, date); reload 0 s and 4 s after the last tap → the same numbers.
+     exask-*    the exam offer card (jexam exAsk) queued by a step: open / last tuần / serving maid → true reload → the card back, answered (b-qcard-reload).
    env SUL_ONLY=tinbao,nl-0s · SUL_MUTATE=rk2 (a remade card pays again) | nt (the sổ loses the notice list) | evh (loses the held cards) | nl (the life-start write is delayed: none while
    the identity card is open, none at once at «Nhận thân phận») — a MUTATE run must FAIL.
    usage: node dev/test/save-unseen-lists.js [page=index.html] [devices=fold,ipadAir] [seed=1]   (serves the repo root = the BUILT site)
@@ -157,6 +158,42 @@ async function flipcards(b,dev,url,seed,flip,wait){return play(b,dev,url,seed,as
  return{pass,line:`${flip} ${wait} ms · ${r.k0} → ${r.key} · open/waiting ${r.L.length} (${r.L.filter(x=>x.endsWith('*')).length} with choices): ${r.L.join(' | ')}
     after reload ${a?a.key:'NO «Tiếp tục»'} · ${a?(miss.length?'LOST '+miss.length+': '+miss.join(' | '):'every card back ('+a.L.length+')'):''}${a&&a.v!==r.v?' · DRIFT '+a.v+' (was '+r.v+')':a?' · same numbers':''}${a&&a.hud!==r.hud?(r.ksf?' · HUD counting at capture (kitStatFx '+r.ksf+'), not compared':' · HUD '+a.hud+' (was '+r.hud+')'):''}${duty?` · Lễ nghĩa after reload: Bạc ${duty.db} (card ${duty.fx.bac})${dutyOk?'':' WRONG'}`:' · no Lễ nghĩa card'}${' · remake ×2 of '+r.rkN+' rk cards: '+(r.rk2.length?'SIDE EFFECT '+r.rk2.join(' | '):'no side effect')}${r.code.length?' · code cards with no generator at the flip: '+r.code.join(' | '):''}${a&&a.fail.length?' · rcpFail '+a.fail.join(','):''}${pe.length?' · pageerror '+pe[0]:''}`}})}
 
+/* ---------- exask (b-qcard-reload, reports/b-regate-save.md T1 + LAW 11) ----------
+   The exam offer card «Khảo hạch tấn phong» / «Sắp hết hạn khảo hạch» / «Khảo hạch Nội vụ phủ» (jexam exAsk: Thi ngay / Để sau, options run code)
+   is queued BY A STEP (the window opens at the tuần tick / the month's merit rise). That step is written at once with code cards left out, so on
+   LIVE a TRUE reload at that step lost the card (Fold year flip, Lục Hàm Yên). Variants: open (consort window opens), last (its last tuần),
+   srv (a serving maid's Nội vụ phủ window). TEST SETUP ONLY: the window is made to open at the next step (exElig true from the step / the
+   merit rise forced at the step); the card itself, the step, the save, the reload are the game's own. Pass = the card waits at the step, comes
+   back after the reload (same title, 2 choices, same date), «Để sau» keeps the Hành sự card, «Thi ngay» sits the exam (window used, card gone). */
+const EXARM={open:`(()=>{const e=exS(S);const k0=__sbr.key();const el=exElig;exElig=p=>p===S?__sbr.key()!==k0:el(p);e.pass=0;e.pend=0;e.w0=e.w1=null;e.cd=0;delete e.rem})()`,
+ last:`(()=>{const e=exS(S);const el=exElig;exElig=p=>p===S?true:el(p);e.pass=0;e.pend=0;e.cd=0;const w=wk();e.w0=w;e.w1=w+1;delete e.rem})()`,
+ srv:`(()=>{const k0=__sbr.key();const nb=nextBuoi;nextBuoi=function(){const r=nb.apply(this,arguments);try{if(__sbr.key()!==k0&&!window.__exsrv){window.__exsrv=1;S.srv.ex={};exSrvOpen((S.srv.rk||0)+1);render()/* the step's own render after the month's merit rise (j42 srvMonth → exSrvGate) */}}catch(x){console.error(x)}return r}})()`};
+async function exask(b,dev,url,seed,kind,pick){return play(b,dev,url,seed,async(p,open,pe)=>{await open();
+ const r=await p.evaluate(async([arm,orig,vec])=>{__sbr.newLife(orig);await __sbr.settle();eval(arm);
+  const sl=t=>new Promise(r=>setTimeout(r,t));const tap=()=>{used=BAL.time.khac;const n=document.getElementById('next');n.disabled=false;n.click()};
+  const all=()=>Q.concat(typeof SP13!=='undefined'?SP13.L.map(x=>x.m):[],typeof EVHOLD!=='undefined'?EVHOLD.map(h=>h.m):[]);
+  let at=null;for(let n=0;n<10&&!at;n++){const k0=__sbr.key();const b0=__sbr.busy;__sbr.busy=function(){if(__sbr.key()!==k0)throw 'flip';return b0.call(this)};
+   tap();try{for(let i=0;i<240&&__sbr.key()===k0;i++){await __sbr.settle1();await sl(250);if(i%12===11&&__sbr.key()===k0&&!b0.call(__sbr))tap()}}catch(e){if(e!=='flip')throw e}finally{__sbr.busy=b0}
+   for(let i=0;i<120&&((typeof SP13!=='undefined'&&SP13.nb)||__sbr.dawn()||!!document.querySelector('.kmov:not(.km-out) button,#kmrew button'));i++){
+    if(__sbr.dawn()){const d=document.getElementById('dawn');const bt=[...d.querySelectorAll('button')].filter(x=>__sbr.vis(x));if(bt.length)bt[bt.length-1].click();else{d.classList.remove('on');d.hidden=true}}
+    const sc=document.querySelector('.kmov:not(.km-out) button,#kmrew button');if(sc)sc.click();await sl(100)}
+   await sl(800);const m=all().find(m=>m&&m.exAsk);if(m)at={t:m.t,o:m.opts.length,rk:m.rk||'',save:typeof jqSaveable==='function'?jqSaveable(m):null,key:__sbr.key(),v:eval(vec)(S)};else await __sbr.settle()}
+  return at},[EXARM[kind],kind==='srv'?'cnv':'thd',VEC]);
+ if(!r)return{pass:false,line:`${kind}: the offer card never came at a step (setup)`};
+ const t=await reloadTitle(p,open);let a=null;
+ /* TEST SETUP ONLY: her (forced) eligibility is part of the life, so it holds after the reload as it does in play (exElig reads her state) */
+ if(kind!=='srv')await p.evaluate(()=>{const el=exElig;exElig=q=>q===S?true:el(q)});
+ if(t.cont){await cont(p);a=await p.evaluate(async([vec,pick])=>{const all=()=>Q.concat(typeof SP13!=='undefined'?SP13.L.map(x=>x.m):[],typeof EVHOLD!=='undefined'?EVHOLD.map(h=>h.m):[]);
+   const m=all().find(m=>m&&m.exAsk);const o={key:__sbr.key(),v:eval(vec)(S),t:m?m.t:'',n:m?m.opts.length:0,fail:(window.__rcpFail||[]).map(x=>x.slice(0,2).join(':'))};if(!m)return o;
+   /* answered after the reload, as a player: the card to the front, its option tapped */
+   const ex=m.exAsk;const i=Q.indexOf(m);if(i<0){Q.unshift(m);const j=SP13.L.findIndex(x=>x.m===m);if(j>=0)SP13.L.splice(j,1)}else if(i>0){Q.splice(i,1);Q.unshift(m)}
+   window.__exAuto=1;S.suc=Math.max(S.suc||0,50);used=0;showModal();const k=m.opts.findIndex(x=>x.n===(pick==='go'?'Thi ngay':'Để sau'));o.off=!!m.opts[k].off;chooseM(k);
+   const e=ex===2?exSrvS():exS(S);o.after={card:all().some(x=>x&&x.exAsk===ex),deck:(deck||[]).some(x=>x&&x.exam&&(ex===2?x.exam===2:x.exam!==2)),open:exLive(ex),sat:ex===2?(e.n||0)>0||!!(S.srv.ex&&!S.srv.ex.w1):!!(e.pass||e.cd>S.turn||e.last)};return o},[VEC,pick])}
+ const back=a&&a.t===r.t&&a.n===r.o&&a.key===r.key&&a.v===r.v;
+ const ans=a&&a.after?(pick==='go'?(!a.after.card&&!a.after.deck&&!a.after.open):(!a.after.card&&a.after.deck&&a.after.open)):false;
+ const pass=t.cont&&back&&(ans||(pick==='go'&&a&&a.off))&&!pe.length;
+ return{pass,line:`${kind} · at the step ${r.key}: «${r.t}» ×${r.o} (saveable ${r.save}${r.rk?', rk '+r.rk:''}) · reload → ${t.cont?a.key:'NO «Tiếp tục»'} · ${a&&a.t?'card back «'+a.t+'» ×'+a.n:'LOST «'+r.t+'»'}${a&&a.v!==r.v?' · DRIFT':a?' · same numbers':''}${a&&a.after?` · «${pick==='go'?'Thi ngay':'Để sau'}»${a.off?' (off: not enough khắc)':''} → card ${a.after.card?'still there':'gone'}, Hành sự card ${a.after.deck?'kept':'gone'}, window ${a.after.open?'open':'used'}${ans?'':' WRONG'}`:''}${a&&a.fail.length?' · rcpFail '+a.fail.join(','):''}${pe.length?' · pageerror '+pe[0]:''}`}})}
+
 /* ---------- drift ---------- */
 async function drift(b,dev,url,seed){const one=wait=>play(b,dev,url,seed,async(p,open,pe)=>{await open();
  const r=await p.evaluate(async([v])=>{const V=eval(v);__sbr.newLife('thd');await __sbr.settle();S.month=12;S.tuan=2;S.buoi=B4L-1;used=0;render();await __sbr.settle();
@@ -203,7 +240,7 @@ async function family(b,dev,url,seed){return play(b,dev,url,seed,async(p,open,pe
  return{pass,line:`ordinary buổi ${k0} · ${ok.length} families made (${ok.map(m=>m.rk+' «'+m.t.slice(0,22)+'» ×'+m.o).join(', ')}) · not in this world: ${no.map(m=>m.n+(m.e?' ('+m.e+')':'')).join(', ')||'none'}
     at-once write ${w.wrote?'reached the slot':'NOT written'} (${w.saved}) · reload → ${t.cont?'«Tiếp tục» '+key:'NO «Tiếp tục»'} · cards before ${L0.length} after ${L1.length}${miss.length?' · LOST '+miss.join(' ; '):' · every card back'}${pe.length?' · pageerror '+pe[0]:''}`}})}
 (async()=>{const srv=await D.serveRoot();const b=await chromium.launch();const url=srv.url+PAGE;let fail=0,n=0;const seed=+SEED;
- const C=[['tinbao',tinbao],['held',held],['nl-0s',(b,d,u,s)=>nl0(b,d,u,s,false)],['nl-card',nlCardCase],['nl-death',(b,d,u,s)=>nl0(b,d,u,s,true)],['nl-4s',nl4],['drift',drift],['family',family]];
+ const C=[['tinbao',tinbao],['held',held],['nl-0s',(b,d,u,s)=>nl0(b,d,u,s,false)],['nl-card',nlCardCase],['nl-death',(b,d,u,s)=>nl0(b,d,u,s,true)],['nl-4s',nl4],['drift',drift],['family',family],['exask-open',(b,d,u,s)=>exask(b,d,u,s,'open','later')],['exask-last',(b,d,u,s)=>exask(b,d,u,s,'last','go')],['exask-srv',(b,d,u,s)=>exask(b,d,u,s,'srv','later')]];
  const FCF=(process.env.SUL_FC||'month,year').split(','),FCW=(process.env.SUL_FCW||'0,3000').split(',').map(Number),FCS=(process.env.SUL_FCS||'1,2').split(',').map(Number);
  for(const f of FCF)for(const w of FCW)for(const s of FCS)C.push([`flip-${f}-${w/1000}s-s${s}`,(b,d,u)=>flipcards(b,d,u,s,f,w)]);
  for(const dev of DEVS.split(','))for(const [name,fn] of C){if(!want(name)&&!(ONLY.includes('flip')&&name.startsWith('flip-')))continue;let r;try{r=await fn(b,dev,url,seed)}catch(e){r={pass:false,line:'ERROR '+String(e&&e.message||e).slice(0,200)}}
