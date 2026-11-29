@@ -6,12 +6,12 @@
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');const boot=require('./kit-ring-boot.js');const [,,SRC,OUT]=process.argv;if(OUT)fs.mkdirSync(OUT,{recursive:true});
 let FILE=path.resolve(SRC);if(process.env.KMUT==='1'){let s=fs.readFileSync(FILE,'utf8');const n0=s.length;s=s.replace('.kpk .kfoc-b.kpk-b .kfoc-t small{grid-column:1/-1;grid-row:2;display:block;','.kpk .kfoc-b.kpk-b .kfoc-t small{grid-column:1/-1;grid-row:2;display:none!important;');if(s.length===n0)throw new Error('KMUT anchor');FILE=FILE.replace(/\.html$/,'-kmut.html');fs.writeFileSync(FILE,s)}
 /* the plaque shows the card's first item (its first clause at rest): the page's wording pass rewrites pronouns / names on screen («ngươi»→«ta», «nàng»→«nàng ta», a name gets its title) — compare the words */
-const W=t=>String(t).toLowerCase().replace(/^(được|thành|mất|bại)\s+/,"").replace(/[,.:;·()]/g," ").split(/\s+/).filter(w=>w&&!/^(ta|ngươi|nàng)$/.test(w));
+const W=t=>String(t).replace(/\u2060/g,"").replace(/\u00a0/g," ").toLowerCase().replace(/^(được|thành|mất|bại)\s+/,"").replace(/[,.:;·()]/g," ").split(/\s+/).filter(w=>w&&!/^(ta|ngươi|nàng)$/.test(w));
 const sim=(shown,core)=>{const a=W(shown),b=W(core.split(", ")[0]);if(!b.length)return true;return b.filter(w=>a.includes(w)).length>=Math.ceil(b.length*.6)};
 const ix=(a,b)=>Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t));
 (async()=>{const b=await chromium.launch();let fail=0;
 for(const wh of (process.env.SIZES||"755x1000,1180x820").split(",")){const [W,H]=wh.split("x").map(Number);
- const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,hasTouch:true,isMobile:W<1100,serviceWorkers:'block',reducedMotion:'reduce'});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+ const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:+process.env.DSF||1,hasTouch:true,isMobile:W<1100,serviceWorkers:'block',reducedMotion:'reduce'});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  const ck=(ok,msg)=>{console.log(`${wh} ${ok?"ok  ":"FAIL"} ${msg}`);if(!ok)fail++};
  await boot(p,{url:'file://'+FILE});let boards=0;
  for(let si=0;si<(+process.env.SLOTS||3);si++){
@@ -35,5 +35,10 @@ for(const wh of (process.env.SIZES||"755x1000,1180x820").split(",")){const [W,H]
   const core=await p.evaluate(()=>{/* law 4: the plaque's first green item = the first Được/Thành item the kit row core reads from the act's own source card */const P=kitPick.current&&kitPick.current();if(!P)return null;const g=P.groups.find(g=>g.k===P.group)||P.groups[0];return g.acts.map(a=>{const C=kitFocus.core(a);return {n:a.n,g:C.g[0]||"",r:C.r[0]||"",src:!!(a.src||a.line)}})});
   if(core)for(const c of core){const x=r.find(y=>y.n===c.n);if(!x)continue;if(x.up)continue;if(c.g)ck(x.g.some(t=>sim(t,c.g)),`  «${c.n}» Được = card «${c.g}» (${x.g.join("|")||"none"})`);if(c.r)ck(x.rr.some(t=>sim(t,c.r)),`  «${c.n}» Mất = card «${c.r}» (${x.rr.join("|")||"none"})`)}
  }
+ /* KK89b cap: a vòng nhóm group slot hangs 1 + members ≤ cap plaques → up to 8 (Fold) / 13 (iPad); with act-card rows at rest the board must still sit whole inside the ring layer, no overlap */
+ {const N=W<1100?8:13;const g=await p.evaluate(N=>{try{kitPick.destroy()}catch(e){}const R=kitRing.cur,host=R&&R.L||document.getElementById("stage");const L=["tốn: 1 khắc · được: nàng quý ngươi +","Có cơ · tốn: 1 khắc · thành: Danh +, nàng ghen + · hỏng: nàng oán ngươi ++","tốn: Bạc -30 · được: nàng nhận lễ"];
+   kitPick.open({host,acts:Array.from({length:N},(_,i)=>({id:"x"+i,n:i?"Nói với Quý phi "+i:"Đứng nghe",line:L[i%3]})),dismiss:false});return new Promise(r=>setTimeout(()=>{const h=host.getBoundingClientRect(),B=[...document.querySelectorAll('.kpk .kpk-b')].map(e=>{const b=e.getBoundingClientRect();return {l:b.left,t:b.top,r:b.right,b:b.bottom}}),sm=[...document.querySelectorAll('.kpk .kpk-b')].map(e=>{const s=e.querySelector('small'),k=e.getBoundingClientRect();return s?s.getBoundingClientRect().bottom-k.bottom:0});
+   r({n:B.length,out:B.filter(b=>b.l<h.left-1||b.r>h.right+1||b.t<h.top-1||b.b>h.bottom+1).length,cut:sm.filter(x=>x>1).length,lap:B.some((a,i)=>B.some((c,j)=>j>i&&Math.max(0,Math.min(a.r,c.r)-Math.max(a.l,c.l))*Math.max(0,Math.min(a.b,c.b)-Math.max(a.t,c.t))>1)),h:Math.round(B[0].b-B[0].t)})},1800))},N);
+  if(OUT)await p.screenshot({path:`${OUT}/${wh}-group${N}.png`});ck(g.n===N&&!g.out&&!g.cut&&!g.lap,`group board ${N} plaques (cap): inside the layer, rows never cut, no overlap ${JSON.stringify(g)}`);await p.evaluate(()=>{try{kitPick.destroy()}catch(e){}})}
  ck(boards>0,`boards seen ${boards}`);ck(!errs.length,`page errors ${JSON.stringify(errs)}`);await ctx.close()}
 await b.close();console.log(fail?`FAIL ${fail}`:"PASS");process.exit(fail?1:0)})();
