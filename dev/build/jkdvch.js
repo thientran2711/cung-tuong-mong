@@ -1,0 +1,105 @@
+/* ===== KIT §95.3 kitDlgDock · SPEECH-BOX CHOICE SLOT (EV-SPEECH, owner 29/11 ~20:23Z, dev/handover/refs/owner-2911/ipad-event-choice-1..4.jpg) =====
+   Owner (verbatim): «Ba cái hình đầu đó đang giới thiệu cái sự kiện đang ổn. Tự nhiên cái hình cuối cái nó hiện ra cái một cái khung để mà chọn ấy, nó bị
+   vô duyên á. Tại sao không cho những cái khung chọn này nó nằm trong cái ô hội thoại giữa hai người giống như hình 1, 2, 3 luôn, cho nó cảm giác nó luôn
+   tuồn một cái sự kiện.» RULING: an event that opens as a dialogue scene STAYS in that scene: its choices appear INSIDE the same speech box (kit option rows with
+   Tốn / Được / Mất / odds word), same backdrop and figures, no jump to a separate frame; the result also plays in the same box.
+   ONE part (law 9), used by every dialogue-scene family (jdlgs: j68 · j70 · j71 · j72 · j7 · ky · nr · wc, and every family that hands its scene to the card):
+   - kitDlgDock.on(Sc, m): the scene Sc (KIT §93 kitScene, figures + blurred backdrop) stays; the card m (the SAME #modal card: the same kit option rows, the
+     same gates and taps, chooseM) is laid INTO the speech box: same place (bottom, centred), same width (BAL.dlgs.<dev>.boxW), the same kpanel frame + head
+     (kind seal + title); the card's own picture band and speaker column are not drawn (the backdrop and the figures ARE the picture), its story line stays
+     above the options; the box grows upward to BAL.dlgs.dock.maxH of the layer (faces stay in view) and only the option list scrolls (§32.5);
+     the options lie in as many equal columns as fit BAL.dlgs.dock.col (law 10: Fold one column, iPad two).
+   - the pick: the card leaves (chooseM / ✕ / Đã rõ) → the result card of the pick (KIT §7, #rtoast .karesult) is laid in the same box, waits for a tap
+     («Chạm để tiếp ▸», the §95 hint), then the scene closes and the next card (held meanwhile by DLGS.playing) shows. No result card → the scene closes at once.
+   - the card turns into a §102 stage (a hand of cards) → the stage is its own scene: the dock lets go.
+   Numbers: BAL.dlgs.dock (jbal2.js, law 4). Loaded LAST (after jnolock): its showModal wrapper is the outermost, so every inner redraw keeps the dock. */
+const kitDlgDock={cur:null,res:null,_seen:typeof WeakSet==="function"?new WeakSet():null,
+ B(){try{return BAL.dlgs.dock||null}catch(e){return null}},
+ want(m){const D=this.B();return !!(m&&D&&D.on)},
+ seen(m){try{return !!(this._seen&&this._seen.has(m))}catch(e){return false}},
+ mark(m){try{if(this._seen&&m&&typeof m==="object")this._seen.add(m)}catch(e){}},
+ ip(){return document.documentElement.classList.contains("kv2")},
+ /* the speech box rectangle of jdlgs (kitDialogue box: bottom of the layer, centred, boxW wide) as page px */
+ geo(Sc){const L=Sc.L,g=L.g,ip=this.ip(),K=BAL.dlgs[ip?"ipad":"fold"],D=this.B(),r=L.getBoundingClientRect(),bw=Math.round(g.w*K.boxW);
+  return{l:Math.round(r.left+(g.w-bw)/2),w:bw,b:Math.max(0,Math.round(innerHeight-r.bottom)),h:Math.round(g.H*(ip?D.maxH.ipad:D.maxH.fold)),c:D.col}},
+ vars(Sc){const G=this.geo(Sc),s=document.documentElement.style;s.setProperty("--kdvL",G.l+"px");s.setProperty("--kdvW",G.w+"px");s.setProperty("--kdvB",G.b+"px");s.setProperty("--kdvH",G.h+"px");s.setProperty("--kdvC",G.c+"px")},
+ rtNow(){const t=document.getElementById("rtoast");return t&&t.classList.contains("on")?t.innerHTML:""},
+ on(Sc,m){if(!Sc||!Sc.L||!m)return;this.cur={Sc,m,rt0:this.rtNow()};try{kitScene.light(Sc.L,null)}catch(e){}Sc.L.classList.add("kdv-dock");this.vars(Sc);
+  /* the card was drawn (hidden) while the lines played: a list that became a §101 hand / §102 stage then is drawn again as the kit LIST in the box */
+  const M=document.getElementById("modal");if(M&&(M.classList.contains("kstg")||M.querySelector("#mb .opts.khand"))){try{showModal()}catch(e){console.error(e)}}this.apply();
+  /* the game recovers by itself: the scene layer taken off the page by anything else (another scene, a rebuild) while the card is docked → the card lets go
+     and stands as its own frame at once (never a box floating over the board with no scene) */
+  clearInterval(this.wd);this.wd=setInterval(()=>{const c=this.cur;if(!c){clearInterval(this.wd);return}if(!c.Sc.L.isConnected||kitScene.cur!==c.Sc)this.drop()},300)},
+ drop(){const M=document.getElementById("modal");this.cur=null;clearInterval(this.wd);if(M){M.classList.remove("kdvin");const d=M.querySelector(".dlg");if(d)d.classList.remove("kdv-card")}},
+ /* re-applied after EVERY showModal (the base draw resets #modal's class) */
+ apply(){const c=this.cur,M=document.getElementById("modal");if(!c||!M)return;
+  if(!c.Sc.L.isConnected||kitScene.cur!==c.Sc)return this.drop();
+  if(!Q.includes(c.m))return this.release();
+  /* another card stands in front of ours (a confirm / a sub-card unshifted): it shows as itself over the scene; ours docks again when it is first */
+  if(Q[0]!==c.m){M.classList.remove("kdvin");const d0=M.querySelector(".dlg");if(d0)d0.classList.remove("kdv-card");return}
+  if(M.classList.contains("kstg")){/* §102 stage: its own scene */this.cur=null;M.classList.remove("kdvin");try{kitScene.close(true)}catch(e){}return}
+  M.classList.add("kdvin");const d=M.querySelector(".dlg");if(d)d.classList.add("kdv-card");this.relay(M)},
+ /* the box is wider than the frame the card was first laid in: the KIT's own option layout (§31.16 k3OptCols rows / grid by width, §6.2d kitOptTier one tier
+    size per list, picked by what the cards say) is asked again for the box width — never a size of its own (law 10) */
+ relay(M){const g=M.querySelector("#mb .opts");if(!g)return;const w=g.clientWidth;if(!w||g.__kdvW===w)return;g.__kdvW=w;
+  try{if(typeof k3OptCols==="function")k3OptCols()}catch(e){}try{if(typeof kitOptTier==="function"){g.__kotSig=null;kitOptTier(g)}}catch(e){}try{if(typeof kitOptPersonEq==="function")kitOptPersonEq(g)}catch(e){}
+  requestAnimationFrame(()=>{try{if(g.isConnected&&g.clientWidth!==w){g.__kdvW=0;this.relay(M)}}catch(e){}})},
+ /* the card left: the result (if any) in the same box, then the scene ends */
+ release(){const c=this.cur;if(!c)return;this.cur=null;clearInterval(this.wd);const M=document.getElementById("modal");if(M){M.classList.remove("kdvin");const d=M.querySelector(".dlg");if(d)d.classList.remove("kdv-card")}
+  if(typeof DLGS==="object")DLGS.playing=true;/* the next card waits under the scene (jdlgs showModal gate) */if(M&&Q.length)M.hidden=true;
+  const D=this.B()||{},t0=Date.now(),R={Sc:c.Sc,done:false};this.res=R;
+  const look=()=>{if(R.done)return;const t=document.getElementById("rtoast"),now=this.rtNow();
+   if(t&&now&&now!==c.rt0&&c.Sc.L.isConnected)return this.resIn(R,t);if(Date.now()-t0>=(D.resWait||0)||!c.Sc.L.isConnected)return this.end(R);setTimeout(look,50)};look()},
+ resIn(R,t){R.t=t;clearTimeout(window.__rtT);if(this.B().resMax)window.__rtT=setTimeout(()=>t.classList.remove("on"),this.B().resMax);
+  document.body.classList.add("kdvres");if(!t.querySelector(".kdv-next,button")){/* a result card with its own button («Tiếp ▸») needs no second hint */const h=document.createElement("div");h.className="kdv-next";h.textContent="Chạm để tiếp ▸";(t.querySelector(".rt")||t).appendChild(h)}
+  R.mo=new MutationObserver(()=>{if(!t.classList.contains("on"))this.end(R)});R.mo.observe(t,{attributes:true,attributeFilter:["class"]});
+  /* a tap ANYWHERE (capture: a catcher layer over the scene never eats it) = continue, as in the dialogue; «Xem đủ trong Sổ ghi» keeps its own path */
+  R.tap=e=>{if(e&&e.target&&e.target.closest&&e.target.closest(".kalog"))return;t.classList.remove("on")};document.addEventListener("click",R.tap,true);
+  /* never held: the layer gone, the card gone or not visible any more (another code path hid it) → the scene ends */
+  R.wd=setInterval(()=>{let gone=!R.Sc.L.isConnected||!document.body.contains(t)||!t.classList.contains("on");if(!gone){const cs=getComputedStyle(t);gone=cs.display==="none"||cs.visibility==="hidden"||+cs.opacity<.05&&Date.now()-R.t0>1200}if(gone)this.end(R)},400);R.t0=Date.now()},
+ end(R){if(!R||R.done)return;R.done=true;if(this.res===R)this.res=null;try{R.mo&&R.mo.disconnect()}catch(e){}clearInterval(R.wd);try{document.removeEventListener("click",R.tap,true)}catch(e){}
+  document.body.classList.remove("kdvres");try{const h=R.t&&R.t.querySelector(".kdv-next");if(h)h.remove()}catch(e){}
+  const go=()=>{if(typeof DLGS==="object")DLGS.playing=false;try{if(typeof Q!=="undefined"&&Q.length&&typeof S!=="undefined"&&S&&!S.dead){const M=document.getElementById("modal");if(M&&M.hidden||M&&Q[0]&&M.__m!==Q[0])showModal()}}catch(e){console.error(e)}};
+  try{if(kitScene.cur===R.Sc)R.Sc.close(go);else{if(R.Sc.L.isConnected)R.Sc.L.remove();go()}}catch(e){console.error(e);go()}}};
+window.kitDlgDock=kitDlgDock;
+/* a docked card keeps the kit option LIST (§6.2): the box IS its scene, so it never turns into a §101 hand / §102 stage (that stage would replace the scene: the jump the owner ruled out) */
+(function(){if(typeof kitHandWants!=="function")return;const w0=kitHandWants;kitHandWants=function(g){try{const c=kitDlgDock.cur;if(c&&typeof Q!=="undefined"&&Q[0]===c.m&&g&&g.closest&&g.closest("#modal"))return false}catch(e){}return w0.apply(this,arguments)};window.kitHandWants=kitHandWants})();
+(function(){if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){/* the card left BEFORE this draw: hold the next card (DLGS.playing) while the result plays in the box */
+  try{const c=kitDlgDock.cur;if(c&&!Q.includes(c.m))kitDlgDock.release()}catch(e){console.error("kdvch",e)}
+  const r=s0.apply(this,arguments);try{if(kitDlgDock.cur)kitDlgDock.apply()}catch(e){console.error("kdvch",e)}return r};window.showModal=showModal;
+ /* a card closed without the showModal path (closeModal of a lone notice calls it; this covers a direct Q.shift + render) */
+ if(typeof render==="function"){const r0=render;render=function(){const x=r0.apply(this,arguments);try{const c=kitDlgDock.cur;if(c&&!Q.includes(c.m))kitDlgDock.release()}catch(e){}return x};window.render=render}
+ /* the layout follows a resize / rotation (the scene layer re-measures on open only: keep the box on the layer's own rect) */
+ addEventListener("resize",()=>{try{const c=kitDlgDock.cur;if(c)kitDlgDock.vars(c.Sc)}catch(e){}})})();
+(function(){try{const st=document.createElement("style");st.id="kit-dvch";const X="html body #modal#modal#modal#modal#modal.kdvin";st.textContent=`
+${X}{z-index:${(typeof KIT_SCN==="object"?KIT_SCN.z:57)+2}!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important;animation:none!important}
+${X}::before,${X}::after{display:none!important}
+${X}>.dlg.kdv-card{pointer-events:auto;position:fixed!important;left:var(--kdvL)!important;width:var(--kdvW)!important;right:auto!important;top:auto!important;bottom:var(--kdvB)!important;
+ max-width:none!important;min-width:0!important;max-height:var(--kdvH)!important;height:auto!important;min-height:0!important;margin:0!important;transform:none!important;translate:none!important;
+ display:flex!important;flex-direction:column!important;overflow:hidden!important;box-shadow:0 6px 22px rgba(0,0,0,.38)!important;animation:none!important;--dart:none!important}
+${X}>.dlg.kdv-card>.kph{flex:0 0 auto!important}
+${X}>.dlg.kdv-card>#mb{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;display:flex!important;flex-direction:column!important;gap:8px!important;
+ padding:8px 12px 12px!important;margin:0!important;overflow:hidden!important;grid-template-columns:none!important;grid-template-areas:none!important;position:relative!important}
+${X}>.dlg.kdv-card>#mb .kdlgart,${X}>.dlg.kdv-card>#mb .k3ev,${X}>.dlg.kdv-card>#mb .k3mpic,${X}>.dlg.kdv-card>#mb .kpsubj,${X}>.dlg.kdv-card>#mb .k3mpor,
+${X}>.dlg.kdv-card>#mb .kesov,${X}>.dlg.kdv-card>#mb .kesband,${X}>.dlg.kdv-card>#mb .spk>.pframe,${X}>.dlg.kdv-card>#mb .spk>.pfwrap,${X}>.dlg.kdv-card>#mb .kscue{display:none!important}
+${X}>.dlg.kdv-card>#mb .kpb,${X}>.dlg.kdv-card>#mb .k3body,${X}>.dlg.kdv-card>#mb .k3right,${X}>.dlg.kdv-card>#mb .spk{display:contents!important}
+${X}>.dlg.kdv-card>#mb .kpmain,${X}>.dlg.kdv-card>#mb .spkt,${X}>.dlg.kdv-card>#mb .kpnote{flex:0 0 auto!important;position:static!important;width:auto!important;max-width:none!important;max-height:none!important;height:auto!important;margin:0!important;overflow:visible!important}
+${X}>.dlg.kdv-card>#mb .kpmain .kft,${X}>.dlg.kdv-card>#mb .spkt p{font-size:1.02rem;line-height:1.5}
+${X}>.dlg.kdv-card>#mb>.opts,${X}>.dlg.kdv-card>#mb .opts{flex:1 1 auto!important;min-height:0!important;max-height:none!important;height:auto!important;position:static!important;width:auto!important;margin:0!important;
+ overflow-y:auto!important;overscroll-behavior:contain;align-content:start!important;padding:0 2px 2px!important}
+${X}>.dlg.kdv-card>#mr{flex:0 0 auto!important}
+.kscn.kdv-dock{cursor:default}
+body.kdvres #rtoast.rtoast.on{position:fixed!important;left:var(--kdvL)!important;width:var(--kdvW)!important;max-width:none!important;min-width:0!important;right:auto!important;top:auto!important;bottom:var(--kdvB)!important;
+ transform:none!important;translate:none!important;margin:0!important;box-sizing:border-box;z-index:${(typeof KIT_SCN==="object"?KIT_SCN.z:57)+3}!important;max-height:var(--kdvH)!important;overflow-y:auto!important;box-shadow:0 6px 22px rgba(0,0,0,.38)!important;cursor:pointer}
+/* §95.5 PERSON SPEAKS (jdh kitDhSpeaks): the speaker's tag once, with the portrait; its plate inside the column; no fitting scene → no strip */
+html body #modal .dlg.kspk .k3mpor>.kt3,html body #modal .dlg.kspk .k3mpor>.kt3 .kdh,html body #modal .dlg.kspk .kpsubj .kt3,html body #modal .dlg.kspk .kpsubj .kt3 .kdh{max-width:100%!important;box-sizing:border-box}
+html body #modal .dlg.kspk.kspk-nopic .k3ev,html body #modal .dlg.kspk.kspk-nopic .k3mpic{display:none!important}
+body.kdvres #rtoast .kdv-next{align-self:flex-end;font-size:.78rem;opacity:.85;color:var(--gold,#8f5f0c);margin-top:2px}
+`;document.head.appendChild(st)}catch(e){}})();
+try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§95.3",title:"kitDlgDock · ô chọn trong khung thoại (cảnh thoại → lựa chọn và kết quả ngay trong khung, cùng nền, cùng người)",where:"mọi sự kiện mở bằng cảnh thoại (việc nhờ, chuyện bên lề hội, mưu hại, kỳ ngộ, đường đời…)",
+ html:()=>`<div class="kitpg-row"><button type="button" class="kbtn alt" data-kdvch="1"${typeof S!=="undefined"&&S&&typeof liveRivals==="function"?"":" disabled"}>Mở cảnh: thoại rồi chọn trong khung</button></div>`})}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#kitpage [data-kdvch]");if(!b)return;e.stopPropagation();e.preventDefault();try{const pg=document.getElementById("kitpage");const v=liveRivals(true).find(x=>x.alive&&!x.out);if(!v)return;
+ const d=dlgsResolve({L:"B",R:"me",lines:[{who:"nar",text:"Bên bàn hội, tiếng khen vang lên liên tiếp."},{who:"B",text:"Muội hôm nay đẹp quá, ai cũng khen."},{who:"me",text:"Khen nhiều quá thành lạ. Hỏi thẳng một câu xem sao."}]},
+  {who:r=>r==="B"?dlgsPer(v,v.name):null,txt:t=>t,at:null});if(!d){return}if(pg)pg.hidden=true;
+ Q.unshift({t:"Trang mẫu · Chuyện bên lề hội",who:typeof pOf==="function"?pOf(v):null,h:"<p>Cung nhân xúm lại khen ta tới tấp; ai cũng cười tươi.</p>",dlg:d,onClose:()=>{if(pg)pg.hidden=false},
+  opts:[{n:"Hỏi thẳng chuyện gì họ giấu",fx:{tam:1},go:()=>{if(pg)setTimeout(()=>pg.hidden=false,0)}},{n:"Nhận lời khen, mỉm cười",fx:{duc:1},go:()=>{if(pg)setTimeout(()=>pg.hidden=false,0)}}]});showModal()}catch(x){console.error("kdvch sample",x)}},true);

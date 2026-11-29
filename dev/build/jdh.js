@@ -215,7 +215,21 @@ function dhNotice(key){const o=dhObj(S,key);if(!o||typeof kitPanel!=="function")
 dhNotice=rcpReg("dhNotice",dhNotice);
 /* OD 21/11 ~04:14Z (#54): the new-title plate sits ON the event picture (caption at its bottom centre, like the chapter slide title), not as its own band under it.
    Applies to every title dialog (Danh hiệu mới / lên bậc / đeo): the .kt3 plate of the info column moves into the picture (.k3ev). The drawn title art is parked. */
-function kitDhCap(){try{const d=document.querySelector("#modal:not([hidden]) .dlg");if(!d)return;const ev=d.querySelector(".k3right>.k3ev,.k3body>.k3mpic,.k3ev,.k3mpic"),src=[...d.querySelectorAll(".kt3:not(.kdhcap)")].find(e=>!e.closest(".k3ev,.k3mpic")&&e.querySelector(".kdh,.kdh-cap,.j59t"));if(!ev||!src)return;/* kit-titleplate (MAIN 124 G4 #54): the dialog is laid out in TWO shapes depending on timing / device load: picture in .k3right>.k3ev (plate in .k3right) or picture .k3body>.k3mpic (plate in a .kpsec section, no .k3right column). The old selector only knew the first, so on a busy device the plate stayed a band under the picture. Now any plate of the dialog that is not already in the picture moves into the picture. */
+/* EV-SPEECH (owner 29/11 ~20:25Z, iPad «BÁO · Lời nhận xét»: her title chip + rank + name printed ON TOP of each other over a dark scene strip, «Cái gì vậy trời»;
+   law 11, KIT §95.5 «person speaks»): on a card where a PERSON SPEAKS (the card's speaker `who` — a notice, a remark, a report, an event line — not a title panel
+   spec.dh, not a subject picker of KIT_DHCAP_SUBJ whose picture IS the person picked, OD 21/11 ~04:14Z) the speaker's name tag stays ONCE, with the portrait;
+   nothing is painted over the picture (the picture stays clean). */
+const KIT_DHCAP_SUBJ=[];
+function kitDhSpeaks(m){try{return !!(m&&m.who&&!(m.kit&&m.kit.dh)&&!KIT_DHCAP_SUBJ.includes(String(m.pid||"")))}catch(e){return false}}
+window.kitDhSpeaks=kitDhSpeaks;
+function kitDhCap(){try{const d=document.querySelector("#modal:not([hidden]) .dlg");if(!d)return;
+ if(typeof Q!=="undefined"&&kitDhSpeaks(Q[0])){d.querySelectorAll(".kdhcap").forEach(c=>c.remove());d.classList.add("kspk");
+  /* the tag stays in the portrait column: its plate keeps inside that column (two lines, the §82.2 font steps), never over the frame edge */
+  d.querySelectorAll(".kt3").forEach(e=>{if(e.style.display==="none")e.style.display="";if(e.querySelector(".kdh"))kdhCapFit(e)});
+  /* no fitting scene (only the §59 stand-in, or no picture at all) → the strip is dropped, the line takes its place */
+  const f=d.querySelector(".k3ev>figure.ksart,.k3mpic>figure.ksart,.k3ev>.ksart,.k3mpic>.ksart"),im=f&&f.querySelector("img");
+  d.classList.toggle("kspk-nopic",!!f&&(im?/\/img\/ph-[plws]-/.test(im.getAttribute("src")||""):!f.classList.contains("ksart-ld")));return}
+ if(d.classList.contains("kspk"))d.classList.remove("kspk","kspk-nopic");const ev=d.querySelector(".k3right>.k3ev,.k3body>.k3mpic,.k3ev,.k3mpic"),src=[...d.querySelectorAll(".kt3:not(.kdhcap)")].find(e=>!e.closest(".k3ev,.k3mpic")&&e.querySelector(".kdh,.kdh-cap,.j59t"));if(!ev||!src)return;/* kit-titleplate (MAIN 124 G4 #54): the dialog is laid out in TWO shapes depending on timing / device load: picture in .k3right>.k3ev (plate in .k3right) or picture .k3body>.k3mpic (plate in a .kpsec section, no .k3right column). The old selector only knew the first, so on a busy device the plate stayed a band under the picture. Now any plate of the dialog that is not already in the picture moves into the picture. */
  if(!ev.querySelector(":scope>.kdhcap")){const c=src.cloneNode(true);c.classList.add("kdhcap");c.style.display="";ev.appendChild(c)}src.style.display="none";kdhCapFit(ev.querySelector(":scope>.kdhcap"));if(!ev.__kdro&&typeof ResizeObserver==="function"){ev.__kdro=new ResizeObserver(()=>{const c=ev.querySelector(":scope>.kdhcap");if(c)kdhCapStrip(c)});ev.__kdro.observe(ev)}}catch(e){}}
 /* K-DH-CAPFIT (KIT §82.2): the caption plate on the picture never cuts its name. The plate wraps between words (jtitle .kdh rule); here, on the narrow event
    picture (Fold / iPad 120 px column), it keeps to TWO lines: font steps .74 → .66 → .6 rem until the name takes ≤ 2 lines (KDH_CAP_FS); never smaller, never cut. */
