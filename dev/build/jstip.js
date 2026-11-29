@@ -182,7 +182,7 @@ function stipEvItem(id,X){try{const s=E68I[id];const V=s.v||[""];const t=V[((X.p
 window.stipEvItem=stipEvItem;
 (function(){if(typeof e68Build!=="function")return;const b0=e68Build;e68Build=function(s,p){const d=b0.apply(this,arguments);try{if(!d||!d.o)return d;const X={p,vi:p.vi||0};
   const m=stipEvItem(s.id,X);if(m){const [,,k,fr,no]=m;let who="";try{const A=e68X(s,p);who=fr==="A"&&A&&A.A?A.A.n||"":""}catch(e){}
-   d.o.forEach((o,i)=>{if(no.includes(i)||!o.go)return;const g0=o.go;o.go=function(){const r=g0.apply(this,arguments);try{const n=goodsGive(S,k,{from:fr==="A"?"story":fr,who});if(n)log(`${n} vào rương.`)}catch(e){console.error(e)}return r};o.x=(o.x?o.x+" · ":"")+`thành: ${itm(k).n} vào rương`/* a gain sits under Được, never on the red Kèm line (choice value, law 3) */})}
+   d.o.forEach((o,i)=>{if(no.includes(i)||!o.go)return;const g0=o.go;o.go=function(){const r=g0.apply(this,arguments);try{const n=goodsGive(S,k,{from:fr==="A"?"story":fr,who});if(n)log(stipGiNote(n))}catch(e){console.error(e)}return r};o.x=(o.x?o.x+" · ":"")+`thành: ${itm(k).n} vào rương`/* a gain sits under Được, never on the red Kèm line (choice value, law 3) */})}
   if(s.fam==="visit"&&(s.a||[])[0]==="rv"){const ti=stipTeaIx();let A=null;try{A=e68X(s,p)}catch(e){}if(ti>=0&&A&&A.A){const k=S.inv[ti].k,it=itm(k),n=it.host||0;
    if(n>=0)/* choice value (law 3): spoiled tea is never offered to a guest (it could only lose) */d.o.push({n:`Pha ${it.n.replace(/ \(hàng kém\)$/,"")} mời khách`,fx:{},x:n>=0?`thành: ${A.A.n||"nàng"} ${pvQuy(A.A.k==="rv"?A.A.o:null,n,"thiện cảm")} · kèm: dùng 1 ${STIP_UNIT[k]||"gói"} trà`:`hỏng: trà mốc, ${A.A.n||"nàng"} chê (thiện cảm ${n}) · kèm: dùng 1 gói trà`,
     go:()=>{const j=stipTeaIx();if(j>=0)S.inv.splice(j,1);relDo(A.A,n);log(n>=0?`Ngươi pha ${it.n} mời ${A.A.n||"khách"}; nàng khen trà thơm.`:`<span class="r">Trà mốc, ${A.A.n||"khách"} nhấp một ngụm rồi đặt xuống.</span>`)}})}}
@@ -192,11 +192,15 @@ window.stipEvItem=stipEvItem;
    "{mis} thưởng ngươi…" names the token; emp/th/hh gifts are named by STIP_FROM */
 function stipWho67(A,txt){try{const m=String(txt||"").match(/\{(\w+)\}\s*(?:thưởng|tặng|ban|gửi|cho)/);if(!m||m[1]==="me"||typeof TOK67!=="object"||!TOK67[m[1]])return"";return fill67("{"+m[1]+"}",A)}catch(e){return""}}
 function stipGi(gi,who){if(!gi)return"";const [k,fr]=Array.isArray(gi)?gi:[gi,"story"];return goodsGive(S,k,{from:fr||"story",who:who||""})}
-(function(){if(typeof res67==="function"){const r0=res67;res67=function(tk,bid,i){let b=null,o=null;try{const A=th67(tk);if(A&&A.cur===bid){b=beatDef67(A,bid);o=b?opts67(A,b)[i]:null}}catch(e){}
-  const r=r0.apply(this,arguments);try{const A=th67(tk);const n=[o&&o.gi?stipGi(o.gi,stipWho67(A,o.rt)):"",b&&b.gi&&!(o&&o.nogi)?stipGi(b.gi,stipWho67(A,b.t)):""].filter(Boolean).join(", ");if(n)log(`${n} vào rương.`)}catch(e){console.error(e)}return r}}
- if(typeof end67==="function"){const e0=end67;end67=function(A,k){const r=e0.apply(this,arguments);try{const a=ARC67[A.a],E=a&&a.E[k];if(E&&E.gi){const n=stipGi(E.gi,stipWho67(A,E.t));if(n)log(`${n} vào rương.`)}}catch(e){console.error(e)}return r}}})();
+/* gift-real (owner 29/11): an option's gi is the gift its rt tells, so it is given only when the option succeeds (rf tells the failure); a row may
+   name its giver outright (gw: jgiftreal GR_ARC); the line says where it went («… đã cất vào rương.», jgiftreal grNote) */
+function stipGiNote(n){return typeof grNote==="function"?grNote(n):`${n} vào rương.`}
+(function(){if(typeof res67==="function"){const r0=res67;res67=function(tk,bid,i){let b=null,o=null,A0=null,h0=0;try{const A=th67(tk);if(A&&A.cur===bid){A0=A;h0=(A.hist||[]).length;b=beatDef67(A,bid);o=b?opts67(A,b)[i]:null}}catch(e){}
+  const r=r0.apply(this,arguments);try{const A=th67(tk)||A0;const H=A0&&A0.hist||[];const fail=H.length>h0&&/ \(hỏng\)$/.test(String(H[H.length-1]||""));
+   const n=[o&&o.gi&&!fail?stipGi(o.gi,o.gw||stipWho67(A,o.rt)):"",b&&b.gi&&!(o&&o.nogi)?stipGi(b.gi,b.gw||stipWho67(A,b.t)):""].filter(Boolean).join(", ");if(n)log(stipGiNote(n))}catch(e){console.error(e)}return r}}
+ if(typeof end67==="function"){const e0=end67;end67=function(A,k){const r=e0.apply(this,arguments);try{const a=ARC67[A.a],E=a&&a.E[k];if(E&&E.gi){const n=stipGi(E.gi,E.gw||stipWho67(A,E.t));if(n)log(stipGiNote(n))}}catch(e){console.error(e)}return r}}})();
 /* ---------- j71 festival prizes named in the text (festival:contest → item, to the winner when she wins) ---------- */
 const STIP_FPRIZE={"newyear:mua":"gamto","nguyentieu:co":"trahop","phoenix:ban":"cungbac"};
 (function(){for(const f of ["cRun7","cFin7"]){if(typeof window[f]!=="function")continue;const o=window[f];window[f]=function(k,kind){let w0=0;try{w0=j7s().win||0}catch(e){}const r=o.apply(this,arguments);
-  try{const it=STIP_FPRIZE[k+":"+kind];if(it&&(j7s().win||0)>w0){const n=goodsGive(S,it,{from:"emp",sub:"Phần thưởng hội thi"});if(n)log(`Phần thưởng: ${n} vào rương.`)}}catch(e){console.error(e)}return r}}})();
+  try{const it=STIP_FPRIZE[k+":"+kind];if(it&&(j7s().win||0)>w0){const n=goodsGive(S,it,{from:"emp",sub:"Phần thưởng hội thi"});if(n)log(`Phần thưởng: ${typeof grNote==="function"?grNote(n,1):n+" vào rương."}`)}}catch(e){console.error(e)}return r}}})();
 window.stipSkim=stipSkim;window.stipGoods=stipGoods;window.stipShow=stipShow;
