@@ -10,7 +10,7 @@
    Places: top-bar state chips (hud2 «fc-<id>» → K3_STATE), every person card (KIT_FACEFX pcard hook + j70 scar hook use KIT_FCOND.chip),
    the mirror reveal card (jtoil «Tình trạng» row), the HUD Sắc cell + its tap panel (HXNOW.sac). Numbers: BAL.fcond + each condition's own table. */
 (function(){if(typeof KIT_FACEFX!=="object"||!KIT_FACEFX)return;
-Object.assign(BAL,{fcond:{xinSuc:6,xinTr:2,trW:4/* weeks of the thái y treatment roads (same as «Mời thái y» s.tr) */}});/* «Sang Thái y viện xin thuốc» (the matching nặng road of «Mời thái y», law 2): Sức paid, tuần healed sooner */
+Object.assign(BAL,{fcond:{xinSuc:6,xinTr:2,trW:4/* weeks of the thái y treatment roads (same as «Mời thái y» s.tr) */,pzW:2/* tuần the thái y poison roads (Mua / Xin thuốc giải độc) take off the poison */}});/* «Sang Thái y viện xin thuốc» (the matching nặng road of «Mời thái y», law 2): Sức paid, tuần healed sooner */
 const FC={};window.KIT_FCOND=FC;
 const T=h=>String(h==null?"":h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 const nmOf=p=>{try{return p===S?"ngươi":fxName(p)||"người ấy"}catch(e){return"người ấy"}};
