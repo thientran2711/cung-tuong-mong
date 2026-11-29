@@ -63,7 +63,13 @@ const HTML=process.argv[2]||'dev/index.html';const NT=+process.argv[3]||108;let 
      const kd={0:Object.keys(IT).find(k=>IT[k].kd==='Y phục'),1:'dancoc',2:Object.keys(IT).find(k=>IT[k].kd==='Trâm cài')}[vi];
      const has=S.inv.some(e=>e&&!e.bor&&!e.w&&!e.h&&IT[e.k]&&(vi===0?itm(e.k).kd==='Y phục':vi===1?e.k==='dancoc':(itm(e.k).kd==='Trâm cài'||itm(e.k).sl==='hair')));if(!has&&kd)S.inv.push({k:kd,from:'emp'});
      const d=v&&PEND.e68borrowDress({a0:v.id,vi});if(d&&d.o)d.o[rnd()<.5?0:1].go()}}catch(x){bad.push({wk:dcWk(),go:'ev '+String(x).slice(0,160)})}
-   const n0=Q.length;try{endTurn()}catch(x){bad.push({wk:dcWk(),err:String(x).slice(0,200)})}
+   /* NOTICE-ORDER r3: the night (jnf) turns the card on the FIRST «Sang ngày mới» press and waits for her choice; only a later press turns the day.
+      The scan used to call endTurn once per tuần and never answer the choice: from tuần 2 on the day never turned (wk stayed), and the loans
+      «returned» only because dcWeek ran on every held press (the NOTICE-ORDER bug). Now each tuần presses on like a player: answer the night
+      choice «Thôi» (last option), drop the night's other cards, press again, until the day really turns (≤ 6 presses). */
+   const w0=wk();let n0=Q.length;const bot0=window.__bot;window.__bot=1;const left=Q.filter(m=>m&&m.ev==='dc');Q.length=0;/* a gate card still open from last tuần (re-opened by a road gone) waits aside: a full queue holds the day *//* no UI here: the day turn is not held for motion scenes nobody closes (jdayq), the night resolves in step (jnf) — the bots' own road */for(let k=0;k<10&&wk()===w0;k++){S.mg=null;if(k){for(let j=0;j<6;j++){const i=Q.findIndex(m=>m&&m.pid==='nfch');if(i<0)break;const m=Q.splice(i,1)[0];Q.unshift(m);try{chooseM(m.opts.length-1)}catch(x){Q.shift()}}try{if(typeof window.nfStep==='function')window.nfStep()}catch(x){}/* the choice resolves in jnf step (a timer in play) */Q=Q.filter(m=>m&&m.ev==='dc');n0=Q.length}
+    try{endTurn()}catch(x){bad.push({wk:dcWk(),err:String(x).slice(0,200)});break}}
+   window.__bot=bot0;Q=left.concat(Q);n0=0;if(wk()===w0)bad.push({wk:dcWk(),noTurn:1,Q:Q.map(m=>String(m.t||m.pid||'').slice(0,24)),nf:S.nfX&&S.nfX.st,nfC:S.nfC,nfN:S.nfN,tn:S.tonight==="me"?'me':!!S.tonight,mg:!!S.mg,dead:!!S.dead,out:!!S.out,srv:typeof isSrv==='function'&&isSrv(),kc:typeof isKc==='function'&&isKc()});
    /* her answers: the gate takes a loan road when one is offered, the NPC ask is lent 80 % */
    for(let pass=0;pass<3;pass++)for(const q of Q.splice(0)){/* r4b contest dialogs (Hội phối đồ · / báo đề «Mượn»): contest removed 28/11 (owner), dress-contest-off.js */
     if(!q||q.ev!=='dc'||!Array.isArray(q.opts))continue;/* a road gone meanwhile re-opens the gate (Q.unshift): up to 3 passes */let o=null;
@@ -83,8 +89,8 @@ const HTML=process.argv[2]||'dev/index.html';const NT=+process.argv[3]||108;let 
   const old={};{const v=rivals.find(v=>v&&!v.coop&&v.alive);const e={k:TR[0],from:'emp',sc:'old1',bor:{from:'me:c99',due:dcWk()-1,id:'x:old'}};dcInv(v).push(e);T.old1={k:e.k,lender:'me'};dcReturn();const M=census();old.at=(M.old1||[]).filter(place);old.ok=old.at.length===1&&old.at[0].startsWith('me')}
   /* law 1: her off-season cost every tuần, as each NPC's (dcSeasonDue) */
   const sea={};{S.out=0;S.confined=0;S.dead=false;const w=wdOf(S);const y0=w.y;S.rank=4;S.month=6;S.tuan=1;const off=Object.keys(BAL.dc.season.y).find(k=>WD_ITEMS[k]&&!dcYSeasons(k).includes(dcSeason())&&WD_ITEMS[k].P<=wdPOf(S));
-   w.y={k:off,src:'cap',nvp:1};const c=dcSeasonCost(S);sea.c=c;sea.d=[];for(let i=0;i<3;i++){S.danh=50;S.th=50;const d0=S.danh;Q.length=0;S.dcAk='x';dcWeek();sea.d.push(d0-S.danh);S.tuan=(S.tuan+1)%3;if(S.tuan===0){S.turn++;S.month=6}}
-   sea.on=[dcHerOn(),dcOffSeason(S),dcSeasonRoad(S),off,S.rank,isSrv()];sea.ok=!!c.danh&&sea.d.every(x=>x===c.danh);w.y=y0;Q.length=0}
+   w.y={k:off,src:'cap',nvp:1};const c=dcSeasonCost(S);sea.c=c;sea.d=[];for(let i=0;i<3;i++){S.danh=50;S.th=50;const d0=S.danh;Q.length=0;S.dcAk='x';/* the fee she is charged = what dcWeek hands to apply (later apply rules may scale a fall in a long life: robot life, wk ≥ 100) */const a0=apply;let fx=0;apply=function(o){if(o&&o.danh<0)fx+=-o.danh;return a0.apply(this,arguments)};try{dcWeek()}finally{apply=a0}(sea.fx=sea.fx||[]).push(fx);sea.d.push(d0-S.danh);S.tuan=(S.tuan+1)%3;if(S.tuan===0){S.turn++;S.month=6}}
+   sea.on=[dcHerOn(),dcOffSeason(S),dcSeasonRoad(S),off,S.rank,isSrv()];sea.ok=!!c.danh&&sea.fx.every(x=>x===c.danh)&&sea.d.every(x=>x>0&&x===sea.d[0]);/* charged every tuần, the rank's fee, the same each tuần */w.y=y0;Q.length=0}
   const kind=x=>x.dcPrev?'dcPrev':x.stale?'stale':x.book?'book':x.err?'err':x.go?'go':'count';const by={};for(const x of bad)by[kind(x)]=(by[kind(x)]||0)+1;
   return {trc:(window.__trc||[]).slice(0,30),st,by,bad:['count','stale','book','err','go','dcPrev'].map(k=>bad.filter(x=>kind(x)===k).slice(0,3)).flat(),nbad:bad.length,tags:Object.keys(T).length,dz,old,sea}},NT);
  console.log(JSON.stringify(R.st));if(process.env.TRC)console.log('TRC',JSON.stringify(R.trc));
