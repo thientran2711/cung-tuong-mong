@@ -1,9 +1,7 @@
 {
- "life": null,
- "harness": {
-  "kind": "realtap",
-  "realtap": true,
-  "jsClicks": 0
+ "life": {
+  "id": "HARNESS",
+  "type": "harness"
  },
  "bugs": [
   {
@@ -52,7 +50,7 @@
    "k": "game|item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
    "type": "game",
    "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
-   "n": 8,
+   "n": 18,
    "at": 5504,
    "screen": ".kscn"
   },
@@ -78,7 +76,7 @@
    "k": "game|item pick grid «» re-opened 3× by «Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
    "type": "game",
    "msg": "item pick grid «» re-opened 3× by «Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
-   "n": 3,
+   "n": 9,
    "at": 5627,
    "screen": ".dlg",
    "S": {
@@ -125,6 +123,65 @@
     "kend": "",
     "fate": ""
    }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Lụa Hàng Châu Rất vững TỐN 2 khắc, lụa Hàng Châu 1»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Lụa Hàng Châu Rất vững TỐN 2 khắc, lụa Hàng Châu 1»",
+   "n": 11,
+   "at": 9211,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.krl",
+    "dt": 92,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Trâm thạch anh hồng Rất vững TỐN 2 khắc, trâm thạc»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Trâm thạch anh hồng Rất vững TỐN 2 khắc, trâm thạc»",
+   "n": 2,
+   "at": 10707,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.kan",
+    "dt": 44,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Thoa bạc song điệp Rất vững TỐN 2 khắc, thoa bạc s»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Thoa bạc song điệp Rất vững TỐN 2 khắc, thoa bạc s»",
+   "n": 1,
+   "at": 10901,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.krl",
+    "dt": 55,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "type": "harness",
+   "msg": "runner error: page.waitForTimeout: Target page, context or browser has been closed",
+   "n": 1
   }
  ]
 }
