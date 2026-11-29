@@ -26,3 +26,8 @@ Checked clean: every file of all 10 FIGURES*.json is in assets.json (0 missing).
 | BUOI=100 Fold play: 0 known people grey | PASS (100 person-buổi; only 1 person on stage per buổi = thin) | — |
 | dev/test/fig-never-grey-sw.js (real sw.js; done → new build: keep / offline old copy / auto 0 taps / verify) | PASS 9/9 | FAIL 5 |
 Not done: the old-save tests, and a real «Tải hết» of 4.4 GB offline over 100 buổi (simulated: fake manifest in the SW test, live pictures in the 100-buổi play). offline-all.js §3 was updated to the no-tap behaviour but has not been re-run. flight-offline was not run (MAIN: it crashes on LIVE too). quickcheck f9c5df5a vs 64444069 was still running when this was written.
+
+## Follow-up 18:05Z
+- quickcheck f9c5df5a vs 64444069: TIMED OUT at 25 min (exit 124), no verdict. The temporary index.html is restored.
+- Owner 18:01Z flicker under «Đêm mặn nồng» (iPad): 64444069 and be5d963e behave the same. In 10 s under the veil: 40/40 distinct frames on both; j59lay 0, KCDN pend 0, retries 0 on be5d963e. So this is not a fig-never-grey regression. Lead suspect, present on both builds: the jfigseal / kemo live-seal loop rewrites .kemo.kfseal style + data-kfs* about 24 times a second. Repro: flick2.js (in the worker scratchpad; the steps are in the MAIN 202 message).
+- HANDOVER: this worker is at the rollover line (START 5 % + 25 %). review/veil-freeze → a fresh worker, opened by the coordinator.
