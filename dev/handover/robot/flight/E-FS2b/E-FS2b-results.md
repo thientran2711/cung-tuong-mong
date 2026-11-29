@@ -4,7 +4,7 @@ Coordinator: Foreman E c2 session_01DgYSWnnXDjEVYRXFUV6eEd. Harness e0cad544 + d
 | life | seed | build | result |
 |---|---|---|---|
 | 1 | 332083 | 3fd9dd0e6880 (e00e708e) | Ban hoa b1 AFTER a played debut board (dan 1/10 raw 5.30) — day-1 Ban hoa, log-only |
-| 2 | 800939 | 3fd9dd0e6880 | RUNNING; reload check b40 OK; kipgo off-screen (log-only); two-tap «Chọn» (log-only); **PLAYSTOP kpanel «Đại hàn, tuyết lớn» y1 Tháng chạp (b~110)** |
+| 2 | 800939 | 3fd9dd0e6880 | RETIRED b800 y6 rank 1 (runner error: browser closed 10:42Z, then LIVE moved to the kpanel fix) — 4 kpanel PLAYSTOP hits, dead 1 (Phật đường pin under #kshR, known), stuck 0; reload check b40 OK; kipgo off-screen (log-only); two-tap «Chọn» (log-only); **PLAYSTOP kpanel «Đại hàn, tuyết lớn» y1 Tháng chạp (b~110)** |
 
 ## PLAYSTOP 08:10Z — «Đại hàn, tuyết lớn» (VIỆC), class `dlg kpsc kipdlg kpanel` (note kipdlg = item-picker class; the kipgo picker was hit just before)
 dlg 310,123 560x574; #mb overflow auto sh 767 ch 531 st 236 (bottom); div.k3right r 325,693 h 0px mh 0px sh 1017 ch 0 → 3 options «Chia than của mình cho n… / Mời nàng ta sang cung mì… / Đóng cửa giữ than cho mì…» below the 820 px screen; hooks [] (no kesdlg/kdscroll/kdper/kdreach). Same .k3right-collapse family as E-FS2 L14 / E-S5F / FS4-speed-5. Evidence: E-FS2b-ipad-2-nohit-Daihan.png + -dump.json.
@@ -12,3 +12,7 @@ dlg 310,123 560x574; #mb overflow auto sh 767 ch 531 st 236 (bottom); div.k3righ
 2nd hit same life ~08:20Z: «Thái hậu bệnh nặng» class dlg kpsc kpanel (no kipdlg), .k3right h 0 sh 1181, #mb st 236 bottom, hooks [] — options «Tự tay hầu thuốc…/Mua thuốc quý dâng…» below screen. Evidence E-FS2b-ipad-2-nohit-Thaihau{.png,-dump.json}.
 3rd hit same life ~08:48Z y2 b~210: «Tỉnh thân» class dlg kpsc kpanel, .k3right h 0 sh 961, #mb st 251 (bottom) — 3 options below screen. Evidence E-FS2b-ipad-2-nohit-Tinhthan{.png,-dump.json}. L2 = 3 kpanel hits in ~210 buổi on 3fd9dd0e6880.
 4th hit same life ~09:20Z y3: «Có người đến» class dlg kpsc kpanel, .k3right h 0 sh 793 — 3 options below screen. Evidence E-FS2b-ipad-2-nohit-Conguoiden{.png,-dump.json}.
+
+## kpanel fix confirm (KEY JOB)
+- LIVE 9ecf9ab0 (build 8c7ae76d4b42, MAIN 200 10:41Z) → life 3 (seed 1006272) on LIVE, auto-pin.
+- PRE-LIVE: life 90 (seed 1978126) on review/e-kpanel-fix-rv197c db076d7d (next to land; index stamps «9ecf9ab0+» build 1220e483327c — stamp not refreshed for db076d7d) served locally :8990, pin=0.
