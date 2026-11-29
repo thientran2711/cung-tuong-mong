@@ -19,8 +19,6 @@ Every kitStatusIcon panel, kitGoalDetail, geBoardPanel, close-only kitPanel × k
 - empty-modal.js: 20 ok, 0 FAIL (a first cut broke case C «empty option list» — fixed: the exception needs a close option).
 - kit-empty-under.js: ALL OK.
 
-## Seen, not fixed here
-- «Thiên mệnh» board with 0 people still opens as the tall frame (a mostly empty body) — frame size pick, separate item.
 - petals drawn over the dialog in these stills = the weather/season keep-out, fixed on review/news-layout 87bf752d (not in this branch).
 
 ## Files
@@ -49,3 +47,9 @@ dev/build/j3.js, dev/kit/KIT.md (1 line, in place), dev/test/news-empty-line-sca
 | fold | close:news | stray note | ok |
 | fold | control:alloff | ok | ok |
 | fold | control:poor | ok | ok |
+
+## Commit 2 — review/news-empty-line2 (MAIN 203: law 10, the frame follows the content)
+Root: jend wraps kszLivePick3_0 and forces XL for EVERY ending-screen frame (.modal.kes) — meant to keep a person's XL figure from standing small; the
+«Thiên mệnh» board (cls kes-t-fate, no person) got XL too → nearly empty tall frame. Fix: XL forced only when the frame has a person (dlg.__ksz3.who);
+person-less kes frames use the kit pick. KIT §91.4 (b) overwritten in place.
+Scan dev/test/kes-size-scan.js (HOST iPad + Fold): board 0 people XL → S (before XL), board with rows S (no scroll), endings grand / death stay XL: 8 cases 0 FAIL.
