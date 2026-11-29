@@ -105,3 +105,19 @@ through talk() (the real path), not act().
 Stills r2 (looked at): iPad + Fold — KẾT QUẢ · «Tổng quản Kính sự phòng nhận bạc, hứa đặt thẻ bài của ta lên trên mâm.» · ĐƯỢC «2 tuần tới dễ
 được lật thẻ» · MẤT Bạc −30. The other ĐƯỢC lines in those shots («… mua câu đối đỏ … ở Nội vụ phủ», «Hương trầm vào Tư trang», «… đi khắp cung
 khoe quà») are palace news / KAK lines = RESULT-GON's (session_018GAZkA2bxh1EmbGz1zfChh) sieve, not this branch.
+
+## r3 — time passing leaves the act card (MAIN 205 → 206 order, RESULT-GON find)
+Her own time-passing rows (stipend «Bạc +N», the Nội vụ phủ pieces «… vào Tư trang», «Ân tình −4 · sang tuần mới», «Sức +18 · ngủ một đêm»,
+the Thái hậu / Hoàng hậu drift) landed on an ACT card whenever the clock turned between the act's snapshot and its card (a card drawn after the
+buổi / tuần passed: deferred cards, the night in between). Fix (j63, one place, every caller):
+- `KA_TICK`: at the FIRST nextBuoi / endTurn step after an act's snapshot, a full rsnap is kept (re-armed at every rsnap, so it stays the
+  outermost wrapper even when a later file re-wraps nextBuoi / endTurn; a j76 travel turn INSIDE an act is skipped — the act lands after it).
+- `kaTickBase(before,title)`: an act card whose snapshot is older than that step reads its numbers from a copy shifted by everything since the
+  step (now − step: numbers, relations, servants, court, evidence, the bag), and its sentence / «why» words stop at the step (`seqEnd`, kaSkipT).
+- The time cards keep the turn's rows: «Trong cung vừa qua» and every road8 «… vừa qua» name, the night card «Đêm thị tẩm».
+- «Lệ tuần» (×5 pieces → one row): the monthly Nội vụ phủ issue already reaches her as ONE kitReward chest «Bổng lộc tháng N» (jstip stipShow) +
+  its Sổ ghi line; with r3 the pieces no longer repeat on the act card. No new wording added (law 16). RESULT-GON reverted its own merge (1ca14f00).
+Scan `node dev/test/result-outcome-tick.js <url> <WxH> [N]`: every deck / direct act → its own dialog → the clock crosses into the next tuần the
+way she does (closeModal / chooseM, the night, the dawn) → the act card with the act's own snapshot. Leak = a stat row whose stat the act did not
+move (measured after its own dialog), a time line of hers, or a piece that came in after the act. Control: the «Trong cung vừa qua» card over the
+same turn must still show rows.

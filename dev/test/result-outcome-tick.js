@@ -4,7 +4,8 @@
    after time passed: deferred cards, an act that spills into the next buổi).
    Fault per act («leak»): a Được / Mất item that the act did not cause —
      a stat row whose stat did NOT move during the act itself (measured after act(0) and its own dialog, before the clock moved), or
-     a time line («sang buổi mới», «sang tuần mới», «ngủ một đêm», «ân thưởng sau đêm thị tẩm», «bổng lộc», a piece «… vào Tư trang» that came in after the act).
+     a time line of hers («sang buổi mới», «sang tuần mới», «ngủ một đêm», «ân thưởng sau đêm thị tẩm»; her stipend shows as the stat row «Bạc +N»),
+     a piece «… vào Tư trang» that came in after the act. Other people's palace news (RESULT-GON's Tin row) is not counted here.
    Control: the time card «Trong cung vừa qua» drawn over the same turn must STILL show the turn's rows (keep > 0).
    usage: node dev/test/result-outcome-tick.js <url> [WxH] [N acts] */
 const {chromium}=require('playwright');const [,,URL,SIZE,NA]=process.argv;
@@ -19,7 +20,7 @@ const {chromium}=require('playwright');const [,,URL,SIZE,NA]=process.argv;
   const drain=()=>{let g=0;while(Q.length&&g++<40){const m=Q[0];try{if(m&&m.opts&&m.opts.length){let i=m.opts.findIndex(c=>!c.off&&!(c.fx&&c.fx.bac&&S.bac+c.fx.bac<0));chooseM(i<0?0:i)}else closeModal()/* closed as she would: the night / dawn flow goes on */;if(Q[0]===m)Q.shift()}catch(e){Q.shift()}}Q.length=0;S.mg=0;const M=document.getElementById('modal');if(M)M.hidden=true};
   drain();const base=ser();const fresh=()=>{deser(base);Q.length=0;S.bac=Math.max(S.bac,900);S.suc=Math.max(S.suc,90);S.dead=false;S.buoi=0;used=0};
   fresh();deal();const names=[...new Set((deck||[]).map(a=>a.n).concat(directActs().map(a=>a.n)))].slice(0,+NA||40);
-  const TIMERX=/sang buổi mới|sang tuần mới|ngủ một đêm|ân thưởng sau đêm|bổng lộc/i;const STAT=RKEYS.map(([k,n])=>[k,n]);
+  const TIMERX=/(^|·\s*)(sang buổi mới|sang tuần mới|ngủ một đêm|ân thưởng sau đêm)/i;/* HER time lines; other people's palace news («Nội vụ phủ bớt xén bổng lộc của …») is RESULT-GON's Tin row */const STAT=RKEYS.map(([k,n])=>[k,n]);
   const out=[];
   for(const n of names){fresh();deal();let a=(deck||[]).find(x=>x.n===n)||directActs().find(x=>x.n===n);if(!a){out.push({n,skip:"gone"});continue}a=Object.assign({},a);delete a.b;a.done=0;a.lock=false;if(!canPay(a)){out.push({n,skip:"cannot pay"});continue}
    deck=[a];const bf=rsnap();window.__lastOk=null;try{window.__bot=1;act(0)}catch(e){}finally{window.__bot=0}try{render()}catch(e){}/* the render after a tap closes the act's Sổ ghi line (jlogsync), as in play */const ok=window.__lastOk;
