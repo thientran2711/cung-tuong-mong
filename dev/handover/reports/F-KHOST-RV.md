@@ -144,3 +144,7 @@ Base be5d963e is an ancestor. Source delta (all but index.html / sw.js) identica
 only (FIG-NEVER-GREY changes kept). build_site.sh on d0ecc8b3 reproduces index.html except the build line. Real touch (khrv.js): SAVE nohit-5
 «Hoàng thượng» cover 452x1158 + 412x1058 3/3 + real tap moves the life on; Fold 755 + iPad 1180 3/3; «Lễ Phật đản» 4/4 on all four sizes, Fold/iPad
 positions = LIVE; 0 page errors. Scope and open items as round 2. LAND sha d0ecc8b3 (sent to Foreman F c6 session_01UV1SziUojQhbktZiJEx35z).
+
+# ROUND 4 — review/f-khost2-rb2 d4640712 (on LIVE 4507e4af) — PASS 21:45Z
+Base ancestor ✓; source delta identical to d94ae1e7 / d0ecc8b3; sw.js = V hash only; build reproduces index.html except the build line. Real touch:
+SAVE nohit-5 cover 452/412 3/3 + life moves on, Fold 755 / iPad 1180 3/3; «Lễ Phật đản» 4/4 all sizes, Fold/iPad positions = LIVE (±1 px). Land sha d4640712.
