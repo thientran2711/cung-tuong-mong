@@ -111,6 +111,7 @@ const TAKE_OK=[['jil.js',/function ilSeize|function vpSeize|const L=typeof vpIte
  ['jdh2.js',/window\.dhConfiscate=dhConfiscate/,'export'],
  ['jcharge.js',/if\(!back\)\{if\(c==="vp"\)vpSeize/,'inside chPunishX() (the core)'],
  ['j83.js',/wkSellO\(p\)|function wkSell/,'the seller\'s own act (wkSell: her own tap «bán ra ngoài», or an NPC\'s own deed) caught at the gate: the piece to the Nội vụ phủ store'],
+ ['jfamg.js',/ilGone\(p,e,ok\?"home":"conf"/,'r5 rv (LIVE 31eb85de D-FAMILY-GIFT): the sender\'s own act (fgGo: her own tap «Gửi quà về nhà», whose card row says «hỏng: Kính sự phòng giữ ở cửa cung (đồ về kho Nội vụ phủ)», or an NPC\'s own monthly gift) stopped at the gate: the piece to the Nội vụ phủ store, as wkSell'],
  ['jdh2.js',/toStore\(p,y\.e,"conf"\)/,'inside dhConfiscate() (follow-on of an already-gated punishment)'],
  ['jil.js',/ilGone\(p,e,how\|\|"conf",o\)|ilGone\(t,e,"conf"\)/,'the seizure machinery itself']];
 const CUTX=/(?<![\w.])([\w.]+)\.cutPay\s*=(?!=)\s*([^;,)}]*)/g,SEIZ=/(?<![\w.$])(ilSeize|vpSeize|dhConfiscate|ilGone(?=\([^)]*"conf")|toStore(?=\([^)]*"conf"))\(/g;let nTake=0;const trow=[];
