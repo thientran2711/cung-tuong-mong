@@ -1,4 +1,4 @@
-# E-TIER-B14-RV2 — fresh BIG review of review/e-tier-b14 @ cc9eee64 (part-1 fixes + part 2) — VERDICT: PASS **930f9e69** vs LIVE e1130869 · NOT LAND-READY on LIVE 51a310e2 (merge + delta gates, see the end)
+# E-TIER-B14-RV2 — fresh BIG review of review/e-tier-b14 @ cc9eee64 (part-1 fixes + part 2) — VERDICT: PASS **930f9e69** vs LIVE e1130869 · NOT LAND-READY on LIVE 51a310e2 (merge + delta gates, see the end) · **RV2b: LAND READY on LIVE b6d0d649 = tip of review/e-tier-b14-rv2-m2** (see «RV2b MERGE» at the end)
 
 depth 6 · START_CTX ≈ 4 % (1M; get_session read 0, own estimate) · reviewer for FOREMAN E C14 (session_01DgYSWpyWaZcbKbAEmW6RjE) · session_01DgYSWoEwxV3Dmf82Bi5pDk
 
@@ -70,3 +70,45 @@ Cause (checked per id): LIVE (97552f62 LAND-REMERGE titles-daycard) only ADDED o
 After the merge, re-run on the merge (and A/B vs LIVE 51a310e2 where listed): j72seeds_validate + tier-text-scan (+3 MUT) · bac-twin-scan (+2 MUT) · tier-b14-oldsave (+3 MUT) · j70-tier (+MUT) · kyngo-oldsave · kyngo-eq (+KY_BUILD) · kyngo-unit (930f9e69 version) · j72c-play · coregates (button-crawl alone if it caps) · q-softlock A/B · quickcheck (quiet box). Then push the merge to review/e-tier-b14-rv2-m (or the worker's branch) and a delta reviewer confirms.
 
 ## Handover — ROLLOVER (context ≈ START 4 % + 25 %), FOR FOREMAN E (C15 session_01DgYSWnTXDSciYd2r1G7UtT): open the successor for the LIVE-51a310e2 merge above (or give it to E-TIER-B14f). Everything else in this review is done; scratch scripts (combo-oldsave.js, shots*.js, order.py) were in this container only.
+
+## RV2b MERGE — E-TIER-B14-RV2b (session_01DgYSWme8fSWnojVNuvcmrH, depth 7, START_CTX ≈ 3 %) · reviewer for FOREMAN E C15
+PRIORITY #1 CHECK ('e-tier-b14 j72seeds dh titles-daycard'): OD 27/11 ~00:46Z law 2 + C14 rulings (1)-(3) | main LIVE 51a310e2 → fc921460 → 7bf48fc5 → **b6d0d649** (moved 3× during this run) | review/* e-tier-b14 cc9eee64 + e-tier-b14-rv2-m c5d5b245 (RV2 PASS 930f9e69) | claims E-TIER-B14-RV2 (rolled) → this seat.
+KIT CHECK: no UI part added or changed by the merge (same kit choice card / option plaques / «Tốn» line as RV2); kit-std-scan (quickcheck hook 96) total 6 (baseline 28) {X06 4, X08 2} = RV2. dev/kit/KIT_CHECKLIST.md: no line touched.
+
+**Land sha: the tip of review/e-tier-b14-rv2-m2 (= merge 3e23f677 + this file; sha in the STATUS posts) on review/e-tier-b14-rv2-m2** = c5d5b245 + 4 merges of LIVE (51a310e2, fc921460, 7bf48fc5, b6d0d649) + this file.
+
+### Merges (law 14: one version only)
+| LIVE | conflicts | resolution |
+|---|---|---|
+| 51a310e2 (212 commits) | j72seeds_a.md, j72seeds_b.md, j72sd.js, index.html, sw.js | seeds: 3-way union per seed id by script = the branch's seed (tier `steps`/opts) + LIVE's new `dh` at LIVE's key position; checked: LIVE changed NOTHING but `dh` on every seed (0 other keys, 0 ids added/removed, non-JSON lines equal), 127 + 129 `dh` added, key order = LIVE on 256/256, branch lines unreformatted. j72sd.js rebuilt by dev/build/j72sd_build.py → vs LIVE only `steps` differ, vs the branch only `dh`. index.html / sw.js: build_site.sh. Auto-merged files both sides touched (checked, orthogonal): j70.js / jky.js (LIVE: affTxt / affGot print line), jscent.js (LIVE: copy.ghen → netTh; branch: j70cKey wrap — different lines), jbal2.js (LIVE: dh / illness / other units; branch: tier keys), j72seeds_validate.py (LIVE: dh check; branch: tier rule) → merged validator runs both: 0 errors. |
+| fc921460 (unit F wx-garden + LC38 ui2) | index.html, sw.js only | rebuilt; LIVE sources = HUD Sắc phong / weather / kit (jk4, jrail, jhudsp, jweather …), no tier-family file. |
+| 7bf48fc5 (unit S flight-save + LC39 save-fail-warn) | index.html, sw.js only | rebuilt; LIVE touches jky.js `meet` and j67.js `histAdd67` = saveOk / saveBlocked around a localStorage write only (no tier logic); kyngo-oldsave re-run PASS. |
+| b6d0d649 (LC39 ui34: ui3 dress-contest-off + kk78/kk80 frame-bleed A + kk81 + thoi-cards + f-tdworks + kc-title-dup) | index.html, sw.js only | rebuilt; the one shared source jbal2.js: LIVE only removed `jts:{rbSmart}` (dress contest). THOI-CARDS folds only an effect-free «Thôi…/Để sau/Bỏ qua» option into the ✕ — every tier way has gain AND loss (law 3, 968/968) so none is folded (shots: all 3 tier plaques still drawn). |
+CHANGE.txt = LIVE's (the lander writes the landing line).
+
+### Delta gates on the merge (final merge; the same set also PASSED on the 51a310e2, fc921460 and 7bf48fc5 merges)
+| check (final merge 3e23f677 on LIVE b6d0d649; A/B vs that LIVE where listed) | result |
+|---|---|
+| j72seeds_validate (merged: tier rule + LIVE dh rule) | 256 seeds, 0 errors |
+| tier-text-scan + MUT passive / dropkind / floor | ALL PASS (968 sets, 2777 ways, all matched by text) · FAIL 1 ×3 ✔ |
+| bac-twin-scan + MUT twinoff / flatcap | ALL PASS · FAIL 6 / FAIL 2 ✔ |
+| tier-b14-oldsave (LIVE b6d0d649 build) + MUT wcOm=id / wcOm=first / j7c4 | ALL PASS · 91 / 230 / 12 FAIL ✔ |
+| j70-tier (LIVE build) + MUT=all | ALL PASS (130 routes, 11 acts, old save 119 plots) · 28 FAIL ✔ |
+| kyngo-oldsave (LIVE build) | ALL PASS 12 saves |
+| kyngo-eq · KY_BUILD=LIVE | PASS (tier [2,3] ± 1.15) · FAIL 304 ✔ |
+| kyngo-unit (= 930f9e69 version, checked byte-equal) | PASS (22 ok) |
+| j72c-play | ALL PASS (256 built) |
+| q-softlock A/B | branch 2/2 PASS · LIVE 2/2 PASS (+ hook 94 in coregates PASS) |
+| quickcheck.sh alone (quiet box, nothing else running) | QUICKCHECK PASS · old save ok · perf median of 3 new/live: render 303/290 ms, tab 487/472, buổi 1654/1755, tasks>200 ms 23/29 (earlier merges: 45/53, 33/36, 29/31 — never worse than LIVE in the same run) |
+| coregates G1 / G2 / G3, G4 hooks 30–85, 92, 94, 95, 96 | PASS; kit-std-scan 6 (baseline 28) {X06 4, X08 2}; noise-hygiene PASS |
+| G4 90 button-crawl in the sequence | crawler killed at the 600 s cap («page closed») on all 4 merges = the known cap (RV2 too) → **button-crawl ALONE: GATE PASS** (80 taps, 0 sure faults, 530 s; also PASS alone on the 51a310e2 and 7bf48fc5 merges) |
+| G4 93 press-keep | in the sequence FAIL 1 «Tuyển chọn · Cúi đầu chờ xét · row covered by #kveil» (iPad); A/B alone ×2: branch FAIL 1 / PASS, LIVE PASS / PASS; on LIVE 51a310e2 earlier in this run LIVE FAILed the SAME row (1 of 2) → the load-veil flake, pre-existing (RV2 saw it on both builds) |
+
+### Law 12 shots (Fold 755×1000@2 + iPad 1180×820@2, looked 3×; scratch only, not in git)
+j72c-court-001 (Hoàng thượng «Chọn thỏi mực cho ngự thư phòng»): the pick card «Bước này 0/3» shows the 3 tiers — NHẸ «Chọn thỏi vừa, hợp bức tranh» Tốn Tai mắt 1 → Danh ++ · VỪA «Chọn thỏi đậm, hợp chữ ngài» Tốn Bạc 40 → Sủng ++ · NẶNG «Mang cả hai thỏi cho ngài tự chọn» Tốn Sủng 6–8 (scales with her) → Sủng +++; odds in words (Tùy duyên / Có cơ / Vững), no %. Finishing it (q72End ok) awards LIVE's `dh` title «Thỏi mực ngự thư» (bad twin «Mực ngự sai thỏi» registered): Danh hiệu panel → Phụ tuyến shows the plate «Thỏi mực ngự thư» + «Việc nhờ «Chọn thỏi mực cho ngự thư phòng»: làm xong…». scrollWidth = clientWidth on both devices, 0 page errors; LIVE's new «Sắc phong» HUD slot sits beside it without overlap.
+
+### Advisory (not a FAIL — outside the C11 Q4 ruling scope j7c/j68c/j71c/jworldc/j67 + kỳ ngộ buys; RV2 PASS stands)
+- j72c bạc ways carry no «…, không dùng bạc» twin (seen: j72c-court-001 VỪA «Bạc 40»); bac-twin-scan does not cover j72c. Law 2 «a bạc road always has another road of matching tier» → Foreman E to rule whether j72c joins the twin hook (after-flight ticket).
+- Kept from RV2: kit «Tốn» lead text = effect (kit keeper), «Bày mưu» plaques show Tốn only, add kyngo-unit to the B14 gate list; flakes: press-keep #kveil row (LIVE too), button-crawl 600 s cap inside coregates (alone PASS).
+
+**VERDICT: LAND READY the tip of review/e-tier-b14-rv2-m2 (= merge 3e23f677 + this file; sha in the STATUS posts)** (review/e-tier-b14-rv2-m2) on LIVE b6d0d649. If LIVE moves again before landing: re-merge the same way (seeds = union, built files rebuilt) and re-run this gate list.
