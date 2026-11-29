@@ -73,6 +73,125 @@
    "flags": []
   },
   {
+   "life": "ES8-bd_san-R7-greedy3-h",
+   "dev": "ipad",
+   "bot": "bold",
+   "seed": 1357924680,
+   "ending": "Lãnh cung",
+   "type": "end",
+   "fate": "Tuổi xuân qua đi",
+   "age": 40,
+   "year": 21,
+   "rank": 1,
+   "buoi": 2861,
+   "harness": "f65d019b",
+   "builds": [
+    {
+     "s": "5fb13d60+",
+     "b": "8af7b3429f38",
+     "where": "start"
+    },
+    {
+     "s": "9483e103+",
+     "b": "2bf58283d119",
+     "where": "unstick reload"
+    }
+   ],
+   "bugs": [
+    {
+     "type": "game",
+     "n": 96,
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()"
+    },
+    {
+     "type": "game",
+     "n": 52,
+     "msg": "item pick grid «» re-opened 3× by «Chọn lá này» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi"
+    },
+    {
+     "type": "game",
+     "n": 29,
+     "msg": "SAVE STALE: the stored save stopped following the live game (no setItem error seen)"
+    },
+    {
+     "type": "game",
+     "n": 2,
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Nghe đồn)"
+    },
+    {
+     "type": "game",
+     "n": 16,
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Có người đến)"
+    },
+    {
+     "type": "dead",
+     "n": 1,
+     "msg": "close button has no effect: .dlg «Danh hiệu mới» «Để sau»"
+    },
+    {
+     "type": "game",
+     "n": 1,
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Kẻ hầu xin)"
+    },
+    {
+     "type": "game",
+     "n": 1,
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Việc của kẻ hầu)"
+    },
+    {
+     "type": "harness",
+     "n": 1,
+     "msg": "NO-EXIT DIALOG .dlg «Phòng bị» (div.dlg.kpsc.kstage): no close / next after scrolling to its end → later visits unstuck at once by taps"
+    },
+    {
+     "type": "game",
+     "n": 1,
+     "msg": "dialog scrolled to the end has no close / next button: .dlg «Phòng bị»"
+    },
+    {
+     "type": "stuck",
+     "n": 1,
+     "msg": "no-clock loop: 150 taps without a clock step on page «Vĩnh Thọ cung · Tuyên Hòa hiên · Ở đây còn 1 người»"
+    },
+    {
+     "type": "game",
+     "n": 1,
+     "msg": "softlock: «Chờ tin» disabled with no dialog on screen (dialog queue Q=5: Xét phẩm cuối tháng · Quý nhân / Tin báo / Vũ / Chương 8 · Dịch ngựa / Có người đến)"
+    },
+    {
+     "type": "harness",
+     "n": 1,
+     "msg": "picker stalled 10 steps / 8 s on .kmov «» without a real tap (area 11; last refused tap: gone «Ta biết rồi») → tapped «Ta biết rồi»"
+    },
+    {
+     "type": "dead",
+     "n": 1,
+     "msg": "close button has no effect: .dlg «Danh hiệu lên bậc» «Để sau»"
+    },
+    {
+     "type": "harness",
+     "n": 1,
+     "msg": "NO-EXIT DIALOG .kmov «» (div.kmov.kcf.km-full): no close / next after scrolling to its end → later visits unstuck at once by taps"
+    },
+    {
+     "type": "game",
+     "n": 1,
+     "msg": "dialog scrolled to the end has no close / next button: .kmov «»"
+    },
+    {
+     "type": "harness",
+     "n": 1,
+     "msg": "NO-EXIT DIALOG .dlg «Có người đến» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps"
+    },
+    {
+     "type": "game",
+     "n": 1,
+     "msg": "dialog scrolled to the end has no close / next button: .dlg «Có người đến»"
+    }
+   ],
+   "flags": []
+  },
+  {
    "life": "ES8-bd_san-R7-lover1-h",
    "dev": "ipad",
    "bot": "sens",
