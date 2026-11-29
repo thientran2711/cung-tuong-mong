@@ -3,8 +3,9 @@
 usage: python3 dev/test/j70seeds_validate.py [files…] [--min] [--meths a,b]
   no file = every dev/handover/content/thin/j70seeds*.md; --min = ≥4 routes per method in --meths (default all 17); ids unique across files.
 Checks: id unique (j70c-<m>-…), type route, m one of the methods in M70 (j70.js), tag K|D + src, n ≤ 8 words, tl exactly 2 tells (6–20 words each),
-tlx 0–4 alternates, pl null or a real place key, vis lo|mid|hi, need s|m|l, bac 0|s|m|l, acc null|tsv, win 0|1, law 2 cost points
-(vis lo0/mid1/hi2 + need s0/m1/l2 + bac 0:0/s0/m1/l2 + acc 1) = 2..3, obj null or {name,from,trace} (law 6c, trace never «mất»), gd/st ≤ 10 words,
+tlx 0–4 alternates, pl null or a real place key, vis lo|mid|hi, need s|m|l, bac 0|s|m|l, acc null|tsv, win 0|1, law 2 NHẸ · VỪA · NẶNG
+(BAL.j70c.tier, jbal2.js: the tier = how hidden (vis hi NHẸ · mid VỪA · lo NẶNG) and the Tốn need + bac + acc falls in the band of that SAME tier,
+tier.cut — cost and result rise together), obj null or {name,from,trace} (law 6c, trace never «mất»), gd/st ≤ 10 words,
 opp ⊆ the method's opportunities, no named person (only «nạn nhân»…), VANPHONG scan, no name/tell ≈ one of the 51 old routes."""
 import json,re,sys,os,glob,difflib
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -15,7 +16,9 @@ for mm in re.finditer(r'(?:^ |M70\.)([a-z0-9]+)(?::|=)\{k:"[a-z0-9]+",band:\d,n:
     for r in re.finditer(r'\{id:"[^"]*",n:"([^"]*)",tl:\["([^"]*)","([^"]*)"\]',mm.group(3)):OLD+=[r.group(1),r.group(2),r.group(3)]
 OLDL=[o.lower() for o in OLD]
 PL={"tyv","vuon","ksp","nvp","thu","dtd","tn","kn","lc"}
-PTS={"vis":{"lo":0,"mid":1,"hi":2},"need":{"s":0,"m":1,"l":2},"bac":{"0":0,"s":0,"m":1,"l":2}}
+_b=re.search(r'^BAL\.j70c=(.*?);\s*$',open(os.path.join(ROOT,'dev/build/jbal2.js'),encoding='utf8').read(),re.S|re.M).group(1)
+TIER=json.loads(re.sub(r'([{,])\s*([A-Za-z_]\w*):',r'\1"\2":',_b))["tier"]  # law 4: the rule reads BAL
+PTS={"vis":TIER["vis"],"need":TIER["pts"]["need"],"bac":TIER["pts"]["bac"]}
 BAD=re.compile(r"%|\d|\b(OK|game|turn|round|slot|lượt|(?<!tấm )ván(?! gỗ| cầu| thuyền)|level|quest|item)\b|Chắc chắn|Nắm chắc|Rất chắc|Khó lường|Mong manh|Tùy duyên|Có cơ|Rất vững",re.I)
 A=sys.argv[1:];args=[a for n,a in enumerate(A) if not a.startswith('--') and not (n and A[n-1]=='--meths')]
 MIN='--min' in A;CHK=set(A[A.index('--meths')+1].split(',')) if '--meths' in A else set(METH)
@@ -66,17 +69,19 @@ for r in rows:
         seen_t[k]=i
     pl=r.get("pl")
     if pl is not None and pl not in PL:err(f"{i} pl '{pl}' (null or {'|'.join(sorted(PL))})")
-    pts=0
+    ton=0;tv=None
     for f in("vis","need","bac"):
         v=str(r.get(f))
         if v not in PTS[f]:err(f"{i} {f} '{r.get(f)}' ({'|'.join(PTS[f])})")
-        else:pts+=PTS[f][v]
+        elif f=="vis":tv=PTS[f][v]
+        else:ton+=PTS[f][v]
     acc=r.get("acc")
     if acc not in(None,"tsv"):err(f"{i} acc null|tsv")
-    if acc=="tsv":pts+=1
+    if acc=="tsv":ton+=TIER["pts"]["acc"]
     if r.get("win",0) not in(0,1):err(f"{i} win 0|1")
     if r.get("win") and str(r.get("bac"))=="0":err(f"{i} win:1 needs a price (bac s|m|l)")
-    if not(2<=pts<=3):err(f"{i} law 2 cost points {pts} (vis+need+bac+acc must be 2..3: cheap and fast ⇒ easy to see; hidden ⇒ slow or dear)")
+    tt=sum(1 for c in TIER["cut"] if ton>=c);T3=("NHẸ","VỪA","NẶNG")
+    if tv is not None and tt!=tv:err(f"{i} law 2 tier: hidden {T3[tv]} (vis {r.get('vis')}) but Tốn {ton} (need+bac+acc) is {T3[tt]} — cost and result rise together by tier (BAL.j70c.tier)")
     ob=r.get("obj")
     if ob is not None:
         if not isinstance(ob,dict):err(f"{i} obj must be null or an object")
