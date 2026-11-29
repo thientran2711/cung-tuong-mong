@@ -174,12 +174,13 @@ function kmFace(p,size){try{return typeof kitFaceH==="function"?kitFaceH(p,size|
 function kmRankName(r){return r>=7?"Hoàng hậu":RANKS[Math.max(0,r)].n}
 
 /* ================= 1 LẬT THẺ (thị tẩm) ================= */
-function kitFlipTablet(p,o){o=o||{};if(!p)return;const me=p===S||o.me;const nm=p===S?S.name:p.name||"";const rk=kmRankName(p===S?S.rank:typeof rkOf==="function"?rkOf(p):0);
+const kmNight=()=>{try{return typeof window.ldNightName==="function"?window.ldNightName():""}catch(e){return""}};/* review/night-tray: the ledger's played night by name (jledger), "" = tonight */
+function kitFlipTablet(p,o){o=o||{};if(!p)return;const me=p===S||o.me;const nn=kmNight(),TN=nn?`Đêm ${kmEsc(nn)}`:"Tối nay",tn=nn?`đêm ${kmEsc(nn)}`:"đêm nay";const nm=p===S?S.name:p.name||"";const rk=kmRankName(p===S?S.rank:typeof rkOf==="function"?rkOf(p):0);
  const words=String(nm).split(/\s+/).map(w=>`<span>${kmEsc(w)}</span>`).join("");
  const back=`<img src="${KM_DIR}mo-tablet-back.webp" alt="" draggable="false">`;
  const side=n=>`<div class="kmtab kmtab-s" style="--i:${n}">${back}</div>`;
  const html=`<div class="kmflip${me?" kmflip-me":""}"><div class="kmcap">Hoàng thượng lật thẻ bài</div><div class="kmtabs">${side(-2)}${side(-1)}<div class="kmtab kmtab-c"><div class="kmcard"><div class="kmface kmback">${back}</div><div class="kmface kmfront"><img src="${KM_DIR}mo-tablet-front.webp" alt="" draggable="false"><div class="kmname"><small>${kmEsc(rk)}</small>${words}</div></div></div></div>${side(1)}${side(2)}</div>
-  <div class="kmres">${kmFace(p,"big")}<div><b>${me?"Thẻ bài của ngươi được lật":"Tối nay: "+kmEsc(nm)}</b><small>${me?"Tối nay ngươi hầu giá.":`${kmEsc(rk)} được chọn hầu đêm nay.`}</small></div></div></div>`;
+  <div class="kmres">${kmFace(p,"big")}<div><b>${me?"Thẻ bài của ngươi được lật":TN+": "+kmEsc(nm)}</b><small>${me?`${TN} ngươi hầu giá.`:`${kmEsc(rk)} được chọn hầu ${tn}.`}</small></div></div></div>`;
  kmPush(done=>{const st=kmStage("km-tablet"+(me?"":" km-soft"),html,{dur:1900,end:me?"Chuẩn bị thị tẩm":"Ta biết rồi",onEnd:done,onFinal:()=>{}});
   if(me)st.later(1250,()=>{const c=st.ov.querySelector(".kmtab-c");if(c){const r=c.getBoundingClientRect();kmSpark(st.ov,r.left+r.width/2,r.top+r.height*.4,26,["#f0d070","#fff3c4","#e0a526"],170)}})})}
 
@@ -187,7 +188,7 @@ function kitFlipTablet(p,o){o=o||{};if(!p)return;const me=p===S||o.me;const nm=p
 function kitFlipNote(p){if(!p||p===S)return;const nm=p.name||"";const rk=kmRankName(typeof rkOf==="function"?rkOf(p):0);
  kmPush(done=>{document.querySelectorAll(".kmnote:not(.kmslot)").forEach(e=>e.remove());const n=document.createElement("div");n.className="kmnote";n.setAttribute("role","status");
   let face="";try{face=mdH(pv(p),"xs")}catch(e){}
-  n.innerHTML=`<span class="kchip n">${face}<span>Tối nay Hoàng thượng lật thẻ <b>${kmEsc(rk)} ${kmEsc(nm)}</b></span></span>`;
+  n.innerHTML=`<span class="kchip n">${face}<span>${(()=>{const nn=kmNight();return nn?`Đêm ${kmEsc(nn)}`:"Tối nay"})()} Hoàng thượng lật thẻ <b>${kmEsc(rk)} ${kmEsc(nm)}</b></span></span>`;
   const hb=document.getElementById("hud2")||document.querySelector(".hud,header");const hr=hb&&hb.getBoundingClientRect();if(hr&&hr.bottom>0&&hr.bottom<innerHeight*.4)n.style.top=Math.round(hr.bottom+6)+"px";
   document.body.appendChild(n);setTimeout(()=>{n.classList.add("km-out");setTimeout(()=>n.remove(),300)},kmReduced()?3200:kitPace(2800));done()})}
 window.kitFlipNote=kitFlipNote;

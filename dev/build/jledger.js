@@ -94,6 +94,9 @@ window.ldPin=ldPin;
 /* the cause j75 writes in nightWhy for the played tối */
 window.ldCause=function(){const L=cur();const e=L&&L.days[L.p];return e&&e.y==="custom"?"custom":null};
 window.ldRoll=ldRoll;window.ldNow=()=>cur();
+/* the PLAYED night named by its day of the month (review/night-tray, owner 29/11: the tray and its notice say WHICH night, never a bare «đêm nay»):
+   "mồng 5" / "ngày 21" (the jcycle dName words); "" = no ledger this tuần (the live one-night flip: tonight is the night) */
+window.ldNightName=function(){try{const L=ldOn()?cur():null;const e=L&&L.days[L.p];if(!e||!e.d)return"";return `${e.d<=10?"mồng ":"ngày "}${e.d}`}catch(e){return""}};
 /* ---------- 3. the other nights ---------- */
 function gain(p){const f=N().extraFx||{};const sg=roll(f.sungP==null?100:f.sungP)?(f.sung||0):0,an=roll(f.anP==null?100:f.anP)?(f.an||0):0;
  if(p===S){const b=S.sung;if(sg)apply({sung:sg});S.an=cl((S.an||0)+an,0,100);return{sg:S.sung-b,an}}
