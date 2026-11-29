@@ -12,6 +12,8 @@ const KA_ROWS=[["why","Cần"],["ton","Tốn"],["duoc","Được"],["mat","Mất
 const KA_ODDS=new RegExp("^("+KIT_ODDS_ALT+")$");
 /* "chờ N khắc" (parallel time, jptime: the khắc the person sent is away) sits in the Tốn row beside the order khắc */
 const KA_TIME=/^(?:[●○]+\s*)?(?:chờ\s+)?\d+(?:\s*[-–]\s*\d+)?\s*(khắc|việc)$/i;
+/* BAC-TON: the stats she PAYS (TỐN = exact amount, OD 26/11 ~22:02Z); KA_PAY_WIN = the VANPHONG tag of a price paid only when the deed works */
+const KA_PAY=/^(Bạc|Sức|Hồi môn)\s*[-−]\s?\d/,KA_PAY_WIN=" (khi\u00a0thành)";/* nbsp: the short pair never splits (OD 23/11 ~20:30Z line-break law) */
 const KA_STAT=/^(Bạc|Hồi môn|Sức|Sủng|Danh|Đức|Sắc|Tài|Tâm cơ|Tai mắt|Ân tình|Thai)\s*-\s?\d/;
 const kaPlain=h=>String(h||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 /* sentiment of one value for her: g gain, r loss, n neutral word */
@@ -79,6 +81,10 @@ function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/k
   if(KA_RISK.test(p)&&!(l==="hỏng"&&!cont)){add("kem",h,"r",l==="thành"?"t":l==="kèm"?kb:"b");continue}
   if(l==="tốn"&&!cont){if(neu)add("ton",h,"n");else if(c==="g")add("ton",h,/\d/.test(p)?"r":"n");/* KK56 (E-GAIN3b #1, law 3): a piece written under «tốn:» is ALWAYS a cost («Chứng cứ 1 (tội …)» paid, never a green «Được») */else if(/\d/.test(p)&&(c==="r"||/[-−]\s?\d/.test(p)))add("ton",h,"r");else add("kem",h,"r","b");continue}
   if(l==="ngay"&&!cont){if(neu)add("note",h,"n");else if(c==="r")add("ton",h,"r");else add("duoc",h,"g","a");continue}
+  /* BAC-TON (owner 29/11 ~19:48Z «Mấy cái tốn bạc là phải hiện rõ tốn bao nhiêu bạc, tôi nói rồi mà» = OD 26/11 ~22:00Z/~22:02Z «tốn gì vẫn ghi rõ»): a PAYMENT
+     written under «thành:» (Bạc / Sức / Hồi môn / khắc paid only when it works: a bribe the thái giám takes, c6 pw) is a price, so it stands in TỐN with its exact
+     number + «(khi thành)» (KA_PAY_WIN), never as a mark in the Thành row (canon overwrite of K-WIN-PAY for these stats; other red Thành items keep §88) */
+  if(l==="thành"&&!sure&&c==="r"&&KA_PAY.test(p)){add("ton",`${h}${KA_PAY_WIN}`,"r");continue}
   if(l==="thành"){if(neu)add("note",h,"n");else if(c==="r")add(sure&&KA_STAT.test(p)?"ton":/[-−]\s?\d/.test(p)?"mat":"kem",h,"r","t");else if(c==="n"&&cont&&!/\d/.test(p)&&/(nếu|có khi|tang vật)/.test(p))add("note",h,"n");else add("duoc",h,"g","t");continue}
   if(l==="hỏng"&&!cont){const g=c==="g"&&/\+\s?\d/.test(p)&&!/-\s?\d/.test(p);add(g?"duoc":"mat",h,/^không (được )?mất gì$/i.test(p)?"n":g?"g":"r","b");continue}
   if(l==="hỏng"&&cont){if(c==="r")add("kem",h,"r","b");else add("note",h,"n");continue}
