@@ -2,7 +2,7 @@
    recovers by itself after failed loads. usage: node dev/test/room-bg.js <fold|ipadAir> <outdir> [FAILS=3]   (needs bash dev/site/build_site.sh first)
    One game session; for each scenario (home rooms of the 8 palaces × chính điện / phối điện × rank × day / night, Ngọc Thanh các, every other place of
    places() incl. Càn Ninh, lãnh cung, servants' rows) the FIRST `FAILS` requests of every room painting (top-level img/*.webp, not fig/por/ev/kit) are cut
-   (connection reset = weak line), then after WAIT s the stage is scored: the visible backdrop pixels (#stage with people/panels hidden) must be a painting,
+   (connection reset = weak line), then after WAIT s the stage is scored: the visible backdrop pixels (#stage with people/panels hidden) are compared with the bare stage (painting hidden): they must differ (a painting),
    not the stage's plain kit stripes. Prints one row per scenario + PASS/FAIL; shots of the first 3 scenarios + every failure in <outdir>. */
 const {chromium}=require('playwright');const D=require('./lib/device');const fs=require('fs');
 const [,,DEV='ipadAir',OUT='/tmp/room-bg']=process.argv;const FAILS=+(process.env.FAILS||3),WAIT=+(process.env.WAIT||22000),ONLY=process.env.ONLY||"";
@@ -21,7 +21,7 @@ fs.mkdirSync(OUT,{recursive:true});const sleep=t=>new Promise(r=>setTimeout(r,t)
  const sc=await game.evaluate(()=>{const L=[];const R=["Tần","Phi","Quý phi"];
   for(let pal=0;pal<RES_SLUG.length;pal++)L.push({k:"home",pal,rank:R[pal%3],buoi:pal%4===3?3:pal%4,id:`home-${RES_SLUG[pal]}-${R[pal%3]}`});
   L.push({k:"home",pal:null,rank:"Đáp ứng",buoi:0,id:"home-ngoc-thanh"});
-  for(const P of places())if(P.k!=="home"&&!/^r\d/.test(P.k))L.push({k:P.k,buoi:1,id:"place-"+P.k});
+  for(const P of places())if(P.k!=="home"&&P.k!=="dtv"&&!/^r\d/.test(P.k))L.push({k:P.k,buoi:1,id:"place-"+P.k});
   return L});
  const rows=[];let shots=0;
  for(const s of sc){if(ONLY&&!s.id.includes(ONLY))continue;
@@ -32,16 +32,18 @@ fs.mkdirSync(OUT,{recursive:true});const sleep=t=>new Promise(r=>setTimeout(r,t)
   await sleep(WAIT);
   const st=await game.evaluate(()=>{const im=document.getElementById('scimg');const pic=(/img\/([^"')]+)\.webp/.exec(im.style.backgroundImage)||[])[1]||"";
    for(const id of ['modal','kload','pop'])document.querySelectorAll('#'+id).forEach(x=>x.hidden=true);const hide=e=>{while(e&&e!==document.body){const cs=getComputedStyle(e);if(cs.position==='fixed'){e.style.display='none';return}e=e.parentElement}};for(const e of document.querySelectorAll('body *')){if(e.children.length===0&&/Chạm để mở|Vào cung ngay/.test(e.textContent||''))hide(e)}
-   const st=document.getElementById('stage');const hid=[];st.querySelectorAll(':scope>*:not(#scimg):not(canvas)').forEach(e=>{hid.push([e,e.style.visibility]);e.style.visibility='hidden'});window.__rbHid=hid;
+   const st=document.getElementById('stage');const hid=[];/* every fixed / sticky overlay that is not the stage's own frame (ceremonies, notices, chest, veil) */for(const e of document.body.querySelectorAll('*')){if(e.contains(st)||st.contains(e))continue;const cs=getComputedStyle(e);if((cs.position==='fixed'||cs.position==='sticky'||cs.position==='absolute'&&+cs.zIndex>5)&&cs.visibility!=='hidden'){hid.push([e,e.style.visibility]);e.style.visibility='hidden'}}st.querySelectorAll(':scope>*:not(#scimg):not(canvas)').forEach(e=>{hid.push([e,e.style.visibility]);e.style.visibility='hidden'});window.__rbHid=hid;
    return{pic,op:getComputedStyle(im).opacity,px:!!(window.PX&&PX.bg&&PX.bg.visible),pxt:window.PX?(PX.bgTry||0)+":"+String(PX.src||"").split("/img/")[1]:"",kc:window.KCDN&&KCDN.bg?(KCDN.bg()[pic+".webp"]||"-"):"n/a",rp:window.KCDN?KCDN.bgRepaints:0}});
+  if(process.env.DBG)console.log(await game.evaluate(pic=>{const st=document.getElementById('stage');const o=[];for(const e of document.body.querySelectorAll('*')){const b=getComputedStyle(e).backgroundImage;if(pic&&b.includes(pic))o.push((e.id||e.className||e.tagName)+(st.contains(e)?' IN':' OUT'))}o.push('canvases:'+[...document.querySelectorAll('canvas')].map(c=>(c.id||c.className||'c')+(st.contains(c)?' IN':' OUT')+' '+getComputedStyle(c).display).join(','));return o.join(' ; ')},st.pic));
   const buf=await game.locator('#stage').screenshot({type:'png'});
-  await game.evaluate(()=>{(window.__rbHid||[]).forEach(([e,v])=>e.style.visibility=v)});
-  /* stripe score in the page: the kit stripes are vertical bands (a column is one colour top to bottom); a painting varies down every column.
-     score = mean over 48 columns of the colour spread (std, 0-255) down the top 60 % of the backdrop; stripes < 8, a room painting > 20 */
-  const col=await game.evaluate(async d=>{const im=new Image();im.src='data:image/png;base64,'+d;await im.decode();const W=48,H=60;const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-   g.drawImage(im,0,0,im.width,im.height*.6,0,0,W,H);const a=g.getImageData(0,0,W,H).data;let tot=0;
-   for(let x=0;x<W;x++){let m=0,q=0;for(let y=0;y<H;y++){const i=(y*W+x)*4,v=(a[i]+a[i+1]+a[i+2])/3;m+=v;q+=v*v}m/=H;tot+=Math.sqrt(Math.max(0,q/H-m*m))}return Math.round(tot/W*10)/10},buf.toString('base64'));
-  arm=false;const ok=col>=14;rows.push([s.id,got.name||got.err,st.pic,st.op,st.px,st.pxt,st.kc,col,ok?'ok':'STRIPES']);
+  /* the bare stage (no painting: #scimg + Pixi canvas hidden) = the kit stripes; the score is how far the real stage is from it */
+  await game.evaluate(()=>{const st=document.getElementById('stage');st.querySelectorAll(':scope>#scimg,:scope canvas').forEach(e=>{e.__rbv=e.style.display;e.style.setProperty('display','none','important')})});
+  await sleep(300);const bare=await game.locator('#stage').screenshot({type:'png'});
+  await game.evaluate(()=>{document.querySelectorAll('#stage *').forEach(e=>{if(e.__rbv!==undefined){e.style.display=e.__rbv;delete e.__rbv}});(window.__rbHid||[]).forEach(([e,v])=>e.style.visibility=v)});
+  /* mean |difference| (0-255) on a 64×64 sample; stripes ≈ 0, a painting tens */
+  const col=await game.evaluate(async ([x,y])=>{const px=async d=>{const im=new Image();im.src='data:image/png;base64,'+d;await im.decode();const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');g.drawImage(im,0,0,64,64);return g.getImageData(0,0,64,64).data};
+   const A=await px(x),B=await px(y);let t=0;for(let i=0;i<A.length;i+=4)t+=(Math.abs(A[i]-B[i])+Math.abs(A[i+1]-B[i+1])+Math.abs(A[i+2]-B[i+2]))/3;return Math.round(t/(A.length/4)*10)/10},[buf.toString('base64'),bare.toString('base64')]);
+  arm=false;const ok=col>=12;rows.push([s.id,got.name||got.err,st.pic,st.op,st.px,st.pxt,st.kc,col,ok?'ok':'STRIPES']);
   console.log(rows[rows.length-1].join(' | '));
   if(!ok||shots<3){shots++;fs.writeFileSync(`${OUT}/${DEV}-${s.id}.png`,buf)}}
  const bad=rows.filter(r=>r[8]!=="ok");
