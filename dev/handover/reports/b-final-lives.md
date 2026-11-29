@@ -25,13 +25,18 @@ PLAY-STOPPERS: 0 so far.
 | cons-fold-13 tt | Fold | c73c7c5d | 340 (year 3) | 6 | 0 | 0 | 0 | DONE |
 | cons-ipad-14 nc | iPad | c73c7c5d | 340 (year 3) | 6 | 1 (C8 «?» under portrait) | 0 | 0 | DONE |
 | pun-fold-15 tt | Fold | c73c7c5d | 340 (year 3): cấm túc b5 → giáng b60 (Quý nhân) → lãnh cung b120 → «Rời lãnh cung» Tạ ơn b182 → year 3 | 6 | 3 (C4/C8 info card on top, harness) | 0 | 0 | DONE |
-| pun-ipad-17 nc | iPad | c73c7c5d | 172: cấm túc b5 → giáng b60 → lãnh cung b120 | 3 | 0 | 0 | 0 | running |
+| pun-ipad-17 nc | iPad | c73c7c5d | 340 (year 3): cấm túc b5 → giáng b60 → lãnh cung b120 → «Rời lãnh cung» y2 t11 → year 3 | 6 | 0 (1 PLAYSTOP kpanel, cleared by reload) | 0 | 0 | DONE |
 | maid-fold-21 cnv | Fold | f27e47fe | 274 | 5 | 1 (C4+) | 0 | 0 | running |
 | ttw-fold-32 nc | Fold | fa41179e | 72 (TTW check, below) | 0 | 0 | 0 | 0 | END Xuất gia |
 | maid-fold-21 cnv (final) | Fold | f27e47fe | 340 (year 3) | 6 | 1 (C4+) | 0 | 0 | DONE |
 PLAY-STOPPERS: 1 — kpanel family (known, fix RV-197c → LC42): iPad pun-ipad-17 «Cung nữ bị ức hiếp» class «dlg kpsc kpanel kszf ksz3 kszlive khdlg», blank panel, options unreachable, cleared only by reload; FOR MAIN 199 line 08:24Z, replayable dump CDN img/_review/b-final-lives/.
 Save/reload: 0 save loss, 0 rewind in 39 reload+«Tiếp tục» cycles.
 TTW (Foreman B ROOT 4 08:41Z ask, LIVE fa41179e): engine gate dev/test/tuantang-warn.js = 47/47 PASS, 0 page errors. REAL-TAP ttw-fold-32 (Fold, origin nc, seed 32; hook b5 risk B: rank ≥3, Sủng 90, Đức 10, no child; hook b70 S.mort.empDue): «Lời đồn hậu sự» card ON SCREEN at buổi 14 (tháng 4 y1; text names the risk + «cơ được tha: Vững», 4 hand cards Có cơ Chép kinh (Sức 8) · Tùy duyên Đút lót (Bạc 55) · Tùy duyên Hầu thuốc (Sức 18) · Vững Cáo bệnh (Sủng 15); fits Fold) → robot took NẶNG (S.ttw.done nang) → Emperor died at b72 → NO tuẫn táng; ending «Thanh đăng cổ Phật» = Xuất gia (childless consort at Emperor death = the known parked life-fate item, Foreman F / FOR MAIN 195). PASS.
+## PHASE 1 RESULT (10:05Z) — three whole lives × Fold + iPad DONE to year 3
+- maid (cnv) Fold + iPad, consort (tt Fold / nc iPad), punishment chain cấm túc → giáng → lãnh cung → out (Fold tt / iPad nc): 6 lives × 340 buổi (+ maid Fold on f27e47fe, TTW life on fa41179e).
+- Counts: page errors 0 · JS errors 0 · save loss / rewind 0 in 45 reload + «Tiếp tục» cycles · stuck 0 · endings with no warning 0 · dead buttons (robot) 7, all checked = info card with ✕ on top / known robot timing (C4/C8/C9) / C7 transient empty «Chọn sổ».
+- PLAY-STOPPER: 1 (iPad, known kpanel family, khdlg variant) → FOR MAIN 199 08:24Z; fix review/e-kpanel-fix-rv197c 9ecf9ab0 pending.
+
 ### BUG candidates (after flight)
 - C1 (06:2xZ, pun-ipad-16, iPad, LIVE c73c7c5d, tú nữ y1 tháng 3): «Đông sở» stage (div.dlg.kpsc.kstage): real tap on hand card «Trò chuyện với Tú nữ Chân Vân Tịch · Tốn 1 khắc» did not lift (2 s); robot saw no button 62 s, then recovered by taps. Shot (iPad): hand cards shown, «Sang buổi» live. Machine load avg >20 (6 lives on 4 cores) → likely timing; same family as kstg-pick-recover / «two-tap plaque» lines (B-PS-LIFEEND, KK79). Not a play-stopper (way out existed).
 - C2 (cons-fold-13 / cons-ipad-14): «late button» «Vào cung ngay» 11.7–14.2 s after #klife opened; «Trâm ngọc bích» 10.5 s after #kmrew. Load avg ~17 on 4 cores → most likely machine load, re-check on the 12:00Z short lives (1–2 lives at a time).
