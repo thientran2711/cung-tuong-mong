@@ -886,3 +886,4 @@ F-KHOST harness | review/flight2-harness-khost | session_01UV1SziynFvDGwpMvAtfVr
 flight2-s22c resume (s22 #3) | review/flight2-s22 | session_01UV1SzhTQsac2TNjrvUBgxs | RUNNING | 29/11 02:30Z (Foreman F c7)
 F-KHOST harness | review/flight2-harness-khost a54cdf02 | session_01UV1SziynFvDGwpMvAtfVr9 | DONE | 29/11 03:05Z (Foreman F c7)
 | B-ROAD-DIALOGUE BIG RV (FRESH; review/road-dialogue c662bd3f; briefs/b-road-dialogue-review.md) | review/road-dialogue | Foreman B ROOT 3 child 7 session_01N1tNP2hq8r2CjfgdDTBETk / session_01N1tNP6EQkGtNxpQZZy58Sw (opus) | RUNNING | 29/11 03:02Z |
+| B-QCARD-RELOAD BIG RV (FRESH; review/b-qcard-reload b67b179f; briefs/b-qcard-reload-review.md) | review/b-qcard-reload | Foreman B ROOT 3 child 7 session_01N1tNP2hq8r2CjfgdDTBETk / PENDINGID | RUNNING | 29/11 03:05Z |
