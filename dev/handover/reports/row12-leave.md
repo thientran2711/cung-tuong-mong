@@ -402,3 +402,10 @@ Fold 755x1000@2 + iPad 1180x820@2 REAL taps (looked at 3×, not uploaded; /home/
 - Conflicts: index.html / sw.js only (rebuilt, assets.json = LIVE). j3.js / jbal2.js auto-merged: LIVE's hunks (picker-dom j3 dialog line, BAL.kip) are independent of row 12's.
 - MODGATE: LIVE module list all present, extra = jaccw.js (row 12's gate, assembled last).
 - On ce54b929: one-core-guard PASS · accw-scan PASS (184 core sites, 49/49 direct writes reasoned, die() 28 reasoned) · accw.test 85/85 · tuantang-warn 47/47, 0 page errors. Rest of the gate set taken from the r5 BIG RV (same source + built-only merge).
+
+## RV-198 stacked-sha review (29/11 ~08:20Z, MAIN 199 / LR-RULES-7) — review/lr7-tuantang fa41179e = HEIR review/lr4-heir 593f041c + ce54b929 → **PASS (LAND OK)**
+- Ancestry: HEIR 593f041c, ce54b929 and LIVE f27e47fe all ancestors.
+- Source: `git merge-tree HEIR ce54b929` vs fa41179e differs ONLY in dev/site/CHANGE.txt + index.html + sw.js (no hand edits in game code).
+- sw.js PRE keeps audio/MANIFEST.json + audio/VOICES.json (the void e27a6a22 build dropped them). build_site.sh on fa41179e reproduces index.html (build-time line aside).
+- MODGATE: LIVE modules all present, extra = jaccw.js only.
+- Gates (my runs, sequential): one-core-guard PASS · accw-scan PASS · accw.test 85/85 · tuantang-warn 47/47 ×2, 0 page errors. Quickcheck vs HEIR = LR-RULES-7's run.
