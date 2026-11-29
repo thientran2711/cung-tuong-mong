@@ -393,7 +393,7 @@ window.kitDlgFit=kitDlgFit;
    dialog can bring into view marks the dialog `.kdreach`: #mb becomes the one scroller (option list flows inside it, pictures capped). A healthy
    dialog (any option reachable by its own scroller) is never touched; the next paint starts clean. */
 function kitDlgReachOk(d){try{const P=d.getBoundingClientRect(),vb=Math.min(P.bottom,innerHeight),vt=Math.max(P.top,0);if(vb-vt<40)return true;
- const B=[...d.querySelectorAll("button.opt")].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length);
+ /* KK83: an option not meant to be pressed now is no dead end: visibility:hidden, or a talk-stage hand (.kstalk .opts.khand, dealt after the lines) */const B=[...d.querySelectorAll("button.opt")].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length&&getComputedStyle(b).visibility!=="hidden"&&!b.closest(".kstalk .opts.khand"));
  for(const b of B){const r=b.getBoundingClientRect();if(r.height<=0)continue;const k=Math.min(r.height/2,24),c=r.top+k;if(c>=vt&&c<=vb-4)continue;
   let ok=false;for(let a=b.parentElement;a&&a!==d.parentElement;a=a.parentElement){if(!/auto|scroll/.test(getComputedStyle(a).overflowY)||a.scrollHeight<=a.clientHeight+2)continue;
    const A=a.getBoundingClientRect(),bot=Math.min(A.bottom,vb),top=Math.max(A.top,vt);if(bot-top<40)continue;
