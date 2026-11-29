@@ -5333,3 +5333,19 @@ A tag / seal / chip label never breaks over two lines and is never cut (no ellip
 - summary chips of the inline item strip `.kinldet .kinlchips` (jkinl, «✓ Đã biết: Đúng phẩm», «Xa xỉ N» …): chips nowrap, the column grows to its longest chip (was max-width 132 px); host < 420 px keeps the kinl-narrow row.
 Scan: kit-std-scan rule X23 (scene «ringres» cycles every seal word on the same element). Before 8 (Fold KẾT QUẢ / BỎ DỞ + Fold/904/iPad Tư trang chip) → after 0.
 
+
+## 105. kitNightStrip «DẢI ĐÊM» — THE TUẦN'S NIGHTS AS A ROW OF DAY BOXES (KIT REQUEST K-NIGHT-STRIP, NIGHT-TRAY / MAIN 205; owner 29/11 19:25Z; KK92, review/kit-night-strip) — `dev/build/jknstrip.js` (last module)
+Owner (verbatim, 19:25Z): «Tôi nghĩ á là cái khung thông báo mà được chọn thị tẩm á, là mình nên để cái khung kiểu như là 7 ô vuông chẳng hạn. Cái ngày nào mà tôi được thị tẩm thì bấm tích xong vô, còn ngày nào mà không có được lật thẻ bài thì bấm X đi. Thì như vậy mình nhìn vào là mình sẽ thấy được cái tuần đó của mình là ngày nào được lật chẳng hạn. Bạn hiểu với tôi không? Ngay chỗ cái khung kết quả thị tẩm á. Nhìn như vậy thì đỡ confused hơn.»
+- **One box per night of the tuần** = `BAL.nt.days` (10; the Kính sự phòng ledger, OD 16/11 — MAIN 205 ruling: her «7 ô vuông chẳng hạn» was an example).
+- `kitNightStrip(days,{played,ky,cap,legend,cols})` → HTML ("" when no days). `days` = `S.ledger.days` (`{d, w}`; `w==="me"` = hers) or any `[{d, me}]`;
+  `played` = index of the night being shown; `ky` = her cycle day numbers (already filtered for her false report); `cap` = optional small line above;
+  `legend:false` hides the key line; `cols` = boxes per row (default `KIT_SIZE.nstrip.cols` 10; a narrow host may pass `KIT_SIZE.nstrip.narrowCols` 5 = 2×5 like §58).
+- `kitNightStripNow(o)` = the live tuần: `S.ledger` of this tuần (only while `ldOn()`), `ldCyDay(S,d)` for «kỳ» (honours `S.cyb.lie`, jledger), played = `L.p`. "" when no ledger runs (the parked / live one-night flip: no strip).
+- **Box** (`.knst-d`, square, `KIT_SIZE.nstrip.box` 40 px, gap 4): day label «mồng 1» … «mồng 10», then «11» … «30» (the jcycle / `ldNightName` words) + ONE mark:
+  ✓ her card turned that night (`.y`, green `--k-ok`) · ✗ not turned (`.n`) · «kỳ» muted box (`.k`, her cycle night, card put away; a night she WAS turned shows ✓ first) ·
+  the played night = gold ring (`.on`, like §58 «today»). Each box has an aria-label («Mồng 3: được lật thẻ (đêm này)»).
+- Key line under the boxes: «✓ được lật thẻ · ✗ không» (+ «· kỳ: thẻ bài tạm cất» when a kỳ box shows). Words per VANPHONG; no %; no numbers typed by a host.
+- **Host**: inside the `.kmres` text column, under `<b>` + `<small>` (jflip `resHTML`, j93 `kitFlipTablet` result). Static, no motion (reduced motion needs nothing). No save data.
+- Fit (measured, `dev/test/night-strip.js`): one row of 10 × 40 px on Fold 755x1000 and iPad 1180x820, no clipped box text, the card on screen.
+- Kit page: §105 (a turned tuần with kỳ nights; an NPC / custom tuần with no ✓; the live ledger when one runs).
+- Test: `node dev/test/night-strip.js <url> [outdir]` — kit page fit on both devices + live ledger (✓ = her days, ring = `L.p`, kỳ = `ldCyDay`, lie → no kỳ, no ledger → "").
