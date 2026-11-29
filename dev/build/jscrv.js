@@ -144,7 +144,7 @@ function kitScreenVeilUntil(root,dest){root=root||document.body;KIT_SCRV.stat.n+
     (late guard, §97.3). Every other change (tab, event, board, overlay, scene layer) is never veiled: the view shows at once, pictures fade in on their kit ground. */
  if(!scrvPlaceDest(dest)||!(KIT_SCRV.place>0)){
   if(SCRV_LATE&&!SCRV_LATE.light&&SCRV_LATE.key===SCRV_KEY&&SCRV_LATE.root===root){KIT_SCRV.stat.noveil=(KIT_SCRV.stat.noveil||0)+1;return Promise.resolve(false)}/* this view's guard already lives (rescans) */
-  KIT_SCRV.stat.noveil=(KIT_SCRV.stat.noveil||0)+1;if(!SCRV_RUN||SCRV_RUN.hold)scrvReveal();SCRV_RUN=null;scrvHideLate(root);if(SCRV_LATE)SCRV_LATE.root=root;
+  KIT_SCRV.stat.noveil=(KIT_SCRV.stat.noveil||0)+1;if(!SCRV_RUN||SCRV_RUN.hold){scrvReveal();SCRV_RUN=null}/* WHITE-VEIL-3b: a running place veil is never dropped by a change under it (an event / tab while the room comes in): it reveals itself at BAL.kscrv.place — dropping SCRV_RUN left the veil up until the NEXT change (iPad vuon 4.2 s) */scrvHideLate(root);if(SCRV_LATE)SCRV_LATE.root=root;
   KIT_SCRV.stat.last={dest,word:"",ms:0,why:"noveil",n:P.length};Promise.all(P).then(()=>scrvPrefetch());return Promise.resolve(false)}
  if(SCRV_RUN&&!SCRV_RUN.hold)return Promise.resolve(true);/* the place veil of this change already runs (a rescan) */
  const t0=performance.now();scrvEl(dest);KIT_SCRV.stat.veiled++;(KIT_SCRV.stat.log=KIT_SCRV.stat.log||[]).push(dest);if(KIT_SCRV.stat.log.length>40)KIT_SCRV.stat.log.shift();const run={t0};SCRV_RUN=run;
