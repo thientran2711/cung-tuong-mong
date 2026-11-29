@@ -50,10 +50,21 @@ const TAP0=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
     skips to the button (jne host.onclick), as a player does. Before (RV r2 coop-rebirth-end on 8f287017, 30/33 twice: once on the dawn, once on the flip
     tablet over the room's cards): only coop-e2e's own clear() tapped .kmend → this bot and the others sat on the scene for ever (both seats pend).
     Tapped only when it is really the top of the screen at its centre. Count: window.__kmEndN. */
- {const e=[...document.querySelectorAll('.km-endon > .kmend')].find(x=>x.offsetParent!==null&&!x.disabled&&x.getClientRects().length);
-  if(e){const r=e.getBoundingClientRect();const h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(h&&(h===e||e.contains(h))){window.__kmEndN=(window.__kmEndN||0)+1;e.click();return'x'}}
-  else{const d=document.getElementById('dawn');if(d&&!d.hidden&&d.classList.contains('on')&&d.querySelector('.kne-beat')){window.__kmEndN=(window.__kmEndN||0)+1;d.click();return'x'}}}
+ {const L=[...document.querySelectorAll('.km-endon > .kmend')].filter(x=>x.offsetParent!==null&&!x.disabled&&x.getClientRects().length);
+  /* RV r3 (coop-rebirth-end n3: two §81 scenes stacked, the flip tablet «Ta biết rồi» UNDER the new-day picture «Tiếp theo», both end buttons at the
+     same spot): the button a player taps is the one ON TOP at that spot — before, only the first in DOM order was tried, its centre hit the other
+     scene's button → no tap, both seats sat for ever (week end never reached) */
+  const top=L.map(x=>{const r=x.getBoundingClientRect();const h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return h&&L.find(y=>y===h||y.contains(h))}).find(Boolean);
+  if(top){window.__kmEndN=(window.__kmEndN||0)+1;top.click();return'x'}
+  /* no end button on top (none yet, or covered): the dawn picture before its button is tapped (jne skip), as a player does */
+  {const d=document.getElementById('dawn');if(d&&!d.hidden&&d.classList.contains('on')&&d.querySelector('.kne-beat')){window.__kmEndN=(window.__kmEndN||0)+1;d.click();return'x'}}}
  if(!window.__noclose){const kc=[...document.querySelectorAll('.kmov [data-km-close],.kmov .krevok')].find(x=>vis(x)&&x.getClientRects().length);if(kc){kc.click();return'x'}}
+ /* 2a-bis (RV r3, coop-rebirth-end n2/n4/n5 on the branch AND live2 on LIVE 64444069): a KIT §81 stage still before its list / button (jne kitNightEnd
+    #kneov «Đêm mặn nồng»: done false, «Nhận» 0×0, kmBusy true, the picture is the top of the screen) — a player taps the picture (its own click
+    handler shows the list + button: st.ov click → fin), the bot only knew the button → the seat sat for ever behind it (cards in Q unseen).
+    Tapped only when that stage is the top at the screen centre and shows no button. Count: window.__kmTapN. */
+ {const h=document.elementFromPoint(innerWidth/2,innerHeight/2);const v=h&&h.closest&&h.closest('.kmov:not(.km-out)');
+  if(v&&![...v.querySelectorAll('[data-km-close],.kmend,button')].some(b=>b.offsetParent!==null&&b.getClientRects().length&&b.getBoundingClientRect().width>0)){window.__kmTapN=(window.__kmTapN||0)+1;h.click();return'x'}}
  {const sc=document.querySelector('body.kscn-on .kscn');if(sc&&sc.querySelector('.kdv-box')&&getComputedStyle(sc).visibility!=='hidden'){window.__kscnN=(window.__kscnN||0)+1;sc.click();return'x'}}
  const kf=[...document.querySelectorAll('.kfoc-next')].find(x=>x.offsetParent!==null);if(kf){window.__kfocN=(window.__kfocN||0)+1;kf.click();return'x'}
  const q=typeof Q!=='undefined'&&Q[0];const kb=q&&q.dfSeen?[...document.querySelectorAll('.kfoc-b:not(.kfoc-off)')].find(x=>x.offsetParent!==null&&/^m\d+$/.test(x.dataset.id||'')):null;
