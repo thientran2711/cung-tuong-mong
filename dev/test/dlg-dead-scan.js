@@ -246,6 +246,7 @@ async function runRing(p, dev, name, rows) {
     const fi = await p.evaluate(() => { const f = document.querySelector('.kri .kri-t.kri-front'); return f ? f.__i : null });
     await veilGone(p); { const Dk = await dayScene(p, rt, name, 0); dayN += Dk.n; if (Dk.stuck) stuck.push(Dk.stuck); if (Dk.n) await veilGone(p) }/* KK83 (RV-201 FAIL-1): a day scene that lands over the ring between probes is met first */
     if (fi != null) { seen.add(fi); let pr = await p.$eval('.kri .kri-t.kri-front', RT.PROBE).catch(() => ({ gone: true }));
+      if (pr && !pr.ok && /#kveil|\.kscrv\b/.test(pr.cover || '') && !process.env.KK82_MUT) { await veilGone(p); pr = await p.$eval('.kri .kri-t.kri-front', RT.PROBE).catch(() => ({ gone: true })) }/* a veil raised by the view change right after a day scene ended (the kit veil, ≤ cap): she waits for it */
       if (pr && !pr.ok && /#dawn|\.kne/.test(pr.cover || '') && !process.env.KK82_MUT) { const Dc = await dayScene(p, rt, name, 0); dayN += Dc.n; if (Dc.stuck) stuck.push(Dc.stuck); await veilGone(p); pr = await p.$eval('.kri .kri-t.kri-front', RT.PROBE).catch(() => ({ gone: true })) } if (!pr || !pr.ok) dead.push(fi + ':' + (pr && (pr.cover || (pr.zero ? 'zero' : pr.gone ? 'gone' : 'covered')) || '?')) }
     { const Da = await dayScene(p, rt, name, 0); dayN += Da.n; if (Da.stuck) stuck.push(Da.stuck); if (Da.n) await veilGone(p) }
     let ok = await rt.tap('.kri .kri-ar[aria-label]:last-of-type', { screen: name, label: '›' }).catch(() => false);
