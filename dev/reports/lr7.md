@@ -43,3 +43,7 @@ READY TO PUSH **f2e4d645** on `review/lr7-rewarn` (FF on LIVE db076d7d), sent to
 | reignend-warn.js | PASS ×2 on f2e4d645 (3/5 on void a23bda98: 'out' row run 0 life ends in Lãnh cung before any reign end — test flake, RV-198 follow-up) |
 | quickcheck vs db076d7d | CORE GATES PASS 1713 s · time-spill PASS · QUICKCHECK PASS 611 s · open 2536 ms · old save ok · perf new/live render 325/274, tab 525/671, buổi 2155/2424, tasks>200ms 51/50, longTaskMaxMs 4322/2898 |
 Note: to meet the deadline the browser step (quickcheck.js) + time-spill guard ran in a second worktree at the same sha, in parallel with core gates — the high longTaskMaxMs was measured under that load.
+
+## Unit 2 update — LIVE moved to c2f32fbf (F-CHONSO) at 11:30Z
+f2e4d645 could not FF. Per MAIN 200: merged LIVE c2f32fbf into it → d8f94eb1f7, build line → **bfcf262a70** (FF on c2f32fbf); READY TO PUSH sent 11:36Z.
+Conflicts: index.html, sw.js (full rebuild, audio/ present) + dev/site/CHANGE.txt (kept re-warn line). j74.js/chonso-stale.js == LIVE; jreignend.js/reignend-warn.js == f2e4d645. 0 LIVE lines lost, MODGATE 0 missing, SWGATE ok (V 4f1e4bf79347). reignend-warn PASS (Fold), chonso-stale 28/28 (Fold + iPad). Quickcheck not rerun (MAIN 200: disjoint modules).
