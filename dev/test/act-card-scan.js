@@ -12,7 +12,7 @@ const H=[
  ['kitFocus plaques (fillPick pass-through)','jfocus.js',/const acts=list\.map\(\(a,i\)=>\(\{[^\n]*?\}\)\)/,'(pass-through)'],
  ['Dư đồ / ring NPC-initiated answers (dfEnc F.choices)','jdfv.js',/F\.choices\(m\.opts\.map\(\(o,k\)=>\(\{[^\n]*?\}\)\),/,'answers of an encounter'],
  ['ring adapter F.choices (event / NPC answers in the ring)','jkring.js',/choices\(list,cb\)\{[^\n]*?acts:\(list\|\|\[\]\)\.map\(a=>\(\{[^\n]*?\}\)\)/,'event answers'],
- ['ring modal person-pick (event frame «Chọn»)','jkring.js',/acts:x=>\{const b=P\.list\[x\.i\]\.b;[^\n]*/,'Chọn'],
+ ['ring modal person-pick (event frame «Chọn»)','jkring.js',/acts:x=>\{const b=P\.list\[x\.i\]\.b;[^\n]*/,'Chọn (jkring modalRing wiring A: every #modal person picker — night whisper, Xin cho con, Thái y viện child, evpick, itarget, plantsv)'],
  ['ring Hậu cung person card groups','jkring.js',/const G=\[\.\.\.d\.querySelectorAll\("\.pcg"\)\][^\n]*/,'her card acts'],
  ['ring faction acts (Lập phe / Mời …)','jkring.js',/open\(\{people:PP,[^\n]*/,'Lập phe cùng …'],
  ['ring faction group acts (Các phe)','jkring.js',/gacts:gi=>[^\n]*/,'Hợp mưu, Gạch tên …'],
