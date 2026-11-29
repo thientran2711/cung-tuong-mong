@@ -139,7 +139,7 @@ function wxkSync(quiet){try{if(!S||S.dead||!S.wx)return;const D=wxkDay();if(!D)r
  S.wx={n:w.n,b:w.b,k:w.k,f:w.f,lv:w.lv,kd:w.kd,kl:w.kl};
  if(quiet)return;let burst=false;for(let i=k;i>=0&&D.s[i]===w.b;i--)if((D.u||[]).includes(i)){burst=true;break}
  try{wxkFxSweep()}catch(e){}
- log(wxkLine(a,S.wx,burst)+wxkFxLine(a,S.wx));
+ log(`<span class="kwx">${wxkLine(a,S.wx,burst)+wxkFxLine(a,S.wx)}</span>`);/* kwx: the weather line is the day's news, never an act's result sentence (j63 kaSentence / kaWhyCl skip it; RESULT-OUTCOME) */
  if(typeof worldOn!=="function"||worldOn()){const sea=wxkSea(),st0=S.storms,early=w.f===3&&D.s.slice(0,k).some(n=>{const r=wxkRow(sea,n);return r&&r[2]===3});
   wxMood([w.b,w.k,w.f]);if(early)S.storms=st0}  /* r1: S.storms counts storm DAYS (illness / kid / rival rules read it per month): a 2nd storm the same day adds none */
  for(const fn of WXK_HOOKS)try{fn(a,Object.assign({},S.wx),{k,burst})}catch(e){console.error("wxk hook",e)}}catch(e){console.error("wxk",e)}}
