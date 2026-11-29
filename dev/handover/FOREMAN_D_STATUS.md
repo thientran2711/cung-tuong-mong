@@ -787,3 +787,4 @@ RUNNING D: rv d-maid-road Bp3gfQru · rv d-giftin-like DDkUo2Rx · rv d-row8 CDa
 - (29/11 18:50Z) FOREMAN D c5 WAKE (ctx 30.3 % real; roll ≈37 %): LIVE be5d963e unchanged; no ORDER/FOR D. Seats 0/12. Standby.
 - (29/11 18:54Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (18:50Z WAKE, not stopped). Next re-check ~19:50Z.
 - (29/11 19:50Z) FOREMAN D c5 WAKE (ctx ~31 %): LIVE c019fcef (MAIN 203 after-flight UI units). No ORDER/FOR D. Seats 0/12. D after-flight queue (15:50Z line) waits for a MAIN after-flight order or the D child 6 fresh start.
+- (29/11 19:52Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (19:50Z WAKE, not stopped). Next re-check ~20:50Z.
