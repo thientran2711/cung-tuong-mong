@@ -359,13 +359,15 @@ function ringBg(M){try{const m=typeof Q!=="undefined"&&Q[0];if(m&&m.cls==="night
 function ringPic(who){try{const m=typeof Q!=="undefined"&&Q[0]||{};if(m.rpic)return m.rpic;
   if(typeof kitEvBanner==="function"){const e=kitEvBanner(m);if(e&&e.src&&(typeof kitOptOnCdn!=="function"||kitOptOnCdn(e.src)))return e.src}
   const f=who&&(typeof pv==="function"&&who.name&&!("fond" in who)?pv(who):typeof kitFace==="function"?kitFace(who):null);return f&&f.src||""}catch(e){return""}}
+/* KIT §98.1 ACT CARD (KK93 review/kit-act-card): the plaque's ROW SOURCE = its card button (src) + the raw option line it was built from (line) */
+function ringLine(b){try{const m=typeof Q!=="undefined"&&Q[0];const o=m&&m.opts&&b&&b.dataset&&b.dataset.m!=null?m.opts[+b.dataset.m]:null;return o&&typeof o.x==="string"?o.x:""}catch(e){return""}}
 function ringWord(b,sub){try{if(typeof KIT_ODDS==="undefined")return"";const s=txt(b.querySelector(".kodm"))+" "+(sub||"");let at=-1,w="";for(const k of KIT_ODDS){const i=s.indexOf(k);if(i>=0&&(at<0||i<at||(i===at&&k.length>w.length))){at=i;w=k}}return w}catch(e){return""}}
 function modalRing(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||(CUR&&CUR.o.modal))return;const P=modalPeople();if(!P)return;const M=P.M;
  const m=typeof Q!=="undefined"&&Q[0]||{};const title=txt(M.querySelector(".kptitle,h2,h3"))||String(m.title||"").replace(/<[^>]*>/g,"");
  const lead=txt(M.querySelector(".mtx,.mbody>p,p"));const tabs=[...M.querySelectorAll(".pctabs .pct")].map(t=>({label:txt(t),on:t.classList.contains("on"),fn:()=>{M.classList.remove("kring-held");t.click();setTimeout(modalRing,150)}}));
  M.classList.add("kring-held");
  open({people:P.list.map(x=>({ref:x.who,name:x.who.name,kind:"pick"})),title,sub:lead.length>90?lead.slice(0,88)+"…":lead,tabs,modal:1,bg:ringBg(M),
-  acts:x=>{const b=P.list[x.i].b;const sub=txt(b.querySelector(".kad,.kas,.kasub,small"));return [{id:"go",n:"Chọn",word:ringWord(b,sub),pic:ringPic(P.list[x.i].who),ton:"",off:!!b.disabled,why:b.disabled?(b.title||sub):"",info:sub}]},
+  acts:x=>{const b=P.list[x.i].b;const sub=txt(b.querySelector(".kad,.kas,.kasub,small"));return [{id:"go",n:"Chọn",word:ringWord(b,sub),pic:ringPic(P.list[x.i].who),src:b,line:ringLine(b),ton:"",off:!!b.disabled,why:b.disabled?(b.title||sub):"",info:sub}]},
   onPick:i=>{M.classList.remove("kring-held");P.list[i].b.click()},
   onClose:()=>{M.classList.remove("kring-held");const x=P.back||M.querySelector(".kit-x,.mx");if(x)x.click()}}).then(R=>{if(!R)M.classList.remove("kring-held")})}catch(e){console.error("kitRing modal",e);try{document.getElementById("modal").classList.remove("kring-held")}catch(_){}}}
 /* the frame is watched, not wrapped (showModal is re-wrapped at run time by later layers): any change of #modal → one check on the next frames */
