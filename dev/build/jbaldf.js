@@ -15,7 +15,11 @@ Object.assign(BAL,{df:{
  person:["ally","trip","tat","phatquy","nuoc","tea","ink","pushp","batnat","takeaway","pond","kframe","ksab","rumor","frame","lygian","accuse","tocao","expose","vp","xx","uyhiep","banphe","tieuhuy","spyk"],
  palace:["gift","petcare","plant","rash","bribe","bribel","laydo","laydol","giahoa","thaopet","petsteal","thathu","phonghoa","poison","slowpoison","musk","huydung","spy","kpoison","catswap","pgift"],
  either:["block","blockf","xinhh","trinhhh","trinhth","tyrob"],/* tyrob «Giật y phục» (dress-fix, law 1): a remote «sai người» way — the hired man / her maid lies in wait on the target's road: on her pop-up AND at her palace */
- personE:["judge","conf","reward","pardon","cutpay"],/* Quyền Hoàng hậu (data-e, rank ≥ 7): face to face, like person */
+ personE:["judge","conf","reward","pardon","cutpay"],
+ /* NO-BTN part 2 (MAIN 206, laws 1 + 6b, reuse only): the stage people of ANOTHER consort who had no act get HER mistress's existing Hậu cung acts that
+    are about them — her thân tín maid: the acts whose target IS that maid (j8 bribe / jecon bribel: «the maid of the target chooses», jrcv); her child:
+    every ACT with kid:1 (narrowed to the tapped child, the j51 kidsOf way). Her own consort-card buttons (j15 rvGroups), j61 name lock, doAct; WHERE as above (palace keys only at her palace). jdfkin.js. */
+ kinMaid:["bribe","bribel"],/* Quyền Hoàng hậu (data-e, rank ≥ 7): face to face, like person */
  art:0,                /* 1 when Foreman C's hand / prop sprites are on the CDN (ART REQUEST df-hand / df-props / df-npc-hand) */
  /* engine knobs (all lerp pairs are [at ease 0, at ease 5]; ease = mgTier(kind,{occ:"df"}).ease clamped 0..5). ms = play time.
     geo = where on the figure box each target sits (share of the figure height from its top; x share of the height from the centre line). */
