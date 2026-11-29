@@ -166,18 +166,14 @@ const [,,URL,OUT,SIZES]=process.argv;fs.mkdirSync(OUT,{recursive:true});const sl
    const tapTxt=async(src,label)=>{const h=await p.evaluateHandle(`(${VIS})(${src})`);const el=h.asElement();if(!el)return false;const ok=await rt.tap(el,{screen:'nav',label});await sleep(1200);return ok};
    await p.evaluate(()=>{Q.length=0;const m=document.getElementById('modal');if(m)m.hidden=true});const rx=await ringX();const steps=[];steps.push(await tapTxt('/^\\s*Hậu cung\\s*$/','Hậu cung'));steps.push(await tapTxt('/^\\s*Phi tần\\s*$/','Phi tần'));
    const nm=await p.evaluate(()=>window.__tv.name.split(/\s+/).slice(-2).join(' '));/* the portrait row captions the given name *//* a long row pages with ‹ › (iPad): she taps › until the portrait is in view */
-   /* STALE-TESTS-9: the face strip of «Phi tần» is now ONE kit pager button «‹ tên · i/n ›» (jkring §104.2 wiring B): her tap opens the ring of that list;
-      she turns it with the real ‹ › arrows until the consort is in front, taps her figure, then the «Xem» plaque (kitPick: tap = lift, «Chọn» = show her card) */
-   const roadPg=async()=>{const t=[];const pg=p.locator('[data-kring-pg]').first();if(!(await pg.count()))return {t,ok:false,why:'no pager'};t.push(await rt.tap(pg,{screen:'nav',label:'‹ · ›'}));
-    for(let w=0;w<20&&!(await p.$('.kring-s'));w++)await sleep(250);
-    for(let k=0;k<14;k++){const g=await p.evaluate(()=>{const C=kitRing.cur,P=C&&C.o&&C.o.people||[];/* the strip ring's people carry the consort as ref (or a name-only stand-in): matched by her name */const same=x=>!!x&&(x===window.__tv||x.name===window.__tv.name);const i=P.findIndex(x=>same(x.ref)||x.name===window.__tv.name);const L=[...document.querySelectorAll('.kring-s')];
-      const tv=window.__tv,hit=m=>m&&(m.p===P[i]||(m.p&&(same(m.p.ref)||m.p.name===tv.name)));const j=L.findIndex(s=>s.__g&&s.__g.members.some(hit)),f=L.findIndex(s=>s.classList.contains('kring-front'));const r=L[j]&&L[j].getBoundingClientRect();return {i,j,f,n:L.length,x:r?r.left+r.width/2:0,y:r?r.top+r.height*.45:0}});t.push(g.j+'/'+g.f+'/'+g.n);
-     if(g.i<0||g.j<0)return {t,ok:false,why:'not in ring'};
-     if(g.j===g.f){await sleep(500);if(rt.touch)await p.touchscreen.tap(g.x,g.y);else await p.mouse.click(g.x,g.y);await sleep(1200);
-      const X=p.locator('.kpk .kpk-b').filter({hasText:/^\s*Xem/}).first();for(let w=0;w<10&&!(await X.count());w++)await sleep(200);if(!(await X.count()))return {t,ok:false,why:'no Xem'};
-      t.push(await rt.tap(X,{screen:'ring',label:'Xem'}));await sleep(600);const ok=p.locator('.kpk .khconf:not([hidden]) .khok').first();for(let w=0;w<10&&!(await ok.count());w++)await sleep(200);
-      const c=await ok.count()?await rt.tap(ok,{screen:'ring',label:'Chọn (Xem)'}):false;t.push(c);await sleep(1500);return {t,ok:!!c}}
-     const ar=p.locator('button.kring-ar').filter({hasText:'›'}).first();if(!await rt.tap(ar,{screen:'ring',label:'›'}))return {t,ok:false,why:'arrow'};await sleep(700)}
+   /* KK85 (owner 29/11 ~17:50Z «danh sách hồi xưa xem còn dễ hơn»): the «Phi tần» face strip is the kit LIST again (jkring wiring B removed): she taps the consort's
+      face in the strip (paging with the real › arrow while the face is not in view) and her card opens in place */
+   const roadPg=async()=>{const t=[];if(!(await p.$('#panel .pstrip')))return {t,ok:false,why:'no list'};
+    for(let k=0;k<14;k++){const g=await p.evaluate(()=>{const tv=window.__tv;const P=[...document.querySelectorAll('#panel .pstrip .pface[data-pg="rv"]')];const i0=rivals.indexOf(tv);/* the strip orders consorts by palace (j27 rvOrd): data-pi / PG.rv live in that order */const o=typeof rvOrd==='function'?rvOrd():null;const i=o&&o.indexOf(i0)>=0?o.indexOf(i0):i0;const f=P.find(b=>+b.dataset.pi===i);
+      if(!f)return {miss:1};const r=f.getBoundingClientRect(),S0=f.closest('.pfaces').getBoundingClientRect();const vis=r.width>2&&r.left>=S0.left-1&&r.right<=S0.right+1;return {i,vis,x:r.left+r.width/2,y:r.top+r.height/2}});t.push(JSON.stringify(g));
+     if(g.miss)return {t,ok:false,why:'not in list'};
+     if(g.vis){if(rt.touch)await p.touchscreen.tap(g.x,g.y);else await p.mouse.click(g.x,g.y);await sleep(1200);const on=await p.evaluate(i=>PG.rv===i,g.i);t.push(on);return {t,ok:on}}
+     const ar=p.locator('#panel .pstrip .parr').last();if(!(await ar.count())||!await rt.tap(ar,{screen:'nav',label:'›'}))return {t,ok:false,why:'arrow'};await sleep(700)}
     return {t,ok:false,why:'turns'}};
    const rp=await roadPg();steps.push(rp.ok);
    const txt=await p.evaluate(()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/Khẩu xà tâm Phật/.test(n.nodeValue)){const r=n.parentElement.getBoundingClientRect();if(r.width>1&&r.bottom>0&&r.top<innerHeight)return true}}return false});

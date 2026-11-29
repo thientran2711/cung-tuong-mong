@@ -13,17 +13,11 @@ const tapFront=async p=>{const r=await p.evaluate(()=>{const R=kitRing.cur;if(!R
   const tk=await p.evaluate(()=>{const P=curPeople();const t=[...document.querySelectorAll('#tokens .tok[data-p]')].find(t=>t.getClientRects().length&&kitRing.ringable(P[+t.dataset.p]));return t?t.dataset.p:null});
   if(tk!=null){await tapEl(p,`#tokens .tok[data-p="${tk}"]`);await p.waitForTimeout(2600);res.stageDbg=await p.evaluate(()=>({cur:!!kitRing.cur,sel:kitRing.cur&&kitRing.cur.sel,q:Q.length,foc:!!document.querySelector('.kfoc,#popw .pcpop')}));res.stage=await p.evaluate(i=>!!kitRing.cur&&kitRing.cur.sel>=0&&!!kitRing.cur.who&&String(kitRing.cur.who.i)===i&&!!document.querySelector('.kpk'),tk);await sh('C-stage')}else res.stage='no token';
   await p.evaluate(()=>kitRing.close(true));await p.waitForTimeout(400);
-  /* B: face strips (pager keys reachable from the tabs) */
-  const strips=[['rv',"tab='rv';render()"],['kid',"tab='kid';render()"],['court',"tab='court';render()"],['men',"tab='men';render()"]];
+  /* B: face strips = the kit LIST again (KK85, owner 29/11 ~17:50Z «danh sách hồi xưa xem còn dễ hơn»; jkring wiring B removed): every strip draws .pstrip, never the one-person «‹ tên · i/n ›» ring button */
+  const strips=[['rv',"tab='rv';render()"],['kid',"tab='kid';render()"],['court',"tab='court';render()"],['men',"tab='men';render()"],['staff',"tab='staff';render()"],['q72',"tab='q72';render()"]];
   res.strip={};
   for(const [k,go] of strips){await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true});if(!await tapEl(p,`button[data-tab="${k}"]:not([hidden])`))await p.evaluate(g=>{try{eval(g)}catch(e){}},go);await p.waitForTimeout(700);
-   const has=await p.evaluate(k=>{const b=document.querySelector(`[data-kring-pg="${k}"]`);return b?b.getClientRects().length>0:null},k);
-   if(!has){res.strip[k]=has===null?'n/a here':'hidden';await sh('B-'+k+'-hidden');continue}
-   await tapEl(p,`[data-kring-pg="${k}"]`);await p.waitForTimeout(1800);const open=await p.evaluate(()=>!!kitRing.cur);
-   await p.evaluate(()=>kitRing.turnBy(1));await p.waitForTimeout(600);await tapFront(p);await p.waitForTimeout(1600);
-   const acts=await p.evaluate(()=>[...document.querySelectorAll('.kpk .kpk-b b')].map(b=>b.textContent));await sh('B-'+k);
-   const want=await p.evaluate(()=>kitRing.cur&&kitRing.cur.who&&kitRing.cur.who.i);await tapEl(p,'.kpk .kpk-b');await p.waitForTimeout(500);await tapEl(p,'.kpk-conf .khok');await p.waitForTimeout(900);
-   const pg=await p.evaluate(k=>PG[k],k);res.strip[k]={open,acts:acts.length,first:acts[0],paged:pg===want}}
+   const o=await p.evaluate(()=>({list:document.querySelectorAll('#panel .pstrip').length,ring:document.querySelectorAll('[data-kring-pg]').length}));res.strip[k]=o;if(o.ring)fail++}
   /* A: person-picker frame — the spy pick (all-face option list) */
   await p.evaluate(()=>{try{tab='act';render();Q.length=0;spyPick()}catch(e){window.__spyErr=String(e)}});await p.waitForTimeout(1800);
   res.modal=await p.evaluate(()=>({ring:!!kitRing.cur&&!!kitRing.cur.o.modal,held:document.getElementById('modal').classList.contains('kring-held'),n:kitRing.cur?kitRing.cur.list.length:0,err:window.__spyErr||''}));await sh('A-ring');
@@ -39,8 +33,6 @@ const tapFront=async p=>{const r=await p.evaluate(()=>{const R=kitRing.cur;if(!R
     if(opt.pick){await tapEl(p,'.kpk .kpk-b');await p.waitForTimeout(500);await tapEl(p,'.kpk-conf .khok');await p.waitForTimeout(900);o.after=await p.evaluate(opt.pick)}
     else{await tapEl(p,'.kring-x button');await p.waitForTimeout(600);await tapEl(p,'.kring-x button');await p.waitForTimeout(600)}o.closed=await p.evaluate(()=>!kitRing.cur)}
    res[name]=o};
-  await ringCase('staff',()=>{tab='staff';render()},'[data-kring-pg="staff"]',{pick:()=>({tab,pg:PG.staff})});
-  await ringCase('q72',()=>{tab='q72';render()},'[data-kring-pg="q72"]');
   await ringCase('rel',()=>{tab='rel';render()},'#panel [data-relslot="x"]',{pick:()=>({relSel:String(relSel)})});
   /* RING-BUILD-6 (Fold court / crew ✗ = test state, not a layout bug): on Fold the Chí tôn / Cung nhân buttons live ON the place stage (iPad: own right column); earlier cases leave
      the act tab on its list view and the place ring (auto) covers the stage → back to the place, let the auto ring open, close it with ✕ like a player, then tap the button */
