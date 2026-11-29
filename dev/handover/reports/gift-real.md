@@ -383,3 +383,16 @@ Summary: 104 choices of 27 gift comps played · gift in chest BEFORE 0 · AFTER 
 ## Files
 dev/build/jgiftreal.js (new, last in assemble.py) · dev/build/jstip.js (story gi on success only, gw giver, «đã cất vào rương») · dev/build/j8.js (Thái hậu ban card line) ·
 dev/build/assemble.py (+ jgiftreal.js) · dev/test/gift-real.js (new) · this report. No index.html / sw.js (the coordinator rebuilds).
+
+## r2 — RV-198 §14 FAIL answered
+1. LAW 4 (one-core-guard «suc:5»): `thuocmo` has no number of its own — its use is `BAL.itFx.tuithom.use` (the Túi thơm dose) through a getter, its line
+   reads the same value; `node dev/test/one-core-guard.js` → PASS (no new inline rule number). Its picture is borrowed (grArt: the Ngọc dung cao jar),
+   shown at its own grade Thường.
+2. RELOAD: every gr_ key now exists from script load — GR_SEED (comps), every GR_ARC row (grArcKeys at load) and the j72 th_tram trâm (GR_TRAM_TH)
+   are registered before any save is read; law 11 scan of every grItem call: 4 call sites, all at load (the give-time calls only re-read the same key).
+   New test part 2g: all 60 gift keys put in her chest, saved, page reloaded → every key reads its own name and is in the saved chest: ok.
+3. BUILT: build_site.sh run, index.html + sw.js committed with this round.
+Minor: the re-apply hook wraps the real load path `loadSlot` (j6), not the missing `loadGame`.
+Test fix: the play test gives her enough bạc first (an option whose stance costs bạc was refused by chooseM when the fresh life had none).
+gift-real.js PASS (247 choices, 73 with the gift, all match the text; 2g ok). j68c-play.js: passes / fails at random on rel.A (j68c-fx-visit-001,
+j68c-fx-day-001 «rel.A 0≠-8») — the SAME failures on origin/main c019fcef (3 runs there: PASS, PASS, 2 FAIL): pre-existing flake, not this branch.

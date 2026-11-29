@@ -38,21 +38,24 @@ const GR_FROM={emp:"emp",th:"th",hh:"hh"};
 const cap=s=>String(s||"").replace(/^./,c=>c.toUpperCase()),low=s=>String(s||"").replace(/^./,c=>c.toLowerCase());
 const slug=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,40);
 /* the item kinds a told gift may need that no table had (ITEMS.md §: same shape as the j8 / jstip items; numbers from BAL through the base) */
-const GR_BASE={thuocmo:{n:"Bình thuốc mỡ",kd:"Thuốc",d:"Thuốc mỡ ngự ban, thoa vết bầm",pr:0,use:{suc:5},tg:[]}};
+/* law 4: its effect is the small Sức of the one-core item table (BAL.itFx.tuithom.use, the same dose as Túi thơm thêu), no number of its own */
+const GR_BASE={thuocmo:{n:"Bình thuốc mỡ",kd:"Thuốc",pr:0,tg:[],/* its picture: the ointment jar of Ngọc dung cao (no new art) */grArt:"ngocdungcao",get use(){return BAL.itFx.tuithom.use},get d(){return `Thuốc mỡ thoa vết bầm · dùng: Sức ${balSg(BAL.itFx.tuithom.use.suc)}`}}};
 for(const k in GR_BASE)if(!IT[k])IT[k]=GR_BASE[k];
 /* a gift named in the text = an IT entry of that name, of its kind (wear slot, effect, price class, tastes: the base item's) */
 function grItem(name,base){if(!IT[base])return null;const n=cap(String(name).replace(/\{[^}]*\}/g,"").trim());if(!n||n.toLowerCase()===itm(base).n.toLowerCase())return base;
  const k="gr_"+slug(n);if(IT[k])return k;const b=IT[base];const it={};for(const p of Object.keys(b)){const d=Object.getOwnPropertyDescriptor(b,p);try{Object.defineProperty(it,p,d)}catch(e){it[p]=b[p]}}
- it.n=n;it.grOf=base;IT[k]=it;try{if(typeof ITIMG==="object"&&ITIMG[base])ITIMG[k]=ITIMG[base]}catch(e){}
+ it.n=n;it.grOf=base;delete it.grArt;IT[k]=it;try{if(typeof ITIMG==="object"&&ITIMG[base])ITIMG[k]=ITIMG[base]}catch(e){}
  try{if(BAL.priceTier&&BAL.priceTier[base]!=null&&BAL.priceTier[k]==null)BAL.priceTier[k]=BAL.priceTier[base]}catch(e){}return k}
-/* the picture of a gr_ item = its kind's painting (no new art: law 18) */
+/* the picture of a gr_ item = its kind's painting (no new art: law 18); a kind may borrow one (grArt) */
+function grArtOf(k){let i=0;while(k&&IT[k]&&(IT[k].grOf||IT[k].grArt)&&i++<4)k=IT[k].grOf||IT[k].grArt;return k}
 (function(){if(typeof itemArt!=="function")return;const a0=itemArt;itemArt=function(key,tier){try{const k=key&&typeof key==="object"?key.k:key;const it=k&&IT[k];
-  if(it&&it.grOf&&!(key&&typeof key==="object"&&key.wk)){const r=a0.call(this,it.grOf,tier);return r?Object.assign({},r,{key:k}):r}}catch(e){}return a0.apply(this,arguments)};window.itemArt=itemArt})();
+  if(it&&(it.grOf||it.grArt)&&!(key&&typeof key==="object"&&key.wk)){const r=a0.call(this,grArtOf(k),tier);return r?Object.assign({},r,{key:k}):r}}catch(e){}return a0.apply(this,arguments)};window.itemArt=itemArt})();
 /* the one notice line (VANPHONG §1: an item name mid-sentence in lower case; «vào rương», Tư trang) */
 function grNote(names,mid){const L=[].concat(names||[]).filter(Boolean);if(!L.length)return"";const t=L.map(low).join(", ");return `${mid?t:cap(t)} đã cất vào rương.`}
 /* the shared item card / frame (jkrev kitItemInfo) of a gr_ item = its kind's, with the gift's own name */
 (function(){if(typeof kitItemInfo!=="function")return;const k0=kitItemInfo;kitItemInfo=function(x){try{const e=x&&typeof x==="object"?x:{k:x};const it=e.k&&IT[e.k];
-  if(it&&it.grOf&&!e.wk){const I=k0.call(this,Object.assign({},e,{k:it.grOf}));return I?Object.assign({},I,{k:e.k,name:it.n}):I}}catch(e){}return k0.apply(this,arguments)};window.kitItemInfo=kitItemInfo})();
+  if(it&&(it.grOf||it.grArt)&&!e.wk){const I=k0.call(this,Object.assign({},e,{k:grArtOf(e.k)}));if(!I)return I;const R=Object.assign({},I,{k:e.k,name:it.n,sub:it.kd||I.sub});
+   /* a borrowed picture keeps the item's own grade (Thường), never the lender's */if(it.grArt&&!it.grOf){const G=(typeof KIT_GRADE!=="undefined"&&KIT_GRADE[0])||{n:"Thường"};Object.assign(R,{grade:0,gname:G.n,col:G.c||R.col})}return R}}catch(e){}return k0.apply(this,arguments)};window.kitItemInfo=kitItemInfo})();
 window.grNote=grNote;window.grKind=grKind;window.grItem=grItem;
 /* ---------- 2. j68c comps: does the stance leave the object with her? ---------- */
 const HER=/ngươi/,AWAY=/chờ trả|cho tới khi|vài hôm|tạm |chia|cung nhân|bụng|uống|đốt|mảnh vỡ|bề trên|trả (lại|về|chủ)|nộp|ghi sổ Nội vụ|chủ nhân|người kế|thư các|Thái y viện|tên ngươi|chứng của ngươi|lời ngươi|chữ ngươi|ngươi chứng kiến|người giữ là ngươi/i;
@@ -112,6 +115,10 @@ const GR_ARC=[
 const GR_ARC_KEYS=new Map();/* row → item keys (registered once) */
 function grArcKeys(row){if(!GR_ARC_KEYS.has(row))GR_ARC_KEYS.set(row,row[2].map(([b,n])=>n?grItem(n,b):b).filter(k=>k&&IT[k]));return GR_ARC_KEYS.get(row)}
 window.GR_ARC=GR_ARC;window.grArcKeys=grArcKeys;
+/* reload safety (RV-198 §14): every gr_ key a told gift can put in a chest exists from script load, before any save is read — the story rows,
+   the j72 th_tram trâm and the comp seeds (GR_SEED above); no grItem call creates a key only at the moment of giving */
+const GR_TRAM_TH="Trâm phượng Thái hậu ban";
+try{GR_ARC.forEach(grArcKeys);grItem(GR_TRAM_TH,"tramngoc")}catch(e){console.error("gr eager",e)}
 function grTxt(x){if(typeof x==="function"){try{return String(x.toString())}catch(e){return""}}return String(x==null?"":x)}
 /* the giver token of a story (who) is read by jstip stipWho67 from the text; a row may name a giver outright (gw) */
 function grArcApply(){if(typeof ARC67!=="object")return 0;let n=0;
@@ -127,7 +134,7 @@ window.grArcApply=grArcApply;
 try{grArcApply()}catch(e){console.error("gr arc",e)}
 /* ARC67 roads built per life (jroadc composed roads) get the same rows: re-applied after start / load and before a story choice or ending */
 (function(){const W=(f,pre)=>{if(typeof window[f]!=="function")return;const o=window[f];window[f]=function(){if(pre)try{grArcApply()}catch(e){}const r=o.apply(this,arguments);if(!pre)try{grArcApply()}catch(e){}return r}};
- W("start",0);W("loadGame",0);W("res67",1);W("end67",1)})();
+ W("start",0);W("loadSlot",0);W("res67",1);W("end67",1)})();
 /* ---------- 4. E68 hand events + the other told gifts ---------- */
 /* «Hoàng thượng ban cho ngươi một con vẹt…» (empGiftOdd #0): a real pet (jpet petTake: the same pet table as every other ban); «Dâng lại Thái hậu» hands it on */
 (function(){const s=typeof E68I==="object"&&E68I.empGiftOdd;if(!s||typeof s.o!=="function"||typeof petTake!=="function")return;const o0=s.o;
@@ -135,7 +142,7 @@ try{grArcApply()}catch(e){console.error("gr arc",e)}
    o.go=function(){const r=g0.apply(this,arguments);try{const e=petTake("vet","Hoàng thượng ban","emp");if(e)log(`Vẹt ngũ sắc được đem về cung ngươi nuôi.`)}catch(x){console.error("gr vet",x)}return r}})}catch(e){console.error("gr e68",e)}return L}})();
 /* j72 «Đổi ơn: trâm của Thái hậu»: accepting = the trâm she hands over is really hers */
 (function(){const T=typeof T72I==="object"&&T72I.th_tram;if(!T||typeof T.acc!=="function")return;const a0=T.acc;
- T.acc=function(X){const r=a0.apply(this,arguments);try{const k=grItem("Trâm phượng Thái hậu ban","tramngoc");const n=goodsGive(S,k,{from:"th",who:"Thái hậu"});if(n)log(grNote(n))}catch(e){console.error("gr th_tram",e)}return r}})();
+ T.acc=function(X){const r=a0.apply(this,arguments);try{const k=grItem(GR_TRAM_TH,"tramngoc");const n=goodsGive(S,k,{from:"th",who:"Thái hậu"});if(n)log(grNote(n))}catch(e){console.error("gr th_tram",e)}return r}})();
 /* origin «ch» (Thái hậu's niece): the intro says «Thái hậu gửi ra một cây trâm ngọc»; it is in her chest when she enters (once, quietly) */
 (function(){if(typeof oiPanels!=="function")return;const p0=oiPanels;oiPanels=function(home){const L=p0.apply(this,arguments);try{if(!home&&S&&!S.dead&&oiK()==="ch"&&!S.grOi){S.grOi=1;invAdd(S,{k:"tramngoc",from:"th",d:S.turn,giver:"Thái hậu"})}}catch(e){console.error("gr oi",e)}return L};window.oiPanels=oiPanels})();
 /* ---------- 5. notices: every ban thưởng names where the gift went ---------- */

@@ -33,7 +33,7 @@ const GR_E68_NOT=[[/đầu bếp/,'a person (a cook), not an object'],[/ai câu 
  await p.goto(srv.url+'/index.html?khost=0',{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&window.ievOf&&typeof J68SEEDS!=='undefined',null,{timeout:0});await p.waitForTimeout(1000);
  const R=await p.evaluate(async([ARCN,E68N])=>{const wait=ms=>new Promise(r=>setTimeout(r,ms));const T=x=>{try{return typeof x==='function'?String(x.toString()):String(x==null?'':x)}catch(e){return ''}};const txt=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
   document.getElementById('title').hidden=true;window.__bot=0;
-  const fresh=async()=>{start();await wait(400);['kroul','dawn','kload'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});S.sung=60;S.rank=Math.max(S.rank||0,3);Q.length=0;if(!S.maid)try{S.maid=newMaid(nmNew('maid'),50)}catch(e){}/* the rank's Nội vụ phủ issue comes now, not inside the first measured choice */try{render()}catch(e){}await wait(150);Q.length=0};
+  const fresh=async()=>{start();await wait(400);S.bac=Math.max(S.bac||0,5000);['kroul','dawn','kload'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});S.sung=60;S.rank=Math.max(S.rank||0,3);Q.length=0;if(!S.maid)try{S.maid=newMaid(nmNew('maid'),50)}catch(e){}/* the rank's Nội vụ phủ issue comes now, not inside the first measured choice */try{render()}catch(e){}await wait(150);Q.length=0};
   const HAS=typeof grSeedOf==='function';const out={play:[],checks:[],has:HAS};const fail=(m)=>out.checks.push(['FAIL',m]),ok=m=>out.checks.push(['ok',m]);
   /* PART 1: candidates = comp objects not hers whose trace (default or a stance's) names her */
   const C=J68SEEDS.filter(sd=>sd.object&&sd.object.owner!=='me'&&[sd.object.trace].concat(Object.values(sd.stances||{}).map(s=>s.trace)).some(t=>/ngươi/.test(t||'')));
@@ -74,6 +74,11 @@ const GR_E68_NOT=[[/đầu bếp/,'a person (a cook), not an object'],[/ai câu 
   const nopic=[];for(const k of Object.keys(IT).filter(k=>/^gr_/.test(k))){const I=kitItemInfo(k);const it=IT[k];if(!I.src){if((kitItemInfo(it.grOf)||{}).src)fail(`2f ${k} has no picture`);else nopic.push(k+' (its kind '+it.grOf+' has none either: existing art gap)')}if(I.name!==it.n)fail(`2f ${k} card name ${I.name}`);if(it.grOf&&IT[it.grOf].sl!==it.sl)fail(`2f ${k} wear slot differs from ${it.grOf}`)}if(nopic.length)ok('2f no picture (kind without art): '+nopic.join(', '));
   ok(`2f ${Object.keys(IT).filter(k=>/^gr_/.test(k)).length} named gift items (gr_*), each with its kind's picture`);
   return out},[GR_ARC_NOT.map(([r,w])=>[r.source,w]),GR_E68_NOT.map(([r,w])=>[r.source,w])]);
+ /* PART 2g RELOAD (RV-198 §14): every gr_ item saved in her chest reads its own name after a fresh page load (no «Vật cũ không rõ») */
+ if(R.has){const keys=await p.evaluate(async()=>{const K=Object.keys(IT).filter(k=>/^gr_|^thuocmo$/.test(k));SLOT=3;window.quiet=0;S.inv=S.inv||[];K.forEach(k=>S.inv.push({k,from:'emp',d:S.turn}));save();return K.map(k=>[k,itm(k).n])});
+  await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof loadSlot==='function'&&window.grSeedOf,null,{timeout:0});
+  const back=await p.evaluate(K=>{const d=JSON.parse(slotGet(SK(3))||'null');const inv=(d&&(d.S||d).inv)||[];return K.map(([k,n])=>[k,n,itm(k).n,inv.some(e=>e&&e.k===k)])},keys);
+  const bad=back.filter(([k,n,m,inv])=>n!==m||!inv);R.checks.push([bad.length||!back.length?'FAIL':'ok',`2g reload: ${back.length} gift keys saved + read back after a fresh load${bad.length?'; bad: '+JSON.stringify(bad.slice(0,5)):''}`])}
  if(errs.length)R.checks.push(['FAIL','page errors: '+errs.slice(0,5).join(' | ')]);
  if(JSON_OUT)fs.writeFileSync(JSON_OUT,JSON.stringify(R,null,1));
  let nf=0;for(const [s,m] of R.checks){if(s==='FAIL')nf++;if(s==='FAIL'||process.env.V)console.log((s==='FAIL'?'FAIL ':'ok   ')+m)}
