@@ -1,1 +1,1 @@
-Hộp chọn (như «Cung nữ bị ức hiếp») luôn hiện đủ các thẻ lựa chọn để bấm, kể cả khi máy chậm.
+Tấm thẻ tên trên tranh sự kiện nay luôn nằm gọn trong tranh, kể cả khi tranh bị thu hẹp.
