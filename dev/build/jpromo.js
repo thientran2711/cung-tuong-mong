@@ -63,15 +63,19 @@ function prGive(p,L){const E=[];p.inv=p.inv||[];for(const [k,n,kind] of L)for(le
 /* one new servant, free, while under the rank's cap (maids first). Faces are unique in the whole palace (j17 roomFor = the figure identity pool, FIGIX maid ids m01–m52 + 8 ma ma / 30 eunuch), so:
    1. this month's Nội vụ phủ candidate (j29 npool), 2. a new person while the face pool has room, 3. (her only) a servant Nội vụ phủ moves
    from the lowest-ranked household that has one to spare. null when nobody can come. */
-function prStaff(p){try{if(!p||typeof mkServ!=="function")return null;p.staff=p.staff||[];const [cm,ce]=capOf(p);
- const [m,e]=hhHas(p);
- const order=m-cm<=e-ce?["maid","eunuch"]:["eunuch","maid"];
- for(const role of order){const under=role==="maid"?m<cm:e<ce;if(!under)continue;let s=null;
+/* SRV-COUNT (owner 29/11 «lên Tần rồi mà cung nhân chỉ có 2 người», law 11 + law 1 + law 6b): a rank step brings the household UP TO the
+   rank's table BAL.promo.cap (capOf) — every missing place, not only the one the step adds (a servant who died, rose, was moved or sent away
+   earlier left a hole the old one-per-step rule never filled). Same rule for her and every NPC consort. Each new servant is a real person
+   Nội vụ phủ sends: one from its pool (takeFromPool), else a new face (mkServ, while the face list has room), else one moved from the
+   lowest-ranked other household below this rank (never her household for an NPC). Returns the servants placed (her: a person reveal each). */
+function prStaff(p){const out=[];try{if(!p||typeof mkServ!=="function")return out;p.staff=p.staff||[];
+ for(let g=0;g<12;g++){const [cm,ce]=capOf(p),[m,e]=hhHas(p);if(m>=cm&&e>=ce)break;
+  const role=cm-m>=ce-e?"maid":"eunuch";let s=null;
   try{s=typeof takeFromPool==="function"?takeFromPool(role):null}catch(x){}
   if(!s&&roomFor(role))s=mkServ(role);
-  if(!s&&p===S){const H=(typeof rivals!=="undefined"?rivals:[]).filter(v=>v&&v.alive!==false&&!v.out&&!v.coop&&v!==p&&(v.staff||[]).some(x=>x.role===role&&!x.coop)).sort((a,b)=>rkOf(a)-rkOf(b));
-   const v=H[0];if(v){const L=v.staff.filter(x=>x.role===role&&!x.coop).sort((a,b)=>srk(a)-srk(b));s=L[0];v.staff.splice(v.staff.indexOf(s),1);s.spyFor=null;s.loyal=cl(40+R(21),0,100);s.from=v.id}}
-  if(!s)continue;if(s.rk==null)s.rk=1;p.staff.push(s);if(p===S)try{if(typeof k61Know==="function")k61Know(s,"Nội vụ phủ đưa đến hầu",true,2)}catch(x){}return s}}catch(x){console.error("prStaff",x)}return null}
+  if(!s){const H=(typeof rivals!=="undefined"?rivals:[]).filter(v=>v&&v!==p&&v.alive!==false&&!v.out&&!v.coop&&(p===S||rkOf(v)<rkOf(p))&&(v.staff||[]).some(x=>x.role===role&&!x.coop&&!x.eid)).sort((a,b)=>rkOf(a)-rkOf(b));
+   const v=H[0];if(v){const L=v.staff.filter(x=>x.role===role&&!x.coop&&!x.eid).sort((a,b)=>srk(a)-srk(b));s=L[0];v.staff.splice(v.staff.indexOf(s),1);s.spyFor=null;s.loyal=cl(40+R(21),0,100);s.from=v.id}}
+  if(!s)break;if(s.rk==null)s.rk=1;p.staff.push(s);out.push(s);if(p===S)try{if(typeof k61Know==="function")k61Know(s,"Nội vụ phủ đưa đến hầu",true,2)}catch(x){}}}catch(x){console.error("prStaff",x)}return out}
 /* ---------- the two screens ---------- */
 function prItemsOf(E){const M=new Map();for(const e of E){const it=typeof kgItem==="function"?kgItem(e):{n:itm(e.k).n,d:"",img:kmItemImg(e.k),tier:kmTierOf(e.k)};
   const key=e.k;if(M.has(key))M.get(key).c++;else M.set(key,Object.assign({c:1},it))}
@@ -92,8 +96,10 @@ function kitPersonReveal(o){if(!o||!o.who||typeof kmPush!=="function")return;win
  kmPush(done=>{const st=kmStage("km-reward km-prev",kitPersonRevealHTML(o),{manual:true,dur:60000,onEnd:done});st.ov.id="kprevov";const root=st.ov.querySelector(".kprev");
   kprevFit(root);requestAnimationFrame(()=>kprevFit(root));const rs=()=>kprevFit(root);addEventListener("resize",rs);const mo=new MutationObserver(()=>{if(!st.ov.isConnected){removeEventListener("resize",rs);mo.disconnect()}});mo.observe(document.body,{childList:true});
   try{if(typeof sfx==="function")sfx("sfx-open")}catch(e){}})}
-function prServLine(s,r){const maid=s.role==="maid";const self=maid?"Nô tỳ":"Nô tài";const kind=maid?"một cung nữ":"một thái giám";
- return `«${self} ${kmEsc(s.name)} khấu kiến chủ tử. Chủ tử được tấn phong ${kmEsc(prRankName(r))}, Nội vụ phủ phụ cấp thêm ${kind} theo lệ, sai ${self.toLowerCase()} đến hầu hạ chủ tử. Từ nay xin chủ tử sai bảo.»`}
+/* why: "up" a rank-up (default), "back" restored from the cold palace, "fill" the one-time SRV-COUNT catch-up of a household short of its table */
+function prServLine(s,r,why){const maid=s.role==="maid";const self=maid?"Nô tỳ":"Nô tài";const kind=maid?"một cung nữ":"một thái giám";
+ const a=why==="back"?`Chủ tử được phục vị ${kmEsc(prRankName(r))}, Nội vụ phủ theo lệ bù ${kind}`:why==="fill"?`Cung chủ tử còn thiếu người so với lệ ${kmEsc(prRankName(r))}, Nội vụ phủ bù ${kind}`:`Chủ tử được tấn phong ${kmEsc(prRankName(r))}, Nội vụ phủ phụ cấp thêm ${kind} theo lệ`;
+ return `«${self} ${kmEsc(s.name)} khấu kiến chủ tử. ${a}, sai ${self.toLowerCase()} đến hầu hạ chủ tử. Từ nay xin chủ tử sai bảo.»`}
 function prServSub(s){const b=[];try{b.push(srkName(s))}catch(e){}if(s.age)b.push(`${s.age} tuổi`);if(s.org)b.push(s.org);return b.join(" · ")}
 /* ---------- her: any code path that raises her rank (render diff, like j93 kmDiff) ---------- */
 function prRoad(){return typeof isSrv==="function"&&isSrv()}
@@ -102,15 +108,18 @@ function prCheck(){if(!S||S.dead)return;const srv=prRoad();let z=S.prSeen;
  if(!z||typeof z!=="object"){S.prSeen={r:srv?null:S.rank,s:srv?prSrvRk():null};return}
  if(srv){const cur=prSrvRk();if(z.s==null||S.srv.lau>0){z.s=cur;return}if(cur>z.s){const E=[];for(let i=z.s+1;i<=cur;i++)E.push(...prGive(S,prSrvSetFor(i)));z.s=cur;
    prChest(E,{kind:"pouch",title:`Đồ thưởng ${cur===BAL.srvRk.mama?"Ma ma":SRK.maid[cur]}`,from:"Nội vụ phủ phát theo bậc mới"});window.__prN=(window.__prN||0)+1}else if(cur<z.s)z.s=cur;return}
- if(S.out)return;const cur=S.rank;const from=z.r==null?-1:z.r;
- if(cur>from){const E=[],staff=[];for(let r=from+1;r<=cur;r++){E.push(...prGive(S,prSetFor(r)));const s=prStaff(S);if(s)staff.push([s,r])}z.r=cur;z.s=null;
-  prChest(E,{title:`Phẩm phục ${prRankName(cur)}`,from:`Nội vụ phủ phụng chỉ đưa tới · ${prRankName(cur)}`});window.__prN=(window.__prN||0)+1;
-  if(typeof kmOn==="function"&&kmOn())for(const [s,r] of staff)kitPersonReveal({who:s,title:"Nội vụ phủ phụ cấp người hầu",sub:prServSub(s),line:prServLine(s,r)})}
- else if(cur<from)z.r=cur}
+ /* SRV-COUNT: the cold palace marks z.o; the day she is restored the household is brought back up to her rank's table (capTrim cut it to row 0) */
+ if(S.out){z.o=1;return}const back=!!z.o;delete z.o;const cur=S.rank;const from=z.r==null?-1:z.r;
+ const show=(L,r,b)=>{if(typeof kmOn==="function"&&kmOn())for(const s of L)kitPersonReveal({who:s,title:"Nội vụ phủ phụ cấp người hầu",sub:prServSub(s),line:prServLine(s,r,b)})};
+ if(cur>from){const E=[];for(let r=from+1;r<=cur;r++)E.push(...prGive(S,prSetFor(r)));const staff=prStaff(S);z.r=cur;z.s=null;
+  prChest(E,{title:`Phẩm phục ${prRankName(cur)}`,from:`Nội vụ phủ phụng chỉ đưa tới · ${prRankName(cur)}`});window.__prN=(window.__prN||0)+1;show(staff,cur,"up")}
+ else{if(cur<from)z.r=cur;if(back)show(prStaff(S),cur,"back")}
+ /* SRV-COUNT one-time catch-up (saves made before this fix: a rank step that left holes): her household and every NPC's are brought up to the table once */
+ if(!S.prFix1){S.prFix1=1;show(prStaff(S),cur,"fill");if(prHostOK())for(const v of (typeof rivals!=="undefined"?rivals:[]))if(v&&!v.coop&&v.alive!==false&&!v.out)prStaff(v)}}
 /* ---------- NPC consorts: data only, on the co-op host only ---------- */
 function prHostOK(){try{const W=window.COOPW;return !(W&&W.on&&W.seat!=="a")}catch(e){return true}}
 function prNpcScan(){if(!S||!prHostOK())return;for(const v of (typeof rivals!=="undefined"?rivals:[])){if(!v||v.coop||v.alive===false)continue;const r=rkOf(v);
-  if(v.prSeen==null){v.prSeen=r;continue}if(v.out)continue;if(r>v.prSeen){for(let i=v.prSeen+1;i<=r;i++){prGive(v,prSetFor(i));prStaff(v)}v.prSeen=r;window.__prNpc=(window.__prNpc||0)+1}else if(r<v.prSeen)v.prSeen=r}}
+  if(v.prSeen==null){v.prSeen=r;continue}if(v.out){v.prOut=1;continue}if(v.prOut){delete v.prOut;if(r<=v.prSeen)prStaff(v)}/* SRV-COUNT: restored from the cold palace → household back to the table (law 1, as hers) */if(r>v.prSeen){for(let i=v.prSeen+1;i<=r;i++)prGive(v,prSetFor(i));prStaff(v);v.prSeen=r;window.__prNpc=(window.__prNpc||0)+1}else if(r<v.prSeen)v.prSeen=r}}
 (function(){const r0=render;render=function(){const r=r0.apply(this,arguments);try{prCheck()}catch(e){console.error("promo set",e)}/* a demotion / the cold palace sheds the extra servants at once (j10 capSweep, review/staff-root) */try{if(typeof capSweep==="function")capSweep()}catch(e){}return r}})();
 (function(){const n0=nextBuoi;nextBuoi=function(){const r=n0.apply(this,arguments);try{prNpcScan();prCheck()}catch(e){console.error("promo npc",e)}try{if(typeof capSweep==="function")capSweep()}catch(e){}return r}})();
 (function(){if(typeof rivalsMonth!=="function")return;const m0=rivalsMonth;rivalsMonth=function(){const r=m0.apply(this,arguments);try{prNpcScan()}catch(e){console.error("promo npc",e)}return r}})();
