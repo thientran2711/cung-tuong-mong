@@ -273,6 +273,10 @@ ${P}>.kaart>.md{position:absolute!important;inset:0!important;width:100%!importa
 ${P}>.kaart>.md>.kin{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
 ${P}>.kaart>.md .kfr,${P}>.kaart>.md .kcrest,${P}>.kaart>.md .kgem,${P}>.kaart>.md .klab{display:none!important}
 ${P}>.kaart>.md .kbg,${P}>.kaart>.md .kpor{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 12%;border-radius:inherit}
+${P}>.kaart.kaav{flex:none!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;align-self:stretch!important;position:relative!important}`+
+/* KK86 CARD-ART (owner 29/11 17:59Z «Có thẻ không có hình kìa» — «Thì thầm nói xấu Tần» blank): kit-opt-avframe (jopic, person LIST row) forces the avatar box to
+   aspect-ratio:auto!important while this face rule takes its portrait OUT of the flow (absolute) → the box was 0 px tall = a card with no picture. Inside a hand the
+   person card's picture box is the SAME square as every other card (the hand rule .kaart aspect 1/1), so it wins here. Whole group: every person card of every hand. */`
 html body #modal#modal#modal#modal .opts.khand>button.kopt .kan>.kname:not(:first-child){margin-left:.28em}`;document.head.appendChild(st)})();
 (function(){const st=document.createElement("style");st.id="kit-hand-namefit";const P="html body #modal#modal#modal#modal .opts.khand";
 st.textContent=`${P}.khn1>button.kopt .kan{font-size:calc(var(--khfs) * .88)!important;letter-spacing:-.1px}
