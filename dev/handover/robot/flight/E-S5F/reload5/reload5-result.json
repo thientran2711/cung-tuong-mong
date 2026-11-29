@@ -1,0 +1,175 @@
+{
+ "res": [
+  {
+   "k": 0,
+   "bi": "d0cd795bc1db",
+   "sw": "activated",
+   "bootSeenMs": 65947,
+   "bootGoneMs": 70572,
+   "inGameMs": null,
+   "hang": true,
+   "sw2": [
+    {
+     "scope": "https://thientran2711.github.io/cung-tuong-mong/",
+     "active": "activated",
+     "waiting": false,
+     "installing": false
+    }
+   ],
+   "con": [
+    "1795947836596 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795947838620 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947839681 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947840791 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947841194 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+   ]
+  },
+  {
+   "k": 1,
+   "bi": "d0cd795bc1db",
+   "sw": "activated",
+   "bootSeenMs": 9614,
+   "bootGoneMs": 16501,
+   "inGameMs": null,
+   "hang": true,
+   "sw2": [
+    {
+     "scope": "https://thientran2711.github.io/cung-tuong-mong/",
+     "active": "activated",
+     "waiting": false,
+     "installing": false
+    }
+   ],
+   "con": [
+    "1795947836596 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795947838620 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947839681 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947840791 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947841194 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "1795947932144 error Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  {
+   "k": 2,
+   "bi": "d0cd795bc1db",
+   "sw": "activated",
+   "bootSeenMs": 10627,
+   "bootGoneMs": 17445,
+   "inGameMs": null,
+   "hang": true,
+   "sw2": [
+    {
+     "scope": "https://thientran2711.github.io/cung-tuong-mong/",
+     "active": "activated",
+     "waiting": false,
+     "installing": false
+    }
+   ],
+   "con": [
+    "1795947836596 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795947838620 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947839681 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947840791 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947841194 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "1795947932144 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795948083676 error Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  {
+   "k": 3,
+   "bi": "d0cd795bc1db",
+   "sw": "activated",
+   "bootSeenMs": 7766,
+   "bootGoneMs": 14734,
+   "inGameMs": null,
+   "hang": true,
+   "sw2": [
+    {
+     "scope": "https://thientran2711.github.io/cung-tuong-mong/",
+     "active": "activated",
+     "waiting": false,
+     "installing": false
+    }
+   ],
+   "con": [
+    "1795947836596 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795947838620 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947839681 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947840791 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947841194 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "1795947932144 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795948083676 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795948233146 error Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  {
+   "k": 4,
+   "bi": "d0cd795bc1db",
+   "sw": "activated",
+   "bootSeenMs": 8917,
+   "bootGoneMs": 22442,
+   "inGameMs": null,
+   "hang": true,
+   "sw2": [
+    {
+     "scope": "https://thientran2711.github.io/cung-tuong-mong/",
+     "active": "activated",
+     "waiting": false,
+     "installing": false
+    }
+   ],
+   "con": [
+    "1795947836596 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795947838620 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947839681 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947840791 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947841194 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "1795947932144 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795948083676 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795948233146 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795948384990 error Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  {
+   "k": 5,
+   "bi": "d0cd795bc1db",
+   "sw": "activated",
+   "bootSeenMs": 8988,
+   "bootGoneMs": 21386,
+   "inGameMs": null,
+   "hang": true,
+   "sw2": [
+    {
+     "scope": "https://thientran2711.github.io/cung-tuong-mong/",
+     "active": "activated",
+     "waiting": false,
+     "installing": false
+    }
+   ],
+   "con": [
+    "1795947836596 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795947838620 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947839681 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947840791 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "1795947841194 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "1795947932144 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795948083676 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795948233146 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795948384990 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "1795948536329 error Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  }
+ ],
+ "con": [
+  "1795947836596 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "1795947838620 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "1795947839681 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "1795947840791 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "1795947841194 warning [.WebGL-0x3afc17abc200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+  "1795947932144 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "1795948083676 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "1795948233146 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "1795948384990 error Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "1795948536329 error Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}
