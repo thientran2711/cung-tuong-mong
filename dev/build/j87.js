@@ -238,7 +238,7 @@ const KBK_WORLD=/(thế lực|Kho lúa|kho lúa|^Sớ|triều đình|Triều đ�
    "chuyện nhỏ khác" entry carries what no line explained). Card promise text is never an entry. */
 const WKE_NAME="[A-ZÀ-ỸĐ][\\p{L}]*(?: [A-ZÀ-ỸĐ][\\p{L}]*){0,3}";
 const WKE_TOK=kRx("(?<![\\p{L}\\d])((?:Thái hậu|Hoàng hậu|phi tần|các phi tần|mọi phi tần|kẻ khác|người khác|"+WKE_NAME+")\\s+)?(Sủng(?: của "+WKE_NAME+")?|quý ngươi|quý ta|thiện cảm|oán ngươi|oán ta|ghen|Danh|Sức|Bạc|Đức|Tai mắt|Ân tình|Tài|Sắc|Tâm cơ)\\s+(-?\\d+\\s*(?:→|->)\\s*-?\\d+|[+\\-−]\\d+)(?![\\d])","gu");
-const WKE_CARD=new RegExp(String.raw`(^|\s)·\s*(kèm|thành|hỏng)\s*:|\b@@ODDS@@\s*·|ai gặp ta cũng nhìn|\(thẻ [^)]*\)|chọn món trong rương|Dùng được ở thẻ|^Xem sổ thị tẩm|Sổ thị tẩm:`.replace("@@ODDS@@","(?:"+KIT_ODDS_ALT+")"));
+const WKE_CARD=new RegExp(String.raw`(^|\s)·\s*(kèm(?: ngay)?|thành|hỏng)\s*:|\b@@ODDS@@\s*·|ai gặp ta cũng nhìn|\(thẻ [^)]*\)|chọn món trong rương|Dùng được ở thẻ|^Xem sổ thị tẩm|Sổ thị tẩm:`.replace("@@ODDS@@","(?:"+KIT_ODDS_ALT+")"));
 function wkeDelta(v){v=String(v).replace(/−/g,"-");const m=/^(-?\d+)\s*(?:→|->)\s*(-?\d+)$/.exec(v);return m?+m[2]-+m[1]:parseInt(v,10)}
 function wkeNorm(h){return kpMapText(String(h||""),s=>s.replace(/\b(Thái hậu|Hoàng hậu)\s+(?=[+\-−]\d)/g,"$1 thiện cảm "))}
 /* every number of a unit: {m:[start,end] in the plain segment, who: person | "me" | null, row:"sung"|"aff"|"oan"|"ghen"|"", d, label} */
@@ -449,7 +449,7 @@ function kbkOptName(m,c){const n=String(c.n||"");if(c.lg)return c.lg;let ctx=kpP
    - the card's promise text never stands in for the result: " · kèm: …", " · thành: …", "Dùng được ở thẻ nàng (N cách)" are dropped;
    - "(Chứng cứ X +1.)" glued to the next event by the old "Tai mắt thấy" line is dropped (evidence has its own line with its source);
    - whole numbers only ("−1.76" → "−2"), never a double full stop. */
-function kbkClean(h){try{h=String(h||"").replace(/\s*·\s*(kèm|thành|hỏng|tốn)\s*:[^·<]*(?=·|<|$)/gi,"").replace(/\s*Dùng được ở thẻ nàng \(\d+ cách\)\.?/g,"")
+function kbkClean(h){try{h=String(h||"").replace(/\s*·\s*(kèm(?: ngay)?|thành|hỏng|tốn)\s*:[^·<]*(?=·|<|$)/gi,"").replace(/\s*Dùng được ở thẻ nàng \(\d+ cách\)\.?/g,"")
   .replace(/\s*\(Chứng cứ [^()]*?[+\-−]\d+\.?\)\s*/g," ");
   const fx=s=>s.replace(/([+\-−]?)(\d+)[.,](\d+)(?![\d.,]*\d*[:\/])/g,(m,sg,a,b)=>sg+Math.round(+(a+"."+b))).replace(kRx("(?<!\\.)\\.\\s*\\.(?!\\.)","g"),".").replace(/\s+([.,;:])/g,"$1");
   return typeof kpMapText==="function"?kpMapText(h,fx):fx(h)}catch(e){return h}}
