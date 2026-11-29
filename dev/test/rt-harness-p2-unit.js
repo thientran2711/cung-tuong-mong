@@ -72,9 +72,24 @@ async function wearCase() {
   await br.close();
 }
 
+const HAND_HTML = (mode) => `<!doctype html><style>button{display:block;width:200px;height:50px;margin:6px}</style><div id=modal><div class="dlg"><div class="opts khand"><button class="ka kopt" id=card>Chọn</button>
+ </div><div class="khconf" hidden><button class="khok" id=ok>✓</button></div></div></div><div class="kfocroot" id=root></div>
+ <script>window.log=[];const c=document.getElementById('card'),cf=document.querySelector('.khconf');c.onclick=()=>{cf.hidden=false};
+ document.getElementById('ok').onclick=()=>{if('${mode}'==='intro')cf.hidden=true;window.log.push('ok');if('${mode}'==='intro')setTimeout(()=>{const d=document.createElement('div');d.className='kgr kfoc-intro';d.innerHTML='<button class="kfoc-introgo" style="width:200px;height:50px">Sẵn sàng</button>';document.getElementById('root').appendChild(d);d.querySelector('button').onclick=()=>{d.remove();window.log.push('go')}},700)}</script>`;
+async function introCase() {
+  for (const mode of ['intro', 'miss']) {
+    const br = await chromium.launch(); const ctx = await br.newContext({ viewport: { width: 800, height: 600 } }); const page = await ctx.newPage(); await page.setContent(HAND_HTML(mode));
+    const logs = []; const rt = RT.make(page, { dev: 'ipad', touch: false, log: d => logs.push(d) });
+    const r = await rt.choose('#card', { screen: 'hand', label: 'Chọn' }); const L = await page.evaluate(() => window.log.slice());
+    if (mode === 'intro') { ok(r === true && L.join() === 'ok,go', `intro after ✓: «Sẵn sàng» tapped by a real tap (${L})`); ok(logs.some(d => d.k === 'intro' && d.tapped), 'intro after ✓ logged') }
+    else { ok(logs.some(d => d.k === 'chooseMiss' && d.dump && 'Q' in d.dump && 'modal' in d.dump), 'nothing after ✓ (no intro): chooseMiss dump with Q / DF.play / intro / modal') }
+    await br.close();
+  }
+}
+
 (async () => {
   if (!process.argv.includes('--mutants') || MUT) {
-    await mapCase('fold'); await mapCase('ipad'); await wearCase();
+    await mapCase('fold'); await mapCase('ipad'); await wearCase(); await introCase();
     console.log(fail ? `RESULT FAIL (${fail})` : 'RESULT PASS'); process.exit(fail ? 1 : 0);
   }
   /* MUTATE: break each fix in a temp copy → this test must FAIL */
@@ -83,10 +98,11 @@ async function wearCase() {
   const mk = (name, rtSrc, wrSrc) => { fs.writeFileSync(path.join(tmp, name + '-realtap.js'), rtSrc); fs.writeFileSync(path.join(tmp, name + '-wear.js'), wrSrc) };
   const must = (src, a, b) => { if (!src.includes(a)) throw new Error('mutation anchor missing: ' + a); return src.replace(a, b) };
   mk('nopan', must(rt0, "await panPin(h, info);\n    let p = await h.evaluate(PROBE)", ";\n    let p = await h.evaluate(PROBE)"), wr0);
+  mk('nointro', must(rt0, "      if (intro) { const ok = await tap(", "      if (false) { const ok = await tap("), wr0);
   mk('noseason', rt0, must(wr0, "const okW = wears.filter(x => x.wr.ok);", "const okW = [];"));
   mk('okalways', rt0, must(wr0, "dcYSeasons(k).includes(dcSeason()) : true;", "true : true;"));
   let bad = 0;
-  for (const m of ['nopan', 'noseason', 'okalways']) {
+  for (const m of ['nopan', 'nointro', 'noseason', 'okalways']) {
     const r = cp.spawnSync(process.execPath, [__filename], { env: { ...process.env, RT_P2_MUT: m, RT_P2_RT: path.join(tmp, m + '-realtap.js'), RT_P2_WEAR: path.join(tmp, m + '-wear.js') }, encoding: 'utf8' });
     const failed = r.status !== 0; console.log(`MUTANT ${m}: ${failed ? 'caught (test FAILS)' : 'NOT CAUGHT'}`); if (!failed) bad++;
   }

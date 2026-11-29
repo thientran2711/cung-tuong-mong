@@ -183,6 +183,22 @@ function make(page, opt = {}) {
      (#modal .dlg>.khconf>.khok); a tap on the lifted body chooses nothing. A DIALOGUE stage (.dlg.kstalk) = real taps on the stage through
      its lines until the thẻ gỗ drop → real tap on the plaque of that card (data-id = its hand index; pager «›» if it is on another page) → its ✓.
      Returns true when the last tap (the ✓, or the plain tap) landed. Read-only evaluates only. */
+  const MODAL_SIG = () => { const m = document.getElementById('modal'); return (m ? (m.hidden ? 'h' : 'v') + m.innerText.replace(/\s+/g, ' ').slice(0, 120) : '') + '|' + (document.querySelector('.kfoc-intro') ? 'intro' : '') };
+  /* F-TWOTAP (MAIN 199 07:58Z, harness item 3): the ✓ of a lifted plaque / card can open a MINI-GAME INTRO first (kitFocus.intro .kfoc-intro: «Luật chơi · …»
+     «Sẵn sàng» / «Bỏ qua»), not the act result — a robot that waits for the result right after ✓ sees «nothing». After a ✓ (or a plain tap) we look for the
+     intro: found → real tap on its «Sẵn sàng» (.kfoc-introgo; the robot's board loop then plays the round), logged {k:'intro'}. Nothing happened at all (no intro,
+     the plaque / modal unchanged after a settle) → logged {k:'chooseMiss', dump:{Q, DF.play, intro, modal}} for the report. Reads + real taps only. */
+  async function afterConfirm(info, sig0) {
+    for (let i = 0; i < 12; i++) {
+      const intro = await page.evaluate(() => { const e = document.querySelector('.kfoc-intro .kfoc-introgo'); return e && e.getClientRects().length ? true : false }).catch(() => false);
+      if (intro) { const ok = await tap('.kfoc-intro .kfoc-introgo', { ...info, label: 'Sẵn sàng (intro after ✓)' }); st.intros = (st.intros || 0) + 1; log({ k: 'intro', screen: info.screen, label: info.label, tapped: ok }); return true }
+      const sig = await page.evaluate(MODAL_SIG).catch(() => '');
+      if (sig !== sig0 && i >= 3) return false;   // the screen moved on (and no intro came within ~0.8 s): the act produced its result
+      await page.waitForTimeout(250);
+    }
+    const dump = await page.evaluate(() => { const t = f => { try { return f() } catch (e) { return 'ERR ' + e.message } }; return { Q: t(() => Q.slice(0, 4).map(m => String(m && (m.t || m.title) || '?').replace(/<[^>]+>/g, '').slice(0, 80))), DFplay: t(() => typeof DF !== 'undefined' && DF ? String(DF.play && (DF.play.name || typeof DF.play)) : null), intro: t(() => { const e = document.querySelector('.kfoc-intro'); return e ? e.innerText.slice(0, 160) : null }), modal: t(() => { const m = document.getElementById('modal'); return m ? { hidden: m.hidden, text: m.innerText.replace(/\s+/g, ' ').slice(0, 300) } : null }) } }).catch(() => null);
+    st.chooseMiss = (st.chooseMiss || 0) + 1; log({ k: 'chooseMiss', screen: info.screen, label: info.label, dump }); return false;
+  }
   const OKSEL = '#modal .dlg>.khconf:not([hidden])>.khok', PKOK = '.kpk .khconf:not([hidden])>.khok';
   async function choose(target, info = {}) {
     const h = await handleOf(target); if (!h) return dead(info, { lab: info.label || String(target), cover: 'not in page' });
@@ -194,7 +210,7 @@ function make(page, opt = {}) {
       if (!(await tap(h, { ...info, label: lab + ' (lift)' }))) return false;
       for (let i = 0; i < 8 && !(await page.$(OKSEL)); i++) await page.waitForTimeout(150);
       if (!(await page.$(OKSEL))) { log({ k: 'no ✓', screen: info.screen, label: lab }); return false }
-      return tap(OKSEL, { ...info, label: '✓ ' + lab });
+      { const s0 = await page.evaluate(MODAL_SIG).catch(() => ''); const r = await tap(OKSEL, { ...info, label: '✓ ' + lab }); if (r) await afterConfirm(info, s0); return r }
     }
     /* talk: lines → plaques */
     if (info.keep !== true && typeof h.dispose === 'function') await h.dispose().catch(() => {});
@@ -206,7 +222,7 @@ function make(page, opt = {}) {
     if (!(await tap(PL, { ...info, label: lab + ' (thẻ gỗ)' }))) return false;
     for (let i = 0; i < 8 && !(await page.$(PKOK)); i++) await page.waitForTimeout(150);
     if (!(await page.$(PKOK))) { const off = await page.evaluate(s => { const e = document.querySelector(s); return !!(e && e.matches('.kitoff,.kfoc-off')) }, PL).catch(() => false); /* FIXER #23 F3 (BIG #21): a LOCKED plaque shows its reason, never «Chọn» (kitPick conf, by design) — logged «locked», not «no ✓» */ log({ k: off ? 'locked' : 'no ✓', screen: info.screen, label: lab + ' (thẻ gỗ)' }); return false }
-    return tap(PKOK, { ...info, label: '✓ ' + lab });
+    { const s0 = await page.evaluate(MODAL_SIG).catch(() => ''); const r = await tap(PKOK, { ...info, label: '✓ ' + lab }); if (r) await afterConfirm(info, s0); return r }
   }
   return { tap, choose, stats: () => ({ ...st, deadList: st.deadList.slice(-200) }), touch, PROBE };
 }
