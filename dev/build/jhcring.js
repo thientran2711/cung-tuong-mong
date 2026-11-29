@@ -36,14 +36,16 @@ function hcRoute(p){const r=(typeof kppSrc==="function"?kppSrc({v:p,kind:hcKind(
 /* REACH (owner OD 29/11 ~20:15Z, BAL.reach): she is NOT with the person → the board = «Đi gặp» (Tìm gặp · Ghé cung) + «Từ xa» (XA acts, live now) + «Sai người»
    (QUA NGƯỜI acts, live now) + «Khi gặp mặt» (GẦN acts → tap = «Tìm gặp») + «Tại cung nàng» (GẦN·CUNG acts → tap = «Ghé cung»). Each plaque = the act's own
    name, odds word, khắc and cost, the same functions the old card used (rvGroups j15: ACT[k].ok / actOdds / harmK / fmt); law 4: nothing typed here. */
-function hcActPl(v,i,k,mode){const R=BAL.reach;const isE=R.e.includes(k);
+function hcActPl(v,i,k,mode,H){const R=BAL.reach;const isE=R.e.includes(k);
  if(isE){if(!(S.rank>=7))return null;const n={judge:"Xử tội",conf:"Tịch thu trang sức",reward:"Ban thưởng",pardon:"Ân xá",cutpay:"Khất bổng"}[k];const K=BAL.ag.hh.kh;
   return {id:mode+":e:"+k,n,word:"",ton:K+" khắc",off:!!whyTime(K),why:whyTime(K)||""}}
  const a=ACT[k];if(!a)return null;let ok=false;try{ok=a.ok(S,v)}catch(e){}if(a.kid&&!ok)return null;
  const hk=typeof harmK==="function"?harmK(v,k):BAL.time.cost.harm;let o=null;try{o=a.o?actOdds(S,v,k):null}catch(e){}
  const why=mode==="go"?"":(whyTime(hk)||(S.confined&&typeof CRIME!=="undefined"&&CRIME.includes(k)?"đang cấm túc: cung bị canh giữ":"")||(!ok?(a.x||"chưa đủ điều kiện"):""));
  let c="";try{c=String(fmt(a.c)||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim()}catch(e){}
- return {id:mode+":a:"+k,n:a.n,pic:(kitRing.actPic&&kitRing.actPic(a.n))||"",word:o!=null&&mode==="go"?"":(o!=null?KIT_ODDS[oddsLv(oddsCl(o))]:""),ton:[hk+" khắc",c].filter(Boolean).join(" · "),off:!!why,why,
+ /* KIT §98.1 ACT CARD (KK93): the plaque reads its Tốn / Được / Mất rows from the act's OWN card button (rvButtons j6, button[data-a=k]) — nothing typed here */
+ const sb=H&&H.querySelector(`button[data-a="${k}"]`);
+ return {id:mode+":a:"+k,n:a.n,src:sb?sb.outerHTML:undefined,pic:(kitRing.actPic&&kitRing.actPic(a.n))||"",word:o!=null&&mode==="go"?"":(o!=null?KIT_ODDS[oddsLv(oddsCl(o))]:""),ton:[hk+" khắc",c].filter(Boolean).join(" · "),off:!!why,why,
   info:mode==="tim"?"phải gặp mặt: chạm = Tìm gặp":mode==="ghe"?"phải tới cung nàng: chạm = Ghé cung":""}}
 /* the four board tabs of the Dư đồ board; the other kit categories fold into them (Triều chính / Tranh sủng / Buôn bán / Học tập = schemes, Chăm con = harm to her child) */
 const HC_TABS4=["Giao thiệp","Mưu kế","Hại người","Trừng phạt"],HC_CATMAP={"Chăm con":"Hại người"};
@@ -51,7 +53,7 @@ function hcActs(x){const p=x.p,i=hcHere(p);
  if(i>=0){let G=[];try{G=(dfData(i)||[]).filter(g=>g.acts&&g.acts.length).map(g=>({k:g.k,n:g.n,acts:g.acts.map(a=>Object.assign({},a,{id:"d:"+a.id}))}))}catch(e){console.error("hcRing acts",e)}if(G.length)return G}
  const route=hcRoute(p);const G=[];if(route.length)G.push({k:"go",n:"Đi gặp",acts:route});
  const ri=typeof rivals!=="undefined"?rivals.indexOf(p):-1;
- if(ri>=0&&p.alive&&!p.out&&!(typeof sameHouse==="function"&&sameHouse(S,p))){const R=BAL.reach;const L=(ks,m)=>ks.map(k=>hcActPl(p,ri,k,m)).filter(Boolean);
+ if(ri>=0&&p.alive&&!p.out&&!(typeof sameHouse==="function"&&sameHouse(S,p))){const R=BAL.reach;const H=document.createElement("div");try{H.innerHTML=typeof rvButtons==="function"?rvButtons(p,ri):""}catch(e){}const L=(ks,m)=>ks.map(k=>hcActPl(p,ri,k,m,H)).filter(Boolean);
   const tim=route.find(a=>a.id==="tim"&&!a.off),ghe=route.find(a=>a.id==="ghe"&&!a.off);
   /* grouped like the Dư đồ board (owner «giao tiếp · mưu kế · trừng phạt»): the act's own kit category (kitActCat → KIT_CAT), XA / QUA live, GẦN / CUNG lead to the route */
   const all=[...L(R.xa,"run"),...L(R.qua,"run"),...(tim?L(R.gan,"tim"):[]),...(ghe?L(R.cung,"ghe"):[])];const by={},order=[];
