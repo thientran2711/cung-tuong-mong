@@ -1,0 +1,401 @@
+31335	.dlg «Kính sự phòng báo tin» «Cáo bệnhTốnkhôngĐượcSức +, nghỉ trọn một đêm cho l»
+31336	.dlg «Kính sự phòng báo tin» «Cáo bệnhTốnkhôngĐượcSức +, nghỉ trọn một › ✓»
+31339	.dlg «Người bên cạnh» «Cho mượnTốnBạc 20Đượcthiện cảm +, Bạc +Gợi ýthiện »
+31340	.dlg «Người bên cạnh» «Cho mượnTốnBạc 20Đượcthiện cảm +, Bạc +G › ✓»
+31344	AREA 378,500
+31344	SKIP TAP .kne «» tap
+31345	#dawn «Tiếp theo»
+31345	.kbk «Tổng lược» «Trang sau»
+31346	.kbk «Tổng lược» «Trang trước»
+31346	.kbk «Tổng lược» «Trang sau»
+31346	.kbk «Tổng lược» «Trang sau»
+31347	.kbk «Tổng lược» «Lui»
+31349	.dlg «Áo trái mùa» «Lui»
+31351	.dlg «Lời nhận xét» «Lui»
+31354	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 4 người.» «Tâm trạngBình thản-15Sắc phong4/12 tuần»
+31355	.dlg «Tâm trạng · Ta» «Lui»
+31357	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 4 người.» «Sắc48Tài57Tâm cơ23Đức1Danh40Sủng20»
+31358	.dlg «Sắc» «Lui»
+31360	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 4 người.» «Sang buổi»
+31362	.dlg «Một ánh mắt» «Giữ bài thơ, đáp lạiTốnkhôngĐượctình ý +Mấtbài thơ»
+31363	.dlg «Một ánh mắt» «Giữ bài thơ, đáp lạiTốnkhôngĐượctình ý + › ✓»
+31365	.dlg «Áo trái mùa» «Lui»
+31369	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Số lần ân thưởng37»
+31371	.dlg «Ân thưởng» «Lui»
+31372	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Sắc48Tài57Tâm cơ23Đức1Danh40Sủng20»
+31373	.dlg «Sắc» «Lui»
+31376	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Sang buổi»
+31378	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Buổi chiều, còn 4 khắc»
+31379	.dlg «chiều · còn» «Lui»
+31380	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 4 người.» «Ân tình (đêm)76»
+31381	.dlg «Ân tình (đêm)» «Lui»
+31384	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 4 người.» «Sang buổi»
+31386	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Số lần ân thưởng37»
+31387	.dlg «Ân thưởng» «Lui»
+31389	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Sang ngày mới»
+31391	.kmov «Ta biết rồi»
+31394	GONE Ta biết rồi
+31394	.dlg «Kính sự phòng» «HiểmTranh sủngTốnkhôngThànhdựa vào ân sủng; tài ng»
+31395	.dlg «Kính sự phòng» «HiểmTranh sủngTốnkhôngThànhdựa vào ân sủ › ✓»
+31396	#kg82 «Sẵn sàngtừ lúc này mới tính giờ»
+31418	BOARD hat 41 moves 8/10 raw 6.84
+31418	#kg82 «Quay lại»
+31420	.dlg «Chuyện trong cung» «Tra từng khoản ngay trong buổiTốnSức 8·Bạc 65ĐượcT»
+31421	.dlg «Chuyện trong cung» «Tra từng khoản ngay trong buổiTốnSức 8·B › ✓»
+31425	AREA 378,500
+31425	SKIP TAP .kne «» tap
+31427	#dawn «Tiếp theo»
+31427	.kbk «Tổng lược» «Trang sau»
+31428	.kbk «Tổng lược» «Trang trước»
+31428	.kbk «Tổng lược» «Trang sau»
+31428	.kbk «Tổng lược» «Trang trước»
+31429	.kbk «Tổng lược» «Lui»
+31431	.dlg «Tin trong cung buổi này» «Lui»
+31435	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Chưa điểm trang»
+31436	#kg82 «Sẵn sàngbắt đầu chơi»
+31437	#kg82 «Vòng phỉ thúy ×3 · Trang sức»
+31440	.dlg «Đeo»
+31440	.kscn «Y phục»
+31441	.kscn «Trâm cài»
+31441	.kscn «Quay trái»
+31441	.kscn «Quay trái»
+31442	.kscn «Quay phải»
+31442	.kscn «Y phục»
+31442	.kscn «Quay phải»
+31442	.kscn «Trang sức»
+31443	.kscn «Quay trái»
+31443	.kscn «Trang sức»
+31443	.kscn «Trang sức»
+31444	.kscn «Hoa điền»
+31444	.kscn «Tất cả»
+31444	.kscn «Tất cả»
+31444	.kscn «Hoa điền»
+31445	.kscn «Trâm cài»
+31445	.kscn «Y phục»
+31445	.kscn «Quay phải»
+31445	.kscn «Quay trái»
+31446	.kscn «Tất cả»
+31446	.kscn «Lui»
+31448	#kg82 «Trâm đồng mai hoa»
+31448	.dlg «‹ Vòng»
+31449	.kscn «Lui»
+31450	#kg82 «Bộ diêu vàng · Trâm cài»
+31451	.dlg «Cài»
+31452	.kscn «Lui»
+31453	.kscn «Lui»
+31455	#kg82 «Trang sức 34»
+31456	#kg82 «Ngọc bội hồ điệp · Trang sức»
+31457	.dlg «‹ Vòng»
+31457	.kscn «Lui»
+31459	#kg82 «Bộ diêu vàng»
+31459	.dlg «‹ Vòng»
+31482	.kscn «Tất cả»
+31483	.kscn «unstick Lui»
+31484	#kg82 «Mặc bộ này»
+31485	#kg82 «Điểm trangĐoan trang: Có cơ · Kiều diễm: Hiểm»
+31485	.kmov «Tiếp theo»
+31487	GONE Tiếp theo
+31489	#kg82 «Đã hiểu»
+31489	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 7 người.» «Có thaiRất thấp»
+31490	.dlg «Có thai: Rất thấp» «Lui»
+31494	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 7 người.» «Sang buổi»
+31496	.dlg «Phụ tuyến · Thư đệ: xin chuyện cung cho đỡ buồn · » «Có cơNhận lờiTốnkhôngThànhÂn tình +, Đức +Gợi ýÂn »
+31497	.dlg «Phụ tuyến · Thư đệ: xin chuyện cung cho đỡ buồn · » «Có cơNhận lờiTốnkhôngThànhÂn tình +, Đức › ✓»
+31499	.dlg «Áo trái mùa» «Lui»
+31504	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Sang buổi»
+31506	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Hành sự»
+31508	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngnhẹ: Nghỉ ngơi »
+31509	.dlg «Nghỉ ngơi» «Nghỉ ngơi một lát · nhẹRất vữngTốn1 khắcThànhLòng »
+31517	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Sang buổi»
+31520	.dlg «Có người đến» «Lui»
+31521	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Xét phẩmthiếu 4»
+31522	.dlg «Xét phẩm cuối tháng · Quý phi» «Lui»
+31524	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Tâm trạngBình thản+6Sắc phong5/12 tuần»
+31525	.dlg «Tâm trạng · Ta» «Lui»
+31529	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Sang ngày mới»
+31531	.dlg «Kỳ nguyệt sự» «Báo sớm, nói đã sạch kỳTốnkhôngĐượcthẻ bài vẫn trê»
+31532	.dlg «Kỳ nguyệt sự» «Báo sớm, nói đã sạch kỳTốnkhôngĐượcthẻ b › ✓»
+31533	.kmov «Ta biết rồi»
+31537	GONE Ta biết rồi
+31537	.dlg «Kính sự phòng» «HiểmChặn ngự giáTốnkhôngThànhdựa vào nhan sắc, ân »
+31538	.dlg «Kính sự phòng» «HiểmChặn ngự giáTốnkhôngThànhdựa vào nha › ✓»
+31540	#kg82 «Sẵn sàngtừ lúc này mới tính giờ»
+31543	AREA 394,645
+31545	AREA 556,609
+31546	AREA 321,467
+31567	BOARD mua 24 moves 7/10 raw 8.00
+31568	#kg82 «Quay lại»
+31575	SKIP TAP #kdaytc «» no free point
+31576	AREA 378,500
+31576	SKIP TAP .kne «» tap
+31579	#dawn «Tiếp theo»
+31581	.kbk «Tổng lược» «Trang sau»
+31581	.kbk «Tổng lược» «Trang sau»
+31582	.kbk «Tổng lược» «Trang sau»
+31582	.kbk «Tổng lược» «Trang sau»
+31582	.kbk «Tổng lược» «Lui»
+31584	.dlg «Tin trong cung buổi này» «Lui»
+31587	.dlg «Tin trong cung · tổng kết tháng» «Lui»
+31588	.kmov «Đã hiểu»
+31590	#kmrew «Nhận»
+31595	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 4 người.» «Sang buổi»
+31597	.dlg «Bổng lộc tháng hai» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −Gợi ýBạc +; »
+31598	.dlg «Bổng lộc tháng hai» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −Gợ › ✓»
+31602	.dlg «Chương 8 khép lại» «Lui»
+31604	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Người được sai đi (có mới)»
+31605	.dlg «Tin chờ người sai đi» «Xem lời nhờTốnkhôngĐượcCó khách đến chơi·trả lời t»
+31608	.dlg «Có khách đến chơi» «Tiếp rồi đem chuyện đi kể với Hoàng hậuTốnkhôngĐượ»
+31609	.dlg «Có khách đến chơi» «Tiếp rồi đem chuyện đi kể với Hoàng hậuT › ✓»
+31612	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Xem đủ trong Sổ ghi»
+31617	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Sang buổi»
+31621	.dlg «Chương 9: Kẻ thù chung» «Lui»
+31625	.dlg «Bị giáng phẩm» «Lui»
+31627	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 7 người.» «Xem đủ trong Sổ ghi»
+31628	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 7 người.» «Ân tình (đêm)72»
+31630	.dlg «Ân tình (đêm)» «Lui»
+31635	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 7 người.» «Sang buổi»
+31637	.dlg «Y phục dự Tiết Thanh minh» «Cài trâm ngọc bích (Lục) của mìnhTốn1 khắcĐượccó m»
+31639	.dlg «Y phục dự Tiết Thanh minh» «Cài trâm ngọc bích (Lục) của mìnhTốn1 kh › ✓»
+31642	.dlg «Tiết Thanh minh · Đặt cược» «Không cược, chỉ xemTốnkhôngĐượckhôngGợi ýkhông đượ»
+31644	.dlg «Tiết Thanh minh · Đặt cược» «Không cược, chỉ xemTốnkhôngĐượckhôngGợi  › ✓»
+31647	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 7 người.» «Xem đủ trong Sổ ghi»
+31648	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 7 người.» «Sang ngày mới»
+31651	.kmov «Ta biết rồi»
+31657	GONE Ta biết rồi
+31658	.dlg «Kính sự phòng» «HiểmTranh sủngTốnkhôngThànhdựa vào ân sủng; tài ng»
+31659	.dlg «Kính sự phòng» «HiểmTranh sủngTốnkhôngThànhdựa vào ân sủ › ✓»
+31662	#kg82 «Sẵn sàngtừ lúc này mới tính giờ»
+31684	BOARD hat 35 moves 8/10 raw 6.14
+31687	#kg82 «Quay lại»
+31690	.kmov «Chuẩn bị thị tẩm»
+31693	GONE Chuẩn bị thị tẩm
+31695	.dlg «Kính sự phòng báo tin» «Tắm gội chờ giáTốnkhôngĐượcchuẩn bị thị tẩmGợi ých»
+31697	.dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước Y thuật & điều hươngTốnSức 5Thàn»
+31699	.dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước Y thuật & điều hươngTố › ✓»
+31703	.dlg «Đêm thị tẩm» «Hầu chuyệnVữngTốnkhôngThànhđêm vui, Sủng +Gợi ýđêm»
+31705	.dlg «Đêm thị tẩm» «Rất vữngThì thầm nói xấu Thường tại Vu Thẩm Tô Lun»
+31707	.dlg «Đêm thị tẩm» «Rất vữngThì thầm nói xấu Thường tại Vu T › ✓»
+31712	AREA 378,500
+31712	SKIP TAP .kne «» tap
+31712	.kne «Nhận»
+31716	.dlg «Thánh thượng ban thưởng» «Lui»
+31728	AREA 378,500
+31728	SKIP TAP #kdaytc «» tap
+31729	.kbk «Tổng lược» «Trang sau»
+31729	.kbk «Tổng lược» «Trang trước»
+31730	.kbk «Tổng lược» «Trang sau»
+31730	.kbk «Tổng lược» «Trang sau»
+31730	.kbk «Tổng lược» «Lui»
+31734	.dlg «Bị thu hiệu ban» «Lui»
+31736	.dlg «Nội vụ phủ thu đồ» «Trân phẩmBộ diêu vàng»
+31736	.dlg «Lui»
+31738	.dlg «Nội vụ phủ thu đồ» «Trân phẩmBộ diêu vàng»
+31738	.dlg «Lui»
+31739	.dlg «Nội vụ phủ thu đồ» «Trân phẩmBộ diêu vàng»
+31740	.dlg «Lui»
+31743	.dlg «Nội vụ phủ thu đồ» «Tuân chỉ»
+31746	.dlg «Khoa thi Đình» «Lui»
+31749	.dlg «Khoa thi Đình» «Khiêm tốn nói nhà chỉ biết cày cấyTốnSủng 3ĐượcDan»
+31750	.dlg «Khoa thi Đình» «Khiêm tốn nói nhà chỉ biết cày cấyTốnSủn › ✓»
+31758	.dlg «Áo trái mùa» «Lui»
+31763	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Tin báo: 13 tin mới»
+31765	.dlg «Tin báo» «Để ta xemTốnkhôngĐượckhông»
+31767	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Xem đủ trong Sổ ghi»
+31772	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Sang buổi»
+31776	.dlg «Kính sự phòng ghi sổ» «Tiếp tụcTốnkhôngĐượckhông đổi gì thêmGợi ýkhông đổ»
+31780	.dlg «Khoa thi Đình» «Lui»
+31782	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 7 người.» «Xem đủ trong Sổ ghi»
+31786	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 7 người.» «Sang buổi»
+31789	.dlg «Việc khó xử» «Làm ngơTốnkhôngĐượcTâm cơ +MấtĐức −Gợi ýTâm cơ +; »
+31790	.dlg «Việc khó xử» «Làm ngơTốnkhôngĐượcTâm cơ +MấtĐức −Gợi ý › ✓»
+31798	.dlg «Áo trái mùa» «Lui»
+31800	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Chọn chính mình»
+31803	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Sang buổi»
+31805	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 4 người.» «Tin báo»
+31806	.dlg «Tin báo» «Để ta xemTốnkhôngĐượckhông»
+31811	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 4 người.» «Lẻn vào Vững3 khắc · bắt: Danh -12»
+31814	.dlg «Chọn người theo hầu» «Đi một mìnhTốnkhôngĐượcviệc ta làm bên ngoài được »
+31815	.dlg «Kỳ ngộ» «Lặng lẽ trả lại nàng taTốn1 khắcĐượcthiện cảm +Gợi»
+31816	.dlg «Kỳ ngộ» «Lặng lẽ trả lại nàng taTốn1 khắcĐượcthiệ › ✓»
+31819	.dlg «Kỳ ngộ» «Lui»
+31821	page «Thái y viện · Ở đây còn 1 người.» «Sang ngày mới»
+31823	.kmov «Chuẩn bị thị tẩm»
+31826	.dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngKhó lườngTốnkhôngThànhdựa »
+31830	.dlg «Kính sự phòng» «Lui»
+31835	AREA 378,500
+31835	SKIP TAP .kne «» tap
+31837	#dawn «Tiếp theo»
+31838	.kbk «Tổng lược» «Trang sau»
+31838	.kbk «Tổng lược» «Trang sau»
+31838	.kbk «Tổng lược» «Trang sau»
+31839	.kbk «Tổng lược» «Trang sau»
+31839	.kbk «Tổng lược» «Lui»
+31841	.dlg «Tin trong cung buổi này» «Lui»
+31845	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Xét phẩmthiếu 4»
+31846	.dlg «Xét phẩm cuối tháng · Phi» «Lui»
+31849	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Cung nữ thân tín tam đẳngThẩm Tô Lạc»
+31854	GONE Sang buổi
+31854	.kfoc «Buôn bán 1/1»
+31855	.kfoc «Đổi việc phòng bị · Tốn 1 khắc»
+31864	.kfoc «Đổi việc phòng bị · Tốn 1 khắc › Chọn»
+31867	.dlg «Phòng bị» «Giữ sổ sách, làm chứngTốnkhôngĐượcghi chép giờ giấ»
+31869	.dlg «Phòng bị» «Giữ sổ sách, làm chứngTốnkhôngĐượcghi ch › ✓»
+31871	.kfoc «Buôn bán 1/1»
+31871	.kfoc «Lui»
+31875	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Xem đủ trong Sổ ghi»
+31883	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Sang buổi»
+31887	.dlg «Áo trái mùa» «Lui»
+31890	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Hành sự»
+31891	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngnhẹ: Nghỉ ngơi »
+31892	.dlg «Nghỉ ngơi» «Nghỉ ngơi một lát · nhẹRất vữngTốn1 khắcThànhbớt B»
+31899	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Sang buổi»
+31901	.dlg «Chuyện trong cung» «Nhịn cho êmTốnkhôngĐượcĐức +Mấtbên dưới dễ lấn lướ»
+31901	.dlg «Chuyện trong cung» «Nhịn cho êmTốnkhôngĐượcĐức +Mấtbên dưới  › ✓»
+31904	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Xem đủ trong Sổ ghi»
+31907	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Tâm trạngBình thản-6Sắc phong8/12 tuần»
+31909	.dlg «Tâm trạng · Ta» «Lui»
+31914	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Sang buổi»
+31916	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 4 người.» «đêm u ám»
+31919	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 4 người.» «Dư đồ»
+31921	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 4 người.» «Sang ngày mới»
+31923	.dlg «Kỳ nguyệt sự» «Báo sớm, nói đã sạch kỳTốnkhôngĐượcthẻ bài vẫn trê»
+31924	.dlg «Kỳ nguyệt sự» «Báo sớm, nói đã sạch kỳTốnkhôngĐượcthẻ b › ✓»
+31925	.kmov «Chuẩn bị thị tẩm»
+31928	.dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngKhó lườngTốnkhôngThànhdựa »
+31930	.kmov «Chuẩn bị thị tẩm»
+31932	.kmov «Chuẩn bị thị tẩm»
+31932	.dlg «Kính sự phòng báo tin» «Tắm gội chờ giáTốnkhôngĐượcđược thị tẩm, gần Hoàng»
+31933	.dlg «Kính sự phòng báo tin» «Tắm gội chờ giáTốnkhôngĐượcđược thị tẩm, › ✓»
+31934	.dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước Y thuật & điều hươngTốnSức 5Thàn»
+31935	.dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước Y thuật & điều hươngTố › ✓»
+31936	.dlg «Đêm thị tẩm» «Hầu chuyệnRất vữngTốnkhôngThànhđêm vui, Sủng +Gợi »
+31937	.dlg «Đêm thị tẩm» «Rất vữngThì thầm nói xấu Thường tại Vu Thẩm Tô Lun»
+31938	.dlg «Đêm thị tẩm» «Rất vữngThì thầm nói xấu Thường tại Vu T › ✓»
+31940	AREA 378,500
+31940	SKIP TAP .kne «» tap
+31941	.kne «Tiếp tục»
+31948	AREA 378,500
+31948	SKIP TAP #kdaytc «» tap
+31949	.kbk «Tổng lược» «Trang sau»
+31950	.kbk «Tổng lược» «Trang trước»
+31950	.kbk «Tổng lược» «Trang sau»
+31950	.kbk «Tổng lược» «Trang trước»
+31951	.kbk «Tổng lược» «Lui»
+31953	.dlg «Tin trong cung buổi này» «Lui»
+31955	.dlg «Tin trong cung · tổng kết tháng» «Lui»
+31956	#kmrew «Nhận»
+31960	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 2 người.» «Ân tình (đêm)93»
+31961	.dlg «Ân tình (đêm)» «Lui»
+31962	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 2 người.» «Sắc48Tài57Tâm cơ23Đức0Danh42Sủng13»
+31963	.dlg «Sắc» «Lui»
+31967	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 2 người.» «Sang buổi»
+31968	.dlg «Lập công · Hòa giải» «Bênh Thường tại Tư Mã Khâu Bạch ChỉTốnkhôngĐượcThư»
+31969	.dlg «Lập công · Hòa giải» «Bênh Thường tại Tư Mã Khâu Bạch ChỉTốnkh › ✓»
+31973	.dlg «Danh hiệu mới» «Đeo ngayTốnkhôngĐượckhôngGhi chúchọn một: Bạc dư d»
+31975	.dlg «Đeo «Thiên vị một bên»» «Bạc dư dảTốnkhôngĐượcBạc thu vào thêm một phần mườ»
+31976	.dlg «Bổng lộc tháng ba» «Chu toàn lễ nghĩaTốnBạc 18ĐượcDanh +, giữ thể diện»
+31976	.dlg «Bổng lộc tháng ba» «Chu toàn lễ nghĩaTốnBạc 18ĐượcDanh +, gi › ✓»
+31979	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Xem đủ trong Sổ ghi»
+31985	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Sang buổi»
+31991	.dlg «Thỉnh bình an mạch» «Lui»
+31994	.dlg «Kính sự phòng ghi sổ» «Tiếp tụcTốnkhôngĐượckhông đổi gì thêmGợi ýkhông đổ»
+31997	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Xem đủ trong Sổ ghi»
+32001	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Sang buổi»
+32003	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Có thaiRất thấp»
+32006	.dlg «Có thai: Rất thấp» «Lui»
+32008	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «2Chí tôn»
+32010	.kscn «‹»
+32010	.kscn «‹»
+32010	.kscn «‹»
+32010	.kscn «‹»
+32011	.kscn «›»
+32011	.kscn «›»
+32011	.kscn «›»
+32011	.kscn «›»
+32012	.kscn «Lui»
+32015	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Sang ngày mới»
+32018	.kmov «Chuẩn bị thị tẩm»
+32024	GONE Chuẩn bị thị tẩm
+32028	.dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngHiểmTốnkhôngThànhdựa vào â»
+32033	.kmov «Chuẩn bị thị tẩm»
+32035	.kmov «Chuẩn bị thị tẩm»
+32036	.dlg «Kính sự phòng báo tin» «Tắm gội chờ giáTốnkhôngĐượcđược thị tẩm, gần Hoàng»
+32038	.dlg «Kính sự phòng báo tin» «Tắm gội chờ giáTốnkhôngĐượcđược thị tẩm, › ✓»
+32041	.dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước Y thuật & điều hươngTốnSức 5Thàn»
+32043	.dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước Y thuật & điều hươngTố › ✓»
+32048	.dlg «Đêm thị tẩm» «Hầu chuyệnCó cơTốnkhôngThànhđêm vui, Sủng +Gợi ýđê»
+32050	.dlg «Đêm thị tẩm» «Rất vữngXin ân cho gia đìnhTốnkhôngThànhDanh +, Bạ»
+32052	.dlg «Đêm thị tẩm» «Rất vữngXin ân cho gia đìnhTốnkhôngThành › ✓»
+32059	AREA 378,500
+32059	SKIP TAP .kne «» tap
+32060	.kne «Tiếp tục»
+32074	AREA 378,500
+32074	SKIP TAP #kdaytc «» tap
+32075	.kbk «Tổng lược» «Trang sau»
+32075	.kbk «Tổng lược» «Trang trước»
+32075	.kbk «Tổng lược» «Trang sau»
+32076	.kbk «Tổng lược» «Trang sau»
+32076	.kbk «Tổng lược» «Lui»
+32079	.dlg «Tin trong cung buổi này» «Lui»
+32084	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Dư đồ»
+32086	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Tư trang»
+32090	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Sang buổi»
+32092	.dlg «Kính sự phòng ghi sổ» «Tiếp tụcTốnkhôngĐượckhông đổi gì thêmGợi ýkhông đổ»
+32094	.dlg «Lễ Phật đản» «Chép kinh cầu phúcTốnSức 8ĐượcĐức ++·Thái hậu +»
+32095	.dlg «Lễ Phật đản» «Chép kinh cầu phúcTốnSức 8ĐượcĐức ++·Thá › ✓»
+32097	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Xem đủ trong Sổ ghi»
+32101	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Mọi người»
+32105	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 5 người.» «Sang buổi»
+32108	.dlg «Có người đến» «Khuyên vài câu rồi thôiTốnkhôngĐượcSức +, thiện cả»
+32110	.dlg «Có người đến» «Khuyên vài câu rồi thôiTốnkhôngĐượcSức + › ✓»
+32113	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Xem đủ trong Sổ ghi»
+32116	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 3 người.» «Sang buổi»
+32120	.dlg «Việc của kẻ hầu» «Thưởng vì làm việc chăm chỉTốnBạc 10Đượcthiện cảm »
+32123	.dlg «Việc của kẻ hầu» «Thưởng vì làm việc chăm chỉTốnBạc 10Được › ✓»
+32130	.dlg «Ta bắt gặp» «Mặc kệTốnkhôngĐượcSức ++·giữ sứcGhi chúkhông dính »
+32132	.dlg «Ta bắt gặp» «Mặc kệTốnkhôngĐượcSức ++·giữ sứcGhi chúk › ✓»
+32135	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Xem đủ trong Sổ ghi»
+32135	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Hậu cung»
+32137	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 6 người.» «Sang ngày mới»
+32139	.kmov «Ta biết rồi»
+32142	GONE Ta biết rồi
+32142	.dlg «Kính sự phòng» «HiểmTranh sủngTốnkhôngThànhdựa vào ân sủng; tài ng»
+32143	.dlg «Kính sự phòng» «HiểmTranh sủngTốnkhôngThànhdựa vào ân sủ › ✓»
+32144	#kg82 «Sẵn sàngtừ lúc này mới tính giờ»
+32166	BOARD hat 38 moves 8/10 raw 6.97
+32167	#kg82 «Quay lại»
+32171	AREA 378,500
+32171	SKIP TAP .kne «» tap
+32172	#dawn «Tiếp theo»
+32172	.kbk «Tổng lược» «Trang sau»
+32172	.kbk «Tổng lược» «Trang sau»
+32173	.kbk «Tổng lược» «Trang sau»
+32173	.kbk «Tổng lược» «Trang sau»
+32173	.kbk «Tổng lược» «Lui»
+32176	.dlg «Tin trong cung buổi này» «Lui»
+32180	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 2 người.» «Thủ lĩnh thái giámBạch Thuận Đức»
+32180	.kscn «Từng nhóm»
+32180	.kscn «Từng người»
+32181	.kscn «›»
+32181	.kscn «Tâm sự · Rất vững · Tốn 1 khắc»
+32183	.kscn «Tâm sự · Rất vững · Tốn 1 khắc › Chọn»
+32186	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 2 người.» «Xem đủ trong Sổ ghi»
+32188	.kscn «Mưu kế»
+32188	.kscn «Giao thiệp»
+32188	.kscn «Mưu kế»
+32189	.kscn «Trừng phạt»
+32189	.kscn «Trừng phạt»
+32189	.kscn «Mưu kế»
+32189	.kscn «Mưu kế»
+32190	.kscn «Mưu kế»
+32190	.kscn «Giao thiệp»
+32190	.kscn «Trừng phạt»
+32190	.kscn «Mưu kế»
+32191	.kscn «Trừng phạt»
+32191	.kscn «Trừng phạt»
+32191	.kscn «Giao thiệp»
+32192	.kscn «Giao thiệp»
+32192	.kscn «Mưu kế»
+32192	.kscn «Lui»
+32194	.kscn «Lui»
+32199	page «Vĩnh Hòa cung · Hoài Nhu điện · Ở đây còn 2 người.» «Sang buổi»
