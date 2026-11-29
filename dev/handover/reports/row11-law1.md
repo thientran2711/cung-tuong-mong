@@ -412,3 +412,37 @@ merge-tree: index.html / sw.js + **dev/build/jagacts3.js** (LIVE changed P3C.tel
 ## HANDOVER (RV rollover: context 30 % ≥ START_CTX ~3 % + 25 %; depth 4)
 Successor reviewer (opened by Foreman B): worktree /home/user/wt/rv on review/row11-law1-r3 702fc54f (or re-create sparse). Re-gate r3 on LIVE 42b55b80 ONE browser process at a time:
 law1-audit (dev/index.html), law1-gifts, `node dev/tools/law1-dir-scan.js index.html` (want gaps 0), role-parity.test.js dev/index.html (25 min; want ok ≤ 19 and no NEW gap — LIVE unit A D-MAID-ROAD / row 37 may move rows: judge each like §2, never raise OPEN_MAX without a reason per row), oldsave-r1 (needs .tmp/old.html = `git show origin/main:index.html`), quickcheck ALONE (if q-softlock fails again, run dev/test/q-softlock.js alone on LIVE and on r3). All PASS → «LAND READY review/row11-law1-r3 <sha>» line + send_message Foreman B. Tickets T1–T3 above go to Foreman B's parking lot.
+
+## REVIEW r3 (B BIG RV row11-law1 r2 = session_01N1tNP4w3gRbPBxAYmwvgcw, opus; successor of 4V3Ffc1N; START_CTX ~5 %; depth 5)
+PRIORITY #1 CHECK ('row11-law1'): OD law 1 (OD:L33, L1534) + row 11 WORKLIST_OPEN | main LIVE moved 8 times during the gate: 42b55b80 → 06f1c98a → 51a310e2 → fc921460 → c2ac3711/7bf48fc5 → b6d0d649 → 6e12f22e → dfb37c08 → 31eb85de | review/row11-law1 2c6b14a9, -r2 6b2103d9 (PASS on 8a30664e), -r3 702fc54f, -r4 e81347d2, -r5 881662df, -r6 1387e364, -r7 e09671a3, -r8 032c35b5, -r9 b288f6f6, -r10 d19155fa, -r11 2b0285f5 (FINAL, Foreman B c7: last re-merge) | claims B-ROW11 rv 4V3Ffc1N → this successor.
+KIT CHECK: no UI change on this branch (reuses jrcv receiver card, kitNotice, top stat bar); nothing to gate.
+
+Re-merges (LIVE moved 5 times; each time merge-tree showed ONLY index.html + sw.js conflicting; taken from LIVE, rebuilt by assemble.py + build_site.sh; assets.json = LIVE every time):
+- r3 702fc54f on 42b55b80: jagacts3 P3C.tell keeps BOTH sides (LIVE `if(p===S){affAdd(t,S,-X.rel);t.ev--}else{…evA…}` + branch `if(t===S){apply({sung:-X.sung})…}`); p3PetFr keeps her pet.
+- r4 e81347d2 on 06f1c98a: dev/tools/role-parity-scan.js conflicted (tool, not game): LIVE allot-pace mindPickBy target pass taken, branch addT kept in both passes.
+- r5 881662df on 51a310e2 · r6 1387e364 on fc921460 · r7 e09671a3 on 7bf48fc5 · r8 032c35b5 on b6d0d649 (first push 2d3e69c2 was not a real merge — a dirty index.html blocked it; reset + redone, force-pushed own branch) · r9 b288f6f6 on 6e12f22e · r10 d19155fa on dfb37c08 · r11 2b0285f5 on 31eb85de (FINAL; brings LR-RULES-4 G3 incl. d-family-gift / d-giftin-like = law-1 area, so the whole chain + MUTATE was rerun).
+
+Reviewer commits (tools/lists only, no game change):
+- 536e7d8f law1-dir-exempt.json + `cx4:rougeBorrow` NOHER (probe world: p4Lender = consorts() incl. her; in the start world no NPC lacks a ration part; forced, the lender IS her and agOptsG offers it with t = her). Same gap on LIVE 42b55b80 alone.
+- 8b077b7b role-parity-exempt.json + `harm:tyrobl` (LIVE DRESS-FIX: ACT.tyrob picks Bạc / trusted-maid road for any doer; tyrobl internal).
+- e81347d2 role-parity-open.json +11 rows (OPEN_MAX 19 → 30, reason per row), every one proven on the LIVE 06f1c98a game alone with these tools: «Ban cho kẻ hầu» P-ONLY ×9 (t1–t7, hh, up; jseason ssBan has no NPC road → T4); maid:accuse + maid:beside N-ONLY (j42:178/193 vs jagstaff:68/74 → T5).
+
+Results, FINAL r11 2b0285f561eb4fa0fe0eced05f0cc43781db97c9 on LIVE 31eb85de:
+| check | result |
+|---|---|
+| law1-r2 | ALL PASS |
+| MUTATE (p3PetFr drops her pet) | law1-r2 1 FAIL → restored ALL PASS, tree clean |
+| law1-audit | 13/13 PASS |
+| law1-gift-scan | one-way gaps 0 |
+| law1-dir-scan | rows 85 · gaps 0 |
+| role-parity | ALL PASS (exit 0; open 30; no NEW gap) |
+| oldsave-r1 (old = LIVE index.html) | 16/16 |
+| law1-gifts | 3/3 PASS on r11 (flaky on earlier rounds, see T6 — same row fails on LIVE alone) |
+| quickcheck (alone) | QUICKCHECK PASS · core gates PASS (render 278/274, tab 620/573, buổi 2171/1900 ms, tasks>200ms 37/39) |
+| assets.json | = LIVE |
+
+law1-gifts flake (T6, LIVE, not this branch): row «DIRECTION her→consort vs consort→her · disliked piece: regard toward the giver». The probe draws a new life each run; in some lives the consort→her disliked-gift regard delta reads 0 while her→consort reads −1…−17. Measured: branch 6/22 runs, LIVE (51a310e2 + 7bf48fc5) 3/16 runs; the same row with A>S:d = 0 was captured on LIVE 7bf48fc5 alone. Probe-world artifact of the scan, filed for the scan owner; not a gate on this branch.
+Earlier quickcheck notes: r6 FAIL perf only (longTaskMaxMs 3264 vs limit 3211, live 2007; core gates PASS). r9 quickcheck hung > 90 min (killed). r10 FAIL CORE G4 96-noise-hygiene on 1 NEW runtime «long» line: resrow 71>70 «Hoàng hậu Lương Diệu Âm đang giận, vì bị Trưởng Tôn Uyển Đình làm nhục.» — built by LIVE jemo.js emo cause text (oanAdd hook) from random long names; this branch never touches jemo, and the same sentence is already known debt under [tinbao]. G4 PASSED on r11 (T7: emo-cause resrow line can exceed 70 with long names — LIVE text-hygiene debt).
+
+Tickets for Foreman B parking lot: T1 jagstaff hh!==S accuse · T2 elder courtship player-only · T3 apol P-RANK, maid «Mua chuộc», up plantSrv/hire · T4 «Ban cho kẻ hầu» no NPC road (LIVE allot-season) · T5 maid accuse/beside N-ONLY (verify same gates) · T6 law1-gifts probe flake (disliked-piece regard, consort→her reads 0 in some lives) · T7 jemo emo-cause resrow «đang giận, vì bị X làm nhục» can pass 70 chars with long names (G4 noise-hygiene, random).
+VERDICT: PASS — review/row11-law1-r11 2b0285f561eb4fa0fe0eced05f0cc43781db97c9 LAND READY on LIVE 31eb85de. Lander re-merges newest LIVE (built-only conflicts expected; if a game-file conflict appears, send it back to B). Worker deploy: yes.
