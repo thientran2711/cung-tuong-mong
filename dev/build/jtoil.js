@@ -1199,7 +1199,7 @@ window.toilColUI=toilColUI;window.kitSwatches=kitSwatches;
 /* the card line under the level name (never repeats another level's name: owner 17/11 names) */
 const TOIL_HINT={moc:"Gương mặt mộc: người trọng lễ dễ chê, kẻ ưa giản dị lại thấy thuận mắt.",vung:"Phấn son lem nhem, người gặp hôm nay dễ cười chê.",
  vua:"Vừa mắt, đúng mực, chẳng ai để ý nhiều; dịp lớn thì chưa đủ.",dep:"Tươi tắn mặn mà: người trọng lễ dễ khen, dịp lớn cũng xứng.",tuyet:"Rạng rỡ lung linh, ai gặp cũng ngoái nhìn; kẻ hay ghen thêm ghen."};
-function toilPreName(col){if(!col)return"";const k=toilPreOf(col);const p=TOIL_PRE.find(x=>x[0]===k&&(x[2]==="diem")===(col.want==="diem"));return p?p[1]:"màu tự chọn"}
+function toilPreName(col){if(!col)return"";const k=toilPreOf(col);const p=TOIL_PRE.find(x=>x[0]===k&&(x[2]==="diem")===(col.want==="diem"));return p?p[1]:"Tự phối sắc"}/* KK87: cổ trang name of her own colours (was «màu tự chọn», VANPHONG §toilette) */
 function toilFigAt(){let P=0;try{const it=wdItem(wdOf(S).y);P=it?it.P:0}catch(e){}const rank=P>=1?Math.min(7,P-1):S.rank;const f0=figTierOf;try{figTierOf=toilTierAt(f0,rank);return figFor(S,"")}catch(e){return""}finally{figTierOf=f0}}
 /* the dressing-room plate (img/toil-mirror-room.webp, 1200x800): bx = its CSS background-position-x (.ktrv-plate), gx = the bronze mirror's glass centre across the picture (measured) */
 const TOIL_PLATE={w:1200,h:800,bx:.52,gx:630/1200};/* gx = the mirror axis of symmetry measured on the painting (frame rows 60-470, left half vs flipped right half: x = 629.5-631 of 1200; dev/test/mirror-center.js re-measures it from the picture) */
@@ -1214,7 +1214,7 @@ function toilReveal(o,done){let fin=false;try{if(typeof kmStage==="function"&&km
   let porH="",porG=null;try{const pv=toilRow(pf);if(pv&&pv[6]){const Ap=pv[8]||1.3,wp=100*v[6]/pv[6],hp=wp*Ap/A,pfx=kitFxLayers(S,pf);porG={l:v[0]-pv[0]*wp/100,wp};
    porH=`<span class="ktrv-pw" style="left:${(v[0]-pv[0]*wp/100).toFixed(2)}%;top:${(v[1]-pv[1]*hp/100).toFixed(2)}%;width:${wp.toFixed(2)}%;height:${hp.toFixed(2)}%"><img src="${IMG_U("img/"+pf)}" alt=""><span class="kfxf">${pfx}</span></span>`}}catch(e){}
   const fx=(()=>{try{return kitFxLayers(S,ff)}catch(e){return""}})();
-  const rows=[["Dung nhan",`<span class="ef ${o.good?"g":look==="vung"?"r":"t"}"><b>${TOIL_MK[look]}</b></span>`]];if(o.made)rows.push(["Kiểu",o.pre]);rows.push(["Xa xỉ son phấn",toilLvChips(look)]);rows.push(["Hôm nay",TOIL_HINT[look]]);
+  const rows=[["Dung nhan",`<span class="ef ${o.good?"g":look==="vung"?"r":"t"}"><b>${TOIL_MK[look]}</b></span>`]];if(o.made)rows.push(["Kiểu",o.pre]);try{const fc=window.KIT_FCOND&&KIT_FCOND.chips(S);if(fc)rows.push(["Tình trạng",fc])}catch(e){}/* KK87: what shows on her face, why, how to cure (tap) */rows.push(["Xa xỉ son phấn",toilLvChips(look)]);rows.push(["Hôm nay",TOIL_HINT[look]]);
   const html=`<div class="ktrv ktrv-${look}" style="--ktpx:${v[0]}%;--ktpy:${(v[1]-v[6]*.25/A).toFixed(2)}%"><div class="ktrv-cam"><i class="ktrv-plate" style="background-image:url(${IMG_U("img/toil-mirror-room.webp")})"></i><i class="ktrv-lt"></i>`+
    `<div class="ktrv-fig"><span class="ktrv-fw"><img src="${IMG_U("img/"+ff)}" alt=""><span class="kfxf">${fx}</span>${porH}</span></div></div>`+
    `<div class="ktrv-card kgr">${kitRows(rows)}</div></div>`;
