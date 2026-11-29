@@ -392,6 +392,8 @@ const FA_KINDS=["lap","moi","gach","hop"],FA_LAB={lap:["Lập phe cùng ai","L�
    a category fallback (act-cat-*) or no key keeps the §59 pending box. */
 function ringActPic(n){try{const a=typeof kitActArt==="function"&&kitActArt(n);return a&&a.src&&!/\/act-cat-/.test(a.src)?a.src:""}catch(e){return""}}
 kitRing.actPic=ringActPic;
+/* BAC-TON (owner 29/11 ~19:48Z «tốn gì vẫn ghi rõ»; OD 26/11 ~22:02Z): a ring plaque made from an old faction button carries that button's PRICE as its Tốn (the «N khắc» / «Bạc N» / «Sức N» the button names), never an empty Tốn */
+function ringTon(sm){try{return (String(sm||"").match(/\d+\s*khắc|(?:Bạc|Sức)\s*\d+/g)||[]).join(" · ")}catch(e){return""}}kitRing.ringTon=ringTon;
 if(typeof facHTML==="function"){const fh0=facHTML;facHTML=window.facHTML=function(){let h=fh0.apply(this,arguments);try{if(!KIT_RING.wire||window.__bot||window.__kringOff)return h;
  FA_KINDS.forEach(kind=>{const re=new RegExp(`<button data-fa="${kind}" data-fv="([^"]+)"[^>]*>[\\s\\S]*?<\\/button>`,"g");const n=(h.match(re)||[]).length;if(!n)return;let first=true;
   h=h.replace(re,(m)=>{const hid=m.replace("<button ","<button hidden data-kring-fh ");if(first){first=false;return `<button type="button" class="kbtn" data-knav="ring" data-kring-fa="${kind}">${FA_LAB[kind][0]} · ${n} ›</button>`+hid}return hid})});
@@ -402,11 +404,11 @@ if(typeof facHTML==="function"){const fh0=facHTML;facHTML=window.facHTML=functio
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-kring-fa]");if(!b)return;e.preventDefault();e.stopPropagation();const kind=b.dataset.kringFa;
   const B=[...document.querySelectorAll(`button[data-kring-fh][data-fa="${kind}"]`)];const P=B.map(x=>{const id=x.dataset.fv;return(rivals||[]).find(v=>String(v.id)===String(id))});
   const ok=B.filter((x,i)=>P[i]);const PP=P.filter(Boolean);if(!PP.length)return;
-  open({people:PP,title:txt(b).replace(/ · \d+ ›$/,""),at:0,acts:x=>{const o=ok[x.i];const sm=txt(o.querySelector("small"));return [{id:"go",n:FA_LAB[kind][1],pic:ringActPic(FA_LAB[kind][1]),word:"",ton:"",info:sm,off:!!o.disabled,why:o.disabled?"Hết khắc buổi này":""}]},
+  open({people:PP,title:txt(b).replace(/ · \d+ ›$/,""),at:0,acts:x=>{const o=ok[x.i];const sm=txt(o.querySelector("small"));return [{id:"go",n:FA_LAB[kind][1],pic:ringActPic(FA_LAB[kind][1]),word:"",ton:ringTon(sm),info:sm,off:!!o.disabled,why:o.disabled?"Hết khắc buổi này":""}]},
    onPick:i=>{const o=ok[i];if(o&&!o.disabled)o.click()}})},true);
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-kring-fac]");if(!b)return;e.preventDefault();e.stopPropagation();
   const F=((S&&S.facs)||[]).filter(f=>document.querySelector(`button[data-kring-fh][data-ff="${f.id}"]`));if(!F.length)return;
   open({title:"Các phe",groups:F.map(f=>{const l=facLeader(f);return{name:f.name,line:"đứng đầu: "+(l===S?"ngươi":l.name),people:facMembers(f).filter(m=>m&&m!==S)}}),at:0,
-   gacts:gi=>[...document.querySelectorAll(`button[data-kring-fh][data-ff="${F[gi].id}"]`)].map(o=>({id:o.dataset.fa,n:txt(o.firstChild),word:"",ton:"",info:txt(o.querySelector("small")),off:!!o.disabled,why:o.disabled?"Chưa làm được lúc này":""})),
+   gacts:gi=>[...document.querySelectorAll(`button[data-kring-fh][data-ff="${F[gi].id}"]`)].map(o=>({id:o.dataset.fa,n:txt(o.firstChild),word:"",ton:ringTon(txt(o.querySelector("small"))),info:txt(o.querySelector("small")),off:!!o.disabled,why:o.disabled?"Chưa làm được lúc này":""})),
    onGroupPick:(gi,id)=>{const o=document.querySelector(`button[data-kring-fh][data-ff="${F[gi].id}"][data-fa="${id}"]`);if(o&&!o.disabled)o.click()}})},true)}
 }catch(e){console.error("jkring",e)}})();

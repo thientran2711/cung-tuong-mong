@@ -39,3 +39,8 @@ Fold 755x1000 + iPad 1180x820: «Xin cấp lại y phục» — «Tốn Bạc 8 
 
 ## Kit note
 This touches kit rows (j63 kaRows, jk2b kitHideOut, jopic kitOptFinal, KIT.md K-WIN-PAY): kit keeper / RV please confirm as the kit side of the owner's TỐN rule.
+
+## r2 (MAIN 205/206 add, FAC-GAIN) — merged LIVE b27055c1
+- j10 facHTML: Mời / Bán đứng / Gạch tên / Hợp mưu spend BAL.btn.fac.k khắc (facAct) but printed none → each button now names «2 khắc» (BAL). «Rời phe» spends no khắc (facAct `roi` path) → correctly none. Gates `can(2)` and refunds `spend(-2)` → BAL.btn.fac.k (law 4, typed numbers).
+- jkring ring plaques (faction acts + «Các phe» group acts) had `ton:""` hard-coded → ringTon(button small) = its «N khắc» / «Bạc N» / «Sức N» price. The plaque sub-line / «Ly giánKhó lường» separator is KK93's (review/kit-act-card) — told KK93 (no jfocus/jdf edits here).
+- Checked in page: facHTML «Bán đứng: 2 khắc · Danh +5 …», «Ly gián: Tùy duyên · 2 khắc», ringTon("2 khắc · Có cơ") = «2 khắc»; no page errors.
