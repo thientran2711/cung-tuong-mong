@@ -2822,6 +2822,11 @@ kitBook, game / lesson results in #ov and the person card opened from the room #
   «Thôi, không hỏi / làm gì / chơi (nữa)», a bare «Để sau» / «Bỏ qua» — with no effect (empty fx) AND no consequence line (x / j67 / wx / lx / risk /
   hint / sub / gain / loss) only closes too: `kitCancelIx` (j3, `KIT_CLOSE_SOFT` + `kitCloseSoft`) takes it as the cancel when no hard close word
   exists, so it is never a card; ✕ runs its go. «Để sau» / «Bỏ qua» that SAY what is lost stay cards. Test `dev/test/thoi-cards.js` (Fold/cover/iPad).
+  EV-DECLINE (owner OD 29/11 ~20:24Z «Rồi nút chọn không chuộc đâu?»): a card that ASKS HER TO DECIDE shows the NO road as a real card, never only ✕.
+  When a decision frame has ONE action card, its decline is a story choice named for what she refuses — «Thôi, không <việc>» («Thôi, không chuộc»,
+  «Thôi, không xin lại») — with its rows Tốn / Được / Mất (law 3: «Tốn: không · Được: giữ bạc · Mất: món đồ ở lại ngoài cung»). Such a frame has
+  no cancel, so no ✕ (a forced choice between the two cards). ✕ stays on info panels and on frames with several action cards.
+  Scan `node dev/test/ev-decline-scan.js dev/index.html` → DECIDE-1 rows = frames with one card and no decline card.
 - TAP OUTSIDE: a tap on the dimmed ground around the box closes a closable panel exactly like ✕. Only a real tap: the press must START on the
   ground and end there, moved < 10 px, within 0.9 s — a drag or scroll that starts in the box and ends on the ground never closes, a swipe on
   the book never closes. The room person card (docked beside the stage) closes on a tap on the empty scene (not on a person, a button or
