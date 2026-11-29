@@ -1,1 +1,1 @@
-Danh sách ở tab Hành sự không còn giật ngược lên đầu khi đang kéo xuống; tranh tải xong tự hiện tại chỗ.
+Màn hình dưới lớp che (kết quả, hộp thoại) nay đứng yên, không còn nháy nháy hay trắng xóa; dấu bên cạnh người không còn giật theo dáng đung đưa.
