@@ -3,7 +3,7 @@
    the screen she gets must never be a person view with NO act (big figure + bare signpost + only ✕).
    OK = a focus / ring with >= 1 plaque, or the kit result card «Lúc này không có việc gì để làm với người này.», or the old stage card (figure folded «+N»).
    FAIL «EMPTY» = a focus view (kitFocus) or ring focus open with 0 plaques and no result card.
-   usage (HOST mode, built root): [DEV=ipadAir|fold] node dev/test/no-btn-scan.js [rootDir]  → table + exit 1 on a FAIL. Shots never go in git. */
+   usage (HOST mode, built root): [DEV=ipadAir|fold] [KNOW=1 = every consort already met] node dev/test/no-btn-scan.js [rootDir]  → table + exit 1 on a FAIL. Shots never go in git. */
 const {chromium}=require('playwright');const D=require('./lib/device');const path=require('path');
 const sleep=t=>new Promise(r=>setTimeout(r,t));
 (async()=>{const root=process.argv[2]||path.resolve(__dirname,'../..');const DEV=process.env.DEV||'ipadAir';const srv=await D.serveRoot(root);const b=await chromium.launch();const ctx=await D.newDeviceContext(b,DEV);const p=await ctx.newPage();
@@ -13,7 +13,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
  await g.evaluate(()=>{window.__forceOrigin='thd';SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;Q.length=0;document.getElementById('modal').hidden=true;S.rank=3;render();
   const s=document.createElement('style');s.textContent='#kroul,#kload,.kmov,.kmfls,#kpodov,#dawn,.krbox,.kne,[class*=kmrew]{display:none!important}';document.head.appendChild(s)});
  await sleep(12000);
- const rows=await g.evaluate(async()=>{const W=t=>new Promise(r=>setTimeout(r,t));try{dlgsOn=()=>false;window.dlgsOn=dlgsOn}catch(e){}
+ const rows=await g.evaluate(async KNOW=>{const W=t=>new Promise(r=>setTimeout(r,t));try{dlgsOn=()=>false;window.dlgsOn=dlgsOn}catch(e){}if(KNOW)for(const v of rivals)try{k61Know([v],"",true,3)}catch(e){}/* KNOW=1: mid-game, every consort already met (j61 name lock open) */
   const reset=()=>{Q.length=0;const M=document.getElementById('modal');M.hidden=true;try{if(window.kitRing&&kitRing.cur)kitRing.close(true)}catch(e){}try{const F=typeof kitFocus==='object'&&kitFocus.current&&kitFocus.current();if(F){try{F.destroy()}catch(e){}}}catch(e){}
    try{const t=document.getElementById('rtoast');if(t)t.classList.remove('on')}catch(e){}popIdx=null;popMsg=""};
   const out=[];const pls=['home',...places().map(x=>x.k)];
@@ -30,7 +30,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
      const toast=document.getElementById('rtoast');tOn=!!(toast&&toast.classList.contains('on')&&/không có việc gì/.test(toast.textContent));view=!!(F||(R&&R.sel>=0));if(tOn||plaq>0||(!view&&w>=4))break}
     let v='ok';if(view&&plaq===0&&!tOn&&!(Q.length&&!document.getElementById('modal').hidden))v='EMPTY';
     out.push({k,buoi,who:x.name||x.kind,kind:x.kind,acts,fig,view,plaq,note:tOn,v})}}
-  reset();return out});
+  reset();return out},!!process.env.KNOW);
  const fails=rows.filter(r=>r.v==='EMPTY'||/^ERR/.test(r.v));
  console.log(`DEV ${DEV}: ${rows.length} rows · zero-act people ${rows.filter(r=>r.acts===0).length} · EMPTY views ${rows.filter(r=>r.v==='EMPTY').length} · errors ${rows.filter(r=>/^ERR/.test(r.v)).length} · not reached ${rows.filter(r=>r.v==='not reached').length}`);
  rows.filter(r=>r.acts===0||r.v!=='ok').forEach(r=>console.log(JSON.stringify(r)));
