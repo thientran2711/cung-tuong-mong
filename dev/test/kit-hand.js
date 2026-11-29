@@ -4,7 +4,8 @@
    - the story text reads unscrolled when the frame can hold it (real «Tân quân lập uy · Chương 2»), the speaker's figure (.kszfig) is never under a card or the plate;
    - REAL tap 1 on a card: it lifts (.klift), the plate shows (inside the screen, not over the figure), nothing is chosen;
    - KIT §101.10 NO FLIP (owner 26/11 ~23:58Z «Ok bỏ lật, làm theo Game of Dice»): the lifted card ENLARGES in the centre (5:7, info on its FRONT: plaque name · picture · Tốn · Được / Mất · odds word), ONE small green ✓ (BAL.kpkgo) INSIDE it, top-right (OD 27/11 ~04:00Z);
-     a tap elsewhere puts it back; REAL tap again on the lifted card body: nothing; «Chọn» chooses (the frame's own go runs). No flip code / class anywhere.
+     a tap elsewhere puts it back; KK86 TWO-TAP (owner 29/11 17:57Z «bấm thẻ 1 lần nữa là chọn»): a REAL 2nd tap on the SAME lifted card, or on its enlarged card, chooses
+     (= the ✓, the frame's own go runs); a fast double tap (KIT §6.2j, one tap = one action) only lifts. No flip code / class anywhere.
    - a LOCKED card: real tap lifts it, the plate shows its why, a second tap chooses nothing;
    - keyboard Enter on a focused card chooses at once (robot / keyboard path unchanged).
    usage: node dev/test/kit-hand.js <index.html> [outdir]   Exit 1 on a FAIL. Shots (outdir) never go in git. */
@@ -42,7 +43,6 @@ const {chromium}=(require('./lib/bigpage'),require('playwright'));const fs=requi
   chk('c2a face = picture + name + Tốn (no odds meter)',face.odds===0,'odds '+face.odds);chk('c2a every card its own picture',new Set(face.src).size===face.src.length&&face.ph===0,JSON.stringify(face));
   await tap(1);g=await geo();await shot('c2a-lift');chk('c2a tap1 lifts',g.lifted===1&&g.q0==='c2a',`lifted ${g.lifted} q0 ${g.q0}`);chk('c2a plate',g.plate&&g.plateS&&!g.plateOverFig,JSON.stringify({p:g.plate,s:g.plateS,f:g.plateOverFig}));bigChk('c2a',await big());
   await tap(0);g=await geo();chk('c2a tap other lifts it',g.lifted===0&&g.q0==='c2a');
-  await tap(0);g=await geo();chk('c2a body tap again chooses nothing',g.lifted===0&&g.q0==='c2a',`lifted ${g.lifted} q0 ${g.q0}`);
   chk('c2a ONE «Chọn» on the lifted card, no ✕',!!(await conf('khok'))&&!(await conf('khx')));
   await tapOut();g=await geo();chk('c2a tap elsewhere puts it back',g.lifted===-1&&g.q0==='c2a'&&!(await big()),`lifted ${g.lifted}`);
   await tap(0);await tapC('khok');g=await geo();await shot('c2a-chosen');chk('c2a ✓ chooses',g.q0!=='c2a',`q0 ${g.q0} title ${g.title}`);
@@ -52,7 +52,12 @@ const {chromium}=(require('./lib/bigpage'),require('playwright'));const fs=requi
     Q.push({t:'Phụ tuyến · Thử bàn bài · '+no,h:'<p>Tân quân lên ngôi, triều đình chia ba ngả, mỗi phe đều muốn kéo ngươi về phía mình.</p><p>Ngươi theo ai?</p>',opts:o,who:pEmp(),pid:'rg',__khT:'n'+no});showModal()},no);await p.waitForTimeout(2200);
    g=await geo();await shot('n'+no);chk(`n${no} hand`,g.hand&&g.n===no,`n ${g.n}`);chk(`n${no} cards in screen+frame`,g.allS&&g.allD);chk(`n${no} no slot overlap`,g.ov===0,'ov '+g.ov);chk(`n${no} no scroll`,!g.scrollers.length,g.scrollers.join());chk(`n${no} figure clear`,!g.cardOverFig);
    await tap(no-1);g=await geo();chk(`n${no} tap1 lifts last`,g.lifted===no-1&&g.fired===-1);chk(`n${no} plate`,g.plate&&g.plateS&&!g.plateOverFig);bigChk('n'+no,await big());{const tf=await p.evaluate(()=>{const bs=[...document.querySelectorAll('#modal .opts.khand>button.kopt')];return bs.filter(b=>{const r=b.querySelector('.kb>.kr-ton');return r&&r.getClientRects().length&&r.getBoundingClientRect().height>4&&r.getBoundingClientRect().bottom<=b.getBoundingClientRect().bottom+1}).length+'/'+bs.length});chk(`n${no} hand face shows Tốn on every card`,tf===no+'/'+no,tf)}if(no===5)await shot('n5-lift');
-   await tapC('khok');g=await geo();chk(`n${no} ✓ chooses last`,g.fired===no-1,'fired '+g.fired)}
+   if(no===2){await tap(no-1);g=await geo();chk(`n${no} 2nd real tap on the same card chooses it (KK86)`,g.fired===no-1,'fired '+g.fired)}
+   else if(no===5){const z=await p.evaluate(()=>{const e=document.querySelector('#modal .dlg>.khplate:not([hidden])');if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width*.3,r.top+r.height*.6]});if(z){await p.touchscreen.tap(z[0],z[1]);await p.waitForTimeout(500)}g=await geo();chk(`n${no} real tap on the enlarged card chooses it (KK86)`,!!z&&g.fired===no-1,'fired '+g.fired)}
+   else if(no===7){await p.evaluate(()=>{window.__fired=-1});await tapOut();g=await geo();const bx=g.boxes[1];await p.evaluate(()=>{window.__ct=[];window.addEventListener('click',e=>{if(e.isTrusted)window.__ct.push(e.timeStamp)},true)});await p.touchscreen.tap(bx[0],bx[1]);await p.waitForTimeout(90);await p.touchscreen.tap(bx[0],bx[1]);await p.waitForTimeout(600);g=await geo();
+    const gap=await p.evaluate(()=>{const c=window.__ct||[];return c.length>1?Math.round(c[1]-c[0]):-1}),arm=await p.evaluate(()=>BAL.kdlg.tapArm);/* a loaded test machine can space the two taps past tapArm: then it is no fast double tap */
+    if(gap>=0&&gap<arm)chk(`n${no} a fast double tap (${gap} ms) only lifts (KIT §6.2j one tap = one action)`,g.lifted===1&&g.fired===-1,`lifted ${g.lifted} fired ${g.fired}`);else{log(`skip ${dev} n${no} fast double tap: the two taps came ${gap} ms apart (≥ tapArm ${arm}) on this machine`);if(g.none){await clear();continue}}await tap(1);g=await geo();chk(`n${no} then a 2nd tap chooses it`,g.fired===1,'fired '+g.fired)}
+   else{await tapC('khok');g=await geo();chk(`n${no} ✓ chooses last`,g.fired===no-1,'fired '+g.fired)}}
   /* 2b. KIT §101.11 (owner 26/11 ~21:25Z): at most 7 cards — an 8-card frame is NOT a hand (no paging); the source must cut it (hand-max-scan.js) */
   await clear();await p.evaluate(()=>{const o=Array.from({length:8},(_,i)=>({n:'Lối '+(i+1),fx:{},go:()=>{window.__fired=i}}));Q.push({t:'Thử tám lá',h:'<p>x</p>',opts:o,who:pEmp(),pid:'rg',__khT:'p8'});showModal()});await p.waitForTimeout(1800);
   {const q=await p.evaluate(()=>{const g=document.querySelector('#modal .opts');return {hand:!!(g&&g.classList.contains('khand')),pager:!!document.querySelector('#modal .khpg')}});chk('8 cards: a hand, all at once, no pager (owner 22:43Z)',q.hand&&!q.pager,JSON.stringify(q))}
