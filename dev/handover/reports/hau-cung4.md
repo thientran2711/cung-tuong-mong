@@ -1,0 +1,4 @@
+# HAU-CUNG4 — worker report (Hậu cung / gift / garden / weather; play-stopper hunt)
+- (29/11 ~07:50Z) HAU-CUNG4 session_018GAZkAD7Efsct9xLTzBNqf took over from HAU-CUNG3 (rollover f0338f1f). **START_CTX ~6 %** (1M window, estimate) → roll at ~31 %, ceiling 60 %. Reports to MAIN 199 session_018GAZkCT5B1FrQ97jFKpjeK.
+- PRIORITY #1 CHECK: OD/handover — job = MAIN 191 order (verbatim in hau-cung3.md) | main f27e47fe (LIVE, build 95a9ae0c1da7, stamp e00e708e) | review/e-kpanel-fix = Foreman E kpanel fix (not duplicated) | claims: HAU-CUNG3 archived.
+- Lives started 07:48Z on github.io LIVE f27e47fe, robot-rt real taps, out /home/user/wt/hc4-runs: HC4-fold-sens (Fold 755x1000, sens, seed 291101), HC4-ipad-caut (iPad 1180x820, cautious, seed 291102), HC4-ipad-sens (iPad, sens, seed 291103). MAIN 199 focus: iPad festival/VIỆC dialogs + Dư đồ pins.
