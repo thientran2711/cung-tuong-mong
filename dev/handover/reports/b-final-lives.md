@@ -37,6 +37,20 @@ TTW (Foreman B ROOT 4 08:41Z ask, LIVE fa41179e): engine gate dev/test/tuantang-
 - Counts: page errors 0 · JS errors 0 · save loss / rewind 0 in 45 reload + «Tiếp tục» cycles · stuck 0 · endings with no warning 0 · dead buttons (robot) 7, all checked = info card with ✕ on top / known robot timing (C4/C8/C9) / C7 transient empty «Chọn sổ».
 - PLAY-STOPPER: 1 (iPad, known kpanel family, khdlg variant) → FOR MAIN 199 08:24Z; fix review/e-kpanel-fix-rv197c 9ecf9ab0 pending.
 
+## PHASE 2 (in flight, 11:06Z) — kpanel fix LIVE 9ecf9ab0 (= likely FINAL sha; re-check `git ls-remote origin main` at 12:00Z)
+| life | device | buổi | reload+«Tiếp tục» | no way out | empty «Chọn sổ» (C7) | stuck | page errors |
+|---|---|---|---|---|---|---|---|
+| fin-ipad-53 cnv | iPad | 110 DONE | 2 | 0 | 0 | 0 | 0 |
+| kpf-ipad-51 nc | iPad | 56 (running) | 1 | 0 | 0 | 0 | 0 |
+| kpf-ipad-52 nc | iPad | 68 (running) | 1 | 0 | 0 | 0 | 0 |
+| fin-fold-55 nc | Fold | 51 (running) | 1 | 0 | 0 | 0 | 0 |
+Baseline on fa41179e (no fix): kpb-ipad-41/42/43 = 96/90/146 buổi, no way out 0 (the fault is rare; one hit in ~1100 iPad buổi on c73c7c5d).
+Offline: flight-offline.js on 9ecf9ab0 Fold → «Tải hết» ran 4 min (stopped at headless quota «Máy hết chỗ · ~910 MB», test-env limit), then the renderer CRASHED in its own online-play phase («Target crashed», 5 other Chromiums on the box) → re-run ALONE owed. Earlier dry run on c73c7c5d: PASS SW controls the page · PASS offline reload boots to the title · PASS the online save loads offline (its built-in bot is JS-click and stalls at buổi 0 → not a game finding).
+
+## HANDOVER (11:06Z, ctx 33 % ≥ START_CTX 5 % + 25 %) — for the successor Foreman B opens
+- Container-local run kit (gone with this container): harness = worktree of review/b-ps-punish d926ef6a (dev/test/robot-rt.js) + LIVE dev/build/*.js copied in (for slotDec) + local env RT_RELOAD_EVERY (one-line patch on the RT_TEST_RELOAD condition: `R.buoi >= (R._rlNext || +RT_TEST_RELOAD) && (!R._rlT || RT_RELOAD_EVERY)`, push `R._rlNext = R.buoi + every`). Serve a build: `bash dev/test/rt-serve-build.sh <sha> <port>`; run: `RT_PIN=0 RT_TEST_RELOAD=50 RT_RELOAD_EVERY=50 node dev/test/robot-rt.js http://127.0.0.1:<port>/index.html <out> dev=fold|ipad origin=nc|cnv|tt seed=<n> life=<id> pin=0 stuckMin=6 resume=1 slice=110` in a `until …; do sleep 5; done` loop. Origin tt often ends «Ban hoa» at buổi 1 (tú nữ selection) → use nc (consort) / cnv (maid).
+- OWED by 14:30Z on the FINAL sha: (1) one short life per device (100+ buổi, reload + «Tiếp tục») — if this seat is gone, a fresh run of the above on Fold + iPad; check no empty «Chọn sổ» after «Tiếp tục» (Foreman F fix review/f-chonso-rv ef549e03 may land); (2) offline: `GAME_ROOT=/home/user/wt/build-<sha> node dev/test/flight-offline.js dev=fold|ipadAir min=4 pre=4 buoi=20 out=<dir>` ALONE on the box (it crashed with 5 lives running); judge on its PASS lines (SW controls · offline boot · save loads offline · offline buổi); (3) final lines «FOR MAIN 200» + Foreman B ROOT 4.
+
 ### BUG candidates (after flight)
 - C1 (06:2xZ, pun-ipad-16, iPad, LIVE c73c7c5d, tú nữ y1 tháng 3): «Đông sở» stage (div.dlg.kpsc.kstage): real tap on hand card «Trò chuyện với Tú nữ Chân Vân Tịch · Tốn 1 khắc» did not lift (2 s); robot saw no button 62 s, then recovered by taps. Shot (iPad): hand cards shown, «Sang buổi» live. Machine load avg >20 (6 lives on 4 cores) → likely timing; same family as kstg-pick-recover / «two-tap plaque» lines (B-PS-LIFEEND, KK79). Not a play-stopper (way out existed).
 - C2 (cons-fold-13 / cons-ipad-14): «late button» «Vào cung ngay» 11.7–14.2 s after #klife opened; «Trâm ngọc bích» 10.5 s after #kmrew. Load avg ~17 on 4 cores → most likely machine load, re-check on the 12:00Z short lives (1–2 lives at a time).
