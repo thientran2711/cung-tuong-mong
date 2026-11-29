@@ -1,6 +1,6 @@
 // review/luxury (D17) screenshots: node dev/test/luxury-shots.js <index.html> <outdir> [WxH,WxH…]
 // 1 Hành sự with "Thỉnh an Thái hậu" when she is dressed too lavishly for a frugal Thái hậu (card Kèm line names Xa xỉ + Đức)
-// 2 Hội phối đồ: báo đề (row Xa xỉ range) · 3 the dress board (header "Xa xỉ N") · 4 Ý chỉ tiết kiệm event card
+// (2 báo đề / 3 dress board: contest removed 28/11 (owner), dress-contest-off.js) · 4 Ý chỉ tiết kiệm event card
 const {chromium}=require('playwright');const fs=require('fs');
 const [,,GAME,OUT,SZ]=process.argv;fs.mkdirSync(OUT,{recursive:true});
 (async()=>{const b=await chromium.launch({args:['--disable-dev-shm-usage','--disable-gpu']});const errs=[];
@@ -20,11 +20,8 @@ const [,,GAME,OUT,SZ]=process.argv;fs.mkdirSync(OUT,{recursive:true});
   if(rc)await pg.screenshot({path:`${OUT}/1-thinhan-${s}.jpg`,type:'jpeg',quality:70,clip:rc});else console.log('no card');
   await pg.evaluate(()=>{const w=document.getElementById('lxsheet');if(w)w.remove()});
   await pg.evaluate(()=>{const m=document.getElementById('modal');if(m)m.hidden=true});
-  await pg.evaluate(()=>{Q.length=0;tsDressAnnounce();render()});await pg.waitForTimeout(1500);
-  const ann=await pg.evaluate(()=>(document.getElementById('modal')||{}).innerText||'');await pg.evaluate(()=>document.querySelectorAll('.kmhint').forEach(h=>{const o=h.parentElement;if(o&&o!==document.body)o.remove()}));await pg.screenshot({path:`${OUT}/2-announce-${s}.jpg`,type:'jpeg',quality:60});
-  await pg.evaluate(()=>{const m=document.getElementById('modal');if(m)m.hidden=true;Q.length=0;["vongngoc","tuithom","luahang","vongvang"].forEach(k=>S.inv.push({k}));tsDressGame("thanh",()=>{})});await pg.waitForTimeout(1500);
-  await pg.evaluate(()=>{const b=document.querySelector('[data-tsi]');if(b)b.click()});await pg.waitForTimeout(500);await pg.evaluate(()=>{const b=document.querySelector('[data-tsact="on"]');if(b)b.click()});await pg.waitForTimeout(500);
-  const board=await pg.evaluate(()=>{const d=document.getElementById('kg82');return d?d.innerText.replace(/\s+/g,' ').slice(0,300):''});await pg.evaluate(()=>document.querySelectorAll('.kmhint').forEach(h=>{const o=h.parentElement;if(o&&o!==document.body)o.remove()}));await pg.screenshot({path:`${OUT}/3-board-${s}.jpg`,type:'jpeg',quality:60});
+  /* shots 2 (báo đề) and 3 (dress board): contest removed 28/11 (owner), dress-contest-off.js */
+  const ann='',board='';
   await pg.evaluate(()=>{try{kg82Close()}catch(e){}Q.length=0;const C=[S].concat(liveRivals(true));C.forEach(p=>p.luxRep=8);S.luxEdict=null;const pp=BAL.lux.edictP;BAL.lux.edictP=100;luxEdictTry();BAL.lux.edictP=pp;render()});await pg.waitForTimeout(1500);
   const ed=await pg.evaluate(()=>(document.getElementById('modal')||{}).innerText||'');await pg.evaluate(()=>document.querySelectorAll('.kmhint').forEach(h=>{const o=h.parentElement;if(o&&o!==document.body)o.remove()}));await pg.screenshot({path:`${OUT}/4-edict-${s}.jpg`,type:'jpeg',quality:60});
   console.log(s,JSON.stringify({card,ann:ann.replace(/\s+/g,' ').slice(0,500),board,ed:ed.replace(/\s+/g,' ').slice(0,400)}));await pg.close()}

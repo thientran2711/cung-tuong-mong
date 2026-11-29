@@ -445,13 +445,9 @@ ptReg("ask",a=>{const m=S.maid;if(!m){return{ok:null}}const SK={bac:a.a.bac,sup:
    return Object.assign({},o,{j67:j},why?{lock:true,j67:why,go:()=>{}}:{go:()=>{ptSend({who:id,nm:ag.name,kind:"vlbuy",place:typeof J95OUT_!=="undefined"?J95OUT_:null,a:{k,pr:vlOutPrice(k),sid:ag.sid!=null?ag.sid:null},lbl:`lén ra ngoài cung mua ${itm(k).n}`});if(ptRow("vlbuy").o)spend(ptRow("vlbuy").o)}})})}catch(e){ptErr("vlout",e)}return d}}catch(e){ptErr("vlout wire",e)}})();
 ptReg("vlbuy",a=>{const ag=vlAgent(S);const k=a.a.k;if(!ag){apply({bac:a.a.pr});log("Người được sai mua mạng không trở về; bạc hoàn lại rương.");return{ok:null}}
  apply({bac:a.a.pr});/* the bạc was paid at the order: vlBuyOut pays it again, net once */const r=vlBuyOut(S,k);if(r)log(r);return{ok:!/lộ ra/.test(r||""),t:`${ag.name} mua mạng ngoài cung trở về`}});
-/* ---- 14. Sai tai mắt dò bên chủ hội (jmkt tsMkScoutOpts): her runner goes (a real person), bạc at the order, the answer at due ---- */
-(function(){try{if(typeof tsMkScoutOpts!=="function")return;const t0=tsMkScoutOpts;tsMkScoutOpts=function(th,mo){const L=t0.apply(this,arguments);try{if(!ptOn()||PT.landing||!Array.isArray(L))return L;
-  return L.map(o=>{if(!o||o.n!=="Sai tai mắt dò bên chủ hội"||o.tsDis)return o;const r=ptRunner();if(!r)return Object.assign({},o,{lock:true,x:ptNoRunner(),go:()=>{}});const B=BAL.toil.taste.scout;
-   return Object.assign({},o,{x:ptX("mktspy",o.x),go:()=>{apply({bac:-B.spy.cost});ptSend({who:ptPid(r),nm:r.name,kind:"mktspy",place:"cnh",a:{th,m:mo,o:tsMkSpyO(),sid:r.sid!=null?r.sid:null},lbl:"đi dò bên chủ hội"});if(ptRow("mktspy").o)spend(ptRow("mktspy").o)}})})}catch(e){ptErr("tsMkScout",e);return L}}}catch(e){ptErr("mkt wire",e)}})();
-ptReg("mktspy",a=>{const p=ptPerson(a.a);const nm=p?p.name:"Tai mắt";const w=tsMkWant(a.a.th,a.a.m);
- if(roll(a.a.o)){tsMkLearn(w,{tone:1,bold:1});log(`${nm}: đề ${TS_THEME[a.a.th].n} chuộng ${tsMkWantTxt(w,{tone:1,bold:1})}.`);return{ok:true,t:`${nm} dò bên chủ hội trở về`}}
- log(`${nm} về tay không.`);return{ok:false,t:`${nm} dò bên chủ hội trở về`}});
+/* ---- 14. Sai tai mắt dò bên chủ hội: REMOVED with the Hội phối đồ (owner 28/11 ~19:02Z). An old save's runner still on the road comes home
+   (a real person, law 6c) with nothing to tell: the đề no longer exists — no word about it. ---- */
+ptReg("mktspy",a=>{const p=ptPerson(a&&a.a||{});const nm=p?p.name:"Tai mắt";return{ok:false,t:`${nm} trở về`}});
 /* ---- 15. SUMMONS (ruling (a)): asking a person to come is a send. The messenger goes, the person called is away from his post for the walk,
    she gets him at the due khắc (the work then runs as before, already paid). Truyền thái y (j13) · Mời thái y bắt mạch (jthaiy) · Truyền họa sư / nhạc sư (jroute) ---- */
 function ptDocId(){try{const c=S.court&&S.court.ty;if(c)return typeof ledgerId==="function"?ledgerId(c)||"ty":"ty"}catch(e){}return"ty"}

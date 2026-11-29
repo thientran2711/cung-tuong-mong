@@ -1,7 +1,7 @@
 /* ================= jmkt: MAKEUP THEME + PER-PERSON MAKEUP TASTE (review/makeup-theme) =================
    Owner 17/11 03:32Z "Làm luôn" (OD:L1514), 03:35Z tone words off (OD:L1515), 03:38Z bold makeup is not negative, overdoing = phô trương
    (OD:L1516), 05:03Z/05:16Z final names (OD:L1553-1554); Foreman B STATUS 17/11 03:33Z / 03:35Z / 03:38Z / 05:09Z.
-   (1) Hội phối đồ (jts.js): every đề has a HIDDEN makeup want (tone đào cam / hồng tím, and whether it wants Kiểu cầu kỳ + at least Kiều diễm).
+   (1) [REMOVED 28/11 ~19:02Z with the contest, owner order; history only] Hội phối đồ (jts.js): every đề has a HIDDEN makeup want (tone đào cam / hồng tím, and whether it wants Kiểu cầu kỳ + at least Kiều diễm).
        She finds it out through the existing roads: her trusted ma ma (wdMama, e.g. Tống ma ma), her Tai mắt, a consort who likes her
        (hỏi người), past contests (the result names the want; remembered) and the đề's own colours + the season (shown in the notice).
        On the day she sits at the mirror before presenting (the ONE morning mirror, jtoil, in the ONE kit mini-game frame); the look is scored
@@ -20,24 +20,13 @@ Object.assign(BAL.toil,{
  /* a big occasion (F ≥ F) wants at least Kiều diễm: a face of these levels is under the occasion (thiện cảm n), except for hosts of these kinds */
  underOcc:{F:2,lv:["moc","vung","vua"],n:-1,skip:["frugal","jealous"]},
  taste:{
-  /* the hidden want of each đề (jts TS_THEME): tone "w" đào cam / "c" hồng tím / "mua" = by the season of the contest month; bold = Kiểu cầu kỳ + ≥ Kiều diễm */
-  theme:{thanh:{tone:"c",bold:0},phu:{tone:"w",bold:1},huong:{tone:"mua",bold:1},xuan:{tone:"w",bold:0},co:{tone:"mua",bold:0}},
-  /* "mua" đề: the tone follows the game's own season of the contest month (j1 SEASON): spring + summer warm, autumn + winter cool */
-  season:{"Xuân":"w","Hạ":"w","Thu":"c","Đông":"c"},
-  /* contest points of the makeup (× w, added to the contest total; the dress gives raw 0..10 × 4): tone right / wrong, preset group right / wrong,
-     the level itself = its beauty points BAL.toil.lv[level].dep − BAL.toil.lvBase (makeup-lux: one number per level), a bare face = moc,
-     and a bold đề that got less than Kiều diễm */
-  pts:{toneOk:2,toneBad:-1,boldOk:1,boldBad:-1,moc:-3,needLv:-1},w:1.5,
   /* each person's liked tone: hash share < like[0] → đào cam, < like[1] → hồng tím, else none; react = thiện cảm when the tone is liked / disliked */
   like:[.4,.8],react:[1,-1],
   /* makeup-lux: each consort's liked LEVEL — by nết first (the first trait listed here wins), else hash share < lvLike[i] → TOIL_LVS[i+2]
      (Đoan trang / Kiều diễm / Khuynh thành), else none. react: her level = lvReact[0]; two or more steps away (Vụng về counts as below Đoan trang) = lvReact[1] */
   lvTrait:{"Khiêm nhường":"vua","Ân cần":"vua","Kín đáo":"vua","Kiêu ngạo":"tuyet","Tham vọng":"tuyet"},
-  lvLike:[.25,.5,.75],lvReact:[1,-1],
-  /* scouting the want (odds in the kit ladder): ma ma = o0 + Lòng × loyal; Tai mắt = o0 + Tai mắt × kMat +; cost = Bạc; Tâm cơ × tamco; hỏi người = o0 + thiện cảm × aff + Tâm cơ × tamco */
-  scout:{mama:{cost:10,o0:55,loyal:.4},spy:{cost:15,o0:30,kMat:6,tamco:.2,need:1},ask:{o0:40,aff:.4,tamco:.2}},
-  /* a rival knows the want: k0 + Tâm cơ × tamco + Tài × tai + Đức × duc + Tai mắt × mat + trait, capped */
-  npc:{k0:.1,tamco:.005,tai:.002,duc:.001,mat:.03,cap:.85,trait:{"Tham vọng":.1,"Kiêu ngạo":-.1,"Hiền lành":-.05}}}});
+  lvLike:[.25,.5,.75],lvReact:[1,-1]
+}});
 /* player words (VANPHONG §1 makeup table): the two hidden tones, as the swatches show them */
 const TOIL_TONE={w:"tông đào cam",c:"tông hồng tím"};
 try{LIKES.mk=["son phấn "+TOIL_TONE.w,"son phấn "+TOIL_TONE.c];LIKEN.mk="Son phấn"}catch(e){}
@@ -83,8 +72,7 @@ function toilLvTasteLearn(host){try{if(toilLvTasteKnown(host))return;const t=toi
 function toilLvTasteN(p,host){if(!host||host===p)return 0;const rec=p===S?toilToday(S):toilFriendRec(p)||toilNpc(p);if(!rec||!rec.makeup)return 0;const mk=toilMk(rec);
  const like=toilLvTasteOf(host);if(!like)return 0;const B=BAL.toil.taste;const d=Math.abs(TOIL_LVS.indexOf(mk)-TOIL_LVS.indexOf(like));return d===0?B.lvReact[0]:d>=2?B.lvReact[1]:0}
 /* the note under the colour swatches: the đề's want (contest sitting) and the tastes she already knows */
-function toilTasteNote(){try{const L=[];const h=TOIL.st&&TOIL.st.hoi;if(h){const T=TS_THEME[h.th],w=h.want,k=mktKnow().th[h.key]||{};
-   L.push(`Đề ${T.n}: ${k.tone?"son phấn "+TOIL_TONE[w.tone]:"chưa rõ đề chuộng son phấn nào"}${k.bold?`, ${w.bold?TOIL_STY.diem+" và dung nhan "+toilMkW("dep")+" trở lên":TOIL_STY.dep}`:""}.`)}
+function toilTasteNote(){try{const L=[];
   const K=[];for(const host of ["th","emp",typeof queenP==="function"&&queenP()!==S?queenP():null].filter(Boolean)){if(toilTasteKnown(host)){const t=toilTasteOf(host);if(t)K.push(`${toilWho(host)} ưa ${TOIL_TONE[t]}`)}
    if(toilLvTasteKnown(host)){const t=toilLvTasteOf(host);if(t)K.push(`${toilWho(host)} ưa dung nhan ${toilMkW(t)}`)}}
   if(K.length)L.push(`Đã biết: ${K.join(" · ")}.`);return L.length?" "+L.join(" "):""}catch(e){return""}}
@@ -122,51 +110,5 @@ const TOIL_TONE_SAY={like:{th:"“Sắc son hôm nay hợp mắt ai gia.”",hh:
  dis:{th:"“Sắc son này ai gia không ưa.”",hh:"“Màu son này chẳng hợp mắt bổn cung.”",emp:"“Sắc son ấy, trẫm không quen mắt.”",rival:"“Màu son ấy… chẳng hợp lắm nhỉ.”"}};
 (function(){if(typeof toilSay!=="function")return;const s0=toilSay;toilSay=function(k,ctx){try{if(ctx&&ctx.tone&&TOIL_TONE_SAY[ctx.tone]){const w=/^th-/.test(k)?"th":/^hh-/.test(k)?"hh":/^emp-/.test(k)?"emp":"rival";return TOIL_TONE_SAY[ctx.tone][w]}}catch(e){}return s0.apply(this,arguments)}})();
 
-/* ---------- Hội phối đồ: the đề's hidden makeup want ---------- */
-function tsMkSeason(m){return SEASON[(((m|0)||1)-1)%12]}/* the game's season of month m (j1 SEASON; reviewer r1: the old 4–9 "xuân" split contradicted the calendar) */
-function tsMkWant(th,m){const T=BAL.toil.taste.theme[th]||BAL.toil.taste.theme.thanh;const tone=T.tone==="mua"?BAL.toil.taste.season[tsMkSeason(m)]:T.tone;return{tone,bold:!!T.bold,key:th+":"+tone}}
-function tsMkKnown(w){return mktKnow().th[w.key]||{}}
-function tsMkLearn(w,what){const K=mktKnow().th;K[w.key]=Object.assign({},K[w.key]||{},what);try{kitKnow({key:"mkt:"+w.key,text:`Ngươi biết được: đề thi ${w.th&&typeof TS_THEME!=="undefined"&&TS_THEME[w.th]?TS_THEME[w.th].n+" ":""}chuộng ${tsMkWantTxt(w,K[w.key])}.`})}catch(e){}/* KNOW-NOTICE */return K[w.key]}
-function tsMkWantTxt(w,k){k=k||{tone:1,bold:1};const L=[];if(k.tone)L.push(`son phấn ${TOIL_TONE[w.tone]}`);if(k.bold)L.push(w.bold?`${TOIL_STY.diem}, dung nhan ${toilMkW("dep")} trở lên`:TOIL_STY.dep);return L.join(", ")}
-/* the notice row: what she knows of the want, and the roads to learn it */
-function tsMkRow(th,m){const w=tsMkWant(th,m),k=tsMkKnown(w);return["Son phấn",k.tone&&k.bold?`đề chuộng ${tsMkWantTxt(w,k)}`:k.tone||k.bold?`đề chuộng ${tsMkWantTxt(w,k)}; còn lại chưa rõ`:`chưa rõ: hỏi ma ma, sai tai mắt, hỏi người từng dự, hay đoán theo sắc của đề và mùa ${tsMkSeason(m).toLowerCase()}`,k.tone&&k.bold?"g":"n"]}
-/* the three asking roads (tsOpt, odds in the ladder; a miss teaches nothing, never a wrong answer) */
-/* the odds of «Sai tai mắt dò bên chủ hội» (one formula: the card and the parallel-time landing, jptime) */
-function tsMkSpyO(){const B=BAL.toil.taste.scout;return B.spy.o0+eyes(S)*B.spy.kMat+(S.tamco||0)*B.spy.tamco}
-function tsMkScoutOpts(th,m){const w=tsMkWant(th,m),k=tsMkKnown(w);if(k.tone&&k.bold)return[];const B=BAL.toil.taste.scout;const L=[];const all={tone:1,bold:1};
- const got=(who,what)=>{tsMkLearn(w,what);log(`${who}: đề ${TS_THEME[th].n} chuộng ${tsMkWantTxt(w,what)}.`)};
- let mm=null;try{mm=wdMama(S)}catch(e){}
- if(mm){const o=B.mama.o0+(mm.loyal||0)*B.mama.loyal;L.push(tsOpt({n:`Hỏi ${mm.name}`,odds:o,need:[tsNeedBac(B.mama.cost)],duoc:["biết đề chuộng son phấn nào, kiểu nào"],kem:[`Bạc -${B.mama.cost} (lễ tạ)`],
-  go:()=>{apply({bac:-B.mama.cost});if(roll(o))got(mm.name,all);else log(`${mm.name} lắc đầu: năm nay chưa nghe ngóng được.`)}}))}
- {const o=tsMkSpyO();L.push(tsOpt({n:"Sai tai mắt dò bên chủ hội",odds:o,need:[tsNeedBac(B.spy.cost),{t:`Tai mắt ≥${B.spy.need} (có ${S.mat||0})`,ok:eyes(S)>=B.spy.need}],duoc:["biết đề chuộng son phấn nào, kiểu nào"],kem:[`Bạc -${B.spy.cost}`],
-  go:()=>{apply({bac:-B.spy.cost});if(roll(o))got("Tai mắt báo",all);else log("Tai mắt về tay không.")}}))}
- {let f=null;try{f=liveRivals(true).filter(v=>!v.out&&aff(v,S)>=netTh(v,"than")).sort((a,b)=>aff(b,S)-aff(a,S))[0]}catch(e){}
-  if(f){const o=B.ask.o0+aff(f,S)*B.ask.aff+(S.tamco||0)*B.ask.tamco;L.push(tsOpt({n:`Hỏi ${f.name} (từng dự hội)`,odds:o,need:[{t:`nàng thân với ngươi (${kitNeed(aff(f,S),netTh(f,"than"))})`,ok:aff(f,S)>=netTh(f,"than")}],duoc:["biết đề chuộng son phấn tông nào"],
-   go:()=>{if(roll(o))got(f.name,{tone:1});else log(`${f.name} cũng không nhớ rõ.`)}}))}}
- return L}
-/* a rival's contest face: does she know the want (her own scouting), then the same sitting as every NPC (toilNpcPlay, festival allowance, her rank) */
-function tsMkNpcKnow(v){const N=BAL.toil.taste.npc;let p=N.k0+(v.tamco||0)*N.tamco+(v.tai||0)*N.tai+(v.duc||0)*N.duc+eyes(v)*N.mat;try{for(const t of traitsOf(v))p+=N.trait[t]||0}catch(e){}return Math.max(0,Math.min(N.cap,p))}
-function tsMkNpc(v,w,cid){if(v&&v.coop){const r=toilFriendRec(v);if(r&&r.makeup)return r}
- const h=mktH(wdKey(v)+":"+(v.name||"")+":hoi:"+cid);const knows=mktR(h+":k")<tsMkNpcKnow(v);
- const bold=knows?w.bold:mktR(h+":b")<BAL.toil.play.diemPre,tone=knows?w.tone:(mktR(h+":t")<.5?"w":"c");
- const L=TOIL_PRE.filter(x=>(x[2]==="diem")===bold&&(x[3]==="warm"?"w":"c")===tone);const col=Object.assign({},(L.length?L:TOIL_PRE)[h%(L.length||TOIL_PRE.length)][4]);if(bold)col.want="diem";
- const sk=toilNpcSk(v);/* the one NPC skill (jtoil) */
- const HD=typeof hdNpc==="function"?hdNpc(v,h,sk):null;const R=toilNpcPlay(sk,h,col,bold?"diem":"","fit",["fest"],v.rank,HD?HD.q:null);return Object.assign({makeup:true,score:R.score,look:R.look,col,knows},HD?{hd:HD}:{})}
-/* the makeup points of one entrant (rec = a toilette record) against the want; returns {pts, add (to the total), mk, tone, bold} */
-function tsMkPts(rec,w){const P=BAL.toil.taste.pts;let s=0;const mk=toilMk(rec);const o={mk,tone:"",bold:false};
- if(!rec||!rec.makeup)s=P.moc;else{s=toilLv(mk).dep-BAL.toil.lvBase;if(mk!=="vung"){const t=toilToneOf(rec.col);o.tone=t;s+=t===w.tone?P.toneOk:(t==="w"||t==="c")?P.toneBad:0;
-  o.bold=!!(rec.col&&rec.col.want==="diem");s+=o.bold===w.bold?P.boldOk:P.boldBad;if(w.bold&&mk==="vua")s+=P.needLv}}
- o.pts=s;o.add=Math.round(s*BAL.toil.taste.w);return o}
-/* her sitting before presenting: the ONE morning mirror (jtoil colour pick → three hồi → reveal), judged as a festival; the bot sits from skill */
-function tsMkSit(th,m,done){const w=tsMkWant(th,m);if(toilToday(S)){done();return}const occ=[{k:"fest",n:`Hội phối đồ · ${TS_THEME[th].n}`,F:2}];
- if(tsBot()||typeof kg82Open!=="function"){const d=toilDress(S,2),sk=toilSkill(),col=toilColFix(S.toilette&&S.toilette.col);const h0=mktH(String(S.name||"")+":hoi:"+toilWk()),HD=typeof hdNpc==="function"?hdNpc(S,h0,sk.sk):null;const R=toilNpcPlay(sk.sk,h0,col,col.want||"",d.style,["fest"],S.rank,HD?HD.q:null);
-  S.toilette={day:toilWk()*10,wk:toilWk(),score:R.score,makeup:true,style:d.style,dv:d.v,F:2,occ:["fest"],look:R.look,slip:R.slip,parts:R.parts,col,auto:1};if(HD)S.toilette.hd=HD;setTimeout(done,0);return}
- KG82.ctx="hoc";const d=kg82Open({art:"Điểm trang",title:`Trước gương đồng · ${TS_THEME[th].n}`,how:`Trước khi ra mắt: chọn son phấn hợp đề, rồi kẻ mày, đánh phấn, chấm son, dán hoa điền nếu có. Không có đường chỉ: tay vụng thì mặt vụng.`});
- if(!d){setTimeout(done,0);return}["chai-bg","chai-brow","chai-puff","chai-rouge"].forEach(n=>{try{kg82Img(n)}catch(e){}});try{KIT_VEIL.load()}catch(e){}
- TOIL.st={occ,F:2,parts:{},dv:null,start:wdCur(S),hoi:{th,want:w,key:w.key}};TOIL.after=done;try{toilMkPre()}catch(e){}try{toilBackX()}catch(e){}toilHUD({score:"–",round:"2/4",time:"không hạn"});toilColUI()}
-/* leaving the mirror any way (Đã hiểu after the reveal, ✕, Esc) hands the contest back: exactly once */
-(function(){if(typeof kg82Close!=="function")return;const c0=kg82Close;kg82Close=function(){const a=TOIL.after;TOIL.after=null;const r=c0.apply(this,arguments);if(a)setTimeout(a,0);return r}})();
-/* contest end: the want is told to everyone present (she remembers it for this đề and season: past contests) */
-function tsMkLine(mine,w,th){const T=TS_THEME[th];const L=[];if(mine&&mine.mk){const x=mine.mk;L.push(`Dung nhan ${toilMkW(x.mk)}${x.tone==="w"||x.tone==="c"?`, son phấn ${TOIL_TONE[x.tone]}`:""}: ${x.add>0?"điểm trang cộng "+x.add:x.add<0?"điểm trang trừ "+(-x.add):"điểm trang không thêm bớt"}.`)}
- L.push(`Đề ${T.n} năm nay chuộng ${tsMkWantTxt(w)}.`);if(mine)tsMkLearn(w,{tone:1,bold:1});return L.join(" ")}
-window.toilLvTasteOf=toilLvTasteOf;window.tsMkPts=tsMkPts;window.tsMkWant=tsMkWant;window.tsMkNpc=tsMkNpc;window.toilToneOf=toilToneOf;window.toilTasteOf=toilTasteOf;window.tsMkSit=tsMkSit;
+/* ---------- Hội phối đồ makeup want / scouting / contest mirror (tsMk*): REMOVED with the contest (owner 28/11 ~19:02Z, jts tsDressGone) ---------- */
+window.toilLvTasteOf=toilLvTasteOf;window.toilToneOf=toilToneOf;window.toilTasteOf=toilTasteOf;
