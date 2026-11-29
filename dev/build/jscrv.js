@@ -49,18 +49,35 @@ function scrvInView(e){let r=e.getBoundingClientRect();let L=Math.max(r.left,0),
   if(cs.overflowX!=="visible"||cs.overflowY!=="visible"){const q=n.getBoundingClientRect();L=Math.max(L,q.left);T=Math.max(T,q.top);R=Math.min(R,q.right);B=Math.min(B,q.bottom);if(R-L<4||B-T<4)return false}}return true}
 function scrvPend(root){const P=[];const inV=scrvInView;
  try{for(const im of root.querySelectorAll("img")){const s=im.getAttribute("src");if(!s||s.startsWith("data:")||s.startsWith("blob:"))continue;
-   if(im.complete){if(im.naturalWidth)SCRV_OK.add(scrvAbs(im.currentSrc||s));continue}if(!inV(im))continue;P.push(scrvWaitImg(im))}
+   if(im.complete){if(im.naturalWidth)SCRV_OK.add(scrvAbs(im.currentSrc||s));continue}if(scrvGaveUp(scrvAbs(im.currentSrc||s))||!inV(im))continue;P.push(scrvWaitImg(im))}
   const seen=new Set();for(const el of root.querySelectorAll("*")){if(el.id==="kveil")continue;const bg=getComputedStyle(el).backgroundImage;if(!bg||bg==="none"||bg.indexOf("url(")<0)continue;
-   SCRV_BG.lastIndex=0;let m,us=[];while((m=SCRV_BG.exec(bg)))if(!/^(data|blob):/.test(m[1]))us.push(scrvAbs(m[1]));us=us.filter(u=>!seen.has(u)&&!scrvReadyUrl(u));if(!us.length||!inV(el))continue;
+   SCRV_BG.lastIndex=0;let m,us=[];while((m=SCRV_BG.exec(bg)))if(!/^(data|blob):/.test(m[1]))us.push(scrvAbs(m[1]));us=us.filter(u=>!seen.has(u)&&!scrvGaveUp(u)&&!scrvReadyUrl(u));if(!us.length||!inV(el))continue;
    us.forEach(u=>{seen.add(u);P.push(scrvWaitUrl(u))})}}catch(e){console.error("kitScreenVeil",e)}return P}
 /* the veil element (kit: --k-card paper, --k-lab ink, display font) */
 function scrvEl(dest){let v=document.getElementById("kveil");if(!v){v=document.createElement("div");v.hidden=true;v.id="kveil";v.className="kscrv";v.setAttribute("role","status");v.setAttribute("aria-live","polite");
   v.innerHTML=`<div class="kscrv-l"></div>`;v.addEventListener("click",e=>{e.stopPropagation();e.preventDefault()},true);document.body.appendChild(v)}
  /* a veil already up keeps its line (the place line stays when the event of that place comes in under it) */
  if(v.hidden||v.classList.contains("out")){v.style.setProperty("--kscrv-word",KIT_SCRV.word+"ms");const l=v.querySelector(".kscrv-l");l.textContent=kitScrvWord(dest);l.style.animation="none";void l.offsetWidth;l.style.animation=""}
+ if(v.hidden||v.classList.contains("out")){KIT_SCRV.upAt=performance.now();scrvDog()}
  v.classList.remove("out");v.hidden=false;return v}
+/* KK83 VEIL-CAP (HAU-CUNG3 PLAYSTOP 28/11 22:01Z, iPad real-tap life, CDN stalled): the cap is counted from the moment the veil came UP, not per wait run —
+   a view change UNDER the veil (an event pushed by a timer, a motion stage, a tab render) started a new run with a fresh 10 s, so a chain of changes while the
+   pictures stalled kept the veil up with no button (> 20 s). Now: (1) a run that starts while the veil is up inherits its up-time (scrvWaitAll gets upAt);
+   (2) a watchdog fires at cap + fade + 250 ms and releases the veil whatever any promise / frame does (hold mode kitScreenVeil included);
+   (3) the pictures that hit the cap are GIVEN UP for BAL.kscrv.late ms: they no longer raise a new veil (the light / late guard hides each one until decoded —
+   a hole for a moment, never a lost picture, OD 24/11 ~10:20Z), so a dead CDN never brings the veil back on every tap. Test: dev/test/kk83-veil-cap.js */
+let SCRV_DOG=0,SCRV_CAPAT=0;const SCRV_GAVE=new Map();/* SCRV_CAPAT = last cap release: for BAL.kscrv.late ms after it the line is known dead → no new veil at all (the late guard hides undecoded pictures instead), so veils never chain 10 s + 10 s with no button between */
+/* kitDecodeCap(im[,ms]) → Promise: img.decode() capped (default BAL.kscrv.cap). Whole family (law 11, KK83 scan): code that AWAITS a picture before it builds
+   a cover / scene must never wait on a stalled fetch forever (img.decode() of a hung request never settles). Resolves true = decoded, false = failed / timed out. */
+function kitDecodeCap(im,ms){const cap=ms!=null?ms:(KIT_SCRV.cap||10000);if(!im)return Promise.resolve(false);if(!im.decode)return Promise.resolve(!!(im.complete&&im.naturalWidth));
+ return Promise.race([im.decode().then(()=>true,()=>false),new Promise(r=>setTimeout(()=>r(false),cap))])}
+function scrvGaveUp(u){const t=SCRV_GAVE.get(u);if(t==null)return false;if(performance.now()-t>(KIT_SCRV.late||30000)){SCRV_GAVE.delete(u);return false}return true}
+function scrvGive(root){try{const now=performance.now();for(const im of root.querySelectorAll("img")){const s=im.getAttribute("src");if(!s||/^(data|blob):/.test(s)||(im.complete&&im.naturalWidth))continue;SCRV_GAVE.set(scrvAbs(im.currentSrc||s),now)}
+ for(const u of SCRV_P.keys())SCRV_GAVE.set(u,now)}catch(e){}}
+function scrvDog(){clearTimeout(SCRV_DOG);const up=KIT_SCRV.upAt;SCRV_DOG=setTimeout(()=>{const v=document.getElementById("kveil");if(!v||v.hidden||v.classList.contains("out")||KIT_SCRV.upAt!==up)return;
+  KIT_SCRV.stat.dog=(KIT_SCRV.stat.dog||0)+1;SCRV_CAPAT=performance.now();SCRV_RUN=null;SCRV_HOLD=0;try{scrvGive(document.body);scrvHideLate(document.body)}catch(e){}scrvKeyNow();scrvReveal()},KIT_SCRV.cap+KIT_SCRV.fade+250)}
 let SCRV_RUN=null;
-function scrvReveal(){const v=document.getElementById("kveil");if(!v||v.hidden||v.classList.contains("out"))return;v.classList.add("out");setTimeout(()=>{if(v.classList.contains("out")){v.hidden=true;v.classList.remove("out")}},KIT_SCRV.fade+20)}
+function scrvReveal(){const v=document.getElementById("kveil");if(!v||v.hidden||v.classList.contains("out"))return;clearTimeout(SCRV_DOG);KIT_SCRV.upAt=0;v.classList.add("out");setTimeout(()=>{if(v.classList.contains("out")){v.hidden=true;v.classList.remove("out")}},KIT_SCRV.fade+20)}
 /* at the safety cap a picture still loading is NOT shown half-painted: it stays invisible until it is loaded AND decoded (a hole for a moment, never a stand-in).
    RV-174 FAIL-1 (LRM3): one pass + polling missed pictures attached / changed between polls → once the cap fires a LATE GUARD (MutationObserver on root:
    new nodes, <img src>, style / class changes) hides EVERY picture not yet decoded the moment it is attached or changed: an <img> → visibility hidden until
@@ -94,10 +111,11 @@ function scrvHideLate(root,light){scrvLateStop();root=root||document.body;if(lig
  const L=SCRV_LATE;const sweep=()=>{if(SCRV_LATE!==L)return;try{for(const im of document.images)if(!im.__scrvH&&!(im.complete&&im.naturalWidth))scrvLateImg(im)}catch(e){}requestAnimationFrame(sweep)};requestAnimationFrame(sweep)}
 /* wait (scan again after each wait: pictures set a frame later are caught) until all decoded or the cap */
 async function scrvWaitAll(root,t0,P){const raf=()=>new Promise(r=>requestAnimationFrame(()=>r()));
- for(let k=0;k<12;k++){const left=KIT_SCRV.cap-(performance.now()-t0);if(left<=0){scrvHideLate(root);return "cap"}
+ for(let k=0;k<12;k++){const left=KIT_SCRV.cap-(performance.now()-Math.min(t0,KIT_SCRV.upAt||t0));if(left<=0){SCRV_CAPAT=performance.now();scrvGive(root);scrvHideLate(root);return "cap"}
   await Promise.race([Promise.all(P),new Promise(r=>setTimeout(r,left))]);await raf();P=scrvPend(root);if(!P.length){/* settle: portraits / figures some views set a few frames later */await new Promise(r=>setTimeout(r,90));P=scrvPend(root);if(!P.length)return "ok"}}return "loop"}
 function kitScreenVeilUntil(root,dest){root=root||document.body;KIT_SCRV.stat.n++;const P=scrvPend(root);
  if(!P.length){if(!SCRV_RUN)scrvReveal();scrvPrefetch();return Promise.resolve(false)}
+ if(SCRV_CAPAT&&!SCRV_RUN&&performance.now()-SCRV_CAPAT<(KIT_SCRV.late||30000)){KIT_SCRV.stat.noveil=(KIT_SCRV.stat.noveil||0)+1;scrvGive(root);scrvHideLate(root);return Promise.resolve(false)}/* KK83: line dead since the last cap → holes, not a new veil */
  const t0=performance.now();scrvEl(dest);KIT_SCRV.stat.veiled++;(KIT_SCRV.stat.log=KIT_SCRV.stat.log||[]).push(dest);if(KIT_SCRV.stat.log.length>40)KIT_SCRV.stat.log.shift();const run={t0};SCRV_RUN=run;
  return scrvWaitAll(root,t0,P).then(why=>{if(SCRV_RUN!==run)return true;SCRV_RUN=null;const ms=Math.round(performance.now()-t0);KIT_SCRV.stat.ms.push(ms);KIT_SCRV.stat.last={dest,word:kitScrvWord(dest),ms,why,n:P.length};scrvReveal();if(why!=="cap"&&KIT_SCRV.after)scrvHideLate(root,1);scrvPrefetch();return true})}
 /* 97.7 IDLE PREFETCH (MAIN 118, 24/11): once a view is settled, the room pictures of the places one walk away (nearest KIT_SCRV.pre,
@@ -106,7 +124,7 @@ let SCRV_PRE_T=0;
 function scrvPrefetch(){clearTimeout(SCRV_PRE_T);SCRV_PRE_T=setTimeout(()=>{try{if(!KIT_SCRV.pre||typeof S==="undefined"||!S||S.dead||typeof places!=="function"||typeof SCIMG!=="object")return;
   const here=S.place;const L=places().map(p=>p.k).concat(["home"]).filter(k=>k&&k!==here).map(k=>{let t=99;try{t=travel(here,k)}catch(e){}return [k,t]})
    .filter(([k,t])=>{try{return typeof walkOk!=="function"||walkOk(t)}catch(e){return true}}).sort((a,b)=>a[1]-b[1]).slice(0,KIT_SCRV.pre);
-  const U=[...new Set(L.map(([k])=>{try{const f=SCIMG[placeOf(k).sc];return f?scrvAbs(IMG_BASE+"img/"+f+".webp"):""}catch(e){return ""}}).filter(u=>u&&!SCRV_OK.has(u)))];
+  const U=[...new Set(L.map(([k])=>{try{const f=SCIMG[placeOf(k).sc];return f?scrvAbs("img/"+f+".webp"):""/* FLIGHT-OFFLINE A3: no IMG_BASE+ here — assemble.py already turns the quoted "img/" into the CDN base; IMG_BASE+ doubled it («https://cdn/https://cdn/img/…» 404, every neighbour-room prefetch lost, offline each miss walked the SW cache) */}catch(e){return ""}}).filter(u=>u&&!SCRV_OK.has(u)))];
   const idle=window.requestIdleCallback||(f=>setTimeout(f,200));const next=()=>{if(SCRV_RUN||!U.length)return;const u=U.shift();idle(()=>scrvWaitUrl(u).then(next),{timeout:4000})};next();KIT_SCRV.stat.pre=(KIT_SCRV.stat.pre||0)+U.length}catch(e){}},1500)}
 /* veil at once (before building a new view); kitScreenVeilDone() = reveal as soon as the built view's pictures are decoded */
 function kitScreenVeil(dest){SCRV_HOLD=1;scrvEl(dest);SCRV_RUN={t0:performance.now(),hold:1}}

@@ -108,7 +108,8 @@ function selxFree(){const Z=S.selx2;if(selxEvening())return selxEve();const H=se
  H.filter(v=>selxMet(v)).slice(0,BAL.selx.menuN).forEach(v=>o.push(selxO(`Trò chuyện với ${v.name}`,()=>{const b=rsnap();selxSpend(T);relAdd(S,v,BAL.selx.fx.s);selxRes("Trò chuyện",b,`Ngươi ngồi nói chuyện với ${v.name} một lúc; hai người thân hơn.`);selxFree()},{x:selxX(T,`${v.name} thân với ngươi hơn`)})));
  if(Z.days!==3)[...BAL.selx.lodge.so.map(s=>s[0]),BAL.selx.lodge.sanh[0]].filter(p=>p!==Z.at).forEach(p=>o.push(selxO(`Sang ${selxSo(p)}`,()=>{selxSpend(BAL.walk.near);Z.at=p;selxFree()},{x:selxX(BAL.walk.near,`tới ${selxSo(p)}, gặp người ở đó`)})));
  if(Z.days===1)selxAskOpts(o,()=>selxFree());
- o.push(selxO("Nghỉ một lát",()=>{const b=rsnap();selxSpend(T);S.suc=cl((S.suc||0)+BAL.selx.rest,0,sucCap(S));selxRes("Nghỉ",b,"Ngươi ngả lưng một lát, sức hồi lại.");selxFree()},{x:selxX(T,`Sức +${BAL.selx.rest}`)}));
+ /* PLAYSTOP-DAYQ (E-FS2 19:50Z, law 3): at full Sức the rest gives nothing — dimmed with its reason (kit Cần row), never a ticked card that does nothing */
+ o.push(kitOffIf(selxO("Nghỉ một lát",()=>{const b=rsnap();selxSpend(T);S.suc=cl((S.suc||0)+BAL.selx.rest,0,sucCap(S));selxRes("Nghỉ",b,"Ngươi ngả lưng một lát, sức hồi lại.");selxFree()},{x:selxX(T,`Sức +${BAL.selx.rest}`)}),(S.suc||0)<sucCap(S),"Sức đã đầy","khi Sức hao bớt"));
  o.push(selxO("Ngồi yên chờ tới tối",()=>{Z.kh=Math.min(Z.kh,BAL.time.khac);selxFree()},{x:selxX(0,"tới ngay buổi tối, không phải chờ")}));
  selxCard(selxSo(Z.at),`<p>${H.length?`Ở ${selxSo(Z.at)} lúc này có ${selxNmL(H)}.`:`${selxSo(Z.at)} vắng người.`}</p>`,o,selxMaMa())}
 /* greeting = the existing two-way rule (jgreet greetName: a face always, a name only if her nết and birth let her give it) */
@@ -255,9 +256,20 @@ function selxMini(){const d=mkP("kc2Sel",{});if(!d){S.selx2.mk=Object.assign(S.s
  const o=(d.o||[]).slice();const c=o.findIndex(x=>/^Cúi đầu chờ xét/.test(x.n||""));if(c>0)o.unshift(o.splice(c,1)[0]);
  Q.unshift({t:"Hoàng thượng",h:selxHead()+d.t,opts:selxBare(o),who:d.who,pid:"kc2Sel",pp:{}})}
 function selxMiniDone(raw){const Z=S.selx2;Z.mk=Object.assign(Z.mk||{},{mini:raw});Z.fav=Z.fav||{};Z.fav.E=(Z.fav.E||0)+selxMiniFav(raw);selxSpend(BAL.selx.beat.test);selxTest("H","hanhxu",selxContestRun)/* SELSCENE-13: no show here — every caller (jkc2 kc2SelPlay fin / chooseM) shows the next card once */}
+/* D-BANHOA-SOLO (law 7 + law 1): the tests every girl answers in the contest = {art, dd, hx, rdd, rhx} (selxNpcMarks t). A test already set (Z.tests) is used;
+   with draw, a test not yet set is drawn the way selxTest will draw it (same asker: dd = Thái hậu, hx = Hoàng hậu or the first royal; selxTestPick) — the odds
+   (selxOddsP, on its private generator) then judge the girls on real tests, as the result does; before this they met no test (middle mark) and the told chance
+   of «Cúi đầu chờ xét» read ≈ .48 while the true rate was ≈ .30 (dev/measure/selx-fair.js 60 lives, LIVE 8a1a71de). */
+/* the board kind every girl is judged on when she offers none (bow): her own best kind — the kind her own «Cúi đầu» mark is read on (jentry entSkipRaw) */
+function selxArtAll(){try{return entKind(entBest())}catch(e){return""}}
+function selxDaysT(art,draw){const Z=S.selx2;const RY=selxRoyals();const ask={doidap:"T",hanhxu:"H"};const T={};
+ for(const type of ["doidap","hanhxu"]){const z=Z.tests&&Z.tests[type];let e=null,k=null;
+  if(z){e=SELX_TESTS.find(x=>x.id===z.id)||null;k=z.k}else if(draw){const ry=RY.find(x=>x[0]===ask[type])||RY[0];if(ry){k=ry[0];e=selxTestPick(type,k)||null}}
+  const tok=(RY.find(x=>x[0]===k)||[])[2];T[type]={e:e?Object.assign({},e,{__k:k}):e,tok}}
+ return{art:art||"",dd:T.doidap.e,hx:T.hanhxu.e,rdd:o=>selxReactR(o,T.doidap.tok),rhx:o=>selxReactR(o,T.hanhxu.tok)}}
 /* THE CONTEST on the 3 marks (jselx selxContest, the same formula and the same royal reaction for every girl) */
 function selxContestRun(){const Z=S.selx2;const X=S.selx;const T=k=>SELX_TESTS.find(x=>x.id===(Z.tests&&Z.tests[k]&&Z.tests[k].id));const tok=k=>(selxRoyals().find(x=>x[0]===(Z.tests&&Z.tests[k]&&Z.tests[k].k))||[])[2];
- const K=k=>Z.tests&&Z.tests[k]&&Z.tests[k].k;const TK=k=>{const e=T(k);return e?Object.assign({},e,{__k:K(k)}):e};const t={art:X.art||"",dd:TK("doidap"),hx:TK("hanhxu"),rdd:o=>selxReactR(o,tok("doidap")),rhx:o=>selxReactR(o,tok("hanhxu"))};
+ const K=k=>Z.tests&&Z.tests[k]&&Z.tests[k].k;const t=selxDaysT(X.art||selxArtAll(),false)/* D-BANHOA-SOLO: ONE builder of the girls' tests, shared with the odds (jselx selxOddsP); a bow («Cúi đầu chờ xét», no board of her own) judges every girl on her best board kind, as the direct road and the odds do (law 1, ONE CORE) */;
  const L=selxRoomCap(selxContest(selxAll(),{marks:Z.mk||{},t}));const me=L.find(x=>x.v===S);X.sc=me.sc;X.kept=me.kept;X.step=me.step;X.place=me.place;
  Z.pod=L.map(x=>({id:x.v===S?"me":x.v.id,sc:x.sc,place:x.place,kept:x.kept}));Z.cut=selxCut(L);/* D-SELX-FAIR: her place / score / cut, read by the kept card + the ban hoa ending */Z.keptV=L.filter(x=>x.kept&&x.v!==S).map(x=>x.v);Z.keptIds=Z.keptV.map(v=>v.id);
  /* law 1 scan row 20: each girl's answers move HER thiện cảm with the asking royal the same way as hers (selxFav on the same reaction; the mini-game → Hoàng thượng) */

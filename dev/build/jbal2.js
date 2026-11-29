@@ -677,8 +677,8 @@ Object.assign(BAL,{led:{court:2,cnt:"now"}});
 Object.assign(BAL,{spread:{cap:2,maxWait:4,codeWait:2}});
 /* FLIGHT-DAYQ (owner 24/11 ~18:05Z (5): "Mới sáng sớm là có sự kiện tới tìm liền ngay lập tức"): the FIRST buổi of a day (right after the title card + Tuần lục + Tin trong cung)
    brings no event that has no fitting morning slot: dawnSlot = the buổi an unslotted world card moves to (1 = trưa); dawnOpt = odds (0..100) that an optional
-   j68 event is held at day start (was a hard-coded roll(50) in j68 evGate: half of them came at dawn). jdayq: poll = ms between looks while a turn / card is held; mineLook = ms after her tap inside a person view during which a NEW queued card is hers and painted on top (E96 dialog-order); stale = ms a busy motion queue with no scene on screen may hold the turn; wake = ms a card may wait in Q with nothing on screen before the safety net shows it (button-crawl-fix-5 dqWake; SANGBUOI-HELD r3 folded its r2 net into it: one net); rearm = how many more looks (x poll ms, ~3 min) the held-card painter takes while an inner gate keeps swallowing its paint (review/sangbuoi-held-fix). */
-Object.assign(BAL.spread,{dawnSlot:1,dawnOpt:100});Object.assign(BAL,{dayq:{poll:300,stale:10000,rearm:600,wake:2000,mineLook:400}});
+   j68 event is held at day start (was a hard-coded roll(50) in j68 evGate: half of them came at dawn). jdayq: poll = ms between looks while a turn / card is held; mineLook = ms after her tap inside a person view during which a NEW queued card is hers and painted on top (E96 dialog-order); ringMine = the same for the FOCUSED people ring (DAYQ-RING: her act there runs through plaque lift → «Chọn» → in-ring speech → the reaction pop, ~1–2 s): a card queued within it after her last tap in the focused ring is hers; stale = ms a busy motion queue with no scene on screen may hold the turn; wake = ms a card may wait in Q with nothing on screen before the safety net shows it (button-crawl-fix-5 dqWake; SANGBUOI-HELD r3 folded its r2 net into it: one net); rearm = how many more looks (x poll ms, ~3 min) the held-card painter takes while an inner gate keeps swallowing its paint (review/sangbuoi-held-fix). */
+Object.assign(BAL.spread,{dawnSlot:1,dawnOpt:100});Object.assign(BAL,{dayq:{poll:300,stale:10000,rearm:600,wake:2000,mineLook:400,ringMine:3000}});
 /* F10 renderer-mem (26/11), BAL.kobs = the kit's DOM observers. The «Kéo xuống» scroll cue (jksize kitScrollCues). short = a scroller under this many px gets the slim strip below it
    (was a typed 260); hyst = a scroller keeps its short/tall look until its own height moves by more than this (its own cue never flips it).
    K-CUE-FOOT (KK64, KIT §56.34): footTtl = ms the cue keeps its column's sticky-footer list; footZone = a stuck footer counts when its top is below this share of the column height. */
@@ -811,8 +811,13 @@ Object.assign(BAL,{selx:{intake:{min:3,max:5},yard:{n:12,perRound:4,kept:4},coop
  /* D-SELX-FAIR (26/11, measured dev/measure/selx-tune.js + selx-fair.js; law 1): w.duc .15 → .05 (her fresh Đức is 30 at every start while the girls are
     drawn on the consort scale, ≈ 48: at .15 that gap alone put an average player under the base rate of yard.kept / yard.n), w.tai .1 → .15 (talent counts like
     Sắc), w.mini 1.5 → 2 and w.dd / w.hx .75 → 1 (the three tests decide more than the luck, keeping the accepted ratio mini ½ · đối đáp ¼ · hành xử ¼, OD 23/11 ~23:47Z (c)); the same formula for every girl. Kept-rate «Cúi đầu» .18 → .45 · board «Giỏi» .42 → .83
-    · «Giỏi» + the valued answers .78 → .99, rising with Tài. */
- w:{sac:.15,duc:.05,tai:.15,mini:2,dd:1,hx:1,imp:.45,base:20},noise:3,placeStep:[1,0,0,-1],cap:3,npcRank:[[0,60],[1,40]],npcAge:[BAL.ageMin,3],npcMini:{base:3,lv:1.4,r:1},hoaThan:["nc","bd","pf"],hoaThanCap:4,hoaThanSac:70,
+    · «Giỏi» + the valued answers .78 → .99, rising with Tài.
+    · BANHOA-KEEP4 (28/11, owner OD 28/11 ~19:25Z «Giữ 4, chỉnh số lại đi»; laws 1/4/7): after D-BANHOA-SOLO the girls are judged on their real board level, so the
+    honest contest fell to kept .25 / .40 / .35 / .85 (cautious / speed / greedy / perfect, robot). Retune, BAL only, same formula for every girl: npcMini.base 3 → 2
+    (a girl's board mark at level 0 = 2, rising BAL npcMini.lv a level, the same steps as before) and the three tests ×1.5 (mini 3 · đối đáp 1.5 · hành xử 1.5 — the
+    accepted ratio ½ · ¼ · ¼ unchanged), so her play counts more than the drawn Sắc/Tài. Measured at the contest of the real 3 days (60 lives, true chance): .43 / .40 / .60 / 1.00
+    (LIVE feel .45 / .40 / .65 / .95). */
+ w:{sac:.15,duc:.05,tai:.15,mini:3,dd:1.5,hx:1.5,imp:.45,base:20},noise:3,placeStep:[1,0,0,-1],cap:3,npcRank:[[0,60],[1,40]],npcAge:[BAL.ageMin,3],npcMini:{base:2,lv:1.4,r:1},hoaThan:["nc","bd","pf"],hoaThanCap:4,hoaThanSac:70,
  fav:{plus:3,minus:-3,mini:[[8,4],[5,2],[0,-2]]},days:3,lodge:{n:"Dưỡng Tú viện",x:.303,y:.338,so:[["dong","Đông sở"],["tay","Tây sở"],["bac","Bắc sở"]],sanh:["sanh","Tiền sảnh"]},npcMatch:{hit:8,miss:3,none:5},
  /* THE 3 DAYS (SELSCENE-4, jselxday; OD 24/11 ~07:05Z / ~08:20Z): beat = khắc of each fixed beat (gate + roll-call, rooms, dress, the yard buổi, each test, day-3 teaching;
     yardDrama = yard khắc spent before the yard drama); lesson = the Tiền sảnh drill (k = khắc of effort kỹ / vừa / qua loa; mark 0..10 = base + duc·Đức + eff·effort ± r,
@@ -1672,7 +1677,6 @@ Object.assign(BAL,{odb:{
  jmen:{odOh:35,odO:35,odO_2:45},
  jpet:{rbGo:100},
  jroute:{odRtSeeO:80,odO:62,odO_2:55,odO_3:55,odO_4:55,odO_5:42,odO_6:85,odO_7:50,odO_8:35,odO_9:22,odO_10:14,odO_11:38,odOA:30,odO_12:35,odOT:55,odOB:45,odOM:40,odO_13:45,odO_14:50,odO_15:30,odOV:45,odOR:38,odRtMgO:62},
- jts:{rbSmart:40},
  jtsb:{odOr:30,orPer:12,orWit:12,orDanhD:6/* «Báo lên Hoàng hậu / Thái hậu» (her and an NPC victim, tsbRepO): + orPer × the ức hiếp pieces, + orWit with a trusted witness, + Danh/orDanhD (were typed 12 / 12 / 6) */,odTd:38,odTc:34,odTsbMockO:44,leakO:35 /* Thu làm tai mắt: the turned servant also sells HER news (side chance) */},
  j95:{dcPrepTell:80,dcJ95drift:15,dcJ95week:15,dcJ95weekEye:12,dcJ95weekSpy:30,dcN:35,dcJ95week_2:15,dcC:70,dcJ95intent:40,dcJ95planTH:15,dcJ95watch:35,dcJ95watch_2:35,dcJ95caught:50,dcJ95npcCatch:35},
  j95b:{dcJ95bWeek:30},
@@ -2342,19 +2346,26 @@ if(typeof ARTB85!=="undefined")Object.assign(ARTB85,BAL.artB);
    ctm-e68h), w = weight factor per past life that saw a key (×0.5, as j68), cap = keys kept per life (the store is shared by every family). */
 BAL.nr={lives:6,w:.5,cap:1500};
 /* ORDER THIN P6 (jworldc.js composed world reactions, owner OD 23/11 ~22:50Z; reports/thin.md «## API P6»): on = composed scenes live; npcMax = NPCs
-   in a seed's scope who choose a stance (the same 4 as hers, law 1); rankHi = scope "hi" from this rank (Tần) up, "lo" below; seen = draw weight of a
+   in a seed's scope who choose a stance (the same 3 tiers as hers, law 1); rankHi = scope "hi" from this rank (Tần) up, "lo" below; seen = draw weight of a
    seed met in a past life (fresh-first, on top of jnorep ×nr.w); obKeep = object traces kept; fx[tier] = what ONE gain/loss step is worth per key
-   (laws 2/3/4: seeds count steps, numbers live here; rel = thiện cảm of that person); npcCant = weight of a stance an NPC cannot pay (bạc). */
-BAL.wc={on:true,npcMax:8,rankHi:3,seen:.15,obKeep:60,npcCant:.1,
+   (laws 2/3/4: seeds count steps, numbers live here; rel = thiện cảm of that person); an NPC who cannot pay a stance's Bạc takes its twin «không dùng bạc» (jstory twinNpc, law 1 + law 2 — E-TIER-B14b, was a lower weight npcCant);
+   tier = steps per way by tier (law 2 TIERED CHOICES, owner OD 27/11 ~00:46Z: 3 ways NHẸ · VỪA · NẶNG, way i Σgain == Σloss == tier[i], Tốn and Được rise together; the seed's s/m/l picks the fx row = the size of ONE step); */
+BAL.wc={on:true,tier:[1,2,3],npcMax:8,rankHi:3,seen:.15,obKeep:60,
  fx:{s:{sung:2,danh:2,bac:20,suc:5,mat:1,th:2,hh:2,duc:2,tamco:1,an:1,rel:4},
      m:{sung:3,danh:3,bac:40,suc:8,mat:1,th:4,hh:4,duc:3,tamco:2,an:2,rel:6},
      l:{sung:5,danh:5,bac:60,suc:12,mat:2,th:6,hh:6,duc:5,tamco:3,an:3,rel:9}}};
 /* ORDER THIN P6 (j70c.js composed j70 routes): on = composed routes live; vis/need/bac = the route tiers (tell visibility, prep weeks, price — the same
-   ranges as the 51 hand-written routes); obKeep = object traces kept (S.j70.ob); law 2 (validator): vis lo0/mid1/hi2 + need s0/m1/l2 + bac 0:0/s0/m1/l2 + acc 1 = 2..3 cost points. */
-BAL.j70c={on:true,obKeep:60,vis:{lo:2,mid:5,hi:8},need:{s:2,m:3,l:4},bac:{"0":0,s:20,m:40,l:60}};
+   ranges, now read by the hand-written routes of j70.js too: every route names its tiers, nothing typed, law 4); obKeep = object traces kept (S.j70.ob);
+   tier = law 2 NHẸ · VỪA · NẶNG (owner OD 27/11 ~00:46Z; replaces in place the old «vis+need+bac+acc = 2..3 cost points» equal-value rule, law 14):
+   a route's Được = how hidden it is (tier.vis: hi NHẸ 0 · mid VỪA 1 · lo NẶNG 2) and its Tốn = tier.pts need + bac + acc; Tốn must fall in the band
+   of the SAME tier (cut: Tốn < cut[0] NHẸ · < cut[1] VỪA · else NẶNG), so cost and result rise together. «Bày mưu» (her) and every NPC plotter
+   (law 1) choose among ONE route per tier of the method (fresh-first), never the whole list. */
+BAL.j70c={on:true,obKeep:60,vis:{lo:2,mid:5,hi:8},need:{s:2,m:3,l:4},bac:{"0":0,s:20,m:40,l:60},
+ tier:{vis:{hi:0,mid:1,lo:2},pts:{need:{s:0,m:1,l:2},bac:{"0":0,s:1,m:2,l:3},acc:1},cut:[2,3]}};
 /* ORDER THIN P7 (j71c.js composed festivals): on = composed stages / complications / prizes live; fx[tier] = what ONE gain/loss step of a
-   complication stance is worth (laws 2/3/4: seeds count steps; rel = the rival's thiện cảm); obKeep = object traces kept. */
-BAL.j71c={on:true,obKeep:60,
+   complication stance is worth (laws 2/3/4: seeds count steps; rel = the rival's thiện cảm); obKeep = object traces kept;
+   tier = steps per way by tier (law 2 TIERED CHOICES, owner OD 27/11 ~00:46Z: 3 ways NHẸ · VỪA · NẶNG, way i Σgain == Σloss == tier[i], Tốn and Được rise together; the seed's s/m/l picks the fx row = the size of ONE step); */
+BAL.j71c={on:true,tier:[1,2,3],obKeep:60,
  fx:{s:{sung:2,danh:2,bac:20,suc:5,mat:1,th:2,hh:2,duc:2,tamco:1,an:1,rel:4},
      m:{sung:3,danh:3,bac:40,suc:8,mat:1,th:4,hh:4,duc:3,tamco:2,an:2,rel:6},
      l:{sung:5,danh:5,bac:60,suc:12,mat:2,th:6,hh:6,duc:5,tamco:3,an:3,rel:9}}};
@@ -2362,8 +2373,9 @@ BAL.j71c={on:true,obKeep:60,
    def for families not listed); seen = extra factor when any past life met the seed (fresh-first; e68Cands' ×nr.w per life still applies);
    cd = per-life cooldown tuần of one seed (999 = once per life); fx[tier] = what ONE gain/loss step is worth per key (laws 2/3/4: seeds count
    steps, numbers live here; rel = thiện cảm / lòng trung / quyến luyến of that person); need = live-state thresholds; obKeep = object traces kept;
-   rumorTag = the hearsay label every composed rumour carries (j68h grounding rule, as the old rumours). */
-BAL.j68c={on:true,w:{def:.35},seen:.15,cd:999,obKeep:60,rumorTag:" <i>(Lời đồn.)</i>",
+   rumorTag = the hearsay label every composed rumour carries (j68h grounding rule, as the old rumours);
+   tier = steps per way by tier (law 2 TIERED CHOICES, owner OD 27/11 ~00:46Z: 3 ways NHẸ · VỪA · NẶNG, way i Σgain == Σloss == tier[i], Tốn and Được rise together; the seed's s/m/l picks the fx row = the size of ONE step); */
+BAL.j68c={on:true,tier:[1,2,3],w:{def:.35},seen:.15,cd:999,obKeep:60,rumorTag:" <i>(Lời đồn.)</i>",
  fx:{s:{sung:2,danh:2,bac:20,suc:5,mat:1,th:2,hh:2,duc:2,tamco:1,an:1,rel:4},
      m:{sung:3,danh:3,bac:40,suc:8,mat:1,th:4,hh:4,duc:3,tamco:2,an:2,rel:6},
      l:{sung:5,danh:5,bac:60,suc:12,mat:2,th:6,hh:6,duc:5,tamco:3,an:3,rel:9}},
@@ -2378,8 +2390,9 @@ BAL.nolock={sub:["suc","danh"],of:{suc:1,danh:BAL.j68c.fx.m.danh/BAL.j68c.fx.m.s
 /* ORDER THIN P3 (j72c.js composed việc nhờ): on = composed favours live; share = draw weight of one composed seed vs one of the 110 old T7 (1);
    fx[tier] = what ONE gain/loss step of a seed is worth per key (laws 2/3/4: seeds count steps, numbers live here; rel/relb = thiện cảm of A/B,
    an = ân tình); odds = base of a do-step on the j72 ladder (q72Odds adds her skill); khac = khắc of a do-step; wait = tuần of a wait step;
-   dl = deadline tuần; obKeep = object traces kept in S.q72c.ob (oldest dropped); twist = chance a seed's hidden twist is true (fixed when the favour is made); need = live-state thresholds of the needs. */
-BAL.j72c={on:true,share:1,twist:.3,
+   dl = deadline tuần; obKeep = object traces kept in S.q72c.ob (oldest dropped); twist = chance a seed's hidden twist is true (fixed when the favour is made); need = live-state thresholds of the needs;
+   tier = steps per way by tier (law 2 TIERED CHOICES, owner OD 27/11 ~00:46Z: ≤3 ways of a pick step NHẸ · VỪA · NẶNG, way i Σgain == Σloss == tier[i], Tốn and Được rise together; the seed's s/m/l picks the fx row = the size of ONE step); */
+BAL.j72c={on:true,tier:[1,2,3],share:1,twist:.3,
  fx:{s:{sung:2,danh:2,bac:20,suc:5,mat:1,th:2,hh:2,duc:2,an:1,rel:4,relb:4},
      m:{sung:3,danh:3,bac:40,suc:8,mat:1,th:4,hh:4,duc:3,an:2,rel:6,relb:6},
      l:{sung:5,danh:5,bac:60,suc:12,mat:2,th:6,hh:6,duc:5,an:3,rel:9,relb:9}},
@@ -2395,13 +2408,22 @@ BAL.mgpb={dan:64,co:90,dauho:60,theu:64,mua:64,doi:80,doden:44,tc:100,xa:200,thq
    (BAL.ag.why.dil.world); rest = months before the same seed may return in one life (as the old j7 cards, S.seen ≥ 12);
    fx[tier] = what ONE gain/loss step of a seed is worth per key (laws 2/3/4: seeds count steps, the numbers live here; rel = thiện cảm
    of a cast person, proof = chứng cứ against a cast consort). Tiers s/m/l as yard.md.
+   tier = steps per way by tier (law 2 TIERED CHOICES, owner OD 27/11 ~00:46Z: 3 ways NHẸ · VỪA · NẶNG, way i Σgain == Σloss == tier[i], Tốn and Được rise together; the seed's s/m/l picks the fx row = the size of ONE step); 
    review thin-p2 r1: proof on the chứng cứ scale (evStory = a deed of that weight; DEEDW 1–2, a blood-test demand needs BAL.kh.accEv 3; the old j7 cards give
-   evGo 1–2 and only on a won roll) — the first 8/15/25 made every proof stance a full accusation in one tap (law 2 equal value). */
-BAL.j7c={on:true,share:1,rest:12,loose:true,  /* loose: no one fits a role's nết AND lòng → cast someone with any one of them */
+   evGo 1–2 and only on a won roll) — the first 8/15/25 made every proof stance a full accusation in one tap (law 2). */
+BAL.j7c={on:true,tier:[1,2,3],share:1,rest:12,loose:true,  /* loose: no one fits a role's nết AND lòng → cast someone with any one of them */
 
  fx:{s:{sung:2,danh:2,bac:20,suc:5,mat:2,th:2,hh:2,duc:2,maid:3,rel:4,proof:1},
      m:{sung:4,danh:4,bac:40,suc:10,mat:4,th:4,hh:4,duc:4,maid:6,rel:8,proof:1},
      l:{sung:6,danh:6,bac:60,suc:15,mat:6,th:6,hh:6,duc:6,maid:9,rel:12,proof:2}}};
+/* SIDE-LINE DIALOGUE SCENES (jdlgs.js, owner OD 24/11 ~10:05Z): on = scenes play before side-line cards; min/max = lines per scene (owner: few lines, each full of meaning);
+   maxCh = characters per line (the box never scrolls); intro = ms the place painting shows clear; per device: fh = figure height / layer, lx/rx = figure centres
+   (speaker left, her right), boxH/boxW = the one speech box (bottom, centred, lying over the figures). LAW 4: jdlgs types no number of its own. */
+BAL.dlgs={on:true,min:3,max:8,maxCh:170,intro:600,
+ /* F4 watchdog (jdlgsPlay): tick = ms between checks that the scene layer is still on the page; close = ms after the last line before the scene is dropped
+    if its fade-out (kitScene.close, ~0.7 s) never called back — DLGS.playing is never left on (a stuck flag hides every later card) */
+ wd:{tick:400,close:2500},
+ fold:{fh:.86,lx:.25,rx:.75,boxH:.27,boxW:.94},ipad:{fh:.92,lx:.22,rx:.78,boxH:.30,boxW:.70}};
 /* jscent (review/scent, PARKING #10 HƯƠNG RIÊNG, owner 20/11 ~06:35Z): every number of the signature scent (law 4).
    list: the four scents (key → name, the monthly gain while she burns it; equal value, law 2: one stat each at the huongtram ratio Đức 1 ≈ Sức 5).
    pr: one box of that incense (all equal); npcStock: boxes an NPC brings from home [min,max]; keep: bạc an NPC keeps after a restock buy.
@@ -2414,7 +2436,7 @@ BAL.j7c={on:true,share:1,rest:12,loose:true,  /* loose: no one fits a role's n�
    doc: TAINT «tẩm hương độc» on a box (c = bạc to taint one herself, suc = Sức lost by the one who burns that box). */
 BAL.scent={list:{tram:{n:"trầm",g:{duc:1}},lan:{n:"lan",g:{sac:1}},que:{n:"quế",g:{suc:5}},mai:{n:"mai",g:{danh:1}}},
  pr:12,npcStock:[2,4],keep:10,like:{sung:3,tell:15},dis:{sung:-3,tell:-15},
- tell:{base:20,eye:4,tm:15,rk:3,ghen:4,rel:3},copy:{p:10,ghen:40},poison:{bac:35,vis:2,need:2},doc:{c:5,suc:-8}};
+ tell:{base:20,eye:4,tm:15,rk:3,ghen:4,rel:3},copy:{p:10,ghen:40},poison:{bac:"m",vis:"lo",need:"s"},doc:{c:5,suc:-8}};
 
 /* NEWS SIEVE (owner OD 26/11 ~04:40Z, jnsieve): the daily «Tin trong cung» / «Tin báo» keep only news that touches HER or her choices;
    NPC ↔ NPC drama keeps running (law 6b) and reaches her as ONE monthly summary (jnsieve nsMonth). on: the sieve; netOpen: every consort's
@@ -2700,3 +2722,19 @@ for(const c in BAL.charge.C)Object.defineProperty(BAL.charge.C[c],"need",{config
    not found (j7); side = the one she did not stand with in a quarrel (j7 «Báo cho» / «Đứng về phía»), warn = the one she warned against (j7 «Cảnh báo»);
    favour = the daily small dislike of a consort she out-favours (j8 rivalsTurn); maidMock = a consort hurt by her maid's act for her (jagacts3 X.rel stays). */
 BAL.ghetHit={frame:10,retort:20,poetWin:10,giftFail:20,tell:30,cookFail:10,side:15,warn:20,favour:1};
+/* D3 (owner 26/11 ~01:25Z, jctn): first place in ANY contest kind ⇒ the winner (her, an NPC, the co-op friend: two-way) also serves that night; on = the rule; rewards and lật thẻ odds unchanged */
+BAL.ctn={on:true,waitMs:1500/* her night card waits this long for the contest's own result (toast / podium) before it shows anyway */};
+
+/* D-FAMILY-GIFT (OD 26/11 (c), expert table dev/handover/reports/d-family-gift.md §EXPERT): gifts / silver she (or an NPC consort) sends to her OWN family
+   through a eunuch and the palace gate (jfamg). Tiers Nhẹ · Vừa · Nặng (law 2): k = khắc; fee = Bạc to the eunuch who carries it; Nhẹ = a little thing she
+   makes herself (Sức suc, item k "khantay", no gate check); Vừa / Nặng = a chest piece of value v[0]..v[1] OR Bạc bac; o = gate odds base (+ (Tâm cơ − tcMid) × tcK);
+   af = the family person's liking; duc / danh on success; lost* = loss when the gate stops it (the piece goes to the Nội vụ phủ store, jil «conf»).
+   wait = months until the family answers; cd = months between two parcels; nang.up = extra home money (BAL.home) for nang.m months; orig = origins whose family
+   at home is a real person (td: family executed; nc/bd/pf: abroad; cnv: servant road — none). npc.p = monthly odds an NPC consort sends home, npc.nang = share of Nặng, npc.item = share sending a chest piece (vs Bạc) when she has one,
+   npc.dad = her house standing (p.dad) by tier on success; keep = rows kept in the Thư nhà list. */
+BAL.gift=BAL.gift||{};
+BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","muoi","cn","ch","thd"],
+ nhe:{suc:8,item:"khantay",af:3,duc:1},
+ vua:{v:[15,59],bac:30,o:72,af:6,duc:1,danh:1,lostDanh:2},
+ nang:{v:[60,9999],bac:90,o:60,af:12,duc:2,danh:3,lostDanh:3,lostDuc:1,up:20,m:3},/* BIG rv (law 2): Nặng must clearly out-gain Vừa — at base odds the expected liking / Đức / Danh of Nặng (7.2 / 0.8 / 0.6) beat Vừa (4.3 / 0.7 / 0.2); was o 50, af 10, danh 2, lost 4 / 2, up 10 = Nặng worse than Vừa in expected Danh and Đức for 60 more Bạc */
+ npc:{p:6,nang:30,item:50,dad:[0,2,4]}};

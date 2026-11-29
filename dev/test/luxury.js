@@ -1,8 +1,8 @@
 // review/luxury (D17) rules test: node dev/test/luxury.js [index.html]   (one Chromium; no pictures)
 // 1 default ranges = jtoil's old thresholds (same verdict as the pre-D17 toilDress for every ratio) · 2 host / mourning / edict shift the range
-// 3 extras on the card = applied (leAttire delta) · 4 Hội phối đồ: in-range beats lavish beats over-rank; theme tags on every wearable
+// 3 extras on the card = applied (leAttire delta) · (4 Hội phối đồ: contest removed 28/11 (owner), dress-contest-off.js)
 // 5 monthly reputation → edict (world key), NPC same rules · 6 old save without the new keys loads and plays a month · 7 no page errors
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const path=require('path');
 const GAME=process.argv[2]||path.join(__dirname,'..','index.html');
 (async()=>{const b=await chromium.launch({args:['--disable-dev-shm-usage','--disable-gpu']});const pg=await b.newPage({viewport:{width:755,height:1000}});
  await pg.route(u=>!/^file:/.test(String(u)),r=>r.abort());await pg.route(/\.(webp|png|jpg|mp3|ogg)$/,r=>r.abort());
@@ -33,16 +33,8 @@ const GAME=process.argv[2]||path.join(__dirname,'..','index.html');
   const d0=S.duc;aaThieuLeApply("th");const dd=S.duc-d0;leHostKind=leh;
   ok("3 phô trương: card delta Đức = applied, text names Xa xỉ",L.delta.duc<0&&dd===L.delta.duc&&/Xa xỉ 95/.test(txt),[L.delta,dd,txt]);
   luxOf=sv.k;S.luxEdict=sv.t;S.toilSeen=null;
-  /* 4. Hội phối đồ: same theme hits, three luxury levels */
-  const rk0=S.rank;S.rank=5;const T=TS_THEME.thanh,Rg=luxThemeRange(S,T);const tags=T.tags;const set=k=>({hair:k});
-  const hk=tags.find(k=>TS_SLOT[0][2](k)),ak=tags.find(k=>TS_SLOT[2][2](k));const pts=L2=>{const f=tsLuxK;tsLuxK=k=>k===hk?L2:0;const P={hair:hk,ao:ak};const r=tsDressPts(S,P,"thanh");tsLuxK=f;return r};
-  const a=pts(Math.round((Rg.lo+Rg.hi)/2)),bb=pts(Rg.hi+1),c=pts(Rg.bud+5),p0=pts(0);S.rank=rk0;
-  ok("4a contest: in range > phô trương > vượt phẩm; too plain < in range",a.raw>bb.raw&&bb.raw>c.raw&&p0.raw<a.raw&&a.st==="hop"&&bb.st==="photruong"&&c.st==="vuot"&&c.vp.length>0,[a,bb,c,p0,Rg]);
-  const W=Object.keys(WD_ITEMS).filter(k=>k!=="y_tang").concat(Object.keys(IT).filter(k=>IT[k].sl||IT[k].dr));const none=W.filter(k=>!kidThemes(k).length);
-  ok("4b every wearable shows a theme tag",none.length===0,none);
-  ok("4c five themes, each with a range",Object.values(TS_THEME).length>=5&&Object.values(TS_THEME).every(t=>t.r&&t.r[0]<t.r[1]),Object.keys(TS_THEME));
-  const v=liveRivals(true)[0];const P=tsNpcDress(Object.assign(v,{tamco:300}),"phu");const dv=tsDressPts(v,P,"phu");
-  ok("4d NPC dresses for the contest from what she owns/wears",dv.lux>0,dv);
+  /* 4. Hội phối đồ (4a–4d): contest removed 28/11 (owner), dress-contest-off.js */
+  const v=liveRivals(true)[0];/* the NPC that 5b / 7 use */
   /* 5. reputation and edict */
   const lo=luxOf;luxOf=p=>({lv:3,sc:160,bud:100});const C=[S].concat(liveRivals(true));C.forEach(p=>p.luxRep=0);S.luxEdict=null;
   for(let i=0;i<3;i++)C.forEach(p=>luxRepTick(p));const xh=C.filter(luxXaHoa).length;const pp=BAL.lux.edictP;BAL.lux.edictP=100;const q0=Q.length;const e=luxEdictTry();BAL.lux.edictP=pp;

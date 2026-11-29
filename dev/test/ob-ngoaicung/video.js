@@ -1,7 +1,7 @@
 /* OB-NGOAICUNG-2: a FULL home life (~20 buổi of real taps), the SAME 8 bottom tabs with the palace names (OD:L2108), Hoàng tự = the empty line,
    Tin báo opened every 5 buổi (k10), every dialog title + speaker listed (k3/k9 palace speakers = 0). Earlier text: FULL walk video of the home road (Fold 755x1000 + iPad 1180x820): head-count groups open, every bottom tab (home names),
    Tin báo, then several buổi of real taps (cards + Sang buổi) so any palace visitor / news would show. usage: node video.js <url> <outdir> [origin=tt] */
-const {chromium}=require('playwright');const fs=require('fs');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const {chromium}=require('../lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const [URL,OUT,ORG0]=process.argv.slice(2);const ORG=ORG0||'tt';fs.mkdirSync(OUT,{recursive:true});
 (async()=>{const b=await chromium.launch();const res=[];
  for(const [W,H,touch,tag] of [[755,1000,true,'fold'],[1180,820,false,'ipad']]){const c=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,serviceWorkers:'block',hasTouch:touch,isMobile:touch,recordVideo:{dir:OUT,size:{width:W,height:H}}});

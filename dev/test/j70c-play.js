@@ -3,8 +3,8 @@
    plots it against a real NPC (newPlot70 with that route, law 1: the same runtime both ways); the tells are the seed's own lines (tl or the per-plot
    pair of tl+tlx) with «nạn nhân» written as the real target; P0 marks j70:<m>:<id> (and j70t for the tell pair); the real object is recorded
    (law 6c) and its trace is told when the plot is carried out; pickRoute70 still returns a route of the method (fresh-first wrapper); every built
-   J70SEEDS route registers; the old counter still says 51 hand-written routes. 0 page errors. */
-const {chromium}=require('playwright');const D=require('./lib/device');const http=require('http'),fs=require('fs'),path=require('path');
+   J70SEEDS route registers; the old counter still counts the hand-written routes only. 0 page errors. */
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const D=require('./lib/device');const http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'../..');const FILE=process.argv[2]||path.join(__dirname,'j70c-fixture.jsonl');
 const FIX=fs.readFileSync(FILE,'utf8').split('\n').filter(l=>l.trim().startsWith('{')).map(JSON.parse).filter(r=>r.type==='route');
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(new URL(q.url,'http://x').pathname);if(p==='/')p='/index.html';const f=path.join(ROOT,p);if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.statusCode=404;return r.end()}fs.createReadStream(f).pipe(r)});
@@ -17,7 +17,7 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;if(!c||process.env.V)console.log((c?'ok
   S.kids=S.kids||[];while(S.kids.filter(k=>k.alive).length<2)S.kids.push(mkKid(S.kids.length?'f':'m',5));S.preg=0;
   const out={seeds:[],built:0,builtN:-1};try{out.builtN=(typeof J70SEEDS!=='undefined'?J70SEEDS:[]).length;out.built=Object.keys(J70C_SEEDS).filter(id=>J70SEEDS.some(s=>s.id===id)).length}catch(e){}
   const __ss=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);out.shadow=FIX.filter(r=>{const s=(typeof J70SEEDS!=="undefined"?J70SEEDS:[]).find(x=>x.id===r.id);return s&&__ss(s)!==__ss(r)}).map(r=>r.id);
-  out.old=j70Count().types;const L=()=>liveRivals(true).filter(v=>!v.confined&&!v.out);
+  out.old=j70Count().types;out.hand=Object.values(M70).reduce((n,M)=>n+M.R.filter(x=>!x.cs).length,0);const L=()=>liveRivals(true).filter(v=>!v.confined&&!v.out);
   for(const sd of FIX){const r={id:sd.id,m:sd.m};out.seeds.push(r);try{
    j70cReg(sd);const M=M70[sd.m];const R0=M.R.find(x=>x.id===sd.id);r.reg=!!R0;if(!R0)continue;
    r.num=R0.vis===BAL.j70c.vis[sd.vis]&&R0.need===BAL.j70c.need[sd.need]&&R0.bac===BAL.j70c.bac[String(sd.bac)];
@@ -43,5 +43,5 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;if(!c||process.env.V)console.log((c?'ok
    ok(x.obj,`${t} ${who} real object recorded (law 6c)`);ok(x.ex===true,`${t} ${who} carried out (${x.end}); object trace told: ${x.ex}`)}
   ok(r.pick,t+' pickRoute70 returns a route of the method')}
  ok(!(R.shadow||[]).length,`fixture rows not shadowed by a different built seed of the same id (law 11 / thin-p6 r2): ${(R.shadow||[]).join(", ")||"none"}`);
- ok(R.old===51&&R.old2===51,`old j70 count unchanged (${R.old} / ${R.old2})`);ok(R.builtN<0||R.built>=R.builtN,`built J70SEEDS register (${R.built}/${R.builtN})`);ok(errs.length===0,'0 page errors '+(errs[0]||''));
+ ok(R.old===R.hand&&R.old2===R.hand,`old j70 count = the hand-written routes only (${R.old} / ${R.old2} = ${R.hand}: the 51 of j70.js + jscent lò hương)`);ok(R.builtN<0||R.built>=R.builtN,`built J70SEEDS register (${R.built}/${R.builtN})`);ok(errs.length===0,'0 page errors '+(errs[0]||''));
  console.log(fail?`J70C PLAY: ${fail} FAIL (${R.seeds.length} routes)`:`J70C PLAY: ALL PASS (${R.seeds.length} routes, ${R.builtN} built; count ${JSON.stringify(R.count)})`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});

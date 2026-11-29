@@ -10,7 +10,7 @@
       first, kept) → the jnf gate no longer holds the rank card for that flip: it is painted, she closes it, the flip plays, the buổi turns.
    N3 (control, j93 RANK SCREEN FIRST kept) a reward scene queued while a real rank card is in Q waits until the card closes; with a recipe card it plays at once.
    usage: node dev/test/dayq-noturn.js file:///…/index.html [shotDir] */
-const {chromium}=require('playwright');const [,,URL,OUT]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
+const {chromium}=require('./lib/dlgs-off').pw('tap');const [,,URL,OUT]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
 const VP=[[755,1000,2],[1180,820,2]].filter(v=>!process.env.VP||process.env.VP.split(',').includes(v[0]+'x'+v[1]));/* VP=1180x820: one device */
 (async()=>{const b=await chromium.launch();let fails=0;const rows=[];
  for(const [W,H,DS] of VP){

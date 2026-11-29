@@ -1,10 +1,10 @@
 /* PARALLEL TIME round 2 (jptime §12–17; Foreman D #3 rulings 18/11 (a) summons, (c) NPC giftin / invite / shop) — unit test.
    node dev/test/ptime2.test.js [dev/index.html]
-   12 jstip «Sai <cung nữ> đi đòi» · 13 jveil «Sai người mua lén ngoài cung» · 14 jmkt «Sai tai mắt dò bên chủ hội»
+   12 jstip «Sai <cung nữ> đi đòi» · 13 jveil «Sai người mua lén ngoài cung» · (14 jmkt: contest removed 28/11 (owner), dress-contest-off.js)
    15 summons: Truyền thái y (card k = order, physician away, treat at due, second summon locked) · Mời thái y bắt mạch (courtAct bm)
    16 two-way: an NPC's gift is carried by her servant (no modal now, the «Quà tặng» card at due) · an NPC host's invitation lands at due
    17 Nhờ thái giám mua đồ: the tray comes at due · no page / jptime errors */
-const {chromium}=require('playwright');const URL0=process.argv[2]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+require('path').resolve(URL0);
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const URL0=process.argv[2]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+require('path').resolve(URL0);
 const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:755,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ctmBuilt===1,null,{timeout:60000}).catch(()=>{});
@@ -19,9 +19,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
   E("veil",()=>{toB0();Q.length=0;S.bac=500;S.maid.loyal=90;const d=PEND.vlout({});const op=(d&&d.o||[]).find(x=>x.fx&&x.fx.bac<0);if(!op)return"no option";const ag=vlAgent(S);
    const u0=used,b0=S.bac;apply(op.fx);spend(1);used-=1;op.go();const a=land("vlbuy");const r={j:op.j67,u:used-u0,away:!!PTIME.away(ptPid(ag)),paid:S.bac-b0};
    const d2=PEND.vlout({});const op2=(d2.o||[]).find(x=>x.fx&&x.fx.bac<0);r.lock2=!!(op2&&op2.lock);spend(R.vlbuy.n-R.vlbuy.o);r.back=!!(a&&a.back);r.rep=a&&a.rep&&a.rep.t;r.net=S.bac-b0;return r});
-  /* 14 jmkt */
-  E("mkt",()=>{toB0();S.bac=500;const e0=eyes;eyes=()=>99;const th=Object.keys(TS_THEME)[0];const L=tsMkScoutOpts(th,S.month||1);const op=L.find(x=>x.n==="Sai tai mắt dò bên chủ hội");if(!op)return"no option "+L.map(x=>x.n).join("/");
-   eyes=e0;const u0=used;op.go();const a=land("mktspy");const r={x:op.x,u:used-u0,who:a&&a.nm,due:a&&a.due-ptNow()};spend(R.mktspy.n);r.back=!!(a&&a.back);r.rep=a&&a.rep&&a.rep.t;return r});
+  /* 14 jmkt «Sai tai mắt dò bên chủ hội» (tsMkScoutOpts / mktspy): contest removed 28/11 (owner), dress-contest-off.js */
   /* 15 summons */
   E("treat",()=>{toB0();S.bac=500;S.ill={k:Object.keys(ILL)[0],st:1};const c=illCards().find(x=>x.n==="Truyền thái y");if(!c)return"no card";const u0=used;spend(c.k);apply(c.c||{});c.go();
    const a=land("summon");const r={k:c.k,x:c.x,u:used-u0,away:!!PTIME.away(ptDocId()),run:a&&a.a.run};const c2=illCards().find(x=>x.n==="Truyền thái y");r.lock2=!!(c2&&c2.lock);r.why=c2&&c2.t;
@@ -59,7 +57,6 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  console.log(JSON.stringify(r));const BAL_HN=2;
  const S=r.stip;ok(S&&S.u===0&&S.away&&S.due===2&&/chờ 2 khắc/.test(S.x)&&S.back&&S.rep,"12 jstip đi đòi: no order khắc, maid away 2, lands at due",S);
  const V=r.veil;ok(V&&V.u===1&&V.away&&V.lock2&&V.back&&/chờ 2 khắc/.test(V.j)&&V.paid<0&&V.net===V.paid,"13 jveil mua lén: 1 khắc order, agent away + locked, bạc paid once, lands at due",V);
- const M=r.mkt;ok(M&&M.u===0&&M.who&&M.due===2&&M.back&&/chờ 2 khắc/.test(M.x),"14 jmkt tai mắt: a real runner goes, lands at due",M);
  const T=r.treat;ok(T&&T.k===1&&T.u===1&&T.away&&T.lock2&&T.back&&T.run==="thyTreat"&&/chờ 2 khắc/.test(T.x),"15 Truyền thái y: order 1 khắc, physician away, 2nd summon locked, treat at due",T);
  const B=r.bm;ok(B&&B.u===1&&B.run==="thyPay"&&B.q0===0&&B.back&&B.q.includes("Thái y bắt mạch"),"15 Mời thái y bắt mạch: no card now, the physician's verdict at due",B);
  const G=r.giftin;ok(G&&G.q0===0&&/^v/.test(G.by||"")&&G.back&&G.q.includes("Quà tặng"),"16 NPC gift: carried by her servant, «Quà tặng» at due (not at once)",G);

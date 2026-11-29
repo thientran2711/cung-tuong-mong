@@ -70,7 +70,38 @@ function dqActEl(){try{const ov=document.getElementById("ov");if(ov&&!dqHidden(o
      only while it is ON SCREEN. A tap on another tab parks it (jdfv dfTabLayers: .kfoc hidden, DF.F kept) — she is no longer inside it, so the
      waiting card shows on the tab she is on; a view whose layer is gone (no .kfoc) holds nothing either (it used to return document.body = held for ever) */
   const D=window.DF;if(D&&D.F&&(D.play||(DQ.fo&&D.tk===DQ.fo))){const f=dqOn(".kfoc");if(f)return f;
-   if(D.play&&!f&&(typeof tab==="undefined"||tab==="act"))return document.body/* an on-figure game drawn on the stage itself */;return null}}catch(e){}return null}
+   if(D.play&&!f&&(typeof tab==="undefined"||tab==="act"))return document.body/* an on-figure game drawn on the stage itself */;if(!dqRingEl())return null}
+  /* DAYQ-RING (MAIN 189 RULING 28/11 15:21Z on owner 24/11 ~22:02Z «card held while a person view is open»): the people ring is the ONE figure view of a
+     place (KIT §104; jkring wraps dfOpen: a tap on a ringable figure opens the ring, not .kfoc). A FOCUSED ring (kitRing.cur.sel >= 0: big figure + plaques,
+     DF.F = the ring's adapter) IS an open person view: a card the game posts waits until she leaves the focus (back / ✕), then shows unchanged. A ring
+     that only turns (nobody focused) is the place stage; a ring that is the face of a card (o.modal) is that card. Paint only, as the rest of (c). */
+  return dqRingEl()}catch(e){}return null}
+function dqRingEl(){try{const R=window.kitRing&&kitRing.cur;if(!R||!(R.sel>=0)||(R.o&&R.o.modal)||!R.L)return null;return dqShown(R.L)?R.L:null}catch(e){return null}}
+/* ===== PLAYSTOP-DAYQ (MAIN 190 flight order 28/11; robot digest E «hidden-queue softlock»: «Sang ngày mới» / «Chờ tin» greyed, Q = 1–3
+   «Có người đến» / «Nghe đồn» / «Lịch tháng» / «Kẻ hầu xin» / «Xét phẩm cuối tháng», nothing to tap).
+   ONE RULE: when the day cannot advance, the card that blocks it is ON TOP where she sees and taps it — never under another layer, never
+   «painted» only in the queue's books. The people RING (jkring, a kit scene .kscn z 57) is the layer the old gates did not know:
+   (1) gate (c) (DAYQ-RING dqRingEl, above): the FOCUSED ring = an open person view — a game card waits while she talks there (cue «Chờ tin»);
+       ONE tap on «Sang ngày mới» / «Chờ tin» steps the ring back and shows the card (dqBring);
+       a visitor about the person she holds plays IN the ring (jdfv → the ring's own say / plaques), never held;
+   (2) a visitor «Có người đến» for anybody else opened its jdfv encounter view (.kfoc z 46) UNDER the ring: DF.encM === Q[0] told every net «it is
+       playing» — Q kept it, the day was dead with the encounter invisible. A card that would play under the ring steps the ring back first;
+   (3) the on-screen rule for the encounter itself (law 11, same family as dqShown r3/r4): an encounter whose view is not on screen (its layer gone,
+       hidden, or under the ring) is NOT playing — the card is taken back unchosen (as dqPull) and painted again by the nets.
+   Paint / navigation only: no S key, no random draw, no number; solo (dqUi) for (2)/(3) like the other nets; bots: the ring is off. */
+function dqRing(){try{const R=window.kitRing&&kitRing.cur;return R&&R.L&&!(R.o&&R.o.modal)?R:null}catch(e){return null}}
+function dqRingWho(R){try{return R&&R.sel>=0&&R.list[R.sel]?R.list[R.sel].i:null}catch(e){return null}}
+/* the card is a visitor about the person the ring holds: jdfv plays it in the ring (dfHasFig wrap, jkring) */
+function dqRingOwn(m){try{const R=dqRing();const i=dqRingWho(R);return i!=null&&!!m&&!!m.opts&&typeof dfWhoIdx==="function"&&dfWhoIdx(m)===i}catch(e){return false}}
+/* the card would open a jdfv encounter (.kfoc on the stage) while the ring covers the stage */
+function dqUnderRing(m){try{if(!dqRing()||!m||!m.opts||!m.opts.length||m.dfSeen||dqRingOwn(m))return false;if(typeof dfWhoIdx!=="function"||typeof dfEncOn!=="function")return false;return dfEncOn()&&dfWhoIdx(m)>=0}catch(e){return false}}
+function dqRingBack(){try{if(window.kitRing&&kitRing.cur){kitRing.close(true);DQ.stat.ringBack=(DQ.stat.ringBack||0)+1;return true}}catch(e){console.error("dayq ring",e)}return false}
+/* (3) the encounter of Q[0] is «playing» only while its view is on screen and on top of the stage (the ring's own adapter is its scene) */
+function dqEncGhost(){try{const D=window.DF,m=Q[0];if(!D||!D.F||!m||D.encM!==m)return false;if(typeof tab!=="undefined"&&tab!=="act")return false/* parked by a tab: her room waits for her (dqRoomWait cue, fix-6 A) */;let el=null;try{el=D.F.el}catch(e){}
+  if(!el||!dqShown(el))return true;const R=window.kitRing&&kitRing.cur;if(R&&R.L&&R.L!==el&&dqShown(R.L)&&!R.L.contains(el))return true;return false}catch(e){return false}}
+function dqUnseat(){try{const D=window.DF,m=Q[0];if(!D||!m||D.encM!==m)return false;const F=D.F,tk=D.tk;m.dfSeen=0;D.encM=null;
+  if(!(window.kitRing&&kitRing.cur&&kitRing.cur.F===F)){try{F&&F.destroy()}catch(e){try{F&&F.close()}catch(x){}}try{if(typeof dfClosed==="function")dfClosed(tk)}catch(e){}}
+  DQ.stat.unseat=(DQ.stat.unseat||0)+1;return true}catch(e){console.error("dayq unseat",e);return false}}
 function dqShown(el){try{if(!el||!el.isConnected||dqHidden(el))return false;for(let e=el;e&&e!==document.body;e=e.parentElement)if(e.hidden)return false;
   const cs=getComputedStyle(el);if(cs.display==="none"||cs.visibility==="hidden")return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0}catch(e){return false}}
 /* the call comes from her own tap INSIDE the activity (a card / panel she opens there) */
@@ -81,7 +112,14 @@ function dqShown(el){try{if(!el||!el.isConnected||dqHidden(el))return false;for(
    person card #popw; and «inside» is judged where her tap LANDED (capture phase, before any handler re-renders the card and detaches the
    target), so a dialog she opens herself is painted ON TOP at once. A card the game posts by itself (no tap, or a tap outside) still waits. */
 const DQ_OWN=".kfoc,#popw,.kfoc-ov,.kfintro";
-function dqTapIn(t){try{return !!(t&&t.nodeType===1&&t.closest&&t.closest(DQ_OWN))}catch(e){return false}}
+/* DAYQ-RING: a FOCUSED ring owns its controls too (its plaques / say box live in the ring layer); the ring's tap band is not one (it forwards the tap
+   to what lies under it: «Sang buổi», a tab …), and a ring that only turns owns nothing (it is the place stage) */
+/* her act in the focused ring runs through the ring's own steps (plaque lift → «Chọn» → in-ring speech → the game's reaction pop: jtoil toilFlush ~1 s
+   later): a card queued within BAL.dayq.ringMine ms of her last tap inside the focused ring is HERS (painted over the ring, marked DQ.mine so a re-show
+   keeps it) — the ring's mineLook (DIALOG-ORDER); a card that was already waiting before her tap stays held (dqPull/showModal «old») */
+function dqRingMine(){return !!(DQ.ringT&&Date.now()-DQ.ringT<BAL.dayq.ringMine)}
+function dqRingTap(t){try{const L=dqRingEl();return !!(L&&t&&t.nodeType===1&&L.contains(t)&&!(t.closest&&t.closest(".kring-band")))}catch(e){return false}}
+function dqTapIn(t){try{return !!(t&&t.nodeType===1&&t.closest&&t.closest(DQ_OWN))||dqRingTap(t)}catch(e){return false}}
 /* DIALOG-ORDER r2 (E96r FAIL 1 + OO-SWEEP root, owner rule via MAIN 156: «a dialog she opens from a tap goes to the FRONT; cards the game
    posted wait after it; none lost»). Two faults of one family:
    (1) a card the GAME posted waits HIDDEN (gate (c) holds it behind her person view, or nobody painted it yet) — every tap handler that reads
@@ -110,9 +148,9 @@ function dqMineFront(){try{const pre=DQ.preQ;if(!pre||!dqUi()||Q.length<2)return
    (DQ_OWN) or inside the box / panel she has open. A time-passing control (#next «Sang buổi», a Dư đồ move, the top bar «Về phòng», a tab) is
    never one: there an unseen card still holds the turn and is painted first (M4 rule, dqPaintQ / dqBring), exactly as before. */
 const DQ_ACT=DQ_OWN+",#modal,#panel";
-function dqActTap(t){try{if(!t||t.nodeType!==1||!t.closest)return false;if(t.closest("#next,#tabs,.tabs,#top,.ktop,#map,.mspot"))return false;return !!t.closest(DQ_ACT)}catch(e){return false}}
+function dqActTap(t){try{if(!t||t.nodeType!==1||!t.closest)return false;if(t.closest("#next,#tabs,.tabs,#top,.ktop,#map,.mspot"))return false;return !!t.closest(DQ_ACT)||dqRingTap(t)}catch(e){return false}}
 function dqTapOpen(){return !!(DQ.preQ&&DQ.actTap&&Date.now()<=DQ.tw)}
-function dqTap(k,e){try{DQ.tapEv=e;DQ.tapIn=dqTapIn(e.target);DQ.tapT=e.target;const now=Date.now();const act=dqActTap(e.target);
+function dqTap(k,e){try{DQ.tapEv=e;DQ.tapIn=dqTapIn(e.target);if(dqRingTap(e.target))DQ.ringT=Date.now();DQ.tapT=e.target;const now=Date.now();const act=dqActTap(e.target);
   /* the queue as it was when her finger came DOWN (the view's cards act on pointerup, before the click event); a click with no finger before it
      (keyboard / an engine .click()) starts its own tap, a click nested inside her tap (jdfv dfRun clicks the docked card's button) does not */
   if(k==="pointerdown"||k==="touchstart"||k==="keydown"||(k==="click"&&now-DQ.pdT>1500&&!dqParked())){DQ.preQ=new Set(Q);DQ.actTap=act;if(k!=="click")DQ.pdT=now}
@@ -128,14 +166,15 @@ function dqTap(k,e){try{DQ.tapEv=e;DQ.tapIn=dqTapIn(e.target);DQ.tapT=e.target;c
     /* the act may queue its card a moment later (the view's own act path / a reaction line first): look a few more times (BAL.dayq.mineLook ms) */
     if(++n<4)setTimeout(look,BAL.dayq.mineLook/3)}catch(x){console.error("dayq mine",x)}};setTimeout(look,0)}}catch(x){}}
 window.dqTap=dqTap;
-function dqInside(a){try{const ev=window.event;if(!ev||!/click|pointer|touch|key|mouse/.test(ev.type))return false;const t=ev.target;
+function dqInside(a){try{if(a&&a.classList&&a.classList.contains("kring")&&dqRingMine())return true;const ev=window.event;if(!ev||!/click|pointer|touch|key|mouse/.test(ev.type))return false;const t=ev.target;
+  const rg=!!(a&&a.classList&&a.classList.contains("kring"));if(rg&&t&&t.nodeType===1&&t.closest&&t.closest(".kring-band"))return false/* DAYQ-RING: the band forwards her tap elsewhere */;
   if(t&&t.nodeType===1&&(a===document.body||a.contains(t)))return true;
   /* the person view owns its docked card: her tap there (recorded when it landed, still the same event) is inside */
-  if(a&&a.classList&&a.classList.contains("kfoc")){if(ev===DQ.tapEv&&DQ.tapIn)return true;if(dqTapIn(t))return true}
+  if(a&&a.classList&&(a.classList.contains("kfoc")||rg)){if(ev===DQ.tapEv&&DQ.tapIn)return true;if(dqTapIn(t))return true}
   return false}catch(e){return false}}
 /* the top card is the one already playing in the jdfv stage scene (its own repeated showModal) */
-function dqPlaying(){try{const D=window.DF;return !!(D&&Q[0]&&Q[0].dfSeen&&D.encM===Q[0]&&D.F)}catch(e){return false}}
-function dqActBlocks(){if(dqPlaying())return false;const a=dqActEl();return !!a&&!dqInside(a)}
+function dqPlaying(){try{const D=window.DF;return !!(D&&Q[0]&&Q[0].dfSeen&&D.encM===Q[0]&&D.F)&&!dqEncGhost()}catch(e){return false}}
+function dqActBlocks(){if(dqPlaying())return false;const a=dqActEl();if(a&&dqRingEl()===a&&dqRingOwn(Q[0]))return false/* PLAYSTOP-DAYQ (1): her person's own visitor plays in the ring */;return !!a&&!dqInside(a)}
 /* (c) an activity opened in the same tap as a card that was already painted (spend → card → mini-game): take the card back, unchosen */
 function dqPull(){try{if(!dqUiC()||!Q.length||DQ.user||!dqActEl()||(DQ.mine&&Q[0]===DQ.mine))return;const D=window.DF,m=Q[0];let n=0;
   if(D&&D.F&&D.encM===m&&m&&m.dfSeen&&!D.play){const F=D.F;m.dfSeen=0;D.encM=null;try{F.destroy()}catch(e){try{F.close()}catch(x){}}try{dfClosed(D.tk)}catch(e){}n=1}
@@ -152,10 +191,10 @@ function dqPull(){try{if(!dqUiC()||!Q.length||DQ.user||!dqActEl()||(DQ.mine&&Q[0
 function dqNextStale(){try{const n=$("next");if(!n||!n.disabled||Q.length||S.mg||S.dead)return false;const M=$("modal");return !M||dqHidden(M)}catch(e){return false}}
 function dqNextSync(){if(dqUi()&&dqNextStale()){DQ.stat.staleNext++;render()}}
 function dqQHidden(){try{if(!Q.length||(S&&S.mg))return false;const M=$("modal");if(!M||!dqHidden(M))return false;if(dqPlaying())return false;
-  const D=window.DF;if(D&&D.F&&Q[0]&&D.encM===Q[0])return false;
+  const D=window.DF;if(D&&D.F&&Q[0]&&D.encM===Q[0]&&!dqEncGhost())return false;/* PLAYSTOP-DAYQ (3): an encounter nobody can see is hidden */
   /* a visitor card waiting (≤ 4 s, its own poll repaints) for her face to load before the jdfv encounter scene (rv-visitor-fix 1) is being painted */
   if(Q[0]&&Q[0].__dfWait===1)return false;return true}catch(e){return false}}
-function dqPaintQ(){try{if(!dqUiC()||!dqQHidden())return false;DQ.stat.painted++;DQ.ra=0;showModal();if(dqQHidden()&&!DQ.mt)dqArmModal();return true}catch(e){console.error("dayq paint",e);return false}}
+function dqPaintQ(){try{if(!dqUiC()||!dqQHidden())return false;DQ.stat.painted++;DQ.ra=0;if(dqUi()&&dqEncGhost())dqUnseat();showModal();if(dqQHidden()&&!DQ.mt)dqArmModal();return true}catch(e){console.error("dayq paint",e);return false}}
 /* the night gate's exception (jnf showModal): the «Tin trong cung» card on top that jdayq newsHold holds the queued (NOT yet on screen) flip scene
    for. It paints first (≤ one poll), then the flip plays and the choice follows it at once (owner OD 16/11 22:45Z «no dialog under / over the flip
    scene» = while the scene is ON SCREEN). */
@@ -194,7 +233,11 @@ function dqInstall(){
      (Điểm trang / Tư trang / a shop / a picker / a mini-game / the person view) keeps waiting until she leaves it — never painted mid-flow. */
   let old=false;try{if(dqUiC()&&Q.length&&Q[0]!==DQ.mine){const a=dqActEl();if(a&&dqInside(a)){if(DQ.preQ&&DQ.preQ.has(Q[0])&&!DQ.user&&!dqPlaying()&&dqHidden($("modal")))old=true;else DQ.mine=Q[0]}}}catch(e){}
   if(dqUiC()&&Q.length&&!DQ.user&&!(DQ.mine&&Q[0]===DQ.mine)&&!(dqUi()&&dqDawn())&&(old||dqActBlocks())){DQ.stat.actHeld++;try{const M=$("modal");if(M&&!dqHidden(M))DQ_HID.set.call(M,true)}catch(e){}dqArmModal();return}
-  if(dqUi()&&Q.length&&dqDawn()&&!DQ.user){DQ.stat.modalHeld++;try{const M=$("modal");if(M&&!dqHidden(M))DQ_HID.set.call(M,true)}catch(e){}dqArmModal();return}const r=sm.apply(this,arguments);try{if(dqUi()&&!Q.length)setTimeout(dqNextSync,0)}catch(e){}return r};window.showModal=showModal;
+  if(dqUi()&&Q.length&&dqDawn()&&!DQ.user){DQ.stat.modalHeld++;try{const M=$("modal");if(M&&!dqHidden(M))DQ_HID.set.call(M,true)}catch(e){}dqArmModal();return}
+  /* PLAYSTOP-DAYQ (2)/(3): nothing is painted under the ring or into a view nobody can see — an unseen encounter is taken back, a visitor that would
+     open its view under the ring steps the ring back first (the ring is a view of the place; the card that holds the day comes first) */
+  try{if(dqUi()&&Q.length&&!DQ.user){if(dqEncGhost())dqUnseat();if(dqUnderRing(Q[0]))dqRingBack()}}catch(e){console.error("dayq ring paint",e)}
+  const r=sm.apply(this,arguments);try{if(dqUi()&&!Q.length)setTimeout(dqNextSync,0)}catch(e){}return r};window.showModal=showModal;
  /* an info panel she opens herself (kitModal inside a tap / key event: a person / item / term, e.g. inside the book) is shown at once, over the book;
     a kitModal posted by the game (no user event) waits like any card */
  if(typeof kitModal==="function"){const km=kitModal;kitModal=function(){let u=0;try{const ev=window.event;u=ev&&/click|pointer|touch|key|mouse/.test(ev.type)?1:0}catch(e){}if(!u)return km.apply(this,arguments);DQ.user=(DQ.user||0)+1;try{return km.apply(this,arguments)}finally{DQ.user--}};window.kitModal=kitModal}
@@ -275,6 +318,8 @@ window.dqNextCue=dqNextCue;
 function dqFreeScreen(){try{if(dqActEl()||dqDawn()||(typeof S!=="undefined"&&S&&S.mg))return false;
   for(const sel of [".kfoc","#ov","#title","#kload","#kpodov","#kmrew",".kmov:not(.km-out)",".kroul-ov","[id^=\"kroul\"]","#ktut .ktut-card"]){if(dqOn(sel))return false}/* r4: EVERY match (a zero-size / hidden one first in the page no longer hides a real one behind it — same rule as dqActEl r3) */return true}catch(e){return false}}
 function dqWake(){try{dqNextSync()}catch(e){}/* r3: the emptied-queue mirror (Q 0, «Sang buổi» stale-disabled) */try{const M=document.getElementById("modal");const m=Q[0];
+  /* PLAYSTOP-DAYQ (3): Q[0] «playing» in an encounter view nobody can see (gone / hidden / under the ring) for BAL.dayq.wake ms → taken back and painted */
+  if(dqUi()&&m&&dqEncGhost()&&dqHidden(M)){const now=Date.now(),W=(BAL.dayq&&BAL.dayq.wake)||2000;if(!DQ.gh||DQ.gh.m!==m){DQ.gh={m,at:now};return}if(now-DQ.gh.at<W)return;DQ.gh=null;DQ.stat.ghostWoke=(DQ.stat.ghostWoke||0)+1;dqUnseat();showModal();return}DQ.gh=null;
   if(!dqUi()||!Q.length||!M||!dqHidden(M)||!dqFreeScreen()){DQ.wk=null;return}
   const now=Date.now(),W=(BAL.dayq&&BAL.dayq.wake)||2000;if(!DQ.wk||DQ.wk.m!==m){DQ.wk={m,at:now,n:0};return}
   if(now-DQ.wk.at<W*(1+DQ.wk.n))return;DQ.wk.n++;DQ.stat.woke=(DQ.stat.woke||0)+1;showModal()}catch(e){console.error("dayq wake",e)}}
@@ -305,6 +350,8 @@ function dqMgStale(){try{if(!dqUi()||!S.mg)return false;const ov=document.getEle
   const M=document.getElementById("modal");if(M&&!dqHidden(M))return false;if(dqDawn())return false;
   for(const sel of [".kmov:not(.km-out)","#kmrew","#kpodov",".kroul-ov","[id^=\"kroul\"]","#title","#kload"]){if(dqOn(sel))return false}/* r4: EVERY match (a zero-size / hidden one first in the page no longer hides a real one behind it — same rule as dqActEl r3) */return true}catch(e){return false}}
 function dqBring(){try{if(dqRoomWait()){DQ.stat.room=(DQ.stat.room||0)+1;tab="act";render();return true}
+  /* PLAYSTOP-DAYQ (1)/(3): the card is held for the focused ring (gate c) or plays in a view nobody can see → ONE tap brings it on top */
+  {const M=document.getElementById("modal");if(dqUi()&&Q.length&&M&&dqHidden(M)&&!S.mg){let k=0;if(dqEncGhost()){dqUnseat();k=1}if(!dqPlaying()&&dqRingEl()&&!dqRingOwn(Q[0])){dqRingBack();k=1}if(k){DQ.stat.ringBring=(DQ.stat.ringBring||0)+1;showModal();return true}}}
   if(dqMgStale()){DQ.stat.mgStale=(DQ.stat.mgStale||0)+1;const k=S.mg&&S.mg.k;try{resumeMG()}catch(e){console.error("dayq mg",e)}try{const ov=document.getElementById("ov");if(S.mg&&ov&&dqHidden(ov)){console.warn("dayq: stale mini-game record cleared",k);S.mg=null}}catch(e){}render();return true}
   const M=document.getElementById("modal");if(dqUi()&&Q.length&&M&&dqHidden(M)&&dqFreeScreen()){showModal();return true}}catch(e){console.error("dayq bring",e)}return false}
 /* a disabled button gets no click: the tap is read on pointerup (like jact's grey cards); only when the turn cannot run (greyed, or a card / S.mg left

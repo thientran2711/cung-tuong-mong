@@ -233,8 +233,8 @@ function kitOptModel(o){let raw="";try{raw=o&&o.j67?oddsLead(o,o.j67):(o&&o.w&&t
  for(const s0 of raw.split(/ · (?![^<]*>)/)){const s=kaPlain(s0);if(!s)continue;
   const od=s.match(KA_ODDS);if(od&&!M.odds){M.odds=kitOddsCanon(od[1]);continue}
   if(/^Quẻ: /.test(s))continue;
-  const ml=s.match(/^(được ngay|ngay|tốn|thành|thắng|được|hỏng|mất|kèm)\s*:\s*/i);let body=s,cont=true;
-  if(ml){lab=ml[1].toLowerCase();if(lab==="thắng"||lab==="được")lab="thành";if(lab==="mất")lab="hỏng";if(lab==="được ngay")lab="ngay";body=s.slice(ml[0].length);cont=false}
+  const ml=s.match(/^(được ngay|kèm ngay|ngay|tốn|thành|thắng|được|hỏng|mất|kèm)\s*:\s*/i);let body=s,cont=true;
+  if(ml){lab=ml[1].toLowerCase();if(lab==="kèm ngay")lab="kèm";/* K-KEM-EITHER (KK82): j25 optLine labels its either-way side effect «kèm ngay:» */if(lab==="thắng"||lab==="được")lab="thành";if(lab==="mất")lab="hỏng";if(lab==="được ngay")lab="ngay";body=s.slice(ml[0].length);cont=false}
   /* an unlabelled segment with no number after the effects = a reading of the moment ("ngài trọng tài, rất hợp") */
   if(cont&&(lab==="hỏng"||lab==="kèm")&&!/\d/.test(body)&&/^(ngài |an toàn$)/i.test(body)){M.notes.push(body);continue}/* K-OPT-KEM: ONLY the night «reading of the moment» (nx: «ngài …, rất hợp», «an toàn») is a note; every other number-less kèm / hỏng phrase («ít gặp Hoàng thượng», «chủ ít thấy mặt ngươi») is a real side effect and gets its row */
   for(const sc of body.split(/; /)){const P=[];for(const v of sc.split(/, (?![^(]*\))/)){const p=v.trim();if(!p)continue;if(P.length&&!/\d/.test(p)&&!/\d/.test(P[P.length-1])&&!/^(Sủng|Danh|Đức|Bạc|Sức|Ân tình|Thái hậu|Hoàng hậu|chứng cứ|nàng|hắn|các)/.test(p))P[P.length-1]+=", "+p;else P.push(p)}
@@ -275,11 +275,18 @@ function markTxt(h,row){h=String(h==null?"":h);if(row==="ton")return h.replace(/
   const lab=pre.replace(/<[^>]*>/g,"").match(/([\p{L}][\p{L}\s]*?)\s*$/u);if(!lab||!/\s$/.test(pre.replace(/<[^>]*>$/,"").slice(-2)+" ")&&!/\s$/.test(pre))return m;
   const L=lab[1].trim();if(!L||/^\(|\($/.test(pre.trim().slice(-1))||MARK_UNIT.test(post.replace(/^<[^>]*>/,"")))return m;
   const n=Math.max(+a,b==null?0:+b);return kitMk(sg==="+"?1:-1,L.split(/\s+/).slice(-4).join(" ")+" "+sg+n,1)})}
+window.KIT_HINT_KNOW=/^(rõ|biết|thấy|hiểu|dò ra|đoán ra|nhận ra|tìm ra)\s|hay chưa|hay không/i;
+/* KK79 (RV-196 FAIL-1, laws 3 + 4): a NEED phrase («Thiếu bạc (cần 20)», «chưa làm được: …», «cần 20 bạc») is a lock, never a gain — the kit hint read
+   «(cần 20)» as «Bạc +» on a locked tier row */
+window.KIT_HINT_NEED=/^(thiếu|chưa làm được|chưa đủ|không đủ)\s|\(cần\s*\d|^cần\s+\d/i;
 function kitHintPhrase(p,sg,nm,lv){const who=nm||"";
  const story=()=>{const t=p.replace(/\s*\([^()]*\d[^()]*\)/g,"").replace(/(\d+)/g,(m,d)=>kitNumVi(d)).replace(/\s*\(\s*\)/g,"").trim();return [t,t,t]};
  if(KIT_DEADLY.test(p))return lv===0?["mất mạng","mất mạng","mất mạng"]:story();
  if(/^(Sức|Bạc)\s*[-−]\s*\d+$/.test(p)||/^\d+\s*khắc$/.test(p)||/^an toàn$/i.test(p))return null;
- if(/(kẻ hầu|cung nhân) khác/i.test(p))return story();/* "kẻ hầu khác giữ kỷ cương (lòng +1)": the others, in the story's words */
+ if(/(kẻ hầu|cung nhân) khác/i.test(p))return story();
+ /* KK78 (RV-195 «Được: Có thai +» on the pulse rows, law 11 + 3): a KNOWING phrase («rõ bệnh và có thai hay chưa», «biết …», «thấy …») tells what she will
+    LEARN — no stat moves, so it keeps its own words; the no-number stat labels below («có thai», «bệnh», «chứng cứ», «nghi») never read it as a gain */
+ if(window.KIT_HINT_KNOW.test(p)&&!/\d/.test(p))return story();if(window.KIT_HINT_NEED.test(p))return null;/* a lock is no piece of the hint *//* "kẻ hầu khác giữ kỷ cương (lòng +1)": the others, in the story's words */
  const T=[/* [re, label(who), flags]: "w" may match a phrase without a number; "i" = the stat moves AGAINST her side (hostility, pressure, a rival's rise: her gain is the stat falling) */
   [/chứng cứ/i,w=>w?`Chứng cứ về ${w}`:"Chứng cứ","w"],
   [/long thai|có thai|mang thai|\bthai\b/i,()=>"Có thai","w"],
@@ -311,7 +318,8 @@ function kitHintPhrase(p,sg,nm,lv){const who=nm||"";
   [/Tai mắt/i,()=>"Tai mắt"],
   [/Tâm cơ/i,()=>"Tâm cơ"],
   [/Sắc|Tài\b|tài nghệ/i,(w,l,p)=>/Sắc/.test(p)?"Sắc":"Tài"],
-  [/Thái y|thuốc|bệnh|ốm/i,()=>"Thân thể","w"]];
+  [/Thái y|thuốc|bệnh|ốm/i,()=>"Thân thể"],/* KK78: with a number only — «thái y đến tận cung», «thấy ngươi ở Thái y viện» name a place / a person, not her body */
+  [/thuốc|bệnh|ốm/i,()=>"Thân thể","w"]];
  const num=/\d/.test(p)||/^(nàng|hắn|con nàng)\s/.test(p);
  for(const [re,lab,fl] of T)if(re.test(p)&&(num||/w/.test(fl||""))){/* the sign printed is the stat's OWN: hostility «oán +» is bad for her, «oán −» is her gain */
    const sgn=/i/.test(fl||"")?-sg:sg;const L=l=>/n/.test(fl||"")?lab(l>=2?who:"",l,p):`${lab(l>=2?who:"",l,p)} ${kitMk(sgn,p,l)}`;

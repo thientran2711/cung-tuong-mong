@@ -1,1 +1,1 @@
-Khi trình duyệt không cho lưu (bộ nhớ đầy hay bị chặn), game báo ngay để ngươi biết tiến trình chưa được giữ lại.
+Thẻ mời dự khảo hạch tấn phong không còn mất khi tải lại trò chơi giữa chừng: tải lại vẫn thấy thẻ, đúng hạn đang mở.

@@ -7,7 +7,7 @@
    and the thin guest/host all use them). kitNoLock(m), run before the card is drawn and before a road is taken:
    1. a road she can take (kitLockWhy empty), a cancel road (kitCancelIx) or a gift back road (kgx): nothing changes.
    2. else every road held back by bạc ALONE is offered paid with an equal value of her other means: her whole purse, the rest priced by
-      the ONE bạc→Sức rule of the game, altCost(short, S.rank) (jstory: BAL.bacTuan + BAL.altK, capped at altK.sucMax — law 2 OD:L582
+      the ONE bạc→Sức rule of the game, altCost(short, S.rank) (jstory: BAL.bacTuan + BAL.altK, no tier: capped at the top of the altK.sucMax ladder — law 2 OD:L582
       «valued at her rank», law 4 one core); Sức she cannot spare is taken as Danh at the j68c step ratio (BAL.nolock.of). A road is
       offered only if her Sức / Danh after its WHOLE cost (its own Sức / Danh + the swap) stays at BAL.nolock.keep or above (never kills
       her, law 3/6); else it stays closed. All such roads change by the same function, so they stay equal (law 2).

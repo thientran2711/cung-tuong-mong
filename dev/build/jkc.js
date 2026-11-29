@@ -74,6 +74,7 @@ function kcFix(){if(!S||!S.kc)return;S.kgt=cl(Math.round(S.kgt||0),0,100);S.kap=
 function kcAf(m,n){if(m){m.af+=n;if(n<0)spAdd(m,"oan",Math.round(-n/2))}}
 function kcMonthsLeft(){return (KC.ty-S.year)*12+(KC.tm-S.month)}
 function kcTitle(){return `Tiểu thư ${KCDAD[S.origin.k][1]}`}
+function kcEndTag(){return `${kcTitle()} · ngoài cung`}/* KC-TITLE-DUP: the end line names the title once (was «Tiểu thư ngoài cung · Tiểu thư …») */
 /* KC LORE: at home she is a Tiểu thư in every dialog and card (pMe() said "Đáp ứng", the palace rank she does not hold yet) */
 (function(){const p0=pMe;pMe=function(){const f=p0.apply(this,arguments);try{if(isKc()&&kcLore())f.rw="Tiểu thư"}catch(e){}return f}})();
 
@@ -526,7 +527,7 @@ function kcEnd(id){const N="Nàng";const E={tu:["Xuất gia",`${N} cắt tóc �
  kcR6:["Nữ thương Giang Nam",`${N} giữ sổ muối nhà mình, thuyền buôn đi khắp Giang Nam. Người ta gọi nàng là Diêm thương nương tử.`]}[id];
  if(KCRARE[id]){try{RARE97.meet(id,KCRARE[id][1])}catch(e){}S.r97=(S.r97||[]).concat([{a:id,tag:KCRARE[id][1],ti:E[0]}])}
  kcEndDo(E[0],E[1],E[0])}
-function kcEndDo(h,t,fate,alive){if(S.dead)return;S.kc.end=h;Q=Q.filter(m=>m.cls==="end"||m.nl);try{lifeLog&&0}catch(e){}over(h,t+` <span class="past">(Tiểu thư ngoài cung · ${kcTitle()})</span>`,fate,alive);/* alive: jleave Trả thẻ bài endings pass true (a married/teaching/nun life is not a «Chết vì»); other callers unchanged */try{showModal()}catch(e){}}
+function kcEndDo(h,t,fate,alive){if(S.dead)return;S.kc.end=h;Q=Q.filter(m=>m.cls==="end"||m.nl);try{lifeLog&&0}catch(e){}over(h,t+` <span class="past">(${kcEndTag()})</span>`,fate,alive);/* alive: jleave Trả thẻ bài endings pass true (a married/teaching/nun life is not a «Chết vì»); other callers unchanged */try{showModal()}catch(e){}}
 function kcDie(why){if(S.dead)return;S.kc.end="chết";die(why)}
 /* r2-r1 (FAIL 4): a life that ends at home by any path (a palace-side die() inside a world call, an act, an event …) still says so:
    S.kc.end is set before the end card. The end card's "Đầu thai kiếp sau" starts a NEW life (start(): a new S with no S.kc) — that is
@@ -730,7 +731,7 @@ window.kcHook=kcHook;
 let KCFX={};
 function kcFigLoad(){try{fetch("img/FIGURES-kc.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(j=>{const X={};
  for(const f of figList(j)){const t=String(f.tier||""),r=norm(f.role);if(!(t==="kc"||t==="ngheo")||!f.identity)continue;const k=r+":"+f.identity;const T=(X[k]=X[k]||{});(T[t]=T[t]||[]).push(f)}/* r2: the CDN list now also has a26/a36/a51 khuê các dresses for some faces: keep every band */
- const n=Object.keys(X).length;const was=Object.keys(KCFX).length;KCFX=X;if(n!==was)try{if(isKc())render()}catch(e){}}).catch(()=>{})}catch(e){}}
+ const n=Object.keys(X).length;if(!n)return;/* a failed / empty refetch never wipes the last good list (law 11: every timed figure loader) */const was=Object.keys(KCFX).length;KCFX=X;if(n!==was)try{if(isKc())render()}catch(e){}}).catch(()=>{})}catch(e){}}
 kcFigLoad();setInterval(kcFigLoad,300000);
 function kcDress(){return S&&S.origin&&(S.origin.k==="thd"||(S.origin.k==="td"&&!kcLore()))?"ngheo":"kc"}/* KC LORE: td is a Thị lang's daughter until the day she leaves home: khuê các dress; only thd is poor */
 function kcBand(age){return ageBandIx(age)}

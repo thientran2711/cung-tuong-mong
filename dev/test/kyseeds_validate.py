@@ -5,7 +5,8 @@ Checks: id unique (kyc-<grp>-…, not an old id), type ky, grp, tag K|D + src, t
 really be (jky kyPpl), what + the specials it allows; when keys (buoi 0–3, night, winter, wx, fest keys); b ⊂ 0123; w; text placeholders {W}{O}{own}{S}
 ({O} only for lost/dead/rare, {own} only for lost/plot); a choice = exactly 2 n + 2 o, a plain card = no n; numbers: g keys danh sung duc tamco th rel art
 sucR, c keys kh suc bac danh oan seen relM, a = an art key when art, s = a known special allowed for this who/what; LAW 2/3 = the kyngo-eq rule
-(value = Σg×vw + sv[s] − Σc×vw, × V[band]; the 2 options within eqTol on every band; every option a gain AND a real cost; plain = no cost); VANPHONG scan;
+(Tốn = Σc×vw, Được = Σg×vw + sv[s]; law 2 tiers NHẸ · VỪA: the lighter option by Tốn is NHẸ, the other's Tốn AND Được are each
+tier[1]/tier[0] times NHẸ's within tierTol (a buy option = a real piece's runtime price, not laddered); every option a gain AND a real cost; plain = no cost); VANPHONG scan;
 no text ≈ one of the 25 old scenes."""
 import json,re,sys,os,glob,subprocess,difflib
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -135,10 +136,13 @@ for r in rows:
             txt(i,f"n[{j}]",x,set())
             if len(x.split())>8:wrn(f"{i} n[{j}] > 8 words")
         for j,o in enumerate(O):opt(f"o[{j}]",o,False)
-        if len(O)==2:
-            for bb in [int(x) for x in b if x in "0123"]:
-                V=[val(o,bb) for o in O];mx,mn=max(V),min(V);rr=mx/mn if mn>0 else 99
-                if rr>K['eqTol']:err(f"{i} band {bb}: values {V[0]} / {V[1]} ratio {rr:.2f} > eqTol {K['eqTol']} (law 2)")
+        if len(O)==2 and not any(o.get("buy") for o in O):
+            tc=lambda o:sum(n*K['vw'].get(k,0) for k,n in (o.get('c') or {}).items())
+            tg=lambda o:sum(n*(K['sucRest'] if k=='sucR' else 1)*K['vw'].get(k,0) for k,n in (o.get('g') or {}).items())+(K['sv'].get(o['s'],0) if o.get('s') else 0)
+            T=[tc(o) for o in O];Gn=[tg(o) for o in O];l=0 if (T[0]<T[1] or T[0]==T[1] and Gn[0]<=Gn[1]) else 1;h=1-l
+            tr=K['tier'][1]/K['tier'][0];tt=K['tierTol'];bd=lambda x:tr/tt-1e-9<=x<=tr*tt+1e-9   # V[band] scales both options alike: one check covers every band
+            if not(T[l]>0 and bd(T[h]/T[l])):err(f"{i}: Tốn {T[l]:.1f} → {T[h]:.1f} is not ×{tr:g} ± {tt} (law 2 tier)")
+            if not(Gn[l]>0 and bd(Gn[h]/Gn[l])):err(f"{i}: Được {Gn[l]:.1f} → {Gn[h]:.1f} is not ×{tr:g} ± {tt} (law 2 tier)")
     for x in r:
         if x not in("id","type","grp","tag","src","tone","who","pl","when","what","b","w","t","n","o","plain","note"):err(f"{i} unknown field {x}")
 tot=sum(per.values())
