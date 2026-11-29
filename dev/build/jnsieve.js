@@ -348,6 +348,15 @@ function nsKnowCap(L){try{if(!on()||NWS.many>0||!Array.isArray(L)||L.length<2)re
   if(xd.length>=2){L0[xd[0][1]]=`${xd.map(x=>x[0][1]).join(", ")} xưng danh với ngươi.`;for(const x of xd.slice(1))keep.delete(x[1])}
   if(cut)NSV.stat.knowCut=(NSV.stat.knowCut||0)+cut;
   const out=L0.map((t,i)=>keep.has(i)?(isNews(t)?nsNewsShort(t):t):null).filter(t=>t!=null);return out}catch(e){console.error("nsKnowCap",e);return L}}
+/* LỆ TUẦN (MAIN 205 rec (2), 29/11 ~20:24Z): the pieces Nội vụ phủ issues (inv entries from:"noivu", jallot / jration / jstip) that came in
+   inside the card's span are ONE line «Lệ tuần: A, B, C ×3 vào Tư trang» instead of one row per piece (j63 kaResultRows writes «<tên> vào Tư trang»
+   per piece from kitInvDelta; the same pure delta is read again here, so every piece is still named — law 6c) */
+if(typeof kaResultRows==="function"){const rr0=kaResultRows;kaResultRows=function(before){const R=rr0.apply(this,arguments);
+ try{const G=R&&R[0];if(on()&&Array.isArray(G)&&before&&before.inv&&typeof kitInvDelta==="function"){
+  const DL=kitInvDelta(before.inv,typeof kitOwned==="function"?kitOwned():S.inv);const A=(DL.add||[]).filter(e=>e&&e.from==="noivu");
+  if(A.length>=2){const nm=e=>String(kitInvName(e)).replace(/&/g,"&amp;").replace(/</g,"&lt;");const C=new Map();let at=-1;
+   for(const e of A){const row=`<span class="ef g">${nm(e)} vào Tư trang</span>`;const i=G.indexOf(row);if(i<0)continue;if(at<0||i<at)at=i;G.splice(i,1);if(at>i)at--;C.set(nm(e),(C.get(nm(e))||0)+1)}
+   if(C.size){const L=[...C].map(([n,k])=>k>1?`${n} ×${k}`:n).join(", ");G.splice(Math.max(0,Math.min(at,G.length)),0,`<span class="ef g">Lệ tuần: ${L} vào Tư trang</span>`)}}}}catch(e){console.error("nsAllot",e)}return R}}
 /* the card: «Xem đủ trong Sổ ghi (+n)» (n = news lines + people kept off the card), and no «???» anywhere in its prose */
 if(typeof resultShow==="function"){const s0=resultShow;resultShow=function(title,before){NWS.before=before||null;NWS.more=0;NWS.kn=0;let r;try{r=s0.apply(this,arguments)}finally{NWS.before=null}
  try{const t=document.getElementById("rtoast");if(t&&t.classList.contains("karesult")&&t.classList.contains("on")){const L=window.kaLastResult||{};const n=(NWS.more|0)+(NWS.kn|0)+((L.fold&&L.fold.length)|0);

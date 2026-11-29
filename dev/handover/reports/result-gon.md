@@ -22,6 +22,10 @@ The result card (j63 resultShow) pushes EVERY knowledge line learned since the a
 - Night card (jne kitNightEnd): uses kaResultRows only, no KAK day-log → nothing to cut (its people rows already go through nsCard). Looked at Fold still.
 - #dawn week panel (j18/j68i/j87 week book): a curated week book with per-group caps, not a raw day-log dump; 4–6 lines in every run → left unchanged. **MAIN: say if she wants it cut to 3 too.**
 
+## Round 2 (MAIN 205 recs, 29/11 ~20:24Z)
+- (1) #dawn week book: kept as is (MAIN ruling).
+- (2) the Nội vụ phủ pieces (inv entries from:"noivu": jallot / jration / jstip) that came in inside the card's span = ONE Được line «Lệ tuần: Lụa Hàng Châu, Trà Long Tĩnh, Nến sáp vàng ×3 vào Tư trang» (jnsieve kaResultRows wrapper; re-reads the same pure kitInvDelta, every piece still named; other gains untouched). Scan top card: Được 8 rows → 4. one-sieve 7/7, result-gon-scan PASS after it.
+
 ## Before / after (dev/test/result-gon-scan.js, 8 tuần, bot acts whose card spans the buổi change = the owner's case)
 | panel | LIVE c019fcef | review/result-gon |
 |---|---|---|
