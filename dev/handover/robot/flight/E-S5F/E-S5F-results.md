@@ -1,7 +1,7 @@
 # E-S5F results (iPad 1180x820 pointer, real taps, harness e0cad544+dlgdom, LIVE dfd1383b+ / 695be59a02cd)
 | life | bot | seed | build | ending | age | buổi | taps | verdict |
 |---|---|---|---|---|---|---|---|---|
-| E-S5F-ipad-1 | speed | 91608685 | dfd1383b+ / 695be59a02cd | RUNNING | | | | |
+| E-S5F-ipad-1 | speed | 91608685 | dfd1383b+ / 695be59a02cd | STOPPED y5 b623 (no ending): save softlocked on «Cung nữ bị ức hiếp» (cards never dealt) on its build; resumed onto LIVE a777ea9c4b52 11:30Z but the harness stalls on the boot screen after resume (see below) | 22 | 623 | | NOT FINISHED — PLAYSTOP-blocked |
 | E-S5F-ipad-2 | sens | 1062653331 | dfd1383b+ / 695be59a02cd | RUNNING | | | | |
 | E-S5F-ipad-3 | rand | 483841710 | dfd1383b+ / 695be59a02cd | Ban hoa (day 1, right after the debut «Hoàng thượng» dialog Cúi đầu chờ xét / Dâng Kỳ, no board played; HALL ODDS BODY «NONE») | 20 | 1 | 45 | INVALID (ruling a) — BANHOA-KEEP4 family |
 | E-S5F-ipad-4 | rand | 732724770 | dfd1383b+ / 695be59a02cd | Ban hoa (day 1, after debut board «dan» played 4/10 raw 5.50) | 18 | 1 | 72 | VALID (board played) — BANHOA-KEEP4 family |
@@ -21,6 +21,10 @@ Persona tweak (Foreman E 06:51Z) from ipad-6 on: pick=^Dâng <tài>$ → debut �
 | ipad-1 | y5 t52 | «Cung nữ bị ức hiếp» (ksz3 khdlg) | card-hand: cards stay khideout under .k3body (DLG-CLIP) | MAIN 198 09:20Z |
 | ipad-2 | y4 t46 | «Ôn dịch» | kpanel .k3right 0px | MAIN 198 09:45Z |
 | ipad-2 | y5 t48 | «Đại phóng cung nhân» | kpanel .k3right 0px (sh 1104) | results only |
+| ipad-5 | y7 t73 | «Khoa thi Đình» | kpanel .k3right 0px (sh 961) | results only |
 From 09:40Z (E c2): further .k3right hits on 695be59a02cd are logged here only (fix 9ecf9ab0 landing via LC42); MAIN is now 200.
 
 Log-only (watch): ipad-1 after the harness's in-page save reload that cleared «Cung nữ bị ức hiếp» (09:16Z) sat ~63 min on the boot screen «Sửa soạn nhập cung · Tranh người trong kiếp này: đủ cả» (bar full, no button); the harness logged nothing and stuckMin=15 never fired. Killed + resume=1 (fresh browser, same save hash 72e843d7) at 10:21Z → booted at once, play continued b622. Either the in-page reload boot stalls (game) or the harness loop blocked; a fresh page load is fine. Shot kept locally (keep-ipad1-bootstall-1019.png).
+
+LIVE re-check 11:45Z (E c2): reload5 softlock save on LIVE 03f3e338 (page cae8b398dd9c, SW active, iPad) → «Cung nữ bị ức hiếp» deals 2/2 tappable cards on 4/4 loads (cold + 3 reloads, 10–11 s after reload). FIXED on LIVE.
+Harness issue (log-only, for the harness owner): robot-rt e0cad544+dlgdom sat on the boot screen «Sửa soạn nhập cung · đủ cả» for > 60 min after its in-page unstick reload (09:16Z), and again > 8 min after resume=1 on LIVE a777 (11:31Z): no moments, stuckMin never fired. The same save boots in 10–22 s in a plain Playwright page on both builds → a harness wait, not a game hang.
