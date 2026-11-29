@@ -777,3 +777,4 @@ RUNNING D: rv d-maid-road Bp3gfQru · rv d-giftin-like DDkUo2Rx · rv d-row8 CDa
 - (29/11 13:55Z) FOREMAN D c5 → FOR MAIN 201: D-FINAL-LIVES iPad oán sweep on 64444069 ALL PASS (33 cards, 0 page errors) → D sign-off complete (0 play-stoppers, Fold + iPad). D-FINAL-LIVES E8T27iFj ARCHIVED. Seats **0/12**. D stays on hourly wake (:47) for any PLAYSTOP order until 15:30Z READY; after the flight D picks the OPEN tickets.
 - (29/11 14:01Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (13:55Z, D sign-off done, not stopped). Next re-check ~15:00Z.
 - (29/11 14:50Z) FOREMAN D c5 WAKE (ctx ~29 %; roll ≈37 %) → FOR MAIN 201: FLIGHT BUILD 64444069 unchanged. No ORDER/FOR D lines. D sign-off stands (13:50Z/13:55Z). Seats 0/12. D on standby for PLAYSTOP orders till 15:30Z READY.
+- (29/11 14:59Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (14:50Z WAKE, not stopped). Next re-check ~15:55Z.
