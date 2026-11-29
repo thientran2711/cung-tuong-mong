@@ -53,6 +53,14 @@ const src=fs.readFileSync(__dirname+'/act-audit.js','utf8');const LIB=src.slice(
     const rowG=a=>{const d=document.createElement("div");try{d.innerHTML=optLine(a)}catch(e){}const G=q=>[...d.querySelectorAll(q)].map(e=>T(e.textContent)).join(" | ");return{kem:G(".kr-kem .ef"),wrong:G(".kr-thanh .ef, .kr-duoc .ef, .kr-bai .ef, .kr-mat .ef")}};
     const inK=Lg.filter(a=>/nàng ta ghen \+/.test(rowG(a).kem)),wr=Lg.filter(a=>/nàng ta ghen \+/.test(rowG(a).wrong));
     chk(Lg.length>0&&inK.length>0&&!wr.length,`c: jealousy verdict in Kèm on ${inK.length} of ${Lg.length} options, in Được / Bại on ${wr.length} (${wr.slice(0,3).map(a=>T(a.n)).join(", ")})`)}}
+  /* E-GAIN4E-RV (c3): a MIXED verdict — toilRival joins the praise and «nàng ta ghen +N» with « · » when she dresses plain but her face is tuyệt sắc
+     (toilSeeRule k praise + g). The praise is HER gain → Được / Thành; the jealousy is a loss → Kèm. Without the jtoil kemG split the whole verdict sat in Kèm
+     (the kit only lifts an all-green «kèm:» into Được) — SOURCE mutant jtoil «gx=PC.filter(toilGainP)» → «gx=[]» must FAIL here. */
+  {const tr0=window.toilRival,to0=window.toilOn;let Lm=[];try{window.toilOn=()=>true;window.toilRival=(v,d)=>d?null:{txt:"nàng ta chuộng giản dị: quý ta +"+BAL.toil.praisePlain+" · dung nhan ta tuyệt sắc: nàng ta ghen +"+BAL.toil.ghenTuyet,aff:BAL.toil.praisePlain,g:BAL.toil.ghenTuyet};AA.restore();
+    for(const sf of AA.surfaces().filter(s=>s.place)){AA.restore();AA.show(sf);const P=curPeople();const i=P.findIndex(x=>x.kind==="rival"&&x.ref);if(i<0)continue;Lm=talkOpts(P[i]).filter(Boolean);break}}finally{window.toilRival=tr0;window.toilOn=to0}
+   const rowM=a=>{const d=document.createElement("div");try{d.innerHTML=optLine(a)}catch(e){}const G=q=>[...d.querySelectorAll(q)].map(e=>T(e.textContent)).join(" | ");return{du:G(".kr-thanh .ef, .kr-duoc .ef"),kem:G(".kr-kem .ef"),bad:G(".kr-bai .ef, .kr-mat .ef, .kr-note .ef")}};
+   const RM=Lm.map(a=>[a,rowM(a)]),okM=RM.filter(([a,r])=>/quý ta \+/.test(r.du)&&/nàng ta ghen \+/.test(r.kem)),wrM=RM.filter(([a,r])=>/quý ta \+/.test(r.kem+" "+r.bad)||/nàng ta ghen \+/.test(r.du+" "+r.bad));
+   chk(Lm.length>0&&okM.length>0&&!wrM.length,`c3: mixed verdict — praise in Được + jealousy in Kèm on ${okM.length} of ${Lm.length} options, misplaced on ${wrM.length} (${wrM.slice(0,3).map(([a])=>T(a.n)).join(", ")})`)}
   /* (d) */
   {let n=0,bad=[],help=null;/* same world as (c): a second AA.scen builds another world */for(const dt of [0,1,2])for(const sf of AA.surfaces().filter(s=>s.place)){AA.restore();S.turn=(S.turn||0)+dt;AA.show(sf);const P=curPeople();
     P.forEach((pp,i)=>{if(pp.kind!=="rival"&&pp.kind!=="hh")return;let A=[];try{A=talkOpts(pp)}catch(e){return}

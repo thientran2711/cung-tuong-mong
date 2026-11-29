@@ -22,9 +22,11 @@ function j25Gain(G){const G1=G.filter(s=>!J25NOTE(s)),G2=G.filter(J25NOTE);retur
 function optK(a){try{if(a&&(typeof a.k==="number"||(typeof deck!=="undefined"&&Array.isArray(deck)&&deck.includes(a))))return cardCost(a)}catch(e){}return talkK(a)}
 window.optK=optK;
 optLine=function(a){const o=oddsOf(a),capd=oddsCapped(a);const rolled=o<100&&!a.lock;const tc=optK(a);
- /* ACT-MOVE-6 + E-GAIN4C: a side effect that comes either way (jtoil look reaction): her gain «kemG» as «được:», a loss «kem» as «kèm:» — both BEFORE the
-    failure segment (the kit hangs a «kèm:» on the block before it: written after «hỏng:» the praise sat in Bại) */
- const kx=l=>{const ins=(a.kemG?" · được: "+a.kemG:"")+(a.kem?" · kèm: "+a.kem:"");if(!ins)return l;const m=/ · (hỏng|bại)\s*:/i.exec(l);return m?l.slice(0,m.index)+ins+l.slice(m.index):l+ins};
+ /* ACT-MOVE-6: a side effect that comes either way (jtoil look reaction). K-KEM-EITHER (KK82, RV-199 INFO «Hỏi han sức khỏe»): labelled «kèm ngay:» so the kit rows (j63) put it above THÀNH / BẠI (gain → «Được ngay», loss → «Kèm»), never inside ONE block (the dress praise sat green inside BẠI, or only in THÀNH).
+    E-GAIN4C on KK82 (law 3, one design = the kit's either-way block a): HER gain pieces «kemG» (jtoil toilGainP) go on the kit label «được ngay:», the loss pieces «kem» on «kèm ngay:» —
+    a MIXED verdict (praise + «ghen +») on one «kèm ngay:» printed all of it in Kèm (e-gain4-unit c3) */
+ const kx=l=>{const xs=String(l).replace(/<[^>]+>/g,"");/* say a gain once: a door line (doorGain of its members) may already name it */const g=String(a.kemG||"").split(", ").filter(t=>{const h=String(t).replace(/<[^>]+>/g,"").split(":")[0].trim();return t&&!(h&&xs.includes(h))}).join(", ");
+  return l+(g?" · được ngay: "+g:"")+(a.kem?" · kèm ngay: "+a.kem:"")};
  if(a.k&&AOUT[a.k]){return kitParse(kx(actLineRaw(a.k,rolled?word(o):"",[`${tc} khắc`,fmt(a.c||{})].filter(Boolean).join(", "))))}/* ACT-MOVE-6: kit rows like every other path (was the raw line: an empty card body where the frame does not re-parse) */
  /* ACT-MOVE-6 law 3: an x that already carries its own kit labels (odds word · thành: … · hỏng: …, e.g. jration «Lấy trộm son phấn») is passed whole — never nested inside one «thành:» row */
  {const xp=String(a.x||"").replace(/<[^>]+>/g,"");if(/(^|·\s*)(thành|hỏng|kèm|được|bại)\s*:/i.test(xp)){const ow=rolled&&!xp.split(" · ").some(s=>KA_ODDS.test(s.trim()))?word(o):"";return kitParse(kx([ow,`tốn: ${tc} khắc${a.c&&fmt(a.c)?", "+fmt(a.c):""}`,String(a.x)].filter(Boolean).join(" · ")))}}
