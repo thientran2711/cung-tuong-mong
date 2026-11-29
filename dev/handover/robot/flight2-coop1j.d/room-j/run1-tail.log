@@ -1,0 +1,40 @@
+BOARD hat 5 moves 8/10 raw 3.79 (22 s, area 0, drag 0, hold 5, btn 0, sens)
+BOARD hat 8 moves 8/10 raw 3.91 (23 s, area 0, drag 0, hold 8, btn 0, sens)
+BOARD mua 14 moves 4/10 raw 2.95 (48 s, area 0, drag 0, hold 0, btn 0, sens)
+BOARD hat 6 moves 10/10 raw 4.95 (22 s, area 0, drag 0, hold 6, btn 0, sens)
+BOARD mua 22 moves 8/10 raw 6.87 (48 s, area 0, drag 0, hold 0, btn 0, sens)
+BOARD hat 2 moves 6/10 raw 1.67 (23 s, area 0, drag 0, hold 2, btn 0, sens)
+BOARD mua 7 moves 1/10 raw 0.40 (63 s, area 0, drag 0, hold 0, btn 0, sens)
+CP buổi 600 year 5 save 0 chars
+CP buổi 600 year 5 save 0 chars
+BOARD dauho 6 moves 10/10 raw 8.33 (18 s, area 0, drag 6, hold 0, btn 0, sens)
+BOARD mua 27 moves 10/10 raw 9.33 (43 s, area 0, drag 0, hold 0, btn 0, sens)
+BOARD hat 39 moves 10/10 raw 8.24 (22 s, area 0, drag 0, hold 39, btn 0, sens)
+BOARD mua 24 moves 8/10 raw 7.40 (47 s, area 0, drag 0, hold 0, btn 0, sens)
+BOARD dan 14 moves 4/10 raw 4.40 (21 s, area 0, drag 0, hold 0, btn 0, sens)
+BOARD hat 2 moves 7/10 raw 2.03 (22 s, area 0, drag 0, hold 2, btn 0, sens)
+STATUS coop-rt-flight2-coop1j-j-guest-k1 · buổi 642 · year 5 · rank 1 · bugs 12 · stuck 0 · dead buttons 0
+STATUS coop-rt-flight2-coop1j-j-host-k1 · buổi 643 · year 5 · rank 0 · bugs 6 · stuck 0 · dead buttons 2
+CP buổi 650 year 5 save 0 chars
+CP buổi 650 year 5 save 0 chars
+BOARD hat 6 moves 7/10 raw 2.37 (23 s, area 0, drag 0, hold 6, btn 0, sens)
+BOARD mua 16 moves 4/10 raw 4.64 (46 s, area 0, drag 0, hold 0, btn 0, sens)
+BOARD mua 3 moves 0/10 raw 0.29 (34 s, area 3, drag 0, hold 0, btn 0, sens)
+BOARD banh 73 moves 10/10 raw 9.97 (21 s, area 0, drag 4, hold 69, btn 0, sens)
+BOARD hat 6 moves 9/10 raw 3.40 (22 s, area 0, drag 0, hold 6, btn 0, sens)
+BOARD hat 2 moves 7/10 raw 1.10 (23 s, area 0, drag 0, hold 2, btn 0, sens)
+BOARD hat 39 moves 10/10 raw 8.21 (22 s, area 0, drag 0, hold 39, btn 0, sens)
+CP buổi 700 year 6 save 0 chars
+CP buổi 700 year 6 save 0 chars
+BUG coop friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)
+PAGE CONSOLE error ×3: Failed to load resource: the server responded with a status of 429 (Too Many Requests) — /hello
+PAGE CONSOLE error ×2: Failed to load resource: the server responded with a status of 404 (File not found) — /%23n
+PAGE CONSOLE error ×100: Failed to load resource: the server responded with a status of 404 (File not found) — /%23n
+BOARD mua 7 moves 2/10 raw 1.35 (36 s, area 0, drag 0, hold 0, btn 0, sens)
+BOARD hat 5 moves 8/10 raw 3.72 (22 s, area 0, drag 0, hold 5, btn 0, sens)
+SEAT LIFE DONE host k1 HARNESS
+SEAT LIFE DONE guest k1 HARNESS
+browserContext.close: Target page, context or browser has been closed
+    at async /home/user/wt/coop1j-p2/dev/test/robot-rt-coop.js:86:34 {
+  log: []
+}

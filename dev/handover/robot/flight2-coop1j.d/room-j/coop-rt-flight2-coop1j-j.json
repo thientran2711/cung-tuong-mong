@@ -1,0 +1,3725 @@
+{
+ "run": {
+  "tag": "flight2-coop1j-j",
+  "url": "http://127.0.0.1:8780/",
+  "harness": "realtap",
+  "args": {
+   "host": "ipad",
+   "guest": "fold",
+   "kiep": "50",
+   "seed": "2026112623",
+   "tag": "flight2-coop1j-j",
+   "pin": "1",
+   "trueReload": "1"
+  },
+  "at": "2026-11-29T11:55:45.708Z"
+ },
+ "pairs": [
+  {
+   "job": {
+    "id": "coop-rt-flight2-coop1j-j",
+    "kiep": 50,
+    "seed": 2026112623
+   },
+   "lives": [
+    {
+     "seat": "host",
+     "dev": "ipad",
+     "kiep": 1,
+     "extra": false,
+     "room": "8JNW",
+     "life": {
+      "id": "HARNESS",
+      "type": "harness"
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "2e01affc",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 636,
+        "lvl": 1,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 2445,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2457,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2719,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4129,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4322,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4595,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4900,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5168,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5179,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5190,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5201,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5212,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5223,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5233,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5244,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5255,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5431,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5442,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6363,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6740,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7486,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8211,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8630,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9023,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9034,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9045,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9096,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10541,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10626,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10637,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10648,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10660,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10760,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10848,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11128,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11140,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11216,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11227,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 12574,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13134,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14239,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 16779,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 16791,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 17183,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 17194,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 17205,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 17999,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 18170,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 18478,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19483,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19495,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 20123,
+        "lvl": 3,
+        "layer": "#coopfz",
+        "title": ""
+       }
+      ],
+      "slice": null,
+      "mgBackN": 17,
+      "mgBackQuitN": 0,
+      "consoleErrN": 29,
+      "builds": [
+       {
+        "s": "e124b118",
+        "b": "fa4c99882edd",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "e124b118",
+       "b": "fa4c99882edd",
+       "t": "2026-11-29T11:36Z",
+       "at": "2026-11-29T11:55:50.047Z"
+      },
+      "pinUrl": "http://127.0.0.1:8780/",
+      "build": {
+       "s": "e124b118",
+       "b": "fa4c99882edd",
+       "t": "2026-11-29T11:36Z"
+      },
+      "areaTaps": 1495,
+      "bareCovered": 160,
+      "bareCoveredBy": {
+       "top changed div#kload.modal.kpscene.kload → div#modal.modal.kptitle.kpthome": 1,
+       "div.kscn-veil over section#panel.panel": 3,
+       "div.kscn-veil over button.tok.fig.bob": 1,
+       "div.kscn-veil over img#mefig.j59sz": 1,
+       "not on the layer scanned": 141,
+       "div.kne.kne-beat over section#panel.panel.kpane": 5,
+       "div.kne.kne-beat over section#panel.panel.kpane.kpfr": 4,
+       "div.kscrv-l over section#panel.panel.kpane.kpfr": 1,
+       "b.kdt1 over section#panel.panel.kpane": 1,
+       "div.kscrv-l over section#panel.panel.kpane": 1,
+       "moving button.card.kcard.ka": 1
+      },
+      "ident": {
+       "name": "Quách Thải Vi",
+       "org": "Cung nữ được sủng hạnh",
+       "born": -17,
+       "at": 1
+      },
+      "skipLayerTaps": 1097,
+      "twoTap": {
+       "hand": 409,
+       "plaque": 29,
+       "chosen": 417,
+       "liftOnly": 0,
+       "chipFail": 0,
+       "oneTap": 9,
+       "reLaid": 1,
+       "noLift": 1,
+       "chipNoFx": 10,
+       "closeNoFx": 7,
+       "offTap": 1
+      },
+      "infoTaps": 526,
+      "oneTapLog": [
+       "1 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ·  frame changed",
+       "1 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ·  frame changed",
+       "1 · Làm quen với tú nữTốn1 khắcĐượcbiết mặt  · S moved frame changed",
+       "2 · Trò chuyện với Tú nữ Lục Linh VậnTốn1 kh · S moved frame changed",
+       "2 · Trò chuyện với Tú nữ Lục Linh VậnTốn1 kh · S moved frame changed",
+       "2 · Trò chuyện với Tú nữ Lục Linh VậnTốn1 kh · S moved frame changed",
+       "195 · Từ chốiTốnkhôngĐượcBạc +Mấtthiện cảm −Gợ ·  frame changed",
+       "329 · Tắm gội chờ giáTốnkhôngĐượcđược thị tẩm, · S moved frame changed",
+       "397 · Giao việc phòng bị · Tốn 1 khắc · S moved frame changed"
+      ],
+      "dlgScroll": 214,
+      "scrolls": 218,
+      "deadChecks": 10,
+      "deadCheckMs": 30133,
+      "reLaidLog": [
+       "1 · .dlg «Tây sở» · Ta bảo: «Đồ tỷ nhiều thì để trên rương c"
+      ],
+      "hallOdds": [
+       {
+        "buoi": 1,
+        "layer": ".dlg",
+        "title": "Hoàng thượng",
+        "word": null,
+        "careful": true
+       }
+      ],
+      "mgQuickSkipped": 6,
+      "mgReady": 26,
+      "mgMiss": 60,
+      "boards": [
+       {
+        "at": 201,
+        "buoi": 1,
+        "kind": "huong",
+        "layer": "#kg82",
+        "moves": 18,
+        "area": 0,
+        "drags": 15,
+        "holds": 0,
+        "btns": 3,
+        "s": 11,
+        "res": "10/10 raw 9.61",
+        "raw": 9.608500737679028
+       },
+       {
+        "at": 367,
+        "buoi": 5,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 29,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 32,
+        "res": "9/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 535,
+        "buoi": 13,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 29,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 31,
+        "res": "8/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 7778,
+        "buoi": 305,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 29,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 38,
+        "res": "7/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 7868,
+        "buoi": 309,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 10,
+        "area": 0,
+        "drags": 0,
+        "holds": 10,
+        "btns": 0,
+        "s": 22,
+        "res": "5/10 raw 5.20",
+        "raw": 5.200150970672482
+       },
+       {
+        "at": 8041,
+        "buoi": 313,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 10,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 53,
+        "res": "0/10 raw 3.49",
+        "raw": 3.4857142857142858
+       },
+       {
+        "at": 8190,
+        "buoi": 317,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 7,
+        "area": 0,
+        "drags": 0,
+        "holds": 7,
+        "btns": 0,
+        "s": 22,
+        "res": "4/10 raw 4.28",
+        "raw": 4.277708859135047
+       },
+       {
+        "at": 8382,
+        "buoi": 325,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 9,
+        "area": 0,
+        "drags": 0,
+        "holds": 9,
+        "btns": 0,
+        "s": 22,
+        "res": "4/10 raw 4.60",
+        "raw": 4.6017533460206534
+       },
+       {
+        "at": 8610,
+        "buoi": 333,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 7,
+        "area": 0,
+        "drags": 0,
+        "holds": 7,
+        "btns": 0,
+        "s": 22,
+        "res": "3/10 raw 3.03",
+        "raw": 3.030403056717734
+       },
+       {
+        "at": 8682,
+        "buoi": 336,
+        "kind": "dan",
+        "layer": "#kg82",
+        "moves": 16,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 21,
+        "res": "1/10 raw 5.00",
+        "raw": 4.999999999999998
+       },
+       {
+        "at": 8780,
+        "buoi": 337,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 2,
+        "area": 0,
+        "drags": 0,
+        "holds": 2,
+        "btns": 0,
+        "s": 17,
+        "res": "0/10 raw 0.83",
+        "raw": 0.8297012378362013
+       },
+       {
+        "at": 9129,
+        "buoi": 346,
+        "kind": "tho",
+        "layer": "#kg82",
+        "moves": 10,
+        "area": 0,
+        "drags": 10,
+        "holds": 0,
+        "btns": 0,
+        "s": 15,
+        "res": "9/10 raw 8.84",
+        "raw": 8.836011681010532
+       },
+       {
+        "at": 9219,
+        "buoi": 349,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 2,
+        "area": 0,
+        "drags": 0,
+        "holds": 2,
+        "btns": 0,
+        "s": 16,
+        "res": "1/10 raw 0.62",
+        "raw": 0.6162564001305708
+       },
+       {
+        "at": 9337,
+        "buoi": 353,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 28,
+        "area": 1,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 33,
+        "res": "8/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 12431,
+        "buoi": 464,
+        "kind": "dan",
+        "layer": "#kg82",
+        "moves": 14,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 21,
+        "res": "3/10 raw 4.40",
+        "raw": 4.399999999999999
+       },
+       {
+        "at": 17861,
+        "buoi": 641,
+        "kind": "dan",
+        "layer": "#kg82",
+        "moves": 14,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 21,
+        "res": "4/10 raw 4.40",
+        "raw": 4.399999999999999
+       },
+       {
+        "at": 19027,
+        "buoi": 675,
+        "kind": "banh",
+        "layer": "#kg82",
+        "moves": 73,
+        "area": 0,
+        "drags": 4,
+        "holds": 69,
+        "btns": 0,
+        "s": 21,
+        "res": "10/10 raw 9.97",
+        "raw": 9.968640625000699
+       }
+      ],
+      "boardN": 17,
+      "mgPeekTaps": 307,
+      "boardTaps": 307,
+      "mgBackWhy": [
+       {
+        "at": 201,
+        "buoi": 1,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 368,
+        "buoi": 5,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 535,
+        "buoi": 13,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 7779,
+        "buoi": 305,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 7870,
+        "buoi": 309,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 8052,
+        "buoi": 313,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 8193,
+        "buoi": 317,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 8383,
+        "buoi": 325,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 8611,
+        "buoi": 333,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 8682,
+        "buoi": 336,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 8786,
+        "buoi": 337,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 9129,
+        "buoi": 346,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 9223,
+        "buoi": 349,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 9339,
+        "buoi": 353,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 12432,
+        "buoi": 464,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 17861,
+        "buoi": 641,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 19027,
+        "buoi": 675,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       }
+      ],
+      "nextNoTurn": 234,
+      "dlgClose": 349,
+      "skipCoverTaps": 17,
+      "skipTaps": 54,
+      "deadCheckDefer": 2,
+      "kfocVisits": 49,
+      "offSkip": 170,
+      "offSkipLog": [
+       "25 · .kfoc «» · Thêm thái giám · Tốn Bạc 20",
+       "25 · .kfoc «» · Trò chuyện với cung nữ · Tốn 1 khắc",
+       "25 · .kfoc «» · Giao việc phòng bị · Tốn 1 khắc",
+       "25 · .kfoc «» · Thêm cung nữ · Tốn Bạc 20",
+       "25 · .kfoc «» · Chọn làm cung nữ thân cận · Tốn Bạc 30",
+       "25 · .kfoc «» · Dò la tin tức · Tốn 1 khắc",
+       "42 · .kfoc «» · Xóa dấu vết · Tùy duyên · Tốn 2 khắc · 4",
+       "42 · .kfoc «» · Thôi làm cung nữ thân cận",
+       "126 · .kfoc «» · Cài người vào cung khác · Mong manh · Tố",
+       "329 · .kfoc «» · Xóa dấu vết · Tùy duyên · Tốn 2 khắc · 1",
+       "561 · .kfoc «» · Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ",
+       "723 · .kfoc «» · Xóa dấu vết · Có cơ · Tốn 2 khắc · 10 bạ"
+      ],
+      "closeNoFxLog": [
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 418425:-1131674080→418425:-1131674080 screen .kfoc «»",
+       "Xóa dấu vết · Tùy duyên · Tốn 2 khắc · 1 · S 420120:-1036864649→420120:-1036864649 screen .kfoc «»",
+       "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 481287:-1424994768→481287:-1424994768 screen .kfoc «»",
+       "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 503520:1149007817→503520:1149007817 screen .kfoc «»",
+       "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 497095:1667296863→497095:1667296863 screen .kfoc «»",
+       "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 508170:-322054664→508170:-322054664 screen .kfoc «»",
+       "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 530686:-1509758537→530686:-1509758537 screen .kfoc «»"
+      ],
+      "offTapLog": [
+       "597 · Quẻ Thượng (Con cái) · lifts · Thêm cung nữ Tốn Bạc 20 !"
+      ],
+      "peerRejoin": 1
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "game|two-tap hand «Trò chuyện với Tú nữ Diêu Ngưng SươngTốn»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "type": "game",
+       "msg": "two-tap hand «Trò chuyện với Tú nữ Diêu Ngưng SươngTốn»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "n": 1,
+       "at": 247,
+       "screen": ".dlg «Đông sở»",
+       "S": "53079:-1303340811",
+       "frame": "VIỆC Đông sở Ngày thứ ba — Chờ chiếu · Buổi trưa · còn mười một khắc Ở Đông sở lúc này có Tú nữ Lục Linh Vận, Tú nữ Yến Dao Cầm, Tú nữ Diêu Ngưng Sương, Tú nữ Tào Cẩm Sắt. Trò chuyện với Tú nữ Tốn1 kh",
+       "khd": [
+        [
+         228425,
+         "click d0 tr0 @0,0 t=BUTTON.opt.ka.kart.kopt|Làm quen với tú nữ CARD busy0 klift1 dis0 khand1 fp=DIV.modal.kstg|VIỆCĐông sởĐông sở"
+        ],
+        [
+         230543,
+         "pointerdown d0 tr1 @462,560 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+        ],
+        [
+         230544,
+         "pointerup d0 tr1 @462,560 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+        ],
+        [
+         230545,
+         "click d1 tr1 @461,559 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+        ],
+        [
+         230997,
+         "pointerdown d0 tr1 @374,636 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+        ],
+        [
+         231001,
+         "pointerup d0 tr1 @374,636 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+        ],
+        [
+         231001,
+         "click d1 tr1 @374,635 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+        ],
+        [
+         231003,
+         "click d0 tr0 @0,0 t=BUTTON.opt.ka.kart.kopt|Trò chuyện với Tú  CARD busy0 klift0 dis0 khand1 fp=DIV.modal.kstg|VIỆCĐông sởĐông sở"
+        ],
+        [
+         235069,
+         "pointerdown d0 tr1 @474,549 t=B.seal|THÀNH fp=B.seal|THÀNH"
+        ],
+        [
+         235070,
+         "pointerup d0 tr1 @474,549 t=B.seal|THÀNH fp=B.seal|THÀNH"
+        ],
+        [
+         235070,
+         "click d1 tr1 @474,548 t=B.seal|THÀNH fp=B.seal|THÀNH"
+        ],
+        [
+         235511,
+         "pointerdown d0 tr1 @468,628 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+        ],
+        [
+         235513,
+         "pointerup d0 tr1 @468,628 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+        ],
+        [
+         235513,
+         "click d1 tr1 @468,627 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+        ],
+        [
+         235525,
+         "LIFT BUTTON.opt.ka.kart.kopt|Trò chuyện với Tú "
+        ],
+        [
+         235727,
+         "pointerdown d0 tr1 @826,295 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+        ],
+        [
+         235736,
+         "pointerup d0 tr1 @826,295 t=BUTTON.kbtn.khok.kpk-gob.kfdown|✓ fp=BUTTON.kbtn.khok.kpk-gob.kfdown|✓"
+        ],
+        [
+         235737,
+         "click d1 tr1 @826,295 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+        ],
+        [
+         236003,
+         "click d0 tr0 @0,0 t=BUTTON.opt.ka.kart.kopt|Trò chuyện với Tú  CARD busy0 klift1 dis0 khand1 fp=DIV.modal.kstg|VIỆCĐông sởĐông sở"
+        ],
+        [
+         238101,
+         "pointerdown d0 tr1 @474,569 t=B.seal|THÀNH fp=B.seal|THÀNH"
+        ],
+        [
+         238102,
+         "pointerup d0 tr1 @474,569 t=B.seal|THÀNH fp=B.seal|THÀNH"
+        ],
+        [
+         238102,
+         "click d1 tr1 @474,568 t=B.seal|THÀNH fp=B.seal|THÀNH"
+        ],
+        [
+         238565,
+         "pointerdown d0 tr1 @800,705 t=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú  fp=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú "
+        ],
+        [
+         238567,
+         "pointerup d0 tr1 @800,705 t=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú  fp=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú "
+        ],
+        [
+         238567,
+         "click d1 tr1 @800,704 t=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú  fp=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú "
+        ]
+       ]
+      },
+      {
+       "k": "game|two-tap plaque «Thêm cung nữ · Tốn Bạc 20»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Thêm cung nữ · Tốn Bạc 20»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 1,
+       "at": 2036,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "game|two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 1,
+       "at": 8456,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "game|two-tap plaque «Xóa dấu vết · Tùy duyên · Tốn 2 khắc · 1»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Xóa dấu vết · Tùy duyên · Tốn 2 khắc · 1»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 1,
+       "at": 8694,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "game|two-tap plaque «Dò la tin tức · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Dò la tin tức · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 1,
+       "at": 10677,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "game|two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 6,
+       "at": 13185,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "coop|friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "type": "coop",
+       "msg": "friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "n": 1,
+       "at": 20123
+      },
+      {
+       "type": "harness",
+       "msg": "runner error: page.evaluateHandle: Target page, context or browser has been closed",
+       "n": 1
+      }
+     ],
+     "dead": [
+      {
+       "k": "DEAD BUTTON",
+       "screen": "page «Hàm An cung · Tuy Phúc hiên · Ở đây còn 1 người.»",
+       "label": "Tất cả 17/20Nghỉ ngơi 3/3Giao thiệp 3/4Học tập · T",
+       "cover": "outside viewport",
+       "shot": "/home/user/wt/out-coop1j-j/shots-coop-rt-flight2-coop1j-j-host-k1/dead-ipad-1795966018348.png",
+       "dev": "ipad",
+       "at": 12674,
+       "S": {
+        "dead": false,
+        "y": 4,
+        "t": 40,
+        "w": 0,
+        "b": 3,
+        "age": 21,
+        "rank": 0,
+        "name": "Quách Thải Vi",
+        "org": "Cung nữ được sủng hạnh",
+        "kend": "",
+        "fate": ""
+       }
+      },
+      {
+       "k": "DEAD BUTTON",
+       "screen": "page «Hàm An cung · Tuy Phúc hiên · Ở đây còn 1 người.»",
+       "label": "Tất cả 17/20Nghỉ ngơi 3/3Giao thiệp 3/4Học tập · T",
+       "cover": "outside viewport",
+       "shot": "/home/user/wt/out-coop1j-j/shots-coop-rt-flight2-coop1j-j-host-k1/dead-ipad-1795967484389.png",
+       "dev": "ipad",
+       "at": 14140,
+       "S": {
+        "dead": false,
+        "y": 4,
+        "t": 44,
+        "w": 2,
+        "b": 3,
+        "age": 21,
+        "rank": 0,
+        "name": "Quách Thải Vi",
+        "org": "Cung nữ được sủng hạnh",
+        "kend": "",
+        "fate": ""
+       }
+      }
+     ],
+     "buoi": 725,
+     "saves": [
+      {
+       "buoi": 50,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 100,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 150,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 200,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 250,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 300,
+       "year": 3,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 350,
+       "year": 3,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 400,
+       "year": 3,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 450,
+       "year": 4,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 500,
+       "year": 4,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 550,
+       "year": 4,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 600,
+       "year": 5,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 650,
+       "year": 5,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 700,
+       "year": 6,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      }
+     ]
+    },
+    {
+     "seat": "guest",
+     "dev": "fold",
+     "kiep": 1,
+     "extra": false,
+     "room": "8JNW",
+     "life": {
+      "id": "HARNESS",
+      "type": "harness"
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "2e01affc",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 53,
+        "lvl": 1,
+        "layer": "#modal",
+        "title": "Đợi hảo hữu chọn thân phận",
+        "skipped": "co-op lobby: wait for the friend, never «Lui»"
+       },
+       {
+        "at": 1201,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1212,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2341,
+        "lvl": 1,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 2637,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2851,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2982,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2994,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3004,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3372,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3611,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3728,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3740,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3993,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4003,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4015,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4025,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4036,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4220,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4784,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5524,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 5535,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6257,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6268,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 6279,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7160,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7171,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7182,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7548,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7683,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 7694,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8096,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8108,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 8293,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 9611,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10063,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10943,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10954,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 10965,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11393,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11404,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11415,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11426,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11652,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 11871,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 12055,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 12921,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13066,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13500,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13511,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 13522,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14440,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14767,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14908,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 14919,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 15674,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 16656,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 17075,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 17574,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 18763,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19205,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19216,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19227,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19238,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19697,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19780,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19839,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19850,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19861,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19930,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19941,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 19952,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 20058,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 20121,
+        "lvl": 3,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 20266,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       }
+      ],
+      "slice": null,
+      "mgBackN": 57,
+      "mgBackQuitN": 0,
+      "consoleErrN": 123,
+      "builds": [
+       {
+        "s": "e124b118",
+        "b": "fa4c99882edd",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "e124b118",
+       "b": "fa4c99882edd",
+       "t": "2026-11-29T11:36Z",
+       "at": "2026-11-29T11:55:49.775Z"
+      },
+      "pinUrl": "http://127.0.0.1:8780/",
+      "build": {
+       "s": "e124b118",
+       "b": "fa4c99882edd",
+       "t": "2026-11-29T11:36Z"
+      },
+      "areaTaps": 2015,
+      "bareCovered": 581,
+      "bareCoveredBy": {
+       "top changed div#kload.modal.kpscene.kload → div#modal.modal.kptitle.kpthome": 1,
+       "moving button.kbtn.krgo": 1,
+       "top changed img.kmeg-d.kmeg-dr → div.kmeg-gate": 1,
+       "div.kscn-veil over button.tok.fig.bob": 3,
+       "div.kscn-veil over img#mefig.j59sz": 2,
+       "span.kscn-tag over button.tok.fig.bob": 1,
+       "div.kscn-veil over section#panel.panel.kpane": 26,
+       "div.kscn-veil over input#osq.kinput": 5,
+       "div.kph over section#panel.panel.kpane": 2,
+       "div.kscn-col over section#panel.panel.kpane": 1,
+       "not on the layer scanned": 514,
+       "top changed div.kscrv-l → div.kne.kne-beat": 9,
+       "div.kne.kne-beat over section#panel.panel.kpane.kpfr": 1,
+       "div.kscrv-l over button.tok.fig.bob": 2,
+       "top changed b.kdt1 → div.kne.kne-beat": 2,
+       "div.kne.kne-beat over button.tok.fig.bob": 3,
+       "div.kne.kne-beat over button.mspot.mzone.kglban": 1,
+       "div.kscrv-l over button.mspot": 1,
+       "b.kdt1 over button.tok.fig.bob": 2,
+       "top changed div.kne.kne-beat → div#coopfz.modal.kpscene": 2,
+       "div.kne.kne-beat over section#panel.panel.kpane": 1
+      },
+      "typed": 1,
+      "ident": {
+       "name": "Sử Ngọc Thù",
+       "org": "Con gái Tể tướng",
+       "born": -17,
+       "at": 1
+      },
+      "twoTap": {
+       "hand": 469,
+       "plaque": 26,
+       "chosen": 474,
+       "liftOnly": 0,
+       "chipFail": 0,
+       "reLaid": 4,
+       "noLift": 4,
+       "chipNoFx": 13,
+       "closeNoFx": 8,
+       "oneTap": 4
+      },
+      "reLaidLog": [
+       "1 · .dlg «Thân phận kiếp này» · Vào cung ngayTốnkhôngĐượcvào cung ngay·đ",
+       "138 · page «Khải Tường cung · Tĩnh Nghi tr» · Xóa dấu vết · Có cơ · Tốn 2 khắc",
+       "591 · page «Hàm An cung · cung nữ trai · Ở» · Xóa dấu vết · Có cơ · Tốn 2 khắc · 10 bạ",
+       "665 · .dlg «Kính sự phòng» · Khó lườngChặn ngự giáTốnkhôngThànhdựa và"
+      ],
+      "skipLayerTaps": 1162,
+      "infoTaps": 604,
+      "hallOdds": [
+       {
+        "buoi": 1,
+        "layer": ".dlg",
+        "title": "Hoàng thượng",
+        "word": null,
+        "careful": true
+       }
+      ],
+      "noHitScroll": 1,
+      "dlgClose": 425,
+      "nextNoTurn": 343,
+      "mgReady": 72,
+      "boards": [
+       {
+        "at": 373,
+        "buoi": 5,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 5,
+        "btns": 0,
+        "s": 22,
+        "res": "5/10 raw 2.57",
+        "raw": 2.56560772063196
+       },
+       {
+        "at": 521,
+        "buoi": 13,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 40,
+        "area": 0,
+        "drags": 0,
+        "holds": 40,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 8.55",
+        "raw": 8.545951408415599
+       },
+       {
+        "at": 722,
+        "buoi": 17,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 38,
+        "area": 0,
+        "drags": 0,
+        "holds": 38,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 8.16",
+        "raw": 8.163960372236538
+       },
+       {
+        "at": 803,
+        "buoi": 21,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 13,
+        "area": 0,
+        "drags": 0,
+        "holds": 13,
+        "btns": 0,
+        "s": 21,
+        "res": "9/10 raw 6.05",
+        "raw": 6.045988507599864
+       },
+       {
+        "at": 930,
+        "buoi": 25,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 6,
+        "area": 0,
+        "drags": 0,
+        "holds": 6,
+        "btns": 0,
+        "s": 21,
+        "res": "5/10 raw 2.85",
+        "raw": 2.8522403593018226
+       },
+       {
+        "at": 1588,
+        "buoi": 57,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 8,
+        "area": 0,
+        "drags": 0,
+        "holds": 8,
+        "btns": 0,
+        "s": 22,
+        "res": "7/10 raw 3.11",
+        "raw": 3.1115232150745715
+       },
+       {
+        "at": 1791,
+        "buoi": 65,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 29,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 42,
+        "res": "9/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 2012,
+        "buoi": 77,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 5,
+        "btns": 0,
+        "s": 20,
+        "res": "7/10 raw 3.38",
+        "raw": 3.3782949442534074
+       },
+       {
+        "at": 2139,
+        "buoi": 81,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 6,
+        "area": 0,
+        "drags": 0,
+        "holds": 6,
+        "btns": 0,
+        "s": 22,
+        "res": "8/10 raw 3.07",
+        "raw": 3.073879859781509
+       },
+       {
+        "at": 2265,
+        "buoi": 85,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 24,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 44,
+        "res": "6/10 raw 8.57",
+        "raw": 8.571428571428571
+       },
+       {
+        "at": 2421,
+        "buoi": 89,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 7,
+        "area": 0,
+        "drags": 0,
+        "holds": 7,
+        "btns": 0,
+        "s": 23,
+        "res": "9/10 raw 4.38",
+        "raw": 4.381574136074143
+       },
+       {
+        "at": 2448,
+        "buoi": 90,
+        "kind": "doi",
+        "layer": "#kg82",
+        "moves": 12,
+        "area": 0,
+        "drags": 12,
+        "holds": 0,
+        "btns": 0,
+        "s": 14,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 2589,
+        "buoi": 97,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 8,
+        "area": 0,
+        "drags": 0,
+        "holds": 8,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 6.14",
+        "raw": 6.139438189733207
+       },
+       {
+        "at": 2827,
+        "buoi": 105,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 11,
+        "area": 2,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 38,
+        "res": "0/10 raw 3.62",
+        "raw": 3.6190476190476186
+       },
+       {
+        "at": 2927,
+        "buoi": 109,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 10,
+        "area": 0,
+        "drags": 0,
+        "holds": 10,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 5.46",
+        "raw": 5.457702876460594
+       },
+       {
+        "at": 3151,
+        "buoi": 117,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 5,
+        "btns": 0,
+        "s": 22,
+        "res": "6/10 raw 2.05",
+        "raw": 2.0475281243673438
+       },
+       {
+        "at": 3557,
+        "buoi": 133,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 8,
+        "area": 1,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 40,
+        "res": "0/10 raw 2.50",
+        "raw": 2.4952380952380953
+       },
+       {
+        "at": 5238,
+        "buoi": 194,
+        "kind": "hoa",
+        "layer": "#kg82",
+        "moves": 60,
+        "area": 0,
+        "drags": 54,
+        "holds": 0,
+        "btns": 3,
+        "s": 50,
+        "res": "10/10 raw 9.82",
+        "raw": 9.821960268767125
+       },
+       {
+        "at": 6892,
+        "buoi": 266,
+        "kind": "dan",
+        "layer": "#kg82",
+        "moves": 14,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 21,
+        "res": "6/10 raw 7.00",
+        "raw": 7
+       },
+       {
+        "at": 8842,
+        "buoi": 337,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 4,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 54,
+        "res": "0/10 raw 0.67",
+        "raw": 0.6666666666666666
+       },
+       {
+        "at": 9223,
+        "buoi": 349,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 14,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 46,
+        "res": "3/10 raw 3.49",
+        "raw": 3.4857142857142858
+       },
+       {
+        "at": 9485,
+        "buoi": 357,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 3,
+        "area": 0,
+        "drags": 0,
+        "holds": 3,
+        "btns": 0,
+        "s": 24,
+        "res": "6/10 raw 1.81",
+        "raw": 1.814665765786673
+       },
+       {
+        "at": 10485,
+        "buoi": 401,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 1,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 52,
+        "res": "1/10 raw 0.62",
+        "raw": 0.6190476190476191
+       },
+       {
+        "at": 10638,
+        "buoi": 406,
+        "kind": "dan",
+        "layer": "#kg82",
+        "moves": 16,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 22,
+        "res": "7/10 raw 8.00",
+        "raw": 8
+       },
+       {
+        "at": 11317,
+        "buoi": 433,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 19,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 44,
+        "res": "7/10 raw 6.90",
+        "raw": 6.904761904761904
+       },
+       {
+        "at": 11843,
+        "buoi": 449,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 13,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 40,
+        "res": "4/10 raw 3.82",
+        "raw": 3.819047619047619
+       },
+       {
+        "at": 12324,
+        "buoi": 461,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 18,
+        "area": 0,
+        "drags": 0,
+        "holds": 18,
+        "btns": 0,
+        "s": 30,
+        "res": "10/10 raw 6.55",
+        "raw": 6.552183488615836
+       },
+       {
+        "at": 12736,
+        "buoi": 473,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 49,
+        "res": "1/10 raw 0.33",
+        "raw": 0.3333333333333333
+       },
+       {
+        "at": 12892,
+        "buoi": 477,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 13,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 40,
+        "res": "5/10 raw 3.73",
+        "raw": 3.733333333333334
+       },
+       {
+        "at": 13016,
+        "buoi": 481,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 6,
+        "area": 0,
+        "drags": 0,
+        "holds": 6,
+        "btns": 0,
+        "s": 23,
+        "res": "8/10 raw 3.43",
+        "raw": 3.428745035919766
+       },
+       {
+        "at": 13856,
+        "buoi": 521,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 5,
+        "btns": 0,
+        "s": 22,
+        "res": "7/10 raw 2.44",
+        "raw": 2.44176613442907
+       },
+       {
+        "at": 14000,
+        "buoi": 525,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 5,
+        "btns": 0,
+        "s": 23,
+        "res": "8/10 raw 2.70",
+        "raw": 2.695253487683795
+       },
+       {
+        "at": 14181,
+        "buoi": 529,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 2,
+        "area": 1,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 38,
+        "res": "1/10 raw 0.29",
+        "raw": 0.2857142857142857
+       },
+       {
+        "at": 14410,
+        "buoi": 537,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 10,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 42,
+        "res": "4/10 raw 3.07",
+        "raw": 3.066666666666667
+       },
+       {
+        "at": 14744,
+        "buoi": 545,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 7,
+        "area": 0,
+        "drags": 0,
+        "holds": 7,
+        "btns": 0,
+        "s": 21,
+        "res": "10/10 raw 4.38",
+        "raw": 4.377789831988833
+       },
+       {
+        "at": 15062,
+        "buoi": 553,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 10,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 47,
+        "res": "4/10 raw 2.75",
+        "raw": 2.7523809523809524
+       },
+       {
+        "at": 15256,
+        "buoi": 561,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 31,
+        "area": 0,
+        "drags": 0,
+        "holds": 31,
+        "btns": 0,
+        "s": 23,
+        "res": "10/10 raw 7.57",
+        "raw": 7.571601094822714
+       },
+       {
+        "at": 15382,
+        "buoi": 565,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 5,
+        "btns": 0,
+        "s": 22,
+        "res": "8/10 raw 3.79",
+        "raw": 3.7883441864272003
+       },
+       {
+        "at": 15478,
+        "buoi": 569,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 8,
+        "area": 0,
+        "drags": 0,
+        "holds": 8,
+        "btns": 0,
+        "s": 23,
+        "res": "8/10 raw 3.91",
+        "raw": 3.908156909836068
+       },
+       {
+        "at": 15632,
+        "buoi": 573,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 14,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 48,
+        "res": "4/10 raw 2.95",
+        "raw": 2.952380952380952
+       },
+       {
+        "at": 15745,
+        "buoi": 577,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 6,
+        "area": 0,
+        "drags": 0,
+        "holds": 6,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 4.95",
+        "raw": 4.949855189506476
+       },
+       {
+        "at": 15949,
+        "buoi": 581,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 22,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 48,
+        "res": "8/10 raw 6.87",
+        "raw": 6.866666666666667
+       },
+       {
+        "at": 16129,
+        "buoi": 585,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 2,
+        "area": 0,
+        "drags": 0,
+        "holds": 2,
+        "btns": 0,
+        "s": 23,
+        "res": "6/10 raw 1.67",
+        "raw": 1.6650016650016652
+       },
+       {
+        "at": 16383,
+        "buoi": 589,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 7,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 63,
+        "res": "1/10 raw 0.40",
+        "raw": 0.4
+       },
+       {
+        "at": 17179,
+        "buoi": 614,
+        "kind": "dauho",
+        "layer": "#kg82",
+        "moves": 6,
+        "area": 0,
+        "drags": 6,
+        "holds": 0,
+        "btns": 0,
+        "s": 18,
+        "res": "10/10 raw 8.33",
+        "raw": 8.333333333333334
+       },
+       {
+        "at": 17370,
+        "buoi": 621,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 27,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 43,
+        "res": "10/10 raw 9.33",
+        "raw": 9.333333333333332
+       },
+       {
+        "at": 17652,
+        "buoi": 633,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 39,
+        "area": 0,
+        "drags": 0,
+        "holds": 39,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 8.24",
+        "raw": 8.24401672555759
+       },
+       {
+        "at": 17772,
+        "buoi": 637,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 24,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 47,
+        "res": "8/10 raw 7.40",
+        "raw": 7.4
+       },
+       {
+        "at": 17952,
+        "buoi": 641,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 2,
+        "area": 0,
+        "drags": 0,
+        "holds": 2,
+        "btns": 0,
+        "s": 22,
+        "res": "7/10 raw 2.03",
+        "raw": 2.0267510655370193
+       },
+       {
+        "at": 18561,
+        "buoi": 661,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 6,
+        "area": 0,
+        "drags": 0,
+        "holds": 6,
+        "btns": 0,
+        "s": 23,
+        "res": "7/10 raw 2.37",
+        "raw": 2.368591906756854
+       },
+       {
+        "at": 18739,
+        "buoi": 665,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 16,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 46,
+        "res": "4/10 raw 4.64",
+        "raw": 4.638095238095238
+       },
+       {
+        "at": 18874,
+        "buoi": 669,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 3,
+        "area": 3,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 34,
+        "res": "0/10 raw 0.29",
+        "raw": 0.2857142857142857
+       },
+       {
+        "at": 19176,
+        "buoi": 677,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 6,
+        "area": 0,
+        "drags": 0,
+        "holds": 6,
+        "btns": 0,
+        "s": 22,
+        "res": "9/10 raw 3.40",
+        "raw": 3.404154828392365
+       },
+       {
+        "at": 19431,
+        "buoi": 685,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 2,
+        "area": 0,
+        "drags": 0,
+        "holds": 2,
+        "btns": 0,
+        "s": 23,
+        "res": "7/10 raw 1.10",
+        "raw": 1.098901098901099
+       },
+       {
+        "at": 19578,
+        "buoi": 689,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 39,
+        "area": 0,
+        "drags": 0,
+        "holds": 39,
+        "btns": 0,
+        "s": 22,
+        "res": "10/10 raw 8.21",
+        "raw": 8.213843958572257
+       },
+       {
+        "at": 20235,
+        "buoi": 714,
+        "kind": "mua",
+        "layer": "#kg82",
+        "moves": 7,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 36,
+        "res": "2/10 raw 1.35",
+        "raw": 1.3523809523809525
+       },
+       {
+        "at": 20377,
+        "buoi": 718,
+        "kind": "hat",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 5,
+        "btns": 0,
+        "s": 22,
+        "res": "8/10 raw 3.72",
+        "raw": 3.7243684150899883
+       }
+      ],
+      "boardN": 57,
+      "mgPeekTaps": 741,
+      "boardTaps": 741,
+      "mgBackWhy": [
+       {
+        "at": 5255,
+        "buoi": 194,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại",
+         "✕",
+         "✕"
+        ]
+       },
+       {
+        "at": 6902,
+        "buoi": 266,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại",
+         "✕",
+         "✕"
+        ]
+       },
+       {
+        "at": 8864,
+        "buoi": 337,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 9229,
+        "buoi": 349,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 9497,
+        "buoi": 357,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 10499,
+        "buoi": 401,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 10647,
+        "buoi": 406,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại",
+         "✕",
+         "✕"
+        ]
+       },
+       {
+        "at": 11323,
+        "buoi": 433,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 11845,
+        "buoi": 449,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 12333,
+        "buoi": 461,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 12752,
+        "buoi": 473,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 12895,
+        "buoi": 477,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 13019,
+        "buoi": 481,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 13858,
+        "buoi": 521,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14004,
+        "buoi": 525,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14187,
+        "buoi": 529,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14413,
+        "buoi": 537,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 14744,
+        "buoi": 545,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 15067,
+        "buoi": 553,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 15262,
+        "buoi": 561,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 15385,
+        "buoi": 565,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 15479,
+        "buoi": 569,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 15638,
+        "buoi": 573,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 15746,
+        "buoi": 577,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 15952,
+        "buoi": 581,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 16135,
+        "buoi": 585,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 16403,
+        "buoi": 589,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 17188,
+        "buoi": 614,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại",
+         "✕",
+         "✕"
+        ]
+       },
+       {
+        "at": 17371,
+        "buoi": 621,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 17652,
+        "buoi": 633,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 17775,
+        "buoi": 637,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 17959,
+        "buoi": 641,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 18563,
+        "buoi": 661,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 18741,
+        "buoi": 665,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 18882,
+        "buoi": 669,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 19177,
+        "buoi": 677,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 19436,
+        "buoi": 685,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 19578,
+        "buoi": 689,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 20238,
+        "buoi": 714,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 20381,
+        "buoi": 718,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       }
+      ],
+      "skipCoverTaps": 81,
+      "dlgScroll": 301,
+      "scrolls": 308,
+      "kfocVisits": 49,
+      "offSkip": 156,
+      "offSkipLog": [
+       "16 · .kfoc «» · Thêm cung nữ · Tốn Bạc 20",
+       "16 · .kfoc «» · Thêm thái giám · Tốn Bạc 20",
+       "60 · .kfoc «» · Chọn làm cung nữ thân cận · Tốn Bạc 30",
+       "60 · .kfoc «» · Cài người vào cung khác · Tùy duyên · Tố",
+       "125 · .kfoc «» · Trò chuyện với cung nữ · Tốn 1 khắc",
+       "125 · .kfoc «» · Giao việc phòng bị · Tốn 1 khắc",
+       "125 · .kfoc «» · Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ",
+       "149 · .kfoc «» · Xóa dấu vết · Có cơ · Tốn 2 khắc",
+       "155 · .kfoc «» · Dò la tin tức · Tốn 1 khắc",
+       "261 · .kfoc «» · Thỉnh an, chép kinh · Vững · Tốn 1 khắc",
+       "261 · .kfoc «» · Dâng lễ vật · Tốn 1 khắc",
+       "291 · .kfoc «» · Xóa dấu vết · Có cơ · Tốn 2 khắc · 10 bạ",
+       "314 · .kfoc «» · Cài người vào cung khác · Mong manh · Tố",
+       "314 · page «Khải Tường cung · Tĩnh Nghi trai · · Xóa dấu vết · Có cơ · Tốn 2 khắc·Bạc 10",
+       "574 · page «Hàm An cung · Thụy Ngọc điện · Ở đ · Cùng cung · Tốn 1 khắc",
+       "574 · page «Hàm An cung · Thụy Ngọc điện · Ở đ · Mượn son phấn · Tốn 1 khắc",
+       "609 · .kfoc «» · Đổi việc phòng bị · Tốn 1 khắc"
+      ],
+      "mgMiss": 108,
+      "skipTaps": 23,
+      "mgQuickSkipped": 5,
+      "closeNoFxLog": [
+       "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 146560:827664457→146560:827664457 screen .kfoc «»",
+       "Xóa dấu vết · Có cơ · Tốn 2 khắc · S 161714:-1299614794→161714:-1299614794 screen .kfoc «»",
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 174952:-471916165→174952:-471916165 screen .kfoc «»",
+       "Xóa dấu vết · Có cơ · Tốn 2 khắc · 10 bạ · S 201378:-728047095→201378:-728047095 screen .kfoc «»",
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 201119:1133428551→201119:1133428551 screen .kfoc «»",
+       "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 200552:1180396725→200552:1180396725 screen .kfoc «»",
+       "Trò chuyện với cung nữ · Tốn 1 khắc · S 209833:264093079→209833:264093079 screen .kfoc «»",
+       "Xóa dấu vết · Có cơ · Tốn 2 khắc · 10 bạ · S 216122:-1180832601→216122:-1180832601 screen .kfoc «»"
+      ],
+      "bareBlocked": 2,
+      "bareBlockedWhy": [
+       {
+        "at": 7747,
+        "buoi": 305,
+        "screen": ".kmov «»",
+        "x": 378,
+        "y": 500,
+        "ev": "touchstart",
+        "hit": "button.tok.fig.bob",
+        "tgt": "img.figimg.j59sz",
+        "dt": 693,
+        "top0": "main#stage.stage.sc-home.night"
+       }
+      ],
+      "deadChecks": 1,
+      "deadCheckDefer": 1,
+      "deadCheckMs": 3008,
+      "wearSeasonPick": 2,
+      "oneTapLog": [
+       "549 · Tùy duyênTranh sủngTốnkhôngThànhdựa vào  · S moved frame changed",
+       "601 · HiểmTranh sủngTốnkhôngThànhdựa vào ân sủ · S moved frame changed",
+       "625 · HiểmChặn ngự giáTốnkhôngThànhdựa vào nha ·  frame changed",
+       "677 · Tùy duyênTranh sủngTốnkhôngThànhdựa vào  ·  frame changed"
+      ],
+      "deadEndUnstick": 1,
+      "lobbyWait": 1
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "game|two-tap hand «Làm quen với tú nữTốn1 khắcĐượcbiết mặt »: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "type": "game",
+       "msg": "two-tap hand «Làm quen với tú nữTốn1 khắcĐượcbiết mặt »: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "n": 1,
+       "at": 207,
+       "screen": ".dlg «Đông sở»",
+       "S": "33763:-1738718126",
+       "frame": "VIỆC Đông sở Ngày thứ ba — Chờ chiếu · Buổi sáng · còn mười bốn khắc Ở Đông sở lúc này có Diêu Ngưng Sương, ba vị tú nữ. Làm quen với tú nữ Tốn1 khắc Trò chuyện với Diêu Ngưng Sương Tốn1 khắc Nghỉ một",
+       "khd": [
+        [
+         193584,
+         "click d1 tr1 @231,333 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         194033,
+         "pointerdown d0 tr1 @345,581 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         194033,
+         "pointerup d0 tr1 @345,581 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         194035,
+         "click d1 tr1 @345,581 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         194437,
+         "pointerdown d0 tr1 @505,569 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         194438,
+         "pointerup d0 tr1 @505,569 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         194439,
+         "click d1 tr1 @505,569 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         195293,
+         "OPTS REBUILT -1 +1"
+        ],
+        [
+         196299,
+         "pointerdown d0 tr1 @313,965 t=BUTTON.kbtn.kpod-next|Tiếp fp=BUTTON.kbtn.kpod-next|Tiếp"
+        ],
+        [
+         196307,
+         "pointerup d0 tr1 @313,965 t=BUTTON.kbtn.kpod-next.kfdown|Tiếp fp=BUTTON.kbtn.kpod-next.kfdown|Tiếp"
+        ],
+        [
+         196309,
+         "click d1 tr1 @313,965 t=BUTTON.kbtn.kpod-next|Tiếp fp=BUTTON.kbtn.kpod-next|Tiếp"
+        ],
+        [
+         196389,
+         "OPTS REBUILT -1 +1"
+        ],
+        [
+         196699,
+         "pointerdown d0 tr1 @501,523 t=SPAN.kan|Về Dưỡng Tú viện CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Về Dưỡng Tú viện"
+        ],
+        [
+         196709,
+         "pointerup d0 tr1 @501,523 t=SPAN.kan|Về Dưỡng Tú viện CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Về Dưỡng Tú viện"
+        ],
+        [
+         196712,
+         "click d1 tr1 @501,523 t=SPAN.kan|Về Dưỡng Tú viện CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Về Dưỡng Tú viện"
+        ],
+        [
+         196769,
+         "OPTS REBUILT -1 +1"
+        ],
+        [
+         197622,
+         "pointerdown d0 tr1 @414,614 t=SPAN.kan|Ngủ CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Ngủ"
+        ],
+        [
+         197629,
+         "pointerup d0 tr1 @414,614 t=SPAN.kan|Ngủ CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Ngủ"
+        ],
+        [
+         197633,
+         "click d1 tr1 @414,614 t=SPAN.kan|Ngủ CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Ngủ"
+        ],
+        [
+         198253,
+         "pointerdown d0 tr1 @490,612 t=SPAN.kan|Nghe ma ma dạy CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Nghe ma ma dạy"
+        ],
+        [
+         198259,
+         "pointerup d0 tr1 @490,612 t=SPAN.kan|Nghe ma ma dạy CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Nghe ma ma dạy"
+        ],
+        [
+         198289,
+         "click d1 tr1 @490,612 t=SPAN.kan|Nghe ma ma dạy CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Nghe ma ma dạy"
+        ],
+        [
+         198738,
+         "pointerdown d0 tr1 @320,897 t=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ fp=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ"
+        ],
+        [
+         198739,
+         "pointerup d0 tr1 @320,897 t=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ fp=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ"
+        ],
+        [
+         198740,
+         "click d1 tr1 @320,897 t=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ fp=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ"
+        ]
+       ]
+      },
+      {
+       "k": "game|two-tap hand «Tú nữTrò chuyện với Tú nữ Yến Dao CầmTốn»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "type": "game",
+       "msg": "two-tap hand «Tú nữTrò chuyện với Tú nữ Yến Dao CầmTốn»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "n": 1,
+       "at": 224,
+       "screen": ".dlg «Đông sở»",
+       "S": "34652:1559504708",
+       "frame": "VIỆC Đông sở Ngày thứ ba — Chờ chiếu · Buổi trưa · còn mười khắc Ở Đông sở lúc này có Tú nữ Lục Linh Vận, Tú nữ Yến Dao Cầm, Tú nữ Diêu Ngưng Sương, một vị tú nữ. Làm quen với tú nữ Tốn1 khắc Trò chuy",
+       "khd": [
+        [
+         209489,
+         "pointerdown d0 tr1 @178,848 t=SPAN.kan|Làm quen với tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Làm quen với tú nữ"
+        ],
+        [
+         209489,
+         "pointerup d0 tr1 @178,848 t=SPAN.kan|Làm quen với tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Làm quen với tú nữ"
+        ],
+        [
+         209491,
+         "click d1 tr1 @178,848 t=SPAN.kan|Làm quen với tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Làm quen với tú nữ"
+        ],
+        [
+         209502,
+         "LIFT BUTTON.opt.ka.kart.kopt|Làm quen với tú nữ"
+        ],
+        [
+         209691,
+         "pointerdown d0 tr1 @564,343 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+        ],
+        [
+         209697,
+         "pointerup d0 tr1 @564,343 t=BUTTON.kbtn.khok.kpk-gob.kfdown|✓ fp=BUTTON.kbtn.khok.kpk-gob.kfdown|✓"
+        ],
+        [
+         209703,
+         "click d1 tr1 @564,343 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+        ],
+        [
+         209984,
+         "click d0 tr0 @0,0 t=BUTTON.opt.ka.kart.kopt|Làm quen với tú nữ CARD busy0 klift1 dis0 khand1 fp=DIV.modal.kstg|VIỆCĐông sởĐông sở"
+        ],
+        [
+         212218,
+         "pointerdown d0 tr1 @190,683 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+        ],
+        [
+         212219,
+         "pointerup d0 tr1 @190,683 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+        ],
+        [
+         212220,
+         "click d1 tr1 @190,683 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+        ],
+        [
+         212670,
+         "pointerdown d0 tr1 @117,850 t=SPAN.kan|Làm quen với tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Làm quen với tú nữ"
+        ],
+        [
+         212671,
+         "pointerup d0 tr1 @117,850 t=SPAN.kan|Làm quen với tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Làm quen với tú nữ"
+        ],
+        [
+         212672,
+         "click d1 tr1 @117,850 t=SPAN.kan|Làm quen với tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Làm quen với tú nữ"
+        ],
+        [
+         212681,
+         "LIFT BUTTON.opt.ka.kart.kopt|Làm quen với tú nữ"
+        ],
+        [
+         212869,
+         "pointerdown d0 tr1 @564,341 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+        ],
+        [
+         212876,
+         "pointerup d0 tr1 @564,341 t=BUTTON.kbtn.khok.kpk-gob.kfdown|✓ fp=BUTTON.kbtn.khok.kpk-gob.kfdown|✓"
+        ],
+        [
+         212879,
+         "click d1 tr1 @564,341 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+        ],
+        [
+         213147,
+         "click d0 tr0 @0,0 t=BUTTON.opt.ka.kart.kopt|Làm quen với tú nữ CARD busy0 klift1 dis0 khand1 fp=DIV.modal.kstg|VIỆCĐông sởĐông sở"
+        ],
+        [
+         215319,
+         "pointerdown d0 tr1 @195,683 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+        ],
+        [
+         215319,
+         "pointerup d0 tr1 @195,683 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+        ],
+        [
+         215320,
+         "click d1 tr1 @195,683 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+        ],
+        [
+         215767,
+         "pointerdown d0 tr1 @578,885 t=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ fp=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ"
+        ],
+        [
+         215768,
+         "pointerup d0 tr1 @578,885 t=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ fp=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ"
+        ],
+        [
+         215770,
+         "click d1 tr1 @578,885 t=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ fp=DIV.opts.kpopts.khand.k3btns|Làm quen với tú nữ"
+        ]
+       ]
+      },
+      {
+       "k": "game|two-tap hand «Ta đáp thẳng, không để ai đổ oan.Tốn1 kh»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "type": "game",
+       "msg": "two-tap hand «Ta đáp thẳng, không để ai đổ oan.Tốn1 kh»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "n": 1,
+       "at": 257,
+       "screen": ".dlg «Đông sở»",
+       "S": "36969:1880542175",
+       "frame": "VIỆC Đông sở Ngày thứ ba — Chờ chiếu · Buổi tối · còn ba khắc Chiếc khăn mẹ thêu của ta mất; Tú nữ Yến Dao Cầm đứng cạnh, tay áo phồng lên, giả bộ lo giúp tìm. Ta đáp thẳng, không để ai đổ oan. Tốn1 k",
+       "khd": [
+        [
+         240632,
+         "pointerup d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         240632,
+         "click d1 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         241582,
+         "pointerdown d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         241583,
+         "pointerup d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         241583,
+         "click d1 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         242553,
+         "pointerdown d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         242553,
+         "pointerup d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         242554,
+         "click d1 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         243617,
+         "pointerdown d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         243620,
+         "pointerup d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         243621,
+         "click d1 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         245349,
+         "pointerdown d0 tr1 @308,853 t=SPAN.kan|Ta cười: «Phải lẽ  CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Ta cười: «Phải lẽ "
+        ],
+        [
+         245349,
+         "pointerup d0 tr1 @308,853 t=SPAN.kan|Ta cười: «Phải lẽ  CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Ta cười: «Phải lẽ "
+        ],
+        [
+         245351,
+         "click d1 tr1 @308,853 t=SPAN.kan|Ta cười: «Phải lẽ  CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Ta cười: «Phải lẽ "
+        ],
+        [
+         245360,
+         "LIFT BUTTON.opt.ka.kart.kopt|Ta cười: «Phải lẽ "
+        ],
+        [
+         245535,
+         "pointerdown d0 tr1 @564,334 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+        ],
+        [
+         245539,
+         "pointerup d0 tr1 @564,334 t=BUTTON.kbtn.khok.kpk-gob.kfdown|✓ fp=BUTTON.kbtn.khok.kpk-gob.kfdown|✓"
+        ],
+        [
+         245541,
+         "click d1 tr1 @564,334 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+        ],
+        [
+         245806,
+         "click d0 tr0 @0,0 t=BUTTON.opt.ka.kart.kopt|Ta cười: «Phải lẽ  CARD busy0 klift1 dis0 khand1 fp=DIV.modal.kstg|VIỆCĐông sởĐông sở"
+        ],
+        [
+         247985,
+         "pointerdown d0 tr1 @247,735 t=B.seal|THÀNH fp=B.seal|THÀNH"
+        ],
+        [
+         247986,
+         "pointerup d0 tr1 @247,735 t=B.seal|THÀNH fp=B.seal|THÀNH"
+        ],
+        [
+         247987,
+         "click d1 tr1 @247,735 t=B.seal|THÀNH fp=B.seal|THÀNH"
+        ],
+        [
+         248431,
+         "pointerdown d0 tr1 @320,911 t=DIV.body|Yến Dao CầmNgày th fp=DIV.body|Yến Dao CầmNgày th"
+        ],
+        [
+         248432,
+         "pointerup d0 tr1 @320,911 t=DIV.body|Yến Dao CầmNgày th fp=DIV.body|Yến Dao CầmNgày th"
+        ],
+        [
+         248433,
+         "click d1 tr1 @320,911 t=DIV.body|Yến Dao CầmNgày th fp=DIV.body|Yến Dao CầmNgày th"
+        ]
+       ]
+      },
+      {
+       "k": "game|two-tap hand «Khen một câuTốnkhôngĐượcthiện cảm ++Gợi »: ✓ tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap hand «Khen một câuTốnkhôngĐượcthiện cảm ++Gợi »: ✓ tapped for real, the lift stays (does nothing)",
+       "n": 1,
+       "at": 447,
+       "screen": ".dlg «Việc của kẻ hầu»"
+      },
+      {
+       "k": "game|two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 2,
+       "at": 3303,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "game|two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 1,
+       "at": 4257,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "game|two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 4,
+       "at": 4683,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "game|two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 10 bạ»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 10 bạ»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 2,
+       "at": 6210,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Cung nữ thân tín tam đẳng Lâm Châu Nhi»",
+       "type": "harness",
+       "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Cung nữ thân tín tam đẳng Lâm Châu Nhi»",
+       "n": 1,
+       "at": 7747,
+       "screen": ".kmov «»",
+       "why": {
+        "screen": ".kmov «»",
+        "x": 378,
+        "y": 500,
+        "ev": "touchstart",
+        "hit": "button.tok.fig.bob",
+        "tgt": "img.figimg.j59sz",
+        "dt": 693,
+        "top0": "main#stage.stage.sc-home.night"
+       }
+      },
+      {
+       "k": "game|two-tap hand «Dâng 30 lượngTốnBạc 30ĐượcDanh +Gợi ýDan»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "type": "game",
+       "msg": "two-tap hand «Dâng 30 lượngTốnBạc 30ĐượcDanh +Gợi ýDan»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+       "n": 1,
+       "at": 8259,
+       "screen": ".dlg «Việc khó xử»",
+       "S": "241318:117598594",
+       "frame": "VIỆC Việc khó xử Hoàng Hà vỡ đê, ba châu chìm trong nước. Hoàng hậu truyền các cung quyên góp cứu tế. Dâng 30 lượng TốnBạc 30 Cắt bổng lộc cung nhân để dâng Tốnkhông Dâng 100 lượng TốnBạc 100 || opt k",
+       "khd": [
+        [
+         8246928,
+         "click d1 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         8247895,
+         "pointerdown d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         8247896,
+         "pointerup d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         8247897,
+         "click d1 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         8248894,
+         "pointerdown d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         8248894,
+         "pointerup d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         8248895,
+         "click d1 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         8249843,
+         "pointerdown d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         8249844,
+         "pointerup d0 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         8249844,
+         "click d1 tr1 @378,538 t=DIV.kscn-veil| fp=DIV.kscn-veil|"
+        ],
+        [
+         8250036,
+         "OPTS REBUILT -1 +0"
+        ],
+        [
+         8250036,
+         "OPTS REBUILT -1 +0"
+        ],
+        [
+         8250710,
+         "pointerdown d0 tr1 @327,961 t=BUTTON.kbtn.kmend|Ta biết rồi fp=BUTTON.kbtn.kmend|Ta biết rồi"
+        ],
+        [
+         8250711,
+         "pointerup d0 tr1 @327,961 t=BUTTON.kbtn.kmend.kfdown|Ta biết rồi fp=BUTTON.kbtn.kmend.kfdown|Ta biết rồi"
+        ],
+        [
+         8250713,
+         "click d1 tr1 @327,961 t=BUTTON.kbtn.kmend|Ta biết rồi fp=BUTTON.kbtn.kmend|Ta biết rồi"
+        ],
+        [
+         8250960,
+         "pointerdown d0 tr1 @327,961 t=BUTTON.kbtn.kmend|Ta biết rồi fp=BUTTON.kbtn.kmend|Ta biết rồi"
+        ],
+        [
+         8250964,
+         "pointerup d0 tr1 @327,961 t=BUTTON.kbtn.kmend.kfdown|Ta biết rồi fp=BUTTON.kbtn.kmend.kfdown|Ta biết rồi"
+        ],
+        [
+         8250965,
+         "click d2 tr1 @327,961 t=BUTTON.kbtn.kmend|Ta biết rồi fp=BUTTON.kbtn.kmend|Ta biết rồi"
+        ],
+        [
+         8251025,
+         "OPTS REBUILT -1 +0"
+        ],
+        [
+         8251025,
+         "OPTS REBUILT -1 +0"
+        ],
+        [
+         8251053,
+         "OPTS REBUILT -1 +0"
+        ],
+        [
+         8251058,
+         "OPTS REBUILT -1 +0"
+        ],
+        [
+         8251233,
+         "pointerdown d0 tr1 @238,845 t=SPAN.kan|Dâng 30 lượng CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Dâng 30 lượng"
+        ],
+        [
+         8251233,
+         "pointerup d0 tr1 @238,845 t=SPAN.kan|Dâng 30 lượng CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Dâng 30 lượng"
+        ],
+        [
+         8251235,
+         "click d1 tr1 @238,845 t=SPAN.kan|Dâng 30 lượng CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Dâng 30 lượng"
+        ]
+       ]
+      },
+      {
+       "k": "game|two-tap plaque «Thêm cung nữ · Tốn Bạc 20»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap plaque «Thêm cung nữ · Tốn Bạc 20»: «Chọn» tapped for real, the lift stays (does nothing)",
+       "n": 1,
+       "at": 12090,
+       "screen": ".kfoc «»"
+      },
+      {
+       "k": "game|two-tap hand «Đuổi vềTốnkhôngĐượckhông dính líu, không»: ✓ tapped for real, the lift stays (does nothing)",
+       "type": "game",
+       "msg": "two-tap hand «Đuổi vềTốnkhôngĐượckhông dính líu, không»: ✓ tapped for real, the lift stays (does nothing)",
+       "n": 2,
+       "at": 12457,
+       "screen": ".dlg «Có người đến»"
+      },
+      {
+       "type": "harness",
+       "msg": "runner error: page.waitForTimeout: Target page, context or browser has been closed",
+       "n": 1
+      }
+     ],
+     "dead": [],
+     "buoi": 726,
+     "saves": [
+      {
+       "buoi": 50,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 100,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 150,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 200,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 250,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 300,
+       "year": 3,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 350,
+       "year": 3,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 400,
+       "year": 3,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 450,
+       "year": 4,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 500,
+       "year": 4,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 550,
+       "year": 4,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 600,
+       "year": 5,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 650,
+       "year": 5,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 700,
+       "year": 6,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      }
+     ]
+    }
+   ],
+   "partial": false,
+   "bugs": [
+    {
+     "type": "harness",
+     "msg": "browserContext.close: Target page, context or browser has been closed"
+    }
+   ]
+  }
+ ]
+}
