@@ -83,3 +83,58 @@ Shots (scratch only, not in git): phat / save / tin at 452x1158h, 412x1058h, 755
 - quickcheck (bash dev/tools/quickcheck.sh on ef7256ed, 14:50–15:05Z): build OK (index.html rebuilt = only the build line differs), then cut by my
   900 s timeout inside coregates 90-button-crawl.sh — NOT a result; re-run with no outer timeout on the next sha. kit-std-scan not run (time).
 - FINAL 15:06Z: FAIL ef7256ed (full brief). No review/f-khost-rv made (PASS only).
+
+# ROUND 2 — review/f-khost2 d94ae1e7 (stacked on ef7256ed; base LIVE 64444069) — reviewed 15:25Z–17:00Z, Foreman F c5 session_01UV1Szh7Zn6169nyudZSfUd
+PRIORITY #1 CHECK: OD 0 | main 64444069 (unchanged) | review/* review/f-khost2 d94ae1e7, review/f-khost ef7256ed | claims F-KHOST r2 (fixer), F-KHOST-RV (this)
+KIT CHECK: reuses kpanel / #modal .dlg / kitDlgReach (KIT 32.5d) / host layer rot.js (one place, KIT.md §32.5d updated)
+F rulings applied: item 5 (no ✕ on forced choice cards) = NOT a fail (law 16, owner rule needed); f-khost2 lands after flight, alone.
+
+Fix r2 = dev/site/rot.js inside the frame: while #krotf is rotated, a one-finger drag scrolls the nearest scroller under the finger along the frame
+axis (preventDefault only once a scroller is picked; elements with touch-action none / pan-x keep their drags; unrotated frames untouched = native).
+
+## Real-touch results (khrv.js, CDP touch swipes + taps through #krotf's transform, elementFromPoint)
+| case | cover 452x1158 host | cover 412x1058 host | Fold 755x1000 host | iPad 1180x820 host | LIVE cover |
+|---|---|---|---|---|---|
+| «Lễ Phật đản» wc-phat-001 healthy | ok 4/4 | ok 4/4 | ok 4/4 (opts 151/291/431/571 = LIVE) | ok 4/4 (135/275/415/555 = LIVE) | 2/4 FAIL |
+| «Lễ Phật đản» FORCE (E-FS2 dead end) | ok 4/4 | ok 4/4 | ok 4/4 | ok 4/4 | 0/4 FAIL |
+| «Tin báo» kdtx FORCE | ok 1/1 | ok 1/1 | ok 1/1 | ok 1/1 | 0/1 FAIL |
+| «Tin báo» 30 notices (healthy) | ok | ok | ok | ok | ok |
+| «Nghỉ ngơi» door (real tap) | ok 1/1 | ok 1/1 | n/a (one-page view: door on another page; harness only) | ok 1/1 | ok |
+| SAVE nohit-5 «Hoàng thượng» loop: reach + real tap moves the life on | ok 3/3, moves on | ok 3/3, moves on | ok 3/3 | ok 3/3 | 0/3 frozen |
+| page errors | 0 | 0 | 0 | 0 | 0 |
+«Học» (maid life door) ok 2/2 on LIVE and branch. «Dò la tin tức» and the s22p «Bắt mạch, chữa bệnh» 4-option illness card: NOT replayed — the
+s22p save re-rolls on load (queue «Việc khó xử» / «Kỳ ngộ» / «Thái y bắt mạch», a forced illness + the door tap runs the pulse way with 1 khắc left).
+That card is `dlg kpsc kpanel` with options below the fold = the same state as the FORCE rows above (plain kpanel, nothing scrolling), which pass.
+
+## Law 12 (item 6 of round 1)
+.kdreach fires on the «Hoàng thượng» panel on LIVE too (Fold 755 + iPad 1180: class kdreach present on LIVE) — it is not new on the priority
+devices; the branch only BOUNDS the .kdreach dialog to the frame (100% − 16 px), so the panel is taller and the options sit at 427/567/707 without
+scrolling (LIVE showed them after a scroll). Shots looked at (scratch): live/save-{755x1000h,1180x820h}(-after), fix/fix2 same names. Healthy
+dialogs keep their exact LIVE geometry on Fold + iPad (rows above). Item 6 RESOLVED (fires only where LIVE already fired = options off the frame).
+OPEN (pre-existing, not this branch): in the .kdreach look the figure («Hoàng thượng» standing figure + its small portrait/name tag) is drawn UNDER
+the text lines and the first option card (overlap visible on LIVE and branch, Fold + iPad) → kit look item for the kit keeper (KIT 32.5d .kdreach
+figure placement), not a reach fault.
+
+## Other checks (d94ae1e7)
+- quickcheck: QUICKCHECK PASS · 691 s · open 2644 ms · old save ok (Fold: LIVE save → new build, plays a buổi, 0 errors) · perf median new/live
+  render 356/348 ms, tab 665/584, buổi 2422/2273, tasks>200ms 56/52 · core gates PASS (one-core-guard · rules-one-source · kit-conform · hooks 17).
+- kit-std-scan (REPORT_ONLY, Fold 755 + iPad 1180): branch FAIL 16 (X06 12, X08 4) vs LIVE FAIL 17 (X06 12, X08 5) — the same findings; the one extra
+  LIVE X08 is a random person-dialog line. No new finding.
+- dev/test/khost-reach.js (now REAL CDP touch, 452x1158 + 412x1058): PASS (48 ok). dev/test/kpanel-reach.js direct 1180x820 + 755x1000: PASS.
+- Old saves: s22m nohit-5 + s22p dumps load on the branch at all 4 sizes, 0 page errors; quickcheck old-save step ok.
+- Rotated drags: robot life on the branch (harness a54cdf02 robot-rt + branch rt-khost, cover 452x1158 host, seed 7, slice 30): mini-game board
+  «banh» 10/10 moves incl. 4 CDP drags = drags still work under the new pan layer (result line below).
+  Robot result: LIFE DONE rt-any-sens-cover-7 SLICE · buổi 30 · taps 336 · dead buttons 0 · stuck 0 · bugs 3 (boards banh 10/10 with 4 drags,
+  mua 9/10, hat 4/10 hold); bugs = 1 harness area-tap guard, 1 two-tap plaque «Xóa dấu vết» (known TWOTAP family), 1 item pick grid «kipgo»
+  confirm off-screen after 8 robot scrolls.
+- OPEN (pre-existing, NOT this branch): item pick grid confirm `button.kipgo` below the fold on the cover — the same bug line is in the harness proof
+  on main build 810f9d070eba before any F-KHOST change (dev/handover/robot/flight2-khost-cover-1.md, review/flight2-harness-khost). kipgo is not a
+  `button.opt`, so kitDlgReach (KIT 32.5d) does not cover it; same reach family (law 11) → one follow-up worker: real-touch repro of the kipgo grid
+  on cover host (I could not open that grid from a test state in time: the gift picker shows no [data-kip] tiles).
+- OPEN (pre-existing): .kdreach look puts the figure under text/option cards (see Law 12 above) → kit keeper.
+
+## VERDICT ROUND 2: SCOPED PASS d94ae1e7 (17:15Z) — review/f-khost-rv = d94ae1e7 (fast-forward of LIVE 64444069; built files are the branch's own,
+quickcheck confirmed the build). Scope: kit panel options (`button.opt` in `#modal .dlg.kpanel`, all classes seen: kdscroll/kesdlg/kdper/kdpall,
+kdtx, kipdlg stage hand, plain kpanel, forced dead ends) reachable by REAL TOUCH on the cover host 452x1158 + 412x1058, Fold 755 + iPad 1180
+unchanged. Not in scope / open: kipgo grid confirm, .kdreach figure overlap, s22p illness card not replayed (covered by the plain-kpanel FORCE row).
+Lands AFTER the flight, ALONE (Foreman F ruling).
