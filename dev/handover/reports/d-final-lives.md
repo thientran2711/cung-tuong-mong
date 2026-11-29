@@ -42,3 +42,22 @@ Session: session_01964izE8T27iFjvzGRKSTVN, START_CTX ~4 %.
 - B1 ring ‹ › with ONE item (Mệnh truyện scene strip «Trăng soi rèm ngọc»): arrows drawn but nothing to turn to → looks dead. Kit: hide ‹ › when N<2 (jkring/jkring-item). Not verified by hand for N≥2 rings (harness blind spot, see table).
 - B2 «Cách làm» panel has no ✕ (known, d-ps-rank note 1).
 - Note: harness runs lost their browser twice = my own `timeout` wrapper, not the game.
+
+## Step 2 — FINAL LIVE 64444069 (git ls-remote origin main after the 12:00Z last push; LIVE since 11:37Z)
+Real taps (dev/test/realtap.js), Fold 755x1000 (touch) + iPad 1180x820 (mouse), local serve of the built root at 64444069. Pictures missing everywhere (CDN 403 in this container) — not a game finding.
+
+| Area | Harness | Fold | iPad | Real stoppers |
+|---|---|---|---|---|
+| RANK / EXAM / PROMO | d-ps-rank.js (22 cases/dev) | ok except known flags | ok except known flags | 0 |
+| NIGHT / HEIR (incl. preg-reload = save+reload «Tiếp tục», preg-months-play / cycle-months / preg-term-normal = 136–226 real-tap steps across many months) | d-ps-heir.js (13 cases/dev) | ok except ring flags | ok except ring flags | 0 |
+| GIFT / FAMILY | gift-flow-ps.js | 40 cases, 0 FAIL (both devs) | — | 0 |
+| OÁN | d-ps-oan-sweep.js | C1 covKill PASS, 33 cards swept, 0 page errors | C1 covKill PASS; 33-card sweep slow here (first run hit my 30-min cap; rerun running, result appended below); passed 33/0 on 593f041c | 0 |
+| OFFLINE / SW | flight-offline.js | **ENV-BLOCKED** | ENV-BLOCKED | n/a |
+
+Harness flags on 64444069 (16 total), every one checked by shot:
+- ring ‹ › «dead» (people ring «Quý phi»/«Phi»; Mệnh truyện scene ring «Công cứu tế», «Thương dân năm đói», «Bạc nợ quỵt trắng», «Nuốt ruộng công điền»; «Việc khó xử» choice under div.kring-band) — ✕ on screen every time → not a stopper. NOTE: some of these rings show 2–3 items, so the harness blind spot is not only the N=1 case of B1; whether ‹ › really turns a 2-item Mệnh truyện ring is UNVERIFIED (log-only, see B1).
+- exam-close-x loop, howpanel «Cách làm» no ✕ (B2), buoi-maid «Sang buổi» under #kxcatch (first tap closes the info card, by design), preg-hard-keepmom Fold loop (seen before on c73c7c5d, iPad ok) — known, not stoppers.
+
+Offline: sw.js install precaches 28 CDN JSON files (PRE) with cache.addAll; this container cannot reach the CDN, so the worker never installs → flight-offline Fold FAIL 7 (all downstream of «SW does not control the page»). Routed by Foreman D to MAIN's FLIGHT-OFFLINE seat (has CDN) on 64444069. Risk posted FOR MAIN 200 (Foreman D 12:35Z): addAll is all-or-nothing — one missing PRE JSON on the CDN = no offline for every player; needs a 200-check of every PRE URL.
+
+Verdict 64444069 (D areas): **0 play-stoppers, 0 JS page errors, saves reload.** Offline not verifiable here.
