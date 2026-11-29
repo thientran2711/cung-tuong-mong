@@ -6,7 +6,7 @@
    stays after 3 taps of its button (dead button); «Sang buổi» (#next) is disabled while no layer is up (hidden queue); a tap is refused by
    realtap (covered / off-screen = DEAD BUTTON). Output: <outdir>/d-ps-heir.json + PNGs of every stopper (never in git). */
 'use strict';
-const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const { chromium } = require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */; const fs = require('fs'), path = require('path');
 const RT = require('./realtap.js');
 const [, , URL, OUT0, ...KV] = process.argv; const A = Object.fromEntries(KV.map(s => { const i = s.indexOf('='); return [s.slice(0, i), s.slice(i + 1)] }));
 const OUT = path.resolve(OUT0 || '/tmp/d-ps-heir'); fs.mkdirSync(OUT, { recursive: true });

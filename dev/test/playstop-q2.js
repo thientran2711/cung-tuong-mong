@@ -5,7 +5,7 @@
       shows → she answers → «Sang buổi» live, Q 0.
    B  «Hàng chợ đen» (j29 svMarketCard, the game's own builder) → «Mua» by real tap → follow-ups drained like a person → «Sang buổi» live, Q 0.
    usage: node dev/test/playstop-q2.js [index.html] [devs=fold,ipad]   → exit 1 on a FAIL */
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),http=require('http');const RT=require('./realtap.js');
+const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const fs=require('fs'),path=require('path'),http=require('http');const RT=require('./realtap.js');
 const A=process.argv.slice(2);const GAME=A.find(x=>!/=/.test(x))||path.join(__dirname,'../../index.html');
 const KV=Object.fromEntries(A.filter(x=>/=/.test(x)).map(x=>x.split('=')));const DEVS={fold:[755,1000],ipad:[1180,820]};
 function serve(file){const root=path.dirname(path.resolve(file)),idx=path.basename(file);const T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css'};
