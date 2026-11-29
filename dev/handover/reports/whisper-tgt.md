@@ -23,10 +23,11 @@ KIT CHECK: reuses the person-picker option (`kgt` / `kgp` cards + «Thôi» = ki
 | j8 night2 «Xin tha cho cung nữ bị phạt» | names no person | unchanged (no target to pick) |
 | j8 «Tiến cử <cung nữ của ta> hầu thay» | her own maid (only one) | unchanged |
 | NPC pillow slander (j75 → pillowNpc) | own target (spite), odds without target | same pillowO with target (law 1) |
-| Remaining AUTO in scan: j2:190/193 «Xin thuốc / Cầu xin ngự y cho <con yếu nhất>» (Thái y viện, the sickest child — not pillow/audience), j42:214 (an NPC's own route, not her card) | — | out of this family, listed for MAIN |
+| j2:190/193 Thái y viện «Xin thuốc cho <con>» (bạc) / «Cầu xin ngự y cho <con>» (Sủng) (MAIN 206 rec, follow-up) | AUTO: weakest child | 1 child: as before; 2+ in need: «… cho con…» → PEND.kidmedpick (j8; kgp cards, weakest first, «Thôi»), cost paid on the pick (fx), the khắc on the act tap as before |
+| j42:214 «Mang quà sang cung X» | an NPC's own route (her goals) | left as is (MAIN 206) |
 Audience (yết kiến) has no person-naming card (j41/j77 only «Xin yết kiến»).
 
 ## Tests
-- `node dev/test/whisper-tgt.js file://…/dev/index.html <out> 755x1000,1180x820` → ALL PASS both devices (only-known list, stranger never offered, odds words no %, picker + portraits, Thôi pays nothing and returns, pick pays the night once and hits THAT rival, odds lower against a high-Sủng target, NPC same rule, sons picker + son pick, ring on night picture, no page errors).
+- `node dev/test/whisper-tgt.js file://…/dev/index.html <out> 755x1000,1180x820` → ALL PASS both devices (only-known list, stranger never offered, odds words no %, picker + portraits, Thôi pays nothing and returns, pick pays the night once and hits THAT rival, odds lower against a high-Sủng target, NPC same rule, sons picker + son pick, Thái y viện child picker (both roads, weakest first, cost on pick), ring on night picture, no page errors).
 - Looked at stills (scratch, not in git): night2 Fold + iPad (4 cards, whisper card painted, odds chip «Tùy duyên»), ring Fold + iPad on the bedchamber picture with real names/portraits.
 - kit-std-scan (`REPORT_ONLY=1`, full mode incl. sub-tabs, Fold + iPad): FAIL 16 = X06 12 + X08 4, ALL on tab:court (bare «Mong manh» on button.kbtn.kppb + its small line; «Trong cung: Chương 1…» value cut) = the pre-existing items named in dev/test/kit-std-baseline.json (LIVE 0562e15f); 0 findings from this branch; page errors 0.

@@ -47,6 +47,11 @@ for(const v of (VPS||'755x1000,1180x820').split(',')){const [W,H]=v.split('x').m
   pushFront(mkP('night2',{s:7,ex:''}),'Đêm thị tẩm');const so=Q[0].opts.find(o=>o.n==='Xin cho con…');ok('sonCard',!!so,Q[0].opts.map(o=>o.n).join('|'));
   if(so){chooseM(Q[0].opts.indexOf(so));await W(300);const sp=Q[0].opts;ok('sonPicker',Q[0].pp.pick==='son'&&sp.filter(o=>o.kgp).length===2&&sp[sp.length-1].n==='Thôi',sp.map(o=>o.n).join('|'));
    const f0=ks[1].fond,a0=S.an;const rl=roll;roll=()=>true;chooseM(sp.findIndex(o=>o.kgp===ks[1]));roll=rl;ok('sonPick',ks[1].fond>f0&&ks[0].fond===40,ks.map(k=>k.fond).join(','))}
+  /* (8) law 11: Thái y viện child picker (bạc road + Sủng road), the weakest first, cost paid on the pick */
+  {const mkk=(n,hp)=>({name:n,sex:'f',alive:true,fond:40,age:3,hp});const K2=[mkk('Công chúa X',30),mkk('Công chúa Y',20)];S.kids=kids0.concat(K2);clean();
+   const A=talkOpts({kind:'ty'}).map(a=>a.n);ok('tyCards',A.includes('Xin thuốc cho con…')&&A.includes('Cầu xin ngự y cho con…'),A.join('|'));
+   S.bac=Math.max(S.bac,200);const b0=S.bac;pushDil(mkP('kidmedpick',{how:'vien'}),'x');const o=Q[0].opts;ok('kidPicker',o[0].kgp===K2[1]&&o[1].kgp===K2[0]&&o[o.length-1].n==='Thôi',o.map(x=>x.n).join('|'));
+   const h0=K2[0].hp;chooseM(1);ok('kidPick',K2[0].hp>h0&&K2[1].hp===20&&S.bac<b0,`hp ${h0}->${K2[0].hp} bac ${b0}->${S.bac}`);clean()}
   S.kids=kids0;clean();
   /* ring look: picker frame through the kit ring */
   window.__kringOff=0;pushFront(mkP('night2',{s:7,ex:'',pick:'tw'}),'Đêm thị tẩm');showModal();await W(3000);R.ring=!!(window.kitRing&&kitRing.cur);ok('ringNightBg',!R.ring||/ev-night2/.test(JSON.stringify(kitRing.cur.o.bg||'')),String(kitRing.cur&&kitRing.cur.o.bg));
