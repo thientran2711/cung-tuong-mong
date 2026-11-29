@@ -24,7 +24,7 @@ The result card (j63 resultShow) pushes EVERY knowledge line learned since the a
 
 ## Round 2 (MAIN 205 recs, 29/11 ~20:24Z)
 - (1) #dawn week book: kept as is (MAIN ruling).
-- (2) the Nội vụ phủ pieces (inv entries from:"noivu": jallot / jration / jstip) that came in inside the card's span = ONE Được line «Lệ tuần: Lụa Hàng Châu, Trà Long Tĩnh, Nến sáp vàng ×3 vào Tư trang» (jnsieve kaResultRows wrapper; re-reads the same pure kitInvDelta, every piece still named; other gains untouched). Scan top card: Được 8 rows → 4. one-sieve 7/7, result-gon-scan PASS after it.
+- (2) «Lệ tuần» merge: built in 29741eab, then CANCELLED by MAIN 205 (~20:25Z: time-passing rows incl. «Lệ tuần» go to RESULT-OUTCOME r3) and reverted here; jnsieve.js is back to 2a2f5796.
 
 ## Before / after (dev/test/result-gon-scan.js, 8 tuần, bot acts whose card spans the buổi change = the owner's case)
 | panel | LIVE c019fcef | review/result-gon |
