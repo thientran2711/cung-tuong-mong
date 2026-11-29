@@ -99144,7 +99144,7 @@ function dcGateItem(f,st){const D=BAL.dc;const opts=[];const need=st.missing.len
    /* r3 review (fix-the-group of r2 item 3 on her side): the gate is built in endTurn, the NPCs' own festival loans run right after it (dcWeek) — when
       one of them took this very piece, the road is gone: say so and open the gate again with the roads still there (before: nothing happened, she
       went in lacking the colour, no word) */
-   try{log(`${L.w.n} của ${dcName(L.v)} đã có người mượn trước.`)}catch(e){}const st2=dcStat(S,f.k);const g2=st2&&(st2.miss||st2.refused)?dcGateK(f.k):null;/* d-ps-heir: dcGateK answers null when the festival lapsed */if(g2)Q.unshift(g2);else dcEnter(f)}});
+   try{log(`${L.w.n} của ${dcName(L.v)} đã có người mượn trước.`)}catch(e){}const st2=dcStat(S,f.k);const g2=st2&&(st2.miss||st2.refused)?dcGateK(f.k):null;/* d-ps-heir: dcGateK answers null when the festival lapsed */const fn=dcFestNow();/* rv: a lapsed festival is not entered (no mocking for a day already gone, as dcGateK voids the gate) */if(g2)Q.unshift(g2);else if(fn&&fn.k===f.k)dcEnter(f)}});
  const buy=lack.length?dcBuyFit(S,lack):null;/* offered only when she has the silver (a road she can take) */
  if(buy&&S.bac>=buy.pr)opts.push({n:`Sai người mua ${buy.w.n} (${dcFamN(buy.f)}) ở Nội vụ phủ`,fx:{},x:`tốn: ${D.buy.khac} khắc, Bạc -${buy.pr} · thành: có màu ${dcFamN(buy.f)} cho lễ, trâm giữ lại trong rương`,
   go:()=>{if(dcBuy(S,buy)){spend(D.buy.khac);dcHer().ch="chg";try{log(`Mua ${buy.w.n} ở Nội vụ phủ để dự ${f.name}.`)}catch(e){}}dcEnter(f)}});
@@ -111479,7 +111479,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="aba7f592b408";window.CTM_BUILD=BUILD;
+const BUILD="b72517844d4c";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
