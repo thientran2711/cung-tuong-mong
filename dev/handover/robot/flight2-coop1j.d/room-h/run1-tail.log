@@ -1,0 +1,60 @@
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":307,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":95,"top0":"header.hud.has-kseal"}
+BUG SAVE REWIND: reload went back from b266 (clock 3.23.0.0) to the stored b262 (clock 2.22.2.0) (4 buổi lost)
+BUG game SAVE REWIND: the game went back to an older save (the buổi since its last good save are lost)
+LIFE DONE coop-rt-flight2-coop1j-h-guest-k2 Ban hoa age 19 · buổi 1 · taps 51 · dead buttons 0 · stuck 0 · bugs 2
+SEAT LIFE DONE guest k2 Ban hoa
+REBIRTH guest: no «Chuyển kiếp» on screen in 90 s — next kiếp goes by the title (resumePre)
+BUILD PIN: life coop-rt-flight2-coop1j-h-guest-k3 already on the pinned http://127.0.0.1:8876/ (noBoot: the page is kept — a co-op in-room «Chuyển kiếp» is never reloaded away)
+GAME BUILD {"s":"6df77f90","b":"f65289b9d10b","t":"2026-11-28T21:12Z"}
+NO-EXIT DIALOG .dlg «Đông sở» div.dlg.kpsc.kpanel — no close / next after scrolling to its end
+BUG harness NO-EXIT DIALOG .dlg «Đông sở» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps
+BUG game dialog scrolled to the end has no close / next button: .dlg «Đông sở»
+NO-EXIT DIALOG .kscn «» div.dlg.kpanel.kscn-box — no button at all for 30 s (taps on the scene / backdrop did not close it)
+BUG harness NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 30 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":9,"top0":"header.hud.has-kseal"}
+BUG harness area tap would have landed on a button (it appeared under the point) — blocked: «☰»
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":18,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":225,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":21,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":181,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":130,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":18,"top0":"header.hud.has-kseal"}
+LIFE DONE coop-rt-flight2-coop1j-h-guest-k3 Ban hoa age 19 · buổi 2 · taps 142 · dead buttons 0 · stuck 0 · bugs 4
+SEAT LIFE DONE guest k3 Ban hoa
+REBIRTH guest: no «Chuyển kiếp» on screen in 90 s — next kiếp goes by the title (resumePre)
+BUILD PIN: life coop-rt-flight2-coop1j-h-guest-k4 already on the pinned http://127.0.0.1:8876/ (noBoot: the page is kept — a co-op in-room «Chuyển kiếp» is never reloaded away)
+GAME BUILD {"s":"6df77f90","b":"f65289b9d10b","t":"2026-11-28T21:12Z"}
+NO-EXIT DIALOG .dlg «Tiền sảnh» div.dlg.kpsc.kpanel — no close / next after scrolling to its end
+BUG harness NO-EXIT DIALOG .dlg «Tiền sảnh» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps
+BUG game dialog scrolled to the end has no close / next button: .dlg «Tiền sảnh»
+NO-EXIT DIALOG .kscn «» div.dlg.kpanel.kscn-box — no button at all for 30 s (taps on the scene / backdrop did not close it)
+BUG harness NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 30 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":14,"top0":"header.hud.has-kseal"}
+BUG harness area tap would have landed on a button (it appeared under the point) — blocked: «☰»
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":244,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":124,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":15,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":16,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":114,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":21,"top0":"header.hud.has-kseal"}
+AREA BLOCKED {"screen":".kscn «»","x":8,"y":8,"ev":"touchstart","hit":"button#menu.menu","tgt":"button#menu.menu","dt":91,"top0":"header.hud.has-kseal"}
+LATE BUTTON .dlg «Điện tuyển» «Quỳ xuống thỉnh an» after 10482 ms
+BUG game late button: «Quỳ xuống thỉnh an» shows up only 10.5 s after .dlg «Điện tuyển» opened (nothing to tap before it)
+NO-EXIT withdrawn nx|.kscn| (its way «Quỳ xuống thỉnh an» came late)
+LIFE DONE coop-rt-flight2-coop1j-h-guest-k4 Ban hoa age 19 · buổi 2 · taps 213 · dead buttons 0 · stuck 0 · bugs 5
+SEAT LIFE DONE guest k4 Ban hoa
+REBIRTH guest: no «Chuyển kiếp» on screen in 90 s — next kiếp goes by the title (resumePre)
+BUILD PIN: life coop-rt-flight2-coop1j-h-guest-k5 already on the pinned http://127.0.0.1:8876/ (noBoot: the page is kept — a co-op in-room «Chuyển kiếp» is never reloaded away)
+GAME BUILD {"s":"6df77f90","b":"f65289b9d10b","t":"2026-11-28T21:12Z"}
+BUG game no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): #kveil «» — lost: Ô lưu / Xem bản thân / Sắc68Tài46Tâm cơ26Đức31D / Bạc380Sức80/100
+AREA BLOCKED {"screen":"#klife «»","x":378,"y":791,"ev":"touchstart","hit":"button.opt.ka.kart","tgt":"button.opt.ka.kart","dt":183,"top0":"div.opts.kpopts.khand"}
+BUG harness area tap would have landed on a button (it appeared under the point) — blocked: «Ta xin ma ma phân xử. Tốn2 khắc»
+NO-EXIT DIALOG .kscn «» div.dlg.kpanel.kscn-box — no button at all for 33 s (taps on the scene / backdrop did not close it)
+BUG harness NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 33 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps
+BOARD banh 35 moves 10/10 raw 9.98 (24 s, area 0, drag 4, hold 31, btn 0, sens)
+NO-EXIT DIALOG .dlg «Đông sở» div.dlg.kpsc.kpanel — no close / next after scrolling to its end
+BUG harness NO-EXIT DIALOG .dlg «Đông sở» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps
+BUG game dialog scrolled to the end has no close / next button: .dlg «Đông sở»
+BUG stuck no-clock loop: 150 taps without a clock step on page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư»
+BUG game softlock: «Đợi hảo hữu» disabled with no dialog on screen (dialog queue Q=0: )

@@ -1,0 +1,2871 @@
+{
+ "run": {
+  "tag": "flight2-coop1j-h",
+  "url": "http://127.0.0.1:8786/",
+  "harness": "realtap",
+  "args": {
+   "host": "ipad",
+   "guest": "fold",
+   "kiep": "50",
+   "seed": "2026112599",
+   "tag": "flight2-coop1j-h",
+   "pin": "1",
+   "trueReload": "1"
+  },
+  "at": "2026-11-28T22:22:10.720Z"
+ },
+ "pairs": [
+  {
+   "job": {
+    "id": "coop-rt-flight2-coop1j-h",
+    "kiep": 50,
+    "seed": 2026112599
+   },
+   "lives": [
+    {
+     "seat": "guest",
+     "dev": "fold",
+     "kiep": 1,
+     "extra": false,
+     "room": "XHBV",
+     "life": {
+      "id": "Hồng nhan bạc mệnh",
+      "type": "death",
+      "fate": "Tự vẫn trước ngày bị ép gả",
+      "death": true,
+      "age": 20,
+      "year": 3,
+      "rank": 0,
+      "card": [
+       "Lên kiệu hoa Tốnkhông",
+       "Cắt tóc xin đi tu Tốnkhông",
+       "Thắt cổ tự vẫn Tốnkhông"
+      ],
+      "duringArea": false,
+      "lastTaps": [
+       "page «Thư phòng của cha · Không gặp ai.» «Tuyển túcòn 2 tháng»",
+       "AREA 378,500",
+       "SKIP TAP #kdaytc «» tap",
+       ".dlg «Cha định hôn» «VữngQuỳ xin cha cho đi tuyển túTốnSức 10Thànhcha c»",
+       ".dlg «Cha định hôn» «VữngQuỳ xin cha cho đi tuyển túTốnSức 10 › ✓»",
+       ".kbk «Tổng lược» «Trang sau»",
+       ".kbk «Tổng lược» «Trang sau»",
+       ".kbk «Tổng lược» «Trang trước»",
+       ".kbk «Tổng lược» «Trang trước»",
+       ".kbk «Tổng lược» «Lui»",
+       ".dlg «Cha định hôn» «Thắt cổ tự vẫnTốnkhôngĐượcthoát cảnh ép gảMấtmất m»",
+       ".dlg «Cha định hôn» «Thắt cổ tự vẫnTốnkhôngĐượcthoát cảnh ép  › ✓»"
+      ],
+      "exitPick": {
+       "label": "Thắt cổ tự vẫnTốnkhôngĐượcthoát cảnh ép gảMấtmất mạng, kiếp này dừngGợi ýthoát cảnh ép gả;",
+       "screen": ".dlg «Cha định hôn»",
+       "n": 3,
+       "only": true,
+       "at": 4373,
+       "S": {
+        "dead": false,
+        "y": 3,
+        "t": 23,
+        "w": 0,
+        "b": 0,
+        "age": 20,
+        "rank": 0,
+        "name": "Tăng Lệ Hoa",
+        "org": "Con gái Đại tướng quân",
+        "kend": "",
+        "fate": ""
+       }
+      }
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "59580016",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 488,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 534,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 634,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 644,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 679,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Từ đường · Không gặp ai."
+       },
+       {
+        "at": 704,
+        "lvl": 3,
+        "layer": "page",
+        "title": "Từ đường · Không gặp ai."
+       },
+       {
+        "at": 854,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 865,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 876,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 886,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 897,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 908,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 919,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1037,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1110,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1121,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1287,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1298,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1358,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1369,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1455,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1466,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1477,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1655,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1666,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1826,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1837,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1888,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1957,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 1968,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2068,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2128,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2139,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2205,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2216,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2227,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2237,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2361,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2423,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2497,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2624,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2690,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2701,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2793,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2843,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2854,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2865,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2876,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2887,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 2965,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3119,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3285,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3296,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3307,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3364,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3514,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3525,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3639,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3650,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3711,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3837,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3903,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3914,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3925,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 3936,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4021,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4194,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       },
+       {
+        "at": 4270,
+        "lvl": 1,
+        "layer": "#coopfz",
+        "title": ""
+       }
+      ],
+      "slice": null,
+      "mgBackN": 9,
+      "mgBackQuitN": 0,
+      "builds": [
+       {
+        "s": "6df77f90",
+        "b": "f65289b9d10b",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "6df77f90",
+       "b": "f65289b9d10b",
+       "t": "2026-11-28T21:12Z",
+       "at": "2026-11-28T22:22:15.804Z"
+      },
+      "pinUrl": "http://127.0.0.1:8876/",
+      "build": {
+       "s": "6df77f90",
+       "b": "f65289b9d10b",
+       "t": "2026-11-28T21:12Z"
+      },
+      "consoleErrN": 1298,
+      "areaTaps": 274,
+      "typed": 1,
+      "ident": {
+       "name": "Tăng Lệ Hoa",
+       "org": "Con gái Đại tướng quân",
+       "born": -19,
+       "at": 1
+      },
+      "twoTap": {
+       "hand": 44,
+       "plaque": 2,
+       "chosen": 46,
+       "liftOnly": 0,
+       "chipFail": 0,
+       "reLaid": 2
+      },
+      "reLaidLog": [
+       "1 · .dlg «Thân phận kiếp này» · Vào cung ngayTốnkhôngĐượcvào cung ngay·đ",
+       "1 · .dlg «Thân phận kiếp này» · Vào cung ngayTốnkhôngĐượcvào cung ngay·đ"
+      ],
+      "skipLayerTaps": 41,
+      "nextNoTurn": 171,
+      "infoTaps": 275,
+      "dlgClose": 172,
+      "dlgScroll": 3,
+      "scrolls": 3,
+      "mgQuickSkipped": 9,
+      "mgReady": 9,
+      "mgMiss": 9,
+      "boards": [
+       {
+        "at": 382,
+        "buoi": 4,
+        "kind": "co",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 6,
+        "res": "10/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 839,
+        "buoi": 38,
+        "kind": "co",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 6,
+        "res": "9/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 1177,
+        "buoi": 55,
+        "kind": "kim",
+        "layer": "#kg82",
+        "moves": 15,
+        "area": 0,
+        "drags": 12,
+        "holds": 0,
+        "btns": 3,
+        "s": 16,
+        "res": "9/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 2007,
+        "buoi": 112,
+        "kind": "td_dung",
+        "layer": "#kg82",
+        "moves": 25,
+        "area": 0,
+        "drags": 0,
+        "holds": 25,
+        "btns": 0,
+        "s": 21,
+        "res": "7/10 raw 7.27",
+        "raw": 7.274600000000224
+       },
+       {
+        "at": 2044,
+        "buoi": 113,
+        "kind": "td_dung",
+        "layer": "#kg82",
+        "moves": 28,
+        "area": 0,
+        "drags": 0,
+        "holds": 28,
+        "btns": 0,
+        "s": 21,
+        "res": "7/10 raw 7.08",
+        "raw": 7.075499999999656
+       },
+       {
+        "at": 2342,
+        "buoi": 130,
+        "kind": "td_dung",
+        "layer": "#kg82",
+        "moves": 24,
+        "area": 0,
+        "drags": 0,
+        "holds": 24,
+        "btns": 0,
+        "s": 21,
+        "res": "9/10 raw 9.39",
+        "raw": 9.385100000000008
+       },
+       {
+        "at": 3239,
+        "buoi": 190,
+        "kind": "co",
+        "layer": "#kg82",
+        "moves": 5,
+        "area": 0,
+        "drags": 0,
+        "holds": 0,
+        "btns": 0,
+        "s": 6,
+        "res": "9/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 3384,
+        "buoi": 199,
+        "kind": "kim",
+        "layer": "#kg82",
+        "moves": 12,
+        "area": 0,
+        "drags": 9,
+        "holds": 0,
+        "btns": 3,
+        "s": 15,
+        "res": "8/10 raw 10.00",
+        "raw": 10
+       },
+       {
+        "at": 3814,
+        "buoi": 230,
+        "kind": "huong",
+        "layer": "#kg82",
+        "moves": 14,
+        "area": 0,
+        "drags": 9,
+        "holds": 0,
+        "btns": 5,
+        "s": 11,
+        "res": "9/10 raw 9.41",
+        "raw": 9.408075632042918
+       }
+      ],
+      "boardN": 9,
+      "mgPeekTaps": 133,
+      "boardTaps": 133,
+      "mgBackWhy": [
+       {
+        "at": 382,
+        "buoi": 4,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 839,
+        "buoi": 38,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 1177,
+        "buoi": 55,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 2007,
+        "buoi": 112,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 2044,
+        "buoi": 114,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 2342,
+        "buoi": 130,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 3239,
+        "buoi": 190,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 3384,
+        "buoi": 199,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       },
+       {
+        "at": 3814,
+        "buoi": 230,
+        "ph": "result",
+        "res": true,
+        "long": false,
+        "btns": [
+         "Quay lại"
+        ]
+       }
+      ],
+      "bareCovered": 65,
+      "bareCoveredBy": {
+       "not on the layer scanned": 65
+      },
+      "skipCoverTaps": 13,
+      "kresTaps": 11,
+      "peerRejoin": 1,
+      "trueReload": {
+       "buoi": 30,
+       "clock": "1.3.1.0",
+       "at": "2026-11-28T22:33:54.923Z",
+       "after": null
+      },
+      "lobbyWait": 3,
+      "offSkip": 41,
+      "offSkipLog": [
+       "250 · .kscn «» · Thỉnh an phụ thân · Rất vững · Tốn 1 khắ",
+       "250 · .kscn «» · Hầu cha ở thư phòng · Vững · Tốn 1 khắc",
+       "250 · .kscn «» · Khuyên cha chọn phe · Có cơ · Tốn 1 khắc",
+       "250 · .kscn «» · Xin cha dâng sớ tiến cử · Khó lường · Tố",
+       "250 · .kscn «» · Xin cha tiền riêng · Có cơ · Tốn 1 khắc",
+       "258 · .kscn «» · Xin cha dâng sớ tiến cử · Tùy duyên · Tố"
+      ],
+      "taps": 3277
+     },
+     "exitPick": {
+      "label": "Thắt cổ tự vẫnTốnkhôngĐượcthoát cảnh ép gảMấtmất mạng, kiếp này dừngGợi ýthoát cảnh ép gả;",
+      "screen": ".dlg «Cha định hôn»",
+      "n": 3,
+      "only": true,
+      "at": 4373,
+      "S": {
+       "dead": false,
+       "y": 3,
+       "t": 23,
+       "w": 0,
+       "b": 0,
+       "age": 20,
+       "rank": 0,
+       "name": "Tăng Lệ Hoa",
+       "org": "Con gái Đại tướng quân",
+       "kend": "",
+       "fate": ""
+      }
+     },
+     "bugs": [
+      {
+       "k": "coop|friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "type": "coop",
+       "msg": "friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+       "n": 1,
+       "at": 679
+      }
+     ],
+     "dead": [],
+     "buoi": 267,
+     "saves": [
+      {
+       "buoi": 50,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 100,
+       "year": 1,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 150,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 200,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      },
+      {
+       "buoi": 250,
+       "year": 2,
+       "chars": 0,
+       "key": "",
+       "stored": null,
+       "err": 0
+      }
+     ]
+    },
+    {
+     "seat": "guest",
+     "dev": "fold",
+     "kiep": 2,
+     "extra": false,
+     "room": "XHBV",
+     "life": {
+      "id": "Ban hoa",
+      "type": "end",
+      "fate": "Bị ban hoa, xuất cung",
+      "death": false,
+      "age": 19,
+      "year": 3,
+      "rank": 2,
+      "card": [
+       "",
+       "",
+       "",
+       ""
+      ],
+      "duringArea": false,
+      "lastTaps": [
+       "AREA 181,333",
+       "NOEXIT AREA .kscn «»",
+       "AREA 378,327",
+       "NOEXIT BACKDROP .kscn «» tap",
+       "AREA 414,493",
+       "NOEXIT AREA .kscn «»",
+       "AREA 287,433",
+       "NOEXIT AREA .kscn «»",
+       ".dlg «Điện tuyển» «Quỳ xuống thỉnh an»",
+       ".dlg «Thái hậu» «Nên học cách phụng dưỡng cha mẹ, điều ấy là gốc củ»",
+       ".dlg «Hoàng thượng» «Cúi đầu chờ xét»",
+       ".dlg «Thái hậu» «Thần thiếp lấy tay áo lót vào đỡ chén, vẫn giữ nét»"
+      ]
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "59580016",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 140,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 142,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 143,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 145,
+        "lvl": 3,
+        "layer": ".kscn",
+        "title": ""
+       }
+      ],
+      "slice": null,
+      "mgBackN": 0,
+      "mgBackQuitN": 0,
+      "builds": [
+       {
+        "s": "6df77f90",
+        "b": "f65289b9d10b",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "6df77f90",
+       "b": "f65289b9d10b",
+       "t": "2026-11-28T21:12Z",
+       "at": "2026-11-28T23:35:11.611Z"
+      },
+      "pinUrl": "http://127.0.0.1:8876/",
+      "build": {
+       "s": "6df77f90",
+       "b": "f65289b9d10b",
+       "t": "2026-11-28T21:12Z"
+      },
+      "consoleErrN": 1013,
+      "ident": {
+       "name": "Khương Mộng Dao",
+       "org": "Con gái Tể tướng",
+       "born": -16,
+       "at": 0
+      },
+      "twoTap": {
+       "hand": 11,
+       "plaque": 0,
+       "chosen": 10,
+       "liftOnly": 0,
+       "chipFail": 0,
+       "oneTap": 1
+      },
+      "areaTaps": 47,
+      "skipLayerTaps": 39,
+      "infoTaps": 14,
+      "kresTaps": 11,
+      "oneTapLog": [
+       "1 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ·  frame changed"
+      ],
+      "bareCovered": 147,
+      "bareCoveredBy": {
+       "not on the layer scanned": 55,
+       "div.kscn-veil over section#panel.panel": 84,
+       "div.kph over section#panel.panel": 4,
+       "div.kdv-line over section#panel.panel": 1,
+       "top changed div.kph → div#kveil.kscrv": 1,
+       "div.kscn-col over section#panel.panel": 1,
+       "span.kdw.on over section#panel.panel": 1
+      },
+      "noHitScroll": 2,
+      "noExit": [
+       {
+        "k": "nx|.kscn|",
+        "at": 136,
+        "buoi": 1,
+        "screen": ".kscn «»",
+        "selector": "div.dlg.kpanel.kscn-box",
+        "why": "no button at all for 32 s (taps on the scene / backdrop did not close it)",
+        "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k2/noexit-1795909047075.png",
+        "buttons": [],
+        "trace": [
+         [
+          76,
+          "AREA 378,538"
+         ],
+         [
+          76,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          77,
+          "AREA 378,538"
+         ],
+         [
+          77,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          86,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          87,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          90,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          92,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          94,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          96,
+          "AREA 378,538"
+         ],
+         [
+          96,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          98,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          100,
+          "AREA 378,538"
+         ],
+         [
+          100,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          101,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          104,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          106,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          108,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          109,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          123,
+          "AREA 516,468"
+         ]
+        ],
+        "topHtml": "<div class=\"dlg kpanel kscn-box kscn-tl kdv-box kdv-done\" data-ksz=\"L\" style=\"left: 30px; top: 577px; width: 687px; height: auto; --kty: 36px;\"><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\">Ta nghĩ</span></span></div><div class=\"kscn-col\"><div class=\"kdv-line\"><span class=\"kdw on\">Người </span><span class=\"kdw on\">ngồi </span><span class=\"kdw on\">giữa, </span><span class=\"kdw on\">áo </span><span class=\"kdw on\">vàng </span><span class=\"kdw on\">thêu </span><span class=\"kdw on\">rồng… </span><span class=\"kdw on\">hẳn </span><span class=\"kdw on\">là </span><span class=\"kdw on\">Hoàng </span><span class=\"kdw on\">thượng.</span></div><div class=\"kdv-next\">Chạm để tiếp ▸</div></div></div>",
+        "mid": "div.kscn-veil < div.kscn.kscn-focus"
+       }
+      ],
+      "noExitFast": 16,
+      "bareBlocked": 8,
+      "bareBlockedWhy": [
+       {
+        "at": 141,
+        "buoi": 1,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 65,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 142,
+        "buoi": 1,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 195,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 144,
+        "buoi": 1,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 307,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 146,
+        "buoi": 1,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 95,
+        "top0": "header.hud.has-kseal"
+       }
+      ],
+      "backdropTaps": 1,
+      "taps": 51
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "harness|NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 32 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps",
+       "type": "harness",
+       "msg": "NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 32 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps",
+       "n": 1,
+       "at": 136,
+       "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k2/noexit-1795909047075.png",
+       "selector": "div.dlg.kpanel.kscn-box",
+       "buttons": [],
+       "S": {
+        "dead": false,
+        "y": 3,
+        "t": 23,
+        "w": 0,
+        "b": 3,
+        "age": 19,
+        "rank": 2,
+        "name": "Khương Mộng Dao",
+        "org": "Con gái Tể tướng",
+        "kend": "",
+        "fate": ""
+       },
+       "trace": [
+        [
+         76,
+         "AREA 378,538"
+        ],
+        [
+         76,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         77,
+         "AREA 378,538"
+        ],
+        [
+         77,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         86,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         87,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         90,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         92,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         94,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         96,
+         "AREA 378,538"
+        ],
+        [
+         96,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         98,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         100,
+         "AREA 378,538"
+        ],
+        [
+         100,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         101,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         104,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         106,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         108,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         109,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         123,
+         "AREA 516,468"
+        ]
+       ],
+       "topHtml": "<div class=\"dlg kpanel kscn-box kscn-tl kdv-box kdv-done\" data-ksz=\"L\" style=\"left: 30px; top: 577px; width: 687px; height: auto; --kty: 36px;\"><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\">Ta nghĩ</span></span></div><div class=\"kscn-col\"><div class=\"kdv-line\"><span class=\"kdw on\">Người </span><span class=\"kdw on\">ngồi </span><span class=\"kdw on\">giữa, </span><span class=\"kdw on\">áo </span><span class=\"kdw on\">vàng </span><span class=\"kdw on\">thêu </span><span class=\"kdw on\">rồng… </span><span class=\"kdw on\">hẳn </span><span class=\"kdw on\">là </span><span class=\"kdw on\">Hoàng </span><span class=\"kdw on\">thượng.</span></div><div class=\"kdv-next\">Chạm để tiếp ▸</div></div></div>",
+       "mid": "div.kscn-veil < div.kscn.kscn-focus"
+      },
+      {
+       "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «☰»",
+       "type": "harness",
+       "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «☰»",
+       "n": 4,
+       "at": 141,
+       "screen": ".kscn «»",
+       "why": {
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 65,
+        "top0": "header.hud.has-kseal"
+       }
+      }
+     ],
+     "dead": [],
+     "buoi": 1,
+     "saves": []
+    },
+    {
+     "seat": "guest",
+     "dev": "fold",
+     "kiep": 3,
+     "extra": false,
+     "room": "XHBV",
+     "life": {
+      "id": "Ban hoa",
+      "type": "end",
+      "fate": "Bị ban hoa, xuất cung",
+      "death": false,
+      "age": 19,
+      "year": 3,
+      "rank": 1,
+      "card": [
+       "",
+       "",
+       "",
+       ""
+      ],
+      "duringArea": false,
+      "lastTaps": [
+       "AREA 378,273",
+       "NOEXIT BACKDROP .kscn «» tap",
+       "AREA 378,273",
+       "NOEXIT BACKDROP .kscn «» tap",
+       "AREA 378,273",
+       "NOEXIT BACKDROP .kscn «» tap",
+       "NOEXIT UNSTICK 2 .kscn «»",
+       "AREA 747,8",
+       ".dlg «Điện tuyển» «Quỳ xuống thỉnh an»",
+       ".dlg «Thái hậu» «Nữ nhi nên học lễ nghi trước, biết cúi chào đúng c»",
+       ".dlg «Hoàng thượng» «Cúi đầu chờ xét»",
+       ".dlg «Thái hậu» «Thần thiếp tâu rằng khăn của thần thiếp làm ồn thá»"
+      ]
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "59580016",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 175,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Đông sở"
+       },
+       {
+        "at": 186,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Đông sở"
+       },
+       {
+        "at": 198,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Đông sở"
+       },
+       {
+        "at": 264,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 265,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 266,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 267,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 268,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 269,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 270,
+        "lvl": 3,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 336,
+        "lvl": 3,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 358,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       }
+      ],
+      "slice": null,
+      "mgBackN": 0,
+      "mgBackQuitN": 0,
+      "builds": [
+       {
+        "s": "6df77f90",
+        "b": "f65289b9d10b",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "6df77f90",
+       "b": "f65289b9d10b",
+       "t": "2026-11-28T21:12Z",
+       "at": "2026-11-28T23:39:39.984Z"
+      },
+      "pinUrl": "http://127.0.0.1:8876/",
+      "build": {
+       "s": "6df77f90",
+       "b": "f65289b9d10b",
+       "t": "2026-11-28T21:12Z"
+      },
+      "areaTaps": 100,
+      "ident": {
+       "name": "Tiêu Uyển Ninh",
+       "org": "Con gái Đại tướng quân",
+       "born": -16,
+       "at": 1
+      },
+      "consoleErrN": 980,
+      "dlgClose": 2,
+      "skipLayerTaps": 57,
+      "twoTap": {
+       "hand": 23,
+       "plaque": 0,
+       "chosen": 1,
+       "liftOnly": 0,
+       "chipFail": 0,
+       "oneTap": 22
+      },
+      "infoTaps": 9,
+      "kresTaps": 6,
+      "oneTapLog": [
+       "2 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả · S moved frame changed",
+       "2 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả · S moved",
+       "2 · Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức + · S moved frame changed",
+       "2 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed",
+       "2 · Làm quen với tú nữTốn1 khắcĐượcbiết mặt  · S moved frame changed",
+       "2 · Làm quen với tú nữTốn1 khắcĐượcbiết mặt  · S moved",
+       "2 · Dò hỏi ma ma về các vị chí tônTốnkhôngĐư · S moved frame changed",
+       "2 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed",
+       "2 · Làm quen với tú nữTốn1 khắcĐượcbiết mặt  · S moved frame changed",
+       "2 · Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức + · S moved frame changed",
+       "2 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed",
+       "2 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả · S moved frame changed",
+       "2 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed",
+       "2 · Dò hỏi ma ma về các vị chí tônTốnkhôngĐư · S moved frame changed",
+       "2 · Dò hỏi ma ma về các vị chí tônTốnkhôngĐư · S moved frame changed",
+       "2 · Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức + · S moved frame changed",
+       "2 · Dò hỏi ma ma về các vị chí tônTốnkhôngĐư · S moved frame changed",
+       "2 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed",
+       "2 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả · S moved frame changed",
+       "2 · Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức + · S moved frame changed",
+       "2 · Làm quen với tú nữTốn1 khắcĐượcbiết mặt  · S moved frame changed",
+       "2 · Làm quen với tú nữTốn1 khắcĐượcbiết mặt  · S moved frame changed"
+      ],
+      "dlgScroll": 3,
+      "scrolls": 3,
+      "cardWay": 1,
+      "backdropTaps": 4,
+      "deadEndUnstick": 3,
+      "bareCovered": 165,
+      "bareCoveredBy": {
+       "top changed div#klife.modal.kpscene.kload → div#mb.body": 1,
+       "moving button.opt.ka.kart": 1,
+       "not on the layer scanned": 80,
+       "div.kscn-veil over section#panel.panel": 67,
+       "div.kscn-col over section#panel.panel": 1,
+       "top changed div#kveil.kscrv → div.kscn-veil": 1,
+       "div.kph over section#panel.panel": 12,
+       "top changed div#klife.modal.kpscene.kload → div.kscn-veil": 1,
+       "top changed header.hud.has-kseal → div#modal.modal": 1
+      },
+      "noExit": [
+       {
+        "k": "nx|.dlg|Đông sở",
+        "at": 201,
+        "buoi": 2,
+        "screen": ".dlg «Đông sở»",
+        "selector": "div.dlg.kpsc.kpanel",
+        "why": "no close / next after scrolling to its end",
+        "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k3/noclose-1795909380337.png",
+        "buttons": [
+         "Làm quen với tú nữTốn1 khắcĐượ",
+         "Ra Dư đồTốnkhôngĐượcchọn rồi x",
+         "Dò hỏi ma ma về các vị chí tôn",
+         "Nghỉ một látTốn1 khắcĐượcSức +",
+         "Ngồi yên chờ tới tốiTốnkhôngĐư"
+        ],
+        "trace": [
+         [
+          164,
+          "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «sương đêm»"
+         ],
+         [
+          166,
+          "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Tài nghệ»"
+         ],
+         [
+          167,
+          "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Hậu cung»"
+         ],
+         [
+          167,
+          "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Tin báo»"
+         ],
+         [
+          168,
+          ".dlg «Đông sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, n»"
+         ],
+         [
+          170,
+          "BACKDROP .dlg «Đông sở» blocked"
+         ],
+         [
+          171,
+          "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Quẻ Hạ hạ (Danh)»"
+         ],
+         [
+          172,
+          "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Buổi tối, còn 4 khắc»"
+         ],
+         [
+          172,
+          "BACKDROP .dlg «Đông sở» blocked"
+         ],
+         [
+          173,
+          "BACKDROP .dlg «Đông sở» blocked"
+         ],
+         [
+          174,
+          "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Mệnh truyện»"
+         ],
+         [
+          174,
+          "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Dưỡng Tú việnBa ngày tuyển tú, mọi việc theo lời m»"
+         ],
+         [
+          175,
+          ".dlg «unstick Ngồi yên chờ tới tốiTốnkhôngĐư»"
+         ],
+         [
+          178,
+          "title (unstick reload) «cùng hảo hữu»"
+         ],
+         [
+          180,
+          "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+         ],
+         [
+          187,
+          ".dlg «unstick Dò hỏi ma ma về các vị chí tôn»"
+         ],
+         [
+          190,
+          "title (unstick reload) «cùng hảo hữu»"
+         ],
+         [
+          191,
+          "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+         ],
+         [
+          197,
+          "AREA 413,293"
+         ],
+         [
+          198,
+          ".dlg «unstick Nghỉ một látTốn1 khắcĐượcSức +»"
+         ]
+        ],
+        "topHtml": "<div class=\"dlg kpsc kpanel kstage khdlg kszf ksz3 kszlive\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mt\" data-ksz=\"NL\" style=\"--kstL: 4px; --kstT: 161px; --kstW: 747px; --kstH: 753px; --kszfh: 246px; --kszcw: 112px;\" data-kind=\"choice\" data-pres=\"fig\" data-focus=\"person\" data-lay=\"NL\" data-narrow=\"1\" data-picc=\"strip\" data-khfit=\"1\" data-evfit=\"s\"><div class=\"kstg-bg\" data-src=\"https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp\" style=\"background-image: url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp&quot;), url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/tam-cung-dem-xuan-toi.webp&quot;);\"></div><div class=\"kstg-veil\"></div><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\">Đông sở</span></span></div><h2 id=\"mt\" hidden=\"\">Đông sở</h2><div class=\"body\" id=\"mb\" style=\"--kdpmbh: 531px;\"><div class=\"k3body\"><div class=\"kszfig\"><div class=\"kt3\"><div class=\"knr\" style=\"--rc:#ff4a1c\"><small class=\"knr-r krt\" style=\"--rt:#b86b0a\">Giáo tập ma ma</small><b class=\"knr-n krn\">Tống Quế Chi</b></div></div><span class=\"kszfs\" style=\"height: 279px;\"><img data-kfsp=\"2\" src=\"https://ctm-img.victoria-tntt.workers.dev/img/fig-mama-k01-a51.webp\" alt=\"\" crossorigin=\"anonymous\" data-age=\"52\" data-kld=\"1\" data-kfhdw=\"1\" style=\"height: 255.187px; width: 85.9129px; left: 18.9px; translate: none; bottom: 0px;\"></span></div><div class=\"k3right\" style=\"min-height: 0px;\"><div class=\"k3ev\" style=\"min-height: 0px; flex: 0 0 auto; height: 84px;\" data-pstep=\"1\"><figure class=\"ksart ksart-wide kok\"><img src=\"https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp\" alt=\"\" onload=\"this.parentNode.classList.remove('ksart-ld');this.parentNode.classList.add('kok')\" onerror=\"this.parentNode.classList.remove('ksart-ld');this.remove()\" data-kld=\"1\"></figure></div><div class=\"kpmain\" data-kdsh=\"1\" style=\"--bx: 14px; --by: 53px; --bw: 720px; --bh: 448px;\"><div class=\"kfacts\"><div class=\"kfact kfworld kfnodot\"><span class=\"kft\"><small>Ngày thứ nhất — Nhập cung · Buổi trưa · còn mười khắc</small></span></div></div><div class=\"kfacts\"><div class=\"kfact kfworld kfnodot\"><span class=\"kft\">Ở Đông sở lúc này có ba vị tú nữ.</span></div></div></div></div></div><div class=\"opts kpopts khand k3btns k3rows\" data-kdsh=\"1\" style=\"--khtl: 1; --khw: 128px; --khh: 190px; --khfs: 12.5px; --khlift: 25px; --khH: 238px;\" data-khand=\"5\" data-khrows=\"1\"><button class=\"opt ka kart kopt khideout\" data-m=\"0\" data-ka=",
+        "mid": "div.khbi < div.khbc < div.khplate.khbig.khwide < div.dlg.kpsc.kpanel < div#modal.modal.kstg"
+       },
+       {
+        "k": "nx|.kscn|",
+        "at": 262,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "selector": "div.dlg.kpanel.kscn-box",
+        "why": "no button at all for 30 s (taps on the scene / backdrop did not close it)",
+        "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k3/noexit-1795909441372.png",
+        "buttons": [],
+        "trace": [
+         [
+          238,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          239,
+          "AREA 378,538"
+         ],
+         [
+          239,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          240,
+          "AREA 378,538"
+         ],
+         [
+          241,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          242,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          243,
+          "AREA 378,538"
+         ],
+         [
+          243,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          245,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          247,
+          "AREA 378,538"
+         ],
+         [
+          247,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          248,
+          "AREA 378,538"
+         ],
+         [
+          248,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          249,
+          "AREA 378,538"
+         ],
+         [
+          249,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          251,
+          "SKIP TAP .kscn «» no free point"
+         ],
+         [
+          252,
+          "AREA 378,538"
+         ],
+         [
+          252,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          255,
+          "AREA 325,680"
+         ],
+         [
+          258,
+          "AREA 457,390"
+         ]
+        ],
+        "topHtml": "<div class=\"dlg kpanel kscn-box kscn-tl kdv-box\" data-ksz=\"L\" style=\"left: 30px; top: 577px; width: 687px; height: auto; --kty: 36px;\"><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\"></span></span></div><div class=\"kscn-col\"><div class=\"kdv-line\"><span class=\"kdw on\">Nửa </span><span class=\"kdw on\">đêm </span><span class=\"kdw on\">Niên </span><span class=\"kdw\">Tố </span><span class=\"kdw\">Ngưng </span><span class=\"kdw\">ho </span><span class=\"kdw\">khan, </span><span class=\"kdw\">trán </span><span class=\"kdw\">nóng </span><span class=\"kdw\">như </span><span class=\"kdw\">lửa, </span><span class=\"kdw\">cắn </span><span class=\"kdw\">khăn </span><span class=\"kdw\">cho </span><span class=\"kdw\">khỏi </span><span class=\"kdw\">thành </span><span class=\"kdw\">tiếng. </span><span class=\"kdw\">Nàng ta </span><span class=\"kdw\">níu </span><span class=\"kdw\">áo </span><span class=\"kdw\">ta:</span></div><div class=\"kdv-next\">Chạm để tiếp ▸</div></div></div>",
+        "mid": "div.kscn-veil < div.kscn"
+       }
+      ],
+      "noExitFast": 31,
+      "noExitConfirm": 3,
+      "noHitScroll": 8,
+      "skipCoverTaps": 9,
+      "bareBlocked": 14,
+      "bareBlockedWhy": [
+       {
+        "at": 264,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 9,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 265,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 18,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 266,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 225,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 267,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 21,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 268,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 181,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 269,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 130,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 270,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 18,
+        "top0": "header.hud.has-kseal"
+       }
+      ],
+      "mgReady": 1,
+      "taps": 142
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "harness|NO-EXIT DIALOG .dlg «Đông sở» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps",
+       "type": "harness",
+       "msg": "NO-EXIT DIALOG .dlg «Đông sở» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps",
+       "n": 1,
+       "at": 201,
+       "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k3/noclose-1795909380337.png",
+       "selector": "div.dlg.kpsc.kpanel",
+       "buttons": [
+        "Làm quen với tú nữTốn1 khắcĐượ",
+        "Ra Dư đồTốnkhôngĐượcchọn rồi x",
+        "Dò hỏi ma ma về các vị chí tôn",
+        "Nghỉ một látTốn1 khắcĐượcSức +",
+        "Ngồi yên chờ tới tốiTốnkhôngĐư"
+       ],
+       "S": {
+        "dead": false,
+        "y": 3,
+        "t": 23,
+        "w": 0,
+        "b": 3,
+        "age": 19,
+        "rank": 1,
+        "name": "Tiêu Uyển Ninh",
+        "org": "Con gái Đại tướng quân",
+        "kend": "",
+        "fate": ""
+       },
+       "trace": [
+        [
+         164,
+         "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «sương đêm»"
+        ],
+        [
+         166,
+         "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Tài nghệ»"
+        ],
+        [
+         167,
+         "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Hậu cung»"
+        ],
+        [
+         167,
+         "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Tin báo»"
+        ],
+        [
+         168,
+         ".dlg «Đông sở» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, n»"
+        ],
+        [
+         170,
+         "BACKDROP .dlg «Đông sở» blocked"
+        ],
+        [
+         171,
+         "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Quẻ Hạ hạ (Danh)»"
+        ],
+        [
+         172,
+         "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Buổi tối, còn 4 khắc»"
+        ],
+        [
+         172,
+         "BACKDROP .dlg «Đông sở» blocked"
+        ],
+        [
+         173,
+         "BACKDROP .dlg «Đông sở» blocked"
+        ],
+        [
+         174,
+         "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Mệnh truyện»"
+        ],
+        [
+         174,
+         "page «Dưỡng Tú viện · Đông sở · Ở đây có 2 người.» «Dưỡng Tú việnBa ngày tuyển tú, mọi việc theo lời m»"
+        ],
+        [
+         175,
+         ".dlg «unstick Ngồi yên chờ tới tốiTốnkhôngĐư»"
+        ],
+        [
+         178,
+         "title (unstick reload) «cùng hảo hữu»"
+        ],
+        [
+         180,
+         "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+        ],
+        [
+         187,
+         ".dlg «unstick Dò hỏi ma ma về các vị chí tôn»"
+        ],
+        [
+         190,
+         "title (unstick reload) «cùng hảo hữu»"
+        ],
+        [
+         191,
+         "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+        ],
+        [
+         197,
+         "AREA 413,293"
+        ],
+        [
+         198,
+         ".dlg «unstick Nghỉ một látTốn1 khắcĐượcSức +»"
+        ]
+       ],
+       "topHtml": "<div class=\"dlg kpsc kpanel kstage khdlg kszf ksz3 kszlive\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mt\" data-ksz=\"NL\" style=\"--kstL: 4px; --kstT: 161px; --kstW: 747px; --kstH: 753px; --kszfh: 246px; --kszcw: 112px;\" data-kind=\"choice\" data-pres=\"fig\" data-focus=\"person\" data-lay=\"NL\" data-narrow=\"1\" data-picc=\"strip\" data-khfit=\"1\" data-evfit=\"s\"><div class=\"kstg-bg\" data-src=\"https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp\" style=\"background-image: url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp&quot;), url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/tam-cung-dem-xuan-toi.webp&quot;);\"></div><div class=\"kstg-veil\"></div><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\">Đông sở</span></span></div><h2 id=\"mt\" hidden=\"\">Đông sở</h2><div class=\"body\" id=\"mb\" style=\"--kdpmbh: 531px;\"><div class=\"k3body\"><div class=\"kszfig\"><div class=\"kt3\"><div class=\"knr\" style=\"--rc:#ff4a1c\"><small class=\"knr-r krt\" style=\"--rt:#b86b0a\">Giáo tập ma ma</small><b class=\"knr-n krn\">Tống Quế Chi</b></div></div><span class=\"kszfs\" style=\"height: 279px;\"><img data-kfsp=\"2\" src=\"https://ctm-img.victoria-",
+       "mid": "div.khbi < div.khbc < div.khplate.khbig.khwide < div.dlg.kpsc.kpanel < div#modal.modal.kstg"
+      },
+      {
+       "k": "game|dialog scrolled to the end has no close / next button: .dlg «Đông sở»",
+       "type": "game",
+       "msg": "dialog scrolled to the end has no close / next button: .dlg «Đông sở»",
+       "n": 1,
+       "at": 201,
+       "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k3/noclose-1795909380337.png",
+       "buttons": [
+        "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi ýbiết mặt",
+        "Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở bước sau!",
+        "Dò hỏi ma ma về các vị chí tônTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem",
+        "Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức +!",
+        "Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối, không phải chờGợi ýtới ngay buổi tối, k"
+       ]
+      },
+      {
+       "k": "harness|NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 30 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps",
+       "type": "harness",
+       "msg": "NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 30 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps",
+       "n": 1,
+       "at": 262,
+       "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k3/noexit-1795909441372.png",
+       "selector": "div.dlg.kpanel.kscn-box",
+       "buttons": [],
+       "S": {
+        "dead": false,
+        "y": 3,
+        "t": 23,
+        "w": 0,
+        "b": 3,
+        "age": 19,
+        "rank": 1,
+        "name": "Tiêu Uyển Ninh",
+        "org": "Con gái Đại tướng quân",
+        "kend": "",
+        "fate": ""
+       },
+       "trace": [
+        [
+         238,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         239,
+         "AREA 378,538"
+        ],
+        [
+         239,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         240,
+         "AREA 378,538"
+        ],
+        [
+         241,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         242,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         243,
+         "AREA 378,538"
+        ],
+        [
+         243,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         245,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         247,
+         "AREA 378,538"
+        ],
+        [
+         247,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         248,
+         "AREA 378,538"
+        ],
+        [
+         248,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         249,
+         "AREA 378,538"
+        ],
+        [
+         249,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         251,
+         "SKIP TAP .kscn «» no free point"
+        ],
+        [
+         252,
+         "AREA 378,538"
+        ],
+        [
+         252,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         255,
+         "AREA 325,680"
+        ],
+        [
+         258,
+         "AREA 457,390"
+        ]
+       ],
+       "topHtml": "<div class=\"dlg kpanel kscn-box kscn-tl kdv-box\" data-ksz=\"L\" style=\"left: 30px; top: 577px; width: 687px; height: auto; --kty: 36px;\"><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\"></span></span></div><div class=\"kscn-col\"><div class=\"kdv-line\"><span class=\"kdw on\">Nửa </span><span class=\"kdw on\">đêm </span><span class=\"kdw on\">Niên </span><span class=\"kdw\">Tố </span><span class=\"kdw\">Ngưng </span><span class=\"kdw\">ho </span><span class=\"kdw\">khan, </span><span class=\"kdw\">trán </span><span class=\"kdw\">nóng </span><span class=\"kdw\">như </span><span class=\"kdw\">lửa, </span><span class=\"kdw\">cắn </span><span class=\"kdw\">khăn </span><span class=\"kdw\">cho </span><span class=\"kdw\">khỏi </span><span class=\"kdw\">thành </span><span class=\"kdw\">tiếng. </span><span class=\"kdw\">Nàng ta </span><span class=\"kdw\">níu </span><span class=\"kdw\">áo </span><span class=\"kdw\">ta:</span></div><div class=\"kdv-next\">Chạm để tiếp ▸</div></div></div>",
+       "mid": "div.kscn-veil < div.kscn"
+      },
+      {
+       "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «☰»",
+       "type": "harness",
+       "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «☰»",
+       "n": 7,
+       "at": 264,
+       "screen": ".kscn «»",
+       "why": {
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 9,
+        "top0": "header.hud.has-kseal"
+       }
+      }
+     ],
+     "dead": [],
+     "buoi": 2,
+     "saves": []
+    },
+    {
+     "seat": "guest",
+     "dev": "fold",
+     "kiep": 4,
+     "extra": false,
+     "room": "XHBV",
+     "life": {
+      "id": "Ban hoa",
+      "type": "end",
+      "fate": "Bị ban hoa, xuất cung",
+      "death": false,
+      "age": 19,
+      "year": 3,
+      "rank": 1,
+      "card": [
+       "",
+       "",
+       "",
+       ""
+      ],
+      "duringArea": false,
+      "lastTaps": [
+       "NOEXIT AREA .kscn «»",
+       "AREA 256,551",
+       "NOEXIT AREA .kscn «»",
+       "AREA 610,404",
+       "NOEXIT AREA .kscn «»",
+       "AREA 378,327",
+       "NOEXIT BACKDROP .kscn «» tap",
+       "NOEXIT UNSTICK 2 .kscn «»",
+       ".dlg «unstick Quỳ xuống thỉnh an»",
+       ".dlg «Thái hậu» «Nên học cách phụng dưỡng cha mẹ, điều ấy là gốc củ»",
+       ".dlg «Hoàng thượng» «Cúi đầu chờ xét»",
+       ".dlg «Thái hậu» «Thần thiếp xin phép thái giám hỏi lại mức trâm đún»"
+      ]
+     },
+     "harness": {
+      "kind": "realtap",
+      "sha": "59580016",
+      "realtap": true,
+      "jsClicks": 0,
+      "deadButtons": 0,
+      "cap": null,
+      "stuck": 0,
+      "unstick": [
+       {
+        "at": 177,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Tiền sảnh"
+       },
+       {
+        "at": 189,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Tiền sảnh"
+       },
+       {
+        "at": 200,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Tiền sảnh"
+       },
+       {
+        "at": 274,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 275,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 276,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 277,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 278,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 279,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 279,
+        "lvl": 3,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 310,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Tiền sảnh"
+       },
+       {
+        "at": 311,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Tiền sảnh"
+       },
+       {
+        "at": 312,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Tiền sảnh"
+       },
+       {
+        "at": 312,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Tiền sảnh"
+       },
+       {
+        "at": 313,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Tiền sảnh"
+       },
+       {
+        "at": 314,
+        "lvl": 2,
+        "layer": ".dlg",
+        "title": "Tiền sảnh"
+       },
+       {
+        "at": 314,
+        "lvl": 3,
+        "layer": ".dlg",
+        "title": "Tiền sảnh"
+       },
+       {
+        "at": 449,
+        "lvl": 3,
+        "layer": ".kscn",
+        "title": ""
+       },
+       {
+        "at": 471,
+        "lvl": 2,
+        "layer": ".kscn",
+        "title": ""
+       }
+      ],
+      "slice": null,
+      "mgBackN": 0,
+      "mgBackQuitN": 0,
+      "builds": [
+       {
+        "s": "6df77f90",
+        "b": "f65289b9d10b",
+        "where": "start"
+       }
+      ],
+      "build0": {
+       "s": "6df77f90",
+       "b": "f65289b9d10b",
+       "t": "2026-11-28T21:12Z",
+       "at": "2026-11-28T23:47:17.221Z"
+      },
+      "pinUrl": "http://127.0.0.1:8876/",
+      "build": {
+       "s": "6df77f90",
+       "b": "f65289b9d10b",
+       "t": "2026-11-28T21:12Z"
+      },
+      "areaTaps": 141,
+      "ident": {
+       "name": "Nam Cung Thục Ý",
+       "org": "Cung nữ được sủng hạnh",
+       "born": -16,
+       "at": 1
+      },
+      "consoleErrN": 599,
+      "skipLayerTaps": 73,
+      "twoTap": {
+       "hand": 20,
+       "plaque": 0,
+       "chosen": 4,
+       "liftOnly": 0,
+       "chipFail": 0,
+       "oneTap": 16
+      },
+      "infoTaps": 17,
+      "kresTaps": 9,
+      "oneTapLog": [
+       "2 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả · S moved frame changed",
+       "2 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed",
+       "2 · Dò hỏi ma ma về các vị chí tônTốnkhôngĐư · S moved frame changed",
+       "2 · Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức + · S moved frame changed",
+       "2 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả · S moved frame changed",
+       "2 · Làm quen với tú nữTốn1 khắcĐượcbiết mặt  · S moved",
+       "2 · Dò hỏi ma ma về các vị chí tônTốnkhôngĐư · S moved frame changed",
+       "2 · Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức + · S moved frame changed",
+       "2 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả · S moved frame changed",
+       "2 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed",
+       "2 · Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức + · S moved frame changed",
+       "2 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả · S moved frame changed",
+       "2 · Làm quen với tú nữTốn1 khắcĐượcbiết mặt  · S moved frame changed",
+       "2 · Dò hỏi ma ma về các vị chí tônTốnkhôngĐư · S moved frame changed",
+       "2 · Làm quen với tú nữTốn1 khắcĐượcbiết mặt  · S moved frame changed",
+       "2 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed"
+      ],
+      "dlgScroll": 3,
+      "scrolls": 3,
+      "cardWay": 5,
+      "backdropTaps": 6,
+      "deadEndUnstick": 3,
+      "noExit": [
+       {
+        "k": "nx|.dlg|Tiền sảnh",
+        "at": 204,
+        "buoi": 2,
+        "screen": ".dlg «Tiền sảnh»",
+        "selector": "div.dlg.kpsc.kpanel",
+        "why": "no close / next after scrolling to its end",
+        "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k4/noclose-1795909840684.png",
+        "buttons": [
+         "Làm quen với tú nữTốn1 khắcĐượ",
+         "Ra Dư đồTốnkhôngĐượcchọn rồi x",
+         "Dò hỏi ma ma về các vị chí tôn",
+         "Nghỉ một látTốn1 khắcĐượcSức +",
+         "Ngồi yên chờ tới tốiTốnkhôngĐư"
+        ],
+        "trace": [
+         [
+          155,
+          "page «Dưỡng Tú viện · Tiền sảnh · Ở đây có 2 người.» «Giao tình»"
+         ],
+         [
+          156,
+          "page «Dưỡng Tú viện · Tiền sảnh · Ở đây có 2 người.» «Dưỡng Tú việnBa ngày tuyển tú, mọi việc theo lời m»"
+         ],
+         [
+          156,
+          ".dlg «Tiền sảnh» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, n»"
+         ],
+         [
+          161,
+          "GONE Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối,"
+         ],
+         [
+          163,
+          "GONE Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối,"
+         ],
+         [
+          164,
+          ".dlg «Tiền sảnh» «Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối,»"
+         ],
+         [
+          166,
+          "BACKDROP .dlg «Tiền sảnh» blocked"
+         ],
+         [
+          173,
+          "MOVED Hành sự"
+         ],
+         [
+          173,
+          "BACKDROP .dlg «Tiền sảnh» blocked"
+         ],
+         [
+          174,
+          "page «Dưỡng Tú viện · Tiền sảnh · Ở đây có 2 người.» «Tư trang»"
+         ],
+         [
+          175,
+          "page «Dưỡng Tú viện · Tiền sảnh · Ở đây có 2 người.» «Bạc120Sức90/100»"
+         ],
+         [
+          175,
+          "BACKDROP .dlg «Tiền sảnh» blocked"
+         ],
+         [
+          176,
+          "page «Dưỡng Tú viện · Tiền sảnh · Ở đây có 2 người.» «Buổi tối, còn 4 khắc»"
+         ],
+         [
+          177,
+          "ZERO unstick Ra Dư đồTốnkhôngĐượcchọn rồi x"
+         ],
+         [
+          181,
+          "title (unstick reload) «cùng hảo hữu»"
+         ],
+         [
+          183,
+          "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+         ],
+         [
+          189,
+          ".dlg «unstick Dò hỏi ma ma về các vị chí tôn»"
+         ],
+         [
+          192,
+          "title (unstick reload) «cùng hảo hữu»"
+         ],
+         [
+          194,
+          "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+         ],
+         [
+          201,
+          ".dlg «unstick Ngồi yên chờ tới tốiTốnkhôngĐư»"
+         ]
+        ],
+        "topHtml": "<div class=\"dlg kpsc kpanel kstage khdlg kszf ksz3 kszlive\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mt\" data-ksz=\"NL\" style=\"--kdpw: 160px; --kstL: 4px; --kstT: 161px; --kstW: 747px; --kstH: 753px; --kszfh: 246px; --kszcw: 112px;\" data-kind=\"choice\" data-pres=\"fig\" data-focus=\"person\" data-lay=\"NL\" data-narrow=\"1\" data-picc=\"\" data-khfit=\"1\"><div class=\"kstg-bg\" data-src=\"https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp\" style=\"background-image: url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp&quot;), url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/tam-cung-dem-xuan-toi.webp&quot;);\"></div><div class=\"kstg-veil\"></div><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\">Tiền sảnh</span></span></div><h2 id=\"mt\" hidden=\"\">Tiền sảnh</h2><div class=\"body\" id=\"mb\" style=\"--kdpmbh: 531px;\"><div class=\"k3body\"><div class=\"kszfig\"><div class=\"kt3\"><div class=\"knr\" style=\"--rc:#ff4a1c\"><small class=\"knr-r krt\" style=\"--rt:#b86b0a\">Giáo tập ma ma</small><b class=\"knr-n krn\">Tống Quế Chi</b></div></div><span class=\"kszfs\" style=\"height: 279px;\"><img data-kfsp=\"5\" src=\"https://ctm-img.victoria-tntt.workers.dev/img/fig-mama-k01-a51.webp\" alt=\"\" crossorigin=\"anonymous\" data-age=\"52\" style=\"height: 255.187px; width: 85.9129px; left: 18.9px; translate: none; bottom: 0px;\" data-kld=\"1\" data-kfhdw=\"1\"></span></div><div class=\"k3right\" style=\"min-height: 0px;\"><div class=\"k3ev\" style=\"min-height: 56px;\"><figure class=\"ksart ksart-wide kok\"><img src=\"https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp\" alt=\"\" onload=\"this.parentNode.classList.remove('ksart-ld');this.parentNode.classList.add('kok')\" onerror=\"this.parentNode.classList.remove('ksart-ld');this.remove()\" data-kld=\"1\"></figure></div><div class=\"kpmain\" data-kdsh=\"1\" style=\"--bx: 14px; --by: 53px; --bw: 720px; --bh: 448px;\"><div class=\"kfacts\"><div class=\"kfact kfworld kfnodot\"><span class=\"kft\"><small>Ngày thứ nhất — Nhập cung · Buổi trưa · còn mười khắc</small></span></div></div><div class=\"kfacts\"><div class=\"kfact kfworld kfnodot\"><span class=\"kft\">Ở Tiền sảnh lúc này có ba vị tú nữ.</span></div></div></div></div></div><div class=\"opts kpopts khand k3btns k3rows\" data-kdsh=\"1\" style=\"--khtl: 1; --khw: 128px; --khh: 190px; --khfs: 12.5px; --khlift: 25px; --khH: 238px;\" data-khand=\"5\" data-khrows=\"1\"><button class=\"opt ka kart kopt khideout\" data-m=\"0\" data-ka=\"1\" data-kopt=\"1\" data-kopic=\"ph\" style=\"--",
+        "mid": "div.khbi < div.khbc < div.khplate.khbig.khwide < div.dlg.kpsc.kpanel < div#modal.modal.kstg"
+       },
+       {
+        "k": "nx|.kscn|",
+        "at": 272,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "selector": "div.dlg.kpanel.kscn-box",
+        "why": "no button at all for 30 s (taps on the scene / backdrop did not close it)",
+        "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k4/noexit-1795909909132.png",
+        "buttons": [],
+        "trace": [
+         [
+          246,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          247,
+          "AREA 378,538"
+         ],
+         [
+          247,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          248,
+          "AREA 378,538"
+         ],
+         [
+          248,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          250,
+          "AREA 378,538"
+         ],
+         [
+          250,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          251,
+          "AREA 378,538"
+         ],
+         [
+          251,
+          "SKIP TAP .kscn «» tap"
+         ],
+         [
+          253,
+          "AREA 352,451"
+         ],
+         [
+          255,
+          "AREA 441,390"
+         ],
+         [
+          256,
+          "AREA 264,720"
+         ],
+         [
+          257,
+          "AREA 556,391"
+         ],
+         [
+          257,
+          "AREA 403,788"
+         ],
+         [
+          259,
+          "AREA 553,404"
+         ],
+         [
+          261,
+          "AREA 295,461"
+         ],
+         [
+          262,
+          "AREA 254,724"
+         ],
+         [
+          263,
+          "AREA 268,397"
+         ],
+         [
+          265,
+          "AREA 205,422"
+         ],
+         [
+          269,
+          "AREA 422,318"
+         ]
+        ],
+        "topHtml": "<div class=\"dlg kpanel kscn-box kscn-tl kdv-box kdv-done\" data-ksz=\"L\" style=\"left: 30px; top: 577px; width: 687px; height: auto; --kty: 36px;\"><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\"></span></span></div><div class=\"kscn-col\"><div class=\"kdv-line\"><span class=\"kdw on\">Nửa </span><span class=\"kdw on\">đêm </span><span class=\"kdw on\">Thượng </span><span class=\"kdw on\">Quan </span><span class=\"kdw on\">Lạc </span><span class=\"kdw on\">Yên </span><span class=\"kdw on\">ra </span><span class=\"kdw on\">hành </span><span class=\"kdw on\">lang </span><span class=\"kdw on\">đi </span><span class=\"kdw on\">nhờ </span><span class=\"kdw on\">nhà </span><span class=\"kdw on\">xí, </span><span class=\"kdw on\">trở </span><span class=\"kdw on\">về </span><span class=\"kdw on\">thì </span><span class=\"kdw on\">cửa </span><span class=\"kdw on\">phòng </span><span class=\"kdw on\">đã </span><span class=\"kdw on\">cài </span><span class=\"kdw on\">then </span><span class=\"kdw on\">từ </span><span class=\"kdw on\">bên </span><span class=\"kdw on\">trong. </span><span class=\"kdw on\">Điền </span><span class=\"kdw on\">Chỉ </span><span class=\"kdw on\">Lan </span><span class=\"kdw on\">nằm </span><span class=\"kdw on\">trong, </span><span class=\"kdw on\">nghe </span><span class=\"kdw on\">tiếng </span><span class=\"kdw on\">gõ </span><span class=\"kdw on\">cửa </span><span class=\"kdw on\">mà </span><span class=\"kdw on\">lặng </span><span class=\"kdw on\">thinh, </span><span class=\"kdw on\">nghĩ </span><span class=\"kdw on\">rằng </span><span class=\"kdw on\">cho </span><span class=\"kdw on\">nàng ta </span><span class=\"kdw on\">đứng </span><span class=\"kdw on\">ngoài </span><span class=\"kdw on\">lạnh </span><span class=\"kdw on\">một </span><span class=\"kdw on\">lúc </span><span class=\"kdw on\">để </span><span class=\"kdw on\">học </span><span class=\"kdw on\">khôn.</span></div><div class=\"kdv-next\">Chạm để tiếp ▸</div></div></div>",
+        "mid": "div.kscn-veil < div.kscn"
+       }
+      ],
+      "noExitFast": 51,
+      "noExitConfirm": 7,
+      "bareCovered": 201,
+      "bareCoveredBy": {
+       "not on the layer scanned": 45,
+       "top changed div#kveil.kscrv → div.kscn-veil": 2,
+       "div.kscn-veil over section#panel.panel": 134,
+       "div.kdv-line over section#panel.panel": 1,
+       "div.kph over section#panel.panel": 13,
+       "span.kdw.on over section#panel.panel": 1,
+       "div.kscn-col over section#panel.panel": 3,
+       "top changed div.kscn-veil → div#kveil.kscrv": 1,
+       "top changed div#klife.modal.kpscene.kload → div.kscn-veil": 1
+      },
+      "noHitScroll": 5,
+      "bareBlocked": 16,
+      "bareBlockedWhy": [
+       {
+        "at": 275,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 14,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 276,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 244,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 276,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 124,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 277,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 15,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 278,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 16,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 279,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 114,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 280,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 21,
+        "top0": "header.hud.has-kseal"
+       },
+       {
+        "at": 450,
+        "buoi": 2,
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 91,
+        "top0": "header.hud.has-kseal"
+       }
+      ],
+      "mgReady": 1,
+      "dlgClose": 5,
+      "skipCoverTaps": 1,
+      "lateButtons": [
+       {
+        "at": 471,
+        "buoi": 2,
+        "screen": ".dlg «Điện tuyển»",
+        "label": "Quỳ xuống thỉnh an",
+        "ms": 10482,
+        "wasNoExit": true
+       }
+      ],
+      "noExitCleared": 1,
+      "taps": 213
+     },
+     "exitPick": null,
+     "bugs": [
+      {
+       "k": "harness|NO-EXIT DIALOG .dlg «Tiền sảnh» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps",
+       "type": "harness",
+       "msg": "NO-EXIT DIALOG .dlg «Tiền sảnh» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps",
+       "n": 1,
+       "at": 204,
+       "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k4/noclose-1795909840684.png",
+       "selector": "div.dlg.kpsc.kpanel",
+       "buttons": [
+        "Làm quen với tú nữTốn1 khắcĐượ",
+        "Ra Dư đồTốnkhôngĐượcchọn rồi x",
+        "Dò hỏi ma ma về các vị chí tôn",
+        "Nghỉ một látTốn1 khắcĐượcSức +",
+        "Ngồi yên chờ tới tốiTốnkhôngĐư"
+       ],
+       "S": {
+        "dead": false,
+        "y": 3,
+        "t": 23,
+        "w": 0,
+        "b": 3,
+        "age": 19,
+        "rank": 1,
+        "name": "Nam Cung Thục Ý",
+        "org": "Cung nữ được sủng hạnh",
+        "kend": "",
+        "fate": ""
+       },
+       "trace": [
+        [
+         155,
+         "page «Dưỡng Tú viện · Tiền sảnh · Ở đây có 2 người.» «Giao tình»"
+        ],
+        [
+         156,
+         "page «Dưỡng Tú viện · Tiền sảnh · Ở đây có 2 người.» «Dưỡng Tú việnBa ngày tuyển tú, mọi việc theo lời m»"
+        ],
+        [
+         156,
+         ".dlg «Tiền sảnh» «Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, n»"
+        ],
+        [
+         161,
+         "GONE Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối,"
+        ],
+        [
+         163,
+         "GONE Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối,"
+        ],
+        [
+         164,
+         ".dlg «Tiền sảnh» «Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối,»"
+        ],
+        [
+         166,
+         "BACKDROP .dlg «Tiền sảnh» blocked"
+        ],
+        [
+         173,
+         "MOVED Hành sự"
+        ],
+        [
+         173,
+         "BACKDROP .dlg «Tiền sảnh» blocked"
+        ],
+        [
+         174,
+         "page «Dưỡng Tú viện · Tiền sảnh · Ở đây có 2 người.» «Tư trang»"
+        ],
+        [
+         175,
+         "page «Dưỡng Tú viện · Tiền sảnh · Ở đây có 2 người.» «Bạc120Sức90/100»"
+        ],
+        [
+         175,
+         "BACKDROP .dlg «Tiền sảnh» blocked"
+        ],
+        [
+         176,
+         "page «Dưỡng Tú viện · Tiền sảnh · Ở đây có 2 người.» «Buổi tối, còn 4 khắc»"
+        ],
+        [
+         177,
+         "ZERO unstick Ra Dư đồTốnkhôngĐượcchọn rồi x"
+        ],
+        [
+         181,
+         "title (unstick reload) «cùng hảo hữu»"
+        ],
+        [
+         183,
+         "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+        ],
+        [
+         189,
+         ".dlg «unstick Dò hỏi ma ma về các vị chí tôn»"
+        ],
+        [
+         192,
+         "title (unstick reload) «cùng hảo hữu»"
+        ],
+        [
+         194,
+         "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+        ],
+        [
+         201,
+         ".dlg «unstick Ngồi yên chờ tới tốiTốnkhôngĐư»"
+        ]
+       ],
+       "topHtml": "<div class=\"dlg kpsc kpanel kstage khdlg kszf ksz3 kszlive\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mt\" data-ksz=\"NL\" style=\"--kdpw: 160px; --kstL: 4px; --kstT: 161px; --kstW: 747px; --kstH: 753px; --kszfh: 246px; --kszcw: 112px;\" data-kind=\"choice\" data-pres=\"fig\" data-focus=\"person\" data-lay=\"NL\" data-narrow=\"1\" data-picc=\"\" data-khfit=\"1\"><div class=\"kstg-bg\" data-src=\"https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp\" style=\"background-image: url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp&quot;), url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/tam-cung-dem-xuan-toi.webp&quot;);\"></div><div class=\"kstg-veil\"></div><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\">Tiền sảnh</span></span></div><h2 id=\"mt\" hidden=\"\">Tiền sảnh</h2><div class=\"body\" id=\"mb\" style=\"--kdpmbh: 531px;\"><div class=\"k3body\"><div class=\"kszfig\"><div class=\"kt3\"><div class=\"knr\" style=\"--rc:#ff4a1c\"><small class=\"knr-r krt\" style=\"--rt:#b86b0a\">Giáo tập ma ma</small><b class=\"knr-n krn\">Tống Quế Chi</b></div></div><span class=\"kszfs\" style=\"height: 279px;\"><img data-kfsp=\"5\" src=\"https://ctm-img.victoria-t",
+       "mid": "div.khbi < div.khbc < div.khplate.khbig.khwide < div.dlg.kpsc.kpanel < div#modal.modal.kstg"
+      },
+      {
+       "k": "game|dialog scrolled to the end has no close / next button: .dlg «Tiền sảnh»",
+       "type": "game",
+       "msg": "dialog scrolled to the end has no close / next button: .dlg «Tiền sảnh»",
+       "n": 1,
+       "at": 204,
+       "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k4/noclose-1795909840684.png",
+       "buttons": [
+        "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi ýbiết mặt",
+        "Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở bước sau!",
+        "Dò hỏi ma ma về các vị chí tônTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem",
+        "Nghỉ một látTốn1 khắcĐượcSức +Gợi ýSức +!",
+        "Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối, không phải chờGợi ýtới ngay buổi tối, k"
+       ]
+      },
+      {
+       "k": "harness|NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 30 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps",
+       "type": "harness",
+       "msg": "NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 30 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps",
+       "n": 1,
+       "at": 272,
+       "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k4/noexit-1795909909132.png",
+       "selector": "div.dlg.kpanel.kscn-box",
+       "buttons": [],
+       "S": {
+        "dead": false,
+        "y": 3,
+        "t": 23,
+        "w": 0,
+        "b": 3,
+        "age": 19,
+        "rank": 1,
+        "name": "Nam Cung Thục Ý",
+        "org": "Cung nữ được sủng hạnh",
+        "kend": "",
+        "fate": ""
+       },
+       "trace": [
+        [
+         246,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         247,
+         "AREA 378,538"
+        ],
+        [
+         247,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         248,
+         "AREA 378,538"
+        ],
+        [
+         248,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         250,
+         "AREA 378,538"
+        ],
+        [
+         250,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         251,
+         "AREA 378,538"
+        ],
+        [
+         251,
+         "SKIP TAP .kscn «» tap"
+        ],
+        [
+         253,
+         "AREA 352,451"
+        ],
+        [
+         255,
+         "AREA 441,390"
+        ],
+        [
+         256,
+         "AREA 264,720"
+        ],
+        [
+         257,
+         "AREA 556,391"
+        ],
+        [
+         257,
+         "AREA 403,788"
+        ],
+        [
+         259,
+         "AREA 553,404"
+        ],
+        [
+         261,
+         "AREA 295,461"
+        ],
+        [
+         262,
+         "AREA 254,724"
+        ],
+        [
+         263,
+         "AREA 268,397"
+        ],
+        [
+         265,
+         "AREA 205,422"
+        ],
+        [
+         269,
+         "AREA 422,318"
+        ]
+       ],
+       "topHtml": "<div class=\"dlg kpanel kscn-box kscn-tl kdv-box kdv-done\" data-ksz=\"L\" style=\"left: 30px; top: 577px; width: 687px; height: auto; --kty: 36px;\"><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\"></span></span></div><div class=\"kscn-col\"><div class=\"kdv-line\"><span class=\"kdw on\">Nửa </span><span class=\"kdw on\">đêm </span><span class=\"kdw on\">Thượng </span><span class=\"kdw on\">Quan </span><span class=\"kdw on\">Lạc </span><span class=\"kdw on\">Yên </span><span class=\"kdw on\">ra </span><span class=\"kdw on\">hành </span><span class=\"kdw on\">lang </span><span class=\"kdw on\">đi </span><span class=\"kdw on\">nhờ </span><span class=\"kdw on\">nhà </span><span class=\"kdw on\">xí, </span><span class=\"kdw on\">trở </span><span class=\"kdw on\">về </span><span class=\"kdw on\">thì </span><span class=\"kdw on\">cửa </span><span class=\"kdw on\">phòng </span><span class=\"kdw on\">đã </span><span class=\"kdw on\">cài </span><span class=\"kdw on\">then </span><span class=\"kdw on\">từ </span><span class=\"kdw on\">bên </span><span class=\"kdw on\">trong. </span><span class=\"kdw on\">Điền </span><span class=\"kdw on\">Chỉ </span><span class=\"kdw on\">Lan </span><span class=\"kdw on\">nằm <",
+       "mid": "div.kscn-veil < div.kscn"
+      },
+      {
+       "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «☰»",
+       "type": "harness",
+       "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «☰»",
+       "n": 8,
+       "at": 275,
+       "screen": ".kscn «»",
+       "why": {
+        "screen": ".kscn «»",
+        "x": 8,
+        "y": 8,
+        "ev": "touchstart",
+        "hit": "button#menu.menu",
+        "tgt": "button#menu.menu",
+        "dt": 14,
+        "top0": "header.hud.has-kseal"
+       }
+      },
+      {
+       "k": "game|late button: «Quỳ xuống thỉnh an» shows up only 10.5 s after .dlg «Điện tuyển» opened (nothing to tap before it)",
+       "type": "game",
+       "msg": "late button: «Quỳ xuống thỉnh an» shows up only 10.5 s after .dlg «Điện tuyển» opened (nothing to tap before it)",
+       "n": 1,
+       "at": 471,
+       "screen": ".dlg «Điện tuyển»",
+       "ms": 10482
+      }
+     ],
+     "dead": [],
+     "buoi": 2,
+     "saves": []
+    }
+   ],
+   "partial": true,
+   "bugs": [
+    {
+     "type": "coop",
+     "msg": "rebirth guest: in-room «Chuyển kiếp» tapped",
+     "at": "2026-11-28T23:35:11.073Z"
+    },
+    {
+     "type": "coop",
+     "msg": "rebirth guest: no end card, title path",
+     "at": "2026-11-28T23:39:39.959Z"
+    },
+    {
+     "type": "coop",
+     "msg": "rebirth guest: no end card, title path",
+     "at": "2026-11-28T23:47:17.205Z"
+    }
+   ]
+  }
+ ]
+}

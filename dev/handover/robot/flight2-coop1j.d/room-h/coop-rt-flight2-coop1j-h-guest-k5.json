@@ -1,0 +1,4925 @@
+{
+ "job": {
+  "id": "coop-rt-flight2-coop1j-h-guest-k5",
+  "origin": null,
+  "road": null,
+  "pick": null,
+  "bot": "sens",
+  "seed": 20261126492,
+  "dev": "fold",
+  "url": "http://127.0.0.1:8786/"
+ },
+ "harness": {
+  "kind": "realtap",
+  "sha": "59580016",
+  "realtap": true,
+  "jsClicks": 0,
+  "deadButtons": 0,
+  "cap": null,
+  "stuck": 0,
+  "unstick": [
+   {
+    "at": 93,
+    "lvl": 3,
+    "layer": "#kveil",
+    "title": ""
+   },
+   {
+    "at": 184,
+    "lvl": 2,
+    "layer": ".kscn",
+    "title": ""
+   },
+   {
+    "at": 185,
+    "lvl": 2,
+    "layer": ".kscn",
+    "title": ""
+   },
+   {
+    "at": 187,
+    "lvl": 2,
+    "layer": ".kscn",
+    "title": ""
+   },
+   {
+    "at": 188,
+    "lvl": 2,
+    "layer": ".kscn",
+    "title": ""
+   },
+   {
+    "at": 189,
+    "lvl": 2,
+    "layer": ".kscn",
+    "title": ""
+   },
+   {
+    "at": 190,
+    "lvl": 2,
+    "layer": ".kscn",
+    "title": ""
+   },
+   {
+    "at": 191,
+    "lvl": 3,
+    "layer": ".kscn",
+    "title": ""
+   },
+   {
+    "at": 395,
+    "lvl": 3,
+    "layer": ".dlg",
+    "title": "Đông sở"
+   },
+   {
+    "at": 405,
+    "lvl": 3,
+    "layer": ".dlg",
+    "title": "Đông sở"
+   },
+   {
+    "at": 415,
+    "lvl": 2,
+    "layer": ".dlg",
+    "title": "Đông sở"
+   },
+   {
+    "at": 572,
+    "lvl": 3,
+    "layer": "page",
+    "title": "Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư"
+   },
+   {
+    "at": 698,
+    "lvl": 3,
+    "layer": "page",
+    "title": "Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư"
+   },
+   {
+    "at": 842,
+    "lvl": 3,
+    "layer": "page",
+    "title": "Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư"
+   },
+   {
+    "at": 988,
+    "lvl": 1,
+    "layer": ".dlg",
+    "title": ""
+   },
+   {
+    "at": 997,
+    "lvl": 3,
+    "layer": "page",
+    "title": "Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư"
+   },
+   {
+    "at": 1141,
+    "lvl": 3,
+    "layer": "page",
+    "title": "Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư"
+   },
+   {
+    "at": 1235,
+    "lvl": 1,
+    "layer": ".dlg",
+    "title": ""
+   }
+  ],
+  "slice": null,
+  "mgBackN": 1,
+  "mgBackQuitN": 0,
+  "builds": [
+   {
+    "s": "6df77f90",
+    "b": "f65289b9d10b",
+    "where": "start"
+   }
+  ],
+  "build0": {
+   "s": "6df77f90",
+   "b": "f65289b9d10b",
+   "t": "2026-11-28T21:12Z",
+   "at": "2026-11-28T23:56:45.254Z"
+  },
+  "pinUrl": "http://127.0.0.1:8876/",
+  "build": {
+   "s": "6df77f90",
+   "b": "f65289b9d10b",
+   "t": "2026-11-28T21:12Z"
+  },
+  "areaTaps": 166,
+  "ident": {
+   "name": "Trình Uyển Ninh",
+   "org": "Con gái nhà buôn muối",
+   "born": -17,
+   "at": 1
+  },
+  "consoleErrN": 1644,
+  "dlgClose": 25,
+  "twoTap": {
+   "hand": 20,
+   "plaque": 0,
+   "chosen": 9,
+   "liftOnly": 0,
+   "chipFail": 0,
+   "reLaid": 2,
+   "oneTap": 11
+  },
+  "reLaidLog": [
+   "1 · .dlg «Thân phận kiếp này» · Vào cung ngayTốnkhôngĐượcvào cung ngay·đ",
+   "1 · .dlg «Thân phận kiếp này» · Vào cung ngayTốnkhôngĐượcvào cung ngay·đ"
+  ],
+  "skipLayerTaps": 64,
+  "infoTaps": 95,
+  "kresTaps": 10,
+  "bareCovered": 93,
+  "bareCoveredBy": {
+   "not on the layer scanned": 65,
+   "div.kscn-veil over button.tok.fig.bob": 7,
+   "div.kscn-veil over img#mefig.kfxon.j59sz": 6,
+   "top changed div.kscn-veil → div#kveil.kscrv": 4,
+   "top changed div#kveil.kscrv → div.kscn-veil": 2,
+   "div.kph over img#mefig.kfxon.j59sz": 3,
+   "div.kdv-line over button.tok.fig.bob": 1,
+   "top changed div.kph → div#kveil.kscrv": 1,
+   "div.kscn-veil over img#mefig.j59sz.kfxon": 2,
+   "top changed div#klife.modal.kpscene.kload → div.kph": 1,
+   "top changed div#klife.modal.kpscene.kload → main#stage.stage.sc-vuon.night": 1
+  },
+  "skipCoverTaps": 12,
+  "noHitScroll": 12,
+  "noHitReload": 1,
+  "lobbyWait": 1,
+  "backdropTaps": 5,
+  "bareBlocked": 2,
+  "bareBlockedWhy": [
+   {
+    "at": 105,
+    "buoi": 3,
+    "screen": "#klife «»",
+    "x": 378,
+    "y": 791,
+    "ev": "touchstart",
+    "hit": "button.opt.ka.kart",
+    "tgt": "button.opt.ka.kart",
+    "dt": 183,
+    "top0": "div.opts.kpopts.khand"
+   }
+  ],
+  "mgReady": 2,
+  "noExit": [
+   {
+    "k": "nx|.kscn|",
+    "at": 183,
+    "buoi": 3,
+    "screen": ".kscn «»",
+    "selector": "div.dlg.kpanel.kscn-box",
+    "why": "no button at all for 33 s (taps on the scene / backdrop did not close it)",
+    "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/noexit-1795910388388.png",
+    "buttons": [],
+    "trace": [
+     [
+      169,
+      "AREA 378,538"
+     ],
+     [
+      169,
+      "SKIP TAP .kscn «» tap"
+     ],
+     [
+      170,
+      "AREA 378,538"
+     ],
+     [
+      170,
+      "SKIP TAP .kscn «» tap"
+     ],
+     [
+      171,
+      "AREA 378,538"
+     ],
+     [
+      171,
+      "SKIP TAP .kscn «» tap"
+     ],
+     [
+      172,
+      "AREA 378,538"
+     ],
+     [
+      172,
+      "SKIP TAP .kscn «» tap"
+     ],
+     [
+      174,
+      "AREA 378,538"
+     ],
+     [
+      174,
+      "SKIP TAP .kscn «» tap"
+     ],
+     [
+      175,
+      "AREA 378,538"
+     ],
+     [
+      175,
+      "SKIP TAP .kscn «» tap"
+     ],
+     [
+      176,
+      "AREA 378,538"
+     ],
+     [
+      176,
+      "SKIP TAP .kscn «» tap"
+     ],
+     [
+      179,
+      "AREA 423,734"
+     ],
+     [
+      180,
+      "AREA 579,318"
+     ],
+     [
+      181,
+      "AREA 531,382"
+     ],
+     [
+      181,
+      "AREA 510,715"
+     ],
+     [
+      182,
+      "AREA 518,582"
+     ],
+     [
+      183,
+      "AREA 358,683"
+     ]
+    ],
+    "topHtml": "<div class=\"dlg kpanel kscn-box kscn-tl kdv-box kdv-done\" data-ksz=\"L\" style=\"left: 30px; top: 577px; width: 687px; height: auto; --kty: 36px;\"><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\">Ta nghĩ</span></span></div><div class=\"kscn-col\"><div class=\"kdv-line\"><span class=\"kdw on\">Người </span><span class=\"kdw on\">ngồi </span><span class=\"kdw on\">giữa, </span><span class=\"kdw on\">áo </span><span class=\"kdw on\">vàng </span><span class=\"kdw on\">thêu </span><span class=\"kdw on\">rồng… </span><span class=\"kdw on\">hẳn </span><span class=\"kdw on\">là </span><span class=\"kdw on\">Hoàng </span><span class=\"kdw on\">thượng.</span></div><div class=\"kdv-next\">Chạm để tiếp ▸</div></div></div>",
+    "mid": "div.kscn-veil < div.kscn.kscn-focus"
+   },
+   {
+    "k": "nx|.dlg|Đông sở",
+    "at": 418,
+    "buoi": 3,
+    "screen": ".dlg «Đông sở»",
+    "selector": "div.dlg.kpsc.kpanel",
+    "why": "no close / next after scrolling to its end",
+    "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/noclose-1795910623332.png",
+    "buttons": [
+     "Nghỉ một látTốn1 khắcĐượcSức +",
+     "Ngồi yên chờ tới tốiTốnkhôngĐư"
+    ],
+    "trace": [
+     [
+      385,
+      "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «sương đêm»"
+     ],
+     [
+      388,
+      "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Buổi tối, còn 4 khắc»"
+     ],
+     [
+      388,
+      "BACKDROP .dlg «Đông sở» blocked"
+     ],
+     [
+      389,
+      "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Hành sự»"
+     ],
+     [
+      389,
+      "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Hậu cung»"
+     ],
+     [
+      389,
+      "BACKDROP .dlg «Đông sở» blocked"
+     ],
+     [
+      390,
+      "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Y phục quá giản dị · Đoan trang»"
+     ],
+     [
+      391,
+      "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Bạc380Sức100/100»"
+     ],
+     [
+      391,
+      "BACKDROP .dlg «Đông sở» blocked"
+     ],
+     [
+      392,
+      "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Tư trang»"
+     ],
+     [
+      392,
+      "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Y phục quá giản dị · Đoan trang»"
+     ],
+     [
+      395,
+      "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Tư trang»"
+     ],
+     [
+      395,
+      ".dlg «unstick Nghỉ một látTốn1 khắcĐượcSức +»"
+     ],
+     [
+      398,
+      "title (unstick reload) «cùng hảo hữu»"
+     ],
+     [
+      400,
+      "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+     ],
+     [
+      405,
+      ".dlg «unstick Ngồi yên chờ tới tốiTốnkhôngĐư»"
+     ],
+     [
+      408,
+      "title (unstick reload) «cùng hảo hữu»"
+     ],
+     [
+      410,
+      "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+     ],
+     [
+      415,
+      "AREA 387,217"
+     ],
+     [
+      415,
+      ".dlg «unstick Nghỉ một látTốn1 khắcĐượcSức +»"
+     ]
+    ],
+    "topHtml": "<div class=\"dlg kpsc kpanel kstage khdlg kszf ksz3 kszlive\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mt\" data-ksz=\"NL\" style=\"--kstL: 4px; --kstT: 161px; --kstW: 747px; --kstH: 753px; --kszfh: 246px; --kszcw: 112px;\" data-kind=\"choice\" data-pres=\"fig\" data-focus=\"person\" data-lay=\"NL\" data-narrow=\"1\" data-picc=\"\" data-khfit=\"1\"><div class=\"kstg-bg\" data-src=\"https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp\" style=\"background-image: url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp&quot;), url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/tam-cung-dem-xuan-toi.webp&quot;);\"></div><div class=\"kstg-veil\"></div><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\">Đông sở</span></span></div><h2 id=\"mt\" hidden=\"\">Đông sở</h2><div class=\"body\" id=\"mb\" style=\"--kdpmbh: 515px;\"><div class=\"k3body\"><div class=\"kszfig\"><div class=\"kt3\"><div class=\"knr\" style=\"--rc:#ff4a1c\"><small class=\"knr-r krt\" style=\"--rt:#b86b0a\">Giáo tập ma ma</small><b class=\"knr-n krn\">Tống Quế Chi</b></div></div><span class=\"kszfs\" style=\"height: 279px;\"><img data-kfsp=\"2\" src=\"https://ctm-img.victoria-tntt.workers.dev/img/fig-mama-k01-a51.webp\" alt=\"\" crossorigin=\"anonymous\" data-age=\"52\" data-kld=\"1\" data-kfhdw=\"1\" style=\"height: 255.187px; width: 85.9129px; left: 18.9px; translate: none; bottom: 0px;\"></span></div><div class=\"k3right\" style=\"min-height: 0px;\"><div class=\"k3ev\" style=\"min-height: 56px;\"><figure class=\"ksart ksart-wide kok\"><img src=\"https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp\" alt=\"\" onload=\"this.parentNode.classList.remove('ksart-ld');this.parentNode.classList.add('kok')\" onerror=\"this.parentNode.classList.remove('ksart-ld');this.remove()\" data-kld=\"1\"></figure></div><div class=\"kpmain\" data-kdsh=\"1\" style=\"--bx: 14px; --by: 53px; --bw: 720px; --bh: 456px;\"><div class=\"kfacts\"><div class=\"kfact kfworld kfnodot\"><span class=\"kft\"><small>Ngày thứ ba — Chờ chiếu · Buổi sáng · còn mười bốn khắc</small></span></div></div><div class=\"kfacts\"><div class=\"kfact kfworld kfnodot\"><span class=\"kft\">Đông sở vắng người.</span></div></div></div></div></div><div class=\"opts kpopts khand k3btns k3rows\" data-kdsh=\"1\" style=\"--khtl: 1; --khw: 128px; --khh: 190px; --khfs: 12.5px; --khlift: 25px; --khH: 230px;\" data-khand=\"2\" data-khrows=\"1\"><button class=\"opt ka kart kopt khideout klift\" data-m=\"0\" data-ka=\"1\" data-kopt=\"1\" data-kopic=\"ph\" style=\"--kcc0: #5f9a5f; --kx: 242px;",
+    "mid": "div.khbi < div.khbc < div.khplate.khbig.khwide < div.dlg.kpsc.kpanel < div#modal.modal.kstg"
+   }
+  ],
+  "noExitFast": 19,
+  "mgQuickSkipped": 1,
+  "boards": [
+   {
+    "at": 241,
+    "buoi": 3,
+    "kind": "banh",
+    "layer": "#kg82",
+    "moves": 35,
+    "area": 0,
+    "drags": 4,
+    "holds": 31,
+    "btns": 0,
+    "s": 24,
+    "res": "10/10 raw 9.98",
+    "raw": 9.976468749999999
+   }
+  ],
+  "boardN": 1,
+  "mgPeekTaps": 35,
+  "boardTaps": 35,
+  "mgBackWhy": [
+   {
+    "at": 241,
+    "buoi": 3,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   }
+  ],
+  "dlgScroll": 17,
+  "scrolls": 17,
+  "oneTapLog": [
+   "3 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed",
+   "3 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed",
+   "3 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed",
+   "3 · Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay · S moved frame changed",
+   "3 · Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức  · S moved frame changed",
+   "3 · Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức  · S moved frame changed",
+   "3 · Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức  · S moved frame changed",
+   "3 · Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức  · S moved frame changed",
+   "3 · Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức  · S moved frame changed",
+   "3 · Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức  · S moved frame changed",
+   "3 · Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức  · S moved frame changed"
+  ],
+  "deadEndUnstick": 3,
+  "noExitConfirm": 2,
+  "loops": 5
+ },
+ "life": null,
+ "exitPick": null,
+ "bugs": [
+  {
+   "k": "game|no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): #kveil «» — lost: Ô lưu / Xem bản thân / Sắc68Tài46Tâm cơ26Đức31D / Bạc380Sức80/100",
+   "type": "game",
+   "msg": "no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): #kveil «» — lost: Ô lưu / Xem bản thân / Sắc68Tài46Tâm cơ26Đức31D / Bạc380Sức80/100",
+   "n": 1,
+   "at": 93,
+   "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/nohit-1795910296535.png",
+   "dump": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/nohit-1795910296658-dump.json",
+   "S": {
+    "dead": false,
+    "y": 3,
+    "t": 23,
+    "w": 0,
+    "b": 3,
+    "age": 20,
+    "rank": 0,
+    "name": "Trình Uyển Ninh",
+    "org": "Con gái nhà buôn muối",
+    "kend": "",
+    "fate": ""
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Ta xin ma ma phân xử. Tốn2 khắc»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Ta xin ma ma phân xử. Tốn2 khắc»",
+   "n": 1,
+   "at": 105,
+   "screen": "#klife «»",
+   "why": {
+    "screen": "#klife «»",
+    "x": 378,
+    "y": 791,
+    "ev": "touchstart",
+    "hit": "button.opt.ka.kart",
+    "tgt": "button.opt.ka.kart",
+    "dt": 183,
+    "top0": "div.opts.kpopts.khand"
+   }
+  },
+  {
+   "k": "harness|NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 33 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps",
+   "type": "harness",
+   "msg": "NO-EXIT DIALOG .kscn «» (div.dlg.kpanel.kscn-box): no button at all for 33 s (taps on the scene / backdrop did not close it) → later visits unstuck at once by taps",
+   "n": 1,
+   "at": 183,
+   "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/noexit-1795910388388.png",
+   "selector": "div.dlg.kpanel.kscn-box",
+   "buttons": [],
+   "S": {
+    "dead": false,
+    "y": 3,
+    "t": 23,
+    "w": 0,
+    "b": 3,
+    "age": 20,
+    "rank": 0,
+    "name": "Trình Uyển Ninh",
+    "org": "Con gái nhà buôn muối",
+    "kend": "",
+    "fate": ""
+   },
+   "trace": [
+    [
+     169,
+     "AREA 378,538"
+    ],
+    [
+     169,
+     "SKIP TAP .kscn «» tap"
+    ],
+    [
+     170,
+     "AREA 378,538"
+    ],
+    [
+     170,
+     "SKIP TAP .kscn «» tap"
+    ],
+    [
+     171,
+     "AREA 378,538"
+    ],
+    [
+     171,
+     "SKIP TAP .kscn «» tap"
+    ],
+    [
+     172,
+     "AREA 378,538"
+    ],
+    [
+     172,
+     "SKIP TAP .kscn «» tap"
+    ],
+    [
+     174,
+     "AREA 378,538"
+    ],
+    [
+     174,
+     "SKIP TAP .kscn «» tap"
+    ],
+    [
+     175,
+     "AREA 378,538"
+    ],
+    [
+     175,
+     "SKIP TAP .kscn «» tap"
+    ],
+    [
+     176,
+     "AREA 378,538"
+    ],
+    [
+     176,
+     "SKIP TAP .kscn «» tap"
+    ],
+    [
+     179,
+     "AREA 423,734"
+    ],
+    [
+     180,
+     "AREA 579,318"
+    ],
+    [
+     181,
+     "AREA 531,382"
+    ],
+    [
+     181,
+     "AREA 510,715"
+    ],
+    [
+     182,
+     "AREA 518,582"
+    ],
+    [
+     183,
+     "AREA 358,683"
+    ]
+   ],
+   "topHtml": "<div class=\"dlg kpanel kscn-box kscn-tl kdv-box kdv-done\" data-ksz=\"L\" style=\"left: 30px; top: 577px; width: 687px; height: auto; --kty: 36px;\"><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\">Ta nghĩ</span></span></div><div class=\"kscn-col\"><div class=\"kdv-line\"><span class=\"kdw on\">Người </span><span class=\"kdw on\">ngồi </span><span class=\"kdw on\">giữa, </span><span class=\"kdw on\">áo </span><span class=\"kdw on\">vàng </span><span class=\"kdw on\">thêu </span><span class=\"kdw on\">rồng… </span><span class=\"kdw on\">hẳn </span><span class=\"kdw on\">là </span><span class=\"kdw on\">Hoàng </span><span class=\"kdw on\">thượng.</span></div><div class=\"kdv-next\">Chạm để tiếp ▸</div></div></div>",
+   "mid": "div.kscn-veil < div.kscn.kscn-focus"
+  },
+  {
+   "k": "harness|NO-EXIT DIALOG .dlg «Đông sở» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps",
+   "type": "harness",
+   "msg": "NO-EXIT DIALOG .dlg «Đông sở» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps",
+   "n": 1,
+   "at": 418,
+   "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/noclose-1795910623332.png",
+   "selector": "div.dlg.kpsc.kpanel",
+   "buttons": [
+    "Nghỉ một látTốn1 khắcĐượcSức +",
+    "Ngồi yên chờ tới tốiTốnkhôngĐư"
+   ],
+   "S": {
+    "dead": false,
+    "y": 3,
+    "t": 23,
+    "w": 0,
+    "b": 3,
+    "age": 20,
+    "rank": 0,
+    "name": "Trình Uyển Ninh",
+    "org": "Con gái nhà buôn muối",
+    "kend": "",
+    "fate": ""
+   },
+   "trace": [
+    [
+     385,
+     "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «sương đêm»"
+    ],
+    [
+     388,
+     "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Buổi tối, còn 4 khắc»"
+    ],
+    [
+     388,
+     "BACKDROP .dlg «Đông sở» blocked"
+    ],
+    [
+     389,
+     "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Hành sự»"
+    ],
+    [
+     389,
+     "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Hậu cung»"
+    ],
+    [
+     389,
+     "BACKDROP .dlg «Đông sở» blocked"
+    ],
+    [
+     390,
+     "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Y phục quá giản dị · Đoan trang»"
+    ],
+    [
+     391,
+     "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Bạc380Sức100/100»"
+    ],
+    [
+     391,
+     "BACKDROP .dlg «Đông sở» blocked"
+    ],
+    [
+     392,
+     "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Tư trang»"
+    ],
+    [
+     392,
+     "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Y phục quá giản dị · Đoan trang»"
+    ],
+    [
+     395,
+     "page «Dưỡng Tú viện · Đông sở · Ở đây có 1 người.» «Tư trang»"
+    ],
+    [
+     395,
+     ".dlg «unstick Nghỉ một látTốn1 khắcĐượcSức +»"
+    ],
+    [
+     398,
+     "title (unstick reload) «cùng hảo hữu»"
+    ],
+    [
+     400,
+     "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+    ],
+    [
+     405,
+     ".dlg «unstick Ngồi yên chờ tới tốiTốnkhôngĐư»"
+    ],
+    [
+     408,
+     "title (unstick reload) «cùng hảo hữu»"
+    ],
+    [
+     410,
+     "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+    ],
+    [
+     415,
+     "AREA 387,217"
+    ],
+    [
+     415,
+     ".dlg «unstick Nghỉ một látTốn1 khắcĐượcSức +»"
+    ]
+   ],
+   "topHtml": "<div class=\"dlg kpsc kpanel kstage khdlg kszf ksz3 kszlive\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mt\" data-ksz=\"NL\" style=\"--kstL: 4px; --kstT: 161px; --kstW: 747px; --kstH: 753px; --kszfh: 246px; --kszcw: 112px;\" data-kind=\"choice\" data-pres=\"fig\" data-focus=\"person\" data-lay=\"NL\" data-narrow=\"1\" data-picc=\"\" data-khfit=\"1\"><div class=\"kstg-bg\" data-src=\"https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp\" style=\"background-image: url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/ph-l-light-ll.webp&quot;), url(&quot;https://ctm-img.victoria-tntt.workers.dev/img/tam-cung-dem-xuan-toi.webp&quot;);\"></div><div class=\"kstg-veil\"></div><div class=\"kph\"><b class=\"kpseal kp-choice\">VIỆC</b><span class=\"kpht\"><span class=\"kptitle\">Đông sở</span></span></div><h2 id=\"mt\" hidden=\"\">Đông sở</h2><div class=\"body\" id=\"mb\" style=\"--kdpmbh: 515px;\"><div class=\"k3body\"><div class=\"kszfig\"><div class=\"kt3\"><div class=\"knr\" style=\"--rc:#ff4a1c\"><small class=\"knr-r krt\" style=\"--rt:#b86b0a\">Giáo tập ma ma</small><b class=\"knr-n krn\">Tống Quế Chi</b></div></div><span class=\"kszfs\" style=\"height: 279px;\"><img data-kfsp=\"2\" src=\"https://ctm-img.victoria-tntt.workers.dev/img",
+   "mid": "div.khbi < div.khbc < div.khplate.khbig.khwide < div.dlg.kpsc.kpanel < div#modal.modal.kstg"
+  },
+  {
+   "k": "game|dialog scrolled to the end has no close / next button: .dlg «Đông sở»",
+   "type": "game",
+   "msg": "dialog scrolled to the end has no close / next button: .dlg «Đông sở»",
+   "n": 1,
+   "at": 418,
+   "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/noclose-1795910623332.png",
+   "buttons": [
+    "Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức ++!",
+    "Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối, không phải chờGợi ýtới ngay buổi tối, k"
+   ]
+  },
+  {
+   "k": "stuck|no-clock loop: 150 taps without a clock step on page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư»",
+   "type": "stuck",
+   "msg": "no-clock loop: 150 taps without a clock step on page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư»",
+   "n": 5,
+   "at": 572,
+   "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/loop-1.png",
+   "dump": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/loop-1-dump.json",
+   "S": {
+    "dead": false,
+    "y": 3,
+    "t": 23,
+    "w": 0,
+    "b": 3,
+    "age": 20,
+    "rank": 1,
+    "name": "Trình Uyển Ninh",
+    "org": "Con gái nhà buôn muối",
+    "kend": "",
+    "fate": ""
+   },
+   "buttons": [
+    "Ô lưu",
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc395Sức100/100",
+    "Buổi tối, còn 1 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Thượng (Mưu kế)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Tin báo: 1 tin mới",
+    "Hảo hữu của ta: Đã sẵn sàng",
+    "Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngnhẹ: Nghỉ ngơi một lát · vừa: Nghỉ ngơi dưỡng sức (chưa"
+   ],
+   "trace": [
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Phi tần»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «sương đêm»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «đang ở đâyNgự hoa viênvắng · đang ở đây»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Thượng (Mưu kế)»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «3Chí tôn»",
+    ".kscn «Lui»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mục tiêu chương (có mới)»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bạc395Sức100/100»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 1 khắc»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngnhẹ: Nghỉ ngơi »",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Học tập · Tài nghệHọc tập · Tài nghệĐọc sáchRất vữ»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Học tập · Tài nghệHọc tập · Tài nghệĐọc sáchRất vữ»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngnhẹ: Nghỉ ngơi »",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Học tập · Tài nghệHọc tập · Tài nghệĐọc sáchRất vữ»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Học tập · Tài nghệHọc tập · Tài nghệĐọc sáchRất vữ»",
+    "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngnhẹ: Nghỉ ngơi »"
+   ],
+   "next": {
+    "dis": true,
+    "q": 0,
+    "mg": false,
+    "qt": [],
+    "t": "Đợi hảo hữu"
+   }
+  },
+  {
+   "k": "game|softlock: «Đợi hảo hữu» disabled with no dialog on screen (dialog queue Q=0: )",
+   "type": "game",
+   "msg": "softlock: «Đợi hảo hữu» disabled with no dialog on screen (dialog queue Q=0: )",
+   "n": 5,
+   "at": 572,
+   "shot": "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/loop-1.png",
+   "S": {
+    "dead": false,
+    "y": 3,
+    "t": 23,
+    "w": 0,
+    "b": 3,
+    "age": 20,
+    "rank": 1,
+    "name": "Trình Uyển Ninh",
+    "org": "Con gái nhà buôn muối",
+    "kend": "",
+    "fate": ""
+   }
+  }
+ ],
+ "dead": [],
+ "saves": [],
+ "buoi": 3,
+ "steps": 1600,
+ "status": [],
+ "_loopAt": 1795911487248,
+ "_bootFirst": 1,
+ "_scr": "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng k»",
+ "_snapAt": 1795911427850,
+ "trace": [
+  [
+   892,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   893,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   893,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «sương đêm»"
+  ],
+  [
+   896,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   897,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Lịch tháng»"
+  ],
+  [
+   898,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   899,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Ân oán»"
+  ],
+  [
+   899,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Ân oánPhe pháiThường tạiTa▾⇄Hoàng thượng▾Quan hệ g»"
+  ],
+  [
+   899,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   899,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   900,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «sương đêm»"
+  ],
+  [
+   903,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Việc»"
+  ],
+  [
+   903,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Việc»"
+  ],
+  [
+   904,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   904,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   905,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   905,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «‹ Trinh · 1/7 ›»"
+  ],
+  [
+   906,
+   ".kscn «Lui»"
+  ],
+  [
+   908,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quý tộc kén rể · kén dâu»"
+  ],
+  [
+   908,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»"
+  ],
+  [
+   908,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»"
+  ],
+  [
+   909,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»"
+  ],
+  [
+   909,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»"
+  ],
+  [
+   909,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   910,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   911,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   911,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»"
+  ],
+  [
+   912,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   913,
+   ".mapsc «Số lần ân thưởng0»"
+  ],
+  [
+   915,
+   ".mapsc «Nội vụ, 11 bóng, chạm để xem gần»"
+  ],
+  [
+   916,
+   ".mapsc «Hoàng tử sở, vắng, chạm để xem gần»"
+  ],
+  [
+   916,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tai mắt0»"
+  ],
+  [
+   917,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Lịch tháng»"
+  ],
+  [
+   918,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   919,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tai mắt0»"
+  ],
+  [
+   919,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   921,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   921,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10»"
+  ],
+  [
+   922,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Thông tin»"
+  ],
+  [
+   922,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Kế vị»"
+  ],
+  [
+   923,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   924,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «‹ Lang Hoa · 1/19 ›»"
+  ],
+  [
+   924,
+   ".kscn «Lui»"
+  ],
+  [
+   926,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giày: Giày thêu hoa mai»"
+  ],
+  [
+   926,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Theo hầu: Cửu vĩ hồ»"
+  ],
+  [
+   927,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Cài tóc: Trâm hồng ngọc mẫu đơn»"
+  ],
+  [
+   927,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Chí tônPhi tầnNam nhânCung nhânBảng tài nghệ hậu c»"
+  ],
+  [
+   927,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bạc385Sức100/100»"
+  ],
+  [
+   929,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   930,
+   ".mapsc «Cung nhân · chạm để mở danh sách»"
+  ],
+  [
+   930,
+   ".mapsc «Hoàng tử sở, vắng, chạm để xem gần»"
+  ],
+  [
+   931,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Chí tôn · chạm để mở danh sách»"
+  ],
+  [
+   931,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Lịch tháng»"
+  ],
+  [
+   931,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Thư từ»"
+  ],
+  [
+   932,
+   ".dlg «Lui»"
+  ],
+  [
+   933,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Chí tôn · chạm để mở danh sách»"
+  ],
+  [
+   934,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tài nghệ»"
+  ],
+  [
+   934,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   935,
+   ".mapsc «Tư trang»"
+  ],
+  [
+   936,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tài nghệ»"
+  ],
+  [
+   936,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tứ đức»"
+  ],
+  [
+   937,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   940,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   940,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»"
+  ],
+  [
+   941,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   945,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao thiệpGiao thiệpTrò chuyện với cung nữNgồi ngh»"
+  ],
+  [
+   948,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tất cả 0/18Giao thiệp 0/2Lễ nghi 0/3Mưu kế 0/3Nghỉ»"
+  ],
+  [
+   950,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tất cả 0/18Giao thiệp 0/2Lễ nghi 0/3Mưu kế 0/3Nghỉ»"
+  ],
+  [
+   953,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tất cả 0/18Giao thiệp 0/2Lễ nghi 0/3Mưu kế 0/3Nghỉ»"
+  ],
+  [
+   955,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tất cả 0/18Giao thiệp 0/2Lễ nghi 0/3Mưu kế 0/3Nghỉ»"
+  ],
+  [
+   958,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   958,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   960,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   963,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   963,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»"
+  ],
+  [
+   964,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10»"
+  ],
+  [
+   965,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   966,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   967,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10»"
+  ],
+  [
+   968,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   969,
+   ".mapsc «Xem bản thân»"
+  ],
+  [
+   970,
+   ".mapsc «Giao tình»"
+  ],
+  [
+   970,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»"
+  ],
+  [
+   972,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «sương đêm»"
+  ],
+  [
+   974,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   975,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bổng lộcsau 3 tuần»"
+  ],
+  [
+   976,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Thư từ»"
+  ],
+  [
+   988,
+   ".dlg «unstick Lui»"
+  ],
+  [
+   989,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Ân tình (đêm)0»"
+  ],
+  [
+   989,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   991,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Số lần ân thưởng0»"
+  ],
+  [
+   992,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Có thaiRất thấp»"
+  ],
+  [
+   992,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   992,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Việc nhờ»"
+  ],
+  [
+   993,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10»"
+  ],
+  [
+   993,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   993,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   994,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   994,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   995,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   995,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   996,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Phi tần»"
+  ],
+  [
+   996,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Chí tônPhi tầnNam nhânCung nhânBảng tài nghệ hậu c»"
+  ],
+  [
+   998,
+   "page «unstick Tư trang»"
+  ],
+  [
+   1001,
+   "title (unstick reload) «cùng hảo hữu»"
+  ],
+  [
+   1002,
+   "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+  ],
+  [
+   1009,
+   "AREA 186,504"
+  ],
+  [
+   1010,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «2Cung nhân»"
+  ],
+  [
+   1011,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Cung nhân · 2‹»"
+  ],
+  [
+   1012,
+   ".kscn «Lui»"
+  ],
+  [
+   1014,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bổng lộcsau 3 tuần»"
+  ],
+  [
+   1016,
+   ".dlg «Bổng lộc» «Lui»"
+  ],
+  [
+   1017,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1018,
+   ".dlg «Quẻ Trung · Giao thiệp» «Lui»"
+  ],
+  [
+   1020,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1021,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Việc»"
+  ],
+  [
+   1021,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1024,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   1024,
+   ".dlg «tối · còn» «Lui»"
+  ],
+  [
+   1026,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1026,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1027,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Đã qua 0»"
+  ],
+  [
+   1027,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyệnViệc nhờSổ ghiChương này Sắc phong Đã q»"
+  ],
+  [
+   1028,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Chương này»"
+  ],
+  [
+   1028,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Việc nhờ»"
+  ],
+  [
+   1028,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Đang làm 0/2»"
+  ],
+  [
+   1028,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tin báo: 2 tin mới»"
+  ],
+  [
+   1029,
+   ".dlg «Tin báo» «Lui»"
+  ],
+  [
+   1030,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»"
+  ],
+  [
+   1031,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   1032,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1033,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Chí tôn»"
+  ],
+  [
+   1033,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Thông tin»"
+  ],
+  [
+   1034,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Chí tônPhi tầnNam nhânCung nhân‹ Hoàng thượng · 1/»"
+  ],
+  [
+   1034,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»"
+  ],
+  [
+   1035,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   1036,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tài nghệ»"
+  ],
+  [
+   1037,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1037,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»"
+  ],
+  [
+   1038,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1038,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Đổi chỗ hai người»"
+  ],
+  [
+   1038,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1039,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «sương đêm»"
+  ],
+  [
+   1041,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Ân oánPhe pháiHoàng thượng▾⇄Thường tạiTa▾Quan hệ g»"
+  ],
+  [
+   1042,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Phe phái»"
+  ],
+  [
+   1043,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»"
+  ],
+  [
+   1043,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1044,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1044,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tin báo: 1 tin mới»"
+  ],
+  [
+   1045,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bạc385Sức100/100»"
+  ],
+  [
+   1046,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   1046,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»"
+  ],
+  [
+   1047,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1047,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1050,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1050,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Việc»"
+  ],
+  [
+   1050,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1053,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1053,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Kế vị»"
+  ],
+  [
+   1054,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1054,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quý tộc kén rể · kén dâu»"
+  ],
+  [
+   1054,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1055,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»"
+  ],
+  [
+   1055,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Học tập · Tài nghệ 0/2»"
+  ],
+  [
+   1056,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Lối riêng 0/3»"
+  ],
+  [
+   1056,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1056,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1058,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1058,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1058,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   1059,
+   ".mapsc «Danh sách»"
+  ],
+  [
+   1060,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   1060,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Chọn chính mình»"
+  ],
+  [
+   1061,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Xét phẩmthiếu 4»"
+  ],
+  [
+   1062,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1063,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1063,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Phe phái»"
+  ],
+  [
+   1063,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Triều đình»"
+  ],
+  [
+   1064,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Phe phái»"
+  ],
+  [
+   1065,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   1065,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tài nghệ»"
+  ],
+  [
+   1066,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tài nghệ»"
+  ],
+  [
+   1066,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bổng lộcsau 3 tuần»"
+  ],
+  [
+   1067,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1070,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1070,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự trong cung»"
+  ],
+  [
+   1071,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Thông tin»"
+  ],
+  [
+   1071,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tài nghệ»"
+  ],
+  [
+   1071,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1072,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1072,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1072,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Việc nhờ»"
+  ],
+  [
+   1073,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10»"
+  ],
+  [
+   1074,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «sương đêm»"
+  ],
+  [
+   1076,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1076,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bạc385Sức100/100»"
+  ],
+  [
+   1077,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   1077,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Xem bản đồ hoàng cungGhi chútoàn cảnh»"
+  ],
+  [
+   1078,
+   ".mapsc «Lật thẻThấp»"
+  ],
+  [
+   1079,
+   ".mapsc «Phóng to»"
+  ],
+  [
+   1081,
+   ".mapsc «Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10»"
+  ],
+  [
+   1082,
+   ".mapsc «Lật thẻThấp»"
+  ],
+  [
+   1083,
+   ".mapsc «Ra vào cung cấm»"
+  ],
+  [
+   1084,
+   ".mapsc «Tư trang»"
+  ],
+  [
+   1085,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buôn bánBuôn bánMua đồⓘTốnkhôngĐượcxem hàng·có độc»"
+  ],
+  [
+   1087,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1087,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tin báo»"
+  ],
+  [
+   1088,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   1088,
+   ".mapsc «Ra vào cung cấm»"
+  ],
+  [
+   1089,
+   ".mapsc «Hành sự»"
+  ],
+  [
+   1090,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1092,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   1096,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao thiệpGiao thiệpTrò chuyện với cung nữNgồi ngh»"
+  ],
+  [
+   1098,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tất cả 0/18Giao thiệp 0/2Lễ nghi 0/3Mưu kế 0/3Nghỉ»"
+  ],
+  [
+   1101,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tất cả 0/18Giao thiệp 0/2Lễ nghi 0/3Mưu kế 0/3Nghỉ»"
+  ],
+  [
+   1103,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tất cả 0/18Giao thiệp 0/2Lễ nghi 0/3Mưu kế 0/3Nghỉ»"
+  ],
+  [
+   1106,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tất cả 0/18Giao thiệp 0/2Lễ nghi 0/3Mưu kế 0/3Nghỉ»"
+  ],
+  [
+   1108,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Học tập · Tài nghệ 0/2»"
+  ],
+  [
+   1109,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Lối riêng 0/3»"
+  ],
+  [
+   1109,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»"
+  ],
+  [
+   1110,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1111,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1111,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bạc385Sức100/100»"
+  ],
+  [
+   1112,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   1112,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyệnViệc nhờSổ ghiĐang làm 0/2Tìm việc Nợ â»"
+  ],
+  [
+   1113,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   1113,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   1114,
+   ".mapsc «Danh sách»"
+  ],
+  [
+   1115,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1115,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1116,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Túi đồ»"
+  ],
+  [
+   1116,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1117,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1117,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Đang làm 0/2»"
+  ],
+  [
+   1118,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1120,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1121,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tìm việc»"
+  ],
+  [
+   1122,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10»"
+  ],
+  [
+   1122,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1122,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «sương đêm»"
+  ],
+  [
+   1125,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1127,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Trong cung 0»"
+  ],
+  [
+   1128,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tìm việc»"
+  ],
+  [
+   1128,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1129,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1131,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1131,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «3Chí tôn»"
+  ],
+  [
+   1133,
+   ".kscn «Lui»"
+  ],
+  [
+   1135,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Về Dư đồ»"
+  ],
+  [
+   1135,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1136,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   1136,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1137,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   1137,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1138,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Cung nhân»"
+  ],
+  [
+   1138,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1139,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»"
+  ],
+  [
+   1141,
+   "page «unstick Buổi tối, còn 0 khắc»"
+  ],
+  [
+   1144,
+   "title (unstick reload) «cùng hảo hữu»"
+  ],
+  [
+   1146,
+   "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+  ],
+  [
+   1153,
+   "AREA 582,506"
+  ],
+  [
+   1153,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1155,
+   "GONE Phi tần"
+  ],
+  [
+   1156,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «‹ Sơ Tuyết · 1/29 ›»"
+  ],
+  [
+   1156,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Thông tin»"
+  ],
+  [
+   1162,
+   "MOVED Chí tôn"
+  ],
+  [
+   1163,
+   ".kscn «Lui»"
+  ],
+  [
+   1165,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1165,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1166,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»"
+  ],
+  [
+   1167,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   1169,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   1171,
+   ".dlg «tối · còn» «Lui»"
+  ],
+  [
+   1172,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1173,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1174,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»"
+  ],
+  [
+   1174,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   1176,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tài nghệ»"
+  ],
+  [
+   1177,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1178,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bạc385Sức100/100»"
+  ],
+  [
+   1178,
+   ".dlg «Bạc» «Lui»"
+  ],
+  [
+   1180,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tác phẩm 0»"
+  ],
+  [
+   1180,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Lễ vật 0»"
+  ],
+  [
+   1181,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1181,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»"
+  ],
+  [
+   1182,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tin báo: 2 tin mới»"
+  ],
+  [
+   1183,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1185,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1186,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Sổ ghi»"
+  ],
+  [
+   1186,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1187,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Thay y phục hay trang sức trong Tư trang»"
+  ],
+  [
+   1188,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1189,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   1190,
+   ".mapsc «Lịch tháng»"
+  ],
+  [
+   1191,
+   ".mapsc «Danh sách»"
+  ],
+  [
+   1192,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «ⓘ Ra vào cung cấmĐượcai được vào đâuGhi chúlúc nào»"
+  ],
+  [
+   1193,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tin báo: 1 tin mới»"
+  ],
+  [
+   1193,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»"
+  ],
+  [
+   1194,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1196,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1198,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Lối riêng 0/3»"
+  ],
+  [
+   1198,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tin báo»"
+  ],
+  [
+   1199,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   1202,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao thiệpGiao thiệpTrò chuyện với cung nữNgồi ngh»"
+  ],
+  [
+   1205,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»"
+  ],
+  [
+   1205,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Có thaiRất thấp»"
+  ],
+  [
+   1207,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1210,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Về Dư đồ»"
+  ],
+  [
+   1210,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1210,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tin báo»"
+  ],
+  [
+   1211,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»"
+  ],
+  [
+   1212,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1212,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1213,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hôn sự»"
+  ],
+  [
+   1213,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»"
+  ],
+  [
+   1214,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1214,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»"
+  ],
+  [
+   1214,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1215,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tác phẩm 0»"
+  ],
+  [
+   1215,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Việc»"
+  ],
+  [
+   1216,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   1216,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bạc385Sức100/100»"
+  ],
+  [
+   1217,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1219,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «sương đêm»"
+  ],
+  [
+   1221,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1222,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1223,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Thư từ»"
+  ],
+  [
+   1235,
+   ".dlg «unstick Lui»"
+  ],
+  [
+   1236,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «sương đêm»"
+  ],
+  [
+   1239,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Lịch tháng»"
+  ],
+  [
+   1239,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10»"
+  ],
+  [
+   1240,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1240,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Kế vị»"
+  ],
+  [
+   1241,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «sương đêm»"
+  ],
+  [
+   1243,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hôn sự»"
+  ],
+  [
+   1243,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của ta»"
+  ],
+  [
+   1244,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quý tộc kén rể · kén dâu»"
+  ],
+  [
+   1245,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Thông tin»"
+  ],
+  [
+   1245,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của ta»"
+  ],
+  [
+   1245,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quý tộc kén rể · kén dâu»"
+  ],
+  [
+   1246,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «‹ Người lạ · 1/16 ›»"
+  ],
+  [
+   1246,
+   ".kscn «Lui»"
+  ],
+  [
+   1248,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1248,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»"
+  ],
+  [
+   1249,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»"
+  ],
+  [
+   1249,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hành sự»"
+  ],
+  [
+   1250,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1250,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Nghỉ ngơi 0/3»"
+  ],
+  [
+   1251,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tài nghệ»"
+  ],
+  [
+   1251,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tác phẩm»"
+  ],
+  [
+   1251,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1252,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1252,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bạc385Sức100/100»"
+  ],
+  [
+   1252,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1253,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Sắc phong»"
+  ],
+  [
+   1253,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm nguyện»"
+  ],
+  [
+   1253,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tin báo»"
+  ],
+  [
+   1254,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1254,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1255,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buôn bánBuôn bánMua đồⓘTốnkhôngĐượcxem hàng·có độc»"
+  ],
+  [
+   1256,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buôn bánBuôn bánMua đồⓘTốnkhôngĐượcxem hàng·có độc»"
+  ],
+  [
+   1257,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tin báo»"
+  ],
+  [
+   1257,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   1257,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1260,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1260,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1261,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1261,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1261,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»"
+  ],
+  [
+   1262,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tin báo»"
+  ],
+  [
+   1262,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Quẻ Trung (Giao thiệp)»"
+  ],
+  [
+   1263,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1263,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Xem thêm»"
+  ],
+  [
+   1263,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bạc385Sức100/100»"
+  ],
+  [
+   1264,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»"
+  ],
+  [
+   1264,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1267,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   1267,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1267,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Xem thêm»"
+  ],
+  [
+   1268,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»"
+  ],
+  [
+   1268,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tin báo»"
+  ],
+  [
+   1268,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Con của taKế vịHoàng tự trong cungHôn sựQuý tộc ké»"
+  ],
+  [
+   1269,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Bạc385Sức100/100»"
+  ],
+  [
+   1269,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Dư đồ»"
+  ],
+  [
+   1270,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «ⓘ Ra vào cung cấmĐượcai được vào đâuGhi chúlúc nào»"
+  ],
+  [
+   1270,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «ⓘ Ra vào cung cấmĐượcai được vào đâuGhi chúlúc nào»"
+  ],
+  [
+   1270,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1271,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hoàng tự»"
+  ],
+  [
+   1271,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1272,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục: Áo lụa mộc hồng nhạt»"
+  ],
+  [
+   1272,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1272,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Giao tình»"
+  ],
+  [
+   1272,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tư trang»"
+  ],
+  [
+   1273,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1275,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Hậu cung»"
+  ],
+  [
+   1275,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Buổi tối, còn 0 khắc»"
+  ],
+  [
+   1276,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Tâm trạngBình thản-10Sắc phong:tạm hoãn»"
+  ],
+  [
+   1277,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ],
+  [
+   1279,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Mệnh truyện»"
+  ],
+  [
+   1280,
+   "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư» «Y phục quá giản dị · Đoan trang»"
+  ]
+ ],
+ "_unsFail": {
+  ".dlg|Duyên cung lỡ hẹn": {},
+  ".dlg|Thân phận kiếp này": {},
+  ".dlg|Tiền truyện · Con gái nhà buôn muối · #/#": {},
+  ".dlg|Ngày thứ nhất — Nhập cung": {},
+  ".dlg|Dưỡng Tú viện": {},
+  ".dlg|Tiền sảnh": {},
+  ".dlg|Đông sở": {},
+  ".dlg|Đêm": {},
+  ".dlg|Ngày thứ hai — Điện tuyển": {},
+  ".dlg|Dò hỏi ma ma": {},
+  ".dlg|Sân chờ": {},
+  ".dlg|Điện tuyển": {},
+  ".dlg|Thái hậu": {},
+  ".dlg|Hoàng thượng": {},
+  ".kpod|": {},
+  ".mapsc|": {},
+  ".dlg|Ngày thứ ba — Chờ chiếu": {},
+  ".dlg|Tin sắc phong": {},
+  ".dlg|Quẻ Thượng · Mưu kế": {},
+  ".dlg|Càn Ninh cung": {},
+  ".dlg|Bảng tài nghệ": {},
+  "page|Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư": {}
+ },
+ "_lastOpen": "Y phục quá giản dị · Đoan trang",
+ "_lastOpenScr": "page «Ngự hoa viên · Hoa nở rộ. Hoàng thượng không ra vư»",
+ "_started": true,
+ "_clk": {
+  "3.23.0.0": 1,
+  "3.23.0.3": 2
+ },
+ "_maxClk": "3.23.0.3",
+ "_ckAt": 1795911487263,
+ "_ckB": 3,
+ "rss": [
+  {
+   "buoi": 1,
+   "y": 3,
+   "totalMB": 3706,
+   "rendererMB": 1186,
+   "heapMB": 133,
+   "dom": 2676,
+   "q": 1,
+   "lsK": 85
+  },
+  {
+   "buoi": 3,
+   "y": 3,
+   "totalMB": 3901,
+   "rendererMB": 1377,
+   "heapMB": 133,
+   "dom": 873,
+   "q": 1,
+   "lsK": 73
+  },
+  {
+   "buoi": 3,
+   "y": 3,
+   "totalMB": 3693,
+   "rendererMB": 1260,
+   "heapMB": 133,
+   "dom": 830,
+   "q": 0,
+   "lsK": 77
+  },
+  {
+   "buoi": 3,
+   "y": 3,
+   "totalMB": 4123,
+   "rendererMB": 1612,
+   "heapMB": 133,
+   "dom": 1670,
+   "q": 0,
+   "lsK": 81
+  },
+  {
+   "buoi": 3,
+   "y": 3,
+   "totalMB": 4521,
+   "rendererMB": 1629,
+   "heapMB": 179,
+   "dom": 1251,
+   "q": 0,
+   "lsK": 81
+  },
+  {
+   "buoi": 3,
+   "y": 3,
+   "totalMB": 4149,
+   "rendererMB": 1623,
+   "heapMB": 179,
+   "dom": 971,
+   "q": 0,
+   "lsK": 84
+  },
+  {
+   "buoi": 3,
+   "y": 3,
+   "totalMB": 3611,
+   "rendererMB": 1122,
+   "heapMB": 179,
+   "dom": 1549,
+   "q": 0,
+   "lsK": 85
+  },
+  {
+   "buoi": 3,
+   "y": 3,
+   "totalMB": 3969,
+   "rendererMB": 1447,
+   "heapMB": 179,
+   "dom": 946,
+   "q": 0,
+   "lsK": 85
+  }
+ ],
+ "promo": {
+  "raw": 0,
+  "real": 0,
+  "picked": 0,
+  "by": {}
+ },
+ "_trB": 23,
+ "_momSeen": [
+  "#klife|",
+  "#kroul|",
+  ".dlg|Thân phận kiếp này",
+  "#kveil|",
+  ".dlg|Tiền truyện · Con gái nhà buôn muối · #/",
+  ".kmov|",
+  ".dlg|Ngày thứ nhất — Nhập cung",
+  ".kscn|",
+  ".dlg|Dưỡng Tú viện",
+  ".dlg|Tiền sảnh",
+  "page|Dưỡng Tú viện · Đông sở · Ở đây có # ngư",
+  ".dlg|Đông sở",
+  ".dlg|Đêm",
+  ".dlg|Ngày thứ hai — Điện tuyển",
+  ".dlg|Dò hỏi ma ma",
+  "#kg82|",
+  ".dlg|Sân chờ",
+  "page|Dưỡng Tú viện · Tiền sảnh · Ở đây có # n",
+  ".dlg|Điện tuyển",
+  ".dlg|Thái hậu",
+  ".dlg|Hoàng thượng",
+  "#modal|Thái hậu",
+  ".kpod|",
+  ".dlg|Tin báo",
+  "#modal|Đêm",
+  "#modal|Ngày thứ ba — Chờ chiếu",
+  ".mapsc|",
+  ".dlg|Ngày thứ ba — Chờ chiếu",
+  ".dlg|",
+  ".dlg|Bạc",
+  "#kmrew|",
+  "#kprevov|",
+  ".dlg|Tin sắc phong",
+  "page|Ngọc Thanh các · Ở đây còn # người.",
+  "page|Ngự hoa viên · Hoa nở rộ. Hoàng thượng k",
+  ".dlg|Quẻ Thượng · Mưu kế",
+  ".dlg|Gieo lại quẻ",
+  ".dlg|Càn Ninh cung",
+  ".dlg|Tâm trạng · Ta",
+  ".dlg|Sắc",
+  ".dlg|Ân thưởng",
+  ".dlg|Nội vụMua bán",
+  ".dlg|Có thai: Rất thấp",
+  ".dlg|Quẻ Trung · Giao thiệp",
+  ".dlg|tối · còn",
+  ".dlg|Ân tình (đêm)",
+  ".dlg|Bảng tài nghệ",
+  ".dlg|Bổng lộc"
+ ],
+ "_momRank": 1,
+ "consoleErr": [
+  {
+   "at": 15,
+   "buoi": 1,
+   "t": "Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/phi-tan-cung-xuan-sang.webp"
+  },
+  {
+   "at": 21,
+   "buoi": 1,
+   "t": "Failed to load resource: the server responded with a status of 404 (File not found) — /%23n"
+  }
+ ],
+ "_kipG": {},
+ "_kipOpen": null,
+ "choicePts": [
+  {
+   "k": "#kroul||Cháu gái Thái hậuThường gặp/Con gái Tể tướngHiếm/Con gái nhà buôn muốiThường gặp/Con gái thầy đồ nghèoHiếm/Con gái tội thầnHiếm/Con gái Đại tướng quânThường gặp/Cung nữ tuyển vào cungHiếm/Cung nữ được sủng hạnhThường gặp/Công chúa hòa thânRất hiếm",
+   "screen": "#kroul «»",
+   "opts": [
+    "Con gái thầy đồ nghèoHiếm",
+    "Công chúa hòa thânRất hiếm",
+    "Con gái Tể tướngHiếm",
+    "Con gái nhà buôn muốiThường gặp",
+    "Cháu gái Thái hậuThường gặp",
+    "Cung nữ được sủng hạnhThường gặp",
+    "Con gái tội thầnHiếm",
+    "Con gái Đại tướng quânThường gặp",
+    "Cung nữ tuyển vào cungHiếm"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Cháu gái Thái hậuThường gặp": 1
+   },
+   "n": 1
+  },
+  {
+   "k": "#kroul||Cháu gái Thái hậuThường gặp/Con gái Tể tướngHiếm/Con gái nhà buôn muốiThường gặp/Con gái thầy đồ nghèoHiếm/Con gái tội thầnHiếm/Con gái Đại tướng quânThường gặp/Cung nữ tuyển vào cungHiếm/Cung nữ được sủng hạnhThường gặp/Công chúa hòa thânRất hiếm/Xem thân phận",
+   "screen": "#kroul «»",
+   "opts": [
+    "Công chúa hòa thânRất hiếm",
+    "Con gái Tể tướngHiếm",
+    "Con gái thầy đồ nghèoHiếm",
+    "Cung nữ tuyển vào cungHiếm",
+    "Con gái nhà buôn muốiThường gặp",
+    "Cung nữ được sủng hạnhThường gặp",
+    "Cháu gái Thái hậuThường gặp",
+    "Con gái Đại tướng quânThường gặp",
+    "Con gái tội thầnHiếm",
+    "Xem thân phận"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Công chúa hòa thânRất hiếm": 2,
+    "Con gái nhà buôn muốiThường gặp": 4,
+    "Con gái Đại tướng quânThường gặp": 1,
+    "Cung nữ được sủng hạnhThường gặp": 2,
+    "Con gái thầy đồ nghèoHiếm": 1
+   },
+   "n": 10
+  },
+  {
+   "k": "#kroul||Cháu gái Thái hậuThường gặp/Con gái Tể tướngHiếm/Con gái thầy đồ nghèoHiếm/Con gái tội thầnHiếm/Con gái Đại tướng quânThường gặp/Cung nữ tuyển vào cungHiếm/Cung nữ được sủng hạnhThường gặp/Công chúa hòa thânRất hiếm/Xem thân phận",
+   "screen": "#kroul «»",
+   "opts": [
+    "Công chúa hòa thânRất hiếm",
+    "Con gái Tể tướngHiếm",
+    "Con gái thầy đồ nghèoHiếm",
+    "Cung nữ tuyển vào cungHiếm",
+    "Cung nữ được sủng hạnhThường gặp",
+    "Cháu gái Thái hậuThường gặp",
+    "Con gái Đại tướng quânThường gặp",
+    "Con gái tội thầnHiếm",
+    "Xem thân phận"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Cháu gái Thái hậuThường gặp": 1,
+    "Con gái tội thầnHiếm": 2,
+    "Cung nữ tuyển vào cungHiếm": 2,
+    "Con gái Tể tướngHiếm": 1,
+    "Cung nữ được sủng hạnhThường gặp": 1,
+    "Con gái Đại tướng quânThường gặp": 1
+   },
+   "n": 8
+  },
+  {
+   "k": ".dlg|Thân phận kiếp này|Nhận thân phậnTốnkhôngĐượcbắt đầu kiếp này/Vào cung ngayTốnkhôngĐượcvào cung ngay·được phong Đáp ứng·có thêm khoảng hai năm/Ở nhà chờ tuyển túTốnkhôngĐượchai năm ở nhà học tài nghệ để nâng Tư chất·hồi môn",
+   "screen": ".dlg «Thân phận kiếp này»",
+   "opts": [
+    "Vào cung ngayTốnkhôngĐượcvào cung ngay·được phong Đáp ứng·có thêm khoảng hai năm",
+    "Ở nhà chờ tuyển túTốnkhôngĐượchai năm ở nhà học tài nghệ để nâng Tư chất·hồi môn",
+    "Nhận thân phậnTốnkhôngĐượcbắt đầu kiếp này"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Ở nhà chờ tuyển túTốnkhôngĐượchai năm ở nhà học tài nghệ để nâng Tư chất·hồi môn": 2,
+    "Vào cung ngayTốnkhôngĐượcvào cung ngay·được phong Đáp ứng·có thêm khoảng hai năm": 4
+   },
+   "n": 6
+  },
+  {
+   "k": ".dlg|Thân phận kiếp này|Nhận thân phậnTốnkhôngĐượcbắt đầu kiếp này/Ở nhà chờ tuyển túTốnkhôngĐượchai năm ở nhà học tài nghệ để nâng Tư chất·hồi môn",
+   "screen": ".dlg «Thân phận kiếp này»",
+   "opts": [
+    "Ở nhà chờ tuyển túTốnkhôngĐượchai năm ở nhà học tài nghệ để nâng Tư chất·hồi môn",
+    "Nhận thân phậnTốnkhôngĐượcbắt đầu kiếp này"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Nhận thân phậnTốnkhôngĐượcbắt đầu kiếp này": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Tiền sảnh|Tập cho thuộc rồi thôiTốn2 khắcĐượcĐức +Gợi ýĐức +!/Tập qua loa, để sức cho ngày maiTốn1 khắcĐượcSức ++Mấtma ma không vừa ý taGợi ýS/Tập thật kỹ từng bước, từng lạyTốn3 khắcĐượcGiáo tập ma ma để ý tới ta hơn, có k",
+   "screen": ".dlg «Tiền sảnh»",
+   "opts": [
+    "Tập thật kỹ từng bước, từng lạyTốn3 khắcĐượcGiáo tập ma ma để ý tới ta hơn, có k",
+    "Tập cho thuộc rồi thôiTốn2 khắcĐượcĐức +Gợi ýĐức +!",
+    "Tập qua loa, để sức cho ngày maiTốn1 khắcĐượcSức ++Mấtma ma không vừa ý taGợi ýS"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Tập cho thuộc rồi thôiTốn2 khắcĐượcĐức +Gợi ýĐức +!": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Đông sở|Dò hỏi ma ma về các vị chí tônTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ých/Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi/Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức ++!/Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối, không phải chờGợi ýtới ngay b/Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở b",
+   "screen": ".dlg «Đông sở»",
+   "opts": [
+    "Làm quen với tú nữTốn1 khắcĐượcbiết mặt nàng ta, nàng ta chịu thì biết cả tênGợi",
+    "Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ýchọn rồi xem kết quả ở b",
+    "Dò hỏi ma ma về các vị chí tônTốnkhôngĐượcchọn rồi xem kết quả ở bước sauGợi ých",
+    "Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức ++!",
+    "Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối, không phải chờGợi ýtới ngay b"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối, không phải chờGợi ýtới ngay b": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Đông sở|Ta cười xòa, coi như chuyện đùa.TốnkhôngĐượcđỡ tốn khắcMấtngười đứng xem ghét ta/Ta nhịn, cúi đầu cho qua chuyện.Tốn1 khắcĐượcTrưởng Tôn Tịnh Sơ có thiện cảm với/Ta xin ma ma phân xử.Tốn2 khắcĐượcGiáo tập ma ma có thiện cảm với ta hơnGợi ýGiá/Ta đáp thẳng, không để ai đổ oan.Tốn1 khắcĐượcĐức +MấtTrưởng Tôn Tịnh Sơ ghét ta",
+   "screen": ".dlg «Đông sở»",
+   "opts": [
+    "Ta đáp thẳng, không để ai đổ oan.Tốn1 khắcĐượcĐức +MấtTrưởng Tôn Tịnh Sơ ghét ta",
+    "Ta nhịn, cúi đầu cho qua chuyện.Tốn1 khắcĐượcTrưởng Tôn Tịnh Sơ có thiện cảm với",
+    "Ta xin ma ma phân xử.Tốn2 khắcĐượcGiáo tập ma ma có thiện cảm với ta hơnGợi ýGiá",
+    "Ta cười xòa, coi như chuyện đùa.TốnkhôngĐượcđỡ tốn khắcMấtngười đứng xem ghét ta"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Ta nhịn, cúi đầu cho qua chuyện.Tốn1 khắcĐượcTrưởng Tôn Tịnh Sơ có thiện cảm với": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Ngày thứ hai — Điện tuyển|Dò hỏi ma ma về các vị chí tôn/Ngồi trước gương điểm trang/Theo ma ma ra sân chờ, để mặt mộc",
+   "screen": ".dlg «Ngày thứ hai — Điện tuyển»",
+   "opts": [
+    "Theo ma ma ra sân chờ, để mặt mộc",
+    "Ngồi trước gương điểm trang",
+    "Dò hỏi ma ma về các vị chí tôn"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Dò hỏi ma ma về các vị chí tôn": 1,
+    "Ngồi trước gương điểm trang": 1
+   },
+   "n": 2
+  },
+  {
+   "k": ".dlg|Dò hỏi ma ma|Hỏi về Hoàng thượng/Hỏi về Thái hậu/Thôi, không hỏi nữa",
+   "screen": ".dlg «Dò hỏi ma ma»",
+   "opts": [
+    "Hỏi về Thái hậu",
+    "Hỏi về Hoàng thượng",
+    "Thôi, không hỏi nữa"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Hỏi về Thái hậu": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Dò hỏi ma ma|Cứ hỏi thẳng/Dúi bạc vào tay ma ma/Giúp ma ma việc vặt cho bà vui lòng rồi mới hỏi",
+   "screen": ".dlg «Dò hỏi ma ma»",
+   "opts": [
+    "Dúi bạc vào tay ma ma",
+    "Giúp ma ma việc vặt cho bà vui lòng rồi mới hỏi",
+    "Cứ hỏi thẳng"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Giúp ma ma việc vặt cho bà vui lòng rồi mới hỏi": 1
+   },
+   "n": 1
+  },
+  {
+   "k": "#kg82||Giữ đồ hôm quamặc như cũ/Hoa điền 0/Mặc bộ này/Trang sức 0/Trâm cài 1/Trâm hoa lụa/Tất cả 3/Váy sa xanh ngọc · Y phục/Y phục 2/Áo lụa thêu hoa nhỏ/Áo lụa thêu hoa nhỏ · Y phục",
+   "screen": "#kg82 «»",
+   "opts": [
+    "Trâm hoa lụa",
+    "Áo lụa thêu hoa nhỏ",
+    "Tất cả 3",
+    "Trâm cài 1",
+    "Y phục 2",
+    "Trang sức 0",
+    "Hoa điền 0",
+    "Áo lụa thêu hoa nhỏ · Y phục",
+    "Váy sa xanh ngọc · Y phục",
+    "Mặc bộ này",
+    "Giữ đồ hôm quamặc như cũ"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Tất cả 3": 1
+   },
+   "n": 1
+  },
+  {
+   "k": "#kg82||Giữ đồ hôm quamặc như cũ/Hoa điền 0/Mặc bộ này/Trang sức 0/Trâm cài 1/Trâm hoa lụa/Trâm hoa lụa · Trâm cài/Tất cả 3/Váy sa xanh ngọc · Y phục/Y phục 2/Áo lụa thêu hoa nhỏ/Áo lụa thêu hoa nhỏ · Y phục",
+   "screen": "#kg82 «»",
+   "opts": [
+    "Trâm hoa lụa",
+    "Áo lụa thêu hoa nhỏ",
+    "Tất cả 3",
+    "Trâm cài 1",
+    "Y phục 2",
+    "Trang sức 0",
+    "Hoa điền 0",
+    "Trâm hoa lụa · Trâm cài",
+    "Áo lụa thêu hoa nhỏ · Y phục",
+    "Váy sa xanh ngọc · Y phục",
+    "Mặc bộ này",
+    "Giữ đồ hôm quamặc như cũ"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Hoa điền 0": 1
+   },
+   "n": 1
+  },
+  {
+   "k": "#kg82||Giữ đồ hôm quamặc như cũ/Hoa điền 0/Mặc bộ này/Trang sức 0/Trâm cài 1/Trâm hoa lụa/Tất cả 3/Y phục 2/Áo lụa thêu hoa nhỏ",
+   "screen": "#kg82 «»",
+   "opts": [
+    "Trâm hoa lụa",
+    "Áo lụa thêu hoa nhỏ",
+    "Tất cả 3",
+    "Trâm cài 1",
+    "Y phục 2",
+    "Trang sức 0",
+    "Hoa điền 0",
+    "Mặc bộ này",
+    "Giữ đồ hôm quamặc như cũ"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Mặc bộ này": 1
+   },
+   "n": 1
+  },
+  {
+   "k": "#kg82||Tự tay điểm trangkẻ mày, đánh phấn, chấm son/Điểm trangĐoan trang: Có cơ · Kiều diễm: Khó lường · Khuynh thành: Mong manh/Để mặt mộc",
+   "screen": "#kg82 «»",
+   "opts": [
+    "Điểm trangĐoan trang: Có cơ · Kiều diễm: Khó lường · Khuynh thành: Mong manh",
+    "Tự tay điểm trangkẻ mày, đánh phấn, chấm son",
+    "Để mặt mộc"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Điểm trangĐoan trang: Có cơ · Kiều diễm: Khó lường · Khuynh thành: Mong manh": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Sân chờ|Dò hỏi thái giám về các vị chí tôn/Làm quen với tú nữ/Đứng yên giữ sức",
+   "screen": ".dlg «Sân chờ»",
+   "opts": [
+    "Làm quen với tú nữ",
+    "Dò hỏi thái giám về các vị chí tôn",
+    "Đứng yên giữ sức"
+   ],
+   "ods": [
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Làm quen với tú nữ": 2,
+    "Đứng yên giữ sức": 1,
+    "Dò hỏi thái giám về các vị chí tôn": 2
+   },
+   "n": 5
+  },
+  {
+   "k": ".kscn||‹/›",
+   "screen": ".kscn «»",
+   "opts": [
+    "‹",
+    "›"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "‹": 7,
+    "›": 10
+   },
+   "n": 17
+  },
+  {
+   "k": ".dlg|Thái hậu|Con thích bữa cơm như ở nhà, mẫu thân nấu gì con ăn nấy, ngủ khi trời tối./Con thích ngủ sớm dậy sớm, ăn đủ bữa, đó là điều con thật lòng./Con thích nhất ngồi bên Thái hậu nghe chuyện, ăn gì ngủ lúc nào cũng thấy ấm áp./Con ăn ít cũng được, ngủ giường cứng cũng quen, điều ấy con không câu nệ.",
+   "screen": ".dlg «Thái hậu»",
+   "opts": [
+    "Con thích ngủ sớm dậy sớm, ăn đủ bữa, đó là điều con thật lòng.",
+    "Con thích bữa cơm như ở nhà, mẫu thân nấu gì con ăn nấy, ngủ khi trời tối.",
+    "Con thích nhất ngồi bên Thái hậu nghe chuyện, ăn gì ngủ lúc nào cũng thấy ấm áp.",
+    "Con ăn ít cũng được, ngủ giường cứng cũng quen, điều ấy con không câu nệ."
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Con thích bữa cơm như ở nhà, mẫu thân nấu gì con ăn nấy, ngủ khi trời tối.": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Hoàng thượng|Cúi đầu chờ xét/Dâng Nấu nướng",
+   "screen": ".dlg «Hoàng thượng»",
+   "opts": [
+    "Cúi đầu chờ xét",
+    "Dâng Nấu nướng"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Dâng Nấu nướng": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Thái hậu|Thần thiếp cúi nhặt trâm, tạ lỗi với bề trên về tiếng động./Thần thiếp thưa rằng trâm lỏng do mình không cài kỹ, xin bề trên thứ lỗi./Thần thiếp xin phép thái giám cho được nhặt lại, rồi cài lên./Thần thiếp đứng yên, để trâm nằm đó cho đến khi bề trên cho phép nhặt.",
+   "screen": ".dlg «Thái hậu»",
+   "opts": [
+    "Thần thiếp cúi nhặt trâm, tạ lỗi với bề trên về tiếng động.",
+    "Thần thiếp đứng yên, để trâm nằm đó cho đến khi bề trên cho phép nhặt.",
+    "Thần thiếp xin phép thái giám cho được nhặt lại, rồi cài lên.",
+    "Thần thiếp thưa rằng trâm lỏng do mình không cài kỹ, xin bề trên thứ lỗi."
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Thần thiếp đứng yên, để trâm nằm đó cho đến khi bề trên cho phép nhặt.": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 4 khắc/Bạc380Sức100/100/Bắc sởvắng/Bắc sởvắng ngườitốn: một khắc/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Dư đồ/Giao tình/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương (có mới)/Nguy hiểm chung0/Quẻ Thượng (Mưu kế)/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng8/Số lần ân thưởng0/Tai mắt0/Thư từ/Tin báo/Tiền sảnhvắng/Tiền sảnhvắng ngườitốn: một khắc/Tài nghệ/Tâm trạngBình thản0Sắc phong:tạm hoãn/Tây sởvắng/Tây sởvắng ngườitốn: một khắc/Tư trang/Về Dư đồ/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông sở1 bóng người/‹ Dư đồDưỡng Tú viện · ta đang ở Đông sở · còn mười sáu khắc Đông sở1 bóng người",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng8",
+    "Bạc380Sức100/100",
+    "Buổi tối, còn 4 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Thượng (Mưu kế)",
+    "Tâm trạngBình thản0Sắc phong:tạm hoãn",
+    "Tin báo",
+    "‹ Dư đồDưỡng Tú viện · ta đang ở Đông sở · còn mười sáu khắc Đông sở1 bóng người",
+    "Tây sởvắng",
+    "Bắc sởvắng",
+    "Tiền sảnhvắng",
+    "Đông sở1 bóng người",
+    "Tây sởvắng ngườitốn: một khắc",
+    "Bắc sởvắng ngườitốn: một khắc",
+    "Tiền sảnhvắng ngườitốn: một khắc",
+    "Về Dư đồ",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương (có mới)",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Tài nghệ": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".dlg|Đông sở|Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức ++!/Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối, không phải chờGợi ýtới ngay b",
+   "screen": ".dlg «Đông sở»",
+   "opts": [
+    "Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức ++!",
+    "Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối, không phải chờGợi ýtới ngay b"
+   ],
+   "ods": [
+    "",
+    ""
+   ],
+   "took": {
+    "Ngồi yên chờ tới tốiTốnkhôngĐượctới ngay buổi tối, không phải chờGợi ýtới ngay b": 7,
+    "Nghỉ một látTốn1 khắcĐượcSức ++Gợi ýSức ++!": 4
+   },
+   "n": 11
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 4 khắc/Bạc380Sức100/100/Bắc sởvắng/Bắc sởvắng ngườitốn: một khắc/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Dư đồ/Giao tình/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương (có mới)/Nguy hiểm chung0/Quẻ Thượng (Mưu kế)/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng8/Số lần ân thưởng0/Tai mắt0/Thư từ/Tiền sảnhvắng/Tiền sảnhvắng ngườitốn: một khắc/Tài nghệ/Tâm trạngBình thản0Sắc phong:tạm hoãn/Tây sởvắng/Tây sởvắng ngườitốn: một khắc/Tư trang/Về Dư đồ/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông sở1 bóng người/‹ Dư đồDưỡng Tú viện · ta đang ở Đông sở · còn mười bốn khắc Đông sở1 bóng người",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng8",
+    "Bạc380Sức100/100",
+    "Buổi tối, còn 4 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Thượng (Mưu kế)",
+    "Tâm trạngBình thản0Sắc phong:tạm hoãn",
+    "‹ Dư đồDưỡng Tú viện · ta đang ở Đông sở · còn mười bốn khắc Đông sở1 bóng người",
+    "Tây sởvắng",
+    "Bắc sởvắng",
+    "Tiền sảnhvắng",
+    "Đông sở1 bóng người",
+    "Tây sởvắng ngườitốn: một khắc",
+    "Bắc sởvắng ngườitốn: một khắc",
+    "Tiền sảnhvắng ngườitốn: một khắc",
+    "Về Dư đồ",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương (có mới)",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Mục tiêu chương (có mới)": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 4 khắc/Bạc380Sức100/100/Bắc sởvắng/Bắc sởvắng ngườitốn: một khắc/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Dư đồ/Giao tình/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Quẻ Thượng (Mưu kế)/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng8/Số lần ân thưởng0/Tai mắt0/Thư từ/Tiền sảnhvắng/Tiền sảnhvắng ngườitốn: một khắc/Tài nghệ/Tâm trạngBình thản0Sắc phong:tạm hoãn/Tây sởvắng/Tây sởvắng ngườitốn: một khắc/Tư trang/Về Dư đồ/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông sở1 bóng người/‹ Dư đồDưỡng Tú viện · ta đang ở Đông sở · còn mười bốn khắc Đông sở1 bóng người",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng8",
+    "Bạc380Sức100/100",
+    "Buổi tối, còn 4 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Thượng (Mưu kế)",
+    "Tâm trạngBình thản0Sắc phong:tạm hoãn",
+    "‹ Dư đồDưỡng Tú viện · ta đang ở Đông sở · còn mười bốn khắc Đông sở1 bóng người",
+    "Tây sởvắng",
+    "Bắc sởvắng",
+    "Tiền sảnhvắng",
+    "Đông sở1 bóng người",
+    "Tây sởvắng ngườitốn: một khắc",
+    "Bắc sởvắng ngườitốn: một khắc",
+    "Tiền sảnhvắng ngườitốn: một khắc",
+    "Về Dư đồ",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Có thaiRất thấp": 1,
+    "Chí tôn · chạm để mở danh sách": 1,
+    "Xem bản thân": 1
+   },
+   "n": 3
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 4 khắc/Bạc380Sức100/100/Bắc sởvắng/Bắc sởvắng ngườitốn: một khắc/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Dư đồ/Giao tình/Hoàng thượngBình thản/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Quẻ Thượng (Mưu kế)/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng8/Số lần ân thưởng0/Tai mắt0/Thái hậuBình thảnthiện cảm -5/Thư từ/Tiền sảnhvắng/Tiền sảnhvắng ngườitốn: một khắc/Tài nghệ/Tâm trạngBình thản0Sắc phong:tạm hoãn/Tây sởvắng/Tây sởvắng ngườitốn: một khắc/Tư trang/Về Dư đồ/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông sở1 bóng người",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng8",
+    "Bạc380Sức100/100",
+    "Buổi tối, còn 4 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Thượng (Mưu kế)",
+    "Tâm trạngBình thản0Sắc phong:tạm hoãn",
+    "Tây sởvắng",
+    "Bắc sởvắng",
+    "Tiền sảnhvắng",
+    "Đông sở1 bóng người",
+    "Tây sởvắng ngườitốn: một khắc",
+    "Bắc sởvắng ngườitốn: một khắc",
+    "Tiền sảnhvắng ngườitốn: một khắc",
+    "Về Dư đồ",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hoàng thượngBình thản",
+    "Thái hậuBình thảnthiện cảm -5",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "sương đêm": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 4 khắc/Bạc380Sức100/100/Bắc sởvắng/Bắc sởvắng ngườitốn: một khắc/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Dư đồ/Giao tình/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Quẻ Thượng (Mưu kế)/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng8/Số lần ân thưởng0/Tai mắt0/Thư từ/Tiền sảnhvắng/Tiền sảnhvắng ngườitốn: một khắc/Tài nghệ/Tâm trạngBình thản0Sắc phong:tạm hoãn/Tây sởvắng/Tây sởvắng ngườitốn: một khắc/Tư trang/Về Dư đồ/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông sở1 bóng người/Đông sở1 bóng người/‹ Dư đồDưỡng Tú viện · ta đang ở Đông sở · còn mười bốn khắc Đông sở1 bóng người",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng8",
+    "Bạc380Sức100/100",
+    "Buổi tối, còn 4 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Thượng (Mưu kế)",
+    "Tâm trạngBình thản0Sắc phong:tạm hoãn",
+    "‹ Dư đồDưỡng Tú viện · ta đang ở Đông sở · còn mười bốn khắc Đông sở1 bóng người",
+    "Đông sở1 bóng người",
+    "Tây sởvắng",
+    "Bắc sởvắng",
+    "Tiền sảnhvắng",
+    "Đông sở1 bóng người",
+    "Tây sởvắng ngườitốn: một khắc",
+    "Bắc sởvắng ngườitốn: một khắc",
+    "Tiền sảnhvắng ngườitốn: một khắc",
+    "Về Dư đồ",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Thư từ": 1,
+    "Tiền sảnhvắng ngườitốn: một khắc": 1,
+    "Giao tình": 1
+   },
+   "n": 3
+  },
+  {
+   "k": "#kmrew||ThườngHộp điểm tâm/ThườngLụa Hàng Châu/ThườngNgọc bội vân như ý/ThườngTrà Long Tĩnh/ThườngTúi thơm hình quả đào",
+   "screen": "#kmrew «»",
+   "opts": [
+    "ThườngNgọc bội vân như ý",
+    "ThườngTúi thơm hình quả đào",
+    "ThườngLụa Hàng Châu",
+    "ThườngTrà Long Tĩnh",
+    "ThườngHộp điểm tâm"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "ThườngHộp điểm tâm": 1
+   },
+   "n": 1
+  },
+  {
+   "k": "#kmrew||ThườngHộp điểm tâm/ThườngLụa Hàng Châu/ThườngNgọc bội vân như ý/ThườngRượu hoa cúc/ThườngTrà Long Tĩnh/ThườngTúi thơm hình quả đào/Tinh phẩmThoa bạc song điệp/Tinh phẩmVòng ngọc khảm vàng/Tinh phẩmÁo gấm hoa mai",
+   "screen": "#kmrew «»",
+   "opts": [
+    "ThườngNgọc bội vân như ý",
+    "ThườngTúi thơm hình quả đào",
+    "ThườngLụa Hàng Châu",
+    "ThườngTrà Long Tĩnh",
+    "ThườngHộp điểm tâm",
+    "ThườngRượu hoa cúc",
+    "Tinh phẩmÁo gấm hoa mai",
+    "Tinh phẩmThoa bạc song điệp",
+    "Tinh phẩmVòng ngọc khảm vàng"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Tinh phẩmThoa bạc song điệp": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 4 khắc/Bạc380Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Cần Chính điện!2 bóng/Danh sách/Dư đồ/Giao tình/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương (có mới)/Nguy hiểm chung0/Ngọc Thanh cácNhà ta · Ta + 2 bóng · còn 4 khắc/Nội vụ, 11 bóng, chạm để xem gần/Phóng to/Quẻ Thượng (Mưu kế)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thư từ/Tin báo/Trường Môn viện1 bóng/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tâm trạngBình thản-10Sắc phong:tạm hoãn/Tây lục cung, 7 bóng, chạm để xem gần/Tư trang/Tết Nguyên đánXuân · còn 4 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Về phòng, Ngọc Thanh các/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc380Sức100/100",
+    "Buổi tối, còn 4 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Thượng (Mưu kế)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Về phòng, Ngọc Thanh các",
+    "Tin báo",
+    "Tết Nguyên đánXuân · còn 4 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Nội vụ, 11 bóng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Tây lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Cần Chính điện!2 bóng",
+    "Trường Môn viện1 bóng",
+    "Ngọc Thanh cácNhà ta · Ta + 2 bóng · còn 4 khắc",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương (có mới)",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10": 1,
+    "Ân tình (đêm)0": 1,
+    "Số lần ân thưởng0": 1,
+    "Tây lục cung, 7 bóng, chạm để xem gần": 1
+   },
+   "n": 4
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng tử sở, vắng, chạm để xem gần/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Ngự hoa viênChỉ có ta · còn 0 khắc/Nội vụ, 11 bóng, chạm để xem gần/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thư từ/Tin báo: 1 tin mới/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tâm trạngBình thản-10Sắc phong:tạm hoãn/Tây lục cung, 7 bóng, chạm để xem gần/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Tin báo: 1 tin mới",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Nội vụ, 11 bóng, chạm để xem gần",
+    "Hoàng tử sở, vắng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Tây lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Ngự hoa viênChỉ có ta · còn 0 khắc",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Danh sách": 2,
+    "Số lần ân thưởng0": 1,
+    "Nội vụ, 11 bóng, chạm để xem gần": 1,
+    "Hoàng tử sở, vắng, chạm để xem gần": 1,
+    "Lịch tháng": 1
+   },
+   "n": 6
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng tử sở, vắng, chạm để xem gần/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Ngự hoa viênChỉ có ta · còn 0 khắc/Nội vụ, 11 bóng, chạm để xem gần/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thư từ/Tin báo: 3 tin mới/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tâm trạngBình thản-10Sắc phong:tạm hoãn/Tây lục cung, 7 bóng, chạm để xem gần/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Tin báo: 3 tin mới",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Nội vụ, 11 bóng, chạm để xem gần",
+    "Hoàng tử sở, vắng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Tây lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Ngự hoa viênChỉ có ta · còn 0 khắc",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Nội vụ, 11 bóng, chạm để xem gần": 1,
+    "Cung nhân · chạm để mở danh sách": 1,
+    "Ngự hoa viênChỉ có ta · còn 0 khắc": 1
+   },
+   "n": 3
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Cung nữ thân tín tam đẳng Phương Sơ TuyếtThiện cảm 75/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng tử sở, vắng, chạm để xem gần/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Ngự hoa viênChỉ có ta · còn 0 khắc/Nội vụ, 11 bóng, chạm để xem gần/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thu ĐồngThiện cảm 54/Thư từ/Tin báo: 3 tin mới/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tâm trạngBình thản-10Sắc phong:tạm hoãn/Tây lục cung, 7 bóng, chạm để xem gần/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Tin báo: 3 tin mới",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Nội vụ, 11 bóng, chạm để xem gần",
+    "Hoàng tử sở, vắng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Tây lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Ngự hoa viênChỉ có ta · còn 0 khắc",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Cung nữ thân tín tam đẳng Phương Sơ TuyếtThiện cảm 75",
+    "Thu ĐồngThiện cảm 54",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Nội vụ, 11 bóng, chạm để xem gần": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng tử sở, vắng, chạm để xem gần/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Ngự hoa viênChỉ có ta · còn 0 khắc/Nội vụ, 11 bóng, chạm để xem gần/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thư từ/Tin báo/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tâm trạngBình thản-10Sắc phong:tạm hoãn/Tây lục cung, 7 bóng, chạm để xem gần/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Tin báo",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Nội vụ, 11 bóng, chạm để xem gần",
+    "Hoàng tử sở, vắng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Tây lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Ngự hoa viênChỉ có ta · còn 0 khắc",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Dư đồ": 1,
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10": 1,
+    "Hoàng tự": 1,
+    "Thu nhỏ": 1,
+    "Xem bản thân": 2,
+    "Chí tôn · chạm để mở danh sách": 1,
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn": 3,
+    "Mệnh truyện": 1,
+    "Bổng lộcsau 3 tuần": 1,
+    "sương đêm": 1,
+    "Thư từ": 1,
+    "Ra vào cung cấm": 1
+   },
+   "n": 15
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Nội vụ, 11 bóng, chạm để xem gần/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thư từ/Tin báo/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tâm trạngBình thản-10Sắc phong:tạm hoãn/Tây lục cung, 7 bóng, chạm để xem gần/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Tin báo",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Nội vụ, 11 bóng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Tây lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Thu nhỏ": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng tử sở, vắng, chạm để xem gần/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Nội vụ, 11 bóng, chạm để xem gần/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thư từ/Tin báo/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tâm trạngBình thản-10Sắc phong:tạm hoãn/Tây lục cung, 7 bóng, chạm để xem gần/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Tin báo",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Nội vụ, 11 bóng, chạm để xem gần",
+    "Hoàng tử sở, vắng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Tây lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Dư đồ": 2,
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn": 1,
+    "Có thaiRất thấp": 1
+   },
+   "n": 4
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng hậuHoàng hậu/Hoàng thượngBình thản/Hoàng tử sở, vắng, chạm để xem gần/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Ngự hoa viênChỉ có ta · còn 0 khắc/Nội vụ, 11 bóng, chạm để xem gần/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thái hậuBình thảnthiện cảm -11/Thư từ/Tin báo/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tâm trạngBình thản-10Sắc phong:tạm hoãn/Tây lục cung, 7 bóng, chạm để xem gần/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Tin báo",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Nội vụ, 11 bóng, chạm để xem gần",
+    "Hoàng tử sở, vắng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Tây lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Ngự hoa viênChỉ có ta · còn 0 khắc",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hoàng thượngBình thản",
+    "Thái hậuBình thảnthiện cảm -11",
+    "Hoàng hậuHoàng hậu",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Xem bản thân": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng tử sở, vắng, chạm để xem gần/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Ngự hoa viênChỉ có ta · còn 0 khắc/Nội vụ, 11 bóng, chạm để xem gần/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thư từ/Tin báo/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tây lục cung, 7 bóng, chạm để xem gần/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tin báo",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Nội vụ, 11 bóng, chạm để xem gần",
+    "Hoàng tử sở, vắng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Tây lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Ngự hoa viênChỉ có ta · còn 0 khắc",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Y phục quá giản dị · Đoan trang": 1,
+    "Xem bản thân": 2,
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10": 1,
+    "Ra vào cung cấm": 1,
+    "Danh sách": 1
+   },
+   "n": 6
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng tử sở, vắng, chạm để xem gần/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Ngự hoa viênChỉ có ta · còn 0 khắc/Nội vụ, 11 bóng, chạm để xem gần/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thư từ/Tin báo/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tây lục cung, 7 bóng, chạm để xem gần/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tin báo",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Nội vụ, 11 bóng, chạm để xem gần",
+    "Hoàng tử sở, vắng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Tây lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Ngự hoa viênChỉ có ta · còn 0 khắc",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Ty sở, 3 bóng, chạm để xem gần": 1,
+    "Danh sách": 1,
+    "Lật thẻThấp": 1,
+    "Phóng to": 1
+   },
+   "n": 4
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng tử sở, vắng, chạm để xem gần/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thư từ/Tin báo: 1 tin mới/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tâm trạngBình thản-10Sắc phong:tạm hoãn/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Tin báo: 1 tin mới",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Hoàng tử sở, vắng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Cung nhân · chạm để mở danh sách": 1,
+    "Tư trang": 1,
+    "Xem bản thân": 1,
+    "Giao tình": 1
+   },
+   "n": 4
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Cung nữ thân tín tam đẳng Phương Sơ TuyếtThiện cảm 75/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng tử sở, vắng, chạm để xem gần/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thu ĐồngThiện cảm 54/Thư từ/Tin báo: 1 tin mới/Ty sở, 3 bóng, chạm để xem gần/Tài nghệ/Tâm trạngBình thản-10Sắc phong:tạm hoãn/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0/Đông lục cung, 7 bóng, chạm để xem gần",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Tin báo: 1 tin mới",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Hoàng tử sở, vắng, chạm để xem gần",
+    "Đông lục cung, 7 bóng, chạm để xem gần",
+    "Ty sở, 3 bóng, chạm để xem gần",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Cung nữ thân tín tam đẳng Phương Sơ TuyếtThiện cảm 75",
+    "Thu ĐồngThiện cảm 54",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Hoàng tử sở, vắng, chạm để xem gần": 1
+   },
+   "n": 1
+  },
+  {
+   "k": ".mapsc||Buổi tối, còn 0 khắc/Bạc385Sức100/100/Bổng lộcsau 3 tuần/Chí tôn · chạm để mở danh sách/Cung nhân · chạm để mở danh sách/Có thaiRất thấp/Danh sách/Dư đồ/Giao tình/Hoàng tự/Hành sự/Hậu cung/Lật thẻThấp/Lịch tháng/Mệnh truyện/Mục tiêu chương/Nguy hiểm chung0/Nội vụ, 11 bóng, chạm để xem gần/Phóng to/Quẻ Trung (Giao thiệp)/Ra vào cung cấm/Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10/Số lần ân thưởng0/Tai mắt0/Thu nhỏ/Thư từ/Tin báo/Tài nghệ/Tâm trạngBình thản-10Sắc phong:tạm hoãn/Tây lục cung, 7 bóng, chạm để xem gần/Tư trang/Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón/Xem bản thân/Xét phẩmthiếu 4/Y phục quá giản dị · Đoan trang/sương đêm/Ân tình (đêm)0",
+   "screen": ".mapsc «»",
+   "opts": [
+    "Xem bản thân",
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10",
+    "Bạc385Sức100/100",
+    "Buổi tối, còn 0 khắc",
+    "Y phục quá giản dị · Đoan trang",
+    "sương đêm",
+    "Quẻ Trung (Giao thiệp)",
+    "Tâm trạngBình thản-10Sắc phong:tạm hoãn",
+    "Tin báo",
+    "Tết Nguyên đánXuân · còn 0 khắcMua bán: Nội vụ phủ · · đi gần 1 khắc, xa 2 · bón",
+    "Thu nhỏ",
+    "Phóng to",
+    "Ra vào cung cấm",
+    "Danh sách",
+    "Nội vụ, 11 bóng, chạm để xem gần",
+    "Tây lục cung, 7 bóng, chạm để xem gần",
+    "Lịch tháng",
+    "Thư từ",
+    "Mục tiêu chương",
+    "Cung nhân · chạm để mở danh sách",
+    "Chí tôn · chạm để mở danh sách",
+    "Tai mắt0",
+    "Có thaiRất thấp",
+    "Lật thẻThấp",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Xét phẩmthiếu 4",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện"
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Sắc68Tài46Tâm cơ26Đức31Danh7Sủng10": 1,
+    "Lật thẻThấp": 1,
+    "Ra vào cung cấm": 2,
+    "Tư trang": 1,
+    "Hành sự": 1,
+    "Danh sách": 1
+   },
+   "n": 7
+  }
+ ],
+ "_scrW": {
+  ".mapsc||378,537": {
+   "left": 100,
+   "n": 3
+  },
+  ".mapsc||378,550": {
+   "left": 210,
+   "n": 3
+  },
+  ".dlg|Bảng tài nghệ|444,468": {
+   "left": 177,
+   "n": 2
+  }
+ },
+ "_tsW": {
+  "ts|.kscn|": {
+   "n": 16,
+   "t": 1795910474958,
+   "last": 1795910493578
+  },
+  "ts|.kmov|": {
+   "n": 1,
+   "t": 1795910630450,
+   "last": 1795910630450
+  },
+  "ts|#kmrew|": {
+   "n": 2,
+   "t": 1795910633416,
+   "last": 1795910634441
+  },
+  "ts|#kprevov|": {
+   "n": 1,
+   "t": 1795910643085,
+   "last": 1795910643085
+  }
+ },
+ "_nhW": {
+  "nh|#kveil|": {
+   "n": 3,
+   "t0": 1795910453971
+  }
+ },
+ "_nhRel": {
+  "nh|#kveil|": 1
+ },
+ "dumps": [
+  "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/nohit-1795910296658-dump.json",
+  "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/loop-1-dump.json",
+  "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/loop-2-dump.json",
+  "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/loop-3-dump.json",
+  "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/loop-4-dump.json",
+  "/home/user/wt/out-coop1j-h/shots-coop-rt-flight2-coop1j-h-guest-k5/loop-5-dump.json"
+ ],
+ "_dress": {
+  "k": "#kg82|",
+  "put": 0,
+  "look": 0
+ },
+ "_bdCdp": {
+  "_type": "CDPSession",
+  "_guid": "cdp-session@be79f48912cf151c827959c46fb32b2c"
+ },
+ "_bdCdpP": {
+  "_type": "Page",
+  "_guid": "page@27ab816b29b11e409a4b0c168326e5e1"
+ },
+ "_mvMs": 33,
+ "_areaW": {
+  "area|.dlg|Đông sở": 3
+ },
+ "_areaT": {
+  "area|.dlg|Đông sở": 1795910579512
+ },
+ "_skipW": {
+  ".dlg|Đông sở": {
+   "n": 3,
+   "t": 1795910593015
+  }
+ },
+ "_deadRel": {
+  ".dlg|Đông sở": 3
+ }
+}

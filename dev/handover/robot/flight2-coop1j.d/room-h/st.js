@@ -1,0 +1,1 @@
+for (const f of process.argv.slice(2)) { try { const j = require(f); if (!j.R) continue; const k = Object.keys(j.R._clk || {}); console.log(f.split('/').pop(), j.at, 'buoi', j.R.buoi, 'clk', k.slice(-1).join(' '), 'nxc', (j.R.harness || {}).noExitConfirm || 0) } catch (e) {} }
