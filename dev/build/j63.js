@@ -13,7 +13,7 @@ const KA_ODDS=new RegExp("^("+KIT_ODDS_ALT+")$");
 /* "chờ N khắc" (parallel time, jptime: the khắc the person sent is away) sits in the Tốn row beside the order khắc */
 const KA_TIME=/^(?:[●○]+\s*)?(?:chờ\s+)?\d+(?:\s*[-–]\s*\d+)?\s*(khắc|việc)$/i;
 /* BAC-TON: the stats she PAYS (TỐN = exact amount, OD 26/11 ~22:02Z); KA_PAY_WIN = the VANPHONG tag of a price paid only when the deed works */
-const KA_PAY=/^(Bạc|Sức|Hồi môn)\s*[-−]\s?\d/,KA_PAY_WIN=" (khi thành)";
+const KA_PAY=/^(Bạc|Sức|Hồi môn)\s*[-−]\s?\d/,KA_PAY_WIN=" (khi\u00a0thành)";/* nbsp: the short pair never splits (OD 23/11 ~20:30Z line-break law) */
 const KA_STAT=/^(Bạc|Hồi môn|Sức|Sủng|Danh|Đức|Sắc|Tài|Tâm cơ|Tai mắt|Ân tình|Thai)\s*-\s?\d/;
 const kaPlain=h=>String(h||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 /* sentiment of one value for her: g gain, r loss, n neutral word */
