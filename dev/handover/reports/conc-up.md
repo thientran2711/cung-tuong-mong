@@ -62,3 +62,13 @@ Tests: ledger.js ALL PASS (×3); preg-rate only the pre-existing notice fail; ti
 | (LIVE Sủng 90) | 26.7 | 1.20 | 0.41 | 0.18 | 0.24 | 1.00 | 6.9 |
 Favoured (Sủng 90): first conception ≈ 16 months on average → a child in ≈ 2 years (LIVE ≈ 5+). NPC palace births 1.0 → 1.2–1.6 a year: no flood.
 Tests: ledger.js ALL PASS; preg-rate only the pre-existing LIVE notice fail; 0 page errors. Not done: Fold/iPad screenshot of the new row label (13 chars, same as «Ân tình (đêm)»).
+
+## HANDOVER (CONC-UP rolled at ≈ 28 % context, START 3 %; coordinator opens the successor)
+RV-198 FAIL on conc-up2 bcc6c8c9 (law 9 kit): kit-std-scan 18 vs LIVE 16 — «tab:go X06 b. ladder word outside the kit odds chip» from j6 `Có thai trong năm: <b>${seasonConcW()}</b>`.
+Successor TODO on review/conc-up2 (head 91595c8a, already has build_site output for bcc6c8c9):
+1. j6.js:37 — render the year word through the kit odds chip (j19 oddsChip / kitOdds; KIT_CHECKLIST.md) instead of a bare <b>; same check (law 11) for j2.js:48 Cầu tự note «(nay có thai trong năm: …)», jcycle.js:137 Ma ma notice, j64 HUD set("con",…) and jk3 row ["con","Có thai (năm)",c] — use the chip wherever the scan wants it (a Sổ ghi log line may be exempt; run the scan).
+   Easy hook: seasonConcCh(p) returns the %; pass it to the chip helper (it takes the odds number) — never print a typed word.
+2. `REPORT_ONLY=1 node dev/test/kit-std-scan.js dev/index.html <out>` Fold 755x1000 + iPad 1180x820 → back to LIVE's 16.
+3. Stills Fold 755x1000@2 + iPad 1180x820@2 of the HUD, the status rows («Có thai (năm)») and the Hành sự line — outside git (scratch), LOOK at them, send paths/CDN to RV-198.
+4. bash dev/site/build_site.sh, commit index.html + sw.js, push review/conc-up2, RV READY to RV-198 session_018GAZkBENuqkL5eSQmKsj2h + MAIN 202 session_018GAZk9MtJ86CebbFUaTBdo with the one-line for sếp (above, conc-up2 section).
+Worktree: /home/user/wt/conc-up (sparse). Bot: dev/measure/conc-bot.js (8 lives × 36 mo ≈ 7 min).
