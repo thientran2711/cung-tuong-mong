@@ -199,3 +199,57 @@ ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217; repeated by the owner 16/11 
 - The "Lượt n/30" counter from the owner's global chat preferences is ONLY a display counter here. It is NOT the rollover trigger for the Cung Tường Mộng main chat or any foreman. Never hand over because n reached 30.
 - Trigger = context (owner OD:L1217 + ceiling 16/11 08:15Z s13): at session start note your starting context as a % of the window (START_CTX; get_session context_usage.used_tokens, or your own estimate when it reads 0) in your first handover line. Roll over when context >= START_CTX % + 25 % of the window, and NEVER above 60 % of the window (hard ceiling). Then write the handover, open the next session yourself (create_session), and stop.
 - Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 25 % of the window, ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
+
+## r6 (B FIXER COOP-REBIRTH-RESYNC r6, session_01N1tNP5xWmkovHpQb6ZsWyE, depth 5, START_CTX ~5 %, 28/11 ~16:56Z–)
+PRIORITY #1 CHECK ('coop-rebirth-resync|giftin|friendSrv|byKey'): OD 1 | ledger 0 | claims 9 | main 0 (PEND.giftin j8:621 resolves by byKey → RV, rivals only) | review/* 1 (this branch) | archive 0. KIT CHECK: no UI part, no player word (the «Quà tặng» card is the existing j8 card, its face = existing pServ).
+Merged LIVE e1130869 → 06f1c98a → c2ac3711 (one test-lib conflict in dev/test/lib/coop-clear.js: main's KK76 steal-game rules ✕ kept + this branch's stealMgBusy fallback).
+
+### (a) OPEN REAL from r5 — servant-giver lost gift: ROOT + FIX (law 6c, law 1)
+- Root (RECEIVER side, not the giver): a SERVANT friend stands in her world in a consort's staff (jcoopworld placeFriend → buildFriendSrv: sid = seat id, no id, no rank), not in rivals. The gift res arrives fine (res k gift, items [tramngoc], acked → giver rq empty), resApply pushes her «Quà tặng» card mkP("giftin",{f:fp()}); j8 PEND.giftin resolves the giver by byKey → RV (rivals only) → null → the card is null → nothing shown, nothing kept = the piece left the giver («sang hảo hữu») and exists nowhere. Same for food (jpoison redirects giftin → PEND.pgin, same byKey) and the thin path (jcoopthin.js:402).
+- r4/r5 probe note: forcing only the GIVER into a servant (srvInit) does NOT reproduce (her side still sees a consort); the receiver must see a servant giver, as in a real servant start.
+- Fix (dev/build/jcoopworld.js): friendAny() = the friend wherever she stands (rivals, a consort's staff, my staff); giftFrom() wraps PEND.giftin AND PEND.pgin OUTERMOST (setTimeout 0, after every file and every other wrapper: j83, jpoison, jrcp) — when the giver key is the friend's seat and RV finds nobody, the card is built for a consort view of her seat (id = seat id, the key every co-op row already uses) with her servant face (pServ). «Nhận» keeps it; «Trả lại quà» → Nội vụ phủ kho (f.coop, unchanged); the Thái y check unchanged. Both seats (law 1): host-servant → guest and guest-servant → host.
+- Family scan (law 11): dev/measure/coop-srvfriend-scan.py [root] — every co-op receiver card that names the giver by seat key and resolves her by byKey(p.f): LIVE 3 rows (giftin ×2 pushers, pgin redirect) NOT covered → fix 0 not covered.
+- Test: coop-hang-e G1S (host servant gives) / G2S (guest servant gives): the giver becomes a cung nữ (j42 srvInit), the receiver sees him as a servant (her entry of him moved into a consort's staff via COOPW.X.buildFriendSrv), gift + giver reload at once. LIVE e1130869 and 7bf48fc5: G1S FAIL (friend 0→0, «(5) ONE piece moved» FAIL) · fix G1S PASS, G2S PASS · MUTATE (giftFrom not installed) G1S FAIL ×2 checks. The hand-made servant world is not played on to the week end (said in the log).
+- Out of scope, noted: a consort cannot target a SERVANT friend with runAct gifts (friend() null; servant staff acts «Biếu quà» carry bạc only) — a law-1 question for the design, not a lost piece.
+
+### (b) «coop-e2e red on LIVE» (MAIN 189) — the ring step 0b is NOT the piece; two other bot gaps are (test only, the ONE shared bot dev/test/lib/coop-clear.js)
+- Ring step 0b (jkring modalRing): coop-e2e prints its taps per seat → 0 in every run (s0-1, s1-1, s0-2, s1-2, s0-3, s1-3, LIVE+branch ×2). Not the cause.
+- Step 4c (NEW): a card shown as kit PLAQUES on the focus scene (jkpick kitPick .kpk-b → ✓ «Chọn» .kpk-gob; through __koptGo when lib/kopts is on the page). coop-e2e s0-3 (c2ac3711 code, old bot): a SERVANT guest's cnvScold «… quở mắng» stood as 3 plaques («Cúi đầu nhận lỗi / Khóc lóc xin tha / Cãi lại»), the bot knew only «Tiếp ▸» / m<k> → stuck at buổi 1:1, 134/157. Same shape: coop-rebirth-end r1 (guest Q4 «Việc khó xử», 29/33) → with 4c/4d 33/33.
+- Step 4d (NEW): a mini-game intro on the focus scene (.kfoc-skip «Bỏ qua — kết quả thường» beside «Sẵn sàng — bắt đầu chơi») → the player's plain-result road. LIVE run (COOP_NORING, a servant host): stuck there with Q empty, end held → 134/157.
+- Both gaps only bite when a seat is a cung nữ (servant cards) — that is why LIVE coop-e2e is red only on some starts. LIVE with LIVE's own bot (e2e-live-pure): 143/143 on a non-servant start.
+- dayq-hold-coop.js crashed at its first card on LIVE and here («__koptGo is not defined»: its clear() uses the ONE choice reader lib/kopts.js, never installed) → installs lib/kopts now.
+- oldsave-r1 needs .tmp/old.html = the LIVE build (copied from the LIVE worktree; not in git).
+
+### r6 results (local Worker :8799, ONE browser at a time; code = branch + LIVE e1130869 → 06f1c98a → c2ac3711 → 7bf48fc5 merged during the batch)
+| gate | result |
+|---|---|
+| coop-hang-e SWAP0 full (incl. G1S/G2S) | **136/136** |
+| coop-hang-e SWAP1 full | **136/136** |
+| coop-hang-e on LIVE (CTM_ROOT=LIVE): D1, K2, M1, G1S | **FAIL ×5 = proof** (D1/M1 week not merged, K2 not at tối, G1S piece lost ×2) |
+| MUTATE dateFix `return false` → D1 | FAIL ✔ |
+| MUTATE frEnded `return false` → M1 | FAIL ✔ (run 2; run 1 lost its warm-up to 6 guest ban hoa lives in a row = selection rule) |
+| MUTATE selxRm.clk branch removed → K2 | **PASS ×3** (SWAP0 ×2, SWAP1) — on the current code K2 no longer reaches that branch; the branch is not proven by any test now (kept: harmless, r4 proved it on 8a30664e). Reviewer may rule. |
+| MUTATE giftFrom off → G1S | FAIL ✔ |
+| G1S / G2S on the final merge (7bf48fc5) + save cases G1,G2,G1S,K1,R1 | 12/12 · 25/25 |
+| coop-rebirth-end | r1 29/33 (guest stuck on a plaque card = bot gap 4c) → r2 with 4c/4d **33/33** |
+| coop-e2e SWAP0 | s0-1 143/143 · s0-2 143/143 · s0-3 134/157 (plaque gap, old bot) · s0-4 **143/143** |
+| coop-e2e SWAP1 | s1-1 143/143 · s1-2 143/143 · s1-3 timeout silent in week 2 (old bot) · s1-4 silent in week 2 (killed at 60 min, no dump) · **s1-5 with a watchdog was queued — NOT DONE** |
+| coop-e2e on LIVE 7bf48fc5 | LIVE's own bot 143/143 · branch bot 142/143 (1 = 2 text fields org/imp of a newly hired servant after rejoin, coop-host-lag family, LIVE code) · branch bot SWAP1 **143/143** · COOP_NORING 134/157 (= the 4d gap, not the ring) |
+| coop-qcard | PASS 16/16 |
+| dayq-hold-coop | crashed on LIVE + here (no lib/kopts) → fixed; then 10/14 (set-up guard «reborn under the driver's set-up» = no lives() call) → fixed 206bcd1c; **re-run NOT DONE** (dayq0c/1c + LIVE) |
+| oldsave-r1 | needs .tmp/old.html (LIVE build) — copied; **re-run NOT DONE** |
+| quickcheck | **NOT DONE** (needs the final LIVE merge first + dev/site/build_site.sh built files) |
+| scan dev/measure/coop-srvfriend-scan.py | LIVE 3 uncovered → branch 0 |
+Pre-existing, not this branch: jagacts.js:40 `v.inv.some` on undefined (an NPC consort without inv; a bare guard would hide where the inventory went — owner of jagacts to root).
+A-COOP «guest rebirth → first Điện tuyển Ban hoa, no warning» (XHBV): NOT MINE (a fresh debut was played; part A covers only the replay of an ENDED life, same name).
+
+## HANDOVER (29/11 ~05:58Z, ctx 36 % ≥ START_CTX ~5 % + 25 %) — for the successor B fixer (opened by Foreman B child 7 session_01N1tNP2hq8r2CjfgdDTBETk)
+Branch review/coop-rebirth-resync **206bcd1c** (pushed) = r5 9c723336 + merges LIVE e1130869/06f1c98a/c2ac3711/7bf48fc5 + servant-gift fix (jcoopworld giftFrom/friendAny) + tests (coop-hang-e G1S/G2S, coop-srvfriend-scan.py) + shared-bot fixes (coop-clear 4c plaques / 4d mini-game intro / COOP_NORING switch; coop-e2e ring/plaque counts + 5-min watchdog; dayq-hold-coop kopts + lives(); coop-rebirth-end stuck dump). LIVE is now 6e12f22e or newer → merge first.
+TODO in order (ONE browser test at a time; `cd coop/worker && npm install && setsid nohup npx wrangler dev --local --port 8799 &` — a plain background call is killed at 30 min and breaks the running test; `python3 dev/build/assemble.py` after every build change; long chains: setsid nohup a runner script, watch a summary file):
+1. Merge newest LIVE; assemble; LIVE worktree for CTM_ROOT; `mkdir -p .tmp && cp <LIVE wt>/dev/index.html .tmp/old.html`.
+2. coop-e2e COOP_SWAP=1 ×2 (the watchdog prints both screens if a seat goes silent — s1-3/s1-4 stalled silently in week 2; root it if it repeats: game or bot), dayq-hold-coop.js <workerURL> 0 and 1 (+ once on LIVE with this branch's test files), oldsave-r1.js, coop-hang-e CASES=G1S,G2S,G1,G2 once on the final merge, then `bash dev/tools/quickcheck.sh` ALONE (it needs the sha's own build: dev/site/build_site.sh, commit index.html/sw.js).
+3. SSK «SẴN SÀNG KIỂM review/coop-rebirth-resync <full sha> (BIG co-op)» at END of FOREMAN_B_STATUS.md + send_message Foreman B; the line names: servant-gift fix (law 6c/1), test-only coop-clear 4c/4d (helps every co-op seat), ring step 0b NOT the coop-e2e red, K2 mutation not provable on the current code, room f answer (§r4), thin-D note (§r5 b), jagacts.js:40 pre-existing, A-COOP XHBV = NOT MINE.
+ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217; repeated by the owner 16/11 09:20Z — she is tired of reminding)
+- The "Lượt n/30" counter from the owner's global chat preferences is ONLY a display counter here. It is NOT the rollover trigger for the Cung Tường Mộng main chat or any foreman. Never hand over because n reached 30.
+- Trigger = context (owner OD:L1217 + ceiling 16/11 08:15Z s13): at session start note your starting context as a % of the window (START_CTX; get_session context_usage.used_tokens, or your own estimate when it reads 0) in your first handover line. Roll over when context >= START_CTX % + 25 % of the window, and NEVER above 60 % of the window (hard ceiling). Then write the handover, open the next session yourself (create_session), and stop.
+- Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 25 % of the window, ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
