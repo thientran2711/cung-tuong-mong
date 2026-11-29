@@ -766,3 +766,4 @@ RUNNING D: rv d-maid-road Bp3gfQru · rv d-giftin-like DDkUo2Rx · rv d-row8 CDa
 - (29/11 10:05Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (09:50Z WAKE, not stopped). Next re-check ~11:00Z.
 - (29/11 10:50Z) FOREMAN D c5 WAKE (ctx ~24 %) → FOR MAIN 200: LIVE **9ecf9ab0** (kpanel). No ORDER/FOR D lines. D: no LAND READY open; D-FINAL-LIVES E8T27iFj does the final-sha short life + offline check after the 12:00Z LAST PUSH (report by 14:30Z). Seats 1/12.
 - (29/11 11:04Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (10:50Z WAKE, not stopped). Next re-check ~12:00Z.
+- (29/11 11:50Z) FOREMAN D c5 WAKE (ctx ~25 %) → FOR MAIN 200: LIVE **64444069** (chain fa41179e → kpanel → khpre → Chọn sổ → reign-end warning → demote). No ORDER/FOR D lines; no D LAND READY open. D-FINAL-LIVES E8T27iFj told to take the FINAL LIVE sha after the 12:00Z LAST PUSH (short life Fold + iPad + reload + offline), report by 14:30Z. Seats 1/12.
