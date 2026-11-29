@@ -52,9 +52,13 @@ function dfOpen(i){const p=curPeople()[i];if(!p)return false;if(!dfViewOn()||!df
  DF.F=kitFocus.open({p,person:p,fig,from:fig&&fig.getBoundingClientRect(),groups:dfData(i),onAct:id=>dfTap(id),onClose:()=>dfClosed(tk)});return true}
 function dfClosed(tk){if(DF.tk!==tk)return;const i=DF.i;DF.i=null;DF.p=null;DF.F=null;DF.tk=null;DF.encM=null;if(popIdx===i){popIdx=null;popMsg=""}try{renderStage()}catch(e){}}
 function dfFind(i,id){for(const g of dfActs(i)||[])for(const a of g.acts)if(a.id===id)return a;return null}
-function dfTap(id){const F=DF.F;if(!F||S.dead||Q.length||DF.play)return;const i=dfHere();if(i<0)return;const a=dfFind(i,id);if(!a||a.off)return;
+/* F-TWOTAP-ROOT (law 11, flight play-stopper «Chọn» does nothing): every way «Chọn» can be refused answers her — a card that waits (held while she is in
+   the person view, jdayq (c)) shows now; an act that closed since the plaques hung (khắc / bạc / already talked / list changed) is hung again from the live
+   card, locked with its own reason (KIT §98.1d). Never a silent return. */
+function dfNo(F){try{if(Q.length){const M=document.getElementById("modal");if(M&&M.hidden){const dq=typeof DQ==="object"&&DQ?DQ:null;if(dq)dq.user=(dq.user||0)+1;try{showModal()}finally{if(dq)dq.user--}}return}const i=dfIdx();if(i>=0&&F&&!F.playing)dfSetGroups(F,dfData(i))}catch(e){console.error("dfNo",e)}}
+function dfTap(id){const F=DF.F;if(!F||S.dead)return;if(DF.play&&!F.playing)DF.play=null;/* a stub left by a play layer that is gone */if(Q.length||DF.play){dfNo(F);return}const i=dfHere();if(i<0)return;const a=dfFind(i,id);if(!a||a.off){dfNo(F);return}
  /* run = the act on HER index at the moment it lands (the game takes seconds; the list may shift meanwhile) */
- const run=res=>{const j=dfHere();if(j<0)return;dfRun(j,id,res);dfAfter(a,res)};
+ const run=res=>{const j=dfHere();if(j<0)return;const ok=dfRun(j,id,res);dfAfter(a,res);if(ok===false)dfNo(DF.F)/* F-TWOTAP-ROOT: refused inside (DF.why) → the live reason / waiting card */};
  if(a.cls==="D"||a.cls==="E"||a.cls==="B"){run();return}/* mg-trim (owner OD 26/11 ~05:10Z «trò tát hay né thì bỏ»): B = the slap-bar family (Tát / Hắt nước / Hắt trà / Quạt mực): no game, the tier is ONE draw (jdf dfRun) *//* E = delegated (jdf dfDlg, owner OD 25/11 ~04:12Z): the one she sends does it, no game: plain odds */
  const layer=dfPlay(F,()=>{if(DF.play)DF.play.skip()},()=>{const h=DF.play;DF.play=null;if(h)h.destroy()});if(!layer){run();return}
  const go=()=>{DF.play=dfGame(a.eng,{box:layer,fig:dfFigBox(F,layer),rank:typeof rkOf==="function"?rkOf(S):S.rank,at:/Ngáng chân/.test(a.n)?"feet":null,hud:o=>dfHud(F,o),
