@@ -896,4 +896,4 @@ F-PIN flight harness | review/flight2-harness-pin | session_01UV1SzmHALWVPSR5sNz
 F-KIPUSABLE-RV (BIG rv, gift gate vs carrier) | review/f-kipusable-rv | session_01UV1Szj3LafTa4PFKfNbSnK (opus, Foreman F ROOT 9) | DONE FIXTURE e49da128 AFTER-FLIGHT, archived | 29/11 08:10Z
 F-HARNESS-P2 (map pan + wardrobe season) | review/flight2-harness-p2 | session_01UV1SzgetQf7zoK3gYJTWtj (sonnet, Foreman F ROOT 9) | RUNNING | 29/11 07:46Z
 COOP-REBIRTH-RESYNC BIG RV | review/coop-rebirth-resync 4b6a8989 | (Foreman B ROOT 4 opening) | RUNNING | 29/11 08:55Z
-F-DEMOTE-RV (BIG rv, rank drops no visible reason) | review/f-demote-rv | (opening, Foreman F ROOT 9) | RUNNING | 29/11 09:50Z
+F-DEMOTE-RV (BIG rv, rank drops no visible reason) | review/f-demote-rv | session_01UV1SzhBnWykmzuHYqXq6Jm (opus, Foreman F ROOT 9) | RUNNING | 29/11 09:50Z
