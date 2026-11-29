@@ -62,7 +62,9 @@ function empGive(p,pct,why){return roll(pct)}
 function ag2Ch(p,w){return roll(Math.max(0,Math.min(BAL.odds.hi,w)))}/* OD 17/11 ~17:00Z / ~17:35Z: an inclination is never sure (cap BAL.odds.hi, as agCap) */
 function thGive(p,pct,why){return roll(pct)}
 function effSac(p){return cl(p.sac+wearBonus(p).sac,0,130)}
-function conceiveCh(p=S){return cl(Math.round(lotB(p,"Con cái")+10+p.sung/4+effSac(p)/8+(p.pray?15:0)+(p.fert?20:0)-(p.age>28?(p.age-28)*3:0)),2,85)}
+/* the raw conception chance; every number is BAL.conceive (jbal.js, law 4 one core; conc-up 29/11) */
+function conceiveRaw(p=S){const K=BAL.conceive;return cl(Math.round(lotB(p,"Con cái")+K.base+p.sung/K.sungD+effSac(p)/K.sacD+(p.pray?K.pray:0)+(p.fert?K.fert:0)-(p.age>K.age?(p.age-K.age)*K.ageK:0)),K.lo,K.hi)}
+function conceiveCh(p=S){return conceiveRaw(p)}
 function nightCh(p=S){if(p.preg||p.block||p.confined||p.out||p.thatS)return 0;const m=has("mesac")?BAL.art.flipX:1;
   let c=4+p.sung/4+effSac(p)/12*m+artSide(p,"vu")*m+artSide(p,"y")+(p.tablet?20:0)+mm()/2+(rkOf(p)>=7?5:0)+(typeof tqAf==="function"?tqAf(p)/10:0);
   c+=lotB(p,"Sủng")/2+((p.staff||[]).some(s=>s.role==="eunuch"&&srk(s)>=3)?4:0);c*=illNightF(p);if(has("chamchinh"))c*=.6;if(has("datinh"))c*=1.2;if(illOf(S.emp))c*=.6;return cl(Math.round(c/1.4),c>0?1:0,70)}
