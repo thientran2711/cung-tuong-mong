@@ -226,6 +226,7 @@ const SCAN = () => {
       console.log('AREA BLOCKED ' + JSON.stringify(why)); bug('harness', 'area tap would have landed on a button (it appeared under the point) — blocked: «' + g.h + '»', { screen: why.screen, why }) }
     return true };
 async function play(p) {
+  if (C.khost) { p = require('./lib/rt-khost.js').wrap(p, console.log); console.log('KHOST: host-mode adapter on (game frame #krotf, taps mapped through the rotate/scale transform)') } /* F-KHOST 29/11: ?khost=1 = the real Fold-cover path; direct mode unchanged */
   /* JOB 9 (FIXER #11, s3f: the save froze at 5,213,477 chars for ~200 buổi and nothing showed): (a) every page console «error» goes to the run log
      («PAGE CONSOLE error: …», each distinct text 3× then every 100th) and a quota error is a game bug; the game's save() swallows its own setItem error
      (j6 try/catch), so a passive observer wraps Storage.setItem — it records the failure, prints a console.error and RE-THROWS (the game's flow is unchanged). */
@@ -270,6 +271,7 @@ async function play(p) {
     if (R.harness.pinUrl) URL0 = R.harness.pinUrl;
     if (!C.noBoot) await p.goto(URL0, { waitUntil: 'load', timeout: 0 });
     await p.waitForFunction(() => typeof start === 'function' && typeof over === 'function', null, { timeout: 0 });
+    if (C.khost) await p.khost.closeTip(); /* the rotate tip swallows the first tap: close it once at boot (page coords) */
     await buildGate(p, !R.harness.build0 ? 'start' : R._bootFirst ? 'reload' : ck ? 'resume' : 'reload'); R._bootFirst = 1;
     /* first load of a NEW life on a remote / LIVE url: move to the local copy of this very build BEFORE the life starts (the save lives per origin: nothing to carry yet) */
     if (PIN && !ck && R.harness.build0 && !R.harness.pinUrl) { const u = await pinUrl(R.harness.build0.b, R.harness.build0.t); if (u) { R.harness.pinUrl = u; URL0 = u; console.log('BUILD PIN: life ' + LIFE + ' on ' + R.harness.build0.s + ' ' + R.harness.build0.b + ' served at ' + u); await p.goto(URL0, { waitUntil: 'load', timeout: 0 }); await p.waitForFunction(() => typeof start === 'function' && typeof over === 'function', null, { timeout: 0 }); await buildGate(p, 'pin') } }
@@ -1082,15 +1084,15 @@ module.exports = { Seat, EXIT_RE, ENTRY_TAP, ENTRY_LABEL_RE, ENTRY_SCREEN_RE, OD
 
 if (require.main === module) {
 const [, , URL0, OUT0, ...KV] = process.argv;
-if (!URL0 || !OUT0) { console.error('usage: node dev/test/robot-rt.js <url> <out-dir> [dev=fold|ipad] [origin=..] [road=..] [bot=..] [seed=..] [life=..] [slice=..]'); process.exit(2) }
+if (!URL0 || !OUT0) { console.error('usage: node dev/test/robot-rt.js <url> <out-dir> [dev=fold|ipad] [khost=1] [origin=..] [road=..] [bot=..] [seed=..] [life=..] [slice=..]'); process.exit(2) }
 const A = Object.fromEntries(KV.map(s => { const i = s.indexOf('='); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i + 1)] })); /* a value may hold '=' (pick=<regex>) */
 /* STATIC SELF-TEST first (robot-lint.js: node --check + undeclared names outside page code); a FAIL never starts a life (lint=0 skips) */
 if (A.lint !== '0') { const LR = require('./robot-lint.js').run(require('./robot-lint.js').DEFAULT); if (LR.warn) console.log('HARNESS LINT WARN: ' + LR.warn); if (!LR.ok) { console.error('HARNESS LINT FAIL — no life started:\n' + LR.rep.join('\n')); process.exit(2) } }
-const DEV = A.dev || 'fold', VP = DEV === 'ipad' ? { width: 1180, height: 820 } : { width: 755, height: 1000 };
+const DEV = A.dev || 'fold', VP = DEV === 'ipad' ? { width: 1180, height: 820 } : DEV === 'cover' ? { width: 452, height: 1158 } : { width: 755, height: 1000 }; /* dev=cover: Fold cover 452x1158 (narrow portrait → rotated host); pair it with khost=1 */
 const BOT = A.bot || 'sens', SEED = +A.seed || 1, LIFE = A.life || ['rt', A.origin || 'any', BOT, DEV, SEED].join('-');
 const STUCK_MS = (+A.stuckMin || 15) * 60e3, SLICE = +A.slice || 0, CP = +A.cp || 50;
 const OUT = path.resolve(OUT0), SHOTS = path.join(OUT, 'shots-' + LIFE); fs.mkdirSync(SHOTS, { recursive: true });
-const seat = Seat({ offskip: A.offskip, pick: A.pick, pin: A.pin, url: URL0, out: OUT0, dev: DEV, bot: A.bot, seed: A.seed, life: A.life, origin: A.origin, road: A.road, stuckMin: A.stuckMin, slice: A.slice, cp: A.cp, resume: A.resume === "1" });
+const seat = Seat({ offskip: A.offskip, pick: A.pick, pin: A.pin, url: URL0, out: OUT0, dev: DEV, bot: A.bot, seed: A.seed, life: A.life, origin: A.origin, road: A.road, stuckMin: A.stuckMin, slice: A.slice, cp: A.cp, resume: A.resume === "1", khost: A.khost === '1' });
 /* never replay or overwrite an ENDED life: ended ckpt stamp, or a results json whose life has a real end (override: force=1) */
 { const ckf = path.join(OUT, LIFE + '.ckpt.json'), rf = path.join(OUT, LIFE + '.json'); let why = null;
   try { if (fs.existsSync(ckf) && JSON.parse(fs.readFileSync(ckf, 'utf8')).ended) why = 'checkpoint stamped ENDED' } catch (e) {}
