@@ -2406,6 +2406,14 @@ BAL.j7c={on:true,share:1,rest:12,loose:true,  /* loose: no one fits a role's n�
  fx:{s:{sung:2,danh:2,bac:20,suc:5,mat:2,th:2,hh:2,duc:2,maid:3,rel:4,proof:1},
      m:{sung:4,danh:4,bac:40,suc:10,mat:4,th:4,hh:4,duc:4,maid:6,rel:8,proof:1},
      l:{sung:6,danh:6,bac:60,suc:15,mat:6,th:6,hh:6,duc:6,maid:9,rel:12,proof:2}}};
+/* SIDE-LINE DIALOGUE SCENES (jdlgs.js, owner OD 24/11 ~10:05Z): on = scenes play before side-line cards; min/max = lines per scene (owner: few lines, each full of meaning);
+   maxCh = characters per line (the box never scrolls); intro = ms the place painting shows clear; per device: fh = figure height / layer, lx/rx = figure centres
+   (speaker left, her right), boxH/boxW = the one speech box (bottom, centred, lying over the figures). LAW 4: jdlgs types no number of its own. */
+BAL.dlgs={on:true,min:3,max:8,maxCh:170,intro:600,
+ /* F4 watchdog (jdlgsPlay): tick = ms between checks that the scene layer is still on the page; close = ms after the last line before the scene is dropped
+    if its fade-out (kitScene.close, ~0.7 s) never called back — DLGS.playing is never left on (a stuck flag hides every later card) */
+ wd:{tick:400,close:2500},
+ fold:{fh:.86,lx:.25,rx:.75,boxH:.27,boxW:.94},ipad:{fh:.92,lx:.22,rx:.78,boxH:.30,boxW:.70}};
 /* jscent (review/scent, PARKING #10 HƯƠNG RIÊNG, owner 20/11 ~06:35Z): every number of the signature scent (law 4).
    list: the four scents (key → name, the monthly gain while she burns it; equal value, law 2: one stat each at the huongtram ratio Đức 1 ≈ Sức 5).
    pr: one box of that incense (all equal); npcStock: boxes an NPC brings from home [min,max]; keep: bạc an NPC keeps after a restock buy.
@@ -2706,3 +2714,17 @@ for(const c in BAL.charge.C)Object.defineProperty(BAL.charge.C[c],"need",{config
 BAL.ghetHit={frame:10,retort:20,poetWin:10,giftFail:20,tell:30,cookFail:10,side:15,warn:20,favour:1};
 /* D3 (owner 26/11 ~01:25Z, jctn): first place in ANY contest kind ⇒ the winner (her, an NPC, the co-op friend: two-way) also serves that night; on = the rule; rewards and lật thẻ odds unchanged */
 BAL.ctn={on:true,waitMs:1500/* her night card waits this long for the contest's own result (toast / podium) before it shows anyway */};
+
+/* D-FAMILY-GIFT (OD 26/11 (c), expert table dev/handover/reports/d-family-gift.md §EXPERT): gifts / silver she (or an NPC consort) sends to her OWN family
+   through a eunuch and the palace gate (jfamg). Tiers Nhẹ · Vừa · Nặng (law 2): k = khắc; fee = Bạc to the eunuch who carries it; Nhẹ = a little thing she
+   makes herself (Sức suc, item k "khantay", no gate check); Vừa / Nặng = a chest piece of value v[0]..v[1] OR Bạc bac; o = gate odds base (+ (Tâm cơ − tcMid) × tcK);
+   af = the family person's liking; duc / danh on success; lost* = loss when the gate stops it (the piece goes to the Nội vụ phủ store, jil «conf»).
+   wait = months until the family answers; cd = months between two parcels; nang.up = extra home money (BAL.home) for nang.m months; orig = origins whose family
+   at home is a real person (td: family executed; nc/bd/pf: abroad; cnv: servant road — none). npc.p = monthly odds an NPC consort sends home, npc.nang = share of Nặng, npc.item = share sending a chest piece (vs Bạc) when she has one,
+   npc.dad = her house standing (p.dad) by tier on success; keep = rows kept in the Thư nhà list. */
+BAL.gift=BAL.gift||{};
+BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","muoi","cn","ch","thd"],
+ nhe:{suc:8,item:"khantay",af:3,duc:1},
+ vua:{v:[15,59],bac:30,o:72,af:6,duc:1,danh:1,lostDanh:2},
+ nang:{v:[60,9999],bac:90,o:60,af:12,duc:2,danh:3,lostDanh:3,lostDuc:1,up:20,m:3},/* BIG rv (law 2): Nặng must clearly out-gain Vừa — at base odds the expected liking / Đức / Danh of Nặng (7.2 / 0.8 / 0.6) beat Vừa (4.3 / 0.7 / 0.2); was o 50, af 10, danh 2, lost 4 / 2, up 10 = Nặng worse than Vừa in expected Danh and Đức for 60 more Bạc */
+ npc:{p:6,nang:30,item:50,dad:[0,2,4]}};

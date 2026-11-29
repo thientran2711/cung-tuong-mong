@@ -7,7 +7,7 @@
    (nrEnd) · B2 side arc · B3 j72 việc nhờ ok / fail · B4 j70 mưu hại roles · B5 j71 lập công + hush money · F1–F5 = FIX r1 (E56r FAIL 1–5: a title per road CHAPTER + premise, NPC nrEnd the same; per j72 CHAIN; mưu hại names per METHOD GROUP; every bad lập công way; how texts) · C old save (no rep / dh) loads, syncs, panel opens ·
    D co-op: NPC rules only on the host seat, a friend entry (p.coop) gets no effect, her seat still earns · E UI: Danh hiệu panel lists the held titles in their
    groups with the two-tone plates, the reputation info card says «Mất khi», 0 page errors. Exit 1 on any failure. */
-const {chromium}=require('playwright');const fs=require('fs');const [,,URL,OUT]=process.argv;if(OUT)fs.mkdirSync(OUT,{recursive:true});
+const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const fs=require('fs');const [,,URL,OUT]=process.argv;if(OUT)fs.mkdirSync(OUT,{recursive:true});
 const sleep=t=>new Promise(r=>setTimeout(r,t));
 /* E-T2FLAKE: viewport from env VP (default Fold 755x1000; iPad: VP=1180x820); every wait is on the REAL condition with a bounded timeout and a clear message (no fixed sleeps). */
 const [VW,VH]=(process.env.VP||'755x1000').split('x').map(Number);
