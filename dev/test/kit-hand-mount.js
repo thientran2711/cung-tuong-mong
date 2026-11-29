@@ -37,11 +37,17 @@ const {chromium}=require('playwright');const path=require('path');const SRC=path
   chk(wh+' tap elsewhere puts back',s2.up===0&&!s2.pk.length,s2);
   await tap('#khmtest button[data-khid=c3]');await p.waitForTimeout(500);await tap('#khmtest .khconf>.khok');await p.waitForTimeout(700);const s3=await p.evaluate(()=>window.__pk.slice());
   chk(wh+' «Chọn» = choose → onPick once',s3.length===1&&s3[0]==='c3',s3);
+  /* KK86 TWO-TAP (owner 29/11 17:57Z): a 2nd real tap on the SAME lifted card chooses; a real tap on the enlarged card chooses */
+  await p.evaluate(()=>{__mount(4)});await p.waitForTimeout(1300);await p.evaluate(()=>{window.__pk=[]});await tap('#khmtest button[data-khid=c1]');await p.waitForTimeout(600);await tap('#khmtest button[data-khid=c1]');await p.waitForTimeout(700);
+  {const q=await p.evaluate(()=>window.__pk.slice());chk(wh+' KK86 2nd real tap on the same card → onPick once',q.length===1&&q[0]==='c1',q)}
+  await p.evaluate(()=>{__mount(4)});await p.waitForTimeout(1300);await p.evaluate(()=>{window.__pk=[]});await tap('#khmtest button[data-khid=c3]');await p.waitForTimeout(600);await tap('#khmtest .khplate.khbig:not([hidden]) .khbi');await p.waitForTimeout(700);
+  {const q=await p.evaluate(()=>window.__pk.slice());chk(wh+' KK86 real tap on the enlarged card → onPick once',q.length===1&&q[0]==='c3',q)}
   await p.evaluate(()=>{__mount(4)});await p.waitForTimeout(1300);const s4=await p.evaluate(()=>{document.querySelector('#khmtest button[data-khid=c0]').click();return window.__pk.slice()});
   chk(wh+' robot click (detail 0) → onPick at once',s4.length===1&&s4[0]==='c0',s4);
   await p.evaluate(()=>{window.__pk=[];document.getElementById('khmtest').scrollIntoView({block:'center'})});await tap('#khmtest button[data-khid=c2]');await p.waitForTimeout(500);
   const s5=await p.evaluate(()=>{const c=document.querySelector('#khmtest .khconf:not([hidden])');return {up:!!document.querySelector('#khmtest button.klift[data-khid=c2]'),ok:c?!c.querySelector('.khok').hidden:null,x:!!c,pk:window.__pk.slice()}});
   chk(wh+' locked card enlarges with no «Chọn», never picks',s5.up&&!s5.x&&!s5.pk.length,s5);
+  await tap('#khmtest button[data-khid=c2]');await p.waitForTimeout(500);await tap('#khmtest .khplate.khbig:not([hidden]) .khbi');await p.waitForTimeout(500);{const q=await p.evaluate(()=>window.__pk.slice());chk(wh+' KK86 locked: a 2nd tap (card / enlarged card) never picks',!q.length,q)}
   await p.mouse.click(5,Math.round(H*.5));await p.waitForTimeout(400);const s6=await p.evaluate(()=>document.querySelectorAll('#khmtest button.klift').length);
   chk(wh+' tap outside the host puts the card back',s6===0,s6);
   const s7=await p.evaluate(()=>{__H.destroy();return !document.querySelector('#khmtest .khost')});chk(wh+' destroy removes the host',s7,s7);

@@ -12,7 +12,7 @@
 (function(){try{
 const KIT_FOC=window.KIT_FOC=window.KIT_FOC||{
  veilMs:360,walkMs:700,tabsAt:600,tabsMs:200,fanMs:220,fanStagger:40,foldOpenMs:120,foldCloseMs:160,closeMs:600,veilOutMs:300,fadeMs:150,reactMs:1600,sayRiseMs:220,
- col:{kv1:236,kv2:300},colMin:{kv1:150,kv2:170},slimW:{kv1:190,kv2:210},btnH:{kv1:64,kv2:72},pic:{kv1:56,kv2:64},floorPad:{kv1:64,kv2:56},tabH:34,tabGap:8,headGap:8,colGap:12,
+ col:{kv1:236,kv2:300},colMin:{kv1:150,kv2:170},slimW:{kv1:190,kv2:210},btnH:{kv1:64,kv2:72},pic:{kv1:56,kv2:64},floorPad:{kv1:64,kv2:56},tabH:34,tabGap:8,headGap:8,colGap:12,plateGap:3 /* KK84: feet → name plate, = the stage tag gap (j59 floor+3) */,plateFloor:4 /* KK84: plate bottom ≥ this many px above the layer bottom (tab bar) */,
  motion:null /* test hook: true = ignore reduced motion */,
  idle:{breath:[3.6,4.4],breathKid:[2.8,3.2],sway:[7,9],turnEvery:[9000,15000],turnGapMs:4000,turnMs:1200,sayMs:3500,sayFadeMs:300,sayMax:22}};
 const kv=()=>document.documentElement.classList.contains("kv2")?"kv2":"kv1";
@@ -65,6 +65,11 @@ function layout(F){const K=KIT_FOC,A=F.A,m=F.m,v=F.body||{t:.02,b:.99,ar:.42,ht:
  const half=Math.max(Z.cw,iw*Math.max(.3,(v.r||1)-(v.l||0)))/2,minRoom=200;/* both button columns need room: the spot only moves when a column would drop under minRoom (edge person) */
  /* KK60 (G1 BIG #21, law 11): when the screen cannot give BOTH sides minRoom (wide figure on Fold), the figure centres instead of the right clamp winning and pushing the left column off-screen */
  if(A.w-2*(half+K.colGap+4)<2*minRoom)cx=A.w/2;else{if(cx-half-K.colGap-4<minRoom)cx=minRoom+half+K.colGap+4;if(A.w-cx-half-K.colGap-4<minRoom)cx=A.w-minRoom-half-K.colGap-4}
+ /* KK84 K-FOC-PLATE (OWNER 29/11 ~17:48Z «Lỗi tên dưới chân kìa», laws 10 + 11): the name plate under the feet (title plate + rank + name) is measured and sits WHOLE
+    inside the focus layer, above the tab bar: plate top = feet + plateGap (the stage tag's own gap); when the layer has no room under the feet the PLATE rises
+    over the hem by the missing px (§92.5: figure size + feet line never move; never the plate cut, never over the bar). Plate width = its one-line width
+    (max-content, ≤ layer − 8 px), kept inside the layer sideways; never squeezed into a narrow pill. */
+ const pW=F.plate.offsetWidth||F.plateW||0,pH=F.plate.offsetHeight||F.plateH||0;if(pH){F.plateW=pW;F.plateH=pH}
  const ht=(typeof kitFigTop==="function"?kitFigTop(v):v.t);const need=K.tabH+K.headGap+44;let head=top+ht*ih;if(head<need){top+=need-head;floor+=need-head;head=need}
  F.geo={cx,floor,ih,iw,top,head,cw:Z.cw,H:ih*(v.b-v.t)};
  const s=F.img.style;s.left=(cx-iw/2)+"px";s.top=top+"px";s.width=iw+"px";s.height=ih+"px";
@@ -74,7 +79,7 @@ function layout(F){const K=KIT_FOC,A=F.A,m=F.m,v=F.body||{t:.02,b:.99,ar:.42,ht:
  const cMax=Math.floor(A.w/2-4-K.colGap/2);
  for(const [side,c] of [["l",F.cl],["r",F.cr]]){const room=side==="l"?availL:availR,cw=Math.min(K.col[m],cMax,Math.max(K.colMin[m],room)),cs=c.style;cs.width=cw+"px";c.classList.toggle("kfoc-slim",cw<K.slimW[m])/* narrow column: no act picture, the name + price get the room (as kpk-slim; a price is never cut) */;cs.top=Math.max(0,head+4)+"px";cs.height=Math.max(60,floor-head-4)+"px";
   if(side==="l")cs.left=Math.max(4,cx-half-K.colGap-cw)+"px";else cs.left=Math.min(A.w-4-cw,cx+half+K.colGap)+"px"}
- F.plate.style.top=(floor+6)+"px";F.plate.style.left=cx+"px";
+ {const pt=Math.min(floor+K.plateGap,A.h-K.plateFloor-pH),half2=Math.min(pW,A.w-8)/2;F.plate.style.top=Math.max(0,pt)+"px";F.plate.style.left=Math.max(4+half2,Math.min(A.w-4-half2,cx))+"px"}
  const pl=F.q(".kfoc-play").style;pl.left=Math.max(0,cx-iw/2-40)+"px";pl.width=(iw+80)+"px";pl.top=top+"px";pl.height=ih+"px";
  el_btn(F);if(F.cur)clampMark(F)}
 function el_btn(F){const h=KIT_FOC.btnH[F.m],p=KIT_FOC.pic[F.m];F.el.style.setProperty("--kfh",h+"px");F.el.style.setProperty("--kfp",p+"px")}
@@ -213,8 +218,9 @@ html.kfoc-playing #kfxcv,html.kfoc-playing .kfx-fl,html.kfoc-playing .kfxk,html.
 .kfoc-skipw{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6}.kfoc-skipw .kfoc-skip{width:auto;min-width:150px;max-width:280px;padding:4px 18px;justify-content:center;text-align:center;background:#fff3c4}
 .kfoc-b .kfoc-i{position:absolute;top:-6px;right:-4px}
 .kfoc-b.kfoc-off{filter:grayscale(.85);opacity:.78}
-.kfoc-plate{position:absolute;transform:translateX(-50%);z-index:2;pointer-events:none;text-align:center}
-.kfoc-tag{display:inline-block;width:max-content;max-width:90vw;text-align:center}
+.kfoc-plate{position:absolute;transform:translateX(-50%);z-index:2;pointer-events:none;text-align:center;width:max-content;max-width:calc(100% - 8px)}
+.kfoc-tag{display:inline-block;width:max-content;max-width:100%;text-align:center}
+.kfoc-tag .kdh{display:flex;width:max-content;max-width:100%;margin:0 auto 2px}
 .kfoc-tag .j59t{display:block;font-size:.66rem;line-height:1.15;font-weight:600;color:var(--ink,#3a2418);background:color-mix(in srgb,var(--tc,#5a6878) 22%,#fffaf0);box-shadow:inset 3px 0 0 var(--tc,#5a6878);border-radius:6px;padding:0 4px 0 7px;margin:0 -2px 1px}
 .kfoc-tag .j59n{display:block;line-height:1.2;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .kfoc-play{position:absolute;z-index:4}
