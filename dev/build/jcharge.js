@@ -225,7 +225,7 @@ function chTrinhO(a,t,q){const B=chB().trinh,c=chReady(a,t);return B.base+aff(q,
   try{evA(a,t,-n,c);
    if(aRoll(o,a)){econPayWin(a,"accuse",t,0);const r=`${NMc(a)} tố giác ${NM(t)} tội ${chName(c).toLowerCase()} trước ${judgeName(t)}: <span class="${t===S?"r":"g"}">thành</span>. `;ap(a,{danh:BAL.eff.j8.accuseDanh});if(empGive(a,BAL.tw.accBestow,"accuse"))bestow(a,"accuse");if(rkOf(t)>=7)a.seatBan=S.turn+12;chPunish(t,c,"bị tố giác, chứng cứ rành rành",a);return r}
    /* PUNISH-TIER PHẢN TỌA (OD 26/11 ~19:50Z): the failed accuser bears the weight of the charge she brought (was: + phạm thượng only on the Hoàng hậu) */
-   ap(a,{danh:BAL.eff.j8.accuseFailDanh});relAdd(a,t,BAL.eff.j8.f_6);chBack(a,t,c,n);return `${NMc(a)} tố giác ${NM(t)} tội ${chName(c).toLowerCase()} không thành; chứng cứ bị hủy. `}
+   chFailAp(a);relAdd(a,t,BAL.eff.j8.f_6);chBack(a,t,c,n);return `${NMc(a)} tố giác ${NM(t)} tội ${chName(c).toLowerCase()} không thành; chứng cứ bị hủy. `}
   finally{CHX=px}}})();
 /* Hoàng hậu «Xử tội» (j8 judge, hers and an NPC queen's): by the full charge */
 (function(){const j0=judge;judge=function(q,p){const c=chReady(q,p);if(!c)return j0.apply(this,arguments);const n=chHave(q,p,c);const px=CHX;CHX={a:q,t:p,c,n};
@@ -280,10 +280,13 @@ function chUse(k,a,t){const f=CH_USE[k];if(!f||!a||!t||a===t)return null;let c=n
 function chUseTxt(k,a,t){const u=chUse(k,a,t);return u?`Chứng cứ ${balSg(-u.n)} (tội ${chName(u.c).toLowerCase()}, ${chTierN(t,u.c)})`:null}
 /* PUNISH-TIER: what a failed Tố giác of t costs her (the same as the act: base Danh + PHẢN TỌA of the ready charge) */
 function chFailDanh(){return BAL.eff.j8.accuseFailDanh}
+/* act-card3 (OD 29/11 ~20:31Z «false accusation → Đức/Danh loss», law 3/4): ONE cost of a failed accusation on EVERY road (Tố giác accuse, Trình Hoàng hậu trinhhh, a judge's «Bác chứng cứ»), for her and every NPC (law 1); the plaque's Mất line = chFailTxt (never «… 0») */
+function chFailAp(a){if(!a)return;ap(a,{danh:BAL.eff.j8.accuseFailDanh});const d=BAL.actDuc.accuse;if(typeof ducAdd==="function")ducAdd(a,-d,"tố giác không thành");else ap(a,{duc:-d})}
+function chFailTxt(){return `Đức ${balSg(-BAL.actDuc.accuse)}, Danh ${balSg(BAL.eff.j8.accuseFailDanh)}`}
 function chFailPun(t,a){a=a||S;const c=t?chReady(a,t):null;return c?chBackTxt(a,t,c):""}
 function chWinTxt(k,a,t,W){const u=chUse(k,a,t);return u?`${W||NM(t)} ${chPunTxt(t,u.c)}`:null}
 (function(){if(typeof AOUT!=="object")return;for(const k of ["accuse","tocao"]){const d=Object.getOwnPropertyDescriptor(AOUT,k);const base=()=>d?(d.get?d.get.call(AOUT):d.value):null;
- try{Object.defineProperty(AOUT,k,{configurable:true,enumerable:true,get(){const b=base()||["",""];const t=typeof J78==="object"&&J78.cardV;const w=t?chWinTxt(k,S,t,j78who(t)):null;/* E-GAIN3b law 3: the target's punishment is HER gain (explicit green, kit KP12 — the kit reads «bị giáng / cấm túc» as red) + her real Danh (accuse: j8 accuseDanh; tocao: j30 f danhTocao) */const f=k==="accuse"&&t?`Danh ${balSg(chFailDanh())}, thù ${balSg(BAL.eff.j8.f_6)}, chứng cứ bị hủy${chFailPun(t)?"; "+chFailPun(t):""}`:b[1];const dn=k==="accuse"?BAL.eff.j8.accuseDanh:BAL.eff.j30.danhTocao;const w0=w||(k==="tocao"&&!(b[0])?"nàng chịu phạt theo tội ấy":"");return w0?[`<span class="g">${w0}</span>; Danh ${balSg(dn)}`,f]:[b[0],f]}})}catch(e){}}})();
+ try{Object.defineProperty(AOUT,k,{configurable:true,enumerable:true,get(){const b=base()||["",""];const t=typeof J78==="object"&&J78.cardV;const w=t?chWinTxt(k,S,t,j78who(t)):null;/* E-GAIN3b law 3: the target's punishment is HER gain (explicit green, kit KP12 — the kit reads «bị giáng / cấm túc» as red) + her real Danh (accuse: j8 accuseDanh; tocao: j30 f danhTocao) */const f=k==="accuse"&&t?`${chFailTxt()}, thù ${balSg(BAL.eff.j8.f_6)}, chứng cứ bị hủy${chFailPun(t)?"; "+chFailPun(t):""}`:b[1];const dn=k==="accuse"?BAL.eff.j8.accuseDanh:BAL.eff.j30.danhTocao;const w0=w||(k==="tocao"&&!(b[0])?"nàng chịu phạt theo tội ấy":"");return w0?[`<span class="g">${w0}</span>; Danh ${balSg(dn)}`,f]:[b[0],f]}})}catch(e){}}})();
 /* split-merge B1/B3/P6 (owner 26/11 ~21:00Z «hạn chế tách 1 việc», 27/11 ~00:46Z one matter = one road, ~01:00Z general button + specific true result):
    ONE «Tố giác» (ACT accuse) for her and every NPC (law 1). The charge = the full one the pieces + witnesses make (chReady); the listener = the highest one who
    can judge it: a Hoàng hậu above the accused (the «Trình Hoàng hậu» road: her odds, her verdict card jrcv), else Hoàng thượng (the accuse road). «Tố tội thật»,

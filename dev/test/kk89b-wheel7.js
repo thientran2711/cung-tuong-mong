@@ -45,6 +45,11 @@ const FAIL=[];const chk=(tag,n,ok,d)=>{console.log(`${tag} ${ok?'ok  ':'FAIL'} $
   chk(tag,`crowd of > ${want} people seeded`,n12>want,n12);chk(tag,'plan(> cap) = vòng nhóm',plan==='group',plan);
   await p.evaluate(()=>kitRing.open({mode:'person'}));await w(2500);
   r=await ringInfo();chk(tag,'P2 crowd > cap → vòng nhóm (group mode, «Từng người» hidden, each slot ≤ cap, groups ≤ cap, everyone on it)',!!r&&r.mode==='group'&&!r.tabsShown&&r.maxSlot<=want&&r.slots<=want&&r.n===n12,r);await shot('P2-group');
+  /* act-card3 (RV-208 FAIL 3): every group slot, turned to the front, keeps its figures' name plates inside the layer (Fold slot of 7 ran off both edges) */
+  {const out=[];const ns=(await ringInfo()).slots;for(let k=0;k<ns;k++){await p.evaluate(k=>kitRing.turnTo(k),k);await w(900);
+    out.push(await p.evaluate(()=>{const R=kitRing.cur;const s=R.slots[kitRing.front()];if(!s)return null;const W=R.L.getBoundingClientRect();const T=[...s.querySelectorAll(':scope>.kring-tg')].map(e=>e.getBoundingClientRect());
+     return {m:s.__g.members.length,off:T.filter(r=>r.left<W.left-1||r.right>W.right+1).length}}))}
+   chk(tag,'P2b every group slot in front: its name plates inside the layer (no plate off an edge)',out.every(x=>x&&x.off===0),out)}
   /* the «Từng người» switch is refused too */
   await p.evaluate(()=>kitRing.setMode('person'));await w(600);r=await ringInfo();chk(tag,'P2 setMode(person) refused',!!r&&r.mode==='group',r&&r.mode);
   /* P3: a stage figure tap in that crowd (real tap on a #tokens figure) → vòng nhóm */
