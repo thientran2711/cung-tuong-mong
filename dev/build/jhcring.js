@@ -44,14 +44,14 @@ function hcOpen(){if(HCR.busy||!hcCan()||kitRing.cur)return;const G=(window.__kr
  Promise.resolve(kitRing.open({people,at,tabs:hcTabs(),
   acts:x=>{const A=hcActs(x);(Array.isArray(A)?A:[]).forEach(a=>{if(a&&a.html)route[x.i+":"+a.id]=a.html});return A},
   onPick:(i,id,p)=>{try{if(typeof PG!=="undefined")PG[key]=i}catch(e){}
-   if(/^d:/.test(id)){const k=hcHere(p);if(k>=0){try{dfRun(k,id.slice(2))}catch(e){console.error("hcRing act",e)}}setTimeout(hcAfter,60);return}
-   const src=route[i+":"+id];if(src)hcRunRoute(src);setTimeout(hcAfter,60)},
+   if(/^d:/.test(id)){const k=hcHere(p);if(k>=0){try{dfRun(k,id.slice(2))}catch(e){console.error("hcRing act",e)}}setTimeout(hcAfter,400);return}
+   const src=route[i+":"+id];if(src)hcRunRoute(src);setTimeout(hcAfter,400)},
   onClose:()=>{HCR.off[key]=1;try{render()}catch(e){}}})).then(R=>{HCR.busy=0;if(R)R.hc=key}).catch(e=>{HCR.busy=0;console.error("hcRing open",e)})}
 /* after every render: on a Hậu cung group tab → its ring; leaving the Hậu cung tabs → the ring this file opened closes, the «card view» choice resets */
 function hcAfter(){try{if(typeof tab==="undefined")return;if(!HCR.keys.includes(tab)){HCR.off={};const R=kitRing.cur;if(R&&R.hc)kitRing.close(true);return}
  const R=kitRing.cur;if(R&&R.hc&&R.hc!==tab)kitRing.close(true);if(!kitRing.cur)setTimeout(hcOpen,0)}catch(e){console.error("hcRing after",e)}}
 HCR.open=hcOpen;HCR.after=hcAfter;HCR.acts=hcActs;HCR.here=hcHere;
 if(typeof render==="function"){const r0=render;render=window.render=function(){const x=r0.apply(this,arguments);hcAfter();return x}}
-/* the ring holds only while no frame is up: a frame (Q / #modal) closes nothing (the ring stays under it); a frame ending re-checks */
-{const M=()=>document.getElementById("modal");const w=()=>{const m=M();if(!m)return setTimeout(w,500);new MutationObserver(()=>{if(m.hidden)setTimeout(hcAfter,120)}).observe(m,{attributes:true,attributeFilter:["hidden"]})};w()}
+/* the ring holds only while no frame is up: a frame (Q / #modal) opening closes the Hậu cung ring (never a ring over a frame); the frame ending re-checks */
+{const M=()=>document.getElementById("modal");const w=()=>{const m=M();if(!m)return setTimeout(w,500);new MutationObserver(()=>{try{if(m.hidden)setTimeout(hcAfter,120);else if(kitRing.cur&&kitRing.cur.hc&&!m.classList.contains("kring-held"))kitRing.close(true)}catch(e){}}).observe(m,{attributes:true,attributeFilter:["hidden"]})};w()}
 })();
