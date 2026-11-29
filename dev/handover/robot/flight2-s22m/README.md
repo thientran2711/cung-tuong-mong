@@ -2,3 +2,6 @@
 FLIGHT BUILD 64444069, HOST cover, harness 2e01affc. .dlg «Lễ Phật đản» (class `dlg kpsc kpanel kdreach`): option buttons at y=1292/1432/1572 (frame 1180x820) = below the screen, hit:false; robot unstick lvl 3 recovered. Shot not in git (owner rule). See MAIN_STATUS «FOR MAIN 200 PLAYSTOP (s22 #3)».
 
 nohit-le-phat-dan-dump-full.json = the full dump incl. `ls` (localStorage with the save `hclh-save-v2-1` at the failing moment, y1 t1 b3, Yến Phù Dung). Reload recipe used: new Playwright context 452x1158 hasTouch isMobile, addInitScript sets every `ls` key into localStorage, goto <flight build>/?khost=1, close rotate tip, tap «Chơi một mình» → «Tiếp tục». Result: «Chuyện trong cung» (not «Lễ Phật đản»), i.e. the save is from before the dialog opened.
+
+## 2nd no-way-out on the flight build: .dlg «Nghỉ ngơi» (13:08Z, y2 t19 b2, Yến Phù Dung rank 1, age 20)
+nohit-nghi-ngoi-2-dump-min.json / -full.json (full has `ls` incl. the save). Class `dlg kpsc kipdlg kpanel`; both option buttons (`opt ka kart kopt khideout kodw`, y=879 / 1019, hit:false) exist but carry `khideout` (cards not dealt); only exit was the harness reload (trace 4387–4394 «chơi một mình» → «tiếp tục»). The same «Nghỉ ngơi» dialog was passed with real taps on earlier opens in this life (b9–16 and b~141) → intermittent. 2 no-way-outs / 246 buổi on 64444069 host cover.
