@@ -4,7 +4,8 @@
 | FS4-speed-1 | 1008913919 | accaaef0 / f4933e96831b | Ban hoa (day 1, unplayed trial board «huong» raw 0.00) | 20 | 1 | 84 | INVALID (C15 ruling a) |
 | FS4-speed-2 | 893286551 | accaaef0 / f4933e96831b (pin, resumed 2x) | Hồng nhan bạc mệnh | 23 | 782 | 4265 | VALID |
 | FS4-speed-3 | 890422752 | 52463f6e / 7a717178dfed | Ban hoa (day 1, straight after debut «Hoàng thượng» dialog: Cúi đầu chờ xét / Dâng Cầm, no board played) | 20 | 1 | 222 | INVALID (ruling a) |
-| FS4-speed-4 | 307519312 | 52463f6e / 7a717178dfed (pin) | RUNNING at roll: b~950 year 7 rank 1, dead 0 stuck 0, 6 harness-class flags | | | | resume from FS4-speed-4.ckpt.json |
+| FS4-speed-4 | 307519312 | 52463f6e / 7a717178dfed (pin) | not resumed by E-FS4b (old harness + old build) | | ~950 | | INCOMPLETE |
+| FS4-speed-5 | 1442211035 | 695be59a02cd / dfd1383b+ (LIVE, auto-pin exit 2 = no pin), harness e0cad544 | RUNNING; RT_TEST_RELOAD=40 PASS; PLAYSTOP kpanel «Đại trai đàn cầu phúc» b~310 y3 | | | | running |
 BANHOA-KEEP4 repro (family c): speed lives 1 and 3 above, 2 of 3 die on day 1 with «Ban hoa».
 PLAYSTOP filed: «Cung nữ bị ức hiếp» buttons absent ~60 s (FS4-speed-2, y3 b295, owner DLG-CLIP).
 Harness-only: SAVE STALE every 50 buổi (stored clock unreadable), kipgo gift grid off-screen (KK78).
@@ -16,3 +17,8 @@ Harness-only: SAVE STALE every 50 buổi (stored clock unreadable), kipgo gift g
 - Run recipe: until node dev/test/robot-rt.js https://thientran2711.github.io/cung-tuong-mong/ <out> dev=ipad bot=speed seed=<fresh random> life=FS4-speed-<n> resume=1; do sleep 5; done (background) + keep ONE Monitor armed on the log (containers die without it); re-arm every 30 min; node dev/measure/robot-audit.js <out> from the handover branch after each life.
 - Rulings: (a) a life ending right after an UNPLAYED board / debut (0–2 moves) = INVALID, no PLAYSTOP; (b) known harness false positives, log only: «Đông sở» kstage NO-EXIT, SAVE STALE with «stored clock unreadable», kipgo/gift-grid reopen (KK78: tap .kri-t.kri-front then .kri-main); (c) day-1 «Ban hoa» = BANHOA-KEEP4 (owner «Giữ 4») — repro seeds 1008913919 / 890422752; (d) PLAYSTOP only for what a real player hits. FS4 already filed: «Cung nữ bị ức hiếp» buttons absent ~60 s (DLG-CLIP owns).
 - Stop at 29/11 15:00Z or when Foreman E says.
+
+## E-FS4b (session_01DgYSWmw1BMy1R2bP2LaATY, from 29/11 05:01Z)
+- FS4-speed-5 PLAYSTOP 07:06Z: «Đại trai đàn cầu phúc» dlg kpsc kpanel, buttons y 1096+ (FS4-speed-5-PLAYSTOP-daitraidan.png / -dump.json). Same family as E-FS2 kpanel PLAYSTOP.
+- Log-only: kipgo off-screen ×3 (KK78); two-tap hand «Giấu, không báo» ✓ no effect b~155 (F-TWOTAP); 404 /img/kit/emo-anim/binh.webp, emo-fx/binh.webp, emo-tinhtu.webp, emo-tutin.webp, /cung-tuong-mong/%23n; first board after resume «hat» blocked 89 raw 0.
+- Next lives: harness e0cad544 + E-FS2 dlgdom patch + PERSONA TWEAK (day-1 «Hoàng thượng» card → «Dâng Kỳ», never «Cúi đầu chờ xét»; Foreman E 06:51Z), diff harness-e0cad544-dlgdom-debut.diff.
