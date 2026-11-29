@@ -18,3 +18,4 @@ Only «Thái hậu bệnh nặng» (y2) event; no illness dialog / cure road for
 - console 404 «/https://ctm-img.victoria-tntt.workers.dev/img/phi-tan-cung-*.webp» leading-slash URL (3 lines, one «×200»); also /%23n and /img/kit/ico-download.webp, /img/kit/emo-anim|emo-fx/binh.webp.
 - renderer memory at end 2617 MB (total 3420 MB) at buổi 1045.
 - QUESTION (ending warning): the ending came right after «Đêm thị tẩm» then a .kne «Tiếp tục»; the Emperor's death (year 8, her age 25) arrived with no visible warning in the trace; ending card never seen (end.png is the «Đang bày tranh…» loading page).
+- Help-card shot (CDN review folder, NOT git per owner OD 16/11): img/_review/flight2-s2p/helpcard-figure-over-text.png (Quẻ Thượng · Giao thiệp card, Thái hậu figure over rule text, Fold). Local: /home/user/out/shots-flight2-s2p/dead-fold-1795911636796.png
