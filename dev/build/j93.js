@@ -180,7 +180,7 @@ function kitFlipTablet(p,o){o=o||{};if(!p)return;const me=p===S||o.me;const nn=k
  const back=`<img src="${KM_DIR}mo-tablet-back.webp" alt="" draggable="false">`;
  const side=n=>`<div class="kmtab kmtab-s" style="--i:${n}">${back}</div>`;
  const html=`<div class="kmflip${me?" kmflip-me":""}"><div class="kmcap">Hoàng thượng lật thẻ bài</div><div class="kmtabs">${side(-2)}${side(-1)}<div class="kmtab kmtab-c"><div class="kmcard"><div class="kmface kmback">${back}</div><div class="kmface kmfront"><img src="${KM_DIR}mo-tablet-front.webp" alt="" draggable="false"><div class="kmname"><small>${kmEsc(rk)}</small>${words}</div></div></div></div>${side(1)}${side(2)}</div>
-  <div class="kmres">${kmFace(p,"big")}<div><b>${me?"Thẻ bài của ngươi được lật":TN+": "+kmEsc(nm)}</b><small>${me?`${TN} ngươi hầu giá.`:`${kmEsc(rk)} được chọn hầu ${tn}.`}</small></div></div></div>`;
+  <div class="kmres">${kmFace(p,"big")}<div><b>${me?"Thẻ bài của ngươi được lật":TN+": "+kmEsc(nm)}</b><small>${me?`${TN} ngươi hầu giá.`:`${kmEsc(rk)} được chọn hầu ${tn}.`}</small>${(()=>{try{return typeof kitNightStripNow==="function"?kitNightStripNow():""}catch(e){return""}})()}</div></div></div>`;
  kmPush(done=>{const st=kmStage("km-tablet"+(me?"":" km-soft"),html,{dur:1900,end:me?"Chuẩn bị thị tẩm":"Ta biết rồi",onEnd:done,onFinal:()=>{}});
   if(me)st.later(1250,()=>{const c=st.ov.querySelector(".kmtab-c");if(c){const r=c.getBoundingClientRect();kmSpark(st.ov,r.left+r.width/2,r.top+r.height*.4,26,["#f0d070","#fff3c4","#e0a526"],170)}})})}
 

@@ -210,7 +210,9 @@ function kitCardFlip(o){o=o||{};const deck=o.deck||[];if(!deck.length)return;
 function resHTML(o,d){const tp=o.turned?byId(o.turned):null,fp=o.pick?byId(o.pick):null;let txt="";try{const w=typeof nightWhy==="function"?nightWhy():null;txt=w&&w.text||""}catch(e){}
  /* review/night-tray (owner 29/11): with the 10-night ledger every line names the PLAYED night ("đêm ngày 21"), never a bare «đêm nay» / «tối nay» */
  const nn=o.night||"",DN=nn?`Đêm ${esc(nn)}`:"Đêm nay",dn=nn?`đêm ${esc(nn)}`:"đêm nay";
- const chip=(p,b,s)=>`<div class="kmres">${p?face(p):""}<div><b>${b}</b>${s?`<small>${s}</small>`:""}</div></div>`;
+ /* owner 29/11 19:25Z + 20:15Z: under every result line, HER tuần as the kit night strip (KIT §105 kitNightStripNow: ✓ turned / ✗ not / red kỳ, the played night ringed); "" without the ledger */
+ const ns=(()=>{try{return typeof kitNightStripNow==="function"?kitNightStripNow():""}catch(e){return""}})();
+ const chip=(p,b,s)=>`<div class="kmres">${p?face(p):""}<div><b>${b}</b>${s?`<small>${s}</small>`:""}${ns}</div></div>`;
  /* r1 (review/npc-agent-ag2-r1): HIS reason (AG2 jagemp empWhyTxt: he rests / remembers her deed / breaks the lệ) in the same result line */
  let ew="";try{ew=typeof empWhyTxt==="function"?esc(empWhyTxt(S.nightWhy)||""):""}catch(e){}const sp=x=>ew?`${x} ${ew}`:x;
  if(!tp)return chip(null,`${DN} Hoàng thượng không lật thẻ bài nào.`,ew);
