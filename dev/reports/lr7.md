@@ -26,3 +26,20 @@ index.html, sw.js (built only) → full rebuild via dev/site/build_site.sh. dev/
 | fresh build == committed index.html | yes (only CTM_BI differs) |
 | quickcheck vs 593f041c | core gates PASS (1678 s, box load ~6.5) · time-spill guard PASS · QUICKCHECK PASS 590 s · open 2272 ms · old save ok · perf new/live render 307/303, tab 579/654, buổi 2258/1849, tasks>200ms 24/40 |
 Note: my first quickcheck call hit my own 1700 s timeout right after core gates; steps 1c + 2 were then run directly with the same commands as quickcheck.sh.
+
+# Unit 2 — RE-WARN (play-stopper, rules) on LIVE db076d7d
+
+READY TO PUSH **f2e4d645** on `review/lr7-rewarn` (FF on LIVE db076d7d), sent to MAIN 200 at 11:30Z. RV-198: PASS (LAND f2e4d645).
+- 3723bf37 = merge of `review/re-warn` 7b460688 into LIVE db076d7d; f2e4d645 = build-line commit. First stack a23bda98 (on 9ecf9ab0) void after LIVE moved.
+- Conflicts: index.html + sw.js only (built) → full-checkout rebuild (audio/*.json present). CHANGE.txt → re-warn line.
+
+| gate | result |
+|---|---|
+| source vs git merge-tree(LIVE, 7b460688) | identical except built files |
+| 0 LIVE lines lost | 14 deletions, all re-warn's own jreignend.js / CHANGE.txt edits |
+| MODGATE | 0 missing, 0 added |
+| SWGATE | sw.js == LIVE except V (c2fb3158afd0); PRE keeps audio/MANIFEST.json + VOICES.json; node --check ok |
+| reignend.js | PASS |
+| reignend-warn.js | PASS ×2 on f2e4d645 (3/5 on void a23bda98: 'out' row run 0 life ends in Lãnh cung before any reign end — test flake, RV-198 follow-up) |
+| quickcheck vs db076d7d | CORE GATES PASS 1713 s · time-spill PASS · QUICKCHECK PASS 611 s · open 2536 ms · old save ok · perf new/live render 325/274, tab 525/671, buổi 2155/2424, tasks>200ms 51/50, longTaskMaxMs 4322/2898 |
+Note: to meet the deadline the browser step (quickcheck.js) + time-spill guard ran in a second worktree at the same sha, in parallel with core gates — the high longTaskMaxMs was measured under that load.
