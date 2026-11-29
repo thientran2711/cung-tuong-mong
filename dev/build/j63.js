@@ -271,7 +271,9 @@ const kaN=n=>(n>0?"+":"−")+Math.abs(n);
 const kaNT=(n,t)=>kaN(n)+(t==null||!isFinite(t)?"":` (${Math.round(t)<0?"−"+Math.abs(Math.round(t)):Math.round(t)})`);
 function kitRelW(kind,d,total){return `${kind} ${kaNT(Math.round(d),total)}`}
 window.kitRelW=kitRelW;window.kaNT=kaNT;
-function kaSentence(before){if(window.__kaSenOvr){const o=window.__kaSenOvr;window.__kaSenOvr=null;return kaTitled(o)}/* review person-dialog-restore: an act that only logs (greet) passes its own line (the oldest span line is the ambient weather line) */const n=Math.max(0,Math.min(S.logs.length,(S.logSeq||0)-before.seq));const L=S.logs.slice(0,n).reverse().map(h=>plain((typeof kShort==="function"?kShort(h):String(h)).replace(/<span class="ld">[^<]*<\/span>/,"")));/* the result card = the SHORT form (jvoice kShort, owner 16/11 ~21:05Z) */
+/* RESULT-OUTCOME: a weather line (jwxk «kwx», the day's news) or a walking line is never the act's sentence nor a cause (owner 29/11: «Trời bỗng đổ mưa rào.» stood in the bribe's result) */
+const KA_WXRX={test:h=>/<span class="kwx">/.test(h)||/^Đến [^.:·]{1,40}\.$/.test(plain(String(h).replace(/<span class="ld">[^<]*<\/span>/,"")).trim())};/* + the walking line «Đến <nơi>.» (j2 goTo; j65 / j68i drop it the same way) */
+function kaSentence(before){if(window.__kaSenOvr){const o=window.__kaSenOvr;window.__kaSenOvr=null;return kaTitled(o)}/* review person-dialog-restore: an act that only logs (greet) passes its own line (the oldest span line is the ambient weather line) */const n=Math.max(0,Math.min(S.logs.length,(S.logSeq||0)-before.seq));const L=S.logs.slice(0,n).reverse().filter(h=>!KA_WXRX.test(String(h))).map(h=>plain((typeof kShort==="function"?kShort(h):String(h)).replace(/<span class="ld">[^<]*<\/span>/,"")));/* the result card = the SHORT form (jvoice kShort, owner 16/11 ~21:05Z) */
  const ok=L.filter(t=>t&&!/→/.test(t)&&!/(thành|hỏng|bại|kèm(?: ngay)?|tốn|được ngay)\s*:/i.test(t)&&!/\+\d+\.\.\d/.test(t)&&!/^\[/.test(t)&&!/\b(Thành|Hỏng|Bại)\.\s*·/.test(t)&&!/(^|\s)có thể\s/.test(t));
  if(!ok.length)return"";const P=ok[0].split(kRx("(?<=[.!?…])\\s+(?=[A-ZÀ-Ỹ\"“])",""));let s=P[0];if(s.length<40&&P[1])s+=" "+P[1];return kaTitled(s)}
 /* owner 11/15: other people's feelings (ghen / oán of the consorts) are not HER gains or losses — they go to a separate KÈM line,
@@ -287,7 +289,7 @@ function kaWhyClip(t){t=String(t||"").replace(/\s+/g," ").replace(/[:：]/g," ")
    it is the cause of no stat / Kèm row of hers (its own loss is the target's chứng cứ, not her numbers); out.side = those clauses.
    A sentence also ends at «)» before a capital: «… (sai X đi) Tâm cơ 50 → 52» are two clauses (old saves' glued choice lines, j3 logChoice) */
 const KA_SIDE_RX=/<span class="kwside">([\s\S]*?)<\/span>/g;
-function kaWhyCl(before){try{const n=Math.max(0,Math.min(S.logs.length,(S.logSeq||0)-before.seq));const out=[];out.side=new Set();for(const h of S.logs.slice(0,n).reverse()){const raw=String(h).replace(/<span class="ld">[^<]*<\/span>/,"");const sd=[];raw.replace(KA_SIDE_RX,(m,x)=>{sd.push(plain(x).replace(/\s+/g," ").trim());return m});const t=plain(raw);for(const s of t.split(kRx("(?<=[.!?…)])\\s+(?=[A-ZÀ-Ỹ\"“])",""))){for(const c of s.split(/\s·\s/)){const x=c.trim();if(!x)continue;out.push(x);if(sd.some(d=>d&&(x===d||d.startsWith(x)||x.startsWith(d.replace(/[.\s]+$/,"")))))out.side.add(x)}}}return out}catch(e){return[]}}
+function kaWhyCl(before){try{const n=Math.max(0,Math.min(S.logs.length,(S.logSeq||0)-before.seq));const out=[];out.side=new Set();for(const h of S.logs.slice(0,n).reverse()){if(KA_WXRX.test(String(h)))continue;const raw=String(h).replace(/<span class="ld">[^<]*<\/span>/,"");const sd=[];raw.replace(KA_SIDE_RX,(m,x)=>{sd.push(plain(x).replace(/\s+/g," ").trim());return m});const t=plain(raw);for(const s of t.split(kRx("(?<=[.!?…)])\\s+(?=[A-ZÀ-Ỹ\"“])",""))){for(const c of s.split(/\s·\s/)){const x=c.trim();if(!x)continue;out.push(x);if(sd.some(d=>d&&(x===d||d.startsWith(x)||x.startsWith(d.replace(/[.\s]+$/,"")))))out.side.add(x)}}}return out}catch(e){return[]}}
 /* the verdict of the card (true THÀNH / false BẠI / else none) filters the leads: on THÀNH a lead that tells a failure (bị bắt, phát giác …) is no
    cause of a row, on BẠI a lead that tells a success is none either; a flagged side-roll clause (C.side) never is (KAWHY-VERDICT) */
 const KA_WHYFAIL=/bị bắt|bị lộ|phát giác|khai ra|không thành|chặn kịp|từ chối|thoái thác|thất bại|hỏng|bại lộ|bị phạt|không ai tin/i;
@@ -478,7 +480,9 @@ function kaSenDeTitle(sen,title){try{if(!sen)return sen;const t=kaPlain(title||"
  const m=P.match(re);if(!m)return sen;/* «Lệ phi giận ngươi» under «Lệ phi»: the title runs on into the sentence — keep it */
  const rest=P.slice(m[0].length).replace(/^[\s.:;,—–-]+/,"").trim();if(!rest||/^[.!…]*$/.test(rest))return "";return rest.charAt(0).toUpperCase()+rest.slice(1)}catch(e){return sen}}
 window.kaSenDeTitle=kaSenDeTitle;
-resultShow=function(title,before,okHint){if(!S||!before||S.dead||window.__kNav)return;/* §6.2m a nav option shows no result card (kit-k44-parts) */
+/* RESULT-OUTCOME: the plain outcome sentence of an act card that wrote none of its own (cổ trang, VANPHONG) */
+const KA_OUTW={win:"Việc đã thành.",done:"Việc đã xong.",fail:"Việc không thành."};
+resultShow=function(title,before,okHint){if(!S||!before||S.dead||window.__kNav)return;const ovr=!!window.__kaSenOvr;/* §6.2m a nav option shows no result card (kit-k44-parts) */
  /* KAWHY-VERDICT: the reasons follow the card's final verdict (own roll, else the carried act's kaAim); kaAimVerdict reads only — the aims are closed below by kaAimUse */
  const ok0=okHint===true?true:okHint===false?false:(()=>{try{return kaAimVerdict(before).ok}catch(e){return null}})();const [G,B,K]=kaResultRows(before,title,ok0);try{for(const t of kaKnowSince(before.kak))G.push(`<span class="ef g">${t}</span>`)}catch(e){}/* knowledge learned by the act (KAK) is a gain */const n=Math.max(0,(S.logSeq||0)-before.seq);let sen="";try{sen=kaSentence(before)}catch(e){}const sen0=sen;/* the card still shows when its only sentence repeated the title (OD ~17:55Z: «không» rows kept — Ghi chú «ta không được gì») */sen=kaSenDeTitle(sen,title);
  const why=S.logs.slice(0,Math.min(n,S.logs.length)).map(plain).join(" ");
@@ -490,7 +494,16 @@ resultShow=function(title,before,okHint){if(!S||!before||S.dead||window.__kNav)r
     "KẾT QUẢ" — never inferred from the log words or from how many lines are Được / Mất (failTxt / netBad stay for the old callers' log) */
  /* KIT 7.3: an act with no seal of its own (null / "sure", e.g. the night card) takes the verdict of the act it carries (kaAim) */
  const AV=kaAimVerdict(before);const av=AV.ok;if(AV.sen)sen=kaSenDeTitle(AV.sen,title)||AV.sen;kaAimUse(AV.AIM);
- const ok=okHint===true?true:okHint===false?false:av;const SL=kitResultSeal(ok),seal=SL.t;void failTxt;void netBad;
+ const ok=okHint===true?true:okHint===false?false:av;
+ /* RESULT-OUTCOME (laws 3/11): an act card's OWN outcome (j2 kaOptNote, runOpt) leads the card: its sentence, the Được it promised on success, the
+    failure it named on BẠI; with no line of its own the card says plainly whether it worked (KA_OUTW) — never a bare price */
+ {const O=window.__kaOpt;window.__kaOpt=null;if(O&&O.seq>before.seq&&O.seq<=(S.logSeq||0)){const has=t=>{const q=kaPlain(t).replace(/\s+/g," ").trim().toLowerCase();return !q||G.concat(B).some(x=>kaPlain(x).toLowerCase().includes(q))};
+  /* the sentence is the act's own: its card sentence (a.rs / a.rf), else the first plain line from the act's own log line on — never a line that rode
+     the span before it (weather, «Đến <nơi>.» walking, who she met on the way) */
+  if(O.sen)sen=O.sen;else if(!ovr&&!AV.sen){let s2="";try{s2=kaSenDeTitle(kaSentence({seq:O.seq-1}),title)}catch(e){}sen=s2}
+  if(O.ok&&O.win&&!has(O.win))G.push(`<span class="ef g">${O.win}</span>`);
+  if(!O.ok&&O.lose&&!has(O.lose))B.push(`<span class="ef r">${O.lose}</span>`);
+  if(!sen)sen=O.ok?(O.rolled?KA_OUTW.win:KA_OUTW.done):KA_OUTW.fail}}const SL=kitResultSeal(ok),seal=SL.t;void failTxt;void netBad;
  /* ODDS CAP: a soft failure changes nothing but still shows its one BẠI line (j63 oddsSoft) */
  if(okHint===false&&window.__oddsSoft&&!sen)sen=window.__oddsSoft;window.__oddsSoft="";
  if(!G.length&&!B.length&&!sen&&!sen0&&!(K&&(K.length||K.more))/* KK42: a K.more-only Kèm still makes the card */&&!(K&&K.tgt&&K.tgt.length)&&!(K&&K.by&&K.by.length)&&!(K&&K.lo&&K.lo.length))return;if(window.__bot)return;

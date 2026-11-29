@@ -1,0 +1,51 @@
+/* RESULT-OUTCOME scan (owner 29/11 ~19:35Z, iPad: «Khung báo Kết quả mà không thấy kết quả được mất gì vậy, thấy tốn bạc là có báo,
+   còn thành hay bại hay kết quả thế nào không thấy là sao»; laws 3 / 11).
+   Runs EVERY act card she can press through the real button path act(i) → runOpt → result card (j63 resultShow): the Hành sự deck (deal: X + pool),
+   the direct place acts (directActs), and the talk options of every person kind at every place (talkOpts). Each act runs on a fresh copy of one save
+   with a weather change forced into the same khắc (the owner's case: «Trời bỗng đổ mưa rào.» rode the bribe's span).
+   Fault per act (count must be 0 after the fix):
+     weatherSen  the result sentence is a weather line (jwxk wxkLine) or a walking line («Đến …», «Ngươi gặp …») that rode the span, not the act
+     noSen       the result card has no outcome sentence at all
+     noPromise   the act worked (seal not BẠI) and the card promised Được words (a.x, the j19 Thành cell) that the result card does not show
+   usage: node dev/test/result-outcome-scan.js <url> [WxH] */
+const {chromium}=require('playwright');const [,,URL,SIZE]=process.argv;
+(async()=>{const [W,H]=(SIZE||"1180x820").split("x").map(Number);const b=await chromium.launch();
+ const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,hasTouch:W<1100,isMobile:W<1100,serviceWorkers:'block',reducedMotion:'reduce'});
+ const p=await ctx.newPage();p.setDefaultTimeout(300000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
+ await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof runOpt==='function'&&typeof wxkDay==='function');await p.waitForTimeout(2500);
+ await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById('title').hidden=true;for(let i=0;i<200;i++){try{nlNew()}catch(e){}start();if(S&&!isSrv())break}});
+ const R=await p.evaluate(()=>{document.querySelectorAll(".kroul,#kroul").forEach(e=>e.remove());Q.length=0;window.__bot=false;
+  const T=h=>String(h||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+  const WXRX=/^(Trời bỗng đổ|Giông tố đã tạnh|Tuyết ngừng rơi|Mưa đã tạnh|Trời nổi|Mây kéo đến|Tuyết rơi dày|Tuyết bắt đầu rơi|Trời đổ |Bên ngoài, )/;
+  /* the SURE words of the card's promise (same rule as j2 kaPromiseW; written here too so the LIVE build is measured the same way) */
+  const PW=t=>T(t).split(/\s·\s/).map(x=>x.replace(/^thành:\s*/i,"").trim()).filter(x=>x&&!/^chờ\s/i.test(x)&&!/có khi|có thể|nếu\s|hay không|chọn một|may ra|tùy/i.test(x)&&!/[+−-]\s*\d/.test(x)).join(" · ");
+  /* a line that rode the span BEFORE the act's own line (walking to the place, who she met on the way) */
+  const WALKRX=/^(Đến |Ngươi gặp )/;
+  const base=ser();const fresh=()=>{deser(base);Q.length=0;const M=document.getElementById('modal');if(M)M.hidden=true;S.bac=Math.max(S.bac,900);S.suc=Math.max(S.suc,90);S.dead=false;S.buoi=0;used=0};
+  /* the options: the deck, the direct acts, every person kind's talk options */
+  fresh();const L=[];const seen=new Set();const add=(src,a)=>{if(!a||!a.n)return;const k=src+"|"+a.n;if(seen.has(k))return;seen.add(k);L.push({src,n:a.n})};
+  try{deal();(deck||[]).forEach(a=>add("deck",a))}catch(e){}
+  try{directActs().forEach(a=>add("direct",a))}catch(e){}
+  const persons=()=>{const P=[{kind:"ksp"},{kind:"th"},{kind:"maid"},{kind:"ty"},{kind:"peddler"},{kind:"emp"}];const q=typeof queenP==="function"&&queenP();if(q&&q!==S)P.push({kind:"hh",ref:q});(rivals||[]).filter(v=>v.alive&&!v.queen&&!v.out).slice(0,2).forEach(v=>P.push(rp(v)));return P};
+  for(const pp of persons()){try{talkOpts(pp).forEach(a=>add("talk:"+pp.kind,a))}catch(e){}}
+  const find=(it)=>{if(it.src==="deck"){deal();return (deck||[]).find(a=>a.n===it.n)}if(it.src==="direct")return directActs().find(a=>a.n===it.n);const kd=it.src.slice(5);const pp=persons().find(x=>x.kind===kd);return pp&&talkOpts(pp).find(a=>a.n===it.n)};
+  const forceWx=()=>{try{const D=wxkDay();if(!D)return;const k=wxkNow(),sea=wxkSea(),st=wxStates(sea).map(w=>w[0]);const cur=D.s[k],nx=st.find(n=>n!==cur&&wxkRow(sea,n))||cur;for(let i=k;i<D.s.length;i++)D.s[i]=nx;D.u=[];for(let i=k;i<D.s.length;i++)D.u.push(i);S.wx=Object.assign({},S.wx,{b:cur,n:cur});wxkM(D).sk=-1}catch(e){}};/* the next wxSync inside the act (spend) logs the real jwxk line */
+  const out=[];
+  for(const it of L){fresh();let a=null;try{a=find(it)}catch(e){}if(!a){out.push({...it,skip:"gone"});continue}
+   a=Object.assign({},a);delete a.b;a.done=0;a.lock=false;if(!canPay(a)){out.push({...it,skip:"cannot pay"});continue}
+   deck=[a];forceWx();window.kaLastResult=null;const t0=document.getElementById("rtoast");if(t0)t0.classList.remove("on");
+   const wx0=S.logSeq||0;let err="";try{act(0)}catch(e){err=String(e.message||e).slice(0,80)}
+   const K=window.kaLastResult;const promise=PW(String(a.x||"").split(/ · kèm: /)[0].split(/ · hỏng: /)[0]);
+   const wxLine=S.logs.slice(0,Math.max(0,(S.logSeq||0)-wx0)).map(h=>T(String(h).replace(/<span class="ld">[^<]*<\/span>/,""))).find(x=>WXRX.test(x))||"";
+   if(!K){out.push({...it,skip:err||"no card"});continue}
+   const items=[].concat(...K.rows.map(r=>r.items)).join(" | ").toLowerCase();const sen=T(K.sentence||"");
+   const f={weatherSen:!!sen&&(WXRX.test(sen)||WALKRX.test(sen)),noSen:!sen,noPromise:K.seal!=="BẠI"&&K.seal!=="BỎ DỞ"&&!!promise&&!items.includes(promise.toLowerCase())&&!sen.toLowerCase().includes(promise.toLowerCase())};
+   out.push({...it,seal:K.seal,sen:sen.slice(0,70),rows:K.rows.map(r=>r.label+": "+r.items.join(" · ")).join(" / ").slice(0,140),promise:promise.slice(0,60),wx:!!wxLine,...f})}
+  return out});
+ const run=R.filter(r=>!r.skip),c=k=>run.filter(r=>r[k]).length;
+ for(const r of R){if(r.skip){console.log(`SKIP ${r.src} «${r.n}» (${r.skip})`);continue}const bad=["weatherSen","noSen","noPromise"].filter(k=>r[k]);
+  console.log(`${bad.length?"FAULT "+bad.join("+"):"ok   "} ${r.src} «${r.n}» [${r.seal}] sen=«${r.sen}» ${r.rows}${r.promise?` promise=«${r.promise}»`:""}${r.wx?" (wx in span)":""}`)}
+ console.log(`\nacts run ${run.length} · skipped ${R.length-run.length} · weather in span ${c("wx")}`);
+ console.log(`weatherSen ${c("weatherSen")} · noSen ${c("noSen")} · noPromise ${c("noPromise")} · page errors ${errs.length}${errs.length?" "+errs.slice(0,3).join(" | "):""}`);
+ const total=c("weatherSen")+c("noSen")+c("noPromise");console.log(total?`RESULT-OUTCOME FAULTS ${total}`:"RESULT-OUTCOME OK");
+ await b.close();process.exit(total?1:0)})();
