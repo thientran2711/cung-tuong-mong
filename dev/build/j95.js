@@ -475,7 +475,10 @@ function j95npcCatch(m){const R=S.roster;if(!R)return;const kh=j95kh();const k=S
 function habitsKnown(p){if(!S||!p||p===S)return[];const z=j95z();const O=z.obs[p.id]||{};const R=[];
  for(const key in O){const o=O[key];if(o.n<2&&!o.told)continue;const [c,k]=key.split(":");const old=wk()-o.w>8;
   R.push({buoi:J95.B4[+c],slot:+c,place:k,placeName:j95pn(k),seen:o.n,by:o.by,week:o.w,old,txt:`${o.told?"Nghe nói":"Thường thấy"} nàng ở ${j95pn(k)} ${j95bl(+c)}${old?` (tin cũ, lần cuối ${wk()-o.w} tuần trước)`:""}`})}
- return R.sort((a,b)=>b.seen-a.seen).slice(0,4)}
+ /* KK84 (law 6, OWNER 29/11 habit-tab order: two «BUỔI TRƯA» rows, Thừa Minh cung «tin cũ» + Càn Ninh cung): a STALE report of a buổi is dropped when a fresh
+    report of the SAME buổi exists — the newer one replaced it (one person, one place per buổi). Two fresh reports of one buổi stay (she really alternates). */
+ const fresh=new Set(R.filter(h=>!h.old).map(h=>h.slot));
+ return R.filter(h=>!(h.old&&fresh.has(h.slot))).sort((a,b)=>b.seen-a.seen).slice(0,4)}
 function j95mapSigns(){const R=S&&S.roster;if(!R)return{};const kh=j95kh(),z=j95z(),out={};const T="hai bóng người đứng sát nhau trong chỗ khuất";for(const s of z.sec){if(s.key===R.key&&s.kh.includes(kh))out[s.k]=T}for(const k in j95menSigns())out[k]=T;return out}
 /* her own habits. told = her tai mắt have told her that an enemy knows this spot (j78 fact "stalk"); watchers = how many such enemies she
    was told of (never the hidden number): the kit shows a row only when told */

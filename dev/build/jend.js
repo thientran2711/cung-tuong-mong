@@ -142,7 +142,7 @@ if(typeof r97Take==="function"){const r0=r97Take;r97Take=function(){const before
 /* the frame inside: the ending screen always takes the kit's LARGEST v3 layout (XL: figure XL, the event picture grows into what the text leaves) — the
    kit size system picks the smallest size that holds the content, which on a full-screen frame leaves the figure small in a sea of paper */
 if(typeof kszLivePick3_0==="function"&&typeof kszLiveLay3==="function"){const p0=kszLivePick3_0;kszLivePick3_0=function(dlg){try{const M=document.getElementById("modal");
-  if(M&&M.classList.contains("kes")&&dlg&&dlg.__ksz3){dlg.__kszFill=0;
+  if(M&&M.classList.contains("kes")&&dlg&&dlg.__ksz3&&dlg.__ksz3.who){dlg.__kszFill=0;/* news-empty-line2 (MAIN 203 29/11, law 10 «the frame follows the content»: the «Thiên mệnh» board with 0 people stood as the tall XL frame, nearly empty): XL is forced only to keep a PERSON's figure from standing small in a sea of paper; a person-less ending frame (the board, a matter card) takes the kit's own smallest size that holds its content, on the same ceremonial screen */
    if(typeof kszNarrow3==="function"&&kszNarrow3(dlg))return p0.apply(this,arguments);/* a narrow screen keeps the kit's stacked ladder */
    kszLiveLay3(dlg,"XL");dlg.__kszFill=1;kitFrameApplyLive3(dlg);return"XL"}}catch(e){console.error("kes",e)}
   return p0.apply(this,arguments)}}
