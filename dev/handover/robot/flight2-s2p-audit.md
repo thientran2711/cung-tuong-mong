@@ -1,17 +1,5 @@
-node:internal/modules/cjs/loader:1433
-  throw err;
-  ^
+| round | life | end | valid? | why |
+|---|---|---|---|---|
+| flight2-s2p.json | flight2-s2p | HARNESS | INVALID | harness error (no life) · offers 234/78 picked |
 
-Error: Cannot find module '/home/user/wt/rt2/dev/measure/robot-audit.js'
-    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
-    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
-    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
-    at Function._load (node:internal/modules/cjs/loader:1216:25)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
-    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
-    at node:internal/main/run_main_module:36:49 {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: []
-}
-
-Node.js v22.23.5
+COUNTS: lives 1 · VALID 0 · INVALID 1 · MIXED-BUILD 0 · ends none 1 · why harness error 1 · mgQuit 0 in 0 lives (mini-games quit, not played; life verdict unchanged) · promotion roads 234 seen / 78 picked (real exam / decree / review / selection cards, rt-offer.js rule 2; old word-match count 234)
