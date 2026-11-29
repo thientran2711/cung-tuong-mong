@@ -67,7 +67,7 @@ const D=o=>o.p.evaluate(()=>({w:COOP.state.week,b:S.buoi||0,used:typeof used==='
  const HP=()=>(S.inv||[]).filter(e=>e.k==='tramngoc').length;
  const GV=process.env.RV_GIVER==='b'?B:A, RC=GV===A?B:A, rcHost=RC===A;
  if(!process.env.RV_PLAIN)console.log('giver',GV.name,'set',JSON.stringify(await GV.p.evaluate(()=>{if(!S.srv)srvInit();try{render()}catch(e){}return{srv:!!S.srv,mid:S.srv&&S.srv.mid}})));
- {const w0=(await D(A)).w;ok(await merged(w0,240000,A,B),'a week merged after the giver became a cung nữ')}
+ {const w0=(await D(A)).w;const mw=await merged(w0,240000,A,B);ok(mw,'a week merged after the giver became a cung nữ',mw?undefined:[await D(A),await D(B)]);if(!mw){const CL=require('./lib/coop-clear.js');for(const o of [A,B])console.log('RVSCR',o.name,JSON.stringify(await o.p.evaluate(CL.SCR||(()=>null)).catch(e=>e.message)).slice(0,2500));try{await A.p.screenshot({path:OUT+'/rv-merge-A.png'});await B.p.screenshot({path:OUT+'/rv-merge-B.png'})}catch(e){}}}
  await RC.p.close();await sleep(1500);ok(await rejoin(RC,rcHost),'receiver reloaded (world rebuilt from the room)');await sleep(4000);
  for(let i=0;i<4;i++){await clear(A);await clear(B);await sleep(400)}
  const where=await RC.p.evaluate(()=>({riv:!!COOPW.friend(),staff:(rivals||[]).some(r=>(r.staff||[]).some(x=>x&&x.coop))||(S.staff||[]).some(x=>x&&x.coop)}));console.log('receiver sees giver',JSON.stringify(where));
@@ -77,6 +77,7 @@ const D=o=>o.p.evaluate(()=>({w:COOP.state.week,b:S.buoi||0,used:typeof used==='
  const x0=await GV.p.evaluate(HP),y0=await RC.p.evaluate(HP);
  const r=await GV.p.evaluate(()=>{const f=COOPW.friend();if(!f)return 'NOFRIEND';const ix=S.inv.findIndex(e=>e.k==='tramngoc');return String(runAct(S,f,'gift',ix))});
  ok(/ngỏ ý/.test(r),'servant giver: invite out',r);
+ if(r==='NOFRIEND')console.log('RVDIAG',JSON.stringify({gv:await GV.p.evaluate(()=>({srv:S.srv&&{mid:S.srv.mid,risen:S.srv.risen},rank:S.rank,out:!!S.out,riv:(rivals||[]).filter(v=>v&&v.coop).map(v=>({n:v.name,r:v.rank,out:!!v.out,dead:!!v.dead})),stf:(rivals||[]).flatMap(v=>(v.staff||[]).filter(x=>x&&x.coop).map(x=>x.name)),tr:COOPW.tr.slice(-12)})),rc:await RC.p.evaluate(()=>({name:S.name,rank:S.rank,srv:!!S.srv,out:!!S.out,dead:!!S.dead,place:S.place}))}));
  /* receiver accepts the invite but NOT the Quà tặng card */
  let card=false;{const t0=Date.now();while(Date.now()-t0<40000&&!card){card=await RC.p.evaluate(()=>Q.some(m=>m&&m.pid==='giftin'||m&&m.pid==='pgin'));if(card)break;
    const inv=await RC.p.evaluate(()=>{const m=document.getElementById('modal');if(!m||m.hidden)return false;const t=(m.textContent||'');return /ngỏ ý|tặng/.test(t)&&!Q.some(q=>q&&q.pid==='giftin')});if(inv)await tapText(RC,/^(Nhận|Đồng ý|Ưng)/,800);await clear(GV);await sleep(500)}}
