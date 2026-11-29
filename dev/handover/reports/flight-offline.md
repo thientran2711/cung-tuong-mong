@@ -49,3 +49,15 @@ Offline buổi played by the in-page bot: 6 (the bot is slow, ~5 min/buổi wait
 - (b) item detail blank space (OD 27/11 ~05:43Z): LIVE 06f1c98a kitItemCard «Trâm ngọc bích», «Túi thơm», «Ngọc bội»: card 244 px, content-to-bottom gap 1 px on Fold AND iPad → hugs its content (kk56-std2 itself is not in LIVE; the hug came with kk56-live/kit-std).
 - (a) «Sai đi dò la» out of order: the fix family dialog-order-r4 4594ec2b IS in LIVE; the old probe dialog-order-held-probe.js no longer runs on the built root (stale selectors) → not re-proved by real tap here.
 - (a) «môn Ngôn» lag (OD 26/11 ~01:25Z item 7): no perf fix for tdtalk in LIVE history. Measured LIVE, CPU ×4: board start stall 0.58 s (Fold) / 0.71 s (iPad); while holding «Thưa» 47–52 fps, worst frame ~150 ms (5–6 long tasks / 10 s). Noticeable hitch at start, not a freeze → Foreman E (owner of the item) if more is wanted.
+
+## B — re-run on the FLIGHT BUILD 64444069 (29/11 11:50–13:00Z)
+a68fa7b9 (flight-save-rv198) and 78810e92 (flight-offline-rv198) are ancestors of 64444069.
+| test | Fold | iPad |
+|---|---|---|
+| flight-url-scan | ALL PASS | ALL PASS |
+| flight-save | ALL PASS (A, B, C, lossless) | — (device-independent) |
+| flight-offline: SW controls, offline boot, online save loads offline, music offline, cached files answer, 0 JS errors | PASS | PASS |
+| flight-offline: offline save restores | PASS | FAIL in the run → harness check (see below) |
+| flight-offline: 40 buổi | bot reached 6 (no throw) | bot reached 5 (no throw) |
+| files outside assets.json | _index.json (fallback works), emo-hungkhoi.webp (missing on CDN), «#n» | _index.json, «#n» |
+iPad restore triage: dev/test/flight-quiet-probe.js (bot buổi → save → reload → «Tiếp tục»), iPad + Fold: 8/8 rounds restore the exact clock (year, month, tuần, buổi), SAVE_N rises, `quiet` never stuck, 0 page errors. The flight-offline check compared (S.turn, S.buoi) only; S.turn does not move each tuần and S.buoi wraps, so a later tuần read as older. Check now compares the full clock. Verdict: NO PLAYSTOP.

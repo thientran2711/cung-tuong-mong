@@ -90,7 +90,7 @@ const relOf=u=>{try{const x=new URL(u);if(u.startsWith(CDN))return decodeURIComp
  let booted=false;for(let i=0;i<180;i++){booted=await p.evaluate(()=>{const f=document.getElementById('krotf'),w=f&&f.contentWindow;try{const t=w.document.getElementById('title');return !!(w.start&&t&&!t.hidden&&!w.document.getElementById('kload'))}catch(e){return false}}).catch(()=>false);if(booted)break;await sleep(1000)}
  ok(booted,'offline reload: game boots to the title (no network at all)');await p.screenshot({path:path.join(OUT,'3-offline-title.jpg'),type:'jpeg',quality:60});
  const resume=async()=>{const r=await G().evaluate(()=>{try{const b=document.querySelector('#slots [data-load]');if(!b)return 'no slot button';b.click();return 'tap '+b.dataset.load}catch(e){return 'err '+e}}).catch(e=>'x '+e.message);await sleep(4000);
-  return G().evaluate(r=>{try{return{r,name:S&&S.name,turn:S&&S.turn,b:S&&S.buoi,dead:S&&S.dead,onLine:navigator.onLine,title:!document.getElementById('title').hidden}}catch(e){return{r,err:String(e)}}},r).catch(e=>({err:e.message}))};
+  return G().evaluate(r=>{try{return{r,name:S&&S.name,turn:S&&S.turn,b:S&&S.buoi,ck:S?[S.year,S.month,S.tuan,S.buoi]:null,dead:S&&S.dead,onLine:navigator.onLine,title:!document.getElementById('title').hidden}}catch(e){return{r,err:String(e)}}},r).catch(e=>({err:e.message}))};
  const ld=await resume();
  log('offline load',JSON.stringify(ld));ok(ld.name===onl.name&&ld.turn===onl.turn&&!ld.dead,'offline: the online save loads (same name + turn)',{ld,onl});
  if(!ld.name){log('save did not load — new life offline to keep testing play');await G().evaluate(()=>{try{document.getElementById('title').hidden=true;for(let i=0;i<10;i++){try{nlNew()}catch(e){}start();if(S&&S.name)break}render()}catch(e){}}).catch(()=>{})}
@@ -104,11 +104,13 @@ const relOf=u=>{try{const x=new URL(u);if(u.startsWith(CDN))return decodeURIComp
  log('audio',JSON.stringify(au0),JSON.stringify(au1));
  ok(au1.cur&&!au1.cur.dead&&au1.cur.t1>au1.cur.t0,'offline: background music plays (clock advances)',au1);
  await p.screenshot({path:path.join(OUT,'4-offline-play.jpg'),type:'jpeg',quality:60});
- const saved=await G().evaluate(()=>{try{save()}catch(e){}return typeof S==='object'&&S?{name:S.name,turn:S.turn,b:S.buoi,slot:SLOT}:{}}).catch(()=>({}));
+ const saved=await G().evaluate(()=>{try{save()}catch(e){}return typeof S==='object'&&S?{name:S.name,turn:S.turn,b:S.buoi,ck:[S.year,S.month,S.tuan,S.buoi],slot:SLOT}:{}}).catch(()=>({}));
  phase='offline-reload';await p.reload({waitUntil:'domcontentloaded',timeout:120000}).catch(e=>errs.push('reload2 '+e.message));
  for(let i=0;i<120;i++){booted=await p.evaluate(()=>{const f=document.getElementById('krotf'),w=f&&f.contentWindow;try{return !!(w.start&&w.document.getElementById('title')&&!w.document.getElementById('kload'))}catch(e){return false}}).catch(()=>false);if(booted)break;await sleep(1000)}
  const ld2=await resume();
- ok(ld2.name===saved.name&&(ld2.turn>saved.turn||ld2.turn===saved.turn&&ld2.b>=saved.b),'offline: save after offline play restores after an offline reload',{saved,ld2});
+ /* clock = year, month, tuần, buổi (S.turn does not move each tuần and S.buoi wraps, so (turn,buoi) alone misread a later tuần as older — B-run 29/11) */
+ const ckGe=(a,b)=>{if(!a||!b)return false;for(let i=0;i<4;i++){if(a[i]!==b[i])return a[i]>b[i]}return true};
+ ok(ld2.name===saved.name&&ckGe(ld2.ck,saved.ck),'offline: save after offline play restores after an offline reload',{saved,ld2});
  /* classify */
  const cachedPaths=await G().evaluate(async()=>{const c=await caches.open('ctm-assets');const ks=await c.keys();return ks.map(q=>q.url)}).catch(e=>[]);
  const CP=new Set(cachedPaths.map(u=>relOf(u)).filter(Boolean).map(x=>x.replace(/\?.*$/,'')));
