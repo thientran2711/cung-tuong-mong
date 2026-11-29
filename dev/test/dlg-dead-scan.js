@@ -192,9 +192,12 @@ async function dayScene(p, rt, name, wait = 6000, before = false) {
     /* the week layer = j87 «Tuần lục» book (kitBook in #dawn.kbkdawn; she closes it with its ✕, or «Vào ngày mới» #dawn-go on the last page) or the old j18 panel (#dawn-go) */
     if (!d.classList.contains('on')) return 'none';
     document.querySelectorAll('[data-ddsx]').forEach(e => e.removeAttribute('data-ddsx'));
-    const g = document.getElementById('dawn-go'); if (g && top(g)) { g.setAttribute('data-ddsx', '1'); return 'week' }
-    const x = [...d.querySelectorAll('button,[role=button]')].find(e => /^[✕×]$/.test((e.textContent || '').trim()) || /đóng|close/i.test(e.getAttribute('aria-label') || ''));
-    if (x && top(x)) { x.setAttribute('data-ddsx', '1'); return 'week' }
+    /* the button itself must be what her finger meets at its centre (a hidden «Đóng» elsewhere inside the book is not the way out) */
+    const self = el => { const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!(h && (h === el || el.contains(h))) };
+    const g = document.getElementById('dawn-go'); if (g && self(g)) { g.setAttribute('data-ddsx', '1'); return 'week' }
+    const xs = [...d.querySelectorAll('.kbk-x'), ...d.querySelectorAll('button,[role=button]')].filter(e => e.classList.contains('kbk-x') || /^[✕×]$/.test((e.textContent || '').trim()) || /đóng|close/i.test(e.getAttribute('aria-label') || ''));
+    const x = xs.find(self); if (x) { x.setAttribute('data-ddsx', '1'); return 'week' }
+    if (xs.length || g) return 'week-wait';/* the book is up but its way out is not reachable yet (opening) — wait, do not tap blind */
     return top(d) ? 'other' : 'none' }).catch(() => 'none');
   const t0 = Date.now(); let st = await ST(); while (st === 'none' && Date.now() - t0 < wait) { await p.waitForTimeout(500); st = await ST() }
   let same = 0, last = '';
@@ -203,8 +206,9 @@ async function dayScene(p, rt, name, wait = 6000, before = false) {
     if (st === 'scene') ok = await rt.tap('#dawn', { screen: name, label: 'day scene (skip)', settled: true }).catch(() => false);
     else if (st === 'scene-end') ok = await rt.tap('#dawn > .kmend', { screen: name, label: 'Tiếp theo (day scene)', wait: 3000 }).catch(() => false);
     else if (st === 'week') ok = await rt.tap('[data-ddsx]', { screen: name, label: 'week book ✕ / Vào ngày mới', wait: 3000 }).catch(() => false);
+    else if (st === 'week-wait') ok = false;
     else ok = await rt.tap('#dawn', { screen: name, label: 'dawn (close)', settled: true }).catch(() => false);
-    if (ok) R.n++; if (process.env.DDS_DBG) console.log('dayScene', name, k, st, ok);
+    if (ok) R.n++; if (process.env.DDS_DBG) { const pr = ok ? null : await p.$eval(st === 'week' ? '[data-ddsx]' : st === 'scene-end' ? '#dawn > .kmend' : '#dawn', RT.PROBE).catch(e => ({ err: String(e).slice(0, 80) })); const x = await p.evaluate(() => { const e = document.querySelector('[data-ddsx]'); return e ? e.className + '|' + e.id + '|' + JSON.stringify(e.getBoundingClientRect()) : '' }).catch(() => ''); console.log('dayScene', name, k, st, ok, JSON.stringify(pr), x) }
     await p.waitForTimeout(900); const nx = await ST();
     same = nx === st && !ok ? same + 1 : nx === st ? same + 0.5 : 0; last = st; st = nx; if (same >= 6) { R.stuck = last; break }
   }
