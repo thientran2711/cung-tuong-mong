@@ -4,7 +4,7 @@
    rule (tsNpcGift); VALUE PARITY TABLE: bạc share vs work vs item for several receivers (tastes, traits) — cost to her in bạc (econPrice, the
    ONE sale API) and what the receiver gets.  Shots (Fold + iPad) of the option cards go OUTSIDE the repo.
    usage: node dev/test/d19-gift.js [outdir]      exit 1 on any FAIL */
-const {chromium}=require('playwright');const D=require('./lib/device');const out=process.argv[2]||'/home/user/wt/d19-shots';require('fs').mkdirSync(out,{recursive:true});
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const D=require('./lib/device');const out=process.argv[2]||'/home/user/wt/d19-shots';require('fs').mkdirSync(out,{recursive:true});
 (async()=>{const srv=await D.serveRoot();const b=await chromium.launch();const R={};const F=[];
  for(const dev of ['fold','ipadAir']){const ctx=await D.newDeviceContext(b,dev);const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
   const g=await D.openHost(p,srv.url);await p.waitForTimeout(2500);const r={};
@@ -17,7 +17,7 @@ const {chromium}=require('playwright');const D=require('./lib/device');const out
       the roads run with «Nhận» (FORCE.gift="take"); «Trả lại quà» is checked on its own below. The set-up grudge is written with stat-pace off
       (SP_OFF): a rise of 30 is paced to 12 (BAL.stp.band.oan), which three roads ease to 0 — the item road then had nothing left to ease. */
    window.__rcvF=window.__rcvF||{};if(!window.__rcvP0){window.__rcvP0=rcvPick;rcvPick=function(t,a,O,k){const f=window.__rcvF[k];if(f){const o=(O||[]).find(x=>x&&x.id===f);if(o)return o}return window.__rcvP0.apply(this,arguments)}}
-   window.__rcvF.gift="take";const V=rivals.filter(x=>x.alive!==false&&!x.out&&!x.queen&&!traitsOf(x).includes("Kiêu ngạo")&&!traitsOf(x).includes("Tham vọng")).slice(0,3);SP_OFF++;try{V.forEach(v=>{v.ghen=40;for(let k=0;k<12&&oan(v,S)<30;k++)oanAdd(v,S,Math.max(3,30-oan(v,S)))})}finally{SP_OFF--};window.__o0=V.map(v=>oan(v,S))
+   window.__rcvF.gift="take";const V=rivals.filter(x=>x.alive!==false&&!x.out&&!x.queen&&!traitsOf(x).includes("Kiêu ngạo")&&!traitsOf(x).includes("Tham vọng")).slice(0,3);SP_OFF++;/* LIVE joanpace caps a day's oán rise per pair: off for the set-up only */const OP0=BAL.oanPace&&BAL.oanPace.on;if(BAL.oanPace)BAL.oanPace.on=0;try{V.forEach(v=>{v.ghen=40;for(let k=0;k<12&&oan(v,S)<30;k++)oanAdd(v,S,Math.max(3,30-oan(v,S)))})}finally{SP_OFF--;if(BAL.oanPace)BAL.oanPace.on=OP0};window.__o0=V.map(v=>oan(v,S))
    const liked=Object.keys(IT).filter(k=>Array.isArray(IT[k].tg)&&IT[k].tg.includes("rv")&&IT[k].pr>=20&&IT[k].pr<=80&&!IT[k].il&&!IT[k].keep&&!IT[k].nt).slice(0,2);
    S.inv=S.inv.filter(e=>e.h);for(const k of liked)S.inv.push({k});
    S.inv.push({k:"tp",wk:{kind:"theu",a:"hoa",ti:2,q:6,n:"Khăn thêu uyên ương",m:1,bn:"ngươi",d:"x",lv:2}});S.inv.push({k:"tp",wk:{kind:"theu",a:"hoa",ti:0,q:1,n:"Khăn thêu tạm",m:0,bn:"ngươi",d:"x"}});
@@ -52,7 +52,7 @@ const {chromium}=require('playwright');const D=require('./lib/device');const out
   /* --- NPC: the same rule --- */
   r.npc=await g.evaluate(()=>{try{window.__rcvF.gift="take";const L=rivals.filter(x=>x.alive!==false&&!x.out);const a=L[3]||L[1],v=L[4]||L[2];a.ro=a.ro||{};v.ro=v.ro||{};
    const k=Object.keys(IT).find(k=>{const w=tsGiftWorth({k},v,a);return w.ok&&w.bac<=BAL.tsGift.bac});a.inv=(a.inv||[]).filter(e=>e.h);a.inv.push({k});
-   SP_OFF++;try{for(let k=0;k<12&&oan(v,a)<30;k++)oanAdd(v,a,Math.max(3,30-oan(v,a)))}finally{SP_OFF--}const o0=oan(v,a),n0=a.inv.length,vi0=(v.inv||[]).length,b0=a.bac;const t=tsNpcGift(a,{top:[{v,q:.3,b:2}],n:30,unk:0});
+   SP_OFF++;/* LIVE joanpace caps a day's oán rise per pair: off for the set-up only */const OP1=BAL.oanPace&&BAL.oanPace.on;if(BAL.oanPace)BAL.oanPace.on=0;try{for(let k=0;k<12&&oan(v,a)<30;k++)oanAdd(v,a,Math.max(3,30-oan(v,a)))}finally{SP_OFF--;if(BAL.oanPace)BAL.oanPace.on=OP1}const o0=oan(v,a),n0=a.inv.length,vi0=(v.inv||[]).length,b0=a.bac;const t=tsNpcGift(a,{top:[{v,q:.3,b:2}],n:30,unk:0});
    const r1={item:k,txt:plain(t||""),oan:o0-oan(v,a),aInv:n0-a.inv.length,vInv:(v.inv||[]).length-vi0,bac:b0-a.bac};
    /* no piece: bạc */
    a.inv=a.inv.filter(e=>e.h);a.bac=100;const o1=oan(v,a);const t2=tsNpcGift(a,{top:[{v,q:.3,b:2}],n:30,unk:0});r1.bacRoad={txt:plain(t2||""),oan:o1-oan(v,a),bac:100-a.bac};

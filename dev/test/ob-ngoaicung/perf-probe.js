@@ -2,7 +2,7 @@
    a new life, then N buổi each timed like dev/tools/quickcheck.js BUOI (close cards, tap «Sang buổi», wait for the turn) under CPU slowdown,
    and the time spent INSIDE each function this branch wraps (placeSift / placeEvOk / placeNoteSweep / placeNoteOk / placeLogOk / whyText / resultShow /
    meRankN / road8 / placeW / pMe / kszRankName / rkName / rcvAsk). usage: node perf-probe.js <url> [--origins=tt,cnv,..] [--n=4] [--cpu=4] [--label=x] */
-const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const {chromium}=require('../lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const A=process.argv.slice(2);const URL=A[0];const opt=(k,d)=>{const a=A.find(x=>x.startsWith('--'+k+'='));return a?a.split('=')[1]:d};
 const ORGS=opt('origins','tt,td,cnv,nc,bd,cc,ttg').split(',');const N=+opt('n',4);const CPU=+opt('cpu',4);const LBL=opt('label','');
 const FN=['placeSift','placeEvOk','placeNoteSweep','placeNoteOk','placeLogOk','whyText','resultShow','meRankN','road8','placeW','pMe','kszRankName','rkName','rcvAsk','render','showModal','nextBuoi'];

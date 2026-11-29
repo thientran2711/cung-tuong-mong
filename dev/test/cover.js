@@ -7,7 +7,7 @@
    nặng: the consort really dies (alive false, death ledger «plot»), a servant dies; failure = Danh at once + evidence to the witness, the witness stays ·
    Đức on any wicked deed by weight (known or not), never twice on a road with its own Đức · Danh only when exposed (caught: by the act's weight;
    proven: by weight) · NPCs: the same road on her (threat silences her, bribe = her card, wipe) · every shown number = BAL (changed constant → text). */
-const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const [,,URL,W='755',H='1000',DIR]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:+W,height:+H},deviceScaleFactor:DIR?2:1,serviceWorkers:'block'});
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  await p.goto(URL,{waitUntil:'domcontentloaded'});for(let i=0;i<300;i++){if(await p.evaluate(()=>typeof start==='function'&&!!window.__ctmBuilt).catch(()=>false))break;await sleep(300)}
