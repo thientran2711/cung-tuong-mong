@@ -6,7 +6,7 @@
    (3) C45 night prep (RV3B fixes): BAL.tier.prep strictly rising; card = BAL; «Tập trước» = VỪA (thành) / NHẸ (hỏng) at every art level;
        jewellery +jb on every way; NPC nights land on the same rung per bạc band (law 1); one jb formula (prepJb).
    usage: node dev/test/tier-b13-b3b.js */
-const {chromium}=require('playwright');const D=require('./lib/device');const path=require('path');const ROOT=path.resolve(__dirname,'../..');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const D=require('./lib/device');const path=require('path');const ROOT=path.resolve(__dirname,'../..');
 let fail=0;const ok=(c,m,x)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m+(x!==undefined&&!c?' '+JSON.stringify(x).slice(0,700):''))};
 (async()=>{const srv=await D.serveRoot(ROOT);const b=await chromium.launch();const ctx=await D.newDeviceContext(b,'fold',{deviceScaleFactor:1});const p=await ctx.newPage();
  const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.route(/\.(webp|png|jpe?g|mp3|ogg|m4a|mp4|webm)(\?|$)/i,r=>r.abort());const g=await D.openHost(p,srv.url,{timeout:120000});await g.waitForFunction(()=>typeof start==='function'&&document.getElementById('title')&&window.__ctmBuilt===1,null,{timeout:120000});

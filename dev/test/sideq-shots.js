@@ -1,7 +1,7 @@
 /* review/sideq-trim LOOK stills: a real ask dealt through the rank gate (q72Choose(q72Cands()) at her rank) + the Nhờ tab after accepting two,
    Fold 755x1000@2 and iPad 1180x820@2. node dev/test/sideq-shots.js <outdir> [rank=5]  (after dev/site/build_site.sh; shots never go to git); env TID=<template id> = the first ask is that template
    Prints who asked (kind, rank) and the deadline so the still can be checked against BAL.sideq. */
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path');const ROOT=path.resolve(__dirname,'../..');
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const fs=require('fs'),path=require('path');const ROOT=path.resolve(__dirname,'../..');
 const OUT=process.argv[2]||'/tmp/sideq-shots';const TID0=process.env.TID||'';const RK=+(process.argv[3]||5);fs.mkdirSync(OUT,{recursive:true});
 (async()=>{const b=await chromium.launch();let bad=0;
  for(const [name,w,h] of [['fold',755,1000],['ipad',1180,820]]){process.env.TID=TID0;const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:2});const errs=[];p.on('pageerror',e=>errs.push(e.message));

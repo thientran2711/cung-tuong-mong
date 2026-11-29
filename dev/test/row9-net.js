@@ -6,7 +6,7 @@
    names her in the Hoàng hậu seat check; a Quyền uy one does not — the same rule for a consort's p.th (law 1) · (4) the printed need is her own level
    (no typed 40) · (5) crossing her «than» level up → ONE log line in her nết's voice; staying above → no second line; falling to «ghet» → the cold line;
    first look on an old save = silent · (6) deleted BAL copies have no reader (law 14) · (7) 8 weeks of play, no page error. */
-const {chromium}=require('playwright');const path=require('path');const {execSync}=require('child_process');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const path=require('path');const {execSync}=require('child_process');
 const GAME=process.argv[2]||path.join(__dirname,'..','index.html');
 (async()=>{const b=await chromium.launch();const page=await (await b.newContext({viewport:{width:755,height:1000}})).newPage();const errs=[];
  page.on('pageerror',e=>errs.push(String(e.message).slice(0,160)));page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|Fetch API cannot load/.test(m.text()))errs.push('console: '+m.text().slice(0,160))});

@@ -4,7 +4,7 @@
    the maid title (kitMaidTitle / figure tag pMaid().rw), the crew chip tips, every bottom tab panel, the person card of the maid.
    Each palace-only word (PALACE below) found is listed with its context. Exit 1 when a palace word sits on a surface that must never have one
    (head-count labels, group lists, maid title, figure tags). Panel text hits are listed for the table (some are legit: "Ngày tuyển cung nữ"). */
-const {chromium}=require('playwright');const fs=require('fs');
+const {chromium}=require('../lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs');
 const A=process.argv.slice(2);const URL=A[0];const OUT=A[1]||'scan.json';
 const opt=k=>{const a=A.find(x=>x.startsWith('--'+k+'='));return a?a.split('=')[1]:null};
 const ORGS=(opt('origins')||'tt,td,cnv,nc,bd').split(',');const [wh,d]=(opt('size')||'1180x820@1').split('@');const [W,H]=wh.split('x').map(Number);const SH=opt('shots');
