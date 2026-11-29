@@ -1,0 +1,663 @@
+{
+ "at": "2026-11-29T13:47:11.135Z",
+ "url": "http://127.0.0.1:8780/?khost=1&krot=1",
+ "S": {
+  "name": "Yến Phù Dung",
+  "year": 3,
+  "turn": 30,
+  "tuan": 2,
+  "buoi": 2,
+  "dead": false,
+  "rank": 1,
+  "place": "home"
+ },
+ "top": {
+  "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall kdrea",
+  "id": "",
+  "els": [
+   {
+    "tag": "IMG",
+    "cls": "kpor kporz",
+    "ds": "kav,i,kpz,kpf,kpt,kpx,kld",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     329,
+     919,
+     29,
+     38
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "kemo kemo-binh kemo-m-nod",
+    "ds": "emo,kemop,kemo,kemow,kemoc,kld,kemos",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     327,
+     919,
+     11,
+     11
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt khideout",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,khide,khid,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Giải thích đó là việc học nhạcTốnkhôngĐư",
+    "r": [
+     325,
+     1059,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1095,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-tall kartf2 kopic kok",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1095,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "ds": "kwr,kld",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1095,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kabody",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Giải thích đó là việc học nhạcTốnkhôngĐư",
+    "r": [
+     406,
+     1089,
+     438,
+     71
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kat",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Giải thích đó là việc học nhạc",
+    "r": [
+     406,
+     1089,
+     438,
+     20
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kan",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Giải thích đó là việc học nhạc",
+    "r": [
+     406,
+     1090,
+     414,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SMALL",
+    "cls": "kb",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnkhôngĐượcTâm cơ ++MấtSủng −−Gợi ýTâm ",
+    "r": [
+     406,
+     1109,
+     438,
+     51
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-ton kfill",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốnkhông",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn",
+    "r": [
+     406,
+     1109,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "không",
+    "r": [
+     446,
+     1109,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef n kdup",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "không",
+    "r": [
+     446,
+     1109,
+     37,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-duoc kfill",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "ĐượcTâm cơ ++",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Được",
+    "r": [
+     406,
+     1127,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tâm cơ ++",
+    "r": [
+     446,
+     1127,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef g kdup",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tâm cơ ++",
+    "r": [
+     446,
+     1127,
+     61,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-mat2 kdup",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "MấtSủng −−",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Mất",
+    "r": [
+     406,
+     1144,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sủng −−",
+    "r": [
+     446,
+     1144,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef r kdup",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sủng −−",
+    "r": [
+     446,
+     1144,
+     49,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-hint kofold",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Gợi ýTâm cơ ++; nhưng Sủng −−",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Gợi ý",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tâm cơ ++; nhưng Sủng −−",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef i",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tâm cơ ++; nhưng Sủng −−",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kobang",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "!",
+    "r": [
+     826,
+     1065,
+     22,
+     22
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt khideout",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,khide,khid,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Đưa đàn cho ngài thửTốnkhôngĐượcSủng ++,",
+    "r": [
+     325,
+     1199,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1235,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-tall kartf2 kopic kok",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1235,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "ds": "kld,phOrig",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1235,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kabody",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Đưa đàn cho ngài thửTốnkhôngĐượcSủng ++,",
+    "r": [
+     406,
+     1229,
+     438,
+     71
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kat",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Đưa đàn cho ngài thử",
+    "r": [
+     406,
+     1229,
+     438,
+     20
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kan",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Đưa đàn cho ngài thử",
+    "r": [
+     406,
+     1230,
+     414,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SMALL",
+    "cls": "kb",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnkhôngĐượcSủng ++, Ân tình ++MấtDanh −",
+    "r": [
+     406,
+     1249,
+     438,
+     51
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-ton kfill",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốnkhông",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn",
+    "r": [
+     406,
+     1249,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "không",
+    "r": [
+     446,
+     1249,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef n kdup",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "không",
+    "r": [
+     446,
+     1249,
+     37,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-duoc kfill",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "ĐượcSủng ++, Ân tình ++",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   }
+  ]
+ },
+ "Q": [
+  "Hoàng thượng"
+ ]
+}
