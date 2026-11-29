@@ -50,6 +50,9 @@ const TAP=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
     B r6 coop-e2e s0-3 on LIVE c2ac3711: a servant guest's cnvScold «… quở mắng» stood as 3 plaques, the bot knew only «Tiếp ▸» / m<k> → seat stuck for good */
  {const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled&&!x.closest('[hidden]');const go=[...document.querySelectorAll('.kfoc .kpk-gob,.kpk-go .kpk-gob')].find(vis);
   if(go){window.__kpkN=(window.__kpkN||0)+1;go.click();return'x'}
+  /* 4d. a mini-game intro on the focus scene (.kfoc-skip «Bỏ qua — kết quả thường» beside «Sẵn sàng — bắt đầu chơi»): a player who will not play takes the
+     plain result (B r6 coop-e2e LIVE run, a servant host stuck on it with Q empty) */
+  const sk=[...document.querySelectorAll('.kfoc .kfoc-skip')].find(vis);if(sk){window.__kpkN=(window.__kpkN||0)+1;sk.click();return'x'}
   const pk=[...document.querySelectorAll('.kfoc .kpk-b')].find(x=>vis(x)&&!x.classList.contains('kfoc-off')&&x.getAttribute('aria-pressed')!=='true');if(pk){window.__kpkN=(window.__kpkN||0)+1;pk.click();return'x'}}
  /* 5. the steal mini-game window (jsmg herGame after «Tranh sủng» / «Chặn ngự giá», kg82): «Thôi, không chơi» on its intro, the result frame's kit ✕
     — never under a full-screen scene (a player touches the scene first) */
