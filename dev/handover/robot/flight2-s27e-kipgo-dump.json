@@ -1,0 +1,237 @@
+{
+ "vp": {
+  "w": 1180,
+  "h": 820
+ },
+ "kipgo": {
+  "left": 405,
+  "top": 747,
+  "w": 602,
+  "h": 40,
+  "bottom": 787
+ },
+ "anc": [
+  {
+   "t": "BUTTON.kbtn kipgo",
+   "ov": "visible",
+   "sh": 38,
+   "ch": 38,
+   "st": 0,
+   "pos": "sticky",
+   "h": "40px",
+   "mh": "none"
+  },
+  {
+   "t": "DIV.kipw kshop has",
+   "ov": "visible",
+   "sh": 787,
+   "ch": 787,
+   "st": 0,
+   "pos": "static",
+   "h": "787.219px",
+   "mh": "none"
+  },
+  {
+   "t": "DIV.opts kpopts kiphas k3btns k3rows",
+   "ov": "auto",
+   "sh": 807,
+   "ch": 433,
+   "st": 0,
+   "pos": "sticky",
+   "h": "433.125px",
+   "mh": "none"
+  },
+  {
+   "t": "DIV.k3right",
+   "ov": "clip",
+   "sh": 698,
+   "ch": 698,
+   "st": 0,
+   "pos": "relative",
+   "h": "698px",
+   "mh": "720px"
+  },
+  {
+   "t": "DIV.k3body",
+   "ov": "visible",
+   "sh": 720,
+   "ch": 720,
+   "st": 0,
+   "pos": "static",
+   "h": "720px",
+   "mh": "none"
+  },
+  {
+   "t": "DIV#mb.body",
+   "ov": "clip",
+   "sh": 720,
+   "ch": 720,
+   "st": 0,
+   "pos": "static",
+   "h": "720px",
+   "mh": "none"
+  },
+  {
+   "t": "DIV.dlg kpsc kipdlg kpanel kszf ksz3 kszlive",
+   "ov": "hidden",
+   "sh": 778,
+   "ch": 778,
+   "st": 0,
+   "pos": "relative",
+   "h": "780px",
+   "mh": "780px"
+  },
+  {
+   "t": "DIV#modal.modal kri-hide",
+   "ov": "visible",
+   "sh": 820,
+   "ch": 820,
+   "st": 0,
+   "pos": "fixed",
+   "h": "820px",
+   "mh": "none"
+  }
+ ],
+ "closers": [
+  {
+   "t": "Lui",
+   "cls": "kit-x",
+   "r": {
+    "left": 973,
+    "top": 31.5,
+    "width": 36,
+    "height": 36
+   }
+  },
+  {
+   "t": "Chọn món",
+   "cls": "kshg kipg",
+   "r": {
+    "left": 405,
+    "top": 367.875,
+    "width": 602,
+    "height": 185.359375
+   }
+  },
+  {
+   "t": "Váy lụa bách điệp",
+   "cls": "kshpic",
+   "r": {
+    "left": 425.4800109863281,
+    "top": 378.3550109863281,
+    "width": 89.04000854492188,
+    "height": 89.03997802734375
+   }
+  },
+  {
+   "t": "Váy lụa bách điệp",
+   "cls": "kitem kitem-slot kig0",
+   "r": {
+    "left": 425.4800109863281,
+    "top": 378.3550109863281,
+    "width": 89.04000854492188,
+    "height": 89.03997802734375
+   }
+  },
+  {
+   "t": "Trâm thạch anh hồng",
+   "cls": "kshpic",
+   "r": {
+    "left": 546,
+    "top": 380.875,
+    "width": 84,
+    "height": 84
+   }
+  },
+  {
+   "t": "Trâm thạch anh hồng",
+   "cls": "kitem kitem-slot kig0",
+   "r": {
+    "left": 546,
+    "top": 380.875,
+    "width": 84,
+    "height": 84
+   }
+  },
+  {
+   "t": "Ngọc bội lá sen",
+   "cls": "kshpic",
+   "r": {
+    "left": 664,
+    "top": 380.875,
+    "width": 84,
+    "height": 84
+   }
+  },
+  {
+   "t": "Ngọc bội lá sen",
+   "cls": "kitem kitem-slot kig1",
+   "r": {
+    "left": 664,
+    "top": 380.875,
+    "width": 84,
+    "height": 84
+   }
+  },
+  {
+   "t": "Vòng phỉ thúy",
+   "cls": "kshpic",
+   "r": {
+    "left": 782,
+    "top": 380.875,
+    "width": 84,
+    "height": 84
+   }
+  },
+  {
+   "t": "Vòng phỉ thúy",
+   "cls": "kitem kitem-slot kig1",
+   "r": {
+    "left": 782,
+    "top": 380.875,
+    "width": 84,
+    "height": 84
+   }
+  },
+  {
+   "t": "Ghi chú",
+   "cls": "khap kgl kfx kgnb",
+   "r": {
+    "left": 606.765625,
+    "top": 922.40625,
+    "width": 19,
+    "height": 19
+   }
+  },
+  {
+   "t": "",
+   "cls": "opt ka kodw kipcard",
+   "r": {
+    "left": 711,
+    "top": 561.234375,
+    "width": 296,
+    "height": 193.375
+   }
+  },
+  {
+   "t": "Xem thêm",
+   "cls": "kobang",
+   "r": {
+    "left": 721,
+    "top": 729.546875,
+    "width": 276,
+    "height": 17.0625
+   }
+  },
+  {
+   "t": "",
+   "cls": "kbtn kipgo",
+   "r": {
+    "left": 405,
+    "top": 747,
+    "width": 602,
+    "height": 40
+   }
+  }
+ ]
+}
