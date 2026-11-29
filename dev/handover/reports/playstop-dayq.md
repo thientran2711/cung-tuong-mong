@@ -68,3 +68,26 @@ Paint / navigation only: no S key, no random draw, no number, no player-visible 
 | dayq-hold.js | PASS 50 cases |
 | dayq-order.js | PASS |
 Not run here: quickcheck alone (slow suite) and dayq-noturn.js (night gate untouched) — for the reviewer if wanted.
+
+## PLAYSTOP-DAYQ r2 (MAIN 194 order 29/11 00:24Z) — ROLLOVER HANDOVER (ctx 53 %, ceiling 60 %)
+Order: hidden-queue softlock still fires on review/lr4-unitG 35bc7b3d (= LIVE + PLAYSTOP-DAYQ): d-ps-oan-sweep «empnight #0 → Sang buổi disabled,
+nothing on screen (Q 2–4)»; D c2 «Áo trái mùa» (d-ps-maid) + «Hàng chợ đen → Mua» (Q=1). Test D-PS-heir 4c2f221e (jnolock kitQClean) on G; else fix the
+family at the root (a queued card never shown → shown or dropped with a Sổ ghi line; «Sang buổi» never dead); scan + before/after; RV READY → RV-198,
+LAND → LR-RULES-6 session_018GAZkBTUD4mB46jGBQUftS. Lands as play-stopper after the freeze.
+Branch **review/playstop-dayq2** on 35bc7b3d (test files only so far).
+Done so far:
+1. «Áo trái mùa» REPRODUCED on G (`GAME=<G index.html> PSDBG=1 node dev/test/d-ps-maid.js 1 fold 6`, test copied from review/d-ps-maid + GAME env +
+   PSDBG trace). Trace at the stuck moment: Q = [Áo trái mùa], #modal hidden, **dqActEl = `.kmov.kcf.km-full.kcf-act.kcf-dim`** = the night
+   «Lật thẻ bài» flip scene (jflip kitCardFlip) ON SCREEN with «Chạm để bỏ qua» (screenshot looked at: the flip deck fills the screen). Gate (c)
+   holds the card behind a real scene she can tap → **not a hidden queue; harness gap**: d-ps-maid counts only #modal / .krbox as «a dialog», never a
+   .kmov scene. A player taps the scene → final → its kit button → the card shows. NOT yet proven end-to-end (successor: in the hidden branch, tap the
+   .kmov scene + its button, then check the card shows and the buổi turns).
+2. empnight REPRODUCED on G 1/2 runs (iPad, `DPSDBG=1 node dev/test/d-ps-oan-sweep.js <G> ids=empnight`): «Sang buổi disabled with nothing on
+   screen (Q 3 «Việc khó xử»)». The sweep's check is `!modal && next disabled` — it also ignores .kmov scenes (empnight = night card → likely the same
+   flip / night scene). NEXT STEP: add the same PSDBG trace (copy the block from d-ps-maid.js) at that check; if dqActEl is a .kmov/kcf on screen →
+   harness gap (report to D + MAIN, no game fix); if dqActEl is null and the card is held by an inner gate → real; then the root fix = a jdayq net:
+   a card hidden with a FREE screen for N × BAL.dayq.wake is painted through the base painter or dropped with a Sổ ghi line (law 11 «never lost»: prefer
+   moving it to the Sổ ghi + log).
+3. D-PS-heir kitQClean (null card net) NOT yet tested on G; it targets null entries (jdc dcGateK null) — a different member; both traces above show a
+   valid object Q[0], so heir alone will not change them.
+4. «Hàng chợ đen → Mua» (Nội vụ phủ điều người, Q=1): not run yet (D caveat: forced servant count > rank cap) — same harness, check for .kmov first.
