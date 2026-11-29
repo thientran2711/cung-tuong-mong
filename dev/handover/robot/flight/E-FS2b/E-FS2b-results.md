@@ -8,3 +8,5 @@ Coordinator: Foreman E c2 session_01DgYSWnnXDjEVYRXFUV6eEd. Harness e0cad544 + d
 
 ## PLAYSTOP 08:10Z — «Đại hàn, tuyết lớn» (VIỆC), class `dlg kpsc kipdlg kpanel` (note kipdlg = item-picker class; the kipgo picker was hit just before)
 dlg 310,123 560x574; #mb overflow auto sh 767 ch 531 st 236 (bottom); div.k3right r 325,693 h 0px mh 0px sh 1017 ch 0 → 3 options «Chia than của mình cho n… / Mời nàng ta sang cung mì… / Đóng cửa giữ than cho mì…» below the 820 px screen; hooks [] (no kesdlg/kdscroll/kdper/kdreach). Same .k3right-collapse family as E-FS2 L14 / E-S5F / FS4-speed-5. Evidence: E-FS2b-ipad-2-nohit-Daihan.png + -dump.json.
+
+2nd hit same life ~08:20Z: «Thái hậu bệnh nặng» class dlg kpsc kpanel (no kipdlg), .k3right h 0 sh 1181, #mb st 236 bottom, hooks [] — options «Tự tay hầu thuốc…/Mua thuốc quý dâng…» below screen. Evidence E-FS2b-ipad-2-nohit-Thaihau{.png,-dump.json}.
