@@ -128,6 +128,7 @@ function dcBorrow(to,from,e,o){o=o||{};const D=BAL.dc;const inv=dcInv(from);cons
 /* give back every piece whose festival tuần has passed (her seat handles the pieces she holds and the pieces she lent) */
 function dcGiveBack(holder,e,where){const e0from=e.bor&&e.bor.from;const own=dcByKey(e0from);const w=wdOf(holder);const bid=dcBid(e);
  if(where==="slot"){const pi=dcInv(holder).findIndex(x=>x&&x.dcPrev);if(pi>=0){const prev=dcInv(holder).splice(pi,1)[0];delete prev.dcPrev;w.tram=prev}else w.tram=null}
+ else if(where==="yslot"){const pi=dcInv(holder).findIndex(x=>x&&x.dcPrevY);if(pi>=0){const prev=dcInv(holder).splice(pi,1)[0];delete prev.dcPrevY;w.y=prev}else w.y=null}
  else{const i=dcInv(holder).indexOf(e);if(i>=0)dcInv(holder).splice(i,1)}
  delete e.bor;delete e.dcPrev;dcUnrec(own,bid);
  if((own&&own.coop)||dcOther(e0from))return own;/* lent by the other seat's player (found or not in the list this moment): she takes it back on her own seat */
@@ -179,6 +180,7 @@ function dcLedger(back){const L=[S].concat(dcWorld()?(typeof rivals!=="undefined
 function dcReturn(){if(!S)return;const me=dcOwnKey(S);const back=[];
  const scan=(p,mine)=>{if(!p)return;const w=wdOf(p);const W=dcWorld(),G=dcGuest();const isMe=f=>f===me||f==='me'||/^me:/.test(f||'');const due=e=>e&&e.bor&&e.bor.due<dcWk()&&(mine||(W&&(isMe(e.bor.from)||/^id:/.test(e.bor.from))));/* r3: the guest's lent pieces on her copies of NPCs: her book (dcLedger, her clock) settles them, not the host's due on the copy */
   if(w&&due(w.tram)){const e=w.tram;const o=dcGiveBack(p,e,"slot");back.push([e,p,o])}
+  if(w&&due(w.y)){const e=w.y;const o=dcGiveBack(p,e,"yslot");back.push([e,p,o])}/* NOTICE-ORDER r3: a borrowed robe worn for the season (dcSeasonBorrow) */
   for(const e of dcInv(p).slice())if(due(e)){const o=dcGiveBack(p,e,"inv");back.push([e,p,o])}};
  const sc=(p,m)=>{try{scan(p,m)}catch(x){console.error("dcReturn",x)}};/* one odd chest never stops the others' returns */
  sc(S,true);for(const v of (typeof rivals!=="undefined"?rivals:[]))if(v&&!v.coop)sc(v,false);
@@ -186,7 +188,7 @@ function dcReturn(){if(!S)return;const me=dcOwnKey(S);const back=[];
  /* r3 review: a trâm put aside for a loan (dcPrev) whose loan is no longer on the hair (the borrowed piece was taken off / swapped for her own
     before it went back) keeps no mark: the mark hid it from every road (dcOwnFit: «Cài … của mình», lending) for good. Her seat for her; NPCs only where the
     world is kept (the guest never writes her copy of an NPC: r4 lesson). Only the mark goes: what she wears is her own choice. */
- const heal=p=>{try{const w=wdOf(p);if(!w||(w.tram&&w.tram.bor))return;const inv=dcInv(p);for(const e of inv)if(e&&e.dcPrev&&!e.bor)delete e.dcPrev}catch(x){}};
+ const heal=p=>{try{const w=wdOf(p);if(!w)return;const inv=dcInv(p);if(!(w.tram&&w.tram.bor))for(const e of inv)if(e&&e.dcPrev&&!e.bor)delete e.dcPrev;if(!(w.y&&w.y.bor))for(const e of inv)if(e&&e.dcPrevY&&!e.bor)delete e.dcPrevY}catch(x){}};
  heal(S);if(dcWorld())for(const v of (typeof rivals!=="undefined"?rivals:[]))if(v&&!v.coop)heal(v);
  for(const [e,p,o] of back){try{log(o?`${dcNm(e.k)} đã trả về cho ${dcName(o)}.`:`${dcNm(e.k)} không còn chủ để trả, đã nộp về Nội vụ phủ.`)}catch(x){}}}
 /* ---------- the gate frame (her) ---------- */
@@ -262,12 +264,23 @@ const dcSeasonCard=rcpReg("dcSeason",kind=>{if(!S||!dcOffSeason(S))return null;c
   opts:[dcSeasonOwn(S)?{n:"Thay bộ hợp mùa",fx:{},x:`thành: chọn một bộ hợp mùa ${now} trong rương, mặc ngay (tốn ${BAL.btn.wear.k} khắc khi mặc) · khỏi bị chê ở buổi thỉnh an tới`,go:()=>setTimeout(dcSeasonPick,0)}
    :(b=>b?{n:`Mua ${b.w.n}`,fx:{bac:-b.pr},x:`tốn: Bạc ${b.pr} · thành: thái giám Nội vụ phủ mua về, mặc ngay · khỏi bị chê ở buổi thỉnh an tới`,go:()=>{const e={k:b.k,from:"buy"};const n=wdWearEntry(S,e);if(n)try{log(`Nhờ thái giám mua ${n} hợp mùa ${now}, mặc ngay.`);render()}catch(x){}}}
      :{n:"Thay bộ hợp mùa",fx:{},off:true,x:`thành: chưa có bộ hợp mùa ${now} nào ở phẩm của ngươi`})(dcSeasonBuyFit(S)),
+   ...(dcSeasonOwn(S)?[]:(L=>L?[{n:`Mượn ${L.w.n} của ${dcName(L.v)}`,fx:{},kgt:L.v/* the lender's kit portrait on the card (jopic: an option naming its person) */,x:`tốn: ${BAL.dc.bor.khac} khắc · thành: mặc ngay áo hợp mùa ${now}, qua tuần sau trả · kèm: ${dcRelW(L.v,-BAL.dc.bor.use)}`,
+      go:()=>{if(!can(BAL.dc.bor.khac))return;if(dcSeasonBorrow(L)){spend(BAL.dc.bor.khac);try{log(`Mượn ${L.w.n} của ${dcName(L.v)} mặc cho hợp mùa ${now}; qua tuần sau phải trả.`);render()}catch(x){}}}}]
+     :[{n:"Mượn áo hợp mùa",fx:{},off:true,x:`thành: chưa có người thân thiết nào có áo hợp mùa ${now} để cho mượn`}])(dcSeasonLenders(S)[0])),
    {n:"Để sau",fx:{},x:`thành: giữ bộ đang mặc, không tốn khắc · kèm: ${warn?"từ tuần sau":"tuần sau"} còn mặc trái mùa thì lại bị chê ở buổi thỉnh an`}]};Q.push(m);return m});
 /* her own robe / cloth of this season (the same pieces the «hợp mùa» slot lists) */
 function dcSeasonOwn(p){try{const sn=dcSeason(),P=Math.min(8,wdPOf(p));return dcInv(p).some(e=>{if(!e||e.h||e.bor)return false;const w=WD_ITEMS[e.k];if(w)return w.sl==="y"&&w.P<=P&&dcYSeasons(e.k).includes(sn);
   const it=IT[e.k];if(!it||!it.dr||typeof wdFabOf!=="function")return false;const g=wdFabOf(e.k);return !!g&&dcYSeasons(g).includes(sn)})}catch(e){return false}}
 /* the robe of this season the eunuch can buy at her phẩm (the cheapest of the highest phẩm ≤ hers that has one), as the NPC road dcBuyFit does for trâm */
 function dcSeasonBuyFit(p){try{const sn=dcSeason(),P=Math.min(8,wdPOf(p));for(let q=P;q>=0;q--){let best=null;for(const k of wdPool("y",q,true)){const w=WD_ITEMS[k];if(!w||w.nt||!dcYSeasons(k).includes(sn))continue;const pr=wdPrice({k})|0;if(!best||pr<best.pr)best={k,w,pr}}if(best)return best}/* her own phẩm first (never a cung nhân robe for a phi tần while one of her phẩm exists), the cheapest of that phẩm */return null}catch(e){return null}}
+/* NOTICE-ORDER r3 (RV-207, law 2 «can't afford → another road», THE ONE LOAN RULE): a close consort (thiện cảm ≥ thân, as dcLenders) who owns a
+   free robe of this season at or under her phẩm lends it; dcBorrow moves the real piece (law 6c), the robe she wore waits in her chest (dcPrevY)
+   and comes back on when the loan goes home at the next tuần (dcReturn «yslot») */
+function dcSeasonLenders(to){const D=BAL.dc.bor;const L=[];try{if(typeof rivals==="undefined"||!dcLend())return L;const sn=dcSeason(),P=Math.min(8,wdPOf(to));
+ for(const v of rivals){if(!v||v===to||!v.alive||v.out||v.confined||v.coop)continue;if(aff(v,to)<netTh(v,"than"))continue;
+  const e=dcInv(v).find(x=>dcFree(x)&&WD_ITEMS[x.k]&&WD_ITEMS[x.k].sl==="y"&&!WD_ITEMS[x.k].nt&&WD_ITEMS[x.k].P<=P&&dcYSeasons(x.k).includes(sn));if(e){L.push({v,e,w:WD_ITEMS[e.k]});if(L.length>=D.max)break}}}catch(x){}return L}
+function dcSeasonBorrow(L){if(!dcBorrow(S,L.v,L.e))return false;const inv=dcInv(S);const i=inv.findIndex(x=>x&&x.bor&&x.k===L.e.k&&x.bor.from===dcOwnKey(L.v));if(i<0)return true;
+ const b=inv.splice(i,1)[0];const w=wdOf(S);if(w.y){inv.push(Object.assign(w.y,{dcPrevY:1}))}w.y=b;return true}
 /* the Y phục slot (jwdinv wdSlotOpen, kit item grid) with only the pieces of this season */
 function dcSeasonPick(){try{if(typeof wdSlotOpen!=="function")return;wdSlotOpen({wd:"y",label:"Y phục",season:1,ghost:WD_ITEMS.y_luamoc?WD_ITEMS.y_luamoc.icon:""})}catch(e){console.error("dcSeasonPick",e)}}
 function dcWeek(){if(!dcOn()||!S||S.dead)return;const R=typeof rivals!=="undefined"?rivals:[];
