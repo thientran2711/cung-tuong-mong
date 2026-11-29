@@ -4,7 +4,7 @@
    JS heap + DOM nodes + listeners sampled every EVERY buổi. Prints one row per sample and the slope (MB per 100 buổi) over the second half.
    usage: node dev/test/flight-mem.js [dev=fold] [buoi=300] [every=20] */
 'use strict';
-const {chromium}=require('playwright');const D=require('./lib/device');const {procs}=require('../measure/renderer-mem-lib');
+const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; review road-dialogue r1, law 11) */;const D=require('./lib/device');const {procs}=require('../measure/renderer-mem-lib');
 const A=Object.fromEntries(process.argv.slice(2).map(s=>{const i=s.indexOf('=');return i<0?[s,'1']:[s.slice(0,i),s.slice(i+1)]}));
 const DEV=A.dev||'fold',NB=+(A.buoi||300),EV=+(A.every||20);const sleep=t=>new Promise(r=>setTimeout(r,t));
 (async()=>{const srv=await D.serveRoot(process.env.GAME_ROOT);
