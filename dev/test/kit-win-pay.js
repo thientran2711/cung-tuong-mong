@@ -12,7 +12,7 @@ const {chromium}=(require('./lib/bigpage'),require('playwright'));const fs=requi
   const r=await p.evaluate(()=>{const B=[...document.querySelectorAll('#modal .opts > button.ka')];const row=(b,re)=>[...b.querySelectorAll('.kr')].find(r=>!r.classList.contains('kofold')&&re.test((r.querySelector('.krl')||{}).textContent||''));
    return B.map(b=>{const t=row(b,/^Tốn$/),g=row(b,/^(Được|Thành)$/);const it=r=>r?[...r.querySelectorAll('.krv>.ef')].map(e=>e.textContent.trim()):[];return {n:(b.querySelector('.kan')||b).textContent.slice(0,24),ton:it(t),gain:it(g)}})});
   const a=r.find(x=>/Đút lót/.test(x.n)),c=r.find(x=>/Nhờ người/.test(x.n));const e=[];
-  if(!a||!a.ton.includes('Bạc 30 (khi thành)'))e.push('win-price not in Tốn '+JSON.stringify(a));
+  if(!a||!a.ton.map(t=>t.replace(/\u00a0/g,' ')).includes('Bạc 30 (khi thành)'))e.push('win-price not in Tốn '+JSON.stringify(a));
   if(a&&a.gain.some(t=>/Bạc/.test(t)))e.push('bạc still in Thành '+JSON.stringify(a));
   if(!c||!c.ton.includes('Bạc 10')||c.ton.some(t=>/khi thành/.test(t)))e.push('sure option Tốn wrong '+JSON.stringify(c));
   await p.screenshot({path:`${OUT}/${W}x${H}-winpay.jpg`,type:'jpeg',quality:70});if(e.length)bad++;console.log(`${W}x${H}`,e.length?'FAIL '+e.join('; '):'PASS',JSON.stringify(r));await ctx.close()}
