@@ -473,6 +473,9 @@ Mất   Đức 30→26 (−4) · Hoàng hậu Liễu Họa Mi: ghét ngươi hơ
      (law 6: hidden effects stay hidden). The name-mask (`kaNamed`, «???») applies as everywhere.
   4. row **«Ai làm»** (`.kr-by`, two-way law 1): an NPC's deed on HER — «Tần Vu Uyển Đình: nói xấu ngươi bên gối · thành» — ONLY when the span's
      Sổ ghi names that person; then her own Được / Mất / Kèm as before.
+  5. row **«Tin»** (`.kr-tin`, RESULT-GON, owner 29/11 19:34Z «danh sách này phải làm gọn»): AFTER Mất, the palace NEWS of the span that touches HER play
+     (jnsieve `nsNewsSplit` / `nsNewsW`), at most `BAL.news.card.newsMax` 3 lines of weight ≥ `newsMin`, first sentence only; never in Được (news is not a gain);
+     the rest only in the Sổ ghi, counted in «Xem đủ trong Sổ ghi (+n)»; «biết tên» rows ≤ `knowMax` 2. Same kit row markup (.kr/.krl/.krv/.kitem). Test `dev/test/result-gon-scan.js`.
   An outer act's aims (`outer:1`: doAct, talk, servAct, empAct) are closed by their wrapper when the act ends; others are shown once.
   Test: `node dev/test/ob-verdict.test.js index.html <shots>` (real-tap night pillow thành / hỏng / bỏ dở on Fold + iPad, deed + talk scan, two-way, old save).
 - **7.4 RESULT FIRST (OB-VERDICT-3, owner OD 26/11 ~18:15Z «Bấm xong á, không có thấy cái kết quả … tôi phải thấy kết quả ngay lập tức của những cái nút mà tôi bấm»).**
