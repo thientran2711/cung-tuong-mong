@@ -37,9 +37,11 @@ FC.INFO=INFO;
 FC.list=function(p){const out=[];p=KIT_FACEFX.person(p)||p;if(!p)return out;
  KIT_FACEFX.each(p,(d,st)=>{try{if(!INFO[d.id]||!KIT_FACEFX.seenOf(d,p,st))return;if(d.chip&&!d.chip(p,st))return;if(d.id==="ill"&&st.ill&&p!==S&&["consort","player"].includes(KIT_FACEFX.kind(p)))return;
   const i=INFO[d.id](p,st);if(!i)return;i.id=d.id;i.sac=d.sac?Math.round(d.sac(p,st)||0):0;out.push(i)}catch(e){}});
- try{if(typeof scarOf==="function"&&p.scar&&(p===S||(typeof knows==="function"&&knows(p)))){const s=scarOf(p);if(s)out.push({id:"scar",n:`Hủy dung (${s.name})`,why:SCARHOW[p.scar.how]||"vết thương trên mặt",left:s.weeksLeft,sac:s.sacLost,
+ try{if(typeof scarOf==="function"&&p.scar&&(p===S||(typeof knows==="function"&&knows(p)))){const s=scarOf(p);if(s)out.push({id:"scar",n:`Hủy dung (${s.name})`,why:SCARHOW[p.scar.how]||"vết thương trên mặt",left:s.weeksLeft,sac:FC.scarLoss(p,s),
   cure:["Để tự lành · nhẹ","Che mạng khi ra ngoài · nhẹ: bớt Sắc mất","Mời thái y chữa trị · vừa","Ngọc dung cao · nặng (bạc) hoặc xin Thái hậu ban Tuyết liên · nặng: lành không sẹo"],card:"j70scar",title:"Chữa vết thương"})}}catch(e){}
  return out};
+/* RV-197c (law 4): the scar's Sắc loss = what effSac takes for it (j70 + jveil veil grades), measured, never a second formula */
+FC.scarLoss=function(p,s){try{if(typeof effSac==="function"&&p&&p.scar){const sc=p.scar;let a;try{p.scar=null;a=effSac(p)}finally{p.scar=sc}return Math.max(0,Math.round(a-effSac(p)))}}catch(e){}return s&&s.sacLost||0};
 FC.text=c=>`${c.n} · vì ${c.why}${c.left?` · còn ${c.left} tuần`:""}`;
 FC.short=c=>`${c.n}${c.left?` · còn ${c.left} tuần`:""}`;
 FC.ref=p=>{try{if(p===S)return"me";if((rivals||[]).includes(p))return String(p.id);if(p&&p.sid!=null)return"sv:"+p.sid;return p&&p.name?p.name:""}catch(e){return""}};
@@ -48,7 +50,7 @@ function esc0(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 FC.chips=function(p,short){const L=FC.list(p);return L.length?kitChips(L.map(c=>FC.chip(p,c,short))):""};
 FC.loss=function(p){return FC.list(p===undefined?S:p).reduce((s,c)=>s+(c.sac||0),0)};
 /* Sắc lost by every condition, including the ones she cannot see on someone else (rules side); for HER = all of hers */
-FC.lossAll=function(p){let n=0;try{KIT_FACEFX.each(p,(d,st)=>{if(d.sac)n+=Math.round(d.sac(p,st)||0)})}catch(e){}try{if(p&&p.scar)n+=Math.round(p.scar.d*(p.scar.veil?2/3:1))}catch(e){}return n};
+FC.lossAll=function(p){/* RV-197c (law 4): the face conditions with the SAME d.sac jface's effSac subtracts + the scar MEASURED from effSac (FC.scarLoss: j70 + jveil veil grades) — never the fixed 2/3 copy; the veil item's own effect is wear, not a condition */let n=0;try{KIT_FACEFX.each(p,(d,st)=>{if(d.sac)n+=Math.round(d.sac(p,st)||0)})}catch(e){}try{if(p&&p.scar)n+=FC.scarLoss(p,typeof scarOf==="function"?scarOf(p):null)}catch(e){}return n};
 FC.sacNow=function(p){p=p||S;return Math.max(0,(p.sac||0)-FC.lossAll(p))};
 /* the ONE Sắc text for every place that prints a person's Sắc (law 11 scan dev/test/kk87-fcond-scan.js): «59 · gốc 71» while a condition takes some off.
    For someone else only what she can SEE counts (a hidden poison never shows on their number). */
