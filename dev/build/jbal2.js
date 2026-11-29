@@ -811,8 +811,13 @@ Object.assign(BAL,{selx:{intake:{min:3,max:5},yard:{n:12,perRound:4,kept:4},coop
  /* D-SELX-FAIR (26/11, measured dev/measure/selx-tune.js + selx-fair.js; law 1): w.duc .15 → .05 (her fresh Đức is 30 at every start while the girls are
     drawn on the consort scale, ≈ 48: at .15 that gap alone put an average player under the base rate of yard.kept / yard.n), w.tai .1 → .15 (talent counts like
     Sắc), w.mini 1.5 → 2 and w.dd / w.hx .75 → 1 (the three tests decide more than the luck, keeping the accepted ratio mini ½ · đối đáp ¼ · hành xử ¼, OD 23/11 ~23:47Z (c)); the same formula for every girl. Kept-rate «Cúi đầu» .18 → .45 · board «Giỏi» .42 → .83
-    · «Giỏi» + the valued answers .78 → .99, rising with Tài. */
- w:{sac:.15,duc:.05,tai:.15,mini:2,dd:1,hx:1,imp:.45,base:20},noise:3,placeStep:[1,0,0,-1],cap:3,npcRank:[[0,60],[1,40]],npcAge:[BAL.ageMin,3],npcMini:{base:3,lv:1.4,r:1},hoaThan:["nc","bd","pf"],hoaThanCap:4,hoaThanSac:70,
+    · «Giỏi» + the valued answers .78 → .99, rising with Tài.
+    · BANHOA-KEEP4 (28/11, owner OD 28/11 ~19:25Z «Giữ 4, chỉnh số lại đi»; laws 1/4/7): after D-BANHOA-SOLO the girls are judged on their real board level, so the
+    honest contest fell to kept .25 / .40 / .35 / .85 (cautious / speed / greedy / perfect, robot). Retune, BAL only, same formula for every girl: npcMini.base 3 → 2
+    (a girl's board mark at level 0 = 2, rising BAL npcMini.lv a level, the same steps as before) and the three tests ×1.5 (mini 3 · đối đáp 1.5 · hành xử 1.5 — the
+    accepted ratio ½ · ¼ · ¼ unchanged), so her play counts more than the drawn Sắc/Tài. Measured at the contest of the real 3 days (60 lives, true chance): .43 / .40 / .60 / 1.00
+    (LIVE feel .45 / .40 / .65 / .95). */
+ w:{sac:.15,duc:.05,tai:.15,mini:3,dd:1.5,hx:1.5,imp:.45,base:20},noise:3,placeStep:[1,0,0,-1],cap:3,npcRank:[[0,60],[1,40]],npcAge:[BAL.ageMin,3],npcMini:{base:2,lv:1.4,r:1},hoaThan:["nc","bd","pf"],hoaThanCap:4,hoaThanSac:70,
  fav:{plus:3,minus:-3,mini:[[8,4],[5,2],[0,-2]]},days:3,lodge:{n:"Dưỡng Tú viện",x:.303,y:.338,so:[["dong","Đông sở"],["tay","Tây sở"],["bac","Bắc sở"]],sanh:["sanh","Tiền sảnh"]},npcMatch:{hit:8,miss:3,none:5},
  /* THE 3 DAYS (SELSCENE-4, jselxday; OD 24/11 ~07:05Z / ~08:20Z): beat = khắc of each fixed beat (gate + roll-call, rooms, dress, the yard buổi, each test, day-3 teaching;
     yardDrama = yard khắc spent before the yard drama); lesson = the Tiền sảnh drill (k = khắc of effort kỹ / vừa / qua loa; mark 0..10 = base + duc·Đức + eff·effort ± r,
@@ -2717,6 +2722,8 @@ for(const c in BAL.charge.C)Object.defineProperty(BAL.charge.C[c],"need",{config
    not found (j7); side = the one she did not stand with in a quarrel (j7 «Báo cho» / «Đứng về phía»), warn = the one she warned against (j7 «Cảnh báo»);
    favour = the daily small dislike of a consort she out-favours (j8 rivalsTurn); maidMock = a consort hurt by her maid's act for her (jagacts3 X.rel stays). */
 BAL.ghetHit={frame:10,retort:20,poetWin:10,giftFail:20,tell:30,cookFail:10,side:15,warn:20,favour:1};
+/* D3 (owner 26/11 ~01:25Z, jctn): first place in ANY contest kind ⇒ the winner (her, an NPC, the co-op friend: two-way) also serves that night; on = the rule; rewards and lật thẻ odds unchanged */
+BAL.ctn={on:true,waitMs:1500/* her night card waits this long for the contest's own result (toast / podium) before it shows anyway */};
 
 /* D-FAMILY-GIFT (OD 26/11 (c), expert table dev/handover/reports/d-family-gift.md §EXPERT): gifts / silver she (or an NPC consort) sends to her OWN family
    through a eunuch and the palace gate (jfamg). Tiers Nhẹ · Vừa · Nặng (law 2): k = khắc; fee = Bạc to the eunuch who carries it; Nhẹ = a little thing she
