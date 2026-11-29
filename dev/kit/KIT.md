@@ -5342,10 +5342,25 @@ Owner (verbatim, 19:25Z): «Tôi nghĩ á là cái khung thông báo mà đượ
   `legend:false` hides the key line; `cols` = boxes per row (default `KIT_SIZE.nstrip.cols` 10; a narrow host may pass `KIT_SIZE.nstrip.narrowCols` 5 = 2×5 like §58).
 - `kitNightStripNow(o)` = the live tuần: `S.ledger` of this tuần (only while `ldOn()`), `ldCyDay(S,d)` for «kỳ» (honours `S.cyb.lie`, jledger), played = `L.p`. "" when no ledger runs (the parked / live one-night flip: no strip).
 - **Box** (`.knst-d`, square, `KIT_SIZE.nstrip.box` 40 px, gap 4): day label «mồng 1» … «mồng 10», then «11» … «30» (the jcycle / `ldNightName` words) + ONE mark:
-  ✓ her card turned that night (`.y`, green `--k-ok`) · ✗ not turned (`.n`) · «kỳ» muted box (`.k`, her cycle night, card put away; a night she WAS turned shows ✓ first) ·
+  ✓ her card turned that night (`.y`, green `--k-ok`) · ✗ not turned (`.n`) · kỳ = RED box (`.k`, `--k-ky-bg` tint, `--k-ky` border + label) with the §105.1 blood drop (her cycle night, card put away; a night she WAS turned shows ✓ first) ·
   the played night = gold ring (`.on`, like §58 «today»). Each box has an aria-label («Mồng 3: được lật thẻ (đêm này)»).
-- Key line under the boxes: «✓ được lật thẻ · ✗ không» (+ «· kỳ: thẻ bài tạm cất» when a kỳ box shows). Words per VANPHONG; no %; no numbers typed by a host.
+- Key line under the boxes: «✓ được lật thẻ · ✗ không» (+ «· [giọt máu] kỳ nguyệt sự, thẻ bài tạm cất» when a kỳ box shows). Words per VANPHONG; no %; no numbers typed by a host.
 - **Host**: inside the `.kmres` text column, under `<b>` + `<small>` (jflip `resHTML`, j93 `kitFlipTablet` result). Static, no motion (reduced motion needs nothing). No save data.
 - Fit (measured, `dev/test/night-strip.js`): one row of 10 × 40 px on Fold 755x1000 and iPad 1180x820, no clipped box text, the card on screen.
 - Kit page: §105 (a turned tuần with kỳ nights; an NPC / custom tuần with no ✓; the live ledger when one runs).
-- Test: `node dev/test/night-strip.js <url> [outdir]` — kit page fit on both devices + live ledger (✓ = her days, ring = `L.p`, kỳ = `ldCyDay`, lie → no kỳ, no ledger → "").
+- Test: `node dev/test/night-strip.js <url> [outdir]` — kit page fit on both devices + live ledger (✓ = her days, ring = `L.p`, kỳ = `ldCyDay` red + drop, lie → no kỳ, no ledger → "") + the §105.1 family.
+
+### 105.1 kitKyMark — THE ONE kỳ NGUYỆT SỰ MARK (owner 29/11 ~20:15Z; MAIN 205 order: red + blood drop, whole family; KK92)
+Owner (verbatim): «Cái ngày nào mà kỳ kinh nguyệt á là nên để màu đỏ, hoặc là để cái hình cái giọt máu ở đó để mà dễ biết đó là ngày kỳ kinh nguyệt ở trong cái ô tuần mà báo kết quả thị tẩm ấy, biết không?»
+- `kitKyMark(cls)` (jknstrip.js) → a small red blood drop (inline kit glyph, `aria-hidden`; colour `--k-ky` #b3262e, tint `--k-ky-bg` #fbe3e1, both on `:root`). No kit image existed (git grep img/kit: none); a painted icon may replace the glyph later inside this one function.
+- EVERY place that shows kỳ days uses it (LUẬT SỬA CẢ NHÓM; scan = `git grep -n "cycleDaysOf(\|dName(" dev/build`, display sites):
+
+| place | before | after |
+|---|---|---|
+| §105 kitNightStrip kỳ box | muted grey box, word «kỳ» | red box + drop |
+| §58 kitMonthCal day cell (`.kmc-d.cy`) | faint pink dot (`::after`) | red tint + border (non-festival cell) + drop `.kmc-ky` (festival cell: drop on the painting) |
+| §58 day box row «Riêng · Nguyệt tín» | text only | drop + «Nguyệt tín» |
+| Sổ nguyệt sự (jcycle `cyRepText`, kitModal intel) | «đã báo, mồng 3–9» | «đã báo, [drop] mồng 3–9» (every woman's reported days) |
+
+- Not kỳ DAYS (left as they are): the jflip tray card greyed while her card is put away (a card, not a day); log lines in prose.
+- Test: night-strip.js part 3 — §58 every cycle cell has the drop and no `::after` dot, the day box row has it, Sổ nguyệt sự has it; part 2 — strip kỳ boxes red tint + red drop.
