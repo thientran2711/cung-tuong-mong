@@ -154,3 +154,6 @@ Same checks as round 4 (source delta identical, V hash only, build reproduces, S
 
 # ROUND 6 — review/f-khost2-rb4 7f2bc2d0 (FF of main 0d2a8f23) — PASS 22:15Z
 Same checks (source delta identical, V hash only, build reproduces, SAVE nohit-5 3/3 + moves on at 4 sizes, Lễ Phật đản 4/4, Fold/iPad positions = LIVE). Land sha 7f2bc2d0ae63eca8ad7c4740afd095be86d2429d.
+
+# ROUND 7 — review/lc42-khost2 d832e272 (merge of rb4 onto e874af3d + rebuild) — PASS 22:45Z
+F-KHOST-RV PASS review/lc42-khost2 d832e2723d6586d915a3f9dc7e7284d5f3dbebb9 (22:45Z, FOR MAIN 208 + LC42): ancestor e874af3d ✓; source delta vs e874af3d identical line-for-line to d94ae1e7 (8 files); sw.js = V hash only; build_site.sh reproduces index.html except the build line; real touch SAVE nohit-5 «Hoàng thượng» 3/3 + life moves on at cover 452x1158 + Fold 755 + iPad 1180, 0 page errors. NOTE main is already 6ff0c449 (not checked on it). Report dev/handover/reports/F-KHOST-RV.md.
