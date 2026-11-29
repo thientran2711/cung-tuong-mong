@@ -136,8 +136,8 @@ function k3AsRows(){if(!S||S.dead)return[];const rd=window.kitRoad&&kitRoad();
  if(rd==="srv"){const L=[["mat","Tai mắt",S.mat|0]];K3_SRVAS.forEach(k=>{const b=k3hc(k);if(b)L.push([k,k==="nt"?"Ngài để ý"/* the column width (KIT_RCOLW 140 px) cuts «Hoàng thượng để ý»; «Ngài» = Hoàng thượng as in «Ngài sủng ngươi»; tap = the full HX text */:k3lab(b),k3val(b)])});return L}
  /* consort-only facts (Lật thẻ, Có thai, Bổng lộc…): none in lãnh cung nor at home (review/small-bugs-2) */if(rd)return[];const L=[];const hv=k=>{const b=k3hc(k);return b?k3val(b):""};
  L.push(["mat","Tai mắt",S.mat|0]);
- let c="",n="";try{c=chanceLvl(conceiveCh())}catch(e){}try{n=chanceLvl(nightCh())}catch(e){}
- if(c)L.push(["con","Có thai",c]);if(n)L.push(["dem","Lật thẻ",n]);
+ let c="",n="";try{c=seasonConcW()}catch(e){}try{n=chanceLvl(nightCh())}catch(e){}
+ if(c)L.push(["con","Có thai (năm)",c]);if(n)L.push(["dem","Lật thẻ",n]);
  L.push(["an","Ân tình (đêm)",S.an|0]);const aw=hv("aw");if(aw!=="")L.push(["aw","Số lần ân thưởng",aw]);
  const bl=k3hc("bl");if(bl)L.push(["bl",k3lab(bl).replace(/\s*sau$/,"")||"Bổng lộc","sau "+k3val(bl)]);return L}
 function k3AnSung(one,open){const L=k3AsRows();if(!L.length)return"";

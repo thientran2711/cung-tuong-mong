@@ -43,3 +43,32 @@ Nights by rank (her): before r2 17–30, r3 23–27, r5 29, r6 24; after r2 19�
 3. Pre-existing fails (same on LIVE be5d963e): preg-rate «peak notice not logged», title-sys fail list (gSung, gDanh…), suc-khoe.js crashes on load.
 
 Tests: ledger.js ALL PASS (×3); preg-rate only the pre-existing notice fail; title-sys fail list identical to LIVE; 0 page errors.
+
+# conc-up2 (MAIN 202 recs, on top of b81df0ab) — nights by Sủng + the «Có thai» row
+
+## (2) Row — chance over a YEAR of her nights, 7 odds words
+- jledger seasonNights(p) (her nightLog over BAL.conceive.rateTu 36 tuần → nights in seasonTu; short life → seasonN0 20) and seasonConcCh(p) = 1 − (1 − c̄)^n with c̄ = the per-night roll averaged over the cycle phases; seasonConcW = word() (BAL.odds.cut), «Không có» at 0. Two-way (any p).
+- MAIN asked a SEASON; measured: a season holds ≈ 5 nights → 2–12 % → «Mong manh» for EVERYONE (no information). A YEAR gives a real spread, so seasonTu = 36 (BAL key; set 9 for a season if MAIN prefers).
+- Labels: HUD + status rows «Có thai (năm)» (same length as «Ân tình (đêm)», fits KIT_RCOLW); Hành sự line, Cầu tự note, Ma ma peak notice «Có thai trong năm: <word>»; HX.con help text; VANPHONG row added. Per-night wording stays only where ONE night is meant (Tranh sủng / stolen night chanceW).
+- Row words now (probe, age 19, no pray): Sủng 25 «Mong manh» (15) · Sủng 60 «Khó lường» (34) · Sủng 98 Sắc 99 «Tùy duyên» (55) · + Cầu tự «Có cơ».
+
+## (1) Nights
+- nightCh Sủng term sung/4 → sung/BAL.flipSungD (2): her lật thẻ weight Sủng 25 → 90 goes 12 → 22 before, ≈ 16 → 38 now (same rule for every consort).
+- Bot (8 lives × 36 mo): nights/yr Sủng 25 24.3 · Sủng 90 26.2 — still flat, because the favoured are PREGNANT ≈ half the time now (conceptions .75/yr × 9 months; nightCh = 0 while pregnant). Not a pick flattener left to fix.
+| run (after conc-up2) | her nights/yr | %/night | conceptions/yr | births/yr | NPC conceptions/consort-yr | NPC births/yr palace | kids alive 3 y |
+|---|---|---|---|---|---|---|---|
+| Sủng 25 | 24.3 | 1.55 | 0.27 | 0.09 | 0.38 | 1.59 | 8.4 |
+| Sủng 90 | 26.2 | 2.85 | 0.75 | 0.52 | 0.26 | 1.22 | 8.0 |
+| (LIVE Sủng 90) | 26.7 | 1.20 | 0.41 | 0.18 | 0.24 | 1.00 | 6.9 |
+Favoured (Sủng 90): first conception ≈ 16 months on average → a child in ≈ 2 years (LIVE ≈ 5+). NPC palace births 1.0 → 1.2–1.6 a year: no flood.
+Tests: ledger.js ALL PASS; preg-rate only the pre-existing LIVE notice fail; 0 page errors. Not done: Fold/iPad screenshot of the new row label (13 chars, same as «Ân tình (đêm)»).
+
+## HANDOVER (CONC-UP rolled at ≈ 28 % context, START 3 %; coordinator opens the successor)
+RV-198 FAIL on conc-up2 bcc6c8c9 (law 9 kit): kit-std-scan 18 vs LIVE 16 — «tab:go X06 b. ladder word outside the kit odds chip» from j6 `Có thai trong năm: <b>${seasonConcW()}</b>`.
+Successor TODO on review/conc-up2 (head 91595c8a, already has build_site output for bcc6c8c9):
+1. j6.js:37 — render the year word through the kit odds chip (j19 oddsChip / kitOdds; KIT_CHECKLIST.md) instead of a bare <b>; same check (law 11) for j2.js:48 Cầu tự note «(nay có thai trong năm: …)», jcycle.js:137 Ma ma notice, j64 HUD set("con",…) and jk3 row ["con","Có thai (năm)",c] — use the chip wherever the scan wants it (a Sổ ghi log line may be exempt; run the scan).
+   Easy hook: seasonConcCh(p) returns the %; pass it to the chip helper (it takes the odds number) — never print a typed word.
+2. `REPORT_ONLY=1 node dev/test/kit-std-scan.js dev/index.html <out>` Fold 755x1000 + iPad 1180x820 → back to LIVE's 16.
+3. Stills Fold 755x1000@2 + iPad 1180x820@2 of the HUD, the status rows («Có thai (năm)») and the Hành sự line — outside git (scratch), LOOK at them, send paths/CDN to RV-198.
+4. bash dev/site/build_site.sh, commit index.html + sw.js, push review/conc-up2, RV READY to RV-198 session_018GAZkBENuqkL5eSQmKsj2h + MAIN 202 session_018GAZk9MtJ86CebbFUaTBdo with the one-line for sếp (above, conc-up2 section).
+Worktree: /home/user/wt/conc-up (sparse). Bot: dev/measure/conc-bot.js (8 lives × 36 mo ≈ 7 min).
