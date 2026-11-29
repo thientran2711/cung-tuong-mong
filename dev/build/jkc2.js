@@ -485,14 +485,14 @@ try{Object.assign(KIT_GLOSS,{"Ra khỏi xóm":"Đi ra đình, chợ, chùa hay n
   +kitRows(dan?[["Khéo tay",`${K.kim}/5`,"t"],["Lễ nghi",`${K.le}/5`,"t"],[NAMES.kgt,S.kgt,"t"]]:[["Lễ nghi Đại Hy",`${K.le}/5`,"t"],[NAMES.kgt,S.kgt,"t"],["Mật lệnh cố quốc",K.spy?"đã nhận":"không","t"]])}})();
 (function(){const s0=selfCardHTML;selfCardHTML=function(){if(!kc2On())return s0.apply(this,arguments);const dan=S.kc.kd==="dan";
  return pcard({f:pMe(),col:"#b08a8a",name:S.name,rank:kcTitle(),lines:[`${S.age} tuổi`,S.origin.n],note:`${dan?"Ngày tuyển":"Ngày lên đường"} còn ${kcMonthsLeft()} tháng.`,tabKey:"kcme",
-  groups:[["Tư chất",[["Sắc",S.sac,"t"],["Tài",S.tai,"t"],["Tâm cơ",S.tamco,"t"],["Đức",S.duc,"t"],["Sức",S.suc,"t"],["Bạc",kitChip("Bạc",S.bac,"n"),"t"],["Danh",S.danh,"t"]]],
+  groups:[["Tư chất",[["Sắc",(window.sacShow?sacShow(S):S.sac),"t"],["Tài",S.tai,"t"],["Tâm cơ",S.tamco,"t"],["Đức",S.duc,"t"],["Sức",S.suc,"t"],["Bạc",kitChip("Bạc",S.bac,"n"),"t"],["Danh",S.danh,"t"]]],
    [dan?"Nhà":"Hòa ước",[[NAMES.kgt,S.kgt,"t"],[NAMES.kap,S.kap,S.kap>=BAL.kc2.st.kapHot?"r":"t"],[dan?"Khéo tay":"Lễ nghi Đại Hy",`${dan?S.kc.kim:S.kc.le}/5`,"t"]]]]})}})();
 /* hud: the state cells and the top-bar chip with this road's numbers */
 (function(){const h0=kcHud;kcHud=function(){const r=h0.apply(this,arguments);try{if(kc2On()){const e=$("hud-sung");const sm=e&&e.querySelector("small");if(sm)sm.innerHTML=sm.dataset.ko0.replace(/Sủng|Chủ tin/,NAMES.kgt);if(e)e.title=HX.kgt}}catch(x){}return r}})();
 (function(){const h0=kcHud2;kcHud2=function(){if(!kc2On())return h0.apply(this,arguments);const el=$("hud2");if(!el)return;const col=el.classList.contains("col");const dan=S.kc.kd==="dan";
  const c=(k,l,v,cls)=>`<button class="hc ${cls||""}${["buoi","date"].includes(k)?" keep":""}" data-hx="${k}">${l}${v!==""&&v!=null?` <b>${v}</b>`:""}</button>`;
  el.innerHTML=`<button class="h2t" data-h2t="1" aria-label="${col?"Mở ra":"Thu lại"}">${col?"▾":"▴"}</button>`+c("date",typeof VP==="object"&&VP.date?VP.date(S.month,S.year,S.tuan):`Tháng ${S.month}`,"")+c("buoi",`${BUOI[S.buoi||0].replace("Buổi ","")} · còn`,`${BAL.time.khac-used} khắc`)
-  +c("sac","Sắc",S.sac)+c("tai","Tài",S.tai)+c("tamco","Tâm cơ",S.tamco)+c("duc","Đức",S.duc)+c("kgt",NAMES.kgt,S.kgt,S.kgt<BAL.kc2.st.kgtLow?"hot":"")+c("kap",NAMES.kap,S.kap,S.kap>=BAL.kc2.st.kapHot?"hot":"")
+  +c("sac","Sắc",(window.sacShow?sacShow(S):S.sac))+c("tai","Tài",S.tai)+c("tamco","Tâm cơ",S.tamco)+c("duc","Đức",S.duc)+c("kgt",NAMES.kgt,S.kgt,S.kgt<BAL.kc2.st.kgtLow?"hot":"")+c("kap",NAMES.kap,S.kap,S.kap>=BAL.kc2.st.kapHot?"hot":"")
   +(dan?"":c("khm",NAMES.khm,S.khm))+(S.kc.ldSeen?c("kld","Lời đồn",S.kld,S.kld>=50?"hot":""):"")+c("kty",KC2W[S.kc.kd].kty,`còn ${kcMonthsLeft()} tháng`)+c("age","Tuổi",S.age)}})();
 (function(){const p0=kcChipPaint;kcChipPaint=function(){if(!kc2On())return p0.apply(this,arguments);try{const tt=document.getElementById("k3tt");if(!tt)return;const l1=tt.querySelector(".k3l1");if(!l1)return;
  const W=KC2W[S.kc.kd];const h=k3row("kcty",W.kty,S.kc.sent?"đang diễn ra":`còn ${kcMonthsLeft()} tháng`,"")+(S.kap>=BAL.kc2.st.kapRow?k3row("kcap",W.kap,S.kap,S.kap>=BAL.kc2.st.kapHot?"hot":""):"");
