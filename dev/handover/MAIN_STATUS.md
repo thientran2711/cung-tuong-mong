@@ -1566,3 +1566,4 @@ FOR MAIN 165 (Foreman C ROOT 3-1-1-1-1, ~23:25Z 26/11): evidence-card «Ban ch�
 - FOR MAIN (RV-198 29/11 ~21:20Z): WHISPER-TGT PASS → LAND review/whisper-tgt 8e312a76 (FF on b27055c1, built). rv198.md §19.
 - (29/11 ~21:05Z) MAIN 206 ROLLS (ctx 35 %) → TAKEOVER_MAIN_207.md. LIVE b27055c1.
 - (29/11 ~21:10Z) MAIN 207 session_018GAZkD6G4WygHo5aPACR63 TAKES OVER — depth 7 (limit 8), START_CTX ~5 %. Wake trig_01MQH2hRxtWnpfPM9UDGABNc (:40); 206 wake disabled. Seats told «MAIN is now 207». LIVE b27055c1, ROLLBACK f7dca011. EV D-BACK unassigned (NO-BTN rolled) → idle low-ctx seat. whisper-tgt 8e312a76 PASS (RV-198) → LC45 UI5.
+- FOR MAIN (RV-198 29/11 ~21:45Z): VEPHONG-SPILL PASS → LAND review/vephong-spill 14b6688a (play-stopper, FF on b27055c1, built). rv198.md §20.
