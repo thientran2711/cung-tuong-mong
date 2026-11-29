@@ -44,6 +44,11 @@ function sp13Slot(m){const t=String(m.t||m.title||"").replace(/<[^>]+>/g,""),p=m
  return (S&&(S.buoi||0)===0&&BAL.spread.dawnSlot!=null)?BAL.spread.dawnSlot:null}
 function sp13Movable(m){if(!m||typeof m!=="object"||m.nl||m.mg||m.__held||m.kind==="news"||m.kind==="end")return false;
  if(/end|pcm|nlcard|death|tut/.test(m.cls||""))return false;
+ /* F-DEMOTE-RV (law 11 whole family, RANK SCREEN FIRST + punish-reason «the reason in the same notice that announces it»): a rank-change card
+    (kit rank marker rk:1 — «Bị giáng phẩm», «Tấn phong» …, j93 kmRankCard) and every punishment notice of hers (jpun punNote, kit.pun) are never
+    moved to a later buổi: moved, the HUD already showed the new rank while its card waited behind the buổi cap (robots s24c / s2p / s27d: rank
+    dropped with no card), the j93 gloom lost its «Vì …» once the tuần turned, and a reload in the wait lost the card */
+ if(sp13Pin(m))return false;
  /* OPTIONAL cards (j68 evOptional: visits, j68 events, merit, rewards …) are paced by the j68 scheduler (one at a time, 1 per buổi, 2 per day,
     held at day start); moving them too made j68 hold / drop many more of them, so D13 leaves them to j68 and only counts them in the cap */
  try{if(!window.__e68off&&typeof evOptional==="function"&&evOptional(m))return false}catch(e){}const t=String(m.t||"");if(SP13KEEP.test(t))return false;
@@ -95,7 +100,12 @@ function sp13Tick(){/* inside / right after a buổi change: this buổi's own u
  if(SP13.off())return;const z=SP13.st(),now=SP13.now();const fresh=Q.filter(m=>m&&typeof m==="object"&&!m.__sp13);if(z.rk===now&&!fresh.length)return;
  const old=Q.filter(m=>!fresh.includes(m));Q=old.concat(fresh.filter(m=>!sp13Movable(m)));
  for(const m of old)if(m&&typeof m==="object"&&m.__sp13)sp13Count(m);/* planned earlier, back in Q now (a card j68 held and released): counts here */sp13Plan();
- if(z.rk!==now){z.rk=now;sp13Release()}const mv=fresh.filter(m=>sp13Movable(m));Q=Q.concat(mv.filter(m=>sp13Code(m)),mv.filter(m=>!sp13Code(m)));sp13Plan()}
+ if(z.rk!==now){z.rk=now;sp13Release()}const mv=fresh.filter(m=>sp13Movable(m));Q=Q.concat(mv.filter(m=>sp13Code(m)),mv.filter(m=>!sp13Code(m)));sp13Plan();sp13RankFirst()}
+/* F-DEMOTE-RV: the rank-change card / her punishment notice of this change comes right after the buổi's own news cards (RANK SCREEN FIRST,
+   MAIN 179: its j93 gloom scene plays at once, so the card that names the cause must not wait behind visits / servant cards); the card on screen stays */
+function sp13Pin(m){try{return !!m&&typeof m==="object"&&((typeof kmRankCard==="function"&&kmRankCard(m))||!!(m.kit&&m.kit.pun))}catch(e){return false}}
+function sp13RankFirst(){const shown=!$("modal").hidden&&Q[0]?Q[0]:null;const R=Q.filter(m=>m!==shown&&sp13Pin(m));if(!R.length)return;
+ const rest=Q.filter(m=>!R.includes(m));let i=shown&&rest[0]===shown?1:0;while(i<rest.length&&rest[i]&&(rest[i].kind==="news"||SP13KEEP.test(String(rest[i].t||""))))i++;rest.splice(i,0,...R);Q=rest}
 (function(){
  const nb0=nextBuoi;nextBuoi=function(){if(SP13.off())return nb0.apply(this,arguments);const k0=S&&SP13.now();SP13.nb++;let r;
   try{r=nb0.apply(this,arguments)}finally{SP13.nb--;if(!SP13.nb)SP13.vo=0}
