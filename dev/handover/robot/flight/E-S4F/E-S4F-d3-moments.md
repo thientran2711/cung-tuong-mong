@@ -325,3 +325,18 @@ Format: game date · screen · feeling · what happened · shot (relative to the
 - year 3 · turn 30 · tuần 2 · buổi 2 · rank 1 · .dlg «Tiết Vạn thọ · Thi đàn “Vạn niên hoan”» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-360.png
 - year 3 · turn 32 · tuần 1 · buổi 2 · rank 1 · .kscn «» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-380.png
 - year 3 · turn 34 · tuần 0 · buổi 2 · rank 1 · .kscn «» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-400.png
+- year 4 · turn 35 · tuần 2 · buổi 2 · rank 1 · page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-420.png
+- year 4 · turn 37 · tuần 1 · buổi 2 · rank 1 · page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 2 ngườ» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-440.png
+- year 4 · turn 39 · tuần 0 · buổi 2 · rank 2 · .dlg «Thỉnh bình an mạch» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-460.png
+- year 4 · turn 40 · tuần 2 · buổi 2 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-480.png
+- year 4 · turn 42 · tuần 1 · buổi 2 · rank 1 · .dlg «Tết Trung thu · Thi thắp đèn kéo quân» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-500.png
+- year 4 · turn 44 · tuần 0 · buổi 2 · rank 1 · .dlg «Lễ tấn phong Tần Lôi Dung Âm» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-520.png
+- year 4 · turn 45 · tuần 2 · buổi 2 · rank 1 · page «Chung Tú cung · Minh Hòa hiên · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-540.png
+- year 5 · turn 47 · tuần 1 · buổi 2 · rank 1 · #kveil «» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-560.png
+- year 5 · turn 49 · tuần 0 · buổi 2 · rank 1 · .dlg «Bổng lộc tháng hai · Lễ nghĩa» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-580.png
+- year 5 · turn 50 · tuần 2 · buổi 2 · rank 1 · .dlg «Có người đến» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-600.png
+- year 5 · turn 52 · tuần 1 · buổi 2 · rank 1 · .dlg «Sắp tới: Thi tài ngày Thất tịch» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-620.png
+- year 5 · turn 54 · tuần 0 · buổi 2 · rank 1 · .dlg «Kẻ hầu ăn bớt» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-640.png
+- year 5 · turn 55 · tuần 2 · buổi 2 · rank 1 · .dlg «Một ánh mắt» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-660.png
+- year 5 · turn 57 · tuần 1 · buổi 2 · rank 1 · .kscn «» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-d3/m-look-680.png
+- year 5 · turn 58 · tuần 2 · buổi 2 · rank 1 · - · ODD · [game] no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): .dlg «Đại hàn, tuyết lớn» — lost: / Khen nàng ta nhân hậu, m / Góp áo và chăn cùng nàng / Nói mình chẳng dư, xin l · shots-E-S4F-d3/nohit-1795948645549.png
