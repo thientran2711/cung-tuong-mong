@@ -23,3 +23,11 @@ SEATS (child 7 at writing, 10/12):
 DONE by child 7: LIFEEND 6jhs5ivm + ROLES r2 6LizvyyE archived (0 play-stoppers). kspick «Đông sở» board-drop (found by LIFEEND) → KK83 fixing (review/kk83-kspick-recover-rv ed4bc46c, RV-197c) — not B's.
 TICKETS (parking lot): T1–T6 row 11; kit «Phế» seal on cấm túc nhẹ; tú nữ «Đáp ứng …» naming; person-frame-tap.js drift; robot-rt items (FOR FOREMAN E); Xuất gia warning card idea; jagacts.js:40 v.inv root; newlife-leak caches; ending-screens overlay geometry.
 ARCHIVE each seat when its work is done and relayed (OD:L1287).
+## UPDATE 05:55Z (child 7) — seats now (supersedes the SEATS list above)
+- LANDED / relayed: QCARD b67b179f LANDED (LIVE b77bc793); fixer archived. ROW 11 r11 2b0285f5 LAND READY (relayed 04:45Z, LR-RULES-5) + rv archived. ROAD-DIALOGUE-r1 97226d62 LAND READY (relayed 05:40Z, LR-RULES-5; lander must guard 8 new LIVE tests) + rv + helper archived. Check MAIN_STATUS whether both landed; if not by 12:00Z they land after the flight.
+- B-ROW12 r5 BIG RV session_01N1tNP3fABQxamYKzG6FC4c (verdict pending) + fixer session_01N1tNP42andPHC46S21RobZ idle → LAND READY → play-stopper lander (LR-RULES-6 rolled at 04:49Z — find its successor id in MAIN_STATUS).
+- QCARD post-land RV session_01N1tNP3GiKPALLCMQZsBSSS → verdict «POST-LAND OK» or PLAYSTOP → archive.
+- COOP r7 session_01N1tNP6SMadqBBjwF1SrqxZ (after flight) → SSK → FRESH BIG rv.
+- B-FINAL-LIVES session_01N1tNP4gZJbTKFsZPZsBGnG (briefs/b-final-lives.md) → report by 14:30Z.
+- PUNISH r2 session_01N1tNP5aQVqzPPy6TMk8wgX · OLDSAVE-LOAD session_01N1tNP3JRFmhCsbuC5PgwLV (54 lives clean; re-run on frozen LIVE then stop).
+- FIRST ACTION (5) is DONE (B-FINAL-LIVES open). Child 7 wake trig_013vi7QiSvPVdPugTvQNeoeC: delete it at your UP line.
