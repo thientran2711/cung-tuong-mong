@@ -1,0 +1,4 @@
+# flight2-s18o (FLIGHT BUILD 64444069, CTM_BI s=e124b118 b=fa4c99882edd, harness 2e01affc + local RT_PERFORM=1 (s27 diff), fold 755x1000, cautious, seed 2026112637) — INCOMPLETE-clean, stopped 17:40Z (new LIVE be5d963e)
+Reached buổi ~920 (year 7), rank 1, roads ~139 seen / 42 taken (decree 118, exam 14, select 7), PS 0, dead 0, stuck 0 (no-clock loops none). Ckpt: flight2-s18o-ckpt/. Not a complete life (stopped by order).
+Game bugs (known families): two-tap «Chọn» «Xóa dấu vết · Có cơ» ×4; hand «Làm quen với tú nữ» no lift ×1; item pick grid kipgo confirm off-screen after 8 scrolls ×3; F-GIFTPICK: «Gửi quà mừng · Tốn món quà 1» grid re-opened ×3 with no gift given ×1 (grid closable, life not stuck).
+Harness (note only): picker stalls on .kscn «Ta biết rồi» ×8; console 404 «/%23n» ×100+ (leading-slash/hash URLs).
