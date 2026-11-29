@@ -463,8 +463,8 @@ Mất   Đức 30→26 (−4) · Hoàng hậu Liễu Họa Mi: ghét ngươi hơ
   2. the act's own plain sentence (`sen`, e.g. «Gối đầu, ngươi thì thầm nói xấu Lệ phi: ngài nghe lọt tai.»). RESULT-OUTCOME (owner 29/11 ~19:35Z,
      «Khung báo Kết quả mà không thấy kết quả được mất gì»): for an act card (runOpt → j2 `kaOptNote`) the sentence is the card's own `rs` (win) / `rf`
      (fail), else the first plain line from the act's OWN log line on; a weather line (jwxk `<span class="kwx">`) or a walking line «Đến <nơi>.»
-     is never the sentence nor a cause (j63 `KA_WXRX`); with no line of its own the card says «Việc đã thành.» / «Việc đã xong.» / «Việc không thành.»
-     (`KA_OUTW`). On success the **Được** row also carries the SURE words the card promised in its Thành / Được cell (`kaPromiseW(a.x)`: pieces with
+     is never the sentence nor a cause (j63 `KA_WXRX`); no verdict word is ever written in the box — THÀNH / BẠI is the seal stamp (j93 kitResultFx
+     `.kmseal`; owner 29/11 19:37Z «Thành bại là có dấu mộc thành bại rồi. Ghi thêm chi nữa»). On success the **Được** row also carries the SURE words the card promised in its Thành / Được cell (`kaPromiseW(a.x)`: pieces with
      «có khi / có thể / nếu / chọn một / chờ …» or a number are left out — numbers come from the real deltas); on BẠI the **Mất** row carries the
      card's «hỏng: …» words. Scan `node dev/test/result-outcome-scan.js <url> <WxH>` (every deck / direct / talk act, weather forced into the khắc).
   3. row **«Người ấy»** (`.kr-tgt`), one item per target: «Lệ phi Tô Mạn: Sủng −10 (34 → 24), thiện cảm −5, ghen +14, oán +2» — the target's

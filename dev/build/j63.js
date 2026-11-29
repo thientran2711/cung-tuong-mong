@@ -480,8 +480,6 @@ function kaSenDeTitle(sen,title){try{if(!sen)return sen;const t=kaPlain(title||"
  const m=P.match(re);if(!m)return sen;/* «Lệ phi giận ngươi» under «Lệ phi»: the title runs on into the sentence — keep it */
  const rest=P.slice(m[0].length).replace(/^[\s.:;,—–-]+/,"").trim();if(!rest||/^[.!…]*$/.test(rest))return "";return rest.charAt(0).toUpperCase()+rest.slice(1)}catch(e){return sen}}
 window.kaSenDeTitle=kaSenDeTitle;
-/* RESULT-OUTCOME: the plain outcome sentence of an act card that wrote none of its own (cổ trang, VANPHONG) */
-const KA_OUTW={win:"Việc đã thành.",done:"Việc đã xong.",fail:"Việc không thành."};
 resultShow=function(title,before,okHint){if(!S||!before||S.dead||window.__kNav)return;const ovr=!!window.__kaSenOvr;/* §6.2m a nav option shows no result card (kit-k44-parts) */
  /* KAWHY-VERDICT: the reasons follow the card's final verdict (own roll, else the carried act's kaAim); kaAimVerdict reads only — the aims are closed below by kaAimUse */
  const ok0=okHint===true?true:okHint===false?false:(()=>{try{return kaAimVerdict(before).ok}catch(e){return null}})();const [G,B,K]=kaResultRows(before,title,ok0);try{for(const t of kaKnowSince(before.kak))G.push(`<span class="ef g">${t}</span>`)}catch(e){}/* knowledge learned by the act (KAK) is a gain */const n=Math.max(0,(S.logSeq||0)-before.seq);let sen="";try{sen=kaSentence(before)}catch(e){}const sen0=sen;/* the card still shows when its only sentence repeated the title (OD ~17:55Z: «không» rows kept — Ghi chú «ta không được gì») */sen=kaSenDeTitle(sen,title);
@@ -496,14 +494,13 @@ resultShow=function(title,before,okHint){if(!S||!before||S.dead||window.__kNav)r
  const AV=kaAimVerdict(before);const av=AV.ok;if(AV.sen)sen=kaSenDeTitle(AV.sen,title)||AV.sen;kaAimUse(AV.AIM);
  const ok=okHint===true?true:okHint===false?false:av;
  /* RESULT-OUTCOME (laws 3/11): an act card's OWN outcome (j2 kaOptNote, runOpt) leads the card: its sentence, the Được it promised on success, the
-    failure it named on BẠI; with no line of its own the card says plainly whether it worked (KA_OUTW) — never a bare price */
+    failure it named on BẠI. No verdict words are written: THÀNH / BẠI is the seal stamp (owner 29/11 19:37Z «Thành bại là có dấu mộc thành bại rồi. Ghi thêm chi nữa») */
  {const O=window.__kaOpt;window.__kaOpt=null;if(O&&O.seq>before.seq&&O.seq<=(S.logSeq||0)){const has=t=>{const q=kaPlain(t).replace(/\s+/g," ").trim().toLowerCase();return !q||G.concat(B).some(x=>kaPlain(x).toLowerCase().includes(q))};
   /* the sentence is the act's own: its card sentence (a.rs / a.rf), else the first plain line from the act's own log line on — never a line that rode
      the span before it (weather, «Đến <nơi>.» walking, who she met on the way) */
   if(O.sen)sen=O.sen;else if(!ovr&&!AV.sen){let s2="";try{s2=kaSenDeTitle(kaSentence({seq:O.seq-1}),title)}catch(e){}sen=s2}
   if(O.ok&&O.win&&!has(O.win))G.push(`<span class="ef g">${O.win}</span>`);
-  if(!O.ok&&O.lose&&!has(O.lose))B.push(`<span class="ef r">${O.lose}</span>`);
-  if(!sen)sen=O.ok?(O.rolled?KA_OUTW.win:KA_OUTW.done):KA_OUTW.fail}}const SL=kitResultSeal(ok),seal=SL.t;void failTxt;void netBad;
+  if(!O.ok&&O.lose&&!has(O.lose))B.push(`<span class="ef r">${O.lose}</span>`);}}const SL=kitResultSeal(ok),seal=SL.t;void failTxt;void netBad;
  /* ODDS CAP: a soft failure changes nothing but still shows its one BẠI line (j63 oddsSoft) */
  if(okHint===false&&window.__oddsSoft&&!sen)sen=window.__oddsSoft;window.__oddsSoft="";
  if(!G.length&&!B.length&&!sen&&!sen0&&!(K&&(K.length||K.more))/* KK42: a K.more-only Kèm still makes the card */&&!(K&&K.tgt&&K.tgt.length)&&!(K&&K.by&&K.by.length)&&!(K&&K.lo&&K.lo.length))return;if(window.__bot)return;

@@ -5,7 +5,8 @@
    with a weather change forced into the same khắc (the owner's case: «Trời bỗng đổ mưa rào.» rode the bribe's span).
    Fault per act (count must be 0 after the fix):
      weatherSen  the result sentence is a weather line (jwxk wxkLine) or a walking line («Đến …», «Ngươi gặp …») that rode the span, not the act
-     noSen       the result card has no outcome sentence at all
+     rolledNoSeal the act rolled (THÀNH / BẠI) but the box shows no seal stamp (j93 kitResultFx img.kmseal) — owner 29/11 19:37Z: the verdict IS the stamp
+     noSen       the result card has neither an outcome sentence nor a Được row (nothing tells what the act did); a BẠI stamp + its Mất row, or the kit «Ghi chú: ta không được gì, cũng không mất gì» (a «có khi …» act that brought nothing this time), counts as told
      noPromise   the act worked (seal not BẠI) and the card promised Được words (a.x, the j19 Thành cell) that the result card does not show
    usage: node dev/test/result-outcome-scan.js <url> [WxH] */
 const {chromium}=require('playwright');const [,,URL,SIZE]=process.argv;
@@ -34,18 +35,21 @@ const {chromium}=require('playwright');const [,,URL,SIZE]=process.argv;
   for(const it of L){fresh();let a=null;try{a=find(it)}catch(e){}if(!a){out.push({...it,skip:"gone"});continue}
    a=Object.assign({},a);delete a.b;a.done=0;a.lock=false;if(!canPay(a)){out.push({...it,skip:"cannot pay"});continue}
    deck=[a];forceWx();window.kaLastResult=null;const t0=document.getElementById("rtoast");if(t0)t0.classList.remove("on");
-   const wx0=S.logSeq||0;let err="";try{act(0)}catch(e){err=String(e.message||e).slice(0,80)}
+   const wx0=S.logSeq||0,st0=RKEYS.map(([k])=>S[k]||0).join(",");let err="";try{act(0)}catch(e){err=String(e.message||e).slice(0,80)}
+   const tt=document.getElementById("rtoast");const stamp=!!(tt&&tt.querySelector("img.kmseal"));const rolled=window.__lastOk!=="sure"&&window.__lastOk!=null;
    const K=window.kaLastResult;const promise=PW(String(a.x||"").split(/ · kèm: /)[0].split(/ · hỏng: /)[0]);
    const wxLine=S.logs.slice(0,Math.max(0,(S.logSeq||0)-wx0)).map(h=>T(String(h).replace(/<span class="ld">[^<]*<\/span>/,""))).find(x=>WXRX.test(x))||"";
+   const ran=RKEYS.map(([k])=>S[k]||0).join(",")!==st0||S.logs.slice(0,Math.max(0,(S.logSeq||0)-wx0)).some(h=>{const x=T(String(h).replace(/<span class="ld">[^<]*<\/span>/,""));return x&&!WXRX.test(x)&&!WALKRX.test(x)&&!/^Trong cung: /.test(x)});/* «Trong cung: Bạc a → b» = the scan's own bạc top-up, reconciled */
    if(!K){out.push({...it,skip:err||"no card"});continue}
+   if(!ran){out.push({...it,skip:"nothing ran in this span (a picker / a button the talk option hands on)"});continue}
    const items=[].concat(...K.rows.map(r=>r.items)).join(" | ").toLowerCase();const sen=T(K.sentence||"");
-   const f={weatherSen:!!sen&&(WXRX.test(sen)||WALKRX.test(sen)),noSen:!sen,noPromise:K.seal!=="BẠI"&&K.seal!=="BỎ DỞ"&&!!promise&&!items.includes(promise.toLowerCase())&&!sen.toLowerCase().includes(promise.toLowerCase())};
+   const f={rolledNoSeal:rolled&&!(/^(THÀNH|BẠI|BỎ DỞ)$/.test(K.seal)&&(K.seal==="BỎ DỞ"||stamp)),weatherSen:!!sen&&(WXRX.test(sen)||WALKRX.test(sen)),noSen:!sen&&!K.rows.some(r=>r.k==="duoc"||r.k==="note")&&!(K.seal==="BẠI"&&K.rows.some(r=>r.k==="mat")),noPromise:K.seal!=="BẠI"&&K.seal!=="BỎ DỞ"&&!!promise&&!items.includes(promise.toLowerCase())&&!sen.toLowerCase().includes(promise.toLowerCase())};
    out.push({...it,seal:K.seal,sen:sen.slice(0,70),rows:K.rows.map(r=>r.label+": "+r.items.join(" · ")).join(" / ").slice(0,140),promise:promise.slice(0,60),wx:!!wxLine,...f})}
   return out});
  const run=R.filter(r=>!r.skip),c=k=>run.filter(r=>r[k]).length;
- for(const r of R){if(r.skip){console.log(`SKIP ${r.src} «${r.n}» (${r.skip})`);continue}const bad=["weatherSen","noSen","noPromise"].filter(k=>r[k]);
+ for(const r of R){if(r.skip){console.log(`SKIP ${r.src} «${r.n}» (${r.skip})`);continue}const bad=["rolledNoSeal","weatherSen","noSen","noPromise"].filter(k=>r[k]);
   console.log(`${bad.length?"FAULT "+bad.join("+"):"ok   "} ${r.src} «${r.n}» [${r.seal}] sen=«${r.sen}» ${r.rows}${r.promise?` promise=«${r.promise}»`:""}${r.wx?" (wx in span)":""}`)}
  console.log(`\nacts run ${run.length} · skipped ${R.length-run.length} · weather in span ${c("wx")}`);
- console.log(`weatherSen ${c("weatherSen")} · noSen ${c("noSen")} · noPromise ${c("noPromise")} · page errors ${errs.length}${errs.length?" "+errs.slice(0,3).join(" | "):""}`);
- const total=c("weatherSen")+c("noSen")+c("noPromise");console.log(total?`RESULT-OUTCOME FAULTS ${total}`:"RESULT-OUTCOME OK");
+ console.log(`rolledNoSeal ${c("rolledNoSeal")} · weatherSen ${c("weatherSen")} · noSen ${c("noSen")} · noPromise ${c("noPromise")} · page errors ${errs.length}${errs.length?" "+errs.slice(0,3).join(" | "):""}`);
+ const total=c("rolledNoSeal")+c("weatherSen")+c("noSen")+c("noPromise");console.log(total?`RESULT-OUTCOME FAULTS ${total}`:"RESULT-OUTCOME OK");
  await b.close();process.exit(total?1:0)})();
