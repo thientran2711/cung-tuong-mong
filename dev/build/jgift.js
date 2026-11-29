@@ -185,7 +185,7 @@ document.addEventListener("click",ev=>{const g=ev.target.closest&&ev.target.clos
 (function(){const g0=giftIxOf;giftIxOf=function(m){return g0(m)}})();
 /* E-KPANEL-FIX: #modal .dlg is ONE shared element: the gift marker (giftDecorate / giftto) is cleared before every paint, so only the gift dialog
    itself carries kgiftdlg (a world card drawn after a closed gift dialog inherited it, PLAY-STOPPER E-FS2) */
-(function(){const s0=showModal;showModal=function(){try{const d=document.querySelector("#modal .dlg");if(d)d.classList.remove("kgiftdlg")}catch(e){}const r=s0.apply(this,arguments);try{const m=Q[0],M=$("modal");if(m&&m.pid==="giftto"&&M&&!M.hidden){const dlg=M.querySelector(".dlg");dlg.classList.add("kgiftdlg");let back=null;
+(function(){const s0=showModal;showModal=function(){try{const d=document.querySelector("#modal .dlg");if(d&&d.classList.contains("kgiftdlg"))d.classList.remove("kgiftdlg")}catch(e){}const r=s0.apply(this,arguments);try{const m=Q[0],M=$("modal");if(m&&m.pid==="giftto"&&M&&!M.hidden){const dlg=M.querySelector(".dlg");dlg.classList.add("kgiftdlg");let back=null;
   M.querySelectorAll(".opt[data-m]").forEach(b=>{const o=m.opts[+b.dataset.m];if(!o)return;if(o.kgx){back=b;b.hidden=true;b.classList.add("kgiftback");return}if(o.lock){b.disabled=true;b.classList.add("kgiftno")}
    if(!b.querySelector(".kitem")){const it=S.inv.find(e=>e&&giftName(e)===String(o.n).replace(/ \([^)]*\)$/,""));if(it){const a=giftArt(it);b.insertAdjacentHTML("afterbegin",kitItem({src:a.src,name:"",grade:a.grade,size:"sm"}).replace('<span class="kitn"></span>',''))}}});
   }}catch(e){}return r}})();

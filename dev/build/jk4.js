@@ -375,7 +375,7 @@ function kitDlgReach(){try{const M=document.getElementById("modal");if(!M||M.hid
  if(kitDlgReachOk(d))return false;d.classList.add("kdreach");window.KIT_REACH=(window.KIT_REACH||0)+1;try{console.warn("kitDlgReach: options out of reach, #mb made the scroller",d.className)}catch(e){}return true}catch(e){return false}}
 window.kitDlgReach=kitDlgReach;window.kitDlgReachOk=kitDlgReachOk;
 /* installed last (after the jksize live-frame wrapper, setTimeout 5): the outermost showModal pass — clean start, then check once laid out */
-setTimeout(()=>{if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){try{const d=document.querySelector("#modal .dlg");if(d)d.classList.remove("kdreach")}catch(e){}
+setTimeout(()=>{if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){try{const d=document.querySelector("#modal .dlg");if(d&&d.classList.contains("kdreach"))d.classList.remove("kdreach")}catch(e){}
  const r=s0.apply(this,arguments);try{requestAnimationFrame(()=>requestAnimationFrame(kitDlgReach));setTimeout(kitDlgReach,450)}catch(e){}return r};window.showModal=showModal;
  setInterval(()=>{try{const M=document.getElementById("modal");if(M&&!M.hidden)kitDlgReach()}catch(e){}},1500)},40);
 (function(){const st=document.createElement("style");st.id="kit-dlg-reach";st.textContent=`
