@@ -1,1 +1,1 @@
-Màn hình dưới lớp che (kết quả, hộp thoại) nay đứng yên, không còn nháy nháy; dấu bên cạnh người không còn giật theo dáng đung đưa.
+Khung Kết quả nay nói rõ việc ra sao và được gì, chỉ giữ tin liên quan tới ta; màn ở nơi khác nay luôn có nút để làm; bảng xếp hạng tuyển tú không còn hiện số hỏng.
