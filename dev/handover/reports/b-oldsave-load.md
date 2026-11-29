@@ -9,3 +9,9 @@ Cases: base, lc (lãnh cung), ct (cấm túc), giang, phe, srv (cung nữ life),
 - Driver proven on 3211955a→LIVE Fold base (5 buổi): load ok, state kept, reload keeps progress, 0 page errors. One card the driver could not close in 3 answers: «Hội phối đồ: báo đề» (already a known family: MAIN 167 empty-modal / WORKLIST row 38) — checking by real tap whether it is a real stuck card on LIVE.
 - Full matrix running now (2 browsers): 5e013076 + 3211955a × all 11 cases × Fold + iPad; 4cfcda61 Fold / 772bee4f iPad × lc,ct,srv,reb,big. 50 buổi each.
 - Play-stoppers found so far: 0.
+
+## REPORT 2 (29/11 00:11Z)
+- Driver fixed (law: real taps): cards are answered by tapping the first open option ON SCREEN then its ✓ (two-tap pick), chooseM only as fallback; a 150 s watchdog per buổi. Proof of the earlier note: «Hội phối đồ: báo đề» on LIVE c2ac3711, real tap Fold → «Đã hiểu, sẽ chuẩn bị» + ✓ closes it (Q empty, 0 errors). The driver drop came from its data-side pick of «Sai tai mắt…», which is DISABLED on screen (kdis) — driver artifact, NOT a play-stopper.
+- Matrix restarted 23:04Z. Done so far (all → LIVE c2ac3711 host mode offline, 50 buổi, true reload): 5e013076 Fold base / lc / ct / giang / phe / srv / srvold; 3211955a Fold base / lc / ct. Every one: «Tiếp tục» offered, same life, B state kept (lãnh cung out, cấm túc counts down 12→8, phẩm, cung nữ srv), 50 buổi, 0 page errors, reload keeps the calendar exactly.
+- srvold (cung nữ age 29): after 10 buổi the xuất cung road ends the life with the proper end card «Lồng son mở cửa» (Xuất cung · Về sau · Chuyển kiếp shown) — PNG .tmp/bolA/5e013076-fold-srvold-play.png. Correct ending, not a load fault.
+- Play-stoppers found: **0**. Remaining: tn, coop, reb, big × both builds × Fold+iPad; 4cfcda61 Fold + 772bee4f iPad (lc,ct,srv,reb,big). ETA ~04:30Z.
