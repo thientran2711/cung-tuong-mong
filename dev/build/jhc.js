@@ -8,7 +8,7 @@
    4. Người chạy việc (was "Sai đi: …"): one line on the maid card, tap = what it means, "Đổi ›" lets her choose.
    5. Men: unique given names; the Nam nhân sub-tab lists only men she has met. */
 (function(){
-/* RING-BUILD-5: Ân oán ring (jkring relRing) reaches the pop-up, the candidate list and the «Quan hệ với» pick from outside this closure (hoisted declarations) */window.relCands=relCands;window.relPopOpen=relPopOpen;window.relSetY=k=>{relYk=k};
+/* the pop-up, the candidate list and the «Quan hệ với» pick, reachable from outside this closure (hoisted declarations; RING-BUILD-5, the Ân oán ring itself removed by KK85-2) */window.relCands=relCands;window.relPopOpen=relPopOpen;window.relSetY=k=>{relYk=k};
 const T=s=>String(s==null?"":s).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 /* ---------- 3. relation words ---------- */
 window.quyW=function(v){return ["Ghét","Không ưa","Bình thường","Có cảm tình","Quý mến","Thân thiết"][quyIx(v)]};/* cuts: BAL.quyLv (VANPHONG:69) */
