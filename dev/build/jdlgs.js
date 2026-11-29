@@ -32,8 +32,11 @@ function dlgsResolve(spec,c){try{if(!spec||!dlgsOn()||!Array.isArray(spec.lines)
 /* attach to the card the family just pushed (the last Q item pushed since n0, matched by test) */
 function dlgsAttach(n0,d,test){if(!d)return false;for(let i=Q.length-1;i>=Math.max(0,n0);i--){const m=Q[i];if(m&&!m.dlg&&(!test||test(m))){m.dlg=d;DLGS.n++;return true}}return false}
 /* the player: one kit scene, two full figures (her right), the KIT §95 dialogue; cb when the last line is read */
-async function dlgsPlay(d,cb){let done=false,Sc=null,wd=0,to=0;const B=BAL.dlgs,W=B.wd;
- const fin=()=>{if(done)return;done=true;clearInterval(wd);clearTimeout(to);DLGS.playing=false;DLGS.cur=null;document.body.classList.remove("kdlgs-on");try{cb&&cb()}catch(e){console.error(e)}};
+/* EV-SPEECH (owner 29/11 ~20:23Z «vô duyên»; KIT §95.3): keep() true when the last line is read = the scene STAYS (figures + backdrop) and cb(Sc) hands it to the
+   card, which docks INTO the speech box (kitDlgDock, jkdvch.js) — never a jump to a separate frame. lines may be empty (a card shown again after a reload: the scene
+   opens straight on the choice). */
+async function dlgsPlay(d,cb,keep){let done=false,Sc=null,wd=0,to=0;const B=BAL.dlgs,W=B.wd;
+ const fin=K=>{if(done)return;done=true;clearInterval(wd);clearTimeout(to);DLGS.playing=false;DLGS.cur=null;document.body.classList.remove("kdlgs-on");try{cb&&cb(K||null)}catch(e){console.error(e)}};
  /* close OUR layer only (kitScene.close acts on kitScene.cur: another scene opened since then must not be closed in our place, and our callback must not wait on it) */
  const drop=()=>{try{if(Sc&&kitScene.cur===Sc)kitScene.close(true);else if(Sc&&Sc.L&&Sc.L.isConnected)Sc.L.remove();if(!kitScene.cur)document.body.classList.remove("kscn-on")}catch(e){console.error(e)}};
  DLGS.playing=true;document.body.classList.add("kdlgs-on");
@@ -43,7 +46,9 @@ async function dlgsPlay(d,cb){let done=false,Sc=null,wd=0,to=0;const B=BAL.dlgs,
  try{const U=typeof IMG_U==="function"?IMG_U:(x=>x);Sc=kitScene.open({bg:U(d.bg),intro:B.intro});try{Sc.L.setAttribute("data-vp-skip","")}catch(e){}const g=Sc.L.g,ip=document.documentElement.classList.contains("kv2"),K=ip?B.ipad:B.fold,fh=Math.round(g.H*K.fh);
   await Sc.fig(d.figs[0],{cx:g.w*K.lx,top:g.H-fh,fh,z:2});await Sc.fig(d.figs[1],{cx:g.w*K.rx,top:g.H-fh,fh,z:3});if(done)return;
   Sc.show();const bh=Math.round(g.H*K.boxH),bw=Math.round(g.w*K.boxW);
-  DLGS.cur=kitDialogue.play(Sc,{lines:d.lines,box:()=>({x:Math.round((g.w-bw)/2),y:g.H-bh,w:bw}),onDone:()=>{DLGS.cur=null;to=setTimeout(()=>{drop();fin()},W.close);if(kitScene.cur===Sc)Sc.close(fin);else{drop();fin()}}});
+  const end=()=>{DLGS.cur=null;let k=false;try{k=!!(keep&&keep()&&kitScene.cur===Sc&&Sc.L.isConnected)}catch(e){k=false}if(k)return fin(Sc);to=setTimeout(()=>{drop();fin()},W.close);if(kitScene.cur===Sc)Sc.close(()=>fin());else{drop();fin()}};
+  if(!d.lines||!d.lines.length){kitScene.light(Sc.L,null);end();return}
+  DLGS.cur=kitDialogue.play(Sc,{lines:d.lines,box:()=>({x:Math.round((g.w-bw)/2),y:g.H-bh,w:bw}),onDone:end});
   DLGS.log.unshift({t:Date.now(),n:d.lines.length,who:d.names.join(" · ")});DLGS.log.length=Math.min(DLGS.log.length,20)}catch(e){console.error(e);drop();fin()}}
 /* the card waits under the scene: showModal resolves the card's scene ONCE (m.dlg, or a family resolver by the card's pid / tag), plays it, then the card */
 DLGS.R=[];/* [{test:m=>bool, fn:m=>resolved|null}] — one per family */
@@ -52,7 +57,9 @@ function dlgsFor(m){if(m.dlg)return m.dlg;if(m.__dlgk)return null;m.__dlgk=1;for
   if(DLGS.playing){/* the card stays hidden under the scene; it shows when the last line is read */if(M)M.hidden=true;return}
   /* the card's own gates run first (evGate / j95 actor gate / clash filter may drop or replace it): only a card that is really shown gets its scene */
   const r=s0.apply(this,arguments);try{const m=Q[0];if(!M||M.hidden||!m||!dlgsOn()||!S||S.dead)return r;const d=dlgsFor(m);
-   if(d&&!d.done){d.done=1;M.hidden=true;dlgsPlay(d,()=>{if(Q[0]===m){M.hidden=false;/* jnolock (outer) judged the screen while the card hid under the scene: judge it now — every visible road greyed → the ONE rule redraws it with «Lui» (law 11, r3 jdeadcard family) */if(typeof kitDomDead==="function"&&m.opts&&!m.opts.some(c=>c&&(c.__nlAdd||c.kgx))&&!(typeof kitCancelIx==="function"&&kitCancelIx(m)>=0)&&kitDomDead()){showModal();return}const f=M.querySelector(".opt:not(:disabled),#mclose");if(f)f.focus({preventScroll:true})}else if(Q.length)showModal()})}}catch(e){console.error(e)}
+   /* EV-SPEECH: the card keeps the scene (KIT §95.3 kitDlgDock); a card whose scene was already read (shown again after a reload / a re-queue) opens the same scene straight on its choice, once per page */
+   const KD=window.kitDlgDock||null,dock=!!(KD&&KD.want(m));let d2=d;if(d&&d.done&&dock&&!KD.cur&&!KD.seen(m))d2=Object.assign({},d,{lines:[],again:1});
+   if(d2&&(!d2.done||d2.again)){if(!d2.again)d.done=1;if(KD)KD.mark(m);M.hidden=true;dlgsPlay(d2,Sc=>{if(Q[0]===m){if(Sc&&KD)KD.on(Sc,m);else if(Sc)kitScene.close(true);M.hidden=false;/* jnolock (outer) judged the screen while the card hid under the scene: judge it now — every visible road greyed → the ONE rule redraws it with «Lui» (law 11, r3 jdeadcard family) */if(typeof kitDomDead==="function"&&m.opts&&!m.opts.some(c=>c&&(c.__nlAdd||c.kgx))&&!(typeof kitCancelIx==="function"&&kitCancelIx(m)>=0)&&kitDomDead()){showModal();return}const f=M.querySelector(".opt:not(:disabled),#mclose");if(f)f.focus({preventScroll:true})}else{if(Sc)kitScene.close(true);if(Q.length)showModal()}},dock?()=>Q[0]===m:null)}}catch(e){console.error(e)}
   return r};window.showModal=showModal})();
 
 /* ---------- family adapters (each resolves its OWN cast: law 6b) ---------- */
