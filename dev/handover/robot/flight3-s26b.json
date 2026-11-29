@@ -109,7 +109,7 @@
    "b": "fa4c99882edd",
    "t": "2026-11-29T11:36Z"
   },
-  "areaTaps": 1729,
+  "areaTaps": 1735,
   "ident": {
    "name": "Mộ Dung Linh Tê",
    "org": "Cháu gái Thái hậu",
@@ -118,7 +118,7 @@
   },
   "pick": {
    "re": "Tĩnh dưỡng|Truyền thái y",
-   "n": 5,
+   "n": 7,
    "exitRefused": 0,
    "log": [
     {
@@ -178,13 +178,36 @@
       "Sang Thái y viện xin thuốc · vừaKhó lườn",
       "Truyền thái y · nặngCó cơTốn1 khắc·Bạc 4"
      ]
+    },
+    {
+     "at": 11101,
+     "buoi": 457,
+     "screen": ".dlg «Bắt mạch, chữa bệnh»",
+     "label": "Tĩnh dưỡng · nhẹHiểmTốn4 khắcThànhSức +++Gợi ýSức +++; Hiểm!",
+     "hit": true,
+     "others": [
+      "",
+      "Sang Thái y viện xin thuốc · vừaKhó lườn",
+      "Truyền thái y · nặngTùy duyênTốn1 khắc·B"
+     ]
+    },
+    {
+     "at": 11121,
+     "buoi": 459,
+     "screen": ".dlg «Phụ tuyến · Tân quân lập uy · Chương 6 · Hồi 2/2»",
+     "label": "Đóng cửa cung tĩnh dưỡngTốnkhôngĐượcgiữ mìnhGợi ýgiữ mình!",
+     "hit": true,
+     "others": [
+      "Ở bên an ủi bệ hạTốnkhôngĐượcSủng ++, bệ",
+      "Đến phủ Tể tướng chúc mừngTốnkhôngĐượcBạ"
+     ]
     }
    ]
   },
   "twoTap": {
-   "hand": 635,
+   "hand": 639,
    "plaque": 2,
-   "chosen": 632,
+   "chosen": 636,
    "liftOnly": 1,
    "chipFail": 0,
    "reLaid": 1,
@@ -195,7 +218,7 @@
   "reLaidLog": [
    "1 · .dlg «Thân phận kiếp này» · Ở nhà chờ tuyển túTốnkhôngĐượchai năm ở "
   ],
-  "skipLayerTaps": 698,
+  "skipLayerTaps": 704,
   "bareCovered": 163,
   "bareCoveredBy": {
    "div.kscn-veil over button.tok.fig.bob": 5,
@@ -209,7 +232,7 @@
    "div.kne.kne-beat over button.mspot": 1,
    "div.kne.kne-beat over button.mspot.mzone.mzme": 1
   },
-  "infoTaps": 353,
+  "infoTaps": 356,
   "hallOdds": [
    {
     "buoi": 1,
@@ -1089,9 +1112,9 @@
     ]
    }
   ],
-  "dlgScroll": 93,
-  "scrolls": 124,
-  "dlgClose": 193,
+  "dlgScroll": 94,
+  "scrolls": 125,
+  "dlgClose": 194,
   "skipCoverTaps": 19,
   "kfocVisits": 4,
   "offSkip": 14,
@@ -1162,7 +1185,10 @@
    "Trò chuyện với cung nữ · Tốn 1 khắc · S 547106:-2026976628→547106:-2026976628 screen .kfoc «»"
   ]
  },
- "life": null,
+ "life": {
+  "id": "HARNESS",
+  "type": "harness"
+ },
  "exitPick": null,
  "bugs": [
   {
@@ -1474,6 +1500,11 @@
    "n": 1,
    "at": 10428,
    "screen": ".kfoc «»"
+  },
+  {
+   "type": "harness",
+   "msg": "runner error: page.waitForTimeout: Target page, context or browser has been closed",
+   "n": 1
   }
  ],
  "dead": [],
@@ -1551,14 +1582,14 @@
    "err": 0
   }
  ],
- "buoi": 455,
- "steps": 7869,
+ "buoi": 460,
+ "steps": 7917,
  "status": [
   "STATUS flight3-s26b · buổi 135 · year 2 · rank 2 · bugs 5 · stuck 0 · dead buttons 0",
   "STATUS flight3-s26b · buổi 273 · year 3 · rank 0 · bugs 7 · stuck 0 · dead buttons 0",
   "STATUS flight3-s26b · buổi 437 · year 4 · rank 0 · bugs 8 · stuck 0 · dead buttons 0"
  ],
- "_loopAt": 1795971957908,
+ "_loopAt": 1795972034625,
  "consoleErr": [
   {
    "at": 4,
@@ -1577,205 +1608,9 @@
   }
  ],
  "_bootFirst": 1,
- "_scr": ".dlg «Lễ Phật đản»",
- "_snapAt": 1795971947143,
+ "_scr": "page «Cảnh Phúc cung · Dưỡng Xuân hiên · Ở đây»",
+ "_snapAt": 1795972008125,
  "trace": [
-  [
-   10510,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10510,
-   ".kbk «Tổng lược» «Lui»"
-  ],
-  [
-   10513,
-   ".dlg «Tin trong cung buổi này» «Lui»"
-  ],
-  [
-   10517,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Nguy hiểm chung0»"
-  ],
-  [
-   10519,
-   ".dlg «Nguy hiểm chung» «Đóng cửa giữ mìnhTốnSủng 2Được2 tuần: mưu hại nhắm»"
-  ],
-  [
-   10520,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10521,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Nguy hiểm chung0»"
-  ],
-  [
-   10522,
-   ".dlg «Nguy hiểm chung» «Phòng bịTốnkhôngĐượcgiao kẻ hầu canh cung·thử độc·»"
-  ],
-  [
-   10525,
-   ".dlg «Phòng bị» «Bãi lệnh: Cung nữ thân tín tam đẳng Đậu Cúc Nhi: g»"
-  ],
-  [
-   10526,
-   ".dlg «Phòng bị» «Bãi lệnh: Cung nữ thân tín tam đẳng Đậu  › ✓»"
-  ],
-  [
-   10528,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10530,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10531,
-   ".dlg «Phụ tuyến · Tâm nguyện Cung nữ thân tín tam đẳng Đ» «Khéo từ chốiTốnkhôngĐượcSức ++, giữ sức, không mắc»"
-  ],
-  [
-   10532,
-   ".dlg «Phụ tuyến · Tâm nguyện Cung nữ thân tín tam đẳng Đ» «Khéo từ chốiTốnkhôngĐượcSức ++, giữ sức, › ✓»"
-  ],
-  [
-   10537,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Nguy hiểm chung0»"
-  ],
-  [
-   10538,
-   ".dlg «Nguy hiểm chung» «Phòng bịTốnkhôngĐượcgiao kẻ hầu canh cung·thử độc·»"
-  ],
-  [
-   10541,
-   ".dlg «Phòng bị» «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ, giữ bạc »"
-  ],
-  [
-   10542,
-   ".dlg «Phòng bị» «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ › ✓»"
-  ],
-  [
-   10544,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10545,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Nguy hiểm chung0»"
-  ],
-  [
-   10546,
-   ".dlg «Nguy hiểm chung» «Phòng bịTốnkhôngĐượcgiao kẻ hầu canh cung·thử độc·»"
-  ],
-  [
-   10549,
-   ".dlg «Phòng bị» «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ, giữ bạc »"
-  ],
-  [
-   10550,
-   ".dlg «Phòng bị» «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ › ✓»"
-  ],
-  [
-   10551,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10553,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10556,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10558,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Quẻ Thượng thượng (Con cái)»"
-  ],
-  [
-   10559,
-   ".dlg «Quẻ Thượng thượng · Con cái» «Gieo lạiTốnBạc 10·1 khắcĐượckhông»"
-  ],
-  [
-   10562,
-   ".dlg «Gieo lại quẻ» «Lui»"
-  ],
-  [
-   10564,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Nguy hiểm chung0»"
-  ],
-  [
-   10565,
-   ".dlg «Nguy hiểm chung» «Phòng bịTốnkhôngĐượcgiao kẻ hầu canh cung·thử độc·»"
-  ],
-  [
-   10567,
-   ".dlg «Phòng bị» «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ, giữ bạc »"
-  ],
-  [
-   10569,
-   ".dlg «Phòng bị» «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ › ✓»"
-  ],
-  [
-   10570,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10571,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
-  ],
-  [
-   10573,
-   ".kmov «Ta biết rồi»"
-  ],
-  [
-   10579,
-   "GONE Ta biết rồi"
-  ],
-  [
-   10580,
-   "AREA 378,500"
-  ],
-  [
-   10580,
-   "SKIP TAP .kne «» tap"
-  ],
-  [
-   10581,
-   "#dawn «Tiếp theo»"
-  ],
-  [
-   10581,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10581,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10582,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10582,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10582,
-   ".kbk «Tổng lược» «Lui»"
-  ],
-  [
-   10584,
-   ".dlg «Tin trong cung buổi này» «Lui»"
-  ],
-  [
-   10589,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Mệnh truyện»"
-  ],
-  [
-   10590,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sổ ghi»"
-  ],
-  [
-   10590,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Cung nữ được sủng hạnh 0/16»"
-  ],
   [
    10592,
    "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
@@ -3183,10 +3018,206 @@
   [
    11062,
    "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   11065,
+   ".dlg «Lễ Phật đản» «Lui»"
+  ],
+  [
+   11067,
+   "page «Ngọc Thanh các · Không gặp ai.» «Nguy hiểm chung0»"
+  ],
+  [
+   11068,
+   ".dlg «Nguy hiểm chung» «Đóng cửa giữ mìnhTốnSủng 2Được2 tuần: mưu hại nhắm»"
+  ],
+  [
+   11069,
+   "page «Ngọc Thanh các · Không gặp ai.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   11069,
+   "page «Ngọc Thanh các · Không gặp ai.» «Hôm nay mặt mộc»"
+  ],
+  [
+   11073,
+   "page «Ngọc Thanh các · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   11075,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
+  ],
+  [
+   11077,
+   ".kmov «Ta biết rồi»"
+  ],
+  [
+   11085,
+   "GONE Ta biết rồi"
+  ],
+  [
+   11086,
+   "AREA 378,500"
+  ],
+  [
+   11086,
+   "SKIP TAP .kne «» tap"
+  ],
+  [
+   11087,
+   "#dawn «Tiếp theo»"
+  ],
+  [
+   11089,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   11090,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   11090,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   11090,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   11091,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   11093,
+   ".dlg «Tin trong cung buổi này» «Lui»"
+  ],
+  [
+   11096,
+   ".dlg «Tin trong cung · tổng kết tháng» «Lui»"
+  ],
+  [
+   11100,
+   "#kmrew «Nhận»"
+  ],
+  [
+   11102,
+   ".dlg «Bắt mạch, chữa bệnh» «Tĩnh dưỡng · nhẹHiểmTốn4 khắcThànhSức +++Gợi ýSức »"
+  ],
+  [
+   11109,
+   ".dlg «Bổng lộc tháng tư» «HiểmGhi nhớ để trả thù sauTốnkhôngThànhTai mắt dò »"
+  ],
+  [
+   11110,
+   ".dlg «Bổng lộc tháng tư» «HiểmGhi nhớ để trả thù sauTốnkhôngThànhT › ✓»"
+  ],
+  [
+   11112,
+   ".dlg «Bổng lộc tháng tư · Lễ nghĩa» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −Gợi ýBạc +; »"
+  ],
+  [
+   11113,
+   ".dlg «Bổng lộc tháng tư · Lễ nghĩa» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −Gợ › ✓»"
+  ],
+  [
+   11114,
+   "page «Cảnh Phúc cung · Dưỡng Xuân hiên · Ở đây còn 3 ngư» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   11116,
+   "page «Cảnh Phúc cung · Dưỡng Xuân hiên · Ở đây còn 3 ngư» «Sang buổi»"
+  ],
+  [
+   11119,
+   ".dlg «Thỉnh bình an mạch» «Lui»"
+  ],
+  [
+   11121,
+   ".dlg «Phụ tuyến · Tân quân lập uy · Chương 6 · Hồi 2/2» «Đóng cửa cung tĩnh dưỡngTốnkhôngĐượcgiữ mìnhGợi ýg»"
+  ],
+  [
+   11122,
+   ".dlg «Phụ tuyến · Tân quân lập uy · Chương 6 · Hồi 2/2» «Đóng cửa cung tĩnh dưỡngTốnkhôngĐượcgiữ  › ✓»"
+  ],
+  [
+   11123,
+   "page «Cảnh Phúc cung · Dưỡng Xuân hiên · Không gặp ai.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   11124,
+   "page «Cảnh Phúc cung · Dưỡng Xuân hiên · Không gặp ai.» «Sắc83Tài45Tâm cơ36Đức6Danh19Sủng0»"
+  ],
+  [
+   11126,
+   ".dlg «Sắc» «Lui»"
+  ],
+  [
+   11127,
+   "page «Cảnh Phúc cung · Dưỡng Xuân hiên · Không gặp ai.» «Tài nghệ»"
+  ],
+  [
+   11128,
+   "page «Cảnh Phúc cung · Dưỡng Xuân hiên · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   11130,
+   "AREA 378,538"
+  ],
+  [
+   11130,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   11131,
+   "AREA 378,538"
+  ],
+  [
+   11131,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   11132,
+   "AREA 378,538"
+  ],
+  [
+   11132,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   11133,
+   "AREA 378,538"
+  ],
+  [
+   11133,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   11134,
+   "AREA 378,538"
+  ],
+  [
+   11134,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   11135,
+   ".dlg «Tết Đoan ngọ · Chuyện bên lề hội» «Quệt tay áo lên tranh của Thường tại Mộ Dung Hàn Y»"
+  ],
+  [
+   11138,
+   ".dlg «Thiên hạ truyền tin» «Lui»"
+  ],
+  [
+   11140,
+   ".dlg «Tết Đoan ngọ · Thi đàn khúc giải nóng giữa hè» «Vào thi (tự chơi phần thi)TốnSức 6Đượcđêm ấy được »"
+  ],
+  [
+   11140,
+   ".dlg «Tết Đoan ngọ · Thi đàn khúc giải nóng giữa hè» «Vào thi (tự chơi phần thi)TốnSức 6Đượcđê › ✓»"
   ]
  ],
- "_lastOpen": "Sang buổi",
- "_lastOpenScr": "page «Ngọc Thanh các · Ở đây còn # người.»",
+ "_lastOpen": "Vào thi (tự chơi phần thi)TốnSức 6Đượcđê",
+ "_lastOpenScr": ".dlg «Tết Đoan ngọ · Thi đàn khúc giải nóng giữa hè»",
  "_started": true,
  "_clk": {
   "1.0.0.0": 1,
@@ -3643,11 +3674,16 @@
   "4.38.1.3": 452,
   "4.38.2.0": 453,
   "4.38.2.1": 454,
-  "4.38.2.2": 455
+  "4.38.2.2": 455,
+  "4.38.2.3": 456,
+  "4.39.0.0": 457,
+  "4.39.0.1": 458,
+  "4.39.0.2": 459,
+  "4.39.0.3": 460
  },
- "_maxClk": "4.38.2.2",
- "_ckAt": 1795971957924,
- "_ckB": 455,
+ "_maxClk": "4.39.0.3",
+ "_ckAt": 1795972023729,
+ "_ckB": 460,
  "rss": [
   {
    "buoi": 1,
@@ -4588,6 +4624,16 @@
    "dom": 6260,
    "q": 1,
    "lsK": 151
+  },
+  {
+   "buoi": 460,
+   "y": 4,
+   "totalMB": 3418,
+   "rendererMB": 2631,
+   "heapMB": 228,
+   "dom": 1178,
+   "q": 3,
+   "lsK": 153
   }
  ],
  "promo": {
@@ -4938,7 +4984,11 @@
   ".dlg|Khoa thi Đình",
   ".dlg|Người bên cạnh",
   ".dlg|Lễ tấn phong Thường tại Mộ Dung Hàn Yên",
-  ".dlg|Tết Đoan ngọ · Lời mời: Thi đàn khúc giả"
+  ".dlg|Tết Đoan ngọ · Lời mời: Thi đàn khúc giả",
+  "page|Cảnh Phúc cung · Dưỡng Xuân hiên · Ở đây",
+  "page|Cảnh Phúc cung · Dưỡng Xuân hiên · Không",
+  ".dlg|Thiên hạ truyền tin",
+  ".dlg|Tết Đoan ngọ · Thi đàn khúc giải nóng gi"
  ],
  "_momRank": 0,
  "_kipG": {
@@ -5163,9 +5213,9 @@
   ".dlg|Tiết Thanh minh · Lễ": {},
   ".dlg|Người bên cạnh": {},
   ".dlg|Lễ tấn phong Thường tại Mộ Dung Hàn Yên": {},
-  ".dlg|Lễ Phật đản": {},
   ".dlg|Thiên mệnh": {},
-  ".dlg|Tết Đoan ngọ · Lời mời: Thi đàn khúc giải nóng giữ": {}
+  ".dlg|Tết Đoan ngọ · Lời mời: Thi đàn khúc giải nóng giữ": {},
+  ".dlg|Tết Đoan ngọ · Thi đàn khúc giải nóng giữa hè": {}
  },
  "_scrW": {
   ".dlg|Nhập cung|494,511": {
@@ -5181,7 +5231,7 @@
    "n": 2
   },
   ".dlg|Tết Đoan ngọ · Chuyện bên lề hội|378,521": {
-   "left": 309,
+   "left": 292,
    "n": 1
   },
   ".dlg|Tâm trạng · Ta|460,640": {
@@ -5856,10 +5906,10 @@
     ""
    ],
    "took": {
-    "Trang trước": 148,
+    "Trang trước": 150,
     "Trang sau": 130
    },
-   "n": 278
+   "n": 280
   },
   {
    "k": ".kfoc||Giao thiệp 2/5/Mưu kế 1/1/Trừng phạt 1/1/Đi lại 1/1",
@@ -6617,10 +6667,10 @@
     ""
    ],
    "took": {
-    "Đóng cửa giữ mìnhTốnSủng 2Được2 tuần: mưu hại nhắm vào ta thành ít đi một nửaCần": 34,
+    "Đóng cửa giữ mìnhTốnSủng 2Được2 tuần: mưu hại nhắm vào ta thành ít đi một nửaCần": 35,
     "Phòng bịTốnkhôngĐượcgiao kẻ hầu canh cung·thử độc·theo dõi kẻ muốn hạiKèmkẻ hầu ": 24
    },
-   "n": 58
+   "n": 59
   },
   {
    "k": ".dlg|Phụ tuyến · Tân quân lập uy · Chương 1 · Hồi 1/2|Chỉ lặng lẽ mài mực hầu ngàiTốnkhôngĐượcSủng ++, giữ được thân mình ngoài chính /Khuyên ngài nhẫn nại chờ thờiTốnkhôngĐượcSủng +, Đức +Gợi ýSủng +, Đức +!/Tùy duyênKhuyên ngài dựa vào lớp quan trẻ ở Hàn lâm việnTốnkhôngThànhSủng ++, ng",
@@ -13322,9 +13372,9 @@
     ""
    ],
    "took": {
-    "Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −Gợi ýBạc +; nhưng Danh −!": 1
+    "Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −Gợi ýBạc +; nhưng Danh −!": 2
    },
-   "n": 1
+   "n": 2
   },
   {
    "k": ".dlg|Phụ tuyến · Tân quân lập uy · Chương 5 · Hồi 1/2|Khó lườngQuỳ trước Đức Thọ cung xin Thái hậu ủng hộ bệ hạTốnSức 15ThànhDanh ++, /Không dám can dự binh quyềnTốnkhôngĐượcgiữ mìnhGợi ýgiữ mình!",
@@ -13894,8 +13944,8 @@
   },
   "ts|.kscn|": {
    "n": 5,
-   "t": 1795971714322,
-   "last": 1795971718325
+   "t": 1795972023779,
+   "last": 1795972027657
   },
   "ts|#kmrew|": {
    "n": 2,
@@ -13914,8 +13964,8 @@
   },
   "ts|.kne|": {
    "n": 1,
-   "t": 1795971929573,
-   "last": 1795971929573
+   "t": 1795971979780,
+   "last": 1795971979780
   }
  },
  "_dress": {
@@ -13937,7 +13987,9 @@
   ".dlg|Bắt mạch, chữa bệnh|217|Tĩnh dưỡng · nhẹHiểmTốn4 khắcThànhSức ++": 1,
   ".dlg|Bắt mạch, chữa bệnh|301|Tĩnh dưỡng · nhẹHiểmTốn4 khắcThànhSức ++": 1,
   ".dlg|Bắt mạch, chữa bệnh|325|Tĩnh dưỡng · nhẹHiểmTốn4 khắcThànhSức ++": 1,
-  ".dlg|Bắt mạch, chữa bệnh|349|Tĩnh dưỡng · nhẹHiểmTốn4 khắcThànhSức ++": 1
+  ".dlg|Bắt mạch, chữa bệnh|349|Tĩnh dưỡng · nhẹHiểmTốn4 khắcThànhSức ++": 1,
+  ".dlg|Bắt mạch, chữa bệnh|457|Tĩnh dưỡng · nhẹHiểmTốn4 khắcThànhSức ++": 1,
+  ".dlg|Phụ tuyến · Tân quân lập uy · Chương # · Hồi #/#|459|Đóng cửa cung tĩnh dưỡngTốnkhôngĐượcgiữ ": 1
  },
  "offers": [
   {
@@ -14569,6 +14621,14 @@
   ".dlg|Bắt mạch, chữa bệnh|349": [
    "Sang Thái y viện xin thuốc · vừaKhó lườn",
    "Truyền thái y · nặngCó cơTốn1 khắc·Bạc 4"
+  ],
+  ".dlg|Bắt mạch, chữa bệnh|457": [
+   "Sang Thái y viện xin thuốc · vừaKhó lườn",
+   "Truyền thái y · nặngTùy duyênTốn1 khắc·B"
+  ],
+  ".dlg|Phụ tuyến · Tân quân lập uy · Chương # · Hồi #/#|459": [
+   "Ở bên an ủi bệ hạTốnkhôngĐượcSủng ++, bệ",
+   "Đến phủ Tể tướng chúc mừngTốnkhôngĐượcBạ"
   ]
  },
  "_mvMs": 40,

@@ -2,7 +2,7 @@
 
 | life | ending | age | buổi | taps | dead buttons | stuck | bugs | exit pick | promotion roads seen / taken |
 |---|---|---|---|---|---|---|---|---|---|
-| flight3-s26b | running |  | 455 |  | 0 | 0 | 8 | — | 60 / 15 (decree 60) |
+| flight3-s26b | HARNESS |  | 460 |  | 0 | 0 | 9 | — | 60 / 15 (decree 60) |
 
 ## Dead buttons
 
@@ -17,3 +17,4 @@
 - [game] ×1 no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): #kveil «» — lost: Ô lưu / Xem bản thân / Sắc83Tài45Tâm cơ26Đức0Da / Bạc902Sức85/100
 - [game] ×2 item pick grid «» re-opened 3× by «Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi
 - [game] ×1 two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)
+- [harness] ×1 runner error: page.waitForTimeout: Target page, context or browser has been closed

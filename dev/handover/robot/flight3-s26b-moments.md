@@ -333,3 +333,4 @@ Format: game date · screen · feeling · what happened · shot (relative to the
 - year 4 · turn 35 · tuần 2 · buổi 3 · rank 0 · .dlg «Có người bán tin» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight3-s26b/m-look-420.png
 - year 4 · turn 36 · tuần 0 · buổi 0 · rank 0 · .kfoc «» · ODD · [game] two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing) · -
 - year 4 · turn 37 · tuần 1 · buổi 3 · rank 0 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight3-s26b/m-look-440.png
+- year 4 · turn 39 · tuần 0 · buổi 3 · rank 0 · .kscn «» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight3-s26b/m-look-460.png
