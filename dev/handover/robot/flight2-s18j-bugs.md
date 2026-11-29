@@ -1,0 +1,4 @@
+# flight2-s18j bugs (LIVE 9732569c, b=63bf7a613e4d, harness review/flight2-harness-pin e0cad544, fold 755x1000, cautious, seed 2026112609)
+LIFE DONE: ending «Xuất gia — Xuất gia» (cards «Trả thẻ bài» -> «Thanh đăng cổ Phật»), age 20, year 3, buổi 278, taps 1144, bugs 0, dead 0, stuck 0. Audit VALID (exit was the only option).
+Path: Phúc tuyển (Dâng Cầm / Để tài nghệ quyết định) -> Điện tuyển buổi 1 (two options, both with odds word «Khó lường», answers «Đáp lời khiêm nhường» / «Đối đáp lanh lợi») -> «Trả thẻ bài» (options: «Gả cho đại thương Giang Nam…», «Cắt tóc đi tu…», only exit offered by the robot) -> Xuất gia. Debut ended at the hall = the designed solo ban-hoa class (MAIN 197 / c7 broadcast), VALID ending, not a PLAYSTOP. Shots: flight2-s18j-shots/m-new-278-52.png (hall card), -53.png («Trả thẻ bài»), end.png.
+No illness, no promotion roads (never past the hall). Picks not recorded beyond moments log.
