@@ -45,6 +45,6 @@ fault is ONE shared step after it (D13), so the fix is there (law 11: one place,
 | demote direct, Fold / iPad | ok | ok |
 MUTATE: jspread.js + jpun.js reverted → demote-notice-rt lowS 0/2 (card never shown); fix → 6/6.
 demote-path-scan.py: 13 sites, 0 unclassified, pin present (exit 0); on LIVE the pin check fails (exit 1).
-Regression: rank-screen-first.js 34/36 on the fix (LIVE baseline running at write time, see MAIN line); punish-reason.js step 1 FAILS
+Regression: rank-screen-first.js 34/36 on the fix = 34/36 on LIVE (same 2 «monthroll» setup misses, pre-existing: fixture month roll no longer sends rank 1 to lãnh cung); punish-reason.js step 1 FAILS
 identically on LIVE (pre-existing: its NPC-accused demote is now held by the jaccw gate, the test predates jaccw) — not caused by this fix.
 Laws: 3/6 notice (reason in the same notice) restored; 11 whole family (every rank / punishment card); 4/7/9 untouched.
