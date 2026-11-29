@@ -905,3 +905,4 @@ F-OFFLINE-QA2 (flight-build offline: Fold cover + cold start ×3 + 404 inventory
 F-KHOST (host-cover kpanel options unreachable, PLAYSTOP) | review/f-khost; reports/F-KHOST.md | session_01UV1SzgXhZnFXqUnYYAesWh (opus, Foreman F ROOT 9 c3) | RUNNING | 29/11 13:24Z
 F-KHOST-RV (independent BIG review of review/f-khost) | review/f-khost-rv; reports/F-KHOST-RV.md | session_01UV1SzjeBKmbUf3UfqBXGgk (opus, Foreman F ROOT 9 c3) | RUNNING | 29/11 13:24Z
 F-OFFLINE-QA2 | reports/f-offline-qa2.md | session_01UV1Szhs8PM9NHYA3Bw1kU7 (sonnet, Foreman F ROOT 9 c3) | DONE (1 PS = cover figure-card options below frame → F-KHOST; rest PASS) | 29/11 13:22Z
+COOP-REBIRTH-RESYNC BIG RV r3 | review/coop-rebirth-resync-rv b4d8b9c9 | session_01N1tNP3j27MqqDEea54TUHb | RUNNING | 29/11 14:03Z (r2 5ifKrSgD rolled, archived)
