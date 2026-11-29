@@ -12,7 +12,7 @@
      NOT-YET          in assets.json, not reached by the bounded download (a full «Tải hết» covers it)
    usage: node dev/test/flight-offline.js [dev=fold|ipadAir] [min=6] [pre=4] [buoi=32] [out=dir]   (built root = this checkout; GAME_ROOT=<dir> to serve another) */
 'use strict';
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),http=require('http'),net=require('net');const D=require('./lib/device');
+const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; review road-dialogue r1, law 11) */;const fs=require('fs'),path=require('path'),http=require('http'),net=require('net');const D=require('./lib/device');
 const A=Object.fromEntries(process.argv.slice(2).map(s=>{const i=s.indexOf('=');return i<0?[s,'1']:[s.slice(0,i),s.slice(i+1)]}));
 const DEV=A.dev||'fold',MIN=+(A.min||6),PRE=+(A.pre||4),BUOI=+(A.buoi||32);
 const OUT=path.resolve(A.out||path.join(require('os').tmpdir(),'flight-offline-'+DEV));fs.mkdirSync(OUT,{recursive:true});
