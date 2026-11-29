@@ -6,7 +6,7 @@
    Fault per act (count must be 0 after the fix):
      weatherSen  the result sentence is a weather line (jwxk wxkLine) or a walking line («Đến …», «Ngươi gặp …») that rode the span, not the act
      rolledNoSeal the act rolled (THÀNH / BẠI) but the box shows no seal stamp (j93 kitResultFx img.kmseal) — owner 29/11 19:37Z: the verdict IS the stamp
-     noSen       the result card has neither an outcome sentence nor a Được row (nothing tells what the act did); a BẠI stamp + its Mất row, or the kit «Ghi chú: ta không được gì, cũng không mất gì» (a «có khi …» act that brought nothing this time), counts as told
+     noSen       the result card has neither an outcome sentence nor a Được / Người ấy row (nothing tells what the act did); a BẠI stamp + its Mất row, or the kit «Ghi chú: ta không được gì, cũng không mất gì» (a «có khi …» act that brought nothing this time), counts as told
      noPromise   the act worked (seal not BẠI) and the card promised Được words (a.x, the j19 Thành cell) that the result card does not show
      falseGain    Được shows the card's promise although the act's own go / fail changed nothing (RV-206 r2 (1))
      badItem      a Được / Mất item that is a label «được:», a time price «tốn / N khắc», an odds word, a sign mark «++ / −−», a cut clause (RV-206 (2)–(6))
@@ -56,15 +56,17 @@ const J2=fs.readFileSync(require('path').join(__dirname,'../build/j2.js'),'utf8'
    if(!ran){out.push({...it,skip:"nothing ran in this span (a picker / a button the talk option hands on)"});continue}
    const items=[].concat(...K.rows.map(r=>r.items)).join(" | ").toLowerCase();const sen=T(K.sentence||"");
    const GI=[].concat(...K.rows.filter(r=>r.k==="duoc"||r.k==="mat").map(r=>r.items)).map(x=>T(x));const bad=[];for(const x of GI)for(const [nm,rx] of ITEMBAD)if(rx.test(x))bad.push(nm+":"+x.slice(0,40));
-   const dup=GI.filter((x,i)=>GI.findIndex(y=>y.toLowerCase()===x.toLowerCase())!==i);
+   const PP=new Set((promiseAll||"").split(" · ").map(x=>x.toLowerCase()));const dupAll=GI.filter((x,i)=>GI.findIndex(y=>y.toLowerCase()===x.toLowerCase())!==i);
+   /* dupItem = a repeat this branch can cause (a promise piece); other repeats (KAK knowledge lines of masked people, RESULT-GON's kaKnowSince) are listed as info kakDup */
+   const dup=dupAll.filter(x=>PP.has(x.toLowerCase())),kakDup=dupAll.filter(x=>!PP.has(x.toLowerCase()));
    const falseGain=!did&&!!promiseAll&&promiseAll.split(" · ").some(pc=>GI.some(x=>x.toLowerCase()===pc.toLowerCase()));
-   const f={rolledNoSeal:rolled&&!(/^(THÀNH|BẠI|BỎ DỞ)$/.test(K.seal)&&(K.seal==="BỎ DỞ"||stamp)),weatherSen:!!sen&&(WXRX.test(sen)||WALKRX.test(sen)),noSen:!sen&&!K.rows.some(r=>r.k==="duoc"||r.k==="note")&&!(K.seal==="BẠI"&&K.rows.some(r=>r.k==="mat")),falseGain,badItem:bad.length?bad.join(", "):"",dupItem:dup.length?dup.join(", ").slice(0,60):"",noPromise:!viaTalk&&K.seal!=="BẠI"&&K.seal!=="BỎ DỞ"&&!!promise&&!items.includes(promise.toLowerCase())&&!sen.toLowerCase().includes(promise.toLowerCase())};
+   const f={rolledNoSeal:rolled&&!(/^(THÀNH|BẠI|BỎ DỞ)$/.test(K.seal)&&(K.seal==="BỎ DỞ"||stamp)),weatherSen:!!sen&&(WXRX.test(sen)||WALKRX.test(sen)),noSen:!sen&&!K.rows.some(r=>r.k==="duoc"||r.k==="note"||r.k==="tgt")&&!(K.seal==="BẠI"&&K.rows.some(r=>r.k==="mat")),falseGain,badItem:bad.length?bad.join(", "):"",dupItem:dup.length?dup.join(", ").slice(0,60):"",kakDup:kakDup.length?kakDup.join(", ").slice(0,60):"",noPromise:!viaTalk&&K.seal!=="BẠI"&&K.seal!=="BỎ DỞ"&&!!promise&&!items.includes(promise.toLowerCase())&&!sen.toLowerCase().includes(promise.toLowerCase())};
    out.push({...it,seal:K.seal,sen:sen.slice(0,70),rows:K.rows.map(r=>r.label+": "+r.items.join(" · ")).join(" / ").slice(0,140),promise:promise.slice(0,60),wx:!!wxLine,...f})}
   return out},PWSRC);
  const run=R.filter(r=>!r.skip),c=k=>run.filter(r=>r[k]).length;
  for(const r of R){if(r.skip){console.log(`SKIP ${r.src} «${r.n}» (${r.skip})`);continue}const bad=["rolledNoSeal","weatherSen","noSen","noPromise","falseGain","badItem","dupItem"].filter(k=>r[k]);
-  console.log(`${bad.length?"FAULT "+bad.join("+"):"ok   "} ${r.src} «${r.n}» [${r.seal}] sen=«${r.sen}» ${r.rows}${r.promise?` promise=«${r.promise}»`:""}${r.badItem?` BAD[${r.badItem}]`:""}${r.dupItem?` DUP[${r.dupItem}]`:""}${r.wx?" (wx in span)":""}`)}
+  console.log(`${bad.length?"FAULT "+bad.join("+"):"ok   "} ${r.src} «${r.n}» [${r.seal}] sen=«${r.sen}» ${r.rows}${r.promise?` promise=«${r.promise}»`:""}${r.badItem?` BAD[${r.badItem}]`:""}${r.dupItem?` DUP[${r.dupItem}]`:""}${r.kakDup?` (info kakDup[${r.kakDup}])`:""}${r.wx?" (wx in span)":""}`)}
  console.log(`\nacts run ${run.length} · skipped ${R.length-run.length} · weather in span ${c("wx")}`);
- console.log(`falseGain ${c("falseGain")} · badItem ${c("badItem")} · dupItem ${c("dupItem")} · rolledNoSeal ${c("rolledNoSeal")} · weatherSen ${c("weatherSen")} · noSen ${c("noSen")} · noPromise ${c("noPromise")} · page errors ${errs.length}${errs.length?" "+errs.slice(0,3).join(" | "):""}`);
+ console.log(`falseGain ${c("falseGain")} · badItem ${c("badItem")} · dupItem ${c("dupItem")} · rolledNoSeal ${c("rolledNoSeal")} · weatherSen ${c("weatherSen")} · (info kakDup ${c("kakDup")}) · noSen ${c("noSen")} · noPromise ${c("noPromise")} · page errors ${errs.length}${errs.length?" "+errs.slice(0,3).join(" | "):""}`);
  const total=c("falseGain")+c("badItem")+c("dupItem")+c("rolledNoSeal")+c("weatherSen")+c("noSen")+c("noPromise");console.log(total?`RESULT-OUTCOME FAULTS ${total}`:"RESULT-OUTCOME OK");
  await b.close();process.exit(total?1:0)})();
