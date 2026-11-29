@@ -78,12 +78,15 @@ function skFind(k){let e=document.getElementById(k.id);for(const [g,i] of k.P){i
 /* who else moves a scroller: every explicit scrollTop / scrollLeft write and scrollTo / scrollBy / scrollIntoView call is stamped (the keeper's own
    writes go through the raw setter, unstamped), so a hold tells a clamp (content short for a moment) from a move on purpose and never fights it */
 const SKD=Object.getOwnPropertyDescriptor(Element.prototype,"scrollTop"),SKL=Object.getOwnPropertyDescriptor(Element.prototype,"scrollLeft");
-try{Object.defineProperty(Element.prototype,"scrollTop",{get:SKD.get,set(v){this.__skSet=Date.now();SKD.set.call(this,v)},configurable:true,enumerable:SKD.enumerable});
- Object.defineProperty(Element.prototype,"scrollLeft",{get:SKL.get,set(v){this.__skSet=Date.now();SKL.set.call(this,v)},configurable:true,enumerable:SKL.enumerable});
- ["scrollTo","scroll","scrollBy"].forEach(m=>{const f=Element.prototype[m];if(f)Element.prototype[m]=function(){this.__skSet=Date.now();return f.apply(this,arguments)}});
- const fi=Element.prototype.scrollIntoView;if(fi)Element.prototype.scrollIntoView=function(){SKP.into=Date.now();return fi.apply(this,arguments)}}catch(e){}
-function skHold(el,top,left,t0,k){let done=false;const ap=()=>{if(!el.isConnected&&k){const e2=skFind(k);if(e2)el=e2}/* a row redrawn again after the render (k3CatTabs / kitPane in the next frame): found again by its path */
-  if(done||!el.isConnected||SKP.t>t0||(el.__skSet||0)>t0||(SKP.into||0)>t0){done=true;return}
+try{Object.defineProperty(Element.prototype,"scrollTop",{get:SKD.get,set(v){this.__skSet=Date.now();this.__skV=[+v,this.__skV?this.__skV[1]:null];SKD.set.call(this,v)},configurable:true,enumerable:SKD.enumerable});
+ Object.defineProperty(Element.prototype,"scrollLeft",{get:SKL.get,set(v){this.__skSet=Date.now();this.__skV=[this.__skV?this.__skV[0]:null,+v];SKL.set.call(this,v)},configurable:true,enumerable:SKL.enumerable});
+ ["scrollTo","scroll","scrollBy"].forEach(m=>{const f=Element.prototype[m];if(f)Element.prototype[m]=function(){this.__skSet=Date.now();this.__skV=null;return f.apply(this,arguments)}});
+ /* scrollIntoView stamps only the scrollers it really moved (an instant one: compared right after; a smooth one: every ancestor), so a chip
+    row bringing its selected chip into view never stops the hold of the list around it */
+ const fi=Element.prototype.scrollIntoView;if(fi)Element.prototype.scrollIntoView=function(o){const A=[];for(let a=this.parentElement;a;a=a.parentElement)A.push([a,a.scrollTop,a.scrollLeft]);
+  const r=fi.apply(this,arguments);const n=Date.now(),sm=o&&typeof o==="object"&&o.behavior==="smooth";A.forEach(([a,t,l])=>{if(sm||a.scrollTop!==t||a.scrollLeft!==l){a.__skSet=n;a.__skV=null}});return r}}catch(e){}
+function skHold(el,top,left,t0,k){let done=false;const ap=()=>{if(done)return;if((!el||!el.isConnected)&&k){const e2=skFind(k);if(e2)el=e2}/* a row drawn again after the render, or only later (k3CatTabs builds the Hành sự chip row ~¼ s after): found by its path */
+  if(!el||!el.isConnected){if(SKP.t>t0)done=true;return}if(SKP.t>t0){done=true;return}if((el.__skSet||0)>t0){const v=el.__skV;/* another keeper writing the SAME place is no move on purpose */if(!v||(top!=null&&v[0]!=null&&Math.abs(v[0]-top)>1)||(left!=null&&v[1]!=null&&Math.abs(v[1]-left)>1)||(v[0]==null&&v[1]==null)){done=true;return}}
   const mt=el.scrollHeight-el.clientHeight,ml=el.scrollWidth-el.clientWidth;SKP.own=Date.now();
   if(top!=null&&Math.abs(el.scrollTop-Math.min(top,Math.max(0,mt)))>1)SKD.set.call(el,top);if(left!=null&&Math.abs(el.scrollLeft-Math.min(left,Math.max(0,ml)))>1)SKL.set.call(el,left)};
  ap();requestAnimationFrame(()=>{ap();requestAnimationFrame(ap)});[150,400,800,1500].forEach(ms=>setTimeout(ap,ms))}
@@ -92,7 +95,7 @@ function skSnap(){const L=[];try{const q0=typeof Q!=="undefined"?Q[0]:null,pk=ty
  for(const el of SKP.set){if(!el.isConnected){SKP.set.delete(el);continue}const top=el.scrollTop,left=el.scrollLeft;if(!top&&!left)continue;const k=skPath(el);if(!k)continue;L.push({el,k,top,left,sc:skScope(el)})}
  return {L,q0,pk,t0:Date.now()}}catch(e){return{L:[]}}}
 function skKeep(sn){if(!sn||!sn.L||!sn.L.length)return;const f=()=>{try{const q0=typeof Q!=="undefined"?Q[0]:null,pk=typeof tab!=="undefined"?tab+"|"+(typeof PG!=="undefined"?PG[tab]:""):"";
- for(const x of sn.L){if(x.sc==="p"&&pk!==sn.pk)continue;if(x.sc==="m"&&q0!==sn.q0)continue;const el=x.el.isConnected?x.el:skFind(x.k);if(!el)continue;skHold(el,x.top,x.left,sn.t0,x.k)}}catch(e){}};
+ for(const x of sn.L){if(x.sc==="p"&&pk!==sn.pk)continue;if(x.sc==="m"&&q0!==sn.q0)continue;skHold(x.el.isConnected?x.el:skFind(x.k),x.top,x.left,sn.t0,x.k)}}catch(e){}};
  (window.renderAfter||((k,g)=>g()))("skeep",f)}
 function showSelf(){Q.unshift({t:S.name,cls:"pcm",h:selfCardHTML()});showModal()}
 function showEmp(){Q.unshift({t:empNm(),cls:"pcm",h:empCardHTML()});showModal()}
