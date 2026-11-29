@@ -22,16 +22,16 @@ const {chromium}=require('playwright');const [,,URL,SIZE,NA]=process.argv;
   const TIMERX=/sang buổi mới|sang tuần mới|ngủ một đêm|ân thưởng sau đêm|bổng lộc/i;const STAT=RKEYS.map(([k,n])=>[k,n]);
   const out=[];
   for(const n of names){fresh();deal();let a=(deck||[]).find(x=>x.n===n)||directActs().find(x=>x.n===n);if(!a){out.push({n,skip:"gone"});continue}a=Object.assign({},a);delete a.b;a.done=0;a.lock=false;if(!canPay(a)){out.push({n,skip:"cannot pay"});continue}
-   deck=[a];const bf=rsnap();window.__lastOk=null;try{window.__bot=1;act(0)}catch(e){}finally{window.__bot=0}const ok=window.__lastOk;
+   deck=[a];const bf=rsnap();window.__lastOk=null;try{window.__bot=1;act(0)}catch(e){}finally{window.__bot=0}try{render()}catch(e){}/* the render after a tap closes the act's Sổ ghi line (jlogsync), as in play */const ok=window.__lastOk;
    const mid={};STAT.forEach(([k])=>mid[k]=S[k]||0);const inv0=(typeof kitOwned==="function"?kitOwned():S.inv||[]).slice();const moved=new Set(STAT.filter(([k])=>mid[k]!==bf[k]).map(([k,nm])=>nm));
-   drain();const t0=`${S.year}/${S.month}/${S.tuan}`;const bt=rsnap();for(let g=0;g<10&&`${S.year}/${S.month}/${S.tuan}`===t0&&!S.dead;g++){window.__bot=1;try{nextBuoi()}catch(e){}window.__bot=0;drain()}
+   drain();const t0=`${S.year}/${S.month}/${S.tuan}`,b0=`${t0}/${S.buoi||0}`;const bt=rsnap();for(let g=0;g<10&&`${S.year}/${S.month}/${S.tuan}`===t0&&!S.dead;g++){window.__bot=1;try{nextBuoi()}catch(e){}window.__bot=0;drain()}
    if(S.dead){out.push({n,skip:"died"});continue}
    const came=(typeof kitOwned==="function"?kitOwned():S.inv||[]).filter(e=>!inv0.includes(e)).map(e=>{try{return T(kitInvName(e))}catch(x){return""}}).filter(Boolean);
    window.kaLastResult=null;resultShow(a.n,bf,ok==null?null:ok);const K=window.kaLastResult;
    const items=K?[].concat(...K.rows.filter(r=>r.k==="duoc"||r.k==="mat").map(r=>r.items)).map(T):[];
    const leak=items.filter(x=>{const st=STAT.find(([k,nm])=>new RegExp("^"+nm+"\\s*[+−-]\\s*\\d").test(x));if(st&&!moved.has(st[1]))return true;if(TIMERX.test(x))return true;const m=x.match(/^(.*) vào Tư trang$/);return !!(m&&came.includes(m[1]))});
    window.kaLastResult=null;resultShow("Trong cung vừa qua",bt,null);const KT=window.kaLastResult;const keep=KT?[].concat(...KT.rows.filter(r=>r.k==="duoc"||r.k==="mat").map(r=>r.items)).length:0;
-   out.push({n,crossed:`${t0} → ${S.year}/${S.month}/${S.tuan}`,leak,items:items.slice(0,6),keep})}
+   out.push({n,crossed:`${b0} → ${S.year}/${S.month}/${S.tuan}/${S.buoi||0}`,leak,items:items.slice(0,6),keep})}
   return out},NA);
  const run=R.filter(r=>!r.skip);const lk=run.filter(r=>r.leak.length);
  for(const r of R){if(r.skip){console.log(`SKIP «${r.n}» (${r.skip})`);continue}console.log(`${r.leak.length?"LEAK ":"ok   "} «${r.n}» ${r.crossed} items=[${r.items.join(" · ").slice(0,160)}]${r.leak.length?` LEAK[${r.leak.join(" · ").slice(0,160)}]`:""} timeCard=${r.keep}`)}
