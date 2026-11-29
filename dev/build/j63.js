@@ -480,7 +480,28 @@ function kaSenDeTitle(sen,title){try{if(!sen)return sen;const t=kaPlain(title||"
  const m=P.match(re);if(!m)return sen;/* «Lệ phi giận ngươi» under «Lệ phi»: the title runs on into the sentence — keep it */
  const rest=P.slice(m[0].length).replace(/^[\s.:;,—–-]+/,"").trim();if(!rest||/^[.!…]*$/.test(rest))return "";return rest.charAt(0).toUpperCase()+rest.slice(1)}catch(e){return sen}}
 window.kaSenDeTitle=kaSenDeTitle;
-resultShow=function(title,before,okHint){if(!S||!before||S.dead||window.__kNav)return;const ovr=!!window.__kaSenOvr;/* §6.2m a nav option shows no result card (kit-k44-parts) */
+/* RESULT-OUTCOME r3 (MAIN 205/206, 29/11; RESULT-GON find): TIME PASSING IS NOT THE ACT'S OUTCOME. When a buổi / tuần turns inside an act's span
+   (nextBuoi / endTurn), what the turn itself did — her stipend «Bạc +98», the tuần allotment pieces «… vào Tư trang», «Ân tình −4 · sang tuần mới», the
+   Thái hậu / Hoàng hậu drift — is the day's / tuần's news (Sổ ghi, the #dawn tuần panel, the time-passed card), never a row of the act card.
+   The turn's first step is recorded (KA_TICK: a full rsnap at nextBuoi / endTurn entry); an ACT card whose snapshot is older than a turn reads
+   its numbers from a copy of the snapshot shifted by everything since that step (kaTickBase: now − step), so only what the act did is left. The time cards
+   themselves («Trong cung vừa qua» and its road8 names, the night card «Đêm thị tẩm») keep the turn's rows. */
+let KA_SID=0;const KA_TICK={L:[],d:0};
+(function(){const r0=rsnap;rsnap=function(){const b=r0.apply(this,arguments);if(b)try{Object.defineProperty(b,"__sid",{value:++KA_SID,enumerable:false})}catch(e){}return b}})();
+function kaTickWrap(name){const f=window[name];if(typeof f!=="function"||f.__kaT)return;const w=function(){if(!KA_TICK.d&&S&&!S.dead)try{KA_TICK.d=1;const pre=rsnap();if(pre)KA_TICK.L.push({sid:pre.__sid,pre});if(KA_TICK.L.length>12)KA_TICK.L.shift()}catch(e){}finally{KA_TICK.d=0}return f.apply(this,arguments)};w.__kaT=1;window[name]=w}
+setTimeout(()=>{kaTickWrap("nextBuoi");kaTickWrap("endTurn")},0);/* after the whole bundle: outermost over every other nextBuoi / endTurn wrapper. Everything from the turn's first step
+   to the card (the night, the morning events, the stipend…) is time passing: the act card counts only up to that step */
+const KA_TICKSKIP=new Set(["seq","kak","whyAt","learn","rank","inv"]);
+function kaTickShift(b,p,q,top){if(typeof q==="number"&&typeof p==="number"&&typeof b==="number")return b+(q-p);
+ if(q&&typeof q==="object"&&!Array.isArray(q)&&b&&typeof b==="object"&&!Array.isArray(b)){const o=Object.assign({},b);for(const k in q){if(top&&KA_TICKSKIP.has(k))continue;
+  if(p&&typeof p==="object"&&k in p){if(k in o)o[k]=kaTickShift(o[k],p[k],q[k],false)}else if(!(k in o))o[k]=JSON.parse(JSON.stringify(q[k]))/* came to be in the turn */}return o}return b}
+function kaTimeCard(t){t=String(t||"");if(/^Đêm thị tẩm$/.test(t))return true;try{if(typeof ROAD8_LAB==="object"&&Object.values(ROAD8_LAB).some(o=>o&&o.aa_t===t))return true}catch(e){}return /vừa qua$/.test(t)}
+function kaTickBase(b,title){try{if(!b||!b.__sid||kaTimeCard(title))return b;const t=KA_TICK.L.find(t=>t.sid>b.__sid);if(!t)return b;
+  KA_TICK.d=1;let post=null;try{post=rsnap()}finally{KA_TICK.d=0}if(!post)return b;const x=kaTickShift(b,t.pre,post,true);x.seq=b.seq;x.kak=b.kak;
+  if(Array.isArray(b.inv)&&Array.isArray(t.pre.inv)&&Array.isArray(post.inv)){const add=post.inv.filter(e=>!t.pre.inv.includes(e)),gone=t.pre.inv.filter(e=>!post.inv.includes(e));x.inv=b.inv.filter(e=>!gone.includes(e)).concat(add)}
+  for(const k of Object.keys(b))if(!(k in x))x[k]=b[k];return x}catch(e){return b}}
+window.kaTickBase=kaTickBase;
+resultShow=function(title,before,okHint){if(!S||!before||S.dead||window.__kNav)return;before=kaTickBase(before,title);const ovr=!!window.__kaSenOvr;/* §6.2m a nav option shows no result card (kit-k44-parts) */
  /* KAWHY-VERDICT: the reasons follow the card's final verdict (own roll, else the carried act's kaAim); kaAimVerdict reads only — the aims are closed below by kaAimUse */
  const ok0=okHint===true?true:okHint===false?false:(()=>{try{return kaAimVerdict(before).ok}catch(e){return null}})();const [G,B,K]=kaResultRows(before,title,ok0);try{for(const t of kaKnowSince(before.kak))G.push(`<span class="ef g">${t}</span>`)}catch(e){}/* knowledge learned by the act (KAK) is a gain */const n=Math.max(0,(S.logSeq||0)-before.seq);let sen="";try{sen=kaSentence(before)}catch(e){}const sen0=sen;/* the card still shows when its only sentence repeated the title (OD ~17:55Z: «không» rows kept — Ghi chú «ta không được gì») */sen=kaSenDeTitle(sen,title);
  const why=S.logs.slice(0,Math.min(n,S.logs.length)).map(plain).join(" ");
