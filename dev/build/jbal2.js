@@ -684,6 +684,10 @@ Object.assign(BAL.spread,{dawnSlot:1,dawnOpt:100});Object.assign(BAL,{dayq:{poll
    K-CUE-FOOT (KK64, KIT §56.34): footTtl = ms the cue keeps its column's sticky-footer list; footZone = a stuck footer counts when its top is below this share of the column height. */
 Object.assign(BAL,{kobs:{cueShort:260,cueHyst:24,kaPass:3,footTtl:400,footZone:.3}});/* KK53 v2 (OD 27/11 ~03:17Z): the SMALL «Chọn» chip inside a lifted kitPick plaque's bottom-right corner (jkpick conf): w × h px */
 Object.assign(BAL,{kpkgo:{w:24,h:24}});
+/* picker-dom (MAIN 164 play-stopper 26/11): KIT 28.13i item pick grid in pages (jgpick). rows = rows of tiles per page (a page = the columns the
+   grid shows in that dialog at that width × these rows; s7: Fold 3–5, iPad 3–5 columns by dialog); settle = ms the grid's size must stay still before
+   its columns are read (a mid-fit size never counts) */
+Object.assign(BAL,{kip:{rows:2,settle:150}});
 /* NIGHT STEALING (Tranh sủng / Chặn ngự giá) — ONE CORE for the act (her and every NPC alike) and for the NPC agent's choice (jsteal.js).
    act: cost = what one try costs (feign: Đức, road: Sức); failSung = Sủng lost on a failed try; rel = thiện cảm lost both ways on a win
    (relAdd: the robbed one also gains oán rel×BAL.relOan.hurt); ghen = jealousy of the robbed consort.
