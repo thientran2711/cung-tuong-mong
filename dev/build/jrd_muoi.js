@@ -8,7 +8,7 @@ const MUOI_RN=i=>RANKS[Math.max(0,Math.min(i|0,RANKS.length-1))].n;
 /* road-long flags: a choice in one chapter read by a later chapter of the same road (S.st.f14.fb, cleared with the road) */
 const MUOI_FL=rdFb;/* the road flag book (jroad.js rdFb; one helper for every origin) */
 /* rival's pay held back by Nội vụ phủ for m months (same field as the Hoàng hậu's khất bổng, j8 payday) */
-const MUOI_PAY=(v,m,by)=>{if(!v||typeof rvOk67==="function"&&!rvOk67(v))return"";v.cutPay=Math.max(v.cutPay||0,m);v.cutBy=by||"";return `${v.name} bị khất bổng ${kitNumVi(m)} tháng.`};
+const MUOI_PAY=(v,m,by)=>{if(!v||typeof rvOk67==="function"&&!rvOk67(v))return"";if(cutPayOn(v,m,by)===undefined)return"";return `${v.name} bị khất bổng ${kitNumVi(m)} tháng.`};
 /* a rival punished by rank: one step down, or (already at the lowest rank) confined for BAL.road.muoi_no.cam months — the .10 text promises both */
 const MUOI_DROP=(v,why)=>{if(!v||typeof rvOk67==="function"&&!rvOk67(v))return"";if(v.rank>0)return e67drop(v,why);v.confined=Math.max(v.confined||0,BAL.road.muoi_no.cam);return `${v.name} ${why}, bị cấm túc ${kitNumVi(BAL.road.muoi_no.cam)} tháng.`};
 /* who stands in for the Hoàng hậu when there is none (review road-b1-r1 item 6): the Thái hậu, else the Emperor. */
