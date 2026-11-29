@@ -83,7 +83,7 @@ function dcInv(p){p.inv=Array.isArray(p.inv)?p.inv:[];return p.inv}
 /* r3 review: not a lost case's piece either (e.lo: jlost «giữ lại» — someone else's, kept): lent away, the case could not find it at its holder and
    wrote a second copy to the ledger box (coop-dresscode-scan); nor is it «của mình» to wear for a festival */
 /* r4b (F1): a piece its holder may lend / wear as «của mình»: not hidden, not on loan (e.bor: every loan, the Hội phối đồ one too), not a trâm put aside for a loan, not a lost case's */
-function dcFree(e){return !!e&&typeof e==="object"&&!e.h&&!e.bor&&!e.dcPrev&&!e.lo}
+function dcFree(e){return !!e&&typeof e==="object"&&!e.h&&!e.bor&&!e.dcPrev&&!e.dcPrevY&&!e.lo}/* RV-209: her robe set aside for a season loan (dcPrevY) waits like a set-aside trâm (dcPrev) */
 function dcOwnFit(p,fams,sl){const out=[];dcInv(p).forEach((e,i)=>{if(!dcFree(e))return;const w=WD_ITEMS[e.k];if(!w||w.sl!==sl||w.nt)return;const c=dcPiece(e.k);if(c&&fams.includes(c[0]))out.push({e,i,f:c[0],w})});return out}
 /* co-op: NPC loops roll once, on the host (review r1 fix 9) */
 function dcWorld(){return typeof worldOn!=="function"||worldOn()}
@@ -128,6 +128,7 @@ function dcBorrow(to,from,e,o){o=o||{};const D=BAL.dc;const inv=dcInv(from);cons
 /* give back every piece whose festival tuần has passed (her seat handles the pieces she holds and the pieces she lent) */
 function dcGiveBack(holder,e,where){const e0from=e.bor&&e.bor.from;const own=dcByKey(e0from);const w=wdOf(holder);const bid=dcBid(e);
  if(where==="slot"){const pi=dcInv(holder).findIndex(x=>x&&x.dcPrev);if(pi>=0){const prev=dcInv(holder).splice(pi,1)[0];delete prev.dcPrev;w.tram=prev}else w.tram=null}
+ else if(where==="yslot"){const pi=dcInv(holder).findIndex(x=>x&&x.dcPrevY);if(pi>=0){const prev=dcInv(holder).splice(pi,1)[0];delete prev.dcPrevY;w.y=prev}else w.y=null}
  else{const i=dcInv(holder).indexOf(e);if(i>=0)dcInv(holder).splice(i,1)}
  delete e.bor;delete e.dcPrev;dcUnrec(own,bid);
  if((own&&own.coop)||dcOther(e0from))return own;/* lent by the other seat's player (found or not in the list this moment): she takes it back on her own seat */
@@ -179,6 +180,7 @@ function dcLedger(back){const L=[S].concat(dcWorld()?(typeof rivals!=="undefined
 function dcReturn(){if(!S)return;const me=dcOwnKey(S);const back=[];
  const scan=(p,mine)=>{if(!p)return;const w=wdOf(p);const W=dcWorld(),G=dcGuest();const isMe=f=>f===me||f==='me'||/^me:/.test(f||'');const due=e=>e&&e.bor&&e.bor.due<dcWk()&&(mine||(W&&(isMe(e.bor.from)||/^id:/.test(e.bor.from))));/* r3: the guest's lent pieces on her copies of NPCs: her book (dcLedger, her clock) settles them, not the host's due on the copy */
   if(w&&due(w.tram)){const e=w.tram;const o=dcGiveBack(p,e,"slot");back.push([e,p,o])}
+  if(w&&due(w.y)){const e=w.y;const o=dcGiveBack(p,e,"yslot");back.push([e,p,o])}/* NOTICE-ORDER r3: a borrowed robe worn for the season (dcSeasonBorrow) */
   for(const e of dcInv(p).slice())if(due(e)){const o=dcGiveBack(p,e,"inv");back.push([e,p,o])}};
  const sc=(p,m)=>{try{scan(p,m)}catch(x){console.error("dcReturn",x)}};/* one odd chest never stops the others' returns */
  sc(S,true);for(const v of (typeof rivals!=="undefined"?rivals:[]))if(v&&!v.coop)sc(v,false);
@@ -186,7 +188,7 @@ function dcReturn(){if(!S)return;const me=dcOwnKey(S);const back=[];
  /* r3 review: a trâm put aside for a loan (dcPrev) whose loan is no longer on the hair (the borrowed piece was taken off / swapped for her own
     before it went back) keeps no mark: the mark hid it from every road (dcOwnFit: «Cài … của mình», lending) for good. Her seat for her; NPCs only where the
     world is kept (the guest never writes her copy of an NPC: r4 lesson). Only the mark goes: what she wears is her own choice. */
- const heal=p=>{try{const w=wdOf(p);if(!w||(w.tram&&w.tram.bor))return;const inv=dcInv(p);for(const e of inv)if(e&&e.dcPrev&&!e.bor)delete e.dcPrev}catch(x){}};
+ const heal=p=>{try{const w=wdOf(p);if(!w)return;const inv=dcInv(p);if(!(w.tram&&w.tram.bor))for(const e of inv)if(e&&e.dcPrev&&!e.bor)delete e.dcPrev;if(!(w.y&&w.y.bor))for(const e of inv)if(e&&e.dcPrevY&&!e.bor)delete e.dcPrevY}catch(x){}};
  heal(S);if(dcWorld())for(const v of (typeof rivals!=="undefined"?rivals:[]))if(v&&!v.coop)heal(v);
  for(const [e,p,o] of back){try{log(o?`${dcNm(e.k)} đã trả về cho ${dcName(o)}.`:`${dcNm(e.k)} không còn chủ để trả, đã nộp về Nội vụ phủ.`)}catch(x){}}}
 /* ---------- the gate frame (her) ---------- */
@@ -246,6 +248,41 @@ function dcNpcDress(v){/* an NPC changes into a robe of the season: one from her
   const inv=dcInv(v);const i=inv.findIndex(e=>e&&!e.h&&!e.bor&&WD_ITEMS[e.k]&&WD_ITEMS[e.k].sl==="y"&&WD_ITEMS[e.k].P<=P&&dcYSeasons(e.k).includes(sn));
   let nw=null;if(i>=0)nw=inv.splice(i,1)[0];else for(const q of [P,P-1]){const L=wdPool("y",Math.max(0,q),true).filter(k=>dcYSeasons(k).includes(sn));if(L.length){nw={k:L[dcH(v.id+"|"+S.year)%L.length],src:"cap",nvp:1};break}}
   if(!nw)return;const old=w.y;if(old)invAdd(v,old);delete nw.w;w.y=nw}catch(e){console.error("dcNpcDress",e)}}
+/* NOTICE-ORDER (owner 29/11 ~19:18Z + NO PLAYER WORKAROUNDS 29/11 ~16:45Z, law 11): the two season cards («Sang mùa mới» warning, «Áo trái mùa»
+   consequence) belong to the MORNING (slot 0: the thỉnh an where the court sees the robe; jspread shows a card only at its own buổi) and carry the
+   way out INSIDE the card — «Thay bộ hợp mùa» opens the Y phục slot with only the robes / cloth of this season — instead of a «vào Tư trang,
+   chạm ô Y phục…» instruction. Built by a registered generator (j3 rcpReg) from the live state, so a reload makes it again; a robe already
+   changed (no longer off-season) = no card. */
+const dcSeasonCard=rcpReg("dcSeason",kind=>{if(!S||!dcOffSeason(S))return null;const sn=BAL.dc.season.n;const y=wdItem(wdOf(S).y);const now=sn[dcSeason()];
+ const robe=`${y?y.n:"áo"} (${BAL.dc.season.fabN[dcYFab(y&&y.k)]||"vải"}, hợp mùa ${dcYSeasons(y&&y.k).map(i=>sn[i]).join(", ")})`;const warn=kind==="warn";
+ const m={t:warn?"Sang mùa mới":"Áo trái mùa",ev:"dc",evId:warn?"dc:season0":"dc:season",slot:0,who:typeof pTH==="function"?pTH():null,
+  h:warn?`<p>Đã sang mùa ${now}; y phục đang mặc là ${robe}.</p><p>Tuần này còn kịp đổi; từ tuần sau mặc áo trái mùa thì bị chê ở buổi thỉnh an.</p>`
+   :`<p>Đang mùa ${now} mà y phục đang mặc là ${robe}.</p><p>Buổi thỉnh an sáng nay, Thái hậu và các cung chê không biết lễ đổi y phục theo mùa.</p>`,
+  /* rv204 FAIL: a robe of the season in her chest → pick it; NONE (dcSeasonRoad is also true when only the court's buy pool has one) → the real
+     road in the card: the eunuch buys the cheapest robe of the season at her phẩm (wdPool, its own price wdPrice), she wears it at once;
+     too little bạc = the option is locked with the kit reason (j3 poor → kitOffBac), never an empty chest */
+  opts:[dcSeasonOwn(S)?{n:"Thay bộ hợp mùa",fx:{},x:`thành: chọn một bộ hợp mùa ${now} trong rương, mặc ngay (tốn ${BAL.btn.wear.k} khắc khi mặc) · khỏi bị chê ở buổi thỉnh an tới`,go:()=>setTimeout(dcSeasonPick,0)}
+   :(b=>b?{n:`Mua ${b.w.n}`,fx:{bac:-b.pr},x:`tốn: Bạc ${b.pr} · thành: thái giám Nội vụ phủ mua về, mặc ngay · khỏi bị chê ở buổi thỉnh an tới`,go:()=>{const e={k:b.k,from:"buy"};const n=wdWearEntry(S,e);if(n)try{log(`Nhờ thái giám mua ${n} hợp mùa ${now}, mặc ngay.`);render()}catch(x){}}}
+     :{n:"Thay bộ hợp mùa",fx:{},off:true,x:`thành: chưa có bộ hợp mùa ${now} nào ở phẩm của ngươi`})(dcSeasonBuyFit(S)),
+   ...(dcSeasonOwn(S)?[]:(L=>L?[{n:`Mượn ${L.w.n} của ${dcName(L.v)}`,fx:{},kgt:L.v/* the lender's kit portrait on the card (jopic: an option naming its person) */,x:`tốn: ${BAL.dc.bor.khac} khắc · thành: mặc ngay áo hợp mùa ${now}, qua tuần sau trả · kèm: ${dcRelW(L.v,-BAL.dc.bor.use)}`,
+      go:()=>{if(!can(BAL.dc.bor.khac))return;if(dcSeasonBorrow(L)){spend(BAL.dc.bor.khac);try{log(`Mượn ${L.w.n} của ${dcName(L.v)} mặc cho hợp mùa ${now}; qua tuần sau phải trả.`);render()}catch(x){}}}}]
+     :[{n:"Mượn áo hợp mùa",fx:{},off:true,x:`tốn: ${BAL.dc.bor.khac} khắc · thành: chưa có người thân thiết nào có áo hợp mùa ${now} để cho mượn`}]/* RV-209: the locked road states its real cost (BAC-TON «tốn gì vẫn ghi rõ»), never «Tốn không» */)(dcSeasonLenders(S)[0])),
+   {n:"Để sau",fx:{},x:`thành: giữ bộ đang mặc, không tốn khắc · kèm: ${warn?"từ tuần sau":"tuần sau"} còn mặc trái mùa thì lại bị chê ở buổi thỉnh an`}]};Q.push(m);return m});
+/* her own robe / cloth of this season (the same pieces the «hợp mùa» slot lists) */
+function dcSeasonOwn(p){try{const sn=dcSeason(),P=Math.min(8,wdPOf(p));return dcInv(p).some(e=>{if(!e||e.h||e.bor)return false;const w=WD_ITEMS[e.k];if(w)return w.sl==="y"&&w.P<=P&&dcYSeasons(e.k).includes(sn);
+  const it=IT[e.k];if(!it||!it.dr||typeof wdFabOf!=="function")return false;const g=wdFabOf(e.k);return !!g&&dcYSeasons(g).includes(sn)})}catch(e){return false}}
+/* the robe of this season the eunuch can buy at her phẩm (the cheapest of the highest phẩm ≤ hers that has one), as the NPC road dcBuyFit does for trâm */
+function dcSeasonBuyFit(p){try{const sn=dcSeason(),P=Math.min(8,wdPOf(p));for(let q=P;q>=0;q--){let best=null;for(const k of wdPool("y",q,true)){const w=WD_ITEMS[k];if(!w||w.nt||!dcYSeasons(k).includes(sn))continue;const pr=wdPrice({k})|0;if(!best||pr<best.pr)best={k,w,pr}}if(best)return best}/* her own phẩm first (never a cung nhân robe for a phi tần while one of her phẩm exists), the cheapest of that phẩm */return null}catch(e){return null}}
+/* NOTICE-ORDER r3 (RV-207, law 2 «can't afford → another road», THE ONE LOAN RULE): a close consort (thiện cảm ≥ thân, as dcLenders) who owns a
+   free robe of this season at or under her phẩm lends it; dcBorrow moves the real piece (law 6c), the robe she wore waits in her chest (dcPrevY)
+   and comes back on when the loan goes home at the next tuần (dcReturn «yslot») */
+function dcSeasonLenders(to){const D=BAL.dc.bor;const L=[];try{if(typeof rivals==="undefined"||!dcLend())return L;const sn=dcSeason(),P=Math.min(8,wdPOf(to));
+ for(const v of rivals){if(!v||v===to||!v.alive||v.out||v.confined||v.coop)continue;if(aff(v,to)<netTh(v,"than"))continue;
+  const e=dcInv(v).find(x=>dcFree(x)&&WD_ITEMS[x.k]&&WD_ITEMS[x.k].sl==="y"&&!WD_ITEMS[x.k].nt&&WD_ITEMS[x.k].P<=P&&dcYSeasons(x.k).includes(sn));if(e){L.push({v,e,w:WD_ITEMS[e.k]});if(L.length>=D.max)break}}}catch(x){}return L}
+function dcSeasonBorrow(L){if(!dcBorrow(S,L.v,L.e))return false;const inv=dcInv(S);const i=inv.findIndex(x=>x&&x.bor&&x.k===L.e.k&&x.bor.from===dcOwnKey(L.v));if(i<0)return true;
+ const b=inv.splice(i,1)[0];const w=wdOf(S);if(w.y){inv.push(Object.assign(w.y,{dcPrevY:1}))}w.y=b;return true}
+/* the Y phục slot (jwdinv wdSlotOpen, kit item grid) with only the pieces of this season */
+function dcSeasonPick(){try{if(typeof wdSlotOpen!=="function")return;wdSlotOpen({wd:"y",label:"Y phục",season:1,ghost:WD_ITEMS.y_luamoc?WD_ITEMS.y_luamoc.icon:""})}catch(e){console.error("dcSeasonPick",e)}}
 function dcWeek(){if(!dcOn()||!S||S.dead)return;const R=typeof rivals!=="undefined"?rivals:[];
  if(dcWorld()){const bad=[];for(const v of R){if(!v||!v.alive||v.out||v.coop)continue;dcNpcDress(v);if(dcSeasonDue(v)){const c=dcSeasonCost(v);const fx={};if(c.danh)fx.danh=-c.danh;if(c.th)fx.th=-c.th;if(Object.keys(fx).length){ap(v,fx);bad.push(v)}}}
   if(bad.length&&!(typeof isKc==="function"&&isKc()))try{log(`Trong cung chê ${bad.slice(0,3).map(dcName).join(", ")}${bad.length>3?" và mấy người nữa":""} mặc áo trái mùa.`)}catch(e){}
@@ -256,11 +293,8 @@ function dcWeek(){if(!dcOn()||!S||S.dead)return;const R=typeof rivals!=="undefin
     before it was keyed by S.turn = MONTHS: she paid once a month (nothing at all in a season's first month after the warning) while NPCs paid each tuần */
  if(dcHerOn()&&dcOffSeason(S)&&dcSeasonRoad(S)&&S.dcSw!==dcWk()){S.dcSw=dcWk();const c=dcSeasonCost(S);const y=wdItem(wdOf(S).y);const first=dcSeasonFirst();
   const fx={};if(!first){if(c.danh)fx.danh=-c.danh;if(c.th)fx.th=-c.th}
-  if(first&&(c.danh||c.th)){const sn=BAL.dc.season.n;Q.push({t:"Sang mùa mới",ev:"dc",evId:"dc:season0",who:typeof pTH==="function"?pTH():null,
-    h:`<p>Đã sang mùa ${sn[dcSeason()]}; y phục đang mặc là ${y?y.n:"áo"} (${BAL.dc.season.fabN[dcYFab(y&&y.k)]||"vải"}, hợp mùa ${dcYSeasons(y&&y.k).map(i=>sn[i]).join(", ")}).</p><p>Tuần này còn kịp đổi; từ tuần sau mặc áo trái mùa thì bị chê ở buổi thỉnh an.</p><p>Vào Tư trang, chạm ô Y phục, chọn bộ hợp mùa.</p>`})}
-  if(Object.keys(fx).length){apply(fx);const sn=BAL.dc.season.n;
-   Q.push({t:"Áo trái mùa",ev:"dc",evId:"dc:season",who:typeof pTH==="function"?pTH():null,
-    h:`<p>Đang mùa ${sn[dcSeason()]} mà y phục đang mặc là ${y?y.n:"áo"} (${BAL.dc.season.fabN[dcYFab(y&&y.k)]||"vải"}, hợp mùa ${dcYSeasons(y&&y.k).map(i=>sn[i]).join(", ")}).</p><p>Buổi thỉnh an, Thái hậu và các cung chê không biết lễ đổi y phục theo mùa.</p><p>Muốn khỏi bị chê: vào Tư trang, chạm ô Y phục, chọn bộ hợp mùa.</p>`});
+  if(first&&(c.danh||c.th))dcSeasonCard("warn");
+  if(Object.keys(fx).length){apply(fx);dcSeasonCard("cut");
    try{log(`Mặc áo trái mùa: ${Object.entries(fx).map(([k,v])=>statTxt(k,v)).join(", ")}.`)}catch(e){}}}
  /* two-way borrow: a consort who lacks a colour asks to borrow her trâm (her seat; the piece moves for real) */
  const f=dcFestNow();if(f&&dcHerOn()&&dcLend()&&S.dcAk!==dcKey(f)){S.dcAk=dcKey(f);
@@ -273,7 +307,7 @@ const dcAskCard=rcpReg("dcAsk",v=>{const f=dcFestNow();if(!f||!v||!v.alive)retur
    const m={t:`${dcName(v)} xin mượn trâm`,who:v,ev:"dc",evId:"dc:ask",h:`<p>${v.name} thiếu màu ${dcFamList(st.missing)} cho ${f.name}, sai cung nữ sang xin mượn ${c.w.n} của ngươi, qua tuần sau trả.</p>`,
     opts:[{n:`Cho mượn ${c.w.n}`,fx:{},x:`tốn: ${c.w.n} rời rương đến tuần sau · thành: ${dcRelW(v,BAL.dc.bor.thanks)}`,go:()=>{if(dcBorrow(v,S,c.e)){try{log(`Cho ${dcName(v)} mượn ${c.w.n} dự ${f.name}.`)}catch(e){}}else try{log(`${c.w.n} không còn trong rương, không cho ${dcName(v)} mượn được.`)}catch(e){}}},
      {n:"Khéo từ chối",fx:{},x:`thành: ${c.w.n} vẫn ở trong rương`,go:()=>{try{log(`Từ chối cho ${dcName(v)} mượn trâm.`)}catch(e){}}}]};Q.push(m);return m});
-(function(){const e0=endTurn;endTurn=function(){const r=e0.apply(this,arguments);try{dcWeek()}catch(e){console.error("dcWeek",e)}return r}})();
+(function(){const e0=endTurn;endTurn=function(){const d0=S?wk():null;const r=e0.apply(this,arguments);/* NOTICE-ORDER (law 11): the day really turned — jnf's first «Sang ngày mới» press only turns the card (flip + choice) and returns; that held press is not a new day */try{if(S&&wk()!==d0)dcWeek()}catch(e){console.error("dcWeek",e)}return r}})();
 /* ---------- the shared contest formula and the guest list (j71) ---------- */
 (function(){if(typeof SC7!=="object")return;for(const kd of Object.keys(SC7)){const o=SC7[kd];if(!o||typeof o.f!=="function"||o.f.__dc)continue;const f0=o.f;
  o.f=function(p){const v=f0.apply(this,arguments);try{return v-dcCutPhan(p)}catch(e){return v}};o.f.__dc=1}})();
@@ -332,4 +366,4 @@ function dcItemRows(k){const w=WD_ITEMS[k];if(!w)return"";const R=[];
 (function(){if(typeof mcPopHTML!=="function")return;const m0=mcPopHTML;mcPopHTML=function(k){const h=m0.apply(this,arguments);try{const c=dcOn()&&BAL.dc.fest[k];if(!c||!h)return h;
  const line=`<div><b>Y phục:</b> ${c.need.map(f=>dcDot(f,"")).join(", ")}${BAL.dc.kyOn&&c.ky.length?` · kiêng áo ${dcFamList(c.ky)}`:""}${c.gate?" · không có màu nào hợp lễ thì bị chặn ngoài cửa":""}</div>`;
  return h.replace(/<\/div>$/,line+"</div>")}catch(e){return h}}})();
-window.dcSeasonDue=dcSeasonDue;window.dcSeasonRoad=dcSeasonRoad;window.dcNpcFest=dcNpcFest;window.dcNpcSettle=dcNpcSettle;window.dcLenders=dcLenders;window.dcGateItem=dcGateItem;window.dcStat=dcStat;window.dcShows=dcShows;window.dcRobe=dcRobe;window.dcPiece=dcPiece;window.dcOffSeason=dcOffSeason;window.dcTurn=dcTurn;window.dcWeek=dcWeek;window.dcBorrow=dcBorrow;window.dcReturn=dcReturn;window.dcCutPhan=dcCutPhan;window.dcRefused=dcRefused;window.dcItemRows=dcItemRows;
+window.dcSeasonDue=dcSeasonDue;window.dcSeasonCard=dcSeasonCard;window.dcSeasonPick=dcSeasonPick;window.dcSeasonRoad=dcSeasonRoad;window.dcNpcFest=dcNpcFest;window.dcNpcSettle=dcNpcSettle;window.dcLenders=dcLenders;window.dcGateItem=dcGateItem;window.dcStat=dcStat;window.dcShows=dcShows;window.dcRobe=dcRobe;window.dcPiece=dcPiece;window.dcOffSeason=dcOffSeason;window.dcTurn=dcTurn;window.dcWeek=dcWeek;window.dcBorrow=dcBorrow;window.dcReturn=dcReturn;window.dcCutPhan=dcCutPhan;window.dcRefused=dcRefused;window.dcItemRows=dcItemRows;
