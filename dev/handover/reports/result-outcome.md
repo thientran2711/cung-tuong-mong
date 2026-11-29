@@ -121,3 +121,13 @@ Scan `node dev/test/result-outcome-tick.js <url> <WxH> [N]`: every deck / direct
 way she does (closeModal / chooseM, the night, the dawn) → the act card with the act's own snapshot. Leak = a stat row whose stat the act did not
 move (measured after its own dialog), a time line of hers, or a piece that came in after the act. Control: the «Trong cung vừa qua» card over the
 same turn must still show rows.
+
+| build | size | acts run | acts with a time row of hers on the act card (items) | time cards with no row (control) |
+|---|---|---|---|---|
+| LIVE f7dca011 | 1180x820 | 26 | 26 (104) | 0 |
+| LIVE f7dca011 | 755x1000 | 28 | 27 (115) | 0 |
+| r3 | 1180x820 | 28 | 0 (0) | 0 |
+| r3 | 755x1000 | 16 | 0 (0) | 0 |
+Page errors 0. The r2 scan (result-outcome-scan.js) on the r3 build: 0 on every column, both devices. Travel check (j76 walk that turns the
+buổi inside the act): the act card keeps the act's own rows, same as LIVE. Other people's palace news inside Được («Nội vụ phủ bớt xén bổng lộc
+của …») is RESULT-GON's Tin row, not counted here.
