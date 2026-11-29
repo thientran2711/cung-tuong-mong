@@ -902,3 +902,5 @@ COOP-REBIRTH-RESYNC BIG RV r2 | review/coop-rebirth-resync-rv a0844fec | session
 F-DEMOTE-RV2 (independent BIG verify of review/f-demote-rv da3643f8, PLAYSTOP) | review/f-demote-rv2; reports/F-DEMOTE-RV2.md | session_01UV1Szjf59UmwfT4pSadXos (opus, Foreman F ROOT 9 c1) | DONE PASS eb2c92e0 LIVE 64444069 (archived) | 29/11 10:56Z
 B-FINAL-LIVES r2 | (final sha, findings only) | session_01N1tNP5k2gSwPntcQab9Nqi | RUNNING | 29/11 11:14Z (r1 4gZJbTKF rolled)
 F-OFFLINE-QA2 (flight-build offline: Fold cover + cold start ×3 + 404 inventory + iPad board gap) | reports/f-offline-qa2.md | session_01UV1Szhs8PM9NHYA3Bw1kU7 (sonnet, Foreman F ROOT 9 c2) | RUNNING | 29/11 11:58Z
+F-KHOST (host-cover kpanel options unreachable, PLAYSTOP) | review/f-khost; reports/F-KHOST.md | (opening, opus, Foreman F ROOT 9 c3) | RUNNING | 29/11 13:24Z
+F-KHOST-RV (independent BIG review of review/f-khost) | review/f-khost-rv; reports/F-KHOST-RV.md | (opening, opus, Foreman F ROOT 9 c3) | RUNNING | 29/11 13:24Z
