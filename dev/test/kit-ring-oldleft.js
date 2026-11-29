@@ -46,7 +46,7 @@ const [,,BASE,OUT,WH,MODE]=process.argv;const SC='check';fs.mkdirSync(OUT,{recur
    const k=document.getElementById('kg82');if(k){k.hidden=true;k.classList.remove('kri-hide')}document.querySelectorAll('#kriInj,#kdaytc,#klife,#kmrew,.kroul,#kroulw').forEach(e=>e.remove());/* a result toast left by the previous place keeps its tap catcher (KIT 32.10): the first tap only closes it — closed here */const t=document.getElementById('rtoast');if(t)t.classList.remove('on');document.querySelectorAll('#kxcatch').forEach(e=>{e.hidden=true;e.__close=null});render()});await w(700)};
  const inj=html=>p.evaluate(h=>{const d=document.createElement('div');d.id='kriInj';d.className='kpanel';d.style.cssText='position:fixed;left:10px;top:200px;width:60vw;z-index:5';d.innerHTML=h;document.body.appendChild(d)},html);
  const tapIn=async s=>{const c=await at(s);if(!c)return false;await tapXY(c[0],c[1]);return true};
- const OLD={pick:'#modal .kipw, #modal .kshop, #modal .opts .opt',strip:'',toil:'#kg82 .kinvg [data-kinvi]',dh:'#modal .opt[data-m]',hd:'#kg82 [data-hdk]',face:'.kpick[data-pick="face"]'};
+ const OLD={pick:'#modal .kipw, #modal .kshop, #modal .opts .opt',auto:'#modal .kipw, #modal .opts .opt',strip:'',toil:'#kg82 .kinvg [data-kinvi]',dh:'#modal .opt[data-m]',hd:'#kg82 [data-hdk]',face:'.kpick[data-pick="face"]'};
  await p.evaluate(()=>{const v=liveRivals(true).find(v=>v.queen)||liveRivals(true)[0];window.__qv=v.id;S.met=S.met||{};S.met[v.id]=1;
   for(const k of Object.keys(IT).filter(k=>/^mc\d\d$/.test(k)).slice(0,3))S.inv.push({k,from:"me"});
   for(const k of Object.keys(WD_ITEMS).filter(k=>WD_ITEMS[k].sl==="hd").slice(0,3))S.inv.push({k,from:"me"});
@@ -54,25 +54,31 @@ const [,,BASE,OUT,WH,MODE]=process.argv;const SC='check';fs.mkdirSync(OUT,{recur
  const dhBtn=()=>p.evaluate(()=>{const b=[...document.querySelectorAll('#modal .opt[data-m]')].find(b=>/^Đeo «/.test((Q[0].opts[+b.dataset.m]||{}).n||''));if(!b)return null;b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});
  const bag=async()=>{await p.evaluate(()=>{try{tab='inv'}catch(e){}render()});await w(1500)};
  const P=[
-  ['1 gift (giftpick, person → item)',async()=>{await p.evaluate(()=>{pushDil(mkP("giftpick",{v:window.__qv}),"Tặng quà");showModal();render()})},'pick'],
-  ['1 plantpick',async()=>{await p.evaluate(()=>{pushDil(mkP("plantpick",{v:window.__qv}),"Cài đồ");showModal();render()})},'pick'],
-  ['2 Tư trang bag tile',async()=>{await bag();await tapIn('.kinv[data-kinv="tutrang"] .kinvg [data-kinvi]')},'strip'],
-  ['3 kinl strip (2nd tile)',async()=>{await bag();await tapIn('.kinv[data-kinv="tutrang"] .kinvg [data-kinvi="1"]')},'strip'],
-  ['5 shop buy',async()=>{await p.evaluate(()=>{kitShopNvp();render()})},'pick'],
-  ['6 shop sell',async()=>{await p.evaluate(()=>{kitShopNvp();render()});await w(900);await tapIn('.kri-tabs [data-kritab="sell"]')},'pick'],
-  ['8/9/12 works · wardrobe · Trưng bày (bag tile, wardrobe piece)',async()=>{await bag();const i=await p.evaluate(()=>{const o=KINV.reg.tutrang;return o?o.items.findIndex(x=>x.g&&WD_ITEMS[x.g.k]):-1});await tapIn(`.kinv[data-kinv="tutrang"] .kinvg [data-kinvi="${Math.max(0,i)}"]`)},'strip'],
-  ['10 veil chest',async()=>{await inj(await p.evaluate(()=>vlInvHTML()));await w(300);await tapIn('#kriInj [data-vlpick]')},'inj'],
-  ['15 pets',async()=>{await inj(await p.evaluate(()=>petPanelHTML()));await w(300);await tapIn('#kriInj .kpetcards > * img')||await tapIn('#kriInj .kpetcards > *')},'inj'],
-  ['11 titles',async()=>{await p.evaluate(()=>{dhPanel()});await w(1200);if(await dhBtn()){await w(400);const c=await dhBtn();await tapXY(c[0],c[1])}},'dh'],
-  ['4 toilette dress',async()=>{await p.evaluate(()=>{toilOpen()});await w(1200);if(!await vis('#kg82 [data-kinvkey="toil"][data-kinvi]'))await p.evaluate(()=>{try{toilDressUI()}catch(e){}});await w(1000);await tapIn('#kg82 [data-kinvkey="toil"][data-kinvi]')},'toil'],
+  ['1 gift (giftpick, person → item)',async()=>{/* a first-time rule notice (Thú nuôi, from the pet seeded above) shows on the first render: let it come and go first */await w(800);await p.evaluate(()=>{Q.length=0;try{closeModal()}catch(e){}document.getElementById('modal').hidden=true});await p.evaluate(()=>{kitRingItem.lastN=null;pushDil(mkP("giftpick",{v:window.__qv}),"Tặng quà");showModal();render()})},'auto'],
+  ['1 plantpick',async()=>{await p.evaluate(()=>{kitRingItem.lastN=null;pushDil(mkP("plantpick",{v:window.__qv}),"Cài đồ");showModal();render()})},'auto'],
+  ['2 Tư trang bag tile',async()=>{await bag();await tapIn('.kinv[data-kinv="tutrang"] .kinvg [data-kinvi]')},'grid'],
+  ['3 kinl strip (2nd tile)',async()=>{await bag();await tapIn('.kinv[data-kinv="tutrang"] .kinvg [data-kinvi="1"]')},'grid'],
+  ['5 shop buy (Nội vụ phủ: Mua + Bán)',async()=>{await p.evaluate(()=>{kitShopNvp();render()})},'grid'],
+  ['6 shop sell',async()=>{await p.evaluate(()=>{kitShopNvp();render()});await w(900);await tapIn('#modal [data-kshtab="sell"], #modal .pctabs .pct:last-child')},'grid'],
+  ['8/9/12 works · wardrobe · Trưng bày (bag tile, wardrobe piece)',async()=>{await bag();const i=await p.evaluate(()=>{const o=KINV.reg.tutrang;return o?o.items.findIndex(x=>x.g&&WD_ITEMS[x.g.k]):-1});await tapIn(`.kinv[data-kinv="tutrang"] .kinvg [data-kinvi="${Math.max(0,i)}"]`)},'grid'],
+  ['10 veil chest',async()=>{await inj(await p.evaluate(()=>vlInvHTML()));await w(300);await tapIn('#kriInj [data-vlpick]')},'grid'],
+  ['15 pets',async()=>{await inj(await p.evaluate(()=>petPanelHTML()));await w(300);await tapIn('#kriInj .kpetcards > * img')||await tapIn('#kriInj .kpetcards > *')},'grid'],
+  ['11 titles',async()=>{await p.evaluate(()=>{dhPanel()});await w(1200);if(await dhBtn()){await w(400);const c=await dhBtn();await tapXY(c[0],c[1])}},'grid'],
+  ['4 toilette dress',async()=>{await p.evaluate(()=>{toilOpen()});await w(1200);if(!await vis('#kg82 [data-kinvkey="toil"][data-kinvi]'))await p.evaluate(()=>{try{toilDressUI()}catch(e){}});await w(1000);await tapIn('#kg82 [data-kinvkey="toil"][data-kinvi]')},'grid'],
   ['13 hoa điền',async()=>{await p.evaluate(()=>{toilOpen()});await w(1200);await p.evaluate(()=>{hdStep({box:kg82Box(),draw:()=>{},done:()=>{},C:null,G:null,file:""})})},'hd'],
  ];
  const rows=[];
- for(const [name,open,ok] of P){await reset();let err='';try{await open()}catch(e){err=String(e).slice(0,120)}await w(1500);const r=await ring();const o=OLD[ok]?await vis(OLD[ok]):false;rows.push({place:name,ring:r,oldVisible:o,left:(!r||o)?1:0,err});
+ for(const [name,open,ok] of P){await reset();let err='';try{await open()}catch(e){err=String(e).slice(0,120)}await w(1500);const r=await ring();const o=OLD[ok]?await vis(OLD[ok]):false;/* KK89 (owner OD 29/11 ~18:20Z «Cái vòng quay này chỉ dành cho những cái gì mà ít món thôi»): Tư trang (bag tile, inline strip, wardrobe / works, veil chest, pets) = the old
+     in-place grid again, NO ring → there the fault is a ring that opens (left = ring) */
+  /* KK89b WHEEL ≤ 7 (owner OD 29/11 ~20:12Z): shops with «Bán» / many wares, the dress chest and titles = grid / list too; a gift picker ('auto') = ring only when its
+     giftable pieces fit BAL.kring.maxWheel (kitRingItem.lastN), else the old kip grid (old visible, no ring) */
+  let ex=ok,tagN='';if(ok==='auto'){const g=await p.evaluate(()=>({n:kitRingItem.lastN,f:kitWheelFits(kitRingItem.lastN)}));ex=g.f?'pick':'grid';tagN=` [giftable ${g.n}]`}
+  rows.push({place:name+tagN+(ex==='grid'?' [grid: no ring]':''),ring:r,oldVisible:o,left:ex==='grid'?(r||(ok==='auto'&&!o)?1:0):(!r||o)?1:0,err});
   await p.screenshot({path:`${OUT}/oldleft-${MODE||'after'}-${W}x${H}-${rows.length}.jpg`,type:'jpeg',quality:45})}
  /* face: the new-game card of a fresh life — the face scene of kit-ring-item.js (its own page, real taps) */
  {let d=null;try{const o=require('child_process').execFileSync('node',[__dirname+'/kit-ring-item.js',BASE,OUT,'face',W+'x'+H],{env:Object.assign({},process.env,MODE==='before'?{KRI_OFF:'1'}:{}),encoding:'utf8',timeout:400000});d=JSON.parse(o.split('\n').find(l=>l.startsWith('{')))}catch(e){}
-  const r=!!(d&&d.open&&d.open.open);rows.push({place:'14 face (new-game card)',ring:r,oldVisible:!!(d&&d.picker&&!r),left:r?0:1,err:d?'':'face scene failed'})}
+  /* KK89b WHEEL ≤ 7: more faces than BAL.kring.maxWheel on this card → the card's own face grid (no ring) is right */
+  const r=!!(d&&d.open&&d.open.open),fits=!d||d.fits!==false;rows.push({place:'14 face (new-game card)'+(d?` [faces ${d.n}]`:'')+(fits?'':' [grid: no ring]'),ring:r,oldVisible:!!(d&&d.picker&&!r),left:fits?(r?0:1):(r||!(d&&d.picker)?1:0),err:d?'':'face scene failed'})}
  const left=rows.reduce((a,x)=>a+x.left,0);
  console.log(JSON.stringify({sz:W+'x'+H,mode:MODE||'after',places:rows.length,oldLeft:left,rows,errs}));
  console.log(`old left = ${left}`);await b.close()})();
