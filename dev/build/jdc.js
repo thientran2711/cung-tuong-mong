@@ -256,8 +256,18 @@ const dcSeasonCard=rcpReg("dcSeason",kind=>{if(!S||!dcOffSeason(S))return null;c
  const m={t:warn?"Sang mùa mới":"Áo trái mùa",ev:"dc",evId:warn?"dc:season0":"dc:season",slot:0,who:typeof pTH==="function"?pTH():null,
   h:warn?`<p>Đã sang mùa ${now}; y phục đang mặc là ${robe}.</p><p>Tuần này còn kịp đổi; từ tuần sau mặc áo trái mùa thì bị chê ở buổi thỉnh an.</p>`
    :`<p>Đang mùa ${now} mà y phục đang mặc là ${robe}.</p><p>Buổi thỉnh an sáng nay, Thái hậu và các cung chê không biết lễ đổi y phục theo mùa.</p>`,
-  opts:[{n:"Thay bộ hợp mùa",fx:{},x:`thành: chọn một bộ hợp mùa ${now} trong rương, mặc ngay (tốn ${BAL.btn.wear.k} khắc khi mặc) · khỏi bị chê ở buổi thỉnh an tới`,go:()=>setTimeout(dcSeasonPick,0)},
+  /* rv204 FAIL: a robe of the season in her chest → pick it; NONE (dcSeasonRoad is also true when only the court's buy pool has one) → the real
+     road in the card: the eunuch buys the cheapest robe of the season at her phẩm (wdPool, its own price wdPrice), she wears it at once;
+     too little bạc = the option is locked with the kit reason (j3 poor → kitOffBac), never an empty chest */
+  opts:[dcSeasonOwn(S)?{n:"Thay bộ hợp mùa",fx:{},x:`thành: chọn một bộ hợp mùa ${now} trong rương, mặc ngay (tốn ${BAL.btn.wear.k} khắc khi mặc) · khỏi bị chê ở buổi thỉnh an tới`,go:()=>setTimeout(dcSeasonPick,0)}
+   :(b=>b?{n:`Mua ${b.w.n}`,fx:{bac:-b.pr},x:`tốn: Bạc ${b.pr} · thành: thái giám Nội vụ phủ mua về, mặc ngay · khỏi bị chê ở buổi thỉnh an tới`,go:()=>{const e={k:b.k,from:"buy"};const n=wdWearEntry(S,e);if(n)try{log(`Nhờ thái giám mua ${n} hợp mùa ${now}, mặc ngay.`);render()}catch(x){}}}
+     :{n:"Thay bộ hợp mùa",fx:{},off:true,x:`thành: chưa có bộ hợp mùa ${now} nào ở phẩm của ngươi`})(dcSeasonBuyFit(S)),
    {n:"Để sau",fx:{},x:`thành: giữ bộ đang mặc, không tốn khắc · kèm: ${warn?"từ tuần sau":"tuần sau"} còn mặc trái mùa thì lại bị chê ở buổi thỉnh an`}]};Q.push(m);return m});
+/* her own robe / cloth of this season (the same pieces the «hợp mùa» slot lists) */
+function dcSeasonOwn(p){try{const sn=dcSeason(),P=Math.min(8,wdPOf(p));return dcInv(p).some(e=>{if(!e||e.h||e.bor)return false;const w=WD_ITEMS[e.k];if(w)return w.sl==="y"&&w.P<=P&&dcYSeasons(e.k).includes(sn);
+  const it=IT[e.k];if(!it||!it.dr||typeof wdFabOf!=="function")return false;const g=wdFabOf(e.k);return !!g&&dcYSeasons(g).includes(sn)})}catch(e){return false}}
+/* the robe of this season the eunuch can buy at her phẩm (the cheapest of the highest phẩm ≤ hers that has one), as the NPC road dcBuyFit does for trâm */
+function dcSeasonBuyFit(p){try{const sn=dcSeason(),P=Math.min(8,wdPOf(p));for(let q=P;q>=0;q--){let best=null;for(const k of wdPool("y",q,true)){const w=WD_ITEMS[k];if(!w||w.nt||!dcYSeasons(k).includes(sn))continue;const pr=wdPrice({k})|0;if(!best||pr<best.pr)best={k,w,pr}}if(best)return best}/* her own phẩm first (never a cung nhân robe for a phi tần while one of her phẩm exists), the cheapest of that phẩm */return null}catch(e){return null}}
 /* the Y phục slot (jwdinv wdSlotOpen, kit item grid) with only the pieces of this season */
 function dcSeasonPick(){try{if(typeof wdSlotOpen!=="function")return;wdSlotOpen({wd:"y",label:"Y phục",season:1,ghost:WD_ITEMS.y_luamoc?WD_ITEMS.y_luamoc.icon:""})}catch(e){console.error("dcSeasonPick",e)}}
 function dcWeek(){if(!dcOn()||!S||S.dead)return;const R=typeof rivals!=="undefined"?rivals:[];

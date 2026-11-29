@@ -59,3 +59,10 @@ jlost.js:59/118/124/134×2 + jcoopworld.js:740 + jdh2.js:159 («Tư trang › Vi
 
 ## Files
 dev/build/jspread.js, j68.js, jdc.js, jwdinv.js, jtoil.js, jcover.js, jmoodknow.js, jpun.js; dev/test/notice-tapword-scan.py; dev/measure/spread_hist.js (+xday/offHome).
+
+## r2 (RV-204 FAIL fix, on review/notice-order-rv204 34128dd8)
+- BLOCKING fixed: «Thay bộ hợp mùa» only when she owns a robe / cloth of the season (dcSeasonOwn = the same pieces the «hợp mùa» slot lists). Owning none → the real road in the card: «Mua <áo>» = the eunuch buys the cheapest in-season robe of the highest phẩm ≤ hers in the court pool (dcSeasonBuyFit, wdPool + wdPrice), fx bạc −price, worn at once (wdWearEntry). Too little bạc → the option is locked by the kit (j3 poor → kitOffBac, button disabled with the reason). No in-season robe at all at her phẩm → locked «Thay bộ hợp mùa» with the reason (the cost itself already needs dcSeasonRoad). Same card builder for «Sang mùa mới».
+- (a) «Tự chọn đồ» (picks by phẩm) is not offered inside the «hợp mùa» slot.
+- (b) «Tốn không» on a free option: left to BAC-TON's lane.
+- Checked in page: no robe of the season in the chest, bạc 500 → «Mua Áo lụa Hàng Châu vân thủy» Bạc −30 → worn, dcOffSeason false; bạc 0 → that option disabled; a summer robe in the chest → «Thay bộ hợp mùa». Stills CDN img/_review/notice-order/r2-755x1000-buy, r2-1180x820-buy.
+- Built with dev/site/build_site.sh (index.html + sw.js committed).
