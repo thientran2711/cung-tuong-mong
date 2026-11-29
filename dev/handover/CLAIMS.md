@@ -900,3 +900,4 @@ F-DEMOTE-RV (BIG rv, rank drops no visible reason) | review/f-demote-rv | sessio
 F-CHONSO-RV (BIG rv, empty Chọn sổ dead ✕ mid-life) | review/f-chonso-rv | session_01UV1SziWt1XYfFSDFztEsED (opus, Foreman F ROOT 9) | DONE REAL PLAYSTOP ef549e03 LAND READY; independent verify F-CHONSO-RV2 session_01UV1SzhBSvaXxa8hykBXiSt (opus) RUNNING | 29/11 10:25Z
 COOP-REBIRTH-RESYNC BIG RV r2 | review/coop-rebirth-resync-rv a0844fec | session_01N1tNP5ifKrSgD37H3h3WSj | RUNNING | 29/11 10:50Z (r1 3mEZdrWt rolled, archived)
 F-DEMOTE-RV2 (independent BIG verify of review/f-demote-rv da3643f8, PLAYSTOP) | review/f-demote-rv2; reports/F-DEMOTE-RV2.md | session_01UV1Szjf59UmwfT4pSadXos (opus, Foreman F ROOT 9 c1) | RUNNING | 29/11 10:56Z
+B-FINAL-LIVES r2 | (final sha, findings only) | session_01N1tNP5k2gSwPntcQab9Nqi | RUNNING | 29/11 11:14Z (r1 4gZJbTKF rolled)
