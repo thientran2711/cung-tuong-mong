@@ -61,7 +61,7 @@ function mcLeftText(o,f){const L=f.t.map(t=>mcLeft(o,t));const nx=L.find(x=>x>=0
    note   SỔ HẸN: what she wrote down for a tuần (S.calNotes) + reminder the tuần before and on the tuần
    wx     next tuần's weather, only with a servant who reads the sky (age ≥ 40 or lanh lợi); weather is drawn from a world seed so the
           forecast is true (and the same for both co-op players)
-   cy     her monthly days, only if review/cycle's cycleDaysOf() exists (a faint mark, "Nguyệt tín")
+   cy     her monthly days, only if review/cycle's cycleDaysOf() exists (red tint + the kitKyMark blood drop, KIT §105.1; "Nguyệt tín")
    quẻ    the tuần row shows the quẻ she drew (current from S.lot, earlier tuần from her log) · moon phases on days 1 / 8 / 15 / 23
    Tap any day → the day box under the grid: that day's entries, the festival check list, what happened that tuần (her log), the sổ hẹn form. */
 const MCX={tag:{note:"Hẹn",due:"Lâm bồn",exam:"Khảo hạch",sinh:"Sinh thần",hh:"Thiên thu",friend:"Hảo hữu",kid:"Sinh nhật",tuyen:"Tuyển tú",kexam:"Con thi",prep:"Sửa lễ",pet:"Thú lớn",thaiy:"Thái y",bong:"Bổng lộc",wx:"Trời"},
@@ -148,7 +148,7 @@ function mcDayBox(o,d){const n=mcNow();const {m,y}=mcMY(o);const t=mcTuanOf(d);c
  const F=mcFests(m).filter(f=>f.days.includes(d));const X=(mcExtra(o)[d]||[]);const rows=[];
  F.forEach(f=>rows.push(["Lễ hội",`<span class="kmc-lk" role="button" tabindex="0" data-kmcf="${f.k}" data-kmco="${o}">${mcEsc(f.name)}</span> · ${mcLeftText(o,f)}`]));
  const mo=MCX.moon[d];if(mo)rows.push(["Trăng",mo[1]]);
- X.forEach(x=>{if(x.k!=="moon")rows.push([MCX.tag[x.k]||(x.k==="cy"?"Riêng":""),mcEsc(x.txt)+(x.k==="note"&&!past?` <button type="button" class="kbtn alt kmc-del" data-kmcdel="${x.id}" aria-label="Bỏ hẹn">Bỏ</button>`:"")])});
+ X.forEach(x=>{if(x.k!=="moon")rows.push([MCX.tag[x.k]||(x.k==="cy"?"Riêng":""),(x.k==="cy"&&typeof kitKyMark==="function"?kitKyMark()+" ":"")+mcEsc(x.txt)+(x.k==="note"&&!past?` <button type="button" class="kbtn alt kmc-del" data-kmcdel="${x.id}" aria-label="Bỏ hẹn">Bỏ</button>`:"")])});
  const q=mcQue(o,t);if(q)rows.push(["Quẻ tuần",`${LV[q.lv]} · ${mcEsc(q.dom)}`]);
  let h=`<div class="kmc-day" data-kmcday="${d}"><h4 class="kpst">${mcCap(mcDayName(d))} ${mcMonName(m)} · ${TUAN[t]}${now?" · tuần này":""}</h4>`;
  h+=rows.length?kitRows(rows):`<div class="kmc-none">Ngày thường, không có việc gì đã biết.</div>`;
@@ -169,8 +169,8 @@ function kitMonthCal(opt){opt=opt||{};const n=mcNow();const o=Math.max(-1,Math.m
    const mo=MCX.moon[d]?`<span class="kmc-mo p${d}" aria-hidden="true"></span>`:"";const cnt=(L?L.length-1:0)+E.length-(L?0:1);
    const badge=cnt>0?`<span class="kmc-c">+${cnt}</span>`:"";const cls=`kmc-d${L?" f":""}${E.length?" x":""}${cy?" cy":""}${past?" past":""}${sel===d?" sel":""}`;
    const lab=[mcDayName(d)].concat((L||[]).map(x=>x.name),E.map(x=>x.txt),cy?["Nguyệt tín"]:[]).join(": ");
-   if(L){const f=L[0];g+=`<button type="button" class="${cls}" data-kmcd="${d}" data-kmcf="${f.k}" data-kmco="${o}" aria-label="${mcEsc(lab)}"><img src="img/ev-fest-${f.k}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="kmc-n">${d}</span>${badge}${mo}<span class="kmc-fn">${mcEsc(f.short)}</span></button>`}
-   else g+=`<button type="button" class="${cls}" data-kmcd="${d}" data-kmco="${o}" aria-label="${mcEsc(lab)}"><span class="kmc-n">${d}</span>${badge}${mo}${E.length?`<span class="kmc-tg t-${E[0].k}">${MCX.tag[E[0].k]||""}</span>`:""}</button>`}
+   if(L){const f=L[0];g+=`<button type="button" class="${cls}" data-kmcd="${d}" data-kmcf="${f.k}" data-kmco="${o}" aria-label="${mcEsc(lab)}"><img src="img/ev-fest-${f.k}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="kmc-n">${d}</span>${badge}${mo}${cy&&typeof kitKyMark==="function"?kitKyMark("kmc-ky"):""}<span class="kmc-fn">${mcEsc(f.short)}</span></button>`}
+   else g+=`<button type="button" class="${cls}" data-kmcd="${d}" data-kmco="${o}" aria-label="${mcEsc(lab)}"><span class="kmc-n">${d}</span>${badge}${mo}${cy&&typeof kitKyMark==="function"?kitKyMark("kmc-ky"):""}${E.length?`<span class="kmc-tg t-${E[0].k}">${MCX.tag[E[0].k]||""}</span>`:""}</button>`}
   g+=`</div></div>`}
  const rows=[];for(let d=1;d<=30;d++){(at[d]||[]).forEach(f=>{if(f.days[0]===d)rows.push([d,mcDaysName(f.days),`<span class="kmc-lk" role="button" tabindex="0" data-kmcf="${f.k}" data-kmco="${o}">${mcEsc(f.name)}</span> · ${mcLeftText(o,f)}`])});
   (X[d]||[]).forEach(x=>{if(x.k!=="cy"&&x.k!=="bong")rows.push([d,mcDayName(d),mcEsc(x.txt)])})}
@@ -271,7 +271,8 @@ button.kmc-d{cursor:pointer;text-align:left;-webkit-tap-highlight-color:transpar
 .kmc-mo{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1px solid #8a7350;background:#fff6d8}
 .kmc-mo.p1{background:#3a2e24}.kmc-mo.p15{box-shadow:0 0 3px #f0d070}
 .kmc-mo.p8{background:linear-gradient(90deg,#3a2e24 50%,#fff6d8 50%)}.kmc-mo.p23{background:linear-gradient(90deg,#fff6d8 50%,#3a2e24 50%)}
-.kmc-d.cy::after{content:"";position:absolute;left:4px;top:18px;width:5px;height:5px;border-radius:50%;background:#c98a96;opacity:.75}
+.kmc-d.cy:not(.f){background:var(--k-ky-bg,#fbe3e1);border-color:var(--k-ky,#b3262e)}
+.kmc-ky{position:absolute;left:4px;top:18px;width:9px;height:11px;z-index:1}   /* KIT §105.1: the one kỳ mark (kitKyMark, red blood drop; owner 29/11 20:15Z) */
 .kmc-tg{position:relative;display:block;margin:0 2px 2px;border-radius:4px;background:var(--k-card,#fffaf0);border:1px solid var(--k-hair);color:var(--ink);font-size:.62rem;font-weight:700;line-height:1.1;padding:1px;text-align:center;overflow-wrap:normal;word-break:keep-all}
 .kmc-tg.t-note{border-color:var(--gold);color:var(--gold)}.kmc-tg.t-due,.kmc-tg.t-exam{border-color:#e3a497;color:var(--bad)}
 .kmc-que{font-size:.6rem!important;white-space:nowrap}
