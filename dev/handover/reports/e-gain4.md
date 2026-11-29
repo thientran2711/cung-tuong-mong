@@ -264,3 +264,47 @@ QC: quickcheck vs 8a1a71de under load (lanes running): **FAIL** — G3 kit-confo
 - **K-TIER-LEAD ab58247e** (KK73): «a closed tier names its road on the lead, never a bare «—»» = the SAME family as E-GAIN4 (b) ONE.lockW / tierW (jone doorFold + deckPaint). Law 14: on the re-merge keep ONE design (likely LIVE's kit part; drop lockW/tierW if LIVE covers both summaries; adapt e-gain4-unit (b)/(b2) and its source mutant).
 - **e1130869** q-softlock test fix: FRESH sets window.__kringOff=1 (the stage ring opened instead of the jdfv person view) → the kring-band FAILs above are the test flaw, both builds; rerun q-softlock A/B on the new LIVE.
 Successor: (1) merge origin/main e1130869 (or newer) into review/e-gain4c (no rebase/force), one design per family (K-TIER-LEAD!), rebuild; (2) rerun unit + e-gain4b-scan + row-law3 per state + gain-empty / door-loss / poptab / door-row-hint (+ A/B vs LIVE, MUTANT) Fold + iPad; (3) quickcheck ALONE (nothing else running) on the branch AND on LIVE — the G3 «floats: kveil» / press-keep #kveil cover seen on the branch twice must be compared with LIVE (kveil = scene curtain jscrv; not in the branch diff); q-softlock A/B ×2; kit-std-scan = LIVE; act-audit cao; (4) shots again only if the door / deck lines change. Gates on ac406091 above stay valid for 8a1a71de. Tools /home/user/wt/eg4d-tools (probe.js, try.sh, shots.sh, ringprobe.js), lanes /home/user/wt/eg4d-out (lane*.sh) — this container only.
+
+# E-GAIN4E — re-merge LIVE into review/e-gain4c, law-14 pick, full D gate re-run (worker report)
+
+PRIORITY #1 CHECK ('e-gain4c|K-TIER-LEAD|K-DRH|kemG'): main LIVE moved 4× during this run (e1130869 → c2ac3711 → b6d0d649 → **6e12f22e** → 53b5a1d0); RV READY is on the merge of **6e12f22e** (Foreman E ROOT 02:53Z: do NOT chase LIVE again; reviewer E-GAIN4E-RV session_01DgYSWnmxjfbcwmck6zXokH does the final merge onto 53b5a1d0 on review/e-gain4c-rv-m — KK82 K-KEM-EITHER touches my j25 kx/kemG).
+KIT CHECK: reuses LIVE K-TIER-LEAD tierRows / tierOffTxt (jone, KK73) + its test kit-tier-lead.js, LIVE K-KHAC-COST optK, dev/test/lib/kopts (K-OPTS-READER); no kit module, CSS or part changed; no new KIT REQUEST (K-DRH-ONETAP stays the kit keeper's).
+Worker: E-GAIN4E session_01DgYSWmYGx1y6gCdWCLBxrn, **depth 6**, START_CTX ≈3 % (used_tokens read 0; own estimate) → roll ≈28 %. Coordinators C14 → C15 → C16 → C17 → **Foreman E ROOT session_01DgYSWkZpBwHUpwwj6YsNMZ** (each checked with get_session).
+
+## Law-14 pick (one design per family)
+Family «a closed tier names its road on the lead, never a bare «—»»: LIVE K-TIER-LEAD (tierRows + tierOffTxt, KK73, own test + KMUT) vs E-GAIN4 (b) ONE.lockW / tierW. **Kept LIVE tierOffTxt**, deleted lockW / tierW: it is the kit keeper's part, has its own test and mutant, and names the road on the lead (law 2). E-GAIN4 only exports `ONE.tierOffTxt` so dev/test/e-gain4-unit (b) reads the same function.
+
+## Commits on review/e-gain4c (no rebase / force)
+3cba8ee1 · 8b982b4b · cd18aae5 (kopts install in e-gain4b-scan / row-law3-scan, test only) · 5a4ac3ce merge LIVE c2ac3711 · afe19cd7 merge LIVE b6d0d649 · **82db6f65 merge LIVE 6e12f22e** (only index.html / sw.js conflicted → --theirs, rebuilt; assets.json = LIVE; LIVE's delta jbal2 jdayq jkitsel jkring jscrv jselxday has no overlap with the 9 E-GAIN4 build files).
+
+## Gates on 82db6f65 (Fold 755×1000, iPad 1180×820; LIVE = 6e12f22e)
+| gate | result |
+|---|---|
+| kit-tier-lead | ALL OK 10; KMUT=1 FAIL 2/7 (afe19cd7 mutant tree; LIVE delta does not touch jone) |
+| kit-khac-cost | ALL OK (10) |
+| webkit-syntax | 498 modules, 0 parse-level hits |
+| time-spill-guard | PASS |
+| e-gain4-unit Fold / iPad | **28 ok / 0 fail** both; MUTANT=b 26/2 exit 1 both |
+| e-gain4b-scan Fold / iPad | exit 0 both (0 bad) |
+| row-law3 per state Fold | dau toi cao con hau hh → PLUS 0 DASH 0 NODUOC 0 |
+| row-law3 per state iPad | 0 except LIVE-own: cao «Đẩy con nàng ta xuống hồ · nặng … Bị phạt +»; hau Thỉnh an «Bại: Hoàng hậu thiện cảm ++» / «Bại: dung nhan mặt mộc …: Đức +» |
+| gain-empty Fold / iPad | 0 empty |
+| door-loss Fold / iPad | 384 / 379 ways, 0 bad |
+| poptab Fold / iPad | 1578 / 1338 cards, 0 wrong-tab |
+| door-row-hint Fold / iPad | exit 1: «gh › Tặng quà · nặng» (Fold x3) / «gh › Mượn son phấn» (iPad); **LIVE 6e12f22e** Fold x21 / iPad x5, same families → ⊆ LIVE → K-DRH-ONETAP |
+| door-row-hint MUTANT=1 | exit 1 (bites) |
+| act-audit cao Fold | exit 0 (816 s), 0 blind-before |
+| kit-std-scan REPORT_ONLY | branch FAIL 6 (X06 / X08) = LIVE 6e12f22e **identical line by line** |
+| q-softlock A/B ×2 | branch 18/18, 18/18 · LIVE 18/18, 18/18 |
+| quickcheck A/B (run alone, one after the other) | under load (lanes finished, back to back): branch FAIL G4 90-button-crawl (crawler crashed: page closed at 600 s) + G4 95-next-dead (FIX-6 FAIL 1, fold case B); LIVE 6e12f22e FAIL G4 93-press-keep (LIVE-own, below). **Re-run alone A/B**: next-dead branch PASS ×2 / LIVE PASS ×2; button-crawl --fast branch GATE PASS (0 faults) / LIVE GATE PASS → both branch FAILs were load flakes, nothing branch-born. Perf (new/live): render 273/293 ms, tab 502/504, buổi 1667/1768, tasks>200ms 27/28 |
+| law-12 shots | round 3 (5a4ac3ce; E-GAIN4 UI unchanged since): Fold 755×1000@2 + iPad 1180×820@2, looked 3×, not in git — iPad deck lead «nhẹ: Nghỉ ngơi một lát · vừa: Nghỉ ngơi dưỡng sức (chưa làm được)» (no «—»); Fold pop-up «Ban thưởng 1/1» tab; iPad pop-up fine. Forced #panel layout clips the Fold lead line (shot artefact; DOM text complete). |
+| page errors | 0 in every run |
+
+## LIVE-own (tickets for Foreman E)
+- jaudit Thỉnh an host dress rider (a gain: «giản dị hợp ý Hoàng hậu: Đức +1, Hoàng hậu thiện cảm +5») sits on `risk` → prints in **Bại** (proved on LIVE c2ac with a direct probe).
+- «Bị phạt +» family in row-law3 PLUS (Hạ độc · nặng, Đẩy con … xuống hồ · nặng) — unchanged from E-GAIN4C/D.
+- door-row-hint Tặng quà / Mượn son phấn / Tố xa xỉ → K-DRH-ONETAP (kit keeper).
+- quickcheck LIVE: G4 93-press-keep «ipad · Tuyển chọn · Cúi đầu chờ xét · row text covered: DIV#kveil.kscrv» (the branch passed press-keep in the same run; seen as G3 kveil in E-GAIN4D rounds).
+
+## State
+RV READY BIG (delta) **review/e-gain4c 82db6f65** → gate table sent to E-GAIN4E-RV (03:07Z) + Foreman E ROOT. **Reviewer PASS (04:39Z): LAND READY review/e-gain4c-rv-m 417589f5** (82db6f65 + reviewer final merge onto LIVE 9732569c; j25 KK82 resolution + unit c3 are the reviewer's). Nothing left for this worker; context ≈20 % at close; worktrees cleaned.
