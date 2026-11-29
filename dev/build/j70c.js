@@ -4,8 +4,8 @@
    price / prep time / visibility tiers (numbers BAL.j70c, law 4), the accomplice, the real object (law 6c), her guard and her cut.
    At load every seed becomes ONE more entry of M70[m].R, so the whole j70 runtime plays it unchanged for every plotter (NPC→her, NPC→NPC,
    her→NPC, law 1): pickRoute70 (price, wit, accomplice), tells, detection, guard/cut, execution, aftermath.
-   Cross-life (P0 jnorep, family "j70", key "<m>:<route>" = the raw key j70 already marks): every plotter now picks among the routes NOT met in a
-   past life first (nrFresh), the old 51 included; once all are met, the whole list as today.
+   Law 2 ladder (owner OD 27/11 ~00:46Z): every plotter (her «Bày mưu» card and every NPC, law 1) chooses among ONE route per tier NHẸ · VỪA · NẶNG
+   (ladder70 below); within a tier the routes NOT met in a past life come first (P0 jnorep, family "j70", key "<m>:<route>"), the old ones included.
    Tell wordings: a seed with alternates draws its two tells per plot (family "j70t", key "<m>:<route>:<i>", fresh-first) and keeps them (p.tv).
    The real object: the plot keeps {name, from, trace}; her people's report and the aftermath name where it really ends (S.j70.ob, personal list). */
 (function(){
@@ -13,15 +13,34 @@ if(typeof M70==="undefined")return;
 const J70C={};window.J70C_SEEDS=J70C;
 const Bj=()=>BAL.j70c;
 function tier(map,k,d){const T=Bj()[map];return T[k]!=null?T[k]:T[d]}/* law 4: an unknown tier falls back to a NAMED BAL tier, never a typed number */
-function route(sd){return{id:sd.id,n:sd.n,tl:(sd.tl||[]).slice(0,2),tlx:(sd.tlx||[]).slice(),pl:sd.pl||null,
- get vis(){return tier("vis",sd.vis,"lo")},get need(){return tier("need",sd.need,"s")},get bac(){return tier("bac",String(sd.bac),"0")},
- acc:sd.acc||undefined,win:sd.win?1:undefined,gd:sd.gd,st:sd.st,obj:sd.obj||null,opp:sd.opp||null,cs:1}}
+/* every route (composed AND the hand-written ones of j70.js / jscent) names its tiers vk / nk / bk; vis / need / bac read BAL.j70c (law 4) */
+function keyed(r,vk,nk,bk){for(const[f,k,map,d]of[["vis",vk,"vis","lo"],["need",nk,"need","s"],["bac",String(bk),"bac","0"]]){
+  Object.defineProperty(r,f[0]+"k",{value:k,writable:true,configurable:true,enumerable:false});Object.defineProperty(r,f,{get(){return tier(map,this[f[0]+"k"],d)},configurable:true,enumerable:true})}return r}
+function route(sd){return keyed({id:sd.id,n:sd.n,tl:(sd.tl||[]).slice(0,2),tlx:(sd.tlx||[]).slice(),pl:sd.pl||null,
+ acc:sd.acc||undefined,win:sd.win?1:undefined,gd:sd.gd,st:sd.st,obj:sd.obj||null,opp:sd.opp||null,cs:1},sd.vis,sd.need,sd.bac)}
+window.j70cKey=r=>{if(r&&typeof r.vis==="string")keyed(r,r.vis,r.need,r.bac);return r};
+for(const m in M70)for(const r of M70[m].R)window.j70cKey(r);/* the hand-written routes */
+/* law 2 NHẸ · VỪA · NẶNG (owner OD 27/11 ~00:46Z; replaces in place the old «every route offered, 2..3 cost points» equal-value rule, law 14):
+   tier70 = how hidden the route is (Được, BAL.j70c.tier.vis); ton70 = its Tốn (tier.pts need + bac + acc); the converter dev/tools/j70tier keeps
+   the Tốn of every route in the band of its tier (tier.cut), the test dev/test/j70-tier.js proves it for every live route. */
+const TT=()=>Bj().tier;
+function tier70(r){const i=TT().vis[r&&r.vk];return i==null?null:i}
+function ton70(r){const P=TT().pts;return (P.need[r.nk]||0)+(P.bac[r.bk]||0)+(r.acc?P.acc:0)}
+function tonTier70(r){const x=ton70(r);return TT().cut.filter(c=>x>=c).length}
+/* ONE route per tier over the methods ms (her «Bày mưu» card: the act's methods; an NPC plotter: her one method — law 1, the same ladder;
+   an item [m, routes] = that method's routes already narrowed by an outer wrapper, e.g. jscent's lò hương only when the target wears a scent):
+   routes she cannot take are left out (a servant accomplice needs the target's staff; an NPC short of Bạc only while the twin hook is off),
+   then per tier the routes NOT met in a past life first (P0 jnorep «j70», key «<m>:<route>»), one drawn at random; NHẸ first. */
+function ladder70(a,t,ms){const by=[[],[],[]];const tw=typeof twinOn==="function"&&twinOn();
+ for(const x of ms){const m=Array.isArray(x)?x[0]:x,R=Array.isArray(x)?x[1]:(M70[m]||{}).R;if(!R)continue;for(const r of (Bj().on?R:R.filter(y=>!y.cs))){if(r.acc==="tsv"&&!((t&&t.staff||[]).length))continue;
+  if(a!==S&&r.bac&&(a.bac||0)<r.bac&&!tw)continue;const i=tier70(r);if(i==null||!by[i])continue;by[i].push({m,r,i})}}
+ return by.map(L=>{if(!L.length)return null;const F=typeof nrFresh==="function"?nrFresh("j70",L,x=>x.m+":"+x.r.id):L;const P=F&&F.length?F:L;return P[Math.floor(Math.random()*P.length)]}).filter(Boolean)}
+window.j70Ladder=ladder70;window.j70Tier=r=>({t:tier70(r),ton:ton70(r),tt:tonTier70(r)});
+window.j70TwSuc=(r,rk)=>twinSuc(r.bac,rk,tier70(r));/* an NPC's twin (newPlot70 nb): the Sức band of the route's tier */
 const keyOf=M=>{for(const k in M70)if(M70[k]===M)return k;return null};
-/* fresh-first across lives for every route of the method (old and composed) */
-if(typeof pickRoute70==="function"){const p0=pickRoute70;pickRoute70=function(a,t,M){try{const m=keyOf(M);if(m&&BAL.j70c&&typeof nrFresh==="function"){
-  const R0=Bj().on?M.R:M.R.filter(r=>!r.cs);/* composed routes off: the hand-written ones only */
-  const F=nrFresh("j70",R0,r=>m+":"+r.id);if(F.length<R0.length){const r=p0.call(this,a,t,Object.assign({},M,{R:F}));if(r)return r}
-  if(R0.length<M.R.length)return p0.call(this,a,t,Object.assign({},M,{R:R0}))}}catch(e){console.error("j70c pick",e)}
+/* every plotter picks among the ladder of her method (one route per tier, fresh-first across lives); p0 weighs the ≤3 by her wit as before */
+if(typeof pickRoute70==="function"){const p0=pickRoute70;pickRoute70=function(a,t,M){try{const m=keyOf(M)||Object.keys(M70).find(k=>M70[k].k===M.k&&M70[k].n===M.n);if(m&&BAL.j70c){const L=ladder70(a,t,[[m,M.R]]);
+  return L.length?p0.call(this,a,t,Object.assign({},M,{R:L.map(x=>x.r)})):null}}catch(e){console.error("j70c pick",e)}
  return p0.apply(this,arguments)}}
 /* tell wording of a composed route: two of tl + tlx per plot, fresh-first (j70t) */
 function tellPair(m,r){const A=r.tl.concat(r.tlx||[]);if(A.length<=2)return null;const idx=A.map((_,i)=>i);const fam="j70t";

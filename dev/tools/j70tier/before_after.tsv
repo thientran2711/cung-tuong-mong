@@ -1,0 +1,131 @@
+m	id	src	vis	need	bac	acc	vis_new	need_new	bac_new	tier	ton
+poison	j70c-poison-001	seed	mid	m	s		mid	m	s	VỪA	2
+poison	j70c-poison-002	seed	lo	l	0		mid	l	0	VỪA	2
+poison	j70c-poison-003	seed	hi	s	0		hi	s	0	NHẸ	0
+poison	j70c-poison-004	seed	lo	s	m	tsv	lo	s	m	NẶNG	3
+poison	j70c-poison-005	seed	mid	l	0		mid	l	0	VỪA	2
+poison2	j70c-poison2-001	seed	mid	m	s		mid	m	s	VỪA	2
+poison2	j70c-poison2-002	seed	lo	l	0		mid	l	0	VỪA	2
+poison2	j70c-poison2-003	seed	hi	s	m		hi	s	s	NHẸ	1
+poison2	j70c-poison2-004	seed	lo	s	l	tsv	lo	s	l	NẶNG	4
+poison2	j70c-poison2-005	seed	mid	l	0		mid	l	0	VỪA	2
+musk	j70c-musk-001	seed	mid	s	m		mid	s	m	VỪA	2
+musk	j70c-musk-002	seed	hi	s	0		hi	s	0	NHẸ	0
+musk	j70c-musk-003	seed	lo	s	l	tsv	lo	s	l	NẶNG	4
+musk	j70c-musk-004	seed	lo	l	0		mid	l	0	VỪA	2
+musk	j70c-musk-005	seed	hi	s	0		hi	s	0	NHẸ	0
+catswap	j70c-catswap-001	seed	lo	l	s		lo	l	s	NẶNG	3
+catswap	j70c-catswap-002	seed	lo	s	l	tsv	lo	s	l	NẶNG	4
+catswap	j70c-catswap-003	seed	mid	m	s		mid	m	s	VỪA	2
+catswap	j70c-catswap-004	seed	lo	l	m		lo	l	m	NẶNG	4
+catswap	j70c-catswap-005	seed	hi	m	0		hi	m	0	NHẸ	1
+kpoison	j70c-kpoison-001	seed	mid	m	s		mid	m	s	VỪA	2
+kpoison	j70c-kpoison-002	seed	lo	l	s		lo	l	s	NẶNG	3
+kpoison	j70c-kpoison-003	seed	hi	s	0		hi	s	0	NHẸ	0
+kpoison	j70c-kpoison-004	seed	mid	m	m		mid	s	m	VỪA	2
+kpoison	j70c-kpoison-005	seed	mid	m	0		mid	l	0	VỪA	2
+pond	j70c-pond-001	seed	hi	s	0		hi	s	0	NHẸ	0
+pond	j70c-pond-002	seed	mid	m	s		mid	m	s	VỪA	2
+pond	j70c-pond-003	seed	lo	l	0		mid	l	0	VỪA	2
+pond	j70c-pond-004	seed	mid	m	s		mid	m	s	VỪA	2
+pond	j70c-pond-005	seed	hi	s	0		hi	s	0	NHẸ	0
+pushp	j70c-pushp-001	seed	mid	m	0		mid	l	0	VỪA	2
+pushp	j70c-pushp-002	seed	lo	m	m		lo	m	m	NẶNG	3
+pushp	j70c-pushp-003	seed	mid	m	0		mid	l	0	VỪA	2
+pushp	j70c-pushp-004	seed	lo	s	l	tsv	lo	s	l	NẶNG	4
+pushp	j70c-pushp-005	seed	hi	s	0		hi	s	0	NHẸ	0
+kframe	j70c-kframe-001	seed	mid	m	0		mid	l	0	VỪA	2
+kframe	j70c-kframe-002	seed	hi	s	m		hi	s	s	NHẸ	1
+kframe	j70c-kframe-003	seed	lo	m	m		lo	m	m	NẶNG	3
+kframe	j70c-kframe-004	seed	mid	s	m		mid	s	m	VỪA	2
+kframe	j70c-kframe-005	seed	lo	l	0		mid	l	0	VỪA	2
+frame	j70c-frame-001	seed	mid	m	s		mid	m	s	VỪA	2
+frame	j70c-frame-002	seed	lo	l	m		lo	l	m	NẶNG	4
+frame	j70c-frame-003	seed	hi	s	0		hi	s	0	NHẸ	0
+frame	j70c-frame-004	seed	lo	m	m		lo	m	m	NẶNG	3
+frame	j70c-frame-005	seed	lo	m	m	tsv	lo	m	m	NẶNG	4
+plant	j70c-plant-001	seed	mid	m	0		mid	l	0	VỪA	2
+plant	j70c-plant-002	seed	hi	s	s		hi	s	s	NHẸ	1
+plant	j70c-plant-003	seed	lo	l	0		mid	l	0	VỪA	2
+plant	j70c-plant-004	seed	mid	m	s		mid	m	s	VỪA	2
+plant	j70c-plant-005	seed	lo	s	m	tsv	lo	s	m	NẶNG	3
+bribe	j70c-bribe-001	seed	lo	m	m		lo	m	m	NẶNG	3
+bribe	j70c-bribe-002	seed	mid	l	0		mid	l	0	VỪA	2
+bribe	j70c-bribe-003	seed	lo	m	m		lo	m	m	NẶNG	3
+bribe	j70c-bribe-004	seed	hi	s	s		hi	s	s	NHẸ	1
+block	j70c-block-001	seed	hi	s	0		hi	s	0	NHẸ	0
+block	j70c-block-002	seed	mid	m	0		mid	l	0	VỪA	2
+block	j70c-block-003	seed	lo	l	0		mid	l	0	VỪA	2
+block	j70c-block-004	seed	lo	s	m	tsv	lo	s	m	NẶNG	3
+rumor	j70c-rumor-001	seed	hi	s	0		hi	s	0	NHẸ	0
+rumor	j70c-rumor-002	seed	mid	m	s		mid	m	s	VỪA	2
+rumor	j70c-rumor-003	seed	lo	l	0		mid	l	0	VỪA	2
+rumor	j70c-rumor-004	seed	hi	m	0		hi	m	0	NHẸ	1
+accuse	j70c-accuse-001	seed	mid	m	0		mid	l	0	VỪA	2
+accuse	j70c-accuse-002	seed	lo	l	0		mid	l	0	VỪA	2
+accuse	j70c-accuse-003	seed	mid	m	0		mid	l	0	VỪA	2
+accuse	j70c-accuse-004	seed	hi	s	0		hi	s	0	NHẸ	0
+ksab	j70c-ksab-001	seed	mid	m	0		mid	l	0	VỪA	2
+ksab	j70c-ksab-002	seed	lo	m	m		lo	m	m	NẶNG	3
+ksab	j70c-ksab-003	seed	mid	s	m		mid	s	m	VỪA	2
+ksab	j70c-ksab-004	seed	hi	m	0		hi	m	0	NHẸ	1
+joint	j70c-joint-001	seed	mid	m	0		mid	l	0	VỪA	2
+joint	j70c-joint-002	seed	hi	s	0		hi	s	0	NHẸ	0
+joint	j70c-joint-003	seed	lo	m	m		lo	m	m	NẶNG	3
+joint	j70c-joint-004	seed	mid	m	0		mid	l	0	VỪA	2
+huydung	j70c-huydung-001	seed	mid	m	s		mid	m	s	VỪA	2
+huydung	j70c-huydung-002	seed	lo	l	0		mid	l	0	VỪA	2
+huydung	j70c-huydung-003	seed	hi	s	0		hi	s	0	NHẸ	0
+huydung	j70c-huydung-004	seed	lo	s	l	tsv	lo	s	l	NẶNG	4
+poison	tyv	hand	hi(8)	s(2)	s(20)		hi	s	s	NHẸ	1
+poison	bep	hand	lo(2)	s(2)	m(40)		lo	m	m	NẶNG	3
+poison	tsv	hand	lo(0)	s(2)	m(40)	tsv	lo	s	m	NẶNG	3
+poison2	tra	hand	mid(4)	m(3)	m(30)		mid	s	m	VỪA	2
+poison2	son	hand	lo(3)	m(3)	m(30)		lo	m	m	NẶNG	3
+poison2	huong	hand	mid(6)	m(3)	s(25)		mid	m	s	VỪA	2
+musk	xh	hand	mid(5)	s(2)	m(30)		mid	s	m	VỪA	2
+musk	ty	hand	mid(6)	m(3)	l(50)		mid	s	m	VỪA	2
+musk	hh	hand	mid(6)	s(2)	s(25)		mid	m	s	VỪA	2
+musk	tsv	hand	lo(2)	s(2)	m(40)	tsv	lo	s	m	NẶNG	3
+catswap	bd	hand	mid(5)	s(2)	l(50)		mid	s	m	VỪA	2
+catswap	nv	hand	lo(3)	m(3)	l(60)		lo	m	l	NẶNG	4
+catswap	dọa	hand	mid(4)	s(2)	m(30)		mid	s	m	VỪA	2
+kpoison	vu	hand	mid(4)	s(2)	l(50)		mid	s	m	VỪA	2
+kpoison	keo	hand	mid(5)	s(2)	s(20)		mid	m	s	VỪA	2
+kpoison	chao	hand	hi(7)	s(2)	m(30)		hi	s	s	NHẸ	1
+pond	lo	hand	hi(7)	s(2)	0(0)		hi	s	0	NHẸ	0
+pond	hoi	hand	mid(5)	m(3)	s(20)		mid	m	s	VỪA	2
+pond	dieu	hand	mid(6)	s(2)	s(10)		mid	m	s	VỪA	2
+pushp	gio	hand	hi(7)	s(2)	0(0)		hi	s	0	NHẸ	0
+pushp	den	hand	mid(5)	m(3)	s(10)		mid	m	s	VỪA	2
+pushp	tsv	hand	lo(2)	s(2)	m(30)	tsv	lo	s	m	NẶNG	3
+kframe	bup	hand	mid(5)	m(3)	s(20)		mid	m	s	VỪA	2
+kframe	thay	hand	lo(3)	m(3)	m(40)		lo	m	m	NẶNG	3
+kframe	chu	hand	lo(3)	m(3)	m(30)		lo	m	m	NẶNG	3
+frame	bup	hand	mid(5)	s(2)	s(20)		mid	m	s	VỪA	2
+frame	tsv	hand	lo(2)	s(2)	m(40)	tsv	lo	s	m	NẶNG	3
+frame	thu	hand	lo(3)	m(3)	m(30)		lo	m	m	NẶNG	3
+plant	lv	hand	mid(5)	s(2)	0(0)		mid	l	0	VỪA	2
+plant	tsv	hand	lo(2)	s(2)	m(40)	tsv	lo	s	m	NẶNG	3
+bribe	bac	hand	lo(3)	s(2)	s(20)		lo	l	s	NẶNG	3
+bribe	doa	hand	mid(4)	s(2)	s(10)		mid	m	s	VỪA	2
+bribe	hua	hand	lo(3)	m(3)	s(20)		lo	l	s	NẶNG	3
+block	ksp	hand	mid(6)	s(2)	m(40)		mid	s	m	VỪA	2
+block	tq	hand	mid(4)	s(2)	l(50)		mid	s	m	VỪA	2
+block	benh	hand	mid(5)	s(2)	s(10)		mid	m	s	VỪA	2
+rumor	mama	hand	mid(5)	s(2)	s(10)		mid	m	s	VỪA	2
+rumor	tho	hand	mid(4)	s(2)	s(5)		mid	m	s	VỪA	2
+rumor	tg	hand	mid(4)	s(2)	s(10)		mid	m	s	VỪA	2
+accuse	do	hand	mid(5)	m(3)	s(20)		mid	m	s	VỪA	2
+accuse	chung	hand	mid(4)	m(3)	m(40)		mid	s	m	VỪA	2
+accuse	so	hand	lo(3)	m(3)	0(0)		mid	l	0	VỪA	2
+ksab	thay	hand	lo(3)	s(2)	m(30)		lo	m	m	NẶNG	3
+ksab	choi	hand	mid(5)	s(2)	s(15)		mid	m	s	VỪA	2
+ksab	tin	hand	mid(4)	s(2)	s(10)		mid	m	s	VỪA	2
+joint	hop	hand	mid(6)	s(2)	0(0)		mid	l	0	VỪA	2
+joint	chu	hand	mid(5)	m(3)	0(0)		mid	l	0	VỪA	2
+huydung	phan	hand	mid(5)	s(2)	m(30)		mid	s	m	VỪA	2
+huydung	canh	hand	lo(3)	s(2)	s(20)		lo	l	s	NẶNG	3
+huydung	meo	hand	mid(6)	s(2)	s(10)		mid	m	s	VỪA	2
+huydung	son	hand	mid(4)	s(2)	s(15)		mid	m	s	VỪA	2
+poison2	lohuong	jscent	lo(2)	s(2)	m(35)	tsv	lo	s	m	NẶNG	3

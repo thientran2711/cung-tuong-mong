@@ -1,1 +1,1 @@
-Hộp chọn (như «Cung nữ bị ức hiếp») luôn hiện đủ các thẻ lựa chọn để bấm, kể cả khi máy chậm.
+Thẻ mời dự khảo hạch tấn phong không còn mất khi tải lại trò chơi giữa chừng: tải lại vẫn thấy thẻ, đúng hạn đang mở.
