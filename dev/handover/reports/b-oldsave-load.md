@@ -47,3 +47,12 @@ oldsave-r1 (old 5e013076) 16/16 · newlife-oldsave FAIL 0 · two-way-oldsave (5e
 - 3211955a + c2ac3711 saves × lc srv big × Fold+iPad on c73c7c5d: running (all ok so far, 60 checks).
 - LIVE moved again to f27e47fe (LC41 unit P picker-dom + LC40 K2: jksize/jkstage UI) → c2ac3711 saves × base lc srv reb big × Fold+iPad on f27e running (all ok so far).
 - Play-stoppers found: **0**. Nothing for LC39 (no save-write fault seen: every reload returned the exact calendar, the 4.8 M save re-saved and reloaded).
+
+## REPORT 6 — FINAL (29/11 10:21Z)
+- LIVE f27e47fe: c2ac3711 saves Fold × base lc srv reb big = 5/5 clean (iPad part stopped when LIVE moved).
+- LIVE c73c7c5d (= b77bc793 game): 3211955a + c2ac3711 saves × lc srv big × Fold + iPad = 12/12 clean.
+- **LIVE fa41179e (newest, ls-remote 10:35Z)**: c2ac3711 saves Fold × base lc ct srv srvold reb big = 7/7 clean; iPad × lc ct srv reb = 4/4 clean; 5e013076 saves iPad × lc ct srv reb = 4/4 clean. FAIL 0.
+- New driver drop «Chọn người theo hầu» (j95s entourage picker, multi-select): real tap on fa41 iPad — tap a name → «Lên đường» unlocks (its «Cần: chưa chọn ai · bấm vào tên người muốn dẫn theo» line says so) → she goes (place vuon, next cards queued); «Đi một mình» and ✕ always open. Driver artifact (it toggled the same name 3×), NOT a play-stopper.
+### TOTAL
+~100 old-save lives: 5 old builds (5e013076 25/11, 4cfcda61 26/11, 772bee4f 27/11, 3211955a 28/11, c2ac3711 28/11) × 11 B states (lãnh cung, cấm túc, giáng, phế, cung nữ, xuất cung road, tú nữ, co-op guest tag, after rebirth, 4.8 M save, base) → 4 successive LIVE builds (c2ac3711, b77bc793/c73c7c5d, f27e47fe, fa41179e), Fold 755×1000 + iPad 1180×820 host mode, offline, 50 buổi real taps + true reload each. **0 play-stoppers** (no load failure, no blank screen, no JS error, no stuck state, no lost progress, no notice that never shows). Nothing for LC39 (no save-write fault). No fix branch needed → no RV. Driver kept on review/b-oldsave-load 675dc409 (test only) for re-checks: `node dev/test/b-oldsave-load.js --old <sha,..> --new <html> --dev fold,ipadAir --cases all --buoi 50` (old html = `git show <sha>:index.html > .tmp/old-<sha>.html`).
+- Seat done; context ~25 % at finish.
