@@ -29,4 +29,4 @@ Audience (yết kiến) has no person-naming card (j41/j77 only «Xin yết ki�
 ## Tests
 - `node dev/test/whisper-tgt.js file://…/dev/index.html <out> 755x1000,1180x820` → ALL PASS both devices (only-known list, stranger never offered, odds words no %, picker + portraits, Thôi pays nothing and returns, pick pays the night once and hits THAT rival, odds lower against a high-Sủng target, NPC same rule, sons picker + son pick, ring on night picture, no page errors).
 - Looked at stills (scratch, not in git): night2 Fold + iPad (4 cards, whisper card painted, odds chip «Tùy duyên»), ring Fold + iPad on the bedchamber picture with real names/portraits.
-- kit-std-scan: see report line below.
+- kit-std-scan (`REPORT_ONLY=1`, full mode incl. sub-tabs, Fold + iPad): FAIL 16 = X06 12 + X08 4, ALL on tab:court (bare «Mong manh» on button.kbtn.kppb + its small line; «Trong cung: Chương 1…» value cut) = the pre-existing items named in dev/test/kit-std-baseline.json (LIVE 0562e15f); 0 findings from this branch; page errors 0.
