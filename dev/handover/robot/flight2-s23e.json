@@ -95,10 +95,28 @@
     "lvl": 2,
     "layer": ".kscn",
     "title": ""
+   },
+   {
+    "at": 10930,
+    "lvl": 2,
+    "layer": ".kscn",
+    "title": ""
+   },
+   {
+    "at": 10959,
+    "lvl": 2,
+    "layer": ".kscn",
+    "title": ""
+   },
+   {
+    "at": 10985,
+    "lvl": 2,
+    "layer": ".kscn",
+    "title": ""
    }
   ],
   "slice": null,
-  "mgBackN": 69,
+  "mgBackN": 101,
   "mgBackQuitN": 0,
   "profileWipe": {
    "dir": "/home/user/oute/profile-flight2-s23e",
@@ -126,7 +144,7 @@
    "b": "fa4c99882edd",
    "t": "2026-11-29T11:36Z"
   },
-  "areaTaps": 3092,
+  "areaTaps": 4250,
   "ident": {
    "name": "Đậu Lạc Yên",
    "org": "Con gái thầy đồ nghèo",
@@ -135,7 +153,7 @@
   },
   "pick": {
    "re": "Ghi tên|Tĩnh dưỡng|Truyền thái y",
-   "n": 58,
+   "n": 82,
    "exitRefused": 0,
    "log": [
     {
@@ -741,51 +759,75 @@
      "others": [
       "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
      ]
+    },
+    {
+     "at": 11046,
+     "buoi": 599,
+     "screen": ".dlg «Tết Đoan ngọ · Lời mời: Thi gói bánh ú»",
+     "label": "Mong manhGhi tên dự thi bếp núcTốnkhôngThànhđêm ấy được thị ",
+     "hit": true,
+     "others": [
+      "VữngGhi tên, bỏ bạc mời thầy kèm trướcTố",
+      "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+     ]
+    },
+    {
+     "at": 11247,
+     "buoi": 611,
+     "screen": ".dlg «Hội Phượng · Lời mời: Thi đàn tỳ bà bên bãi ngựa»",
+     "label": "Mong manhGhi tên dự thi đànTốnkhôngThànhđêm ấy được thị tẩm,",
+     "hit": true,
+     "others": [
+      "Khó lườngGhi tên, bỏ bạc mời thầy kèm tr",
+      "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+     ]
     }
    ]
   },
   "consoleErrN": 167,
   "twoTap": {
-   "hand": 489,
-   "plaque": 8,
-   "chosen": 494,
+   "hand": 700,
+   "plaque": 11,
+   "chosen": 705,
    "liftOnly": 0,
    "chipFail": 0,
    "reLaid": 2,
    "oneTap": 1,
    "noLift": 1,
-   "closeNoFx": 1,
-   "chipNoFx": 1
+   "closeNoFx": 4,
+   "chipNoFx": 4
   },
   "reLaidLog": [
    "1 · .dlg «Thân phận kiếp này» · Vào cung ngayTốnkhôngĐượcvào cung ngay·đ",
    "1 · .dlg «Thân phận kiếp này» · Vào cung ngayTốnkhôngĐượcvào cung ngay·đ"
   ],
-  "skipLayerTaps": 918,
-  "bareCovered": 226,
+  "skipLayerTaps": 1144,
+  "bareCovered": 338,
   "bareCoveredBy": {
    "div.kscn-veil over button.tok.fig.bob": 5,
    "div.kscn-veil over img#mefig.j59sz": 1,
    "top changed div#kveil.kscrv → div#mb.body": 1,
    "moving button.opt.ka.kart": 1,
-   "not on the layer scanned": 200,
+   "not on the layer scanned": 305,
    "div.kscrv-l over button.tok.fig.bob": 2,
-   "top changed div.kscrv-l → div.kbk-cv": 5,
+   "top changed div.kscrv-l → div.kbk-cv": 9,
    "span.ef.n over button.tok.fig.bob": 1,
    "div.kri-t over img#mefig.j59sz.kfxon": 2,
    "div.kri-t over button.k3r.ok": 2,
    "top changed img.kmbox-c.km-loop → img.kmbox-o": 1,
    "div.kne.kne-beat over button.tok.fig.bob": 2,
-   "div.kbk-cv over button.tok.fig.bob": 3
+   "div.kbk-cv over button.tok.fig.bob": 3,
+   "div.kscrv-l over button.tok.fig.j59silt": 1,
+   "top changed div.kscrv-l → div.kne.kne-beat": 2
   },
-  "infoTaps": 337,
+  "infoTaps": 460,
   "noHitScroll": 18,
   "noHitReload": 1,
   "oneTapLog": [
    "1 · Ra Dư đồTốnkhôngĐượcchọn rồi xem kết quả ·  frame changed"
   ],
-  "dlgScroll": 125,
-  "scrolls": 146,
+  "dlgScroll": 157,
+  "scrolls": 179,
   "hallOdds": [
    {
     "buoi": 1,
@@ -795,9 +837,9 @@
     "careful": true
    }
   ],
-  "mgQuickSkipped": 21,
-  "mgReady": 74,
-  "mgMiss": 120,
+  "mgQuickSkipped": 34,
+  "mgReady": 107,
+  "mgMiss": 171,
   "boards": [
    {
     "at": 209,
@@ -1764,350 +1806,460 @@
     "s": 20,
     "res": "10/10 raw 10.00",
     "raw": 10
+   },
+   {
+    "at": 11159,
+    "buoi": 605,
+    "kind": "banh",
+    "layer": "#kg82",
+    "moves": 30,
+    "area": 0,
+    "drags": 4,
+    "holds": 26,
+    "btns": 0,
+    "s": 25,
+    "res": "8/10 raw 8.66",
+    "raw": 8.663875000000697
+   },
+   {
+    "at": 11347,
+    "buoi": 617,
+    "kind": "dan",
+    "layer": "#kg82",
+    "moves": 18,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 21,
+    "res": "6/10 raw 8.80",
+    "raw": 8.8
+   },
+   {
+    "at": 11438,
+    "buoi": 621,
+    "kind": "duho",
+    "layer": "#kg82",
+    "moves": 12,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 22,
+    "res": "6/10 raw 7.25",
+    "raw": 7.250000000000001
+   },
+   {
+    "at": 11940,
+    "buoi": 653,
+    "kind": "mua",
+    "layer": "#kg82",
+    "moves": 29,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 28,
+    "res": "6/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 12106,
+    "buoi": 665,
+    "kind": "hat",
+    "layer": "#kg82",
+    "moves": 38,
+    "area": 0,
+    "drags": 0,
+    "holds": 38,
+    "btns": 0,
+    "s": 22,
+    "res": "3/10 raw 4.68",
+    "raw": 4.67795862511667
+   },
+   {
+    "at": 12308,
+    "buoi": 681,
+    "kind": "mua",
+    "layer": "#kg82",
+    "moves": 29,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 26,
+    "res": "6/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 12539,
+    "buoi": 697,
+    "kind": "hat",
+    "layer": "#kg82",
+    "moves": 41,
+    "area": 0,
+    "drags": 0,
+    "holds": 41,
+    "btns": 0,
+    "s": 22,
+    "res": "4/10 raw 5.12",
+    "raw": 5.121231077195578
+   },
+   {
+    "at": 12603,
+    "buoi": 701,
+    "kind": "doi",
+    "layer": "#kg82",
+    "moves": 11,
+    "area": 0,
+    "drags": 11,
+    "holds": 0,
+    "btns": 0,
+    "s": 15,
+    "res": "10/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 12713,
+    "buoi": 704,
+    "kind": "theu",
+    "layer": "#kg82",
+    "moves": 32,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 23,
+    "res": "10/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 12766,
+    "buoi": 705,
+    "kind": "mua",
+    "layer": "#kg82",
+    "moves": 29,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 25,
+    "res": "6/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 12879,
+    "buoi": 713,
+    "kind": "hat",
+    "layer": "#kg82",
+    "moves": 40,
+    "area": 0,
+    "drags": 0,
+    "holds": 40,
+    "btns": 0,
+    "s": 22,
+    "res": "3/10 raw 4.93",
+    "raw": 4.932809095691745
+   },
+   {
+    "at": 12952,
+    "buoi": 717,
+    "kind": "mua",
+    "layer": "#kg82",
+    "moves": 29,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 27,
+    "res": "6/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 13093,
+    "buoi": 725,
+    "kind": "ban",
+    "layer": "#kg82",
+    "moves": 6,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 18,
+    "res": "7/10 raw 7.50",
+    "raw": 7.5
+   },
+   {
+    "at": 13189,
+    "buoi": 729,
+    "kind": "hat",
+    "layer": "#kg82",
+    "moves": 38,
+    "area": 0,
+    "drags": 0,
+    "holds": 38,
+    "btns": 0,
+    "s": 22,
+    "res": "3/10 raw 4.94",
+    "raw": 4.937370198926208
+   },
+   {
+    "at": 13321,
+    "buoi": 741,
+    "kind": "mua",
+    "layer": "#kg82",
+    "moves": 29,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 26,
+    "res": "6/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 13429,
+    "buoi": 748,
+    "kind": "hoa",
+    "layer": "#kg82",
+    "moves": 60,
+    "area": 0,
+    "drags": 54,
+    "holds": 0,
+    "btns": 3,
+    "s": 36,
+    "res": "10/10 raw 9.94",
+    "raw": 9.94187939369055
+   },
+   {
+    "at": 13615,
+    "buoi": 761,
+    "kind": "tho",
+    "layer": "#kg82",
+    "moves": 10,
+    "area": 0,
+    "drags": 10,
+    "holds": 0,
+    "btns": 0,
+    "s": 21,
+    "res": "9/10 raw 9.36",
+    "raw": 9.355062281627083
+   },
+   {
+    "at": 13774,
+    "buoi": 769,
+    "kind": "hat",
+    "layer": "#kg82",
+    "moves": 40,
+    "area": 0,
+    "drags": 0,
+    "holds": 40,
+    "btns": 0,
+    "s": 22,
+    "res": "5/10 raw 5.26",
+    "raw": 5.25843404519418
+   },
+   {
+    "at": 13822,
+    "buoi": 771,
+    "kind": "tho",
+    "layer": "#kg82",
+    "moves": 10,
+    "area": 0,
+    "drags": 10,
+    "holds": 0,
+    "btns": 0,
+    "s": 21,
+    "res": "8/10 raw 8.30",
+    "raw": 8.298057989011625
+   },
+   {
+    "at": 13886,
+    "buoi": 773,
+    "kind": "hat",
+    "layer": "#kg82",
+    "moves": 42,
+    "area": 0,
+    "drags": 0,
+    "holds": 42,
+    "btns": 0,
+    "s": 22,
+    "res": "4/10 raw 5.71",
+    "raw": 5.708428337133352
+   },
+   {
+    "at": 13973,
+    "buoi": 777,
+    "kind": "hat",
+    "layer": "#kg82",
+    "moves": 39,
+    "area": 0,
+    "drags": 0,
+    "holds": 39,
+    "btns": 0,
+    "s": 22,
+    "res": "3/10 raw 4.75",
+    "raw": 4.745303069803998
+   },
+   {
+    "at": 14114,
+    "buoi": 785,
+    "kind": "mua",
+    "layer": "#kg82",
+    "moves": 29,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 26,
+    "res": "6/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 14198,
+    "buoi": 789,
+    "kind": "hat",
+    "layer": "#kg82",
+    "moves": 35,
+    "area": 0,
+    "drags": 0,
+    "holds": 35,
+    "btns": 0,
+    "s": 22,
+    "res": "3/10 raw 4.16",
+    "raw": 4.158466338655922
+   },
+   {
+    "at": 14385,
+    "buoi": 797,
+    "kind": "mua",
+    "layer": "#kg82",
+    "moves": 29,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 27,
+    "res": "6/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 14480,
+    "buoi": 801,
+    "kind": "mua",
+    "layer": "#kg82",
+    "moves": 29,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 27,
+    "res": "6/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 14733,
+    "buoi": 813,
+    "kind": "hat",
+    "layer": "#kg82",
+    "moves": 38,
+    "area": 0,
+    "drags": 0,
+    "holds": 38,
+    "btns": 0,
+    "s": 22,
+    "res": "4/10 raw 4.66",
+    "raw": 4.657567865367772
+   },
+   {
+    "at": 14894,
+    "buoi": 824,
+    "kind": "doi",
+    "layer": "#kg82",
+    "moves": 11,
+    "area": 0,
+    "drags": 11,
+    "holds": 0,
+    "btns": 0,
+    "s": 15,
+    "res": "10/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 15015,
+    "buoi": 829,
+    "kind": "hat",
+    "layer": "#kg82",
+    "moves": 39,
+    "area": 0,
+    "drags": 0,
+    "holds": 39,
+    "btns": 0,
+    "s": 22,
+    "res": "5/10 raw 5.30",
+    "raw": 5.295693942076736
+   },
+   {
+    "at": 15136,
+    "buoi": 833,
+    "kind": "ve",
+    "layer": "#kg82",
+    "moves": 53,
+    "area": 0,
+    "drags": 16,
+    "holds": 16,
+    "btns": 5,
+    "s": 33,
+    "res": "8/10 raw 7.03",
+    "raw": 7.02913255456138
+   },
+   {
+    "at": 15251,
+    "buoi": 840,
+    "kind": "kim",
+    "layer": "#kg82",
+    "moves": 16,
+    "area": 0,
+    "drags": 12,
+    "holds": 0,
+    "btns": 4,
+    "s": 16,
+    "res": "8/10 raw 8.44",
+    "raw": 8.444444444444445
+   },
+   {
+    "at": 15376,
+    "buoi": 848,
+    "kind": "doden",
+    "layer": "#kg82",
+    "moves": 11,
+    "area": 0,
+    "drags": 0,
+    "holds": 0,
+    "btns": 0,
+    "s": 4,
+    "res": "10/10 raw 10.00",
+    "raw": 10
+   },
+   {
+    "at": 15606,
+    "buoi": 861,
+    "kind": "hat",
+    "layer": "#kg82",
+    "moves": 37,
+    "area": 0,
+    "drags": 0,
+    "holds": 37,
+    "btns": 0,
+    "s": 22,
+    "res": "3/10 raw 4.86",
+    "raw": 4.864402947008192
    }
   ],
-  "boardN": 69,
-  "mgPeekTaps": 2022,
-  "boardTaps": 2022,
+  "boardN": 101,
+  "mgPeekTaps": 2961,
+  "boardTaps": 2961,
   "mgBackWhy": [
-   {
-    "at": 3875,
-    "buoi": 189,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 3944,
-    "buoi": 193,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 4281,
-    "buoi": 216,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại",
-     "✕",
-     "✕"
-    ]
-   },
-   {
-    "at": 4726,
-    "buoi": 245,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 4812,
-    "buoi": 248,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại",
-     "✕",
-     "✕"
-    ]
-   },
-   {
-    "at": 4853,
-    "buoi": 249,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 4921,
-    "buoi": 253,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 5085,
-    "buoi": 261,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 5469,
-    "buoi": 264,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại",
-     "✕",
-     "✕"
-    ]
-   },
-   {
-    "at": 5594,
-    "buoi": 269,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại",
-     "✕",
-     "✕"
-    ]
-   },
-   {
-    "at": 5740,
-    "buoi": 277,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 5833,
-    "buoi": 281,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 5903,
-    "buoi": 285,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 6077,
-    "buoi": 297,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 6151,
-    "buoi": 301,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 6274,
-    "buoi": 309,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 6460,
-    "buoi": 321,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 6508,
-    "buoi": 325,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 6745,
-    "buoi": 345,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 7073,
-    "buoi": 365,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại",
-     "✕",
-     "✕"
-    ]
-   },
-   {
-    "at": 7236,
-    "buoi": 373,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 7566,
-    "buoi": 393,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 7716,
-    "buoi": 401,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại",
-     "✕",
-     "✕"
-    ]
-   },
-   {
-    "at": 7799,
-    "buoi": 405,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 7875,
-    "buoi": 409,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 8045,
-    "buoi": 421,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 8332,
-    "buoi": 437,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 8664,
-    "buoi": 461,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại",
-     "✕",
-     "✕"
-    ]
-   },
-   {
-    "at": 8780,
-    "buoi": 469,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
-   {
-    "at": 9051,
-    "buoi": 483,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại",
-     "✕",
-     "✕"
-    ]
-   },
-   {
-    "at": 9099,
-    "buoi": 485,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại",
-     "✕",
-     "✕"
-    ]
-   },
-   {
-    "at": 9288,
-    "buoi": 497,
-    "ph": "result",
-    "res": true,
-    "long": false,
-    "btns": [
-     "Quay lại"
-    ]
-   },
    {
     "at": 9513,
     "buoi": 509,
@@ -2199,6 +2351,351 @@
      "✕",
      "✕"
     ]
+   },
+   {
+    "at": 11175,
+    "buoi": 605,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 11363,
+    "buoi": 617,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 11438,
+    "buoi": 621,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 11940,
+    "buoi": 653,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 12106,
+    "buoi": 665,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 12308,
+    "buoi": 681,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 12539,
+    "buoi": 697,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 12619,
+    "buoi": 701,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 12729,
+    "buoi": 704,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 12766,
+    "buoi": 705,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 12879,
+    "buoi": 713,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 12952,
+    "buoi": 717,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 13111,
+    "buoi": 725,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 13189,
+    "buoi": 729,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 13321,
+    "buoi": 741,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 13438,
+    "buoi": 748,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 13631,
+    "buoi": 761,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 13774,
+    "buoi": 769,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 13832,
+    "buoi": 771,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 13886,
+    "buoi": 773,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 13973,
+    "buoi": 777,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 14114,
+    "buoi": 785,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 14198,
+    "buoi": 789,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 14385,
+    "buoi": 797,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 14480,
+    "buoi": 801,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 14733,
+    "buoi": 813,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 14912,
+    "buoi": 824,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 15015,
+    "buoi": 829,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
+   },
+   {
+    "at": 15152,
+    "buoi": 833,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 15262,
+    "buoi": 840,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 15394,
+    "buoi": 848,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "at": 15606,
+    "buoi": 861,
+    "ph": "result",
+    "res": true,
+    "long": false,
+    "btns": [
+     "Quay lại"
+    ]
    }
   ],
   "bareBlocked": 2,
@@ -2216,27 +2713,57 @@
     "top0": "div.kmshelf"
    }
   ],
-  "dlgClose": 298,
-  "kfocVisits": 9,
-  "skipCoverTaps": 28,
+  "dlgClose": 444,
+  "kfocVisits": 15,
+  "skipCoverTaps": 42,
   "skipTaps": 73,
-  "deadEndUnstick": 12,
-  "kipScroll": 16,
-  "offSkip": 15,
+  "deadEndUnstick": 15,
+  "kipScroll": 24,
+  "offSkip": 32,
   "offSkipLog": [
    "80 · .kfoc «» · Thêm cung nữ · Tốn Bạc 20",
    "80 · .kfoc «» · Thêm thái giám · Tốn Bạc 20",
    "80 · .kfoc «» · Chọn làm cung nữ thân cận · Tốn Bạc 30",
-   "277 · .kfoc «» · Cài người vào cung khác · Mong manh · Tố"
+   "277 · .kfoc «» · Cài người vào cung khác · Mong manh · Tố",
+   "802 · .kfoc «» · Trò chuyện với cung nữ · Tốn 1 khắc"
   ],
-  "nocloseRetract": 139,
-  "stallForce": 9,
+  "nocloseRetract": 184,
+  "stallForce": 12,
   "closeNoFxLog": [
-   "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 574021:945900401→574021:945900401 screen .kfoc «»"
+   "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 574021:945900401→574021:945900401 screen .kfoc «»",
+   "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 718332:-1167445740→718332:-1167445740 screen .kfoc «»",
+   "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 764997:-121975896→764997:-121975896 screen .kfoc «»",
+   "Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ · S 775758:138671846→775758:138671846 screen .kfoc «»"
   ],
-  "closeOwnLayer": 1
+  "closeOwnLayer": 1,
+  "kipLoopBan": 1,
+  "taps": 7324
  },
- "life": null,
+ "life": {
+  "id": "Xuất gia",
+  "type": "end",
+  "fate": "Xuất gia làm ni cô",
+  "death": false,
+  "age": 25,
+  "year": 7,
+  "rank": 2,
+  "card": [],
+  "duringArea": false,
+  "lastTaps": [
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»",
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»",
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Lật thẻThấp»",
+   ".dlg «Lật thẻ: Thấp» «Lui»",
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»",
+   ".kmov «Chuẩn bị thị tẩm»",
+   "GONE Chuẩn bị thị tẩm",
+   ".dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngCó cơTốnkhôngThànhdựa vào »",
+   ".kmov «Chuẩn bị thị tẩm»",
+   "GONE Chuẩn bị thị tẩm",
+   ".dlg «Kính sự phòng báo tin» «Cáo bệnhTốnkhôngĐượcSức ++, nghỉ trọn một đêm cho »",
+   ".dlg «Kính sự phòng báo tin» «Cáo bệnhTốnkhôngĐượcSức ++, nghỉ trọn mộ › ✓»"
+  ]
+ },
  "exitPick": null,
  "bugs": [
   {
@@ -2395,7 +2922,7 @@
    "k": "game|item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
    "type": "game",
    "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
-   "n": 2,
+   "n": 3,
    "at": 1703,
    "screen": ".kscn"
   },
@@ -2573,9 +3100,98 @@
    "k": "game|two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ»: «Chọn» tapped for real, the lift stays (does nothing)",
    "type": "game",
    "msg": "two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ»: «Chọn» tapped for real, the lift stays (does nothing)",
-   "n": 1,
+   "n": 4,
    "at": 8176,
    "screen": ".kfoc «»"
+  },
+  {
+   "k": "harness|picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Chuẩn bị thị tẩm») → tapped «Y phục»",
+   "type": "harness",
+   "msg": "picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Chuẩn bị thị tẩm») → tapped «Y phục»",
+   "n": 2,
+   "at": 10930,
+   "S": {
+    "dead": false,
+    "y": 5,
+    "t": 50,
+    "w": 1,
+    "b": 0,
+    "age": 23,
+    "rank": 2,
+    "name": "Đậu Lạc Yên",
+    "org": "Con gái thầy đồ nghèo",
+    "kend": "",
+    "fate": ""
+   },
+   "screen": ".kscn «»",
+   "kinds": {
+    "noclose": 16
+   },
+   "buttons": [
+    "Lui",
+    "Tất cả",
+    "Trâm cài",
+    "Y phục",
+    "Trang sức",
+    "Hoa điền",
+    "Quay trái",
+    "Quay phải"
+   ]
+  },
+  {
+   "k": "harness|picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Chuẩn bị thị tẩm») → tapped «Quay trái»",
+   "type": "harness",
+   "msg": "picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Chuẩn bị thị tẩm») → tapped «Quay trái»",
+   "n": 1,
+   "at": 10985,
+   "S": {
+    "dead": false,
+    "y": 5,
+    "t": 50,
+    "w": 1,
+    "b": 0,
+    "age": 23,
+    "rank": 2,
+    "name": "Đậu Lạc Yên",
+    "org": "Con gái thầy đồ nghèo",
+    "kend": "",
+    "fate": ""
+   },
+   "screen": ".kscn «»",
+   "kinds": {
+    "noclose": 16
+   },
+   "buttons": [
+    "Lui",
+    "Tất cả",
+    "Trâm cài",
+    "Y phục",
+    "Trang sức",
+    "Hoa điền",
+    "Quay trái",
+    "Quay phải"
+   ]
+  },
+  {
+   "k": "game|item pick grid «» re-opened 3× by «Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
+   "type": "game",
+   "msg": "item pick grid «» re-opened 3× by «Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
+   "n": 1,
+   "at": 12160,
+   "screen": ".kscn",
+   "S": {
+    "dead": false,
+    "y": 5,
+    "t": 56,
+    "w": 2,
+    "b": 1,
+    "age": 23,
+    "rank": 2,
+    "name": "Đậu Lạc Yên",
+    "org": "Con gái thầy đồ nghèo",
+    "kend": "",
+    "fate": ""
+   }
   }
  ],
  "dead": [],
@@ -2667,1627 +3283,1680 @@
    "key": "hclh-save-v2-1",
    "stored": "4.46.2.0",
    "err": 0
+  },
+  {
+   "buoi": 600,
+   "year": 5,
+   "chars": 188538,
+   "key": "hclh-save-v2-1",
+   "stored": "5.50.2.2",
+   "err": 0
+  },
+  {
+   "buoi": 650,
+   "year": 5,
+   "chars": 202136,
+   "key": "hclh-save-v2-1",
+   "stored": "5.55.0.0",
+   "err": 0
+  },
+  {
+   "buoi": 700,
+   "year": 6,
+   "chars": 208566,
+   "key": "hclh-save-v2-1",
+   "stored": "6.59.0.2",
+   "err": 0
+  },
+  {
+   "buoi": 750,
+   "year": 6,
+   "chars": 222504,
+   "key": "hclh-save-v2-1",
+   "stored": "6.63.1.0",
+   "err": 0
+  },
+  {
+   "buoi": 800,
+   "year": 6,
+   "chars": 229764,
+   "key": "hclh-save-v2-1",
+   "stored": "6.67.1.2",
+   "err": 0
+  },
+  {
+   "buoi": 850,
+   "year": 7,
+   "chars": 235973,
+   "key": "hclh-save-v2-1",
+   "stored": "7.71.2.0",
+   "err": 0
   }
  ],
- "buoi": 593,
- "steps": 7115,
+ "buoi": 865,
+ "steps": 9907,
  "status": [
   "STATUS flight2-s23e · buổi 177 · year 2 · rank 1 · bugs 4 · stuck 0 · dead buttons 0",
   "STATUS flight2-s23e · buổi 373 · year 3 · rank 1 · bugs 9 · stuck 0 · dead buttons 0",
-  "STATUS flight2-s23e · buổi 593 · year 5 · rank 2 · bugs 10 · stuck 0 · dead buttons 0"
+  "STATUS flight2-s23e · buổi 593 · year 5 · rank 2 · bugs 10 · stuck 0 · dead buttons 0",
+  "STATUS flight2-s23e · buổi 801 · year 6 · rank 2 · bugs 13 · stuck 0 · dead buttons 0"
  ],
- "_loopAt": 1795964321285,
+ "_loopAt": 1795969171757,
  "_bootFirst": 1,
- "_scr": "page «Ngọc Thanh các · Ở đây còn 1 người.»",
- "_snapAt": 1795964263231,
+ "_scr": ".dlg «Thanh đăng cổ Phật»",
+ "_snapAt": 1795969109566,
  "trace": [
   [
-   10194,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10195,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10195,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10195,
-   ".kbk «Tổng lược» «Lui»"
-  ],
-  [
-   10197,
-   ".dlg «Đêm Giao thừa · Lễ» «Cúng dường bạc dầu đènTốnBạc 15ĐượcĐức ++, thiện c»"
-  ],
-  [
-   10198,
-   ".dlg «Đêm Giao thừa · Lễ» «Cúng dường bạc dầu đènTốnBạc 15ĐượcĐức + › ✓»"
-  ],
-  [
-   10203,
-   ".dlg «Tết Nguyên đán · Lời mời: Thi cắt hoa giấy ngày Nh» «Mong manhGhi tên dự thi khéo tayTốnkhôngThànhđêm ấ»"
-  ],
-  [
-   10204,
-   ".dlg «Tết Nguyên đán · Lời mời: Thi cắt hoa giấy ngày Nh» «Mong manhGhi tên dự thi khéo tayTốnkhông › ✓»"
-  ],
-  [
-   10209,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10211,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Bạc3165Sức100/100»"
-  ],
-  [
-   10212,
-   ".dlg «Bạc» «Lui»"
-  ],
-  [
-   10215,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10218,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10220,
-   "AREA 378,538"
-  ],
-  [
-   10220,
-   "SKIP TAP .kscn «» tap"
-  ],
-  [
-   10221,
-   "AREA 378,538"
-  ],
-  [
-   10221,
-   "SKIP TAP .kscn «» tap"
-  ],
-  [
-   10222,
-   "AREA 378,538"
-  ],
-  [
-   10222,
-   "SKIP TAP .kscn «» tap"
-  ],
-  [
-   10223,
-   "AREA 378,538"
-  ],
-  [
-   10223,
-   "SKIP TAP .kscn «» tap"
-  ],
-  [
-   10224,
-   "AREA 378,538"
-  ],
-  [
-   10225,
-   "SKIP TAP .kscn «» tap"
-  ],
-  [
-   10227,
-   ".dlg «Đêm Giao thừa · Chuyện bên lề hội» «Cười theo rồi nói lại đúng chữTốnDanh 6ĐượcHoàng h»"
-  ],
-  [
-   10228,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10230,
+   14931,
    "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
   ],
   [
-   10231,
-   ".dlg «Kỳ nguyệt sự» «Báo đúng ngàyTốnkhôngĐượcsổ ghi đúng, không ai bắt»"
-  ],
-  [
-   10233,
-   ".dlg «Kỳ nguyệt sự» «Báo đúng ngàyTốnkhôngĐượcsổ ghi đúng, kh › ✓»"
-  ],
-  [
-   10235,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10240,
-   ".dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngKhó lườngTốnkhôngThànhdựa »"
-  ],
-  [
-   10241,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10243,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10243,
-   ".dlg «Kính sự phòng báo tin» «Cáo bệnhTốnkhôngĐượcSức ++, nghỉ trọn một đêm cho »"
-  ],
-  [
-   10244,
-   ".dlg «Kính sự phòng báo tin» «Cáo bệnhTốnkhôngĐượcSức ++, nghỉ trọn mộ › ✓»"
-  ],
-  [
-   10253,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10254,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10254,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10254,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10255,
-   ".kbk «Tổng lược» «Lui»"
-  ],
-  [
-   10257,
+   14933,
    ".dlg «Tin trong cung buổi này» «Lui»"
   ],
   [
-   10259,
-   ".dlg «Tin trong cung · tổng kết tháng» «Lui»"
-  ],
-  [
-   10261,
-   "#kmrew «Nhận»"
-  ],
-  [
-   10265,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sắc85Tài66Tâm cơ28Đức4Danh36Sủng39»"
-  ],
-  [
-   10266,
-   ".dlg «Sắc» «Lui»"
-  ],
-  [
-   10269,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10271,
-   ".dlg «Bổng lộc tháng chạp» «Chu toàn lễ nghĩaTốnBạc 10ĐượcDanh +, giữ thể diện»"
-  ],
-  [
-   10272,
-   ".dlg «Bổng lộc tháng chạp» «Chu toàn lễ nghĩaTốnBạc 10ĐượcDanh +, gi › ✓»"
-  ],
-  [
-   10277,
-   ".dlg «Lễ tấn phong Quý nhân Tiêu Thu Đồng» «Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà»"
-  ],
-  [
-   10278,
-   ".dlg «Lễ tấn phong Quý nhân Tiêu Thu Đồng» «Gửi quà mừngTốnmón quà 1Đượcthiện cảm th › ✓»"
-  ],
-  [
-   10280,
-   ".dlg «Quà mừng» «Lui»"
-  ],
-  [
-   10282,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10283,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10285,
-   ".dlg «Sang mùa mới» «Lui»"
-  ],
-  [
-   10287,
-   ".dlg «Tết Nguyên đán · Thi cắt hoa giấy ngày Nhân nhật» «Vào thi (tự chơi phần thi)TốnSức 6Đượcđêm ấy được »"
-  ],
-  [
-   10288,
-   ".dlg «Tết Nguyên đán · Thi cắt hoa giấy ngày Nhân nhật» «Vào thi (tự chơi phần thi)TốnSức 6Đượcđê › ✓»"
-  ],
-  [
-   10290,
-   "#kg82 «Sẵn sàngtừ lúc này mới tính giờ»"
-  ],
-  [
-   10297,
-   "BOARD BTN #crkok"
-  ],
-  [
-   10304,
-   "BOARD BTN #crkok"
-  ],
-  [
-   10309,
-   "BOARD BTN #crkok"
-  ],
-  [
-   10312,
-   "BOARD kim 19 moves 10/10 raw 10.00"
-  ],
-  [
-   10314,
-   ".kpod «Tiếp»"
-  ],
-  [
-   10315,
-   "#kg82 «»"
-  ],
-  [
-   10317,
-   ".dlg «Tâm trạng · Thường tại Yến Trình Tố Trân» «Lui»"
-  ],
-  [
-   10319,
-   "#kg82 «»"
-  ],
-  [
-   10320,
-   ".dlg «Tâm trạng · Thường tại Yến Trình Tố Trân» «Lui»"
-  ],
-  [
-   10322,
-   "#kg82 «»"
-  ],
-  [
-   10323,
-   ".dlg «Tâm trạng · Thường tại Yến Trình Tố Trân» «Lui»"
-  ],
-  [
-   10325,
-   "#kg82 «»"
-  ],
-  [
-   10327,
-   ".dlg «Tâm trạng · Thường tại Yến Trình Tố Trân» «Lui»"
-  ],
-  [
-   10329,
-   "#kg82 «Quay lại»"
-  ],
-  [
-   10332,
-   "#kmrew «Nhận»"
-  ],
-  [
-   10335,
-   "AREA 378,500"
-  ],
-  [
-   10335,
-   "SKIP TAP #kmrew «» tap"
-  ],
-  [
-   10336,
-   "#kmrew «Nhận»"
-  ],
-  [
-   10339,
-   ".kmov «Nhận»"
-  ],
-  [
-   10342,
-   "GONE Nhận"
-  ],
-  [
-   10343,
-   "#kmrew «Nhận»"
-  ],
-  [
-   10345,
-   ".dlg «Kính sự phòng báo tin» «Lui»"
-  ],
-  [
-   10348,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10350,
-   ".dlg «Yến tiệc đầu xuân» «Bỏ thiTốnkhôngĐượckhôngGợi ýkhông được mất gì!»"
-  ],
-  [
-   10351,
-   ".dlg «Yến tiệc đầu xuân» «Bỏ thiTốnkhôngĐượckhôngGợi ýkhông được m › ✓»"
-  ],
-  [
-   10353,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10354,
+   14935,
    "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
   ],
   [
-   10357,
+   14937,
    ".dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước ThiTốnSức 5ThànhSủng ++Gợi ýSủng»"
   ],
   [
-   10358,
+   14938,
    ".dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước ThiTốnSức 5ThànhSủng + › ✓»"
   ],
   [
-   10361,
-   ".dlg «Đêm thị tẩm» «Hầu chuyệnRất vữngTốnkhôngThànhđêm vui, Sủng +++Bạ»"
+   14939,
+   ".dlg «Đêm thị tẩm» «Hầu chuyệnCó cơTốnkhôngThànhđêm vui, Sủng +++Bạiđê»"
   ],
   [
-   10362,
+   14940,
    ".dlg «Đêm thị tẩm» «Rất vữngXin ân cho gia đìnhTốnkhôngThànhDanh ++, B»"
   ],
   [
-   10363,
+   14941,
    ".dlg «Đêm thị tẩm» «Rất vữngXin ân cho gia đìnhTốnkhôngThành › ✓»"
   ],
   [
-   10367,
+   14942,
    "AREA 378,500"
   ],
   [
-   10367,
+   14942,
    "SKIP TAP .kne «» tap"
   ],
   [
-   10367,
-   ".kne «Nhận»"
-  ],
-  [
-   10373,
-   "SKIP TAP #kdaytc «» no free point"
-  ],
-  [
-   10374,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10374,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10375,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10375,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10375,
-   ".kbk «Tổng lược» «Lui»"
-  ],
-  [
-   10380,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10382,
-   ".dlg «Tết Nguyên tiêu · Đặt cược» «Không cược, chỉ xemTốnkhôngĐượckhôngGợi ýkhông đượ»"
-  ],
-  [
-   10383,
-   ".dlg «Tết Nguyên tiêu · Đặt cược» «Không cược, chỉ xemTốnkhôngĐượckhôngGợi  › ✓»"
-  ],
-  [
-   10386,
-   ".dlg «Kính sự phòng ghi sổ» «Tiếp tụcTốnkhôngĐượckhông đổi gì thêmGợi ýkhông đổ»"
-  ],
-  [
-   10387,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10388,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10391,
-   ".dlg «Áo trái mùa» «Lui»"
-  ],
-  [
-   10393,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Ân tình (đêm)60»"
-  ],
-  [
-   10395,
-   ".dlg «Ân tình (đêm)» «Lui»"
-  ],
-  [
-   10397,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10399,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Tai mắt0»"
-  ],
-  [
-   10401,
-   ".dlg «Tai mắt» «Lui»"
-  ],
-  [
-   10403,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
-  ],
-  [
-   10405,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10409,
-   "GONE Chuẩn bị thị tẩm"
-  ],
-  [
-   10411,
-   ".dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngCó cơTốnkhôngThànhdựa vào »"
-  ],
-  [
-   10416,
-   ".dlg «Kính sự phòng» «Lui»"
-  ],
-  [
-   10421,
-   "AREA 378,500"
-  ],
-  [
-   10421,
-   "SKIP TAP #kdaytc «» tap"
-  ],
-  [
-   10422,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10422,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10423,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10423,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10423,
-   ".kbk «Tổng lược» «Lui»"
-  ],
-  [
-   10425,
-   ".dlg «Tin trong cung buổi này» «Lui»"
-  ],
-  [
-   10429,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Hoàng tự»"
-  ],
-  [
-   10430,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10432,
-   ".dlg «Tỉnh thân» «Nhận quà nhà gửi vàoTốnkhôngĐượcBạc ++»"
-  ],
-  [
-   10432,
-   ".dlg «Tỉnh thân» «Nhận quà nhà gửi vàoTốnkhôngĐượcBạc ++ › ✓»"
-  ],
-  [
-   10433,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10435,
-   ".dlg «Áo trái mùa» «Lui»"
-  ],
-  [
-   10438,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10439,
-   "page «Ngọc Thanh các · Không gặp ai.» «Tài nghệ»"
-  ],
-  [
-   10440,
-   "page «Ngọc Thanh các · Không gặp ai.» «Sang buổi»"
-  ],
-  [
-   10442,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «3Chí tôn»"
-  ],
-  [
-   10443,
-   ".kscn «‹»"
-  ],
-  [
-   10443,
-   ".kscn «‹»"
-  ],
-  [
-   10443,
-   ".kscn «‹»"
-  ],
-  [
-   10443,
-   ".kscn «‹»"
-  ],
-  [
-   10444,
-   ".kscn «›»"
-  ],
-  [
-   10444,
-   ".kscn «›»"
-  ],
-  [
-   10444,
-   ".kscn «›»"
-  ],
-  [
-   10444,
-   ".kscn «›»"
-  ],
-  [
-   10445,
-   ".kscn «Lui»"
-  ],
-  [
-   10446,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
-  ],
-  [
-   10448,
-   ".dlg «Kỳ nguyệt sự» «Báo sớm, nói đã sạch kỳTốnkhôngĐượcthẻ bài vẫn trê»"
-  ],
-  [
-   10449,
-   ".dlg «Kỳ nguyệt sự» «Báo sớm, nói đã sạch kỳTốnkhôngĐượcthẻ b › ✓»"
-  ],
-  [
-   10449,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10450,
-   ".dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngCó cơTốnkhôngThànhdựa vào »"
-  ],
-  [
-   10453,
-   ".dlg «Kính sự phòng» «Lui»"
-  ],
-  [
-   10454,
-   "AREA 378,500"
-  ],
-  [
-   10454,
-   "SKIP TAP #kdaytc «» tap"
-  ],
-  [
-   10455,
-   "AREA 378,500"
-  ],
-  [
-   10455,
-   "SKIP TAP .kne «» tap"
-  ],
-  [
-   10457,
-   "#dawn «Tiếp theo»"
-  ],
-  [
-   10458,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10458,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10458,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10458,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10459,
-   ".kbk «Tổng lược» «Lui»"
-  ],
-  [
-   10460,
-   ".dlg «Tin trong cung buổi này» «Lui»"
-  ],
-  [
-   10462,
-   ".dlg «Tin trong cung · tổng kết tháng» «Lui»"
-  ],
-  [
-   10463,
-   "#kmrew «Nhận»"
-  ],
-  [
-   10467,
-   "page «Ngọc Thanh các · Ở đây còn 2 người.» «Cung nữ thân tín tam đẳngNhan Lan Tâm»"
-  ],
-  [
-   10467,
-   ".kfoc «Đi lại 0/1»"
-  ],
-  [
-   10468,
-   ".kfoc «Đi lại 0/1»"
-  ],
-  [
-   10468,
-   ".kfoc «Giao thiệp 3/5»"
-  ],
-  [
-   10468,
-   ".kfoc «Lui»"
-  ],
-  [
-   10470,
-   "page «Ngọc Thanh các · Ở đây còn 2 người.» «Sang buổi»"
-  ],
-  [
-   10472,
-   ".dlg «Bổng lộc tháng giêng» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−Gợi ýBạc +;»"
-  ],
-  [
-   10472,
-   ".dlg «Bổng lộc tháng giêng» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−G › ✓»"
-  ],
-  [
-   10475,
-   ".dlg «Lễ tấn phong Quý nhân Yến Trình Tố Trân» «Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà»"
-  ],
-  [
-   10475,
-   ".dlg «Lễ tấn phong Quý nhân Yến Trình Tố Trân» «Gửi quà mừngTốnmón quà 1Đượcthiện cảm th › ✓»"
-  ],
-  [
-   10476,
-   ".dlg «Quà mừng» «Lui»"
-  ],
-  [
-   10478,
-   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10481,
-   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Sang buổi»"
-  ],
-  [
-   10484,
-   ".dlg «Thỉnh bình an mạch» «Lui»"
-  ],
-  [
-   10486,
-   ".dlg «Tuyển tú» «Lui»"
-  ],
-  [
-   10488,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Bạc3590Sức100/100»"
-  ],
-  [
-   10489,
-   ".dlg «Bạc» «Lui»"
-  ],
-  [
-   10492,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10494,
-   ".dlg «Tỉnh thân» «Lui»"
-  ],
-  [
-   10496,
-   ".dlg «Áo trái mùa» «Lui»"
-  ],
-  [
-   10499,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Bạc3590Sức100/100»"
-  ],
-  [
-   10500,
-   ".dlg «Bạc» «Lui»"
-  ],
-  [
-   10502,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
-  ],
-  [
-   10504,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10508,
-   ".dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngTùy duyênTốnkhôngThànhdựa »"
-  ],
-  [
-   10510,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10511,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10512,
-   ".dlg «Kính sự phòng báo tin» «Tiến cử Cung nữ thân tín tam đẳng Nhan Lan Tâm hầu»"
-  ],
-  [
-   10513,
-   ".dlg «Kính sự phòng báo tin» «Tiến cử Cung nữ thân tín tam đẳng Nhan L › ✓»"
-  ],
-  [
-   10517,
-   "AREA 378,500"
-  ],
-  [
-   10517,
-   "SKIP TAP .kne «» tap"
-  ],
-  [
-   10518,
-   "#dawn «Tiếp theo»"
-  ],
-  [
-   10518,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10519,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10519,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10519,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10520,
-   ".kbk «Tổng lược» «Lui»"
-  ],
-  [
-   10521,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Tài nghệ»"
-  ],
-  [
-   10522,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10523,
-   ".dlg «Áo trái mùa» «Lui»"
-  ],
-  [
-   10525,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10527,
-   ".dlg «Một ánh mắt» «Giữ bài thơ, đáp lạiTốnkhôngĐượctình ý ++Mấtbài th»"
-  ],
-  [
-   10527,
-   ".dlg «Một ánh mắt» «Giữ bài thơ, đáp lạiTốnkhôngĐượctình ý + › ✓»"
-  ],
-  [
-   10529,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10531,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10532,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «hoa đào bay dưới trăng»"
-  ],
-  [
-   10535,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
-  ],
-  [
-   10537,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10541,
-   ".dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngTùy duyênTốnkhôngThànhdựa »"
-  ],
-  [
-   10542,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10543,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10544,
-   ".dlg «Kính sự phòng báo tin» «Tắm gội chờ giáTốnkhôngĐượcđược thị tẩm, gần Hoàng»"
-  ],
-  [
-   10545,
-   ".dlg «Kính sự phòng báo tin» «Tắm gội chờ giáTốnkhôngĐượcđược thị tẩm, › ✓»"
-  ],
-  [
-   10546,
-   ".dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước ThiTốnSức 5ThànhSủng ++Gợi ýSủng»"
-  ],
-  [
-   10547,
-   ".dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước ThiTốnSức 5ThànhSủng + › ✓»"
-  ],
-  [
-   10549,
-   ".dlg «Đêm thị tẩm» «Hầu chuyệnRất vữngTốnkhôngThànhđêm vui, Sủng +++Bạ»"
-  ],
-  [
-   10551,
-   ".dlg «Đêm thị tẩm» «Rất vữngThì thầm nói xấu Quý nhân Thạch Thẩm Tuyết»"
-  ],
-  [
-   10551,
-   ".dlg «Đêm thị tẩm» «Rất vữngThì thầm nói xấu Quý nhân Thạch  › ✓»"
-  ],
-  [
-   10554,
-   "AREA 378,500"
-  ],
-  [
-   10554,
-   "SKIP TAP .kne «» tap"
-  ],
-  [
-   10555,
+   14943,
    ".kne «Tiếp tục»"
   ],
   [
-   10558,
-   "SKIP TAP #kdaytc «» no free point"
-  ],
-  [
-   10559,
+   14947,
    ".kbk «Tổng lược» «Trang sau»"
   ],
   [
-   10559,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10560,
+   14947,
    ".kbk «Tổng lược» «Trang trước»"
   ],
   [
-   10560,
+   14948,
    ".kbk «Tổng lược» «Trang sau»"
   ],
   [
-   10560,
+   14948,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   14948,
    ".kbk «Tổng lược» «Lui»"
   ],
   [
-   10562,
-   ".dlg «Tiết Thanh minh · Lời mời: Thi thơ “Thanh minh vũ”» «Rất vữngGhi tên dự thi thơTốnkhôngThànhđêm ấy được»"
-  ],
-  [
-   10563,
-   ".dlg «Tiết Thanh minh · Lời mời: Thi thơ “Thanh minh vũ”» «Rất vữngGhi tên dự thi thơTốnkhôngThànhđ › ✓»"
-  ],
-  [
-   10567,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Tai mắt0»"
-  ],
-  [
-   10569,
-   ".dlg «Tai mắt» «Lui»"
-  ],
-  [
-   10571,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10574,
-   ".dlg «Thánh thượng ban thưởng» «Lui»"
-  ],
-  [
-   10576,
-   ".dlg «Kính sự phòng ghi sổ» «Tiếp tụcTốnkhôngĐượckhông đổi gì thêmGợi ýkhông đổ»"
-  ],
-  [
-   10577,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10579,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10581,
-   ".dlg «Áo trái mùa» «Lui»"
-  ],
-  [
-   10583,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Ân tình (đêm)69»"
-  ],
-  [
-   10584,
-   ".dlg «Ân tình (đêm)» «Lui»"
-  ],
-  [
-   10586,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10588,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Bạc3590Sức100/100»"
-  ],
-  [
-   10590,
-   ".dlg «Bạc» «Lui»"
-  ],
-  [
-   10592,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
-  ],
-  [
-   10594,
-   ".dlg «Kỳ nguyệt sự» «Giấu, không báoTốnkhôngĐượcthẻ bài vẫn trên khay; »"
-  ],
-  [
-   10595,
-   ".dlg «Kỳ nguyệt sự» «Giấu, không báoTốnkhôngĐượcthẻ bài vẫn t › ✓»"
-  ],
-  [
-   10598,
-   ".kmov «Ta biết rồi»"
-  ],
-  [
-   10602,
-   ".dlg «Kính sự phòng» «Tùy duyênTranh sủngTốnkhôngThànhdựa vào ân sủng; t»"
-  ],
-  [
-   10602,
-   ".dlg «Kính sự phòng» «Tùy duyênTranh sủngTốnkhôngThànhdựa vào  › ✓»"
-  ],
-  [
-   10604,
-   "#kg82 «Sẵn sàngtừ lúc này mới tính giờ»"
-  ],
-  [
-   10626,
-   "BOARD hat 39 moves 3/10 raw 4.60"
-  ],
-  [
-   10627,
-   "#kg82 «Quay lại»"
-  ],
-  [
-   10628,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10631,
-   "GONE Chuẩn bị thị tẩm"
-  ],
-  [
-   10632,
-   ".dlg «Kính sự phòng báo tin» «Tắm gội chờ giáTốnkhôngĐượcchuẩn bị thị tẩmGợi ých»"
-  ],
-  [
-   10633,
-   ".dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước ThiTốnSức 5ThànhSủng ++Gợi ýSủng»"
-  ],
-  [
-   10634,
-   ".dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước ThiTốnSức 5ThànhSủng + › ✓»"
-  ],
-  [
-   10637,
-   ".dlg «Đêm thị tẩm» «Hầu chuyệnRất vữngTốnkhôngThànhđêm vui, Sủng +++Bạ»"
-  ],
-  [
-   10638,
-   ".dlg «Đêm thị tẩm» «Rất vữngThì thầm nói xấu Quý nhân Thạch Thẩm Tuyết»"
-  ],
-  [
-   10639,
-   ".dlg «Đêm thị tẩm» «Rất vữngThì thầm nói xấu Quý nhân Thạch  › ✓»"
-  ],
-  [
-   10642,
-   "AREA 378,500"
-  ],
-  [
-   10642,
-   "SKIP TAP .kne «» tap"
-  ],
-  [
-   10643,
-   ".kne «Nhận»"
-  ],
-  [
-   10649,
-   "AREA 378,500"
-  ],
-  [
-   10649,
-   "SKIP TAP #kdaytc «» tap"
-  ],
-  [
-   10650,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10650,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10650,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10651,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10651,
-   ".kbk «Tổng lược» «Lui»"
-  ],
-  [
-   10653,
+   14950,
    ".dlg «Tin trong cung buổi này» «Lui»"
   ],
   [
-   10655,
-   ".dlg «Tin trong cung · tổng kết tháng» «Lui»"
+   14952,
+   ".dlg «Lễ Lạp bát · Lời mời: Thi vẽ tranh Phật» «Mong manhGhi tên dự thi vẽTốnkhôngThànhđêm ấy được»"
   ],
   [
-   10657,
-   "#kmrew «Nhận»"
+   14952,
+   ".dlg «Lễ Lạp bát · Lời mời: Thi vẽ tranh Phật» «Mong manhGhi tên dự thi vẽTốnkhôngThànhđ › ✓»"
   ],
   [
-   10661,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Hậu cung»"
-  ],
-  [
-   10661,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10663,
-   ".dlg «Bổng lộc tháng hai» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−Gợi ýBạc +;»"
-  ],
-  [
-   10663,
-   ".dlg «Bổng lộc tháng hai» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−G › ✓»"
-  ],
-  [
-   10666,
-   ".dlg «Thỉnh bình an mạch» «Lui»"
-  ],
-  [
-   10668,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Mệnh truyện»"
-  ],
-  [
-   10670,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10672,
-   "AREA 378,538"
-  ],
-  [
-   10672,
-   "SKIP TAP .kscn «» tap"
-  ],
-  [
-   10673,
-   "AREA 378,538"
-  ],
-  [
-   10673,
-   "SKIP TAP .kscn «» tap"
-  ],
-  [
-   10674,
-   "AREA 378,538"
-  ],
-  [
-   10674,
-   "SKIP TAP .kscn «» tap"
-  ],
-  [
-   10675,
-   "AREA 378,538"
-  ],
-  [
-   10675,
-   "SKIP TAP .kscn «» tap"
-  ],
-  [
-   10676,
-   "AREA 378,538"
-  ],
-  [
-   10676,
-   "SKIP TAP .kscn «» tap"
-  ],
-  [
-   10679,
-   ".dlg «Tiết Thanh minh · Chuyện bên lề hội» «Lần ra ai vào bếp lúc đêm, không dùng bạcTốnSức 10»"
-  ],
-  [
-   10684,
-   ".dlg «Kính sự phòng ghi sổ» «Tiếp tụcTốnkhôngĐượckhông đổi gì thêmGợi ýkhông đổ»"
-  ],
-  [
-   10686,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
-  ],
-  [
-   10688,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10690,
-   ".dlg «Áo trái mùa» «Lui»"
-  ],
-  [
-   10693,
-   ".dlg «Lời nhận xét» «Lui»"
-  ],
-  [
-   10695,
-   ".dlg «Tiết Thanh minh · Thi thơ “Thanh minh vũ”» «Vào thi (tự chơi phần thi)TốnSức 6Đượcđêm ấy được »"
-  ],
-  [
-   10696,
-   ".dlg «Tiết Thanh minh · Thi thơ “Thanh minh vũ”» «Vào thi (tự chơi phần thi)TốnSức 6Đượcđê › ✓»"
-  ],
-  [
-   10697,
-   "#kg82 «Sẵn sàngtừ lúc này mới tính giờ»"
-  ],
-  [
-   10718,
-   "BOARD tho 10 moves 10/10 raw 10.00"
-  ],
-  [
-   10719,
-   ".kpod «Tiếp»"
-  ],
-  [
-   10721,
-   "#kg82 «»"
-  ],
-  [
-   10722,
-   ".dlg «Tâm trạng · Quý nhân Chung Ngưng Hoa» «Lui»"
-  ],
-  [
-   10724,
-   "#kg82 «»"
-  ],
-  [
-   10726,
-   ".dlg «Tâm trạng · Quý nhân Chung Ngưng Hoa» «Lui»"
-  ],
-  [
-   10727,
-   "#kg82 «»"
-  ],
-  [
-   10729,
-   ".dlg «Tâm trạng · Đáp ứng Cao Nhan Lan Tâm» «Lui»"
-  ],
-  [
-   10731,
-   "#kg82 «»"
-  ],
-  [
-   10732,
-   ".dlg «Tâm trạng · Quý nhân Chung Ngưng Hoa» «Lui»"
-  ],
-  [
-   10734,
-   "#kg82 «Quay lại»"
-  ],
-  [
-   10736,
-   "#kmrew «Nhận»"
-  ],
-  [
-   10738,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
-  ],
-  [
-   10743,
-   "AREA 378,500"
-  ],
-  [
-   10743,
-   "SKIP TAP #kdaytc «» tap"
-  ],
-  [
-   10744,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10744,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10744,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10744,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10745,
-   ".kbk «Tổng lược» «Lui»"
-  ],
-  [
-   10747,
-   ".dlg «Tin trong cung buổi này» «Lui»"
-  ],
-  [
-   10751,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Tư trang»"
-  ],
-  [
-   10752,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10754,
-   ".dlg «Áo trái mùa» «Lui»"
-  ],
-  [
-   10756,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Hậu cung»"
-  ],
-  [
-   10756,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10758,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xét phẩmthiếu 4»"
-  ],
-  [
-   10758,
-   ".dlg «Xét phẩm cuối tháng · Tần» «Lui»"
-  ],
-  [
-   10760,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10762,
+   14955,
    "page «Ngọc Thanh các · Ở đây còn 1 người.» «Hoàng tự»"
   ],
   [
-   10762,
+   14957,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   14959,
+   ".dlg «Việc khó xử» «Mua chuộc Cung Chính tiTốnBạc 60Đượcchuyện chìm xu»"
+  ],
+  [
+   14959,
+   ".dlg «Việc khó xử» «Mua chuộc Cung Chính tiTốnBạc 60Đượcchuy › ✓»"
+  ],
+  [
+   14960,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   14962,
+   ".dlg «Kính sự phòng ghi sổ» «Tiếp tụcTốnkhôngĐượckhông đổi gì thêmGợi ýkhông đổ»"
+  ],
+  [
+   14964,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   14965,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   14968,
+   ".dlg «Tiếng xấu» «Lui»"
+  ],
+  [
+   14970,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sắc85Tài66Tâm cơ30Đức0Danh38Sủng36»"
+  ],
+  [
+   14971,
+   ".dlg «Sắc» «Lui»"
+  ],
+  [
+   14973,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   14975,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «1Cung nhân»"
+  ],
+  [
+   14977,
+   ".kscn «Lui»"
+  ],
+  [
+   14979,
    "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
   ],
   [
-   10764,
+   14981,
+   ".dlg «Kỳ nguyệt sự» «Báo sớm, nói đã sạch kỳTốnkhôngĐượcthẻ bài vẫn trê»"
+  ],
+  [
+   14983,
+   ".dlg «Kỳ nguyệt sự» «Báo sớm, nói đã sạch kỳTốnkhôngĐượcthẻ b › ✓»"
+  ],
+  [
+   14985,
+   ".kmov «Ta biết rồi»"
+  ],
+  [
+   14990,
+   "GONE Ta biết rồi"
+  ],
+  [
+   14991,
+   ".dlg «Kính sự phòng» «HiểmTranh sủngTốnkhôngThànhdựa vào ân sủng; tài ng»"
+  ],
+  [
+   14992,
+   ".dlg «Kính sự phòng» «HiểmTranh sủngTốnkhôngThànhdựa vào ân sủ › ✓»"
+  ],
+  [
+   14993,
+   "#kg82 «Sẵn sàngtừ lúc này mới tính giờ»"
+  ],
+  [
+   15015,
+   "BOARD hat 39 moves 5/10 raw 5.30"
+  ],
+  [
+   15017,
+   "#kg82 «Quay lại»"
+  ],
+  [
+   15019,
    ".kmov «Chuẩn bị thị tẩm»"
   ],
   [
-   10765,
-   ".dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngTùy duyênTốnkhôngThànhdựa »"
-  ],
-  [
-   10765,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10766,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10766,
-   ".dlg «Kính sự phòng báo tin» «Cáo bệnhTốnkhôngĐượcSức ++, nghỉ trọn một đêm cho »"
-  ],
-  [
-   10766,
-   ".dlg «Kính sự phòng báo tin» «Cáo bệnhTốnkhôngĐượcSức ++, nghỉ trọn mộ › ✓»"
-  ],
-  [
-   10768,
-   "AREA 378,500"
-  ],
-  [
-   10768,
-   "SKIP TAP #kdaytc «» tap"
-  ],
-  [
-   10769,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10769,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10769,
-   ".kbk «Tổng lược» «Trang sau»"
-  ],
-  [
-   10769,
-   ".kbk «Tổng lược» «Trang trước»"
-  ],
-  [
-   10770,
-   ".kbk «Tổng lược» «Lui»"
-  ],
-  [
-   10773,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Tâm trạngBình thản-9Sắc phong8/21 tuần»"
-  ],
-  [
-   10774,
-   ".dlg «Tâm trạng · Ta» «Lui»"
-  ],
-  [
-   10775,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10777,
-   ".dlg «Áo trái mùa» «Lui»"
-  ],
-  [
-   10779,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Tâm trạngBình thản-9Sắc phong8/21 tuần»"
-  ],
-  [
-   10779,
-   ".dlg «Tâm trạng · Ta» «Lui»"
-  ],
-  [
-   10781,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10783,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Có thaiRất thấp»"
-  ],
-  [
-   10783,
-   ".dlg «Có thai: Rất thấp» «Lui»"
-  ],
-  [
-   10785,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10786,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «mưa phùn»"
-  ],
-  [
-   10789,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
-  ],
-  [
-   10791,
-   ".dlg «Kỳ nguyệt sự» «Giấu, không báoTốnkhôngĐượcthẻ bài vẫn trên khay; »"
-  ],
-  [
-   10791,
-   ".dlg «Kỳ nguyệt sự» «Giấu, không báoTốnkhôngĐượcthẻ bài vẫn t › ✓»"
-  ],
-  [
-   10792,
-   ".kmov «Chuẩn bị thị tẩm»"
-  ],
-  [
-   10794,
+   15021,
    "GONE Chuẩn bị thị tẩm"
   ],
   [
-   10795,
-   ".dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngTùy duyênTốnkhôngThànhdựa »"
+   15023,
+   ".dlg «Kính sự phòng báo tin» «Tắm gội chờ giáTốnkhôngĐượcchuẩn bị thị tẩmGợi ých»"
   ],
   [
-   10795,
-   ".kmov «Chuẩn bị thị tẩm»"
+   15024,
+   ".dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước ThiTốnSức 5ThànhSủng ++Gợi ýSủng»"
   ],
   [
-   10795,
-   ".kmov «Chuẩn bị thị tẩm»"
+   15025,
+   ".dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước ThiTốnSức 5ThànhSủng + › ✓»"
   ],
   [
-   10798,
-   ".dlg «Kính sự phòng báo tin» «Tiến cử Cung nữ thân tín tam đẳng Tề Thư Nhi hầu t»"
+   15028,
+   ".dlg «Đêm thị tẩm» «Hầu chuyệnCó cơTốnkhôngThànhđêm vui, Sủng +++Bạiđê»"
   ],
   [
-   10798,
-   ".dlg «Kính sự phòng báo tin» «Tiến cử Cung nữ thân tín tam đẳng Tề Thư › ✓»"
+   15030,
+   ".dlg «Đêm thị tẩm» «Rất vữngXin ân cho gia đìnhTốnkhôngThànhDanh ++, B»"
   ],
   [
-   10800,
+   15031,
+   ".dlg «Đêm thị tẩm» «Rất vữngXin ân cho gia đìnhTốnkhôngThành › ✓»"
+  ],
+  [
+   15034,
    "AREA 378,500"
   ],
   [
-   10800,
-   "SKIP TAP #kdaytc «» tap"
-  ],
-  [
-   10801,
-   "AREA 378,500"
-  ],
-  [
-   10801,
+   15034,
    "SKIP TAP .kne «» tap"
   ],
   [
-   10802,
-   "#dawn «Tiếp theo»"
+   15035,
+   ".kne «Tiếp tục»"
   ],
   [
-   10803,
+   15044,
+   "AREA 378,500"
+  ],
+  [
+   15044,
+   "SKIP TAP #kdaytc «» tap"
+  ],
+  [
+   15045,
    ".kbk «Tổng lược» «Trang sau»"
   ],
   [
-   10803,
+   15045,
    ".kbk «Tổng lược» «Trang sau»"
   ],
   [
-   10804,
+   15045,
    ".kbk «Tổng lược» «Trang trước»"
   ],
   [
-   10804,
+   15046,
    ".kbk «Tổng lược» «Trang trước»"
   ],
   [
-   10804,
+   15046,
    ".kbk «Tổng lược» «Lui»"
   ],
   [
-   10806,
+   15048,
    ".dlg «Tin trong cung buổi này» «Lui»"
   ],
   [
-   10807,
+   15050,
    ".dlg «Tin trong cung · tổng kết tháng» «Lui»"
   ],
   [
-   10809,
+   15053,
    "#kmrew «Nhận»"
   ],
   [
-   10813,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Hậu cung»"
+   15054,
+   "#kmrew «Nhận»"
   ],
   [
-   10813,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+   15058,
+   "page «Ngọc Thanh các · Không gặp ai.» «tuyết dày»"
   ],
   [
-   10815,
-   ".dlg «Bổng lộc tháng ba» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−Gợi ýBạc +;»"
-  ],
-  [
-   10816,
-   ".dlg «Bổng lộc tháng ba» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−G › ✓»"
-  ],
-  [
-   10818,
-   ".dlg «Chương 4 sắp hết hạn» «Lui»"
-  ],
-  [
-   10820,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Có thaiRất thấp»"
-  ],
-  [
-   10820,
-   ".dlg «Có thai: Rất thấp» «Lui»"
-  ],
-  [
-   10822,
-   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
-  ],
-  [
-   10824,
-   ".dlg «Thỉnh bình an mạch» «Lui»"
-  ],
-  [
-   10825,
-   ".dlg «Bị lấy trộm» «Lui»"
-  ],
-  [
-   10827,
+   15062,
    "page «Ngọc Thanh các · Không gặp ai.» «Sang buổi»"
   ],
   [
-   10829,
-   ".dlg «Lời cảnh báo» «Ghi nhớ, cứ như thườngTốnkhôngĐượcSức ++Kèmkẻ muốn»"
+   15064,
+   ".dlg «Bổng lộc tháng mười một» «Chu toàn lễ nghĩaTốnBạc 10ĐượcDanh +, giữ thể diện»"
   ],
   [
-   10829,
-   ".dlg «Lời cảnh báo» «Ghi nhớ, cứ như thườngTốnkhôngĐượcSức ++ › ✓»"
+   15066,
+   ".dlg «Bổng lộc tháng mười một» «Chu toàn lễ nghĩaTốnBạc 10ĐượcDanh +, gi › ✓»"
   ],
   [
-   10830,
+   15072,
+   ".dlg «Thỉnh bình an mạch» «Lui»"
+  ],
+  [
+   15073,
+   "page «Ngọc Thanh các · Ở đây còn 2 người.» «Sắc85Tài66Tâm cơ30Đức0Danh42Sủng39»"
+  ],
+  [
+   15075,
+   ".dlg «Sắc» «Lui»"
+  ],
+  [
+   15078,
+   "page «Ngọc Thanh các · Ở đây còn 2 người.» «Sang buổi»"
+  ],
+  [
+   15080,
+   ".dlg «Yến tiệc đầu xuân · Lời mời» «Mong manhGhi tên dâng múa (theo Vũ, Sắc)TốnkhôngTh»"
+  ],
+  [
+   15081,
+   ".dlg «Yến tiệc đầu xuân · Lời mời» «Mong manhGhi tên dâng múa (theo Vũ, Sắc) › ✓»"
+  ],
+  [
+   15084,
    "AREA 378,538"
   ],
   [
-   10830,
+   15084,
    "SKIP TAP .kscn «» tap"
   ],
   [
-   10831,
+   15085,
    "AREA 378,538"
   ],
   [
-   10831,
+   15085,
    "SKIP TAP .kscn «» tap"
   ],
   [
-   10832,
+   15086,
    "AREA 378,538"
   ],
   [
-   10832,
+   15086,
    "SKIP TAP .kscn «» tap"
   ],
   [
-   10833,
+   15087,
    "AREA 378,538"
   ],
   [
-   10833,
+   15087,
    "SKIP TAP .kscn «» tap"
   ],
   [
-   10834,
+   15088,
    "AREA 378,538"
   ],
   [
-   10834,
+   15088,
    "SKIP TAP .kscn «» tap"
   ],
   [
-   10836,
-   ".dlg «Nhật thực, sao chổi» «Thắp hương cùng cầu bình anTốnSức 10ĐượcĐức ++»"
+   15091,
+   ".dlg «Lễ Lạp bát · Chuyện bên lề hội» «Từ chối, mời Thái hậu tự tới nếmTốnĐức 3ĐượcTâm cơ»"
   ],
   [
-   10837,
+   15093,
    "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   15095,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15098,
+   ".dlg «Kính sự phòng ghi sổ» «Tiếp tụcTốnkhôngĐượckhông đổi gì thêmGợi ýkhông đổ»"
+  ],
+  [
+   15099,
+   ".dlg «Lễ Lạp bát · Thi vẽ tranh Phật» «Vào thi (tự chơi phần thi)TốnSức 6Đượcđêm ấy được »"
+  ],
+  [
+   15100,
+   ".dlg «Lễ Lạp bát · Thi vẽ tranh Phật» «Vào thi (tự chơi phần thi)TốnSức 6Đượcđê › ✓»"
+  ],
+  [
+   15103,
+   "#kg82 «Sẵn sàngtừ lúc này mới tính giờ»"
+  ],
+  [
+   15107,
+   "BOARD BTN #k91vdone"
+  ],
+  [
+   15117,
+   "BOARD BTN #k91vdone"
+  ],
+  [
+   15118,
+   "BOARD BTN #k91vdone"
+  ],
+  [
+   15128,
+   "BOARD BTN #k91vdone"
+  ],
+  [
+   15129,
+   "BOARD BTN #k91vdone"
+  ],
+  [
+   15136,
+   "BOARD ve 53 moves 8/10 raw 7.03"
+  ],
+  [
+   15138,
+   ".kpod «Tiếp»"
+  ],
+  [
+   15139,
+   "#kg82 «»"
+  ],
+  [
+   15141,
+   ".dlg «Tâm trạng · Đáp ứng Mộ Dung Lục Quế Nhi» «Lui»"
+  ],
+  [
+   15143,
+   "#kg82 «»"
+  ],
+  [
+   15144,
+   ".dlg «Tâm trạng · Đáp ứng Mộ Dung Lục Quế Nhi» «Lui»"
+  ],
+  [
+   15146,
+   "#kg82 «»"
+  ],
+  [
+   15147,
+   ".dlg «Tâm trạng · Đáp ứng Mộ Dung Lục Quế Nhi» «Lui»"
+  ],
+  [
+   15149,
+   "#kg82 «»"
+  ],
+  [
+   15150,
+   ".dlg «Tâm trạng · Đáp ứng Mộ Dung Lục Quế Nhi» «Lui»"
+  ],
+  [
+   15153,
+   "#kg82 «Quay lại»"
+  ],
+  [
+   15155,
+   "#kmrew «Nhận»"
+  ],
+  [
+   15156,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «1Chí tôn»"
+  ],
+  [
+   15158,
+   ".kscn «Lui»"
+  ],
+  [
+   15160,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
+  ],
+  [
+   15165,
+   "AREA 378,500"
+  ],
+  [
+   15165,
+   "SKIP TAP .kne «» tap"
+  ],
+  [
+   15166,
+   "#dawn «Tiếp theo»"
+  ],
+  [
+   15166,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15167,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   15167,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15167,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   15167,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   15170,
+   ".dlg «Tin trong cung buổi này» «Lui»"
+  ],
+  [
+   15174,
+   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Lịch tháng»"
+  ],
+  [
+   15175,
+   ".dlg «Lịch tháng» «Lễ Lạp bát»"
+  ],
+  [
+   15178,
+   ".dlg «Lịch tháng» «mồng 3»"
+  ],
+  [
+   15178,
+   ".dlg «Lịch tháng» «ngày 16»"
+  ],
+  [
+   15178,
+   ".dlg «Lịch tháng» «Ghi vào sổ»"
+  ],
+  [
+   15179,
+   ".dlg «Lịch tháng» «Lui»"
+  ],
+  [
+   15182,
+   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Sang buổi»"
+  ],
+  [
+   15184,
+   ".dlg «Đêm Giao thừa · Lời mời: Thi kết túi lì xì» «Mong manhGhi tên dự thi khéo tayTốnkhôngThànhđêm ấ»"
+  ],
+  [
+   15185,
+   ".dlg «Đêm Giao thừa · Lời mời: Thi kết túi lì xì» «Mong manhGhi tên dự thi khéo tayTốnkhông › ✓»"
+  ],
+  [
+   15188,
+   ".dlg «Điềm báo» «Lui»"
+  ],
+  [
+   15190,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   15192,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15195,
+   ".dlg «Sắp tới: Yến tiệc đầu xuân» «Lui»"
+  ],
+  [
+   15197,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Chọn chính mình»"
+  ],
+  [
+   15198,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15201,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Hành sự»"
+  ],
+  [
+   15202,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
+  ],
+  [
+   15203,
+   ".kmov «Chuẩn bị thị tẩm»"
+  ],
+  [
+   15205,
+   ".dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngKhó lườngTốnkhôngThànhdựa »"
+  ],
+  [
+   15206,
+   ".kmov «Chuẩn bị thị tẩm»"
+  ],
+  [
+   15206,
+   ".kmov «Chuẩn bị thị tẩm»"
+  ],
+  [
+   15210,
+   ".dlg «Kính sự phòng báo tin» «Tiến cử Cung nữ thân tín tam đẳng Điền Kỳ Nhi hầu »"
+  ],
+  [
+   15210,
+   ".dlg «Kính sự phòng báo tin» «Tiến cử Cung nữ thân tín tam đẳng Điền K › ✓»"
+  ],
+  [
+   15215,
+   "AREA 378,500"
+  ],
+  [
+   15215,
+   "SKIP TAP .kne «» tap"
+  ],
+  [
+   15216,
+   "#dawn «Tiếp theo»"
+  ],
+  [
+   15216,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15216,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   15217,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15217,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15217,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   15219,
+   ".dlg «Tin trong cung buổi này» «Lui»"
+  ],
+  [
+   15220,
+   ".dlg «Tết Nguyên đán · Lời mời: Thi thơ chúc xuân» «Rất vữngGhi tên dự thi thơTốnkhôngThànhđêm ấy được»"
+  ],
+  [
+   15221,
+   ".dlg «Tết Nguyên đán · Lời mời: Thi thơ chúc xuân» «Rất vữngGhi tên dự thi thơTốnkhôngThànhđ › ✓»"
+  ],
+  [
+   15224,
+   "page «Ngọc Thanh các · Ở đây còn 2 người.» «Tai mắt0»"
+  ],
+  [
+   15224,
+   ".dlg «Tai mắt» «Lui»"
+  ],
+  [
+   15226,
+   "page «Ngọc Thanh các · Ở đây còn 2 người.» «Sang buổi»"
+  ],
+  [
+   15228,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Quẻ Thượng (Con cái)»"
+  ],
+  [
+   15229,
+   ".dlg «Quẻ Thượng · Con cái» «Gieo lạiTốnBạc 10·1 khắcĐượckhông»"
+  ],
+  [
+   15230,
+   ".dlg «Gieo lại quẻ» «Lui»"
+  ],
+  [
+   15232,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15234,
+   ".dlg «Đêm Giao thừa · Thi kết túi lì xì» «Vào thi (tự chơi phần thi)TốnSức 6Đượcđêm ấy được »"
+  ],
+  [
+   15234,
+   ".dlg «Đêm Giao thừa · Thi kết túi lì xì» «Vào thi (tự chơi phần thi)TốnSức 6Đượcđê › ✓»"
+  ],
+  [
+   15235,
+   "#kg82 «Sẵn sàngtừ lúc này mới tính giờ»"
+  ],
+  [
+   15239,
+   "BOARD BTN #crkok"
+  ],
+  [
+   15239,
+   "BOARD BTN #crkok"
+  ],
+  [
+   15244,
+   "BOARD BTN #crkok"
+  ],
+  [
+   15248,
+   "BOARD BTN #crkok"
+  ],
+  [
+   15251,
+   "BOARD kim 16 moves 8/10 raw 8.44"
+  ],
+  [
+   15252,
+   ".kpod «Tiếp»"
+  ],
+  [
+   15253,
+   "#kg82 «»"
+  ],
+  [
+   15254,
+   ".dlg «Tâm trạng · Đáp ứng Chung Vu Tố Cầm» «Lui»"
+  ],
+  [
+   15255,
+   "#kg82 «»"
+  ],
+  [
+   15256,
+   ".dlg «Tâm trạng · Đáp ứng Chung Vu Tố Cầm» «Lui»"
+  ],
+  [
+   15258,
+   "#kg82 «»"
+  ],
+  [
+   15258,
+   ".dlg «Tâm trạng · Thường tại Thượng Quan Vân La» «Lui»"
+  ],
+  [
+   15260,
+   "#kg82 «»"
+  ],
+  [
+   15260,
+   ".dlg «Tâm trạng · Đáp ứng Chung Vu Tố Cầm» «Lui»"
+  ],
+  [
+   15262,
+   "#kg82 «Quay lại»"
+  ],
+  [
+   15263,
+   "#kmrew «Nhận»"
+  ],
+  [
+   15265,
+   ".kmov «Nhận»"
+  ],
+  [
+   15265,
+   ".kmov «Nhận»"
+  ],
+  [
+   15266,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Mệnh truyện»"
+  ],
+  [
+   15269,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15271,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sắc85Tài66Tâm cơ31Đức0Danh43Sủng40»"
+  ],
+  [
+   15272,
+   ".dlg «Sắc» «Lui»"
+  ],
+  [
+   15274,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
+  ],
+  [
+   15280,
+   "AREA 378,500"
+  ],
+  [
+   15280,
+   "SKIP TAP #kdaytc «» tap"
+  ],
+  [
+   15281,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15282,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   15282,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15282,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   15283,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   15285,
+   ".dlg «Tin trong cung buổi này» «Lui»"
+  ],
+  [
+   15288,
+   ".dlg «Tin trong cung · tổng kết tháng» «Lui»"
+  ],
+  [
+   15290,
+   "#kmrew «Nhận»"
+  ],
+  [
+   15292,
+   "#kmrew «Nhận»"
+  ],
+  [
+   15296,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Tâm trạngBình thản-4Sắc phong:tạm hoãn»"
+  ],
+  [
+   15298,
+   ".dlg «Tâm trạng · Ta» «Lui»"
+  ],
+  [
+   15302,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15304,
+   ".dlg «Bổng lộc tháng chạp» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−Gợi ýBạc +;»"
+  ],
+  [
+   15305,
+   ".dlg «Bổng lộc tháng chạp» «Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−G › ✓»"
+  ],
+  [
+   15310,
+   ".dlg «Thỉnh bình an mạch» «Lui»"
+  ],
+  [
+   15314,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15316,
+   ".dlg «Tết Nguyên tiêu · Lời mời: Thi thắp đèn theo mẫu c» «Có cơGhi tên dự thi thắp đènTốnkhôngThànhđêm ấy đư»"
+  ],
+  [
+   15318,
+   ".dlg «Tết Nguyên tiêu · Lời mời: Thi thắp đèn theo mẫu c» «Có cơGhi tên dự thi thắp đènTốnkhôngThàn › ✓»"
+  ],
+  [
+   15320,
+   ".dlg «Cống phẩm» «Khiêm nhường xin gửi Ngự thú viênTốnkhôngĐượcHoàng»"
+  ],
+  [
+   15321,
+   ".dlg «Cống phẩm» «Khiêm nhường xin gửi Ngự thú viênTốnkhôn › ✓»"
+  ],
+  [
+   15323,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   15325,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15328,
+   ".dlg «Sang mùa mới» «Lui»"
+  ],
+  [
+   15329,
+   ".dlg «Tết Nguyên đán · Thi thơ chúc xuân» «Bỏ thiTốnkhôngĐượckhông»"
+  ],
+  [
+   15331,
+   ".dlg «Tết Nguyên đán · Thi thơ chúc xuân» «Bỏ thiTốnkhôngĐượckhông › ✓»"
+  ],
+  [
+   15333,
+   ".dlg «Tết Nguyên đán · Hội thi thơ: kết quả» «Lui»"
+  ],
+  [
+   15335,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Lật thẻThấp»"
+  ],
+  [
+   15337,
+   ".dlg «Lật thẻ: Thấp» «Lui»"
+  ],
+  [
+   15339,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
+  ],
+  [
+   15345,
+   "AREA 378,500"
+  ],
+  [
+   15345,
+   "SKIP TAP #kdaytc «» tap"
+  ],
+  [
+   15345,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15346,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   15346,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15346,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   15347,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   15349,
+   ".dlg «Tin trong cung buổi này» «Lui»"
+  ],
+  [
+   15351,
+   ".dlg «Yến tiệc đầu xuân» «Bỏ thiTốnkhôngĐượckhôngGợi ýkhông được mất gì!»"
+  ],
+  [
+   15352,
+   ".dlg «Yến tiệc đầu xuân» «Bỏ thiTốnkhôngĐượckhôngGợi ýkhông được m › ✓»"
+  ],
+  [
+   15357,
+   "page «Ngọc Thanh các · Không gặp ai.» «Sang buổi»"
+  ],
+  [
+   15359,
+   ".dlg «Áo trái mùa» «Lui»"
+  ],
+  [
+   15361,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «1Cung nhân»"
+  ],
+  [
+   15363,
+   ".kscn «Lui»"
+  ],
+  [
+   15366,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15368,
+   ".dlg «Tết Nguyên tiêu · Thi thắp đèn theo mẫu của Hoàng » «Vào thi (tự chơi phần thi)TốnSức 6Đượcđêm ấy được »"
+  ],
+  [
+   15370,
+   ".dlg «Tết Nguyên tiêu · Thi thắp đèn theo mẫu của Hoàng » «Vào thi (tự chơi phần thi)TốnSức 6Đượcđê › ✓»"
+  ],
+  [
+   15372,
+   "#kg82 «Sẵn sàngtừ lúc này mới tính giờ»"
+  ],
+  [
+   15376,
+   "BOARD doden 11 moves 10/10 raw 10.00"
+  ],
+  [
+   15377,
+   ".kpod «Tiếp»"
+  ],
+  [
+   15380,
+   "#kg82 «»"
+  ],
+  [
+   15381,
+   ".dlg «Tâm trạng · Đáp ứng Mộ Dung Quách Ngân Hạnh» «Lui»"
+  ],
+  [
+   15383,
+   "#kg82 «»"
+  ],
+  [
+   15385,
+   ".dlg «Tâm trạng · Đáp ứng Hứa Điền Kỳ Nhi» «Lui»"
+  ],
+  [
+   15388,
+   "#kg82 «»"
+  ],
+  [
+   15389,
+   ".dlg «Tâm trạng · Đáp ứng Hứa Điền Kỳ Nhi» «Lui»"
+  ],
+  [
+   15391,
+   "#kg82 «»"
+  ],
+  [
+   15393,
+   ".dlg «Tâm trạng · Đáp ứng Hứa Điền Kỳ Nhi» «Lui»"
+  ],
+  [
+   15395,
+   "#kg82 «Quay lại»"
+  ],
+  [
+   15397,
+   "#kmrew «Nhận»"
+  ],
+  [
+   15400,
+   ".kmov «Nhận»"
+  ],
+  [
+   15403,
+   "GONE Nhận"
+  ],
+  [
+   15404,
+   "#kmrew «Nhận»"
+  ],
+  [
+   15407,
+   ".dlg «Danh hiệu mới» «Đeo ngayTốnkhôngĐượckhôngGhi chúchọn một: Thêm Tâm»"
+  ],
+  [
+   15409,
+   ".dlg «Đeo «Tuệ nhãn»» «Tài nghệ hội thiTốnkhôngĐượcHội thi: thêm 1 phần t»"
+  ],
+  [
+   15411,
+   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   15412,
+   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Sang buổi»"
+  ],
+  [
+   15414,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Buổi tối, còn 4 khắc»"
+  ],
+  [
+   15416,
+   ".dlg «tối · còn» «Lui»"
+  ],
+  [
+   15418,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
+  ],
+  [
+   15423,
+   "AREA 378,500"
+  ],
+  [
+   15423,
+   "SKIP TAP #kdaytc «» tap"
+  ],
+  [
+   15424,
+   "#dawn «Tiếp theo»"
+  ],
+  [
+   15426,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15426,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   15426,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15426,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15427,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   15429,
+   ".dlg «Tin trong cung buổi này» «Lui»"
+  ],
+  [
+   15433,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sắc85Tài66Tâm cơ32Đức0Danh41Sủng39»"
+  ],
+  [
+   15435,
+   ".dlg «Sắc» «Lui»"
+  ],
+  [
+   15438,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15441,
+   ".dlg «Điềm báo» «Lui»"
+  ],
+  [
+   15443,
+   ".dlg «Tỉnh thân» «Tùy duyênNhờ cha nói giúp trước triềuTốnkhôngThành»"
+  ],
+  [
+   15444,
+   ".dlg «Tỉnh thân» «Tùy duyênNhờ cha nói giúp trước triềuTốn › ✓»"
+  ],
+  [
+   15445,
+   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   15447,
+   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Sang buổi»"
+  ],
+  [
+   15449,
+   "AREA 378,538"
+  ],
+  [
+   15449,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   15450,
+   "AREA 378,538"
+  ],
+  [
+   15450,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   15451,
+   "AREA 378,538"
+  ],
+  [
+   15451,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   15452,
+   "AREA 378,538"
+  ],
+  [
+   15452,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   15453,
+   "AREA 378,538"
+  ],
+  [
+   15453,
+   "SKIP TAP .kscn «» tap"
+  ],
+  [
+   15456,
+   ".dlg «Có người đến» «Mời cung nhân ra ngắmTốnSức 5ĐượcDanh ++Mấtthiện c»"
+  ],
+  [
+   15463,
+   ".dlg «Áo trái mùa» «Lui»"
+  ],
+  [
+   15465,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Lịch tháng»"
+  ],
+  [
+   15465,
+   ".dlg «Lịch tháng» «ngày 23: Nguyệt tín»"
+  ],
+  [
+   15466,
+   ".dlg «Lịch tháng» «ngày 30»"
+  ],
+  [
+   15466,
+   ".dlg «Lịch tháng» «ngày 26: Nguyệt tín»"
+  ],
+  [
+   15466,
+   ".dlg «Lịch tháng» «ngày 21»"
+  ],
+  [
+   15467,
+   ".dlg «Lịch tháng» «Lui»"
+  ],
+  [
+   15471,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15473,
+   ".dlg «Tin đồn» «Nhờ Điền Kỳ Nhi vá lại trước yếnTốnkhôngĐượcSức ++»"
+  ],
+  [
+   15474,
+   ".dlg «Tin đồn» «Nhờ Điền Kỳ Nhi vá lại trước yếnTốnkhông › ✓»"
+  ],
+  [
+   15476,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   15478,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
+  ],
+  [
+   15480,
+   ".dlg «Kỳ nguyệt sự» «Tùy duyênBáo lùi vài hômTốnkhôngThànhtùy duyên; có»"
+  ],
+  [
+   15482,
+   ".dlg «Kỳ nguyệt sự» «Tùy duyênBáo lùi vài hômTốnkhôngThànhtùy › ✓»"
+  ],
+  [
+   15484,
+   ".kmov «Ta biết rồi»"
+  ],
+  [
+   15492,
+   "GONE Ta biết rồi"
+  ],
+  [
+   15493,
+   "AREA 378,500"
+  ],
+  [
+   15493,
+   "SKIP TAP .kne «» tap"
+  ],
+  [
+   15494,
+   "#dawn «Tiếp theo»"
+  ],
+  [
+   15495,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15496,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   15496,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15496,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15496,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   15499,
+   ".dlg «Tin trong cung buổi này» «Lui»"
+  ],
+  [
+   15502,
+   ".dlg «Tin trong cung · tổng kết tháng» «Lui»"
+  ],
+  [
+   15504,
+   "#kmrew «Nhận»"
+  ],
+  [
+   15509,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Cung nữ thân tín tam đẳngTào Nhĩ Tình»"
+  ],
+  [
+   15513,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15515,
+   ".dlg «Bổng lộc tháng giêng» «Chu toàn lễ nghĩaTốnBạc 10ĐượcDanh +, giữ thể diện»"
+  ],
+  [
+   15516,
+   ".dlg «Bổng lộc tháng giêng» «Chu toàn lễ nghĩaTốnBạc 10ĐượcDanh +, gi › ✓»"
+  ],
+  [
+   15518,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   15521,
+   ".dlg «Thỉnh bình an mạch» «Lui»"
+  ],
+  [
+   15525,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15528,
+   ".dlg «Tỉnh thân» «Lui»"
+  ],
+  [
+   15531,
+   ".dlg «Áo trái mùa» «Lui»"
+  ],
+  [
+   15533,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Quẻ Thượng (Con cái)»"
+  ],
+  [
+   15534,
+   ".dlg «Quẻ Thượng · Con cái» «Gieo lạiTốnBạc 10·1 khắcĐượckhông»"
+  ],
+  [
+   15537,
+   ".dlg «Gieo lại quẻ» «Lui»"
+  ],
+  [
+   15540,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15542,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Giao tình»"
+  ],
+  [
+   15543,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
+  ],
+  [
+   15545,
+   ".kmov «Chuẩn bị thị tẩm»"
+  ],
+  [
+   15547,
+   ".dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngCó cơTốnkhôngThànhdựa vào »"
+  ],
+  [
+   15548,
+   ".kmov «Chuẩn bị thị tẩm»"
+  ],
+  [
+   15548,
+   ".kmov «Chuẩn bị thị tẩm»"
+  ],
+  [
+   15549,
+   ".dlg «Kính sự phòng báo tin» «Tiến cử Cung nữ thân tín tam đẳng Tào Nhĩ Tình hầu»"
+  ],
+  [
+   15550,
+   ".dlg «Kính sự phòng báo tin» «Tiến cử Cung nữ thân tín tam đẳng Tào Nh › ✓»"
+  ],
+  [
+   15553,
+   "AREA 378,500"
+  ],
+  [
+   15553,
+   "SKIP TAP .kne «» tap"
+  ],
+  [
+   15554,
+   "#dawn «Tiếp theo»"
+  ],
+  [
+   15555,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15555,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   15555,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15555,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15556,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   15557,
+   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Tài nghệ»"
+  ],
+  [
+   15559,
+   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Sang buổi»"
+  ],
+  [
+   15561,
+   ".dlg «Áo trái mùa» «Lui»"
+  ],
+  [
+   15562,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Tin báo: 19 tin mới»"
+  ],
+  [
+   15563,
+   ".dlg «Tin báo» «Để ta xemTốnkhôngĐượckhông»"
+  ],
+  [
+   15567,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15568,
+   ".dlg «Việc khó xử» «Có cơTìm kẻ tung tinTốnSức 10ThànhChứng cứ +Gợi ýC»"
+  ],
+  [
+   15569,
+   ".dlg «Việc khó xử» «Có cơTìm kẻ tung tinTốnSức 10ThànhChứng  › ✓»"
+  ],
+  [
+   15570,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   15572,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15575,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
+  ],
+  [
+   15577,
+   ".kmov «Ta biết rồi»"
+  ],
+  [
+   15581,
+   "GONE Ta biết rồi"
+  ],
+  [
+   15582,
+   ".dlg «Kính sự phòng» «Tùy duyênTranh sủngTốnkhôngThànhdựa vào ân sủng; t»"
+  ],
+  [
+   15583,
+   ".dlg «Kính sự phòng» «Tùy duyênTranh sủngTốnkhôngThànhdựa vào  › ✓»"
+  ],
+  [
+   15584,
+   "#kg82 «Sẵn sàngtừ lúc này mới tính giờ»"
+  ],
+  [
+   15606,
+   "BOARD hat 37 moves 3/10 raw 4.86"
+  ],
+  [
+   15607,
+   "#kg82 «Quay lại»"
+  ],
+  [
+   15610,
+   ".kmov «Chuẩn bị thị tẩm»"
+  ],
+  [
+   15613,
+   "GONE Chuẩn bị thị tẩm"
+  ],
+  [
+   15615,
+   ".dlg «Kính sự phòng báo tin» «Tắm gội chờ giáTốnkhôngĐượcchuẩn bị thị tẩmGợi ých»"
+  ],
+  [
+   15616,
+   ".dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước ThiTốnSức 5ThànhSủng ++Gợi ýSủng»"
+  ],
+  [
+   15618,
+   ".dlg «Chuẩn bị thị tẩm» «Rất vữngTập trước ThiTốnSức 5ThànhSủng + › ✓»"
+  ],
+  [
+   15620,
+   ".dlg «Đêm thị tẩm» «Hầu chuyệnRất vữngTốnkhôngThànhđêm vui, Sủng +++Bạ»"
+  ],
+  [
+   15622,
+   ".dlg «Đêm thị tẩm» «Rất vữngXin ân cho gia đìnhTốnkhôngThànhDanh ++, B»"
+  ],
+  [
+   15623,
+   ".dlg «Đêm thị tẩm» «Rất vữngXin ân cho gia đìnhTốnkhôngThành › ✓»"
+  ],
+  [
+   15625,
+   "AREA 378,500"
+  ],
+  [
+   15625,
+   "SKIP TAP .kne «» tap"
+  ],
+  [
+   15626,
+   ".kne «Nhận»"
+  ],
+  [
+   15628,
+   ".kmov «Tiếp theo»"
+  ],
+  [
+   15631,
+   ".dlg «Thánh thượng ban thưởng» «Lui»"
+  ],
+  [
+   15638,
+   "SKIP TAP #kdaytc «» no free point"
+  ],
+  [
+   15639,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15639,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15639,
+   ".kbk «Tổng lược» «Trang trước»"
+  ],
+  [
+   15640,
+   ".kbk «Tổng lược» «Trang sau»"
+  ],
+  [
+   15640,
+   ".kbk «Tổng lược» «Lui»"
+  ],
+  [
+   15645,
+   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Tài nghệ»"
+  ],
+  [
+   15646,
+   "page «Ngọc Thanh các · Ở đây còn 3 người.» «Sang buổi»"
+  ],
+  [
+   15648,
+   ".dlg «Ta bắt gặp» «Mặc kệTốnkhôngĐượcSức ++·giữ sứcGhi chúkhông dính »"
+  ],
+  [
+   15648,
+   ".dlg «Ta bắt gặp» «Mặc kệTốnkhôngĐượcSức ++·giữ sứcGhi chúk › ✓»"
+  ],
+  [
+   15649,
+   ".dlg «Tiết Thanh minh · Lời mời: Thi đầu hồ ngày đạp tha» «Khó lườngGhi tên dự thi đầu hồTốnkhôngThànhđêm ấy »"
+  ],
+  [
+   15650,
+   ".dlg «Tiết Thanh minh · Lời mời: Thi đầu hồ ngày đạp tha» «Khó lườngGhi tên dự thi đầu hồTốnkhôngTh › ✓»"
+  ],
+  [
+   15652,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Hậu cung»"
+  ],
+  [
+   15653,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15655,
+   ".dlg «Kính sự phòng ghi sổ» «Tiếp tụcTốnkhôngĐượckhông đổi gì thêmGợi ýkhông đổ»"
+  ],
+  [
+   15656,
+   ".dlg «Áo trái mùa» «Lui»"
+  ],
+  [
+   15659,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Xem đủ trong Sổ ghi»"
+  ],
+  [
+   15661,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang buổi»"
+  ],
+  [
+   15663,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Lật thẻThấp»"
+  ],
+  [
+   15664,
+   ".dlg «Lật thẻ: Thấp» «Lui»"
+  ],
+  [
+   15666,
+   "page «Ngọc Thanh các · Ở đây còn 1 người.» «Sang ngày mới»"
+  ],
+  [
+   15668,
+   ".kmov «Chuẩn bị thị tẩm»"
+  ],
+  [
+   15672,
+   "GONE Chuẩn bị thị tẩm"
+  ],
+  [
+   15675,
+   ".dlg «Kính sự phòng» «tạmGiữ chân Hoàng thượngCó cơTốnkhôngThànhdựa vào »"
+  ],
+  [
+   15677,
+   ".kmov «Chuẩn bị thị tẩm»"
+  ],
+  [
+   15682,
+   "GONE Chuẩn bị thị tẩm"
+  ],
+  [
+   15683,
+   ".dlg «Kính sự phòng báo tin» «Cáo bệnhTốnkhôngĐượcSức ++, nghỉ trọn một đêm cho »"
+  ],
+  [
+   15684,
+   ".dlg «Kính sự phòng báo tin» «Cáo bệnhTốnkhôngĐượcSức ++, nghỉ trọn mộ › ✓»"
   ]
  ],
- "_lastOpen": "Xem đủ trong Sổ ghi",
- "_lastOpenScr": "page «Ngọc Thanh các · Ở đây còn # người.»",
+ "_lastOpen": "Cáo bệnhTốnkhôngĐượcSức ++, nghỉ trọn mộ",
+ "_lastOpenScr": ".dlg «Kính sự phòng báo tin»",
  "_started": true,
  "_clk": {
   "1.0.0.0": 1,
@@ -4882,11 +5551,283 @@
   "5.50.0.0": 590,
   "5.50.0.1": 591,
   "5.50.0.2": 592,
-  "5.50.0.3": 593
+  "5.50.0.3": 593,
+  "5.50.1.0": 594,
+  "5.50.1.1": 595,
+  "5.50.1.2": 596,
+  "5.50.1.3": 597,
+  "5.50.2.0": 598,
+  "5.50.2.1": 599,
+  "5.50.2.2": 600,
+  "5.50.2.3": 601,
+  "5.51.0.0": 602,
+  "5.51.0.1": 603,
+  "5.51.0.2": 604,
+  "5.51.0.3": 605,
+  "5.51.1.0": 606,
+  "5.51.1.1": 607,
+  "5.51.1.2": 608,
+  "5.51.1.3": 609,
+  "5.51.2.0": 610,
+  "5.51.2.1": 611,
+  "5.51.2.2": 612,
+  "5.51.2.3": 613,
+  "5.52.0.0": 614,
+  "5.52.0.1": 615,
+  "5.52.0.2": 616,
+  "5.52.0.3": 617,
+  "5.52.1.0": 618,
+  "5.52.1.1": 619,
+  "5.52.1.2": 620,
+  "5.52.1.3": 621,
+  "5.52.2.0": 622,
+  "5.52.2.1": 623,
+  "5.52.2.2": 624,
+  "5.52.2.3": 625,
+  "5.53.0.0": 626,
+  "5.53.0.1": 627,
+  "5.53.0.2": 628,
+  "5.53.0.3": 629,
+  "5.53.1.0": 630,
+  "5.53.1.1": 631,
+  "5.53.1.2": 632,
+  "5.53.1.3": 633,
+  "5.53.2.0": 634,
+  "5.53.2.1": 635,
+  "5.53.2.2": 636,
+  "5.53.2.3": 637,
+  "5.54.0.0": 638,
+  "5.54.0.1": 639,
+  "5.54.0.2": 640,
+  "5.54.0.3": 641,
+  "5.54.1.0": 642,
+  "5.54.1.1": 643,
+  "5.54.1.2": 644,
+  "5.54.1.3": 645,
+  "5.54.2.0": 646,
+  "5.54.2.1": 647,
+  "5.54.2.2": 648,
+  "5.54.2.3": 649,
+  "5.55.0.0": 650,
+  "5.55.0.1": 651,
+  "5.55.0.2": 652,
+  "5.55.0.3": 653,
+  "5.55.1.0": 654,
+  "5.55.1.1": 655,
+  "5.55.1.2": 656,
+  "5.55.1.3": 657,
+  "5.55.2.0": 658,
+  "5.55.2.1": 659,
+  "5.55.2.2": 660,
+  "5.55.2.3": 661,
+  "5.56.0.0": 662,
+  "5.56.0.1": 663,
+  "5.56.0.2": 664,
+  "5.56.0.3": 665,
+  "5.56.1.0": 666,
+  "5.56.1.1": 667,
+  "5.56.1.2": 668,
+  "5.56.1.3": 669,
+  "5.56.2.0": 670,
+  "5.56.2.1": 671,
+  "5.56.2.2": 672,
+  "5.56.2.3": 673,
+  "5.57.0.0": 674,
+  "5.57.0.1": 675,
+  "5.57.0.2": 676,
+  "5.57.0.3": 677,
+  "5.57.1.0": 678,
+  "5.57.1.1": 679,
+  "5.57.1.2": 680,
+  "5.57.1.3": 681,
+  "5.57.2.0": 682,
+  "5.57.2.1": 683,
+  "5.57.2.2": 684,
+  "5.57.2.3": 685,
+  "5.58.0.0": 686,
+  "5.58.0.1": 687,
+  "5.58.0.2": 688,
+  "5.58.0.3": 689,
+  "5.58.1.0": 690,
+  "5.58.1.1": 691,
+  "5.58.1.2": 692,
+  "5.58.1.3": 693,
+  "5.58.2.0": 694,
+  "5.58.2.1": 695,
+  "5.58.2.2": 696,
+  "5.58.2.3": 697,
+  "6.59.0.0": 698,
+  "6.59.0.1": 699,
+  "6.59.0.2": 700,
+  "6.59.0.3": 701,
+  "6.59.1.0": 702,
+  "6.59.1.1": 703,
+  "6.59.1.2": 704,
+  "6.59.1.3": 705,
+  "6.59.2.0": 706,
+  "6.59.2.1": 707,
+  "6.59.2.2": 708,
+  "6.59.2.3": 709,
+  "6.60.0.0": 710,
+  "6.60.0.1": 711,
+  "6.60.0.2": 712,
+  "6.60.0.3": 713,
+  "6.60.1.0": 714,
+  "6.60.1.1": 715,
+  "6.60.1.2": 716,
+  "6.60.1.3": 717,
+  "6.60.2.0": 718,
+  "6.60.2.1": 719,
+  "6.60.2.2": 720,
+  "6.60.2.3": 721,
+  "6.61.0.0": 722,
+  "6.61.0.1": 723,
+  "6.61.0.2": 724,
+  "6.61.0.3": 725,
+  "6.61.1.0": 726,
+  "6.61.1.1": 727,
+  "6.61.1.2": 728,
+  "6.61.1.3": 729,
+  "6.61.2.0": 730,
+  "6.61.2.1": 731,
+  "6.61.2.2": 732,
+  "6.61.2.3": 733,
+  "6.62.0.0": 734,
+  "6.62.0.1": 735,
+  "6.62.0.2": 736,
+  "6.62.0.3": 737,
+  "6.62.1.0": 738,
+  "6.62.1.1": 739,
+  "6.62.1.2": 740,
+  "6.62.1.3": 741,
+  "6.62.2.0": 742,
+  "6.62.2.1": 743,
+  "6.62.2.2": 744,
+  "6.62.2.3": 745,
+  "6.63.0.0": 746,
+  "6.63.0.1": 747,
+  "6.63.0.2": 748,
+  "6.63.0.3": 749,
+  "6.63.1.0": 750,
+  "6.63.1.1": 751,
+  "6.63.1.2": 752,
+  "6.63.1.3": 753,
+  "6.63.2.0": 754,
+  "6.63.2.1": 755,
+  "6.63.2.2": 756,
+  "6.63.2.3": 757,
+  "6.64.0.0": 758,
+  "6.64.0.1": 759,
+  "6.64.0.2": 760,
+  "6.64.0.3": 761,
+  "6.64.1.0": 762,
+  "6.64.1.1": 763,
+  "6.64.1.2": 764,
+  "6.64.1.3": 765,
+  "6.64.2.0": 766,
+  "6.64.2.1": 767,
+  "6.64.2.2": 768,
+  "6.64.2.3": 769,
+  "6.65.0.0": 770,
+  "6.65.0.1": 771,
+  "6.65.0.2": 772,
+  "6.65.0.3": 773,
+  "6.65.1.0": 774,
+  "6.65.1.1": 775,
+  "6.65.1.2": 776,
+  "6.65.1.3": 777,
+  "6.65.2.0": 778,
+  "6.65.2.1": 779,
+  "6.65.2.2": 780,
+  "6.65.2.3": 781,
+  "6.66.0.0": 782,
+  "6.66.0.1": 783,
+  "6.66.0.2": 784,
+  "6.66.0.3": 785,
+  "6.66.1.0": 786,
+  "6.66.1.1": 787,
+  "6.66.1.2": 788,
+  "6.66.1.3": 789,
+  "6.66.2.0": 790,
+  "6.66.2.1": 791,
+  "6.66.2.2": 792,
+  "6.66.2.3": 793,
+  "6.67.0.0": 794,
+  "6.67.0.1": 795,
+  "6.67.0.2": 796,
+  "6.67.0.3": 797,
+  "6.67.1.0": 798,
+  "6.67.1.1": 799,
+  "6.67.1.2": 800,
+  "6.67.1.3": 801,
+  "6.67.2.0": 802,
+  "6.67.2.1": 803,
+  "6.67.2.2": 804,
+  "6.67.2.3": 805,
+  "6.68.0.0": 806,
+  "6.68.0.1": 807,
+  "6.68.0.2": 808,
+  "6.68.0.3": 809,
+  "6.68.1.0": 810,
+  "6.68.1.1": 811,
+  "6.68.1.2": 812,
+  "6.68.1.3": 813,
+  "6.68.2.0": 814,
+  "6.68.2.1": 815,
+  "6.68.2.2": 816,
+  "6.68.2.3": 817,
+  "6.69.0.0": 818,
+  "6.69.0.1": 819,
+  "6.69.0.2": 820,
+  "6.69.0.3": 821,
+  "6.69.1.0": 822,
+  "6.69.1.1": 823,
+  "6.69.1.2": 824,
+  "6.69.1.3": 825,
+  "6.69.2.0": 826,
+  "6.69.2.1": 827,
+  "6.69.2.2": 828,
+  "6.69.2.3": 829,
+  "6.70.0.0": 830,
+  "6.70.0.1": 831,
+  "6.70.0.2": 832,
+  "6.70.0.3": 833,
+  "6.70.1.0": 834,
+  "6.70.1.1": 835,
+  "6.70.1.2": 836,
+  "6.70.1.3": 837,
+  "6.70.2.0": 838,
+  "6.70.2.1": 839,
+  "6.70.2.2": 840,
+  "6.70.2.3": 841,
+  "7.71.0.0": 842,
+  "7.71.0.1": 843,
+  "7.71.0.2": 844,
+  "7.71.0.3": 845,
+  "7.71.1.0": 846,
+  "7.71.1.1": 847,
+  "7.71.1.2": 848,
+  "7.71.1.3": 849,
+  "7.71.2.0": 850,
+  "7.71.2.1": 851,
+  "7.71.2.2": 852,
+  "7.71.2.3": 853,
+  "7.72.0.0": 854,
+  "7.72.0.1": 855,
+  "7.72.0.2": 856,
+  "7.72.0.3": 857,
+  "7.72.1.0": 858,
+  "7.72.1.1": 859,
+  "7.72.1.2": 860,
+  "7.72.1.3": 861,
+  "7.72.2.0": 862,
+  "7.72.2.1": 863,
+  "7.72.2.2": 864,
+  "7.72.2.3": 865
  },
- "_maxClk": "5.50.0.3",
- "_ckAt": 1795964313319,
- "_ckB": 593,
+ "_maxClk": "7.72.2.3",
+ "_ckAt": 1795969147092,
+ "_ckB": 865,
  "rss": [
   {
    "buoi": 1,
@@ -6107,14 +7048,565 @@
    "dom": 1144,
    "q": 2,
    "lsK": 195
+  },
+  {
+   "buoi": 596,
+   "y": 5,
+   "totalMB": 2993,
+   "rendererMB": 2177,
+   "heapMB": 242,
+   "dom": 6569,
+   "q": 1,
+   "lsK": 195
+  },
+  {
+   "buoi": 601,
+   "y": 5,
+   "totalMB": 3393,
+   "rendererMB": 2581,
+   "heapMB": 242,
+   "dom": 6697,
+   "q": 0,
+   "lsK": 195
+  },
+  {
+   "buoi": 606,
+   "y": 5,
+   "totalMB": 3628,
+   "rendererMB": 2815,
+   "heapMB": 242,
+   "dom": 6711,
+   "q": 2,
+   "lsK": 198
+  },
+  {
+   "buoi": 611,
+   "y": 5,
+   "totalMB": 3610,
+   "rendererMB": 2789,
+   "heapMB": 242,
+   "dom": 6741,
+   "q": 1,
+   "lsK": 197
+  },
+  {
+   "buoi": 616,
+   "y": 5,
+   "totalMB": 3141,
+   "rendererMB": 2321,
+   "heapMB": 242,
+   "dom": 6582,
+   "q": 2,
+   "lsK": 201
+  },
+  {
+   "buoi": 621,
+   "y": 5,
+   "totalMB": 3563,
+   "rendererMB": 2739,
+   "heapMB": 242,
+   "dom": 1061,
+   "q": 1,
+   "lsK": 203
+  },
+  {
+   "buoi": 626,
+   "y": 5,
+   "totalMB": 3538,
+   "rendererMB": 2708,
+   "heapMB": 242,
+   "dom": 1481,
+   "q": 3,
+   "lsK": 205
+  },
+  {
+   "buoi": 631,
+   "y": 5,
+   "totalMB": 3749,
+   "rendererMB": 2926,
+   "heapMB": 242,
+   "dom": 6804,
+   "q": 2,
+   "lsK": 204
+  },
+  {
+   "buoi": 636,
+   "y": 5,
+   "totalMB": 3697,
+   "rendererMB": 2879,
+   "heapMB": 242,
+   "dom": 6758,
+   "q": 0,
+   "lsK": 206
+  },
+  {
+   "buoi": 641,
+   "y": 5,
+   "totalMB": 3730,
+   "rendererMB": 2908,
+   "heapMB": 242,
+   "dom": 6820,
+   "q": 2,
+   "lsK": 210
+  },
+  {
+   "buoi": 646,
+   "y": 5,
+   "totalMB": 3753,
+   "rendererMB": 2929,
+   "heapMB": 242,
+   "dom": 957,
+   "q": 1,
+   "lsK": 208
+  },
+  {
+   "buoi": 651,
+   "y": 5,
+   "totalMB": 3728,
+   "rendererMB": 2908,
+   "heapMB": 242,
+   "dom": 6674,
+   "q": 2,
+   "lsK": 208
+  },
+  {
+   "buoi": 656,
+   "y": 5,
+   "totalMB": 3754,
+   "rendererMB": 2936,
+   "heapMB": 242,
+   "dom": 6589,
+   "q": 1,
+   "lsK": 208
+  },
+  {
+   "buoi": 661,
+   "y": 5,
+   "totalMB": 3720,
+   "rendererMB": 2901,
+   "heapMB": 242,
+   "dom": 1224,
+   "q": 0,
+   "lsK": 207
+  },
+  {
+   "buoi": 666,
+   "y": 5,
+   "totalMB": 3811,
+   "rendererMB": 2994,
+   "heapMB": 242,
+   "dom": 6643,
+   "q": 1,
+   "lsK": 209
+  },
+  {
+   "buoi": 671,
+   "y": 5,
+   "totalMB": 3773,
+   "rendererMB": 2948,
+   "heapMB": 242,
+   "dom": 1752,
+   "q": 2,
+   "lsK": 208
+  },
+  {
+   "buoi": 676,
+   "y": 5,
+   "totalMB": 3771,
+   "rendererMB": 2949,
+   "heapMB": 242,
+   "dom": 6599,
+   "q": 2,
+   "lsK": 211
+  },
+  {
+   "buoi": 681,
+   "y": 5,
+   "totalMB": 3801,
+   "rendererMB": 2980,
+   "heapMB": 242,
+   "dom": 931,
+   "q": 0,
+   "lsK": 212
+  },
+  {
+   "buoi": 686,
+   "y": 5,
+   "totalMB": 3901,
+   "rendererMB": 3070,
+   "heapMB": 242,
+   "dom": 2902,
+   "q": 2,
+   "lsK": 215
+  },
+  {
+   "buoi": 691,
+   "y": 5,
+   "totalMB": 3816,
+   "rendererMB": 2986,
+   "heapMB": 242,
+   "dom": 6949,
+   "q": 1,
+   "lsK": 213
+  },
+  {
+   "buoi": 696,
+   "y": 5,
+   "totalMB": 3813,
+   "rendererMB": 2994,
+   "heapMB": 242,
+   "dom": 6788,
+   "q": 0,
+   "lsK": 213
+  },
+  {
+   "buoi": 701,
+   "y": 6,
+   "totalMB": 3784,
+   "rendererMB": 2964,
+   "heapMB": 242,
+   "dom": 6747,
+   "q": 2,
+   "lsK": 216
+  },
+  {
+   "buoi": 705,
+   "y": 6,
+   "totalMB": 3915,
+   "rendererMB": 3094,
+   "heapMB": 242,
+   "dom": 1124,
+   "q": 0,
+   "lsK": 217
+  },
+  {
+   "buoi": 710,
+   "y": 6,
+   "totalMB": 3915,
+   "rendererMB": 3092,
+   "heapMB": 242,
+   "dom": 1216,
+   "q": 2,
+   "lsK": 217
+  },
+  {
+   "buoi": 715,
+   "y": 6,
+   "totalMB": 3905,
+   "rendererMB": 3089,
+   "heapMB": 242,
+   "dom": 6280,
+   "q": 2,
+   "lsK": 218
+  },
+  {
+   "buoi": 720,
+   "y": 6,
+   "totalMB": 3858,
+   "rendererMB": 3033,
+   "heapMB": 242,
+   "dom": 6196,
+   "q": 0,
+   "lsK": 219
+  },
+  {
+   "buoi": 725,
+   "y": 6,
+   "totalMB": 3899,
+   "rendererMB": 3074,
+   "heapMB": 242,
+   "dom": 6390,
+   "q": 2,
+   "lsK": 225
+  },
+  {
+   "buoi": 730,
+   "y": 6,
+   "totalMB": 3959,
+   "rendererMB": 3123,
+   "heapMB": 242,
+   "dom": 1047,
+   "q": 2,
+   "lsK": 226
+  },
+  {
+   "buoi": 735,
+   "y": 6,
+   "totalMB": 3957,
+   "rendererMB": 3119,
+   "heapMB": 242,
+   "dom": 4807,
+   "q": 2,
+   "lsK": 227
+  },
+  {
+   "buoi": 740,
+   "y": 6,
+   "totalMB": 3948,
+   "rendererMB": 3116,
+   "heapMB": 242,
+   "dom": 1270,
+   "q": 0,
+   "lsK": 228
+  },
+  {
+   "buoi": 745,
+   "y": 6,
+   "totalMB": 3938,
+   "rendererMB": 3117,
+   "heapMB": 242,
+   "dom": 1148,
+   "q": 0,
+   "lsK": 229
+  },
+  {
+   "buoi": 750,
+   "y": 6,
+   "totalMB": 4038,
+   "rendererMB": 3219,
+   "heapMB": 242,
+   "dom": 8298,
+   "q": 1,
+   "lsK": 230
+  },
+  {
+   "buoi": 755,
+   "y": 6,
+   "totalMB": 3982,
+   "rendererMB": 3152,
+   "heapMB": 242,
+   "dom": 949,
+   "q": 1,
+   "lsK": 229
+  },
+  {
+   "buoi": 760,
+   "y": 6,
+   "totalMB": 3975,
+   "rendererMB": 3141,
+   "heapMB": 242,
+   "dom": 6593,
+   "q": 2,
+   "lsK": 232
+  },
+  {
+   "buoi": 765,
+   "y": 6,
+   "totalMB": 4007,
+   "rendererMB": 3175,
+   "heapMB": 257,
+   "dom": 1172,
+   "q": 0,
+   "lsK": 233
+  },
+  {
+   "buoi": 770,
+   "y": 6,
+   "totalMB": 4020,
+   "rendererMB": 3192,
+   "heapMB": 257,
+   "dom": 1792,
+   "q": 2,
+   "lsK": 236
+  },
+  {
+   "buoi": 775,
+   "y": 6,
+   "totalMB": 4022,
+   "rendererMB": 3187,
+   "heapMB": 257,
+   "dom": 6809,
+   "q": 2,
+   "lsK": 235
+  },
+  {
+   "buoi": 780,
+   "y": 6,
+   "totalMB": 3981,
+   "rendererMB": 3152,
+   "heapMB": 257,
+   "dom": 6782,
+   "q": 0,
+   "lsK": 236
+  },
+  {
+   "buoi": 785,
+   "y": 6,
+   "totalMB": 4010,
+   "rendererMB": 3180,
+   "heapMB": 257,
+   "dom": 6577,
+   "q": 0,
+   "lsK": 238
+  },
+  {
+   "buoi": 790,
+   "y": 6,
+   "totalMB": 4036,
+   "rendererMB": 3203,
+   "heapMB": 257,
+   "dom": 6844,
+   "q": 1,
+   "lsK": 238
+  },
+  {
+   "buoi": 795,
+   "y": 6,
+   "totalMB": 4137,
+   "rendererMB": 3298,
+   "heapMB": 257,
+   "dom": 6800,
+   "q": 2,
+   "lsK": 237
+  },
+  {
+   "buoi": 800,
+   "y": 6,
+   "totalMB": 4066,
+   "rendererMB": 3234,
+   "heapMB": 257,
+   "dom": 6714,
+   "q": 0,
+   "lsK": 237
+  },
+  {
+   "buoi": 805,
+   "y": 6,
+   "totalMB": 3979,
+   "rendererMB": 3141,
+   "heapMB": 257,
+   "dom": 6790,
+   "q": 0,
+   "lsK": 238
+  },
+  {
+   "buoi": 810,
+   "y": 6,
+   "totalMB": 4136,
+   "rendererMB": 3306,
+   "heapMB": 257,
+   "dom": 8132,
+   "q": 1,
+   "lsK": 239
+  },
+  {
+   "buoi": 815,
+   "y": 6,
+   "totalMB": 4012,
+   "rendererMB": 3211,
+   "heapMB": 257,
+   "dom": 6674,
+   "q": 1,
+   "lsK": 238
+  },
+  {
+   "buoi": 820,
+   "y": 6,
+   "totalMB": 4077,
+   "rendererMB": 3239,
+   "heapMB": 257,
+   "dom": 6612,
+   "q": 2,
+   "lsK": 240
+  },
+  {
+   "buoi": 825,
+   "y": 6,
+   "totalMB": 4100,
+   "rendererMB": 3274,
+   "heapMB": 228,
+   "dom": 1683,
+   "q": 0,
+   "lsK": 241
+  },
+  {
+   "buoi": 830,
+   "y": 6,
+   "totalMB": 4212,
+   "rendererMB": 3397,
+   "heapMB": 228,
+   "dom": 8877,
+   "q": 2,
+   "lsK": 243
+  },
+  {
+   "buoi": 835,
+   "y": 6,
+   "totalMB": 4140,
+   "rendererMB": 3303,
+   "heapMB": 228,
+   "dom": 6692,
+   "q": 2,
+   "lsK": 241
+  },
+  {
+   "buoi": 840,
+   "y": 6,
+   "totalMB": 4155,
+   "rendererMB": 3305,
+   "heapMB": 228,
+   "dom": 1791,
+   "q": 1,
+   "lsK": 242
+  },
+  {
+   "buoi": 845,
+   "y": 7,
+   "totalMB": 4149,
+   "rendererMB": 3319,
+   "heapMB": 228,
+   "dom": 6658,
+   "q": 2,
+   "lsK": 244
+  },
+  {
+   "buoi": 850,
+   "y": 7,
+   "totalMB": 4143,
+   "rendererMB": 3329,
+   "heapMB": 228,
+   "dom": 6684,
+   "q": 2,
+   "lsK": 244
+  },
+  {
+   "buoi": 855,
+   "y": 7,
+   "totalMB": 4174,
+   "rendererMB": 3342,
+   "heapMB": 228,
+   "dom": 6872,
+   "q": 2,
+   "lsK": 244
+  },
+  {
+   "buoi": 860,
+   "y": 7,
+   "totalMB": 4140,
+   "rendererMB": 3304,
+   "heapMB": 228,
+   "dom": 1212,
+   "q": 1,
+   "lsK": 245
+  },
+  {
+   "buoi": 865,
+   "y": 7,
+   "totalMB": 4167,
+   "rendererMB": 3331,
+   "heapMB": 228,
+   "dom": 6677,
+   "q": 0,
+   "lsK": 247
   }
  ],
  "promo": {
-  "raw": 56,
-  "real": 56,
-  "picked": 14,
+  "raw": 74,
+  "real": 74,
+  "picked": 19,
   "by": {
-   "decree": 56
+   "decree": 68,
+   "select": 6
   }
  },
  "_momSeen": [
@@ -6474,14 +7966,94 @@
   ".dlg|Tâm trạng · Quý nhân Chung Ngưng Hoa",
   ".dlg|Tâm trạng · Đáp ứng Cao Nhan Lan Tâm",
   ".dlg|Chương # sắp hết hạn",
-  ".dlg|Lời cảnh báo"
+  ".dlg|Lời cảnh báo",
+  ".dlg|Tết Đoan ngọ · Lời mời: Thi gói bánh ú",
+  ".dlg|Chương #: Lời thơ vượt tường cung",
+  ".dlg|Tết Đoan ngọ · Thi gói bánh ú",
+  ".dlg|Tâm trạng · Đáp ứng Tư Mã Lôi Hà Nhi",
+  ".dlg|Tâm trạng · Đáp ứng Nam Cung Ngữ Yên",
+  ".dlg|Hội Phượng · Lời mời: Thi đàn tỳ bà bên ",
+  ".dlg|Hội Phượng · Lời mời: Thi múa kiếm tiệc ",
+  ".dlg|Hội Phượng · Thi đàn tỳ bà bên bãi ngựa",
+  ".dlg|Tâm trạng · Đáp ứng Lữ Tề Thư Nhi",
+  ".dlg|Tâm trạng · Đáp ứng Hoa Dung Âm",
+  ".dlg|Thái hậu bệnh nặng",
+  ".dlg|Hoàng thượng triệu du hồ",
+  ".dlg|Ta bắt gặp",
+  ".dlg|Tết Thất tịch · Trò vui",
+  ".dlg|Lễ Vu Lan · Dâng lễ",
+  ".dlg|tối · còn",
+  ".dlg|Cấm túc",
+  ".dlg|Bị thu hiệu ban",
+  ".dlg|Quẻ Trung · Con cái",
+  ".dlg|Chương # · Lời thơ vượt tường cung",
+  ".dlg|Biếu quà làm lành",
+  ".dlg|Hoàng thượng triệu đánh đàn",
+  ".dlg|Đường sám hối",
+  ".dlg|Tiết Đông chí · Đặt cược",
+  ".dlg|Lễ Lạp bát · Trò vui",
+  ".dlg|Tết Nguyên đán · Lời mời: Thi câu đối Tế",
+  ".dlg|Tết Nguyên tiêu · Lời mời: Thi thêu khăn",
+  ".dlg|Tết Nguyên đán · Thi câu đối Tết",
+  ".dlg|Đeo «Vế đối vàng»",
+  ".dlg|Tết Nguyên tiêu · Thi thêu khăn rằm thán",
+  ".dlg|Đại tuyển tú nữ",
+  ".dlg|Tiết Thanh minh · Lời mời: Thi bắn cung ",
+  ".dlg|Lời mời cùng chơi",
+  ".dlg|Lễ tấn phong Thường tại Hoa Dung Âm",
+  ".dlg|Tiết Thanh minh · Thi bắn cung dưới liễu",
+  ".dlg|Tâm trạng · Đáp ứng Chung Vu Tố Cầm",
+  "#modal|Kính sự phòng báo tin",
+  ".dlg|Lễ tấn phong Quý nhân La Lang Hoa",
+  ".dlg|Tết Đoan ngọ · Lời mời: Thi cắm hoa lựu,",
+  ".dlg|Tết Đoan ngọ · Thi cắm hoa lựu, xương bồ",
+  ".dlg|Tâm trạng · Đáp ứng Mộ Dung Quách Ngân H",
+  ".dlg|Hội Phượng · Lời mời: Thi thơ tán dương ",
+  ".dlg|Hội Phượng · Lời mời: Thi bắn cung trên ",
+  ".dlg|Cấm cung giới nghiêm",
+  ".dlg|Hội Phượng · Thi thơ tán dương tay thiện",
+  ".dlg|Đeo «Thi tiên»",
+  ".dlg|Tâm trạng · Đáp ứng Bạch Tăng Thanh Đại",
+  ".dlg|Tâm trạng · Quý nhân La Lang Hoa",
+  ".dlg|Tết Thất tịch · Lễ",
+  ".dlg|Tiết Vạn thọ · Lời mời: Thi thêu “Bách t",
+  ".dlg|Tết Trung thu · Yến tiệc",
+  "#modal|Tiết Vạn thọ · Chuyện bên lề hội",
+  ".dlg|Tiết Vạn thọ · Thi thêu “Bách thọ đồ”",
+  ".dlg|Tiết Vạn thọ · Hội thi thêu: kết quả",
+  ".dlg|Tết Trùng cửu · Yến tiệc",
+  ".dlg|Quẻ Thượng thượng · Con cái",
+  ".dlg|Quẻ Thượng thượng · Danh",
+  ".dlg|Lễ tấn phong Thường tại Tư Mã Lôi Hà Nhi",
+  ".dlg|Tiết Đông chí · Lời mời: Thi đối liễn nắ",
+  ".dlg|Tiết Đông chí · Thi đối liễn nắng ngắn đ",
+  ".dlg|Tâm trạng · Đáp ứng Mộ Dung Lục Quế Nhi",
+  ".dlg|Tâm trạng · Thường tại Tư Mã Lôi Hà Nhi",
+  ".dlg|Quẻ Thượng thượng · Tài nghệ",
+  ".dlg|Lễ Lạp bát · Lời mời: Thi vẽ tranh Phật",
+  ".dlg|Lễ Lạp bát · Thi vẽ tranh Phật",
+  ".dlg|Đêm Giao thừa · Lời mời: Thi kết túi lì ",
+  ".dlg|Tết Nguyên đán · Lời mời: Thi thơ chúc x",
+  ".dlg|Quẻ Thượng · Con cái",
+  ".dlg|Đêm Giao thừa · Thi kết túi lì xì",
+  ".dlg|Tâm trạng · Thường tại Thượng Quan Vân L",
+  ".dlg|Tết Nguyên tiêu · Lời mời: Thi thắp đèn ",
+  ".dlg|Cống phẩm",
+  ".dlg|Tết Nguyên đán · Thi thơ chúc xuân",
+  ".dlg|Tết Nguyên đán · Hội thi thơ: kết quả",
+  ".dlg|Tết Nguyên tiêu · Thi thắp đèn theo mẫu ",
+  ".dlg|Tâm trạng · Đáp ứng Hứa Điền Kỳ Nhi",
+  ".dlg|Đeo «Tuệ nhãn»",
+  "#modal|Chuẩn bị thị tẩm",
+  ".dlg|Tiết Thanh minh · Lời mời: Thi đầu hồ ng",
+  ".dlg|Thanh đăng cổ Phật"
  ],
  "_momRank": 2,
  "_kipG": {
   "kip|": {
-   "opens": 2,
-   "opener": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm th",
-   "openerScr": ".dlg «Lễ tấn phong Quý nhân Vu Tố Huyên»"
+   "opens": 0,
+   "opener": "Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ",
+   "openerScr": ".dlg «Biếu quà làm lành»"
   }
  },
  "_kipOpen": null,
@@ -6546,7 +8118,6 @@
   ".dlg|Tết Trung thu · Thi múa “Hằng Nga bôn nguyệt”": {},
   ".dlg|Tiết Vạn thọ · Đặt cược": {},
   ".dlg|Tiết Vạn thọ · Chuyện bên lề hội": {},
-  ".dlg|Bổng lộc tháng tám": {},
   ".dlg|Lễ tấn phong Phi Đường Uyển Âm": {},
   ".dlg|Tết Trùng cửu · Chuyện bên lề hội": {},
   ".dlg|Tết Trùng cửu · Thi thơ “Đăng cao”": {},
@@ -6617,7 +8188,6 @@
   ".dlg|Bổng lộc tháng giêng · Lễ nghĩa": {},
   ".dlg|Lễ tấn phong Quý nhân Phó Tố Nga": {},
   ".dlg|Chuyện trong cung": {},
-  ".dlg|Tin báo": {},
   ".dlg|Chương # · Danh hiệu Tài nữ": {},
   ".dlg|Tiết Thanh minh · Trò vui": {},
   ".dlg|Lễ tấn phong Thường tại Vu Tố Huyên": {},
@@ -6640,7 +8210,6 @@
   ".dlg|Phòng bị": {},
   ".dlg|Tết Đoan ngọ · Thi hát đò đưa trên thuyền rồng": {},
   ".dlg|": {},
-  ".kmov|": {},
   ".dlg|Đèn nến trong cung": {},
   ".dlg|Tết Thất tịch · Thi đấu cờ bên hồ ngắm sao": {},
   ".dlg|Sắp bị trị tội": {},
@@ -6650,7 +8219,6 @@
   ".dlg|Tiết Vạn thọ · Dâng lễ": {},
   ".dlg|Lễ tấn phong Thường tại Tiêu Thu Đồng": {},
   ".dlg|Tết Trùng cửu · Thi ủ rượu cúc, điều túi thù du": {},
-  ".dlg|Có người đến": {},
   ".dlg|Thánh thọ Thái hậu · Thi đấu cờ trước Thái hậu": {},
   ".dlg|Tiết Đông chí · Thi thắp đèn thức canh đêm dài": {},
   ".dlg|Đeo «Tài hoa vô song»": {},
@@ -6659,11 +8227,55 @@
   ".dlg|Lễ tấn phong Quý nhân Tiêu Thu Đồng": {},
   ".dlg|Tết Nguyên đán · Thi cắt hoa giấy ngày Nhân nhật": {},
   ".dlg|Lễ tấn phong Quý nhân Yến Trình Tố Trân": {},
-  ".dlg|Kính sự phòng": {},
-  ".dlg|Kính sự phòng báo tin": {},
   ".dlg|Tiết Thanh minh · Thi thơ “Thanh minh vũ”": {},
   ".dlg|Lời cảnh báo": {},
-  ".dlg|Nhật thực, sao chổi": {}
+  ".dlg|Thiên tượng": {},
+  ".dlg|Kính sự phòng": {},
+  ".dlg|Tết Đoan ngọ · Thi gói bánh ú": {},
+  ".dlg|Hội Phượng · Thi đàn tỳ bà bên bãi ngựa": {},
+  ".dlg|Hoàng thượng triệu du hồ": {},
+  ".dlg|Ta bắt gặp": {},
+  ".dlg|Tết Thất tịch · Trò vui": {},
+  ".dlg|Lễ Vu Lan · Dâng lễ": {},
+  ".dlg|Quẻ Trung · Con cái": {},
+  ".dlg|Chương # · Lời thơ vượt tường cung": {},
+  ".dlg|Biếu quà làm lành": {},
+  ".dlg|Hoàng thượng triệu đánh đàn": {},
+  ".dlg|Tin chờ người sai đi": {},
+  ".dlg|Tiết Đông chí · Đặt cược": {},
+  ".dlg|Lễ Lạp bát · Trò vui": {},
+  ".dlg|Tết Nguyên đán · Thi câu đối Tết": {},
+  ".dlg|Đeo «Vế đối vàng»": {},
+  ".dlg|Tết Nguyên tiêu · Thi thêu khăn rằm tháng giêng": {},
+  ".dlg|Lời mời cùng chơi": {},
+  ".dlg|Lễ tấn phong Thường tại Hoa Dung Âm": {},
+  ".dlg|Tiết Thanh minh · Thi bắn cung dưới liễu": {},
+  ".dlg|Danh hiệu": {},
+  ".dlg|Lễ tấn phong Quý nhân La Lang Hoa": {},
+  ".dlg|Tin báo": {},
+  ".dlg|Tết Đoan ngọ · Thi cắm hoa lựu, xương bồ": {},
+  ".dlg|Hội Phượng · Thi thơ tán dương tay thiện xạ": {},
+  ".dlg|Đeo «Thi tiên»": {},
+  ".dlg|Tết Thất tịch · Lễ": {},
+  ".dlg|Tết Trung thu · Yến tiệc": {},
+  ".dlg|Tiết Vạn thọ · Thi thêu “Bách thọ đồ”": {},
+  ".dlg|Bổng lộc tháng tám": {},
+  ".dlg|Tết Trùng cửu · Yến tiệc": {},
+  ".dlg|Quẻ Thượng thượng · Con cái": {},
+  ".dlg|Quẻ Thượng thượng · Danh": {},
+  ".dlg|Lễ tấn phong Thường tại Tư Mã Lôi Hà Nhi": {},
+  ".dlg|Tiết Đông chí · Thi đối liễn nắng ngắn đêm dài": {},
+  ".dlg|Quẻ Thượng thượng · Tài nghệ": {},
+  ".dlg|Kính sự phòng báo tin": {},
+  ".dlg|Lễ Lạp bát · Thi vẽ tranh Phật": {},
+  ".dlg|Quẻ Thượng · Con cái": {},
+  ".dlg|Đêm Giao thừa · Thi kết túi lì xì": {},
+  ".dlg|Cống phẩm": {},
+  ".dlg|Tết Nguyên đán · Thi thơ chúc xuân": {},
+  ".dlg|Tết Nguyên tiêu · Thi thắp đèn theo mẫu của Hoàng ": {},
+  ".dlg|Đeo «Tuệ nhãn»": {},
+  ".dlg|Có người đến": {},
+  ".kmov|": {}
  },
  "consoleErr": [
   {
@@ -6695,7 +8307,7 @@
    "n": 1
   },
   ".dlg|Tết Đoan ngọ · Chuyện bên lề hội|378,521": {
-   "left": 309,
+   "left": 292,
    "n": 1
   },
   ".dlg|Nhật thực, sao chổi|378,521": {
@@ -6703,7 +8315,7 @@
    "n": 1
   },
   ".dlg|Hội Phượng · Chuyện bên lề hội|378,521": {
-   "left": 325,
+   "left": 91,
    "n": 1
   },
   "#modal|Phụ tuyến · Tân quân lập uy · Chương # · Hồi #/#|378,809": {
@@ -6715,7 +8327,7 @@
    "n": 1
   },
   ".dlg|Tết Thất tịch · Chuyện bên lề hội|378,521": {
-   "left": 309,
+   "left": 292,
    "n": 1
   },
   "#kg82||378,501": {
@@ -6723,7 +8335,7 @@
    "n": 1
   },
   ".dlg|Lễ Vu Lan · Chuyện bên lề hội|378,521": {
-   "left": 73,
+   "left": 187,
    "n": 1
   },
   ".dlg|Kính sự phòng ghi sổ|378,521": {
@@ -6736,14 +8348,14 @@
   },
   "#kg82||378,534": {
    "left": 284,
-   "n": 1
+   "n": 2
   },
   ".dlg|Tiết Vạn thọ · Chuyện bên lề hội|378,521": {
    "left": 254,
    "n": 1
   },
   ".kbk|Tổng lược|511,519": {
-   "left": 148,
+   "left": 95,
    "n": 1
   },
   ".dlg|Tết Trùng cửu · Chuyện bên lề hội|378,521": {
@@ -6763,7 +8375,7 @@
    "n": 1
   },
   ".dlg|Lễ Lạp bát · Chuyện bên lề hội|378,521": {
-   "left": 89,
+   "left": 292,
    "n": 1
   },
   ".dlg|Án mất trộm ngự khố|378,521": {
@@ -6775,7 +8387,7 @@
    "n": 1
   },
   ".dlg|Đêm Giao thừa · Chuyện bên lề hội|378,521": {
-   "left": 185,
+   "left": 327,
    "n": 1
   },
   ".dlg|Tết Nguyên đán · Chuyện bên lề hội|378,521": {
@@ -6803,7 +8415,7 @@
    "n": 1
   },
   ".dlg|Tiết Thanh minh · Chuyện bên lề hội|378,521": {
-   "left": 70,
+   "left": 169,
    "n": 1
   },
   ".dlg|Yến đầy tháng hoàng tử|378,521": {
@@ -6811,7 +8423,7 @@
    "n": 1
   },
   ".dlg|Hoàng thượng|378,521": {
-   "left": 134,
+   "left": 272,
    "n": 1
   },
   ".dlg|Phụ tuyến · Làm gối thảo mộc dỗ giấc Hoàng thượng |378,532": {
@@ -6828,7 +8440,7 @@
   },
   "#kg82||378,536": {
    "left": 284,
-   "n": 1
+   "n": 2
   },
   ".dlg|Thu săn|378,521": {
    "left": 344,
@@ -6860,15 +8472,15 @@
   },
   ".dlg|Có người đến|378,521": {
    "left": 212,
-   "n": 1
+   "n": 2
   },
   "#kg82||378,486": {
-   "left": 201,
+   "left": 284,
    "n": 1
   },
   "#kg82||378,491": {
    "left": 201,
-   "n": 1
+   "n": 2
   },
   ".dlg|Chuyện trong cung|378,521": {
    "left": 66,
@@ -6879,7 +8491,7 @@
    "n": 1
   },
   ".dlg|Quốc tang|378,521": {
-   "left": 241,
+   "left": 276,
    "n": 1
   },
   ".dlg|Bắt mạch, chữa bệnh|378,521": {
@@ -6932,7 +8544,43 @@
   },
   "#kg82||378,482": {
    "left": 284,
-   "n": 2
+   "n": 3
+  },
+  ".dlg|Thiên tượng|378,521": {
+   "left": 286,
+   "n": 1
+  },
+  ".dlg|Thái hậu bệnh nặng|378,521": {
+   "left": 124,
+   "n": 1
+  },
+  "#kg82||378,483": {
+   "left": 201,
+   "n": 1
+  },
+  "#kg82||378,529": {
+   "left": 62,
+   "n": 1
+  },
+  ".dlg|Đại tuyển tú nữ|378,521": {
+   "left": 345,
+   "n": 1
+  },
+  "#kg82||378,497": {
+   "left": 201,
+   "n": 1
+  },
+  ".dlg|Cấm cung giới nghiêm|378,521": {
+   "left": 34,
+   "n": 1
+  },
+  "#kg82||378,477": {
+   "left": 284,
+   "n": 1
+  },
+  "#kg82||378,502": {
+   "left": 284,
+   "n": 1
   }
  },
  "choicePts": [
@@ -7562,10 +9210,10 @@
     ""
    ],
    "took": {
-    "Trang trước": 187,
-    "Trang sau": 183
+    "Trang trước": 274,
+    "Trang sau": 265
    },
-   "n": 370
+   "n": 539
   },
   {
    "k": ".dlg|Lịch tháng|Tháng sau/Tháng trước/Tiết Thanh minh/mồng 10/mồng 1: Lĩnh bổng lộc · Nội vụ phủ phát đồ/mồng 2/mồng 3/mồng 4/mồng 5: Tiết Thanh minh/mồng 6/mồng 7/mồng 8/mồng 9/ngày 11/ngày 12/ngày 13/ngày 14/ngày 15/ngày 16/ngày 17/ngày 18/ngày 19/ngày 20/ngày 21: Nguyệt tín/ngày 22: Nguyệt tín/ngày 23: Nguyệt tín/ngày 24: Nguyệt tín/ngày 25: Nguyệt tín/ngày 26: Nguyệt tín/ngày 27/ngày 28/ngày 29/ngày 30",
@@ -7911,10 +9559,10 @@
     ""
    ],
    "took": {
-    "Khó lườngChặn ngự giáTốnkhôngThànhdựa vào nhan sắc, ân sủng; tài nghệ nặng ký (m": 10,
-    "Khó lườngTranh sủngTốnkhôngThànhdựa vào ân sủng; tài nghệ góp ít · thành: sủng c": 7
+    "Khó lườngChặn ngự giáTốnkhôngThànhdựa vào nhan sắc, ân sủng; tài nghệ nặng ký (m": 12,
+    "Khó lườngTranh sủngTốnkhôngThànhdựa vào ân sủng; tài nghệ góp ít · thành: sủng c": 8
    },
-   "n": 17
+   "n": 20
   },
   {
    "k": ".dlg|Chuẩn bị thị tẩm|Rất vữngTập trước ThiTốnSức 5ThànhSủng ++Gợi ýSủng ++; Rất vững!/Tắm cánh hoa, xông hươngTốnBạc 15ĐượcSủng ++; lợi nhỉnh hơnGợi ýSủng ++; lợi nhỉ/Điểm trang lộng lẫyTốnBạc 5ĐượcSủng ++; lợi kém hơnGợi ýSủng ++; lợi kém hơn!/Để mộc, nghỉ ngơiTốnkhôngĐượcSức +, Sủng +Gợi ýSức +, Sủng +!",
@@ -8046,12 +9694,12 @@
     ""
    ],
    "took": {
-    "Báo đúng ngàyTốnkhôngĐượcsổ ghi đúng, không ai bắt bẻ đượcMấtthẻ bài tạm cất nhữ": 16,
-    "Báo sớm, nói đã sạch kỳTốnkhôngĐượcthẻ bài vẫn trên khay; tổn Đức; bị ma ma soát": 8,
-    "Tùy duyênBáo lùi vài hômTốnkhôngThànhtùy duyên; có thai thì người ngoài muộn đoá": 7,
-    "Giấu, không báoTốnkhôngĐượcthẻ bài vẫn trên khay; cả cung đồn có tin vui, không ": 12
+    "Báo đúng ngàyTốnkhôngĐượcsổ ghi đúng, không ai bắt bẻ đượcMấtthẻ bài tạm cất nhữ": 20,
+    "Báo sớm, nói đã sạch kỳTốnkhôngĐượcthẻ bài vẫn trên khay; tổn Đức; bị ma ma soát": 14,
+    "Tùy duyênBáo lùi vài hômTốnkhôngThànhtùy duyên; có thai thì người ngoài muộn đoá": 13,
+    "Giấu, không báoTốnkhôngĐượcthẻ bài vẫn trên khay; cả cung đồn có tin vui, không ": 16
    },
-   "n": 43
+   "n": 63
   },
   {
    "k": ".dlg|Kẻ hầu xin|Cho 10 lượngTốnBạc 10Đượcthiện cảm +Gợi ýthiện cảm +!/Từ chốiTốnkhôngĐượcBạc +Mấtthiện cảm −Gợi ýBạc +; nhưng thiện cảm −!",
@@ -8174,9 +9822,10 @@
    ],
    "took": {
     "Chép kinh cầu phúcTốnSức 8ĐượcĐức ++·Thái hậu +": 1,
-    "Lễ Phật rồi vềTốnkhôngĐượckhông": 2
+    "Lễ Phật rồi vềTốnkhôngĐượckhông": 3,
+    "Cúng dường hậu hĩnhTốnBạc 40ĐượcThái hậu ++": 1
    },
-   "n": 3
+   "n": 5
   },
   {
    "k": ".dlg|Lễ Phật đản|Dâng một nén hương, cầu bình an, không dùng bạcTốnSức 15ĐượcĐức ++/Dâng một nén hương, cầu bình anTốnBạc 40ĐượcĐức ++/Làm lễ qua loa rồi về cungTốnĐức 2ĐượcSức ++/Thả đèn hoa đăng cầu phúc cho cungTốnSức 15ĐượcDanh +++",
@@ -8550,9 +10199,10 @@
     ""
    ],
    "took": {
-    "ngày 29": 1
+    "ngày 29": 1,
+    "ngày 15": 1
    },
-   "n": 1
+   "n": 2
   },
   {
    "k": ".dlg|Lịch tháng|Dâng quà Thái hậu/Ghi vào sổ/Luyện đàn/Lễ Phật/ngày 21: Nguyệt tín/ngày 22: Nguyệt tín/ngày 23: Nguyệt tín/ngày 24: Nguyệt tín/ngày 25: Nguyệt tín/ngày 26/ngày 27/ngày 28/ngày 29/ngày 30/Đến thăm Hoàng hậu",
@@ -8684,15 +10334,15 @@
     ""
    ],
    "took": {
-    "Quay phải": 10,
-    "Quay trái": 7,
-    "Trang sức": 9,
-    "Hoa điền": 10,
-    "Trâm cài": 8,
-    "Y phục": 5,
+    "Quay phải": 13,
+    "Quay trái": 8,
+    "Trang sức": 13,
+    "Hoa điền": 11,
+    "Trâm cài": 9,
+    "Y phục": 7,
     "Tất cả": 5
    },
-   "n": 54
+   "n": 66
   },
   {
    "k": ".kscn||Hoa điền/Trang sức/Trâm cài/Tất cả/Y phục",
@@ -8713,12 +10363,12 @@
    ],
    "took": {
     "Hoa điền": 6,
-    "Trang sức": 8,
+    "Trang sức": 10,
     "Trâm cài": 2,
     "Y phục": 5,
-    "Tất cả": 3
+    "Tất cả": 4
    },
-   "n": 24
+   "n": 27
   },
   {
    "k": ".kscn||Hoa điền/Quay phải/Trang sức/Trâm cài/Tất cả/Y phục",
@@ -8980,9 +10630,9 @@
    ],
    "took": {
     "‹ Vòng": 4,
-    "Đeo": 1
+    "Đeo": 2
    },
-   "n": 5
+   "n": 6
   },
   {
    "k": ".dlg||Mặc/‹ Vòng",
@@ -9098,10 +10748,10 @@
     ""
    ],
    "took": {
-    "‹": 43,
-    "›": 35
+    "‹": 44,
+    "›": 39
    },
-   "n": 78
+   "n": 83
   },
   {
    "k": ".dlg|Kính sự phòng|Mong manhChặn ngự giáTốnkhôngThànhdựa vào nhan sắc, ân sủng; tài nghệ nặng ký (m/Mong manhTranh sủngTốnkhôngThànhdựa vào ân sủng; tài nghệ góp ít · thành: sủng c",
@@ -9220,9 +10870,9 @@
     ""
    ],
    "took": {
-    "": 80
+    "": 124
    },
-   "n": 80
+   "n": 124
   },
   {
    "k": ".dlg|Lễ Vu Lan · Chuyện bên lề hội|Cho mượn, nhờ ghi rõ tên tác giảTốnDanh 3·Tâm cơ 2ĐượcĐức ++·Đáp ứng Từ Tử Tô th/Từ chối, bảo nàng ta tự viếtTốnkhôngĐượcDanh +++MấtĐáp ứng Từ Tử Tô thiện cảm −−/Đòi nàng ta đưa bài của nàng ta ra đổiTốnSức 8ĐượcHoàng hậu → ta: thiện cảm ++",
@@ -9581,10 +11231,10 @@
     ""
    ],
    "took": {
-    "HiểmTranh sủngTốnkhôngThànhdựa vào ân sủng; tài nghệ góp ít · thành: sủng chút í": 4,
-    "HiểmChặn ngự giáTốnkhôngThànhdựa vào nhan sắc, ân sủng; tài nghệ nặng ký (môn ng": 5
+    "HiểmTranh sủngTốnkhôngThànhdựa vào ân sủng; tài nghệ góp ít · thành: sủng chút í": 11,
+    "HiểmChặn ngự giáTốnkhôngThànhdựa vào nhan sắc, ân sủng; tài nghệ nặng ký (môn ng": 9
    },
-   "n": 9
+   "n": 20
   },
   {
    "k": ".dlg|Có người đến|Thu làm tai mắtTốnBạc 20Đượccó tai mắt trong cung Trinh tần Thiệu Nghê ThườngMất/Đuổi vềTốnkhôngĐượckhông dính líu, không lộ gìGợi ýkhông dính líu, không lộ gì!",
@@ -9720,9 +11370,9 @@
    ],
    "took": {
     "Cáo lỗi, về cung nghỉTốnkhôngĐượcvề cung nghỉ, không dự lễGợi ývề cung nghỉ, khô": 2,
-    "Cứ thế vào dựTốnkhôngĐượcvào dự lễ như đang mặcGợi ývào dự lễ như đang mặc!": 2
+    "Cứ thế vào dựTốnkhôngĐượcvào dự lễ như đang mặcGợi ývào dự lễ như đang mặc!": 4
    },
-   "n": 4
+   "n": 6
   },
   {
    "k": ".dlg|Tiết Đông chí · Chuyện bên lề hội|Chia than cho cả hai cung dùng chungTốnSức 8ĐượcĐức ++/Hỏi thẳng Thường tại Từ Tử Tô trước mặt người cùng cungTốnkhôngĐượcDanh ++·Tâm c/Nhờ ma ma soát sổ thanTốnSủng 3ĐượcDanh +++·Hoàng hậu → ta: thiện cảm ++MấtThườn",
@@ -9972,9 +11622,10 @@
     ""
    ],
    "took": {
-    "Chịu rét cho quaTốnSức 8Đượcgiữ lại 20 lượng bạcKèmnhiễm phong hàn: khả năng thấ": 2
+    "Chịu rét cho quaTốnSức 8Đượcgiữ lại 20 lượng bạcKèmnhiễm phong hàn: khả năng thấ": 2,
+    "Bỏ bạc mua thêm thanTốnBạc 20Đượcqua mùa rét yên ổn": 1
    },
-   "n": 2
+   "n": 3
   },
   {
    "k": ".dlg|Án mất trộm ngự khố|Cáo bệnh, rời điệnTốnDanh 10·Đức 5ĐượcSức +++·Bạc +++/Quý phiNói đỡ Quý phi Nghiêm Lạc Anh, xin đợi chứng cứTốnDanh 5ĐượcĐức ++·Quý ph/Tự xin điều tra, nhận hết việc nặngTốnSức 12ĐượcDanh ++",
@@ -10352,9 +12003,10 @@
    ],
    "took": {
     "mồng 3": 1,
-    "mồng 10": 1
+    "mồng 10": 1,
+    "ngày 15": 1
    },
-   "n": 2
+   "n": 3
   },
   {
    "k": ".dlg|Lịch tháng|Dâng quà Thái hậu/Ghi vào sổ/Luyện đàn/Lễ Phật/Đến thăm Hoàng hậu",
@@ -10483,10 +12135,10 @@
     ""
    ],
    "took": {
-    "Tùy duyênChặn ngự giáTốnkhôngThànhdựa vào nhan sắc, ân sủng; tài nghệ nặng ký (m": 2,
-    "Tùy duyênTranh sủngTốnkhôngThànhdựa vào ân sủng; tài nghệ góp ít · thành: sủng c": 3
+    "Tùy duyênChặn ngự giáTốnkhôngThànhdựa vào nhan sắc, ân sủng; tài nghệ nặng ký (m": 4,
+    "Tùy duyênTranh sủngTốnkhôngThànhdựa vào ân sủng; tài nghệ góp ít · thành: sủng c": 5
    },
-   "n": 5
+   "n": 9
   },
   {
    "k": ".dlg|Đêm thị tẩm|Có cơThì thầm nói xấu Trinh tần Thiệu Nghê ThườngTốnkhôngThànhĐối thủ: Sủng −Gợi/Im lặng, tựa vai ngàiTốnkhôngĐượcÂn tình +Gợi ýÂn tình +!/VữngXin ân cho gia đìnhTốnkhôngThànhDanh +, Bạc +Gợi ýDanh +, Bạc +!/Xin tha cho cung nữ bị phạtTốnkhôngĐượcĐức +, Ân tình +Gợi ýĐức +, Ân tình +!",
@@ -10596,9 +12248,12 @@
    ],
    "took": {
     "ngày 21: Nguyệt tín": 1,
-    "ngày 11": 1
+    "ngày 11": 1,
+    "ngày 20": 1,
+    "ngày 15": 1,
+    "ngày 19": 1
    },
-   "n": 2
+   "n": 5
   },
   {
    "k": ".dlg|Lịch tháng|Dâng quà Thái hậu/Ghi vào sổ/Luyện đàn/Lễ Phật/mồng 10/mồng 1: Lĩnh bổng lộc · Nội vụ phủ phát đồ/mồng 2/mồng 3/mồng 4/mồng 5/mồng 6/mồng 7/mồng 8/mồng 9/ngày 11/ngày 12/ngày 13/ngày 14/ngày 15/ngày 16/ngày 17/ngày 18/ngày 19/ngày 20/ngày 21: Nguyệt tín/ngày 22: Nguyệt tín/ngày 23: Nguyệt tín/ngày 24: Nguyệt tín/ngày 25: Nguyệt tín/ngày 26: Nguyệt tín/ngày 27: Nguyệt tín/ngày 28/ngày 29/ngày 30/Đến thăm Hoàng hậu",
@@ -11473,9 +13128,10 @@
     ""
    ],
    "took": {
-    "Cài trâm hoa lụa (Hồng) của mìnhTốn1 khắcĐượccó màu Hồng cho lễGợi ýcó màu Hồng ": 2
+    "Cài trâm hoa lụa (Hồng) của mìnhTốn1 khắcĐượccó màu Hồng cho lễGợi ýcó màu Hồng ": 2,
+    "Cứ thế vào dựTốnkhôngĐượcvào dự lễ như đang mặcGợi ývào dự lễ như đang mặc!": 2
    },
-   "n": 2
+   "n": 4
   },
   {
    "k": ".dlg|Tết Thất tịch · Chuyện bên lề hội|Choàng khăn, ở lại tới cuối hộiTốnSức 15ĐượcDanh +++/Mời mọi người cùng uống trà nóng, không dùng bạcTốnSức 15ĐượcHoàng hậu → ta: thi/Mời mọi người cùng uống trà nóngTốnBạc 40ĐượcHoàng hậu → ta: thiện cảm ++/Về cung nghỉ cho đỡ lạnhTốnDanh 2ĐượcSức ++",
@@ -11842,10 +13498,10 @@
     ""
    ],
    "took": {
-    "Cài": 4,
+    "Cài": 5,
     "‹ Vòng": 1
    },
-   "n": 5
+   "n": 6
   },
   {
    "k": "#kg82||Giữ đồ hôm quamặc như cũ/Hoa điền 0/Mặc bộ này/Thoa bạc song điệp · Trâm cài/Thoa bạc song điệp · Trâm cài/TháoTốnkhôngĐượccất vào rương·ô Cài tóc để trống/Trang sức 5/Trâm bạc ngọc lan/Trâm bạc ngọc lan · Trâm cài/Trâm cài 5/Trâm hoa lụa · Trâm cài/Trâm đồng mai hoa · Trâm cài/Tất cả 14/Y phục 4/Áo lụa Hàng Châu vân thủy",
@@ -12601,9 +14257,9 @@
     ""
    ],
    "took": {
-    "Rất vữngTập trước ThiTốnSức 5ThànhSủng ++Gợi ýSủng ++; Rất vững!": 13
+    "Rất vữngTập trước ThiTốnSức 5ThànhSủng ++Gợi ýSủng ++; Rất vững!": 31
    },
-   "n": 13
+   "n": 31
   },
   {
    "k": ".dlg|Đêm thị tẩm|Có cơThì thầm nói xấu Quý nhân Từ Tử TôTốnkhôngThànhĐối thủ: Sủng −−−BạiSủng −−G/Im lặng, tựa vai ngàiTốnkhôngĐượcÂn tình ++Gợi ýÂn tình ++!/VữngXin ân cho gia đìnhTốnkhôngThànhDanh ++, Bạc ++BạiSủng −−Gợi ýDanh ++, Bạc +/Xin tha cho cung nữ bị phạtTốnkhôngĐượcĐức ++, Ân tình +Gợi ýĐức ++, Ân tình +!",
@@ -13555,9 +15211,10 @@
     ""
    ],
    "took": {
-    "Tùy duyênNhờ cha nói giúp trước triềuTốnkhôngThànhDanh ++BạiTốn công, không được": 1
+    "Tùy duyênNhờ cha nói giúp trước triềuTốnkhôngThànhDanh ++BạiTốn công, không được": 2,
+    "Nhận quà nhà gửi vàoTốnkhôngĐượcBạc ++": 1
    },
-   "n": 1
+   "n": 3
   },
   {
    "k": ".kfoc||Giao thiệp 4/7/Mưu kế 1/1/Đi lại 0/1",
@@ -13732,10 +15389,10 @@
     ""
    ],
    "took": {
-    "Quay trái": 7,
-    "Quay phải": 4
+    "Quay trái": 10,
+    "Quay phải": 8
    },
-   "n": 11
+   "n": 18
   },
   {
    "k": ".dlg|Danh hiệu|Danh hiệu 4/38/Mục tiêu/Thiên mệnh/Đeo «Bảng vàng đề tên»TốnkhôngĐượckhôngGhi chúchọn một: Thêm Danh hay Tài nghệ h/Đổi phần thưởng «Sen nở trong bùn»TốnkhôngĐượckhôngGhi chúchọn một: Thêm Danh ha",
@@ -14150,9 +15807,9 @@
     ""
    ],
    "took": {
-    "Thắp nén hương rồi luiTốnkhôngĐượckhông": 1
+    "Thắp nén hương rồi luiTốnkhôngĐượckhông": 2
    },
-   "n": 1
+   "n": 2
   },
   {
    "k": ".dlg|Quốc tang|Khẽ nhắc nàng ta tháo trâm xuốngTốnkhôngĐượcĐức +++MấtĐáp ứng Khâu Ý Hoan thiện /Kéo khăn tang che giúp nàng taTốnDanh 2ĐượcĐáp ứng Khâu Ý Hoan thiện cảm ++/Làm như không trông thấyTốnĐức 4ĐượcSức ++",
@@ -14434,10 +16091,12 @@
    ],
    "took": {
     "Y phục": 1,
-    "Tất cả": 1,
-    "Hoa điền": 3
+    "Tất cả": 2,
+    "Hoa điền": 5,
+    "Quay trái": 3,
+    "Trâm cài": 1
    },
-   "n": 5
+   "n": 12
   },
   {
    "k": ".kscn||Quay phải/Quay trái/Trâm cài/Tất cả/Y phục",
@@ -15197,9 +16856,10 @@
     ""
    ],
    "took": {
-    "Bỏ qua · kết quả thường": 2
+    "Bỏ qua · kết quả thường": 4,
+    "Sẵn sàngbắt đầu chơi": 1
    },
-   "n": 2
+   "n": 5
   },
   {
    "k": ".dlg|Kỳ nguyệt sự|Báo sớm, nói đã sạch kỳTốnkhôngĐượcthẻ bài vẫn trên khay; tổn Đức; bị ma ma soát/Báo đúng ngàyTốnkhôngĐượcsổ ghi đúng, không ai bắt bẻ đượcMấtthẻ bài tạm cất nhữ/Giấu, không báoTốnkhôngĐượcthẻ bài vẫn trên khay; cả cung đồn có tin vui, không /Khó lườngBáo lùi vài hômTốnkhôngThànhkhó lường; có thai thì người ngoài muộn đoá",
@@ -16099,9 +17759,9 @@
     ""
    ],
    "took": {
-    "Điểm trangĐoan trang: Có cơ · Kiều diễm: Khó lường · Khuynh thành: Mong manh": 1
+    "Điểm trangĐoan trang: Có cơ · Kiều diễm: Khó lường · Khuynh thành: Mong manh": 2
    },
-   "n": 1
+   "n": 2
   },
   {
    "k": ".dlg|Kính sự phòng báo tin|Cáo bệnhTốnkhôngĐượcSức ++, nghỉ trọn một đêm cho lại sứcMấtSủng −−, nhường đêmG/Tiến cử Cung nữ thân tín tam đẳng Trình Tố Trân hầu thayTốnkhôngĐượcCung nữ thân/Tắm gội chờ giáTốnkhôngĐượcđược thị tẩm, gần Hoàng thượng đêm nayGợi ýđược thị t",
@@ -16155,10 +17815,10 @@
     ""
    ],
    "took": {
-    "Giữ bài thơ, đáp lạiTốnkhôngĐượctình ý ++Mấtbài thơ là tang vật nếu bị lụcGợi ýt": 2,
-    "Đốt đi, làm ngơTốnkhôngĐượcĐức +Mấtkhông để lại tang vật, tình ý −−Gợi ýĐức +; n": 1
+    "Giữ bài thơ, đáp lạiTốnkhôngĐượctình ý ++Mấtbài thơ là tang vật nếu bị lụcGợi ýt": 3,
+    "Đốt đi, làm ngơTốnkhôngĐượcĐức +Mấtkhông để lại tang vật, tình ý −−Gợi ýĐức +; n": 2
    },
-   "n": 3
+   "n": 5
   },
   {
    "k": ".dlg|Bổng lộc tháng năm|Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−Gợi ýBạc +; nhưng Danh −−!/Chu toàn lễ nghĩaTốnBạc 10ĐượcDanh +, giữ thể diệnGợi ýDanh +, giữ thể diện!",
@@ -16172,9 +17832,10 @@
     ""
    ],
    "took": {
-    "Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−Gợi ýBạc +; nhưng Danh −−!": 1
+    "Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−Gợi ýBạc +; nhưng Danh −−!": 2,
+    "Chu toàn lễ nghĩaTốnBạc 10ĐượcDanh +, giữ thể diệnGợi ýDanh +, giữ thể diện!": 1
    },
-   "n": 1
+   "n": 3
   },
   {
    "k": ".dlg|Hội Phượng · Đặt cược|Khó lườngCược thị vệ họ ĐoànTốnBạc 20ThànhBạc ++Bạimất tiền cượcGợi ýBạc ++; Khó/Không cược, chỉ xemTốnkhôngĐượckhôngGợi ýkhông được mất gì!/Mong manhCược thị vệ họ HáchTốnBạc 20ThànhBạc +++Bạimất tiền cượcGợi ýBạc +++; M",
@@ -16260,9 +17921,10 @@
     ""
    ],
    "took": {
-    "Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−Gợi ýBạc +; nhưng Danh −−!": 1
+    "Bớt lễ nghĩaTốnkhôngĐượcBạc +MấtDanh −−Gợi ýBạc +; nhưng Danh −−!": 2,
+    "Chu toàn lễ nghĩaTốnBạc 10ĐượcDanh +, giữ thể diệnGợi ýDanh +, giữ thể diện!": 1
    },
-   "n": 1
+   "n": 3
   },
   {
    "k": ".dlg|Thi tài ngày Thất tịch|Bỏ thiTốnkhôngĐượckhôngGợi ýkhông được mất gì!/Vào thi (tự chơi phần thi)TốnSức 6Đượcđêm ấy được thị tẩm, đứng đầu, Sủng +++Mất",
@@ -16276,9 +17938,10 @@
     ""
    ],
    "took": {
-    "Vào thi (tự chơi phần thi)TốnSức 6Đượcđêm ấy được thị tẩm, đứng đầu, Sủng +++Mất": 1
+    "Vào thi (tự chơi phần thi)TốnSức 6Đượcđêm ấy được thị tẩm, đứng đầu, Sủng +++Mất": 2,
+    "Bỏ thiTốnkhôngĐượckhôngGợi ýkhông được mất gì!": 1
    },
-   "n": 1
+   "n": 3
   },
   {
    "k": ".dlg|Tết Thất tịch · Thi đấu cờ bên hồ ngắm sao|Bỏ thiTốnkhôngĐượckhông/Vào thi (tự chơi phần thi)TốnSức 6Đượcđêm ấy được thị tẩm·đoạt giải·Sủng ++·Danh",
@@ -16305,8 +17968,8 @@
   },
   "ts|.kscn|": {
    "n": 5,
-   "t": 1795964314241,
-   "last": 1795964318144
+   "t": 1795968933212,
+   "last": 1795968937147
   },
   "ts|#kmrew|": {
    "n": 1,
@@ -16315,13 +17978,13 @@
   },
   "ts|#kdaytc|": {
    "n": 1,
-   "t": 1795964284316,
-   "last": 1795964284316
+   "t": 1795969121791,
+   "last": 1795969121791
   },
   "ts|.kne|": {
    "n": 1,
-   "t": 1795964285343,
-   "last": 1795964285343
+   "t": 1795969109659,
+   "last": 1795969109659
   }
  },
  "_nhW": {
@@ -16349,7 +18012,7 @@
   "_type": "Page",
   "_guid": "page@15e8e4dc25ad1296f67bec7c6fe25bc8"
  },
- "_mvMs": 35,
+ "_mvMs": 33,
  "_areaW": {
   "area|.dlg|Đông sở": 1,
   "area|.kscn|": 3
@@ -16417,7 +18080,31 @@
   ".dlg|Lễ Lạp bát · Lời mời: Thi đối liễn cửa Phật đường|538|Rất vữngGhi tên dự thi câu đốiTốnkhôngTh": 1,
   ".dlg|Yến tiệc đầu xuân · Lời mời|544|Mong manhGhi tên dâng múa (theo Vũ, Sắc)": 1,
   ".dlg|Tết Nguyên đán · Lời mời: Thi cắt hoa giấy ngày Nh|550|Mong manhGhi tên dự thi khéo tayTốnkhông": 1,
-  ".dlg|Tiết Thanh minh · Lời mời: Thi thơ “Thanh minh vũ”|574|Rất vữngGhi tên dự thi thơTốnkhôngThànhđ": 1
+  ".dlg|Tiết Thanh minh · Lời mời: Thi thơ “Thanh minh vũ”|574|Rất vữngGhi tên dự thi thơTốnkhôngThànhđ": 1,
+  ".dlg|Tết Đoan ngọ · Lời mời: Thi gói bánh ú|599|Mong manhGhi tên dự thi bếp núcTốnkhôngT": 1,
+  ".dlg|Hội Phượng · Lời mời: Thi đàn tỳ bà bên bãi ngựa|611|Mong manhGhi tên dự thi đànTốnkhôngThành": 1,
+  ".dlg|Hội Phượng · Lời mời: Thi đàn tỳ bà bên bãi ngựa|612|Mong manhGhi tên dự thi đànTốnkhôngThành": 1,
+  ".dlg|Hội Phượng · Lời mời: Thi múa kiếm tiệc tối|616|Mong manhGhi tên dự thi múaTốnkhôngThành": 1,
+  ".dlg|Thi tài ngày Thất tịch · Lời mời|617|Mong manhGhi tên dâng thơ (theo Tài, Thi": 1,
+  ".dlg|Bắt mạch, chữa bệnh|638|Tĩnh dưỡng · nhẹKhó lườngTốn4 khắcThànhS": 1,
+  ".dlg|Bắt mạch, chữa bệnh|640|Truyền thái y · nặngCó cơTốn1 khắc·Bạc 4": 1,
+  ".dlg|Yến tiệc đầu xuân · Lời mời|688|Mong manhGhi tên dâng múa (theo Vũ, Sắc)": 1,
+  ".dlg|Tết Nguyên đán · Lời mời: Thi câu đối Tết|694|Mong manhGhi tên dự thi câu đốiTốnkhôngT": 1,
+  ".dlg|Bắt mạch, chữa bệnh|698|Tĩnh dưỡng · nhẹKhó lườngTốn4 khắcThànhS": 1,
+  ".dlg|Tết Nguyên tiêu · Lời mời: Thi thêu khăn rằm tháng|700|Mong manhGhi tên dự thi thêuTốnkhôngThàn": 1,
+  ".dlg|Tiết Thanh minh · Lời mời: Thi bắn cung dưới liễu|718|Mong manhGhi tên dự thi bắn cungTốnkhông": 1,
+  ".dlg|Tết Đoan ngọ · Lời mời: Thi cắm hoa lựu, xương bồ|742|VữngGhi tên dự thi cắm hoaTốnkhôngThànhđ": 1,
+  ".dlg|Hội Phượng · Lời mời: Thi thơ tán dương tay thiện |754|Rất vữngGhi tên dự thi thơTốnkhôngThànhđ": 1,
+  ".dlg|Hội Phượng · Lời mời: Thi bắn cung trên lưng ngựa|760|Mong manhGhi tên dự thi bắn cungTốnkhông": 1,
+  ".dlg|Thi tài ngày Thất tịch · Lời mời|761|Mong manhGhi tên dâng thơ (theo Tài, Thi": 1,
+  ".dlg|Tiết Vạn thọ · Lời mời: Thi thêu “Bách thọ đồ”|786|Mong manhGhi tên dự thi thêuTốnkhôngThàn": 1,
+  ".dlg|Tiết Đông chí · Lời mời: Thi đối liễn nắng ngắn đê|820|Mong manhGhi tên dự thi câu đốiTốnkhôngT": 1,
+  ".dlg|Lễ Lạp bát · Lời mời: Thi vẽ tranh Phật|826|Mong manhGhi tên dự thi vẽTốnkhôngThànhđ": 1,
+  ".dlg|Yến tiệc đầu xuân · Lời mời|832|Mong manhGhi tên dâng múa (theo Vũ, Sắc)": 1,
+  ".dlg|Đêm Giao thừa · Lời mời: Thi kết túi lì xì|835|Mong manhGhi tên dự thi khéo tayTốnkhông": 1,
+  ".dlg|Tết Nguyên đán · Lời mời: Thi thơ chúc xuân|838|Rất vữngGhi tên dự thi thơTốnkhôngThànhđ": 1,
+  ".dlg|Tết Nguyên tiêu · Lời mời: Thi thắp đèn theo mẫu c|844|Có cơGhi tên dự thi thắp đènTốnkhôngThàn": 1,
+  ".dlg|Tiết Thanh minh · Lời mời: Thi đầu hồ ngày đạp tha|863|Khó lườngGhi tên dự thi đầu hồTốnkhôngTh": 1
  },
  "_pickBlock": {
   ".dlg|Bắt mạch, chữa bệnh|26": [
@@ -16615,6 +18302,91 @@
   ],
   ".dlg|Tiết Thanh minh · Lời mời: Thi thơ “Thanh minh vũ”|574": [
    "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Tết Đoan ngọ · Lời mời: Thi gói bánh ú|599": [
+   "VữngGhi tên, bỏ bạc mời thầy kèm trướcTố",
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Hội Phượng · Lời mời: Thi đàn tỳ bà bên bãi ngựa|611": [
+   "Khó lườngGhi tên, bỏ bạc mời thầy kèm tr",
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Hội Phượng · Lời mời: Thi đàn tỳ bà bên bãi ngựa|612": [],
+  ".dlg|Hội Phượng · Lời mời: Thi múa kiếm tiệc tối|616": [
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Thi tài ngày Thất tịch · Lời mời|617": [
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Bắt mạch, chữa bệnh|638": [
+   "Sang Thái y viện xin thuốc · vừaTùy duyê",
+   "Truyền thái y · nặngCó cơTốn1 khắc·Bạc 4",
+   "Cầu xin ngự y · nặngCó cơTốn2 khắc·Sủng "
+  ],
+  ".dlg|Bắt mạch, chữa bệnh|640": [
+   "Sang Thái y viện xin thuốc · vừaTùy duyê",
+   "Cầu xin ngự y · nặngCó cơTốn2 khắc·Sủng "
+  ],
+  ".dlg|Yến tiệc đầu xuân · Lời mời|688": [
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Tết Nguyên đán · Lời mời: Thi câu đối Tết|694": [
+   "VữngGhi tên, bỏ bạc mời thầy kèm trướcTố",
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Bắt mạch, chữa bệnh|698": [
+   "Sang Thái y viện xin thuốc · vừaCó cơTốn",
+   "Truyền thái y · nặngVữngTốn1 khắc·Bạc 40",
+   "Cầu xin ngự y · nặngVữngTốn2 khắc·Sủng 4"
+  ],
+  ".dlg|Tết Nguyên tiêu · Lời mời: Thi thêu khăn rằm tháng|700": [
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Tiết Thanh minh · Lời mời: Thi bắn cung dưới liễu|718": [
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Tết Đoan ngọ · Lời mời: Thi cắm hoa lựu, xương bồ|742": [
+   "Rất vữngGhi tên, bỏ bạc mời thầy kèm trư",
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Hội Phượng · Lời mời: Thi thơ tán dương tay thiện |754": [
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Hội Phượng · Lời mời: Thi bắn cung trên lưng ngựa|760": [
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Thi tài ngày Thất tịch · Lời mời|761": [
+   "Khó lườngDâng thơ, bỏ bạc mời thầy kèm t",
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Tiết Vạn thọ · Lời mời: Thi thêu “Bách thọ đồ”|786": [
+   "Khó lườngGhi tên, bỏ bạc mời thầy kèm tr",
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Tiết Đông chí · Lời mời: Thi đối liễn nắng ngắn đê|820": [
+   "Có cơGhi tên, bỏ bạc mời thầy kèm trướcT",
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Lễ Lạp bát · Lời mời: Thi vẽ tranh Phật|826": [
+   "Khó lườngGhi tên, bỏ bạc mời thầy kèm tr",
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Yến tiệc đầu xuân · Lời mời|832": [
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Đêm Giao thừa · Lời mời: Thi kết túi lì xì|835": [
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Tết Nguyên đán · Lời mời: Thi thơ chúc xuân|838": [
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Tết Nguyên tiêu · Lời mời: Thi thắp đèn theo mẫu c|844": [
+   "Rất vữngGhi tên, bỏ bạc mời thầy kèm trư",
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
+  ],
+  ".dlg|Tiết Thanh minh · Lời mời: Thi đầu hồ ngày đạp tha|863": [
+   "Rất vữngGhi tên, bỏ bạc mời thầy kèm trư",
+   "Không dựTốnkhôngĐượckhôngGợi ýkhông được"
   ]
  },
  "_skipW": {
@@ -16624,7 +18396,7 @@
   }
  },
  "_deadRel": {
-  ".kscn|": 12
+  ".kscn|": 15
  },
  "offers": [
   {
@@ -17186,7 +18958,193 @@
    "kind": "decree",
    "rule": 2,
    "picked": false
+  },
+  {
+   "buoi": 713,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Đại tuyển tú nữ»",
+   "label": "Tặng quà làm quenTốnBạc 20ĐượcMột vị Đáp ứng quý ta ++",
+   "kind": "select",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 713,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Đại tuyển tú nữ»",
+   "label": "Ra oai phủ đầuTốnkhôngĐượcmột vị Đáp ứng sợ taKèmMột vị Đáp ",
+   "kind": "select",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 713,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Đại tuyển tú nữ»",
+   "label": "Đứng xem rồi vềTốnkhôngĐượckhông",
+   "kind": "select",
+   "rule": 2,
+   "picked": true
+  },
+  {
+   "buoi": 713,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Đại tuyển tú nữ»",
+   "label": "Đứng ngoài xem rồi lui vềTốnĐức 3ĐượcSức ++",
+   "kind": "select",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 713,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Đại tuyển tú nữ»",
+   "label": "Nói giúp Đáp ứng Tư Mã Lôi Hà Nhi với ma maTốnHoàng hậu → ta",
+   "kind": "select",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 713,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Đại tuyển tú nữ»",
+   "label": "Nhường gian phòng của cung taTốnSức 8·Danh 6ĐượcĐáp ứng Tư M",
+   "kind": "select",
+   "rule": 2,
+   "picked": true
+  },
+  {
+   "buoi": 723,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Thường tại Hoa Dung Âm»",
+   "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+   "kind": "decree",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 723,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Thường tại Hoa Dung Âm»",
+   "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 4642)!",
+   "kind": "decree",
+   "rule": 2,
+   "picked": true
+  },
+  {
+   "buoi": 723,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Thường tại Hoa Dung Âm»",
+   "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+   "kind": "decree",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 723,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Thường tại Hoa Dung Âm»",
+   "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+   "kind": "decree",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 735,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Quý nhân La Lang Hoa»",
+   "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+   "kind": "decree",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 735,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Quý nhân La Lang Hoa»",
+   "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 4790)!",
+   "kind": "decree",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 735,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Quý nhân La Lang Hoa»",
+   "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+   "kind": "decree",
+   "rule": 2,
+   "picked": true
+  },
+  {
+   "buoi": 735,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Quý nhân La Lang Hoa»",
+   "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+   "kind": "decree",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 819,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Thường tại Tư Mã Lôi Hà Nhi»",
+   "label": "Đến chúc mừngTốnSức 5Đượcthiện cảm ++·nàng ta nhớ ta đếnCần✓",
+   "kind": "decree",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 819,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Thường tại Tư Mã Lôi Hà Nhi»",
+   "label": "Gửi lễ mừngTốnBạc 15Đượcthiện cảm ++Cần✓ Bạc 15 (có 5402)!",
+   "kind": "decree",
+   "rule": 2,
+   "picked": true
+  },
+  {
+   "buoi": 819,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Thường tại Tư Mã Lôi Hà Nhi»",
+   "label": "Gửi quà mừngTốnmón quà 1Đượcthiện cảm theo món quà, nàng ta ",
+   "kind": "decree",
+   "rule": 2,
+   "picked": false
+  },
+  {
+   "buoi": 819,
+   "y": 6,
+   "rank": 2,
+   "screen": ".dlg «Lễ tấn phong Thường tại Tư Mã Lôi Hà Nhi»",
+   "label": "Không đếnTốnkhôngĐượcSức ++Kèmthiện cảm −−·oán ta ++!",
+   "kind": "decree",
+   "rule": 2,
+   "picked": false
   }
  ],
- "_kip": {}
+ "_kip": {},
+ "_kipBan": {
+  ".dlg «Biếu quà làm lành»|Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ": 677
+ },
+ "t": {
+  "total": 15687341
+ }
 }

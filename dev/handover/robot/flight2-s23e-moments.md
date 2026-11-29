@@ -341,3 +341,21 @@ Format: game date · screen · feeling · what happened · shot (relative to the
 - year 4 · turn 45 · tuần 2 · buổi 2 · rank 2 · .kscn «» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-540.png
 - year 5 · turn 47 · tuần 1 · buổi 2 · rank 2 · .dlg «Áo trái mùa» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-560.png
 - year 5 · turn 49 · tuần 0 · buổi 2 · rank 2 · .kscn «» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-580.png
+- year 5 · turn 50 · tuần 1 · buổi 0 · rank 2 · .kscn «» · ODD · [harness] picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Chuẩn bị thị tẩm») → tapped «Y phục» · -
+- year 5 · turn 50 · tuần 1 · buổi 0 · rank 2 · .kscn «» · ODD · [harness] picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Chuẩn bị thị tẩm») → tapped «Quay trái» · -
+- year 5 · turn 50 · tuần 2 · buổi 2 · rank 2 · .dlg «Lễ Phật đản» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-600.png
+- year 5 · turn 52 · tuần 1 · buổi 2 · rank 2 · page «Ngọc Thanh các · Ở đây còn 2 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-620.png
+- year 5 · turn 54 · tuần 0 · buổi 2 · rank 2 · .kscn «» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-640.png
+- year 5 · turn 55 · tuần 2 · buổi 2 · rank 2 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-660.png
+- year 5 · turn 56 · tuần 2 · buổi 1 · rank 2 · .kscn · ODD · [game] item pick grid «» re-opened 3× by «Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi · -
+- year 5 · turn 57 · tuần 1 · buổi 2 · rank 2 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-680.png
+- year 6 · turn 59 · tuần 0 · buổi 2 · rank 2 · .dlg «Tết Nguyên tiêu · Lời mời: Thi thêu khăn rằm tháng» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-700.png
+- year 6 · turn 60 · tuần 2 · buổi 2 · rank 2 · page «Ngọc Thanh các · Không gặp ai.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-720.png
+- year 6 · turn 62 · tuần 1 · buổi 2 · rank 2 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-740.png
+- year 6 · turn 64 · tuần 0 · buổi 2 · rank 2 · .dlg «Bị lấy trộm» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-760.png
+- year 6 · turn 65 · tuần 2 · buổi 2 · rank 2 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-780.png
+- year 6 · turn 67 · tuần 1 · buổi 2 · rank 2 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-800.png
+- year 6 · turn 69 · tuần 0 · buổi 2 · rank 2 · .dlg «Thỉnh bình an mạch» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-820.png
+- year 6 · turn 70 · tuần 2 · buổi 2 · rank 2 · .dlg «Đêm Giao thừa · Thi kết túi lì xì» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-840.png
+- year 7 · turn 72 · tuần 1 · buổi 2 · rank 2 · .dlg «Việc khó xử» · LOOK · every-20-buổi look (runner: write how it feels) · shots-flight2-s23e/m-look-860.png
+- year 7 · turn 73 · tuần 0 · buổi 0 · rank 2 · ending · EVENT · life over: Xuất gia — Xuất gia làm ni cô · age 25 · buổi 865 · bugs 13 · stuck 0 · dead buttons 0 · shots-flight2-s23e/end.png

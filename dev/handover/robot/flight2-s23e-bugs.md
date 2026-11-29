@@ -1,9 +1,10 @@
-# flight2-s23e — T4 life record (partial, still running at 15:00Z)
-Life: flight2-s23e · fold 755x1000 · cautious · seed 2026112628 · FLIGHT BUILD 64444069 (full 644440690267777931e5680d24e75f14a4079a60; stamp s e124b118 b fa4c99882edd t 2026-11-29T11:36Z) · harness review/flight2-harness-p2 2e01affc · pick «Ghi tên|Tĩnh dưỡng|Truyền thái y». Started 11:58Z by F c2 RESTART ORDER.
-At 15:00Z: alive, buổi 593, year 5, rank 2 (1 at y1–y4, 2 at y4 b~480), stuck 0, dead 0, **PLAYSTOP 0**, no illness / reign warning / ending yet.
-## Rows (10 in json at 14:59Z)
-- kveil «no way out» at b0 = pre-life loader «Đang bày tranh…» (shot nohit-*.png in /home/user/oute) — harness note.
-- 2× two-tap family (hand «Trò chuyện với Tú nữ…»; plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ») — known F-TWOTAP.
-- kipgo off-screen after 8 scrolls — harness (KK78).
-- area-tap blocked «Tinh phẩm Vòng ngọc khảm vàng» — harness.
-- 5× dress picker stalled (.kscn, last refused tap «Ta biết rồi») — harness.
+# flight2-s23e — LIFE DONE (seat s23 #1, T4 on FLIGHT BUILD)
+Life: flight2-s23e · fold 755x1000 · cautious · seed 2026112628 · FLIGHT BUILD 64444069 (644440690267777931e5680d24e75f14a4079a60; stamp s e124b118 b fa4c99882edd) · harness review/flight2-harness-p2 2e01affc · pick «Ghi tên|Tĩnh dưỡng|Truyền thái y».
+Result: **LIFE DONE — Xuất gia, age 25, year 7 buổi 865, rank 2 at the end (Quý nhân highest), taps 7324, stuck 0, dead 0, bugs 13, VALID** (audit: game-imposed; last tap non-exit option «Cáo bệnh»).
+Ending card (flight2-s23e-end.png, readable, «Chuyển kiếp» works): «Năm thứ bảy, Hoàng thượng niên hiệu Thừa Bình **băng hà, thọ 27 tuổi**. **Thích khách lên vào tẩm điện hành thích.** Hoàng tử Vĩnh Tuyên lên ngôi. Ta không con cái, phẩm vị thấp; theo lệ cũ cùng các cung tần khác cạo tóc vào chùa».
+## PLAYSTOP CANDIDATE — «life ends with no warning» (for MAIN/F to rule)
+Evidence: the last 402 recorded actions (trace steps 14931–15684, ≈ the last 25–30 buổi, kept in flight2-s23e.json `trace`) contain NO reign/Emperor warning dialog (grep nhường / phế / lật / Triều cục / băng hà / long thể / Sớ / tân quân: only «Cống phẩm» «Khiêm nhường…» matches) — the life went from a normal day (Lật thẻ «Thấp», «Kính sự phòng báo tin» choice «Cáo bệnh» — robot tapped it, last bot tap) straight to the ending card. The Emperor was ASSASSINATED («thích khách … hành thích») = a reign-end by murder, not abdication/deposition. The flight note says RE-WARN covers «phế/lật đổ/nhường ngôi» (bfcf262a); this băng-hà-by-assassination ending shows no equivalent warning. If MAIN's design says sudden death needs no warning → mark DESIGNED. Way-out check: the ending card is readable and «Chuyển kiếp» works (no stuck state); this is only the «no warning» category. Seed 2026112628, buổi 865, Fold 755x1000, FLIGHT 64444069.
+## Other rows (13 in json, all harness/known)
+loader «no way out» at b0 (harness) · 2× two-tap (F-TWOTAP family) · kipgo off-screen (KK78 harness) · area-tap blocked (harness) · 7× dress-picker stalled (harness) · 1× item-pick grid re-open «Đồ trong rương» (F-GIFTPICK family, known) .
+## Rank over time
+rank 1 y1–y4 → 2 at y4 b~480 → 2 to the end (no demotion seen). No illness dialog; no reign warning in 865 buổi.
