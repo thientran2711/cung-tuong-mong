@@ -1,1 +1,1 @@
-Khi tranh tải chậm, lớp «Đang bày tranh…» tự mở sau ít giây, không còn che kín màn hình mãi.
+Hệ quả xảy ra dù thành hay bại («kèm ngay») nay ghi riêng trên hai khối THÀNH / BẠI, không còn lẫn vào phần BẠI.
