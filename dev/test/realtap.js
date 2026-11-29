@@ -111,6 +111,10 @@ function make(page, opt = {}) {
       if (!hx || hx.y < 0 || hx.y > (page.viewportSize() || { height: 800 }).height) break;
       await page.mouse.move(hx.x, hx.y); await page.mouse.wheel(hx.dx, 0); await page.waitForTimeout(300); p = await h.evaluate(PROBE).catch(() => ({ gone: true })) }
     if (!p.ok && !p.gone && !p.disabled && p.cover && !p.anc && !p.clip && !info.settled) { /* info.settled: the caller already waited + re-scanned (robot-rt deadCheck, FIXER #14 N3) */ await page.waitForTimeout(2500); const p2 = await h.evaluate(PROBE).catch(() => ({ gone: true })); if (p2.ok || p2.gone || p2.disabled) p = p2 } /* a scene / dawn frame passing over: settle once */
+    /* KK82 (RV-199 dlg-dead-scan «dongso» FAIL): the kit SCREEN-CHANGE VEIL #kveil.kscrv (jscrv §97, owner OD 24/11 ~10:20Z) covers the whole game on purpose
+       while the new view's pictures decode, up to BAL.kscrv.cap ms (a cold CDN under a loaded box). A person waits for the line «Đang …» to lift, then taps.
+       The 2.5 s settle above is shorter than the cap → the robot tapped the veil and logged a DEAD option. Wait the veil out (cap + fade margin), then probe again. */
+    if (!p.ok && !p.gone && !process.env.KK82_MUT && /#kveil|\.kscrv\b/.test(p.cover || '')) {/* KK82_MUT=1: the old robot (mutant) */ const cap = await page.evaluate(() => { try { return (BAL.kscrv.cap || 10000) + (BAL.kscrv.fade || 160) + 600 } catch (e) { return 11000 } }).catch(() => 11000); const t0 = Date.now(); while (Date.now() - t0 < cap) { await page.waitForTimeout(300); p = await h.evaluate(PROBE).catch(() => ({ gone: true })); if (p.ok || p.gone || !/#kveil|\.kscrv\b/.test(p.cover || '')) break } }
     if (!p.ok && info.wait) { const t0 = Date.now(); while (!p.ok && Date.now() - t0 < info.wait) { await page.waitForTimeout(400); p = await h.evaluate(PROBE).catch(() => ({ gone: true })) } }
     if (p.disabled) { log({ k: 'disabled', screen: info.screen, label: info.label }); return false }
     if (p.gone) { log({ k: 'gone', screen: info.screen, label: info.label }); return false }

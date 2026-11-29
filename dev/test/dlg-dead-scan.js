@@ -12,7 +12,7 @@
    KK78 K-DH-LATER: + danhhieu_up / danhhieu_pick / danhhieu_back / danhhieu_worn (every title dialog way out). PLAIN=1: a way out that is an option
    card gets ONE plain real tap (a person who does not look for ✓) instead of rt.choose. MUTATE=1: the picker's «Để sau» re-opens the same picker
    (the robots' «close does nothing») → danhhieu_pick FAILs.
-   usage: node dev/test/dlg-dead-scan.js [--root <worktree>] [--dev fold,ipad] [--only a,b] [--out dir]   (exit 1 on any FAIL)
+   usage: node dev/test/dlg-dead-scan.js [--root <worktree>] [--dev fold,ipad] [--only a,b] [--out dir] [--slowimg ms] [--forceday ms]   (exit 1 on any FAIL)
    Never uses .click() / dispatchEvent to PRESS a button: page.evaluate only opens the dialog (setup) and READS the screen. */
 'use strict';
 const { chromium } = (require('./lib/bigpage'),require('playwright')); const fs = require('fs'); const path = require('path');
@@ -184,20 +184,82 @@ async function runPicker(p, dev, name, rows) {
    button must be reachable and run (result in place or the dialog moves on). Pieces offered beyond the ring's cut (KIT_RINGI.maxN) are COUNTED
    (K-RING-ALL, kit keeper KK59) — reported, not judged here. */
 const RINGS = { ring_bieuqua: PICKERS.pick_bieuqua, ring_tangqua: PICKERS.pick_tangqua, ring_dangqua: PICKERS.pick_dangqua };
+/* KK82 (RV-199 «ring_tangqua» FAIL: «div.kne.kne-beat in #dawn» over the front tile): the case before (ring_bieuqua) runs a real act that spends khắc; when
+   the day turns, the new-day scene (jne kitNewDay in #dawn: pictures preloaded FIRST, then shown) can arrive seconds later — after clean() — and lie over the
+   next ring. A person meets that scene first: she taps it (skip to the last beat) and taps its ONE kit button «Tiếp theo» (.kmend), then plays on.
+   dayScene(): wait up to 6 s for a pending day scene, and end it with real taps the way she does (never removes it). → number of scenes ended */
+async function dayScene(p, rt, name, wait = 6000, before = false) {
+  /* KK83 (RV-201 FAIL-1): the #dawn host plays TWO layers in turn — the new-day scene (.kne-day + .kne-beat; a tap skips to the last beat, then ONE kit
+     button .kmend «Tiếp theo») and then the week panel (j18: .on + #dawn-go «Vào ngày mới»; closing drops .on and hides #dawn). State is read each step;
+     a tap counts only when it succeeded; the loop stops when #dawn is gone, or after 12 steps with no change (→ 'stuck', logged as a FAIL cause).
+     wait = ms to wait for a scene that is still on its way (6 s before the ring; 0 before each tile probe = one quick look). → {n, stuck} */
+  const R = { n: 0, stuck: '' }; if (process.env.KK82_MUT) return R;/* the old harness (mutant) */
+  const ST = () => p.evaluate(() => { const d = document.getElementById('dawn'); if (!d || d.hidden) return 'none'; const cs = getComputedStyle(d); if (cs.display === 'none' || +cs.opacity <= 0.05) return 'none';
+    /* on top = what her finger meets: a #dawn layer painted UNDER the ring (the j18 week panel sits below the dialog layers) is not in her way */
+    const top = el => { if (!el) return false; const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; const h = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2))); return !!(h && d.contains(h)) };
+    if (d.classList.contains('kne-day') || d.querySelector(':scope > .kne-beat')) { const e = d.querySelector(':scope > .kmend'); return e && top(e) ? 'scene-end' : top(d) ? 'scene' : 'none' }
+    /* the week layer = j87 «Tuần lục» book (kitBook in #dawn.kbkdawn; she closes it with its ✕, or «Vào ngày mới» #dawn-go on the last page) or the old j18 panel (#dawn-go) */
+    if (!d.classList.contains('on')) return 'none';
+    document.querySelectorAll('[data-ddsx]').forEach(e => e.removeAttribute('data-ddsx'));
+    /* the button itself must be what her finger meets at its centre (a hidden «Đóng» elsewhere inside the book is not the way out) */
+    const self = el => { const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!(h && (h === el || el.contains(h))) };
+    const g = document.getElementById('dawn-go'); if (g && self(g)) { g.setAttribute('data-ddsx', '1'); return 'week' }
+    const xs = [...d.querySelectorAll('.kbk-x'), ...d.querySelectorAll('button,[role=button]')].filter(e => e.classList.contains('kbk-x') || /^[✕×]$/.test((e.textContent || '').trim()) || /đóng|close/i.test(e.getAttribute('aria-label') || ''));
+    const x = xs.find(self); if (x) { x.setAttribute('data-ddsx', '1'); return 'week' }
+    if ((xs.length || g) && top(d)) return 'week-wait';/* only when the book itself is on top; a book UNDER the ring is not in her way *//* the book is up but its way out is not reachable yet (opening) — wait, do not tap blind */
+    return top(d) ? 'other' : 'none' }).catch(() => 'none');
+  const t0 = Date.now(); let st = await ST(); while (st === 'none' && Date.now() - t0 < wait) { await p.waitForTimeout(500); st = await ST() }
+  let same = 0, last = '';
+  for (let k = 0; st !== 'none' && k < 24; k++) {
+    let ok = false;
+    if (st === 'scene') ok = await rt.tap('#dawn', { screen: name, label: 'day scene (skip)', settled: true }).catch(() => false);
+    else if (st === 'scene-end') ok = await rt.tap('#dawn > .kmend', { screen: name, label: 'Tiếp theo (day scene)', wait: 3000 }).catch(() => false);
+    else if (st === 'week') ok = await rt.tap('[data-ddsx]', { screen: name, label: 'week book ✕ / Vào ngày mới', wait: 3000 }).catch(() => false);
+    else if (st === 'week-wait') ok = false;
+    else ok = await rt.tap('#dawn', { screen: name, label: 'dawn (close)', settled: true }).catch(() => false);
+    if (ok) R.n++; if (process.env.DDS_DBG) { const pr = ok ? null : await p.$eval(st === 'week' ? '[data-ddsx]' : st === 'scene-end' ? '#dawn > .kmend' : '#dawn', RT.PROBE).catch(e => ({ err: String(e).slice(0, 80) })); const x = await p.evaluate(() => { const e = document.querySelector('[data-ddsx]'); return e ? e.className + '|' + e.id + '|' + JSON.stringify(e.getBoundingClientRect()) : '' }).catch(() => ''); console.log('dayScene', name, k, st, ok, JSON.stringify(pr), x) }
+    await p.waitForTimeout(900); const nx = await ST();
+    same = nx === st && !ok ? same + 1 : nx === st ? same + 0.5 : 0; last = st; st = nx; if (same >= 6) { R.stuck = last; break }
+  }
+  if (st !== 'none' && !R.stuck) R.stuck = st;
+  if (R.n && before) await clean(p);/* only before the ring opens: mid-ring the ring under the scene must stay (clean() would remove it) */
+  return R;
+}
+/* KK82: the kit screen-change veil #kveil (jscrv §97) is up while the new view's pictures decode (≤ BAL.kscrv.cap): a person waits for it; probes made under it
+   are not dead tiles. veilGone(p) waits until it is hidden / fading (cap + fade + margin). */
+async function veilGone(p) {
+  if (process.env.KK82_MUT) return true;
+  const cap = await p.evaluate(() => { try { return (BAL.kscrv.cap || 10000) + (BAL.kscrv.fade || 160) + 600 } catch (e) { return 11000 } }).catch(() => 11000);
+  const t0 = Date.now(); while (Date.now() - t0 < cap) { const up = await p.evaluate(() => { const v = document.getElementById('kveil'); return !!(v && !v.hidden && !v.classList.contains('out')) }).catch(() => false); if (!up) return true; await p.waitForTimeout(300) } return false;
+}
 async function runRing(p, dev, name, rows) {
   const rt = RT.make(p, { dev, touch: true, shots: OUT });
-  await clean(p); await p.evaluate(() => { window.__kriOff = 0 });
+  await clean(p); const D0 = await dayScene(p, rt, name, 6000, true); await p.evaluate(() => { window.__kriOff = 0 });
   await p.evaluate(`(()=>{const f=${RINGS[name].toString()};try{if(window.DQ)DQ.user=(DQ.user||0)+1;f();showModal()}finally{if(window.DQ)DQ.user--}})()`);
-  let n = 0; for (let k = 0; k < 16; k++) { await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll('.kfgain').forEach(e => e.remove())); n = await p.$$eval('.kri .kri-t', L => L.length).catch(() => 0); if (n) break }
+  /* KK83 (RV-202: iPad ring_tangqua SKIP «ring did not open»): the ring opens behind the kit veil / a day scene / the day-title curtain — a person waits them out
+     (veil ≤ BAL.kscrv.cap, a day scene she ends with real taps) — so the open wait runs 8 s PLUS while one of those is up (bounded 60 s) */
+  let n = 0; const tO = Date.now(); for (let k = 0; k < 120; k++) { await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll('.kfgain').forEach(e => e.remove())); n = await p.$$eval('.kri .kri-t', L => L.length).catch(() => 0); if (n) break;
+    if (process.env.KK82_MUT) { if (k >= 15) break; continue }
+    const busy = await p.evaluate(() => { const v = document.getElementById('kveil'), c = document.getElementById('kdaytc'), d = document.getElementById('dawn'); return !!((v && !v.hidden && !v.classList.contains('out')) || (c && !c.hidden) || (d && !d.hidden && d.classList.contains('on'))) }).catch(() => false);
+    if (busy) { const Dq = await dayScene(p, rt, name, 0); if (Dq.n) D0.n += Dq.n } else if (k >= 15) break; if (Date.now() - tO > 60000) break }
   const offered = await p.evaluate(() => { const m = Q[0]; return m && m.opts ? m.opts.filter(o => o && o.ik != null && S.inv[o.ik]).length : 0 });
-  if (!n) { rows.push({ dev, name, verdict: 'SKIP', why: 'ring did not open', offered }); return }
-  await p.waitForTimeout(900);
+  if (!n) { rows.push({ dev, name, verdict: 'SKIP', why: 'ring did not open', offered, day: D0.n }); return }
+  /* KK83 --forceday <ms>: a new-day scene (jne kitNewDay over j18 dawn, the real path of a day turn) lands <ms> after the ring opened — the RV-199/RV-201 case on demand (setup only) */
+  const FD = +arg('forceday', 0); if (FD) await p.evaluate(ms => setTimeout(() => { try { let w = document.getElementById('dawn'); if (!w) { w = document.createElement('div'); w.id = 'dawn'; w.className = 'dawn'; document.body.appendChild(w) }
+    /* the jne dawn wrapper's own call (it skips while a dialog is up: screenOff), then the j18 week panel as its then() does */
+    kitNewDay({ host: w, night: null, day: { k: 'xuan', src: IMG_BASE + 'img/kit/ne-dawn-xuan.webp', t: 'Bình minh mùa xuân', sub: 'Tháng 1' }, wx: S.wx, then: () => { w.classList.remove('on'); PREV = null; dawn() } }); window.__ddsForced = 1 } catch (e) { console.error('forceday', e); window.__ddsForced = String(e) } }, ms), FD);
+  await p.waitForTimeout(900); const D1 = await dayScene(p, rt, name); await veilGone(p); let dayN = D0.n + D1.n; const stuck = [D0.stuck, D1.stuck].filter(Boolean);/* a day scene that came over the open ring: she ends it first (the ring stays under it) */
   await p.screenshot({ path: path.join(OUT, `${dev}-${name}-open.jpg`), type: 'jpeg', quality: 50 });
   const dead = []; const seen = new Set();
   for (let k = 0; k < n; k++) {
     const fi = await p.evaluate(() => { const f = document.querySelector('.kri .kri-t.kri-front'); return f ? f.__i : null });
-    if (fi != null) { seen.add(fi); const pr = await p.$eval('.kri .kri-t.kri-front', RT.PROBE).catch(() => ({ gone: true })); if (!pr || !pr.ok) dead.push(fi + ':' + (pr && (pr.cover || (pr.zero ? 'zero' : pr.gone ? 'gone' : 'covered')) || '?')) }
-    const ok = await rt.tap('.kri .kri-ar[aria-label]:last-of-type', { screen: name, label: '›' }).catch(() => false);
+    await veilGone(p); { const Dk = await dayScene(p, rt, name, 0); dayN += Dk.n; if (Dk.stuck) stuck.push(Dk.stuck); if (Dk.n) await veilGone(p) }/* KK83 (RV-201 FAIL-1): a day scene that lands over the ring between probes is met first */
+    if (fi != null) { seen.add(fi); let pr = await p.$eval('.kri .kri-t.kri-front', RT.PROBE).catch(() => ({ gone: true }));
+      if (pr && !pr.ok && /#kveil|\.kscrv\b/.test(pr.cover || '') && !process.env.KK82_MUT) { await veilGone(p); pr = await p.$eval('.kri .kri-t.kri-front', RT.PROBE).catch(() => ({ gone: true })) }/* a veil raised by the view change right after a day scene ended (the kit veil, ≤ cap): she waits for it */
+      if (pr && !pr.ok && /#dawn|\.kne/.test(pr.cover || '') && !process.env.KK82_MUT) { const Dc = await dayScene(p, rt, name, 0); dayN += Dc.n; if (Dc.stuck) stuck.push(Dc.stuck); await veilGone(p); pr = await p.$eval('.kri .kri-t.kri-front', RT.PROBE).catch(() => ({ gone: true })) } if (!pr || !pr.ok) dead.push(fi + ':' + (pr && (pr.cover || (pr.zero ? 'zero' : pr.gone ? 'gone' : 'covered')) || '?')) }
+    { const Da = await dayScene(p, rt, name, 0); dayN += Da.n; if (Da.stuck) stuck.push(Da.stuck); if (Da.n) await veilGone(p) }
+    let ok = await rt.tap('.kri .kri-ar[aria-label]:last-of-type', { screen: name, label: '›' }).catch(() => false);
+    if (!ok && !process.env.KK82_MUT) { const Db = await dayScene(p, rt, name, 1500); dayN += Db.n; if (Db.stuck) stuck.push(Db.stuck); if (Db.n) { await veilGone(p); ok = await rt.tap('.kri .kri-ar[aria-label]:last-of-type', { screen: name, label: '›' }).catch(() => false) } }
     if (!ok) { dead.push('arrow ›'); break }
     await p.waitForTimeout(450);
   }
@@ -210,7 +272,7 @@ async function runRing(p, dev, name, rows) {
   else if (main) { const before = await p.evaluate(() => (document.querySelector('.kri .kri-pane') || {}).textContent || ''); const r = await rt.tap('.kri .kri-acts .kbtn.kri-main', { screen: name, label: 'act' }); await p.waitForTimeout(2200); const after = await p.evaluate(() => ({ t: (document.querySelector('.kri .kri-pane') || {}).textContent || '', ring: !!document.querySelector('.kri') })); act = r && (!after.ring || after.t !== before) ? 'ok' : 'DEAD'; if (act === 'DEAD') actWhy = r ? 'act tapped, nothing changed' : 'act button not reachable' }
   else act = 'locked';
   if (dead.length || act === 'DEAD') await p.screenshot({ path: path.join(OUT, `${dev}-${name}-dead.jpg`), type: 'jpeg', quality: 55 });
-  rows.push({ dev, name, offered, ring: n, cut: Math.max(0, offered - n), fronts: seen.size, dead: dead.length, deadList: dead.slice(0, 8), act, verdict: dead.length || act === 'DEAD' ? 'FAIL' : 'ok', why: [dead.length ? dead.length + ' ring tile(s) / arrows dead' : '', actWhy].filter(Boolean).join('; ') });
+  rows.push({ dev, name, offered, ring: n, day: dayN, dayStuck: stuck.join(','), cut: Math.max(0, offered - n), fronts: seen.size, dead: dead.length, deadList: dead.slice(0, 8), act, verdict: dead.length || act === 'DEAD' || stuck.length ? 'FAIL' : 'ok', why: [dead.length ? dead.length + ' ring tile(s) / arrows dead' : '', stuck.length ? 'day scene would not end (' + stuck.join(',') + ')' : '', actWhy].filter(Boolean).join('; ') });
 }
 
 /* STALE HAND LIFT (law 11, F «Tin báo» «Để sau» → «Đặt lại» / «Chọn lá này» dead): she lifts a card of queue card A, then A is REPLACED by the next card
@@ -269,13 +331,15 @@ async function runCase(p, dev, name, C, rows) {
   const rt = RT.make(p, { dev, touch: true, shots: OUT });
   await clean(p);
   if (name === 'dongso') await openDongso(p); else { await p.evaluate(v => { document.querySelectorAll(v).forEach(e => e.remove()); Q.length = 0 }, VEILS); await p.evaluate(`(()=>{const f=${C.open.toString()};try{if(window.DQ)DQ.user=(DQ.user||0)+1;f();showModal()}finally{if(window.DQ)DQ.user--}})()`) }
-  let st = null; for (let k = 0; k < 10; k++) { await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll('.kfgain').forEach(e => e.remove())); st = await p.evaluate(READ); if (st.up) break }
+  /* KK82: a new life opens with the day-title curtain #kdaytc / the loading veil #kveil, which hold the first card (jdayq) until they lift — a person waits; with slow pictures that is longer than 5 s (RV-199 «dialog did not open» SKIP on the other device) */
+  let st = null; for (let k = 0; k < 40; k++) { if (k >= 10) { const calm = await p.evaluate(() => { const c = document.getElementById('kdaytc'), v = document.getElementById('kveil'); return !(c && !c.hidden) && !(v && !v.hidden && !v.classList.contains('out')) }).catch(() => true); if (calm && k >= 14) break } await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll('.kfgain').forEach(e => e.remove())); st = await p.evaluate(READ); if (st.up) break }
   await p.waitForTimeout(600); st = await p.evaluate(READ);
   if (!st.up) { st.dbg = await p.evaluate(() => { const M = document.getElementById('modal'); let dawn = null; try { dawn = dqDawn() } catch (e) { dawn = 'x' } return { hid: M.hidden, dawn, dtc: !!document.getElementById('kdaytc'), dawnEl: !!document.getElementById('dawn'), rf: window.RF ? { held: RF.held, depth: RF.depth } : null, dq: window.DQ ? DQ.stat.modalHeld : null, dlg: (() => { const d = M.querySelector('.dlg'); if (!d) return null; const r = d.getBoundingClientRect(), cs = getComputedStyle(d), mc = getComputedStyle(M); return [Math.round(r.width), Math.round(r.height), cs.visibility, cs.opacity, cs.display, mc.display, mc.visibility, M.className, d.className] })(), user: window.DQ && DQ.user, mst: M.getAttribute('style'), bcl: document.body.className, kf: document.querySelectorAll('.kfgain,.kmov').length, ancV: (() => { let a = []; for (let e = M; e; e = e.parentElement) a.push(e.tagName + ':' + getComputedStyle(e).visibility); return a.join('>') })(), kids: [...document.body.children].filter(x => !x.hidden && getComputedStyle(x).display !== 'none').map(x => x.id).join(',') } }); rows.push({ dev, name, verdict: 'SKIP', why: 'dialog did not open', st }); return }
   const t0 = st.t, sig0 = st.sig, tq0 = st.t || st.q0;
   await p.screenshot({ path: path.join(OUT, `${dev}-${name}-open.jpg`), type: 'jpeg', quality: 50 });
   const ended = await scrollEnd(p, true);
   await p.screenshot({ path: path.join(OUT, `${dev}-${name}-end.jpg`), type: 'jpeg', quality: 50 });
+  await veilGone(p);
   const ways = await p.evaluate(WAYS);
   const reach = [];
   for (const w of ways) { const pr = await p.$eval(`[data-ddsw="${w.tag}"]`, RT.PROBE).catch(() => null); reach.push(Object.assign({}, w, { pr })) }
@@ -307,6 +371,9 @@ async function runCase(p, dev, name, C, rows) {
   for (const dev of DEVS) {
     const ctx = await b.newContext({ viewport: VP[dev], serviceWorkers: 'block', hasTouch: true, isMobile: false }); if (process.env.MUTATE) await ctx.addInitScript(() => { window.__MUT = 1 });
     await ctx.route('http://localhost:8817/**', r => { const u = new URL(r.request().url()); const f = path.join(ROOT, decodeURIComponent(u.pathname)); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' }); return r.fulfill({ status: 200, contentType: f.endsWith('.html') ? 'text/html; charset=utf-8' : f.endsWith('.js') ? 'application/javascript' : 'application/octet-stream', body: fs.readFileSync(f) }) });
+    /* KK82 --slowimg <ms>: every CDN picture answers <ms> late (a cold CDN / slow phone), so the kit screen-change veil #kveil stays up over the next view —
+       the condition RV-199 met under load («dongso» tap landed on #kveil.kscrv). Pictures still arrive (the real request, only held back). */
+    const SLOW = +arg('slowimg', 0); if (SLOW) await ctx.route(u => /ctm-img\.|\.(webp|png|jpe?g)(\?|$)/.test(String(u)) && !/localhost:8817/.test(String(u)), async r => { await new Promise(z => setTimeout(z, SLOW)); return r.continue().catch(() => { }) });
     const p = await ctx.newPage();await require('./lib/kopts').install(p); p.setDefaultTimeout(240000); const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 160)));
     await p.goto('http://localhost:8817/index.html', { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => typeof start === 'function' && typeof deser === 'function' && typeof kitNoticeOpen === 'function', null, { timeout: 240000 });
