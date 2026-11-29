@@ -255,7 +255,10 @@ function nightRg(){return harsh()?1:4}
 
 /* empty-modal (MAIN 167): the ONE queue dialog always follows the queue — if any code took the shown card out of Q (spread, splice, Q=[]), the next
    render shows Q[0] or closes the dialog; a stale card over an empty queue (no way out) cannot stay. Wrapped after every module has loaded. */
-function kitModalLive(m){if(!m||!m.opts)return true;const ci=kitCancelIx(m);return m.opts.some((c,i)=>c&&i!==ci&&!c.off&&!(c.fx&&c.fx.bac&&S.bac+c.fx.bac<0))}
+/* news-empty-line (MAIN 203 29/11, «Tin chờ người sai đi» showed «Lúc này không còn việc để chọn» under «Không có ai đang đi việc.»): a panel that never
+   OFFERED a choice — its only option is the close one (KK56 «Đóng» = the frame ✕: every kitStatusIcon panel, Mệnh truyện / board panels, Hảo hữu…) — is an
+   information panel, not a choice left empty: it is live. The empty note stays for a card whose real options are all closed now (off / not affordable). */
+function kitModalLive(m){if(!m||!m.opts)return true;const ci=kitCancelIx(m);if(ci>=0&&!m.opts.some((c,i)=>c&&i!==ci))return true;/* close-only info panel; an EMPTY list (no close either) is not live: kit empty line + «Đã rõ» (empty-modal C) */return m.opts.some((c,i)=>c&&i!==ci&&!c.off&&!(c.fx&&c.fx.bac&&S.bac+c.fx.bac<0))}
 /* K-EMPTY-UNDER (RV-183 P2): the panel goes in the stage text bubble (.kstage .k3right>.kpmain), else BEFORE the option list — never inside it — a dealt hand (.opts.khand, jkhand) is a fixed-height box of absolutely
    placed cards that covered a panel appended inside. Frame wrappers that run after this one (jksize k3 frame) rebuild the body and keep only .opts, so the put
    is idempotent and runs again after the next two frames. */

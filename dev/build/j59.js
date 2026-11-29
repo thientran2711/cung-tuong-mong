@@ -148,8 +148,12 @@ function j59fill(tk){if(!tk)return;const ppl=typeof curPeople==="function"?curPe
   const im=document.createElement("img");im.className="figimg j59sil";im.alt="";im.src=`img/kit/unknown-fig-${g}.webp`;
   im.onerror=()=>{im.remove();b.classList.remove("fig","j59silt");const md=b.querySelector(".md");if(md)md.style.display=""};
   const md=b.querySelector(".md");if(md)md.style.display="none";b.insertBefore(im,b.firstChild);b.classList.add("fig","j59silt")})}
-setInterval(()=>{try{if(document.hidden)return;const tk=document.getElementById("tokens");if(!tk)return;const ppl=typeof curPeople==="function"?curPeople():[];
- for(const b of tk.querySelectorAll(".tok.j59silt,.tok:not(.fig)")){const p=ppl[+b.dataset.p];if(j59person(p)&&!b.querySelector(".figimg:not(.j59sil)")&&j59want(p)){j59sched();return}}}catch(e){}},5000);
+/* review/scroll-keep (b): the watch re-lays the stage only when the set of people still missing their figure CHANGED (or a minute passed), never
+   again and again for the same missing set; a person with no figure art never counts (j59want ""). */
+let j59wSig="",j59wT=0;
+setInterval(()=>{try{if(document.hidden)return;const tk=document.getElementById("tokens");if(!tk)return;const ppl=typeof curPeople==="function"?curPeople():[];let sig="";
+ for(const b of tk.querySelectorAll(".tok.j59silt,.tok:not(.fig)")){const p=ppl[+b.dataset.p];if(!j59person(p)||b.querySelector(".figimg:not(.j59sil)"))continue;const w=j59want(p);if(w)sig+=b.dataset.p+"="+w+";"}
+ if(!sig){j59wSig="";return}const n=Date.now();if(sig===j59wSig&&n-j59wT<60000)return;j59wSig=sig;j59wT=n;j59sched()}catch(e){}},5000);
 function j59clear(tk){const st=document.getElementById("stage");try{if(st){st.querySelectorAll(".kspet").forEach(e=>e.remove());delete st.dataset.j59pg;delete st.dataset.j59slots;st.querySelectorAll(".j59more").forEach(c=>c.remove())}}catch(e){}
  if(tk){["left","right","top","bottom","width","height"].forEach(k=>tk.style.removeProperty(k));tk.querySelectorAll(".tok").forEach(t=>{["left","bottom","display","width"].forEach(k=>t.style.removeProperty(k))})}}
 /* KIT 33.8: put the stage pets (one <img.kspet> each, static; reused between layouts) at their fixed spot: visible left edge = person's visible right edge - ov x pet width, feet on the floor line */
