@@ -893,5 +893,5 @@ F-PIN flight harness | review/flight2-harness-pin | session_01UV1SzmHALWVPSR5sNz
 | B-COOP-REBIRTH-RESYNC r7 (successor of r6 5xWmkovH; owed gates per reports/coop-rebirth-resync.md last «## HANDOVER»; lands AFTER the flight) | review/coop-rebirth-resync 206bcd1c | Foreman B ROOT 3 child 7 session_01N1tNP2hq8r2CjfgdDTBETk / session_01N1tNP6SMadqBBjwF1SrqxZ (opus) | RUNNING | 29/11 05:55Z |
 | B-FINAL-LIVES (flight QA findings only; briefs/b-final-lives.md) | review/b-final-lives | Foreman B ROOT 3 child 7 session_01N1tNP2hq8r2CjfgdDTBETk / session_01N1tNP4gZJbTKFsZPZsBGnG (opus) | RUNNING | 29/11 05:57Z |
 | D-FINAL-LIVES | reports/d-final-lives.md | session_01964izE8T27iFjvzGRKSTVN | RUNNING | 29/11 06:05Z |
-F-KIPUSABLE-RV (BIG rv, gift gate vs carrier) | review/f-kipusable-rv | (opening, Foreman F ROOT 9 session_01UV1SzkVH56cq5snqV6Fumk) | RUNNING | 29/11 07:46Z
-F-HARNESS-P2 (map pan + wardrobe season) | review/flight2-harness-p2 | (opening, Foreman F ROOT 9 session_01UV1SzkVH56cq5snqV6Fumk) | RUNNING | 29/11 07:46Z
+F-KIPUSABLE-RV (BIG rv, gift gate vs carrier) | review/f-kipusable-rv | session_01UV1Szj3LafTa4PFKfNbSnK (opus, Foreman F ROOT 9) | RUNNING | 29/11 07:46Z
+F-HARNESS-P2 (map pan + wardrobe season) | review/flight2-harness-p2 | session_01UV1SzgetQf7zoK3gYJTWtj (sonnet, Foreman F ROOT 9) | RUNNING | 29/11 07:46Z
