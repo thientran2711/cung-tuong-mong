@@ -1,0 +1,10 @@
+# E-FS2b flight seat (iPad 1180x820, skilled) — results
+Coordinator: Foreman E c2 session_01DgYSWnnXDjEVYRXFUV6eEd. Harness e0cad544 + dlgDom patch (E-FS2/harness-e0cad544-dlgdom.patch), auto-pin, RT_TEST_RELOAD=40, pick=^Dâng(...) persona tweak. Runner: setsid chain.sh → life.sh until/resume loop (/home/user/wt in this container).
+
+| life | seed | build | result |
+|---|---|---|---|
+| 1 | 332083 | 3fd9dd0e6880 (e00e708e) | Ban hoa b1 AFTER a played debut board (dan 1/10 raw 5.30) — day-1 Ban hoa, log-only |
+| 2 | 800939 | 3fd9dd0e6880 | RUNNING; reload check b40 OK; kipgo off-screen (log-only); two-tap «Chọn» (log-only); **PLAYSTOP kpanel «Đại hàn, tuyết lớn» y1 Tháng chạp (b~110)** |
+
+## PLAYSTOP 08:10Z — «Đại hàn, tuyết lớn» (VIỆC), class `dlg kpsc kipdlg kpanel` (note kipdlg = item-picker class; the kipgo picker was hit just before)
+dlg 310,123 560x574; #mb overflow auto sh 767 ch 531 st 236 (bottom); div.k3right r 325,693 h 0px mh 0px sh 1017 ch 0 → 3 options «Chia than của mình cho n… / Mời nàng ta sang cung mì… / Đóng cửa giữ than cho mì…» below the 820 px screen; hooks [] (no kesdlg/kdscroll/kdper/kdreach). Same .k3right-collapse family as E-FS2 L14 / E-S5F / FS4-speed-5. Evidence: E-FS2b-ipad-2-nohit-Daihan.png + -dump.json.
