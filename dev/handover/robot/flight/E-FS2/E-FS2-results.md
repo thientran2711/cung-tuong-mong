@@ -14,7 +14,7 @@ Coordinator: Foreman E session_01DgYSWnfmRbkZT23NQSBKD2. Brief: dev/handover/bri
 | 8 | 432294 | 7215a9bf242f (pinned local copy :8898) | DONE «Xuất gia làm ni cô» age 27 b1274, 13547 taps, dead 0, stuck 0, 0 PLAYSTOP; bugs 11 (SAVE STALE ×13 harness, kipgo ×1, harness picker stalls ×11: 5 of them with last refused tap = disabled «Sang ngày mới» (DAYQ family) and the harness got out by tapping dress-chest tabs) — VALID |
 | 9 | 1204622 | 565f537ce8b2 | Ban hoa b1, no board («Cúi đầu chờ xét») INVALID (ruling a), BANHOA family |
 | 10 | 1184437 | 565f537ce8b2 | abandoned b~150 after 2 no-reachable-button dialogs (REAL PLAYSTOP) |
-| 11 | 1406102 | 63bf7a613e4d (auto-pin :8944) | RUNNING at b450 yr4; 1 no-reachable-button dialog «Cấm cung giới nghiêm» |
+| 11 | 1406102 | 63bf7a613e4d (auto-pin :8944) | STOPPED at 12:00Z by Foreman E (INCOMPLETE-clean, no ending): CP buổi 1600 year 12 save 351152 chars; 1 no-reachable-button dialog «Cấm cung giới nghiêm» (rule d, reported); results in lives/E-FS2-ipad-11-* |
 | 12 | 1138674 | 695be59a02cd | Ban hoa b1, no board INVALID |
 | 13 | – | – | aborted at start (restarted as 14) |
 | 14 | 1608787 | 695be59a02cd (auto-pin :8764), pick=^Dâng(...) | DONE «Xuất gia làm ni cô» age 25 b1009, 10249 taps, VALID. PLAYSTOP candidates (rule d, no reachable button, build 695be59a02cd): «Tết Thất tịch · Chuyện bên lề hội» (dlgDom: .k3right h0), «Thánh thọ Thái hậu · Chuyện bên lề hội», «Đại lễ sắc lập Thái tử»; dead close «Chọn sổ» «Lui» (3 taps, stays); two-tap plaque «Chọn» does nothing ×9 (harness-suspect: plaque lift); kipgo ×2 |
@@ -30,3 +30,6 @@ Other findings (logged, not PLAYSTOP): #kg82 cờ board takes no stone (BUG cand
 3. Kill the until-loop PARENT bash before the robot, or it respawns and several robots share one profile.
 4. VALID rule (C15 ruling a): a life that ends after an unplayed debut board or no board = INVALID, next life, no PLAYSTOP line. PLAYSTOP only for what a real player would hit. Git push: full checkout (NOT sparse: a sparse checkout makes `echo >> status.md` create a stub and the commit deletes the file — always check `git show --stat HEAD` for deletions before pushing); fetch refspec +branch:refs/remotes/origin/branch, checkout -f --detach, push in a retry loop, verify the branch contains the commit.
 5. Report to the Foreman E (send_message) + lines at the END of FOREMAN_E_STATUS.md; PLAYSTOP → «FOR MAIN 198 PLAYSTOP» line in MAIN_STATUS.md within 1 h.
+
+## FINAL 29/11 12:00Z
+Life 8 DONE valid (Xuất gia b1274), life 14 DONE valid (Xuất gia b1009), life 11 stopped INCOMPLETE-clean at 12:00Z. No new lives started after the 07:20Z ruling. Seat finished.
