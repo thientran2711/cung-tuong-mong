@@ -22,7 +22,7 @@ function hcCan(){try{return typeof kitRing==="object"&&KIT_RING.wire&&!window.__
 /* the group tabs the game's own sub-tab bar shows right now (label = its own word) */
 function hcTabs(){const ks=typeof kgKeys==="function"&&typeof KG!=="undefined"&&KG.hc?kgKeys("hc").filter(k=>HCR.keys.includes(k)):HCR.keys;const out=[];
  for(const k of ks){const b=document.querySelector(`#tabs [data-tab="${k}"]`);if(!b)continue;const lb=(b.dataset.l0||b.dataset.kl0||b.textContent||"").replace(/\s+/g," ").trim();
-  out.push({k,label:lb,on:k===tab,fn:()=>{HCR.off={};tab=k;try{render()}catch(e){console.error("hcRing tab",e)}}})}return out}
+  out.push({k,label:lb,on:k===tab,bg:hcBg(k),fn:()=>{HCR.off={};tab=k;try{render()}catch(e){console.error("hcRing tab",e)}}})}return out}
 /* the person's kind for the ACT-MOVE / jkpp sources */
 function hcKind(p){try{if(p===S.emp)return"emp";if(S.thO&&p===S.thO)return"th";if(p===S.maid)return"maid";if(typeof rivals!=="undefined"&&rivals.includes(p))return"rv"}catch(e){}return"p"}
 /* she is with that person now: index in the place's people (the Dư đồ board reads this index) */
@@ -33,9 +33,40 @@ function hcRoute(p){const r=(typeof kppSrc==="function"?kppSrc({v:p,kind:hcKind(
   const t=document.createElement("div");t.innerHTML=h;const b=t.querySelector("button");if(!b)return;const sm=b.querySelector("small");const why=b.disabled?((b.querySelector(".kwhy")||{}).textContent||"").trim():"";
   const parts=sm?sm.textContent.split("·").map(s=>s.trim()).filter(Boolean):[];const kh=parts.find(s=>/khắc$/.test(s))||"";const word=(typeof KIT_ODDS!=="undefined"?parts.find(s=>KIT_ODDS.includes(s)):"")||"";
   out.push({id,n,pic:(kitRing.actPic&&kitRing.actPic(n))||"",word,ton:kh,off:b.disabled,why,info:parts.filter(s=>s!==kh&&s!==word).join(" · "),html:h})});return out}
+/* REACH (owner OD 29/11 ~20:15Z, BAL.reach): she is NOT with the person → the board = «Đi gặp» (Tìm gặp · Ghé cung) + «Từ xa» (XA acts, live now) + «Sai người»
+   (QUA NGƯỜI acts, live now) + «Khi gặp mặt» (GẦN acts → tap = «Tìm gặp») + «Tại cung nàng» (GẦN·CUNG acts → tap = «Ghé cung»). Each plaque = the act's own
+   name, odds word, khắc and cost, the same functions the old card used (rvGroups j15: ACT[k].ok / actOdds / harmK / fmt); law 4: nothing typed here. */
+function hcActPl(v,i,k,mode){const R=BAL.reach;const isE=R.e.includes(k);
+ if(isE){if(!(S.rank>=7))return null;const n={judge:"Xử tội",conf:"Tịch thu trang sức",reward:"Ban thưởng",pardon:"Ân xá",cutpay:"Khất bổng"}[k];const K=BAL.ag.hh.kh;
+  return {id:mode+":e:"+k,n,word:"",ton:K+" khắc",off:!!whyTime(K),why:whyTime(K)||""}}
+ const a=ACT[k];if(!a)return null;let ok=false;try{ok=a.ok(S,v)}catch(e){}if(a.kid&&!ok)return null;
+ const hk=typeof harmK==="function"?harmK(v,k):BAL.time.cost.harm;let o=null;try{o=a.o?actOdds(S,v,k):null}catch(e){}
+ const why=mode==="go"?"":(whyTime(hk)||(S.confined&&typeof CRIME!=="undefined"&&CRIME.includes(k)?"đang cấm túc: cung bị canh giữ":"")||(!ok?(a.x||"chưa đủ điều kiện"):""));
+ let c="";try{c=String(fmt(a.c)||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim()}catch(e){}
+ return {id:mode+":a:"+k,n:a.n,pic:(kitRing.actPic&&kitRing.actPic(a.n))||"",word:o!=null&&mode==="go"?"":(o!=null?KIT_ODDS[oddsLv(oddsCl(o))]:""),ton:[hk+" khắc",c].filter(Boolean).join(" · "),off:!!why,why,
+  info:mode==="tim"?"phải gặp mặt: chạm = Tìm gặp":mode==="ghe"?"phải tới cung nàng: chạm = Ghé cung":""}}
+/* the four board tabs of the Dư đồ board; the other kit categories fold into them (Triều chính / Tranh sủng / Buôn bán / Học tập = schemes, Chăm con = harm to her child) */
+const HC_TABS4=["Giao thiệp","Mưu kế","Hại người","Trừng phạt"],HC_CATMAP={"Chăm con":"Hại người"};
 function hcActs(x){const p=x.p,i=hcHere(p);
  if(i>=0){let G=[];try{G=(dfData(i)||[]).filter(g=>g.acts&&g.acts.length).map(g=>({k:g.k,n:g.n,acts:g.acts.map(a=>Object.assign({},a,{id:"d:"+a.id}))}))}catch(e){console.error("hcRing acts",e)}if(G.length)return G}
- const R=hcRoute(p);if(!R.length)return [{id:"none",n:"Lúc này chưa gặp được",word:"",ton:"",off:true,why:"chưa rõ nơi ở"}];return R}
+ const route=hcRoute(p);const G=[];if(route.length)G.push({k:"go",n:"Đi gặp",acts:route});
+ const ri=typeof rivals!=="undefined"?rivals.indexOf(p):-1;
+ if(ri>=0&&p.alive&&!p.out&&!(typeof sameHouse==="function"&&sameHouse(S,p))){const R=BAL.reach;const L=(ks,m)=>ks.map(k=>hcActPl(p,ri,k,m)).filter(Boolean);
+  const tim=route.find(a=>a.id==="tim"&&!a.off),ghe=route.find(a=>a.id==="ghe"&&!a.off);
+  /* grouped like the Dư đồ board (owner «giao tiếp · mưu kế · trừng phạt»): the act's own kit category (kitActCat → KIT_CAT), XA / QUA live, GẦN / CUNG lead to the route */
+  const all=[...L(R.xa,"run"),...L(R.qua,"run"),...(tim?L(R.gan,"tim"):[]),...(ghe?L(R.cung,"ghe"):[])];const by={},order=[];
+  all.forEach(a=>{let c="";try{c=(typeof kitActCat==="function"&&kitActCat(a.n))||""}catch(e){}let cn=(typeof KIT_CAT!=="undefined"&&KIT_CAT[c]&&KIT_CAT[c][0])||"Mưu kế";if(!HC_TABS4.includes(cn))cn=HC_CATMAP[cn]||"Mưu kế";if(!by[cn])by[cn]=[];by[cn].push(a)});
+  HC_TABS4.filter(n=>by[n]).forEach(n=>order.push(n));order.forEach((n,j)=>G.push({k:"c"+j,n,acts:by[n].sort((x,y)=>(x.id.startsWith("run")?0:1)-(y.id.startsWith("run")?0:1))}))}
+ if(!G.length)return [{id:"none",n:"Lúc này chưa gặp được",word:"",ton:"",off:true,why:"chưa rõ nơi ở"}];return G}
+/* the LEFT info pane (KIT §104.6 K-RING-INFO, kit rows only: kpmain / kpbars / fbar / feel): who, how she and the person stand (Thiện · Oán both ways), Ghen, nết, where */
+function hcInfo(p){try{const v=p&&p.ref?p.ref:p;if(!v)return"";const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const known=!(typeof kitKnownName==="function"&&!kitKnownName(v))&&!(typeof j59known==="function"&&!j59known(v));const rk=hcRankW(v),nm=`<div class="kpmain"><b>${esc(known?(v.name||p.name||""):"Chưa rõ tên")}</b>${rk?`<small>${esc(rk)}</small>`:""}</div>`;const rows=[];
+ if(v===S.emp)rows.push(`<div><span class="rlab">Sủng:</span> <span class="ef g">${S.sung}</span>${fbar(S.sung,0,100,true)}</div>`);
+ else if(typeof aff==="function"){try{rows.push(`<div><span class="rlab">Ngươi với người ấy:</span> ${feel(aff(S,v),oan(S,v))}</div>`,`<div><span class="rlab">Người ấy với ngươi:</span> ${feel(aff(v,S),oan(v,S))}</div>`)}catch(e){}}
+ if(typeof rivals!=="undefined"&&rivals.includes(v)){rows.push(`<div><span class="rlab">Ghen</span> <span class="ef ${(v.ghen||0)>30?"r":"n"}">${Math.round(v.ghen||0)}</span>${fbar(v.ghen||0,0,100,false)}</div>`);
+  try{rows.push(`<div><span class="rlab">Tính nết:</span> ${trLine(v)}</div>`)}catch(e){}
+  try{rows.push(`<div><span class="rlab">Nơi ở:</span> ${together(S,v)?"đang cùng chỗ với ngươi":locKnown(v)?esc(placeName(locKnown(v)))+" (buổi này)":"không rõ"}</div>`)}catch(e){}}
+ return nm+`<div class="kpbars">${rows.join("")}</div>`}catch(e){console.error("hcRing info",e);return""}}
 /* a route plaque = the source button itself, clicked where its handler listens (the jkpp card button lives in .pc → the ACT-MOVE capture handler reads it there) */
 function hcRunRoute(src){try{let host=document.getElementById("hcr-src");if(!host){host=document.createElement("div");host.id="hcr-src";host.className="pc";host.hidden=true;(document.getElementById("panel")||document.body).appendChild(host)}
  host.innerHTML=src;const b=host.querySelector("button");if(b)b.click();host.remove()}catch(e){console.error("hcRing route",e)}}
@@ -62,9 +93,12 @@ function hcOpen(){if(HCR.busy||!hcCan()||kitRing.cur)return;const G=(window.__kr
 function hcPeople(key,L,bg,tabs,onClose){const people=L.map(x=>x.t.p),idx=L.map(x=>x.i),pg=(typeof PG!=="undefined"&&PG[key])||0,at=Math.max(0,idx.indexOf(pg));HCR.busy=1;
  const route={};
  Promise.resolve(kitRing.open({people,idx,at,bg,tabs,
-  acts:x=>{const A=hcActs(x);(Array.isArray(A)?A:[]).forEach(a=>{if(a&&a.html)route[x.i+":"+a.id]=a.html});return A},
+  info:p=>hcInfo(p),acts:x=>{const A=hcActs(x);(Array.isArray(A)?A:[]).forEach(g=>(g&&g.acts?g.acts:[g]).forEach(a=>{if(a&&a.html)route[x.i+":"+a.id]=a.html}));return A},
   onPick:(i,id,p)=>{try{if(typeof PG!=="undefined")PG[key]=i}catch(e){}
    if(/^d:/.test(id)){const k=hcHere(p);if(k>=0){try{dfRun(k,id.slice(2))}catch(e){console.error("hcRing act",e)}}setTimeout(hcAfter,400);return}
+   const m=/^(run|tim|ghe):(a|e):(\w+)$/.exec(id);
+   if(m){if(m[1]==="run"){const ri=rivals.indexOf(p);try{if(ri>=0){if(m[2]==="e")empAct(ri,m[3]);else doorFireAct(ri,m[3])}}catch(e){console.error("hcRing reach act",e)}}
+    else{const src=route[i+":"+m[1]];if(src)hcRunRoute(src)}setTimeout(hcAfter,400);return}
    const src=route[i+":"+id];if(src)hcRunRoute(src);setTimeout(hcAfter,400)},
   onClose})).then(R=>{HCR.busy=0;if(R)R.hc=key}).catch(e=>{HCR.busy=0;console.error("hcRing open",e)})}
 /* after every render: on a Hậu cung group tab → its ring; leaving the Hậu cung tabs → the ring this file opened closes, the «card view» choice resets */
