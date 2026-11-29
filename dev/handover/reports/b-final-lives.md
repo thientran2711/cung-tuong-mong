@@ -23,7 +23,7 @@ PLAY-STOPPERS: 0 so far.
 | maid-fold-11 cnv | Fold | c73c7c5d | 340 (year 3) | 6 | 0 | 0 | 0 | DONE |
 | maid-ipad-12 cnv | iPad | c73c7c5d | 340 (year 3) | 6 | 1 (C7 empty «Chọn sổ») | 0 | 0 | DONE |
 | cons-fold-13 tt | Fold | c73c7c5d | 340 (year 3) | 6 | 0 | 0 | 0 | DONE |
-| cons-ipad-14 nc | iPad | c73c7c5d | 254 | 5 | 0 | 0 | 0 | running |
+| cons-ipad-14 nc | iPad | c73c7c5d | 340 (year 3) | 6 | 1 (C8 «?» under portrait) | 0 | 0 | DONE |
 | pun-fold-15 tt | Fold | c73c7c5d | 340 (year 3): cấm túc b5 → giáng b60 (Quý nhân) → lãnh cung b120 → «Rời lãnh cung» Tạ ơn b182 → year 3 | 6 | 3 (C4/C8 info card on top, harness) | 0 | 0 | DONE |
 | pun-ipad-17 nc | iPad | c73c7c5d | 172: cấm túc b5 → giáng b60 → lãnh cung b120 | 3 | 0 | 0 | 0 | running |
 | maid-fold-21 cnv | Fold | f27e47fe | 274 | 5 | 1 (C4+) | 0 | 0 | running |
