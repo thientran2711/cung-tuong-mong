@@ -1,1 +1,1 @@
-Bấm «Chọn» trên thẻ gỗ không còn đứng im: việc đã khép thì thẻ treo lại, khóa kèm lý do.
+Hộp chọn (như «Cung nữ bị ức hiếp») luôn hiện đủ các thẻ lựa chọn để bấm, kể cả khi máy chậm.
