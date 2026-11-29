@@ -112,3 +112,12 @@ on the scene) and reports it; a dialog covered by a `.kmov` scene plays the scen
 before «Sang buổi»; richer «no Sang buổi» line. d-ps-oan-sweep — waiting for the swept card and the final «disabled with nothing on screen» check
 first close what is on top (drain: book ✕ / result «Tiếp» / scene), so only a truly empty screen is a stopper. New `dev/test/playstop-q2.js`.
 Side finding (not this order, for D / MAIN): d-ps-oan-sweep C1 «covKill on her at Sức 3 → Sắp kiệt sức first» FAILS every run (dead, no card).
+
+### PLAYSTOP-DAYQ-2 final runs (build = branch index.html = unit G 35bc7b3d; tests only changed)
+| test | result |
+|---|---|
+| playstop-q2.js Fold + iPad (real taps) | **ALL PASS** (A held behind flip scene → played → card shows → answered → «Sang buổi» live; B «Mua» → piece in chest → result card closes with 1 tap → buổi turns 0→1; 0 page errors) |
+| d-ps-oan-sweep ids=empnight Fold + iPad | 5/5 runs clean (before the harness fix: 1–2/3 runs «disabled with nothing on screen» = the dawn book on top) |
+| d-ps-oan-sweep ALL cards, iPad | **0 hidden-queue / 0 NEXT DISABLED / 0 STUCK**; only FAIL = C1 (below) |
+| d-ps-maid 3 seeds × 6 buổi, Fold + iPad | **0 hidden-queue, 0 covered-dialog, 0 stuck-catcher**; every held card shown after its layer (flip scene, dawn book, #ov ✕, new-day scene). Left: 5 «covered-button» in the robot's stage phase (a reward scene #kmrew / new-day beat .kne on top while it taps a servant plaque; one «!» chip over an option that is already off) = robot taps under a scene, not this family |
+| C1 covKill at Sức 3 | FAIL on branch AND on LIVE b6d0d649 → existing bug, out of this order; handed to MAIN |
