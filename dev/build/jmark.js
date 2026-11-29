@@ -45,23 +45,24 @@ function kmmIsMe(fig){return!!fig&&(fig.id==="mefig"||!!fig.closest(".kesme"))}
 const KMM_AVOID="#sc-t h2,#kshL,#kshR,.k3chips,.kchip,.kmnote,#j59metag .tag,.kpsn,.kdpcap,.kname,.kdh,#kpname";window.KMM_AVOID=KMM_AVOID;
 function kmmAvoid(){const L=[];document.querySelectorAll(KMM_AVOID).forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)L.push(r)});return L}
 /* the drawn picture box inside an <img> (object-fit: contain) */
-function kmmBox(fig){const fr=fig.getBoundingClientRect();let bx=fr.left,by=fr.top,bw=fr.width,bh=fr.height;const nw=fig.naturalWidth,nh=fig.naturalHeight;
+function kmmBox(fig){const fr=typeof kitStillRect==="function"?kitStillRect(fig):fig.getBoundingClientRect();/* KIT §105.3: the resting box, never the swaying one */let bx=fr.left,by=fr.top,bw=fr.width,bh=fr.height;const nw=fig.naturalWidth,nh=fig.naturalHeight;
  if(nw&&nh){const ar=nw/nh;if(bw/bh>ar){const w=bh*ar;bx+=(bw-w)/2;bw=w}else{const h=bw/ar;by+=(bh-h)/2;bh=h}}return{bx,by,bw,bh}}
 function kitMeMark(fig){try{
+ if(fig&&window.kitUnderCover&&kitUnderCover(fig))return null;/* KIT §105 (review/veil-freeze): her mark under a veil stays exactly as it is */
  if(!fig||!kmmIsMe(fig)||!fig.isConnected)return null;const host=fig.offsetParent||fig.parentElement;if(!host)return null;
  let mk=host.querySelector(":scope>.kmemark");const r=kmmCur();if(r==null){if(mk)mk.remove();return null}
  const src=kmmSrc(r);
- if(!mk){mk=document.createElement("span");mk.className="kmemark";mk.setAttribute("aria-hidden","true");mk.innerHTML=`<img alt="" draggable="false"><img class="kmglw" alt="" draggable="false">`;host.appendChild(mk)}if(!mk.querySelector(".kmglw"))mk.insertAdjacentHTML("beforeend",`<img class="kmglw" alt="" draggable="false">`);mk.style.setProperty("--dh",kmmGlowCol());
+ if(!mk){mk=document.createElement("span");mk.className="kmemark";mk.setAttribute("aria-hidden","true");mk.innerHTML=`<img alt="" draggable="false"><img class="kmglw" alt="" draggable="false">`;host.appendChild(mk)}if(!mk.querySelector(".kmglw"))mk.insertAdjacentHTML("beforeend",`<img class="kmglw" alt="" draggable="false">`);const kmmDh=()=>{const v=kmmGlowCol();if(mk.style.getPropertyValue("--dh")!==v)mk.style.setProperty("--dh",v)};/* KIT §105.2: --dh only where it stays (the placed paths below replace the whole style, as before); written only on change */
  const im=mk.firstChild;if(im.getAttribute("src")!==src){im.onerror=()=>{mk.style.display="none"};im.onload=()=>{mk.style.display="";kmmSched()};im.setAttribute("src",src)}const gl=mk.querySelector(".kmglw");if(gl&&gl.getAttribute("src")!==src)gl.setAttribute("src",src);
- const fsrc=fig.currentSrc||fig.getAttribute("src")||"";const hd=fsrc?kmmHead(fsrc,()=>kitMeMark(fig)):{t:0,x:.5};if(!hd){mk.style.visibility="hidden";return mk}
- const B=kmmBox(fig),hr=host.getBoundingClientRect();if(B.bh<20){mk.style.visibility="hidden";return mk}
+ const fsrc=fig.currentSrc||fig.getAttribute("src")||"";const hd=fsrc?kmmHead(fsrc,()=>kitMeMark(fig)):{t:0,x:.5};if(!hd){kmmDh();if(mk.style.visibility!=="hidden")mk.style.visibility="hidden";return mk}
+ const B=kmmBox(fig),hr=host.getBoundingClientRect();if(B.bh<20){kmmDh();if(mk.style.visibility!=="hidden")mk.style.visibility="hidden";return mk}
  const K=KIT_MEMARK,sc=K.sc[r]||1;let H=Math.round(Math.max(K.min*sc,Math.min(K.max*sc,B.bh*K.h*sc))*(K.big||1)); /* owner 17/11 07:15Z: +5 % (K.big, one kit value; 2–8 % allowed) */
  const ar=im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:1;
  /* KIT §78.y: on a stage her marker stands ON her sex line (the highest REAL head top of that sex − G), on her centre line; dialogs keep the head rule below */
- if(fig.id==="mefig"){const st=fig.closest("#stage");const L1=st&&kitMarkLine(st,kitBadgeSex(fig));if(!L1){mk.style.visibility="hidden";return mk}
+ if(fig.id==="mefig"){const st=fig.closest("#stage");const L1=st&&kitMarkLine(st,kitBadgeSex(fig));if(!L1){kmmDh();if(mk.style.visibility!=="hidden")mk.style.visibility="hidden";return mk}
   const sc=L1.sc||1;let Hm=Math.round(Math.max(K.min*sc,Math.min(K.max*sc,L1.H/sc*K.h*(K.sc[r]||1)))*(K.big||1))*sc;if(L1.room<Hm)Hm=Math.max(K.tiny*sc,Math.floor(L1.room));/* never out of the frame top: shrinks, never sinks onto a head */const ar0=im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:1;const Wm=Math.round(Hm*ar0);
-  const P=kitBadgeAt(st,fig,"me",Wm,Hm);if(!P){mk.style.visibility="hidden";return mk}const L0=P.left;mk.style.cssText=`left:${(L0-hr.left+host.scrollLeft).toFixed(1)}px;top:${(P.top-hr.top+host.scrollTop).toFixed(1)}px;width:${Wm}px;height:${Hm}px`;
-  mk.dataset.r=r;mk.dataset.at="row";mk.dataset.gap=(B.by+B.bh*hd.t-(P.top+Hm)).toFixed(1);mk.classList.toggle("kmmove",kmmMotion());return mk}
+  const P=kitBadgeAt(st,fig,"me",Wm,Hm);if(!P){kmmDh();if(mk.style.visibility!=="hidden")mk.style.visibility="hidden";return mk}const L0=P.left;kitSetCss(mk,`left:${(L0-hr.left+host.scrollLeft).toFixed(1)}px;top:${(P.top-hr.top+host.scrollTop).toFixed(1)}px;width:${Wm}px;height:${Hm}px`);
+  kitSetData(mk,{r,at:"row",gap:(B.by+B.bh*hd.t-(P.top+Hm)).toFixed(1)});mk.classList.toggle("kmmove",kmmMotion());return mk}
  const cx=B.bx+B.bw*hd.x,headTop=B.by+B.bh*hd.t,gap=Math.max(1,B.bh*K.gap);let bottom=headTop-gap;
  /* room above the head: the host's top edge, and anything the marker must not cover (scene title, plaques, chips) */
  /* dialogs: the room above the figure is the figure column (the free space over the head inside the dialog), not just the figure box */
@@ -72,10 +73,10 @@ function kitMeMark(fig){try{
  {const W0=H*ar,obs=kmmAvoid().filter(q=>cx+W0/2>q.left-1&&cx-W0/2<q.right+1&&q.top<bottom&&q.bottom>roomTop).sort((a,b)=>b.bottom-a.bottom);
   const slots=[];let cur=bottom;for(const q of obs){if(q.bottom<cur)slots.push([Math.max(roomTop,q.bottom+1),cur]);cur=Math.min(cur,q.top-gap)}slots.push([roomTop,cur]);
   let s=slots.find(z=>z[1]-z[0]>=H);if(!s){s=slots.filter(z=>z[1]-z[0]>=K.tiny).reduce((a,z)=>!a||z[1]-z[0]>a[1]-a[0]?z:a,null);if(s)H=Math.floor(s[1]-s[0]);else{s=slots[slots.length-1];H=K.tiny}}
-  bottom=s[1];mk.dataset.at=obs.length?"slot"+slots.indexOf(s):"head"}
+  bottom=s[1];kitSetData(mk,{at:obs.length?"slot"+slots.indexOf(s):"head"})}
  const W=Math.round(H*ar),top=bottom-H;
- mk.style.cssText=`left:${(cx-hr.left-W/2+host.scrollLeft).toFixed(1)}px;top:${(top-hr.top+host.scrollTop).toFixed(1)}px;width:${W}px;height:${H}px`;
- mk.dataset.r=r;mk.dataset.gap=(headTop-(top+H)).toFixed(1);mk.classList.toggle("kmmove",kmmMotion());return mk}catch(e){console.error("kitMeMark",e);return null}}
+ kitSetCss(mk,`left:${(cx-hr.left-W/2+host.scrollLeft).toFixed(1)}px;top:${(top-hr.top+host.scrollTop).toFixed(1)}px;width:${W}px;height:${H}px`);
+ kitSetData(mk,{r,gap:(headTop-(top+H)).toFixed(1)});mk.classList.toggle("kmmove",kmmMotion());return mk}catch(e){console.error("kitMeMark",e);return null}}
 /* KIT §78.y STAGE BADGE LINES (owner OD 19/11 ~02:05Z two lines per sex; OD 19/11 ~03:50Z FAIL of r5: "nó đang che trực tiếp ngay trên đầu của cái người đó" → canon overwrite):
    every head marker on a stage — the player's «ta ở đây» (.kmemark), the speech bubble (.khead white / whole-bubble yellow, §78.z) and the mood seal at the head (.kfseal, §28.8d) —
    is anchored from the REAL HEAD TOP of the figures on screen: the first opaque row of each figure picture (hair, hair ornaments, crown, hat included; kitFigBody t = alpha bbox
@@ -165,12 +166,12 @@ function ksayPlace(rec,placed){const st=rec.st,fig=rec.fig,el=rec.el;if(!st.isCo
  const lay=el.parentNode,lr=lay.getBoundingClientRect(),ox=lr.left+lay.clientLeft*sc,oy=lr.top+lay.clientTop*sc;
  el.style.left=((left-ox)/sc).toFixed(1)+"px";el.style.top=((bottom-h-oy)/sc).toFixed(1)+"px";el.dataset.line=sex;el.dataset.raised=bottom<L.bottom-.5?"1":"";
  rec.rect={left,right:left+w,top:bottom-h,bottom};return true}
-function kitSayAll(){try{window.__kitSayAllRan=1;const by=new Map();for(let i=KSAY.length-1;i>=0;i--){const q=KSAY[i];if(!q.el.isConnected||!q.fig.isConnected){q.el.remove();KSAY.splice(i,1)}}
+function kitSayAll(){try{window.__kitSayAllRan=1;if(window.kitUnderCover&&kitUnderCover(document.getElementById("stage")))return;/* KIT §105 (review/veil-freeze): the bubbles on a covered stage stay as they are; re-placed when the veil goes (kitCoverOn) */const by=new Map();for(let i=KSAY.length-1;i>=0;i--){const q=KSAY[i];if(!q.el.isConnected||!q.fig.isConnected){q.el.remove();KSAY.splice(i,1)}}
  for(const q of KSAY){const k=q.st;if(!by.has(k))by.set(k,[]);const pl=by.get(k);const ok=ksayPlace(q,pl);
   if(ok===true){try{window.kitEmoSeal&&window.kitEmoSeal.yield(q.rect)}catch(e){}q.el.style.visibility="";if(!q.shown){q.shown=1;if(!q.still)q.el.classList.add("kin")}pl.push(q.rect)}
   else if(ok===false||Date.now()-q.t0>KIT_HEADMK.sayWait)q.close(true)}}catch(e){window.__kitSayWhy="EXCALL "+(e&&e.stack||e)}}
 window.kitSayAll=kitSayAll;
-function kitSay(st,fig,text,opts){try{opts=opts||{};st=st||document.getElementById("stage");if(!st||!fig||!st.isConnected||!fig.isConnected)return null;
+function kitSay(st,fig,text,opts){try{opts=opts||{};st=st||document.getElementById("stage");if(!st||!fig||!st.isConnected||!fig.isConnected)return null;if(window.kitUnderCover&&kitUnderCover(st))return null;/* KIT §105: no new bubble on a covered stage */
  const K=KIT_HEADMK,w=document.createElement("span");w.innerHTML=kitHeadMarkHtml(opts.title||String(text),"img","say",text);const el=w.firstChild;if(!el)return null;
  el.style.visibility="hidden";el.style.setProperty("--ksay-in",K.sayIn+"ms");el.style.setProperty("--ksay-out",K.sayOut+"ms");
  let still=false;try{still=matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
