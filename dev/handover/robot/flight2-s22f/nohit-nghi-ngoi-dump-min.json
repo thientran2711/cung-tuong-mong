@@ -1,0 +1,664 @@
+{
+ "at": "2026-11-29T10:34:21.335Z",
+ "url": "http://127.0.0.1:8762/?khost=1&krot=1",
+ "S": {
+  "name": "Hoa Thanh Nhã",
+  "year": 1,
+  "turn": 8,
+  "tuan": 0,
+  "buoi": 1,
+  "dead": false,
+  "rank": 1,
+  "place": "home"
+ },
+ "top": {
+  "cls": "dlg kpsc kipdlg kpanel",
+  "id": "",
+  "els": [
+   {
+    "tag": "SPAN",
+    "cls": "kdh kdh-t2 kdh-still kdh-cap",
+    "ds": "kdh",
+    "dis": false,
+    "pe": "auto",
+    "t": "Trăng soi rèm ngọc",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "I",
+    "cls": "kdh-s",
+    "ds": "",
+    "dis": false,
+    "pe": "none",
+    "t": "",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Trăng soi rèm ngọc",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kdh kdh-t2 kdh-still kdh-cap",
+    "ds": "kdh",
+    "dis": false,
+    "pe": "auto",
+    "t": "Trăng soi rèm ngọc",
+    "r": [
+     517,
+     796,
+     147,
+     20
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "I",
+    "cls": "kdh-s",
+    "ds": "",
+    "dis": false,
+    "pe": "none",
+    "t": "",
+    "r": [
+     516,
+     795,
+     149,
+     22
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Trăng soi rèm ngọc",
+    "r": [
+     530,
+     798,
+     121,
+     15
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt khideout kodw",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,khide,khid,kbs,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Nghỉ ngơi một lát · nhẹRất vữngTốn1 khắc",
+    "r": [
+     325,
+     897,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     933,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-tall kartf2 kopic kok",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     933,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "ds": "kld",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     933,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kabody",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Nghỉ ngơi một lát · nhẹRất vữngTốn1 khắc",
+    "r": [
+     406,
+     937,
+     438,
+     53
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kat",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Nghỉ ngơi một lát · nhẹRất vững",
+    "r": [
+     406,
+     937,
+     438,
+     20
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kan",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Nghỉ ngơi một lát · nhẹ",
+    "r": [
+     406,
+     937,
+     302,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kodds",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Rất vững",
+    "r": [
+     714,
+     937,
+     106,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kodm oc",
+    "ds": "kodds",
+    "dis": false,
+    "pe": "auto",
+    "t": "Rất vững",
+    "r": [
+     714,
+     937,
+     106,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kseg",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     714,
+     937,
+     50,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     717,
+     940,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     723,
+     940,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     730,
+     940,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     736,
+     940,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     743,
+     940,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     749,
+     940,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     756,
+     940,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Rất vững",
+    "r": [
+     769,
+     937,
+     51,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SMALL",
+    "cls": "kb",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn1 khắcThànhSức ++, tâm trạng +++Gợi ý",
+    "r": [
+     406,
+     957,
+     438,
+     34
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-ton",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn1 khắc",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn",
+    "r": [
+     406,
+     957,
+     39,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "1 khắc",
+    "r": [
+     451,
+     957,
+     393,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef t kef1",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "1 khắc",
+    "r": [
+     451,
+     957,
+     38,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kfill kr-thanh kwinrow",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "ThànhSức ++, tâm trạng +++",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thành",
+    "r": [
+     406,
+     974,
+     39,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức ++, tâm trạng +++",
+    "r": [
+     451,
+     974,
+     393,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef g kdup",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức ++, tâm trạng +++",
+    "r": [
+     451,
+     974,
+     131,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-hint kofold",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Gợi ýSức ++, tâm trạng +++",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Gợi ý",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức ++, tâm trạng +++",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef i",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức ++, tâm trạng +++",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kobang",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "!",
+    "r": [
+     826,
+     903,
+     22,
+     22
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kdis kart kopt khideout kodw",
+    "ds": "m,kneed,ka,kopt,kopic,kocr,kofin,khide,khid,kbs,kapic",
+    "dis": true,
+    "pe": "auto",
+    "t": "Nghỉ ngơi dưỡng sức · vừaRất vữngTốn4 kh",
+    "r": [
+     325,
+     1037,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kodm oc",
+    "ds": "kodds",
+    "dis": false,
+    "pe": "auto",
+    "t": "Rất vững",
+    "r": [
+     714,
+     1077,
+     106,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   }
+  ]
+ },
+ "Q": [
+  "Chuyện trong cung",
+  "Bổng lộc tháng chín"
+ ]
+}
