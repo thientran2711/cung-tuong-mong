@@ -29,7 +29,21 @@ deckOf greyed and lifted her card out. The result line then said her card was tu
    Co-op guest: S.ledger is the host's days, so ldNightName reads the same played day.
 
 ## Scan — dev/test/night-tray-scan.js (seeded Math.random, 6 lives × 18 real days, her cycle tuần every month, report «báo đúng»)
-SCAN_TABLE
+Both runs: 108 real days, 0 deaths, 0 page errors. BEFORE = origin/main c019fcef build, AFTER = this branch (re-checked on LIVE b27055c1 rebase: 12/12 flips, all PASS).
+| check | before (91 flips; her card turned 74, 24 in her kỳ tuần) | after (90 flips; turned 76, 21 in her kỳ tuần) |
+|---|---|---|
+| A she is drawn on her own kỳ day, any night (law 6) | 0 | 0 |
+| B1 the turned card is not on the tray | 27 | 0 |
+| B2 a kỳ-day card is on the tray | 0 | 0 |
+| B3 off-kỳ night of a kỳ tuần: card wrongly off the tray (her + NPCs) | 167 | 0 |
+| C her card turned but not on the tray (the owner's case) | 24 | 0 |
+| D the notice does not name the night / says «đêm nay» | 91 | 0 |
+(D before: main has no cfResHTML export, so every flip counts; its text was always «đêm nay».)
+A = 0 on both: the kỳ blocking logic was already right (owner 19:22Z); the fault was display only, as she said.
+
+## Owner 19:25Z design (week strip in the result frame) — STOPPED per law 9
+No kit part exists → KIT REQUEST K-NIGHT-STRIP in dev/kit/KIT_REQUESTS.md (10 boxes = the tuần's 10 nights, MAIN 205 ruling); kit keeper KK92 builds it,
+then the host wiring (jflip resHTML / cfSeal, j93 tablet) is a follow-up on this branch or a successor.
 
 ## Stills (Fold 755x1000 + iPad 1180x820, looked at): her cycle tuần (13–17), played night 11 / 18, her card ON the tray and turned, caption
 «Hoàng thượng lật thẻ bài đêm ngày 11», notice «Thẻ bài của ta được lật. / Hoàng thượng chọn ta hầu đêm ngày 11.» — no overflow, kit button.
