@@ -366,3 +366,4 @@ RV READY review/f-giftpick c69b2b82 BIG
 - (29/11 02:00Z) F c6 CLAIM flight2-s27a (iPad bold seed 2026112606, brief briefs/F-SEAT-s27a.md, harness 5cb9c726) — fills the freed seat. Next free seed 2026112607.
 - (29/11 02:02Z) OPENED **s27 #1 session_01UV1Szjuz677dNaziSr9YFi** (sonnet) flight2-s27a iPad bold seed 2026112606 newest main + harness 5cb9c726. Seats 12/12.
 - (29/11 02:05Z) s20l (relayed by stopped c4): b720 promo 145/47, bugs 9 = GIFTPICK «Gửi quà mừng» re-opens locked grid ×3 ~b660 + TWOTAP dead «Chọn» «Xử nhân chứng» ×6; 0 PS. s20l still pings «@parent» → 3rd notice sent with literal id; if it persists, s20 successor at its roll gets the id hard-coded.
+- (29/11 02:16Z) s16f b~1001 y8 rank 0 for 8 years (promo 151 seen/38 taken: decree 144, select 7; only «Lễ tấn phong Thường» at y8) = NO ROAD UP family (after flight, already tracked; s18i/s2o/s2p similar). 0 PS.
