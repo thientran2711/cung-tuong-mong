@@ -4,7 +4,12 @@
 # so a robot-rt life is resumed on the SAME build it started on (robot-rt.js BUILD PIN; F #20 10:47Z s7 mixed-build life).
 # Sparse worktree of the site files only (root index.html / sw.js / assets.json / manifest + coop/), fetched --depth under the shared fetch lock.
 set -euo pipefail
-REPO="$(git rev-parse --show-toplevel)"
+# FLIGHT HARNESS: «git rev-parse --show-toplevel» exits 128 when the cwd is no git checkout (harness copied outside git, a detached dir, the robot spawned from another cwd)
+# → robot auto-pin died → BUILD MISMATCH on a mid-life reload. Resolve the repo from: $CTM_REPO, cwd, this script's dir, then known clones (any dir with a git object store).
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; REPO=""
+for d in "${CTM_REPO:-}" "$PWD" "$SELF" /home/user/cung-tuong-mong $(ls -d /home/user/wt/*/ 2>/dev/null); do
+  [ -n "$d" ] && [ -d "$d" ] || continue; r="$(git -C "$d" rev-parse --show-toplevel 2>/dev/null || true)"; [ -n "$r" ] && { REPO="$r"; break; }; done
+[ -n "$REPO" ] || { echo "rt-serve-build: no git repository found (set CTM_REPO=<clone>)" >&2; exit 4; }
 if [ "${1:-}" = "--b" ]; then # --b <build id> <port>: the main commit whose built index.html carries "b":"<build id>" (window.CTM_BI.b — the exact build of the life)
   BID="${2:?build id}"; shift 2; BT=""; if [ "${1:-}" = "--t" ]; then BT="${2:?build time}"; shift 2; fi
   # FIXER #14 N7 (BIG #14): every --b call re-fetched main --depth=60 (≈12k objects, 1–5 min) before the walk, so a pinned life start / resume waited that long.
