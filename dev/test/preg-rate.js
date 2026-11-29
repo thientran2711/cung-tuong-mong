@@ -1,6 +1,6 @@
 /* review/preg-rate (D57, owner 16/11 option 4 = 1+3): conception doubled (BAL.conc) + fertile window from her cycle (BAL.cyc.fert).
    Logic only (no UI part of its own: the notice is a Sổ ghi log line, the chance shows through the existing chanceLvl cells).
-   Checks: BAL.conc = .5; for her and every NPC consort the phase is peak in the tuần after her cycle tuần, cyc in it, low in the other;
+   Checks: BAL.conc = 1.3 (conc-up 29/11; was .5 D57); for her and every NPC consort the phase is peak in the tuần after her cycle tuần, cyc in it, low in the other;
    conceiveCh in each phase = round(raw × BAL.cyc.fert[phase]) (raw = with fert = 1); pregnant / age ≥ 50 → no phase (× 1);
    the peak notice is logged once per peak tuần and never while pregnant; the phase is the same for a co-op friend entry (name only);
    an old save (no S.cyb.ft, no fert field) loads (deser) and works.  usage: node dev/test/preg-rate.js <index.html> */
@@ -10,7 +10,7 @@ const {chromium}=require('playwright');const path=require('path');
  await p.goto('file://'+path.resolve(process.argv[2]),{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function');await p.waitForTimeout(2000);
  const r=await p.evaluate(()=>{const f=[];try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;
   for(let i=0;i<60;i++){start();if(!isSrv())break}Q.length=0;const F=BAL.cyc.fert;
-  if(BAL.conc!==.5)f.push('BAL.conc '+BAL.conc);if(!(F.peak>1&&F.low<1&&F.cyc<F.low))f.push('fert shape '+JSON.stringify(F));
+  if(BAL.conc!==1.3)f.push('BAL.conc '+BAL.conc);if(!(F.peak>1&&F.low<1&&F.cyc<F.low))f.push('fert shape '+JSON.stringify(F));
   const all=consorts().filter(q=>!(q.preg&&!q.fake)&&cyAge(q)<50);let n=0;
   for(const q of all){const t=cyBase(q).t;for(let tu=0;tu<3;tu++){S.tuan=tu;const h=cyPhase(q);const want=tu===t?"cyc":tu===(t+1)%3?"peak":"low";if(h!==want)f.push(`phase ${q.name||'me'} tuần ${tu}: ${h}≠${want}`);
     const keep=Object.assign({},F);BAL.cyc.fert={peak:1,low:1,cyc:1};const raw=conceiveCh(q);BAL.cyc.fert=keep;const c=conceiveCh(q);if(Math.abs(c-raw*F[want])>F[want]/2+.5)f.push(`conc ${q.name||'me'} ${want}: ${c} vs raw ${raw}`);n++}}

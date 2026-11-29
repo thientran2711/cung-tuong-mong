@@ -79,7 +79,7 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
   if(typeof S!=='undefined'&&S)S.visNpc=null;window.visRoll=()=>'';window.__eaOff=1;const es0=window.empSummon;if(typeof es0==='function')window.empSummon=()=>true;/* r1 #3: AG emperor (jagemp empSummon: his own summon odds, busy → rest) would skip the night outside the forced roll */
   nightCh=function(p){const c=n0.apply(this,arguments);return p&&p.coop?(c>0?100:0):0};try{return f.apply(this,arguments)}finally{try{(window.__fd=window.__fd||[]).push([wk(),S.buoi,S.tonight==='me'?'me':S.tonight&&S.tonight.id,(()=>{try{const z=S.emp&&S.emp.why;return JSON.stringify(z||null).slice(0,80)}catch(e){return'?'}})(),typeof empOn==='function'&&empOn(),(()=>{try{return JSON.stringify(typeof ntTaken==='function'?ntTaken():null).slice(0,60)}catch(e){return'x'}})()]);if(window.__fd.length>12)window.__fd.shift()}catch(e){}roll=r0;nightCh=n0;window.visRoll=v0;window.__eaOff=e0;if(typeof es0==='function')window.empSummon=es0}}});
  const R=await A.p.evaluate(()=>BAL.cyc.rep);
- const CASES=[['dung',/^Báo đúng/,false,0],['lui',/^Báo lùi/,false,-R.luiDuc],['som',/^Báo sớm/,true,-R.somDuc],['giau',/^Giấu/,true,0]];
+ const CASES=[['dung',/^Báo đúng/,false,0],['lui',/^Báo lùi/,false,-R.luiDuc],['som',/^Báo sớm/,true,-R.somDuc],['giau',/^Giấu/,true,-R.giauDuc]];
  const before=[];
  for(const [k,re,on,dDuc] of CASES.filter(c=>!process.env.CYC_ONLY||process.env.CYC_ONLY.split(',').includes(c[0]))){
   /* her cycle tuần = the tuần the next week opens: a name whose cyBase t matches (cycle = pure function of the name); a maid; not pregnant */
