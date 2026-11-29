@@ -26,26 +26,37 @@ START_CTX ≈ 8 % of the window.
   promise words (`kaPromiseW(a.x)`: pieces with «có khi / có thể / nếu / chọn một / chờ …» or a number are left out — numbers come from the real deltas),
   and the «hỏng: …» words.
 - `j63.js` resultShow: with that note in the span the card leads with the act's own sentence (else the first plain line from the act's OWN log line on,
-  so nothing that rode the span before it), adds the promise to Được on success / the «hỏng» words to Mất on BẠI (deduped), and when the act wrote no
-  line at all says «Việc đã thành.» / «Việc đã xong.» / «Việc không thành.» (`KA_OUTW`). Seal untouched (THÀNH / BẠI / BỎ DỞ / KẾT QUẢ per KIT §7.1).
+  so nothing that rode the span before it), adds the promise to Được on success / the «hỏng» words to Mất on BẠI (deduped). NO verdict word is
+  written in the box (r1, owner 29/11 19:37Z via MAIN 204: «Thành bại là có dấu mộc thành bại rồi. Ghi thêm chi nữa»): the first push's KA_OUTW
+  «Việc đã thành / đã xong / không thành» fallback is removed. The verdict = the existing seal stamp (j93 kitResultFx img.kmseal, mo-seal-thanh/bai).
 - «Đút lót lật thẻ» (j2 talk ksp, also the deck card «Hối lộ Kính sự phòng» via directActs): own sentence
   «Tổng quản Kính sự phòng nhận bạc, hứa đặt thẻ bài của ngươi lên trên mâm.»; the «2 tuần» and S.tablet now read BAL.tw.g.ksp (law 4; jtwoway already
   set S.tablet from it, the card text had a typed 2).
 - KIT.md §7 item 2 written in place (canon overwrite). CHANGE.txt line. No new UI part: same kit rows (.kr-duoc / .kr-mat), same seal.
 
+## Why her box had no seal stamp (r1)
+The seal stamp (dấu mộc) is drawn only on a ROLLED act (j93 kitResultFx: card class ok/bad; owner 11/15 «no roll → no seal stamp», KIT §7.1).
+«Hối lộ Kính sự phòng» / «Đút lót lật thẻ» is a sure act (o:100, the bribe always lands) → grey «KẾT QUẢ», no stamp — by the kit rule, not a bug.
+Whole-family check (scan fault rolledNoSeal = an act that rolled THÀNH / BẠI but the box has no img.kmseal): LIVE 0 of 26 rolled acts (iPad),
+new 0 of 26 (iPad) / 0 of 31 (Fold); 44 sure acts per run carry no stamp by rule. So on a sure act the outcome is told by the sentence + Được
+(this branch); giving a sure act a stamp would change the 11/15 rule (law 16) → MAIN's call.
+
 ## Scan `node dev/test/result-outcome-scan.js <url> <WxH>`
 Every act she can press, through the real button act(i) → runOpt → result card: the Hành sự deck (deal), the direct place acts, the talk options of
 every person kind (ksp, th, maid, ty, peddler, emp, hh, 2 rivals); a weather turn is forced into the act's khắc (the owner's case). Faults:
-weatherSen (sentence = weather / walking line), noSen (no sentence), noPromise (worked, card promised sure Được words, result does not show them).
+rolledNoSeal (rolled but no stamp), weatherSen (sentence = weather / walking line), noSen (neither a sentence nor a Được / Ghi chú row, BẠI + Mất
+counts as told), noPromise (worked, card promised sure Được words, result does not show them). An act that ran nothing in the span (a talk option
+whose real button is elsewhere) is SKIP.
 
-| build | size | acts run | weatherSen | noSen | noPromise | acts with a fault |
+| build | size | acts run | rolledNoSeal | weatherSen | noSen | noPromise |
 |---|---|---|---|---|---|---|
-| LIVE c019fcef | 1180x820 | 77 | 77 | 0 | 57 | 77 |
-| LIVE c019fcef, weather not forced (earlier run) | 1180x820 | 70 | 3 | 51 | 48 | — |
-| review/result-outcome | 1180x820 | 70 | 0 | 0 | 0 | 0 |
-| review/result-outcome | 755x1000 | 75 | 0 | 0 | 0 | 0 |
+| LIVE c019fcef | 1180x820 | 70 | 0 | 70 | 0 | 49 |
+| LIVE c019fcef | 755x1000 | 79 | 0 | 79 | 0 | 53 |
+| review/result-outcome r1 | 1180x820 | 70 | 0 | 0 | 0 | 0 |
+| review/result-outcome r1 | 755x1000 | 75 | 0 | 0 | 0 | 0 |
 
-LIVE faults by source (forced weather): deck 24, talk:rival 7, talk:hh 7, talk:ty 6, talk:maid 6, talk:ksp 6, talk:emp 5, talk:th 5. Skipped (no card in
+(acts run varies by the random start: rank / places / people of the new game.)
+LIVE faults by source (first run, forced weather): deck 24, talk:rival 7, talk:hh 7, talk:ty 6, talk:maid 6, talk:ksp 6, talk:emp 5, talk:th 5. Skipped (no card in
 the scan's state: opens a picker / not offered): ~10 per run, listed as SKIP in the output. Page errors 0.
 Other tests on the new build: wx-khac.js ALL OK. result-reason.js FAILS the same way on LIVE c019fcef (stale «withWhy» expectation, not this branch).
 
@@ -56,7 +67,7 @@ Other tests on the new build: wx-khac.js ALL OK. result-reason.js FAILS the same
 - index-755x1000: same box, fits, over the VIỆC band.
 
 ## Left for others (not changed here)
-- NEWS-LAYOUT (result-gon): on iPad the Được row also lists other people's doings («Phi Tư Mã Diệu Âm mua lư hương đồng nhỏ ở Nội vụ phủ», «Thường tại …
+- RESULT-GON session_018GAZkA2bxh1EmbGz1zfChh (coordinated: it edits only jnsieve.js / jbal2.js BAL.news.card, not j63; this branch does not touch kaKnowSince or .kalog): on iPad the Được row also lists other people's doings («Phi Tư Mã Diệu Âm mua lư hương đồng nhỏ ở Nội vụ phủ», «Thường tại …
   hầu hạ Thái hậu») — same on LIVE; those are news lines, its scope.
 - Law 7 question for MAIN: the card's promise uses `chanceW` (j1) words «khả năng thấp / vừa / không có khả năng», not the 7-band ladder; at night
   chance 0 the card reads «không có khả năng → dễ hơn một bậc». Existing card text, shown now in the result too; not changed (law 16).
