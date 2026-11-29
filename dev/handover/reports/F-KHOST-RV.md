@@ -148,3 +148,6 @@ positions = LIVE; 0 page errors. Scope and open items as round 2. LAND sha d0ecc
 # ROUND 4 — review/f-khost2-rb2 d4640712 (on LIVE 4507e4af) — PASS 21:45Z
 Base ancestor ✓; source delta identical to d94ae1e7 / d0ecc8b3; sw.js = V hash only; build reproduces index.html except the build line. Real touch:
 SAVE nohit-5 cover 452/412 3/3 + life moves on, Fold 755 / iPad 1180 3/3; «Lễ Phật đản» 4/4 all sizes, Fold/iPad positions = LIVE (±1 px). Land sha d4640712.
+
+# ROUND 5 — review/f-khost2-rb3 e48ab7b2 (on e1b743b3) — PASS 21:58Z
+Same checks as round 4 (source delta identical, V hash only, build reproduces, SAVE nohit-5 3/3 + moves on at 4 sizes, Fold/iPad positions = LIVE). rb2 d464071284b7b4af1b0150010fc1ef6e6f6d7719 PASS superseded. Main already at 0d2a8f23 → rb4 needed for a fast-forward.
