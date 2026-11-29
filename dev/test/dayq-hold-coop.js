@@ -12,6 +12,8 @@ const res=[];const ok=(c,m,x)=>{res.push([!!c,m]);console.log((c?'ok  ':'FAIL')+
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const REALL=require('./lib/coop-real.js');
 async function mk(b,name,vp){const ctx=await b.newContext({viewport:{width:vp[0],height:vp[1]},deviceScaleFactor:1,reducedMotion:'reduce'});await serve(ctx);await REALL.origin(ctx,name==='host'?'a':'b');
+  /* B r6: its clear() taps choices with __koptGo (the ONE choice reader, lib/kopts.js K-OPTS-READER) — never installed here → «__koptGo is not defined» crash at the first card (LIVE too) */
+  await require('./lib/kopts').install(ctx);
   await ctx.addInitScript(u=>{window.COOP_URL=u;window.__co=()=>{const c=window.COOP;if(!c)return{};return{code:c.code,seat:c.seat,world:typeof S!=='undefined'&&!!S&&!!(window.COOPW&&COOPW.on)}}},WURL);
   const p=await ctx.newPage();p.setDefaultTimeout(90000);await p.route(/\.(mp3|ogg|mp4|webm)(\?|$)/,r=>r.abort());const o={name,ctx,p,errs:[]};
   p.on('pageerror',e=>o.errs.push(e.message));return o}
