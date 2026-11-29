@@ -892,3 +892,4 @@ flight2-s25e resume (s25 #2) | review/flight2-s25 | session_01UV1SzmC4152DBzwYEB
 F-PIN flight harness | review/flight2-harness-pin | session_01UV1SzmHALWVPSR5sNzQGTA | RUNNING | 29/11 03:26Z (Foreman F c7)
 | B-COOP-REBIRTH-RESYNC r7 (successor of r6 5xWmkovH; owed gates per reports/coop-rebirth-resync.md last «## HANDOVER»; lands AFTER the flight) | review/coop-rebirth-resync 206bcd1c | Foreman B ROOT 3 child 7 session_01N1tNP2hq8r2CjfgdDTBETk / session_01N1tNP6SMadqBBjwF1SrqxZ (opus) | RUNNING | 29/11 05:55Z |
 | B-FINAL-LIVES (flight QA findings only; briefs/b-final-lives.md) | review/b-final-lives | Foreman B ROOT 3 child 7 session_01N1tNP2hq8r2CjfgdDTBETk / session_01N1tNP4gZJbTKFsZPZsBGnG (opus) | RUNNING | 29/11 05:57Z |
+| D-FINAL-LIVES | reports/d-final-lives.md | session_01964izE8T27iFjvzGRKSTVN | RUNNING | 29/11 06:05Z |
