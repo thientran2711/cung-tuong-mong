@@ -81,7 +81,7 @@ const LIVE='https://thientran2711.'+'github.io/cung-tuong-mong/';const html=fs.r
     let m=pop();if(!m)f.push('no monthly pop-up in her cycle tuần');else{
      const N=m.opts.map(o=>o.n);info.popup=m.opts.map(o=>o.n+' :: '+String(o.x).replace(/<[^>]+>/g,''));if(N.length!==4)f.push('pop-up options '+N.length);
      if(S.tonight)f.push('flip not deferred');if(m.opts.some(o=>/%/.test(o.x)))f.push('% in option');
-     if(!new RegExp(KIT_ODDS_ALT).test(m.opts[1].x))f.push('lùi: no odds word');if(!new RegExp(KIT_ODDS_ALT).test(m.opts[2].x)||!new RegExp(KIT_ODDS_ALT).test(m.opts[3].x))f.push('lies: no odds word (ODDS-SHOW: they roll on the card)');if(new RegExp(KIT_ODDS_ALT).test(m.opts[0].x))f.push('đúng: odds word on a sure card');
+     if(!new RegExp(KIT_ODDS_ALT).test(m.opts[1].x))f.push('lùi: no odds word');if(!new RegExp(KIT_ODDS_ALT).test(m.opts[2].x)||!new RegExp(KIT_ODDS_ALT).test(m.opts[3].x))f.push('lies: no odds word (ODDS-SHOW: they roll on the card)');if(new RegExp(KIT_ODDS_ALT).test(m.opts[0].x))f.push('đúng: odds word on a sure card');{const lv=i=>KIT_ODDS.findIndex(w=>m.opts[i].x.startsWith(w));if(!(lv(1)>=lv(2)&&lv(2)>=lv(3)&&lv(1)>lv(3)))f.push('law 2 tiers: lùi '+lv(1)+' sớm '+lv(2)+' giấu '+lv(3)+' (heavier lie must read riskier)')}
      /* a: báo đúng → card off this tuần, the deferred flip ran */
      clear();m.opts[0].go();if(S.cyb.rk!==wk()||S.cyb.rv!=='dung')f.push('đúng not stored');if(nightCh(S)!==0)f.push('đúng: card on tray');if(S.tonight==='me')f.push('đúng: flipped');
      if(Q.some(x=>x.pid==='cyrep'))f.push('pop-up again after answer');clear();flip();if(Q.some(x=>x.pid==='cyrep'))f.push('pop-up twice same tuần');clear()}

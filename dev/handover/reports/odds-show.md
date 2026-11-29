@@ -1,4 +1,4 @@
-# ODDS-SHOW — report (worker, MAIN CHÍNH 203; reviewer RV-203)
+# ODDS-SHOW — report (worker; MAIN 203 → 204 session_018GAZkCukYKFPf6k6S8xZjt; reviewer RV-204 session_018GAZk9XSmgsLyxC4S1n4Bb)
 
 PRIORITY #1 CHECK: OD L1657 (17/11 «Chắc chắn» leaves the ladder) + OD 26/11 ~18:25Z (word only on options that really roll) + OD 27/11 ~06:10Z («sure cards (no odds) show no badge», KIT §93.8) + VANPHONG l.66 («Chắc chắn» forbidden) | main jcycle.js:146–177 PEND.cyrep; review/m-fix-3 «delayed-risk roads» (jbal2 DELAYED-RISK, j2/j13/j92) = same family, Kỳ nguyệt was missed | review/* none | claims none.
 KIT CHECK: reuses c6 option rows (j68) + kit odds meter/badge (j79 kitOdds, jopic kitOddsBadge §93.8); no new part, no CSS.
@@ -19,7 +19,7 @@ catch roll hidden in the night scene (only if she was called) and showed only a 
 
 ## NOT built: «Chắc chắn» badge on sure cards
 MAIN's order (2) asked for «Chắc chắn» in the badge slot on cards that cannot fail. That overwrites three owner rulings (OD L1657, OD 27/11 ~06:10Z, VANPHONG l.66)
-and I found no owner approval → law 16/17: not built; flagged to MAIN 203 (send_message ~19:20Z). If the owner approves, it is a kit change (kitOddsBadge sure mode) + VANPHONG/KIT canon overwrite.
+and I found no owner approval → law 16/17: not built; flagged to MAIN 203 (send_message ~19:20Z); MAIN 203 answered «NO BADGE — you are right» (~19:22Z). If the owner approves, it is a kit change (kitOddsBadge sure mode) + VANPHONG/KIT canon overwrite.
 
 ## Family scan (law 11) — dev/test/odds-show-scan.js (runtime: every PEND dialog + 300 approachOne + Hành sự deck, read through kitOptModel)
 | class | before (main c019fcef) | after |
@@ -36,6 +36,12 @@ Existing static scan odds-unknown-scan.js (rolled option, no word) = 9 on main, 
 - dev/test/cycle.js: same 3 logic FAILs + UI FAIL on main and on this branch (pre-existing: «nightWhy no reason», «never flipped outside cycle», «ksp roads missing»; harness needs BIGPAGE_MIN=1e9 because its https route breaks bigpage) — nothing new.
 - Stills looked at (scratch, not in git): Fold 755x1000 + iPad 1180x820, hand (4 cards: none · Có cơ/Tùy duyên · Vững · Vững, words whole) and the enlarged «Báo sớm» card (Tốn / Thành / Mất rows, badge on picture).
 
-## Notes for MAIN (not changed, numbers are BAL)
-- Law 2 tiers: the lies (cyLieO = 50 + lòng/4 + Tâm cơ/5) often read «Vững» while the smaller lie «Báo lùi» (backO) reads «Có cơ/Tùy duyên» — the heavier lie is safer. A BAL retune (rep.lieO) may be wanted.
+## Law 2 tiers retune (MAIN 203 order 29/11 ~19:30Z)
+Before: lies = rep.lieO 50 + lòng/4 + Tâm cơ/5 → often «Vững», while the milder «Báo lùi» read «Có cơ/Tùy duyên» (heavier lie safer).
+After (canon overwrite of rep.lieO/lieLoyal/lieTc → rep.lieGap {som:13, giau:26}): cyLuiO() = báo lùi's odds (one function, also the card's lo);
+cyLieO(k) = cyLuiO() − lieGap[k] → Báo lùi (nhẹ) ≥ Báo sớm (vừa, one band lower) ≥ Giấu (nặng, two bands lower), clamped to BAL.odds.lo.
+Stills Fold + iPad: «Tùy duyên» · «Khó lường» · «Hiểm». cycle.js checks the order (lùi ≥ sớm ≥ giấu, lùi > giấu).
+The night check of an old save reads the stored c.lieK (giau / som).
+
+## Notes for MAIN (not changed)
 - «tổn Đức» sits in the Thành hint while Tốn shows «không» (pre-existing hidden-outcome card for báo lùi / báo sớm).
