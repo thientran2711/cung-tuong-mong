@@ -19,6 +19,21 @@ function punTwice(p){return p&&p.punWk!=null&&punNow()-p.punWk<BAL.pun.gapDays}
 /* the rank p held before a demotion today (lãnh cung after it keeps that rank as the one to be restored), else her rank now */
 function punFromToday(p){return punTwice(p)&&p.punFrom!=null?p.punFrom:rkOf(p)}
 /* the light road when a second rank punishment would fall the same day: cấm túc instead (never a second rank) */
+/* punPlus(p,fx,f): a side penalty (Danh / Sủng …) that belongs to the punishment f() brings on p — ONE penalty (row 12 r3, law 11 «no penalty split»):
+   the jaccw gate holds fx together with the core when it holds the core, and pays it just before the core when it falls now. Fallback: fx, then f(). */
+function punPlus(p,fx,f){if(p&&fx)ap(p,fx);return f()}
+/* row 12 r4 (rv r3 FAIL 2, law 11 «a punishment never falls without a prior visible warning»): a PAY or ITEM take is a punishment too — ONE named
+   core each, so the jaccw gate holds + warns it when an NPC / the world brings it on her (her own card / act falls at once, as every core):
+   cutPayOn(p,m,by,why)  khất bổng lộc m tháng (the Hoàng hậu's order, j20 payCuts, jration caught stealing, road events); by = the person or the
+                         office that orders it (p.cutBy keeps its name); returns m, or undefined when the gate holds it.
+   confJewel(a,v)        the Hoàng hậu a takes v's first plain jewel (tịch thu): an unfounded take costs a (BAL.tw.confNo), relation + regard fall,
+                         the piece goes to the Nội vụ phủ store by ilSeize "conf" (law 6c: traceable, never gone); returns its name, "" when v
+                         has none, undefined when the gate holds it. Same code for her as Empress and for an NPC Empress (law 1). */
+function cutPayOn(p,m,by,why){if(!p)return"";m=Math.max(1,m|0);p.cutPay=Math.max(p.cutPay||0,m);p.cutBy=by&&typeof by==="object"?(by===S||by.queen?"Hoàng hậu":by.name):(by||"");return m}
+function confJewel(a,v){if(!a||!v)return"";const j=(v.inv||[]).findIndex(e=>e&&(IT[e.k]||{}).kd==="Trang sức"&&!e.h);if(j<0)return"";
+ if(evG(a,v)<1&&!vpItems(v).length){if(a===S)apply(BAL.tw.confNo);else ap(a,BAL.tw.confNo)}const n=iname(v.inv[j]);ilSeize(v,v.inv[j],"conf");relAdd(a,v,-BAL.tw.g.conf[0]);v.hh=(v.hh||0)-BAL.tw.g.conf[1];return n}
+function confJewelN(v){const e=(v&&v.inv||[]).find(e=>e&&(IT[e.k]||{}).kd==="Trang sức"&&!e.h);return e?iname(e):""}
+function punHeldLast(){return false}
 function punLight(p,why,by){const m=typeof punishMonths==="function"?punishMonths():1;p.confined=Math.max(p.confined||0,m);
  const t=`${NMc(p)} vừa chịu phạt hôm nay; lần này chỉ bị cấm túc ${m} tháng vì ${punPlain(why)}.`;
  if(p===S){log(`<span class="r">${t}</span>`);punNote({kind:"camtuc",why,by,m})}else log(t);return t}

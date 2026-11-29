@@ -44,6 +44,9 @@ window.ttwRisk=function(){if(ttwOff())return null;const B=T(),pz=ttwSt().pz;
  if(h&&h.v&&h.v.alive&&!h.v.out){v=h.v;k="th";let b=j3SpareB(v)+pz;try{if(succNpcClaims(v,h.k))b-=12}catch(e){}spare=od(b)/100}
  const f=favHit(pz);spare*=1-f;if(k==="fav"&&!f)return null;
  const o=oddsCl(Math.round(spare*100));return{k,v,h,o,f:f>0}};
+/* r5 (ROW 12, OD 25/11 ~23:33Z L2531 «never without a prior visible warning»): a «Lời đồn hậu sự» card was shown to her within the
+   card rhythm (≤ cd.quiet months, +1 for the month turn); on the day j3 (path A) / jmort (path B) end her by tuẫn táng ONLY then — no sign shown = spared */
+window.ttwWarned=function(){try{const st=S&&S.ttw,B=T();if(!st||!B||st.last==null||st.last<0)return false;return mi()-st.last<=B.cd.quiet+1}catch(e){return false}};
 window.ttwPz=function(){return S&&S.ttw&&!ttwOffSoft()?S.ttw.pz||0:0};
 function ttwOffSoft(){const B=T();return !B||!B.on||(window.COOPW&&COOPW.on)}
 /* jmort mortFate: a hit averted by the roads she took */
