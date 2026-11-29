@@ -77,3 +77,18 @@ Both labels already exist on LIVE 53b5a1d0 and are parse labels, never printed a
 **PASS.** The 4b FIX LIST is closed (A). On the reviewer's final merge onto LIVE (B: reviewer-authored j25 resolution on KK82's kit labels, then two built-only re-merges), every gate is green (C), and no law the change touches is broken (D).
 **LAND sha: review/e-gain4c-rv-m b82031cb** (ancestor: LIVE 9732569c; fast-forwards main). If LIVE moves again before landing: re-merge (built-only so far), rerun e-gain4-unit + kk82-kem-either + quickcheck.
 Reviewer edits on top of the worker's 82db6f65: the j25 KK82 resolution (B1) and e-gain4-unit case c3 (test only). Scratch shots wiped; none in git.
+
+## REVIEW r-remerge c73c7c5d
+Reviewer: E-GAIN4C-RV2 (Foreman E session_01DgYSWnfmRbkZT23NQSBKD2). Branch **review/e-gain4c-rv-m2** = 417589f5 (PASS above) merged with LIVE **c73c7c5d** → merge commit **496720f9** (parents 417589f5, c73c7c5d).
+- Conflicts: **built files only** (index.html, sw.js) → rebuilt with dev/site/build_site.sh; assets.json = LIVE (no diff). Files changed on both sides since base 9732569c: index.html + sw.js only (LIVE's sources = j68c j68sd j70* j71* j72* j7c j7sd jbac jbal2 jbalky jbalkyc jcover jeitem jexam jky jnolock jscent jstory jworldc jwsd + tests/docs; none in the branch family j9 j10 j15 j25 j83 jdoor jone jrcv jtoil). **No source hunk resolved by hand → nothing reviewer-authored in this merge.**
+- `git merge-base --is-ancestor c73c7c5d 496720f9` → true (fast-forwards main).
+
+| gate (on 496720f9) | result |
+|---|---|
+| e-gain4-unit Fold 755x1000 / iPad 1180x820 | **29 ok / 0 fail** both, page errors 0 (d2 «Dò la» doors read 4 / 6, 0 bad) |
+| kk82-kem-either (y05 fixture) | **ALL OK** Fold + iPad (20 consorts, 39 cards with a look reaction each) |
+| kk82 MUTATE=1 (Fold) | **FAIL 39**, exit 1 (bites; the earlier 78 = Fold+iPad) |
+| core gates (quickcheck.sh → coregates.sh, vs c73c7c5d) | **CORE GATES PASS** · 1809 s · G1 bind / guard / khắc / text / textrule PASS · G3 kit floats: none · G4 webkit-syntax 502 modules 0 · webkit-boot PASS · odds-cap PASS · coop-one-world PASS · mk-layer 0 bad · manifest-guard 16/0 · npc-purpose PASS · dialog-fixed all pass · dead-card / press-keep blind 0 · button-crawl PASS (0 sure faults) · look-dedupe PASS · **q-softlock PASS** · next-dead PASS · kit-std-scan 6 (X06 4, X08 2, baseline 28) · noise-hygiene PASS · anchor-table 0 bad |
+| quickcheck browser step (quickcheck.js alone; the wrapper hit my 40-min cap after the core gates, as in the review above) | run 1: QUICKCHECK FAIL perf only — longTaskMaxMs median 3989 vs live 2224 (limit 3558); open 2312 ms, old save ok. Run 2 (same box, nothing else running): **QUICKCHECK PASS** · open 2004 ms · **old save ok** · render 258/285 ms, tab 416/533 ms, buổi 1564/1527 ms, tasks>200ms 28/26; LIVE itself read a 3774 ms worst task in run 2 → worst-task is single-sample noise on this box, not a branch delta (the branch adds no per-frame work; diff vs LIVE = the same 9 text-line files as b82031cb). |
+
+**Verdict r-remerge: PASS** — 496720f9 on review/e-gain4c-rv-m2, FF of LIVE c73c7c5d. Per Foreman E (freeze 06:00Z, gain4c not on MAIN's allowed list): **held for MAIN 198 decision** (pre-freeze reviewed, non-stopper).
