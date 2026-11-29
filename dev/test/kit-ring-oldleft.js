@@ -56,19 +56,21 @@ const [,,BASE,OUT,WH,MODE]=process.argv;const SC='check';fs.mkdirSync(OUT,{recur
  const P=[
   ['1 gift (giftpick, person → item)',async()=>{await p.evaluate(()=>{pushDil(mkP("giftpick",{v:window.__qv}),"Tặng quà");showModal();render()})},'pick'],
   ['1 plantpick',async()=>{await p.evaluate(()=>{pushDil(mkP("plantpick",{v:window.__qv}),"Cài đồ");showModal();render()})},'pick'],
-  ['2 Tư trang bag tile',async()=>{await bag();await tapIn('.kinv[data-kinv="tutrang"] .kinvg [data-kinvi]')},'strip'],
-  ['3 kinl strip (2nd tile)',async()=>{await bag();await tapIn('.kinv[data-kinv="tutrang"] .kinvg [data-kinvi="1"]')},'strip'],
+  ['2 Tư trang bag tile',async()=>{await bag();await tapIn('.kinv[data-kinv="tutrang"] .kinvg [data-kinvi]')},'grid'],
+  ['3 kinl strip (2nd tile)',async()=>{await bag();await tapIn('.kinv[data-kinv="tutrang"] .kinvg [data-kinvi="1"]')},'grid'],
   ['5 shop buy',async()=>{await p.evaluate(()=>{kitShopNvp();render()})},'pick'],
   ['6 shop sell',async()=>{await p.evaluate(()=>{kitShopNvp();render()});await w(900);await tapIn('.kri-tabs [data-kritab="sell"]')},'pick'],
-  ['8/9/12 works · wardrobe · Trưng bày (bag tile, wardrobe piece)',async()=>{await bag();const i=await p.evaluate(()=>{const o=KINV.reg.tutrang;return o?o.items.findIndex(x=>x.g&&WD_ITEMS[x.g.k]):-1});await tapIn(`.kinv[data-kinv="tutrang"] .kinvg [data-kinvi="${Math.max(0,i)}"]`)},'strip'],
-  ['10 veil chest',async()=>{await inj(await p.evaluate(()=>vlInvHTML()));await w(300);await tapIn('#kriInj [data-vlpick]')},'inj'],
-  ['15 pets',async()=>{await inj(await p.evaluate(()=>petPanelHTML()));await w(300);await tapIn('#kriInj .kpetcards > * img')||await tapIn('#kriInj .kpetcards > *')},'inj'],
+  ['8/9/12 works · wardrobe · Trưng bày (bag tile, wardrobe piece)',async()=>{await bag();const i=await p.evaluate(()=>{const o=KINV.reg.tutrang;return o?o.items.findIndex(x=>x.g&&WD_ITEMS[x.g.k]):-1});await tapIn(`.kinv[data-kinv="tutrang"] .kinvg [data-kinvi="${Math.max(0,i)}"]`)},'grid'],
+  ['10 veil chest',async()=>{await inj(await p.evaluate(()=>vlInvHTML()));await w(300);await tapIn('#kriInj [data-vlpick]')},'grid'],
+  ['15 pets',async()=>{await inj(await p.evaluate(()=>petPanelHTML()));await w(300);await tapIn('#kriInj .kpetcards > * img')||await tapIn('#kriInj .kpetcards > *')},'grid'],
   ['11 titles',async()=>{await p.evaluate(()=>{dhPanel()});await w(1200);if(await dhBtn()){await w(400);const c=await dhBtn();await tapXY(c[0],c[1])}},'dh'],
   ['4 toilette dress',async()=>{await p.evaluate(()=>{toilOpen()});await w(1200);if(!await vis('#kg82 [data-kinvkey="toil"][data-kinvi]'))await p.evaluate(()=>{try{toilDressUI()}catch(e){}});await w(1000);await tapIn('#kg82 [data-kinvkey="toil"][data-kinvi]')},'toil'],
   ['13 hoa điền',async()=>{await p.evaluate(()=>{toilOpen()});await w(1200);await p.evaluate(()=>{hdStep({box:kg82Box(),draw:()=>{},done:()=>{},C:null,G:null,file:""})})},'hd'],
  ];
  const rows=[];
- for(const [name,open,ok] of P){await reset();let err='';try{await open()}catch(e){err=String(e).slice(0,120)}await w(1500);const r=await ring();const o=OLD[ok]?await vis(OLD[ok]):false;rows.push({place:name,ring:r,oldVisible:o,left:(!r||o)?1:0,err});
+ for(const [name,open,ok] of P){await reset();let err='';try{await open()}catch(e){err=String(e).slice(0,120)}await w(1500);const r=await ring();const o=OLD[ok]?await vis(OLD[ok]):false;/* KK89 (owner OD 29/11 ~18:20Z «Cái vòng quay này chỉ dành cho những cái gì mà ít món thôi»): Tư trang (bag tile, inline strip, wardrobe / works, veil chest, pets) = the old
+     in-place grid again, NO ring → there the fault is a ring that opens (left = ring) */
+  rows.push({place:name+(ok==='grid'?' [grid: no ring]':''),ring:r,oldVisible:o,left:ok==='grid'?(r?1:0):(!r||o)?1:0,err});
   await p.screenshot({path:`${OUT}/oldleft-${MODE||'after'}-${W}x${H}-${rows.length}.jpg`,type:'jpeg',quality:45})}
  /* face: the new-game card of a fresh life — the face scene of kit-ring-item.js (its own page, real taps) */
  {let d=null;try{const o=require('child_process').execFileSync('node',[__dirname+'/kit-ring-item.js',BASE,OUT,'face',W+'x'+H],{env:Object.assign({},process.env,MODE==='before'?{KRI_OFF:'1'}:{}),encoding:'utf8',timeout:400000});d=JSON.parse(o.split('\n').find(l=>l.startsWith('{')))}catch(e){}

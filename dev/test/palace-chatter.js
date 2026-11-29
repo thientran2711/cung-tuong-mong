@@ -15,7 +15,7 @@ const [,,BASE,W0,H0,OUT]=process.argv;const W=+W0||755,H=+H0||1000;const sleep=t
  await sleep(800);
  const R=await p.evaluate(async()=>{const Wt=t=>new Promise(r=>setTimeout(r,t));const C=[];const ck=(n,ok,d)=>C.push([n,!!ok,d===undefined?'':d]);
   SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;quiet=false;Q.length=0;
-  document.querySelectorAll('#kroul,#kroulw,#kload,#kboot,#klife,.kroul,.kmov').forEach(e=>e.remove());const clr=()=>{Q.length=0;try{closeModal()}catch(e){}const md=document.getElementById('modal');if(md)md.hidden=true};
+  document.querySelectorAll('#kroul,#kroulw,#kload,#kboot,#klife,.kroul,.kmov').forEach(e=>e.remove());const clr=()=>{Q.length=0;try{closeModal()}catch(e){}const md=document.getElementById('modal');if(md)md.hidden=true;try{kmReset()}catch(e){}document.querySelectorAll('.kmov,#kdaytc').forEach(e=>e.remove())/* KIT §106 (review/veil-freeze): chatter never starts under a veil (reward box, day card) — the test clears them like the dialog */};
   const go=k=>{clr();S.dead=false;S.confined=0;used=0;S.sung=Math.max(S.sung||0,60);try{tab='act'}catch(e){}try{goTo(k)}catch(e){}clr();
    if(S.place!==k){S.place=k;S.visit={k,people:k==='home'?homePeople():[],talked:false,tk:{},msg:''}}/* a gated place still shows its stage (head-marker-gap pattern) */
    if(k!=='home'&&S.visit){const P=S.visit.people;const L=liveRivals(true).filter(v=>!v.out&&!P.some(x=>x.ref===v)&&!sameHouse(S,v));let n=0;while(P.filter(x=>x.kind==='rival').length<3&&L[n])P.push(rp(L[n++]))}
@@ -72,6 +72,7 @@ const [,,BASE,W0,H0,OUT]=process.argv;const W=+W0||755,H=+H0||1000;const sleep=t
    if(!k)throw new Error('no place with 2 consorts');const ag0=window.agPlanned;const a=two[0],t=two[two.length-1];window.agPlanned=agPlanned=()=>[{who:ledgerId(a),k:'cx:gift',t:ledgerId(t),pl:k,kh:0}];
    await visit('home');await visit(k);const P=S.visit.people;const ia=P.findIndex(x=>x.ref===a),it=P.findIndex(x=>x.ref===t);hap.k=k;hap.ia=ia;hap.it=it;hap.names=P.map(x=>x.name);
    {const st=document.getElementById('stage');const vis=()=>CHAT.present().map(x=>x.p.ref);for(let g=0;g<6&&!(vis().includes(a)&&vis().includes(t));g++){const pg=(st.dataset.j59pg||'').split(',').map(Number);if(!(pg[1]>pg[0]+1))break;st.__j59p=pg[0]+1;render();await waitImgs();await Wt(800)}hap.both=vis().includes(a)&&vis().includes(t);hap.pg=st.dataset.j59pg||''}
+   for(let g=0;g<60&&window.kitUnderCover&&kitUnderCover(document.getElementById('stage'));g++){clr();try{if(window.kitRing&&kitRing.cur)kitRing.close()}catch(e){}await Wt(250)}/* KIT §106: the place change's screen veil / reward box / place ring (✕ = back to the place stage) first goes — no chatter under a veil */
    CHAT.run=0;const n0=CHAT.log.length;CHAT.tick();await Wt(5500);hap.log=CHAT.log.slice(n0).map(x=>x.who);hap.tags=CHAT.log.slice(n0).map(x=>x.tag);hap.stat=CHAT.stat.hap;
    window.agPlanned=agPlanned=ag0;ck('happening: the pair stands together',ia>=0&&it>=0&&Math.abs(ia-it)===1,hap);
    ck('happening: they talk to each other first',hap.log.length>=1&&[a.name,t.name].some(n=>hap.log[0]&&hap.log[0].indexOf(n.split(' ').pop())>=0||hap.log[0]===n),hap);

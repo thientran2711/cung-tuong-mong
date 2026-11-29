@@ -51,8 +51,8 @@ const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line di
    S.ledger={wk:wk(),days:[...Array(10)].map((_,k)=>({d:base+k+1,w:[1,4,7].includes(k)?"me":k===2?A.id:null,y:[1,4,7].includes(k)?"pick":k===2?"pick":"blank"})),p:1,st:0};
    S.tonight="me";S.nfN=wk();const sw=window.stealWant;window.stealWant=()=>({u:0,p:0,mode:null});
    let nS=0,nA=0;const ng=night;night=function(q){q=q||S;if(q===S)nS++;if(q===A)nA++;return ng.apply(this,arguments)};
-   const n0=S.nights||0,a0=A.nights||0,an0=S.an,l0=S.logSeq||0,mat=S.mat,aP=BAL.nt.extraFx.anP;S.mat=0;BAL.nt.extraFx.anP=100;/* r1: Ân by chance anP; this case checks the gain itself */
-   try{ldSettle()}finally{night=ng;window.stealWant=sw;S.mat=mat;BAL.nt.extraFx.anP=aP}
+   const n0=S.nights||0,a0=A.nights||0,an0=S.an,l0=S.logSeq||0,mat=S.mat,aP=BAL.nt.extraFx.anP,cc=BAL.conc;S.mat=0;BAL.nt.extraFx.anP=100;/* r1: Ân by chance anP; this case checks the gain itself */BAL.conc=0;/* conc-up: no conception mid-case (a pregnant 2nd night gives no Ân; the roll itself is case 5) */
+   try{ldSettle()}finally{night=ng;window.stealWant=sw;S.mat=mat;BAL.nt.extraFx.anP=aP;BAL.conc=cc}
    const L=S.logs.slice(0,(S.logSeq||0)-l0).join(" | ");
    const lines=(L.match(/ngươi được lật thẻ thêm một đêm/g)||[]).length;
    ok("4 her other days: notice + gains + own conception roll; NPC silent w/o tai mắt",S.ledger.st===1&&(S.nights||0)-n0===2&&nS===2&&nA===1&&(A.nights||0)-a0===1&&lines===2&&S.an-an0===2*BAL.nt.extraFx.an&&!/cung ${A.name}/.test(L),{nights:(S.nights||0)-n0,nS,nA,lines,an:S.an-an0,log:L.slice(0,400)})}

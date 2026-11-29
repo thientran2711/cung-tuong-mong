@@ -70,13 +70,31 @@ if(typeof accState==="function"){const as0=accState;accState=function(k){try{if(
 function homeName(){try{const k=plHomeK();return typeof accName==="function"?accName(k):""}catch(e){return""}}
 window.homeName=homeName;
 function homeWay(){try{if(typeof S!=="object"||!S||S.dead||S.out||mode())return null;const hn=homeName();if(S.place==="home"||!S.place)return{at:1,hn,label:"Về phòng",title:`Phòng của ta: ${hn}`};
- let tc=0;try{tc=travel(S.place,"home")}catch(e){}const ok=typeof walkOk==="function"?walkOk(tc):true;
- /* review/home-way-nits: the real reason when she cannot walk home = the kit khắc words (j76need, bound to this buổi: the walk never spills), carried as data-why (kit reason path, guessWhy / kfWhy) */
- let why="";if(!ok){try{why=typeof j76need==="function"?j76need(tc,null,true).t:""}catch(e){}why=why||"hết khắc buổi này"}
- return{at:0,hn,tc,ok,why,label:ok?`Về phòng · ${tc} khắc`:"Về phòng · hết khắc",title:ok?`Đi về ${hn}: ${tc} khắc`:`${why[0].toUpperCase()+why.slice(1)}, chưa về ${hn} được`}}catch(e){console.error("homeWay",e);return null}}
+ let tc=0;try{tc=travel(S.place,"home")}catch(e){}const fit=typeof walkOk==="function"?walkOk(tc):true;
+ /* VEPHONG-SPILL (owner OD 29/11 ~20:28Z «Má, về phòng không được là sao»; canon overwrite of «no khắc left = disabled»): going home is NEVER
+    blocked. fit = the walk fits this buổi («Về phòng · N khắc»); else the walk SPILLS (j9 walkSpill, the same road every map walk takes):
+    she spends what is left, the buổi turns and she arrives at the start of the next buổi («Về phòng · tới đầu buổi chiều»); at buổi tối
+    (no walk past the night) the day ends and she wakes in her room («Về phòng · tới sáng mai»). ok = she can go now (fit / spill / night);
+    the only stop left is an open card or a held day-end (#next held: its own words). fit stays the «had a way home this buổi» mark (jstagehere
+    __hwCan: no fault ⇒ no punishment reads it). */
+ const b=S.buoi||0,last=b>=(typeof B4L==="number"?B4L:BUOI.length-1);let spill=false,night=false,why="";
+ if(!fit){if(!last){let P=null;try{P=typeof walkSpill==="function"?walkSpill("home",{pass:1}):null}catch(e){}spill=!!(P&&P.ok)}
+  else{night=true;try{const nx=document.getElementById("next");if(nx&&nx.disabled&&!Q.length)why=String(nx.title||nx.dataset.why||nx.textContent||"").trim()||"chưa sang ngày được"}catch(e){}}}
+ const ok=fit||spill||(night&&!why);
+ if(!ok&&!why){try{why=typeof j76need==="function"?j76need(tc,null,true).t:""}catch(e){}why=why||"hết khắc buổi này"}
+ const nb=spill?String(BUOI[b+1]||"").toLowerCase():"";const left=Math.max(0,BAL.time.khac-used);
+ const label=fit?`Về phòng · ${tc} khắc`:spill?`Về phòng · tới đầu ${nb}`:night?"Về phòng · tới sáng mai":"Về phòng · hết khắc";
+ const title=fit?`Đi về ${hn}: ${tc} khắc`:spill?`Đi về ${hn}: ${tc} khắc, ${String(BUOI[b]).toLowerCase()} chỉ còn ${left} — về tới nơi vào đầu ${nb}`:ok?`Đi về ${hn}: ${tc} khắc, ${String(BUOI[b]).toLowerCase()} chỉ còn ${left} — về tới nơi thì đã sang ngày mới`:`${why[0].toUpperCase()+why.slice(1)}, chưa về ${hn} được`;
+ return{at:0,hn,tc,ok,fit,spill,night:night&&ok,why:ok?"":why,label,title}}catch(e){console.error("homeWay",e);return null}}
 window.homeWay=homeWay;
-/* the walk home from any «Về phòng» button; false when it cannot go (card open, no khắc) */
-function homeGo(){try{const w=homeWay();if(!w||w.at||!w.ok||Q.length)return false;goTo("home");return S.place==="home"}catch(e){console.error("homeGo",e);return false}}
+/* the walk home from any «Về phòng» button; false when it cannot go (card open). Fits this buổi = goTo("home"); longer = the walk spills into the
+   next buổi (walkSpillGo: pays what is left, the buổi turns, the rest is paid from the new buổi, she arrives home); buổi tối = the day ends
+   (the #next road, so every day-end wrapper runs) and the new day starts in her room (endTurn). */
+function homeGo(){try{const w=homeWay();if(!w||w.at||!w.ok||Q.length)return false;
+ if(w.fit){goTo("home");return S.place==="home"}
+ if(w.spill){walkSpillGo("home",{pass:1});return true}
+ if(w.night){const nx=document.getElementById("next");if(nx&&!nx.disabled&&typeof nx.onclick==="function")nx.onclick();else nextBuoi();return true}
+ return false}catch(e){console.error("homeGo",e);return false}}
 window.homeGo=homeGo;
 const esc2=t=>String(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function plMap(h){try{if(!S||S.dead||typeof h!=="string"||h.indexOf('class="maptools"')<0)return h;const hk=S.out?null:plHomeK();

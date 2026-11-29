@@ -1,4 +1,4 @@
-/* KK63 KIT §104.2e: faction ring plaques show their act picture. Opens Phe phái › «Lập phe cùng ai · N ›» (and «Mời …», «Gạch tên …», «Hợp mưu …» when present)
+/* KK63 KIT §104.2e: faction ring plaques show their act picture. KK85-2: the Phe phái ring opener is gone (wiring G removed, the face-button LIST is back) → «kinds none» = PASS; kept for any future plaque opener. Opens Phe phái › «Lập phe cùng ai · N ›» (and «Mời …», «Gạch tên …», «Hợp mưu …» when present)
    and checks the plaque <img> src is the act picture and loaded (naturalWidth > 0), not the §59 pending box.
    usage: node dev/test/kit-ring-plaque-pic.js <built root> <outdir> [fold,ipadAir] [save.json: e.g. the y05 fixture (git show origin/claude/cung-tuong-mong-handover-hj0h8w:dev/handover/fixtures/save-growth/y05-ncBtuc-035.json)]   (exit 1 on a plaque without its picture) */
 const {chromium}=require('playwright');const D=require('./lib/device');const fs=require('fs');const [,,ROOT,OUT,DEVS,SAVE]=process.argv;const SAVETXT=SAVE?fs.readFileSync(SAVE,'utf8'):'';fs.mkdirSync(OUT,{recursive:true});

@@ -45,7 +45,7 @@ function pool(){const L=S.emp.likes,K=S.emp.known,tt=has("trongtai")?2:1;
   {n:"Nghỉ ngơi dưỡng sức",t:"Uống thuốc bổ, ngủ sớm.",c:{...BAL.ag.cx.rest.c},o:BAL.ag.cx.rest.o,w:{...BAL.ag.cx.rest.w},l:{}},
   {n:"Thêu khăn bán ra ngoài",t:"Lén nhờ cung nữ mang ra cửa Thần Vũ.",c:{suc:-10},o:od(BAL.odb.j2.odO_6),w:{bac:35},l:{danh:-4}},
   {n:"Làm thơ dâng lên",t:S.tai>=70?"Thơ ngươi đã truyền khắp cung, danh tiếng thêm vang.":"Tài hoa là con đường dài.",c:{suc:-5},o:od(BAL.odb.j2.odO_7+S.tai/2+artOE(S,"thi")),w:{sung:5,danh:S.tai>=70?6:4},l:{danh:-1}},
-  {n:"Cầu tự ở Phụng Tiên điện",t:"Thắp hương xin một hoàng tử.",c:BAL.tw.pray,o:od(BAL.tw.g.prayO),w:{},l:{},lock:S.fert>0||S.pray>0,t:"đang có hiệu lực",x:`2 tháng dễ có thai hơn (nay ${chanceW(conceiveCh())})`,go:()=>S.pray=BAL.tw.g.pray},
+  {n:"Cầu tự ở Phụng Tiên điện",t:"Thắp hương xin một hoàng tử.",c:BAL.tw.pray,o:od(BAL.tw.g.prayO),w:{},l:{},lock:S.fert>0||S.pray>0,t:"đang có hiệu lực",x:`${BAL.tw.g.pray} tháng dễ có thai hơn (nay có thai trong năm: ${seasonConcW().toLowerCase()})`,go:()=>S.pray=BAL.tw.g.pray},
   {n:"Phát chẩn cho cung nhân",t:"Ban bạc cho kẻ hầu nghèo.",c:{...BAL.ag.cx.alms.c},o:od(BAL.ag.cx.alms.o),w:{...BAL.ag.cx.alms.w},l:{}},
   {n:"Dưỡng nhan",t:"Ngọc trai nghiền, sữa dê tắm, ngủ đủ giấc.",c:{...BAL.ag.cx.face.c},o:od(BAL.ag.cx.face.o),w:{...BAL.ag.cx.face.w},l:{}},
   {n:"Luyện cầm kỳ thi họa",t:"Ngày đêm khổ luyện bên án thư.",c:{...BAL.ag.cx.arts.c},o:BAL.ag.cx.arts.o,w:{...BAL.ag.cx.arts.w},cx:"arts",x:typeof alLightNote==="function"?alLightNote("arts"):""},
@@ -112,8 +112,27 @@ function runOpt(a){if(!canPay(a))return null;window.__oddsSoft="";const capd=odd
   const b0=snapReal(),s0=S.logSeq||0;if(a.c)apply(a.c);
   apply(ok?(a.w||{}):(a.l||{}));
   {const d=typeof lsRest==="function"?lsRest(b0,lsLines((S.logSeq||0)-s0)):logReal(b0);log(`${a.n}${o<100||st?(ok?': <span class="g">thành</span>.':': <span class="r">hỏng</span>.'):"."}${d?" "+d+".":""}`)}
+  const fx=ok?a.go:a.fail,k0=fx&&a.x?kaStateKey():null,q0=typeof Q!=="undefined"?Q.length:0;/* RV-206 (1): the promise shows only when the act's own go / fail REALLY did something: changed her world, or opened the panel it promised (Q) */
   if(ok){if(a.go)a.go()}else if(a.fail)a.fail();
+  kaOptNote(a,ok,o<100||st,k0!=null&&(kaStateKey()!==k0||(typeof Q!=="undefined"&&Q.length>q0)));
   return ok}
+/* RESULT-OUTCOME (owner 29/11 ~19:35Z «Khung báo Kết quả mà không thấy kết quả được mất gì»; laws 3/11): the act's OWN outcome for the result card (j63 resultShow):
+   the card's promised Được words (a.x before « · kèm: » / « · hỏng: », the same text the act card prints in its Thành / Được cell, j19 cardH),
+   its failure words (a.x « · hỏng: » part) and its own outcome sentence (a.rs win / a.rf fail). Read once by the next result card whose span holds it. */
+/* kaPromiseW: only the SURE words of a promise reach the result card (RV-206 r2 list, law 11). Left out: a piece that only may happen («có khi …»,
+   «có thể», «nếu …», «chọn một …»), a wait or a time price («chờ 2 khắc», «tốn: 2 khắc»), a number or a sign mark (the real deltas are the truth
+   for numbers: «+3», «++», «−−−»), another person's change («nàng …», «người ấy …»: the «Người ấy» row tells it), an odds word (the 7-band ladder
+   or «khả năng …»: a piece «X: Có cơ → …» keeps only «X»), a label («thành:», «được:») is stripped, a piece repeated is shown once */
+const KA_ODDSW=/(^|[\s,.;:(])(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Rất vững|Vững|khả năng|chắc chắn)(?=$|[\s,.;:)])/i;
+function kaPromiseW(t){const seen=new Set();return plain(String(t||"")).split(/\s·\s|;\s*/).map(x=>{x=x.trim();for(let i=0;i<3;i++)x=x.replace(/^(thành|được|tốt)\s*:\s*/i,"");x=x.replace(/\s*\(([^)]*)\)?/g,(m,i)=>KA_ODDSW.test(" "+i)?"":m);/* «(nay khả năng thấp)» */const c=x.indexOf(":");if(c>0&&KA_ODDSW.test(x.slice(c)))x=x.slice(0,c);return x.trim().replace(/[.\s]+$/,"")})
+ .filter(x=>{if(!x||x.length<4)return false;if(/^(chờ|tốn)(\s|:)/i.test(x)||/(^|\s)khắc(\s|$|[,.;])/i.test(x))return false;if(/có khi|có thể|nếu\s|hay không|chọn một|may ra|tùy/i.test(x))return false;
+  if(/[+−-]\s*\d|[+−]{2,}|-{2,}|(^|\s)[+−-](?=[\s,.;)]|$)/.test(x))return false;if(KA_ODDSW.test(x))return false;if(/(^|\s)(nàng|người ấy|hắn)(\s|$)/i.test(x))return false;
+  if(/\s(được|đúng|là|của)$/i.test(x))return false;/* a clause cut from a longer line, ending on a dangling word («mỗi món ghi đúng điều được») */
+  const k=x.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).join(" · ")}
+/* the state under go / fail, logs left out (a log line is told by the sentence) */
+function kaStateKey(){try{return JSON.stringify(S,(k,v)=>k==="logs"||k==="logSeq"?undefined:v)}catch(e){return null}}
+function kaOptNote(a,ok,rolled,did){try{const x=String(a&&a.x||"").split(/ · kèm: /)[0],H=x.split(/ · hỏng: /),win=did?kaPromiseW(H[0]):"",lose=did?kaPromiseW(H[1]):"";
+ window.__kaOpt={seq:S.logSeq||0,n:a.n,ok:!!ok,rolled:!!rolled,win,lose,sen:plain(String((ok?a.rs:a.rf)||"")).trim()}}catch(e){window.__kaOpt=null}}
 function cardCost(a){return a.k||(a.c&&a.c.suc<=-20?4:a.c&&(a.c.suc||a.c.bac||a.c.duc)?2:1)}
 /* K-GROUP-COST (RV-188 note a, laws 2/4): a door group card (jdoor DOOR.deck fold) carries its members' cost span: k = the cheapest usable way, kHi = the dearest way it lists;
    the card prints «1–4 khắc», never only the cheapest way while a dearer one sits inside */
@@ -192,7 +211,7 @@ function talkOpts(p){const E=S.emp,K=E.known,L=E.likes,b=bestArt(),v=p.ref;
   const ka=S.kids.filter(x=>x.alive&&x.hp<BAL.ag.cx2.kidAsk.hp).sort((a,c)=>a.hp-c.hp)[0];if(ka){const KA=BAL.ag.cx2.kidAsk,kw=S.sung+KA.c.sung<0?"Chưa đủ Sủng để cầu xin":"";
    A.push({n:`Cầu xin ngự y cho ${ka.name}`,c:{...KA.c},o:100,lock:!!kw,...(kw?{t:kw}:{}),x:`Sức khỏe +${KA.up}`,go:()=>{const t=kidCure(ka,KA.up,"cau");if(t)log(t)}})}
   A.push({n:"Học hỏi y lý",c:{bac:-10},o:100,x:"Y thuật tiến bộ một phần",go:()=>addArt("y",1)});return A}
- if(p.kind==="ksp"){const A=[{n:"Đút lót lật thẻ",c:{bac:-30},o:100,inner:1,lock:S.tablet>0,t:`đang có hiệu lực ${S.tablet} tuần`,x:`2 tuần tới dễ được lật thẻ: ${chanceW(nightCh())} → dễ hơn một bậc`,go:()=>S.tablet=2}];
+ if(p.kind==="ksp"){const A=[{n:"Đút lót lật thẻ",c:{bac:-30},o:100,inner:1,lock:S.tablet>0,t:`đang có hiệu lực ${S.tablet} tuần`,x:`${BAL.tw.g.ksp} tuần tới dễ được lật thẻ: ${chanceW(nightCh())} → dễ hơn một bậc`,rs:"Tổng quản Kính sự phòng nhận bạc, hứa đặt thẻ bài của ngươi lên trên mâm.",go:()=>S.tablet=BAL.tw.g.ksp}];
   if(Object.keys(LIKES).some(k=>!K[k])||(typeof disUnk==="function"&&disUnk("emp"))||(typeof eaOpen==="function"&&eaOpen(S)))A.push({n:"Hỏi sở thích Hoàng thượng",c:{...BAL.ag.cx2.likes.c},o:od(BAL.ag.cx2.likes.o),x:"biết thêm một điều ngài thích hay không ưa",go:()=>discover()});
   A.push({n:"Xem sổ thị tẩm",o:100,fix:1,x:"biết ai đang được sủng",go:()=>log("Sổ thị tẩm: "+kitNameList(liveRivals(true),x=>`${x.name} ${x.nights} lần`)+`; ngươi ${S.nights} lần.`)});return A}
  if(p.kind==="peddler")return S.shop.slice(0,6).map(k=>({n:`Mua ${itm(k).n}`,c:{bac:-itm(k).pr},o:100,fix:1,x:itm(k).d,go:()=>invAdd(S,{k})}));

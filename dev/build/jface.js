@@ -64,7 +64,8 @@ KIT_FACEFX.person=function(ref){try{if(ref==null||typeof S==="undefined"||!S)ret
   KIT_FACEFX.each(p,(d,st)=>{if(d.ready&&d.html&&KIT_FACEFX.seenOf(d,p,st)){const x=d.html(p,file,st);if(x)pre+=x}});return pre+h}})();
 (function(){const e0=effSac;effSac=function(p){let r=e0.apply(this,arguments);try{let lost=0;KIT_FACEFX.each(p,(d,st)=>{if(d.sac)lost+=d.sac(p,st)||0});if(lost)r=cl(r-lost,0,130)}catch(e){}return r}})();
 (function(){const p0=pcard;pcard=function(o){try{if(S&&o){const p=KIT_FACEFX.person(o.f&&o.f.__kp?o.f.__kp:o.name);
-  if(p){const C=[];KIT_FACEFX.each(p,(d,st)=>{if(d.chip&&KIT_FACEFX.seenOf(d,p,st)){const c=d.chip(p,st);if(c)C.push(chip(c[0],c[1]||"hot"))}});if(C.length)o=Object.assign({},o,{chips:(o.chips||[]).concat(C)})}}}catch(e){}return p0.call(this,o)}})();
+  if(p){const C=[];const FCk=window.KIT_FCOND;if(FCk&&!o.fcIn)for(const c of FCk.list(p))if(c.id!=="scar")C.push(FCk.chip(p,c));/* KK87: the kit condition chip «Tên · vì … · còn N tuần», tap = vì sao · cách chữa */
+  KIT_FACEFX.each(p,(d,st)=>{if(FCk&&FCk.INFO[d.id])return;if(d.chip&&KIT_FACEFX.seenOf(d,p,st)){const c=d.chip(p,st);if(c)C.push(chip(c[0],c[1]||"hot"))}});if(C.length)o=Object.assign({},o,{chips:(o.chips||[]).concat(C)})}}}catch(e){}return p0.call(this,o)}})();
 (function(){const st=document.createElement("style");st.id="kface-fx";st.textContent=`
 .kfx>i.kff,.kfxf>i.kff{position:absolute;display:block;pointer-events:none;left:var(--fleft);top:var(--ftop);width:var(--fwidth);height:var(--fheight);transform:var(--ftf,none);transform-origin:var(--fto,50% 16.5%)}
 .kff>b{position:absolute;inset:0;display:block}
@@ -132,16 +133,17 @@ function pzWeek(p){const z=p&&p.pz;if(!z)return;if(z.until<=wk()){p.pz=null;fxLo
  if(p!==S&&!z.nt&&fxObservant()&&fxSeen(p)&&(fxTogether(p)||roll(40))){z.nt=1;let t=`Ngươi để ý môi ${fxName(p)} tím tái, sắc mặt xám, giống người trúng độc.`;
   const by=z.by&&typeof byKey==="function"?byKey(z.by):null;if(by&&by!==S&&roll(FXF.docNotice+(S.doctor?20:0))){evA(S,by,BAL.eff.jface.evPzWeek);t+=` Ngươi lần theo thang thuốc, ra dấu vết người của ${by.name}: Chứng cứ về ${by.name} ${balSg(BAL.eff.jface.evPzWeek)}.`}try{log(t)}catch(e){}}}
 PEND.pzcard=pp=>{const z=S&&S.pz;if(!z||z.until<=wk())return null;const o=[];const y=(S.arts&&S.arts.y)||0;
- o.push(ch70("Mời thái y bắt mạch, giải độc",{c:{bac:-FXF.docMed},wt:[G70("rõ là độc gì, mau tan")],ok:()=>{z.dx=1;z.until=Math.max(wk()+1,z.until-2);let t="Thái y bắt mạch, nói ngươi trúng độc, kê thang giải độc.";
+ o.push(ch70("Mời thái y bắt mạch, giải độc · nặng",{c:{bac:-FXF.docMed},wt:[G70("rõ là độc gì, mau tan")],ok:()=>{z.dx=1;z.until=Math.max(wk()+1,z.until-BAL.fcond.pzW);let t="Thái y bắt mạch, nói ngươi trúng độc, kê thang giải độc.";
   const by=z.by&&typeof byKey==="function"?byKey(z.by):null;if(by&&by!==S&&roll(BAL.odb.jface.rbOk+(S.doctor?20:0))){evA(S,by,BAL.eff.jface.evOk);t+=` Thái y nhận ra vị độc, lần ra người của ${by.name} từng mua: Chứng cứ về ${by.name} ${balSg(BAL.eff.jface.evOk)}.`}return t}}));
- o.push(ch70("Uống thuốc giải trong rương",{need:[{t:kitWhyItem("thuốc giải"),ok:(S.inv||[]).some(e=>e.k==="giaidoc"&&!e.h),w:kitWhenItem()}],wt:[G70("độc tan ngay")],k:[R70("dùng hết 1 thuốc giải")],ok:()=>{takeItem(S,"giaidoc");S.pz=null;return "Ngươi uống thuốc giải, môi hồng trở lại."}}));
- o.push(ch70("Tự sắc thuốc giải độc",{p:oddsCl(30+y*15),c:{suc:-3},wt:[G70("độc tan sớm hơn")],lt:[R70("uống sai vị, lâu khỏi hơn")],ok:()=>{z.until=Math.max(wk()+1,z.until-1);return "Ngươi tự sắc cam thảo, lục đậu giải độc."},no:()=>{z.until++;return "Thuốc không hợp, độc lâu tan hơn."}}));
- o.push(ch70("Nằm nghỉ chờ khỏi",{wt:[G70(`giữ lại ${FXF.docMed} lượng bạc và sức lực`)],k:[R70(`còn ${fxLeft(z.until)} tuần`)],ok:()=>"Ngươi nằm nghỉ, uống nước cháo loãng."}));
- return{who:pMe(),t:`<p>Môi ngươi tím tái, da xám đi${z.dx?" — thái y nói là trúng độc":", người lả đi không rõ vì sao"}: Sắc đang mất ${FXF.doc[z.sev]}; còn chừng ${fxLeft(z.until)} tuần.</p>`,o}};
+ o.push(ch70("Sang Thái y viện xin thuốc giải · nặng",{c:{suc:-BAL.fcond.xinSuc},wt:[G70("rõ là độc gì, mau tan")],ok:()=>{z.dx=1;z.until=Math.max(wk()+1,z.until-BAL.fcond.pzW);return "Ngươi tự sang Thái y viện, thái y bắt mạch, kê thang giải độc."}}));/* KK87b law 2: the matching Sức road of the bạc road */
+ o.push(ch70("Uống thuốc giải trong rương · nặng",{need:[{t:kitWhyItem("thuốc giải"),ok:(S.inv||[]).some(e=>e.k==="giaidoc"&&!e.h),w:kitWhenItem()}],wt:[G70("độc tan ngay")],k:[R70("dùng hết 1 thuốc giải")],ok:()=>{takeItem(S,"giaidoc");S.pz=null;return "Ngươi uống thuốc giải, môi hồng trở lại."}}));
+ o.push(ch70("Tự sắc thuốc giải độc · vừa",{p:oddsCl(30+y*15),c:{suc:-3},wt:[G70("độc tan sớm hơn")],lt:[R70("uống sai vị, lâu khỏi hơn")],ok:()=>{z.until=Math.max(wk()+1,z.until-1);return "Ngươi tự sắc cam thảo, lục đậu giải độc."},no:()=>{z.until++;return "Thuốc không hợp, độc lâu tan hơn."}}));
+ o.push(ch70("Nằm nghỉ chờ khỏi · nhẹ",{wt:[G70(`giữ lại ${FXF.docMed} lượng bạc và sức lực`)],k:[R70(`còn ${fxLeft(z.until)} tuần`)],ok:()=>"Ngươi nằm nghỉ, uống nước cháo loãng."}));
+ o.reverse();/* KK87 law 2: nhẹ first */return{who:pMe(),t:`<p>Môi ngươi tím tái, da xám đi.</p>`+(typeof kitRows==="function"?kitRows([["Vì sao",z.dx?(z.how||"trúng độc"):"chưa rõ vì đâu: mời thái y bắt mạch mới biết","t"],["Mất",`Sắc −${FXF.doc[z.sev]}`,"r"],["Còn",`chừng ${fxLeft(z.until)} tuần`,"t"]]):""),o}};
 
 /* ---------- 3. BỊ TÁT: a faint soft handprint on the cheek for a few tuần (img/fx-slap.png on the scar-fit cheek box) ---------- */
 function slapSev(p){const z=p&&p.slap;return z?cl(z.sev|0||1,1,3):0}   /* old saves without sev = nhẹ (same as the tat entry's state() from facefx-all-r2 on main; reviewer r1) */
-function slapGive(p,by,why,sev){sev=cl(sev|0||BAL.slap.def,1,3);if(!p||!fxLive(p)||KIT_FACEFX.deny.tat[KIT_FACEFX.kind(p)])return"";p.slap={sev,until:wk()+BAL.slap.wk[sev]+(roll(BAL.slap.wkX)?1:0),by:fxKey(by),at:wk()};
+function slapGive(p,by,why,sev){sev=cl(sev|0||BAL.slap.def,1,3);if(!p||!fxLive(p)||KIT_FACEFX.deny.tat[KIT_FACEFX.kind(p)])return"";p.slap={sev,until:wk()+BAL.slap.wk[sev]+(roll(BAL.slap.wkX)?1:0),by:fxKey(by),at:wk(),why:why||""};/* KK87: the why is shown on the condition chip */
  const t=`${fxWho(p)} bị ${by?(by===S?"ngươi":fxName(by)):"người ta"} tát${why?" vì "+why:""}: má in dấu tay ${BAL.slap.nm[sev]}${["consort","player"].includes(KIT_FACEFX.kind(p))?`, Sắc -${BAL.slap.sac[sev]}`:""} vài tuần.`;fxLog(p,t);return t}
 KIT_FACEFX.add({id:"tat",z:30,ready:true,                  /* owner approved the handprint (pilot 11/14) */
  state:p=>{if(!p||!p.slap||p.slap.until<=wk())return null;if(!p.slap.sev)p.slap.sev=1;return p.slap},   /* old slaps default to sev 1 (nhẹ); tiers 1..3 = nhẹ/vừa/nặng */
