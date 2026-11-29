@@ -6,17 +6,30 @@ Session: session_01964izE8T27iFjvzGRKSTVN, START_CTX ~4 %.
 - Sparse worktree /home/user/wt/dfl at LIVE c73c7c5d; built index.html served by python http.server; harness files copied from the review branches (not committed). CDN host ctm-img…workers.dev is 403 here → pictures missing (not a stopper per earlier briefs).
 - Runs: `node dev/test/d-ps-rank.js <url> <out> dev=both`, `node dev/test/d-ps-heir.js <url> <out> dev=both`, `node dev/test/gift-flow-ps.js --root . --dev fold,ipad --out <out>`, `node dev/test/d-ps-oan-sweep.js index.html`.
 
-## Results on LIVE c73c7c5d (in progress)
-| area | screen / case | Fold | iPad | note |
+## Results on LIVE c73c7c5d (real hit-tested taps, Fold 755x1000 touch + iPad 1180x820 mouse)
+| area | case | Fold | iPad | note |
 |---|---|---|---|---|
-| RANK | exam pass (rank 2→3) | OK | … | |
-| RANK | exam fail (cd 3) | OK | … | |
-| RANK | «Để sau!» on window card → exam later from Hành sự card → rank 1→2 | OK | … | 2nd «Để sau!» tap logged DEAD once (fading card, harness retried, went on) — not a stopper |
-| RANK | exam-close-x (✕/«Quay lại» mid mini-game) | harness STOPPER «loop» = FALSE ALARM | … | the first drive(max 4) cannot finish a mini-game by design; PSDBG rerun: «Quay lại» → next môn → «Xem kết quả» → page back («Người bên cạnh → Tiếp chuyện») |
-| OÁN | C1 covKill at Sức 3 → «Sắp kiệt sức» first, alive | PASS | … | |
-
+| RANK | exam pass / fail / «Để sau!» → exam later from Hành sự card | OK | OK | |
+| RANK | exam-close-x (✕/«Quay lại» mid mini-game) | harness STOP «loop» | same | FALSE ALARM: first drive(max 4) cannot finish a mini-game by design; PSDBG rerun: «Quay lại» → next môn → «Xem kết quả» → page back |
+| RANK | promo-direct (decree → edict → phẩm phục → phân cung) | OK | OK | |
+| RANK | promo-month-decree (natural road) | OK | OK | |
+| RANK | maid exam rung 1→2 / maid acts / Tân Giả khố / maid → consort / phân cung / promo high | OK | OK | |
+| RANK | maid-acts-abort, buoi-consort (5 buổi) | ring ‹ › «dead» | same | ring «Từng người» ‹ ›: harness sig = front person's rank word («Tú nữ», «Quý nhân», «Thường tại») so a turn to another person of the same rank looks unchanged; ✕/Lui always on screen and used → not a stopper (same as d-ps-rank note 3) |
+| RANK | buoi-maid | harness «covered (#kxcatch)» | OK | by design: KẾT QUẢ card up, first tap only closes it (shot checked) |
+| RANK | howpanel «Cách làm» | no ✕ | no ✕ | KNOWN (d-ps-rank note 1): «Đi tới» closes it; not a stopper |
+| NIGHT/HEIR | flip-her-night (Kính sự phòng → thị tẩm) | OK | OK | |
+| NIGHT/HEIR | preg news / term normal / miscarriage / hard keep-mom / hard keep-child / hard die / stillbirth | OK | OK | keep-child iPad: first run STOP «loop 40» on monthly reward chests, rerun alone OK (68 steps, red «Ta biết rồi» warning before death → «Chuyển kiếp») = harness timing |
+| NIGHT/HEIR | preg-reload (save → reload mid pregnancy) | OK | OK | save restored |
+| NIGHT/HEIR | preg-months-play | ring ‹ › «dead» (Mệnh truyện «Hội Phượng · Chuyện bên lề hội», 1 item) | OK (211 steps) | ✕ on screen; not a stopper |
+| NIGHT/HEIR | kids-grow (14 months) / cycle-months | OK (446 / 239 steps) | running | |
+| GIFT | 20 gift/letter families × all options + follow-ups + save/reload of the open card | 20/20 OK | 20/20 OK | gift-flow-ps 40 cases 0 FAIL (giftin_delay SKIP by harness) |
+| OÁN | 33 intrigue cards × options (EV registry) | PASS, 0 page errors | PASS, 0 page errors | |
+| OÁN | C1 covKill at Sức 3 → «Sắp kiệt sức» first, alive | PASS | PASS | |
+| all | page errors | 0 | 0 | |
 ## Play-stoppers
-None so far.
+- **PS1 (STILL LIVE on c73c7c5d) — null card in the notice queue after a lapsed-festival borrow** = the D-PS-heir stopper; its fix review/d-ps-heir-rv c681bed3 (LAND READY 03:45Z) is NOT on the frozen line (kitQClean absent). Repro: `node dev/test/dc-borrow-fail.js http://127.0.0.1:<port>/index.html <shots>` (from review/d-ps-heir-rv) → case B FAIL Fold + iPad: «Mượn trâm đồng mai hoa của Hoàng hậu …» → KẾT QUẢ «đã có người mượn trước», Q=["null"], no dialog, «Chờ tin» greyed for ever. qnull-net.js 8/10 FAIL. Unguarded producers on LIVE: jdc.js:217, jdc.js:232, j95b.js:217, jeitem.js:114. Reported FOR MAIN 198 PLAYSTOP + Foreman D.
 
 ## BUG candidates (after flight)
-- (none yet)
+- B1 ring ‹ › with ONE item (Mệnh truyện scene strip «Trăng soi rèm ngọc»): arrows drawn but nothing to turn to → looks dead. Kit: hide ‹ › when N<2 (jkring/jkring-item). Not verified by hand for N≥2 rings (harness blind spot, see table).
+- B2 «Cách làm» panel has no ✕ (known, d-ps-rank note 1).
+- Note: harness runs lost their browser twice = my own `timeout` wrapper, not the game.
