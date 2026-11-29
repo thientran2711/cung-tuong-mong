@@ -19,7 +19,7 @@ Object.assign(BAL,{illCure:{way:{rest:20,self:30,vien:40,ty:55,cau:55},tyBac:40,
 /* ONE DIM for the people who are NOT chosen (KIT §98 kitDim; owner 24/11 ~09:05Z / ~15:30Z): brightness + saturation on the FIGURE only, opaque, never the background; ms = cross-fade */
 BAL.kdim={b:.7,s:.75,ms:220};
 /* RING-BUILD (KIT §104 kitRing, owner OD 26/11 ~18:55Z «những người còn lại là tối»): the ring dims every slot that is not in front harder than kitDim (static filter on a copy, opacity cross-fade) */
-BAL.kring={dimB:.48,dimS:.6,hcMax:0/* HC-RING (OD 29/11 ~20:05Z): the largest Hậu cung group shown as a ring (0 = every group); a bigger group keeps the strip + card — the KK89 «≤7 ring else grid» answer is this one number */,
+BAL.kring={dimB:.48,dimS:.6,
  /* §104.1 the ONE ring table read by every ring (vòng người · vòng nhóm · vòng bảo vật; MOTION-BUILD-2 ask 26/11 ~20:12Z): seats = visible seats (N > seats scrolls), decay = fling
     velocity kept per 60 Hz frame, stop = fling speed (slots/ms) that snaps, snapMs = snap tween, stepMs = one ‹ › step */
  seats:12,decay:.93,stop:.0012,snapMs:200,stepMs:280,

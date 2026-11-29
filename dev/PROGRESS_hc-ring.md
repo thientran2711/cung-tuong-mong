@@ -9,3 +9,7 @@ Owner design 29/11 ~20:05Z (OWNER_DECISIONS 2831/2832): Hậu cung tab = Dư đ�
 - Part 3 LEFT info panel → KIT REQUEST K-RING-INFO (dev/kit/KIT_REQUESTS.md). Also K-RING-DF (ring's own DF flow for a present person).
 ## Test
 - probe: /home/user/wt/hc-ring-tools/hc.js (kit-ring-boot fixture: 6 consorts in Ngự hoa viên) — Fold 755x1000 + iPad 1180x820: ring opens on Phi tần, absent → Tìm gặp/Ghé cung, present → 4 act tabs, Chí tôn / Cung nhân tabs switch, ✕ → card, Hành sự closes; page errors 0.
+## Round 2 (MAIN 205/206 orders, owner 20:08Z / 20:12Z / 20:13Z / 20:15Z)
+- Reach table for sếp: dev/handover/reports/hc-ring-reach.md (GẦN / GẦN·CUNG / XA / QUA NGƯỜI) — BUILD of BAL.reach waits for sếp's OK.
+- Per-tab backdrop slot HC_BG (court · rv · men · staff); placeholder = phi-tan-cung (her palace hall); Foreman C paints img/hc-bg-<key>.webp.
+- Ring cap = KK89b's shared kitWheelFits / BAL.kring.maxWheel {kv1 7, kv2 12} (my hcMax removed); over the cap = vòng nhóm of even rank-ordered groups (plate «Hoàng hậu – Tần»), «Xem từng người» → that group's ring, ✕ → groups. Tested with maxWheel injected (KK89b not landed): Fold Phi tần 10 → 2×5, Cung nhân 27 → 4 groups; iPad Phi tần 10 = one ring, Cung nhân 27 → 3 groups; errors 0.
