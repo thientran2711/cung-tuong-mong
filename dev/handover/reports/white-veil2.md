@@ -46,3 +46,18 @@ white-veil2.js PASS (Fold+iPad; mutant base FAIL 7) · white-veil2-scan.py PASS 
 ## Open for MAIN
 1. Mini-game frame veil (j82 kg82Veil + jtoil mirror, ≤ 1.5 s) is an explicit owner rule (24/11 ~22:02Z): kept; say if the 29/11 order overrides it.
 2. KK36 «stage figure hidden until decoded» (MAIN 151 look) is overwritten here per the brief.
+
+# white-veil3 — part 3 (MAIN 208 law-16 ruling 29/11 ~22:55Z; RV-211 rv211.md @a201a008)
+PRIORITY #1 CHECK: OD 24/11 ~10:20Z («cực kỳ ghét» half-painted rooms) + OD 29/11 ~19:30Z (veil only for real scene changes, short + painted, never white) + MAIN_STATUS 29/11 ~22:55Z ruling | main/review: review/white-veil-rv211 f33786d7 (base = LC46 bundle + part 1 + part 2) | claims: none.
+KIT CHECK: reuses #kveil.kscrv + kitScrvWord place lines (§97.2), scrvWaitAll, late guard §97.3, --kscrv-gnd (jbuoi BTR_C). No new part.
+Branch review/white-veil3 9d3559da (+ this report), base f33786d7.
+## Fix
+- PLACE / LIFE change (dest = place key, «home», «book») → the SHORT PAINTED veil again: `#kveil` background = `--kscrv-gnd` buổi sky (scrvEl calls scrvGround; CSS fallback only if no buổi), its place line, held until the room is decoded but ≤ `BAL.kscrv.place` = 1200 ms (new BAL key, law 4); then the view shows, late pictures fade in place (scrvWaitAll short mode: scrvGive + late guard, the line is NOT marked dead → no SCRV_CAPAT).
+- Tab / event / board / overlay / scene / ring / stage: unchanged (never veiled, 0 ms).
+- Nit 1: the dead old veil path after the early return in kitScreenVeilUntil is gone (reused as the place path; `scrvPlaceDest(d)`).
+- Nit 2: KIT §97 intro + 97.1 + 97.2 rewritten in place (law 14).
+## Proof
+- New `node dev/test/white-veil3.js [root]` (every /img/ 2.5 s late, prefetch off; `SHOTS=<dir>` for stills): place veils 930–1144 ms (limit place+fade+300 = 1660), 0 white samples, all painted; tab changes 0 veils — PASS Fold + iPad. Mutant = f33786d7 → FAIL («veiled 0»).
+- Stills looked at (Fold 755x1000 + iPad 1180x820, scratch /home/user/wt/wv3-shots): +300 ms = warm buổi-sky ground + «Đang vào phòng…» (never white); +1600 ms = whole room + figures + event box.
+- white-veil2.js PASS · white-veil2-scan 26 sites PASS · kk83-veil-cap PASS · screen-veil-latebg 16/16.
+- veil-freeze: every veil row PASS. The «(no veil) stage seals not rewritten» check is FLAKY on part 3 (iPad: FAIL 2 of 4 runs, 16–31 writes; base f33786d7 PASS 2/2; part 3 with place=0 PASS). Cause measured: 19 of 20 seal writes happen DURING a figure head-turn (`kidl-turn`, jfocus:190, a designed idle motion; «no turn starts under a veil»): the life-start place veil shifts the turn timer so a turn lands inside the test's 10 s window. Part 3 touches neither the seal nor the turn code. Open item for RV-211 / MAIN: seal sub-pixel follow during a head-turn (kfsBox / kitStillRect vs kidl-turn) = pre-existing, timing-exposed; fix it there, or have the test exclude turn frames.
