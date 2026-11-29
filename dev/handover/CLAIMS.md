@@ -880,3 +880,4 @@ E-FS8 Fold 755x1000 speed flight seat | robot/flight/E-FS8 | session_01DgYSWmTAc
 F-KITHAND-SPLIT | review/f-kithand (if real) | session_01UV1SzhGz4roPUJcMdYo5nx | RUNNING | 29/11 00:19Z (Foreman F c5)
 flight2-s25a | review/flight2-s25 | session_01UV1SzkKnZQMdUZqEqX5KTW | RUNNING | 29/11 00:37Z
 flight2-s26a | review/flight2-s26 | session_01UV1SzkA9duUH6wFJCLUJbo | RUNNING | 29/11 00:52Z
+E-FS9 iPad 1180x820 greedy flight seat | robot/flight/E-FS9 | session_01DgYSWnBng5Jtp5HC6E4UrS (sonnet) | RUNNING | 2026-11-29T01:08Z (Foreman E ROOT)
