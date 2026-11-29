@@ -78249,7 +78249,12 @@ function kipLift(M){try{const w=M&&M.querySelector(".kipw"),g0=w&&w.querySelecto
  const t=[...g0.querySelectorAll(".kipc")];if(!t.length)return;const t0=Math.min(...t.map(x=>x.getBoundingClientRect().top)),row=t.filter(x=>Math.abs(x.getBoundingClientRect().top-t0)<3);
  const rb=Math.max(...row.map(x=>x.getBoundingClientRect().bottom)),need=Math.ceil(rb-pg.getBoundingClientRect().top+2);
  if(need>0&&t0-need>=sc.getBoundingClientRect().top)sc.scrollTop+=need}catch(e){}}
-function kipLiftSoon(M){const m=typeof Q!=="undefined"?Q[0]:null;kipLift(M);[120,400,1000,2000].forEach(ms=>setTimeout(()=>{if(typeof Q!=="undefined"&&Q[0]===m)kipLift(M)},ms))}
+/* KK83 KIT OK condition (law 1 of feel): the re-reads stop for good the moment she scrolls / touches that dialog herself (wheel, touch, pointer, key) —
+   the box is never pulled back under her finger. One flag per dialog (KIP_LIFT_OFF); her own input is the only thing that sets it. */
+const KIP_LIFT_OFF=new WeakSet();
+function kipLiftSoon(M){const m=typeof Q!=="undefined"?Q[0]:null;if(m&&KIP_LIFT_OFF.has(m))return;
+ if(M&&m&&!M.__kipLiftEv){M.__kipLiftEv=1;const off=e=>{if(e.isTrusted&&typeof Q!=="undefined"&&Q[0])KIP_LIFT_OFF.add(Q[0])};["wheel","touchstart","pointerdown","keydown"].forEach(t=>M.addEventListener(t,off,{capture:true,passive:true}))}
+ kipLift(M);[120,400,1000,2000].forEach(ms=>setTimeout(()=>{if(typeof Q!=="undefined"&&Q[0]===m&&!KIP_LIFT_OFF.has(m))kipLift(M)},ms))}
 function kipPg(m,L,sel){const per=kipPer(m),pages=Math.max(1,Math.ceil(L.length/per));let pg=KIP_PG.get(m);
  if(pg==null){const at=sel!=null?L.findIndex(x=>x[1]===sel):0;pg=Math.floor(Math.max(0,at)/per)}pg=Math.min(Math.max(0,pg|0),pages-1);KIP_PG.set(m,pg);return{per,pages,pg}}
 function kipSelect(M,m,i){const ops=M.querySelector(".opts");if(!ops||!ops.querySelector(`:scope>.opt[data-m="${i}"]`)){KIP_SEL.set(m,i);kipRedraw();return}
