@@ -331,3 +331,35 @@ Format: game date · screen · feeling · what happened · shot (relative to the
 - year 4 · turn 41 · tuần 1 · buổi 3 · rank 1 · page «Hàm An cung · Tuy Phúc hiên · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-500.png
 - year 4 · turn 43 · tuần 0 · buổi 3 · rank 1 · .dlg «Việc khó xử» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-520.png
 - year 4 · turn 44 · tuần 2 · buổi 3 · rank 1 · page «Hàm An cung · Tuy Phúc hiên · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-540.png
+- year 5 · turn 46 · tuần 1 · buổi 3 · rank 1 · page «Chung Tú cung · Minh Hòa hiên · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-560.png
+- year 5 · turn 48 · tuần 0 · buổi 3 · rank 1 · page «Chung Tú cung · Minh Hòa hiên · Ở đây còn 3 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-580.png
+- year 5 · turn 49 · tuần 2 · buổi 3 · rank 1 · .dlg «Hỏa hoạn lớn» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-600.png
+- year 5 · turn 51 · tuần 1 · buổi 3 · rank 1 · page «Chung Tú cung · Minh Hòa hiên · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-620.png
+- year 5 · turn 53 · tuần 0 · buổi 3 · rank 1 · page «Chung Tú cung · Minh Hòa hiên · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-640.png
+- year 5 · turn 54 · tuần 2 · buổi 3 · rank 1 · page «Cảnh Phúc cung · Thanh Thu trai · Ở đây còn 1 ngườ» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-660.png
+- year 5 · turn 56 · tuần 1 · buổi 3 · rank 1 · page «Cảnh Phúc cung · Thanh Thu trai · Ở đây còn 1 ngườ» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-680.png
+- year 6 · turn 58 · tuần 0 · buổi 3 · rank 1 · .dlg «Tết Nguyên tiêu · Lời mời: Thi nặn bánh trôi» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-700.png
+- year 6 · turn 59 · tuần 2 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-720.png
+- year 6 · turn 61 · tuần 1 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-740.png
+- year 6 · turn 63 · tuần 0 · buổi 3 · rank 1 · #modal «Hạn hán, mất mùa» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-760.png
+- year 6 · turn 64 · tuần 2 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-780.png
+- year 6 · turn 66 · tuần 1 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-800.png
+- year 6 · turn 68 · tuần 0 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-820.png
+- year 6 · turn 69 · tuần 2 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-840.png
+- year 7 · turn 71 · tuần 1 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-860.png
+- year 7 · turn 73 · tuần 0 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-880.png
+- year 7 · turn 74 · tuần 2 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-900.png
+- year 7 · turn 76 · tuần 1 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-920.png
+- year 7 · turn 78 · tuần 0 · buổi 3 · rank 1 · .dlg «Người bên cạnh» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-940.png
+- year 7 · turn 79 · tuần 2 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-960.png
+- year 7 · turn 81 · tuần 1 · buổi 3 · rank 1 · .dlg «Kỳ ngộ» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-980.png
+- year 8 · turn 83 · tuần 0 · buổi 3 · rank 1 · .dlg «Tuyển tú» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-1000.png
+- year 8 · turn 84 · tuần 2 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-1020.png
+- year 8 · turn 86 · tuần 1 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-1040.png
+- year 8 · turn 88 · tuần 0 · buổi 3 · rank 1 · .dlg «Y phục dự Tết Thất tịch» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-1060.png
+- year 8 · turn 89 · tuần 2 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-1080.png
+- year 8 · turn 91 · tuần 1 · buổi 3 · rank 1 · #modal «Phiên vương nhập triều» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-1100.png
+- year 8 · turn 93 · tuần 0 · buổi 3 · rank 1 · .dlg «Kính sự phòng ghi sổ» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-1120.png
+- year 9 · turn 94 · tuần 2 · buổi 3 · rank 1 · page «Ngọc Thanh các · Ở đây còn 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-1140.png
+- year 9 · turn 96 · tuần 1 · buổi 3 · rank 1 · .dlg «Tin đồn» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-1160.png
+- year 9 · turn 98 · tuần 0 · buổi 3 · rank 1 · .dlg «Kính sự phòng ghi sổ» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-a1/m-look-1180.png
