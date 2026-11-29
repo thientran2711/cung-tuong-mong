@@ -17,7 +17,7 @@ Coordinator: Foreman E session_01DgYSWnfmRbkZT23NQSBKD2. Brief: dev/handover/bri
 | 11 | 1406102 | 63bf7a613e4d (auto-pin :8944) | RUNNING at b450 yr4; 1 no-reachable-button dialog «Cấm cung giới nghiêm» |
 | 12 | 1138674 | 695be59a02cd | Ban hoa b1, no board INVALID |
 | 13 | – | – | aborted at start (restarted as 14) |
-| 14 | 1608787 | 695be59a02cd (auto-pin :8764), pick=^Dâng(...) persona tweak | RUNNING at b250 yr2; 1 no-reachable-button dialog «Tết Thất tịch · Chuyện bên lề hội» WITH dlgDom |
+| 14 | 1608787 | 695be59a02cd (auto-pin :8764), pick=^Dâng(...) | DONE «Xuất gia làm ni cô» age 25 b1009, 10249 taps, VALID. PLAYSTOP candidates (rule d, no reachable button, build 695be59a02cd): «Tết Thất tịch · Chuyện bên lề hội» (dlgDom: .k3right h0), «Thánh thọ Thái hậu · Chuyện bên lề hội», «Đại lễ sắc lập Thái tử»; dead close «Chọn sổ» «Lui» (3 taps, stays); two-tap plaque «Chọn» does nothing ×9 (harness-suspect: plaque lift); kipgo ×2 |
 Lives 8/11/14 run in THIS container (out8/out11/out14 under /home/user/wt) — a successor session in a new container CANNOT continue them; copies of their result files are in lives/ (snapshot 07:25Z). If this container is reclaimed they stop.
 
 ## PLAYSTOP (rule d) = «dialog with no reachable button» (DLG-CLIP / KPANEL), 4 repros, builds 565f537ce8b2, 63bf7a613e4d, 695be59a02cd
