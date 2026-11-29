@@ -1,0 +1,4 @@
+# flight2-s27c BAN HOA record (b=810f9d070eba, main dfb37c08, ipad, bold, seed 2026114606)
+Ban hoa age 20, buổi 1, 49 taps, dead 0, stuck 0, 1 bug row (harness-class two-tap hand «Dò hỏi ma ma về các vị chí tôn», buổi 0 day 1 afternoon, nothing lifted 2 s — KITHAND; verdict HARNESS per F c6 02:00Z, logged only).
+Picks: Sân chờ «Ta giữ vẻ mặt thản nhiên.» → Thái hậu «đối xử như người trong nhà» → Hoàng thượng (options Cúi đầu chờ xét | Pha một chén trà dâng lên; picked Cúi đầu chờ xét) → Thái hậu «Thần thiếp xin thái giám cho nàng ta ra ngoài nghỉ ngơi.»
+PATTERN s27a/b/c: 3 of 3 picked the bare «Cúi đầu chờ xét» at the Hoàng thượng card and all 3 ended Ban hoa; the 2nd option is a performance (Dâng Vũ / Dâng Cầm / Pha chén trà). Harness always takes option 1. s27d+ will keep the same bot; suggest a variant that picks the performance option to separate harness-choice from a game fault.
