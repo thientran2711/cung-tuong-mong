@@ -68,3 +68,17 @@ dev/build/jspread.js, j68.js, jdc.js, jwdinv.js, jtoil.js, jcover.js, jmoodknow.
 - Built with dev/site/build_site.sh (index.html + sw.js committed).
 - MAIN 205 rec (law 6b): a held j68 card of a person dropped at the end of its day leaves a trace — log + kit notice «<phẩm tên> tìm ngươi (<việc>) hôm trước, ngươi lỡ hẹn.» and her thiện cảm −BAL.e68miss.aff (2) toward the player (j68 evMissed). Checked in page: aff −2, notice line shown, held list emptied.
 - Part 2 buttons never open an empty screen: «Tra xét / Đòi lại / Lén trả lại / Đối chiếu sổ» are only on cards of a live case (Việc › Đồ thất lạc lists it); «Xem thư nhà» only on a letter card (the Thư nhà tab holds that letter); «Đeo …» wears in place.
+# Part 2 (review/notice-order2, stacked on part 1) — the other tap-instruction cards
+ONE rule for the family (jinv): an option with `nav:"<sub-tab>"` opens Tư trang on that sub-tab after the card closes (`kinvGo`, clicks the kit tab button). `nav` is plain data, so the cards stay saveable (jqsave jqData: checked `jqSaveable` = true on a real loLose card).
+| card | before | after |
+|---|---|---|
+| jlost «Đồ thất lạc» (lost, unknown cause) + jcoopworld copy | «Vào Tư trang › Việc › Đồ thất lạc để tra xét.» | «Tra xét» (nav viec) / «Để sau» |
+| jlost «Đồ lạ trong rương» | «Vào Tư trang › Việc › Đồ thất lạc: đối chiếu sổ…» | «Đối chiếu sổ» (nav viec) / «Để sau» |
+| jlost «Đồ thất lạc» (found at someone's palace) | «(Tư trang › Việc › Đồ thất lạc, hoặc thẻ người…)» | «Đòi lại» (nav viec) / «Để sau» |
+| jlost «Đồ thất lạc» (reported to Cung Chính ti) | «…: Tư trang › Việc › Đồ thất lạc.» ×2 | «Lén trả lại» / «Tra xét» (nav viec) / «Để sau» |
+| jdh2 ấn tín «Để sau» option text | «tra xét sau ở Tư trang › Việc › Đồ thất lạc» | «vụ thất lạc còn tra xét được sau» |
+| jfamg / jkcg «Thư nhà» | row «Cất ở: Tư trang › Thư nhà» | row «Cất ở: Thư nhà» + «Xem thư nhà» (nav nha) / «Cất thư» |
+| jveil «Tự tay kết mạng» | «Vào mục Tư trang để đeo.» | «Đeo <mạng>» (vlWear, no khắc — same as useItem) / «Cất vào rương» |
+`python3 dev/test/notice-tapword-scan.py`: main 13 → part 1 10 → part 2 **0**.
+Checked in the browser: «Tra xét» → Tư trang › Việc with the Đồ thất lạc case + its acts (Hỏi cung nhân, Báo Cung Chính ti, Đối chiếu sổ…); «Đeo» → S.vl worn. Stills CDN img/_review/notice-order/p2-*.
+Not in this scan (help text, not fault notices; left as is unless sếp says): «chạm vào ngài trên sân khấu» person-location hints (jamove / jgift / jact), map lock help (j77), tutorial line (j2).
