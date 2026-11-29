@@ -49,3 +49,6 @@ function accrSync(force){try{if(!S||S.dead||typeof rivals==="undefined")return;c
  if(typeof render==="function"){const r0=render;render=function(){accrSync(false);return r0.apply(this,arguments)}}
  if(typeof act==="function"){const a0=act;act=function(i){const a=Array.isArray(deck)?deck[i]:null;if(a&&a.accr!=null){if(Q.length||S.dead)return;const v=RV(a.accr);if(v)kitEvidencePanel(v);return}return a0.apply(this,arguments)}}})();
 window.accrSync=accrSync;window.accrReady=accrReady;window.accrChip=accrChip;
+/* MAIN 202 rec (1): when a charge is ready, her evidence panel opens straight on «Dùng chứng cứ» (the section scrolls into view inside the panel; nothing else moves) */
+(function(){if(typeof kitEvidencePanel!=="function")return;const k0=kitEvidencePanel;kitEvidencePanel=function(v){const r=k0.apply(this,arguments);try{if(accrReady(v))setTimeout(()=>{try{const M=document.getElementById("modal");if(!M||M.hidden)return;
+ const h=[...M.querySelectorAll("h3,h4,.kpst,.kpsh")].find(e=>/^Dùng chứng cứ$/i.test((e.textContent||"").trim()));if(h)h.scrollIntoView({block:"start",behavior:"auto"})}catch(e){}},450)}catch(e){}return r}})();

@@ -15,6 +15,7 @@ Owner question (29/11 ~18:15Z, iPad 1180x820): «Ủa, rồi mấy nút tố cá
 |---|---|---|
 | Person card chip | «Chứng cứ 4 ›» plain hot chip | ready: green kit chip «Đủ chứng cứ tố giác ›»; else «Chứng cứ M/N ›» (pieces of the closest charge / its need) |
 | Hành sự | nothing | «Tố giác» deck card ON TOP per consort with a full charge (Tốn khắc, Thành punishment, Bại = road's own «hỏng»); tap → evidence panel |
+| Panel open | top of panel | ready charge → opens scrolled onto «Dùng chứng cứ» (MAIN 202 rec 1) |
 | Notice | none | ONE kitNotice «Đủ chứng cứ tố giác <tên>» (action «Xem chứng cứ»), first time a charge is full |
 | Evidence panel layout | hand over the rows (iPad overlap) | kit list (KIT_HAND.notKinds += evidence); overlap 0 |
 | Disabled road | greyed, no reason | Cần ✗ «cần 4 chứng cứ, đang có 1; cần 1 nhân chứng, đang có 0» visible |
