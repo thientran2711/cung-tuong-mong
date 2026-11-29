@@ -2,3 +2,6 @@
 Audition passed via the performance option (RT_PERFORM). At snapshot: buổi ~345, year 3, rank 1 (Thường tại), promo roads 24 seen (decree) / 6 picked, stuck 0, dead 0, PLAYSTOP 0.
 Rank history: promoted to Quý nhân (rank 2) in year 1, then «Bị giáng phẩm» card shown with cause (Sủng 0 under the Quý nhân level for 2 months, Quý nhân→Thường tại, no Lãnh cung) — shot flight2-s27e-demotion-card.png → not silent. Later back to rank 2 and again 1 (moments).
 Findings: (1) F-GIFTPICK «kipgo» = HARNESS (CSS-zoom hit-test; shot+dump flight2-s27e-kipgo-*; PS line retracted at MAIN_STATUS 12:30Z). (2) late «Lui» 10.4 s after .kscn opened (watch item LATE BUTTON, not a stopper: ✕ exists). (3) two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc» «Chọn» lift stays, year 3 (F-TWOTAP family). (4) console: 429 on /hello at boot (local server rate limit), leading-slash /https://ctm-img… 404s as before.
+
+## FINAL snapshot 17:00Z — INCOMPLETE-clean (life NOT ended; stopped at flight QA end, ordered by F c5)
+Buổi 571, year 5, rank 1 (Thường tại), promo decree 60 seen / 15 picked, stuck 0, dead 0, PLAYSTOP 0, bugs 4 (harness/known: kipgo CSS-zoom hit test, two-tap plaque F-TWOTAP, gift grid re-open, late «Lui» 10.4 s). Robot stopped by s27a at 17:00Z; the save is in /home/user/out6 (container only).
