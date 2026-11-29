@@ -17,11 +17,11 @@ const KIT_CARD_ART={
  /* Kính sự phòng · tai mắt · dò la */
  "Xem sổ Kính sự phòng":"xem-so-thi-tam-h","Xem sổ thị tẩm":"xem-so-thi-tam","Mua chuộc":"mua-chuoc","Tai mắt":"nhan-lam-tai-mat-h","Dò la tin tức":"sai-di-do-la-h",
  /* person plaques (rival / npc / chest) — doors and acts that fell to the kit stand-in or a word-rule picture */
- "Giao hảo":"ket-giao","Cùng chơi / Thách đấu":"danh-co","Thăm lúc ốm mệt":"sang-tham-hoi-h","Hỏi lén":"nghe-len","Vu tội":"vu-oan","Bắt quỳ, vả miệng":"bi-phat-quy-h",
+ "Cùng chơi / Thách đấu":"danh-co","Thăm lúc ốm mệt":"sang-tham-hoi-h","Hỏi lén":"nghe-len","Vu tội":"vu-oan","Bắt quỳ, vả miệng":"bi-phat-quy-h",
  "Lấy của":"gia-hoa-trom-do-h","Tố cáo":"to-giac","Mặc cả chứng cứ":"ban-chung-cu-h","Hậu lễ tạ tội":"cui-dau-nhan-loi-h","Nhờ người đứng giữa":"sai-nguoi-tang-h",
- "Rời cung":"opt-ev-roi-cung-cam",
+ "Rời cung":"opt-ev-roi-cung-cam","Hỏi chuyện cũ":"hoi-chuyen-cu-h",
  /* Tư trang › Việc */
- "Soát đồ":"kiem-tra-ruong-h"};
+ "Soát đồ":"kiem-tra-ruong-h","Kiểm tra đồ":"kiem-tra-ruong-h"/* the same card: painted under its first label, renamed «Soát đồ» after */};
 const KIT_CARD_ART_RE=[
  [/^Mua thuốc giải độc\b/i,"trung-doc-thuoc-giai-h"],[/^Xin thuốc giải độc\b/i,"xin-thuoc-cho"],
  [/^Mua thuốc trị mẩn\b/i,"boc-thuoc"],[/^Xin thuốc trị mẩn\b/i,"xin-thuoc-cho-h"],

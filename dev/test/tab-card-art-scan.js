@@ -3,7 +3,7 @@
    group tab .pct), and every main tab + sub-tab (#panel act cards), and records each card's name + picture. Flags:
    SHARED  = one picture on cards with DIFFERENT actions (names differ after the tier tail « · nhẹ/vừa/nặng» is cut),
    GENERIC = a category tile (act-cat-*), the kit stand-in (KIT_PH ph-act-*) or the grey unknown.
-   usage: node dev/test/tab-card-art-scan.js <url of the built index.html over http> <out.json|-> [WxH]   (Fold 755x1000 + iPad 1180x820)  exit 1 on any flag (REPORT_ONLY=1: exit 0) */
+   usage: node dev/test/tab-card-art-scan.js <url of the built index.html over http> <out.json|-> [WxH]   (Fold 755x1000 + iPad 1180x820)  exit 1 on any SHARED / GENERIC / NOPIC (Fold: a plaque picker dropped every picture) (REPORT_ONLY=1: exit 0) */
 const {chromium}=require('./lib/dlgs-off').pw('off');const fs=require('fs');
 const [,,URL,OUT,VP]=process.argv;const [W,H]=(VP||'1180x820').split('x').map(Number);
 (async()=>{const b=await chromium.launch(Object.assign({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']},process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'127.0.0.1,localhost'}}:{}));
@@ -20,7 +20,7 @@ const [,,URL,OUT,VP]=process.argv;const [W,H]=(VP||'1180x820').split('x').map(Nu
  const read=(where)=>p.evaluate(async where=>{const W=t=>new Promise(r=>setTimeout(r,t));const R=[];const vis=x=>x.getClientRects().length;
   const nm=x=>{const e=x.querySelector('.kfoc-t b,.kan,.kat .kan,b');return (e?e.textContent:x.textContent).replace(/\s+/g,' ').trim().slice(0,60)};
   for(const x of document.querySelectorAll('.kfoc-b,#panel button.ka,#panel .opts>button.opt,#panel .opts>button.kopt'))if(vis(x)){const im=x.querySelector('img.kfoc-pic,.kaart img,img');const s=im?(im.getAttribute('src')||''):'';
-   if(im&&!im.complete)await new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,3000)});let how='';try{const o=kitOptPic(nm(x));how=o&&o.src&&s&&s.endsWith(o.src.replace(/^.*img\//,''))?o.how:(o?o.how+'?':'')}catch(e){}R.push({where,n:nm(x),src:s.replace(/^.*img\//,'img/'),how,ok:!!(im&&im.naturalWidth>0),noimg:!im})}return R},where);
+   if(im&&!im.complete)await new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,3000)});let how='';try{const o=kitOptPic(nm(x));how=o&&o.src&&s&&s.endsWith(o.src.replace(/^.*img\//,''))?o.how:(o?o.how+'?':'')}catch(e){}const ir=im&&im.getBoundingClientRect();R.push({where,n:nm(x),src:s.replace(/^.*img\//,'img/'),how,ok:!!(im&&im.naturalWidth>0),noimg:!im,hid:!!(x.classList.contains('kfoc-b')&&(!ir||ir.width<8||ir.height<8))})}return R},where);
  const reset=()=>p.evaluate(snap=>{try{kitPick.close&&kitPick.close()}catch(e){}try{const F=kitFocus.current&&kitFocus.current();F&&F.destroy&&F.destroy()}catch(e){}Q.length=0;document.getElementById('modal').hidden=true;S=JSON.parse(snap);window.__accStay=1;window.__walkFree=1;document.querySelectorAll('#kload').forEach(e=>e.remove())},snap);
  /* 1) every place × every person there × every group tab of her plaque view */
  const keys=await p.evaluate(()=>['home',...places().map(x=>x.k)]).then(k=>process.env.ONLY?k.filter(x=>process.env.ONLY.split(',').includes(x)):k);
@@ -47,10 +47,14 @@ const [,,URL,OUT,VP]=process.argv;const [W,H]=(VP||'1180x820').split('x').map(Nu
   for(let s=0;s<Math.max(1,subs.length);s++){await p.evaluate(s=>{const sb=[...document.querySelectorAll('#panel [data-ktsv],#panel .pct,#panel button.ksubb')].filter(x=>x.getClientRects().length);if(sb[s])sb[s].click()},s);await p.waitForTimeout(600);out.push(...await read(`tab ${t}${subs[s]?' · '+subs[s]:''}`))}}
  /* analysis */
  const base=n=>n.replace(/\s*·\s*(nhẹ|vừa|nặng)\s*$/i,'').replace(/\s+/g,' ').trim();const uniq=[];const seen=new Set();for(const o of out){const k=o.n+'|'+o.src;if(!seen.has(k)){seen.add(k);uniq.push(o)}}
- const bySrc={};for(const o of uniq)if(o.src)(bySrc[o.src]=bySrc[o.src]||new Set()).add(base(o.n));
- const shared=Object.entries(bySrc).filter(([s,v])=>v.size>1&&!/img\/(por|fig|kit\/unknown)|\/por-|\/fig-|(^|\/)ph-/.test(s)).map(([s,v])=>({src:s,names:[...v]}));
+ /* SHARED = within ONE view (one person's group tab / one main tab): the owner's fault is two cards side by side with one picture; the same picture across different
+    people's views is listed as INFO (one act painting reused by the same act elsewhere is by design) */
+ const pers=x=>!/img\/(por|fig|kit\/unknown)|\/por-|\/fig-|(^|\/)ph-/.test(x);const byView={};for(const o of out)if(o.src&&!o.data&&pers(o.src)){const v=(byView[o.where]=byView[o.where]||{});(v[o.src]=v[o.src]||new Set()).add(base(o.n))}
+ const shSeen=new Set(),shared=[];for(const [w,v] of Object.entries(byView))for(const [s2,ns] of Object.entries(v))if(ns.size>1){const key=s2+'|'+[...ns].sort().join('|');if(!shSeen.has(key)){shSeen.add(key);shared.push({src:s2,names:[...ns],where:w})}}
+ const bySrc={};for(const o of uniq)if(o.src&&pers(o.src))(bySrc[o.src]=bySrc[o.src]||new Set()).add(base(o.n));const info=Object.entries(bySrc).filter(([s2,v])=>v.size>1).map(([s2,v])=>({src:s2,names:[...v]}));
+ const hidden=[...new Map(out.filter(o=>o.hid).map(o=>[o.n,o])).values()].map(o=>({n:o.n,where:o.where}));
  const generic=uniq.filter(o=>/act-cat-|(^|\/)ph-|kit\/unknown/.test(o.src)||/^(log|rule|tam|ph)$/.test(o.how)).map(o=>({n:o.n,src:o.src,how:o.how,where:o.where}));
- const res={vp:VP,cards:out.length,distinct:uniq.length,shared,generic,all:uniq,errs:errs.slice(0,5)};if(OUT&&OUT!=='-')fs.writeFileSync(OUT,JSON.stringify(res,null,1));
- console.log(`${W}x${H}: ${out.length} cards seen, ${uniq.length} distinct name+picture; SHARED pictures ${shared.length}; GENERIC cards ${generic.length}; page errors ${errs.length}`);
- shared.forEach(x=>console.log('  SHARED',x.src,'←',x.names.join(' | ')));generic.forEach(x=>console.log('  GENERIC',x.src,'('+x.how+') ←',x.n,'@',x.where));
- await b.close();process.exit(process.env.REPORT_ONLY||!(shared.length+generic.length)?0:1)})();
+ const res={vp:VP,cards:out.length,distinct:uniq.length,shared,generic,hidden,info,all:uniq,errs:errs.slice(0,5)};if(OUT&&OUT!=='-')fs.writeFileSync(OUT,JSON.stringify(res,null,1));
+ console.log(`${W}x${H}: ${out.length} cards seen, ${uniq.length} distinct name+picture; SHARED (one view) ${shared.length}; GENERIC ${generic.length}; NOPIC (plaque picture hidden) ${hidden.length}; info: pictures reused across views ${info.length}; page errors ${errs.length}`);
+ shared.forEach(x=>console.log('  SHARED',x.src,'←',x.names.join(' | '),'@',x.where));hidden.forEach(x=>console.log('  NOPIC',x.n,'@',x.where));if(process.env.INFO)info.forEach(x=>console.log('  info',x.src,'←',x.names.join(' | ')));generic.forEach(x=>console.log('  GENERIC',x.src,'('+x.how+') ←',x.n,'@',x.where));
+ await b.close();process.exit(process.env.REPORT_ONLY||!(shared.length+generic.length+hidden.length)?0:1)})();
