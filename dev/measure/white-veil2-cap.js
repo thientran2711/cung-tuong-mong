@@ -1,0 +1,33 @@
+/* white-veil2-cap (WHITE-VEIL-2 proof): slow line = every figure picture answered 1500 ms late (fresh URLs, so cold). Cases: kitScene pair (two figures + boxes),
+   kitRing person ring, kitStage dialogue (real rgFire c1b). Samples at +60/200/350/800/1200/2200 ms: is the layer up, how many figure slots stand (box > 0, not hidden),
+   how many pictures are painted. Stills at +200 / +2200 ms to <out>. usage: node dev/measure/white-veil2-cap.js <root> <out> [devices=fold,ipadAir]  (shots never in git) */
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const [,,ROOTA,OUT,DEVS='fold,ipadAir']=process.argv;const ROOT=path.resolve(ROOTA);fs.mkdirSync(OUT,{recursive:true});
+const D=require(path.join(__dirname,'../test/lib/device'));const BASE='http://ctm.test/';const sleep=t=>new Promise(r=>setTimeout(r,t));
+const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.css':'text/css'};
+const AT=[60,200,350,800,1200,2200];
+(async()=>{const b=await chromium.launch();const rows=[];
+ for(const dev of DEVS.split(',')){const ctx=await D.newDeviceContext(b,dev,{});
+  await ctx.route(BASE+'**',rt=>{let p=decodeURIComponent(new URL(rt.request().url()).pathname);if(p.endsWith('/'))p+='index.html';const f=path.join(ROOT,p.replace(/^\/+/,''));
+   if(!fs.existsSync(f)||fs.statSync(f).isDirectory())return rt.fulfill({status:404,body:'nf'});return rt.fulfill({status:200,headers:{'Content-Type':TYPES[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'},body:fs.readFileSync(f)})});
+  await ctx.route(/workers\.dev\/img\/.*[?&]wv2=/,async rt=>{await sleep(1500);rt.continue().catch(()=>{})});
+  const p=await ctx.newPage();const g=await D.openDirect(p,BASE);await g.waitForFunction(()=>typeof start==='function'&&window.KLOAD,null,{timeout:90000});
+  for(let k=0;k<80;k++){const ph=await g.evaluate(()=>window.KLOAD&&KLOAD.phase);if(ph==='ask')await g.evaluate(()=>{const x=document.querySelector('[data-kl="web"]');x&&x.click()});if(ph&&ph!=='check'&&ph!=='ask')break;await sleep(500)}
+  await g.evaluate(()=>{localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;Q.length=0;try{showModal()}catch(e){}render()});
+  await g.waitForFunction(()=>!document.getElementById('klife')&&!document.querySelector('#kload:not(.out)'),null,{timeout:180000}).catch(()=>{});await sleep(3000);
+  await g.addStyleTag({content:'#dawn,.kroul,.kmbox,.kne,[class*=kmrew],#kxcatch{display:none!important}'});
+  await g.evaluate(()=>{let n=0;const BM=new Map(),T0=Date.now();const bust=u=>{if(!u||/^(data|blob):/.test(u))return u;if(!BM.has(u))BM.set(u,u+(u.includes('?')?'&':'?')+'wv2='+(n++)+'.'+T0);return BM.get(u)};window.__wvNew=()=>{BM.clear()};
+   window.__wvOn=()=>{if(window.__wvF0)return;__wvNew();window.__wvF0=[window.figFor,window.kitFigOf];window.figFor=function(){return bust(__wvF0[0].apply(this,arguments))};window.kitFigOf=function(){return bust(__wvF0[1].apply(this,arguments))};try{figFor=window.figFor;kitFigOf=window.kitFigOf}catch(e){}};
+   window.__wvOff=()=>{if(!window.__wvF0)return;window.figFor=__wvF0[0];window.kitFigOf=__wvF0[1];try{figFor=window.figFor;kitFigOf=window.kitFigOf}catch(e){}window.__wvF0=null};
+   window.__wvSample=sel=>{const L=[...document.querySelectorAll(sel)].filter(i=>!i.classList.contains('kring-dim'));const vis=i=>{const r=i.getBoundingClientRect();const st=getComputedStyle(i);let e=i,ok=r.width>2&&r.height>2&&st.visibility==='visible';while(ok&&e&&e!==document.body){if(getComputedStyle(e).display==='none'||+getComputedStyle(e).opacity===0&&e.classList.contains('kstg-fig'))ok=false;e=e.parentElement}return ok};
+    return{layer:L.length>0,slots:L.filter(vis).length,painted:L.filter(i=>vis(i)&&i.naturalWidth&&!/-99999px/.test(getComputedStyle(i).objectPosition)).length,veil:!!(document.getElementById('kveil')&&!document.getElementById('kveil').hidden&&!document.getElementById('kveil').classList.contains('out'))}}});
+  const CASES={
+   scene:{sel:'.kscn:not(.kring) .kscn-fig',go:()=>g.evaluate(()=>{window.__wvKm=[...document.querySelectorAll('.kmov')].map(e=>e.className+' | '+(e.innerText||'').slice(0,60));try{KMQ.length=0;kmBusy=false;document.querySelectorAll('.kmov').forEach(e=>e.remove())}catch(e){}__wvOn();const Sc=kitScene.open({});const ppl=curPeople().filter(x=>x&&x.kind!=='chest');Sc.pair({msgr:ppl[0]&&(ppl[0].ref||ppl[0]),me:S,storyTitle:'Thử cảnh',story:['<p>Một câu chuyện thử.</p>'],choice:[]}).then(()=>Sc.show());}),end:()=>g.evaluate(()=>{try{kitScene.close(true)}catch(e){}__wvOff()})},
+   ring:{sel:'.kscn.kring .kring-m>img',go:()=>g.evaluate(()=>{window.__wvKm=[...document.querySelectorAll('.kmov')].map(e=>e.className+' | '+(e.innerText||'').slice(0,60));try{KMQ.length=0;kmBusy=false;document.querySelectorAll('.kmov').forEach(e=>e.remove())}catch(e){}__wvOn();kitRing.open({mode:'person'})}),end:()=>g.evaluate(()=>{try{kitRing.close(true)}catch(e){}__wvOff()})},
+   stage:{sel:'#modal .kstg-fig>img',pre:()=>g.evaluate(async()=>{for(let k=0;k<6;k++){try{S.evc=null;EVCW.length=0}catch(e){}try{while(Q.length){const n=Q.length;closeModal();if(Q.length>=n)break}}catch(e){}Q.length=0;document.getElementById('modal').hidden=true;window.__wvOn();if(rgFire('c1b')){window.__wvOff();window.__wvQ=Q[0];Q.length=0;return true}window.__wvOff();window.__nlInner=1;start();window.__nlInner=0;Q.length=0;await new Promise(r=>setTimeout(r,2000))}return false}),go:()=>g.evaluate(()=>{window.__wvKm=[...document.querySelectorAll('.kmov')].map(e=>e.className+' | '+(e.innerText||'').slice(0,60));try{KMQ.length=0;kmBusy=false;document.querySelectorAll('.kmov').forEach(e=>e.remove())}catch(e){}__wvOn();Q.length=0;Q.push(window.__wvQ);Q[0].talk=1;showModal()}),end:()=>g.evaluate(()=>{try{Q.length=0;closeModal()}catch(e){}document.getElementById('modal').hidden=true;__wvOff()})}};
+  for(const [k,C] of Object.entries(CASES)){if(C.pre&&!(await C.pre())){console.log('no '+k);continue}const t0=Date.now();await C.go();const row={dev,case:k};
+   for(const t of AT){const w=t-(Date.now()-t0);if(w>0)await sleep(w);const s=await g.evaluate(sel=>__wvSample(sel),C.sel);row['+'+t]=`${s.layer?'L':'-'}${s.veil?'V':''} ${s.slots}/${s.painted}`;
+    if(t===200||t===2200)await p.screenshot({path:path.join(OUT,`${dev}-${k}-${t}.png`)})}
+   rows.push(row);console.log(JSON.stringify(row));await C.end();await sleep(1200)}
+  await ctx.close()}
+ await b.close();fs.writeFileSync(path.join(OUT,'rows.json'),JSON.stringify(rows,null,1))})();
