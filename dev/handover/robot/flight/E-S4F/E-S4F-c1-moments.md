@@ -1,0 +1,43 @@
+# E-S4F-c1 moment log (bot bold, ipad, seed 2718281828, real-tap harness e0cad544)
+Format: game date · screen · feeling · what happened · shot (relative to the out dir). Lines written by the harness; the runner adds its own feelings from the shots (ROBOT-PLAYER-REVIEW.md §A).
+
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 2 · #klife «» · NEW SCREEN · first time on this screen; buttons:  · shots-E-S4F-c1/m-new-1-1.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 2 · #kroul «» · NEW SCREEN · first time on this screen; buttons: Tiếp | Bỏ qua · shots-E-S4F-c1/m-new-1-2.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 2 · #modal «Thân phận kiếp này» · NEW SCREEN · first time on this screen; buttons: Lui | Vào cung ngayTốnkhôngĐượcsan | Ở cố quốc chờ hòa ướcTốnkhôn | Trang trước | Dung mạo 15 | Dung mạo 16 | Dung mạo 17 | Dung mạo 18 · shots-E-S4F-c1/m-new-1-3.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · #kveil «» · EVENT · rank 2 → 0 · shots-E-S4F-c1/m-rank-1-4.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · #kveil «» · NEW SCREEN · first time on this screen; buttons: Ô lưu | Xem bản thân | Sắc43Tài38Tâm cơ15Đức30Danh1 | Bạc94Sức100/100 | Buổi sáng, còn 4 khắc | Ngày lên đườngcòn 22 tháng | sương sớm | Tâm trạngBình thản0Sắc phong · shots-E-S4F-c1/m-rank-1-4.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · .dlg «Tiền truyện · Công chúa Phù Tang hòa thân · 1/3» · NEW SCREEN · first time on this screen; buttons: Tiếp theo · shots-E-S4F-c1/m-new-1-5.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · #modal «Tiền truyện · Công chúa Phù Tang hòa thân · 2/3» · NEW SCREEN · first time on this screen; buttons:  · shots-E-S4F-c1/m-new-1-6.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · .dlg «Công chúa Phù Tang» · NEW SCREEN · first time on this screen; buttons: Lui · shots-E-S4F-c1/m-new-1-7.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · page «Phòng của ta · Không gặp ai.» · NEW SCREEN · first time on this screen; buttons: Ô lưu | Xem bản thân | Sắc43Tài38Tâm cơ15Đức30Danh1 | Bạc60Sức100/100 | Buổi sáng, còn 4 khắc | Ngày lên đườngcòn 22 tháng | sương sớm | Tâm trạngBình thản0Sắc phong · shots-E-S4F-c1/m-new-1-8.png
+- year 1 · turn 0 · tuần 0 · buổi 0 · rank 0 · .kscn «» · NEW SCREEN · first time on this screen; buttons: Lui · shots-E-S4F-c1/m-new-1-9.png
+- year 1 · turn 0 · tuần 1 · buổi 0 · rank 0 · .kbk «Tổng lược» · NEW SCREEN · first time on this screen; buttons: Vào ngày mới | Trang sau | Lui · shots-E-S4F-c1/m-new-4-10.png
+- year 1 · turn 0 · tuần 1 · buổi 0 · rank 0 · .dlg «Thỉnh tranh nhân vật» · NEW SCREEN · first time on this screen; buttons: Lui | Tạm ngưngTốnkhôngĐượcCho tra · shots-E-S4F-c1/m-new-5-11.png
+- year 1 · turn 0 · tuần 1 · buổi 3 · rank 0 · .dlg «Lịch tháng» · NEW SCREEN · first time on this screen; buttons: Lui | Tháng trước | Tháng sau | mồng 1: Lĩnh bổng lộc · Nội | mồng 2: Nguyệt tín | mồng 3: Nguyệt tín | mồng 4: Sinh thần của ta: Ng | mồng 5: Tiết Thanh minh: Ngu · shots-E-S4F-c1/m-new-8-12.png
+- year 1 · turn 0 · tuần 2 · buổi 0 · rank 0 · page «Phòng của ta · Ở đây có 1 người.» · NEW SCREEN · first time on this screen; buttons: Ô lưu | Xem bản thân | Sắc43Tài38Tâm cơ15Đức30Danh1 | Bạc60Sức100/100 | Buổi sáng, còn 4 khắc | Ngày lên đườngcòn 22 tháng | hoa đào bay | Tâm trạngBình thản+4Sắc phon · shots-E-S4F-c1/m-new-9-13.png
+- year 1 · turn 0 · tuần 2 · buổi 0 · rank 0 · .dlg «Tâm trạng · Ta» · NEW SCREEN · first time on this screen; buttons: Lui · shots-E-S4F-c1/m-new-9-14.png
+- year 1 · turn 1 · tuần 0 · buổi 0 · rank 0 · .dlg «Bạc» · NEW SCREEN · first time on this screen; buttons: Lui · shots-E-S4F-c1/m-new-13-15.png
+- year 1 · turn 1 · tuần 0 · buổi 1 · rank 0 · .mapsc «» · NEW SCREEN · first time on this screen; buttons: Ô lưu | Xem bản thân | Sắc43Tài38Tâm cơ15Đức30Danh1 | Bạc66Sức100/100 | Buổi trưa, còn 4 khắc | Ngày lên đườngcòn 21 tháng | ve kêu râm ran | Tâm trạngBình thản+2Sắc phon · shots-E-S4F-c1/m-new-14-16.png
+- year 1 · turn 1 · tuần 1 · buổi 3 · rank 0 · page «Phòng của ta · Không gặp ai.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-c1/m-look-20.png
+- year 1 · turn 1 · tuần 2 · buổi 3 · rank 0 · #modal «tối · còn» · NEW SCREEN · first time on this screen; buttons: Lui · shots-E-S4F-c1/m-new-24-17.png
+- year 1 · turn 2 · tuần 0 · buổi 1 · rank 0 · .dlg «Hoàng thúc mời yến» · NEW SCREEN · first time on this screen; buttons: Từ chối thẳngTốnkhôngĐượcgiữ | Tùy duyênNhận lời cho êm, rồ · shots-E-S4F-c1/m-new-25-18.png
+- year 1 · turn 2 · tuần 2 · buổi 2 · rank 0 · #modal «chiều · còn» · NEW SCREEN · first time on this screen; buttons: Lui · shots-E-S4F-c1/m-new-35-19.png
+- year 1 · turn 3 · tuần 0 · buổi 2 · rank 0 · .dlg «Chương 1 · Chờ ngày hòa thân» · NEW SCREEN · first time on this screen; buttons: Lui | Mục tiêu | Danh hiệu 0/37 | Thiên mệnh | Đi làm: Học lễ nghi Đại HyTố | Đi làm: Giữ hòa ướcTốnkhôngĐ | Đi làm: Giữ lòng phụ hoàngTố · shots-E-S4F-c1/m-new-39-20.png
+- year 1 · turn 3 · tuần 0 · buổi 2 · rank 0 · .dlg «Thiên mệnh» · NEW SCREEN · first time on this screen; buttons: Lui | Mục tiêu | Danh hiệu 0/37 | Thiên mệnh · shots-E-S4F-c1/m-new-39-21.png
+- year 1 · turn 3 · tuần 0 · buổi 2 · rank 0 · .dlg «Danh hiệu» · NEW SCREEN · first time on this screen; buttons: Lui | Mục tiêu | Danh hiệu 0/37 | Thiên mệnh · shots-E-S4F-c1/m-new-39-22.png
+- year 1 · turn 3 · tuần 0 · buổi 3 · rank 0 · page «Phòng của ta · Không gặp ai.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-c1/m-look-40.png
+- year 1 · turn 3 · tuần 1 · buổi 1 · rank 0 · .dlg «Phụ hoàng ngã bệnh» · NEW SCREEN · first time on this screen; buttons: Ngày đêm hầu thuốcTốnSức 25Đ | Có cơXin sứ đoàn mời thầy th · shots-E-S4F-c1/m-new-41-23.png
+- year 1 · turn 4 · tuần 0 · buổi 1 · rank 0 · .dlg «Hòa ước» · NEW SCREEN · first time on this screen; buttons: Tùy duyênRa mắt đoan trang, | Ra mắt theo lễ cố quốcTốnkhô · shots-E-S4F-c1/m-new-49-24.png
+- year 1 · turn 4 · tuần 2 · buổi 0 · rank 0 · #modal «sáng · còn» · NEW SCREEN · first time on this screen; buttons: Lui · shots-E-S4F-c1/m-new-57-25.png
+- year 1 · turn 4 · tuần 2 · buổi 3 · rank 0 · page «Phòng của ta · Không gặp ai.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-c1/m-look-60.png
+- year 1 · turn 5 · tuần 1 · buổi 0 · rank 0 · #kpop «» · NEW SCREEN · first time on this screen; buttons: Lui · shots-E-S4F-c1/m-new-65-26.png
+- year 1 · turn 5 · tuần 2 · buổi 1 · rank 0 · #modal «trưa · còn» · NEW SCREEN · first time on this screen; buttons: Lui · shots-E-S4F-c1/m-new-70-27.png
+- year 1 · turn 6 · tuần 0 · buổi 1 · rank 0 · .dlg «Điều khoản hòa ước» · NEW SCREEN · first time on this screen; buttons: Có cơXin giữ quyền thư từ vớ | Không đòi gì, để hai bên địn · shots-E-S4F-c1/m-new-73-28.png
+- year 1 · turn 6 · tuần 1 · buổi 1 · rank 0 · .dlg «Hoàng muội tranh phần» · NEW SCREEN · first time on this screen; buttons: Mặc nàng taTốnkhôngĐượcthế c | Tùy duyênNói chuyện thẳng vớ | Có cơTâu với phụ thânTốnkhôn · shots-E-S4F-c1/m-new-77-29.png
+- year 1 · turn 6 · tuần 1 · buổi 3 · rank 0 · page «Phòng của ta · Không gặp ai.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-c1/m-look-80.png
+- year 1 · turn 7 · tuần 0 · buổi 1 · rank 0 · .dlg «Thích khách» · INFO · HALL ODDS BODY: word «NONE» + line «Cẩn thận khi lựa chọn» (hall card body; answer cards bare by owner rule — not a «no odds words» bug) · -
+- year 1 · turn 7 · tuần 0 · buổi 1 · rank 0 · .dlg «Thích khách» · NEW SCREEN · first time on this screen; buttons: VữngKêu cứuTốnkhôngThànhthườ | Có cơTự mình chống trảTốnSức · shots-E-S4F-c1/m-new-85-30.png
+- year 1 · turn 7 · tuần 1 · buổi 0 · rank 0 · .dlg «» · NEW SCREEN · first time on this screen; buttons: Tặng | Ban cho kẻ hầu | Bán cho Nội vụ phủ | Tẩm | Nghiệm độc | ‹ Vòng · shots-E-S4F-c1/m-new-89-31.png
+- year 1 · turn 8 · tuần 0 · buổi 3 · rank 0 · page «Phòng của ta · Ở đây có 1 người.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-c1/m-look-100.png
+- year 1 · turn 9 · tuần 2 · buổi 3 · rank 0 · page «Phòng của ta · Không gặp ai.» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-S4F-c1/m-look-120.png
+- year 2 · turn 10 · tuần 0 · buổi 1 · rank 0 · ending · EVENT · life over: Công chúa ở lại cố quốc — Công chúa ở lại cố quốc · age 19 · buổi 122 · bugs 0 · stuck 0 · dead buttons 0 · shots-E-S4F-c1/end.png
