@@ -1,5 +1,5 @@
 /* KK88 K-STAND-CHIP scan (owner 29/11 ~18:17Z «Người nào bị cấm túc thì có chip cấm túc giống chip lãnh cung trên cái khung avatar á»):
-   a person under cấm túc / phạt quỳ shows «<title> · cấm túc» on EVERY avatar-frame label (.pfrw, .j59t name tag, focus plate, HUD #me-r) — the lãnh cung chip part;
+   a person under cấm túc shows «<title> · cấm túc» on EVERY avatar-frame label (.pfrw, .j59t name tag, focus plate, HUD #me-r, person-card .pcs band) — the lãnh cung chip part; phạt quỳ stays OFF the label (KK87 face chip);
    lãnh cung wins over cấm túc; the chip goes when the state ends; every label stays ONE line (Fold 755x1000 + iPad 1180x820).
    usage: node dev/test/kk88-camtuc-chip.js <url> [WxH,...]   (SHOT=<dir> → stills) ; exit 1 on any BAD */
 const {chromium}=require('playwright');const sleep=t=>new Promise(r=>setTimeout(r,t));
@@ -21,9 +21,8 @@ for(const SZ of SZS.split(',')){const [W,H]=SZ.split('x').map(Number);
   S.confined=0;render();o.meR0=document.getElementById('me-r').textContent.trim();S.confined=2;render();return o});
  ok(!/·/.test(L.plain.me)&&!/·/.test(L.plain.v),`${SZ} plain no chip`,L.plain);
  ok(/ · cấm túc$/.test(L.ct.me)&&/ · cấm túc$/.test(L.ct.v)&&/ · cấm túc$/.test(L.meR),`${SZ} cấm túc her+NPC+HUD`,[L.ct,L.meR]);
- ok(/ · cấm túc$/.test(L.ctpen.v),`${SZ} cấm túc > phạt quỳ`,L.ctpen);
- ok(/ · phạt quỳ$/.test(L.pen.v),`${SZ} phạt quỳ alone`,L.pen);
- ok(!/·/.test(L.penUnseen.v),`${SZ} phạt quỳ unseen → no chip (face rule)`,L.penUnseen);
+ ok(/ · cấm túc$/.test(L.ctpen.v),`${SZ} cấm túc with phạt quỳ`,L.ctpen);
+ ok(!/·/.test(L.pen.v)&&!/·/.test(L.penUnseen.v),`${SZ} phạt quỳ alone: no frame chip (KK87 face-condition chip)`,[L.pen,L.penUnseen]);
  ok(/ · lãnh cung$/.test(L.cold.v)&&!/cấm túc/.test(L.cold.v),`${SZ} lãnh cung > cấm túc`,L.cold);
  ok(!/·/.test(L.meR0),`${SZ} HUD chip goes when it ends`,L.meR0);
  /* 2. stage: the confined NPC on her stage + the focus plate */
