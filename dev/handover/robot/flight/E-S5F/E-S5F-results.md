@@ -34,4 +34,7 @@ Harness issue (log-only, for the harness owner): robot-rt e0cad544+dlgdom sat on
 |---|---|---|---|---|---|---|
 | F2-ipad-1 | speed | 978583357 | RUNNING | | | |
 | F2-ipad-2 | sens | 1011141982 | RUNNING | | | |
-| F2-ipad-3 | cautious | 652439730 | RUNNING | | | |
+| F2-ipad-3 | cautious | 652439730 | Ban hoa day 1 (debut card offered «Pha một chén trà dâng lên», which the first pick pattern missed → «Cúi đầu chờ xét», no board) | 20 | 1 | INVALID (a) |
+| F2-ipad-4 | cautious | 565338412 | RUNNING (pick pattern widened to all origin debut arts) | | | |
+
+Interim 13:56Z (flight 64444069): F2-ipad-1 y6 t66 · F2-ipad-2 y3 t31 · F2-ipad-4 y6 t61 — 0 no-way-out, 0 stuck, 0 watchdog restarts, 0 PLAYSTOP.
