@@ -1,4 +1,4 @@
-/* KK89b WHEEL ≤ 7 (owner OD 29/11 ~20:12Z «Theo cái ý của bạn đi, cứ 7 món người gì đó thì ok»; KK89 audit dev/handover/reports/kk89-wheel-audit.md):
+/* KK89b WHEEL CAP (owner OD 29/11 ~20:12Z «Theo cái ý của bạn đi, cứ 7 món người gì đó thì ok» + CANON OVERWRITE ~20:13Z: cap per device, Fold 7 · iPad 12; KK89 audit dev/handover/reports/kk89-wheel-audit.md):
    a ring only for a FILTERED set of 1…BAL.kring.maxWheel choices; more = the old grid / list; a crowded place > maxWheel people = vòng nhóm.
    Checks (Fold 755x1000 + iPad 1180x820, real taps where the place has a tap):
    P1 crowd of ≤ 7 → vòng người (person mode, «Từng người · Từng nhóm» tabs);  P2 crowd of > 7 → vòng nhóm (group mode, «Từng người» hidden, every slot ≤ 7, all people on it);
@@ -26,35 +26,45 @@ const FAIL=[];const chk=(tag,n,ok,d)=>{console.log(`${tag} ${ok?'ok  ':'FAIL'} $
    const k=document.getElementById('kg82');if(k){k.hidden=true;k.classList.remove('kri-hide')}document.querySelectorAll('#kdaytc,#klife,#kmrew,.kroul,#kroulw').forEach(e=>e.remove());const t=document.getElementById('rtoast');if(t)t.classList.remove('on');render()});await w(700)};
   /* ---- people: the RING-BUILD boot = Ngự hoa viên with 6 consorts in 3 real groups → the crowd ring opens by itself ---- */
   await boot(p,{url:URL});await w(800);
-  chk(tag,'BAL.kring.maxWheel = 7 (one number)',await p.evaluate(()=>BAL.kring.maxWheel===7&&typeof kitWheelFits==='function'&&kitWheelFits(7)&&!kitWheelFits(8)&&!kitWheelFits(0)));
-  let r=await ringInfo();chk(tag,'P1 crowd ≤ 7 → vòng người',!!r&&r.mode==='person'&&r.n<=7&&r.tabsShown,r);await shot('P1-person');
-  /* a crowd of 12: 6 more real consorts stand here */
-  const n12=await p.evaluate(()=>{kitRing.close(true);const V=S.visit;const have=new Set(V.people.map(x=>x.ref).filter(Boolean));
+  /* owner CANON OVERWRITE 29/11 ~20:13Z: the cap depends on the device — Fold / portrait (kv1) 7, iPad landscape (kv2) 12 */
+  const cap=await p.evaluate(()=>({kv:document.documentElement.classList.contains('kv2')?'kv2':'kv1',max:kitWheelMax(),T:BAL.kring.maxWheel,min:BAL.kring.minWheel}));
+  const want=cap.kv==='kv2'?12:7;
+  chk(tag,`BAL.kring.maxWheel = {kv1:7, kv2:12} → this device ${cap.kv} cap ${want}`,cap.T&&cap.T.kv1===7&&cap.T.kv2===12&&cap.max===want&&await p.evaluate(m=>kitWheelFits(m)&&!kitWheelFits(m+1)&&!kitWheelFits(0),want),cap);
+  let r=await ringInfo();chk(tag,'P1 crowd ≤ cap → vòng người',!!r&&r.mode==='person'&&r.n<=want&&r.tabsShown,r);await shot('P1-person');
+  /* a crowd bigger than the iPad cap: a palace intake of 10 new consorts (the game's own newRival + drawFace, as j27 does), all in the garden, in threes */
+  const n12=await p.evaluate(()=>{kitRing.close(true);for(let i=0;i<10;i++){const v=newRival(0);try{Object.assign(v,drawFace())}catch(e){}rivals.push(v)}try{palFix()}catch(e){}
+   const V=S.visit;const have=new Set(V.people.map(x=>x.ref).filter(Boolean));
    const kh=j95kh(),RP=(S.roster=S.roster||{}).P=S.roster.P||{};/* their day-plan rows put them in the garden too (the place re-reads its people from S.roster), two by two */let lead=null;
-   liveRivals(true).filter(v=>v.alive&&!v.out&&!have.has(v)).slice(0,12).forEach((v,j)=>{RP['v'+v.id]=RP['v'+v.id]||[];RP['v'+v.id][kh]=['vuon',j%2?'visit':'stroll',j%2&&lead?'v'+lead.id:null,j%2?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!(j%2))lead=v;
+   liveRivals(true).filter(v=>v.alive&&!v.out&&!have.has(v)&&v!==S).slice(0,12).forEach((v,j)=>{const l=j%3;RP['v'+v.id]=RP['v'+v.id]||[];RP['v'+v.id][kh]=['vuon',l?'visit':'stroll',l&&lead?'v'+lead.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)lead=v;
     V.people.push(rp(v));S.met=S.met||{};S.met[v.id]=S.met[v.id]||0});
+   /* everyone of rank here stands in groups of four (lead + three by her), so the groups fit the Fold cap too (> 7 groups = no ring, by the rule) */
+   const all=V.people.filter(x=>kitRing.ringable(x)&&x.ref&&x.ref.id!=null);let ld=null;all.forEach((x,j)=>{const id='v'+x.ref.id;RP[id]=RP[id]||[];const l=j%4;RP[id][kh]=['vuon',l?'visit':'stroll',l&&ld?'v'+ld.ref.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)ld=x});
    return V.people.filter(x=>kitRing.ringable(x)).length});
   await w(600);
   const plan=await p.evaluate(()=>kitRing.plan(S.visit.people));
-  chk(tag,'crowd of > 7 people seeded',n12>7,n12);chk(tag,'plan(> 7) = vòng nhóm',plan==='group',plan);
+  chk(tag,`crowd of > ${want} people seeded`,n12>want,n12);chk(tag,'plan(> cap) = vòng nhóm',plan==='group',plan);
   await p.evaluate(()=>kitRing.open({mode:'person'}));await w(2500);
-  r=await ringInfo();chk(tag,'P2 crowd > 7 → vòng nhóm (group mode, «Từng người» hidden, each slot ≤ 7, everyone on it)',!!r&&r.mode==='group'&&!r.tabsShown&&r.maxSlot<=7&&r.n===n12,r);await shot('P2-group');
+  r=await ringInfo();chk(tag,'P2 crowd > cap → vòng nhóm (group mode, «Từng người» hidden, each slot ≤ cap, groups ≤ cap, everyone on it)',!!r&&r.mode==='group'&&!r.tabsShown&&r.maxSlot<=want&&r.slots<=want&&r.n===n12,r);await shot('P2-group');
   /* the «Từng người» switch is refused too */
   await p.evaluate(()=>kitRing.setMode('person'));await w(600);r=await ringInfo();chk(tag,'P2 setMode(person) refused',!!r&&r.mode==='group',r&&r.mode);
   /* P3: a stage figure tap in that crowd (real tap on a #tokens figure) → vòng nhóm */
   await p.evaluate(()=>kitRing.close(true));await w(900);
   const tk=await p.evaluate(()=>{const P=curPeople();const t=[...document.querySelectorAll('#tokens .tok[data-p]')].find(t=>{const p=P[+t.dataset.p];return p&&kitRing.ringable(p)&&t.getBoundingClientRect().width>0});if(!t)return null;const r=t.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.4,+t.dataset.p]});
-  if(tk){await tapXY(tk[0],tk[1]);await w(2500);r=await ringInfo();chk(tag,'P3 stage figure tap in a crowd > 7 → vòng nhóm',!!r&&r.mode==='group',r)}
+  if(tk){await tapXY(tk[0],tk[1]);await w(2500);r=await ringInfo();chk(tag,'P3 stage figure tap in a crowd > cap → vòng nhóm',!!r&&r.mode==='group',r)}
   else{const ok=await p.evaluate(()=>{const P=curPeople();const i=P.findIndex(x=>kitRing.ringable(x));return kitRing.stageRing(i)});await w(2500);r=await ringInfo();chk(tag,'P3 stage ring (no figure drawn: called) in a crowd > 7 → vòng nhóm',ok&&!!r&&r.mode==='group',r)}
   await shot('P3-stage');
+  /* P5 (MAIN rec on audit row 11, BAL.kring.minWheel 3): a stage tap where only 1–2 people of rank stand → no ring (her plain card / the old figure view) */
+  const p5=await p.evaluate(()=>{kitRing.close(true);const V=S.visit,keep=V.people;const two=keep.filter(x=>kitRing.ringable(x)).slice(0,2);V.people=two;let ok=null;
+   try{ok=kitRing.stageRing(0)}finally{V.people=keep}return{min:BAL.kring.minWheel,n:two.length,ring:ok}});
+  chk(tag,'P5 stage tap with 2 people (< minWheel 3) → no ring',p5.min===3&&p5.n===2&&p5.ring===false,p5);await w(600);
   /* P4: a person-picker frame — 9 people → its own face-card list; 4 people → the ring */
   const picker=async n=>{await reset();await p.evaluate(n=>{const L=liveRivals(true).filter(v=>v.alive);window.__kkOut=L.map(v=>[v,v.out]);L.forEach((v,j)=>{if(j>=n)v.out=true});
     try{tab='act';render();Q.length=0;spyPick()}catch(e){window.__spyErr=String(e)}},n);await w(1800);
    const r=await p.evaluate(()=>{const M=document.getElementById('modal');const P=kitRing.modalPeople&&kitRing.modalPeople();const o={faces:P?P.list.length:0,ring:!!kitRing.cur&&!!kitRing.cur.o.modal,ringN:kitRing.cur?kitRing.cur.list.length:0,listShown:!M.hidden&&!M.classList.contains('kring-held'),err:window.__spyErr||''};
     (window.__kkOut||[]).forEach(([v,o])=>{v.out=o});return o});return r};
   let pk=await picker(99);
-  if(pk.faces>7){chk(tag,'P4 spy picker of > 7 people → its face-card list, no ring',!pk.ring&&pk.listShown,pk);await shot('P4-list')}else console.log(tag,'P4 (spy picker has ≤ 7 people here)',JSON.stringify(pk));
-  pk=await picker(4);chk(tag,'P4 spy picker of ≤ 7 people → the ring',pk.ring&&pk.ringN<=7,pk);await shot('P4-ring');
+  if(pk.faces>7){chk(tag,'P4 spy picker of > cap people → its face-card list, no ring',pk.faces>want&&!pk.ring&&pk.listShown,pk);await shot('P4-list')}else console.log(tag,'P4 (spy picker has ≤ 7 people here)',JSON.stringify(pk));
+  pk=await picker(4);chk(tag,'P4 spy picker of ≤ cap people → the ring',pk.ring&&pk.ringN<=want,pk);await shot('P4-ring');
   /* ---- items ---- */
   await reset();
   await p.evaluate(()=>{S.rank=Math.max(S.rank,2);S.bac=900;S.used=0;used=0;const v=liveRivals(true).find(v=>v.alive&&!v.out&&v!==S);window.__qv=v.id;S.met=S.met||{};S.met[v.id]=1;
@@ -64,10 +74,10 @@ const FAIL=[];const chk=(tag,n,ok,d)=>{console.log(`${tag} ${ok?'ok  ':'FAIL'} $
   const gift=async()=>{await reset();await p.evaluate(()=>{kitRingItem.lastN=null;pushDil(mkP("giftpick",{v:window.__qv}),"Tặng quà");showModal();render()});await w(1800);
    return p.evaluate(()=>{const C=kitRingItem.cur;const M=document.getElementById('modal');return{n:kitRingItem.lastN,ring:!!(C&&document.querySelector('.kri .kri-t')),tiles:C?C.items.length:0,locked:C?C.items.filter(x=>x.lock).length:0,
     grid:!M.hidden&&!M.classList.contains('kri-hide')&&!!M.querySelector('.kipw, .opts .opt')}})};
-  let g=await gift();chk(tag,'I1 gift: > 7 giftable → no ring, the kip grid',g.n>7&&!g.ring&&g.grid,g);await shot('I1-gift-grid');
+  let g=await gift();chk(tag,'I1 gift: > cap giftable → no ring, the kip grid',g.n>want&&!g.ring&&g.grid,g);await shot('I1-gift-grid');
   /* keep only 4 giftable pieces: the rest of her chest goes into a store this test puts back afterwards */
   await p.evaluate(()=>{window.__kkInv=S.inv.slice();const keep=[];let n=0;S.inv=S.inv.filter(e=>{if(!e||e.w||e.h||!IT[e.k])return true;if(n<4){n++;return true}return false});render()});
-  g=await gift();chk(tag,'I2 gift: ≤ 7 giftable → the ring of ONLY giftable pieces',g.n>=1&&g.n<=7&&g.ring&&g.tiles===g.n&&g.locked===0,g);await shot('I2-gift-ring');
+  g=await gift();chk(tag,'I2 gift: ≤ cap giftable → the ring of ONLY giftable pieces',g.n>=1&&g.n<=want&&g.ring&&g.tiles===g.n&&g.locked===0,g);await shot('I2-gift-ring');
   await p.evaluate(()=>{S.inv=window.__kkInv;render()});
   await reset();await p.evaluate(()=>{kitShopNvp();render()});await w(1500);
   const sh=await p.evaluate(()=>{const M=document.getElementById('modal');return{ring:!!kitRingItem.cur,shop:!M.hidden&&!!M.querySelector('.kshop, .kinvg, [data-kshk], .opts')}});

@@ -259,7 +259,7 @@ function kriGiftOpen(){const m=Q[0],M=$("modal");if(!m||!M||M.hidden||typeof kip
   /* the same words the drawn card shows: its unmet Cần row first (j63 kr-why), then bạc / lock = «Thiếu bạc» (as the drawn path above) */
   const n=Array.isArray(c.need)&&c.need.find(n=>n&&!n.ok);if(n&&n.t)return n.t;if(k==="bac"||k==="lock")return c.off&&c.off.why||"Thiếu bạc";
   return /^(off|time|none|need)$/.test(k)?"Chưa được":k};
- /* WHEEL ≤ 7 (owner OD 29/11 ~18:20Z «chỉ hiện ra những cái món mình có thể tặng được thôi» + ~20:12Z «cứ 7 món … thì ok»): the ring lists ONLY the pieces she can
+ /* WHEEL CAP (owner OD 29/11 ~18:20Z «chỉ hiện ra những cái món mình có thể tặng được thôi» + ~20:12Z «cứ 7 món … thì ok»): the ring lists ONLY the pieces she can
     give / plant here now (no hold-back); more than BAL.kring.maxWheel of them (or none) → no ring, the old kip grid of the whole chest stays (it shows every piece, locked ones with their why) */
  const L=L0.filter(([c,i])=>S.inv[c.ik]&&!why(c,i));kitRingItem.lastN=L.length;/* (read by the scans) */if(!kitWheelFits(L.length)){KRI_DLG=null;return}kriMH(1);
  kitRingItem.open({key:"gift:"+m.pid,title:(M.querySelector(".kptitle")||{}).textContent||verb,sub:who?`${verb} ${m.pid==="plantpick"?"của":"cho"} ${kriE(who)}`:""/* KK62: «Cài vào rương của <người>» (planting goes INTO her chest), every other verb «… cho <người>»; no name known = no line (never the dialog title) */,bg:kriBg(),
@@ -282,7 +282,7 @@ function kriGiftOpen(){const m=Q[0],M=$("modal");if(!m||!M||M.hidden||typeof kip
 if(typeof kitFxGiftCarry==="function"){const f0=kitFxGiftCarry;kitFxGiftCarry=function(){if(window.__kriAct||kitRingItem.cur)return;return f0.apply(this,arguments)}}
 /* ---- (5)(6) kitShop: buy + sell (Nội vụ phủ, pet shop, every kitShop caller and its wrappers jact / jil / jtq14; co-op data mode untouched) ---- */
 if(typeof kitShop==="function"){const ks0=kitShop;kitShop=function(o){if(!o||window.__kshData||!kriOn())return ks0.apply(this,arguments);
- /* WHEEL ≤ 7: a shop with a «Bán» tab (her whole chest) or more than BAL.kring.maxWheel wares = the old kit shop list; a small buy-only shop keeps the ring */
+ /* WHEEL CAP: a shop with a «Bán» tab (her whole chest) or more than BAL.kring.maxWheel wares = the old kit shop list; a small buy-only shop keeps the ring */
  try{if(o.sell)return ks0.apply(this,arguments);const m0=o.mode;o.mode="buy";const n=kitShopList(o).length;o.mode=m0;if(!kitWheelFits(n))return ks0.apply(this,arguments)}catch(e){return ks0.apply(this,arguments)}
  const key=o.key||"shop";o.q={};o.det=null;o.mode="buy";KSHOP.reg[key]=o;const money=()=>o.money?o.money():S.bac;
  const sub=()=>`Ta có ${money()} bạc`;
@@ -305,7 +305,7 @@ if(typeof kitShop==="function"){const ks0=kitShop;kitShop=function(o){if(!o||win
    cái gì mà ít món thôi … Trong khi cái cũ nó đã ok rồi … chỉ cần liếc mắt mình nhìn thôi là mình thấy rồi»; KK89 review/kk-tutrang-grid). A Tư trang tap = the
    old in-place flow again: the kit inline strip (KIT §70.6 kinlPick: info + Mặc / Đeo / Tháo / Dùng under the grid), the veil block's own strip, the pet card's own
    buttons. The bag / veil / pet ring adapters were removed here; every other ring wiring (gift, shop, toilette, titles, hoa điền …) is unchanged. ---- */
-/* ---- (4) toilette dress «Rương trang phục» + (11) titles «Danh hiệu»: NO ring (WHEEL ≤ 7, owner OD 29/11 ~20:12Z «cứ 7 món người gì đó thì ok» on the KK89 wheel audit,
+/* ---- (4) toilette dress «Rương trang phục» + (11) titles «Danh hiệu»: NO ring (WHEEL CAP, owner OD 29/11 ~20:12Z «cứ 7 món người gì đó thì ok» on the KK89 wheel audit,
    rows 3 + 6: her dress chest and her titles are sets that GROW with play — dozens of pieces, dozens of titles — so they are the old kit grid / list seen at a glance, like Tư trang).
    A chest piece / worn slot tap = the toilette's own inline strip (KIT §70.6, toilAct «Cài / Mặc / Đeo / Tháo»); «Đeo «…»» / «Đổi phần thưởng «…»» = the title's own dhPick panel.
    The toilette ring adapter (kriToilOpen + its wear-row helpers) and the titles ring adapter (kriDhOpen) were removed here; KK89b review/kk-wheel7. ---- */
@@ -313,7 +313,7 @@ if(typeof kitShop==="function"){const ks0=kitShop;kitShop=function(o){if(!o||win
    «Không dán» = its «Không dán»; ✕ leaves the step's buttons as they were ---- */
 if(typeof hdStep==="function"){const h0=hdStep;hdStep=function(ctx){const r=h0.apply(this,arguments);try{if(r&&kriOn()&&ctx&&ctx.box&&ctx.box.querySelector("[data-hdk]"))kriHdOpen(ctx.box)/* dress-fix: the hoa điền picked in the dress picker goes straight to the drag board — no chooser ring (only when the step shows a choice) */}catch(e){console.error("kri hd",e)}return r}}
 function kriHdOpen(box){const btn=k=>box.querySelector(`[data-hdk="${k}"]`);const K82=document.getElementById("kg82");
- /* WHEEL ≤ 7: more owned hoa điền than BAL.kring.maxWheel → the step's own buttons stay (no ring) */if(!kitWheelFits(hdOwned(S).filter(e=>btn(e.k)).length))return null;
+ /* WHEEL CAP: more owned hoa điền than BAL.kring.maxWheel → the step's own buttons stay (no ring) */if(!kitWheelFits(hdOwned(S).filter(e=>btn(e.k)).length))return null;
  /* the toilette overlay steps aside while the ring is open (an act returns "close" → it comes back for the drag board / the next step) */
  const R=kitRingItem.open({onClose:()=>{if(K82)K82.classList.remove("kri-hide")},key:"hd",title:"Hoa điền",sub:"Chọn một hoa điền để dán",bg:kriBg(),
   items:()=>hdOwned(S).filter(e=>btn(e.k)).map(e=>{const I=typeof kipItem==="function"?kipItem(e):{src:kitItemSrc(e.k,""),name:WD_ITEMS[e.k].n,grade:WD_ITEMS[e.k].g|0};return{id:e.k,k:e.k,src:I.src,name:I.name,grade:I.grade,sub:I.kind||"",ref:{e}}}),
@@ -323,7 +323,7 @@ function kriHdOpen(box){const btn=k=>box.querySelector(`[data-hdk="${k}"]`);cons
 /* ---- (14) face (dung mạo, new-game card j86 fpHTML → kitPicker «face»): MAIN ruling 26/11 = the item ring (choosing a look, not a person).
    A tap on a face cell → the ring of the faces (portrait as the tile picture), act «Chọn» = the picker's own fpPick ---- */
 function kriFaceOpen(k0){if(typeof fpItems!=="function"||typeof fpPick!=="function"||typeof kitScene!=="object")return false;const M=$("modal");
- /* WHEEL ≤ 7: a road offering more faces than BAL.kring.maxWheel keeps the card's own face grid */if(!kitWheelFits(fpItems().length))return false;
+ /* WHEEL CAP: a road offering more faces than BAL.kring.maxWheel keeps the card's own face grid */if(!kitWheelFits(fpItems().length))return false;
  const tile=x=>typeof kitItem==="function"?kitItem({src:x.face&&x.face.src,name:x.label||x.k,grade:0,size:"md"}):"";
  const R=kitRingItem.open({key:"face",title:"Dung mạo",sub:"Dung mạo chỉ để nhìn, không đổi tư chất.",bg:kriBg(),
   items:()=>fpItems().map(x=>({id:x.k,k:x.k,src:x.face&&x.face.src,name:x.label||x.k,grade:0,sub:x.k===S.pid?"đang chọn":"",tile:tile(x),
@@ -338,6 +338,6 @@ window.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closes
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§104",title:"kitRingItem · Vòng bảo vật (món đứng trên vòng xoay, món trước sáng, chạm → phóng to trái, nút thả phải, kết quả tại chỗ)",where:"chỉ khi có từ 1 tới BAL.kring.maxWheel món chọn được: tặng quà / dâng / cài đồ (chỉ món tặng được), tiệm nhỏ chỉ mua, hoa điền, dung mạo; nhiều hơn = lưới / danh sách cũ",
  html:()=>`<div class="kitpg-row"><button type="button" class="kbtn alt" data-kriring="1"${typeof S!=="undefined"&&S?"":" disabled"}>Mở vòng bảo vật (mẫu)</button></div>`})}catch(e){}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#kitpage [data-kriring]");if(!b)return;e.stopPropagation();const pg=document.getElementById("kitpage");if(pg)pg.hidden=true;
- const L=(S.inv||[]).map((e2,ix)=>({e:e2,ix})).filter(x=>x.e&&!x.e.h&&IT[x.e.k]).slice(0,BAL.kring.maxWheel);/* the sample follows the WHEEL ≤ 7 rule too */
+ const L=(S.inv||[]).map((e2,ix)=>({e:e2,ix})).filter(x=>x.e&&!x.e.h&&IT[x.e.k]).slice(0,kitWheelMax());/* the sample follows the WHEEL CAP rule too */
  kitRingItem.open({title:"Vòng bảo vật",sub:"mẫu kit §104",items:L.map(x=>{const I=typeof kipItem==="function"?kipItem(x.e):{src:kitItemSrc(x.e.k),name:IT[x.e.k].n,grade:0};return{id:x.ix,src:I.src,name:I.name,grade:I.grade,sub:I.kind||"",ref:{e:x.e}}}),
   acts:it=>[{n:"Xem thử",main:1,fn:()=>({ok:true,title:"Mẫu kit · "+it.name,rows:[{k:"duoc",label:"Được",items:[]},{k:"mat",label:"Mất",items:[]}]})}],onClose:()=>{if(pg)pg.hidden=false}})},true);

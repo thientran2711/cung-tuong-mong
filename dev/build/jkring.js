@@ -26,9 +26,10 @@ const E="cubic-bezier(.2,.75,.25,1)";
 /* §104.1 KRING_MATH — the ONE ring maths of the whole ring kit (vòng người · vòng nhóm · vòng bảo vật): same semantics as MOTION-BUILD's KRI_MATH (jkring-item.js reads
    window.KRING_MATH when present). N > seats: one seat spacing (2π/seats), only the seats around the front show (a scrolling ring of many). */
 const KB=()=>BAL.kring||{};
-/* WHEEL ≤ 7 (owner OD 29/11 ~20:12Z, KK89 audit): the ONE check every ring caller asks before it opens a ring — n choices (already filtered to what she can choose here)
+/* WHEEL CAP (owner OD 29/11 ~20:12Z, KK89 audit): the ONE check every ring caller asks before it opens a ring — n choices (already filtered to what she can choose here)
    fit a wheel when 1 ≤ n ≤ BAL.kring.maxWheel; otherwise the caller keeps its old grid / list (a crowded place: vòng nhóm). Shared by jkring-item.js and the Hậu cung ring. */
-const kitWheelFits=window.kitWheelFits=n=>{const m=KB().maxWheel;return m>0&&n>=1&&n<=m};
+const kitWheelMax=window.kitWheelMax=()=>{const m=KB().maxWheel;return m&&typeof m==="object"?m[kv()]:m};/* owner 20:13Z: the cap of THIS device class (kv1 portrait 7 · kv2 iPad 12) */
+const kitWheelFits=window.kitWheelFits=n=>{const m=kitWheelMax();return m>0&&n>=1&&n<=m};
 const KRING_MATH=window.KRING_MATH=window.KRING_MATH||{get seats(){return KB().seats||12},get decay(){return KB().decay||.93},get stop(){return KB().stop||.0012},get snapMs(){return KB().snapMs||200},get stepMs(){return KB().stepMs||280},
  slot(i,rot,N){let a=((i-rot)%N+N)%N;if(a>N/2)a-=N;const n=Math.max(3,Math.min(N,this.seats)),th=a*2*Math.PI/n,c=Math.cos(th),s=Math.sin(th),k=(1+c)/2;return{a,c,s,k,hide:Math.abs(a)>n/2-.5}},
  /* §104.1 the 3 SIZE TIERS (owner 21:45Z; BAL.kring szL/szM/szS · dimL/dimM/dimS · near): seat distance |a| → {sc, dim, t} (t 0 = L, 1 = M, 2 = S); at rest every slot is exactly one tier */
@@ -77,9 +78,9 @@ function groupsOf(list){const id2=new Map();list.forEach((x,i)=>{const id=rid(x.
  const G=new Map();list.forEach((x,i)=>{const r=f(i);if(!G.has(r))G.set(r,[]);G.get(r).push(x)});
  return [...G.values()].map(m=>{const lead=m.find(x=>x.lead==null)||m[0];const ms=[lead,...m.filter(x=>x!==lead)];
   const line=lead.why||ms.map(x=>x.why).find(Boolean)||(ms.length>1?"Đang chuyện trò":"Đang dạo vườn");return {members:ms,line}})
-  /* WHEEL ≤ 7: one group slot never holds more than BAL.kring.maxWheel people (its plaques = «Đứng nghe» + one «Nói với …» each) — a bigger real group stands as several slots, same line */
-  .flatMap(g=>{const m=KB().maxWheel;if(!(m>0)||g.members.length<=m)return[g];const out=[];for(let k=0;k<g.members.length;k+=m)out.push({members:g.members.slice(k,k+m),line:g.line});return out})}
-/* WHEEL ≤ 7 plan of a crowd (owner OD 29/11 ~20:12Z): ≤ maxWheel people → vòng người; more → vòng nhóm when the groups fit a wheel; else no ring (the place stage / old list stays) */
+  /* WHEEL CAP: one group slot never holds more than BAL.kring.maxWheel people (its plaques = «Đứng nghe» + one «Nói với …» each) — a bigger real group stands as several slots, same line */
+  .flatMap(g=>{const m=kitWheelMax();if(!(m>0)||g.members.length<=m)return[g];const out=[];for(let k=0;k<g.members.length;k+=m)out.push({members:g.members.slice(k,k+m),line:g.line});return out})}
+/* WHEEL CAP plan of a crowd (owner OD 29/11 ~20:12Z): ≤ maxWheel people → vòng người; more → vòng nhóm when the groups fit a wheel; else no ring (the place stage / old list stays) */
 function ringPlan(people){try{const L=(people||[]).filter(ringable).map(p=>({p}));if(kitWheelFits(L.length))return "person";return kitWheelFits(groupsOf(L).length)?"group":null}catch(e){return null}}
 /* who stands in the ring: the people of rank (consorts, Hoàng hậu, Hoàng thượng, Thái hậu, court officers) — never servants beside consorts (owner OD 24/11 ~07:58Z «không muốn là cung nữ và phi tần đứng chung một vòng»), never a chest */
 const KR_KINDS=["rival","hh","emp","th","ty","ksp","lc","man","official"];
@@ -133,7 +134,7 @@ async function open(o){o=o||{};close(true);css();const m=kv();
  if(o.groups){o.people=[];o.gi=[];o.groups.forEach((G,gi)=>(G.people||[]).forEach(p=>{o.people.push(p);o.gi.push(gi)}));o.mode="group";o.acts=o.acts||(()=>[])}
  const ppl=(o.people||(typeof curPeople==="function"?curPeople():[])).map((p,i)=>({p,i:o.idx?o.idx[i]:i,gi:o.gi?o.gi[i]:-1})).filter(x=>x.p&&(o.acts||ringable(x.p)));if(!ppl.length)return null;
  if(!o.acts&&!o.groups){const pl=ringPlan(ppl.map(x=>x.p));if(!pl)return null;if(pl==="group"){o.mode="group";o.noPerson=1}}
- else if(o.acts&&!o.groups&&!kitWheelFits(ppl.length))return null;/* WHEEL ≤ 7: a picker ring of more than maxWheel people never opens (its caller keeps the old list) */
+ else if(o.acts&&!o.groups&&!kitWheelFits(ppl.length))return null;/* WHEEL CAP: a picker ring of more than maxWheel people never opens (its caller keeps the old list) */
  const figs=await Promise.all(ppl.map(x=>loadFig(x.p)));const list=ppl.filter((x,k)=>{x.f=figs[k];return !!x.f});if(!list.length)return null;
  const Sc=kitScene.open({bg:o.bg});const L=Sc.L;L.classList.add("kring");document.body.classList.add("kring-on");L.style.opacity="0";
  const R={Sc,L,list,rot:0,v:0,mode:o.mode||"person",slots:[],sel:-1,busy:0,pk:null,o};CUR=R;
@@ -141,7 +142,7 @@ async function open(o){o=o||{};close(true);css();const m=kv();
  /* top: kit tabs «Từng người · Từng nhóm» + ✕ */
  const tabs=document.createElement("div");tabs.className="pctabs kring-tabs";tabs.innerHTML=[["person","Từng người"],["group","Từng nhóm"]].map(([k,n])=>`<button type="button" class="pct" data-kr="${k}">${n}</button>`).join("");
  tabs.addEventListener("click",e=>{const b=e.target.closest("[data-kr]");if(b&&!R.busy)setMode(R,b.dataset.kr)});L.appendChild(tabs);R.tabs=tabs;
- /* WHEEL ≤ 7: a crowd of more than maxWheel people is vòng nhóm only — no «Từng người» ring of them all */if(o.noPerson)tabs.style.display="none";
+ /* WHEEL CAP: a crowd of more than maxWheel people is vòng nhóm only — no «Từng người» ring of them all */if(o.noPerson)tabs.style.display="none";
  /* a PICKER ring (o.acts: the caller's own choices): its kit title on top; the caller's own tabs (o.tabs = [{label,on,fn}]) replace «Từng người · Từng nhóm» */
  if(o.acts){if(o.tabs&&o.tabs.length){tabs.innerHTML=o.tabs.map((t,k)=>`<button type="button" class="pct${t.on?" on":""}" data-kt="${k}">${esc(t.label)}</button>`).join("");tabs.onclick=e=>{const b=e.target.closest("[data-kt]");if(b&&!R.busy){const t=o.tabs[+b.dataset.kt];close(true);t.fn()}}}else tabs.style.display="none";
   if(o.title){const tt=document.createElement("div");tt.className="kring-tt";tt.innerHTML=`<span class="kptitle">${esc(o.title)}</span>`+(o.sub?`<small>${esc(o.sub)}</small>`:"");L.appendChild(tt);if(o.tabs&&o.tabs.length)tt.style.top="52px"}}
@@ -331,7 +332,7 @@ function modalPeople(){const M=document.getElementById("modal");if(!M||M.hidden)
   let who=b.__kwho||null;if(!who)try{const kan=b.querySelector(".kan"),pp=kitOptPic(typeof kpActName==="function"&&kan?kpActName(kan):txt(kan),b);who=pp&&pp.who}catch(e){}
   if(!who||typeof who!=="object")return null;out.push({b,who})}
  return {M,g,list:out,back:aside[0]||null}}
-function modalRing(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||(CUR&&CUR.o.modal))return;const P=modalPeople();if(!P||!kitWheelFits(P.list.length))return;/* WHEEL ≤ 7: more people → the frame's own face-card list */const M=P.M;
+function modalRing(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||(CUR&&CUR.o.modal))return;const P=modalPeople();if(!P||!kitWheelFits(P.list.length))return;/* WHEEL CAP: more people → the frame's own face-card list */const M=P.M;
  const m=typeof Q!=="undefined"&&Q[0]||{};const title=txt(M.querySelector(".kptitle,h2,h3"))||String(m.title||"").replace(/<[^>]*>/g,"");
  const lead=txt(M.querySelector(".mtx,.mbody>p,p"));const tabs=[...M.querySelectorAll(".pctabs .pct")].map(t=>({label:txt(t),on:t.classList.contains("on"),fn:()=>{M.classList.remove("kring-held");t.click();setTimeout(modalRing,150)}}));
  M.classList.add("kring-held");
@@ -346,7 +347,7 @@ kitRing.modalPeople=modalPeople;kitRing.ringable=ringable;
 /* ---------- §104.2 wiring B REMOVED (KK85, owner 29/11 ~17:50Z on Hậu cung › Phi tần «‹ tên · i/n ›»: «cái danh sách hồi xưa đâu, danh sách hồi xưa xem còn dễ hơn á»):
    every face strip pager() is the old kit LIST again (j15 .pstrip: all faces in one row, tap a face = her card); no strip → ring button. Rings stay for pickers / stage / groups. ---------- */
 /* ---------- §104.2 wiring C: the place stage — a tapped stage figure / rail person opens the ring at that person (any count; the old token pop-up card does not open) ---------- */
-function stageRing(idx){try{const P=typeof curPeople==="function"?curPeople():[];const p=P[idx];if(!p||!ringable(p))return false;const pl=ringPlan(P);if(!pl)return false;/* WHEEL ≤ 7: too many people and groups → the old figure view */
+function stageRing(idx){try{const P=typeof curPeople==="function"?curPeople():[];const p=P[idx];if(!p||!ringable(p))return false;const pl=ringPlan(P);if(!pl||P.filter(ringable).length<(KB().minWheel||0))return false;/* WHEEL CAP: too many people and groups → the old figure view; fewer than BAL.kring.minWheel (1–2) → her plain kit card (the old figure view) */
  open({mode:pl,people:P,at:idx}).then(R=>{if(R&&R.list.length&&pl==="person")setTimeout(()=>{if(CUR===R&&R.sel<0&&front(R)===R.list.findIndex(x=>x.i===idx))focus(R)},700)});return true}catch(e){return false}}
 kitRing.stageRing=stageRing;
 /* the stage figure tap enters jdfv's focus view (dfOpen): with the ring wired, the ring holds her instead (ONE figure view) */
