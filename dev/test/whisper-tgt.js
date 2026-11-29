@@ -55,8 +55,13 @@ for(const v of (VPS||'755x1000,1180x820').split(',')){const [W,H]=v.split('x').m
   S.kids=kids0;clean();
   /* ring look: picker frame through the kit ring */
   window.__kringOff=0;pushFront(mkP('night2',{s:7,ex:'',pick:'tw'}),'Đêm thị tẩm');showModal();await W(3000);R.ring=!!(window.kitRing&&kitRing.cur);ok('ringNightBg',!R.ring||/ev-night2/.test(JSON.stringify(kitRing.cur.o.bg||'')),String(kitRing.cur&&kitRing.cur.o.bg));
+  /* (9) RV-198 §18: the «Chọn» plaque has a real picture (no .kfoc-ph) and, lifted by her tap (kit rule owner 27/11 ~01:35Z: the line shows on lift), its odds word is ON SCREEN */
+  if(R.ring){kitRing.focus();await W(2500);const pb=document.querySelector('.kscn .kpk-b');const ph=pb&&pb.querySelector('.kfoc-ph');const im=pb&&pb.querySelector('img.kfoc-pic');
+   ok('plaquePic',!!pb&&!ph&&!!im&&/act-thi-tham-noi-xau-h/.test(im.src),pb?(im?im.src:'ph'):'no plaque');
+   if(pb){pb.click();await W(1500);const od=pb.querySelector('.kfoc-od .kodm');const r=od&&od.getBoundingClientRect();const cs=od&&getComputedStyle(od);
+    ok('plaqueOddsOnScreen',!!r&&r.width>8&&r.height>6&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&cs.visibility!=='hidden'&&/(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững)/.test(od.textContent),r?JSON.stringify([r.left,r.top,r.width,r.height]):'none')}}
   return R});
- if(OUT){await p.screenshot({path:`${OUT}/ring-${v}.jpg`,type:'jpeg',quality:60});await p.evaluate(()=>window.kitRing&&kitRing.focus());await sleep(2000);await p.screenshot({path:`${OUT}/ring-focus-${v}.jpg`,type:'jpeg',quality:60})}
+ if(OUT){await p.screenshot({path:`${OUT}/ring-lift-${v}.jpg`,type:'jpeg',quality:60})}
  const bad=Object.entries(r).filter(([k,x])=>typeof x==='string'&&x.startsWith('FAIL'));if(errs.length)bad.push(['pageerror',errs.slice(0,3).join(' | ')]);fail+=bad.length;
  console.log(v,JSON.stringify(r),bad.length?'\nBAD '+JSON.stringify(bad):'');await c.close()}
 await b.close();console.log(fail?`FAIL ${fail}`:'ALL PASS');process.exit(fail?1:0)})();
