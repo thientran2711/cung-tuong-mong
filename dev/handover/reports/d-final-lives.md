@@ -21,11 +21,15 @@ Session: session_01964izE8T27iFjvzGRKSTVN, START_CTX ~4 %.
 | NIGHT/HEIR | preg news / term normal / miscarriage / hard keep-mom / hard keep-child / hard die / stillbirth | OK | OK | keep-child iPad: first run STOP «loop 40» on monthly reward chests, rerun alone OK (68 steps, red «Ta biết rồi» warning before death → «Chuyển kiếp») = harness timing |
 | NIGHT/HEIR | preg-reload (save → reload mid pregnancy) | OK | OK | save restored |
 | NIGHT/HEIR | preg-months-play | ring ‹ › «dead» (Mệnh truyện «Hội Phượng · Chuyện bên lề hội», 1 item) | OK (211 steps) | ✕ on screen; not a stopper |
-| NIGHT/HEIR | kids-grow (14 months) / cycle-months | OK (446 / 239 steps) | running | |
+| NIGHT/HEIR | kids-grow (14 months) / cycle-months | OK (446 / 239 steps) | OK (403 / 264 steps) | |
 | GIFT | 20 gift/letter families × all options + follow-ups + save/reload of the open card | 20/20 OK | 20/20 OK | gift-flow-ps 40 cases 0 FAIL (giftin_delay SKIP by harness) |
 | OÁN | 33 intrigue cards × options (EV registry) | PASS, 0 page errors | PASS, 0 page errors | |
 | OÁN | C1 covKill at Sức 3 → «Sắp kiệt sức» first, alive | PASS | PASS | |
-| all | page errors | 0 | 0 | |
+| RANK | selx-banhoa.js (Ban hoa gate, laws 1/4/7/11) | 0 FAIL | — | |
+| all | dead-card.js | PASS | — | |
+| HEIR | dc-borrow-fail.js (lapsed-festival borrow) | A OK · **B FAIL** | A OK · **B FAIL** | = PS1 |
+| HEIR | qnull-net.js | 4/5 FAIL | 4/5 FAIL | = PS1 (net missing) |
+| all | page errors in the life runs | 0 | 0 | |
 ## Play-stoppers
 - **PS1 (STILL LIVE on c73c7c5d) — null card in the notice queue after a lapsed-festival borrow** = the D-PS-heir stopper; its fix review/d-ps-heir-rv c681bed3 (LAND READY 03:45Z) is NOT on the frozen line (kitQClean absent). Repro: `node dev/test/dc-borrow-fail.js http://127.0.0.1:<port>/index.html <shots>` (from review/d-ps-heir-rv) → case B FAIL Fold + iPad: «Mượn trâm đồng mai hoa của Hoàng hậu …» → KẾT QUẢ «đã có người mượn trước», Q=["null"], no dialog, «Chờ tin» greyed for ever. qnull-net.js 8/10 FAIL. Unguarded producers on LIVE: jdc.js:217, jdc.js:232, j95b.js:217, jeitem.js:114. Reported FOR MAIN 198 PLAYSTOP + Foreman D.
 
