@@ -355,3 +355,45 @@ Credit: G1/G2 no-card roads found by B-PLAYSTOP-PUNISH 4rVLdsuN.
 
 SSK: review/row12-leave-r5 ec4ae03285d9b59da7123062d8578ff09084e76f · base review/row12-leave-r4 d183b4af + LIVE dfb37c08 · gates as above (after the order from Foreman B c7: no more LIVE re-merge; BIG rv merges newest LIVE)
 Handover: none needed (row done; context well under the roll mark). Worktree /home/user/wt/r12r5 removed after SSK.
+
+## REVIEW r5 (B-ROW12 r5 BIG RV, session_01N1tNP3fABQxamYKzG6FC4c, opus, FRESH; START_CTX ~8 %) — 11/29/2026
+PRIORITY #1 CHECK ('tuẫn táng'): OD 0 | ledger 0 | claims 8 | main 15 | review/* 0 | archive 0 (TUANTANG-WARN jttw.js on LIVE reused; no second warning system).
+KIT CHECK: no UI change in r5; the warning is the LIVE «Lời đồn hậu sự» PEND card (card-flip kit options, ✓ corner, odds bar + word). No new part.
+Ancestry: review/row12-leave-r5 ec4ae032 ⊃ dfb37c08; LIVE moved three times during the review (31eb85de → 9732569c → c73c7c5d). Merged each on **review/row12-leave-r5-rv** (2-parent merges, no rebase): 31eb85de (assemble.py conflict = module list union: main's jfamg/jdlgsd/jdlgs/jctn + jaccw.js LAST, 503 modules), 9732569c and c73c7c5d (built files only). Built files rebuilt each time, assets.json = LIVE. CHANGE.txt = LIVE's line (lander writes the unit line).
+
+**VERDICT: PASS — review/row12-leave-r5-rv ec8f5710cc6a2870a82cb5c897e29a0d294dfedd** (= fixer ec4ae032 + LIVE c73c7c5d + 1 reviewer test fix).
+
+### Reviewer fix (test only, LAW 11 family)
+- accw-scan F FAILed 1 on the LIVE 31eb85de merge: new jfamg.js:41 `ilGone(p,e,ok?"home":"conf")` (D-FAMILY-GIFT). Read: fgGo is the sender's own act (her tap «Gửi quà về nhà»; her card row says «hỏng: Kính sự phòng giữ ở cửa cung (đồ về kho Nội vụ phủ)»; NPCs' own monthly gift) — same class as wkSell. Added to TAKE_OK with that reason → accw-scan PASS (takes 12/12 reasoned).
+
+### Extra checks of the brief
+1. **Tuẫn táng only after a visible card — forced probe (own script, real page; rolls forced to the worst):**
+| case | LIVE c73c7c5d/31eb85de | branch |
+|---|---|---|
+| G1 Đức 200 → ttwRisk o 88–95 ≥ warnO 83, ttwMonth fires NO card, day roll fails | dead: «ban lụa trắng, ép ngươi tuẫn táng» | spared: «Xuất gia làm ni cô» |
+| G2 path A, risk born the death month (no card yet) | dead: lụa trắng | spared: Xuất gia |
+| G2 path B, childless favourite, first-risk month | «Tuẫn táng theo tiên đế» | spared: Xuất gia |
+| WARNED A: card shown the month before, roll fails | lụa trắng | lụa trắng (punishment still possible after the warning) |
+| WARNED B | Tuẫn táng | Tuẫn táng |
+Fold 755x1000@2 + iPad 1180x820@2 REAL taps (looked at 3×, not uploaded; /home/user/wt/rv12-out/shots): «Lời đồn hậu sự» card (sign line, threat, «cơ được tha: Mong manh», 4 kit cards Có cơ / Tùy duyên / Tùy duyên / Vững with Tốn rows) → tap Nhẹ «Năng sang thỉnh an» flips the card (Tốn Sức 8 · Thành …) → tap ✓ → road taken (Fold success pz 6, iPad fail n 1, both recorded in S.ttw) → day: «Ba thước lụa trắng» ending (warned); fresh life with no card → «Thanh đăng cổ Phật / Xuất gia» ending. No overflow, 0 page errors.
+2. **Spared-by-default (judgement): not an exploit beyond row 12 law.** The card comes at once on the first risk month (cd from −999), is must:1 (the event gate never drops it) and repeats every cd.sign 3 / cd.quiet 12 months while the risk lasts; ttwWarned keeps a 13-month window, so a lasting risk is always "warned". No-card cases left: (a) her chance ≥ warnO 83 (= the top band «Rất vững»): the residual ≤ 17 % death goes to 0 — a small, intended buff (no sign shown → no punishment, OD L2531); she cannot push herself into it cheaply (needs high Đức / tie); (b) risk born in the death month — rare; (c) co-op / servant / cards off — tuẫn táng already off or muted there. Note (advisory, not a fault): the card's odds word is the live estimate; on the day Đức changes in the month can move the band (probe: card 88, day «Khó lường») — existing LIVE behaviour.
+3. **accw-scan template regex re-sweep:** SB template-aware body (BX 400, DX 400, OX 900) on the merged tree: die() 28 (11 punishment words → 11 reasoned / in a core), endings over(…,false) 2/2 reasoned, takes 12/12 (after the jfamg reason above), direct writes 49/49, split 17/17, guard «tuẫn táng only after ttwWarned» PASS. Own grep of every «tuẫn táng / lụa trắng / theo hầu nơi Hoàng lăng» site: j3 path A + jmort path B (both ttwWarned + awOk), j99succ (her act on foes), jreignend (text swap), j32/jend/j8 (labels) — nothing else ends her.
+4. **accw-fuzz 300 buổi × 12 consort + 4 servant:** 16/16 PASS (31eb85de merge, 1084 s) · MUTATE=1 FAIL 4 · determinism: ONLY=consort:9,consort:11,servant:3 rerun → identical result lines (seed 9 differs only by the ONLY-mode ttw print). Final sha: see test table.
+5. **Odds words / VANPHONG:** r5 adds no player-visible text; the spared outcome reuses existing endings; the card is LIVE text (odds in the 7 words, no %).
+6. **kk82-kem-either:** RUN (fixture y05-ncBtuc-035.json from the handover branch, --dev fold,ipad): ALL OK.
+7. **«Xuất gia at Emperor death = life fate, not punishment → park»: agree.** jmort mortFate's ni cô / về quê / Thái phi is the «lệ cũ» end of her reign for a childless low-rank consort (OD 11/26 ~21:30Z), not a sentence for a fault, so OD L2531 (warning before a punishment) does not cover it; r5 makes it the spared outcome. A forewarning card for it = new feature → parking lot (law 18), not this row.
+
+### Tests (this box, ONE browser process at a time)
+| test | result |
+|---|---|
+| accw-scan · one-core-guard | PASS · PASS (each merge) |
+| accw.test.js | 85/85 ×3 (31eb85de) · 85/85 ×3 (c73c7c5d) · LIVE 2/9 FAIL |
+| tuantang-warn.js | 47/47 on the final sha ×2; 13 runs in all: 3 runs 46/47 on an old random-world line («quiet cadence» / «mirror A»), LIVE shows the same flake (1/5 «quiet») → not r5; the 3 r5 lines PASS every run, LIVE FAILs them 5/5 |
+| tuantang-warn-r2.js | 38/38 on c73c7c5d (the jcover line now fixed by LIVE d-ps-oan); 37/38 on 31eb85de (that known line) |
+| punish-tier Fold + iPad · punish-wit · charge-followups · charge-trinh-punish · charge-smoke · charge-taps · dup-piece-scan | ALL PASS |
+| leave-palace.test | 135/135 |
+| oldsave-r1 | 16/16 (31eb85de) · final: 16/16 (c73c7c5d) |
+| q-softlock | PASS (31eb85de, 9732569c, c73c7c5d) |
+| kk82-kem-either fold,ipad | ALL OK |
+| accw-fuzz final sha | ec8f5710 (LIVE c73c7c5d): **16/16 PASS**, 0 page errors |
+| quickcheck ALONE --runs 5 | 3fb2c070 (LIVE 31eb85de): perf PASS 662 s · open 2038 ms · old save ok · render 241/282 · tab 500/518 · buổi 1453/1604 · tasks>200ms 28/25; core gate G4 60 mk-layer-scan FAILed only because this reviewer's sparse worktree left out dev/art/mkfit — rerun with dev/art present: 16656 pictures, 0 bad (noise-day = advisory). Final sha: ec8f5710 (LIVE c73c7c5d, full dev/art): **QUICKCHECK PASS**, core gates PASS, 732 s · open 2190 ms · old save ok · render 252/248 · tab 484/484 · buổi 1437/1442 · tasks>200ms 26/24 (new/live) |
