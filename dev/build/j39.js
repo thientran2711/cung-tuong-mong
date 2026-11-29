@@ -1,6 +1,7 @@
 /* lag-play (owner 16/11 15:05Z): ONE coalesced late render for every "a picture arrived, redraw" case (portraits, kid portraits, unknown
    silhouettes, por fallbacks). Each used to run its own full render() — a whole-game redraw per picture (~0.5 s on a slow phone). */
-function kitRenderSoon(ms){clearTimeout(kitRenderSoon.t);kitRenderSoon.t=setTimeout(()=>{try{if(typeof S!=="undefined"&&S)render()}catch(e){}},ms==null?250:ms)}
+/* review/scroll-keep: a picture landing never redraws while she is touching / scrolling (skBusy, j6): it waits for a still moment */
+function kitRenderSoon(ms){clearTimeout(kitRenderSoon.t);const go=()=>{try{if(typeof skBusy==="function"&&skBusy()){kitRenderSoon.t=setTimeout(go,400);return}if(typeof S!=="undefined"&&S)render()}catch(e){}};kitRenderSoon.t=setTimeout(go,ms==null?250:ms)}
 window.kitRenderSoon=kitRenderSoon;
 
 /* ================= FIGURES v2: every manifest merged; one identity per person for life, never reused in a game ================= */
@@ -63,10 +64,15 @@ function figGC(){try{if(!S||(window.COOPW&&COOPW.on&&COOPW.seat==="b"))return 0;
 figFor=function(p,kind){try{if(!FIGS.length||!p||!S)return"";const who=figWho(p);if(!who)return"";const k=figPick(who);if(!k)return"";const r=k.split(":")[0];const L=(FIGIX[r]||{})[k];if(!L||!L.length)return"";
  const f=figBest(L,figTierOf(who),figAgeOf(who));if(!f)return"";if(kind==="por")return figPath(f.por);return figPath(f.file||f.src)}catch(e){return""}};
 /* round portraits: the identity's por-*.webp once it has loaded; the old face until then (or if it fails) */
-const PORK={},PORKT={};
+const PORK={},PORKT={},PORFB={};
+/* review/scroll-keep (a): a portrait that lands swaps into the <img>s now showing its stand-in face, in place — no full render. Only when that
+   stand-in belongs to this one portrait (PORFB: stand-in → the portraits that fell back to it); a shared stand-in, or none, → the old idle render */
+function porLand(src){let n=0;try{for(const fb in PORFB){const s=PORFB[fb];if(!s.has(src))continue;if(s.size!==1){n=-1;break}const u=IMG_U(fb);
+  document.querySelectorAll("img").forEach(im=>{const a=im.getAttribute("src");if(a&&(a===fb||IMG_U(a)===u)){im.src=src;n++}})}}catch(e){n=-1}if(n<0)kitRenderSoon(250);return n}
 function porOf(who,fb){try{if(!who||!FIGS.length)return fb;const src=figFor(who===S?S:who===S.emp?{kind:"emp"}:who===S.thO?{kind:"th"}:{ref:who},"por");if(!src)return fb;
  if(PORK[src]===1)return src;if(PORK[src]===0&&Date.now()-(PORKT[src]||0)>60000)PORK[src]=null;/* review/fig-never-grey: a failed portrait is asked again a minute later, never given up for the whole session */
- if(PORK[src]==null){PORK[src]=2;const im=new Image();im.onload=()=>{PORK[src]=1;kitRenderSoon(250)};im.onerror=()=>{PORK[src]=0;PORKT[src]=Date.now()};im.src=src}return fb}catch(e){return fb}}
+ if(fb&&typeof fb==="string"){(PORFB[fb]||(PORFB[fb]=new Set())).add(src)}
+ if(PORK[src]==null){PORK[src]=2;const im=new Image();im.onload=()=>{PORK[src]=1;porLand(src)};im.onerror=()=>{PORK[src]=0;PORKT[src]=Date.now()};im.src=src}return fb}catch(e){return fb}}
 (function(){const W=(name,get)=>{const f0=window[name];if(typeof f0!=="function")return;window[name]=function(){const r=f0.apply(this,arguments);try{const who=get.apply(this,arguments);if(r&&typeof r==="object"&&who)r.src=porOf(who,r.src);else if(typeof r==="string"&&who)return porOf(who,r)}catch(e){}return r}};
  W("pv",v=>v);W("pMe",()=>S);W("pEmp",()=>S.emp);W("pTH",()=>{S.thO=S.thO||{};return S.thO});W("pDoc",()=>S.court&&S.court.ty);W("pServ0",s=>s);W("maidSrc",m=>m);W("courtSrc",(k,c)=>c);W("pMan",m=>m)})();
 /* place screens: every person present stands full-body when art exists (servants, physician and eunuchs too) */

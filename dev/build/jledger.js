@@ -182,3 +182,23 @@ const et0=endTurn;endTurn=function(){try{if((ldOn()||ldHas())&&!(typeof Q!=="und
 /* ---------- 4. the float conception roll ---------- */
 const cc0=conceiveCh;conceiveCh=function(p){const c=cc0.apply(this,arguments);try{if((ldOn()||window.__ldNt)&&c>0)return c*(N().concF==null?1:N().concF)}catch(e){}return c};
 })();
+/* conc-up (owner 29/11): WHY her conception chance is what it is — data only (no UI of its own; a kit part may show it later, KIT_REQUESTS).
+   Each factor read from the same BAL keys the wrappers read: raw (j8 conceiveRaw, BAL.conceive) × conc (BAL.conc) × emp (the Emperor's
+   S.emp.fert, j24) × cyc (BAL.cyc.fert[phase], jcycle) × night (BAL.nt.concF while the ledger runs); final = conceiveCh(p), the one true roll
+   (it also carries jdh «Dễ có thai», jmort barren, j35 ở cữ, BAL.ps.npcConc). */
+function conceiveWhy(p){p=p||S;const o={raw:0,conc:BAL.conc,emp:1,cyc:1,phase:null,night:1,final:0};try{o.raw=conceiveRaw(p)}catch(e){}
+ try{o.emp=(S&&S.emp&&S.emp.fert)||1}catch(e){}try{o.phase=typeof cyPhase==="function"?cyPhase(p):null;const F=(BAL.cyc&&BAL.cyc.fert)||{};if(o.phase&&F[o.phase]!=null)o.cyc=F[o.phase]}catch(e){}
+ try{const nt=BAL.nt||{};if((typeof window.ldOn==="function"&&window.ldOn())||window.__ldNt)o.night=nt.concF==null?1:nt.concF}catch(e){}try{o.final=conceiveCh(p)}catch(e){}return o}
+window.conceiveWhy=conceiveWhy;
+/* conc-up2 (MAIN 202 rec, owner 29/11): the «Có thai» row reads the chance over BAL.conceive.seasonTu tuần (a year: MAIN asked a season, but ≈ 5 nights a season read «Mong manh» for all) at her own recent
+   night rate (nightLog over the last BAL.conceive.rateTu tuần; too short a life → BAL.conceive.seasonN0 nights), on the 7 odds words
+   (word / BAL.odds.cut). The per-night roll is unchanged (conceiveWhy keeps it for the «why» breakdown). Two-way: any p (her or an NPC). */
+function seasonNights(p){p=p||S;const K=BAL.conceive;try{const w=wk(),win=Math.min(K.rateTu,w+1);if(win<K.seasonTu)return K.seasonN0;
+  const n=(p.nightLog||[]).filter(x=>w-x>=0&&w-x<win).length;return n*K.seasonTu/win}catch(e){return K.seasonN0}}
+function seasonConcCh(p){p=p||S;const W=conceiveWhy(p);let c=W.final||0;if(c<=0)return 0;
+  try{const F=(BAL.cyc&&BAL.cyc.fert)||{};if(W.phase&&W.cyc>0){const ks=Object.keys(F);const m=ks.reduce((a,k)=>a+F[k],0)/ks.length;c=c/W.cyc*m}}catch(e){}
+  const n=seasonNights(p);return 100*(1-Math.pow(1-Math.min(c,100)/100,n))}
+/* conc-up2b (RV-198 law 9 FAIL): a STANDING chance, not an act roll → the side-chance scale chanceLvl (Rất thấp/Thấp/Vừa/Cao/Rất cao; owner OD:L221,
+   KIT §odds meter: the 7-step ladder is the act's own odds only). Was word() → bare ladder word «Mong manh» outside the kit chip (kit-std-scan X06). */
+function seasonConcW(p){return chanceLvl(seasonConcCh(p))}
+window.seasonConcCh=seasonConcCh;window.seasonConcW=seasonConcW;

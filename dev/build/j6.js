@@ -7,9 +7,9 @@ function ic(n,s){if(!n)return "";s=s||16;return `<img class="ic" src="img/${n}.w
 function chip(t,cls){return `<span class="chip ${cls||""}">${t}</span>`}
 /* warns when an act would drop Đức under the Hoàng hậu bar (40) */
 function ducWarn(c){const t=ducWarnTxt(c);return t?`<span class="fx r"><b>${t}</b></span>`:""}
-function render(){if(!S)return;renderHUD();renderStage();renderPanel();$("next").disabled=S.dead||Q.length>0||!!S.mg;$("next").textContent=(S.buoi||0)>=B4L?"Sang ngày mới":"Sang buổi";if(!S.dead&&!Q.length&&!S.mg&&used>=BAL.time.khac&&!advLock){advLock=true;setTimeout(()=>{advLock=false;if(used>=BAL.time.khac&&!Q.length&&!S.dead)nextBuoi()},350)}
+function render(){if(!S)return;const skS=skSnap();renderHUD();renderStage();renderPanel();$("next").disabled=S.dead||Q.length>0||!!S.mg;$("next").textContent=(S.buoi||0)>=B4L?"Sang ngày mới":"Sang buổi";if(!S.dead&&!Q.length&&!S.mg&&used>=BAL.time.khac&&!advLock){advLock=true;setTimeout(()=>{advLock=false;if(used>=BAL.time.khac&&!Q.length&&!S.dead)nextBuoi()},350)}
  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
- if(Q.length&&$("modal").hidden)showModal();save()}
+ if(Q.length&&$("modal").hidden)showModal();skKeep(skS);save()}
 /* the text a HUD cell shows for a value (one hook for every writer of the cell: renderHUD, hudTween j11, k3Hud jk3); jkh makes Sức read "N/M" */
 function hudFmt(k,v){return v}
 function renderHUD(){if(typeof renderHud2==="function")renderHud2();$("me-n").textContent=S.name;$("me-r").innerHTML=ic(RIMG[S.rank],14)+rkName(S);$("me-d").textContent=`T${S.month}/${S.year} · ${TUAN[S.tuan]} · ${BUOI[S.buoi||0]} · ${S.wx?S.wx.n:""} ${"●".repeat(Math.max(0,BAL.time.khac-used))}${"○".repeat(Math.min(BAL.time.khac,used))}`;
@@ -34,7 +34,7 @@ function rvButtons(v,i){const dis=!can(2)||!v.alive||v.out||S.dead;const b=(k,ex
 const KIT_TABMODE=["maptab","cardtab"];
 function renderPanel(){try{const gm=document.querySelector(".game");if(gm)gm.classList.remove(...KIT_TABMODE);renderPanel0()}catch(e){console.error(e);const el=$("panel");el.innerHTML=`<p class="past">Mục này đang lỗi, ngươi chọn mục khác.</p>`}}
 function renderPanel0(){const el=$("panel");let h="";faceInit();const gm=document.querySelector(".game");if(gm)gm.classList.toggle("cardtab",["rv","kid","staff","court","men"].includes(tab));
- if(tab==="act"){const pr=S.preg?`${S.hidden?"Đang giấu thai":"Mang thai"} tháng ${S.preg}${S.preg<=3||S.preg>=7?" · tháng hiểm":""}`:`Có thai mỗi lần thị tẩm: <b>${chanceLvl(conceiveCh())}</b>`;
+ if(tab==="act"){const pr=S.preg?`${S.hidden?"Đang giấu thai":"Mang thai"} tháng ${S.preg}${S.preg<=3||S.preg>=7?" · tháng hiểm":""}`:`Có thai trong năm: <b>${seasonConcW()}</b>`;
    h=`<div class="cards">${deck.map(cardH).join("")}</div>`}
  if(tab==="go")h=mapHTML();
  if(tab==="rv")h=rvTabHTML();
@@ -54,8 +54,46 @@ function renderPanel0(){const el=$("panel");let h="";faceInit();const gm=documen
    and the card fixes after it (kitFix, kaNorm) changed the panel again, so the next read laid it all out a second time. Inside a render the
    scroll is set once when the outermost render returns (jlag2 renderAfter, same task, before the frame); outside a render, at once.
    Every panel renderer (j6, j42, j72, jhc, jht, jkc) uses this one helper. */
-function panelScrollKeep(el,keep,rk,lk){const f=()=>{if(!el.isConnected)return;el.scrollTop=keep;if(rk!=null){const r2=el.querySelector(".pcr");if(r2)r2.scrollTop=rk}if(lk!=null){const l2=el.querySelector(".pcl");if(l2)l2.scrollTop=lk}};
+function panelScrollKeep(el,keep,rk,lk){const t0=Date.now();const f=()=>{if(!el.isConnected)return;skHold(el,keep,null,t0);if(rk!=null){const r2=el.querySelector(".pcr");if(r2)skHold(r2,rk,null,t0)}if(lk!=null){const l2=el.querySelector(".pcl");if(l2)skHold(l2,lk,null,t0)}};
  (window.renderAfter||((k,g)=>g()))("pscroll",f)}
+/* review/scroll-keep (owner 29/11 18:12Z, iPad: «Bên tab hành sự tôi đang kéo xuống xem mấy nút ở dưới thì cứ bị giựt ngược lên hàng đầu lại»).
+   ROOT (dev/test/scroll-keep-probe.js): panelScrollKeep set the kept scrollTop ONCE at the end of the render, but the renderPanel wrappers after
+   renderPanel0 (k3CatTabs hides the off-category cards, kitPane re-adds .kpane / its bar) leave #panel SHORT for a moment, so the scroll was clamped
+   (bottom 684 → 0 on a short deck = «lên hàng đầu»; ~600 px up on a long one) and stayed there when the cards grew back. Every full render() did it,
+   and on a slow line the portraits landing one by one (j39 PORK / j73 KPORK → kitRenderSoon) made renders while she was scrolling.
+   FIX (LAW 11, the whole family): (1) skHold — a kept scroll is set again in the next frames (rAF ×2, 150 / 400 / 800 / 1500 ms) while the content
+   grows back; it stops at once when she touches / wheels / presses a key after the capture, or when other code moved it on purpose (a tab reset,
+   scrollIntoView, a jump to the newest log line: explicit writes are stamped, see SKD below). (2) skSnap / skKeep — render() keeps EVERY scroller she has scrolled (any
+   element that fired a scroll event: the panel, .pcr / .pcl, card lists, hands, person lists, logs, chip rows, the dialog body #mb, stage strips),
+   found again by its path under the nearest id; panel scrollers only while tab + page are the same, dialog scrollers only while the same dialog
+   (Q[0]) is open. (3) skBusy — picture landings (kitRenderSoon) wait until she has not touched / scrolled for a moment (j39). */
+const SKP={t:0,s:0,own:0,set:new Set()};
+["touchstart","touchmove","wheel","pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{SKP.t=Date.now()},{capture:true,passive:true}));
+addEventListener("scroll",e=>{const el=e.target;if(el&&el.nodeType===1)SKP.set.add(el);if(Date.now()-SKP.own>120)SKP.s=Date.now()},{capture:true,passive:true});
+function skBusy(){const n=Date.now();return n-SKP.t<1500||n-SKP.s<700}
+window.skBusy=skBusy;
+function skSig(e){return e.tagName+"."+(e.classList[0]||"")}
+function skPath(el){const P=[];let e=el;while(e&&!e.id){const p=e.parentElement;if(!p||p===document.body||p===document.documentElement)return null;const g=skSig(e);let i=0;for(const c of p.children){if(c===e)break;if(skSig(c)===g)i++}P.unshift([g,i]);e=p}return e&&e.id?{id:e.id,P}:null}
+function skFind(k){let e=document.getElementById(k.id);for(const [g,i] of k.P){if(!e)return null;let n=0,f=null;for(const c of e.children){if(skSig(c)===g){if(n===i){f=c;break}n++}}e=f}return e}
+/* who else moves a scroller: every explicit scrollTop / scrollLeft write and scrollTo / scrollBy / scrollIntoView call is stamped (the keeper's own
+   writes go through the raw setter, unstamped), so a hold tells a clamp (content short for a moment) from a move on purpose and never fights it */
+const SKD=Object.getOwnPropertyDescriptor(Element.prototype,"scrollTop"),SKL=Object.getOwnPropertyDescriptor(Element.prototype,"scrollLeft");
+try{Object.defineProperty(Element.prototype,"scrollTop",{get:SKD.get,set(v){this.__skSet=Date.now();SKD.set.call(this,v)},configurable:true,enumerable:SKD.enumerable});
+ Object.defineProperty(Element.prototype,"scrollLeft",{get:SKL.get,set(v){this.__skSet=Date.now();SKL.set.call(this,v)},configurable:true,enumerable:SKL.enumerable});
+ ["scrollTo","scroll","scrollBy"].forEach(m=>{const f=Element.prototype[m];if(f)Element.prototype[m]=function(){this.__skSet=Date.now();return f.apply(this,arguments)}});
+ const fi=Element.prototype.scrollIntoView;if(fi)Element.prototype.scrollIntoView=function(){SKP.into=Date.now();return fi.apply(this,arguments)}}catch(e){}
+function skHold(el,top,left,t0,k){let done=false;const ap=()=>{if(!el.isConnected&&k){const e2=skFind(k);if(e2)el=e2}/* a row redrawn again after the render (k3CatTabs / kitPane in the next frame): found again by its path */
+  if(done||!el.isConnected||SKP.t>t0||(el.__skSet||0)>t0||(SKP.into||0)>t0){done=true;return}
+  const mt=el.scrollHeight-el.clientHeight,ml=el.scrollWidth-el.clientWidth;SKP.own=Date.now();
+  if(top!=null&&Math.abs(el.scrollTop-Math.min(top,Math.max(0,mt)))>1)SKD.set.call(el,top);if(left!=null&&Math.abs(el.scrollLeft-Math.min(left,Math.max(0,ml)))>1)SKL.set.call(el,left)};
+ ap();requestAnimationFrame(()=>{ap();requestAnimationFrame(ap)});[150,400,800,1500].forEach(ms=>setTimeout(ap,ms))}
+function skScope(el){if(el.closest("#modal"))return"m";if(el.closest("#panel"))return"p";return"o"}
+function skSnap(){const L=[];try{const q0=typeof Q!=="undefined"?Q[0]:null,pk=typeof tab!=="undefined"?tab+"|"+(typeof PG!=="undefined"?PG[tab]:""):"";
+ for(const el of SKP.set){if(!el.isConnected){SKP.set.delete(el);continue}const top=el.scrollTop,left=el.scrollLeft;if(!top&&!left)continue;const k=skPath(el);if(!k)continue;L.push({el,k,top,left,sc:skScope(el)})}
+ return {L,q0,pk,t0:Date.now()}}catch(e){return{L:[]}}}
+function skKeep(sn){if(!sn||!sn.L||!sn.L.length)return;const f=()=>{try{const q0=typeof Q!=="undefined"?Q[0]:null,pk=typeof tab!=="undefined"?tab+"|"+(typeof PG!=="undefined"?PG[tab]:""):"";
+ for(const x of sn.L){if(x.sc==="p"&&pk!==sn.pk)continue;if(x.sc==="m"&&q0!==sn.q0)continue;const el=x.el.isConnected?x.el:skFind(x.k);if(!el)continue;skHold(el,x.top,x.left,sn.t0,x.k)}}catch(e){}};
+ (window.renderAfter||((k,g)=>g()))("skeep",f)}
 function showSelf(){Q.unshift({t:S.name,cls:"pcm",h:selfCardHTML()});showModal()}
 function showEmp(){Q.unshift({t:empNm(),cls:"pcm",h:empCardHTML()});showModal()}
 
