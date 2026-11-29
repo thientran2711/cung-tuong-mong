@@ -173,15 +173,18 @@ function kitOptPic(title,b){const t=kitOptPlain(title);const tryKey=(k,how)=>{if
 /* KK36 (MAIN 151 look «Thì thầm nói xấu … ???», law 11 = every card / option picture): a picture that would be the grey stand-in (a stranger's kit
    silhouette) becomes the PAINTED veiled portrait (kitVeilPor) — until that art is on the CDN, the option's own act picture, else the shared stand-in.
    The face flag / who stay (person pickers are still recognised). */
-{const kop0=kitOptPic;kitOptPic=function(title,b){const r=kop0.apply(this,arguments);try{if(r&&r.src&&KIT_GREYSRC.test(r.src)){const v=kitVeilPor(r.src);if(v)return Object.assign({},r,{src:v,veil:true});
+/* KK86: the swap is ONE function (kitOptNoGrey) — also used by kpOptArt when the kit avatar it would draw (mdH masks a stranger) is the grey stand-in */
+function kitOptNoGrey(r,title,b,grey){try{if(r&&(grey||r.src&&KIT_GREYSRC.test(r.src))){const v=kitVeilPor(grey||r.src);if(v)return Object.assign({},r,{src:v,veil:true});
   /* an option that IS the person (a person picker card: kgp / kgt) keeps her kit stand-in until the veiled art lands — its picture is her, not an act */
   try{const m=typeof Q!=="undefined"&&Q[0],o=b&&b.dataset&&b.dataset.m!=null&&m&&m.opts&&m.opts[+b.dataset.m];if(o&&(o.kgp||o.kgt))return r}catch(e){}
   const t=kitOptPlain(title);const k=typeof kitActKey==="function"&&t?kitActKey(t):"";const s=k&&k!=="-"?`img/act-${k}.webp`:"";if(s&&kitOptOnCdn(s))return Object.assign({},r,{src:s,key:k,greyOff:true});
-  if(typeof KIT_PH!=="undefined"){const tone=typeof kitPhTone==="function"?kitPhTone(t):"light";return Object.assign({},r,{src:KIT_PH.act[tone],key:"",greyOff:true,tone})}}}catch(e){}return r};try{window.kitOptPic=kitOptPic}catch(e){}}
+  if(typeof KIT_PH!=="undefined"){const tone=typeof kitPhTone==="function"?kitPhTone(t):"light";return Object.assign({},r,{src:KIT_PH.act[tone],key:"",greyOff:true,tone})}}}catch(e){}return r}
+{const kop0=kitOptPic;kitOptPic=function(title,b){return kitOptNoGrey(kop0.apply(this,arguments),title,b)};try{window.kitOptPic=kitOptPic;window.kitOptNoGrey=kitOptNoGrey}catch(e){}}
 /* KK36 (MAIN 151 look: «Thì thầm nói xấu … ???» hand card = grey silhouette): the grey stand-in (KIT §59.1 img/kit/unknown[-fig]-f|m|k) is NEVER a
    card / stage picture. An unknown person's card shows the PAINTED veiled portrait (KIT_VEILPOR, art slot for Foreman C — ART REQUEST K-VEIL-POR) once it
    is on the CDN; until then the card falls back to its own act picture / the shared stand-in like any card without a person. */
 const KIT_GREYSRC=/img\/kit\/unknown(-fig)?-([fmk])\.webp/;const KIT_VEILPOR={f:"img/kit/veil-por-f.webp",m:"img/kit/veil-por-m.webp",k:"img/kit/veil-por-k.webp"};
+function kitOptChipGrey(c){try{return [...c.querySelectorAll("img")].some(i=>KIT_GREYSRC.test(i.getAttribute("src")||""))}catch(e){return false}}
 function kitVeilPor(src){try{const g=KIT_GREYSRC.exec(String(src||""));if(!g)return src;const v=KIT_VEILPOR[g[2]];const has=typeof KIT_CDNHAVE!=="undefined"&&KIT_CDNHAVE&&KIT_CDNHAVE.has(v);return has?v:""}catch(e){return""}}
 try{window.KIT_GREYSRC=KIT_GREYSRC;window.KIT_VEILPOR=KIT_VEILPOR;window.kitVeilPor=kitVeilPor}catch(e){}
 function kitOptLead(t){try{const C=[];const m=typeof Q!=="undefined"&&Q[0];
@@ -229,9 +232,10 @@ function kpOptArt(b){if(!b||b.classList.contains("kcard"))return;if(b.dataset.ko
  let cat="";try{cat=typeof kitActCat==="function"?kitActCat(name):""}catch(e){}const col=(typeof KIT_CAT!=="undefined"&&KIT_CAT[cat]||[])[1]||"";
  let body=b.querySelector(":scope > .kabody");if(!body){body=document.createElement("span");body.className="kabody";[...b.childNodes].forEach(n=>{if(!(n.nodeType===1&&n.classList.contains("kaart")))body.appendChild(n)});b.appendChild(body)}
  let art=b.querySelector(":scope > .kaart");if(!art){art=document.createElement("span");art.className="kaart";b.prepend(art)}
- if(p.face&&p.f&&kitOptAvatar(b,p.f,p.who,p.src))return;
+ if(p.face&&p.f&&!p.greyOff&&!p.veil){/* KK86: the avatar mdH would draw for a stranger is the grey stand-in → her veiled portrait / the act picture instead (kitOptNoGrey) */let h="";try{h=typeof mdH==="function"?mdH(p.f,"big"):""}catch(e){}const pi=/<img\b[^>]*\bclass="kpor"[^>]*\ssrc="([^"]*)"/.exec(h),g=pi&&KIT_GREYSRC.exec(pi[1]);/* the PORTRAIT drawn (data-krvsil names the silhouette of every avatar) */if(g)p=kitOptNoGrey(p,name,b,g[0])}
+ if(p.face&&p.f&&!p.greyOff&&!p.veil&&kitOptAvatar(b,p.f,p.who,p.src))return;/* KK86 CARD-ART: a stranger (KK36 swapped the grey stand-in for the veiled portrait / the act picture) never wears the grey kit avatar — p.src is her card picture */
  /* the name chip beside the title IS already a kit avatar (mdH): it moves into the picture slot, grown to the kit "big" size — never re-cut into a loose crop */
- if(p.face&&p.chip&&p.chip.classList.contains("md")){const c=p.chip.cloneNode(true);c.classList.remove("xs","sm");c.classList.add("big");
+ if(p.face&&p.chip&&p.chip.classList.contains("md")&&!p.greyOff&&!(p.veil&&kitOptChipGrey(p.chip))){const c=p.chip.cloneNode(true);/* KK86 CARD-ART (law 11, owner 29/11 «Có thẻ không có hình»): a chip that is the grey stand-in (a stranger: KK36 swapped the picture to the veiled portrait / the act picture) is never moved into the picture slot — p.src is the card picture */c.classList.remove("xs","sm");c.classList.add("big");
   let ar=b.querySelector(":scope > .kaart");if(!ar){ar=document.createElement("span");ar.className="kaart";b.prepend(ar)}
   ar.innerHTML="";ar.appendChild(c);ar.classList.add("kaav");try{kitOptStackTitle(kan)}catch(e){}
   b.dataset.kopt="1";b.dataset.kopic="face:chip";b.classList.add("kart","kopt","kopav");return}
@@ -472,6 +476,7 @@ ${O} small.kb>.kr>.krv{display:block!important}
 ${O} small.kb>.kr>.krv>*{display:inline!important}
 ${O} small.kb>.kr>.krv>.ksep{display:inline!important;margin:0 4px!important;opacity:.55}
 ${O} .kofold,${O} small.kb>.kr-hint,${O} small.kb>.kr-why{display:none!important}/* Gợi ý / Vì sao rows (a hide-out card adds them after the first fold pass) stay behind "!" */
+${O}:is(:disabled,.kdis) small.kb>.kr-why{display:contents!important}/* KIT §6.2 FINAL EXCEPTION (written in the header above, never wired for this form): a DISABLED card keeps its red Cần row — the player must see why it is dead (ACCUSE-READY, owner 29/11 ~18:15Z: «Tố giác» greyed with no reason) */
 ${O} .kfill .ef{color:var(--dim,#9a8a78)!important;font-weight:400!important}
 ${O} .kfill .krl{opacity:.6}
 ${O}>.kobang{position:absolute;top:5px;right:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 .85rem/1 var(--body,sans-serif);color:var(--gold,#8f5f0c);background:var(--k-card,#fffaf0);border:1px solid var(--gold,#8f5f0c);cursor:help;z-index:2}
