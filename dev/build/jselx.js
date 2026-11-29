@@ -22,7 +22,7 @@ function selxScore(p,m,luck){const W=selxW();m=m||{};const MK=BAL.selx.mark;cons
 function selxResult(place){const B=BAL.selx;if(!(place>=1&&place<=B.yard.kept))return{kept:false,step:null};return{kept:true,step:B.placeStep[place-1]}}
 function selxHoaThan(k){return (BAL.selx.hoaThan||[]).includes(k||(S&&S.origin&&S.origin.k))}
 function selxRank(p,step,o){o=o||{};const k=o.k||(S&&S.origin&&S.origin.k);const r0=o.r0!=null?o.r0:((S&&S.origin&&S.origin.r)||0);const ht=selxHoaThan(k);
- const cap=ht?BAL.selx.hoaThanCap:BAL.selx.cap;let st=step;if(ht&&st>0&&(+((p||S).sac)||0)<BAL.selx.hoaThanSac)st=0;/* ADD.19: the +1 of a princess needs «vua thấy đẹp» */
+ const cap=ht?BAL.selx.hoaThanCap:BAL.selx.cap;let st=+step||0;/* FLIGHT B 29/11: an edict with no contest step (X.step unset) gave r0+undefined = NaN rank → the save would not open; no step = no bonus */if(ht&&st>0&&(+((p||S).sac)||0)<BAL.selx.hoaThanSac)st=0;/* ADD.19: the +1 of a princess needs «vua thấy đẹp» */
  return Math.max(0,Math.min(Math.max(cap,r0),r0+st))}/* an origin already above the cap keeps its rank (never pushed down by the cap) */
 /* the asking royal's reaction to an answer: "+" / "−" / "" from the option's reacts map and the royal's nết keys this life */
 function selxReact(opt,keys){let r="";for(const k of keys||[]){const v=opt&&opt.reacts&&opt.reacts[k];if(v==="+")return"+";if(v==="−"||v==="-")r="−"}return r}

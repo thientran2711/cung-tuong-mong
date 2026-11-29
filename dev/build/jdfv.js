@@ -24,7 +24,7 @@ function dfFigBox(F,layer){/* the figure box inside the play layer (CSS px) */
 function dfData(i){return (dfActs(i)||[]).map(g=>({k:g.k,n:g.n,can:g.can,tot:g.tot,acts:g.acts.map(a=>({id:a.id,n:a.n,pic:a.pic,word:a.word,ton:a.ton,off:a.off,why:a.why,info:a.info}))}))}
 /* kitFocus API glue (K-FOCUS-1, review/kit-focus): hud(mark "n/10", clock "N giây"); groups refresh; the play layer + «Làm luôn» (kit kitQuick in the kit HUD strip) + the kit back «◂» = cancel, no act */
 function dfHud(F,o){try{const T=BAL.df.rawTop;if(!F||!o)return;F.hud(o.score!=null?o.score+"/"+T:null,o.time!=null?o.time+" giây":null)}catch(e){}}
-function dfSetGroups(F,G){try{F.setGroups(G)}catch(e){}}
+function dfSetGroups(F,G){try{if(!dfActN(G)&&F===DF.F&&!F.playing&&!DF.encM){try{F.close()}catch(e){try{F.destroy()}catch(x){}}return}/* NO-BTN: no act left after an act / a list change → the focus closes to the place stage (the act's own result card stays), never a bare signpost */F.setGroups(G)}catch(e){}}
 /* the kit play layer (K-FOCUS-1 r2): ONE kit skip button «Làm luôn» + ◂ = onBack (cancel, no act) — nothing drawn here */
 function dfPlay(F,onSkip,onBack){return F.play({skip:{n:"Bỏ qua",sub:"kết quả thường",onSkip},onBack})}
 /* owner 24/11 ~22:02Z item 6: EVERY on-figure game first shows its rules (kit «Luật chơi» block, same words as the Điểm trang rules screen) and starts only on «Sẵn sàng» */
@@ -46,10 +46,18 @@ function dfSame(a,b){return !!a&&!!b&&(a===b||(!!a.ref&&a.ref===b.ref)||(!a.ref&
 function dfIdx(p){p=p||DF.p;if(!p)return -1;try{return curPeople().findIndex(x=>dfSame(x,p))}catch(e){return -1}}
 function dfGone(){const F=DF.F;if(F){try{F.close()}catch(e){try{F.destroy()}catch(x){}}}else dfClosed(DF.tk)}
 function dfHere(){const k=dfIdx();if(k<0){dfGone();return -1}DF.i=k;popIdx=k;return k}
+/* NO-BTN (owner 29/11 ~20:00Z iPad «không có nút gì vậy», MAIN 205; law 11): a person whose card holds NO act (another consort's thân tín maid, her
+   children, the Quản sự / Sư cô of a place: j95 «no orders to them») never opens — or keeps — an EMPTY focus view (big figure + bare signpost, only ✕):
+   she gets the SAME kit result card the person ring shows for that case (jkring personPick), and the place stage stays live under it. */
+const DF_NONE="Lúc này không có việc gì để làm với người này.";
+function dfActN(G){return (G||[]).reduce((n,g)=>n+((g&&g.acts&&g.acts.length)||0),0)}
+function dfNone(p){try{kitResultCard({title:(p&&p.name)||"",ok:null/* nothing was tried: KẾT QUẢ, never a THÀNH stamp (KIT §7.1) */,rows:[{k:"note",label:"",items:[DF_NONE]}]})}catch(e){console.error("dfNone",e)}}
+window.dfActN=dfActN;window.DF_NONE=DF_NONE;
 function dfOpen(i){const p=curPeople()[i];if(!p)return false;if(!dfViewOn()||!dfHasFig(i)){popIdx=i;popMsg="";renderStage();return false}
+ const G0=dfData(i);if(!dfActN(G0)){popIdx=null;popMsg="";try{renderStage()}catch(e){}dfNone(p);return true}
  /* kitFocus.open destroys the focus already up (e.g. an NPC encounter): its onClose must not clear THIS one — each open has its own token */
  const fig=dfFig(i);const tk={};DF.tk=tk;DF.encM=null;DF.p=p;DF.i=i;popIdx=i;popMsg="";renderStage();
- DF.F=kitFocus.open({p,person:p,fig,from:fig&&fig.getBoundingClientRect(),groups:dfData(i),onAct:id=>dfTap(id),onClose:()=>dfClosed(tk)});return true}
+ DF.F=kitFocus.open({p,person:p,fig,from:fig&&fig.getBoundingClientRect(),groups:G0,onAct:id=>dfTap(id),onClose:()=>dfClosed(tk)});return true}
 function dfClosed(tk){if(DF.tk!==tk)return;const i=DF.i;DF.i=null;DF.p=null;DF.F=null;DF.tk=null;DF.encM=null;if(popIdx===i){popIdx=null;popMsg=""}try{renderStage()}catch(e){}}
 function dfFind(i,id){for(const g of dfActs(i)||[])for(const a of g.acts)if(a.id===id)return a;return null}
 /* F-TWOTAP-ROOT (law 11, flight play-stopper «Chọn» does nothing): every way «Chọn» can be refused answers her — a card that waits (held while she is in
