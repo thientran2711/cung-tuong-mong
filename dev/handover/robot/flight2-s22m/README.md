@@ -8,3 +8,6 @@ nohit-nghi-ngoi-2-dump-min.json / -full.json (full has `ls` incl. the save). Cla
 
 ## 3rd no-way-out on the flight build: .dlg «Hoàng thượng» (13:31Z, y3 t26 b3, Yến Phù Dung rank 1, age 21)
 nohit-hoang-thuong-dump-min.json / -full.json (full has `ls` incl. the save). Class `dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall kdrea…`; option buttons (`opt ka kart kopt khideout`, y=1059 / 1199) in the DOM with `khideout`, hit:false; exit = harness reload (unstick lvl 3 at step 5713). 3 no-way-outs / 321 buổi on 64444069 host cover = 3 different dialogs (Lễ Phật đản, Nghỉ ngơi, Hoàng thượng).
+
+## 4th no-way-out on the flight build: .dlg «Tin báo» (13:41Z, y3 t28 b1, Yến Phù Dung rank 1, age 21)
+nohit-4-dump-min.json / nohit-4-dump-full.json (full has `ls` incl. the save). Class `dlg kpsc kpanel kdtx`; the single option «Để ta xem · Tốn không» at y=1435 (130x104 rect 530x104) is below the 820-high frame, hit:false; the ✓ and info line have 0x0 rect (khideout). Exit = harness reload. 4 no-way-outs / 351 buổi on 64444069 host cover, 4 different dialogs (Lễ Phật đản, Nghỉ ngơi, Hoàng thượng, Tin báo).

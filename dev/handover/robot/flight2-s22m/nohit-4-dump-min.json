@@ -1,0 +1,344 @@
+{
+ "at": "2026-11-29T13:38:15.784Z",
+ "url": "http://127.0.0.1:8780/?khost=1&krot=1",
+ "S": {
+  "name": "Yến Phù Dung",
+  "year": 3,
+  "turn": 28,
+  "tuan": 1,
+  "buoi": 1,
+  "dead": false,
+  "rank": 1,
+  "place": "home"
+ },
+ "top": {
+  "cls": "dlg kpsc kpanel kdtx",
+  "id": "",
+  "els": [
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,kbs,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Để ta xemTốnkhôngĐượckhông",
+    "r": [
+     325,
+     1435,
+     530,
+     104
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1454,
+     66,
+     66
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-tall kartf2 kopic kok",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1454,
+     66,
+     66
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "ds": "kld,phOrig",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1454,
+     66,
+     66
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kabody",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Để ta xemTốnkhôngĐượckhông",
+    "r": [
+     412,
+     1461,
+     432,
+     53
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kat",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Để ta xem",
+    "r": [
+     412,
+     1461,
+     432,
+     19
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kan",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Để ta xem",
+    "r": [
+     412,
+     1461,
+     408,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SMALL",
+    "cls": "kb",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnkhôngĐượckhông",
+    "r": [
+     412,
+     1480,
+     432,
+     34
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-ton kfill",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốnkhông",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn",
+    "r": [
+     412,
+     1480,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "không",
+    "r": [
+     452,
+     1480,
+     392,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef n kdup",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "không",
+    "r": [
+     452,
+     1480,
+     37,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-duoc kfill",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Đượckhông",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Được",
+    "r": [
+     412,
+     1498,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "không",
+    "r": [
+     452,
+     1498,
+     392,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef n kdup",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "không",
+    "r": [
+     452,
+     1498,
+     37,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka khideout kopinfo",
+    "ds": "ka,kopt,kopic,kocr,kofin,khide,khid",
+    "dis": true,
+    "pe": "none",
+    "t": "TốnkhôngĐượcthẻ bài vẫn trên khay; cả cu",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "kbtn khok kpk-gob",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "✓",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kmk y",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "✓",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "✓",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   }
+  ]
+ },
+ "Q": [
+  "Tin đồn",
+  "Tiếng thơm"
+ ]
+}
