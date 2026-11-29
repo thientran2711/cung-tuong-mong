@@ -41,3 +41,9 @@ oldsave-r1 (old 5e013076) 16/16 · newlife-oldsave FAIL 0 · two-way-oldsave (5e
 ### LIVE moved to b77bc793 (LR-RULES-4/5/6 + LC41 + LC39 unit T save) → re-run started 04:50Z: c2ac3711 saves (sếp's most likely current build) Fold ×10 cases + iPad ×6, 5e013076 Fold lc/reb/big.
 - Driver pushed: review/b-oldsave-load 675dc409 (dev/test/b-oldsave-load.js, TEST ONLY, no game code; no RV needed unless a fix lands on it).
 - Play-stoppers found: **0**.
+
+## REPORT 5 (29/11 07:52Z)
+- LIVE b77bc793 (= c73c7c5d game build, byte-identical index.html; c73c7c5d added tests only): **c2ac3711 saves** Fold × base lc ct giang srv srvold tn coop reb big = 10/10 clean (FAIL 0); iPad × base lc ct srv reb big = 6/6 clean; **5e013076 saves** Fold × lc reb big = 3/3 clean. 50 buổi each, true reload keeps the calendar, 0 page errors.
+- 3211955a + c2ac3711 saves × lc srv big × Fold+iPad on c73c7c5d: running (all ok so far, 60 checks).
+- LIVE moved again to f27e47fe (LC41 unit P picker-dom + LC40 K2: jksize/jkstage UI) → c2ac3711 saves × base lc srv reb big × Fold+iPad on f27e running (all ok so far).
+- Play-stoppers found: **0**. Nothing for LC39 (no save-write fault seen: every reload returned the exact calendar, the 4.8 M save re-saved and reloaded).
