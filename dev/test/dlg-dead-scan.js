@@ -197,7 +197,7 @@ async function dayScene(p, rt, name, wait = 6000, before = false) {
     const g = document.getElementById('dawn-go'); if (g && self(g)) { g.setAttribute('data-ddsx', '1'); return 'week' }
     const xs = [...d.querySelectorAll('.kbk-x'), ...d.querySelectorAll('button,[role=button]')].filter(e => e.classList.contains('kbk-x') || /^[✕×]$/.test((e.textContent || '').trim()) || /đóng|close/i.test(e.getAttribute('aria-label') || ''));
     const x = xs.find(self); if (x) { x.setAttribute('data-ddsx', '1'); return 'week' }
-    if (xs.length || g) return 'week-wait';/* the book is up but its way out is not reachable yet (opening) — wait, do not tap blind */
+    if ((xs.length || g) && top(d)) return 'week-wait';/* only when the book itself is on top; a book UNDER the ring is not in her way *//* the book is up but its way out is not reachable yet (opening) — wait, do not tap blind */
     return top(d) ? 'other' : 'none' }).catch(() => 'none');
   const t0 = Date.now(); let st = await ST(); while (st === 'none' && Date.now() - t0 < wait) { await p.waitForTimeout(500); st = await ST() }
   let same = 0, last = '';
