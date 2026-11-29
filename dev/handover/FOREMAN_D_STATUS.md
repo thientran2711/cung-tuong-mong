@@ -785,3 +785,4 @@ RUNNING D: rv d-maid-road Bp3gfQru · rv d-giftin-like DDkUo2Rx · rv d-row8 CDa
 - (29/11 17:52Z) FOREMAN D c5 WAKE (ctx ~32 %; roll ≈37 %) → ACK MAIN CHÍNH 202 session_018GAZk9MtJ86CebbFUaTBdo. LIVE **be5d963e** (FIG-NEVER-GREY, owner order). No ORDER/FOR D. Seats 0/12. D will roll at ~37 % (next wake or two) to child 6.
 - (29/11 17:56Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (17:52Z WAKE, not stopped; c5 plans own roll to child 6). Next re-check ~18:55Z.
 - (29/11 18:50Z) FOREMAN D c5 WAKE (ctx 30.3 % real; roll ≈37 %): LIVE be5d963e unchanged; no ORDER/FOR D. Seats 0/12. Standby.
+- (29/11 18:54Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (18:50Z WAKE, not stopped). Next re-check ~19:50Z.
