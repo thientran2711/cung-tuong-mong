@@ -1,1 +1,1 @@
-Bảng kết quả ban đêm không còn tràn ra ngoài màn hình; mỗi việc trên thẻ nay mang tranh đúng của việc ấy; vòng chọn người có ô xem thông tin bên trái, thẻ «Chọn» nay có tranh thật.
+Vòng người nay chỉ quay khi ít người (Fold tới 7, iPad tới 12), đông hơn thì hiện danh sách như xưa hoặc vòng nhóm; thẻ việc treo trên vòng nay hiện sẵn khả năng, Tốn, Được, Mất ngay khi chưa chạm.
