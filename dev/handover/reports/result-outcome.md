@@ -76,3 +76,32 @@ Other tests on the new build: wx-khac.js ALL OK. result-reason.js FAILS the same
 
 ## Handover
 Done in one session; nothing pending.
+
+## r2 — RV-206 FAIL on cd940452 (rv206.md, handover branch @556363be): all six points, whole group
+Rebased onto LIVE f7dca011 (conflicts were built files + CHANGE.txt only; rebuilt). 7382fb1b fixed none of the six; r2 fixes all:
+1. FALSE GAINS — j2 runOpt: the promise reaches Được / Mất only when the act's own go / fail REALLY did something: her world changed
+   (`kaStateKey` = JSON of S without logs, before vs after) or it opened the panel it promised (Q grew). Otherwise only the real deltas show.
+2. «tốn: N khắc» — kaPromiseW drops time prices («tốn …», «chờ …», any «N khắc»).
+3. odds words — kaPromiseW drops the 7-band ladder words + «khả năng / chắc chắn»; «X: <odds> → …» keeps X; «(nay khả năng …)» is cut.
+   (This also removes the chanceW words from the result card; the act CARD's own text is unchanged — still a law-7 question for MAIN.)
+4. «Được: được:» — labels «thành: / được:» stripped (repeated).
+5. target words / ++ −− / duplicates — pieces about another person («nàng …», «người ấy …», «hắn …») are dropped (the «Người ấy» row tells
+   them); sign marks without a number («++», «−−−», a lone «+») count as numbers and are dropped; repeated pieces shown once; pieces split on «·» and «;».
+6. cut clauses — a piece ending on a dangling word («… được», «… đúng», «… là», «… của») is dropped («mỗi món ghi đúng điều được»).
+Scan extended: falseGain (the act's go / fail instrumented INDEPENDENTLY of the game's own check), badItem (label / time / odds / sign / cut in
+any Được or Mất item), dupItem (a repeated promise piece; other repeats = info kakDup, RESULT-GON's KAK lines). The promise filter in the scan is
+the game's own j2 source (passed in), so LIVE and the reviewed sha are measured by the same rule. Talk options with their own run() are now played
+through talk() (the real path), not act().
+
+| build | size | acts run | falseGain | badItem | dupItem | rolledNoSeal | weatherSen | noSen | noPromise |
+|---|---|---|---|---|---|---|---|---|---|
+| LIVE f7dca011 | 1180x820 | 65 | 0 | 0 | 0 | 0 | 65 | 0 | 8 |
+| LIVE f7dca011 | 755x1000 | 66 | 0 | 0 | 0 | 0 | 66 | 0 | 10 |
+| cd940452 (RV-206 FAIL) | 1180x820 | 74 | 7 | 26 | 0 | 0 | 0 | 0 | 1 |
+| cd940452 (RV-206 FAIL) | 755x1000 | 67 | 5 | 26 | 0 | 0 | 0 | 0 | 2 |
+| r2 | 1180x820 | 66 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| r2 | 755x1000 | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Stills r2 (looked at): iPad + Fold — KẾT QUẢ · «Tổng quản Kính sự phòng nhận bạc, hứa đặt thẻ bài của ta lên trên mâm.» · ĐƯỢC «2 tuần tới dễ
+được lật thẻ» · MẤT Bạc −30. The other ĐƯỢC lines in those shots («… mua câu đối đỏ … ở Nội vụ phủ», «Hương trầm vào Tư trang», «… đi khắp cung
+khoe quà») are palace news / KAK lines = RESULT-GON's (session_018GAZkA2bxh1EmbGz1zfChh) sieve, not this branch.
