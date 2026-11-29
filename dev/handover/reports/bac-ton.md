@@ -44,3 +44,8 @@ This touches kit rows (j63 kaRows, jk2b kitHideOut, jopic kitOptFinal, KIT.md K-
 - j10 facHTML: Mời / Bán đứng / Gạch tên / Hợp mưu spend BAL.btn.fac.k khắc (facAct) but printed none → each button now names «2 khắc» (BAL). «Rời phe» spends no khắc (facAct `roi` path) → correctly none. Gates `can(2)` and refunds `spend(-2)` → BAL.btn.fac.k (law 4, typed numbers).
 - jkring ring plaques (faction acts + «Các phe» group acts) had `ton:""` hard-coded → ringTon(button small) = its «N khắc» / «Bạc N» / «Sức N» price. The plaque sub-line / «Ly giánKhó lường» separator is KK93's (review/kit-act-card) — told KK93 (no jfocus/jdf edits here).
 - Checked in page: facHTML «Bán đứng: 2 khắc · Danh +5 …», «Ly gián: Tùy duyên · 2 khắc», ringTon("2 khắc · Có cơ") = «2 khắc»; no page errors.
+
+## r3 (MAIN 206): restacked on the rules bundle review/lr9-rules 4507e4af (= LIVE b27055c1 + kyn-tier-rv204 incl. odds-show …)
+- Merge conflicts: jcycle hints — kept kyn-tier's text, dropped its «tổn Đức» (now TỐN); j10 — kept the bundle's faction line, re-applied «2 khắc» + BAL gates.
+- Rebuilt. Kỳ nguyệt now reads: Báo đúng ngày «Tốn không» · Báo lùi «Tốn Đức 2» · Báo sớm «Tốn Đức 3» · Giấu «Tốn Đức 5» (kyn-tier's new price, shown by the generic fx fix).
+- ton-exact-scan on this build: 305 dialogs / 1015 cards, PAY 0, FREE 0. kit-win-pay PASS (both devices), odds-show-scan CATCH-NO-WORD 0.
