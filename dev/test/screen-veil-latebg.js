@@ -23,7 +23,7 @@ const PNG=png();
    const E=[mk('inline url',`background-image:url("${u('a')}")`),mk('inline gradient+url',`background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),url("${u('b')}")`),
     mk('inline shorthand',`background:url("${u('c')}") center/cover no-repeat`),mk('class url','', 'ltbg-cls'),mk('.kbg room backdrop',`background-image:url("${u('d')}")`,'kbg')];
    const before=E.map(e=>e.getAttribute('style'));E.forEach(e=>scrvLateBg(e));await new Promise(r=>requestAnimationFrame(()=>r()));
-   const during=E.map(e=>({lifted:getComputedStyle(e).backgroundImage==='none',cls:e.classList.contains('kscrv-nobg')}));
+   const during=E.map(e=>({lifted:!/url\(/.test(getComputedStyle(e).backgroundImage),/* WHITE-VEIL: a big backdrop may wait on the buổi ground gradient — lifted = no picture url */cls:e.classList.contains('kscrv-nobg')}));
    await new Promise(r=>setTimeout(r,3500));
    const out=E.map((e,i)=>({k:e.dataset.k,lifted:during[i].lifted,clsDuring:during[i].cls,sameInline:e.getAttribute('style')===before[i],url:/url\(/.test(getComputedStyle(e).backgroundImage),clsAfter:e.classList.contains('kscrv-nobg')}));
    E.forEach(e=>e.remove());
@@ -32,7 +32,7 @@ const PNG=png();
    const I=[mi('img own inline visibility hidden','visibility:hidden'),mi('img plain',''),mi('img layout rewrites cssText while loading','')];const ib=I.map(e=>e.getAttribute('style'));
    I.forEach(e=>scrvLateImg(e));await new Promise(r=>requestAnimationFrame(()=>r()));
    I[2].style.cssText='position:fixed;left:0;top:0;width:40px;height:40px;z-index:-1;visibility:visible';const ib2=I[2].getAttribute('style');await new Promise(r=>requestAnimationFrame(()=>r()));
-   const idur=I.map(e=>getComputedStyle(e).visibility==='hidden');await new Promise(r=>setTimeout(r,3500));
+   const idur=I.map(e=>{const c=getComputedStyle(e);return c.visibility==='hidden'||/^-99999px/.test(c.objectPosition)});/* WHITE-VEIL: the late guard hides only the picture CONTENT (object-position), the img keeps its kit ground */await new Promise(r=>setTimeout(r,3500));
    I.forEach((e,i)=>{const want=i===2?ib2:ib[i];const own=i===0?'hidden':'visible';out.push({k:e.dataset.k,lifted:idur[i],clsDuring:true,sameInline:e.getAttribute('style')===want,url:e.complete&&e.naturalWidth>0&&getComputedStyle(e).visibility===own,clsAfter:e.classList.contains('kscrv-hide')})});
    I.forEach(e=>e.remove());return out});
   res.forEach(r=>{const ok=r.lifted&&r.sameInline&&r.url&&!r.clsAfter;if(!ok)fails++;rows.push({dev,...r,ok})});await ctx.close()}
