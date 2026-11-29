@@ -93,8 +93,11 @@ function scrvLateBg(el){if(el.id==="kveil"||el.__scrvB)return;let bg="";try{bg=g
  SCRV_BG.lastIndex=0;let m;const us=[];while((m=SCRV_BG.exec(bg)))if(!/^(data|blob):/.test(m[1]))us.push(scrvAbs(m[1]));const bad=us.filter(u=>!scrvReadyUrl(u));if(!bad.length)return;
  /* LRM6 (RV-177 §2 FAIL-1, owner OD 24/11 ~10:20Z «a hole for a moment, never a lost picture»): hide with the kit class .kscrv-nobg, never by writing the element's inline style —
     setProperty(…,"none","important") + removeProperty erased an element's OWN inline background for good (kit room backdrop .kbg, jfxkit / jbuoi / jtoil / j93 / j87 / jph / jkstage) */
- el.__scrvB=1;el.classList.add("kscrv-nobg");KIT_SCRV.stat.late=(KIT_SCRV.stat.late||0)+1;
- Promise.all(bad.map(scrvWaitUrl)).then(()=>{el.__scrvB=0;el.classList.remove("kscrv-nobg");KIT_SCRV.stat.lateBack=(KIT_SCRV.stat.lateBack||0)+1})}
+ el.__scrvB=1;el.classList.add("kscrv-nobg");try{const r=el.getBoundingClientRect();if(r.width*r.height>=innerWidth*innerHeight*.15){scrvGround();el.classList.add("kscrv-gnd")}}catch(e){}/* WHITE-VEIL: a big backdrop (room / scene) waits on the painted buổi ground, never a dark or white void */KIT_SCRV.stat.late=(KIT_SCRV.stat.late||0)+1;
+ Promise.all(bad.map(scrvWaitUrl)).then(()=>{el.__scrvB=0;el.classList.remove("kscrv-nobg","kscrv-gnd");KIT_SCRV.stat.lateBack=(KIT_SCRV.stat.lateBack||0)+1})}
+/* WHITE-VEIL: the waiting ground of a big backdrop = the buổi sky of the buổi transition (jbuoi BTR_C, one palette), set on <html> as --kscrv-gnd */
+function scrvGround(){try{const C=(typeof BTR_C!=="undefined"&&typeof S!=="undefined"&&S)?BTR_C[((S.buoi||0)%4+4)%4]:null;if(!C)return;const g=`linear-gradient(180deg,${C.sky[0]} 0%,${C.sky[1]} 55%,${C.wash} 100%)`;
+ if(SCRV_GND!==g){SCRV_GND=g;document.documentElement.style.setProperty("--kscrv-gnd",g)}}catch(e){}}let SCRV_GND="";
 function scrvLateScan(n){if(!n||n.nodeType!==1||n.id==="kveil")return;const lt=SCRV_LATE&&SCRV_LATE.light;try{if(n.tagName==="IMG")scrvLateImg(n);else if(!lt)scrvLateBg(n);
   for(const im of n.querySelectorAll("img"))scrvLateImg(im);if(!lt)for(const el of n.querySelectorAll("*"))if(el.tagName!=="IMG")scrvLateBg(el)}catch(e){}}
 /* light = the short guard after a NORMAL reveal (LRM4: iPad cold «tab court» showed a figure attached a frame after the reveal): first pass over every <img> (imgs only, no background checks), then only new / changed <img>, for BAL.kscrv.after ms */
@@ -162,7 +165,7 @@ function scrvCheck(){if(SCRV_HOLD)return;const k=scrvKey();if(k===SCRV_KEY)retur
 `.kscrv{position:fixed;inset:0;z-index:9790;/* above the kit chips + toasts (.ktbt 9760): RV-171 FAIL-3 */display:flex;align-items:center;justify-content:center;background:var(--k-card,#fffaf0);opacity:1;transition:opacity ${KIT_SCRV.fade}ms ease;pointer-events:auto;touch-action:none}
 .kscrv[hidden]{display:none}.kscrv.out{opacity:0;pointer-events:none}
 .kscrv-hide{object-position:-99999px -99999px!important}/* WHITE-VEIL: only the picture content waits; the img box keeps its kit ground (jph §59.1 parchment / silhouette) — never a blank slot */
-img.kscrv-in{animation:kscrvIn calc(.28s*var(--pace,1)) ease-out}@keyframes kscrvIn{from{opacity:0}}@media (prefers-reduced-motion:reduce){img.kscrv-in{animation:none}}.kscrv-nobg{background-image:none!important}/* late guard: an undecoded CSS background waits behind this class (§97.3), the element keeps its own inline value */
+img.kscrv-in{animation:kscrvIn calc(.28s*var(--pace,1)) ease-out}@keyframes kscrvIn{from{opacity:0}}@media (prefers-reduced-motion:reduce){img.kscrv-in{animation:none}}.kscrv-nobg{background-image:none!important}.kscrv-nobg.kscrv-gnd{background-image:var(--kscrv-gnd,none)!important}/* late guard: an undecoded CSS background waits behind this class (§97.3), the element keeps its own inline value */
 .kscrv-l{font-family:var(--display,serif);font-size:1.05rem;letter-spacing:.04em;color:var(--k-lab,#8a7350);opacity:0;animation:kscrvW .3s ease var(--kscrv-word,220ms) forwards}
 @keyframes kscrvW{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.kscrv{transition:none}.kscrv-l{animation-duration:.01s}}`;document.head.appendChild(st)}catch(e){console.error("kit-scrv",e)}
