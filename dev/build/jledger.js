@@ -182,3 +182,11 @@ const et0=endTurn;endTurn=function(){try{if((ldOn()||ldHas())&&!(typeof Q!=="und
 /* ---------- 4. the float conception roll ---------- */
 const cc0=conceiveCh;conceiveCh=function(p){const c=cc0.apply(this,arguments);try{if((ldOn()||window.__ldNt)&&c>0)return c*(N().concF==null?1:N().concF)}catch(e){}return c};
 })();
+/* conc-up (owner 29/11): WHY her conception chance is what it is — data only (no UI of its own; a kit part may show it later, KIT_REQUESTS).
+   Each factor read from the same BAL keys the wrappers read: raw (j8 conceiveRaw, BAL.conceive) × conc (BAL.conc) × emp (the Emperor's
+   S.emp.fert, j24) × cyc (BAL.cyc.fert[phase], jcycle) × night (BAL.nt.concF while the ledger runs); final = conceiveCh(p), the one true roll
+   (it also carries jdh «Dễ có thai», jmort barren, j35 ở cữ, BAL.ps.npcConc). */
+function conceiveWhy(p){p=p||S;const o={raw:0,conc:BAL.conc,emp:1,cyc:1,phase:null,night:1,final:0};try{o.raw=conceiveRaw(p)}catch(e){}
+ try{o.emp=(S&&S.emp&&S.emp.fert)||1}catch(e){}try{o.phase=typeof cyPhase==="function"?cyPhase(p):null;const F=(BAL.cyc&&BAL.cyc.fert)||{};if(o.phase&&F[o.phase]!=null)o.cyc=F[o.phase]}catch(e){}
+ try{const nt=BAL.nt||{};if((typeof window.ldOn==="function"&&window.ldOn())||window.__ldNt)o.night=nt.concF==null?1:nt.concF}catch(e){}try{o.final=conceiveCh(p)}catch(e){}return o}
+window.conceiveWhy=conceiveWhy;
