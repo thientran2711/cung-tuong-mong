@@ -372,10 +372,10 @@ function kitDlgReachOk(d){try{const P=d.getBoundingClientRect(),vb=Math.min(P.bo
   if(!ok)return false}
  return true}catch(e){return true}}
 function kitDlgReach(){try{const M=document.getElementById("modal");if(!M||M.hidden)return false;const d=M.querySelector(".dlg.kpanel");if(!d||d.classList.contains("kdreach")||!d.getClientRects().length)return false;
- if(kitDlgReachOk(d))return false;d.classList.add("kdreach");window.KIT_REACH=(window.KIT_REACH||0)+1;try{console.warn("kitDlgReach: options out of reach, #mb made the scroller",d.className)}catch(e){}return true}catch(e){return false}}
+ /* E-KPANEL-RV #1: a kstage hand DEALS its cards from off-screen (normal motion): fire only when the SAME option geometry stays unreachable for >= 500 ms (two looks), never on a frame still moving */if(kitDlgReachOk(d)){d.__kdr=null;return false}const g=[...d.querySelectorAll("button.opt")].map(b=>{const q=b.getBoundingClientRect();return (q.left|0)+","+(q.top|0)}).join(";"),t=performance.now();if(!d.__kdr||d.__kdr.g!==g){d.__kdr={g,t};setTimeout(kitDlgReach,600);return false}if(t-d.__kdr.t<500)return false;d.__kdr=null;d.classList.add("kdreach");window.KIT_REACH=(window.KIT_REACH||0)+1;try{console.warn("kitDlgReach: options out of reach, #mb made the scroller",d.className)}catch(e){}return true}catch(e){return false}}
 window.kitDlgReach=kitDlgReach;window.kitDlgReachOk=kitDlgReachOk;
 /* installed last (after the jksize live-frame wrapper, setTimeout 5): the outermost showModal pass — clean start, then check once laid out */
-setTimeout(()=>{if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){try{const d=document.querySelector("#modal .dlg");if(d&&d.classList.contains("kdreach"))d.classList.remove("kdreach")}catch(e){}
+setTimeout(()=>{if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){try{const d=document.querySelector("#modal .dlg");if(d){d.__kdr=null;if(d.classList.contains("kdreach"))d.classList.remove("kdreach")}}catch(e){}
  const r=s0.apply(this,arguments);try{requestAnimationFrame(()=>requestAnimationFrame(kitDlgReach));setTimeout(kitDlgReach,450)}catch(e){}return r};window.showModal=showModal;
  setInterval(()=>{try{const M=document.getElementById("modal");if(M&&!M.hidden)kitDlgReach()}catch(e){}},1500)},40);
 (function(){const st=document.createElement("style");st.id="kit-dlg-reach";st.textContent=`

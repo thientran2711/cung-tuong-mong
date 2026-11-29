@@ -10,7 +10,8 @@
       Healthy dialogs (gift dialog, kdscroll world card) keep their classes and option rects exactly over the guard's watch.
    B  world card first → gift dialog (must still carry kgiftdlg: the gift look is kept) → ✕ → the same card again: (1)(2) again.
    MUTATE: drop the jgift clear → (1) FAILS; drop kitDlgReach → (3) + (3b) FAIL.
-   usage: node dev/test/kpanel-reach.js <url> [WxH,...]   default 1180x820,755x1000   (exit 1 on any FAIL) */
+   C  KPR_SAVE=<dump.json>: a healthy kstage hand dealing with normal motion (CPU ×4, 3 loads) keeps KIT_REACH 0 (E-KPANEL-RV #1).
+   usage: [KPR_SAVE=<dump.json>] node dev/test/kpanel-reach.js <url> [WxH,...]   default 1180x820,755x1000   (exit 1 on any FAIL) */
 const {chromium}=require('playwright');const [,,URL,SIZES]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
 const VPS=(SIZES||'1180x820,755x1000').split(',');
 (async()=>{const b=await chromium.launch();let bad=0;const rows=[];
@@ -84,4 +85,24 @@ const VPS=(SIZES||'1180x820,755x1000').split(',');
   }catch(e){fail(sz,'exception',e.message.slice(0,200))}
   if(errs.length)fail(sz,'page errors',errs.slice(0,3).join(' | '));
   await ctx.close()}
+ /* C  (E-KPANEL-RV #1) a HEALTHY kstage hand dealing its cards with NORMAL motion (cards start off-screen) never fires the guard:
+       KPR_SAVE=<robot dump .json with ls> (e.g. the E-FS2 ipad-14 dump on the handover branch) — the save is resumed, the scene tapped through,
+       and each kstage hand that opens is watched ~3 s at CPU ×4 for 3 loads per size: KIT_REACH must stay 0. MUTATE: the single-look guard fires. */
+ if(process.env.KPR_SAVE){const D=JSON.parse(require('fs').readFileSync(process.env.KPR_SAVE,'utf8'));
+  for(const sz of VPS){const [W,H]=sz.split('x').map(Number);let hands=0,fired=0;
+   for(let run=0;run<3;run++){const ctx=await b.newContext({viewport:{width:W,height:H},serviceWorkers:'block'});
+    await ctx.addInitScript(ls=>{if(!sessionStorage.getItem('__inj')){localStorage.clear();for(const k in ls)localStorage.setItem(k,ls[k]);sessionStorage.setItem('__inj','1')}},D.ls);
+    const p=await ctx.newPage();p.setDefaultTimeout(60000);
+    try{await p.goto(URL,{waitUntil:'load'});await sleep(3000);
+     for(let i=0;i<40;i++){if(!(await p.evaluate(()=>{const k=document.getElementById('kload');return !!k&&!k.hidden&&getComputedStyle(k).display!=='none'})))break;await sleep(1500)}
+     const tapRe=async re=>{const r=await p.evaluate(src=>{const R=new RegExp(src);const x=[...document.querySelectorAll('button')].find(e=>e.offsetParent&&R.test(e.innerText.replace(/\s+/g,' ')));if(!x)return null;const q=x.getBoundingClientRect();return [q.x+q.width/2,q.y+q.height/2]},re);if(r){await p.mouse.click(r[0],r[1]);return true}return false};
+     for(let i=0;i<12;i++){if(await p.evaluate(()=>typeof S!=='undefined'&&S&&S.inv&&!document.getElementById('modal').classList.contains('kptitle')))break;for(const re of ['^Tiếp tục kiếp này','^Chơi một mình'])if(await tapRe(re))break;await sleep(2000)}
+     const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+     let got=0;for(let i=0;i<25&&!got;i++){const k=await p.evaluate(()=>{const M=document.getElementById('modal');const d=M&&!M.hidden&&M.querySelector('.dlg');if(d&&d.classList.contains('kstage')&&d.querySelector('button.opt'))return {hand:1};
+       const bx=[...document.querySelectorAll('.kscn-box,.kscn')].filter(x=>x.getClientRects().length).pop();if(!bx)return {};const q=bx.getBoundingClientRect();return {tap:[q.x+q.width/2,Math.min(q.y+q.height-20,innerHeight-10)]}});
+      if(k.hand){/* watch the deal */await sleep(3200);const n=await p.evaluate(()=>window.KIT_REACH||0);got=1;hands++;fired+=n?1:0;break}if(k.tap)await p.mouse.click(k.tap[0],k.tap[1]);await sleep(900)}
+    }catch(e){rows.push(`note ${sz} C load ${run}: ${e.message.slice(0,120)}`)}
+    await ctx.close()}
+   if(!hands)fail(sz,'C kstage hand from the save shown (normal motion)','no hand opened');else if(fired)fail(sz,'C healthy kstage hand mid-deal: guard never fires',`${fired}/${hands} loads fired`);else pass(sz,'C healthy kstage hand mid-deal: guard never fires',`0/${hands} loads`)}}
+ else rows.push('note C (kstage hand, normal motion) skipped: set KPR_SAVE=<robot dump .json>');
  await b.close();console.log(rows.join('\n'));console.log(bad?`KPANEL-REACH: ${bad} FAIL`:'KPANEL-REACH: PASS');process.exit(bad?1:0)})();
