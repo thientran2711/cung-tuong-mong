@@ -1,0 +1,3 @@
+# flight2-s18l (LIVE 9732569c, b=63bf7a613e4d, harness e0cad544, fold 755x1000, cautious, seed 2026112612)
+LIFE DONE: «Ban hoa — Bị ban hoa, xuất cung» age 18 y1 buổi 1 (Điện tuyển, solo debut), 53 taps, bugs 0 dead 0 stuck 0. Audit VALID. Designed solo ban-hoa class (MAIN 197 «Giữ 4») — not a PLAYSTOP.
+Path (moments log): Sân chờ -> Điện tuyển «Quỳ xuống thỉnh an» -> Thái hậu card (answers: Con thương người nói thật vớ… | Con thương người nào cần con | Con thương anh chị em nhiều | Con thương người yếu thế nhấ…) -> Hoàng thượng card (Cúi đầu chờ xét | Dâng Kỳ) -> ending. Shot: flight2-s18l-shots/end.png; hall cards m-new-1-20..22.png (container only).
