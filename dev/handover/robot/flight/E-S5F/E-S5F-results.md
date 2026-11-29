@@ -2,10 +2,10 @@
 | life | bot | seed | build | ending | age | buổi | taps | verdict |
 |---|---|---|---|---|---|---|---|---|
 | E-S5F-ipad-1 | speed | 91608685 | dfd1383b+ / 695be59a02cd | STOPPED y5 b623 (no ending): save softlocked on «Cung nữ bị ức hiếp» (cards never dealt) on its build; resumed onto LIVE a777ea9c4b52 11:30Z but the harness stalls on the boot screen after resume (see below) | 22 | 623 | | NOT FINISHED — PLAYSTOP-blocked |
-| E-S5F-ipad-2 | sens | 1062653331 | dfd1383b+ / 695be59a02cd | RUNNING | | | | |
+| E-S5F-ipad-2 | sens | 1062653331 | dfd1383b+ / 695be59a02cd | STOPPED 11:55Z at y7 t72 (T3 flight move) | | | | INCOMPLETE-clean (only the kpanel hits above) |
 | E-S5F-ipad-3 | rand | 483841710 | dfd1383b+ / 695be59a02cd | Ban hoa (day 1, right after the debut «Hoàng thượng» dialog Cúi đầu chờ xét / Dâng Kỳ, no board played; HALL ODDS BODY «NONE») | 20 | 1 | 45 | INVALID (ruling a) — BANHOA-KEEP4 family |
 | E-S5F-ipad-4 | rand | 732724770 | dfd1383b+ / 695be59a02cd | Ban hoa (day 1, after debut board «dan» played 4/10 raw 5.50) | 18 | 1 | 72 | VALID (board played) — BANHOA-KEEP4 family |
-| E-S5F-ipad-5 | cautious | 365947398 | dfd1383b+ / 695be59a02cd | RUNNING | | | | |
+| E-S5F-ipad-5 | cautious | 365947398 | dfd1383b+ / 695be59a02cd | STOPPED 11:55Z at y8 t87 (T3 flight move) | | | | INCOMPLETE-clean (only the kpanel hits above) |
 
 Log-only: 404 /img/kit/emo-anim/binh.webp and /img/kit/emo-fx/binh.webp (LIVE console).
 
@@ -28,3 +28,10 @@ Log-only (watch): ipad-1 after the harness's in-page save reload that cleared «
 
 LIVE re-check 11:45Z (E c2): reload5 softlock save on LIVE 03f3e338 (page cae8b398dd9c, SW active, iPad) → «Cung nữ bị ức hiếp» deals 2/2 tappable cards on 4/4 loads (cold + 3 reloads, 10–11 s after reload). FIXED on LIVE.
 Harness issue (log-only, for the harness owner): robot-rt e0cad544+dlgdom sat on the boot screen «Sửa soạn nhập cung · đủ cả» for > 60 min after its in-page unstick reload (09:16Z), and again > 8 min after resume=1 on LIVE a777 (11:31Z): no moments, stuckMin never fired. The same save boots in 10–22 s in a plain Playwright page on both builds → a harness wait, not a game hang.
+
+## T3 flight (from 11:54Z): LIVE 64444069 (page fa4c99882edd, CTM_BI e124b118), harness F 2e01affc+dlgdom, iPad, debut «Dâng <tài>» pick, watchdog = fresh-browser resume after 12 min silence (no harness self-reload stall)
+| life | bot | seed | ending | age | buổi | verdict |
+|---|---|---|---|---|---|---|
+| F2-ipad-1 | speed | 978583357 | RUNNING | | | |
+| F2-ipad-2 | sens | 1011141982 | RUNNING | | | |
+| F2-ipad-3 | cautious | 652439730 | RUNNING | | | |
