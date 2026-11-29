@@ -78,3 +78,22 @@ Total 558. Lead folds each file (validator --strict, read 10 random, rebuild jdl
 - 11ca7ef3: all 609 folded (writers RDW-A dtq/muoi/cn polished cc9291f7 · RDW-B cnv/nc/td · RDW-C ch/thd · RDW-D pf+arcs/bd · lead tt); Fold dlgs-play of 415 units before the fixes: 20 FAIL / 16157 (all fixed above, targeted reruns PASS); full gates running.
 - 984ed3e8 adapter + inventory (609) + validator rd. ecfe9831 style model tt 51 (validator --strict 0); dlgs-play rd sample 6 units Fold ALL PASS 236 (tt_co#4, tt_oan#7, tt_tranh#6, rc-tt-o05/o12/o13#open); shots looked at: speaker lit left, her dimmed right, title = speaker, card «Chính tuyến · … Hồi 1» after.
 - Test note: the first hồi must be fired inside a tap (jdayq holds every card the game posts at dawn / under an activity; a card she opens herself — DQ.user — shows). Same as the game: storyActs67 go() runs inside her tap.
+
+## FINAL (11/29 03:05Z) — review/road-dialogue c662bd3fdbd64db788138d9e87a6df75addfff15
+Base: LIVE origin/main dfb37c08 (newest, merged 01:57Z) + sideline-dlg-6 528af5ca. Built files (index.html, sw.js) = rebuilt on the merge.
+| gate | sha | result |
+|---|---|---|
+| dlgs-play Fold, all 609 rd units | cc06b6fc | ALL PASS 23781 |
+| dlgs-play iPad, every 3rd unit | cc06b6fc | ALL PASS 7926 |
+| dlgs_validate (2685 scenes) / rdlg-inventory --check / text-hygiene --static / dlgs-guard-scan / j72seeds | c662bd3f | 0 errors / ok (609) / PASS (0 new) / PASS / 256, 0 errors |
+| quickcheck (alone) | 9d9f2199 | PASS |
+| quickcheck (alone) | 480df684 | perf PASS (median of 3 new/live: render 345/312, tab 583/644, buổi 2137/2083, tasks>200 32/53); CORE: G4 95-next-dead 4 FAIL («B real» stale S.mg not healed within 2000 ms) |
+| next-dead.js run alone, same sha 480df684 vs LIVE dfb37c08 | A/B | branch ALL PASS · LIVE ALL PASS (fold + ipad, B stale + B real) → the quickcheck FAIL is a 2000 ms wake under load, not this branch |
+| rdc-play | a5ca44af | 1 FAIL tt_fixa L2 «rival same person while alive» [tt_fixa_9 v3 → tt_fixa_11 v17] |
+| rdc-play seeded A/B (Math.random seed 7, tt_fixa 2 lives) | 480df684 vs LIVE | branch ALL PASS 31 · LIVE ALL PASS 31 |
+| rdc-play full, fixed check | c662bd3f | running (result appended below) |
+| coop-e2e | a5ca44af | timeout / page closed — fails the same with the rd resolver disabled (A/B earlier); not this branch |
+rdc root cause: jroad rdCast recasts a rival who died or left (design, jroad.js:9/64); the test compared with the alive flag of the LAST sample, which can be a chapter old (ch.10 may not use v). Test now records whether the OLD rival was alive at the moment of the recast (pa); game code unchanged. rdc runs with scenes OFF (lib/dlgs-off 'off'), so the road-dialogue engine is not in that path.
+Fixes in this branch (all families scanned): tm96 old-love name never veiled (j61 k61Own); inventory rank pin; text-hygiene id skip + «từng muỗng» dup (= sideline-dlg-6); 5 new LIVE tests guarded via lib/dlgs-off (dress-contest-off, wx-garden-acts tap; kk78-hint-know, kk78-kri-ring, playstop-dayq off); j72 seeds merged per field (256/0).
+Shots (g5): speaker lit left, her figure dimmed right, box title = speaker (or the j61 veil of an unmet court name), card follows; a scene never plays twice (.kscn[data-vp-skip]).
+- LOG 03:05Z: SSK c662bd3f.
