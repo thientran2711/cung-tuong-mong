@@ -77,3 +77,9 @@ KIT CHECK: reuses kit people ring (§104), kit option card + kitOffIf (Cần row
 - LOOKED (own shots): iPad R2 visitor «Hoàng hậu … sang thăm» plays IN the ring (say box + «Tiếp» on top); Fold R4 after tap-through: ring back to plaques, «Sang buổi» live.
 - Laws: 3 ✓ (dead «Nghỉ một lát» at full Sức now dimmed with its reason; «Ngồi yên chờ tới tối» keeps the time road) · 4 ✓ · 7 ✓ no new odds words · 9 ✓ · 11 ✓ (family: every net — showModal, dqPaintQ, dqBring, dqWake — uses the one on-screen rule dqEncGhost) · 12 ✓ Fold + iPad.
 - Not proven by machine (worker's honest limit, kept): a real selection-day «Đông sở» run.
+
+## RV-198 VERDICT (29/11 ~01:45Z) — PLAYSTOP-DAYQ-2 review/playstop-dayq2 c178ab1a → **PASS (tests + report only; no game change)**
+- Diff vs unit G 35bc7b3d: dev/test/playstop-q2.js (new), d-ps-maid.js, d-ps-oan-sweep.js, this report. No dev/build, no built file → nothing in the game changes; may land with any unit (or stay a test branch).
+- My run: playstop-q2.js Fold + iPad ALL PASS with real taps (A «Áo trái mùa» held behind the night flip scene .kmov.kcf → played → card on screen → answered → «Sang buổi» live; B «Hàng chợ đen» → «Mua» → piece in chest, bạc spent → one tap closes the result → buổi turns; 0 page errors). The «held by design» reading matches the owner rule «no dialog under / over the flip scene» (OD 16/11 22:45Z) and jdayq gate (c).
+- Not re-run by me: d-ps-maid 3×6 and d-ps-oan-sweep full (worker's runs taken).
+- FOR MAIN (real game bug, not this branch): d-ps-oan-sweep C1 «covKill on her at Sức 3 → dead with no «Sắp kiệt sức» card first» FAILS on LIVE b6d0d649 too — a death with no warning (law 6a/3 territory); needs its own worker.
