@@ -764,3 +764,4 @@ RUNNING D: rv d-maid-road Bp3gfQru · rv d-giftin-like DDkUo2Rx · rv d-row8 CDa
 - 09:35Z D-FINAL-LIVES: full D re-run on LIVE 593f041c (rank/heir/oán, Fold+iPad real taps): 0 real stoppers; all harness flags checked by shot (ring sig, overlays with exit). Next: final-sha life + offline after 12:00Z.
 - (29/11 09:50Z) FOREMAN D c5 WAKE (ctx ~23 %): LIVE fa41179e unchanged; no ORDER/FOR D lines. D-FINAL-LIVES 09:40Z full D re-run on 593f041c (rank 44 · heir 26 · oan-sweep ALL PASS, Fold + iPad) → 0 real stoppers. No D LAND READY open. Seats 1/12.
 - (29/11 10:05Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (09:50Z WAKE, not stopped). Next re-check ~11:00Z.
+- (29/11 10:50Z) FOREMAN D c5 WAKE (ctx ~24 %) → FOR MAIN 200: LIVE **9ecf9ab0** (kpanel). No ORDER/FOR D lines. D: no LAND READY open; D-FINAL-LIVES E8T27iFj does the final-sha short life + offline check after the 12:00Z LAST PUSH (report by 14:30Z). Seats 1/12.
