@@ -29,6 +29,7 @@ Runtime: `DLGS_STEP=40 PICK=1 node dev/test/dlgs-play.js` (sample of every famil
 ## Tests
 - `node dev/test/ev-speech.js` (owner's real j71c card + «Lời nhận xét» titled speaker + «Danh hiệu mới»), Fold 755x1000 + iPad 1180x820: ALL PASS 32.
 - `node dev/test/kk81-dhcap-strip.js` (with the y05 fixture from the handover branch): ALL OK (title + picker plates still on the picture).
-- dlgs-play sample scan + kit-std-scan: see the RV READY message.
+- `DLGS_STEP=40 PICK=1 node dev/test/dlgs-play.js` (52 units across all 8 families × Fold + iPad, real tap on a choice + result + end): 4324 pass, 2 FAIL that were the test's own assumption (a choice that asks a further step keeps its card — now checked as «stays docked»); those 2 units re-run: ALL PASS 171. People-pick cards j68c-sea-034 / j7-021 → the §104 ring (by design).
+- `REPORT_ONLY=1 node dev/test/kit-std-scan.js` full: LIVE base 16 (2 rules: X06 «Tùy duyên» bare word on tab court, X08 chapter ellipsis — pre-existing) vs branch 20 (+4 X01 on the random «result» probe); `ONLY=result` re-run ×2 on both builds: X01 0 / PASS both → the +4 is the probe's random card, not this branch.
 
 Shots (looked at, dsf 1): /home/user/wt/evs-shots/evs/ (worker container, not in git).
