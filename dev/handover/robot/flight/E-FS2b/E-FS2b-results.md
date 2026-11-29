@@ -11,3 +11,4 @@ dlg 310,123 560x574; #mb overflow auto sh 767 ch 531 st 236 (bottom); div.k3righ
 
 2nd hit same life ~08:20Z: «Thái hậu bệnh nặng» class dlg kpsc kpanel (no kipdlg), .k3right h 0 sh 1181, #mb st 236 bottom, hooks [] — options «Tự tay hầu thuốc…/Mua thuốc quý dâng…» below screen. Evidence E-FS2b-ipad-2-nohit-Thaihau{.png,-dump.json}.
 3rd hit same life ~08:48Z y2 b~210: «Tỉnh thân» class dlg kpsc kpanel, .k3right h 0 sh 961, #mb st 251 (bottom) — 3 options below screen. Evidence E-FS2b-ipad-2-nohit-Tinhthan{.png,-dump.json}. L2 = 3 kpanel hits in ~210 buổi on 3fd9dd0e6880.
+4th hit same life ~09:20Z y3: «Có người đến» class dlg kpsc kpanel, .k3right h 0 sh 793 — 3 options below screen. Evidence E-FS2b-ipad-2-nohit-Conguoiden{.png,-dump.json}.
