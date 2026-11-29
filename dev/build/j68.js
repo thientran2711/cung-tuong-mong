@@ -130,7 +130,7 @@ function evBusyMonth(){return e68Busy()}
    - Mandatory ones (endings, news digest, pregnancy/birth, Thánh chỉ, festivals, story beats, tests, anything the player opened, anything tagged {must:1}) are never held.
    - Cooldowns: the same template not within E68S.tpl tuần; the same exact event (same actor + same text) not within E68S.key tuần (servant mishaps ~ once a season);
      the same actor is not featured in two optional events in a row. */
-const E68S={day:2,tpl:5,key:10,stale:6,hold:4};
+const E68S={day:2,tpl:5,key:10,stale:0,hold:4};/* NOTICE-ORDER (owner 29/11 ~19:18Z «báo lộn xộn», law 11): stale 6 → 0 tuần: a held OPTIONAL card (a visit, a servant's ask, a summons) lives only through the day it came in; it is never shown on a later day as a stale card of yesterday (the bots saw «Thái hậu triệu» / «Kẻ hầu xin» held from one morning to the next day's tối). Its line still goes to the log (evDropInfo) */
 const OPTPID=new Set(["vase","coldletter","embezzle","tuyen","thbenh","loveletter","h54met","h54sad","h54tut","h54show","cnvScold","cnvBribe","cnvFrame","cnvBlack","cnvFest","cnvWed"]);
 const OPTT=/^(Có người đến|Kẻ hầu xin|Hoàng thượng đến|Thái hậu triệu|Một ánh mắt|Việc của kẻ hầu|Việc khó xử|Hàng chợ đen|Thánh thượng ban thưởng|Thái hậu ban thưởng)$/;
 function evOptional(m){if(!m||m.must||m.nl||/end|pcm|nlcard/.test(m.cls||""))return false;if(m.opt)return true;
