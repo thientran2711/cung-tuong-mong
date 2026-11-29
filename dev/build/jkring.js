@@ -55,7 +55,7 @@ function css(){if(document.getElementById("k-ring"))return;const s=document.crea
 .kring-act .kscn-tag{position:static;display:inline-block;font-style:italic}
 body.kring-on #rtoast{z-index:290!important}body.kring-on #modal:not([hidden]){z-index:280!important}
 .kring-ui{position:absolute;z-index:60}
-/* §104.6 K-RING-INFO: the LEFT info pane of a focused person (kit panel; kitRing.open({info})) — under the ✕ ‹ › tabs (60), over the figure layer (10) */
+/* §104.7 K-RING-INFO: the LEFT info pane of a focused person (kit panel; kitRing.open({info})) — under the ✕ ‹ › tabs (60), over the figure layer (10) */
 .kring-info.dlg{position:absolute;z-index:58;margin:0;max-width:none;display:flex;flex-direction:column;min-height:0;padding:10px 12px 12px;box-sizing:border-box;will-change:transform,opacity}
 .kring-info .kring-ib{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px}
 .kring-info .kpbars{display:flex;flex-direction:column;gap:3px}.kring-info .kpbars>*{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
@@ -137,7 +137,7 @@ async function open(o){o=o||{};close(true);css();const m=kv();
  const tabs=document.createElement("div");tabs.className="pctabs kring-tabs";tabs.innerHTML=[["person","Từng người"],["group","Từng nhóm"]].map(([k,n])=>`<button type="button" class="pct" data-kr="${k}">${n}</button>`).join("");
  tabs.addEventListener("click",e=>{const b=e.target.closest("[data-kr]");if(b&&!R.busy)setMode(R,b.dataset.kr)});L.appendChild(tabs);R.tabs=tabs;
  /* a PICKER ring (o.acts: the caller's own choices): its kit title on top; the caller's own tabs (o.tabs = [{label,on,fn}]) replace «Từng người · Từng nhóm» */
- /* §104.6b the caller's own tabs (o.tabs = [{label,on,fn,bg}]) replace «Từng người · Từng nhóm» in EVERY mode (Hậu cung group tabs Chí tôn · Phi tần · Cung nhân …); a tab's bg = its own scene */
+ /* §104.7b the caller's own tabs (o.tabs = [{label,on,fn,bg}]) replace «Từng người · Từng nhóm» in EVERY mode (Hậu cung group tabs Chí tôn · Phi tần · Cung nhân …); a tab's bg = its own scene */
  if(o.tabs&&o.tabs.length&&!o.acts){tabs.innerHTML=o.tabs.map((t,k)=>`<button type="button" class="pct${t.on?" on":""}" data-kt="${k}">${esc(t.label)}</button>`).join("");tabs.onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-kt]");if(b&&!R.busy){const t=o.tabs[+b.dataset.kt];if(t.on)return;close(true);t.fn()}}}
  if(o.acts){if(o.tabs&&o.tabs.length){tabs.innerHTML=o.tabs.map((t,k)=>`<button type="button" class="pct${t.on?" on":""}" data-kt="${k}">${esc(t.label)}</button>`).join("");tabs.onclick=e=>{const b=e.target.closest("[data-kt]");if(b&&!R.busy){const t=o.tabs[+b.dataset.kt];close(true);t.fn()}}}else tabs.style.display="none";
   if(o.title){const tt=document.createElement("div");tt.className="kring-tt";tt.innerHTML=`<span class="kptitle">${esc(o.title)}</span>`+(o.sub?`<small>${esc(o.sub)}</small>`:"");L.appendChild(tt);if(o.tabs&&o.tabs.length)tt.style.top="52px"}}
@@ -201,7 +201,7 @@ async function reyield(R,n,force){const s=R.slots[R.sel];if(!s||(n===R.nPk&&!for
  const FG=focusGeo(R,s);R.fSc=FG.sc;R.fCx=FG.cx;R.fFeet=FG.feet;R.fT=`translate(${(FG.cx-s.__cx).toFixed(1)}px,${(FG.feet-s.__feet).toFixed(1)}px) scale(${FG.sc.toFixed(3)})`;await anim(s,R.fT,360)}
 function focusGeo(R,s){const m=kv(),g=geo(R),K=KIT_RING,grp=s.__g.members.length>1,fwS=s.offsetWidth,edge=8,need=plaqueNeed(m,R),P=paintX(s),hh=s.__feet-s.__top;
  let sc=(g.H*K.fhF[m])/hh;if(grp)sc=Math.min(sc,g.w*K.grpW[m]/fwS);let cx=g.w*(grp?K.fx[m]+.03:K.fx[m]);const feet=g.H*.995;
- /* §104.6 K-RING-INFO: with the LEFT info pane the figure stands in the room BETWEEN the pane and the board (panel | figure | board), centred there; it shrinks only when that room is too narrow (Fold) — never under the pane (§104.5) */
+ /* §104.7 K-RING-INFO: with the LEFT info pane the figure stands in the room BETWEEN the pane and the board (panel | figure | board), centred there; it shrinks only when that room is too narrow (Fold) — never under the pane (§104.5) */
  const IB=R.infoOn?infoBox(R):null,lb=IB?IB.x+IB.w+IB.gap:edge;
  const right=()=>cx+(P.r-s.__cx)*sc,left=()=>cx+(P.l-s.__cx)*sc;
  /* two fits, the bigger figure wins (Fold call, law 10 frame → layout): BESIDE = in the column between pane and board (iPad); UNDER = the figure stands under the pane's
@@ -232,7 +232,7 @@ function boxOf0(R,x){const s=R.slots[R.sel],sc=R.fSc,ox=R.fCx-s.__cx*sc,oy=R.fFe
 function closePk(R){if(R.pk){try{R.pk.destroy()}catch(e){}R.pk=null}if(R.ftg){R.ftg.remove();R.ftg=null}}
 function focusTag(R,x){if(R.ftg)R.ftg.remove();const b=boxOf(R,x);const t=tagEl(x.p,"kring-ftg",1);t.style.left=(b.x+b.w/2)+"px";t.style.top=(b.y+b.h+2)+"px";R.W.appendChild(t);try{kitNameTagFit(t)}catch(e){}
  /* KK84 K-RING-PLATE: the big figure's feet reach the floor → the tag rides up over the lower legs by its REAL height (measured), whole inside the layer, never over a face */{const h=t.offsetHeight||40;if(b.y+b.h+2+h+KIT_RING.tagPad>R.L.g.H)t.style.top=Math.max(b.y+b.h*.6,R.L.g.H-h-KIT_RING.tagPad)+"px"}R.ftg=t;if(!calm())t.animate([{opacity:0},{opacity:1}],{duration:220,fill:"both"})}
-/* §104.6 K-RING-INFO (owner OD 29/11 ~20:05Z «thông tin … nằm ở khung bên trái»; HC-RING KIT REQUEST): kitRing.open({info:(p,i)=>Node|html}) — a focused PERSON
+/* §104.7 K-RING-INFO (owner OD 29/11 ~20:05Z «thông tin … nằm ở khung bên trái»; HC-RING KIT REQUEST): kitRing.open({info:(p,i)=>Node|html}) — a focused PERSON
    (a person slot, or a group member who steps out) shows the caller's info in ONE kit panel (.dlg.kpanel.kring-info) docked LEFT: x = KIT_SIZE.edge, width KIT_SIZE.pane.w[kv],
    top under the ring's title / tabs, bottom one edge above the layer floor, the body scrolls inside (never cut). The figure stands between the pane and the board (focusGeo);
    the board stays RIGHT. Re-drawn on every personPick (after an act the numbers are the new ones). Gone on back / close / the group board. */
@@ -292,7 +292,7 @@ function listen(R){const s=R.slots[R.sel],M=s.__g.members;const nm=p=>{const q=p
 /* a member STEPS OUT of the group toward her: she comes forward, the others dim and draw back */
 async function stepOut(R,x){if(R.busy)return;R.busy=1;try{closePk(R);const s=R.slots[R.sel],M=s.__g.members;
  const ps=[];M.forEach(y=>{if(y===x)return;const t=(y.lift?`translateY(${-y.lift}px) `:"")+`translateX(${(y.cx<x.cx?-1:1)*y.fw*.12}px) scale(.94)`;ps.push(anim(y.el,t,420));if(!calm())y.dim.animate([{opacity:0},{opacity:1}],{duration:420,fill:"forwards"}).onfinish=()=>{y.dim.style.opacity="1"};else y.dim.style.opacity="1"});
- x.el.style.zIndex="9";ps.push(anim(x.el,`scale(1.06)`,460));/* the plaques are placed on the cluster as it ENDS (every member's move done) */await Promise.all(ps);/* §104.6: the member who steps out gets the LEFT info pane → the cluster re-yields into the room between pane and board */const io=!!R.o.info&&!R.o.groups;R.infoOn=io;if(io)infoPane(R,x);await reyield(R,personN(R,x),io);
+ x.el.style.zIndex="9";ps.push(anim(x.el,`scale(1.06)`,460));/* the plaques are placed on the cluster as it ENDS (every member's move done) */await Promise.all(ps);/* §104.7: the member who steps out gets the LEFT info pane → the cluster re-yields into the room between pane and board */const io=!!R.o.info&&!R.o.groups;R.infoOn=io;if(io)infoPane(R,x);await reyield(R,personN(R,x),io);
  /* boxOf reads the member box unscaled: correct for the step-out scale */personPickScaled(R,x,1.06);R.repick=()=>personPickScaled(R,x,1.06)}finally{R.busy=0}}
 function personPickScaled(R,x,k){const fw=x.fw,fh=x.fh,l=x.left,lf=x.lift||0;x.left=l-(fw*(k-1))/2;x.lift=lf+fh*(k-1);x.fw=fw*k;x.fh=fh*k;try{personPick(R,x)}finally{x.left=l;x.fw=fw;x.fh=fh;x.lift=lf}}
 /* RING-BUILD-4 WATCH (one 250 ms check while the ring is open):
@@ -328,7 +328,7 @@ async function back(R,quick){closePk(R);dfLeave(R);infoDrop(R);R.infoOn=false;co
  const from=s.style.transform;place(R);const to=s.style.transform;if(!quick&&!calm()){s.animate([{transform:from},{transform:to}],{duration:420,easing:E});R.slots.forEach((o,k)=>{if(k!==i)o.animate([{opacity:0},{opacity:1}],{duration:320,delay:120,fill:"backwards"})})}yieldCard(R)}finally{R.busy=0}}
 function close(now){const R=CUR;if(!R)return;CUR=null;clearInterval(R.watch);infoDrop(R);document.body.classList.remove("kring-on");cancelAnimationFrame(raf);closePk(R);dfLeave(R);try{if(kitScene.cur&&kitScene.cur.L===R.L)kitScene.close(!!now);else R.L.remove()}catch(e){try{R.L.remove()}catch(_){}}}
 const kitRing=window.kitRing={open,close,groupsOf,get cur(){return CUR},
- /* §104.6c swap the scene picture in place (C's painted backdrop arrives, a season / time change) */setBg:u=>{try{const b=CUR&&CUR.L.querySelector(".kscn-bg");if(b&&u)b.style.backgroundImage=`url('${String(u).replace(/'/g,"%27")}')`}catch(e){}},infoBox:()=>CUR&&CUR.info?CUR.info.getBoundingClientRect():null,
+ /* §104.7c swap the scene picture in place (C's painted backdrop arrives, a season / time change) */setBg:u=>{try{const b=CUR&&CUR.L.querySelector(".kscn-bg");if(b&&u)b.style.backgroundImage=`url('${String(u).replace(/'/g,"%27")}')`}catch(e){}},infoBox:()=>CUR&&CUR.info?CUR.info.getBoundingClientRect():null,
  turnBy:d=>CUR&&turnBy(CUR,d),turnTo:i=>CUR&&turnTo(CUR,i),focus:()=>CUR&&focus(CUR),back:()=>CUR&&back(CUR),setMode:m=>CUR&&setMode(CUR,m),pick:i=>{const P=CUR&&CUR.pk;return P},
  front:()=>CUR?front(CUR):-1};
 /* ---------- wiring (prototype): a crowded place visit opens the ring over the place stage ---------- */

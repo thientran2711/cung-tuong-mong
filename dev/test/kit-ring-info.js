@@ -1,4 +1,4 @@
-/* KIT §104.6 K-RING-INFO test (KK91): kitRing.open({info, tabs:[{label,on,fn,bg}]}) — Fold 755x1000 + iPad 1180x820, kit sample kitPgRingInfo.
+/* KIT §104.7 K-RING-INFO test (KK91): kitRing.open({info, tabs:[{label,on,fn,bg}]}) — Fold 755x1000 + iPad 1180x820, kit sample kitPgRingInfo.
    PASS = focus shows ONE .kring-info pane LEFT of the board; figure painted box ∩ pane = 0 px²; pane ∩ every plaque = 0; pane inside the layer; pane gone after back;
    a tab tap opens that tab's own scene (bg url changes); no page error. usage: node dev/test/kit-ring-info.js <url> [shotdir]   (KMUT=1 → the pane is ignored by focusGeo → must FAIL) */
 const {chromium}=require('playwright');const boot=require('./kit-ring-boot.js');const [,,URL,OUT]=process.argv;if(OUT)require('fs').mkdirSync(OUT,{recursive:true});
