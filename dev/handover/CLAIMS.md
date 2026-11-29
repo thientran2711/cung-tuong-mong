@@ -898,3 +898,4 @@ F-HARNESS-P2 (map pan + wardrobe season) | review/flight2-harness-p2 | session_0
 COOP-REBIRTH-RESYNC BIG RV | review/coop-rebirth-resync 4b6a8989 | (Foreman B ROOT 4 opening) | RUNNING | 29/11 08:55Z
 F-DEMOTE-RV (BIG rv, rank drops no visible reason) | review/f-demote-rv | session_01UV1SzhBnWykmzuHYqXq6Jm (opus, Foreman F ROOT 9) | RUNNING | 29/11 09:50Z
 F-CHONSO-RV (BIG rv, empty Chọn sổ dead ✕ mid-life) | review/f-chonso-rv | session_01UV1SziWt1XYfFSDFztEsED (opus, Foreman F ROOT 9) | DONE REAL PLAYSTOP ef549e03 LAND READY; independent verify F-CHONSO-RV2 session_01UV1SzhBSvaXxa8hykBXiSt (opus) RUNNING | 29/11 10:25Z
+COOP-REBIRTH-RESYNC BIG RV r2 | review/coop-rebirth-resync-rv a0844fec | session_01N1tNP5ifKrSgD37H3h3WSj | RUNNING | 29/11 10:50Z (r1 3mEZdrWt rolled, archived)
