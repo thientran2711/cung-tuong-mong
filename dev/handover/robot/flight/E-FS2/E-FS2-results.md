@@ -11,7 +11,7 @@ Coordinator: Foreman E session_01DgYSWnfmRbkZT23NQSBKD2. Brief: dev/handover/bri
 | 5 | 213888 | 7a717178dfed | Ban hoa b1 (board 2/10) INVALID |
 | 6 | 94531 | 7a717178dfed | retired b545 yr4 (dress-chest wander ~15 min + mismatch) |
 | 7 | 149557 | 7215a9bf242f | Ban hoa b1 (board 3/10) INVALID |
-| 8 | 432294 | 7215a9bf242f (pinned local copy :8898) | RUNNING at b900 yr7 at 07:18Z |
+| 8 | 432294 | 7215a9bf242f (pinned local copy :8898) | DONE «Xuất gia làm ni cô» age 27 b1274, 13547 taps, dead 0, stuck 0, 0 PLAYSTOP; bugs 11 (SAVE STALE ×13 harness, kipgo ×1, harness picker stalls ×11: 5 of them with last refused tap = disabled «Sang ngày mới» (DAYQ family) and the harness got out by tapping dress-chest tabs) — VALID |
 | 9 | 1204622 | 565f537ce8b2 | Ban hoa b1, no board («Cúi đầu chờ xét») INVALID (ruling a), BANHOA family |
 | 10 | 1184437 | 565f537ce8b2 | abandoned b~150 after 2 no-reachable-button dialogs (REAL PLAYSTOP) |
 | 11 | 1406102 | 63bf7a613e4d (auto-pin :8944) | RUNNING at b450 yr4; 1 no-reachable-button dialog «Cấm cung giới nghiêm» |

@@ -439,3 +439,26 @@ Format: game date · screen · feeling · what happened · shot (relative to the
 - year 7 · turn 74 · tuần 0 · buổi 1 · rank 0 · .dlg «Bổng lộc tháng ba» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-880.png
 - year 7 · turn 75 · tuần 2 · buổi 1 · rank 0 · page «Cảnh Phúc cung · Dưỡng Xuân hiên · Ở đây còn 1 ngư» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-900.png
 - year 7 · turn 77 · tuần 1 · buổi 1 · rank 0 · .dlg «Việc khó xử» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-920.png
+- year 7 · turn 79 · tuần 0 · buổi 1 · rank 0 · .dlg «Bổng lộc tháng tám» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-940.png
+- year 7 · turn 80 · tuần 2 · buổi 1 · rank 0 · page «Cảnh Phúc cung · Dưỡng Xuân hiên · Ở đây còn 1 ngư» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-960.png
+- year 7 · turn 82 · tuần 1 · buổi 1 · rank 0 · .dlg «Một ánh mắt» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-980.png
+- year 8 · turn 83 · tuần 0 · buổi 0 · rank 0 · .kscn «» · ODD · [harness] picker stalled 15 steps / 25 s on .kscn «» without a real tap (noclose 16; last refused tap: disabled «Sang ngày mới») → tapped «Trang sức» · -
+- year 8 · turn 83 · tuần 0 · buổi 0 · rank 0 · .kscn «» · ODD · [harness] picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: disabled «Sang ngày mới») → tapped «Tất cả» · -
+- year 8 · turn 83 · tuần 0 · buổi 0 · rank 0 · .kscn «» · ODD · [harness] picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: disabled «Sang ngày mới») → tapped «Hoa điền» · -
+- year 8 · turn 83 · tuần 0 · buổi 0 · rank 0 · .kscn «» · ODD · [harness] picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: disabled «Sang ngày mới») → tapped «Quay phải» · -
+- year 8 · turn 83 · tuần 0 · buổi 0 · rank 0 · .kscn «» · ODD · [harness] picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: disabled «Sang ngày mới») → tapped «Trâm cài» · -
+- year 8 · turn 84 · tuần 0 · buổi 1 · rank 0 · .dlg «Bổng lộc tháng giêng» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1000.png
+- year 8 · turn 85 · tuần 2 · buổi 1 · rank 0 · page «Cảnh Phúc cung · Dưỡng Xuân hiên · Ở đây còn 1 ngư» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1020.png
+- year 8 · turn 87 · tuần 1 · buổi 1 · rank 0 · page «Cảnh Phúc cung · Dưỡng Xuân hiên · Ở đây còn 1 ngư» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1040.png
+- year 8 · turn 89 · tuần 0 · buổi 1 · rank 0 · .dlg «Bổng lộc tháng sáu» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1060.png
+- year 8 · turn 90 · tuần 2 · buổi 1 · rank 0 · .dlg «Y phục dự Tiết Vạn thọ» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1080.png
+- year 8 · turn 92 · tuần 1 · buổi 1 · rank 0 · .dlg «Hoàng thượng» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1100.png
+- year 8 · turn 94 · tuần 0 · buổi 1 · rank 0 · #kmrew «» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1120.png
+- year 9 · turn 95 · tuần 2 · buổi 1 · rank 0 · .dlg «Việc khó xử» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1140.png
+- year 9 · turn 97 · tuần 1 · buổi 1 · rank 0 · .dlg «Đồ thất lạc» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1160.png
+- year 9 · turn 99 · tuần 0 · buổi 1 · rank 0 · .dlg «Bổng lộc tháng tư» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1180.png
+- year 9 · turn 100 · tuần 2 · buổi 1 · rank 0 · .dlg «Tết Thất tịch · Lời mời: Thi xâu kim dưới trăng» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1200.png
+- year 9 · turn 102 · tuần 1 · buổi 1 · rank 0 · .dlg «Có người bán tin» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1220.png
+- year 9 · turn 104 · tuần 0 · buổi 1 · rank 0 · .dlg «Có người đến» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1240.png
+- year 9 · turn 105 · tuần 2 · buổi 1 · rank 0 · .mapsc «» · LOOK · every-20-buổi look (runner: write how it feels) · shots-E-FS2-ipad-8/m-look-1260.png
+- year 10 · turn 107 · tuần 0 · buổi 0 · rank 0 · ending · EVENT · life over: Xuất gia — Xuất gia làm ni cô · age 27 · buổi 1274 · bugs 11 · stuck 0 · dead buttons 0 · shots-E-FS2-ipad-8/end.png
