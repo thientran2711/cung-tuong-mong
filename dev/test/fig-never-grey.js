@@ -4,9 +4,10 @@
    stage is up (nothing rebuilds it: only the fix may bring the pictures back). With 0 player action, within 30 s of the line working, every visible
    KNOWN person on the stage must stand with her own figure (img.figimg, not the j59 silhouette, loaded). Also: a figure file the CDN says is absent
    (404) still ends as the silhouette (no endless asking: at most a few requests). Devices: Fold 755x1000 + iPad 1180x820.
-   usage: node dev/test/fig-never-grey.js <index.html> [WxH,...]   exit 1 on FAIL.  MUTATE: run on the LIVE 64444069 index.html → FAIL. */
+   Then (first size) BUOI=100 buổi of play: every buổi, once the stage settles (≤ 8 s), 0 known people with figure art stand grey or empty.
+   usage: [BUOI=100] node dev/test/fig-never-grey.js <index.html> [WxH,...]   exit 1 on FAIL.  MUTATE: run on the LIVE 64444069 index.html → FAIL. */
 const {chromium}=(require('./lib/bigpage'),require('playwright'));const path=require('path');const SRC=path.resolve(process.argv[2]||path.join(__dirname,'../../index.html'));
-const SIZES=(process.argv[3]||'755x1000,1180x820').split(',');
+const SIZES=(process.argv[3]||'755x1000,1180x820').split(',');const BUOI=+(process.env.BUOI||100);
 (async()=>{const b=await chromium.launch();let fails=0;const chk=(n,ok,v)=>{console.log((ok?'ok  ':'FAIL')+' '+n+' '+JSON.stringify(v).slice(0,600));if(!ok)fails++};
  for(const wh of SIZES){const [W,H]=wh.split('x').map(Number);const p=await b.newPage({viewport:{width:W,height:H}});const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,140)));
   await p.route('**/assets.json',r=>r.fulfill({status:404,body:''}));let down=true,gone=null;const hits={};
@@ -34,5 +35,11 @@ const SIZES=(process.argv[3]||'755x1000,1180x820').split(',');
   const tgt=fin[0];if(tgt){gone=tgt.want;const h0=hits[gone]||0;await p.evaluate(g=>{document.querySelectorAll('#tokens img.figimg').forEach(im=>{if((im.getAttribute('src')||'').split('?')[0].endsWith(g))im.src=im.getAttribute('src').split('?')[0]+'?v=404'})},gone);
    await p.waitForTimeout(15000);const st=await state();const me=st.find(x=>x.want===tgt.want);const n=(hits[gone]||0)-h0;
    chk(`${wh} absent file (404): ends as the silhouette, asked a bounded number of times (${n})`,me&&!me.ok&&n<=8,{me,n});gone=null}
+  /* 100 buổi of play (pictures answer as from a full «Tải hết» cache): a known person with figure art never stands grey / empty after the stage settles */
+  if(BUOI&&wh===SIZES[0]){await p.evaluate(()=>{renderStage=window.__rs0});let grey=[],n=0,seen=0;
+   for(let i=0;i<BUOI;i++){await p.evaluate(()=>{try{window.__bot=1;used=4;nextBuoi()}catch(e){}window.__bot=0;Q.length=0;try{if(typeof DIL!=='undefined'&&Array.isArray(DIL))DIL.length=0}catch(e){}const m=document.getElementById('modal');if(m)m.hidden=true;try{render()}catch(e){}});
+    let st=[];const t0=Date.now();while(Date.now()-t0<8000){st=await state();if(st.every(x=>x.ok))break;await p.waitForTimeout(250)}
+    n++;seen+=st.length;st.filter(x=>!x.ok).forEach(x=>grey.push([i,x.n,x.src,x.want]))}
+   chk(`${wh} ${n} buổi: 0 known people with figure art left grey / empty (${seen} person-buổi seen)`,!grey.length&&seen>0,grey.slice(0,8))}
   chk(`${wh} no page errors`,!errs.length,errs.slice(0,3));await p.close()}
  await b.close();console.log(fails?'FIG-NEVER-GREY FAIL '+fails:'FIG-NEVER-GREY PASS');process.exit(fails?1:0)})();
