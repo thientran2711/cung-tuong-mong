@@ -44,6 +44,15 @@ const TAP0=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
     since review/day-queue-2 (owner 24/11 ~22:02Z) the cards of the room wait while she is on the dais, so a bot that never taps it holds the room night for ever */
  const kp=document.querySelector('#kpodov .kpod-next');if(kp&&kp.offsetParent!==null&&!kp.disabled){kp.click();return'x'}
  /* 1c (RV-173 coop-clear-rv173 8e1121d3: tap the held «Tiếp ▸») = step 0 above, which taps it only when it is really the top of the screen — a player cannot tap a covered card (COOP-QCARD) */
+ /* 2a. a KIT §81 scene's ONE end button (kitSceneEnd j93: `.km-endon > .kmend` «Tiếp theo» / «Đã hiểu» / «Ta biết rồi») — the kmStage scenes (.kmov:
+    flip tablet «Hoàng thượng lật thẻ bài», edict, bloom, gloom, ink, soft) AND the new-day picture (jne kitNewDay on #dawn «Bình minh …»). They never close
+    by themselves; a player taps that button (lib/kmscene.js __kmNext is the same selector, solo tests). A tap on the dawn picture before its button shows
+    skips to the button (jne host.onclick), as a player does. Before (RV r2 coop-rebirth-end on 8f287017, 30/33 twice: once on the dawn, once on the flip
+    tablet over the room's cards): only coop-e2e's own clear() tapped .kmend → this bot and the others sat on the scene for ever (both seats pend).
+    Tapped only when it is really the top of the screen at its centre. Count: window.__kmEndN. */
+ {const e=[...document.querySelectorAll('.km-endon > .kmend')].find(x=>x.offsetParent!==null&&!x.disabled&&x.getClientRects().length);
+  if(e){const r=e.getBoundingClientRect();const h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(h&&(h===e||e.contains(h))){window.__kmEndN=(window.__kmEndN||0)+1;e.click();return'x'}}
+  else{const d=document.getElementById('dawn');if(d&&!d.hidden&&d.classList.contains('on')&&d.querySelector('.kne-beat')){window.__kmEndN=(window.__kmEndN||0)+1;d.click();return'x'}}}
  if(!window.__noclose){const kc=[...document.querySelectorAll('.kmov [data-km-close],.kmov .krevok')].find(x=>vis(x)&&x.getClientRects().length);if(kc){kc.click();return'x'}}
  {const sc=document.querySelector('body.kscn-on .kscn');if(sc&&sc.querySelector('.kdv-box')&&getComputedStyle(sc).visibility!=='hidden'){window.__kscnN=(window.__kscnN||0)+1;sc.click();return'x'}}
  const kf=[...document.querySelectorAll('.kfoc-next')].find(x=>x.offsetParent!==null);if(kf){window.__kfocN=(window.__kfocN||0)+1;kf.click();return'x'}
