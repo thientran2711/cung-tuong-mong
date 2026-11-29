@@ -1,5 +1,7 @@
 # E-KPANEL-FIX review — E-KPANEL-RV (BIG, PLAY-STOPPER, kit; for KK83)
 
+**10:05Z NOTE: review/e-kpanel-fix-rv is REFERENCE ONLY, NOT a land sha.** The landing sha is RV-197c's decider review/e-kpanel-fix-rv197c 9ecf9ab0 (MAIN 199 08:05Z / Foreman E 09:48Z). r2 below = an independent PASS of the E part (2ded3da5) on LIVE fa41179e. Dump replays on 9ecf9ab0 (normal motion, place ring closed): E-FS2b ipad-2 Daihan (kipdlg) 1180x820 3/3 · E-S4F nohit-1795941313427 (kipdlg, iPad Pro) 1366x1024 3/3 · E-S5F y5t52 (khdlg) 1180x820 2/2 · E-FS4 speed-6 daiphong 1180x820 4/4 options reachable; KIT_REACH 0, 0 page errors in all 4. A save reload rebuilds the dialog healthy, so these replays show no harm on those exact saves; they do not reproduce the stuck state.
+
 ## r2 (29/11 09:55Z) — VERDICT: **PASS** · review/e-kpanel-fix-rv = merge 74d695a1 (+ this file), FF of LIVE fa41179e
 PRIORITY #1 CHECK: as r1 (no other option-reach guard on main / review/*; review/kpanel-rv197c not on origin, so no competing sha). KK83's 2 conditions (MAIN 199 07:29Z / 07:48Z) are checked below.
 KIT CHECK: reuses kpanel, the 32.5 fit family (#mb as the one scroller), KIT.md §32.5d in place; no new frame / chip / card.
