@@ -5,7 +5,7 @@
    talent for that contest pinned top (SC7[kind].f) so she places first by the contest's own formula. Then ONLY real taps (Playwright click
    on the element the player sees): «Dự thi …» → the result → every dialog / scene of the day → «Sang buổi» … → the end of tối → the night.
    Prints what the day gave: her night record, the Kính sự phòng card, the flip choice (nfch) seen. */
-const {chromium}=require('playwright');const D=require('./lib/device');const fs=require('fs'),path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; review road-dialogue r1, law 11) */;const D=require('./lib/device');const fs=require('fs'),path=require('path');
 const [,,ROOT,OUT,TAG]=process.argv;fs.mkdirSync(OUT,{recursive:true});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const srv=await D.serveRoot(ROOT);const b=await chromium.launch();const sum={};

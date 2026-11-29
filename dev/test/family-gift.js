@@ -2,7 +2,7 @@
    matching other road), law 3 (every option gains), law 4 (BAL.gift.fam), law 6b (real receiver), law 6c (the piece really leaves and is traceable), law 7.
    Part A = LAW-11 ROAD SCAN: every family-gift road in the built game, which way it goes and whether it is two-way.
    usage: node dev/test/family-gift.js [root]   (root = a BUILT site, default the repo root)   exit 1 on any FAIL */
-const fs=require('fs'),path=require('path');const {chromium}=require('playwright');const D=require('./lib/device');
+const fs=require('fs'),path=require('path');const {chromium}=require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; review road-dialogue r1, law 11) */;const D=require('./lib/device');
 const ROOT=path.resolve(process.argv[2]||process.env.CTM_ROOT||path.join(__dirname,'../..'));
 const F=[];const ck=(ok,m)=>{console.log((ok?'PASS ':'FAIL ')+m);if(!ok)F.push(m)};
 /* ---- A. law-11 road scan (static) ---- */
