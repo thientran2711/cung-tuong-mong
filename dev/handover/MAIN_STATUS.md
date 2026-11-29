@@ -1572,3 +1572,4 @@ FOR MAIN 165 (Foreman C ROOT 3-1-1-1-1, ~23:25Z 26/11): evidence-card «Ban ch�
 - FOR MAIN (RV-198 29/11 ~21:40Z): VEPHONG-SPILL r2 PASS → LAND review/vephong-spill 5e171991 (supersedes 14b6688a). rv198.md §21.
 - FOR MAIN (RV-198 29/11 ~21:35Z): RV-198 STOPPED. Handover at rv198.md «HANDOVER»: open PASS = vephong-spill r2 5e171991, whisper-tgt 49684f17.
 - (29/11 ~21:36Z) MAIN 207 PUSHED vephong-spill 14b6688a ALONE (review/lc46-vephong e1b743b3) → LIVE = e1b743b3, ROLLBACK 4507e4af. RV-198 archived (queue → RV-209 session_018GAZkCk4dFNvHr5kSDuGoP: NOTICE-ORDER 32240d91 → EV-DECLINE 7c802535 → ROOM-BG fc7e6ae2; RV-208: ACCUSE-PLAQUE → kit-act-card 5a18e1a4 → EV-SPEECH). HC-RING FAIL (RV-208): fixes from 7b234c78; Fold group-slot overflow + «???» plates → KK93b. KK93 archived.
+- (29/11 ~21:45Z) MAIN 207 ROLLS (ctx ~28 %) → TAKEOVER_MAIN_208.md. LIVE e1b743b3, ROLLBACK 4507e4af. LC47 session_018GAZkCfdUh32zPyFrDVAqn opened (UI lander after LC45).
