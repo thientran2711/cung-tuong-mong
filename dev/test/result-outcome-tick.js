@@ -16,7 +16,7 @@ const {chromium}=require('playwright');const [,,URL,SIZE,NA]=process.argv;
  const R=await p.evaluate((NA)=>{let sd=7*9973;Math.random=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};
   const kl=document.getElementById('kload');if(kl)kl.remove();try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById('title').hidden=true;for(let i=0;i<200;i++){try{nlNew()}catch(e){}start();if(S&&!isSrv())break}
   const T=h=>String(h||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
-  const drain=()=>{let g=0;while(Q.length&&g++<40){const m=Q[0];try{if(m&&m.opts&&m.opts.length){let i=m.opts.findIndex(c=>!c.off&&!(c.fx&&c.fx.bac&&S.bac+c.fx.bac<0));chooseM(i<0?0:i);if(Q[0]===m)Q.shift()}else Q.shift()}catch(e){Q.shift()}}Q.length=0;S.mg=0;const M=document.getElementById('modal');if(M)M.hidden=true};
+  const drain=()=>{let g=0;while(Q.length&&g++<40){const m=Q[0];try{if(m&&m.opts&&m.opts.length){let i=m.opts.findIndex(c=>!c.off&&!(c.fx&&c.fx.bac&&S.bac+c.fx.bac<0));chooseM(i<0?0:i)}else closeModal()/* closed as she would: the night / dawn flow goes on */;if(Q[0]===m)Q.shift()}catch(e){Q.shift()}}Q.length=0;S.mg=0;const M=document.getElementById('modal');if(M)M.hidden=true};
   drain();const base=ser();const fresh=()=>{deser(base);Q.length=0;S.bac=Math.max(S.bac,900);S.suc=Math.max(S.suc,90);S.dead=false;S.buoi=0;used=0};
   fresh();deal();const names=[...new Set((deck||[]).map(a=>a.n).concat(directActs().map(a=>a.n)))].slice(0,+NA||40);
   const TIMERX=/sang buổi mới|sang tuần mới|ngủ một đêm|ân thưởng sau đêm|bổng lộc/i;const STAT=RKEYS.map(([k,n])=>[k,n]);
@@ -25,9 +25,10 @@ const {chromium}=require('playwright');const [,,URL,SIZE,NA]=process.argv;
    deck=[a];const bf=rsnap();window.__lastOk=null;try{window.__bot=1;act(0)}catch(e){}finally{window.__bot=0}try{render()}catch(e){}/* the render after a tap closes the act's Sổ ghi line (jlogsync), as in play */const ok=window.__lastOk;
    drain();/* the act's own dialog (a staged act, its choice) is part of the act: measured after it, before the clock moves */
    const mid={};STAT.forEach(([k])=>mid[k]=S[k]||0);const inv0=(typeof kitOwned==="function"?kitOwned():S.inv||[]).slice();const moved=new Set(STAT.filter(([k])=>mid[k]!==bf[k]).map(([k,nm])=>nm));
-const t0=`${S.year}/${S.month}/${S.tuan}`,b0=`${t0}/${S.buoi||0}`;const bt=rsnap();for(let g=0;g<10&&`${S.year}/${S.month}/${S.tuan}`===t0&&!S.dead;g++){window.__bot=1;try{nextBuoi()}catch(e){}window.__bot=0;drain()}
+const t0=`${S.year}/${S.month}/${S.tuan}`,b0=`${t0}/${S.buoi||0}`;const bt=rsnap();for(let g=0;g<10&&`${S.year}/${S.month}/${S.tuan}`===t0&&!S.dead;g++){window.__bot=1;try{if((S.buoi||0)>=B4L)endTurn();else nextBuoi()}catch(e){}drain();window.__bot=0}
    if(S.dead){out.push({n,skip:"died"});continue}
    const came=(typeof kitOwned==="function"?kitOwned():S.inv||[]).filter(e=>!inv0.includes(e)).map(e=>{try{return T(kitInvName(e))}catch(x){return""}}).filter(Boolean);
+   try{window.__kneHold=0;window.__kneMute=0;window.__aaPend=0;try{SELX_RES_HOLD=0}catch(x){}/* jselxday holds cards while a day-start pick is open */;if(S.tonight==="me")S.tonight=""/* jne nightOn: her night card is over */;document.querySelectorAll('#kneov').forEach(e=>e.remove())}catch(e){}/* the night overlay she has closed by now (jne holds cards while it is up) */
    window.kaLastResult=null;resultShow(a.n,bf,ok==null?null:ok);const K=window.kaLastResult;
    const items=K?[].concat(...K.rows.filter(r=>r.k==="duoc"||r.k==="mat").map(r=>r.items)).map(T):[];
    const leak=items.filter(x=>{const st=STAT.find(([k,nm])=>new RegExp("^"+nm+"\\s*[+−-]\\s*\\d").test(x));if(st)return !moved.has(st[1])/* a stat row: judged by its number (did the act move it?), not by its «why» words */;if(TIMERX.test(x))return true;const m=x.match(/^(.*) vào Tư trang$/);return !!(m&&came.includes(m[1]))});
