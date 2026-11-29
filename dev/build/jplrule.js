@@ -92,6 +92,9 @@ window.homeWay=homeWay;
    (the #next road, so every day-end wrapper runs) and the new day starts in her room (endTurn). */
 function homeGo(){try{const w=homeWay();if(!w||w.at||!w.ok||Q.length)return false;
  if(w.fit){goTo("home");return S.place==="home"}
+ /* a big moment of this buổi still on screen (kit scene / mini-game / podium: jdayq dqOldPending) holds the buổi turn: start nothing and pay
+    nothing now (the scene covers the bar; the walk is taken after it), never a paid walk that cannot turn the buổi */
+ try{if(typeof dqOldPending==="function"&&dqOldPending())return false}catch(e){}
  if(w.spill){walkSpillGo("home",{pass:1});return true}
  if(w.night){const nx=document.getElementById("next");if(nx&&!nx.disabled&&typeof nx.onclick==="function")nx.onclick();else nextBuoi();return true}
  return false}catch(e){console.error("homeGo",e);return false}}
