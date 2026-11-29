@@ -108,6 +108,9 @@ function partsOf(pg){if(pg==="slots")return[$("slots"),$("pdwrap")];if(pg==="opt
 let PAST=null;
 function park(){const M=$("modal");if(!M)return;["#slots","#pdwrap",".xiowrap",".optwrap",".cloudwrap",".offwrap"].forEach(s=>{const n=M.querySelector(s);if(n)BOX.appendChild(n)})}
 let HM=null,SM=null;
+function kpMark(m){try{if(m&&typeof m==="object")m.__kpt=1}catch(e){}return m}
+/* a title page drawn on #modal (home menu, a .kpt-mount page, a Sổ mây page) */
+const kpOnScreen=M=>!!(M&&!M.hidden&&M.querySelector(".kpmenu,.kpt-mount,.kcl-body"));
 /* the sổ list (j6) was drawn with the old .main / .btn buttons: give it the kit's one button (.kbtn primary, .kbtn.alt the other).
    Thiết lập keeps what the kit already makes of its parts (Chép sổ / Nạp sổ are kit cards). */
 function kitBtns(box){const s=box.querySelector("#slots");if(!s)return;s.querySelectorAll("button.main").forEach(b=>{b.classList.remove("main");b.classList.add("kbtn")});
@@ -117,12 +120,19 @@ function mount(){const M=$("modal");if(!SM||Q[0]!==SM||M.hidden)return;const box
  if(PG==="past"){box.innerHTML=pastBody()}else if(PG==="notes"){box.innerHTML=window.CTM_NOTES_UI?CTM_NOTES_UI.body():""}else partsOf(PG).forEach(n=>{if(n)box.appendChild(n)});
  kitBtns(box);
  noSeal(M);const mr=$("mr");if(mr)mr.innerHTML=`<button class="kbtn alt" data-tgo="${PG==="notes"?"opt":"home"}">‹ Lui</button>`}
-function dropAll(){const M=$("modal");park();[HM,SM].forEach(m=>{if(!m)return;const i=Q.indexOf(m);if(i>=0)Q.splice(i,1)});HM=SM=null;
+/* F-CHONSO-RV (s23d «Chọn sổ» empty + dead ✕ over a live life, law 11 = every title page: home, Chọn sổ, Sổ luân hồi, Thiết lập, Sổ mây): a title
+   page card is a SCREEN of #title (m.__kpt). A queue held aside and put back after the title closed (jdayq park/unpark, j9/j76/jdoor/selx holds)
+   brought an OLD page card back into Q with HM/SM already cleared: it was drawn over the game with an empty body (its parts were parked) and its
+   ✕ («‹ Lui», data-tgo) only works on a #modal with class kptitle — dead. ONE rule: no title page card survives the title (kpPurge), every
+   title page left on screen with #title hidden is taken down (kpStale), and a data-tgo tap with #title hidden closes instead of doing nothing. */
+const isKp=m=>!!(m&&(m.__kpt||(T.hidden&&/\bkcloud\b/.test(m.cls||""))));/* j74 pages; the Sổ mây pages (jcloud LM, title only) once the title is gone */
+function kpPurge(all){for(let i=Q.length-1;i>=0;i--){const m=Q[i];if(isKp(m)&&(all||(m!==HM&&m!==SM)))Q.splice(i,1)}}
+function dropAll(){const M=$("modal");park();kpPurge(true);[HM,SM].forEach(m=>{if(!m)return;const i=Q.indexOf(m);if(i>=0)Q.splice(i,1)});HM=SM=null;
  if(M&&M.classList.contains("kptitle")){M.classList.remove("kptitle","kpthome","kpscene");if(T.hidden&&Q.length)showModal();else M.hidden=true}}
-function homeOpen(){dropAll();HM=kitModal({scene:true,kind:"notice",title:"Cung Tường Mộng",sub:"Mỗi kiếp một thân phận. Leo từ Đáp ứng lên Hoàng hậu, rồi đưa con lên ngôi.",html:homeMenu(),cls:"kptitle kpthome"});noSeal($("modal"))}
+function homeOpen(){dropAll();HM=kpMark(kitModal({scene:true,kind:"notice",title:"Cung Tường Mộng",sub:"Mỗi kiếp một thân phận. Leo từ Đáp ứng lên Hoàng hậu, rồi đưa con lên ngôi.",html:homeMenu(),cls:"kptitle kpthome"}));noSeal($("modal"))}
 function subOpen(pg){dropAll();if(pg==="opt"){xioReset();try{wireOpt();wireXio()}catch(e){}try{if(window.CTM_CLOUD)CTM_CLOUD.wire()}catch(e){}try{if(window.CTM_OFFLINE)CTM_OFFLINE.wire()}catch(e){}}
  if(pg==="slots")drawSlots();
- SM=kitModal({scene:true,kind:"notice",title:HEAD[pg]||"",sub:(pg==="slots"&&csGet()==="coop"?SUBH.slotsco:SUBH[pg])||"",html:`<div class="kpt-mount" data-pg="${pg}"></div>`,cls:"kptitle"});mount()}
+ SM=kpMark(kitModal({scene:true,kind:"notice",title:HEAD[pg]||"",sub:(pg==="slots"&&csGet()==="coop"?SUBH.slotsco:SUBH[pg])||"",html:`<div class="kpt-mount" data-pg="${pg}"></div>`,cls:"kptitle"}));mount()}
 function pastBody(){let h="";try{h=pastHTML()||""}catch(e){}h=h.replace(/^<h3>Sổ luân hồi<\/h3>/,"");
  if(!/pcrow|Kiếp \d/.test(h))h=`<p class="past">Chưa có kiếp nào được ghi.</p>`+h;return h}
 function go(pg,focus){if(PG==="opt"&&pg!=="opt")xioReset();PG=pg;T.dataset.pg=pg;if(T.hidden){dropAll();return}
@@ -132,7 +142,7 @@ function go(pg,focus){if(PG==="opt"&&pg!=="opt")xioReset();PG=pg;T.dataset.pg=pg
 /* ONE close-then-open path for every ☰ entry that goes back to the game (Tiếp tục, Xem lại lời dặn on the home page AND inside Thiết lập): close the menu cards, load the sổ, nothing of the menu is left behind. window.kitMenuResume() */
 function resumeGame(){const n=lastSlot();const lb=n&&$("slots").querySelector(`[data-load="${n}"]`);if(!lb)return false;PG="home";dropAll();lb.click();return true}
 window.kitMenuResume=resumeGame;
-$("modal").addEventListener("click",e=>{const M=$("modal");if(!M.classList.contains("kptitle"))return;const b=e.target.closest("button[data-tgo]");if(!b)return;e.stopPropagation();const g=b.dataset.tgo;try{if(typeof sfx==="function")sfx("sfx-tap")}catch(x){}
+$("modal").addEventListener("click",e=>{const M=$("modal");if(T.hidden){const b=e.target.closest&&e.target.closest("button[data-tgo]");if(b&&kpOnScreen(M)){e.stopPropagation();kpStale();}return}if(!M.classList.contains("kptitle"))return;const b=e.target.closest("button[data-tgo]");if(!b)return;e.stopPropagation();const g=b.dataset.tgo;try{if(typeof sfx==="function")sfx("sfx-tap")}catch(x){}
  if(b.dataset.cstab){csSet(b.dataset.cstab);if(g==="slots")try{drawSlots()}catch(x){}}
  go(g)},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!T.hidden&&PG!=="home"){e.preventDefault();go("home")}});
@@ -142,7 +152,7 @@ function wrapPark(name){const f=window[name];if(typeof f!=="function")return;win
 const t0=showTitle;showTitle=function(){const was=T.hidden;park();const r=t0.apply(this,arguments);try{drawSlots()}catch(e){}try{go(was?"home":PG,was)}catch(e){console.error(e)}return r};
 window.showTitle=showTitle;
 const m=$("menu");if(m){const m0=m.onclick;m.onclick=function(){PG="home";try{window.__kpMenuS=typeof S!=="undefined"?S:null}catch(e){}/* the life the ☰ was opened over (KK42, G4 «Ô lưu · Lui») */window.__kmOver=typeof S!=="undefined"&&!!S&&!S.dead;/* kptitle-close: ☰ pressed over a live life: ✕ goes back to THAT life even when no sổ is saved yet */return m0&&m0.apply(this,arguments)}}
-new MutationObserver(()=>{if(T.hidden)window.__kmOver=false;if(T.hidden&&(HM||SM))dropAll()}).observe(T,{attributes:true,attributeFilter:["hidden"]});
+new MutationObserver(()=>{if(T.hidden)window.__kmOver=false;if(T.hidden&&(HM||SM||Q.some(isKp)||kpOnScreen($("modal"))))dropAll()}).observe(T,{attributes:true,attributeFilter:["hidden"]});
 /* TITLE NEVER BLANK (robot M1 #2, soft-lock; owner law: every way to reach the title shows its buttons). The home / Chọn sổ panels ARE the title's
    buttons (#title .tbox is never shown): when the title is up and nothing is on #modal (the home ✕ / Esc / tap outside closed it, a reload landed on
    a dead life, a fresh profile, a panel closed by another module…) the title was only cover art with 0 tappable elements — only a reload recovered.
@@ -157,14 +167,19 @@ function tgFix(){try{if(!tgBlank())return false;
   /* kptitle-close (G4 90 «Ô lưu · Lui»): ☰ over a live life that has no saved sổ yet: ✕ / Esc / tap outside put the menu away and the life carries on (before: the home menu came straight back, the close button closed nothing) */
   if(window.__kmOver&&typeof S!=="undefined"&&S&&!S.dead){window.__kmOver=false;PG="home";dropAll();T.hidden=true;try{tab="act";render()}catch(e){console.error(e)}return true}
   PG="home";go("home",false);return true}catch(e){console.error("title guard",e);return false}}
+/* kpStale: #title hidden but a title page still on #modal (or its card still queued) → take it down; the game's own cards show again */
+function kpStale(){try{if(!T.hidden)return false;const M=$("modal");const q=Q.some(isKp);if(!q&&!kpOnScreen(M)&&!HM&&!SM)return false;
+  park();kpPurge(true);HM=SM=null;if(M){M.classList.remove("kptitle","kpthome","kpscene");if(kpOnScreen(M))M.hidden=true}window.__kpStaleN=(window.__kpStaleN||0)+1;
+  if(Q.length)showModal();else{try{render()}catch(e){}}return true}catch(e){console.error("kpStale",e);return false}}
+window.kpStale=kpStale;
 let tgT=0;function tgSoon(ms){if(tgT)clearTimeout(tgT);tgT=setTimeout(()=>{tgT=0;tgFix()},ms==null?350:ms)}
-try{new MutationObserver(()=>{if(tgBlank())tgSoon(350)}).observe($("modal"),{attributes:true,attributeFilter:["hidden","class"]});
+try{new MutationObserver(()=>{if(tgBlank())tgSoon(350);if(T.hidden&&kpOnScreen($("modal")))setTimeout(kpStale,0)}).observe($("modal"),{attributes:true,attributeFilter:["hidden","class"]});
  new MutationObserver(()=>{if(!T.hidden)tgSoon(350)}).observe(T,{attributes:true,attributeFilter:["hidden"]})}catch(e){console.error(e)}
 {const cm0=window.closeModal;if(typeof cm0==="function"){window.closeModal=closeModal=function(){const r=cm0.apply(this,arguments);tgSoon(0);return r}}}
 /* after every module has loaded (the kit panel, j79, wraps showModal later in the bundle): wrap outermost, then first paint */
 setTimeout(()=>{try{
  ["wireOpt","wireXio","pdTitle"].forEach(wrapPark);
- const s0=showModal;showModal=function(){if(T.hidden&&(HM||SM)){const a=HM,b=SM;park();HM=SM=null;[a,b].forEach(x=>{const i=x?Q.indexOf(x):-1;if(i>=0)Q.splice(i,1)});const M=$("modal");if(M)M.classList.remove("kptitle","kpthome","kpscene")}
+ const s0=showModal;showModal=function(){if(T.hidden&&(HM||SM||Q.some(isKp)||kpOnScreen($("modal")))){const a=HM,b=SM;park();HM=SM=null;kpPurge(true);[a,b].forEach(x=>{const i=x?Q.indexOf(x):-1;if(i>=0)Q.splice(i,1)});const M=$("modal");if(M){M.classList.remove("kptitle","kpthome","kpscene");if(kpOnScreen(M))M.hidden=true}}
   else park();
   const r=s0.apply(this,arguments);try{const M=$("modal");if(!M.hidden&&Q[0]&&(Q[0]===HM||Q[0]===SM)){noSeal(M);if(Q[0]===SM)mount()}}catch(e){console.error(e)}return r};
  window.showModal=showModal;
