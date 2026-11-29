@@ -58,3 +58,8 @@ Stills (looked at, 3×; look unchanged vs LIVE): CDN `img/_review/veil-freeze/` 
 - A one-off render caused by a game state change under a veil is not blocked (only loops / animations / re-measures are).
 - Status: complete. Worktree /home/user/wt/veil, LIVE compare worktree /home/user/wt/veil-live (delete after review).
 - KIT number: §106 (§105 = kitNightStrip, KK92).
+
+## Handover (rollover, 29/11 ~20:55Z)
+- Branch review/veil-freeze ffa381ed, rebased on LIVE b27055c1, veil-freeze.js PASS. RV READY sent to RV-206 + MAIN 206 + LC46 (cc 205).
+- NOT done (orders from MAIN 203–206 that arrived late): WHITE-SCREEN fix — #kveil «Đang bày cảnh…» must never hold an action/tab change on picture decode; pictures after the cap retried and shown, not hidden (veil-pic-retry). Also not measured: did be5d963e cause it. Start: dev/build/jscrv.js (kitScreenVeilUntil, scrvWaitAll, scrvGive / scrvHideLate, the view-key watcher), dev/build/jph.js retry; RV-206 LIVE baseline: iPad places 1.4–3.5 s, tabs 0.4–0.8 s.
+- Coordinator opens the successor (worker rule).
