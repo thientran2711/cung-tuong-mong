@@ -1,0 +1,40 @@
+BUG harness picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Lôi Nghê Thường: Đang là») → tapped «Quay trái»
+BUG harness picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Lôi Nghê Thường: Đang là») → tapped «Hoa điền»
+BUG stuck no-clock loop: 150 taps without a clock step on .dlg «Quẻ Thượng · Sức khỏe»
+BUG harness picker stalled 15 steps / 23 s on .kscn «» without a real tap (noclose 16; last refused tap: gone «Lôi Nghê Thường: Đang là») → tapped «Quay phải»
+STATUS coop-rt-flight2-coop1j-i-host-k1 · buổi 1301 · year 10 · rank 1 · bugs 21 · stuck 0 · dead buttons 4
+PAGE CONSOLE error ×2: Failed to load resource: the server responded with a status of 429 (Too Many Requests) — /hello
+CP buổi 1300 year 10 save 0 chars
+STATUS coop-rt-flight2-coop1j-i-guest-k4 · buổi 1326 · year 10 · rank 0 · bugs 28 · stuck 0 · dead buttons 2
+PAGE CONSOLE error ×1000: Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/ngu-thu-phong-thu-sang.webp
+PAGE CONSOLE error ×800: Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/ngu-thu-phong-thu-sang.webp
+CP buổi 1350 year 10 save 0 chars
+CP buổi 1350 year 10 save 0 chars
+PAGE CONSOLE error ×800: Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/phi-tan-cung-thu-toi.webp
+PAGE CONSOLE error ×3: Failed to load resource: the server responded with a status of 429 (Too Many Requests) — /hello
+PAGE CONSOLE error ×800: Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/phi-tan-cung-thu-toi.webp
+PAGE CONSOLE error ×800: Failed to load resource: the server responded with a status of 404 (Not Found) — /img/kit/emo-fx/binh.webp
+DEAD BUTTON .kmov «?» cover img.kpor.kporz
+LATE BUTTON .kmov «» «Ta biết rồi» after 20359 ms
+BUG game late button: «Ta biết rồi» shows up only 20.4 s after .kmov «» opened (nothing to tap before it)
+CP buổi 1400 year 10 save 0 chars
+CP buổi 1400 year 10 save 0 chars
+BOARD doden 11 moves 10/10 raw 10.00 (5 s, area 0, drag 0, hold 0, btn 0, sens)
+BOARD huong 14 moves 9/10 raw 9.70 (9 s, area 0, drag 11, hold 0, btn 3, sens)
+PAGE CONSOLE error ×1100: Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/duong-tam-dien-xuan-chieu.webp
+PAGE CONSOLE error ×900: Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/ngu-thu-phong-xuan-trua.webp
+STATUS coop-rt-flight2-coop1j-i-host-k1 · buổi 1444 · year 11 · rank 1 · bugs 21 · stuck 0 · dead buttons 4
+BOARD dan 16 moves 4/10 raw 4.80 (22 s, area 0, drag 0, hold 0, btn 0, sens)
+CP buổi 1450 year 11 save 0 chars
+CP buổi 1450 year 11 save 0 chars
+PAGE CONSOLE error ×900: Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/duong-tam-dien-ha-sang.webp
+PAGE CONSOLE error ×900: Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/ngu-hoa-vien-ha-chieu.webp
+PAGE CONSOLE error ×900: Failed to load resource: the server responded with a status of 404 (Not Found) — /https://ctm-img.victoria-tntt.workers.dev/img/duong-tam-dien-ha-chieu.webp
+STATUS coop-rt-flight2-coop1j-i-guest-k4 · buổi 1467 · year 11 · rank 0 · bugs 29 · stuck 0 · dead buttons 3
+BOARD may 6 moves 8/10 raw 9.24 (12 s, area 0, drag 6, hold 0, btn 0, sens)
+CP buổi 1500 year 11 save 0 chars
+CP buổi 1500 year 11 save 0 chars
+BUG game two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc»: «Chọn» tapped for real, the lift stays (does nothing)
+SEAT LIFE DONE host k1 HARNESS
+SEAT LIFE DONE guest k4 HARNESS
+ROOM DONE flight2-coop1j-i · guest k1 Ban hoa · guest k2 Ban hoa · guest k3 Ban hoa · host k1 HARNESS · guest k4 HARNESS

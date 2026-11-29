@@ -1,0 +1,324 @@
+{
+ "job": {
+  "id": "coop-rt-flight2-coop1j-i-guest-k3",
+  "origin": null,
+  "road": null,
+  "pick": null,
+  "bot": "sens",
+  "seed": 20261126322,
+  "dev": "fold",
+  "url": "http://127.0.0.1:8822/"
+ },
+ "harness": {
+  "kind": "realtap",
+  "sha": "59580016",
+  "realtap": true,
+  "jsClicks": 0,
+  "deadButtons": 0,
+  "cap": null,
+  "stuck": 0,
+  "unstick": [
+   {
+    "at": 19,
+    "lvl": 3,
+    "layer": "#klife",
+    "title": ""
+   }
+  ],
+  "slice": null,
+  "mgBackN": 0,
+  "mgBackQuitN": 0,
+  "builds": [
+   {
+    "s": "52463f6e",
+    "b": "7a717178dfed",
+    "where": "start"
+   }
+  ],
+  "build0": {
+   "s": "52463f6e",
+   "b": "7a717178dfed",
+   "t": "2026-11-28T21:56Z",
+   "at": "2026-11-29T00:34:08.118Z"
+  },
+  "pinUrl": "http://127.0.0.1:8822/",
+  "build": {
+   "s": "52463f6e",
+   "b": "7a717178dfed",
+   "t": "2026-11-28T21:56Z"
+  },
+  "areaTaps": 30,
+  "bareCovered": 9,
+  "bareCoveredBy": {
+   "div.kscn-veil over button.tok.fig.bob": 1,
+   "div.kscn-veil over button.card.kcard.ka": 6,
+   "div.kscn-veil over section#panel.panel.kpane": 1,
+   "div.kscn-veil over img#mefig.j59sz": 1
+  },
+  "peerRejoin": 1,
+  "ident": {
+   "name": "Trình Tố Tuyết",
+   "org": "Con gái nhà buôn muối",
+   "born": -17,
+   "at": 0
+  },
+  "consoleErrN": 2,
+  "taps": 4
+ },
+ "life": {
+  "id": "Ban hoa",
+  "type": "end",
+  "fate": "Bị ban hoa, xuất cung",
+  "death": false,
+  "age": 18,
+  "year": 1,
+  "rank": 0,
+  "card": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "duringArea": false,
+  "lastTaps": [
+   "AREA 237,636",
+   "AREA 565,702",
+   "AREA 420,625",
+   "AREA 413,380",
+   "AREA 504,552",
+   "AREA 219,611",
+   "AREA 600,771",
+   "AREA 461,513",
+   ".dlg «Duyên cung lỡ hẹn» «Chuyển kiếp»",
+   "title (unstick reload) «cùng hảo hữu»",
+   "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»",
+   ".dlg «Thái hậu» «Thần thiếp cúi xuống đỡ đứa nhỏ dậy, phủi áo cho c»"
+  ]
+ },
+ "exitPick": null,
+ "bugs": [
+  {
+   "k": "coop|friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+   "type": "coop",
+   "msg": "friend seat reloaded to rejoin the room → this seat rejoins too (reload → Cùng hảo hữu → Trở lại phòng)",
+   "n": 1,
+   "at": 19
+  }
+ ],
+ "dead": [],
+ "saves": [],
+ "buoi": 0,
+ "steps": 42,
+ "status": [],
+ "_loopAt": 1795912475164,
+ "_bootFirst": 1,
+ "_scr": "#kveil «»",
+ "_snapAt": 1795912448281,
+ "trace": [
+  [
+   2,
+   "AREA 264,426"
+  ],
+  [
+   3,
+   "AREA 213,337"
+  ],
+  [
+   3,
+   "AREA 615,636"
+  ],
+  [
+   4,
+   "AREA 239,735"
+  ],
+  [
+   4,
+   "AREA 375,793"
+  ],
+  [
+   5,
+   "AREA 518,678"
+  ],
+  [
+   5,
+   "AREA 460,572"
+  ],
+  [
+   6,
+   "AREA 560,726"
+  ],
+  [
+   6,
+   "AREA 179,688"
+  ],
+  [
+   7,
+   "AREA 242,546"
+  ],
+  [
+   7,
+   "AREA 148,734"
+  ],
+  [
+   8,
+   "AREA 407,360"
+  ],
+  [
+   8,
+   "AREA 380,665"
+  ],
+  [
+   9,
+   "AREA 284,402"
+  ],
+  [
+   9,
+   "AREA 152,742"
+  ],
+  [
+   9,
+   "AREA 317,641"
+  ],
+  [
+   10,
+   "AREA 570,798"
+  ],
+  [
+   10,
+   "AREA 137,500"
+  ],
+  [
+   11,
+   "AREA 383,447"
+  ],
+  [
+   11,
+   "AREA 513,440"
+  ],
+  [
+   12,
+   "AREA 512,514"
+  ],
+  [
+   12,
+   "AREA 395,554"
+  ],
+  [
+   12,
+   "AREA 237,636"
+  ],
+  [
+   13,
+   "AREA 565,702"
+  ],
+  [
+   13,
+   "AREA 420,625"
+  ],
+  [
+   14,
+   "AREA 413,380"
+  ],
+  [
+   14,
+   "AREA 504,552"
+  ],
+  [
+   15,
+   "AREA 219,611"
+  ],
+  [
+   15,
+   "AREA 600,771"
+  ],
+  [
+   16,
+   "AREA 461,513"
+  ],
+  [
+   17,
+   ".dlg «Duyên cung lỡ hẹn» «Chuyển kiếp»"
+  ],
+  [
+   21,
+   "title (unstick reload) «cùng hảo hữu»"
+  ],
+  [
+   22,
+   "title (unstick reload) «trở lại phòng|vào lại phòng|về phòng»"
+  ],
+  [
+   27,
+   ".dlg «Thái hậu» «Thần thiếp cúi xuống đỡ đứa nhỏ dậy, phủi áo cho c»"
+  ]
+ ],
+ "_unsFail": {
+  ".dlg|Duyên cung lỡ hẹn": {},
+  "#klife|": {},
+  ".dlg|Thái hậu": {}
+ },
+ "_lastOpen": "Thần thiếp cúi xuống đỡ đứa nhỏ dậy, phủ",
+ "_lastOpenScr": ".dlg «Thái hậu»",
+ "_started": true,
+ "_ckAt": 1795912466057,
+ "_ckB": 0,
+ "rss": [
+  {
+   "buoi": 0,
+   "y": 1,
+   "totalMB": 4632,
+   "rendererMB": 1864,
+   "heapMB": 117,
+   "dom": 2871,
+   "q": 2,
+   "lsK": 24
+  }
+ ],
+ "promo": {
+  "raw": 0,
+  "real": 0,
+  "picked": 0,
+  "by": {}
+ },
+ "_trB": 38,
+ "_momSeen": [
+  "#klife|",
+  ".dlg|Thái hậu",
+  "#kveil|"
+ ],
+ "_momRank": 0,
+ "consoleErr": [
+  {
+   "at": 25,
+   "buoi": 0,
+   "t": "Failed to load resource: the server responded with a status of 404 (Not Found) — /img/kit/emo-fx/binh.webp"
+  }
+ ],
+ "_kipG": {},
+ "_kipOpen": null,
+ "choicePts": [
+  {
+   "k": ".dlg|Thái hậu|Thần thiếp cúi xuống đỡ đứa nhỏ dậy, phủi áo cho cháu rồi dắt về phía bề trên./Thần thiếp gọi nhũ mẫu của đứa nhỏ đến, vì việc chăm trẻ thuộc về người hầu của /Thần thiếp thưa với Thái hậu rằng đứa nhỏ không sao, chỉ ngã nhẹ, người đừng lo./Thần thiếp đứng yên theo phép, đợi người của bề trên đến đỡ trẻ nhỏ.",
+   "screen": ".dlg «Thái hậu»",
+   "opts": [
+    "Thần thiếp gọi nhũ mẫu của đứa nhỏ đến, vì việc chăm trẻ thuộc về người hầu của ",
+    "Thần thiếp đứng yên theo phép, đợi người của bề trên đến đỡ trẻ nhỏ.",
+    "Thần thiếp thưa với Thái hậu rằng đứa nhỏ không sao, chỉ ngã nhẹ, người đừng lo.",
+    "Thần thiếp cúi xuống đỡ đứa nhỏ dậy, phủi áo cho cháu rồi dắt về phía bề trên."
+   ],
+   "ods": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "took": {
+    "Thần thiếp cúi xuống đỡ đứa nhỏ dậy, phủi áo cho cháu rồi dắt về phía bề trên.": 1
+   },
+   "n": 1
+  }
+ ],
+ "t": {
+  "total": 28150
+ }
+}
