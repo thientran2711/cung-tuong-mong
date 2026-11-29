@@ -91,9 +91,10 @@ Base: LIVE origin/main dfb37c08 (newest, merged 01:57Z) + sideline-dlg-6 528af5c
 | next-dead.js run alone, same sha 480df684 vs LIVE dfb37c08 | A/B | branch ALL PASS · LIVE ALL PASS (fold + ipad, B stale + B real) → the quickcheck FAIL is a 2000 ms wake under load, not this branch |
 | rdc-play | a5ca44af | 1 FAIL tt_fixa L2 «rival same person while alive» [tt_fixa_9 v3 → tt_fixa_11 v17] |
 | rdc-play seeded A/B (Math.random seed 7, tt_fixa 2 lives) | 480df684 vs LIVE | branch ALL PASS 31 · LIVE ALL PASS 31 |
-| rdc-play full, fixed check | c662bd3f | running (result appended below) |
+| rdc-play full, fixed check | c662bd3f | ALL PASS 59 (03:26Z) |
 | coop-e2e | a5ca44af | timeout / page closed — fails the same with the rd resolver disabled (A/B earlier); not this branch |
 rdc root cause: jroad rdCast recasts a rival who died or left (design, jroad.js:9/64); the test compared with the alive flag of the LAST sample, which can be a chapter old (ch.10 may not use v). Test now records whether the OLD rival was alive at the moment of the recast (pa); game code unchanged. rdc runs with scenes OFF (lib/dlgs-off 'off'), so the road-dialogue engine is not in that path.
 Fixes in this branch (all families scanned): tm96 old-love name never veiled (j61 k61Own); inventory rank pin; text-hygiene id skip + «từng muỗng» dup (= sideline-dlg-6); 5 new LIVE tests guarded via lib/dlgs-off (dress-contest-off, wx-garden-acts tap; kk78-hint-know, kk78-kri-ring, playstop-dayq off); j72 seeds merged per field (256/0).
 Shots (g5): speaker lit left, her figure dimmed right, box title = speaker (or the j61 veil of an unmet court name), card follows; a scene never plays twice (.kscn[data-vp-skip]).
 - LOG 03:05Z: SSK c662bd3f.
+- LOG 03:26Z: rdc-play full on c662bd3f (fixed rival check) ALL PASS 59.
