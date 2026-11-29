@@ -1,1 +1,1 @@
-Các chính tuyến nay mở đầu bằng cảnh đối thoại.
+Đổi tab, đổi nơi nay hiện ngay, không còn màn trắng «Đang bày cảnh…»; sang nơi khác chỉ phủ nền màu của buổi chốc lát, tranh hiện dần khi tải xong.
