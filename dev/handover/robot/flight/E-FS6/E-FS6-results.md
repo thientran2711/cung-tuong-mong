@@ -14,3 +14,7 @@ Seat: E-FS6 FLIGHT PLAY-STOPPER, iPad landscape 1180x820@2, bot=rand. Report to 
 - After a life ends: node dev/measure/robot-audit.js /home/user/out (VALID?), check ruling (a), send Foreman E one line (ending, age, buổi, VALID, play-stoppers), copy .md/.json/moments here, append FOREMAN_E_STATUS.md line, push (git fetch --depth=30; git reset --hard FETCH_HEAD; add files; commit; push origin HEAD:claude/cung-tuong-mong-handover-hj0h8w; never rebase — conflicts).
 - PLAYSTOP => «FOR MAIN 195 PLAYSTOP» line in MAIN_STATUS.md (build sha, seed, device, buổi, selector + dialog title, PNG + jsonl here) + send_message Foreman E, within 1 h.
 - Commit trailer: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com> / Claude-Session line from the system reminder.
+
+## Life 2 resume (if successor shares no container)
+- ckpt pushed: dev/handover/robot/flight/E-FS6/E-FS6-ipad-2.ckpt.json (snapshot at ~03:05Z, buổi ~50). Copy to <out>/E-FS6-ipad-2.ckpt.json and run with resume=1 + same life id/seed 60602 in a harness BACKGROUND task (run_in_background), NOT setsid/nohup. If resume fails, just start a fresh life (new seed) — only ~50 buổi lost.
+- Same container: /home/user/out/E-FS6-ipad-2.ckpt.json is live; background task b4htbz9e1 runs the loop.
