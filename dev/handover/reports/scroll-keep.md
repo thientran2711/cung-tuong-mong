@@ -37,3 +37,16 @@ Scan table, iPad, fix (excerpt): act panel 6490→6490 kept; act chip row 296→
 - A shared data: stand-in face still makes ONE idle render on landing. It waits for a still moment and the scroll is kept, so no jump.
 - No real iPad / iOS momentum test (headless Chromium only).
 - Rollover: not needed (context well under START + 25 %).
+
+## E. ROUND 2 — review/scroll-keep2 (RV-202 PASS on 805d1135 with follow-up: div.pctabs sideways reset iPad + Fold; Fold Dư đồ div.mapsc; scan must exit 0)
+Branch review/scroll-keep2 = 805d1135 + c0f906dd (jk3 k3CatTabs in the render task, skHold re-find + same-place writes, report) + 1b16a4bd:
+- j38 mapFit: the «pre» fit inside a render laid out at the wrong zoom (Fold 1.80 vs 1.28). It re-centred and STORED that key, so the real fit right after found a key mismatch and centred again (263 → 16, traced with a scrollLeft setter stack). Now, with the same place + spot, the pre fit restores her pan and stores neither key nor position.
+- jpane kitPane: a chip row moved into the pane bar keeps its scrollLeft (a DOM move resets it to 0).
+- j6 skHold: one more re-apply at 2.5 s (a slow or loaded device builds the chip row late).
+Results (sequential runs; with 4 browsers in parallel 1 of 4 iPad scans once showed the act chip row 296→66 under CPU load):
+| test | result |
+|---|---|
+| scroll-keep-scan.js iPad 1180x820 ×3 | 25/25, 25/25, 25/25 kept (exit 0) |
+| scroll-keep-scan.js Fold 755x1000 | 87/87 kept (exit 0); map 263→263 |
+| scroll-keep.js A/B/C(60 s)/D Fold + iPad | PASS |
+| fig-never-grey.js (BUOI=20) / -sw.js | PASS / PASS |
