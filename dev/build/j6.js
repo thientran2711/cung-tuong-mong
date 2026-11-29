@@ -61,7 +61,7 @@ function panelScrollKeep(el,keep,rk,lk){const t0=Date.now();const f=()=>{if(!el.
    renderPanel0 (k3CatTabs hides the off-category cards, kitPane re-adds .kpane / its bar) leave #panel SHORT for a moment, so the scroll was clamped
    (bottom 684 → 0 on a short deck = «lên hàng đầu»; ~600 px up on a long one) and stayed there when the cards grew back. Every full render() did it,
    and on a slow line the portraits landing one by one (j39 PORK / j73 KPORK → kitRenderSoon) made renders while she was scrolling.
-   FIX (LAW 11, the whole family): (1) skHold — a kept scroll is set again in the next frames (rAF ×2, 150 / 400 / 800 / 1500 ms) while the content
+   FIX (LAW 11, the whole family): (1) skHold — a kept scroll is set again in the next frames (rAF ×2, 150 / 400 / 800 / 1500 / 2500 ms: a slow device builds the chip row late) while the content
    grows back; it stops at once when she touches / wheels / presses a key after the capture, or when other code moved it on purpose (a tab reset,
    scrollIntoView, a jump to the newest log line: explicit writes are stamped, see SKD below). (2) skSnap / skKeep — render() keeps EVERY scroller she has scrolled (any
    element that fired a scroll event: the panel, .pcr / .pcl, card lists, hands, person lists, logs, chip rows, the dialog body #mb, stage strips),
@@ -89,7 +89,7 @@ function skHold(el,top,left,t0,k){let done=false;const ap=()=>{if(done)return;if
   if(!el||!el.isConnected){if(SKP.t>t0)done=true;return}if(SKP.t>t0){done=true;return}if((el.__skSet||0)>t0){const v=el.__skV;/* another keeper writing the SAME place is no move on purpose */if(!v||(top!=null&&v[0]!=null&&Math.abs(v[0]-top)>1)||(left!=null&&v[1]!=null&&Math.abs(v[1]-left)>1)||(v[0]==null&&v[1]==null)){done=true;return}}
   const mt=el.scrollHeight-el.clientHeight,ml=el.scrollWidth-el.clientWidth;SKP.own=Date.now();
   if(top!=null&&Math.abs(el.scrollTop-Math.min(top,Math.max(0,mt)))>1)SKD.set.call(el,top);if(left!=null&&Math.abs(el.scrollLeft-Math.min(left,Math.max(0,ml)))>1)SKL.set.call(el,left)};
- ap();requestAnimationFrame(()=>{ap();requestAnimationFrame(ap)});[150,400,800,1500].forEach(ms=>setTimeout(ap,ms))}
+ ap();requestAnimationFrame(()=>{ap();requestAnimationFrame(ap)});[150,400,800,1500,2500].forEach(ms=>setTimeout(ap,ms))}
 function skScope(el){if(el.closest("#modal"))return"m";if(el.closest("#panel"))return"p";return"o"}
 function skSnap(){const L=[];try{const q0=typeof Q!=="undefined"?Q[0]:null,pk=typeof tab!=="undefined"?tab+"|"+(typeof PG!=="undefined"?PG[tab]:""):"";
  for(const el of SKP.set){if(!el.isConnected){SKP.set.delete(el);continue}const top=el.scrollTop,left=el.scrollLeft;if(!top&&!left)continue;const k=skPath(el);if(!k)continue;L.push({el,k,top,left,sc:skScope(el)})}
