@@ -6,7 +6,7 @@
    rolled option whose kitHint carries «nhưng»; opens each such card (doorOpen / pushDil) and reads the visible plaque rows in the DOM.
    Census table on stdout (CENSUS lines), plus the kit hook window.__kitKem (every Kèm row kitOptFinal made).
    usage: node dev/test/kit-hint-kem.js [site index.html (root, built)] [WxH]     KMUT=1 → the Kèm chips are put back into Bại after the kit ran (the pre-fix look) → must FAIL; KMUT=flat → jk2b kitRowsLine off (the pre-K-DOLA-HINT flattened hint) → must FAIL; KMUT=cut → kitPreNotes off + the 2-phrase cut back (the RV-190 §5 «Sai đi dò la · vừa» hint: prose as red Kèm, «nàng đoán ra: oán ta ++» dropped) → must FAIL */
-const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const {chromium}=require('./lib/dlgs-off').pw('off');/* card test: side-line scenes off (lib/dlgs-off) */const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const A=process.argv[2]||require('path').join(__dirname,'..','..','index.html');const URL=/^(file|https?):/.test(A)?A:'file://'+require('path').resolve(A);const KMUT=process.env.KMUT==="1",KFLAT=process.env.KMUT==="flat",KCUT=process.env.KMUT==="cut";
 const [W,H]=(process.argv[3]||'755x1000').split('x').map(Number);
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:W,height:H}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));

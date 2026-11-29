@@ -12,7 +12,7 @@
    5 control: ONE tinBaoList() call on the same planted state DOES change S (the probe is sensitive: the old sampler would FAIL here)
    6 no page errors. Exit 1 on any FAIL. */
 'use strict';
-const { chromium } = require('playwright'); const path = require('path');
+const { chromium } = require('./lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */ const path = require('path');
 const A = process.argv.slice(2); const KV = Object.fromEntries(A.filter(a => /^[a-z]+=/.test(a)).map(a => a.split('=')));
 const U0 = A.find(a => !/^[a-z]+=/.test(a)) || path.resolve(__dirname, '..', '..', 'index.html');
 const URL = /^(https?|file):/.test(U0) ? U0 : 'file://' + path.resolve(U0); const SECS = +(KV.secs || 6), SEED = +(KV.seed || 7);

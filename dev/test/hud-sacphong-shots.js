@@ -1,5 +1,5 @@
 /* review/hud-sacphong stills: node dev/test/hud-sacphong-shots.js <outdir> [device…]  (fold, ipadAir …) — top bar close-up + full screen */
-const {chromium}=require('playwright');const fs=require('fs');const D=require('./lib/device');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const fs=require('fs');const D=require('./lib/device');
 const OUT=process.argv[2]||'/home/user/wt/hud-sp-shots';const DEV=process.argv.slice(3);const devices=DEV.length?DEV:['fold','ipadAir'];fs.mkdirSync(OUT,{recursive:true});
 (async()=>{const srv=await D.serveRoot();const b=await chromium.launch({proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}:undefined});const res=[];
  for(const d of devices){const ctx=await D.newDeviceContext(b,d,{});const p=await ctx.newPage();p.setDefaultTimeout(120000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
