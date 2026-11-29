@@ -1,0 +1,615 @@
+{
+ "life": {
+  "id": "HARNESS",
+  "type": "harness"
+ },
+ "harness": {
+  "kind": "realtap",
+  "realtap": true,
+  "jsClicks": 0
+ },
+ "bugs": [
+  {
+   "k": "game|two-tap hand «Trò chuyện với Tú nữ Tạ Lưu LyTốn1 khắcĐ»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+   "type": "game",
+   "msg": "two-tap hand «Trò chuyện với Tú nữ Tạ Lưu LyTốn1 khắcĐ»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+   "n": 1,
+   "at": 435,
+   "screen": ".dlg «Đông sở»",
+   "S": "82291:-1936929475",
+   "frame": "VIỆC Đông sở Ngày thứ ba — Chờ chiếu · Buổi sáng · còn mười ba khắc Ở Đông sở lúc này có Tú nữ Tạ Lưu Ly, Tú nữ Nhan Tư Dao, Tú nữ Tạ Tố Huyên. Trò chuyện với Tú nữ Tốn1 khắc Trò chuyện với Tú nữ Tốn1",
+   "khd": [
+    [
+     221227,
+     "OPTS REBUILT -1 +1"
+    ],
+    [
+     221583,
+     "pointerdown d0 tr1 @501,523 t=SPAN.kan|Về Dưỡng Tú viện CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Về Dưỡng Tú viện"
+    ],
+    [
+     221589,
+     "pointerup d0 tr1 @501,523 t=SPAN.kan|Về Dưỡng Tú viện CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Về Dưỡng Tú viện"
+    ],
+    [
+     221592,
+     "click d1 tr1 @501,523 t=SPAN.kan|Về Dưỡng Tú viện CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Về Dưỡng Tú viện"
+    ],
+    [
+     221641,
+     "OPTS REBUILT -1 +1"
+    ],
+    [
+     222630,
+     "pointerdown d0 tr1 @414,614 t=SPAN.kan|Ngủ CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Ngủ"
+    ],
+    [
+     222636,
+     "pointerup d0 tr1 @414,614 t=SPAN.kan|Ngủ CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Ngủ"
+    ],
+    [
+     222639,
+     "click d1 tr1 @414,614 t=SPAN.kan|Ngủ CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Ngủ"
+    ],
+    [
+     223834,
+     "pointerdown d0 tr1 @490,612 t=SPAN.kan|Nghe ma ma dạy CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Nghe ma ma dạy"
+    ],
+    [
+     223841,
+     "pointerup d0 tr1 @490,612 t=SPAN.kan|Nghe ma ma dạy CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Nghe ma ma dạy"
+    ],
+    [
+     223845,
+     "click d1 tr1 @490,612 t=SPAN.kan|Nghe ma ma dạy CARD busy0 klift0 dis0 khand0 fp=SPAN.kan|Nghe ma ma dạy"
+    ],
+    [
+     224834,
+     "pointerdown d0 tr1 @99,846 t=SPAN.kan|Làm quen với tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Làm quen với tú nữ"
+    ],
+    [
+     224834,
+     "pointerup d0 tr1 @99,846 t=SPAN.kan|Làm quen với tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Làm quen với tú nữ"
+    ],
+    [
+     224836,
+     "click d1 tr1 @99,846 t=SPAN.kan|Làm quen với tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kan|Làm quen với tú nữ"
+    ],
+    [
+     224848,
+     "LIFT BUTTON.opt.ka.kart.kopt|Làm quen với tú nữ"
+    ],
+    [
+     225050,
+     "pointerdown d0 tr1 @564,348 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+    ],
+    [
+     225055,
+     "pointerup d0 tr1 @564,348 t=BUTTON.kbtn.khok.kpk-gob.kfdown|✓ fp=BUTTON.kbtn.khok.kpk-gob.kfdown|✓"
+    ],
+    [
+     225058,
+     "click d1 tr1 @564,348 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+    ],
+    [
+     225325,
+     "click d0 tr0 @0,0 t=BUTTON.opt.ka.kart.kopt|Làm quen với tú nữ CARD busy0 klift1 dis0 khand1 fp=DIV.modal.kstg|VIỆCĐông sởĐông sở"
+    ],
+    [
+     227829,
+     "pointerdown d0 tr1 @174,665 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+    ],
+    [
+     227830,
+     "pointerup d0 tr1 @174,665 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+    ],
+    [
+     227831,
+     "click d1 tr1 @174,665 t=B.seal|KẾT QUẢ fp=B.seal|KẾT QUẢ"
+    ],
+    [
+     228320,
+     "pointerdown d0 tr1 @338,828 t=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú  fp=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú "
+    ],
+    [
+     228320,
+     "pointerup d0 tr1 @338,828 t=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú  fp=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú "
+    ],
+    [
+     228322,
+     "click d1 tr1 @338,828 t=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú  fp=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú "
+    ]
+   ]
+  },
+  {
+   "k": "game|two-tap hand «Trò chuyện với Tú nữ Tạ Tố HuyênTốn1 khắ»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+   "type": "game",
+   "msg": "two-tap hand «Trò chuyện với Tú nữ Tạ Tố HuyênTốn1 khắ»: tapped for real, nothing lifted (2 s), S and the frame unchanged",
+   "n": 1,
+   "at": 456,
+   "screen": ".dlg «Đông sở»",
+   "S": "83573:-1093765027",
+   "frame": "VIỆC Đông sở Ngày thứ ba — Chờ chiếu · Buổi chiều · còn tám khắc Ở Đông sở lúc này có Tú nữ Tạ Lưu Ly, Tú nữ Nhan Tư Dao, Tú nữ Tạ Tố Huyên. Trò chuyện với Tú nữ Tốn1 khắc Trò chuyện với Tú nữ Tốn1 kh",
+   "khd": [
+    [
+     242814,
+     "pointerdown d0 tr1 @104,740 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+    ],
+    [
+     242815,
+     "pointerup d0 tr1 @104,740 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+    ],
+    [
+     242818,
+     "click d1 tr1 @104,740 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+    ],
+    [
+     242836,
+     "LIFT BUTTON.opt.ka.kart.kopt|Trò chuyện với Tú "
+    ],
+    [
+     243035,
+     "pointerdown d0 tr1 @564,341 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+    ],
+    [
+     243042,
+     "pointerup d0 tr1 @564,341 t=BUTTON.kbtn.khok.kpk-gob.kfdown|✓ fp=BUTTON.kbtn.khok.kpk-gob.kfdown|✓"
+    ],
+    [
+     243045,
+     "click d1 tr1 @564,341 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+    ],
+    [
+     243324,
+     "click d0 tr0 @0,0 t=BUTTON.opt.ka.kart.kopt|Trò chuyện với Tú  CARD busy0 klift1 dis0 khand1 fp=DIV.modal.kstg|VIỆCĐông sởĐông sở"
+    ],
+    [
+     245645,
+     "pointerdown d0 tr1 @262,731 t=B.seal|THÀNH fp=B.seal|THÀNH"
+    ],
+    [
+     245645,
+     "pointerup d0 tr1 @262,731 t=B.seal|THÀNH fp=B.seal|THÀNH"
+    ],
+    [
+     245647,
+     "click d1 tr1 @262,731 t=B.seal|THÀNH fp=B.seal|THÀNH"
+    ],
+    [
+     246195,
+     "pointerdown d0 tr1 @96,739 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+    ],
+    [
+     246195,
+     "pointerup d0 tr1 @96,739 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+    ],
+    [
+     246197,
+     "click d1 tr1 @96,739 t=SPAN.kti|Tú nữ CARD busy0 klift0 dis0 khand1 fp=SPAN.kti|Tú nữ"
+    ],
+    [
+     246208,
+     "LIFT BUTTON.opt.ka.kart.kopt|Trò chuyện với Tú "
+    ],
+    [
+     246396,
+     "pointerdown d0 tr1 @564,341 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+    ],
+    [
+     246403,
+     "pointerup d0 tr1 @564,341 t=BUTTON.kbtn.khok.kpk-gob.kfdown|✓ fp=BUTTON.kbtn.khok.kpk-gob.kfdown|✓"
+    ],
+    [
+     246406,
+     "click d1 tr1 @564,341 t=BUTTON.kbtn.khok.kpk-gob|✓ fp=BUTTON.kbtn.khok.kpk-gob|✓"
+    ],
+    [
+     246675,
+     "click d0 tr0 @0,0 t=BUTTON.opt.ka.kart.kopt|Trò chuyện với Tú  CARD busy0 klift1 dis0 khand1 fp=DIV.modal.kstg|VIỆCĐông sởĐông sở"
+    ],
+    [
+     249167,
+     "pointerdown d0 tr1 @262,731 t=B.seal|THÀNH fp=B.seal|THÀNH"
+    ],
+    [
+     249167,
+     "pointerup d0 tr1 @262,731 t=B.seal|THÀNH fp=B.seal|THÀNH"
+    ],
+    [
+     249168,
+     "click d1 tr1 @262,731 t=B.seal|THÀNH fp=B.seal|THÀNH"
+    ],
+    [
+     249634,
+     "pointerdown d0 tr1 @505,797 t=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú  fp=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú "
+    ],
+    [
+     249635,
+     "pointerup d0 tr1 @505,797 t=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú  fp=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú "
+    ],
+    [
+     249637,
+     "click d1 tr1 @505,797 t=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú  fp=DIV.opts.kpopts.khand.k3btns|Trò chuyện với Tú "
+    ]
+   ]
+  },
+  {
+   "k": "game|two-tap plaque «Thôi, lui về cung»: «Chọn» tapped for real, the lift stays (does nothing)",
+   "type": "game",
+   "msg": "two-tap plaque «Thôi, lui về cung»: «Chọn» tapped for real, the lift stays (does nothing)",
+   "n": 1,
+   "at": 1426,
+   "screen": ".kfoc «»"
+  },
+  {
+   "k": "game|two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ»: «Chọn» tapped for real, the lift stays (does nothing)",
+   "type": "game",
+   "msg": "two-tap plaque «Xóa dấu vết · Có cơ · Tốn 2 khắc · 40 bạ»: «Chọn» tapped for real, the lift stays (does nothing)",
+   "n": 1,
+   "at": 1643,
+   "screen": ".kfoc «»"
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Đeo»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Đeo»",
+   "n": 1,
+   "at": 3704,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 477,
+    "ev": "mousedown",
+    "hit": "button.kbtn.kri-main",
+    "tgt": "button.kbtn.kri-main",
+    "dt": 50,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Xem món khác»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Xem món khác»",
+   "n": 1,
+   "at": 3736,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 361,
+    "y": 430,
+    "ev": "touchstart",
+    "hit": "button.kbtn.alt.kri-back",
+    "tgt": "button.kbtn.alt.kri-back",
+    "dt": 20,
+    "top0": "div.dlg.kpanel.kri-pane"
+   }
+  },
+  {
+   "k": "game|no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): #kveil «» — lost: Ô lưu / Xem bản thân / Sắc87Tài53Tâm cơ22Đức0Da / Bạc687Sức100/100",
+   "type": "game",
+   "msg": "no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): #kveil «» — lost: Ô lưu / Xem bản thân / Sắc87Tài53Tâm cơ22Đức0Da / Bạc687Sức100/100",
+   "n": 1,
+   "at": 3798,
+   "shot": "/home/user/wt/out2/shots-FS1b-fold-942066263/nohit-1795935964882.png",
+   "dump": "/home/user/wt/out2/shots-FS1b-fold-942066263/nohit-1795935964915-dump.json",
+   "S": {
+    "dead": false,
+    "y": 2,
+    "t": 11,
+    "w": 2,
+    "b": 3,
+    "age": 20,
+    "rank": 2,
+    "name": "Viên Diệu Hoa",
+    "org": "Con gái Đại tướng quân",
+    "kend": "",
+    "fate": ""
+   }
+  },
+  {
+   "k": "game|item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
+   "type": "game",
+   "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
+   "n": 28,
+   "at": 3826,
+   "screen": ".kscn"
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Thoa bạc song điệp Rất vững TỐN 2 khắc, thoa bạc s»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Thoa bạc song điệp Rất vững TỐN 2 khắc, thoa bạc s»",
+   "n": 2,
+   "at": 3996,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.krl",
+    "dt": 42,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "game|item pick grid «» re-opened 3× by «Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
+   "type": "game",
+   "msg": "item pick grid «» re-opened 3× by «Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
+   "n": 15,
+   "at": 3997,
+   "screen": ".dlg",
+   "S": {
+    "dead": false,
+    "y": 2,
+    "t": 12,
+    "w": 0,
+    "b": 2,
+    "age": 20,
+    "rank": 1,
+    "name": "Viên Diệu Hoa",
+    "org": "Con gái Đại tướng quân",
+    "kend": "",
+    "fate": ""
+   }
+  },
+  {
+   "k": "game|two-tap hand «Bãi lệnh: Trân Châu: giữ sổ sách, làm ch»: the tapped part did not take the lift (another one is lifted)",
+   "type": "game",
+   "msg": "two-tap hand «Bãi lệnh: Trân Châu: giữ sổ sách, làm ch»: the tapped part did not take the lift (another one is lifted)",
+   "n": 1,
+   "at": 4273,
+   "screen": ".dlg «Phòng bị»",
+   "lifts": "Bãi lệnh: Cung nữ thân t {op 1.00 vis visible dlg dlg kpsc kipdlg kstage khdlg k op 1 modal true} | tapped Bãi lệnh: Trân Châu: giữ"
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «!»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «!»",
+   "n": 9,
+   "at": 4843,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "span.kobang",
+    "tgt": "span.kobang",
+    "dt": 189,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Lụa Hàng Châu Rất vững TỐN 2 khắc, lụa Hàng Châu 1»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Lụa Hàng Châu Rất vững TỐN 2 khắc, lụa Hàng Châu 1»",
+   "n": 8,
+   "at": 5236,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.krl",
+    "dt": 78,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Hoa điền hoa đào Rất vững TỐN 2 khắc, hoa điền hoa»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Hoa điền hoa đào Rất vững TỐN 2 khắc, hoa điền hoa»",
+   "n": 2,
+   "at": 5985,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.kan",
+    "dt": 61,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Trâm thạch anh hồng Rất vững TỐN 2 khắc, trâm thạc»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Trâm thạch anh hồng Rất vững TỐN 2 khắc, trâm thạc»",
+   "n": 2,
+   "at": 6816,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.kan",
+    "dt": 63,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Trâm bạc ngọc lan Rất vững TỐN 2 khắc, trâm bạc ng»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Trâm bạc ngọc lan Rất vững TỐN 2 khắc, trâm bạc ng»",
+   "n": 1,
+   "at": 7849,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "small.kb",
+    "dt": 33,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Trà Quân Sơn ngân châm Rất vững TỐN 2 khắc, trà Qu»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Trà Quân Sơn ngân châm Rất vững TỐN 2 khắc, trà Qu»",
+   "n": 1,
+   "at": 8820,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.krl",
+    "dt": 43,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Yến sào Rất vững TỐN 2 khắc, yến sào 1 (bán được 1»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Yến sào Rất vững TỐN 2 khắc, yến sào 1 (bán được 1»",
+   "n": 2,
+   "at": 9285,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.krl",
+    "dt": 59,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Vòng ngọc Hòa Điền Rất vững TỐN 2 khắc, vòng ngọc »",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Vòng ngọc Hòa Điền Rất vững TỐN 2 khắc, vòng ngọc »",
+   "n": 4,
+   "at": 9745,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.krl",
+    "dt": 51,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Áo gấm hoa mai Rất vững TỐN 2 khắc, áo gấm hoa mai»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Áo gấm hoa mai Rất vững TỐN 2 khắc, áo gấm hoa mai»",
+   "n": 1,
+   "at": 10180,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.kan",
+    "dt": 55,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "game|two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+   "type": "game",
+   "msg": "two-tap plaque «Trò chuyện với cung nữ · Tốn 1 khắc»: «Chọn» tapped for real, the lift stays (does nothing)",
+   "n": 1,
+   "at": 12215,
+   "screen": ".kfoc «»"
+  },
+  {
+   "k": "game|no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): #kveil «» — lost: Ô lưu / Xem bản thân / Sắc87Tài53Tâm cơ26Đức0Da / Bạc867Sức75/97",
+   "type": "game",
+   "msg": "no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): #kveil «» — lost: Ô lưu / Xem bản thân / Sắc87Tài53Tâm cơ26Đức0Da / Bạc867Sức75/97",
+   "n": 1,
+   "at": 12549,
+   "shot": "/home/user/wt/out2/shots-FS1b-fold-942066263/nohit-1795944715673.png",
+   "dump": "/home/user/wt/out2/shots-FS1b-fold-942066263/nohit-1795944715705-dump.json",
+   "S": {
+    "dead": false,
+    "y": 4,
+    "t": 37,
+    "w": 0,
+    "b": 2,
+    "age": 22,
+    "rank": 1,
+    "name": "Viên Diệu Hoa",
+    "org": "Con gái Đại tướng quân",
+    "kend": "",
+    "fate": ""
+   }
+  },
+  {
+   "k": "game|two-tap hand «Bãi lệnh: Thạch Bảo Châu: giữ sổ sách, l»: the tapped part did not take the lift (another one is lifted)",
+   "type": "game",
+   "msg": "two-tap hand «Bãi lệnh: Thạch Bảo Châu: giữ sổ sách, l»: the tapped part did not take the lift (another one is lifted)",
+   "n": 2,
+   "at": 13035,
+   "screen": ".dlg «Phòng bị»",
+   "lifts": "Bãi lệnh: Cung nữ thân t {op 1.00 vis visible dlg dlg kpsc kipdlg kstage khdlg k op 1 modal true} | tapped Bãi lệnh: Thạch Bảo Châu"
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Thư pháp «Hoa triêu» Rất vững TỐN 2 khắc, Thư pháp»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Thư pháp «Hoa triêu» Rất vững TỐN 2 khắc, Thư pháp»",
+   "n": 1,
+   "at": 14125,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.krl",
+    "dt": 60,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "game|two-tap hand «Giao việc: giữ sổ sách, làm chứngTốnkhôn»: ✓ tapped for real, the lift stays (does nothing)",
+   "type": "game",
+   "msg": "two-tap hand «Giao việc: giữ sổ sách, làm chứngTốnkhôn»: ✓ tapped for real, the lift stays (does nothing)",
+   "n": 2,
+   "at": 19107,
+   "screen": ".dlg «Phòng bị»"
+  },
+  {
+   "k": "game|two-tap hand «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ»: ✓ tapped for real, the lift stays (does nothing)",
+   "type": "game",
+   "msg": "two-tap hand «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ»: ✓ tapped for real, the lift stays (does nothing)",
+   "n": 1,
+   "at": 19112,
+   "screen": ".dlg «Phòng bị»"
+  },
+  {
+   "k": "game|two-tap hand «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ» lifted, but no ✓ chip came",
+   "type": "game",
+   "msg": "two-tap hand «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ» lifted, but no ✓ chip came",
+   "n": 1,
+   "at": 19114,
+   "screen": ".dlg «Phòng bị»"
+  },
+  {
+   "type": "harness",
+   "msg": "runner error: page.waitForTimeout: Target page, context or browser has been closed",
+   "n": 1
+  }
+ ]
+}

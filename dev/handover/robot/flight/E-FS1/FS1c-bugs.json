@@ -1,0 +1,130 @@
+{
+ "life": null,
+ "harness": {
+  "kind": "realtap",
+  "realtap": true,
+  "jsClicks": 0
+ },
+ "bugs": [
+  {
+   "k": "game|two-tap hand «Bãi lệnh: Cung nữ nhất đẳng Tịch Lam: ca»: ✓ tapped for real, the lift stays (does nothing)",
+   "type": "game",
+   "msg": "two-tap hand «Bãi lệnh: Cung nữ nhất đẳng Tịch Lam: ca»: ✓ tapped for real, the lift stays (does nothing)",
+   "n": 1,
+   "at": 1638,
+   "screen": ".dlg «Phòng bị»"
+  },
+  {
+   "k": "game|two-tap hand «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ»: ✓ tapped for real, the lift stays (does nothing)",
+   "type": "game",
+   "msg": "two-tap hand «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ»: ✓ tapped for real, the lift stays (does nothing)",
+   "n": 1,
+   "at": 1643,
+   "screen": ".dlg «Phòng bị»"
+  },
+  {
+   "k": "game|two-tap hand «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ» lifted, but no ✓ chip came",
+   "type": "game",
+   "msg": "two-tap hand «Giữ nguyênTốnkhôngĐượckẻ hầu yên việc cũ» lifted, but no ✓ chip came",
+   "n": 1,
+   "at": 1645,
+   "screen": ".dlg «Phòng bị»"
+  },
+  {
+   "k": "game|two-tap hand «Bãi lệnh: Kỳ Nhi: thử độc đồ ănTốnkhôngĐ»: the tapped part did not take the lift (another one is lifted)",
+   "type": "game",
+   "msg": "two-tap hand «Bãi lệnh: Kỳ Nhi: thử độc đồ ănTốnkhôngĐ»: the tapped part did not take the lift (another one is lifted)",
+   "n": 1,
+   "at": 4095,
+   "screen": ".dlg «Phòng bị»",
+   "lifts": "Bãi lệnh: Cung nữ thân t {op 1.00 vis visible dlg dlg kpsc kstage khdlg kpanel k op 1 modal true} | tapped Bãi lệnh: Kỳ Nhi: thử độ"
+  },
+  {
+   "k": "game|two-tap hand «Bãi lệnh: Kỳ Nhi: canh chừng cungTốnkhôn»: the tapped part did not take the lift (another one is lifted)",
+   "type": "game",
+   "msg": "two-tap hand «Bãi lệnh: Kỳ Nhi: canh chừng cungTốnkhôn»: the tapped part did not take the lift (another one is lifted)",
+   "n": 1,
+   "at": 4152,
+   "screen": ".dlg «Phòng bị»",
+   "lifts": "Bãi lệnh: Cung nữ thân t {op 1.00 vis visible dlg dlg kpsc kstage khdlg kpanel k op 1 modal true} | tapped Bãi lệnh: Kỳ Nhi: canh c"
+  },
+  {
+   "k": "game|item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
+   "type": "game",
+   "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
+   "n": 8,
+   "at": 5504,
+   "screen": ".kscn"
+  },
+  {
+   "k": "harness|area tap would have landed on a button (it appeared under the point) — blocked: «Hoa điền hoa đào Rất vững TỐN 2 khắc, hoa điền hoa»",
+   "type": "harness",
+   "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Hoa điền hoa đào Rất vững TỐN 2 khắc, hoa điền hoa»",
+   "n": 5,
+   "at": 5573,
+   "screen": ".kscn «»",
+   "why": {
+    "screen": ".kscn «»",
+    "x": 378,
+    "y": 538,
+    "ev": "mousedown",
+    "hit": "button.opt.ka.kodw",
+    "tgt": "span.kan",
+    "dt": 42,
+    "top0": "div.kri-t.kri-front"
+   }
+  },
+  {
+   "k": "game|item pick grid «» re-opened 3× by «Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
+   "type": "game",
+   "msg": "item pick grid «» re-opened 3× by «Đồ trong rươngTốnmón đồ 1 (rẻ nhất bán đ» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
+   "n": 3,
+   "at": 5627,
+   "screen": ".dlg",
+   "S": {
+    "dead": false,
+    "y": 2,
+    "t": 19,
+    "w": 0,
+    "b": 2,
+    "age": 21,
+    "rank": 1,
+    "name": "Đoan Mộc Uyển Đình",
+    "org": "Cung nữ được sủng hạnh",
+    "kend": "",
+    "fate": ""
+   }
+  },
+  {
+   "k": "game|two-tap hand «Bãi lệnh: Xuân Liễu: canh chừng cungTốnk»: the tapped part did not take the lift (another one is lifted)",
+   "type": "game",
+   "msg": "two-tap hand «Bãi lệnh: Xuân Liễu: canh chừng cungTốnk»: the tapped part did not take the lift (another one is lifted)",
+   "n": 1,
+   "at": 6391,
+   "screen": ".dlg «Phòng bị»",
+   "lifts": "Bãi lệnh: Cung nữ thân t {op 1.00 vis visible dlg dlg kpsc kipdlg kstage khdlg k op 1 modal true} | tapped Bãi lệnh: Xuân Liễu: can"
+  },
+  {
+   "k": "game|no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): #kveil «» — lost: Ô lưu / Xem bản thân / Sắc91Tài33Tâm cơ27Đức1Da / Bạc243Sức100/100",
+   "type": "game",
+   "msg": "no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): #kveil «» — lost: Ô lưu / Xem bản thân / Sắc91Tài33Tâm cơ27Đức1Da / Bạc243Sức100/100",
+   "n": 1,
+   "at": 7197,
+   "shot": "/home/user/wt/out3/shots-FS1c-fold-694471628/nohit-1795960416032.png",
+   "dump": "/home/user/wt/out3/shots-FS1c-fold-694471628/nohit-1795960416082-dump.json",
+   "S": {
+    "dead": false,
+    "y": 3,
+    "t": 23,
+    "w": 2,
+    "b": 0,
+    "age": 22,
+    "rank": 1,
+    "name": "Đoan Mộc Uyển Đình",
+    "org": "Cung nữ được sủng hạnh",
+    "kend": "",
+    "fate": ""
+   }
+  }
+ ]
+}

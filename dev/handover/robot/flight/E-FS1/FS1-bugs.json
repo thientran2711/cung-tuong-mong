@@ -1,0 +1,26 @@
+{
+ "life": {
+  "id": "HARNESS",
+  "type": "harness"
+ },
+ "harness": {
+  "kind": "realtap",
+  "realtap": true,
+  "jsClicks": 0
+ },
+ "bugs": [
+  {
+   "k": "game|SAVE STALE: the stored save stopped following the live game (no setItem error seen)",
+   "type": "game",
+   "msg": "SAVE STALE: the stored save stopped following the live game (no setItem error seen)",
+   "n": 14,
+   "at": 1607,
+   "line": "SAVE STALE stored b<1 live b50 chars 82505"
+  },
+  {
+   "type": "harness",
+   "msg": "runner error: page.waitForTimeout: Target page, context or browser has been closed",
+   "n": 1
+  }
+ ]
+}
