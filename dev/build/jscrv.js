@@ -54,7 +54,7 @@ function scrvPend(root){const P=[];const inV=scrvInView;
    SCRV_BG.lastIndex=0;let m,us=[];while((m=SCRV_BG.exec(bg)))if(!/^(data|blob):/.test(m[1]))us.push(scrvAbs(m[1]));us=us.filter(u=>!seen.has(u)&&!scrvGaveUp(u)&&!scrvReadyUrl(u));if(!us.length||!inV(el))continue;
    us.forEach(u=>{seen.add(u);P.push(scrvWaitUrl(u))})}}catch(e){console.error("kitScreenVeil",e)}return P}
 /* the veil element (kit: --k-card paper, --k-lab ink, display font) */
-function scrvEl(dest){let v=document.getElementById("kveil");if(!v){v=document.createElement("div");v.hidden=true;v.id="kveil";v.className="kscrv";v.setAttribute("role","status");v.setAttribute("aria-live","polite");
+function scrvEl(dest){scrvGround();/* WHITE-VEIL-3: the veil is PAINTED (buổi ground --kscrv-gnd), never --k-card white */let v=document.getElementById("kveil");if(!v){v=document.createElement("div");v.hidden=true;v.id="kveil";v.className="kscrv";v.setAttribute("role","status");v.setAttribute("aria-live","polite");
   v.innerHTML=`<div class="kscrv-l"></div>`;v.addEventListener("click",e=>{e.stopPropagation();e.preventDefault()},true);document.body.appendChild(v)}
  /* a veil already up keeps its line (the place line stays when the event of that place comes in under it) */
  if(v.hidden||v.classList.contains("out")){v.style.setProperty("--kscrv-word",KIT_SCRV.word+"ms");const l=v.querySelector(".kscrv-l");l.textContent=kitScrvWord(dest);l.style.animation="none";void l.offsetWidth;l.style.animation=""}
@@ -133,20 +133,24 @@ function scrvHideLate(root,light){scrvLateStop();root=root||document.body;if(lig
  /* LRM5: a frame sweep while the guard lives — any <img> not yet decoded that the observer did not hide (Fold cold Đức Thọ: a room figure showed undecoded with the light guard up and no hide mark) is hidden before the next paint */
  const L=SCRV_LATE;const sweep=()=>{if(SCRV_LATE!==L)return;try{for(const im of document.images)if(!im.__scrvH&&!(im.complete&&im.naturalWidth))scrvLateImg(im)}catch(e){}requestAnimationFrame(sweep)};requestAnimationFrame(sweep)}
 /* wait (scan again after each wait: pictures set a frame later are caught) until all decoded or the cap */
-async function scrvWaitAll(root,t0,P){const raf=()=>new Promise(r=>requestAnimationFrame(()=>r()));
- for(let k=0;k<12;k++){const left=KIT_SCRV.cap-(performance.now()-Math.min(t0,KIT_SCRV.upAt||t0));if(left<=0){SCRV_CAPAT=performance.now();scrvGive(root);scrvHideLate(root);return "cap"}
+async function scrvWaitAll(root,t0,P,cap,short){const raf=()=>new Promise(r=>requestAnimationFrame(()=>r()));const C=cap||KIT_SCRV.cap;
+ for(let k=0;k<12;k++){const left=C-(performance.now()-Math.min(t0,KIT_SCRV.upAt||t0));if(left<=0){/* WHITE-VEIL-3: the SHORT place veil ends at its own cap; the line is not known dead (no SCRV_CAPAT), the rest fades in place */if(!short)SCRV_CAPAT=performance.now();scrvGive(root);scrvHideLate(root);return short?"short":"cap"}
   await Promise.race([Promise.all(P),new Promise(r=>setTimeout(r,left))]);await raf();P=scrvPend(root);if(!P.length){/* settle: portraits / figures some views set a few frames later */await new Promise(r=>setTimeout(r,90));P=scrvPend(root);if(!P.length)return "ok"}}return "loop"}
 function kitScreenVeilUntil(root,dest){root=root||document.body;KIT_SCRV.stat.n++;const P=scrvPend(root);
  if(!P.length){if(!SCRV_RUN)scrvReveal();scrvPrefetch();return Promise.resolve(false)}
- /* WHITE-VEIL (owner 29/11 ~19:30Z «đổi sang tab khác mà có màn loading trắng bóc và lâu»; 19:54Z «Sửa gấp cái màn hình trắng»): the player is NEVER held on picture
-    decode. The view shows at once; every picture not decoded yet waits in place on its own kit ground (jph §59.1 parchment / j59 silhouette, a room backdrop on its
-    own colour) and fades in when ready (late guard below, §97.3). Whole family: this one door serves every place / tab / scene / overlay change (scrvCheck) and
-    kitScreenVeilDone. The veil element stays only for kitScreenVeil(dest) = real work before a view exists (not a picture wait). */
- if(SCRV_LATE&&!SCRV_LATE.light&&SCRV_LATE.key===SCRV_KEY&&SCRV_LATE.root===root){KIT_SCRV.stat.noveil=(KIT_SCRV.stat.noveil||0)+1;return Promise.resolve(false)}/* this view's guard already lives (rescans) */
- KIT_SCRV.stat.noveil=(KIT_SCRV.stat.noveil||0)+1;if(!SCRV_RUN||SCRV_RUN.hold)scrvReveal();SCRV_RUN=null;scrvHideLate(root);if(SCRV_LATE)SCRV_LATE.root=root;
- KIT_SCRV.stat.last={dest,word:"",ms:0,why:"noveil",n:P.length};Promise.all(P).then(()=>scrvPrefetch());return Promise.resolve(false)
+ /* WHITE-VEIL 1+2+3 (owner OD 24/11 ~10:20Z «frames first, pictures later» = «cực kỳ ghét» + OD 29/11 ~19:30Z «màn loading trắng bóc và lâu» → MAIN rule: the veil only
+    for real scene changes, short and painted, never white; MAIN 208 law-16 ruling 29/11 ~22:55Z): a PLACE / LIFE change (dest = a place, «home», «book») keeps a SHORT
+    PAINTED veil (the buổi ground --kscrv-gnd + its place line) for at most BAL.kscrv.place ms, then the view shows and every picture still on its way fades in place
+    (late guard, §97.3). Every other change (tab, event, board, overlay, scene layer) is never veiled: the view shows at once, pictures fade in on their kit ground. */
+ if(!scrvPlaceDest(dest)||!(KIT_SCRV.place>0)){
+  if(SCRV_LATE&&!SCRV_LATE.light&&SCRV_LATE.key===SCRV_KEY&&SCRV_LATE.root===root){KIT_SCRV.stat.noveil=(KIT_SCRV.stat.noveil||0)+1;return Promise.resolve(false)}/* this view's guard already lives (rescans) */
+  KIT_SCRV.stat.noveil=(KIT_SCRV.stat.noveil||0)+1;if(!SCRV_RUN||SCRV_RUN.hold)scrvReveal();SCRV_RUN=null;scrvHideLate(root);if(SCRV_LATE)SCRV_LATE.root=root;
+  KIT_SCRV.stat.last={dest,word:"",ms:0,why:"noveil",n:P.length};Promise.all(P).then(()=>scrvPrefetch());return Promise.resolve(false)}
+ if(SCRV_RUN&&!SCRV_RUN.hold)return Promise.resolve(true);/* the place veil of this change already runs (a rescan) */
  const t0=performance.now();scrvEl(dest);KIT_SCRV.stat.veiled++;(KIT_SCRV.stat.log=KIT_SCRV.stat.log||[]).push(dest);if(KIT_SCRV.stat.log.length>40)KIT_SCRV.stat.log.shift();const run={t0};SCRV_RUN=run;
- return scrvWaitAll(root,t0,P).then(why=>{if(SCRV_RUN!==run)return true;SCRV_RUN=null;const ms=Math.round(performance.now()-t0);KIT_SCRV.stat.ms.push(ms);KIT_SCRV.stat.last={dest,word:kitScrvWord(dest),ms,why,n:P.length};scrvReveal();if(why!=="cap"&&KIT_SCRV.after)scrvHideLate(root,1);scrvPrefetch();return true})}
+ return scrvWaitAll(root,t0,P,KIT_SCRV.place,1).then(why=>{if(SCRV_RUN!==run)return true;SCRV_RUN=null;const ms=Math.round(performance.now()-t0);KIT_SCRV.stat.ms.push(ms);KIT_SCRV.stat.last={dest,word:kitScrvWord(dest),ms,why,n:P.length};scrvReveal();if(why==="ok"&&KIT_SCRV.after)scrvHideLate(root,1);scrvPrefetch();return true})}
+/* a real scene change = a place («home» or a place key) or a new life («book»); tab / event / board / scene layer are not */
+function scrvPlaceDest(d){return !!d&&!["event","board","scene","tab"].includes(d)}
 /* 97.7 IDLE PREFETCH (MAIN 118, 24/11): once a view is settled, the room pictures of the places one walk away (nearest KIT_SCRV.pre,
    by travel time, reachable now) are fetched + decoded one at a time when the device is idle, so most moves find them ready (no veil). */
 let SCRV_PRE_T=0;
@@ -182,7 +186,7 @@ function scrvCheck(){if(SCRV_HOLD)return;const k=scrvKey();if(k===SCRV_KEY)retur
   if(KIT_SCRV.after&&!SCRV_LATE)scrvHideLate(document.body,1);
   for(const ms of [50,160,360])setTimeout(()=>{if(SCRV_RUN||SCRV_KEY!==k||scrvBlocked())return;if(scrvPend(document.body).length)kitScreenVeilUntil(document.body,dest)},ms)})}
 (function(){try{const st=document.createElement("style");st.id="kit-scrv";st.textContent=
-`.kscrv{position:fixed;inset:0;z-index:9790;/* above the kit chips + toasts (.ktbt 9760): RV-171 FAIL-3 */display:flex;align-items:center;justify-content:center;background:var(--k-card,#fffaf0);opacity:1;transition:opacity ${KIT_SCRV.fade}ms ease;pointer-events:auto;touch-action:none}
+`.kscrv{position:fixed;inset:0;z-index:9790;/* above the kit chips + toasts (.ktbt 9760): RV-171 FAIL-3 */display:flex;align-items:center;justify-content:center;background:var(--kscrv-gnd,var(--k-card,#fffaf0));opacity:1;transition:opacity ${KIT_SCRV.fade}ms ease;pointer-events:auto;touch-action:none}
 .kscrv[hidden]{display:none}.kscrv.out{opacity:0;pointer-events:none}
 .kscrv-hide{object-position:-99999px -99999px!important}/* WHITE-VEIL: only the picture content waits; the img box keeps its kit ground (jph §59.1 parchment / silhouette) — never a blank slot */
 img.kscrv-in{animation:kscrvIn calc(.28s*var(--pace,1)) ease-out}@keyframes kscrvIn{from{opacity:0}}@media (prefers-reduced-motion:reduce){img.kscrv-in{animation:none}}.kscrv-nobg{background-image:none!important}.kscrv-nobg.kscrv-gnd{background-image:var(--kscrv-gnd,none)!important}/* late guard: an undecoded CSS background waits behind this class (§97.3), the element keeps its own inline value */
