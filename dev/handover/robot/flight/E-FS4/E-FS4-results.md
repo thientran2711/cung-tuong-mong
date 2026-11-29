@@ -4,7 +4,15 @@
 | FS4-speed-1 | 1008913919 | accaaef0 / f4933e96831b | Ban hoa (day 1, unplayed trial board «huong» raw 0.00) | 20 | 1 | 84 | INVALID (C15 ruling a) |
 | FS4-speed-2 | 893286551 | accaaef0 / f4933e96831b (pin, resumed 2x) | Hồng nhan bạc mệnh | 23 | 782 | 4265 | VALID |
 | FS4-speed-3 | 890422752 | 52463f6e / 7a717178dfed | Ban hoa (day 1, straight after debut «Hoàng thượng» dialog: Cúi đầu chờ xét / Dâng Cầm, no board played) | 20 | 1 | 222 | INVALID (ruling a) |
-| FS4-speed-4 | 307519312 | newest LIVE | running | | | | |
+| FS4-speed-4 | 307519312 | 52463f6e / 7a717178dfed (pin) | RUNNING at roll: b~950 year 7 rank 1, dead 0 stuck 0, 6 harness-class flags | | | | resume from FS4-speed-4.ckpt.json |
 BANHOA-KEEP4 repro (family c): speed lives 1 and 3 above, 2 of 3 die on day 1 with «Ban hoa».
 PLAYSTOP filed: «Cung nữ bị ức hiếp» buttons absent ~60 s (FS4-speed-2, y3 b295, owner DLG-CLIP).
 Harness-only: SAVE STALE every 50 buổi (stored clock unreadable), kipgo gift grid off-screen (KK78).
+
+## HANDOVER (E-FS4, roll 29/11 ~05:00Z; START_CTX ~5 %, rolled ~28 %; Foreman E = session_01DgYSWnfmRbkZT23NQSBKD2, ROOT child 1)
+- Device: iPad 1180x820 (dev=ipad), bot=speed, fresh random seed per life. Reports: FOR FOREMAN E in FOREMAN_E_STATUS.md; PLAYSTOP = «FOR MAIN <current> PLAYSTOP» in MAIN_STATUS.md (MAIN now 198 session_018GAZkAxwyD4kWFeTQGnszE), evidence under dev/handover/robot/flight/E-FS4/.
+- Lives so far: see table. FS4-speed-4 is mid-life (b~950, y7): ckpt FS4-speed-4.ckpt.json is in this folder (contains save). Resume = copy it to <out>/FS4-speed-4.ckpt.json, run `node dev/test/robot-rt.js <LIVE url> <out> dev=ipad bot=speed seed=307519312 life=FS4-speed-4 resume=1` on the SAME harness f65d019b (checkout review/robot-realtap f65d019b), flag «pinned old build 52463f6e/7a717178dfed» — or abandon it and start fresh lives on the new harness.
+- NEW HARNESS for every NEW life: review/flight2-harness-pin e0cad544 (dev/handover/briefs/E-T4-HARNESS.md): auto-pin fixed, «HALL ODDS BODY» INFO hits to report as BANHOA evidence, stuck dump frames kg82, khost=1 for cover. T4 12:00Z: restart all on the flight build with it. Flag «harness e0cad544».
+- Run recipe: until node dev/test/robot-rt.js https://thientran2711.github.io/cung-tuong-mong/ <out> dev=ipad bot=speed seed=<fresh random> life=FS4-speed-<n> resume=1; do sleep 5; done (background) + keep ONE Monitor armed on the log (containers die without it); re-arm every 30 min; node dev/measure/robot-audit.js <out> from the handover branch after each life.
+- Rulings: (a) a life ending right after an UNPLAYED board / debut (0–2 moves) = INVALID, no PLAYSTOP; (b) known harness false positives, log only: «Đông sở» kstage NO-EXIT, SAVE STALE with «stored clock unreadable», kipgo/gift-grid reopen (KK78: tap .kri-t.kri-front then .kri-main); (c) day-1 «Ban hoa» = BANHOA-KEEP4 (owner «Giữ 4») — repro seeds 1008913919 / 890422752; (d) PLAYSTOP only for what a real player hits. FS4 already filed: «Cung nữ bị ức hiếp» buttons absent ~60 s (DLG-CLIP owns).
+- Stop at 29/11 15:00Z or when Foreman E says.
