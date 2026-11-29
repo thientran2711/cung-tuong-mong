@@ -156,9 +156,9 @@ function giftBagFor(t){return S.inv.map((e,i)=>[e,i]).filter(([e])=>e&&!e.h&&(e.
 /* live-bugs-2711 (gift-dead-scan, law 6c): only the pieces that can go up are tiles; the others are one line (how many, why) */
 function giftRestNote(n,why){return n>0?`<p class="past">Còn ${n} món khác trong rương ${why}.</p>`:""}
 function giftWhyTop(L){const C={};for(const x of L){const w=String(x.why||"").trim();if(w)C[w]=(C[w]||0)+1}return Object.keys(C).sort((a,b)=>C[b]-C[a]).slice(0,2).join("; ")}
-PEND.giftto=p=>{const t=p.t;const L0=giftBagFor(t);if(!L0.length)return{t:"<p>Rương trống: chưa có món nào để dâng.</p>",o:[{n:"Thôi",fx:{},kgx:1}]};
+PEND.giftto=p=>{const t=p.t;const L0=giftBagFor(t);if(!L0.length)return{kipWhy:"rương trống",t:"<p>Rương trống: chưa có món nào để dâng.</p>",o:[{n:"Thôi",fx:{},kgx:1}]};
  const L=L0.filter(x=>x.ok),no=L0.filter(x=>!x.ok);L.sort((a,b)=>b.v-a.v);const who=t==="emp"?"Hoàng thượng":"Thái hậu";const wy=giftWhyTop(no);const best=L[0];/* ACT-MOVE-5 (MAIN 168 keep-the-pick): the item he/she values most opens preselected (jgpick kgbest) */
- return{t:`<p>Dâng món gì lên ${who}? Mỗi món ghi đúng điều được, theo tâm trạng và sở thích của ${t==="emp"?"ngài":"người"}.</p>`+giftRestNote(no.length,`chưa dâng được${wy?" ("+wy+")":""}`),
+ return{kipWhy:L.length?"":wy/* F-GIFTPICK: the picker's own reason for its openers */,t:`<p>Dâng món gì lên ${who}? Mỗi món ghi đúng điều được, theo tâm trạng và sở thích của ${t==="emp"?"ngài":"người"}.</p>`+giftRestNote(no.length,`chưa dâng được${wy?" ("+wy+")":""}`),
   o:L.map(x=>({n:`${giftName(x.e)}${x.e.wk?" ("+WTIER[x.e.wk.ti]+")":""}`,ik:x.i,fx:{},kgift:x.ok?x.x:"",kgwhy:x.ok?"":x.why,lock:!x.ok,kgg:x.e.wk?"wk":"it",kgbest:x===best?1:0,
    go:()=>{if(!x.ok)return;spend(BAL.time.cost.give);const i=S.inv.indexOf(x.e);window.__kitLastEvArt={src:giftArt(x.e).src,lab:giftName(x.e)};log(giveTo(S,t,i))}})).concat([{n:"Thôi",fx:{},kgx:1}])}};
 /* the buổi she arrives in when the walk spills (j9 walkSpill) */
@@ -173,12 +173,12 @@ function courtMeet(t){const B=[];try{
   else if(S.place===k)B.push(`<p class="kr3note">Ngài đang ở đây: chạm vào ngài trên sân khấu để trò chuyện.</p>`)}
  if(t==="th"&&!S.thDead){const k="tn";if(S.place!==k){const st=accState(k);const sp=accSpillOk(k,st);B.push(pbtn(`data-kgmgo="${k}"`,"Sang Đức Thọ cung thỉnh an",`tốn: ${st.tc||0} khắc · thành: đến Đức Thọ cung${sp?` vào ${kgmArr(k)}`:""}, thỉnh an Thái hậu tại đó`,sp?"":st.why||(!can(st.tc||0)?"hết khắc":"")))}}
  const n=invCount(S,e=>e&&!e.h&&(e.wk||IT[e.k]));/* inv-stack: stacked pieces count */
- B.push(pbtn(`data-kgmgive="${t}"`,t==="emp"?"Dâng quà lên Hoàng thượng":"Dâng quà lên Thái hậu",`tốn: ${BAL.time.cost.give} khắc · thành: chọn món trong rương (${n} món), mỗi món ghi đúng điều được`,!n?"rương trống":!can(BAL.time.cost.give)?"hết khắc":""))}catch(e){console.error("courtMeet",e)}
+ B.push(pbtn(`data-kgmgive="${t}"`,t==="emp"?"Dâng quà lên Hoàng thượng":"Dâng quà lên Thái hậu",`tốn: ${BAL.time.cost.give} khắc · thành: chọn món trong rương (${n} món), mỗi món ghi đúng điều được`,(()=>{/* F-GIFTPICK: the picker's own gate */const U=kipUsable("giftto",{t});return !n?"rương trống":!U.n?U.why:!can(BAL.time.cost.give)?"hết khắc":""})()))}catch(e){console.error("courtMeet",e)}
  return B}
 document.addEventListener("click",ev=>{const g=ev.target.closest&&ev.target.closest("[data-kgmgo],[data-kgmgive]");if(!g||g.disabled)return;ev.stopPropagation();ev.preventDefault();
  try{closeModal()}catch(e){}
  if(g.dataset.kgmgo){const k=g.dataset.kgmgo;if(typeof walkGo==="function")walkGo(k);else if(typeof goTo==="function")goTo(k);return} /* walkGo = goTo, or the spill walk (arrives next buổi) */
- const t=g.dataset.kgmgive;if(!can(BAL.time.cost.give)||Q.length)return;pushDil(mkP("giftto",{t}),t==="emp"?"Dâng quà lên Hoàng thượng":"Dâng quà lên Thái hậu");render()},true);
+ const t=g.dataset.kgmgive;if(!can(BAL.time.cost.give)||Q.length||!kipUsable("giftto",{t}).n)return;pushDil(mkP("giftto",{t}),t==="emp"?"Dâng quà lên Hoàng thượng":"Dâng quà lên Thái hậu");render()},true);
 (function(){const P0=typeof pcard==="function"?pcard:null;if(!P0)return;pcard=function(o){try{const gi=o&&o.groups?o.groups.findIndex(g=>g&&g[0]==="Việc hôm nay"):-1;if(gi>=0){
    const t=o.rank==="Hoàng thượng"?"emp":/^Thái hậu/.test(o.rank||"")?"th":null;if(t){const B=courtMeet(t);if(B.length){o.groups=o.groups.slice();o.groups.splice(gi,0,["Gặp "+(t==="emp"?"ngài":"Thái hậu")+" ban ngày",B])}}}}catch(e){}return P0.apply(this,arguments)}})();
 /* the giftto picker: same decoration as the gift dialog (✕, locked rows), no tabs */
