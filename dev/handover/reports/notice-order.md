@@ -1,0 +1,61 @@
+# NOTICE-ORDER — part 1 (review/notice-order)
+
+PRIORITY #1 CHECK ('jspread|áo hợp mùa|Áo trái mùa|NO PLAYER WORKAROUNDS|thứ tự thông báo|notice.?order|trái mùa'): OD 1 | ledger 0 | claims 8 | main 15 | review/* 0 | archive 31
+— reused: jspread D13 (SP13SLOT table, cap, carry-over), jdayq new-day order, jnf flip-at-end-of-tối, j3 rcpReg generator, jwdinv wdSlotOpen (kit item grid), jtoil top-bar chip. Nothing rebuilt.
+KIT CHECK: reuses the Q card + hand option cards (j3 showModal / chooseM), kitModal + kitItem grid (wdSlotOpen), k3 top-bar chip (toilChip). No new part.
+`REPORT_ONLY=1 node dev/test/kit-std-scan.js`: FAIL 16 (2 rules: X06 bare ladder word in court tab kppb buttons, X08 «Trong cung: Chương 1…» ellipsis) — **identical on origin/main c019fcef** (pre-existing, not touched here).
+
+Owner report (29/11 ~19:18Z, iPad): right after «Hoàng thượng lật thẻ bài» at buổi tối a card «Áo trái mùa» popped («…Muốn khỏi bị chê: vào Tư trang, chạm ô Y phục…»), and the top bar read «Y phục hợp phẩm». «Những cái khung thông báo này nó báo lộn xộn quá.»
+
+## Root cause (reproduced, Fold 755x1000, real build)
+jnf turns the night card on the FIRST «Sang ngày mới» press: that press only flips + opens the 10 s choice and RETURNS (the day does not turn).
+Modules loaded after jnf wrap `endTurn` and ran their «new tuần» work after it **unconditionally** — so on that held press, at the old day's tối:
+- jdc `dcWeek` → her season cost + the «Áo trái mùa» card (and every NPC charged a second time), then on the real turn a second card, which jspread carried to the next chiều.
+- same family: jcover `covNpcTurn` (NPC witness acts / «witBribe» asks rolled twice a day), jmoodknow `mckMorning` (a MORNING «Tin trong cung» leak pushed at night), jpun `punDay`.
+
+Repro log (probe, same seed path):
+| build | where «Áo trái mùa» showed |
+|---|---|
+| origin/main | w1 **b3 (tối, right after the flip)** + again w2 **b2 (chiều)** |
+| this branch | w2 **b0 (sáng)**, once, after «Tin trong cung», with «Thay bộ hợp mùa / Để sau» |
+
+## Fix (part 1)
+1. **Held press is not a new day** — jdc / jcover / jmoodknow / jpun endTurn wrappers run only when `wk()` really turned.
+2. **Each card at its own buổi** (jspread): `sp13Home(m)` = the buổi its story happens in (a source-declared `m.slot`, else the SP13SLOT title table). A card with a home is shown AT its home buổi, cap or not (the cap paces only cards with no home).
+3. **No stale card of yesterday** (jspread): every waiting card is shown by the tối of the tuần it came in (was: only warnings / plots / festival cards) — always before the night flip (jnf/jfe flip waits for an empty queue). j68 held optional cards (visits, servant asks, summons) live only through their own day (`E68S.stale` 6 → 0 tuần; the line still goes to the log).
+4. **«Áo trái mùa» / «Sang mùa mới»** (jdc): slot 0 (thỉnh an, morning); built by an `rcpReg` generator (survives reload; a robe already changed = no card); the tap-instruction is gone — the action is in the card: **«Thay bộ hợp mùa»** opens the Y phục slot (kit item grid) with only this season's robes/cloth; **«Để sau»** keeps the robe (kèm: chê again next tuần). NO PLAYER WORKAROUNDS.
+5. **One core for the robe** (jtoil): the top-bar chip reads the same `dcOffSeason` as the card → «Y phục trái mùa · …» (never «hợp phẩm» while the card says out of season).
+
+## Whole-family numbers (bots, dev/measure/spread_hist.js, sens, 3 lives; + new xday / offHome counters)
+| | origin/main | this branch |
+|---|---|---|
+| world cards shown on a LATER DAY than they came in | 26 in 24 tuần (1.08 / tuần) | 10 in 72 tuần (0.14 / tuần) |
+| per-buổi popups mean sáng/trưa/chiều/tối (all cards) | 6.1 / 5.1 / 8.6 / 6.0 | 5.2 / 4.4 / 4.2 / 3.2 |
+| world cards mean per buổi | 1.41 / 1.25 / 1.04 / 0.92 | 2.37 / 1.15 / 0.72 / 0.31 |
+| page errors | 0 | 0 |
+Morning carries more world cards now (thỉnh an / edicts / stipend are morning cards and are no longer pushed to later buổi). Residual stale (10): «Chuyện trong cung» / «Hoàng thượng» / «Có người đến» entering at b0 and shown next day — part 2.
+
+## Notice audit table (source · its buổi · when it shows on main · fix)
+| source | its buổi | shows on main | fix |
+|---|---|---|---|
+| jdc «Áo trái mùa» (thỉnh an consequence) | sáng | tối of the OLD day after the flip, + next chiều | part 1: real day turn only, slot 0, button inside |
+| jdc «Sang mùa mới» (warning) | sáng | same held-press bug | part 1 (same) |
+| jmoodknow «Tin trong cung» leak line | sáng | pushed at night on the held press | part 1: real day turn only |
+| jcover NPC witness asks (rcvAsk witBribe) | day turn | rolled twice (held press + turn) | part 1 |
+| jspread SP13SLOT cards (Thánh chỉ, Bổng lộc, Ban cung… sáng; Tin đồn, Quà tặng… chiều; Yến tiệc, thị tẩm… tối) | their slot | carried past their slot when the cap was full, up to 4 buổi (into the next day) | part 1: shown at their slot, never past the tối of their day |
+| unslotted world cards | any | carried up to 4 buổi, across the day | part 1: by tối of their day |
+| j68 optional (visits, «Kẻ hầu xin», «Thái hậu triệu», «Phụ tuyến»…) | the day | held up to 6 tuần | part 1: own day only; pacing inside the day unchanged (offHome 35/202 = j68 shows them at a later buổi of the same day) |
+| jnf flip («Hoàng thượng lật thẻ bài») | end of tối | last (waits for an empty queue) | unchanged, now nothing of the old day after it |
+
+## Tap-instruction scan (law 11) — `python3 dev/test/notice-tapword-scan.py`
+origin/main 13 → this branch 10. Left for **part 2** (each needs the action inside the card):
+jlost.js:59/118/124/134×2 + jcoopworld.js:740 + jdh2.js:159 («Tư trang › Việc › Đồ thất lạc» → a «Tra xét» button opening the lost-item case), jfamg.js:82 + jkcg.js:97 («Tư trang › Thư nhà» → «Đọc thư»), jveil.js:147 («Vào mục Tư trang để đeo» → «Đeo ngay», jveil vlWear).
+
+## Tests
+- dev/test/dresscode.test.js: 3 FAIL — the same 3 festival-gate FAILs on origin/main (pre-existing), nothing new.
+- repro probe (scratch): above table. Page errors 0.
+- Stills (looked at): CDN img/_review/notice-order/ — shot-755x1000-1card / -2pick, shot-1180x820-1card / -2pick (card in the morning with the two kit option cards; Y phục slot «hợp mùa Hạ» with 3 summer pieces; top bar «Y phục trái mùa · Kiều diễm»).
+- Not rebuilt: root index.html / sw.js (coordinator rebuilds on land).
+
+## Files
+dev/build/jspread.js, j68.js, jdc.js, jwdinv.js, jtoil.js, jcover.js, jmoodknow.js, jpun.js; dev/test/notice-tapword-scan.py; dev/measure/spread_hist.js (+xday/offHome).
