@@ -1,0 +1,2 @@
+# flight2-s20n (FLIGHT BUILD 64444069, b fa4c99882edd) demotion cards
+- y2 t15 b170 «Bị giáng phẩm» (Tháng năm, năm thứ hai, thượng tuần (Hạ)), Lui: AI XỬ Hoàng thượng, theo cung quy · VÌ SAO lâu không được sủng (Sủng 0 dưới mức 5 của Quý nhân hai tháng) · MỨC TỘI vừa · HÌNH PHẠT Giáng một bậc: từ Quý nhân xuống Thường tại · GIÁNG PHẨM từ Quý nhân xuống Thường tại · LÃNH CUNG không. Shown right AFTER rank event 2→1 (b169, #kdaytc). Shot shots-flight2-s20n/m-new-170-199.png. Pre-warning: none seen in moments b164–b169 (only «Có người đến», «Phụ tuyến · Thư dượng»).
