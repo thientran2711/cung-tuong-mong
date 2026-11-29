@@ -101,8 +101,8 @@ const DOOR_LAB={"tốn":"tốn","thành":"thành","được":"thành","bại":"h
    already; the option card reads the raw line, dilLineRaw / kitOptFinal), so the option shows the SAME rows the old button showed */
 function doorLineOf(s){if(!s)return"";const seg=[];const od=s.querySelector(".kodm");const w=od?(od.getAttribute("title")||od.textContent||"").trim():"";if(w)seg.push(w);
  const rows=[...s.querySelectorAll(".kr")];if(!rows.length){const t=s.textContent.replace(/\s+/g," ").trim();if(t&&t!==w)seg.push(t);return seg.join(" · ")}
- const notes=[],lab=[];for(const r of rows){const l=((r.querySelector(".krl")||{}).textContent||"").trim().toLowerCase();const it=[...r.querySelectorAll(".krv .ef, .krv .kwhy")].map(e=>e.textContent.replace(/\s+/g," ").trim()).filter(Boolean);
-  if(!it.length)continue;const L=DOOR_LAB[l];if(!L){notes.push(...it);continue}lab.push(L==="tốn"?`tốn: ${it.join(", ")}`:`${L}: ${it.join(" · ")}`)}
+ const notes=[],lab=[];for(const r of rows){const l=((r.querySelector(".krl")||{}).textContent||"").trim().toLowerCase();const E=[...r.querySelectorAll(".krv .ef, .krv .kwhy")].map(e=>[e.textContent.replace(/\s+/g," ").trim(),e.classList.contains("g")]).filter(x=>x[0]);const it=E.map(x=>x[0]);
+  if(!it.length)continue;const L=DOOR_LAB[l];if(!L){notes.push(...it);continue}lab.push(L==="tốn"?`tốn: ${it.join(", ")}`:`${L}: ${E.map(([x,g])=>L==="thành"&&g?`<span class="g">${x}</span>`:x).join(", ")}`)}/* act-card3 (law 3): the items of ONE row stay in that row («, », the kit list split; « · » made every item after the first a label-less piece read as Kèm), and a GAIN piece (.ef.g, the accused's punishment, jaccr 4b) keeps its gain mark */
  return seg.concat(notes,lab).join(" · ")}
 /* RV-ACT-MERGE F3 (law 11, OD:L1095): the old button's «Cần» list (data-kneed: «2 khắc (còn 4)», «Sức ≥5», «Bạc 20», a condition …) rides along:
    its khắc goes into the row's Tốn («tốn: 2 khắc, Đức -3», as every other door row says «Tốn N khắc»), its first unmet need is the greyed row's chip
