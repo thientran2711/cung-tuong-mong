@@ -165,7 +165,13 @@ function evGate(dry){if(typeof kitQClean==="function")kitQClean();/* d-ps-heir: 
    turn meanwhile: a winter seed (j68c-sea-023, lò sưởi) came out in tháng 2 under a spring opener («Gió xuân lùa…»). On release / rebuild the
    template must still fit, else the card is dropped like a stale hold. */
 function e68Fits(m){try{const id=m&&typeof m.pid==="string"&&/^e68/.test(m.pid)?m.pid.slice(3):null;if(!id)return true;const s=E68I[id];if(!s||typeof s.w!=="function")return true;return s.w(e68Ctx())>0}catch(e){return true}}
-function evRelease(){if(!S||S.dead||Q.length||S.mg||!EVHOLD.length)return;const sc=evS();const now=wk();EVHOLD=EVHOLD.filter(h=>{if(now-h.at>E68S.stale||!e68Fits(h.m)){evDropInfo(h.m);return false}return true});
+/* NOTICE-ORDER r2 (MAIN 205 rec, law 6b REAL PEOPLE): a held card of a person that came and found no time the same day does not vanish:
+   she hears it as a missed meeting (log + the kit notice line «… lỡ hẹn») and that consort thinks a little less of her (BAL.e68miss.aff) */
+function evMissed(m){try{const ak=evActorKey(m)||"";const v=ak.startsWith("r:")?RV(+ak.slice(2)):null;const who=v&&v.alive?`${rkName(v)} ${v.name}`:(m.who&&m.who.nm)||"";
+  if(!who){evDropInfo(m);return}const t=String(m.t||"").replace(/<[^>]+>/g,"");const line=`${who} tìm ngươi${t?` (${t})`:""} hôm trước, ngươi lỡ hẹn.`;
+  if(v&&v.alive&&typeof affAdd==="function"&&BAL.e68miss)affAdd(v,S,-BAL.e68miss.aff);
+  try{log(line)}catch(e){}try{if(typeof kitNotice==="function")kitNotice({id:"e68miss:"+ak+":"+wk(),line})}catch(e){}}catch(e){console.error("evMissed",e)}}
+function evRelease(){if(!S||S.dead||Q.length||S.mg||!EVHOLD.length)return;const sc=evS();const now=wk();EVHOLD=EVHOLD.filter(h=>{if(now-h.at>E68S.stale||!e68Fits(h.m)){if(now-h.at>E68S.stale)evMissed(h.m);else evDropInfo(h.m);return false}return true});
  if(!EVHOLD.length||sc.bk===bk6()||(sc.day===now&&sc.dn>=E68S.day)||!roll(65))return;const h=EVHOLD.shift();h.m.__held=1;Q.push(h.m);showModal()}
 (function(){const s0=showModal;showModal=function(){try{evGate()}catch(x){console.error(x)}return s0.apply(this,arguments)}})();
 /* flight-e68-season: a pending j68 card rebuilt from a save (deserQ) must still fit its template now (else dropped, as a stale hold) */

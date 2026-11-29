@@ -66,3 +66,5 @@ dev/build/jspread.js, j68.js, jdc.js, jwdinv.js, jtoil.js, jcover.js, jmoodknow.
 - (b) «Tốn không» on a free option: left to BAC-TON's lane.
 - Checked in page: no robe of the season in the chest, bạc 500 → «Mua Áo lụa Hàng Châu vân thủy» Bạc −30 → worn, dcOffSeason false; bạc 0 → that option disabled; a summer robe in the chest → «Thay bộ hợp mùa». Stills CDN img/_review/notice-order/r2-755x1000-buy, r2-1180x820-buy.
 - Built with dev/site/build_site.sh (index.html + sw.js committed).
+- MAIN 205 rec (law 6b): a held j68 card of a person dropped at the end of its day leaves a trace — log + kit notice «<phẩm tên> tìm ngươi (<việc>) hôm trước, ngươi lỡ hẹn.» and her thiện cảm −BAL.e68miss.aff (2) toward the player (j68 evMissed). Checked in page: aff −2, notice line shown, held list emptied.
+- Part 2 buttons never open an empty screen: «Tra xét / Đòi lại / Lén trả lại / Đối chiếu sổ» are only on cards of a live case (Việc › Đồ thất lạc lists it); «Xem thư nhà» only on a letter card (the Thư nhà tab holds that letter); «Đeo …» wears in place.
