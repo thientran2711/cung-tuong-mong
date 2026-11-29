@@ -21,3 +21,23 @@ Cases: base, lc (lãnh cung), ct (cấm túc), giang, phe, srv (cung nữ life),
 - coop case: «Chơi một mình» → Sổ 1 drops S.coopRoom. BY DESIGN (dev/build/jslots.js FIX: a sổ picked solo is solo; the room stays in «Phòng hảo hữu» for «Trở lại phòng»; the room's server is the co-op save). Check corrected in the driver (tag dropped + room still listed); the case was my artificial tag, not a fault.
 - tn case on 3211955a: the saved selection days RESUME after load (Đông sở → Điện tuyển cards), driver answers the first option → not kept → life ends (same as save-boundary-reload notes). PNG right after the end shows the picture-wait veil «Đang bày tranh…» (≤ 8 s, cosmetic, lib/veil.js); driver now waits 10 s and checks a tappable button after any life end; re-run queued.
 - Play-stoppers found: **0**. Remaining ETA ~05:30Z (iPad rest, 4cfcda61 Fold, 772bee4f iPad, coop/tn re-runs).
+
+## REPORT 4 (29/11 05:11Z)
+### Matrix on LIVE c2ac3711 — DONE (old save → host mode offline → «Chơi một mình» → Sổ 1 «Tiếp tục» → 50 buổi real taps → true reload)
+| old build | device | cases | result |
+|---|---|---|---|
+| 5e013076 (25/11) | Fold 755×1000 | base lc ct giang phe srv srvold tn coop reb big | 11/11 clean (coop: see note) |
+| 5e013076 | iPad 1180×820 | same 11 | 11/11 clean |
+| 3211955a (28/11) | Fold | same 11 | 11/11 clean |
+| 3211955a | iPad | same 11 | 11/11 clean |
+| 4cfcda61 (26/11) | Fold | lc ct srv reb big | 5/5 clean |
+| 772bee4f (27/11) | iPad | lc ct srv reb big | 5/5 clean |
+Clean = «Tiếp tục» offered, same life + B state kept (lãnh cung / phế out, cấm túc counts down, phẩm, cung nữ srv, tú nữ selection days resume, after-rebirth kiếp 1, 4.8 M-char plain-JSON save), 50 buổi (or a proper ending: cung nữ 29 → xuất cung end card «Lồng son mở cửa» + Chuyển kiếp), 0 page errors, reload keeps the calendar exactly.
+- coop: solo «Tiếp tục» drops S.coopRoom = jslots FIX by design; room stays listed (re-run with the corrected check: 3211955a Fold + iPad PASS).
+- tn (3211955a): after load the selection days resume (Đông sở → Điện tuyển); a real-tap probe on LIVE (save on day 1 → reload → tap through «Chạm để tiếp» cards) runs on, no stuck. «Đang bày tranh…» = kitScreenVeil, capped BAL.kscrv.cap 10 s, a failed picture counts as done → never locks offline.
+- «Hội phối đồ: báo đề»: driver artifact (data-side pick of an on-screen-disabled option); real tap «Đã hiểu…» + ✓ closes it.
+### Gates on LIVE c2ac3711
+oldsave-r1 (old 5e013076) 16/16 · newlife-oldsave FAIL 0 · two-way-oldsave (5e013076→LIVE) ok, 40 weeks, 0 errs · palace-oldsave ok (no errors) · residence-oldsave FAIL = stale input (it fakes over-cap seats on a save that already has seatV=2; the seatKeep stamp is only for pre-17/11 saves) — not a fault · r10e-oldsave-noloss N/A (needs /home/user/wt/e10c-data fixture, absent).
+### LIVE moved to b77bc793 (LR-RULES-4/5/6 + LC41 + LC39 unit T save) → re-run started 04:50Z: c2ac3711 saves (sếp's most likely current build) Fold ×10 cases + iPad ×6, 5e013076 Fold lc/reb/big.
+- Driver pushed: review/b-oldsave-load 675dc409 (dev/test/b-oldsave-load.js, TEST ONLY, no game code; no RV needed unless a fix lands on it).
+- Play-stoppers found: **0**.
