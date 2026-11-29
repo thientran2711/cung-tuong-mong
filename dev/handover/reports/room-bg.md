@@ -63,4 +63,4 @@ Owner (29/11 ~19:23Z, verbatim): «Cái bàn này là nó mất cái nền phòn
 
 ## Notes
 - KIT-STD-SCAN (REPORT_ONLY, Fold + iPad): FAIL 16 (X06 12, X08 4) — rules this branch does not touch (diff = jcdn part 3 + j11 retry, no markup or CSS); not re-run on LIVE.
-- Merge-base: LIVE c019fcef; 0 LIVE deletions.
+- Base: built on LIVE c019fcef, merged LIVE origin/main 4507e4af (a6cfe450); 0 LIVE deletions; owner scene re-checked on the merged build (4 cut loads → painting back).
