@@ -5,7 +5,8 @@
      j71:f:<fest>:<i> stay; the whole j71 runtime plays it (fvPick: unused this life, least seen in 5 lives; fPP7 entrants; SC7 one formula).
    - complication: on the festival day, after the festival's own card, one complication card fitting the stage kind (P0 family "j71c:c",
      fresh-first, never twice in a life) with a real rival B cast from the consorts present (contest: from the real entrants; a contest
-     complication only when she entered); 4 equal-value stances, one step = BAL.j71c.fx[tier][key] (laws 2/3/4).
+     complication only when she entered); 3 stances NHẸ · VỪA · NẶNG (law 2 TIERED CHOICES, owner OD 27/11 ~00:46Z: stance i Σgain == Σloss ==
+     BAL.j71c.tier[i] steps, Tốn and Được rise together), one step = BAL.j71c.fx[tier][key] (laws 2/3/4).
    - prize: a real object the winner of a contest takes (P0 family "j71c:p:<fest>", fresh-first), named on the invitation; when she wins an IT
      key puts the real item in her chest (goodsGive), when an NPC wins the trace names the real winner (law 6c). The old stat prize stays.
    Personal per seat (S.j71c): never a co-op world key. */
@@ -55,9 +56,9 @@ function drawComp(k,kind,ents){if(!on())return null;const fam="j71c:c";const L=(
   nrMark(fam,sd.id);return{id:sd.id,b}}return null}
 function compCard(k,c){const sd=CI[c.id];if(!sd)return null;const X={};if(c.b!=null){const A=A6("rv",c.b);if(!A)return null;X.B=A}
  const o=sd.object;const pre=t=>String(t||"").replace(/\{O\}/g,o&&o.name?o.name:"").replace(/\{F\}/g,fShort7(k));const fill=t=>{try{return e68Fill(pre(t),X)}catch(e){return pre(t)}};
- const tier=sd.tier||"m";const opts=Object.entries(sd.stances||{}).map(([id,st])=>{const g=val(st.gain,tier,1),l=val(st.loss,tier,-1);const rr=[];if(X.B&&(g.B+l.B))rr.push([X.B,g.B+l.B]);
-  return c6(fill(st.text),{c:l.fx,w:g.fx,r:rr,ok:()=>{let tr="";if(o){const j=jc();tr=`${fill(o.name)}: ${fill(st.trace||o.trace)}.`;j.ob.push({sid:sd.id,name:fill(o.name),owner:o.owner==="me"?(S.name||"ngươi"):o.owner==="kho"?"Nội vụ phủ":(X.B?X.B.n:""),trace:fill(st.trace||o.trace),turn:S.turn});if(j.ob.length>Bf().obKeep)j.ob.splice(0,j.ob.length-Bf().obKeep)}
-   return [fill((sd.outcomes||{})[id]),tr].filter(Boolean).join(" ")}})});
+ const tier=sd.tier||"m";const opts=twinsLast(Object.entries(sd.stances||{}).map(/* + the bạc twin of each bạc way (jstory twin6, law 2; i = its tier → the twin's Sức band) */([id,st],i)=>{const g=val(st.gain,tier,1),l=val(st.loss,tier,-1);const rr=[];if(X.B&&(g.B+l.B))rr.push([X.B,g.B+l.B]);
+  return twin6(fill(st.text),{c:l.fx,w:g.fx,r:rr,ok:()=>{let tr="";if(o){const j=jc();tr=`${fill(o.name)}: ${fill(st.trace||o.trace)}.`;j.ob.push({sid:sd.id,name:fill(o.name),owner:o.owner==="me"?(S.name||"ngươi"):o.owner==="kho"?"Nội vụ phủ":(X.B?X.B.n:""),trace:fill(st.trace||o.trace),turn:S.turn});if(j.ob.length>Bf().obKeep)j.ob.splice(0,j.ob.length-Bf().obKeep)}
+   return [fill((sd.outcomes||{})[id]),tr].filter(Boolean).join(" ")}},i)}));
  return{t:`${fShort7(k)} · Chuyện bên lề hội`,who:X.B?X.B.f:(typeof pMaid==="function"&&S.maid?pMaid():pEmp()),h:`<p>${fill(sd.text)}</p>`,opts,dlg:typeof dlgsMk==="function"?dlgsMk("j71:"+sd.id,X,fill,null):null/* sideline-dlg: the opening scene (jdlgs) */}}
 /* save-unseen-lists r2 (rv r2 FIX 1): «<tết> · Chuyện bên lề hội» is carried as data (j3 rcpReg: festival key + {id, b = rival id}) */
 compCard=rcpReg("j71cComp",compCard);

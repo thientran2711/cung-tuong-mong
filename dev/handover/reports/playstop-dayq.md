@@ -68,3 +68,64 @@ Paint / navigation only: no S key, no random draw, no number, no player-visible 
 | dayq-hold.js | PASS 50 cases |
 | dayq-order.js | PASS |
 Not run here: quickcheck alone (slow suite) and dayq-noturn.js (night gate untouched) — for the reviewer if wanted.
+
+## PLAYSTOP-DAYQ r2 (MAIN 194 order 29/11 00:24Z) — ROLLOVER HANDOVER (ctx 53 %, ceiling 60 %)
+Order: hidden-queue softlock still fires on review/lr4-unitG 35bc7b3d (= LIVE + PLAYSTOP-DAYQ): d-ps-oan-sweep «empnight #0 → Sang buổi disabled,
+nothing on screen (Q 2–4)»; D c2 «Áo trái mùa» (d-ps-maid) + «Hàng chợ đen → Mua» (Q=1). Test D-PS-heir 4c2f221e (jnolock kitQClean) on G; else fix the
+family at the root (a queued card never shown → shown or dropped with a Sổ ghi line; «Sang buổi» never dead); scan + before/after; RV READY → RV-198,
+LAND → LR-RULES-6 session_018GAZkBTUD4mB46jGBQUftS. Lands as play-stopper after the freeze.
+Branch **review/playstop-dayq2** on 35bc7b3d (test files only so far).
+Done so far:
+1. «Áo trái mùa» REPRODUCED on G (`GAME=<G index.html> PSDBG=1 node dev/test/d-ps-maid.js 1 fold 6`, test copied from review/d-ps-maid + GAME env +
+   PSDBG trace). Trace at the stuck moment: Q = [Áo trái mùa], #modal hidden, **dqActEl = `.kmov.kcf.km-full.kcf-act.kcf-dim`** = the night
+   «Lật thẻ bài» flip scene (jflip kitCardFlip) ON SCREEN with «Chạm để bỏ qua» (screenshot looked at: the flip deck fills the screen). Gate (c)
+   holds the card behind a real scene she can tap → **not a hidden queue; harness gap**: d-ps-maid counts only #modal / .krbox as «a dialog», never a
+   .kmov scene. A player taps the scene → final → its kit button → the card shows. NOT yet proven end-to-end (successor: in the hidden branch, tap the
+   .kmov scene + its button, then check the card shows and the buổi turns).
+2. empnight REPRODUCED on G 1/2 runs (iPad, `DPSDBG=1 node dev/test/d-ps-oan-sweep.js <G> ids=empnight`): «Sang buổi disabled with nothing on
+   screen (Q 3 «Việc khó xử»)». The sweep's check is `!modal && next disabled` — it also ignores .kmov scenes (empnight = night card → likely the same
+   flip / night scene). NEXT STEP: add the same PSDBG trace (copy the block from d-ps-maid.js) at that check; if dqActEl is a .kmov/kcf on screen →
+   harness gap (report to D + MAIN, no game fix); if dqActEl is null and the card is held by an inner gate → real; then the root fix = a jdayq net:
+   a card hidden with a FREE screen for N × BAL.dayq.wake is painted through the base painter or dropped with a Sổ ghi line (law 11 «never lost»: prefer
+   moving it to the Sổ ghi + log).
+3. D-PS-heir kitQClean (null card net) NOT yet tested on G; it targets null entries (jdc dcGateK null) — a different member; both traces above show a
+   valid object Q[0], so heir alone will not change them.
+4. «Hàng chợ đen → Mua» (Nội vụ phủ điều người, Q=1): not run yet (D caveat: forced servant count > rank cap) — same harness, check for .kmov first.
+
+## PLAYSTOP-DAYQ-2 (successor session_018GAZk8fPinTF4SnQKEu7TR; MAIN 194 → 195) — VERDICT: HARNESS GAP, no game change
+PRIORITY #1 CHECK: OD flight plan 28/11 | main LIVE b6d0d649 jdayq gate (c) dqActEl / dqDawn, jk4 kitCatchOn (KIT 32.10), j29 svMarketCard, jflip cfDemo |
+review/playstop-dayq2 bd3a470a (predecessor traces) on unit G 35bc7b3d | claims: this session only.
+KIT CHECK: no UI part touched (tests only); reuses realtap.js.
+
+Proven end-to-end with REAL taps (Fold 755x1000 + iPad 1180x820): in every reported case the queued card is HELD BY DESIGN behind a layer that is
+ON SCREEN and tappable; a person plays that layer and the card shows, «Sang buổi» comes back live and the buổi turns. `dqActEl` was never null
+with nothing paintable in any run.
+| report | what is on top (trace) | person's way out | proof |
+|---|---|---|---|
+| d-ps-maid «Áo trái mùa» (Q 1) | night «Lật thẻ bài» flip scene `.kmov.kcf` (dqActEl) | tap the scene → «Ta biết rồi» / «Chuẩn bị thị tẩm» | playstop-q2 A + d-ps-maid «card ON SCREEN» lines |
+| d-ps-oan-sweep empnight #0 (Q 2–3 «Việc khó xử») | dawn «Tuần lục» book `#dawn.kbkdawn` (dqDawn true, shot looked at) | ✕ of the book | sweep empnight 5/5 runs × 2 devices clean |
+| «Hàng chợ đen → Mua» (Q 1) | the act result card #rtoast over the kit tap catcher #kxcatch (first tap only closes it, KIT 32.10) | one tap outside the card | playstop-q2 B: Mua → piece in her chest → 1 tap → «Sang buổi» turns |
+| d-ps-maid «Kính sự phòng báo tin» buttons covered by `.kcf-cards` | the same flip scene over the dialog | play the scene first | d-ps-maid rerun |
+
+Harness fixes (tests only): d-ps-maid — before calling «hidden queue» it plays the on-screen layer (dqActEl / dqDawn host: its kit button, ✕ or a tap
+on the scene) and reports it; a dialog covered by a `.kmov` scene plays the scene first; the catcher tap aims at a point that IS #kxcatch; settle
+before «Sang buổi»; richer «no Sang buổi» line. d-ps-oan-sweep — waiting for the swept card and the final «disabled with nothing on screen» check
+first close what is on top (drain: book ✕ / result «Tiếp» / scene), so only a truly empty screen is a stopper. New `dev/test/playstop-q2.js`.
+Side finding (not this order, for D / MAIN): d-ps-oan-sweep C1 «covKill on her at Sức 3 → Sắp kiệt sức first» FAILS every run (dead, no card).
+
+### PLAYSTOP-DAYQ-2 final runs (build = branch index.html = unit G 35bc7b3d; tests only changed)
+| test | result |
+|---|---|
+| playstop-q2.js Fold + iPad (real taps) | **ALL PASS** (A held behind flip scene → played → card shows → answered → «Sang buổi» live; B «Mua» → piece in chest → result card closes with 1 tap → buổi turns 0→1; 0 page errors) |
+| d-ps-oan-sweep ids=empnight Fold + iPad | 5/5 runs clean (before the harness fix: 1–2/3 runs «disabled with nothing on screen» = the dawn book on top) |
+| d-ps-oan-sweep ALL cards, iPad | **0 hidden-queue / 0 NEXT DISABLED / 0 STUCK**; only FAIL = C1 (below) |
+| d-ps-maid 3 seeds × 6 buổi, Fold + iPad | **0 hidden-queue, 0 covered-dialog, 0 stuck-catcher**; every held card shown after its layer (flip scene, dawn book, #ov ✕, new-day scene). Left: 5 «covered-button» in the robot's stage phase (a reward scene #kmrew / new-day beat .kne on top while it taps a servant plaque; one «!» chip over an option that is already off) = robot taps under a scene, not this family |
+| C1 covKill at Sức 3 | FAIL on branch AND on LIVE b6d0d649 → existing bug, out of this order; handed to MAIN |
+
+### PLAYSTOP-DAYQ-2 r2 (MAIN 195 01:17Z) — oan C1 + empnight on the landing unit review/lr6-oan 3034a2a0 (G2 d0478677)
+- C1 «covKill at Sức 3» = COVERED by the D-PS-oan fix (jcover covKill + kietSave guard, review/d-ps-oan-rv 29b8b570): PASS Fold + iPad on
+  d-ps-oan-rv and on lr6-oan («Sắp kiệt sức» card, alive at Sức 1); FAIL on LIVE b6d0d649 / unit G (no fix there).
+- empnight on lr6-oan: «card never came on screen, Chờ tin dead» 6/6 with the old sweep. Trace: showModal holds the card under jdlgs
+  (`DLGS.playing` true) — a side-line DIALOGUE scene (.kscn, KIT §95, emperor + her, line box «Chạm để tiếp ▸», shot looked at) is ON SCREEN;
+  jdayq's dqActEl does not list it but jdlgs holds the card itself, and the scene is tappable → HARNESS GAP again. The sweep now taps the
+  dialogue box through (dlgScene) → empnight ALL PASS Fold + iPad on lr6-oan (78 line taps); d-ps-maid gets the same layer.

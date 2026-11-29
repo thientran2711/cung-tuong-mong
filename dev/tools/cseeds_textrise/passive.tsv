@@ -1,0 +1,235 @@
+j7-009	NHẸ	Bảo {target} ghép lại hai nhánh gãy và để chuyện này lắng xuống	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-009	VỪA	Nhờ {maid} lấy bùn dưới chậu, cậy xem dấu hài khớp với đôi nào	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-009	NẶNG	Che dấu hài lại, mời thợ làm vườn đến xem và so với hài của {plotter}	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-010	NHẸ	Để mèo nghỉ ở chỗ cũ, đừng làm ồn vì một con vật	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-010	VỪA	Nhờ {maid} nhẹ nhàng hỏi cung nhân viện {plotter} mèo đến đó thế nào	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-010	NẶNG	Thẳng thắn đến viện {plotter}, đòi trả mèo trước mặt cung nhân	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-014	NHẸ	Cho {target} khăn che mặt, bảo hoãn buổi chầu thêm nửa khắc	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-014	VỪA	Nhờ {maid} hỏi tiệm thuốc ngoài cung xem có ai mua bột cỏ ngứa gần đây	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-014	NẶNG	Giữ hộp phấn, mời thầy thuốc ngửi ngay trước mặt các nương nương	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-019	NHẸ	Bảo {target} ghi thiếu vào sổ kho, kín đáo đổi khóa mới	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-019	VỪA	Nhờ {maid} kể lại từng bước mượn chìa, ghi trong lòng rồi chờ dịp	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-019	NẶNG	Nói thẳng với ma ma rằng {plotter} đã mượn chìa, chỉ vào hai hộp trà thiếu	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-020	NHẸ	Mở cổng bằng thẻ phụ của cung ngươi, không làm ầm ĩ chuyện đóng sớm	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-020	VỪA	Nhờ {tool} hỏi người đổi bản ghi canh khi nào, nhớ lấy tên	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-020	NẶNG	Cầm thẻ đứng trước lính gác, nói rõ giờ lệ rồi đòi ghi canh	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-021	NHẸ	Đưa {target} chiếc áo choàng của ngươi, rồi ra ngoài đợi nàng thay	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-021	VỪA	Nhờ {maid} lặng lẽ tìm sau bình phong, đem xiêm áo về cho {target}	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-021	NẶNG	Lên tiếng sau bình phong: «Muội trả xiêm áo, bằng không cả cung sẽ biết».	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-022	NHẸ	Khuyên {target} thả ngọn đèn nhỏ thay, đừng làm khổ mình thêm	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-022	VỪA	Nhờ {maid} chèo thuyền nhỏ vớt ngọn hoa đăng về trước khi chìm	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-022	NẶNG	Xin ma ma giữ mảnh giấy ướt, chỉ vào tay áo còn ướt của {plotter}	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-025	NHẸ	Trả diều lại cho {plotter}, không bàn thêm lời nào	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-025	VỪA	Nhờ {tool} lấy sợi dây xuống và đem so với kéo trong giỏ kim chỉ của {plotter}	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-025	NẶNG	Treo diều lên cho mọi người xem sợi dây bị cắt phẳng, nói rõ ai tự cắt	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-029	NHẸ	Mượn đôi hài khác ở Tân Giả khố, bỏ qua chuyện chiếc hài lẻ	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-029	VỪA	Nhờ {maid} lục nhẹ sau bình phong và giá y phục, tìm chiếc hài lẻ	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-029	NẶNG	Hỏi thẳng {plotter} rằng ống tay áo nàng đang giấu gì, nhờ cung nữ làm chứng	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-032	NHẸ	Bỏ bát yến, xin một chén canh sen ấm và nhẹ nhàng ăn xong	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-032	VỪA	Nhờ {tool} lặng lẽ xem yến thượng hạng của cung nào đã nhận thêm	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-032	NẶNG	Đem bát yến loãng đến ma ma, xin đối chiếu sổ cấp yến theo phẩm	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-035	NHẸ	Mượn cây bút khác ở thư phòng chung, viết bằng bút mượn	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-035	VỪA	Nhờ {maid} giữ nửa ngòi và sợi lông rơi dưới bàn, lặng lẽ so với bút của {plotter}	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-035	NẶNG	Đặt nửa ngòi còn lại giữa phòng, hỏi {plotter} nàng cầm kéo hay không	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-043	NHẸ	Xin Nội vụ phủ cấp lại một hũ mật mới cho {target}, đừng truy	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-043	VỪA	Nhờ {maid} lặng lẽ xem hũ mật nào đang để ở cung {plotter}, rồi so với hũ này	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-043	NẶNG	Theo vệt mật đến cửa cung {plotter}, gõ cửa hỏi cho rõ	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-044	NHẸ	Khuyên {target} cho mèo ăn ban ngày, đỡ bị người nói	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-044	VỪA	Lặng lẽ theo {target} một đêm, thấy rõ rồi mới tính	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-044	NẶNG	Dẫn mọi người ra xem bát cơm và lông mèo, nói rõ {target} đi làm gì	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-049	NHẸ	Khuyên {target} giữ tấm khăn làm kỷ niệm cười, thêu một tấm khác	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-049	VỪA	Nhờ {maid} xem cuộn chỉ đỏ trên tay {plotter} có khớp chỉ đã thêu vào cổ vịt không	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-049	NẶNG	Giương khăn lên, gọi {plotter} đến bảo thêu lại phần cổ trước mặt mọi người	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-050	NHẸ	Thắp đèn lại, lặng lẽ về cung, không hỏi thêm	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-050	VỪA	Nhờ {tool} nhớ lại màu vạt áo và dáng chạy, rồi lặng lẽ đối chiếu	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-050	NẶNG	Đem đèn tắt đến ma ma, nói rõ người thổi đèn mặc áo giống {plotter}	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-051	NHẸ	Gỡ chuông xuống, đổi sang treo dây vải mềm không kêu	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-051	VỪA	Nhờ {maid} trông đêm nay, bắt gặp người giật dây khi trời không gió	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-051	NẶNG	Kéo sợi dây ra cho ma ma xem, đầu dây nối bên cây liễu cung {plotter}	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-052	NHẸ	Bảo {target} giặt áo, tặng nàng áo khác ngươi sẵn có	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-052	VỪA	Nhờ {maid} hỏi người hầu xe kiệu xem {plotter} có làm đổ dầu đèn không	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-052	NẶNG	Giương chiếc áo ra cho ma ma xem, hỏi {plotter} dầu từ đâu mà có	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-057	NHẸ	Đặt cành mai vào bình, không nói gì, để lòng {target} tự rõ	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-057	VỪA	Nhờ {maid} nhìn nét chữ trên mảnh giấy so với tờ giấy khác của {plotter}	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-057	NẶNG	Nói thẳng với {target} rằng cành mai là của {plotter}, bảo nàng nhận lời xin lỗi	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-060	NHẸ	Bảo {target} nói trà nguội vì đường xa, tự nhận lỗi nhẹ nhàng	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-060	VỪA	Nhờ {tool} nhớ mặt kẻ hầu của {plotter} đã xô, rồi lặng lẽ ghi lại	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-060	NẶNG	Kể rõ chuyện xô đẩy trước Thái hậu, xin hỏi người chặn nước nóng	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j7-062	NHẸ	Khuyên {target} để chim bay, rồi đợi chim về nếu thương nàng	was NẶNG {'suc': 3}|{'grudge.target': 3}	→ {'suc': 1}|{'grudge.target': 1}	 PASSIVE
+j7-062	VỪA	Nhờ {maid} theo dõi vườn gọi chim bằng tiếng huýt quen, đưa chim về	was NHẸ {'proof.plotter': 1}|{'bac': 1}	→ {'proof.plotter': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j7-062	NẶNG	Giữ khăn thơm của {plotter}, hỏi nàng khăn vì sao nằm ở lan can nơi lồng chim	was VỪA {'proof.plotter': 2}|{'grudge.plotter': 2}	→ {'proof.plotter': 3}|{'grudge.plotter': 3}	 PASSIVE
+j68c-day-032	NHẸ	Hẹn hôm khác vì còn việc	was NẶNG {'suc': 3}|{'rel.A': 3}	→ {'suc': 1}|{'rel.A': 1}	 PASSIVE
+j68c-day-032	VỪA	Hỏi xin ít trà về dùng	was VỪA {'bac': 2}|{'rel.A': 2}	→ {'bac': 2}|{'rel.A': 1, 'suc': 1}	 PASSIVE
+j68c-day-032	NẶNG	Nhận lời, ngồi thưởng trà cùng nàng	was NHẸ {'rel.A': 1}|{'suc': 1}	→ {'rel.A': 3}|{'suc': 3}	 PASSIVE
+j68c-day-033	NHẸ	Nhờ nàng bắt mạch kỹ	was NẶNG {'suc': 3}|{'bac': 3}	→ {'suc': 1}|{'bac': 1}	 PASSIVE
+j68c-day-033	VỪA	Hỏi thăm vài chuyện trong Thái y viện	was VỪA {'mat': 2}|{'suc': 2}	→ {'mat': 2}|{'suc': 2}	 PASSIVE
+j68c-day-033	NẶNG	Nói mình khỏe, mời trà rồi tiễn	was NHẸ {'duc': 1}|{'mat': 1}	→ {'duc': 3}|{'mat': 1, 'suc': 2}	 PASSIVE
+j68c-day-042	NHẸ	Nói thật là hơi nồng	was VỪA {'duc': 2}|{'suc': 2}	→ {'duc': 1}|{'rel.A': 1}	KIND
+j68c-day-042	VỪA	Gợi ý bớt quế thêm hoa nhài	was NHẸ {'mat': 1}|{'bac': 1}	→ {'mat': 2}|{'bac': 1, 'suc': 1}	KIND
+j68c-day-042	NẶNG	Khen hết lời dù hơi nồng	was NẶNG {'rel.A': 3}|{'duc': 3}	→ {'rel.A': 3}|{'duc': 3}	KIND
+j68c-day-058	NHẸ	Từ chối vì sợ ngọt	was NẶNG {'suc': 3}|{'rel.A': 3}	→ {'suc': 1}|{'rel.A': 1}	 PASSIVE
+j68c-day-058	VỪA	Sai {M} đem chia cho cung nhân	was VỪA {'danh': 2}|{'rel.A': 2}	→ {'danh': 2}|{'rel.A': 1, 'suc': 1}	 PASSIVE
+j68c-day-058	NẶNG	Nhận và tạ ơn	was NHẸ {'rel.A': 1}|{'bac': 1}	→ {'rel.A': 3}|{'bac': 1, 'suc': 2}	 PASSIVE
+j68c-day-060	NHẸ	Nói thẳng ngươi cần nghỉ ngơi	was NẶNG {'suc': 3}|{'rel.A': 3}	→ {'suc': 1}|{'rel.A': 1}	 PASSIVE
+j68c-day-060	VỪA	Giải thích khéo, mời lần sau cùng đi	was VỪA {'duc': 2}|{'rel.A': 2}	→ {'duc': 2}|{'rel.A': 1, 'suc': 1}	 PASSIVE
+j68c-day-060	NẶNG	Tặng nàng một món nhỏ ngay	was NHẸ {'rel.A': 1}|{'bac': 1}	→ {'rel.A': 3}|{'bac': 1, 'suc': 2}	 PASSIVE
+j68c-visit-009	NHẸ	Nói thuốc ấy ngươi cũng cần	was NẶNG {'suc': 3}|{'rel.A': 3}	→ {'suc': 1}|{'rel.A': 1}	 PASSIVE
+j68c-visit-009	VỪA	Cho nàng hết hũ thuốc	was VỪA {'rel.A': 2}|{'suc': 1, 'bac': 1}	→ {'rel.A': 2}|{'suc': 1, 'bac': 1}	 PASSIVE
+j68c-visit-009	NẶNG	Chia cho một nửa, dặn cách dùng	was NHẸ {'rel.A': 1}|{'suc': 1}	→ {'rel.A': 3}|{'suc': 2, 'mat': 1}	 PASSIVE
+j68c-visit-033	NHẸ	Nhận nhưng nhờ nàng tự chăm lúc đầu	was NẶNG {'suc': 3}|{'rel.A': 3}	→ {'suc': 1}|{'rel.A': 1}	 PASSIVE
+j68c-visit-033	VỪA	Mời cung nhân ra ngắm	was VỪA {'danh': 2}|{'rel.A': 2}	→ {'danh': 2}|{'rel.A': 1, 'suc': 1}	 PASSIVE
+j68c-visit-033	NẶNG	Nhận, đặt ngay chỗ nắng dịu	was NHẸ {'rel.A': 1}|{'suc': 1}	→ {'rel.A': 3}|{'suc': 3}	 PASSIVE
+j68c-visit-035	NHẸ	Đa tạ, từ chối vì còn bận	was NẶNG {'suc': 3}|{'rel.A': 3}	→ {'suc': 1}|{'rel.A': 1}	 PASSIVE
+j68c-visit-035	VỪA	Nhận lời, mang theo món bánh tự làm	was VỪA {'danh': 2}|{'bac': 2}	→ {'danh': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j68c-visit-035	NẶNG	Nhận lời, hẹn giờ cụ thể	was NHẸ {'rel.A': 1}|{'suc': 1}	→ {'rel.A': 3}|{'suc': 3}	 PASSIVE
+j68c-visit-040	NHẸ	Hỏi con muốn thưởng gì	was NHẸ {'mat': 1}|{'rel.A': 1}	→ {'mat': 1}|{'rel.A': 1}	KIND
+j68c-visit-040	VỪA	Nhắc con còn phải chăm hơn	was VỪA {'duc': 2}|{'suc': 2}	→ {'duc': 2}|{'suc': 1, 'rel.A': 1}	KIND
+j68c-visit-040	NẶNG	Khen hết lời, ôm con	was NẶNG {'rel.A': 3}|{'danh': 3}	→ {'rel.A': 3}|{'danh': 1, 'suc': 2}	KIND
+j68c-visit-043	NHẸ	Từ chối, nói cung mình cũng thiếu	was NẶNG {'suc': 3}|{'rel.A': 3}	→ {'suc': 1}|{'rel.A': 1}	 PASSIVE
+j68c-visit-043	VỪA	Hỏi {M} có muốn đi không rồi tính	was VỪA {'duc': 2}|{'bac': 2}	→ {'duc': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+j68c-visit-043	NẶNG	Cho mượn, dặn nàng đối đãi tử tế	was NHẸ {'rel.A': 1}|{'suc': 1}	→ {'rel.A': 3}|{'suc': 3}	 PASSIVE
+j68c-visit-044	NHẸ	Xin thêm thuốc dưỡng cho mình	was NẶNG {'suc': 3}|{'th': 3}	→ {'suc': 1}|{'th': 1}	 PASSIVE
+j68c-visit-044	VỪA	Nghe kỹ, hỏi điều Thái hậu thích	was VỪA {'th': 2}|{'bac': 2}	→ {'th': 2}|{'bac': 2}	 PASSIVE
+j68c-visit-044	NẶNG	Tiễn lễ phép, không hỏi tin	was NHẸ {'duc': 1}|{'mat': 1}	→ {'duc': 3}|{'mat': 2, 'suc': 1}	 PASSIVE
+j68c-serv-005	NHẸ	Nhận, kín đáo hỏi ai thêu	was NHẸ {'tamco': 1}|{'rel.A': 1}	→ {'tamco': 1}|{'rel.A': 1}	KIND
+j68c-serv-005	VỪA	Trả lại, bảo nàng giữ làm kỷ niệm	was VỪA {'duc': 2}|{'suc': 2}	→ {'duc': 2}|{'suc': 1, 'rel.A': 1}	KIND
+j68c-serv-005	NẶNG	Nhận và khen tay khéo của nàng	was NẶNG {'rel.A': 3}|{'bac': 3}	→ {'rel.A': 3}|{'bac': 1, 'suc': 2}	KIND
+j68c-serv-009	NHẸ	Ngồi nghe nàng kể chuyện con	was NHẸ {'tamco': 1}|{'rel.A': 1}	→ {'tamco': 1}|{'rel.A': 1}	KIND
+j68c-serv-009	VỪA	Nhắc đừng nhìn ra cổng mà lỡ việc	was VỪA {'duc': 2}|{'suc': 2}	→ {'duc': 2}|{'suc': 1, 'rel.A': 1}	KIND
+j68c-serv-009	NẶNG	Cho nàng nửa buổi ra cổng đưa đồ	was NẶNG {'rel.A': 3}|{'danh': 3}	→ {'rel.A': 3}|{'danh': 1, 'suc': 2}	KIND
+j68c-serv-013	NHẸ	Ghi nhớ, tìm dịp nói riêng	was NHẸ {'tamco': 1}|{'rel.A': 1}	→ {'tamco': 1}|{'rel.A': 1}	KIND
+j68c-serv-013	VỪA	Quở nhẹ và bắt giặt lại áo	was VỪA {'danh': 2}|{'suc': 2}	→ {'danh': 2}|{'suc': 1, 'rel.A': 1}	KIND
+j68c-serv-013	NẶNG	Thôi, cho nàng mặc thêm chút nữa	was NẶNG {'rel.A': 3}|{'danh': 3}	→ {'rel.A': 3}|{'danh': 1, 'suc': 2}	KIND
+j68c-serv-024	NHẸ	Lùi lại, giả như không nghe	was NHẸ {'tamco': 1}|{'rel.A': 1}	→ {'tamco': 1}|{'rel.A': 1}	KIND
+j68c-serv-024	VỪA	Phạt nhẹ vì dám nhái chủ	was VỪA {'duc': 2}|{'suc': 2}	→ {'duc': 2}|{'suc': 1, 'rel.A': 1}	KIND
+j68c-serv-024	NẶNG	Cười lớn bước vào cho cả phòng	was NẶNG {'rel.A': 3}|{'danh': 3}	→ {'rel.A': 3}|{'danh': 1, 'suc': 2}	KIND
+j68c-serv-030	NHẸ	Hỏi chuyện quê nàng, nhờ kể thêm	was NHẸ {'tamco': 1}|{'rel.A': 1}	→ {'tamco': 1}|{'rel.A': 1}	KIND
+j68c-serv-030	VỪA	Chia lại cho {M} và cả phòng	was VỪA {'danh': 2}|{'suc': 2}	→ {'danh': 2}|{'suc': 1, 'rel.A': 1}	KIND
+j68c-serv-030	NẶNG	Ăn và khen ngon	was NẶNG {'rel.A': 3}|{'bac': 3}	→ {'rel.A': 3}|{'bac': 1, 'suc': 2}	KIND
+j68c-serv-040	NHẸ	Nhờ nàng giữ giùm đồ quý	was NHẸ {'tamco': 1}|{'rel.A': 1}	→ {'tamco': 1}|{'rel.A': 1}	KIND
+j68c-serv-040	VỪA	Khen trước mặt cả cung	was VỪA {'danh': 2}|{'suc': 2}	→ {'danh': 2}|{'suc': 1, 'rel.A': 1}	KIND
+j68c-serv-040	NẶNG	Thưởng bạc cho nàng thật thà	was NẶNG {'rel.A': 3}|{'bac': 3}	→ {'rel.A': 3}|{'bac': 1, 'suc': 2}	KIND
+j68c-sea-003	NHẸ	Dời tổ sang mái nhà kho	was NẶNG {'suc': 3}|{'danh': 3}	→ {'suc': 1}|{'danh': 1}	 PASSIVE
+j68c-sea-003	VỪA	Giữ tổ, dặn cung nhân quét thêm	was NHẸ {'an': 1}|{'suc': 1}	→ {'an': 2}|{'suc': 2}	 PASSIVE
+j68c-sea-003	NẶNG	Kê một tấm gỗ hứng dưới tổ	was VỪA {'duc': 2}|{'bac': 2}	→ {'duc': 3}|{'bac': 3}	 PASSIVE
+j68c-sea-007	NHẸ	Giữ lại nấu canh bồi bổ	was NẶNG {'suc': 3}|{'duc': 3}	→ {'suc': 1}|{'duc': 1}	 PASSIVE
+j68c-sea-007	VỪA	Nuôi tạm trong chum sứ nhà mình	was NHẸ {'an': 1}|{'suc': 1}	→ {'an': 2}|{'suc': 2}	 PASSIVE
+j68c-sea-007	NẶNG	Sai {M} thả cá về ao	was VỪA {'duc': 2}|{'bac': 2}	→ {'duc': 3}|{'bac': 3}	 PASSIVE
+j68c-sea-011	NHẸ	Kê giường tre ngoài hiên	was NẶNG {'suc': 3}|{'danh': 3}	→ {'suc': 1}|{'danh': 1}	 PASSIVE
+j68c-sea-011	VỪA	Cả cung nhân cùng ra hiên hóng gió	was VỪA {'an': 2}|{'danh': 2}	→ {'an': 2}|{'danh': 2}	 PASSIVE
+j68c-sea-011	NẶNG	Ở trong phòng, quạt thật kỹ	was NHẸ {'tamco': 1}|{'bac': 1}	→ {'tamco': 3}|{'bac': 3}	 PASSIVE
+j68c-sea-026	NHẸ	Phơi chăn của ngươi trước	was NẶNG {'suc': 3}|{'danh': 3}	→ {'suc': 1}|{'danh': 1}	 PASSIVE
+j68c-sea-026	VỪA	Phơi chăn cung nhân trước	was VỪA {'an': 2}|{'suc': 2}	→ {'an': 2}|{'suc': 2}	 PASSIVE
+j68c-sea-026	NẶNG	Hong bên lò cho khô nhanh	was NHẸ {'bac': 1}|{'tamco': 1}	→ {'bac': 3}|{'tamco': 1, 'suc': 2}	 PASSIVE
+j68c-sea-032	NHẸ	Dùng ngay trước mặt {A}	was NẶNG {'suc': 3}|{'bac': 3}	→ {'suc': 1}|{'bac': 1}	 PASSIVE
+j68c-sea-032	VỪA	Hỏi kỹ thành phần rồi mới dùng	was VỪA {'tamco': 2}|{'danh': 2}	→ {'tamco': 2}|{'danh': 2}	 PASSIVE
+j68c-sea-032	NẶNG	Chia cho cung nhân dùng chung	was NHẸ {'an': 1}|{'suc': 1}	→ {'an': 3}|{'suc': 3}	 PASSIVE
+j68c-sea-037	NHẸ	Uống thuốc ngay rồi cho ông đi	was NẶNG {'suc': 3}|{'rel.A': 2, 'danh': 1}	→ {'suc': 1}|{'danh': 1}	 PASSIVE
+j68c-sea-037	VỪA	Nhờ ông xem bệnh cho cung nhân	was NHẸ {'an': 1}|{'suc': 1}	→ {'mat': 2}|{'suc': 1, 'rel.A': 1}	 PASSIVE
+j68c-sea-037	NẶNG	Giữ ông lại nghỉ, dọn lò sưởi	was VỪA {'rel.A': 2}|{'bac': 1, 'suc': 1}	→ {'rel.A': 3}|{'bac': 1, 'suc': 2}	 PASSIVE
+j68c-court-038	NHẸ	Xin đổi sang chỗ ấm hơn	was NẶNG {'suc': 3}|{'danh': 3}	→ {'suc': 1}|{'danh': 1}	 PASSIVE
+j68c-court-038	VỪA	Dặn cung nhân kê thêm bình phong	was VỪA {'tamco': 2}|{'bac': 2}	→ {'tamco': 2}|{'bac': 2}	 PASSIVE
+j68c-court-038	NẶNG	Giữ nguyên chỗ, mang thêm áo ấm	was NHẸ {'duc': 1}|{'suc': 1}	→ {'duc': 3}|{'suc': 3}	 PASSIVE
+j68c-court-040	NHẸ	Xin ông ở lại thêm một mùa	was NHẸ {'tamco': 1}|{'rel.A': 1}	→ {'tamco': 1}|{'rel.A': 1}	KIND
+j68c-court-040	VỪA	Chọn người kế nghiệp xứng đáng cho ông	was VỪA {'duc': 2}|{'suc': 2}	→ {'duc': 2}|{'suc': 1, 'rel.A': 1}	KIND
+j68c-court-040	NẶNG	Tiễn ông, nhận sổ thuốc giữ hộ	was NẶNG {'rel.A': 3}|{'bac': 3}	→ {'rel.A': 3}|{'bac': 1, 'suc': 2}	KIND
+j68c-kid-041	NHẸ	Hẹn mai kể tiếp để con mong	was NHẸ {'tamco': 1}|{'rel.A': 1}	→ {'tamco': 1}|{'rel.A': 1}	KIND
+j68c-kid-041	VỪA	Kể chuyện mình từng học điều hay	was VỪA {'danh': 2}|{'suc': 2}	→ {'danh': 2}|{'suc': 1, 'rel.A': 1}	KIND
+j68c-kid-041	NẶNG	Kể chuyện vui nghịch ngợm ngày bé	was NẶNG {'rel.A': 3}|{'danh': 3}	→ {'rel.A': 3}|{'danh': 1, 'suc': 2}	KIND
+fc-doanngo-c03	NHẸ	Gọi nhũ mẫu đưa bé về nghỉ	was NẶNG {'suc': 3}|{'duc': 3}	→ {'suc': 1}|{'duc': 1}	 PASSIVE
+fc-doanngo-c03	VỪA	Tự tay đeo túi thuốc cho bé	was VỪA {'th': 2}|{'bac': 2}	→ {'th': 2}|{'bac': 2}	 PASSIVE
+fc-doanngo-c03	NẶNG	Kể chuyện ngũ độc cho bé nghe	was NHẸ {'duc': 1}|{'suc': 1}	→ {'duc': 3}|{'suc': 3}	 PASSIVE
+fc-xa-c02	NHẸ	Uống cạn rồi cảm ơn bà	was NẶNG {'suc': 3}|{'danh': 3}	→ {'suc': 1}|{'danh': 1}	 PASSIVE
+fc-xa-c02	VỪA	Biếu bà ít bạc mua trà	was VỪA {'th': 2}|{'bac': 2}	→ {'th': 2}|{'bac': 2}	 PASSIVE
+fc-xa-c02	NẶNG	Mời bà ngồi nghỉ cùng	was NHẸ {'duc': 1}|{'suc': 1}	→ {'duc': 3}|{'suc': 3}	 PASSIVE
+fc-trungcuu-c02	NHẸ	Nhón chân tự lấy xuống	was NẶNG {'suc': 3}|{'danh': 3}	→ {'suc': 1}|{'danh': 1}	 PASSIVE
+fc-trungcuu-c02	VỪA	Nhờ thị vệ lấy giúp	was VỪA {'danh': 2}|{'bac': 2}	→ {'danh': 2}|{'bac': 2}	 PASSIVE
+fc-trungcuu-c02	NẶNG	Để khăn trên cây, coi như chuyện vui	was NHẸ {'hh': 1}|{'suc': 1}	→ {'hh': 3}|{'suc': 3}	 PASSIVE
+fc-thanhtho-c02	NHẸ	Xin phép ma ma nhờ người khác	was NẶNG {'suc': 3}|{'hh': 3}	→ {'suc': 1}|{'hh': 1}	 PASSIVE
+fc-thanhtho-c02	VỪA	Cho {M} dẫn nàng ấy đi	was VỪA {'duc': 2}|{'suc': 2}	→ {'duc': 2}|{'suc': 2}	 PASSIVE
+fc-thanhtho-c02	NẶNG	Ngươi tự dẫn nàng đi	was NHẸ {'hh': 1}|{'mat': 1}	→ {'hh': 3}|{'mat': 1, 'suc': 2}	 PASSIVE
+fc-dongchi-c02	NHẸ	Mặc ông tự lo, ngươi vào nghỉ	was NẶNG {'suc': 3}|{'hh': 3}	→ {'suc': 1}|{'hh': 1}	 PASSIVE
+fc-dongchi-c02	VỪA	Bảo ông vào đứng trong hiên	was VỪA {'hh': 2}|{'danh': 2}	→ {'hh': 2}|{'danh': 2}	 PASSIVE
+fc-dongchi-c02	NẶNG	Ban cho ông bát canh nóng	was NHẸ {'duc': 1}|{'bac': 1}	→ {'duc': 3}|{'bac': 3}	 PASSIVE
+fc-giaothua-c03	NHẸ	Giả như không nghe thấy	was NẶNG {'suc': 3}|{'duc': 3}	→ {'suc': 1}|{'duc': 1}	 PASSIVE
+fc-giaothua-c03	VỪA	Nghiêm mặt bảo họ đọc cho rõ	was VỪA {'danh': 2}|{'hh': 2}	→ {'danh': 2}|{'hh': 2}	 PASSIVE
+fc-giaothua-c03	NẶNG	Cười theo rồi nói lại đúng chữ	was NHẸ {'hh': 1}|{'danh': 1}	→ {'hh': 3}|{'danh': 3}	 PASSIVE
+fc-xb-c01	NHẸ	Về cung nghỉ cho đỡ lạnh	was NẶNG {'suc': 3}|{'danh': 3}	→ {'suc': 1}|{'danh': 1}	 PASSIVE
+fc-xb-c01	VỪA	Mời mọi người cùng uống trà nóng	was VỪA {'hh': 2}|{'bac': 2}	→ {'hh': 2}|{'bac': 2}	 PASSIVE
+fc-xb-c01	NẶNG	Choàng khăn, ở lại tới cuối hội	was NHẸ {'danh': 1}|{'suc': 1}	→ {'danh': 3}|{'suc': 3}	 PASSIVE
+fc-xb-c02	NHẸ	Chỉ chỗ đứng thích hợp rồi đi	was NẶNG {'suc': 3}|{'hh': 3}	→ {'suc': 1}|{'hh': 1}	 PASSIVE
+fc-xb-c02	VỪA	Hỏi tên rồi ghi nhớ vào lòng	was VỪA {'tamco': 2}|{'duc': 2}	→ {'tamco': 2}|{'duc': 2}	 PASSIVE
+fc-xb-c02	NẶNG	Cho nàng đứng cạnh, giới thiệu vài người	was NHẸ {'hh': 1}|{'suc': 1}	→ {'hh': 3}|{'suc': 3}	 PASSIVE
+fc-xb-c09	NHẸ	Bảo cả hai về cung	was NẶNG {'suc': 3}|{'danh': 3}	→ {'suc': 1}|{'danh': 1}	 PASSIVE
+fc-xb-c09	VỪA	Đứng ngắm mưa trong im lặng	was VỪA {'tamco': 2}|{'hh': 2}	→ {'tamco': 2}|{'hh': 2}	 PASSIVE
+fc-xb-c09	NẶNG	Hỏi {M} đang nghĩ gì	was NHẸ {'hh': 1}|{'suc': 1}	→ {'hh': 3}|{'suc': 3}	 PASSIVE
+wc-away-002	NHẸ	Nói bận việc, tránh đi	was NẶNG {'suc': 3}|{'rel.A': 3}	→ {'suc': 1}|{'rel.A': 1}	 PASSIVE
+wc-away-002	VỪA	Chúc nàng đi săn bình an	was VỪA {'danh': 2}|{'bac': 2}	→ {'danh': 2}|{'bac': 1, 'suc': 1}	 PASSIVE
+wc-away-002	NẶNG	Nhận thêu một nửa	was NHẸ {'rel.A': 1}|{'suc': 1}	→ {'rel.A': 3}|{'suc': 3}	 PASSIVE
+wc-tuyen-002	NHẸ	Đứng ngoài xem rồi lui về	was NẶNG {'suc': 3}|{'danh': 2, 'duc': 1}	→ {'suc': 1}|{'duc': 1}	 PASSIVE
+wc-tuyen-002	VỪA	Nói giúp {A} với ma ma	was VỪA {'rel.A': 1, 'danh': 1}|{'hh': 1, 'duc': 1}	→ {'rel.A': 1, 'danh': 1}|{'hh': 1, 'duc': 1}	 PASSIVE
+wc-tuyen-002	NẶNG	Nhường gian phòng của cung ta	was NHẸ {'rel.A': 1}|{'suc': 1}	→ {'rel.A': 3}|{'suc': 1, 'danh': 2}	 PASSIVE
+wc-dich-002	NHẸ	Giữ túi thơm cho cung ta	was NẶNG {'suc': 3}|{'duc': 2, 'rel.A': 1}	→ {'suc': 1}|{'rel.A': 1}	 PASSIVE
+wc-dich-002	VỪA	Nhường nàng thêm một túi	was VỪA {'rel.A': 1, 'duc': 1}|{'suc': 1, 'danh': 1}	→ {'rel.A': 1, 'duc': 1}|{'suc': 1, 'danh': 1}	 PASSIVE
+wc-dich-002	NẶNG	Xin thái y chia đều cho mọi cung	was NHẸ {'hh': 1}|{'suc': 1}	→ {'hh': 3}|{'suc': 1, 'rel.A': 2}	 PASSIVE
+wc-dich-004	NHẸ	Dặn {M} đừng ra chỗ đông	was NẶNG {'suc': 3}|{'duc': 3}	→ {'suc': 1}|{'duc': 1}	 PASSIVE
+wc-dich-004	VỪA	Tâu xin Thái y viện cấp thêm thuốc	was VỪA {'hh': 2}|{'bac': 2}	→ {'hh': 2}|{'bac': 2}	 PASSIVE
+wc-dich-004	NẶNG	Đứng phụ giúp phát thuốc	was NHẸ {'duc': 1}|{'suc': 1}	→ {'duc': 3}|{'suc': 3}	 PASSIVE
+wc-su-003	NHẸ	Cất khăn vào tay áo, lui về	was NẶNG {'suc': 3}|{'danh': 2, 'rel.A': 1}	→ {'suc': 1}|{'danh': 1}	 PASSIVE
+wc-su-003	VỪA	Khen lụa đẹp, chúc mừng nàng	was VỪA {'rel.A': 1, 'duc': 1}|{'danh': 1, 'tamco': 1}	→ {'duc': 2}|{'danh': 1, 'tamco': 1}	 PASSIVE
+wc-su-003	NẶNG	Mở {O} ra khoe nét thêu khéo	was NHẸ {'danh': 1}|{'suc': 1}	→ {'sung': 3}|{'suc': 1, 'rel.A': 2}	 PASSIVE
+wc-tho-004	NHẸ	Chỉ đứng cổ vũ từ xa	was NẶNG {'suc': 3}|{'rel.A': 2, 'duc': 1}	→ {'suc': 1}|{'duc': 1}	 PASSIVE
+wc-tho-004	VỪA	Xin Thái hậu đừng đòi bài dài quá	was VỪA {'th': 1, 'duc': 1}|{'rel.A': 1, 'hh': 1}	→ {'th': 1, 'duc': 1}|{'rel.A': 1, 'hh': 1}	 PASSIVE
+wc-tho-004	NẶNG	Nhắc nhẹ từng câu cho đứa trẻ	was NHẸ {'rel.A': 1}|{'suc': 1}	→ {'duc': 3}|{'suc': 2, 'danh': 1}	 PASSIVE
+wc-xa-001	NHẸ	Chỉ vẫy tay chào từ xa	was NẶNG {'suc': 3}|{'rel.A': 3}	→ {'suc': 1}|{'rel.A': 1}	 PASSIVE
+wc-xa-001	VỪA	Viết thư dặn người quen đón nàng	was VỪA {'duc': 2}|{'suc': 2}	→ {'duc': 2}|{'suc': 2}	 PASSIVE
+wc-xa-001	NẶNG	Tặng bạc để nàng về quê	was NHẸ {'rel.A': 1}|{'bac': 1}	→ {'rel.A': 3}|{'bac': 3}	 PASSIVE
+wc-ngoai-003	NHẸ	Chúc nàng ngủ ngon rồi về	was NẶNG {'suc': 3}|{'duc': 3}	→ {'suc': 1}|{'duc': 1}	 PASSIVE
+wc-ngoai-003	VỪA	Kể chuyện cũ để nàng bớt nghĩ	was VỪA {'duc': 2}|{'danh': 2}	→ {'duc': 2}|{'danh': 2}	 PASSIVE
+wc-ngoai-003	NẶNG	Ngồi cạnh, rót trà cho nàng	was NHẸ {'rel.A': 1}|{'suc': 1}	→ {'rel.A': 3}|{'suc': 3}	 PASSIVE
+wc-phat-001	NHẸ	Làm lễ qua loa rồi về cung	was NẶNG {'suc': 3}|{'duc': 3}	→ {'suc': 1}|{'duc': 1}	 PASSIVE
+wc-phat-001	VỪA	Dâng một nén hương, cầu bình an	was VỪA {'duc': 2}|{'bac': 2}	→ {'duc': 2}|{'bac': 2}	 PASSIVE
+wc-phat-001	NẶNG	Thả đèn hoa đăng cầu phúc cho cung	was NHẸ {'danh': 1}|{'suc': 1}	→ {'danh': 3}|{'suc': 3}	 PASSIVE
+j72c-court-027#1	NHẸ	Câu quen mà ấm	was NHẸ {'an': 1}|{'suc': 1}	→ {'an': 1}|{'rel': 1}	KIND
+j72c-court-027#1	VỪA	Câu thơ cổ trích từ kinh	was VỪA {'danh': 2}|{'bac': 2}	→ {'danh': 2}|{'bac': 1, 'suc': 1}	KIND
+j72c-court-027#1	NẶNG	Câu hay nhưng lạ	was NẶNG {'rel': 3}|{'danh': 3}	→ {'rel': 3}|{'danh': 3}	KIND
+j72c-court-029#2	NHẸ	Cổ thấp, nhẹ nhàng, dễ viết	was VỪA {'danh': 2}|{'suc': 2}	→ {'danh': 1}|{'mat': 1}	KIND
+j72c-court-029#2	VỪA	Cổ thêu chữ chúc thi đỗ	was NHẸ {'an': 1}|{'rel': 1}	→ {'an': 2}|{'rel': 1, 'suc': 1}	KIND
+j72c-court-029#2	NẶNG	Cổ cao, kín đáo, nghiêm cẩn	was NẶNG {'rel': 3}|{'bac': 3}	→ {'rel': 3}|{'bac': 1, 'suc': 2}	KIND
+j72c-court-033#1	NHẸ	Món cầu kỳ, giữ thể diện	was VỪA {'danh': 2}|{'suc': 2}	→ {'danh': 1}|{'mat': 1}	KIND
+j72c-court-033#1	VỪA	Món đơn giản nhưng trình bày khéo	was NHẸ {'an': 1}|{'rel': 1}	→ {'an': 2}|{'rel': 1, 'suc': 1}	KIND
+j72c-court-033#1	NẶNG	Món dân dã, ấm lòng	was NẶNG {'rel': 3}|{'bac': 3}	→ {'rel': 3}|{'bac': 1, 'suc': 2}	KIND
+j72c-court-035#1	NHẸ	Cuốn sâu sắc	was VỪA {'danh': 2}|{'suc': 2}	→ {'danh': 1}|{'mat': 1}	KIND
+j72c-court-035#1	VỪA	Cuốn nhỏ gọn	was NHẸ {'an': 1}|{'rel': 1}	→ {'an': 2}|{'rel': 1, 'suc': 1}	KIND
+j72c-court-035#1	NẶNG	Cuốn dễ đọc	was NẶNG {'rel': 3}|{'bac': 3}	→ {'rel': 3}|{'bac': 1, 'suc': 2}	KIND
+j72c-court-036#1	NHẸ	Món nhẹ, hợp đường xa	was VỪA {'danh': 2}|{'suc': 2}	→ {'danh': 1}|{'mat': 1}	KIND
+j72c-court-036#1	VỪA	Chia quà thành nhiều gói nhỏ	was NHẸ {'an': 1}|{'rel': 1}	→ {'an': 2}|{'rel': 1, 'suc': 1}	KIND
+j72c-court-036#1	NẶNG	Món đẹp nhưng nặng, thể diện cho Hoàng thượng	was NẶNG {'rel': 3}|{'bac': 3}	→ {'rel': 3}|{'bac': 1, 'suc': 2}	KIND
+j72c-court-040#1	NHẸ	Màu xanh nhạt	was VỪA {'danh': 2}|{'suc': 2}	→ {'danh': 1}|{'mat': 1}	KIND
+j72c-court-040#1	VỪA	Màu ngà, hợp cả hai	was NHẸ {'an': 1}|{'rel': 1}	→ {'an': 2}|{'rel': 1, 'suc': 1}	KIND
+j72c-court-040#1	NẶNG	Màu hồng nhạt	was NẶNG {'rel': 3}|{'bac': 3}	→ {'rel': 3}|{'bac': 1, 'suc': 2}	KIND
+j72c-court-042#1	NHẸ	Đề nghị hai người cùng gảy lại khúc ấy	was NHẸ {'an': 1}|{'suc': 1}	→ {'an': 1}|{'rel': 1}	KIND
+j72c-court-042#1	VỪA	Khuyên nhạc sư bỏ qua	was VỪA {'danh': 2}|{'bac': 2}	→ {'danh': 2}|{'bac': 1, 'suc': 1}	KIND
+j72c-court-042#1	NẶNG	Khuyên xin lỗi trước	was NẶNG {'rel': 3}|{'an': 2, 'suc': 1}	→ {'rel': 3}|{'an': 1, 'suc': 2}	KIND
+j72c-court-049#1	NHẸ	Chép đúng như hiện có, để chỗ trống	was NẶNG {'suc': 3}|{'bac': 3}	→ {'suc': 1}|{'bac': 1}	 PASSIVE
+j72c-court-049#1	VỪA	Hỏi thái y già nhớ giúp	was VỪA {'an': 2}|{'suc': 2}	→ {'an': 2}|{'suc': 2}	 PASSIVE
+j72c-court-049#1	NẶNG	Đoán chữ theo chương khác	was NHẸ {'danh': 1}|{'mat': 1}	→ {'danh': 3}|{'mat': 1, 'suc': 2}	 PASSIVE
+j72c-court-050#1	NHẸ	Thêm mật, ngọt nhưng dính	was NẶNG {'suc': 3}|{'bac': 3}	→ {'suc': 1}|{'bac': 1}	 PASSIVE
+j72c-court-050#1	VỪA	Thêm hoa cúc, thơm nhẹ	was VỪA {'an': 2}|{'suc': 2}	→ {'an': 2}|{'suc': 2}	 PASSIVE
+j72c-court-050#1	NẶNG	Thêm cam thảo, ngọt tự nhiên	was NHẸ {'danh': 1}|{'mat': 1}	→ {'danh': 3}|{'mat': 1, 'suc': 2}	 PASSIVE
+j72c-court-061#1	NONE	An thần={'suc': 1}/{'rel': 1} | Bổ huyết={'danh': 2}/{'suc': 2} | Bổ khí={'rel': 3}/{'bac': 3}
+j72c-fam-004#1	NHẸ	Viết thư hỏi thêm cha, chờ thư lại	was NẶNG {'suc': 3}|{'bac': 3}	→ {'suc': 1}|{'bac': 1}	 PASSIVE
+j72c-fam-004#1	VỪA	Nhờ thái y gửi thầy lang tận nơi	was VỪA {'an': 2}|{'suc': 2}	→ {'an': 2}|{'suc': 2}	 PASSIVE
+j72c-fam-004#1	NẶNG	Tự đoán, xin thuốc chung	was NHẸ {'danh': 1}|{'mat': 1}	→ {'danh': 3}|{'mat': 1, 'suc': 2}	 PASSIVE
+j72c-fam-014#1	NHẸ	Giữ nguyên, dùng ít	was NẶNG {'suc': 3}|{'an': 3}	→ {'suc': 1}|{'an': 1}	 PASSIVE
+j72c-fam-014#1	VỪA	Bỏ vị ấy, giải thích với mẹ	was NHẸ {'an': 1}|{'bac': 1}	→ {'an': 2}|{'bac': 2}	 PASSIVE
+j72c-fam-014#1	NẶNG	Thay vị khác, báo mẹ	was VỪA {'danh': 2}|{'mat': 1, 'suc': 1}	→ {'danh': 3}|{'mat': 1, 'suc': 2}	 PASSIVE
+j72c-fam-019#1	NHẸ	Viết thư mô tả theo lời ông	was NẶNG {'suc': 3}|{'bac': 3}	→ {'suc': 1}|{'bac': 1}	 PASSIVE
+j72c-fam-019#1	VỪA	Xin thái y gửi thuốc chung cho ho	was VỪA {'an': 2}|{'suc': 2}	→ {'an': 2}|{'suc': 2}	 PASSIVE
+j72c-fam-019#1	NẶNG	Nhờ người nhà đến thái y viện thay	was NHẸ {'danh': 1}|{'mat': 1}	→ {'danh': 3}|{'mat': 1, 'suc': 2}	 PASSIVE
+j72c-fam-029#1	NHẸ	Xin phép về thăm một lần	was NẶNG {'suc': 3}|{'an': 3}	→ {'suc': 1}|{'an': 1}	 PASSIVE
+j72c-fam-029#1	VỪA	Gửi kèm thư nài ép	was NHẸ {'an': 1}|{'bac': 1}	→ {'an': 2}|{'bac': 2}	 PASSIVE
+j72c-fam-029#1	NẶNG	Nhờ huynh đệ ở nhà dỗ mẹ	was VỪA {'danh': 2}|{'mat': 1, 'suc': 1}	→ {'danh': 3}|{'mat': 1, 'suc': 2}	 PASSIVE
+j72c-fam-040#1	NHẸ	Khuyên nô tỳ nhổ luôn	was NẶNG {'suc': 3}|{'an': 2, 'bac': 1}	→ {'suc': 1}|{'an': 1}	 PASSIVE
+j72c-fam-040#1	VỪA	Cho nô tỳ uống thuốc trước	was NHẸ {'an': 1}|{'bac': 1}	→ {'an': 2}|{'bac': 2}	 PASSIVE
+j72c-fam-040#1	NẶNG	Nhờ thái y xem bệnh trước khi quyết	was VỪA {'danh': 2}|{'mat': 1, 'suc': 1}	→ {'danh': 3}|{'mat': 2, 'suc': 1}	 PASSIVE
