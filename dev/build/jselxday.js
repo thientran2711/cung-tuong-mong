@@ -108,7 +108,8 @@ function selxFree(){const Z=S.selx2;if(selxEvening())return selxEve();const H=se
  H.filter(v=>selxMet(v)).slice(0,BAL.selx.menuN).forEach(v=>o.push(selxO(`Trò chuyện với ${v.name}`,()=>{const b=rsnap();selxSpend(T);relAdd(S,v,BAL.selx.fx.s);selxRes("Trò chuyện",b,`Ngươi ngồi nói chuyện với ${v.name} một lúc; hai người thân hơn.`);selxFree()},{x:selxX(T,`${v.name} thân với ngươi hơn`)})));
  if(Z.days!==3)[...BAL.selx.lodge.so.map(s=>s[0]),BAL.selx.lodge.sanh[0]].filter(p=>p!==Z.at).forEach(p=>o.push(selxO(`Sang ${selxSo(p)}`,()=>{selxSpend(BAL.walk.near);Z.at=p;selxFree()},{x:selxX(BAL.walk.near,`tới ${selxSo(p)}, gặp người ở đó`)})));
  if(Z.days===1)selxAskOpts(o,()=>selxFree());
- o.push(selxO("Nghỉ một lát",()=>{const b=rsnap();selxSpend(T);S.suc=cl((S.suc||0)+BAL.selx.rest,0,sucCap(S));selxRes("Nghỉ",b,"Ngươi ngả lưng một lát, sức hồi lại.");selxFree()},{x:selxX(T,`Sức +${BAL.selx.rest}`)}));
+ /* PLAYSTOP-DAYQ (E-FS2 19:50Z, law 3): at full Sức the rest gives nothing — dimmed with its reason (kit Cần row), never a ticked card that does nothing */
+ o.push(kitOffIf(selxO("Nghỉ một lát",()=>{const b=rsnap();selxSpend(T);S.suc=cl((S.suc||0)+BAL.selx.rest,0,sucCap(S));selxRes("Nghỉ",b,"Ngươi ngả lưng một lát, sức hồi lại.");selxFree()},{x:selxX(T,`Sức +${BAL.selx.rest}`)}),(S.suc||0)<sucCap(S),"Sức đã đầy","khi Sức hao bớt"));
  o.push(selxO("Ngồi yên chờ tới tối",()=>{Z.kh=Math.min(Z.kh,BAL.time.khac);selxFree()},{x:selxX(0,"tới ngay buổi tối, không phải chờ")}));
  selxCard(selxSo(Z.at),`<p>${H.length?`Ở ${selxSo(Z.at)} lúc này có ${selxNmL(H)}.`:`${selxSo(Z.at)} vắng người.`}</p>`,o,selxMaMa())}
 /* greeting = the existing two-way rule (jgreet greetName: a face always, a name only if her nết and birth let her give it) */
