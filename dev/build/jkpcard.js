@@ -41,7 +41,7 @@ function hang(pc,k=0){if(!pc.isConnected)return;try{if(pc.__kp){pc.__kp.destroy(
  const hr=host.getBoundingClientRect();if(!hr.width){if(k<30)setTimeout(()=>hang(pc,k+1),100);return}
  const A={x:-12,y:-need*.4,w:12,h:need*1.4};cur=pc;
  pc.__kp=kitPick.open({host,anchor:A,side:"r",acts,dismiss:false,noLap:true,
-  onPick:id=>{let b=btns[+id];if(b&&!b.isConnected)b=live(b);if(!b||b.disabled){/* F-TWOTAP-ROOT (law 11): the card was redrawn or the act closed after the plaques hung — never a silent «Chọn»: hang them again from the live card (a closed act shows locked with its own reason, KIT §98.1d) */again(pc);return}b.click()}/* a closed plaque's reason: kitPick itself (§98.1d) */})}
+  back:()=>{if(!pc.isConnected||!pc.getClientRects().length||(pc.__kp&&pc.__kp.open))return false;hang(pc);return !!(pc.__kp&&pc.__kp.open)}/* §98.1g */,onPick:id=>{let b=btns[+id];if(b&&!b.isConnected)b=live(b);if(!b||b.disabled){/* F-TWOTAP-ROOT (law 11): the card was redrawn or the act closed after the plaques hung — never a silent «Chọn»: hang them again from the live card (a closed act shows locked with its own reason, KIT §98.1d) */again(pc);return}b.click()}/* a closed plaque's reason: kitPick itself (§98.1d) */})}
 /* KIT §98.21 ENTRY-LINE BUTTONS = THẺ GỖ (KK44 §2 row j6 #sc-t buttons / jplst .kmnote.kmslot «… vừa rời đi [Theo đến]», j21 goSee / follow lines):
    j6 renderStage puts the buttons of the visit line (S.visit.msg) / place text after the title in #sc-t, which jplst hides (the line itself is the toast) — so those
    buttons were never on screen (found by KIT-STAGE-R4, Fold + iPad: «Theo đến» invisible). They now hang as plaques on the stage, top middle, away from the
@@ -53,7 +53,7 @@ function entry(){const st=document.getElementById("stage"),t=document.getElement
  const go=(k=0)=>{const sr=st.getBoundingClientRect();if(!sr.width||!sr.height){if(k<30)setTimeout(()=>go(k+1),100);return}
   const avoid=[...st.querySelectorAll(".tok,.kstg-fig,.kfig")].filter(x=>x.getClientRects().length).map(x=>{const r=x.getBoundingClientRect();return {x:r.left-sr.left,y:r.top-sr.top,w:r.width,h:r.height}});
   const nm=parseFloat(getComputedStyle(st).getPropertyValue("--kpnh"))||40;const A={x:sr.width*.5-10,y:nm+4,w:20,h:Math.max(160,sr.height*.6)};
-  kitPick.open({host:st,anchor:A,acts,avoid,dismiss:false,onPick:id=>{const b=B[+id];if(b&&b.isConnected&&!b.disabled){b.click();return}/* F-TWOTAP-ROOT: a stale entry plaque — hang the live ones again (never a silent «Chọn») */st.__kpcK="";entry()}})};requestAnimationFrame(()=>go(0));return true}
+  kitPick.open({host:st,anchor:A,acts,avoid,dismiss:false,back:()=>{if(!st.isConnected||!st.getClientRects().length)return false;st.__kpcK="";return entry()}/* §98.1g */,onPick:id=>{const b=B[+id];if(b&&b.isConnected&&!b.disabled){b.click();return}/* F-TWOTAP-ROOT: a stale entry plaque — hang the live ones again (never a silent «Chọn») */st.__kpcK="";entry()}})};requestAnimationFrame(()=>go(0));return true}
 function scan(){if(!on())return;try{const pw=document.querySelector("#popw .pc");if(pw&&pw.getClientRects().length){wire(pw);return}
  if(!document.querySelector(".kfoc")&&entry())return;
  const pn=document.getElementById("panel");if(!pn)return;const pcs=[...pn.querySelectorAll(".pc")].filter(x=>x.getClientRects().length&&!x.closest(".kfoc"));if(pcs.length===1)wire(pcs[0])}catch(e){console.error("kitPcard",e)}}

@@ -1,1 +1,1 @@
-Thẻ mời dự khảo hạch tấn phong không còn mất khi tải lại trò chơi giữa chừng: tải lại vẫn thấy thẻ, đúng hạn đang mở.
+Khung chọn vật phẩm (như «Biếu quà làm lành») mở nhanh, chia từng trang, không còn làm máy đơ khi rương nhiều đồ.
