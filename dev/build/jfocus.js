@@ -66,7 +66,7 @@ function subParts(a){const C=kitActCore(a),gl=C.one?"Được":"Thành",rl=C.one
    row 1 = the odds word (kit ODDS part, kitOdds) + each Tốn cost as a kit .ef chip (time «2 khắc» = .t ink, any other cost = .r red) + «Chứng cứ n/m» (.ef.n);
    row 2 (AT REST, .kac-main) = the main gain (.ef.g green, «Được …» / «Thành …») + the main loss (.ef.r red, «Mất …» / «Bại …»);
    rows 2–3 (LIFTED, .kac-full) = every gain item, every loss item, whole. Never plain one-colour text; the separator dot travels WITH the part after it. */
-function subHTML(a){const C=kitActCore(a),gl=C.one?"Được":"Thành",rl=C.one?"Mất":"Bại";let n=0;const keep=x=>String(x).replace(/ (?=[+−\-]{1,3}(?:[\s,;]|$))/g,"\u00a0").replace(/ (?=\d)/g,"\u00a0")/* line-break law (OD 23/11 ~20:30Z): «thiện cảm +», «Bạc 30», «quý ta −−» never split */;const chip=(cls,x)=>`${n++?" ":""}<span class="ef ${cls}">${n>1?'<i class="ksepd">· </i>':""}${esc(keep(x))}</span>`;
+function subHTML(a){const C=kitActCore(a),gl=C.one?"Được":"Thành",rl=C.one?"Mất":"Bại";let n=0;const keep=x=>String(x).replace(/ (?=[+−\-]{1,3}(?:[\s,;]|$))/g,"\u00a0").replace(/ (?=\d)/g,"\u00a0").replace(/([+−\-])(?=[+−\-])/g,"$1\u2060")/* line-break law (OD 23/11 ~20:30Z): «thiện cảm +», «Bạc 30», «quý ta −−» never split */;const chip=(cls,x)=>`${n++?" ":""}<span class="ef ${cls}">${n>1?'<i class="ksepd">· </i>':""}${esc(keep(x))}</span>`;
  let r1="";if(C.word){if(typeof kitOdds==="function"&&typeof kitOddsLv==="function"&&kitOddsLv(C.word)>=0)r1+=`<span class="kfoc-od">${kitOdds(C.word)}</span> `;else r1+=chip("n",C.word)}
  C.ton.forEach((x,i)=>{const time=typeof KA_TIME!=="undefined"&&KA_TIME.test(x);r1+=chip(time?"t":"r",(i?"":"Tốn ")+x)});
  if(C.proof)r1+=chip("n kac-pf",`Chứng cứ ${C.proof.n}/${C.proof.m}`);

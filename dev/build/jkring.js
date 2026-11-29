@@ -353,7 +353,7 @@ function modalPeople(){const M=document.getElementById("modal");if(!M||M.hidden)
  return {M,g,list:out,back:aside[0]||null}}
 /* WHISPER-TGT (law 9 / 11, every person-picker frame): a NIGHT frame (cls «night»: the pillow talk) keeps its own night picture
    (kitEvBanner, the same picture the frame shows) — the bedchamber, not the place by day, and «Chọn» carries the card's own odds word (the first ladder word KIT_ODDS in its line; none = no chip) */
-function ringBg(M){try{const m=typeof Q!=="undefined"&&Q[0];if(m&&m.cls==="night"&&typeof kitEvBanner==="function"){const e=kitEvBanner(m);if(e&&e.src)return e.src}}catch(e){}return undefined}
+function ringBgM(M){try{const m=typeof Q!=="undefined"&&Q[0];if(m&&m.cls==="night"&&typeof kitEvBanner==="function"){const e=kitEvBanner(m);if(e&&e.src)return e.src}}catch(e){}return undefined}
 /* the «Chọn» plaque picture (law 11, every person-picker ring; before: the empty .kfoc-ph square): the frame's own act picture (Q item `rpic`, e.g.
    night2 whisper → act-thi-tham-noi-xau-h) → the frame's event picture when it is on the CDN → that person's own portrait. Never empty. */
 function ringPic(who){try{const m=typeof Q!=="undefined"&&Q[0]||{};if(m.rpic)return m.rpic;
@@ -366,7 +366,7 @@ function modalRing(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||(CU
  const m=typeof Q!=="undefined"&&Q[0]||{};const title=txt(M.querySelector(".kptitle,h2,h3"))||String(m.title||"").replace(/<[^>]*>/g,"");
  const lead=txt(M.querySelector(".mtx,.mbody>p,p"));const tabs=[...M.querySelectorAll(".pctabs .pct")].map(t=>({label:txt(t),on:t.classList.contains("on"),fn:()=>{M.classList.remove("kring-held");t.click();setTimeout(modalRing,150)}}));
  M.classList.add("kring-held");
- open({people:P.list.map(x=>({ref:x.who,name:x.who.name,kind:"pick"})),title,sub:lead.length>90?lead.slice(0,88)+"…":lead,tabs,modal:1,bg:ringBg(M),
+ open({people:P.list.map(x=>({ref:x.who,name:x.who.name,kind:"pick"})),title,sub:lead.length>90?lead.slice(0,88)+"…":lead,tabs,modal:1,bg:ringBgM(M)/* KK93 merge fix: the night-frame bg helper had the SAME name as ringBg(o) (tab scenes) and replaced it */,
   acts:x=>{const b=P.list[x.i].b;const sub=txt(b.querySelector(".kad,.kas,.kasub,small"));return [{id:"go",n:"Chọn",word:ringWord(b,sub),pic:ringPic(P.list[x.i].who),src:b,line:ringLine(b),ton:"",off:!!b.disabled,why:b.disabled?(b.title||sub):"",info:sub}]},
   onPick:i=>{M.classList.remove("kring-held");P.list[i].b.click()},
   onClose:()=>{M.classList.remove("kring-held");const x=P.back||M.querySelector(".kit-x,.mx");if(x)x.click()}}).then(R=>{if(!R)M.classList.remove("kring-held")})}catch(e){console.error("kitRing modal",e);try{document.getElementById("modal").classList.remove("kring-held")}catch(_){}}}

@@ -6,7 +6,7 @@
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');const boot=require('./kit-ring-boot.js');const [,,SRC,OUT]=process.argv;if(OUT)fs.mkdirSync(OUT,{recursive:true});
 let FILE=path.resolve(SRC);if(process.env.KMUT==='1'){let s=fs.readFileSync(FILE,'utf8');const n0=s.length;s=s.replace('.kpk .kfoc-b.kpk-b .kfoc-t small{grid-column:1/-1;grid-row:2;display:block;','.kpk .kfoc-b.kpk-b .kfoc-t small{grid-column:1/-1;grid-row:2;display:none!important;');if(s.length===n0)throw new Error('KMUT anchor');FILE=FILE.replace(/\.html$/,'-kmut.html');fs.writeFileSync(FILE,s)}
 /* the plaque shows the card's first item (its first clause at rest): the page's wording pass rewrites pronouns / names on screen («ngươi»→«ta», «nàng»→«nàng ta», a name gets its title) — compare the words */
-const W=t=>String(t).toLowerCase().replace(/^(được|thành|mất|bại)\s+/,"").replace(/[,.:;·()]/g," ").split(/\s+/).filter(w=>w&&!/^(ta|ngươi|nàng)$/.test(w));
+const W=t=>String(t).replace(/\u2060/g,"").replace(/\u00a0/g," ").toLowerCase().replace(/^(được|thành|mất|bại)\s+/,"").replace(/[,.:;·()]/g," ").split(/\s+/).filter(w=>w&&!/^(ta|ngươi|nàng)$/.test(w));
 const sim=(shown,core)=>{const a=W(shown),b=W(core.split(", ")[0]);if(!b.length)return true;return b.filter(w=>a.includes(w)).length>=Math.ceil(b.length*.6)};
 const ix=(a,b)=>Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t));
 (async()=>{const b=await chromium.launch();let fail=0;
