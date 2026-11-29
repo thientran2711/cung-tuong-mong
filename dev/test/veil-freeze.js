@@ -57,7 +57,7 @@ const VEILS=[
   {const r=await p.evaluate(async()=>{let n=0;const mo=new MutationObserver(ms=>ms.forEach(m=>{const t=m.target;if(t.nodeType===1&&t.matches&&t.matches('img.kfseal'))n++}));mo.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','data-kfsb','data-kfsa','data-kfsf','data-kfsr','data-kfss']});/* position rewrites (the lean on/off class is the seal's designed motion) */
     await new Promise(r=>setTimeout(r,10000));mo.disconnect();return{n,seals:document.querySelectorAll('img.kfseal').length,cover:__VF.desc(__VF.cover())}});
    rows.push([wh,'(no veil)','-','-','-',r.n+' seal writes']);
-   /* KIT §105.3: the resting box kitStillRect = the figure's box with its idle sway switched off (≤ 1 px: sub-pixel rounding of the scaled stage) */
+   /* KIT §106.3: the resting box kitStillRect = the figure's box with its idle sway switched off (≤ 1 px: sub-pixel rounding of the scaled stage) */
    const sb=await p.evaluate(()=>{if(typeof kitStillRect!=='function')return null;const L=[...document.querySelectorAll('#tokens img.kidl')].filter(e=>e.getClientRects().length);const st=L.map(e=>kitStillRect(e));
     const css=document.createElement('style');css.textContent='#tokens img.kidl{animation:none!important;transform:none!important}';document.head.appendChild(css);
     const d=L.map((e,i)=>{const r=e.getBoundingClientRect(),q=st[i];return Math.max(Math.abs(r.left-q.left),Math.abs(r.top-q.top),Math.abs(r.width-q.width),Math.abs(r.height-q.height))});css.remove();return{n:L.length,max:d.length?Math.max(...d):0}});

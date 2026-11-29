@@ -1,7 +1,7 @@
 # veil-freeze — report (worker VEIL-FREEZE for MAIN CHÍNH 202)
 
 PRIORITY #1 CHECK: OD «nháy/flicker/veil» → only OD L481 (Sổ tuần page-turn flash, other topic) + 26/11 veil-tint rule (look, not motion) | main: no pause-under-veil part (j79 `kitStagePause` = Pixi only for opaque `.kpscene`/roulette; `jcover.js` = covering-tracks feature, unrelated); jfigseal / jemoseal / jmark loops found (below) | review/*: veil-zoom*, kit-chip-pause (pause glyph), coop-freeze-kmrew (co-op) — none covers this | claims: none.
-KIT CHECK: reuses kit parts kitFigSeal (§28.8d), kitMeMark / kitSay (§78.y/z), kesLean (emo seal), kitStagePause, jph picture wait, KIT_EMOSEAL; NEW kit part KIT §105 kitCover (no visual part). `REPORT_ONLY=1 node dev/test/kit-std-scan.js dev/index.html` Fold + iPad: X06 12 · X08 4 · all other rules 0 — **identical on LIVE be5d963e** (pre-existing, untouched UI).
+KIT CHECK: reuses kit parts kitFigSeal (§28.8d), kitMeMark / kitSay (§78.y/z), kesLean (emo seal), kitStagePause, jph picture wait, KIT_EMOSEAL; NEW kit part KIT §106 kitCover (no visual part). `REPORT_ONLY=1 node dev/test/kit-std-scan.js dev/index.html` Fold + iPad: X06 12 · X08 4 · all other rules 0 — **identical on LIVE be5d963e** (pre-existing, untouched UI).
 
 ## Owner report (29/11 18:01Z, iPad 1180x820)
 «Vô màn này, mấy cái nút ở tab hành sự đang màu xám ở dưới cứ nháy nháy» — «Đêm mặn nồng» card over Hành sự.
@@ -10,12 +10,12 @@ KIT CHECK: reuses kit parts kitFigSeal (§28.8d), kitMeMark / kitSay (§78.y/z),
 1. Nothing under a veil ever stopped: figure idle sway (kidl), mood seals (kemoIdle + lean clone), her mark (kmmBob), art shimmer, picture-wait breath kept animating under the dim card; placement loops kept re-measuring.
 2. A self-sustaining loop at frame rate, veil or not: jfigseal `kitFigSeal` and jmark `kitMeMark` compared `el.style.cssText !== css` — ALWAYS true (browser reads back «left: 12.3px; …») — and rewrote 5 `data-kfs*` / 3 `data-*` every pass. An equal write is still a DOM mutation; each loop's MutationObserver ignores only its own element, so they woke each other every frame (LIVE: 257–377 seal writes / 10 s with NO veil; ~750–1050 mutations / 10 s under any veil). Plus the seal/mark were measured off the swaying (transformed) box → sub-pixel steps.
 
-## Fix (kit, one rule) — KIT §105 `dev/build/jvfrz.js` (last module) + source edits
+## Fix (kit, one rule) — KIT §106 `dev/build/jvfrz.js` (last module) + source edits
 - `kitCover()`: the veil is FOUND by hit test (body child ≠ #game owning ≥ 5/9 points of #game) — no veil list. ON at once, OFF after 250 ms (hand-over day card → book without waking). Each direct child of #game (HUD, stage, tab page, tab bar, seals) is hit-tested → covered parts get `.kcov-u`; parts left in view (tab bar beside a place ring) stay alive.
 - CSS `html.kcov #game>.kcov-u *` → `animation-play-state: paused` (frame held exactly — no look change).
 - Loops honour `kitUnderCover`: kitFigSeal, kitMeMark, kitSayAll + kitSay, jchat `busy()`, jemoseal `kesBlocked`, jfocus idle-turn, jph picture-wait retry (deferred to uncover), j79 `kitStagePause` (Pixi ticker held, canvas stays visible). `kitCoverOn` re-places seals / mark / bubbles on close.
-- §105.2 `kitSetCss` / `kitSetData`: write only on change (jfigseal, jmark). §105.3 `kitStillRect`: marks placed from the figure's resting layout box (kmmBox, kfsBox).
-- Files: jvfrz.js (new), assemble.py, j79, jchat, jemoseal, jfigseal, jfocus, jmark, jph, KIT.md §105. Base = LIVE be5d963e (merge-base holds, 0 deletions).
+- §106.2 `kitSetCss` / `kitSetData`: write only on change (jfigseal, jmark). §106.3 `kitStillRect`: marks placed from the figure's resting layout box (kmmBox, kfsBox).
+- Files: jvfrz.js (new), assemble.py, j79, jchat, jemoseal, jfigseal, jfocus, jmark, jph, KIT.md §106. Base = LIVE be5d963e (merge-base holds, 0 deletions).
 
 ## Proof — dev/test/veil-freeze.js (LAW 11 family: 9 veil types × 2 devices)
 Measures per veil: distinct frames of the game under it (veil content + FX layers see-through), DOM mutations under it / 10 s, running animations under it, parts left in view stay alive, life comes back after close; plus no-veil seal position writes / 10 s and resting box = box without sway.
@@ -57,3 +57,4 @@ Stills (looked at, 3×; look unchanged vs LIVE): CDN `img/_review/veil-freeze/` 
 - Look: nothing new drawn; paused frames hold the last frame. Marks beside swaying figures now stand at the resting position (were stepping 0.1–4 px after the sway).
 - A one-off render caused by a game state change under a veil is not blocked (only loops / animations / re-measures are).
 - Status: complete. Worktree /home/user/wt/veil, LIVE compare worktree /home/user/wt/veil-live (delete after review).
+- KIT number: §106 (§105 = kitNightStrip, KK92 review/kit-night-strip, approved by RV-207 meanwhile).

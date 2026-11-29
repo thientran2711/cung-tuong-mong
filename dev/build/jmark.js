@@ -45,14 +45,14 @@ function kmmIsMe(fig){return!!fig&&(fig.id==="mefig"||!!fig.closest(".kesme"))}
 const KMM_AVOID="#sc-t h2,#kshL,#kshR,.k3chips,.kchip,.kmnote,#j59metag .tag,.kpsn,.kdpcap,.kname,.kdh,#kpname";window.KMM_AVOID=KMM_AVOID;
 function kmmAvoid(){const L=[];document.querySelectorAll(KMM_AVOID).forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)L.push(r)});return L}
 /* the drawn picture box inside an <img> (object-fit: contain) */
-function kmmBox(fig){const fr=typeof kitStillRect==="function"?kitStillRect(fig):fig.getBoundingClientRect();/* KIT §105.3: the resting box, never the swaying one */let bx=fr.left,by=fr.top,bw=fr.width,bh=fr.height;const nw=fig.naturalWidth,nh=fig.naturalHeight;
+function kmmBox(fig){const fr=typeof kitStillRect==="function"?kitStillRect(fig):fig.getBoundingClientRect();/* KIT §106.3: the resting box, never the swaying one */let bx=fr.left,by=fr.top,bw=fr.width,bh=fr.height;const nw=fig.naturalWidth,nh=fig.naturalHeight;
  if(nw&&nh){const ar=nw/nh;if(bw/bh>ar){const w=bh*ar;bx+=(bw-w)/2;bw=w}else{const h=bw/ar;by+=(bh-h)/2;bh=h}}return{bx,by,bw,bh}}
 function kitMeMark(fig){try{
- if(fig&&window.kitUnderCover&&kitUnderCover(fig))return null;/* KIT §105 (review/veil-freeze): her mark under a veil stays exactly as it is */
+ if(fig&&window.kitUnderCover&&kitUnderCover(fig))return null;/* KIT §106 (review/veil-freeze): her mark under a veil stays exactly as it is */
  if(!fig||!kmmIsMe(fig)||!fig.isConnected)return null;const host=fig.offsetParent||fig.parentElement;if(!host)return null;
  let mk=host.querySelector(":scope>.kmemark");const r=kmmCur();if(r==null){if(mk)mk.remove();return null}
  const src=kmmSrc(r);
- if(!mk){mk=document.createElement("span");mk.className="kmemark";mk.setAttribute("aria-hidden","true");mk.innerHTML=`<img alt="" draggable="false"><img class="kmglw" alt="" draggable="false">`;host.appendChild(mk)}if(!mk.querySelector(".kmglw"))mk.insertAdjacentHTML("beforeend",`<img class="kmglw" alt="" draggable="false">`);const kmmDh=()=>{const v=kmmGlowCol();if(mk.style.getPropertyValue("--dh")!==v)mk.style.setProperty("--dh",v)};/* KIT §105.2: --dh only where it stays (the placed paths below replace the whole style, as before); written only on change */
+ if(!mk){mk=document.createElement("span");mk.className="kmemark";mk.setAttribute("aria-hidden","true");mk.innerHTML=`<img alt="" draggable="false"><img class="kmglw" alt="" draggable="false">`;host.appendChild(mk)}if(!mk.querySelector(".kmglw"))mk.insertAdjacentHTML("beforeend",`<img class="kmglw" alt="" draggable="false">`);const kmmDh=()=>{const v=kmmGlowCol();if(mk.style.getPropertyValue("--dh")!==v)mk.style.setProperty("--dh",v)};/* KIT §106.2: --dh only where it stays (the placed paths below replace the whole style, as before); written only on change */
  const im=mk.firstChild;if(im.getAttribute("src")!==src){im.onerror=()=>{mk.style.display="none"};im.onload=()=>{mk.style.display="";kmmSched()};im.setAttribute("src",src)}const gl=mk.querySelector(".kmglw");if(gl&&gl.getAttribute("src")!==src)gl.setAttribute("src",src);
  const fsrc=fig.currentSrc||fig.getAttribute("src")||"";const hd=fsrc?kmmHead(fsrc,()=>kitMeMark(fig)):{t:0,x:.5};if(!hd){kmmDh();if(mk.style.visibility!=="hidden")mk.style.visibility="hidden";return mk}
  const B=kmmBox(fig),hr=host.getBoundingClientRect();if(B.bh<20){kmmDh();if(mk.style.visibility!=="hidden")mk.style.visibility="hidden";return mk}
@@ -166,12 +166,12 @@ function ksayPlace(rec,placed){const st=rec.st,fig=rec.fig,el=rec.el;if(!st.isCo
  const lay=el.parentNode,lr=lay.getBoundingClientRect(),ox=lr.left+lay.clientLeft*sc,oy=lr.top+lay.clientTop*sc;
  el.style.left=((left-ox)/sc).toFixed(1)+"px";el.style.top=((bottom-h-oy)/sc).toFixed(1)+"px";el.dataset.line=sex;el.dataset.raised=bottom<L.bottom-.5?"1":"";
  rec.rect={left,right:left+w,top:bottom-h,bottom};return true}
-function kitSayAll(){try{window.__kitSayAllRan=1;if(window.kitUnderCover&&kitUnderCover(document.getElementById("stage")))return;/* KIT §105 (review/veil-freeze): the bubbles on a covered stage stay as they are; re-placed when the veil goes (kitCoverOn) */const by=new Map();for(let i=KSAY.length-1;i>=0;i--){const q=KSAY[i];if(!q.el.isConnected||!q.fig.isConnected){q.el.remove();KSAY.splice(i,1)}}
+function kitSayAll(){try{window.__kitSayAllRan=1;if(window.kitUnderCover&&kitUnderCover(document.getElementById("stage")))return;/* KIT §106 (review/veil-freeze): the bubbles on a covered stage stay as they are; re-placed when the veil goes (kitCoverOn) */const by=new Map();for(let i=KSAY.length-1;i>=0;i--){const q=KSAY[i];if(!q.el.isConnected||!q.fig.isConnected){q.el.remove();KSAY.splice(i,1)}}
  for(const q of KSAY){const k=q.st;if(!by.has(k))by.set(k,[]);const pl=by.get(k);const ok=ksayPlace(q,pl);
   if(ok===true){try{window.kitEmoSeal&&window.kitEmoSeal.yield(q.rect)}catch(e){}q.el.style.visibility="";if(!q.shown){q.shown=1;if(!q.still)q.el.classList.add("kin")}pl.push(q.rect)}
   else if(ok===false||Date.now()-q.t0>KIT_HEADMK.sayWait)q.close(true)}}catch(e){window.__kitSayWhy="EXCALL "+(e&&e.stack||e)}}
 window.kitSayAll=kitSayAll;
-function kitSay(st,fig,text,opts){try{opts=opts||{};st=st||document.getElementById("stage");if(!st||!fig||!st.isConnected||!fig.isConnected)return null;if(window.kitUnderCover&&kitUnderCover(st))return null;/* KIT §105: no new bubble on a covered stage */
+function kitSay(st,fig,text,opts){try{opts=opts||{};st=st||document.getElementById("stage");if(!st||!fig||!st.isConnected||!fig.isConnected)return null;if(window.kitUnderCover&&kitUnderCover(st))return null;/* KIT §106: no new bubble on a covered stage */
  const K=KIT_HEADMK,w=document.createElement("span");w.innerHTML=kitHeadMarkHtml(opts.title||String(text),"img","say",text);const el=w.firstChild;if(!el)return null;
  el.style.visibility="hidden";el.style.setProperty("--ksay-in",K.sayIn+"ms");el.style.setProperty("--ksay-out",K.sayOut+"ms");
  let still=false;try{still=matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
