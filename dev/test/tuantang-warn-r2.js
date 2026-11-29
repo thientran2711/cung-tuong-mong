@@ -2,7 +2,7 @@
    Emperor, NPCs); Q3 = «Sắp kiệt sức» before every Sức-0 death, with roads (jsign.js, BAL.mort.sign, BAL.kiet).
    usage: node dev/test/tuantang-warn-r2.js [dev/index.html]
           MUTATE=sud|acc|kiet node dev/test/tuantang-warn-r2.js   → builds a broken copy (sign removed) and expects red checks (exit 0 when red). */
-const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const {execSync}=require('child_process');
+const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs');const path=require('path');const {execSync}=require('child_process');
 const R=path.resolve(__dirname,'../..');let PAGE=process.argv[2]||'dev/index.html';const MUT=process.env.MUTATE||'';
 if(MUT){let h=fs.readFileSync(path.join(R,PAGE),'utf8');const M={
   sud:['else if(!p.thoO&&ml<=M.sign.mo)ev+=sudSign(p,ml,K,show);',''],

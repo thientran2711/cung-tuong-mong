@@ -1,7 +1,7 @@
 /* TUANTANG-WARN test (MAIN 183 order 28/11): tuẫn táng must come with signs first and tiered roads (jttw.js, BAL.mort.ttw).
    usage: node dev/test/tuantang-warn.js [dev/index.html]   (serves the repo from disk; no UI clicks — engine + the PEND card)
    On a build WITHOUT jttw (LIVE before the fix) it prints REPRO lines: the death comes with no «Lời đồn hậu sự» card. */
-const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const fs=require('fs');const path=require('path');
 const R=path.resolve(__dirname,'../..');const PAGE=process.argv[2]||'dev/index.html';
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1000,height:755},reducedMotion:'reduce'});
  await ctx.route('http://ts.local/**',r=>{const u=decodeURIComponent(new URL(r.request().url()).pathname);const f=R+u;if(!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});
