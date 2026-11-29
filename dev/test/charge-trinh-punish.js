@@ -39,6 +39,9 @@ async function page(b,errs){const ctx=await b.newContext({viewport:{width:390,he
    const nw=npcWhy;npcWhy=(k,c)=>k==="bulTell"?{}:nw(k,c);cp=[];gp=[];const t0=t===S?S.bac:t.bac;let r;try{r=win(()=>tsbBulNpc(a,t,"batnat"))}finally{npcWhy=nw}return {r:String(r||""),pay:(t===S?S.bac:t.bac)-t0}};
   let x=tsb(v,w,"uh");ok(/trình Hoàng hậu/.test(x.r)&&cp.some(y=>y[0]===v.name&&y[1]==="uh")&&!gp.some(y=>y[0]===v.name)&&x.pay>0,`jtsb NPC bully, ức hiếp pieces: chPunish ${JSON.stringify(cp)}, the bullied one gets ${x.pay} lượng`);
   Q.length=0;x=tsb(S,w,"uh");ok(/trình Hoàng hậu/.test(x.r)&&cp.some(y=>y[0]==="S"&&y[1]==="uh")&&!gp.some(y=>y[0]==="S"),`jtsb SHE is the bully: chPunish ${JSON.stringify(cp)} (her notice by charge)`);
+  /* ROW 12 r3 (no __awoff): an NPC brings the charge on HER → the jaccw gate HOLDS the whole chPunish (warned 2 buổi ahead): nothing paid, no rows yet; then it falls with its rows on its day (awFire) */
+  {const nt0=Q.map(m=>String(m.h||"")+JSON.stringify(m.sections||m.kit||"")).join(" ");const hid=Object.keys(S.accw||{}).filter(k=>S.accw[k]&&S.accw[k].k==="core"&&S.accw[k].fn==="chPunish");
+   ok(hid.length===1&&!/Bồi thường/.test(nt0)&&/Sắp bị trị tội|Cung Chính ti báo tin/.test(nt0+JSON.stringify(typeof DIL!=="undefined"?DIL:"")+JSON.stringify(PEND.accw({id:hid[0]})||"")),`jtsb SHE is the bully: held whole first (records ${hid.length}, no «Bồi thường» row yet, her warning card)`);hid.forEach(id=>awFire(id))}
   const nt=Q.map(m=>String(m.h||"")+JSON.stringify(m.sections||m.kit||"")).join(" ").replace(/<[^>]+>/g," ");window.__nt=nt.slice(0,600);ok(/Chứng cứ/.test(nt)&&/ức hiếp/.test(nt)&&/Bồi thường/.test(nt),'her notice: Chứng cứ (tội ức hiếp…) + Bồi thường rows · '+nt.slice(0,400)+' · Q '+Q.length+' confined '+S.confined);
   x=tsb(v,w,"vp");ok(!/trình Hoàng hậu/.test(x.r)&&!cp.length,`jtsb with a piece of ANOTHER charge only: no telling (${x.r.slice(0,60)})`);
 
