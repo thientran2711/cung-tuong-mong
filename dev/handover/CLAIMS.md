@@ -889,3 +889,4 @@ F-KHOST harness | review/flight2-harness-khost a54cdf02 | session_01UV1SziynFvDG
 | B-QCARD-RELOAD BIG RV (FRESH; review/b-qcard-reload b67b179f; briefs/b-qcard-reload-review.md) | review/b-qcard-reload | Foreman B ROOT 3 child 7 session_01N1tNP2hq8r2CjfgdDTBETk / session_01N1tNP3GiKPALLCMQZsBSSS (opus) | RUNNING | 29/11 03:04Z |
 | B-ROW12 r5 BIG RV (FRESH; review/row12-leave-r5 ec4ae032; briefs/b-row12-leave-r5-review.md) | review/row12-leave-r5 | Foreman B ROOT 3 child 7 session_01N1tNP2hq8r2CjfgdDTBETk / session_01N1tNP3fABQxamYKzG6FC4c (opus) | RUNNING | 29/11 03:17Z |
 flight2-s25e resume (s25 #2) | review/flight2-s25 | session_01UV1SzmC4152DBzwYEBhDJL | RUNNING | 29/11 03:24Z (Foreman F c7)
+F-PIN flight harness | review/flight2-harness-pin | session_01UV1SzmHALWVPSR5sNzQGTA | RUNNING | 29/11 03:26Z (Foreman F c7)
