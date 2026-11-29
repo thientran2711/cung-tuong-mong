@@ -1,0 +1,92 @@
+id	lo	Tốn before	Tốn after	Được before	Được after	how
+ma_phe	opt1	3.8/3.8	3.8/5.8	26.0/26.0	26.0/39.2	cost VỪA + gain VỪA
+ma_giao	opt2	3.5/3.0	4.5/3.0	18.0/20.4	18.0/11.6	cost VỪA + gain NHẸ
+ma_nhac	opt1	3.8/4.5	3.8/5.7	22.0/20.0	22.0/34.0	cost VỪA + gain VỪA
+ma_hoa	opt2	4.5/3.8	5.7/3.8	20.0/22.0	32.8/22.0	cost VỪA + gain VỪA
+ma_ty	opt1	2.0/5.5	2.0/3.0	16.0/21.4	16.0/21.4	cost VỪA
+ma_co	opt1	6.0/7.5	6.0/9.5	23.0/21.6	23.0/34.5	cost VỪA + gain VỪA
+ma_lao	opt2	6.0/5.5	8.5/5.5	27.4/26.0	38.9/26.0	cost VỪA + gain VỪA
+vat_lac	opt2	1.5/1.5	2.5/1.5	23.6/22.0	33.2/22.0	cost VỪA + gain VỪA
+vat_cu						buy: runtime price, not laddered
+vat_chung	opt2	6.3/1.5	2.3/1.5	20.0/16.0	24.5/16.0	cost VỪA + gain VỪA
+vat_ngu						buy: runtime price, not laddered
+de_mua	opt2	6.2/2.5	4.0/2.5	24.0/21.2	32.0/21.2	cost VỪA + gain VỪA
+de_but	opt1	3.0/5.0	3.0/5.0	23.0/24.0	23.0/34.0	gain VỪA
+de_den	opt1	3.5/5.5	3.5/5.5	22.0/24.0	22.0/34.0	gain VỪA
+de_su	opt1	3.0/3.8	3.0/4.3	20.4/22.0	20.4/30.0	cost VỪA + gain VỪA
+th_kinh	opt2	7.0/3.0	4.5/3.0	24.0/23.6	35.4/23.6	cost VỪA + gain VỪA
+th_sao	opt2	5.5/3.0	4.7/3.0	22.4/21.0	31.6/21.0	cost VỪA + gain VỪA
+sv_den	opt1	1.5/3.0	2.0/3.0	20.0/18.0	20.0/30.0	cost NHẸ + gain VỪA
+sv_co	opt2	7.0/4.7	7.0/4.7	20.0/18.0	20.0/13.2	gain NHẸ
+kyc-ma-001	opt1	3.8/6.0	3.8/6.0	21.2/23.8	21.2/31.6	gain VỪA
+kyc-ma-002	opt2	5.0/3.0	5.0/3.0	28.0/23.2	34.0/23.2	gain VỪA
+kyc-ma-003	opt1	3.8/4.5	3.8/5.7	20.0/18.0	20.0/30.0	cost VỪA + gain VỪA
+kyc-ma-004	opt2	5.0/3.8	5.0/3.8	18.0/18.0	28.0/18.0	gain VỪA
+kyc-ma-005	opt2	5.0/4.5	7.0/4.5	24.4/20.8	30.8/20.8	cost VỪA + gain VỪA
+kyc-ma-006	opt2	3.8/3.5	5.3/3.5	18.0/16.0	24.0/16.0	cost VỪA + gain VỪA
+kyc-ma-007	opt1	3.8/4.5	3.8/5.7	22.0/21.6	22.0/32.8	cost VỪA + gain VỪA
+kyc-ma-008	opt2	5.0/3.8	5.0/3.8	24.0/22.0	32.8/22.0	gain VỪA
+kyc-ma-009	opt1	3.8/5.5	3.8/5.5	22.0/21.6	22.0/32.4	gain VỪA
+kyc-ma-010	opt1	3.8/5.0	3.8/5.0	20.0/22.0	20.0/30.0	gain VỪA
+kyc-ma-011	opt1	3.8/5.0	3.8/5.0	20.0/19.6	20.0/30.8	gain VỪA
+kyc-ma-012	opt1	3.8/5.0	3.8/5.0	18.0/22.2	18.0/26.8	gain VỪA
+kyc-ma-013	opt2	5.0/3.8	5.0/3.8	20.0/18.0	26.8/18.0	gain VỪA
+kyc-ma-014	opt1	3.5/5.0	3.5/5.0	20.0/19.0	20.0/29.9	gain VỪA
+kyc-ma-015	opt2	4.0/3.0	4.0/3.0	25.6/22.0	32.8/22.0	gain VỪA
+kyc-ma-016	opt1	3.8/5.0	3.8/5.0	22.0/21.6	22.0/32.4	gain VỪA
+kyc-de-001	opt1	3.8/5.0	3.8/5.0	20.0/19.2	20.0/31.2	gain VỪA
+kyc-de-002	opt2	5.0/3.8	5.0/3.8	20.0/16.0	24.0/16.0	gain VỪA
+kyc-de-003	opt2	5.0/3.8	5.0/3.8	20.0/20.0	30.0/20.0	gain VỪA
+kyc-de-004	opt1	3.0/4.0	3.0/4.0	22.0/23.2	22.0/32.4	gain VỪA
+kyc-de-005	opt1	3.8/5.0	3.8/5.0	24.0/22.0	24.0/36.0	gain VỪA
+kyc-de-006	opt2	5.0/3.8	5.0/3.8	20.8/18.0	26.0/18.0	gain VỪA
+kyc-de-007	opt2	4.0/3.0	4.0/3.0	22.4/22.0	33.6/22.0	gain VỪA
+kyc-de-008	opt1	3.8/3.8	3.8/5.8	22.0/22.0	22.0/33.0	cost VỪA + gain VỪA
+kyc-de-009	opt2	5.8/4.0	5.8/4.0	24.0/22.0	34.0/22.0	gain VỪA
+kyc-de-010	opt1	4.0/4.5	4.0/6.0	20.0/20.0	20.0/30.0	cost VỪA + gain VỪA
+kyc-th-001	opt2	4.0/3.8	5.5/3.8	25.6/24.0	36.8/24.0	cost VỪA + gain VỪA
+kyc-th-002	opt2	3.8/3.0	4.3/3.0	20.0/22.4	33.0/22.4	cost VỪA + gain VỪA
+kyc-th-003	opt1	3.8/5.0	3.8/5.0	22.0/22.4	22.0/33.0	gain VỪA
+kyc-th-004	opt2	5.0/3.8	5.0/3.8	22.0/18.0	27.0/18.0	gain VỪA
+kyc-th-005	opt1	3.8/5.0	3.8/5.0	20.8/24.0	20.8/31.2	gain VỪA
+kyc-th-006	opt2	4.0/3.8	5.5/3.8	17.6/19.0	28.0/19.0	cost VỪA + gain VỪA
+kyc-th-007	opt2	5.0/3.0	5.0/3.0	24.0/19.6	29.0/19.6	gain VỪA
+kyc-th-008	opt2	5.0/3.8	5.0/3.8	20.8/18.0	26.8/18.0	gain VỪA
+kyc-th-009	opt1	4.0/4.0	4.0/6.0	20.8/20.8	20.8/31.2	cost VỪA + gain VỪA
+kyc-th-010	opt2	5.0/3.8	5.0/3.8	17.6/18.2	27.2/18.2	gain VỪA
+kyc-th-011	opt1	3.8/4.0	3.8/5.5	20.0/22.0	20.0/30.4	cost VỪA + gain VỪA
+kyc-th-012	opt2	4.0/3.8	5.5/3.8	24.0/23.2	35.2/23.2	cost VỪA + gain VỪA
+kyc-th-013	opt2	5.0/3.8	5.0/3.8	22.0/19.0	28.8/19.0	gain VỪA
+kyc-th-014	opt2	4.0/3.8	5.5/3.8	22.0/20.8	30.8/20.8	cost VỪA + gain VỪA
+kyc-vat-001	opt1	1.5/1.5	1.5/2.5	28.0/28.0	28.0/41.5	cost VỪA + gain VỪA
+kyc-vat-002	opt2	3.0/2.5	4.0/2.5	26.0/26.5	40.4/26.5	cost VỪA + gain VỪA
+kyc-vat-003	opt2	3.0/1.5	2.5/1.5	27.6/26.5	39.2/26.5	cost VỪA + gain VỪA
+kyc-vat-005	opt1	1.5/1.5	1.5/2.5	26.0/28.0	26.0/38.5	cost VỪA + gain VỪA
+kyc-vat-006						buy: runtime price, not laddered
+kyc-vat-007						buy: runtime price, not laddered
+kyc-vat-008						buy: runtime price, not laddered
+kyc-vat-009						buy: runtime price, not laddered
+kyc-vat-010						buy: runtime price, not laddered
+kyc-vat-011						buy: runtime price, not laddered
+kyc-vat-012	opt2	6.3/1.5	2.3/1.5	20.0/16.0	24.5/16.0	cost VỪA + gain VỪA
+kyc-vat-013	opt2	5.5/1.5	2.3/1.5	20.0/18.0	28.0/18.0	cost VỪA + gain VỪA
+kyc-vat-014	opt2	4.7/1.5	2.3/1.5	18.5/16.0	24.5/16.0	cost VỪA + gain VỪA
+kyc-sv-001	opt2	1.5/1.5	2.5/1.5	20.0/17.6	20.0/14.4	cost VỪA + gain NHẸ
+kyc-sv-003	opt2	7.5/3.0	4.5/3.0	25.6/22.0	32.8/22.0	cost VỪA + gain VỪA
+kyc-sv-004	opt2	3.0/1.5	2.5/1.5	20.0/18.4	28.0/18.4	cost VỪA + gain VỪA
+kyc-sv-005	opt2	2.3/1.5	2.3/1.5	14.0/13.6	14.0/8.4	gain NHẸ
+kyc-sv-007	opt2	3.0/3.0	4.5/3.0	24.4/24.0	36.2/24.0	cost VỪA + gain VỪA
+kyc-sv-008	opt2	3.0/3.0	4.5/3.0	23.6/22.0	33.2/22.0	cost VỪA + gain VỪA
+kyc-sv-009	opt2	4.0/1.5	2.5/1.5	18.0/16.8	24.8/16.8	cost VỪA + gain VỪA
+kyc-sv-010	opt2	5.0/1.5	5.0/3.5	18.0/13.6	18.0/13.6	cost NHẸ
+kyc-sv-011	opt2	4.5/3.1	4.5/3.1	22.0/24.0	36.0/24.0	gain VỪA
+kyc-sv-012	opt1	3.0/3.5	3.0/4.5	19.6/21.2	19.6/29.6	cost VỪA + gain VỪA
+kyc-sv-013	opt1	3.0/6.5	3.0/4.5	26.4/29.6	26.4/40.0	cost VỪA + gain VỪA
+kyc-sv-015	opt2	3.0/1.5	3.0/2.0	14.0/13.6	14.0/8.4	cost NHẸ + gain NHẸ
+kyc-sv-016	opt2	1.5/1.5	2.5/1.5	20.0/18.4	20.0/11.6	cost VỪA + gain NHẸ
+kyc-sv-017	opt2	2.3/1.5	2.3/1.5	14.0/13.6	14.0/9.2	gain NHẸ
+kyc-sv-018	opt2	1.5/1.5	2.5/1.5	23.6/22.0	33.2/22.0	cost VỪA + gain VỪA
+kyc-sv-020	opt1	3.8/4.5	3.8/5.7	22.0/20.0	22.0/32.0	cost VỪA + gain VỪA
+kyc-sv-021	opt2	3.0/3.0	4.5/3.0	24.4/24.0	36.2/24.0	cost VỪA + gain VỪA
+kyc-sv-022	opt2	4.5/3.0	4.5/3.0	22.4/24.0	35.2/24.0	gain VỪA
+kyc-sv-023	opt2	2.5/1.5	2.5/1.5	24.0/22.4	34.4/22.4	gain VỪA
