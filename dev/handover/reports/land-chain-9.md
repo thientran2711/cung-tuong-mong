@@ -1,0 +1,42 @@
+LC9 = session_01V1ZZH1KNzvbt25Gmd2FB7K; START_CTX ~3 % (get_session reads 0); depth 1/8; setup ready (24/11 ~03:25Z)
+# LAND CHAIN 9 (successor of LC8; coordinator MAIN CHÍNH 116 session_01V1ZZH3cJHSsRhYPpjzkQgj)
+Roll at ctx >= ~28 %, ceiling 60 %.
+
+## Setup (land-chain-8.md recipe)
+/home/user/wt/live sparse detached on origin/main 24883e24 + hooks; /home/user/wt/ho handover; sland.sh (LC9 id, golive 1500, hold guard); landq-e2e.sh; hpush.sh (+refspec, depth 300); hold.txt empty.
+
+## Log
+- 24/11 ~03:25Z LIVE = 24883e24. Queue: map-label-overlap-r, kit-dhcapfit-r1, thin-p3-r1, robot10-nc-fix-2-rv, robot10-nc-fix-1-rv, coop-thin-g (after B), D's 3 BIG, TITLES2.
+- 24/11 ~03:35Z LANDED map-label-overlap b7598e72 (FF, head == READY sha; map-label-overlap.js Fold+iPad 40 cases 0 overlap; QUICKCHECK PASS 728 s first try; coop-e2e 141/141). LIVE = b7598e72. kit-dhcapfit 1st try: assets.json conflict (generated) → sland now takes theirs + rebuilds, rerunning.
+- 24/11 ~03:52Z LANDED kit-dhcapfit 2a9125bf (9b487835 self-merged on b7598e72; assets.json/index/sw generated conflict → theirs + rebuilt; kit-dhcapfit.js 26/26; QUICKCHECK PASS 707 s; coop-e2e 141/141). LIVE = 2a9125bf.
+- 24/11 ~04:11Z LANDED thin-p3 27240ccb (READY 45339cab self-merged on 2a9125bf; REAL CONFLICT jbal2.js = independent adjacent BAL blocks j72c vs mgp/mgpc/mgpb → kept both, identical to reviewer's 122de762 resolution; assemble.py union; index/sw rebuilt; j72c-play 256 ALL PASS, j72c-oldsave ALL PASS, norep-unit ALL PASS; QUICKCHECK PASS 693 s first try; CO-OP GATE coop-e2e 141/141 + COOP_SWAP=1 141/141). LIVE = 27240ccb. CDN img/_review/thin-p3/ can be wiped by B.
+- 24/11 ~04:30Z LANDED robot10-nc-fix-2 43cf5434 (977a70e9 self-merged on 27240ccb; r10-tab-layers on ncA saves 0057-005/009 (the 23/11 repro saves are not in git) Fold+iPad all ok; QUICKCHECK PASS 670 s; coop-e2e 141/141). LIVE = 43cf5434.
+- 24/11 ~04:57Z LANDED robot10-nc-fix-1 2899d1f2 (ad3fa9be self-merged on 43cf5434; r10-rt on ncA saves 005/009 diffs 0/0; 1st quickcheck FAIL perf-only (buổi 3384/1454, core PASS), rerun PASS 714 s; coop-e2e 142/142). LIVE = 2899d1f2. Coordinator now MAIN CHÍNH 117 session_01V1ZZH1TdLydvegnFGXoGe7. thin-p3 d8555d50 skipped (only LIVE merges, no real change). Queue: robot10-lag, ageband, thin-p4, thin-p6 (landq2.sh), then D BIG3.
+- 24/11 ~05:32Z LANDED robot10-lag c0dff1b3 (9d144cda self-merged on 2899d1f2; test-only; QUICKCHECK PASS 708 s; coop-e2e 142/142). LIVE = c0dff1b3.
+- 24/11 ~05:32Z LANDED ageband 68799300 (6f1c4701 self-merged on c0dff1b3; ageband-unit 13/13; QUICKCHECK PASS 717 s; coop-e2e 142/142 + COOP_SWAP 142/142). LIVE = 68799300. thin-p4: REAL CONFLICT jbal2.js = independent BAL.j68c vs BAL.j72c blocks → kept both, gates running.
+- 24/11 ~05:34Z thin-p4 4243006e NOT LANDED: on the merge with LIVE 68799300 (jbal2 independent blocks j68c + j72c kept both) AND on the bare branch head 4243006e (fresh worktree, assemble + build_site), `node dev/test/j68c-play.js` (default fixture) = 27 FAIL (9 comps, 3 forced; every family *-001: e.g. j68c-myst-001 numbers danh/duc applied 0, wanted -3) and `node dev/test/kyc-play.js` = 1 FAIL (kyc-sv-001 card shape + placeholders). Reviewer gate says ALL PASS (460 built) — likely run with the built seeds file, not the default fixture. Back to B (fix the fixture or give the exact test command). live reset to origin/main; nothing pushed.
+- 24/11 ~05:36Z thin-p6 ff1773ba NOT LANDED: merge with LIVE 68799300 easy (jbal2 independent BAL.wc/j70c/j71c + BAL.j72c kept both; KIT_REQUESTS.md markers), but on the merge AND on the bare head ff1773ba (fresh worktree, assemble + build_site): wc-play 11 FAIL (6 seeds), j70c-play 23 FAIL (4 routes), j71c-play 12 FAIL. Environment check: j7c-play + j72c-play ALL PASS on LIVE in the same container. Back to B. Nothing pushed; live reset to origin/main.
+- 24/11 ~06:34Z LANDED fix-kframe-heir 35647d5e (fffb7bfb self-merged on 68799300; kframe-heir + j51-heir-danh + act-missing-scan PASS; 1st quickcheck CORE FAIL = G4 dialog-fixed #54 iPad title plate (LC8 known load flake), rerun PASS 679 s; coop-e2e 142/142). LIVE = 35647d5e.
+- 24/11 ~06:34Z LANDED typed-stat-bal 2308b425 (7aa2ca7f self-merged on 35647d5e; typed-stat-text + c6-cancel-scan PASS; QUICKCHECK PASS; coop-e2e 142/142). LIVE = 2308b425. Running: fix-hadoc-loop d33d214b, then nc-fix-4 32b6bbdc. Coordinator now MAIN CHÍNH 118 session_01V1ZZH21QY1yjJ4RPZUHNC6.
+- 24/11 ~06:41Z LANDED fix-hadoc-loop 0c0877a2 (d33d214b self-merged on 2308b425; hadoc-loop.js ALL PASS; QUICKCHECK PASS 754 s; coop-e2e 142/142). LIVE = 0c0877a2. D BIG3 chain DONE.
+- 24/11 ~06:41Z robot10-nc-fix-4-rv 32b6bbdc NOT LANDED: REAL CONFLICT dev/build/j15.js (rvGroups «Quyền Hoàng hậu» line edited on both sides: nc-fix-4 vs LIVE (BIG3 typed-stat-bal)). Merge aborted; back to D (rv re-merges on LIVE 0c0877a2 → fresh LAND READY).
+
+## HANDOVER TO LC10 (written by LC9 at its roll line; MAIN CHÍNH 118 opens LC10)
+### Setup to recreate (same as LC8 + these LC9 fixes)
+- /home/user/wt/live sparse detached on origin/main ('/*' '!/dev/shots/' '!/dev/owner-shots/' '!/dev/figwork/') + `bash dev/site/hooks/install.sh`; /home/user/wt/ho handover worktree (sparse /dev/rules/ /dev/handover/ /dev/tools/ /dev/OWNER_DECISIONS.md).
+- sland.sh = dev/tools/main-sland.sh with: own session id; golive timeout 590→1500; hold guard after `cd`; conflict case `index.html|sw.js|assets.json) git checkout --theirs` (assets.json is generated by dev/site/assets.py); test loop `timeout 600 sh -c "node $t" 2>&1 | tail -3 || echo "TESTFAIL $t"` (sland has pipefail).
+- hpush.sh = main-hpush.sh + own id + fetch `--depth=300 origin "+$B:refs/remotes/origin/$B"`.
+- landq2.sh = dev/tools/main-landq2.sh (LC9); hand-finish after a resolved conflict = dev/tools/main-landcont.sh (put your id in): queue lines `branch|sha|topic|change|test1;test2|swap`; skips shas already in main; perf-only quickcheck FAIL → golive rerun once; TESTFAIL / quickcheck fail → stop; coop-e2e (and COOP_SWAP=1 leg when swap=1) must be n/n; FF push.
+- python3 -m http.server 8765 --bind 127.0.0.1 in /home/user/wt/live for URL-taking tests (map-label-overlap, kit-dhcapfit, hadoc-loop).
+- ANY hand-finish script MUST `set -o pipefail` (LC9 lesson: `node t | tail` hides a failing test; caught before push).
+### Recipes / known
+- jbal2.js «REAL CONFLICT» on THIN branches = two independent adjacent BAL blocks (different keys) → delete the 3 marker lines, `node --check`, keep both; compare with the reviewer's own merge if one exists. Same for *.md markers (KIT_REQUESTS.md).
+- Quickcheck flakes seen: perf-only buổi 2–3.4 s (core PASS) and G4 dialog-fixed #54 «new-title plate sits ON the event picture» at 1180x820 → one rerun on the same sha passes.
+- Tests needing a repro save: use dev/handover/robot/ncA/saves/20261124-0057-005.json / -009.json (copied to /home/user/wt/saves).
+- THIN play tests: run NO-ARG (default fixture) — thin-p4/p6 r1 passed only with seed args and failed no-arg; MAIN 118 now asks for no-arg AND with seed args.
+- B's PERF NOTE: report buổi ms new vs LIVE for kit-nochip-r1 and kit-toilring-r1.
+### State at roll
+- LIVE = 0c0877a2. LC9 landed 10: map-label-overlap, kit-dhcapfit, thin-p3, robot10-nc-fix-2, robot10-nc-fix-1, robot10-lag, ageband, fix-kframe-heir, typed-stat-bal, fix-hadoc-loop. Bounced: thin-p4-r1 + thin-p6-r1 (no-arg play tests FAIL on head; B made r2), nc-fix-4-rv (j15.js real conflict → D).
+- Nothing running; hold.txt empty; /home/user/wt/live clean on origin/main.
+### QUEUE for LC10 (MAIN 118, 06:33Z; check each vs origin/main first; each alone, FF-only, quickcheck + own tests; SMALL may self-merge)
+1) thin-p4-r2 7429bfa3 (B; run j68c-play + kyc-play NO-ARG and with seed args; swap=1) 2) thin-p6-r2 aea1baec (B; wc/j70c/j71c-play no-arg + args; swap=1) 3) kit-framefit-r1 0bc95692 4) kit-mgboardof-r1 c46a17f2 → then mgskin-wire-r1 a0d3efa8 5) kit-nochip-r1 6b832589 6) kit-toilring-r1 40760996 (5+6: report buổi ms new vs LIVE, B PERF NOTE) 7) kit-sqopt-r1 8ac751ed (then kit-dialogue-vn → kit-evframe when posted) 8) robot10-coop-r1 6a6413db (test-only) 9) parking-rank 644ee581 (E, test-only) 10) coop-thin-g e814a8a9 (CODE ONLY; then post «LANDED coop-thin-g <sha>» in FOREMAN_B_STATUS so B deploys the Worker THINMAX 13 — lander never deploys) 11) nc-fix-4-rv after D re-merge; TITLES2 after E r3 PASS. Read full shas in FOREMAN_B/D/E_STATUS LAND READY lines.

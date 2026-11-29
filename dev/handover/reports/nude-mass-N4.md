@@ -1,0 +1,31 @@
+# nude-mass — painter N4 (Foreman C ROOT-34, brief briefs/nude-mass.md)
+START_CTX ~22 % (estimate; early window carried big tool lists). Rollover line = START_CTX+25 % (~47 %).
+PRIORITY #1 CHECK: brief nude-mass + START_CORE/WORKER + FIGURE_GATE (A0+REFERENCES, rule 3, H Nữ đế, AGE 51, ELDER COLOURS, Nữ đế lines) + consort-B10 + states-sample N2/N3 read; claims: none seen. Note: my container's local branch had diverged (5 unpushed commits of other workers) — saved as local branch backup-local-stale, NOT pushed; I worked on origin tip.
+
+## PHASE 1 — builder (commit 421fee3, handover branch)
+- Brief said --age not applied in build_nude_own: it already is (AGE_TXT[AGE]); verified a26/a36/a51/a65 outputs differ only in the age (+elder colour) text.
+- a) NUDE_ITEM c01–c32 (H Nữ đế list, #1–10; never her t8 item/kind; neighbours within 8 differ; c06 #5 fan, c25 #4 ruyi unchanged):
+  c01 seal | c02 sceptre | c03 edict scroll | c04 ruyi | c05 mirror | c06 round fan | c07 hốt | c08 folding fan | c09 censer | c10 pendant | c11 seal | c12 sceptre | c13 scroll | c14 ruyi | c15 mirror | c16 hốt | c17 round fan | c18 folding fan | c19 censer | c20 pendant | c21 seal | c22 sceptre | c23 scroll | c24 mirror | c25 ruyi | c26 round fan | c27 hốt | c28 censer | c29 folding fan | c30 pendant | c31 seal | c32 sceptre.
+- b) Option per person A,B,C,D repeating (cNN → "ABCD"[(NN-1)%4]), `--nudeopt auto` (NUDE_OPTMAP in build.py). By this table c06 = B and c25 = A (the owner saw all four options of both).
+- c) Elder a51/a65: existing elder-colour clause applies; added (nude only) option B black → "deep midnight-navy" (ELDER COLOURS: never black/brown) and the image-3 sentence reworded to the deeper antique-gold elder shade. Spec5 pose already skips twirl/walk for nude and a51/a65 (calm). a18/a26/a36 text unchanged.
+- d) Guard: c06 + c25 a18 A–D output byte-identical to before (8/8 cmp); 8 other builder commands (t1–t8, t7, thaihau, kc, bd6, trieu) identical old vs new.
+- Command per figure: `python3 dev/art/t8-prompt-B/build.py cNN v0 --state nude --spec5pose --nudeopt auto --age aNN` + K3 background sentence at gen time.
+
+## Sample c10 (a18 / a51 / a65) — READY
+Refs (3): her live t1 face (a18 UPvP9yEwny, a51 jUoU7UVLD0; no live a65 t1 exists → a51 used for a65, as thaihau-mass) + style3_girls Xm9tPkMBfo + swatch TdwDfOyVNR. gpt-2-6 1024x2304 2k transparentBackground, then images_remove_background (corners alpha 0 verified, 3 files). 3 gens, 0 regens; credits 3×135+3×3 = 414. Balance before: 147,784.
+Looked at all 3: closed-lip smile, whole face visible, one item (jade dragon-ring pendant on yellow cord, held below the chin), one dragon-phoenix crown, no flowers, bead fringe to the brow, stiff short shoulder piece, calm frontal pose. a18 = yellow + black (option B), a51 = silver streaks, older face, deeper antique-gold + navy, a65 = clearly elderly, silver hair, wrinkles, same deeper palette. Honest notes: a65 robe leans mustard/ochre (reads slightly brownish) — owner to judge; a51 silver is soft, visible but modest.
+Sheet: https://ctm-img.victoria-tntt.workers.dev/img/_review/nude-mass/sheet_c10-sample.jpg ; files …/nude-mass/c10_{a18,a51,a65}_nude.png.
+
+## PHASE 2 progress + HANDOVER N4 -> successor (rollover: my window is past the line; written ~19/11 01:30Z)
+Orders received (via ROOT-34, now report to ROOT-35 session_01PEhRbwGPqHkqe1BAxK4nA2): a18 stop, then reversed -> ALL FIVE ages a18/a26/a36/a51/a65 as in the original brief. a51/a65 still wait for the Foreman's GO.
+DONE: c01 a18/a26/a36 (3 gens, 0 regens, looked at all: closed lips, one jade seal held beside the shoulder, face clear, dragon-phoenix crown no flowers, stole lifted calmly, wine-crimson second colour, ages read right). Cut-outs (alpha corners 0) on CDN: img/_review/nude-mass/c01_{a18,a26,a36}_nude.png, sheet_c01-c01.jpg (partial). Credits ~1.3k so far this task (3 gens ×2 rounds + cutouts ≈ 830 + sample 414).
+TODO: c02–c08 a18/a26/a36 (21 gens); c09–c32; a51/a65 after GO; c06/c25 a18 already exist from r11 (cut-outs in states-r11, not yet copied to nude-mass names; need their option = c06 B, c25 A per NUDE_OPTMAP — or reuse what owner saw).
+METHOD (works, ~3 gens per round):
+1. Prompt: `python3 dev/art/t8-prompt-B/build.py cNN v0 --state nude --spec5pose --nudeopt auto --age aNN`, paste UNCHANGED + K3 background sentence ("The second reference image is style only: IGNORE its background completely; the background is completely transparent with NOTHING behind or around her: no backdrop, no parchment, no painted flowers/branches, no smoke, no haze, no glow, no stain."). The a18/a26/a36 prompts of one person differ only in the age phrase.
+2. Refs in order: own live t1 of that age (curl-checked 200: https://ctm-img.victoria-tntt.workers.dev/img/hd/fig-consort-cNN-t1-aNN.webp -> creations_upload_image, folderReference ba4aecfe…; a65 has NO live t1 → use her a51 t1) + style Xm9tPkMBfo (type style) + swatch TdwDfOyVNR (type image). gpt-2-6, 1024x2304, 2k, count 1, transparentBackground (always glow halo → images_remove_background on every gen, folderReference).
+3. LOOK at every gen (creations_read hq medium) before cutting; regen max 3.
+4. `python3 dev/art/t8-prompt-B/nude_mass_sheet.py fetch cNN aNN <cut-out url>` then `... sheet cAA cBB` per 8 people, then `python3 dev/site/cdn_sync.py img/_review/nude-mass` (cdn_sync.py/manifest_guard.py copied untracked from origin/main). img/ is git-ignored; never commit images.
+Notes: creations_wait can time out at 60 s — pass timeoutSeconds 40. My local branch backup-local-stale holds other workers' unpushed commits (container diverged); push with `git fetch; git checkout -q -B n4 origin/<branch>` style, never rewrite. Prompt pasting is the main context cost (~1.4k tokens per gen) — successor: expect ~25 % window per ~20 gens.
+
+## ORDERS received after the handover (ROOT-34, owner GO verbatim: "Ok, vẽ hàng loạt nữ đế đi. 51, 65 gì đó vẽ đi.")
+a51 + a65 are GO for ALL people (c01–c08 included). a65 note: keep the a65 yellow the SAME soft yellow as a51 (the a65 AGE_TXT says "deeper antique gold" → builder tweak needed for --state nude a65, not done by N4). N5 = c09–c16, N6 = c17–c24, N7 = c25–c32 work on builder 421fee3; c01–c08 still unassigned after N4 (c01 a18/a26/a36 done). Foreman is now ROOT-35 session_01PEhRbwGPqHkqe1BAxK4nA2.

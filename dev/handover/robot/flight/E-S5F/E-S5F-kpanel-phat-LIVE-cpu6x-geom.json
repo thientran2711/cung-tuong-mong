@@ -1,0 +1,428 @@
+{
+ "before": {
+  "title": "VIỆC",
+  "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+  "panel": {
+   "tag": "DIV",
+   "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+   "r": [
+    310,
+    123,
+    560,
+    574
+   ],
+   "sh": 572,
+   "ch": 572,
+   "ovY": "hidden",
+   "ov": "hidden",
+   "disp": "flex",
+   "fd": "column",
+   "h": "574px",
+   "minH": "574px",
+   "maxH": "574px",
+   "flex": "0 1 auto",
+   "pos": "relative"
+  },
+  "vars": {
+   "kpw": "min(560px,calc(100vw - 28px))",
+   "kph": "min(calc(100dvh - 32px),max(420px,calc(70*8.2px)),720px)"
+  },
+  "chain": [
+   {
+    "tag": "DIV",
+    "cls": "modal",
+    "r": [
+     0,
+     0,
+     1180,
+     820
+    ],
+    "sh": 820,
+    "ch": 820,
+    "ovY": "visible",
+    "ov": "visible",
+    "disp": "flex",
+    "fd": "row",
+    "h": "820px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "0 1 auto",
+    "pos": "fixed"
+   }
+  ],
+  "big": [
+   {
+    "tag": "DIV",
+    "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+    "r": [
+     310,
+     123,
+     560,
+     574
+    ],
+    "sh": 572,
+    "ch": 572,
+    "ovY": "hidden",
+    "ov": "hidden",
+    "disp": "flex",
+    "fd": "column",
+    "h": "574px",
+    "minH": "574px",
+    "maxH": "574px",
+    "flex": "0 1 auto",
+    "pos": "relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "body",
+    "r": [
+     311,
+     166,
+     558,
+     531
+    ],
+    "sh": 1238,
+    "ch": 531,
+    "ovY": "auto",
+    "ov": "hidden auto",
+    "disp": "grid",
+    "fd": "column",
+    "h": "530.5px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "1 1 auto",
+    "pos": "static"
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-wide ksart-cat kcat-le-nghi kok",
+    "r": [
+     467,
+     176,
+     388,
+     190
+    ],
+    "sh": 187,
+    "ch": 184,
+    "ovY": "hidden",
+    "ov": "hidden",
+    "disp": "block",
+    "fd": "row",
+    "h": "190px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "0 1 auto",
+    "pos": "relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "opts kpopts k3rows",
+    "r": [
+     467,
+     497,
+     388,
+     897
+    ],
+    "sh": 897,
+    "ch": 897,
+    "ovY": "visible",
+    "ov": "visible",
+    "disp": "flex",
+    "fd": "column",
+    "h": "897px",
+    "minH": "max-content",
+    "maxH": "none",
+    "flex": "1 1 auto",
+    "pos": "relative"
+   }
+  ],
+  "opts": [
+   {
+    "t": "Đề nghị chia đôi bát cháo TỐN Bạc 40 ĐƯỢC Danh ++",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     497,
+     388,
+     173
+    ],
+    "hit": true,
+    "at": "SPAN.krv"
+   },
+   {
+    "t": "Nhường phần mình cho Đáp ứng Chu Tú Châu TỐN Sức 8",
+    "cls": "opt ka kart kopt kopav",
+    "r": [
+     467,
+     678,
+     388,
+     173
+    ],
+    "hit": false,
+    "at": "DIV.modal"
+   },
+   {
+    "t": "Đứng ngoài hàng nhìn thôi TỐN Danh 6 ĐƯỢC Sức +++·",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     859,
+     388,
+     173
+    ],
+    "hit": false,
+    "at": "DIV.modal"
+   },
+   {
+    "t": "Đề nghị chia đôi bát cháo, không dùng bạc TỐN Sức ",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     1040,
+     388,
+     173
+    ],
+    "hit": false,
+    "at": "DIV.modal"
+   },
+   {
+    "t": "Nhường phần mình cho Đáp ứng Chu Tú Châu, không dù",
+    "cls": "opt ka kart kopt kopav",
+    "r": [
+     467,
+     1221,
+     388,
+     173
+    ],
+    "hit": false,
+    "at": "DIV.modal"
+   }
+  ],
+  "vh": 820,
+  "vw": 1180,
+  "dvh": 820
+ },
+ "afterWheel": {
+  "title": "VIỆC",
+  "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+  "panel": {
+   "tag": "DIV",
+   "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+   "r": [
+    310,
+    123,
+    560,
+    574
+   ],
+   "sh": 572,
+   "ch": 572,
+   "ovY": "hidden",
+   "ov": "hidden",
+   "disp": "flex",
+   "fd": "column",
+   "h": "574px",
+   "minH": "574px",
+   "maxH": "574px",
+   "flex": "0 1 auto",
+   "pos": "relative"
+  },
+  "vars": {
+   "kpw": "min(560px,calc(100vw - 28px))",
+   "kph": "min(calc(100dvh - 32px),max(420px,calc(70*8.2px)),720px)"
+  },
+  "chain": [
+   {
+    "tag": "DIV",
+    "cls": "modal",
+    "r": [
+     0,
+     0,
+     1180,
+     820
+    ],
+    "sh": 820,
+    "ch": 820,
+    "ovY": "visible",
+    "ov": "visible",
+    "disp": "flex",
+    "fd": "row",
+    "h": "820px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "0 1 auto",
+    "pos": "fixed"
+   }
+  ],
+  "big": [
+   {
+    "tag": "DIV",
+    "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+    "r": [
+     310,
+     123,
+     560,
+     574
+    ],
+    "sh": 572,
+    "ch": 572,
+    "ovY": "hidden",
+    "ov": "hidden",
+    "disp": "flex",
+    "fd": "column",
+    "h": "574px",
+    "minH": "574px",
+    "maxH": "574px",
+    "flex": "0 1 auto",
+    "pos": "relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "body",
+    "r": [
+     311,
+     166,
+     558,
+     531
+    ],
+    "sh": 1238,
+    "ch": 531,
+    "ovY": "auto",
+    "ov": "hidden auto",
+    "disp": "grid",
+    "fd": "column",
+    "h": "530.5px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "1 1 auto",
+    "pos": "static"
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-wide ksart-cat kcat-le-nghi kok",
+    "r": [
+     467,
+     -531,
+     388,
+     190
+    ],
+    "sh": 187,
+    "ch": 184,
+    "ovY": "hidden",
+    "ov": "hidden",
+    "disp": "block",
+    "fd": "row",
+    "h": "190px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "0 1 auto",
+    "pos": "relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "opts kpopts k3rows",
+    "r": [
+     467,
+     -210,
+     388,
+     897
+    ],
+    "sh": 897,
+    "ch": 897,
+    "ovY": "visible",
+    "ov": "visible",
+    "disp": "flex",
+    "fd": "column",
+    "h": "897px",
+    "minH": "max-content",
+    "maxH": "none",
+    "flex": "1 1 auto",
+    "pos": "relative"
+   }
+  ],
+  "opts": [
+   {
+    "t": "Đề nghị chia đôi bát cháo TỐN Bạc 40 ĐƯỢC Danh ++",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     -210,
+     388,
+     173
+    ],
+    "hit": false,
+    "at": "DIV.modal"
+   },
+   {
+    "t": "Nhường phần mình cho Đáp ứng Chu Tú Châu TỐN Sức 8",
+    "cls": "opt ka kart kopt kopav",
+    "r": [
+     467,
+     -29,
+     388,
+     173
+    ],
+    "hit": false,
+    "at": "DIV.modal"
+   },
+   {
+    "t": "Đứng ngoài hàng nhìn thôi TỐN Danh 6 ĐƯỢC Sức +++·",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     152,
+     388,
+     173
+    ],
+    "hit": true,
+    "at": "SPAN.ef g kef1"
+   },
+   {
+    "t": "Đề nghị chia đôi bát cháo, không dùng bạc TỐN Sức ",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     333,
+     388,
+     173
+    ],
+    "hit": true,
+    "at": "SPAN.krv"
+   },
+   {
+    "t": "Nhường phần mình cho Đáp ứng Chu Tú Châu, không dù",
+    "cls": "opt ka kart kopt kopav",
+    "r": [
+     467,
+     514,
+     388,
+     173
+    ],
+    "hit": true,
+    "at": "B.kname"
+   }
+  ],
+  "vh": 820,
+  "vw": 1180,
+  "dvh": 820
+ },
+ "scrollers": [
+  {
+   "cls": "body",
+   "st": 707,
+   "sh": 1238,
+   "ch": 531,
+   "ov": "auto"
+  },
+  {
+   "cls": "ksart ksart-wide ksart-cat kcat-le-nghi kok",
+   "st": 0,
+   "sh": 187,
+   "ch": 184,
+   "ov": "hidden"
+  }
+ ],
+ "docScroll": [
+  0,
+  820
+ ]
+}

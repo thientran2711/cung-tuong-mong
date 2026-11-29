@@ -1,0 +1,557 @@
+{
+"c01": {
+"group": "Tươi tắn",
+"cut": "WDgq62mcXe",
+"src": "c01.v3.FULL.txt"
+},
+"c02": {
+"group": "Dịu dàng",
+"cut": "KLpAf5Hkqp",
+"src": "c02.v3.FULL.txt"
+},
+"c03": {
+"group": "Tinh nghịch",
+"cut": "EbY9IHJuuO",
+"src": "c03.v3.FULL.txt"
+},
+"c04": {
+"group": "Đoan trang",
+"cut": "xSBYH1yjfW",
+"src": "c04.v3.FULL.txt"
+},
+"c05": {
+"group": "Sắc sảo",
+"cut": "MBJxg6WDCm",
+"src": "c05.v3b.FULL.txt"
+},
+"c06": {
+"group": "Sắc sảo",
+"cut": "hu24KgZvqL",
+"src": "c06.v5.FULL.txt (L737 redraw)"
+},
+"c07": {
+"group": "Tươi tắn",
+"cut": "JNCBytcOq4",
+"src": "c07.v3.FULL.txt"
+},
+"c08": {
+"group": "Dịu dàng",
+"cut": "Lw80qQpswO",
+"src": "c08.v3.FULL.txt"
+},
+"c09": {
+"group": "Tinh nghịch",
+"cut": "UPvIb4owny",
+"src": "c09.v3h.FULL.txt (F4 hand redraw: lantern in a correct LEFT hand, owner Duyệt Lượt 1044; old cut xSBWFuTjfW)"
+},
+"c10": {
+"group": "Đoan trang",
+"cut": "jUocHFqLD0",
+"src": "c10.v3.FULL.txt"
+},
+"c11": {
+"group": "Sắc sảo",
+"cut": "Cqn9IfbEEy",
+"src": "c11.v3.FULL.txt"
+},
+"c12": {
+"group": "Tinh nghịch",
+"cut": "aFG4C3ifSh",
+"src": "c12.v3.FULL.txt"
+},
+"c13": {
+"group": "Tươi tắn",
+"cut": "gOmMrUsSXO",
+"src": "c13.v3.FULL.txt"
+},
+"c14": {
+"group": "Sắc sảo",
+"cut": "rgXcTIOxtc",
+"src": "c14.v5.FULL.txt"
+},
+"c15": {
+"group": "Tươi tắn",
+"cut": "xSBWKKMjfW",
+"src": "c15.v3.FULL.txt"
+},
+"c16": {
+"group": "Đoan trang",
+"cut": "1ldnbKlr4r",
+"src": "c16.v3.FULL.txt"
+},
+"c18": {
+"group": "Tinh nghịch",
+"cut": "1ldnb1Sr4r",
+"src": "c18.v3.FULL.txt"
+},
+"c19": {
+"group": "Sắc sảo",
+"cut": "hu24KS2vqL",
+"src": "c19.v5.FULL.txt (L737 redraw)"
+},
+"c20": {
+"group": "Dịu dàng",
+"cut": "jUocxySLD0",
+"src": "c20.v3.FULL.txt"
+},
+"c21": {
+"group": "Tươi tắn",
+"cut": "bxM2qSV5Y2",
+"src": "c21.v3.FULL.txt"
+},
+"c22": {
+"group": "Đoan trang",
+"cut": "rgXY1yHxtc",
+"src": "c22.v3.FULL.txt"
+},
+"c24": {
+"group": "Tinh nghịch",
+"cut": "xSBcLXwjfW",
+"src": "c24.v3.FULL.txt"
+},
+"c25": {
+"group": "Tinh nghịch",
+"cut": "EbY6qU4uuO",
+"src": "c25.v3.FULL.txt"
+},
+"c26": {
+"group": "Dịu dàng",
+"cut": "ov6UI6L829",
+"src": "c26.v3.FULL.txt"
+},
+"c27": {
+"group": "Sắc sảo",
+"cut": "KLpnNqzkqp",
+"src": "c27.v4.FULL.txt"
+},
+"c28": {
+"group": "Đoan trang",
+"cut": "JNCB9V9Oq4",
+"src": "c28.v3.FULL.txt"
+},
+"c30": {
+"group": "Tinh nghịch",
+"cut": "hu2yEUcvqL",
+"src": "c30.v3.FULL.txt"
+},
+"c31": {
+"group": "Sắc sảo",
+"cut": "SyheXu8Ub8",
+"src": "c31.v5.FULL.txt"
+},
+"c32": {
+"group": "Dịu dàng",
+"cut": "lJtMJwTgv9",
+"src": "c32.v3.FULL.txt"
+},
+"m01": {
+"group": "Tươi tắn",
+"cut": "hu2qEwOvqL",
+"src": "KC_REFS ref_id"
+},
+"m02": {
+"group": "Dịu dàng",
+"cut": "BhNCmskoQR",
+"src": "KC_REFS ref_id"
+},
+"m03": {
+"group": "Tươi tắn",
+"cut": "bxMlxKk5Y2",
+"src": "KC_REFS ref_id"
+},
+"m04": {
+"group": "Đoan trang",
+"cut": "MBJtEqLDCm",
+"src": "KC_REFS ref_id"
+},
+"m05": {
+"group": "Tươi tắn",
+"cut": "KLpSlnEkqp",
+"src": "KC_REFS ref_id"
+},
+"m06": {
+"group": "Tươi tắn",
+"cut": "gOm9JpLSXO",
+"src": "KC_REFS ref_id"
+},
+"m07": {
+"group": "Tươi tắn",
+"cut": "3zKcnbDREY",
+"src": "KC_REFS ref_id"
+},
+"m08": {
+"group": "Dịu dàng",
+"cut": "4RFGZQc9Aa",
+"src": "KC_REFS ref_id"
+},
+"m09": {
+"group": "Sắc sảo",
+"cut": "gOm4HrsSXO",
+"src": "KC_REFS ref_id"
+},
+"m10": {
+"group": "Đoan trang",
+"cut": "O6ERgEUynm",
+"src": "KC_REFS ref_id"
+},
+"m11": {
+"group": "Tươi tắn",
+"cut": "Syh9qs6Ub8",
+"src": "KC_REFS ref_id"
+},
+"m12": {
+"group": "Tinh nghịch",
+"cut": "xSB7FTWjfW",
+"src": "KC_REFS ref_id"
+},
+"m14": {
+"group": "Dịu dàng",
+"cut": "mEZHy3chJQ",
+"src": "KC_REFS ref_id"
+},
+"m16": {
+"group": "Đoan trang",
+"cut": "5jDgLXuKxe",
+"src": "KC_REFS ref_id"
+},
+"m18": {
+"group": "Dịu dàng",
+"cut": "s7IPw0Ll8e",
+"src": "KC_REFS ref_id"
+},
+"m19": {
+"group": "Dịu dàng",
+"cut": "tCRQ0thmZJ",
+"src": "KC_REFS ref_id"
+},
+"m20": {
+"group": "Dịu dàng",
+"cut": "UPv6ye3wny",
+"src": "KC_REFS ref_id"
+},
+"m22": {
+"group": "Đoan trang",
+"cut": "eIPv8g3dqL",
+"src": "KC_REFS ref_id"
+},
+"m24": {
+"group": "Tinh nghịch",
+"cut": "p8yhIrDehw",
+"src": "KC_REFS ref_id"
+},
+"m25": {
+"group": "Tinh nghịch",
+"cut": "s7IPJ0xl8e",
+"src": "KC_REFS ref_id"
+},
+"m28": {
+"group": "Đoan trang",
+"cut": "9ZHzA2JNYZ",
+"src": "KC_REFS ref_id"
+},
+"m29": {
+"group": "Đoan trang",
+"cut": "kseUgS216B",
+"src": "KC_REFS ref_id"
+},
+"m30": {
+"group": "Tinh nghịch",
+"cut": "xSBJ6nGjfW",
+"src": "KC_REFS ref_id"
+},
+"s07": {
+"group": "Sắc sảo",
+"cut": "gOmpzsdSXO",
+"src": "NF4 cut"
+},
+"s08": {
+"group": "Sắc sảo",
+"cut": "4RFmfAq9Aa",
+"src": "s08.v5b (ROOT-55 gen WDgKkfTcXe)"
+},
+"s09": {
+"group": "Sắc sảo",
+"cut": "w4aXWwe7EI",
+"src": "NF4 cut"
+},
+"s10": {
+"group": "Kiêu kỳ",
+"cut": "u5W3NLlQLD",
+"src": "NF4 cut"
+},
+"s11": {
+"group": "Kiêu kỳ",
+"cut": "cpSkbto0eP",
+"src": "NF4 cut"
+},
+"s12": {
+"group": "Kiêu kỳ",
+"cut": "fHzN9OxCDY",
+"src": "NF4 cut"
+},
+"s13": {
+"group": "Lạnh lùng",
+"cut": "bxMGZJJ5Y2",
+"src": "NF4 cut"
+},
+"s14": {
+"group": "Lạnh lùng",
+"cut": "nVsbFtaYQD",
+"src": "NF4 cut"
+},
+"s15": {
+"group": "Lạnh lùng",
+"cut": "YMl5HhtWeC",
+"src": "NF4 cut"
+},
+"s16": {
+"group": "Quyến rũ",
+"cut": "hu2ynp3vqL",
+"src": "restored old picture (s03.v4c cut), owner Lượt 712"
+},
+"s17": {
+"group": "Quyến rũ",
+"cut": "WDgKqfpcXe",
+"src": "NF4 cut"
+},
+"s18": {
+"group": "Quyến rũ",
+"cut": "SyheMY2Ub8",
+"src": "NF4 cut"
+},
+"s19": {
+"group": "Kiêu kỳ",
+"cut": "gOmphLeSXO",
+"src": "NF4 cut, s19.v5"
+},
+"s20": {
+"group": "Kiêu kỳ",
+"cut": "VX7xJ0OMMU",
+"src": "NF4 cut, s20.v5"
+},
+"s21": {
+"group": "Kiêu kỳ",
+"cut": "lJtDmsIgv9",
+"src": "NF4 cut, s21.v5"
+},
+"s22": {
+"group": "Kiêu kỳ",
+"cut": "9ZHhq9FNYZ",
+"src": "NF4 cut, s22.v5"
+},
+"s23": {
+"group": "Kiêu kỳ",
+"cut": "0eU17VOTfW",
+"src": "NF4 cut, s23.v5"
+},
+"s24": {
+"group": "Kiêu kỳ",
+"cut": "xSB08sMjfW",
+"src": "NF4 cut, s24.v5"
+},
+"s25": {
+"group": "Kiêu kỳ",
+"cut": "jUoTIJnLD0",
+"src": "NF4 cut, s25.v5"
+},
+"s26": {
+"group": "Lạnh lùng",
+"cut": "8ai7RulIrU",
+"src": "NF4 cut, s26.v5"
+},
+"s27": {
+"group": "Lạnh lùng",
+"cut": "MBJjymCDCm",
+"src": "NF4 cut, s27.v5"
+},
+"s28": {
+"group": "Lạnh lùng",
+"cut": "kseYX7y16B",
+"src": "NF4 cut, s28.v5"
+},
+"s29": {
+"group": "Lạnh lùng",
+"cut": "WDgKUoPcXe",
+"src": "NF4 cut, s29.v5"
+},
+"s30": {
+"group": "Lạnh lùng",
+"cut": "p8ys4fUehw",
+"src": "NF4 cut, s30.v5"
+},
+"s31": {
+"group": "Lạnh lùng",
+"cut": "cpSkwvc0eP",
+"src": "NF4 cut, s31.v5"
+},
+"s32": {
+"group": "Lạnh lùng",
+"cut": "jUoTI3pLD0",
+"src": "NF4 cut, s32.v5"
+},
+"s33": {
+"group": "Quyến rũ",
+"cut": "N2qvybP6D9",
+"src": "Quyến rũ r2, s33.v5r2"
+},
+"s34": {
+"group": "Quyến rũ",
+"cut": "cpSkwCV0eP",
+"src": "NF4 cut, s34.v5"
+},
+"s35": {
+"group": "Quyến rũ",
+"cut": "Cqniu4NEEy",
+"src": "Quyến rũ r2, s35.v5r2 + lips-closed retouch (r3)"
+},
+"s36": {
+"group": "Quyến rũ",
+"cut": "MBJjcPjDCm",
+"src": "Quyến rũ r2, s36.v5r2"
+},
+"s37": {
+"group": "Quyến rũ",
+"cut": "Lw8V5SlswO",
+"src": "s37.v5 + streak retouch, owner Lượt 712"
+},
+"s38": {
+"group": "Quyến rũ",
+"cut": "MBJjc4LDCm",
+"src": "Quyến rũ r2, s38.v5r2"
+},
+"s39": {
+"group": "Sắc sảo",
+"cut": "eIPgu6IdqL",
+"src": "s39.v5.FULL.txt (L737 new)"
+},
+"s40": {
+"group": "Sắc sảo",
+"cut": "VX7juWTMMU",
+"src": "s40.v5.FULL.txt (L737 new) + L748 brow retouch vQA9sFDa47"
+},
+"s41": {
+"group": "Sắc sảo",
+"cut": "u5WRlMfQLD",
+"src": "s41.v5.FULL.txt (L737 new)"
+},
+"s42": {
+"group": "Sắc sảo",
+"cut": "tCRyKn2mZJ",
+"src": "s42.v5.FULL.txt (L737 new)"
+},
+"s43": {
+"group": "Quyến rũ",
+"cut": "lJtdYwigv9",
+"src": "s43.qr.FULL.txt (F3 moved Sắc sảo → Quyến rũ, owner OK Lượt 950)"
+},
+"s44": {
+"group": "Quyến rũ",
+"cut": "DoOgxICpcl",
+"src": "s44.qr.FULL.txt (F3 moved Sắc sảo → Quyến rũ, sage green, owner OK Lượt 961)"
+},
+"s45": {
+"group": "Quyến rũ",
+"cut": "cpSxQta0eP",
+"src": "s45.qr.FULL.txt (F3 moved Sắc sảo → Quyến rũ, owner OK Lượt 950)"
+},
+"s46": {
+"group": "Lạnh lùng",
+"cut": "cpS1KEv0eP",
+"src": "s46.v5.FULL.txt (L761 new)"
+},
+"s47": {
+"group": "Lạnh lùng",
+"cut": "1ldcY3kr4r",
+"src": "s47.v5.FULL.txt (L761 new)"
+},
+"s48": {
+"group": "Lạnh lùng",
+"cut": "jUoV0AQLD0",
+"src": "s48.v5.FULL.txt (L761 new)"
+},
+"s49": {
+"group": "Lạnh lùng",
+"cut": "Tdwx1H7VNR",
+"src": "s49.v5.FULL.txt (L761 new)"
+},
+"s50": {
+"group": "Lạnh lùng",
+"cut": "u5WRiP4QLD",
+"src": "s50.v5.FULL.txt (L761 new)"
+},
+"s51": {
+"group": "Kiêu kỳ",
+"cut": "YMlKiMSWeC",
+"src": "s51.v5b.FULL.txt (L786 eye redraw; old v5 cut dt4SA3PXSL)"
+},
+"s52": {
+"group": "Kiêu kỳ",
+"cut": "lJtpQC3gv9",
+"src": "s52.v5.FULL.txt (L761 new)"
+},
+"s53": {
+"group": "Kiêu kỳ",
+"cut": "w4aBbFH7EI",
+"src": "s53.v5.FULL.txt (L761 new)"
+},
+"s54": {
+"group": "Kiêu kỳ",
+"cut": "tCRyDEwmZJ",
+"src": "s54.v5b.FULL.txt (L786 eye redraw; old v5 cut s7IDuCpl8e)"
+},
+"s55": {
+"group": "Kiêu kỳ",
+"cut": "WDgk4PIcXe",
+"src": "s55.v5.FULL.txt (L761 new)"
+},
+"s56": {
+"group": "Quyến rũ",
+"cut": "rgX0qMZxtc",
+"src": "s56.v5.FULL.txt (L761 new)"
+},
+"s57": {
+"group": "Quyến rũ",
+"cut": "VX7jnlVMMU",
+"src": "s57.v5.FULL.txt (L761 new)"
+},
+"s58": {
+"group": "Quyến rũ",
+"cut": "yiutSarPW9",
+"src": "s58.v5.FULL.txt (L761 new)"
+},
+"s59": {
+"group": "Quyến rũ",
+"cut": "JNC8lvIOq4",
+"src": "s59.v5.FULL.txt (L761 new)"
+},
+"s61": {
+"group": "Quyến rũ",
+"cut": "SyhdxtJUb8",
+"src": "s61.v5.FULL.txt (L761 new)"
+},
+"s60": {
+"group": "Quyến rũ",
+"cut": "lJtpjSYgv9",
+"src": "s60.v5.FULL.txt (L761 new; seed 7173 retry after NSFW-filter block, foreman GO)"
+},
+"s62": {
+"group": "Dịu dàng",
+"cut": "nVsrRMPYQD",
+"src": "s62.v5.FULL.txt (F4 new, owner OK Lượt 1046)"
+},
+"s63": {
+"group": "Dịu dàng",
+"cut": "kseVFSr16B",
+"src": "s63.v5.FULL.txt (F4 new, owner OK Lượt 1046)"
+},
+"s64": {
+"group": "Dịu dàng",
+"cut": "JNChlRROq4",
+"src": "s64.v5.FULL.txt (F4 new, owner OK Lượt 1046)"
+},
+"s65": {
+"group": "Đoan trang",
+"cut": "jUoe5yJLD0",
+"src": "s65.v5.FULL.txt (F4 new, owner OK Lượt 1046)"
+}
+}

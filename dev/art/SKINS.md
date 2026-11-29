@@ -1,0 +1,444 @@
+# SKINS — praised pictures kept after a redraw (owner Lượt 413: "những hình mà tôi đã khen đẹp nhưng mà kêu vẽ lại … lưu lại hết làm thành cái skin")
+Never delete, trash or overwrite these. One line each: who | rank/age | cut id | where | replaced by / why.
+- ma ma m01 | a51 brown | Xm9CDwcBfo | Magnific folder ba4aecfe; sheet img/_review/morning-1119/sheet_mama_m01.jpg | replaced by green SyhcDOLUb8 (Lượt 397)
+- ma ma m01 | a65 brown | vQA5IiLa47 | same | replaced by green bxM62jq5Y2 (Lượt 397)
+- triều phục c06 | t1–t5 r17 | w4aTeIq7EI DoO5xwgpcl 5jDiAMXKxe CqnJ9WKEEy 3zKIaxVREY | img/_review/trieu-phuc/r17/c06_a18_trieu17_t1..t5.png | r18 (Lượt 411: hair up, no flowers, deeper bands, t2/t3 fabric)
+- triều phục c06 | t6 r16, t7 r15, t8 r15 | see dev/handover/reports/trieu-phuc-sample.md | img/_review/trieu-phuc/r16, r15 | r18 (Lượt 400–411 hà bí, bộ diêu)
+- công chúa Phù Tang | t4 old | mEZbq2FhJQ | img/_review/morning-1119/sheet_congchua.jpg | curved Tần EbYOArVuuO (Lượt 412)
+- triều phục c06 | t1–t6 r18 FINAL | YMlueqsWeC 4RFXAmM9Aa YMluekUWeC UPvTN8Dwny 3zKtWqhREY TdwqoUdVNR | img/_review/trieu-phuc/r18/c06_a18_trieu18_t1..t6.png | r19 (Lượt 437/443/444: sleeve length by rank, brocade gấm on all ranks, own hà bí + bí trụy per rank); t7/t8 r18 KEPT, not skins
+- triều phục c06 | t1–t6 r19 | kseZd6916B hu2UAgCvqL KLpRe3zkqp xSBGozEjfW w4aVfpd7EI kseZdn616B | img/_review/trieu-phuc/r19/c06_a18_trieu19_t1..t6.png | r20 (ROOT-48 look: hà bí join + bí trụy at the ANKLES; t4–t6 sleeves to the ANKLES; t6 no phoenix pendant, no yellow under-skirt)
+- triều phục c06 | t1–t6 r20 FINAL | nVsuDuUYQD p8y1txCehw DoOkIx3pcl UPvV9dVwny s7IWOp3l8e Lw8YJp1swO | img/_review/trieu-phuc/r19/c06_a18_trieu20_t1..t6.png | r21 (Lượt 468/471: cuff bands in the hà bí colour + pattern; sleeve body none t1–t3, scattered like the robe t4–t6; t6 yellow kept, Lượt 470)
+- m13 | t1 Đáp ứng a18 (Lượt 469 test, TN1) | gen gOm0XbJSXO cut jUonmYeLD0 | img/_review/rank-test/v469/m13_t1.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m13 | t2 Thường tại a18 (Lượt 469 test, TN1) | gen 4RFBfqR9Aa cut lJtcaV4gv9 | img/_review/rank-test/v469/m13_t2.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m13 | t3 Quý nhân a18 (Lượt 469 test, TN1) | gen 3zKmHuNREY cut s7IWvD3l8e | img/_review/rank-test/v469/m13_t3.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m13 | t4 Tần a18 (Lượt 469 test, TN1) | gen SyhT8tzUb8 cut 5jDRXWRKxe | img/_review/rank-test/v469/m13_t4.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m13 | t5 Phi a18 (Lượt 469 test, TN1) | gen 0eUql7ETfW cut Lw8YhdIswO | img/_review/rank-test/v469/m13_t5.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m13 | t6 Quý phi a18 (Lượt 469 test, TN1) | gen s7IWBvLl8e cut jUonmXaLD0 | img/_review/rank-test/v469/m13_t6.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m13 | t7 Hoàng quý phi a18 (Lượt 469 test, TN1) | gen lJtc88cgv9 cut gOm0fh7SXO | img/_review/rank-test/v469/m13_t7.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m13 | t8 Hoàng hậu a18 (Lượt 469 test, TN1) | gen dt4xy94XSL cut P3QXbHF42C | img/_review/rank-test/v469/m13_t8.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m20 | t1 Đáp ứng a18 (Lượt 469 test, TN1) | gen UPvV8mPwny cut 0eUqOcjTfW | img/_review/rank-test/v469/m20_t1.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m20 | t2 Thường tại a18 (Lượt 469 test, TN1) | gen 3zKm5HNREY cut 0eUqyVsTfW | img/_review/rank-test/v469/m20_t2.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m20 | t3 Quý nhân a18 (Lượt 469 test, TN1) | gen SyhTmEMUb8 cut aFGJculfSh | img/_review/rank-test/v469/m20_t3.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m20 | t4 Tần a18 (Lượt 469 test, TN1) | gen xSBzBeYjfW cut ov6s2va829 | img/_review/rank-test/v469/m20_t4.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m20 | t5 Phi a18 (Lượt 469 test, TN1) | gen P3QXQFb42C cut Xm9jRhVBfo | img/_review/rank-test/v469/m20_t5.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m20 | t6 Quý phi a18 (Lượt 469 test, TN1) | gen Tdwb7jjVNR cut 3zKmjWvREY | img/_review/rank-test/v469/m20_t6.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m20 | t7 Hoàng quý phi a18 (Lượt 469 test, TN1) | gen u5W4cGwQLD cut rgXGtJGxtc | img/_review/rank-test/v469/m20_t7.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- m20 | t8 Hoàng hậu a18 (Lượt 469 test, TN1) | gen VX75OeOMMU cut JNCpHAzOq4 | img/_review/rank-test/v469/m20_t8.webp | missing outfit secondary colour, Lượt 483 (redraw with builder Lượt 476/483/486, Lượt 487)
+- ma ma c06 | a36 a51 a65 one-colour (one-ref, MMX1) | cuts WDgFRDucXe fHzOIpHCDY s7IWkFul8e | img/_review/mama-mass/cuts/c06-a36..a65.png (CDN, untouched) | two-colour no-flower N2qtWyy6D9/gOmV3MWSXO/O6EXz8Kynm, cuts img/_review/mama-mass/twocol/cuts/ (Lượt 517/520, MMX3)
+
+## Thái hậu 18/11 round (TH1 for ROOT-52, owner Lượt 618: all Thái hậu REDRAWN; these stay as skins, never delete)
+Base https://ctm-img.victoria-tntt.workers.dev/img/_review/ (all files checked 200 on 19/11 ~20:10Z). Per-person sheet = thaihau/cNN_thaihau_sheet.jpg. 'gen id —' = the report did not record it (Magnific folder ba4aecfe…).
+- c01 Thái hậu | a36 | gen — | img/_review/thaihau/c01_a36_thaihau_v0.png (thaihau-mass-T1.md (T1b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c01 Thái hậu | a51 | gen — | img/_review/thaihau/c01_a51_thaihau_v0.png (thaihau-mass-T1.md (T1b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c01 Thái hậu | a65 | gen — | img/_review/thaihau/c01_a65_thaihau_v0.png (thaihau-mass-T1.md (T1b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c02 Thái hậu | a36 | gen — | img/_review/thaihau/c02_a36_thaihau_v0.png (thaihau-mass-T1.md (T1b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c02 Thái hậu | a51 | gen — | img/_review/thaihau/c02_a51_thaihau_v0.png (thaihau-mass-T1.md (T1b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c02 Thái hậu | a65 | gen — | img/_review/thaihau/c02_a65_thaihau_v0.png (thaihau-mass-T1.md (T1b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c03 Thái hậu | a36 | gen — | img/_review/thaihau/c03_a36_thaihau_v0.png (thaihau-mass-T1.md (T1b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c03 Thái hậu | a51 | gen — | img/_review/thaihau/c03_a51_thaihau_v0.png (thaihau-mass-T1.md (T1b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c03 Thái hậu | a65 | gen — | img/_review/thaihau/c03_a65_thaihau_v0.png (thaihau-mass-T1.md (T1b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c04 Thái hậu | a36 | gen — | img/_review/thaihau/c04_a36_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c04 Thái hậu | a51 | gen — | img/_review/thaihau/c04_a51_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c04 Thái hậu | a65 | gen — | img/_review/thaihau/c04_a65_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c05 Thái hậu | a36 | gen — | img/_review/thaihau/c05_a36_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c05 Thái hậu | a51 | gen — | img/_review/thaihau/c05_a51_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c05 Thái hậu | a65 | gen — | img/_review/thaihau/c05_a65_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c06 Thái hậu | a36 | gen — | img/_review/thaihau/c06_a36_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c06 Thái hậu | a51 | gen — | img/_review/thaihau/c06_a51_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c06 Thái hậu | a65 | gen — | img/_review/thaihau/c06_a65_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c07 Thái hậu | a36 | gen — | img/_review/thaihau/c07_a36_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c07 Thái hậu | a51 | gen — | img/_review/thaihau/c07_a51_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c07 Thái hậu | a65 | gen — | img/_review/thaihau/c07_a65_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c08 Thái hậu | a36 | gen — | img/_review/thaihau/c08_a36_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c08 Thái hậu | a51 | gen — | img/_review/thaihau/c08_a51_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c08 Thái hậu | a65 | gen — | img/_review/thaihau/c08_a65_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c09 Thái hậu | a36 | gen — | img/_review/thaihau/c09_a36_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c09 Thái hậu | a51 | gen — | img/_review/thaihau/c09_a51_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c09 Thái hậu | a65 | gen — | img/_review/thaihau/c09_a65_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c10 Thái hậu | a36 | gen — | img/_review/thaihau/c10_a36_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c10 Thái hậu | a51 | gen — | img/_review/thaihau/c10_a51_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c10 Thái hậu | a65 | gen — | img/_review/thaihau/c10_a65_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c11 Thái hậu | a36 | gen — | img/_review/thaihau/c11_a36_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c11 Thái hậu | a51 | gen — | img/_review/thaihau/c11_a51_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c11 Thái hậu | a65 | gen — | img/_review/thaihau/c11_a65_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c12 Thái hậu | a36 | gen — | img/_review/thaihau/c12_a36_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c12 Thái hậu | a51 | gen — | img/_review/thaihau/c12_a51_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c12 Thái hậu | a65 | gen — | img/_review/thaihau/c12_a65_thaihau_v0.png (thaihau-mass-P3.md (P3/P3b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c13 Thái hậu | a36 | gen — | img/_review/thaihau/c13_a36_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c13 Thái hậu | a51 | gen — | img/_review/thaihau/c13_a51_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c13 Thái hậu | a65 | gen — | img/_review/thaihau/c13_a65_thaihau.png (thaihau-rest-TH2.md (3 refs m09 + own t1 + swatch TdwDfOyVNR)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c14 Thái hậu | a36 | gen 6Ab2CUpiJO→cut 4RF3fnM9Aa | img/_review/thaihau/c14_a36_thaihau.png (thaihau-rest-TH2.md TH2b (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c14 Thái hậu | a51 | gen p8yoSwyehw→cut p8yoUfuehw | img/_review/thaihau/c14_a51_thaihau.png (thaihau-rest-TH2.md TH2b (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c14 Thái hậu | a65 | gen CqnHRGTEEy→cut jUoSp9gLD0 | img/_review/thaihau/c14_a65_thaihau.png (thaihau-rest-TH2.md TH2b (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c15 Thái hậu | a36 | gen mEZCN2AhJQ→cut 6Ab2QrGiJO | img/_review/thaihau/c15_a36_thaihau.png (thaihau-rest-TH2.md TH2b (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c15 Thái hậu | a51 | gen eIP8wNKdqL→cut YMlVxJdWeC | img/_review/thaihau/c15_a51_thaihau.png (thaihau-rest-TH2.md TH2b (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c15 Thái hậu | a65 | gen lJt7Xf3gv9→cut VX7dgNBMMU | img/_review/thaihau/c15_a65_thaihau.png (thaihau-rest-TH2.md TH2b (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c16 Thái hậu | a36 | gen CqnHAkjEEy→cut kseLMQW16B | img/_review/thaihau/c16_a36_thaihau.png (thaihau-rest-TH2.md TH2b (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c16 Thái hậu | a51 | gen lJt7o9vgv9→cut nVsTxRQYQD | img/_review/thaihau/c16_a51_thaihau.png (thaihau-rest-TH2.md TH2b (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c16 Thái hậu | a65 | gen s7IwBN4l8e→cut WDgMLAXcXe | img/_review/thaihau/c16_a65_thaihau.png (thaihau-rest-TH2.md TH2b (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c17 Thái hậu | a36 | gen SyhJkKjUb8 | img/_review/thaihau/c17_a36_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c17 Thái hậu | a51 | gen UPvOrJxwny | img/_review/thaihau/c17_a51_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c17 Thái hậu | a65 | gen Lw8SbUIswO | img/_review/thaihau/c17_a65_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c18 Thái hậu | a36 | gen If3vp9XtvE | img/_review/thaihau/c18_a36_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c18 Thái hậu | a51 | gen P3Q6Su642C | img/_review/thaihau/c18_a51_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c18 Thái hậu | a65 | gen s7IUKIbl8e | img/_review/thaihau/c18_a65_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c19 Thái hậu | a36 | gen w4ayLkz7EI | img/_review/thaihau/c19_a36_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c19 Thái hậu | a51 | gen cpSMGX80eP | img/_review/thaihau/c19_a51_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c19 Thái hậu | a65 | gen EbYHhrFuuO | img/_review/thaihau/c19_a65_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c20 Thái hậu | a36 | gen 1ldLb6Sr4r | img/_review/thaihau/c20_a36_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c20 Thái hậu | a51 | gen vQAEIAxa47 | img/_review/thaihau/c20_a51_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c20 Thái hậu | a65 | gen w4aylCP7EI | img/_review/thaihau/c20_a65_thaihau_v0.png (thaihau-mass-T2.md (1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c21 Thái hậu | a36 | gen — | img/_review/thaihau/c21_a36_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c21 Thái hậu | a51 | gen — | img/_review/thaihau/c21_a51_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c21 Thái hậu | a65 | gen — | img/_review/thaihau/c21_a65_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c22 Thái hậu | a36 | gen — | img/_review/thaihau/c22_a36_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c22 Thái hậu | a51 | gen — | img/_review/thaihau/c22_a51_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c22 Thái hậu | a65 | gen — | img/_review/thaihau/c22_a65_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c23 Thái hậu | a36 | gen — | img/_review/thaihau/c23_a36_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c23 Thái hậu | a51 | gen — | img/_review/thaihau/c23_a51_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c23 Thái hậu | a65 | gen — | img/_review/thaihau/c23_a65_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c24 Thái hậu | a36 | gen — | img/_review/thaihau/c24_a36_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c24 Thái hậu | a51 | gen — | img/_review/thaihau/c24_a51_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c24 Thái hậu | a65 | gen — | img/_review/thaihau/c24_a65_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c25 Thái hậu | a36 | gen — | img/_review/thaihau/c25_a36_thaihau_v0.png (thaihau-mass-P2.md (P2/P2b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c25 Thái hậu | a51 | gen — | img/_review/thaihau/c25_a51_thaihau_v0.png (thaihau-mass-P2.md (P2/P2b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c25 Thái hậu | a65 | gen — | img/_review/thaihau/c25_a65_thaihau_v0.png (thaihau-mass-P2.md (P2/P2b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c26 Thái hậu | a36 | gen — | img/_review/thaihau/c26_a36_thaihau_v0.png (thaihau-mass-P2.md (P2/P2b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c26 Thái hậu | a51 | gen — | img/_review/thaihau/c26_a51_thaihau_v0.png (thaihau-mass-P2.md (P2/P2b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c26 Thái hậu | a65 | gen — | img/_review/thaihau/c26_a65_thaihau_v0.png (thaihau-mass-P2.md (P2/P2b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c27 Thái hậu | a36 | gen — | img/_review/thaihau/c27_a36_thaihau_v0.png (thaihau-mass-P2.md (P2/P2b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c27 Thái hậu | a51 | gen — | img/_review/thaihau/c27_a51_thaihau_v0.png (thaihau-mass-P2.md (P2/P2b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c27 Thái hậu | a65 | gen — | img/_review/thaihau/c27_a65_thaihau_v0.png (thaihau-mass-P2.md (P2/P2b, 1 ref own t1, --nostyle)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c28 Thái hậu | a36 | gen — | img/_review/thaihau/c28_a36_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c28 Thái hậu | a51 | gen — | img/_review/thaihau/c28_a51_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c28 Thái hậu | a65 | gen — | img/_review/thaihau/c28_a65_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c29 Thái hậu | a36 | gen — | img/_review/thaihau/c29_a36_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c29 Thái hậu | a51 | gen — | img/_review/thaihau/c29_a51_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c29 Thái hậu | a65 | gen — | img/_review/thaihau/c29_a65_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c30 Thái hậu | a36 | gen — | img/_review/thaihau/c30_a36_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c30 Thái hậu | a51 | gen — | img/_review/thaihau/c30_a51_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c30 Thái hậu | a65 | gen — | img/_review/thaihau/c30_a65_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c31 Thái hậu | a36 | gen — | img/_review/thaihau/c31_a36_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c31 Thái hậu | a51 | gen — | img/_review/thaihau/c31_a51_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c31 Thái hậu | a65 | gen — | img/_review/thaihau/c31_a65_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c32 Thái hậu | a36 | gen — | img/_review/thaihau/c32_a36_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c32 Thái hậu | a51 | gen — | img/_review/thaihau/c32_a51_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c32 Thái hậu | a65 | gen — | img/_review/thaihau/c32_a65_thaihau.png (thaihau-rest-TH3.md (3 refs m09 + own t1 + swatch)) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c04 Thái hậu 2-ref test | a36 | gen CqnHqn1EEy | img/_review/thaihau-2ref/c04_a36.png (+ c04_sheet.jpg; thaihau-mass-T1.md T1c) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c04 Thái hậu 2-ref test | a51 | gen bxMrxpT5Y2 | img/_review/thaihau-2ref/c04_a51.png (+ c04_sheet.jpg; thaihau-mass-T1.md T1c) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c04 Thái hậu 2-ref test | a65 | gen cpSDpJs0eP | img/_review/thaihau-2ref/c04_a65.png (+ c04_sheet.jpg; thaihau-mass-T1.md T1c) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c21 Thái hậu 2-ref test | a36 | gen gOmJOIsSXO→cut UPvy4zjwny | img/_review/thaihau-2ref/c21_a36.png (+ c21_sheet.jpg; thaihau-mass-T2.md T2b) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c21 Thái hậu 2-ref test | a51 | gen YMlVMl1WeC→cut aFGQHlefSh | img/_review/thaihau-2ref/c21_a51.png (+ c21_sheet.jpg; thaihau-mass-T2.md T2b) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c21 Thái hậu 2-ref test | a65 | gen 4RF3RqW9Aa→cut SyhOPY6Ub8 | img/_review/thaihau-2ref/c21_a65.png (+ c21_sheet.jpg; thaihau-mass-T2.md T2b) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c13 Thái hậu states-sample (sheet3 = the approved collar, K5) | a51 | gen xSBs5fpjfW | img/_review/states-sample/c13_a51_thaihau_v0.png (+ _v1.png, sheet3.jpg; states-sample.md) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+- c05 Thái hậu states-sample | a51 | gen dt4oDycXSL | img/_review/states-sample/c05_a51_thaihau_v0.png (+ _v1.png; states-sample.md) | Thái hậu 18/11 kept as skin, Lượt 618 redraw
+
+## 20/11 t1/t2 new-girl outfits → SKINS (owner, verbatim via ROOT-69: "những cái bộ trang phục nào mà đang sản xuất mới ngày hôm nay cho các cô mới nè, tức là cái bộ của đáp ứng và thường tại nè, làm thành skin. Ok, không bỏ nha, làm thành skin. Lỡ vẽ rồi thì ok không sao cả. Để làm thành skin.")
+Final t1/t2 = G17 square neckline. Files: dev/handover/review-sheets/skins-1120/ (copies; originals untouched). Never delete.
+- s62 | t1 Đáp ứng a18 (20/11) | gen mEZiZ8ShJQ cut EbYGd10uuO | dev/handover/review-sheets/skins-1120/s62_t1_a18_crossedcollar.webp | replaced by G17 square neckline (old crossed collar)
+- s62 | t2 Thường tại a18 (20/11) | gen 9ZHuqIGNYZ cut w4am5Rz7EI | dev/handover/review-sheets/skins-1120/s62_t2_a18_crossedcollar.webp | replaced by G17 square neckline (old crossed collar)
+- s62 | t2 Thường tại THỬ kiểu 2 a18 (20/11) | gen nVsx9M3YQD cut — | dev/handover/review-sheets/skins-1120/s62_t2_a18_THU_covuong_kieu2.webp | replaced by G17 square neckline (square style 2 rejected ('rộng quá'))
+- s64 | t1 Đáp ứng a18 (20/11) | gen mEZiZnFhJQ cut lJtoFzygv9 | dev/handover/review-sheets/skins-1120/s64_t1_a18_crossedcollar.webp | replaced by G17 square neckline (old crossed collar)
+- s64 | t2 Thường tại a18 (20/11) | gen YMljgXcWeC cut JNCvkVoOq4 | dev/handover/review-sheets/skins-1120/s64_t2_a18_crossedcollar.webp | replaced by G17 square neckline (old crossed collar)
+- s64 | t1 Đáp ứng THỬ a18 (20/11) | gen TdwgAm8VNR cut — | dev/handover/review-sheets/skins-1120/s64_t1_a18_THU_covuong.webp | replaced by G17 square neckline (square test (not the final G17 build))
+- s64 | t2 Thường tại THỬ a18 (20/11) | gen KLpVEomkqp cut — | dev/handover/review-sheets/skins-1120/s64_t2_a18_THU_covuong.webp | replaced by G17 square neckline (square test style 2 (rejected))
+- s65 | t1 Đáp ứng a18 (20/11) | gen u5Wzn36QLD cut tCR6YKWmZJ | dev/handover/review-sheets/skins-1120/s65_t1_a18_crossedcollar_cut.webp | replaced by G17 square neckline (old crossed collar)
+- s65 | t2 Thường tại a18 (20/11) | gen iG5Hb2f3uK cut cpSsPhc0eP | dev/handover/review-sheets/skins-1120/s65_t2_a18_crossedcollar_cut.webp | replaced by G17 square neckline (old crossed collar)
+- s65 | t1 Đáp ứng THỬ a18 (20/11) | gen bxM0vET5Y2 cut — | dev/handover/review-sheets/skins-1120/s65_t1_a18_THU_covuong.webp | replaced by G17 square neckline (square test (not the final G17 build))
+- s65 | t2 Thường tại THỬ a18 (20/11) | gen Lw8XqYiswO cut — | dev/handover/review-sheets/skins-1120/s65_t2_a18_THU_covuong.webp | replaced by G17 square neckline (square test style 2 (rejected))
+- m29 | t1 Đáp ứng a18 (20/11) | gen 6AbFJeJiJO cut lJtojGEgv9 | dev/handover/review-sheets/skins-1120/m29_t1_a18_crossedcollar_cut.webp | replaced by G17 square neckline (old crossed collar)
+- m29 | t2 Thường tại a18 (20/11) | gen BhNPVrToQR cut dt4ODkaXSL | dev/handover/review-sheets/skins-1120/m29_t2_a18_crossedcollar_cut.webp | replaced by G17 square neckline (old crossed collar)
+- m19 | t1 Đáp ứng a18 (20/11) | gen EbYGtmwuuO cut yiufJaxPW9 | dev/handover/review-sheets/skins-1120/m19_t1_a18_crossedcollar_cut.webp | replaced by G17 square neckline (old crossed collar)
+- m19 | t2 Thường tại a18 (20/11) | gen P3QCUdD42C cut 8ai9BNiIrU | dev/handover/review-sheets/skins-1120/m19_t2_a18_crossedcollar_cut.webp | replaced by G17 square neckline (old crossed collar)
+- m20 | t2 Thường tại a18 (20/11, OLD4) | gen If3NIDRtvE cut — | dev/handover/review-sheets/skins-1120/m20_t2_a18_G17v1_plainband.webp | replaced by G17 clarification (t2 = t1 square cut + 2-layer edge); this one has the first G17 plain band
+
+## 20/11 t4/t5/t6 square-neckline TESTS → SKINS (rule G24, owner verbatim: "Ok, những cái hình mà mình mới sản xuất ra ở lượt 1132 nè là vẫn lưu vào trong kho skin giùm tôi nha, tôi không cần nhắc, bạn vẫn cứ vậy mà làm nha.")
+Copies in dev/handover/review-sheets/skins-1120/. Never delete. Rejected-for-defect pictures are NOT here → dev/handover/review-sheets/rejected-1120/ (m29 t7 old, cross-eyed).
+- s62 | t4 Tần THỬ cổ vuông a18 (20/11) | gen eIPOIm2dqL cut — | dev/handover/review-sheets/skins-1120/s62_t4_a18_THU_covuong.webp | test; final t4 = builder G22
+- s62 | t5 Phi THỬ cổ vuông kín a18 (20/11) | gen UPvmPCKwny cut — | dev/handover/review-sheets/skins-1120/s62_t5_a18_THU_covuong.webp | closed-collar test, superseded by covuong2
+- s62 | t6 Quý phi THỬ cổ đứng a18 (20/11) | gen 79fvNG6JAL cut — | dev/handover/review-sheets/skins-1120/s62_t6_a18_THU_covuong.webp | standing-collar test, superseded by covuong2
+- s62 | t5 Phi THỬ cổ vuông y chang Đáp ứng a18 (20/11) | gen MBJwQZqDCm cut — | dev/handover/review-sheets/skins-1120/s62_t5_a18_THU_covuong2.webp | test (RANK8-A2); leaves this list if the owner approves it as final
+- s62 | t6 Quý phi THỬ cổ vuông y chang Đáp ứng a18 (20/11) | gen SyhtzkOUb8 cut — | dev/handover/review-sheets/skins-1120/s62_t6_a18_THU_covuong2.webp | test (RANK8-A2); leaves this list if the owner approves it as final
+- s64 | t6 Quý phi THỬ A áo choàng 2 lớp + cổ vuông như Đáp ứng a18 (20/11) | gen 1ldpG7Kr4r cut — | dev/handover/review-sheets/skins-1120/s64_t6_a18_THU_2lop_A.webp | owner: "Hai cái mẫu quý phi mới tạo ở trên cho cái người mới nè, cho vào skin."
+- s65 | t6 Quý phi THỬ B áo choàng 2 lớp + cổ vuông hơi thấp a18 (20/11) | gen cpSl1dd0eP cut — | dev/handover/review-sheets/skins-1120/s65_t6_a18_THU_2lop_B.webp | owner: same verbatim
+
+<!-- G50-L1645 BEGIN -->
+## 21/11 G50 off-season ★GỐC roots recoloured → old pictures = SKINS (owner L1645, verbatim: "29 cặp màu gốc mà màu chính không ra đúng mùa. Tất nhiên là phải đổi theo luật mùa rồi. ... những người nào mà đã có phải vẽ lại, tức là cái hình của họ đưa vô kho đúng không? Để làm skin")
+Old colours → new colours per person: dev/handover/review-sheets/thu_palette_L1582/g50_skins_L1645.json (old_root). Built by dev/art/palettes3/g50_skins_L1645.py from gen_ledger.jsonl (prompt hex within ΔE 6 of the old root main). Pictures are NOT redrawn here (redraw with the new palette later, owner order per A20/A21). Never delete. "(also above)" = the gen is already a skin in an older section.
+- **c06** Xuân ★GỐC #CF816E+#6AAF98 → #933966+#A6DED2 · 126 picture(s)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen u5Wx8J0QLD cut — | dev/art/owner-copy/trieu/t1_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen ov6uo3E829 cut — | dev/art/owner-copy/trieu/t1_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen Xm9rj6ZBfo cut w4aTeIq7EI | dev/art/owner-copy/trieu/r17/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen DoOKXtspcl cut YMlueqsWeC | dev/art/owner-copy/trieu/r18/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen w4aVdtb7EI cut kseZTzc16B | dev/art/owner-copy/trieu/r19/v1_ownwords/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen VX7bgTOMMU cut kseZd6916B | dev/art/owner-copy/trieu/r19/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen DoO5icwpcl cut — | dev/art/owner-copy/trieu/r18/c_l411/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen TdwHzhYVNR cut — | dev/art/owner-copy/trieu/r18/d_l415/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen gOmcFrrSXO cut 4RFXsdv9Aa | dev/art/owner-copy/trieu/r20/a_superseded/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen lJtWkRXgv9 cut — | dev/art/owner-copy/trieu/r20/b_superseded/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen Lw8nrGkswO cut — | dev/art/owner-copy/trieu/r20/c_superseded/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen eIPrXKWdqL cut — | dev/art/owner-copy/trieu/r20/d_superseded/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen P3QXiOf42C cut nVsuDuUYQD | dev/art/owner-copy/trieu/r20/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen BhNLrpYoQR cut — | dev/art/owner-copy/trieu/r21/superseded/t1_c06_TP1_BhNLrpYoQR.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen gOm0feISXO cut gOm0FnYSXO | dev/art/owner-copy/trieu/r21/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen yiuXphzPW9 cut — | dev/art/owner-copy/trieu/r22/superseded/t1_c06_try1_yiuXphzPW9.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen lJt0Vrvgv9 cut 5jDZzRnKxe | dev/art/owner-copy/trieu/r22/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen w4ap6mi7EI cut N2qtc3i6D9 | dev/art/owner-copy/trieu/r23/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen Xm9sxZ0Bfo cut 4RF88rp9Aa | dev/art/owner-copy/trieu/r24/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen Xm9sPSLBfo cut gOmVho7SXO | dev/art/owner-copy/trieu/r25/t1_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen Syh6KTmUb8 cut — | dev/art/owner-copy/trieu/t2_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen YMlBcSOWeC cut — | dev/art/owner-copy/trieu/t2_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen hu2SwWGvqL cut DoO5xwgpcl | dev/art/owner-copy/trieu/r17/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen lJtWwizgv9 cut 4RFXAmM9Aa | dev/art/owner-copy/trieu/r18/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen 8ais7u7IrU cut gOmcBpUSXO | dev/art/owner-copy/trieu/r19/v1_ownwords/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen u5WPzRUQLD cut hu2UAgCvqL | dev/art/owner-copy/trieu/r19/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen 1ldZmk6r4r cut — | dev/art/owner-copy/trieu/r18/c_l411/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen If3sekXtvE cut — | dev/art/owner-copy/trieu/r18/d_l415/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen gOmcFsASXO cut MBJ52KaDCm | dev/art/owner-copy/trieu/r20/a_superseded/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen WDgQzHscXe cut — | dev/art/owner-copy/trieu/r20/c_superseded/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen bxM3KRo5Y2 cut — | dev/art/owner-copy/trieu/r20/d_superseded/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen hu2wufsvqL cut p8y1txCehw | dev/art/owner-copy/trieu/r20/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen s7IWnSdl8e cut KLpZm3ikqp | dev/art/owner-copy/trieu/r21/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen iG5mITr3uK cut — | dev/art/owner-copy/trieu/r22/superseded/t2_c06_try1_iG5mITr3uK.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen 9ZH8t41NYZ cut jUoYTWuLD0 | dev/art/owner-copy/trieu/r22/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen DoOrmvspcl cut SyhM3JRUb8 | dev/art/owner-copy/trieu/r23/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen iG5htow3uK cut rgXnna1xtc | dev/art/owner-copy/trieu/r24/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen xSBYXLKjfW cut hu2JA3lvqL | dev/art/owner-copy/trieu/r25/t2_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen gOmNKoISXO cut — | dev/art/owner-copy/trieu/t3_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen O6EAPqUynm cut — | dev/art/owner-copy/trieu/t3_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen DoO5kZZpcl cut 5jDiAMXKxe | dev/art/owner-copy/trieu/r17/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen iG5I2e23uK cut YMluekUWeC | dev/art/owner-copy/trieu/r18/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen P3Qdtql42C cut UPvT8XSwny | dev/art/owner-copy/trieu/r19/v1_ownwords/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen Lw8nBU6swO cut KLpRe3zkqp | dev/art/owner-copy/trieu/r19/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen ov6jztB829 cut — | dev/art/owner-copy/trieu/r18/c_l411/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen lJtY1z8gv9 cut — | dev/art/owner-copy/trieu/r18/d_l415/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen s7IYQghl8e cut hu2UD7IvqL | dev/art/owner-copy/trieu/r20/a_superseded/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen tCRgoOimZJ cut — | dev/art/owner-copy/trieu/r20/c_superseded/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen UPvV7edwny cut — | dev/art/owner-copy/trieu/r20/d_superseded/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen JNCpNNbOq4 cut DoOkIx3pcl | dev/art/owner-copy/trieu/r20/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen 5jDRX02Kxe cut — | dev/art/owner-copy/trieu/r21/superseded/t3_c06_try1_5jDRX02Kxe.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen 79fD5zYJAL cut VX753zHMMU | dev/art/owner-copy/trieu/r21/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen CqnPOI6EEy cut xSBncLojfW | dev/art/owner-copy/trieu/r22/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen Cqn4kV2EEy cut hu2JKQLvqL | dev/art/owner-copy/trieu/r23/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen Lw8cYLyswO cut 6Abmmg1iJO | dev/art/owner-copy/trieu/r24/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen KLpADcokqp cut yiuBQE4PW9 | dev/art/owner-copy/trieu/r25/t3_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen 0eU83k7TfW cut — | dev/art/owner-copy/trieu/t4_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen ov6QmqZ829 cut — | dev/art/owner-copy/trieu/t4_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen Lw8zWHyswO cut CqnJ9WKEEy | dev/art/owner-copy/trieu/r17/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen kseZLiu16B cut UPvTN8Dwny | dev/art/owner-copy/trieu/r18/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen 8aisJ54IrU cut jUozpDtLD0 | dev/art/owner-copy/trieu/r19/v1_ownwords/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen u5WPnYPQLD cut xSBGozEjfW | dev/art/owner-copy/trieu/r19/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen WDgu4dKcXe cut — | dev/art/owner-copy/trieu/r18/c_l411/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen MBJbYkIDCm cut — | dev/art/owner-copy/trieu/r18/d_l415/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen u5WPX5TQLD cut EbYyBNDuuO | dev/art/owner-copy/trieu/r20/a_superseded/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen ov6LM1C829 cut — | dev/art/owner-copy/trieu/r20/b_superseded/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen iG5I9Qh3uK cut — | dev/art/owner-copy/trieu/r20/c_superseded/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen ov6sIJF829 cut — | dev/art/owner-copy/trieu/r20/d_superseded/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen 1ldAlwsr4r cut UPvV9dVwny | dev/art/owner-copy/trieu/r20/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen VX7549CMMU cut u5W4dPuQLD | dev/art/owner-copy/trieu/r21/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen ov6guqc829 cut vQAOkHda47 | dev/art/owner-copy/trieu/r23/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen kseGAnD16B cut p8yxxz5ehw | dev/art/owner-copy/trieu/r24/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen lJtTtwKgv9 cut If3UR3itvE | dev/art/owner-copy/trieu/r25/t4_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen lJt95ICgv9 cut — | dev/art/owner-copy/trieu/t5_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen gOm67AqSXO cut — | dev/art/owner-copy/trieu/t5_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen tCRlUePmZJ cut 3zKIaxVREY | dev/art/owner-copy/trieu/r17/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen cpSFDHg0eP cut 3zKtWqhREY | dev/art/owner-copy/trieu/r18/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen 1ld2cv9r4r cut bxMiWcN5Y2 | dev/art/owner-copy/trieu/r19/v1_ownwords/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen xSBGXysjfW cut w4aVfpd7EI | dev/art/owner-copy/trieu/r19/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen KLp3m7Skqp cut — | dev/art/owner-copy/trieu/r18/c_l411/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen VX7b3IwMMU cut JNCDroDOq4 | dev/art/owner-copy/trieu/r20/a_superseded/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen vQAwBUUa47 cut — | dev/art/owner-copy/trieu/r20/b_superseded/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen KLpRqeAkqp cut — | dev/art/owner-copy/trieu/r20/c_superseded/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen dt4xBJmXSL cut — | dev/art/owner-copy/trieu/r20/d_superseded/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen w4aM4R57EI cut s7IWOp3l8e | dev/art/owner-copy/trieu/r20/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen Lw8YvEHswO cut If3gWUKtvE | dev/art/owner-copy/trieu/r21/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen 0eUbqLqTfW cut vQAJPENa47 | dev/art/owner-copy/trieu/r22/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen xSBYOhojfW cut p8yxfupehw | dev/art/owner-copy/trieu/r23/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen 4RF8oOf9Aa cut P3Qoog242C | dev/art/owner-copy/trieu/r24/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen jUoWooaLD0 cut vQAOGGIa47 | dev/art/owner-copy/trieu/r25/t5_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen s7I4bhVl8e cut — | dev/art/owner-copy/trieu/t6_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen mEZbfgthJQ cut — | dev/art/owner-copy/trieu/t6_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen p8ykIBnehw cut TdwqoUdVNR | dev/art/owner-copy/trieu/r18/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen rgXATYQxtc cut 1ld2VpSr4r | dev/art/owner-copy/trieu/r19/v1_ownwords/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen Lw8noFaswO cut kseZdn616B | dev/art/owner-copy/trieu/r19/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen rgX2d9Pxtc cut — | dev/art/owner-copy/trieu/r18/a_l400/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen UPv0faUwny cut — | dev/art/owner-copy/trieu/r18/b_l410/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen CqnJeoCEEy cut — | dev/art/owner-copy/trieu/r18/c_l411/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen lJtY1Mxgv9 cut — | dev/art/owner-copy/trieu/r18/d_l415/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen VX7b3f4MMU cut jUozQMzLD0 | dev/art/owner-copy/trieu/r20/a_superseded/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen P3QdSon42C cut — | dev/art/owner-copy/trieu/r20/b_superseded/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen Syh0suyUb8 cut — | dev/art/owner-copy/trieu/r20/c_superseded/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen DoOkeOepcl cut — | dev/art/owner-copy/trieu/r20/d_superseded/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen eIPrIqZdqL cut Lw8YJp1swO | dev/art/owner-copy/trieu/r20/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen EbYPeUcuuO cut N2q8sOD6D9 | dev/art/owner-copy/trieu/r21/t6_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t7 Hoàng quý phi ? (OWNER-DESIGN, 2026-11-19) | gen KLpUa0ykqp cut — | dev/art/owner-copy/trieu/t7_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t7 Hoàng quý phi ? (OWNER-DESIGN, 2026-11-19) | gen mEZSuQdhJQ cut 9ZHBGHqNYZ | dev/art/owner-copy/trieu/r18/t7_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t7 Hoàng quý phi ? (OWNER-DESIGN, 2026-11-19) | gen 6Aboqd9iJO cut — | dev/art/owner-copy/trieu/r18/a_l400/t7_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t7 Hoàng quý phi ? (OWNER-DESIGN, 2026-11-19) | gen bxM6pX65Y2 cut — | dev/art/owner-copy/trieu/r18/b_l410/t7_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t7 Hoàng quý phi ? (OWNER-DESIGN, 2026-11-19) | gen 9ZHXLOMNYZ cut — | dev/art/owner-copy/trieu/r18/c_l411/t7_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t7 Hoàng quý phi ? (OWNER-DESIGN, 2026-11-19) | gen cpSQAxA0eP cut — | dev/art/owner-copy/trieu/r18/d_l415/t7_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t8 Hoàng hậu ? (OWNER-COPY, 2026-11-19) | gen xSBwRrHjfW cut — | — | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t8 Hoàng hậu ? (OWNER-COPY, 2026-11-19) | gen 0eUXKVLTfW cut — | dev/art/owner-copy/trieu/t8_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t8 Hoàng hậu ? (OWNER-DESIGN, 2026-11-19) | gen EbYrX2WuuO cut — | dev/art/owner-copy/trieu/t8_c06.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t8 Hoàng hậu ? (OWNER-DESIGN, 2026-11-19) | gen 6Ab8GcBiJO cut 79fMiEWJAL | dev/art/owner-copy/trieu/r18/t8_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t8 Hoàng hậu ? (OWNER-DESIGN, 2026-11-19) | gen lJtYI09gv9 cut — | dev/art/owner-copy/trieu/r18/a_l400/t8_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t8 Hoàng hậu ? (OWNER-DESIGN, 2026-11-19) | gen 79fVE5LJAL cut — | dev/art/owner-copy/trieu/r18/b_l410/t8_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t8 Hoàng hậu ? (OWNER-DESIGN, 2026-11-19) | gen hu2SMf3vqL cut — | dev/art/owner-copy/trieu/r18/c_l411/t8_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t8 Hoàng hậu ? (OWNER-DESIGN, 2026-11-19) | gen EbYOmc8uuO cut — | dev/art/owner-copy/trieu/r18/d_l415/t8_c06_RAN.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t?  ? (OWNER-COPY, 2026-11-19) | gen MBJ85ZZDCm cut — | dev/art/owner-copy/tan_c06_NEWCOLLAR.txt | drawn #D5745E; replaced by G50 new palette (redraw pending)
+  - c06 | t?  ? (REDRAW-629, 2026-11-19) | gen YMlb1sbWeC cut MBJxgicDCm | dev/art/face-common/c06.v3b.FULL.txt | drawn #CF816E; replaced by G50 new palette (redraw pending)
+  - c06 | t?  ? (FIX-644, 2026-11-19) | gen Lw8T8EfswO cut jUo08nILD0 | dev/art/face-common/c06.v3c.FULL.txt | drawn #CF816E; replaced by G50 new palette (redraw pending)
+  - c06 | t?  ? (TEETH-686, 2026-11-19) | gen eIPlue1dqL cut p8ysH61ehw | dev/art/face-common/c06.v3t.FULL.txt | drawn #CF816E; replaced by G50 new palette (redraw pending)
+  - c06 | t?  ? (SACSAO-696, 2026-11-19) | gen UPvdXYlwny cut rgXcT8Jxtc | dev/art/face-common/c06.v5.FULL.txt | drawn #CF816E; replaced by G50 new palette (redraw pending)
+  - c06 | t?  ? (REDRAW-737, 2026-11-19) | gen kseW7Jt16B cut — | dev/art/face-common/c06.v5.FULL.txt | drawn #CF816E; replaced by G50 new palette (redraw pending)
+  - c06 | t?  ? (REDRAW-737, 2026-11-19) | gen p8ylaCXehw cut hu24KgZvqL | dev/art/face-common/c06.v5.FULL.txt | drawn #CF816E; replaced by G50 new palette (redraw pending)
+- **c08** Xuân ★GỐC #DF9FA2+#74B47E → #F09BAB+#74B47E · 1 picture(s)
+  - c08 | t?  ? (OWNER-GO, 2026-11-19) | gen vQAyefqa47 cut Lw80qQpswO | dev/art/face-common/c08.v3.FULL.txt | drawn #DF9FA2; replaced by G50 new palette (redraw pending)
+- **c10** Hạ ★GỐC #DFBB9F+#53ACA5 → #DB9B66+#53ACA5 · 1 picture(s)
+  - c10 | t?  ? (OWNER-GO, 2026-11-19) | gen gOmM5yySXO cut jUocHFqLD0 | dev/art/face-common/c10.v3.FULL.txt | drawn #DFBB9F; replaced by G50 new palette (redraw pending)
+- **c14** Đông ★GỐC #EAD7BF+#6B64B4 → #077673+#6B64B4 · 3 picture(s)
+  - c14 | t?  ? (OWNER-GO, 2026-11-19) | gen TdwkAAyVNR cut aFGP8u5fSh | dev/art/face-common/c14.v3.FULL.txt | drawn #EAD7BF; replaced by G50 new palette (redraw pending)
+  - c14 | t?  ? (TEETH-686, 2026-11-19) | gen jUoT6o3LD0 cut WDgKaOScXe | dev/art/face-common/c14.v3t.FULL.txt | drawn #EAD7BF; replaced by G50 new palette (redraw pending)
+  - c14 | t?  ? (SACSAO-696, 2026-11-19) | gen 5jDzn6nKxe cut rgXcTIOxtc | dev/art/face-common/c14.v5.FULL.txt | drawn #EAD7BF; replaced by G50 new palette (redraw pending)
+- **c27** Thu ★GỐC #E06B5A+#4D9699 → #93A869+#A3DCE7 · 2 picture(s)
+  - c27 | t?  ? (OWNER-GO, 2026-11-19) | gen 3zKf2P4REY cut rgXWl3bxtc | dev/art/face-common/c27.v3.FULL.txt | drawn #CF776E; replaced by G50 new palette (redraw pending)
+  - c27 | t?  ? (NEWFACE-686, 2026-11-19) | gen gOmpGecSXO cut KLpnNqzkqp | dev/art/face-common/c27.v4.FULL.txt | drawn #CF776E; replaced by G50 new palette (redraw pending)
+- **c28** Xuân ★GỐC #98CAA5+#BF73A1 → #73B37D+#BF73A1 · 1 picture(s)
+  - c28 | t?  ? (OWNER-GO, 2026-11-19) | gen iG5aZ9U3uK cut JNCB9V9Oq4 | dev/art/face-common/c28.v3.FULL.txt | drawn #98CAA5; replaced by G50 new palette (redraw pending)
+- **c31** Xuân ★GỐC #ABD4BB+#D67064 → #3A8753+#D67064 · 5 picture(s)
+  - c31 | t?  ? (OWNER-GO, 2026-11-19) | gen P3QIRCn42C cut 1ldYS3Zr4r | dev/art/face-common/c31.v3.FULL.txt | drawn #ABD4BB; replaced by G50 new palette (redraw pending)
+  - c31 | t?  ? (OWNER-GO, 2026-11-19) | gen gOmD78WSXO cut — | dev/art/face-common/c31.v3.FULL.txt | drawn #ABD4BB; replaced by G50 new palette (redraw pending)
+  - c31 | t?  ? (OWNER-GO, 2026-11-19) | gen P3QI3R142C cut — | dev/art/face-common/c31.v3.FULL.txt | drawn #ABD4BB; replaced by G50 new palette (redraw pending)
+  - c31 | t?  ? (TEETH-686, 2026-11-19) | gen Lw8ViaUswO cut fHzNgVTCDY | dev/art/face-common/c31.v3t.FULL.txt | drawn #ABD4BB; replaced by G50 new palette (redraw pending)
+  - c31 | t?  ? (SACSAO-696, 2026-11-19) | gen yiuItX4PW9 cut SyheXu8Ub8 | dev/art/face-common/c31.v5.FULL.txt | drawn #ABD4BB; replaced by G50 new palette (redraw pending)
+- **c32** Đông ★GỐC #EDDCC6+#49659C → #5DD0A9+#49659C · 1 picture(s)
+  - c32 | t?  ? (OWNER-GO, 2026-11-19) | gen N2qhRHL6D9 cut lJtMJwTgv9 | dev/art/face-common/c32.v3.FULL.txt | drawn #EDDCC6; replaced by G50 new palette (redraw pending)
+- **m02** Thu ★GỐC #A5C56A+#CF8377 → #93A86B+#F8DED9 · 4 picture(s)
+  - m02 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen lJt8ujFgv9 cut — | dev/art/rank8-t78/m02_t7.txt | drawn #A8C379; replaced by G50 new palette (redraw pending)
+  - m02 | t7 Hoàng quý phi a18 (NEWPERSON-THU-COMOI, 2026-11-20) | gen s7IFfwNl8e cut — | dev/art/thu_comoi/m02_t7_THU_builder.txt | drawn #A8C379; replaced by G50 new palette (redraw pending)
+  - m02 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen kseDhr516B cut — | dev/art/rank8-t78/m02_t8.txt | drawn #A8C379; replaced by G50 new palette (redraw pending)
+  - m02 | t8 Hoàng hậu a18 (NEWPERSON-THU-COMOI, 2026-11-20) | gen u5WBDNRQLD cut — | dev/art/thu_comoi/m02_t8_THU_COMOI_v2.txt | drawn #A8C379; replaced by G50 new palette (redraw pending)
+- **m04** Hạ ★GỐC #E8AD81+#4E5D97 → #F5A56B+#4E5D97 · 4 picture(s)
+  - m04 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen KLpMmjykqp cut — | dev/art/rank8-t78/m04_t7.txt | drawn #DBB294; replaced by G50 new palette (redraw pending)
+  - m04 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen jUoXEdmLD0 cut — | dev/art/rank8-t78/m04_t8.txt | drawn #DBB294; replaced by G50 new palette (redraw pending)
+  - m04 | t?  ? (SEASON-TRYON-735, 2026-11-19) | gen P3QmZ8342C cut rgX0wzixtc | dev/art/face-common/season-tryon/m04.xuan.FULL.txt | drawn #E19E7A; replaced by G50 new palette (redraw pending)
+  - m04 | t?  ? (SEASON-TRYON-735, 2026-11-19) | gen kseWgcl16B cut BhNwfgNoQR | dev/art/face-common/season-tryon/m04.thu.FULL.txt | drawn #DBB294; replaced by G50 new palette (redraw pending)
+- **m14** Đông ★GỐC #EDE0CC+#5DAC85 → #D28BCC+#A3DCE7 · 2 picture(s)
+  - m14 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen TdwSNTeVNR cut — | dev/art/rank8-t78/m14_t7.txt | drawn #EDE0CC; replaced by G50 new palette (redraw pending)
+  - m14 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen aFG2MEOfSh cut — | dev/art/rank8-t78/m14_t8.txt | drawn #EDE0CC; replaced by G50 new palette (redraw pending)
+- **m19** Hạ ★GỐC #D79B70+#499597 → #F39972+#499597 · 37 picture(s)
+  - m19 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen 6AbnOzMiJO cut — | dev/art/owner-copy/m19_t1_V3.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t1 Đáp ứng ? (OWNER-DESIGN, 2026-11-19) | gen YMldekqWeC cut — | dev/art/owner-copy/m19_t1_V4.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t1 Đáp ứng a18 (REDRAW3-M19, 2026-11-20) | gen EbYGtmwuuO cut — | dev/art/rank8-m19/m19_t1.txt | drawn #CE9F7E; replaced by G50 new palette (redraw pending) (also above)
+  - m19 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen lJtP14cgv9 cut — | dev/art/owner-copy/m19_t2_V3.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t2 Thường tại ? (OWNER-DESIGN, 2026-11-19) | gen Lw8yOe1swO cut — | dev/art/owner-copy/m19_t2_V4.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t2 Thường tại a18 (REDRAW3-M19, 2026-11-20) | gen P3QCUdD42C cut — | dev/art/rank8-m19/m19_t2.txt | drawn #CE9F7E; replaced by G50 new palette (redraw pending) (also above)
+  - m19 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen xSB7byVjfW cut — | dev/art/owner-copy/m19_t3_V3.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t3 Quý nhân ? (OWNER-DESIGN, 2026-11-19) | gen 1ldwJEGr4r cut — | dev/art/owner-copy/m19_t3_V4.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t3 Quý nhân a18 (REDRAW3-M19, 2026-11-20) | gen hu23Be4vqL cut — | dev/art/rank8-m19/m19_t3.txt | drawn #CE9F7E; replaced by G50 new palette (redraw pending)
+  - m19 | t4 Tần ? (OWNER-COPY, 2026-11-19) | gen Syh4SxlUb8 cut — | dev/art/owner-copy/m19_t4_SHAWL.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t4 Tần ? (OWNER-COPY, 2026-11-19) | gen Lw8JL1cswO cut — | dev/art/owner-copy/m19_t4_NOSHAWL.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen xSB7b4wjfW cut — | dev/art/owner-copy/m19_t4_V3.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t4 Tần ? (OWNER-DESIGN, 2026-11-19) | gen Lw8yOIlswO cut — | dev/art/owner-copy/m19_t4_V4.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t4 Tần a18 (REDRAW3-M19, 2026-11-20) | gen nVsxZfWYQD cut — | dev/art/rank8-m19/m19_t4.txt | drawn #CE9F7E; replaced by G50 new palette (redraw pending)
+  - m19 | t5 Phi ? (OWNER-COPY, 2026-11-19) | gen 1ldS158r4r cut — | dev/art/owner-copy/m19_t5_SHAWL.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t5 Phi ? (OWNER-COPY, 2026-11-19) | gen TdwBT0FVNR cut — | dev/art/owner-copy/m19_t5_NOSHAWL.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen bxMsEPz5Y2 cut — | dev/art/owner-copy/m19_t5_V3.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t5 Phi ? (OWNER-DESIGN, 2026-11-19) | gen bxMllM05Y2 cut — | dev/art/owner-copy/m19_t5_V4.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t5 Phi a18 (REDRAW3-M19, 2026-11-20) | gen BhNPDY5oQR cut — | dev/art/rank8-m19/m19_t5.txt | drawn #CE9F7E; replaced by G50 new palette (redraw pending)
+  - m19 | t6 Quý phi ? (OWNER-COPY, 2026-11-19) | gen 0eUX00WTfW cut — | dev/art/owner-copy/m19_t6_SHAWL.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t6 Quý phi ? (OWNER-COPY, 2026-11-19) | gen 9ZHG6iONYZ cut — | dev/art/owner-copy/m19_t6_NOSHAWL.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t6 Quý phi ? (OWNER-COPY, 2026-11-19) | gen jUoJ7WbLD0 cut — | dev/art/owner-copy/m19_t6_SOFT.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t6 Quý phi ? (OWNER-COPY, 2026-11-19) | gen 5jDl7ONKxe cut — | dev/art/owner-copy/m19_t6_SOFT2.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t6 Quý phi ? (OWNER-COPY, 2026-11-19) | gen kseSNbF16B cut — | dev/art/owner-copy/m19_t6_SOFT3.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen 6AbnH48iJO cut — | dev/art/owner-copy/m19_t6_FABRICWORDS.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen 5jDluitKxe cut — | dev/art/owner-copy/m19_t6_V3.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t6 Quý phi ? (OWNER-DESIGN, 2026-11-19) | gen iG5WWxW3uK cut — | dev/art/owner-copy/m19_t6_V4.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t6 Quý phi a18 (REDRAW3-M19, 2026-11-20) | gen O6EaUWJynm cut — | dev/art/rank8-m19/m19_t6.txt | drawn #CE9F7E; replaced by G50 new palette (redraw pending)
+  - m19 | t7 Hoàng quý phi ? (OWNER-COPY, 2026-11-19) | gen 0eUBVpVTfW cut — | dev/art/owner-copy/m19_t7_SHAWL.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t7 Hoàng quý phi ? (OWNER-COPY, 2026-11-19) | gen s7Iyg73l8e cut — | dev/art/owner-copy/m19_t7_NOSHAWL.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t7 Hoàng quý phi ? (OWNER-COPY, 2026-11-19) | gen yiuZR83PW9 cut — | dev/art/owner-copy/m19_t7_SOFT.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t7 Hoàng quý phi ? (OWNER-DESIGN, 2026-11-19) | gen 8aiEpgvIrU cut — | dev/art/owner-copy/m19_t7_V3.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t7 Hoàng quý phi ? (OWNER-DESIGN, 2026-11-19) | gen tCRFFWwmZJ cut — | dev/art/owner-copy/m19_t7_V4.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t7 Hoàng quý phi a18 (REDRAW3-M19, 2026-11-20) | gen s7IBrfql8e cut — | dev/art/rank8-m19/m19_t7.txt | drawn #CE9F7E; replaced by G50 new palette (redraw pending)
+  - m19 | t8 Hoàng hậu ? (OWNER-DESIGN, 2026-11-19) | gen aFGb8PxfSh cut — | dev/art/owner-copy/m19_t8_V3.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t8 Hoàng hậu ? (OWNER-DESIGN, 2026-11-19) | gen MBJttZdDCm cut — | dev/art/owner-copy/m19_t8_V4.txt | drawn #C7A085; replaced by G50 new palette (redraw pending)
+  - m19 | t8 Hoàng hậu a18 (REDRAW3-M19, 2026-11-20) | gen xSBekJWjfW cut — | dev/art/rank8-m19/m19_t8.txt | drawn #CE9F7E; replaced by G50 new palette (redraw pending)
+- **m28** Xuân ★GỐC #D9998C+#4E5D97 → #B96899+#4E5D97 · 4 picture(s)
+  - m28 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen YMlL9QDWeC cut — | dev/art/rank8-t78/m28_t7.txt | drawn #D9998C; replaced by G50 new palette (redraw pending)
+  - m28 | t7 Hoàng quý phi a18 (NEWPERSON-THU-COMOI, 2026-11-20) | gen CqnX5s3EEy cut — | dev/art/thu_comoi/m28_t7_THU_nn.txt | drawn #D9998C; replaced by G50 new palette (redraw pending)
+  - m28 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen rgXeuuCxtc cut — | dev/art/rank8-t78/m28_t8.txt | drawn #D9998C; replaced by G50 new palette (redraw pending)
+  - m28 | t8 Hoàng hậu a18 (NEWPERSON-THU-COMOI, 2026-11-20) | gen xSBuw8YjfW cut — | dev/art/thu_comoi/m28_t8_THU_COMOI_v5.txt | drawn #D9998C; replaced by G50 new palette (redraw pending)
+- **m29** Xuân ★GỐC #AFD4BC+#CA7281 → #B96899+#DDD7EC · 9 picture(s)
+  - m29 | t1 Đáp ứng ? (RANK8, 2026-11-20) | gen 6AbFJeJiJO cut lJtojGEgv9 | dev/art/rank8-old4/m29_t1.txt | drawn #AFD4BC; replaced by G50 new palette (redraw pending) (also above)
+  - m29 | t2 Thường tại ? (RANK8, 2026-11-20) | gen BhNPVrToQR cut dt4ODkaXSL | dev/art/rank8-old4/m29_t2.txt | drawn #AFD4BC; replaced by G50 new palette (redraw pending) (also above)
+  - m29 | t3 Quý nhân ? (RANK8, 2026-11-20) | gen 4RFEwch9Aa cut 79fhSVDJAL | dev/art/rank8-old4/m29_t3.txt | drawn #AFD4BC; replaced by G50 new palette (redraw pending)
+  - m29 | t4 Tần ? (RANK8, 2026-11-20) | gen bxM0EOE5Y2 cut BhNPejcoQR | dev/art/rank8-old4/m29_t4.txt | drawn #AFD4BC; replaced by G50 new palette (redraw pending)
+  - m29 | t5 Phi ? (RANK8, 2026-11-20) | gen DoOwcvYpcl cut iG5H9mC3uK | dev/art/rank8-old4/m29_t5.txt | drawn #AFD4BC; replaced by G50 new palette (redraw pending)
+  - m29 | t6 Quý phi ? (RANK8, 2026-11-20) | gen p8y70uxehw cut lJtojT5gv9 | dev/art/rank8-old4/m29_t6.txt | drawn #AFD4BC; replaced by G50 new palette (redraw pending)
+  - m29 | t7 Hoàng quý phi ? (RANK8, 2026-11-20) | gen If36aN1tvE cut — | dev/art/rank8-old4/m29_t7_eyes.txt | drawn #AFD4BC; replaced by G50 new palette (redraw pending)
+  - m29 | t7 Hoàng quý phi ? (RANK8, 2026-11-20) | gen kseMqUH16B cut gOm8LDpSXO | dev/art/rank8-old4/m29_t7.txt | drawn #AFD4BC; replaced by G50 new palette (redraw pending)
+  - m29 | t8 Hoàng hậu ? (RANK8, 2026-11-20) | gen jUodk9yLD0 cut lJtojD1gv9 | dev/art/rank8-old4/m29_t8.txt | drawn #AFD4BC; replaced by G50 new palette (redraw pending)
+- **s16** Xuân ★GỐC #DE9CA4+#B35685 → #87346A+#F4C1CF · 3 picture(s)
+  - s16 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen rgXdJUgxtc cut — | dev/art/rank8-t78/s16_t7.txt | drawn #DF9C9E; replaced by G50 new palette (redraw pending)
+  - s16 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen Syhm66eUb8 cut — | dev/art/rank8-t78/s16_t8.txt | drawn #DF9C9E; replaced by G50 new palette (redraw pending)
+  - s16 | t?  ? (RESTORE-712, 2026-11-19) | gen u5WiTRSQLD cut hu2ynp3vqL | dev/art/face-common/s16.v4c.FULL.txt | drawn #DE9CA4; replaced by G50 new palette (redraw pending)
+- **s17** Xuân ★GỐC #D88579+#FBD6C2 → #9E497E+#FBD6C2 · 3 picture(s)
+  - s17 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen tCR35uqmZJ cut — | dev/art/rank8-t78/s17_t7.txt | drawn #D3887D; replaced by G50 new palette (redraw pending)
+  - s17 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen VX7wvtKMMU cut — | dev/art/rank8-t78/s17_t8.txt | drawn #D3887D; replaced by G50 new palette (redraw pending)
+  - s17 | t?  ? (SAMPLE-689, 2026-11-19) | gen jUoTnh9LD0 cut WDgKqfpcXe | dev/art/face-common/s17.v5.FULL.txt | drawn #D88579; replaced by G50 new palette (redraw pending)
+- **s24** Thu ★GỐC #882655+#F1CCB8 → #7D143D+#FCDEC7 · 1 picture(s)
+  - s24 | t?  ? (FULLSET-700, 2026-11-19) | gen s7IMBwgl8e cut xSB08sMjfW | dev/art/face-common/s24.v5.FULL.txt | drawn #7D364D; replaced by G50 new palette (redraw pending)
+- **s29** Đông ★GỐC #BFD9CE+#00675B → #95E1CD+#00675B · 3 picture(s)
+  - s29 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen gOmtAixSXO cut — | dev/art/rank8-t78/s29_t7.txt | drawn #BFD9CE; replaced by G50 new palette (redraw pending)
+  - s29 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen 3zK5deTREY cut — | dev/art/rank8-t78/s29_t8.txt | drawn #BFD9CE; replaced by G50 new palette (redraw pending)
+  - s29 | t?  ? (FULLSET-700, 2026-11-19) | gen DoOLwTYpcl cut WDgKUoPcXe | dev/art/face-common/s29.v5.FULL.txt | drawn #BFD9CE; replaced by G50 new palette (redraw pending)
+- **s34** Thu ★GỐC #DF6959+#EAD9CD → #93A869+#EBB890 · 3 picture(s)
+  - s34 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen MBJ7EMwDCm cut — | dev/art/rank8-t78/s34_t7.txt | drawn #D3877F; replaced by G50 new palette (redraw pending)
+  - s34 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen 0eUSfDmTfW cut — | dev/art/rank8-t78/s34_t8.txt | drawn #D3877F; replaced by G50 new palette (redraw pending)
+  - s34 | t?  ? (FULLSET-700, 2026-11-19) | gen mEZy3ekhJQ cut cpSkwCV0eP | dev/art/face-common/s34.v5.FULL.txt | drawn #D37269; replaced by G50 new palette (redraw pending)
+- **s37** Xuân ★GỐC #C982BE+#593A78 → #AC4D6F+#593A78 · 4 picture(s)
+  - s37 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen eIPyHbAdqL cut — | dev/art/rank8-t78/s37_t7.txt | drawn #C28AB9; replaced by G50 new palette (redraw pending)
+  - s37 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen YMlshEsWeC cut — | dev/art/rank8-t78/s37_t8.txt | drawn #C28AB9; replaced by G50 new palette (redraw pending)
+  - s37 | t?  ? (FULLSET-700, 2026-11-19) | gen gOmptElSXO cut WDgKUC2cXe | dev/art/face-common/s37.v5.FULL.txt | drawn #C982BE; replaced by G50 new palette (redraw pending)
+  - s37 | t?  ? (A21-RETOUCH-712, 2026-11-19) | gen O6E8sJQynm cut Lw8V5SlswO | dev/art/face-common/s37.v5.FULL.txt | drawn #C982BE; replaced by G50 new palette (redraw pending)
+- **s38** Hạ ★GỐC #D99F8C+#872555 → #E9937C+#872555 · 5 picture(s)
+  - s38 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen fHzGlyRCDY cut — | dev/art/rank8-t78/s38_t7.txt | drawn #D99F8C; replaced by G50 new palette (redraw pending)
+  - s38 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen lJtI2pqgv9 cut — | dev/art/rank8-t78/s38_t8.txt | drawn #D99F8C; replaced by G50 new palette (redraw pending)
+  - s38 | t?  ? (FULLSET-700, 2026-11-19) | gen w4aXvqs7EI cut — | dev/art/face-common/s38.v5.FULL.txt | drawn #D99F8C; replaced by G50 new palette (redraw pending)
+  - s38 | t?  ? (FULLSET-700, 2026-11-19) | gen 0eU1wnSTfW cut lJtDhmMgv9 | dev/art/face-common/s38.v5b.FULL.txt | drawn #D99F8C; replaced by G50 new palette (redraw pending)
+  - s38 | t?  ? (REDRAW-712, 2026-11-19) | gen p8yscIfehw cut MBJjc4LDCm | dev/art/face-common/s38.v5r2.FULL.txt | drawn #D99F8C; replaced by G50 new palette (redraw pending)
+- **s44** Thu ★GỐC #A6593F+#94B594 → #617437+#94B594 · 2 picture(s)
+  - s44 | t?  ? (NEWFACE-737, 2026-11-19) | gen WDgkI1rcXe cut 79foGbpJAL | dev/art/face-common/s44.v5.FULL.txt | drawn #A6593F; replaced by G50 new palette (redraw pending)
+  - s44 | t?  ? (QUYENRU-MOVE-F3, 2026-11-20) | gen kse0GTu16B cut DoOgxICpcl | dev/art/face-common/s44.qr.FULL.txt | drawn #A6593F; replaced by G50 new palette (redraw pending)
+- **s48** Xuân ★GỐC #DF9FA8+#70CCC1 → #ED9BA9+#70CCC1 · 3 picture(s)
+  - s48 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen UPvh6s7wny cut — | dev/art/rank8-t78/s48_t7.txt | drawn #DF9FA8; replaced by G50 new palette (redraw pending)
+  - s48 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen aFGA5hhfSh cut — | dev/art/rank8-t78/s48_t8.txt | drawn #DF9FA8; replaced by G50 new palette (redraw pending)
+  - s48 | t?  ? (NEWFACE-761, 2026-11-19) | gen YMlKqk5WeC cut jUoV0AQLD0 | dev/art/face-common/s48.v5.FULL.txt | drawn #DF9FA8; replaced by G50 new palette (redraw pending)
+- **s55** Xuân ★GỐC #D79BC4+#95B77B → #87314C+#95B77B · 3 picture(s)
+  - s55 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen Syhm2y0Ub8 cut — | dev/art/rank8-t78/s55_t7.txt | drawn #CEA1BF; replaced by G50 new palette (redraw pending)
+  - s55 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen KLpDylfkqp cut — | dev/art/rank8-t78/s55_t8.txt | drawn #CEA1BF; replaced by G50 new palette (redraw pending)
+  - s55 | t?  ? (NEWFACE-761, 2026-11-19) | gen Xm9UADGBfo cut WDgk4PIcXe | dev/art/face-common/s55.v5.FULL.txt | drawn #CEA1BF; replaced by G50 new palette (redraw pending)
+- **s56** Hạ ★GỐC #D6A585+#A991CA → #E4986A+#A991CA · 3 picture(s)
+  - s56 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen If3iKHntvE cut — | dev/art/rank8-t78/s56_t7.txt | drawn #D6A585; replaced by G50 new palette (redraw pending)
+  - s56 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen TdwUavZVNR cut — | dev/art/rank8-t78/s56_t8.txt | drawn #D6A585; replaced by G50 new palette (redraw pending)
+  - s56 | t?  ? (NEWFACE-761, 2026-11-19) | gen 3zKEOiVREY cut rgX0qMZxtc | dev/art/face-common/s56.v5.FULL.txt | drawn #D6A585; replaced by G50 new palette (redraw pending)
+- **s58** Thu ★GỐC #DC8570+#B0DDD0 → #6A7E40+#B7DBCA · 3 picture(s)
+  - s58 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen WDglmFkcXe cut — | dev/art/rank8-t78/s58_t7.txt | drawn #D28B79; replaced by G50 new palette (redraw pending)
+  - s58 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen xSBXNWqjfW cut — | dev/art/rank8-t78/s58_t8.txt | drawn #D28B79; replaced by G50 new palette (redraw pending)
+  - s58 | t?  ? (NEWFACE-761, 2026-11-19) | gen 9ZHvwpkNYZ cut yiutSarPW9 | dev/art/face-common/s58.v5.FULL.txt | drawn #D28B79; replaced by G50 new palette (redraw pending)
+- **s59** Hạ ★GỐC #EDA98C+#90BDF2 → #E6976E+#90BDF2 · 3 picture(s)
+  - s59 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen VX7wfL9MMU cut — | dev/art/rank8-t78/s59_t7.txt | drawn #DEAF9B; replaced by G50 new palette (redraw pending)
+  - s59 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen jUoB6dGLD0 cut — | dev/art/rank8-t78/s59_t8.txt | drawn #DEAF9B; replaced by G50 new palette (redraw pending)
+  - s59 | t?  ? (NEWFACE-761, 2026-11-19) | gen dt4S0zyXSL cut JNC8lvIOq4 | dev/art/face-common/s59.v5.FULL.txt | drawn #DEAF9B; replaced by G50 new palette (redraw pending)
+- **s60** Xuân ★GỐC #D9998C+#649AB8 → #68963D+#649AB8 · 3 picture(s)
+  - s60 | t7 Hoàng quý phi a18 (RANK8, 2026-11-20) | gen xSBXNBojfW cut — | dev/art/rank8-t78/s60_t7.txt | drawn #D9998C; replaced by G50 new palette (redraw pending)
+  - s60 | t8 Hoàng hậu a18 (RANK8, 2026-11-20) | gen fHzGLWXCDY cut — | dev/art/rank8-t78/s60_t8.txt | drawn #D9998C; replaced by G50 new palette (redraw pending)
+  - s60 | t?  ? (NEWFACE-761, 2026-11-19) | gen lJtpxtNgv9 cut lJtpjSYgv9 | dev/art/face-common/s60.v5.FULL.txt | drawn #D9998C; replaced by G50 new palette (redraw pending)
+- **s61** Hạ ★GỐC #D2906C+#EDDCC6 → #E6976E+#FFF2EF · 1 picture(s)
+  - s61 | t?  ? (NEWFACE-761, 2026-11-19) | gen gOme1k6SXO cut SyhdxtJUb8 | dev/art/face-common/s61.v5.FULL.txt | drawn #D2906C; replaced by G50 new palette (redraw pending)
+<!-- G50-L1645 END -->
+<!-- L1787 THU OLD → SKINS (owner L1787 verbatim: "Những cái bản cũ này nè, đưa hết về làm skin, không có bỏ cái nào hết đó" — overrides A45 for these) -->
+- s62 | thu t1 Đáp ứng a18 (prompt L1723) | fHzo0AZCDY | dev/handover/review-sheets/thu_t1t3_L1778.png | replaced by s62_t1_THU_fix_L1776 (square neck)
+- s62 | thu t2 Thường tại a18 (prompt L1723) | Syh1EQKUb8 | dev/handover/review-sheets/thu_t1t3_L1778.png | replaced by s62_t2_THU_fix_L1776
+- s62 | thu t3 Quý nhân a18 (prompt L1723) | 79fjFlBJAL | dev/handover/review-sheets/thu_t1t3_L1778.png | replaced by s62_t3_THU_fix_L1776

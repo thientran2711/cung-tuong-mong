@@ -1,0 +1,2677 @@
+{
+ "unit": "E-S1",
+ "runner": "session_01DgYSWpfx9EuQ7nBDWNiLL4",
+ "date": "2026-11-25",
+ "harness": {
+  "realtap": true,
+  "jsClicks": 0
+ },
+ "lives": [
+  {
+   "id": "E-S1-R1-lover-1-1915499756",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "lover",
+   "botHarness": "sens",
+   "kiep": 1,
+   "seed": 1915499756,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "b4b181f8 (final), earlier 93812531/69e41729/64d62d9b/d417d3bb",
+    "deadButtons": 1,
+    "stuck": 10
+   },
+   "live": "Build 6a87c26fe0f5 (main ee37ab5f), browser profile kept across resumes",
+   "end": "Hồng nhan bạc mệnh",
+   "type": "death",
+   "fate": "Lao phổi nguy kịch, không qua khỏi",
+   "death": true,
+   "age": 23,
+   "year": 6,
+   "rank": 1,
+   "buoi": 1119,
+   "steps": 60432,
+   "taps": 1980,
+   "exitPick": null,
+   "bugCounts": {
+    "game": 44,
+    "stuck": 10,
+    "dead": 1,
+    "freeze": 1
+   },
+   "valid": "VALID",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-lover-1-1915499756-moments.md",
+    "review/rerun-E-S1-E-S1-R1-lover-1-1915499756-review.md"
+   ],
+   "bugs": [
+    {
+     "type": "game",
+     "msg": "dialog queue holds 2 copies of «Tâm trạng · Tể tướng Triệu Uyên Minh» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 285
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on .dlg «Phụ tuyến · Tân quân lập uy · Chương 2 · Hồi 1/1»",
+     "n": 7,
+     "buoi": 403
+    },
+    {
+     "type": "stuck",
+     "msg": "no progress 15 min on .dlg «Phụ tuyến · Tân quân lập uy · Chương 2 · Hồi 1/1»",
+     "n": 1,
+     "buoi": 1150
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 1 ng»",
+     "n": 12,
+     "buoi": 1451
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped but the buổi does not turn with no dialog on screen (dialog queue Q=1: Tin trong cung buổi này)",
+     "n": 18,
+     "buoi": 1451
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 2 ng»",
+     "n": 1,
+     "buoi": 1516
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang buổi» tapped but the buổi does not turn with no dialog on screen (dialog queue Q=1: Có người đến)",
+     "n": 1,
+     "buoi": 1516
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 13 copies of «Tâm trạng · Thường tại Thôi Nghê Thường» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 1596
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 10 copies of «Tâm trạng · Thường tại Thôi Nghê Thường» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 1601
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 12 copies of «Tâm trạng · Thường tại Tăng Bích Dao» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 1618
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 9 copies of «Tâm trạng · Thường tại Tăng Bích Dao» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 1622
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 6 copies of «Tâm trạng · Phi Liễu Thanh Hoan» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 1647
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 3 copies of «Tâm trạng · Phi Liễu Thanh Hoan» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 1652
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 13 copies of «Tâm trạng · Thường tại Phùng Vân La» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 3654
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 10 copies of «Tâm trạng · Gia tần Thiệu Nhu Tắc» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 3663
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 7 copies of «Tâm trạng · Gia tần Thiệu Nhu Tắc» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 3668
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 3 copies of «Tâm trạng · Thường tại Phùng Vân La» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 3686
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 3 copies of «Tâm trạng · Đức quý phi Uông Tương Quân» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 3722
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Trường Xuân cung · Vĩnh Xuân hiên · Ở đây còn 3 ng»",
+     "n": 1,
+     "buoi": 4317
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 20 copies of «Tâm trạng · Gia tần Thiệu Nhu Tắc» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 4408
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 17 copies of «Tâm trạng · Gia tần Thiệu Nhu Tắc» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 4413
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 14 copies of «Tâm trạng · Gia tần Thiệu Nhu Tắc» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 4417
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 7 copies of «Tâm trạng · Đức quý phi Uông Tương Quân» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 4430
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 3 copies of «Tâm trạng · Quý nhân Tề Thải Vi» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 4467
+    },
+    {
+     "type": "stuck",
+     "msg": "no progress 15 min on .dlg «Tin báo»",
+     "n": 9,
+     "buoi": 5506
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on .mapsc «»",
+     "n": 4,
+     "buoi": 6545
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 34 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7211
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 35 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7218
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 32 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7224
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 29 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7229
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 26 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7234
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 23 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7239
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 20 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7245
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 16 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7251
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 13 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7256
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 10 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7261
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 7 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7267
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 4 copies of «Tâm trạng · Hoàng hậu Khương Diệu Hoa» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7272
+    },
+    {
+     "type": "dead",
+     "msg": "close button has no effect: .dlg «Tâm trạng · Hoàng hậu Khương Diệu Hoa» «Lui»",
+     "n": 1,
+     "buoi": 7277
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Diên Huy cung · Sùng Nghĩa trai · Ở đây còn 1 ngườ»",
+     "n": 3,
+     "buoi": 7550
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 8 copies of «Tâm trạng · Gia phi Thiệu Nhu Tắc» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7616
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 11 copies of «Tâm trạng · Tần Tề Thải Vi» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 7626
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Ngọc Thanh các · Ở đây còn 1 người.»",
+     "n": 3,
+     "buoi": 9784
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 9 copies of «Tâm trạng · Quý nhân Tống Dao Cầm» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 12502
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 3 copies of «Tâm trạng · Đáp ứng Tăng Bích Dao» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 12542
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 4 copies of «Tâm trạng · Đáp ứng Tăng Bích Dao» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 12549
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 5 copies of «Tâm trạng · Đáp ứng Tăng Bích Dao» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 12629
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 2 copies of «Tâm trạng · Đáp ứng Tăng Bích Dao» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": 12633
+    },
+    {
+     "type": "freeze",
+     "msg": "page froze: no harness step for 10 min (page.evaluate hung) at buổi 607",
+     "n": 1,
+     "buoi": "2026-11-25T16:38:55.905Z"
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Tin trong cung buổi này)",
+     "n": 26,
+     "buoi": 272
+    },
+    {
+     "type": "game",
+     "msg": "no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): .dlg «Tin báo» — lost: Để ta xemTốnkhôngĐượckhô / Để sau",
+     "n": 2,
+     "buoi": 477
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=5: Lịch tháng / Nhờ thái giám tìm thú nuôi / Tin chờ người sai đi / Tin báo / Tin trong cung buổi này)",
+     "n": 1,
+     "buoi": 1329
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Ngọc Thanh các · Ở đây còn 2 người.»",
+     "n": 1,
+     "buoi": 3605
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=12: Tin báo / Lịch tháng / Chương 5 · Lời thơ vượt tường cung / Chương 5 · Lời thơ vượt tường cung / Hôn sự / Chương 5 · Lời thơ vượt tường cung)",
+     "n": 1,
+     "buoi": 3605
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=2: Tin báo / Tin trong cung buổi này)",
+     "n": 1,
+     "buoi": 4873
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=2: Danh hiệu / Tin trong cung buổi này)",
+     "n": 1,
+     "buoi": 5022
+    }
+   ],
+   "flags": [
+    "kg82 skipped early (harness may have skipped the Tuyển chọn/Phúc tuyển board; ending years later by death/lãnh cung/forced custom → KEEP VALID per Foreman E ruling 26/11 08:43Z)"
+   ]
+  },
+  {
+   "id": "E-S1-R1-lover-4-3774992119",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "lover",
+   "botHarness": "sens",
+   "kiep": 4,
+   "seed": 3774992119,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "b4b181f8"
+   },
+   "live": "Build 0dc642a71578 → resumed at buổi 471 on Build 13f84c70f2a3",
+   "end": "Xuất cung",
+   "type": "end",
+   "fate": "Xuất cung về quê",
+   "death": false,
+   "age": 24,
+   "year": 5,
+   "rank": 0,
+   "buoi": 663,
+   "steps": 13510,
+   "taps": 1416,
+   "exitPick": null,
+   "bugCounts": {
+    "game": 5,
+    "stuck": 1,
+    "dead": 1
+   },
+   "valid": "VALID",
+   "validWhy": "game-imposed ending (Hoàng thượng băng hà, tân đế ân xá)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-lover-4-3774992119-moments.md",
+    "review/rerun-E-S1-E-S1-R1-lover-4-3774992119-review.md"
+   ],
+   "bugs": [
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Tin trong cung buổi này)",
+     "n": 28
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Trường Môn viện · Gió lùa qua song cửa mục. Ở đây »",
+     "n": 3
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=13: Chương 2 · Sơ thừa ân sủng / Chương 2 · Sơ thừa ân sủng / Chương 2 · Sơ thừa ân sủng / Đã biết về Phế phi Nghiêm Tuyết Nhạn / Lịch tháng / Chương 2 · Sơ thừa ân sủng)",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=6: Chương 3 · Học lễ nghi cung cấm / Tin báo / Lịch tháng / Chương 3 · Học lễ nghi cung cấm / Phùng Vân Khởi / Tin trong cung buổi này)",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=10: Tin báo / Phùng Vân Khởi / Lịch tháng / Chương 3 · Học lễ nghi cung cấm / Thu Đồng / Đã biết về Thục phi Trình Hải Lan)",
+     "n": 1
+    },
+    {
+     "type": "dead",
+     "msg": "close button has no effect: .dlg «Chương 4 · Danh hiệu Tài nữ» «Lui»",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=2: Lịch tháng / Tin trong cung buổi này)",
+     "n": 1
+    }
+   ],
+   "flags": [
+    "kg82 skipped early (harness may have skipped the Tuyển chọn/Phúc tuyển board; ending years later by death/lãnh cung/forced custom → KEEP VALID per Foreman E ruling 26/11 08:43Z)"
+   ]
+  },
+  {
+   "id": "E-S1-R1-cautious-1-3360402025",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "cautious",
+   "kiep": 1,
+   "seed": 3360402025,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "b4b181f8 → 496b6b66"
+   },
+   "live": "Build 4763d410aa0d (08e7d79f, KK29) then resumed",
+   "end": "Lãnh cung",
+   "type": "end",
+   "fate": "Phát điên trong lãnh cung",
+   "death": false,
+   "age": 25,
+   "year": 6,
+   "rank": 0,
+   "buoi": 866,
+   "steps": 20842,
+   "taps": 331,
+   "exitPick": null,
+   "bugCounts": {
+    "game": 1
+   },
+   "valid": "VALID",
+   "validWhy": "game-imposed ending (Phát điên trong lãnh cung)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-cautious-1-3360402025-moments.md",
+    "review/rerun-E-S1-E-S1-R1-cautious-1-3360402025-review.md"
+   ],
+   "bugs": [
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Tin trong cung buổi này)",
+     "n": 36
+    }
+   ],
+   "flags": [
+    "kg82 skipped early (harness may have skipped the Tuyển chọn/Phúc tuyển board; ending years later by death/lãnh cung/forced custom → KEEP VALID per Foreman E ruling 26/11 08:43Z)"
+   ]
+  },
+  {
+   "id": "E-S1-R1-greedy-1-372282412",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "greedy",
+   "botHarness": "bold",
+   "kiep": 1,
+   "seed": 372282412,
+   "dev": "fold",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "b4b181f8 → 496b6b66"
+   },
+   "live": "Build 13f84c70f2a3 (5e013076)",
+   "end": "Xuất gia",
+   "type": "death",
+   "fate": "Xuất gia",
+   "death": true,
+   "age": 19,
+   "year": 2,
+   "rank": 0,
+   "buoi": 207,
+   "steps": 1753,
+   "taps": 496,
+   "exitPick": {
+    "label": "Cắt tóc xin đi tuRất vữngTốnkhôngĐượcxuất gia, kiếp này dừng ở cửa chùaGợi ýxuất gia, kiếp",
+    "n": 3,
+    "only": true,
+    "at": 663,
+    "S": {
+     "dead": false,
+     "y": 2,
+     "t": 17,
+     "w": 0,
+     "b": 1,
+     "age": 19,
+     "rank": 0,
+     "name": "Mộ Dung Bích Dao"
+    }
+   },
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "exit was the only option (3 life-ending cards)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-greedy-1-372282412-moments.md",
+    "review/rerun-E-S1-E-S1-R1-greedy-1-372282412-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-lover-2-928007489",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "lover",
+   "botHarness": "sens",
+   "kiep": 2,
+   "seed": 928007489,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "496b6b66"
+   },
+   "live": "Build 13f84c70f2a3 (5e013076)",
+   "end": "Xuất gia",
+   "type": "death",
+   "fate": "Xuất gia",
+   "death": true,
+   "age": 20,
+   "year": 3,
+   "rank": 0,
+   "buoi": 266,
+   "steps": 9473,
+   "taps": 994,
+   "exitPick": {
+    "label": "Cắt tóc xin đi tuRất vữngTốnkhôngĐượcxuất gia, kiếp này dừng ở cửa chùaGợi ýxuất gia, kiếp",
+    "n": 3,
+    "only": true,
+    "at": 4372,
+    "S": {
+     "dead": false,
+     "y": 3,
+     "t": 22,
+     "w": 0,
+     "b": 1,
+     "age": 20,
+     "rank": 0,
+     "name": "Phú Sát Tư Dao"
+    }
+   },
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "exit was the only option (3 life-ending cards)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-lover-2-928007489-moments.md",
+    "review/rerun-E-S1-E-S1-R1-lover-2-928007489-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-skilled-1-795064746",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "skilled",
+   "botHarness": "sens",
+   "kiep": 1,
+   "seed": 795064746,
+   "dev": "fold",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "d417d3bb → b4b181f8 → 496b6b66 → 8dc395ba"
+   },
+   "live": "Build 79050fbf5464 → 13f84c70f2a3 (from buổi 1182)",
+   "end": "Hồng nhan bạc mệnh",
+   "type": "death",
+   "fate": "Lao phổi nguy kịch, không qua khỏi",
+   "death": true,
+   "age": 35,
+   "year": 18,
+   "rank": 0,
+   "buoi": 2813,
+   "steps": 37820,
+   "taps": 1221,
+   "exitPick": null,
+   "bugCounts": {
+    "game": 15,
+    "stuck": 6,
+    "harness": 1
+   },
+   "valid": "VALID",
+   "validWhy": "death (Lao phổi nguy kịch)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-skilled-1-795064746-moments.md",
+    "review/rerun-E-S1-E-S1-R1-skilled-1-795064746-review.md"
+   ],
+   "bugs": [
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Tin trong cung buổi này)",
+     "n": 76
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 4 ngườ»",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=7: Công · Nữ công: các lối / Cầm / Xem quan hệ của / Xem quan hệ của / Cầm: các lối / Lịch tháng)",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=2: Chương 1 · Sơ nhập cung môn / Tin trong cung buổi này)",
+     "n": 1
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Vĩnh Hòa cung · Hòa Chương hiên · Ở đây còn 1 ngườ»",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=7: Tin báo / Chương 2 · Sơ thừa ân sủng / Tin chờ người sai đi / Hoàng thượng / Hoàng thượng / Tin trong cung buổi này)",
+     "n": 1
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Cảnh Phúc cung · Thanh Thu trai · Ở đây còn 1 ngườ»",
+     "n": 3
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=6: Tin báo / Ngân Hạnh / Ngân Hạnh / Tin chờ người sai đi / Lịch tháng / Tin trong cung buổi này)",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): .dlg «Tin báo» — lost: Xem tinTốnkhôngĐượckhông / Để sauTốnkhôngĐượckhông",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): .dlg «Tin báo» — lost: Để ta xemTốnkhôngĐượckhô / Để sauTốnkhôngĐượckhông",
+     "n": 1
+    },
+    {
+     "type": "stuck",
+     "msg": "no progress 15 min on .dlg «Tin báo»",
+     "n": 1
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Trường Môn viện · Gió lùa qua song cửa mục. Ở đây »",
+     "n": 6
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=6: Chứng cứ về Hoàng hậu Khương Ngưng Hoa / Cầm / Tin báo / Kỳ / Lịch tháng / Tin trong cung buổi này)",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=6: Chứng cứ về Thường tại Triệu Tinh Diêu / Tin chờ người sai đi / Xét phẩm cuối tháng · Thường tại / Chứng cứ về Hoàng hậu Khương Ngưng Hoa / Tin báo / Tin trong cung buổi này)",
+     "n": 1
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on .mapsc «»",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=5: Tin báo / Xét phẩm cuối tháng · Thường tại / Xét phẩm cuối tháng · Thường tại / Lịch tháng / Tin trong cung buổi này)",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=5: Tin báo / Đã biết về Phế phi Tống Tiểu Điệp / Chứng cứ về Phế phi Tống Tiểu Điệp / Chứng cứ về Hiền thường tại Nhâm Mặc Lan / Tin trong cung buổi này)",
+     "n": 1
+    },
+    {
+     "type": "harness",
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Nhận»",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=6: Mục lục / Tin báo / Y thuật & điều hương / Công · Nữ công / Công · Nữ công / Tin trong cung buổi này)",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=4: Tin báo / Công · Nữ công / Đức / Tin trong cung buổi này)",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=5: Tin báo / Lịch tháng / Chứng cứ về Phế phi Tống Tiểu Điệp / Chứng cứ về Ý phi Trình Linh Vận / Tin trong cung buổi này)",
+     "n": 1
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=12: Kỳ / Tin báo / Tin chờ người sai đi / Lịch tháng / Đã biết về Phế phi Tống Tiểu Điệp / Công · Nữ công: các lối)",
+     "n": 1
+    }
+   ],
+   "flags": [
+    "kg82 skipped early (harness may have skipped the Tuyển chọn/Phúc tuyển board; ending years later by death/lãnh cung/forced custom → KEEP VALID per Foreman E ruling 26/11 08:43Z)"
+   ]
+  },
+  {
+   "id": "E-S1-R1-lazy-3-799284780",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "lazy",
+   "botHarness": "quiet",
+   "kiep": 3,
+   "seed": 799284780,
+   "dev": "fold",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "d2e03d80"
+   },
+   "live": "github.io sw Build ≥ c039fbea2394",
+   "end": "Xuất gia",
+   "type": "death",
+   "fate": "Xuất gia",
+   "death": true,
+   "age": 20,
+   "year": 3,
+   "rank": 0,
+   "buoi": 266,
+   "steps": 1033,
+   "taps": 753,
+   "exitPick": {
+    "label": "Cắt tóc xin đi tuRất vữngTốnkhôngĐượcxuất gia, kiếp này dừng ở cửa chùaGợi ýxuất gia, kiếp",
+    "n": 3,
+    "only": true,
+    "at": 1284,
+    "S": {
+     "dead": false,
+     "y": 3,
+     "t": 22,
+     "w": 0,
+     "b": 1,
+     "age": 20,
+     "rank": 0,
+     "name": "Trưởng Tôn Tú Uyển"
+    }
+   },
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "exit was the only option (3 life-ending cards)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-lazy-3-799284780-moments.md",
+    "review/rerun-E-S1-E-S1-R1-lazy-3-799284780-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-scholar-2-2284186077",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "scholar",
+   "botHarness": "sens",
+   "kiep": 2,
+   "seed": 2284186077,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "496b6b66 → 8dc395ba → 4d7a22c6 → d2e03d80"
+   },
+   "live": "Build 13f84c70f2a3 → c039fbea2394",
+   "end": "Lãnh cung",
+   "type": "end",
+   "fate": "Phát điên trong lãnh cung",
+   "death": false,
+   "age": 27,
+   "year": 10,
+   "rank": 0,
+   "buoi": 1327,
+   "steps": 38322,
+   "taps": 992,
+   "exitPick": null,
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "game-imposed ending (Phát điên trong lãnh cung)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-scholar-2-2284186077-moments.md",
+    "review/rerun-E-S1-E-S1-R1-scholar-2-2284186077-review.md"
+   ],
+   "bugs": [],
+   "flags": [
+    "kg82 skipped early (harness may have skipped the Tuyển chọn/Phúc tuyển board; ending years later by death/lãnh cung/forced custom → KEEP VALID per Foreman E ruling 26/11 08:43Z)"
+   ]
+  },
+  {
+   "id": "E-S1-R1-lazy-4-961860997",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "lazy",
+   "botHarness": "quiet",
+   "kiep": 4,
+   "seed": 961860997,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "d2e03d80"
+   },
+   "live": "github.io sw Build c039fbea2394+",
+   "end": "Xuất gia",
+   "type": "death",
+   "fate": "Xuất gia",
+   "death": true,
+   "age": 19,
+   "year": 2,
+   "rank": 0,
+   "buoi": 218,
+   "steps": 1953,
+   "taps": 601,
+   "exitPick": {
+    "label": "Cắt tóc xin đi tuRất vữngTốnkhôngĐượcxuất gia, kiếp này dừng ở cửa chùaGợi ýxuất gia, kiếp",
+    "n": 3,
+    "only": true,
+    "at": 1445,
+    "S": {
+     "dead": false,
+     "y": 2,
+     "t": 18,
+     "w": 0,
+     "b": 1,
+     "age": 19,
+     "rank": 0,
+     "name": "Triệu Thanh Từ"
+    }
+   },
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "exit was the only option (3 life-ending cards)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-lazy-4-961860997-moments.md",
+    "review/rerun-E-S1-E-S1-R1-lazy-4-961860997-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-skilled-2-286280747",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "skilled",
+   "botHarness": "sens",
+   "kiep": 2,
+   "seed": 286280747,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "8dc395ba → 4d7a22c6 → d2e03d80"
+   },
+   "live": "Build 13f84c70f2a3 → c039fbea2394",
+   "end": "Hồng nhan bạc mệnh",
+   "type": "death",
+   "fate": "Tuổi trời đã tận, trọng bệnh không qua khỏi, thọ 24 tuổi",
+   "death": true,
+   "age": 24,
+   "year": 7,
+   "rank": 0,
+   "buoi": 960,
+   "steps": 25953,
+   "taps": 2514,
+   "exitPick": null,
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "death (Tuổi trời đã tận)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-skilled-2-286280747-moments.md",
+    "review/rerun-E-S1-E-S1-R1-skilled-2-286280747-review.md"
+   ],
+   "bugs": [],
+   "flags": [
+    "kg82 skipped early (harness may have skipped the Tuyển chọn/Phúc tuyển board; ending years later by death/lãnh cung/forced custom → KEEP VALID per Foreman E ruling 26/11 08:43Z)"
+   ]
+  },
+  {
+   "id": "E-S1-R1-cautious-3-2928011435",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "cautious",
+   "botHarness": "cautious",
+   "kiep": 3,
+   "seed": 2928011435,
+   "dev": "fold",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "496b6b66 → 8dc395ba → 4d7a22c6 → d2e03d80 → 89f5b956"
+   },
+   "live": "Build 13f84c70f2a3 → c039fbea2394",
+   "end": "Lãnh cung",
+   "type": "end",
+   "fate": "Phát điên trong lãnh cung",
+   "death": false,
+   "age": 38,
+   "year": 19,
+   "rank": 0,
+   "buoi": 2822,
+   "steps": 33830,
+   "taps": 5921,
+   "exitPick": null,
+   "bugCounts": {
+    "crash": 1
+   },
+   "valid": "VALID",
+   "validWhy": "game-imposed ending (Phát điên trong lãnh cung); flag kg82 skipped early (ending 19 years later → keep valid)",
+   "flags": [
+    "kg82 skipped early (robot-audit: mg quit 1+) — KEEP VALID per Foreman E ruling 26/11 08:43Z"
+   ],
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-cautious-3-2928011435-moments.md",
+    "review/rerun-E-S1-E-S1-R1-cautious-3-2928011435-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-random-2-3215553126",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "random",
+   "botHarness": "rand",
+   "kiep": 2,
+   "seed": 3215553126,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "08a4ff8b"
+   },
+   "live": "github.io sw ≥ c039fbea2394 (GAME BUILD printed by the harness)",
+   "end": "Nữ phu tử",
+   "type": "death",
+   "fate": "Nữ phu tử",
+   "death": true,
+   "age": 20,
+   "year": 3,
+   "rank": 0,
+   "buoi": 283,
+   "steps": 4074,
+   "taps": 1845,
+   "exitPick": null,
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "FRESH rerun after the INVALID first run; no board skipped (Phúc tuyển «Để tài nghệ quyết định»), ending = all-exit Trả thẻ bài (only option)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-random-2-3215553126-moments.md",
+    "review/rerun-E-S1-E-S1-R1-random-2-3215553126-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-scholar-3-1844484030",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "scholar",
+   "botHarness": "sens",
+   "kiep": 3,
+   "seed": 1844484030,
+   "dev": "fold",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "2df8f5fa"
+   },
+   "live": "GAME BUILD b7dcbbd06e03 (github.io 7bf080fbc625)",
+   "end": "Ban hoa",
+   "type": "end",
+   "fate": "Bị ban hoa, xuất cung",
+   "death": false,
+   "age": 20,
+   "year": 1,
+   "rank": 0,
+   "buoi": 1,
+   "steps": 224,
+   "taps": 69,
+   "exitPick": null,
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "FRESH rerun; the debut board #kg82 «Dâng Cầm» was PLAYED (Sẵn sàng, 13 moves) → ban hoa at buổi 1 = the game's verdict",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-scholar-3-1844484030-moments.md",
+    "review/rerun-E-S1-E-S1-R1-scholar-3-1844484030-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-speed-2-1596011504",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "speed",
+   "botHarness": "bold",
+   "kiep": 2,
+   "seed": 1596011504,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "2df8f5fa"
+   },
+   "live": "GAME BUILD b7dcbbd06e03 (github.io 7bf080fbc625)",
+   "end": "Xuất gia",
+   "type": "death",
+   "fate": "Xuất gia",
+   "death": true,
+   "age": 19,
+   "year": 2,
+   "rank": 0,
+   "buoi": 219,
+   "steps": 2827,
+   "taps": 1486,
+   "exitPick": {
+    "label": "Cắt tóc xin đi tuRất vữngTốnkhôngĐượcxuất gia, kiếp này dừng ở cửa chùaGợi ýxuất gia, kiếp",
+    "n": 3,
+    "only": true,
+    "at": 1971,
+    "S": {
+     "dead": false,
+     "y": 2,
+     "t": 18,
+     "w": 0,
+     "b": 2,
+     "age": 19,
+     "rank": 0,
+     "name": "Tôn Mạn Ca"
+    }
+   },
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "FRESH rerun on 2df8f5fa; home road, no board; ending = all-exit Cha định hôn (only option)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-speed-2-1596011504-moments.md",
+    "review/rerun-E-S1-E-S1-R1-speed-2-1596011504-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-skilled-4-2405623629",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "skilled",
+   "botHarness": "sens",
+   "kiep": 4,
+   "seed": 2405623629,
+   "dev": "fold",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "2df8f5fa"
+   },
+   "live": "GAME BUILD b7dcbbd06e03",
+   "end": "Nữ phu tử",
+   "type": "death",
+   "fate": "Nữ phu tử",
+   "death": true,
+   "age": 20,
+   "year": 3,
+   "rank": 0,
+   "buoi": 278,
+   "steps": 1822,
+   "taps": 1462,
+   "exitPick": null,
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "no board skipped (Phúc tuyển «Để tài nghệ quyết định»); ending = all-exit Trả thẻ bài (only option)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-skilled-4-2405623629-moments.md",
+    "review/rerun-E-S1-E-S1-R1-skilled-4-2405623629-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-random-3-3676043525",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "random",
+   "botHarness": "rand",
+   "kiep": 3,
+   "seed": 3676043525,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "2df8f5fa"
+   },
+   "live": "GAME BUILD b7dcbbd06e03",
+   "end": "Xuất gia",
+   "type": "death",
+   "fate": "Xuất gia",
+   "death": true,
+   "age": 20,
+   "year": 3,
+   "rank": 0,
+   "buoi": 267,
+   "steps": 3703,
+   "taps": 1756,
+   "exitPick": {
+    "label": "Cắt tóc xin đi tuRất vữngTốnkhôngĐượcxuất gia, kiếp này dừng ở cửa chùaGợi ýxuất gia, kiếp",
+    "n": 3,
+    "only": true,
+    "at": 2566,
+    "S": {
+     "dead": false,
+     "y": 3,
+     "t": 22,
+     "w": 0,
+     "b": 2,
+     "age": 20,
+     "rank": 0,
+     "name": "Phùng Ngọc Hành"
+    }
+   },
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "exit was the only option (3 life-ending cards)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-random-3-3676043525-moments.md",
+    "review/rerun-E-S1-E-S1-R1-random-3-3676043525-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-skilled-3-2243047412",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "skilled",
+   "botHarness": "sens",
+   "kiep": 3,
+   "seed": 2243047412,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "2df8f5fa"
+   },
+   "live": "GAME BUILD b7dcbbd06e03",
+   "end": "Hồng nhan bạc mệnh",
+   "type": "death",
+   "fate": "Bà đỡ quỳ ngoài điện: ngươi khó sinh, chỉ giữ được một. Thái y đoán là hoàng tử. Hoàng thượng lặng đi hồi lâu rồi phán: “Giữ con.” Ngươi gắng sinh hạ hài nhi rồi nhắm mắt",
+   "death": true,
+   "age": 21,
+   "year": 4,
+   "rank": 0,
+   "buoi": 505,
+   "steps": 18019,
+   "taps": 2920,
+   "exitPick": null,
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "death in childbirth (Hồng nhan bạc mệnh), game-imposed",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-skilled-3-2243047412-moments.md",
+    "review/rerun-E-S1-E-S1-R1-skilled-3-2243047412-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-skilled-5-1945133230",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "skilled",
+   "botHarness": "sens",
+   "kiep": 5,
+   "seed": 1945133230,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "8ea10d7e"
+   },
+   "live": "GAME BUILD b7dcbbd06e03",
+   "end": "Ban hoa",
+   "type": "end",
+   "fate": "Bị ban hoa, xuất cung",
+   "death": false,
+   "age": 20,
+   "year": 1,
+   "rank": 0,
+   "buoi": 1,
+   "steps": 232,
+   "taps": 55,
+   "exitPick": null,
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "real pick «Cúi đầu chờ xét» at «Hoàng thượng» → Ban hoa at buổi 1 (not the unplayed-trial bug; no board)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-skilled-5-1945133230-moments.md",
+    "review/rerun-E-S1-E-S1-R1-skilled-5-1945133230-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-random-4-3513467308",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "random",
+   "botHarness": "rand",
+   "kiep": 4,
+   "seed": 3513467308,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "2df8f5fa"
+   },
+   "live": "GAME BUILD b7dcbbd06e03",
+   "end": "Hồng nhan bạc mệnh",
+   "type": "death",
+   "fate": "Tuổi trời đã tận, trọng bệnh không qua khỏi, thọ 21 tuổi",
+   "death": true,
+   "age": 21,
+   "year": 4,
+   "rank": 0,
+   "buoi": 423,
+   "steps": 7294,
+   "taps": 1608,
+   "exitPick": null,
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "death by illness at 21 (Hồng nhan bạc mệnh), game-imposed; debut board played (29 moves)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-random-4-3513467308-moments.md",
+    "review/rerun-E-S1-E-S1-R1-random-4-3513467308-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-cautious-5-752387021",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "cautious",
+   "botHarness": "cautious",
+   "kiep": 5,
+   "seed": 752387021,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "08a4ff8b"
+   },
+   "live": "GAME BUILD b7dcbbd06e03",
+   "end": "Hồng nhan bạc mệnh",
+   "type": "death",
+   "fate": "Lao phổi nguy kịch, không qua khỏi",
+   "death": true,
+   "age": 30,
+   "year": 13,
+   "rank": 0,
+   "buoi": 1763,
+   "steps": 45062,
+   "taps": 1826,
+   "exitPick": null,
+   "bugCounts": {},
+   "valid": "VALID",
+   "validWhy": "death by illness at 30 (Hồng nhan bạc mệnh), game-imposed; debut board played (Sẵn sàng first)",
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-cautious-5-752387021-moments.md",
+    "review/rerun-E-S1-E-S1-R1-cautious-5-752387021-review.md"
+   ],
+   "bugs": []
+  },
+  {
+   "id": "E-S1-R1-random-1-1077992375",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "random",
+   "botHarness": "rand",
+   "kiep": 1,
+   "seed": 1077992375,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "69e41729 → 8ea10d7e → 97e55a457",
+    "deadButtons": 17,
+    "stuck": 15
+   },
+   "live": "Build 1b5137935266 → pinned d3f360028603 (fix resume, pin=0) → LIVE fb660cb78eec (pin-server resume)",
+   "end": "Lãnh cung",
+   "type": "end",
+   "fate": "Tuổi xuân qua đi",
+   "death": false,
+   "age": 40,
+   "year": 21,
+   "rank": 0,
+   "buoi": 3248,
+   "steps": 120347,
+   "taps": 3376,
+   "exitPick": null,
+   "bugCounts": {
+    "freeze": 3,
+    "stuck": 8,
+    "game": 33,
+    "js": 1,
+    "harness": 2,
+    "crash": 1,
+    "dead": 2
+   },
+   "valid": "VALID",
+   "flags": [
+    "mixed build (fix resume)",
+    "mixed build (pin-server resume)",
+    "save-quota"
+   ],
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-random-1-1077992375-moments.md",
+    "review/rerun-E-S1-E-S1-R1-random-1-1077992375-review.md"
+   ],
+   "bugs": [
+    {
+     "type": "crash",
+     "msg": "tab crashed (Page crashed) at buổi 27",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "dead",
+     "msg": "close button has no effect: .dlg «Tâm trạng · Tần Phú Sát Uyển Thanh» «Lui»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "dead",
+     "msg": "close button has no effect: .dlg «Tâm trạng · Thường tại Thạch Tú Châu» «Lui»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "freeze",
+     "msg": "page froze: no harness step for 10 min (page.evaluate hung) at buổi 88",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "stuck",
+     "msg": "no progress 15 min on .dlg «Tin báo»",
+     "n": 15,
+     "buoi": null
+    },
+    {
+     "type": "js",
+     "msg": "page error: Cannot read properties of undefined (reading 'off')",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Chung Tú cung · Du Thanh trai · Ở đây còn 1 người.»",
+     "n": 15,
+     "buoi": null
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on .dlg «Danh hiệu»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 12 copies of «Tâm trạng · Quý nhân Độc Cô Hương Lăng» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 9 copies of «Tâm trạng · Quý nhân Độc Cô Hương Lăng» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 9 copies of «Tâm trạng · Quý nhân Giang Linh Vận» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 6 copies of «Tâm trạng · Quý nhân Giang Linh Vận» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 5 copies of «Tâm trạng · Ý tần Thôi Tĩnh Uyển» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» disabled with no dialog on screen (dialog queue Q=3: Tin chờ người sai đi / Tin chờ người sai đi / Tin trong cung buổi này)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on .mapsc «»",
+     "n": 3,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» disabled with no dialog on screen (dialog queue Q=12: Tin báo / Tin báo / Tin báo / Chương 3 · Học quy củ trong cung / Tin chờ người sai đi / Tin báo)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped but the buổi does not turn with no dialog on screen (dialog queue Q=1: Tin trong cung buổi này)",
+     "n": 4,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» disabled with no dialog on screen (dialog queue Q=11: Tin báo / Lịch tháng / Chương 3 · Học quy củ trong cung / Chương 3 · Học quy củ trong cung / Tin báo / Chương 3 · Học quy củ trong cung)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Chung Tú cung · Du Thanh trai · Ở đây còn 3 người.»",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog queue holds 2 copies of «Tâm trạng · Thường tại Tống Thư Dao» (each close pops one; looks like a dead ✕)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped but the buổi does not turn with no dialog on screen (dialog queue Q=2: Lịch tháng / Tin trong cung buổi này)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "freeze",
+     "msg": "page froze: no harness step for 10 min (page.evaluate hung) at buổi 328",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "freeze",
+     "msg": "page froze: no harness step for 10 min (page.evaluate hung) at buổi 353",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» disabled with no dialog on screen (dialog queue Q=11: Đã biết về Hoàng hậu Chân Tịnh Nghi / Chương 4 · Danh hiệu Tài nữ / Tin báo / Chương 4 · Danh hiệu Tài nữ / Lịch tháng / Tin báo)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Tin trong cung buổi này)",
+     "n": 34,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog scrolled to the end has no close / next button: .dlg «Hắt trà»",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» disabled with no dialog on screen (dialog queue Q=9: Chương 4 · Danh hiệu Tài nữ / Chương 4 · Danh hiệu Tài nữ / Chương 4 · Danh hiệu Tài nữ / Chương 4 · Danh hiệu Tài nữ / Lịch tháng / Chương 4 · Danh hiệu Tài nữ)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» disabled with no dialog on screen (dialog queue Q=4: Tin báo / Tin báo / Tin báo / Sai Phùng Thanh Trúc đi dò la)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» disabled with no dialog on screen (dialog queue Q=21: Hoàng tự trong cung / Xem quan hệ của / Tin báo / Tin báo / Chương 4 · Danh hiệu Tài nữ / Xem quan hệ của)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» disabled with no dialog on screen (dialog queue Q=15: Tin báo / Danh hiệu / Danh hiệu / Danh hiệu / Danh hiệu / Hoàng tự trong cung)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=2: Tin chờ người sai đi / Tin trong cung buổi này)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog scrolled to the end has no close / next button: .kmov «»",
+     "n": 8,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog scrolled to the end has no close / next button: .dlg «Sổ nguyệt sự»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog scrolled to the end has no close / next button: .dlg «Đeo «Dung nhan như ngọc»»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» disabled with no dialog on screen (dialog queue Q=14: Vũ / Chương 4 · Danh hiệu Tài nữ / Tin báo / Chương 4 · Danh hiệu Tài nữ / Chương 4 · Danh hiệu Tài nữ / Lịch tháng)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Diên Huy cung · Chiêu Nhân hiên · Ở đây còn 1 ngườ»",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=7: Lịch tháng / Chương 4 · Danh hiệu Tài nữ / Tin báo / Chương 4 · Danh hiệu Tài nữ / Chương 4 · Danh hiệu Tài nữ / Chương 4 · Danh hiệu Tài nữ)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=6: Chương 4 · Danh hiệu Tài nữ / Tin báo / Lịch tháng / Chương 4 · Danh hiệu Tài nữ / Chương 4 · Danh hiệu Tài nữ / Tin trong cung buổi này)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): .dlg «Tin báo» — lost: Để ta xemTốnkhôngĐượckhô / Để sauTốnkhôngĐượckhông",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Ngọc Thanh các · Ở đây còn 1 người.»",
+     "n": 3,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=11: Lịch tháng / Chương 5 · Lời thơ vượt tường cung / Chương 5 · Lời thơ vượt tường cung / Xét phẩm cuối tháng · Thường tại / Chương 5 · Lời thơ vượt tường cung / Tin chờ người sai đi)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=11: Hoàng tự trong cung / Chương 5 · Lời thơ vượt tường cung / Lịch tháng / Xét phẩm cuối tháng · Thường tại / Xét phẩm cuối tháng · Thường tại / Tin báo)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=14: Chương 5 · Lời thơ vượt tường cung / Xét phẩm cuối tháng · Thường tại / Lịch tháng / Xét phẩm cuối tháng · Thường tại / Tin báo / Xem quan hệ của)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "stuck",
+     "msg": "no-clock loop: 150 taps without a clock step on page «Chung Tú cung · Minh Hòa hiên · Ở đây còn 1 người.»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Có tin đang chờ · xo» disabled with no dialog on screen (dialog queue Q=14: Tin báo / Xét phẩm cuối tháng · Thường tại / Chương 5 · Lời thơ vượt tường cung / Lịch tháng / Chương 5 · Lời thơ vượt tường cung / Xét phẩm cuối tháng · Thường tại)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls (Biếu quà làm lành)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "NO-EXIT DIALOG .kmov «» (div.kmov.kcf.km-full): picker stalled 75 steps, no close / next → later visits unstuck at once by taps",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "picker stalled 75 steps / 60 s on .kmov «» without a real tap (area 75, deadEnd 1; last refused tap: zero «») → tapped «Ta biết rồi»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "QuotaExceededError: the game save no longer fits localStorage (j6 save() swallows it: every later save is lost)",
+     "n": 2205,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "SAVE STALE: the stored save stopped following the live game (QuotaExceededError)",
+     "n": 4,
+     "buoi": null
+    }
+   ]
+  },
+  {
+   "id": "E-S1-R1-speed-5-3753418049",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "speed",
+   "botHarness": "bold",
+   "kiep": 5,
+   "seed": 3753418049,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "97e55a457",
+    "deadButtons": 0,
+    "stuck": 0
+   },
+   "live": "Build fb660cb78eec (LIVE, pin=0), one continuous run",
+   "end": "Hồng nhan bạc mệnh",
+   "type": "death",
+   "fate": "Kiết lỵ nguy kịch, không qua khỏi",
+   "death": true,
+   "age": 23,
+   "year": 6,
+   "rank": 0,
+   "buoi": 832,
+   "steps": 12729,
+   "taps": 7016,
+   "exitPick": null,
+   "bugCounts": {
+    "js": 1,
+    "note": 4,
+    "game": 1
+   },
+   "valid": "VALID",
+   "flags": [
+    "mg-unplayed (debut kim 2/10)"
+   ],
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-speed-5-3753418049-moments.md",
+    "review/rerun-E-S1-E-S1-R1-speed-5-3753418049-review.md"
+   ],
+   "bugs": [
+    {
+     "type": "js",
+     "msg": "page error: c is not defined",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls (Biếu quà làm lành)",
+     "n": 7,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (126 items, every confirm disabled or greyed; card says «Thường Áo lụa thêu hoa nhỏ Y phục · mặc PHẨM Thường LOẠI Y phục · mặc HỢP ĐỀ Thanh nhã·Hương sắc·Xuân sắc ĐƯỢC mặc: Sắc +1 LAI LỊCH Nội vụ p») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (160 items, every confirm disabled or greyed; card says «Thường Áo lụa thêu hoa nhỏ Y phục · mặc PHẨM Thường LOẠI Y phục · mặc HỢP ĐỀ Thanh nhã·Hương sắc·Xuân sắc ĐƯỢC mặc: Sắc +1 LAI LỊCH Nội vụ p») on «Biếu quà làm lành» → ✕",
+     "n": 4,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (178 items, every confirm disabled or greyed; card says «Thường Áo lụa thêu hoa nhỏ Y phục · mặc PHẨM Thường LOẠI Y phục · mặc HỢP ĐỀ Thanh nhã·Hương sắc·Xuân sắc ĐƯỢC mặc: Sắc +1 LAI LỊCH Nội vụ p») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (240 items, every confirm disabled or greyed; card says «Thường Áo lụa thêu hoa nhỏ Y phục · mặc PHẨM Thường LOẠI Y phục · mặc HỢP ĐỀ Thanh nhã·Hương sắc·Xuân sắc ĐƯỢC mặc: Sắc +1 LAI LỊCH Nội vụ p») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    }
+   ]
+  },
+  {
+   "id": "E-S1-R1-speed-4-3292927650",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "speed",
+   "botHarness": "bold",
+   "kiep": 4,
+   "seed": 3292927650,
+   "dev": "fold",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "2df8f5fa → 8ea10d7e → 97e55a457",
+    "deadButtons": 0,
+    "stuck": 0
+   },
+   "live": "Build 5ab5b80e406e → LIVE fb660cb78eec (pin=0, pin-server resume)",
+   "end": "Lãnh cung",
+   "type": "end",
+   "fate": "Tuổi xuân qua đi",
+   "death": false,
+   "age": 40,
+   "year": 23,
+   "rank": 0,
+   "buoi": 3173,
+   "steps": 47566,
+   "taps": 10084,
+   "exitPick": null,
+   "bugCounts": {
+    "game": 5,
+    "harness": 1
+   },
+   "valid": "VALID",
+   "flags": [
+    "mixed build (pin-server resume)",
+    "save-quota"
+   ],
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-speed-4-3292927650-moments.md",
+    "review/rerun-E-S1-E-S1-R1-speed-4-3292927650-review.md"
+   ],
+   "bugs": [
+    {
+     "type": "harness",
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «kfxon j59sz»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls (Tặng quà)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls (Biếu quà làm lành)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "SAVE REWIND: the game went back to an older save (the buổi since its last good save are lost)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "QuotaExceededError: the game save no longer fits localStorage (j6 save() swallows it: every later save is lost)",
+     "n": 1959,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "SAVE STALE: the stored save stopped following the live game (QuotaExceededError)",
+     "n": 4,
+     "buoi": null
+    }
+   ]
+  },
+  {
+   "id": "E-S1-R1-speed-1-608519237",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "speed",
+   "botHarness": "bold",
+   "kiep": 1,
+   "seed": 608519237,
+   "dev": "fold",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "08a4ff8b → 8ea10d7e → 97e55a457 → f65d019b",
+    "deadButtons": 1,
+    "stuck": 0
+   },
+   "live": "Build 1b5137935266 → d3f360028603 (fix resume) → LIVE fb660cb78eec (pin=0) → pinned fb660cb78eec (pin repaired)",
+   "end": "Lãnh cung",
+   "type": "end",
+   "fate": "Tuổi xuân qua đi",
+   "death": false,
+   "age": 40,
+   "year": 23,
+   "rank": 0,
+   "buoi": 3162,
+   "steps": 66276,
+   "taps": 20388,
+   "exitPick": null,
+   "bugCounts": {
+    "crash": 1,
+    "harness": 6,
+    "note": 30,
+    "game": 6
+   },
+   "valid": "VALID",
+   "flags": [
+    "mixed build (fix resume)",
+    "mixed build (pin-server resume, pixi repaired at b978)",
+    "save-quota"
+   ],
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-speed-1-608519237-moments.md",
+    "review/rerun-E-S1-E-S1-R1-speed-1-608519237-review.md"
+   ],
+   "bugs": [
+    {
+     "type": "crash",
+     "msg": "tab crashed (Page crashed) at buổi 303",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «kemo kemo-ghen kemo-live kemo-m-flicker»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "NO-EXIT DIALOG .kmov «» (div.kmov.kcf.km-full): picker stalled 95 steps, no close / next → later visits unstuck at once by taps",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "picker stalled 95 steps / 61 s on .kmov «» without a real tap (area 95, deadEnd 1; last refused tap: gone «Ta biết rồi») → tapped «Ta biết rồi»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls (Biếu quà làm lành)",
+     "n": 157,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (210 items, every confirm disabled or greyed; card says «Thường Trâm ngọc bích Trâm cài · cài tóc PHẨM Thường LOẠI Trâm cài · cài tóc HỢP ĐỀ Thanh nhã·Hương sắc ĐƯỢC cài: Sắc +2 LAI LỊCH Tổ mẫu ban») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (234 items, every confirm disabled or greyed; card says «Thường Lụa Hàng Châu Vải vóc · may áo PHẨM Thường LOẠI Vải vóc · may áo HỢP ĐỀ Thanh nhã·Hương sắc·Xuân sắc ĐƯỢC may thành áo lụa Hàng Châu ») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (246 items, every confirm disabled or greyed; card says «Thường Váy sa xanh ngọc Y phục · mặc PHẨM Thường LOẠI Y phục · mặc HỢP ĐỀ Thanh nhã ĐƯỢC mặc: Sắc +2 LAI LỊCH Hoàng thượng ban, Tháng giêng,») on «Biếu quà làm lành» → ✕",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (264 items, every confirm disabled or greyed; card says «Thường Lụa Hàng Châu Vải vóc · may áo PHẨM Thường LOẠI Vải vóc · may áo HỢP ĐỀ Thanh nhã·Hương sắc·Xuân sắc ĐƯỢC may thành áo lụa Hàng Châu ») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (274 items, every confirm disabled or greyed; card says «Thường Lụa Hàng Châu Vải vóc · may áo PHẨM Thường LOẠI Vải vóc · may áo HỢP ĐỀ Thanh nhã·Hương sắc·Xuân sắc ĐƯỢC may thành áo lụa Hàng Châu ») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (278 items, every confirm disabled or greyed; card says «Thường Lụa Hàng Châu Vải vóc · may áo PHẨM Thường LOẠI Vải vóc · may áo HỢP ĐỀ Thanh nhã·Hương sắc·Xuân sắc ĐƯỢC may thành áo lụa Hàng Châu ») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (324 items, every confirm disabled or greyed; card says «Thường Váy sa xanh ngọc Y phục · mặc PHẨM Thường LOẠI Y phục · mặc HỢP ĐỀ Thanh nhã ĐƯỢC mặc: Sắc +2 LAI LỊCH Hoàng thượng ban, Tháng năm, n») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (338 items, every confirm disabled or greyed; card says «Thường Váy sa xanh ngọc Y phục · mặc PHẨM Thường LOẠI Y phục · mặc HỢP ĐỀ Thanh nhã ĐƯỢC mặc: Sắc +2 LAI LỊCH Hoàng thượng ban, Tháng năm, n») on «Biếu quà làm lành» → ✕",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (350 items, every confirm disabled or greyed; card says «Thường Váy sa xanh ngọc Y phục · mặc PHẨM Thường LOẠI Y phục · mặc HỢP ĐỀ Thanh nhã ĐƯỢC mặc: Sắc +2 LAI LỊCH Hoàng thượng ban, Tháng năm, n») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (356 items, every confirm disabled or greyed; card says «Tinh phẩm Nghiên mực Đoan Khê Lễ vật PHẨM Tinh phẩm LOẠI Lễ vật ĐƯỢC đem tặng: hợp ý LAI LỊCH Thưởng hội thi Nghiên mực Đoan Khê CẦN nàng ta») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (368 items, every confirm disabled or greyed; card says «Tinh phẩm Nghiên mực Đoan Khê Lễ vật PHẨM Tinh phẩm LOẠI Lễ vật ĐƯỢC đem tặng: hợp ý LAI LỊCH Thưởng hội thi Nghiên mực Đoan Khê CẦN nàng ta») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (394 items, every confirm disabled or greyed; card says «Tinh phẩm Nghiên mực Đoan Khê Lễ vật PHẨM Tinh phẩm LOẠI Lễ vật ĐƯỢC đem tặng: hợp ý LAI LỊCH Thưởng hội thi Nghiên mực Đoan Khê CẦN nàng ta») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (414 items, every confirm disabled or greyed; card says «Tinh phẩm Nghiên mực Đoan Khê Lễ vật PHẨM Tinh phẩm LOẠI Lễ vật ĐƯỢC đem tặng: hợp ý LAI LỊCH Thưởng hội thi Nghiên mực Đoan Khê CẦN nàng ta») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (426 items, every confirm disabled or greyed; card says «Tinh phẩm Nghiên mực Đoan Khê Lễ vật PHẨM Tinh phẩm LOẠI Lễ vật ĐƯỢC đem tặng: hợp ý LAI LỊCH Thưởng hội thi Nghiên mực Đoan Khê CẦN nàng ta») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (426 items, every confirm disabled or greyed; card says «Thường Váy sa xanh ngọc Y phục · mặc PHẨM Thường LOẠI Y phục · mặc HỢP ĐỀ Thanh nhã ĐƯỢC mặc: Sắc +2 LAI LỊCH Hoàng thượng ban, Tháng năm, n») on «Biếu quà làm lành» → ✕",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (444 items, every confirm disabled or greyed; card says «Tinh phẩm Nghiên mực Đoan Khê Lễ vật PHẨM Tinh phẩm LOẠI Lễ vật ĐƯỢC đem tặng: hợp ý LAI LỊCH Thưởng hội thi Nghiên mực Đoan Khê CẦN nàng ta») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (444 items, every confirm disabled or greyed; card says «Tinh phẩm Nghiên mực Đoan Khê Lễ vật PHẨM Tinh phẩm LOẠI Lễ vật ĐƯỢC đem tặng: hợp ý LAI LỊCH Thưởng hội thi Nghiên mực Đoan Khê TỐN không Đ») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (456 items, every confirm disabled or greyed; card says «Thường Váy sa xanh ngọc Y phục · mặc PHẨM Thường LOẠI Y phục · mặc HỢP ĐỀ Thanh nhã ĐƯỢC mặc: Sắc +2 LAI LỊCH Hoàng thượng ban, Tháng năm, n») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (470 items, every confirm disabled or greyed; card says «Thường Váy sa xanh ngọc Y phục · mặc PHẨM Thường LOẠI Y phục · mặc HỢP ĐỀ Thanh nhã ĐƯỢC mặc: Sắc +2 LAI LỊCH Hoàng thượng ban, Tháng năm, n») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (486 items, every confirm disabled or greyed; card says «Tinh phẩm Nghiên mực Đoan Khê Lễ vật PHẨM Tinh phẩm LOẠI Lễ vật ĐƯỢC đem tặng: hợp ý LAI LỊCH Thưởng hội thi Nghiên mực Đoan Khê TỐN không Đ») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (524 items, every confirm disabled or greyed; card says «Tinh phẩm Nhân sâm trăm năm Thuốc bổ PHẨM Tinh phẩm LOẠI Thuốc bổ ĐƯỢC dùng: Sức +25·an thai LAI LỊCH Thái hậu ban Nhân sâm trăm năm TỐN khô») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (522 items, every confirm disabled or greyed; card says «Tinh phẩm Nghiên mực Đoan Khê Lễ vật PHẨM Tinh phẩm LOẠI Lễ vật ĐƯỢC đem tặng: hợp ý LAI LỊCH Thưởng hội thi Nghiên mực Đoan Khê TỐN không Đ») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (538 items, every confirm disabled or greyed; card says «Tinh phẩm Nghiên mực Đoan Khê Lễ vật PHẨM Tinh phẩm LOẠI Lễ vật ĐƯỢC đem tặng: hợp ý LAI LỊCH Thưởng hội thi Nghiên mực Đoan Khê TỐN không Đ») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (540 items, every confirm disabled or greyed; card says «Tinh phẩm Nghiên mực Đoan Khê Lễ vật PHẨM Tinh phẩm LOẠI Lễ vật ĐƯỢC đem tặng: hợp ý LAI LỊCH Thưởng hội thi Nghiên mực Đoan Khê TỐN không Đ») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (558 items, every confirm disabled or greyed; card says «Tinh phẩm Nhân sâm trăm năm Thuốc bổ PHẨM Tinh phẩm LOẠI Thuốc bổ ĐƯỢC dùng: Sức +25·an thai LAI LỊCH Thái hậu ban Nhân sâm trăm năm TỐN khô») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «kemo kemo-ghen kemo-m-flicker»",
+     "n": 11,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (578 items, every confirm disabled or greyed; card says «Tinh phẩm Nhân sâm trăm năm Thuốc bổ PHẨM Tinh phẩm LOẠI Thuốc bổ ĐƯỢC dùng: Sức +25·an thai LAI LỊCH Thái hậu ban Nhân sâm trăm năm TỐN khô») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (596 items, every confirm disabled or greyed; card says «Tinh phẩm Nhân sâm trăm năm Thuốc bổ PHẨM Tinh phẩm LOẠI Thuốc bổ ĐƯỢC dùng: Sức +25·an thai LAI LỊCH Thái hậu ban Nhân sâm trăm năm TỐN khô») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (644 items, every confirm disabled or greyed; card says «Tinh phẩm Nhân sâm trăm năm Thuốc bổ PHẨM Tinh phẩm LOẠI Thuốc bổ ĐƯỢC dùng: Sức +25·an thai LAI LỊCH Thái hậu ban Nhân sâm trăm năm TỐN khô») on «Biếu quà làm lành» → ✕",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (668 items, every confirm disabled or greyed; card says «Tinh phẩm Nhân sâm trăm năm Thuốc bổ PHẨM Tinh phẩm LOẠI Thuốc bổ ĐƯỢC dùng: Sức +25·an thai LAI LỊCH Thái hậu ban Nhân sâm trăm năm TỐN khô») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (754 items, every confirm disabled or greyed; card says «Tinh phẩm Nhân sâm trăm năm Thuốc bổ PHẨM Tinh phẩm LOẠI Thuốc bổ ĐƯỢC dùng: Sức +25·an thai LAI LỊCH Thái hậu ban Nhân sâm trăm năm TỐN khô») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid «Biếu quà làm lành» re-opened 3× by «Đồ trong rươngTốnmón đồ −1 (rẻ nhất bán » with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
+     "n": 40,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "no way out: no button of the dialog can be reached (all below the screen / clipped, nothing scrolls): #kdaytc «» — lost: Ô lưu / Xem bản thân / Sắc49Tài98Tâm cơ32Đức10D / Bạc20Sức93/98",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Thường Son sáp Hộp son môi dùng khi điểm trang (tô»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «kemo kemo-act-ghen kemo-m-flicker»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls (Tặng quà)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "QuotaExceededError: the game save no longer fits localStorage (j6 save() swallows it: every later save is lost)",
+     "n": 1331,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "SAVE STALE: the stored save stopped following the live game (QuotaExceededError)",
+     "n": 2,
+     "buoi": null
+    }
+   ]
+  },
+  {
+   "id": "E-S1-R1-greedy-5-1522350896",
+   "origin": "thd",
+   "road": "thd_tho",
+   "round": "R1",
+   "bot": "greedy",
+   "botHarness": "bold",
+   "kiep": 5,
+   "seed": 1522350896,
+   "dev": "fold",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "89f5b956 → … → f65d019b",
+    "deadButtons": 1,
+    "stuck": 2
+   },
+   "live": "Build 5ab5b80e406e → LIVE 24beb1a4 → ca4a1689 → 166bd0a3 → 7be54246 (mixed ×3)",
+   "end": "Lãnh cung",
+   "type": "end",
+   "fate": "Tuổi xuân qua đi",
+   "death": false,
+   "age": 40,
+   "year": 23,
+   "rank": 0,
+   "buoi": 3154,
+   "steps": 87935,
+   "taps": 11799,
+   "exitPick": null,
+   "bugCounts": {
+    "note": 1,
+    "game": 11,
+    "crash": 1,
+    "dead": 1,
+    "stuck": 2,
+    "harness": 7
+   },
+   "valid": "VALID",
+   "flags": [
+    "mixed build (gift-picker fix resume)",
+    "mixed build (ui3 resume)",
+    "mixed build (kri-xl resume)",
+    "LIVE update 7be54246 at the end"
+   ],
+   "reviewFiles": [
+    "review/rerun-E-S1-E-S1-R1-greedy-5-1522350896-moments.md",
+    "review/rerun-E-S1-E-S1-R1-greedy-5-1522350896-review.md"
+   ],
+   "bugs": [
+    {
+     "type": "crash",
+     "msg": "tab crashed (Page crashed) at buổi 703",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls (Biếu quà làm lành)",
+     "n": 3,
+     "buoi": null
+    },
+    {
+     "type": "note",
+     "msg": "item pick grid: no item can be given now (932 items, every confirm disabled or greyed; card says «Thường Trâm hoa lụa Trâm cài · cài tóc PHẨM Thường LOẠI Trâm cài · cài tóc HỢP ĐỀ Thanh nhã·Hương sắc·Xuân sắc ĐƯỢC cài: Sắc +2 LAI LỊCH Nội») on «Biếu quà làm lành» → ✕",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
+     "n": 18,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid «» re-opened 3× by «Tiếp ▸» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "stuck",
+     "msg": "no progress 15 min on page «Dực Khôn cung · Hòa Sướng hiên · Ở đây còn 1 người»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "stuck",
+     "msg": "no progress 15 min on page «Dực Khôn cung · Hòa Sướng hiên · Ở đây còn 2 người»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid «» re-opened 3× by «Chọn lá này» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
+     "n": 8,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Lụa Hàng Châu Rất vững TỐN 2 khắc, lụa Hàng Châu 1»",
+     "n": 6,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «Túi hương long diên Rất vững TỐN 2 khắc, Túi hương»",
+     "n": 3,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "area tap would have landed on a button (it appeared under the point) — blocked: «!»",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "SAVE STALE: the stored save stopped following the live game (no setItem error seen)",
+     "n": 23,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Có người đến)",
+     "n": 14,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "NO-EXIT DIALOG .dlg «Tết Đoan ngọ · Thi đối câu ngày Đoan ngọ» (div.dlg.kpsc.kpanel): no close / next after scrolling to its end → later visits unstuck at once by taps",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog scrolled to the end has no close / next button: .dlg «Tết Đoan ngọ · Thi đối câu ngày Đoan ngọ»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Chờ tin» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Có người đến)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "NO-EXIT DIALOG .dlg «Phòng bị» (div.dlg.kpsc.kstage): no close / next after scrolling to its end → later visits unstuck at once by taps",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog scrolled to the end has no close / next button: .dlg «Phòng bị»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "picker stalled 11 steps / 8 s on .kmov «» without a real tap (area 12; last refused tap: gone «Ta biết rồi») → tapped «Ta biết rồi»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "NO-EXIT DIALOG .kmov «» (div.kmov.kcf.km-full): no close / next after scrolling to its end → later visits unstuck at once by taps",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog scrolled to the end has no close / next button: .kmov «»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "dead",
+     "msg": "close button has no effect: .dlg «Danh hiệu mới» «Để sau»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "softlock: «Sang ngày mới» tapped 3× in one buổi but the buổi does not turn (dialog queue Q=1: Nghe đồn)",
+     "n": 1,
+     "buoi": null
+    }
+   ]
+  }
+ ],
+ "parked": [
+  {
+   "id": "E-S1-R1-skilled-1-795064746",
+   "dev": "fold",
+   "status": "DONE (VALID, death age 35, buổi 2813) on LIVE 79050fbf5464→13f84c70f2a3: «Kính sự phòng báo tin» not seen again"
+  },
+  {
+   "id": "E-S1-R1-greedy-1-372282412",
+   "dev": "fold",
+   "status": "DONE (VALID, Xuất gia, only option) on Build 13f84c70f2a3: «Tắm gội chờ giá» not seen"
+  },
+  {
+   "id": "E-S1-R1-cautious-1-3360402025",
+   "dev": "ipad",
+   "status": "DONE (VALID, Lãnh cung) on LIVE 4763d410aa0d: «Tân quân lập uy Ch.2» no longer stuck"
+  },
+  {
+   "id": "E-S1-R1-speed-1-608519237 + E-S1-R1-speed-2-1596011504",
+   "dev": "fold+ipad",
+   "status": "STUCK-harness-gap: scene div.kscn-veil «Chạm để tiếp ▸» (Điện tuyển); wait F READY+PASS; ckpts kept"
+  }
+ ],
+ "invalid": [
+  {
+   "id": "E-S1-R1-speed-1-608519237",
+   "why": "Ban hoa at buổi 3: debut trial «Lễ ra mắt» not played (89f5b956 board gap, E-S6 erratum) → INVALID, rerun fresh on 08a4ff8b"
+  },
+  {
+   "id": "E-S1-R1-cautious-5-752387021",
+   "why": "same"
+  },
+  {
+   "id": "E-S1-R1-skilled-3-2243047412",
+   "why": "same"
+  },
+  {
+   "id": "E-S1-R1-random-2-3215553126 (first run, 89f5b956)",
+   "why": "«Nữ phu tử» at buổi 282 right after the Phúc tuyển board was skipped; INVALID by Foreman E ruling 26/11 08:43Z — replaced by the FRESH valid run above"
+  }
+ ],
+ "forES7": [
+  {
+   "id": "ES7-R8-speed-4-h",
+   "column": "E-S7",
+   "origin": "bd",
+   "road": "bd_hen",
+   "bot": "speed",
+   "botHarness": "bold",
+   "seed": 596336198,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "f65d019b"
+   },
+   "live": "Build 86170222adab → LIVE bf5366a06e45 (s 24beb1a4) mid-life (unstick reload)",
+   "end": "Lãnh cung",
+   "type": "end",
+   "fate": "Phát điên trong lãnh cung",
+   "death": false,
+   "age": 23,
+   "year": 5,
+   "rank": 0,
+   "buoi": 628,
+   "steps": 22160,
+   "taps": 15185,
+   "exitPick": null,
+   "bugCounts": {
+    "harness": 3,
+    "game": 5,
+    "dead": 1
+   },
+   "valid": "VALID",
+   "flags": [
+    "mg-unplayed (debut ve 0/10)",
+    "mixed build (LIVE update mid-life)"
+   ],
+   "reviewFiles": [
+    "review/rerun-E-S1-ES7-R8-speed-4-h-moments.md",
+    "review/rerun-E-S1-ES7-R8-speed-4-h-review.md"
+   ],
+   "bugs": [
+    {
+     "type": "game",
+     "msg": "SAVE REWIND: the game went back to an older save (the buổi since its last good save are lost)",
+     "n": 4,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
+     "n": 8,
+     "buoi": null
+    },
+    {
+     "type": "dead",
+     "msg": "close button has no effect: .dlg «Danh hiệu mới» «Để sau»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid «» re-opened 3× by «Chọn lá này» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
+     "n": 5,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "NO-EXIT DIALOG .dlg «Phòng bị» (div.dlg.kpsc.kstage): no close / next after scrolling to its end → later visits unstuck at once by taps",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog scrolled to the end has no close / next button: .dlg «Phòng bị»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "picker stalled 11 steps / 8 s on .kmov «» without a real tap (area 12; last refused tap: zero «Giấu, không báoTốnkhôngĐ») → tapped «Ta biết rồi»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "NO-EXIT DIALOG .kmov «» (div.kmov.kcf.km-full): no close / next after scrolling to its end → later visits unstuck at once by taps",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog scrolled to the end has no close / next button: .kmov «»",
+     "n": 1,
+     "buoi": null
+    }
+   ]
+  },
+  {
+   "id": "ES7-R8-speed-5-h",
+   "column": "E-S7",
+   "origin": "bd",
+   "road": "bd_hen",
+   "bot": "speed",
+   "botHarness": "bold",
+   "seed": 1191047549,
+   "dev": "ipad",
+   "harness": {
+    "kind": "realtap",
+    "realtap": true,
+    "jsClicks": 0,
+    "cap": null,
+    "sha": "f65d019b"
+   },
+   "live": "Build 86170222adab → LIVE bf5366a06e45 (s 24beb1a4) mid-life (unstick reload)",
+   "end": "Lãnh cung",
+   "type": "end",
+   "fate": "Phát điên trong lãnh cung",
+   "death": false,
+   "age": 26,
+   "year": 7,
+   "rank": 0,
+   "buoi": 939,
+   "steps": 27537,
+   "taps": 17912,
+   "exitPick": null,
+   "bugCounts": {
+    "game": 4,
+    "harness": 1,
+    "dead": 1
+   },
+   "valid": "VALID",
+   "flags": [
+    "mg-unplayed (debut ve 0/10 + kim 0/10)",
+    "mixed build (LIVE update mid-life)"
+   ],
+   "reviewFiles": [
+    "review/rerun-E-S1-ES7-R8-speed-5-h-moments.md",
+    "review/rerun-E-S1-ES7-R8-speed-5-h-review.md"
+   ],
+   "bugs": [
+    {
+     "type": "game",
+     "msg": "item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls ()",
+     "n": 3,
+     "buoi": null
+    },
+    {
+     "type": "dead",
+     "msg": "close button has no effect: .dlg «Danh hiệu mới» «Để sau»",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "item pick grid «» re-opened 3× by «Chọn lá này» with no gift given (every item locked / confirm never usable) — the robot stops opening it for 6 buổi",
+     "n": 2,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "SAVE REWIND: the game went back to an older save (the buổi since its last good save are lost)",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "harness",
+     "msg": "NO-EXIT DIALOG .dlg «Phòng bị» (div.dlg.kpsc.kipdlg): no close / next after scrolling to its end → later visits unstuck at once by taps",
+     "n": 1,
+     "buoi": null
+    },
+    {
+     "type": "game",
+     "msg": "dialog scrolled to the end has no close / next button: .dlg «Phòng bị»",
+     "n": 1,
+     "buoi": null
+    }
+   ]
+  }
+ ],
+ "finalHandover": {
+  "date": "2026-11-28",
+  "runner": "E-S1 (session_01DgYSWpfx9EuQ7nBDWNiLL4)",
+  "ownValid": 25,
+  "ownTotal": 27,
+  "forES7": [
+   "ES7-R8-speed-4-h",
+   "ES7-R8-speed-5-h"
+  ],
+  "notValidFBlocked": [
+   {
+    "row": "speed 2305435383",
+    "dev": "ipad 1180x820",
+    "origin": "thd",
+    "road": "thd_tho",
+    "botHarness": "bold (persona speed)",
+    "life": "E-S1-R1-speed-3-2305435383",
+    "reason": "debut board «ve» / «kim» left at 0–2 of 10 moves after 97 s, then «Quay lại» → Ban hoa (b1) or Điện tuyển/Trả thẻ bài → «Nữ phu tử» (b282) = ending follows the unplayed trial → INVALID by Foreman E rule",
+    "runs": [
+     "run1 2df8f5fa ipad, board 1 move → Ban hoa b1",
+     "run2 2df8f5fa unclear board → INVALID",
+     "run3 f65d019b?/97e55a457 LIVE fb660cb78eec: ve 2/10 → Ban hoa b1",
+     "run4 f65d019b, LIVE ef5d32d4ff1e (s 066d9af0+) pin=0: dan 1/10 + kim 2/10 raw 0.00 (97 s, 58 area taps) → Nữ phu tử age 20 y3 b282"
+    ]
+   },
+   {
+    "row": "random 3683447523",
+    "dev": "fold",
+    "origin": "thd",
+    "road": "thd_tho",
+    "botHarness": "rand (persona random)",
+    "life": "E-S1-R1-random-5-3683447523",
+    "reason": "same family: kim 2/10 (97 s) → Điện tuyển → Trả thẻ bài → «Nữ phu tử» b280 (97e55a457); ve 2/10 (97 s, 19 area taps) → Ban hoa b1 (f65d019b)",
+    "runs": [
+     "run1 8ea10d7e fold unclear board → INVALID",
+     "run2 97e55a457, LIVE fb660cb78eec pin=0: dan 0/10 + kim 2/10 raw 0.00 → Nữ phu tử age 20 y3 b280",
+     "run3 f65d019b, LIVE ef5d32d4ff1e pin=0: ve 2/10 raw 0.00 (97 s) → Ban hoa age 18 y1 b1"
+    ]
+   }
+  ],
+  "howToRerun": "Wait for F «HARNESS READY» for the kim/ve board-input fix (harness sha on review/robot-realtap, >= the one that plays ve/kim). In a fresh worktree of that sha: DELETE <out>/profile-<life> first, then (iPad) node dev/test/robot-rt.js https://thientran2711.github.io/cung-tuong-mong/ <out> dev=ipad origin=thd road=thd_tho bot=bold seed=2305435383 life=E-S1-R1-speed-3-2305435383 pin=0 ; (Fold) ... dev=fold origin=thd road=thd_tho bot=rand seed=3683447523 life=E-S1-R1-random-5-3683447523 pin=0 ; start detached (setsid nohup), keep one Monitor armed; the life is valid only if the debut boards «ve»/«kim» are really played (moves 10/10 or a real result) and the life then goes to a real end. Evidence of the failed runs: runner out dir invalid-trial-unplayed/* (logs, json, shots; not in git).",
+  "builds": [
+   "LIVE fb660cb78eec (97e55a457 era)",
+   "LIVE ef5d32d4ff1e (s 066d9af0+) with f65d019b",
+   "earlier 5ab5b80e406e etc."
+  ],
+  "alsoNote": "greedy 1522350896 (fold) is DONE (valid, 25th): Lãnh cung age 40 b3154; gift picker fixed on ui3/kri-xl; end card clean on LIVE s=7be54246."
+ }
+}

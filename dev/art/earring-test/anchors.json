@@ -1,0 +1,518 @@
+{
+ "_note": "EAR1 layered try-on. Coords = pixels in the 1024x2304 cut-out. place.z = layer slot: 'back' (under face: far earring), 'ear' (over face, under front hair: near earring), 'waist' (under hands). Head slots: pt = where the ornament meets the hair (shaft enters here), shaft = shaft angle in degrees (0 = straight down; -105 = shaft runs to picture-right slightly upward, +105 = to picture-left; the shaft runs INTO the hair along the head, never straight out), len = visible shaft length factor (rest is cropped), tilt = ornament tilt (dangles still hang down), size = perspective scale (far side smaller). Slots copied from where this person's approved rank pictures carry their flower/pin (upper side of the head above the temple; crown at the back of the knot). Layers from make_layers.py (SAM masks).",
+ "items": {
+  "earring": {
+   "file": "earring.png",
+   "gen": "gOmoB2gSXO",
+   "cut": "u5WGAppQLD",
+   "anchor": [
+    0.525,
+    0.0
+   ],
+   "h": 66
+  },
+  "ngoc_boi": {
+   "file": "ngoc_boi.png",
+   "gen": "lJtBXAGgv9",
+   "cut": "fHzZRM2CDY",
+   "anchor": [
+    0.511,
+    0.0
+   ],
+   "h": 300
+  },
+  "tui_huong": {
+   "file": "tui_huong.png",
+   "gen": "0eUsLE8TfW",
+   "cut": "Syh8oHaUb8",
+   "anchor": [
+    0.516,
+    0.0
+   ],
+   "h": 270
+  }
+ },
+ "head_items": {
+  "pin_dangle": {
+   "kind": "pin",
+   "sprite": "dangle",
+   "label": "Trâm ngọc trai rủ"
+  },
+  "pin_peony": {
+   "kind": "pin",
+   "sprite": "peony",
+   "label": "Trâm hoa mẫu đơn"
+  },
+  "pin_plum": {
+   "kind": "pin",
+   "sprite": "plum",
+   "label": "Trâm hoa mai"
+  },
+  "pin_butterfly": {
+   "kind": "pin",
+   "sprite": "butterfly",
+   "label": "Trâm bướm ngọc"
+  },
+  "pin_floralfork": {
+   "kind": "pin",
+   "sprite": "floralfork",
+   "label": "Thoa hoa (hai chân)"
+  },
+  "fl_peony": {
+   "kind": "flower",
+   "sprite": "flower_peony.png",
+   "label": "Hoa mẫu đơn"
+  },
+  "fl_plum": {
+   "kind": "flower",
+   "sprite": "flower_plum.png",
+   "label": "Hoa mai"
+  },
+  "fl_peach": {
+   "kind": "flower",
+   "sprite": "flower_peach.png",
+   "label": "Hoa đào"
+  },
+  "fl_lotus": {
+   "kind": "flower",
+   "sprite": "flower_lotus.png",
+   "label": "Hoa sen nhỏ"
+  },
+  "fl_jasmine": {
+   "kind": "flower",
+   "sprite": "flower_jasmine.png",
+   "label": "Hoa nhài"
+  },
+  "fl_orchid": {
+   "kind": "flower",
+   "sprite": "flower_orchid.png",
+   "label": "Hoa lan"
+  }
+ },
+ "figures": {
+  "c11": {
+   "cut": "Cqn9IfbEEy",
+   "group": "Sắc sảo",
+   "angle": "FF",
+   "sub": "Đôi hoa tai. Đã có sẵn một trâm vẽ bên trái → còn 2 chỗ cài.",
+   "place": [
+    {
+     "item": "earring",
+     "pt": [
+      427,
+      256
+     ],
+     "z": "ear"
+    },
+    {
+     "item": "earring",
+     "pt": [
+      598,
+      249
+     ],
+     "mirror": true,
+     "z": "ear"
+    },
+    {
+     "item": "ngoc_boi",
+     "pt": [
+      472,
+      776
+     ],
+     "z": "waist"
+    },
+    {
+     "item": "tui_huong",
+     "pt": [
+      430,
+      776
+     ],
+     "z": "waist"
+    }
+   ],
+   "slots": [
+    {
+     "name": "bên phải, trên thái dương",
+     "pt": [
+      590,
+      90
+     ],
+     "shaft": 105,
+     "len": 0.6,
+     "tilt": 12,
+     "size": 1.0
+    },
+    {
+     "name": "đỉnh búi, phía sau",
+     "pt": [
+      470,
+      62
+     ],
+     "shaft": -95,
+     "len": 0.5,
+     "tilt": -4,
+     "size": 0.8
+    }
+   ],
+   "head_view": [
+    330,
+    0,
+    370,
+    430
+   ],
+   "waist_view": [
+    280,
+    660,
+    440,
+    640
+   ],
+   "wrists": [
+    {
+     "pt": [
+      376,
+      706
+     ],
+     "rot": 24,
+     "w": 80,
+     "squash": 0.5
+    },
+    {
+     "pt": [
+      650,
+      833
+     ],
+     "rot": 90,
+     "w": 70,
+     "squash": 0.45
+    }
+   ],
+   "wrist_view": [
+    300,
+    560,
+    440,
+    360
+   ],
+   "neck": {
+    "cx": 530,
+    "top": 338,
+    "w": 135,
+    "h": 60,
+    "pk": 1.3
+   },
+   "ribbon": {
+    "p1": [
+     190,
+     790
+    ],
+    "p2": [
+     800,
+     790
+    ],
+    "ky": 1.2
+   }
+  },
+  "c09": {
+   "cut": "UPvIb4owny",
+   "group": "Tinh nghịch",
+   "angle": "3/4",
+   "sub": "Ảnh MỚI (sửa tay, chủ đã duyệt). Tai gần đeo đủ; tai xa nhỏ hơn, nằm DƯỚI lớp mặt. Vòng tay ở cổ tay trái (tay buông); tay cầm đèn chỉ lộ chút cổ tay sát mép tay áo. 3 chỗ cài.",
+   "place": [
+    {
+     "item": "earring",
+     "pt": [
+      399,
+      276
+     ],
+     "z": "ear"
+    },
+    {
+     "item": "earring",
+     "pt": [
+      585,
+      236
+     ],
+     "mirror": true,
+     "scale": 0.8,
+     "z": "back"
+    },
+    {
+     "item": "ngoc_boi",
+     "pt": [
+      480,
+      750
+     ],
+     "z": "waist"
+    },
+    {
+     "item": "tui_huong",
+     "pt": [
+      600,
+      748
+     ],
+     "z": "waist"
+    }
+   ],
+   "slots": [
+    {
+     "name": "bên trái (phía gần), trên thái dương",
+     "pt": [
+      384,
+      84
+     ],
+     "shaft": -105,
+     "len": 0.6,
+     "tilt": -12,
+     "size": 1.0
+    },
+    {
+     "name": "đỉnh búi, phía sau",
+     "pt": [
+      486,
+      66
+     ],
+     "shaft": 95,
+     "len": 0.5,
+     "tilt": 4,
+     "size": 0.78
+    },
+    {
+     "name": "bên phải (phía xa)",
+     "pt": [
+      568,
+      118
+     ],
+     "shaft": 105,
+     "len": 0.5,
+     "tilt": 14,
+     "size": 0.72
+    }
+   ],
+   "head_view": [
+    285,
+    0,
+    370,
+    430
+   ],
+   "waist_view": [
+    280,
+    610,
+    440,
+    640
+   ],
+   "gen": "w4atqqr7EI",
+   "retired_cut": "xSBWFuTjfW",
+   "wrists": [
+    {
+     "pt": [
+      269,
+      1079
+     ],
+     "rot": 36,
+     "w": 56,
+     "squash": 0.5
+    }
+   ],
+   "wrist_view": [
+    150,
+    960,
+    300,
+    260
+   ],
+   "neck": {
+    "cx": 520,
+    "top": 335,
+    "w": 130,
+    "h": 60,
+    "pk": 1.3
+   },
+   "ribbon": {
+    "p1": [
+     185,
+     905
+    ],
+    "p2": [
+     760,
+     790
+    ],
+    "ky": 1.05
+   }
+  },
+  "c22": {
+   "cut": "rgXY1yHxtc",
+   "group": "Đoan trang",
+   "angle": "FF",
+   "sub": "Hai tay che bụng: ngọc bội, túi hương nằm DƯỚI lớp tay. 3 chỗ cài.",
+   "place": [
+    {
+     "item": "earring",
+     "pt": [
+      443,
+      261
+     ],
+     "z": "ear"
+    },
+    {
+     "item": "earring",
+     "pt": [
+      608,
+      247
+     ],
+     "mirror": true,
+     "z": "ear"
+    },
+    {
+     "item": "ngoc_boi",
+     "pt": [
+      548,
+      880
+     ],
+     "z": "waist"
+    },
+    {
+     "item": "tui_huong",
+     "pt": [
+      622,
+      880
+     ],
+     "z": "waist"
+    }
+   ],
+   "slots": [
+    {
+     "name": "bên trái, trên thái dương",
+     "pt": [
+      422,
+      112
+     ],
+     "shaft": -105,
+     "len": 0.6,
+     "tilt": -12,
+     "size": 1.0
+    },
+    {
+     "name": "bên phải, trên thái dương",
+     "pt": [
+      594,
+      110
+     ],
+     "shaft": 105,
+     "len": 0.6,
+     "tilt": 12,
+     "size": 1.0
+    },
+    {
+     "name": "đỉnh búi, phía sau",
+     "pt": [
+      505,
+      62
+     ],
+     "shaft": -95,
+     "len": 0.5,
+     "tilt": -4,
+     "size": 0.78
+    }
+   ],
+   "head_view": [
+    335,
+    0,
+    350,
+    420
+   ],
+   "waist_view": [
+    340,
+    660,
+    440,
+    640
+   ],
+   "wrists": [
+    {
+     "pt": [
+      503,
+      850
+     ],
+     "rot": 95,
+     "w": 76,
+     "squash": 0.45,
+     "flip": true
+    },
+    {
+     "pt": [
+      662,
+      880
+     ],
+     "rot": 80,
+     "w": 72,
+     "squash": 0.45
+    }
+   ],
+   "wrist_view": [
+    400,
+    760,
+    360,
+    220
+   ],
+   "neck": {
+    "cx": 538,
+    "top": 336,
+    "w": 135,
+    "h": 60,
+    "pk": 1.3
+   },
+   "phibach": {
+    "x": 107,
+    "y": 335,
+    "w": 827,
+    "h": 1680,
+    "gen": "Lw8dko8swO",
+    "B": {
+     "file": "c22_phibach_B.webp",
+     "gen": "EbYAamsuuO",
+     "try1": "c22_phibach_B_try1.webp",
+     "try1_gen": "dt4JMSbXSL"
+    },
+    "ref": "c11 (lilac shawl painted in)",
+    "B2": {
+     "file": "c22_ribbon_B.webp",
+     "gen": "Lw8X69kswO"
+    }
+   },
+   "ribbon": {
+    "p1": [
+     230,
+     800
+    ],
+    "p2": [
+     810,
+     800
+    ],
+    "ky": 1.25
+   },
+   "ribbon_gen": "MBJUfm3DCm"
+  }
+ },
+ "compare": {
+  "rank_head": "rank_c09_t2_head.webp",
+  "rank_label": "c09 · Thường tại (ảnh đã duyệt, hoa VẼ SẴN)",
+  "fig": "c09",
+  "preset": {
+   "0": "fl_peony"
+  },
+  "fig_label": "c09 · đầu trơn + hoa mẫu đơn GHÉP LỚP (chỗ 1)",
+  "fig2": "c11",
+  "preset2": {
+   "0": "pin_plum"
+  },
+  "fig2_label": "c11 · trâm vẽ sẵn (trái) | trâm ghép lớp (phải)"
+ },
+ "_note_ear2": "EAR2: wrists = bangle placements {pt: centre, rot: long-axis angle (deg, perpendicular to the forearm), w: long axis px, squash: short/long (edge-on wrist ~0.4), flip: swap which arc is in front}; back arc under L:hands, front arc above, L:wcuffs over its end. neck = necklace box {cx, top, w, h} (sprite stretched to it), clipped to the neck-skin mask. phibach (c22 only) = sprite box {x,y,w,h}: back piece under the whole figure, swag under the hands, sides over the sleeves, long hair over the sides.",
+ "jewelry": {
+  "bangle": {
+   "gen": "bxMcu0g5Y2",
+   "cut": "tCRNogAmZJ"
+  },
+  "necklace": {
+   "gen": "Lw8dkBzswO",
+   "cut": "cpSLnHG0eP"
+  }
+ }
+}

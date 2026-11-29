@@ -1,0 +1,20 @@
+review/kc-coop-select-r1|2eb1ac5f|kc-coop-select|Khuê các chơi chung: chọn đúng người (E)
+review/person-minigame-acts-c-land|c45ba8cb|pm-c|Trò tài nghệ với người: phần C (E)
+review/kit-rankunit-rv2|d3f5ea2815f3fde5603969bc106c6bfca9b77e80|kit-rankunit|Chức vị người: một kiểu chữ; tên nơi chốn để thường
+review/quest-rows-rv|05e1cf15|quest-rows|Việc nhờ: bỏ chip; 2 nhãn Loại + Hạn trên tranh, các bước ghi thành dòng
+review/kit-act-grid-rv|d65e535b31d3af99d32c869509958c2faa595def|kit-act-grid|Thẻ hành động: một cỡ vuông mỗi máy, Tốn/Được bên cạnh (#24)
+review/main84-land-coop-week-stall|abcd23bf|coop-week-stall|Chơi chung: bớt kẹt tuần «Chờ hảo hữu…» (B)
+review/dialog-person-rv2|aae7b0f64|dialog-person|Hộp thoại: bỏ hẳn «ma ma»; một luật avatar; «(ta)»; chữ không bị ép cột
+review/bag-inline-2-rv2|c1f7733bd77e7a5fbd8f6e73d7afc0c9789ac41d|bag-inline-2|Chọn đồ/áo/quà/mạng che mặt mở tại chỗ (#21 #23)
+review/kit-ghichu-sections-rv2|cfde1cc4ff63488d1839e9138508e2615e0da871|kit-ghichu-sections|Ghi chú «!» theo từng mục; khung bật nằm trên hình cảm xúc
+review/main88-or20-j68q-ff|d11280f51e5d41f151c44933225ca043ba6322b5|or20-j68q|Biến cố triều: tháng 20 chạy đúng (E)
+review/main84-land-coop-guest-agent|f7e54803|coop-guest-agent|Chơi chung: hảo hữu vắng thì có người thay tay (B)
+review/tinh-net-word-rv|72b0bdb7|tinh-net-word|Thẻ người: một chữ «Tính nết» khắp nơi (#4)
+review/main85-land-cold-faction|5168e39668fb9086969a620f68e0c67f722ee94a|cold-faction|Phe lạnh nhạt: hậu cung có phe bị thất sủng (E)
+review/main84-land-mg11|465662b5|mg11|Mini-game: 11 trò chơi tay mới (B)
+review/chapter-card-3-rv|73808a61|chapter-card-3|Mệnh truyện: mọi tab nhỏ một tranh lớn ngang khung; sửa «NaN» (#26–#29)
+review/mg-intro-2-rv|18d1b014|mg-intro-2|Hội thi / trò tài nghệ: giới thiệu tranh trên cùng, đối thủ không bị cắt (#55)
+review/huong-cue-2-r2-rv|3be6edad|huong-cue-2|Điều hương: chỉ dẫn gọn theo luật chữ của mini-game
+review/ending-screens-rv|c073f8d4|ending-screens|Màn kết cục / kiếp này: một khung chung (#48 #50 #51)
+review/ending-screens-2-r1|da613d5a|ending-screens-2|Màn kết cục phần 2 + Sang buổi toàn màn (#52 #84)
+review/dialog-person-3-rv|b187ecdc|dialog-person-3|Hộp thoại: bỏ vòng tròn bên hình trái (#73)

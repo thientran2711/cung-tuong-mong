@@ -1,0 +1,453 @@
+{
+ "before": {
+  "title": "VIỆC",
+  "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+  "panel": {
+   "tag": "DIV",
+   "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+   "r": [
+    310,
+    123,
+    560,
+    574
+   ],
+   "sh": 572,
+   "ch": 572,
+   "ovY": "hidden",
+   "ov": "hidden",
+   "disp": "flex",
+   "fd": "column",
+   "h": "574px",
+   "minH": "574px",
+   "maxH": "574px",
+   "flex": "0 1 auto",
+   "pos": "relative"
+  },
+  "vars": {
+   "kpw": "min(560px,calc(100vw - 28px))",
+   "kph": "min(calc(100dvh - 32px),max(420px,calc(70*8.2px)),720px)"
+  },
+  "chain": [
+   {
+    "tag": "DIV",
+    "cls": "modal",
+    "r": [
+     0,
+     0,
+     1180,
+     820
+    ],
+    "sh": 820,
+    "ch": 820,
+    "ovY": "visible",
+    "ov": "visible",
+    "disp": "flex",
+    "fd": "row",
+    "h": "820px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "0 1 auto",
+    "pos": "fixed"
+   }
+  ],
+  "big": [
+   {
+    "tag": "DIV",
+    "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+    "r": [
+     310,
+     123,
+     560,
+     574
+    ],
+    "sh": 572,
+    "ch": 572,
+    "ovY": "hidden",
+    "ov": "hidden",
+    "disp": "flex",
+    "fd": "column",
+    "h": "574px",
+    "minH": "574px",
+    "maxH": "574px",
+    "flex": "0 1 auto",
+    "pos": "relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "body",
+    "r": [
+     311,
+     166,
+     558,
+     531
+    ],
+    "sh": 1146,
+    "ch": 531,
+    "ovY": "auto",
+    "ov": "hidden auto",
+    "disp": "grid",
+    "fd": "column",
+    "h": "530.5px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "1 1 auto",
+    "pos": "static"
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-wide ksart-cat kcat-nghi-ngoi kok",
+    "r": [
+     467,
+     176,
+     388,
+     190
+    ],
+    "sh": 187,
+    "ch": 184,
+    "ovY": "hidden",
+    "ov": "hidden",
+    "disp": "block",
+    "fd": "row",
+    "h": "190px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "0 1 auto",
+    "pos": "relative"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kitb",
+    "r": [
+     787,
+     267,
+     52,
+     52
+    ],
+    "sh": 57,
+    "ch": 52,
+    "ovY": "visible",
+    "ov": "visible",
+    "disp": "grid",
+    "fd": "row",
+    "h": "52px",
+    "minH": "auto",
+    "maxH": "none",
+    "flex": "0 1 auto",
+    "pos": "relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "opts kpopts k3rows",
+    "r": [
+     467,
+     585,
+     388,
+     716
+    ],
+    "sh": 716,
+    "ch": 716,
+    "ovY": "visible",
+    "ov": "visible",
+    "disp": "flex",
+    "fd": "column",
+    "h": "716px",
+    "minH": "max-content",
+    "maxH": "none",
+    "flex": "1 1 auto",
+    "pos": "relative"
+   }
+  ],
+  "opts": [
+   {
+    "t": "Tự tay hầu thuốc suốt đêm TỐN Sức 8 ĐƯỢC Thái hậu ",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     585,
+     388,
+     173
+    ],
+    "hit": true,
+    "at": "SPAN.krel krel-them"
+   },
+   {
+    "t": "Mua thuốc quý dâng thái y TỐN Bạc 80 ĐƯỢC Thái hậu",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     766,
+     388,
+     173
+    ],
+    "hit": false,
+    "at": "DIV.modal"
+   },
+   {
+    "t": "Để Đáp ứng Chu Tú Châu hầu, ta ở bếp sắc thuốc TỐN",
+    "cls": "opt ka kart kopt kopav",
+    "r": [
+     467,
+     947,
+     388,
+     173
+    ],
+    "hit": false,
+    "at": "DIV.modal"
+   },
+   {
+    "t": "Mua thuốc quý dâng thái y, không dùng bạc TỐN Sức ",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     1128,
+     388,
+     173
+    ],
+    "hit": false,
+    "at": "DIV.modal"
+   }
+  ],
+  "vh": 820,
+  "vw": 1180,
+  "dvh": 820
+ },
+ "afterWheel": {
+  "title": "VIỆC",
+  "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+  "panel": {
+   "tag": "DIV",
+   "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+   "r": [
+    310,
+    123,
+    560,
+    574
+   ],
+   "sh": 572,
+   "ch": 572,
+   "ovY": "hidden",
+   "ov": "hidden",
+   "disp": "flex",
+   "fd": "column",
+   "h": "574px",
+   "minH": "574px",
+   "maxH": "574px",
+   "flex": "0 1 auto",
+   "pos": "relative"
+  },
+  "vars": {
+   "kpw": "min(560px,calc(100vw - 28px))",
+   "kph": "min(calc(100dvh - 32px),max(420px,calc(70*8.2px)),720px)"
+  },
+  "chain": [
+   {
+    "tag": "DIV",
+    "cls": "modal",
+    "r": [
+     0,
+     0,
+     1180,
+     820
+    ],
+    "sh": 820,
+    "ch": 820,
+    "ovY": "visible",
+    "ov": "visible",
+    "disp": "flex",
+    "fd": "row",
+    "h": "820px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "0 1 auto",
+    "pos": "fixed"
+   }
+  ],
+  "big": [
+   {
+    "tag": "DIV",
+    "cls": "dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall",
+    "r": [
+     310,
+     123,
+     560,
+     574
+    ],
+    "sh": 572,
+    "ch": 572,
+    "ovY": "hidden",
+    "ov": "hidden",
+    "disp": "flex",
+    "fd": "column",
+    "h": "574px",
+    "minH": "574px",
+    "maxH": "574px",
+    "flex": "0 1 auto",
+    "pos": "relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "body",
+    "r": [
+     311,
+     166,
+     558,
+     531
+    ],
+    "sh": 1146,
+    "ch": 531,
+    "ovY": "auto",
+    "ov": "hidden auto",
+    "disp": "grid",
+    "fd": "column",
+    "h": "530.5px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "1 1 auto",
+    "pos": "static"
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-wide ksart-cat kcat-nghi-ngoi kok",
+    "r": [
+     467,
+     -439,
+     388,
+     190
+    ],
+    "sh": 187,
+    "ch": 184,
+    "ovY": "hidden",
+    "ov": "hidden",
+    "disp": "block",
+    "fd": "row",
+    "h": "190px",
+    "minH": "0px",
+    "maxH": "none",
+    "flex": "0 1 auto",
+    "pos": "relative"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kitb",
+    "r": [
+     787,
+     -348,
+     52,
+     52
+    ],
+    "sh": 57,
+    "ch": 52,
+    "ovY": "visible",
+    "ov": "visible",
+    "disp": "grid",
+    "fd": "row",
+    "h": "52px",
+    "minH": "auto",
+    "maxH": "none",
+    "flex": "0 1 auto",
+    "pos": "relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "opts kpopts k3rows",
+    "r": [
+     467,
+     -30,
+     388,
+     716
+    ],
+    "sh": 716,
+    "ch": 716,
+    "ovY": "visible",
+    "ov": "visible",
+    "disp": "flex",
+    "fd": "column",
+    "h": "716px",
+    "minH": "max-content",
+    "maxH": "none",
+    "flex": "1 1 auto",
+    "pos": "relative"
+   }
+  ],
+  "opts": [
+   {
+    "t": "Tự tay hầu thuốc suốt đêm TỐN Sức 8 ĐƯỢC Thái hậu ",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     -30,
+     388,
+     173
+    ],
+    "hit": false,
+    "at": "DIV.modal"
+   },
+   {
+    "t": "Mua thuốc quý dâng thái y TỐN Bạc 80 ĐƯỢC Thái hậu",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     151,
+     388,
+     173
+    ],
+    "hit": true,
+    "at": "SPAN.krel krel-them"
+   },
+   {
+    "t": "Để Đáp ứng Chu Tú Châu hầu, ta ở bếp sắc thuốc TỐN",
+    "cls": "opt ka kart kopt kopav",
+    "r": [
+     467,
+     332,
+     388,
+     173
+    ],
+    "hit": true,
+    "at": "SPAN.krv"
+   },
+   {
+    "t": "Mua thuốc quý dâng thái y, không dùng bạc TỐN Sức ",
+    "cls": "opt ka kart kopt",
+    "r": [
+     467,
+     513,
+     388,
+     173
+    ],
+    "hit": true,
+    "at": "SPAN.krel krel-them"
+   }
+  ],
+  "vh": 820,
+  "vw": 1180,
+  "dvh": 820
+ },
+ "scrollers": [
+  {
+   "cls": "body",
+   "st": 615,
+   "sh": 1146,
+   "ch": 531,
+   "ov": "auto"
+  },
+  {
+   "cls": "ksart ksart-wide ksart-cat kcat-nghi-ngoi kok",
+   "st": 0,
+   "sh": 187,
+   "ch": 184,
+   "ov": "hidden"
+  },
+  {
+   "cls": "kitb",
+   "st": 0,
+   "sh": 57,
+   "ch": 52,
+   "ov": "visible"
+  }
+ ],
+ "docScroll": [
+  0,
+  820
+ ]
+}
