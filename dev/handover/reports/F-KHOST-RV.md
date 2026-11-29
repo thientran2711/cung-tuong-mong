@@ -80,3 +80,6 @@ Shots (scratch only, not in git): phat / save / tin at 452x1158h, 412x1058h, 755
   · «Nghỉ ngơi» OK (stuck state not reproducible) · «Học» (maid life) OK 2/2 (LIVE same) · «Dò la tin tức» not reached by my script.
 - Verdict stays FAIL against the full brief (every option reachable on the cover) until Foreman F rules the touch-scroll family out to f-khost2;
   then a SCOPED PASS after quickcheck (running) + kit-std-scan.
+- quickcheck (bash dev/tools/quickcheck.sh on ef7256ed, 14:50–15:05Z): build OK (index.html rebuilt = only the build line differs), then cut by my
+  900 s timeout inside coregates 90-button-crawl.sh — NOT a result; re-run with no outer timeout on the next sha. kit-std-scan not run (time).
+- FINAL 15:06Z: FAIL ef7256ed (full brief). No review/f-khost-rv made (PASS only).
