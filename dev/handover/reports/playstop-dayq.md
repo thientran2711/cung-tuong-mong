@@ -121,3 +121,11 @@ Side finding (not this order, for D / MAIN): d-ps-oan-sweep C1 «covKill on her 
 | d-ps-oan-sweep ALL cards, iPad | **0 hidden-queue / 0 NEXT DISABLED / 0 STUCK**; only FAIL = C1 (below) |
 | d-ps-maid 3 seeds × 6 buổi, Fold + iPad | **0 hidden-queue, 0 covered-dialog, 0 stuck-catcher**; every held card shown after its layer (flip scene, dawn book, #ov ✕, new-day scene). Left: 5 «covered-button» in the robot's stage phase (a reward scene #kmrew / new-day beat .kne on top while it taps a servant plaque; one «!» chip over an option that is already off) = robot taps under a scene, not this family |
 | C1 covKill at Sức 3 | FAIL on branch AND on LIVE b6d0d649 → existing bug, out of this order; handed to MAIN |
+
+### PLAYSTOP-DAYQ-2 r2 (MAIN 195 01:17Z) — oan C1 + empnight on the landing unit review/lr6-oan 3034a2a0 (G2 d0478677)
+- C1 «covKill at Sức 3» = COVERED by the D-PS-oan fix (jcover covKill + kietSave guard, review/d-ps-oan-rv 29b8b570): PASS Fold + iPad on
+  d-ps-oan-rv and on lr6-oan («Sắp kiệt sức» card, alive at Sức 1); FAIL on LIVE b6d0d649 / unit G (no fix there).
+- empnight on lr6-oan: «card never came on screen, Chờ tin dead» 6/6 with the old sweep. Trace: showModal holds the card under jdlgs
+  (`DLGS.playing` true) — a side-line DIALOGUE scene (.kscn, KIT §95, emperor + her, line box «Chạm để tiếp ▸», shot looked at) is ON SCREEN;
+  jdayq's dqActEl does not list it but jdlgs holds the card itself, and the scene is tappable → HARNESS GAP again. The sweep now taps the
+  dialogue box through (dlgScene) → empnight ALL PASS Fold + iPad on lr6-oan (78 line taps); d-ps-maid gets the same layer.
