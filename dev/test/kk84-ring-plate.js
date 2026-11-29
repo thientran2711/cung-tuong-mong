@@ -15,7 +15,9 @@ for(const SZ of SZS.split(',')){const [W,H]=SZ.split('x').map(Number);
   await new Promise(r=>{let n=0;const t=()=>{if((S&&S.origin)||++n>150)r();else setTimeout(t,100)};t()});Q.length=0;const md=document.getElementById('modal');if(md)md.hidden=true;document.querySelectorAll('#klife').forEach(e=>e.remove());
   window.kitKnown=()=>true;for(const v of rivals){try{S.met[v.id]=1}catch(e){}}const q=rivals.find(v=>v.queen)||rivals[0];q.dh=Object.assign(q.dh||{},{nights:{n:5,i:1,at:[1,2]}});q.titleWorn='dh-nights';
   try{render()}catch(e){}document.querySelector('#tabs button[data-tab=court]').click();await new Promise(r=>setTimeout(r,600));const sb=[...document.querySelectorAll('.ksub button')].find(e=>/Phi tần/.test(e.textContent));if(sb)sb.click();await new Promise(r=>setTimeout(r,1200))});
- const opened=await p.evaluate(async()=>{const b=document.querySelector('[data-kring-pg]');if(!b)return 'no ring button';b.click();for(let i=0;i<40&&!(kitRing.cur&&kitRing.cur.L);i++)await new Promise(r=>setTimeout(r,200));return kitRing.cur?'ok':'no ring'});
+ const opened=await p.evaluate(async()=>{const b=document.querySelector('[data-kring-pg]');if(b)b.click();else{/* KK85 (owner 29/11 ~17:50Z): Phi tần is the kit LIST again (no strip ring button) → open the SAME person ring of the Phi tần list items directly (picker mode, the queen in front) */
+   let it=null;const g0=pager;pager=window.pager=function(k,items){if(k==='rv')it=items;return g0.apply(this,arguments)};try{render()}catch(e){}pager=window.pager=g0;if(!it)return 'no Phi tần list';
+   const at=Math.max(0,it.findIndex(t=>{const q=t.p&&(t.p.ref||t.p);return q&&q.queen}));kitRing.open({people:it.map(t=>t.p),at,title:'Phi tần',acts:()=>[{id:'see',n:'Xem',word:'',ton:''}],onPick:()=>{}})}for(let i=0;i<40&&!(kitRing.cur&&kitRing.cur.L);i++)await new Promise(r=>setTimeout(r,200));return kitRing.cur?'ok':'no ring'});
  if(opened!=='ok'){console.log(SZ,opened);bad++;await ctx.close();continue}
  await sleep(2500);
  for(const st of ['ring','focus']){
