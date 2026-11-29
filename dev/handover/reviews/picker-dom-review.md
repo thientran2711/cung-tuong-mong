@@ -182,3 +182,49 @@ Shots / probes: reviewer scratch /home/user/wt/rv6-out (sh/, pss-br.json), tools
 ## r7 PRE-READ (rv NaYpAhzs, 28/11 ~11:10Z; not a verdict — worker r7 NZzwWSLs rolled, r7b not opened yet, no SSK)
 review/picker-dom 1cc1ef22 (code 8365bddd): merged LIVE 22afefb4. LIVE is now **aecbc267** → trial merge 1cc1ef22 + aecbc267 conflicts ONLY in index.html / sw.js (rebuild). Code read: R6 item 1 cue rule = LIVE §56.34 kscFoot (kipCueLift gone) ✓; R6 item 2 = `isolation:isolate` on every non-sticky part of the pick box (.kipw children except .kipgo/.kippg, other .opts.kiphas children except .kscue) so chips/badges cannot paint over the sticky confirm/pager — family-wide, right approach ✓ (verify with my badge probe /home/user/wt/rv6-tools/badge2.js on the merged sha); new K-PICK-TOP kipLift (person column scrolls up by the shortfall, re-read 120/400/1000/2000 ms) — check no visible jump / scroll fight on Fold + iPad «Cài đồ»; KIT.md + KIT_REQUESTS rows need KK sign-off. Open per worker: kit-pick-go 1 SKIP per run (R6 item 3), coop, videos, SSK.
 r7b CHECKLIST: FF of current LIVE; pick-short-scan (own run) 38/38; own shots Dâng quà chest 5/30 p1+p2 (/home/user/wt/rv6-tools/shot.js <root> <tag>) + badge2.js = no chip over «Dâng»; «Cài đồ» person column Fold+iPad (kipLift); kit-pick-go 10/10 no SKIP; read the worker's picker-dom.js / ring / kit-std / quickcheck / coop numbers vs LIVE; KIT OK from the current kit keeper on the final sha.
+
+# ROUND r7b — review of 4751fff6 (code b6bf9b91) → 9a998175 (-l2, + LIVE 6e12f22e) → LAND sha **2cece69e** — verdict: PASS
+Reviewer session_01964izCV9AozA9BcDFaCR5t (BIG rv, opus; START_CTX ~3 % own estimate), for Foreman D (c3 01964izCYECm → c4 01964izEuYfY → c5 01964izBykqU). Worker PICKER-DOM r7b session_01964izDkvUdYYDS6SEywY8e.
+PRIORITY #1 CHECK: OD picker-dom rounds R1–R6 + r7 pre-read (this file) | main LIVE b6d0d649 → 6e12f22e → **dfb37c08** (kk81-kriring in LIVE: jkring-item KRI_MH / kriLive) | review/picker-dom 4751fff6 · review/picker-dom-l2 9a998175 · review/f-giftpick-rv2 b9ca3d13 (same kip* family, F) | claims PICKER-DOM (Foreman D) · KIT OK KK83 MAIN_STATUS 28/11 23:50Z (with a condition, below).
+KIT CHECK: reuses kitRingItem §104.4 (kriGiftOpen, kk81 kriMH / kriLive), kipList / kipSelect (KIT 28.13i), §23 pager (.kpkpg/.kpkpn), jk4 kitDlgText / kitOptNeed, jksize kitPickStep3, §56.34 kscFoot, kitItem grade chip; no new display part. dev/kit/KIT_CHECKLIST.md. kit-std-scan REPORT_ONLY Fold + iPad: **FAIL 16 (2 rules) = LIVE 16**.
+
+## Code read
+- jkring-item.js merge with kk81-kriring (the real conflict): ONE shared ring. LIVE's `kriMH` hold + `kriLive` stale-layer check are kept verbatim; the branch adds only its picker-dom parts: ring items = `kipList` (whole chest, ×N from kipList, law 6c), undrawn card → `kipSelect` then live `optB`, `why()` for undrawn cards via kitLockWhy, and the r7b onClose guard (`if(KRI_DLG&&KRI_DLG!==m)return`). No private ring copy (grep: every kri*/KRI_* symbol in the diff is in jkring-item.js) — law 9 OK.
+- r7b real bug (stale gift ring shut the next picker): own sequence probe (/home/user/wt/rv7b-tools/ringseq.js, s7 chest 30, Fold + iPad): «Tặng quà» ring open → its dialog leaves the queue → «Dâng quà» shown → showModal ×2 → give through the ring → «Biếu quà» ring. **LIVE b6d0d649: the new dialog shows UNDER the ring (kri-hide off), the first re-show SHUTS «Dâng quà» (Q → «Điều mới trong cung»), the give returns "close" with nothing given.** Branch: ring giftto live, dialog hidden through both re-shows, the give moves the piece (chest 105 → 104; kipList 68 → qsum 1350 → 1349), next picker opens its own ring with the dialog hidden. Looked at the shots (Fold + iPad).
+- j3 kipOnly draw + cancel index once per draw; jkhand kszOptN3 count; jbal2 BAL.kip {rows, settle} (law 4); K-PICK-TOP `isolation:isolate`; kipLift. Player words: «trang N/M», «Trang trước», «Chưa được», «Thiếu bạc», odds words only, no % (law 7).
+
+## KK83 KIT OK condition — fixed by me (small fault)
+KK83 (23:50Z) signed KIT OK for K-PICK-SHORT (a) + K-PICK-TOP **on condition** that kipLift's re-reads (120/400/1000/2000 ms) stop once she scrolls / touches the column herself, + a KIT.md 28.13i line; «RV checks it». 4751fff6 / 9a998175 had no such guard. Fixed on **review/picker-dom-rv 0a2a067a**: `KIP_LIFT_OFF` (WeakSet per dialog) set only by a trusted wheel / touch / pointer / key on #modal; every re-read checks it; KIT.md 28.13i line written in place. Gate **dev/test/kip-lift-guard.js**: no input 5 re-reads (lift kept), after her wheel 1 — PASS 4/4 Fold + iPad; 9a998175 = 5/5 on the wheel case (positive control FAIL).
+Then **2cece69e** = 0a2a067a + merge LIVE dfb37c08 (LC39 unit K kk82-kem-either, j25/j63/j87/jk2b; no picker file): built files only; index.html = LIVE's with the merged body spliced in, sw.js = LIVE's (CDN 403 here). **The lander rebuilds index.html / sw.js on LIVE.**
+
+## Gates (this box: CDN host + api.cloudflare.com 403 → no pictures, the §97 veil stays up, «no pic» on both builds)
+| gate | sha | result |
+|---|---|---|
+| undef-scan | b6bf9b91 / 2cece69e | FAIL 1 (`BLG`) = LIVE FAIL 1 (same identifier) |
+| one-core-guard | b6bf9b91 / 2cece69e | PASS |
+| picker-dom-scan | b6bf9b91 / 2cece69e | PASS (LIVE FAIL 4) |
+| picker-dom.js Fold + iPad | b6bf9b91 · 0a2a067a · 2cece69e | PASS 70/70 · 70/70 · 70/70 |
+| picker-dom-ring.js | b6bf9b91 · 0a2a067a · 2cece69e | 26/26 · 26/26 · 26/26 |
+| pick-short-scan (LIVE b6d0d649 json vs branch) | b6bf9b91 · 0a2a067a · 2cece69e | **LIVE FAIL 11 → PASS 38/38** · 38/38 · 38/38 (LIVE FAILs = paint over the sticky confirm: kgchip / kitem / kinlpic / kitb / kshg, «Dâng quà» + «Biếu quà · đồ») |
+| kit-pick-go full (y05, Fold + iPad) | b6bf9b91 · 0a2a067a | 42 cases 0 FAIL 0 SKIP · 42 / 0 / 0 |
+| picker-dom-frames 5–12, 30 × 4 pickers × Fold + iPad vs LIVE b6d0d649 | b6bf9b91 | **PASS 56/56** (every sample p1 + p2 = LIVE settled frame or the K-PICK-SHORT (a) stepped frame; pagerOverTiles 0 on every row) |
+| kk78-kri-ring (kk81 gate) | b6bf9b91 vs LIVE | as shipped: FAIL 14 on BOTH (every FAIL = the §97 veil `kscrv` on top: CDN 403; identical rows). With the veil hidden by CSS (local copy, not committed): **ALL OK on both** |
+| kri-one-row | b6bf9b91 / LIVE | PASS 4 receivers both |
+| kip-lift-guard (new) | 0a2a067a · 2cece69e | PASS 4/4 · 4/4 (9a998175 FAIL) |
+| kk82-kem-either (LIVE dfb37c08 gate) | 2cece69e | KK82-KEM-EITHER ALL OK (Fold + iPad) |
+| kit-std-scan REPORT_ONLY | b6bf9b91 | FAIL 16 = LIVE 16 |
+| quickcheck part 2 (node dev/tools/quickcheck.js, --runs 5, old = LIVE b6d0d649 index.html) | b6bf9b91 | **QUICKCHECK PASS**: open 2451 ms, old save ok, perf new/live render 323/327, tab 671/655, buổi 2161/1969, tasks>200 49/48 (part 1 rebuild not possible: CDN) |
+| coop-e2e COOP_WEEKS=2, local wrangler :8799 | b6bf9b91 vs LIVE b6d0d649 (shared CPU) | branch **113/118**, LIVE **111/118**: same families on both (4× «same Thái hậu picture» = empty faces, CDN; host-lag «same world»; LIVE + R10RV maid names). Worker alone on a quiet box: 114/118 = LIVE 114/118 |
+
+## Own shots (Fold 755x1000 + iPad 1180x820; s7, chest 5 and 30; p1 + p2; looked 3×)
+«Dâng quà» (giftto): box 399, 5/5 whole tiles, pager «trang 1/9 → 2/9» (chest 30: 1/14 → 2/14) in view, 0 tiles under the pager / confirm, nothing painted over «Dâng». «Tặng quà» (giftpick): box 478, 6/6 whole (2 rows of 3), pager in view, 0 under, 0 paint. «Biếu quà» (tsgiftpick it): 1 givable piece (×3), no pager (one row), 0 under. 0 page errors, no % on any. (Dialog titles in my shots are my harness' pid labels, not game text. The «Kéo xuống» chip above the pager is LIVE §56.34 for the detail card below the grid.)
+
+## Overlap with F (Foreman D ask): trial merge picker-dom 4751fff6 + review/f-giftpick-rv2 b9ca3d13
+Built-only conflicts (index.html / sw.js); sources merge clean (jgpick adds kipUsable / kipCanPick next to the paging code; jgift / jts openers call kipUsable — it reads PEND options = every option, so paging does not change its count). On the merge: giftpick-gate-scan **PASS 50/50 iPad + 50/50 Fold**; picker-dom **70/70**; ring **26/26**; giftpick-rt 1/4 FAIL, then 2/4 FAIL, then **4/4 PASS** — and F's own b9ca3d13 alone gave 2/4 FAIL here → real-tap load/seed flake on this box, not a clash. twotap-root-scan needs a checkpoint json (F's own gate; not run). Verdict: **no clash; both behaviours kept**; whichever lands second takes a built-only re-merge.
+
+## Laws touched
+4 (BAL.kip; no typed number; one-core PASS) · 6c (ring = kipList whole chest with ×N; give moves the piece, nothing lost — probe chest 105 → 104, qsum −1) · 7 (wording) · 9 (one shared ring + one kit pager rule; KK83 KIT OK) · 10 (K-PICK-SHORT (a) picture step-down, KK63 ruling) · 11 (family: pss 8 pickers × 3 saves × 2 devices; kit-pick-go 42; kip-lift-guard) · 12 (Fold + iPad first) · 14 (KIT.md lines in place). Earlier rounds' FAIL items stay fixed: R1 on-demand card = real draw (picker-dom-scan), R2/R4/R5 whole rows / pager never over a tile (frames + shots: 0 under), R6 grade chip over the confirm (pss paint 0), R6 kit-pick-go SKIP (0 SKIP).
+
+## Verdict
+**PASS 2cece69e (FF from LIVE dfb37c08)** — review/picker-dom-rv. Lander: rebuild index.html / sw.js (offline splice here, CDN 403). KIT OK: KK83 23:50Z (MAIN_STATUS) + its condition met by 0a2a067a. Left for a CDN box (not blocking): the K-PICK-SHORT (a) picture step-down with real pictures; re-record the 4 picker-dom videos.
+Tools / shots container-local (/home/user/wt/rv7b-tools, /home/user/wt/rv7b-out); none in git; no CDN review folder used (upload 403).
