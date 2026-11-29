@@ -81,18 +81,21 @@ const LIVE='https://thientran2711.'+'github.io/cung-tuong-mong/';const html=fs.r
     let m=pop();if(!m)f.push('no monthly pop-up in her cycle tuần');else{
      const N=m.opts.map(o=>o.n);info.popup=m.opts.map(o=>o.n+' :: '+String(o.x).replace(/<[^>]+>/g,''));if(N.length!==4)f.push('pop-up options '+N.length);
      if(S.tonight)f.push('flip not deferred');if(m.opts.some(o=>/%/.test(o.x)))f.push('% in option');
-     if(!new RegExp(KIT_ODDS_ALT).test(m.opts[1].x))f.push('lùi: no odds word');if(!/khả năng/.test(m.opts[2].x)||!/khả năng/.test(m.opts[3].x))f.push('lies: no risk chance');
+     if(!new RegExp(KIT_ODDS_ALT).test(m.opts[1].x))f.push('lùi: no odds word');if(!new RegExp(KIT_ODDS_ALT).test(m.opts[2].x)||!new RegExp(KIT_ODDS_ALT).test(m.opts[3].x))f.push('lies: no odds word (ODDS-SHOW: they roll on the card)');if(new RegExp(KIT_ODDS_ALT).test(m.opts[0].x))f.push('đúng: odds word on a sure card');{const lv=i=>KIT_ODDS.findIndex(w=>m.opts[i].x.startsWith(w));if(!(lv(1)>=lv(2)&&lv(2)>=lv(3)&&lv(1)>lv(3)))f.push('law 2 tiers: lùi '+lv(1)+' sớm '+lv(2)+' giấu '+lv(3)+' (heavier lie must read riskier)')}
      /* a: báo đúng → card off this tuần, the deferred flip ran */
      clear();m.opts[0].go();if(S.cyb.rk!==wk()||S.cyb.rv!=='dung')f.push('đúng not stored');if(nightCh(S)!==0)f.push('đúng: card on tray');if(S.tonight==='me')f.push('đúng: flipped');
      if(Q.some(x=>x.pid==='cyrep'))f.push('pop-up again after answer');clear();flip();if(Q.some(x=>x.pid==='cyrep'))f.push('pop-up twice same tuần');clear()}
     /* b: báo sớm → card on the tray, can be flipped, mama check on the night, forgery evidence at month end */
-    m=pop();if(m){m.opts[2].go();if(!(nightCh(S)>0))f.push('sớm: card off');if(S.cyb.lie!==wk())f.push('sớm: lie not stored');if(ACT.steal&&LACK.steal&&LACK.steal()==="Đang kỳ nguyệt sự, thẻ bài tạm cất, không tiện hầu giá")f.push('sớm: steal still locked');
+    m=pop();if(m){const rn1=Math.random;Math.random=()=>0;try{m.opts[2].go()}finally{Math.random=rn1}if(!(nightCh(S)>0))f.push('sớm: card off');if(S.cyb.lie!==wk())f.push('sớm: lie not stored');if(ACT.steal&&LACK.steal&&LACK.steal()==="Đang kỳ nguyệt sự, thẻ bài tạm cất, không tiện hầu giá")f.push('sớm: steal still locked');
      let n=0;for(let i=0;i<300;i++){S.tonight=null;S.ntk=null;S.ntTry=null;flip();if(S.tonight==='me')n++}Q.length=0;info.flipLie=n;if(!n)f.push('sớm: never flipped');
-     const rn2=Math.random;Math.random=()=>0.999;S.sung=60;S.danh=40;S.ksKnows=0;S.tonight='me';delete S.cyb.lck;try{nightScene()}finally{Math.random=rn2}clear();
+     const rn2=Math.random;Math.random=()=>0.999;S.sung=60;S.danh=40;S.ksKnows=0;S.tonight='me';delete S.cyb.lck;delete S.cyb.lieR/* an old save: the lie was told before the card rolled it */;try{nightScene()}finally{Math.random=rn2}clear();
      if(!(S.sung<60&&S.danh<40&&S.ksKnows))f.push('sớm: caught at the night did not cost '+S.sung+'/'+S.danh+'/'+S.ksKnows);
      const fo=liveRivals(false).find(x=>hostility(x,S)>=BAL.cyc.foeHost);if(!fo)f.push('no foe for evidence');else{const ek=key(S),e0=(fo.evm&&fo.evm[ek])||0;S.cyb.lieM=S.turn-1;S.cyb.lieEv=0;const nr2=BAL.cyc.npcRead;BAL.cyc.npcRead=100;monthPay();BAL.cyc.npcRead=nr2;if(!(((fo.evm&&fo.evm[ek])||0)>e0))f.push('no forgery evidence for foe')}}
+    /* b2 (ODDS-SHOW): báo sớm caught on the card → card off this cycle, Sủng/Danh lost, Tổng quản knows, no lie stored */
+    m=pop();if(m){const rn3=Math.random;Math.random=()=>0.999;S.sung=60;S.danh=40;S.ksKnows=0;try{m.opts[2].go()}finally{Math.random=rn3}
+     if(nightCh(S)!==0)f.push('sớm caught: card still on tray');if(S.cyb.lie===wk())f.push('sớm caught: lie stored');if(!(S.sung<60&&S.danh<40&&S.ksKnows))f.push('sớm caught: no cost '+S.sung+'/'+S.danh+'/'+S.ksKnows);clear()}
     /* c: giấu → card on the tray, the book says "không báo" (no correction option for her own lie), mừng hụt at the month's end */
-    m=pop();if(m){m.opts[3].go();if(!(nightCh(S)>0))f.push('giấu: card off');clear();cyBook('thử');const MM=document.getElementById('modal');const mt=MM.innerText||'';
+    m=pop();if(m){const rn4=Math.random;Math.random=()=>0;try{m.opts[3].go()}finally{Math.random=rn4}if(!(nightCh(S)>0))f.push('giấu: card off');clear();cyBook('thử');const MM=document.getElementById('modal');const mt=MM.innerText||'';
      if(!/không báo/.test(mt))f.push('giấu: book does not say không báo');if(Q[0]&&Q[0].opts&&Q[0].opts.some(o=>/chép lại/.test(o.n)))f.push('giấu: correction offered for her own lie');clear();
      S.turn++;const sg0=S.sung,dn1=S.danh;monthPay();S.turn--;if(!(S.sung<sg0&&S.danh<dn1))f.push('giấu: no mừng hụt '+sg0+'→'+S.sung)}
     /* d: báo lùi (forced success) → card off now, next tuần's flip halved, a pregnancy begun after it reads one cycle later */
