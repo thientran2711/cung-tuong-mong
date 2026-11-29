@@ -7,7 +7,7 @@
    p.cutPay pay periods (j8 payday), months from BAL.road.cn_*; printed with kitNumVi */
 const CN_OK=p=>!!p&&(p===S||typeof rvOk67!=="function"||rvOk67(p));
 const CN_CAM=(p,m)=>{if(!CN_OK(p))return"";p.confined=Math.max(p.confined||0,m);return p===S?`Ngươi bị cấm túc ${kitNumVi(m)} tháng.`:`${p.name} bị cấm túc ${kitNumVi(m)} tháng.`};
-const CN_PAY=(p,m,by)=>{if(!CN_OK(p))return"";p.cutPay=Math.max(p.cutPay||0,m);p.cutBy=by||"";return p===S?`Cung ngươi bị khất bổng ${kitNumVi(m)} tháng.`:`${p.name} bị khất bổng ${kitNumVi(m)} tháng.`};
+const CN_PAY=(p,m,by)=>{if(!CN_OK(p))return"";if(cutPayOn(p,m,by)===undefined)return""/* row 12 r4: the khất bổng core; held + warned by the gate */;return p===S?`Cung ngươi bị khất bổng ${kitNumVi(m)} tháng.`:`${p.name} bị khất bổng ${kitNumVi(m)} tháng.`};
 /* road-long flags (a choice read by a later chapter of the same road), S.st.f14.fb */
 const CN_FL=rdFb;/* the road flag book (jroad.js rdFb; one helper for every origin) */
 /* named predicates the odds terms in BAL.road.fx read (rdOdds "q"/"k"); their bars are BAL.road keys */

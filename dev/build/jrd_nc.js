@@ -857,7 +857,7 @@ rdDef("nc_vuong",7,{t:"Thư cầu cứu của mẹ",w:"maid",sj:"thư cầu cứ
   {n:"Xin vào gặp Hoàng thượng ngay đêm nay",f:"court",wx:"ngài biết sớm",lx:"ngài đang bận, thấy phiền",rt:"Hoàng thượng nghe hết, hứa nghĩ cách.",rf:"Thái giám bảo ngài đã nghỉ."}]},
  s2:{h:"Tin dữ dồn tin dữ",w:"maid",if:RDW(0),t:"Đại Hy đang ép {land} nhượng đất, thì phe thua ngôi lại dấy binh. {mh} viết thư bằng nét chữ run: bà kẹt trong thành cũ, không biết còn trụ được bao lâu.",o:[
   {n:"Khóc một đêm, sáng ra tính việc",wx:"lòng định lại",lx:"mất một đêm quý",rt:"Sáng ra ngươi rửa mặt, gọi cung nữ thân tín."},
-  {n:"Xin Nội vụ phủ ứng trước bổng lộc",f:"silver",wx:"Bạc +",lx:"kỳ bổng tới bị khấu, cả cung biết ngươi túng",go:()=>{S.cutPay=Math.max(S.cutPay||0,1);S.cutBy="Nội vụ phủ (ứng trước)";return ""},rt:"Nội vụ phủ ứng bạc, ghi khoản khấu vào sổ bổng."},
+  {n:"Xin Nội vụ phủ ứng trước bổng lộc",f:"silver",wx:"Bạc +",lx:"kỳ bổng tới bị khấu, cả cung biết ngươi túng",go:()=>{cutPayOn(S,1,"Nội vụ phủ (ứng trước)")/* her own card option (the card names it): the core falls at once */;return ""},rt:"Nội vụ phủ ứng bạc, ghi khoản khấu vào sổ bổng."},
   {n:"Xin Thái hậu một lời",need:["th"],f:"court",wx:"Thái hậu nói giúp",lx:"Thái hậu không muốn xen việc nước người",rt:"Thái hậu nói: “Mẹ ai cũng là mẹ.”",rf:"Thái hậu lần chuỗi hạt, không đáp."}]},
  c1:{h:"Tiền chở lương trước ngày đèo đóng",w:"maid",t:"Thương nhân {land} ở kinh nhận chở lương thuốc vào thành, đòi một khoản lớn trả trước, đi trước ngày đèo đóng. Quá ngày ấy, có bạc cũng không đi được.",o:[
   {n:"Bỏ bạc riêng trả đủ",f:"silver",wx:"đoàn lương lên đường ngay",lx:"kho riêng cạn",rt:"Đoàn lương xuất kinh lúc trời chưa sáng."},
