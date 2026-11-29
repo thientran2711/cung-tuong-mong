@@ -386,6 +386,36 @@ function kitDlgText(d,mb,o){try{const kb=mb.querySelector(":scope > .kpb"),tx=kb
 window.kitDlgFit=kitDlgFit;
 (function(){if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);try{kitDlgFit();requestAnimationFrame(kitDlgFit)}catch(e){}return r};
  let t=0;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(kitDlgFit,120)})})();
+/* KIT 32.5d · THE OPTIONS ARE ALWAYS REACHABLE (E-KPANEL-FIX, PLAY-STOPPER E-FS2 29/11: world cards «Lễ Phật đản» / «Thái hậu bệnh nặng» /
+   «Cấm cung giới nghiêm» showed as `dlg kpsc [kgiftdlg] kpanel` with none of the fit classes (kesdlg / kdscroll / kdper / kszlive), the options
+   330+ px below the screen, no scroll, no ✕ = soft-lock). Whatever layout pass skipped or was undone, ONE guard: after every paint (and a light
+   watch while the modal is open) an enabled option of the open kit panel that sits outside the panel / screen and that NO scroller inside the
+   dialog can bring into view marks the dialog `.kdreach`: #mb becomes the one scroller (option list flows inside it, pictures capped). A healthy
+   dialog (any option reachable by its own scroller) is never touched; the next paint starts clean. */
+function kitDlgReachOk(d){try{const P=d.getBoundingClientRect(),vb=Math.min(P.bottom,innerHeight),vt=Math.max(P.top,0);if(vb-vt<40)return true;
+ /* KK83: an option not meant to be pressed now is no dead end: visibility:hidden, or a talk-stage hand (.kstalk .opts.khand, dealt after the lines) */const B=[...d.querySelectorAll("button.opt")].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length&&getComputedStyle(b).visibility!=="hidden"&&!b.closest(".kstalk .opts.khand,.opts.khpre"));/* .khpre: a hand held before its deal (jkhand readyMs) */
+ for(const b of B){const r=b.getBoundingClientRect();if(r.height<=0)continue;const k=Math.min(r.height/2,24),c=r.top+k;if(c>=vt&&c<=vb-4)continue;
+  let ok=false;for(let a=b.parentElement;a&&a!==d.parentElement;a=a.parentElement){if(!/auto|scroll/.test(getComputedStyle(a).overflowY)||a.scrollHeight<=a.clientHeight+2)continue;
+   const A=a.getBoundingClientRect(),bot=Math.min(A.bottom,vb),top=Math.max(A.top,vt);if(bot-top<40)continue;
+   const off=r.top-A.top+a.scrollTop;/* the option's centre with this scroller at the top / at the end */
+   if((c<vt&&A.top+off+k>=top)||(c>vb-4&&A.top+off-(a.scrollHeight-a.clientHeight)+k<=bot-4)){ok=true;break}}
+  if(!ok)return false}
+ return true}catch(e){return true}}
+function kitDlgReach(){try{const M=document.getElementById("modal");if(!M||M.hidden)return false;const d=M.querySelector(".dlg.kpanel");if(!d||d.classList.contains("kdreach")||!d.getClientRects().length)return false;
+ /* E-KPANEL-RV #1: a kstage hand DEALS its cards from off-screen (normal motion): fire only when the SAME option geometry stays unreachable for >= 500 ms (two looks), never on a frame still moving */if(kitDlgReachOk(d)){d.__kdr=null;return false}/* a deal / entry animation still running on the options (finite only; idle sways loop forever): look again when it ends */try{const mv=[...d.querySelectorAll(".opts")].some(o=>o.getAnimations({subtree:true}).some(a=>a.playState==="running"&&a.effect&&a.effect.getComputedTiming().iterations!==Infinity));if(mv){d.__kdr=null;setTimeout(kitDlgReach,600);return false}}catch(e){}const g=[...d.querySelectorAll("button.opt")].map(b=>{const q=b.getBoundingClientRect();return (q.left|0)+","+(q.top|0)}).join(";"),t=performance.now();if(!d.__kdr||d.__kdr.g!==g){d.__kdr={g,t};setTimeout(kitDlgReach,600);return false}if(t-d.__kdr.t<500)return false;d.__kdr=null;d.classList.add("kdreach");window.KIT_REACH=(window.KIT_REACH||0)+1;try{console.warn("kitDlgReach: options out of reach, #mb made the scroller",d.className)}catch(e){}return true}catch(e){return false}}
+window.kitDlgReach=kitDlgReach;window.kitDlgReachOk=kitDlgReachOk;
+/* installed last (after the jksize live-frame wrapper, setTimeout 5): the outermost showModal pass — clean start, then check once laid out */
+setTimeout(()=>{if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){try{const d=document.querySelector("#modal .dlg");if(d){d.__kdr=null;if(d.classList.contains("kdreach"))d.classList.remove("kdreach")}}catch(e){}
+ const r=s0.apply(this,arguments);try{requestAnimationFrame(()=>requestAnimationFrame(kitDlgReach));setTimeout(kitDlgReach,450)}catch(e){}return r};window.showModal=showModal;
+ setInterval(()=>{try{const M=document.getElementById("modal");if(M&&!M.hidden)kitDlgReach()}catch(e){}},1500)},40);
+(function(){const st=document.createElement("style");st.id="kit-dlg-reach";st.textContent=`
+html body #modal .dlg.kpanel.kdreach.kdreach{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+html body #modal .dlg.kpanel.kdreach.kdreach>*{flex:none!important}
+html body #modal .dlg.kpanel.kdreach.kdreach>#mb{flex:1 1 auto!important;min-height:0!important;max-height:none!important;height:auto!important;position:relative!important;inset:auto!important;display:block!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html body #modal .dlg.kpanel.kdreach.kdreach>#mb *{overscroll-behavior:auto}
+html body #modal .dlg.kpanel.kdreach.kdreach>#mb .opts,html body #modal .dlg.kpanel.kdreach.kdreach>#mb .k3right,html body #modal .dlg.kpanel.kdreach.kdreach>#mb .k3body{position:static!important;max-height:none!important;height:auto!important;overflow:visible!important;transform:none!important}
+html body #modal .dlg.kpanel.kdreach.kdreach>#mb .kpsubj img,html body #modal .dlg.kpanel.kdreach.kdreach>#mb .ksart{max-height:calc(32*var(--kvh,1vh))!important}
+html body #modal .dlg.kpanel.kdreach.kdreach>#mr{flex:none!important}`;document.head.appendChild(st)})();
 (function(){const st=document.createElement("style");st.id="kit-dlgscroll";st.textContent=`
 .modal .dlg.kdscroll{display:flex!important;flex-direction:column;overflow:hidden!important}
 .modal .dlg.kdscroll>*{flex:none}
