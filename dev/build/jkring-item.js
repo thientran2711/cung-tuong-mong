@@ -296,55 +296,10 @@ if(typeof kitShop==="function"){const ks0=kitShop;kitShop=function(o){if(!o||win
      :{ok:true,title:`Mua ${x.name}${q>1?" ×"+q:""}`,rows:[{k:"duoc",label:"Được",items:[`${kriE(x.name)} ×${q} vào Tư trang`]},{k:"mat",label:"Mất",items:[`Bạc ${dB}`]}]}}}]},
   onClose:()=>{try{delete KSHOP.reg[key]}catch(e){}try{o.onClose&&o.onClose()}catch(e){}try{render()}catch(e){}}});
  return R}}
-/* ---- (2)(3)(8)(9)(12) the bag family: every kitInvGrid({inline}) tile (Tư trang: items, wardrobe dresses / hairpins, works, recipe books, «Trưng bày») →
-        the ring on the SAME list (same category tab), focused on the tapped item. Info + acts = the item's own capture spec (kinlCapture: every kinvOpen wrapper
-        jwdinv / jecon / jrcp / jmark / jshelf stays the engine); an act = its own data-* button, clicked in the document (every delegated route stays). ---- */
-function kriSpecOf(o,x){try{return typeof kinlCapture==="function"?kinlCapture(o,x):null}catch(e){return null}}
-function kriSplitActs(html){const t=document.createElement("div");t.innerHTML=html||"";const A=[...t.querySelectorAll(".kinvacts button, .kinvacts .kbtn, [data-shelfput]")];
- const acts=A.map(b=>({b,n:(b.childNodes[0]&&b.childNodes[0].textContent||b.textContent||"").trim(),off:b.disabled?((b.querySelector(".kwhy")||{}).textContent||b.title||"Chưa được"):""}));
- t.querySelectorAll(".kinvacts").forEach(a=>a.remove());return{info:t.innerHTML,acts}}
-/* one hidden host in the ring layer: a replayed button lives there while it is clicked (delegated document handlers see a real attached element) */
-function kriClick(btn){const R=kitRingItem.cur;const h=document.createElement("div");h.style.cssText="position:fixed;left:-9999px;top:0;width:10px;height:10px;overflow:hidden";h.className="rbtn kinvacts";
- const b=btn.cloneNode(true);b.disabled=false;h.appendChild(b);document.body.appendChild(h);try{b.click()}finally{h.remove()}}
-function kriFromGrid(o,x0){const key=o.key||"bag";const tabs=[{k:"all",label:"Tất cả"}].concat(o.tabs||[]);let tab=(typeof KINV!=="undefined"&&KINV.cur[key])||"all";
- const list=t=>(o.items||[]).filter(x=>t==="all"||x.cat===t);
- const toItem=x=>({id:typeof kinlId==="function"?kinlId(x):x.name,src:x.src,src512:x.src512,name:x.name,grade:x.grade,qty:x.qty,lux:x.lux,mark:x.mark,sub:x.onText||x.sub||"",x});
- const title=key==="tutrang"?"Tư trang":key==="toil"?"Rương trang phục":(o.title||"Tư trang");
- const R=kitRingItem.open({key:"inv:"+key,title,sub:o.sumTitle||"",bg:o.bg||kriBg(),tabs:tabs.length>2?tabs:null,tab,onTab:k=>{tab=k;try{KINV.cur[key]=k}catch(e){}},
-  items:t=>{/* the bag may have changed (sold / given / worn): the grid's own item list is rebuilt by its owner on render → re-read the registered grid */
-   const o2=(typeof KINV!=="undefined"&&KINV.reg[key])||o;o=o2;return list(t||tab).map(toItem)},
-  info:it=>{const sp=kriSpecOf(o,it.x);it.__sp=sp?kriSplitActs(sp.html):{info:"",acts:[]};return it.__sp.info||""},
-  acts:it=>{const sp=it.__sp||kriSplitActs((kriSpecOf(o,it.x)||{}).html);return sp.acts.map((a,i)=>({n:a.n,main:i===0,off:a.off,fn:()=>{const s=kriSnap(null),l0=kriLogMark();window.__kriAct=1;
-   try{kriClick(a.b)}finally{window.__kriAct=0}try{render()}catch(e){}
-   /* the act opened its own dialog (e.g. Tặng → who?) or a scene: the ring steps aside for it */
-   const M=$("modal");if((M&&!M.hidden&&Q.length)||document.querySelector("#kg82:not([hidden])"))return"close";
-   const L=kriLogSince(l0);return{ok:L.length?true:null,title:`${a.n} · ${it.name}`,rows:kriDiffRows(s,null).concat(L.length?[{k:"note",label:"Ghi chú",items:L}]:[])}}}))},
-  empty:"Rương trống."});
- if(R&&x0){const i=R.items.findIndex(y=>y.x===x0||y.id===(typeof kinlId==="function"?kinlId(x0):""));if(i>=0){kitRingItem.cur.rot=i;kriPlace(kitRingItem.cur);setTimeout(()=>kriFocus(kitRingItem.cur),kriCalm()?0:180)}}
- return R}
-if(typeof kinlPick==="function"){const kp0=kinlPick;kinlPick=function(o,x){if(o&&kriOn()&&!window.__kriAct&&o.inline&&o.onPick){try{if(kriFromGrid(o,x))return}catch(e){console.error("kri bag",e)}}return kp0.apply(this,arguments)}}
-/* ---- generic: a picker that draws its own kit strip (kinlHTML: .kinlinfo + .kinlacts) for the picked item → the ring pane takes that strip's info + buttons ---- */
-function kriStripParts(html){const t=document.createElement("div");t.innerHTML=html||"";const d=t.querySelector(".kinldet");if(!d)return{info:"",acts:[]};
- const A=[...d.querySelectorAll(".kinlacts button, .kinvacts button")].map(b=>({b,n:(b.childNodes[0]&&b.childNodes[0].textContent||b.textContent||"").trim(),off:b.disabled?((b.querySelector(".kwhy")||{}).textContent||"Chưa được"):""}));
- const inf=d.querySelector(".kinlinfo");if(inf){inf.querySelectorAll(".kinvacts,.kinln,.kinlsub").forEach(x=>x.remove())}return{info:inf?inf.innerHTML:"",acts:A}}
-function kriActsFrom(parts,it){return parts.acts.map((a,i)=>({n:a.n,main:i===0,off:a.off,fn:()=>{const s=kriSnap(null),l0=kriLogMark();window.__kriAct=1;try{kriClick(a.b)}finally{window.__kriAct=0}try{render()}catch(e){}
- const M=$("modal");if((M&&!M.hidden&&Q.length)||document.querySelector("#kg82:not([hidden])"))return"close";const L=kriLogSince(l0);
- return{ok:L.length?true:null,title:`${a.n} · ${it.name}`,rows:kriDiffRows(s,null).concat(L.length?[{k:"note",label:"Ghi chú",items:L}]:[])}}}))}
-/* ---- (10) veil chest (jveil vlInvHTML, Tư trang): tap a veil → the ring of every veil in the chest; info + Đeo / Tặng / Bán = the veil block's own strip ---- */
-function kriVeilOpen(ix0){if(typeof vlChest!=="function")return false;const strip=ix=>{const p0=window.__vlPick;window.__vlPick=ix;try{return kriStripParts(vlInvHTML())}finally{window.__vlPick=p0}};
- const R=kitRingItem.open({key:"veil",title:"Mạng che mặt",bg:kriBg(),items:()=>vlChest(S).map(x=>({id:"v"+x.ix,src:vlSrc(x.e.k),name:itm(x.e.k).n,grade:vlG(x.e),sub:vlKnows(S,x.e)?"đồ phẩm "+wdPName(vlP(x.e,S)):"chưa rõ phẩm",ix:x.ix})),
-  info:it=>{it.__p=strip(it.ix);return it.__p.info},acts:it=>kriActsFrom(it.__p||strip(it.ix),it),empty:"Rương chưa có mạng che mặt."});
- if(!R)return false;const i=kitRingItem.cur.items.findIndex(y=>y.ix===ix0);if(i>=0){kitRingItem.cur.rot=i;kriPlace(kitRingItem.cur);setTimeout(()=>kriFocus(kitRingItem.cur),kriCalm()?0:180)}return true}
-window.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-vlpick]");if(!b||!kriOn()||window.__kriAct)return;try{if(kriVeilOpen(+b.dataset.vlpick)){ev.stopImmediatePropagation();ev.preventDefault()}}catch(e){console.error("kri veil",e)}},true);
-/* ---- (15) pets (Tư trang › Thú cưng): tap a pet's picture → the ring of her pets; acts = the pet card's own buttons (Chăm / Cho theo hầu / Gửi về) ---- */
-function kriPetOpen(i0){if(typeof tsbPets!=="function")return false;const card=i=>{const t=document.createElement("div");t.innerHTML=petPanelHTML();const c=t.querySelectorAll(".kpetcards > *")[i];return c};
- const R=kitRingItem.open({key:"pets",title:"Thú cưng",bg:kriBg(),items:()=>tsbPets(S).map((P,i)=>{const T=petT(P);return{id:"p"+i+":"+P.t,src:petPSrc(P),name:T.n,grade:Math.max(0,Math.min(4,T.tr|0)),sub:`${PET_TIER[T.tr]} · ${S.petOn===i?"theo hầu":"ở tẩm cung"}`,i}}),
-  info:it=>{const c=card(it.i);if(!c)return"";const d=c.querySelector(".kskd,.kdesc,.kskdesc")||c;const x=d.cloneNode(true);x.querySelectorAll("button,.kskacts,.rbtn").forEach(e=>e.remove());return x.innerHTML},
-  acts:it=>{const c=card(it.i);const A=c?[...c.querySelectorAll("button[data-pet]")].map(b=>({b,n:(b.childNodes[0]&&b.childNodes[0].textContent||"").trim(),off:b.disabled?"Chưa được":""})):[];return kriActsFrom({acts:A},it)},
-  empty:"Ta chưa nuôi con thú nào."});
- if(!R)return false;const i=kitRingItem.cur.items.findIndex(y=>y.i===i0);if(i>=0){kitRingItem.cur.rot=i;kriPlace(kitRingItem.cur);setTimeout(()=>kriFocus(kitRingItem.cur),kriCalm()?0:180)}return true}
-window.addEventListener("click",ev=>{const c=ev.target.closest&&ev.target.closest(".kpetcards > *");if(!c||!kriOn()||window.__kriAct||ev.target.closest("button"))return;const L=[...c.parentElement.children];const i=L.indexOf(c);
- if(i<0||!(typeof tsbPets==="function")||i>=tsbPets(S).length)return;try{if(kriPetOpen(i)){ev.stopImmediatePropagation();ev.preventDefault()}}catch(e){console.error("kri pet",e)}},true);
+/* ---- (2)(3)(8)(9)(10)(12)(15) Tư trang (bag grid + «Bên mình» slots, veil chest, pets): NO ring (owner OD 29/11 ~18:20Z «Cái vòng quay này chỉ dành cho những
+   cái gì mà ít món thôi … Trong khi cái cũ nó đã ok rồi … chỉ cần liếc mắt mình nhìn thôi là mình thấy rồi»; KK89 review/kk-tutrang-grid). A Tư trang tap = the
+   old in-place flow again: the kit inline strip (KIT §70.6 kinlPick: info + Mặc / Đeo / Tháo / Dùng under the grid), the veil block's own strip, the pet card's own
+   buttons. The bag / veil / pet ring adapters were removed here; every other ring wiring (gift, shop, toilette, titles, hoa điền …) is unchanged. ---- */
 /* ---- (4) toilette dress (#kg82 «Rương trang phục», jtoil toilDressUI): tap a chest piece or a worn slot → the ring on the same tabs, focused on it;
    acts = Cài / Mặc / Đeo (wear at once + saved, owner E95) or Tháo — the toilette's own toilAct; closing the ring redraws the toilette (live figure preview) ---- */
 /* K-WEAR-ROW (KK70 28/11, RV-185 find, laws 3 + 4): putting a piece on / taking it off moves no stat at once (its effect counts on her looks, not in S), so the
