@@ -57,3 +57,32 @@ So «nothing scrolls» in the robot dumps may partly be the adapter; the fix abo
 ## Open / not done
 - The layout strip itself (jksize kszLiveReset3 + inner showModal hold) is left as is (feature freeze; guard covers it).
 - No ✕ added to choice cards (a forced choice keeps no ✕); the way out is the options, now always reachable.
+
+# ROUND 2 — review/f-khost2 d94ae1e7 (stacked on ef7256ed; answers RV FAIL ef7256ed)
+PRIORITY #1 CHECK: OD 0 for touch/rotate scroll | main rot.js host layer (no touch handling) | review/* f-khost ef7256ed, flight2-harness-khost (rt-khost.js), flight2-s22 f9a188a6 (nohit-5) | claims F-KHOST (F c4)
+## (1) ROOT — confirmed and fixed in ONE place
+RV's finding reproduced with real CDP touch (dev/test/kpanel-reach.js host mode now swipes with Input.dispatchTouchEvent through #krotf's transform):
+on the rotated cover host a finger swipe never scrolls (Chromium runs no native touch panning inside the 90°-rotated iframe). Fix = host layer
+dev/site/rot.js (in-frame branch): while parent.__krot.rotated, a one-finger drag scrolls the nearest scroller under the finger that can still move
+that way, on the finger's axis in frame coordinates (touch-action none / other-axis owners keep their drags; unrotated frames stay native).
+Covers EVERY scroller of the game on the rotated host (dialogs, tabs, lists), not only #modal. KIT.md §32.5d «ROTATED-HOST TOUCH SCROLL».
+| real-touch kpanel-reach, host 452x1158 | round 1 ef7256ed | round 2 d94ae1e7 |
+|---|---|---|
+| healthy world card (thb-001) A / B1 / B2 | FAIL 1/4 ×3 | PASS 4/4 |
+| (3) E-FS2 / (3b) ipad-14 / (3e) stripped hand | FAIL 1/4 | PASS |
+| (3d) unbounded dialog | FAIL 0/4 | PASS |
+| total | 7 FAIL | PASS |
+Round 2 final runs (d94ae1e7): real-touch host 452x1158 PASS, 412x1058 PASS, 390x844 PASS (48 ok); direct Fold 755x1000 + iPad 1180x820 (wheel) PASS 46/46 — unchanged.
+Family scan S, real touch, host 452x1158, every world-card seed × normal+long: 152 dialogs (6 ring-presented, ring buttons hit; 30 seeds not castable), unreachable 0, guard fired 0, false positives 0
+(round 1 same scan with the wheel: 6 «unreachable» = the ring-presented cards, test artefact).
+## (2)(3) «Lễ Phật đản» healthy 2/4 + forced E-FS2 — covered by the root fix (scan S below includes kind phat with real touch). «Tin báo» kdtx forced
+state: no repro script on any remote branch I can reach (khrv.js / F-KHOST-RV.md not found on origin) — same bounded .kdreach + touch path; RV to re-run khrv.js.
+## The «6 kdscroll world cards» (su-002, ngoai-001, tinh-003) — NOT a dead end: these cards are presented as the KIT RING (jkring modalRing; the ring band
+lies over #modal kring-held, kitRing.cur set); the panel under it is not the answer layer. Scan S now checks the ring's own buttons for them: hit by a tap
+(host 452x1158: 6 ring-presented, ring buttons hit, unreachable 0).
+## (5) way out — the way out of a forced choice card is its options, now reachable by touch everywhere. No ✕ added to forced choices: that would let
+her skip events (game-rule change, law 16 «never change a working rule without asking») → decision for Foreman F / MAIN, not done here.
+## (6) law 12 «Hoàng thượng» options moving on direct Fold/iPad when .kdreach fires — NOT reproduced here: replaying nohit-5 (f9a188a6) with the README
+recipe opens «Bộ sưu tập», then no card (the event did not re-fire in my replay). rot.js does not act on Fold portrait / iPad (frame unrotated), and the
+guard's rules only fire on a stable dead end. Needs RV's khrv.js SAVE run on d94ae1e7 for the before/after shots (khrv.js not on origin).
+## harness: dev/test/lib/rt-khost.js wheel passes (dx,dy) unrotated (file brought from review/flight2-harness-khost; its robot-rt.js hook stays on that branch).
