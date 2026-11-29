@@ -6,9 +6,9 @@
    At run time this module (first in assemble.py):
    1. manifests: fetch() of a *.json under IMG_BASE has every "img/…" value made absolute (FIGURES*.json, EVENTS.json, MANIFEST.json,
       map-hotspots.json…), so new art + manifest pushed with cdn_sync shows without rebuilding the game (j39 re-reads every 5 min).
-   2. a picture that fails: same-origin img/… (old save, missed path) → moved to IMG_BASE; a CDN picture → one retry after 1.5 s
-      (?r=1); still failing → the element's own onerror runs, or (none) the picture is hidden (visibility) so no broken icon shows.
-   Test hook: window.KCDN {base, rewrites, retries, hidden}. */
+   2. a picture that fails: same-origin img/… (old save, missed path) → moved to IMG_BASE; a CDN picture → back-off retries in place until it
+      lands (review/fig-never-grey, see below); only a file the CDN says is absent (404/403/410) runs the element's own onerror / is hidden.
+   Test hook: window.KCDN {base, rewrites, retries, hidden, gone, pend(), kick()}. */
 const IMG_BASE="https://ctm-img.victoria-tntt.workers.dev/";
 const IMG_U=p=>typeof p==="string"&&/^(\.\/)?img\//.test(p)?IMG_BASE+p.replace(/^\.\//,""):p;
 (function(){
@@ -30,11 +30,49 @@ if(F)window.fetch=function(u,o){const s=typeof u==="string"?u:(u&&u.url)||"";
   return F(abs===s?u:abs,o).then(r=>{if(!r.ok)return again(r);return r.text().then(t=>{try{JSON.parse(t)}catch(e){return again(r,t)}return wrap(r,t)},e=>again(null,null,e))},e=>again(null,null,e))};
  return go(0)};
 if(!IMG_BASE)return;
-/* 2. failed pictures */
+/* 2. failed pictures — review/fig-never-grey (owner 29/11 ~16:45Z, angry: «tôi tải xong hết rồi mà tại sao vô gan vẫn bị ... phải giải quyết triệt để»):
+   ONE retry then giving up made a known person's figure fall to the element's onerror (j39 / j28: the <img> is removed → j59fill stands the grey
+   silhouette there with her real name) and every other CDN picture hidden for good, until the screen was rebuilt. Now, for EVERY CDN picture
+   (figures, portraits, banners, scenes, kit art): back-off retries in place (RETRY 1.5 s, 4 s, 10 s, 30 s, then every 30 s, never giving up while
+   the element is on the page); from the 2nd failure a probe (fetch, CORS) asks why: 404 / 403 / 410 = the file really is absent → the element's own
+   onerror runs at once (or, none, it stays hidden) exactly as before; anything else (no line, 5xx, cut) = keep retrying. A picture without its own
+   onerror is hidden (visibility) while it waits — no broken icon — and shown again when it lands. Every waiting picture is retried at once when the
+   line comes back ('online') and when the game returns to the foreground (visibilitychange). The player never has to do anything.
+   Test hook: KCDN.retries / hidden / gone / pend() / kick(). Test: dev/test/fig-never-grey.js. */
 const SAME=location.origin+location.pathname.replace(/[^/]*$/,"");
+const RETRY=[1500,4000,10000,30000],GONE={404:1,403:1,410:1},PEND=new Set();
+K.gone=0;K.pend=()=>[...PEND].filter(e=>e.isConnected).length;
+const baseOf=s=>s.replace(/([?&])r=\d+(&|$)/,(m,a,b)=>b?a:"").replace(/[?&]$/,"");
+const again=el=>{if(el.__cdnT){clearTimeout(el.__cdnT);el.__cdnT=0}if(!el.isConnected&&!el.__cdnDet){PEND.delete(el);return}/* taken off the page: nobody waits for it */const b=el.__cdnBase;if(!b)return;
+ const cur=el.getAttribute("src")||"";if(cur&&baseOf(IMG_U(cur))!==b&&baseOf(el.currentSrc||el.src||"")!==b){PEND.delete(el);el.__cdnTry=0;return}/* the game moved this element to another picture meanwhile */
+ K.retries++;el.src=b+(b.includes("?")?"&":"?")+"r="+el.__cdnTry};
+const GONEAT=new Map();K.isGone=u=>{const t=GONEAT.get(baseOf(IMG_U(String(u||""))));return !!t&&Date.now()-t<60000};/* j59 asks before re-asking a figure */
+const giveUp=el=>{PEND.delete(el);K.gone++;el.__cdnGone=1;GONEAT.set(el.__cdnBase,Date.now());if(el.__cdnHid){el.__cdnHid=0;el.style.visibility=""}
+ if(typeof el.onerror==="function"){try{el.onerror(new Event("error"))}catch(x){}}else if(el.hasAttribute("onerror")){try{(new Function("event",el.getAttribute("onerror"))).call(el,new Event("error"))}catch(x){}}
+ else{K.hidden++;el.style.visibility="hidden"}};
+const F0=F||window.fetch;
+const probe=b=>F0(b,{mode:"cors",credentials:"omit",cache:"no-cache"}).then(r=>{try{if(r.body)r.body.cancel()}catch(x){}return r.status},()=>0);
 document.addEventListener("error",e=>{const el=e.target;if(!el||el.tagName!=="IMG")return;const s=el.currentSrc||el.src||"";
  if(s.startsWith(SAME+"img/")){e.stopImmediatePropagation();K.rewrites++;el.src=IMG_BASE+s.slice(SAME.length);return}
  if(!s.startsWith(IMG_BASE))return;
- if(!el.__cdnTry){el.__cdnTry=1;e.stopImmediatePropagation();K.retries++;setTimeout(()=>{el.src=s+(s.includes("?")?"&":"?")+"r=1"},1500);return}
- if(!el.onerror&&!el.hasAttribute("onerror")){K.hidden++;el.style.visibility="hidden"}},true);
+ const b=baseOf(s);if(el.__cdnBase!==b){el.__cdnBase=b;el.__cdnTry=0;el.__cdnGone=0}
+ if(el.__cdnGone)return;/* known absent: the element's own handler (it already ran once) */
+ e.stopImmediatePropagation();const n=el.__cdnTry=(el.__cdnTry||0)+1;if(n===1)el.__cdnDet=!el.isConnected;
+ /* a detached preload (new Image(): life gate, portrait / silhouette probes) waits on its own onerror: the four back-off steps, then it runs */
+ if(el.__cdnDet&&n>RETRY.length){giveUp(el);return}
+ if(!el.__cdnDet)PEND.add(el);
+ if(!el.onerror&&!el.hasAttribute("onerror")&&!el.__cdnHid&&el.style.visibility!=="hidden"){el.__cdnHid=1;el.style.visibility="hidden"}
+ const wait=RETRY[Math.min(n-1,RETRY.length-1)];
+ const go=()=>{el.__cdnT=setTimeout(()=>again(el),wait)};
+ if(n<2){go();return}
+ probe(b).then(st=>{if(GONE[st]){giveUp(el);return}if(st>=200&&st<300&&n<3){again(el);return}go()})},true);
+document.addEventListener("load",e=>{const el=e.target;if(!el||el.tagName!=="IMG"||!el.__cdnBase)return;PEND.delete(el);if(el.__cdnT){clearTimeout(el.__cdnT);el.__cdnT=0}el.__cdnTry=0;if(el.__cdnHid){el.__cdnHid=0;el.style.visibility=""}},true);
+const kick=()=>{PEND.forEach(el=>{if(!el.isConnected){PEND.delete(el);return}if(el.__cdnT)again(el)})};K.kick=kick;
+addEventListener("online",kick);document.addEventListener("visibilitychange",()=>{if(!document.hidden)kick()});
+/* the line came back without an 'online' event (a weak 5G cell, a captive Wi-Fi): while pictures wait, ONE of them is probed every 5 s (never offline,
+   never in the background); it answers → every waiting picture is asked again at once (no 30 s wait), and any CDN picture landing does the same */
+let lineT=0;const lineOk=()=>{const t=Date.now();if(t-lineT<2000)return;lineT=t;kick()};
+document.addEventListener("load",e=>{const el=e.target;if(PEND.size&&el&&el.tagName==="IMG"&&(el.currentSrc||el.src||"").startsWith(IMG_BASE))lineOk()},true);
+let probing=false;setInterval(()=>{if(probing||!PEND.size||document.hidden||navigator.onLine===false)return;let el=null;for(const x of PEND){if(!x.isConnected){PEND.delete(x);continue}if(x.__cdnT){el=x;break}}if(!el)return;
+ probing=true;probe(el.__cdnBase).then(st=>{probing=false;if(st>=200&&st<300)lineOk();else if(GONE[st]&&el.__cdnT){clearTimeout(el.__cdnT);el.__cdnT=0;giveUp(el)}},()=>{probing=false})},5000);
 })();

@@ -129,12 +129,27 @@ function j59go(st,dir,from){const pg=st.__j59p||0,pages=+((st.dataset.j59pg||"")
  setTimeout(()=>{st.__j59p=pg+dir;j59lay();set(dir*W,0);void st.offsetWidth;set(0,ms);setTimeout(()=>{st.__j59anim=0;st.style.removeProperty("--j59tr")},ms+20)},ms);return true}
 /* owner 11/15 08:00Z: never a mini portrait on the stage — a person without figure art stands as the kit's full-size soft silhouette
    (unknown-fig-f / -m / -k by role, same KIT_FIG scale, men ×1.07) in a slot, with the real name chip (or "Người lạ" while unknown) */
+/* review/fig-never-grey (owner 29/11 ~16:45Z: a KNOWN person stood grey with her name after «Tải hết»): the silhouette is ONLY for a person with no
+   figure art. A person whose figure exists but whose <img> was dropped (its load failed: j39 / j28 onerror) or not made yet (FIGS not in when the
+   stage was built) gets her real figure asked for again here — on every layout (j59sched) and by the 5 s watch below — until it lands; a file the
+   CDN says is absent (jcdn: 404/403/410 → onerror) is not asked again for a minute (J59DEAD). The player never has to do anything. */
+const J59DEAD=new Map();
+function j59want(p){try{if(!p||p.kind==="kid"||p.kind==="chest"||typeof figFor!=="function"||typeof FIGS==="undefined"||!FIGS.length)return"";const s=figFor(p);
+ if(!s||/unknown-fig/.test(s))return"";const d=J59DEAD.get(s);if(d&&Date.now()-d<60000)return"";if(window.KCDN&&KCDN.isGone&&KCDN.isGone(s))return"";return s}catch(e){return""}}
+function j59real(b,im,src){const md=b.querySelector(".md");im.classList.remove("j59sil");b.classList.remove("j59silt");b.classList.add("fig");if(md)md.style.display="none";
+ im.onerror=()=>{J59DEAD.set(src,Date.now());im.remove();b.classList.remove("fig","j59silt");if(md)md.style.display="";j59sched()};im.src=src}
+/* owner 11/15 08:00Z: never a mini portrait on the stage — a person without figure art stands as the kit's full-size soft silhouette
+   (unknown-fig-f / -m / -k by role, same KIT_FIG scale, men ×1.07) in a slot, with the real name chip (or "Người lạ" while unknown) */
 function j59fill(tk){if(!tk)return;const ppl=typeof curPeople==="function"?curPeople():[];
+ tk.querySelectorAll(".tok.j59silt").forEach(b=>{const im=b.querySelector("img.j59sil");const src=im&&j59want(ppl[+b.dataset.p]);if(src)j59real(b,im,src)});
  tk.querySelectorAll(".tok:not(.fig)").forEach(b=>{const p=ppl[+b.dataset.p];if(!j59person(p)||b.querySelector(".figimg"))return;
+  const src=j59want(p);if(src){const im=document.createElement("img");im.className="figimg";im.alt="";b.insertBefore(im,b.firstChild);j59real(b,im,src);return}
   const g=kitSilG(p);
   const im=document.createElement("img");im.className="figimg j59sil";im.alt="";im.src=`img/kit/unknown-fig-${g}.webp`;
   im.onerror=()=>{im.remove();b.classList.remove("fig","j59silt");const md=b.querySelector(".md");if(md)md.style.display=""};
   const md=b.querySelector(".md");if(md)md.style.display="none";b.insertBefore(im,b.firstChild);b.classList.add("fig","j59silt")})}
+setInterval(()=>{try{if(document.hidden)return;const tk=document.getElementById("tokens");if(!tk)return;const ppl=typeof curPeople==="function"?curPeople():[];
+ for(const b of tk.querySelectorAll(".tok.j59silt,.tok:not(.fig)")){const p=ppl[+b.dataset.p];if(j59person(p)&&!b.querySelector(".figimg:not(.j59sil)")&&j59want(p)){j59sched();return}}}catch(e){}},5000);
 function j59clear(tk){const st=document.getElementById("stage");try{if(st){st.querySelectorAll(".kspet").forEach(e=>e.remove());delete st.dataset.j59pg;delete st.dataset.j59slots;st.querySelectorAll(".j59more").forEach(c=>c.remove())}}catch(e){}
  if(tk){["left","right","top","bottom","width","height"].forEach(k=>tk.style.removeProperty(k));tk.querySelectorAll(".tok").forEach(t=>{["left","bottom","display","width"].forEach(k=>t.style.removeProperty(k))})}}
 /* KIT 33.8: put the stage pets (one <img.kspet> each, static; reused between layouts) at their fixed spot: visible left edge = person's visible right edge - ov x pet width, feet on the floor line */

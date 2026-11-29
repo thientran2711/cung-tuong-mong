@@ -96,9 +96,9 @@ if(require.main===module)(async()=>{mkRoot();const srv=await server();const b=aw
  srv.man=manifest('v2',{hash:{'img/t/lazy-3.webp':'changed3000000000','img/t/fig-1.webp':'changed1000000000'},add:[['img/t/lazy-new-a.webp','new0a00000000000',SZ,'lazy'],['img/t/lazy-new-b.webp','new0b00000000000',SZ,'lazy']]});
  srv.hits.clear();srv.total=0;
  await p2.reload({waitUntil:'commit'});await p2.waitForFunction(titleUp,null,{timeout:120000,polling:250});g2=D.gameFrame(p2);await sleep(1500);
- await openOpt(g2);await sleep(2500);t=await rowText(g2);ok(/Có 4 tranh mới cần tải/.test(t),'new build: row says «Có 4 tranh mới cần tải»',t);await shot(p2,'ipad-row-new');
- srv.hits.clear();srv.total=0;await g2.evaluate(()=>CTM_OFFLINE.start());s=await until(g2,x=>x.st==='done',40000);
- ok(s.st==='done'&&[...srv.hits.keys()].every(k=>['img/t/fig-1.webp','img/t/lazy-3.webp','img/t/lazy-new-a.webp','img/t/lazy-new-b.webp'].includes(k)),'new build: ONLY the 4 changed/new files were fetched',[...srv.hits.keys()]);
+ /* review/fig-never-grey (owner 29/11 ~16:45Z «người chơi là phải bấm thế này bấm thế nọ làm sao?»): once done, a later build's new / changed files come BY THEMSELVES (no tap) */
+ s=await until(g2,x=>x.st==='done'&&x.files===42,60000);
+ ok(s.st==='done'&&[...srv.hits.keys()].every(k=>['img/t/fig-1.webp','img/t/lazy-3.webp','img/t/lazy-new-a.webp','img/t/lazy-new-b.webp'].includes(k)),'new build: ONLY the 4 changed/new files were fetched, by themselves (0 taps)',[...srv.hits.keys()]);
  /* ================= 4. a 404 file is skipped, the rest finish ================= */
  await cleanCache(p2);srv.man=manifest('v1');srv.dead=new Set(['img/t/lazy-9.webp']);srv.hits.clear();srv.total=0;
  await p2.reload({waitUntil:'commit'});await p2.waitForFunction(titleUp,null,{timeout:120000,polling:250});g2=D.gameFrame(p2);

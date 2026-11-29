@@ -474,7 +474,19 @@ function oaPause(){if(ALL.state==="run"){ALL.state="paused";oaSet({paused:1,on:1
 async function oaStart(){if(allRun&&ALL.state==="run")return;if(ALL.state==="paused"||ALL.state==="quota"||ALL.state==="offline"||ALL.state==="net"||ALL.state==="idle"){ALL.state="idle";ALL.err=""}oaSet({on:1,paused:0});
  if(!cntOn)allPlanned=false;if(!allPlanned)await allPlan();if(allList.length)runAll();oaPaint()}
 /* resume after a reload / closing the app / coming back online */
-function oaResume(){const o=oaGet();if(OFF||!o.on||o.paused)return;oaStart()}
+/* review/fig-never-grey (owner 29/11 ~16:45Z: «tôi tải xong hết rồi mà tại sao vô gan vẫn bị ... chứ tự nhiên mỗi lần có chuyện xảy ra bạn lại kêu
+   ... người chơi là phải bấm thế này bấm thế nọ»): once «Tải hết» has been DONE, it stays done by itself — a later build's new / changed files
+   (their old copies are only kept by sw.js until these land) download in the background on the next start, and once per build every file the
+   known list says is here is looked up again (oaVerify: 2 lookups at a time, a breath every 32, never under a loading / life screen); a file
+   that is gone from the cache is fetched again. Nothing for her to press. */
+function oaResume(){const o=oaGet();if(OFF||o.paused)return;if(o.on){oaStart();return}if(o.done)oaKeep()}
+async function oaKeep(){try{if(!await allPlan())return;if(allList.length){oaStart();return}await oaVerify();if(allList.length)oaStart()}catch(e){console.error("offall keep",e)}}
+let vrOn=false;
+async function oaVerify(){if(vrOn||!MAN)return;const o=oaGet();if(o.ver===MAN.v)return;vrOn=true;KLOAD.all.verify={n:0,miss:0};
+ try{const c=await caches.open(AC);const L=MAN.files.filter(f=>SEEN.has(deadKey(f))&&!allDead.has(deadKey(f)));let j=0,n=0;const V=KLOAD.all.verify;
+  const w=async()=>{while(j<L.length){while(LIFE.on||KLOAD.phase==="core"||KLOAD.phase==="ask"||ALL.state==="run")await oaSleep(400);const f=L[j++];let hit=true;
+    try{hit=(await c.keys(keyOf(f))).length>0}catch(e){}V.n++;if(!hit){V.miss++;SEEN.delete(deadKey(f));NEED.add(deadKey(f));seenDirty++}if(++n%32===0)await oaSleep(24)}};
+  await Promise.all([w(),w()]);if(V.miss){seenSave();allPlanned=false;await allPlan()}oaSet({ver:MAN.v})}catch(e){console.error("offall verify",e)}finally{vrOn=false}}
 {let n=0;const t=setInterval(()=>{if(++n>200)clearInterval(t);if(KLOAD.phase==="core"||KLOAD.phase==="ask"||KLOAD.phase==="idle"&&!MAN||!MAN&&n<20)return;clearInterval(t);setTimeout(oaResume,6000)},3000)}
 addEventListener("online",()=>{const o=oaGet();if(o.on&&!o.paused&&(ALL.state==="offline"||ALL.state==="net")&&!allRun){ALL.err="";ALL.state="idle";oaStart()}});
 addEventListener("offline",()=>{if(ALL.state==="run"){/* the loop notices on its next file */}oaPaint()});

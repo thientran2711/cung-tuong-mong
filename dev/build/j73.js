@@ -32,7 +32,7 @@ function kidFig(k){const id=kidId(k);if(!id)return null;const B=(KIDIX[kidRole(k
 function kidFigSrc(k,kind){const f=kidFig(k);if(!f)return"";return figPath(kind==="por"?f.por:(f.file||f.src))}
 /* portraits: the identity's por once it has loaded, the old face until then (or if it fails) */
 const KPORK={},KPIM=[];
-function kidPre(src){if(!src||KPORK[src]!=null)return;KPORK[src]=2;const im=new Image();im.onload=()=>{KPORK[src]=1;kitRenderSoon(250)};im.onerror=()=>{KPORK[src]=0};KPIM.push(im);im.src=src}
+kidPre.t={};function kidPre(src){if(!src)return;if(KPORK[src]===0&&Date.now()-(kidPre.t[src]||0)>60000)KPORK[src]=null;/* review/fig-never-grey: a failed child portrait is asked again a minute later */if(KPORK[src]!=null)return;KPORK[src]=2;const im=new Image();im.onload=()=>{KPORK[src]=1;kitRenderSoon(250)};im.onerror=()=>{KPORK[src]=0;kidPre.t[src]=Date.now()};KPIM.push(im);im.src=src}
 /* every band of the child's identity is fetched early, so a birthday never flashes the old face */
 /* entry-blank-r3 (review item 6): the other age bands of a child are a 'later' fetch — while the life gate / life set is still bringing the
    pictures on screen (KLIFE busy) they wait, so ~16 child portraits no longer take a slow line before her own portrait and the side cards */
