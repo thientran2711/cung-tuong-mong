@@ -50,3 +50,9 @@ Results (sequential runs; with 4 browsers in parallel 1 of 4 iPad scans once sho
 | scroll-keep-scan.js Fold 755x1000 | 87/87 kept (exit 0); map 263→263 |
 | scroll-keep.js A/B/C(60 s)/D Fold + iPad | PASS |
 | fig-never-grey.js (BUOI=20) / -sw.js | PASS / PASS |
+
+## F. LC46 long-task note (day life longTasks200 > 72 in 1 of 3 runs after scroll-keep went LIVE)
+- jk3: dropped the redundant setTimeout(k3CatTabs,0). It was a second full pass per redraw. k3CatTabs already runs in the render task, and the panel MutationObserver still re-runs it.
+- quickcheck new (scroll-keep2 + this) vs LIVE b27055c1 (iPad, CPU ×perfgate, 3 runs, all 3 day lives): tasks > 200 ms median 67 vs LIVE 81 (runs 67/67/82 vs LIVE 73/80/…). render 409/366 ms, tab 720/827 ms, buổi 2655/2249 ms. Verdict FAIL only on the absolute day ceiling 72. The LIVE runs break it too (73, 80), so it is not new to this branch. The day-life count is noisy: LC46 also saw f7dca011 at 65/35/68.
+- Not measured: whether 805d1135 itself raised the count vs f7dca011. It would need a quickcheck against f7dca011 (~15 min).
+- After the change: scroll-keep.js A PASS both devices; scroll-keep-scan iPad 25/25, Fold 83/83 (exit 0).
