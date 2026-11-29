@@ -6,7 +6,8 @@
 | FS4-speed-3 | 890422752 | 52463f6e / 7a717178dfed | Ban hoa (day 1, straight after debut «Hoàng thượng» dialog: Cúi đầu chờ xét / Dâng Cầm, no board played) | 20 | 1 | 222 | INVALID (ruling a) |
 | FS4-speed-4 | 307519312 | 52463f6e / 7a717178dfed (pin) | not resumed by E-FS4b (old harness + old build) | | ~950 | | INCOMPLETE |
 | FS4-speed-5 | 1442211035 | 695be59a02cd / dfd1383b+ (LIVE, auto-pin exit 2 = no pin), harness e0cad544 | stopped: BUILD MISMATCH at unstick reload (LIVE moved 695be59a02cd → 3fd9dd0e6880 / e00e708e; old build not servable: rt-serve-build needs origin/main + /home/user/wt) at b455 y4 rank 2; RT_TEST_RELOAD=40 PASS; PLAYSTOP kpanel «Đại trai đàn cầu phúc» b~310 y3 | 21 | 455 | | INCOMPLETE (audit: harness/no end) |
-| FS4-speed-6 | 975410329 | newest LIVE (3fd9dd0e6880), harness e0cad544 + dlgdom + debut tweak | RUNNING from 07:56Z | | | | |
+| FS4-speed-6 | 975410329 | e00e708e / 3fd9dd0e6880 (pinned local after reload), harness e0cad544 + dlgdom + debut tweak | stopped at T3 GO (old build) b~660 y5 rank 3; debut «Dâng Kỳ» OK; reload PASS; 2 kpanel PLAYSTOP («Đại phóng cung nhân», «Đại lễ tế Giao»); dead 1 («Chọn sổ» Lui, log-only); stuck 0 | | ~660 | | INCOMPLETE-clean |
+| FS4-speed-7 | 257957885 | FLIGHT 64444069, harness F 2e01affc + dlgdom + debut tweak | RUNNING from 11:56Z | | | | |
 BANHOA-KEEP4 repro (family c): speed lives 1 and 3 above, 2 of 3 die on day 1 with «Ban hoa».
 PLAYSTOP filed: «Cung nữ bị ức hiếp» buttons absent ~60 s (FS4-speed-2, y3 b295, owner DLG-CLIP).
 Harness-only: SAVE STALE every 50 buổi (stored clock unreadable), kipgo gift grid off-screen (KK78).
