@@ -1,0 +1,4 @@
+# flight2-s18n (FLIGHT BUILD 64444069, CTM_BI s=e124b118 b=fa4c99882edd t=2026-11-29T11:36Z, harness 2e01affc, fold 755x1000, cautious, seed 2026112625)
+LIFE DONE: «Ban hoa — Bị ban hoa, xuất cung» age 18 y1 buổi 1 (Điện tuyển, solo debut, rank 1 at debut), 38 taps, bugs 0 dead 0 stuck 0. Designed solo ban-hoa class (MAIN 197/198 «Giữ 4», no retry) — VALID, not a PLAYSTOP.
+Hall: Sân chờ (Làm quen với tú nữ | Đứng yên giữ sức) -> Điện tuyển «Quỳ xuống thỉnh an» -> Thái hậu card (4 answers: Con thấy kẻ nịnh hót thì lấy… | Con sẽ tự mình thận trọng lờ… | Con sẽ tâu thẳng với Hoàng t… | Con sẽ cự tuyệt lời mời gọi…) -> Hoàng thượng card (Cúi đầu chờ xét | Pha một chén trà dâng lên) -> ban hoa.
+Harness INFO line on the Hoàng thượng card: HALL ODDS BODY word «NONE» + line «Cẩn thận khi lựa chọn» (hall card body; answer cards bare by owner rule). Shots: flight2-s18n-shots/m-new-1-19.png (Thái hậu), -20.png (Hoàng thượng), end.png.
