@@ -176,3 +176,16 @@ unit D b9ec6aa2 (row9-net-r4, e-tier-b13-rv3-m2, f-tier-b2-rv, f-tier-b5-rv, d-r
 - 29/11 03:17Z G3 31eb85de LIVE. Then (MAIN 198/199): Q b77bc793 = B-QCARD-RELOAD b67b179f (RV-202) LIVE 04:49Z (buổi confirm run: no regression); P2 c73c7c5d = PLAYSTOP-DAYQ-2 d1a890c3 tests-only LIVE 04:52Z (playstop-q2 18/18, d-ps-maid 0 stoppers); HEIR = D-PS-heir c681bed3 → review/lr4-heir **593f041c** on LIVE f27e47fe, quickcheck PASS, READY TO PUSH 08:08Z to MAIN 199. TT (tuẫn táng ce54b929) handed to LR-RULES-7 session_018GAZk9aR7TFu7cgXPtwcqz.
 - ★ BUILD LESSON (found by LR-RULES-7): a sparse worktree WITHOUT audio/ makes build_site.sh drop "audio/MANIFEST.json","audio/VOICES.json" from sw.js PRE silently. My H 6e12f22e, G3 31eb85de, Q b77bc793 (+P2) shipped so; later LIVE rebuilds (dfb37c08 on) restored them. ALWAYS `git sparse-checkout add '/audio/*.json'` in lander worktrees and grep sw.js for audio/*.json before READY.
 - d-ps-heir.js must run over http (file:// leaves CDN pictures blank → false STOPs); even over http LIVE c73c7c5d STOPs on 4 Fold scenarios (harness/pre-existing).
+
+## LR-RULES-4 FINAL HANDOVER (29/11 08:10Z; ctx 44 % ≥ roll; MAIN 199 session_018GAZkCT5B1FrQ97jFKpjeK opens a successor if needed)
+### STATE
+LIVE **593f041c** (HEIR = D-PS-heir c681bed3, pushed 08:08Z). Landed by LR-RULES-4: H 6e12f22e · G3 31eb85de · Q b77bc793 · P2 c73c7c5d · HEIR 593f041c. Other rules lander: LR-RULES-7 session_018GAZk9aR7TFu7cgXPtwcqz has TT (B-ROW12 r5 tuẫn táng, RV-198 LAND ce54b929) on top of 593f041c (its own full-checkout rebuild; my review/lr4-tuantang e27a6a22 is VOID — sparse build lacked audio json).
+### OPEN (rules lane)
+- Unit F giftpick (f-giftpick-rv2): HELD — giftpick-rt «one» case dead tap 2/3; Foreman F to rule real vs flake; land only on a new F LAND sha + MAIN ruling (LAST PUSH 12:00Z, play-stoppers only).
+- DAYQ-RING r2 4f18ae40: RV-198 FAIL/HOLD → after flight.
+- Known flakes (not gates): press-keep #kveil (Fold «Tuyển chọn» row covered, under load) · row26 «Thu làm tai mắt → spy for her» (random device case) · save-unseen-lists «families not in this world» (random world) · d-ps-heir.js Fold STOPs on preg-term-normal/preg-reload/kids-grow/cycle-months also on LIVE (harness; run over http, never file://).
+### HOW (adds to LR-RULES-3 notes)
+- Lander worktrees: sparse set MUST include '/audio/*.json' (else sw.js PRE drops audio/MANIFEST.json + audio/VOICES.json). Check `grep -o 'audio/[A-Z]*\.json' sw.js` before READY.
+- This box: quickcheck ≈ 35–45 min (CORE GATES ≈ 27 min). Run browser tests only when no quickcheck is in its perf part.
+- Stack on the other lander's READY sha with CTM_LIVE_REF=<sha>; a built-only restack of a passed unit needs quickcheck ×1 (MAIN 196 rule).
+- Worktrees on disk: /home/user/wt/lr4g (Q), lr4gr (G2), lr4h (HEIR), ho4 (handover sparse). Logs /home/user/wt/logs.
