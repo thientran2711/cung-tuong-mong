@@ -67,3 +67,43 @@ Offline: flight-offline.js on 9ecf9ab0 Fold → «Tải hết» ran 4 min (stopp
 - C7 ★ (maid-ipad-12, iPad 1180x820, LIVE c73c7c5d, right after reload + title «Chơi một mình» → «Tiếp tục kiếp này» at b201, y2 tháng 7): an EMPTY «Chọn sổ» shell (title + subtitle, no slots) stayed on top of the loaded board; its ✕ «Lui» tapped 3× for real = no effect; then the queued «Chủ thưởng» card replaced it and play went on (no reload, no stuck). Same robot line once more at b201-ish (C5). Not a play-stopper (cleared itself), but a person sees a dead ✕ on a blank box after «Tiếp tục» → after-flight / or MAIN if cheap. Shots (not in git): /home/user/wt/flout/maid-ipad-12/shots-maid-ipad-12/m-new-202-121.png, noeffect-1795936954884.png.
 - C4+ (maid-fold-21, Fold, LIVE f27e47fe): robot «DEAD BUTTON Giao hảo › Chọn» = the «ĐIỀU Chương 2: Một ánh mắt rồng» card (has ✕) on top → harness noise, same as C4.
 - C8 (nit, Fold, pun-fold-15 b~250): «Hoàng thượng lật thẻ bài» scene (.kmov) — its «?» help button sits under the big chosen-consort portrait (img.kpor.kporz covers it); «Ta biết rồi» works. Not a stopper.
+
+## r2 FINAL (29/11 13:35Z, B-FINAL-LIVES r2 session_01N1tNP5kgSwPntcQab9Nqi; START_CTX ~4 %)
+PRIORITY #1 CHECK: brief briefs/b-final-lives.md + r1 «## HANDOVER» | reused: dev/test/flight-offline.js + dev/test/robot-rt.js + dev/test/rt-serve-build.sh (main 64444069), punish hooks pshunt/hook-conf/demo/cold.js (review/b-ps-punish d926ef6a) | claims: this seat only. No new harness. Container-local test-only patches (not pushed): robot-rt RT_RELOAD_EVERY (r1 patch) + RT_TEST_PUN hook (ported from d926ef6a) + RT_SW=1 (service worker allowed) + RT_OFFLINE_AT=n (context.setOffline(true) at buổi n: real-tap OFFLINE play + offline reloads); flight-offline random JS-clicker no longer picks exit roads (it chose «kiếp mới»-type options → new person mid-test).
+FINAL LIVE sha = **64444069** (MAIN 200 PUSHED 11:47Z, build b fa4c99882edd, s e124b118); ls-remote main = 64444069 at 12:01Z and 13:30Z (no push after 12:00Z). All results below on 64444069, served locally by rt-serve-build (self-check 137/137 paths 200). Max 2 Chromiums at once, load avg ≤ 3.5.
+
+**PLAY-STOPPERS: 0.**
+
+### 1. Offline (flight-offline.js, «Tải hết» 4 min → stopped by headless quota «Máy hết chỗ ~690–920 MB» = test-env limit; pre=4, buoi=20)
+| check | Fold 755x1000 | iPad 1180x820 |
+|---|---|---|
+| SW controls the game before offline | PASS | PASS |
+| offline reload boots to title (no network) | PASS | PASS |
+| online save loads offline (same name + turn) | PASS | PASS |
+| 20 buổi offline (JS clicker) | FAIL 7/20 (harness) | FAIL 10/20 (harness) |
+| background music offline | PASS | PASS |
+| save after offline play restores after offline reload | PASS | PASS |
+| no file outside assets.json | FAIL img/_index.json (+ junk «#n») | FAIL same |
+| every cached file answers offline | FAIL sfx-rain.mp3 ERR_ABORTED (aborted play, not missing) | PASS |
+| no JS error offline | PASS | PASS |
+- «20 buổi» FAIL = harness: its JS clicker does not press the «Tiếp theo» of the scene card (shot: «Bình minh mùa xuân · Tháng ba» card, «Tiếp theo» visible = way out) and waits 12 s per try. Picture blank there only because the bounded download (quota) never fetched it.
+- Real-tap OFFLINE play instead (robot-rt, SW allowed, network cut by setOffline): nc-ipad-2 iPad origin nc cut at b25 → 35 buổi offline + 1 offline reload/«Tiếp tục» (b40); resumed b60, cut again at b61 → 29 buổi offline + offline reloads b61, b81 → save restored each time, 0 rewind, 0 page errors, life to b90. 
+- Dry runs on 9ecf9ab0-chain builds: db076d7d Fold dry run FAILED boot («Cửa cung chưa mở được», rkOfFace/promoReqP «reading 'n'/'s'») — cause = harness-made life (nlNew()+start() + random clicker took an exit road → S.rank broken), same as MAIN 201 13:27Z triage line; not seen on 64444069 runs, not reachable by real taps in 6 lives.
+
+### 2. Real-tap lives (robot-rt, 60–90 buổi each, reload + «Chơi một mình» → «Tiếp tục» every 20 buổi)
+| life | dev | origin / road | buổi | reload+«Tiếp tục» | dead btn | stuck | page err | save rewind | bugs |
+|---|---|---|---|---|---|---|---|---|---|
+| maid-fold-1 | Fold | cnv (cung nữ) | 60 | 2 | 0 | 0 | 0 | 0 | 0 |
+| cons-fold-6 | Fold | nc (phi tần) | 60 | 2 | 0 | 0 | 0 | 0 | 0 |
+| pun-fold-3 | Fold | nc + cấm túc b5 → giáng b25 → lãnh cung b45 | 70 | 2 | 0 | 0 | 0 | 0 | 0 |
+| maid-ipad-5 | iPad | cnv | 60 | 2 | 0 | 0 | 0 | 0 | 0 |
+| nc-ipad-2 | iPad | nc (kpanel khdlg path) + OFFLINE b25–60, b61–90 | 90 | 3 (2 offline) | 0 | 0 | 0 | 0 | 2 (R2-1) |
+| pun-ipad-4 | iPad | nc + cấm túc b5 → giáng b25 → lãnh cung b45 | 60 | 1 | 0 | 0 | 0 | 0 | 1 (R2-2) |
+- kpanel no-way-out («Cung nữ bị ức hiếp» family): 0 in all 6 lives (2 iPad origin nc).
+- Empty «Chọn sổ» shell (C7): 0 in the lives; plus a hand probe on copies of the maid-fold-1 / nc-ipad-2 profiles: 3× Fold + 3× iPad page reload → «Chơi một mình» → «Tiếp tục kiếp này» → straight to the board, no «Chọn sổ» dialog left, 0 page errors (shot cs-fold-2: clean Tích Cần viện board). C7 = FIXED on 64444069 (F-CHONSO c2f32fbf).
+
+### BUG candidates (after flight, none blocks play)
+- R2-1 (iPad, OFFLINE, nc-ipad-2 y1 t4 and y1 ~t6): full-screen «Đang bày cảnh…» veil (#kveil, no button) right after real taps on scene areas («Đi làm: tới Dư đồ» → AREA taps); robot flagged «no way out» ~7 s later and its unstick reload (title → «Tiếp tục») went on fine (save intact). Hand probe offline, same profile: goTo 6 places → veil never shown → not reproduced; unknown if it clears by itself given time. If it hangs for a person offline, reload + «Tiếp tục» is the way out. Shot (not in git): /home/user/wt/r2/nc-ipad-2/shots-nc-ipad-2/nohit-1795955413000.png.
+- R2-2 (iPad, pun-ipad-4 ~b30): robot «item pick grid: the confirm «kipgo» stays off-screen after 8 real scrolls» — known family E-S5-kipgo (dev/handover/robot/stuck/E-S5-kipgo-kri-xl); life went on, 0 stuck.
+- R2-3 (offline both devices): the game asks for img/_index.json, which is not in assets.json → never cached by «Tải hết»; offline the request fails with no JS error and play goes on. Cheap after-flight add to the manifest.
+- R2-4 (smoke on db076d7d, Fold): robot «DEAD BUTTON» on exit road «Xin chủ cho đi hầu cung khác › Chọn» covered by div#mb.body (Tích Cần viện) — once, not on 64444069 lives.
