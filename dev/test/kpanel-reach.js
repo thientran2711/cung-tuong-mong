@@ -4,9 +4,12 @@
       (1) the card never carries the gift marker kgiftdlg (jgift clears it before every paint);
       (2) a healthy card is not touched by the guard (no .kdreach, the options reach by their own scroller);
       (3) E-FS2 state forced on the open card (fit classes gone, the body made non-scrolling): within the guard's watch EVERY option is reached
-          with the real mouse wheel over the panel (elementFromPoint hits it) — KIT 32.5d kitDlgReach.
+          with the real mouse wheel over the panel (elementFromPoint hits it) — KIT 32.5d kitDlgReach;
+      (3b) the exact E-FS2 ipad-14 dlgDom state (options inside a div.k3right with inline max-height 0, #mb at its end): same check.
+      Both forced states are first proven dead ends (0 options hit, nothing scrolls) in the same tick, before any guard pass.
+      Healthy dialogs (gift dialog, kdscroll world card) keep their classes and option rects exactly over the guard's watch.
    B  world card first → gift dialog (must still carry kgiftdlg: the gift look is kept) → ✕ → the same card again: (1)(2) again.
-   MUTATE: drop the jgift clear → (1) FAILS; drop kitDlgReach → (3) FAILS.
+   MUTATE: drop the jgift clear → (1) FAILS; drop kitDlgReach → (3) + (3b) FAIL.
    usage: node dev/test/kpanel-reach.js <url> [WxH,...]   default 1180x820,755x1000   (exit 1 on any FAIL) */
 const {chromium}=require('playwright');const [,,URL,SIZES]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
 const VPS=(SIZES||'1180x820,755x1000').split(',');
@@ -43,12 +46,16 @@ const VPS=(SIZES||'1180x820,755x1000').split(',');
      return {n:B.length,hit,P:[P.left+P.width/2,Math.max(P.top,0)+Math.min(P.height,innerHeight)/2]}});n=g.n;g.hit.forEach(i=>seen.add(i));if(seen.size>=n)break;
     await p.mouse.move(g.P[0],g.P[1]);await p.mouse.wheel(0,i<7?300:-300);await sleep(250)}
    return {n,seen:seen.size}};
+  /* «untouched»: the guard may only ever add .kdreach — on a healthy dialog the dialog classes and every option's rect stay exactly the same over the guard's watch */
+  const snap=()=>p.evaluate(()=>{const d=document.querySelector('#modal .dlg');return JSON.stringify([d.className,[...d.querySelectorAll('button.opt')].map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]})])});
+  const untouched=async(tag)=>{const a=await snap();await sleep(1800);const b2=await snap();if(a!==b2||/kdreach/.test(b2))fail(sz,tag+' healthy dialog untouched by the guard',a.slice(0,160)+' → '+b2.slice(0,160));else pass(sz,tag+' healthy dialog untouched by the guard')};
   const check=async(tag)=>{const s=await st();if(/kgiftdlg/.test(s.cls))fail(sz,tag+' (1) card carries kgiftdlg',s.cls);else pass(sz,tag+' (1) no kgiftdlg',s.cls);
-   await sleep(1700);const s2=await st();if(/kdreach/.test(s2.cls))fail(sz,tag+' (2) guard fired on a healthy card',s2.cls);else pass(sz,tag+' (2) healthy card untouched');
+   await untouched(tag+' (2) card');
    const R=await reach();if(R.seen<R.n)fail(sz,tag+' healthy card options reach',`${R.seen}/${R.n}`);else pass(sz,tag+' healthy card options reach',`${R.seen}/${R.n}`)};
   try{
    /* ---- order A ---- */
    await gift();let s=await st();if(s.pid!=='giftpick'||!/kgiftdlg/.test(s.cls))fail(sz,'A gift dialog open + decorated',JSON.stringify(s));else pass(sz,'A gift dialog open + decorated');
+   await untouched('A (2) gift dialog');
    if(!(await closeX()))fail(sz,'A ✕ closes the gift dialog');
    let r=await card();if(r!=='ok'){fail(sz,'A world card shown',r)}else{await check('A');
     /* (3) the E-FS2 state: fit classes gone + the body does not scroll */
@@ -59,9 +66,19 @@ const VPS=(SIZES||'1180x820,755x1000').split(',');
     await sleep(1800);const s3=await st();const R=await reach();
     if(R.seen<R.n)fail(sz,'A (3) E-FS2 state: options reachable',`${R.seen}/${R.n} (before guard ${pre.seen}/${pre.n} hit) cls=${s3.cls}`);else pass(sz,'A (3) E-FS2 state: options reachable',`${R.seen}/${R.n} (before guard ${pre.seen}/${pre.n}) cls=${s3.cls}`);
     if(pre.seen>=pre.n||pre.sc)fail(sz,'A (3) forced E-FS2 state is a real dead end before the guard',JSON.stringify(pre));else pass(sz,'A (3) forced E-FS2 state is a real dead end before the guard',JSON.stringify(pre))}
+   /* (3b) the E-FS2 ipad-14 state (dlgDom dump, build 695be59a02cd): live-frame leftovers without their classes — the option list inside a
+      div.k3right with inline max-height 0 / overflow auto at the bottom of #mb, #mb scrolled to its end */
+   await clearQ();r=await card();if(r!=='ok')fail(sz,'A3b world card shown',r);else{
+    const pre=await p.evaluate(()=>{const d=document.querySelector('#modal .dlg');d.className='dlg kpsc kpanel';const mb=document.getElementById('mb');const o=mb.querySelector('.opts');
+     const R=document.createElement('div');R.className='k3right';R.style.maxHeight='0px';R.style.overflow='auto';mb.appendChild(R);R.appendChild(o);mb.scrollTop=mb.scrollHeight;
+     const B=[...d.querySelectorAll('button.opt[data-m]')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length);const seen=B.filter(b=>{const r=b.getBoundingClientRect();const y=r.top+Math.min(r.height/2,24);if(y<0||y>innerHeight)return false;const e=document.elementFromPoint(r.left+r.width/2,y);return e&&(e===b||b.contains(e))}).length;
+     return {n:B.length,seen,k3h:R.clientHeight,k3sh:R.scrollHeight}});
+    if(pre.seen>0||pre.k3h>0)fail(sz,'A (3b) ipad-14 state is a real dead end before the guard',JSON.stringify(pre));else pass(sz,'A (3b) ipad-14 state is a real dead end before the guard',JSON.stringify(pre));
+    await sleep(1800);const R=await reach();const s4=await st();if(R.seen<R.n)fail(sz,'A (3b) ipad-14 state: options reachable',`${R.seen}/${R.n} cls=${s4.cls}`);else pass(sz,'A (3b) ipad-14 state: options reachable',`${R.seen}/${R.n} cls=${s4.cls}`)}
    /* ---- order B ---- */
    await clearQ();r=await card();if(r!=='ok')fail(sz,'B world card shown',r);else await check('B1');
    await gift();s=await st();if(s.pid!=='giftpick'||!/kgiftdlg/.test(s.cls))fail(sz,'B gift dialog keeps its look (kgiftdlg)',JSON.stringify(s));else pass(sz,'B gift dialog keeps its look (kgiftdlg)');
+   await untouched('B gift dialog');
    if(!(await closeX()))fail(sz,'B ✕ closes the gift dialog');
    r=await card();if(r!=='ok')fail(sz,'B world card shown again',r);else await check('B2');
   }catch(e){fail(sz,'exception',e.message.slice(0,200))}
