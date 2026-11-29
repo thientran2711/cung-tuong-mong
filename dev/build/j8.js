@@ -425,13 +425,28 @@ function nx(b,note,p){const m=BAL.night.mood[S.emp.mood];const v=b+m;const VO=BA
 function nightFx(s){const BN=BAL.night;S.tablet=0;S.nights++;S.nightLog.push(wk());const NG=nightGain(s),g=NG.sung;apply({sung:g});S.an=cl(S.an+NG.an,0,100);ghenAll(BN.ghen,"ngươi được thị tẩm");
  if(giuBlocked(S))pushFront(mkP("giu"),"Giữ hay không giữ");else night(S);
  if(empGive(S,BN.bestow+s*BN.bestowS,"night"))bestow(S,"night");log(`Thị tẩm. ${sgStat(g)} · Ân tình +${NG.an}.`)}
-PEND.night2=p=>{const s=p.s,v=liveRivals(false).slice().sort((a,b)=>a.rel-b.rel)[0],son=mySons()[0],o1=od(BAL.odb.j8.odO1+S.an/2+s*4),o2=od(pillowO(S,s)),o3=od(BAL.odb.j8.odO3+S.an/2+s*3);
+/* WHISPER-TGT (owner 29/11 ~20:22Z «đổi cái đối tượng để mình thì thầm nói xấu», OD L2843; laws 1 / 6b / 7 / 9 / 11): a pillow-talk card that names
+   ONE person never picks that person for her. «Thì thầm nói xấu…» opens the kit person picker (kgt portrait cards + «Thôi» = kit ✕) of the
+   rivals she REALLY knows (knows(), law 6b: a stranger is never offered, so no masked «Tần» / grey silhouette), each with its own odds word
+   (pillowO with the target: his favour for her + the speaker's Tâm cơ, BAL.tw.g.pillow.o, the same rule an NPC uses on her, law 1);
+   the one she resents most (the old auto pick) comes first. Same for «Xin cho con…» when she has more than one son. The picker is night2
+   itself (pp.pick), so every night2 wrapper (night stamp jnight, log order jlogsync, co-op NAF_NT, the night scene j11 / jne) keeps working;
+   the night's gains (nightFx) are paid once, when the talk is chosen. */
+/* «really knows» = the game's ONE knowledge record (j61 S.known): her face AND her name (kitKnown + kitKnownName); knows() only when j61 is absent */
+function n2Knows(v){try{if(typeof kitKnownName==="function"&&typeof kitKnown==="function")return kitKnown(v)!==false&&kitKnownName(v)!==false}catch(e){}return knows(v)}
+function n2Known(){return liveRivals(false).filter(v=>v&&v!==S&&n2Knows(v)).sort((a,b)=>a.rel-b.rel)}
+function n2SlX(o){const G=BAL.tw.g.pillow;return `${word(o)} · thành: nàng Sủng -${G.hit}, nàng quý ngươi -${G.rel} · hỏng: ${DG()?`ngài đa nghi, quay ra nghi ngươi: Sủng -${G.dg[0]}, Danh -${G.dg[1]}`:`Sủng -${G.fail}`}`}
+PEND.night2=p=>{const s=p.s,T=n2Known(),v=T[0],sons=mySons(),son=sons[0],o1=od(BAL.odb.j8.odO1+S.an/2+s*4),o3=od(BAL.odb.j8.odO3+S.an/2+s*3),oT=t=>od(pillowO(S,s,t));
  const txt=s>=BAL.nightEnd.warm?"Ngài khẽ cười, kéo ngươi lại gần. Tấm rèm thêu uyên ương buông xuống; ngọn nến đỏ chập chờn rồi lụi, chỉ còn tiếng mưa xuân trên mái ngói.":s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, rồi màn the khép lại.":"Ngài có vẻ xa cách. Đêm trôi qua lặng lẽ sau tấm màn vàng.";
- const go=f=>()=>{nightFx(s);f()};
+ const go=f=>()=>{nightFx(s);f()};const back={n:"Thôi",fx:{},go:()=>pushFront(mkP("night2",{s,ex:p.ex,nd:p.nd}),"Đêm thị tẩm")};
+ const sonGo=k=>go(()=>{if(roll(o3))k.fond=cl(k.fond+BAL.eff.j8.fondGo,0,100);else S.an=cl(S.an-2,0,100)}),sonX=`${word(o3)} · thành: ngài thương con ${balSg(BAL.eff.j8.fondGo)}`;
+ if(p.pick==="tw"&&T.length)return{cls:"night",who:pEmp(),t:`<p class="past">Gối đầu, nửa đêm. Ngươi muốn nói xấu ai?</p>`,o:T.map(t=>({kgt:t,n:t.name,fx:{},x:n2SlX(oT(t)),go:go(()=>pillowDo(S,t,oT(t)))})).concat([back])};
+ if(p.pick==="son"&&sons.length)return{cls:"night",who:pEmp(),t:`<p class="past">Gối đầu, nửa đêm. Ngươi muốn xin cho con nào?</p>`,o:sons.map(k=>({kgp:k,n:k.name,fx:{},x:sonX,go:sonGo(k)})).concat([back])};
  const O=[{n:"Xin ân cho gia đình",fx:{},x:`${word(o1)} · thành: Danh ${balSg(BAL.eff.j8.danhGo)}, Bạc ${balSg(BAL.eff.j8.bacGo)} · hỏng: Sủng ${balSg(BAL.eff.j8.sungGo)}`,go:go(()=>apply(roll(o1)?{danh:BAL.eff.j8.danhGo,bac:BAL.eff.j8.bacGo}:{sung:BAL.eff.j8.sungGo}))},
   {n:"Xin tha cho cung nữ bị phạt",fx:{},x:`Đức ${balSg(BAL.rl.j8.ducGo)}, Ân tình ${balSg(BAL.eff.j8.anGoMaid)}`,go:go(()=>{apply({duc:BAL.rl.j8.ducGo});S.an=cl(S.an+BAL.eff.j8.anGoMaid,0,100)})}];
- {const G=BAL.tw.g.pillow;if(v)O.push({n:`Thì thầm nói xấu ${v.name}`,fx:{},x:`${word(o2)} · thành: nàng Sủng -${G.hit}, nàng quý ngươi -${G.rel} · hỏng: ${DG()?`ngài đa nghi, quay ra nghi ngươi: Sủng -${G.dg[0]}, Danh -${G.dg[1]}`:`Sủng -${G.fail}`}`,go:go(()=>pillowDo(S,v,o2))})}
- if(son)O.push({n:`Xin cho ${son.name}`,fx:{},x:`${word(o3)} · thành: ngài thương con ${balSg(BAL.eff.j8.fondGo)}`,go:go(()=>{if(roll(o3))son.fond=cl(son.fond+BAL.eff.j8.fondGo,0,100);else S.an=cl(S.an-2,0,100)})});
+ if(v)O.push({n:"Thì thầm nói xấu…",fx:{},x:`${n2SlX(oT(v))} · chọn người: ${T.length>1?`${v.name} hay ${T.length-1} người khác ngươi biết`:v.name}`,go:()=>pushFront(mkP("night2",{s,ex:p.ex,nd:p.nd,pick:"tw"}),"Đêm thị tẩm")});
+ if(sons.length>1)O.push({n:"Xin cho con…",fx:{},x:`${sonX} · chọn con: ${sons.map(k=>k.name).join(", ")}`,go:()=>pushFront(mkP("night2",{s,ex:p.ex,nd:p.nd,pick:"son"}),"Đêm thị tẩm")});
+ else if(son)O.push({n:`Xin cho ${son.name}`,fx:{},x:sonX,go:sonGo(son)});
  O.push({n:"Im lặng, tựa vai ngài",fx:{},x:`Ân tình ${balSg(BAL.eff.j8.anLean)}`,go:go(()=>{S.an=cl(S.an+BAL.eff.j8.anLean,0,100)})});
  return{cls:"night",who:pEmp(),t:`${p.ex?`<p class="past">${p.ex}</p>`:""}<p>${txt}</p><p class="past">Gối đầu, nửa đêm. Ngươi muốn nói gì?</p>`,o:O}};
 PEND.giu=()=>{const o1=od(BAL.odb.j8.odO1_2+S.tamco/3),o2=od(BAL.odb.j8.odO2+S.an/2);return{who:pTH(),t:"<p>Sáng sớm, tổng quản Kính sự phòng quỳ ngoài điện hỏi theo lệ: “Giữ hay không giữ?”</p><p>Lời Thái hậu truyền xuống: phẩm vị thấp, không được giữ long thai.</p>",o:[
