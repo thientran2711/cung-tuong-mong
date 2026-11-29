@@ -1,2 +1,5 @@
 # flight2-s22f finds (s22 #3)
 nohit-nghi-ngoi-dump-min.json: robot «no way out» on .dlg «Nghỉ ngơi» (y1 t8 b1, host-mode cover, LIVE fa41179e). Top layer class `dlg kpsc kipdlg kpanel`; both option buttons (`opt ka kart kopt khideout kodw`) exist in the DOM with rects but carry `khideout` and none is hit-testable (`hit:false`), i.e. cards present but not dealt/shown = the known kpanel family (F c1: fix 9ecf9ab0/db076d7d on LC42, not LIVE). .k3right not present in this dialog's element list. Screenshot not committed (owner rule: shots never in git); it showed the dialog picture only, blurred.
+
+## 2nd repeat: .dlg «Đại hàn, tuyết lớn» (y1 t10 b3, buổi ~130)
+nohit-dai-han-dump-min.json. Top layer `dlg kpsc kpanel` (no khideout this time). 3 visible option buttons (`opt ka kart kopt`, 530x132 each) have rects y=1328/1468/1608 = all BELOW the visible host-mode cover screen, nothing scrolls, hit:false → options exist but are positioned off-screen. No .k3right element listed. Robot recovered via unstick lvl 3 (stuck 0). Different symptom from «Nghỉ ngơi» (that one had khideout, cards not dealt).

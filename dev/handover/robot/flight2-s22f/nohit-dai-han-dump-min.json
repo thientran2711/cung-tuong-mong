@@ -1,0 +1,663 @@
+{
+ "at": "2026-11-29T10:43:28.463Z",
+ "url": "http://127.0.0.1:8762/?khost=1&krot=1",
+ "S": {
+  "name": "Hoa Thanh Nhã",
+  "year": 1,
+  "turn": 10,
+  "tuan": 1,
+  "buoi": 3,
+  "dead": false,
+  "rank": 1,
+  "place": "home"
+ },
+ "top": {
+  "cls": "dlg kpsc kpanel",
+  "id": "",
+  "els": [
+   {
+    "tag": "IMG",
+    "cls": "kpor kporz",
+    "ds": "kav,i,kpz,kpf,kpt,kpx,kld",
+    "dis": false,
+    "pe": "none",
+    "t": "",
+    "r": [
+     338,
+     950,
+     47,
+     61
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "kemo kemo-ghen kemo-m-flicker",
+    "ds": "emo,kemop,kemo,kemow,kemoc,kld,kemos",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     951,
+     13,
+     13
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "kpor kporz",
+    "ds": "kav,i,kpz,kpf,kpt,kpx,kld",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "IMG",
+    "cls": "kemo kemo-ghen kemo-m-flicker",
+    "ds": "emo,kemop,kemo,kemow,kemoc,kld,kemos",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Khen nàng ta nhân hậu, mời nàng ta cùng ",
+    "r": [
+     325,
+     1328,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1364,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-tall kartf2 kopic kok",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1364,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "ds": "kld",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1364,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kabody",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Khen nàng ta nhân hậu, mời nàng ta cùng ",
+    "r": [
+     406,
+     1368,
+     438,
+     53
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kat",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Khen nàng ta nhân hậu, mời nàng ta cùng ",
+    "r": [
+     406,
+     1368,
+     438,
+     19
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kan",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Khen nàng ta nhân hậu, mời nàng ta cùng ",
+    "r": [
+     406,
+     1368,
+     414,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SMALL",
+    "cls": "kb",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnSức 5ĐượcHoàng hậu Tưởng Kiều Ân thiệ",
+    "r": [
+     406,
+     1387,
+     438,
+     34
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-ton",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnSức 5",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn",
+    "r": [
+     406,
+     1387,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức 5",
+    "r": [
+     446,
+     1387,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef r kef1",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức 5",
+    "r": [
+     446,
+     1387,
+     34,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-duoc kb-t",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "ĐượcHoàng hậu Tưởng Kiều Ân thiện cảm ++",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Được",
+    "r": [
+     406,
+     1404,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Hoàng hậu Tưởng Kiều Ân thiện cảm ++",
+    "r": [
+     446,
+     1404,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef g kef1",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Hoàng hậu Tưởng Kiều Ân thiện cảm ++",
+    "r": [
+     446,
+     1404,
+     230,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "B",
+    "cls": "kname",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Hoàng hậu Tưởng Kiều Ân",
+    "r": [
+     446,
+     1404,
+     149,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kti",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Hoàng hậu",
+    "r": [
+     446,
+     1405,
+     60,
+     14
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Góp áo và chăn cùng nàng taTốnBạc 40Được",
+    "r": [
+     325,
+     1468,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1504,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-tall kartf2 kopic kok",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1504,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "ds": "kld,phOrig",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1504,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kabody",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Góp áo và chăn cùng nàng taTốnBạc 40Được",
+    "r": [
+     406,
+     1508,
+     438,
+     53
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kat",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Góp áo và chăn cùng nàng ta",
+    "r": [
+     406,
+     1508,
+     438,
+     19
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kan",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Góp áo và chăn cùng nàng ta",
+    "r": [
+     406,
+     1508,
+     414,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SMALL",
+    "cls": "kb",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnBạc 40ĐượcDanh ++",
+    "r": [
+     406,
+     1527,
+     438,
+     34
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-ton",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnBạc 40",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn",
+    "r": [
+     406,
+     1527,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Bạc 40",
+    "r": [
+     446,
+     1527,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef r kef1",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Bạc 40",
+    "r": [
+     446,
+     1527,
+     44,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-duoc kb-t",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "ĐượcDanh ++",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Được",
+    "r": [
+     406,
+     1544,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Danh ++",
+    "r": [
+     446,
+     1544,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef g kef1",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Danh ++",
+    "r": [
+     446,
+     1544,
+     50,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Nói mình chẳng dư, xin lỗiTốnDanh 6ĐượcB",
+    "r": [
+     325,
+     1608,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1644,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   }
+  ]
+ },
+ "Q": [
+  "Hoàng thượng"
+ ]
+}
