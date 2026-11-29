@@ -8,7 +8,7 @@
            the same existing buttons itself (j21 seeBtn / scoutBtn «Sai tai mắt dò nơi ở» / visitBtn, jgift courtMeet). The kit only owns the LOOK: title «Tìm gặp» /
            «Ghé cung», one short small line (place · odds word · khắc, or the lock reason), the source button's data-* attributes + disabled state are kept.
    Every other pcard (Việc nhờ, Kỳ tuyển tú, Giao tình, dialogs) keeps LIVE §6.4 unchanged. Built INSIDE the card after kitPcFix/kitPcKeyFit (no observer). */
-const KPP={ws:46,wsMin:30,fSteps:[1,.96,.92,.89,.86],cur:"info",tabs:[["info","Thông tin"],["hab","Thói quen"],["rel","Giao tình"]],on:["court","rv","men","staff","kid","kvo","kin","hon","qt"]};
+const KPP={ws:46,wsMin:30,wsLeftMin:26 /* KK84 K-PP-FIT: smallest wear slot under the portrait */,fSteps:[1,.96,.92,.89,.86],cur:"info",tabs:[["info","Thông tin"],["hab","Thói quen"],["rel","Giao tình"]],on:["court","rv","men","staff","kid","kvo","kin","hon","qt"]};
 /* who is this card about: pcard stamps the face key (pv/pEmp/pTH/pMaid f.w) as data-kppw; men / staff / kids fall back to the name */
 function kppWho(pc){try{if(pc.dataset.amw&&typeof window.amWhoOf==="function"){const W=window.amWhoOf(pc.dataset.amw);if(W)return W}/* ACT-MOVE stamps staff / kids / lãnh cung cards */
  const w=(pc.dataset.kppw||"").split(":"),k=w[0];
@@ -69,8 +69,19 @@ function kitPPWear(pc){try{const kw=pc.querySelector(':scope>.pcr>.kppv[data-v="
  const W=kw.clientWidth,g=4;const z=Math.max(KPP.wsMin,Math.min(KPP.ws,Math.floor((W-g*(n-1))/n)));kw.style.setProperty("--kppws",z+"px")}catch(e){}}
 window.kitPPWear=kitPPWear;
 /* the open tab never scrolls when a step smaller text fits it: font steps 1 → KPP.fMin em (like the name font-fit); still too long at the floor → that tab scrolls on its own (never cut) */
-function kitPPFitTab(pc){try{const v=pc.querySelector(`:scope>.pcr>.kppv[data-v="${pc.dataset.kppv}"]`);if(!v||!v.offsetParent)return;v.style.removeProperty("--kppif");
- for(const f of KPP.fSteps){v.style.setProperty("--kppif",f);if(v.scrollHeight<=v.clientHeight+1)return}}catch(e){}}
+function kppSteps(v){v.style.removeProperty("--kppif");for(const f of KPP.fSteps){v.style.setProperty("--kppif",f);if(v.scrollHeight<=v.clientHeight+1)return true}return false}
+function kitPPFitTab(pc){try{const v=pc.querySelector(`:scope>.pcr>.kppv[data-v="${pc.dataset.kppv}"]`);if(!v||!v.offsetParent)return;
+ /* KK84 K-PP-FIT (RV-202 F1 on the habit tab, law 10: a long card — Hoàng hậu with a child row, «Thân thể hao tổn sau sinh nở», face chips — still scrolled «Thông tin» at the font floor and the wear row hid under the
+    button bar): the wear row («Đang đeo» slots, .kwear) goes back into «Thông tin» first; when «Thông tin» still overflows at the floor step it moves UNDER THE PORTRAIT in the left column
+    (the empty room under the frame) when it fits there whole, then the steps run again. Nothing cut, nothing copied (the real node moves). */
+ const L=pc.querySelector(":scope>.pcl"),info=pc.querySelector(':scope>.pcr>.kppv[data-v="info"]');const lw=L&&L.querySelector(":scope>.kwear.kpplw");
+ if(lw&&info){lw.classList.remove("kpplw");delete lw.dataset.kppz;info.appendChild(lw);kitPPWear(pc)}
+ if(kppSteps(v)||v.dataset.v!=="info"||!L)return;const kw=info.querySelector(":scope>.kwear");if(!kw)return;
+ const lr=L.getBoundingClientRect(),used=[...L.children].filter(c=>c.offsetParent&&!c.matches(".kwear")).reduce((m,c)=>Math.max(m,c.getBoundingClientRect().bottom),lr.top);
+ const room=lr.bottom-used-4,n=kw.querySelectorAll(":scope>.kitem").length,W=L.clientWidth-8,g=4;let z=0;
+ /* the slot size under the portrait: the biggest of KPP.ws … KPP.wsMin whose rows fit the room (rows wrap, centred) */
+ for(let t=KPP.ws;t>=KPP.wsLeftMin;t--){const per=Math.max(1,Math.floor((W+g)/(t+g))),rows=Math.ceil(n/per);if(rows*t+(rows-1)*g<=room){z=t;break}}
+ if(n&&z){kw.classList.add("kpplw");kw.style.setProperty("--kppws",z+"px");kw.dataset.kppz=z;L.appendChild(kw)}kppSteps(v)}catch(e){}}
 window.kitPPFitTab=kitPPFitTab;
 function kppOn(pc){try{return pc.closest("#panel")&&typeof tab!=="undefined"&&KPP.on.includes(tab)}catch(e){return false}}
 function kitPP(pc,force){try{if(!pc||!pc.classList||!pc.classList.contains("kpwide")||!pc.matches("[data-k2]")||!(force===true||pc.dataset.kpp==="1"||kppOn(pc)))return;const L=pc.querySelector(":scope > .pcl"),R=pc.querySelector(":scope > .pcr");if(!L||!R)return;
@@ -128,6 +139,9 @@ ${P}>.pcr>.kppv[data-v="info"] .pcf{max-height:none!important;overflow:visible!i
 ${P}>.pcr>.kppv .kwear{float:none;width:auto;margin:6px 0 0;display:flex!important;flex-wrap:wrap;gap:4px;align-items:flex-start}
 ${P}>.pcr>.kppv .kwear>.kitem{flex:0 0 var(--kppws,46px)!important;width:var(--kppws,46px)!important;max-width:var(--kppws,46px)!important;min-width:0!important}
 ${P}>.pcr>.kppv .kwear>.kitem .kitb{width:var(--kppws,46px)!important;height:var(--kppws,46px)!important}
+${P}>.pcl>.kwear.kpplw{float:none;width:auto;align-self:stretch;margin:4px 0 0;display:flex!important;flex-wrap:wrap;gap:4px;justify-content:center;align-items:flex-start}
+${P}>.pcl>.kwear.kpplw>.kitem{flex:0 0 var(--kppws,46px)!important;width:var(--kppws,46px)!important;max-width:var(--kppws,46px)!important;min-width:0!important}
+${P}>.pcl>.kwear.kpplw>.kitem .kitb{width:var(--kppws,46px)!important;height:var(--kppws,46px)!important}
 `;document.head.appendChild(st);
  try{document.querySelectorAll(".pc[data-k2]").forEach(kitPP)}catch(e){}
 })();
