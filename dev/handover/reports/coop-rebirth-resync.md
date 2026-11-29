@@ -253,3 +253,22 @@ ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217; repeated by the owner 16/11 
 - The "Lượt n/30" counter from the owner's global chat preferences is ONLY a display counter here. It is NOT the rollover trigger for the Cung Tường Mộng main chat or any foreman. Never hand over because n reached 30.
 - Trigger = context (owner OD:L1217 + ceiling 16/11 08:15Z s13): at session start note your starting context as a % of the window (START_CTX; get_session context_usage.used_tokens, or your own estimate when it reads 0) in your first handover line. Roll over when context >= START_CTX % + 25 % of the window, and NEVER above 60 % of the window (hard ceiling). Then write the handover, open the next session yourself (create_session), and stop.
 - Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 25 % of the window, ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
+
+## r7 (29/11 06:00–09:15Z, B FIXER r7 session_01N1tNP6SMadqBBjwF1SrqxZ, START_CTX ~1 %, depth 8) — SSK
+Branch review/coop-rebirth-resync **4b6a8989521074d303ef7001d563945b69cdf5a1** = r6 206bcd1c + ONE LIVE merge c73c7c5d (bbc8c6f6) + bot fix 33be0e0f (test only) + rebuild 4b6a8989. No LIVE chasing after that (LIVE moved to f27e47fe meanwhile; lander re-merges).
+- LIVE merge c73c7c5d: one conflict, test lib dev/test/lib/coop-clear.js only (LIVE renamed TAP→TAP0 + wrapped it with lib/dlgs-off step 0 + kg82act «Bỏ qua/Đã hiểu»; branch had 4c plaques / 4d mini-game intro / __kpkN / COOP_NORING / stealMgBusy ✕) → kept BOTH. Game delta vs c73c7c5d = jcoopworld.js + jnf.js only (co-op paths).
+- ROOT of the coop-e2e COOP_SWAP=1 silent stalls (r6 s1-3/s1-4; r7 s1-a/s1-b both stalled in week 2→3, watchdog fired): **test bot, not the game**. lib/coop-clear MAKING() counted body.kscn-on as «she is still making her life» → lifeWait (6 min) inside every press try (80) waited on a seat with NOTHING to tap. Probe: the class was leaked — `#modal` className «modal kstg» AND hidden, no .kscn layer, kitScene.cur null (KSCN-LEAK lines: 3–8 per seat per week, first at day 0). Fix 33be0e0f: kscn-on counts only with a real .kscn layer or a visible #modal.kstg; a leak is counted (window.__kscnLeak, KSCN-LEAK line per week) and never waited on; watchdog prints room state before the screen (was cut at 4000 chars).
+- GAME FOLLOW-UP (cosmetic, NOT fixed here, not a play-stopper): jkstage.js:107-112 kstgOn() adds `kstg` + body.kscn-on with no `M.hidden` guard, so a late re-fit (figure load / resize) on an already closed #modal re-leaks the class; effect = the mood seal .kemo-big stays hidden (jkitsel.js:49) until the next showModal clears it. One-line guard `if(M&&M.hidden)return false` → a kit/stage unit after the flight.
+Gates (local Worker 127.0.0.1:8799, one browser test at a time):
+| gate | result |
+|---|---|
+| coop-e2e COOP_SWAP=1 s1-a / s1-b (old bot) | silent stall week 3 (73 ok, 0 FAIL, killed) = the bot root above |
+| coop-e2e COOP_SWAP=1 s1-c / s1-d (bot fix) | **143/143 ×2**, ~4 min each |
+| dayq-hold-coop swap 0 / 1 (branch) | 14/14 · 14/14 |
+| dayq-hold-coop swap 0 / 1 on LIVE c73c7c5d (branch test files) | 14/14 · 14/14 |
+| oldsave-r1 (old.html = LIVE c73c7c5d) | 16/16 |
+| coop-hang-e CASES=G1S,G2S,G1,G2 (branch, final merge) | 12/12 PASS |
+| coop-hang-e G1S,G2S on LIVE c73c7c5d | FAIL 3 (G1S friend holds no piece; giver 2→0 friend 1→1 = the servant-gift bug) + warm-up week not merged — A/B proves the fix |
+| quickcheck ALONE run 1 (4b6a8989) | FAIL G4 95-next-dead (fold B real «Sang buổi», realtap DEAD BUTTON cover div#kxcatch) |
+| next-dead.js alone branch ×3 / LIVE ×3 | PASS 3/3 · PASS 3/3 → load flake of the core-gate batch (same as the road-dialogue note) |
+| quickcheck ALONE run 2 (4b6a8989) | **CORE GATES PASS (1548 s) + QUICKCHECK PASS** (open 2157 ms, old save ok, perf new/live render 258/271, tab 526/559, buổi 1215/1471) |
