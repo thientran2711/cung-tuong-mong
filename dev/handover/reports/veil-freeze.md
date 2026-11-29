@@ -56,4 +56,4 @@ Stills (looked at, 3×; look unchanged vs LIVE): CDN `img/_review/veil-freeze/` 
 ## Notes for the reviewer
 - Look: nothing new drawn; paused frames hold the last frame. Marks beside swaying figures now stand at the resting position (were stepping 0.1–4 px after the sway).
 - A one-off render caused by a game state change under a veil is not blocked (only loops / animations / re-measures are).
-- ~X% done: task complete; worktree /home/user/wt/veil, LIVE compare worktree /home/user/wt/veil-live (delete after review).
+- Status: complete. Worktree /home/user/wt/veil, LIVE compare worktree /home/user/wt/veil-live (delete after review).
