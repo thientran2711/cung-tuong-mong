@@ -22,3 +22,13 @@ dlg 310,123 560x574; #mb overflow auto sh 767 ch 531 st 236 (bottom); div.k3righ
 | 5, 50 | 1769011, 1581824 | FLIGHT BUILD 64444069 / fa4c99882edd | started 11:50Z (two chains) |
 
 kpanel verdict so far: pre-fix 3fd9dd0e6880 = 4 hits in 800 buổi (first at b~110); with the fix 0 hits in 167+100+<50 buổi on 3 lives. Final verdict on the flight build.
+
+## FLIGHT (T4) on FLIGHT BUILD 64444069 / fa4c99882edd — harness F 2e01affc + dlgDom (applied clean)
+| life | seed | result (14:25Z) |
+|---|---|---|
+| 6 | 450252 | RUNNING b450 y4 rank 2 — 0 no-way-out, stuck 0, dead 0; reload check b40 OK |
+| 60 | 1783114 | RUNNING b400 y3 rank 1 — 0 no-way-out, stuck 0, dead 0; reload check b40 OK |
+Log-only: kipgo picker off-screen ×1, two-tap «Chọn» ×3 («Trò chuyện với cung nữ», «Xóa dấu vết»), late «Lui» 10.8 s on a .kscn ×1. 0 PLAYSTOP.
+
+### ★ FINAL iPad kpanel VERDICT = PASS
+iPad 1180x820 skilled, real taps: pre-fix 3fd9dd0e6880 → 4 «no way out» kpanel dialogs in 800 buổi (first at b~110; kipdlg + plain kpanel variants). With the fix: 9ecf9ab0 b100, db076d7d b167, c2f32fbf b<50, FLIGHT 64444069 b450 + b400 → **0 no-way-out in ~1170 buổi** across 5 lives. No kpanel dialog without a reachable option seen on the flight build.
