@@ -3,7 +3,7 @@ Runner: session_01DgYSWpN3dDzQf4UbZcWfrP (E-S4 runner; ended 29/11 ≈03:56Z by 
 ## RESULT of the run 28/11 21:00Z → 29/11 03:56Z (INCOMPLETE lives, harness f65d019b, mixed build)
 | life | origin/road | seed | state when stopped | builds seen | play-stoppers |
 |---|---|---|---|---|---|
-| E-S4F-a1 | pf/pt_hai | 3605739418 | stopped by me at buổi 1185, year ≈8, rank n/a (life not finished = INCOMPLETE) | page stayed on 64c74245 all run (LIVE moved 64c74245→6df77f90→1f34a52b+→ca4a… never reloaded) | **none** |
+| E-S4F-a1 | pf/pt_hai | 3605739418 | stopped by me at buổi 1185, year ≈8, rank n/a (life not finished = INCOMPLETE) | page stayed on 64c74245 all run (LIVE moved 64c74245→6df77f90→1f34a52b+ during the run; the page never reloaded) | **none** |
 | E-S4F-b1 | pf/pt_su | 1432481755 | stopped by me at buổi 1221, year ≈8 (INCOMPLETE) | 64c74245 | **none** |
 - jsClicks 0, dead buttons 0, stuck 0 on both. Bug rows: «SAVE STALE» ×12 each (ignored, C15 rule b: «stored clock unreadable» on the packed save), kipgo ×1 on a1 (known family, log only), «runner error … closed» ×1 each = my own kill at the end. Pace was only ≈100–150 buổi/h/slot at 1366x1024@2 → no life could finish before the flight deadline; one reload check per life was NOT done (no reload happened).
 - Evidence files here: E-S4F-a1.json / E-S4F-b1.json (parse OK), E-S4F-a1-moments.md / E-S4F-b1-moments.md (moment logs). Screenshots stay in /home/user/wt/e-s4f-out/shots-* (container-local, not in git).
