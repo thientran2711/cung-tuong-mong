@@ -1,1 +1,1 @@
-Nút «Về phòng» nay luôn đi được, không còn bị chặn giữa chừng.
+Đổi tab, đổi nơi nay hiện ngay, không còn màn trắng «Đang bày cảnh…»; tranh hiện dần khi tải xong trên nền màu của buổi; màn hình dưới lớp che không còn nháy nháy.
