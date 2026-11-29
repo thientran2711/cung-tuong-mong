@@ -16,3 +16,9 @@ dlg 310,123 560x574; #mb overflow auto sh 767 ch 531 st 236 (bottom); div.k3righ
 ## kpanel fix confirm (KEY JOB)
 - LIVE 9ecf9ab0 (build 8c7ae76d4b42, MAIN 200 10:41Z) → life 3 (seed 1006272) on LIVE, auto-pin.
 - PRE-LIVE: life 90 (seed 1978126) on review/e-kpanel-fix-rv197c db076d7d (next to land; index stamps «9ecf9ab0+» build 1220e483327c — stamp not refreshed for db076d7d) served locally :8990, pin=0.
+| 3 | 1006272 | 9ecf9ab0 / 8c7ae76d4b42 (kpanel fix) | retired b100 y1 (LIVE moved) — 0 no-way-out, stuck 0 |
+| 90 | 1978126 | db076d7d / 1220e483327c (kpanel+khpre, local pre-LIVE) | retired b167 y2 rank 2 (flight build out) — **0 no-way-out**, stuck 0, dead 0 |
+| 4 | 867933 | c2f32fbf / a777ea9c4b52 | retired b<50 y1 (flight build out) — 0 no-way-out |
+| 5, 50 | 1769011, 1581824 | FLIGHT BUILD 64444069 / fa4c99882edd | started 11:50Z (two chains) |
+
+kpanel verdict so far: pre-fix 3fd9dd0e6880 = 4 hits in 800 buổi (first at b~110); with the fix 0 hits in 167+100+<50 buổi on 3 lives. Final verdict on the flight build.
