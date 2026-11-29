@@ -1,0 +1,663 @@
+{
+ "at": "2026-11-29T12:01:42.679Z",
+ "url": "http://127.0.0.1:8780/?khost=1&krot=1",
+ "S": {
+  "name": "Yến Phù Dung",
+  "year": 1,
+  "turn": 1,
+  "tuan": 1,
+  "buoi": 3,
+  "dead": false,
+  "rank": 2,
+  "place": "home"
+ },
+ "top": {
+  "cls": "dlg kpsc kpanel kdreach",
+  "id": "",
+  "els": [
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Làm lễ qua loa rồi về cungTốnĐức 2ĐượcSứ",
+    "r": [
+     325,
+     1292,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1328,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-tall kartf2 kopic kok",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1328,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "ds": "kwr,phOrig,kld",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1328,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kabody",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Làm lễ qua loa rồi về cungTốnĐức 2ĐượcSứ",
+    "r": [
+     406,
+     1332,
+     438,
+     53
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kat",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Làm lễ qua loa rồi về cung",
+    "r": [
+     406,
+     1332,
+     438,
+     19
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kan",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Làm lễ qua loa rồi về cung",
+    "r": [
+     406,
+     1332,
+     414,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SMALL",
+    "cls": "kb",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnĐức 2ĐượcSức ++",
+    "r": [
+     406,
+     1351,
+     438,
+     34
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-ton",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnĐức 2",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn",
+    "r": [
+     406,
+     1351,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Đức 2",
+    "r": [
+     446,
+     1351,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef r kef1",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Đức 2",
+    "r": [
+     446,
+     1351,
+     35,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-duoc kb-t",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "ĐượcSức ++",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Được",
+    "r": [
+     406,
+     1369,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức ++",
+    "r": [
+     446,
+     1369,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef g kef1",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Sức ++",
+    "r": [
+     446,
+     1369,
+     41,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Dâng một nén hương, cầu bình anTốnBạc 40",
+    "r": [
+     325,
+     1432,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1468,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-tall kartf2 kopic kok",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1468,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "ds": "kld",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1468,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kabody",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Dâng một nén hương, cầu bình anTốnBạc 40",
+    "r": [
+     406,
+     1472,
+     438,
+     53
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kat",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Dâng một nén hương, cầu bình an",
+    "r": [
+     406,
+     1472,
+     438,
+     19
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kan",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Dâng một nén hương, cầu bình an",
+    "r": [
+     406,
+     1472,
+     414,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SMALL",
+    "cls": "kb",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnBạc 40ĐượcĐức ++",
+    "r": [
+     406,
+     1491,
+     438,
+     34
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-ton",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnBạc 40",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn",
+    "r": [
+     406,
+     1491,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Bạc 40",
+    "r": [
+     446,
+     1491,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef r kef1",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Bạc 40",
+    "r": [
+     446,
+     1491,
+     44,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-duoc kb-t",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "ĐượcĐức ++",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Được",
+    "r": [
+     406,
+     1509,
+     34,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Đức ++",
+    "r": [
+     446,
+     1509,
+     398,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef g kef1",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Đức ++",
+    "r": [
+     446,
+     1509,
+     43,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thả đèn hoa đăng cầu phúc cho cungTốnSức",
+    "r": [
+     325,
+     1572,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1608,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-tall kartf2 kopic kok",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1608,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "ds": "kld",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1608,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kabody",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thả đèn hoa đăng cầu phúc cho cungTốnSức",
+    "r": [
+     406,
+     1612,
+     438,
+     53
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kat",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thả đèn hoa đăng cầu phúc cho cung",
+    "r": [
+     406,
+     1612,
+     438,
+     19
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kan",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thả đèn hoa đăng cầu phúc cho cung",
+    "r": [
+     406,
+     1612,
+     414,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SMALL",
+    "cls": "kb",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "TốnSức 15ĐượcDanh +++",
+    "r": [
+     406,
+     1631,
+     438,
+     34
+    ],
+    "hit": false,
+    "cover": null
+   }
+  ]
+ },
+ "Q": [
+  "Chuyện trong cung"
+ ]
+}
