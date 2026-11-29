@@ -290,7 +290,7 @@ r7 → r7b TODO (in order)
 5. «SẴN SÀNG KIỂM <sha>» here + FOREMAN_D_STATUS line + send_message rv NaYpAhzs; KIT OK request (K-PICK-SHORT (a) + K-PICK-TOP) to MAIN 188's kit keeper as a FOREMAN_D_STATUS line. If LIVE moved, merge first.
 Tools (container-local, lost): /home/user/wt/pd (branch), /home/user/wt/live (LIVE 22afefb4 assembled), /home/user/wt/r6 (262b96c9, positive control), /home/user/wt/y05.json, /home/user/wt/pd-out/gates.sh (chained gates).
 
-## r7b — worker session_01964izDkvUdYYDS6SEywY8e (depth 1, START_CTX ~3 % (get_session read 0 at start; own estimate)) — SẴN SÀNG KIỂM (sha below)
+## r7b — worker session_01964izDkvUdYYDS6SEywY8e (depth 1, START_CTX ~3 % (get_session read 0 at start; own estimate)) — SẴN SÀNG KIỂM (sha in FOREMAN_D_STATUS.md; code b6bf9b91)
 PRIORITY #1 CHECK: r7 → r7b HANDOVER (above) + reviews/picker-dom-review.md r7b checklist @handover | LIVE moved 4× during the round: 8a30664e → 42b55b80 → 06f1c98a → fc921460 → **7bf48fc5** (all merged; branch 375c1a6f = FF of LIVE 7bf48fc5) | Foreman D ROOT → c1 → c2 → c3 session_01964izCYECmUJqsqkXUhRu3 (MAIN 194).
 KIT CHECK: reuses kitRingItem §104.4 (kriGiftOpen), kipList / kipSelect (KIT 28.13i), §23 pager, §97 kitScreenVeil (harness waits for it), jk4 kitDlgText / kitOptNeed, jksize kitPickStep3, §56.34 kscFoot; no new display part.
 BOX NOTE: this container gets 403 from the CDN host (ctm-img…workers.dev) and from api.cloudflare.com → no scene / item pictures, no art manifest, «no pic» on BOTH builds, the §97 veil stays up a few s longer, CDN-face coop FAILs on both builds. index.html / sw.js are rebuilt with build_site.sh minus assets.py (assets.json = LIVE; the sw.js PRE list = LIVE's), quickcheck part 2 run by hand.
@@ -303,7 +303,8 @@ DONE
 GATES (branch vs LIVE; sha per row)
 | gate | result |
 |---|---|
-| **FINAL sha 375c1a6f (FF of LIVE 7bf48fc5): picker-dom · ring · kit-pick-go full · pick-short-scan** | **PASS 70/70 · 26/26 · 42/42 ok (0 SKIP) · PASS 38/38** (pss vs LIVE fc921460 json; LIVE 7bf48fc5 touched no picker file) |
+| **FINAL sha b6bf9b91 (FF of LIVE b6d0d649; merge with kk81-kriring resolved in jkring-item.js, see DONE 6): picker-dom · ring · kit-pick-go full · pick-short-scan** | **PASS 70/70 · 26/26 · 42/42 ok 0 SKIP (= LIVE b6d0d649 42/42) · PASS 38/38 vs LIVE b6d0d649 FAIL 11** (table picker-dom-r7/pick-short-scan-liveb6d0d649-vs-r7b.md) |
+| earlier sha 375c1a6f (FF of LIVE 7bf48fc5): picker-dom · ring · kit-pick-go full · pick-short-scan** | **PASS 70/70 · 26/26 · 42/42 ok (0 SKIP) · PASS 38/38** (pss vs LIVE fc921460 json; LIVE 7bf48fc5 touched no picker file) |
 | pick-short-scan, y05 + s7 × 8 pickers × Fold + iPad (LIVE fc921460 vs 3ef280a8; table picker-dom-r7/pick-short-scan-livefc921460-vs-r7b.md) | **branch PASS 38/38 · LIVE FAIL 9** (all LIVE FAILs = PAINT OVER the sticky confirm: kgchip / kshg / kinlpic / kitem / kitb). All rows «no pic» on both (CDN) → the picture step-down is not exercised here |
 | kit-pick-go full 42 cases × Fold + iPad, y05 (final harness) | **branch 42/42 ok, 0 SKIP = LIVE fc921460 42/42 ok** (3ef280a8 + harness d38f9c62; same harness on both) |
 | picker-dom-frames 5–12, 30 × 4 pickers × Fold + iPad vs LIVE | **PASS 56/56** (fe63a7e5 vs LIVE 42b55b80; picker code identical since) |
@@ -313,5 +314,6 @@ GATES (branch vs LIVE; sha per row)
 | quickcheck --runs 5 (3e63f943) | open 2650 ms, old save ok; medians new/live render 360/312, tab 792/653, buổi 2775/2215, tasks>200 60/61; only FAIL «day life longTasks200 77 > 72» in one run (known noise) |
 | core gates (3e63f943 vs LIVE 42b55b80) | same FAIL families on both (dialog-fixed, LOOK-DEDUPE, kscrv veil, PRESS-KEEP, Q-SOFTLOCK, FIX-6); G3 kit-conform «floats: kveil» alone: branch 1/2, LIVE 2/2 → CDN veil flake |
 | kit-std REPORT_ONLY (3e63f943) | FAIL 16 (2 rules) = LIVE 16 |
+6. **Merge LIVE b6d0d649 (b6bf9b91) — REAL conflict with kk81-kriring in jkring-item.js kriGiftOpen, both kept (one shared ring):** kk81 = KRI_MH / kriMH() one hold on .kri-hide, kriLive() + showModal wrapper closing a ring whose layer is gone, BỎ DỞ seal (kaLastResult), kriTgtRows; picker-dom = kipList ring (every piece), same-dialog redraw with a live ring stays hidden (now via kriMH(1)), act draws a not-drawn card first (kipSelect), stale-ring onClose does nothing (also keeps the new dialog's KRI_MH). Diff vs LIVE in that file = only the picker-dom parts.
 LEFT for a CDN box: re-record + sync the 4 videos (upload blocked here); look at the picture step-down (K-PICK-SHORT a) with real pictures.
 KIT OK requested for K-PICK-SHORT (a) + K-PICK-TOP, FOR MAIN 194 (line in MAIN_STATUS.md at SSK).
