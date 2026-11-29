@@ -311,7 +311,7 @@ ptReg("harm",a=>{const v=RV(a.a.v),k=a.a.k;const s=ptPerson(a.a);const nm=s?s.na
  const r=fzRun(a.a.fz,k,()=>runAct(S,v,k));if(r)log(r);return{t:`${nm} ${String(ACT[k].n).toLowerCase()} ${v.name} trở về`}});
 /* ---- 7. Sai người lẻn vào cung … cài đồ (PEND.plantpick, not "tại cung nàng"): the servant carries the item (it leaves her chest), lands at due ---- */
 (function(){try{const b0=PEND.plantpick;if(!b0)return;PEND.plantpick=function(p){const d=b0.apply(this,arguments);try{if(!d||!ptOn()||p.here)return d;const v=RV(p.v);const s=bestSent(S);
-  if(!s){d.o=(d.o||[]).filter(o=>o.ik==null);if(!d.o.some(o=>/^Thôi/.test(o.n||"")))d.o.push({n:"Thôi",fx:{}});d.t=(d.t||"")+`<p class="past">Chưa sai ai đi được: ${ptNoSentWhy()}.</p>`;return d}/* live-bugs-2711: no dead tiles (gift-dead-scan) */
+  if(!s){d.o=(d.o||[]).filter(o=>o.ik==null);if(!d.o.some(o=>/^Thôi/.test(o.n||"")))d.o.push({n:"Thôi",fx:{}});d.kipWhy=ptNoSentWhy();d.t=(d.t||"")+`<p class="past">Chưa sai ai đi được: ${ptNoSentWhy()}.</p>`;return d}/* live-bugs-2711: no dead tiles (gift-dead-scan) */
   d.t=(d.t||"")+`<p class="past">${s.name} đi · tốn ${ptRow("plant").o} khắc, ${ptWaitTxt("plant")}</p>`;
   d.o=(d.o||[]).map(o=>o.ik==null?o:Object.assign({},o,{go:()=>{const fz=actOdds(S,v,"plant");const e=S.inv[o.ik];if(!e)return;S.inv.splice(o.ik,1);
    ptSend({who:ptPid(s),nm:s.name,kind:"plant",place:palaceOf(v),tgt:"v"+v.id,a:{v:v.id,sid:s.sid,item:e,fz},lbl:`lẻn vào cung ${v.name}`});spend(ptRow("plant").o)}}))}catch(e){ptErr("plantpick",e)}return d}}catch(e){ptErr("plant wire",e)}})();
@@ -320,7 +320,7 @@ ptReg("plant",a=>{const v=RV(a.a.v);const s=ptPerson(a.a);const nm=s?s.name:"Ng�
  const i=S.inv.indexOf(e);let r="";fzRun(a.a.fz,"plant",()=>{r=runAct(S,v,"plant",i)});if(r)log(r);return{t:`${nm} lẻn vào cung ${v.name} trở về`}});
 /* ---- 8. Tặng quà by hand (PEND.giftpick from her card, not together): a servant carries the gift ---- */
 (function(){try{const b0=PEND.giftpick;if(!b0)return;PEND.giftpick=function(p){const d=b0.apply(this,arguments);try{if(!d||!ptOn()||p.v==null)return d;const v=RV(p.v);if(!v||v.coop/* the co-op friend: ONE path for gifts between the two players = the ASK act (she answers first, no servant), as the co-op giftin above (coop-ptime-reds) */||together(S,v))return d;const s=bestSent(S);
-  if(!s){d.o=(d.o||[]).filter(o=>o.ik==null);if(!d.o.some(o=>/^Thôi/.test(o.n||"")))d.o.push({n:"Thôi",fx:{}});d.t=(d.t||"")+`<p class="past">Chưa sai ai đi được: ${ptNoSentWhy()}.</p>`;return d}/* live-bugs-2711: no dead tiles (gift-dead-scan) */
+  if(!s){d.o=(d.o||[]).filter(o=>o.ik==null);if(!d.o.some(o=>/^Thôi/.test(o.n||"")))d.o.push({n:"Thôi",fx:{}});d.kipWhy=ptNoSentWhy();d.t=(d.t||"")+`<p class="past">Chưa sai ai đi được: ${ptNoSentWhy()}.</p>`;return d}/* live-bugs-2711: no dead tiles (gift-dead-scan) */
   d.t=(d.t||"")+`<p class="past">${s.name} mang quà đi · tốn ${ptRow("gift").o} khắc, ${ptWaitTxt("gift")}</p>`;
   d.o=(d.o||[]).map(o=>o.ik==null?o:Object.assign({},o,{go:()=>{const e=S.inv[o.ik];if(!e)return;S.inv.splice(o.ik,1);
    ptSend({who:ptPid(s),nm:s.name,kind:"gift",place:palaceOf(v),tgt:"v"+v.id,a:{v:v.id,sid:s.sid,item:e},lbl:`mang quà sang cung ${v.name}`});spend(ptRow("gift").o)}}))}catch(e){ptErr("giftpick",e)}return d}}catch(e){ptErr("gift wire",e)}})();
@@ -546,4 +546,4 @@ ptReg("npcBuy",a=>{const v=RV(a.a.v);if(!v||!v.alive||v.out)return null;PT.landi
 (function(){try{const b0=PEND.giftpick;if(!b0)return;PEND.giftpick=function(p){const d=b0.apply(this,arguments);try{if(!d||!d.o||!p||p.v==null)return d;
   const no=d.o.filter(o=>o&&o.ik!=null&&o.lock);if(!no.length)return d;d.o=d.o.filter(o=>!(o&&o.ik!=null&&o.lock));
   if(!d.o.some(o=>/^Thôi/.test(o.n||"")))d.o.push({n:"Thôi",fx:{}});const wy=giftWhyTop(no.map(o=>({why:o.kgwhy||""})));
-  d.t=(d.t||"")+giftRestNote(no.length,`chưa tặng được${wy?" ("+wy+")":""}`)}catch(e){ptErr("giftpick rest",e)}return d}}catch(e){ptErr("giftpick rest wire",e)}})();
+  d.kipWhy=wy;d.t=(d.t||"")+giftRestNote(no.length,`chưa tặng được${wy?" ("+wy+")":""}`)}catch(e){ptErr("giftpick rest",e)}return d}}catch(e){ptErr("giftpick rest wire",e)}})();

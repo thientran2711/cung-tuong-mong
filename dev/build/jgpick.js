@@ -21,6 +21,20 @@ function kipItem(e){const a=typeof giftArt==="function"?giftArt(e):{src:"",grade
  const use=e&&e.wk?(typeof WTIER!=="undefined"?WTIER[e.wk.ti]:""):String(it.d||"").replace(/\s*·\s*(Thường|Tinh phẩm|Trân phẩm|Tuyệt phẩm|Ngự tứ)\s*$/,"");/* reviewer r1: IT.d ends with the grade word, already on the tile's grade line (was shown twice) */
  return{src:a.src||(typeof kitItemSrc==="function"?kitItemSrc(e.k):""),grade:g,gname:a.gradeName||G.n||"",col:G.c||"",name,kind,use,silk:it.kd==="Vải vóc"||/lụa|gấm|vải|sa\b/i.test(name)}}
 function kipLocked(c){return !!(c&&(c.lock||(c.fx&&c.fx.bac&&S.bac+c.fx.bac<0)))}
+/* F-GIFTPICK (law 3 honest locks, law 11, KIT §98.1d): ONE gate for every opener of an item pick dialog (giftpick «Tặng quà» / «Gửi quà mừng» ·
+   plantpick «Cài đồ vào rương» · giftto «Dâng quà» · tsgiftpick «Biếu quà làm lành»). The opener asks the PICKER ITSELF (PEND[pid], every wrapper:
+   giftEval locks, the servant carrier, the rest note) how many pieces she can really pick there — the same per-piece rule the grid uses (kipLocked,
+   tsDis, unmet Cần, lk). 0 → the opener is closed with the picker's own reason, never offered and then a grid with nothing to give. Memo: same state, same answer. */
+function kipCanPick(c){return !!(c&&c.ik!=null&&S.inv[c.ik]&&!kipLocked(c)&&!c.tsDis&&!c.off&&!(c.need&&c.need.some(n=>n&&!n.ok))&&!(typeof c.lk==="function"&&c.lk()))}
+const KIP_USE={k:"",t:0,r:null};
+function kipUsable(pid,pp){if(typeof S==="undefined"||!S)return{n:0,why:""};
+ const key=pid+"|"+JSON.stringify(pp||{})+"|"+(S.inv||[]).length+"|"+S.bac+"|"+(typeof used!=="undefined"?used:"")+"|"+(S.week||0)+"|"+(S.turn||0)+"|"+((S.away||[]).length)+"|"+(typeof ptOn==="function"&&ptOn()?1:0)+"|"+(((typeof bestSent==="function"&&bestSent(S))||{}).sid||"")+"|"+(S.staff||[]).length+"|"+Q.length;
+ const now=Date.now();if(KIP_USE.k===key&&now-KIP_USE.t<500&&KIP_USE.r)return KIP_USE.r;/* one render pass */
+ let d=null;try{d=typeof PEND!=="undefined"&&PEND[pid]?PEND[pid](Object.assign({},pp||{})):null}catch(e){console.error("kipUsable",pid,e)}
+ const T=d&&d.o?d.o.filter(o=>o&&o.ik!=null&&S.inv[o.ik]):[];const n=T.filter(kipCanPick).length;let why="";
+ if(!n){why=d&&d.kipWhy||"";if(!why&&T.length&&typeof giftWhyTop==="function")why=giftWhyTop(T.map(c=>({why:c.kgwhy||((c.need||[]).find(x=>x&&!x.ok)||{}).t||c.x||""})));
+  if(!why)why=(S.inv||[]).some(e=>e&&!e.h)?String(d&&d.t||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim():"rương trống";if(!why)why="rương trống"}
+ const r={n,why};KIP_USE.k=key;KIP_USE.t=now;KIP_USE.r=r;return r}
 function kipTile(c,i,on,q){const e=S.inv[c.ik],I=kipItem(e),lock=kipLocked(c);
  const mark=e&&e.t?["đã tẩm","r"]:null;
  return `<div class="kshc kshpick kipc${lock?" kshno":""}${on?" on":""}" role="radio" aria-checked="${on?"true":"false"}" data-kip="${i}">`+
