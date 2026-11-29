@@ -397,3 +397,8 @@ Fold 755x1000@2 + iPad 1180x820@2 REAL taps (looked at 3×, not uploaded; /home/
 | kk82-kem-either fold,ipad | ALL OK |
 | accw-fuzz final sha | ec8f5710 (LIVE c73c7c5d): **16/16 PASS**, 0 page errors |
 | quickcheck ALONE --runs 5 | 3fb2c070 (LIVE 31eb85de): perf PASS 662 s · open 2038 ms · old save ok · render 241/282 · tab 500/518 · buổi 1453/1604 · tasks>200ms 28/25; core gate G4 60 mk-layer-scan FAILed only because this reviewer's sparse worktree left out dev/art/mkfit — rerun with dev/art present: 16656 pictures, 0 bad (noise-day = advisory). Final sha: ec8f5710 (LIVE c73c7c5d, full dev/art): **QUICKCHECK PASS**, core gates PASS, 732 s · open 2190 ms · old save ok · render 252/248 · tab 484/484 · buổi 1437/1442 · tasks>200ms 26/24 (new/live) |
+
+## RV-198 restack (29/11 ~07:50Z, MAIN 199) — review/row12-leave-r5-rv198 ce54b929 = ec8f5710 (BIG RV PASS above) + merge LIVE f27e47fe → **LAND READY ce54b929**
+- Conflicts: index.html / sw.js only (rebuilt, assets.json = LIVE). j3.js / jbal2.js auto-merged: LIVE's hunks (picker-dom j3 dialog line, BAL.kip) are independent of row 12's.
+- MODGATE: LIVE module list all present, extra = jaccw.js (row 12's gate, assembled last).
+- On ce54b929: one-core-guard PASS · accw-scan PASS (184 core sites, 49/49 direct writes reasoned, die() 28 reasoned) · accw.test 85/85 · tuantang-warn 47/47, 0 page errors. Rest of the gate set taken from the r5 BIG RV (same source + built-only merge).
