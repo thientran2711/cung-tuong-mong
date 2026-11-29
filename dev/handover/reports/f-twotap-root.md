@@ -42,3 +42,24 @@ Shots (looked ×3): after «Chọn» on a closed act the board re-hangs, every p
 - Other family seen in my robot runs (not in brief): kitHand in a dialog «Đổ rượu lên áo nàng ta như vô tình» — «tapped, nothing lifted (2 s)» (s16d had the same «Làm lành với…»); worth one more brief.
 - «Ra Dư đồ» hand (s16f) not reproduced (no state); hand path not changed.
 
+
+## REVIEW F-TWOTAP-ROOT-RV
+Reviewer session_01UV1Szj7y8njHoKXxuUpLqN (depth 5, opus) · BIG · 29/11 00:05Z.
+PRIORITY #1 CHECK: brief F-TWOTAP-ROOT-RV (bd05476) | main LIVE b6d0d649 | review/f-twotap-root dea421d5 + 93336dc8 (harness-only robot-rt picker) | no other branch changes dfTap / talk() / popCard / kstgTalkAsk / jkpcard onPick (review/dayq-ring touches jkring actWatch only, review/dlg-clip touches kit hand khpre only — no overlap).
+KIT CHECK: reuses kitPick §98.1d (plaque lock + kit reason pop-up), popCard why/kwhy; no new kit part. kit-std-scan total 6 (baseline 28) PASS.
+
+**VERDICT: PASS review/f-twotap-root-rv 9f17105b49d27a7d330b58ce106a47ee4c0dee69** (FF from LIVE b6d0d649; merge of review/f-twotap-root 93336dc8 + LIVE, built files rebuilt, assets.json = LIVE, CHANGE line).
+
+1. Diff vs LIVE: only j15/j2/jdfv/jkpcard/jkstage + twotap-root-scan.js + robot-rt.js (harness) + KIT_REQUESTS + built files + CHANGE.txt. No BAL change (law 4), no new player word (reasons are existing «hết khắc buổi này», «không đủ bạc», POP_DONE; law 7), no new kit part (law 9). Law 3/11 met: every refusal now answers her.
+2. twotap-root-scan (seat ckpt flight2-s2m, Fold 755x1000 + iPad 1180x820, run alone on an idle box):
+| build | result |
+|---|---|
+| LIVE 7bf48fc5 | FAIL 7: Fold focus stale ×4 (Trò chuyện, Giao việc phòng bị, Xóa dấu vết, Xử nhân chứng) + iPad focus stale ×2 (Xóa dấu vết, Xử nhân chứng) + stage-answer rule |
+| rv 039afb30 (on 7bf48fc5) | PASS (33 PASS, 0 FAIL; stage rule PASS) |
+| rv 9f17105b (on b6d0d649) | PASS (34 PASS, 0 FAIL; stage rule PASS) |
+| mutant: dea421d5 with jdfv.js reverted to LIVE | FAIL 2 (Fold focus stale Xóa dấu vết, Xử nhân chứng) → the scan catches a reverted host |
+Note: iPad focus plaques 0/1 read «SKIP no chip» on BOTH LIVE and rv (harness geometry, same both sides); scans run in parallel with quickcheck SKIP the focus host (load) — only idle-box runs counted.
+3. Whole family (law 11): every kitPick onPick host grepped. Fixed hosts cover the play-stopper. Remaining jkring hosts (faction ring «Các phe» line ~403, modalRing ~327, stripRing ~349) can also refuse without a word (stale/disabled hidden button), BUT they call close(true) first, so the ring closes and she is never stuck under a lifted plaque — not a play-stopper; follow-up for the jkring owner (DAYQ-RING). jfocus onPick `if(!a)return` is unreachable (F.cur and the plaques are built together).
+4. Merged onto LIVE b6d0d649 (twice re-merged as LIVE moved c2ac3711 → 7bf48fc5 → b6d0d649): quickcheck **PASS** (open 2282 ms, old save ok, perf new/live render 302/315, tab 613/538, buổi 1966/2095, tasks>200ms 36/32); **CORE GATES PASS** (G1 one-core, G2 rules-one-source, G3 kit-conform, hooks 17 incl. q-softlock PASS, next-dead PASS, press-keep PASS, button-crawl PASS, kit-std 6/28, coop-one-world PASS); time-spill guard PASS static + runtime. Earlier runs on the 7bf48fc5 merge had next-dead / press-keep FAIL under load; next-dead run alone: LIVE 7bf48fc5 FAIL 1, rv PASS → flake, rv ≤ LIVE.
+5. Shots Fold 755x1000 + iPad 1180x820 (scratch, not in git), looked 3×: normal «Xử nhân chứng» lifted with ✓ → «Chọn» acts (state moved); stale (khắc spent after the lift) → «Chọn» re-hangs the board, every plaque locked, tap = kit reason pop-up «hết khắc buổi này · Cần · Tốn · Được · Ghi chú». LIVE same stale case: lift stays, unlocked, nothing moved. (Blank stage 2.5 s after «Xử nhân chứng» runs is identical on LIVE = local site without CDN pictures, not this branch.)
+Foreman F c5 questions: (a) the root does NOT need any open card — the stale case clears Q/#modal and opens no help card; the s2o «LUẬT · tối» help card covering .kfoc plaques is a SEPARATE overlay fault, not fixed here. (b) «Gửi quà mừng» giftpick: not covered (separate, F-GIFTPICK opened). (c) kitHand «lift never comes within 2 s» (Trò chuyện với Hạ Tĩnh Thù, Ta đáp thẳng…, Đổ rượu lên áo…, Ra Dư đồ): NOT covered — jkhand untouched by dea421d5; separate kit (kitHand) / harness root, needs its own brief.
