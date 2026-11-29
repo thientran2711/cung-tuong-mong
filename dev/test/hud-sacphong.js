@@ -1,6 +1,6 @@
 /* review/hud-sacphong: node dev/test/hud-sacphong.js — hudSacphongInfo() agrees with BAL.promoR + the stored kỳ calendar across a festival boundary, a kỳ month, quốc tang and "none scheduled".
    Independent recompute here (weeks = months × (BAL.cut.tuanDays.length+1) + S.tuan); no typed gap. Direct mode (the page is the game). */
-const {chromium}=require('playwright');const D=require('./lib/device');let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}else console.log('ok  ',m)};
+const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const D=require('./lib/device');let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}else console.log('ok  ',m)};
 (async()=>{const srv=await D.serveRoot();const b=await chromium.launch({proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}:undefined});
  const ctx=await D.newDeviceContext(b,'ipadAir',{});const p=await ctx.newPage();p.setDefaultTimeout(120000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  const g=await D.openHost(p,srv.url);await g.waitForFunction(()=>typeof start==='function');await p.waitForTimeout(1500);
