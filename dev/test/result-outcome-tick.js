@@ -8,7 +8,7 @@
      a piece «… vào Tư trang» that came in after the act. Other people's palace news (RESULT-GON's Tin row) is not counted here.
    Control: the time card «Trong cung vừa qua» drawn over the same turn must STILL show the turn's rows (keep > 0).
    usage: node dev/test/result-outcome-tick.js <url> [WxH] [N acts] */
-const {chromium}=require('playwright');const [,,URL,SIZE,NA]=process.argv;
+const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const [,,URL,SIZE,NA]=process.argv;
 (async()=>{const [W,H]=(SIZE||"1180x820").split("x").map(Number);const b=await chromium.launch();
  const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,hasTouch:W<1100,isMobile:W<1100,serviceWorkers:'block',reducedMotion:'reduce'});
  const p=await ctx.newPage();p.setDefaultTimeout(300000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
