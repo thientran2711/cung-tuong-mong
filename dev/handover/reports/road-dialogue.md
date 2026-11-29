@@ -98,3 +98,53 @@ Fixes in this branch (all families scanned): tm96 old-love name never veiled (j6
 Shots (g5): speaker lit left, her figure dimmed right, box title = speaker (or the j61 veil of an unmet court name), card follows; a scene never plays twice (.kscn[data-vp-skip]).
 - LOG 03:05Z: SSK c662bd3f.
 - LOG 03:26Z: rdc-play full on c662bd3f (fixed rival check) ALL PASS 59.
+
+## REVIEW (B-ROAD-DIALOGUE BIG reviewer, FRESH, session_01N1tNP6EQkGtNxpQZZy58Sw, 11/29/2026)
+PRIORITY #1 CHECK ('road-dialogue'): OD 24/11 ~10:05Z «STORY = DIALOGUE SCENES» | main 9732569c carries R-BUNDLE (sideline-dlg-6 engine jdlgs + side-line scenes), no road scenes | review/* road-dialogue c662bd3f (helper 6X94bVbz), no other road-scene branch | claims: helper + Foreman B ROOT 3 child 7. Reused: jdlgs engine, KIT §95 player, validator / dlgs-play / dlgs-off — no second engine.
+KIT CHECK: reuses kitScene.open / kitScene.light / kitDialogue.play / kitTypeLine (KIT §95) through jdlgs dlgsPlay; no private frame / chip / row (law 9). kit-std-scan (quickcheck hook 96) total 6 ≤ baseline 28.
+START_CTX ~4 % (1M window, estimate); rollover not reached.
+
+### Branch / merges
+review/road-dialogue c662bd3f → **review/road-dialogue-r1**: 79efb296 merge LIVE 53b5a1d0 · 23088026 merge LIVE 9732569c (LC41 unit D; carries R-BUNDLE sideline-dlg-6) · 97226d62 law-11 test guards. Conflicts built-only (index.html, sw.js) → rebuilt with build_site.sh; assemble.py module list no duplicates; no conflict markers.
+
+### Gates (commands in the worktree; outputs pasted short)
+| gate | sha | result |
+|---|---|---|
+| `DLGS_ONLY=<all 609 rd ids> node dev/test/dlgs-play.js <scratch> fold 8` | 79efb296 | ALL PASS 23781, 0 page errors |
+| `DLGS_ONLY=<every 3rd rd id, 203> node dev/test/dlgs-play.js <scratch> ipadAir 8` | 79efb296 | ALL PASS 7926 |
+| same, every 10th rd id (61) Fold + iPad, on the final merge | 97226d62 | ALL PASS 2381 (Fold) · ALL PASS 2381 (iPad) |
+| `python3 dev/test/dlgs_validate.py --strict --cover` | 97226d62 | 2685 scenes, 0 errors, 0 flat; cover 100 % every family (rd old 384, prem 44, open 164, arc 17) |
+| `node dev/test/rdlg-inventory.js --check` | 97226d62 | ok (609) — flaky ~1 run in 7, see FOLLOW-UP 1 |
+| `node dev/test/text-hygiene.js --static` | 97226d62 | PASS (0 new) |
+| `node dev/test/dlgs-guard-scan.js` | 23088026 → 97226d62 | UNGUARDED 8 → 0 PASS (fix below) |
+| `python3 dev/test/j72seeds_validate.py` | 97226d62 | 256 seeds, 0 errors |
+| `node dev/test/next-dead.js index.html fold,ipad` ALONE, branch vs LIVE 53b5a1d0 | 79efb296 | branch 8 PASS / 0 FAIL · LIVE 8 PASS / 0 FAIL |
+| `bash dev/tools/quickcheck.sh` ALONE | 79efb296 | CORE GATES PASS (17 hooks incl. 95-next-dead FIX-6 PASS); open + old save PASS; perf step cut by my shell time limit → `node dev/tools/quickcheck.js` rerun ALONE: QUICKCHECK PASS (render 252/243, tab 434/448, buổi 1383/2171, tasks>200 26/24) |
+| `bash dev/tools/quickcheck.sh` ALONE (final) | 97226d62 | CORE GATES PASS (hooks 17, 95-next-dead FIX-6 PASS, kit-std 6/28) · open + old save PASS · perf median of 3 FAIL on one number only (worst long task 3343 vs live 1903, limit 3045; render/tab/buổi/tasks all PASS) → perf rerun ALONE (`node dev/tools/quickcheck.js <worktree> <LIVE index.html> --runs 5`): **QUICKCHECK PASS** (median of 5: render 237/246, tab 450/482, buổi 1564/1579, tasks>200 28/27, worst task 2969/1962 under limit) |
+| coop-e2e A/B | 97226d62 vs LIVE 9732569c, run side by side | both hang at the SAME step (53 ok each, after «each sees the other as a person» week 1, then no progress until the 1200 s timeout) — identical on LIVE |
+
+### Helper A/B claims (checked myself)
+1. quickcheck G4 95-next-dead: next-dead.js ALONE passes on the branch and on LIVE (table above); quickcheck ALONE on 79efb296 and 97226d62 has 95-next-dead FIX-6 PASS → the earlier FAIL was the 2000 ms wake under load. CONFIRMED.
+2. rdc tt_fixa L2 test fix c662bd3f: test-only (dev/test/rdc-play.js, 2 lines). jroad rdCast (jroad.js:64) recasts only when rv67 fails, rv67 = rvOk67 = `alive && !out` (j67.js:45). The new check flags a recast when the OLD rival is still `alive && !out` at the sample = exactly the game's own rule, so a real wrong recast still FAILs; the old check used the last sample's flag (can be a chapter old). Correct, hides no bug. CONFIRMED. Helper's full rdc-play on c662bd3f ALL PASS 59.
+3. coop-e2e pre-existing: same hang at the same step on bare LIVE 9732569c (no road scenes) and on the branch → not this branch. CONFIRMED.
+
+### Laws touched
+- law 9 KIT: scenes only through KIT §95 (shots: box title = speaker, kind chip, ✕-free typed line, figures painted by the kit). PASS.
+- law 6b REAL PEOPLE: dlgsRdAct resolves every role to the living person the road shows (rv67/qOn/A6/dad67/man67/srvMis67/enemy foe); a role with nobody → no scene, card as before. Names in lines checked against game sources (Ô Cửu, Kim Hựu Thành, Bạc Đồ, Thọ Khang cung, Minh Châu, Thận hình ty all exist in jrd_* / jgedata). PASS.
+- law 7 + VANPHONG: 36 random scenes read across all 11 files (dtq muoi cn cnv nc td ch thd pf bd tt + arcs) + scans: 0 digits, 0 %, 0 odds words, 0 «bạn»/modern words, 0 «chương/truyện xuất thân» game words (the «điểm/chương/sủng» hits are trang điểm / tấu chương / ân sủng). xưng hô by {xung}/{goi} resolved per speaker (maid → «Tiểu chủ», emperor never says his title, dad «cha / con»). «cảm ơn» ×6 kept: the word is used across LIVE game text. PASS.
+- law 4: no typed numbers (validator digit check; «mười ngày» is the road's own text in j67). PASS.
+- law 11: helper's family fixes verified (nar {goi} 35 → 0 + validator rule, game words 10 → 0, mis only in cnv). Reviewer fix: LIVE 9732569c brought 8 tests that meet side-line / road scenes unguarded (contest-thitam, contest-thitam-video, dlg-clip-reach, family-gift, giftin-like-scan, row26-defect-tap → off; flight-mem, flight-offline → tap) — guarded the same way as the other 554; dlgs-guard-scan 8 → 0. (LIVE alone shows 13 unguarded; 5 were already guarded on this branch.)
+- old saves: quickcheck old-save step PASS (LIVE build save → new build loads, plays a buổi); a chapter already past its first hồi never gets a scene (dlgsRd checks A.i===0 and no hist).
+- co-op: rv() skips v.coop; the card lives in the seat's own Q.
+
+### Shots (scratch, outside git; looked at 3×)
+Fold 755x1000: rd:bd_hoa#4 (maid lit left, her dimmed right, title «Thanh Đại», «Tiểu chủ đã đến…», card «Chính tuyến … Hồi 1/3» after), an emperor scene («Hoàng thượng», «Trước khi về, sứ…»). iPad 1180x820: maid scene «Thúy Vi» → card «Chương 1 · Mắt của Hoàng thượng». No overflow, no cut text, figures whole.
+
+### FOLLOW-UP (not blocking, test-only)
+1. rdlg-inventory --check is flaky (~1 run in 7–12): the hồi texts read the dealt random life (jrd_cnv CNV_MT / CNV_MOK «has a living mistress», jrd_td «foe alive», TDVAO …), so `t`/`g`/`first.t` strings differ between runs; a seeded Math.random around start() did NOT make it stable (other state / timing). Suggest: --check compares only structure (id, kind, o, roles, ws, first.b/w) or pins a fixed life. Rerun passes; never a false PASS.
+
+### VERDICT
+**PASS** review/road-dialogue-r1 97226d62ec917d3ac7d4bead4fe3acee340a9904 (ancestor = LIVE 9732569c; R-BUNDLE / sideline-dlg-6 already inside LIVE).
+WATCH (not blocking): worst long task on the perf smoke is higher than LIVE in 2 of 3 quickcheck runs (median 2969 vs 1962 ms, under the gate) — the lander's own quickcheck decides; if it trips, rerun perf alone (--runs 5) before reading it as real.
+LIVE MOVED after the gates (05:33Z): origin/main 9732569c → c73c7c5d (LR-RULES-6 E2+oan, LR-RULES-4 unit Q / P2: E-tier, playstop-dayq2, b-qcard-reload). Trial merge of 97226d62 + c73c7c5d (local 6ec9a122, NOT pushed): conflicts built-only (index.html, sw.js; rebuilt); dlgs_validate --strict 2685/0, rdlg-inventory --check ok, text-hygiene --static PASS, j72seeds 256/0; dlgs-guard-scan UNGUARDED 8 = c73c7c5d's own new tests (bac-twin-scan, j70-tier, kyngo-oldsave, tier-b14-oldsave = card → off; playstop-q2, qcard-reload-scan = turn drive → tap; d-ps-maid, d-ps-oan-sweep already tap scenes themselves — scan does not see it, mark EXEMPT or tap). LIVE c73c7c5d alone shows the same family. A full quickcheck on that merge (~35 min) does not fit before the 06:00Z freeze → lander restacks onto newest LIVE (built-only), guards those tests the same way as 97226d62 (law 11), and runs its own quickcheck ALONE.
+★ FOR MAIN 195 / LR-RULES-5: LAND READY review/road-dialogue-r1 97226d62ec917d3ac7d4bead4fe3acee340a9904 (BIG; road dialogue scenes; lands AFTER sideline-dlg-6 / R-BUNDLE — already in LIVE; base LIVE 9732569c)
