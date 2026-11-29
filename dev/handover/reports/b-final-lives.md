@@ -41,11 +41,16 @@ TTW (Foreman B ROOT 4 08:41Z ask, LIVE fa41179e): engine gate dev/test/tuantang-
 | life | device | buổi | reload+«Tiếp tục» | no way out | empty «Chọn sổ» (C7) | stuck | page errors |
 |---|---|---|---|---|---|---|---|
 | fin-ipad-53 cnv | iPad | 110 DONE | 2 | 0 | 0 | 0 | 0 |
-| kpf-ipad-51 nc | iPad | 56 (running) | 1 | 0 | 0 | 0 | 0 |
-| kpf-ipad-52 nc | iPad | 68 (running) | 1 | 0 | 0 | 0 | 0 |
-| fin-fold-55 nc | Fold | 51 (running) | 1 | 0 | 0 | 0 | 0 |
+| kpf-ipad-51 nc | iPad | 110 DONE | 2 | 0 | 0 | 0 | 0 |
+| kpf-ipad-52 nc | iPad | 110 DONE | 2 | 0 | 0 | 0 | 0 |
+| fin-fold-55 nc | Fold | 110 DONE | 2 | 0 | 1 ★ (after the b50 reload + «Tiếp tục»: empty shell, ✕ «Lui» 3× no effect, cleared itself) | 0 | 0 |
 Baseline on fa41179e (no fix): kpb-ipad-41/42/43 = 96/90/146 buổi, no way out 0 (the fault is rare; one hit in ~1100 iPad buổi on c73c7c5d).
 Offline: flight-offline.js on 9ecf9ab0 Fold → «Tải hết» ran 4 min (stopped at headless quota «Máy hết chỗ · ~910 MB», test-env limit), then the renderer CRASHED in its own online-play phase («Target crashed», 5 other Chromiums on the box) → re-run ALONE owed. Earlier dry run on c73c7c5d: PASS SW controls the page · PASS offline reload boots to the title · PASS the online save loads offline (its built-in bot is JS-click and stalls at buổi 0 → not a game finding).
+
+## CLOSE (11:35Z, this seat stops; successor B-FINAL-LIVES r2 session_01N1tNP5k2gSwPntcQab9Nqi)
+- On LIVE 9ecf9ab0 (kpanel fix): 4 lives × 110 buổi (3 iPad, 1 Fold), 8 reload + «Tiếp tục»: kpanel no-way-out 0, page errors 0, stuck 0, save loss 0.
+- C7 empty «Chọn sổ» shell (dead ✕) REPRODUCED on Fold 755x1000 on 9ecf9ab0 (fin-fold-55, right after the b50 reload + «Tiếp tục», y1 t4) — 2nd device, 2nd sha; Foreman F fix review/f-chonso-rv ef549e03 not in 9ecf9ab0. Shot CDN img/_review/b-final-lives/fin-fold-55-empty-chonso-9ecf9ab0.png (+ maid-ipad-12-empty-chonso.png). Successor: re-check on the final sha after ef549e03 lands.
+- Owed to r2: offline check (flight-offline.js ALONE) + short lives on the FINAL 12:00Z sha.
 
 ## HANDOVER (11:06Z, ctx 33 % ≥ START_CTX 5 % + 25 %) — for the successor Foreman B opens
 - Container-local run kit (gone with this container): harness = worktree of review/b-ps-punish d926ef6a (dev/test/robot-rt.js) + LIVE dev/build/*.js copied in (for slotDec) + local env RT_RELOAD_EVERY (one-line patch on the RT_TEST_RELOAD condition: `R.buoi >= (R._rlNext || +RT_TEST_RELOAD) && (!R._rlT || RT_RELOAD_EVERY)`, push `R._rlNext = R.buoi + every`). Serve a build: `bash dev/test/rt-serve-build.sh <sha> <port>`; run: `RT_PIN=0 RT_TEST_RELOAD=50 RT_RELOAD_EVERY=50 node dev/test/robot-rt.js http://127.0.0.1:<port>/index.html <out> dev=fold|ipad origin=nc|cnv|tt seed=<n> life=<id> pin=0 stuckMin=6 resume=1 slice=110` in a `until …; do sleep 5; done` loop. Origin tt often ends «Ban hoa» at buổi 1 (tú nữ selection) → use nc (consort) / cnv (maid).
