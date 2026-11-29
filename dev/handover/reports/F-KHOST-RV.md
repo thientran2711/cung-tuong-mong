@@ -160,3 +160,6 @@ F-KHOST-RV PASS review/lc42-khost2 d832e2723d6586d915a3f9dc7e7284d5f3dbebb9 (22:
 
 # ROUND 8
 F-KHOST-RV PASS review/f-khost2-rb5 d682a17a6508aa5e51bac7dc1e067207f7c52da2 (22:55Z): fast-forward of main 6ff0c449 ✓; source delta identical to d94ae1e7; sw.js V hash only; build reproduces index.html (build line only); real touch SAVE nohit-5 «Hoàng thượng» 3/3 + life moves on at 452x1158 + Fold 755 + iPad 1180; Lễ Phật đản Fold/iPad positions = LIVE; 0 page errors.
+
+# ROUND 9
+F-KHOST-RV PASS review/lc42-khost2 0de0ec87bdb1c8f1a149a152e7525f1ba32860e3 (23:05Z, FOR MAIN 208 + LC42): fast-forward of LIVE 6ff0c449 ✓; source delta identical to d94ae1e7 (8 files); sw.js V hash only; build_site.sh reproduces index.html (build line only); real touch SAVE nohit-5 «Hoàng thượng» 3/3 + life moves on at cover 452x1158 + Fold 755 + iPad 1180; Lễ Phật đản Fold/iPad positions = LIVE (±1 px); 0 page errors.
