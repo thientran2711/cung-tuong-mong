@@ -151,3 +151,6 @@ SAVE nohit-5 cover 452/412 3/3 + life moves on, Fold 755 / iPad 1180 3/3; «Lễ
 
 # ROUND 5 — review/f-khost2-rb3 e48ab7b2 (on e1b743b3) — PASS 21:58Z
 Same checks as round 4 (source delta identical, V hash only, build reproduces, SAVE nohit-5 3/3 + moves on at 4 sizes, Fold/iPad positions = LIVE). rb2 d464071284b7b4af1b0150010fc1ef6e6f6d7719 PASS superseded. Main already at 0d2a8f23 → rb4 needed for a fast-forward.
+
+# ROUND 6 — review/f-khost2-rb4 7f2bc2d0 (FF of main 0d2a8f23) — PASS 22:15Z
+Same checks (source delta identical, V hash only, build reproduces, SAVE nohit-5 3/3 + moves on at 4 sizes, Lễ Phật đản 4/4, Fold/iPad positions = LIVE). Land sha 7f2bc2d0ae63eca8ad7c4740afd095be86d2429d.
