@@ -4,7 +4,7 @@
    S.il.log gained [wk,uid,item,"kc:…"|"kc","me","thư nhà"|"quà nhà"] and the item is in S.inv.
    usage: node dev/test/kc-roads/lgr-ledger.js <url of built dev/index.html> [shotdir]   exit 1 on fail
    With a shotdir: Tư trang tab stills at Fold 755x1000@2 and iPad 1180x820@2 (outside the repo). */
-const {chromium}=require('playwright');const fs=require('fs');const URL=process.argv[2];const SH=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const {chromium}=require('../lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs');const URL=process.argv[2];const SH=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const b=await chromium.launch();const out={fails:[]};const F=m=>out.fails.push(m);
  for(const [W,H] of [[755,1000],[1180,820]]){
   const c=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:SH?2:1,serviceWorkers:'block'});

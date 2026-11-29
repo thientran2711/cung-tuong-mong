@@ -3,7 +3,7 @@
    every special route opens / is used up / respects its caps (birth, favour per Emperor nết, Thái hậu, Hoàng hậu + renewal), the block rows still apply,
    NPC parity (the same pbTry), phanCungEdict({list,then}) re-houses + then() once, the host rule (Hoàng hậu's liking → kind host), kitPromoHook read-only.
    usage: node dev/test/promo-build.js [root] [W]x[H]   → table, exit 1 on any failure */
-const {chromium}=require('playwright');const D=require('./lib/device');
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const D=require('./lib/device');
 (async()=>{const root=process.argv[2]||require('path').resolve(__dirname,'../..');const [W,H]=(process.argv[3]||'755x1000').split('x').map(Number);
  const srv=await D.serveRoot(root);const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,reducedMotion:'reduce',serviceWorkers:'block'});const p=await ctx.newPage();
  const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));

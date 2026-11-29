@@ -9,7 +9,7 @@
    - every how text of the family (no digits / %, no «lần chương», «… một lần» only after a verb phrase).
    Clash: every new title name vs every other DH_CAT name (jdh, jkcg Khuê các, jge Thiên mệnh), j8 TITLES hiệu, ARC67 arc / chapter names (exact, or one name inside the
    other for titles; exact for story names), and every new name vs every other new name (exact). Exit 1 when a line has no title, a clash, a duplicate or a bad how text. */
-const {chromium}=require('playwright');const fs=require('fs');const [,,URL,OUTF]=process.argv;
+const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const fs=require('fs');const [,,URL,OUTF]=process.argv;
 /* lập công options that give no title on purpose (a lighter good deed, neither the merit nor a bad way); every other option must be good / bad / decline */
 const PLAIN={"thbenh:Hỏi thăm cho phải phép":"a courtesy visit, no merit and no harm","conbenh:Giao cho nhũ mẫu":"the usual palace care of a child (cost: the child's fondness)",
  "tomuu:Giữ chứng cứ, chờ thời":"she keeps the proof for later (no deed yet)","tamtang:Dâng tơ lụa của cung mình":"a gift to the rite, not the rite itself",

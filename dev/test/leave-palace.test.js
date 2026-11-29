@@ -5,7 +5,7 @@
       (jkc kcEndDo, before entry → no «Về sau»), the jmort reign-end xuất gia.
    3. VARIETY: partner classes × children in the palace × age → texts differ, numbers inside BAL.leave bounds, tu = no children, «Tuổi già» only from BAL.leave.old.
    usage: node dev/test/leave-palace.test.js [index.html]   → exit 1 on FAIL or page error */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const path=require('path');
 const HTML=path.resolve(process.argv[2]||path.join(__dirname,'../../index.html'));
 const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(c||x===undefined?'':' '+JSON.stringify(x).slice(0,600)))};
 /* [h, fate, alive, expected kind ("" = no «Về sau»), call site] — {m} = a real vương gia / thị vệ of S.men */
