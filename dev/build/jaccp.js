@@ -27,6 +27,13 @@ function fact(v,n){const t=T(n).replace(/\s·\s(nhẹ|vừa|nặng)$/,"");
  if(/^Hặc ăn mặc sai phẩm/.test(t)){let c=null;try{c=typeof wdCause==="function"?wdCause(S,v):null}catch(e){}return c?{P:[["g","Chứng cứ: đã thấy"]]}:{none:true,see:1}}
  return null}
 ACCP.fact=fact;
+/* for the ONE kit act card (KK93 review/kit-act-card, a.proof={n,m}): the proof count of an accuse act on consort v by act id
+   (a:accuse · e:judge · a:trinhhh → the charge she is closest to; a:xx / a:vp → what she saw). null = not an accuse act. Numbers = jcharge (law 4). */
+function accpProof(v,id){try{const k=String(id||"").replace(/^[ae]:/,"");if(!v)return null;
+ if(["accuse","judge","trinhhh"].includes(k)){const N=accrNeed(v);return{n:N.have|0,m:N.need|0,w:N.w|0,wm:N.wn|0,crime:N.c&&typeof chName==="function"?chName(N.c).toLowerCase():"",none:!N.c||(N.have<=0&&N.w<=0)}}
+ if(k==="xx"||k==="vp"){let c=null;try{c=k==="xx"?xxCause(S,v):wdCause(S,v)}catch(e){}return{n:c?1:0,m:1,w:0,wm:0,crime:k==="xx"?"ăn mặc xa xỉ":"ăn mặc sai phẩm",none:!c,seen:!!c}}
+ return null}catch(e){return null}}
+window.accpProof=accpProof;
 function who(pp){try{if(pp.r!=null)return typeof rivals!=="undefined"?rivals[pp.r]:null;const i=typeof doorIdx==="function"?doorIdx(pp):pp.i;const p=i>=0&&curPeople()[i];return p&&p.ref||null}catch(e){return null}}
 /* the road to gather proof: her «Dò la» door on the same person, only when it has a row for her now */
 function route(pp){try{const q=Object.assign({},pp,{k:ACCP.route});const d=PEND.door(Object.assign({},q));if(!d||!d.o||!d.o.some(o=>o&&o.n!=="Thôi"))return null;

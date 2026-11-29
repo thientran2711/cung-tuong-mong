@@ -20,3 +20,7 @@ accuse-plaque.js Fold 755x1000 + iPad 1180x820 (none / 1 proof / full: tag on cl
 1. Tố xa xỉ / Hặc ăn mặc sai phẩm with no sighting stay OPEN (jshelf owner (d): accuse on a tip or guess, the inquiry settles it); tag says «Chưa có chứng cứ». Close them? needs her word.
 2. The accuse road's «hỏng» reads «Hoàng hậu thiện cảm −−» (sometimes «0»), not the ruling's Đức / Danh loss for a false accusation — j78 data, separate fix.
 3. Live place-visit path not driven by the probe (the visit setup sends her home); the probe hangs the SAME rows through the SAME mapping (dfChoiceActs) on the stage with kitPick.
+## Kit hand-off (KK93 one act card, review/kit-act-card)
+`accpProof(v, actId)` → {n, m, w, wm, crime, none, seen?} for a:accuse / e:judge / a:trinhhh / a:xx / a:vp (null otherwise). KK93 folds §98.1h into its one act card (a.proof).
+## HANDOVER (worker at context ceiling; successor opened by MAIN 206)
+PART 2 not started: door «Đòi lại chứng cứ» (OD newest row ~20:46Z; NHẸ Đổi chác · VỪA Mua lại · NẶNG lấy trộm/đốt; law 1 NPC mirror; S.evd pieces; BAL numbers; KK93 act card) + j78 Tố giác «hỏng» must be Đức/Danh per OD L2853. Start from jcover.js (Xóa dấu vết, Xử nhân chứng), j78 evidenceActs, jaccp.js. Branch review/evd-back → RV-208 + MAIN 206.
