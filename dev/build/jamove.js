@@ -24,7 +24,7 @@ function amAt(p){const v=p&&p.ref;if(!v||!(p.kind==="rival"||p.kind==="hh"||p.ki
 /* the member ids (a:<ACT key> · e:<Quyền Hoàng hậu key>) she may use on this person HERE */
 function amIds(p){const w=amAt(p);if(!w)return[];const B=D(),ids=[];const add=(t,L)=>(L||[]).forEach(k=>{const id=t+":"+k;if(!ids.includes(id))ids.push(id)});
  if(w.per){add("a",B.person);add("a",B.either);add("e",B.personE)}
- if(w.pal){add("a",B.palace);add("a",B.either);add("e",B.personE)}/* REACH 29/11: the Hoàng hậu's edict (BAL.reach.xa) is no longer face-to-face only */
+ if(w.pal){add("a",B.palace);add("a",B.either)}/* REACH 29/11: the Hoàng hậu's edicts (xa) are offered face to face here and from anywhere by the Hậu cung ring (jhcring), not by the chest */
  return ids}
 window.amIds=amIds;
 /* jdf dfInPerson: the standalone acts of the focus view (a door row with one member) — same lock as before (a.ok + j61 name lock), now by place */

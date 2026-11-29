@@ -13,3 +13,9 @@ Owner design 29/11 ~20:05Z (OWNER_DECISIONS 2831/2832): Hậu cung tab = Dư đ�
 - Reach table for sếp: dev/handover/reports/hc-ring-reach.md (GẦN / GẦN·CUNG / XA / QUA NGƯỜI) — BUILD of BAL.reach waits for sếp's OK.
 - Per-tab backdrop slot HC_BG (court · rv · men · staff); placeholder = phi-tan-cung (her palace hall); Foreman C paints img/hc-bg-<key>.webp.
 - Ring cap = KK89b's shared kitWheelFits / BAL.kring.maxWheel {kv1 7, kv2 12} (my hcMax removed); over the cap = vòng nhóm of even rank-ordered groups (plate «Hoàng hậu – Tần»), «Xem từng người» → that group's ring, ✕ → groups. Tested with maxWheel injected (KK89b not landed): Fold Phi tần 10 → 2×5, Cung nhân 27 → 4 groups; iPad Phi tần 10 = one ring, Cung nhân 27 → 3 groups; errors 0.
+## Round 3 (MAIN 206: reach table approved; KK91 K-RING-INFO f8d610c2 merged; LIVE b27055c1 merged)
+- BAL.reach {gan, cung, xa, qua, e} in jbaldf = the ONE reach table; BAL.df.person / palace / either / personE are read-only views of it (jamove amIds unchanged in shape); NPC face-to-face set (jagharm HA_TOG) reads BAL.reach.gan (law 1).
+- Ring board when she is NOT with the person: «Đi gặp» (Tìm gặp · Ghé cung) + the 4 Dư đồ tabs Giao thiệp · Mưu kế · Hại người · Trừng phạt: XA / QUA acts live (doorFireAct = the act's own flow incl. its game / tier frame; Quyền HH = empAct), GẦN → tap = Tìm gặp, CUNG → tap = Ghé cung.
+- LEFT info pane (kit §104.6): name (or «Chưa rõ tên»), rank, Thiện/Oán both ways (feel), Sủng for Hoàng thượng, Ghen, Tính nết, Nơi ở. Tabs carry bg = HC_BG slot.
+- Tests updated to the canon overwrite: act-move-reach.js (classes from BAL.reach) PASS; tyrob-reach.js (palace leg retired, tyrob = GẦN) PASS 6; kit-ring-info.js PASS; kit-ring-band.js PASS.
+- NOT merged: review/kk-wheel7 (sits on unlanded LC45 unit); jhcring uses kitWheelFits when present, else BAL.kring.maxWheel, else no cap.
