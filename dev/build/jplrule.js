@@ -94,11 +94,18 @@ function homeGo(){try{const w=homeWay();if(!w||w.at||!w.ok||Q.length)return fals
  if(w.fit){goTo("home");return S.place==="home"}
  /* a big moment of this buổi still on screen (kit scene / mini-game / podium: jdayq dqOldPending) holds the buổi turn: start nothing and pay
     nothing now (the scene covers the bar; the walk is taken after it), never a paid walk that cannot turn the buổi */
- try{if(typeof dqOldPending==="function"&&dqOldPending())return false}catch(e){}
+ /* r3 (LC46 repro-tap): the tap is never lost — it is KEPT and the walk runs by itself as soon as the scene is closed (same buổi, same place) */
+ try{if(typeof dqOldPending==="function"&&dqOldPending()){homeLater();return false}}catch(e){}
  if(w.spill){walkSpillGo("home",{pass:1});return true}
  if(w.night){const nx=document.getElementById("next");if(nx&&!nx.disabled&&typeof nx.onclick==="function")nx.onclick();else nextBuoi();return true}
  return false}catch(e){console.error("homeGo",e);return false}}
 window.homeGo=homeGo;
+/* a «Về phòng» tap made while a scene held the buổi turn: walk home once the hold is gone and no card is open (bounded wait; cancelled if
+   the buổi / place changed meanwhile, she died or got home another way) */
+function homeLater(){try{const k0=S.place,b0=S.buoi||0;if(window.__homeLater)return;let n=0;window.__homeLater=1;
+ const t=()=>{try{n++;if(!S||S.dead||S.place!==k0||(S.buoi||0)!==b0||S.place==="home"||n>300){window.__homeLater=0;return}
+  const held=(typeof dqOldPending==="function"&&dqOldPending())||Q.length||S.mg;if(held){setTimeout(t,400);return}
+  window.__homeLater=0;if(homeGo()&&typeof render==="function")render()}catch(e){window.__homeLater=0;console.error("homeLater",e)}};setTimeout(t,400)}catch(e){window.__homeLater=0}}
 const esc2=t=>String(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function plMap(h){try{if(!S||S.dead||typeof h!=="string"||h.indexOf('class="maptools"')<0)return h;const hk=S.out?null:plHomeK();
  /* the one reason */
