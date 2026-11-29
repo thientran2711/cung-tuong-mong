@@ -5,3 +5,6 @@ nohit-le-phat-dan-dump-full.json = the full dump incl. `ls` (localStorage with t
 
 ## 2nd no-way-out on the flight build: .dlg «Nghỉ ngơi» (13:08Z, y2 t19 b2, Yến Phù Dung rank 1, age 20)
 nohit-nghi-ngoi-2-dump-min.json / -full.json (full has `ls` incl. the save). Class `dlg kpsc kipdlg kpanel`; both option buttons (`opt ka kart kopt khideout kodw`, y=879 / 1019, hit:false) exist but carry `khideout` (cards not dealt); only exit was the harness reload (trace 4387–4394 «chơi một mình» → «tiếp tục»). The same «Nghỉ ngơi» dialog was passed with real taps on earlier opens in this life (b9–16 and b~141) → intermittent. 2 no-way-outs / 246 buổi on 64444069 host cover.
+
+## 3rd no-way-out on the flight build: .dlg «Hoàng thượng» (13:31Z, y3 t26 b3, Yến Phù Dung rank 1, age 21)
+nohit-hoang-thuong-dump-min.json / -full.json (full has `ls` incl. the save). Class `dlg kpsc kpanel kesdlg kdscroll kdper kdpbanner kdpall kdrea…`; option buttons (`opt ka kart kopt khideout`, y=1059 / 1199) in the DOM with `khideout`, hit:false; exit = harness reload (unstick lvl 3 at step 5713). 3 no-way-outs / 321 buổi on 64444069 host cover = 3 different dialogs (Lễ Phật đản, Nghỉ ngơi, Hoàng thượng).
