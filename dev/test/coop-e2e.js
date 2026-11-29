@@ -9,7 +9,7 @@ const {serve,BASE}=require('./coop-serve.js');const QTR=require('./coop-qtrace.j
 const OUT=path.resolve(process.argv[2]||path.join(__dirname,'../shots/coop'));fs.mkdirSync(OUT,{recursive:true});
 const WURL=process.argv[3]||'https://ctm-coop.victoria-tntt.workers.dev';
 const ROOT=path.resolve(__dirname,'../..');
-const res=[];const ok=(c,m,x)=>{res.push([!!c,m]);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
+let __lastOut=Date.now();const res=[];const ok=(c,m,x)=>{__lastOut=Date.now();res.push([!!c,m]);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* real boot condition (the game script ran to its end: window.__ctmBuilt, assemble.py), not a 3-3.5 s timer; a page that never boots still reaches the next step, whose own check then fails */
 const booted=o=>o.p.waitForFunction(()=>window.__ctmBuilt===1,null,{timeout:60000}).catch(()=>{});
@@ -148,6 +148,8 @@ async function nightGap(A,B){const w0=(await C(A)).week;await clear(A);await cle
  /* COOP_SWAP=1 (review/coop-thin-a): roles swapped — the iPad hosts (seat a), the Fold joins (seat b) */
  const FOLD=['fold',[686,880,2.2]],IPAD=['ipad',[1180,820,2]];const [VA,VB]=process.env.COOP_SWAP?[IPAD,FOLD]:[FOLD,IPAD];
  const A=await mk(b,VA[0],VA[1]),B=await mk(b,VB[0],VB[1]);ALL.push(A,B);
+ /* B r6 watchdog (test only): no check printed for 5 min → print both seats' screens (lib/coop-clear SCR + MAKING + the last trace) once per 5 min — a silent stall (s1-3 / s1-4) left no dump before */
+ setInterval(async()=>{if(Date.now()-__lastOut<300000)return;__lastOut=Date.now();for(const o of [A,B]){try{const L=require('./lib/coop-clear.js');console.log('WATCHDOG '+o.name,JSON.stringify({making:await o.p.evaluate(L.MAKING).catch(e=>e.message),scr:await o.p.evaluate(L.SCR).catch(e=>e.message),tr:await o.p.evaluate(()=>(window.COOPW&&COOPW.tr||[]).slice(-16)).catch(e=>e.message),st:await o.p.evaluate(()=>({w:COOP.state.week,ended:COOP.state.ended,pend:COOPW.pend,sent:COOPW.sent,inLife:COOPW.inLife,life:COOPW.life,dead:!!(S&&S.dead),Q:(Q||[]).map(m=>m&&m.t).slice(0,4)})).catch(e=>e.message)}).slice(0,4000))}catch(e){}}},60000).unref();
  /* COOP_MLINE: the guest must be a consort with her own maids (a random cung nữ start has none, the mline check would be void) */
  if(+process.env.COOP_MLINE)await B.ctx.addInitScript(()=>{window.__forceOrigin='thd'});
  /* COOP_A_ORIGIN / COOP_B_ORIGIN=<ORIGINS k> (e.g. cn = cung nữ): pin a seat's thân phận (the random draw makes some paths rare) */
