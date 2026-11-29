@@ -728,3 +728,4 @@ FOR FOREMAN E: E-S8 digest section written in reports/robot-review-digest-E.md (
 - (29/11 ~02:00Z) FOR FOREMAN E: E-FS6 life 1 DONE: Xuất cung age 30, buổi 1417, VALID, build 3400336180c2, 0 PLAYSTOP, 0 stuck, 0 dead. Life 2 (seed 60602) started.
 - (29/11 01:20Z) FOREMAN E ROOT: E-FS6 life 1 VALID (iPad rand seed 60601, Xuất cung age 30, b1417, 0 stuck/dead, 0 PLAYSTOP; 78599a31); life 2 seed 60602 on newest LIVE. Seats 13/12 (incl. early GAIN4E reviewer).
 - (29/11 01:36Z) FOREMAN E ROOT: E-FS8 life 1 VALID (Fold speed seed 551820317, Hồng nhan bạc mệnh childbirth age 20, b385, 5135 taps, 0 dead/stuck/PLAYSTOP); life 2 on newest LIVE. Seats 13/12.
+- (29/11 01:48Z) FOREMAN E ROOT: E-FS3 L1 VALID (Xuất gia age 25); L2 Fold rand b280 y2 running. kipgo picker row recurs on 2 builds (accaaef0, 52463f6e) = known family (c), fix = F f-giftpick-rv2 b9ca3d13; #kveil veil self-clears <30 s = log-only. 0 PLAYSTOP. Seats 13/12.
