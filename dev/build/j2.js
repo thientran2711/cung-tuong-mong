@@ -205,8 +205,11 @@ function talkOpts(p){const E=S.emp,K=E.known,L=E.likes,b=bestArt(),v=p.ref;
  return []}
 /* khắc of a talk option (ONE rule for its card line and its pay): a parallel-time order (a.pk, jptime BAL.ptime) costs only the order */
 function talkK(a){try{if(a&&a.pk&&typeof ptOn==="function"&&ptOn())return ptRow(a.pk).o}catch(e){}return a&&a.act?BAL.time.cost.talkAct:BAL.time.cost.talk}
-function talk(oi){if(popIdx==null||!S.visit||S.visit.talked===true||S.dead||Q.length)return;S.visit.tk=S.visit.tk||{};if(S.visit.tk[popIdx])return;const p=curPeople()[popIdx];if(!p)return;const a=talkOpts(p)[oi];if(!a||!canPay(a))return;
- const tcost=talkK(a);if(!can(tcost))return;spend(tcost);
+/* F-TWOTAP-ROOT (flight play-stopper, law 3/11): a talk act refused at the tap is never silent — the stage card is drawn again from the live state, so the
+   act shows closed with its own reason (popCard why → the kit plaque lock, KIT §98.1d); a waiting card shows. */
+function talkNo(){try{if(S&&!S.dead&&Q.length){const M=document.getElementById("modal");if(M&&M.hidden)showModal();return}renderStage()}catch(e){console.error("talkNo",e)}}
+function talk(oi){if(popIdx==null||!S.visit||S.visit.talked===true||S.dead||Q.length){talkNo();return}S.visit.tk=S.visit.tk||{};if(S.visit.tk[popIdx]){talkNo();return}const p=curPeople()[popIdx];if(!p){talkNo();return}const a=talkOpts(p)[oi];if(!a||!canPay(a)){talkNo();return}
+ const tcost=talkK(a);if(!can(tcost)){talkNo();return}spend(tcost);
  if(a.run){S.visit.tk[popIdx]=1;if(oddsCapped(a)&&!roll(BAL.odds.hi)){popMsg=`${a.n}: ${oddsSoft(a.n,a.c)}`;render();return}/* ODDS CAP soft fail */if(a.c)apply(a.c);popMsg=fzRun(a.o,typeof a.k==="string"?a.k:null,()=>a.run())||"";/* a.o was read before the spend: the act rolls the odds on the card (j9 fzRun) */if(popMsg)log(`${a.n}: ${popMsg}`);render();return}
  if(a.open){a.open();render();return}
  S.visit.tk[popIdx]=1;const s0=S.logSeq||0;const ok=runOpt(a);
