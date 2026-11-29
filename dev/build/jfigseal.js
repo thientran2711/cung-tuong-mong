@@ -25,13 +25,14 @@ function kfsPerson(fig){try{if(fig.id==="mefig")return S;const id=fig.dataset&&f
  if(tok){const ppl=typeof curPeople==="function"?curPeople():[];return ppl[+tok.dataset.p]||null}}catch(e){}return null}
 function kfsFigs(){return[...document.querySelectorAll("#mefig,#tokens .tok.fig img.figimg,img.kesimg,.kszfs>img")].filter(e=>!e.closest(".kgfig,.kpfig,.kidfig2,.kfsno")&&!(e.closest(".dlg")&&!e.closest(".kbk-pg")&&e.closest("#modal")))/* owner 21/11 #73: a person frame shows the person ONCE: the left figure of a dialog carries no round head seal (it read as a second portrait of the same person); the feeling of a mood event sits on the event picture corner (KIT 28.19b mark) */}
 /* the drawn picture box inside the <img> (object-fit: contain, picture centred) */
-function kfsBox(fig){const r=fig.getBoundingClientRect();let bx=r.left,by=r.top,bw=r.width,bh=r.height;const nw=fig.naturalWidth,nh=fig.naturalHeight;
+function kfsBox(fig){const r=typeof kitStillRect==="function"?kitStillRect(fig):fig.getBoundingClientRect();/* KIT §106.3 */let bx=r.left,by=r.top,bw=r.width,bh=r.height;const nw=fig.naturalWidth,nh=fig.naturalHeight;
  if(nw&&nh&&bw>0&&bh>0){const ar=nw/nh;if(bw/bh>ar){const w=bh*ar;bx+=(bw-w)/2;bw=w}else{const h=bw/ar;by+=(bh-h)/2;bh=h}}return{bx,by,bw,bh}}
 const KFS_SEAL=new WeakMap();
 /* the element the seal is a child of: the nearest ancestor of the figure that does not clip its children (a figure picture box such as .kszfs is overflow:hidden), made a positioning parent (.kfshost) when it is static */
 function kfsHost(fig){{const bk=fig.closest&&fig.closest(".kbk-person.kbk-full");if(bk){if(getComputedStyle(bk).position==="static")bk.classList.add("kfshost");return bk}}/* KIT 34.6 r5: on a book person page the seal belongs to the page, not to the clipped figure column */let e=fig.parentElement;while(e&&e!==document.body){const c=getComputedStyle(e);if(c.overflowX==="visible"&&c.overflowY==="visible"){if(c.position==="static")e.classList.add("kfshost");return e}e=e.parentElement}return fig.offsetParent||fig.parentElement}
 function kfsDrop(fig){const s=KFS_SEAL.get(fig);if(s){s.remove();KFS_SEAL.delete(fig)}}
 function kitFigSeal(fig){try{
+ if(fig&&window.kitUnderCover&&kitUnderCover(fig))return;/* KIT §106 (review/veil-freeze, owner 29/11 «nháy nháy»): a figure under a veil keeps its seal exactly as it is (no re-measure of a covered stage) */
  if(!fig||!fig.isConnected||typeof emoOn!=="function"||!emoOn())return kfsDrop(fig);
  const src=fig.currentSrc||fig.getAttribute("src")||"";if(!src||/unknown-fig/.test(src))return kfsDrop(fig);
  if(!fig.getClientRects().length||fig.classList.contains("j59off")||fig.closest(".j59off"))return kfsDrop(fig);
@@ -46,7 +47,7 @@ function kitFigSeal(fig){try{
  const K=KIT_FIGSEAL,ht=b.ht!=null?b.ht:b.t,body=Math.max(20,(b.b-ht)*B.bh);
  const s=Math.round(Math.max(K.min,Math.min(K.max,body*K.k)));
  /* KIT 34.6 r5 (owner 18/11 ~03:35Z "figure runs under the ? chip"): on a BOOK person page the seal sits in ONE fixed slot, the right end of the name row of the text column (padding reserved by .kbk-phead), never on any figure, the same slot on every page */
- if(host.matches&&host.matches(".kbk-person.kbk-full")){const ph=host.querySelector(":scope>.kbk-phead");if(ph){const q=Math.min(s,46),css=`left:${ph.offsetLeft+ph.offsetWidth-q}px;top:${ph.offsetTop+2}px;width:${q}px;height:${q}px`;if(el.style.cssText!==css)el.style.cssText=css;el.dataset.kfsb="book";return}}
+ if(host.matches&&host.matches(".kbk-person.kbk-full")){const ph=host.querySelector(":scope>.kbk-phead");if(ph){const q=Math.min(s,46),css=`left:${ph.offsetLeft+ph.offsetWidth-q}px;top:${ph.offsetTop+2}px;width:${q}px;height:${q}px`;kitSetCss(el,css);kitSetData(el,{kfsb:"book"});return}}
  /* KIT §78.y STAGE BADGE LINES (owner OD 19/11 ~02:05Z + ~03:50Z): on a stage the chip stands ON the line of the figure's sex (bottom = the highest real head top of that sex − G, jmark kitMarkLine),
     beside the primary mark column (jmark kitBadgeAt(…,"emo"): centre line ± (mw/2 + sp) × H + chip/2), ONE size per stage (kitBadgeEmoSize). The plaque columns #kshR / #kshL stay a no-go zone:
     a chip that would cross one goes to the mirror side (same distance, other side); it never leaves its line. */
@@ -55,9 +56,9 @@ function kitFigSeal(fig){try{
   if(typeof kmmAvoid==="function"){const lb=P.top+s2;let qb=null;for(const q of kmmAvoid())if(P.left<q.right+1&&P.left+s2>q.left-1&&q.bottom>P.top-1&&q.top<lb)qb=qb==null?q.bottom:Math.max(qb,q.bottom);if(qb!=null){const s3=Math.max(14,Math.floor(lb-qb-2));if(s3<s2){s2=s3;P=kitBadgeAt(st,fig,"emo",s2,s2)||P}}}
   const pad=K.pad!=null?K.pad:10,Z=[...st.querySelectorAll("#kshR,#kshL")].filter(e=>!e.hidden&&e.offsetHeight&&e.getClientRects().length).map(e=>e.getBoundingClientRect());
   const hit=l=>Z.some(q=>l<q.right+pad&&l+s2>q.left-pad&&P.top<q.bottom+pad&&P.top+s2>q.top-pad);const off=P.off;let L=P.left,side=P.side;
-  if(hit(L)){const l2=P.cx-side*off-s2/2;if(!hit(l2)){L=l2;side=-side;el.dataset.kfscol="1"}else el.dataset.kfscol="x"}else delete el.dataset.kfscol;
-  const hr2=host.getBoundingClientRect(),css=`left:${(L-hr2.left+host.scrollLeft).toFixed(1)}px;top:${(P.top-hr2.top+host.scrollTop).toFixed(1)}px;width:${s2}px;height:${s2}px`;if(el.style.cssText!==css)el.style.cssText=css;
-  el.dataset.kfsb=P.line.Hs.toFixed(0);el.dataset.kfsa=P.cx.toFixed(1);el.dataset.kfsf=P.line.floor.toFixed(1);el.dataset.kfsr=P.sex;el.dataset.kfss=side;return}}
+  if(hit(L)){const l2=P.cx-side*off-s2/2;if(!hit(l2)){L=l2;side=-side;kitSetData(el,{kfscol:"1"})}else kitSetData(el,{kfscol:"x"})}else delete el.dataset.kfscol;
+  const hr2=host.getBoundingClientRect(),css=`left:${(L-hr2.left+host.scrollLeft).toFixed(1)}px;top:${(P.top-hr2.top+host.scrollTop).toFixed(1)}px;width:${s2}px;height:${s2}px`;kitSetCss(el,css);
+  kitSetData(el,{kfsb:P.line.Hs.toFixed(0),kfsa:P.cx.toFixed(1),kfsf:P.line.floor.toFixed(1),kfsr:P.sex,kfss:String(side)});return}}
  const k=Math.min(20,Math.max(1,K.rows|0)),rr=b.wr&&b.wr[k]!=null?b.wr[k]:null,ll=b.wl&&b.wl[k]!=null?b.wl[k]:null;
  /* owner 18/11 ~06:20Z: ONE fixed offset from the figure's standing anchor (ax = slot centre, feet = floor line), in body heights, so it scales with the figure and sits at the same spot for everyone: centre = ax ± dx x body, feet − dy x body (right first; left when the right would leave the frame) */
  const ax=B.bx+B.bw/2,feet=B.by+B.bh*b.b;/* standing anchor: picture centre = slot centre, painted feet = floor line */
@@ -72,10 +73,10 @@ function kitFigSeal(fig){try{
   const hit=(l,t)=>Z.some(q=>l<q.right+pad&&l+s>q.left-pad&&t<q.bottom+pad&&t+s>q.top-pad),cl=l=>Math.max(bb.left+2,Math.min(l,bb.right-2-s)),ct=t=>Math.max(bb.top+2,Math.min(t,bb.bottom-2-s));
   if(Z.length&&hit(L,T)){let best=null;for(const l of[ax+K.dx*body-s/2,ax-K.dx*body-s/2].map(cl))if(!hit(l,T)){best=[l,T];break}
    if(!best){let d0=1e9;Z.forEach(q=>[[q.left-pad-s,T],[L,q.bottom+pad]].forEach(([l,t])=>{l=cl(l);t=ct(t);const d=Math.hypot(l-L,t-T);if(!hit(l,t)&&d<d0){d0=d;best=[l,t]}}))}
-   if(best){L=best[0];T=best[1];el.dataset.kfscol="1"}else delete el.dataset.kfscol}else delete el.dataset.kfscol}
+   if(best){L=best[0];T=best[1];kitSetData(el,{kfscol:"1"})}else delete el.dataset.kfscol}else delete el.dataset.kfscol}
  const css=`left:${(L-hr.left+host.scrollLeft).toFixed(1)}px;top:${(T-hr.top+host.scrollTop).toFixed(1)}px;width:${s}px;height:${s}px`;
- if(el.style.cssText!==css){el.style.cssText=css}
- el.dataset.kfsb=body.toFixed(0);el.dataset.kfsa=ax.toFixed(1);el.dataset.kfsf=feet.toFixed(1)}catch(e){console.error("kitFigSeal",e)}}
+ kitSetCss(el,css)/* KIT §106.2 */
+ kitSetData(el,{kfsb:body.toFixed(0),kfsa:ax.toFixed(1),kfsf:feet.toFixed(1)})}catch(e){console.error("kitFigSeal",e)}}
 function kfsSweep(){document.querySelectorAll("img.kfseal").forEach(s=>{const f=s.__fig;if(!f||!f.isConnected||(s.classList.contains("kfseal-old")&&performance.now()-(s.__t||0)>3000))s.remove()})}
 function kfsAll(){kfsSweep();kfsFigs().forEach(kitFigSeal)}
 let kfsT=0,kfsT2=0,kfsQ=0;function kfsSched(){clearTimeout(kfsT);clearTimeout(kfsT2);if(!kfsQ)kfsQ=requestAnimationFrame(()=>{kfsQ=0;kfsAll()});kfsT=setTimeout(()=>{kfsAll();kfsT2=setTimeout(kfsAll,700)},250)}
