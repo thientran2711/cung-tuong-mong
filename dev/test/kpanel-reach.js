@@ -23,7 +23,14 @@ const HOST=!!process.env.KPR_HOST||/[?&]khost=1/.test(URL||'');const VPS=(SIZES|
 async function hostWrap(P){let f=null;for(let i=0;i<240&&!f;i++){f=P.frames().find(x=>/[?&]krot=1/.test(x.url()))||null;if(!f)await sleep(500)}if(!f)throw new Error('host frame #krotf not found');
  const geo=async()=>P.evaluate(()=>{const e=document.getElementById('krotf');const m=new DOMMatrix(getComputedStyle(e).transform);return {m:[m.a,m.b,m.c,m.d,m.e,m.f],rot:!!(window.__krot&&__krot.rotated)}});
  const map=async(x,y)=>{const g=await geo();const [a,b2,c,d,e,f2]=g.m;return {x:a*x+c*y+e,y:b2*x+d*y+f2,rot:g.rot}};
- return {evaluate:(fn,a)=>f.evaluate(fn,a),waitForFunction:(fn,a,o)=>f.waitForFunction(fn,a,o),addStyleTag:o=>f.addStyleTag(o),
+ /* REAL TOUCH (F-KHOST round 2, RV: a wheel scrolls where a finger does not): a one-finger swipe by CDP Input.dispatchTouchEvent, points given in
+    DESIGN space and mapped to the page through #krotf's transform, 8 move steps */
+ const cdp=await P.context().newCDPSession(P);
+ const swipe=async(x,y,dx,dy)=>{const pts=[];for(let i=0;i<=8;i++)pts.push(await map(x+dx*i/8,y+dy*i/8));
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:pts[0].x,y:pts[0].y}]});
+  for(let i=1;i<pts.length;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:pts[i].x,y:pts[i].y}]});await sleep(16)}
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})};
+ return {swipe,evaluate:(fn,a)=>f.evaluate(fn,a),waitForFunction:(fn,a,o)=>f.waitForFunction(fn,a,o),addStyleTag:o=>f.addStyleTag(o),
   mouse:{click:async(x,y)=>{const q=await map(x,y);return P.mouse.click(q.x,q.y)},move:async(x,y)=>{const q=await map(x,y);return P.mouse.move(q.x,q.y)},
    /* measured (F-KHOST 29/11): Chromium hands a page wheel delta to the rotated frame UNROTATED (page dy → frame dy); a rotated delta (-dy,dx), as the
       robot adapter rt-khost.js sends, scrolls nothing (body 0/615 over 8 wheels). So the delta goes through as is */wheel:(dx,dy)=>P.mouse.wheel(dx,dy)}}}
@@ -62,7 +69,7 @@ async function hostWrap(P){let f=null;for(let i=0;i<240&&!f;i++){f=P.frames().fi
    for(let i=0;i<14;i++){const g=await p.evaluate(()=>{const d=document.querySelector('#modal .dlg');const B=[...d.querySelectorAll('button.opt[data-m]')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length);const P=d.getBoundingClientRect();
      const hit=B.map((b,i)=>{const r=b.getBoundingClientRect();const y=r.top+Math.min(r.height/2,24),x=r.left+r.width/2;if(y<0||y>innerHeight)return -1;const e=document.elementFromPoint(x,y);return e&&(e===b||b.contains(e))?i:-1}).filter(i=>i>=0);
      return {n:B.length,hit,P:[P.left+P.width/2,Math.max(P.top,0)+Math.min(P.height,innerHeight)/2]}});n=g.n;g.hit.forEach(i=>seen.add(i));if(seen.size>=n)break;
-    await p.mouse.move(g.P[0],g.P[1]);await p.mouse.wheel(0,i<7?300:-300);await sleep(250);if(process.env.KPR_DBG)console.log('wheel',i,JSON.stringify(g),await p.evaluate(()=>[...document.querySelectorAll('#modal .dlg, #modal .dlg *')].filter(e=>e.scrollTop>0||(e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY))).map(e=>e.className.slice(0,30)+':'+e.scrollTop+'/'+(e.scrollHeight-e.clientHeight)).join(' ')))}
+    if(HOST)await p.swipe(g.P[0],g.P[1]+(i<7?120:-120),0,i<7?-240:240);/* host: a real finger (up = scroll down) */else{await p.mouse.move(g.P[0],g.P[1]);await p.mouse.wheel(0,i<7?300:-300)}await sleep(250);if(process.env.KPR_DBG)console.log('wheel',i,JSON.stringify(g),await p.evaluate(()=>[...document.querySelectorAll('#modal .dlg, #modal .dlg *')].filter(e=>e.scrollTop>0||(e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY))).map(e=>e.className.slice(0,30)+':'+e.scrollTop+'/'+(e.scrollHeight-e.clientHeight)).join(' ')))}
    return {n,seen:seen.size}};
   /* «untouched»: the guard may only ever add .kdreach — on a healthy dialog the dialog classes and every option's rect stay exactly the same over the guard's watch */
   const snap=()=>p.evaluate(()=>{const d=document.querySelector('#modal .dlg');return JSON.stringify([d.className,[...d.querySelectorAll('button.opt')].map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]})])});
@@ -136,11 +143,16 @@ async function hostWrap(P){let f=null;for(let i=0;i<240&&!f;i++){f=P.frames().fi
       like the card above: per dialog, after the guard's watch, every enabled option must be hit by a real tap after the real wheel (reach) — and the
       guard must not mark a dialog that was reachable without it (false positive). KPR_SCAN_KIND=phat,thb limits the kinds. */
    if(process.env.KPR_SCAN){const seeds=await p.evaluate(()=>{const o=[];for(const k in WC_X.WC)(WC_X.WC[k]||[]).forEach(sd=>o.push([k,sd.id]));return o});const KS=process.env.KPR_SCAN_KIND?process.env.KPR_SCAN_KIND.split(','):null;
-    let n=0,sk=0,un=[],fp=[],fired=0;
+    let n=0,sk=0,un=[],fp=[],fired=0,ringN=0;
     for(const lg of [0,1])for(const [k,sid] of seeds){if(KS&&!KS.includes(k))continue;await clearQ();const rr=await card(k,sid,lg).catch(e=>'err');if(rr!=='ok'){sk++;continue}n++;
      const pre=await p.evaluate(()=>{const d=document.querySelector('#modal .dlg');return {fired:/\bkdreach/.test(d.className)}});const R=await reach();const s2=await st();const f2=/\bkdreach/.test(s2.cls);if(f2)fired++;
+     if(R.seen<R.n&&process.env.KPR_DBG)console.log('UN',k,sid,lg,JSON.stringify(await p.evaluate(()=>{const d=document.querySelector('#modal .dlg');return [...d.querySelectorAll('button.opt[data-m]')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length).map(b=>{const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+Math.min(r.height/2,24);const e=document.elementFromPoint(x,y);return [b.className,Math.round(r.top),Math.round(r.height),e&&(e.tagName+'.'+e.className).slice(0,60),getComputedStyle(b).pointerEvents]}).concat([window.kitRing&&kitRing.cur?JSON.stringify(Object.keys(kitRing.cur)).slice(0,200)+' '+String(kitRing.cur.kind||kitRing.cur.id||kitRing.cur.t||''):'noring',document.querySelector('.kring-band')&&document.querySelector('.kring-band').closest('[id]')&&document.querySelector('.kring-band').closest('[id]').id,Q[0]&&Q[0].t,Q.length])})));
+     /* a card the game presents as the KIT RING (jkring modalRing: the ring band over #modal kring-held) is answered on the ring, not on the panel
+        under it: then the ring's own buttons must be hit by a tap */
+     const ring=await p.evaluate(()=>{if(!(window.kitRing&&kitRing.cur))return null;const B=[...document.querySelectorAll('.kring-band button,.kring button')].filter(b=>b.getClientRects().length&&!b.disabled);return {n:B.length,hit:B.filter(b=>{const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>innerWidth||y>innerHeight)return false;const e=document.elementFromPoint(x,y);return e&&(e===b||b.contains(e))}).length}});
+     if(ring){ringN++;if(!ring.hit)un.push((lg?'long:':'')+k+'/'+sid+' ring 0/'+ring.n);await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}});continue}
      const tag=(lg?'long:':'')+k+'/'+sid;if(R.seen<R.n)un.push(tag+' '+R.seen+'/'+R.n+' '+s2.cls);if(f2&&!pre.fired&&R.seen>=R.n)fp.push(tag+' '+s2.cls)}
-    rows.push(`scan ${sz} world cards: ${n} dialogs (${sk} seeds not castable in this life), unreachable ${un.length}, guard fired ${fired}`);
+    rows.push(`scan ${sz} world cards: ${n} dialogs (${ringN} presented as the kit ring, ring buttons hit; ${sk} seeds not castable in this life), unreachable ${un.length}, guard fired ${fired}`);
     if(un.length)fail(sz,'S every world card: options reachable',un.slice(0,6).join(' | '));else pass(sz,'S every world card: options reachable',`${n} dialogs`);
     rows.push(`note ${sz} S guard marked during the watch: ${fp.length}${fp.length?' — '+fp.slice(0,4).join(' | '):''}`)}
   }catch(e){fail(sz,'exception',e.message.slice(0,200))}
