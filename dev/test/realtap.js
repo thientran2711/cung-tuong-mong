@@ -67,9 +67,34 @@ const PROBE = (el) => {
   return { lab, off, anc, sc, chip, cover: cover || (off ? 'off-screen' : 'outside viewport'), top: r.top, bottom: r.bottom };
 };
 
+/* MAP PAN (F-HARNESS-P2, 29/11; RV-202 proved real touch works on the Dư đồ): a .mspot pin whose centre lies outside the map's free rectangle
+   (mapFreeRect(sc), dev/build/j38.js — the scroller box minus #krail / #kshR) or fails the hit-test is under a side panel (iPad 1180x820, «Phật đường»
+   reported DEAD although the map pans). Read-only probe in the page: where the pin is, where the free rect is, how far .mapsc can still scroll, and a bare
+   start point for a finger (never a button / pin). Nothing is clicked here. */
+const MAP_PROBE = (e) => {
+  const sc = e.closest('.mapsc'); if (!sc) return null;
+  const sr = sc.getBoundingClientRect(); let f = { l: sr.left, t: sr.top, r: sr.right, b: sr.bottom };
+  try { if (typeof mapFreeRect === 'function') { const g = mapFreeRect(sc); if (g && isFinite(g.l + g.t + g.r + g.b)) f = { l: g.l, t: g.t, r: g.r, b: g.b } } } catch (x) {}
+  const r = e.getBoundingClientRect(), cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2, M = 6, W = innerWidth, H = innerHeight;
+  const inside = cx > f.l + M && cx < f.r - M && cy > f.t + M && cy < f.b - M;
+  let hit = false; if (cx > 0 && cy > 0 && cx < W && cy < H) { const t = document.elementFromPoint(cx, cy); hit = !!t && (t === e || e.contains(t)) }
+  let start = null;
+  outer: for (const fy of [.5, .3, .7, .15, .85]) for (const fx of [.5, .3, .7, .15, .85]) { const x = f.l + (f.r - f.l) * fx, y = f.t + (f.b - f.t) * fy; if (x < 2 || y < 2 || x > W - 2 || y > H - 2) continue; const t = document.elementFromPoint(x, y); if (t && sc.contains(t) && !t.closest('button,.mspot,[role=button],a,input,select,textarea')) { start = { x, y }; break outer } }
+  return { inside, hit, cx, cy, f, sl: sc.scrollLeft, st: sc.scrollTop, mx: Math.max(0, sc.scrollWidth - sc.clientWidth), my: Math.max(0, sc.scrollHeight - sc.clientHeight), start, W, H };
+};
+/* the finger move that brings the pin centre to the free-rect centre: the content follows the finger, so the pin moves by (dx,dy) when scroll moves by (-dx,-dy);
+   clamped to what .mapsc can still scroll and to the screen (the finger stays on the glass). Pure → unit-tested (dev/test/rt-harness-p2-unit.js). */
+const PAN_PLAN = (m) => {
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  let dx = (m.f.l + m.f.r) / 2 - m.cx, dy = (m.f.t + m.f.b) / 2 - m.cy;
+  dx = cl(dx, m.sl - m.mx, m.sl); dy = cl(dy, m.st - m.my, m.st);
+  if (m.start) { dx = cl(m.start.x + dx, 4, m.W - 4) - m.start.x; dy = cl(m.start.y + dy, 4, m.H - 4) - m.start.y }
+  return { dx, dy, none: Math.abs(dx) < 2 && Math.abs(dy) < 2 };
+};
+
 function make(page, opt = {}) {
   const touch = opt.touch != null ? opt.touch : (page.viewportSize() || { width: 1000 }).width < 1100;
-  const st = { taps: 0, dead: 0, deadList: [], jsClicks: 0 };
+  const st = { taps: 0, dead: 0, deadList: [], jsClicks: 0, pans: 0 };
   const log = opt.log || (() => {});
   async function handleOf(target) {
     if (typeof target === 'string') return page.$(target);
@@ -98,8 +123,31 @@ function make(page, opt = {}) {
     try { h = await handleOf(target); return await tap1(h, target, info) }
     finally { if (!info.keep) { if (h && typeof h.dispose === 'function') await h.dispose().catch(() => {}); if (target && target !== h && typeof target.dispose === 'function') await target.dispose().catch(() => {}) } }
   }
+  /* MAP PAN: a real finger drag (touch: CDP touchStart/Move/End, the input touchscreen.tap itself uses) or, on the pointer iPad, the real wheel over the map
+     (.mapsc is a native scroller). ≤ 8 steps; stops when the pin is inside the free rect and hit-able, or the map cannot move any more. Never a JS click. */
+  let cdp = null;
+  async function drag(x, y, dx, dy) {
+    if (touch) {
+      try { cdp = cdp || await page.context().newCDPSession(page) } catch (e) { cdp = null }
+      if (cdp) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 1 }] }); const n = 8; for (let i = 1; i <= n; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + dx * i / n, y: y + dy * i / n, id: 1 }] }); await page.waitForTimeout(16) } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); return }
+    }
+    await page.mouse.move(x, y); await page.mouse.wheel(-dx, -dy);
+  }
+  async function panPin(h, info) {
+    let moved = 0;
+    for (let i = 0; i < 8; i++) {
+      const m = await h.evaluate(MAP_PROBE).catch(() => null);
+      if (!m || (m.inside && m.hit) || !m.start) break;
+      const pl = PAN_PLAN(m); if (pl.none) break;
+      await drag(m.start.x, m.start.y, pl.dx, pl.dy); moved++; await page.waitForTimeout(250);
+      /* a finger drag leaves a fling: wait until the map stands still (a tap during the fling only stops the scroll) */
+      for (let q = 0, last = '', same = 0; q < 20 && same < 3; q++) { const pos = await h.evaluate(e => { const c = e.closest('.mapsc'); return c ? c.scrollLeft + ',' + c.scrollTop : '' }).catch(() => ''); same = pos === last ? same + 1 : 0; last = pos; await page.waitForTimeout(100) }
+    }
+    if (moved) { st.pans = (st.pans || 0) + 1; log({ k: 'mappan', screen: info.screen, label: info.label, steps: moved }) }
+  }
   async function tap1(h, target, info) {
     if (!h) { return dead(info, { lab: info.label || String(target), cover: 'not in page' }) }
+    if (await h.evaluate(e => !!(e.matches && e.matches('.mspot') && e.closest('.mapsc'))).catch(() => false)) await panPin(h, info);
     let p = await h.evaluate(PROBE).catch(() => ({ gone: true }));
     if (!p.ok) p = await scrollTo(h);
     /* half hidden under a fixed bar (tabs, header): a person scrolls it toward the middle first */
@@ -180,4 +228,4 @@ const BARE_CHECK = ([x, y, sel, own]) => { if (!window.__rtG) { window.__rtG = 1
       const c1 = chk(); if (c1 === false || /^covered/.test(c1)) return c1;
       return new Promise(res => setTimeout(() => { const c2 = chk(); if (c2 !== c1) return res(c2 === false ? false : /^covered/.test(c2) ? c2 : 'covered: top changed ' + c1 + ' → ' + c2); window.__rtBareTop = c1; window.__rtBareAt = Date.now(); window.__rtBare = Date.now() + 700; res(true) }, 120)) };
 const bareCheck = (page, x, y, sel, own) => page.evaluate(BARE_CHECK, [x, y, sel, own || null]);
-module.exports = { make, PROBE, BARE_CHECK, bareCheck };
+module.exports = { make, PROBE, MAP_PROBE, PAN_PLAN, BARE_CHECK, bareCheck };
