@@ -1,8 +1,8 @@
 /* ACT-MOVE robot (worker ACT-MOVE-2, MAIN CHÍNH 168; owner OD 27/11 ~00:32Z / ~00:42Z / ~00:54Z; design dev/handover/reports/act-move.md §7).
    Law 6c / «không delete»: every act the Hậu cung consort card offered on LIVE is still reachable — now only where it happens:
-     PERSON-bound (BAL.df.person + personE) → on HER pop-up where she really is (together, real schedule)
-     PALACE-bound (BAL.df.palace)           → at her palace: her own pop-up when home, her chest «Rương của …» when out
-     EITHER (BAL.df.either, remote ways)    → both
+     (REACH 29/11, BAL.reach) GẦN → on HER pop-up where she really is (together, real schedule)
+     GẦN·CUNG                          → at her palace: her own pop-up when home, her chest «Rương của …» when out
+     XA / QUA NGƯỜI (+ Quyền Hoàng hậu)  → both (and from the Hậu cung ring at once, jhcring)
      NIGHT (steal / road)                   → the card flip at the end of tối (jnf, owner OD 16/11 22:45Z); road also on the Emperor's pop-up
    Asserts, over scenarios dau / cao / hh / con × 4 buổi:
      A. every Hậu cung consort card and the Chí tôn cards carry 0 act buttons (only «Tìm gặp» / «Ghé cung»: data-see / scout / visit / kgmgo / acask / amoff)
@@ -19,8 +19,10 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(ROOT,'dev/index.html
 const RUN=String.raw`(()=>{window.__bot=1;const R={fail:[],n:{card:0,keys:0,pal:0,palOk:0,per:0,perOk:0,perSkip:0,absent:0,emp:0},skip:{},classes:{}};
  const F=(t)=>{if(R.fail.length<80)R.fail.push(t)};const T=h=>String(h||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
  const go=k=>{Q.splice(0);used=0;S.confined=0;popIdx=null;window.__j77etq=1;window.__accStay=1;try{goTo(k)}finally{window.__j77etq=0;window.__accStay=0}return S.place===k};
- const B=BAL.df,LS={person:B.person,palace:B.palace,either:B.either,personE:B.personE};const NIGHT=["steal","road"];
- const cls=id=>{const t=id[0],k=id.slice(2);const L=[];if(t==="e"){if(LS.personE.includes(k))L.push("personE")}else for(const n of ["person","palace","either"])if(LS[n].includes(k))L.push(n);if(t==="a"&&NIGHT.includes(k))L.push("night");return L};
+ /* REACH 29/11 (owner ~20:15Z; CANON OVERWRITE of the 3 ACT-MOVE lists): every key has ONE tag in BAL.reach — gan → her pop-up (person), cung → her palace,
+    xa / qua → both places (either); the Quyền Hoàng hậu keys (data-e) are xa → her pop-up + the Hậu cung ring (jhcring) */
+ const RC=BAL.reach;const NIGHT=["steal","road"];
+ const cls=id=>{const t=id[0],k=id.slice(2);const L=[];if(t==="e"){if(RC.e.includes(k))L.push("personE")/* xa: face to face here + from anywhere by the Hậu cung ring (jhcring), never by her chest */}else{for(const [n,c] of [["gan","person"],["cung","palace"],["xa","either"],["qua","either"]])if(RC[n].includes(k)&&!RC.e.includes(k))L.push(c);if(NIGHT.includes(k))L.push("night")}return L};
  const OKB=/data-(see|scout|visit|kgmgo|acask|amoff|ladder|pct|pg|pgo|pager)=/;
  const cardActs=h=>{const d=document.createElement("div");d.innerHTML=h;return [...d.querySelectorAll("button")].filter(b=>!b.classList.contains("pct")&&!OKB.test(b.outerHTML.slice(0,b.outerHTML.indexOf(">")+1))).map(b=>T(b.childNodes[0]&&b.childNodes[0].textContent||b.textContent).slice(0,40))};
  const rawIds=(v,i)=>{DOORC.raw++;let G=[];try{G=rvGroups(v,i)}finally{DOORC.raw--}const s=new Set();for(const g of G)for(const h of g[1]||[]){const id=doorCardId(h);if(id)s.add(id)}return s};

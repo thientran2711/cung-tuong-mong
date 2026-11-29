@@ -3,7 +3,7 @@
    «Tìm gặp» + «Ghé cung»; PALACE-bound acts at her palace even when she is out; PERSON-bound acts only face to face), ~00:46Z (law 2: tiers nhẹ·vừa·nặng),
    ~00:54Z (Emperor pop-up = exactly 6 merged moves), ~01:00Z (general button, SPECIFIC true result). Plan + design: dev/handover/reports/act-move*.md.
    NOTHING IS DELETED: every act keeps its own path (doAct + wrappers, its BAL numbers, its result card). This file only moves WHERE a button is offered:
-   (1) the act-binding lists BAL.df.person / palace / either / personE (jbaldf) feed the stage pop-up doors (dfInPerson + DOOR.more of jdf),
+   (1) the act-binding lists BAL.df.person / palace / either / personE (jbaldf; since 29/11 read-only views of the ONE reach table BAL.reach) feed the stage pop-up doors (dfInPerson + DOOR.more of jdf),
    (2) doors P5–P14 + «Giao hảo» also open for her pop-up away from the card and for the chest «Rương của …» at her palace,
    (3) every resident consort who is out gets her chest at her palace (law 6c: her things are there),
    (4) the Emperor's pop-up = 6 moves: Hiến nghệ · Dâng lễ vật · Hầu chuyện (doors, tiers inside) · Chặn ngự giá · Xin ân điển · Đút lót lật thẻ;
@@ -24,7 +24,7 @@ function amAt(p){const v=p&&p.ref;if(!v||!(p.kind==="rival"||p.kind==="hh"||p.ki
 /* the member ids (a:<ACT key> · e:<Quyền Hoàng hậu key>) she may use on this person HERE */
 function amIds(p){const w=amAt(p);if(!w)return[];const B=D(),ids=[];const add=(t,L)=>(L||[]).forEach(k=>{const id=t+":"+k;if(!ids.includes(id))ids.push(id)});
  if(w.per){add("a",B.person);add("a",B.either);add("e",B.personE)}
- if(w.pal){add("a",B.palace);add("a",B.either)}
+ if(w.pal){add("a",B.palace);add("a",B.either)}/* REACH 29/11: the Hoàng hậu's edicts (xa) are offered face to face here and from anywhere by the Hậu cung ring (jhcring), not by the chest */
  return ids}
 window.amIds=amIds;
 /* jdf dfInPerson: the standalone acts of the focus view (a door row with one member) — same lock as before (a.ok + j61 name lock), now by place */
