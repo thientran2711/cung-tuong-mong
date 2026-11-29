@@ -26,3 +26,10 @@ Live scan (before): 7 DECIDE-1 rows = night1/vnight (multi-action night step, te
 TESTS: `node dev/test/ev-decline-look.js dev/index.html <out>` PASS (Fold 755x1000 + iPad 1180x820: 6 frames each, NO road on show as a card, no ✕;
 stills looked at). `node dev/test/thoi-cards.js` PASS. kit-std-scan REPORT_ONLY: X06 12, X08 4 — same as base ff182059 (pre-existing).
 Co-op: the guest seat gets the same PEND.ilback / ilconf builders (jcoopworld ilAsk) — same cards.
+
+## HANDOVER (worker rolled at ~60 % ctx, 29/11 ~23:00Z) — job ev-decline-2 for the successor (MAIN 208 parked it as job (8) for MAIN 209)
+- Landed: ev-decline-rv209 37f59264 (7c802535 on NOTICE-ORDER 32240d91). Files: jil.js PEND.ilback / PEND.ilconf, j8.js kspDecl() (+ksp), jnf.js nfsum, jctn.js ctnsum, j77.js j77LastWalk; KIT.md §32.10 EV-DECLINE; tests dev/test/ev-decline-{static.py,scan.js,look.js}.
+- Task ev-decline-2 (rv209.md, law 2): «Đồ cũ trở về» (PEND.ilback, jil.js) has only a bạc road «Chuộc về» (fx bac:-x.pr) + «Thôi, không chuộc». Add a matching NON-bạc road per tier Nhẹ·Vừa·Nặng; family = the 4 same-kind cards (ilconf «Chép kinh sám hối, xin lại» is a Sức road → needs its bạc / other match; nfsum/ctnsum «Tắm gội chờ giá»/«Cáo bệnh» and j77LastWalk «Đi»/«Thôi, ở lại đây» — check if the tier law applies there).
+- REUSE (PRIORITY #1): ilconf atonement road (Sức via BAL.il.confSuc) = a ready non-bạc pattern; BAL.il (ransomPct, againW, shopP); Nội vụ phủ tray buy-back ilShopTiles; npcWhy / ilWant buyers (law 6c: the holder can sell on). Candidate roads: Vừa «Nhờ thái giám Nội vụ phủ đòi lại» (Sức/khắc + odds word, BAL), Nặng «Đem món khác đổi lại» (an item of matching value, kit item picker) — numbers in BAL.il only.
+- Co-op: PEND.ilback also runs on the guest seat (jcoopworld ilAsk / COOPW.ilWant(pp,how,pay)) — a new road must pass its pay through ilGo.
+- Tests to extend: ev-decline-look.js (CASES ilback / ilback-poor / ilconf) on Fold 755x1000 + iPad 1180x820; thoi-cards.js; kit-std-scan REPORT_ONLY (base X06 12 / X08 4).
