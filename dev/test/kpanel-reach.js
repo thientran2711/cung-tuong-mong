@@ -5,6 +5,7 @@
       (2) a healthy card is not touched by the guard (no .kdreach, the options reach by their own scroller);
       (3) E-FS2 state forced on the open card (fit classes gone, the body made non-scrolling): within the guard's watch EVERY option is reached
           with the real mouse wheel over the panel (elementFromPoint hits it) — KIT 32.5d kitDlgReach;
+      (3c) RV-197c: B KHDLG state — options ON screen but clipped by a 0-height .k3right (no tap reaches them): same check.
       (3b) the exact E-FS2 ipad-14 dlgDom state (options inside a div.k3right with inline max-height 0, #mb at its end): same check.
       Both forced states are first proven dead ends (0 options hit, nothing scrolls) in the same tick, before any guard pass.
       Healthy dialogs (gift dialog, kdscroll world card) keep their classes and option rects exactly over the guard's watch.
@@ -76,6 +77,17 @@ const VPS=(SIZES||'1180x820,755x1000').split(',');
      return {n:B.length,seen,k3h:R.clientHeight,k3sh:R.scrollHeight}});
     if(pre.seen>0||pre.k3h>0)fail(sz,'A (3b) ipad-14 state is a real dead end before the guard',JSON.stringify(pre));else pass(sz,'A (3b) ipad-14 state is a real dead end before the guard',JSON.stringify(pre));
     await sleep(1800);const R=await reach();const s4=await st();if(R.seen<R.n)fail(sz,'A (3b) ipad-14 state: options reachable',`${R.seen}/${R.n} cls=${s4.cls}`);else pass(sz,'A (3b) ipad-14 state: options reachable',`${R.seen}/${R.n} cls=${s4.cls}`)}
+   /* (3c) RV-197c — the B KHDLG state (pun-ipad-17 «Cung nữ bị ức hiếp», kszlive khdlg): the option list ON screen but inside a .k3right left at
+      height 0 (overflow hidden) → its rects lie inside the screen, yet no tap reaches them (elementFromPoint = .k3body / the dialog) */
+   await clearQ();r=await card();if(r!=='ok')fail(sz,'A3c world card shown',r);else{
+    const pre=await p.evaluate(()=>{const d=document.querySelector('#modal .dlg');d.className='dlg kpsc kpanel';const mb=document.getElementById('mb');mb.style.overflow='hidden';const o=mb.querySelector('.opts');
+     const R=document.createElement('div');R.className='k3right';R.style.cssText='height:0;max-height:0;overflow:hidden';mb.insertBefore(R,mb.firstChild);R.appendChild(o);mb.scrollTop=0;
+     /* like the B dump: every option that stays lies INSIDE the panel (an option past the panel's foot would fire the guard on its own) */{const Pb=d.getBoundingClientRect().bottom;[...d.querySelectorAll('button.opt[data-m]')].forEach(b=>{if(b.getBoundingClientRect().bottom>Pb-8)b.hidden=true})}
+     const B=[...d.querySelectorAll('button.opt[data-m]')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length);const on=B.filter(b=>{const q=b.getBoundingClientRect();const y=q.top+Math.min(q.height/2,24);return y>=0&&y<=innerHeight}).length;
+     const seen=B.filter(b=>{const q=b.getBoundingClientRect();const y=q.top+Math.min(q.height/2,24);if(y<0||y>innerHeight)return false;const e=document.elementFromPoint(q.left+q.width/2,y);return e&&(e===b||b.contains(e))}).length;
+     return {n:B.length,on,seen,k3h:R.clientHeight}});
+    if(pre.seen>0||pre.on<1)fail(sz,'A (3c) KHDLG clipped state is a real dead end with options on screen',JSON.stringify(pre));else pass(sz,'A (3c) KHDLG clipped state is a real dead end with options on screen',JSON.stringify(pre));
+    await sleep(3500);const R=await reach();const s5=await st();if(R.seen<R.n)fail(sz,'A (3c) KHDLG clipped state: options reachable',`${R.seen}/${R.n} cls=${s5.cls}`);else pass(sz,'A (3c) KHDLG clipped state: options reachable',`${R.seen}/${R.n} cls=${s5.cls}`)}
    /* ---- order B ---- */
    await clearQ();r=await card();if(r!=='ok')fail(sz,'B world card shown',r);else await check('B1');
    await gift();s=await st();if(s.pid!=='giftpick'||!/kgiftdlg/.test(s.cls))fail(sz,'B gift dialog keeps its look (kgiftdlg)',JSON.stringify(s));else pass(sz,'B gift dialog keeps its look (kgiftdlg)');
