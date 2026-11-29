@@ -32,9 +32,15 @@ Harness issue (log-only, for the harness owner): robot-rt e0cad544+dlgdom sat on
 ## T3 flight (from 11:54Z): LIVE 64444069 (page fa4c99882edd, CTM_BI e124b118), harness F 2e01affc+dlgdom, iPad, debut «Dâng <tài>» pick, watchdog = fresh-browser resume after 12 min silence (no harness self-reload stall)
 | life | bot | seed | ending | age | buổi | verdict |
 |---|---|---|---|---|---|---|
-| F2-ipad-1 | speed | 978583357 | RUNNING | | | |
-| F2-ipad-2 | sens | 1011141982 | RUNNING | | | |
+| F2-ipad-1 | speed | 978583357 | Bị đuổi khỏi cung (nhận bạc mua chuộc), 7453 taps; dead button «Biếu › Chọn» under #mb (K-KRI-RING-BIEU family, log-only); [game] «Giao hảo» two-tap plaque «Chọn» lift does nothing ×1 (log-only) | 27 | 1133 | VALID |
+| F2-ipad-2 | sens | 1011141982 | STOPPED 15:00Z at y5 t50 (end of T4 QA) | | | INCOMPLETE-clean |
 | F2-ipad-3 | cautious | 652439730 | Ban hoa day 1 (debut card offered «Pha một chén trà dâng lên», which the first pick pattern missed → «Cúi đầu chờ xét», no board) | 20 | 1 | INVALID (a) |
-| F2-ipad-4 | cautious | 565338412 | RUNNING (pick pattern widened to all origin debut arts) | | | |
+| F2-ipad-4 | cautious | 565338412 | STOPPED 15:00Z at y7 t76 (end of T4 QA) | | | INCOMPLETE-clean |
 
 Interim 13:56Z (flight 64444069): F2-ipad-1 y6 t66 · F2-ipad-2 y3 t31 · F2-ipad-4 y6 t61 — 0 no-way-out, 0 stuck, 0 watchdog restarts, 0 PLAYSTOP.
+
+## FINAL (15:00Z) — E-S5F
+- Flight build 64444069 (fa4c99882edd), harness F 2e01affc+dlgdom, iPad 1180x820, 11:54–15:00Z: 4 lives (1 VALID ending, 2 INCOMPLETE-clean, 1 INVALID (a)) — **0 PLAYSTOP, 0 no-way-out, 0 stuck, 0 watchdog restarts**. Log-only: «Biếu › Chọn» covered by #mb (K-KRI-RING-BIEU), «Giao hảo» two-tap plaque lift ×1.
+- Old LIVE 695be59a02cd (05:46–11:55Z): kpanel .k3right-0px PLAYSTOP ×7 over 3 lives + «Cung nữ bị ức hiếp» cards-never-dealt softlock (survived reload on 9e28a9a0+; FIXED by db076d7d, re-checked on LIVE 03f3e338 4/4).
+- Harness note: robot-rt in-page unstick reload / resume can stall on the boot screen (stuckMin silent); the fresh-browser watchdog avoided it on the flight run.
+- Debut pick pattern for future runs (all origin arts): ^\s*(Dâng \S+|Dâng (điệu múa|khúc đàn) (cố quốc|thảo nguyên|Ba Tư)|Làm bài khéo tay|Thêu một mảnh khăn|Bắn cung trước điện|Pha một chén trà dâng lên)\s*$
