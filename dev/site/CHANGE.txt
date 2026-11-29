@@ -1,1 +1,1 @@
-Danh sách ở tab Hành sự không còn giật ngược lên đầu khi đang kéo xuống; tranh tải xong tự hiện tại chỗ.
+Khung Kết quả nay nói rõ việc ra sao và được gì (vd. đút lót Kính sự phòng: Tổng quản nhận bạc, mấy tuần tới dễ được lật thẻ); dòng thời tiết không còn chiếm chỗ kết quả.
