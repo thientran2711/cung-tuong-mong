@@ -44,7 +44,41 @@ function hSung(c){let m=0;try{for(const p of tdMembers(c))if(p!==S)m=Math.max(m,
 function amb(c){const h=tdHead(c),A=RB().amb;if(!h)return 0;return Math.max(0,1+(h.corrupt?A.corrupt:0)+((h.sk!=null?h.sk:A.skMid)-A.skMid)*A.sk+(prince(c)?A.prince:0))}
 function F(c){const R=reS();return R.F[c]=R.F[c]||{ev:0,pm:0,pl:0,her:0,hp:[]}}
 function misrule(){let n=0;try{const T=trS(),B=RB().phe;if(T.bien<B.bad)n++;if(T.kho<B.bad)n++}catch(e){}if((S.emp.mood||0)>=2)n++;if(S.emp.ill)n++;return n}
-function news(t,h){try{Q.push({t,kind:"news",h:`<p class="past">${typeof when==="function"?when():""}</p><p>${h}</p>`})}catch(e){}}
+function news(t,h,x,must){try{const m={t,kind:"news",h:`<p class="past">${typeof when==="function"?when():""}</p><p>${h}</p>${x||""}`};if(must)m.must=1;Q.push(m)}catch(e){}}
+/* ---------- RE-WARN (flight2 s21o / s25e PLAYSTOP: a reign end ended her life with no warning that named the risk to her; OD L2664/L2666,
+   precedent jttw «Lời đồn hậu sự»): every case that can end the reign (nhường ngôi · phế · lật đổ) reaches her with ONE warning before the end
+   that says what the end does to HER (her fate path in jmort mortFate: by children / rank / age) and the case's odds today (odds word, law 7).
+   The odds are the SAME formula the strike rolls (pheO / coupO; abd = the pressure S.re.a), law 4. The card gate (coup: eyes / rumP / her
+   mother's house; canAct) decides only the DETAIL — the card with its three roads, or a «Tin trong cung» note — never WHETHER she is warned.
+   Every warning is recorded in S.re.wn["k|c|reign"] (turn); a case with no warning on record does not strike (ready): she is warned now and it strikes
+   no earlier than the next month (old saves mid-case included). ---------- */
+function pheO(c){const B=RB().phe,f=F(c),h=tdHead(c);if(!h)return BAL.odds.lo;return oddsCl(Math.round(B.base+(h.pow-grip())/B.powD+(f.ev-B.ev)*B.evK+(S.thDead?0:B.th)+f.her))}
+function coupO(c){const B=RB().coup,f=F(c),h=tdHead(c);if(!h)return BAL.odds.lo;return oddsCl(Math.round(B.base+(h.pow-grip()-B.gap)*B.k+(c==="Đại tướng quân"?B.army:0)+f.her))}
+function caseO(k,c){return k==="abd"?oddsCl(Math.round(reS().a)):k==="phe"?pheO(c):coupO(c)}
+function newKing(k,c){return k==="abd"?heir():k==="phe"?prince(c):(prince(c)||heir())}
+/* what the end does to her: the j3 emperorDies paths (her son → Hoàng thái hậu; Hoàng hậu → đích mẫu; the new Thái hậu's mercy, j3SpareB
+   + her jttw roads, the SAME odds j3 rolls) then the jmort mortFate paths (by children / rank / age, BAL.mort.fate) */
+function herFate(k,c){const h=newKing(k,c);if(h&&!h.v)return{own:1,t:`${String(h.k.name||"hoàng tử")}, con ngươi, sẽ được tôn lên ngôi, ngươi thành Hoàng thái hậu`};
+ if(S.rank>=7)return{own:1,t:"ngươi là đích mẫu, được tôn làm Mẫu hậu Hoàng thái hậu"};
+ let a="";const v=h&&h.v;if(v&&v.alive&&!v.out){const pz=typeof ttwPz==="function"?ttwPz():0;let o=BAL.odds.lo;try{o=od(j3SpareB(v)+pz)}catch(e){}
+  let n="mẹ của tân quân";try{if(typeof kitKnownName!=="function"||kitKnownName(v))n=v.name}catch(e){}
+  a=`${n} sẽ thành Tân Thái hậu, chuyện cũ giữa hai người khó lòng bỏ qua: cơ được tha <b>${word(o)}</b>, không tha thì một dải lụa trắng; `}
+ const Fm=BAL.mort&&BAL.mort.on!==false&&BAL.mort.fate;let t;
+ if(mySons().length)t=`được tha thì ngươi theo ${mySons()[0].name} ra vương phủ làm Thái phi`;
+ else if(!Fm||myDaus().length||S.rank>=Fm.phiRank)t="được tha thì ngươi lui về làm Thái phi của tiên đế";
+ else if(S.rank<=Fm.homeRank&&S.age<Fm.homeAge)t="cung tần không con, phẩm vị thấp như ngươi sẽ bị cho xuất cung về quê, hoặc cạo tóc vào chùa làm ni cô";
+ else t="cung tần không con như ngươi sẽ phải cạo tóc vào chùa làm ni cô";
+ if(!a)t=t.replace(/^được tha thì /,"");
+ return{own:0,t:a+t}}
+function herRisk(k,c){const r=herFate(k,c),o=caseO(k,c);
+ return `<p><b>Nếu việc này thành</b>, ngôi báu đổi chủ${r.own?`: ${r.t}.`:`, hậu cung tiên đế khó giữ chỗ đứng: ${r.t}; những ngày của ngươi trong cung này cũng hết.`} Cơ việc thành lúc này: <b>${word(o)}</b>.</p>`}
+/* the strike waits while no warning is on record: she is warned now, the case strikes next month at the earliest */
+function ready(k,c){if(warned(k,c))return true;warn(k,c,1,k==="abd"?"Triều đình dâng sớ":k==="phe"?"Sớ hặc long thể":"Tin đồn trong cung",k==="abd"?`Triều thần dâng sớ xin Hoàng thượng sớm định ngôi cho ${sonTxt(heir())}.`:k==="phe"?`${hName(c)} dâng sớ xin Thái hậu và tông thất xét việc phế lập.`:`Cấm quân đổi gác liên tiếp; người ta thì thầm ${hName(c)} đang ngầm điều binh.`);return false}
+function wkey(k,c){return k+"|"+(c||"")+"|"+(S.reign&&S.reign.y0!=null?S.reign.y0:"")}/* per reign: a new Emperor's cases warn afresh */
+function warned(k,c){const W=reS().wn;return !!(W&&W[wkey(k,c)]!=null)}
+/* warn(k,c,full,nt,nh): full = she gets the card with the roads (else the note); the note names the risk too */
+function warn(k,c,full,nt,nh){const R=reS();let via="news";if(full&&canAct()&&card(k,c))via="card";else news(nt,nh,herRisk(k,c),1);
+ (R.wn=R.wn||{})[wkey(k,c)]=S.turn;(R.wl=R.wl||[]).push({k,c:c||"",t:S.turn,via});if(R.wl.length>20)R.wl.shift();return via}
 function sonTxt(h){if(!h)return"một vị hoàng đệ";const nm=String(h.k.name||"hoàng tử");return h.v?nm:`${nm}, con ngươi`}
 /* ---------- NHƯỜNG NGÔI ---------- */
 function abdGain(){const B=RB().abd,y=reY();if(y<RB().minY)return 0;const h=heir();const ha=h?h.k.age||0:0;let g=0;
@@ -59,25 +93,25 @@ function abdGain(){const B=RB().abd,y=reY();if(y<RB().minY)return 0;const h=heir
  let tm=1;for(const t of (S.emp.traits||[]))if(B.temper[t])tm*=B.temper[t];
  return g*tm*Math.max(B.gripMin,1-B.gripK*(grip()-B.gripMid)/B.gripMid)}
 function abdMonth(){const R=reS(),B=RB().abd;const g=abdGain();R.a=cl(R.a+(g>0?g:-B.decay),0,100);
- if(R.a>=B.warn&&!R.seen.abd){R.seen.abd=S.turn;npcRoads("abd",null);if(canAct())card("abd");else news("Triều đình dâng sớ",`Triều thần dâng sớ xin Hoàng thượng sớm định ngôi cho ${sonTxt(heir())}.`)}
- if(R.a>=B.at)return end("abd",null,heir());return false}
+ if(R.a>=B.warn&&!R.seen.abd){R.seen.abd=S.turn;npcRoads("abd",null);warn("abd",null,1,"Triều đình dâng sớ",`Triều thần dâng sớ xin Hoàng thượng sớm định ngôi cho ${sonTxt(heir())}.`)}
+ if(R.a>=B.at&&ready("abd",null))return end("abd",null,heir());return false}
 /* ---------- PHẾ ---------- */
 function pheMonth(c){const B=RB().phe,f=F(c),h=tdHead(c);if(!h)return false;const a=amb(c),mis=misrule();
  if(h.pow>=B.pow-B.evLead&&mis&&roll(B.evP*mis*a))f.ev=Math.min(B.evMax,f.ev+1);else if(!mis&&f.ev>0&&roll(B.evFade))f.ev--;
  const pr=prince(c);const ok=reY()>=RB().minY&&pr&&h.pow>=B.pow&&hSung(c)>=B.sung&&f.ev>=B.ev;
  if(!ok){f.pm=0;return false}
- f.pm++;if(f.pm===1){f.her=0;f.hp=[];npcRoads("phe",c);if(canAct())card("phe",c);else news("Sớ hặc long thể",`${hName(c)} dâng sớ kể ${f.ev} điều thất đức của Hoàng thượng, xin Thái hậu và tông thất xét việc phế lập.`)}
- if(f.pm<B.mo)return false;
- const o=oddsCl(Math.round(B.base+(h.pow-grip())/B.powD+(f.ev-B.ev)*B.evK+(S.thDead?0:B.th)+f.her));f.pm=0;
+ f.pm++;if(f.pm===1){f.her=0;f.hp=[];npcRoads("phe",c);warn("phe",c,1,"Sớ hặc long thể",`${hName(c)} dâng sớ kể ${f.ev} điều thất đức của Hoàng thượng, xin Thái hậu và tông thất xét việc phế lập.`)}
+ if(f.pm<B.mo||!ready("phe",c))return false;
+ const o=pheO(c);f.pm=0;
  if(roll(o))return end("phe",c,pr);
  fall(c,"phe");return false}
 /* ---------- LẬT ĐỔ ---------- */
 function coupMonth(c){const B=RB().coup,f=F(c),h=tdHead(c);if(!h)return false;const gap=h.pow-grip();
  const ok=reY()>=RB().minY&&h.pow>=B.pow&&gap>=B.gap&&amb(c)>=B.amb;
  if(!ok){f.pl=Math.max(0,f.pl-1);return false}
- f.pl++;if(f.pl===B.rum){f.her=0;f.hp=[];npcRoads("coup",c);if(canAct()&&(eyes(S)>=B.eyes||roll(B.rumP)||houseOfMom(S)===c))card("coup",c);else news("Tin đồn trong cung",`Cấm quân đổi gác liên tiếp; người ta thì thầm ${hName(c)} đang ngầm điều binh.`)}
- if(f.pl<B.mo)return false;
- const o=oddsCl(Math.round(B.base+(gap-B.gap)*B.k+(c==="Đại tướng quân"?B.army:0)+f.her));f.pl=0;
+ f.pl++;if(f.pl===B.rum){f.her=0;f.hp=[];npcRoads("coup",c);warn("coup",c,eyes(S)>=B.eyes||roll(B.rumP)||houseOfMom(S)===c,"Tin đồn trong cung",`Cấm quân đổi gác liên tiếp; người ta thì thầm ${hName(c)} đang ngầm điều binh.`)}
+ if(f.pl<B.mo||!ready("coup",c))return false;
+ const o=coupO(c);f.pl=0;
  if(roll(o))return end("coup",c,prince(c)||heir());
  fall(c,"coup");return false}
 /* a failed case: the house falls (its power, its women's Sủng; a coup also costs them rank), the throne holds tighter */
@@ -156,7 +190,7 @@ PEND.re=pp=>{try{if(!reOn())return null;const k=pp.k,c=pp.c;const R=reS();
   const o=[opt("Giữ mình, không nói vào",0,"triều cục tự định"),
    opt("Dâng sớ xin Hoàng thượng giữ ngôi",-1,"Hoàng thượng chần chừ thêm"),
    opt(mine?"Cùng triều thần xin lập con làm tân quân":"Cùng triều thần xin lập tân quân",1,"ngày đổi ngôi đến sớm hơn")];
-  return{t,o,who:pEmp()}}
+  return{t:t+herRisk("abd",null),o,who:pEmp()}}
  const f=F(c),h=tdHead(c);if(!h)return null;const mine=houseOfMom(S)===c,pr=prince(c);const nm=hName(c);const P=RB().her;
  const prN=pr?(pr.v?`${pr.k.name}, con của ${typeof kitKnownName!=="function"||kitKnownName(pr.v)?pr.v.name:"một vị phi tần"}`:`${pr.k.name}, con ngươi`):"";
  const t=k==="phe"?`<p>${mine?"Phụ thân ngươi, ":""}${TDOFF[c]||c} ${h.name} cùng môn sinh, họ hàng trong triều dâng sớ kể ${f.ev} điều thất đức của Hoàng thượng${pr?`, xin tông thất phế lập, tôn ${prN} lên ngôi`:""}.</p><p>Tông thất sẽ hội nghị trong ${RB().phe.mo} tháng.${mine?" Phụ thân gửi thư vào cung hỏi ý ngươi.":""}</p>`
@@ -165,7 +199,7 @@ PEND.re=pp=>{try{if(!reOn())return null;const k=pp.k,c=pp.c;const R=reS();
   opt(k==="phe"?"Mật tấu với Hoàng thượng":"Mật báo cấm quân",-1,`${k==="phe"?"sớ phế lập":"binh biến"} khó thành · <span class="r">${mine?"phụ thân giận":`${nm} thành kẻ thù`}</span>`),
   /* Nặng help = ONE road (law 2, owner OD 27/11 ~00:46Z: same-result options merged): paid in Bạc t3.bac when she has it, else in Sủng t3.stat (the matching road) */
   opt(k==="phe"?`Ngầm tiếp tay ${nm}`:`Ngầm mở đường cho ${nm}`,(S.bac||0)>=P.t3.bac?1:2,`${k==="phe"?"sớ phế lập":"binh biến"} dễ thành, ${mine?"phụ thân":nm} đứng sau ngươi · <span class="r">nếu hỏng: ${fmt({sung:-P.lose,danh:-P.lose})}</span>`)];
- let who=null;try{who=pMin(h)}catch(e){}return{t,o,who:who||pEmp()}}catch(e){console.error(e);return null}};
-function card(k,c){const d=mkP("re",{k,c});if(!d)return false;Q.push({t:k==="abd"?"Triều cục · Sớ xin nhường ngôi":k==="phe"?"Triều cục · Sớ phế lập":"Triều cục · Mưu biến",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,headArt:REART[k]});try{evBusyMark()}catch(e){}return true}
-window.reDbg={reMonth,abdGain,amb,prince,heir,reY,grip,F,card,end,fall,road,roadFx,npcPick,npcRoads};
+ let who=null;try{who=pMin(h)}catch(e){}return{t:t+herRisk(k,c),o,who:who||pEmp()}}catch(e){console.error(e);return null}};
+function card(k,c){const d=mkP("re",{k,c});if(!d)return false;Q.push({t:k==="abd"?"Triều cục · Sớ xin nhường ngôi":k==="phe"?"Triều cục · Sớ phế lập":"Triều cục · Mưu biến",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,headArt:REART[k],must:1/* RE-WARN: a reign-end warning is never held / dropped by the event gate (j68), like jttw */});try{evBusyMark()}catch(e){}return true}
+window.reDbg={pheO,coupO,caseO,herFate,herRisk,warned,warn,reMonth,abdGain,amb,prince,heir,reY,grip,F,card,end,fall,road,roadFx,npcPick,npcRoads};
 })();
