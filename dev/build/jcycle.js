@@ -174,8 +174,9 @@ PEND.cyrep=()=>{if(!S||!S.maid||!cycOn(S))return null;const R=B().rep,c=cyb(),lo
  /* with the 10-night ledger the card is off only on her cycle days (review/night-ledger-r1, OD 19:00Z): the words say so (LUẬT SỬA CẢ NHÓM) */
  const TN=cyLdDay()!==undefined?"những đêm ấy":"tuần này";
  const H=[[`sổ ghi đúng, không ai bắt bẻ được; nhưng thẻ bài tạm cất ${TN}`,"an toàn"], /* review r3: hints shortened to fit the kit option card at 755 (KIT REQUEST K11 aside); giấu now names the evidence risk too; ODDS-SHOW: the ladder word lives on the card's badge only, never again inside a row (OD 27/11 ~06:10Z) */
-  [`có thai thì người ngoài muộn đoán ra; tổn Đức, tuần sau khó được lật thẻ; hỏng thì Tổng quản biết`,"có rủi ro"],
-  [`thẻ bài vẫn trên khay; tổn Đức; hỏng thì bị ma ma soát ra, mất sủng, Tổng quản biết; kẻ thù có thể nắm chứng cứ`,"có rủi ro"],
+  /* BAC-TON (owner 29/11 ~19:48Z, OD 26/11 ~22:02Z): the Đức a lie costs is its price — it stands in TỐN with its exact number (fx, jk2b kitHideOut), so the hints no longer say «tổn Đức» */
+  [`có thai thì người ngoài muộn đoán ra; tuần sau khó được lật thẻ; hỏng thì Tổng quản biết`,"có rủi ro"],
+  [`thẻ bài vẫn trên khay; hỏng thì bị ma ma soát ra, mất sủng, Tổng quản biết; kẻ thù có thể nắm chứng cứ`,"có rủi ro"],
   [`thẻ bài vẫn trên khay; cả cung đồn có tin vui, không có thai thì mừng hụt; hỏng thì bị soát ra, mất sủng; kẻ thù có thể nắm chứng cứ`,"liều"]];
  const O=[
   mk("Báo đúng ngày",{wt:[G6("sổ ghi đúng")],k:[`thẻ bài tạm cất ${TN}`],wl:`Ma ma báo đúng ngày; Kính sự phòng tạm cất thẻ bài của ngươi ${TN}.`},"dung"),

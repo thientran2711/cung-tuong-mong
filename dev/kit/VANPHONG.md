@@ -188,6 +188,12 @@ Giữ rõ luật (mục 4): con số, bậc may rủi, Tốn/Thành/Bại/Kèm k
 - Chữ cơ hội (Mong manh … Rất vững) chỉ hiện trên lựa chọn thật sự có tung cơ hội, và luôn là chữ đúng; không bao giờ đổi chữ để cảnh báo.
 - Lựa chọn không tung cơ hội mà đổi kết cục / đời nàng (xuất giá, đi tu / xuất gia, tự vẫn, rời cung, chuyển kiếp, «Cúi đầu chờ xét» …): KHÔNG có chữ cơ hội; trên danh sách lựa chọn có MỘT dòng nhỏ: «Cẩn thận khi lựa chọn» (kit §6.2k, `KIT_WARN_LINE`). Các dòng Tốn / Được / Mất vẫn hiện đủ.
 
+### 2.8 Dòng TỐN: tốn gì ghi rõ bấy nhiêu (sếp 26/11 ~22:00Z/~22:02Z «tốn gì vẫn ghi rõ, được mất thì không rõ»; nhắc lại 29/11 ~19:48Z «Mấy cái tốn bạc là phải hiện rõ tốn bao nhiêu bạc, tôi nói rồi mà»)
+- Thứ nàng PHẢI TRẢ để chọn (Bạc, Sức, khắc, Hồi môn, Đức, Danh, Sủng, Tâm cơ, món đồ) luôn nằm ở dòng TỐN với SỐ ĐÚNG, không dấu trừ: «Tốn: Bạc 20 · Sức 5 · 1 khắc».
+- Bạc / Sức chỉ trả KHI VIỆC THÀNH (lót tay, mua lời người): vẫn ở dòng TỐN, thêm «(khi thành)»: «Tốn: Bạc 30 (khi thành)». Không bao giờ ghi «Tốn: không» khi nàng có trả gì; không bao giờ để khoản trả thành dấu «Bạc −−» ở dòng Thành.
+- Một khoản đã ở TỐN thì không nhắc lại ở MẤT / Thành / Gợi ý («tổn Đức»).
+- Ghi chú, mẹo («trong Tư trang có áo khác thì mặc được ngay»), việc đang bận không phải là ĐƯỢC / MẤT: chúng nằm ở dòng Ghi chú.
+
 ## 3. Không có trên màn hình
 
 - Chữ ngoại: OK, buff, stat, level, combo, random, bot, test, game, click, tab, slot.
