@@ -32,3 +32,8 @@ Log-only: kipgo picker off-screen ×1, two-tap «Chọn» ×3 («Trò chuyện v
 
 ### ★ FINAL iPad kpanel VERDICT = PASS
 iPad 1180x820 skilled, real taps: pre-fix 3fd9dd0e6880 → 4 «no way out» kpanel dialogs in 800 buổi (first at b~110; kipdlg + plain kpanel variants). With the fix: 9ecf9ab0 b100, db076d7d b167, c2f32fbf b<50, FLIGHT 64444069 b450 + b400 → **0 no-way-out in ~1170 buổi** across 5 lives. No kpanel dialog without a reachable option seen on the flight build.
+
+## STOP 15:00Z (T4 end) — both flight lives INCOMPLETE-clean
+| 6 | 450252 | stopped b~570 y5 rank 1 — 0 no-way-out, stuck 0, dead 0; +harness dress-chest picker stall ×7 (known wander, log-only), two-tap ✓ hand ×1 |
+| 60 | 1783114 | stopped b~560 y4 rank 1 — 0 no-way-out, stuck 0, dead 0 |
+Final kpanel iPad verdict unchanged: PASS (0 hits in ~1300 buổi on fix builds, ~1130 of them on the flight build). E-FS2b done; runner stopped, nothing left running.
