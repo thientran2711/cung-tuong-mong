@@ -33,14 +33,20 @@ const tapFront=async p=>{const r=await p.evaluate(()=>{const R=kitRing.cur;if(!R
     if(opt.pick){await tapEl(p,'.kpk .kpk-b');await p.waitForTimeout(500);await tapEl(p,'.kpk-conf .khok');await p.waitForTimeout(900);o.after=await p.evaluate(opt.pick)}
     else{await tapEl(p,'.kring-x button');await p.waitForTimeout(600);await tapEl(p,'.kring-x button');await p.waitForTimeout(600)}o.closed=await p.evaluate(()=>!kitRing.cur)}
    res[name]=o};
-  await ringCase('rel',()=>{tab='rel';render()},'#panel [data-relslot="x"]',{pick:()=>({relSel:String(relSel)})});
+  /* KK85-2 (MAIN 202 on the owner 29/11 ~17:50Z «danh sách hồi xưa xem còn dễ hơn»): Ân oán slot, stage group buttons «Chí tôn / Cung nhân» and Phe phái show their own kit
+     LIST again (jkring wirings E · F · G removed): the tap opens the list, never a ring */
+  const listCase=async(name,prep,sel,list)=>{await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}Q.length=0;document.getElementById('modal').hidden=true});await p.evaluate(prep).catch(()=>{});await p.waitForTimeout(800);
+   for(let k=0;k<3&&await p.evaluate(()=>{const c=document.getElementById('kxcatch');return !!c&&c.offsetWidth>0&&getComputedStyle(c).display!=='none'});k++){const c=await p.evaluate(()=>{const r=document.getElementById('rtoast');const b=r&&r.getBoundingClientRect();return b&&b.width?[b.left+b.width/2,b.top+b.height/2]:[innerWidth/2,innerHeight/2]});await p.touchscreen.tap(c[0],c[1]);await p.waitForTimeout(500)}
+   if(sel){const vis=await p.evaluate(sel=>{const b=[...document.querySelectorAll(sel)].find(e=>e.getClientRects().length>0);return !!b},sel);if(!vis){res[name]='n/a here';return}await tapEl(p,sel);await p.waitForTimeout(1500)}
+   const o={ring:await p.evaluate(()=>!!kitRing.cur),list:await p.evaluate(list)};await sh(name);res[name]=o;if(o.ring||!o.list)fail++};
+  await listCase('rel',()=>{tab='rel';render()},'#panel [data-relslot="x"]',()=>{const M=document.getElementById('modal');return !M.hidden&&!M.classList.contains('kring-held')&&M.querySelectorAll('.pstrip .pface').length})
   /* RING-BUILD-6 (Fold court / crew ✗ = test state, not a layout bug): on Fold the Chí tôn / Cung nhân buttons live ON the place stage (iPad: own right column); earlier cases leave
      the act tab on its list view and the place ring (auto) covers the stage → back to the place, let the auto ring open, close it with ✕ like a player, then tap the button */
   const PLACE=()=>new Promise(r=>{try{kitRing.close(true);Q.length=0;window.__kgfOpen=null;tab='act';if(!S.visit||S.place!=='vuon'){S.place='home';goTo('vuon')}Q.length=0;document.getElementById('modal').hidden=true;render()}catch(e){}
    /* the phone shell leaves the place page on a tab change (jk3 tab watch, 150 ms) → back to it like the player (k3Home = the place page) */setTimeout(()=>{try{window.k3Home()}catch(e){}const t0=Date.now();const iv=setInterval(()=>{if(kitRing.cur||Date.now()-t0>3000){clearInterval(iv);try{kitRing.close(true)}catch(e){}setTimeout(r,300)}},100)},400)});
-  await ringCase('court',PLACE,'#kshR [data-kc],.kgfbtns [data-kgf="ct"],#krail [data-rail^="kgf-ct"]',{pick:()=>({modal:!document.getElementById('modal').hidden||!!document.querySelector('.kcourt,.pcpop')})});
-  await ringCase('crew',PLACE,'.kgfbtns [data-kgf="cn"],#krail [data-rail^="kgf-cn"],#kshR [data-k3go]',{pick:()=>({tab})});
-  await ringCase('facP',()=>{tab='fac';render()},'[data-kring-fa]');
-  await ringCase('facG',()=>{tab='fac';render()},'[data-kring-fac]');
+  const grpList=()=>{const D=[...document.querySelectorAll('.kgfopen,#kgfdrop,.kcourt,#modal:not([hidden])')].find(e=>e.getClientRects().length>0);return D?D.querySelectorAll('[data-k3go],[data-kc],.pface,button').length:0};
+  await listCase('court',PLACE,'#kshR [data-kc],.kgfbtns [data-kgf="ct"],#krail [data-rail^="kgf-ct"]',grpList);
+  await listCase('crew',PLACE,'.kgfbtns [data-kgf="cn"],#krail [data-rail^="kgf-cn"],#kshR [data-k3go]',grpList);
+  await listCase('fac',()=>{tab='fac';render()},null,()=>!document.querySelector('[data-kring-fa],[data-kring-fac],[data-kring-fh]')&&[...document.querySelectorAll('#panel button[data-fa]')].filter(e=>e.getClientRects().length).length);
   res.errs=errs;console.log(wh,JSON.stringify(res));if(errs.length)fail++;await ctx.close()}
  await b.close();process.exit(fail?1:0)})();

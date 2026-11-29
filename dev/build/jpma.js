@@ -425,8 +425,9 @@ PEND.pmLad=pp=>{const v=pp&&pp.v!=null?RV(pp.v):null,T=B().lad.top;
   return{who:top||null,auto:false,text:`<span class="kgrow"><span><b>${pmKindN(k)}</b></span><b>ngươi thứ ${pmLadPos(S,k)} / ${L.length}</b></span><small>${tops?`đứng đầu: ${tops}`:"chưa ai xếp hạng"}${v?` · ${v.name} thứ ${pmLadPos(v,k)}`:""}</small>`}});
  return{who:v?pv(v):null,kind:"list",kit:{kind:"info"},t:`<p>Bảng tài nghệ hậu cung: thứ bậc từng môn.</p><p class="past">Ba người đầu mỗi môn được thêm Danh mỗi tháng (${T.map(n=>"+"+n).join(" / ")}); ai đứng dưới có thể thách người trên để giành chỗ.</p>`+kg82Facts(rows),
   o:[{n:"Đã xem",fx:{}}]}};
-/* the entry = a VIEW, not an act toward a person (role-parity): one button at the end of her «Tài nghệ» tab (j83 artTabHTML) */
-function pmLadBtn(){if(isSrvSafe()||S.dead)return"";const l=pmLadLine(S);return pbtn(`data-pmlad="-1"`,"Bảng tài nghệ hậu cung",`xem thứ bậc từng môn${l?` · ngươi: ${l}`:""} · không tốn khắc`,"")}
+/* the entry = a VIEW, not an act toward a person (role-parity). A kit NAV door (KIT §104.2d `.kbtn[data-knav]`: a door to a view, no Tốn / Ghi chú rows, act scans skip it),
+   never the priced pbtn card (KK85 on MAIN 202: the pbtn «TỐN không · GHI CHÚ …» look is the box the owner circled 29/11 ~17:50Z «Cái thông tin gì thế này») */
+function pmLadBtn(){if(isSrvSafe()||S.dead)return"";return `<button type="button" class="kbtn" data-knav="view" data-pmlad="-1">Bảng tài nghệ hậu cung ›</button>`}
 /* PEOPLE TAB ONLY (owner 25/11 ~23:00Z k7): the ranking of consorts is person info → under Phi tần (the people tab of the palace road), never in the Tài nghệ action tab; not on the home road (no hậu cung there).
    AT THE END, never a top panel (KK85, owner 29/11 ~17:50Z circled it over the list: «Cái thông tin gì thế này»): the one view button is the LAST child of the tab, after the face strip + her card */
 if(typeof rvTabHTML==="function"){const a0=rvTabHTML;rvTabHTML=function(){const h=a0.apply(this,arguments);try{const b=(typeof isKc==="function"&&isKc())?"":pmLadBtn();return b?(/<\/div>\s*$/.test(h)?h.replace(/<\/div>(\s*)$/,`<div class="rbtn">${b}</div></div>$1`):h+b):h}catch(e){console.error(e);return h}};window.rvTabHTML=rvTabHTML}
