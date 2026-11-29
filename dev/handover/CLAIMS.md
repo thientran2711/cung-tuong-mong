@@ -879,3 +879,4 @@ E-FS8 Fold 755x1000 speed flight seat | robot/flight/E-FS8 | session_01DgYSWmTAc
 | B-QCARD-RELOAD (flight; exAsk «Khảo hạch tấn phong» code card lost on true reload + family scan; §H) | review/b-qcard-reload | Foreman B ROOT 3 child 6 session_01N1tNP3KWVWxkbubdLFW6hs / session_01N1tNP3Kr5pSa3nVVDXLBRq | RUNNING | 28/11 23:50Z |
 F-KITHAND-SPLIT | review/f-kithand (if real) | session_01UV1SzhGz4roPUJcMdYo5nx | RUNNING | 29/11 00:19Z (Foreman F c5)
 flight2-s25a | review/flight2-s25 | session_01UV1SzkKnZQMdUZqEqX5KTW | RUNNING | 29/11 00:37Z
+flight2-s26a | review/flight2-s26 | (opening) Foreman F c6 | RUNNING | 29/11 00:52Z
