@@ -61,3 +61,4 @@ Harness flags on 64444069 (16 total), every one checked by shot:
 Offline: sw.js install precaches 28 CDN JSON files (PRE) with cache.addAll; this container cannot reach the CDN, so the worker never installs → flight-offline Fold FAIL 7 (all downstream of «SW does not control the page»). Routed by Foreman D to MAIN's FLIGHT-OFFLINE seat (has CDN) on 64444069. Risk posted FOR MAIN 200 (Foreman D 12:35Z): addAll is all-or-nothing — one missing PRE JSON on the CDN = no offline for every player; needs a 200-check of every PRE URL.
 
 Verdict 64444069 (D areas): **0 play-stoppers, 0 JS page errors, saves reload.** Offline not verifiable here.
+- oán iPad sweep rerun on 64444069: ALL PASS (33 cards, 0 page errors) → OÁN fully green on both devices.
