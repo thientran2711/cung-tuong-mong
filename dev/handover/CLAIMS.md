@@ -890,3 +890,4 @@ F-KHOST harness | review/flight2-harness-khost a54cdf02 | session_01UV1SziynFvDG
 | B-ROW12 r5 BIG RV (FRESH; review/row12-leave-r5 ec4ae032; briefs/b-row12-leave-r5-review.md) | review/row12-leave-r5 | Foreman B ROOT 3 child 7 session_01N1tNP2hq8r2CjfgdDTBETk / session_01N1tNP3fABQxamYKzG6FC4c (opus) | RUNNING | 29/11 03:17Z |
 flight2-s25e resume (s25 #2) | review/flight2-s25 | session_01UV1SzmC4152DBzwYEBhDJL | RUNNING | 29/11 03:24Z (Foreman F c7)
 F-PIN flight harness | review/flight2-harness-pin | session_01UV1SzmHALWVPSR5sNzQGTA | RUNNING | 29/11 03:26Z (Foreman F c7)
+| B-COOP-REBIRTH-RESYNC r7 (successor of r6 5xWmkovH; owed gates per reports/coop-rebirth-resync.md last «## HANDOVER»; lands AFTER the flight) | review/coop-rebirth-resync 206bcd1c | Foreman B ROOT 3 child 7 session_01N1tNP2hq8r2CjfgdDTBETk / PENDR7 | RUNNING | 29/11 05:55Z |
