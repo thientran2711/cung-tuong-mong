@@ -1,21 +1,24 @@
-TASK FOR CHATGPT — add POSE + AGE + HELD ITEM slots to my costume prompts (Cung Tường Mộng)
+TASK FOR CHATGPT — add ANGLE + POSE + AGE + HELD ITEM slots to my costume prompts (Cung Tường Mộng)
 
 Attached: PDF "Bang_dang_dung_mon_cam_theo_tuoi_bac.pdf".
-Part 1 = standing-pose table: 31 poses in 3 rank groups — L1–L11 SINH ĐỘNG (rank t1–t3), M1–M10 VỪA (t4–t5), C1–C10 ĐIỀM TĨNH (t6–t8). Each pose text contains {prop}.
-Part 2 = held items: 5 age groups (a18, a26, a36, a51, a65) × every rank/status, 10 items each. The English text is the prompt wording; the italic text is the Vietnamese name.
+Part 1 = 14 standing angles A1–A14 (frontal, slight 15° turn, three-quarter 45° turn, left/right of the picture); the English text is the ANGLE wording.
+Part 2 = standing-pose table: 31 poses in 3 rank groups — L1–L11 SINH ĐỘNG (rank t1–t3), M1–M10 VỪA (t4–t5), C1–C10 ĐIỀM TĨNH (t6–t8). Each pose text contains {prop}.
+Part 3 = held items: 5 age groups (a18, a26, a36, a51, a65) × every rank/status, 10 items each. The English text is the prompt wording; the italic text is the Vietnamese name.
 
 What to do with EVERY costume prompt you write for me from now on:
 1. Keep my costume text exactly as I designed it. Do not drop or soften any costume requirement to make room.
 2. Add ONE fixed slot block, word for word, in place of any pose / stance / hands / props paragraph:
+   ANGLE: {ANGLE_TEXT};
    AGE {AGE}: adult woman aged {AGE_YEARS}; keep her identity, face and body balance; age shows only through bearing and styling, never by changing her face.
    POSE {POSE_CODE} (rank pose group {POSE_GROUP}): {POSE_TEXT}. Face fully visible, head turning with the body; no hand or item in front of the waist/belly; no prop except the held item named here; shoes share one perspective and ground plane.
    HELD ITEM: exactly one {ITEM_TEXT}, held naturally in the hand named by the pose, at its true small hand-held size.
 3. How to fill the slots for a person:
+   - {ANGLE_TEXT} = one angle copied exactly from Part 1. One person uses a DIFFERENT angle at each of her 8 ranks; people of the same rank share the 14 angles evenly; keep left and right turns balanced; the face always stays fully visible (never a side view).
    - {POSE_GROUP} comes from her rank: t1–t3 → SINH ĐỘNG (L-codes), t4–t5 → VỪA (M-codes), t6–t8 → ĐIỀM TĨNH (C-codes). Pick one code in that group; never give two people of the same rank the same pose code.
-   - {POSE_TEXT} = the pose text copied exactly from Part 1, with {prop} replaced by the held item's English text.
+   - {POSE_TEXT} = the pose text copied exactly from Part 2, with {prop} replaced by the held item's English text.
    - {AGE} / {AGE_YEARS} = one of a18/18, a26/26, a36/36, a51/51, a65/65.
-   - {ITEM_TEXT} = one item copied exactly from Part 2, from the table of HER age and HER rank/status. The same person holds a different kind of item at each of her ages.
+   - {ITEM_TEXT} = one item copied exactly from Part 3, from the table of HER age and HER rank/status. The same person holds a different kind of item at each of her ages.
 4. Item rules (do not break): exactly one item; never a cup, bowl or teapot; nothing covers the face; ruyi only at t6+, hand censer only at t7+, phoenix items and seal box only at t8; dragon, sceptre, edict, hốt and imperial seal only for Nữ đế; at t6+ never a basket, sachet/pouch, loose branch or rosary (Thái hậu may hold beads). Luxury of the item rises with rank (rank sets the material).
 5. Pose rules (do not break): the robe covers legs and hips, so the pose describes ONLY the upper body (hands, item, sleeves, hair, shawl, shoulders, head tilt, torso turn, gaze, expression). Lower body = only the one short hem phrase already at the end of the pose text. Higher rank and older age = calmer.
-6. If my costume text plus the slots is longer than 9,500 characters (Magnific limit 10,000), do NOT shorten my costume words. Instead split the prompt into numbered parts, each under 9,500 characters, each section kept whole and word for word: Part 1 = face, reference, anatomy, collar/opening, palette, AGE + POSE + HELD ITEM slots, painting style, framing. Later parts = the remaining costume sections, each starting with: "Edit the attached image: keep her face, hair, body, pose, held item and painting style exactly; change only what this part describes."
-7. Output: the finished prompt(s) only, each in its own code block, with its character count on the line above it. Then one line: the slot values you chose (AGE, POSE_CODE, POSE_GROUP, ITEM_TEXT).
+6. If my costume text plus the slots is longer than 9,500 characters (Magnific limit 10,000), do NOT shorten my costume words. Instead split the prompt into numbered parts, each under 9,500 characters, each section kept whole and word for word: Part 1 = face, reference, anatomy, collar/opening, palette, ANGLE + AGE + POSE + HELD ITEM slots, painting style, framing. Later parts = the remaining costume sections, each starting with: "Edit the attached image: keep her face, hair, body, angle, pose, held item and painting style exactly; change only what this part describes."
+7. Output: the finished prompt(s) only, each in its own code block, with its character count on the line above it. Then one line: the slot values you chose (ANGLE code, POSE_CODE, POSE_GROUP, ITEM_TEXT).
