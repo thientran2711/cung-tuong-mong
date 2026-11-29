@@ -305,3 +305,53 @@ Not changed (advisory r2/r3, for MAIN): Vừa/Nặng prices not scaled by the he
 - Head: review/row12-leave-r4 **d183b4af5a615fa8a4e8e08a9ff187223334c00e** (pushed) = r4 fixes + merge LIVE 51a310e2. Worktree /home/user/wt/r12r4; scratch /home/user/wt/r12r4-out.
 - Fixed: rv r3 FAIL 1 (lãnh cung hole, deterministic fuzz) + FAIL 2 (khất bổng / tịch thu cores + whole-game sweep). Everything above passed on 505fee3f (LIVE 06f1c98a).
 - Running at 20:40Z on d183b4af: /home/user/wt/r12r4-out/run.sh (full gate list; one line per gate in /home/user/wt/r12r4-out/res/SUMMARY, «exit=0» = pass, details res/<name>.txt) then quickcheck `--runs 5` → res/qc3.txt (last «QUICKCHECK» line). No new code is expected; if a gate FAILs on d183b4af, the successor compares with the 505fee3f results above (same code, only the LIVE merge differs).
+
+
+## r5 (B-ROW12 r5 FIXER, session_01N1tNP42andPHC46S21RobZ, opus; START_CTX ~3 %; depth 7) — 11/29/2026
+PRIORITY #1 CHECK ('tuẫn táng|ttw|accw-fuzz|die('): OD 0 | ledger 0 | claims 8 | main 15 | review/* 0 → TUANTANG-WARN on LIVE (jttw.js + jbal2.js:251 warnO + jmort.js mortFate) REUSED, no second warning system; review/d-ps-oan 51f9f3da (jcover kietSave) kept compatible.
+KIT CHECK: no UI change (no new card, no new part) — the «Lời đồn hậu sự» card of jttw is the warning.
+Base: review/row12-leave-r4 d183b4af + merges of LIVE c2ac3711 (assemble.py union: main's jhudsp.js + our jaccw.js LAST), LIVE 7bf48fc5, b6d0d649 (MAIN 194 order), 6e12f22e and dfb37c08 (LC39 unit K, card wording only; built files only) — 2-parent merges, no rebase; assets.json = LIVE; built files rebuilt after each merge. Lands ALONE via LR-RULES-6.
+
+### What changed
+1. **accw-fuzz seed 4 (TEST FIX).** The fuzz death trap now skips the jcover witness murder «Bị X sai người thủ tiêu» (DIE_OK /sai người thủ tiêu/ = the same exemption accw-scan DIE_OK jcover.js has: a crime on her, the cover-up road, not a sentence). Keyed on the text, so D's kietSave guard on covKill (d-ps-oan 51f9f3da) stays compatible. ONLY=consort:11,… env reruns single lives.
+2. **Seed 11 = j3 emperorDies lụa trắng.** Repro: the TUANTANG-WARN card HAD come (S.ttw.last = month 4, death month 7), so this run was warned and only the fuzz could not see it. But B-PLAYSTOP-PUNISH 4rVLdsuN proved two real no-card roads on LIVE: G1 the card fires only while her chance < warnO 83, the day roll can still fail above that (Đức 200 → «Rất vững», no card, dead); G2 emperorDies runs inside monthTick before ttwMonth, so a risk born the same month kills before the first card. Fix (inside TUANTANG-WARN, smallest): `ttwWarned()` (jttw) = a «Lời đồn hậu sự» card was shown within cd.quiet (+1) months; j3 path A (lụa trắng) and jmort path B (di chiếu theo hầu Hoàng lăng) end her ONLY then — no card / a stale card = spared (her normal life fate); the end runs inside awOk (an already-warned road, as the place-close plaque). NPC roads (law 1) untouched. j99succ reaches j3 the same way.
+3. **accw-scan widened.** String bodies are template-aware (SB: `${…}` with quotes inside is text; the old `[^`"]` stopped at the first quote inside `${…}`), in B (BX die part, 80→400 chars) and D (DX, 140→400). New G: life ENDINGS with punishment words that are not die() (`over(…,false)`, jmort `o0.call(this,…,false)`) must be reasoned (OVER_OK) + a guard that both tuẫn táng roads read ttwWarned.
+4. tuantang-warn.js: the day tests start from a shown card (NOW()); +3 checks: A no card → spared, B no card → no tuẫn táng, A card too long ago → spared (LIVE fails these 3).
+
+### LAW 11 re-sweep — before / after (new scan run on each tree)
+| check | LIVE 7bf48fc5 (same code in dfb37c08) | r4 d183b4af (old scan said PASS) | r5 |
+|---|---|---|---|
+| die() with punishment words seen | 9 + 2 missed | 9 + 2 missed (j3:241 template, j42:345 template) | 11 (11 reasoned) |
+| j3:241/242 lụa trắng (tuẫn táng A) | UNKNOWN | UNKNOWN | reasoned: ttwWarned + awOk |
+| j42:345 «Bị bắt quả tang … bị đánh chết ở Thận Hình ti» | UNKNOWN | reasoned* | reasoned: her own servant order card says «bị bắt thì 3 phần bị đánh chết ở Thận Hình ti» (spy road → Sức hit by jbal2) |
+| endings over(…,false) with punishment words | 2 (1 unknown) | 2 (1 unknown) | 2: jpq «Ban chết» (her own poison act; the card row says «… bị lần ra: ban chết»), jmort «Tuẫn táng» (ttwWarned + awOk) |
+| tuẫn táng only after a card (guard) | FAIL | FAIL | PASS |
+| accw-scan total | FAIL 34 | FAIL 4 | **PASS** |
+\* the r5 reason line, applied to the r4 tree (same code there).
+Own sweep (all die/kill/over-false with punishment words, scratch script): 12 sites = the 11 die() + jpq over — every one in a core or reasoned.
+
+### Tests (this box, ONE browser process at a time) — final sha ec4ae032 (on LIVE dfb37c08); every gate also passed on a10c9cdd (LIVE 6e12f22e) and 77ecb478 (b6d0d649)
+| test | result |
+|---|---|
+| accw.test.js | **85/85 ×3** · LIVE dfb37c08 FAIL 2/9 |
+| accw-scan.js | PASS (184 → gate; 49/49 direct writes; die() 11/11; split 17/17; takes 11/11; endings 2/2) |
+| accw-fuzz.js 300 buổi × 12 consort + 4 servant | **16/16 PASS** (on every merge, last ec4ae032 1349 s) · MUTATE=1 FAIL 3 |
+| tuantang-warn.js | **47/47** · LIVE 44/47 (the 3 new r5 checks) |
+| tuantang-warn-r2.js ×3 branch / ×3 LIVE | 37/38 / 37/38 — the same one line both: «law-11 scan: Sức-0 death sites unguarded: 1» = jcover covKill, fixed by D review/d-ps-oan 51f9f3da (not this row). One earlier branch run also showed «accident (NPC)» once; 0 of 6 reruns → random-draw flake |
+| punish-tier Fold + iPad · punish-wit · charge-followups · charge-trinh-punish | ALL PASS |
+| leave-palace.test | 135/135 |
+| one-core-guard | PASS |
+| oldsave-r1 (LIVE save → branch) | 16 / 16 |
+| q-softlock alone | PASS (every merge) |
+| kk82-kem-either (came with dfb37c08) | NOT RUN here: needs save fixture y05.json not in the tree; this row does not touch its files (j25/j63/j87/jk2b) — BIG rv runs it |
+| quickcheck ALONE `--runs 5` | **PASS** 849 s · open 2454 ms · old save ok · render 296/323 ms, tab 570/516, buổi 1792/1775, tasks>200ms 30/29 (new/live, median of 5) · CORE GATES PASS · a10c9cdd also PASS 762 s |
+Shots: none (no UI change).
+
+Re-run scope on ec4ae032 (Foreman B c7 order: tuantang-warn + accw-fuzz + quickcheck ALONE; the rest of the set was re-run too, all as above).
+
+### Foreman F candidate «Emperor-death ending Xuất gia with no visible warning» (checked)
+jmort mortFate is her LIFE FATE when the Emperor dies (alive, no fault): Xuất gia / ni cô is the «lệ cũ» for every childless low-rank consort (owner OD 11/26 ~21:30Z), not a punishment → outside OD L2531 (hold-and-warn for punishment cores); r5 makes it the SPARED outcome when no TUANTANG-WARN card was shown. His lifespan death already has signs (jsign/jmort sudSign, ttwSign ill/pre); a sudden assassination/poison death has none. Verdict: not a row-12 fault. FOR MAIN 195: a card that names ni cô / về quê beforehand would be a NEW feature (freeze) → park in IDEAS_OPEN if wanted.
+Credit: G1/G2 no-card roads found by B-PLAYSTOP-PUNISH 4rVLdsuN.
+
+SSK: review/row12-leave-r5 ec4ae03285d9b59da7123062d8578ff09084e76f · base review/row12-leave-r4 d183b4af + LIVE dfb37c08 · gates as above (after the order from Foreman B c7: no more LIVE re-merge; BIG rv merges newest LIVE)
+Handover: none needed (row done; context well under the roll mark). Worktree /home/user/wt/r12r5 removed after SSK.
