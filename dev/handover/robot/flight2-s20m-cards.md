@@ -1,0 +1,2 @@
+# flight2-s20m «Xét phẩm» / «Bị giáng phẩm» cards (title + body, shot)
+- b121-ish y1 t1 «Xét phẩm cuối tháng · Quý nhân» (Lui): ĐIỀU KIỆN LÊN QUÝ NHÂN — THIẾU Sủng 0 (cần 25); ĐỦ Danh 21 (cần 20); ĐỦ Hoàng hậu không chặn; ĐỦ Hoàng thượng hiếu thảo (Thái hậu → ta: thiện cảm 6, cần từ 0); THIẾU Kỳ sắc phong chưa tới (14 tuần); THIẾU Khảo hạch tấn phong Quý nhân. GHI CHÚ thiếu 3 điều. shot shots-flight2-s20m/m-new-7-44.png
