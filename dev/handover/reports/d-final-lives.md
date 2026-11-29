@@ -30,8 +30,12 @@ Session: session_01964izE8T27iFjvzGRKSTVN, START_CTX ~4 %.
 | HEIR | dc-borrow-fail.js (lapsed-festival borrow) | A OK · **B FAIL** | A OK · **B FAIL** | = PS1 |
 | HEIR | qnull-net.js | 4/5 FAIL | 4/5 FAIL | = PS1 (net missing) |
 | all | page errors in the life runs | 0 | 0 | |
+## Re-checks on later LIVE
+- f27e47fe (K2 + P picker-dom): gift-flow-ps 40 cases 0 FAIL.
+- 593f041c (HEIR): dc-borrow-fail 4/4, qnull-net 10/10.
+
 ## Play-stoppers
-- **PS1 (STILL LIVE on c73c7c5d) — null card in the notice queue after a lapsed-festival borrow** = the D-PS-heir stopper; its fix review/d-ps-heir-rv c681bed3 (LAND READY 03:45Z) is NOT on the frozen line (kitQClean absent). Repro: `node dev/test/dc-borrow-fail.js http://127.0.0.1:<port>/index.html <shots>` (from review/d-ps-heir-rv) → case B FAIL Fold + iPad: «Mượn trâm đồng mai hoa của Hoàng hậu …» → KẾT QUẢ «đã có người mượn trước», Q=["null"], no dialog, «Chờ tin» greyed for ever. qnull-net.js 8/10 FAIL. Unguarded producers on LIVE: jdc.js:217, jdc.js:232, j95b.js:217, jeitem.js:114. Reported FOR MAIN 198 PLAYSTOP + Foreman D.
+- **PS1 (STILL LIVE on c73c7c5d) — null card in the notice queue after a lapsed-festival borrow** = the D-PS-heir stopper; its fix review/d-ps-heir-rv c681bed3 (LAND READY 03:45Z) is NOT on the frozen line (kitQClean absent). Repro: `node dev/test/dc-borrow-fail.js http://127.0.0.1:<port>/index.html <shots>` (from review/d-ps-heir-rv) → case B FAIL Fold + iPad: «Mượn trâm đồng mai hoa của Hoàng hậu …» → KẾT QUẢ «đã có người mượn trước», Q=["null"], no dialog, «Chờ tin» greyed for ever. qnull-net.js 8/10 FAIL. Unguarded producers on LIVE: jdc.js:217, jdc.js:232, j95b.js:217, jeitem.js:114. Reported FOR MAIN 198 PLAYSTOP + Foreman D. **CLOSED on LIVE 593f041c (unit HEIR landed): dc-borrow-fail 4/4 ok, qnull-net 10/10 ok, Fold + iPad.**
 
 ## BUG candidates (after flight)
 - B1 ring ‹ › with ONE item (Mệnh truyện scene strip «Trăng soi rèm ngọc»): arrows drawn but nothing to turn to → looks dead. Kit: hide ‹ › when N<2 (jkring/jkring-item). Not verified by hand for N≥2 rings (harness blind spot, see table).
