@@ -26,7 +26,10 @@ BAL.kring={dimB:.48,dimS:.6,
  /* OWNER 26/11 ~21:45Z «3 size … small là những người ở xa, medium là những người ở gần hơn, large là những người mà tôi đang chọn»: EXACTLY 3 figure sizes in every ring
     (người · nhóm · bảo vật · danh hiệu · dung mạo): L = the front (the one she is choosing; ×1 = the LIVE stage size), M = the nearer ones (|seat| ≤ near), S = the far ones;
     dim follows the same tiers (dimL none, dimM light, dimS most = the full dim copy); between seats (while turning) the size/dim slide from one tier to the next */
- szL:1,szM:.66,szS:.46,near:1,dimL:0,dimM:.45,dimS:1};
+ szL:1,szM:.66,szS:.46,near:1,dimL:0,dimM:.45,dimS:1,
+ /* WHEEL ≤ 7 (owner OD 29/11 ~20:12Z «cứ 7 món người gì đó thì ok», KK89 wheel audit): a ring (vòng người · vòng bảo vật) only for a FILTERED set of at most maxWheel
+    choices; a bigger set = the old grid / list; a crowded place with more people = vòng nhóm (each group ≤ maxWheel). Read only through kitWheelFits (jkring.js). */
+ maxWheel:7};
 /* ACT SPLIT (jact wave 1, jact2 waves 2-3; owner-approved split 16/11). "!" happenings on Dư đồ: hapP = chance of a random happening in a buổi,
    hap2 = chance of a second one (never more than 2 per buổi); strollP = chance the Emperor's garden stroll takes the FIRST slot when he is in
    Ngự hoa viên (flag 2 of the wave-1 report: it was 9 in 300 buổi); rareMinGrade = Nội vụ phủ weekly rare item grade.
