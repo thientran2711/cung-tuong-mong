@@ -7,7 +7,7 @@
 | FS4-speed-4 | 307519312 | 52463f6e / 7a717178dfed (pin) | not resumed by E-FS4b (old harness + old build) | | ~950 | | INCOMPLETE |
 | FS4-speed-5 | 1442211035 | 695be59a02cd / dfd1383b+ (LIVE, auto-pin exit 2 = no pin), harness e0cad544 | stopped: BUILD MISMATCH at unstick reload (LIVE moved 695be59a02cd → 3fd9dd0e6880 / e00e708e; old build not servable: rt-serve-build needs origin/main + /home/user/wt) at b455 y4 rank 2; RT_TEST_RELOAD=40 PASS; PLAYSTOP kpanel «Đại trai đàn cầu phúc» b~310 y3 | 21 | 455 | | INCOMPLETE (audit: harness/no end) |
 | FS4-speed-6 | 975410329 | e00e708e / 3fd9dd0e6880 (pinned local after reload), harness e0cad544 + dlgdom + debut tweak | stopped at T3 GO (old build) b~660 y5 rank 3; debut «Dâng Kỳ» OK; reload PASS; 2 kpanel PLAYSTOP («Đại phóng cung nhân», «Đại lễ tế Giao»); dead 1 («Chọn sổ» Lui, log-only); stuck 0 | | ~660 | | INCOMPLETE-clean |
-| FS4-speed-7 | 257957885 | FLIGHT 64444069, harness F 2e01affc + dlgdom + debut tweak | RUNNING from 11:56Z | | | | |
+| FS4-speed-7 | 257957885 | FLIGHT 64444069 (build line e124b118 / fa4c99882edd, pinned local 127.0.0.1:8780), harness F 2e01affc + dlgdom + debut tweak | stopped at 15:00Z (end of T4) b~788 y6 rank 1; debut «Dâng Kỳ» OK; RT_TEST_RELOAD=40 PASS; 0 PLAYSTOP, 0 dead, 0 stuck; log-only: kipgo ×1 (KK78), F-TWOTAP «Xóa dấu vết» «Chọn» no effect ×1 (still on flight build) | | ~788 | | INCOMPLETE-clean (time) |
 BANHOA-KEEP4 repro (family c): speed lives 1 and 3 above, 2 of 3 die on day 1 with «Ban hoa».
 PLAYSTOP filed: «Cung nữ bị ức hiếp» buttons absent ~60 s (FS4-speed-2, y3 b295, owner DLG-CLIP).
 Harness-only: SAVE STALE every 50 buổi (stored clock unreadable), kipgo gift grid off-screen (KK78).
@@ -25,3 +25,9 @@ Harness-only: SAVE STALE every 50 buổi (stored clock unreadable), kipgo gift g
 - Log-only: kipgo off-screen ×3 (KK78); two-tap hand «Giấu, không báo» ✓ no effect b~155 (F-TWOTAP); 404 /img/kit/emo-anim/binh.webp, emo-fx/binh.webp, emo-tinhtu.webp, emo-tutin.webp, /cung-tuong-mong/%23n; first board after resume «hat» blocked 89 raw 0.
 - Next lives: harness e0cad544 + E-FS2 dlgdom patch + PERSONA TWEAK (day-1 «Hoàng thượng» card → «Dâng Kỳ», never «Cúi đầu chờ xét»; Foreman E 06:51Z), diff harness-e0cad544-dlgdom-debut.diff.
 - FS4-speed-5 more log-only: two-tap plaque «Xóa dấu vết» «Chọn» no effect (F-TWOTAP); DEAD .mapsc «Phật đường» under stats side panel div.k3p.k3py (#kshR) y4 (map can pan/list); «.kscn» «Lui» ×3 stayed (no shot, life went on).
+
+## E-FS4b FINAL (29/11 15:00Z, T4 end)
+- Flight build 64444069 on iPad 1180x820 speed: ~4 h, b~788 y6, **0 PLAYSTOP / 0 dead / 0 stuck**; kpanel no-way-out NOT seen on flight build (it hit 3× on 695be59a02cd / e00e708e: «Đại trai đàn cầu phúc», «Đại phóng cung nhân», «Đại lễ tế Giao»).
+- Still on flight build (log-only): F-TWOTAP plaque «Xóa dấu vết» «Chọn» does nothing; kipgo grid confirm off-screen (harness KK78).
+- Harness notes: auto-pin works only when origin/main history is present (rt-serve-build exit 2 otherwise, also needs /home/user/wt for its lock); persona tweak + dlgdom diff: harness-2e01affc-dlgdom-debut.diff.
+- Seat done; no life running. Nothing to hand over.
