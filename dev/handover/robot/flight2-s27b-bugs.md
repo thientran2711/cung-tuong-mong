@@ -1,0 +1,2 @@
+# flight2-s27b BAN HOA record (b=810f9d070eba, main dfb37c08, ipad, bold, seed 2026113606)
+Ban hoa at age 18, buổi 1, 34 taps, bugs/dead/stuck 0. Picks: Sân chờ «Ta lắc đầu cười, bước đi.» → Thái hậu «Con sẽ đối xử như người trong nhà…» → Hoàng thượng (options Cúi đầu chờ xét | Dâng Cầm; picked Cúi đầu chờ xét) → Thái hậu «Thần thiếp khẽ xin phép bề trên, rồi nhờ ma ma dắt mèo đi…» (other options: nhìn kỹ nơi mèo bị ném / đứng yên / bế mèo lên). Console: leading-slash 404 «/https://ctm-img…» (ngu-hoa-vien, ngu-thu-phong ×2-3 each).
