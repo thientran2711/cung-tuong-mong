@@ -122,7 +122,7 @@ function kitPhWaitClear(im){try{if(!im.hasAttribute("data-kwait"))return;if(im.c
  if(p&&p.hasAttribute("data-kwaitq")&&!p.querySelector(":scope>img[data-kwait]")){p.removeAttribute("data-kwaitq");p.querySelectorAll(":scope>.kwaitl").forEach(x=>x.remove())}}catch(e){}}
 let KPHW_Q=[],KPHW_T=0;
 /* the kit silhouette for a full-body cut-out that is still loading: "m" (men: Emperor, eunuch, official, physician…) | "f" | "" (not a figure). ONE rule: the picture slot (here) and the stage layout (j59 wait) read it. */
-function kitPhFigG(s){return/\/fig-/.test(s)?(/\/fig-(eun|ksp|thaigiam)/.test(s)?"e":/\/fig-(emp|off|man|men|ty|phys|prince|vuong|guard|king)/.test(s)?"m":"f"):""}
+function kitPhFigG(s){/* WHITE-VEIL-2: the §59.1 silhouette itself (unknown-fig-f|m|e|k) still on its way waits as a figure too, never as a paper box with a line */const u=/\/unknown-fig-([fmek])\./.exec(s||"");if(u)return u[1]==="k"?"f":u[1];return/\/fig-/.test(s)?(/\/fig-(eun|ksp|thaigiam)/.test(s)?"e":/\/fig-(emp|off|man|men|ty|phys|prince|vuong|guard|king)/.test(s)?"m":"f"):""}
 window.kitPhFigG=kitPhFigG;
 /* entry-blank-r3: the kit portrait silhouette for a portrait still loading: "m" (men, boys) | "f" | "" (not a portrait) */
 function kitPhPorG(s){return/\/por-/.test(s)?(/\/por-(emperor|eunuch|man|men|official|physician|steward|tutor|kid-m)/.test(s)?"m":"f"):""}
