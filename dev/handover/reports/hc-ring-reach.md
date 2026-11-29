@@ -46,7 +46,7 @@ PRIORITY #1 CHECK: the game ALREADY binds every act to a place — `BAL.df.perso
 | Rút thẻ bài, Nhờ ơn người quen rút thẻ bài, Đút lót lật thẻ | block, blockf, (amove) | either | QUA NGƯỜI | through Kính sự phòng |
 | Servant (npc) acts: Mua chuộc, Vu tội | board (npc) | person | GẦN / XA | Mua chuộc a servant = GẦN (face to face); Vu tội = XA |
 
-Count: GẦN 37 · GẦN·CUNG 12 · XA 20 · QUA NGƯỜI 12 (by ACT key / door member; doors counted by their members).
+Count (rows above, by ACT key / door / board act): GẦN 38 · GẦN·CUNG 12 · XA 21 · QUA NGƯỜI 13 = 84.
 
 ## Build plan once sếp agrees (law 4 one table, law 1 NPCs same)
 - ONE BAL table `BAL.reach = {xa:[...], qua:[...], cung:[...]}` (everything else = GẦN), replacing the four ACT-MOVE lists in place (canon overwrite; jamove amIds reads it: XA always offered, QUA through the existing «sai người» flows, CUNG at the palace, GẦN face to face). NPC agents read the same table (an NPC who is far does XA / QUA only).
