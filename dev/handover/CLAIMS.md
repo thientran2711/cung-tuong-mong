@@ -881,3 +881,4 @@ F-KITHAND-SPLIT | review/f-kithand (if real) | session_01UV1SzhGz4roPUJcMdYo5nx 
 flight2-s25a | review/flight2-s25 | session_01UV1SzkKnZQMdUZqEqX5KTW | RUNNING | 29/11 00:37Z
 flight2-s26a | review/flight2-s26 | session_01UV1SzkA9duUH6wFJCLUJbo | RUNNING | 29/11 00:52Z
 E-FS9 iPad 1180x820 greedy flight seat | robot/flight/E-FS9 | session_01DgYSWnBng5Jtp5HC6E4UrS (sonnet) | RUNNING | 2026-11-29T01:08Z (Foreman E ROOT)
+flight2-s27a | review/flight2-s27 | (opening) Foreman F c6 | RUNNING | 29/11 02:00Z
