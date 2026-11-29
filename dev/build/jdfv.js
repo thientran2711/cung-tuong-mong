@@ -51,7 +51,7 @@ function dfHere(){const k=dfIdx();if(k<0){dfGone();return -1}DF.i=k;popIdx=k;ret
    she gets the SAME kit result card the person ring shows for that case (jkring personPick), and the place stage stays live under it. */
 const DF_NONE="Lúc này không có việc gì để làm với người này.";
 function dfActN(G){return (G||[]).reduce((n,g)=>n+((g&&g.acts&&g.acts.length)||0),0)}
-function dfNone(p){try{kitResultCard({title:(p&&p.name)||"",ok:true,rows:[{k:"note",label:"",items:[DF_NONE]}]})}catch(e){console.error("dfNone",e)}}
+function dfNone(p){try{kitResultCard({title:(p&&p.name)||"",ok:null/* nothing was tried: KẾT QUẢ, never a THÀNH stamp (KIT §7.1) */,rows:[{k:"note",label:"",items:[DF_NONE]}]})}catch(e){console.error("dfNone",e)}}
 window.dfActN=dfActN;window.DF_NONE=DF_NONE;
 function dfOpen(i){const p=curPeople()[i];if(!p)return false;if(!dfViewOn()||!dfHasFig(i)){popIdx=i;popMsg="";renderStage();return false}
  const G0=dfData(i);if(!dfActN(G0)){popIdx=null;popMsg="";try{renderStage()}catch(e){}dfNone(p);return true}
