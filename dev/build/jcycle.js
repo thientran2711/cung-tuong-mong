@@ -40,11 +40,14 @@ if(typeof BAL==="object")BAL.cyc={
     báo đúng: sure, card off this tuần. báo lùi: odds = "Khai lùi" (backO + Tâm cơ/backTc + loyalty/5), Đức -luiDuc, card off this tuần AND
     next tuần's flip × luiNext; a pregnancy begun within luiCover tuần after it reads one missed cycle later (foes, thái y) and its dates fit a
     real night (pregMismatch cleared like "Khai lùi"); fail = Danh -backDanh + the Tổng quản knows (S.ksKnows), as "Khai lùi".
-    báo sớm: Đức -somDuc, card stays on the tray; giấu: free, card stays, the book says "không báo" (palace ghen +giauGhen; no real pregnancy
-    by the month's end → mừng hụt rumSung/rumDanh, the same as a rival's forged "không báo"). Both lies: flipped during the cycle → the
-    Kính sự phòng mama checks: passes with lieO + loyalty/lieLoyal + Tâm cơ/lieTc, caught = Sủng -lieSung, Danh -lieDanh, night lost, S.ksKnows;
+    LAW 2 TIERS (KYN-TIER, Nhẹ·Vừa·Nặng: cost, gain and fail-loss rise together; báo đúng = the free sure road):
+    báo lùi (nhẹ): Đức -luiDuc, rolls at báo lùi's odds; fail Danh -backDanh. báo sớm (vừa): Đức -somDuc, card stays on the tray.
+    giấu (nặng): Đức -giauDuc (the most: the maid must keep the whole Kính sự phòng quiet), card stays, the book says "không báo" →
+    the rumour of tin vui reaches the Emperor: Sủng +giauSung on the spot (palace ghen +giauGhen; no real pregnancy by the month's end →
+    mừng hụt rumSung/rumDanh, the same as a rival's forged "không báo"). Both lies roll ON THE CARD (ODDS-SHOW): báo lùi's odds −
+    lieGap.som (vừa) / − lieGap.giau (nặng), so the heavier lie is always riskier; caught = Sủng -lieSung[k], Danh -lieDanh[k] (giấu heaviest), card off, S.ksKnows;
     and the false line is FORGERY EVIDENCE: at the month's end each foe reading the book (npcRead) gets chứng cứ +1 on her. */
- rep:{luiDuc:2,luiNext:.5,luiCover:3,somDuc:3,giauGhen:4,lieO:50,lieLoyal:4,lieTc:5,lieSung:6,lieDanh:4},
+ rep:{luiDuc:2,luiNext:.5,luiCover:3,somDuc:3,giauDuc:5,giauSung:4,giauGhen:4,lieGap:{som:13,giau:26}/* one / two ladder bands (BAL.odds.cut step 13) below báo lùi */,lieSung:{som:6,giau:10},lieDanh:{som:4,giau:7}/* fail-loss per tier (lùi's = backDanh 3) */},
  /* FERTILE WINDOW (owner 16/11 s9, D57 review/preg-rate, option 4 = 1+3): conception per night × by where the night falls in HER TRUE cycle
     (not what she reported): peak = the tuần after her cycle tuần (≈ 10–17 days after it starts), low = the tuần before it, cyc = her cycle
     tuần itself (a tryst / stolen night). No cycle (age ≥ 50, pregnant) → × 1. The base itself was doubled in BAL.conc (jbal.js). */
@@ -111,13 +114,18 @@ for(const k of ["steal","road"]){const A0=typeof ACT==="object"&&ACT[k];if(!A0)c
 if(typeof LACK==="object")for(const k of ["steal","road"]){const l0=LACK[k];LACK[k]=function(){if(cyTray(S))return RSN;return l0?l0.apply(this,arguments):""}}
 const ns0=nightScene;nightScene=function(){if(cyTray(S)){log(`${RSN}.`);if(S.tonight==="me")S.tonight=null;return}
  /* she lied to the book (báo sớm / giấu) and is called during her cycle: the Kính sự phòng mama checks before the sedan comes */
- try{if(cyNow(S)){const c=cyb(),R=B().rep||{};if(c.lie===wk()&&c.lck!==wk()){c.lck=wk();const po=cyLieO();
-   if(!roll(po)){const b=S.sung,d=S.danh;apply({sung:-R.lieSung,danh:-R.lieDanh});S.ksKnows=1;if(S.tonight==="me")S.tonight=null;
+ try{if(cyNow(S)){const c=cyb(),R=B().rep||{};if(c.lie===wk()&&c.lck!==wk()){c.lck=wk();const po=cyLieO(c.lieK);
+   /* ODDS-SHOW (owner 29/11 ~18:25Z): the lie rolls ONCE, on the card (its ladder word); a save from before that rule (no c.lieR) still rolls here */
+   if(c.lieR!==wk()&&!roll(po)){const b=S.sung,d=S.danh;apply({sung:-cyLieL("sung",c.lieK),danh:-cyLieL("danh",c.lieK)});S.ksKnows=1;if(S.tonight==="me")S.tonight=null;
     const t=`Ma ma Kính sự phòng soát người trước khi lên kiệu, thấy ngươi đang kỳ nguyệt sự mà sổ ghi khác: tội khai man. Đêm nay mất, Sủng ${b} → ${S.sung}, Danh ${d} → ${S.danh}; Tổng quản biết chuyện của ngươi.`;
     log(t);try{Q.push({t:"Kính sự phòng",who:typeof pEunCourt==="function"?pEunCourt("ksp"):null,h:`<p>${t}</p>`})}catch(e){}return}
    log("Ma ma Kính sự phòng soát người qua loa, không nhận ra điều gì.")}}}catch(e){console.error(e)}
  return ns0.apply(this,arguments)};
-function cyLieO(){const R=B().rep||{},loyal=(S.maid&&S.maid.loyal)||50;return oddsCl(Math.round(R.lieO+loyal/R.lieLoyal+(S.tamco||0)/R.lieTc))}
+function cyLuiO(){const loyal=(S.maid&&S.maid.loyal)||50;return oddsCl(od(B().backO+Math.round((S.tamco||0)/B().backTc)+Math.round(loyal/5)))}
+/* a lie's odds = the milder báo lùi's odds minus its tier gap (k = "som" | "giau"; an old-save night check without k reads as som) */
+/* a lie's fail-loss per tier (KYN-TIER law 2); an old BAL with a plain number reads the same for both tiers */
+function cyLieL(st,k){const v=((B().rep||{})[st==="sung"?"lieSung":"lieDanh"]);return typeof v==="number"?v:((v||{})[k==="giau"?"giau":"som"]||0)}
+function cyLieO(k){const G=(B().rep||{}).lieGap||{};return oddsCl(cyLuiO()-(G[k==="giau"?"giau":"som"]||0))}
 function lockCyc(id,re){const p0=PEND[id];if(!p0)return;PEND[id]=function(){const d=p0.apply(this,arguments);try{if(d&&d.o){const o=d.o.find(o=>re.test(o.n||""));if(o){const lk0=o.lk;o.lk=()=>cyTray(S)?RSN:(typeof lk0==="function"?lk0():"")}}}catch(e){}return d}}
 lockCyc("ksp",/^Tắm gội chờ giá/);lockCyc("empnight",/^Thắp đèn hầu rượu/);
 const fl0=flip;flip=function(){const r=fl0.apply(this,arguments);try{if(!S||S.dead)return r;
@@ -134,7 +142,7 @@ const cc0=conceiveCh;conceiveCh=function(p){const c=cc0.apply(this,arguments);tr
 /* a tryst / affair (trystCh, jbal): the BAL.trystC floor/cap bound the chance BEFORE the cycle factor, so her cycle tuần stays near nil and the peak still rises */
 trystCh=function(p){p=p||S;const T=BAL.trystC,v=cl_(cc0(p),T[0],T[1]);try{const h=cyPhase(p),F=B().fert||{};if(h&&F[h]!=null)return Math.min(T[1],Math.round(v*F[h]))}catch(e){}return v};
 const flF=flip;flip=function(){const r=flF.apply(this,arguments);try{if(!S||S.dead||(typeof isSrv==="function"&&isSrv())||(typeof isKc==="function"&&isKc()))return r;const c=cyb();
-  if(!S.preg&&cyPhase(S)==="peak"&&c.ft!==wk()){c.ft=wk();let w="";try{w=chanceLvl(conceiveCh(S))}catch(e){}log(`Ma ma dặn nhỏ: qua kỳ nguyệt sự chừng mươi ngày, tuần này là lúc dễ đậu thai nhất${w?` (có thai mỗi lần thị tẩm: ${w})`:""}.`)}
+  if(!S.preg&&cyPhase(S)==="peak"&&c.ft!==wk()){c.ft=wk();let w="";try{w=seasonConcW(S)}catch(e){}log(`Ma ma dặn nhỏ: qua kỳ nguyệt sự chừng mươi ngày, tuần này là lúc dễ đậu thai nhất${w?` (có thai trong năm: ${w.toLowerCase()})`:""}.`)}
  }catch(e){console.error(e)}return r};
 /* Tranh sủng / Chặn ngự giá deck cards (j75 getters): closed with the reason during her cycle */
 const dl0=deal;deal=function(){const r=dl0.apply(this,arguments);try{if(!S||!Array.isArray(deck))return r;
@@ -153,28 +161,35 @@ function cyAsk(){if(cyHostOwns())return false;if(!S||S.dead||S.out||(typeof isSr
  /* review r3: never on the first screen of a new life (start() runs flip right after "Nhập cung"): that week the maid reports truly */
  if(Array.isArray(Q)&&Q.some(m=>m&&m.t==="Nhập cung")){c.rk=wk();c.rv="dung";return false}
  c.df=wk();pushDil(mkP("cyrep"),"Kỳ nguyệt sự");return true}
-PEND.cyrep=()=>{if(!S||!S.maid||!cycOn(S))return null;const R=B().rep,c=cyb(),loyal=S.maid.loyal||50,po=cyLieO(),
-  lo=oddsCl(od(B().backO+Math.round((S.tamco||0)/B().backTc)+Math.round(loyal/5))),xg=kSay({srv:"f"},S,"{goi}")/* one address core (jvoice) */;
- const done=k=>{c.rk=wk();c.rv=k;try{cyNoFriend(flip)}catch(e){console.error(e)}try{render()}catch(e){}};
+PEND.cyrep=()=>{if(!S||!S.maid||!cycOn(S))return null;const R=B().rep,c=cyb(),loyal=S.maid.loyal||50,po=cyLieO("som"),pg=cyLieO("giau"),
+  lo=cyLuiO(),xg=kSay({srv:"f"},S,"{goi}")/* one address core (jvoice) */;
+ const done=k=>{if(typeof k==="function")k=k();c.rk=wk();c.rv=k;try{cyNoFriend(flip)}catch(e){console.error(e)}try{render()}catch(e){}};
  const mk=(n,s,k,pre)=>{const o=c6(n,s);const g=o.go;o.go=()=>{try{if(pre)pre()}catch(e){console.error(e)}g();done(k)};return o};
- const risk=`được lật thẻ mà bị ma ma soát ra (${chanceW(100-po)}): mất đêm ấy, ${sgStat(-R.lieSung)} Danh -${R.lieDanh}`,evi="kẻ thù tra sổ có thể nắm chứng cứ";
- const lie=k=>()=>{c.lie=wk();c.lieM=cyCur();c.lieEv=0;if(k==="giau"){c.giauM=cyCur();c.rum={by:"me",m:cyCur(),self:1};try{ghenAll(R.giauGhen,"nghe xì xào ngươi có tin vui")}catch(e){}}};
+ const evi="kẻ thù tra sổ có thể nắm chứng cứ";
+ /* ODDS-SHOW (owner 29/11 ~18:25Z «Tại sao có thể thì không thể hiện tỷ lệ thành bại…», law 6a + 7 + 11): báo sớm / giấu are lies that can be caught,
+    so they ROLL on the card like báo lùi (po / pg = cyLieO(som|giau) = báo lùi's odds − one / two bands, the Kính sự phòng mama's check) and show the true ladder word; caught = Sủng/Danh lost, card off
+    this cycle, Tổng quản knows. Passed = the lie holds (c.lieR: the night check does not roll again). Báo đúng ngày cannot fail: no word (OD 27/11 ~06:10Z). */
+ const held=k=>()=>{lie(k)();c.lieR=wk();if(k==="giau")return "Ma ma không lên Kính sự phòng báo kỳ; trong cung bắt đầu xì xào ngươi có tin vui; tin đến tai Hoàng thượng, người vui lòng.";return "Ma ma báo kỳ của ngươi đã qua; ma ma Kính sự phòng tin lời, thẻ bài vẫn nằm trên khay."};
+ const caught=k=>()=>{S.ksKnows=1;c.lieX=wk();return k==="giau"?"Ma ma Kính sự phòng sai người sang hỏi kỳ của ngươi, thấy sổ trống mà người đang kỳ: tội giấu kỳ. Thẻ bài bị cất; Tổng quản biết chuyện của ngươi.":"Ma ma Kính sự phòng đối sổ tháng trước, thấy lời báo lệch: tội khai man. Thẻ bài bị cất; Tổng quản biết chuyện của ngươi."};
+ const lieK=k=>()=>c.lieR===wk()?k:"dung";
+ const lie=k=>()=>{c.lie=wk();c.lieK=k;c.lieM=cyCur();c.lieEv=0;if(k==="giau"){c.giauM=cyCur();c.rum={by:"me",m:cyCur(),self:1};try{ghenAll(R.giauGhen,"nghe xì xào ngươi có tin vui")}catch(e){}}};
  /* the option card is a palace-event card (kit hidden-outcome mode, KIT 28.6): Tốn row + one truthful HINT + risk chip; the hint names the
     odds word of the one rolled road and every risk in words; the full numbers come on the result card. (Full Được/Mất/Kèm rows overflow
     the kit option card in a scrolling dialog: KIT REQUEST in PROGRESS_cycle.md.) */
  /* with the 10-night ledger the card is off only on her cycle days (review/night-ledger-r1, OD 19:00Z): the words say so (LUẬT SỬA CẢ NHÓM) */
  const TN=cyLdDay()!==undefined?"những đêm ấy":"tuần này";
- const H=[[`sổ ghi đúng, không ai bắt bẻ được; nhưng thẻ bài tạm cất ${TN}`,"an toàn"], /* review r3: hints shortened to fit the kit option card at 755 (KIT REQUEST K11 aside); giấu now names the evidence risk too */
-  [`${word(lo).toLowerCase()}; có thai thì người ngoài muộn đoán ra; tổn Đức, tuần sau khó được lật thẻ; hỏng thì Tổng quản biết`,"có rủi ro"],
-  [`thẻ bài vẫn trên khay; tổn Đức; bị ma ma soát ra (${chanceW(100-po)}) thì mất sủng; kẻ thù có thể nắm chứng cứ`,"có rủi ro"],
-  [`thẻ bài vẫn trên khay; cả cung đồn có tin vui, không có thai thì mừng hụt; bị soát ra thì mất sủng; kẻ thù có thể nắm chứng cứ`,"liều"]];
+ const H=[[`sổ ghi đúng, không ai bắt bẻ được; nhưng thẻ bài tạm cất ${TN}`,"an toàn"], /* review r3: hints shortened to fit the kit option card at 755 (KIT REQUEST K11 aside); giấu now names the evidence risk too; ODDS-SHOW: the ladder word lives on the card's badge only, never again inside a row (OD 27/11 ~06:10Z) */
+  [`có thai thì người ngoài muộn đoán ra; tổn Đức, tuần sau khó được lật thẻ; hỏng thì Tổng quản biết`,"có rủi ro"],
+  [`thẻ bài vẫn trên khay; tổn Đức; hỏng thì bị ma ma soát ra, mất sủng, Tổng quản biết; kẻ thù có thể nắm chứng cứ`,"có rủi ro"],
+  [`thẻ bài vẫn trên khay; tổn Đức; Hoàng thượng nghe tin vui, thêm sủng; không có thai thì mừng hụt; hỏng thì bị soát ra, mất sủng nặng nhất; kẻ thù có thể nắm chứng cứ`,"liều"]];
  const O=[
   mk("Báo đúng ngày",{wt:[G6("sổ ghi đúng")],k:[`thẻ bài tạm cất ${TN}`],wl:`Ma ma báo đúng ngày; Kính sự phòng tạm cất thẻ bài của ngươi ${TN}.`},"dung"),
   mk("Báo lùi vài hôm",{c:{duc:-R.luiDuc},p:lo,wt:[G6("nếu sắp có thai: ngày khớp đêm thị tẩm"),G6("người ngoài muộn một tháng mới đoán ra")],l:{danh:-B().backDanh},lt:[R6("Tổng quản biết chuyện của ngươi")],
     k:[`thẻ bài tạm cất ${TN} và khó được lật tuần sau`,"thái y cũng muộn nhận ra tin vui"],ok:()=>{c.back=wk();return "Ma ma báo lùi vài hôm; sổ ghi kỳ của ngươi muộn hơn thật."},no:()=>{S.ksKnows=1;return "Tổng quản thấy ngày ma ma báo lệch với tháng trước; hắn biết chuyện của ngươi."}},"lui"),
-  mk("Báo sớm, nói đã sạch kỳ",{c:{duc:-R.somDuc},wt:[G6("thẻ bài vẫn nằm trên khay")],k:[risk,evi],wl:"Ma ma báo kỳ của ngươi đã qua; thẻ bài vẫn nằm trên khay."},"som",lie("som")),
-  mk("Giấu, không báo",{wt:[G6("thẻ bài vẫn nằm trên khay")],k:[`cả cung đồn có tin vui: phi tần ghen +${ghenN(R.giauGhen)}`,`cuối tháng chưa có thai thì mừng hụt: ${sgStat(-B().rumSung)} Danh -${B().rumDanh}`,risk,evi],
-    wl:"Ma ma không lên Kính sự phòng báo kỳ; trong cung bắt đầu xì xào ngươi có tin vui."},"giau",lie("giau"))];
+  mk("Báo sớm, nói đã sạch kỳ",{c:{duc:-R.somDuc},p:po,wt:[G6("thẻ bài vẫn nằm trên khay")],l:{sung:-cyLieL("sung","som"),danh:-cyLieL("danh","som")},lt:[R6("thẻ bài bị cất"),R6("Tổng quản biết chuyện của ngươi")],k:[evi],
+    ok:held("som"),no:caught("som")},lieK("som")),
+  mk("Giấu, không báo",{c:{duc:-R.giauDuc},p:pg,w:{sung:R.giauSung}/* KYN-TIER: the heaviest road wins the most (Hoàng thượng nghe tin vui) */,wt:[G6("thẻ bài vẫn nằm trên khay"),R6(`cả cung đồn có tin vui: phi tần ghen +${ghenN(R.giauGhen)}`),R6(`cuối tháng chưa có thai thì mừng hụt: ${sgStat(-B().rumSung)} Danh -${B().rumDanh}`)],
+    l:{sung:-cyLieL("sung","giau"),danh:-cyLieL("danh","giau")},lt:[R6("thẻ bài bị cất"),R6("Tổng quản biết chuyện của ngươi")],k:[evi],ok:held("giau"),no:caught("giau")},lieK("giau"))];
  O.forEach((o,i)=>{o.hint=H[i][0];o.risk=H[i][1]});
  return{who:pMaid(),t:`<p>${S.maid.name} khẽ thưa: ${kLine("cycle:ask",kTP("cycle:ask")||CY_ASK,{sp:{srv:"f"},ls:S,t:kToneSt(S.maid,S.maid&&S.maid.name)}).replace("{d}",dName(cyDaysM(S,cyCur())))}</p><p class="past">Kính sự phòng ghi sổ theo lời ma ma các cung báo lên; ai đang kỳ thì thẻ bài tạm cất.</p>`,o:O}};
 /* palace voice: the monthly question is a pool (jvoice kLine, no repeat within BAL.voice.noRepeat tuần); {d} = the days */

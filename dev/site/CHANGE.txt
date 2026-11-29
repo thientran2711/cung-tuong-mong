@@ -1,1 +1,1 @@
-Danh sách ở tab Hành sự không còn giật ngược lên đầu khi đang kéo xuống; tranh tải xong tự hiện tại chỗ.
+Nút «Về phòng» nay luôn đi được, không còn bị chặn giữa chừng.

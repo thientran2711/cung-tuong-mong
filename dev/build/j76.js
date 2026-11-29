@@ -27,14 +27,20 @@ function j76spills(c){return !!S&&!S.dead&&c>0&&used<BAL.time.khac&&used+c>BAL.t
    - 0 left / a spill already running → "hết khắc buổi này (cần N)" (the buổi turns first).
    A card bound to ANOTHER buổi gets a plain ✓ "N khắc": its own Buổi chip says why it is closed now. */
 function j76arrive(c){const left=Math.max(0,BAL.time.khac-used);let b=S.buoi||0,r=c-left;while(r>0&&b<B4L){b++;r-=BAL.time.khac}return BUOI[b].replace("Buổi ","buổi ")}
+/* VEPHONG-SPILL: when an act of c khắc that is short now can be done — bound to this buổi (w) = the same buổi tomorrow («sáng mai»);
+   free = the next buổi when it holds c khắc (a fresh buổi has BAL.time.khac; longer acts spill on), else tomorrow morning («sáng mai») */
+function j76when(w,c){const b=S.buoi||0,nm=i=>String(BUOI[i]||"").replace(/^Buổi /i,"").toLowerCase();
+ if(w)return `${nm(b)} mai làm được`;if(b<B4L&&c<=j76left(b+1,0))return `buổi ${nm(b+1)} làm được`;return `${nm(0)} mai làm được`}
 function j76need(c,a,win){if(!S||S.dead||!(c>0))return{t:`${c||0} khắc`,ok:true};const left=Math.max(0,BAL.time.khac-used),b=S.buoi||0;
  if(a&&a.b!=null&&a.b!==b)return{t:`${c} khắc`,ok:true};
  if(used+c<=BAL.time.khac)return{t:`${c} khắc (còn ${left})`,ok:true};
  const w=win||(a&&a.b!=null)||window.__j76win;
- if(left<=0||S.j76carry)return{t:`hết khắc buổi này (cần ${c})`,ok:false};
- if(b>=B4L&&c>j76left())return{t:`hết khắc trong ngày (cần ${c}, còn ${j76left()})`,ok:false}; /* buổi tối is the end of the day: say the day */
- if(w)return{t:`không kịp xong trong ${BUOI[b].toLowerCase()} (cần ${c} khắc)`,ok:false};
- if(c>j76left())return{t:`hết khắc trong ngày (cần ${c}, còn ${j76left()})`,ok:false};
+ /* VEPHONG-SPILL (owner OD 29/11 ~20:28Z, law 11): a red khắc chip is never a dead end — it says WHEN the act can be done (j76when) */
+ const wn=j76when(w,c);
+ if(left<=0||S.j76carry)return{t:`hết khắc buổi này (cần ${c}) · ${wn}`,ok:false};
+ if(b>=B4L&&c>j76left())return{t:`hết khắc trong ngày (cần ${c}, còn ${j76left()}) · ${wn}`,ok:false}; /* buổi tối is the end of the day: say the day */
+ if(w)return{t:`không kịp xong trong ${BUOI[b].toLowerCase()} (cần ${c} khắc) · ${wn}`,ok:false};
+ if(c>j76left())return{t:`hết khắc trong ngày (cần ${c}, còn ${j76left()}) · ${wn}`,ok:false};
  return{t:`${c} khắc (sang ${j76arrive(c)})`,ok:true}}
 /* ===== ONE DAY-TIME GATE (time-spill sweep 16/11, owner OD L852 + L886 + 21:42Z) =====
    dayFit(n): n khắc can be started now: they fit this buổi, or they spill into the next buổi (j76spills: the day still has them and

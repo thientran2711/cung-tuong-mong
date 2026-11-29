@@ -1,7 +1,7 @@
 /* review/home-way (owner OD 26/11 ~04:25Z): the way home + punishment by weight.
    A top bar away (Ngự hoa viên): #k3room shown, label «Về phòng · N khắc» (N = travel = BAL.walk near/far) + her palace's name; tap → her room, khắc spent = N.
    B every place: the label's N = BAL.walk.near or BAL.walk.far (+ slow walk 0 here) and the Dư đồ top-row button says the same label (one rule).
-   C no khắc left at a place that closes: button disabled «Về phòng · hết khắc»; the buổi turn opens the grace (review/place-close) where the button works again; staying past it = NHẸ, kit notice, no card.
+   C no khắc left at a place that closes: the button is NEVER disabled (VEPHONG-SPILL, owner OD 29/11 ~20:28Z): «Về phòng · tới đầu <next buổi>» (the walk spills); she still had no way home INSIDE this buổi (no fault ⇒ no punishment reads homeWay().fit); the buổi turn opens the grace (review/place-close) where the button works again; staying past it = NHẸ, kit notice, no card.
    D warned overstay, caught at the end of the grace: NHẸ = Danh -BAL.sneak.danh + khất bổng BAL.punW.lite.cut, never cấm túc, no dialog.
    E punish() weights: sev 0 / 1 / 2 → months from BAL.punW, the same for an NPC (law 1); vượt phẩm (BAL.shelf.acc.vpConf) = 0 NHẸ.
    F Dư đồ: her home's label carries «Nhà ta» away from home.
@@ -70,7 +70,7 @@ const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line di
  if(A1.place!=="home"||A1.visitK!=="home")fail.push("A not home");if(A1.used-A0.used!==A0.tc)fail.push(`A khắc ${A1.used-A0.used}≠${A0.tc}`);
  for(const x of Bv){if(x.tc!==A0.near&&x.tc!==A0.far)fail.push("B cost "+x.k);if(x.label!==`Về phòng · ${x.tc} khắc`||x.map!==x.label||x.top!==x.label)fail.push("B label "+JSON.stringify(x))}
  if(!Bv.some(x=>x.tc===A0.far))fail.push("B no far place seen");if(!Bv.some(x=>x.tc===A0.near))fail.push("B no near place seen");
- if(!C.dis||!/hết khắc/.test(C.lab||""))fail.push("C button not disabled");/* place-close: the grace gives her the khắc to walk home (button enabled in the new buổi); staying past it is her choice = NHẸ, no card (no-fault paths: dev/test/place-close.js F) */
+ if(C.dis||!/^Về phòng · tới đầu /.test(C.lab||"")||!C.w||C.w.fit)fail.push("C button not the spill way home "+JSON.stringify({dis:C.dis,lab:C.lab}));/* place-close: the grace gives her the khắc to walk home (button enabled in the new buổi); staying past it is her choice = NHẸ, no card (no-fault paths: dev/test/place-close.js F) */
  if(!C.wG)fail.push("C no way home inside the grace");if(C.place!=="home"||C.confined||C.cards.length||!C.gr.N.some(t=>/không bị cấm túc/.test(t)))fail.push("C after grace not NHẸ / dialog "+JSON.stringify({p:C.place,c:C.confined,n:C.gr.N}));
  if(!Dd.wOk)fail.push("D had no way home");if(Dd.place!=="home"||Dd.confined)fail.push("D cấm túc on overstay");if(Dd.dDanh!==Dd.want.danh||Dd.cut!==Dd.want.cut)fail.push("D light price "+JSON.stringify([Dd.dDanh,Dd.cut]));if(Dd.cards.length)fail.push("D dialog on overstay");
  const W=E.W;for(const w of ["S","npc"]){if(E.r[w+0].conf||E.r[w+0].cut!==W.lite.cut[0])fail.push("E lite "+w);if(E.r[w+1].conf!==W.mid.m[0])fail.push("E mid "+w);if(E.r[w+2].conf!==W.heavy.m[0]&&E.r[w+2].rk>=0)fail.push("E heavy "+w)}
