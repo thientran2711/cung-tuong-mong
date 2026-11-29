@@ -1717,6 +1717,9 @@ BAL.ag.par3={on:1,
   sell:{danh:5,sung:3,oan:40,emp:40,pun:40},
   /* cold-faction: a leader strikes a member who is in lãnh cung off the roll (j10 facDrop: her button + NPC leader in facMonth): NPC leader drops when liking < aff, chance p a month; the one dropped oán + oan; the leader Danh + BAL.rcv.prop.danh (keeps clear of a phế phi) */
   drop:{p:15,oan:15},
+  /* FAC-GAIN (law 3 + law 4): Ly gián numbers (j10 divide: her button + NPC cx3:facDiv + a rival leader on her faction): odds o + Tâm cơ / gDivTc; on success two members
+     of the target faction oán each other + oan and quý each other − aff, and one of them leaves the faction at chance leave; on failure one member holds evidence BAL.ag.ev.one (were typed 40 / 25 / 15 / 50) */
+  div:{o:40,oan:25,aff:15,leave:50},
   leave:{rel:10}},/* cold-faction: Rời phe — each member quý the one who leaves − rel (j10 leaveFac; was a typed 10) */
  /* Uống thuốc thúc sinh (P3C.drug): worth = the book-mismatch danger she escapes */
  drug:{g:{"safe":4,"kid":2}},
