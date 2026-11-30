@@ -90,7 +90,7 @@ PEND.pgin=p=>{const f=byKey(p.f);if(!f)return null;const P=p.pk?PGX[p.pk]:null;c
  const hitNow=()=>{const r=pgEffect(f,S,p.pk);log(r);Q.push({t:"Trúng độc",who:pv(f),h:`<p class="r">${r}</p><p class="past">Món ${p.dn} của ${f.name}.</p>`})};
  /* N15 HỘ MỆNH (jcard cdPgHit): a «Có người đổi chén» card in her hand is ONE extra option at this crisis (its own odds word); none → the poison works */
  const hit=()=>{if(typeof cdPgHit==="function"&&cdPgHit(f,hitNow,found))return;hitNow()};
- const found=how=>{/*evok: poisoned gift act*/evA(S,f,BAL.eff.jpoison.evFound);const dF=affGot(f,S,()=>relAdd(f,S,BAL.eff.jpoison.found));Q.push({t:"Phát hiện có độc",who:pv(f),h:`<p>${how}: ${p.dn} của ${f.name} có độc. Ngươi nắm ${balAb(BAL.eff.jpoison.evFound)} chứng cứ của nàng · ${f.name} quý ngươi ${affTxt(dF)}.</p>`});log(`${how}: ${p.dn} của ${f.name} có độc (chứng cứ ${balSg(BAL.eff.jpoison.evFound)}).`)};
+ const found=how=>{/*evok: poisoned gift act*/evA(S,f,BAL.eff.jpoison.evFound);const dF=affGot(f,S,()=>relAdd(f,S,BAL.eff.jpoison.found));Q.push({t:"Phát hiện có độc",who:pv(f),h:`<p>${how}: ${p.dn} của ${f.name} có độc.</p><p>Ngươi nắm ${balAb(BAL.eff.jpoison.evFound)} chứng cứ của nàng.</p><p>${f.name} quý ngươi ${affTxt(dF)}.</p>`});/* one fact per line (review/story-truth-fix) */log(`${how}: ${p.dn} của ${f.name} có độc (chứng cứ ${balSg(BAL.eff.jpoison.evFound)}).`)};
  const clean=how=>{log(`${how}: ${p.dn} không có gì lạ.`);keep()};
  /* law 4 + law 7 (review/odds-no-unknown): «Nhận ngay» shows the odds of the roll it uses = her own guard against THIS giver's poison
    (100 − pgOdds(giver → her, this dish): Tâm cơ, trust, dish, her thái y / kim bạc / taster). The same number for a clean or a poisoned
