@@ -126,7 +126,7 @@ function cdChip(c){try{if(!S||S.dead||isSrvRoad())return"";const d=cdOf(S);retur
    Leaving = the frame's ✕ (checklist E2): the kit's own close entry «Đóng» (j3 KIT_CLOSE_W → kitCancelIx draws it as the ✕, never as a card) */
 function cdOpen(){if(!S||S.dead)return;cdAnSync();const d=cdOf(S);if(!d)return;const L=[...d.kho].sort((x,y)=>(x.at==="hand"?0:1)-(y.at==="hand"?0:1)||y.c-x.c);
  const nC=d.kho.filter(t=>t.c).length,next=BAL.cd.season-(S.turn%BAL.cd.season);
- const opts=L.map(t=>t.c?{n:`Cất vào kho: ${cdName(t)}`,fx:{},x:"được: chừa một chỗ mang theo · mất: không được rút từ mùa sau",go:()=>{t.c=0;setTimeout(cdOpen,0)}}
+ const opts=L.map(t=>t.c?{n:`Cất vào kho: ${cdName(t)}`,fx:{},x:"được: chừa một chỗ mang theo · kèm: không được rút từ mùa sau",go:()=>{t.c=0;setTimeout(cdOpen,0)}}
   :{n:`Mang theo: ${cdName(t)}`,fx:{},off:nC>=BAL.cd.carry,x:nC>=BAL.cd.carry?`cần: bớt một lá (đã mang đủ ${BAL.cd.carry} lá)`:"được: xáo vào bài rút từ mùa sau",go:()=>{t.c=1;setTimeout(cdOpen,0)}});
  opts.push({n:"Đóng",fx:{}});Q.unshift({t:"Kho bài",item:CD_NOIT,h:kitRows([["Mang theo",`${nC}/${BAL.cd.carry} lá`],["Trên tay",`${cdHand(S).length} lá`],["Mùa mới",`${next} tháng nữa rút bài`]])+cdHTML(L,false),opts});showModal()}
 /* ---- HỘ MỆNH: ONE extra option inside a real crisis (OD ~02:00Z / ~02:10Z (4)), never a sure win (its odds word, BAL.cd.hm.save ≤ BAL.odds.hi).
@@ -137,9 +137,9 @@ function cdHmOpen(){return !!CDHM&&Array.isArray(Q)&&Q.includes(CDHM)}
 function cdHmAsk(p,kind,save,fail,T){const c=cdHmCard(p,kind);if(!c)return false;const o=cdHmOdds(kind),nm=CDC[c.id].n;
  if(p!==S){cdSpend(p,c,"");if(roll(o)){save(c);return true}return false}
  if(cdHmOpen())return false;const go=f=>()=>{CDHM=null;f()};
- Q.unshift(CDHM={t:T.t,item:CD_NOIT,h:`<p class="r">${T.h}</p><p class="past">Trên tay ngươi có lá «${nm}» (Hộ mệnh · Tuyệt · Một lần).</p>`,opts:[
-  {n:T.use,fx:{},p:o,x:`tốn: Lá «${nm}» (Một lần) · thành: ${T.win} · hỏng: ${T.lose}`,go:go(()=>{cdSpend(S,c,T.why);if(roll(o)){save(c)}else{log(`<span class="r">Lá «${nm}» không cứu được ngươi.</span>`);fail()}})},
-  {n:T.no,fx:{},x:`được: giữ lá «${nm}» · mất: ${T.lose}`,go:go(()=>fail())}]});try{showModal()}catch(e){}return true}
+ Q.unshift(CDHM={t:T.t,item:CD_NOIT,h:`<p class="r">${T.h}</p>`+kitRows([["Lá bài",`<b class="kname">${nm}</b>`],["Loại",`${CD_FAM.hm} · ${CD_GR.tuyet}`],["Tính","Một lần"]]),opts:[
+  {n:T.use,fx:{},p:o,x:`tốn: Lá «${nm}» -1 · thành: ${T.win}${T.kem?` · kèm: ${T.kem}`:""} · hỏng: ${T.lose}`,go:go(()=>{cdSpend(S,c,T.why);if(roll(o)){save(c)}else{log(`<span class="r">Lá «${nm}» không cứu được ngươi.</span>`);fail()}})},
+  {n:T.no,fx:{},x:`được: giữ lá «${nm}» cho lần sau · kèm: ${T.lose}`,go:go(()=>fail())}]});try{showModal()}catch(e){}return true}
 /* ---- hooks ---- */
 /* ACTX knows its act (k), so an odds read can find the card */
 (function(){const o=actCtx;actCtx=function(a,t,k,sv,x){const c=o(a,t,k,sv,x);c.k=k;return c}})();
@@ -160,7 +160,7 @@ let CDVETO=null;
 for(const k of ["poison","slowpoison"])if(ACT[k])(function(k){const f=ACT[k].f;const g=function(a,t){const self=this,args=arguments;if(t!==S||a===S||cdHmOpen())return f.apply(self,args);
   const run=veto=>{const V0=CDVETO;CDVETO=veto?{a,hit:0}:null;let r="";try{r=f.apply(self,args)||""}finally{CDVETO=V0}if(r){log(r);try{Q.push({t:"Chén điểm tâm",who:pv(a),h:`<p>${r}</p>`})}catch(e){}}};
   const asked=cdHmAsk(S,"poison",()=>run(true),()=>run(false),{t:"Chén có độc",h:"Cung nữ báo: có kẻ động tay vào chén điểm tâm của ngươi.",use:"Sai người đổi chén",no:"Cứ dùng như thường",
-   win:"chén độc bị đổi, kẻ hạ độc đi vào đường bại của nó",lose:"chén độc có thể vào miệng",why:"đổi chén điểm tâm"});
+   win:"chén độc bị đổi đi",lose:"chén độc có thể vào miệng",why:"đổi chén điểm tâm"});
   return asked?"Có kẻ toan hạ độc ngươi. ":f.apply(self,args)};g.__cd=1;ACT[k].f=g})(k);
 /* HỘ MỆNH «Miễn tử kim bài»: a death sentence. The FREE first-year mercy (j8: BAL.crime[tier].first, S.turn < BAL.eff.j8.mercyTurn, no mercy
    used) comes first and the card stays (RV-E2-8 item 5); otherwise the card is the crisis option: saved = the mercy road (the same BAL.eff.j8 numbers) */
@@ -171,11 +171,11 @@ function cdFreeMercy(P,tier){const CR=(BAL.crime&&BAL.crime[tier])||BAL.crime.th
 (function(){const o=deathSentence;deathSentence=function(p,why,tier){const self=this,args=arguments;let P=p,W=why,TI=tier;if(typeof p==="string"){W=p;TI=why;P=S}
   if(!P||P.alive===false||(P===S&&S.dead)||cdFreeMercy(P,TI))return o.apply(self,args);
   const E=BAL.eff.j8;const asked=cdHmAsk(P,"death",c=>cdMercy(P,W,c),()=>o.apply(self,args),{t:"Tội chết",h:`${String(W)}.`,use:"Dâng Miễn tử kim bài xin tha",no:"Cam chịu tội",
-   win:`được tha chết: giáng một bậc, cấm túc ${E.mercyConfine} tháng`,lose:"chịu tội như phán",why:"tha tội chết"});
+   win:"được tha mạng",kem:`giáng một bậc, cấm túc ${E.mercyConfine} tháng`,lose:"chịu tội như phán",why:"tha tội chết"});
   if(!asked)return o.apply(self,args)}})();
 /* HỘ MỆNH on the food-gift road (jpoison pgin): «Nhận ngay» missed and the dish was poisoned → jpoison calls cdPgHit before the poison works */
 function cdPgHit(f,hit,found){return cdHmAsk(S,"poison",()=>found("Có người đổi chén kịp lúc"),hit,{t:"Chén có độc",h:`Món của ${f.name} đã đến miệng, vị lạ lắm.`,use:"Sai người đổi chén",no:"Cứ dùng",
- win:"không dùng phải độc, ngươi nắm chứng cứ của người tặng",lose:"ngươi dùng phải độc, độc nặng thì mất mạng",why:"đổi món có độc"})}
+ win:"chén độc bị đổi đi, ngươi nắm chứng cứ của người tặng",lose:"ngươi dùng phải độc, độc nặng thì mất mạng",why:"đổi món có độc"})}
 /* NPC ROADS (jnroad nrPlay): LIVE's NPC pressure on her runs as road chapters, not ACT keys. A chapter against a holder (her, or an NPC: law 1)
    is a scheme: the holder's strongest real THỦ / ÂN TÌNH card that guards one of BAL.cd.road lowers the chapter's odds by its bậc (the same odA
    path), is spent, and the chapter line names it. The rival is the one the road already set (v.nr.c) — read only (RV-E2-8 item 11: the old
@@ -189,7 +189,7 @@ if(typeof nrPlay==="function")(function(){const o=nrPlay;nrPlay=function(v){let 
    if(on&&r){cdSpend(riv,c,"đỡ một hồi mưu");const ln=` Lá «${cdName(c)}» của ${riv===S?"ngươi":riv.name}: mưu của ${v.name} khó thành hơn ${BAL.cd.band[CDC[c.id].g]} bậc.`;if(typeof r==="object")r.me=(r.me||"")+ln}}return r}})();
 /* LAW 3 «before» (RV-E2-8 item 6): every act face that prints the act's own line (ACT[k].x: rival plaques, act lists, the j15 / j6 / j9 cards)
    names the card her roll will use, as a kit Tốn value: «Lá “…” (Một lần)» is gone after the tap, «(Thường trực)» is used for this season */
-function cdFace(k){try{if(!S||S.dead||!S.cd)return"";const c=cdPick(S,k,false);if(!c)return"";return `tốn: Lá «${cdName(c)}» (${CDC[c.id].once?"Một lần":"Thường trực, dùng hết mùa này"})`}catch(e){return""}}
+function cdFace(k){try{if(!S||S.dead||!S.cd)return"";const c=cdPick(S,k,false);if(!c)return"";return CDC[c.id].once?`tốn: Lá «${cdName(c)}» -1`:`kèm: Lá «${cdName(c)}» dùng hết mùa này`}catch(e){return""}}
 for(const k in ACT)(function(k){const A2=ACT[k];if(!A2||typeof A2!=="object")return;const d=Object.getOwnPropertyDescriptor(A2,"x");if(d&&(d.set||d.configurable===false))return;
  let g=d&&d.get?d.get:null,v=d?d.value:undefined;/* a later plain write (ACT[k].x = "…") replaces the base text, as before */
  Object.defineProperty(A2,"x",{configurable:true,enumerable:true,get(){const b=g?g.call(A2):v;const c=cdFace(k);return c?(b?b+" · "+c:c):b},set(n){g=null;v=n}})})(k);

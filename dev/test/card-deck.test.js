@@ -43,8 +43,8 @@ const t1=cdTok(S,"c_tai",{n:"test"});t1.at="hand";
   /* season end: used Thường trực back to the Kho bài, new hand drawn */
   S.turn=BAL.cd.season*5-1;Q.length=0;monthTick();ok(!d.kho.some(t=>t.at==="used"),"season: used cards back");ok(cdHand(S).length===Math.min(BAL.cd.draw,d.kho.filter(t=>t.c).length),"season: new hand");
   /* LAW 3 before (item 6): the act face names the card her roll will use */
-  {const tf=cdTok(S,"c_tai",{n:"test"});tf.at="hand";ok(/Lá «Tai mắt trong cung nàng» \(Thường trực/.test(ACT.frame.x),"act face (ACT.frame.x) names the card: "+String(ACT.frame.x).slice(-70));
-   const tg=cdTok(S,"c_gie",{n:"test"});tg.at="hand";ok(/Lá «Lời gièm đúng lúc» \(Một lần\)/.test(ACT.accuse.x),"Một lần card on the accuse face");d.kho.splice(d.kho.indexOf(tf),1);
+  {const tf=cdTok(S,"c_tai",{n:"test"});tf.at="hand";ok(/kèm: Lá «Tai mắt trong cung nàng» dùng hết mùa này/.test(ACT.frame.x),"act face (ACT.frame.x) names the card: "+String(ACT.frame.x).slice(-70));
+   const tg=cdTok(S,"c_gie",{n:"test"});tg.at="hand";ok(/tốn: Lá «Lời gièm đúng lúc» -1/.test(ACT.accuse.x),"Một lần card on the accuse face");d.kho.splice(d.kho.indexOf(tf),1);
    /* item 2: the jaccw road (ACTX=actCtx then ACT.accuse.f directly, no runAct) spends the card */
    const p2=liveRivals(false).find(x=>x!==v&&!sameHouse(S,x)&&rkOf(x)<7)||v;evA(S,p2,accNeed(p2)+5);const X0=ACTX;let ra="";for(let i=0;i<12&&d.kho.includes(tg);i++){S.dead=0;ACTX=actCtx(S,p2,"rumor");try{ra=ACT.rumor.f(S,p2)||""}finally{ACTX=X0}}
    ok(!d.kho.includes(tg),"jaccw road (ACTX=actCtx + ACT[k].f, no runAct): Một lần card spent: "+String(ra).replace(/<[^>]+>/g,"").slice(0,140));
@@ -59,7 +59,7 @@ const t1=cdTok(S,"c_tai",{n:"test"});t1.at="hand";
    ok(!wd.kho.includes(h),"đổi chén spent after her roll read it: "+String(r).replace(/<[^>]+>/g,"").slice(0,160));S.dead=0;S.mercy=1}
   /* HỘ MỆNH on HER: an NPC's poison waits for her answer (item 5: an option in the crisis, not auto-spent) */
   for(const pick of [0,1]){Q.length=0;const h=cdTok(S,"h_chen",{n:"test"});h.at="hand";const suc0=S.suc;const r=ACT.poison.f(w,S);
-   const c=Q[0];ok(c&&c.t==="Chén có độc"&&c.opts&&c.opts.length===2&&c.opts[0].p===cdHmOdds("poison")&&/Một lần/.test(c.opts[0].x),`her crisis card «Chén có độc» with the card option (odds ${c&&c.opts[0].p}) + keep option`);
+   const c=Q[0];ok(c&&c.t==="Chén có độc"&&c.opts&&c.opts.length===2&&c.opts[0].p===cdHmOdds("poison")&&/tốn: Lá «Có người đổi chén» -1/.test(c.opts[0].x),`her crisis card «Chén có độc» with the card option (odds ${c&&c.opts[0].p}) + keep option`);
    ok(d.kho.includes(h)&&S.suc===suc0,"nothing spent / drunk before she answers");
    const mr=Math.random;Math.random=()=>0;try{c.opts[pick].go()}finally{Math.random=mr}
    ok(pick===0?!d.kho.includes(h):d.kho.includes(h),pick===0?"used: card gone":"kept: card still in hand");if(pick===1)d.kho.splice(d.kho.indexOf(h),1);S.dead=0;w.alive=true}
