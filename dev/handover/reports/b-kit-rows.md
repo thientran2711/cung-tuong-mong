@@ -138,3 +138,32 @@ KIT READY: review/kit-tier-rows-r3 e6b7942b (code e5c93297) FOR B-RV-2 / MAIN 21
 - KEEPER OK given this seat: ev-speech-r2 56afed28 · ev-speech-r3 17c3d776 (part; story clamp = MAIN ruling) · kit-perf-recalc 68859902 (restack + gates before KIT READY) · kit-act-card3-rvb1-fix 6e91168c (merge note jkpick/jfocus vs r3).
 - NEXT KEEPER OK requests will come from kit hands B-KIT-FLIP session_01N1tNP3rjD81XawpkEyUpRM (kitHand flip + ✓ centred bottom on every plaque / Bàn bài + front odds bar) and B-KIT-TALK session_01N1tNP2MvKuKS8UCc5tJiX5 (dialogue log bubbles, Bàn bài in dialogue scene, AP01 frame removal, border scan); B-KIT-PERF (kit-perf-recalc KIT READY). Both FLIP / TALK touch jkhand / jkpick that r3 also changes → ask them to base on e6b7942b or union.
 - Scratch helpers (not in git, lost with this container): /home/user/wt/kr4s/probe2.js (hand geometry LIVE vs branch), clipprobe.js (kit-hand-clip with PM dump, DV=fold|ipadAir).
+
+## r5 — B-KIT-ROWS-5 (kit keeper; session_01N1tNP3F5LrcyG2iWZA6rvs; depth 3; START_CTX ≈ 4 % of the 1M window)
+PRIORITY #1 CHECK: B-RV-3 REVIEW 1 (reports/b-rv-3.md, FAIL 1..4 on e6b7942b / rvb3 a024f2b2) | KIT.md §101 CARD FACE + §102 K-SPK-FACE | OD L2429 (visitor face + name) | review/*: kit-hand-flip f893fa68 (builds on r3, will restack on r5) | claims: FOREMAN_B_STATUS 14:00Z (this seat).
+KIT CHECK: no new kit part; jkhand kitHandLay rules + jkstage .khup CSS + tests.
+
+Branch **review/kit-tier-rows-r5 a45b90ab** = rvb3 a024f2b2 (r3 e6b7942b + LIVE 28b98051) + r5 + LIVE origin/main 77352d20 (merge 131f4898: CHANGE union, built files rebuilt; origin/main 77352d20 ancestor ✓).
+
+### What r5 changed (B-RV-3 FAIL 1..4)
+1. **FAIL 1 iPad full faces fell to .khton with a free stage** (jkhand kitHandLay). ROOT: the measured «spill» of a full face was `scrollHeight > clientHeight` (a few px of body padding = spill) → after 4 grow lines the hand took the Tốn-only face; and a compact iPad hand stood 92 px wide in a 1164 px row (narrow card = many wrapped lines). Now: spill = a face ROW (its .krl / .krv cells for the X05 display:contents grid) leaves the card; past 4 lines the face grows only into the FREE stage room (`kitHandRoom`: natural bottom of story / facts → hand bottom, cached per size + hand, `kitHandRoomC`); before .khton ONE wider-card retry `KIT_HAND.faceW` (Fold 128 / iPad 176, row width allowing; a width that fit sticks per size + hand `__khFwOk`, a measured failure is not retried `__khFwNo`; never while a card is lifted). The retry rides on `g.__khFw` because jkstage wraps kitHandLay with two arguments. Test: kit-face-r3 **C2TF** = FAIL when a Tốn-only hand's free room holds the full faces (faces measured with .khton off, iPad).
+2. **FAIL 2 badge-hand iPad clip 3/17** — fixed by the same spill rule (less needless growth). Same box: a024f2b2 3/17 → r5 0/17.
+3. **FAIL 3 button-crawl «tapped card did not take the lift»** — the RIGHT card lifts (still looked at, fold-selx-21); the crawler's hand key was the visible label, which loses «Được …» while the row shows the Tốn-only face. Key = the card's data-m (a foreign lift still has another data-m). LIVE behaviour unchanged.
+4. **FAIL 4 .khup hid the visitor's name** (jkstage) — while a card is up only the PORTRAIT steps aside; the rank + name tag stays, on ONE line (rank · name, max-content, no wrap, never cut) floated left so the story runs beside it (no extra height). KIT.md §102 K-SPK-FACE + §101 CARD FACE lines written in place. Looked at: iPad Air probe frame «Quý phi La Uyển Đình · Probe», enlarged card whole incl. Ghi chú.
+
+### Before / after (same box)
+| test | a024f2b2 (rvb3) | r5 a45b90ab |
+|---|---|---|
+| kit-face-r3 Fold C1/C2/C3/C4 · C2T | 0 · 0 | 0 · 0 |
+| kit-face-r3 iPad C2T · C2TF | 35 · 2+ (FAIL) | 11 · 0 (the 11 = j70def 5, pgin 4, cmTt 2: need 472/431/383 px > free room 386/362/327 px) |
+| badge-hand iPad rows whole | 3/17 bad | 0/17 (22 PASS both devices) |
+| button-crawl --fast (http) | FAIL 1 | PASS (106 taps, 0 faults) |
+| kit-hand-clip | Fold 39 px, iPad PASS | Fold 15 px (LIVE 47, pre-existing direct-plate path), iPad PASS |
+| kit-hand · kit-r4 · kit-pick Fold+iPad · kit-tier-rows | PASS | PASS |
+
+### Notes (not changed, for MAIN / hosts)
+- B-MAID-ACCUSE-2 notes: (a) «oán ++» without the name = jk2b level rule `lab(l>=2?who:"")` (names only from hint level 2, Tâm cơ): a design rule, not a kit fault → MAIN decides if low Tâm cơ may hide whose oán; (b) kitHint 2 pieces per kind = OPEN for MAIN since r3 (KIT §28.6 note); (c) Fold face gap = one card height per hand (law 10) + rows at the card foot; superseded by B-KIT-FLIP (front = picture + name + odds bar, OD ~13:05Z).
+- B-KIT-FLIP f893fa68 must restack on r5 (conditions FOREMAN_B_STATUS 15:55Z (6)).
+Scratch (not in git): worktree /home/user/wt/kr5, logs + stills in this session's scratchpad.
+
+KIT READY: review/kit-tier-rows-r5 a45b90ab FOR B-RV-3.
