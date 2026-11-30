@@ -191,7 +191,16 @@ function empCard(){const E=S.emp;const acts=deckFor(/Hoàng thượng|ngự giá
  const likes=Object.keys(LIKES).map(k=>[LIKEN[k],E.known[k]?E.likes[k]:"chưa rõ",E.known[k]?"t":"n"]).concat(typeof disRow==="function"&&disRow("emp")?[disRow("emp")]:[]);
  return pcard({f:pEmp(),col:"#f0d070",name:empNm(),rank:"Hoàng thượng",rows:[["Niên hiệu",empEra(),"t"]],lines:[tuoi(E.age),`Tâm trạng: <b>${MOODS[E.mood][0]}</b>`,`Ngài sủng ngươi <b>${S.sung}</b> · Ân tình <b>${S.an||0}</b>`],
   note:E.traits.map(t=>`<b>${ETRAITS[t][0]}</b>: ${ETRAITS[t][1]}`).join("<br>"),
-  groups:[["Việc hôm nay",acts.length?acts:[`<p class="kr3note">Hôm nay Hành sự không có việc nào về Hoàng thượng (việc đổi theo buổi và theo quẻ). Gặp ngài: Dư đồ → nơi ngài ngự buổi này; tối: chờ lật thẻ.</p>`]],["Điều ngài thích",likes.concat([`<p class="kr3note">Nói thật lòng với ngài, hoặc hỏi Kính sự phòng, để biết ngài thích gì.</p>`])]].concat(typeof empDayLines==="function"?[["Lịch ngài hôm nay",empDayLines()]]:[]),empty:""})}
+  groups:[["Việc hôm nay",acts.length?acts:[`<p class="kr3note">Hôm nay Hành sự không có việc nào về Hoàng thượng (việc đổi theo buổi và theo quẻ). Gặp ngài: Dư đồ → nơi ngài ngự buổi này; tối: chờ lật thẻ.</p>`]],["Điều ngài thích",likes.concat([`<p class="kr3note">Nói thật lòng với ngài, hoặc hỏi Kính sự phòng, để biết ngài thích gì.</p>`])]],empty:""})}
+/* N17 EMP-DAY: «Lịch ngài hôm nay» — his day in the person panel's «Thói quen» tab (KIT §6.4b / K-PP-HAB: a .khab block of kitRows, like every
+   person's habits; the info-only card keeps no extra group). One row per buổi (empDayRows, jempday.js): where he is · how she knows it. No button. */
+function empDayHTML(){let R=[];try{R=typeof empDayRows==="function"?empDayRows():[]}catch(e){}if(!R.length)return"";
+ return `<div class="kpsec khab khabemp"><h4 class="kpst">Lịch ngài hôm nay</h4>`+kitRows(R.map(r=>[r.nm.replace(/^Buổi\s+/,"").replace(/^./,c=>c.toUpperCase()),
+   [r.txt||"chưa rõ",`<span class="ef n">${r.how}</span>`],"t"]))+`<div class="kpnote">Nơi ngài ngự bây giờ ai cũng biết; buổi sau chỉ tai mắt mới dò ra.</div></div>`}
+window.empDayHTML=empDayHTML;
+(function(){if(typeof kitPcFix!=="function")return;const k0=kitPcFix;kitPcFix=function(pc){const r=k0.apply(this,arguments);try{if(!pc||pc.querySelector(".khabemp")||!S||!S.emp)return r;
+  const nm=((pc.querySelector(".pcname")||{}).textContent||"").trim();if(nm!==String(empNm()).replace(/<[^>]*>/g,"").trim())return r;const h=empDayHTML();if(!h)return r;
+  const f=kitFactsCol(pc);if(!f)return r;const tb=f.classList.contains("pcr")?f.querySelector(":scope > .pctabs, :scope > .pcb"):null;if(tb)tb.insertAdjacentHTML("beforebegin",h);else f.insertAdjacentHTML("beforeend",h)}catch(e){}return r}})();
 window.courtTabHTML=function(){const L=[{p:{kind:"emp",name:"Hoàng thượng"},f:pEmp(),name:"Hoàng thượng",mk:empCard}];if(!S.thDead)L.push({p:{kind:"th",name:"Thái hậu"},f:pTH(),name:"Thái hậu",mk:thCard});
  return `<div class="pgwrap">`+pager("court",L.map(x=>({p:x.p,f:x.f,name:x.name})),i=>L[i].mk())+`</div>`};
 

@@ -3,7 +3,7 @@
    (jagday agDaySlot("emp", b), with the agent deeds emp:tea / emp:visit at a consort's palace). This module:
    (1) lays the morning-court khắc (BAL.led.court) back on the OUTER plan, so the agent day's one-place-per-buổi row keeps the court
        (jagday now takes his buổi's main place, not the court row: before, his whole morning was always Cần Chính điện);
-   (2) empDayLines(): «Lịch ngài hôm nay» on his info card (Hậu cung › Chí tôn, info only, no button) — one kr3note line per buổi:
+   (2) empDayRows(): «Lịch ngài hôm nay» = a kit .khab block in his person panel's «Thói quen» tab (jhc.js empDayHTML; the info-only card hides groups, KIT §6.4b) — one kitRows row per buổi:
        place · việc · how she knows it: lệ (court sáng, tối lật thẻ) · bây giờ (where he is now, public as before) · tai mắt báo
        (oSee(S) × BAL.empSched.eye, one hashed roll per buổi of the day, kept once known) · else «chưa rõ» (never names a place);
    (3) empMovesAt(k): which Emperor moves do not fit his place (BAL.empSched.at) — data for the HT pop-up path (seat N2), not wired here.
@@ -29,7 +29,8 @@ function empDaySlot(b){const cur=S.buoi||0;
  try{if(typeof agDaySlot==="function"){const s=agDaySlot("emp",b);if(s&&s.pl)return{pl:s.pl,a:s.a,why:s.why}}}catch(e){}return null}
 function empDayWhat(s){if(!s)return"";let a="";try{a=(typeof ACT95==="object"&&ACT95[s.a])||""}catch(e){}if(!a&&s.why&&!/^ngươi/.test(s.why))a=s.why;
  let n=s.pl;try{n=s.pl===J95OUT_?"ngoài cung":placeName(s.pl)}catch(e){}return a?`${n}, ${a}`:n}
-function empDayLines(){const L=[];try{
+/* one row per buổi: {nm, txt, how, now} — txt "" = chưa rõ (never a place) */
+function empDayRows(){const L=[];try{
   const nB=typeof j95nB==="function"?j95nB():3,cur=S.buoi||0,last=nB-1,Z=empKnZ();const E=BAL.empSched||{};
   let away=null;try{away=typeof worldWin==="function"&&worldWin("away")}catch(e){}
   const pEye=Math.round((typeof oSee==="function"?oSee(S):0)*(E.eye||0));
@@ -40,8 +41,8 @@ function empDayLines(){const L=[];try{
    else if(b>cur&&b<last&&empDayHash(`${Z.d}|${cur}|${b}|${S.name||""}`)<pEye){const s2=s||empDayAhead(b);if(s2){txt=empDayWhat(s2);how="tai mắt báo";Z.m[b]=txt}}
    if(!txt&&b===0&&(BAL.led&&BAL.led.court)){txt=`${placeName("thu")}, thượng triều`;how="lệ triều"}
    if(!txt&&b===last){txt="chờ lật thẻ ở Kính sự phòng";how="lệ hằng đêm"}
-   L.push(`<p class="kr3note"><b>${nm}</b>${b===cur?" (bây giờ)":""}: ${txt||"chưa rõ"}${txt&&how&&how!=="bây giờ"?` — <i>${how}</i>`:""}</p>`)}
- }catch(e){J95.errs.push("empday:lines "+e)}
+   L.push({nm,txt,how:txt?how:"chưa có tin",now:b===cur})}
+ }catch(e){J95.errs.push("empday:rows "+e)}
  return L}
 /* plan §3.2: which Emperor moves do not fit where he is → {doorKey: reason} (empty = every move fits) */
 function empMovesAt(k){const A=(BAL.empSched&&BAL.empSched.at)||{};return Object.assign({},A[k]||{})}

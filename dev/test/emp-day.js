@@ -42,20 +42,28 @@ const boot=async(p)=>{await p.goto(URL,{waitUntil:'domcontentloaded'});await p.w
  ok(A.outer.slice(0,A.C).every(x=>x==="thu:court"),'a court khắc kept on the outer plan (agent day '+(A.agOn?'on':'off')+')',A.outer);
  ok(!A.agOn||(!A.slot0.err&&!A.slot0["thu:court"]),'a agent day: his morning slot = his main place, not the court row',A.slot0);
  /* c: card lines */
- const C=await p.evaluate(()=>{const out={};const grp=h=>{const i=h.indexOf("Lịch ngài hôm nay");if(i<0)return null;const seg=h.slice(i);return (seg.match(/<p class="kr3note"><b>Buổi[^]*?<\/p>/g)||[])};
-  const nB=j95nB();out.nB=nB;const tab=grp(courtTabHTML()),mod=grp(empCardHTML());out.tab=tab;out.mod=mod&&mod.length;
+ const C=await p.evaluate(()=>{const out={};const grp=()=>empDayRows().map(r=>`${r.nm}: ${r.txt||"chưa rõ"} — ${r.how}`);
+  const nB=j95nB();out.nB=nB;const tab=grp();out.tab=tab;out.html=(typeof empDayHTML==="function"?empDayHTML():"").split('class="kr"').length-1;
   const names=[...new Set(Object.keys(BAL.empSched.w).concat(liveRivals(true).map(v=>palaceOf(v))).map(k=>{try{return placeName(k)}catch(e){return k}}))];
-  out.unkBad=(tab||[]).filter(l=>/chưa rõ/.test(l)&&names.some(n=>n&&l.includes(n))).length;
-  const cur=S.buoi||0;out.nowOK=!!(tab&&tab[cur]&&tab[cur].includes(placeName(S.where.emp)));
-  const again=grp(courtTabHTML());out.stable=JSON.stringify(again)===JSON.stringify(tab);
-  /* tai mắt: max eyes → every middle buổi of the drawn day is known, and true to the day */
-  const e0=BAL.empSched.eye;BAL.empSched.eye=100;S.empKn=null;const L=grp(courtTabHTML());BAL.empSched.eye=e0;let eyeBad=0,eyeN=0;
+  out.unkBad=empDayRows().filter(r=>!r.txt&&names.some(n=>n&&(r.how||"").includes(n))).length;
+  const cur=S.buoi||0;out.nowOK=!!(tab[cur]&&tab[cur].includes(placeName(S.where.emp)));
+  const again=grp();out.stable=JSON.stringify(again)===JSON.stringify(tab);
+  /* tai mắt: max eyes → every middle buổi of the day is known, and true to his drawn slot */
+  const e0=BAL.empSched.eye;BAL.empSched.eye=100;S.empKn=null;const L=grp();BAL.empSched.eye=e0;let eyeBad=0,eyeN=0;
   for(let i=cur+1;i<nB-1;i++){const s=empDaySlot(i);if(!s){eyeBad++;continue}eyeN++;if(!(L[i].includes(placeName(s.pl))&&/tai mắt báo/.test(L[i])))eyeBad++}out.eye=[eyeN,eyeBad];
-  /* a told slot is kept at its buổi (the per-buổi re-pick skips it) */const D=agDz();const t1=D.P.emp&&D.P.emp[1];if(t1){const pl=t1.pl;S.buoi=1;agReplanB();out.kept=[pl,D.P.emp[1].pl,!!D.P.emp[1].told];S.buoi=cur}
-  BAL.empSched.eye=0;S.empKn=null;const L0=grp(courtTabHTML());BAL.empSched.eye=e0;out.eye0=L0.slice(cur+1,nB-1).filter(l=>/tai mắt/.test(l)).length;
-  /* old save */delete S.empKn;try{empDayLines();out.old=true}catch(e){out.old=String(e)}
+  const D=agDz();const t1=D.P.emp&&D.P.emp[1];if(t1&&cur<1){const pl=t1.pl;S.buoi=1;agReplanB();out.kept=[pl,D.P.emp[1].pl,!!D.P.emp[1].told];S.buoi=cur}
+  BAL.empSched.eye=0;S.empKn=null;const L0=grp();BAL.empSched.eye=e0;out.eye0=L0.slice(cur+1,nB-1).filter(l=>/tai mắt/.test(l)).length;
+  delete S.empKn;try{empDayRows();out.old=true}catch(e){out.old=String(e)}
   return out});
- ok(C.tab&&C.tab.length===C.nB&&C.mod===C.nB,'c one line per buổi on both cards',[C.tab&&C.tab.length,C.mod,C.nB]);
+ /* both Emperor cards: the block sits in the «Thói quen» tab of the person panel */
+ const dom=async(open)=>{await p.evaluate(o=>{Q.length=0;try{closeModal()}catch(e){}if(o==="modal")showEmp();else{tab="court";render()}},open);await p.waitForTimeout(900);return p.evaluate(o=>{
+   const pcs=[...document.querySelectorAll(o==="modal"?"#modal .pc":"#panel .pc")].filter(pc=>pc.querySelector(".khabemp"));const pc=pcs[pcs.length-1];if(!pc)return{n:0};const k=pc.querySelector(".khabemp");
+   const btn=pc.querySelector('.kppt>.pct[data-kppv="hab"]');const tabs=pc.querySelectorAll('.kppt>.pct').length;
+   /* kit person panel (Chí tôn tab): in the «Thói quen» view; a card without kit tabs (the modal): in its facts column */const inHab=tabs?!!(k.closest(".kppv")&&btn&&!btn.hidden&&[...pc.querySelectorAll(".kppv")].indexOf(k.closest(".kppv"))===[...pc.querySelectorAll(".kppt>.pct")].indexOf(btn)):!!k.closest(".pcr");
+   const r={n:k.querySelectorAll(".kr").length,tabs,inHab,par:k.parentNode&&k.parentNode.className,btnHidden:btn?btn.hidden:null,buttons:k.querySelectorAll("button").length};try{if(o==="modal")closeModal()}catch(e){}Q.length=0;return r},open)};
+ const DM=await dom("modal"),DT=await dom("tab");
+ for(const [nm,d] of [["modal",DM],["Chí tôn tab",DT]])ok(d.n===C.nB&&d.inHab&&(!d.tabs||d.btnHidden===false)&&d.buttons===0,`c ${nm}: «Lịch ngài hôm nay» block in the «Thói quen» tab, one row per buổi, no button`,d);
+ ok(C.tab.length===C.nB&&C.html===C.nB,'c one kitRows row per buổi',[C.tab.length,C.html,C.nB]);
  ok(C.nowOK,'c «bây giờ» line names his real place',C.tab);
  ok(C.unkBad===0,'c «chưa rõ» never names a place');
  ok(C.stable,'c lines do not flicker between renders');
@@ -78,8 +86,12 @@ const boot=async(p)=>{await p.goto(URL,{waitUntil:'domcontentloaded'});await p.w
  /* f: shots */
  if(OUT){require('fs').mkdirSync(OUT,{recursive:true});for(const [w,h,nm] of [[755,1000,'fold'],[1180,820,'ipad']]){await p.setViewportSize({width:w,height:h});
    await p.addStyleTag({content:'#kboot,#kbootw,#kload,#klife,.kmov{display:none!important}'});await p.evaluate(()=>{document.querySelectorAll('#kboot,#klife,.kroul,.kmov').forEach(e=>e.remove());Q.length=0;showEmp()});await p.waitForTimeout(600);
-   const tb=p.locator('text=Lịch ngài hôm nay').first();const tbn=await tb.count();ok(tbn>0,`f ${nm} «Lịch ngài hôm nay» tab shown`);if(tbn){await tb.click();await p.waitForTimeout(400)}
-   const vis=await p.evaluate(()=>[...document.querySelectorAll('.kr3note')].filter(e=>e.offsetParent&&/^Buổi/.test(e.textContent)).length);ok(vis>=3,`f ${nm} the buổi lines are visible`,vis);
-   await p.screenshot({path:`${OUT}/empday-${nm}.png`});const ov=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);ok(!ov,`f ${nm} no horizontal overflow`)}}
+   const tb=p.locator('#modal .pct[data-kppv="hab"]').first();const tbn=await tb.count();if(tbn){await tb.click();await p.waitForTimeout(400)}
+   const vis=await p.evaluate(()=>Math.max(0,...[...document.querySelectorAll('#modal .khabemp')].map(k=>[...k.querySelectorAll('.krl')].filter(e=>e.getBoundingClientRect().height>0).length)));ok(vis===4||vis===3,`f ${nm} the buổi lines are visible`,vis);
+   await p.screenshot({path:`${OUT}/empday-${nm}.png`});const ov=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);ok(!ov,`f ${nm} no horizontal overflow`);
+   /* Hậu cung › Chí tôn (kit person panel): «Thói quen» tab open */
+   await p.evaluate(()=>{Q.length=0;try{showModal()}catch(e){}const m=document.getElementById("modal");if(m)m.hidden=true;tab="court";render()});await p.waitForTimeout(900);const hb=p.locator('#panel .pct[data-kppv="hab"]').first();const hn=await hb.count();ok(hn>0,`f ${nm} Chí tôn «Thói quen» tab shown`);if(hn){await hb.click();await p.waitForTimeout(500)}
+   const v2=await p.evaluate(()=>Math.max(0,...[...document.querySelectorAll('#panel .khabemp')].map(k=>[...k.querySelectorAll('.krl')].filter(e=>e.getBoundingClientRect().height>0).length)));ok(v2===4||v2===3,`f ${nm} Chí tôn tab: buổi rows visible`,v2);
+   await p.screenshot({path:`${OUT}/empday-tab-${nm}.png`})}}
  ok(errs.length===0,'0 page errors',errs.slice(0,3));
  await b.close();const f=res.filter(x=>!x).length;console.log(`${res.length-f}/${res.length} ok`);process.exit(f?1:0)})();
