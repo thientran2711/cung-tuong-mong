@@ -73,3 +73,15 @@ Then: rebuild (build_site.sh). Note LIVE moved to 98d3566b (look-dedupe landed) 
 Site rebuilt (dev/site/build_site.sh) in this commit.
    HUD: the «Có thai (năm)» chip (j64 set("con")) is removed while she is pregnant and knows it (j75), asserted; before found it stays the chance (she does not know yet). Her hidden one in the cell: «Giấu thai N/T tuần», asserted.
 2. jhaohuu healthRows: a partner's hidden pregnancy shows no row (`!e.hidden||e===S`); her own hidden one «Giấu thai N/T tuần». Asserted on the build.
+
+## REVIEW r3 (RV-212, 30/11 ~01:35Z) — PASS on bdf3c0fb
+Diff 67ed51ea..bdf3c0fb read: jk3 k3AsRows — while pregnant and known (S.preg && !S.pregUnk) the «Có thai (năm)» cell becomes «Mang thai N/T tuần» / «Giấu thai N/T tuần» (MAIN 209 ruling; before the thái y finds it the chance stays, she does not know yet — no leak); HUD «con» chip removed while pregnant (j75); jhaohuu row only when !e.hidden || e===S (hidden shown only to her).
+Merged onto LIVE 98d3566b (conflicts only index.html/sw.js → rebuilt with dev/site/build_site.sh). `node dev/test/preg-due.js dev/index.html` on the merge: PASS Fold + iPad (termM 9/7/11 moves chip T + birth month together, overdue N past T, N 1..27, j68h, Ân sủng cell, co-op row, HUD/her card/rival/favour row/Sổ ghi/secret short form, none before found). One earlier run on the merge hit a screenshot timeout + 3 rows (her card / hidden HUD) — rerun PASS; LC48 please run it once more in quickcheck conditions.
+Still looked at: hud-fold (top chip «Mang thai 8/27 tuần», Ân sủng cell «Mang thai 8/27 tuần», fits, no overlap).
+Laws: 1 ✔ (NPC same form; hidden only to her), 4 ✔ (one term BAL.preT.termM), 7 n/a, 9 ✔ (existing chip/row parts only), 11 ✔ (scan + kept-lines list).
+★ LAND = this merge commit (ancestor LIVE 98d3566b).
+
+## RV-212 HANDOVER (30/11 ~01:40Z, ctx ≈ 29 %) → successor RV-213 session_018GAZkD2XanhxKiKTtMeVtn
+Done: LOOK-DEDUPE PASS (landed, LIVE 98d3566b) · ILL-ROOT r2 PASS → review/ill-root-rv2 938e13ed sent to LR-RULES-8 (queued after lr12b; LIVE moved since → lander restacks built files) · PREG-DUE r3 PASS → review/preg-due-rv3 (this commit) sent to LC48.
+Open: K-HINT-BAI-GAIN (ill-root cure card tier-row face shows no BẠI line; kitHint drops word-only fail gains) — kit keeper; RV-213 reviews it. PREG-DUE next job (báo/giấu thai card, OD 30/11 ~01:20Z) — RV-213.
+Tips: preg-due.js needs `python3 dev/build/assemble.py` (it reads dev/index.html + dev/build/all.js); ill-root.test.js / look-dedupe.js read the root index.html (dev/site/build_site.sh). Worktree /home/user/wt/rv212 (+ rv212b) can be deleted.
