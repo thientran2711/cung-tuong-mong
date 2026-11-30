@@ -3,7 +3,7 @@
 PRIORITY #1 CHECK: OD 9 (brief) | ledger 0 | claims 6 | main jdoor.js:24-33 (talk/gh/play/hau/pho doors), jone.js:23-30 (ONE modes), jamove.js:39-45 (emp hau/pho/dl tiers) | review/* 0 | reuse btn-count-3011.md + act-audit LIB
 KIT CHECK: reuses pbtn / kaRows option rows / oddsChip (kitOdds) / tier word on the button (KIT §53.d, DOOR-ONETAP) — no new part planned
 START_CTX: ~3 % of 1M (get_session reads 0; own estimate). Roll at 28 %, ceiling 60 %.
-Base: LIVE origin/main 98d3566b. Branch review/talk-merge.
+Base: LIVE origin/main 98d3566b. Branch review/talk-merge. Reviewer: RV-214 session_018GAZk8YDdPPrgXEUxHZZ1P (MAIN 210, 01:52Z).
 
 ## STEP 1 — table before → after (sent to MAIN 210, waiting for OK before code)
 
