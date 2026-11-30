@@ -200,7 +200,7 @@ function kstgOff(dl){try{dl.classList.remove("kstage","kstalk","kspick","ktalk-a
    - after the last line her answers drop as THẺ GỖ TREO (kitPick §98) beside HER, low (waist → feet), at most 3 per page (tabs «Đáp · 1/2/3»);
      tap = lift + line, green ✓ = choose (the frame's own card is chosen: same chooseM path), ✕ = put back.
    The hand cards stay in the DOM (hidden) as the data + choose path; nothing else changes. */
-function kstgTalkWants(dl,g){try{const m=typeof Q!=="undefined"&&Q[0];if(m&&m.talk===0)return false;if(m&&(m.talk===1||KIT_STAGE.talkIds.includes(m.pid)))return true;
+function kstgTalkWants(dl,g){try{const m=typeof Q!=="undefined"&&Q[0];if(m&&(m.talk===0||m.evTalk===1))return false;/* §95.7: its dialogue was already played in the scene (kitTalk.play) — never a second talk on the card */if(m&&(m.talk===1||KIT_STAGE.talkIds.includes(m.pid)))return true;
  return false/* only the events MAIN marked (KIT_STAGE.talkIds / Q item talk:1): a card frame with no odds word (certain outcomes, KIT_ODDS_SURE off) stays a hand (KK34) */}catch(e){return false}}
 function kstgTalkOn(dl,g){try{if(!dl.classList.contains("kstage"))return false;const pk=kstgPickWants(),on=pk||kstgTalkWants(dl,g);dl.classList.toggle("kstalk",on);dl.classList.toggle("kspick",pk&&on);if(!on||pk){if(dl.__kstK){try{dl.__kstK.destroy()}catch(e){}dl.__kstK=null}}if(!on){if(dl.__kstT){try{dl.__kstT.P&&dl.__kstT.P.destroy()}catch(e){}dl.__kstT=null}return false}
  /* the talk state lives on the Q item (a re-render of the frame makes a new .dlg: the line she reached and the open plaques stay) */
