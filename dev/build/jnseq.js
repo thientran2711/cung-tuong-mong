@@ -26,11 +26,14 @@
  const kd0=khDeed;/* the deed itself is written at once (the evidence record reads it, j78proof); only its LINES wait */
  function fold(fn){const L0=log;const G=[];log=function(h){const m=/^<b>Ngươi có thêm chứng cứ về (.+?)<\/b>: ([\s\S]*?)\.?$/.exec(String(h));if(m){const g=G.find(x=>x.w===m[1]);if(g){for(const it of m[2].split("; "))if(!g.it.includes(it))g.it.push(it);return}G.push({w:m[1],it:m[2].split("; ")});return}return L0.apply(this,arguments)};
   try{fn()}catch(e){console.error("nseq fold",e)}finally{log=L0;for(const g of G)L0(`<b>Ngươi có thêm chứng cứ về ${g.w}</b>: ${g.it.join("; ")}.`)}}
- const EV=/^<b>Ngươi có thêm chứng cứ về /,B=[];/* the evidence lines written inside the birth (jkh khLech evA) wait too */
+ const B=[];/* EVERY line written inside the birth waits for the birth line (one family, audit rows 5 + 6): the evidence lines (jkh khLech evA → evdSync)
+    AND the birth's own side lines (bestow «Một vị Tần được Hoàng thượng ban …» named the new rank before «… được tấn phong Tần»: rank before its edict) */
  /* the birth text is RETURNED (pregMonthP → monthTick → the caller logs it), while jkh's pregMonthP wrapper calls khLech (evA → evdSync → log) before returning */
- for(const nm of ["pregMonthP","birthP"]){const b0=window[nm];if(typeof b0!=="function")continue;window[nm]=function(){if(BIRTH)return b0.apply(this,arguments);BIRTH++;const L0=log;log=function(h){if(EV.test(String(h))){B.push(h);return}return L0.apply(this,arguments)};let r;
+ for(const nm of ["pregMonthP","birthP"]){const b0=window[nm];if(typeof b0!=="function")continue;window[nm]=function(){if(BIRTH)return b0.apply(this,arguments);BIRTH++;const L0=log;log=function(h){B.push(h)};let r;
   try{r=b0.apply(this,arguments)}finally{log=L0;BIRTH--}
-  if(W.length||B.length){const L=W.splice(0),E=B.splice(0);Promise.resolve().then(()=>{try{fold(()=>{for(const h of E)log(h);for(const p of L)kd0(p)})}catch(e){console.error("nseq deed",e)}})}return r}}
+  if(W.length||B.length){const L=W.splice(0),E=B.splice(0);const st=`<span class="ld">T${S.month}/${S.year} ${TUAN[S.tuan]}</span>`;
+   Promise.resolve().then(()=>{const L1=log;/* written after the birth line, stamped with the birth's date */log=function(h){const r=L1.apply(this,arguments);try{const x=S.logs[0];if(typeof x==="string"&&x.startsWith('<span class="ld">')&&!x.startsWith(st))S.logs[0]=st+x.slice(x.indexOf("</span>")+7)}catch(e){}return r};
+    try{fold(()=>{for(const h of E)log(h);for(const p of L)kd0(p)})}catch(e){console.error("nseq deed",e)}finally{log=L1}})}return r}}
  window.NSEQ_FOLD=fold})();
 /* (5) RANK ONLY FROM THE EDICT (audit row 5: during the selection days the tú nữ greet her «Thường tại tiểu chủ», the «Chờ chiếu» cards name the kept girls
    «Quý nhân …» / «Tú nữ Đáp ứng …» — the rank preset in S.rank / v.rank before «Tin sắc phong»): until her entry edict (kmPre) she — and every girl kept in

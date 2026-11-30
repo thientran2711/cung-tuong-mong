@@ -33,12 +33,16 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000']=process.ar
   {const v=liveRivals(true).find(x=>!x.queen);const z0=S.selx2;S.selx2={done:0,keptV:[v]};v.rank=2;const a=[kitTitleOf(v),rkName(v)];S.selx2.done=1;const b2=[kitTitleOf(v),rkName(v)];S.selx2=z0;
    ok(a[0]==="Tú nữ"&&a[1]==="Tú nữ"&&b2[1]!=="Tú nữ",`#5 kept girl before edict ${JSON.stringify(a)} · after ${JSON.stringify(b2)}`)}
   /* #6 an NPC birth with a lệch-ngày deed: the evidence after the birth line, one line */
-  {let res=null;for(const v of liveRivals(true).filter(x=>!x.queen&&!x.out&&x.alive!==false).slice(0,8)){v.preg=8;v.fake=0;v.khInd=1;v.pregMismatch=0;v.khOd=0;v.kids=v.kids||[];const n0=(S.logs||[]).length;
+  {let res=null;for(const v of liveRivals(true).filter(x=>!x.queen&&!x.out&&x.alive!==false).slice(0,8)){v.preg=8;v.fake=0;v.khInd=1;v.pregMismatch=0;v.khOd=0;v.kids=v.kids||[];const n0=(S.logs||[]).length;const rk0=RANKS[v.rank]&&RANKS[v.rank].n,vn=v.name;
     /* a drug birth at 9 months with the book on time (khRecOff 0) = «sinh non, lệch ngày» for sure */const ro=window.khRecOff;if(typeof ro==="function")window.khRecOff=()=>0;
     let pm="";Math.random=()=>0.5;try{pm=pregMonthP(v)}finally{Math.random=r0;if(ro)window.khRecOff=ro}if(pm)log(pm);for(let i=0;i<4;i++)await Promise.resolve();
     const L=(S.logs||[]).slice(0,(S.logs||[]).length-n0).map(T).reverse();const iB=L.findIndex(x=>/sinh hạ|lâm bồn|hạ sinh/.test(x)),iE=L.map((x,i)=>/có thêm chứng cứ về/.test(x)&&/lệch ngày/.test(x)?i:-1).filter(i=>i>=0);
-    if(iE.length||!res)res={iB,iE,L};if(iE.length)break}
-   const {iB,iE,L}=res;ok(iB>=0&&iE.length===1&&iE.every(i=>i>iB)&&L.filter(x=>/lệch ngày trong sổ Kính sự phòng/.test(x)&&/có thêm chứng cứ/.test(x)).length===1,`#6 NPC birth: birth line at ${iB}, lệch-ngày evidence lines at ${JSON.stringify(iE)} (want ONE, after) · «${iE.map(i=>L[i]).join(" ¦ ").slice(0,300)}»`)}
+    if(iE.length||!res)res={iB,iE,L,rk0,vn};if(iE.length)break}
+   window.__nf6=res;const {iB,iE,L}=res;ok(iB>=0&&iE.length===1&&iE.every(i=>i>iB)&&L.filter(x=>/lệch ngày trong sổ Kính sự phòng/.test(x)&&/có thêm chứng cứ/.test(x)).length===1,`#6 NPC birth: birth line at ${iB}, lệch-ngày evidence lines at ${JSON.stringify(iE)} (want ONE, after) · «${iE.map(i=>L[i]).join(" ¦ ").slice(0,300)}»`)}
+  /* #5 NPC side (iA 1/10 «Phi Viên Vân Khanh» before her promotion): every line of the birth comes AFTER the birth line (gifts named «Một vị Tần» before «… được tấn phong Tần»); the rank the evidence line names is her rank before the birth,
+     or one a line BEFORE it announced («tấn phong <rank>») — never a rank written but not yet told */
+  {const {iB,iE,L,rk0,vn}=window.__nf6;const e=iE.length?L[iE[0]]:"";const NM=RANKS.map(r=>r.n).sort((a,b)=>b.length-a.length);const hd=(e.match(/có thêm chứng cứ về (?:một vị )?([^:]*)/)||[])[1]||"";const nm=NM.find(n=>hd.startsWith(n))||"";
+   const told=!nm||nm===rk0||L.slice(0,iE[0]).some(x=>x.includes("tấn phong "+nm));ok(!!e&&!!nm&&told&&iB===0,`#5 NPC birth promotion: birth line first (at ${iB}, want 0) · evidence names «${nm}» (before birth «${rk0}»; told earlier: ${told}) · «${L.slice(0,(iE[0]||0)+1).join(" ¦ ").slice(0,400)}»`)}
   /* #10 one promotion rule */
   {const t=typeof pbRuleTxt==="function"?pbRuleTxt():"";const k0=S.kc;S.kc=Object.assign({},k0||{},{inPal:0});const n0=(S.logs||[]).length;try{pbNotice()}catch(e){}const pre=(S.logs||[]).length-n0;S.kc=k0;
    Q.length=0;S.rank=2;S.out=0;try{tsPromoPanel(true)}catch(e){}const card=Q.find(m=>m&&m.tsk==="promo");const ex=typeof exOn==="function"&&exOn();
