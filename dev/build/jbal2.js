@@ -2557,16 +2557,21 @@ BAL.pun={coldMinDays:3,gapDays:1,fallSung:15,evShow:4,oneBelow:1/* PUNISH-TIER r
    the former 9th «Bày mưu hại người» (a plot begun / caught in the act / an old scheme) is folded into «Ức hiếp quấy phá» (same 2 pieces, same cấm túc).
    deed map completed by D4 #3 from dup-report §4.1: rash → hd, xa xỉ → vp, laydo/laydol/tat/phatquy/nuoc/tea/ink/mlbeat → uh, maid-line frame → vo,
    maid-line poison → mh, ls (sổ Kính sự phòng lệch ngày) → tt like pm; pushp (đẩy xuống hồ, can drown) → mh like pond; phonghoa (arson: a palace fire endangers lives) → mh (OD 27/11 ~00:09Z, split-merge P3). */
+/* D-EVID-DOOR — 3 POOLS (owner OD L2934, «Ok» 30/11 06:21Z, canon overwrite of the 8-charge store): evidence is kept in THREE pools per person, one per tier
+   (Nhẹ · Vừa · Nặng); every deed maps to ONE kind (K, the player-visible name of what was done) and every kind to ONE pool (K[k].p). Pieces of the same pool
+   add up whatever the kind («xa xỉ» + «đánh cung nữ» are both Nhẹ). C = the pools (the store key = the pool id; chC(kind) reads the kind's pool).
+   need per pool: BAL.charge.tier (Nhẹ 3 · Vừa 4 · Nặng 5 · Tử tội 6) + rkPlus; witnesses BAL.charge.wit.need (0 · 1 · 2 · 3) + rkPlus (both counts).
+   Tử tội = a Nặng deed that really took a life (chTier: a mưu hại whose victim died) + the khi quân deeds tuDeed. Extra pieces raise the odds only (accW).
+   K[k]: n = kind name (shown on each evidence row with its tier word), p = pool, lite (Nhẹ only) = bong phạt bổng / cam cấm túc, pk / wk = piece / witness words.
+   PREG-ROADS «kq Khi quân giấu thai» = Vừa (K.kq, here so that branch only adds deeds). */
 BAL.charge={C:{
- vp:{n:"Vượt phẩm xa xỉ",tier:"nhe",lite:"bong",band:6,pk:["món vượt phẩm thấy tận nơi"],wk:["người tận mắt chứng kiến"]},
- il:{n:"Giấu đồ cấm",tier:"nhe",lite:"cam",band:5,pk:["đồ cấm thấy trong rương"],wk:["lời khai kẻ mua hộ"]},
- uh:{n:"Ức hiếp quấy phá",tier:"nhe",lite:"cam",band:5,pk:["dấu vết nơi ra tay"],wk:["lời khai người bị hại","người tận mắt chứng kiến"]},
- mc:{n:"Mua chuộc người hầu",tier:"nhe",lite:"bong",band:4,pk:["bạc đút lót tìm thấy"],wk:["lời khai người hầu bị mua"]},
- hd:{n:"Hại dung nhan",tier:"vua",band:3,pk:["tang vật"],wk:["lời khai người hầu"]},
- mh:{n:"Mưu hại tính mạng",tier:"nang",band:2,pk:["tang vật","dấu vết nơi ra tay"],wk:["lời khai người hầu","người tận mắt chứng kiến"]},
- vo:{n:"Vu oan giá họa",tier:"vua",band:2,pk:["thư từ giả mạo","dấu vết đồ bị cài"],wk:["lời khai kẻ được sai"]},
- tt:{n:"Tư thông",tier:"nang",band:1,pk:["tín vật, thư từ","sổ Kính sự phòng"],wk:["lời khai kẻ canh cửa","người tận mắt chứng kiến"]}},
- order:["tt","mh","vo","hd","mc","uh","il","vp"],
+ nhe:{n:"Nhẹ",tier:"nhe",band:5,pk:["món vượt phẩm thấy tận nơi","đồ cấm thấy trong rương","dấu vết nơi ra tay","bạc đút lót tìm thấy"],wk:["lời khai người bị hại","người tận mắt chứng kiến","lời khai người hầu bị mua"]},
+ vua:{n:"Vừa",tier:"vua",band:3,pk:["tang vật","thư từ giả mạo","dấu vết đồ bị cài","mạch án Thái y viện"],wk:["lời khai người hầu","lời khai kẻ được sai","lời khai thái y"]},
+ nang:{n:"Nặng",tier:"nang",band:2,pk:["tang vật","dấu vết nơi ra tay","tín vật, thư từ","sổ Kính sự phòng"],wk:["lời khai người hầu","người tận mắt chứng kiến","lời khai kẻ canh cửa"]}},
+ K:{vp:{n:"Vượt phẩm xa xỉ",p:"nhe",lite:"bong"},il:{n:"Giấu đồ cấm",p:"nhe",lite:"cam"},uh:{n:"Ức hiếp quấy phá",p:"nhe",lite:"cam"},mc:{n:"Mua chuộc người hầu",p:"nhe",lite:"bong"},
+  hd:{n:"Hại dung nhan",p:"vua"},vo:{n:"Vu oan giá họa",p:"vua"},kq:{n:"Khi quân giấu thai",p:"vua"},
+  mh:{n:"Mưu hại tính mạng",p:"nang"},tt:{n:"Tư thông",p:"nang"}},
+ order:["nang","vua","nhe"],
  deed:{vp:"vp",il:"il",illbuy:"il",trip:"uh",batnat:"uh",uyhiep:"uh",steal:"uh",petsteal:"uh",thaopet:"uh",block:"uh",blockf:"uh",ksab:"uh",rumor:"uh",lygian:"uh",story:"uh",
   bribe:"mc",sbribe:"mc",sthreat:"mc",plot:"uh",old:"uh",caught:"uh",huydung:"hd",thathu:"hd",rash:"hd",pushp:"mh",phonghoa:"mh",
   xx:"vp",laydo:"uh",laydol:"uh",tyrob:"uh",tyrobl:"uh",tat:"uh",phatquy:"uh",nuoc:"uh",tea:"uh",ink:"uh",
@@ -2656,7 +2661,7 @@ BAL.sideq={band:[0,0,0,1,1,2,2,2],
  rvDn:2,rvUp:2,know:"quen",knowSt:2,offKnow:0,open:[2,2,2],mo:2,gapW:2,dlMax:2,stepMax:3,lateR:-2};
 /* PUNISH-TIER (review/punish-tier, owner OD 26/11 ~20:35Z + MAIN recs, ~20:40Z, ~21:00Z; canon overwrite of ~19:05Z / ~19:10Z / ~19:50Z; history note
    dev/handover/reports/punish-tier.md): the CRIME decides the penalty, the SAME for every rank; the evidence only decides whether it sticks.
-   nhẹ = C[c].lite «bong» phạt bổng (fine, Danh, Đức) / «cam» cấm túc ngắn (punish weight 1), no rank change;
+   nhẹ = the pool's kinds K[k].lite (jcharge chLite) «bong» phạt bổng (fine, Danh, Đức) / «cam» cấm túc ngắn (punish weight 1), no rank change;
    vừa = giáng 1 bậc (the seat frees); nặng = giáng 1 bậc + lãnh cung (jpun punTier / punCold);
    tu = TỬ TỘI, rare: ban chết, or the Emperor commutes it to phế vị + lãnh cung chung thân (only minh oan opens it) — odds tu.spare:
    base + Sủng / sungD + who pleads (Thái hậu favour ≥ netTh("th","than2") — her nết, ROW 9: th; the Hoàng hậu at «thân»: hh; family dad ≥ dadMin: dad).
@@ -2665,14 +2670,9 @@ BAL.sideq={band:[0,0,0,1,1,2,2,2],
    rep: a 3rd nhẹ conviction within win wk() (one year = 12 months × 3 tuần) counts as vừa. conf: tự thú lowers the weight by one step, a lie
    under a proven charge raises it by one. PHẢN TỌA: a failed accusation puts the same weight back on the accuser (jcharge chBack).
    defer: a pregnant consort's vừa / nặng / tử penalty waits until after the birth (待产; jpun punDefer, j8 birthP). */
-BAL.charge.tier={nhe:{n:"nhẹ",need:1},vua:{n:"vừa",need:2},nang:{n:"nặng",need:3},tu:{n:"tử tội",need:4}};
+BAL.charge.tier={nhe:{n:"nhẹ",need:3},vua:{n:"vừa",need:4},nang:{n:"nặng",need:5},tu:{n:"tử tội",need:6}};/* OD L2934 */
 BAL.charge.tierOrd=["nhe","vua","nang","tu"];
-/* D-ACCUSE-TIER (owner OD 29/11 ~23:50Z «Chứng cứ thì tôi có đến 5-6 cái mà sao mỗi lần tố cáo á, nó toàn là bị phạt danh hoặc là phạt đức nhẹ … không biết được là cái chứng cứ
-   nào là nó sẽ bị giáng cấp»; MAIN rule (2), law 2 / 4): MORE proof of the SAME charge raises its weight. Every «per» pieces (and witnesses) held beyond what the charge needs
-   (chNeed + chWitNeed) = one step up the ladder nhẹ → vừa → nặng (khất bổng / cấm túc → giáng một bậc → giáng + lãnh cung), never above «top» (tử tội only from a real
-   tuDeed / tuTgt, never from a count). Pieces exist only for real deeds (chCapC), so the steps follow what she really did (law 6a). jcharge chTierAt is the one reader
-   (the plaque / card preview, the punishment, phản tọa and the NPC accuser's warning, her and every NPC — law 1). */
-BAL.charge.more={per:2,top:"nang"};
+/* OD L2934 (canon overwrite of D-ACCUSE-TIER BAL.charge.more): extra pieces beyond the need raise the odds only (accW per piece), never the weight. */
 BAL.charge.tuDeed=["cyfake","catswap"];
 BAL.charge.tuTgt=["emp"];
 BAL.charge.ttProven="tu";/* MAIN 179 ruling 27/11 ~17:56Z: tư thông PROVEN (j22 ttExposed: caught, its letter, the book) = tử tội; suspected (charge road) stays C.tt.tier */
@@ -2684,7 +2684,7 @@ BAL.charge.rkPlus=[0,0,0,1,1,1,2,2];/* owner 26/11 ~21:00Z: a plain COUNT by the
    count: no buy-off / recant / silence (owner ~21:35Z). C[c].wk = the witness kinds of each charge (the «lời khai …» / «người tận mắt chứng kiến»
    names moved out of the evidence kinds pk). A found piece of a charge that still lacks witnesses goes to the witness store every other find
    (and always once its evidence is at the cap); presenting the charge spends its witnesses with its pieces. Same for her and for every NPC (law 1). */
-BAL.charge.wit={need:{nhe:0,vua:0,nang:1,tu:2},keep:8/* REAL-PROOF (owner 27/11 ~00:10Z): the most people kept per person and charge as «who really saw it» (t.wsee[c], jcharge chSawAdd); oldest drop first */};
+BAL.charge.wit={need:{nhe:0,vua:1,nang:2,tu:3}/* OD L2934 (+ rkPlus, chWitNeed) */,keep:8/* REAL-PROOF (owner 27/11 ~00:10Z): the most people kept per person and charge as «who really saw it» (t.wsee[c], jcharge chSawAdd); oldest drop first */};
 /* REAL-PROOF-2 COVER (owner OD 27/11 ~00:15Z / ~00:24Z / ~00:38Z / ~00:50Z / ~00:57Z; jcover.js): every number of covering one's tracks, the same for her
    and every NPC. duc = Đức on ANY wicked deed (known or not) by the deed's weight — only where the road has no Đức cost of its own (ownDuc + ACT c.duc);
    danh = Danh when the deed is EXPOSED (caught red-handed / proven), by weight; trace.band = odds band (BAL.odds.cut) that a deed done in an action leaves

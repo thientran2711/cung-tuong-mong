@@ -211,7 +211,7 @@ function evidenceActs(p){if(!S||!p||p===S)return[];const n=evG(S,p);const i=riva
  for(const a of R0)a.line=[a.odds,a.cost.length?"tốn: "+a.cost.join(", "):"",a.gain.length?"thành: "+a.gain.join(" · "):"",a.odds&&a.fail&&a.fail.length?"hỏng: "+a.fail.join(" · "):"",a.risk&&a.risk.length?"kèm: "+a.risk.join(" · "):""].filter(Boolean).join(" · ");
  return R0}
 function evidenceOf(p){if(!S||!p||p===S)return null;evdSync();const L=((S.evd||{})[p.id]||[]).slice().reverse();
- return {who:j78Ref(p),count:evG(S,p),items:pieceFold(L,e=>e.proves).map(([e,n])=>({proves:pieceN(e.proves,n),how:e.how,when:e.when||"trước khi có sổ",week:e.w,aim:e.aim?j78Ref(byKey(e.aim)):null})),acts:evidenceActs(p)}}
+ return {who:j78Ref(p),count:evG(S,p),items:pieceFold(L,e=>e.proves).map(([e,n])=>({proves:pieceN(e.proves,n),pool:typeof chRefPool==="function"?(chRefPool(e.ref)||chLinePool(p,e.proves)):null,how:e.how,when:e.when||"trước khi có sổ",week:e.w,aim:e.aim?j78Ref(byKey(e.aim)):null})),acts:evidenceActs(p)}}
 /* law 6a/6c (RV-163D §1): the pieces of ONE deed that read the same fold into ONE row «… (N món)» — never a counter of identical lines; same fold in her notice (jcharge punEvTxt) */
 function pieceFold(L,f){const M=new Map();for(const e of L||[]){const k=f?f(e):e;if(M.has(k))M.get(k)[1]++;else M.set(k,[e,1])}return [...M.values()]}
 function pieceN(t,n){return n>1?`${t} (${n} món)`:t}

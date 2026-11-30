@@ -70,7 +70,7 @@ function wrapRes(K){const A=ACT[K];if(!A)return;const f0=A.f;
   try{if(typeof r!=="string"||!r)return r;const fell=!!(BACK&&BACK.a===a&&BACK.t===t);
    const miss=fell||(FAILED&&FAILED.a===a)||(RL&&RL.done&&!RL.ok);
    if(miss){/* every miss, with or without a ready charge (the bare j8 road adds «phạm thượng» on a Hoàng hậu: PN names it) */note(a,t,missTxt(ROAD[K].pre,a,msItems(a,s0,msOf(a,P,t),t,k),{L:N.L,back:fell?BACK.x:null},J,ROAD[k]?ROAD[k].verb:ROAD[K].verb,o))}
-   else if(!miss&&c&&LAST&&LAST.t===t&&LAST.c===c){note(a,t,resTxt(t,c,LAST,`Tội ${chName(c).toLowerCase()} (${punTierN(LAST.x)})`))}}catch(e){console.error("acct accuse",e)}
+   else if(!miss&&c&&LAST&&LAST.t===t&&LAST.c===c){note(a,t,resTxt(t,c,LAST,`T${chTW(c,LAST.x).slice(1)}`))}}catch(e){console.error("acct accuse",e)}
   return r}}
 for(const K of Object.keys(ROAD))wrapRes(K);
 /* Hoàng hậu «Xử tội» (hers and an NPC queen's): the same result words */
@@ -86,10 +86,10 @@ function lineOf(a){return [a.odds,a.cost&&a.cost.length?"tốn: "+a.cost.join(",
 (function(){if(typeof evidenceActs!=="function")return;const e0=evidenceActs;evidenceActs=function(p){const R=e0.apply(this,arguments);try{if(!p||p===S)return R;
  for(const a of R){let c=null;
   if(["accuse","trinhhh","judge"].includes(a.k)){c=chReady(S,p);if(!c||!a.gain||!a.gain.length)continue;
-   a.gain=[a.gain[0]+` (tội ${chName(c).toLowerCase()}, mức ${punTierN(chTierBy(S,p,c))}${upTxt(p,c)})`].concat(a.gain.slice(1));
+   a.gain=[a.gain[0]+` (${chTW(c,chTierBy(S,p,c))}${upTxt(p,c)})`].concat(a.gain.slice(1));
    if(a.k==="accuse"&&a.fail)a.fail=a.fail.map(f=>/^Danh /.test(T(f))&&typeof chFailTxt==="function"?chFailTxt():f)/* law 3: the miss = the ONE cost (chFailFx: Đức + Danh) */}
   else if(a.k==="uyhiep"||a.k==="banphe"){c=chReady(S,p)||chChase(S,p);if(!c)continue;const x=chTierBy(S,p,c);
-   const cw=`tội ${chName(c).toLowerCase()}, mức ${punTierN(x)}`;
+   const cw=`${chTW(c,x)}`;
    if(a.k==="uyhiep")a.gain=(a.gain||[]).concat([`<span class="g">nàng chịu chi vì sợ ${cw} (${chPenShort(p,c,S)})</span>`])/* its own item, marked as gain (jaccr / j15 convention: the kit reads «bị …» as a loss) */;
    else a.cost=(a.cost||[]).map(g=>/^Chứng cứ -\d+/.test(T(g))?T(g).replace(/\(dùng hết\)/,"").trim()+` (${cw})`:g)/* the Tốn row: what the pieces sold are worth */}
   else continue;a.line=lineOf(a)}}catch(e){console.error("acct acts",e)}return R}})();
