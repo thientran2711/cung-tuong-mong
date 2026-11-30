@@ -39,7 +39,7 @@ function gtNhe(p){const X=BAL.ag.par3.anthai,mo=G().m[1];const lk=p.anthai&&gtOn
   :{k:"buy",t:"Nằm nghỉ, uống thuốc an thai mua ở Thái y viện.",c:{...X.buy.c},w:{...X.buy.w},how:"uống thuốc an thai"};
  const x=`tháng này nguy cơ sảy thai giảm một nửa; kẻ hại thai khó qua mắt hơn (canh giữ nhẹ, ${mo} tháng)${v.k==="item"?` · mất: 1 ${iname(p.inv[ix])} trong rương`:""}`;
  const a={n:"An thai · nhẹ",t:v.t,c:v.c,o:100,w:v.w,x,dom:"Sức khỏe",gt:1,lock:lk,...(lk?{t:"đang có hiệu lực"}:{}),
-  go:()=>{if(v.k==="item"){const i=antIx(p);if(i>=0)useItem(p,i)}p.anthai=1;gtSet(p,1);const s=`${who} ${v.how}: tháng này nguy cơ sảy thai giảm một nửa; canh giữ long thai bậc nhẹ, ${gtLeft(p)} tuần.`;a.rs=s;return s}};
+  go:function(){if(v.k==="item"){const i=antIx(p);if(i>=0)useItem(p,i)}p.anthai=1;gtSet(p,1);const s=`${who} ${v.how}: tháng này nguy cơ sảy thai giảm một nửa; canh giữ long thai bậc nhẹ, ${gtLeft(p)} tuần.`;a.rs=s;try{this.rs=s}catch(e){}if(me(p))log(s);return s}};
  return a}
 /* Vừa «Canh giữ long thai»: the counter-roads (j70 gd), the way p has — her own physician brews · a trusted maid tastes · no gift comes in */
 function gtVuaWay(p){const mt=me(p)?S.maid:p.maid;if(p.doctor)return{k:"doc",t:"Thái y tâm phúc tự tay sắc thuốc an thai, giữ lại bã thuốc."};
@@ -48,7 +48,7 @@ function gtVuaWay(p){const mt=me(p)?S.maid:p.maid;if(p.doctor)return{k:"doc",t:"
 function gtVua(p){const V=G().v,mo=G().m[2];const lk=gtOn(p)>=2;const w=gtVuaWay(p);const who=me(p)?"Ngươi":p.name;
  const a={n:"Canh giữ long thai · vừa",t:w.t,c:{bac:-V.bac},o:100,w:{},dom:"Sức khỏe",gt:2,lock:lk,...(lk?{t:`đang canh giữ (còn ${gtLeft(p)} tuần)`}:{}),
   x:`kẻ bỏ xạ hương, bỏ độc khó qua mắt hơn nhiều (canh giữ vừa, ${mo} tháng); đồ lạ trong rương bị soát; tháng này an thai`,
-  go:()=>{p.anthai=1;gtSet(p,2);const s=`${who} canh giữ long thai: ${w.t.charAt(0).toLowerCase()+w.t.slice(1).replace(/\.$/,"")}. Canh giữ bậc vừa, ${gtLeft(p)} tuần.`;a.rs=s;return s}};
+  go:function(){p.anthai=1;gtSet(p,2);const s=`${who} canh giữ long thai: ${w.t.charAt(0).toLowerCase()+w.t.slice(1).replace(/\.$/,"")}. Canh giữ bậc vừa, ${gtLeft(p)} tuần.`;a.rs=s;try{this.rs=s}catch(e){}if(me(p))log(s);return s}};
  return a}
 /* Nặng «Xin che chở long thai»: the patron who likes p more (Hoàng hậu / Thái hậu), the old hhShield odds + gate; win: guard nặng + che chở months */
 function gtPat(p){const H=BAL.ag.cx.hhShield,L=[];const q=typeof queenP==="function"?queenP():null;
@@ -61,8 +61,8 @@ function gtNang(p){const H=BAL.ag.cx.hhShield,N=G().n,mo=G().m[3];const P=gtPat(
  const why=lk?`đang được che chở (còn ${gtLeft(p)} tuần)`:!P?`cần Hoàng hậu ${netHh("than")} hoặc Thái hậu ${netTh("th","than")}`:"";
  const a={n:"Xin che chở long thai · nặng",t:P?`Dâng lễ, quỳ xin ${P.n} che chở long thai.`:"Xin Hoàng hậu hay Thái hậu che chở long thai.",c:{bac:-N.bac},o:P?odA(p,P.o):0,w:gain,l:loss,dom:"Sức khỏe",gt:3,lock:!!why,...(why?{t:why}:{}),
   x:`${P?P.n:"bề trên"} che chở: kẻ hại thai khó qua mắt nhất (canh giữ nặng, ${mo} tháng), ${H.sh} tháng phi tần khó hại ${nmP(p)}; tháng này an thai · hỏng: ${P?P.n:"bề trên"} không nhận lời`,
-  go:()=>{p.anthai=1;gtSet(p,3);p.shield=Math.max(p.shield||0,H.sh);const s=`${P?P.n:"Bề trên"} nhận lời che chở long thai của ${nmP(p)}: canh giữ bậc nặng ${gtLeft(p)} tuần, ${H.sh} tháng phi tần khó hại.`;a.rs=s;return s},
-  fail:()=>{const s=`${P?P.n:"Bề trên"} không nhận lời che chở; ${who==="Ngươi"?"ngươi":p.name} mất lễ dâng.`;a.rf=s;return s}};
+  go:function(){p.anthai=1;gtSet(p,3);p.shield=Math.max(p.shield||0,H.sh);const s=`${P?P.n:"Bề trên"} nhận lời che chở long thai của ${nmP(p)}: canh giữ bậc nặng ${gtLeft(p)} tuần, ${H.sh} tháng phi tần khó hại.`;a.rs=s;try{this.rs=s}catch(e){}if(me(p))log(s);return s},
+  fail:function(){const s=`${P?P.n:"Bề trên"} không nhận lời che chở; ${who==="Ngươi"?"ngươi":p.name} mất lễ dâng.`;a.rf=s;try{this.rf=s}catch(e){}if(me(p))log(s);return s}};
  return a}
 function gtActs(p){p=p||S;if(!p||!p.preg||p.fake)return[];return[(P3C&&P3C.anthai?P3C.anthai(p):gtNhe(p)),gtVua(p),gtNang(p)]}
 window.gtActs=gtActs;
