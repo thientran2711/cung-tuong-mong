@@ -1072,3 +1072,4 @@ E2-HOME-GUEST-3 (fix RV-E2-34 FAIL: one visit one card, tea at tap + stack count
 RV-E2-35 (re-reviewer review/e2-ev-tier7 8c08a2ff) | reports/e2-ev-tier7-rv2-e2.md | session_01DgYSWmW1mhN2YUWxrQXBdm (opus, Foreman E2 c4) | RUNNING | 30/11 22:07Z
 F-QC2 (standing QC + reviewer review/f-gate-log fd09cfc1) | reports/F-QC2.md | session_01UV1SziJ5KZroPsCHkakie5 (sonnet, FOREMAN F c1) | RUNNING | 30/11 22:27Z
 RV-E2-36 (re-reviewer review/e2-night-flow 66b2cbab) | reports/e2-night-flow-rv2-e2.md | session_01DgYSWkfxXsQSpWwwFyVHrh (opus, Foreman E2 c4) | RUNNING | 30/11 22:45Z
+B-KIT-ROWS-8 (B kit keeper, HANDOVER r9; §101 flip back words) | review/kit-* | session_01N1tNP5iVAQURiNqJAQsCfW (opus, FOREMAN B c4) | RUNNING | 30/11 22:46Z
