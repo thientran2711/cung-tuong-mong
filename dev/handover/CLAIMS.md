@@ -1008,6 +1008,6 @@ E2-FEST-BUDGET (R3 fest-favor + W5 event-budget finish, OWNER SPLIT E/E2) | revi
 E2-EV-TIER7 (law 2: event cards 4–7 buttons → ≤3, MAIN 216 12:40Z) | review/e2-ev-tier7 | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
 LE-1 (account E lander, OD ~14:30Z throughput) | review/le1-bundle-* | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
 - (30/11 14:45Z) CLAIM ids E2 c2: LE-1 = session_01DgYSWoYc6EvzGwTHLv8dcv · E2-FEST-BUDGET = session_01DgYSWmuyQhbPyUomH1FMMo · E2-EV-TIER7 = session_01DgYSWma84mkNRwuwydMu3H (rows above, RUNNING).
-CLAIM LB-1 (Foreman B lander, THROUGHPUT RULING OD 30/11 ~14:30Z: bundle B RV-PASS units → restack on LIVE → quickcheck → READY TO PUSH to MAIN) | review/lb1-* | Foreman B R4c2 / opening LB1 | RUNNING | 30/11 15:20Z
+CLAIM LB-1 (Foreman B lander, THROUGHPUT RULING OD 30/11 ~14:30Z: bundle B RV-PASS units → restack on LIVE → quickcheck → READY TO PUSH to MAIN) | review/lb1-* | session_01N1tNP6VmxsKFvgvw4UcDCK | RUNNING | 30/11 15:20Z
 CLAIM kit-look-x (look-up panel ✕ does not close, MAIN 216 15:02Z) | review/kit-look-x | session_01N1tNP3CWJbPmuJ5zZhDiX4 (B-HC-RING-4) | RUNNING | 30/11 15:20Z
 RV-E2-20 (reviewer review/e2-j4-test 5ebeac78c) | reports/e2-j4-test-rv-e2.md | session_01DgYSWoVc2CznSesLkaVMvk (sonnet, Foreman E2 c2) | RUNNING | 30/11 14:46Z
