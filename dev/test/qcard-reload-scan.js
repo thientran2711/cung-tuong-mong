@@ -10,7 +10,7 @@
    (consort exam window → exAsk 1; serving-maid exam window → exAsk 2) and the step is taken with the card waiting.
    usage: node dev/test/qcard-reload-scan.js [page=index.html] [devices=fold,ipadAir] [seeds=1,2,3] [buoi=36]   env SCAN_ORIG=thd,cnv
    prints one row per code-card kind: title | queued by | steps seen | reload: back / LOST. exit 0 = no code card LOST. */
-const {chromium}=require('playwright');const D=require('./lib/device');const fs=require('fs');
+const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const D=require('./lib/device');const fs=require('fs');
 const [,,PAGE='index.html',DEVS='fold,ipadAir',SEEDS='1,2,3',BUOI='36']=process.argv;
 const SBR=fs.readFileSync(__dirname+'/save-boundary-reload.js','utf8');
 const H=eval(SBR.match(/const H=(`[\s\S]*?`);\n/)[1]);const seedInit=eval(SBR.match(/const seedInit=(seed=>\{[\s\S]*?\}\};)\n/)[1].replace(/;$/,''));

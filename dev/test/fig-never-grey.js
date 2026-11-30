@@ -6,7 +6,7 @@
    (404) still ends as the silhouette (no endless asking: at most a few requests). Devices: Fold 755x1000 + iPad 1180x820.
    Then (first size) BUOI=100 buổi of play: every buổi, once the stage settles (≤ 8 s), 0 known people with figure art stand grey or empty.
    usage: [BUOI=100] node dev/test/fig-never-grey.js <index.html> [WxH,...]   exit 1 on FAIL.  MUTATE: run on the LIVE 64444069 index.html → FAIL. */
-const {chromium}=(require('./lib/bigpage'),require('playwright'));const path=require('path');const SRC=path.resolve(process.argv[2]||path.join(__dirname,'../../index.html'));
+const {chromium}=(require('./lib/bigpage'),require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */);const path=require('path');const SRC=path.resolve(process.argv[2]||path.join(__dirname,'../../index.html'));
 const SIZES=(process.argv[3]||'755x1000,1180x820').split(',');const BUOI=+(process.env.BUOI||100);
 (async()=>{const b=await chromium.launch();let fails=0;const chk=(n,ok,v)=>{console.log((ok?'ok  ':'FAIL')+' '+n+' '+JSON.stringify(v).slice(0,600));if(!ok)fails++};
  for(const wh of SIZES){const [W,H]=wh.split('x').map(Number);const p=await b.newPage({viewport:{width:W,height:H}});const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,140)));

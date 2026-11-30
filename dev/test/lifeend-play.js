@@ -7,7 +7,7 @@
    20 buổi pass with no stuck screen (nothing tappable / «Sang buổi» grey with no card), save present after the ending, reload restores it.
    usage: node dev/test/lifeend-play.js [index.html|URL] [outdir] [cases=a,b] [devs=fold,cover,ipad] [buoi=20]   (shots OUTSIDE the repo) */
 'use strict';
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),http=require('http');
+const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const fs=require('fs'),path=require('path'),http=require('http');
 const RT=require('./realtap.js');
 const A=process.argv.slice(2);const KV=Object.fromEntries(A.filter(x=>/^\w+=/.test(x)).map(x=>x.split(/=(.*)/s).slice(0,2)));const POS=A.filter(x=>!/^\w+=/.test(x));
 const GAME=POS[0]||path.join(__dirname,'../index.html');const OUT=POS[1]||null;if(OUT)fs.mkdirSync(OUT,{recursive:true});

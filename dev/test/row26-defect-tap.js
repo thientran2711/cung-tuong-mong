@@ -1,7 +1,7 @@
 /* row26-defect-tap (reviewer row26-talk-r2): real taps through the «xin theo ngươi» card (both buttons), Fold 755x1000 + iPad 1180x820, on a mid-life save (y05 fixture).
    usage: node dev/test/row26-defect-tap.js [index.html] [outdir] [save.json]   (save default: y05 fixture of the handover branch:
    git show origin/claude/cung-tuong-mong-handover-hj0h8w:dev/handover/fixtures/save-growth/y05-ncBtuc-035.json > .tmp/y05.json) */
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),http=require('http');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; review road-dialogue r1, law 11) */;const fs=require('fs'),path=require('path'),http=require('http');
 const RT=require('./realtap.js');const ROOT=path.resolve(__dirname,'../..');const GAME=path.resolve(process.argv[2]||path.join(ROOT,'index.html'));const OUT=process.argv[3]||path.join(ROOT,'.tmp/row26-tap');fs.mkdirSync(OUT,{recursive:true});const SAVETXT=fs.readFileSync(process.argv[4]||path.join(ROOT,'.tmp/y05.json'),'utf8');
 function serve(file){const root=path.dirname(file),idx=path.basename(file);const T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css'};
  return new Promise(res=>{const sv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')u='/'+idx;const f=path.join(root,u);fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':T[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0,()=>res('http://127.0.0.1:'+sv.address().port+'/'))})}

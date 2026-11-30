@@ -15,7 +15,7 @@
    usage: node dev/test/rank-screen-first.js [--root wt] [--dev fold,ipad] [--only a,b] [--save y05.json] [--out dir]   (exit 1 on any FAIL)
    Never presses a button with .click() / dispatchEvent: page.evaluate only fires the producers (setup) and READS the screen. */
 'use strict';
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */; const fs = require('fs'); const path = require('path');
 const RT = require('./realtap.js');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d };
 const ROOT = path.resolve(arg('root', path.resolve(__dirname, '..', '..')));
