@@ -20,7 +20,7 @@
      dialog box (§93.3 kitDlgBox, kit ✕ kitXAdd); closing it goes back to the same line;
    - tap / Enter / Space = finish the typing line, the next tap = the next line («▸» while more remain); nothing is cut or shrunk (a long line scrolls inside its box);
    - calm / reduced motion = whole line at once. Geometry knobs KIT_TALK (layout px like KIT_STAGE); speed = BAL.kdlg.msWord (§95, law 4). */
-const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,minH:64/* the least a dimmed box keeps when the speaker needs the room (its label + a line) */,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200};
+const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,minH:64/* the least a dimmed box keeps when the speaker needs the room (its label + a line) */,pad:10,midMin:340/* iPad: the boxes go BETWEEN the figures when that gap is this wide */,faceK:.24/* face = the top share of a painted figure the boxes keep clear of (one page) */,holdMax:180000/* a held scene never outlives 3 min without its card */,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200};
 function ktalkIp(){try{return kitView().pages===2?1:0}catch(e){return document.documentElement.classList.contains("kv2")?1:0}}
 function ktalkStill(){try{return typeof kitHandStill==="function"?kitHandStill():(typeof kscnCalm==="function"&&kscnCalm())}catch(e){return false}}
 /* the speaker label = THE ONE kit rank + name entry (KIT 48.6 kitRankName → kitNameRank, OD L2429; keeper B-KIT-ROWS-5 15:55Z (5)): who = a person object
@@ -37,7 +37,7 @@ function ktalkWhoSet(w,ln,line){const h=ln.side==="n"?"":ktalkWhoH(ln,line);w.in
 const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&String(l.text||"").trim()).map(l=>Object.assign({},l,{side:l.side==="r"?"r":l.side==="n"?"n":"l"}));
   const el=document.createElement("div");el.className="ktalk";el.setAttribute("aria-live","polite");const ip=ktalkIp();
   const T={host,el,lines,i:-1,cur:null,ended:false,dead:false};
-  const mk=s=>{const b=document.createElement("div");b.className="ktalk-sb ktk-"+s;b.hidden=true;const w=document.createElement("div");w.className="ktalk-who";const tx=document.createElement("div");tx.className="ktalk-tx";b.append(w,tx);el.appendChild(b);return b};
+  const mk=s=>{const b=document.createElement("div");b.className="ktalk-sb ktk-"+s;b.hidden=true;const w=document.createElement("div");w.className="ktalk-who";w.hidden=true;const tx=document.createElement("div");tx.className="ktalk-tx";b.append(w,tx);el.appendChild(b);return b};
   const B={l:mk("l"),r:mk("r")};
   const more=document.createElement("button");more.type="button";more.className="lnk ktalk-xt";more.textContent="Xem thêm";more.hidden=true;
   more.addEventListener("click",e=>{e.stopPropagation();T.full()});
@@ -84,6 +84,55 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
   if(at>0)lit(lines[at-1]);
   if(at>=lines.length&&lines.length){T.cur={done:true,finish(){},stop(){}};end()}else if(lines.length)next();else end();
   return T}};
+/* ===== KIT §95.7 K-TALK-API / K-TALK-HOLD / K-TALK-TAG (EV-TALK KIT REQUEST, KIT_REQUESTS 30/11 ~15:30Z; B-KIT-TALK-2, review/kit-talk-api) =====
+   The ONE call of a dialogue scene (jdlgs dlgsPlay = every dialogue family): the caller opened the kitScene (bg + figs[0] LEFT, figs[1] RIGHT); the kit draws the rest.
+   kitTalk.play(Sc,{people:[{src,name,person?,side:"L",box:"top"},{…,side:"R",box:"bottom"}],lines:[{side:0|1|null,who,text,focus}],watch,log:true,box?,onLine,onDone})
+     → {skip(),stop(),index,talk}: the §95.6 TWO boxes on the scene (people[0] = the TOP box + left figure, people[1] = the BOTTOM box + right figure; side null =
+     narration, top box, no name, both lit); the speaker's figure (kitScene.light) + box lit, the other dimmed; «Xem thêm» = the whole log. onDone = the tap AFTER the
+     last line is typed (nothing is torn down: the caller may hold the scene). box = the room {x,y,w,h} (default kitTalk.room(L): iPad between the two figures when
+     there is room, one page = the width under the faces). Label (K-TALK-TAG, OD L2849): the name is ONLY the KIT 48.6 entry on top of its speaker's box (people[i].person
+     → rank + name, the §61 veil holds; else people[i].name) — never a tag over a picture, never two tags over each other (a scene figure carries no tag).
+   kitTalk.hold(Sc,{card}) → {release()}: the scene STAYS (figures + the two boxes, read) under the next card (OD 26/11 ~18:15Z «same scene»): the card's own stage
+     ground / figures / story box step aside (body.ktalk-held, CSS below) so the Bàn bài hand deals in the scene; the boxes re-lay above the hand. The kit releases the
+     scene when the card has left Q[0] and its result card is gone, when another card shows, or after KIT_TALK.holdMax ms.
+   K-TALK-CARD: a Q item with evTalk:1 is a «Bàn bài» hand (jkhand kitKind → "hand", never thẻ gỗ / the long-name list; jkstage: no second talk on its stage). */
+kitTalk.room=function(L){const g=L.g||{w:L.clientWidth,H:L.clientHeight},W=g.w,H=g.H,ip=ktalkIp(),R=L.getBoundingClientRect();let midL=0,midR=W,faceBot=0;
+ (L.figs||[]).forEach((f,i)=>{const r=f.getBoundingClientRect(),ob=f.ob||{l:.1,r:.9,t:0,b:1},l=r.left-R.left+ob.l*r.width,rr=r.left-R.left+ob.r*r.width,t=r.top-R.top+ob.t*r.height,h=(ob.b-ob.t)*r.height;
+  if(i===0)midL=Math.max(midL,rr);else midR=Math.min(midR,l);faceBot=Math.max(faceBot,t+h*KIT_TALK.faceK)});
+ const p=KIT_TALK.pad;if(ip&&midR-midL>=KIT_TALK.midMin)return{x:Math.round(midL+p),y:p,w:Math.round(midR-midL-2*p),h:H-2*p};
+ const y=Math.round(Math.min(H*.5,Math.max(p,faceBot+6)));return{x:Math.round(W*.04),y,w:Math.round(W*.92),h:H-y-p}};
+kitTalk.play=function(Sc,o){o=o||{};const L=Sc.L,ppl=o.people||[];let ended=false;
+ const lab=s=>{const q=ppl[s]||{};return q.person||q.who||q.name||""};
+ const lines=(o.lines||[]).filter(l=>l&&String(l.text||"").trim()).map(l=>{const s=l.side===0||l.side===1?l.side:null;return{side:s===0?"l":s===1?"r":"n",fig:s,focus:!!l.focus&&s!=null,who:s==null?"":(lab(s)||l.who||""),text:String(l.text)}});
+ let T=null;const lit=s=>{try{kitScene.light(L,s==null?null:(s==="l"?0:1))}catch(e){}};
+ const onLine=(i,ln)=>{try{if(ln.focus&&typeof kitScene.focus==="function")kitScene.focus(L,{fig:ln.fig});else if(typeof kitScene.unfocus==="function")kitScene.unfocus(L)}catch(e){}try{o.onLine&&o.onLine(i,(o.lines||[])[i])}catch(e){}};
+ const off=()=>{L.removeEventListener("click",tap);document.removeEventListener("keydown",key)};
+ const done=()=>{if(ended)return;ended=true;off();try{typeof kitScene.unfocus==="function"&&kitScene.unfocus(L)}catch(e){}try{o.onDone&&o.onDone()}catch(e){console.error("kitTalk.play onDone",e)}};
+ const tap=e=>{if(ended||!T)return;if(e&&e.target&&e.target.closest&&e.target.closest(".kmend,button,.ktalk-full"))return;if(T.fullOn)return;if(T.ended)return done();T.tap()};
+ const key=e=>{if(ended||!T||!T.ended||T.fullOn||!/^(Enter| )$/.test(e.key))return;const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select,button"))return;e.preventDefault();done()};
+ T=kitTalk.open(L,{lines,box:o.box||kitTalk.room(L),light:lit,onLine});L.__ktalk=T;
+ L.addEventListener("click",tap);document.addEventListener("keydown",key);
+ return{skip:()=>tap(),stop:()=>{ended=true;off();try{T.destroy()}catch(e){}lit(null)},get index(){return T?T.i:-1},talk:T}};
+kitTalk.hold=function(Sc,o){o=o||{};const L=Sc&&Sc.L;if(!L)return{release(){}};const card=o.card||null,T=L.__ktalk;let gone=false,sig="",raf=0,tmax=0,gObs=null;
+ L.classList.add("kscn-held");document.body.classList.add("ktalk-held");
+ /* EVENT-DRIVEN (keeper condition 30/11 16:35Z: no polling while held): DOM changes of #modal / #rtoast / the scene's host, size changes of the card frame + hand, window resize → ONE check per frame */
+ const res=()=>{const r=document.getElementById("rtoast");return !!(r&&!r.hidden&&r.getClientRects().length&&r.classList.contains("karesult"))};
+ const mo=new MutationObserver(()=>kick()),ro=typeof ResizeObserver==="function"?new ResizeObserver(()=>kick()):null;
+ const release=now=>{if(gone)return;gone=true;cancelAnimationFrame(raf);clearTimeout(tmax);try{mo.disconnect();ro&&ro.disconnect()}catch(e){}removeEventListener("resize",kick);document.body.classList.remove("ktalk-held");try{if(kitScene.cur===Sc)kitScene.close(!!now);else L.remove()}catch(e){try{L.remove()}catch(x){}}};
+ const check=()=>{raf=0;try{if(gone)return;if(!L.isConnected)return release(true);const M=document.getElementById("modal"),q=typeof Q!=="undefined"?Q[0]:null,up=!!(M&&!M.hidden);
+  if(card?q!==card:!up){if(up&&q)return release(true);if(!res())return release()}/* the card left: its result card keeps the scene; another card = its own frame */
+  if(!T||T.dead||!up)return;const g=M.querySelector(".opts.khand"),k=M.querySelector(".dlg>.kph");
+  if(ro&&g&&g!==gObs){if(gObs)try{ro.unobserve(gObs)}catch(e){}gObs=g;ro.observe(g)}
+  /* the two boxes re-lay above the dealt hand (layout place of the cards, not their deal / lift transform) and under the card's plaque — never over the cards */
+  const R=L.getBoundingClientRect(),b0=kitTalk.room(L);let y=b0.y,bt=b0.y+b0.h;
+  if(k&&k.getClientRects().length){const kr=k.getBoundingClientRect();y=Math.max(y,Math.round(kr.bottom-R.top+6))}
+  if(g&&g.getClientRects().length){const gr=g.getBoundingClientRect(),cs=[...g.querySelectorAll(":scope>button.kopt")],ot=cs.length?Math.min(...cs.map(c=>c.offsetTop)):0;bt=Math.min(bt,Math.round(gr.top+ot-R.top-KIT_TALK.pad))}
+  const b={x:b0.x,y,w:b0.w,h:Math.max(KIT_TALK.minH*2,bt-y)},s2=[b.x,b.y,b.w,b.h].join();if(s2!==sig){sig=s2;T.place(b)}}catch(e){console.error("kitTalk.hold",e)}};
+ const kick=()=>{if(!gone&&!raf)raf=requestAnimationFrame(check)};
+ try{const M=document.getElementById("modal");if(M){mo.observe(M,{attributes:true,attributeFilter:["hidden","class"],childList:true,subtree:true});if(ro){const d=M.querySelector(".dlg");if(d)ro.observe(d)}}
+  mo.observe(document.body,{childList:true});const r=document.getElementById("rtoast");if(r)mo.observe(r,{attributes:true,attributeFilter:["hidden","class"]});if(L.parentNode&&L.parentNode!==document.body)mo.observe(L.parentNode,{childList:true})}catch(e){console.error("kitTalk.hold",e)}
+ addEventListener("resize",kick);tmax=setTimeout(()=>release(),KIT_TALK.holdMax);kick();
+ return{release:()=>release()}};
 (function(){try{const st=document.createElement("style");st.id="kit-talk";st.textContent=`
 .ktalk{position:absolute;inset:0;z-index:6;pointer-events:none}
 .ktalk-sb{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;padding:8px 14px 9px;border-radius:14px;background:#fffaf0f4;border:1px solid #b8901f88;box-shadow:0 3px 12px rgba(0,0,0,.22);color:#3a2616;font-size:1rem;line-height:1.45;overflow:hidden;cursor:pointer;pointer-events:auto;transition:opacity .22s ease,filter .22s ease}
@@ -105,6 +154,13 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
 .ktalk-log{display:flex;flex-direction:column;gap:8px;padding:4px 2px 8px;overflow-y:auto;max-height:100%}
 .ktalk-b{max-width:86%;box-sizing:border-box;padding:6px 12px 7px;border-radius:12px;background:#fffaf0;border:1px solid #b8901f66;color:#3a2616;font-size:.98rem;line-height:1.42}
 .ktalk-b.ktk-l{align-self:flex-start}.ktalk-b.ktk-r{align-self:flex-end;background:#fdf1f1;border-color:#b0607066}.ktalk-b.ktk-n{align-self:center;font-style:italic;text-align:center}
+/* §95.7 HOLD: the card shows IN the held scene — its own stage ground, figures, tags and story box step aside (the scene's figures + the two boxes stay) */
+html body.ktalk-held #modal#modal#modal#modal#modal#modal.kstg .dlg.kstage{background:transparent!important;box-shadow:none!important}
+html body.ktalk-held #modal#modal#modal#modal#modal#modal.kstg .dlg.kstage>.kstg-bg,html body.ktalk-held #modal#modal#modal#modal#modal#modal.kstg .dlg.kstage>.kstg-veil,html body.ktalk-held #modal#modal#modal#modal#modal#modal.kstg .dlg.kstage .kstg-fig,html body.ktalk-held #modal#modal#modal#modal#modal#modal .dlg .kpmain{display:none!important}
+html body.ktalk-held #modal#modal#modal#modal#modal#modal:not(.kstg){background:transparent!important}
+html body.ktalk-held #modal#modal#modal#modal#modal#modal:not(.kstg) .dlg{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+html body.ktalk-held #modal#modal#modal#modal#modal#modal:not(.kstg) .dlg::before,html body.ktalk-held #modal#modal#modal#modal#modal#modal:not(.kstg) .dlg::after{display:none!important}
+.kscn.kscn-held{z-index:41!important}/* under #modal (z 42): the card deals OVER the held scene */
 @media (prefers-reduced-motion:reduce){.ktalk-sb.ktmore::after{animation:none}}`;document.head.appendChild(st)}catch(e){}})();
 window.kitTalk=kitTalk;window.KIT_TALK=KIT_TALK;
 /* KIT PAGE §95.6: opens the REAL two-person talk frame (Lời nhờ, a consort asks her for help: §102 stage, two figures, the log, then the «Bàn bài» hand) with a five-line script */
@@ -114,3 +170,14 @@ function ktalkSample(){try{if(typeof S==="undefined"||!S||typeof liveRivals!=="f
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§95.6",title:"kitTalk · hai khung thoại (trên = người bên trái, dưới = người bên phải; câu mới chạy trong khung người nói; «Xem thêm» = toàn bộ lời) + Bàn bài trong cùng cảnh",where:"mọi sự kiện có đối thoại hai người (khung sân khấu §102 «talk», cảnh thoại jdlgs qua <code>kitDialogue.play(Sc,{log:true})</code>)",
  html:()=>{const ok=typeof S!=="undefined"&&S&&typeof liveRivals==="function";return `<div class="kitpg-row"><button type="button" class="kbtn alt" onclick="ktalkSample()"${ok?"":" disabled"}>Mở: Lời nhờ (thoại rồi Bàn bài)</button></div>`+(ok?"":kitFacts(["Vào một kiếp rồi mở lại trang mẫu để xem cảnh."],{group:false}))}})}catch(e){}
 window.ktalkSample=ktalkSample;
+/* KIT PAGE §95.7: a REAL dialogue scene through the scene call (kitScene + kitTalk.play), then kitTalk.hold keeps it under the REAL card (Lời nhờ, evTalk:1 → Bàn bài) */
+function ktalkSceneSample(){try{if(typeof S==="undefined"||!S||typeof liveRivals!=="function"||typeof kitScene==="undefined")return;const v=liveRivals().find(r=>r.alive&&!r.out);if(!v)return;Q.length=0;
+ const M=document.getElementById("modal");if(M)M.hidden=true;const Sc=kitScene.open({intro:0}),g=Sc.L.g,fh=Math.round(g.H*.86);
+ Promise.all([Sc.fig(v,{cx:g.w*.2,top:g.H-fh,fh,z:2}),Sc.fig(S,{cx:g.w*.8,top:g.H-fh,fh,z:3})]).then(()=>{Sc.show();
+  kitTalk.play(Sc,{people:[{name:v.name,person:v,side:"L",box:"top"},{name:S.name,person:S,side:"R",box:"bottom"}],log:true,
+   lines:[{side:null,text:"Chiều tà, gió thổi qua hành lang, mang theo mùi trầm nhè nhẹ."},{side:0,text:"Muội muội, đêm qua ta mất ngủ cả đêm. Lệnh bà Hoàng hậu giao ta chép kinh Phật trước lễ Vu Lan, mà tay ta đau chẳng cầm nổi bút."},
+    {side:1,text:"Tỷ tỷ đừng lo lắng quá. Tỷ cứ nói rõ, muội giúp được gì thì giúp."},{side:0,text:"Nếu muội chịu chép thay ta vài quyển, ta xin ghi ơn muội suốt đời."}],
+   onDone:()=>{try{pushDil(mkP("rcvHelp",{a:v.id}),"Lời nhờ");if(!Q[0])return Sc.close();Q[0].evTalk=1;kitTalk.hold(Sc,{card:Q[0]});showModal()}catch(e){console.error("ktalkSceneSample",e)}}})})}catch(e){console.error("ktalkSceneSample",e)}}
+try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§95.7",title:"kitTalk.play + hold · cảnh thoại (kitScene) rồi Bàn bài trong cùng cảnh (evTalk:1)",where:"mọi họ cảnh thoại jdlgs (dlgsPlay → kitTalk.play, rồi kitTalk.hold dưới lá bài)",
+ html:()=>{const ok=typeof S!=="undefined"&&S&&typeof liveRivals==="function";return `<div class="kitpg-row"><button type="button" class="kbtn alt" onclick="ktalkSceneSample()"${ok?"":" disabled"}>Mở: cảnh thoại rồi Bàn bài</button></div>`+(ok?"":kitFacts(["Vào một kiếp rồi mở lại trang mẫu để xem cảnh."],{group:false}))}})}catch(e){}
+window.ktalkSceneSample=ktalkSceneSample;
