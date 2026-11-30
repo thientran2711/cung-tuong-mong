@@ -23,7 +23,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(n,c,x)=>{if(!
     /* the rank lines (law C: counts flat, grade by rank) */
     const al=r=>stipList(r,false,false,false).filter(([k])=>alOf(k));o.lines=[0,3,7].map(r=>al(r).map(x=>x.join("×")));
     o.linesOk=[0,1,2,3,4,5,6,7].every(r=>{const L=al(r);const d=L.find(([k])=>alOf(k).kind==="dau"),n=L.find(([k])=>alOf(k).kind==="nen");return d&&!n&&alOf(d[0]).t===BAL.allot.oil.tier[r]&&d[1]===BAL.allot.oil.n[r]})&&new Set(BAL.allot.oil.n).size===1;/* ITEM-CULL: no candle line */
-    o.cold=stipList(3,true,false,false).filter(([k])=>alOf(k)).length===1;o.rankTxt=/lọ/.test(stipRankTxt(3))&&/cây/.test(stipRankTxt(3));
+    o.cold=stipList(3,true,false,false).filter(([k])=>alOf(k)).length===0;/* ITEM-CULL: cold palace had only the candle line → none */o.rankTxt=/lọ/.test(stipRankTxt(3))&&!/nến/i.test(stipRankTxt(3))&&!stipList(3,false,false).some(([k])=>alOf(k)&&alOf(k).kind==="nen");
     o.down=BAL.stip.down.aldau2==="aldau1"&&BAL.stip.down.aldau0===null&&!("alnen1" in BAL.stip.down);
     const r0=S.rank;const sh=[];for(let r=0;r<8;r++){S.rank=r;sh.push(+(alPrice(S,"dau",BAL.allot.oil.tier[r])/BAL.pay[r]).toFixed(3))}S.rank=r0;o.sh=sh;o.lawC=Math.max(...sh)-Math.min(...sh)<=.03;
     /* a month's goods: oil bottle with lượt + candles into the bag */
