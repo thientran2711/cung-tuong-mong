@@ -1040,4 +1040,4 @@ RV-E2-26 (re-reviewer review/d-evid-door 97ec6aeb, with/after lc51-b, Foreman D 
 E2-HOME-GUEST (MAIN 217 18:35Z, owner bug OD 30/11 ~18:30Z: announced visitor + tiếp/không tiếp + guest leaves + guest witness) | review/e2-home-guest | session_01DgYSWmJePxHmwhjzuuUxaD (opus, Foreman E2 c4) | RUNNING | 30/11 18:22Z
 E2-HT-SEEKS (MAIN 217 18:12Z, owner OD 30/11 ~18:10Z: HT comes because he misses her, shared art scene; replaces empTeaCard; on top of e-n17-empday-rv-e2 60ebad77) | review/e2-ht-seeks | session_01DgYSWojoYJEkbWuoheR7mZ (opus, Foreman E2 c4) | RUNNING | 30/11 18:22Z
 RV-E2-27 (reviewer review/e2-conc-up4 bb2d3555 + conc-up3-rv2-e2 471b1569, land together) | reports/e2-conc-up4-rv-e2.md | session_01DgYSWmBEAkrYNPAxd2yGb9 (opus, Foreman E2 c4) | RUNNING | 30/11 18:20Z
-STORY-SPINE (expert + audit + plan PDF; ORDER MAIN 217 17:05Z/17:12Z/18:02Z, OD L2958–2960) | dev/handover/reports/story-spine.* | (opening, Foreman D root) | RUNNING | 30/11 18:35Z
+STORY-SPINE (expert + audit + plan PDF; ORDER MAIN 217 17:05Z/17:12Z/18:02Z, OD L2958–2960) | dev/handover/reports/story-spine.* | session_01964izGHXHNmZc7rLNnuHVT (opus, Foreman D) | RUNNING | 30/11 18:35Z
