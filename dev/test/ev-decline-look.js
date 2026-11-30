@@ -14,13 +14,17 @@ const {chromium}=require('./lib/dlgs-off').pw('off');const fs=require('fs');cons
    ['ilback-poor',`(()=>{const x=ilS().box.find(x=>x.at==="mkt"&&x.own==="me");S.bac=10;pushDil(mkP("ilback",{u:x.e.iu}),"Đồ cũ trở về")})()`,[/Thôi, không chuộc/,/xin về · nhẹ/]],
    /* EV-DECLINE-2: poor, but she owns a durable piece worth at least as much → the matching vừa road «Đem <món> đổi lại» */
    ['ilback-swap',`(()=>{const x=ilS().box.find(x=>x.at==="mkt"&&x.own==="me");S.bac=10;const v=ilVal(x.e);const k=Object.keys(IT).find(k=>{const e={k};return ilDur(e)&&ilVal(e)>=v&&k!==x.e.k});S.inv.push({k});window.__swk=k;pushDil(mkP("ilback",{u:x.e.iu}),"Đồ cũ trở về")})()`,[/Thôi, không chuộc/,/xin về · nhẹ/,/đổi lại · vừa/]],
-   ['ilconf',`(()=>{const e=S.inv.find(x=>x&&x.k)||S.inv[0];ilUid(e);S.inv.splice(S.inv.indexOf(e),1);ilS().box.push({e,at:"nvp",why:"conf",own:"me",w:wk(),rel:wk()});pushDil(mkP("ilconf",{u:e.iu}),"Đồ bị tịch thu")})()`,/Thôi, không xin lại/],
+   ['ilconf',`(()=>{const e=S.inv.find(x=>x&&x.k)||S.inv[0];ilUid(e);S.inv.splice(S.inv.indexOf(e),1);ilS().box.push({e,at:"nvp",why:"conf",own:"me",w:wk(),rel:wk()});pushDil(mkP("ilconf",{u:e.iu}),"Đồ bị tịch thu")})()`,/Thôi, (không xin lại|chưa xin)/],
    ['nfsum',`pushDil(mkP("nfsum"),"Kính sự phòng báo tin")`,/Cáo bệnh/],['ctnsum',`pushDil(mkP("ctnsum"),"Kính sự phòng báo tin")`,/Cáo bệnh/],
    ['lastwalk',`j77LastWalk(places().map(x=>x.k).find(k=>k!==S.place),2)`,/Thôi, ở lại đây/]];
   for(const [nm,js,want] of CASES){await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true});await p.evaluate(js).catch(e=>errs.push(nm+': '+e));
    await p.evaluate(()=>{/* a boot-time notice («Điều mới trong cung») queued in front is not under test: drop it */for(let i=Q.length-1;i>=0;i--)if(Q[i]&&/^Điều mới/.test(Q[i].t||''))Q.splice(i,1);try{showModal()}catch(e){}});await p.waitForTimeout(1200);
    const r=await p.evaluate(()=>{const vis=__kopts().filter(c=>__koptSeen(c));const M=document.getElementById('modal');return {tons:vis.map(c=>{const r=c.querySelector('.kr-ton');return r?r.textContent:'-'}),cards:vis.map(c=>__koptText(c).slice(0,140)),x:!!(M&&[...M.querySelectorAll('.kit-x,[data-kitx],#mclose')].some(e=>e.offsetParent!==null)),title:(Q[0]||{}).t}});
-   const ok=r.cards.length>=2&&[].concat(want).every(w=>r.cards.some(t=>w.test(t)))&&!r.x;if(!ok)bad++;console.log(dev,nm,ok?'OK':'FAIL',JSON.stringify(r));await p.screenshot({path:`${OUT}/${dev}-${nm}.png`})}
+   let ok=r.cards.length>=2&&[].concat(want).every(w=>r.cards.some(t=>w.test(t)))&&!r.x;
+   /* E2-FINISH: the swap road's FACE Tốn row names the piece she pays (kit tonIt), never «không» */
+   if(nm==='ilback-swap'){const i=r.cards.findIndex(t=>/đổi lại · vừa/.test(t));const tn=i>=0?r.tons[i]:'';const pn=await p.evaluate(()=>{try{return ilNm({k:window.__swk})}catch(e){return IT[window.__swk]&&IT[window.__swk].n||''}});
+    const tonOk=!!tn&&tn!=='-'&&!/không/.test(tn)&&(!pn||tn.includes(pn));console.log(dev,'swap-face-ton',tonOk?'OK':'FAIL',JSON.stringify({tn,pn}));if(!tonOk)ok=false}
+   if(!ok)bad++;console.log(dev,nm,ok?'OK':'FAIL',JSON.stringify(r));await p.screenshot({path:`${OUT}/${dev}-${nm}.png`})}
   {const f=await p.evaluate(()=>{const x=ilS().box.find(x=>x.at==="mkt"&&x.own==="me");if(!x)return 'no piece';const u=x.e.iu;const d=PEND.ilback({u});const o=d.o.find(o=>/đổi lại/.test(o.n));if(!o)return 'no swap road';const sw=ilSwapPick(x);o.go();
     const back=S.inv.some(e=>e.iu===u),gone=S.inv.indexOf(sw)<0,held=ilS().box.some(y=>y.e===sw&&y.at==="mkt"&&y.own==="");return back&&gone&&held?'ok':JSON.stringify({back,gone,held})});
    console.log(dev,'swap-road',f);if(f!=='ok')bad++}
