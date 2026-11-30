@@ -6,7 +6,7 @@
    1. The visit is its own daily roll after the tablet flip: visCh(p) = BAL.visit (base + slope × (Sủng − minSung) + anK × Ân tình) × his nature
       (đa tình / lạnh lùng), capped; rare at low favour, more often at high favour; none within BAL.visit.gap days of the last one, none while she
       is pregnant, in lãnh cung, already has tonight, or he is gravely ill; one night per day (j75 ntTake through nightScene). empnight leaves the pool.
-   2. "Thắp đèn hầu rượu": he stays in HER palace — the night cards are the normal night (j8 night1 → night2 → nightFx, BAL.night) with the visit's
+   2. "Thắp đèn hầu rượu": he stays in HER palace — the night is the normal night screen (j8 night2: chamber + pillow set → nightFx, BAL.night; E2-NIGHT-FLOW) with the visit's
       own opening (no bath, no quilt); then on top: Sủng / Danh, every consort's jealousy, the consort whose tablet he left (ghen, quý ngươi −),
       the Hoàng hậu displeased, and the Thái hậu displeased by chance (her archetype, jtrong TH_ARCH.neg) for breaking the Kính sự phòng custom,
       scaled by her trọng (DEED.empvisit offends Lễ). The night's own closing card (jne kitNightEnd, KIT §62/§81) shows the whole night before → after with these extras, and the visit caption (r1: no second modal).
@@ -21,7 +21,7 @@ try{DEED.empvisit={"Lễ":-1}}catch(e){}
 /* the generic pool no longer draws it: the daily roll below decides */
 EVI.empnight.ok=()=>false;
 /* the daily % for one person (her S or the co-op friend entry) */
-function visCh(p){const V=B();if(!p||p.dead||p.alive===false||p.out||p.preg||(p.sung||0)<V.minSung)return 0;
+function visCh(p){const V=B();if(!p||p.dead||p.alive===false||p.out||pregShown(p)/* E2-NIGHT-FLOW: announced only */||(p.sung||0)<V.minSung)return 0;
  const an=p===S?(S.an||0):(p.an||0);let c=V.base+V.slope*((p.sung||0)-V.minSung)+V.anK*an;
  try{if(has("datinh"))c*=V.datinh;else if(has("lanhlung"))c*=V.lanhlung}catch(e){}return Math.max(0,Math.min(V.cap,c))}
 function empOk(){const V=B();if(!S||S.dead||S.mg)return false;const i=S.emp&&S.emp.ill;if(i&&(i.st||0)>=V.illSt)return false;
@@ -29,7 +29,7 @@ function empOk(){const V=B();if(!S||S.dead||S.mg)return false;const i=S.emp&&S.e
 /* the night already taken today blocks a visit, unless it is only the tablet's pick: the Emperor leaves the tablet for her (that consort loses it) */
 function ntOther(){const n=typeof ntTaken==="function"?ntTaken():null;if(!n)return null;const t=S.tonight&&S.tonight!=="me"?S.tonight:null;return t&&n.who===t.id?null:n}
 /* her own tablet tonight does not stop him: he comes himself instead of the sedan (the Kính sự phòng card goes) */
-function meOk(){let cy=false;try{cy=typeof cyTray==="function"&&!!cyTray(S)}catch(e){}return !S.out&&!S.preg&&!cy&&!ntOther()}
+function meOk(){let cy=false;try{cy=typeof cyTray==="function"&&!!cyTray(S)}catch(e){}return !S.out&&!pregShown(S)&&!cy&&!ntOther()}
 function showFor(now){const t=S.tonight&&S.tonight!=="me"?S.tonight:null,mine=S.tonight==="me";S.visW=day();
  if(mine)for(let i=Q.length-1;i>=0;i--)if(Q[i]&&Q[i].pid==="ksp")Q.splice(i,1);
  const d=mkP("empnight",{v:t&&t.id!=null?t.id:null,mine:mine?1:0});if(d){pushDil(d,"Ngự giá lâm cung");/* he is at her door tonight: never held / dropped by the event pacing gate (j68 evGate) */const m=Q.find(x=>x&&x.pid==="empnight"&&!x.must);if(m)m.must=1;if(now)try{if($("modal").hidden)showModal()}catch(e){}}}
@@ -38,7 +38,7 @@ window.visCh=visCh;
    while the loop runs (agDOn); the daily roll below is the old path (loop off) */
 window.visOk=function(p){if(!host()||!p)return false;if(p===S)return empOk()&&meOk();if(p.alive===false||p.out)return false;if(p.coop)return empOk();
  /* an NPC consort: his own health, her state, her own gap (p.visW); a night already taken by someone other than the tablet's pick stops him */
- const V=B();if(!S||S.dead||S.mg)return false;const i=S.emp&&S.emp.ill;if(i&&(i.st||0)>=V.illSt)return false;if(p.confined||p.preg)return false;
+ const V=B();if(!S||S.dead||S.mg)return false;const i=S.emp&&S.emp.ill;if(i&&(i.st||0)>=V.illSt)return false;if(p.confined||pregShown(p))return false;
  if(p.visW!=null&&day()-p.visW<V.gap)return false;return !ntOther()};
 window.visGo=function(p){const w=day();
  if(p===S||p.coop){if(S.emp)S.emp.visit={w,pid:p===S?(myPid()||"me"):p.id,nm:p===S?(S.name||""):(p.name||"")};
@@ -71,15 +71,17 @@ PEND.empnight=function(p){p=p||{};const V=B(),d=p0.call(this,Object.assign({o:od
   a.hint=lv=>`ngài nghỉ lại cung ta, được sủng ái và danh tiếng hơn đêm thường; nhưng phi tần ghen${lv>=1?(lost?`, ${lost.name} mất đêm mà oán`:"")+(T.p?", Thái hậu có thể phật ý":""):""}`;a.risk="có rủi ro";
   /* r1: keep the locks other modules put on this road (jcycle: her monthly days) — the cycle test caught them dropped */
   {const lk0=a.lk;a.lk=()=>{const n=ntOther();if(n)return `Đêm nay Hoàng thượng đã ở cung ${n.who==="me"?"ngươi":n.nm}`;return typeof lk0==="function"?lk0():(lk0||"")}}
-  a.go=()=>{if(lost&&S.ntk&&S.ntk.who===lost.id)S.ntk=null;S.visNight=day();S.visLost=lost?lost.id:null;S.visQ=q&&q!==S?1:0;nightScene();
-   if(Q[0]&&Q[0].pid==="prep"&&S.tonight==="me"){const n=mkP("vnight",{q:V.q});if(n)Q[0]={t:"Ngự giá lâm cung",h:n.t,opts:n.o,who:n.who,pid:n.pid,pp:n.pp}}else S.visNight=null}}
+  a.go=()=>{if(lost&&S.ntk&&S.ntk.who===lost.id)S.ntk=null;S.visNight=day();S.visLost=lost?lost.id:null;S.visQ=q&&q!==S?1:0;
+   /* E2-NIGHT-FLOW: straight into the night screen with the visit's own chamber (PEND.vnight text, no bath) and grade q (BAL.visit.q) */
+   window.__nsVia={via:"vis",q:V.q};try{nightScene()}finally{window.__nsVia=null}
+   if(Q[0]&&Q[0].pid==="night2"&&S.tonight==="me")Q[0].t="Ngự giá lâm cung";else S.visNight=null}}
  const c=d.o.find(o=>/^Khuyên ngài giữ long thể/.test(o.n||""));
  if(c){c.fx={duc:V.adviseDuc,sung:-V.adviseSung};if(!S.thDead)c.fx.th=V.adviseTh;c.x=`ngài về Dưỡng Hòa điện nghỉ${S.thDead?"":" · Thái hậu nghe tin, khen ngươi biết giữ lễ"}`;
   c.hint=lv=>`giữ lễ, được tiếng hiền${lv>=1&&!S.thDead?", Thái hậu hài lòng":""}; nhưng bệ hạ hơi cụt hứng`;c.risk="an toàn"}
  return d};
 /* the visit's night: the normal night cards (BAL.night), its own opening — no bath, no quilt */
 PEND.vnight=function(p){const d=PEND.night1({q:(p&&p.q)||B().q,vp:0});if(!d)return d;const E=S.emp;
- d.t=`<p>Cung nhân lui cả ra ngoài. Hoàng thượng cởi áo choàng, tự tay khép cửa, ngồi xuống bên án của ngươi.</p><p>Ngọn đèn ngươi vừa thắp soi chén rượu ấm${E&&E.mood>=2?"; ngài có vẻ mệt mỏi":""}. Đêm nay ngài nghỉ lại nơi này.</p>`;return d};
+ d.t=`<p>Cung nhân lui cả. Hoàng thượng tự tay khép cửa, ngồi xuống bên án của ngươi${E&&E.mood>=2?", vẻ mệt mỏi":""}.</p><p>Đêm nay ngài nghỉ lại nơi này.</p>`;return d};
 /* the visit's extras, once, right after the night itself (nightFx) */
 (function(){const n0=nightFx;nightFx=function(s){const vis=S&&S.visNight!=null&&day()-S.visNight<=1;const r=n0.apply(this,arguments);
  if(vis)try{S.visNight=null;visAfter()}catch(e){console.error("visit after",e)}return r}})();

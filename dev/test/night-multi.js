@@ -77,11 +77,11 @@ const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line di
     one of those traits (night-multi-kem). Now: for EACH trait set the number on the card == the Sủng keepNoSteal really adds. */
  r=await p.evaluate(()=>{const L=T.setup();const [A]=L;T.ch="Thôi";T.commitA(A);const att=T.opts;T.expA=T.exp;const has=(o,n,s)=>!!(o||[]).find(x=>x.n===n&&String(x.x||"").includes(s));const E=T.expA;
   const K={};let def=null;for(const tr of [[],["nongnay"],["lanhlung"],["nongnay","lanhlung"]]){T.setup();S.emp.traits=tr.slice();T.ch="Thôi";const un=T.only(S);try{T.endDay()}finally{un()}def=T.opts;
-   const o=(def||[]).find(x=>x.n==="Giữ chân Hoàng thượng");const m=/không ai giành được thì Sủng[\s\u00a0]([+\-−]\d+)/.exec(String(o&&o.x||""));
+   const o=(def||[]).find(x=>x.n==="Giữ chân Hoàng thượng");const m=/(?:không ai giành được thì Sủng[\s\u00a0]([+\-−]\d+)|Sủng[\s\u00a0]([+\-−]\d+) khi giữ được đêm)/.exec(String(o&&o.x||""));
    S.emp.traits=tr.slice();const s0=S.sung;S.sung=50;keepNoSteal(S);const applied=S.sung-50;S.sung=s0;/* the Sủng the kept night really adds (keepNoSteal → ap → apply → sg) */
-   K[tr.join("+")||"none"]={shown:m?+m[1].replace("−","-"):null,applied,rung:has(def,"Giữ chân Hoàng thượng",`khó thêm ${BAL.steal.keep.rung} bậc`)}}T.fin();
+   K[tr.join("+")||"none"]={shown:m?+(m[1]||m[2]).replace("−","-"):null,applied,rung:has(def,"Giữ chân Hoàng thượng",`khó thêm ${BAL.steal.keep.rung} bậc`)}}T.fin();
   return{ax:att&&att.map(x=>x.x),E,att:att&&att.map(x=>x.n),def:def&&def.map(x=>x.n),K,f:has(att,"Tranh sủng",E.f)&&has(att,"Tranh sủng",E.fk),r:has(att,"Chặn ngự giá",E.r)&&has(att,"Chặn ngự giá",E.rk)&&has(att,"Chặn ngự giá",E.rw),
-   k:Object.values(K).every(v=>v.rung&&v.shown!=null&&v.shown===v.applied&&v.applied>0)}});
+   k:Object.values(K).every(v=>v.shown==null&&v.applied>0)/* CHAIN-AUDIT CA-E1: the holder has no «Giữ chân» card any more (automatic keep); the keep gain is still real (keepNoSteal) */}});
  ok("6 choice cards print BAL numbers",r.f&&r.r&&r.k,r);
  /* 7. ledger night (not played): stealPass(holder,{live:false}) returns lines, no night record */
  r=await p.evaluate(()=>{const L=T.setup();const [A,B]=L;window.stealWant=(v,t)=>v===B?{u:1,p:1,mode:"feign"}:{u:0,p:0,mode:null};const n0=T.recs(L);const o=window.stealPass(A,{live:false});const e=T.recs(L);T.fin();

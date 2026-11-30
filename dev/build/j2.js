@@ -45,7 +45,6 @@ function pool(){const L=S.emp.likes,K=S.emp.known,tt=has("trongtai")?2:1;
   {n:"Nghỉ ngơi dưỡng sức",t:"Uống thuốc bổ, ngủ sớm.",c:{...BAL.ag.cx.rest.c},o:BAL.ag.cx.rest.o,w:{...BAL.ag.cx.rest.w},l:{}},
   {n:"Thêu khăn bán ra ngoài",t:"Lén nhờ cung nữ mang ra cửa Thần Vũ.",c:{suc:-10},o:od(BAL.odb.j2.odO_6),w:{bac:35},l:{danh:-4}},
   {n:"Làm thơ dâng lên",t:S.tai>=70?"Thơ ngươi đã truyền khắp cung, danh tiếng thêm vang.":"Tài hoa là con đường dài.",c:{suc:-5},o:od(BAL.odb.j2.odO_7+S.tai/2+artOE(S,"thi")),w:{sung:5,danh:S.tai>=70?6:4},l:{danh:-1}},
-  {n:"Cầu tự ở Phụng Tiên điện",t:"Thắp hương xin một hoàng tử.",c:BAL.tw.pray,o:od(BAL.tw.g.prayO),w:{},l:{},lock:S.fert>0||S.pray>0,t:"đang có hiệu lực",x:`${BAL.tw.g.pray} tháng dễ có thai hơn (nay có thai trong năm: ${seasonConcW().toLowerCase()})`,go:()=>S.pray=BAL.tw.g.pray},
   {n:"Phát chẩn cho cung nhân",t:"Ban bạc cho kẻ hầu nghèo.",c:{...BAL.ag.cx.alms.c},o:od(BAL.ag.cx.alms.o),w:{...BAL.ag.cx.alms.w},l:{}},
   {n:"Dưỡng nhan",t:"Ngọc trai nghiền, sữa dê tắm, ngủ đủ giấc.",c:{...BAL.ag.cx.face.c},o:od(BAL.ag.cx.face.o),w:{...BAL.ag.cx.face.w},l:{}},
   {n:"Luyện cầm kỳ thi họa",t:"Ngày đêm khổ luyện bên án thư.",c:{...BAL.ag.cx.arts.c},o:BAL.ag.cx.arts.o,w:{...BAL.ag.cx.arts.w},cx:"arts",x:typeof alLightNote==="function"?alLightNote("arts"):""},
@@ -82,7 +81,8 @@ function deal(){
  /* ILLNESS-CURE r3 (MAIN 185 Q3): the nhẹ road every mother has for a sick child (no bạc, no Y thuật) */
  const wk=live.filter(k=>k.hp<BAL.ag.cx2.kidWatch.hp&&(k.kIll||illOf(k))).sort((a,b)=>a.hp-b.hp)[0];
  if(wk)X.push({n:`Thức trông ${wk.name}`,t:`${wk.name} đang ốm, ngươi thức suốt đêm bên con, lau mồ hôi, sắc thuốc.`,c:{...BAL.ag.cx2.kidWatch.c},o:100,w:{},x:`Sức khỏe ${wk.name} +${BAL.ag.cx2.kidWatch.up}`,go:()=>{const t=kidCure(wk,BAL.ag.cx2.kidWatch.up,"rest");if(t)log(t)}});
- if(S.preg&&!S.fake)X.push(P3C.anthai(S));
+ /* E-N3-THAI (law 2): ONE «Giữ thai» set while pregnant (jgthai gtActs: An thai · Canh giữ · Xin che chở) and ONE «Cầu tự» set otherwise (jgthai cauActs; Cầu tự left the random pool); E2-N3-THAI-3 (law 2, RV-E2-9 FAIL 1): PREG-ROADS «Xin ngự y chăm thai» is the Vừa variant of this set (jgthai gtVua), no standalone card */
+ if(S.preg&&!S.fake)X.push(...(typeof gtActs==="function"?gtActs(S):[P3C.anthai(S)]));else if(typeof cauActs==="function")X.push(...cauActs());
  if(pregCanHide(S)){const a=pregAnnRoad(1);/* PREG-CARD: the same road as the «Báo hay giấu thai» card (j75 pregAnnRoad) */X.push({n:"Báo tin có thai",t:"Đang giấu thai. Báo tin thì được sủng ái, nhưng kẻ ác cũng biết.",c:{},o:100,fix:1,w:a.fx,x:a.x,go:a.go})}
  const s=STORY[S.origin.k];if(!S.st.done&&s.acts)X.push(...s.acts());
  X.push(...directActs());X.push(...illCards());
@@ -95,6 +95,13 @@ function directActs(){const A=[],mk=(p,i,n,t)=>{const a=talkOpts(p)[i];if(a)A.pu
  /* hotfix 11/15: the deck act is the "Thỉnh an" talk option (moves S.hh), not option 0 "Hỏi han sức khỏe" whose run() a deck act never calls */
  if(qOn())mk({kind:"hh",ref:rivals[0]},Math.max(0,talkOpts({kind:"hh",ref:rivals[0]}).findIndex(a=>a.n==="Thỉnh an")),"Thỉnh an Hoàng hậu",`Sang Càn Ninh cung vấn an Hoàng hậu ${rivals[0].name}.`);A.forEach(a=>{a.lock=false;a.b=0});
  mk({kind:"ksp"},0,"Hối lộ Kính sự phòng","Đút lót Tổng quản thái giám giữ thẻ bài.");
+ /* E-N2-NIGHT (owner 30/11 ~01:41Z core ≤2 taps; btn-count-3011 v2.1 KSP row): the Kính sự phòng book + his likes, sent by a servant like the bribe
+    (jamove), as Hành sự cards folded into door H6 «Xem sổ Kính sự phòng» (jact2 HSD, jone tiers). Same option objects as at Kính sự phòng (talkOpts ksp). */
+ {const kp={kind:"ksp"},L=talkOpts(kp),ix=n=>L.findIndex(a=>a&&a.n===n);const i1=ix("Xem sổ thị tẩm"),i2=ix("Hỏi sở thích Hoàng thượng");
+  if(i1>=0){const a1=L[i1];A.push(Object.assign({},a1,{n:"Xem sổ thị tẩm",t:"Sai người sang Kính sự phòng xem sổ thị tẩm.",lock:false,b:0,
+   /* the pop-up act shows the book through run() (j21); a deck card runs go(): the same book, as the Kính sự phòng card of j21 courtAct */
+   go:()=>{const h=typeof a1.run==="function"?a1.run():(typeof favorBook==="function"?favorBook(true):"");if(h&&typeof Q!=="undefined"){Q.unshift({t:"Sổ thị tẩm",who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,h});if(typeof showModal==="function")showModal()}}}))}
+  if(i2>=0)A.push(Object.assign({},L[i2],{n:"Hỏi sở thích Hoàng thượng",t:"Sai người hỏi Tổng quản Kính sự phòng điều Hoàng thượng thích hay không ưa.",b:0}))}
  return A}
 /* review ag-all-2 r2 A5 (OD 17/11 ~17:10Z (1), bạc only on success): an option whose bạc buys a person carries it in w (paid when it lands);
    she must still hold it to try (canPay), and the card's BẠI row says a failure costs no bạc (payWinFail: j17/j19/j25 card lines) */
@@ -184,7 +191,7 @@ function talkOpts(p){const E=S.emp,K=E.known,L=E.likes,b=bestArt(),v=p.ref;
    {n:"Nói thật lòng",o:od(cx2O(S,"true")),w:{...BAL.ag.cx2.true.w},l:{...BAL.ag.cx2.true.l},x:`biết thêm một điều ngài thích hay không ưa: ${chanceW(BAL.ag.cx2.true.disc)}`,go:()=>{if(roll(BAL.ag.cx2.true.disc))discover()}},
    {n:`Phô tài: ${b.n}`,c:{...BAL.ag.cx2.show.c},o:od(cx2O(S,"show")),w:{sung:BAL.ag.cx2.show.w.sung+b.l,danh:BAL.ag.cx2.show.w.danh},l:{...BAL.ag.cx2.show.l}},
    {n:K.flower?`Dâng ${L.flower}`:"Dâng một cành hoa",c:{bac:-BAL.deck.qf.bac},o:K.flower?100:od(BAL.deck.qf.o),w:{sung:K.flower?BAL.deck.qf.wKnown:BAL.deck.qf.w},l:{}}];
-  if(S.sung>=BAL.ag.cx2.favor.min)A.push({n:"Xin ân điển",o:od(cx2O(S,"favor")),w:{...BAL.ag.cx2.favor.w},l:{...BAL.ag.cx2.favor.l},fail:()=>{if(E.mood===3&&roll(BAL.ag.cx2.favor.angry))punish("làm phiền lúc thánh thượng nổi giận",0/* NHẸ: sếp OD 26/11 ~05:55Z · review/home-way */)}});
+  if(S.sung>=BAL.ag.cx2.favor.min)A.push({n:"Xin ân điển",o:od(cx2O(S,"favor")),w:favorW(S),l:{...BAL.ag.cx2.favor.l},fail:()=>{if(E.mood===3&&roll(BAL.ag.cx2.favor.angry))punish("làm phiền lúc thánh thượng nổi giận",0/* NHẸ: sếp OD 26/11 ~05:55Z · review/home-way */)}});
   if(has("chamchinh"))A.push({n:"Bàn chuyện triều chính",c:{...(BAL.ag.cx2.court.c||{})},o:od(cx2O(S,"court")),w:{...BAL.ag.cx2.court.w},l:{...BAL.ag.cx2.court.l}});
   return A}
  if(p.kind==="th"){if(false)return[{n:"Xin xăm ở Phật đường",o:100,fix:1,x:"rút hai quẻ, giữ quẻ tốt hơn",run:()=>{reLot(true);return "Ngươi thắp hương, xin một quẻ mới."}},];const t=liveRivals(false).filter(x=>x.ev>0).sort((a,c)=>c.ev-a.ev)[0];return[
@@ -204,7 +211,7 @@ function talkOpts(p){const E=S.emp,K=E.known,L=E.likes,b=bestArt(),v=p.ref;
   return A}
  if(p.kind==="chest"){if(sameHouse(S,v))return[];return[{n:"Cài đồ vào rương nàng",o:oddsCl(actOdds(S,v,"plant",{pen:-BAL.actHere.plant,here:1})),x:"chọn món đồ · tại chỗ, dễ hơn sai người",open:()=>{if(S.inv.some(e=>!e.h)&&can(2))pushDil(mkP("plantpick",{v:v.id,here:1}),"Cài đồ vào rương")}},
   {n:"Lục rương tìm chứng cứ",o:od(cx2O(S,"chest")),act:1,x:`${evSg(BAL.ag.ev.one)} nếu nàng có làm điều sai · lộ: bị phạt`,run:()=>{if(roll(od(cx2O(S,"chest")))){return chSearch(S,null,()=>evA(S,v,BAL.ag.ev.one))?`Lục được thư từ của ${v.name}: ${evSg(BAL.ag.ev.one)}.`:chMissed()?`Lục rương ${v.name}: ${chMissTxt(v)}`:`Lục rương ${v.name}: không thấy điều gì sai trái.`}relAdd(S,v,-BAL.ag.cx2.chest.rel);punish("lục lọi cung phi tần",1);return "Bị cung nhân bắt gặp."}}]}
- if(p.kind==="ty"){const A=[];if(illOf(S))A.push(P3C.treat(S));A.push({n:"Bài thuốc dễ thụ thai",c:{...BAL.ag.cx2.fert.c},o:100,x:`${BAL.ag.cx2.fert.m} tháng dễ có thai hơn`,go:()=>S.fert=BAL.ag.cx2.fert.m});
+ if(p.kind==="ty"){const A=[];if(illOf(S))A.push(P3C.treat(S));/* E-N3-THAI: the Thái y pop-up has the Giữ thai set while she is pregnant; the fertility recipe only while she is not */if(S.preg&&!S.fake&&typeof gtActs==="function")A.push(...gtActs(S));if(!S.preg)A.push({n:"Bài thuốc dễ thụ thai",c:{...BAL.ag.cx2.fert.c},o:100,x:`${BAL.ag.cx2.fert.m} tháng dễ có thai hơn`,go:()=>S.fert=BAL.ag.cx2.fert.m});
   if(!S.doctor)A.push({n:"Mời làm thái y tâm phúc",c:{...BAL.ag.cx2.doctor.c},o:100,x:"dễ phát hiện xạ hương và độc; bệnh của con nhẹ hơn",go:()=>S.doctor=1});
   /* WHISPER-TGT law 11 (MAIN 206 rec): 2+ children in need → «… cho con…» opens the kit person picker (kgp cards, the weakest first = the old
      auto pick, «Thôi»); the cost (c) is paid on the pick (fx), the khắc as before by the act tap. One child → as before. */

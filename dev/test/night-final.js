@@ -40,11 +40,11 @@ const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line di
  r=await p.evaluate(()=>{const L=T.fresh();const un=T.noNpc();const d0=wk();T.toEvening();const a={ton:S.tonight==null,nfP:S.nfP===wk(),khac:4-T.eveUsed,kspQ:Q.some(m=>m.pid==="ksp")};
   const b=T.recs(L);T.flipTo(S);a.choice=Q.some(m=>m.pid==="nfch");a.opts=(Q.find(m=>m.pid==="nfch")||{opts:[]}).opts.map(x=>x.n).join("/");T.ch="Thôi";T.endDay();const e=T.recs(L);un();
   a.me=e.me-b.me;a.tot=Object.keys(e).reduce((s,k)=>s+e[k]-b[k],0);a.day=(S.nightLog||[]).slice(-1)[0]===d0;a.next=wk()===d0+1;return a});
- ok("1 flip at the end of tối; she is flipped: Giữ chân / Thôi; her night, one record",r.ton&&r.nfP&&r.khac===4&&!r.kspQ&&r.choice&&r.opts==="Giữ chân Hoàng thượng/Thôi"&&r.me===1&&r.tot===1&&r.day&&r.next,r);
+ ok("1 flip at the end of tối; she is flipped: no card (CHAIN-AUDIT CA-E1: she keeps it herself); her night, one record",r.ton&&r.nfP&&r.khac===4&&!r.kspQ&&!r.choice&&r.opts===""&&r.me===1&&r.tot===1&&r.day&&r.next,r);
  /* 2. A flipped; she picks Tranh sủng and wins: her night, A none, no cost */
  r=await p.evaluate(()=>{const L=T.fresh();const A=L[0];const un=T.noNpc();T.toEvening();const b=T.recs(L);T.flipTo(A);const a={pickA:S.tonight===A,opts:(Q.find(m=>m.pid==="nfch")||{opts:[]}).opts.map(x=>x.n).join("/")};
   const s0=S.suc,d0=S.duc;T.ch="Tranh sủng";const rs=T.seq([.001]);const q=[];const m0=Q[0];T.drain(1);rs();a.cost=(S.suc!==s0)||(S.duc!==d0);a.sum=Q.some(m=>m.pid==="nfsum");T.endDay();un();const e=T.recs(L);a.me=e.me-b.me;a.A=e.r0-b.r0;a.tot=Object.keys(e).reduce((s,k)=>s+e[k]-b[k],0);return a});
- ok("2 her Tranh sủng wins: summons, one record (hers), A none, no cost",r.pickA&&r.opts==="Tranh sủng/Chặn ngự giá/Thôi"&&!r.cost&&r.sum&&r.me===1&&r.A===0&&r.tot===1,r);
+ ok("2 her Tranh sủng wins: summons, one record (hers), A none, no cost",r.pickA&&r.opts==="Thôi/Chặn ngự giá/Tranh sủng"/* CA-E1 tier order */&&!r.cost&&r.sum&&r.me===1&&r.A===0&&r.tot===1,r);
  /* 3. A flipped; NPC B attacks at the same moment and wins; she said Thôi: B recorded, true Sổ ghi line */
  r=await p.evaluate(()=>{const L=T.fresh();const A=L[0],B=L[1];const kp=BAL.steal.keep.npcP;BAL.steal.keep.npcP=0;const sw=window.stealWant;window.stealWant=v=>v===B?{u:1,p:.999,mode:"feign",o:95}:{u:0,p:0,mode:null};
   const os=oSteal;oSteal=function(a,m){return a===B?95:os.apply(this,arguments)};B.confined=0;
@@ -53,16 +53,16 @@ const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line di
  ok("3 NPC attack at the flip: B only, true line",r.A===0&&r.B===1&&r.me===0&&!r.wrong,r);
  /* 4. SHE is flipped, B (odds 85 = Rất vững) attacks. (a) she presses Giữ chân and it rolls a success → B drops one rung (Vững) and fails on a roll of 80 → her
        night + Sủng gain; (b) the same roll but she says Thôi → B wins (80 < 85), she gets the Kính sự phòng notice, B the night */
- r=await p.evaluate(()=>{const out={};for(const ch of ["Giữ chân Hoàng thượng","Thôi"]){const L=T.fresh();const B=L[1];const sw=window.stealWant;window.stealWant=v=>v===B?{u:1,p:.999,mode:"feign",o:85}:{u:0,p:0,mode:null};
+ r=await p.evaluate(()=>{const out={};for(const ch of ["Giữ chân Hoàng thượng"]){/* CHAIN-AUDIT CA-E1: the holder keeps automatically (no «Thôi» card for her any more) */const L=T.fresh();const B=L[1];const sw=window.stealWant;window.stealWant=v=>v===B?{u:1,p:.999,mode:"feign",o:85}:{u:0,p:0,mode:null};
    const os=oSteal;oSteal=function(a,m){return a===B?85:os.apply(this,arguments)};B.confined=0;B.sung=0;S.sung=50;
-   T.toEvening();B.confined=0;B.out=0;const b=T.recs(L);T.flipTo(S);const sg=S.sung;T.ch=ch;const rs=T.seq(ch==="Thôi"?[.80]:[.01,.80]);T.drain(1);rs();const a={sung:S.sung-sg,notice:Q.some(m=>m.t==="Kính sự phòng"&&!m.opts),x:JSON.parse(JSON.stringify(S.nfX||{}))};
+   T.toEvening();B.confined=0;B.out=0;const b=T.recs(L);const sg=S.sung;T.ch=ch;const rs=T.seq([.01,.80]);/* CA-E1: her keep is automatic, so the night resolves inside the flip: the rolls are set before it */T.flipTo(S);T.drain(1);rs();const a={sung:S.sung-sg,notice:Q.some(m=>m.t==="Kính sự phòng"&&!m.opts),x:JSON.parse(JSON.stringify(S.nfX||{}))};
    T.endDay();window.stealWant=sw;oSteal=os;const e=T.recs(L);a.me=e.me-b.me;a.B=e.r1-b.r1;a.tot=Object.keys(e).reduce((s,k)=>s+e[k]-b[k],0);out[ch]=a}
   out.gain=BAL.steal.keep.gain;out.rung=[nfRungDown(85,1),nfRungDown(50,1),nfRungDown(20,1),word(nfRungDown(85,1))];return out});
- {const g=r["Giữ chân Hoàng thượng"],t=r["Thôi"];
-  ok("4 defence: success drops every attack one rung; Thôi lets B win",g.x.def&&g.x.def.ok===1&&g.me===1&&g.B===0&&g.sung>0&&t.me===0&&t.B===1&&t.notice&&r.rung[3]===require("./odds-words.js").W[5],r)/* one rung under Rất vững = Vững (KIT_ODDS j0) */}
+ {const g=r["Giữ chân Hoàng thượng"];
+  ok("4 defence (automatic for the holder, CA-E1): success drops every attack one rung",g.x.def&&g.x.def.ok===1&&g.me===1&&g.B===0&&g.sung>0&&r.rung[3]===require("./odds-words.js").W[5],r)/* one rung under Rất vững = Vững (KIT_ODDS j0) */}
  /* 5. his own visit during the day: decided and played at once; no flip choice at the end of tối; one record */
  r=await p.evaluate(()=>{const L=T.fresh();const b=T.recs(L);S.buoi=1;used=0;Q.length=0;Q.push({t:"x",pid:"empnight",h:""});const x=Q[0];nightScene();Q.splice(Q.indexOf(x),1);
-  const a={held:S.tonight==="me",settled:!!(S.ntk&&S.ntk.who==="me"),prep:Q.some(m=>m.pid==="prep")};T.seen=[];
+  const a={held:S.tonight==="me",settled:!!(S.ntk&&S.ntk.who==="me"),prep:Q.some(m=>m.pid==="night2")/* E2-NIGHT-FLOW: straight into the night screen */};T.seen=[];
   T.drain();a.early=(S.nights||0)-b.me;T.endDay();a.choice=T.seen.length;const e=T.recs(L);a.me=e.me-b.me;a.tot=Object.keys(e).reduce((s,k)=>s+e[k]-b[k],0);return a});
  ok("5 his own visit: played at once, no flip choice, spent once",r.held&&r.settled&&r.prep&&r.early===1&&r.choice===0&&r.me===1&&r.tot===1,r);
  /* 6. invariant over 40 played days (no stubs, random choices): never more than ONE night record per day */
@@ -89,6 +89,6 @@ const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line di
   const j=Q[0]?Q[0].opts.findIndex(o=>o.n==="Thôi"):-1;if(j>=0)chooseM(j);
   for(let i=0;i<40;i++){await new Promise(z=>setTimeout(z,250));if(document.querySelector(".kcf-seal")){a.sealAfter=true;const e=document.querySelector(".kmov.kcf .kmend");a.end2=e&&e.textContent;a.res2=(document.querySelector(".kmov.kcf .kmres")||{}).textContent;if(e)e.click();break}}
   BAL.steal.choice.ms=ms;window.__bot=1;un();try{kmReset()}catch(e){}return a});
- ok("9 THỊ TẨM seal only after the resolve (she kept it)",r.scene&&!r.sealInScene&&/Thẻ bài của (ngươi|ta) được lật/.test(r.res||"")&&r.choice&&r.sealAfter&&/Chuẩn bị thị tẩm/.test(r.end2||"")&&/thị tẩm/.test(r.res2||""),r);
+ ok("9 the flip scene plays ONCE (CHAIN-AUDIT CA-E1): her card turned, button «Vào tẩm cung», no choice card and no second seal scene when she keeps it",r.scene&&!r.sealInScene&&/Thẻ bài của (ngươi|ta) được lật/.test(r.res||"")&&/Vào tẩm cung/.test(r.end||"")&&!r.choice&&!r.sealAfter,r);
  const pass=Object.values(R).every(x=>x.pass);
  console.log(JSON.stringify({pass,R,errs},null,1));await b.close();process.exit(pass&&!errs.length?0:1)})();

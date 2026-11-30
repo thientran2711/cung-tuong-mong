@@ -754,7 +754,7 @@ BAL.steal.cost={feign:{duc:0},road:{suc:0}};
 BAL.steal.m={feign:{b:30,w:{sung:.35},art:.75,win:{sung:1},lose:{sung:-3,duc:-1},rel:10,hh:0,ghen:15},
     road:{b:4,w:{sac:.35,sung:.25},art:2,win:{sung:8,danh:3},lose:{sung:-8,danh:-2},rel:18,hh:2,ghen:20}};
 BAL.steal.art={fav:1,dis:.75,neu:0};
-BAL.steal.keep={base:35,sung:.3,sac:.1,art:1,rung:1,gain:2,oan:1.5,npcP:.85};/* names agreed with night-final (jnf nfOdds "keep"): odds = base + Sủng×sung + Sắc×sac + best art×art + mood; gain = Sủng when nobody took her night; oan = × of the robbed hit; npcP = chance a flipped NPC presses it, costs nothing (night-final value) */
+BAL.steal.keep={base:35,sung:.3,sac:.1,art:1,rung:1,gain:2,oan:1.5,npcP:1/* CHAIN-AUDIT CA-E1 (law 1): she keeps her own tablet automatically → every NPC holder keeps too (was .85) */};/* names agreed with night-final (jnf nfOdds "keep"): odds = base + Sủng×sung + Sắc×sac + best art×art + mood; gain = Sủng when nobody took her night; oan = × of the robbed hit; npcP = chance a flipped NPC presses it, costs nothing (night-final value) */
 BAL.steal.ea={mat:5,r0:5,rMat:4,disc:35,w:2 /* draw weight of a month art his trait prizes (Trọng tài: Cầm/Kỳ/Thi/Họa · Mê sắc: Vũ); others 1 */};
 /* THE FLIP CHOICE timing (owner OD 16/11 22:45Z "Phải quyết định trong vòng 10 giây thôi"; jnf.js §2): ms = the countdown (timeout = Thôi);
    waitMs = the co-op host's cap waiting for the friend's choice. (keep.npcP lives in BAL.steal.keep above.) */
@@ -1440,7 +1440,7 @@ Object.assign(BAL.ag.day,{intentW:3});/* the 2nd goal of the day = BAL.ag.why.g3
    give    his bestowal = his choice from his regard (was a flat roll of the same %): × cl(b + (Sủng − ref)/div + Ân tình/anDiv, lo, hi) × his memory (jagemp) ×
            his mood × trait tr; th = the Thái hậu's (regard = her Thái hậu value) */
 BAL.ag.cx2={flat:{get o(){return BAL.odb.j2.odO_12},sd:5,w:{"sung":3},l:{"sung":-1},disc:25,g:{"sung":3}},true:{get o(){return BAL.odb.j2.odO_13},dd:3,nt:10,w:{"sung":2,"danh":2},l:{"sung":-2},disc:50,g:{"sung":2,"danh":2}},
- show:{c:{"suc":-5},get o(){return BAL.odb.j2.odO_14},k:10,w:{"sung":4,"danh":1},l:{"danh":-2},g:{"sung":4,"danh":1}},favor:{min:30,get o(){return BAL.odb.j2.odO_15},sd:3,w:{"bac":60},l:{"sung":-4},angry:40,g:{bac:6}},
+ show:{c:{"suc":-5},get o(){return BAL.odb.j2.odO_14},k:10,w:{"sung":4,"danh":1},l:{"danh":-2},g:{"sung":4,"danh":1}},favor:{min:30,get o(){return BAL.odb.j2.odO_15},sd:3,w:{"bac":60},ws:{"sung":3},poor:60,/* E2-N2-NIGHT-2 (law 3 name = result, MAIN 213 30/11; OD L2897 variant pick): Xin ân điển gives Ân sủng ws; only a doer short of bạc (bac < poor) is granted bạc w instead — j8 favorW, her card and every NPC alike */l:{"sung":-4},angry:40,g:{bac:6,sung:3}/* NPC pick weight: bạc need (short → bạc variant) + Sủng (ws), E2-N2-NIGHT-2 */},
  court:{c:{"suc":-5}/* TALK-MERGE law 2: NẶNG of the Emperor talk set → Sức 5 like the other NẶNG ways */,get o(){return BAL.odb.j2.odO_16},td:2,thi:3,w:{"sung":6,"danh":3}/* TALK-MERGE Q4: Sủng 4→6 */,l:{"sung":-2},g:{"sung":4,"danh":3}},vent:{pg:50,c:{"duc":-3},get rel(){return -BAL.eff.j2.go_3},g:{spite:5}},chest:{get o(){return BAL.odb.j2.odO_21},mat:5,get rel(){return -BAL.eff.j2.run},g:{spite:3,safe:3}},
  fert:{c:{"bac":-40},m:3,g:{kid:4}},doctor:{c:{"bac":-50},g:{safe:2,kid:3}},kidMed:{c:{"bac":-30},hp:80,get up(){return BAL.eff.j2.hpGo_2},g:{kid:4}},likes:{c:{"bac":-15},get o(){return BAL.odb.j2.odO_5},g:{"sung":2}},
  old:{get o(){return BAL.odb.j2.odO_22},td:5,g:{spite:3,safe:2}},nurse:{c:{"suc":-10},get o(){return BAL.odb.j20.odO},y:5,w:{"sung":4,"an":2},l:{"suc":-5},best:40,g:{"sung":5}},help:{p:50,get bac(){return BAL.bacFee.lend},get fail(){return -BAL.eff.j9.run_5},g:{bac:4,safe:2}},
@@ -1735,8 +1735,6 @@ BAL.ag.par3={on:1,
  /* 2e3: Mời đến cung ta (cx3:invite, worth = the liking she would win), Phòng bị (cx3:def_<order>, worth per order; spite bar for the theo dõi target) */
  invite:{g:{"ally":2}},petBuy:{g:{"danh":1,"safe":1},keep:40},petcare:{g:{"ally":2}},teach:{g:{"kid":2}},
  /* 2e3 toilette answers of an NPC (jtoilr toilRx*: Ghi hận / Mách Hoàng hậu after a slight, Cảm tạ / Tặng lại after praise, Hỏi bí quyết): weight b + traits, picked by mindPick with Xin lỗi / Cười trừ / Đáp lại */
- /* 2e3 an NPC maid summoned (jagmaid amNight): Tắm gội chờ giá vs Cáo bệnh — weights: go = b + rise (a seat free), decline = b + her master's jealousy odds (amJealP) / jD, × nết */
- sum:{go:{b:3,rise:3},no:{b:.3,jD:40,tr:{"Kín đáo":.5,"Khiêm nhường":.4}}},
  toil:{ans:{grudge:{b:.6,tr:{"Kiêu ngạo":1,"Xảo quyệt":1.5,"Tham vọng":.8}},tell:{b:.4,tr:{"Tham vọng":1,"Xảo quyệt":.8}}},praise:{thank:{b:2,tr:{"Kín đáo":1,"Kiêu ngạo":1}},give:{b:1,tr:{"Ân cần":1.5,"Khiêm nhường":1}}},ask:{ask:{b:1,tr:{"Khiêm nhường":1.5,"Ân cần":1}},no:{b:1.5,tr:{"Kiêu ngạo":2,"Tham vọng":1}}}},def:{g:{canh:{"safe":2},thudoc:{"safe":3},theodoi:{"safe":2,"spite":1},giuchung:{"safe":1.5}},foe:20}};
 /* Chia sẻ bí mật (P3T.secret, her talk and NPC↔NPC): a listener with malice above secretMal may keep it against the speaker, odds secretGrab */
 /* Mời đến cung ta (j21 inviteO, her button and an NPC host): odds = base + guest's liking of the host / affD + rank gap × rk; below hate the button says she will not come */
@@ -2565,8 +2563,10 @@ BAL.charge={C:{
  hd:{n:"Hại dung nhan",tier:"vua",band:3,pk:["tang vật"],wk:["lời khai người hầu"]},
  mh:{n:"Mưu hại tính mạng",tier:"nang",band:2,pk:["tang vật","dấu vết nơi ra tay"],wk:["lời khai người hầu","người tận mắt chứng kiến"]},
  vo:{n:"Vu oan giá họa",tier:"vua",band:2,pk:["thư từ giả mạo","dấu vết đồ bị cài"],wk:["lời khai kẻ được sai"]},
- tt:{n:"Tư thông",tier:"nang",band:1,pk:["tín vật, thư từ","sổ Kính sự phòng"],wk:["lời khai kẻ canh cửa","người tận mắt chứng kiến"]}},
- order:["tt","mh","vo","hd","mc","uh","il","vp"],
+ tt:{n:"Tư thông",tier:"nang",band:1,pk:["tín vật, thư từ","sổ Kính sự phòng"],wk:["lời khai kẻ canh cửa","người tận mắt chứng kiến"]},
+ /* PREG-ROADS (owner OD 30/11 ~06:00Z «tội khi quân» for hiding a pregnancy): a hidden pregnancy found out by someone else before she announces it */
+ kq:{n:"Khi quân giấu thai",tier:"vua",band:3,pk:["mạch án Thái y viện","sổ Kính sự phòng"],wk:["lời khai thái y"]}},
+ order:["tt","mh","kq","vo","hd","mc","uh","il","vp"],
  deed:{vp:"vp",il:"il",illbuy:"il",trip:"uh",batnat:"uh",uyhiep:"uh",steal:"uh",petsteal:"uh",thaopet:"uh",block:"uh",blockf:"uh",ksab:"uh",rumor:"uh",lygian:"uh",story:"uh",
   bribe:"mc",sbribe:"mc",sthreat:"mc",plot:"uh",old:"uh",caught:"uh",huydung:"hd",thathu:"hd",rash:"hd",pushp:"mh",phonghoa:"mh",
   xx:"vp",laydo:"uh",laydol:"uh",tyrob:"uh",tyrobl:"uh",tat:"uh",phatquy:"uh",nuoc:"uh",tea:"uh",ink:"uh",
@@ -2576,7 +2576,9 @@ BAL.charge={C:{
      deeds = the «thai không khớp sổ» row of Tư thông (table A, H), bribing Kính sự phòng = Mua chuộc */
   mlpoison:"mh",mlframe:"vo",mlhframe:"vo",mlbeat:"uh",ls:"tt",cyfake:"tt",cylie:"tt",cyforge:"mc",
   /* REAL-PROOF-2 (jcover): dealing with a witness is itself a deed — threat = Ức hiếp quấy phá, bribe = Mua chuộc, the attempt on a life = Mưu hại tính mạng */
-  wthreat:"uh",wbribe:"mc",wkill:"mh"},
+  wthreat:"uh",wbribe:"mc",wkill:"mh",
+  /* PREG-ROADS: hiding a pregnancy that someone found out = Khi quân giấu thai; buying the physician who cares for a pregnancy = Mưu hại tính mạng */
+  hidepreg:"kq",tycare:"mh"},
  tcStep:20,tcCap:2,bandWord:[2,5]/* chFind weight words: band ≤ [0] «tội nặng» · ≥ [1] «tội nhẹ» · else «tội vừa» */,srvHi:3,srvLo:1,matMid:2,matHigh:4,plantB:1,eyeCap:2,guardRk:4/* Phi (RANKS[4]) and up = Cung chủ, owner canon «Phi+ −1»; rv: was 5 = Quý phi */,guard:-1,missStep:1,missCap:6,
  fine:20,danh:-3,duc:-3,warnMat:2,accW:15/* Tố giác odds per piece of the proven charge (the j8 accuse weight per piece; rv: was typed in jcharge) */,
  /* charge-followups (b), D4 table A (reports/punish-reason.md): beside the charge's one punishment — Ức hiếp quấy phá: bồi uhPay lượng bạc to each person
@@ -2591,7 +2593,7 @@ BAL.charge={C:{
     deedAdd / deedOnce / mlCaught call). The weight = the evidence cap of that deed (jcharge chCapC) and its share of the «old» schemes. */
  actW:{poison:2,kpoison:2,slowpoison:2,pgift:2,musk:2,catswap:2,pond:2,pushp:2,kframe:2,frame:2,giahoa:2,plant:2,huydung:2,thathu:2,phonghoa:2,ksab:2,
   rumor:1,trip:1,lygian:1,bribe:1,block:1,blockf:1,steal:1,uyhiep:1,batnat:1,petsteal:1,thaopet:1,rash:2,laydo:1,laydol:1,tyrob:1,tyrobl:1,tat:1,phatquy:1,nuoc:1,tea:1,ink:1},
- w:{tryst:2,pm:2,caught:2,old:2,il:1,vp:1,xx:1,plot:1,illbuy:1,flirt:1,mangift:1,sbribe:1,sthreat:1,mlbeat:1,mlframe:1,mlhframe:1,cyfake:1,cylie:1,cyforge:1,wthreat:1,wbribe:1,wkill:2}};
+ w:{hidepreg:2,tycare:2,tryst:2,pm:2,caught:2,old:2,il:1,vp:1,xx:1,plot:1,illbuy:1,flirt:1,mangift:1,sbribe:1,sthreat:1,mlbeat:1,mlframe:1,mlhframe:1,cyfake:1,cylie:1,cyforge:1,wthreat:1,wbribe:1,wkill:2}};
 /* NGỰ HOA VIÊN AREAS (owner OD 24/11 ~15:40Z: second Dư đồ level, areas + head-counts, enter ONE area; plan dev/AREA_PLAN.md on review/ring-design-3; build jnhv.js, NHV-BUILD 25/11).
    vuon = the areas in garden-map order: acts = purposes from the j95 record (rule 1), net = nết pull for a plain walk (rule 3), x = crop of the stand-in garden painting
    for the area scene, hs = hotspot box on the garden map picture, cap = the one short line under the area row. near = overflow neighbours (rule 6); route = the Emperor's
@@ -2697,6 +2699,19 @@ BAL.charge.rkPlus=[0,0,0,1,1,1,2,2];/* owner 26/11 ~21:00Z: a plain COUNT by the
    names moved out of the evidence kinds pk). A found piece of a charge that still lacks witnesses goes to the witness store every other find
    (and always once its evidence is at the cap); presenting the charge spends its witnesses with its pieces. Same for her and for every NPC (law 1). */
 BAL.charge.wit={need:{nhe:0,vua:0,nang:1,tu:2},keep:8/* REAL-PROOF (owner 27/11 ~00:10Z): the most people kept per person and charge as «who really saw it» (t.wsee[c], jcharge chSawAdd); oldest drop first */};
+/* PREG-ROADS (owner OD 30/11 ~06:00Z «Câu 8 làm hết 3 ý đó»; laws 1/3/4/6): the three real roads of the «Báo hay giấu thai» card.
+   care = «Ngự y chăm thai»: the court physician (S.court.ty, a named person) cares for a KNOWN pregnancy until birth.
+     costM × BAL.thy.cost[rank] bạc once (the paid pulse visit price × costM); riskX = the natural miscarriage odds while he cares honestly (j8 pregMonthP);
+     badX = those odds while he is bought (a rival bribed him: jthaiy bribedBy, a j70 «Hại thai» plot through the physician, or a rival paid him off
+     here: buyP % a month for the most hostile rival who has buyBac bạc; she writes a «tycare» deed = Mưu hại tính mạng). npcP = % a month an NPC consort
+     with a known pregnancy and the bạc hires the same care (law 1). seeP = % a month her Tai mắt (per eye, cap seeCap) notice he was bought.
+   kq = «Khi quân giấu thai»: who finds a hidden pregnancy (a leak from the mạch án, seen at Thái y viện, a reader of the Kính sự phòng book, her own
+     Tai mắt on an NPC) holds the pieces of that charge at once (one real deed leaves its traces: chNeed). The belly showing while still hidden = proof
+     for the most hostile consort (bellyP %). Same for every consort (law 1). */
+/* care.suc = Sức the honest physician's «bồi bổ» gives; each visit (the hire tap and every month) picks ONE real result from the pool (law 2, OD L2732/L2733):
+   an thai this month (p.anthai, j8 halves the odds) · bồi bổ (Sức +suc) · finds a tainted gift in her chest = the ONE Giữ thai chest search (jgthai gtSoat, BAL.gthai.ev pieces against the giver; E2-N3-THAI-3).
+   E2-N3-THAI-3 (law 2): the hire is the Vừa variant «ngự y chăm thai» of the Giữ thai set (jgthai gtVua / gtNgy), no standalone card. */
+BAL.pgRd={care:{costM:4,riskX:.5,badX:1.5,buyP:20,buyBac:60,npcP:30,seeP:10,seeCap:60,suc:4},kq:{bellyP:60},father:{ev:1/* pieces of Tư thông her Tai mắt hold once they learn who fathered an NPC's child (j78 «father» secret) */}};
 /* REAL-PROOF-2 COVER (owner OD 27/11 ~00:15Z / ~00:24Z / ~00:38Z / ~00:50Z / ~00:57Z; jcover.js): every number of covering one's tracks, the same for her
    and every NPC. duc = Đức on ANY wicked deed (known or not) by the deed's weight — only where the road has no Đức cost of its own (ownDuc + ACT c.duc);
    danh = Danh when the deed is EXPOSED (caught red-handed / proven), by weight; trace.band = odds band (BAL.odds.cut) that a deed done in an action leaves
@@ -2746,3 +2761,25 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
    npc    = an NPC master sends a servant to outside work when Chủ tin < ngoaiTin (and ≥ BAL.svt.tin.out, below that jsvt returns her), calls her back at
             ≥ backTin; ngoaiRoll = odds a month. */
 BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
+/* E-N3-THAI (jgthai, law 4): «Giữ thai» + one «Cầu tự» set.
+   see  = added to oSee(t, ps) (the ONE caught odds) while pregnant, by guard tier [–, nhẹ, vừa, nặng]
+   m    = months the guard lasts by tier (× TUAN.length tuần); pond = the pond-push loss roll by guard tier (j9; [0] = the old 60)
+   v    = Vừa «Canh giữ long thai» price · n = Nặng «Xin che chở long thai» gift (odds / gate / gain / loss / months of che chở = BAL.ag.cx.hhShield)
+   cau  = Nặng «Cầu con»: price, odds bonus over Cầu tự (BAL.tw.g.prayO), months of both pray + fert · g = NPC goal weights (par3 provider)
+   E2-N3-THAI-3 (RV-E2-9 FAIL 1/3): trip = the «Ngáng chân» loss roll by guard tier (j9 trip; [0] = the old typed 25), the pond twin's ratios ·
+   ev = pieces the ONE chest search (gtSoat) gives against the giver of a found xạ hương (was BAL.pgRd.care.taintEv 1) ·
+   anX = the natural miscarriage odds × this in a month of an thai (j8 pregMonthP, was a typed /2). An thai and an HONEST ngự y (BAL.pgRd.care.riskX)
+   do not multiply: the stronger one counts (×min), so «An thai every month + ngự y» = either alone, never below LIVE's loss rate by stacking;
+   a BOUGHT ngự y (badX > 1) still worsens the month (× anX × badX). */
+BAL.gthai={see:[0,8,20,32],m:{1:1,2:2,3:3}/* RV-E2-9: an object by tier, not the literal [0,1,2,3] (one-core-guard reads every [0,1,2,3] index list in the game as a copy of it) */,pond:[60,50,35,20],trip:[25,20,15,8],ev:1,anX:.5,v:{bac:30},n:{bac:50,cx:1.25/* E2-N3-THAI-3 law 2: Nặng gift ≥ the ngự y price (BAL.pgRd.care, the dearest Vừa) × cx, so Tốn Nhẹ < Vừa < Nặng at every rank */},cau:{bac:70,suc:10,oB:20,m:3},g:{kid:3,safe:2}};
+/* E2-NIGHT-FLOW (owner OD 30/11 ~13:50Z A/B + ~13:35Z; j8 PEND.night2, j75 rivalNight / npcPillow; law 4 one core):
+   q = the night's base grade now that the dress-up step is gone (the Kính sự phòng bath every summoned woman gets = the old VỪA prep rung),
+       + the jewellery she wears (prepJb) — her and every NPC;
+   nhe = NHẸ «Tựa vai lắng nghe» (no roll): Sủng +sung, Ân tình +an; disc = chance he tells her one more thing he likes (j1 discover);
+   vua = VỪA «Xin ân»: odds od(BAL.odb.j8.odO1 + Ân tình/2 + night grade × sK); who: a servant in trouble (s.trouble within trWk tuần),
+       a son whose favour (fond) < fondLow, her family (short of bạc: bạc < poor) — need weights `need`, highest asked; loy = the servant's
+       thiện cảm when he pardons; the gains of the family / son = BAL.eff.j8 danhGo / bacGo / fondGo, hỏng = BAL.eff.j8.sungGo;
+   hid = a night while the pregnancy is not announced: mis = động thai odds, see = Kính sự phòng / thái y notice odds (→ khi quân, jpregroads);
+   npc = an NPC's pick among the three by her need (nhẹ when neither spite nor need): need ≥ vua.need.poor → Xin ân. */
+BAL.pillow={get q(){return BAL.tier.prep.q[1]},nhe:{sung:1,get an(){return BAL.eff.j8.anLean},disc:30},
+ vua:{sK:4,poor:60,trWk:4,fondLow:40,loy:10,need:{sv:3,kid:2.5,kidOk:1.5,poor:2,fam:1}},hid:{mis:8,see:15}};
