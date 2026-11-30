@@ -24,6 +24,9 @@ P11.tiers=Object.assign({},P11.tiers||{});for(const id of [].concat(EV.L2.mua,EV
 const P10=DOOR.byK("P10");if(P10&&P10.acts){P10.acts.a=(P10.acts.a||[]).concat((P10.acts.a||[]).includes("dbtrom")?[]:["dbtrom"]);P10.tiers=Object.assign({},P10.tiers||{},{"a:dbtrom":"nặng"})}
 DOOR.names=new Set(DOOR.T.map(r=>r.n));
 if(typeof ONE==="object"&&ONE&&ONE.M){ONE.M.P11={mode:"keep"};delete ONE.M.P12;delete ONE.M.P15}
+/* two-way (law 1): an NPC deed reads its tier from the row it sits in — read here every time (another module may rebuild a row's tiers) */
+EV.tiers=Object.assign({},P11.tiers,{"a:dbtrom":"nặng"});
+{const o0=DOOR.ofId;DOOR.ofId=function(id){const m=o0.apply(this,arguments);try{if(m&&EV.tiers[id]&&(m.r.k==="P11"||id==="a:dbtrom"))m.tier=EV.tiers[id]}catch(e){}return m}}
 /* the member that suits her best now: enabled first, then the best odds (her odds of that act on v), then the listed order */
 function evOdds(m,v){try{const k=String(m.id||"").slice(2);const A=typeof ACT==="object"&&ACT[k];return A&&typeof A.o==="function"&&v?(+A.o(S,v)||0):0}catch(e){return 0}}
 function evPick(M,ids,v){const L=M.filter(m=>ids.includes(m.id));if(!L.length)return null;const on=L.filter(m=>!m.off);const P=on.length?on:L;

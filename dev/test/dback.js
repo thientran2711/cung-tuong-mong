@@ -10,24 +10,24 @@ async function run(vp,tag){const b=await chromium.launch();const ctx=await b.new
   const L=liveRivals(true).filter(x=>!x.queen&&!sameHouse(S,x));const v=L[0],w=L[1];S.rank=Math.max(S.rank,2);try{k61Meet(v,"Gặp mặt",3)}catch(e){}/* j61: acts only on a person she can name */
   /* her real deeds so a holder can have real pieces (law 6a) */
   S.wrongs=[];S.dw=0;S.schemes=0;S.dws=0;S.evc={};deedAdd(S,"trip",v,1,"ngáng chân");deedAdd(S,"rumor",v,1,"tung tin đồn");deedAdd(S,"frame",w,2,"vu oan");
-  v.evm=v.evm||{};v.evm.me=0;v.evc={};const put=(h,n)=>{evA(h,S,n);return evG(h,S)};
+  v.evm=v.evm||{};v.evm.me=0;v.evc={};const put=(h,n)=>{evA(h,S,n,"nhe");return evG(h,S)}/* D-EVID-DOOR: pieces of her Nhẹ pool (3 pools, OD L2934) */;
   ok(put(v,3)===3,'v holds 3 real pieces on her: '+evG(v,S));
   /* ACT presence + kit door */
-  ok(["dbdoi","dbmua","dbtrom"].every(k=>ACT[k]),'three ACTs');const r=DOOR.byK("P15");ok(r&&r.n==="Đòi lại chứng cứ"&&r.tiers["a:dbdoi"]==="nhẹ"&&r.tiers["a:dbmua"]==="vừa"&&r.tiers["a:dbtrom"]==="nặng",'door P15 with 3 tiers');
-  ok(ONE.mode("P15")==="tier",'jone TIER mode');ok(DOOR.ofKey("dbtrom")&&DOOR.ofKey("dbtrom").tier==="nặng",'two-way: NPC deed tier = nặng');
-  const i=rivals.indexOf(v);const G=rvGroups(v,i);const html=JSON.stringify(G);ok(/Đòi lại chứng cứ/.test(html),'Hậu cung card shows the door');
-  const M=DOOR.cardM(i,r);ok(M.length===3,'door members on the card: '+M.map(m=>m.id).join(","));
+  ok(["dbdoi","dbmua","dbtrom"].every(k=>ACT[k]),'three ACTs');const r=DOOR.byK("P11");ok(r&&r.n==="Chứng cứ"&&(r.acts.a||[]).includes("dbdoi")&&(r.acts.a||[]).includes("dbmua")&&!DOOR.byK("P15")&&!DOOR.byK("P12")&&DOOR.ofKey("dbtrom").k==="P10",'D-EVID-DOOR: Đổi chác + Mua lại live in the ONE door «Chứng cứ» (P11, Giao dịch L2); P12 / P15 folded; the theft in «Lấy của» (P10)');
+  ok(ONE.mode("P11")==="keep"&&typeof EVDOOR==="object",'door engine: P11 custom two-level rows (jevdoor)');ok(DOOR.ofKey("dbtrom")&&DOOR.ofKey("dbtrom").tier==="nặng",'two-way: NPC deed tier = nặng');
+  const i=rivals.indexOf(v);const G=rvGroups(v,i);const html=JSON.stringify(G);ok(/Chứng cứ|Đổi chác|Mua lại/.test(html),'Hậu cung card shows the door');
+  const M=DOOR.cardM(i,r).filter(m=>/^a:db/.test(m.id));ok(M.length===2,'door members on the card (P11): '+M.map(m=>m.id).join(","));
   ok(M.every(m=>/tốn:/.test(m.x)&&/thành:/.test(m.x)),'every member line has Tốn + Thành: '+M.map(m=>m.x).join(" | "));
   ok(!M.some(m=>/%|\d+\s*phần trăm/.test(m.x)),'no % (law 7)');ok(M.every(m=>KIT_ODDS.some(o=>m.x.includes(o))),'odds word on every member');
   /* hidden when the holder holds nothing */
-  const iw=rivals.indexOf(w);w.evm=w.evm||{};w.evm.me=0;w.evc={};ok(!/Đòi lại chứng cứ/.test(JSON.stringify(rvGroups(w,iw))),'no door on someone who holds nothing on her');
+  const iw=rivals.indexOf(w);w.evm=w.evm||{};w.evm.me=0;w.evc={};ok(!/Đổi chác|Mua lại/.test(JSON.stringify(rvGroups(w,iw))),'no get-back road on someone who holds nothing on her');
   /* in person (Dư đồ ring / pop-up, jamove amMore): trade + buy face to face, the theft at her palace (BAL.df) */
   {const sp=S.place;S.place=palaceOf(v);S.where=S.where||{};S.where[v.id]=palaceOf(v);let ro=null;try{const e=S.roster.P["v"+v.id];if(e){ro=e[j95kh()][0];e[j95kh()][0]=palaceOf(v)}}catch(e){}S.visit=S.visit||{k:palaceOf(v)};const pp={kind:"rival",ref:v,name:v.name};const Mi=DOOR.more(pp,r).map(m=>m.id);
    ok(together(S,v)&&Mi.includes("a:dbdoi")&&Mi.includes("a:dbmua"),'face to face (pop-up / ring door): Đổi chác + Mua lại: '+Mi.join(","));
-   const Mp=DOOR.more({kind:"chest",ref:v,name:v.name},r).map(m=>m.id);ok(Mp.includes("a:dbtrom")&&!Mp.includes("a:dbdoi"),'her palace chest (she away or not): the theft row only: '+Mp.join(","));S.place=sp;S.visit=null;delete S.where[v.id];try{if(ro!=null)S.roster.P["v"+v.id][j95kh()][0]=ro}catch(e){}}
+   const Mp=DOOR.more({kind:"chest",ref:v,name:v.name},DOOR.byK("P10")).map(m=>m.id);ok(Mp.includes("a:dbtrom")&&!Mp.includes("a:dbdoi"),'her palace chest (she away or not): the theft row only: '+Mp.join(","));S.place=sp;S.visit=null;delete S.where[v.id];try{if(ro!=null)S.roster.P["v"+v.id][j95kh()][0]=ro}catch(e){}}
   /* panel section */
-  const E=evidenceOf(v);ok(E.onMe===3&&E.back.length===3&&E.back[0].n==="Đổi chác · nhẹ",'evidenceOf carries onMe + 3 tier rows');
-  Q.length=0;kitEvidencePanel(v);const m=Q[0];const ph=JSON.stringify(m||{});ok(/Đòi lại chứng cứ/.test(ph)&&/Nàng nắm chứng cứ về ngươi \(3\)/.test(ph)&&/data-kevact=\\"dbmua\\"/.test(ph),'Chứng cứ panel: section + rows');Q.length=0;
+  const E=evidenceOf(v);ok(E.onMe===3&&E.back.some(a=>a.k==="dbtrom")&&E.acts.some(a=>a.k==="dbdoi")&&E.acts.some(a=>a.k==="dbmua"),'evidenceOf carries onMe; Đổi chác + Mua lại join the door rows, the theft stays below');
+  Q.length=0;kitEvidencePanel(v);const m=Q[0];const ph=JSON.stringify(m||{});ok(/Nàng nắm chứng cứ về ngươi \(3\)/.test(ph)&&/Giao dịch · nhẹ/.test(ph)&&/data-kevact=\\"dbtrom\\"/.test(ph),'Chứng cứ panel: section + door rows (Giao dịch → Mua / Đổi)');Q.length=0;
   /* card chip opens the panel */try{k61Meet(v,"Gặp mặt",3)}catch(e){}
   ok(new RegExp(`kchipb" data-kev="${v.id}"[^>]*>(Nắm 3 chứng cứ của ngươi|Chứng cứ \\d+/\\d+|Đủ chứng cứ)`).test(rvCard(v,i)),'person card: the kit chip «Chứng cứ M/N ›» that opens the panel is there: '+((rvCard(v,i).match(/<div class="chips">.*?<\/div>/)||[""])[0]).replace(/<img[^>]*>/g,"").slice(0,400));
   /* NHẸ: trade with one of her pieces on v (success) */
@@ -59,7 +59,7 @@ async function run(vp,tag){const b=await chromium.launch();const ctx=await b.new
   const f2=`${SHOT}/dback-panel2-${tag}.png`;await p.screenshot({path:f2});shots.push(f2);
   await p.evaluate(()=>{const el=[...document.querySelectorAll('button.ka,button.opt')].filter(e=>/Sai người lấy trộm/.test(e.textContent)).pop();if(el)el.scrollIntoView({block:"end"})});await sleep(400);
   const f3=`${SHOT}/dback-panel3-${tag}.png`;await p.screenshot({path:f3});shots.push(f3);
-  await p.evaluate(()=>{Q.length=0;const v=liveRivals(true).filter(x=>!x.queen&&!sameHouse(S,x))[0];pushDil(mkP("door",{r:rivals.indexOf(v),k:"P15"}),"Đòi lại chứng cứ");render()});await sleep(900);
+  await p.evaluate(()=>{Q.length=0;const v=liveRivals(true).filter(x=>!x.queen&&!sameHouse(S,x))[0];pushDil(mkP("door",{r:rivals.indexOf(v),k:"P11"}),"Chứng cứ");render()});await sleep(900);
   const f4=`${SHOT}/dback-door-${tag}.png`;await p.screenshot({path:f4});shots.push(f4)}
  const ox=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);await b.close();return {R,errs,ox,shots}}
 (async()=>{let bad=0;for(const [vp,tag] of [[{width:755,height:1000},'fold'],[{width:1180,height:820},'ipad']]){const {R,errs,ox,shots}=await run(vp,tag);
