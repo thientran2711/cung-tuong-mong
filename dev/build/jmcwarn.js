@@ -44,9 +44,9 @@ function mcwNpc(h,t){const k=key(t);const H=mcwHeld(t);
  for(const o of [S].concat(rivals||[])){if(!o||o===t||(o!==S&&(o.alive===false||o.out)))continue;for(const s of (o.staff||[])){if(!s||s.coop||s.spyFor==null||String(s.spyFor)!==String(k))continue;
   if(!roll(BAL.mcw.npcCut))continue;s.spyFor=null;if(t===S)try{log(`<span class="r">${s.name} (người hầu cung ${o===S?"ngươi":o.name}) nghe phong thanh tội mua chuộc của ngươi sắp lộ, lặng lẽ thôi làm tai mắt.</span>`)}catch(e){}}}
  if(t===S&&h&&h!==S){const mine=(h.staff||[]).some(s=>s&&s.spyFor==="me");if((+S.mat||0)>=BAL.charge.warnMat||mine){S.mcwMe=S.mcwMe||{};const hk=String(key(h));if((S.mcwMe[hk]||0)<H.n){S.mcwMe[hk]=H.n;
-  try{log(`Tai mắt báo: ${typeof NM==="function"?NM(h):h.name} đã nắm ${chHave(h,S,"mc")}/${H.need} chứng tội mua chuộc người hầu của ngươi; bị tố thì phạt bổng ${BAL.charge.fine} lượng, người hầu ngươi mua bị đuổi khỏi cung.`)}catch(e){}}}}}
+  try{log(`Tai mắt báo: ${typeof NM==="function"?NM(h):h.name} đã nắm ${chHave(h,S,"mc")}/${H.need} chứng cứ tội nhẹ về ngươi (có tội mua chuộc người hầu); bị tố thì phạt bổng ${BAL.charge.fine} lượng, người hầu ngươi mua bị đuổi khỏi cung.`)}catch(e){}}}}}
 function mcwHit(h,t){if(!t||h===t)return;try{mcwWarnMe(t)}catch(e){console.error("mcwWarnMe",e)}try{mcwNpc(h,t)}catch(e){console.error("mcwNpc",e)}}
-(function(){if(typeof evA!=="function")return;const e0=evA;evA=function(h,t,n,c){const r=e0.apply(this,arguments);try{if(n>0&&r>0&&t&&h&&h!==t&&CHLASTC&&CHLASTC.t===t&&CHLASTC.c==="mc")mcwHit(h,t)}catch(e){console.error("mcw",e)}return r}})();
+(function(){if(typeof evA!=="function")return;const e0=evA;evA=function(h,t,n,c){const r=e0.apply(this,arguments);try{if(n>0&&r>0&&t&&h&&h!==t&&CHLASTC&&CHLASTC.t===t&&chHasK(t,CHLASTC.c,"mc"))mcwHit(h,t)}catch(e){console.error("mcw",e)}return r}})();
 /* the monthly servant tick (j42 srv month): old saves, co-op seats */
 function mcwMonth(v){try{mcwWarnMe(v)}catch(e){}}
 /* the warning card: three tiers + keep going */
