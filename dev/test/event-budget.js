@@ -22,31 +22,44 @@ const [,,PAGE]=process.argv;
   S.evcCtD=null;S.evcCtP=null;
   return R});
 
- const W=()=>p.waitForTimeout(700);const E=async f=>{const r=await p.evaluate(f);for(const x of r||[])R.push(x)};
- /* TEST SETUP ONLY: the life-start result card (jverdict #rtoast «Tiếp ▸») holds every new card until it is seen — take it down as a tap would */
- await p.evaluate(()=>{const t=document.getElementById("rtoast");if(t){t.hidden=true;t.className="";t.style.display="none"}});await p.waitForTimeout(300);
- await p.evaluate(()=>{S.evcCtD=null;S.evcCtP=null;S.evc=null;EVCW.length=0;Q.length=0;$("modal").hidden=true;window.__d0=wk();
-  window.__c1={t:"Tết Đoan ngọ · Thi hát",ctk:"doanngo",must:1,opts:[{n:"Vào thi",fx:{}},{n:"Bỏ thi",fx:{}}],who:pEmp()};
-  window.__c2={t:"Hội Phượng · Lời mời: Thi thêu",pid:"j71i",pp:{k:"phoenix"},must:1,opts:[{n:"Ghi tên",fx:{}},{n:"Không dự",fx:{}}],who:pEmp()};Q.push(__c1);showModal()});await W();
- await E(()=>[[Q[0]===__c1&&evcZ().ct,"first contest of the day is shown (z.ct = its key) "+JSON.stringify(S.evc)],[S.evcCtD===__d0,"the contest day is remembered (S.evcCtD)"]]);
- await p.evaluate(()=>{Q.shift();$("modal").hidden=true;Q.push(__c2);showModal()});await W();
- await E(()=>[[!Q.includes(__c2)&&EVCW.some(w=>w.m===__c2&&w.k==="ct"),"a second contest the same day waits in EVCW (not shown)"]]);
- await p.evaluate(()=>{window.__t0=[S.turn,S.tuan];S.tuan=0;S.turn+=Math.ceil((BAL.evc.wait+2)/3)+1;Q.length=0;$("modal").hidden=true;S.mg=null;evcRelease()});await W();
- await E(()=>{const r=[[Q.includes(__c2)||EVCW.length===0&&JSON.stringify(Q).length>=0&&Q.indexOf(__c2)>=0,`after ${wk()-__d0} days (wait ${BAL.evc.wait}) the held contest still comes (never dropped) q=${Q.map(m=>m.t)}`]];S.turn=__t0[0];S.tuan=__t0[1];Q.length=0;EVCW.length=0;S.evcCtD=null;$("modal").hidden=true;return r});
- await p.evaluate(()=>{window.__n0=JSON.stringify(S.logs||[]).length;window.__i1={t:"Áo trái mùa",h:"<p>Nội vụ phủ đưa áo mùa mới tới các cung.</p>",__evcW:1};Q.push(__i1);showModal()});await W();
- await E(()=>[[!Q.includes(__i1)&&JSON.stringify(S.logs).includes('Áo trái mùa'),"plain world info card → Sổ ghi line, no frame"]]);
- for(const [t,card,want] of [["a world card WITH a gain row stays a frame",'{t:"Thánh thượng ban thưởng",h:\'<p>Được ban: <span class="g">Sủng +2</span></p>\',__evcW:1}'],["a must card stays a frame",'{t:"Thánh chỉ",h:"<p>x</p>",must:1,__evcW:1}'],["her own act\'s card stays a frame",'{t:"Việc riêng",h:"<p>x</p>",__evcW:0}']]){
-  await p.evaluate(`Q.length=0;$("modal").hidden=true;window.__ix=${card};Q.push(__ix);showModal()`);await W();await E(new Function(`return [[Q[0]===__ix,"${t}"]]`))}
-
+ const E=async f=>{const r=await p.evaluate(f);for(const x of r||[])R.push(x)};
+ /* paint gate: driven through evcGate (the jevc gate itself, the same function showModal calls), so the checks do not depend on the other showModal
+    wrappers in front of it (life-start toast / verdict holds of this test page — the open harness issue of the first worker) */
+ await E(()=>{const R=[];const ok=(c,m)=>R.push([!!c,m]);S.evcCtD=null;S.evc=null;EVCW.length=0;Q.length=0;const d0=wk();
+  const c1={t:"Hội Phượng · Thi bắn cung",ctk:"phoenix",must:1,opts:[{n:"Vào thi",fx:{}},{n:"Bỏ thi",fx:{}}],who:pEmp()};
+  const c2={t:"Thi tài ngày Thất tịch · Lời mời",pid:"j71x",pp:{kk:"tai"},must:1,opts:[{n:"Ghi tên",fx:{}},{n:"Không dự",fx:{}}],who:pEmp()};
+  Q.push(c1);evcGate();ok(Q[0]===c1,"first contest card of the day passes the gate");evcSeen(c1);
+  ok(evcZ().ct==="f:phoenix"&&S.evcCtD&&S.evcCtD.w===d0&&S.evcCtD.k==="f:phoenix","the contest day is marked (z.ct + S.evcCtD {w,k})");
+  Q.length=0;Q.push(c2);evcGate();ok(!Q.includes(c2)&&EVCW.some(w=>w.m===c2&&w.k==="ct"),"a second contest card (another contest's invitation) the same day waits in EVCW");
+  const t0=[S.turn,S.tuan];S.turn+=Math.ceil((BAL.evc.wait+2)/3)+1;S.evc=null;Q.length=0;S.mg=null;evcRelease();
+  ok(Q.includes(c2),`after more than wait ${BAL.evc.wait} days the held contest card still comes (never dropped)`);
+  S.turn=t0[0];S.tuan=t0[1];Q.length=0;EVCW.length=0;S.evcCtD=null;S.evc=null;
+  const n0=JSON.stringify(S.logs||[]).length;const i1={t:"Áo trái mùa",h:"<p>Nội vụ phủ đưa áo mùa mới tới các cung.</p>",__evcW:1};Q.push(i1);evcGate();
+  ok(!Q.includes(i1)&&JSON.stringify(S.logs||[]).includes("Áo trái mùa"),"plain world info card (no choice, no Được/Mất) → Sổ ghi line, no frame");
+  for(const [t,c] of [["a world card WITH a gain row stays a frame",{t:"Thánh thượng ban thưởng",h:'<p>Được ban: <span class="g">Sủng +2</span></p>',__evcW:1}],
+    ["a must card stays a frame",{t:"Thánh chỉ",h:"<p>x</p>",must:1,__evcW:1}],["her own act's card stays a frame",{t:"Ngươi dạo vườn",h:"<p>x</p>",__evcW:0}]]){Q.length=0;Q.push(c);evcGate();ok(Q[0]===c,t)}
+  Q.length=0;return R});
+ /* the contest calendar (OD 30/11 ~02:05Z / ~02:10Z) */
  await E(()=>{const R=[];const ok=(c,m)=>R.push([!!c,m]);const B=BAL.evc;
-  S.evcCtD=wk();ok(evcCtNear(wk()+1)&&!evcCtNear(wk()+B.ct.gap),`contest days ≥ ct.gap ${B.ct.gap} apart (near +1, free at +gap)`);
-  try{const k=Object.keys(FV7).find(k=>FV7[k].some(v=>v[0]==="C")&&FV7[k].some(v=>v[0]!=="C"));const j=j7s(),nt=nextT7,fa=festAt7;
-   const run=(near)=>{let n=0,c=0;nextT7=()=>({m:FEST[k].m,t:FEST[k].t[0],y:S.year+5});festAt7=()=>Object.assign({k},FEST[k]);
-    try{for(let i=0;i<12;i++){S.evcCtP=null;S.evcCtD=near?wk():null;try{if(j.plans)delete j.plans[k];fPlan7()}catch(e){}const Pl=j.plans&&j.plans[k];if(Pl){n++;if(FV7[k][Pl.pp.vi][0]==="C")c++}}}finally{nextT7=nt;festAt7=fa}return[c,n]};
-   const [c1,n1]=run(true),[c2,n2]=run(false);
-   ok(n1>0&&c1===0,`festival «${k}» planned inside the gap 12× → ${c1}/${n1} contest variants (must be 0)`);
-   ok(c2>0,`outside the gap the same festival still draws its contest (${c2}/${n2}) — no feature lost`)}catch(e){ok(false,"plan gate threw "+e.message)}
-  S.evcCtD=null;S.evcCtP=null;return R});
+  ok(JSON.stringify(B.ctFest)==='["newyear","phoenix","thattich","trungthu"]'&&B.ct.gap>=2,`contests only at BAL.evc.ctFest ${JSON.stringify(B.ctFest)}, ct.gap ${B.ct.gap} ≥ 2`);
+  ok(FEST.phoenix.t.length===1,"Hội Phượng is ONE tuần (FEST.phoenix.t "+JSON.stringify(FEST.phoenix.t)+")");
+  ok(!evcCtFestOn("doanngo")&&!evcCtFestOn("giaothua")&&evcCtFestOn("trungthu"),"evcCtFestOn: the hook FEST-FAVOR reads (complement = favour-night festivals)");
+  const j=j7s();const nC=k=>{let c=0,n=0;for(let i=0;i<30;i++){j.vu["f:"+k]=[];const vi=fvPick(k);if(vi==null)continue;n++;if(FV7[k][vi][0]==="C")c++}return[c,n]};
+  for(const k of Object.keys(FV7).filter(k=>!B.ctFest.includes(k))){const [c,n]=nC(k);ok(n>0&&c===0,`«${k}» (not a contest festival): ${c}/${n} contest variants drawn (must be 0; it still has its festival card)`)}
+  {const [c,n]=nC("trungthu");ok(c>0,`«trungthu» still draws its contest (${c}/${n}) — the feature stays`)}
+  ok(evcCtFx("newyear")==="sac"&&evcCtFx("thattich")==="tai"&&!evcCtFx("trungthu")&&!evcCtFx("phoenix"),"Tết / Thất tịch: the feast (FX7) is the contest of the day");
+  try{const nt=nextT7,fa=festAt7;let r1,P;nextT7=()=>({m:1,t:0,y:S.year+3});festAt7=()=>Object.assign({k:"newyear"},FEST.newyear);try{if(j.plans)delete j.plans.newyear;r1=fPlan7();P=j.plans&&j.plans.newyear}finally{nextT7=nt;festAt7=fa}
+   ok(r1==null&&P&&!P.pp,"Tết: no second j71 invitation / plan (one sign-up card: the feast j71x)");if(j.plans)delete j.plans.newyear}catch(e){ok(false,"newyear plan threw "+e.message)}
+  ok(fDay7("thattich")==null,"Thất tịch day: no second j71 card (the feast contest is the card)");
+  /* gap: another contest's last day, and the calendar contest days */
+  const L0=B.ctFest;B.ctFest=[];S.evcCtD={w:wk(),k:"f:phoenix"};ok(evcCtNear(wk()+1,"seat")&&!evcCtNear(wk()+B.ct.gap,"seat")&&!evcCtNear(wk()+1,"f:phoenix"),`a Tranh ghế round waits inside ct.gap ${B.ct.gap} of another contest's day (not of its own rounds)`);B.ctFest=L0;S.evcCtD=null;
+  const cur=(S.month-1)*3+S.tuan,tt=(FEST.trungthu.m-1)*3+FEST.trungthu.t[0],dd=((tt-cur)%36+36)%36;ok(evcCtNear(wk()+dd,"seat")&&evcCtNear(wk()+dd+1,"seat"),"a Tranh ghế round on / next to Trung thu waits (calendar contest day)");
+  return R});
+ /* Tranh ghế «giữa các vòng» merged into the round card */
+ await E(()=>{const R=[];const ok=(c,m)=>R.push([!!c,m]);const c0=S.contest;try{Q.length=0;S.contest={r:4,c:["me"],sc:{me:[5]},pr:{},dq:[],round:1,t0:wk(),len:1,cut:{}};
+   const r1={t:"Vòng 1: Tài nghệ",rk:"j34R1",must:1,opts:[{n:"Đàn",fx:{}}]},o={t:"Tin khác",h:"<p>x</p>"};Q.push(r1,o);myBetween();const i=Q.findIndex(x=>x&&x.rk==="j34Between");
+   ok(i===1&&Q[i].evcCont&&/^Vòng 1: Tài nghệ · rồi$/.test(Q[i].t)&&evcCtKey(Q[i])===evcCtKey(r1),`«giữa các vòng» = the second step of the round card (right after it, same title, one contest key) q=${Q.map(m=>m.t).join(" | ")}`)}
+  catch(e){ok(false,"between merge threw "+e.message)}finally{S.contest=c0;Q.length=0}return R});
  let f=0;for(const [g,m] of R){console.log((g?'ok   ':'FAIL ')+m);if(!g)f++}
  if(errs.length){console.log('FAIL page errors: '+errs.slice(0,3).join(' | '));f++}
  console.log(f?`FAIL ${f}`:'PASS');await b.close();process.exit(f?1:0)})().catch(e=>{console.error(e);process.exit(1)});
