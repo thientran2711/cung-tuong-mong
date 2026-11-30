@@ -957,7 +957,7 @@ RV-E2-6 (reviewer review/preg-roads 35572c6e) | reports/preg-roads-rv-e2.md | se
 RV-E2-7 (reviewer review/conc-up3 c3df7401) | reports/conc-up3-rv-e2.md | session_01DgYSWnA8iTgYrrpxDXnC1P (opus, Foreman E2) | DONE FAIL perf | 30/11 07:07Z
 RV-E2-8 (reviewer review/e-n15-phuc 6bf3be36) | reports/e-n15-phuc-rv-e2.md | session_01DgYSWopng3DAX2HYpHcAo5 (opus, Foreman E2) | RUNNING | 30/11 07:15Z
 RV-E2-9 (reviewer review/e-n3-thai ee2ff664) | reports/e-n3-thai-rv-e2.md | session_01DgYSWoFMWktR7muADcP2Bh (opus, Foreman E2) | RUNNING | 30/11 07:23Z
-RV-E2-10 (reviewer review/e-n2-night 79376548) | reports/e-n2-night-rv-e2.md | session_01DgYSWoh84YjZQHQfcvmk2v (opus, Foreman E2) | RUNNING | 30/11 07:24Z
+RV-E2-10 (reviewer review/e-n2-night 79376548) | reports/e-n2-night-rv-e2.md | session_01DgYSWoh84YjZQHQfcvmk2v (opus, Foreman E2) | DONE PASS 97a3b4b0 | 30/11 07:24Z
 F-CORE seat (c) core find-ability (MAIN 214 SIMPLIFY ORDER 06:25Z; nights/preg/plots ≤2 taps + night contest card law-2 set) | review/f-core | session_01UV1SzjHRu2wHXSSGGtApsh | RUNNING | 30/11 07:27Z
 F-RV2 review night-twoway fa917db4 (MAIN 214 FOR FOREMAN F 06:53Z) | review/night-twoway | session_01UV1SzhggabQbD1p7ThuSFG | RUNNING | 30/11 07:27Z
 E2-SIMPLIFY-B (SIMPLIFY ORDER MAIN 214 06:25Z, area b + HT/TH/KSP/Thái y gaps + before/after list) | review/e2-simplify-b | session_01DgYSWn2cGUxkRAvCp2BpXi (opus, Foreman E2) | DONE RV READY a9b03c55 | 30/11 07:35Z
