@@ -64,5 +64,9 @@ BAL.evc={on:1,cap:3,q:{fest:2,harm:1,visit:1,ky:1,opt:1},pri:["fest","harm","vis
    day  = the other optional choice cards that came to her from the world (not her own act): every card j68 already calls optional (evOptional) and the
           bypassing families of the robot table (titles in day); never a day-flow card (the night card, stipend, edicts); keep = titles held but never let go;
    sog  = a world card with no choice and no clear Được / Mất (no gain / loss rows) is not a frame: it becomes one line in the Sổ ghi (log). */
-Object.assign(BAL.evc,{ct:{gap:3},day:"^(Việc của kẻ hầu|Kẻ hầu xin|Kẻ hầu ăn bớt|Tiếng thơm|Tiếng xấu|Nghe đồn|Lễ tấn phong |Sứ đoàn vào triều|Phiên vương nhập triều|Thái hậu triệu|Họa sư đang vẽ|Hàng chợ đen|Người bên cạnh)|· Chuyện bên lề",sog:1,keep:"^(Bổng lộc|Khảo hạch|Danh hiệu|Sắc phong|Quốc tang|Thái hậu bệnh|Tỉnh thân)"});BAL.evc.q.ct=1;BAL.evc.pri=["fest","harm","ct","visit","ky","opt","day"];
+Object.assign(BAL.evc,{ct:{gap:3},day:"^(Việc của kẻ hầu|Kẻ hầu xin|Kẻ hầu ăn bớt|Tiếng thơm|Tiếng xấu|Nghe đồn|Lễ tấn phong |Sứ đoàn vào triều|Phiên vương nhập triều|Thái hậu triệu|Họa sư đang vẽ|Hàng chợ đen|Người bên cạnh)|· Chuyện bên lề",sog:1,keep:"^(Bổng lộc|Khảo hạch|Danh hiệu|Sắc phong|Quốc tang|Thái hậu bệnh|Tỉnh thân)"});BAL.evc.q.ct=1;
+/* EVENT-BUDGET (owner OD 30/11 ~02:05Z «Bỏ bớt các cuộc thi đi. Gì mà quá trời» + ~02:10Z): contests ONLY at these festivals (FEST keys), one contest each;
+   ctOne = festivals of several tuần held for ONE tuần (Hội Phượng, its first). Every other festival has no contest (FEST-FAVOR jffav: the favour night, it reads
+   the complement through evcCtFestOn). ct.gap 3 tuần fits the calendar (Hội Phượng m6 t0 → Thất tịch m7 t0 = 3 tuần → Trung thu m8 t1 = 4 → Tết m1 t0 = 14). */
+BAL.evc.ctFest=["newyear","phoenix","thattich","trungthu"];BAL.evc.ctOne=["phoenix"];BAL.evc.pri=["fest","harm","ct","visit","ky","opt","day"];
 (function(){const o=BAL.stpPre[BAL.stpPick]||BAL.stpPre.A;BAL.stp.ceil=o.ceil.slice();BAL.stp.dm.pow=o.pow;BAL.evc.cap=o.cap})();

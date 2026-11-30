@@ -1,4 +1,5 @@
-# PROGRESS event-budget (worker EVENT-BUDGET, MAIN CHÍNH 210; reviewer RV-213)
+# PROGRESS event-budget (worker EVENT-BUDGET → EVENT-BUDGET-2 session_018GAZk9G5J6yrTo3sFVpDUo, MAIN CHÍNH 210; reviewer RV-213)
+HANDOVER LINE (EVENT-BUDGET-2): START_CTX ~3 % (get_session reads 0; own estimate) → roll at ~28 %, ceiling 60 %.
 HANDOVER LINE: START_CTX ~4.5 % (get_session reads 0; own estimate) → roll at ~30 %, ceiling 60 %. Branch review/event-budget (base LIVE main 98d3566b).
 Brief: dev/handover/briefs/event-budget.md (handover branch). Owner row OD 30/11 ~01:28Z (verbatim in the brief).
 
@@ -73,3 +74,41 @@ ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
 (4) ctGap ≥ 2 tuần (BAL.evc.ct.gap, now 3).
 (5) family scan: no road / notice still names a removed contest.
 My jevc wrappers already touch fPlan7 / fvPick / fDay7 / contestWeek (ae97fd7c): ping FEST-FAVOR on every push touching these.
+
+## EVENT-BUDGET-2 — NEW SCOPE CODE (0f3ff02e +)
+PRIORITY #1 CHECK ('ctFest'): OD 2 (30/11 ~02:05Z, ~02:10Z) | main 0 | review/* fest-favor (plan only, ac86b339: reads the complement of EB's key) | claims FEST-FAVOR session_018GAZkAURymaqBNsshBxfeE.
+- BAL (dev/build/jbalsp.js): BAL.evc.ctFest=["newyear","phoenix","thattich","trungthu"], BAL.evc.ctOne=["phoenix"]; ct.gap kept 3 (fits: Hội Phượng m6t0 → Thất tịch m7t0 = 3 tuần → Trung thu m8t1 = 4 → Tết m1t0 = 14).
+- jevc «EVENT-BUDGET» (rewritten tail): fvPick forces noC on every non-ctFest festival (their festival card stays; FEST-FAVOR turns it into the favour night through window.evcCtFestOn); Hội Phượng = ONE tuần (FEST.phoenix.t trimmed on every festToday / festAt7 read — the map-hotspots json writes it back later); Tết / Thất tịch: the j3 feast (FX7 Yến tiệc đầu xuân / Thi tài ngày Thất tịch) IS the contest: j71 makes no plan, no 2nd invitation, no day card (window.evcCtFx); a watch-only contest day card (not signed up, no choice) → one Sổ ghi line; S.evcCtD = {w,k} (last contest PLAY day + its key; invitations do not move it); evcCtNear(d,key) = within ct.gap of another contest's day OR of a calendar contest day (ctFest first tuần) → a Tranh ghế round waits a tuần (every contest alike, she in it or not — law 1; its own rounds never block it); Tranh ghế «giữa các vòng» = second step of the round card (evcCont, placed right after the round card, title «Vòng n: … · rồi», one contest key). The paint gate is a named function evcGate (showModal calls it).
+- Old plan gate (fPlan7 noC by S.evcCtP) removed: the calendar does it.
+- Tests: dev/test/event-budget.js PASS (38 checks: kinds, gate hold + never dropped, Sổ ghi routing, calendar, Tết/Thất tịch single card, gap, between merge) — harness fix = drive evcGate directly (the paint checks no longer depend on the life-start toast holds of the test page). dev/test/stat-pace.js PASS.
+- Measure: evbudget-measure.js records rank-reached days (L.rk) + evcCont; evbudget-table.js prints contests/year + rank days, skips evcCont.
+- 672f1f71: a contest festival holds its ONE contest every year (fvPick C-only, least seen) → festival contests/year exactly 4 (2 j71 + 2 feasts).
+
+### AFTER TABLE (robot evbudget-measure, 6 lives × 72 days asked; lives that died in selection skipped; BEFORE = LIVE b0bf5c91 build, AFTER = 0f3ff02e build)
+| | Fold BEFORE | Fold AFTER | iPad BEFORE | iPad AFTER |
+|---|---|---|---|---|
+| lives · days | 5 · 290 | 5 · 292 | 4 · 223 | 2 · 145 (small) |
+| popups/day mean · p95 · max | 5.85 · 10 · 15 | 4.30 · 8 · 9 | 4.11 · 9 · 15 | 2.39 · 7 · 9 |
+| days with 5+ popups | 196/290 | 131/292 | 92/223 | 35/145 |
+| contest cards/day max · days with ≥2 | 2 · 5 | 1 · 0 | 3 · 5 | 1 · 0 |
+| contest cards per 7 days mean · max | 2.33 · 5 | 0.65 · 2 | 1.45 · 7 | 0.50 · 3 |
+| contest invitations/year | 11.5 | 3.2 | 6.5 | 1.7 |
+| rank reached, mean game day (r4 · r5 · r6) | 39 · 63 · 69 | 33 · 52 · 68.8 | 42 · 48 · 54 (n=1) | 54 · 72 (n=1) |
+| pageErr · stuck lives | 0 · 0 | 0 · 0 | 0 · 0 | 0 · 0 |
+Festival contests per year (in-page, fvPick ×200 per festival, scratch ctyear.js): BEFORE 10.1 j71 + 2 feasts = ~12.1 · AFTER (672f1f71) 2 j71 (Hội Phượng, Trung thu) + 2 feasts (Tết, Thất tịch) = 4.0; + Tranh ghế runs (no robot life opened one in 2 years either side). Target ≤ ~6 incl. Tranh ghế: met.
+Time-to-Hoàng-hậu: no robot life reaches r7 in 72 days (either build); proxy r6 day 69 → 68.8 (−0.3 %), r4/r5 earlier, not later → within ±10 %. A longer run (≥5 years) would give r7 itself.
+Sổ ghi routing (iPad 1180x820 DOM + still in scratch): Áo trái mùa / Đồ thất lạc / a watch-only contest day → 3 Sổ ghi lines, no frames; cards with a Được/Mất row, must cards, her own act cards stay frames (unit test).
+
+## HANDOVER (EVENT-BUDGET-2 → successor; MAIN 210 opens it). ctx at handover ~30 % (START ~3 % + 25 %). Branch review/event-budget @ HEAD.
+NOT RV READY yet. TODO in order:
+1. quickcheck: `CTM_LIVE_REF=<live main> bash dev/tools/quickcheck.sh HEAD` timed out twice at 590 s on this box (first time with 4 robots running) → run it with run_in_background (no timeout cap), restore index.html after a killed run (`git checkout index.html`). Includes coregates (one-core-guard: new BAL keys ctFest/ctOne are arrays, no typed numbers) + old-save load.
+2. Scope (a) «daily total 3»: news (0.64/day), must (0.51), notice (0.31) still bypass the cap (see by-source rows). Decide with MAIN 210: news digest → Sổ ghi line when it has no choice (like sog), notices without Được/Mất → Sổ ghi; must cards never held.
+3. iPad AFTER had only 2 live lives: re-run `GAME=$PWD/index.html VP=1180x820 SH=4 CAP=3600 node dev/measure/evbudget-measure.js 8 <out> 72` (index.html copied to a side name if you rebuild meanwhile) + table.
+4. Clean Fold + iPad stills of Sổ ghi (the life-start chest overlay covered the iPad still; Fold still caught the loading screen — wait for the board, tap the chest).
+5. RV READY → RV-213 session_018GAZkD2XanhxKiKTtMeVtn + MAIN 210 (PRIORITY #1 CHECK line above, this table). FEST-FAVOR (session_018GAZkAURymaqBNsshBxfeE) was told the interface (evcCtFestOn / evcCtFx / BAL.evc.ctFest / ctOne); ping them with the sha.
+Decision to show MAIN: Tranh ghế «giữa các vòng» is merged as the SECOND STEP of the round card (same frame, same title «Vòng n: … · rồi», counted once) — its 3 tiers (Luyện tập / Vận động / Ra tay) are a different matter from the round pick, so they are not put on the same button row (law 2: one matter = one flat set).
+ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
+- The "Lượt n/30" counter from the owner's global chat preferences is ONLY a display counter here. It is NOT the rollover trigger for the Cung Tường Mộng main chat or any foreman. Never hand over because n reached 30.
+- Trigger = context (owner OD:L1217 + ceiling 16/11 08:15Z s13): at session start note your starting context as a % of the window (START_CTX; get_session context_usage.used_tokens, or your own estimate when it reads 0) in your first handover line. Roll over when context >= START_CTX % + 25 % of the window, and NEVER above 60 % of the window (hard ceiling). Then write the handover, open the next session yourself (create_session), and stop.
+- Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 25 % of the window, ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
+- NOTE for successor (EVENT-CULL session_018GAZkCEXN7tUFJDCSwYT2K, split agreed by MAIN 210): EVENT-CULL removes the no-effect one-button cards, toilette praise/scold cards and the whole jdc dress code («Áo trái mùa» card is GONE on review/event-cull: the Sổ ghi unit test uses it only as a sample title — keep or rename after their merge). EVENT-BUDGET keeps pacing / caps + the news / notice summary cards (TODO 2). Their robot: entpick «Chọn người theo hầu» ~0.9/day = pacing, ours. Audit: dev/reports/event-cull.md on review/event-cull. MAIN is now MAIN CHÍNH 211 session_018GAZk8sS21dc37jhkCbogL.

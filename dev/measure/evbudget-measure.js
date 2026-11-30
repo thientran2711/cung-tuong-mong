@@ -21,11 +21,11 @@ const HOOK=`(function(){
    let k=null;try{k=typeof evcKind==="function"?evcKind(m):null}catch(e){}
    let opt=null;try{opt=typeof evOptional==="function"?!!evOptional(m):null}catch(e){}
    H.cur.d1=Math.max(H.cur.d1,wk());
-   H.cur.cards.push([wk(),S.buoi||0,strip(m.t).slice(0,60),String(m.pid||""),k,m.opts&&m.opts.length?m.opts.length:0,m.must?1:0,opt?1:0,String(m.cls||"").slice(0,20),m.kind||"",strip(m.h).slice(0,70),m.__ebSrc||"?",m.evcN?1:0,String(m.rk||""),m.ctk?String(m.ctk):""])}}}catch(e){if(H.errs.length<20)H.errs.push(String(e).slice(0,120))}return r};
+   H.cur.cards.push([wk(),S.buoi||0,strip(m.t).slice(0,60),String(m.pid||""),k,m.opts&&m.opts.length?m.opts.length:0,m.must?1:0,opt?1:0,String(m.cls||"").slice(0,20),m.kind||"",strip(m.h).slice(0,70),m.__ebSrc||"?",m.evcN?1:0,String(m.rk||""),m.ctk?String(m.ctk):"",m.evcCont?1:0])}}}catch(e){if(H.errs.length<20)H.errs.push(String(e).slice(0,120))}return r};
  const nb0=nextBuoi;nextBuoi=function(){H.inNB=(H.inNB||0)+1;let r;try{r=nb0.apply(this,arguments)}finally{H.inNB--}stamp("ev");return r};
  const st0=start;start=function(){try{if(H.cur&&!H.cur.end&&S)H.cur.stuck={wk:wk(),buoi:S.buoi,Q:Q.map(m=>String(m.t||'').slice(0,30)),W:(typeof EVCW!=='undefined'?EVCW:[]).map(w=>w.k+':'+String(w.m.t||'').slice(0,30)+':'+w.at+':'+(w.m.must?1:0)),hid:$('modal').hidden,mg:!!S.mg}}catch(e){}flush();const r=st0.apply(this,arguments);try{begin()}catch(e){}return r};
  const ov0=over;over=function(){try{if(H.cur)H.cur.d1=Math.max(H.cur.d1,wk());H.cur.end="over"}catch(e){}flush();return ov0.apply(this,arguments)};
- window.__EBend=function(){if(S&&!S.dead&&H.cur&&wk()-H.cur.d0>=${WEEKS}){H.cur.d1=wk();H.cur.end="cap";flush();Q=[];try{if(typeof SP13!=="undefined")SP13.reset()}catch(e){}start()}};
+ window.__EBend=function(){try{if(S&&!S.dead&&H.cur){const R=H.cur.rk=H.cur.rk||{};const r=S.rank||0;if(R[r]==null)R[r]=wk()-H.cur.d0}}catch(e){}if(S&&!S.dead&&H.cur&&wk()-H.cur.d0>=${WEEKS}){H.cur.d1=wk();H.cur.end="cap";flush();Q=[];try{if(typeof SP13!=="undefined")SP13.reset()}catch(e){}start()}};
 })();`;
 (async()=>{const b=await chromium.launch({args:['--disable-dev-shm-usage','--disable-gpu']});const VPX=(process.env.VP||'755x1000').split('x').map(Number);const ctx=await b.newContext({viewport:{width:VPX[0],height:VPX[1]}});const page=await ctx.newPage();
  await page.route(u=>!/^file:/.test(String(u)),r=>r.abort());await page.route(/\.(webp|png|jpg|mp3|ogg|webm|mp4)$/,r=>r.abort());
