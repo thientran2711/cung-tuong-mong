@@ -1,4 +1,4 @@
-TASK FOR CHATGPT — add ANGLE + POSE + GRACE + BODY AND MOTION + AGE + HELD ITEM slots to my costume prompts (Cung Tường Mộng)
+TASK FOR CHATGPT — add ANGLE + POSE + GRACE + EXPRESSION + FACE + BODY AND MOTION + AGE + HELD ITEM slots to my costume prompts (Cung Tường Mộng)
 
 Attached: PDF "Bang_dang_dung_mon_cam_theo_tuoi_bac.pdf".
 Part 1 = 14 standing angles A1–A14 (frontal, slight 15° turn, three-quarter 45° turn, left/right of the picture); the English text is the ANGLE wording.
@@ -6,13 +6,15 @@ Part 2 = standing-pose table: 31 poses in 3 rank groups — L1–L11 SINH ĐỘN
 Part 3 = held items: 5 age groups (a18, a26, a36, a51, a65) × every rank/status, 10 items each. The English text is the prompt wording; the italic text is the Vietnamese name.
 
 What to do with EVERY costume prompt you write for me from now on:
-1. Keep my costume text exactly as I designed it. Do not drop or soften any costume requirement to make room.
+1. Keep my costume text exactly as I designed it, except that any face/expression wording in it is replaced by the EXPRESSION and FACE slot lines (keep her identity words). Do not drop or soften any costume requirement to make room.
 2. Add ONE fixed slot block, word for word, in place of any pose / stance / hands / props paragraph:
    ANGLE: {ANGLE_TEXT}; her head turns together with her shoulders and body, never back-turned, never in profile.
    AGE {AGE}: adult woman aged {AGE_YEARS}; keep her identity, face and body balance; age shows only through bearing and styling, never by changing her face.
    POSE {POSE_CODE} (rank pose group {POSE_GROUP}): {POSE_TEXT}. Face fully visible, head turning with the body; no hand or item in front of the waist/belly; no prop except the held item named here; shoes share one perspective and ground plane.
    HELD ITEM: exactly one {ITEM_TEXT}, held naturally in the hand named by the pose, at its true small hand-held size.
    GRACE (pose variety, every rank its own): {GRACE_TEXT}.
+   EXPRESSION ({LOOK_GROUP}): {EXPRESSION_TEXT}
+   FACE: The whole face clearly visible, eyes fully open and bright (never half-closed, sleepy or hooded), MOUTH FULLY CLOSED: the upper lip and the lower lip rest pressed gently together along their whole length with no gap between them, a calm closed-lip smile made only by the lip corners; absolutely NO teeth visible at all, never a parted or open mouth, never a grin.
    BODY AND MOTION: Natural graceful adult body proportions, healthy slender figure with natural shoulders, waist and hips. Her legs and feet follow the pose naturally: weight resting on one leg, the other knee softly bent, feet natural under the skirt hem, never both feet splayed outward, never stiff straight legs; the lower body matches the movement of the upper body. Her hands interact naturally with the item (gently presenting, turning or touching it), lively and natural, while her head stays up facing the viewer, eyes open, never looking down.
    JEWELLERY: Bare earlobes, no earrings. No necklace. {JADE_LINE}
 3. How to fill the slots for a person — use THIS fixed recipe, never a free choice, so the same person always gets the same answer:
@@ -33,9 +35,27 @@ What to do with EVERY costume prompt you write for me from now on:
      7 her elbows held softly away from her body, her arms forming soft rounded lines
      8 her head tilted very slightly against the turn of her body, a lively graceful counter-line
    - {JADE_LINE}: consorts and every woman who is not a maid → "A jade pendant hangs from her sash at the waist; the jade pendant at her waist stays fully visible, no sleeve, robe flap or cloth over it." Maids (cung nữ, ma ma) → "No jade pendant; a small embroidered fragrant sachet hangs at her sash."
+   - EXPRESSION: her LOOK GROUP comes from this list (the game's face groups; the face shows an outward LOOK, not her personality in the story). Copy that group's sentence exactly:
+     Tươi tắn: "Bright lively eyes, a light cheerful closed-lip smile, lips softly together, eyes fully open, never a stretched grin."
+       people: c01, c07, c13, c15, c21, m01, m03, m06, m07, m11
+     Dịu dàng: "Soft warm eyes, a tender small closed-lip smile, lips softly together, eyes fully open, never a stretched grin."
+       people: c02, c08, c20, c26, c32, m02, m08, m14, m18, m19, m20, s62, s63, s64
+     Đoan trang: "A calm composed gaze, a refined faint closed-lip smile, upright graceful bearing, eyes fully open, never a stretched grin."
+       people: c04, c10, c16, c22, c28, m04, m05, m10, m16, m22, m28, m29, s65
+     Sắc sảo: "A sharp, clever, PIERCING look straight at the viewer, the gaze keen, alert and knowing, as if she has already seen through everything; a small confident closed-lip smile lifted at ONE corner, eyes fully open, never a stretched grin."
+       people: c05, c06, c11, c14, c19, c27, c31, m09, s07, s08, s09, s39, s40, s41, s42
+     Tinh nghịch: "Sparkling merry eyes, a small playful closed-lip smile, head tilted slightly, eyes fully open, never a stretched grin."
+       people: c03, c09, c12, c18, c24, c25, c30, m12, m24, m25, m30
+     Kiêu kỳ: "A HAUGHTY, superior, faintly disdainful gaze looking slightly down at the viewer as if unimpressed, the brows lifted proudly, only the faintest cool closed-lip curve at one corner, eyes fully open, never a stretched grin."
+       people: s10, s11, s12, s19, s20, s21, s22, s23, s24, s25, s51, s52, s53, s54, s55
+     Lạnh lùng: "A COLD, icy, distant stare straight at the viewer, the face completely still, the lips in a calm straight closed line with at most the faintest trace of a smile, the gaze remote and emotionless like winter frost, eyes fully open, never a grin."
+       people: s13, s14, s15, s26, s27, s28, s29, s30, s31, s32, s46, s47, s48, s49, s50
+     Quyến rũ: "an ALLURING, captivating look: the head tilted to one side and the chin lowered a little, a languid half-lidded gaze straight at the viewer from under long lashes (the upper lids lowered a little, the eyes still open, both irises fully visible and aligned), one brow faintly raised, a knowing sly slight smile with the full lips closed, one lip corner lifted more than the other, a confident teasing charm; never a wide-eyed innocent look, never a sweet broad smile, never a stretched grin."
+       people: s16, s17, s18, s33, s34, s35, s36, s37, s38, s43, s44, s45, s56, s57, s58, s59, s60, s61
+     A person not in the list: ask me which group. For Quyến rũ the FACE line's "eyes fully open" means open with lids lowered a little, as the group sentence says.
    - AGE: the age I ask for. If I say nothing, use a26. {AGE}/{AGE_YEARS} = a18/18, a26/26, a36/36, a51/51 or a65/65.
    - ITEM: age offset g = 0 (a18), 1 (a26), 2 (a36), 3 (a51), 4 (a65). Item number = ((n − 1) + (t − 1) + 3 × g) mod 10, plus 1, taken from the Part 3 table of HER age and HER rank/status. {ITEM_TEXT} = that item copied exactly. If that item breaks a rule in point 4, take the next number (wrap 10 → 1).
-   Before writing the prompt, show this one line: "n=…, t=…, age=… → ANGLE A…, POSE …, GRACE …, ITEM no. …".
+   Before writing the prompt, show this one line: "n=…, t=…, age=… → LOOK GROUP …, ANGLE A…, POSE …, GRACE …, ITEM no. …".
 4. Item rules (do not break): exactly one item; never a cup, bowl or teapot; nothing covers the face; ruyi only at t6+, hand censer only at t7+, phoenix items and seal box only at t8; dragon, sceptre, edict, hốt and imperial seal only for Nữ đế; at t6+ never a basket, sachet/pouch, loose branch or rosary (Thái hậu may hold beads). Luxury of the item rises with rank (rank sets the material). Never any fruit. No pet or animal held or beside her, except at a18/a26 when the pose itself names one (butterfly, songbird).
 5. Pose rules (do not break): these slot lines REPLACE every stance/leg/foot/hand mechanics paragraph and every list of stance prohibitions in my costume text (for example "one leg supports her… knees, ankles and toes… no rigid parallel legs… empty hands… no props"): long lists of body mechanics and "no" rules make the figure stand stiff; the slots give her a body turn (ANGLE), an action with the held item (POSE), a soft curve (GRACE) and a natural body line (BODY AND MOTION) instead. Also: the robe covers legs and hips, so the pose describes ONLY the upper body (hands, item, sleeves, hair, shawl, shoulders, head tilt, torso turn, gaze, expression). Lower body = only the one short hem phrase already at the end of the pose text. Higher rank and older age = calmer. At t7–t8 no stole, ribbon, sash or shawl drape in the pose. One motion only: a pose ending "still and straight" never describes walking. Pose C6 (touching her necklace) is not used because there is no necklace: if the recipe lands on C6, take C7.
 6. Other fixed rules: jewellery = jade pendant at the waist (not for maids), hair ornaments and ornaments named in my costume text; NEVER earrings or any jewel at the ears, NEVER a necklace (remove earring and necklace wording from my costume text and keep the JEWELLERY line). Ages a51 and a65: her own colours in deeper, darker mature shades, never bright, never pastel. Face always fully visible.
