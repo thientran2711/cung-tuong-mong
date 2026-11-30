@@ -1005,7 +1005,7 @@ EV-CHOICE3 (event/dialogue cards ≥4 choices → one flat set ≤3, law 2 + OD 
 | CLAIM LC51 bundle L1+L3+L4 (preg-card-rv213 f2dac69c, NOT 3b6fbb38 · event-cull 2c51a07f RV-218 · d-accuse-tier d14d65c5) restack on LIVE 6d7126ea, legs + qc ×5 | review/lc51-bundle | MAIN 216 | session_018GAZk8rXTazEYadLxt5u6i | IN PROGRESS | 30/11 14:40Z |
 | CLAIM LC51 +R6 (act-card3 2d41e801 + kk-wheel7-rv208 00183d0f, carried by L4) + UI6c d2257821 → ONE unit with L4 d-accuse-tier (MAIN 216 14:38Z; L1 preg-card + L3 event-cull already LIVE via lr17 6a0300e6 = no-op) | review/lc51-bundle f500fb80 | MAIN 217 | session_018GAZk8rXTazEYadLxt5u6i | IN PROGRESS (static PASS; legs + qc ×5 next) | 30/11 15:15Z |
 E2-FEST-BUDGET (R3 fest-favor + W5 event-budget finish, OWNER SPLIT E/E2) | review/e2-fest-budget | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
-E2-EV-TIER7 (law 2: event cards 4–7 buttons → ≤3, MAIN 216 12:40Z) | review/e2-ev-tier7 | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
+E2-EV-TIER7 (law 2: event cards 4–7 buttons → ≤3, MAIN 216 12:40Z) | review/e2-ev-tier7 | (opening) Foreman E2 c2 | DONE RV READY e5d8e332 (archived) | 30/11 14:50Z
 LE-1 (account E lander, OD ~14:30Z throughput) | review/le1-bundle-* | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
 - (30/11 14:45Z) CLAIM ids E2 c2: LE-1 = session_01DgYSWoYc6EvzGwTHLv8dcv · E2-FEST-BUDGET = session_01DgYSWmuyQhbPyUomH1FMMo · E2-EV-TIER7 = session_01DgYSWma84mkNRwuwydMu3H (rows above, RUNNING).
 CLAIM LB-1 (Foreman B lander, THROUGHPUT RULING OD 30/11 ~14:30Z: bundle B RV-PASS units → restack on LIVE → quickcheck → READY TO PUSH to MAIN) | review/lb1-* | session_01N1tNP6VmxsKFvgvw4UcDCK | RUNNING | 30/11 15:20Z
@@ -1045,3 +1045,4 @@ D-CHAIN-2 (fix RV-D-3 FAIL 1..4 on d-chain, base d-evid-door-rv4-e2 4a3dc3f2) | 
 E2-N1-RIVAL-5 (fix RV-E2-24 FAIL 1 law 3/11 green «thành» own-loss; land with/after kit-tier-rows r6) | review/e2-n1-rival (base e2-n1-rival-rv3-e2 d267d211) | session_01DgYSWp2Bn9StKMv5mPiJhZ (opus, Foreman E2 c4) | RUNNING | 30/11 18:46Z
 RV-E2-28 (reviewer review/e2-home-guest 792e716f + small check review/le1-test-gaps) | reports/e2-home-guest-rv-e2.md + le1-test-gaps-rv-e2.md | session_01DgYSWphMy8tjZk39UwgucT (opus, Foreman E2 c4) | RUNNING | 30/11 18:55Z
 EV-CHOICE3-2 (fix RV-D-2 FAIL 1..4: bạc-only tiers, draw-time picks, purse cap per L2897, real taps) | review/ev-choice3-r2 | session_01964izFYTvxkoH485qSMAKx (opus, Foreman D) | RUNNING | 30/11 19:20Z
+RV-E2-29 (reviewer review/e2-ev-tier7 e5d8e332) | reports/e2-ev-tier7-rv-e2.md | session_01DgYSWm15Da7Ls1AWdjQJJF (opus, Foreman E2 c4) | RUNNING | 30/11 19:20Z
