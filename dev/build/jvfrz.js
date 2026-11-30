@@ -20,17 +20,21 @@ function kitUnderCover(el){try{const c=kitCover();if(!c||!el)return false;if(el.
    a part the veil leaves in view (the tab bar under a place ring) stays alive */
 function kcovMark(c){const g=document.getElementById("game");if(!g)return;for(const ch of g.children){let u=false;if(c){const r=ch.getBoundingClientRect();u=true;/* a part not in view (0 size, off screen: the hidden page of the one-page layout) holds still too */if(r.width>=1&&r.height>=1){
   const pts=r.width<60||r.height<60?[[.5,.5]]:[[.5,.5],[.25,.3],[.75,.3],[.25,.7],[.75,.7]];let n=0,m=0;for(const [fx,fy] of pts){const x=r.left+r.width*fx,y=r.top+r.height*fy;if(x<0||y<0||x>=innerWidth||y>=innerHeight)continue;m++;const e=document.elementFromPoint(x,y);if(e&&c.contains(e))n++}if(m)u=n*2>m}}
- if(ch.classList.contains("kcov-u")!==u)ch.classList.toggle("kcov-u",u);kcovAnim(ch,u&&!!c)}}
+ const first=u&&!ch.classList.contains("kcov-u");if(ch.classList.contains("kcov-u")!==u)ch.classList.toggle("kcov-u",u);kcovAnim(ch,u&&!!c,first)}}
 /* KIT §106.4 (K-PERF-RECALC #1): the pause reaches ONLY the elements that animate. The old rule paused «.kcov-u *, *::before, *::after» — every
    element and pseudo element of the covered part (≈ 23k matches) was restyled at each veil on / off (iPad ≈ 110 ms a buổi, CPU 4x traced).
    Now each covered part's CSS animations (getAnimations, pseudo elements included) mark their host .kcov-a; the rule pauses .kcov-a and its
    ::before / ::after — the same animations, paused the same way (animation-play-state, the frame she sees stays), nothing else restyles.
-   One that starts while covered is caught by animationstart (and by the next check); the marks go when the part is uncovered. No getAnimations
+   One that starts while covered is caught by animationstart (and by the next check) and set back to its first frame (time 0): the old rule held
+   an animation born under the veil at time 0, so a looping one (a name glow, a sway) keeps the same phase after the veil as before. The marks go when the part is uncovered. No getAnimations
    (old browsers) → html.kcov-all keeps the old whole-part rule. */
 const KCOV_ANIM=typeof Element!=="undefined"&&typeof Element.prototype.getAnimations==="function"&&typeof CSSAnimation!=="undefined";
-function kcovAnim(ch,on){if(!KCOV_ANIM)return;try{if(on){for(const a of ch.getAnimations({subtree:true})){if(!(a instanceof CSSAnimation))continue;const t=a.effect&&a.effect.target;if(t&&t.classList&&!t.classList.contains("kcov-a"))t.classList.add("kcov-a")}}
+function kcovAnim(ch,on,first){if(!KCOV_ANIM)return;try{if(on){const born=[];for(const a of ch.getAnimations({subtree:true})){if(!(a instanceof CSSAnimation))continue;const t=a.effect&&a.effect.target;if(t&&t.classList&&!t.classList.contains("kcov-a")){if(!first)born.push(t);t.classList.add("kcov-a")}}
+  /* the part was already covered: an unmarked animation was born under the veil → its first frame, as the old rule held it */
+  if(born.length)for(const a of ch.getAnimations({subtree:true}))if(a instanceof CSSAnimation&&a.effect&&born.includes(a.effect.target))try{a.currentTime=0}catch(e){}}
  else{if(ch.classList.contains("kcov-a"))ch.classList.remove("kcov-a");ch.querySelectorAll(".kcov-a").forEach(e=>e.classList.remove("kcov-a"))}}catch(e){}}
-if(KCOV_ANIM)document.addEventListener("animationstart",e=>{try{if(!KCOV_EL)return;const t=e.target;if(!t||!t.classList||t.classList.contains("kcov-a"))return;const u=t.closest&&t.closest("#game>.kcov-u");if(u)t.classList.add("kcov-a")}catch(x){}},true);
+if(KCOV_ANIM)document.addEventListener("animationstart",e=>{try{if(!KCOV_EL)return;const t=e.target;if(!t||!t.classList||t.classList.contains("kcov-a"))return;const u=t.closest&&t.closest("#game>.kcov-u");if(!u)return;t.classList.add("kcov-a");
+ for(const a of t.getAnimations({subtree:true}))if(a instanceof CSSAnimation&&a.effect&&a.effect.target===t)try{a.currentTime=0}catch(x){}}catch(x){}},true);
 else document.documentElement.classList.add("kcov-all");
 function kitCoverOn(fn,once){if(typeof fn==="function")KCOV_ON.push(once?{fn,once:1}:fn)}
 function kcovFind(){const g=document.getElementById("game");if(!g||!g.isConnected)return null;const r=g.getBoundingClientRect();
