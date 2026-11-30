@@ -997,3 +997,4 @@ B-KIT-TALK (kit hand: kitTalk dialogue LOG L/R bubbles + event choices as Bàn b
 B-KIT-ROWS-5 (kit keeper r5: KEEPER OKs for B-KIT-FLIP/B-KIT-TALK/B-KIT-PERF + D/E kit hands; B-RV-3 fix items on kit-tier-rows-r3 e6b7942b) | review/kit-tier-rows-r3 | session_01N1tNP3F5LrcyG2iWZA6rvs | RUNNING | 30/11 13:55Z
 B-RV-4 (reviewer opus BIG: act-card3 fix 6e91168c + hc-ring-r4 restack, coop-thin-g relive; successor of B-RV-1) | review/kit-act-card3-rvb1-fix | session_01N1tNP4PjXEUK2NXEYSTqpz | RUNNING | 30/11 13:58Z
 RV-E2-19 (re-reviewer review/e2-n1-rival 22f6a938) | reports/e2-n1-rival-rv2-e2.md | session_01DgYSWn1xq1WhPAJp3gYGdy (opus, Foreman E2 c1) | RUNNING | 30/11 14:05Z
+E2-EVID-DOOR-3 (fix RV-E2-18 FAIL 1..4, Foreman D area) | review/d-evid-door | session_01DgYSWnYtBguCpJYLRyXozC (opus, Foreman E2 c1) | RUNNING | 30/11 14:24Z
