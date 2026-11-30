@@ -200,8 +200,14 @@ function mount(a){css();const s=st();if(!s)return false;let l=document.getElemen
  L=l=document.createElement("div");l.id="nhv";l.className=kv();s.appendChild(l);document.documentElement.classList.add("nhvon");try{if(window.kitRing&&kitRing.cur)kitRing.close(true)}catch(e){}/* a ring opened before the area mounted goes */
  const G=sceneGroups(a);CUR={a,G,key,D:geo()};BG=document.createElement("div");BG.className="nhv-bg";const bsrc=bgSrc(a);
  /* the new painting shows only once decoded; until then the painting she saw last (this area at another buổi, or the garden map) stays under (kit rule a) */
- const under=DONE[bsrc]?bsrc:(LASTBG&&DONE[LASTBG]?LASTBG:(DONE[mapSrc()]?mapSrc():null));if(under){BG.style.backgroundImage=`url("${under}")`;CUR.bgReady=true}
- {const C=CUR,B=BG;decode(bsrc).then(ok=>{if(ok){B.style.backgroundImage=`url("${bsrc}")`;LASTBG=bsrc}C.bgReady=true})}l.appendChild(BG);tamPut();G.forEach(g=>{g.ms.forEach(m=>mkFig(m,1));g.fol.forEach(f=>mkFig(f,0))});
+ /* NHV-FIX (RV-213 blocker, owner OD 24/11 ~10:20Z «khung trước, hình sau» = never): the scene counts as READY (CUR.bgReady) only once ITS OWN area painting AND every
+    figure painting on it are decoded — never on a stand-in painting. Until then the held painting (#nhv-hold) covers the page area; a scene mounted with no hold up
+    (a re-mount, a buổi turn, an arrival by another road) puts one up itself in the same task, before any frame paints, so the act page is never seen. */
+ const under=DONE[bsrc]?bsrc:(LASTBG&&DONE[LASTBG]?LASTBG:(DONE[mapSrc()]?mapSrc():null));if(under)BG.style.backgroundImage=`url("${under}")`;
+ l.appendChild(BG);tamPut();G.forEach(g=>{g.ms.forEach(m=>mkFig(m,1));g.fol.forEach(f=>mkFig(f,0))});
+ {const C=CUR,B=BG,figs=[...l.querySelectorAll(".nhv-f>img")].map(i=>i.getAttribute("src")).filter(Boolean);const all=[decode(bsrc)].concat(figs.map(decode));
+  const fin=ok=>{if(ok){B.style.backgroundImage=`url("${bsrc}")`;LASTBG=bsrc}C.bgReady=true};
+  if(DONE[bsrc]&&figs.every(u=>DONE[u]))fin(true);else{Promise.all(all).then(r=>fin(r[0]));if(!HOLD)holdOn(under||LASTBG||mapSrc())}}
  l.addEventListener("click",()=>{if(SEL)unsel()});layout();
  if(fresh&&!still()){l.style.transformOrigin="50% 92%";an(l,[{transform:"scale(1.06)"},{transform:"none"}],{duration:AB().enterMs||560});G.forEach(g=>g.capEl&&an(g.capEl,[{opacity:0},{opacity:1}],{duration:260,delay:380}))}
  return true}
@@ -315,6 +321,9 @@ const DEC={},DONE={};function decode(u){if(!u)return Promise.resolve(false);if(D
 let LASTBG=null;/* the last painting the scene showed (decoded) */
 function preloadAreas(){try{plan().areas.forEach(a=>{const P=areaArt(a.k);if(P)decode(P.src)});decode(mapSrc())}catch(e){}}
 let HOLD=null;
+/* the hold steps aside for a dialog of the walk in the SAME frame the dialog shows / goes (CSS, not the rAF tick: no frame where the dialog closed and the hold is still
+   hidden, NHV-FIX); a Q entry not shown yet (modal hidden) keeps the hold up. Browsers without :has() keep the tick rule. */
+const HASCSS=(()=>{try{if(!(window.CSS&&CSS.supports&&CSS.supports("selector(:has(a))")))return false;const c=document.createElement("style");c.id="nhv-hold-css";c.textContent="body:has(#modal:not([hidden])) #nhv-hold{visibility:hidden}";document.head.appendChild(c);return true}catch(e){return false}})();
 function sceneUp(){try{if(!(CUR&&L&&L.isConnected&&CUR.bgReady&&CUR.D&&CUR.D.H>80&&typeof tab!=="undefined"&&tab==="act"))return false;const r=L.getBoundingClientRect();if(r.height<80||getComputedStyle(L).visibility==="hidden")return false;
  const F=typeof kitFocus==="object"&&kitFocus.current?kitFocus.current():null;return !(F&&F.open)}catch(e){return false}}
 function bgNow(){try{return BG&&(BG.style.backgroundImage.match(/url\(["']?([^"')]+)/)||[])[1]}catch(e){return null}}
@@ -322,7 +331,7 @@ function holdOff(){if(HOLD){try{HOLD.el.remove()}catch(e){}HOLD=null}}
 function holdOn(srcIn,readyFn){holdOff();try{const hud=document.querySelector("header.hud"),tb=document.getElementById("tabs");const t=hud?hud.getBoundingClientRect().bottom:0,b=tb&&tb.getClientRects().length?tb.getBoundingClientRect().top:innerHeight;
  const im=document.querySelector("#panel .nhv-map .mapimg");const src=srcIn||im&&(im.currentSrc||im.src)||mapSrc();const d=document.createElement("div");d.id="nhv-hold";
  d.style.cssText=`position:fixed;left:0;right:0;top:${t}px;height:${Math.max(0,b-t)}px;z-index:900;background:url("${src}") center/cover no-repeat;pointer-events:none`;document.body.appendChild(d);HOLD={el:d,t0:Date.now()};
- let last=Date.now(),waited=0,wasUp=false;const tick=()=>{if(!HOLD||HOLD.el!==d)return;const up=typeof Q!=="undefined"&&Q.length>0;if(up)wasUp=true;else if(wasUp&&!readyFn&&typeof tab!=="undefined"&&tab==="go"&&(!S||S.place!==K)){/* a dialog of the walk closed and she stayed on the map (locked garden, did not sneak in): nothing to hold */holdOff();return}d.style.visibility=up?"hidden":"";const now=Date.now();if(!up)waited+=now-last;last=now;/* only time without a dialog counts toward the safety limit */
+ let last=Date.now(),waited=0,wasUp=false;const tick=()=>{if(!HOLD||HOLD.el!==d)return;const up=typeof Q!=="undefined"&&Q.length>0;if(up)wasUp=true;else if(wasUp&&!readyFn&&typeof tab!=="undefined"&&tab==="go"&&(!S||S.place!==K)){/* a dialog of the walk closed and she stayed on the map (locked garden, did not sneak in): nothing to hold */holdOff();return}if(!HASCSS)d.style.visibility=up?"hidden":"";const now=Date.now();if(!up)waited+=now-last;last=now;/* only time without a dialog counts toward the safety limit */
   const ready=!up&&(readyFn?readyFn():sceneUp());if(ready||waited>20000){holdOff();return}requestAnimationFrame(tick)};requestAnimationFrame(tick)}catch(e){holdOff()}}
 (function(){const e0=kpmEnter;kpmEnter=function(slot,part){if(slot===SLOT&&on())holdOn();return e0.apply(this,arguments)};window.kpmEnter=kpmEnter;
  const pm=kitPalaceMap;kitPalaceMap=function(o){const h=pm.apply(this,arguments);if(o&&o.slot===SLOT&&on())setTimeout(preloadAreas,0);return h}
