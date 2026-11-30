@@ -508,7 +508,7 @@ PEND.night2=p=>{nightPP(p);const s=p.s,T=n2Known(),v=T[0],X=BAL.pillow,oT=t=>od(
  const go=f=>()=>{if(!st())return;if(p.src!=="am")nightFx(s);f()};/* a maid's night (jagmaid amMeNight) is not a consort night */const back={n:"Thôi",fx:{},go:()=>pushFront(mkP("night2",Object.assign({},p,{pick:null})),"Đêm thị tẩm")};
  const twGo=t=>go(()=>pillowDo(S,t,oT(t)));/* its named result line: jverdict (one sentence in her Sổ ghi) */
  if(p.pick==="tw"&&T.length)return{cls:"night",who:pEmp(),rpic:"img/act-thi-tham-noi-xau-h.webp",t:`<p class="past">Lời bên gối, nhắm vào ai?</p>`,o:T.map(t=>({kgt:t,n:t.name,fx:{},x:n2SlX(oT(t)),go:twGo(t)})).concat([back])};
- const txt=s>=BAL.nightEnd.warm?`Ngài khẽ cười, kéo ngươi vào lòng. Rèm uyên ương buông, nến đỏ lụi dần; ${nightSky()}.`:s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, chẳng nói một lời.":"Ngài nằm quay lưng. Một tấc gối mà như cách cả sông Ngân.";/* VOICE-SIEVE wording */
+ const txt=s>=BAL.nightEnd.warm?`Ngài khẽ cười, kéo ngươi vào lòng. Rèm uyên ương buông, nến đỏ lụi dần, ${nightSky()}.`:s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, chẳng nói một lời.":"Ngài nằm quay lưng. Một tấc gối mà như cách cả sông Ngân.";/* VOICE-SIEVE wording */
  const nt=nightNote(p),hidP=p.src!=="am"&&S.preg&&S.hidden&&!S.fake&&!S.pregUnk;
  const O=[{n:"Tựa vai lắng nghe · nhẹ",fx:{},tier:"nhẹ",x:`thành: Sủng +${X.nhe.sung}, Ân tình +${X.nhe.an} · kèm: ngài kể chuyện lòng, ngươi biết thêm một điều ngài thích: ${chanceW(X.nhe.disc)}`,
    go:go(()=>{apply({sung:X.nhe.sung});S.an=cl(S.an+X.nhe.an,0,100);const k=roll(X.nhe.disc)&&discover();log(`Tựa vai lắng nghe: ngài nhớ tới ngươi, Sủng +${X.nhe.sung}, Ân tình +${X.nhe.an}${k?"; ngài kể chuyện lòng":""}.`)})}];
