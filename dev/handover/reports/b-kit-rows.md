@@ -207,3 +207,11 @@ KIT CHECK: reuses kitDlgBox/.ktalk (talk), kNwMk/.knw + j84 VP (pron), kitStatCe
 2. ★ KIT READY K-NW-PRON review/kit-nw-pron 026c1a8a (on LIVE): kNwMk span starts at «nàng» (≤3 words before the sign) or at the word before «nàng» → no «nàng ta ta» / «nàng ta ghen» / «→ nàng ta». kit-nw-pron.js 591 cases LIVE FAIL 213 → PASS; kit-std 16 = LIVE 16. For E2-N1-RIVAL-5.
 3. ★ KIT READY K-HUD-SLOT2 review/kit-hud-slot2 77e9d327 (on LIVE): KIT §32.1s2 kitHudSlotAdd(id,{order,hook,samples}) — «Việc tháng» slot left of «Sắc phong»; FIT: when the mood bar would drop under barMin 64 px, the slot moves to ONE header line right under the mood row (Fold 755 with the full wording; iPad 1180 stays in the mood row). kit-hud-slot2 ALL PASS Fold+iPad (incl. real hit at centre — first build's hit box covered «Tâm trạng», fixed: down only), kit-hud-slot ALL PASS. Shots img/_review/kit-hud-slot2/ (fold-viec0, ipadAir-viec0) → LOOK GATE MAIN/sếp (Fold header gains one 20 px line while a mission is open). For MAIN 218 / FOREMAN D STORY-SPINE-B: data seat calls kitHudSlotAdd("viec",…) + runs SAMPLES=… kit-hud-slot2.js.
 Open: B-RV-6 verdicts (look-x2, hand-mount-lg); CDN kit-talk wipe after talk lands; flip LOOK GATE (MAIN).
+4. lb1-8 send-back A/B (MAIN 21:45Z): no unit defect — kit-std 16 = LIVE 16 same lines; X05 0 both; BUTTON CRAWL selx 25/25 ×2 both builds.
+5. ★ KIT READY K-PP-ODDS review/kit-court-odds de742fc2 (on LIVE): court-tab X06/X08 whole group.
+| check (Fold+iPad, kit-std-scan REPORT_ONLY) | LIVE 265b8b62 old scanner | branch new scanner | LIVE new scanner |
+|---|---|---|---|
+| X06 bare ladder word (kppb button + small) | 12 | 0 | 12 (scanner still sees bare words) |
+| X08 «…» kone-t (§6.3h ruled one line + «!») | 4 | 0 | 0 (false positive: r5 inner .kone-t) |
+| total | 16 | PASS | 15 (12 X06 + 3 one-run result-screen X01/X14 noise) |
+6. §101 flip back words (D obs. b): waiting for D's card details (FOREMAN_D_STATUS 22:20Z).
