@@ -21,7 +21,9 @@ Object.assign(BAL,{nightEnd:{
  /* lonely beat + dawn picture timings (ms); night card list shows after `list` */
  lonelyMs:Math.round(2200*BAL.pace),dawnMs:Math.round(2400*BAL.pace),list:Math.round(900*BAL.pace),  /* x the ONE kit pace (BAL.pace, KIT §83) */
  /* longest wait for a picture before the card / beat shows anyway (its painted 32x24 thumbnail shows blurred meanwhile) */
- wait:700}});
+ wait:700,
+ /* result-panel-fit: the night card's picture never steps below this height (px) when it makes room for the words (law 10) */
+ picMin:140}});
 (function(){
 const NE=BAL.nightEnd;const DIR="img/kit/";
 const TIER={warm:{t:"Đêm mặn nồng",pic:"ne-night-warm",liked:"ngài hài lòng"},normal:{t:"Đêm êm đềm",pic:"ne-night-normal",liked:"ngài bình thản"},
@@ -102,7 +104,11 @@ function kitNightEnd(o){o=o||{};const T0=TIER[o.tier]||TIER.normal;const T=Objec
  const keys=(o.items||[]).map(e=>e.k);
  let LH=[];kmPush(done=>preload(DIR+T.pic+".webp",NE.wait).then(()=>{const st=kmStage("kne-ov",html,{manual:true,dur:60000,onEnd:()=>{LH.forEach(h=>{try{h.stop(200)}catch(e){}});keys.forEach((k,i)=>setTimeout(()=>{try{kitFlyItem(k)}catch(e){}},i*180));done()}});
   const root=st.ov.querySelector(".kne");st.ov.id="kneov";play(o.tier);LH=lights(st.ov.querySelector(".kne-pic"),T.pic);
-  const fin=()=>{root.classList.add("km-done");st.finish()};st.later(red()?0:NE.list,fin);
+  /* result-panel-fit (owner 29/11 ~19:20Z; law 10 «a big picture only when the content fits without scrolling»): once the words are shown, the whole card
+     must lie on the screen — while it does not, the PICTURE steps down (90 % a step, never under BAL.nightEnd.picMin px); only then may the list scroll */
+  const fit=()=>{try{const pic=root.querySelector(".kne-pic");if(!pic)return;pic.style.transition="none";/* the kit max-height transition would make every step read the old height */pic.style.maxHeight="";const H=innerHeight,W=innerWidth;
+   for(let i=0;i<14;i++){const R=[root,...root.querySelectorAll(".kne-side,.kmlist,.kne-take,.kne-pic")].map(e=>e.getBoundingClientRect()).filter(x=>x.height),ph=pic.getBoundingClientRect().height,L=root.querySelector(".kmlist"),sc=L&&L.scrollHeight>L.clientHeight+1;/* every part of the card (the words column can spill out of the card box) */if(R.every(x=>x.bottom<=H-6&&x.top>=6&&x.right<=W-4)&&!sc)break;if(ph<=(NE.picMin||140))break;pic.style.maxHeight=Math.round(ph*.9)+"px"}requestAnimationFrame(()=>{pic.style.transition=""})}catch(e){}};
+  const fin=()=>{root.classList.add("km-done");st.finish();requestAnimationFrame(fit)};addEventListener("resize",()=>{if(root.isConnected&&root.classList.contains("km-done"))fit()});st.later(red()?0:NE.list,fin);
   st.ov.addEventListener("click",e=>{if(e.target.closest("[data-km-close]"))return;if(!root.classList.contains("km-done"))fin()})}))}
 
 /* the night's state, read at its real moments */
