@@ -2767,3 +2767,9 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
    npc    = an NPC master sends a servant to outside work when Chủ tin < ngoaiTin (and ≥ BAL.svt.tin.out, below that jsvt returns her), calls her back at
             ≥ backTin; ngoaiRoll = odds a month. */
 BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
+/* E-N3-THAI (jgthai, law 4): «Giữ thai» + one «Cầu tự» set.
+   see  = added to oSee(t, ps) (the ONE caught odds) while pregnant, by guard tier [–, nhẹ, vừa, nặng]
+   m    = months the guard lasts by tier (× TUAN.length tuần); pond = the pond-push loss roll by guard tier (j9; [0] = the old 60)
+   v    = Vừa «Canh giữ long thai» price · n = Nặng «Xin che chở long thai» gift (odds / gate / gain / loss / months of che chở = BAL.ag.cx.hhShield)
+   cau  = Nặng «Cầu con»: price, odds bonus over Cầu tự (BAL.tw.g.prayO), months of both pray + fert · g = NPC goal weights (par3 provider) */
+BAL.gthai={see:[0,8,20,32],m:[0,1,2,3],pond:[60,50,35,20],v:{bac:30},n:{bac:50},cau:{bac:70,suc:10,oB:20,m:3},g:{kid:3,safe:2}};
