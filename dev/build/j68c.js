@@ -66,7 +66,11 @@ function j68cOpts(sd,X){const tier=sd.tier||"m";return twinsLast(Object.entries(
  return twin6(e68Fill(j68cO(st.text,sd),X),spec,i)}))}
 /* the wordings: every opener of the family whose person A fits, then the comp text (the comp alone if none fits) */
 function j68cV(sd,OP){const ak=sd.roles&&sd.roles.A?j68cK(sd.roles.A):null;const tag=sd.fam==="rumor"?BAL.j68c.rumorTag:"";
- const L=OP.filter(o=>o.a==="any"||(ak&&o.a===ak));const body=j68cO(sd.text,sd)+tag;
+ /* season-truth (law 6, review/story-truth-fix): an opener that names a season (needs.month) joins only a comp whose month gate sits inside it,
+    one that names the sky (needs.need rain|snow) only a comp with that need: before, «Nắng hè gắt, tiếng ve…» could open a snow scene */
+ const sm=((sd.needs||{}).month)||[],sn=Object.values(sd.roles||{}).map(r=>r&&r.need).flat().filter(Boolean);
+ const fit=o=>{const n=o.needs||{};if(n.month&&n.month.length&&!(sm.length&&sm.every(m=>n.month.includes(m))))return false;return !n.need||sn.includes(n.need)};
+ const L=OP.filter(o=>(o.a==="any"||(ak&&o.a===ak))&&fit(o));const body=j68cO(sd.text,sd)+tag;
  return{v:L.length?L.map(o=>o.text+" "+body):[body],ops:L}}
 function j68cReg(sd,OP){if(!sd||!sd.id||E68I["c:"+sd.id]||!FAM6[sd.fam])return null;const R=sd.roles||{};
  const a=[];if(R.A)a.push(j68cK(R.A));if(R.B)a.push(j68cK(R.B));const W=j68cV(sd,OP);J68C_SEEDS[sd.id]=sd;

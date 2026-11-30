@@ -433,8 +433,19 @@ function nx(b,note,p){const m=BAL.night.mood[S.emp.mood];const v=b+m;const VO=BA
 function nightFx(s){const BN=BAL.night;S.tablet=0;S.nights++;S.nightLog.push(wk());const NG=nightGain(s),g=NG.sung;apply({sung:g});S.an=cl(S.an+NG.an,0,100);ghenAll(BN.ghen,"ngươi được thị tẩm");
  if(giuBlocked(S))pushFront(mkP("giu"),"Giữ hay không giữ");else night(S);
  if(empGive(S,BN.bestow+s*BN.bestowS,"night"))bestow(S,"night");log(`Thị tẩm. ${sgStat(g)} · Ân tình +${NG.an}.`)}
+/* season-truth (law 6 real world, review/story-truth-fix, MAIN 213 30/11): the warm night's last sound follows the sky the game really has tonight
+   (S.wx.b = the state of this khắc, jwxk; its night words wxAt(b,3) from jclose WX_BUOI; states are in-season only, j12 WX/WX_KH). Before: «tiếng mưa xuân
+   trên mái ngói» on every night of every season. Words only, no number. */
+const NIGHT_SKY={"hoa đào bay":"ngoài song, hoa đào bay lả tả dưới trăng","mưa phùn":"chỉ còn tiếng mưa phùn lất phất trên mái ngói","sương sớm":"ngoài song, sương đêm giăng mờ lối",
+ "trời quang":"ngoài song, sao sáng đầy trời","nắng gắt":"đêm oi nồng, gió không lay nổi một tấm rèm","ve kêu râm ran":"chỉ còn tiếng dế kêu ngoài thềm","giông tố":"ngoài trời sấm rền, mưa giông quất vào song cửa",
+ "đom đóm":"ngoài song, đom đóm lập lòe trên mặt hồ","lá phong rơi":"ngoài song, lá phong rơi khẽ trên thềm đá","nắng vàng":"trăng thu sáng lạnh trên thềm","gió heo may":"chỉ còn gió heo may lùa qua khe cửa",
+ "trăng rằm":"trăng rằm vằng vặc ngoài song","tuyết nhẹ":"ngoài song, tuyết rơi lặng lẽ","tuyết dày":"tuyết dày phủ kín mái ngói, cả cung lặng như tờ","sương giá":"sương giá đọng trắng trên bậu cửa",
+ "mai nở trong tuyết":"hương mai lẫn trong tuyết, thoảng qua song cửa","trời âm u":"trời đêm u ám, không một vì sao","mưa rào":"chỉ còn tiếng mưa rào rào trên mái ngói","mưa thu":"chỉ còn tiếng mưa thu rả rích trên mái ngói",
+ "gió lớn":"chỉ còn gió lớn rít qua mái hiên","gió bấc":"chỉ còn gió bấc rít qua khe cửa","sương mù":"sương mù giăng kín sân, đèn lồng chỉ còn một chấm đỏ"};
+function nightSky(){try{const w=S&&S.wx;const b=w&&(w.b||w.n);if(b&&NIGHT_SKY[b])return NIGHT_SKY[b];
+ if(b&&typeof wxAt==="function"){const n=wxAt(b,3)[0];if(n)return `ngoài song, ${n}`}}catch(e){}return "chỉ còn gió đêm lùa qua song cửa"}
 PEND.night2=p=>{const s=p.s,v=liveRivals(false).slice().sort((a,b)=>a.rel-b.rel)[0],son=mySons()[0],o1=od(BAL.odb.j8.odO1+S.an/2+s*4),o2=od(pillowO(S,s)),o3=od(BAL.odb.j8.odO3+S.an/2+s*3);
- const txt=s>=BAL.nightEnd.warm?"Ngài khẽ cười, kéo ngươi lại gần. Tấm rèm thêu uyên ương buông xuống; ngọn nến đỏ chập chờn rồi lụi, chỉ còn tiếng mưa xuân trên mái ngói.":s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, rồi màn the khép lại.":"Ngài có vẻ xa cách. Đêm trôi qua lặng lẽ sau tấm màn vàng.";
+ const txt=s>=BAL.nightEnd.warm?`Ngài khẽ cười, kéo ngươi lại gần. Tấm rèm thêu uyên ương buông xuống; ngọn nến đỏ chập chờn rồi lụi, ${nightSky()}.`:s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, rồi màn the khép lại.":"Ngài có vẻ xa cách. Đêm trôi qua lặng lẽ sau tấm màn vàng.";
  const go=f=>()=>{nightFx(s);f()};
  const O=[{n:"Xin ân cho gia đình",fx:{},x:`${word(o1)} · thành: Danh ${balSg(BAL.eff.j8.danhGo)}, Bạc ${balSg(BAL.eff.j8.bacGo)} · hỏng: Sủng ${balSg(BAL.eff.j8.sungGo)}`,go:go(()=>apply(roll(o1)?{danh:BAL.eff.j8.danhGo,bac:BAL.eff.j8.bacGo}:{sung:BAL.eff.j8.sungGo}))},
   {n:"Xin tha cho cung nữ bị phạt",fx:{},x:`Đức ${balSg(BAL.rl.j8.ducGo)}, Ân tình ${balSg(BAL.eff.j8.anGoMaid)}`,go:go(()=>{apply({duc:BAL.rl.j8.ducGo});S.an=cl(S.an+BAL.eff.j8.anGoMaid,0,100)})}];
