@@ -96,3 +96,27 @@ Branch **review/e-n15-phuc 93325180** (from LIVE main a2e40e74). This is source 
   4. Write the KIT / ART request lines.
   5. RV READY.
 - Open rulings for MAIN: the on-screen name (plan §0.1; the screen says «Bài» for now) and «Tuyệt» (applied as a road change, not a sure win).
+
+## E2 successor (E2-N15-PHUC-2, child of FOREMAN E2 session_01DgYSWnN256CtZ3tqnKQQ9j, 30/11)
+START_CTX ~5 % (own estimate) → roll at ~45 %, ceiling 60 %. LIVE main 93b74df9.
+PRIORITY #1 CHECK ('phúc duyên|kho bài|e-n15'): OD 11 | ledger 2 | claims 8 | main 15 | review/* 1 (review/e-n15-phuc 93325180) | archive 0 → continued that branch + this report; Kho bài icon art and kit request already existed (FOREMAN_C_STATUS L375 C3-KHOBAI img/ui-khobai.webp LOOK PASS; KIT_REQUESTS L173) → reused, nothing redrawn / re-requested.
+KIT CHECK: reuses the stage-left rail (jrail kitStageRail.add — same row as Lịch tháng / Mục tiêu chương), the Ân sủng column row k3r (jk3 k3AsRows), the HUD chip c() (j19), the kit Q modal + opts, kitChips. No private part.
+
+### Done (branch review/e-n15-phuc 6bf3be36)
+1. Merged LIVE 93b74df9 (one conflict: j19 HUD line — main's pregnancy chip line kept, cdChip re-inserted).
+2. **NPC→her path proven + fixed.** On LIVE, NPCs do NOT attack her through ACT/runAct in the month loop: a 12-month count gave 0 runAct calls; their pressure runs as **NPC road chapters** (jnroad nrPlay, odA on an abstract base). New hook in jcard.js: a chapter against a holder (her, or an NPC — law 1) is a scheme; the holder's strongest real THỦ / ÂN TÌNH card guarding one of `BAL.cd.road` = [frame, accuse, rumor, expose] lowers the chapter odds by its bậc on the same odA path, is spent (Sổ ghi), and the chapter news line names it: «Lá «Thái hậu đang thương» của ngươi: mưu của Cố Linh Vận khó thành hơn 2 bậc.» The ACT path (runAct: jtruth npcFrame, jtsb, mindRun …) keeps the phase-1 guard.
+   NEW dev/test/card-npc-play.js (36 months of endTurn's NPC parts: rivalsTurn each tuần + monthTick; 2 NPCs forced to keep her as road rival because a fresh life has nobody cold to her): **13 cards spent on her side, 13 result lines naming her card, NPC-on-NPC 7, page errors 0** (exit 0).
+3. **Find-ability on the LIVE layout.** The hud2 chip «Bài» existed in the DOM but was NOT visible (the stage shows hud2 chips only through the Ân sủng column / grouped status). Now: (a) stage-left rail icon «Kho bài» (img/ui-khobai.webp, C3-KHOBAI art) → 1 tap opens the Kho bài; (b) row «Bài trên tay · N lá» in the Ân sủng column (jk3.js k3AsRows, one line; tap → k3Explain → the chip → Kho bài); (c) KH_GRP «Thời gian» group. Servant road / lãnh cung: no deck, no icon, no row.
+4. card-deck.test.js made robust on LIVE (LIVE odds now carry a small random jitter, roll() caps at BAL.odds.hi, some targets sit on a floor): same-seed odds pairs, Math.random stub for the forced earn, floor-safe rival pick + a direct cdBonus check when a LIVE clamp hides the bậc; + rail item + Ân sủng row checks. **ALL OK ×6 runs.**
+
+### Tests (Fold 755x1000 + iPad 1180x820)
+- card-deck.test.js ALL OK (6/6 runs). card-npc-play.js exit 0 (above).
+- shown-odds.test.js: branch 0/10, 1/12, 0/10 vs LIVE main 0/11 ×3 — same noroll/plant profile, not from the cards.
+- kit-std-scan (REPORT_ONLY): branch X06 12 · X08 4 = LIVE main X06 12 · X08 4 (no new finding).
+- Shots (scratch /home/user/wt/phuc2-shots, not committed), looked at: stage with rail icon + «Bài trên tay 3 lá» row (both devices; rail img loaded 256 px; row visible top 555 / 492 px); rail tap → «Kho bài» (Fold: 4 cards + 5 kit option cards; iPad: 2-column rows, panel scrolls at 5 cards); «Rút bài đầu mùa» (iPad: her figure + 3 cards with family/grade/nature chips). 0 page errors, no horizontal overflow.
+- act-audit / find-ability path.js: not run — no action door added, removed or changed (row 1–11 of the table); the only new taps are the rail icon and the Ân sủng row (1 tap from home).
+
+### Left / open
+- KIT (one line at END of FOREMAN_B_STATUS, pointing to KIT_REQUESTS L173 — not a new request): the card face (thẻ lụa, ngà/bạc/vàng/ngọc tones) for the Kho bài / draw card; until then kit chips rows. The option cards print «Tốn không» (kit default for a free option).
+- NAME (no ruling): screen says only «Bài / Kho bài / Bài trên tay»; question sent to E2 as one line.
+- Phase 2 (trade, found cards, 40 signature cards, N16 card-acts) not started — waits for sếp's pick of the N16 list.
