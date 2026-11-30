@@ -29,3 +29,20 @@ Merge: 553fd2e2 already contains LIVE origin/main 93b74df9 → review/kit-tier-r
 
 ### For B-KIT-ROWS-2 (r2 on top of 553fd2e2)
 Fix 1–3 in the kit reader (jk2b), add T7 + the pregnant-rival cast to kit-tier-rows.js, re-run door-loss.js + door-row-hint.js (no «năm–mười sáu» / «-mười hai» / «-ba»), then KIT READY again → B-RV-2.
+
+## REVIEW 2 — review/maid-accuse-r1 17b1fddd5 (N7, law 1 NPC maid «Tố giác»; author B-MAID-ACCUSE session_01N1tNP6dkS6ojSMBxRwFa3Y)
+
+PRIORITY #1 CHECK ('maid-accuse|maid:chAcc|maidAccMe'): OD L2429 (24/11 ~22:08Z visitor face+name) + L2876–L2877 (law 3) | MAIN_STATUS: no other verdict on this branch | review/*: review/maid-accuse-r1 only | claims: B-MAID-ACCUSE.
+KIT CHECK: reuses the PEND dialog (pushDil / rcvCard → kitNotice), its option cards (dilLine x rows), pServ portrait; no new kit part — but see FAIL 1 (the option face does not show the x rows).
+Merge: 17b1fddd5 already contains LIVE origin/main e4d1082a → review/maid-accuse-rvb2 = fast-forward (no new commit). Build reproduces (build_site.sh → index.html same except CTM_BI).
+
+### Verdict: FAIL 1..3
+1. **Law 3 (before the tap: Tốn / Được / Mất + odds word) — the NEW card «Cung nữ tố chủ» (jmaidacc PEND.maidAccMe) shows only «Tốn: không» on both buttons** («Xét tội theo lời khai», «Gạt đi, không tin»), Fold + iPad (author's own CDN shots fold-/ipad-cung-nu-to-chu.jpg). Same on «Trình chứng cứ» that this branch now routes an NPC-maid asker into (RCVJ.trinhhh: «Xét tội theo chứng cứ» / «Bác chứng cứ», «Tốn: không» only). The report knew it (T9 «flagged for the kit keeper, not changed») — law 9: if the kit card cannot show a rcv option's x rows that is a KIT REQUEST and a stop, not a ship; law 11: the whole rcvCard/RCVJ face family. Also make the x lines name the REAL result (law 3 «after: names exactly what changed»): «X bị xét tội, chứng cứ rành rành» → the real fall(m,…,"vua") outcome (e.g. «Quý phi X bị giáng một phẩm», as probe C: giáng Quý nhân); «Gạt đi»: what it really moves.
+2. **Visitor face + name (owner OD 24/11 ~22:08Z, L2429: whoever comes to find her is ALWAYS shown with face + name, standard size)** — the maid «quỳ trước ta» / «dâng lên chứng cứ» but neither card shows her portrait (PEND who: pServ(s) not on the face; only the scene picture), Fold + iPad.
+3. (small, VANPHONG: a count in a story phrase in words) «Nàng ta kể 2 chuyện …» → «hai chuyện» (PEND.maidAccMe t, `${s.sec}`).
+
+### Checked / not checked
+- Code read: jmaidacc (gate ACT.accuse.ok / odds ACT.accuse.o / run ACT.accuse.f / chTo, BAL.eff.j8 numbers — law 4 OK; law 1 direction OK: NPC maid now holds the player maid's «Tố giác», T1 her-as-Hoàng-hậu receiver card), jrcv «s<sid>» key, jaccw awOn sid rule = the player maid's rule (isSrv) — OK.
+- Shots: dev/test/maid-accuse-shots.js fails in my container (intro scene stays up → «no card»); I looked at the author's CDN shots img/_review/maid-accuse/ (4 files) instead. CDN folder NOT wiped (the r2 author reuses it; wipe at the final verdict).
+- role-parity.test.js: timed out at 900 s in my container (not judged); quickcheck: not run (FAIL already). The r2 re-review runs both.
+Fix items → B-MAID-ACCUSE (author) + Foreman B.
