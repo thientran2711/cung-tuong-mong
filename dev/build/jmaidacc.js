@@ -23,14 +23,16 @@ function maRun(s,v){if(!v||!ACT.accuse.ok(s,v))return"";asC(s,"chAcc");const m=o
 function maWho(s,r){const m=ownerOf(s);if(!r||!s||!s.name||!m)return r;const i=r.indexOf(s.name);return i<0?r:r.slice(0,i)+`${s.name}, cung nữ của ${NM(m)},`+r.slice(i+s.name.length)}
 try{if(typeof RCVJ==="object"&&RCVJ.trinhhh){const l0=RCVJ.trinhhh.line;RCVJ.trinhhh.line=function(a,t){const h=l0.apply(this,arguments);return a&&a.sid!=null?maWho(a,h):h}}}catch(e){}
 /* (2) her card as the Hoàng hậu: the NPC maid denounces her master to HER */
+/* her maid seats are full (j10 capOf / hhHas, the same count capTrim uses): the newcomer stays, another of hers is moved */
+function maFull(){try{return hhHas(S)[0]>=capOf(S)[0]}catch(e){return false}}
 function maMeOk(s,m){try{return !!s&&!s.out&&!!m&&ownerOf(s)===m&&m!==S&&m.alive!==false&&!m.out&&queenP()===S&&!S.dead&&(s.sec||0)>=SRVA.accuse.sec}catch(e){return false}}
 function maMeRun(s,o){const m=ownerOf(s);if(!maMeOk(s,m))return"";asC(s,"accuse");asAp(s,o.c||{});
  if(typeof rcvCard==="function")rcvCard("maidAccMe",{s:s.sid,m:key(m)},"Cung nữ tố chủ",m);return""}
 PEND.maidAccMe=pp=>{const s=servById(pp.s),m=byKey(pp.m);if(!maMeOk(s,m))return null;const A=SRVA.accuse,wa=srvWa("accuse",s,m);
  return{who:pServ(s),t:`<p>${s.name}, cung nữ của ${m.name}, quỳ trước ngươi: “Nô tỳ biết chuyện của chủ, không dám giấu nương nương.”</p><p>Nàng kể ${typeof kitNumVi==="function"?kitNumVi(s.sec):s.sec} chuyện ${m.name} làm trong cung.</p>`,
-  o:[{n:"Xét tội theo lời khai",fx:{},x:`được: ${m.name} ${punResTxt(m,"vua")}; ${s.name} về hầu ngươi · kèm: ${m.name} Sủng ${balSg(-BAL.pun.fallSung)}`,/* law 3: the real result of fall(m,…,"vua") (jpun punResTxt + BAL.pun.fallSung); a named clause stays that person's (K-FACE-RCV) */
+  o:[{n:"Xét tội theo lời khai",fx:{},x:`được: ${m.name} ${punResTxt(m,"vua")}; ${s.name} về hầu ngươi · kèm: ${m.name} Sủng ${balSg(-BAL.pun.fallSung)}${maFull()?"; chỗ cung nữ đã đủ, Nội vụ phủ điều một cung nữ khác của ngươi đi":""}`,/* law 3: the real result of fall(m,…,"vua") (jpun punResTxt + BAL.pun.fallSung); a named clause stays that person's (K-FACE-RCV) */
       go:()=>{if(!maMeOk(s,m))return;asAp(s,wa);s.sec=0;const a0=ACTX.a;ACTX.a=S;try{fall(m,"bị cung nữ tố giác, chứng cứ rành rành")}finally{ACTX.a=a0}
-       asOut(s,"hh");try{(S.staff=S.staff||[]).push(s);s.out=0}catch(e){}log(`Ngươi xét tội ${m.name} theo lời khai của ${s.name}; ${s.name} về hầu ngươi.`)}},
+       asOut(s,"hh");try{(S.staff=S.staff||[]).push(s);s.out=0;/* she stays (j10 capTrim stay): when the maid seats are full Nội vụ phủ moves another and tells her (capTell) — real taps r2: without it the newcomer was sent away at once */if(typeof capTrim==="function")capTrim(S,s)}catch(e){}log(`Ngươi xét tội ${m.name} theo lời khai của ${s.name}; ${s.name} về hầu ngươi.`)}},
      {n:"Gạt đi, không tin",fx:{},x:`được: ${m.name} không bị xét tội · kèm: ${s.name} Sức ${balSg((A.l||{}).suc||0)}; chủ nàng mỗi tháng có thể biết nàng phản: ${chanceW(nv(m,"betrayFind"))}`,
       go:()=>{if(!maMeOk(s,m))return;asAp(s,A.l||{});s.betray={by:"me"};log(`Ngươi không tin lời ${s.name}, cho nàng lui.`)}}]}};
 /* the options: her «Tố giác» (1) and, with her as the Hoàng hậu, the master's secrets told to her (2) — on top of jagstaff's own list */
