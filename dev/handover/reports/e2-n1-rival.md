@@ -131,3 +131,50 @@ Probe = b15b8e33 + merge review/kit-tier-rows-**r5 181b1092** (jdf.js conflict �
 - Shots: none kept (shots rule); the plaque rows are checked as rendered DOM text on both devices.
 
 **RV READY review/e2-n1-rival b15b8e33** (lands with/after review/kit-tier-rows-r5).
+
+## r5 fix — E2-N1-RIVAL-5 (fixer of RV-E2-24 FAIL on b15b8e33; worker session_01DgYSWp2Bn9StKMv5mPiJhZ, depth 5, opened by FOREMAN E2 c4)
+PRIORITY #1 CHECK: OD law 3 gain-and-loss (OD 18/11 ~09:20Z, 30/11 ~01:24Z) + law 7 wording | main = LIVE d127a760 (jaudit.js:190 provoke line, jone fGain) | review/e2-n1-rival-rv3-e2 d267d211 (rv base) · review/kit-tier-rows-r6 216dce77 (kit dep) | claims: RV-E2-24 FAIL (archived), E2-N1-RIVAL-5 = this seat.
+KIT CHECK: reuses kit line grammar (kitParse «thành / kèm» labels, a whole «(…)» piece = Ghi chú row, j63 kaRows), kitLineRange, kitFaceOf; no CSS / frame / new part (law 9). `kit-std-scan` (quickcheck gate) total 6 (baseline 28) {X06 4, X08 2}.
+START_CTX ≈ 5 %. **Branch review/e2-n1-rival c3602f7f** = d267d211 + 942bdef4 (fix + rebuilt index.html / sw.js) + c3602f7f (test F5 narrowing). Lands **with/after the FIXED kit review/kit-tier-rows-r6 216dce77** (FAIL 2 = kit dependency, see «Kit» below).
+
+### FAIL 1 (law 3 + law 11) — FIXED at the source
+Cause: the rival «Khiêu khích» talk option (jaudit.js:190) set `x = «thiện cảm −−, oán ta ++, nàng ta ghen ++»`; j25 optLine joins w + x with «, » into ONE «thành» piece, and kaRows does not split a piece holding «nàng» → one green chip «Danh +, thiện cảm −−, oán ta ++, nàng ta ghen ++» under Được (fGain skips already-green pieces). j25 also copied the same cost into «hỏng» (a sure act has no Bại). Separately jtperc (her reason gate) appended `cớ: <motiveOK why>` = raw numbers («cớ: ghen 31») into the same «thành».
+Fix (data only):
+- **jaudit.js (provoke line)**: a labelled line `thành: <fmt(w)>, nàng ta ghen +N · kèm: <pvRel(−rel)>`; `risk:""`. Được = the deed (Danh +, the rival stung: nàng ta ghen ++ — RV-E2-24 fix (b)); her own cost (thiện cảm −−, oán ta ++) = its own red «kèm» → Mất. Labelled x is passed whole by optLine, so jtoil's look reaction («kèm ngay») stays a piece of its own (an unlabelled «kem» was glued into one red chip with it — seen and avoided).
+- **jtperc.js**: the reason goes to `a.note` in WORDS (`tpWhyW`: oán N → «oán nàng», ghen N → «lòng ghen», ghét (thiện cảm N) → «ghét nàng», động cơ N → «có động cơ»; khác phe / tính xảo quyệt / bị khống chế … unchanged), joined with «, » (the kit splits a line at « · »).
+- **j25.js optLine**: `a.note` → one «(…)» piece at the end of the line = the card's Ghi chú row (kit j63: a whole «(…)» piece is a note) — never inside «thành».
+- Header comment of jtperc (design example «cớ: oán 42 · ghét») rewritten to the worded form.
+
+LAW 11 family scan (scratch script, every act line optLine builds: talk options of every person × every place × scenarios dau/cao/hh/con + flat-set members + the deck; Fold 755×1000; a non-red chip under Thành/Được holding thiện cảm −, oán ta|ngươi +, her ghen +, quý ta|ngươi −; plus raw «cớ: … N» and «ta ta»):
+| scan | before (d267d211) | after (942bdef4) |
+|---|---|---|
+| act lines read | 1 615 | 1 876 – 2 050 (random lives) |
+| her own loss under Thành/Được | **3** (all «Khiêu khích», rival) | **0** |
+| raw motive number «cớ: … N» | **2** | **0** |
+| «ta ta» in a line | 0 | 0 |
+Only the rival Khiêu khích was in the family; the Hoàng hậu Khiêu khích (j2:197, w hh −15) already reads red (Mất), the other P6–P10/P13 ways 0.
+
+Rendered (dev/test/e2-n1-rival-face.js, real DOM, both devices):
+| check | before d267d211 Fold / iPad | after c3602f7f Fold / iPad |
+|---|---|---|
+| G1 her own loss under Được (open + locked) | 64 / 70 hits (32 / 35 plaques, all locked «Làm nhục · vừa») | **0 / 0** |
+| R1 raw «cớ: … N» on plaque or card | 14 / 8 | **0 / 0** |
+| TT «ta ta» on the raw face (no kit) | 0 / 0 | **0 / 0** |
+| G0 · F1–F5 | 0 | **0** (ALL PASS, 489 / 496 plaques) |
+Lifted face after (shots looked at, scratch, deleted): Fold «Làm nhục · vừa» locked ĐƯỢC «nàng ta chuộng giản dị: quý ta + · Danh +, nàng ghen ++» · MẤT «chỉ uổng công · không mất gì khác · thiện cảm −−− · oán ta ++», reason popup «chưa có cớ»; iPad same plaque ĐƯỢC «Danh 0, nàng ghen ++» · MẤT «… thiện cảm −− · oán ta ++».
+
+Test changes: dev/test/e2-n1-rival-face.js NEW **G1** (reviewer's check: Được holds thiện cảm −, oán ta|ngươi +, her ghen +, quý ta|ngươi −; the TARGET's «nàng ghen +» is the deed and allowed), NEW **TT** («ta ta» on the RAW face + card text — T() folds «nàng ta» and hid it), NEW **R1** (raw «cớ: … N»); all three fail the run. **F5** narrowed: fails when the card shows an odds word and the plaque drops it (the Empress's sure ways «Khất bổng lộc» / «Tịch thu» have no roll and no odds word on either — they tripped F5 intermittently on Fold, hh scenario). dev/test/temper-perception.js gateYes regex «cớ: oán 45» → «cớ: oán nàng» + no number.
+
+### FAIL 2 + «ta ta» — KIT dependency (kit-tier-rows r6), not author code
+Probe (scratch worktree, not pushed) = c3602f7f's fix 942bdef4 + merge LIVE d127a760 + merge review/kit-tier-rows-r6 216dce77 (sources merge clean; only index.html / sw.js / CHANGE.txt conflicted → built side + union). `ORDER=1 e2-n1-rival-face.js`: **O1 0, P1 0, G0 0, G1 0, R1 0, F1–F4 0** both devices (Fold 469 plaques, iPad 486) — the set split is fixed by r6. **BUT TT 79 (Fold) / 84 (iPad)**: r6's plaque face (jfocus `faceHTML` → j19 `kNwMk`, K-MK-NOWRAP) wraps the last word + sign in `<span class="knw">`: «Danh nàng ta −−» → «Danh nàng <knw>ta −−</knw>»; the wording pass (j84 VP, per text node) then sees «Danh nàng » alone and adds «ta» → **«Danh nàng ta ta −−»** (every target-loss chip «… nàng ta ±»: Hạ nhục, Ngáng chân, Tung tin …). This is the reviewer's «also seen». LIVE and this branch alone: TT 0 (faceHTML has no kNwMk there). → **KIT REQUEST kNwMk/faceHTML: keep «nàng ta» whole inside the .knw join (or VP-fix before the split)**, filed at END of FOREMAN_B_STATUS.md. The TT check in e2-n1-rival-face.js will fail this unit's land run until r6 carries that fix.
+
+### Tests r5 (one browser job at a time; 0 page errors in every run)
+- e2-n1-rival-face.js (c3602f7f build): **ALL PASS** Fold 489 / iPad 496 plaques, G0 G1 TT R1 F1–F5 0 (O1/P1 report-only without the kit). Probe with r6 ORDER=1: all 0 except TT (kit, above).
+- e2-n1-rival.js: **ALL PASS** — 259 flat · 136 real taps · 136 named · 27 faces changed · NPC grouped 182.
+- door-onetap.js: **PASS** — members 94 / picked 93, never-picked 2 dominated (hs-tainghe Đánh cờ · hs-thaiy Tĩnh dưỡng).
+- temper-perception.js: FAIL 4 = gateNo + gateYes × 2 devices — **identical on the base d267d211** (the test finds no button / no door: `btn null, door false`, stale vs the flat set; not this diff); eaHook, math, label, npcMood, oldsave PASS. My wording is checked directly instead (probe: motive «ghen 33» → note «cớ: lòng ghen»; «ghen 28, lòng đang bức bối» → «cớ: lòng ghen, lòng đang bức bối»).
+- quickcheck (vs LIVE d127a760): core gates all PASS except **G4 92b look-family FAIL 2** (iPad «Tâm trạng · Hoàng thượng» panel ✕ — not touched; the known LIVE flake RV-E2-24 also saw); noise-hygiene ALL 9 PASS; time budget: the full script ran > 28 min here, so `quickcheck.js` was run on its own: **QUICKCHECK PASS** · open 2 384 ms · **old save (LIVE → new) ok** · perf median new/live: render 282/287 ms, tab 489/583, buổi 2 062/2 016, tasks>200 ms 32/37.
+- law 4 / 7: no typed number, no % (the numbers stay BAL.talk.provoke via pvRel / fmt); law 9: no UI part.
+INFO (not this unit): «Danh 0» under Được when the stat pace (jstatpace) holds her Danh rise at 0 this week — real number, reads odd; the stage narration line can sit over a lifted plaque (Fold + iPad shots) — kit/stage layer.
+
+**RV READY review/e2-n1-rival c3602f7f** (lands with/after the FIXED review/kit-tier-rows-r6 216dce77 + the kNwMk «nàng ta» KIT REQUEST).
