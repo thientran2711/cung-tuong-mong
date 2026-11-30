@@ -43,6 +43,10 @@ function kitHandLay(g,quiet){try{if(kitHandIsLong(g))return;const bs=kitHandCard
  /* the hand may take at most ~46 % of the screen height (the story text and the speaker keep the rest; law 10) */
  const cap=g.__khCap?g.__khCap():Math.round(kitHandH()*(n>(ip?5:6)?.46:(ip?.36:.40)));/* kitHand.mount: the host may set its own cap (o.maxH) */const need=()=>lift+6+rows*ch+(rows-1)*gap+8;
  while(need()>cap&&cw>mnW*.78){cw-=4;ch=face(cw)}
+ /* K-FACE-HAND (law 3 + law 10 + OD:L177 never cut): the face rows of a hand that cannot fit its cap even at the smallest card (long hint sentences: iPad «pgin»
+    cards squeezed to ~55 px, words broken) → the frame takes the part of its KIND (§101.12, as a long name): thẻ gỗ treo, whose lifted plaque face shows
+    odds · Tốn · Được · Mất whole (§98.20b); a mounted hand (.khost) never changes kind */
+ if(need()>cap&&kitHandTonL(bs,cw,fs)>3&&!g.closest(".khost")){kitHandLongTo(g);if(kitKind(typeof Q!=="undefined"?Q[0]:null)==="pick"||kitHandIsLong(g))return}
  g.style.setProperty("--khtl",kitHandTonL(bs,cw,fs)||1);
  /* KIT_CHECKLIST C6 (OD:L317): an enabled card is never after a dimmed one — locked cards go last (order otherwise kept) */try{bs.filter(x=>x.disabled).forEach(x=>g.appendChild(x))}catch(e){}
  g.classList.add("khand");g.dataset.khand=n;g.dataset.khrows=rows;g.style.setProperty("--khw",Math.floor(cw)+"px");g.style.setProperty("--khh",ch+"px");g.style.setProperty("--khfs",fs+"px");g.style.setProperty("--khlift",lift+"px");
@@ -53,6 +57,7 @@ function kitHandLay(g,quiet){try{if(kitHandIsLong(g))return;const bs=kitHandCard
  /* K-FACE-HAND (law 3, KIT §101.10 canon overwrite: the FACE shows Tốn · Được · Mất (Thành / Bại / Kèm) — the simulated lines above set the height; measured
     on screen, a face whose rows still spill its card grows every card of the hand (one card size per hand, law 10), up to 4 more lines; then the slots move */
  try{let add=0;for(let k=0;k<4;k++){const sp=bs.some(b=>b.getClientRects().length&&b.scrollHeight>b.clientHeight+1);if(!sp)break;add++;ch=face(cw)+Math.round(add*fs*.84*1.2);g.style.setProperty("--khh",ch+"px")}
+  if(add&&Math.ceil(lift+6+rows*ch+(rows-1)*gap+8)>cap*1.15&&!g.closest(".khost")){kitHandLongTo(g);if(kitKind(typeof Q!=="undefined"?Q[0]:null)==="pick"||kitHandIsLong(g))return}/* measured: still taller than its cap → the kind's part (§101.12) */
   if(add){maxY=0;bs.forEach((b,i)=>{const r=Math.floor(i/per),k=i%per,inRow=r<rows-1?per:n-per*(rows-1),mid=(inRow-1)/2,d=k-mid,arc=d*d*(rows===1?Math.min(2.2,10/Math.max(1,mid*mid)):.6),y=lift+6+r*(ch+gap)+arc;maxY=Math.max(maxY,y+ch);b.style.setProperty("--ky",Math.round(y)+"px")});g.style.setProperty("--khH",Math.ceil(maxY+8)+"px")}}catch(e){}
  const dl=g.closest(".dlg,.khost");if(dl){dl.classList.add("khdlg");if(!quiet&&dl.classList.contains("dlg"))try{if(typeof kszEvLaw10==="function")kszEvLaw10(dl);if(typeof kszTextFirst3==="function")kszTextFirst3(dl)}catch(e){}}
  kitHandNameFit(g);const L=g.querySelector(":scope>button.klift");if(L)kitHandPlate(L)}catch(e){console.error("kitHandLay",e)}}
