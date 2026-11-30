@@ -1038,7 +1038,7 @@ RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | sessi
 CLAIM F-TUT tutorial coach loop (lit card off-screen; «Đi tới» when already here) | review/f-tut | session_01UV1SzhPdR1iwqK1tZYJnpG | RUNNING | 30/11 17:55Z
 RV-E2-26 (re-reviewer review/d-evid-door 97ec6aeb, with/after lc51-b, Foreman D area) | reports/d-evid-door-rv4-e2.md | session_01DgYSWoozZCrFs9HihuLJrg (opus, Foreman E2 c3) | DONE PASS 4a3dc3f2 | 30/11 17:54Z
 E2-HOME-GUEST (MAIN 217 18:35Z, owner bug OD 30/11 ~18:30Z: announced visitor + tiếp/không tiếp + guest leaves + guest witness) | review/e2-home-guest | session_01DgYSWmJePxHmwhjzuuUxaD (opus, Foreman E2 c4) | DONE RV READY 792e716f (archived) | 30/11 18:22Z
-E2-HT-SEEKS (MAIN 217 18:12Z, owner OD 30/11 ~18:10Z: HT comes because he misses her, shared art scene; replaces empTeaCard; on top of e-n17-empday-rv-e2 60ebad77) | review/e2-ht-seeks | session_01DgYSWojoYJEkbWuoheR7mZ (opus, Foreman E2 c4) | RUNNING | 30/11 18:22Z
+E2-HT-SEEKS (MAIN 217 18:12Z, owner OD 30/11 ~18:10Z: HT comes because he misses her, shared art scene; replaces empTeaCard; on top of e-n17-empday-rv-e2 60ebad77) | review/e2-ht-seeks | session_01DgYSWojoYJEkbWuoheR7mZ (opus, Foreman E2 c4) | DONE RV READY 2aa7b4be (archived) | 30/11 18:22Z
 RV-E2-27 (reviewer review/e2-conc-up4 bb2d3555 + conc-up3-rv2-e2 471b1569, land together) | reports/e2-conc-up4-rv-e2.md | session_01DgYSWmBEAkrYNPAxd2yGb9 (opus, Foreman E2 c4) | RUNNING | 30/11 18:20Z
 STORY-SPINE (expert + audit + plan PDF; ORDER MAIN 217 17:05Z/17:12Z/18:02Z, OD L2958–2960) | dev/handover/reports/story-spine.* | session_01964izGHXHNmZc7rLNnuHVT (opus, Foreman D) | DONE PLAN READY 96d4b664, archived | 30/11 18:35Z
 D-CHAIN-2 (fix RV-D-3 FAIL 1..4 on d-chain, base d-evid-door-rv4-e2 4a3dc3f2) | review/d-chain-r2 | session_01964izD2u8TzPMo6haZSJ3Z (opus, Foreman D) | RUNNING | 30/11 18:50Z
@@ -1046,3 +1046,4 @@ E2-N1-RIVAL-5 (fix RV-E2-24 FAIL 1 law 3/11 green «thành» own-loss; land with
 RV-E2-28 (reviewer review/e2-home-guest 792e716f + small check review/le1-test-gaps) | reports/e2-home-guest-rv-e2.md + le1-test-gaps-rv-e2.md | session_01DgYSWphMy8tjZk39UwgucT (opus, Foreman E2 c4) | RUNNING | 30/11 18:55Z
 EV-CHOICE3-2 (fix RV-D-2 FAIL 1..4: bạc-only tiers, draw-time picks, purse cap per L2897, real taps) | review/ev-choice3-r2 | session_01964izFYTvxkoH485qSMAKx (opus, Foreman D) | RUNNING | 30/11 19:20Z
 RV-E2-29 (reviewer review/e2-ev-tier7 e5d8e332) | reports/e2-ev-tier7-rv-e2.md | session_01DgYSWm15Da7Ls1AWdjQJJF (opus, Foreman E2 c4) | RUNNING | 30/11 19:20Z
+RV-E2-30 (reviewer review/e2-ht-seeks 2aa7b4be, on N17 60ebad77) | reports/e2-ht-seeks-rv-e2.md | session_01DgYSWkerJUDZjEe6m2mVUg (opus, Foreman E2 c4) | RUNNING | 30/11 19:21Z
