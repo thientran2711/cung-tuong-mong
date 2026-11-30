@@ -34,7 +34,7 @@ const SCAN=function(rootSel){
     if(gain&&!neutral&&!isGreen(c))add('X01',x,`Được/Thành value «${t.slice(0,40)}» colour rgb(${c.map(Math.round)}) is not green`);
     if(loss&&!neutral&&!isRed(c)&&!(/[+]\s?\d/.test(t)&&isGreen(c))&&!x.classList.contains('kdim'))add('X01',x,`Mất/Bại/Kèm value «${t.slice(0,40)}» colour rgb(${c.map(Math.round)}) is not red`);
     if(cost&&!neutral){const time=/khắc/.test(t)&&!/Bạc|Sức|Sủng|Danh|Đức|lượng|món/.test(t);if(time&&isRed(c))add('X01',x,`Tốn time «${t.slice(0,40)}» is red (must be dark ink)`);if(!time&&!isRed(c)&&!isInk(c))add('X01',x,`Tốn resource «${t.slice(0,40)}» colour rgb(${c.map(Math.round)}) is not red`);}});
-   const vr=v.getBoundingClientRect();xs.push(vr.left)});
+   const vr=v.getBoundingClientRect();/* a card of the Bàn bài fan is ROTATED: screen x grows row by row with the tilt — read the layout x (offsetLeft, transform-free) there (B-KIT-ROWS-4) */xs.push(v.closest('.opts.khand>button')?v.offsetLeft:vr.left)});
   if(xs.length>1&&Math.max(...xs)-Math.min(...xs)>2.5)add('X05',kb,`label/value rows start at different x (${xs.map(Math.round)}): ONE label column per block`);
   });
  /* X02 every priced card shows a VISIBLE Tốn row (OD 26/11 ~17:55Z: «Tốn: không» stays; nothing hidden) */

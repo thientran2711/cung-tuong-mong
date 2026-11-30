@@ -603,3 +603,19 @@ Total: 7 new act pictures. Until they land the scan exits 1 on exactly these 7 G
 - **«markTxt per-set band» (TALK-MERGE-2 via MAIN 213, ~04:50Z):** KIT READY (KIT §28.6 marks line; BAL.mark.set.talk). Host (review/talk-merge jtalkset / jone doorFold talk-set face): pass the set's line through `kitMarkSet(line,"talk")` (Tốn stays exact) before it reaches the card; tune the band only in `BAL.mark.set.talk` ({lo, hi, big:{rel}}).
 - Not this unit (iPad grid one row per set, (2) of the 03:17Z order): B-KIT-IPAD-2 (review/kit-ipad-fit-r1).
 - Scan `node dev/test/kit-plaque-face.js <url> [WxH]` (A F1–F4 plaques · B F5 ring acts · C R1–R2 tier ranges · D N8; SCAN_ONLY=1 = table).
+- (30/11 ~11:30Z) BUILT by kit keeper B-KIT-ROWS-3 on review/kit-tier-rows-r3 (one kit unit, law 3 / 9 / 11, scan `dev/test/kit-face-r3.js` Fold 755x1000 + iPad 1180x820, every PEND family + KK44 builders):
+  (1) E2-N2-NIGHT-2 «rolled option card face Bại + Kèm» → K-FACE-ROLL (jopic kitOptFinal, KIT §6.2 ROWS): a rolled card's Bại / Kèm and a sure card's Kèm stand on the face (C1 LIVE 17 → 0 per device).
+      + the EVENT hand (Bàn bài) face shows Tốn · Được / Thành · Mất / Bại · Kèm → K-FACE-HAND (jkhand, KIT §101 CARD FACE; canon overwrite of «Tốn only»): C2 LIVE 167 → 0 per device; a face that cannot fit → thẻ gỗ (§101.12).
+  (2) B-MAID-ACCUSE «receiver cards Được / Mất / Kèm from x + staff speaker face + name» → K-FACE-RCV (jk2b kitHint reading rules, KIT §28.6: named other person, her regard «ta quý người ấy −», escaped harm, «chứng cứ» without a number, Sức / Bạc failure loss, every piece named; jpoison pgin hint grammar) C3 LIVE 4 → 0;
+      K-STAFF-SPK (jksize kitWhoPerson: `__kp` + every household) + K-SPK-FACE (jkstage, KIT §102 SPEAKER FACE IN THE BOX: face + rank/name tag in the story box on an event stage) C4 LIVE 2 → 0.
+  Host notes (not kit): jmaidacc «Gạt đi» x says «khả năng thấp» (chanceW) — the ladder word `word(p)` (law 7) is the host's to use; RCVJ rougeBeg never opened in the scan (needs lxMiss).
+  Status: KIT READY → B-RV-2.
+
+
+## 30/11 B-KIT-ROWS-4 (kit keeper r4, review/kit-tier-rows-r3) — FILLED
+| Date | Who | Part | Used in | Given to | Status |
+|---|---|---|---|---|---|
+| 30/11 | E2-N1-RIVAL-3 (~10:51Z, RV-E2-13 FAIL 2) | kitPick KK56 r2 `kitPickOrder`: one Nhẹ · Vừa · Nặng set stays together, locked tier dimmed in place (KIT §98.20c) | every kitPick board (talk-merge sets, E2 flat doors) | kit keeper | **DONE** |
+| 30/11 | E2-N1-RIVAL-3 (~10:51Z) | plaque face «Ra một trong: …» / «Ghi chú: (way)» row from the card's Ghi chú (`kitFaceOf().ways`, KIT §98.20d) | every plaque (jdf, jkpcard) | kit keeper | **DONE** |
+| 30/11 | B-RV-2 note a | a mark never breaks off its word / between its signs: the kit `.knw` join on every option card + plaque face (KIT §28.6 K-MK-NOWRAP) | every kit row | kit keeper | **DONE** |
+| 30/11 | E2-N15-PHUC (KIT_REQUESTS L173 (2), FOREMAN_B_STATUS 07:14Z) | `kitSilkCard` / `kitSilkCards` thẻ lụa card face: 4 grades ngà · bạc · vàng · ngọc, family seal, Một lần / Thường trực tag (KIT §98.21) | Kho bài, Rút bài đầu mùa, Hộ mệnh crisis card | kit keeper → host E2-N15 wires jcard cdLine / cdHmAsk | **BUILT** (host wiring open) |

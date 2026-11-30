@@ -85,11 +85,11 @@ function subHTML(a){const C=kitActCore(a),GP=gainParts(C),gl=GP.length?GP[0][0]:
    (OD 26/11 ~17:55Z KEEP ALL rows). An act without them (a pure navigation plaque: «Chọn», «Theo đến») keeps the one-line «odds · Tốn». */
 function oddsFace(w){if(!w||typeof kitOdds!=="function"||typeof kitOddsLv!=="function")return w?`<span class="ef n">${esc(w)}</span>`:"";const R=String(w).split(/\s+đến\s+/);
  if(R.length===2&&kitOddsLv(R[0])>=0&&kitOddsLv(R[1])>=0)return `${kitOdds(R[0])}<i class="ksepd kfoc-to"> đến </i>${kitOdds(R[1])}`;return kitOddsLv(w)>=0?kitOdds(w):`<span class="ef n">${esc(w)}</span>`}
-function faceHTML(a){const ch=(x,c,i)=>`${i?'<i class="ksepd">· </i>':""}<span class="ef ${c||"n"}">${esc(x)}</span>`;
+function faceHTML(a){const ch=(x,c,i)=>`${i?'<i class="ksepd">· </i>':""}<span class="ef ${c||"n"}">${typeof kNwMk==="function"?kNwMk(esc(x)):esc(x)}</span>`;/* K-MK-NOWRAP: the kit .knw join (j19 kNwMk) keeps a mark with its word */
  const tn=(a.ton?String(a.ton).split(/\s*·\s*/):[]).filter(Boolean).map(x=>({t:x,c:typeof KA_TIME!=="undefined"&&KA_TIME.test(x)?"t":"r"}));
  const row=(k,l,L)=>`<span class="kr kr-${k}"><span class="krl">${l}</span><span class="krv">${L.length?L.map((x,i)=>ch(x.t,x.c,i)).join(" "):ch("không","n",0)}</span></span>`;
  const pf=(a.pf||[]).map(x=>({t:x[1],c:x[0]}));/* act-card3: the accuse facts (Chứng cứ n/m · Nhân chứng) in their own row */
- return (a.word?`<span class="kfoc-od kfoc-odr">${oddsFace(a.word)}</span>`:"")+row("ton","Tốn",tn)+row("duoc","Được",[].concat(a.duoc||[]))+row("mat","Mất",[].concat(a.mat||[]))+(pf.length?row("proof","Chứng cứ",pf.map(x=>({t:x.t.replace(/^Chứng cứ:?\s*/,""),c:x.c}))):"")}
+ return (a.word?`<span class="kfoc-od kfoc-odr">${oddsFace(a.word)}</span>`:"")+row("ton","Tốn",tn)+row("duoc","Được",[].concat(a.duoc||[]))+row("mat","Mất",[].concat(a.mat||[]))+(pf.length?row("proof","Chứng cứ",pf.map(x=>({t:x.t.replace(/^Chứng cứ:?\s*/,""),c:x.c}))):"")+(a.ways&&a.ways.length?row("note",a.ways.length>1?"Ra một trong":"Ghi chú",[{t:a.ways.join(", "),c:"n"}]):"")}/* K-FACE-WAYS */
 const hasFace=a=>!!a&&(Array.isArray(a.duoc)||Array.isArray(a.mat));
 /* the ONE reader of a kit card button's rows → the plaque face fields (every host that hangs a card's act as a plaque: jkpcard, jdf → ring / focus, jkstage).
    Được = the gain rows (Thành, Được) + a green «hỏng thì vẫn …» piece; Mất = the loss rows (Mất, Bại, Kèm) + a «Mất (…)» note piece (tier cards that keep
@@ -107,13 +107,18 @@ function kitFaceOf(b){const T=e=>e?e.textContent.replace(/\s+/g," ").trim():"";c
  const ocs=[...b.querySelectorAll(".oc")].map(T).filter(w=>typeof kitOddsLv==="function"&&kitOddsLv(w)>=0);
  o.word=T(b.querySelector(".kodm>b,.kodds b"))||"";if(ocs.length===2&&/đến/.test(T(b.querySelector(".oc").parentElement)))o.word=ocs[0]+" đến "+ocs[1];else if(!o.word&&ocs[0])o.word=ocs[0];
  {const W="("+KIT_ODDS.join("|")+")",bt=T(b),m2=bt.match(new RegExp("khả năng từ "+W+" đến "+W)),m1=bt.match(new RegExp("\\(khả năng "+W+"[;)]"));if(m2)o.word=m2[1]+" đến "+m2[2];else if(m1&&!o.word)o.word=m1[1]}/* K-TIER-RANGE: the odds range of a tier / door face (kitLineRange note) */
+ /* K-FACE-WAYS (E2-N1-RIVAL-3 KIT REQUEST, law 3 + OD L2897 «the face before the tap shows the tier's range»): the card's Ghi chú names the ways the tier
+    picks among («ra một trong: Hắt nước, Hắt trà, Quạt mực», kitLineRange note) or the one way it runs «(Hạ nhục)» → o.ways = those names (the face row «Ra một trong») */
+ {const nt=T(b.querySelector(".kr-note .krv"))||"";const m=nt.match(/ra một trong:?\s*([^;.()]+)/i),m1=!m&&nt.match(/^\(([^()]{1,40})\)$/);o.ways=m?m[1].split(/\s*,\s*|\s+hoặc\s+/).map(x=>x.trim()).filter(Boolean):m1?[m1[1].trim()]:[]}
  o.ton=T(b.querySelector(".kr-ton .krv"))||"";if(/^không$/i.test(o.ton))o.ton="";return o}
 window.kitFaceOf=kitFaceOf;
 /* LC51-B union of §98.20b PLAQUE FACE (LIVE kit-tier-rows) + §98.1 ACT CARD (KK93): ONE plaque, two states — AT REST the KK93 rows (subHTML: the card's own rows, main items);
    LIFTED the §98.20b FACE block (faceHTML: odds · Tốn · Được · Mất each in its own row, «không» when empty, + «Chứng cứ» for an accuse act). The face fields come from the host
    (a.duoc / a.mat from kitFaceOf) or, for an act that only carries its source card / line (a.src / a.line: TALK-MERGE sets, dialog answers), from the SAME kitActCore. */
-function faceOf(a){if(!a)return null;const C=kitActCore(a),pf=proofParts(C.proof);if(hasFace(a))return Object.assign({},a,{word:a.word||C.word,ton:C.ton.length?C.ton.join(" · "):a.ton,pf});/* the face's Tốn = the at-rest Tốn (kitActCore: the card's own Tốn row), never a second reading */
- if(!(C.g.length||C.r.length||C.ton.length||pf.length))return null;const L=(xs,c)=>xs.map(t=>({t,c}));return {word:C.word,ton:C.ton.join(" · "),duoc:L(C.g,"g"),mat:L(C.r,"r"),pf}}
+/* LC51-B × K-FACE-WAYS (law 11): an act that only carries its source card gets the same «Ra một trong / Ghi chú» ways from that card (kitFaceOf), as the jdf / jkpcard hosts do */
+function waysOf(a){if(a.ways)return a.ways;try{const s=a.src&&a.src.nodeType===1?a.src.outerHTML:a.src;if(!s)return[];const t=document.createElement("template");t.innerHTML=String(s);const b=t.content.querySelector("button");return b?(kitFaceOf(b).ways||[]):[]}catch(e){return[]}}
+function faceOf(a){if(!a)return null;const C=kitActCore(a),pf=proofParts(C.proof);if(hasFace(a))return Object.assign({},a,{word:a.word||C.word,ton:C.ton.length?C.ton.join(" · "):a.ton,pf,ways:waysOf(a)});/* the face's Tốn = the at-rest Tốn (kitActCore: the card's own Tốn row), never a second reading */
+ if(!(C.g.length||C.r.length||C.ton.length||pf.length))return null;const L=(xs,c)=>xs.map(t=>({t,c}));return {word:C.word,ton:C.ton.join(" · "),duoc:L(C.g,"g"),mat:L(C.r,"r"),pf,ways:waysOf(a)}}
 /* a.tag (ACCUSE-PLAQUE K-PLAQUE-FACT, folded into §98.1 ACT CARD): a short fact line of the act (the crime it names) — kit html from the host's kit reader, shown under the name at rest */
 function btnHTML(a,i){const sub=subParts(a).join(" · "),st=storyOf(a),tg=a.tag&&!kitActCore(a).proof?String(a.tag):""/* act-card3 ONE RENDER: an act with proof facts shows them once, as kit chips in its rows (never the tag copy too) */,tgt=tg.replace(/<[^>]+>/g,"").trim();
  const full=[a.n,tgt,sub].filter(Boolean).join(" · ");const sh=sub?subHTML(a):"",FA=faceOf(a);return `<button type="button" class="kfoc-b${FA?" kfoc-face":""}${a.off?" kfoc-off kitoff":""}${(st||a.off&&a.why)?" kfoc-hasi":""}" data-i="${i}" data-id="${esc(a.id)}" aria-label="${esc(full)}" title="${esc(full)}">${picHTML(a)}<span class="kfoc-t"><b>${esc(a.n)}</b>${tg?`<i class="kfoc-tag">${tg}</i>`:""}${sh?`<small>${sh}</small>`:""}</span>${FA?`<small class="kb kfoc-kb">${faceHTML(FA)}</small>`:""}${(st||a.off&&a.why)?`<span class="khap kfoc-i" role="button" tabindex="0" aria-label="Chi tiết" title="Chi tiết">!</span>`:""}</button>`}

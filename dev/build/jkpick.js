@@ -43,9 +43,20 @@ function btn(a,i){return typeof kitFocus!=="undefined"&&kitFocus.btn?kitFocus.bt
 function rect(el,host){host=host||document.getElementById("stage")||document.body;const h=host.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height}}
 /* the kit parts of the stage that a plaque band must never cover, as rects in host px (visible, not inside the picker, not a whole-stage container) */
 function obstacles(host,raw){const K=KIT_PLAQUE,h=host.getBoundingClientRect(),out=[];try{host.querySelectorAll(K.obst).forEach(e=>{if(e.closest(".kpk")||e.hidden||getComputedStyle(e).visibility==="hidden")return;const r=e.getBoundingClientRect();if(r.width<6||r.height<6||r.width*r.height>.55*h.width*h.height)return;out.push({x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height+(!raw&&e.classList.contains("krail")?K.railPad:0),n:(e.id||e.className||"").toString().slice(0,30)+"|"+(e.textContent||"").trim().slice(0,12)})})}catch(e){}return out}
+/* KK56 r2 (E2-N1-RIVAL-3 KIT REQUEST, RV-E2-13 FAIL 2, laws 2 + 9 + 11): the plaques of ONE Nhẹ · Vừa · Nặng set stand together in tier order, a locked
+   tier dimmed IN PLACE; «enabled first, dimmed after» (KK56) is LIVE sets() (§98.1h), not this step.
+   Set key = a.set (host), else a title prefix «<việc> · nhẹ|vừa|nặng» shared by ≥ 2 plaques (E2 flat doors); anything else keeps its place. */
+const KPK_TIER={"nhẹ":0,"vừa":1,"nặng":2};
+function kitPickSetOf(a){const m=String(a&&a.n||"").match(/^(.*\S)\s*·\s*(nhẹ|vừa|nặng)$/i);return {k:a&&a.set!=null&&a.set!==""?String(a.set):null,p:m?m[1].trim().toLowerCase():null,t:m?KPK_TIER[m[2].toLowerCase()]:a&&a.ftier!=null?+a.ftier:-1}}
+/* r6 (B-RV-3 REVIEW 3, kit-set-rows B4): the set key is a.set; a title prefix «<việc> · tier» keys a set ONLY when ≥ 2 plaques share it (a talk set «Trò chuyện · nhẹ / Giúp đỡ nàng ta · vừa / Tặng quà · nặng» has three prefixes = one host set, never three);
+   kitPickOrder only GATHERS a keyed set at its first member's place (nhẹ → vừa → nặng); it never moves an unkeyed plaque and never sorts by off — LIVE sets() (§98.1h) puts enabled sets → plain → dimmed, the locked tier in place */
+function kitPickOrder(acts){const L=acts.map((a,i)=>Object.assign({a,i},kitPickSetOf(a)));const pc={};L.forEach(x=>{if(x.k==null&&x.p)pc[x.p]=(pc[x.p]||0)+1});
+ const G=new Map();L.forEach(x=>{const k=x.k!=null?"s:"+x.k:x.p&&pc[x.p]>=2?"p:"+x.p:"i:"+x.i;if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+ return [].concat(...[...G.values()].map(m=>m.slice().sort((x,y)=>(x.t-y.t)||(x.i-y.i)).map(x=>x.a)))}
+window.kitPickOrder=kitPickOrder;
 function open(o){o=o||{};if(CUR){const E=CUR;if(E.host!==o.host)backKeep(E);E.destroy()}const host=o.host||document.getElementById("stage")||document.body,m=kv(),K=KIT_PLAQUE;
  const P={o,host,m,anims:[],open:true,up:null};CUR=P;
- const gs=(o.groups&&o.groups.length?o.groups:[{k:"",n:"",acts:o.acts||[]}]).map(g=>Object.assign({},g,{acts:(()=>{const bl=sets(g.acts),on=b=>b.acts.some(a=>!a.off);/* §98.1h: sets first (one row each), then plain plaques; KK56 inside each: enabled before dimmed */const o=[...bl.filter(b=>b.set&&on(b)),...bl.filter(b=>!b.set&&on(b)),...bl.filter(b=>b.set&&!on(b)),...bl.filter(b=>!b.set&&!on(b))];return o.flatMap(b=>b.acts)})()}))/* KK56 (X12 / C6): the enabled plaques come first, the dimmed ones after, each keeping the caller's order; §98.1h a flat set moves as one block (its dimmed tier keeps its place in the row) */;P.groups=gs;P.group=o.group||gs[0].k;
+ const gs=(o.groups&&o.groups.length?o.groups:[{k:"",n:"",acts:o.acts||[]}]).map(g=>Object.assign({},g,{acts:(()=>{const bl=sets(kitPickOrder(g.acts||[]))/* KK56 r2 §98.20c: a set is gathered and put in tier order first (kitPickOrder), then §98.1h lays the rows */,on=b=>b.acts.some(a=>!a.off);/* §98.1h: sets first (one row each), then plain plaques; KK56 inside each: enabled before dimmed */const o=[...bl.filter(b=>b.set&&on(b)),...bl.filter(b=>!b.set&&on(b)),...bl.filter(b=>b.set&&!on(b)),...bl.filter(b=>!b.set&&!on(b))];return o.flatMap(b=>b.acts)})()}))/* KK56 (X12 / C6): the enabled plaques come first, the dimmed ones after, each keeping the caller's order; §98.1h a flat set moves as one block (its dimmed tier keeps its place in the row) */;P.groups=gs;P.group=o.group||gs[0].k;
  P.obst=obstacles(host);const el=P.el=document.createElement("div");el.className="kpk kpk-"+m+(still()?" kpk-still":"");el.setAttribute("role","group");el.setAttribute("aria-label","Chọn việc");host.appendChild(el);
  document.body.classList.add("kpk-open");/* §98.1: the stage HUD under the post yields while a board is open */build(P);/* KK53 (MAIN 170 note): a tap anywhere that is not a plaque / its «Chọn» / a tab puts the lifted plaque back (the board stays) */P.dropAway=e=>{if(!P.open||!P.up)return;const t=e.target;if(t&&t.closest&&t.closest(".kpk-n,.khconf,.kpk-tabs"))return;drop(P)};document.addEventListener("pointerdown",P.dropAway,true);if(o.dismiss!==false){P.away=e=>{if(!P.open||el.contains(e.target))return;P.close()};setTimeout(()=>{if(P.open)document.addEventListener("pointerdown",P.away,true)},0)}
  P.lift=id=>lift(P,id);P.setGroup=k=>{if(k===P.group)return;P.group=k;build(P,true)};P.close=()=>close(P);P.destroy=()=>destroy(P);
@@ -280,3 +291,41 @@ body.kpk-open #kshR,body.kpk-open .kshR,body.kpk-open #kpname,body.kpk-open .j59
 .kdim-c{transform-origin:50% 100%}
 `;document.head.appendChild(css);
 }catch(e){console.error("jkpick",e)}})();
+/* §98.21 kitSilkCard · THẺ LỤA CARD FACE (KK53 silk tokens; KIT_REQUESTS L173 (2) «Kho bài», E2-N15-PHUC; owner OD 27/11 ~01:40Z «thẻ lụa» + ~02:15Z
+   4 grades «frame tone ngà / bạc / vàng / ngọc»): the ONE face of a held card (Kho bài list, «Rút bài đầu mùa», a crisis card head). PURE DISPLAY — every
+   word and row comes from the host (law 4: no number of its own). o = {name, fam:"cong|thu|thoi|hm|an", famN, grade:"pham|luong|thuong|tuyet", gradeN,
+   tag («Một lần» / «Thường trực»), at (where it is, e.g. «Trên tay»), atC ("g" = green), rows (kit html, e.g. kitRows([...]) — Giúp / Ai cho / Ghi chú),
+   off (dimmed: cannot work now), foot (kit html under the rows: its «Mang theo» / «Cất vào kho» kit buttons)}. kitSilkCards(list) = the kit grid
+   (one column on Fold, two on iPad: columns of at least KIT_SILK.col px, law 10). */
+const KIT_SILK={col:300};
+function kitSilkCard(o){o=o||{};const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);const g=/^(pham|luong|thuong|tuyet)$/.test(o.grade)?o.grade:"pham",f=/^(cong|thu|thoi|hm|an)$/.test(o.fam)?o.fam:"cong";
+ return `<div class="kslk kslk-${g} kslk-f-${f}${o.off?" kslk-off kitoff":""}" role="group" aria-label="${e([o.name,o.famN,o.gradeN,o.tag].filter(Boolean).join(" · "))}">`
+  +`<div class="kslk-h"><span class="kslk-fam" title="${e(o.famN)}">${e(o.famN)}</span><b class="kslk-n kname">${e(o.name)}</b><span class="kslk-g">${e(o.gradeN)}</span></div>`
+  +`<div class="kslk-t">${o.tag?`<span class="kslk-tag${/thường trực/i.test(o.tag)?" kslk-keep":""}">${e(o.tag)}</span>`:""}${o.at?`<span class="kslk-at ${o.atC==="g"?"g":"n"}">${e(o.at)}</span>`:""}</div>`
+  +(o.rows?`<div class="kslk-b">${o.rows}</div>`:"")+(o.foot?`<div class="kslk-f">${o.foot}</div>`:"")+`</div>`}
+function kitSilkCards(list){return `<div class="kslks">${(list||[]).map(x=>typeof x==="string"?x:kitSilkCard(x)).join("")}</div>`}
+window.kitSilkCard=kitSilkCard;window.kitSilkCards=kitSilkCards;
+(function(){try{const st=document.createElement("style");st.id="kit-silk";st.textContent=`
+.kslks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,${KIT_SILK.col}px),1fr));gap:8px;margin:6px 0}
+.kslk{--ks1:#fffaf0;--ks2:#f6ead6;--ksl:#dcc48c;--ksg:#9a7a3a;position:relative;box-sizing:border-box;min-width:0;border-radius:8px;border:1.5px solid var(--ksl);padding:7px 9px 8px;color:#5a4326;
+ background:repeating-linear-gradient(115deg,rgba(201,162,74,.07) 0 1px,transparent 1px 4px),linear-gradient(180deg,var(--ks1),var(--ks2));box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(201,162,74,.35),0 2px 5px rgba(70,40,12,.22)}
+.kslk-pham{--ks1:#fffaf0;--ks2:#f3e7cf;--ksl:#d9c79c;--ksg:#8a6a36}
+.kslk-luong{--ks1:#fbfbfa;--ks2:#e9ebec;--ksl:#aab1b8;--ksg:#5d6670}
+.kslk-thuong{--ks1:#fff8e3;--ks2:#f5e2a8;--ksl:#c9a24a;--ksg:#8a6514}
+.kslk-tuyet{--ks1:#f4fbf7;--ks2:#d6ece2;--ksl:#5f9c86;--ksg:#2f6b56}
+.kslk-h{display:flex;align-items:center;gap:7px;min-width:0}
+.kslk-fam{flex:0 0 auto;padding:1px 6px;border-radius:4px;border:1px solid #9a2c1c;color:#9a2c1c;background:#fff6ee;font-size:.72rem;font-weight:700;line-height:1.35;white-space:nowrap}
+.kslk-f-thu .kslk-fam{border-color:#2f4f7a;color:#2f4f7a;background:#f2f6fb}.kslk-f-thoi .kslk-fam{border-color:#3c6b32;color:#3c6b32;background:#f3f8ef}
+.kslk-f-hm .kslk-fam{border-color:#8a6514;color:#8a6514;background:#fff8e3}.kslk-f-an .kslk-fam{border-color:#9a3a5c;color:#9a3a5c;background:#fbf1f4}
+.kslk-n{flex:1 1 auto;min-width:0;color:#7a2a1c;font-size:.98rem;line-height:1.2;overflow-wrap:anywhere}
+.kslk-g{flex:0 0 auto;font-size:.74rem;font-weight:700;color:var(--ksg);border-bottom:1.5px solid var(--ksl);line-height:1.3;white-space:nowrap}
+.kslk-t{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 2px}
+.kslk-tag,.kslk-at{font-size:.72rem;line-height:1.35;padding:0 6px;border-radius:9px;border:1px solid var(--ksl);background:rgba(255,255,255,.55);white-space:nowrap}
+.kslk-tag.kslk-keep{border-style:double;border-width:3px;padding:0 5px;line-height:1.1}
+.kslk-at.g{color:#3c6b32;border-color:#3c6b3288}
+.kslk-b{margin-top:3px}.kslk-b .kb,.kslk-b .krows{margin:0}
+.kslk-f{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kslk.kslk-off{filter:saturate(.55);opacity:.78}
+`;document.head.appendChild(st)}catch(e){}})();
+try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§98.21",title:"kitSilkCard · mặt thẻ lụa của lá bài (Kho bài): bốn phẩm Phàm · Lương · Thượng · Tuyệt = ngà · bạc · vàng · ngọc, dấu họ, nhãn Một lần / Thường trực",where:"Kho bài, Rút bài đầu mùa, thẻ lá bài lúc nguy",
+ html:()=>kitSilkCards([["pham","cong","Công","Phàm","Lời gièm đúng lúc","Một lần","Trên tay","g"],["luong","thu","Thủ","Lương","Thái hậu đang thương","Thường trực","Mang theo",""],["thuong","thoi","Thời cơ","Thượng","Quen lối Kính sự phòng","Thường trực","Trong kho",""],["tuyet","hm","Hộ mệnh","Tuyệt","Miễn tử kim bài","Một lần","Trong kho",""]].map(([grade,fam,famN,gradeN,name,tag,at,atC],i)=>({grade,fam,famN,gradeN,name,tag,at,atC,off:i===2,rows:typeof kitRows==="function"?kitRows([["Giúp","Khi bị vu cáo: khả năng giữ mình cao hơn"],["Ai cho","Thái hậu"]]):""})))})}catch(e){}

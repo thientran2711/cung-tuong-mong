@@ -255,8 +255,20 @@ const KIT_TGT_ST="Sắc|Sức|Danh|Sủng|Tài|Đức|Bạc|Tâm cơ";
 function kitTgtW(p){let t=String(p).replace(/\s*\([^()]*\d[^()]*\)/g,"");
  t=t.replace(new RegExp("("+KIT_TGT_ST+")((?: của)? nàng(?: ta)?)?\\s*(giảm|tăng|[-−+])\\s?(\\d+)(?:\\s?(?:–|-|đến)\\s?(\\d+))?","g"),(m,st,nn,op,a,b)=>{const neg=/^(giảm|-|−)$/.test(op);const v=Math.max(+a,+(b||0));return `${st}${nn||" nàng"} ${kitMk(neg?-1:1,st+" "+(neg?"-":"+")+v,1)}`});
  t=t.replace(/trong\s+\d+(?:\s?(?:–|-|đến)\s?\d+)?\s+(tuần|tháng|ngày|buổi)/g,"trong vài $1").replace(/(\d+)/g,(m,d)=>kitNumVi(d)).replace(/\s*\(\s*\)/g,"").trim();return [t,t,t]}
+/* K-FACE-RCV (B-MAID-ACCUSE KIT REQUEST, law 3 / 6b / 11): a clause that STARTS with the name of a real other person («Đậu Ý Hoan bị xét tội», «Uyên Ương Sức -20»,
+   «Lâm Ngọc Thù giữ nguyên phẩm vị») is about THAT person: its words and the name stay (a stat amount becomes the kit marks of that stat), never read as HER
+   stat («Sức −−−» looked like her Sức) nor as her fall («bị xét tội» red under her Mất while the author wrote it under «được»). Her own relation clauses
+   («X quý ngươi +3», «X oán ngươi +6», «X nắm chứng cứ …») keep their own rules. Sign: no number → the line's own label (thành = her gain, hỏng / kèm =
+   her loss); a rival consort's stat drop is her gain (KK56), a rise her loss; anyone else's stat → the label. */
+const KIT_REL_ME=/(quý|thiện cảm|tin|mến|oán|ghen|ghét|thù|hận)\s+(ngươi|ta|bổn cung)\b|nắm\b|chứng cứ về (ngươi|ta)\b/i;
+function kitHintNamed(p){try{p=String(p||"");if(KIT_REL_ME.test(p))return null;const L=[].concat(typeof rivals!=="undefined"&&Array.isArray(rivals)?rivals:[],typeof S!=="undefined"&&S?[].concat(S.men||[],S.staff||[],S.srvs||[],S.maid?[S.maid]:[]):[],...(typeof rivals!=="undefined"&&Array.isArray(rivals)?rivals.map(v=>v&&Array.isArray(v.staff)?v.staff:[]):[]));
+ let best=null;for(const v of L)if(v&&v!==S&&v.name&&v.name.length>1&&p.startsWith(v.name)&&/^[\s,:]/.test(p.slice(v.name.length)+" ")&&(!best||v.name.length>best.name.length))best=v;return best}catch(e){return null}}
+const KIT_NAMED_ST="Sắc|Sức|Danh|Sủng|Tài|Đức|Bạc|Tâm cơ|Ân tình";
+function kitNamedW(p,v,sg){const out=[0,1,2].map(lv=>{let t=String(p).replace(/\s*\([^()]*\d[^()]*\)/g,"");t=t.replace(new RegExp("("+KIT_NAMED_ST+")\\s*([-−+])\\s?(\\d+)","g"),(m,st,op,a)=>`${st} ${kitMk(op==="+"?1:-1,st+" "+op+a,lv)}`);return t.replace(/(\d+)/g,(m,d)=>kitNumVi(d)).replace(/\s*\(\s*\)/g,"").trim()});return out}
+function kitNamedSign(p,l){const v=kitHintNamed(p);if(!v)return null;const m=String(p).match(new RegExp("("+KIT_NAMED_ST+")\\s*([-−+])\\s?\\d"));
+ if(m&&typeof rivals!=="undefined"&&Array.isArray(rivals)&&rivals.includes(v))return m[2]==="+"?-1:1;return l==="thành"?1:-1}
 /* her side of a phrase: +1 good for her, -1 bad, 0 neutral (the kit colour rule kcls/kaSent + story words) */
-function kitHintSign(p,l){if(/^(không (mất|được|tốn)[^,]*gì|không được không mất)/i.test(p))return 0;if(/^\S+(\s\S+)?\skhông đổi$/i.test(p)||/^không$/i.test(p))return 0;/* K-TIER-ROWS: «Bạc không đổi» (kitParse's +0 note) / a bare «không» moves nothing — never a gain */
+function kitHintSign(p,l){if(/^(không (mất|được|tốn)[^,]*gì|không được không mất)/i.test(p))return 0;if(/^\S+(\s\S+)?\skhông đổi$/i.test(p)||/^không$/i.test(p))return 0;{const ns=kitNamedSign(p,l);if(ns!=null)return ns}if(/^(ta |ngươi |bổn cung )?(không|khỏi|thoát) (bị|phải)\s/i.test(p))return 1;/* K-FACE-RCV: a harm she ESCAPES («ta không bị phạt», rcpacc) is her gain — the «bị phạt» word read it as a loss («chẳng được gì») *//* K-FACE-RCV: a clause about a named other person *//* K-TIER-ROWS: «Bạc không đổi» (kitParse's +0 note) / a bare «không» moves nothing — never a gain */
  if(((/^(một phi tần khác|một người khác|phi tần khác)\s/i.test(p)&&/[-−]\s?\d/.test(p))||/^(Danh|Đức|Sủng|Sức|Tài|Sắc) nàng\s*[-−]\s?\d/i.test(p))&&!/(quý|thiện cảm|tin|mến) ngươi/i.test(p))return 1;/* KK56 (E-GAIN3b #4): a stat drop of ANOTHER consort is a gain for her */
  if(/^(Áp lực hôn sự|Lời đồn)\s*\+\s?\d/.test(p))return -1;if(/^(Áp lực hôn sự|Lời đồn)\s*[-−]\s?\d/.test(p))return 1;/* kit-cost-rows-home: less pressure / rumour is good */
 
@@ -301,15 +313,16 @@ window.KIT_HINT_KNOW=/^(rõ|biết|thấy|hiểu|dò ra|đoán ra|nhận ra|tìm
    «(cần 20)» as «Bạc +» on a locked tier row */
 window.KIT_HINT_NEED=/^(thiếu|chưa làm được|chưa đủ|không đủ)\s|\(cần\s*\d|^cần\s/i;/* B-RV-2 #3: «cần Hoàng hậu thiện cảm 55+» is a need too (any «cần …» piece) — under «hỏng:» it read as a second, smaller loss */
 const KIT_MKD=/(^|\s)[+−]{1,3}(?=$|[\s,;)])/;
-function kitHintPhrase(p,sg,nm,lv){const who=nm||"";
+function kitHintPhrase(p,sg,nm,lv,l){const who=nm||"";
  const story=()=>{const t=p.replace(/\s*\([^()]*\d[^()]*\)/g,"").replace(/(\d+)/g,(m,d)=>kitNumVi(d)).replace(/\s*\(\s*\)/g,"").trim();return [t,t,t]};
  if(KIT_RUNNER_DIE.test(p))return ["kẻ được sai có khi bị đánh chết","kẻ được sai có khi bị đánh chết","kẻ được sai có khi bị đánh chết"];/* K-TIER-ROWS: the SENT servant's risk (jsend «có khi bị đánh chết: khả năng …») is not her life — lv 0 read it «mất mạng» and the face said «Bại: mất mạng» for a spilt cup of ink */
  /* B-RV-2 #1/#2 (OD L2678 marks only; law 3 / 11): a clause about the TARGET («nàng …»: the person she acts on) keeps the target's own words — her death, her lost child,
     her poisoning are the TARGET's («nàng không chết» read «mất mạng», «nàng sảy thai» read «Có thai +») — and every stat amount in it is the TARGET's MARK (kitMk), never
     digits nor number words («Sắc giảm 5–16 trong 1–4 tuần» → «Sắc nàng −−− trong vài tuần», «Sức -12» → «Sức nàng −−», «Danh nàng -3» → «Danh nàng −») */
+ {const nmP=kitHintNamed(p);if(nmP)return kitNamedW(p,nmP,sg);}/* K-FACE-RCV: a clause about a NAMED other person keeps that person's name and words *//* (before the deadly words: «X bị ban chết» is X's death, never «mất mạng» = hers) */
  if(KIT_TGT_HARM(p))return kitTgtW(p);
  if(KIT_DEADLY.test(p))return lv===0?["mất mạng","mất mạng","mất mạng"]:story();
- if(/^(Sức|Bạc)\s*[-−]\s*\d+$/.test(p)||/^\d+\s*khắc$/.test(p)||/^an toàn$/i.test(p))return null;
+ if((/^(Sức|Bạc)\s*[-−]\s*\d+$/.test(p)&&l!=="hỏng"&&l!=="kèm")||/^\d+\s*khắc$/.test(p)||/^an toàn$/i.test(p))return null;/* K-FACE-RCV: a Sức / Bạc drop is «only a cost» (Tốn shows it) on the Thành side; what a FAILURE or a side effect takes is a real loss (it vanished from Bại) */
  if(/(kẻ hầu|cung nhân) khác/i.test(p))return story();
  /* KK78 (RV-195 «Được: Có thai +» on the pulse rows, law 11 + 3): a KNOWING phrase («rõ bệnh và có thai hay chưa», «biết …», «thấy …») tells what she will
     LEARN — no stat moves, so it keeps its own words; the no-number stat labels below («có thai», «bệnh», «chứng cứ», «nghi») never read it as a gain */
@@ -319,7 +332,7 @@ function kitHintPhrase(p,sg,nm,lv){const who=nm||"";
   [/nắm (thêm )?(\d+ |một |hai |ba )?chứng cứ về (?!ta\b|ngươi\b)/i,()=>"","sw"],/* K-TIER-ROWS: a THIRD person gains proof on someone else («Phi tần X nắm 2 chứng cứ về một vị Quý phi») — its own words, never her «Chứng cứ +» */
   [/(^|[\s(:,])(nàng|hắn)( ta)? (có thể )?nắm (thêm )?(\d+ |một |hai |ba )?chứng cứ/i,(w,l,p)=>{const m=String(p).match(/^(.*?(?::|—)\s*)[^:—]*?(nàng|hắn)( ta)? (có thể )?nắm/);return (m?m[1]:"")+"nàng nắm chứng cứ về ta"},"wi"],/* the clause before it («không ai tin:», «bị người của nàng phát giác: khả năng thấp —») stays: the failure and the side risk are two different events *//* K-TIER-ROWS (LIVE: «nàng nắm 1 chứng cứ» read «Chứng cứ −» = as if SHE lost proof): the TARGET holds proof on her — a loss, said as such («nàng nắm chứng cứ về ta +») */
   [/^(nàng|hắn)( ta)?\s.*chứng cứ/i,()=>"","sw"],/* K-TIER-ROWS: the target DOES something with proof («nàng trả chứng cứ», «nàng đốt chứng cứ») — its own words, never «Chứng cứ +» */
-  [/chứng cứ/i,w=>w?`Chứng cứ về ${w}`:"Chứng cứ","w"],
+  [/(^|\s)(nắm|được|thêm|lấy|giữ|có)( thêm)?( \d+| một| hai| ba)? chứng cứ/i,w=>w?`Chứng cứ về ${w}`:"Chứng cứ","w"],[/chứng cứ/i,w=>w?`Chứng cứ về ${w}`:"Chứng cứ"],/* K-FACE-RCV: «chứng cứ rành rành» (a description) is no Chứng cứ + — only a number or a getting verb is */
   [/long thai|có thai|mang thai|\bthai\b/i,()=>"Có thai","w"],
   [/Thái hậu/i,(w,l)=>l>=1?"Thái hậu: thiện cảm":"Bề trên: thiện cảm"],
   [/Hoàng hậu/i,(w,l)=>l>=1?"Hoàng hậu: thiện cảm":"Bề trên: thiện cảm"],
@@ -336,6 +349,7 @@ function kitHintPhrase(p,sg,nm,lv){const who=nm||"";
   [/Áp lực hôn sự/i,()=>"Áp lực hôn sự","i"],
   [/Lời đồn/i,()=>"Lời đồn","i"],
   [/Hồi môn/i,()=>"Hồi môn"],
+  [/^(ngươi|ta) quý /i,w=>w?`ta quý ${w}`:"ta quý người ấy"],/* K-FACE-RCV: HER regard for another («ngươi quý Lâm Ngọc Thù -5», rcv «Bác chứng cứ») — was no phrase, the loss vanished from Mất */
   [/thân\b|thiện cảm|quý ngươi|quý ta/i,w=>w?`${w}: thiện cảm`:"thiện cảm"],
   [/(^|\s|\()(lòng|Lòng)\s/,w=>w?`${w}: lòng`:"Lòng"],
   [/thương con|hoàng tử|công chúa|các con/i,()=>"Hoàng thượng thương con"],
@@ -366,8 +380,8 @@ function kitHint(o,m,lv){if(lv==null)lv=kitHintLevel();if(!o)return{hint:""};
  const M=kitOptModel(o);const od=M.odds||"";const uniq=a=>[...new Set(a.filter(Boolean))];
  const sure=[],win=[],fail=[],side=[],failG=[];let deadly=false;
  for(const it of M.items){if(it.l==="tốn")continue;/* K-TIER-ROWS (LIVE P12 «Thành: Chứng cứ +»): a piece written under «tốn:» is what she PAYS — it stands, exact, in the Tốn row (kitHideOut keeps it); read as a gain it showed a SPENT Chứng cứ as «Chứng cứ +» */
-  const sg=kitHintSign(it.p,it.l);if(!sg)continue;const ph=kitHintPhrase(it.p,sg,lv===2?kitHintWho(it.p,m):"",lv);if(!ph)continue;const w=ph[lv];/* WORDING-GAIN: the marks are inside the phrase (kitMk), no «(nhiều)» / «(chút ít)» */
-  const isFail=it.l==="hỏng";if(KIT_DEADLY.test(it.p)&&!KIT_RUNNER_DIE.test(it.p)&&(isFail||it.l==="kèm"||sg<0))deadly=true;
+  const sg=kitHintSign(it.p,it.l);if(!sg)continue;const ph=kitHintPhrase(it.p,sg,lv===2?kitHintWho(it.p,m):"",lv,it.l);if(!ph)continue;const w=ph[lv];/* WORDING-GAIN: the marks are inside the phrase (kitMk), no «(nhiều)» / «(chút ít)» */
+  const isFail=it.l==="hỏng";if(KIT_DEADLY.test(it.p)&&!KIT_RUNNER_DIE.test(it.p)&&!kitHintNamed(it.p)&&(isFail||it.l==="kèm"||sg<0))deadly=true;
   if(it.l==="kèm"){side.push([w,sg]);continue}
   if(isFail&&!M.odds){if(sg<0)sure.push([w,sg]);continue}/* a CERTAIN option cannot fail: its "Mất:" is a sure price ("nhưng …"), never "hỏng thì …" (review pets-fix r6) */
   if(isFail){if(sg<0||M.pre)fail.push(w);else if(KIT_FAIL_GAIN.test(it.p)||/\+\s?\d|\s\+{1,3}$/.test(it.p))failG.push(w);continue}/* K-HINT-BAI-GAIN: a gain the failure still brings (its words, or a stat it raises); a need («cần … 55+») is never one *//* K-HINT-BAI-GAIN: a gain the failure still brings *//* K-DOLA-HINT: a prebuilt card names EVERY marked Bại item, a gain too */
