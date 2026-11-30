@@ -1,0 +1,3 @@
+# flight2-s22r (s22 #3, 30/11) — HOST cover 452x1158 on LIVE e4aca93f (F-KHOST2), seed 2026112666, harness p2
+## 17:27Z: no-way-out on .dlg «Xử trí» (y1 t2 b1, Cao Thanh Diên, rank 2, age 18, b22)
+nohit-xu-tri-dump-min.json / -full.json (full has `ls` with the save). Class `dlg kpsc kpanel` (plain, NOT the scroll/kdreach subtype); options (`opt ka kart kopt khideout kodw`, y=1179 / 1327, 530x140) are in the DOM but `khideout` and BELOW the 820-high frame, hit:false → the «cards never dealt / hidden» subfamily (same as «Nghỉ ngơi», «Bắt mạch, chữa bệnh», «Tin báo»). Exit = harness reload (unstick lvl 3 at step 138). So F-KHOST2 e4aca93f does NOT cover this subfamily; it only fixed the scroll/`kdreach`-`kdpall` subtype («Hoàng thượng» replay: flight2-khost2-replay/).
