@@ -997,7 +997,7 @@ B-KIT-TALK (kit hand: kitTalk dialogue LOG L/R bubbles + event choices as Bàn b
 B-KIT-ROWS-5 (kit keeper r5: KEEPER OKs for B-KIT-FLIP/B-KIT-TALK/B-KIT-PERF + D/E kit hands; B-RV-3 fix items on kit-tier-rows-r3 e6b7942b) | review/kit-tier-rows-r3 | session_01N1tNP3F5LrcyG2iWZA6rvs | RUNNING | 30/11 13:55Z
 B-RV-4 (reviewer opus BIG: act-card3 fix 6e91168c + hc-ring-r4 restack, coop-thin-g relive; successor of B-RV-1) | review/kit-act-card3-rvb1-fix | session_01N1tNP4PjXEUK2NXEYSTqpz | RUNNING | 30/11 13:58Z
 RV-E2-19 (re-reviewer review/e2-n1-rival 22f6a938) | reports/e2-n1-rival-rv2-e2.md | session_01DgYSWn1xq1WhPAJp3gYGdy (opus, Foreman E2 c1) | RUNNING | 30/11 14:05Z
-E2-EVID-DOOR-3 (fix RV-E2-18 FAIL 1..4, Foreman D area) | review/d-evid-door | session_01DgYSWnYtBguCpJYLRyXozC (opus, Foreman E2 c1) | RV READY 9054637e | 30/11 14:24Z
+E2-EVID-DOOR-3 (fix RV-E2-18 FAIL 1..4, Foreman D area) | review/d-evid-door | session_01DgYSWnYtBguCpJYLRyXozC (opus, Foreman E2 c1) | DONE RV READY 9054637e (archived) | 30/11 14:24Z
 LD-1 (FOREMAN D lander, OD 30/11 ~14:30Z throughput ruling; first unit d-notice-fix-rv-e2 6da4c12f) | review/ld1-bundle-* | session_01964izF1y7iWZbfqQ74J8jk (sonnet, Foreman D) | RUNNING | 30/11 14:45Z
 EV-TALK (dialogue-scene rebuild wiring, OD 30/11 ~12:55Z/~13:05Z/~13:15Z; on B-KIT-TALK/B-KIT-FLIP parts) | review/ev-talk | session_01964izF9Lt5e19JoQL72PAW (opus, Foreman D) | STAGE 1 DONE 0d843caa, rolled ~45 %, archived; successor on B KIT READY | 30/11 14:45Z
 EV-CHOICE3 (event/dialogue cards ≥4 choices → one flat set ≤3, law 2 + OD L2897) | review/ev-choice3 | session_01964izCtrgQ4495atYqwZnY (opus, Foreman D) | RUNNING | 30/11 14:45Z
@@ -1025,3 +1025,4 @@ RV-E2-22 (reviewer review/e2-night-flow 67dfccee) | reports/e2-night-flow-rv-e2.
 | CLAIM CA-B1..CA-B4 (chain-audit B recs) | review/b-chain | FOREMAN B child 3 session_01N1tNP4xbhZ7FChxNy4RCDN (seat B-CHAIN, opens when a seat frees) | CLAIMED | 30/11 16:05Z |
 E2-PREG-TAPS (CA-E3 + CA-E4, MAIN 217 chain-audit) | review/e2-preg-taps | session_01DgYSWpGM4pcfs1xT8mGBrL (opus, Foreman E2 c2) | RUNNING | 30/11 15:57Z
 E2-EXCESS (N6 excess audit, OD L2893) | review/e2-excess | session_01DgYSWkistVVNMBTiouaJKY (opus, Foreman E2 c2) | RUNNING | 30/11 15:58Z
+RV-E2-23 (re-reviewer review/d-evid-door 9054637e, Foreman D area) | reports/d-evid-door-rv3-e2.md | session_01DgYSWkjzsF1gHGu9iESc7T (opus, Foreman E2 c3) | RUNNING | 30/11 16:14Z
