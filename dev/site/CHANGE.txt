@@ -1,1 +1,1 @@
-Bảng kết quả: mỗi dòng nay giữ trọn tên người và việc, chỉ lược phần lời đồn mở đầu khi chật chỗ.
+Ngự hoa viên nay có bản đồ riêng từng khu: thấy ai đang ở đâu, làm gì, chạm vào khu để đến gặp họ.
