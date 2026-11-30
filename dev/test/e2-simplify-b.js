@@ -1,5 +1,5 @@
 /* E2-SIMPLIFY-B test (law 2 «NO MULTI-STEP CHAINS», owner 30/11 ~06:22Z: one goal = one button, one tap gives the whole result). Cung-nữ road chains folded:
-   A. «Việc chủ sai» (Hầu việc · nặng): ONE tap = walk + done: the errand is done (S.srv.sent.done), Chủ tin +BAL.errand.tin, the result line names it; no «Việc chủ sai» chip left on the stage.
+   A. «Việc chủ sai» (its own Phận sự card since RV-E2-5): ONE tap = walk + done: the errand is done (S.srv.sent.done), Chủ tin +BAL.errand.tin, the result line names it; no «Việc chủ sai» chip left on the stage.
    B. «Dò la cho chủ»: the news is bẩm in the same tap (log «bẩm ngay»), S.srv.intel stays empty, Chủ tin + SRVA.tellMis.w; the master's pop-up has no «Bẩm tin dò được»
       (an OLD save still holding news gets it back, so nothing is lost).
    C. «Theo hầu chủ»: ONE tap = walk + «Hầu bên cạnh chủ» (log names it), she stands where the master is.
@@ -27,13 +27,13 @@ const VP={fold:{width:755,height:1000},ipad:{width:1180,height:820}};
  /* ---- A. Việc chủ sai ---- */
  const A=await p.evaluate(async()=>{try{if(!SB.srv(11))return{err:"no srv start"};BAL.errand.offer=100;const R=[];
   for(let t=0;t<6&&R.length<2;t++){SB.st();S.srv.mp=0;const m=srvM();if(S.place!=="home"){S.place="home";S.visit=srvVisitOf("home")}deal();
-   const er=S.srv.err;if(!er||er.none)continue;const tin0=S.tin,mp0=S.srv.mp||0;const r=await SB.tap("Hầu việc","nặng");
+   const er=S.srv.err;if(!er||er.none)continue;const tin0=S.tin,mp0=S.srv.mp||0;/* RV-E2-5 (e-n4-serv-rv-e2): «Việc chủ sai» is its OWN deck card */const c=deck.find(x=>x&&x.n==="Việc chủ sai");if(!c)continue;const s0=S.logSeq||0;runOpt(c);const r={last:c.n,log:SB.logSince(s0)};
    const sn=S.srv.sent;const chip=(curPeople()||[]).filter(x=>x&&x.sk==="task").length;
    R.push({er:er.n,k:er.k,place:S.place,last:r.last,done:sn&&sn.done,dTin:S.tin-tin0,dMp:(S.srv.mp||0)-mp0,chip,log:r.log.slice(0,400),rows:r.rows})}
   return{R,tin:BAL.errand.tin,mp:BAL.eff.j42.srvErrandDone_2,pt:typeof ptOn==="function"&&ptOn()}}catch(e){return{err:e.message+" "+(e.stack||"").slice(0,300)}}});
  console.log(dev,'A',JSON.stringify(A).slice(0,1600));
  ok(!A.err&&A.R&&A.R.length,dev+' A errand runs',A);
- for(const r of (A.R||[])){ok(r.last==="Việc chủ sai",dev+' A Hầu việc · nặng = Việc chủ sai',r);
+ for(const r of (A.R||[])){ok(r.last==="Việc chủ sai",dev+' A own card «Việc chủ sai»',r);
   ok(r.done===1,dev+' A one tap: errand DONE (no 2nd step)',r);ok(r.dMp>=A.mp||(A.mpCap&&r.dMp>=0),dev+' A công lao +'+A.mp+' in the same tap',r);if(!A.pt)ok(r.dTin>=A.tin,dev+' A Chủ tin +'+A.tin+' (no parallel time)',r);ok(r.chip===0,dev+' A no «Việc chủ sai» chip left',r);
   ok(/Việc chủ sai: .*xong|Xong việc chủ sai: .+/.test(r.log),dev+' A result names the errand',r.log)}
  /* ---- B. Dò la cho chủ ---- */
