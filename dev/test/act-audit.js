@@ -76,6 +76,8 @@ AA.scen=(n)=>{AA.fresh();
  if(n==="cao"){S.rank=5;S.sung=65;S.danh=60;S.th=55;S.tamco=55;tmPlace(S,3);S.duc=60;try{fillStaff(S,true)}catch(e){}}
  if(n==="con"){try{const k=mkKid("m",4);S.kids.push(k);const k2=mkKid("f",2);S.kids.push(k2)}catch(e){AA.errs.push("mkKid "+e.message)}S.preg=0}
  if(n==="hau"){try{S.rank=Math.max(S.rank,3);fillStaff(S,true)}catch(e){}}
+ /* E-N3-THAI: «thai» = pregnant, announced (the Giữ thai set + the Long thai chip card); Bạc and the patrons' regard high enough for every tier */
+ if(n==="thai"){S.preg=2;S.fake=0;S.hidden=false;S.pregUnk=0;S.pregWk=wk()-6;S.bac=Math.max(S.bac,200);S.hh=Math.max(S.hh||0,60);S.th=Math.max(S.th||0,60);S.anthai=0;S.gt=0;S.gtTo=0}
  if(n==="hh"){S.rank=7;const q=rivals.find(v=>v.queen);if(q){q.queen=false;q.rank=6}S.sung=70;S.danh=70;try{fillStaff(S,true)}catch(e){}}
  used=0;S.buoi=n==="toi"?BUOI.length-1:0;render();AA.save()};
 })();`;

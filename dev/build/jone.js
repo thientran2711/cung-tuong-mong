@@ -51,7 +51,7 @@ const M={
     jthaiy's «two roads of equal weight» (the same reading; Bạc + 1 khắc vs 3 khắc + Sức) → ONE tier, both rows side by side, each its own Tốn (as the nặng cure pair) */
  "hs-thaiy":{mode:"tier",get both(){let ill=false;try{ill=!!(S&&typeof illOf==="function"&&illOf(S))}catch(e){}return ill?["nặng"]:["vừa"]},get t(){let ill=false;try{ill=!!(S&&typeof illOf==="function"&&illOf(S))}catch(e){}
   return ill?[["nhẹ",/^(Tĩnh dưỡng|Tự bốc thuốc)$/],["vừa",/^Sang Thái y viện xin thuốc$/],["nặng",/^(Truyền thái y|Cầu xin ngự y)$/]]
-   :[["nhẹ",/^(Tĩnh dưỡng|Tự bốc thuốc)$/],["vừa",/^(Sang Thái y viện xin bắt mạch|Mời thái y bắt mạch)$/],["nặng",/^Truyền thái y$/]]}},
+   :[["nhẹ",/^(Tĩnh dưỡng|Tự bốc thuốc)$/],["vừa",/^(Sang Thái y viện xin bắt mạch|Xin bắt mạch|Mời thái y bắt mạch)$/],["nặng",/^Truyền thái y$/]]}},
  "hs-soksp":{mode:"tier",t:[["nhẹ",/^Xem sổ thị tẩm$/],["vừa",/^Hỏi sở thích Hoàng thượng$/],["nặng",/^(Xem sổ nguyệt sự|Xem lén sổ nguyệt sự)$/]]},/* E-N2-NIGHT: ONE flat set (law 2); the two nguyệt-sự ways = the nặng tier's variants (OD L2897) */
  "hs-docsach":{mode:"tier",t:[["nhẹ",/^Đọc sách giải khuây$/],["vừa",/^Đọc binh thư/]]},
  "hs-tainghe":{mode:"one",pref:"art"},

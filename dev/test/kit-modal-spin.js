@@ -7,7 +7,7 @@ const {chromium}=require('playwright');const path=require('path');const fs=requi
 const URL0=process.argv[2]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+path.resolve(URL0);const OUT=process.argv[3]||'';
 const NAMES=JSON.parse(fs.readFileSync(path.join(__dirname,'acts-names.json'),'utf8'));
 const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
-const WANT=['Giả mang thai','Chữa bệnh cho con','Tự bào chế thuốc an thai','An thai','Báo tin có thai','Xin chữa bệnh','Truyền thái y','Mời làm thái y tâm phúc','Bài thuốc dễ thụ thai','Tự bốc thuốc','Mua thuốc bổ','Uống thuốc phá thai','Đến Thái y viện','Mời thái y bắt mạch','Sang Thái y viện xin bắt mạch'];
+const WANT=['Giả mang thai','Chữa bệnh cho con','Tự bào chế thuốc an thai','An thai','Báo tin có thai','Xin chữa bệnh','Truyền thái y','Mời làm thái y tâm phúc','Bài thuốc dễ thụ thai','Tự bốc thuốc','Mua thuốc bổ','Uống thuốc phá thai','Đến Thái y viện','Mời thái y bắt mạch','Xin bắt mạch'];
 const STAY=['Hầu thuốc Hoàng thượng','Mang chăn ấm, thuốc men'];
 (async()=>{const b=await chromium.launch();
  for(const [W,H,tag] of [[755,1000,'fold'],[1180,820,'ipad']]){

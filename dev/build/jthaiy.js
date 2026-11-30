@@ -9,7 +9,7 @@
       thaiyNextVisit() / thaiyVisits(n) give the calendar the visit days.
    2. "Mời thái y bắt mạch" anytime, two roads of equal weight (BALANCE 15/11 20:30Z):
       · bạc road: he comes to her palace — Bạc BAL.thy.cost[rank] (≈ 1/7 of her month's bổng), 1 khắc, discreet;
-      · her own road: "Sang Thái y viện xin bắt mạch" — no bạc, 3 khắc + Sức -5, she is seen there (a rival may hear; a hidden
+      · her own road: "Xin bắt mạch" — no bạc, 3 khắc + Sức -5, she is seen there (a rival may hear; a hidden
         pregnancy may be guessed), but with people around the reading is surer and a bribed physician lies less.
       A clearer reading: Sức as a number, the illness and its stage, and a chance (odds word) to find hidden harm: tainted gifts in her
       chest (xạ hương, chì, lông mèo, bùa), and j70 plots already touching her body (poison through gifts / rouge / incense, musk in the
@@ -128,10 +128,10 @@ window.thyReq=req;window.thyWhy=why;window.thyCost=cost;window.thyVerdict=verdic
 /* deck cards (Hành sự): both roads, side by side, always */
 (function(){if(typeof illCards!=="function")return;const c0=illCards;illCards=function(){const A=c0.apply(this,arguments);try{if(!off()){
   A.push({n:"Mời thái y bắt mạch",t:`Mời ${docName()} đến tận cung xem mạch.`,c:{bac:-cost()},o:100,inner:1,k:T().khPay,w:{},dom:"Sức khỏe",lock:!!why("pay"),x:xLine("pay"),go:()=>req("pay",true)});
-  A.push({n:"Sang Thái y viện xin bắt mạch",t:"Tự đi, đứng chờ thái y rảnh tay.",c:{suc:-T().sucSelf},o:100,inner:1,k:T().khSelf,w:{},dom:"Sức khỏe",lock:!!why("self"),x:xLine("self"),go:()=>req("self",true)})}}catch(e){console.error(e)}return A};window.illCards=illCards})();
+  A.push({n:"Xin bắt mạch",t:"Tự đi, đứng chờ thái y rảnh tay.",c:{suc:-T().sucSelf},o:100,inner:1,k:T().khSelf,w:{},dom:"Sức khỏe",lock:!!why("self"),x:xLine("self"),go:()=>req("self",true)})}}catch(e){console.error(e)}return A};window.illCards=illCards})();
 /* the physician's card (Hậu cung › Cung nhân, j15): a "Bắt mạch" group + the mạch án lines */
 window.thyCardGroup=function(){if(!S)return null;return["Bắt mạch",[pbtn(`data-cv="bm" data-ck="ty"`,"Mời thái y bắt mạch",`tốn: Bạc -${cost()} · ${T().khPay} khắc · ${xLine("pay")}`,why("pay")),
- pbtn(`data-cv="bm2" data-ck="ty"`,"Sang Thái y viện xin bắt mạch",`tốn: Sức -${T().sucSelf} · ${T().khSelf} khắc · ${xLine("self")}`,why("self"))]]};
+ pbtn(`data-cv="bm2" data-ck="ty"`,"Xin bắt mạch",`tốn: Sức -${T().sucSelf} · ${T().khSelf} khắc · ${xLine("self")}`,why("self"))]]};
 window.thyCardLines=function(){if(!S)return[];const z=thy();const L=[];const r=z.rec[0];
  if(r)L.push(`Lần bắt mạch gần nhất: <b>${r.v}</b> (tháng ${r.m})`);const n=window.thaiyNextVisit();if(n)L.push(`Thỉnh bình an mạch: thượng tuần tháng ${n.month}`);
  L.push(trusted(S)?`<span class="g">Là người của ngươi: mạch án giữ kín</span>`:"Chưa phải người của ngươi");return L};
@@ -157,7 +157,7 @@ window.thyCardLines=function(){if(!S)return[];const z=thy();const L=[];const r=z
 const nauseaCard=rcpReg("thNausea",()=>{if(!S||!S.pregUnk)return null;const m=S.maid?`Cung nữ ${S.maid.name}`:"Cung nữ";
     const c={t:"Trong người khác lạ",kind:"notice",h:`<p class="past">${when()}</p><p>Mấy hôm nay ngươi biếng ăn, sáng ra hay buồn nôn, ngửi mùi tanh là khó chịu.</p><p>${m} thì thầm: hay là mời thái y xem mạch?</p>`,
      opts:[{n:"Mời thái y bắt mạch",fx:{},x:`tốn: Bạc -${cost()} · ${xLine("pay")}`,lk:()=>why("pay"),go:()=>{setTimeout(()=>req("pay"),0)}},
-           {n:"Sang Thái y viện xin bắt mạch",fx:{},x:`tốn: Sức -${T().sucSelf} · ${xLine("self")}`,lk:()=>why("self"),go:()=>{setTimeout(()=>req("self"),0)}},
+           {n:"Xin bắt mạch",fx:{},x:`tốn: Sức -${T().sucSelf} · ${xLine("self")}`,lk:()=>why("self"),go:()=>{setTimeout(()=>req("self"),0)}},
            {n:"Đợi thêm ít hôm",fx:{},x:"thái y sẽ tự nhận ra khi đến thỉnh bình an mạch",go:()=>{}}]};Q.push(c);return c});
 
 /* ---------- 4 + NPCs: bribes, the monthly visit of every consort (host only in co-op) ---------- */
