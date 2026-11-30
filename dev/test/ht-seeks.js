@@ -68,12 +68,17 @@ const SHOTS=process.env.SHOTS||'';
    S.htsPl={k:'ky',at:'home',w:wk()};const c=htsCard();const o=c.opts[0];const a0=S.an,n0=S.inv.length,l0=S.logSeq||0;apply(o.fx);o.go();
    const lg=S.logs.slice(0,(S.logSeq||0)-l0).join(' ¦ ').replace(/<[^>]*>/g,'');return{n:o.n,x:o.x,an:S.an-a0,used:n0-S.inv.length,left:S.inv.filter(e=>e&&IT[e.k]&&IT[e.k].kd==='Trà').map(e=>e.k),lg}};
   const lt=run(['tragoi']),qs=run(['tragoi','trahop']),no=run([]),mo=run(['tramoc']);
+  /* RV-E2-34 family (shared helper): tea that sits only in the jstack stack (p.invS) counts and is spent; a 2nd tap on the same last tea finds none (checked at tap) */
+  const st=(()=>{__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.sung=50;S.suc=80;for(const v of rivals)v.ghen=0;S.inv=(S.inv||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));S.invS=[{k:'tragoi',from:'test',n:1}];
+   S.htsPl={k:'ky',at:'home',w:wk()};const c1=htsCard();S.htsPl={k:'ky',at:'home',w:wk()};const c2=htsCard();const x1=c1.opts[0].x,x2=c2.opts[0].x;const l0=S.logSeq||0;c1.opts[0].go();c2.opts[0].go();
+   const lg=S.logs.slice(0,(S.logSeq||0)-l0).join(' ¦ ').replace(/<[^>]*>/g,'');return{x1,x2,left:invCount(S,e=>IT[e.k]&&IT[e.k].kd==='Trà'),lg}})();
   __clean();S=JSON.parse(__snap);const v=liveRivals(true)[0];v.inv=(v.inv||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));v.invS=[];v.inv.push({k:'trahop',from:'test'});v.htsPl={k:'cam',at:palaceOf(v),w:wk()};
   const R=Math.random;Math.random=()=>0.999;const s=htsNpc(v);Math.random=R;Q.length=0;
-  return{lt,qs,no,mo,npc:{s,left:v.inv.filter(e=>e.k==='trahop').length}}});
+  return{lt,qs,no,mo,st,npc:{s,left:v.inv.filter(e=>e.k==='trahop').length}}});
  ok(/^tốn: 1 gói Trà Long Tĩnh/.test(te.lt.x)&&te.lt.used===1&&/pha Trà Long Tĩnh/.test(te.lt.lg)&&/rương còn 0 món trà/.test(te.lt.lg),`${dev}: Hầu trà spends 1 real tea, Tốn before + named after`,te.lt.x.slice(0,90)+' ‖ '+te.lt.lg.slice(0,200));
  ok(te.qs.used===1&&te.qs.left.join()==='tragoi'&&te.qs.an>te.lt.an,`${dev}: best grade first, Quân Sơn gives more Ân tình than Long Tĩnh (BAL.htSeek.tea)`,`QS +${te.qs.an} LT +${te.lt.an} left ${te.qs.left}`);
  ok(/^Hầu chuyện/.test(te.no.n)&&!/tốn:/.test(te.no.x)&&te.no.an>0&&te.mo.used===0&&/^Hầu chuyện/.test(te.mo.n),`${dev}: no tea (or only Trà mốc) → plain «Hầu chuyện», never blocked, nothing spent`,te.no.x.slice(0,120));
+ ok(/^tốn: 1 gói Trà Long Tĩnh/.test(te.st.x1)&&te.st.left===0&&/pha Trà Long Tĩnh/.test(te.st.lg)&&/không còn trà ngon/.test(te.st.lg),`${dev}: stacked tea (jstack) counts + is spent; a 2nd tap on the same last tea finds none (tap-time check, no phantom tea)`,te.st.lg.slice(0,220));
  ok(te.npc.left===0&&/pha Trà Quân Sơn/.test(te.npc.s),`${dev}: NPC at her own palace pours from her own chest (law 1)`,te.npc.s);
  /* (9) RV-E2-30 item 4: the garden line follows the season */
  const se=await p.evaluate(()=>{const o={};for(const m of [1,4,7,10]){__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.month=m;S.htsPl={k:'cam',at:'vuon',w:wk()};const c=htsCard();o[SEASON[m-1]]=(c.h.match(/“([^”]*)”/)||[])[1]||''}return o});
