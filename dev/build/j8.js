@@ -489,7 +489,7 @@ function n2AskG(n){const J=BAL.eff.j8;return n.k==="sv"?`ngài tha cho ${n.who}:
 function n2AskDo(a,n){const J=BAL.eff.j8,fx=(d)=>a===S?apply(d):ap(a,d);
  if(n.k==="sv"){n.s.trouble=null;if(n.s.cause&&n.s.cause.fault)n.s.cause=null;n.s.loyal=cl((n.s.loyal||0)+BAL.pillow.vua.loy,0,100);fx({duc:BAL.rl.j8.ducGo})}
  else if(n.k==="kid")n.c.fond=cl((n.c.fond||0)+J.fondGo,0,100);else fx({danh:J.danhGo,bac:J.bacGo})}
-function n2AskO(a,s){return od(BAL.odb.j8.odO1+(a.an||0)/2+s*BAL.pillow.vua.sK)}
+function n2AskO(a,s){const X=BAL.pillow.vua;return od(BAL.odb.j8.odO1+(a.an||0)/X.anD+s*X.sK)}
 function n2Knows(v){try{if(typeof kitKnownName==="function"&&typeof kitKnown==="function")return kitKnown(v)!==false&&kitKnownName(v)!==false}catch(e){}return knows(v)}
 function n2Known(){return liveRivals(false).filter(v=>v&&v!==S&&n2Knows(v)).sort((a,b)=>a.rel-b.rel)}
 function n2SlX(o){const G=BAL.tw.g.pillow;return `${word(o)} · thành: nàng Sủng -${G.hit}, nàng quý ngươi -${G.rel}, có khi ngài sinh nghi nàng: Danh -${G.susp[1]} · hỏng: bị lộ, nàng thù ngươi (quý ngươi -${G.relF}), ${DG()?`ngài đa nghi quay ra nghi ngươi: Sủng -${G.dg[0]}, Danh -${G.dg[1]}`:`ngài chán ghét: Sủng -${G.fail}, Danh -${G.danhF}`}`}

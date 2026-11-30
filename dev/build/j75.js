@@ -186,7 +186,7 @@ rivalNight=function(v){
   else if(v.rel<=netTh(v,"ky")&&npcWhy("pillowTalk",{v})){x=Object.assign({t:S},pillowDo(v,S,odA(v,pillowO(v,sc,S))))}/* E2-NIGHT-FLOW: the same deed + odds as hers (was a typed −4 / −6) */
   /* E2-NIGHT-FLOW (law 1, OD 30/11 ~13:50Z (B)): no slander tonight → VỪA «Xin ân» for the one in her house most in need (j8 n2Ask), else NHẸ «Tựa vai lắng nghe» */
   if(!x&&typeof n2Ask==="function"){const P=BAL.pillow,n=n2Ask(v);
-   if(n&&n.w>=P.vua.need.poor){if(roll(odA(v,BAL.odb.j8.odO1+(v.an||0)/2+sc*P.vua.sK)))n2AskDo(v,n);else ap(v,{sung:BAL.eff.j8.sungGo})}else ap(v,{sung:P.nhe.sung,an:P.nhe.an})}
+   if(n&&n.w>=P.vua.need.poor){if(roll(odA(v,BAL.odb.j8.odO1+(v.an||0)/P.vua.anD+sc*P.vua.sK)))n2AskDo(v,n);else ap(v,{sung:BAL.eff.j8.sungGo})}else ap(v,{sung:P.nhe.sung,an:P.nhe.an})}
   if(x&&x.t===S&&x.ok&&eyes(S)>=2)r+=`Tai mắt nghe được: gối đầu, ${v.name} nói xấu ngươi.${x.b!==S.sung?` Sủng của ta ${x.b} → ${S.sung}.`:""} `}
  if(empGive(v,BAL.odb.j75.rbTop+sc*4,"night"))bestow(v,"night");return r};
 /* (b) the quiet favour is a world act with a cost */
