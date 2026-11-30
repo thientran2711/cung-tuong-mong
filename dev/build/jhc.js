@@ -187,11 +187,15 @@ function thCard(){const known=typeof window.kitCourtKnown!=="function"||window.k
  const L=[typeof tuoi==="function"&&S.thAge?tuoi(S.thAge):"",known?`Thái hậu → ta: thiện cảm: <b>${S.th|0}</b>`:"Thái hậu → ta: thiện cảm: <b>chưa rõ</b>"].filter(Boolean);
  const acts=deckFor(/Thái hậu|Đức Thọ/);
  return pcard({f:pTH(),col:"#c9a0e0",name:"Thái hậu",rank:"Thái hậu · Đức Thọ cung",lines:L,groups:[["Việc hôm nay",acts.length?acts:[`<p class="kr3note">Hôm nay Hành sự không có việc nào về Thái hậu. Thỉnh an Thái hậu: sang Đức Thọ cung (Dư đồ) buổi sáng.</p>`]]],empty:""})}
+/* E-N17-EMPDAY: «Lịch ngài hôm nay» — one kit note line per buổi (empDayRows, j95): where he is and how she knows it; info only, no button (OD 27/11 ~00:32Z) */
+function empDayLines(){const BY={now:"bây giờ",le:"theo lệ",mat:"tai mắt báo"};let R=[];try{R=typeof empDayRows==="function"?empDayRows():[]}catch(e){}
+ if(!R.length)return[`<p class="kr3note">Chưa rõ lịch của ngài hôm nay.</p>`];
+ return R.map(r=>`<p class="kr3note"><b>${r.name}</b>: ${r.by?`${r.pl?r.pl+(r.what?" — ":""):""}${r.what||""} <i>(${BY[r.by]})</i>`:"chưa rõ ngài ở đâu"}</p>`)}
 function empCard(){const E=S.emp;const acts=deckFor(/Hoàng thượng|ngự giá|ngự thư phòng|Dưỡng Tâm|thị tẩm/i);
  const likes=Object.keys(LIKES).map(k=>[LIKEN[k],E.known[k]?E.likes[k]:"chưa rõ",E.known[k]?"t":"n"]).concat(typeof disRow==="function"&&disRow("emp")?[disRow("emp")]:[]);
  return pcard({f:pEmp(),col:"#f0d070",name:empNm(),rank:"Hoàng thượng",rows:[["Niên hiệu",empEra(),"t"]],lines:[tuoi(E.age),`Tâm trạng: <b>${MOODS[E.mood][0]}</b>`,`Ngài sủng ngươi <b>${S.sung}</b> · Ân tình <b>${S.an||0}</b>`],
   note:E.traits.map(t=>`<b>${ETRAITS[t][0]}</b>: ${ETRAITS[t][1]}`).join("<br>"),
-  groups:[["Việc hôm nay",acts.length?acts:[`<p class="kr3note">Hôm nay Hành sự không có việc nào về Hoàng thượng (việc đổi theo buổi và theo quẻ). Gặp ngài: Dư đồ → nơi ngài ngự buổi này; tối: chờ lật thẻ.</p>`]],["Điều ngài thích",likes.concat([`<p class="kr3note">Nói thật lòng với ngài, hoặc hỏi Kính sự phòng, để biết ngài thích gì.</p>`])]],empty:""})}
+  groups:[["Việc hôm nay",acts.length?acts:[`<p class="kr3note">Hôm nay Hành sự không có việc nào về Hoàng thượng (việc đổi theo buổi và theo quẻ). Gặp ngài: Dư đồ → nơi ngài ngự buổi này; tối: chờ lật thẻ.</p>`]],["Lịch ngài hôm nay",empDayLines()],["Điều ngài thích",likes.concat([`<p class="kr3note">Nói thật lòng với ngài, hoặc hỏi Kính sự phòng, để biết ngài thích gì.</p>`])]],empty:""})}
 window.courtTabHTML=function(){const L=[{p:{kind:"emp",name:"Hoàng thượng"},f:pEmp(),name:"Hoàng thượng",mk:empCard}];if(!S.thDead)L.push({p:{kind:"th",name:"Thái hậu"},f:pTH(),name:"Thái hậu",mk:thCard});
  return `<div class="pgwrap">`+pager("court",L.map(x=>({p:x.p,f:x.f,name:x.name})),i=>L[i].mk())+`</div>`};
 

@@ -82,13 +82,13 @@ function agDrawB(p,id,b,base,W){const c=j95c(b);const slot={pl:base[0],a:base[1]
 function agWhyN(o,need){return (o&&o.why)||AGWHY[need]||AGWHYX[need]||"lo việc của mình"}
 const AGWHYX={company:"muốn có người bầu bạn",order:"lo giữ phép tắc hậu cung",fond:"thương người hiền thục",mercy:"mở lòng từ bi"};window.AGWHYX=AGWHYX;
 /* the old schedule's own row for buổi b, its surprise dice off (surprises are re-plans now) */
-function agBase(fn,args,b){const sur=J95.SUR;const bo=S.buoi;J95.SUR=0;try{S.buoi=b;return fn.apply(null,args)}finally{J95.SUR=sur;S.buoi=bo}}
+function agBase(fn,args,b){const sur=J95.SUR;const E=BAL.empSched,es=E&&E.sur;const bo=S.buoi;J95.SUR=0;if(E)E.sur=0;try{S.buoi=b;return fn.apply(null,args)}finally{J95.SUR=sur;if(E)E.sur=es;S.buoi=bo}}/* E-N17-EMPDAY: his own surprise (BAL.empSched.sur) is off in the base row too */
 const AGD0={};const AGDRAW=[];
 /* other groups join the day draw: agDrawReg(()=>[[person, ledgerId, grp], …]) (part B: maids "maid", servants "srv"); their base row = AGBASE[grp](p,c) */
 function agDrawReg(f){AGDRAW.push(f)}const AGBASE={};function agBaseReg(grp,fn){AGBASE[grp]=fn}/* the unwrapped schedule functions (set at wiring) */
 function agDrawPerson(p,id,from,kind,to){const D=agDz();const L=D.P[id]=D.P[id]||[];const nB=to==null?j95nB():Math.min(j95nB(),to+1);const W=agWorld(p);
  const bo=S.buoi;AGD.bo=bo||0;for(let b=from;b<nB;b++){AG.cB=b;S.buoi=b;/* the access rules / weather of THAT buổi (accessOf reads S.buoi) */try{const c=j95c(b);
-   let base;if(kind==="emp")base=agBase(AGD0.emp,[c],b)[0];else if(kind==="th")base=agBase(AGD0.th,[c],b)[0];else if(AGBASE[kind])base=agBase(AGBASE[kind],[p,c],b)[0];else base=agBase(AGD0.rv,[p,c],b)[0];
+   let base;if(kind==="emp")base=j95empBaseRow(agBase(AGD0.emp,[c],b),c);else if(kind==="th")base=agBase(AGD0.th,[c],b)[0];else if(AGBASE[kind])base=agBase(AGBASE[kind],[p,c],b)[0];else base=agBase(AGD0.rv,[p,c],b)[0];
    L[b]=kind==="consort"||kind==="hh"?agDrawB(p,id,b,base,W):(()=>{const s={pl:base[0],a:base[1],t:base[2],why:base[3],k:null,need:null};
     /* the Emperor / Thái hậu: their own providers when a part registers them (AG-ALL part A), else their schedule weights */
     if(Object.keys(AGREG[kind]||{}).length)return agDrawB(p,id,b,base,W);return s})();
@@ -229,7 +229,7 @@ function agTickX(){if(!agDOn())return;const D=agDz();if(D.d!==wk())return;const 
 (function(){
  AGD0.rv=j95planRival;AGD0.emp=j95planEmp;AGD0.th=j95planTH;
  j95planRival=function(v,c){if(agDOn()&&v&&!v.out&&!v.confined){try{agDayEnsure();const s=agDaySlot("v"+v.id);if(s)return agRow(s)}catch(e){agdErr("rv",e)}}return AGD0.rv.apply(this,arguments)};
- j95planEmp=function(c){let away=null;try{away=typeof worldWin==="function"&&worldWin("away")}catch(e){}if(agDOn()&&!away){try{agDayEnsure();const s=agDaySlot("emp");if(s)return agRow(s)}catch(e){agdErr("emp",e)}}return AGD0.emp.apply(this,arguments)};
+ j95planEmp=function(c){let away=null;try{away=typeof worldWin==="function"&&worldWin("away")}catch(e){}if(agDOn()&&!away){try{agDayEnsure();const s=agDaySlot("emp");if(s)return j95court(agRow(s),c)}catch(e){agdErr("emp",e)}}return AGD0.emp.apply(this,arguments)};
  j95planTH=function(c){if(agDOn()){try{agDayEnsure();const s=agDaySlot("th");if(s)return agRow(s)}catch(e){agdErr("th",e)}}return AGD0.th.apply(this,arguments)};
  /* the buổi's deed = the planned one (AG1's fresh choice per buổi stays as the fallback with no plan) */
  const d0=agDecide0;agDecide0=function(v){if(agDOn()){try{agDayEnsure();const r=agDecideDay(v);if(r!==null)return r}catch(e){agdErr("decide",e)}}return d0.apply(this,arguments)};

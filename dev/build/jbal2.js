@@ -1441,6 +1441,18 @@ BAL.ag.cx2={flat:{get o(){return BAL.odb.j2.odO_12},sd:5,w:{"sung":3},l:{"sung":
  old:{get o(){return BAL.odb.j2.odO_22},td:5,g:{spite:3,safe:2}},nurse:{c:{"suc":-10},get o(){return BAL.odb.j20.odO},y:5,w:{"sung":4,"an":2},l:{"suc":-5},best:40,g:{"sung":5}},help:{p:50,get bac(){return BAL.bacFee.lend},get fail(){return -BAL.eff.j9.run_5},g:{bac:4,safe:2}},
  kidGreet:{c:{"suc":-5},get o(){return BAL.odb.j2.odO_11},sd:10,w:{"sung":2},get fond(){return BAL.eff.j2.fondGo},g:{"sung":2,kid:2}},kidHeal:{c:{"suc":-10},y:4,hp:70,get up(){return BAL.eff.j2.hpGo},g:{kid:5}},kidAsk:{c:{"sung":-4},hp:80,get up(){return BAL.ag.cx2.kidMed.up},g:{kid:4}},kidWatch:{c:{"suc":-10},hp:80,up:10,g:{kid:3}},bac:{goal:120,w:.6},kidCare:.8};
 BAL.ag.emp3={desire:5,visB:[3],tea:.4,teaB:[1,2],teaGap:6};
+/* E-N17-EMPDAY (OD L2708 part (b), plan dev/handover/reports/emperor-favour-plan.md §3.1–3.3): THE EMPEROR'S OWN DAY, one source (law 4).
+   w[place][c] = his weight for each place per buổi c (0 sáng · 1 trưa · 2 chiều · 3 tối; the old typed j95empW numbers moved as they were);
+   tn = Đức Thọ cung «thỉnh an Thái hậu» after the morning court (Qing routine, law 8; 0 when Thái hậu is gone); trait = [place, ×]; moodCalm /
+   moodHot = garden × when calm / angry; busy = court × in a busy week; lean = + to the place he leans to; fav = garden × when his favourite strolls;
+   sur = surprise switch in the buổi (was J95.SUR for him); seekMin = an NPC who seeks him goes where his weight ≥ this; eye = × on her Tai mắt
+   odds (oSee) to learn a later buổi of his day; pub = the places where he is met / counted / drawn by day; at = moves that do not fit his place
+   (reason shown, never hidden; read by the HT pop-up through empMovesAt) */
+BAL.empSched={w:{thu:[75,25,45,5],dtd:[10,50,20,85],vuon:[5,25,35,10],tn:[20,0,0,0]},trait:{chamchinh:["thu",1.6],datinh:["vuon",1.5]},moodCalm:1.3,moodHot:.6,busy:2,lean:30,fav:1.3,
+ sur:22,seekMin:15,eye:.6,pub:["thu","dtd","vuon","tn"],
+ at:{court:{hien:"ngài đang thượng triều",dl:"ngài đang thượng triều",hau:"ngài đang thượng triều",xin:"ngài đang thượng triều",chan:"ngài đang thượng triều"},
+  thu:{chan:"ngài đang phê tấu, không có ngự giá để chặn"},dtd:{chan:"ngài đang nghỉ trong điện"},
+  tn:{hien:"trước mặt Thái hậu, không tiện phô tài",xin:"trước mặt Thái hậu, không tiện xin ân điển",chan:"ngài đang thỉnh an Thái hậu"},vuon:{}}};
 BAL.ag.give={b:1,ref:40,div:60,anDiv:200,lo:.4,hi:2,tr:{datinh:1.2,lanhlung:.7},th:{ref:40,div:60,lo:.4,hi:2}};
 /* AG-ALL-2 consort ↔ servants (jagacts2): maidTalk = Tâm sự with her confidant maid (below = her lòng under which she bothers), maidSpy = Sai đi dò la
    (o + lòng / ld), bribeSrv = Mua chuộc a servant of a rival (the j29 bribeServ cost / odds), plantSrv = Cài người vào cung khác (j10 plantServ); g = need points */

@@ -380,7 +380,7 @@ function k61Node(n){if(n.nodeType===3){const t=n.nodeValue;if(!t||t.length<4)ret
  const go=()=>ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["title","aria-label"]});if(document.body)go();else addEventListener("DOMContentLoaded",go)}catch(e){}})();
 /* the map's anonymous "hữu duyên" silhouettes: the kit's grey full-body figures (f/m/k by who is truly there), in the
    same .msil chip; until the kit art is present the old drawn silhouette stays */
-function k61SexAt(k){const W=S.where||{},L=[];for(const v of rivals)if(v.alive&&!v.out&&W[v.id]===k)L.push("f");if(W.emp===k&&["vuon","thu","dtd"].includes(k))L.push("m");
+function k61SexAt(k){const W=S.where||{},L=[];for(const v of rivals)if(v.alive&&!v.out&&W[v.id]===k)L.push("f");if(W.emp===k&&empPub(k))L.push("m");
  if(k==="tn"&&!S.thDead)L.push("f");if(k==="home"){L.push("f");S.kids.filter(x=>x.alive).forEach(()=>L.push("k"))}if(k==="tyv"||k==="ksp")L.push("m");
  if(k==="lc")for(let i=0;i<Math.min(3,typeof lcPeople==="function"?lcPeople("").length:rivals.filter(v=>v.alive&&v.out).length);i++)L.push("f");
  for(const id in (S.menW||{}))if(S.menW[id]===k&&manById(id))L.push("m");return L}
