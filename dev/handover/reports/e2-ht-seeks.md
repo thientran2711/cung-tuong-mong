@@ -42,3 +42,37 @@ Shots (scratch only, CDN upload refused: no Cloudflare key on this box): /home/u
 - The two-box look depends on kit-talk-api / ev-talk-2 landing (not mine; LOOK GATE theirs).
 - HOME-GUEST (E2 sibling, announced visitors) may add a «tiếp / không tiếp» notice for visitors; the Emperor's seek is `must` (one cannot refuse the Emperor at the door) — HOME-GUEST should exempt this card (title «Hoàng thượng đến» / «Hoàng thượng cho đón», key ap.empTea / emp:tea).
 - Handover: none needed (finished at ~20 % ctx).
+
+## r2 fix — E2-HT-SEEKS-2 (session_01DgYSWqFXF8CHHxuJKgHMan), RV-E2-30 FAIL → review/e2-ht-seeks 89a29cfc7
+PRIORITY #1 CHECK: OD 30/11 ~18:10Z (HT seeks her) + ~18:50Z (tea spends REAL tea, verbatim L2963) | main 265b8b62: jstip stipTeaIx (the jstip visit option's tea), jsgmark SUNG-MARK (sgSee/sgStat), jpm kpmSeason/SEASON | review/*: e2-home-guest cd9078e0 jhguest hgTeaUse + BAL.stip.teaHost (the ONE tea helper, FOREMAN E2 order 20:39Z: reuse byte-identical); f-item-use 51430372 has NO helper (only reuses stipTeaIx) | claims: RV-E2-30 FAIL (archived), HOME-GUEST-2 archived.
+KIT CHECK: reuses the Q event card → dealt kit hand (§101) with kitParse Tốn / Thành / Bại / Kèm rows + odds chip; nothing new drawn. kit-std-scan in quickcheck = 6 (= LIVE).
+Base: review/e2-ht-seeks-rv-e2 d885b94f + merge of LIVE 265b8b62 (188b7458; conflict = assemble list → LIVE list + jempday/jhtseek after jsrvroad; built files rebuilt) → fix 56c33491 → helper sync 89a29cfc7. Still lands with/after N17 60ebad77.
+
+| # | RV-E2-30 item | fix |
+|---|---|---|
+| 1 BLOCKING | Nhẹ serves tea but no tea leaves her chest (law 6c, OD ~18:50Z) | Nhẹ «Hầu trà, nghe ngài kể» takes 1 REAL tea via HOME-GUEST's `hgTeaUse(p)` (best grade first: Quân Sơn, then Long Tĩnh; Trà mốc never served). Before: card Tốn «Sức 1 · 1 hộp trà Quân Sơn ngân châm» (shot). After: «ngươi pha Trà … (hao 1 hộp …, rương còn N món trà)». Grade → result: extra Ân tình BAL.htSeek.tea {tragoi 1, trahop 3} (law 4). No tea → the SAME button becomes «Hầu chuyện, nghe ngài kể» (Ân tình base, Kèm «rương không còn trà ngon để pha»), never blocked. NPC (law 1): when he seeks a consort at HER palace she pours from HER own chest (hgTeaUse(v)), grade adds Ân tình, named in the NPC line («nàng pha Trà … mời ngài»). |
+| — ONE helper | never two tea rules (law 11) | HOME-GUEST-2 first agreed to a shared block of mine, then was archived without pushing; FOREMAN E2 ordered «reuse hgTeaUse byte-identical (same name/file/signature)». So review/e2-ht-seeks carries `dev/build/jhguest.js` = a header + HOME-GUEST's helper block BYTE-IDENTICAL (HG_TEA, hgTeaK, hgTeaIx, hgTeaVal, hgTeaLeft, hgTeaUse, hgTeaNm). After RV-E2-34 (tap-time stock, jstack stacks) E2-HOME-GUEST-3 took my proposed bodies for hgTeaK/hgTeaIx/hgTeaLeft verbatim; final = review/e2-home-guest 8a4e900d jhguest.js lines 93–101, copied and diff-checked in 89a29cfc7, and `jhguest.js` sits in assemble at HOME-GUEST's own place (after jnseq). jstip.js carries HOME-GUEST's BAL.stip.teaHost change verbatim (same hunk). LAND NOTE: when HOME-GUEST lands second, jhguest.js add/add conflict → TAKE THEIRS (their file contains these lines unchanged); jstip.js hunk identical → no-op. Tap-time: the card previews with hgTeaK, the tap re-spends with hgTeaUse — no tea left at the tap → plain talk, nothing phantom (test: 2 cards on 1 last tea). Stacked tea (p.invS) counts and is spent (test). |
+| 2 BLOCKING | sg-card-scan LIVE 33 → branch 34 (htsCard DF row printed 7 / applied 0) | The DF row now PLAYS each tier (thành, no cut-in) under the 4 trait sets: «kết quả» rows = her Sổ ghi line vs applied Sủng; «thẻ» rows = the card's «thành:» number as written (sgStat/sgTxt; the kit hand draws its +/++ marks from it) vs applied Sủng (its own log lines taken back). All 6 rows match (e.g. nặng 1/1 every trait; 0-landing parts print nothing). **Totals: LIVE 265b8b62 FAIL 33 · branch 56c33491 FAIL 33** (same rows; htsCard 0 mismatches). |
+| 3 small | «Sủng 0» / «Danh 0» shown; cut-in «Sủng chỉ +N» raw | Card: each Sủng / Danh piece is the peeked real change (sgReal / spSee) and is dropped when it lands 0; the result line prints the MEASURED change of Sủng / Danh / Ân tình and drops 0 parts. Cut-in preview «(thì chỉ còn <sgStat>)», shown only when it is not 0. |
+| 4 small | «Ngự hoa viên hoa đang nở» every season | season-true: Xuân «hoa xuân đang nở» · Hạ «sen trong hồ đang nở» · Thu «cúc đã vàng» · Đông «mai vừa hé nụ» (SEASON[month]); test (9). |
+| 5 small | seeks/year vs old tea visits | robot table below. |
+
+### 5. Seeks per year (robot dev/measure/hts-rate-bot.js: real day walk stepping every buổi, 10 lives × 12 months, her Sủng HELD at the level, rank ≥ 2, seeded)
+| her Sủng | LIVE 265b8b62 old tea visits / yr | branch HT-SEEKS seeks / yr | NPC seeks per consort-year LIVE → branch | her nights / yr LIVE → branch |
+|---|---|---|---|---|
+| 40 | 0 (gate Sủng 60) | 0.6 | 0.38 → 0.37 | 23 → 21.2 |
+| 60 | 1.3 | 0.4 | 0.26 → 0.33 | 32 → 31.3 |
+| 85 | 1.6 | 1.0 | 0.26 → 0.33 | 39.1 → 35.6 |
+Reading: about ONE seek a year at any Sủng (old: 0 below Sủng 60, 1–2 above) — the card cannot crowd the tranh sủng core (31–36 nights a year beside ~1 seek). It now also reaches a low-Sủng consort he misses (art / long unseen), which the old gate never did. Only the agent-day door fires in this walk (approach pool 0 on both builds). Nights differ within seed noise (10 lives; a death on LIVE 60/85). Counts are small (4–16 events per cell): read as the order of size.
+
+### Tests (Fold 755x1000 + iPad 1180x820)
+| test | result |
+|---|---|
+| dev/test/ht-seeks.js (+ (8) tea: Tốn before + named after, 1 real tea spent, best grade first, Quân Sơn > Long Tĩnh, no tea / Trà mốc only → «Hầu chuyện» nothing spent, NPC pours own tea; (9) season-true line; tier checks: a 0-landing Sủng printed nowhere) | 46/46 PASS on 89a29cfc7 (+ stacked tea counts + is spent; 2nd tap on the same last tea finds none); 44/44 ×3 on 56c33491 |
+| sg-card-scan.js | branch FAIL 33 = LIVE 265b8b62 FAIL 33 (htsCard rows all match) |
+| button-crawl (fast, Fold) | quickcheck run 1: 1 fault «Cung nhân» header chip clipped on a fresh life's home; re-run side by side over http: LIVE PASS 0 · branch PASS 0 → flake (random life header) |
+| quickcheck vs LIVE 265b8b62 | 89a29cfc7: QUICKCHECK PASS · open 2341 ms · old save ok · perf median of 3 new/live: render 266/292, tab 483/450, buổi 1733/1945 ms, tasks>200 42/38 · core gates PASS (kit-std 6 = base, button crawl PASS, look-family PASS, q-softlock, next-dead, npc-purpose, coop-one-world). 56c33491: same PASS (render 265/227, tab 584/555, buổi 3750/3109, tasks 42/42). sg-card-scan on 89a29cfc7: FAIL 33 = LIVE 33. |
+Shots (scratch only, never git): /home/user/wt/hts2-shots/hts-{fold,ipad}-{tea,notea,home,fetch,scene}.png — looked at: Fold tea = dealt hand «Hầu trà, nghe ngài kể · nhẹ» Tốn «Sức 1 · 1 hộp trà Quân Sơn ngân châm», Vừa Tùy duyên Tốn Sức 3, Nặng Tùy duyên Tốn Sức 6, 3 cards fit; iPad no tea = «Hầu chuyện, nghe ngài kể · nhẹ» Tốn Sức 1 only, 3 cards fit; Fold garden scene line «Ngự hoa viên hoa xuân đang nở…» in tháng ba. Reviewer: `SHOTS=<dir> node dev/test/ht-seeks.js`.
+Handover: none needed (finished in one session).
+
+NOTE: LIVE moved to b8f2bd02 after these runs (FOREMAN E2 c5 22:50Z); the branch is merged on 265b8b62 — the reviewer merges the newer LIVE.
