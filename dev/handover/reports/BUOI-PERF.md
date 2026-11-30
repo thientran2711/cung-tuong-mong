@@ -1,3 +1,34 @@
+# BUOI-PERF (MAIN 210, F) — BUOI-PERF-2 report (session_01UV1SzgxJuevjYT1TJ5joQo, depth 8, START_CTX ~4 %)
+PRIORITY #1 CHECK: OD/PROGRESS: PROGRESS_perf.md, PROGRESS_lag-play-2.md | main: jroute.js nextBuoi wrapper (the repaint), jrbatch.js (render hold, NOT used: WIP hold reverted), dev/tools/quickcheck.js | review/*: buoi-perf-wip (predecessor tools, reused), ag-deed-perf*, lag-play* (none touch this path) | claims: CLAIMS row BUOI-PERF = this seat.
+KIT CHECK: no visual change (no kit part touched; board passes skipped only when the board would be identical).
+
+## STEP (1) — RV READY: review/buoi-perf 6ba137ce (FF of LIVE 93b74df9)
+Commits: tooling (quickcheck perfRuns buoiCards/layoutN/recalcN/layoutMs, report only, gate untouched; probe + caller tool from WIP) · test buoi-touch (real touch) · FIX jroute · rebuilt.
+FIX (dev/build/jroute.js, one seat): the nextBuoi wrapper (rtRefresh; rtNpcMeet; render()) redrew the whole board after the turn's core pass already drew it. Now it redraws only when the board FINGERPRINT differs from the one taken right after the last real pass (Q length, S.P length, log seq/length, used, place, visit kind + people, turn/buổi, mg, dead, notices, #modal hidden/class, popIdx/popMsg, deck = route cards as JSON + other cards by id) or no pass ran inside the turn. On a skip the two NON-drawing steps of a pass run (jemo emoSee «who was seen» record, jdayq dqNextCue wait cue) so the save is identical. Same calls, same order — no hold, no reorder (the WIP hold's law-16 problem does not arise).
+Why not «rtRefresh before the core render»: the core render sits at the end of j9 nextBuoi, under 30+ wrappers that run after it; moving the deck refresh in front of it still needs the repaint whenever those wrappers change the board, so the fingerprint skip is the narrow identical form of the same idea.
+EQUIVALENCE (dev/test/buoi-render-once.js):
+| check | lives × turns | result |
+| RRCHK=1 in-page: at EVERY skip point render anyway, compare board (#hud/#stage/#panel/#next, data-kav stamp removed) + JSON ser() before/after | 12×16 + 8×4 on 98d3566b, 8×12 on a2e40e74 | 72 skips, 0 board change, 0 save change |
+| cross-build (LIVE vs new, same seed) state hash every turn | 8×16 + 4×6 (98d3566b), 6×12 (a2e40e74) | identical every turn; board identical except life 0 in some runs: #next style="width:84px" = jdayq kitNextSize 600 ms timer firing before / after PLAY (page timing; also seen with equal render counts) |
+| caught on the way | first guard (deck + Q only) | RRCHK found 1 skip that would change the board + save (jdayq «Có tin đang chờ» cue: #modal hidden after the core pass) → fingerprint guard + dqNextCue on skip; 0 since |
+Board passes per 12 turns LIVE→new: 8→5, 9→6, 20→14, 25→16 (renderHUD count).
+REAL TOUCH (dev/test/buoi-touch.js, Playwright tap on #next, shows cleared by lib/coop-clear): Fold 755x1000 + iPad 1180x820, 6 taps each, PASS both builds, 0 page errors; board passes / 5 buổi taps LIVE→new: Fold 10→6, iPad 10→9; Fold wall median 419→306 ms (no CPU slowdown).
+A/B (iPad, CPU 4x, interleaved new/LIVE; probe ab1 98d3566b 5+5, quickcheck 14ff770d 3+3, quickcheck a2e40e74 5+5):
+| run set | build | buổi ms, turns that left 0 cards | ≥1 card turns (ms / cards) | 0-card Layout / RecalcStyle counts |
+| probe ab1 (98d3566b) | LIVE | 3068 1877 2339 1922 | 3951 / 1 | 83-92 / 177-234 |
+| | new | 2019 2461 1698 1471 | 7319 / 2 | 59-97 / 121-234 |
+| quickcheck (14ff770d) | LIVE | 1827 1951 | 4763 / 1 | 50-51 / 100-110 |
+| | new | 1506 2376 1367 | — | 43-62 / 87-142 |
+| quickcheck --runs 5 (a2e40e74) | LIVE | 2231 1769 1790 2004 1716 | — | 48-86 / 98-216 |
+| | new | 1269 2188 1946 1428 | 6145 / 2 | 44-62 / 87-140 |
+| POOLED 0-card (n=11 each) | LIVE median 1922 · new median 1698 (−12 %) | | ≥1-card turns: too few and not like-for-like (2 vs 1 cards); the board fingerprint costs 0.015 ms per pass (CPU 4x), so card turns are not made slower |
+Gains are per buổi where the repaint is identical (about half the buổi turns here); turns where a wrapper changes the board keep their repaint (correct).
+GATES: CORE GATES PASS (one-core-guard, rules-one-source, kit-conform, coop-one-world, 18 hooks) on 14ff770d and again on a2e40e74; QUICKCHECK PASS on 14ff770d (3+3) and on a2e40e74 --runs 5 interleaved (MAIN 213): render 302/283, tab 525/618, buổi 1946/1790 (median incl. one 2-card new run), tasks>200 44/38 (report only, < LIVE+30 %); open + old save ok. Re-based onto LIVE 93b74df9 (no conflict; LIVE delta in jroute/j6 is pregnancy text, not this path): build + equivalence re-run there: RRCHK 6×12 = 15 skips, 0 board / 0 save change; cross-build 4×12 state identical; every cross-build board diff = the 21-char ` style="width: 84px;"` of #next (kitNextSize timer).
+
+## STEP (2) — measured, NOT changed yet (next)
+CDP counts per buổi (iPad CPU 4x): 0-card turn Layout 43–97 / RecalcStyle 87–234 (Recalc 0.8–1.9 s, Layout 0.07–0.24 s); the 2-card turn 171 / 345 (Recalc 3.07 s, Layout 0.44 s). RecalcStyle, not Layout, is the big cost → (2) should start with style-recalc forcers: jscrv scrvPend (getComputedStyle(el).backgroundImage on EVERY element, at 50/160/360 ms after a screen change), jreveal krvTick (rects of grey faces on every mutation batch), jksize kitFrameTagAll → kszListCols3 (re-measures every non-qualifying .kfacts list on every childList mutation on iPad: data-kcols is never set for them, so the «:not([data-kcols])» test always matches), k3Shell / k3RW / kitTabStick / kcovMark / kfkSnap (predecessor table §2c). Plan: PROF=1 probe per caller → per-frame or per-change caching in each kit seat, law 11 table before/after.
+
+## Predecessor (BUOI-PERF-1) report — kept below
 # BUOI-PERF (MAIN 210, F c7) — worker report + HANDOVER (rollover at START_CTX ~6 % + 25 %)
 PRIORITY #1 CHECK: OD/PROGRESS: PROGRESS_perf.md, PROGRESS_lag-play-2.md (render chain, not buổi cards) | main: dev/tools/quickcheck.js step 3, dev/build/jrbatch.js (renderHold = the existing ONE-render seat, reused) | review/*: ag-deed-perf*, ag2-perf, buoi-transition*, robot10-lag, lag-play* (none touches the buổi card / double-render path) | claims: CLAIMS row = this seat.
 depth 8/8 (worker; the foreman opens the successor).
