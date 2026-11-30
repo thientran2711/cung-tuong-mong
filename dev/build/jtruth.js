@@ -128,7 +128,7 @@ PEND.vuoan=pp=>{const a=byKey(pp.a);if(!a||!S)return null;const T=BAL.truth;cons
  if(ev>=1)R.push({o:base+T.evB*2+10,how:`ngươi trình chứng cứ về ${a.name}`,j67:`tốn: ${balAb(BAL.eff.jtruth.evGo)} chứng cứ về ${a.name}`,pay:()=>evA(S,a,BAL.eff.jtruth.evGo)});
  const B=R.sort((x,y)=>clamp(y.o)-clamp(x.o))[0];
  const O=[{n:"Minh oan",fx:{},p:clamp(B.o),hint:`${H} · cách: ${B.how}`,risk:RK,j67:B.j67,go:()=>{if(B.pay)B.pay();if(roll(clamp(B.o)))clear(B.how);else guilty(false,B.how)}}];
- return{t:`<p>Cung Chính ti khám tẩm cung ngươi, tìm thấy hình nhân bùa ngải. Có kẻ tố ngươi ${why.replace(/^bị vu /,"")}.</p><p class="past">Ngươi không làm việc ấy. Xin minh oan.</p>`,o:O,who:pv(a)}};
+ return{t:`<p>Cung Chính ti lục tẩm cung, lôi từ gầm giường ra một hình nhân bùa ngải: “Có người tố ${typeof kspGoi==="function"?kspGoi():"tiểu chủ"} ${why.replace(/^bị vu /,"")}.”</p><p class="past">Ngươi chưa từng thấy vật này. Nhưng trong cung, chỉ chứng cứ mới nói được.</p>`,o:O,who:pv(a)}};
 
 /* ---------- 4. evidence card + intel: the rumours, shown as weak ---------- */
 (function(){if(typeof evidenceOf!=="function")return;const e0=evidenceOf;evidenceOf=function(p){const E=e0.apply(this,arguments);if(E&&p&&p!==S)E.rumours=rumG(S,p);return E}})();
