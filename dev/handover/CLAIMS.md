@@ -926,3 +926,7 @@ D-BACK («Đòi lại chứng cứ» 3 tiers) | review/d-back | session_018GAZkC
 D-NOTICE-FIX (NOTICE-SEQ #1/#5/#6/#10) | review/d-notice-fix | session_01964izEo6E9T9wd2URuLL1y | RUNNING | 30/11 03:51Z
 EV-SPEECH-2 (OD L2845/L2849) | review/ev-speech-r2 | session_01964izG2acbMrXuQdnrh77D | RUNNING | 30/11 03:51Z
 F-QC (quickcheck/browser-leg runner, STANDING ORDER MAIN 213 05:18Z) | n/a (reports only) | session_01UV1Szj7LCCkvpgEoK1ejK3 | RUNNING | 30/11 05:27Z
+E-N2-NIGHT (TASKS_OPEN N2 nights: Đêm nay 1-tap, Chặn ngự giá/Tranh sủng revive, HT company + KSP info ≤2) | review/e-n2-night | session_018GAZkCDFEHkpYgoJH7hK8F (opus, Foreman E c4) | RUNNING | 30/11 05:28Z
+E-N3-THAI (TASKS_OPEN N3 Giữ thai guard + one Cầu tự set + Thái y info) | review/e-n3-thai | session_018GAZkAVFadDx2bUaZ4E4nQ (opus, Foreman E c4) | RUNNING | 30/11 05:28Z
+E-N4-SERV (TASKS_OPEN N4 area (b) Phận sự 9→3, Lãnh cung 7→3, Thêm người hầu) | review/e-n4-serv | session_018GAZkCdfuUKqrR5hVG8skb (opus, Foreman E c4) | RUNNING | 30/11 05:28Z
+E-N6-EXCESS (TASKS_OPEN N6 excess audit, report only) | reports/excess-audit.md | session_018GAZkBi1a2EgEynsjWUaum (sonnet, Foreman E c4) | RUNNING | 30/11 05:28Z
