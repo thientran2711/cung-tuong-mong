@@ -22,7 +22,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    for(let j=ix;j<VV.length&&!m;j++){v=VV[j];window.kitFigOf=()=>'http://hang.local/fig-'+v.id+'-'+Date.now()+'.webp';
    const c={t:'Có người đến',who:pv(v),stage:[v],h:`<p>${v.name} đến thăm.</p>`,opts:[{n:'Nhịn',fx:{duc:2},x:'giữ lễ',go:()=>{}}]};
    if(mode==='old')Object.assign(c,{__fcW:1,__dfWait:1});
-   Q.length=0;M.hidden=true;Q.unshift(c);window.DQ&&(DQ.user=(DQ.user||0)+1);try{showModal()}finally{window.DQ&&DQ.user--}if(M.hidden&&qWait(c,'fc')===1)m=c}
+   Q.length=0;M.hidden=true;Q.unshift(c);window.DQ&&(DQ.user=(DQ.user||0)+1);try{showModal()}finally{window.DQ&&DQ.user--}if(M.hidden&&qWait(c,'fc')===1)m=c;else if(mode==='old'&&!M.hidden&&Q[0]===c)m=c/* seat 3: case 3 needs only HER card in the queue — shown at once (no wait) or after the wait both prove the old-save flags are ignored (was: no visitor waited → no card → FAIL noWait) */}
    if(!m)return{hid0:false,noWait:VV.length};
    const r={hid0:M.hidden,fc:qWait(m,'fc')};
    if(mode==='copy'){const c=Object.assign({},m);Q[0]=c;window.DQ&&(DQ.user=(DQ.user||0)+1);try{showModal()}finally{window.DQ&&DQ.user--}r.copyHid=M.hidden;window.__qwc=c}

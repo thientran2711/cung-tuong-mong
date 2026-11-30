@@ -521,7 +521,10 @@ function gSync(V){if(host()||!TH.dOn()||!V||!V.o||!S)return;
  for(let i=Q.length-1;i>=0;i--)if(Q[i]&&Q[i].thin&&!ids.has(Q[i].thin)){Q.splice(i,1);ch=true}
  const now=Date.now();for(const [id,t] of SENT)if(!ids.has(id)||now-t>15000)SENT.delete(id);
  for(const c of cards){if(SENT.has(c.id)||Q.some(q=>q&&q.thin===c.id))continue;
-  Q.push(D.standIn(c));ch=true}
+  /* seat 3 (law 3, ONE ORDER with solo): her tuyển tú day card (pid selxD / kc2Sel — solo jselxday puts it at the HEAD, Q.unshift) owns the open
+     selection scene (.kscn); pushed behind world cards it sat under them while the scene held every other card hidden (jdayq gate c) = a blank
+     screen, her days could not go on (coop-thin-g G6 stall, Điện tuyển «Hoàng thượng» card behind «Ngự giá tuần du» + «Lễ Phật đản»). */
+  const sd=c.pid==="selxD"||c.pid==="kc2Sel";if(sd)Q.unshift(D.standIn(c));else Q.push(D.standIn(c));ch=true}
  if(ch||got){try{showModal();render()}catch(e){console.error(e)}}}
 COOP.on("thinview",gSync);TH.gSync=gSync;
 COOP.on("room",()=>SENT.clear());
