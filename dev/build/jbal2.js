@@ -2783,3 +2783,5 @@ BAL.gthai={see:[0,8,20,32],m:{1:1,2:2,3:3}/* RV-E2-9: an object by tier, not the
    npc = an NPC's pick among the three by her need (nhẹ when neither spite nor need): need ≥ vua.need.poor → Xin ân. */
 BAL.pillow={get q(){return BAL.tier.prep.q[1]},nhe:{sung:1,get an(){return BAL.eff.j8.anLean},disc:30},
  vua:{sK:4,anD:2/* Ân tình ÷ anD in the Xin ân odds (the old «Xin ân cho gia đình» S.an/2) */,poor:60,trWk:4,fondLow:40,loy:10,need:{sv:3,kid:2.5,kidOk:1.5,poor:2,fam:1}},hid:{mis:8,see:15}};
+/* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
+BAL.kitReach={animMs:4000};
