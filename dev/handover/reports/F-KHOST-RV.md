@@ -173,3 +173,4 @@ F-KHOST-RV PASS review/lc42-khost2 0de0ec87bdb1c8f1a149a152e7525f1ba32860e3 (23:
 
 ## ROUND 11 (30/11 03:55Z): PASS lc50-khost2 323e2f2f vs LIVE 98d3566b (5-run: 2063 vs 4175, LIVE 3/5 spikes) — then stale (LIVE 14ff770d).
 ## ROUND 12 (30/11 05:05Z): HOLD f-khost2-rb7 4ece1b8c — see MAIN_STATUS 05:05Z table: vs LIVE 14ff770d rb7 is slower in two 5-run A/Bs (pooled median 2138 vs 1688; runs >3 s 2/10 vs 0/10). Gate PASS, touch PASS, build OK. Not landed until a probe explains / fixes the slow rb7 turns.
+## ROUND 13 (30/11 05:45Z): ★ LAND READY f-khost2-rb7 4ece1b8c — cards-matched 8-run A/B vs LIVE 14ff770d: 0-card turns 1780 vs 1806, card turns 3330/4239 vs 5662, overall 1860 vs 1855, tasks 36/52. HOLD lifted.
