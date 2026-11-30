@@ -940,7 +940,7 @@ E-N22-TRUNGSINH (N22 research only) | reports/trungsinh.md | session_018GAZkC3JC
 E2-N1-RIVAL (TASKS_OPEN N1 area (a) HH + rival button merge, helping Foreman D) | review/e2-n1-rival | session_01DgYSWprQCABQwyNzSzapPs (opus, Foreman E2 session_01DgYSWnN256CtZ3tqnKQQ9j) | RUNNING | 30/11 05:44Z
 RV-E2-1 (reviewer review/e-n19-art c04f0105) | reports/e-n19-art-rv-e2.md | session_01DgYSWkcD3cgXRhUQmdJVbU (sonnet, Foreman E2) | DONE PASS | 30/11 05:57Z
 RV-E2-2 (reviewer review/e-n18-stage d73c90ab) | reports/e-n18-stage-rv-e2.md | session_01DgYSWmCKu1qQG7JW4JSPcX (sonnet, Foreman E2) | DONE PASS | 30/11 06:12Z
-E2-N2-NIGHT-2 (N2 successor) | review/e-n2-night | session_01DgYSWm9w29wcuGCz9EBGY3 (opus, Foreman E2) | RUNNING | 30/11 06:12Z
+E2-N2-NIGHT-2 (N2 successor) | review/e-n2-night | session_01DgYSWm9w29wcuGCz9EBGY3 (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
 E2-N4-SERV-2 (N4 successor) | review/e-n4-serv | session_01DgYSWpFaCG4wKGvwPMDHdk (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
 E2-N3-THAI-2 (N3 successor) | review/e-n3-thai | session_01DgYSWpPtVt9QUQqwQWzqa8 (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
 E2-N17-EMPDAY-2 (N17 successor) | review/e-n17-empday | session_01DgYSWpmTnRB9GBXBwX6zBm (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
@@ -956,3 +956,4 @@ RV-E2-6 (reviewer review/preg-roads 35572c6e) | reports/preg-roads-rv-e2.md | se
 RV-E2-7 (reviewer review/conc-up3 c3df7401) | reports/conc-up3-rv-e2.md | session_01DgYSWnA8iTgYrrpxDXnC1P (opus, Foreman E2) | RUNNING | 30/11 07:07Z
 RV-E2-8 (reviewer review/e-n15-phuc 6bf3be36) | reports/e-n15-phuc-rv-e2.md | session_01DgYSWopng3DAX2HYpHcAo5 (opus, Foreman E2) | RUNNING | 30/11 07:15Z
 RV-E2-9 (reviewer review/e-n3-thai ee2ff664) | reports/e-n3-thai-rv-e2.md | session_01DgYSWoFMWktR7muADcP2Bh (opus, Foreman E2) | RUNNING | 30/11 07:23Z
+RV-E2-10 (reviewer review/e-n2-night 79376548) | reports/e-n2-night-rv-e2.md | session_01DgYSWoh84YjZQHQfcvmk2v (opus, Foreman E2) | RUNNING | 30/11 07:24Z
