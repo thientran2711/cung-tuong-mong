@@ -64,7 +64,7 @@ function gtNang(p){const H=BAL.ag.cx.hhShield,N=G().n,mo=G().m[3];const P=gtPat(
   go:()=>{p.anthai=1;gtSet(p,3);p.shield=Math.max(p.shield||0,H.sh);const s=`${P?P.n:"Bề trên"} nhận lời che chở long thai của ${nmP(p)}: canh giữ bậc nặng ${gtLeft(p)} tuần, ${H.sh} tháng phi tần khó hại.`;a.rs=s;return s},
   fail:()=>{const s=`${P?P.n:"Bề trên"} không nhận lời che chở; ${who==="Ngươi"?"ngươi":p.name} mất lễ dâng.`;a.rf=s;return s}};
  return a}
-function gtActs(p){p=p||S;if(!p||!p.preg||p.fake)return[];return[gtNhe(p),gtVua(p),gtNang(p)]}
+function gtActs(p){p=p||S;if(!p||!p.preg||p.fake)return[];return[(P3C&&P3C.anthai?P3C.anthai(p):gtNhe(p)),gtVua(p),gtNang(p)]}
 window.gtActs=gtActs;
 
 /* ---------- CẦU TỰ: one set while not pregnant ---------- */
@@ -90,7 +90,9 @@ if(typeof agReg==="function"&&typeof p3O==="function"&&typeof p3Run==="function"
  agRunReg("cx3:gt2",v=>v.preg&&!v.fake?p3Run(v,gtVua(v),"gt2"):"");
  agRunReg("cx3:gt3",v=>v.preg&&!v.fake?p3Run(v,gtNang(v),"gt3"):"");
  /* her An thai (P3C.anthai) and theirs: the nhẹ guard rides on it (the same Nhẹ result) */
- if(P3C&&typeof P3C.anthai==="function"){const a0=P3C.anthai;P3C.anthai=function(p){const C=a0.apply(this,arguments);if(C&&typeof C.go==="function"){const g0=C.go;C.go=function(){const r=g0.apply(this,arguments);try{gtSet(p,1)}catch(e){}return r}}return C}}
+ /* E2-N3-THAI-2 (law 1, ag-par3 «An thai card = P3C.anthai(S)»): ONE Nhẹ builder for her and every NPC — P3C.anthai IS gtNhe (chest item / own medicine /
+    bought, + the nhẹ guard); her deck, the Thái y pop-up and the NPC deed cx3:anthai all call it */
+ if(P3C)P3C.anthai=p=>gtNhe(p);
 }
 
 /* ---------- the pregnancy card: the chip «Mang thai» / Ân sủng cell (1 tap) → thái y lines + the Giữ thai set + bắt mạch (tap 2) ---------- */
