@@ -56,8 +56,12 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
    ok(BAL.vuoan.k.every(k=>H95.has(k)),`#1 the NPC motive gate (j95 H95) covers the vo* acts`);
    ok(BANDS.every(b=>!b[2].some(k=>VO_OLD.includes(k)))&&RVGRP.every(g=>!g[1].some(k=>VO_OLD.includes(k))),`#1 old roads frame / plant / giahoa gone from every BANDS / RVGRP list`);
    reset();{const M=mindMenu(w,S);ok(!M.some(x=>VO_OLD.includes(x[0])),`#1 NPC mind menu has no old key [${M.map(x=>x[0]).join(",")}]`)}
-   reset();{/* the redirect itself, measured with a spy on the vo* acts (the act's own roll / caught are tested above) */const seen=[];const F={};for(const k of BAL.vuoan.k){F[k]=ACT[k].f;ACT[k].f=function(a,t){seen.push(k);return F[k].apply(this,arguments)}}
-    const mo0=window.motiveOK;window.motiveOK=()=>({ok:true,why:"test"})/* j95: the doer needs a grudge on the target (tested by j95) */;S.where=S.where||{};const wh0=S.where[w.id];S.where[w.id]=whereOf(v)/* together: an NPC away sends a servant (jptime lands the act later) */;let r="";try{for(const k of VO_OLD){r+=T(win(()=>runAct(w,v,k)))+" / "}r+=T(win(()=>wdFrame(w,v)))}finally{for(const k in F)ACT[k].f=F[k];window.motiveOK=mo0;S.where[w.id]=wh0}
+   reset();{/* the redirect itself, measured with a spy on the vo* acts (the act's own roll / caught are tested above); a doer from another palace who stands with v */
+    const u=liveRivals(true).find(x=>x!==v&&x!==S&&!x.out&&!x.queen&&!sameHouse(x,v)&&!x.coop)||w;u.bac=500;u.voL=[];v.voL=[];
+    const seen=[];const F={};for(const k of BAL.vuoan.k){F[k]=ACT[k].f;ACT[k].f=function(a,t){seen.push(k);return F[k].apply(this,arguments)}}
+    const mo0=window.motiveOK,nk0=window.npcKnows;window.motiveOK=()=>({ok:true,why:"test"})/* j95: the doer needs a grudge on the target (tested by j95) */;window.npcKnows=()=>true/* j61: she acts only on someone she knows */;
+    const pt0=BAL.ptime.on;BAL.ptime.on=false/* jptime: an NPC away sends a servant and the act lands later; here it runs now */;
+    let r="";try{for(const k of VO_OLD){r+=T(win(()=>runAct(u,v,k)))+" / "}r+=T(win(()=>wdFrame(u,v)))}finally{for(const k in F)ACT[k].f=F[k];window.motiveOK=mo0;window.npcKnows=nk0;BAL.ptime.on=pt0}
     ok(seen.length===3&&(v.voL||[]).length>=3&&!Q.some(q=>/vuoan|wdframe/.test(JSON.stringify(q.pp||q.p||q.pid||""))),`#1 runAct frame / plant / giahoa → vo* acts [${seen.join(",")}], wdFrame (giá họa) → Vu oan (voL ${(v.voL||[]).length}): «${r.slice(0,140)}»`)}
    reset();{const d=PEND.vuoan({a:key(w),why:"bị vu dùng bùa ngải"});const n=d?d.o.map(o=>T(o.n)):[];ok(n.join("|")==="Minh oan"&&/cách:/.test(d.o[0].hint||"")&&/tốn:/.test(d.o[0].j67||""),`#1 PEND.vuoan = ONE button [${n.join(" | ")}] «${d&&T(d.o[0].hint).slice(0,90)}»`)}
    reset();{let d=null;try{d=PEND.wdframe({a:key(w),k:"tramphuong"})}catch(e){}const n=d?d.o.map(o=>T(o.n)):[];ok(n.join("|")==="Minh oan",`#1 PEND.wdframe = ONE button [${n.join(" | ")}]`)}
