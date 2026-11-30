@@ -1735,8 +1735,6 @@ BAL.ag.par3={on:1,
  /* 2e3: Mời đến cung ta (cx3:invite, worth = the liking she would win), Phòng bị (cx3:def_<order>, worth per order; spite bar for the theo dõi target) */
  invite:{g:{"ally":2}},petBuy:{g:{"danh":1,"safe":1},keep:40},petcare:{g:{"ally":2}},teach:{g:{"kid":2}},
  /* 2e3 toilette answers of an NPC (jtoilr toilRx*: Ghi hận / Mách Hoàng hậu after a slight, Cảm tạ / Tặng lại after praise, Hỏi bí quyết): weight b + traits, picked by mindPick with Xin lỗi / Cười trừ / Đáp lại */
- /* 2e3 an NPC maid summoned (jagmaid amNight): Tắm gội chờ giá vs Cáo bệnh — weights: go = b + rise (a seat free), decline = b + her master's jealousy odds (amJealP) / jD, × nết */
- sum:{go:{b:3,rise:3},no:{b:.3,jD:40,tr:{"Kín đáo":.5,"Khiêm nhường":.4}}},
  toil:{ans:{grudge:{b:.6,tr:{"Kiêu ngạo":1,"Xảo quyệt":1.5,"Tham vọng":.8}},tell:{b:.4,tr:{"Tham vọng":1,"Xảo quyệt":.8}}},praise:{thank:{b:2,tr:{"Kín đáo":1,"Kiêu ngạo":1}},give:{b:1,tr:{"Ân cần":1.5,"Khiêm nhường":1}}},ask:{ask:{b:1,tr:{"Khiêm nhường":1.5,"Ân cần":1}},no:{b:1.5,tr:{"Kiêu ngạo":2,"Tham vọng":1}}}},def:{g:{canh:{"safe":2},thudoc:{"safe":3},theodoi:{"safe":2,"spite":1},giuchung:{"safe":1.5}},foe:20}};
 /* Chia sẻ bí mật (P3T.secret, her talk and NPC↔NPC): a listener with malice above secretMal may keep it against the speaker, odds secretGrab */
 /* Mời đến cung ta (j21 inviteO, her button and an NPC host): odds = base + guest's liking of the host / affD + rank gap × rk; below hate the button says she will not come */
@@ -2774,3 +2772,14 @@ BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:4
    do not multiply: the stronger one counts (×min), so «An thai every month + ngự y» = either alone, never below LIVE's loss rate by stacking;
    a BOUGHT ngự y (badX > 1) still worsens the month (× anX × badX). */
 BAL.gthai={see:[0,8,20,32],m:{1:1,2:2,3:3}/* RV-E2-9: an object by tier, not the literal [0,1,2,3] (one-core-guard reads every [0,1,2,3] index list in the game as a copy of it) */,pond:[60,50,35,20],trip:[25,20,15,8],ev:1,anX:.5,v:{bac:30},n:{bac:50,cx:1.25/* E2-N3-THAI-3 law 2: Nặng gift ≥ the ngự y price (BAL.pgRd.care, the dearest Vừa) × cx, so Tốn Nhẹ < Vừa < Nặng at every rank */},cau:{bac:70,suc:10,oB:20,m:3},g:{kid:3,safe:2}};
+/* E2-NIGHT-FLOW (owner OD 30/11 ~13:50Z A/B + ~13:35Z; j8 PEND.night2, j75 rivalNight / npcPillow; law 4 one core):
+   q = the night's base grade now that the dress-up step is gone (the Kính sự phòng bath every summoned woman gets = the old VỪA prep rung),
+       + the jewellery she wears (prepJb) — her and every NPC;
+   nhe = NHẸ «Tựa vai lắng nghe» (no roll): Sủng +sung, Ân tình +an; disc = chance he tells her one more thing he likes (j1 discover);
+   vua = VỪA «Xin ân»: odds od(BAL.odb.j8.odO1 + Ân tình/2 + night grade × sK); who: a servant in trouble (s.trouble within trWk tuần),
+       a son whose favour (fond) < fondLow, her family (short of bạc: bạc < poor) — need weights `need`, highest asked; loy = the servant's
+       thiện cảm when he pardons; the gains of the family / son = BAL.eff.j8 danhGo / bacGo / fondGo, hỏng = BAL.eff.j8.sungGo;
+   hid = a night while the pregnancy is not announced: mis = động thai odds, see = Kính sự phòng / thái y notice odds (→ khi quân, jpregroads);
+   npc = an NPC's pick among the three by her need (nhẹ when neither spite nor need): need ≥ vua.need.poor → Xin ân. */
+BAL.pillow={get q(){return BAL.tier.prep.q[1]},nhe:{sung:1,get an(){return BAL.eff.j8.anLean},disc:30},
+ vua:{sK:4,poor:60,trWk:4,fondLow:40,loy:10,need:{sv:3,kid:2.5,kidOk:1.5,poor:2,fam:1}},hid:{mis:8,see:15}};

@@ -171,10 +171,12 @@ const sealMe=()=>{try{if(typeof window.cfSeal==="function")window.cfSeal()}catch
 function herWin(){if(!S||S.dead)return;const d=day();if(S.nfN===d)return;S.nfN=d;sealMe();S.tonight="me";S.ntk={w:d,who:"me",nm:"ngươi"};if(CO())RR=d;
  try{if(used>=4)used=3}catch(e){}
  for(let i=Q.length-1;i>=0;i--)if(Q[i].pid==="ksp")Q.splice(i,1);
- const P=PEND.nfsum();Q.unshift({t:"Kính sự phòng báo tin",h:P.t,opts:P.o,who:P.who,pid:"nfsum",pp:{nd:d},art:"img/ev-ksp.webp"});
+ const pp={nd:d},P=PEND.nfsum(pp);Q.unshift({t:"Đêm thị tẩm",h:P.t,opts:P.o,who:P.who,cls:P.cls,pid:"nfsum",pp});/* E2-NIGHT-FLOW: the won night itself (notice line + chamber + pillow set), its grade kept in pp */
  send();try{render()}catch(e){}showSoon()}
-PEND.nfsum=()=>({who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,t:"<p>Thái giám Kính sự phòng chạy tới báo: Hoàng thượng đổi ý, ngự giá đang sang cung ngươi. Tắm gội trang điểm cho kịp!</p>",
- o:[{n:"Tắm gội chờ giá",fx:{},x:typeof kspGoX==="function"?kspGoX():"chuẩn bị thị tẩm",go:()=>{try{if(S.ntk&&S.ntk.w===day()&&S.ntk.who==="me")S.ntk=null}catch(e){}/* j75 takes the visit again when the night starts */IN=1;try{nightScene()}finally{IN=0}}},kspDecl()/* EV-DECLINE: the NO road */]});
+/* E2-NIGHT-FLOW (owner OD 30/11 ~13:50Z (A)): «ngự giá đổi ý» = one notice line + straight into the chamber + the ONE pillow set (j8 PEND.night2,
+   src nfsum); the night starts when an act is tapped: the visit taken again (S.ntk cleared, j75), IN = the live path's own night (no second choice) */
+PEND.nfsum=p=>PEND.night2(Object.assign(p||{},{src:"nfsum"}));
+if(typeof NSTART==="object")NSTART.nfsum=()=>{try{if(S.ntk&&S.ntk.w===day()&&S.ntk.who==="me")S.ntk=null}catch(e){}IN=1;try{return nsDirect()}finally{IN=0}};
 
 /* ---------- 2b. THE FLIP CHOICE ---------- */
 /* who may try against holder t: alive, in the palace, able to serve tonight (nightCh: not pregnant / ill / confined / cold palace), not in her
@@ -320,7 +322,7 @@ function resolveAll(){const x=X();if(!x||x.st!=="open")return;x.st="done";sleep(
   else{const w=entOf(won.w);if(w)keepRobbed(t,w,won.mode);x.def.oan=B().keep.oan}}
  gres(out,t===f?x.def:null);
  if(t===S&&!won)sealMe();   /* she kept her own flipped night */
- if(S.tonight==="me"&&!won&&x.ksp&&S.nfN!==day()&&!Q.some(m=>m.pid==="ksp")){try{pushDil(mkP("ksp"),"Kính sự phòng báo tin")}catch(e){console.error(e)}}
+ if(S.tonight==="me"&&!won&&x.ksp&&S.nfN!==day()&&!Q.some(m=>m.pid==="ksp")){try{pushDil(mkP("ksp"),"Đêm thị tẩm")}catch(e){console.error(e)}}
  if(!won||won.w!=="me")ldAsk(x);   /* NIGHT-TWOWAY: her try on an NPC night of the tuần (not when she has just won the played tối) */
  finish()}
 /* ---------- 2c. NIGHT-TWOWAY (law 1, owner 30/11 ~06:20Z): HER choice on an NPC night of the tuần ----------
@@ -477,7 +479,7 @@ function apply(m){if(!S||S.dead)return;if(m.ld&&guest()&&typeof window.ldIn==="f
   if(hadMe&&t!=="me"&&!won){for(let i=Q.length-1;i>=0;i--)if(Q[i].pid==="ksp"||Q[i].pid==="prep")Q.splice(i,1);
    Q.push({t:"Kính sự phòng",h:`<p>Thẻ bài của ngươi đã được lật, nhưng giữa đường, Hoàng thượng bị mời sang cung khác.</p>`})}
   if(t==="me"&&!won)sealMe();
-  if(t==="me"&&!won&&!m.ntk&&S.nfN!==day()&&!Q.some(z=>z.pid==="ksp")&&typeof pushDil==="function"&&typeof mkP==="function")pushDil(mkP("ksp"),"Kính sự phòng báo tin");
+  if(t==="me"&&!won&&!m.ntk&&S.nfN!==day()&&!Q.some(z=>z.pid==="ksp")&&typeof pushDil==="function"&&typeof mkP==="function")pushDil(mkP("ksp"),"Đêm thị tẩm");
   const w0=S.nfW===day();S.nfFin=day();RR=day();
   if(w0&&!Q.length&&(S.buoi||0)>=B4()){try{COOPW.allowN=true;nextBuoi()}catch(e){console.error(e)}finally{COOPW.allowN=false}}}
  try{if(!window.__bot&&Q.length)showModal();render()}catch(e){}}

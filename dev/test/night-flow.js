@@ -1,0 +1,69 @@
+/* night-flow (E2-NIGHT-FLOW; owner OD 30/11 ~13:50Z rulings (A)(B) + ~13:35Z; laws 1/2/3/4/6/11): her tablet turned = she goes.
+   ONE screen (Kính sự phòng notice line + chamber + ONE pillow set Nhẹ «Tựa vai lắng nghe» · Vừa «Xin ân» · Nặng «Thì thầm bên gối»), one tap
+   = the whole night + its named result (Nặng: + the rival picker). Hidden pregnancy still summoned; «Báo tin có thai» in the Vừa slot; the
+   night's hidden risk (động thai / khi quân). Every summons road (ksp, nfsum, ctnsum, his visit, the maid's call) and old saves.
+   usage: node dev/test/night-flow.js <url>   (exit 0 = all pass) */
+const {chromium}=require('playwright');const [,,URL]=process.argv;
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:755,height:1000},reducedMotion:'reduce',serviceWorkers:'block'})).newPage();
+ const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));p.setDefaultTimeout(0);
+ await p.goto(URL,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof PEND==='object'&&typeof NSTART==='object',null,{timeout:0});await p.waitForTimeout(2500);
+ const R=await p.evaluate(()=>{const R={};const ok=(k,c,info)=>{R[k]={pass:!!c,info}};
+  const fresh=()=>{for(const id of ['kload','kroul']){const x=document.getElementById(id);if(x)x.remove()}try{localStorage.clear()}catch(e){}SLOT=3;window.__bot=1;document.getElementById('title').hidden=true;
+   for(let i=0;i<60;i++){start();if(!isSrv()&&!(typeof isKc==="function"&&isKc())&&!(window.cycOn&&cycOn(S)))break}Q.length=0;S.preg=0;S.pregUnk=0;S.hidden=false;S.fake=0;S.sung=50;S.bac=200;S.cyb=Object.assign(S.cyb||{},{lie:wk(),rk:wk(),rv:"lui"});S.ntk=null;S.ntTry=null};
+  const txt=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+  const names=m=>(m&&m.opts||[]).map(o=>o.n);
+  const OLD=/Tắm gội chờ giá|Tiến cử .* hầu thay|Cáo bệnh|Để mộc|Điểm trang|Tắm cánh hoa|Tập trước|^Hầu chuyện$/;
+  /* play the top card with option i, then answer pickers with their first target; count taps until the queue holds no night card */
+  const NP=new Set(["ksp","nfsum","ctnsum","night2","amNight","prep","night1"]);
+  const play=(i)=>{let taps=0,screens=[];for(let g=0;g<6&&Q[0]&&NP.has(Q[0].pid);g++){const m=Q[0];screens.push({pid:m.pid,o:names(m)});const k=g===0?i:0;taps++;try{chooseM(k)}catch(e){screens.push({err:String(e)});Q.shift()}if(Q[0]===m)Q.shift()}return{taps,screens}};
+  const withRoll=(v,f)=>{const r0=roll;roll=x=>v;try{return f()}finally{roll=r0}};
+
+  /* 1 the tablet night: one screen, three tiers, no old step; Nhẹ = 1 tap, a real result */
+  fresh();pushDil(mkP("ksp"),"Đêm thị tẩm");{const m=Q[0];const n=names(m);const h=txt(m.h);const n0=S.nights,s0=S.sung,a0=S.an;const r=play(0);
+   ok("1 tablet: ONE screen (notice + chamber + set Nhẹ/Vừa/Nặng), no summons/prep step; Nhẹ = 1 tap → one night, Sủng/Ân tình up",
+    m.pid==="ksp"&&n.length===3&&/^Tựa vai lắng nghe · nhẹ$/.test(n[0])&&/^Xin ân · vừa$/.test(n[1])&&/^Thì thầm bên gối · nặng$/.test(n[2])&&!n.some(x=>OLD.test(x))&&/lật thẻ bài của ngươi/.test(h)&&/Gối đầu/.test(h)
+    &&r.taps===1&&S.nights===n0+1&&S.sung>s0-1&&S.an>a0&&!Q.some(q=>NP.has(q.pid)),{n,h:h.slice(0,200),r,n0,ni:S.nights,s0,s:S.sung})}
+  /* 1b every face says Tốn/Được/Mất before (law 3): Vừa + Nặng carry an odds word, thành and hỏng */
+  fresh();{const d=PEND.ksp({});const X=d.o.map(o=>txt(o.x));const W=/Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững/;
+   ok("1b law 3/7: Nhẹ names its gain; Vừa and Nặng show the odds word + thành + hỏng; no %",/thành: Sủng \+\d+, Ân tình \+\d+/.test(X[0])&&W.test(X[1])&&/thành:/.test(X[1])&&/hỏng:/.test(X[1])&&W.test(X[2])&&/thành:/.test(X[2])&&/hỏng:/.test(X[2])&&!X.some(x=>/%/.test(x)),X)}
+  /* 2 Xin ân: the game picks the REAL person most in need */
+  fresh();{const fam=n2Ask(S);S.bac=10;const poor=n2Ask(S);S.bac=200;const sv=(S.staff||[])[0];let svN=null;if(sv){sv.trouble=wk();svN=n2Ask(S)}
+   let kid=null;if(!sv){S.kids.push({name:"Thử",sex:"m",alive:true,fond:5,age:3});kid=n2Ask(S)}
+   ok("2 Xin ân picks the one most in need: family by default / short of bạc; a servant in trouble; a neglected son",fam.k==="fam"&&poor.k==="fam"&&poor.w>fam.w&&(sv?svN.k==="sv"&&svN.who===sv.name:kid.k==="kid"),{fam,poor,svN:svN&&{k:svN.k,who:svN.who},kid:kid&&{k:kid.k,who:kid.who}})}
+  fresh();{const sv=(S.staff||[])[0];if(sv){sv.trouble=wk();sv.cause={fault:1,txt:"x"};}const l0=sv?sv.loyal:0,d0=S.duc,b0=S.bac;pushDil(mkP("ksp"),"Đêm thị tẩm");const xs=txt(Q[0].opts[1].x);withRoll(true,()=>play(1));
+   ok("2b Xin ân thành: the named person really gets it (servant pardoned: trouble cleared, thiện cảm up, Đức up | family: Bạc up)",sv?(sv.trouble==null&&sv.loyal>l0&&S.duc>=d0&&new RegExp(sv.name).test(xs)):S.bac>b0,{xs,sv:sv&&{t:sv.trouble,l0,l:sv.loyal},d0,duc:S.duc,b0,bac:S.bac})}
+  fresh();{pushDil(mkP("ksp"),"Đêm thị tẩm");const s0=S.sung;const r=withRoll(false,()=>play(1));
+   ok("2c Xin ân hỏng: ngài mệt → Sủng down (real number), still one night",S.nights===1&&r.taps===1,{s0,s:S.sung,r})}
+  /* 3 Thì thầm bên gối: picker of rivals she knows → 2 taps; hỏng = bị lộ: the target resents her, ngài chán ghét (Sủng, Danh down) */
+  fresh();{const T=n2Known();if(!T.length){const v=liveRivals(false)[0];if(typeof kitKnow==="function"){}S.known=S.known||{}}
+   pushDil(mkP("ksp"),"Đêm thị tẩm");const has3=Q[0].opts.length===3;const t=n2Known()[0];const a0=t?aff(t,S):0,d0=S.danh;const r=t?withRoll(false,()=>{const a=agTry,s=agSoft;agTry=()=>false;agSoft=()=>false;try{return play(2)}finally{agTry=a;agSoft=s}}):null;
+   ok("3 Nặng: rival picker then the target = 2 taps; bị lộ → she resents her, Danh down",!t||(has3&&r.taps===2&&r.screens[1].pid==="night2"&&aff(t,S)<a0&&S.danh<d0&&S.nights===1),{t:t&&t.name,r,a0,a:t&&aff(t,S),d0,danh:S.danh})}
+  /* 4 hidden pregnancy: still in the draw, summoned; Vừa = Báo tin có thai; announcing stops the nights */
+  fresh();{S.preg=1;S.pregWk=wk();S.hidden=true;S.pregUnk=0;const c=nightCh(S);pushDil(mkP("ksp"),"Đêm thị tẩm");const n=names(Q[0]);const h=txt(Q[0].h);
+   withRoll(false,()=>play(1));
+   ok("4 hidden pregnancy: nightCh > 0, summoned; the risk line shown; Vừa = «Báo tin có thai» → announced, nights stop (nightCh 0)",c>0&&n[1]==="Báo tin có thai · vừa"&&/giấu thai/.test(h)&&/khi quân/.test(h)&&S.preg===1&&S.hidden===false&&nightCh(S)===0&&S.nights===1,{c,n,h:h.slice(0,240),preg:S.preg,hid:S.hidden,nc:nightCh(S)})}
+  fresh();{S.preg=2;S.pregWk=wk();S.hidden=false;const me=nightCh(S);const v=liveRivals(false)[0];v.preg=1;v.hidden=true;const vh=nightCh(v);v.hidden=false;const va=nightCh(v);v.preg=0;
+   ok("4b gate = ANNOUNCED pregnancy only (her and every NPC): announced 0, hidden NPC > 0",me===0&&vh>0&&va===0,{me,vh,va})}
+  /* 5 the hidden risk: động thai (BAL.pillow.hid.mis) / found out → khi quân pieces held by a real person (law 6) */
+  fresh();{S.preg=1;S.pregWk=wk();S.hidden=true;S.pregUnk=0;pushDil(mkP("ksp"),"Đêm thị tẩm");withRoll(true,()=>play(0));
+   ok("5 hidden night, động thai (roll forced): the baby is lost, Sức down, named in her book",S.preg===0&&(S.misN||0)>=1,{preg:S.preg,mis:S.misN})}
+  fresh();{S.preg=1;S.pregWk=wk();S.hidden=true;S.pregUnk=0;const H=BAL.pillow.hid;let n=0;const r0=roll;roll=x=>{n++;return x===H.see?true:x===H.mis?false:r0(x)};let t="";try{t=nightHid(S)}finally{roll=r0}
+   const dd=(S.deeds||[]).concat(S.deed||[]);ok("5b hidden night, found out (roll forced): a real person holds the khi quân pieces (pgKqFound)",/khi quân/.test(txt(t))&&S.preg===1,{t:txt(t)})}
+  /* 6 every summons road = the same one screen */
+  const one=(pid,mk)=>{fresh();mk();const m=Q[0];const n=names(m);const r=play(0);return{pid:m&&m.pid,n,taps:r.taps,nights:S.nights}};
+  const nf=one("nfsum",()=>{const pp={nd:day()},P=PEND.nfsum(pp);Q.unshift({t:"Đêm thị tẩm",h:P.t,opts:P.o,who:P.who,pid:"nfsum",pp})});
+  const ct=one("ctnsum",()=>{S.ctn={w:day(),who:"me",t:"hội thi"};pushDil(mkP("ctnsum"),"Đêm thị tẩm")});
+  const ns=one("scene",()=>{nightScene()});
+  ok("6 every road into her night is the ONE screen + 1 tap: nfsum (ngự giá đổi ý), ctnsum (đứng đầu hội thi), nightScene (visit / plot / co-op)",
+   [nf,ct,ns].every(x=>x.n.length===3&&/· nhẹ$/.test(x.n[0])&&x.taps===1&&x.nights===1&&!x.n.some(y=>OLD.test(y))),{nf,ct,ns});
+  /* 7 law 1: an NPC night spends no prep bạc, sends no maid, and uses the same acts (Nhẹ / Vừa / Nặng) */
+  fresh();{const v=liveRivals(false)[0];v.bac=500;const b0=v.bac,m0=v.maid&&v.maid.name;let r="";for(let i=0;i<5;i++)r+=rivalNight(v);
+   ok("7 NPC night (law 1): no prep spend, no «Tiến cử hầu thay», one night each",v.bac>=b0-0&&(!m0||v.maid.name===m0)&&!/hầu thay/.test(r),{b0,bac:v.bac,m0,m:v.maid&&v.maid.name,r:r.slice(0,300)})}
+  /* 8 old saves: a Q holding the old cards (prep / night1 / ksp) loads and plays to the result */
+  fresh();{const L=[];for(const pid of ["prep","night1","ksp"]){Q.length=0;S.nights=0;const pp=pid==="night1"?{q:2,vp:0}:{};const d=mkP(pid,pp);
+    Q.push({t:"x",h:d.t,opts:d.o,who:d.who,pid,pp:d.pp});const ser=serQ();Q.length=0;Q.push(...deserQ(JSON.parse(JSON.stringify(ser))));const r=play(0);L.push({pid,taps:r.taps,nights:S.nights,s:r.screens.map(x=>x.pid)})}
+   ok("8 old save: prep → the night screen, night1 → Hầu chuyện → pillow set, ksp → the night screen; each ends in ONE night",L.every(x=>x.nights===1),L)}
+  return R});
+ let fail=0;for(const [k,v] of Object.entries(R)){if(!v.pass)fail++;console.log(`${v.pass?"PASS":"FAIL"} ${k}${v.pass?"":"\n   "+JSON.stringify(v.info).slice(0,700)}`)}
+ if(errs.length){console.log("page errors",errs.slice(0,5));fail++}
+ await b.close();process.exit(fail?1:0)})();

@@ -126,8 +126,8 @@ function cyLuiO(){const loyal=(S.maid&&S.maid.loyal)||50;return oddsCl(od(B().ba
 /* a lie's fail-loss per tier (KYN-TIER law 2); an old BAL with a plain number reads the same for both tiers */
 function cyLieL(st,k){const v=((B().rep||{})[st==="sung"?"lieSung":"lieDanh"]);return typeof v==="number"?v:((v||{})[k==="giau"?"giau":"som"]||0)}
 function cyLieO(k){const G=(B().rep||{}).lieGap||{};return oddsCl(cyLuiO()-(G[k==="giau"?"giau":"som"]||0))}
-function lockCyc(id,re){const p0=PEND[id];if(!p0)return;PEND[id]=function(){const d=p0.apply(this,arguments);try{if(d&&d.o){const o=d.o.find(o=>re.test(o.n||""));if(o){const lk0=o.lk;o.lk=()=>cyTray(S)?RSN:(typeof lk0==="function"?lk0():"")}}}catch(e){}return d}}
-lockCyc("ksp",/^Tắm gội chờ giá/);lockCyc("empnight",/^Thắp đèn hầu rượu/);
+function lockCyc(id,re,all){const p0=PEND[id];if(!p0)return;PEND[id]=function(){const d=p0.apply(this,arguments);try{if(d&&d.o){for(const o of (all?d.o.filter(o=>re.test(o.n||"")):[d.o.find(o=>re.test(o.n||""))])){if(!o)continue;const lk0=o.lk;o.lk=()=>cyTray(S)?RSN:(typeof lk0==="function"?lk0():"")}}}catch(e){}return d}}
+lockCyc("ksp",/./,1);/* E2-NIGHT-FLOW: the ksp card is the night itself — every pillow act closes with the reason */lockCyc("empnight",/^Thắp đèn hầu rượu/);
 const fl0=flip;flip=function(){const r=fl0.apply(this,arguments);try{if(!S||S.dead)return r;
   const d=S.nightWhy;if(d&&d.wk===wk()&&Array.isArray(d.rows))for(const row of d.rows){const p=row.id==="me"?S:(rivals||[]).find(v=>v.id===row.id);if(p&&cyTray(p)&&!(row.reasons||[]).some(x=>x.k==="cyc"))(row.reasons=row.reasons||[]).push({k:"cyc",t:"đang kỳ nguyệt sự",pub:p===S})}
   if(typeof isSrv==="function"&&isSrv())return r;if(typeof isKc==="function"&&isKc())return r;/* at home before the palace: no Kính sự phòng, no thẻ bài (review/ob-ngoaicung) */const c=cyb();

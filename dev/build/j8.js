@@ -68,7 +68,7 @@ function effSac(p){return cl(p.sac+wearBonus(p).sac,0,130)}
 /* the raw conception chance; every number is BAL.conceive (jbal.js, law 4 one core; conc-up 29/11) */
 function conceiveRaw(p=S){const K=BAL.conceive;return cl(Math.round(lotB(p,"Con cái")+K.base+p.sung/K.sungD+effSac(p)/K.sacD+(p.pray?K.pray:0)+(p.fert?K.fert:0)-(p.age>K.age?(p.age-K.age)*K.ageK:0)),K.lo,K.hi)}
 function conceiveCh(p=S){return conceiveRaw(p)}
-function nightCh(p=S){if(p.preg||p.block||p.confined||p.out||p.thatS)return 0;const m=has("mesac")?BAL.art.flipX:1;
+function nightCh(p=S){if(pregShown(p)/* E2-NIGHT-FLOW (OD 30/11 ~13:35Z): only an ANNOUNCED pregnancy (or the belly showing) takes her tablet out of the draw */||p.block||p.confined||p.out||p.thatS)return 0;const m=has("mesac")?BAL.art.flipX:1;
   let c=4+p.sung/BAL.flipSungD+effSac(p)/12*m+artSide(p,"vu")*m+artSide(p,"y")+(p.tablet?20:0)+mm()/2+(rkOf(p)>=7?5:0)+(typeof tqAf==="function"?tqAf(p)/10:0);
   c+=lotB(p,"Sủng")/2+((p.staff||[]).some(s=>s.role==="eunuch"&&srk(s)>=3)?4:0);c*=illNightF(p);if(has("chamchinh"))c*=.6;if(has("datinh"))c*=1.2;if(illOf(S.emp))c*=.6;return cl(Math.round(c/1.4),c>0?1:0,70)}
 function oSee(t=S,p){return oddsCl(Math.round(15+eyes(t)*9+t.tamco/4+(t.maid&&t.maid.loyal>=BAL.loy.trust?10:0)+(p?(t.doctor?25:0)+(t.arts.y>=yCareT()?20:0):0)))}
@@ -391,19 +391,12 @@ function bestow(p,why){if(!p||p.dead||(p!==S&&!p.alive))return;let L=BEST[why]||
  else log(`${p.name} được Hoàng thượng ban ${itm(k).n}${tt?`, ban hiệu ${tt}`:""}.`)}
 
 /* ================= NIGHTS ================= */
-function nightScene(){S.tonight="me";pushFront(mkP("prep"),"Chuẩn bị thị tẩm")}
+/* her night: nightScene (E2-NIGHT-FLOW block below) — no bath / dress-up step any more (OD 30/11 ~13:50Z) */
 function pushFront(d,title){if(!d)return;Q.unshift({t:title||"Việc khó xử",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,cls:d.cls,...(d.rpic?{rpic:d.rpic}:{})})}
 function night(p=S){if(p.preg)return;if(roll(conceiveCh(p))){p.preg=1;p.pregWk=wk();p.hidden=true/* PREG-SEQ: conception is silent for her and every NPC; she learns it from the thái y (j75 pregHush / pregFind), an NPC's news comes when she announces (jtwoway announce → pregNews) or it shows */}}
 function giuBlocked(p){return rkOf(p)<=1&&(p.th<0||(has("hieuthao")&&p.th<netTh("th","quen")))&&roll(30)}
-/* review/event-cull (law 3): ONE Được line for every «Tắm gội chờ giá» summons (j8 ksp, jnf nfsum, jctn ctnsum): what the night really gives (the ledger night by name, review/night-tray) */
-function kspGoX(){const nm=(()=>{let n="";try{n=typeof ldNightName==="function"?ldNightName():""}catch(e){}return n?`đêm ${n}`:"đêm nay"})();return `thành: ${nm} thị tẩm bên Hoàng thượng, Sủng lên theo cách ngươi hầu ở bước sau${S&&S.preg?"":" · kèm: có thể có thai"}`}
-window.kspGoX=kspGoX;
-PEND.ksp=()=>({who:pEmp(),t:`<p>${(()=>{let n="";try{n=typeof ldNightName==="function"?ldNightName():""}catch(e){}return n?`Đêm ${n}, Hoàng thượng lật thẻ bài của ngươi.`:"Tối nay Hoàng thượng lật thẻ bài của ngươi."})()}</p>`,/* review/night-tray: the ledger's played night by name */o:[{n:"Tắm gội chờ giá",fx:{},x:kspGoX(),go:nightScene},
- {n:`Tiến cử ${S.maid.name} hầu thay`,fx:{},x:`${roomFor("consort")?`nàng được phong ${RANKS[0].n}: ${chanceW(BAL.rk.maidRise)}, rồi ${S.maid.loyal>=BAL.loy.close?"vẫn là người của ngươi":"trở mặt với ngươi"}`:"không còn ghế để phong: nàng hầu một đêm rồi ra cung"} · kèm: mất ${S.maid.name}, cung nữ mới thiện cảm 45`,go:()=>{log(sendMaid(S))}},
- kspDecl()]});
-/* EV-DECLINE (owner OD 29/11 ~20:24Z): ONE «Cáo bệnh» road for every summons to her night (ksp lật thẻ bài, nfsum ngự giá đổi ý, ctnsum đứng đầu hội thi):
-   the NO road is a real card, never only ✕ (DECLINE-THE-EMPEROR family, BAL.cv.decl) */
-function kspDecl(){return {n:"Cáo bệnh",fx:{sung:-BAL.cv.decl.sung,suc:BAL.cv.decl.suc},x:`thành: nghỉ trọn một đêm cho lại sức · kèm: nhường đêm, Ân tình -${BAL.cv.decl.an}`,go:()=>{try{if(S.ntk&&S.ntk.w===day()&&S.ntk.who==="me")S.ntk=null}catch(e){}S.an=cl(S.an-BAL.cv.decl.an,0,100);S.tonight=null}}}
+/* E2-NIGHT-FLOW (owner OD 30/11 ~13:50Z (A), overwrites EV-DECLINE OD 29/11 ~20:24Z for the summons): her tablet turned = she goes — no «Tắm gội chờ giá»
+   / «Cáo bệnh» card on any summons (ksp, nfsum, ctnsum, amNight); the night screen is j8 PEND.night2 below */
 PEND.night1=p=>{const E=S.emp,mood=BAL.night.mood[E.mood],go=b=>()=>{let s=p.q+b+mood+R(3),ex="";
   if(p.vp&&roll(BAL.rk.vpTake)){const n=vpItems(S).map(e=>(IT[e.k]||{}).n).join(", ");vpSeize(S);apply({danh:BAL.rl.j8.danhGo_2});s-=2;ex=`Hoàng thượng nhíu mày nhìn ${n}: “Phẩm vị gì mà dám dùng thứ này?” Đồ bị thu lại. Danh ${balSg(BAL.rl.j8.danhGo_2)}.`;log(ex)}
   pushFront(mkP("night2",{s,ex}),"Đêm thị tẩm")};
@@ -434,7 +427,7 @@ function nightA(s){return nightGain(s).an}
 function nx(b,note,p){const m=BAL.night.mood[S.emp.mood];const v=b+m;const VO=BAL.night.vO;const w=word(VO[cl(Math.floor(v),-1,VO.length-2)+1]);const q=p&&p.q!=null?p.q:1;
  const hi=nightGain(q+v+2),lo=nightGain(q+v-(p&&p.vp?2:0));return `${w} · thành: đêm vui, ${sgStat(hi.sung)}, Ân tình +${hi.an} · hỏng: đêm nhạt, ${sgStat(lo.sung)}, Ân tình +${lo.an}${note?" · "+note:""}${vpItems(S).length?` · kèm: đồ vượt phẩm bị thu, Danh ${balSg(BAL.rl.j8.danhGo_2)} (nếu đang đeo): ${chanceW(BAL.rk.vpTake)}`:""}`}
 function nightFx(s){const BN=BAL.night;S.tablet=0;S.nights++;S.nightLog.push(wk());const NG=nightGain(s),g=NG.sung;apply({sung:g});S.an=cl(S.an+NG.an,0,100);ghenAll(BN.ghen,"ngươi được thị tẩm");
- if(giuBlocked(S))pushFront(mkP("giu"),"Giữ hay không giữ");else night(S);
+ if(giuBlocked(S))pushFront(mkP("giu"),"Giữ hay không giữ");else night(S);if(S.preg&&S.hidden&&!S.fake)nightHid(S);/* E2-NIGHT-FLOW: a hidden pregnancy's night risk (OD ~13:35Z) */
  if(empGive(S,BN.bestow+s*BN.bestowS,"night"))bestow(S,"night");log(`Thị tẩm. ${sgStat(g)} · Ân tình +${NG.an}.`)}
 /* WHISPER-TGT (owner 29/11 ~20:22Z «đổi cái đối tượng để mình thì thầm nói xấu», OD L2843; laws 1 / 6b / 7 / 9 / 11): a pillow-talk card that names
    ONE person never picks that person for her. «Thì thầm nói xấu…» opens the kit person picker (kgt portrait cards + «Thôi» = kit ✕) of the
@@ -444,22 +437,75 @@ function nightFx(s){const BN=BAL.night;S.tablet=0;S.nights++;S.nightLog.push(wk(
    itself (pp.pick), so every night2 wrapper (night stamp jnight, log order jlogsync, co-op NAF_NT, the night scene j11 / jne) keeps working;
    the night's gains (nightFx) are paid once, when the talk is chosen. */
 /* «really knows» = the game's ONE knowledge record (j61 S.known): her face AND her name (kitKnown + kitKnownName); knows() only when j61 is absent */
+/* ================= E2-NIGHT-FLOW (owner OD 30/11 ~13:50Z rulings A/B + ~13:35Z; laws 1/2/3/4/6/7/11) =================
+   Her tablet turned = she goes: no summons choice (Tắm gội chờ giá / Tiến cử hầu thay / Cáo bệnh) and no dress-up / jewellery step. ONE
+   screen: the Kính sự phòng notice line + the chamber + ONE pillow-talk set Nhẹ «Tựa vai lắng nghe» · Vừa «Xin ân» · Nặng «Thì thầm bên
+   gối» (rival picker, OD 29/11 ~20:22Z); one tap = the whole night + its named result. The night's grade (no prep choice any more) =
+   BAL.pillow.q (the bath every summoned woman gets) + the jewellery she really wears (prepJb, an over-rank piece still at risk) + the talk that
+   suits him best (night1 one-tap «Hầu chuyện», named in the result) + his mood + luck — the same for every NPC (j75 rivalNight). A hidden
+   (not announced) pregnancy is summoned like any night (OD ~13:35Z): the Vừa slot is «Báo tin có thai», the night carries the real hidden
+   risk (nightHid). PEND.ksp / nfsum / ctnsum = this screen with their own notice line; the night STARTS (j75 ntTake, jcycle, jne snapshot,
+   jnf) only when an act is tapped (NSTART[src] → nsDirect), so a night taken by someone else in between still locks the card (j75). */
+function pregShown(p){return !!(p&&p.preg&&!p.hidden)}/* announced (or the belly shows at BAL.preT.hideM, j8 pregMonthP): the only pregnancy that stops nights */
+function nightScene(){S.tonight="me";window.__nsOK=1;if(window.__nsDirect)return;pushFront(mkP("night2",{}),"Đêm thị tẩm")}
+function nsDirect(){window.__nsDirect=1;window.__nsOK=0;try{nightScene()}finally{window.__nsDirect=0}return !!window.__nsOK&&S.tonight==="me"}
+const NSTART={ksp:nsDirect};
+/* the night's grade, fixed once in pp (a reload shows the same odds the tap uses, law 7) */
+function nightPP(p){if(p.s!=null)return p;const V=window.__nsVia;if(V&&V.via&&!p.src){p.via=V.via;if(V.q!=null)p.q0=V.q}
+ const vis=p.via==="vis",jb=vis?0:prepJb(S),vp=!vis&&jb>0&&vpItems(S).length>0,q=(p.q0!=null?p.q0:BAL.pillow.q)+jb;let b=0,topic="",ch="";
+ try{const d=vis&&PEND.vnight?PEND.vnight({q}):PEND.night1({q,vp:vp?1:0});const o=d&&Array.isArray(d.o)?(d.o.find(x=>x&&!x.eaLock)||d.o[0]):null;if(o){b=o.od||0;topic=o.talk||""}ch=d&&d.t||""}catch(e){console.error("night grade",e)}
+ p.vpT=vp&&roll(BAL.rk.vpTake)?1:0;p.s=q+b+BAL.night.mood[S.emp.mood]+R(3)-(p.vpT?2:0);p.topic=topic;p.chT=ch;return p}
+/* an over-rank piece she wears is taken when the night starts (the same roll as before, BAL.rk.vpTake) */
+function nightVp(p){if(!p.vpT||p.vpD)return;p.vpD=1;const n=vpItems(S).map(e=>(IT[e.k]||{}).n).join(", ");if(!n)return;vpSeize(S);apply({danh:BAL.rl.j8.danhGo_2});
+ log(`Hoàng thượng nhíu mày nhìn ${n}: “Phẩm vị gì mà dám dùng thứ này?” Đồ bị thu lại. Danh ${balSg(BAL.rl.j8.danhGo_2)}.`)}
+function nightNote(p){const s=p.src;if(s==="nfsum")return "Thái giám Kính sự phòng chạy tới báo: Hoàng thượng đổi ý, ngự giá sang cung ngươi.";
+ if(s==="ctnsum")return `Thái giám Kính sự phòng tới báo: Hoàng thượng nhớ ngươi đứng đầu ${(S.ctn&&S.ctn.t)||"hội thi"} hôm nay, đêm nay truyền ngươi thị tẩm.`;
+ if(s==="am")return p.amT||"";
+ if(s==="ksp"){let n="";try{n=typeof ldNightName==="function"?ldNightName():""}catch(e){}return `Kính sự phòng báo: ${n?`đêm ${n}`:"tối nay"} Hoàng thượng lật thẻ bài của ngươi.`}return ""}
+/* «Xin ân» (law 2 merge of xin ân cho gia đình + xin tha nô tỳ + xin cho con, OD 30/11 ~13:50Z (B)): the game asks for the REAL person most
+   in need right now (law 6b; the variant most useful to her, OD L2897) — a servant of hers in trouble, a son he neglects, her family when
+   she is short of bạc, else her family. NPC consorts ask the same way for their own house (j75 npcPillow, law 1). */
+function n2Ask(a){const X=BAL.pillow.vua,me=a===S,L=[];
+ if(me)for(const s of (S.staff||[]))if(s&&s.trouble!=null&&wk()-s.trouble<=X.trWk)L.push({k:"sv",w:X.need.sv,s,who:s.name});
+ const sons=me?mySons():(a.kids||[]).filter(k=>k&&k.alive&&k.sex==="m");for(const k of sons)L.push({k:"kid",w:(k.fond||0)<X.fondLow?X.need.kid:X.need.kidOk,c:k,who:k.name});
+ L.push({k:"fam",w:(a.bac||0)<X.poor?X.need.poor:X.need.fam,who:"gia đình"});
+ return L.sort((x,y)=>y.w-x.w||(x.k==="kid"&&y.k==="kid"?(x.c.fond||0)-(y.c.fond||0):0))[0]}
+function n2AskG(n){const J=BAL.eff.j8;return n.k==="sv"?`ngài tha cho ${n.who}: ${n.who} thiện cảm +${BAL.pillow.vua.loy}, Đức ${balSg(BAL.rl.j8.ducGo)}`:n.k==="kid"?`ngài thương ${n.who} ${balSg(J.fondGo)}`:`gia đình được ân: Danh ${balSg(J.danhGo)}, Bạc ${balSg(J.bacGo)}`}
+function n2AskDo(a,n){const J=BAL.eff.j8,fx=(d)=>a===S?apply(d):ap(a,d);
+ if(n.k==="sv"){n.s.trouble=null;if(n.s.cause&&n.s.cause.fault)n.s.cause=null;n.s.loyal=cl((n.s.loyal||0)+BAL.pillow.vua.loy,0,100);fx({duc:BAL.rl.j8.ducGo})}
+ else if(n.k==="kid")n.c.fond=cl((n.c.fond||0)+J.fondGo,0,100);else fx({danh:J.danhGo,bac:J.bacGo})}
+function n2AskO(a,s){return od(BAL.odb.j8.odO1+(a.an||0)/2+s*BAL.pillow.vua.sK)}
 function n2Knows(v){try{if(typeof kitKnownName==="function"&&typeof kitKnown==="function")return kitKnown(v)!==false&&kitKnownName(v)!==false}catch(e){}return knows(v)}
 function n2Known(){return liveRivals(false).filter(v=>v&&v!==S&&n2Knows(v)).sort((a,b)=>a.rel-b.rel)}
-function n2SlX(o){const G=BAL.tw.g.pillow;return `${word(o)} · thành: nàng Sủng -${G.hit}, nàng quý ngươi -${G.rel} · hỏng: ${DG()?`ngài đa nghi, quay ra nghi ngươi: Sủng -${G.dg[0]}, Danh -${G.dg[1]}`:`Sủng -${G.fail}`}`}
-PEND.night2=p=>{const s=p.s,T=n2Known(),v=T[0],sons=mySons(),son=sons[0],o1=od(BAL.odb.j8.odO1+S.an/2+s*4),o3=od(BAL.odb.j8.odO3+S.an/2+s*3),oT=t=>od(pillowO(S,s,t));
- const txt=s>=BAL.nightEnd.warm?"Ngài khẽ cười, kéo ngươi lại gần. Tấm rèm thêu uyên ương buông xuống; ngọn nến đỏ chập chờn rồi lụi, chỉ còn tiếng mưa xuân trên mái ngói.":s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, rồi màn the khép lại.":"Ngài có vẻ xa cách. Đêm trôi qua lặng lẽ sau tấm màn vàng.";
- const go=f=>()=>{nightFx(s);f()};const back={n:"Thôi",fx:{},go:()=>pushFront(mkP("night2",{s,ex:p.ex,nd:p.nd}),"Đêm thị tẩm")};
- const sonGo=k=>go(()=>{if(roll(o3))k.fond=cl(k.fond+BAL.eff.j8.fondGo,0,100);else S.an=cl(S.an-2,0,100)}),sonX=`${word(o3)} · thành: ngài thương con ${balSg(BAL.eff.j8.fondGo)}`;
- if(p.pick==="tw"&&T.length)return{cls:"night",who:pEmp(),rpic:"img/act-thi-tham-noi-xau-h.webp",t:`<p class="past">Gối đầu, nửa đêm. Ngươi muốn nói xấu ai?</p>`,o:T.map(t=>({kgt:t,n:t.name,fx:{},x:n2SlX(oT(t)),go:go(()=>pillowDo(S,t,oT(t)))})).concat([back])};
- if(p.pick==="son"&&sons.length)return{cls:"night",who:pEmp(),rpic:"img/act-dan-con-thinh-an.webp",t:`<p class="past">Gối đầu, nửa đêm. Ngươi muốn xin cho con nào?</p>`,o:sons.map(k=>({kgp:k,n:k.name,fx:{},x:sonX,go:sonGo(k)})).concat([back])};
- const O=[{n:"Xin ân cho gia đình",fx:{},x:`${word(o1)} · thành: Danh ${balSg(BAL.eff.j8.danhGo)}, Bạc ${balSg(BAL.eff.j8.bacGo)} · hỏng: Sủng ${balSg(BAL.eff.j8.sungGo)}`,go:go(()=>apply(roll(o1)?{danh:BAL.eff.j8.danhGo,bac:BAL.eff.j8.bacGo}:{sung:BAL.eff.j8.sungGo}))},
-  {n:"Xin tha cho cung nữ bị phạt",fx:{},x:`Đức ${balSg(BAL.rl.j8.ducGo)}, Ân tình ${balSg(BAL.eff.j8.anGoMaid)}`,go:go(()=>{apply({duc:BAL.rl.j8.ducGo});S.an=cl(S.an+BAL.eff.j8.anGoMaid,0,100)})}];
- if(v)O.push({n:"Thì thầm nói xấu…",fx:{},x:`${n2SlX(oT(v))} · chọn người: ${T.length>1?`${v.name} hay ${T.length-1} người khác ngươi biết`:v.name}`,go:()=>pushFront(mkP("night2",{s,ex:p.ex,nd:p.nd,pick:"tw"}),"Đêm thị tẩm")});
- if(sons.length>1)O.push({n:"Xin cho con…",fx:{},x:`${sonX} · chọn con: ${sons.map(k=>k.name).join(", ")}`,go:()=>pushFront(mkP("night2",{s,ex:p.ex,nd:p.nd,pick:"son"}),"Đêm thị tẩm")});
- else if(son)O.push({n:`Xin cho ${son.name}`,fx:{},x:sonX,go:sonGo(son)});
- O.push({n:"Im lặng, tựa vai ngài",fx:{},x:`Ân tình ${balSg(BAL.eff.j8.anLean)}`,go:go(()=>{S.an=cl(S.an+BAL.eff.j8.anLean,0,100)})});
- return{cls:"night",who:pEmp(),t:`${p.ex?`<p class="past">${p.ex}</p>`:""}<p>${txt}</p><p class="past">Gối đầu, nửa đêm. Ngươi muốn nói gì?</p>`,o:O}};
+function n2SlX(o){const G=BAL.tw.g.pillow;return `${word(o)} · thành: nàng Sủng -${G.hit}, nàng quý ngươi -${G.rel}, có khi ngài sinh nghi nàng: Danh -${G.susp[1]} · hỏng: bị lộ, nàng thù ngươi (quý ngươi -${G.relF}), ${DG()?`ngài đa nghi quay ra nghi ngươi: Sủng -${G.dg[0]}, Danh -${G.dg[1]}`:`ngài chán ghét: Sủng -${G.fail}, Danh -${G.danhF}`}`}
+/* the hidden risk of a night while the pregnancy is not announced (OD ~13:35Z, law 6): động thai (BAL.pillow.hid.mis) or Kính sự phòng /
+   thái y notice → whoever holds the palace's ear (the Hoàng hậu, else her worst foe) holds the «khi quân giấu thai» pieces (jpregroads pgKqFound) */
+function nightHid(p,noSee){const H=BAL.pillow.hid;if(!p||!p.preg||p.fake||!p.hidden)return "";const me=p===S;
+ if(roll(H.mis)){const pre=me&&typeof pregLostPre==="function"?pregLostPre(p):"";p.preg=0;p.hidden=false;p.misN=(p.misN||0)+1;if(me)apply({suc:-BAL.pgRisk.misSuc});else ap(p,{suc:-BAL.pgRisk.misSuc});
+  const t=me?`${pre}<span class="r">Đêm thị tẩm làm động thai, ngươi sảy mất đứa bé.</span> Sức -${BAL.pgRisk.misSuc}.`:`${p.name} thị tẩm lúc còn giấu thai, động thai sảy mất đứa bé.`;if(me||eyes(S)>=2)log(t);return t}
+ if(noSee||(me&&S.pregUnk)||!roll(H.see)||typeof pgKqFound!=="function")return "";
+ const q=typeof queenP==="function"?queenP():null;let f=q&&q!==p?q:null;
+ if(!f)f=(me?liveRivals(true):[S].concat(liveRivals(true))).filter(x=>x&&x!==p&&(x===S?!S.dead:x.alive&&!x.out)).sort((a,b)=>rel(a,p)-rel(b,p))[0]||null;
+ return f?pgKqFound(p,f,"nghe Kính sự phòng kể đêm thị tẩm, thái y bắt mạch thấy có thai"):""}
+PEND.ksp=p=>PEND.night2(Object.assign(p||{},{src:(p&&p.src)||"ksp"}));
+PEND.night2=p=>{nightPP(p);const s=p.s,T=n2Known(),v=T[0],X=BAL.pillow,oT=t=>od(pillowO(S,s,t));
+ const st=()=>{if(p.src&&!p.go1){const f=NSTART[p.src]||nsDirect;if(!f())return false;p.go1=1}nightVp(p);return true};
+ const go=f=>()=>{if(!st())return;if(p.src!=="am")nightFx(s);f()};/* a maid's night (jagmaid amMeNight) is not a consort night */const back={n:"Thôi",fx:{},go:()=>pushFront(mkP("night2",Object.assign({},p,{pick:null})),"Đêm thị tẩm")};
+ const twGo=t=>go(()=>pillowDo(S,t,oT(t)));/* its named result line: jverdict (one sentence in her Sổ ghi) */
+ if(p.pick==="tw"&&T.length)return{cls:"night",who:pEmp(),rpic:"img/act-thi-tham-noi-xau-h.webp",t:`<p class="past">Gối đầu, nửa đêm. Ngươi muốn nói xấu ai?</p>`,o:T.map(t=>({kgt:t,n:t.name,fx:{},x:n2SlX(oT(t)),go:twGo(t)})).concat([back])};
+ const txt=s>=BAL.nightEnd.warm?"Ngài khẽ cười, kéo ngươi lại gần; ngọn nến đỏ chập chờn rồi lụi.":s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, rồi màn the khép lại.":"Ngài có vẻ xa cách. Đêm trôi qua lặng lẽ sau tấm màn vàng.";
+ const nt=nightNote(p),hidP=p.src!=="am"&&S.preg&&S.hidden&&!S.fake&&!S.pregUnk;
+ const O=[{n:"Tựa vai lắng nghe · nhẹ",fx:{},tier:"nhẹ",x:`thành: Sủng +${X.nhe.sung}, Ân tình +${X.nhe.an} · kèm: ngài kể chuyện lòng, ngươi biết thêm một điều ngài thích: ${chanceW(X.nhe.disc)}`,
+   go:go(()=>{apply({sung:X.nhe.sung});S.an=cl(S.an+X.nhe.an,0,100);const k=roll(X.nhe.disc)&&discover();log(`Tựa vai lắng nghe: ngài nhớ tới ngươi, Sủng +${X.nhe.sung}, Ân tình +${X.nhe.an}${k?"; ngài kể chuyện lòng":""}.`)})}];
+ if(hidP){const A=BAL.tw.g.ann,a=pregAnnRoad(0,1);O.push({n:"Báo tin có thai · vừa",fx:{},tier:"vừa",x:`thành: Sủng +${A[0]}, Thái hậu +${A[1]}, từ nay thôi thị tẩm tới khi sinh · ${a.x}`,
+   go:()=>{if(!st())return;nightHid(S,1);if(!S.preg){nightFx(s);return}a.go();apply(a.fx);nightFx(s);log(`Gối đầu, ngươi báo tin có thai: Sủng +${A[0]}, Thái hậu +${A[1]}; từ nay thôi thị tẩm.`)}})}
+ else{const n=n2Ask(S),o=n2AskO(S,s);O.push({n:"Xin ân · vừa",fx:{},tier:"vừa",x:`${word(o)} · xin cho: ${n.who} · thành: ${n2AskG(n)} · hỏng: ngài mệt, Sủng ${balSg(BAL.eff.j8.sungGo)}`,
+   go:go(()=>{const m=n2Ask(S);if(roll(n2AskO(S,s))){n2AskDo(S,m);log(`Xin ân cho ${m.who}: ${n2AskG(m)}.`)}else{apply({sung:BAL.eff.j8.sungGo});log(`<span class="r">Xin ân cho ${m.who}: ngài mệt, phẩy tay. Sủng ${balSg(BAL.eff.j8.sungGo)}.</span>`)}})})}
+ if(v)O.push({n:"Thì thầm bên gối · nặng",fx:{},tier:"nặng",x:`${n2SlX(oT(v))} · chọn người: ${T.length>1?`${v.name} hay ${T.length-1} người khác ngươi biết`:v.name}`,go:()=>pushFront(mkP("night2",Object.assign({},p,{pick:"tw"})),"Đêm thị tẩm")});
+ const ch=p.chT?String(p.chT).replace(/<p[^>]*>/g,"").replace(/<\/p>/g," ").trim():"";
+ const hidW=S.preg&&S.hidden&&!S.fake&&!S.pregUnk&&p.src!=="am"?`<p class="past">Ngươi đang giấu thai: đêm nay có thể động thai (${chanceW(X.hid.mis)}); Kính sự phòng, thái y có thể biết (${chanceW(X.hid.see)}) thì mắc tội khi quân giấu thai.</p>`:"";
+ return{cls:"night",who:pEmp(),t:`${nt?`<p>${nt}</p>`:""}${hidW}${ch?`<p class="past">${ch}</p>`:""}<p>${txt}</p><p class="past">Gối đầu, nửa đêm. Ngươi muốn nói gì?</p>`,o:O}};
+window.NSTART=NSTART;window.nsDirect=nsDirect;window.pregShown=pregShown;window.nightHid=nightHid;window.n2Ask=n2Ask;window.n2AskDo=n2AskDo;window.n2AskO=n2AskO;
 PEND.giu=()=>{const o1=od(BAL.odb.j8.odO1_2+S.tamco/3),o2=od(BAL.odb.j8.odO2+S.an/2);return{who:pTH(),t:"<p>Sáng sớm, tổng quản Kính sự phòng quỳ ngoài điện hỏi theo lệ: “Giữ hay không giữ?”</p><p>Lời Thái hậu truyền xuống: phẩm vị thấp, không được giữ long thai.</p>",o:[
  {n:"Cúi đầu tuân lệnh",fx:{th:5},x:"lần này không thể có thai"},
  {n:"Đút bạc xin giữ",fx:{bac:-40},x:`${word(o1)} · thành: được giữ long thai (nếu có) · hỏng: Thái hậu ${balSg(BAL.eff.j8.thGo)}`,go:()=>{if(roll(o1))night(S);else apply({th:BAL.eff.j8.thGo})}},
@@ -723,5 +769,5 @@ function flip(){S.tonight=null;if(S.dead)return;
  const C=consorts().filter(p=>nightCh(p)>0);if(!C.length)return;if(E)t=empPick(C);else{const w=C.map(p=>nightCh(p));let r=Math.random()*w.reduce((a,b)=>a+b),i=0;while(r>w[i]&&i<w.length-1){r-=w[i];i++}t=C[i]}}
  if(t===S)S.tonight="me";else S.tonight=t;
  /* NPC night stealing: agent choice by self-interest, personality, mood and relation (jsteal.js, owner 16/11 14:10Z/14:45Z, OD:L1386); the old hostility ≥ 50 + flat roll is gone */
- if(t===S)pushDil(mkP("ksp"),"Kính sự phòng báo tin")}
+ if(t===S)pushDil(mkP("ksp"),"Đêm thị tẩm")}
 function resolveTonight(){const t=S.tonight;S.tonight=null;if(!t||t==="me"||!t.alive||t.out)return"";return rivalNight(t)}

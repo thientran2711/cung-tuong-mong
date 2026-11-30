@@ -52,8 +52,8 @@ const ro0=runOpt;runOpt=function(a){if(a&&a.__steal){const x=a.x;a.x="";try{retu
 /* --- her night: once per night; the visit is taken when it starts --- */
 const ns0=nightScene;nightScene=function(){const n=ntTaken();if(n){log(`${ntReason(S)}.`);if(n.who!=="me"&&S.tonight==="me")S.tonight=null;return}ntTake(S);S.tonight="me";try{window.__nsnap=rsnap()}catch(e){window.__nsnap=null}return ns0.apply(this,arguments)};
 /* the tablet card and the late visit close their 'night' option with the reason when the night is gone */
-function lockFirst(id,re){const p0=PEND[id];if(!p0)return;PEND[id]=function(){const d=p0.apply(this,arguments);try{if(d&&d.o){const o=d.o.find(o=>re.test(o.n||""));if(o)o.lk=()=>ntReason(S)}}catch(e){}return d}}
-lockFirst("ksp",/^Tắm gội chờ giá/);lockFirst("empnight",/^Thắp đèn hầu rượu/);
+function lockFirst(id,re,all){const p0=PEND[id];if(!p0)return;PEND[id]=function(){const d=p0.apply(this,arguments);try{if(d&&d.o){for(const o of (all?d.o.filter(o=>re.test(o.n||"")):[d.o.find(o=>re.test(o.n||""))]))if(o)o.lk=()=>ntReason(S)}}catch(e){}return d}}
+lockFirst("ksp",/./,1);/* E2-NIGHT-FLOW: the ksp card IS the night (three pillow acts): every act closes with the reason when the night is gone */lockFirst("empnight",/^Thắp đèn hầu rượu/);
 const sm0=showModal;showModal=function(){const r=sm0.apply(this,arguments);try{const m=Q[0];const M=$("modal");if(m&&m.opts&&M&&!M.hidden)m.opts.forEach((o,i)=>{if(typeof o.lk!=="function")return;const w=o.lk();const b=M.querySelector(`.opt[data-m="${i}"]`);if(!b)return;if(w){b.disabled=true;const s=b.querySelector("small");if(s)s.innerHTML=`<span class="ef r">${w}</span>`;else if(!b.querySelector(".kwhy"))b.insertAdjacentHTML("beforeend",`<span class="kwhy">${w}</span>`);/* KK28: the kit card (j63 .ka) has no <small>, so the lock reason was never shown and a tap on the locked card did nothing; the reason is now a kit «why» row + data-why for the lock pop (jfx kfLocked) */b.dataset.why=w;b.title=w}})}catch(e){}return r};
 const cm0=chooseM;chooseM=function(i){try{const m=Q[0];const o=m&&m.opts&&m.opts[i];if(o&&typeof o.lk==="function"&&o.lk())return}catch(e){}
  window.__ntDone=0;const r=cm0.apply(this,arguments);
@@ -140,22 +140,9 @@ const rh0=renderHud2;renderHud2=function(){const r=rh0.apply(this,arguments);try
  else if(b&&S.preg){const cc=el.querySelector('.hc[data-hx="con"]');if(cc)cc.remove()}}catch(e){}return r};
 /* PREG-DUE: her own chip (j15 meCard) is hidden until found there (S.pregUnk); no rewrite here any more */
 
-/* --- prep: every option a real effect and a real cost; numbers it shows are the numbers it uses --- */
-const UA="mỗi +1: Ân tình +1 · mỗi +2: Sủng +1 · dễ được ban thưởng hơn";
-PEND.prep=()=>{const vp=vpItems(S).length>0,b=bestArt(),jb=prepJb(S)/* one formula (jbal prepJb, BAL.tier.prep.jb), the same for every NPC night */;
- const oP=od(BAL.odb.j75.odOP+S.tai/2+(b.l||0)*8),TP=BAL.tier.prep;
- /* E-TIER-B13 batch 3b (C45, law 2): three tiers NHẸ · VỪA · NẶNG (bạc and «được ưa» rise together, BAL.tier.prep) + «Tập trước <art>» = the Sức road
-    of VỪA (law 2 last clause): it costs Sức instead of bạc and sits on the VỪA rung — thành = the VỪA result, hỏng = the NHẸ result (RV3B fix 1:
-    before, thành gave +(1+art level) and out-gave NẶNG for Sức 5). Jewellery is what she already wears (law 6c): its +jb is added on EVERY tier,
-    shown as its own piece, and an over-rank piece is at risk on every tier (she wears it). */
- const jw=jb?` · trang sức đang đeo: được ưa +${jb}${vp?` · kèm: vượt phẩm, Hoàng thượng có thể thu đồ, Danh ${balSg(BAL.rl.j8.danhGo_2)}`:""}`:"";
- const nx1=(q,ln)=>()=>{const t=q+jb;if(ln||jb)log(`${ln||"Để mộc"}: đêm nay được ưa +${t-1}${jb?` (trang sức +${jb})`:""}.`);pushFront(mkP("night1",{q:t,vp:vp&&jb?1:0}),"Đêm thị tẩm")};
- return{who:pMe(),t:`<p>Kính sự phòng đã báo tin. Còn hai canh giờ trước khi kiệu đến. Chỉ kịp chuẩn bị một việc.</p><p class="past">Được ưa đêm nay: ${UA}.${jb?` Trang sức ngươi đang đeo thêm được ưa +${jb} ở mọi cách.`:""}</p>`,o:[
- {n:"Để mộc, nghỉ ngơi",fx:{suc:BAL.eff.j75.sucFx},x:`giữ sức: Sức ${balSg(BAL.eff.j75.sucFx)}${jb?"":" · không thêm được ưa"}${jw}`,go:nx1(TP.q[0],"")},
- {n:"Điểm trang lộng lẫy",fx:{bac:-TP.bac[1]},x:`son phấn: được ưa +${TP.q[1]-1+jb}${jw}`,go:nx1(TP.q[1],"Điểm trang")},
- {n:`Tập trước ${b.n}`,fx:{suc:-TP.suc},x:`${word(oP)} · thành: được ưa +${TP.q[1]-1+jb} · hỏng: được ưa +${TP.q[0]-1+jb}${jw}`,go:()=>{const ok=roll(oP);const q=ok?TP.q[1]:TP.q[0];log(`Tập trước ${b.n}: <span class="${ok?"g":"r"}">${ok?"thành":"hỏng"}</span>, đêm nay được ưa +${q-1+jb}${jb?` (trang sức +${jb})`:""}.`);pushFront(mkP("night1",{q:q+jb,vp:vp&&jb?1:0}),"Đêm thị tẩm")}},
- {n:"Tắm cánh hoa, xông hương",fx:{bac:-TP.bac[2]},x:`đêm nay được ưa +${TP.q[2]-1+jb}${jw}`,go:nx1(TP.q[2],"Tắm cánh hoa, xông hương")}]}};
-
+/* --- prep: REMOVED (owner OD 30/11 ~13:50Z (A): no dress-up / jewellery step; the grade is j8 nightPP). An old save holding a «Chuẩn bị
+   thị tẩm» card (its night already started at nightScene) opens the night screen itself. --- */
+PEND.prep=()=>PEND.night2({});
 })();
 
 /* ===== 6. FAIR NIGHTS (owner 11/14): in-world causes only, the same rules for every consort, her included =====
@@ -179,32 +166,27 @@ const FAIRN=window.FAIRN={eff:1,fav:4,sat:.2,satMin:.35,satO:8};
 const MOODW=["vui","bình thường","phiền muộn","giận dữ"];
 function talkOpts(p){const E=S.emp;return [has("trongtai")?3:(p.tai||0)>=60?1:0,has("chamchinh")?3:-1,has("datinh")||has("mesac")?3:has("lanhlung")?-1:0,E.mood>=2?2:1]}
 /* (a) an NPC's night: same formula as hers (PEND.prep q, PEND.night1 talk + mood + R(3), nightFx gains and reward) */
-/* law 1 «Tiến cử hầu thay» (two-way with her own PEND.ksp option, OD:L33 / L1534): she chooses it on the summons BEFORE the night, and only on
-   a night the tablet (or the custom mùng 1 / rằm) gave her — never on a night she took (Tranh sủng / Chặn ngự giá) nor on his visit, where
-   her cards offer no «Tiến cử». An NPC decides at the same point (amSendQ / npcWhy, her own need) and then has NO night of her own: no prep
-   spend, no Sủng / Ân, no jealousy rise, no conception roll, no pillow talk, no bestow, the tablet bribe kept (her nightFx is what spends it);
-   the maid's night is the one sendMaid (jagmaid: amNightGain, amRise → night() / amFav, BAL.ag.maid), the same call as her «Tiến cử». */
+/* htCan: may v send her maid in her place tonight (kept for jagmaid amSendQ readers). E2-NIGHT-FLOW (OD 30/11 ~13:50Z (A), law 1): the summons has
+   no «Tiến cử hầu thay» for her any more, so rivalNight no longer lets an NPC do it either. */
 function htCan(v){try{if(!v||v===S||v.coop)return false;const w=wk(),d=S.nightWhy,x=S.visNpc;/* S.ntk is NOT a steal mark: resolveTonight (below) writes it for every holder */
   if(d&&d.wk===w&&d.cause==="stolen"&&d.pick===v.id)return false;if(x&&x.w===w&&x.id===v.id)return false;
   if(!v.maid||(typeof ptMaidOut==="function"&&ptMaidOut(v)))return false;/* no maid at hand (jptime: busy elsewhere) → nobody to send: her night plays */return true}catch(e){return false}}
 window.htCan=htCan;
 rivalNight=function(v){
- if(htCan(v)&&(typeof amOn==="function"&&amOn()?amSendQ(v):npcWhy("sendMaid",{v})))return `Đêm qua thẻ bài của ${v.name} được lật. `+sendMaid(v);/* AG3: her own choice (jagmaid), before the night */
+ /* E2-NIGHT-FLOW (law 1, OD 30/11 ~13:50Z (A)): her «Tiến cử hầu thay» is gone from the summons, so no NPC sends her maid on her own night either */
  v.nights++;v.nightLog.push(wk());
- let q;{/* her PEND.prep ladder, rung by rung (law 1, RV3B fix 2): NẶNG bạc → VỪA bạc → the VỪA Sức road (her best art, her odds; thành = VỪA, hỏng = NHẸ)
-     → NHẸ rest (Sức gain, as her «Để mộc»). The jewellery she really wears adds the same +jb (prepJb, law 6c). */
-  const TP=BAL.tier.prep,w=v.bac>=TP.bac[1]&&npcWhy("nightPrep",{v});q=TP.q[0];
-  if(w&&v.bac>=TP.bac[2]){ap(v,{bac:-TP.bac[2]});q=TP.q[2]}else if(w){ap(v,{bac:-TP.bac[1]});q=TP.q[1]}
-  else if((v.suc||0)>=TP.sucMin){ap(v,{suc:-TP.suc});const b=nightArt(v);q=roll(odA(v,BAL.odb.j75.odOP+(v.tai||0)/2+artOE(v,b.k)))?TP.q[1]:TP.q[0]}
-  else ap(v,{suc:BAL.eff.j75.sucFx});
-  q+=prepJb(v)}
+ const q=BAL.pillow.q+prepJb(v);/* E2-NIGHT-FLOW (law 1): no prep step for her, none for an NPC — the bath every summoned woman gets + the jewellery she wears (j8 nightPP) */
  const O=talkOpts(v);const fit=roll(BAL.odb.j75.rbFit+(v.tamco||0)/2)?Math.max(...O):pick(O);const mood=BAL.night.mood[S.emp.mood];
  const sc=q+fit+mood+R(3);const NG=nightGain(sc),g=NG.sung,an=NG.an;ap(v,{sung:g,an});pgUp(v,BAL.mood2.ghen.pgNight,`${v.name} được thị tẩm`);v.tablet=0;v.lastNightS=sc;
  const grade=sc>=BAL.nightEnd.warm?"đêm vui":sc>=BAL.nightEnd.normal?"đêm êm":"đêm nhạt";
  let r=`Đêm qua thẻ bài của ${v.name} được lật${eyes(S)>=2?` (tai mắt nói: ${grade})`:""}. `;
  if(giuBlocked(v)){if(v.bac>=BAL.bacFee.giu&&roll(odA(v,45+v.tamco/3))){ap(v,{bac:-BAL.bacFee.giu});night(v)}}else night(v);
- {let x=null;if(typeof pillowNpc==="function"&&agOn())x=pillowNpc(v,sc);/* AG2: her own choice by her spite need (two-way row 24, one deed BAL.tw.g.pillow) */
-  else if(v.rel<=netTh(v,"ky")&&npcWhy("pillowTalk",{v})){const o=odA(v,30+v.an/2);if(roll(o)){const b=S.sung;apply({sung:-4});x={t:S,ok:1,b}}else if(DG()){ap(v,{sung:-6})}}
+ if(typeof nightHid==="function")nightHid(v);/* E2-NIGHT-FLOW (OD ~13:35Z, law 1): a hidden pregnancy's night risk, the same as hers */
+ {let x=null;if(typeof pillowNpc==="function"&&agOn())x=pillowNpc(v,sc);/* NẶNG «Thì thầm bên gối»: AG2 her own choice by her spite need (two-way row 24, one deed BAL.tw.g.pillow) */
+  else if(v.rel<=netTh(v,"ky")&&npcWhy("pillowTalk",{v})){x=Object.assign({t:S},pillowDo(v,S,odA(v,pillowO(v,sc,S))))}/* E2-NIGHT-FLOW: the same deed + odds as hers (was a typed −4 / −6) */
+  /* E2-NIGHT-FLOW (law 1, OD 30/11 ~13:50Z (B)): no slander tonight → VỪA «Xin ân» for the one in her house most in need (j8 n2Ask), else NHẸ «Tựa vai lắng nghe» */
+  if(!x&&typeof n2Ask==="function"){const P=BAL.pillow,n=n2Ask(v);
+   if(n&&n.w>=P.vua.need.poor){if(roll(odA(v,BAL.odb.j8.odO1+(v.an||0)/2+sc*P.vua.sK)))n2AskDo(v,n);else ap(v,{sung:BAL.eff.j8.sungGo})}else ap(v,{sung:P.nhe.sung,an:P.nhe.an})}
   if(x&&x.t===S&&x.ok&&eyes(S)>=2)r+=`Tai mắt nghe được: gối đầu, ${v.name} nói xấu ngươi.${x.b!==S.sung?` Sủng của ta ${x.b} → ${S.sung}.`:""} `}
  if(empGive(v,BAL.odb.j75.rbTop+sc*4,"night"))bestow(v,"night");return r};
 /* (b) the quiet favour is a world act with a cost */
@@ -272,7 +254,7 @@ const fl0=flip;flip=function(){let rows=null;try{rows=whyRows()}catch(e){}const 
  try{if(S&&!S.dead){const q=queenP();const LD=typeof ldOn==="function"&&ldOn();/* 10-night ledger: the custom is BY DAY there (BAL.nt.customDays), never this tuần roll */const CU=BAL.ag.emp.custom,tq=LD?0:S.tuan===0?CU[0]:S.tuan===1?CU[1]:0;const cur=tonightOf();
   if(S.tonight&&q&&tq&&!ntTaken()&&cur!==q&&nightCh(q)>0&&(typeof empOn==="function"&&empOn()?empCustom(q,cur,tq):roll(tq))){const lost=cur;
    if(lost===S){for(let i=Q.length-1;i>=0;i--)if(Q[i].pid==="ksp")Q.splice(i,1);Q.push({t:"Kính sự phòng",who:pEunCourt?pEunCourt("ksp"):undefined,h:`<p>Thẻ bài của ngươi đã được lật, nhưng hôm nay là ${S.tuan===0?"mùng một":"rằm"}: theo lệ, Hoàng thượng nghỉ ở cung Hoàng hậu.</p>`})}
-   S.tonight=q===S?"me":q;if(q===S)pushDil(mkP("ksp"),"Kính sự phòng báo tin");cause="custom"}
+   S.tonight=q===S?"me":q;if(q===S)pushDil(mkP("ksp"),"Đêm thị tẩm");cause="custom"}
   else if(S.tonight&&ntTaken()&&ntTaken().who!=="me")cause="stolen";
   /* review/night-tray (owner 29/11): with the 10-night ledger the tray = the PLAYED night. whyRows() above ran before the roll, when jcycle
      (cyLdDay null) still reads a woman in her cycle tuần as off the WHOLE tuần, so her card left the tray while the Emperor turned it for a
