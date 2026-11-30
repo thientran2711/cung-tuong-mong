@@ -194,8 +194,8 @@ PEND.h54show=pp=>{const P=h54Perf().filter(([,p])=>p===S).map(([k])=>k);if(!P.le
  return{who:pEmp(),t:`${title}: Hoàng thượng cho các công chúa dâng nghệ trước yến (${f==="sac"?"múa, đàn":"đàn, thơ, họa"}).<div class="h54list">${rows}</div><p class="past">Bậc tài nghệ của từng công chúa (cả cung đều thấy). Kết quả: bậc nghệ, tuổi, chữ nghĩa và may rủi${has("trongtai")?"; Hoàng thượng trọng tài: đàn, thơ, họa nặng hơn":""}${has("mesac")?"; Hoàng thượng mê sắc: múa nặng hơn":""}.</p>`,o:O}};
 (function(){const f0=festival;festival=function(title,kk){let r=f0.apply(this,arguments)||"";try{if(!S||S.dead)return r;
   /* married daughters come back for the feast */
-  const V=[];h54Daus().forEach(([k,p])=>{if(k.hW&&k.hW.kind!=="hoa"&&h54Live(p)){k.hM=cl(k.hM+2,0,100);if((k.hW.joy||50)>=40){ap(p,{sung:1});if(p===S)V.push(h54Name(k))}}});
-  if(V.length)r+=`<span class="g">${V.join(", ")} về cung dự yến, nói đỡ cho ngươi trước Hoàng thượng.</span> Sủng +${V.length}. `;
+  const V=[],sb0=+S.sung||0;h54Daus().forEach(([k,p])=>{if(k.hW&&k.hW.kind!=="hoa"&&h54Live(p)){k.hM=cl(k.hM+2,0,100);if((k.hW.joy||50)>=40){ap(p,{sung:1});if(p===S)V.push(h54Name(k))}}});
+  if(V.length)r+=`<span class="g">${V.join(", ")} về cung dự yến, nói đỡ cho ngươi trước Hoàng thượng.</span>${(+S.sung||0)>sb0?` ${sgFix(Math.round((+S.sung||0)-sb0))}`:""}. `;/* SUNG-MARK: the Sủng that really landed (stat pace), not the raw count */
   if(h54Perf().some(([,p])=>p===S))pushDil(mkP("h54show",{f:kk,t:title}),"Công chúa dâng nghệ");else r+=h54Run(kk,title,null)}catch(e){console.error(e)}return r}})();
 /* ---- her acts on the kid card ---- */
 function h54Btns(k){const B=[],t2=whyTime(2),t1=whyTime(1);if(!k.alive)return B;h54Init(k);
