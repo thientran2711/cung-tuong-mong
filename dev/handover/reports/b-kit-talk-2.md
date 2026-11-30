@@ -35,3 +35,6 @@ KIT CHECK: reuses §95.6 kitTalk.open (two boxes), §95 kitTypeLine / kitScene.l
 
 ## HANDOVER (if this seat rolls before the restack)
 Open: the restack above. Worktrees /home/user/wt/ktalk2 (kit-talk-log), /home/user/wt/ktapi (kit-talk-api), /home/user/wt/ktho (handover); helper /home/user/wt/ktalk2-out/hopush.sh. Conflicts expected only in built files (index.html / sw.js: take either, rebuild) + CHANGE.txt (union) + jkstage/jkhand vs r6 (keep both sides: r6 rules + this branch's evTalk lines in kitKind / kitHandNameFit / kstgTalkWants and the stage-talk .kt3 rule). Re-run kit-stage.js + kit-talk-api.js + one-core after.
+
+## UPDATE (30/11 ~18:10Z) — B-RV-5 §2b kit-face-r3 C4
+- review/kit-talk-log b43a0c35 + review/kit-talk-api 49f8efd9: a figure tag hides only while ITS box names the person (data-ktalk-l/-r; name once, never none); a new card on the same stage frame never reuses the old card's kitTalk (stale lines/names bug); speaker label resolves maids/eunuchs; kit-face-r3 C4 reads the box label. C4: talk-log 0/0; talk-api iPad 0, Fold 0 in 2 of 3 runs (1 run = figure tag timing). Keeper OK requested; restack after r6 + flip still open.
