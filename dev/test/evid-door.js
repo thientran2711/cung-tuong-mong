@@ -86,7 +86,7 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
    reset();{const d=PEND.vuoan({a:key(w),why:"bị vu dùng bùa ngải"});const n=d?d.o.map(o=>T(o.n)):[];ok(n.join("|")==="Minh oan"&&/cách:/.test(d.o[0].hint||"")&&/tốn:/.test(d.o[0].j67||""),`#1 PEND.vuoan = ONE button [${n.join(" | ")}] «${d&&T(d.o[0].hint).slice(0,90)}»`)}
    reset();{let d=null;try{d=PEND.wdframe({a:key(w),k:"tramphuong"})}catch(e){}const n=d?d.o.map(o=>T(o.n)):[];ok(n.join("|")==="Minh oan",`#1 PEND.wdframe = ONE button [${n.join(" | ")}]`)}
    reset();{const i2=rivals.indexOf(v);const c=PEND.door({r:i2,k:"P16"});const X=c?c.o.filter(o=>T(o.n)!=="Thôi").map(o=>String(o.x||"")):[];
-    ok(X.length===3&&X.every(x=>/class="g"[^>]*>\d+ chứng cứ tội/.test(x)||/thành: <span class="g">/.test(x)),`#3 Vu oan rows mark the pieces as the gain (${X.map(x=>T(x).replace(/^.*thành:/,"thành:").slice(0,48)).join(" | ")})`);
+    ok(X.length===3&&X.every(x=>/thành: <span class="g">nắm thêm \d+ chứng cứ về nàng \(mức (nhẹ|vừa|nặng)\)/.test(x)&&!/<span class="g">[^<]*·[^<]*<\/span>/.test(x)),/* E2-EVID-DOOR-4: the words the kit face keeps, no « · » inside a gain span; the RENDERED card: evid-card-scan.js */`#3 Vu oan rows mark the pieces as the gain (${X.map(x=>T(x).replace(/^.*thành:/,"thành:").slice(0,48)).join(" | ")})`);
     ok(/class="g"/.test(AOUT.vonhe[0])&&/class="g"/.test(AOUT.minhoan[0]),`#3 AOUT vo* / minhoan Thành marked as gain`)}
    /* RV-E2-18 #3 (VANPHONG person word): the whole vo* / Minh oan text family read with HER as the target says «ngươi», never «nàng»; with her as the
       doer it opens «Ngươi»; every tier × every real way (cài / thư / mua), the exposed / failed lines and both Minh oan lines */

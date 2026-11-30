@@ -37,7 +37,7 @@ function evL2(M,v){const R=[];for(const g of ["mua","ban","doi"]){const m=evPick
 function evGd(M,v,title){const R=evL2(M,v);if(!R.length)return null;const on=R.filter(r=>!r.off);
  let g="";try{g=typeof doorGain==="function"?doorGain(R.filter(r=>!r.off).map(r=>r.x)):""}catch(e){}
  const K=on.map(r=>{const m=/(\d+)\s*khắc/.exec(String(r.x||""));return m?+m[1]:null}).filter(n=>n!=null);const lo=K.length?Math.min(...K):null,hi=K.length?Math.max(...K):null;
- const x=[lo!=null?`tốn: ${lo===hi?lo:`${lo}–${hi}`} khắc`:"",g||`thành: ${R.map(r=>r.n).join(" · ")} chứng cứ`].filter(Boolean).join(" · ");
+ const x=[lo!=null?`tốn: ${lo===hi?lo:`${lo}–${hi}`} khắc`:"",g||`thành: ${R.map(r=>r.n.toLowerCase()).join(" / ")} chứng cứ`/* one piece (« · » split it and the kit cut it to two) */].filter(Boolean).join(" · ");
  const row={n:`${EV.N.gd} · nhẹ`,x,go:()=>{DOOR.card(`${EV.N.gd} chứng cứ`,`${title||P11.h} ${R.map(r=>r.n).join(" · ")}`,R)}};
  if(!on.length)row.off={why:(R[0].off&&R[0].off.why)||"chưa làm được"};return row}
 EV.l1=function(M,v,title){const out=[];const gd=evGd(M,v,title);if(gd)out.push(gd);
@@ -129,7 +129,7 @@ A("minhoan","Minh oan",{c:{},ok:(a,t)=>a===S?(S.voL||[]).length>0||evG(t,S)>0:(a
 window.voMinh=voMinh;window.voDo=voDo;window.voHit=voHit;window.voTierFor=voTierFor;
 /* law 3 (RV-E2-11 #3): the card's Thành / Hỏng rows (AOUT, the act line every card reads); the pieces + bought witnesses she gains ARE the gain → marked as gain
    (the j15 / ACT-MOVE-6 «<span class="g">» convention), never «Thành: Không được gì thêm» with the pieces pushed under Kèm (same fix as AOUT.accuse, RV-221 #4) */
-try{for(let i=0;i<3;i++)AOUT[VB().k[i]]=[`<span class="g">${VB().n[i]} chứng cứ tội ${VB().T[i]} về nàng${VB().wit[i]?` · ${VB().wit[i]} nhân chứng mua được`:""}</span>`,"lộ: ngươi mang tội vu oan giá họa (tội vừa), nàng nắm chứng cứ về ngươi"];
+try{for(let i=0;i<3;i++)AOUT[VB().k[i]]=[`<span class="g">nắm thêm ${VB().n[i]} chứng cứ về nàng (mức ${VB().T[i]})${VB().wit[i]?` và ${VB().wit[i]} nhân chứng mua được`:""}</span>`/* E2-EVID-DOOR-4 (RV-E2-23 #1, law 3): the kit face reads «nắm (thêm) N chứng cứ về nàng» in its own words (jk2b kitHintPhrase «sw»); «tội» in the clause made the kit colour it a LOSS and drop it (THÀNH «chẳng được gì»); ONE piece, no « · » inside the gain span (jaudit tin() splices at the first «·») */,"lộ: ngươi mang tội vu oan giá họa (tội vừa), nàng nắm chứng cứ về ngươi"];
  AOUT.minhoan=[`<span class="g">chứng cứ vu oan bị hủy, kẻ vu oan mang tội vu oan giá họa (tội vừa)</span>`,"chưa tìm ra (chứng cứ thật thì không minh oan được)"]}catch(e){}
 /* the ONE door row «Vu oan» (TIER: Nhẹ · Vừa · Nặng); the old multi-step framing roads hide behind it (law 2: no chain); kframe (con nàng) stays in «Hại hoàng tự» */
 try{if(DOOR.add&&!DOOR.byK("P16")){DOOR.add({k:"P16",n:"Vu oan",cat:"hai-nguoi",kinds:["rival","hh","card"],rep:"Vu oan",h:"Chọn mức vu oan nàng.",re:/^$/,acts:{a:VB().k.slice()},
