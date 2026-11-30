@@ -1,0 +1,350 @@
+file:line	kind	title	LẶP/CHUYỆN	sentences	first text
+j10.js:53	Q.push	Nội vụ phủ điều người	LẶP	2	Nội vụ phủ định lại số kẻ hầu theo phẩm vị của ngươi. … được điều sang hầu nơi khác.
+j10.js:54	Q.push	Nội vụ phủ điều người	LẶP	3	Nội vụ phủ định lại số kẻ hầu theo phẩm vị: … phải sang hầu nơi khác. … quỳ lạy: “Nô tỳ đi rồi, xin chủ tử giữ gìn.”
+j10.js:134	PEND.plantsv		LẶP?	1	Cài người hầu của ngươi vào cung ai?
+j13.js:88	Q.push	Gieo quẻ đầu tuần	LẶP	0	
+j19.js:107	Q.push	Bổng lộc	LẶP	0	…
+j19.js:107	Q.push	Ân thưởng	LẶP	0	…
+j21.js:26	Q.push	Thái giám Kính sự phòng kể	LẶP	0	
+j24.js:11	Q.push	Thang nguy hiểm	LẶP?	0	
+j25.js:30	PEND.giftpick		LẶP?	0	
+j27.js:54	Q.push	Tuyển tú	LẶP	2	Mùa xuân năm thứ …, cung tuyển tú nữ. … người vào cung: ${kitRows(L.map(v=>[`……
+j29.js:53	Q.push	Nội vụ phủ	LẶP?	1	Tháng này Nội vụ phủ không còn ${K.length===1?hireKindN(K[0]):"người hầu
+j3.js:168	PEND.vase		LẶP?	0	
+j3.js:170	PEND.coldletter		LẶP?	0	
+j3.js:172	PEND.embezzle		LẶP?	0	
+j3.js:174	PEND.tuyen		LẶP?	0	
+j3.js:176	PEND.thbenh		LẶP?	0	
+j3.js:178	PEND.loveletter		LẶP?	0	
+j3.js:209	Q.push	Mẫu nghi thiên hạ	LẶP	4	Sau … năm trong cung, … nhận kim sách kim ấn, lên ngôi Hoàng hậu. Con đường còn lại: đưa một hoàng tử lên ngôi, thành Hoàng thái hậu.
+j34.js:11	Q.push	Tranh ghế	LẶP?	1	… Ba vòng: Tài nghệ trước Hoàng thượng, Đức hạnh trước Thái hậu, Thế lực (ai đứng sau ngươi).${has("trongtai")?` Ngài trọng tài nghệ (vòng 1 ×…).`:"
+j34.js:57	Q.push	Kết quả tranh ghế	LẶP?	1	…. … Người thua thêm Oán với người thắng (…)${w===S?"; các phi tần ghen thêm":"
+j4.js:101	PEND.tt1		CHUYỆN	0	
+j4.js:104	PEND.tt2		CHUYỆN	0	
+j4.js:107	PEND.tt3		CHUYỆN	0	
+j4.js:110	PEND.cn1		CHUYỆN	0	
+j4.js:112	PEND.cn2		CHUYỆN	0	
+j4.js:116	PEND.nc1		CHUYỆN	0	
+j4.js:119	PEND.td1		CHUYỆN	0	
+j4.js:122	PEND.ch1		CHUYỆN	0	
+j4.js:124	PEND.ch2		CHUYỆN	0	
+j4.js:127	PEND.thd1		CHUYỆN	0	
+j40.js:57	Q.push	Tai mắt báo tin	CHUYỆN	2	…. Có lẽ nàng đang nhắm vào ngươi. Ngươi đã đề phòng: vài buổi tới mưu của nàng khó thành hơn; dò la hoặc tố giác nàng thì càng chắc.
+j41.js:54	Q.push	Bị bắt	CHUYỆN	6	Thị vệ … bắt được ngươi ở cửa hông. Chuyện truyền khắp lục cung. Danh -… ·${S.confined?`cấm túc … tháng`:"bị phạt
+j41.js:57	Q.push	Bị từ chối	CHUYỆN	1	${st.ask==="yk"?`Thái giám ra cửa: “Hoàng thượng đang ${S.emp.mood>=2?"không vui":"bận
+j41.js:123	Q.push	Ra vào cung cấm	CHUYỆN	0	
+j42.js:307	Q.push	Thăng bậc	CHUYỆN	4	Nội vụ phủ ghi công: ngươi được thăng … trong cung …. Lương tháng … bạc.
+j42.js:332	Q.push	Đổi chủ	CHUYỆN	2	… Từ nay ngươi là … . Tính nàng: ….
+j42.js:338	Q.push	Bị đánh đòn	CHUYỆN	2	… … trượng. Sức -…
+j42.js:342	Q.push	Tân Giả khố	CHUYỆN	3	… Ngươi bị đày xuống Tân Giả khố giặt đồ … tuần. Việc nặng, cơm hẩm; Sức cạn thì nguy đến tính mạng.
+j42.js:345	Q.push	Chủ thưởng	CHUYỆN	4	… vui lòng, thưởng ngươi … lạng bạc. Bạc +… · Chủ tin …
+j42.js:369	PEND.cnvScold		CHUYỆN	0	… ….
+j42.js:375	PEND.cnvOrd		CHUYỆN	2	… gọi ngươi vào phòng trong, đóng cửa: “Ngươi đi ….” Kẻ hầu nào làm cũng một luật: hỏng thì nửa phần bị bắt; bị bắt thì 3 phần bị đánh chết ở Thận Hình ti, hoặc phải khai ra chủ.
+j42.js:398	PEND.cnvBribe		CHUYỆN	2	Một thái giám của … chặn ngươi ở hành lang, dúi vào tay ngươi một túi bạc: “Chủ tử nhà ta muốn biết chuyện trong cung ….”
+j42.js:406	PEND.cnvFrame		CHUYỆN	2	… (…) tố với … rằng ngươi lấy trộm …. …
+j42.js:453	PEND.cnvName		CHUYỆN	0	… …
+j42.js:457	PEND.cnvWed		CHUYỆN	2	… dâng sớ xin Hoàng thượng ban gả một cung nữ hiền thục. Nội vụ phủ dâng tên ngươi.
+j42.js:461	PEND.cnvAge		CHUYỆN	2	Năm nay ngươi … tuổi, đến tuổi cung nữ được xuất cung.
+j42.js:468	PEND.cnvFest		CHUYỆN	1	…. Ngươi theo hầu ….
+j42.js:477	Q.push	Thánh chỉ	CHUYỆN	5	…. Thánh chỉ: cung nữ … được phong … , ở …. ${m?`… ${tin>=60?"vẫn coi ngươi như người nhà.":"nhìn ngươi bằng ánh mắt lạnh như băng.
+j42.js:630	PEND.cnvBlack		CHUYỆN	3	Thái giám của … chặn ngươi sau hòn non bộ: “Chuyện ngươi với nam nhân bên ngoài, chủ tử nhà ta biết cả. Muốn giữ mạng thì nghe lời.”
+j42.js:632	PEND.cnvGrant		CHUYỆN	1	… khen ngươi hầu hạ chu đáo, muốn ban gả ngươi cho … ….
+j42.js:636	PEND.cnvPrince		CHUYỆN	2	… dâng sớ xin Hoàng thượng ban cung nữ … về phủ làm thiếp.
+j42.js:641	PEND.cnvAge		CHUYỆN	0	
+j43.js:60	Q.push	Tai mắt báo tin	CHUYỆN	2	…. Có lẽ nàng đang nhắm vào ngươi. Ngươi đã đề phòng: vài buổi tới mưu của nàng khó thành hơn; dò la hoặc tố giác nàng thì càng chắc.
+j53.js:134	PEND.kt53		LẶP?	0	
+j54.js:133	PEND.foreignwed		LẶP?	0	
+j54.js:134	PEND.h54hoa		LẶP?	0	
+j54.js:140	PEND.h54met		LẶP?	0	
+j54.js:145	PEND.h54sad		LẶP?	0	
+j54.js:150	PEND.h54ban		LẶP?	0	
+j54.js:160	PEND.h54tut		LẶP?	0	
+j54.js:189	PEND.h54show		LẶP?	0	
+j67.js:129	PEND.j67		LẶP?	0	
+j70.js:260	PEND.j70		LẶP?	1	… Sau vụ này cả cung xôn xao. …
+j70.js:303	PEND.j70start		LẶP?	0	
+j70.js:441	PEND.j70def		LẶP?	0	
+j70.js:473	PEND.j70thr		LẶP?	0	
+j70.js:506	PEND.j70		LẶP?	0	
+j70.js:510	PEND.j70thr		LẶP?	0	
+j70.js:555	Q.push	Chữa vết thương	LẶP?	0	
+j70.js:556	PEND.j70scar		LẶP?	0	
+j71.js:109	PEND.j71f		LẶP?	0	
+j71.js:316	PEND.j71m		LẶP?	0	
+j71.js:344	PEND.j71i		LẶP?	0	
+j71.js:391	PEND.j71x		LẶP?	0	
+j71.js:450	PEND.j71f		LẶP?	0	
+j71.js:450	PEND.j71x		LẶP?	0	
+j72.js:146	Q.push	Việc nhờ	LẶP?	0	
+j72.js:147	PEND.q72o		LẶP?	0	
+j72.js:177	Q.push	Lỡ hẹn	LẶP?	3	Đã quá hạn việc … nhờ: … . ${end?` … `:"
+j75.js:66	PEND.night1		LẶP?	0	
+j75.js:138	PEND.prep		LẶP?	3	Canh một kiệu đến. Chỉ kịp lo một việc. Được ưa đêm nay: ….…
+j75.js:145	pushFront	Đêm thị tẩm	LẶP	1	→ PEND.night1
+j75.js:149	pushFront	Đêm thị tẩm	LẶP	1	→ PEND.night1
+j75.js:248	Q.push	Mưa móc đều khắp	LẶP?	0	…
+j75.js:267	Q.push	Kính sự phòng	LẶP	1	Thẻ bài của ngươi đã được lật, nhưng hôm nay là ${S.tuan===0?"mùng một":"rằm
+j77.js:53	Q.push	Bị bắt	LẶP	6	Thị vệ … bắt được ngươi ở cửa hông. Chuyện truyền khắp lục cung. Danh … · ${S.rank<r0?`bị giáng xuống …`:S.confined?`cấm túc … tháng`:"bị phạt
+j77.js:216	Q.push	Không được dẫn vào	LẶP?	1	Thái giám đẩy gói bạc lại, lắc đầu: “Không có khẩu dụ, nô tài không dám.”
+j77.js:240	Q.push	Ra vào cung cấm	LẶP?	0	
+j7c.js:67	PEND.j7c		LẶP?	0	
+j8.js:387	Q.push	Thánh thượng ban thưởng	LẶP	1	… “Hoàng thượng có khẩu dụ: ${BWHY[why]?BWHY[why]+
+j8.js:391	pushFront	Chuẩn bị thị tẩm	LẶP	1	→ PEND.prep
+j8.js:401	PEND.ksp		LẶP?	3	${(()=>{let n="";try{n=typeof ldNightName==="function"?ldNightName():""}catch(e){}const g=kspGoi();return `“…Hoàng thượng lật thẻ bài của …. Canh một, xin … tắm gội chờ giá.”`})()} `,/* review/night-tray: the ledger's pl
+j8.js:407	PEND.night1		LẶP?	3	Canh một, chăn gấm thêu phượng đưa ngươi vào Dưỡng Hòa điện. Màn vàng rủ thấp. Hoàng thượng gác quyển sách…: “Lại đây.”
+j8.js:409	pushFront	Đêm thị tẩm	LẶP	1	→ PEND.night2
+j8.js:420	PEND.night1		LẶP?	0	
+j8.js:437	pushFront	Giữ hay không giữ	LẶP?	1	→ PEND.giu
+j8.js:450	PEND.night2		LẶP?	1	Lời bên gối, nhắm vào ai?
+j8.js:452	pushFront	Đêm thị tẩm	LẶP	1	→ PEND.night2
+j8.js:458	pushFront	Đêm thị tẩm	LẶP	1	→ PEND.night2
+j8.js:459	pushFront	Đêm thị tẩm	LẶP	1	→ PEND.night2
+j8.js:463	PEND.giu		LẶP	2	Tổng quản Kính sự phòng quỳ ngoài điện: “Thái hậu có lời, phẩm vị chưa tới thì không được giữ long thai. Theo lệ, nô tài xin hỏi: giữ, hay không giữ?”
+j8.js:640	Q.push	Thái hậu ban thưởng	LẶP	2	Đức Thọ cung sai người mang đến … . … ${typeof grNote==="function"?` … `:"
+j8.js:665	PEND.giftpick		LẶP	1	Chọn món đồ để tặng.
+j8.js:668	PEND.plantpick		LẶP?	3	Sai người lẻn vào cung …, cài món gì vào rương nàng? … · hỏng: bị bắt, nàng nắm … chứng cứ
+j8.js:672	PEND.taintpick		LẶP?	1	Lén làm gì với … ?
+j8.js:675	PEND.kidmedpick		LẶP?	1	… `,act:1,rpic:"img/act-chua-benh-con.webp
+j8.js:677	PEND.evpick		LẶP?	1	Tập chứng cứ này nói về ai?
+j8.js:678	PEND.itarget		LẶP?	2	Dùng … với ai?
+j8.js:679	PEND.shop		LẶP	1	Thái giám Nội vụ phủ bưng vào một khay đồ mua từ ngoài cung, dâng lên cho ngươi chọn: “Đồ mới mang vào, xin "+kSay({srv:"m"},S,"{goi}")+" xem qua.”
+j8.js:680	PEND.giftin		LẶP	2	… sai người mang … sang tặng ngươi. …
+j8.js:700	Q.push	Kiểm tra đồ	LẶP?	0	…
+j83.js:183	PEND.wkgive		LẶP	6	Dâng, tặng … (…, …) cho ai? Tốn … khắc. Đồ quý mua bằng bạc giá trị hơn: dâng Hoàng thượng: Tranh cổ …, Đàn cổ …. Đồ tự tay làm được thêm chân tình với người hiền hậu, thêm hợp ý khi trúng sở thích.…
+j83.js:213	PEND.giftin		LẶP?	0	
+j9.js:235	Q.push	Tin trong cung buổi này	LẶP?	0	… · … …
+j92.js:274	Q.push	Lời nhận xét	LẶP	1	…… Đã ghi vào Sổ ghi….
+j92.js:313	Q.push	Tai mắt báo tin	LẶP?	1	${w?w.name:"Người hầu
+j92.js:340	PEND.wdframe		LẶP?	0	
+j92.js:344	Q.push	Minh oan	LẶP?	3	… Tra ra … chỉ thất lạc, không ai lấy trộm. Món đồ về lại với ….
+j92.js:346	Q.push	Minh oan	LẶP	4	… Tra ra … sai người lén đặt … vào phòng ngươi. …: Danh …, bị phạt.
+j92.js:348	Q.push	Nhận lỗi	LẶP	2	… được trả về cho …. Ngươi bị quở, Danh ….
+j92.js:349	Q.push	Mang tội ăn trộm	LẶP	3	Không minh oan được: ngươi mang tội lấy trộm … của …. Danh …, …, bị phạt.
+j92.js:392	Q.push	Tội bất kính	LẶP	5	Chuyện … ngự tứ … bị lộ. Hoàng thượng giận ngươi giấu giếm. …, bị phạt.
+j92.js:396	PEND.wdnt		LẶP?	1	… … ……. Làm mất hay làm hỏng đồ ngự tứ là tội bất kính.
+j92.js:399	Q.push	Tự thú	LẶP	2	Hoàng thượng phật ý nhưng niệm tình ngươi thành thật, không phạt nặng. …, Danh ….
+j92.js:400	Q.push	Đồ ngự tứ	LẶP	1	${pp.how==="bị mất"?"Tìm lại được":"Thợ sửa khéo, không ai nhận ra
+j92.js:401	Q.push	Đồ ngự tứ	LẶP?	1	${pp.how==="bị mất"?"Lùng khắp nơi không thấy":"Thợ sửa hỏng hẳn
+j92.js:414	Q.push	Quốc tang	LẶP?	3	…. Cả cung để tang ba tháng: không mặc đỏ, không cài vàng, không yến tiệc. Mặc đồ đỏ hay vàng lúc này là tội. Nên thay y phục, tháo trâm (Tư trang).
+j95.js:402	Q.push	Có người chờ sẵn	LẶP?	1	… như đã đợi ngươi ở …. …
+j95.js:405	Q.push	Nhận ra	LẶP	3	Ngươi nhìn kỹ: … nhặt được ở … hôm nọ đúng là của ….
+j95.js:416	Q.push	Bóng người trong chỗ khuất	LẶP	3	Ở … có hai bóng người đứng sát nhau. Nghe tiếng chân ngươi, họ vội tản ra, không kịp nhìn mặt. Dưới đất còn rơi lại ….
+j95.js:417	Q.push	Bóng người trong chỗ khuất	LẶP	2	Ở …, ngươi nhận ra … đang hẹn một người phụ nữ mặc áo phi tần; nàng che mặt chạy mất, ngươi không rõ là ai.
+j95.js:458	Q.push	Tố giác	LẶP?	3	Chứng cứ đủ, … bị xét tội …. Danh +…
+j95.js:459	Q.push	Tố giác	LẶP?	1	${to==="emp"?"Hoàng thượng":"Hoàng hậu
+j95.js:469	Q.push	Có người thấy	LẶP?	3	Lúc trở ra, ngươi thấy bóng … khuất sau cửa. Nàng đã thấy ngươi đi cùng ….
+j95b.js:237	Q.push	Giải bày	LẶP?	0	…
+j95b.js:242	Q.push	Tra tin đồn	LẶP?	0	…
+j95b.js:254	Q.push	Có người ra tay	LẶP?	2	… ${r.known?` Nghe đồn … làm vậy vì tin lời đồn kia. `:"
+j95b.js:282	PEND.rvframe		LẶP?	0	
+j95s.js:248	Q.push	Chọn người theo hầu	LẶP?	0	… …
+j96.js:94	PEND.j67		LẶP?	0	
+j97.js:266	PEND.j67		LẶP?	0	
+j97.js:279	PEND.j97x		LẶP?	0	
+j99succ.js:67	Q.push	Tiên đế băng hà	CHUYỆN	0	
+j99succ.js:70	PEND.succ0		CHUYỆN	0	
+j99succ.js:149	PEND.succC		CHUYỆN	0	
+jaccr.js:43	kitNotice		LẶP?	1	Đủ chứng cứ tố giác …
+jaccw.js:83	PEND.accw		LẶP?	4	Cung Chính ti báo tin: …, trong … buổi tới. Nếu tố thành, ngươi …. Không làm gì thì chờ ngày xét.
+jaccw.js:91	PEND.accwx		LẶP?	4	… biết ngươi sắp tố nàng tội … (…), sai người mang … lượng bạc sang xin ngươi bỏ qua. Không trả lời thì vụ tố vẫn tới ngày xét.
+jact.js:180	PEND.adStroll		LẶP?	1	Hoàng thượng đang dạo bước trong Ngự hoa viên, thái giám theo hầu cách xa mấy bước.
+jagacts.js:113	Q.push	Thái hậu ban thưởng	LẶP	1	Đức Thọ cung sai người mang đến … . …
+jagacts.js:115	Q.push	Mưa móc đều khắp	LẶP?	0	…
+jagent.js:261	Q.push	Có người tìm đến	LẶP?	2	… … ngươi ở …. ${r?` …. `:"
+jagknow.js:500	Q.push	Tin mua được	LẶP	0	…
+jagmaid.js:107	PEND.amNight		LẶP?	1	Tổng quản Càn Thanh cung đến truyền: đêm nay Hoàng thượng cho gọi ngươi đến Dưỡng Hòa điện hầu. …
+jagmaid.js:152	PEND.ksp		LẶP?	0	
+jcmaid.js:47	PEND.cmPick		LẶP?	0	
+jcmaid.js:56	PEND.cmTt		LẶP?	0	
+jcmaid.js:59	PEND.cmBrawl		LẶP?	0	
+jcmaid.js:62	PEND.cmScorn		LẶP?	0	
+jcmaid.js:65	PEND.cmLand		LẶP?	0	
+jcmaid.js:68	PEND.cmTd		LẶP?	0	
+jcmaid.js:74	PEND.cmSec		LẶP?	0	
+jcol.js:33	Q.push	Bộ sưu tập	LẶP?	3	Trong rương đã có … món khác nhau. `+rows67([["Danh hiệu
+jcoopworld.js:755	Q.push	Đồ thất lạc	LẶP?	1	${typeof loTag==="function"?loTag(e):"
+jcoopworld.js:1579	PEND.thInv		LẶP?	0	… ….
+jcoopworld.js:1594	PEND.thBribe		LẶP?	2	Một thái giám của … chặn ngươi ở hành lang, dúi vào tay ngươi một túi bạc: “Chủ tử nhà ta muốn biết chuyện trong cung ….”
+jcover.js:119	Q.push	Tin dữ	LẶP?	0	
+jcover.js:148	PEND.door		LẶP?	0	
+jctn.js:38	Q.push	Kính sự phòng báo tin	LẶP	0	
+jctn.js:81	PEND.ctnsum		LẶP	4	“Hoàng thượng nhớ … đứng đầu … hôm nay. Đêm nay, truyền thị tẩm.”
+jcycle.js:121	Q.push	Kính sự phòng	LẶP	0	…
+jcycle.js:164	PEND.cyrep		LẶP?	0	
+jdemo.js:57	Q.push	Nội vụ phủ trả đồ	LẶP?	2	… Ngươi đã đủ phẩm, Nội vụ phủ sai người đem … trả về rương.
+jdh.js:211	kitNotice		CHUYỆN	1	Danh hiệu «…» lên bậc …
+jdh2.js:138	PEND.dhatone		CHUYỆN	1	… Thái giám Nội vụ phủ khuyên dâng biểu tạ tội, xin lại ….
+jdh2.js:155	PEND.dhlost		CHUYỆN	3	… ngự ban của ngươi không còn trong rương. Mất ấn tín Hoàng thượng ban là tội không nhỏ. Tra xét ngay, hay âm thầm tìm?
+jdh2.js:157	Q.push	Tra xét	CHUYỆN	0	…
+jdh2.js:179	Q.push	Ấn tín trở về	CHUYỆN	2	… Nội vụ phủ tìm thấy … của ngươi, sai người đem trả về rương.
+jdh3.js:160	kitNotice		CHUYỆN	1	…: người đời gọi ngươi là «…»
+jdoor.js:87	PEND.door		LẶP?	0	
+jdoor.js:268	PEND.door		LẶP?	0	
+jemoact.js:666	PEND.night1		LẶP?	0	
+jevb.js:114	PEND.e68doubtVisit		LẶP?	0	
+jevb.js:125	PEND.e68borrowDress		LẶP?	0	
+jexam.js:298	Q.push	Thăng bậc	LẶP?	2	Nội vụ phủ ghi công: ngươi đỗ khảo hạch, được thăng … ${m?` trong cung …`:"
+jface.js:135	PEND.pzcard		LẶP?	0	
+jface.js:167	PEND.cnvScold		LẶP?	0	
+jface.js:168	PEND.cnvOrd		LẶP?	0	
+jface.js:272	Q.push	Trúng độc	LẶP	0	
+jfamg.js:62	PEND.fgSend		LẶP	2	Gửi quà về cho … …. Thái giám mang ra cửa cung; gói càng nặng, Kính sự phòng càng soi kỹ.
+jfamg.js:82	Q.push	Thư nhà	LẶP	2	… … viết thư vào cung: nhà đã nhận quà, cả nhà mừng rỡ, dặn ngươi giữ gìn sức khỏe. `+kitRows(rows.concat([["Cất ở
+jge.js:87	PEND.ge1		CHUYỆN	0	
+jge.js:91	PEND.ge2		CHUYỆN	0	
+jge.js:145	PEND.geR		CHUYỆN	0	
+jgenpc.js:162	Q.push	Thiên hạ truyền tin	CHUYỆN	0	
+jgift.js:56	PEND.giftpick		LẶP?	0	
+jgift.js:57	PEND.wkgive		LẶP?	0	
+jgift.js:159	PEND.giftto		LẶP	1	Rương trống: chưa có món nào để dâng.
+jgpick.js:162	PEND.giftpick		LẶP?	0	
+jhc.js:225	PEND.runner		LẶP	3	Ai làm người chạy việc? Khi ngươi sai người dò la, đưa thư, mua đồ…, người này đi. Lòng cao thì ít khi khai ra ngươi.
+jht.js:104	PEND.h54ban		LẶP?	0	
+jht.js:105	PEND.h54met		LẶP?	0	
+jht.js:112	PEND.htban		LẶP?	0	
+jil.js:174	Q.push	Đồ sửa xong	LẶP?	2	… Nội vụ phủ sửa xong … , sai người đem trả về rương ngươi.
+jil.js:198	PEND.ilback		LẶP?	4	Thái giám Nội vụ phủ khom người bẩm: “…, … dò được … , đồ cũ của …, đang ở ngoài cung. Người giữ chịu đem vào nếu được chuộc Bạc ….” …
+jil.js:203	PEND.ilconf		LẶP	4	Đã … tuần từ khi … bị tịch thu. Thái giám Nội vụ phủ ngầm báo: chép kinh sám hối dâng lên, có thể xin lại.
+jk4.js:326	Q.push	Thái hậu	LẶP?	0	
+jkc.js:156	Q.push	Khuê các	CHUYỆN	0	
+jkc.js:457	PEND.kcE		CHUYỆN	0	
+jkc.js:622	Q.push	Nhập cung	CHUYỆN	0	
+jkc.js:815	PEND.kcE		CHUYỆN	0	
+jkc2.js:153	Q.push	Thôn quê	CHUYỆN	0	
+jkc2.js:433	Q.push	Nhập cung làm cung nữ	CHUYỆN	4	Ma ma Nội vụ phủ ghi tên ngươi vào sổ. Kết quả tuyển: … . Ngươi … … ${m?` ở …`:"
+jkc2.js:442	Q.push	Nhập cung	CHUYỆN	4	Lễ ra mắt xong. Hoàng thượng ban chiếu: công chúa … vào cung, phong … ${K.selx2?(rank>top?" (Hoàng thượng thấy dung nhan, phong cao hơn hòa ước)":rank<top?" (lễ ra mắt chưa đủ, phong thấp hơn hòa ước)":""):rank<top?` (hò
+jkc2.js:532	PEND.kc2Sel		CHUYỆN	0	
+jkc2.js:583	Q.push	Hành trang những năm ở nhà	CHUYỆN	0	
+jkc3.js:123	PEND.kc3		CHUYỆN	1	… · hồi …/… …
+jkcco.js:83	PEND.kcco		CHUYỆN	3	Thư của hảo hữu … … gửi đến. `+kitRows([["Tin trong thư",tin,"t"]]),o:[ {n:"Đọc thư, cất vào rương",fx:{},x:`an toàn · được: biết thêm…, giữ thư · tình hảo hữu …`,go:go(()=>{if(v)intel(v.id);itIn({k:"thunha"},m);bond(C.l
+jkcco.js:123	Q.push	Về ở cung hảo hữu	CHUYỆN	1	… chuẩn tấu: ngươi về ở thiên điện cung của ….
+jkcco.js:173	PEND.kccoPick		CHUYỆN	1	Chọn món gửi cho ….
+jkcg.js:97	Q.push	Thư nhà	CHUYỆN	0	
+jkcg.js:107	PEND.kcgLd		CHUYỆN	2	… nhắc lại chuyện cũ ở kinh thành: hồi còn ở nhà, ngươi từng bị người ta xì xào. Lời ấy nay truyền khắp hậu cung.
+jkitpage.js:65	Q.push	Mẫu kit · Bàn bài	LẶP	2	Tân quân lên ngôi, triều đình chia ba ngả, mỗi phe đều muốn kéo ngươi về phía mình. Ngươi theo ai?
+jkitpage.js:195	Q.push	Kính sự phòng	LẶP	2	Tối nay thẻ bài của ta được lật. Kẻ khác có thể tranh mất đêm nay; ta có giữ chân Hoàng thượng không? …
+jky.js:264	PEND.kyngo		LẶP?	0	
+jlogsync.js:158	PEND.night2		LẶP?	0	
+jlost.js:124	Q.push	Đồ lạ trong rương	LẶP	3	… Cung nhân thấy trong rương ngươi có … , không rõ của ai. Đối chiếu sổ Nội vụ phủ thì biết chủ, rồi trả về hay nộp lên.
+jlost.js:140	Q.push	Đồ thất lạc	LẶP?	5	… báo Cung Chính ti: … của nàng thất lạc, nay thấy ở cung ngươi. Cung Chính ti sẽ xét trong … tuần. ${c.keep&&c.at==="me"?"Lén trả lại trước khi xét thì êm chuyện.":"Tra xét trước để minh oan.
+jlost.js:195	Q.push	Cung Chính ti xét xử	LẶP?	0	…
+jlost.js:195	Q.push	Cung Chính ti xét xử	LẶP?	0	…
+jlost.js:207	PEND.loask		LẶP?	2	… sai người sang hỏi: … của nàng thất lạc, nghe nói đang ở cung ngươi.
+jlux.js:146	Q.push	Ý chỉ tiết kiệm	LẶP?	0	
+jmcwarn.js:53	PEND.mcWarn		LẶP	3	Trong hành lang, mấy cung nữ thì thào: có người đang gom chứng tội mua chuộc người hầu của …. Đã có người nắm …/… chứng. ….
+jmen.js:175	PEND.menEnc		LẶP?	0	
+jmoment.js:136	Q.push	Khoảnh khắc chân dung	LẶP	2	… vẽ xong bức «…». … `+rows67([["Được
+jmoment.js:137	Q.push	Họa sư đang vẽ	LẶP?	0	
+jmoodknow.js:148	Q.push	Tin trong cung buổi này	LẶP?	0	… …
+jnf.js:147	Q.push	Kính sự phòng	LẶP	1	Thẻ bài của ngươi đã được lật, nhưng ${w?w.txt:"
+jnf.js:174	Q.push	Kính sự phòng báo tin	LẶP	0	
+jnf.js:176	PEND.nfsum		LẶP	3	“Hoàng thượng đổi ý, ngự giá đang sang! Xin … mau tắm gội nghênh giá.”
+jnf.js:265	Q.push	Kính sự phòng	LẶP	0	
+jnf.js:331	Q.push	Kính sự phòng	LẶP	0	
+jnf.js:471	Q.push	Kính sự phòng	LẶP	1	Thẻ bài của ngươi đã được lật, nhưng giữa đường, Hoàng thượng bị mời sang cung khác.
+jnotice.js:201	kitNotice		LẶP?	2	Tối nay Hoàng thượng lật thẻ … ${p.name||
+jnotice.js:219	kitNotice		LẶP?	1	Trong cung có hội: ${F.join(
+jnotice.js:221	kitNotice		LẶP?	1	${w?w+
+jnroad.js:242	PEND.q72o		CHUYỆN	0	
+jone.js:229	PEND.door		LẶP?	0	
+jopic.js:550	Q.push	Lễ ra mắt (mẫu kit)	LẶP?	1	Mẫu §6.2b-END: chữ cơ hội chỉ ở lựa chọn có gieo; lựa chọn đổi kết cục có dòng cẩn thận phía trên.
+jpet.js:188	PEND.tsbPetGift		LẶP?	2	Một thái giám quen việc lén đưa đến cung ngươi … (…); kèm mảnh giấy ghi tên ….
+jpet.js:200	PEND.tsbPetHunt		LẶP?	2	Thu săn ở bãi săn hoàng gia. Hoàng thượng thắng lớn, cho gọi các phi tần đi theo đến chọn thú săn được còn sống để nuôi.…
+jpet.js:203	PEND.tsbPetW		LẶP?	2	Mấy hôm nay … của ngươi biếng ăn, ….
+jpetcare.js:64	Q.push	Thú nuôi biếng ăn	LẶP?	2	… nằm lì một góc, lông xơ, không buồn ăn. Phải chăm ngay kẻo ốm.
+jpetcare.js:67	Q.push	Thú nuôi bỏ đi	LẶP?	1	… bị bỏ bê lâu ngày, sáng nay không thấy đâu nữa.
+jpetcare.js:202	Q.push	Thú nuôi bị trộm	LẶP?	2	Sáng ra không thấy … đâu; cửa lồng mở, có dấu người lạ.
+jpma.js:168	PEND.pmPick		LẶP?	4	… Môn của … và Đầu hồ (ai cũng chơi được). Tốn … khắc.
+jpma.js:172	PEND.pmStake		LẶP?	3	Thách … một ván …. Hai bên đặt cược ngang giá; thắng lấy cược của đối thủ.
+jpma.js:423	PEND.pmLad		LẶP?	0	
+jpoison.js:80	PEND.pgpick		LẶP	4	Lén bỏ độc vào … rồi tặng ai? Hoàng thượng và Thái hậu luôn có người nếm thử, không thể. Thành hay bại tùy: Tâm cơ của ngươi, người nhận tin ngươi đến đâu, món đồ khéo đến đâu; người nhận càng cảnh giác, có thái y tâm ph
+jpoison.js:88	PEND.pgin		LẶP?	0	
+jpoison.js:90	Q.push	Trúng độc	LẶP	2	… Món … của ….
+jpoison.js:91	Q.push	Phát hiện có độc	LẶP?	6	…: … của … có độc. Ngươi nắm … chứng cứ của nàng · … quý ngươi ….
+jpoison.js:100	Q.push	Cung nữ trúng độc	LẶP	3	… nếm … rồi ngã bệnh. Thiện cảm -….
+jpoison.js:104	PEND.giftin		LẶP?	0	
+jpq.js:127	PEND.pgpick		LẶP?	0	
+jpromo.js:84	Q.push	Nội vụ phủ điều người	LẶP?	2	Nội vụ phủ không còn người, phải điều … từ cung ngươi sang hầu ….
+jpromob.js:257	Q.push	Hoàng hậu đề cử	LẶP	3	Ngươi chủ lục cung, được đề cử một phi tần thi riêng tấn phong ngoài kỳ. Mỗi người chỉ được ngươi đề cử một lần trong đời. Người được chọn nợ ngươi một ân; người có tên mà không được chọn sẽ oán ngươi. …
+jpromob.js:281	Q.push	Xét tấn phong bên giường bệnh	LẶP?	0	
+jptime.js:313	PEND.plantpick		LẶP?	0	
+jptime.js:322	PEND.giftpick		LẶP?	0	
+jptime.js:379	Q.push	Việc chủ sai	LẶP?	0	
+jptime.js:391	PEND.cnvOrd		LẶP?	1	… gọi ngươi vào phòng trong, đóng cửa: “Ngươi đi ….” …
+jptime.js:447	PEND.vlout		LẶP?	0	
+jptime.js:532	PEND.plantsv		LẶP?	0	
+jptime.js:551	PEND.giftpick		LẶP?	0	
+jrash.js:30	Q.push	Nổi mẩn	LẶP?	0	
+jrash.js:33	PEND.rashcard		LẶP?	0	
+jrcp.js:180	PEND.rcpacc		LẶP	4	… dùng … ta … thì nổi mẩn đỏ, khó thở; thái y nói … vốn kiêng …. …. …
+jrcv.js:53	kitNotice		CHUYỆN	1	…${who?
+jrcv.js:60	PEND.rcvHelp		CHUYỆN	2	… sai người sang: “Nương nương nhà ta gặp chuyện khó, mong được giúp một tay.” Ngươi có thể giúp hết lòng, làm qua loa, từ chối, hoặc đem chuyện đi mách.
+jrcv.js:101	PEND.rcvAsk		CHUYỆN	0	
+jrcv.js:222	PEND.rcvJudge		CHUYỆN	0	
+jreign.js:203	PEND.rg		CHUYỆN	0	
+jreignend.js:148	PEND.succ0		CHUYỆN	0	
+jreignend.js:186	PEND.re		CHUYỆN	0	
+jroad.js:73	PEND.j67		CHUYỆN	0	
+jroad.js:223	PEND.j67		CHUYỆN	0	
+jroad8.js:176	PEND.rcvAsk		CHUYỆN	0	
+jroadc.js:117	PEND.j67		CHUYỆN	0	
+jroute.js:226	PEND.rtBm		CHUYỆN	0	
+jroute.js:234	PEND.rtPromise		CHUYỆN	0	
+jroute.js:239	PEND.rtKid		CHUYỆN	0	
+jroute.js:245	PEND.rtNpcEsc		CHUYỆN	0	
+jroute.js:251	PEND.rtAn		CHUYỆN	0	
+jroute.js:332	PEND.rtNg		CHUYỆN	0	
+jroute.js:351	PEND.rtNg2		CHUYỆN	0	
+jroute.js:378	PEND.rtNgNpc		CHUYỆN	0	
+jrtrig.js:77	PEND.j67		LẶP?	0	
+jselxday.js:257	Q.push	Hoàng thượng	LẶP?	0	
+jselxday.js:336	PEND.selxD		LẶP?	0	
+jsgame.js:267	PEND.sgpick		LẶP?	0	…
+jshelf.js:331	Q.push	Thái hậu quở	LẶP?	0	…
+jsign.js:24	PEND.sgAcc		LẶP?	0	
+jsign.js:28	Q.push	Điềm gở	LẶP?	0	
+jsign.js:43	PEND.kiet		LẶP?	0	
+jsign.js:48	Q.push	Sắp kiệt sức	LẶP?	0	
+jsrvguard.js:27	kitNotice		LẶP	1	Thân phận đã đổi: việc trong buổi đã bày lại theo kiếp này.
+jsrvroad.js:155	PEND.door		LẶP?	0	
+jstagehere.js:131	kitNotice		LẶP	1	Cung nhân tiễn ta về tẩm cung
+jstagehere.js:140	kitNotice		LẶP?	1	Quá giờ ở …: Danh -…
+jsteal.js:50	Q.push	Kính sự phòng	LẶP	1	Thẻ bài của ngươi đã được lật, nhưng …
+jstory.js:84	PEND.j67		CHUYỆN	0	
+jstory.js:133	PEND.td1		CHUYỆN	0	
+jsvt.js:142	PEND.svtAsk		LẶP?	1	… …, hỏi han chuyện trong cung ….
+jtamco.js:37	PEND.roadpick		LẶP?	1	… — …: tự tay làm, hao tâm cơ mà sắp đặt, hay bỏ bạc thuê người làm thay?
+jthaiy.js:83	Q.push	Thỉnh bình an mạch	LẶP?	0	
+jthaiy.js:126	Q.push	Thái y bắt mạch	LẶP	0	
+jtruth.js:111	PEND.vuoan		LẶP?	0	
+jtruth.js:115	Q.push	Minh oan	LẶP?	0	…
+jtruth.js:117	Q.push	Nhận tội	LẶP	0	…
+jtruth.js:119	Q.push	Mang tội	LẶP?	0	…
+jts.js:158	Q.push	Nguy hiểm chung	LẶP?	0	
+jts.js:201	PEND.tsmend		LẶP?	0	
+jts.js:214	PEND.tshelp		LẶP?	1	Nhờ bề trên đứng ra che chở, kẻ muốn hại ngươi phải dè chừng.
+jts.js:275	PEND.tsgift		LẶP	4	Biếu quà làm lành: một phần lễ là … bạc mỗi người. Thay bạc, có thể biếu … (người nặng lòng nhất) một tác phẩm tự tay làm hay một món trong rương, miễn nàng thấy đủ lễ.
+jts.js:286	PEND.tsgiftpick		LẶP?	0	
+jts.js:395	Q.push	Ân thưởng sau sinh	LẶP	1	Tin ngươi mẹ tròn con vuông truyền khắp lục cung. …
+jtsb.js:124	PEND.tsbOmen		LẶP?	0	
+jtsb.js:137	PEND.tsbBul		LẶP?	0	
+jtsb.js:169	PEND.tsbFirst		LẶP?	2	Lần đầu gặp …. … … Nhìn lời lẽ và thái độ thì nàng ….
+jtsb.js:188	Q.push	Hỏa hoạn	LẶP?	0	…
+jtsb.js:193	PEND.tsbFireW		LẶP?	1	… Để mặc thì có thể cháy mất một món đồ (vải vóc, thư từ, hương liệu, lễ vật bằng gỗ, giấy).
+jtsb.js:265	PEND.coldletter		LẶP?	0	
+jttw.js:78	PEND.ttw		LẶP?	0	
+jttw.js:82	Q.push	Lời đồn hậu sự	LẶP?	0	
+jty.js:73	Q.push	Ra ngoài khi mặc trung y?	LẶP?	2	… Ngươi đang mặc trung y (…), chưa khoác y phục. Mặc trung y ra khỏi tẩm cung là thiếu lễ, người trong cung sẽ chê cười: ….
+jty.js:116	Q.push	Bị giật y phục giữa đường	LẶP?	1	… ${(S.buoi||0)>=(typeof B4L==="number"?B4L:3)?"Trời tối":"Nơi vắng người
+jty.js:146	kitNotice		LẶP?	1	Điềm báo: kẻ lạ rình lối vắng (dính tới …)
+jveil.js:132	PEND.vlget		LẶP	2	……Mạng che mặt phải tự làm, mua hoặc được ban. …… Mạng phẩm cao hơn phẩm của ngươi là vượt phẩm (chưa ai biết cho tới khi có người nhận xét).
+jveil.js:139	PEND.vlcraft		LẶP	9	Tự tay kết mạng che mặt bằng trò thêu. Phẩm của mạng là phần chơi, cộng … bậc …, cộng vật liệu: thường thêm 0, tốt thêm 1, quý thêm 2. Dưới … ra mạng Thường, từ … Tinh phẩm, từ … Trân phẩm, từ … Tuyệt phẩm. Vật liệu quý 
+jveil.js:147	Q.push	Tự tay kết mạng	LẶP?	1	${typeof kitItem==="function"?kitItem({src:vlSrc(k),name:it.n,grade:g,size:"lg
+jveil.js:149	PEND.vlnvp		LẶP	1	Thái giám Nội vụ phủ dâng sổ mẫu: “Mạng che theo phẩm của "+kSay({srv:"m"},S,"{goi}")+", xin người chọn.”
+jveil.js:151	PEND.vlout		LẶP	1	… thưa: “Chợ ngoài cửa Thần Vũ có đủ kiểu mạng, rẻ hơn Nội vụ phủ, chỉ là không biết đồ phẩm nào.”
+jveil.js:159	PEND.j70scar		LẶP?	0	
+jveil.js:217	Q.push	Thánh thượng ban thưởng	LẶP	1	${kitItem({src:vlSrc(k),name:itm(k).n,grade:2,size:"lg
+jvisit.js:63	PEND.empnight		LẶP?	0	
+jvisit.js:81	PEND.vnight		LẶP?	0	
+jweather.js:94	Q.push	Gió lạnh, đường trơn	LẶP?	1	… Vì sao: ….
+jwhyn.js:58	PEND.night1		LẶP?	0	
