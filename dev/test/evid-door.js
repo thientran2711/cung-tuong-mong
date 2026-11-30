@@ -63,6 +63,8 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
  const panel=await p.evaluate(()=>[...document.querySelectorAll('#modal button.opt')].map(b=>b.innerText.replace(/\s+/g," ").slice(0,40)));
  if(DIR)await p.screenshot({path:`${DIR}/evid-door-panel-${W}x${H}.png`});
  let clicked=false;try{await p.locator('#modal button.opt',{hasText:'Giao dịch'}).first().click({timeout:5000});clicked=true}catch(e){}await sleep(1200);
+ /* RV-E2-11: a queued notice that is not this door (e.g. the «Bộ sưu tập» title once the Vu oan items fill her chest) is closed first, the L2 card must follow */
+ for(let k=0;k<4;k++){const t=await p.evaluate(()=>{const M=document.getElementById('modal');return M?M.innerText:''});if(/Mua/.test(t)&&/Bán|Đổi/.test(t))break;await p.evaluate(()=>{const x=document.querySelector('#modal .kx,#modal [data-x],#modal button[aria-label="Đóng"]');if(x)x.click();else try{closeModal()}catch(e){}});await sleep(900)}
  const l2=await p.evaluate(()=>{const M=document.getElementById('modal');return {t:M?M.innerText.replace(/\s+/g," ").slice(0,300):"",ov:document.scrollingElement.scrollWidth>innerWidth+1}});
  if(DIR)await p.screenshot({path:`${DIR}/evid-door-l2-${W}x${H}.png`});
  const okT=clicked&&/Mua/.test(l2.t)&&/Bán|Đổi/.test(l2.t)&&!l2.ov&&panel.some(x=>/Giao dịch/.test(x))&&panel.some(x=>/Tố giác/.test(x));
