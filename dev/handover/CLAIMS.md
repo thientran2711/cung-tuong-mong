@@ -1011,3 +1011,4 @@ LE-1 (account E lander, OD ~14:30Z throughput) | review/le1-bundle-* | (opening)
 CLAIM LB-1 (Foreman B lander, THROUGHPUT RULING OD 30/11 ~14:30Z: bundle B RV-PASS units → restack on LIVE → quickcheck → READY TO PUSH to MAIN) | review/lb1-* | session_01N1tNP6VmxsKFvgvw4UcDCK | RUNNING | 30/11 15:20Z
 CLAIM kit-look-x (look-up panel ✕ does not close, MAIN 216 15:02Z) | review/kit-look-x | session_01N1tNP3CWJbPmuJ5zZhDiX4 (B-HC-RING-4) | RUNNING | 30/11 15:20Z
 RV-E2-20 (reviewer review/e2-j4-test 5ebeac78c) | reports/e2-j4-test-rv-e2.md | session_01DgYSWoVc2CznSesLkaVMvk (sonnet, Foreman E2 c2) | RUNNING | 30/11 14:46Z
+RV-E2-21 (reviewer review/e2-staff-refill 450e7baf) | reports/e2-staff-refill-rv-e2.md | session_01DgYSWn1SaeMfeGDBZz3gfS (opus, Foreman E2 c2) | RUNNING | 30/11 15:06Z
