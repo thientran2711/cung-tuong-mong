@@ -61,11 +61,17 @@ function draw(k,F,meT,meVs,r){const L=[];for(const [p,t] of F){const lo=t==="nan
 function npcDraw(k,pp){const r=rng7(pp.sd+7919);return draw(k,fieldP(pp),null,null,r)}
 function odds(k,pp,t){const F=[[S,t]].concat(fieldP(pp));const r=rng7(pp.sd+TIER.indexOf(t)*97+1);let w=0;const N=B().sims;for(let i=0;i<N;i++){if(draw(k,F,t,null,r)[0].p===S)w++}return oddsCl(Math.round(100*w/N))}
 /* the texts (law 3: what she pays / gets / risks, real numbers) */
-const fxT=o=>Object.entries(o).filter(([q])=>q!=="kh").map(([q,v])=>statTxt(q,v)).join(", ");
+/* her own rises are paced (jstatpace spG): the face prints what the rise REALLY adds now (spSee, law 3/4: the button and the result say the
+   same number); NPC rises and her losses print as they are */
+const seeV=(q,v)=>v>0&&typeof spSee==="function"?spSee(q,v):v;
+const fxT=(o,me)=>Object.entries(o).filter(([q])=>q!=="kh").map(([q,v])=>statTxt(q,me?seeV(q,v):v)).join(", ");
+/* the real change of her stats across f() (result lines name what truly moved) */
+function realD(keys,f){const b={};keys.forEach(q=>b[q]=S[q]||0);f();return keys.map(q=>[q,(S[q]||0)-b[q]]).filter(([,v])=>v)}
+const dTxt=L=>L.map(([q,v])=>statTxt(q,v)).join(", ");
 function tonTxt(t){const c=B().cost[t];return `tốn: ${c.kh} khắc${c.suc?`, Sức -${c.suc}`:""}`}
-function winTxt(k,t){const nx=B().nextNight.includes(k);let s=nx?`thành: Hoàng thượng giữ lại nghe kinh, ${fxT(B().win[t])}, đêm sau thị tẩm`:`thành: đêm nay thị tẩm, ${fxT(B().win[t])}`;
+function winTxt(k,t){const nx=B().nextNight.includes(k);let s=nx?`thành: Hoàng thượng giữ lại nghe kinh, ${fxT(B().win[t],1)}, đêm sau thị tẩm`:`thành: đêm nay thị tẩm, ${fxT(B().win[t],1)}`;
  if(isRam(k)&&queenP()&&queenP()!==S)s+=`, Hoàng hậu bất mãn (thiện cảm -${B().hh})`;return s}
-function loseTxt(k,t){const L=B().lose;if(t==="nhe")return `hỏng: không mất gì, được khen lễ độ (${fxT(nheV(S))})`;if(t==="vua")return `hỏng: đứng chót thì mất mặt (${fxT(L.vuaLast)})`;
+function loseTxt(k,t){const L=B().lose;if(t==="nhe")return `hỏng: không mất gì, được khen lễ độ (${fxT(nheV(S),1)})`;if(t==="vua")return `hỏng: đứng chót thì mất mặt (${fxT(L.vuaLast)})`;
  const th=B().thFest.includes(k);return `hỏng: lộ thì ${th?`bị Thái hậu quở (${statTxt("th",L.nangTh)})`:`bị chê vượt phận (${statTxt("danh",L.nangDanh)})`} · rủi ro: ${actOf(k).risk}`}
 /* the card */
 const card=rcpReg("ffav",(k,pp)=>{if(!on()||!actOf(k)||!pp)return null;const A=actOf(k),fn=fName7(k);const F=fieldP(pp);
@@ -93,15 +99,15 @@ function fin(k,pp,t,vs,pre){const s=st();if(s.y[k]===S.year)return null;/* once 
  let me=null;if(t){if(t==="vua"&&vs!=null)me={p:S,t,lo:false,s:baseOf(S)+b.vua.k*vs};else me=draw(k,[[S,t]],t,null,rng7(pp.sd+4421))[0]}
  const L=(me?[me]:[]).concat(N).sort((a,b2)=>b2.s-a.s);const F=L;const w=L[0].p;const rows=[],ch=[];
  /* winner */
- const wv=b.win[L[0].t]||b.win.none;ap(w,wv);ch.push(`${w===S?"Ngươi":w.name}: ${fxT(wv)}`);
- if(isRam(k)){const q=queenP();if(q&&q!==w){if(w===S){apply({hh:-b.hh});ch.push(`Hoàng hậu → ngươi: ${-b.hh}`)}else relAdd(w,q,-b.hh)}}
+ const wv=b.win[L[0].t]||b.win.none;if(w===S){const D=realD(Object.keys(wv),()=>ap(w,wv));ch.push(`Ngươi: ${dTxt(D)||fxT(wv,1)}`)}else{ap(w,wv);ch.push(`${w.name}: ${fxT(wv)}`)}
+ if(isRam(k)){const q=queenP();if(q&&q!==w){if(w===S){const D=realD(["hh"],()=>apply({hh:-b.hh}));ch.push(`Hoàng hậu → ngươi: ${D.length?D[0][1]:-b.hh}`)}else relAdd(w,q,-b.hh)}}
  if(w===S)for(const x of L)if(x.p!==S){const g=ghenUp(x.p,b.ghen,`ngươi được Hoàng thượng để ý ở ${fName7(k)}`,S);if(g)ch.push(`${x.p.name} ghen tức +${g}`)}
  /* losers: named result */
  L.forEach((x,i)=>{if(i===0)return;const p=x.p;let o=null,why="";
   if(x.lo){if(b.thFest.includes(k)){o={th:b.lose.nangTh};why="bị Thái hậu quở"}else{o={danh:b.lose.nangDanh};why="bị chê vượt phận"}}
   else if(x.t==="vua"&&i===L.length-1){o=b.lose.vuaLast;why="mất mặt"}
   else if(x.t==="nhe"&&p===S){o=nheV(S);why="được khen lễ độ"}
-  if(o){if(p===S)apply(o);else if(o.danh)ap(p,{danh:o.danh});ch.push(`${p===S?"Ngươi":p.name} ${why}: ${fxT(o)}`)}});
+  if(o){if(p===S){const D=realD(Object.keys(o),()=>apply(o));ch.push(`Ngươi ${why}: ${dTxt(D)||fxT(o,1)}`)}else{if(o.danh)ap(p,{danh:o.danh});ch.push(`${p.name} ${why}: ${fxT(o)}`)}}});
  L.forEach((x,i)=>rows.push(`${i+1}. ${x.p===S?"Ngươi":x.p.name} — ${x.t==="vua"?vLabel(k,x.p):A.n[TIER.indexOf(x.t)]}${x.lo?" (lộ)":""}`));
  /* the night (jctn: same rule for her and NPCs; its own «not given» reason line) */
  const title=fName7(k);let night="";

@@ -120,6 +120,11 @@ function evcSogPut(t,body,line){try{const L=S.logs||[],d=`<span class="ld">T${S.
    if(!E&&(x.startsWith(t+":")||(x.length>=20&&B.includes(x))))drop.push(i);else if(B.length>=20&&x.includes(B))return}
   if(drop.length){const at=drop[0];for(let j=drop.length-1;j>=0;j--)L.splice(drop[j],1);L.splice(at,0,d+line);return}}catch(e){}
  try{log(line)}catch(e){}}
+/* the other order: the world logs its plain line AFTER the card became our titled line (same tuần, inside the last BAL.evc.sogDup lines)
+   → that plain line is not written again (its text already stands in the titled line) */
+if(typeof log==="function"){const lg0=log;log=function(h){try{if(evcOn()&&BAL.evc.sogNews&&typeof h==="string"&&!/data-evs="1"/.test(h)&&S&&S.logs){const x=evcStrip(h);
+   if(x.length>=20){const d=`<span class="ld">T${S.month}/${S.year} ${TUAN[S.tuan]}</span>`,L=S.logs,n=Math.min(BAL.evc.sogDup||8,L.length);
+    for(let i=0;i<n;i++)if(L[i].startsWith(d)&&/data-evs="1"/.test(L[i])&&evcStrip(L[i]).includes(x))return}}}catch(e){}return lg0.apply(this,arguments)}}
 /* a Sổ ghi line written while one of her choices resolves (the world moved inside it) is its own line, never folded into that choice's log
    line (j1 logChoice folds every line logged since the tap): the marked lines step out, the choice line is written, they go back on top */
 if(typeof logChoice==="function"){const lc0=logChoice;logChoice=function(m,c,b0,s0){let K=[];try{if(S&&S.logs){const n=Math.max(0,Math.min((S.logSeq||0)-s0,S.logs.length));
