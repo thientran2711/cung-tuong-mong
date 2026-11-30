@@ -1,0 +1,46 @@
+# ITEM-CULL — audit table (step 1, BEFORE code) · worker = EV-DECLINE-2 seat · base LIVE origin/main 98d3566b · branch review/item-cull
+
+PRIORITY #1 CHECK: OD 1 (30/11 ~01:16Z row) | ledger 0 | claims 0 | main: IT table j8.js:237 + generated kinds (jallot AL_N, jinv RANKED_*, jration LX, jscent, jshelf, jrcp, jveil, j92 wardrobe, jitev IEV_IT, jgiftreal gr_*), jil.js PEND.ilback + ilWeek, jlost.js loLose «Đồ thất lạc» | review/* 0 → reuse jil/jlost/jallot; no 2nd helper.
+KIT CHECK: no UI part changes planned (only fewer notice frames; the low-value line goes to the existing Sổ ghi / log).
+
+## How the audit was made
+Live dump of `IT` after boot (431 kinds, 26 groups) + every field that gives a use (wear stats `w`/`wsl`, `use`, `dr` sewing, `gv` gift value, `host` tea for guests, `heat`/`cool`, `fert`/`ant`/`anti`, `il` poison, `evi`, `story`, `bk` recipe book, `lx` makeup box, `sc` incense, `vl` veil, `al` allotment) + a code scan of who names each key (script `icull-out/dump.js` + key-ref scan; can be committed under dev/test/ on request).
+
+## Result: almost every kind has a real use in code
+| group (n kinds) | real use in play | value (pr) | KEEP / CULL |
+|---|---|---|---|
+| Sách phổ (90: wkb_* books, wkp_* hand copies) | Đọc: learn a craft lối (jrcp) | 8–45 | KEEP |
+| Bày biện (72) | Đa Bảo Các shelf + gift value gv | 0–300 (pr 0 = rare prize pieces, e.g. Núi ngọc, Ngọc tỷ nhỏ) | KEEP |
+| Mạng che mặt (37) | covers a face wound (vl), grade by tier | 6–512 | KEEP |
+| Trâm cài (27) · Y phục (25) · Hoa điền (8) · Trang sức (27) | worn: Sắc / Danh, dress code, toilette | 10–360 | KEEP |
+| Kỷ vật (23) | rank tokens (Sắc phong, Ngọc ấn), Ngọc bội ngự ban, heirloom (Trâm bạc của mẫu thân), story tokens (tín vật, khăn tay, lệnh bài…) | 0 / bond | KEEP (bond) |
+| Hương liệu (16) | túi thơm worn Sắc; hương trầm use; xạ hương (harm material); hộp hương xông (monthly stat) | 6–75 | KEEP |
+| Thư từ (16) | letters (story / Sức+Đức), Tập chứng cứ (evi) | 0 | KEEP |
+| Son phấn (16 lx boxes) | makeup boxes used at the mirror (6 uses) | 8–60 | KEEP |
+| Lễ vật (15) | gift value gv to Hoàng thượng / consorts; Rương vàng bạc (bạc +120) | 12–200 | KEEP |
+| Vải vóc (13) | sew a dress (dr); Vải thô = maid cloth (thiện cảm) | 2–300 | KEEP |
+| Điểm tâm (9) · Trà (5) · Rượu (1) · Thuốc (6) · Thuốc bổ (4) · Than sưởi (2) · Băng (2) | consumables (Sức, guests, warmth, cure, fertility…) — ilDur=false, already never «lost» / ransomed | 0–60 | KEEP |
+| Độc dược (5) · Vật chứng (1) | poison roads / framing (law 6a) | 0–150 | KEEP |
+| Tạp vật (4) | kim bạc thử độc, dù / áo tơi / giày cỏ (weather gear) | 12–15 | KEEP |
+| Dầu chải tóc (3: Nước bào hoa / Dầu hoa quế / Dầu hoa lan) | GATES the Kiểu cầu kỳ hair presets at the mirror (visible) | 3–12 | KEEP (but low value → no notices) |
+| **Nến (3: Nến mỡ dê / sáp vàng / sáp trắng)** | 3 a month at every rank; an evening Luyện cầm kỳ / Đọc binh thư burns one for +1 of that act (BAL.allot.light) — the bonus is never shown where she studies; she only sees candles pile up, get lost, get «ransomed» | 2–6 | **CULL (rec)** |
+| Tác phẩm (1: tp) | her own handmade work | wkSellVal | KEEP |
+
+## CULL proposal (needs MAIN 210 OK)
+- **Nến ×3 (alnen0/1/2)**: remove from the monthly allotment (jallot alGoods), shops (SHOP_ALL), stip down map, NPC agents; the hidden +1 evening study bonus goes with them (BAL.allot.light.on=false-style switch, numbers stay in BAL for history). Save migration once: every candle in any chest / box / lost case → its bạc value (alPrice tier price × count) to the holder, one Sổ ghi line («Nội vụ phủ thu lại nến, đổi ra Bạc N»), law 6c.
+- No other kind is use-less in code. The owner's «món tào lao» noise comes from **cheap durable goods** being lost / ransomed, which rule (1)+(2) below fixes without culling.
+
+## Value line (rule 1/2) — BAL.il.backMin
+- Proposed **BAL.il.backMin = 20** bạc (ilVal: wardrobe price, own-work value, else IT.pr). Under it today (durable, not bond): 104 kinds — hair oil, candles, cheap túi thơm r0–r2, low veils mc00–mc20, lx makeup tier 0–1, wkp hand copies + tier-2 books, Đệm gấm, everyday trâm/áo/giày of servants. Plain everyday goods never qualify.
+- **Always notice (bond / on purpose)** whatever the value: IT.keep / IT.nt (rank tokens, ngự tứ), story / grOf gift pieces, `e.giver` set or `e.from` ∈ emp/th/hh (gift from Hoàng thượng / Thái hậu / Hoàng hậu / kin), dowry (`jkc` khuê các pieces ngocboikc / vongbackc), heirloom (divat), pr-0 prize pieces; and any piece TAKEN ON PURPOSE by a real person: jlost cause "riv" (a rival stole / planted it), ilGone how conf / evid / emp (seized, tang vật — law 6a/6c).
+
+## Notices that change (rule 1/3)
+| notice | today | after |
+|---|---|---|
+| jil ilWeek → PEND.ilback «Đồ cũ trở về» (sold / pawned / servant-pocketed piece back at market) | any durable piece | only valuable (≥ backMin) or bond; low pieces stay traceable in the box (market resale as today), no frame |
+| jlost loLose → «Đồ thất lạc» frame (servant / misplaced, cause srv/mis) | any piece among her 3 dearest | frame only valuable / bond / cause riv; else one Sổ ghi line («… thất lạc»), case still in Tư trang › Việc |
+| jlost find / return notices of the same cases | every case | same gate (low → log line) |
+| jil PEND.ilconf «Đồ bị tịch thu» | seized pieces | unchanged (seized on purpose = law 6a) |
+
+## Tests planned
+Fold 755x1000 + iPad 1180x820: a low piece lost / sold → no frame, a Sổ ghi line; a valuable / bond / stolen piece → frame as today; old save with candles → bạc once, no candle left anywhere; family scan: no road / shop / allotment / text names a cut kind (grep + live IT scan).
