@@ -38,3 +38,30 @@ KIT CHECK: no kit part touched (dev/test/kit-hand-mount.js + new shared dev/test
 - The wait is a real-player wait, not a mask: it waits only while the life gate cover is up (LIFE.on / #klife, a loading cover a person cannot tap through), quiet 1.5 s, cap 60 s; on timeout the taps still run and FAIL if the cover stays → a stuck gate is still caught.
 - My runs on 7c17fbed (Fold + iPad): new test KIT-HAND-MOUNT PASS; the OLD test on the same build also PASS on my box (the lb1-7 FAIL 2 = cover timing on a loaded box, not reproduced) → the helper removes a flake only.
 - Law 11: the helper is shared (lib/) for every test that taps right after start(); look-family-scan in kit-look-x2 waits the same way inline — suggest it requires lib/life-settled.js next time (one harness wait), nit.
+
+## REVIEW 4 — review/kit-look-x2 38718450 (keeper B-KIT-ROWS-6/7; on LIVE 265b8b62)
+KIT CHECK: reuses jkpcard .kpc-host, jk2b .kpstick sticky header, kitPick board — one kit CSS line `.pc .kpc-host{position:relative;z-index:1}` (every POP + PANEL person card, law 11), KIT.md §98.20k; test-harness fix in look-family-scan.
+### VERDICT: ★ PASS — LAND READY review/kit-look-x2 38718450
+| gate | result |
+|---|---|
+| (A) K-PC-SCROLL — my ticket | kit-pop-scroll.js: LIVE 265b8b62 FAIL 1 of 2 (iPad maid @280: kpstick 5 / pctabs 15 points under plaques) → branch PASS on 3 seeds (1 + 3 + 1 scrolling cases, rest «no scroll box»). Picture iPad maid card scrolled 288 px, looked 3×: board slides UNDER Tính nết / Sở trường, the group tabs and the ✕ (before: on top of them) |
+| (B) mood ✕ flake | look-family-scan ×3 on the branch (one run under load with kit-hand-mount running) = LOOK-FAMILY PASS ×3 |
+| kit-std-scan REPORT_ONLY (my A/B, same box) | branch FAIL 16 (X06 court bare odds + X08 kone-t) = LIVE 16 — identical; no X22. B-QC's X22 «Tốn» glued in a hand card did not show here on either build and a `.pc .kpc-host` z-index line cannot touch a hand card → not this unit |
+| quickcheck (B-QC, vs LIVE b8f2bd02) | perf PASS (render 332/320, tab 667/697, buổi 2512/2605, tasks>200 52/61); G2 rules-one-source night card FAIL = LIVE alone too (B-QC box) |
+| laws | 9/11 one kit rule all cards; 10 no plaque over the card's fixed parts; 4 no number |
+
+## REVIEW 5 — b-chain (B-CHAIN CA-B1..B4) = review/b-chain-rvb6 91d48eb3 (review/b-chain-r2 7ec65d2a merged by me onto LIVE d127a760 → 265b8b62; assemble = LIVE list + jsangnay.js LAST; built rebuilt; no source conflict)
+KIT CHECK: reuses kitPanel (news, view) · kitRows · kitItem sm · kitDayTitle · kitNotice §42.2 chipGo · kitStageRail label · kbtn alt; new kit part K-SANG-NAY §107 = KEEPER OK (B-KIT-ROWS-5 17:40Z, fix in 7ec65d2a; re-OK B-KIT-ROWS-6).
+### VERDICT: ★ PASS — LAND READY review/b-chain-rvb6 91d48eb3 (on LIVE 265b8b62; LB-1 restacks on newer LIVE)
+| check | LIVE | branch (my runs) |
+|---|---|---|
+| b-chain-ca1 (walk default, 0 taps; chip «Đổi người» → picker change mode) | 6 FAIL | PASS (×2 builds: d127a760 merge + 265b8b62 merge) |
+| b-chain-ca2 (one kỳ ngộ result card; «Xong việc» chip) | 3 FAIL | PASS ×3, 1 run FAIL K2 (see note 1) |
+| b-chain-ca3 («Sáng nay» card) | 7 FAIL | PASS ×2 |
+| b-chain-ca4 (one Ban cung per tenure) | 3 FAIL | PASS ×2 |
+| tap bot morning (from the first new-day screen) | Fold 12 taps / 11 screens, iPad stuck (116) | Fold 7 / 6 (night Kính sự phòng + Bổng lộc hosted card + its Lễ nghĩa card), iPad 3 / 4 |
+| tap bot walk (kỳ ngộ) | LIVE bot stuck on «Chọn người theo hầu» card | Fold: 4 scene lines · pick · ONE result card (Đức +5, thiện cảm +80); no picker |
+| quickcheck 91d48eb3 --runs 5 | — | CORE GATES PASS (hooks 18) · old save ok · perf run 1 medians buổi 2491/1872 → re-run quickcheck.js --runs 7: render 317/325, tab 675/659, buổi 2296/2588, tasks>200 67/69 = LIVE level (day-life ceiling crossed by both) |
+Laws: 2 «NO MULTI-STEP CHAINS» verbatim — the picker step (CA-B1), the second result modal (CA-B2), the morning screen chain (CA-B3) folded; every FEATURE kept (picker on demand via chip / Tin báo, book on demand «Mở sổ» + rail «Tuần lục», news whole inside folds, gifts as kit tiles, hosted first choice plays in full). 3: kỳ ngộ result card names the real changes (Đức +5, Bình Nhi thiện cảm +80); Sáng nay rows name night / dawn / gifts / bạc once (one number per thing). 6c: kitReward is display-only (gain applied before the box) → held boxes lose nothing. 4: BAL.sangNay. 9: K-SANG-NAY keeper OK; its CSS is in the kit hand file.
+Pictures looked 3× (Fold + iPad): Sáng nay iPad = day title · Đêm qua / Hôm nay rows · 2 news folds · Tuần lục «Mở sổ» · Đồ phát tile · Bổng lộc rows · hosted Chu toàn / Bớt lễ nghĩa; Fold = same, scrolls («Kéo xuống»); kỳ ngộ pick card + result; Tin báo with «Đổi người» → picker «Hạnh Nhi / Lưu Chu / Tiểu Đức Tử / Giữ những người này / Đi một mình / Thôi» (the B1 chip shots the author had not taken).
+Notes (no FAIL): 1. ca2 K2 regex wants a number; an intel-only kỳ ngộ («biết thêm chuyện của Hoa Tú Uyển: Nàng ta không ưa …») names its result in words → widen the test, not the code. 2. Tin báo «Đổi người» go card reads «Tốn không · Được không» (kit §42.2 go row) → keeper may print what it opens. 3. Kỳ ngộ «3 taps» vs the 4 scene lines (D EV-SPEECH) = MAIN ruling pending — not judged. 4. Out of lane, LIVE: «Người bên cạnh» (jselxd) «Tiếp chuyện» → «ta không được gì, cũng không mất gì» (law 3); «Bổng lộc tháng ba» cắt xén card has 4 options (law 2 ≤ 3) followed by a second «Bổng lộc · Lễ nghĩa» card (chain candidate) → MAIN audit list. 5. No CHANGE.txt line for b-chain (lander may add one).
