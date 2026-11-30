@@ -5,7 +5,7 @@ KIT CHECK: reuses kitHand (§101), kitPick conf ✓ (.kbtn.khok.kpk-gob, BAL.kpk
 depth 3 · START_CTX ~4 % (1M window).
 
 ## Branch
-review/kit-hand-flip **9d19b885** = review/kit-tier-rows-r3 e6b7942b + LIVE origin/main 77352d20 (merge f19e8a25; only CHANGE.txt + built files conflicted, rebuilt) + 453a4452 + 9d19b885.
+review/kit-hand-flip **f893fa68** = review/kit-tier-rows-r3 e6b7942b + LIVE origin/main 77352d20 (merge f19e8a25; only CHANGE.txt + built files conflicted, rebuilt) + 453a4452 + 9d19b885 + d3be7dcd (turned card ≥ KIT_HAND.big.minBW 200 px: the hand shrinks for a card-tall room; kitHandFresh: the click ending the touch that lifted a locked card never drops it) + f893fa68 (kit-std-scan to the canon).
 
 ## What (one kit part, whole family — every kitHand: frame hand, stage Bàn bài via kstgPlate, kitHand.mount hosts; every kitPick plaque)
 - FRONT = picture + short name + the odds squares bar on the picture top (word hidden); no rows on the face.
@@ -26,7 +26,8 @@ review/kit-hand-flip **9d19b885** = review/kit-tier-rows-r3 e6b7942b + LIVE orig
 | kit-hand-clip | — | ALL OK (6) (first run FAIL 2 → fixed by the last-resort widen) |
 | kit-pick | — | ALL PASS both (✓ check rewritten: centred on the plaque bottom edge) |
 | kit-r4 | PASS | PASS |
-| kit-hand-mount | FAIL 4 (env) | see below |
+| kit-hand-mount | FAIL 4 (env) | iPad ALL PASS on d3be7dcd; Fold FAIL 1 = env: the tap hits the boot/loading cover `DIV.modal kpscene kload klife` (CDN slow in this container); the same Fold mount flow by hand (probe) lifts + turns + ✓ OK |
+| kit-std-scan REPORT_ONLY (KIT CHECK) | X06 12 · X08 4 | X06 12 · X08 4 (= base; X02 / X21 rewritten to the canon: Bàn bài front has no Tốn row, ✓ centred on the bottom edge) |
 Look-gate probe (kit-hand-flip-video.js): big card asp = hand card asp (Fold 1.352/1.352, iPad 1.467/1.467); ✓ dx 0–1 px, dy 0 px from the bottom-edge centre; back has no picture; plaque ✓ dx 1, dy −2/−3 px. Frame times in this headless software-GL container while recording video: p95 50 ms Fold / 67 ms iPad — NOT a device measure; the smoothness gate (OD 24/11 (f)) needs a real Fold + iPad measure.
 Test-tool note: kit-hand-god-video.js routes EVERY ctm.test request to the 24 MB page → the renderer is OOM-killed after the first card tap (looked like «page closed»); the new kit-hand-flip-video.js serves index.html only.
 
