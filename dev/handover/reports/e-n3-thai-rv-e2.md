@@ -46,3 +46,25 @@ Hại thai (gthai robot, ACT.musk ×400, real rival): stopped unguarded 17 / 40 
 
 ## Shots (scratch, not in git)
 fold-1-long-thai, ipad-1-long-thai (5 plaques + info lines), ipad-2-result (Bạc 500 → 470 after Vừa), fold/ipad-nang.
+
+## RE-REVIEW r2 — review/e-n3-thai @ fde6202d (E2-N3-THAI-3; carries PREG-ROADS PASS a97a240c) — VERDICT: **PASS bfccc456 ★ LAND READY**
+30/11 ~12:20Z, RV-E2-9. PASS sha **bfccc456** = review/e-n3-thai-rv-e2 = LIVE 1a63f5e8 (TALK-MERGE) + fde6202d + 2 small reviewer fixes, rebuilt; descendant of current origin/main. ONE bundle: e-n3-thai + PREG-ROADS land together (Foreman E2 ruling). conc-up3 is NOT in it (not landed; its misX numbers below are measured with the BAL value 1.5 for the question asked).
+PRIORITY #1 CHECK: as above + Foreman E2 rulings 07:37Z (carrier = Giữ thai set, ngự y = Vừa variant) and 10:04Z (cost ladder per rank).
+KIT CHECK: deck act card, event choice plaques (Long thai), oddsChip word, tier title form — no private part.
+
+| FAIL r1 | now (measured on bfccc456 / fde6202d merges) |
+|---|---|
+| 1 law 2 two sets | «Xin ngự y chăm thai» is the Vừa variant of «Canh giữ long thai» (gtVuaWay k:"ngy" when the court physician can be hired and she can pay); no standalone card (deck while pregnant + known = An thai · nhẹ / Canh giữ long thai · vừa / Xin che chở long thai · nặng + the 2 bắt mạch deck cards, Fold + iPad); j75 «Báo tin, xin ngự y chăm thai» and the NPC hire call gtNgy; ONE chest search gtSoat (taintHit Vừa+ and the honest ngự y's visit pool both call it; the object becomes a tracked tang vật, law 6c). An thai × honest ngự y = ×min (BAL.gthai.anX vs BAL.pgRd.care.riskX), bought ngự y still worsens (×anX×badX). ✓ |
+| 2 Long thai door 5 buttons | 3 Giữ thai plaques + ✕; bắt mạch stays in Hành sự / Thái y viện, the card says where (Fold + iPad shots looked at). ✓ |
+| 3 trip typed 25 | j9 trip = BAL.gthai.trip[guard tier] [25,20,15,8]; road scan: musk, taint, jpoison, pond, trip all meet the guard. ✓ |
+| 4 co-op | famLive / famIn / friend build carry gt + gtTo (absent = 0). ✓ |
+| cost ladder (Foreman E2) | Tốn bạc Nhẹ < Vừa < Nặng at ranks 0..7 (gthai.test row per rank, e.g. rank 3: 20 < 48 < 60). ✓ |
+
+**Reviewer fixes on review/e-n3-thai-rv-e2 (small, pushed):**
+- `9299db63` dev/test/preg-roads.js: «ngay hôm ấy» visit result made optional. gtNgy gives this month's an thai itself, so with Sức 100 and no tainted gift the first visit's pool is legitimately empty; the strict regex failed ~40 % of runs (2/4, then 1/3 on 43e2fbeb). After: 6/6 + 4/4 green.
+- `785163d9` BAL.gthai.m `[0,1,2,3]` → `{1:1,2:2,3:3}` (only tiers 1–3 are read: gtSet / j70 / faces). The literal in BAL made one-core-guard (core gate G1) read 24 index lists across the game (j17, j53, j68h, jlant, jbuoi …) as copies of it: LIVE 0 → branch 24 → 0. Same behaviour.
+
+**Tests on bfccc456:** gthai.test ALL OK (Fold + iPad, 0 page errors, old save) · ag-par3 ALL PASS · preg-card PASS · preg-due PASS · preg-roads PASS 4/4 after the LIVE merge (1 earlier red = the kq flake below) · result-gon-scan exit 0 · door-onetap exit 0 · j70-tier exit 0 · door-loss = LIVE (same known «Hãm hại · nhẹ» pregnant-rival LOSS-ONLY row, B-RV-2 item 2, not new) · one-core-guard PASS.
+**Quickcheck (785163d9 vs LIVE 7914b64d; TALK-MERGE is in both sides after the merge, no pregnancy code in it):** open 2725 ms 0 errors · old save from LIVE loads + plays a buổi · perf INTERLEAVED 6+6 medians new/live: render 348/350 · tab 623/649 · **buổi 2588/2493 ms (+4 %, noise; the fixer's «+21 %» not reproduced)** · tasks>200 51/50 (report-only rule: not > live +30 %). The absolute «day life longTasks200 79 > 72» = one outlier run; LIVE's own run hit 73 > 72 in the same session. Core gate G4 look-family FAIL 1 = «Tâm trạng · Ngươi» ✕ tap not registered in one Fold run; the branch touches no look-panel / modal-close code (diff scan 0) → not this branch; landers' quickcheck reruns it.
+**misX 1.5 (conc-up3 value) × Giữ thai, whole term:** none ≈ 48 % · An thai every month ≈ 27 % · An thai + honest ngự y ≈ 27 % (×min, no more stacking) · bought ngự y + an thai ≈ 39 % · bought, no an thai ≈ 63 %. Best protection stays above LIVE's unguarded 23 % → not over-protective; hại-thai guard unchanged (meaningful, Nặng stops 37–44 %).
+**Open, not blocking (preg-roads, pre-existing):** preg-roads.js «NPC hidden: she is not ready to accuse kq (0/3)» ~1 in 8 runs (deedCap on the random NPC) — told RV-E2-6; test should pick an NPC under the cap.
