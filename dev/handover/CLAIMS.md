@@ -1078,3 +1078,4 @@ RV-E2-37 (reviewer review/e2-parity-fix 9281bfb7, bundle-2 law-1 side patch) | r
 D-CHAIN-3 (fix RV-D-5 FAIL 1–2 + plot tap test: one pick face=tap, Đức in Tốn, Kèm shown, locked Nhờ bề trên Được) | review/d-chain-r2 (base 5ac8c29f) | session_01964izGC2teijU4or6EyXL8 (opus, Foreman D c2) | RUNNING | 30/11 22:52Z
 RV-E2-38 (re-reviewer review/e2-ht-seeks 89a29cfc7) | reports/e2-ht-seeks-rv2-e2.md | session_01DgYSWpYviESiFkVUxYPsdP (opus, Foreman E2 c5) | RUNNING | 30/11 23:01Z
 RV-E2-39 (reviewer review/e-n15-phuc a7e94447, robot ≥60/arm) | reports/e-n15-phuc-rv-e2.md | session_01DgYSWnN16PoHNxJqLKw548 (opus, Foreman E2 c5) | RUNNING | 30/11 23:12Z
+EV3-APPLY (push helper: apply EV-CHOICE3-3 patches jev3 + tap2 on review/ev-choice3-r2 004800ee, merge LIVE b8f2bd02, push) | review/ev-choice3-r2 | session_01964izDp3FJ4SZMXb9HdKCy (sonnet, Foreman D c2) | RUNNING | 30/11 23:21Z
