@@ -1285,10 +1285,10 @@ P2H.ilask=m=>{if(host()||!S||S.dead||!m||!m.e||!m.e.k)return;const pp={u:m.u,f:1
 CW.ilWant=(pp,how,pay)=>{p2say("iltake",{u:pp.u,k:pp.e&&pp.e.k,how,pay:pay||null})};
 P2H.iltake=m=>{if(!host()||!m)return;const f=friendEntry();const x=typeof ilFind==="function"?ilFind(m.u):null;
  if(f&&x&&String(x.own)===String(key(f))&&typeof ilTake==="function"){ilTake(x,f,m.how||"về");return}
- if(m.pay&&m.pay.bac>0)p2say("ilrefund",{bac:m.pay.bac|0,k:x&&x.e?x.e.k:m.k||""})};
+ if(m.pay&&m.pay.bac>0)p2say("ilrefund",{bac:m.pay.bac|0,k:x&&x.e?x.e.k:m.k||""});if(m.pay&&m.pay.iu)p2say("ilrefund",{iu:String(m.pay.iu)})/* EV-DECLINE-2: the piece she traded comes back to her */};
 /* refund: only when the piece left the host box before her answer came (her entry died meanwhile: while it lives, jil ilWeek keeps every
    other road off her pieces); no new player words (E ROOT: existing wording only) */
-P2H.ilrefund=m=>{if(host()||!S||S.dead||!(m&&m.bac>0))return;ap(S,{bac:m.bac|0})};
+P2H.ilrefund=m=>{if(host()||!S||S.dead||!m)return;if(m.iu&&typeof ilFind==="function"){const y=ilFind(m.iu);if(y&&y.at==="mkt"&&!y.own&&typeof ilTake==="function")ilTake(y,S,"trả lại")}if(m.bac>0)ap(S,{bac:m.bac|0})};
 CW.P2H=P2H;/* test hook (dev/test/coop-famops-unit.js) */
 function evIn(tg,n){if(S.dead)return;const v=RV(tg);if(!v||!v.alive)return;const d=evA(S,v,+n||0);if(d>0){try{log(`Tai mắt ${esc(friendName())} lén báo tin: chứng cứ với ${esc(v.name)} +${d}.`)}catch(e){}render()}}
 /* part D: the proof goes to the player who holds it, run by the host in that player's context */

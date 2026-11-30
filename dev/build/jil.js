@@ -189,8 +189,18 @@ const ilFx=pp=>pp&&pp.f&&pp.e&&pp.e.k?{e:pp.e,pr:pp.pr|0,at:pp.kind==="conf"?"nv
 const ilGo=(x,pp,how,pay)=>()=>{if(x.f){if(typeof COOPW==="object"&&COOPW.ilWant)COOPW.ilWant(pp,how,pay)}else ilTake(x,S,how)};
 /* EV-DECLINE (owner OD 29/11 ~20:24Z «Rồi nút chọn không chuộc đâu?»): a card that asks her to decide shows the NO road as a real card, never only ✕
    (a bare «Thôi» is the kit ✕, KIT 32.10): «Thôi, không chuộc» with its Tốn / Được / Mất; «Chuộc về» stays on show (greyed by the kit when bạc is short) */
-PEND.ilback=pp=>{const x=ilFx(pp)||ilFind(pp.u);if(!x||x.at!=="mkt"||x.own!=="me")return null;const nm=ilNm(x.e),pr=x.pr;const ok=S.bac>=pr;
- const O=[{n:"Chuộc về",fx:{bac:-pr},j67:`tốn: Bạc -${pr} · thành: ${nm} về lại rương`,go:()=>{ilGo(x,pp,"chuộc về",{bac:pr})();log(`Ngươi chuộc lại ${nm}: Bạc -${pr}.`)}}];
+/* EV-DECLINE-2 (law 2 Nhẹ·Vừa·Nặng, OD 27/11 ~00:46Z; every bạc road has a matching road): nhẹ = ask the eunuch to plead (Sức, odds word,
+   a miss makes the holder ask more) · vừa = «Chuộc về» (bạc, sure) ↔ «Đem <món> đổi lại» (her cheapest durable piece worth at least as much, sure;
+   law 6c: that piece goes to the holder outside, traceable in the box, it may be sold on) · the NO road stays a card. Numbers: BAL.il.ask*. */
+function ilSwapPick(x){const v=ilVal(x.e);if(!(v>0))return null;let best=null,bv=1e9;
+ for(const e of S.inv||[]){if(!e||typeof e!=="object"||!e.k||e===x.e||(x.e.iu&&e.iu===x.e.iu)||!ilDur(e)||e.lo||e.gh)continue;try{if(typeof dhIsItem==="function"&&dhIsItem(e))continue}catch(z){}
+  const w=ilVal(e);if(w>=v&&w<bv){best=e;bv=w}}return best}
+function ilSwapGive(e){ilOut(S,e);ilUid(e);const y=ilGone(S,e,"sell");if(y){y.own="";y.ret=1e9;y.by="đổi lại"}/* the holder's now (ownerless outside, like a resold piece): never offered back to her as HER ransom piece */}
+PEND.ilback=pp=>{const x=ilFx(pp)||ilFind(pp.u);if(!x||x.at!=="mkt"||x.own!=="me")return null;const nm=ilNm(x.e),pr=x.pr,B=BAL.il;const ok=S.bac>=pr;const sw=ilSwapPick(x),sn=sw&&ilNm(sw);
+ const O=[{n:"Nhờ thái giám dò hỏi xin về · nhẹ",fx:{suc:-B.askSuc},p:B.askP,j67:`tốn: Sức -${B.askSuc} · thành: người giữ nể mặt, ${nm} về lại rương · hỏng: người giữ đòi thêm, giá chuộc lên ${Math.round(pr*(100+B.askUp)/100)} bạc`,
+  go:()=>{if(roll(B.askP)){ilGo(x,pp,"xin về",null)();log(`Thái giám dò hỏi khéo, người giữ trả lại ${nm}.`)}else{if(!x.f)x.pr=Math.round(pr*(100+B.askUp)/100);log(`Người giữ ${nm} không chịu trả không, đòi thêm bạc.`)}}},
+  {n:"Chuộc về · vừa",fx:{bac:-pr},j67:`tốn: Bạc -${pr} · thành: ${nm} về lại rương`,go:()=>{ilGo(x,pp,"chuộc về",{bac:pr})();log(`Ngươi chuộc lại ${nm}: Bạc -${pr}.`)}}];
+ if(sw)O.push({n:`Đem ${sn} đổi lại · vừa`,fx:{},j67:`thành: ${nm} về lại rương · mất: ${sn} ra ngoài cung, người giữ có thể bán đi`,go:()=>{if(S.inv.indexOf(sw)<0)return;ilSwapGive(sw);ilGo(x,pp,"đổi lại",x.f?{iu:sw.iu}:null)();log(`Ngươi đem ${sn} đổi lấy ${nm}.`)}});
  O.push({n:"Thôi, không chuộc",fx:{},j67:`tốn: không · được: giữ bạc · mất: ${nm} còn ở ngoài cung; ít lâu sau có thể lại có tin`,go:()=>{log(`Ngươi không chuộc ${nm}; món đồ còn ở ngoài cung.`)}});
  return{who:pEunCourt("ped"),t:`<p>Thái giám Nội vụ phủ dò được <b>${nm}</b>, đồ cũ của ngươi, đang ở ngoài cung. Người giữ chịu đem vào nếu được chuộc Bạc ${pr}.</p>${ok?"":`<p class="past">Ngươi đang có Bạc ${S.bac}.</p>`}`,o:O}};
 /* confiscated: after the minimum wait she may atone to ask for it back (owner 13:20Z (5): back only through atonement, minimum wait) */
@@ -282,4 +292,4 @@ function ilRob(p,e,by){if(!e||!ilDur(e)||!p)return null;ilUid(e);
  return ilGone(p,e,"lost",{cause:"srv"})}
 window.ilRob=ilRob;
 /* §64 item events: the ransom / atonement dialogs show the piece in the picture frame; "Chuộc về" / "xin lại" fly it into the chest */
-setTimeout(()=>{try{IEV_PID.ilback=pp=>{const x=ilFx(pp)||ilFind(pp&&pp.u);return x?{e:x.e,acts:["back",null]}:null};IEV_PID.ilconf=pp=>{const x=ilFx(pp)||ilFind(pp&&pp.u);return x?{e:x.e,acts:["back",null]}:null}}catch(e){}},0);
+setTimeout(()=>{try{IEV_PID.ilback=(pp,m)=>{const x=ilFx(pp)||ilFind(pp&&pp.u);return x?{e:x.e,acts:((m&&m.opts)||[0,0]).map(o=>o&&/^Thôi/.test(o.n||"")?null:"back")}:null};IEV_PID.ilconf=pp=>{const x=ilFx(pp)||ilFind(pp&&pp.u);return x?{e:x.e,acts:["back",null]}:null}}catch(e){}},0);
