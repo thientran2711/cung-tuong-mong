@@ -960,7 +960,7 @@ RV-E2-9 (reviewer review/e-n3-thai ee2ff664) | reports/e-n3-thai-rv-e2.md | sess
 RV-E2-10 (reviewer review/e-n2-night 79376548) | reports/e-n2-night-rv-e2.md | session_01DgYSWoh84YjZQHQfcvmk2v (opus, Foreman E2) | RUNNING | 30/11 07:24Z
 F-CORE seat (c) core find-ability (MAIN 214 SIMPLIFY ORDER 06:25Z; nights/preg/plots ≤2 taps + night contest card law-2 set) | review/f-core | session_01UV1SzjHRu2wHXSSGGtApsh | RUNNING | 30/11 07:27Z
 F-RV2 review night-twoway fa917db4 (MAIN 214 FOR FOREMAN F 06:53Z) | review/night-twoway | session_01UV1SzhggabQbD1p7ThuSFG | RUNNING | 30/11 07:27Z
-E2-SIMPLIFY-B (SIMPLIFY ORDER MAIN 214 06:25Z, area b + HT/TH/KSP/Thái y gaps + before/after list) | review/e2-simplify-b | session_01DgYSWn2cGUxkRAvCp2BpXi (opus, Foreman E2) | RUNNING | 30/11 07:35Z
+E2-SIMPLIFY-B (SIMPLIFY ORDER MAIN 214 06:25Z, area b + HT/TH/KSP/Thái y gaps + before/after list) | review/e2-simplify-b | session_01DgYSWn2cGUxkRAvCp2BpXi (opus, Foreman E2) | DONE RV READY a9b03c55 | 30/11 07:35Z
 E2-N3-THAI-3 (fix RV-E2-9 FAIL 1..4, stack on preg-roads) | review/e-n3-thai | session_01DgYSWnjYdV5h8Zd4Hdnuru (opus, Foreman E2) | RUNNING | 30/11 07:37Z
 BUOI-PERF step (2) forced-layout/style writers (successor of BUOI-PERF-2) | review/buoi-perf-2 | session_01UV1Szk2E8J4MBRgWp2YMYi | RUNNING | 30/11 07:42Z
 E2-N15-PHUC-3 (fix RV-E2-8 FAIL 1..11) | review/e-n15-phuc | session_01DgYSWovs3xNi5LL9RiNiBh (opus, Foreman E2) | RUNNING | 30/11 08:10Z
@@ -969,3 +969,4 @@ E2-CONC-PERF (fix RV-E2-7 perf FAIL conc-up3) | review/conc-up3-r2 | session_01D
 RV-E2-12 (reviewer review/d-notice-fix e81af577, Foreman D) | reports/d-notice-fix-rv-e2.md | session_01DgYSWkbUA4f4BLUJJdSesa (opus, Foreman E2) | RUNNING | 30/11 08:34Z
 RV-E2-13 (reviewer review/e2-n1-rival 7048800f) | reports/e2-n1-rival-rv-e2.md | session_01DgYSWoLHB8rTLDv49oL4Te (opus, Foreman E2) | RUNNING | 30/11 08:36Z
 E2-STAFF-REFILL (RV-E2-3 follow-up: NPC household refill + pool exit) | review/e2-staff-refill | session_01DgYSWnzqtoyKezPcAowgud (opus, Foreman E2) | RUNNING | 30/11 08:46Z
+RV-E2-14 (reviewer review/e2-simplify-b a9b03c55) | reports/e2-simplify-b-rv-e2.md | session_01DgYSWpsBpqgFy4JCeogRoQ (opus, Foreman E2) | RUNNING | 30/11 08:54Z
