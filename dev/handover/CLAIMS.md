@@ -953,7 +953,7 @@ RV-E2-4 (reviewer review/e-n17-empday da412ba9) | reports/e-n17-empday-rv-e2.md 
 RV-E2-5 (reviewer review/e-n4-serv 80661e5f) | reports/e-n4-serv-rv-e2.md | session_01DgYSWmimEMuB6VgwMmDiyu (opus, Foreman E2) | DONE PASS d79ab72d | 30/11 06:44Z
 D «Chứng cứ» door (EVID-TRADE + 3-pool + Vu/Minh oan + D-BACK + act-card3 fixes) | review/d-evid-door | session_01964izF5gMtmR7opKzzoNNN | RUNNING | 30/11 06:51Z
 RV-E2-6 (reviewer review/preg-roads 35572c6e) | reports/preg-roads-rv-e2.md | session_01DgYSWmnJZDbaNTURH3UYYT (opus, Foreman E2) | RUNNING | 30/11 07:07Z
-RV-E2-7 (reviewer review/conc-up3 c3df7401) | reports/conc-up3-rv-e2.md | session_01DgYSWnA8iTgYrrpxDXnC1P (opus, Foreman E2) | RUNNING | 30/11 07:07Z
+RV-E2-7 (reviewer review/conc-up3 c3df7401) | reports/conc-up3-rv-e2.md | session_01DgYSWnA8iTgYrrpxDXnC1P (opus, Foreman E2) | DONE FAIL perf | 30/11 07:07Z
 RV-E2-8 (reviewer review/e-n15-phuc 6bf3be36) | reports/e-n15-phuc-rv-e2.md | session_01DgYSWopng3DAX2HYpHcAo5 (opus, Foreman E2) | RUNNING | 30/11 07:15Z
 RV-E2-9 (reviewer review/e-n3-thai ee2ff664) | reports/e-n3-thai-rv-e2.md | session_01DgYSWoFMWktR7muADcP2Bh (opus, Foreman E2) | RUNNING | 30/11 07:23Z
 RV-E2-10 (reviewer review/e-n2-night 79376548) | reports/e-n2-night-rv-e2.md | session_01DgYSWoh84YjZQHQfcvmk2v (opus, Foreman E2) | RUNNING | 30/11 07:24Z
@@ -964,3 +964,4 @@ E2-N3-THAI-3 (fix RV-E2-9 FAIL 1..4, stack on preg-roads) | review/e-n3-thai | s
 BUOI-PERF step (2) forced-layout/style writers (successor of BUOI-PERF-2) | review/buoi-perf-2 | session_01UV1Szk2E8J4MBRgWp2YMYi | RUNNING | 30/11 07:42Z
 E2-N15-PHUC-3 (fix RV-E2-8 FAIL 1..11) | review/e-n15-phuc | session_01DgYSWovs3xNi5LL9RiNiBh (opus, Foreman E2) | RUNNING | 30/11 08:10Z
 RV-E2-11 (reviewer review/d-evid-door a5c107c0, Foreman D) | reports/d-evid-door-rv-e2.md | session_01DgYSWpADUUTFCKxc7hFMAn (opus, Foreman E2) | RUNNING | 30/11 08:30Z
+E2-CONC-PERF (fix RV-E2-7 perf FAIL conc-up3) | review/conc-up3-r2 | session_01DgYSWmMGQt8qhhQ7TbWNnb (opus, Foreman E2) | RUNNING | 30/11 08:32Z
