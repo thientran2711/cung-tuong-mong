@@ -136,6 +136,10 @@ function cdRoadCard(p){let best=null;for(const t of cdHand(p)){const C=CDC[t.id]
 if(typeof nrPlay==="function")(function(){const o=nrPlay;nrPlay=function(v){let riv=null,c=null;try{riv=typeof nrRival==="function"?nrRival(v):null;c=riv&&riv!==v&&cdOf(riv)?cdRoadCard(riv):null}catch(e){c=null}
   if(!c)return o.apply(this,arguments);const N0=CDNR;CDNR={a:v,b:-BAL.cd.band[CDC[c.id].g]*cdStep(),on:0};let r;try{r=o.apply(this,arguments)}finally{const on=CDNR.on;CDNR=N0;
    if(on&&r){cdSpend(riv,c,"đỡ một hồi mưu");const ln=` Lá «${cdName(c)}» của ${riv===S?"ngươi":riv.name}: mưu của ${v.name} khó thành hơn ${BAL.cd.band[CDC[c.id].g]} bậc.`;if(typeof r==="object")r.me=(r.me||"")+ln}}return r}})();
+/* FIND-ABILITY (LIVE stage layout): the hud2 chips show only through the stage's Ân sủng column (jk3 k3AsRows) and the grouped status
+   (j79 KH_GRP); the «Bài» chip joins both as one more existing kit row (k3r row in jk3 k3AsRows / hc), so one tap on «Bài trên tay» opens the Kho bài
+   (k3Explain clicks the hud2 chip → cdOpen). No new kit part. */
+try{const g=KH_GRP.find(x=>x[0]==="Thời gian");if(g&&!g[1].includes("bai"))g[1].push("bai")}catch(e){}
 /* ban thưởng may bring a card (her and NPCs) */
 (function(){const o=bestow;bestow=function(p,why){const r=o.apply(this,arguments);try{if(p&&(p===S||p.alive)&&roll(BAL.cd.earn.bestow))cdEarn(p,{n:"Hoàng thượng",why})}catch(e){console.error(e)}return r}})();
 /* nợ ân → Ân tình cards */

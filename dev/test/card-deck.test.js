@@ -53,6 +53,7 @@ const t1=cdTok(S,"c_tai",{n:"test"});t1.at="hand";
   /* Kho bài opens; HUD chip shows */
   Q.length=0;cdOpen();ok(Q[0]&&Q[0].t==="Kho bài"&&Q[0].opts.length===d.kho.length+1,"Kho bài card with one option per card + close");Q.length=0;
   render();ok(document.querySelector('[data-hx="bai"]'),"HUD chip «Bài»");
+  ok((k3AsRows()||[]).some(r=>r[0]==="bai"),"stage Ân sủng column has the row «Bài trên tay» (find-ability on the LIVE layout)");
   /* old save: no S.cd → loads, deck made on first read */
   const sv=ser();delete sv.S.cd;for(const r of sv.R)delete r.cd;deser(JSON.parse(JSON.stringify(sv)));ok(!S.cd,"old save loads without a deck");ok(cdOf(S)&&S.cd.kho.length>0,"old save gets its starter on first read");
   const sv2=JSON.parse(JSON.stringify(ser()));deser(sv2);ok(S.cd&&S.cd.kho.length>0,"deck survives save/load");
