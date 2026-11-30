@@ -1,3 +1,33 @@
+# BUOI-PERF step (2) — BUOI-PERF-3 report (session_01UV1Szk2E8J4MBRgWp2YMYi, depth 1, START_CTX ~5 %) — RV READY review/buoi-perf-2 6525d653 (on top of review/buoi-perf 3c0aca07)
+PRIORITY #1 CHECK: OD ORDER MAIN 210 | main dev/build jroute/j9 (step 1 path), seats below | review/buoi-perf 3c0aca07 (step 1, in review by F-RV2), review/buoi-perf-wip (tools reused) | claims: CLAIMS row «BUOI-PERF step (2)» = this seat.
+KIT CHECK: reuses jscrv late guard (KIT §97.3), j79 odds meter fit (kitOdFit), jksize kszListCols3, jph wait line (KIT §59.1), j59 stage lay — NO visual change, same writes in the same task (pure perf, law 9 exception: proof below).
+
+## Method (new tools, dev/measure + dev/test)
+- buoi-force-trace.js: same save on both builds, CDP trace with stacks over N buổi turns → every FORCED style recalc / layout grouped by the JS frame that forced it (READER) and by the invalidations since the previous one (WRITER → READER); --inv per-node invalidation tracking; --sel CSS selector stats.
+- lib/cdn-cache.js (--net <dir> in force-trace, replay-ab, batch-same, pixel-same): CDN pictures through a local disk cache. FINDING: the old abort-all route made every picture fail → jscrv runs its HEAVY late guard (getComputedStyle on every element of every mutation) far more than a player's device does; measuring with pictures served is closer to the device.
+- buoi-force-table.js: before/after table per caller.
+## Root cause found
+Forced recalcs/layouts per 6 turns (iPad CPU 4x, traced): ~610 style / ~440 layout. The biggest owners were READ-AFTER-OWN-WRITE loops in kit seats (one forced style + layout per ELEMENT): scrvLateBg (per element of every scanned subtree: class write then the next element's getComputedStyle; scrvGround writes a CSS var on <html> mid-loop = whole-document recalc), kitOdFit1 (per odds card: class, verify read), jph wait-line batch (per picture: mark then rect), kszListCols3 (per list: lift data-kcols, read width, set), j59lay (stage clientLeft read after all figure writes).
+CSS selector matching (--sel) = ~5 % of recalc time → selectors are NOT the root; total RecalcStyle time is mostly the inherent full recalc after each render (≈1000 elements).
+## FIX (6525d653; source commit 66a29bea) — same family, one pattern: read every box first, then write
+| seat | change |
+| jscrv scrvLateBg | scrvLateBgs(list): all computed backgrounds, then all boxes, then the hide classes; the late-guard observer + scrvLateScan pass ONE list per callback |
+| j79 kitOdFit1 | kitOdFitN(list) in phases (kodw marks · reads · kodrow writes · verify reads · verify writes); kitOdFlush + the ResizeObserver pass the whole batch |
+| jksize kszListCols3 | text tests, lift marks, read widths, set marks |
+| jph kitPhWaitMark rAF batch | all rects / position / ::after content read first, then marks |
+| j59 j59lay | stage clientLeft/clientTop read with its box |
+Test hooks only under window.__kbpChk (jph, j59).
+## Proof
+| check | result |
+| buoi-batch-same.js (in ONE page at EVERY call: old 3c0aca07 per-element code runs first, recorded + undone, then the batch; jph/j59 box-stability hook) | PASS with pictures: fold+iPad × 2 lives × 8 turns: scrvLateBgs 49272 · kitOdFitN 1393 · jph 6912 · j59 709 · kszListCols3 32 checks, 0 bad. PASS without pictures (heavy guard): scrvLateBgs 55286 · kitOdFitN 1139 · jph 7761 · kszListCols3 44, 0 bad · 0 page errors |
+| buoi-pixel-same.js (Fold 755x1000 + iPad 1180x820, same save/seed, board + 3 sync turns, notes popup marked seen) | old→new: Fold 0-2 equal, step 3 differs; iPad all 4 differ by 167040 px. CONTROL new→new gives the SAME pattern (iPad 167040 px every step, Fold step 3) → page-timing noise, not this change |
+| force-trace table (6 turns, iPad CPU4x, traced; step1 → new) | style forced 608 → 439 · layout forced 445 → 301; scrvLateBg 114/1343 ms → scrvLateBgs 98/841 · kitOdFit1 90 → kitOdFitN 13 · jph batch 35 → 8 · kszListCols3 18 → 9 · j59lay border 14 → 0 |
+| replay-ab --net (step1 vs new, 4 lives × 8 turns × 2 reps; no life ends in the same game, matched by cards) | cards-matched lives: task 24467→23443, 42712→44099, 26281→23563 (median −1024 ms ≈ −4 %); style count −15…−20 %, style ms −2…−11 % (one +5 %) |
+| quickcheck.sh HEAD --runs 5 vs LIVE e4d1082a (= step 1 + step 2) | CORE GATES PASS · old save ok · medians new/live: render 344/331, tab 771/653, buổi 2347/2451, tasks>200 50/57; per run all 0-card day lives: buổi new 2004 2218 1987 3042 2690 vs live 2341 2173 3104 2748 2451; recalcN median 109 vs 160, layoutN 44 vs 65. Verdict line FAIL «day life longTasks200 103 > day ceiling 72» on ONE new run — the LIVE side had 80 in its run 1 too (same ceiling, noise; gate is MAIN's, untouched) |
+HONEST VERDICT: the forced recalc/layout COUNT falls 25–30 %, but wall/task time gains are small (≈ −4 % per buổi) because most RecalcStyle time is the full recalc after each render, which batching cannot remove. Bigger wins need FEWER full invalidations per render (render rebuilding #panel/#stage via innerHTML; body.kdlg-on / html CSS-var writes that invalidate the whole tree) — a step (3) design question for F ROOT 10, not done here.
+## HANDOVER (if a successor is opened)
+Worktree /home/user/wt/bp2 (review/buoi-perf-2), scratch /home/user/wt/bp2-out (cdn cache, save1.json, traces, logs). If step 1 lands first: rebase the 3 source/tool commits onto LIVE, rebuild, rerun buoi-batch-same (--net and without) + pixel-same (with the new→new control).
+
 # BUOI-PERF (MAIN 210, F) — BUOI-PERF-2 report (session_01UV1SzgxJuevjYT1TJ5joQo, depth 8, START_CTX ~4 %)
 PRIORITY #1 CHECK: OD/PROGRESS: PROGRESS_perf.md, PROGRESS_lag-play-2.md | main: jroute.js nextBuoi wrapper (the repaint), jrbatch.js (render hold, NOT used: WIP hold reverted), dev/tools/quickcheck.js | review/*: buoi-perf-wip (predecessor tools, reused), ag-deed-perf*, lag-play* (none touch this path) | claims: CLAIMS row BUOI-PERF = this seat.
 KIT CHECK: no visual change (no kit part touched; board passes skipped only when the board would be identical).
