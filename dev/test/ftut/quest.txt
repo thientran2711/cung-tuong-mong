@@ -1,0 +1,1 @@
+EVAL:JSON.stringify({todo:(typeof tq14Todo==="function"&&S.st&&S.st.ms)?tq14Todo(S.st.ms).map(q=>q.t+(q.ok?" ✓":"")):null,steps:(()=>{try{const G=kitGoalNow();return G&&G.C&&G.C.steps?G.C.steps.map(x=>(x.ok?"✓ ":"✗ ")+x.t):null}catch(e){return String(e)}})(),Q:Q.map(m=>m.t)})
