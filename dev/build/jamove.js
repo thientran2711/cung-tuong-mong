@@ -244,9 +244,21 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* ---- (7) F-CORE (law 2 CORE ≤2 taps, OD 30/11 ~08:05Z; BTN-COUNT v2.2 N4): «Tìm gặp» Hoàng thượng / «Ghé cung» Thái hậu from the Hậu cung card is
    the meeting itself (OD 27/11 ~00:32Z «acts only by MEETING the person» kept): when that walk lands her where he / she really is, the person's
    pop-up opens at once (as the consort «Tìm gặp» already does, j21 seeBtn) instead of a second tap on the stage. Reach only: same pop-up, acts, odds. */
-(function(){const want=k=>{AMV.meet={k,kind:k==="tn"?"th":"emp",t:Date.now()}};
- document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("[data-kgmgo],[data-acask]");if(!g||g.disabled)return;const k=g.dataset.kgmgo||g.dataset.acask;
-  if(g.dataset.acask&&!(typeof accState==="function"&&(accState(k)||{}).ask==="yk"))return;want(k)},true);
+(function(){const want=k=>{AMV.meet={k,kind:k==="tn"?"th":"emp",t:Date.now(),n:0}};
+ const mark=e=>{const g=e.target&&e.target.closest&&e.target.closest("[data-kgmgo],[data-acask]");/* window capture: runs before j41 / jbq document handlers (they stop the event); pointerdown too: a touch tap may fire its action on touchend (fast tap) */if(!g||g.disabled)return;const k=g.dataset.kgmgo||g.dataset.acask;
+  if(g.dataset.acask&&!(typeof accState==="function"&&(accState(k)||{}).ask==="yk"))return;want(k)};["pointerdown","click"].forEach(t=>window.addEventListener(t,mark,true));
  const g0=goTo;goTo=function(k){const m=AMV.meet;const r=g0.apply(this,arguments);
-  try{if(m&&m.k===k&&S&&S.place===k&&Date.now()-m.t<6e5){AMV.meet=null;if(popIdx==null&&!Q.length){const i=curPeople().findIndex(p=>p&&p.kind===m.kind);if(i>=0){popIdx=i;popMsg="";render()}}}}catch(err){console.error("amove meet",err)}
+  try{if(m&&m.k===k&&S&&S.place===k&&Date.now()-m.t<6e5){m.at=1;meetOpen()}}catch(err){console.error("amove meet",err)}
+  return r};
+ /* arrival cards (a chance meeting, a finished errand …) come first; the pop-up opens when they are closed, if she is still there */
+ function meetOpen(){const m=AMV.meet;if(!m||!m.at||!S)return;if(S.place!==m.k||S.dead||(m.done&&Date.now()-m.done>1e4)){AMV.meet=null;return}if(Q.length||popIdx!=null)return;
+  if(m.done&&!m.closed)return;m.closed=0;
+  const i=curPeople().findIndex(p=>p&&p.kind===m.kind);if(i<0)return;popIdx=i;popMsg=m.msg||"";m.done=m.done||Date.now();render()}
+ /* an arrival card (Kỳ ngộ, an errand done, a gift …) may come AFTER the pop-up opened and its closing clears the stage: for 10 s after the
+    meeting, closing such a card brings his pop-up back (only then; her own ✕ on the pop-up ends it) */
+ const c0=closeModal;closeModal=function(){const m=AMV.meet;const r=c0.apply(this,arguments);try{if(m&&m.done){m.closed=1;setTimeout(meetOpen,0)}}catch(e){}return r};
+ const h0=chooseM;chooseM=function(){const m=AMV.meet;const r=h0.apply(this,arguments);try{if(m&&m.done){m.closed=1;setTimeout(meetOpen,0)}}catch(e){}return r};
+ const r0=render;render=function(){const r=r0.apply(this,arguments);try{if(AMV.meet&&AMV.meet.at&&!AMV.meet.done&&!Q.length)setTimeout(meetOpen,0)}catch(e){}return r};
+ const a0=accAsk;accAsk=function(k){const m=AMV.meet;const r=a0.apply(this,arguments);
+  try{if(m&&m.k===k&&Q.length&&Q[0].btn==="Vào"&&/Được/.test(Q[0].t||"")){m.msg=`<p class="g">${Q[0].t}: ${String(Q[0].h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()}</p>`;closeModal()}}catch(err){console.error("amove meet ask",err)}
   return r}})();

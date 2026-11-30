@@ -12,7 +12,7 @@ const {chromium}=require('playwright');const [,,URL]=process.argv;
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:755,height:1000},reducedMotion:'reduce',serviceWorkers:'block'})).newPage();
  const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));p.setDefaultTimeout(0);
  await p.goto(URL,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof deal==='function',null,{timeout:0});await p.waitForTimeout(2000);
- const R=await p.evaluate(()=>{const R={};const ok=(k,c,info)=>{R[k]={pass:!!c,info}};
+ const R=await p.evaluate(async()=>{const R={};const ok=(k,c,info)=>{R[k]={pass:!!c,info}};
   for(const id of ['kload','kroul']){const x=document.getElementById(id);if(x)x.remove()}try{localStorage.clear()}catch(e){}SLOT=3;window.__bot=1;document.getElementById('title').hidden=true;
   for(let i=0;i<60;i++){start();if(!isSrv()&&!(typeof isKc==="function"&&isKc())&&!S.out)break}Q.length=0;S.preg=0;S.fert=0;S.pray=0;S.bac=500;S.suc=100;S.buoi=0;used=0;
   const cardOf=n=>{deal();return deck.findIndex(a=>a&&a.n===n)};
@@ -33,6 +33,14 @@ const {chromium}=require('playwright');const [,,URL]=process.argv;
   /* 5 */let A=[];try{A=talkOpts({kind:"emp"})}catch(e){}const names=A.map(a=>a&&a.n);
   ok("5 no dead «Chặn ngự giá» on the Hoàng thượng pop-up (not his flipped night)",!names.includes("Chặn ngự giá"),{names});
   ok("5b the night choice still lives in the flip card (jnf showChoice present)",typeof nfOdds==="function",{});
+  /* 7 MEET: «Tìm gặp» on the Hoàng thượng card (a yết kiến place) → granted → arrival cards closed → his pop-up opens, the grant line first */
+  let r7={};try{goTo("home");Q.length=0;used=0;S.buoi=0;popIdx=null;S.where=S.where||{};const PL=(typeof PLACES!=="undefined"?PLACES.map(x=>x.k||x):[]).concat(["thu","ntp","dtd","vuon","cc"]);const k=PL.find(x=>{S.where.emp=x;const st=accState(x)||{};return st.ask==="yk"&&!st.empAway})||null;if(k)S.where.emp=k;
+   window.__accStay=1;const ao=accAskO;accAskO=()=>100;const b=document.createElement("button");b.dataset.acask=k;document.body.appendChild(b);
+   b.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}));const mt=JSON.stringify(AMV.meet);const u0=used;accAsk(k);const q1=Q.map(m=>m.t+"|"+m.btn).join(";");accAskO=ao;b.remove();
+   await new Promise(r=>setTimeout(r,300));let g=0;while(Q.length&&g++<10){const m=Q[0];if(m.opts&&m.opts.length){const i=m.opts.findIndex(o=>/Thôi|Bỏ qua|Không/.test(o.n||""));chooseM(i<0?0:i)}else closeModal()}render();
+   await new Promise(r=>setTimeout(r,400));const p=popIdx!=null&&curPeople()[popIdx];r7={mt,u0,q1,used,k,place:S.place,kind:p&&p.kind,ppl:curPeople().map(x=>x&&x.kind).join(","),msg:String(popMsg||"").replace(/<[^>]+>/g,"").slice(0,90)};
+  }catch(e){r7={e:String(e).slice(0,160)}}
+  ok("7 Tìm gặp HT (granted) opens his pop-up on arrival, grant line shown",r7.kind==="emp"&&/Được yết kiến/.test(r7.msg||""),r7);
   /* 6 old save: a save written without any F-CORE field loads and deals */
   let o6=false,inf={};try{const j=JSON.stringify(ser());const o=JSON.parse(j);if(o.S)delete o.S.fert;deser(o);deal();o6=["Xem sổ thị tẩm","Bài thuốc dễ thụ thai"].every(n=>deck.some(a=>a&&a.n===n));inf={n:deck.length}}catch(e){inf={e:String(e).slice(0,160)}}
   ok("6 old save loads + deals the new cards",o6,inf);
