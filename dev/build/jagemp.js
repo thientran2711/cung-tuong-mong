@@ -64,13 +64,13 @@ function empDeckK(a){if(!a||!a.n)return"";if(EMPDECK[a.n])return EMPDECK[a.n];tr
 (function(){if(typeof runOpt!=="function")return;const ro=runOpt;runOpt=function(a){const r=ro.apply(this,arguments);try{if(r!=null&&a){const k=empDeckK(a);if(k)empMet(S,k,r)}}catch(e){}return r}})();
 Object.assign(window,{empOn,empSummon,empPick,empCustom,empSeat,empSeatPick,empMet,empMemF,empMemN,empWhyTxt,empBusy});
 /* PILLOW SLANDER (two-way row 24): ONE deed for her (j8 night2 option) and an NPC on her night (j75 rivalNight), BAL.tw.g.pillow */
-function pillowO(a,s){const G=BAL.tw.g.pillow.o;return G[0]+(a.an||0)/G[1]+(s||0)*G[2]-(DG()?G[3]:0)}
+function pillowO(a,s,t){const G=BAL.tw.g.pillow.o;return G[0]+(a.an||0)/G[1]+(s||0)*G[2]-(DG()?G[3]:0)-(t?(t.sung||0)/G[4]:0)+(a.tamco||0)/G[5]}/* WHISPER-TGT: + target (his favour for her) + speaker Tâm cơ, both sides */
 function pillowDo(a,t,o){const G=BAL.tw.g.pillow;const fx=(p,d)=>p===S?apply(d):ap(p,d);if(agTry(o)){const b=t.sung;fx(t,{sung:-G.hit});relAdd(a,t,-G.rel);return{ok:1,b,n:t.sung}}
  if(agSoft(o)){if(a===S)agSoftTxt(S,`Thì thầm nói xấu ${t.name}`);return{ok:0,soft:1}}fx(a,DG()?{sung:-G.dg[0],danh:-G.dg[1]}:{sung:-G.fail});return{ok:0}}
 /* the NPC on her night: keep quiet (BAL.ag.routine, as when she keeps her schedule) or speak against the one she resents most (her spite need,
    agSpite = hostility less what she already vented), mindPick with jmind's slip; the deed's own cost/odds as hers */
 function pillowNpc(v,sc){try{const T=others(v).filter(x=>x&&x!==v&&x.alive!==false&&!(x.out&&x!==S)&&agSpite(v,x)>0&&motiveOK(v,x,"provoke").ok);if(!T.length)return null;
-  const t=mindPickBy(T,x=>agSpite(v,x),v);if(!t)return null;const o=odA(v,pillowO(v,sc));const W=BAL.ag.road[agOrg(v)]||BAL.ag.road._;
+  const t=mindPickBy(T,x=>agSpite(v,x),v);if(!t)return null;const o=odA(v,pillowO(v,sc,t));const W=BAL.ag.road[agOrg(v)]||BAL.ag.road._;
   const sp=agSpN(agSpite(v,t))*W.spite;const G=BAL.tw.g.pillow;const u=sp*(G.hit/BAL.ag.unit)*(o/100)*agMW(v,"scheme");
   if(mindPick([["quiet",BAL.ag.routine/BAL.ag.unit],["say",u*BAL.ag.needW]],v)!=="say")return null;
   const r=pillowDo(v,t,o);AG.stat.by.pillow=(AG.stat.by.pillow||0)+1;try{agVent(v,t,"provoke")}catch(e){}
