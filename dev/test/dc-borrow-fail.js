@@ -5,7 +5,7 @@
       the failed loan is written in the Sổ ghi (law 6: honestly announced), and no Danh cut for a festival already gone (rv fix).
    Setup by game state only (festival day, no own trâm of the missing colour, the lender's piece taken away after the gate is drawn).
    usage: node dev/test/dc-borrow-fail.js <url> [shotDir]   (exit 0 = all pass) */
-const {chromium}=require('playwright');const URL=process.argv[2];const SHOT=process.argv[3]||'';
+const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const URL=process.argv[2];const SHOT=process.argv[3]||'';
 const SETUP=`(()=>{for(const id of ['kload','kroul']){const x=document.getElementById(id);if(x)x.remove()}try{localStorage.clear()}catch(e){}SLOT=3;window.__nlInner=1;document.getElementById('title').hidden=true;
  for(let i=0;i<60;i++){start();if(!isSrv())break}Q.length=0;$('modal').hidden=true;
  for(const k in FEST){if(!BAL.dc.fest[k])continue;const f=FEST[k];S.month=f.m;S.tuan=f.t[0];S.buoi=0;

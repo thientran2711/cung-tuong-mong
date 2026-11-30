@@ -4,7 +4,7 @@
    In the new build each save is loaded (deser): the open card is dropped (PEND.kyngo builds nothing — a kỳ ngộ is never rebuilt from a save),
    the encounter stays USED (S.ky.seen[id] and S.ky.got keep it, so it cannot fire again for free), the game renders, a buổi passes, 0 page errors.
    usage: git show origin/main:index.html > /tmp/old.html && node dev/test/kyngo-oldsave.js /tmp/old.html [N=12] */
-const {chromium}=require('playwright');const D=require('./lib/device');const http=require('http'),fs=require('fs'),path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const D=require('./lib/device');const http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'../..');const OLD=process.argv[2];const N=+(process.argv[3]||12);let VER='old';
 if(!OLD){console.log('usage: node dev/test/kyngo-oldsave.js <old index.html> [N]');process.exit(2)}
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(new URL(q.url,'http://x').pathname);if(p.startsWith('/__ver/')){VER=p.slice(7);return r.end(VER)}

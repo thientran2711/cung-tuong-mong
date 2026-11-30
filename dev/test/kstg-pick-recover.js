@@ -6,7 +6,7 @@
    do the answers come back by themselves within 3 s, and can a REAL tap choose one?  FAIL on LIVE = no recovery path.
    usage: node dev/test/kstg-pick-recover.js [index.html] [fold|ipad] [tries=8] */
 'use strict';
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path');const RT=require('./realtap.js');
+const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const fs=require('fs'),path=require('path');const RT=require('./realtap.js');
 const src=fs.readFileSync(path.join(__dirname,'lifeend-play.js'),'utf8');
 const LOOKS=src.match(/const LOOK=(\(exitSrc,allowNew\)=>\{[\s\S]*?return out\});\n/)[1];const EXS=src.match(/const EXIT_RE=\/(.*)\/i;/)[1];
 const GAME=path.resolve(process.argv[2]||path.join(__dirname,'../index.html'));const DEV=process.argv[3]||'ipad';const TRIES=+(process.argv[4]||8);

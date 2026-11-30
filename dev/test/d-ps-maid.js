@@ -3,7 +3,7 @@
    every dialog that follows (settle: click an enabled, uncovered button; report a dialog with no reachable button, a hidden queue, page errors),
    then a few buổi (Sang buổi) with the servant events (Kẻ hầu xin, Cung nữ bị ức hiếp, Phòng bị, Việc của kẻ hầu …).
    usage: python3 dev/build/assemble.py && node dev/test/d-ps-maid.js [seeds=3] [device=fold|ipad] [buoi=6]   → prints a table, exit 1 on a stopper */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const path=require('path');
 const SEEDS=+process.argv[2]||3,DEV=process.argv[3]||'fold',BUOI=+process.argv[4]||6;
 const VP={fold:{width:755,height:1000},ipad:{width:1180,height:820}}[DEV];
 const GAME=process.env.GAME||path.resolve(__dirname,'..','index.html');

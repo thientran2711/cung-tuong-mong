@@ -11,7 +11,7 @@
       resolves under the SAME name; j70Tick runs; 0 page errors.
    MUTANT (env MUT=all): the ladder replaced by every route (the old rule) → must FAIL.
    usage: git show origin/main:index.html > /tmp/old.html && node dev/test/j70-tier.js [/tmp/old.html] */
-const {chromium}=require('playwright');const D=require('./lib/device');const http=require('http'),fs=require('fs'),path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const D=require('./lib/device');const http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'../..');const OLD=process.argv[2]||'';const MUT=process.env.MUT||'';let VER=OLD?'old':'new';
 let NEWHTML=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
 if(MUT==='all')NEWHTML=NEWHTML.replace('window.j70Ladder=ladder70;','window.j70Ladder=(a,t,ms)=>{const o=[];for(const m of ms)for(const r of M70[m].R)o.push({m,r,i:tier70(r)});return o};');
