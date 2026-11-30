@@ -1033,7 +1033,7 @@ CLAIM per-origin start stats L1485 (ORDER MAIN 213 05:42Z, re-confirmed MAIN 216
 CLAIM L7 bundle-z perf (TASKS_OPEN OWNER SPLIT row F) | review/f-l7 | session_01UV1Szkm56MiNf8rCvcoiAN | RUNNING | 30/11 17:27Z
 CLAIM F-KHOST3 host-cover khideout options never dealt («Xử trí» s22r b22 + Nghỉ ngơi/Bắt mạch/Tin báo subfamily) | review/f-khost3 | session_01UV1SzkYqdRSfebv79e4Cde | RUNNING | 30/11 17:28Z
 RV-D-2 (BIG reviewer review/ev-choice3 5f95c72e) | review/ev-choice3-rvd | session_01964izGMDXfWxwDzc92shBp (opus, Foreman D) | DONE FAIL 1..4 (merge cee422ff), archived | 30/11 17:40Z
-RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e2.md | session_01DgYSWoD4rMgUhq2PvA1qv7 (opus, Foreman E2 c3) | DONE PASS 129d98dd (archived) | 30/11 17:31Z
+RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e2.md | session_01DgYSWoD4rMgUhq2PvA1qv7 (opus, Foreman E2 c3) | RUNNING | 30/11 17:31Z
 RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | session_01964izDdwGuPYcfwLjy8bBV (opus, Foreman D) | DONE FAIL 1..4 (merge 370b7aaa1), archived | 30/11 17:45Z
 CLAIM F-TUT tutorial coach loop (lit card off-screen; «Đi tới» when already here) | review/f-tut | session_01UV1SzhPdR1iwqK1tZYJnpG | RUNNING | 30/11 17:55Z
 RV-E2-26 (re-reviewer review/d-evid-door 97ec6aeb, with/after lc51-b, Foreman D area) | reports/d-evid-door-rv4-e2.md | session_01DgYSWoozZCrFs9HihuLJrg (opus, Foreman E2 c3) | DONE PASS 4a3dc3f2 | 30/11 17:54Z
@@ -1047,29 +1047,19 @@ RV-E2-28 (reviewer review/e2-home-guest 792e716f + small check review/le1-test-g
 EV-CHOICE3-2 (fix RV-D-2 FAIL 1..4: bạc-only tiers, draw-time picks, purse cap per L2897, real taps) | review/ev-choice3-r2 | session_01964izFYTvxkoH485qSMAKx (opus, Foreman D) | RUNNING | 30/11 19:20Z
 RV-E2-29 (reviewer review/e2-ev-tier7 e5d8e332) | reports/e2-ev-tier7-rv-e2.md | session_01DgYSWm15Da7Ls1AWdjQJJF (opus, Foreman E2 c4) | DONE FAIL 020ac049 (archived) | 30/11 19:20Z
 RV-E2-30 (reviewer review/e2-ht-seeks 2aa7b4be, on N17 60ebad77) | reports/e2-ht-seeks-rv-e2.md | session_01DgYSWkerJUDZjEe6m2mVUg (opus, Foreman E2 c4) | DONE FAIL d885b94f (archived) | 30/11 19:21Z
-E2-NIGHT-FLOW-2 (fix RV-E2-22 FAIL: FIX-6 hook 95 next-dead stale S.mg + preg-roads rerun) | review/e2-night-flow (base e2-night-flow-rv-e2 ab2a973c) | session_01DgYSWoeWJ3cG9scY5p1H6R (opus, Foreman E2 c4) | DONE RV READY 66b2cbab (archived) | 30/11 19:27Z
+E2-NIGHT-FLOW-2 (fix RV-E2-22 FAIL: FIX-6 hook 95 next-dead stale S.mg + preg-roads rerun) | review/e2-night-flow (base e2-night-flow-rv-e2 ab2a973c) | session_01DgYSWoeWJ3cG9scY5p1H6R (opus, Foreman E2 c4) | RUNNING | 30/11 19:27Z
 ITEM-USE (allotment items spent by existing buttons + every consumable spend shown before/after; OD 30/11 ~18:50Z + ~19:00Z) | review/f-item-use | session_01UV1SzmJ5fB5FYMoMSajqPA (opus, FOREMAN F c1) | RUNNING | 30/11 19:32Z
-RV-E2-31 (reviewer review/e2-excess b6f9b0318f rows 11+12 + small check review/le1-test-gaps) | reports/e2-excess-rv-e2.md | session_01DgYSWpH2keDnRsRWEVLgs8 (opus, Foreman E2 c4) | DONE PASS b8f2bd02 + le1-test-gaps c82d6387 (archived) | 30/11 19:32Z
+RV-E2-31 (reviewer review/e2-excess b6f9b0318f rows 11+12 + small check review/le1-test-gaps) | reports/e2-excess-rv-e2.md | session_01DgYSWpH2keDnRsRWEVLgs8 (opus, Foreman E2 c4) | RUNNING | 30/11 19:32Z
 F-RV4 (reviewer review/f-origin bd9c3a25) | reports/F-RV4.md | session_01UV1SziLi5ej1R8vTDYsZSF (opus, FOREMAN F c1) | RUNNING | 30/11 19:35Z
 E2-HOME-GUEST-2 (fix RV-E2-28 FAIL 1–5: actLineRaw warning, real tea, other palaces' servants, BAL must-visit list, real thiện cảm number) | review/e2-home-guest (base e2-home-guest-rv-e2 3090afe5) | session_01DgYSWpKT6uekf5HotqCTCp (opus, Foreman E2 c4) | DONE RV READY cd9078e0 (archived) | 30/11 19:35Z
 F-RV5 (reviewer review/f-item-use 51430372 part a) | reports/F-RV5.md | session_01UV1SzjtVnm6kfxks8ALXZh (sonnet, FOREMAN F c1) | RUNNING | 30/11 19:50Z
-E2-EV-TIER7-2 (fix RV-E2-29 FAIL: mg67 true-dupes only, RDHP identity, j70 «Hạ độc ngay» twin) | review/e2-ev-tier7 (base e2-ev-tier7-rv-e2 020ac049) | session_01DgYSWnxx2rhMXZDcqU9vZF (opus, Foreman E2 c4) | DONE RV READY 8c08a2ff (archived) | 30/11 19:47Z
+E2-EV-TIER7-2 (fix RV-E2-29 FAIL: mg67 true-dupes only, RDHP identity, j70 «Hạ độc ngay» twin) | review/e2-ev-tier7 (base e2-ev-tier7-rv-e2 020ac049) | session_01DgYSWnxx2rhMXZDcqU9vZF (opus, Foreman E2 c4) | RUNNING | 30/11 19:47Z
 E2-LDX-W0 (queue (a) ldX W0 zero-prize filter + family; (b) CA-E5 check report-only) | review/e2-ldx-w0 (on le1-bundle-2 2c058f7b) | session_01DgYSWptWgxEfySfGzpqZuH (sonnet, Foreman E2 c4) | DONE RV READY 60d239a8; CA-E5 already on LIVE (archived) | 30/11 19:48Z
 F-RV6 (reviewer review/f-tut b2da78b8, play-stopper) | reports/F-RV6.md | session_01UV1Szj3spgaqT8uKqXhtR8 (opus, FOREMAN F c1) | RUNNING | 30/11 20:06Z
 RV-E2-32 (reviewer review/e2-ldx-w0 60d239a8) | reports/e2-ldx-w0-rv-e2.md | session_01DgYSWnDCkkZZShGjqdecrY (sonnet, Foreman E2 c4) | DONE PASS 60d239a8 (archived) | 30/11 20:25Z
 E2-HT-SEEKS-2 (fix RV-E2-30 FAIL: real tea via ONE helper shared with HOME-GUEST, sg-card-scan DF row, zero pieces, season lines, seeks/year table) | review/e2-ht-seeks (base e2-ht-seeks-rv-e2 d885b94f) | session_01DgYSWqFXF8CHHxuJKgHMan (opus, Foreman E2 c4) | RUNNING | 30/11 20:26Z
-RV-E2-33 (re-reviewer review/e2-n1-rival c3602f7f, kit dep kit-tier-rows r6 + ta-ta KIT REQUEST) | reports/e2-n1-rival-rv4-e2.md | session_01DgYSWphjYJSbzXnLAdxQC3 (opus, Foreman E2 c4) | DONE PASS 5b85a21a (archived) | 30/11 20:33Z
+RV-E2-33 (re-reviewer review/e2-n1-rival c3602f7f, kit dep kit-tier-rows r6 + ta-ta KIT REQUEST) | reports/e2-n1-rival-rv4-e2.md | session_01DgYSWphjYJSbzXnLAdxQC3 (opus, Foreman E2 c4) | RUNNING | 30/11 20:33Z
 E2-N16 (TASKS_OPEN N16: list of 10–15 rare card-acts for sếp to pick, OD L2762/L2763; doc only) | dev/handover/reports/n16-rare-cards.md/.pdf | session_01DgYSWpf2KoaSAUePoVfdVq (opus, Foreman E2 c4) | DONE LIST READY bc9aeeed (archived) | 30/11 20:39Z
-RV-E2-34 (re-reviewer review/e2-home-guest cd9078e0) | reports/e2-home-guest-rv2-e2.md | session_01DgYSWpQr3ymSTL8oURrd4t (opus, Foreman E2 c4) | DONE FAIL 5f375440 (archived) | 30/11 20:40Z
+RV-E2-34 (re-reviewer review/e2-home-guest cd9078e0) | reports/e2-home-guest-rv2-e2.md | session_01DgYSWpQr3ymSTL8oURrd4t (opus, Foreman E2 c4) | RUNNING | 30/11 20:40Z
 E2-PARITY-FIX (side patch by E2-PREG-TAPS: bundle-2 role-parity NEW law-1 gaps — jgthai.js:111 NPC gt2/gt3 hidden-preg + maid cx2:chest + rest of LE-1 list) | review/e2-parity-fix (from le1-bundle-2 ea01b76a) | session_01DgYSWpGM4pcfs1xT8mGBrL (opus, Foreman E2 c4) | RUNNING | 30/11 20:47Z
 STORY-SPINE-B | review/story-spine-b | session_01964izEvA8MC71RHwA5CpbN (opus, Foreman D) | RUNNING | 30/11 21:25Z
-E2-N16-BUILD (OD 30/11 ~21:15Z L2965: build ALL 19 rare card-acts; unit 1 = 12 recommended, unit 2 = other 7) | review/e2-n16-cards | session_01DgYSWm7uF9ETfnjFzFgXTp (opus, Foreman E2 c4) | RUNNING | 30/11 21:26Z
-SS-TAG-A (STORY-SPINE step 7, origins 1–5) | review/ss-tag-a | session_01964izCjnVD8oM1RugtMnqA (opus, Foreman D) | DONE review/ss-tag-a 5229f22e → merge into story-spine-b, archived | 30/11 21:55Z
-SS-TAG-B (STORY-SPINE step 7, origins 6–9) | review/ss-tag-b | session_01964izD9fB18qoECWiyCjZW (opus, Foreman D) | DONE review/ss-tag-b d9c6de98 → merge into story-spine-b, archived | 30/11 21:57Z
-F-RV7 (reviewer review/f-item-use-b2 5b89f27a) | reports/F-RV7.md | session_01UV1SziRTL7r4yo6b8GTYVW (opus, FOREMAN F c1) | RUNNING | 30/11 21:46Z
-E2-N23 (TASKS_OPEN N23 toilette mock: check first, finish only what is missing) | review/e2-n23-toilette | session_01DgYSWnBqegvTXXmSv5htuM (opus, Foreman E2 c4) | DONE on review/mock-stage 92e8f54f; upload needs MAIN (archived) | 30/11 21:48Z
-E2-HOME-GUEST-3 (fix RV-E2-34 FAIL: one visit one card, tea at tap + stack count, must-visit both ways, applied deltas, robot dead paths) | review/e2-home-guest (base e2-home-guest-rv2-e2 5f375440) | session_01DgYSWoynfBR6ic2TYXKaoF (opus, Foreman E2 c4) | RUNNING | 30/11 21:48Z
-RV-E2-35 (re-reviewer review/e2-ev-tier7 8c08a2ff) | reports/e2-ev-tier7-rv2-e2.md | session_01DgYSWmW1mhN2YUWxrQXBdm (opus, Foreman E2 c4) | RUNNING | 30/11 22:07Z
-F-QC2 (standing QC + reviewer review/f-gate-log fd09cfc1) | reports/F-QC2.md | session_01UV1SziJ5KZroPsCHkakie5 (sonnet, FOREMAN F c1) | RUNNING | 30/11 22:27Z
-RV-E2-36 (re-reviewer review/e2-night-flow 66b2cbab) | reports/e2-night-flow-rv2-e2.md | session_01DgYSWkfxXsQSpWwwFyVHrh (opus, Foreman E2 c4) | RUNNING | 30/11 22:45Z
-B-KIT-ROWS-8 (B kit keeper, HANDOVER r9; §101 flip back words) | review/kit-* | session_01N1tNP5iVAQURiNqJAQsCfW (opus, FOREMAN B c4) | RUNNING | 30/11 22:46Z
