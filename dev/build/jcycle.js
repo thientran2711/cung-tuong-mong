@@ -267,7 +267,7 @@ function cyDeck(){if(!S||S.dead||S.out||(typeof isSrv==="function"&&isSrv()))ret
 
 /* ONE builder (role-parity part 2, law 1 + law 4): the two forgeries that hide a hidden pregnancy, for her deck (cyDeck) and an NPC
    consort's day plan (jagacts4 cx4:cycFix / cx4:cycMama, run by p3Run) — same cost, same odds (odA of the doer), same success / failure. */
-function cyHideCards(p){if(!p||!cyPreg(p)||!p.hidden||p.pregUnk||p.preg>3||p.out)return[];const me=p===S,c=me?cyb():null;if((me?c.hide:p.cyHide)===p.pregWk)return[];
+function cyHideCards(p){if(!p||!cyPreg(p)||!p.hidden||p.pregUnk||p.preg>BAL.preT.hideM/* PREG-CARD law 4 */||p.out)return[];const me=p===S,c=me?cyb():null;if((me?c.hide:p.cyHide)===p.pregWk)return[];
  const r=Math.min(7,p.rank||0),pw=p.pregWk,loyal=(p.maid&&p.maid.loyal)||50,ng=me?"ngươi":p.name;const set=()=>{if(me)c.hide=pw;else p.cyHide=pw};
  return [{n:"Sửa sổ nguyệt sự",t:`Đút lót Kính sự phòng ghi tháng nào ${ng} cũng báo, để không ai đoán ra tin vui.`,c:{bac:-B().hide[r]},o:odA(p,B().hideO),w:{},l:{},x:`sổ ghi ${ng} vẫn báo đều, giữ kín được thai · hỏng: Tổng quản biết chuyện của ${ng}`,dom:"Mưu kế",go:set,fail:()=>{p.ksKnows=1}},
   {n:"Dặn ma ma báo ngày giả",t:`Dặn ${p.maid&&p.maid.name?"ma ma "+p.maid.name:"ma ma trong cung"} cứ đúng kỳ lên Kính sự phòng báo như thường.`,c:{duc:-B().hideDuc},o:odA(p,B().hideMaidO+Math.round(loyal/B().hideMaid)),w:{},l:{},x:`sổ ghi ${ng} vẫn báo đều, giữ kín được thai · hỏng: ma ma lỡ lời, cả cung biết ${ng} có thai`,dom:"Mưu kế",go:set,
@@ -276,7 +276,7 @@ function cyHideCards(p){if(!p||!cyPreg(p)||!p.hidden||p.pregUnk||p.preg>3||p.out
 window.cyHideCards=cyHideCards;
 /* musk on a hidden pregnancy only for whoever read it in the book */
 function cyKnows(a,t){if(!a||!t||t.pregWk==null)return false;if(a===S)return !!(S.cyKnow&&S.cyKnow[t.id]===t.pregWk);if(t===S)return a.cyKnowMe===S.pregWk;return !!(a.cyKnow&&a.cyKnow[t.id]===t.pregWk)}
-if(typeof ACT==="object"&&ACT.musk){const ok0=ACT.musk.ok;ACT.musk.ok=function(a,t){if(ok0.apply(this,arguments))return true;try{return !!(t&&cyPreg(t)&&t.hidden&&a&&(a.bac||0)>=30&&cyKnows(a,t))}catch(e){return false}}}
+if(typeof ACT==="object"&&ACT.musk){const ok0=ACT.musk.ok;ACT.musk.ok=function(a,t){if(ok0.apply(this,arguments))return true;try{return !!(t&&cyPreg(t)&&t.hidden&&a&&(a.bac||0)>=BAL.actBac.musk/* PREG-CARD law 4 */&&cyKnows(a,t))}catch(e){return false}}}
 
 /* ---------- 5. NPCs ---------- */
 function foes(){return liveRivals(true).filter(v=>v.alive&&!v.out&&!v.coop&&hostility(v,S)>=netTh(v,"host"))}

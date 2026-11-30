@@ -81,16 +81,35 @@ const ng0=night;night=function(p){p=p||S;if(p!==S)return ng0.apply(this,argument
  try{r=ng0.call(this,p)}finally{log=L0}
  if(!was&&S.preg&&!S.fake){S.pregUnk=1;S.hidden=true;S.pregDisc=wk()+3+R(4)}return r};
 function pregFind(){if(!S||S.dead)return;if(!S.preg){S.pregUnk=0;return}if(!S.pregUnk)return;if(wk()<(S.pregDisc||0)&&S.preg<4)return;
- S.pregUnk=0;const m=S.preg;const canHide=S.hidden&&S.preg<=3;
- const h=`<p>Mấy hôm nay ${S.maid?`cung nữ ${S.maid.name}`:"cung nữ"} thấy ngươi biếng ăn, hay buồn nôn, liền mời thái y.</p><p><b class="g">Thái y bắt mạch: ngươi đã có thai.</b> ${pregTxt(S,false)}.</p>${canHide?`<p class="past">Ngươi có thể giấu thai đến hết tháng thứ 3, hoặc báo tin để được sủng ái.</p>`:""}`;
+ S.pregUnk=0;const m=S.preg;const canHide=pregCanHide(S);
+ const h=`<p>Mấy hôm nay ${S.maid?`cung nữ ${S.maid.name}`:"cung nữ"} thấy ngươi biếng ăn, hay buồn nôn, liền mời thái y.</p><p><b class="g">Thái y bắt mạch: ngươi đã có thai.</b> ${pregTxt(S,false)}.</p>`;
  log(`<span class="g">Thái y bắt mạch: ngươi đã có thai.</span> ${pregTxt(S,false)}.`);Q.push(pregCard(h,canHide))}
 /* save r6 (LAW 11, the «.opts=» family): the finding card got its keep-secret / announce options AFTER the literal (card.opts=…), so it was a code
    card made at the week flip — the step write left it out and, S.pregUnk being cleared, a reload lost the choice for good (the census parsed only
    literals). Now made by a registered generator (body, can-hide): written {rk,ra}, made again on load with the same two answers */
-const pregCard=rcpReg("pregFind",(h,canHide)=>{const card={ev:1,t:"Thái y bắt mạch",who:pDoc(),h};/* ev: keep secret / announce is an EVENT choice (KIT 28.6; reviewer r7: its opts are set after the literal, so it slipped) */
- if(canHide)card.opts=[{n:"Giữ kín, dặn thái y không nói",fx:{},x:"giấu thai đến hết tháng thứ 3 · phi tần chưa biết để nhắm vào thai",go:()=>{S.hidden=true;log("Ngươi giữ kín tin có thai.")}},
-  {n:"Báo tin cho Hoàng thượng",fx:{sung:6,th:5},x:`các phi tần ghen +${ghenN(BAL.ghen.preg)} · kẻ ác có thể nhắm vào thai`,go:()=>{S.hidden=false;ghenAll(BAL.ghen.preg,"ngươi mang long thai");log("Ngươi báo tin có thai.")}}];
+/* PREG-CARD (owner OD 30/11 ~01:20Z «giấu thai là mình được gì và mất gì», law 3): ONE card «Báo hay giấu thai» — when the thái y finds it,
+   and again from the hidden chip «Giấu thai N/T tuần» (j19 HUD, the Ân sủng cell) while it can still be hidden. Every road says Tốn / Được / Mất
+   from what the code really does (no new mechanics):
+   · Giấu: musk «Bỏ xạ hương» and «Mua chuộc bà đỡ» need a known pregnancy (j8 ACT.musk / catswap ok: !t.hidden) — except a foe who read the
+     Kính sự phòng book (jcycle cyKnows; monthly roll BAL.cyc.npcRead); no Sủng / Thái hậu gain; when the month count passes BAL.preT.hideM the
+     belly shows (j8 pregMonthP) and every consort's ghen rises all the same (BAL.ghen.preg); seen at Thái y viện (BAL.thy.seenPreg).
+   · Báo tin: Sủng / Thái hậu quý ngươi BAL.tw.g.ann[0..1] at once; every consort's ghen +ann[2]; the evil now know (musk / catswap open).
+   The Hành sự act «Báo tin có thai» (j2) reads the same road (pregAnnRoad). */
+function pregHideM(){return BAL.preT.hideM}
+function pregCanHide(p){p=p||S;return !!(p&&p.preg&&!p.fake&&p.hidden&&!p.pregUnk&&!p.out&&p.preg<=pregHideM()&&!(p===S&&typeof isSrv==="function"&&isSrv()))}/* the servant road keeps its own hidden-pregnancy road (j42) */
+function pregHideLeft(p){p=p||S;return Math.max(1,pregHideM()*TUAN.length-pregWkN(p)+1)}
+function pregAnnRoad(act){const A=BAL.tw.g.ann;/* act: the Hành sự act card (Thành / Bại / Kèm rows) says it as «kèm:», the event card as «mất:» */return {fx:{sung:A[0],th:A[1]},x:`${act?"kèm":"mất"}: mọi phi tần ghen +${ghenN(A[2])}, kẻ ác biết ngươi có thai (có thể bỏ xạ hương hay mua chuộc bà đỡ tráo con)`,
+ go:()=>{S.hidden=false;ghenAll(A[2],"ngươi mang long thai");log(`Ngươi báo tin có thai; mọi phi tần ghen +${ghenN(A[2])}.`)/* the Sủng / Thái hậu numbers: the choice line adds «Sủng a → b» (j3 logChoice) */}}}
+function pregHideX(){const A=BAL.tw.g.ann,n=pregHideLeft(S);
+ return `được: kẻ ác chưa biết để bỏ xạ hương hay tráo con · mất: lỡ phần thưởng báo tin (Sủng và Thái hậu quý ngươi), ${n} tuần nữa bụng lộ thì phi tần vẫn ghen +${ghenN(BAL.ghen.preg)} · kèm: kẻ tra sổ Kính sự phòng đoán ra: ${chanceW(BAL.cyc.npcRead)} mỗi tháng, bị thấy ở Thái y viện: ${chanceW(BAL.thy.seenPreg)}`}
+const pregCard=rcpReg("pregFind",(h,canHide)=>{const card={ev:1,showOut:true,t:"Báo hay giấu thai",who:pDoc(),h};/* ev: an EVENT choice (KIT 28.6); showOut: law 3 (OD 30/11 01:24Z) — this one matter shows its Được / Mất before the tap */
+ if(canHide&&pregCanHide(S)){const n=pregHideLeft(S),a=pregAnnRoad();card.h=h+`<p class="past">Còn ${n} tuần (hết tháng thứ ${kitNumVi(pregHideM())}) thì bụng lộ, cả cung đều biết. Báo tin sớm thì được thưởng; giấu thì kẻ ác chưa biết mà nhắm vào thai.</p>`;
+  card.opts=[{n:"Giấu thai",fx:{},x:pregHideX(),go:()=>{S.hidden=true;log(`Ngươi giấu thai: còn ${pregHideLeft(S)} tuần bụng mới lộ, phi tần chưa ai biết.`)}},
+  {n:"Báo tin cho Hoàng thượng",fx:a.fx,x:a.x,go:a.go}]}
  else card.btn="Đã hiểu";return card});
+/* the hidden chip / Ân sủng cell opens the same card (owner OD 30/11 01:20Z (2): she can decide later) */
+function pregAskCard(){return pregCard(`<p>${pregTxt(S,true)}. Phi tần chưa ai biết.</p>`,true)}
+window.pregAskCard=pregAskCard;window.pregCanHide=pregCanHide;window.pregAnnRoad=pregAnnRoad;window.pregHideLeft=pregHideLeft;window.pregHideM=pregHideM;
 window.pregFind=pregFind;
 /* before it is found nobody knows: the tablet still treats her as not pregnant (no second conception: night() skips) */
 const nc0=nightCh;nightCh=function(p){p=p||S;if(p===S&&S.pregUnk&&S.preg){const k=S.preg;S.preg=0;try{return nc0.call(this,p)}finally{S.preg=k}}return nc0.apply(this,arguments)};

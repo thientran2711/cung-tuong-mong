@@ -82,7 +82,7 @@ const p0=pregMonthP;pregMonthP=function(p){if(!p||!p.preg||p.fake||(p!==S&&khGue
  if(p.preg+1<=pregTermM()){const [x,why]=khPgRisk(p);p.pgK=p.pgR=p.pgS=0;if(x>0&&roll(agCap(x))){const G=BAL.pgRisk;p.preg=0;p.hidden=false;ap(p,{suc:-G.misSuc});p.misN=(p.misN||0)+1;khStat("mis_cause");khHit(p,K.mis,K.misScar,"b");p.khBook=0;
   return ev+(me?`<span class="r">Ngươi ${why}, động thai, sảy mất đứa bé.</span> Sức -${G.misSuc}. `:`${p.name} động thai, sảy mất đứa bé. `)}}
  p.pgK=p.pgR=p.pgS=0;
- const birth=p.preg+1>=10;const off=birth?khRecOff(p):0,mism=!!p.pregMismatch,od=!!p.khOd;
+ const birth=p.preg+1>pregTermM();/* PREG-CARD: the last typed term boundary (law 4, one term BAL.preT.termM) */const off=birth?khRecOff(p):0,mism=!!p.pregMismatch,od=!!p.khOd;
  const n0=(p.kids||[]).length,s0=p.stillN||0,h0=p.hardN||0,m0=p.misN||0,ch0=p.choiceN||0;
  const disc=me&&S.thy?S.pregDisc:null;/* F9: the thái y mạch án holds the month the pregnancy was found */
  const br0=birthRisk,st0=BAL.mort&&BAL.mort.birth?BAL.mort.birth.stillP:0;

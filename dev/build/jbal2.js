@@ -1009,7 +1009,7 @@ BAL.kh={on:1,ageFrom:30,agePer:1.2,capMin:30,maxBase:40,maxPer:.6,tmpMax:40,
  birth:10,birthScar:2,hard:15,hardScar:5,still:10,stillScar:2,mis:6,misScar:1,closeMo:18,close:6,closeScar:1,
  ocuMo:1,ocuHeavy:10,ocuScar:2,ocuIll:25,ocu:5,illSt:1,sick:3,poisonScar:4,rec:.5,recCare:.5,tonic:3,tonicMo:1,oldScar:2,
  illLo:50,illP:4,thyLo:80,thyBad:50,faceLo:45};
-BAL.preT={/* PREG-DUE (owner 29/11 ~23:58Z): termM = months of a full term (birth when the month count passes it, j8 pregMonthP); the chip reads «Mang thai N/T tuần», T = termM × tuần a month */termM:9,m8:1.5,m9:4,lowSuc:3,lowSucAt:30,lowKh:3,khLo:40,age:.2,ageFrom:35,die8:40,die9:15,od:8,odHard:1.5,odStill:3,odOmen:30,omenDanh:2,
+BAL.preT={/* PREG-DUE (owner 29/11 ~23:58Z): termM = months of a full term (birth when the month count passes it, j8 pregMonthP); the chip reads «Mang thai N/T tuần», T = termM × tuần a month */termM:9,/* PREG-CARD (owner OD 30/11 ~01:20Z): hideM = the last month a pregnancy can stay hidden (the belly shows when the month count passes it, j8 pregMonthP; «Báo hay giấu thai» j75) */hideM:3,m8:1.5,m9:4,lowSuc:3,lowSucAt:30,lowKh:3,khLo:40,age:.2,ageFrom:35,die8:40,die9:15,od:8,odHard:1.5,odStill:3,odOmen:30,omenDanh:2,
  evi:2,lsW:3,accEv:3,accP:20,ageMax:3,recDefend:20,recSlack:1,recMin:2,recMax:9,
  mot:{rkGap:1},drug:{bac:40,o:60,perY:6,suc:10,sucF:25},npcDrug:60};
 BAL.pgRisk={freeKhac:6,khac:.25,rain:1,freeSuc:40,work:.05,lowSuc2:3,lowSuc2At:50,lowSucAt:30,lowSuc:8,misSuc:20,cap:4};
