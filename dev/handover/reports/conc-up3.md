@@ -1,3 +1,8 @@
+# RV-E2-7 CORRECTION (reviewer, 30/11): measured numbers on the SHIPPED values (the bot below ran other values)
+- A pregnancy with no protection is lost ≈ 41 % (LIVE ≈ 20 %), NOT «≈ 1 in 3 / LIVE ≈ 13 %»; an thai every month ≈ 24 % (LIVE 11 %); with PREG-ROADS «Ngự y chăm thai» + an thai ≈ 13 %; a bought physician ≈ 58 %. Newborn dies in month 1: 10 % (LIVE 3); child dies young: 30 % (LIVE 12).
+- Robot on the shipped build (Sủng 60, 5 lives × 60 months, seed 7000): her ≈ 30 % per night she can conceive (ordinary tuần reads 20–39, fertile tuần 40–59+); 1.45 conceptions / 0.77 births / 0.43 losses a year; NPC 1.60 conceptions a consort-year; palace 6.3 births and 5.2 losses a year; children born alive by year 1–5: 4.5 / 10.3 / 17.5 / 22.3 / 27. Full table: dev/handover/reports/conc-up3-rv-e2.md (handover branch).
+
+---
 # CONC-UP3 — SECOND PASS (owner 30/11 ~06:40Z overwrote the target; this section is the live one, the first pass below is history)
 Owner verbatim (via MAIN 213): «Cái gì mà đêm thường chỉ có 5% vậy trời? Bộ mày tính là một đời ở trong game mà tao chỉ đẻ có 1-2 đứa hay gì? Vừa phải thôi chứ. Tức là mày cứ cho nó đẻ đi. Nhưng mà mày có thể cho tỷ lệ chết hoặc là tỷ lệ khó sinh hay là tỷ lệ sảy thai cao hơn hay thế nào đó để mình kiểm soát lại dân số. Nhưng mà tại sao mày cứ cho cái tỷ lệ thụ thai thấp như vậy? Bởi tao thấy tao cứ được lật thẻ hoài mà có được thụ thai đâu.»
 NEW TARGET (MAIN): ≈ 30 % an ordinary night, ≈ 60 % fertile; population held AFTER conception. Budget order (MAIN 214): ONE short bot run only.
