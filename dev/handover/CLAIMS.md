@@ -950,7 +950,7 @@ F-RV2 (F reviewer, successor of F-KHOST-RV; BUOI-PERF re-review) | n/a | session
 RV-E2-3 (reviewer review/staff-cap-2 9ee4d62b) | reports/staff-cap-2-rv-e2.md | session_01DgYSWnMCUKsgkMzvU6oMzN (opus, Foreman E2) | RUNNING | 30/11 06:30Z
 RV-E2-4 (reviewer review/e-n17-empday da412ba9) | reports/e-n17-empday-rv-e2.md | session_01DgYSWnPtgi743jwdVCXsco (opus, Foreman E2) | RUNNING | 30/11 06:38Z
 - (30/11 06:48Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-TOPBAR = kit hand (keeper B-KIT-ROWS-2 signs off) — S7 owner 30/11 ~06:10Z: TOP BAR always visible, no frame/dialog/modal/scene/plaque/overlay covers it; branch review/kit-topbar-r1.
-RV-E2-5 (reviewer review/e-n4-serv 80661e5f) | reports/e-n4-serv-rv-e2.md | session_01DgYSWmimEMuB6VgwMmDiyu (opus, Foreman E2) | RUNNING | 30/11 06:44Z
+RV-E2-5 (reviewer review/e-n4-serv 80661e5f) | reports/e-n4-serv-rv-e2.md | session_01DgYSWmimEMuB6VgwMmDiyu (opus, Foreman E2) | DONE PASS d79ab72d | 30/11 06:44Z
 D «Chứng cứ» door (EVID-TRADE + 3-pool + Vu/Minh oan + D-BACK + act-card3 fixes) | review/d-evid-door | session_01964izF5gMtmR7opKzzoNNN | RUNNING | 30/11 06:51Z
 RV-E2-6 (reviewer review/preg-roads 35572c6e) | reports/preg-roads-rv-e2.md | session_01DgYSWmnJZDbaNTURH3UYYT (opus, Foreman E2) | RUNNING | 30/11 07:07Z
 RV-E2-7 (reviewer review/conc-up3 c3df7401) | reports/conc-up3-rv-e2.md | session_01DgYSWnA8iTgYrrpxDXnC1P (opus, Foreman E2) | RUNNING | 30/11 07:07Z
