@@ -10,12 +10,11 @@
      both full body left / right, the line box sits UNDER whoever speaks, OD ~04:10Z s9); ~09:30Z RESULT per girl (the called girl zooms up + lights from her row; hương nang → she steps
      aside; ban hoa → she backs out of the screen; next; HER turn on her own background, big) + ~04:40Z (kept / ban hoa have their OWN background).
    Off for bots / tests (window.__bot, window.__selxNoSc) and outside the 3 days. Calm / reduced motion = the kit shows lines at once (cues still fire). */
-/* ONE placeholder table (CREDIT HOLD 24/11: no art generation here; Foreman C paints the keys on the right, then only this table changes) */
-const SELX_ART={gate:"img/ev-nhap-cung.webp",rooms:"img/ev-nhap-cung.webp",sanh:"img/ev-nhap-cung.webp",dong:"img/ph-event-light.webp",tay:"img/ph-event-light.webp",bac:"img/ph-event-light.webp",
- yard:"img/ev-tuyen-tu.webp",hall:"img/ev-te-le.webp",call:"img/ev-te-le.webp",huong:"img/ev-tuyen-tu.webp",banhoa:"img/ev-tuyen-tu.webp"};
-const SELX_ART_TODO={gate:"selx-gate (cửa Bắc, xe tú nữ)",rooms:"selx-rooms (sân Dưỡng Tú viện, ma ma chia sở)",sanh:"selx-tiensanh",dong:"selx-so-dong",tay:"selx-so-tay",bac:"selx-so-bac",
- yard:"selx-yard (sân chờ)",hall:"selx-hall (điện tuyển)",call:"selx-call (xướng danh)",huong:"selx-huongnang (her OWN background, kept)",banhoa:"selx-banhoa (her OWN background, sent home)",
- fig:"full figures: Giáo tập ma ma, Tổng quản thái giám (today: the maid / eunuch figure sets)"};
+/* ONE table of the painted stage backgrounds (E-N19-ART 30/11: every key is now Foreman C's painting on the CDN, img/selx-*.webp; OD 24/11 ~04:40Z + ~08:10Z: every big event has its OWN background). A missing painting = ART REQUEST at the end of dev/handover/FOREMAN_C_STATUS.md, never a placeholder here. */
+const SELX_ART={gate:"img/selx-gate.webp",rooms:"img/selx-rooms.webp",sanh:"img/selx-tiensanh.webp",dong:"img/selx-so-dong.webp",tay:"img/selx-so-tay.webp",bac:"img/selx-so-bac.webp",
+ yard:"img/selx-yard.webp",hall:"img/selx-hall.webp",call:"img/selx-call.webp",huong:"img/selx-huongnang.webp",banhoa:"img/selx-banhoa.webp"};
+/* still unpainted (ART REQUEST): the two full figures only */
+const SELX_ART_TODO={fig:"full figures: Giáo tập ma ma, Tổng quản thái giám (today: the maid / eunuch figure sets)"};
 function selxArt(k){const s=SELX_ART[k]||SELX_ART.hall;try{return typeof IMG_U==="function"?IMG_U(s):s}catch(e){return s}}
 function selxScOk(){try{return selxDaysOn()&&typeof kitScene==="object"&&typeof kitDialogue==="object"&&!window.__bot&&!window.__selxNoSc&&!!document.querySelector("header.hud")}catch(e){return false}}
 /* ---- one scene at a time; the card under it is hidden while it plays; deferred steps (podium, ban hoa) run when it ends or is replaced ---- */
