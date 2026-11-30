@@ -971,7 +971,7 @@ RV-E2-13 (reviewer review/e2-n1-rival 7048800f) | reports/e2-n1-rival-rv-e2.md |
 RV-E2-13 (reviewer review/e2-n1-rival 7048800f) | reports/e2-n1-rival-rv-e2.md | session_01DgYSWoLHB8rTLDv49oL4Te (opus, Foreman E2) | DONE FAIL 1..2 | 30/11 08:36Z
 E2-STAFF-REFILL (RV-E2-3 follow-up: NPC household refill + pool exit) | review/e2-staff-refill | session_01DgYSWnzqtoyKezPcAowgud (opus, Foreman E2) | RUNNING | 30/11 08:46Z
 RV-E2-14 (reviewer review/e2-simplify-b a9b03c55) | reports/e2-simplify-b-rv-e2.md | session_01DgYSWpsBpqgFy4JCeogRoQ (opus, Foreman E2) | DONE PASS d457c91e | 30/11 08:54Z
-B-KIT-ROWS-3 (kit keeper r3: rolled dialog option face Bại/Kèm + receiver cards rcvCard/RCVJ face + staff speaker portrait + r2 fix items; after r3: KIT_REQUESTS L173 Kho bài card face) | review/kit-tier-rows-r3 | session_01N1tNP4m5ukwGqaRkJ82HfM | RUNNING | 30/11 09:43Z
+B-KIT-ROWS-3 (kit keeper r3: rolled dialog option face Bại/Kèm + receiver cards rcvCard/RCVJ face + staff speaker portrait + r2 fix items; after r3: KIT_REQUESTS L173 Kho bài card face) | review/kit-tier-rows-r3 | session_01N1tNP4m5ukwGqaRkJ82HfM | ROLLED → B-KIT-ROWS-4 | 30/11 09:43Z
 E2-NOTICE-FIX-4 (fix RV-E2-12 FAIL, helping Foreman D) | review/d-notice-fix | session_01DgYSWok2SNjjpfd41vrBSc (opus, Foreman E2) | RUNNING | 30/11 09:41Z
 E2-ODDS-WORD (RV-E2-14 F1 chanceW → word() + F2 look-alike) | review/e2-odds-word | session_01DgYSWpJT4u3pEn6Lircten (sonnet, Foreman E2) | DONE RV READY ac2b082c | 30/11 09:56Z
 E2-N1-RIVAL-3 (fix RV-E2-13 FAIL) | review/e2-n1-rival | session_01DgYSWkZxNZT3As9u4eCRBY (opus, Foreman E2) | RUNNING | 30/11 10:13Z
@@ -981,3 +981,4 @@ F-RV3 (reviewer BUOI-PERF step 2 review/buoi-perf-2 6525d653) | n/a | session_01
 B-KIT-PERF (kit hand: K-PERF-RECALC #3/#1/#4 iPad style-recalc kit CSS, Foreman F request 10:39Z) | review/kit-perf-recalc | session_01N1tNP6Lc4Zdw7uiUoMWFHe | RUNNING | 30/11 10:45Z
 RV-D-EVSPEECH (reviewer review/ev-speech-r2 56afed28, Foreman D) | review/ev-speech-r2-rvd | session_01964izDT89RP4fWh5QdKyPA (opus, Foreman D) | RUNNING | 30/11 11:45Z
 EV-SPEECH-3 (EV-SPEECH-2 item b: iPad two-pane for long-story rd cards, kit hand jkdvch) | review/ev-speech-r3 | session_01964izDxvnHF6QxBSZiPnc7 (opus, Foreman D) | RUNNING | 30/11 11:45Z
+B-KIT-ROWS-4 (kit keeper r4: finish r3 98cc09ee badge-hand iPad clip regression + KIT READY; KEEPER OKs D jkdvch ev-speech-r2/r3, E2-N1-RIVAL-3; Kho bài card face) | review/kit-tier-rows-r3 | Foreman B R4c2 / opening | RUNNING | 30/11 11:50Z
