@@ -28,8 +28,11 @@ function selxDaysOn(){return !!(S&&!S.dead&&S.selx2&&S.selx2.days)}
 function selxDaysFit(){const k=S&&S.origin&&S.origin.k;return !!k&&k!=="cnv"&&!selxHoaThan(k)}/* FIRSTCARD-2 (MAIN 156 (a)): cn meets the 3 selection days like every tú nữ origin (the one-card contest ended ~¾ of cn lives at once) */
 function selxZ(){return S.selx2}
 /* who is who: ids in the save, objects in S.selx2.girls (until the contest) or rivals (the kept, after it) */
-function selxBy(id){if(id==="me")return S;const Z=S.selx2;return (Z.girls||[]).find(v=>v.id===id)||(Z.keptV||[]).find(v=>v.id===id)||(rivals||[]).find(v=>v.id===id)||null}
-function selxAll(){const Z=S.selx2;return (Z.girls&&Z.girls.length?Z.girls:(Z.keptV||[])).filter(Boolean)}
+/* the kept tú nữ of this selection, never a null slot (coop-thin-g g4s: her store on the host held a null in keptV → selxCarry threw at the edict;
+   law 11: every keptV reader goes through here) */
+function selxKept(Z){return ((Z&&Z.keptV)||[]).filter(v=>v&&typeof v==="object")}
+function selxBy(id){if(id==="me")return S;const Z=S.selx2;return (Z.girls||[]).find(v=>v.id===id)||selxKept(Z).find(v=>v.id===id)||(rivals||[]).find(v=>v.id===id)||null}
+function selxAll(){const Z=S.selx2;return (Z.girls&&Z.girls.length?Z.girls:selxKept(Z)).filter(Boolean)}
 function selxMet(v){try{return v===S||!!(S.selx2.met||{})[v.id]||k61Named(v)}catch(e){return false}}
 function selxNm(v){if(v&&v!==S&&!v.tuNu){let k=false;try{k=k61Named(v)}catch(e){}return k&&v.name?v.name:"công công"}/* RV-SELX13 4: the cast eunuch (a real court eunuch, selxEunuch) */return v===S?"ngươi":selxMet(v)?v.name:"một vị tú nữ"}/* owner OD 24/11 ~22:14Z (KIT §98.15): an unnamed person = «một vị tú nữ», never «lạ mặt / chưa quen» */
 /* RV-SELX (law 7/11): a LIST of girls names the met ones, then counts the strangers in words (was «một vị tú nữ, một vị tú nữ, …») */
@@ -293,17 +296,17 @@ function selxEdict(){selxQEndOut();const Z=S.selx2;const X=S.selx;X.tier=X.step+
  log(`Tuyển chọn (${KC2SW[X.tier]}): phong ${RANKS[rank].n}.`);Z.done=1;Z.days=0;
  selxCarry();selxClock();
  const row=(v,rk)=>{try{return kitNewsRankRow(v,{rank:rk,how:v===S?"":selxMet(v)?"quen ở "+BAL.selx.lodge.n:""})}catch(e){return `<p>${v===S?S.name:v.name}: ${RANKS[rk].n}</p>`}};
- const rows=[row(S,rank)].concat((Z.keptV||[]).map(v=>row(v,v.rank||0))).join("");
+ const rows=[row(S,rank)].concat(selxKept(Z).map(v=>row(v,v.rank||0))).join("");
  const m={t:"Tin sắc phong",h:`<p>Chiều tối, thái giám Nội vụ phủ tới ${BAL.selx.lodge.n} tuyên chiếu. Mỗi người quỳ nhận, rồi theo cung nữ về nơi ở mới.</p>${rows}`,btn:"Về nơi ở mới",onClose:()=>{try{kcSnapReset()}catch(e){}selxPhanCung(()=>deal())}};Q.unshift(m)}
 /* MAIN 118 (b) / OD ~09:20Z «PHÂN CUNG»: after the edict, which palace + host she (and each kept girl, law 1) lives in, by the thiện cảm of Hoàng thượng / Hoàng hậu /
    Thái hậu from the selection days. Foreman D builds the rule; THE HOOK = window.phanCungEdict({list:[{p, fav:{E,T,H}}], then}) — it calls then() when its scene ends.
    Not built yet → then() at once (the old palFix placement stays). */
-function selxPhanCung(then){const Z=S.selx2||{};const list=[{p:S,fav:Object.assign({},Z.fav||{})}].concat((Z.keptV||[]).map(v=>({p:v,fav:Object.assign({},(Z.favG||{})[v.id]||v.__fav||{})})));
+function selxPhanCung(then){const Z=S.selx2||{};const list=[{p:S,fav:Object.assign({},Z.fav||{})}].concat(selxKept(Z).map(v=>({p:v,fav:Object.assign({},(Z.favG||{})[v.id]||v.__fav||{})})));
  if(typeof window.phanCungEdict==="function"){try{return window.phanCungEdict({list,then})}catch(e){console.error("phanCungEdict",e)}}then()}
 /* MAIN 118 law 1 scan row 20: the selection-days thiện cảm goes into the palace — Hoàng thượng → Sủng, Thái hậu → her favour, Hoàng hậu → her favour; the kept girls the same */
 function selxCarry(){const Z=S.selx2;const C=BAL.selx.carry,F=Z.fav||{};if(Z.carried)return;Z.carried=1;
  S.sung=Math.max(0,(S.sung||0)+(F.E||0)*C.E);spAdd(S,"th",(F.T||0)*C.T);spAdd(S,"hh",(F.H||0)*C.H);
- for(const v of Z.keptV||[]){const f=(Z.favG||{})[v.id]||v.__fav||{};v.sung=Math.max(0,(v.sung||0)+(f.E||0)*C.E);spAdd(v,"th",(f.T||0)*C.T);
+ for(const v of selxKept(Z)){const f=(Z.favG||{})[v.id]||v.__fav||{};v.sung=Math.max(0,(v.sung||0)+(f.E||0)*C.E);spAdd(v,"th",(f.T||0)*C.T);
   const q=(selxRoyals().find(x=>x[0]==="H")||[])[2];if(q&&typeof q==="object"&&f.H)try{relAdd(v,q,(f.H||0)*C.H)}catch(e){}}}
 /* MAIN 118 (a): the 3 days = BAL.selx.days tuần (OD ~07:05Z); the clock moves at the edict (j8 wk() = turn · tuần-per-month + tuan) */
 function selxClock(){const Z=S.selx2;if(Z.clock)return;Z.clock=1;const n=BAL.selx.tuan;S.tuan=(S.tuan||0)+BAL.selx.days;while(S.tuan>=n){S.tuan-=n;S.turn=(S.turn||0)+1}}
@@ -386,7 +389,7 @@ function selxRmT(R){const tok=k=>(selxRoyals().find(x=>x[0]===k)||[])[2];const T
 /* the kept girls enter the world once, on the host; on the guest they stay her own copies for her news card until the host's world arrives */
 (function(){const o0=selxNpcOut;selxNpcOut=function(L){if(!selxCo())return o0.apply(this,arguments);const Z=S.selx2;Z.out=Z.out||[];
  for(const x of L){if(x.v===S||x.v.__done)continue;x.v.__done=1;if(x.kept){x.v.rank=selxRank(x.v,x.step,{k:"_",r0:x.v.r0});selxHuong(x.v)}else Z.out.push({id:x.v.id,name:x.v.name,face:x.v.face,hue:x.v.hue,sc:x.sc,ban:1})}
- Z.girls=[];if(worldOn())selxRoomIn(Z.keptV)};window.selxNpcOut=selxNpcOut})();
+ Z.girls=[];if(worldOn())selxRoomIn(selxKept(Z))};window.selxNpcOut=selxNpcOut})();
 function selxRoomIn(mine){const R=S&&S.selxRm;if(!R||R.in||!worldOn())return;R.in=1;const own=new Map((mine||[]).map(v=>[v.id,v]));
  /* one order on both seats: the guest's live diff (jcoophl "a" ops) adds new world people in id order (Object.keys of the id map), so the host adds the kept girls in that same id order (not by score) */
  for(const r of (R.res||[]).slice().sort((x,y)=>(+x.id||0)-(+y.id||0))){if(!r.kept||rivals.some(v=>v.id===r.id))continue;const g=(R.g||[]).find(v=>v.id===r.id);const v=own.get(r.id)||(g?selxJ(g):null);if(!v)continue;
