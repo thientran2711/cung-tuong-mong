@@ -78,8 +78,8 @@ const card=p=>p.evaluate(()=>{const m=document.querySelector('#modal');return m&
   /* (6) old save: a save without gt / gtTo loads and reads guard 0 */
   const old=await p.evaluate(()=>{const s=JSON.parse(JSON.stringify(S));delete s.gt;delete s.gtTo;s.preg=2;const keep=S;try{S=s;return{on:gtOn(S),card:!!gtCard().opts.length}}finally{S=keep}});
   ok(old.on===0&&old.card,`${name} old save (no gt fields): guard 0, card builds`);
-  await p.evaluate(()=>{S.preg=0;S.gt=0;Q.length=0;try{$("modal").hidden=true}catch(e){}deal()});
-  const cauRun=await p.evaluate(()=>{const i=deck.findIndex(a=>/^Cầu con · nặng/.test(a.n));const s=S.bac;act(i);return{pray:S.pray,fert:S.fert,bac:s-S.bac,log:String((S.logs||[])[0]&&S.logs[0].t||S.logs&&S.logs[0]||"").replace(/<[^>]+>/g,"").slice(0,160)}});
+  await p.evaluate(()=>{S.preg=0;S.gt=0;S.pgCare=null;S.bac=Math.max(S.bac||0,500);S.suc=Math.max(S.suc||0,90);S.pray=0;S.fert=0;used=0;S.dead=false;Q.length=0;try{$("modal").hidden=true}catch(e){}deal()});/* E2-N3-THAI-3: a fresh buổi (the steps above spend khắc / bạc), so the Cầu con run is not starved */
+  const cauRun=await p.evaluate(()=>{const i=deck.findIndex(a=>/^Cầu con · nặng/.test(a.n));const s=S.bac;const dbg={i,lock:i>=0&&deck[i].lock,t:i>=0&&deck[i].t,Q:Q.length,used,dead:S.dead,out:S.out};act(i);return{dbg,pray:S.pray,fert:S.fert,bac:s-S.bac,log:String((S.logs||[])[0]&&S.logs[0].t||S.logs&&S.logs[0]||"").replace(/<[^>]+>/g,"").slice(0,160)}});
   ok(cauRun.fert>0&&cauRun.bac>0,`${name} Cầu con · nặng runs: ${JSON.stringify(cauRun)}`);
   ok(!errs.length,`${name} no page errors ${errs.slice(0,3).join(' / ')}`);
   await p.close()}
