@@ -150,14 +150,16 @@ const URL='file://'+path.resolve(U0||'dev/index.html');
   s=await host(true);ck(s.none||(s.here&&s.hate&&s.pop!=null&&s.n===1&&!/cáo bệnh không tiếp/.test(s.msg)&&/không dám cáo bệnh/.test(s.msg)),`she is Hoàng hậu at a hating host: ${JSON.stringify(s).slice(0,220)}`);
   /* 17: natural run — 160 steps at home; at every modal draw no visitor holds two announcement cards */
   s=await p.evaluate(async()=>{S.rank=Math.min(S.rank,3);S.hg=null;Q.length=0;try{closeModal()}catch(e){}S.place="home";const vis=m=>m&&(m.__hg!=null?m.__hg:(m.who&&Array.isArray(m.who.w)&&m.who.w[0]==='r'&&hgCardOf(m,RV(m.who.w[1]))?m.who.w[1]:null));
-   const st={draws:0,dbl:0,ex:[],hg:0,own:0,ownW:0,steps:0};const sm=showModal;showModal=function(){const r=sm.apply(this,arguments);try{st.draws++;const C={};for(const m of Q){const id=vis(m);if(id==null)continue;C[id]=(C[id]||0)+1}
+   const st={draws:0,dbl:0,ex:[],hg:0,own:0,ownW:0,steps:0,un:0,unx:[]};const sm=showModal;showModal=function(){const r=sm.apply(this,arguments);try{st.draws++;const C={};for(const m of Q){const id=vis(m);if(id==null)continue;C[id]=(C[id]||0)+1}
      for(const id in C)if(C[id]>1){st.dbl++;if(st.ex.length<4)st.ex.push(Q.filter(m=>vis(m)==id).map(m=>m.t).join('+'))}const m=Q[0];if(m&&m.__hg!=null)st.hg++;else if(vis(m)!=null){st.own++;if(m.__hgW)st.ownW++}}catch(e){}return r};
    for(let i=0;i<160&&!S.dead;i++){st.steps++;if(S.place!=="home"&&!S.confined&&!S.out){try{goTo("home")}catch(e){}}
     for(let k=0;k<8&&Q.length&&!S.dead;k++){showModal();const M=document.getElementById('modal');const B=[...M.querySelectorAll('.opt[data-m]')].filter(b=>b.offsetParent&&!b.disabled);if(B.length)B[Math.floor(Math.random()*B.length)].click();else{try{closeModal()}catch(e){Q.shift()}}}
     try{const ov=document.getElementById('ov');if(ov&&!ov.hidden)ov.hidden=true}catch(e){}S.mg=null;
-    if(used<3&&Math.random()<.7){try{if(can(1))spend(1);j95sync()}catch(e){}}else{try{nextBuoi()}catch(e){}}if(Q.length)showModal()}
+    if(used<3&&Math.random()<.7){try{if(can(1))spend(1);j95sync()}catch(e){}}else{try{nextBuoi()}catch(e){}}if(Q.length)showModal();
+    /* nobody of another palace stands on her stage without a card (in the queue) or a «received» answer */
+    try{if(S.place==="home"&&hgOn()){const kh=j95kh();for(const x of homePeople()){const v=x&&x.ref;if(!v||v===S||!rivals.includes(v)||sameHouse(S,v))continue;const stx=S.hg&&S.hg.st[v.id];if(stx==="in"||Q.some(m=>m&&(m.__hg===v.id||hgCardOf(m,v))))continue;st.un++;if(st.unx.length<4)st.unx.push(v.name+':'+stx+':'+String(S.roster.P['v'+v.id][kh]))}}}catch(e){}}
    showModal=sm;return st});
-  ck(s.dbl===0,`natural ${s.steps} steps at home: draws ${s.draws}, hg cards ${s.hg}, own visit cards ${s.own} (wrapped ${s.ownW}), double ${s.dbl} ${s.ex.join(' / ')}`);
+  ck(s.dbl===0&&s.un===0,`natural ${s.steps} steps at home: draws ${s.draws}, hg cards ${s.hg}, own visit cards ${s.own} (wrapped ${s.ownW}), double ${s.dbl} ${s.ex.join(' / ')}, unannounced on her stage ${s.un} ${s.unx.join(' / ')}`);
   if(errs.length){ck(false,'page errors '+errs.slice(0,3).join(' / '))}
   console.log(r.join('\n'));await p.close()}
  console.log(bad?'FAIL '+bad:'PASS');await b.close();process.exit(bad?1:0)})();
