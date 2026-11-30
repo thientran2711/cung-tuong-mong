@@ -28,10 +28,10 @@ function maMeRun(s,o){const m=ownerOf(s);if(!maMeOk(s,m))return"";asC(s,"accuse"
  if(typeof rcvCard==="function")rcvCard("maidAccMe",{s:s.sid,m:key(m)},"Cung nữ tố chủ",m);return""}
 PEND.maidAccMe=pp=>{const s=servById(pp.s),m=byKey(pp.m);if(!maMeOk(s,m))return null;const A=SRVA.accuse,wa=srvWa("accuse",s,m);
  return{who:pServ(s),t:`<p>${s.name}, cung nữ của ${m.name}, quỳ trước ngươi: “Nô tỳ biết chuyện của chủ, không dám giấu nương nương.”</p><p>Nàng kể ${typeof kitNumVi==="function"?kitNumVi(s.sec):s.sec} chuyện ${m.name} làm trong cung.</p>`,
-  o:[{n:"Xét tội theo lời khai",fx:{},x:`được: ${m.name} bị xét tội, chứng cứ rành rành; ${s.name} về hầu ngươi làm chứng`,
+  o:[{n:"Xét tội theo lời khai",fx:{},x:`được: ${m.name} ${punResTxt(m,"vua")}; ${s.name} về hầu ngươi · kèm: ${m.name} Sủng ${balSg(-BAL.pun.fallSung)}`,/* law 3: the real result of fall(m,…,"vua") (jpun punResTxt + BAL.pun.fallSung); a named clause stays that person's (K-FACE-RCV) */
       go:()=>{if(!maMeOk(s,m))return;asAp(s,wa);s.sec=0;const a0=ACTX.a;ACTX.a=S;try{fall(m,"bị cung nữ tố giác, chứng cứ rành rành")}finally{ACTX.a=a0}
        asOut(s,"hh");try{(S.staff=S.staff||[]).push(s);s.out=0}catch(e){}log(`Ngươi xét tội ${m.name} theo lời khai của ${s.name}; ${s.name} về hầu ngươi.`)}},
-     {n:"Gạt đi, không tin",fx:{},x:`được: ${m.name} giữ nguyên phẩm vị · kèm: ${s.name} Sức ${balSg((A.l||{}).suc||0)}; chủ nàng mỗi tháng có thể biết nàng phản: ${chanceW(nv(m,"betrayFind"))}`,
+     {n:"Gạt đi, không tin",fx:{},x:`được: ${m.name} không bị xét tội · kèm: ${s.name} Sức ${balSg((A.l||{}).suc||0)}; chủ nàng mỗi tháng có thể biết nàng phản: ${chanceW(nv(m,"betrayFind"))}`,
       go:()=>{if(!maMeOk(s,m))return;asAp(s,A.l||{});s.betray={by:"me"};log(`Ngươi không tin lời ${s.name}, cho nàng lui.`)}}]}};
 /* the options: her «Tố giác» (1) and, with her as the Hoàng hậu, the master's secrets told to her (2) — on top of jagstaff's own list */
 const o0=asOpts;asOpts=function(s,N){const L=o0.apply(this,arguments);try{if(!s||s.role!=="maid"||!ownerOf(s))return L;N=N||asNeeds(s);const add=[];const m=ownerOf(s);

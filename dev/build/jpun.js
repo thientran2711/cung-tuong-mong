@@ -144,6 +144,14 @@ function punTier(p,x,why,by,now){if(!p)return;if(!now&&x!=="nhe"&&punPreg(p))ret
 function punTierTxt(p,x){const r=p?(p.queen?7:rkOf(p)):0;const m=typeof punishMonths==="function"?punishMonths():1;
  if(x==="vua")return r>0?"bị giáng một bậc":`bị cấm túc ${m} tháng`;if(x==="nang")return r>0?"bị giáng một bậc và đày vào lãnh cung":"bị đày vào lãnh cung";
  if(x==="tu")return "bị ban chết, hoặc được tha chết mà phế vị, đày lãnh cung chung thân";return `bị cấm túc ${m} tháng`}
+/* B-MAID-ACCUSE-2 (law 3 «after: names exactly what changed», RV B-RV-2 FAIL 1b): the EXACT result a weight brings on p NOW, read from the same rules
+   punish / punGiang / punLight / punPreg / punDown apply (a card x line names it before the tap): x "cam" = punish(p,why,1) (cấm túc punishMonths(1));
+   x "giang" = j30 demote (rank 0: nothing, no pregnancy wait); x "vua" = punGiang / fall (one rank down by punDown → that rank's name; rank 0 or a second rank punishment within BAL.pun.gapDays → cấm túc,
+   punLight / punish 1); pregnant: the vừa / nặng / tử penalty waits until after the birth (punDefer). Other weights: punTierTxt. */
+function punResTxt(p,x){if(!p)return"";const m=typeof punishMonths==="function"?punishMonths(1):1;if(x==="cam"||x==="nhe")return `bị cấm túc ${m} tháng`;
+ if(x==="giang"){/* j30 demote (no pregnancy wait; rank 0: nothing) */const r=rkOf(p);return r<=0?"":punTwice(p)?`bị cấm túc ${m} tháng`:`bị giáng xuống ${RANKS[punDown(p)].n}`}
+ if(punPreg(p))return `đang mang long thai: ${punTierTxt(p,x)}, hoãn đến sau khi sinh`;
+ if(x==="vua"){const r=p.queen?7:rkOf(p);return r>0&&!punTwice(p)?`bị giáng xuống ${RANKS[punDown(p)].n}`:`bị cấm túc ${m} tháng`}return punTierTxt(p,x)}
 /* WHY an ally pardons her (Hoàng hậu «Ân xá», law 1 same words for an NPC): her standing with the one who pardons, read from the one relation core */
 function punAllyWhy(a,p){let n=0;try{n=Math.round(aff(a,p))}catch(e){}const t=p===S?"ngươi":p.name;/* reviewer r1: the words follow the real standing from the one relation core (netTh «thân» line; never «quý» at thiện cảm < 0) */let th=Infinity;try{th=netTh(a,"than")}catch(e){}return n>=th?`nàng quý ${t} (thiện cảm ${n})`:n>=0?`nàng mở lòng khoan dung với ${t} (thiện cảm ${n})`:`nàng giữ đức khoan dung của Trung cung, dù không ưa ${t} (thiện cảm ${n})`}
 /* ONE RANK: the seat cap never pushes the punished one further (jseat settle). While she sits on the rank she was punished to, the settle
