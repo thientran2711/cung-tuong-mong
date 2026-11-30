@@ -1034,10 +1034,11 @@ CLAIM L7 bundle-z perf (TASKS_OPEN OWNER SPLIT row F) | review/f-l7 | session_01
 CLAIM F-KHOST3 host-cover khideout options never dealt («Xử trí» s22r b22 + Nghỉ ngơi/Bắt mạch/Tin báo subfamily) | review/f-khost3 | session_01UV1SzkYqdRSfebv79e4Cde | RUNNING | 30/11 17:28Z
 RV-D-2 (BIG reviewer review/ev-choice3 5f95c72e) | review/ev-choice3-rvd | session_01964izGMDXfWxwDzc92shBp (opus, Foreman D) | RUNNING | 30/11 17:40Z
 RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e2.md | session_01DgYSWoD4rMgUhq2PvA1qv7 (opus, Foreman E2 c3) | RUNNING | 30/11 17:31Z
-RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | session_01964izDdwGuPYcfwLjy8bBV (opus, Foreman D) | RUNNING | 30/11 17:45Z
+RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | session_01964izDdwGuPYcfwLjy8bBV (opus, Foreman D) | DONE FAIL 1..4 (merge 370b7aaa1), archived | 30/11 17:45Z
 CLAIM F-TUT tutorial coach loop (lit card off-screen; «Đi tới» when already here) | review/f-tut | session_01UV1SzhPdR1iwqK1tZYJnpG | RUNNING | 30/11 17:55Z
 RV-E2-26 (re-reviewer review/d-evid-door 97ec6aeb, with/after lc51-b, Foreman D area) | reports/d-evid-door-rv4-e2.md | session_01DgYSWoozZCrFs9HihuLJrg (opus, Foreman E2 c3) | DONE PASS 4a3dc3f2 | 30/11 17:54Z
 E2-HOME-GUEST (MAIN 217 18:35Z, owner bug OD 30/11 ~18:30Z: announced visitor + tiếp/không tiếp + guest leaves + guest witness) | review/e2-home-guest | session_01DgYSWmJePxHmwhjzuuUxaD (opus, Foreman E2 c4) | RUNNING | 30/11 18:22Z
 E2-HT-SEEKS (MAIN 217 18:12Z, owner OD 30/11 ~18:10Z: HT comes because he misses her, shared art scene; replaces empTeaCard; on top of e-n17-empday-rv-e2 60ebad77) | review/e2-ht-seeks | session_01DgYSWojoYJEkbWuoheR7mZ (opus, Foreman E2 c4) | RUNNING | 30/11 18:22Z
 RV-E2-27 (reviewer review/e2-conc-up4 bb2d3555 + conc-up3-rv2-e2 471b1569, land together) | reports/e2-conc-up4-rv-e2.md | session_01DgYSWmBEAkrYNPAxd2yGb9 (opus, Foreman E2 c4) | RUNNING | 30/11 18:20Z
 STORY-SPINE (expert + audit + plan PDF; ORDER MAIN 217 17:05Z/17:12Z/18:02Z, OD L2958–2960) | dev/handover/reports/story-spine.* | session_01964izGHXHNmZc7rLNnuHVT (opus, Foreman D) | RUNNING | 30/11 18:35Z
+D-CHAIN-2 (fix RV-D-3 FAIL 1..4 on d-chain, base d-evid-door-rv4-e2 4a3dc3f2) | review/d-chain-r2 | (opening, Foreman D root) | RUNNING | 30/11 18:50Z
