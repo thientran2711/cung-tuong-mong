@@ -979,3 +979,5 @@ RV-E2-15 (reviewer review/e2-odds-word ac2b082c) | reports/e2-odds-word-rv-e2.md
 E2-EVID-DOOR-2 (fix RV-E2-11 FAIL, Foreman D area) | review/d-evid-door | session_01DgYSWkTNjtTbhjEr5Kydyv (opus, Foreman E2) | RUNNING | 30/11 10:20Z
 F-RV3 (reviewer BUOI-PERF step 2 review/buoi-perf-2 6525d653) | n/a | session_01UV1SzipfanSkVJaQ9Vwxp9 | RUNNING | 30/11 10:35Z
 B-KIT-PERF (kit hand: K-PERF-RECALC #3/#1/#4 iPad style-recalc kit CSS, Foreman F request 10:39Z) | review/kit-perf-recalc | session_01N1tNP6Lc4Zdw7uiUoMWFHe | RUNNING | 30/11 10:45Z
+RV-D-EVSPEECH (reviewer review/ev-speech-r2 56afed28, Foreman D) | review/ev-speech-r2-rvd | (opening, Foreman D root session_01964izEvxzmAV45g9pjeUpY) | RUNNING | 30/11 11:45Z
+EV-SPEECH-3 (EV-SPEECH-2 item b: iPad two-pane for long-story rd cards, kit hand jkdvch) | review/ev-speech-r3 | (opening, Foreman D root session_01964izEvxzmAV45g9pjeUpY) | RUNNING | 30/11 11:45Z
