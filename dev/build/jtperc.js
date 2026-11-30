@@ -21,7 +21,7 @@
       Who it lands on: a consort's / her own thiện cảm (affAdd); Hoàng hậu → her S.hh; Thái hậu → th; Hoàng thượng → Sủng ×empK.
       Gate stats (th, hh, Sủng) lose at most cap per doer per 12 months to this rule (design (e) G1) and at most hiCap per deed.
    4. HER REASON GATE (design (d) OPTION A, OD 25/11 ~08:05Z): her gây sự cards (Khiêu khích, Trút giận, Hạ nhục) pass the SAME motive gate as the
-      NPCs (motiveOK(S, t, "provoke", 1), j95); a closed card reads «chưa có cớ»; an open one names its reason («cớ: oán 42 · ghét»).
+      NPCs (motiveOK(S, t, "provoke", 1), j95); a closed card reads «chưa có cớ»; an open one names its reason in words on its Ghi chú row («cớ: oán nàng, ghét nàng», E2-N1-RIVAL-5: no raw motive number).
    Numbers: BAL.tp (law 4). Off switch for measuring: window.__tpOff = 1 or BAL.tp.on = 0. Personal state S.tp (lazy; old saves load).
    ===================================================================================================================================== */
 Object.assign(BAL,{tp:{on:1,
@@ -67,6 +67,10 @@ function tpMoodM(a,kind){try{const B=BAL.tp;if(!B||!B.on||window.__tpOff||typeof
  const g=typeof feelGrp==="function"?feelGrp(e.k):e.k;if(!B.moodG.includes(g))return 0;const lv=typeof feelLv==="function"?feelLv(a,e.k):(typeof emoLv==="function"?emoLv(e.k):0);
  return lv>=B.moodLv?B.moodM:0}catch(e){return 0}}
 /* her motive toward t: the SAME gate the NPCs pass (law 1, design (d) Option A) */
+/* E2-N1-RIVAL-5 (RV-E2-24 FAIL 1, law 3 / law 7 wording): her reason in WORDS on the card's Ghi chú row, never the raw motive numbers of motiveOK
+   («oán 42, ghen 31, ghét (thiện cảm −30)» → «cớ: oán nàng, lòng ghen, ghét nàng»); the other reasons (khác phe, tính xảo quyệt, bị khống chế …) are words already */
+function tpWhyW(w){return String(w||"").split(/,\s*(?![^()]*\))/).map(x=>x.trim()).filter(Boolean).map(x=>/^oán -?\d+$/.test(x)?"oán nàng":/^ghen -?\d+$/.test(x)?"lòng ghen":/^ghét \(thiện cảm -?\d+\)$/.test(x)?"ghét nàng":/^động cơ -?\d+$/.test(x)?"có động cơ":x.replace(/\s*\([^()]*\d[^()]*\)/g,"")).filter((x,i,a)=>x&&a.indexOf(x)===i).join(", ")/* «, » not « · »: the kit splits a line at « · », a note piece «(…)» stays one piece */}
+window.tpWhyW=tpWhyW;
 function motiveMe(t,kind){try{return motiveOK(S,t,kind||"provoke",1)}catch(e){return{ok:true,why:""}}}
 /* ---------- where the deed happens + who stands there ---------- */
 function tpWhere(X){try{const w=typeof j95whereId==="function"?j95whereId(j95id(X)||(X===S.emp?"emp":(S.thO&&X===S.thO)||X==="th"?"th":"")):null;if(w&&w.place)return w.place}catch(e){}
@@ -178,7 +182,7 @@ function tpAt(X,V,pk){try{if(!tpOn()||!X)return null;const pl=pk?pk.pl:tpWhere(X
  const HOST={provoke:"provoke",vent:"vent",humil:"humil"};
  const gate=(A,v)=>{if(!Array.isArray(A)||!v||!tpOn())return A;return A.map(a=>{const d=a&&HOST[a.tw];if(!d||a.__tp)return a;const g=motiveMe(v,"provoke");
    TP.stat.gate[g.ok?"ok":"no"]++;if(!g.ok)return Object.assign({},a,{__tp:1,lock:true,t:"chưa có cớ"});
-   const why=String(g.why||"").replace(/,\s*/g," · ");/* the khắc and place she chooses it in (the card is built in that khắc; its cost turns the khắc before go runs) */let pk=null;try{pk={pl:tpWhere(S),kh:j95kh()}}catch(e){}const b=Object.assign({},a,{__tp:1,x:[a.x,why?`cớ: ${why}`:""].filter(Boolean).join(" · ")});
+   const why=tpWhyW(g.why);/* the khắc and place she chooses it in (the card is built in that khắc; its cost turns the khắc before go runs) */let pk=null;try{pk={pl:tpWhere(S),kh:j95kh()}}catch(e){}const b=Object.assign({},a,{__tp:1,note:[a.note,why?`cớ: ${why}`:""].filter(Boolean).join(", ")});
    /* Hạ nhục runs twDo (hooked above); Khiêu khích / Trút giận change the relation directly → the deed is told here */
    if(d!=="humil"){if(a.go){const g0=a.go;b.go=function(){const at=tpAt(S,v,pk);const r=g0.apply(this,arguments);try{tpDeed(S,d,v,{at,line:a.n,what:`${S.name} ${a.n.toLowerCase()} ${tpName(v)}`})}catch(e){}return r}}
     else if(a.run){const r0=a.run;b.run=function(){const at=tpAt(S,v,pk);const r=r0.apply(this,arguments);try{tpDeed(S,d,v,{at,line:a.n,what:`${S.name} ${a.n.toLowerCase()} ${tpName(v)}`})}catch(e){}return r}}}

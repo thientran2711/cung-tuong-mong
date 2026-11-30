@@ -5,7 +5,7 @@
    A person off the stage view is reached with a real swipe (finger on Fold, pointer drag on iPad) after the scene has loaded.
    cases (state is prepared by script; every act SHE does is a real tap on the screen):
      gateNo   her «Khiêu khích» card on a rival with no reason: greyed «chưa có cớ»; a real tap changes nothing.
-     gateYes  the same rival after a grudge (Oán 45): the card names its reason «cớ: oán 45»; a real tap lands: the rival's regard drops,
+     gateYes  the same rival after a grudge (Oán 45): the card names its reason in words «cớ: oán nàng» (E2-N1-RIVAL-5: no raw number); a real tap lands: the rival's regard drops,
               every onlooker the ONE record puts at that place in the khắc she CHOSE it (one is set there, and gone the next khắc) judges it,
               never the doer or the victim; the Sổ line «Người chứng kiến» appears.
      eaHook   an outburst (eaDo, Mắng cung nữ) enters the rule as an outburst; the consorts at her place judge it.
@@ -129,10 +129,10 @@ const [,,URL,OUT,SIZES]=process.argv;fs.mkdirSync(OUT,{recursive:true});const sl
   /* gateYes: after a grudge the button is open; the data row names the reason «cớ: oán 45»; her real tap lands */
   await fresh();await setup();{await p.evaluate(()=>{S.ro[window.__tv.id]=45;/* one onlooker for sure: another consort's row of the ONE record puts her at her palace this khắc */const v=window.__tv,R=agRec(),kh=j95kh();const w=liveRivals(false).find(x=>x!==v&&!x.confined&&R&&R.P['v'+x.id]);if(w){R.P['v'+w.id][kh]=['home','visit','me','thử'];/* …and gone the next khắc: the deed (1 khắc) is judged by who stood there when it STARTED */if(R.P['v'+w.id].length>kh+1)R.P['v'+w.id][kh+1]=['tp_away','đi','','thử'];window.__tw=w}});const o=await openRival();await tabTo();
    const K=await kbInfo();const door=K?await doorOpenTap():false;const say=await sayThrough();const TI=await tierInfo();
-   /* the tier holding provoke (Oán 45: open). Its row must name the reason «cớ: oán 45»; the drawn way is provoke only when it is the one free way of its tier */
+   /* the tier holding provoke (Oán 45: open). Its row must name the reason «cớ: oán nàng» (no number); the drawn way is provoke only when it is the one free way of its tier */
    const solo=!!(TI&&TI.same&&TI.same.filter(m=>!m.off).length===1&&TI.same.find(m=>!m.off).id===(TI.same.find(m=>/^Khiêu khích$/.test(m.n))||{}).id);
    let L0=TI&&TI.row?PLQ(TI.row.n):null;if(L0){for(let w=0;w<12&&!(await L0.count());w++)await sleep(250);if(!(await L0.count()))L0=null}
-   const B=TI&&TI.row&&L0?{t:TI.row.x,off:!!TI.row.off||await L0.evaluate(e=>e.classList.contains('kfoc-off')),solo}:null;/* the open way names its reason «cớ: oán 45» on its row */
+   const B=TI&&TI.row&&L0?{t:TI.row.x,off:!!TI.row.off||await L0.evaluate(e=>e.classList.contains('kfoc-off')),solo}:null;/* the open way names its reason in words «cớ: oán nàng» (E2-N1-RIVAL-5: no raw number) on its row */
    const pre=await p.evaluate(()=>{const v=window.__tv,R=agRec(),kh=j95kh(),pl=tpWhere(S);const at=R?Object.keys(R.P).filter(id=>R.P[id][kh]&&j95at(R.P[id][kh][0],pl)&&id!=="me"&&id!=="v"+v.id&&(id==="emp"||id==="th"||/^v\d+$/.test(id))):[];const at1=R?Object.keys(R.P).filter(id=>R.P[id][kh+1]&&j95at(R.P[id][kh+1][0],pl)):[];const atAll=R?Object.keys(R.P).filter(id=>R.P[id][kh]&&j95at(R.P[id][kh][0],pl)):[];return {rel:v.rel,at,at1,atAll,kh,pl,n:(S.tp&&S.tp.n)||0}});
    let tapped=false;if(B&&!B.off&&solo){/* kitPick: tap = lift, then the «Chọn» chip inside the lifted plaque (real taps) */await rt.tap(L0,{screen:'door',label:TI.row.n});await sleep(600);
     const ok=p.locator('.kpk .khconf:not([hidden]) .khok').first();for(let w=0;w<10&&!(await ok.count());w++)await sleep(200);tapped=await ok.count()?await rt.tap(ok,{screen:'door',label:'Chọn ('+TI.row.n+')'}):false}await sleep(1500);
@@ -142,7 +142,7 @@ const [,,URL,OUT,SIZES]=process.argv;fs.mkdirSync(OUT,{recursive:true});const sl
    /* a follow-up screen of the act (result / confirm) is read, not tapped through: the act has landed on the tap */
    const post=await p.evaluate(()=>{const v=window.__tv,q=(S.tp&&S.tp.q)||[];const it=q[q.length-1];const L=(S.logs||[]).slice(0,6).join(" ").replace(/<[^>]+>/g,"");return {rel:v.rel,it:it&&{d:it.d,x:it.x,v:it.v,j:Object.keys(it.j)},log:/Người chứng kiến/.test(L),logs:L.slice(0,300)}});
    /* every eye-witness the record put there judged it; the doer and the victim never judge it (later hearsay judges may add on) */const sameSet=!!post.it&&pre.at.length>0&&pre.at.every(id=>post.it.j.includes(id))&&!post.it.j.includes('me')&&!post.it.j.includes('v'+post.it.v);
-   await done('gateYes',{o,B:B&&B.t,solo,TI:TI&&{t:TI.t,same:TI.same},K,door,say,tapped,skips,pre,post,ok:!!B&&/cớ: oán 45/.test(B.t)&&tapped&&post.rel<pre.rel&&!!post.it&&post.it.d==="provoke"&&sameSet&&post.log})}
+   await done('gateYes',{o,B:B&&B.t,solo,TI:TI&&{t:TI.t,same:TI.same},K,door,say,tapped,skips,pre,post,ok:!!B&&/cớ: oán nàng/.test(B.t)&&!/cớ:[^)·]*\d/.test(B.t)&&tapped&&post.rel<pre.rel&&!!post.it&&post.it.d==="provoke"&&sameSet&&post.log})}
   /* eaHook: an outburst lands in the rule as an outburst; the consorts that stand at her place judge it */
   await fresh();{const r=await p.evaluate(()=>{const v=liveRivals(true)[0];const R=agRec(),kh=j95kh();const pl=tpWhere(S);if(R&&R.P["v"+v.id])R.P["v"+v.id][kh]=[pl,"visit","me","thử"];
     const a0=v.rel;const row=EA_REACT.find(x=>x.k==="mang"&&x.who==="c");const o=window.eaDo(S,row);const q=S.tp.q,it=q[q.length-1];return {o:!!o,it:it&&{d:it.d,o:it.o,j:Object.keys(it.j)},seen:it&&!!it.j["v"+v.id],a0,a1:v.rel,rec:!!R}});
