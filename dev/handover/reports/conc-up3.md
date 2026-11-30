@@ -1,3 +1,42 @@
+# CONC-UP3 — SECOND PASS (owner 30/11 ~06:40Z overwrote the target; this section is the live one, the first pass below is history)
+Owner verbatim (via MAIN 213): «Cái gì mà đêm thường chỉ có 5% vậy trời? Bộ mày tính là một đời ở trong game mà tao chỉ đẻ có 1-2 đứa hay gì? Vừa phải thôi chứ. Tức là mày cứ cho nó đẻ đi. Nhưng mà mày có thể cho tỷ lệ chết hoặc là tỷ lệ khó sinh hay là tỷ lệ sảy thai cao hơn hay thế nào đó để mình kiểm soát lại dân số. Nhưng mà tại sao mày cứ cho cái tỷ lệ thụ thai thấp như vậy? Bởi tao thấy tao cứ được lật thẻ hoài mà có được thụ thai đâu.»
+NEW TARGET (MAIN): ≈ 30 % an ordinary night, ≈ 60 % fertile; population held AFTER conception. Budget order (MAIN 214): ONE short bot run only.
+
+## Change (BAL only; one formula her + NPC)
+| key | LIVE | after |
+|---|---|---|
+| BAL.nt.concF (jbal2) | .065 | 1.6 |
+| BAL.cyc.fert peak / low / cyc (jcycle) | 1.6 / .5 / .1 | 1.2 / .6 / .1 (peak stays the high tuần, option 4; preg-rate shape kept) |
+| BAL.mort.birth.misX (natural miscarriage ×, j8 monthly 6/2/6 %) | .62 (≈ 13 % a pregnancy) | 1.5 (≈ 1 in 3; anthai still halves it) |
+| BAL.mort.birth.newbornP (newborn dies in month 1) | 3 | 10 |
+| BAL.mort.life.dice.kid.risk (child dies young: pox / fever / plague, jmort) | 12 | 30 |
+| BAL.mort.birth.hardX (khó sinh = birthRisk × hardX) | 2 | 2 (tried 3, see bot) |
+Named causes are the existing ones (law 6): sảy thai (monthly roll, Sức thấp, xạ hương, harm), khó sinh / băng huyết, «yểu mệnh khi chưa đầy tháng», đậu mùa / sốt cao / nhiễm dịch.
+Per night now (probe, Emperor fertility .85, age 19): Sủng 25 → 19 % fertile / 10 % other; **Sủng 60 → 64 % / 32 %**; Sủng 98 → ≥ 100 % / 52 %. NPC consorts Sủng 51–90 → 50–83 % / 26–42 %.
+Words: fertile night Sủng 25/60/98 = Cao·Vừa / Rất cao / Rất cao; «Có thai (năm)» = Rất cao for everyone flipped (true now).
+
+## ONE bot run (Sủng 60, 3 lives × up to 120 months, seed 9100; build with concF 1.8 / peak 1.0 / low .5 = 59 % / 31 % a night, hardX 3 — same night odds as shipped within ±5 %)
+| | LIVE (first-pass table, Sủng 60 10 y) | after |
+|---|---|---|
+| months played (3 lives) | 125 | 130 (every life ended early) |
+| her conceptions / yr | 0.67 | 1.66 |
+| her births / yr | 0.48 | 0.74 |
+| her miscarriages / yr | 0 | 0.55 |
+| her childbirth deaths | 2 / 3 lives | 2 / 3 lives (with hardX 3) |
+| NPC conceptions / consort-yr | 0.32 | 1.42 |
+| palace NPC births / yr | 1.73 | 4.52 |
+| palace miscarriages / yr | 0.38 | 4.43 |
+| NPC childbirth deaths | 1 | 6 |
+| children born in run, alive, year 1…5 | 1, 3, 4, 8, 9 | 6, 13, 18, 20, 25 (y6–8: 28, 31, 31) |
+| sons alive at end / life | 2 | 6.7 |
+Reading: she is now pregnant within a few nights (14.9 conceived per 100 of her nights, ≈ 1.7 a year — pregnancy then blocks her nights); about a third of pregnancies are lost; palace children ≈ ×2.5 LIVE after 5 years and flatten after year 7 (child deaths catch up). hardX 3 looked too harsh for her (2 of 3 lives ended in khó sinh within ≈ 4 years) → shipped with hardX 2 (LIVE value); NOT re-run (budget). Lives are short in this bot either way (LIVE run also lost all 3 lives early), so the 10-year line is thin.
+If MAIN wants fewer palace children: next dials are kid.risk (30 → 40) and newbornP (10 → 15); conception stays as sếp ruled.
+
+## Gates (second pass)
+ledger.js ALL PASS · one-core-guard PASS · preg-rate only «peak notice not logged» (= LIVE); test tolerance now scales with concF > 1 (the cycle step rounds before the ledger's float ×, so the slack grew with concF 1.6 — test-only, comment in the file) · built index.html + sw.js.
+Label «Có thai (năm)» wrap → KIT REQUEST for FOREMAN B (MAIN 213: not mine).
+
+---
 # CONC-UP3 — easier conception: fertile-window night ≈ 25 %, other nights ≈ 5 % (MAIN 213 ruling; owner 29/11 «Cho tỉ lệ mang thai cao lên 1 chút đi. Game gì mà đẻ con khó quá. The sims lấy tỉ lệ thế nào» + 30/11 ~06:30Z)
 
 PRIORITY #1 CHECK: OD L1177/L1205 (option 4 double base + fertile peak) + L2822 (owner 29/11 verbatim) | main BAL.conc 1.3, BAL.conceive (jbal.js:4), BAL.nt.concF .065 (jbal2.js:769), BAL.cyc.fert (jcycle.js:54), conceiveCh chain j8/j24/j35/jbal/jcycle/jledger/jdh/jmort | review/* conc-up, conc-up-rv198, conc-up2, conc-up2b (all LANDED on LIVE) | claims none. Reused: dev/measure/conc-bot.js (extended), seasonConcCh/seasonConcW (unchanged).

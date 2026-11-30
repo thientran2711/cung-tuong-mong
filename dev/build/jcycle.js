@@ -51,7 +51,7 @@ if(typeof BAL==="object")BAL.cyc={
  /* FERTILE WINDOW (owner 16/11 s9, D57 review/preg-rate, option 4 = 1+3): conception per night × by where the night falls in HER TRUE cycle
     (not what she reported): peak = the tuần after her cycle tuần (≈ 10–17 days after it starts), low = the tuần before it, cyc = her cycle
     tuần itself (a tryst / stolen night). No cycle (age ≥ 50, pregnant) → × 1. The base itself was doubled in BAL.conc (jbal.js). */
- fert:{peak:2.5,low:.5,cyc:.1},/* conc-up3 30/11: peak 1.6 → 2.5 (with BAL.nt.concF .32) = the fertile tuần is the night to aim for (≈ 5 × the other tuần, real-life fertile window ≈ 25–30 % a try) */
+ fert:{peak:1.2,low:.6,cyc:.1},/* conc-up3 30/11 (owner ~06:40Z): peak 1.6 → 1.2, low .5 → .6, with BAL.nt.concF 1.6 = a Sủng 60 night ≈ 60 % in the fertile tuần, ≈ 30 % in the other (the fertile tuần = × 2; the peak stays the high tuần, option 4) */
  /* CYCLE LENGTH (owner 16/11 19:05Z OD:L1397, review/cycle-roll): EACH MONTH each woman rolls one of these day counts (player, NPCs,
     co-op friend entry alike); seed = her name + the month index (S.turn: one value per year+month), so both co-op seats roll the same. */
  len:[5,6,7]};

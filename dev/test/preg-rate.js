@@ -13,7 +13,7 @@ const {chromium}=require('playwright');const path=require('path');
   if(BAL.conc!==1.3)f.push('BAL.conc '+BAL.conc);if(!(F.peak>1&&F.low<1&&F.cyc<F.low))f.push('fert shape '+JSON.stringify(F));
   const all=consorts().filter(q=>!(q.preg&&!q.fake)&&cyAge(q)<50);let n=0;
   for(const q of all){const t=cyBase(q).t;for(let tu=0;tu<3;tu++){S.tuan=tu;const h=cyPhase(q);const want=tu===t?"cyc":tu===(t+1)%3?"peak":"low";if(h!==want)f.push(`phase ${q.name||'me'} tuần ${tu}: ${h}≠${want}`);
-    const keep=Object.assign({},F);BAL.cyc.fert={peak:1,low:1,cyc:1};const raw=conceiveCh(q);BAL.cyc.fert=keep;const c=conceiveCh(q);if(Math.abs(c-raw*F[want])>F[want]/2+.5)f.push(`conc ${q.name||'me'} ${want}: ${c} vs raw ${raw}`);n++}}
+    const keep=Object.assign({},F);BAL.cyc.fert={peak:1,low:1,cyc:1};const raw=conceiveCh(q);BAL.cyc.fert=keep;const c=conceiveCh(q);/* conc-up3: the cycle step rounds BEFORE the ledger's float × BAL.nt.concF, so the rounding slack scales with concF when it is > 1 */const kN=(typeof ldOn==='function'&&(ldOn()||window.__ldNt))&&BAL.nt&&BAL.nt.concF>1?BAL.nt.concF:1;if(Math.abs(c-raw*F[want])>(F[want]/2+.5)*kN)f.push(`conc ${q.name||'me'} ${want}: ${c} vs raw ${raw}`);n++}}
   const v=liveRivals(true).find(q=>cyAge(q)<50);if(v){const o=v.preg;v.preg=3;if(cyPhase(v))f.push('phase while pregnant');v.preg=o;const a=v.age;v.age=50;if(cyPhase(v))f.push('phase at 50');v.age=a}
   if(cyPhase({name:S.name})!==cyPhase(S))f.push('friend entry phase differs');
   /* trysts / affairs (reviewer r1): one function trystCh = BAL.trystC bounds on the raw chance, then the cycle factor; no typed roll left */
