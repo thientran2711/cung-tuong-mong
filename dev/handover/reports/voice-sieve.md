@@ -56,7 +56,10 @@ These are NOT touched here: which scene plays as a log vs a notice board is engi
 - season-truth-scan: no such script on origin/main or in dev/test / dev/tools (git grep «season.truth» = 0 hits) — not run; MAIN please point to it if it lives on a review branch.
 - Robot (dev/test/robot-rt.js, real taps, RT_PICK «Tắm gội|Hầu chuyện|Giữ|Báo tin», slice 90 buổi): see the result line below.
 
-ROBOT: (filled in below)
+ROBOT (real taps, build 016a8c7c + this branch):
+- Fold 755×1000, seed 7: 59 buổi, 4 nights played through the new words (Kính sự phòng báo tin → Đêm thị tẩm «Hầu chuyện» → Giữ hay không giữ, twice), 0 dead buttons, 0 stuck, **0 pageerror**; 2 harness-only notes (an area tap blocked under a button; the runner closed by my 25-min timeout).
+- iPad 1180×820, seed 11: the life ended at selection (Ban hoa, a real ending), 67 taps, 0 bugs; seed 7: 21+ buổi, 0 bugs, no night reached yet.
+- Direct card check (dev hooks, read-only, Fold + iPad): ksp / night1 / night2 warm+cold / giu / nfsum / ctnsum / vnight / prep / bestow / pregFind all build, **0 pageerror**; address is right by rank — rank 0 «tiểu chủ», rank 3+ «nương nương»; a servant life is called by her name.
 
 ## For sếp
 
