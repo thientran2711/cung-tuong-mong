@@ -19,7 +19,7 @@ function dcOwnKey(p){return p===S?(dcCoop()?"id:"+dcMyId():"me"):"id:"+p.id}
 function dcByKey(k){if(!k)return null;if(k===dcOwnKey(S)||k==="me"||/^me:/.test(k))return S;/* old saves: "me:<pid>" */if(/^id:/.test(k)){const id=k.slice(3);return (typeof rivals!=="undefined"?rivals:[]).find(v=>String(v.id)===id)||null}return null}
 function dcInv(p){p.inv=Array.isArray(p.inv)?p.inv:[];return p.inv}
 /* r4b (F1): a piece its holder may lend / wear as «của mình»: not hidden, not on loan (e.bor: every loan, the Hội phối đồ one too), not a trâm put aside for a loan, not a lost case's */
-function dcFree(e){return !!e&&typeof e==="object"&&!e.h&&!e.bor&&!e.dcPrev&&!e.lo}
+function dcFree(e){return !!e&&typeof e==="object"&&!e.h&&!e.bor&&!e.dcPrev&&!e.dcPrevY&&!e.lo}/* RV-209 (LIVE): a robe set aside for an old season loan (dcPrevY) waits like a set-aside trâm (dcPrev) */
 /* co-op: NPC loops roll once, on the host (review r1 fix 9) */
 function dcWorld(){return typeof worldOn!=="function"||worldOn()}
 /* the guest seat in an ordinary room: her NPC borrow / lend goes to the host as requests (jcoopask H kinds dcout / dcin) */
@@ -56,6 +56,7 @@ function dcBorrow(to,from,e,o){o=o||{};const D=BAL.loan;const inv=dcInv(from);co
 /* give back every piece whose festival tuần has passed (her seat handles the pieces she holds and the pieces she lent) */
 function dcGiveBack(holder,e,where){const e0from=e.bor&&e.bor.from;const own=dcByKey(e0from);const w=wdOf(holder);const bid=dcBid(e);
  if(where==="slot"){const pi=dcInv(holder).findIndex(x=>x&&x.dcPrev);if(pi>=0){const prev=dcInv(holder).splice(pi,1)[0];delete prev.dcPrev;w.tram=prev}else w.tram=null}
+ else if(where==="yslot"){const pi=dcInv(holder).findIndex(x=>x&&x.dcPrevY);if(pi>=0){const prev=dcInv(holder).splice(pi,1)[0];delete prev.dcPrevY;w.y=prev}else w.y=null}
  else{const i=dcInv(holder).indexOf(e);if(i>=0)dcInv(holder).splice(i,1)}
  delete e.bor;delete e.dcPrev;dcUnrec(own,bid);
  if((own&&own.coop)||dcOther(e0from))return own;/* lent by the other seat's player (found or not in the list this moment): she takes it back on her own seat */
@@ -107,6 +108,7 @@ function dcLedger(back){const L=[S].concat(dcWorld()?(typeof rivals!=="undefined
 function dcReturn(){if(!S)return;const me=dcOwnKey(S);const back=[];
  const scan=(p,mine)=>{if(!p)return;const w=wdOf(p);const W=dcWorld(),G=dcGuest();const isMe=f=>f===me||f==='me'||/^me:/.test(f||'');const due=e=>e&&e.bor&&e.bor.due<dcWk()&&(mine||(W&&(isMe(e.bor.from)||/^id:/.test(e.bor.from))));/* r3: the guest's lent pieces on her copies of NPCs: her book (dcLedger, her clock) settles them, not the host's due on the copy */
   if(w&&due(w.tram)){const e=w.tram;const o=dcGiveBack(p,e,"slot");back.push([e,p,o])}
+  if(w&&due(w.y)){const e=w.y;const o=dcGiveBack(p,e,"yslot");back.push([e,p,o])}/* NOTICE-ORDER r3: a borrowed robe worn for the season (dcSeasonBorrow) */
   for(const e of dcInv(p).slice())if(due(e)){const o=dcGiveBack(p,e,"inv");back.push([e,p,o])}};
  const sc=(p,m)=>{try{scan(p,m)}catch(x){console.error("dcReturn",x)}};/* one odd chest never stops the others' returns */
  sc(S,true);for(const v of (typeof rivals!=="undefined"?rivals:[]))if(v&&!v.coop)sc(v,false);
@@ -114,7 +116,7 @@ function dcReturn(){if(!S)return;const me=dcOwnKey(S);const back=[];
  /* r3 review: a trâm put aside for a loan (dcPrev) whose loan is no longer on the hair (the borrowed piece was taken off / swapped for her own
     before it went back) keeps no mark: the mark hid it from every road (dcOwnFit: «Cài … của mình», lending) for good. Her seat for her; NPCs only where the
     world is kept (the guest never writes her copy of an NPC: r4 lesson). Only the mark goes: what she wears is her own choice. */
- const heal=p=>{try{const w=wdOf(p);if(!w||(w.tram&&w.tram.bor))return;const inv=dcInv(p);for(const e of inv)if(e&&e.dcPrev&&!e.bor)delete e.dcPrev}catch(x){}};
+ const heal=p=>{try{const w=wdOf(p);if(!w)return;const inv=dcInv(p);if(!(w.tram&&w.tram.bor))for(const e of inv)if(e&&e.dcPrev&&!e.bor)delete e.dcPrev;if(!(w.y&&w.y.bor))for(const e of inv)if(e&&e.dcPrevY&&!e.bor)delete e.dcPrevY}catch(x){}};
  heal(S);if(dcWorld())for(const v of (typeof rivals!=="undefined"?rivals:[]))if(v&&!v.coop)heal(v);
  for(const [e,p,o] of back){try{log(o?`${dcNm(e.k)} đã trả về cho ${dcName(o)}.`:`${dcNm(e.k)} không còn chủ để trả, đã nộp về Nội vụ phủ.`)}catch(x){}}}
 /* ---------- the gate frame (her) ---------- */

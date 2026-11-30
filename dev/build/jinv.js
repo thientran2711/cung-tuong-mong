@@ -408,6 +408,14 @@ function kinvDoable(){try{const pane=document.querySelector('#panel [data-kinvpa
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-kinvsub]");if(!b)return;e.preventDefault();e.stopPropagation();
  KINV_SUB=b.dataset.kinvsub;try{localStorage.setItem("hclh-inv-sub",KINV_SUB)}catch(x){}const P=document.getElementById("panel");if(P)P.scrollTop=0;try{renderPanel()}catch(x){render()}},true);
 (function(){const r0=renderPanel;renderPanel=function(){const r=r0.apply(this,arguments);try{if(tab==="inv")kinvDoable()}catch(e){}return r}})();
+/* NOTICE-ORDER part 2 (owner NO PLAYER WORKAROUNDS 29/11 ~16:45Z, law 11): a card never tells her where to go and what to tap («Vào Tư trang › Việc ›
+   Đồ thất lạc…»); it carries the way there as an option. ONE rule for the family: an option with nav:"<sub-tab>" (viec / nha / tui / thu …) opens
+   Tư trang on that sub-tab after the card closes. nav is plain data (no function), so the card stays saveable (jqsave jqData). */
+function kinvGo(sub){try{KINV_SUB=sub;try{localStorage.setItem("hclh-inv-sub",sub)}catch(x){}
+ if(typeof tab!=="undefined"&&tab==="inv"){const P=document.getElementById("panel");if(P)P.scrollTop=0;renderPanel()}else{const b=document.querySelector('#tabs [data-tab="inv"]');if(b)b.click()}/* the kit tab button itself (jtut goTab is not global) */}catch(e){console.error("kinvGo",e)}}
+window.kinvGo=kinvGo;
+(function(){if(typeof chooseM!=="function")return;const c0=chooseM;chooseM=function(i){let nav=null;try{const o=Q[0]&&Q[0].opts&&Q[0].opts[i];if(o&&typeof o.nav==="string")nav=o.nav}catch(e){}
+ const r=c0.apply(this,arguments);if(nav)setTimeout(()=>kinvGo(nav),0);return r}})();
 (function(){const st=document.createElement("style");st.id="kinvsub-css";st.textContent=`
 #panel .kinvpane[hidden]{display:none!important}
 #panel .kinvsubw{position:sticky;top:0;z-index:6;background:var(--k-card,#fffaf0);padding-bottom:2px}
