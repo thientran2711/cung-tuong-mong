@@ -9,7 +9,7 @@ const {chromium}=require('playwright');const [,,URL]=process.argv;
  await p.goto(URL,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof PEND==='object'&&typeof NSTART==='object',null,{timeout:0});await p.waitForTimeout(2500);
  const R=await p.evaluate(()=>{const R={};const ok=(k,c,info)=>{R[k]={pass:!!c,info}};
   const fresh=()=>{for(const id of ['kload','kroul']){const x=document.getElementById(id);if(x)x.remove()}try{localStorage.clear()}catch(e){}SLOT=3;window.__bot=1;document.getElementById('title').hidden=true;
-   for(let i=0;i<60;i++){start();if(!isSrv()&&!(typeof isKc==="function"&&isKc())&&!(window.cycOn&&cycOn(S)))break}Q.length=0;S.preg=0;S.pregUnk=0;S.hidden=false;S.fake=0;S.sung=50;S.bac=200;S.cyb=Object.assign(S.cyb||{},{lie:wk(),rk:wk(),rv:"lui"});S.ntk=null;S.ntTry=null};
+   for(let i=0;i<60;i++){start();if(!isSrv()&&!(typeof isKc==="function"&&isKc())&&!(window.cycOn&&cycOn(S)))break}Q.length=0;S.preg=0;S.pregUnk=0;S.hidden=false;S.fake=0;S.sung=50;S.bac=200;S.cyb=Object.assign(S.cyb||{},{lie:wk(),rk:wk(),rv:"lui",lck:wk()})/* RV-E2-36: lck = Kính sự phòng's khai-man check (jcycle L117, law 6a) already rolled this week — the harness's own lie mark made it take the night at random (2c / 6 / 1 / 8 flake, head and merge alike ~13 %) */;S.ntk=null;S.ntTry=null};
   const txt=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
   const names=m=>(m&&m.opts||[]).map(o=>o.n);
   const OLD=/Tắm gội chờ giá|Tiến cử .* hầu thay|Cáo bệnh|Để mộc|Điểm trang|Tắm cánh hoa|Tập trước|^Hầu chuyện$/;
