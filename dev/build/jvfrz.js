@@ -9,7 +9,7 @@
      kitUnderCover(el)   → true when a veil covers the stage and el is UNDER it: inside a part of #game the veil covers (#game>.kcov-u), not inside the veil. A stage seal's lean clone (kemo-big, z 9990)
                            ends at once (jemoseal kesBlocked) — a dialog seal's lean inside the veil goes on.
      kitCoverOn(fn,once) → fn() runs each time the veil goes away (placement loops re-place their marks then); once = only the next time.
-     html.kcov + .kcov-u → every CSS animation in a covered part of the game is PAUSED (animation-play-state; the frame she sees stays exactly as it was — no look change),
+     html.kcov + .kcov-u → every CSS animation in a covered part of the game is PAUSED (only its animated hosts .kcov-a restyle, §106.4) (animation-play-state; the frame she sees stays exactly as it was — no look change),
                            the Pixi stage ticker stops (its canvas stays visible), the placement loops skip the covered figures.
    The check runs on a body child change / a veil child's hidden·class·style change (rAF), plus a 700 ms safety tick. ===== */
 window.KIT_COVER=window.KIT_COVER||{need:5,tick:700,off:250};
@@ -20,7 +20,18 @@ function kitUnderCover(el){try{const c=kitCover();if(!c||!el)return false;if(el.
    a part the veil leaves in view (the tab bar under a place ring) stays alive */
 function kcovMark(c){const g=document.getElementById("game");if(!g)return;for(const ch of g.children){let u=false;if(c){const r=ch.getBoundingClientRect();u=true;/* a part not in view (0 size, off screen: the hidden page of the one-page layout) holds still too */if(r.width>=1&&r.height>=1){
   const pts=r.width<60||r.height<60?[[.5,.5]]:[[.5,.5],[.25,.3],[.75,.3],[.25,.7],[.75,.7]];let n=0,m=0;for(const [fx,fy] of pts){const x=r.left+r.width*fx,y=r.top+r.height*fy;if(x<0||y<0||x>=innerWidth||y>=innerHeight)continue;m++;const e=document.elementFromPoint(x,y);if(e&&c.contains(e))n++}if(m)u=n*2>m}}
- if(ch.classList.contains("kcov-u")!==u)ch.classList.toggle("kcov-u",u)}}
+ if(ch.classList.contains("kcov-u")!==u)ch.classList.toggle("kcov-u",u);kcovAnim(ch,u&&!!c)}}
+/* KIT §106.4 (K-PERF-RECALC #1): the pause reaches ONLY the elements that animate. The old rule paused «.kcov-u *, *::before, *::after» — every
+   element and pseudo element of the covered part (≈ 23k matches) was restyled at each veil on / off (iPad ≈ 110 ms a buổi, CPU 4x traced).
+   Now each covered part's CSS animations (getAnimations, pseudo elements included) mark their host .kcov-a; the rule pauses .kcov-a and its
+   ::before / ::after — the same animations, paused the same way (animation-play-state, the frame she sees stays), nothing else restyles.
+   One that starts while covered is caught by animationstart (and by the next check); the marks go when the part is uncovered. No getAnimations
+   (old browsers) → html.kcov-all keeps the old whole-part rule. */
+const KCOV_ANIM=typeof Element!=="undefined"&&typeof Element.prototype.getAnimations==="function"&&typeof CSSAnimation!=="undefined";
+function kcovAnim(ch,on){if(!KCOV_ANIM)return;try{if(on){for(const a of ch.getAnimations({subtree:true})){if(!(a instanceof CSSAnimation))continue;const t=a.effect&&a.effect.target;if(t&&t.classList&&!t.classList.contains("kcov-a"))t.classList.add("kcov-a")}}
+ else{if(ch.classList.contains("kcov-a"))ch.classList.remove("kcov-a");ch.querySelectorAll(".kcov-a").forEach(e=>e.classList.remove("kcov-a"))}}catch(e){}}
+if(KCOV_ANIM)document.addEventListener("animationstart",e=>{try{if(!KCOV_EL)return;const t=e.target;if(!t||!t.classList||t.classList.contains("kcov-a"))return;const u=t.closest&&t.closest("#game>.kcov-u");if(u)t.classList.add("kcov-a")}catch(x){}},true);
+else document.documentElement.classList.add("kcov-all");
 function kitCoverOn(fn,once){if(typeof fn==="function")KCOV_ON.push(once?{fn,once:1}:fn)}
 function kcovFind(){const g=document.getElementById("game");if(!g||!g.isConnected)return null;const r=g.getBoundingClientRect();
  const L=Math.max(0,r.left),T=Math.max(0,r.top),R=Math.min(innerWidth,r.right),B=Math.min(innerHeight,r.bottom);if(R-L<40||B-T<40)return null;
@@ -54,6 +65,22 @@ window.kitStillRect=kitStillRect;window.kitSetCss=kitSetCss;window.kitSetData=ki
 window.kitCover=kitCover;window.kitUnderCover=kitUnderCover;window.kitCoverOn=kitCoverOn;window.kitCoverCheck=kcovCheck;
 /* the placement loops (mood seals jfigseal, her mark + speech bubbles jmark) re-place when the veil goes away (they skipped the covered stage meanwhile) */
 kitCoverOn(()=>{try{if(typeof kfsSched==="function")kfsSched()}catch(e){}try{if(typeof kmmSched==="function")kmmSched()}catch(e){}try{if(typeof kitSayAll==="function")kitSayAll()}catch(e){}});
+/* KIT §106.5 BODY STATE (K-PERF-RECALC #4): the overlay rules that read «body:has(<overlay>) …» (seals hidden under a scene / roulette, the
+   dialog hidden under the ink, the toast hidden under the Tuần lục dawn, one overlay at a time under an item reveal, the stage rail hidden
+   under a dialog / mini-game) made EVERY insertion anywhere re-test body:has and restyle their subjects (iPad ≈ 30–60 ms a buổi).
+   Now ONE watcher sets body.kbh-<k> while document.body.querySelector(<same selector>) finds something; the rules key on the class
+   (same specificity: the class repeated, :not(#kbh-x) for an id). It re-tests only when a change touches an overlay (an added / removed
+   node holding one, a class / hidden change on one), synchronously before the frame (MutationObserver), so the screen is the same. */
+window.KIT_BODYHAS=window.KIT_BODYHAS||{mov:".kmov,.krbox",full:".kmov.km-full .kfull",neday:".dawn.kne-day.on",inkov:".kmov.km-inkov:not(.km-out)",
+ bkdawn:"#dawn.kbkdawn:not([hidden])",fgain:".kfgain",modal:"#modal:not([hidden])",ov:"#ov:not([hidden])"};
+const KBH_KEY=".kmov,.krbox,.kfull,.dawn,#dawn,.kfgain,#modal,#ov",KBH_OLD=/(^|\s)(kmov|krbox|kfull|dawn|kfgain)(\s|$)/;
+function kitBodyHas(){const b=document.body;if(!b)return;for(const k in KIT_BODYHAS){let on=false;try{on=!!b.querySelector(KIT_BODYHAS[k])}catch(e){}const c="kbh-"+k;if(b.classList.contains(c)!==on)b.classList.toggle(c,on)}}
+function kbhNode(n){return n&&n.nodeType===1&&(n.matches(KBH_KEY)||!!n.querySelector(KBH_KEY))}
+function kbhMO(ms){for(const m of ms){if(m.type==="childList"){for(const n of m.addedNodes)if(kbhNode(n))return kitBodyHas();for(const n of m.removedNodes)if(kbhNode(n))return kitBodyHas()}
+ else{const t=m.target;if(t===document.body)continue;if(t.matches(KBH_KEY)||(m.oldValue&&KBH_OLD.test(m.oldValue)))return kitBodyHas()}}}
+window.kitBodyHas=kitBodyHas;
+(function(){const go=()=>{if(!document.body)return setTimeout(go,30);try{new MutationObserver(kbhMO).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden"],attributeOldValue:true})}catch(e){}kitBodyHas()};go()})();
 (function(){const st=document.createElement("style");st.id="kcov-css";st.textContent=`
-html.kcov #game>.kcov-u,html.kcov #game>.kcov-u *,html.kcov #game>.kcov-u *::before,html.kcov #game>.kcov-u *::after{animation-play-state:paused!important}
+html.kcov #game>.kcov-u.kcov-a,html.kcov #game>.kcov-u.kcov-a::before,html.kcov #game>.kcov-u.kcov-a::after,html.kcov #game>.kcov-u .kcov-a,html.kcov #game>.kcov-u .kcov-a::before,html.kcov #game>.kcov-u .kcov-a::after{animation-play-state:paused!important}
+html.kcov.kcov-all #game>.kcov-u,html.kcov.kcov-all #game>.kcov-u *,html.kcov.kcov-all #game>.kcov-u *::before,html.kcov.kcov-all #game>.kcov-u *::after{animation-play-state:paused!important}
 `;document.head.appendChild(st)})();

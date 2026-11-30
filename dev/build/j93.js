@@ -124,7 +124,7 @@ window.kitFullOri=kitFullOri;window.kitFullSrc=kitFullSrc;window.kitFullPicHTML=
 .kfull.kfull-blur>.kfull-bk{filter:blur(14px) brightness(.72) saturate(.9);transform:scale(1.08)}
 .kfull.kfull-blur>.kfull-img{object-fit:contain;object-position:50% 50%;filter:drop-shadow(0 8px 24px #000a)}
 /* nothing of the room floats over a full-screen picture: the lean-in emotion seal clone (jemoseal span.kemo-big, fixed, above every UI) hides while one is open */
-body:has(.kmov.km-full .kfull) span.kemo-big,body:has(.dawn.kne-day.on) span.kemo-big{visibility:hidden}
+body.kbh-full.kbh-full.kbh-full span.kemo-big,body.kbh-neday.kbh-neday.kbh-neday span.kemo-big{visibility:hidden}
 .kfull>.kfull-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(12,8,5,.55) 0,rgba(12,8,5,0) 20%,rgba(12,8,5,0) 52%,rgba(12,8,5,.72) 100%)}
 `;document.head.appendChild(st)})();
 
@@ -547,7 +547,7 @@ window.kitReward=kitReward;window.kitFlyItem=kitFlyItem;window.kitAlarm=kitAlarm
 .km-inkov{background:transparent}
 .kmink{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 /* KIT BUG #4 (KK29, robot B1 d-robot-bugs report; MAIN 139): the death-ink banner («Hồng nhan bạc mệnh · Mở Sổ luân hồi») is a full-screen scene drawn ABOVE the ending card, so its words sat on the card rows (text on text). The ending card (#modal.end / .kes, every ending host) is held back while the ink scene plays and shows the moment it goes: ONE rule for every mourning ending. */
-body:has(.kmov.km-inkov:not(.km-out)) :is(#modal.end,#modal.kes){visibility:hidden}
+body.kbh-inkov.kbh-inkov.kbh-inkov :is(#modal.end,#modal.kes){visibility:hidden}
 .kmblot{position:absolute;left:50%;top:46%;width:60vmax;height:auto;transform:translate(-50%,-50%) scale(.05);opacity:0;animation:kmInk calc(1.6s*var(--pace)) cubic-bezier(.3,.6,.3,1) both}
 .kmblot.b2{left:38%;top:58%;animation-delay:.25s;width:50vmax}
 .kmicap{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;animation:kmFade calc(.6s*var(--pace)) ease calc(1.1s*var(--pace)) both}
