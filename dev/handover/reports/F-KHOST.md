@@ -86,3 +86,21 @@ her skip events (game-rule change, law 16 «never change a working rule without 
 recipe opens «Bộ sưu tập», then no card (the event did not re-fire in my replay). rot.js does not act on Fold portrait / iPad (frame unrotated), and the
 guard's rules only fire on a stable dead end. Needs RV's khrv.js SAVE run on d94ae1e7 for the before/after shots (khrv.js not on origin).
 ## harness: dev/test/lib/rt-khost.js wheel passes (dx,dy) unrotated (file brought from review/flight2-harness-khost; its robot-rt.js hook stays on that branch).
+
+# PERF ROUND (MAIN 208 / F c7 30/11) — review/f-khost2-rb6 3725328669 (FF of LIVE 98d3566b)
+PRIORITY #1 CHECK: measure = dev/tools/quickcheck.js step 3 (iPad 1180x820 host, CPU x4, 3 alternating runs, perfgate.json); reused as is (an instrumented copy only added counters, not committed).
+Root cause found: the KIT 32.5d guard started a NEW 600 ms recheck chain from every look that had to wait, every showModal and every 1500 ms watch tick, so chains piled up while a dialog animated (probe: looks/s 2,3,4,5,5 -> 2,2,1,2,2; 19 -> 9 looks in 9 s; fire time unchanged).
+Fix (jk4.js): ONE pending recheck (kdrLater) replaces the previous one; the watch skips while one is pending; a hidden / closed / replaced dialog cancels it (kdrStop). The guard only schedules looks, never holds a card / the queue / the turn. KIT.md 32.5d «GUARD TIMERS».
+Not done: gating the guard to the host cover only — it is the soft-lock guard of every device (Fold / iPad direct too); removing it there brings back the dead ends. Counters show it is not in the buổi path.
+Evidence: KIT_REACH fired 0 times in every timed buổi (6 new runs) and 0 times over the WHOLE perf life (3 new runs: 3 selection days + tabs + buổi). The slow runs (2 cards in the turn) happen on LIVE too: LIVE 4394 / 3181 ms, new 5444 ms.
+quickcheck step 3, last two runs on LIVE 98d3566b (ms, tasks>200, max task):
+| run | rb6 buổi | LIVE buổi | rb6 tasks | LIVE tasks | rb6 max | LIVE max |
+| A1 | 2084 | 1827 | 46 | 33 | 2719 | 2115 |
+| A2 | 2172 | 1908 | 39 | 40 | 1919 | 4233 |
+| A3 | 1983 | 2647 | 31 | 88 | 2002 | 4090 |
+| A median | 2084 | 1908 | 39 | 40 | 2002 | 4090 |
+| B1 | 1664 | 3181 | 40 | 67 | 2944 | 6670 |
+| B2 | 1920 | 1863 | 22 | 29 | 2160 | 1955 |
+| B3 | 1936 | 1770 | 33 | 50 | 3560 | 3894 |
+| B median | 1928 | 2476 | 28 | 59 | 2860 | 5282 |
+Both QUICKCHECK PASS. Tests on the fix: kpanel-reach host 452x1158 (real CDP touch) PASS, direct 755x1000 + 1180x820 PASS, khost-reach PASS.

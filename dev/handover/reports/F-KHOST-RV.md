@@ -163,3 +163,10 @@ F-KHOST-RV PASS review/f-khost2-rb5 d682a17a6508aa5e51bac7dc1e067207f7c52da2 (22
 
 # ROUND 9
 F-KHOST-RV PASS review/lc42-khost2 0de0ec87bdb1c8f1a149a152e7525f1ba32860e3 (23:05Z, FOR MAIN 208 + LC42): fast-forward of LIVE 6ff0c449 ✓; source delta identical to d94ae1e7 (8 files); sw.js V hash only; build_site.sh reproduces index.html (build line only); real touch SAVE nohit-5 «Hoàng thượng» 3/3 + life moves on at cover 452x1158 + Fold 755 + iPad 1180; Lễ Phật đản Fold/iPad positions = LIVE (±1 px); 0 page errors.
+
+## ROUND 10 (30/11 02:05Z): PASS review/f-khost2-rb6 3725328669 (FF of LIVE 98d3566b) — perf fix
+- Perf FAIL reproduced first: 0de0ec87 source merged on LIVE 96e7b30d, quickcheck.js perf: buổi 2376/4723/2369 vs live 2166/1905/1566 (bimodal), longTasks200 52 vs 32 (limit 48), worst 4701 vs 2756 (limit 4410) → FAIL.
+- Fix 8f20cce0 (= c2328e3f): jk4 kdrLater/kdrStop, one pending guard recheck; watch tick skips while pending; KIT.md GUARD TIMERS line. Kit-only, one place.
+- rb6 3725328 source == c2328e3f merged on 98d3566b (measured build a91b0ea3); index.html differs from the measured build only in CTM_BI; sw.js identical; rebuild reproduces; 0 deletions.
+- Perf (3 runs vs LIVE 98d3566b): buổi 1584/1797/1903 vs 1966/1675/1560, median 1797/1675, tasks 30/26, worst 3661/2290 (limit ok) → QUICKCHECK PASS; old save ok.
+- Real touch khrv.js: save «Hoàng thượng» 3/3 + life moves on at 452h/755h/1180h; «Lễ Phật đản» 4/4 all sizes, Fold/iPad positions = LIVE. 0 page errors.
