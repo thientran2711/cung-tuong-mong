@@ -58,3 +58,38 @@ Also: Lãnh cung deck 4: «Nhờ người bên ngoài» = «Nhờ X đưa thư k
 - **Possible double-drawn buttons** (serv ×3, maid ×1, npc ×1, elder ×1, on both devices): one copy is the bare name, the other carries its odds and cost text. This may be a name plaque plus its card (one button to the eye), or a real double. **Unverified**: harness screenshots here only showed the Luân hồi loader layer. One real-device look settles it.
 - **Event / dialog sets:** 145 ARC MERGE sets (7 road files hold 96) + 98 CAP (40 in jrd_cnv) + 14 FLAT + ~370 hand-check literal sets. These are mostly per-road BAL and data edits, not UI.
 - Unreached here: Emperor, Thái hậu, KSP and thái y pop-ups (27/11 rows A2, B27, B29). A tap run that reaches those places (emp / ksp scenario) is needed to rank them.
+
+## 4. HANDOVER → BTN-COUNT-2 (v2 not started: MAIN 210, 30/11 ~01:38Z, ctx ceiling)
+v2 asks (MAIN 209/210, OD 30/11 ~01:24Z, 01:31Z, 01:34Z, 01:41Z; new START_CORE law 2 = ONE matter = ONE flat set ≤3 buttons Nhẹ·Vừa·Nặng, no tiers in tiers, no feature cuts):
+1. **Per-matter flat-set table** for the person pop-ups (HH, rival, serv, maid, npc, elder), the Hành sự deck, Phận sự and Lãnh cung. Columns: matter · buttons now · **nested tier sets** (a button whose card lists nhẹ/vừa/nặng beside other buttons) · «clear?» = (1) real effect in code · (2) Tốn/Được/Mất + odds shown before the tap · (3) result names what changed · tiers after · KEEP / MERGE-into / (CUT only for duplicates of the same matter + tier + result kind).
+   - Nested tier sets found on LIVE 98d3566b9 (act-inventory card text): **8 in person pop-ups**: Giao hảo jdoor.js:26 · Cùng chơi/Thách đấu jdoor.js:28 · Dò la tin tức jdoor.js:32 · Hạ uy thế jdoor.js:208 · Hại hoàng tự jdoor.js:211 · Ra uy jdoor.js:220 · Hãm hại jdh3.js:203 · Trừng phạt j79.js:1067. Plus Hành sự groups «Nghỉ ngơi» and «Rời cung».
+   - Draft mapping for the rival pop-up (unchecked, for 2 to verify; MAIN decides). Today 9 plain buttons + 7 nested sets ≈ 25 choices. Proposed:
+     - Kết thân: Trò chuyện / Cùng chơi / Kết giao (absorbs Giao hảo)
+     - Nhờ giúp đỡ: 1
+     - Làm nhục: Khiêu khích / Tát / Phạt quỳ (absorbs Ra uy; Thách đấu moves here or to Kết thân)
+     - Hạ thanh danh: Tung tin / Tố cáo / Vu oan (absorbs Hạ uy thế)
+     - Chứng cứ: Dò la (keeps its target list per 01:12Z) + Mặc cả
+     - Hãm hại: 3 flat
+     - Lấy của: 1
+     - Hại hoàng tự: 2 flat
+     - Quyền HH: punish 3 + Ban thưởng
+     - ≈ 22 flat buttons, no nesting.
+   - «clear?» source: `dev/test/act-audit.js` already checks (a) card numbers vs real change, (b) hidden effects, (c) result card. Run `node dev/test/act-audit.js file://<main>/index.html out.jsonl 755x1000@1`, then `dev/test/act-audit-sum.py`. It takes more than 10 min; my run was stopped unfinished.
+2. **Find-ability** (taps from home, Fold + iPad, target ≤2) for nights / lật thẻ / thị tẩm, pregnancy acts, plots: `btn-count-3011/find.js` (BFS over non-action taps from home, replays each path from one restored state, depth ≤2, records the fewest taps per core act name). It was stopped before finishing: run it with `run_in_background`, it needs about 15–25 min.
+3. **Content gap** nights / pregnancy / plots (in code vs reachable): not done. Starting points: jdoor.js door tables (P5–P14 members, lines ~182–220) vs which member the one-tap best-fit actually picks; j2.js:48/58 (Cầu tự, Giả mang thai), jact2.js:94 (An thai / Báo tin), j2.js:185–186 (KSP), emp pop-up j2.js:160–162; event reach via `dev/tools/choice-value-scan.js --turns 80`.
+4. **Area plan**: core areas first (nights → pregnancy → plots), with the talk family (Trò chuyện / Hầu chuyện / Phô tài, OD 01:37Z template) as the pattern; each area is done when every remaining button passes the 3 «clear?» checks and sits in a flat ≤3 set.
+5. **«Acts twice in the DOM»** (serv ×3, maid ×1, npc ×1, elder ×1): unresolved. One copy is the bare name, the other carries odds + Tốn. Check whether it is a plaque + card (one visual button) or a real double, by looking at a clean still (see harness note).
+
+**Harness note (why there are no stills):** the act-audit LIB (`AA.scen` / `AA.show`) injects state under the start screens. `#klife` (modal kpscene kload, z 2147483500), `#title` and `.km-edict` stay on top. DOM counts are fine, but every screenshot shows the Luân hồi loader.
+- Hiding those three with `addStyleTag('#klife,#title,.km-edict{display:none!important}')` makes `elementFromPoint` hit `#stage`.
+- Screenshots still showed the loader, so another layer paints it: maybe `#curtain` (z 35) or a kload scene inside `#game.kbook`. Not traced.
+- Fix to try first: open the game with `dev/test/lib/device.js` `openHost(page,url)` (host mode, used by tier-audit/regdump.js) and play through the start (pick an origin, Tiếp) with real taps. Then load the scenario with `deser`, or play to the place, and LOOK at every still before counting.
+
+Scripts, all in `dev/handover/reports/btn-count-3011/`:
+- `btncount.js`: per-screen counts (the §2 source)
+- `rank.py`: ranking (output in `rank.txt`)
+- `arc-3011.tsv`: ARC sets with their status today
+- `find.js`: find-ability, unfinished
+- `probe.js`: overlay probe
+
+The tier-audit scripts are reused from `dev/handover/reports/tier-audit/`. LIVE main checkout used: 98d3566b9.
