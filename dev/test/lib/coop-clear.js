@@ -24,6 +24,7 @@
         (DLGS.playing, no DLGS.cur yet) the bot waits. Count: window.__dlgsTapN. The tap is lib/dlgs-off.js TAP (one copy).                       (review/sideline-dlg 24/11: coop-e2e 129/143 before)
      5b. any other kg82 board's kit «Bỏ qua» (.kquick, e.g. the «Phối đồ» board #tsdskip — no clock of its own); 5c. a board's one-road result «Đã hiểu» (#toildone)   (review/coop-night-live)
      6. a mini game in the game frame #ov (dress board, toilette, lessons …): played out like a player (done / kit quick skip / result ✕) — coop-thin-g-f1 #7
+     7. the selection days' Dư đồ map opened by «Ra Dư đồ» (her free card hidden under it): its «‹ Dư đồ» back                     (coop-thin-g-relive-r1)
    tap(o)  → 'x' when it tapped something, '' otherwise (page closed / navigating = '').
    first(o, fn [, arg]) → 'x' after a tap, else the bot's own step o.p.evaluate(fn, arg).
    Count: window.__kfocN = taps of 3 + 4 (coop-room-faces prints it); window.__kpkN = taps of 4c (plaques). */
@@ -97,6 +98,11 @@ const TAP0=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
  {const ov=document.getElementById('ov');if(ov&&!ov.hidden&&getComputedStyle(ov).display!=='none'){const vh=e=>{if(!(e&&e.offsetParent!==null&&!e.disabled))return false;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>=innerWidth||y>=innerHeight)return true;const h=document.elementFromPoint(x,y);return !h||e.contains(h)||!h.closest('.kmov')};
   const b=[...ov.querySelectorAll('[id$=done]')].filter(vh).pop()||[...ov.querySelectorAll('[id^=toilmoc],[id$=skip]')].filter(vh).filter(e=>e.id!=='mgskip'&&!e.dataset.tsk).pop()||[...ov.querySelectorAll('[id$=skip]')].filter(vh).pop()||[...ov.querySelectorAll('button')].find(b=>/^(Bỏ qua|Xong|Thôi|Đã hiểu|Tiếp|Đóng)/.test(b.textContent.trim())&&vh(b))||((document.getElementById('kg82ok')||document.getElementById('kg92ok'))?[...ov.querySelectorAll('button')].find(x=>x.textContent.trim()==='✕'&&vh(x)):null);
   if(b){b.dataset.tsk=1;b.click();return'x'}}}
+ /* 7. the selection days' Dư đồ (jselxsc SELSCENE-9: «Ra Dư đồ» on her free card «Đông sở» opens the map on tab go; the card STAYS in Q, hidden
+    under the map by design, Q[0].selxMapUp): a player taps the map's «‹ Dư đồ» (#panel [data-kpmback], jpm kpmBackHook) → her card is back.
+    Before (coop-thin-g-relive-r1 week-wait warm-up FAIL, both seats Q «Đông sở» + «Hảo hữu vào cung», #modal hidden, tab go): every bot step that picks
+    a random road could take «Ra Dư đồ» and then sat on the map for ever (no bot knew the map) — law 11: one row here for every co-op bot */
+ {try{const m=typeof Q!=='undefined'&&Q[0];if(m&&m.selxMapUp){const bk=document.querySelector('#panel [data-kpmback]');if(bk&&bk.offsetParent!==null){bk.click();return'x'}if(typeof window.kpmBackHook==='function'&&window.kpmBackHook())return'x'}}catch(e){}}
  return''};
 /* step 0 is THE shared side-line scene tap of lib/dlgs-off.js (one copy), run first in the same in-page call */
 const DLG=require('./dlgs-off.js');
