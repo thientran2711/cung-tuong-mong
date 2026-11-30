@@ -259,6 +259,7 @@ function kstgPickPlace(dl,c){try{const T=dl.__kstT,pm=dl.querySelector(".kpmain"
 ${P}:not(.ktalk-ask) .opts.khand,${P}.kspick .opts.khand{visibility:hidden!important;pointer-events:none!important}
 ${P}:not(.ktalk-ask)>.khplate,${P}:not(.ktalk-ask)>.khconf,${P}.kspick>.khplate,${P}.kspick>.khconf{display:none!important}
 ${P}:not(.kspick) .kpmain{display:none!important}
+${P}:not(.kspick) .kstg-fig>.kt3{display:none!important}/* K-TALK-TAG (OD L2849, B-RV-5 FAIL 1): in a two-box talk the name reads ONCE, as the kit entry on its speaker's box — no figure tag over the picture (a pick-only stage keeps its tags) */
 ${P} #mb>.kstg-fig{transition:filter .26s ease}
 ${P} #mb>.kstg-fig.kscn-dim{filter:brightness(${(window.BAL&&BAL.kdlg&&BAL.kdlg.dim)||.5}) saturate(.75)!important}
 @keyframes kstg-blink{from{opacity:.35}to{opacity:1}}
