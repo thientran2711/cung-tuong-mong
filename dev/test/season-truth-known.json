@@ -1,0 +1,12 @@
+{
+ "note": "season-truth-scan known lines: the season word is NOT the current sky/season (theme, object name, future). Reviewed by STORY-TRUTH-FIX 30/11.",
+ "notSky": [
+  "j68c-sea-016",
+  "j68c-sea-017",
+  "j68c-court-010",
+  "j68c-rumor-011",
+  "j72c-court-004",
+  "j72c-craft-043",
+  "j72c-craft-052"
+ ]
+}

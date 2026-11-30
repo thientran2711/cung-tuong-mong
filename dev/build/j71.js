@@ -418,8 +418,8 @@ const j71FestCard=rcpReg("j71Fest",(title,kk,E,meB)=>{const F=FX7[kk];if(!F)retu
   else{r=`${title}: ${w.name} dâng ${SC7[L[0].kind].n} đứng đầu (${sgOf(w,win7().sung)}, Danh +${win7().danh}).${mi>=0?` Ngươi hạng ${mi+1}/${L.length}.`:""} `;if(mi>=0&&mi===L.length-1&&L.length>2){apply({danh:BAL.eff.j71.danhTop});r+=`Ngươi đứng chót: Danh ${balSg(BAL.eff.j71.danhTop)}. `}}
   if(me)Q.push({t:`${title}: kết quả`,h:rowsH7(L,`${title}: bảng phần thi`),who:pEmp(),must:1});
   /* j54: married daughters come back, princesses perform (same as before) */
-  try{const V=[];h54Daus().forEach(([k,p])=>{if(k.hW&&k.hW.kind!=="hoa"&&h54Live(p)){k.hM=cl(k.hM+2,0,100);if((k.hW.joy||50)>=40){ap(p,{sung:1});if(p===S)V.push(h54Name(k))}}});
-   if(V.length)r+=`<span class="g">${V.join(", ")} về cung dự yến, nói đỡ cho ngươi trước Hoàng thượng.</span> Sủng +${V.length}. `;
+  try{const V=[],sb0=+S.sung||0;h54Daus().forEach(([k,p])=>{if(k.hW&&k.hW.kind!=="hoa"&&h54Live(p)){k.hM=cl(k.hM+2,0,100);if((k.hW.joy||50)>=40){ap(p,{sung:1});if(p===S)V.push(h54Name(k))}}});
+   if(V.length)r+=`<span class="g">${V.join(", ")} về cung dự yến, nói đỡ cho ngươi trước Hoàng thượng.</span>${(+S.sung||0)>sb0?` ${sgFix(Math.round((+S.sung||0)-sb0))}`:""}. `;/* SUNG-MARK: the Sủng that really landed (stat pace), not the raw count */
    if(h54Perf().some(([,p])=>p===S))pushDil(mkP("h54show",{f:kk,t:title}),"Công chúa dâng nghệ");else r+=h54Run(kk,title,null)}catch(e){}
   return r}catch(e){console.error(e);return ""}}})();
 /* ---------- the tuần hook ---------- */

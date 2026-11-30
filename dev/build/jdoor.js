@@ -21,13 +21,14 @@ DOOR.REG=/(?:quý|tin|thương|nể|mến|kính)\s+(?:ngươi|ta|bổn cung|nàn
 DOOR.HOST=/oán|ghen|thù|nghi|nắm|biết|đoán|khai/;/* hostility / knowledge words: never a harm that is her gain */
 DOOR.add=function(r){if(r&&r.k&&r.re&&!DOOR.T.some(x=>x.k===r.k))DOOR.T.push(r);return DOOR};
 /* the doors of the talk side (J1). n = the button; h = the line on top of the choice card; rep = the member whose picture / category the door shows */
-[{k:"talk",n:"Trò chuyện",kinds:["rival","hh"],rep:"Hỏi han sức khỏe",h:"Chọn chuyện để nói với nàng.",
-  re:/^(Hỏi han sức khỏe|Khen tài nghệ nàng|Bàn tán về |Chia sẻ bí mật|Thử lòng|Cảnh báo nàng|Rỉ tai chuyện trong cung|Nương theo|Tạ lỗi|Nhún nhường|Nhắc lại ân xưa)/},
+[{k:"talk",n:"Trò chuyện",kinds:["rival"],rep:"Hỏi han sức khỏe",h:"Chọn chuyện để nói với nàng.",
+  re:/^(Hỏi han sức khỏe|Khen tài nghệ nàng|Bàn tán về |Chia sẻ bí mật|Cảnh báo nàng|Rỉ tai chuyện trong cung|Nương theo|Tạ lỗi|Nhún nhường|Nhắc lại ân xưa|Ghé chơi)/,solo:1/* TALK-MERGE (OD 30/11 ~01:41Z, law 2): the NHẸ talk of one flat set; «Ghé chơi» (same gain: nàng quý ngươi +) folds in; «Thử lòng» (result = trust, never the pick here) → the «Dò la» matter P5 nhẹ (MAIN 211 ruling, RV-214 r1 item 2) */},
+ {k:"hc",n:"Hầu chuyện",kinds:["hh"],rep:"Hỏi han sức khỏe",h:"Chọn chuyện để thưa với Hoàng hậu.",re:/^(Hỏi han sức khỏe|Khen tài nghệ nàng|Bàn tán về |Chia sẻ bí mật|Cảnh báo nàng|Rỉ tai chuyện trong cung|Nương theo|Tạ lỗi|Nhún nhường|Nhắc lại ân xưa|Ghé chơi)/,solo:1/* TALK-MERGE MAIN 210 Q1: «Hầu chuyện» toward people above her (Hoàng hậu), «Trò chuyện» toward peers */},
  {k:"gh",n:"Giao hảo",kinds:["rival","hh"],rep:"Tặng quà",h:"Chọn cách kết thân với nàng.",
   re:/^(Kết giao|Tặng quà|Giúp đỡ nàng|Giúp chăm thú nuôi của nàng|Nhờ giúp đỡ|Mượn son phấn|Ghé chơi)/},
- {k:"play",n:"Cùng chơi / Thách đấu",kinds:["rival","hh"],rep:"Cùng chơi",h:"Chơi cho vui, hay đặt cược ngang giá.",re:/^(Cùng chơi|Thách đấu)/},
- {k:"hau",n:"Hầu chuyện",kinds:["emp"],rep:"Tâng bốc",h:"Chọn lời thưa với Hoàng thượng.",re:/^(Tâng bốc|Nói thật lòng|Bàn chuyện triều chính)$/},
- {k:"pho",n:"Phô tài",kinds:["emp"],rep:null,h:"Chọn môn để phô tài trước Hoàng thượng.",re:/^Phô tài/},
+ /* TALK-MERGE (MAIN 210 Q2, law 2 «no tiers inside tiers»): the «Cùng chơi / Thách đấu» door is gone — its own matter, two flat buttons «Cùng chơi · nhẹ» «Thách đấu · vừa» (jtalkset) */
+ {k:"hau",n:"Hầu chuyện",kinds:["emp"],rep:"Tâng bốc",h:"Chọn lời thưa với Hoàng thượng.",re:/^(Tâng bốc|Nói thật lòng)$/,solo:1/* TALK-MERGE: NHẸ of the Emperor talk set; «Bàn chuyện triều chính» moved to NẶNG (row «tk», jamove) */},
+ {k:"pho",n:"Phô tài",kinds:["emp"],rep:null,h:"Chọn môn để phô tài trước Hoàng thượng.",re:/^Phô tài/,solo:1},
  {k:"so",n:"Xem sổ Kính sự phòng",kinds:["ksp"],rep:"Xem sổ thị tẩm",h:"Chọn sổ muốn xem, và cách xem.",re:/^(Xem sổ thị tẩm|Xem sổ nguyệt sự|Hầu chuyện, xem lén sổ nguyệt sự)/},
  {k:"dola",n:"Dò la tin tức",kinds:["serv","maid"],rep:"Sai đi dò la",h:"Nghe ngóng chung trong cung, hay sai đi dò la một người.",re:/^(Nghe ngóng chung|Sai đi dò la)$/}
 ].forEach(DOOR.add);
@@ -44,7 +45,7 @@ function doorFold(p,A){if(!p||!Array.isArray(A)||!A.length)return A;
  const R=A.map(a=>a&&!a.k61&&!a.door?DOOR.of(a.n,p.kind):null);const cnt={};R.forEach(r=>{if(r)cnt[r.k]=(cnt[r.k]||0)+1});
  const out=[],made={};
  /* J2 ext (c): a row's non-talk members (DOOR.more: her in-person acts) count toward the ≥ 2 rule and the lock */const xn=r=>r&&r.acts&&typeof DOOR.more==="function"?DOOR.more(p,r).length:0;
- A.forEach((a,j)=>{const r=R[j];if(!r||cnt[r.k]+xn(r)<2){out.push(a);return}
+ A.forEach((a,j)=>{const r=R[j];if(!r||cnt[r.k]+xn(r)<(r.solo?1:2)){out.push(a);return}/* TALK-MERGE: a row with solo = one button of a flat tier set → it stays its door (name + tier word) even with one member */
   if(!made[r.k]){const M=A.filter((x,i)=>R[i]===r);const free=M.filter(x=>!x.lock);
    const d={n:r.n,door:r.k,o:100,fix:1,act:M.every(x=>x&&x.act)?1:0,x:`chọn một trong ${M.length} việc: ${M.map(x=>doorTxt(x.n)).join(", ")}`,
     open:()=>doorOpen(p,r.k)};Object.defineProperty(d,"m",{value:M,enumerable:false});/* its members (tests, DOOR.flat) */
@@ -52,7 +53,7 @@ function doorFold(p,A){if(!p||!Array.isArray(A)||!A.length)return A;
    if(!free.length&&!XM.some(x=>!x.off)){d.lock=true;d.t=M[0].t||(XM[0]&&XM[0].why)||"chưa làm được"}
    {const OL=x=>{if(!x||doorGain([x.x]))return x&&x.x;try{return optLine(x)}catch(e){return x.x}};/* E-GAIN3b: a way whose x names no gain (its gain sits in w / its «thành:»: Khiêu khích Danh +, Vu oan) is read from its OWN full line (optLine, the line its option card shows in doorOpen) */const dg=doorGain(free.concat(M.filter(x=>x.lock)).map(OL).concat(XM.filter(x=>!x.off).concat(XM.filter(x=>x.off)).map(x=>x.x)));if(dg)d.x+=" · "+dg}/* LAW 3 (E-GAIN3): the door's Được = its ways' main gains */
    made[r.k]=d;out.push(d)}});
- /* J2 ext (c): a door made only of her in-person acts (no talk member), at the end */for(const r of DOOR.T)if(r.acts&&!made[r.k]&&!cnt[r.k]&&(!r.kinds||r.kinds.includes(p.kind))&&xn(r)>=2){const XM=DOOR.more(p,r);const d={n:r.n,door:r.k,o:100,fix:1,x:"chọn mức và cách",open:()=>doorOpen(p,r.k)};{const dg=doorGain(XM.filter(x=>!x.off).concat(XM.filter(x=>x.off)).map(x=>x.x));if(dg)d.x+=" · "+dg}/* LAW 3 (E-GAIN3) */if(!XM.some(x=>!x.off)){d.lock=true;d.t=(XM[0]&&XM[0].why)||"chưa làm được"}made[r.k]=d;out.push(d)}
+ /* J2 ext (c): a door made only of her in-person acts (no talk member), at the end */for(const r of DOOR.T)if(r.acts&&!made[r.k]&&!cnt[r.k]&&(!r.kinds||r.kinds.includes(p.kind))&&xn(r)>=(r.solo?1:2)){const XM=DOOR.more(p,r);const d={n:r.n,door:r.k,o:100,fix:1,x:"chọn mức và cách",open:()=>doorOpen(p,r.k)};{const dg=doorGain(XM.filter(x=>!x.off).concat(XM.filter(x=>x.off)).map(x=>x.x));if(dg)d.x+=" · "+dg}/* LAW 3 (E-GAIN3) */if(!XM.some(x=>!x.off)){d.lock=true;d.t=(XM[0]&&XM[0].why)||"chưa làm được"}made[r.k]=d;out.push(d)}
  A.forEach((a,j)=>{out[-1-j]=a});return out}
 window.doorFold=doorFold;
 /* (1) the outermost talkOpts wrapper */
@@ -198,7 +199,7 @@ DOOR.road=function(){try{if(typeof isKc==="function"&&isKc())return"kc";if(typeo
    Card mode: PEND «door» {r:<rivals index>, k} takes its members from DOOR.cardM (jdf.js: the Hậu cung card buttons, each runs its old click path);
    the pop-up {i, k} takes the talk members (doorPick, as J1) + DOOR.more (jdf.js: her in-person acts, run through doAct). Two-way: DOOR.ofKey(k)
    = the door + tier of an ACT key, for her acts and NPC deeds alike (jagharm haDoor). Rows add no number (law 4): each row shows its old button's line. */
-[{k:"P5",n:"Dò la",cat:"muu-ke",kinds:["rival","hh","card"],rep:"Dò la",h:"Chọn cách dò la nàng.",re:/^(Dò la|Nghe lén câu chuyện)$/,acts:{a:["spy","bribe","bribel","spyk"]},hide:["a:spyk"]},
+[{k:"P5",n:"Dò la",cat:"muu-ke",kinds:["rival","hh","card"],rep:"Dò la",h:"Chọn cách dò la nàng.",re:/^(Dò la|Nghe lén câu chuyện|Thử lòng)$/,acts:{a:["spy","bribe","bribel","spyk"]}/* TALK-MERGE r2: «Thử lòng» joins nhẹ (MAIN 211) */,hide:["a:spyk"]},
  {k:"P6",n:"Khiêu khích",cat:"giao-thiep",kinds:["rival","hh"],rep:"Khiêu khích",h:"Chọn lời nói thẳng trước mặt nàng.",re:/^(Khoe quà ngự ban|Khiêu khích|Trút giận|Hạ nhục)$/,acts:{},
   tiers:{"t:Khoe quà ngự ban":"nhẹ","t:Khiêu khích":"vừa","t:Trút giận":"vừa","t:Hạ nhục":"nặng"}},
  {k:"P7",n:"Hãm hại",cat:"hai-nguoi",kinds:["rival","hh","card"],rep:"Hạ độc",h:"Chọn mức và cách hãm hại nàng.",re:/^(Hạ độc|Ngáng chân|Đẩy xuống hồ sen)$/,

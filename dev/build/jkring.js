@@ -238,7 +238,7 @@ function boxOf0(R,x){const s=R.slots[R.sel],sc=R.fSc,ox=R.fCx-s.__cx*sc,oy=R.fFe
  return {x:ox+(left+x.f.ob.l*x.fw)*sc,y:oy+(top+x.f.ob.t*x.fh)*sc,w:(x.f.ob.r-x.f.ob.l)*x.fw*sc,h:(x.f.ob.b-x.f.ob.t)*x.fh*sc}}
 function closePk(R){if(R.pk){try{R.pk.destroy()}catch(e){}R.pk=null}if(R.ftg){R.ftg.remove();R.ftg=null}}
 function focusTag(R,x){if(R.ftg)R.ftg.remove();const b=boxOf(R,x);const t=tagEl(x.p,"kring-ftg",1);t.style.left=(b.x+b.w/2)+"px";t.style.top=(b.y+b.h+2)+"px";R.W.appendChild(t);try{kitNameTagFit(t)}catch(e){}
- /* KK84 K-RING-PLATE: the big figure's feet reach the floor → the tag rides up over the lower legs by its REAL height (measured), whole inside the layer, never over a face */{const h=t.offsetHeight||40;if(b.y+b.h+2+h+KIT_RING.tagPad>R.L.g.H)t.style.top=Math.max(b.y+b.h*.6,R.L.g.H-h-KIT_RING.tagPad)+"px"}R.ftg=t;if(!calm())t.animate([{opacity:0},{opacity:1}],{duration:220,fill:"both"})}
+ /* KK84 K-RING-PLATE: the big figure's feet reach the floor → the tag rides up over the lower legs by its REAL height (measured), whole inside the layer, never over a face */{const h=t.offsetHeight||40;if(b.y+b.h+2+h+KIT_RING.tagPad>R.L.g.H)t.style.top=Math.max(b.y+b.h*.6,R.L.g.H-h-KIT_RING.tagPad)+"px"}try{if(typeof kitTagKeepIn==="function"){const sg=document.getElementById("stage");kitTagKeepIn(t,(sg&&sg.contains(R.W)?sg:R.W).getBoundingClientRect())}}catch(e){}R.ftg=t;if(!calm())t.animate([{opacity:0},{opacity:1}],{duration:220,fill:"both"})}
 /* §104.7 K-RING-INFO (owner OD 29/11 ~20:05Z «thông tin … nằm ở khung bên trái»; HC-RING KIT REQUEST): kitRing.open({info:(p,i)=>Node|html}) — a focused PERSON
    (a person slot, or a group member who steps out) shows the caller's info in ONE kit panel (.dlg.kpanel.kring-info) docked LEFT: x = KIT_SIZE.edge, width KIT_SIZE.pane.w[kv],
    top under the ring's title / tabs, bottom one edge above the layer floor, the body scrolls inside (never cut). The figure stands between the pane and the board (focusGeo);
@@ -339,7 +339,7 @@ const kitRing=window.kitRing={open,close,groupsOf,get cur(){return CUR},
  turnBy:d=>CUR&&turnBy(CUR,d),turnTo:i=>CUR&&turnTo(CUR,i),focus:()=>CUR&&focus(CUR),back:()=>CUR&&back(CUR),setMode:m=>CUR&&setMode(CUR,m),pick:i=>{const P=CUR&&CUR.pk;return P},
  front:()=>CUR?front(CUR):-1};
 /* ---------- wiring (prototype): a crowded place visit opens the ring over the place stage ---------- */
-function wants(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||!S||S.dead||(typeof Q!=="undefined"&&Q.length))return false;const V=S.visit;if(!V||V.k==="home")return false;
+function wants(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||!S||S.dead||(typeof Q!=="undefined"&&Q.length))return false;if(window.NHV&&NHV.owns&&NHV.owns())return false;/* the garden area scene shows its own people (jnhv) */const V=S.visit;if(!V||V.k==="home")return false;
  return V.people.filter(ringable).length>=KIT_RING.min&&(typeof tab==="undefined"||tab==="act")}catch(e){return false}}
 kitRing.wants=wants;
 /* the person held by the ring IS on the scene: the game's encounter flow (jdfv showModal) plays her event frames in the ring focus even when her stage token is folded («+N») under the ring */

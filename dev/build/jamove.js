@@ -35,19 +35,20 @@ window.dfInPerson=dfInPerson;
 /* ---- (2) the doors: rows open for her pop-up + the chest; members = the old card buttons (greyed ones keep their reason) ---- */
 function amRows(){if(typeof DOOR!=="object"||!DOOR||AMV.rows)return;AMV.rows=1;
  for(const k of ["P5","P7","P8","P9","P10","P11","P12","P13","P14"]){const r=DOOR.byK(k);if(!r)continue;for(const x of ["rival","hh","chest"])if(!r.kinds.includes(x))r.kinds.push(x)}
- const gh=DOOR.byK("gh");if(gh){gh.acts=Object.assign({},gh.acts||{},{a:["ally","gift","petcare"]});for(const x of ["chest","card"])if(!gh.kinds.includes(x))gh.kinds.push(x)}
+ const gh=DOOR.byK("gh");if(gh){gh.acts=Object.assign({},gh.acts||{},{a:["petcare"]})/* TALK-MERGE: gift → row «tq», ally → row «kg» (jone) */;for(const x of ["chest","card"])if(!gh.kinds.includes(x))gh.kinds.push(x)}
  /* (4) the Emperor: Phô tài → «Hiến nghệ» (one button for every art: her best art · or hầu cờ / đánh đàn); «Hầu chuyện» gets the garden walk; «Dâng lễ vật» */
- const pho=DOOR.byK("pho");if(pho){Object.assign(pho,{n:"Hiến nghệ",rep:"Phô tài",h:"Chọn cách hiến nghệ trước Hoàng thượng.",re:/^Phô tài/,acts:{x:["kmky","kmcam"]},roll:[["x:kmky","x:kmcam"]],
-  tiers:new Proxy({},{get:(o,id)=>typeof id!=="string"?undefined:/^t:Phô tài/.test(id)?"nhẹ":/^x:km/.test(id)?"vừa":undefined})})}
- const hau=DOOR.byK("hau");if(hau){Object.assign(hau,{acts:{x:["walk"]},roll:[["t:Bàn chuyện triều chính","x:walk"]],
-  tiers:{"t:Tâng bốc":"nhẹ","t:Nói thật lòng":"vừa","t:Bàn chuyện triều chính":"nặng","x:walk":"nặng"}})}
+ /* TALK-MERGE (OD 30/11 ~01:37Z/~01:41Z, MAIN 210): the Emperor talk = ONE flat set of 3 buttons, no tiers inside a button:
+    NHẸ «Hầu chuyện» (Tâng bốc · Nói thật lòng, the best one) · VỪA «Hiến nghệ» (Phô tài: her best art) · NẶNG «Hầu ngài tiêu khiển»
+    (Xin hầu cờ · Xin đánh đàn hầu ngài · Mời ngài dạo ngự hoa viên · Bàn chuyện triều chính — the best one open here) */
+ const pho=DOOR.byK("pho");if(pho){Object.assign(pho,{n:"Hiến nghệ",rep:"Phô tài",h:"Hiến nghệ trước Hoàng thượng.",re:/^Phô tài/,solo:1,tiers:{}});delete pho.acts;delete pho.roll}
+ const hau=DOOR.byK("hau");if(hau){Object.assign(hau,{solo:1,tiers:{}});delete hau.acts;delete hau.roll}
+ DOOR.add({k:"tk",n:"Hầu ngài tiêu khiển",cat:"giao-thiep"/* the Giao thiệp tab, beside its set */,kinds:["emp"],rep:"Xin hầu cờ",h:"Hầu Hoàng thượng tiêu khiển.",re:/^Bàn chuyện triều chính$/,acts:{x:["kmky","kmcam","walk"]},solo:1,tiers:{}});
  DOOR.add({k:"dl",n:"Dâng lễ vật",kinds:["emp"],rep:null,h:"Chọn lễ vật dâng Hoàng thượng.",re:/^Dâng /,acts:{x:["giftemp"]},
   tiers:new Proxy({},{get:(o,id)=>typeof id!=="string"?undefined:/^t:Dâng /.test(id)?"nhẹ":id==="x:giftemp"?"vừa":undefined})});
  DOOR.names=new Set(DOOR.T.map(r=>r.n))}
-function amEmpMore(p,r){if(!r||!["pho","hau","dl"].includes(r.k))return[];if(S.visit&&(S.visit.talked===true||(S.visit.tk||{})[curPeople().indexOf(p)]))return[];
+function amEmpMore(p,r){if(!r||!["tk","dl"].includes(r.k))return[];if(S.visit&&(S.visit.talked===true||(S.visit.tk||{})[curPeople().indexOf(p)]))return[];
  const M=[];const km=k=>{if(typeof KM_EMPACT!=="object"||!KM_EMPACT[k])return;const why=kmEmpWhy(S,k);M.push({id:"x:"+(k==="walk"?"walk":"km"+k),n:KM_EMPACT[k][0],x:kmEmpLine(k),off:!!why,why,go:()=>kmEmpRun(k)})};
- if(r.k==="pho"){km("ky");km("cam")}
- if(r.k==="hau")km("walk");
+ if(r.k==="tk"){km("ky");km("cam");km("walk")}
  if(r.k==="dl"){const n=S.inv.filter(e=>e&&!e.h&&(e.wk||IT[e.k])).length;const why=!n?"rương trống":!can(BAL.time.cost.give)?(txt(whyTime(BAL.time.cost.give))||"hết khắc buổi này"):"";
   M.push({id:"x:giftemp",n:"Dâng quà trong rương",x:`tốn: ${BAL.time.cost.give} khắc · thành: chọn một món trong rương (${n} món), mỗi món ghi đúng điều được`,off:!!why,why,go:()=>{if(!can(BAL.time.cost.give))return;pushDil(mkP("giftto",{t:"emp"}),"Dâng lễ vật");render()}})}
  return M}

@@ -18,7 +18,7 @@ const VIEWS=[['rv','Phi tần',"tab='rv';render()"],['court','Chí tôn',"tab='c
   /* KK85-2 stage group buttons first (fresh place stage, before the tab renders) */
   for(const [k,lab] of [['ct','Chí tôn (sân khấu)'],['cn','Cung nhân (sân khấu)']]){
    /* back on the place stage like the player (kit-ring-wire PLACE): the garden, the place page, the auto place ring closed */
-   await p.evaluate(()=>new Promise(r=>{try{kitRing.close(true);window.__kringOff=0;Q.length=0;window.__kgfOpen=null;tab='act';if(!S.visit||S.place!=='vuon'){S.place='home';goTo('vuon')}Q.length=0;document.getElementById('modal').hidden=true;render()}catch(e){}
+   await p.evaluate(()=>new Promise(r=>{try{kitRing.close(true);window.__kringOff=0;Q.length=0;window.__kgfOpen=null;tab='act';if(!S.visit||S.place!==window.__ringPL){S.place='home';goTo(window.__ringPL)}Q.length=0;document.getElementById('modal').hidden=true;render()}catch(e){}
     setTimeout(()=>{try{window.k3Home()}catch(e){}const t0=Date.now();const iv=setInterval(()=>{if(kitRing.cur||Date.now()-t0>3000){clearInterval(iv);try{kitRing.close(true)}catch(e){}setTimeout(r,300)}},100)},400)}));await p.waitForTimeout(600);
    const sel=k==='ct'?'#kshR [data-kc],.kgfbtns [data-kgf="ct"],#krail [data-rail^="kgf-ct"]':'.kgfbtns [data-kgf="cn"],#krail [data-rail^="kgf-cn"],#kshR [data-k3go]';const h=(await p.$$(sel));let hit=null;for(const e of h)if(await e.isVisible()){hit=e;break}
    if(!hit){T[wh+' '+lab]={calls:'(button not on screen)',list:0,faces:0,ring:0,lad:'-'};continue}

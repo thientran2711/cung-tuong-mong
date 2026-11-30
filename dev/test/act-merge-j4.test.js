@@ -24,7 +24,7 @@ r=await E(()=>{AA.scen('cao');AA.restore(1);AA.show(AA.surfaces().find(s=>s.id==
  const d=document.querySelector('[data-j4door^="sj:"]');d.click();const o=Q[0].opts.map(x=>x.n);const b0=S.bac;const i=Q[0].opts.findIndex(x=>/^Thưởng/.test(x.n)&&!x.off);chooseM(i);return {bs,o,b0,b1:S.bac}});
 ok(r.bs.filter(x=>/Thưởng|Phạt|Đổi người|Đề bạt/.test(x)).length===1,'one Thưởng phạt button on a servant: '+r.bs.join(' | '));ok(r.b1<r.b0,'Thưởng runs the old engine (Bạc '+r.b0+' → '+r.b1+')');
 r=await E(()=>{AA.scen('cao');AA.restore(1);AA.show(AA.surfaces().find(s=>s.id==='staff:0'));return [...document.querySelectorAll('#panel button')].map(x=>(x.querySelector('.kan')||x.firstChild).textContent.trim()).filter(x=>/Thêm/.test(x))});
-ok(r.length===1&&r[0]==='Thêm người','one «Thêm người» (was Thêm cung nữ + Thêm thái giám): '+r.join());
+ok(r.length===1&&r[0]==='Thêm người hầu','one «Thêm người hầu» (was Thêm cung nữ + Thêm thái giám; E-N4-SERV one button): '+r.join());
 /* 3. Hoàng tự */
 r=await E(()=>{AA.scen('con');AA.restore(1);AA.show(AA.surfaces().find(s=>/^kid/.test(s.id)));const bs=[...document.querySelectorAll('#panel button')].filter(x=>x.querySelector('small')).map(x=>(x.querySelector('.kan')||x.firstChild).textContent.trim());return bs});
 ok(r.length<=5&&r.includes('Dạy con'),'Hoàng tự ≤5 buttons: '+r.join(' | '));

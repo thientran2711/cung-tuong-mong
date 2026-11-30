@@ -70,7 +70,7 @@ function crkPaper(box,env){const C=kg82Canvas(box,(box.clientWidth||300)<420?1.1
   crLater(()=>{if(!P)return;P.res={m,extra};kg82Pluck(2,s>=.6);kg82Pop(pops,W/2,H*.1+10,crStars(s),crCol(s,sp))},900);
   phase="judge";crLater(()=>{if(done)return;phase="play";next()},2300)}
  okb.onclick=()=>{if(phase==="play"&&P&&P.ph==="cut")open(crNow())};
- k91Pointer(C,{down:(x,y)=>{if(phase!=="play"||!P||P.ph!=="cut")return;
+ k91Pointer(C,{held:()=>!!drag,down:(x,y)=>{if(phase!=="play"||!P||P.ph!=="cut")return;
    const s=P.tray.find(s=>Math.abs(x-s.x)<P.z*R*1.7&&Math.abs(y-s.y)<P.z*R*1.7);if(s){drag={c:{sh:s.sh},new:1,x,y};return}
    /* pick up a cut already on the wedge (to move it, or off the wedge to take it back) */
    let bi=-1,bd=P.z*R*1.3;P.cuts.forEach((c,i)=>{const [cx,cy]=toXY(c.r,c.ph,P.a);const d=k91Dist(x,y,cx,cy);if(d<bd){bd=d;bi=i}});if(bi>=0){const c=P.cuts.splice(bi,1)[0];drag={c,new:0,x,y}}},
@@ -78,7 +78,7 @@ function crkPaper(box,env){const C=kg82Canvas(box,(box.clientWidth||300)<420?1.1
   up:(x,y)=>{if(!drag||!P||P.ph!=="cut"){drag=null;return}const [rr,ph]=fromXY(x,y,P.a);
    if(inW(rr,ph,P.a)){const c={sh:drag.c.sh,r:Math.min(1,rr),ph:cl(ph,0,P.a)};/* the hole of the sample this cut was meant for (the oracle's bookkeeping) */
     const free=P.T.map((t,i)=>i).filter(i=>P.T[i].sh===c.sh&&!P.cuts.some(q=>q.aim===i));let ai=-1,ad=1e9;free.forEach(i=>{const d=dist(c,P.T[i]);if(d<ad){ad=d;ai=i}});c.aim=ai;
-    P.cuts.push(c);kg82Pluck(P.cuts.length,true)}drag=null}});
+    P.cuts.push(c);kg82Pluck(P.cuts.length,true);typeof kgSay==="function"&&kgSay(ai>=0&&ad<=TOL,ai<0?"Chưa đúng: thừa hình này":ad<=TOL?"Đúng chỗ như mẫu":"Chưa đúng: lệch chỗ, dời lại")}drag=null}});
  /* the oracle: drag the shape of the next hole not yet cut from the tray to its place on the wedge, then ✓ */
  KG82.peek=()=>{if(phase!=="play"||!P||P.ph!=="cut"||drag)return null;const i=P.T.findIndex((t,k)=>!P.cuts.some(c=>c.aim===k));if(i<0)return{sel:"#crkok"};
   const t=P.T[i],s=P.tray.find(s=>s.sh===t.sh);const [tx,ty]=toXY(t.r,t.ph,P.a);const A=C.client(s.x,s.y),B=C.client(tx,ty);return{drag:[[A.x,A.y],[(A.x+B.x)/2,Math.min(A.y,B.y)-20],[B.x,B.y]]}};

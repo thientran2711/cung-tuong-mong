@@ -104,11 +104,20 @@ function gain(p){const f=N().extraFx||{};const sg=roll(f.sungP==null?100:f.sungP
 function oneNight(p,w){p.nights=(p.nights||0)+1;(p.nightLog=p.nightLog||[]).push(w==null?W():w)}
 /* an NPC contest of a not-played night (jnf stealPassNF via window.stealPass, live:false): every effect is real (oán, ghen, the loser's
    loss), the played tối's state is untouched (tonight, ntk, ntTry, nightWhy restored) */
-function contest(h){if(typeof window.stealPass!=="function")return{holder:h,lines:[]};
+function contest(h,me){if(typeof window.stealPass!=="function")return{holder:h,lines:[]};
  const sv={t:S.tonight,k:S.ntk,y:S.ntTry,w:S.nightWhy};S.ntk=null;S.ntTry=null;S.nightWhy=null;
- try{return window.stealPass(h,{live:false})||{holder:h,lines:[]}}catch(e){console.error(e);return{holder:h,lines:[]}}
+ try{return window.stealPass(h,{live:false,me:me||null})||{holder:h,lines:[]}}catch(e){console.error(e);return{holder:h,lines:[]}}
  finally{S.tonight=sv.t;S.ntk=sv.k;S.ntTry=sv.y;S.nightWhy=sv.w}}
 const nm=p=>p===S?"ngươi":p.name;
+/* NIGHT-TWOWAY (law 1, owner 30/11 ~06:20Z «khi người khác được lật thẻ bài thì tao lại không thấy cái option này»): the NPCs contest every
+   not-played night of the tuần (hers included, above), so SHE may contest one NPC night of it too, in the same 10-second flip choice (jnf ldAsk).
+   ldMineDay = the first NPC night she could serve (a «pick» night, not the played one, not a custom night, not her cycle day, her tray weight > 0);
+   ldContestMe = that night's ONE batch now (her try + the NPCs' own tries, jnf stealPassNF, same odds / tie rule / gains / losses); the day is
+   marked contested (e.c) so ldSettle never contests it twice; a won night is hers in the book (ldSettle: her extra night, gains, conception roll) */
+window.ldMineDay=function(){try{if(!ldOn()||gst()||room())return -1;const L=cur();if(!L||L.st||!S||S.dead)return -1;if(!(wOf(S)>0))return -1;
+ return L.days.findIndex((e,i)=>i!==L.p&&e.y==="pick"&&!e.c&&e.w!=null&&e.w!=="me"&&alive(ent(e.w))&&!(ent(e.w)||{}).coop&&!cyDayOf(S,e.d)&&!cyDayOf(ent(e.w),e.d))}catch(e){return -1}};
+window.ldContestMe=function(i,mode){const L=cur();const e=L&&!L.st&&L.days[i];if(!e||e.c)return null;const h0=ent(e.w);if(!alive(h0))return null;
+ e.c=1;const r=contest(h0,mode);if(r&&r.holder&&r.holder!==h0){e.w=idOf(r.holder);e.s=1;e.o=idOf(h0)}return Object.assign({d:e.d,h0},r)};
 /* co-op: the host's view of a line (his own night: "ngươi" → his name, so the friend's seat reads it as hers would read any other) */
 const hv=x=>String(x).replace(/(của|thay vì) ngươi(?=[\s.,;:]|$)/g,(m,a)=>`${a} ${S.name}`);
 /* a tuần ROLLED while unparked and not yet settled (the room parked since: nfParked): it is settled all the same (law 6, one world) */
@@ -125,7 +134,7 @@ function ldSettle(){const on=ldOn();if(!on&&!ldHas())return;const d0=W();
  L.days.forEach((e,i)=>{if(i===L.p)return;
   if(e.y==="visit"){if(queenP()===S)log(`Kính sự phòng ghi: ngày ${e.d}, theo lệ Hoàng thượng sang cung ngươi thăm hỏi; ngươi không tiện hầu giá.`);return}
   let h=ent(e.w);if(!alive(h))return;
-  if(e.y!=="custom"){const h0=h,r=contest(h);if(r&&r.holder&&r.holder!==h){h=r.holder;e.w=idOf(h);e.s=1;e.o=idOf(h0)}
+  if(e.y!=="custom"&&!e.c){const h0=h,r=contest(h);if(r&&r.holder&&r.holder!==h){h=r.holder;e.w=idOf(h);e.s=1;e.o=idOf(h0)}
    /* her own night contested: every line; NPC against NPC: only a night that changed hands, and only with tai mắt */
    if(r&&r.lines&&r.lines.length){if(h0===S||(e.s&&(S.mat||0)>=2))r.lines.forEach(x=>mine.push(`Ngày ${e.d}: ${String(x).trim()}`));
     if(F)ln[e.d]=r.lines.map(x=>hv(String(x).trim()))}}   /* co-op: the friend's seat reads the same lines (her own night, or with her tai mắt) */

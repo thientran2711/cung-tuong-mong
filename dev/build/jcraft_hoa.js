@@ -7,7 +7,12 @@
      3 CẮM   drag the cut stem into the vase mouth, then drag its tip round to lean it (Thiên ~10°, Nhân ~45°, Địa ~75°, uneven triangle)
    Score per vase 10/NR × (w.sea·season + w.len·length + w.ang·lean + w.bal·balance) × mgPace; levers BAL.mgTier.lev.hoa.* through mgLev (ONE CORE), other
    constants BAL.mgTier.hoa. No word is drawn in play (pictures, stars, the role bars, the ghost ticks / fan); art here is a STAND-IN drawn on the canvas
-   (canvas.dataset.tam="hoa" marks it; ART REQUEST in reports/mg-craft-hoa.md). ✕ / Quay lại / ✓ are the kit's. */
+   (canvas.dataset.tam="hoa" marks it; ART REQUEST in reports/mg-craft-hoa.md). ✕ / Quay lại / ✓ are the kit's.
+   HOA-FIX (owner OD 30/11 ~02:15Z «game gì không biết cắm sao luôn»): (1) one short guide line per step drawn on the board (kg82Lbl) + the next target lit
+   (cut mark / vase mouth / lean ring) + the kit hand (.kgt-hand) on the first move of the first vase + «đúng / chưa đúng …» after every step (kg82Pop);
+   (2) every step works by a plain TAP (tap the stem where to cut · tap the vase to set it · tap the lit ring to lean it); swipe / drag still work;
+   (3) ✓ lights only when every stem is set and leaned; (4) law 5: the lit cut mark / lean ring widen into a band / fan that is NOT centred on the answer
+   as the board gets harder (BAL lev.hoa.band / fan), ruler ticks fade (ghost), tolerances + time tighten, look-alikes rise; the line + tap path stay at every rank. */
 const KCH_SEAS=[/* winter · summer · autumn · spring: the main flower + its look-alikes (same colour family, other season) */
  {k:"mai",fl:{col:"#fffaf0",ctr:"#e3b23c",n:5,pt:.46},like:[{col:"#fff0e6",ctr:"#9bb05a",n:5,pt:.46},{col:"#f6f8ee",ctr:"#e3b23c",n:6,pt:.4},{col:"#fffdf5",ctr:"#c9a0a0",n:5,pt:.55}]},
  {k:"sen",fl:{col:"#f19ab8",ctr:"#f0d060",n:9,pt:.3},like:[{col:"#f5b0c8",ctr:"#9bb05a",n:9,pt:.3},{col:"#e98aac",ctr:"#f0d060",n:8,pt:.34},{col:"#f6c0d4",ctr:"#e3b23c",n:10,pt:.28}]},
@@ -38,7 +43,8 @@ function kchScene(g,x,y,w,h,si,F,now,fa){g.save();g.beginPath();g.rect(x,y,w,h);
  g.save();g.strokeStyle="#6b4a2a";g.lineWidth=4;g.strokeRect(x,y,w,h);g.beginPath();g.moveTo(x+w/2,y);g.lineTo(x+w/2,y+h);g.moveTo(x,y+h/2);g.lineTo(x+w,y+h/2);g.lineWidth=2;g.stroke();g.restore()}
 function kcHoa(box,env){const C=kg82Canvas(box,1.08,480),{g,W,H}=C;C.cv.dataset.tam="hoa";const B=BAL.mgTier.hoa,L=n=>mgLev(env,"hoa",n);const NR=B.n.length;
  const hv=Math.min(H*.2,W*.28),MX=W*.5,MY=H*.56,TY=H*.9,HX=W*.07,LU=B.cut*hv,rB=hv*.2,more=Math.min(B.maxMore,mgMore(env));
- const ghost=L("ghost"),cutTol=L("cutTol"),angTol=L("angTol"),sway=L("sway"),nAlike=Math.round(L("alike"));
+ const ghost=L("ghost"),cutTol=L("cutTol"),angTol=L("angTol"),sway=L("sway"),nAlike=Math.round(L("alike")),band=L("band"),fan=L("fan");
+ const ROLE=["Thiên","Nhân","Địa"],role=i=>i<3?ROLE[i]:"phụ";
  /* a handmade-work recipe (j83 «Cắm hoa», jwkr WKR_FL) with one of this board's four flowers arranges only that flower: every vase takes its season (orchid / peony / mixed recipes keep the shuffle) */
  const wk=(typeof wkrNow==="function"&&wkrNow())||null,rf=wk&&wk.kind==="bhoa"&&typeof WKR_FL!=="undefined"?KCH_RCP[WKR_FL[wk.r]]:null,ri=rf?KCH_SEAS.findIndex(x=>x.k===rf):-1;
  const seas=ri>=0?[ri,ri,ri,ri]:kg82Shuf([0,1,2,3]);const HU=[],HS=[];let r=-1,sum=0,P=null,phase="",done=false,gest=null,pops=[],falls=[],slash=null,tEnd=0;
@@ -54,7 +60,19 @@ function kcHoa(box,env){const C=kg82Canvas(box,1.08,480),{g,W,H}=C;C.cv.dataset.
   const si=IT?IT.si:seas[r],SE=KCH_SEAS[si],n=B.n[r]+more;const like=(IT?IT.like.map(i=>SE.like[i]):kg82Shuf(SE.like)).slice(0,Math.max(0,Math.min(3,nAlike)));
   const oAll=KCH_SEAS.filter((_,i)=>i!==si).map(s=>s.fl).concat(KCH_OTHER);const oth=IT?IT.oth.map(i=>oAll[i]).concat(kg82Shuf(oAll.filter((_,i)=>IT.oth.indexOf(i)<0))):kg82Shuf(oAll);const fl=[{F:SE.fl,main:true}].concat(like.map(F=>({F,main:false})),oth.map(F=>({F,main:false}))).slice(0,6);
   P={si,SE,fl:kg82Shuf(fl).map(f=>Object.assign(f,{wilt:false})),wrong:0,picked:false,cur:0,last:null,t0:performance.now(),lim:n*L("limStem"),
-   st:Array.from({length:n},(_,i)=>({i,Lt:lenT(i),at:angT(i),cut:false,L:0,seated:false,a:0,leaned:false}))};phase="pick";bd.disabled=true}
+   st:Array.from({length:n},(_,i)=>({i,Lt:lenT(i),at:angT(i),cut:false,L:0,seated:false,a:0,leaned:false,jb:(Math.random()*2-1)*.6,ja:(Math.random()*2-1)*.6}))};phase="pick";bd.disabled=true;P.msg=null}
+ /* the step she is on: lean the stem just set → cut the next → set it in the vase → all set (✓) */
+ const step=()=>{if(!P)return"";if(phase==="pick")return"pick";if(phase!=="play")return"";if(P.last&&!P.last.leaned)return"lean";const s=P.st[P.cur];if(!s)return"done";return s.cut?"seat":"cut"};
+ const say=(t,ok)=>{P.msg={t,ok,a:performance.now()};KG82.hoaMsg={t,ok}};/* KG82.hoaMsg / hoaStep: read by dev/test/hoa-fix.js */
+ /* the lit spot of a step (board px): cut = the mark on the cloth stem (a band at harder boards), seat = the vase mouth, lean = the tip ring (a fan) */
+ const cutSpan=s=>{const c=s.Lt*(1+s.jb*band);return[HX+c-s.Lt*band,HX+c+s.Lt*band]};
+ const fanSpan=q=>{const c=q.at+q.ja*fan;return[c-fan,c+fan]};
+ const allSet=()=>P&&P.st.every(q=>q.seated&&q.leaned);KG82.hoaStep=()=>step();
+ /* the kit hand (.kgt-hand, j82 KG82_HAND) shows the first move of each kind on the first vase, then never again */
+ let hand=null;const handSeen={};const handAt=(k,x,y)=>{if(env.tut||r>0||handSeen[k]==="done"){if(hand)hand.classList.remove("on");return}
+  if(!hand){hand=document.createElement("div");hand.className="kgt-hand";hand.setAttribute("aria-hidden","true");hand.innerHTML=(typeof KG82_HAND!=="undefined"?KG82_HAND:"")+`<b class="kgr-ring"></b><em>chạm</em>`;document.body.appendChild(hand)}
+  const c=C.client(x,y);hand.style.transform=`translate(${Math.round(c.x)}px,${Math.round(c.y)}px)`;hand.classList.add("on");handSeen[k]="on"};
+ const handDone=k=>{if(handSeen[k]==="on")handSeen[k]="done";if(hand)hand.classList.remove("on")};
  function score(){const S=P.st,n=S.length;const z=B.zero-1;let ln=0,an=0;
   S.forEach(s=>{if(s.cut){const e=Math.abs(s.L-s.Lt)/s.Lt;ln+=Math.max(0,Math.min(1,1-(e-cutTol)/(z*cutTol)))}if(s.seated){const e=Math.abs(dg(s.a)-s.at);an+=Math.max(0,Math.min(1,1-(e-angTol)/(z*angTol)))}});
   const pl=S.filter(s=>s.seated);const cen=(arr,f)=>arr.reduce((a,s)=>a+s.Lc*Math.sin(f(s)),0)/(arr.reduce((a,s)=>a+s.Lc,0)||1);
@@ -80,15 +98,23 @@ function kcHoa(box,env){const C=kg82Canvas(box,1.08,480),{g,W,H}=C;C.cv.dataset.
     g.strokeStyle="#f4efe6aa";g.lineWidth=1.5;g.beginPath();g.ellipse(MX,MY+hv*.55,vw*.6,hv*.1,0,0,7);g.stroke();g.restore()}
    /* the cloth */g.fillStyle="rgba(255,250,236,.55)";g.fillRect(0,TY-hv*.62,W,H-(TY-hv*.62));
    const s=S[P.cur];const FF=P.fl.find(f=>f.main).F;
-   if(s&&phase==="play"){
-    if(!s.cut){/* the long stem lies on the cloth; ghost ticks every half vase + the right one lit */
-     if(ghost>.02){g.save();g.globalAlpha=Math.min(1,ghost);g.strokeStyle=K91C.lab;g.lineWidth=1.5;for(let k=1;k*hv/2<LU;k++){const x=HX+k*hv/2;g.beginPath();g.moveTo(x,TY+rB*.5);g.lineTo(x,TY+rB*(k%2?.9:1.3));g.stroke()}
-      const x=HX+s.Lt;g.strokeStyle=K91C.good();g.lineWidth=3;g.shadowColor=BAL.mgFx.glow;g.shadowBlur=BAL.mgFx.blur*.4;g.beginPath();g.moveTo(x,TY-rB*1.4);g.lineTo(x,TY+rB*1.4);g.stroke();g.restore()}
-     kchStem(g,HX+LU,TY,LU,-Math.PI/2,FF,rB,{glow:true})}
+   const stp=step(),pulse=1+.14*Math.sin(now/170);
+   const lit=(fn)=>{g.save();g.strokeStyle=BAL.mgFx.ring;g.fillStyle="rgba(255,236,160,.28)";g.lineWidth=3;g.shadowColor=BAL.mgFx.glow;g.shadowBlur=BAL.mgFx.blur*.6;fn();g.restore()};
+   if(s&&phase==="play"&&stp!=="lean"){
+    if(!s.cut){/* the long stem lies on the cloth; ruler ticks every half vase (fade with ghost) + the lit cut mark (a band at harder boards) */
+     kchStem(g,HX+LU,TY,LU,-Math.PI/2,FF,rB,{glow:true});
+     if(ghost>.02){g.save();g.globalAlpha=Math.min(1,ghost);g.strokeStyle=K91C.lab;g.lineWidth=1.5;for(let k=1;k*hv/2<LU;k++){const x=HX+k*hv/2;g.beginPath();g.moveTo(x,TY+rB*.5);g.lineTo(x,TY+rB*(k%2?.9:1.3));g.stroke()}g.restore()}
+     const [c0,c1]=cutSpan(s);if(c1-c0<6)lit(()=>{const x=(c0+c1)/2;g.lineWidth=4*pulse;g.beginPath();g.moveTo(x,TY-rB*1.6);g.lineTo(x,TY+rB*1.6);g.stroke()});
+     else lit(()=>{g.beginPath();g.rect(c0,TY-rB*1.5,c1-c0,rB*3);g.fill();g.globalAlpha=.6+.4*(pulse-.86)/.28;g.stroke()});
+     handAt("cut",(c0+c1)/2,TY)}
     else if(!(gest&&gest.type==="carry"&&gest.f===s)){kchStem(g,HX+s.L,TY,s.L,-Math.PI/2,FF,rB,{glow:true});
-     if(ghost>.02){g.save();g.globalAlpha=Math.min(1,ghost)*.5;g.setLineDash([5,5]);g.strokeStyle=K91C.good();g.lineWidth=2;const a=rad(s.at);g.beginPath();g.moveTo(MX,MY);g.lineTo(MX+s.L*Math.sin(a),MY-s.L*Math.cos(a));g.stroke();g.restore()}}
-    else{kchStem(g,gest.x,gest.y,s.L,0,FF,rB,{glow:true})}
-    if(P.last&&!P.last.leaned&&ghost>.02){g.save();g.globalAlpha=Math.min(1,ghost)*.5;g.setLineDash([5,5]);g.strokeStyle=K91C.good();g.lineWidth=2;const q=P.last,a=rad(q.at);g.beginPath();g.moveTo(MX,MY);g.lineTo(MX+q.L*Math.sin(a),MY-q.L*Math.cos(a));g.stroke();g.restore()}}
+     /* the vase mouth is lit: tap it to set the stem */lit(()=>{g.beginPath();g.ellipse(MX,MY,B.seat*hv*pulse,B.seat*hv*.35*pulse,0,0,7);g.fill();g.stroke()});handAt("seat",MX,MY+hv*.3)}
+    else{kchStem(g,gest.x,gest.y,s.L,0,FF,rB,{glow:true})}}
+   if(stp==="lean"&&!(gest&&gest.type==="lean")){const q=P.last,[a0,a1]=fanSpan(q);
+    if(ghost>.02){g.save();g.globalAlpha=Math.min(1,ghost)*.5;g.setLineDash([5,5]);g.strokeStyle=K91C.good();g.lineWidth=2;const a=rad(q.at);g.beginPath();g.moveTo(MX,MY);g.lineTo(MX+q.L*Math.sin(a),MY-q.L*Math.cos(a));g.stroke();g.restore()}
+    /* the lit ring at the right tip (a lit fan at harder boards; the fan's middle is NOT the answer) */
+    if(a1-a0<4){const a=rad((a0+a1)/2);lit(()=>{g.beginPath();g.arc(MX+q.L*Math.sin(a),MY-q.L*Math.cos(a),rB*1.1*pulse,0,7);g.fill();g.stroke()});handAt("lean",MX+q.L*Math.sin(a),MY-q.L*Math.cos(a))}
+    else lit(()=>{const A0=rad(a0)-Math.PI/2,A1=rad(a1)-Math.PI/2;g.beginPath();g.arc(MX,MY,q.L+rB*1.2,A0,A1);g.arc(MX,MY,Math.max(rB,q.L-rB*1.2),A1,A0,true);g.closePath();g.fill();g.globalAlpha=.6+.4*(pulse-.86)/.28;g.stroke()})}
    if(phase==="judge"){/* the master's own set, faint, and the stars */g.save();g.globalAlpha=.55;g.setLineDash([4,4]);g.strokeStyle=K91C.good();g.lineWidth=2;S.forEach(q=>{const a=rad(q.at);g.beginPath();g.arc(MX+q.Lt*Math.sin(a),MY-q.Lt*Math.cos(a),rB*.7,0,7);g.stroke()});g.restore();
     const v=P.verdict;g.fillStyle=crCol(v,P.sp);g.font=k91F(700,22,1);g.textAlign="center";g.textBaseline="alphabetic";kg82Lbl(g,crStars(v),W/2,TY,W-16)}}
   /* falling cut-offs + the slash */
@@ -96,6 +122,10 @@ function kcHoa(box,env){const C=kg82Canvas(box,1.08,480),{g,W,H}=C;C.cv.dataset.
   if(slash&&now-slash.a<BAL.mgFx.ms){g.save();g.globalAlpha=1-(now-slash.a)/BAL.mgFx.ms;g.strokeStyle=BAL.mgFx.ring;g.lineWidth=4;g.shadowColor=BAL.mgFx.glow;g.shadowBlur=BAL.mgFx.blur*.5;g.beginPath();g.moveTo(slash.x0,slash.y0);g.lineTo(slash.x1,slash.y1);g.stroke();g.restore()}
   if(gest&&gest.type==="cut"){g.save();g.strokeStyle="rgba(255,255,255,.9)";g.lineWidth=3;g.beginPath();g.moveTo(gest.x0,gest.y0);g.lineTo(gest.x1,gest.y1);g.stroke();g.restore()}
   kg82DrawPops(g,pops,now);
+  /* HOA-FIX: the ONE guide line of the step (or the last step's «đúng / chưa đúng»), drawn on the board in the kit label style */
+  {const stp=step();const m=P.msg&&now-P.msg.a<1600?P.msg:null;const cs=P.st[P.cur],t=m?m.t:stp==="pick"?"Chọn hoa đúng mùa trong khung cửa":stp==="cut"?`Cắt cành ${role(cs.i)}: chạm ${band*cs.Lt<3?"vạch":"trong dải"} sáng trên cành`:stp==="seat"?"Chạm miệng bình để cắm cành":stp==="lean"?`Nghiêng cành ${role(P.last.i)}: chạm ${fan<2?"vòng":"trong quạt"} sáng`:stp==="done"?"Đã cắm đủ: chạm ✓ để thầy chấm":"";
+   if(t){g.save();g.font=k91F(700,Math.max(14,Math.min(19,W*.03)),1);g.textAlign="center";g.textBaseline="middle";g.fillStyle=m?(m.ok?K91C.good():K91C.red()):K91C.ink;kg82Lbl(g,t,W/2,stp==="pick"?H*.375:H*.215,W-20);g.restore()}
+   if(stp==="pick"){const i=P.fl.findIndex(f=>f.main);if(i>=0){const c=pickPos(i);handAt("pick",c.x,c.y+rB*.4)}}}
   const on=phase==="pick"||phase==="play";/* the ONE live grade (crHud → mgLive): done vases + the open one's time part + vases to come */
   crHud(env,on?mgReach(sum+10/NR*mgPace(env,"hoa",now-P.t0,P.lim),r+1,NR):mgReach(sum,Math.min(NR,r+1),NR),r,NR,on?left:null)});
  const segD=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(px-(ax+dx*t),py-(ay+dy*t))};
@@ -103,31 +133,43 @@ function kcHoa(box,env){const C=kg82Canvas(box,1.08,480),{g,W,H}=C;C.cv.dataset.
  k91Pointer(C,{
   down:(x,y)=>{if(!P)return;
    if(phase==="pick"){const i=P.fl.findIndex((f,k)=>{const c=pickPos(k);return k91Dist(x,y,c.x,c.y+rB*.4)<Math.max(30,rB*2.2)});if(i<0)return;const f=P.fl[i];if(f.wilt)return;
-    if(f.main){P.picked=true;P.cur=0;phase="play";bd.disabled=false;kg82Pluck(1,true);pops.length=0;kg82Pop(pops,pickPos(i).x,pickPos(i).y-rB*2,"✓",K91C.good())}
-    else{f.wilt=true;P.wrong++;kg82Pluck(0,false);kg82Pop(pops,pickPos(i).x,pickPos(i).y-rB*2,"✗",K91C.red())}return}
+    if(f.main){P.picked=true;P.cur=0;phase="play";bd.disabled=true;kg82Pluck(1,true);pops.length=0;kg82Pop(pops,pickPos(i).x,pickPos(i).y-rB*2,"đúng mùa",K91C.good());say("Đúng hoa của mùa",true);handDone("pick")}
+    else{f.wilt=true;P.wrong++;kg82Pluck(0,false);kg82Pop(pops,pickPos(i).x,pickPos(i).y-rB*2,"trái mùa",K91C.red());say("Chưa đúng: hoa trái mùa, chọn lại",false)}return}
    if(phase!=="play")return;const s=P.st[P.cur];
    /* turn a stem already in the vase: the nearest tip, or the stem just set that was never turned */
    const near=P.st.filter(q=>q.seated).map(q=>({q,d:k91Dist(x,y,tipOf(q,q.a).x,tipOf(q,q.a).y)})).sort((a,b)=>a.d-b.d)[0];
-   if(y<MY+hv*.15&&near&&(near.d<Math.max(46,hv*.5)||(P.last&&!P.last.leaned))){const q=near.d<Math.max(46,hv*.5)?near.q:P.last;gest={type:"lean",s:q};q.a=aimOf(x,y);return}
+   /* the stem just set must be leaned first: a tap (or drag) anywhere above the cloth turns it toward that spot */
+   if(P.last&&!P.last.leaned){if(y<TY-hv*.62){const q=P.last;gest={type:"lean",s:q};q.a=aimOf(x,y)}return}
+   if(y<MY+hv*.15&&near&&near.d<Math.max(46,hv*.5)){gest={type:"lean",s:near.q};near.q.a=aimOf(x,y);return}
    if(!s)return;
    if(!s.cut){if(Math.abs(y-TY)<hv*.8&&x>HX-12&&x<HX+LU+30)gest={type:"cut",x0:x,y0:y,x1:x,y1:y};return}
-   if(segD(x,y,HX,TY,HX+s.L,TY)<Math.max(26,hv*.24))gest={type:"carry",f:s,x,y}},
+   /* a cut stem: tap the vase to set it (or drag the stem in) */
+   if(k91Dist(x,y,MX,MY+hv*.4)<hv*.75){seat(s);return}
+   if(segD(x,y,HX,TY,HX+s.L,TY)<Math.max(26,hv*.24))gest={type:"carry",f:s,x,y,x0:x,y0:y}},
   move:(x,y)=>{if(!gest)return;if(gest.type==="cut"){gest.x1=x;gest.y1=y}else if(gest.type==="carry"){gest.x=x;gest.y=y}else if(gest.type==="lean"){gest.s.a=aimOf(x,y)}},
   up:(x,y)=>{if(!gest)return;const G=gest;gest=null;const now=performance.now();
-   if(G.type==="cut"){const s=P.st[P.cur];G.x1=x;G.y1=y;if((G.y0-TY)*(G.y1-TY)<0&&Math.abs(G.y1-G.y0)>10){const cx=G.x0+(G.x1-G.x0)*(TY-G.y0)/(G.y1-G.y0);
-     if(cx>HX+hv*.15&&cx<HX+LU){s.cut=true;s.L=cx-HX;falls.push({x:cx,len:HX+LU-cx,a:now});slash={x0:G.x0,y0:G.y0,x1:G.x1,y1:G.y1,a:now};kg82Pluck(2,true)}}return}
-   if(G.type==="carry"){const s=G.f;if(k91Dist(x,y,MX,MY)<B.seat*hv){s.seated=true;s.a=0;P.last=s;P.cur++;kg82Pluck(1,true)}return}
-   if(G.type==="lean"){G.s.a=aimOf(x,y)+(sway?wob(now):0);G.s.leaned=true;if(G.s===P.last)P.last=P.st.slice().reverse().find(q=>q.seated&&!q.leaned)||null;kg82Pluck(1,true)}}});
- bd.onclick=()=>{if(phase==="play")judge()};
+   if(G.type==="cut"){const s=P.st[P.cur];G.x1=x;G.y1=y;let cx=null;
+    if((G.y0-TY)*(G.y1-TY)<0&&Math.abs(G.y1-G.y0)>10)cx=G.x0+(G.x1-G.x0)*(TY-G.y0)/(G.y1-G.y0);/* a swipe across the stem */
+    else if(Math.hypot(G.x1-G.x0,G.y1-G.y0)<14)cx=G.x0;/* HOA-FIX: a plain tap on the stem cuts it there */
+    if(cx!=null&&cx>HX+hv*.15&&cx<HX+LU){s.cut=true;s.L=cx-HX;falls.push({x:cx,len:HX+LU-cx,a:now});slash={x0:cx,y0:TY-rB*1.6,x1:cx,y1:TY+rB*1.6,a:now};kg82Pluck(2,true);handDone("cut");
+     const e=(s.L-s.Lt)/s.Lt,ok=Math.abs(e)<=cutTol;kg82Pop(pops,cx,TY-rB*2,ok?"đúng":e>0?"dài quá":"ngắn quá",ok?K91C.good():K91C.red());
+     say(ok?`Đúng: cành ${role(s.i)} vừa dài`:`Chưa đúng: cành ${role(s.i)} ${e>0?"dài quá":"ngắn quá"}`,ok)}return}
+   if(G.type==="carry"){const s=G.f;if(k91Dist(x,y,MX,MY)<B.seat*hv||k91Dist(x,y,MX,MY+hv*.4)<hv*.75)seat(s);return}
+   if(G.type==="lean"){G.s.a=aimOf(x,y)+(sway?wob(now):0);G.s.leaned=true;handDone("lean");
+    const d=dg(G.s.a),e=Math.abs(d-G.s.at),ok=e<=angTol,side=Math.sign(d)!==Math.sign(G.s.at)&&Math.abs(d)>angTol;const w=ok?"đúng thế":side?"sai bên":Math.abs(d)>Math.abs(G.s.at)?"nghiêng quá":"chưa đủ nghiêng";
+    const tp=tipOf(G.s,G.s.a);kg82Pop(pops,tp.x,tp.y-rB*1.6,w,ok?K91C.good():K91C.red());say(ok?`Đúng: cành ${role(G.s.i)} nghiêng đúng thế`:`Chưa đúng: ${w}, chạm lại ngọn để sửa`,ok);
+    if(G.s===P.last)P.last=P.st.slice().reverse().find(q=>q.seated&&!q.leaned)||null;kg82Pluck(ok?1:0,ok);bd.disabled=!allSet()}}});
+ function seat(s){s.seated=true;s.a=0;P.last=s;P.cur++;kg82Pluck(1,true);handDone("seat");kg82Pop(pops,MX,MY-hv*.2,"đã cắm",K91C.good());say(`Đã cắm cành ${role(s.i)}: giờ nghiêng cho đúng thế`,true);bd.disabled=true}
+ bd.onclick=()=>{if(phase==="play"&&allSet())judge()};
  /* the test oracle (KG82.peek): the next right move, in client coordinates */
  KG82.peek=()=>{if(!P||gest)return null;
   if(phase==="pick"){const i=P.fl.findIndex(f=>f.main);const c=pickPos(i),p=C.client(c.x,c.y+rB*.4);return{x:p.x,y:p.y}}
-  if(phase!=="play")return null;const q=P.last;
-  if(q&&!q.leaned){const a=rad(q.at),t0=tipOf(q,q.a),t1={x:MX+q.L*Math.sin(a),y:MY-q.L*Math.cos(a)},A=C.client(t0.x,t0.y),Bq=C.client(t1.x,t1.y);return{drag:[[A.x,A.y],[(A.x+Bq.x)/2,(A.y+Bq.y)/2],[Bq.x,Bq.y]]}}
+  if(phase!=="play")return null;const q=P.last;/* HOA-FIX: every move is a plain tap (the hand says «chạm») */
+  if(q&&!q.leaned){const a=rad(q.at),t1=C.client(MX+q.L*Math.sin(a),MY-q.L*Math.cos(a));return{x:t1.x,y:t1.y}}
   const s=P.st[P.cur];if(!s)return{sel:"#k91done"};
-  if(!s.cut){const x=HX+s.Lt,a=C.client(x,TY-hv*.4),b=C.client(x,TY+hv*.4);return{drag:[[a.x,a.y],[b.x,b.y]]}}
-  const a=C.client(HX+s.L*.5,TY),b=C.client(MX,MY+hv*.02);return{drag:[[a.x,a.y],[(a.x+b.x)/2,(a.y+b.y)/2-hv*.3],[b.x,b.y]]}};
- next();return()=>{done=true;stop()}}
+  if(!s.cut){const c=C.client(HX+s.Lt,TY);return{x:c.x,y:c.y}}
+  const c=C.client(MX,MY+hv*.3);return{x:c.x,y:c.y}};
+ next();return()=>{done=true;stop();if(hand)hand.remove()}}
 
 /* wiring: the ONE table KG82_CRAFT (j91 re-wire block) names this engine + its rules text; the rules picture uses the "drag" demo until the kit's "cut" motion exists (KIT_REQUESTS.md, mg-craft-hoa; tạm → "cut" in KG82_CRAFT.hoa.demo) */
 crReg("hoa","ikebana",kcHoa);

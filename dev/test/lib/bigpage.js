@@ -18,7 +18,10 @@ const patchedRoute=new WeakSet();
 function patchRoute(r){const P=Object.getPrototypeOf(r);if(!P||patchedRoute.has(P))return;patchedRoute.add(P);const f0=P.fulfill;
  P.fulfill=async function(o){try{if(o&&!o.response){let body=o.body;if(body==null&&o.path)body=fs.statSync(o.path).size>BIG?fs.readFileSync(o.path):null;
    if(body!=null&&(typeof body==='string'?Buffer.byteLength(body):body.length)>BIG){const ct=o.contentType||hdr(o,'content-type')||(o.path&&/\.html?$/.test(o.path)?'text/html; charset=utf-8':'application/octet-stream');
-    const u=await serve(typeof body==='string'?body:Buffer.from(body),ct,o.status);return this.continue({url:u})}}}catch(e){}return f0.call(this,o)}}
+    /* route.continue({url}) must keep the request's protocol (Playwright: «New URL must have same protocol»): the local server is http, so an https request
+       (a CDN picture / manifest routed by a test, NHV-FIX: map-labels-scan crash) keeps the normal fulfill — only the whole-page body over ~20 MB needs the detour */
+    let same=true;try{same=new URL(this.request().url()).protocol==='http:'}catch(x){}
+    if(same){const u=await serve(typeof body==='string'?body:Buffer.from(body),ct,o.status);return this.continue({url:u})}}}}catch(e){}return f0.call(this,o)}}
 const wrapH=h=>typeof h!=='function'?h:(h.__bp||(h.__bp=function(r,q){try{patchRoute(r)}catch(e){}return h.apply(this,arguments)}));
 const patchedObj=new WeakSet();
 function patchRoutable(o){const P=o&&Object.getPrototypeOf(o);if(!P||patchedObj.has(P))return o;patchedObj.add(P);
