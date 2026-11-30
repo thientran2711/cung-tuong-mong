@@ -8,7 +8,7 @@
    ring: «reshow» = the same picker shown again under the open ring, «stale» = another kitScene took the ring's layer, then the picker is shown again,
    «opener» = through «Đồ trong rương» (tsOpener, a real tap) — the ring is open and the grid dialog + its backdrop stay hidden (HUD / tab bar not under
    #modal).  usage: node dev/test/kk78-kri-ring.js [root]   MUTATE=1: ring rows without the card's «Người ấy» + no modal hold / stale reopen (LIVE form) → FAIL.  Needs dev/handover/fixtures/save-growth/y05-ncBtuc-035.json (handover branch; copy, never commit). */
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'../..'));const {serve,BASE}=require('./coop-serve.js');
 const SV=path.join(ROOT,'dev/handover/fixtures/save-growth/y05-ncBtuc-035.json');
 let bad=0;const ok=(c,m,x)=>{if(!c)bad++;console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x).slice(0,400):''));return c};const T=[];

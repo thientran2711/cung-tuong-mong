@@ -11,7 +11,7 @@
    Each case: the card must be on top within BAL.dayq.wake + 2 s, or after ONE real tap on #next; then she taps through and the buổi turns.
    MUTATE: KMUT=1 switches the rule off in the page (dqEncGhost / dqUnderRing / dqRingOwn → false) → R2 FAILS (LIVE 06f1c98a / b9ec6aa2 FAIL R2 the same).
    usage: node dev/test/playstop-dayq.js file:///…/index.html [shotDir]   (VP=1180x820 one device, CASES=R1,R2, KMUT=1) */
-const {chromium}=require('playwright');const [,,URL,OUT]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
+const {chromium}=require('./lib/dlgs-off').pw('off');/* road-dialogue: the road scene engine stays off so this turn drive keeps its old path (dlgs-guard-scan) */const [,,URL,OUT]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
 const VP=[[755,1000,2],[1180,820,2]].filter(v=>!process.env.VP||process.env.VP.split(',').includes(v[0]+'x'+v[1]));/* VP=1180x820: one device */
 (async()=>{const b=await chromium.launch();let fails=0;const rows=[];
  for(const [W,H,DS] of VP){
