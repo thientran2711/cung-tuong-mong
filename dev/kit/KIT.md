@@ -994,7 +994,7 @@ Markup: dev/handover/refs/owner-option-picture-left.jpg (docs branch). Owner rul
   its box, zoom opens and does not choose). Scan of every option title (static + bot): dev/test/opt-pics-table.md (before/after).
 
 ### 6.2b FINAL OPTION CARD — ONE size, Tốn + Được only, "!" for the rest (owner 18/11 ~07:25Z, review/opt-card-short; supersedes the tall/square form-by-content rule, the person-dialog fill rule and the review switch) — `kitOptFinal` / `kitOptInfo` / `kitNumBox` (jopic), `kitOptEqual` (jk4), frame rule in jksize
-- PAID ONLY WHEN IT WORKS (K-WIN-PAY, KIT_REQUESTS 21/11 econ-tamco F1): on a ROLLED card the Được slot is the Thành row (`.kwinrow`); a red item there (a §88 THÀNH Mất price, e.g. ECON_WIN bribe / block / xin Hoàng hậu) reads «Bạc -30 khi thành» (CSS suffix, never typed by a caller); green items and sure cards (no roll) carry no tag. Test `node dev/test/kit-win-pay.js <url> <out>`.
+- PAID ONLY WHEN IT WORKS (K-WIN-PAY, KIT_REQUESTS 21/11 econ-tamco F1; canon overwrite BAC-TON, owner 29/11 ~19:48Z «Mấy cái tốn bạc là phải hiện rõ tốn bao nhiêu bạc, tôi nói rồi mà» = OD 26/11 ~22:02Z «tốn gì vẫn ghi rõ»): a PAYMENT written under «thành:» on a ROLLED card (Bạc / Sức / Hồi môn paid only when it works: ECON_WIN bribe, c6 `pw`, «Lót tay Nội vụ phủ») stands in the TỐN row with its EXACT number + «(khi thành)» — «Tốn: Bạc 30 (khi thành)» (kaRows KA_PAY / KA_PAY_WIN, j63); never a mark in the Thành row. Any other red Thành item (a stat lost with the success, §88) keeps the CSS suffix «… khi thành» in the Thành row (`.kwinrow`, never typed by a caller); green items and sure cards carry no tag. A hidden-outcome (event) card keeps every economic price the option pays on choosing — its `c`, `ton`, «tốn:» part AND its negative `fx` (Đức / Danh / Sủng / Tâm cơ / Bạc / Sức) — in TỐN with the exact number (jk2b kitHideOut); a sure card does not repeat that price as a mark in Mất (jopic kitOptFinal). Tests `node dev/test/kit-win-pay.js <url> <outdir>`, `node dev/test/ton-exact-scan.js <index.html>` (whole family: PAY / FREE = 0).
 ### 6.2b FINAL OPTION CARD — ONE size, Tốn / Được / Mất rows, "!" for the rest (owner 18/11 ~07:25Z, review/opt-card-short; supersedes the tall/square form-by-content rule, the person-dialog fill rule and the review switch) — `kitOptFinal` / `kitOptInfo` / `kitNumBox` (jopic), `kitOptEqual` (jk4), frame rule in jksize
 - ITEM = ONE UNIT (K-EF-UNIT, KIT_REQUESTS 21/11 econ-tamco RE-CHECK #2): in every card row (`kaRowH`) a STAT item («Bạc -94», «Tâm cơ -3», «2 khắc», «Sức 80→98 (+18)»; `kaUnit(h)`) gets `.kef1` = `white-space:nowrap`, so «Bạc» / «-94» never split at a line end; the rule is `!important` with an id-weighted `:is(#kef1-unit,.kef1)` so NO card host (§6.3 square card / kitCompactCSS `.krv>*{white-space:normal!important}`, `.kpabox`, `.kopt`) can undo it (r2, rv-kit-ef-unit FAIL); info rows (`kitRows`, j79) tag their stat items the same way (`kaEfTag`); items wrap as wholes between the «·» separators; long word items keep wrapping. Test `node dev/test/kit-ef-unit.js <url> <out>` runs on a REAL option dialog (.kopt, column 280..auto), the Hành sự act tab + person card act rows (.kart) and bare rows: every unit nowrap and on one line, inside its card.
 Owner (verbatim core): "mấy cái nút … cùng một kích thước thôi … cái hình đại diện hình chữ nhật … tốn không được không … màu xám … ghi chú nằm trong cái nút hình dấu than … chỉ còn hiện ở cái ô này là tốn và được thôi."
@@ -2849,6 +2849,11 @@ kitBook, game / lesson results in #ov and the person card opened from the room #
   «Thôi, không hỏi / làm gì / chơi (nữa)», a bare «Để sau» / «Bỏ qua» — with no effect (empty fx) AND no consequence line (x / j67 / wx / lx / risk /
   hint / sub / gain / loss) only closes too: `kitCancelIx` (j3, `KIT_CLOSE_SOFT` + `kitCloseSoft`) takes it as the cancel when no hard close word
   exists, so it is never a card; ✕ runs its go. «Để sau» / «Bỏ qua» that SAY what is lost stay cards. Test `dev/test/thoi-cards.js` (Fold/cover/iPad).
+  EV-DECLINE (owner OD 29/11 ~20:24Z «Rồi nút chọn không chuộc đâu?»): a card that ASKS HER TO DECIDE shows the NO road as a real card, never only ✕.
+  When a decision frame has ONE action card, its decline is a story choice named for what she refuses — «Thôi, không <việc>» («Thôi, không chuộc»,
+  «Thôi, không xin lại») — with its rows Tốn / Được / Mất (law 3: «Tốn: không · Được: giữ bạc · Mất: món đồ ở lại ngoài cung»). Such a frame has
+  no cancel, so no ✕ (a forced choice between the two cards). ✕ stays on info panels and on frames with several action cards.
+  Scan `node dev/test/ev-decline-scan.js dev/index.html` → DECIDE-1 rows = frames with one card and no decline card.
 - TAP OUTSIDE: a tap on the dimmed ground around the box closes a closable panel exactly like ✕. Only a real tap: the press must START on the
   ground and end there, moved < 10 px, within 0.9 s — a drag or scroll that starts in the box and ends on the ground never closes, a swipe on
   the book never closes. The room person card (docked beside the stage) closes on a tap on the empty scene (not on a person, a button or
@@ -5362,6 +5367,37 @@ A tag / seal / chip label never breaks over two lines and is never cut (no ellip
 - summary chips of the inline item strip `.kinldet .kinlchips` (jkinl, «✓ Đã biết: Đúng phẩm», «Xa xỉ N» …): chips nowrap, the column grows to its longest chip (was max-width 132 px); host < 420 px keeps the kinl-narrow row.
 Scan: kit-std-scan rule X23 (scene «ringres» cycles every seal word on the same element). Before 8 (Fold KẾT QUẢ / BỎ DỞ + Fold/904/iPad Tư trang chip) → after 0.
 
+
+## 105. kitNightStrip «DẢI ĐÊM» — THE TUẦN'S NIGHTS AS A ROW OF DAY BOXES (KIT REQUEST K-NIGHT-STRIP, NIGHT-TRAY / MAIN 205; owner 29/11 19:25Z; KK92, review/kit-night-strip) — `dev/build/jknstrip.js` (last module)
+Owner (verbatim, 19:25Z): «Tôi nghĩ á là cái khung thông báo mà được chọn thị tẩm á, là mình nên để cái khung kiểu như là 7 ô vuông chẳng hạn. Cái ngày nào mà tôi được thị tẩm thì bấm tích xong vô, còn ngày nào mà không có được lật thẻ bài thì bấm X đi. Thì như vậy mình nhìn vào là mình sẽ thấy được cái tuần đó của mình là ngày nào được lật chẳng hạn. Bạn hiểu với tôi không? Ngay chỗ cái khung kết quả thị tẩm á. Nhìn như vậy thì đỡ confused hơn.»
+- **One box per night of the tuần** = `BAL.nt.days` (10; the Kính sự phòng ledger, OD 16/11 — MAIN 205 ruling: her «7 ô vuông chẳng hạn» was an example).
+- `kitNightStrip(days,{played,ky,cap,legend,cols})` → HTML ("" when no days). `days` = `S.ledger.days` (`{d, w}`; `w==="me"` = hers) or any `[{d, me}]`;
+  `played` = index of the night being shown; `ky` = her cycle day numbers (already filtered for her false report); `cap` = optional small line above;
+  `legend:false` hides the key line; `cols` = boxes per row (default `KIT_SIZE.nstrip.cols` 10; a narrow host may pass `KIT_SIZE.nstrip.narrowCols` 5 = 2×5 like §58).
+- `kitNightStripNow(o)` = the live tuần: `S.ledger` of this tuần (only while `ldOn()`), `ldCyDay(S,d)` for «kỳ» (honours `S.cyb.lie`, jledger), played = `L.p`. "" when no ledger runs (the parked / live one-night flip: no strip).
+- **Box** (`.knst-d`, square, `KIT_SIZE.nstrip.box` 40 px, gap 4): day label «mồng 1» … «mồng 10», then «11» … «30» (the jcycle / `ldNightName` words) + ONE mark:
+  ✓ her card turned that night (`.y`, green `--k-ok`) · ✗ not turned (`.n`) · kỳ = RED box (`.k`, `--k-ky-bg` tint, `--k-ky` border + label) with the §105.1 blood drop (her cycle night, card put away; a night she WAS turned shows ✓ first) ·
+  the played night = gold ring (`.on`, like §58 «today»). Each box has an aria-label («Mồng 3: được lật thẻ (đêm này)»).
+- Key line under the boxes: «✓ được lật thẻ · ✗ không» (+ «· [giọt máu] kỳ nguyệt sự, thẻ bài tạm cất» when a kỳ box shows). Words per VANPHONG; no %; no numbers typed by a host.
+- **Host**: inside the `.kmres` text column, under `<b>` + `<small>` (jflip `resHTML`, j93 `kitFlipTablet` result). Static, no motion (reduced motion needs nothing). No save data.
+- Fit (measured, `dev/test/night-strip.js`): one row of 10 × 40 px on Fold 755x1000 and iPad 1180x820, no clipped box text, the card on screen.
+- Kit page: §105 (a turned tuần with kỳ nights; an NPC / custom tuần with no ✓; the live ledger when one runs).
+- Test: `node dev/test/night-strip.js <url> [outdir]` — kit page fit on both devices + live ledger (✓ = her days, ring = `L.p`, kỳ = `ldCyDay` red + drop, lie → no kỳ, no ledger → "") + the §105.1 family.
+
+### 105.1 kitKyMark — THE ONE kỳ NGUYỆT SỰ MARK (owner 29/11 ~20:15Z; MAIN 205 order: red + blood drop, whole family; KK92)
+Owner (verbatim): «Cái ngày nào mà kỳ kinh nguyệt á là nên để màu đỏ, hoặc là để cái hình cái giọt máu ở đó để mà dễ biết đó là ngày kỳ kinh nguyệt ở trong cái ô tuần mà báo kết quả thị tẩm ấy, biết không?»
+- `kitKyMark(cls)` (jknstrip.js) → a small red blood drop (inline kit glyph, `aria-hidden`; colour `--k-ky` #b3262e, tint `--k-ky-bg` #fbe3e1, both on `:root`). No kit image existed (git grep img/kit: none); a painted icon may replace the glyph later inside this one function.
+- EVERY place that shows kỳ days uses it (LUẬT SỬA CẢ NHÓM; scan = `git grep -n "cycleDaysOf(\|dName(" dev/build`, display sites):
+
+| place | before | after |
+|---|---|---|
+| §105 kitNightStrip kỳ box | muted grey box, word «kỳ» | red box + drop |
+| §58 kitMonthCal day cell (`.kmc-d.cy`) | faint pink dot (`::after`) | red tint + border (non-festival cell) + drop `.kmc-ky` (festival cell: drop on the painting) |
+| §58 day box row «Riêng · Nguyệt tín» | text only | drop + «Nguyệt tín» |
+| Sổ nguyệt sự (jcycle `cyRepText`, kitModal intel) | «đã báo, mồng 3–9» | «đã báo, [drop] mồng 3–9» (every woman's reported days) |
+
+- Not kỳ DAYS (left as they are): the jflip tray card greyed while her card is put away (a card, not a day); log lines in prose.
+- Test: night-strip.js part 3 — §58 every cycle cell has the drop and no `::after` dot, the day box row has it, Sổ nguyệt sự has it; part 2 — strip kỳ boxes red tint + red drop.
 
 ## 106. kitCover · THE GAME UNDER A VEIL HOLDS STILL (owner 29/11 18:01Z, iPad 1180x820, «Đêm mặn nồng» over Hành sự: «Vô màn này, mấy cái nút ở tab hành sự đang màu xám ở dưới cứ nháy nháy»; review/veil-freeze) — `dev/build/jvfrz.js` (last module)
 ONE rule for every veil type (law 11): while anything covers the stage — scene / result card, reward box, death ink (`.kmov`), dialog / card hand / info panel (`#modal`), mini-game (`#ov`), screen veil (`#kveil`), day card / Tuần lục book (`#kdaytc`, `#dawn`), place ring (`.kscn.kring`), title, roulette … — the part of the game it covers does not move and does not re-measure; it comes back to life when the veil goes.
