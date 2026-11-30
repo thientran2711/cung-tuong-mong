@@ -998,3 +998,6 @@ B-KIT-ROWS-5 (kit keeper r5: KEEPER OKs for B-KIT-FLIP/B-KIT-TALK/B-KIT-PERF + D
 B-RV-4 (reviewer opus BIG: act-card3 fix 6e91168c + hc-ring-r4 restack, coop-thin-g relive; successor of B-RV-1) | review/kit-act-card3-rvb1-fix | session_01N1tNP4PjXEUK2NXEYSTqpz | RUNNING | 30/11 13:58Z
 RV-E2-19 (re-reviewer review/e2-n1-rival 22f6a938) | reports/e2-n1-rival-rv2-e2.md | session_01DgYSWn1xq1WhPAJp3gYGdy (opus, Foreman E2 c1) | RUNNING | 30/11 14:05Z
 E2-EVID-DOOR-3 (fix RV-E2-18 FAIL 1..4, Foreman D area) | review/d-evid-door | session_01DgYSWnYtBguCpJYLRyXozC (opus, Foreman E2 c1) | RUNNING | 30/11 14:24Z
+LD-1 (FOREMAN D lander, OD 30/11 ~14:30Z throughput ruling; first unit d-notice-fix-rv-e2 6da4c12f) | review/ld1-bundle-* | (opening, Foreman D root session_01964izEvxzmAV45g9pjeUpY) | RUNNING | 30/11 14:45Z
+EV-TALK (dialogue-scene rebuild wiring, OD 30/11 ~12:55Z/~13:05Z/~13:15Z; on B-KIT-TALK/B-KIT-FLIP parts) | review/ev-talk | (opening, Foreman D root) | RUNNING | 30/11 14:45Z
+EV-CHOICE3 (event/dialogue cards ≥4 choices → one flat set ≤3, law 2 + OD L2897) | review/ev-choice3 | (opening, Foreman D root) | RUNNING | 30/11 14:45Z
