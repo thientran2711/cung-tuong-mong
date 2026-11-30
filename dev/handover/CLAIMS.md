@@ -1000,7 +1000,7 @@ RV-E2-19 (re-reviewer review/e2-n1-rival 22f6a938) | reports/e2-n1-rival-rv2-e2.
 E2-EVID-DOOR-3 (fix RV-E2-18 FAIL 1..4, Foreman D area) | review/d-evid-door | session_01DgYSWnYtBguCpJYLRyXozC (opus, Foreman E2 c1) | DONE RV READY 9054637e (archived) | 30/11 14:24Z
 LD-1 (FOREMAN D lander, OD 30/11 ~14:30Z throughput ruling; first unit d-notice-fix-rv-e2 6da4c12f) | review/ld1-bundle-* | session_01964izF1y7iWZbfqQ74J8jk (sonnet, Foreman D) | RUNNING | 30/11 14:45Z
 EV-TALK (dialogue-scene rebuild wiring, OD 30/11 ~12:55Z/~13:05Z/~13:15Z; on B-KIT-TALK/B-KIT-FLIP parts) | review/ev-talk | session_01964izF9Lt5e19JoQL72PAW (opus, Foreman D) | STAGE 1 DONE 0d843caa, rolled ~45 %, archived; successor on B KIT READY | 30/11 14:45Z
-EV-CHOICE3 (event/dialogue cards ≥4 choices → one flat set ≤3, law 2 + OD L2897) | review/ev-choice3 | session_01964izCtrgQ4495atYqwZnY (opus, Foreman D) | RUNNING | 30/11 14:45Z
+EV-CHOICE3 (event/dialogue cards ≥4 choices → one flat set ≤3, law 2 + OD L2897) | review/ev-choice3 | session_01964izCtrgQ4495atYqwZnY (opus, Foreman D) | DONE SSK 5f95c72e, archived | 30/11 14:45Z
 - CLAIM LC51 session_018GAZk8rXTazEYadLxt5u6i (MAIN 216, 30/11 15:06Z): bundle L1 preg-card f2dac69c + L3 event-cull 2c51a07f + L4 d-accuse-tier d14d65c5
 | CLAIM LC51 bundle L1+L3+L4 (preg-card-rv213 f2dac69c, NOT 3b6fbb38 · event-cull 2c51a07f RV-218 · d-accuse-tier d14d65c5) restack on LIVE 6d7126ea, legs + qc ×5 | review/lc51-bundle | MAIN 216 | session_018GAZk8rXTazEYadLxt5u6i | IN PROGRESS | 30/11 14:40Z |
 | CLAIM LC51 +R6 (act-card3 2d41e801 + kk-wheel7-rv208 00183d0f, carried by L4) + UI6c d2257821 → ONE unit with L4 d-accuse-tier (MAIN 216 14:38Z; L1 preg-card + L3 event-cull already LIVE via lr17 6a0300e6 = no-op) | review/lc51-bundle f500fb80 | MAIN 217 | session_018GAZk8rXTazEYadLxt5u6i | IN PROGRESS (static PASS; legs + qc ×5 next) | 30/11 15:15Z |
@@ -1032,3 +1032,4 @@ RV-E2-24 (re-reviewer review/e2-n1-rival b15b8e33, with kit-tier-rows r5) | repo
 CLAIM per-origin start stats L1485 (ORDER MAIN 213 05:42Z, re-confirmed MAIN 216 14:42Z) | review/f-origin | session_01UV1SzkdKWr5NWbTn2RXRyk | RUNNING | 30/11 17:27Z
 CLAIM L7 bundle-z perf (TASKS_OPEN OWNER SPLIT row F) | review/f-l7 | session_01UV1Szkm56MiNf8rCvcoiAN | RUNNING | 30/11 17:27Z
 CLAIM F-KHOST3 host-cover khideout options never dealt («Xử trí» s22r b22 + Nghỉ ngơi/Bắt mạch/Tin báo subfamily) | review/f-khost3 | session_01UV1SzkYqdRSfebv79e4Cde | RUNNING | 30/11 17:28Z
+RV-D-2 (BIG reviewer review/ev-choice3 5f95c72e) | review/ev-choice3-rvd | (opening, Foreman D root) | RUNNING | 30/11 17:40Z
