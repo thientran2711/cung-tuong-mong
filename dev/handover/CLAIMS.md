@@ -1004,3 +1004,6 @@ EV-CHOICE3 (event/dialogue cards ≥4 choices → one flat set ≤3, law 2 + OD 
 - CLAIM LC51 session_018GAZk8rXTazEYadLxt5u6i (MAIN 216, 30/11 15:06Z): bundle L1 preg-card f2dac69c + L3 event-cull 2c51a07f + L4 d-accuse-tier d14d65c5
 | CLAIM LC51 bundle L1+L3+L4 (preg-card-rv213 f2dac69c, NOT 3b6fbb38 · event-cull 2c51a07f RV-218 · d-accuse-tier d14d65c5) restack on LIVE 6d7126ea, legs + qc ×5 | review/lc51-bundle | MAIN 216 | session_018GAZk8rXTazEYadLxt5u6i | IN PROGRESS | 30/11 14:40Z |
 | CLAIM LC51 +R6 (act-card3 2d41e801 + kk-wheel7-rv208 00183d0f, carried by L4) + UI6c d2257821 → ONE unit with L4 d-accuse-tier (MAIN 216 14:38Z; L1 preg-card + L3 event-cull already LIVE via lr17 6a0300e6 = no-op) | review/lc51-bundle f500fb80 | MAIN 217 | session_018GAZk8rXTazEYadLxt5u6i | IN PROGRESS (static PASS; legs + qc ×5 next) | 30/11 15:15Z |
+E2-FEST-BUDGET (R3 fest-favor + W5 event-budget finish, OWNER SPLIT E/E2) | review/e2-fest-budget | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
+E2-EV-TIER7 (law 2: event cards 4–7 buttons → ≤3, MAIN 216 12:40Z) | review/e2-ev-tier7 | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
+LE-1 (account E lander, OD ~14:30Z throughput) | review/le1-bundle-* | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
