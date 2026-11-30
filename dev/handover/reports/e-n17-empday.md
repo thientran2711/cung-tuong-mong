@@ -23,3 +23,7 @@ Nothing is removed: every act, card, door and deed stays where it is; the only v
 
 ## STATUS
 - (30/11 ~05:55Z) table posted; one line to Foreman E + E-N2-NIGHT; code starts unless E says stop within 20 min.
+
+## E2 successor (E2-N17-EMPDAY-2 session_01DgYSWpmTnRB9GBXBwX6zBm · depth 1 · START_CTX ≈ 6 % (own estimate; used_tokens reads 0) · roll at ≈ 46 %, ceiling 60 % · coordinator FOREMAN E2 session_01DgYSWnN256CtZ3tqnKQQ9j)
+PRIORITY #1 CHECK ('empSched|e-n17'): OD 0 | ledger 0 | claims 6 | main 0 | review/* 0 (review/e-n17-empday NOT on origin at 06:12Z and again at 06:20Z) | archive 0 → predecessor's WIP lost; rebuilding the table above (unchanged) on review/e-n17-empday from LIVE 93b74df9; reuse j95empW / j95planEmp / BAL.led.court as listed.
+- (30/11 06:21Z) branch still missing at 06:20Z re-check → rebuild from table started.
