@@ -478,7 +478,7 @@ Object.assign(BAL,{
       NPC-side prices (the check and the charge read one key): ksp = an NPC bribes Kính sự phòng (j28) · midwife = a rival bribes the midwife (j32) ·
       backer = a court backer (j34) · npcMat = an NPC buys craft material (j75) · giu = an NPC bribes past «giữ» (j8 + j75, one rule in two modules) */
  actBac:{spy:15,ally:30,bribe:40,block:40,musk:30,catswap:50,lygian:20,slowpoison:40,xinhh:30,huydung:30,giahoa:40,thathu:40,phonghoa:30,thaopet:10},
- actDuc:{poison:10,musk:8,trip:4,huydung:8,thathu:6,phonghoa:8},
+ actDuc:{poison:10,musk:8,trip:4,huydung:8,thathu:6,phonghoa:8,accuse:3/* act-card3 (OD 29/11 ~20:31Z law 3): a FAILED accusation (Tố giác / Trình Hoàng hậu / Xử tội bác) costs the accuser Đức (and Danh BAL.eff.j8.accuseFailDanh) — jcharge chFailAp / chFailTxt */},
    /* E-GAIN3c law 4: the Đức each harm act costs its doer (ACT[k].c shows it, its f charges it: one key; values unchanged, were typed in j8 / j9 / j70 / jtsb) */
    /* base bạc of each scheme act (ACT[k].c, its ok and its f charge); jecon raises it by the target's rank / guards, and the lock words print that real price (actBac(k,a,t)) */
 });
