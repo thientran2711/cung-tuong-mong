@@ -2749,7 +2749,7 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
             ≥ backTin; ngoaiRoll = odds a month. */
 BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
 /* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
-BAL.kitReach={animMs:4000};
+BAL.kitReach={animMs:4000,ghostMs:2000};/* ghostMs (F-KHOST3): how long an open dialog may show a card that is no longer the queue's first before the guard repaints the queue */
 /* E2-EXCESS (N6, OD L2893 «nhiều quá thì giảm bớt»): the «Có tin đang chờ · xong việc đang làm đã» kit notice (jdayq dqNextCue) is raised only when a held
    card is REALLY held: the hold has lasted cueMs and no act result toast (#rtoast.on) is on screen. Before, it flashed after almost every act (the result
    toast held the next card for a moment) = 11–17 a month (robot lives F7/I11/I13); the button label «Chờ tin» still changes at once. */
