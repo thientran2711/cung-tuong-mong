@@ -18,6 +18,7 @@ const H=[
  ['ring faction acts (Lập phe / Mời …)','jkring.js',/open\(\{people:PP,[^\n]*/,'Lập phe cùng …'],
  ['ring faction group acts (Các phe)','jkring.js',/gacts:gi=>[^\n]*/,'Hợp mưu, Gạch tên …'],
  ['kitStage dialogue answers (event / talk cards)','jkstage.js',/const acts=bs\.map\(\(b,i\)=>[^]*?\}\}\);/,'answers of a talk card'],
+ ['Hậu cung ring — reach plaques away from her (HC-RING)','jhcring.js',/return \{id:mode\+":a:"\+k,[^\n]*/,'Tung tin đồn, Dò la, Tố giác … (XA / QUA live, GẦN / CUNG route)'],
  ['kitPcard place card / entry plaques','jkpcard.js',/const acts=B\.map\(\(b,i\)=>[^\n]*/,'Đi …, place acts'],
 ];
 const SRC=/\b(src|line|duoc|mat):/;let miss=0;const rows=[];

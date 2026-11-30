@@ -35,6 +35,9 @@ BAL.kring={dimB:.48,dimS:.6,
     landscape) 12; a bigger set = the old grid / list; a crowded place with more people = vòng nhóm (each group ≤ the cap). minWheel = fewest people a stage-figure tap rings
     (fewer = her plain kit card, MAIN rec on audit row 11). Read only through kitWheelMax / kitWheelFits (jkring.js). */
  maxWheel:{kv1:7,kv2:12},minWheel:3};
+/* HẬU CUNG RANK LEVEL (owner OD 30/11 ~02:15Z, jhcring (6)): a phẩm bậc slot of the Phi tần ring shows at most rankShow figures of that rank (its plate = the rank word,
+   its line = the real count); «Xem từng người» shows them all, ≤ maxWheel per view */
+Object.assign(BAL,{hcring:{rankShow:3}});
 /* ACT SPLIT (jact wave 1, jact2 waves 2-3; owner-approved split 16/11). "!" happenings on Dư đồ: hapP = chance of a random happening in a buổi,
    hap2 = chance of a second one (never more than 2 per buổi); strollP = chance the Emperor's garden stroll takes the FIRST slot when he is in
    Ngự hoa viên (flag 2 of the wave-1 report: it was 9 in 300 buổi); rareMinGrade = Nội vụ phủ weekly rare item grade.

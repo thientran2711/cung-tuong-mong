@@ -6,9 +6,9 @@ module.exports=async function boot(p,o){o=o||{};
  await p.addInitScript(s=>{let a=s>>>0;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},+(o.seed||process.env.RING_SEED||11));
  await p.route('**/assets.json',r=>r.fulfill({status:404,body:''}));
  await p.goto(o.url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&window.kitRing&&window.kitPick,null,{timeout:240000});await p.waitForTimeout(1500);
- await p.evaluate(()=>{window.__kringOff=1;SLOT=3;document.getElementById('title').hidden=true;for(let i=0;i<60;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(!(typeof isSrv==='function'&&isSrv()))break}
+ await p.evaluate(h=>{if(h)window.__agOff=1;/* o.hold (HC-RING r3): the NPC agent world stands still for a fixture that counts the crowd (jagent's own measuring switch); the caller ends it */window.__kringOff=1;SLOT=3;document.getElementById('title').hidden=true;for(let i=0;i<60;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(!(typeof isSrv==='function'&&isSrv()))break}
   Q.length=0;try{S.evc=null;EVCW.length=0}catch(e){}const m=document.getElementById('modal');if(m)m.hidden=true;for(let i=0;i<8&&S.buoi!==0;i++){try{nextBuoi()}catch(e){}Q.length=0}
-  Q.length=0;try{S.evc=null;EVCW.length=0}catch(e){}m.hidden=true;const w=document.getElementById('dawn');if(w){w.hidden=true;w.innerHTML='';w.classList.remove('on')}document.body.classList.remove('kbk-open');tab='act';render()});
+  Q.length=0;try{S.evc=null;EVCW.length=0}catch(e){}m.hidden=true;const w=document.getElementById('dawn');if(w){w.hidden=true;w.innerHTML='';w.classList.remove('on')}document.body.classList.remove('kbk-open');tab='act';render()},!!o.hold);
  await p.waitForTimeout(2000);await p.addStyleTag({content:'#kload,#klife,.modal.kload,#modal.kptitle,#kroulw,.kroul,#curtain{display:none!important}'});
  await p.evaluate(()=>{for(const b of document.querySelectorAll('button'))if(/Vào cung ngay/.test(b.textContent)&&b.offsetParent)b.click()});await p.waitForTimeout(3000);
  const r=await p.evaluate(()=>{Q.length=0;try{S.evc=null;EVCW.length=0}catch(e){}const m=document.getElementById('modal');if(m)m.hidden=true;const w=document.getElementById('dawn');if(w){w.hidden=true;w.innerHTML='';w.classList.remove('on')}
