@@ -20,7 +20,7 @@
      dialog box (§93.3 kitDlgBox, kit ✕ kitXAdd); closing it goes back to the same line;
    - tap / Enter / Space = finish the typing line, the next tap = the next line («▸» while more remain); nothing is cut or shrunk (a long line scrolls inside its box);
    - calm / reduced motion = whole line at once. Geometry knobs KIT_TALK (layout px like KIT_STAGE); speed = BAL.kdlg.msWord (§95, law 4). */
-const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200};
+const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,minH:64/* the least a dimmed box keeps when the speaker needs the room (its label + a line) */,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200};
 function ktalkIp(){try{return kitView().pages===2?1:0}catch(e){return document.documentElement.classList.contains("kv2")?1:0}}
 function ktalkStill(){try{return typeof kitHandStill==="function"?kitHandStill():(typeof kscnCalm==="function"&&kscnCalm())}catch(e){return false}}
 /* the speaker label = THE ONE kit rank + name entry (KIT 48.6 kitRankName → kitNameRank, OD L2429; keeper B-KIT-ROWS-5 15:55Z (5)): who = a person object
@@ -32,7 +32,7 @@ function ktalkWhoParts(ln){let v=null;try{v=typeof ln.who==="function"?ln.who():
   return v.name||v.rank?{rank:v.rank||"",name:v.name||"",col:v.col,me:v.me}:null}
  const n=String(v).trim();return n?{rank:"",name:n}:null}
 function ktalkWho(ln){const q=ktalkWhoParts(ln);return q?[q.rank,q.name].filter(Boolean).join(" "):""}
-function ktalkWhoH(ln,line){const q=ktalkWhoParts(ln);if(!q)return"";try{if(typeof kitRankName==="function")return kitRankName(null,{form:line?"line":"",parts:q,small:!line})}catch(e){}return ""}
+function ktalkWhoH(ln,line){const q=ktalkWhoParts(ln);if(!q)return"";try{if(typeof kitRankName==="function")return kitRankName(null,{form:line?"line":"",parts:q})}catch(e){}return ""}
 function ktalkWhoSet(w,ln,line){const h=ln.side==="n"?"":ktalkWhoH(ln,line);w.innerHTML=h;w.hidden=!h;return !!h}
 const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&String(l.text||"").trim()).map(l=>Object.assign({},l,{side:l.side==="r"?"r":l.side==="n"?"n":"l"}));
   const el=document.createElement("div");el.className="ktalk";el.setAttribute("aria-live","polite");const ip=ktalkIp();
@@ -48,16 +48,22 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
    B.l.classList.toggle("ktoff",ln.side==="r");B.r.classList.toggle("ktoff",ln.side!=="r"&&ln.side!=="n");
    if(!now&&!ktalkStill())b.animate([{opacity:.35},{opacity:1}],{duration:KIT_TALK.fade,easing:"ease-out"});
    /* «Xem thêm» in the bottom-right corner of the lower box on screen, once there is something earlier to read */
-   const h2=!B.r.hidden?B.r:B.l;if(more.parentNode!==h2)h2.appendChild(more);more.hidden=T.i<1;return tx};
+   const h2=!B.r.hidden?B.r:B.l;if(more.parentNode!==h2)h2.appendChild(more);more.hidden=T.i<1;T.fit();return tx};
   const mark=()=>{[B.l,B.r].forEach(b=>b.classList.remove("ktmore"));const b=T.i>=0?boxOf(lines[T.i]):null;if(b&&T.cur&&T.cur.done&&T.i<lines.length-1)b.classList.add("ktmore")};
   const lit=ln=>{try{o.light&&o.light(ln?(ln.side==="n"?null:ln.side):null)}catch(e){}};
   const end=()=>{if(T.ended)return;T.ended=true;mark();try{o.onEnd&&o.onEnd(T)}catch(e){console.error("kitTalk onEnd",e)}};
   const next=()=>{if(T.dead||T.ended)return;if(T.i>=lines.length-1)return end();T.i++;const ln=lines[T.i];lit(ln);try{o.onLine&&o.onLine(T.i,ln)}catch(e){}
-   const tx=show(ln,false);T.cur=kitTypeLine(tx,ln.text,{onDone:()=>{if(T.dead)return;if(T.i>=lines.length-1)end();else mark()}});mark()};
+   const tx=show(ln,false);T.cur=kitTypeLine(tx,ln.text,{onDone:()=>{if(T.dead)return;if(T.i>=lines.length-1)end();else mark()}});mark();T.fit()};
   T.tap=()=>{if(T.dead||T.ended||T.fullOn)return false;if(T.cur&&!T.cur.done){T.cur.finish();return true}next();return true};
+  /* the room is shared by need, not cut in two halves: the SPEAKER's box takes its whole line (up to the room less a dimmed sliver of the other), the other box the rest
+     (a short room on iPad between the plaque and the hand: before, the half cap hid «Xem thêm» and cut the line); label + «Xem thêm» never scroll away (only the text scrolls) */
+  T.fit=()=>{const b=T.box;if(!b)return;const g=KIT_TALK.gap,H=Math.max(112,b.h),mn=KIT_TALK.minH;const nat=x=>{if(x.hidden)return 0;const m=x.style.maxHeight;x.style.maxHeight="none";const h=x.offsetHeight;x.style.maxHeight=m;return h};
+   const nl=nat(B.l),nr=nat(B.r);if(nl+nr+g<=H){B.l.style.maxHeight=B.r.style.maxHeight=H+"px";return}
+   const cur=T.i>=0&&lines[T.i]&&lines[T.i].side==="r"?"r":"l",a=cur==="r"?B.r:B.l,o2=cur==="r"?B.l:B.r,na=cur==="r"?nr:nl,no=cur==="r"?nl:nr;
+   const ha=Math.min(na,H-g-(no?Math.min(no,mn):0));a.style.maxHeight=ha+"px";o2.style.maxHeight=Math.max(Math.min(no,mn),H-g-ha)+"px"};
   T.place=b=>{if(!b)return;T.box=b;const w=Math.round(b.w*KIT_TALK.bw[ip]),half=Math.max(56,Math.floor((b.h-KIT_TALK.gap)/2));
    Object.assign(B.l.style,{left:Math.round(b.x)+"px",top:Math.round(b.y)+"px",width:w+"px",maxHeight:half+"px"});
-   Object.assign(B.r.style,{left:Math.round(b.x+b.w-w)+"px",bottom:Math.round((host.clientHeight||0)-(b.y+b.h))+"px",width:w+"px",maxHeight:half+"px"});
+   Object.assign(B.r.style,{left:Math.round(b.x+b.w-w)+"px",bottom:Math.round((host.clientHeight||0)-(b.y+b.h))+"px",width:w+"px",maxHeight:half+"px"});T.fit();
    [B.l,B.r].forEach(x=>{const wv=x.querySelector(":scope>.ktalk-who");if(x.__ln&&x.__ln.side!=="n"&&!wv.textContent.trim())ktalkWhoSet(wv,x.__ln)})};
   /* the whole scene log (owner: «xem thêm … thấy toàn bộ những cái câu»): a kit dialog box over the scene, kit ✕ */
   T.full=()=>{if(T.dead||T.fullOn||typeof kitDlgBox!=="function")return;const lg=document.createElement("div");lg.className="ktalk-log";
@@ -72,13 +78,13 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
   document.addEventListener("keydown",T.key);
   (host||document.body).appendChild(el);if(o.box)T.place(o.box);
   /* lines already read (a re-rendered frame): each box shows its person's LAST line at once, then the next one types */
-  const at=Math.max(0,Math.min(o.at|0,lines.length));for(let k=0;k<at;k++){T.i=k;const tx=show(lines[k],true);kitTypeLine(tx,lines[k].text,{now:true})}
+  const at=Math.max(0,Math.min(o.at|0,lines.length));for(let k=0;k<at;k++){T.i=k;const tx=show(lines[k],true);kitTypeLine(tx,lines[k].text,{now:true})}if(at>0)T.fit();
   if(at>0)lit(lines[at-1]);
   if(at>=lines.length&&lines.length){T.cur={done:true,finish(){},stop(){}};end()}else if(lines.length)next();else end();
   return T}};
 (function(){try{const st=document.createElement("style");st.id="kit-talk";st.textContent=`
 .ktalk{position:absolute;inset:0;z-index:6;pointer-events:none}
-.ktalk-sb{position:absolute;box-sizing:border-box;padding:8px 14px 9px;border-radius:14px;background:#fffaf0f4;border:1px solid #b8901f88;box-shadow:0 3px 12px rgba(0,0,0,.22);color:#3a2616;font-size:1rem;line-height:1.45;overflow-y:auto;overscroll-behavior:contain;cursor:pointer;pointer-events:auto;transition:opacity .22s ease,filter .22s ease}
+.ktalk-sb{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;padding:8px 14px 9px;border-radius:14px;background:#fffaf0f4;border:1px solid #b8901f88;box-shadow:0 3px 12px rgba(0,0,0,.22);color:#3a2616;font-size:1rem;line-height:1.45;overflow:hidden;cursor:pointer;pointer-events:auto;transition:opacity .22s ease,filter .22s ease}
 .ktalk-sb[hidden]{display:none!important}
 .ktalk-sb.ktk-l{border-top-left-radius:4px}
 .ktalk-sb.ktk-r{border-bottom-right-radius:4px;background:#fdf1f1f4;border-color:#b0607088}
@@ -87,7 +93,8 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
 .ktalk-who{display:block!important;margin-bottom:2px}
 .ktalk-who[hidden]{display:none!important}
 .ktalk-who>.knr{align-items:flex-start;text-align:left}
-.ktalk-tx{display:block!important;overflow-wrap:anywhere}
+.ktalk-tx{display:block!important;overflow-wrap:anywhere;flex:1 1 auto;min-height:1.45em;overflow-y:auto;overscroll-behavior:contain}
+.ktalk-who,.ktalk-xt{flex:0 0 auto}
 .ktalk-sb.ktmore{padding-right:24px}
 .ktalk-sb.ktmore::after{content:"▸";position:absolute;right:8px;bottom:2px;font-size:.85rem;color:#9a6a1c;animation:kstg-blink 1.1s ease-in-out infinite alternate}
 .ktalk-xt{display:block;margin:2px 0 -2px auto;font-size:.8rem;pointer-events:auto}
