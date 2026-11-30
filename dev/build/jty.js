@@ -73,7 +73,7 @@ function tyDressOpt(k){const K=BAL.ty.dressK,nm=tyDressPick();if(!nm||S.coop)ret
    Q.push({t:"Ra ngoài khi mặc trung y?",kind:"notice",act:1,h:`<p class="past">${when()}</p><p>Ngươi đang mặc trung y (${TY_COL[tyTier(S)]}), chưa khoác y phục.</p><p>Mặc trung y ra khỏi tẩm cung là thiếu lễ, người trong cung sẽ chê cười: ${c.L.join("; ")}.</p>`,
     /* review/event-cull (owner 30/11 ~02:50Z, law 3): «Ở lại — không đổi gì» is gone (the kit ✕ stays home); «Khoác y phục rồi đi» REALLY dresses her
        (wdAutoFor: the robe that suits her phẩm, her own chest first, the issued one always at hand) for BAL.ty.dressK khắc, then she walks out unshamed */
-    opts:[].concat(tyDressOpt(k),[{n:"Vẫn đi",fx:{},x:`mất: Danh -${c.danh}${c.duc?` · Đức -${c.duc}`:""}`,go:()=>{try{S.tyWent=`${wk()}.${S.buoi||0}`}catch(e){}setTimeout(()=>{window.__tyGo=1;try{goTo(k)}finally{window.__tyGo=0}},0)}},
+    opts:[].concat(tyDressOpt(k),[{n:"Vẫn đi",fx:{},x:`được: ra ngoài ngay${tyDressPick()&&!S.coop?`, giữ ${BAL.ty.dressK} khắc thay y phục`:""} · mất: Danh -${c.danh}${c.duc?` · Đức -${c.duc}`:""}`/* RV-218 law 3: never loss-only */,go:()=>{try{S.tyWent=`${wk()}.${S.buoi||0}`}catch(e){}setTimeout(()=>{window.__tyGo=1;try{goTo(k)}finally{window.__tyGo=0}},0)}},
           {n:"Thôi",fx:{},go:()=>{}}])});render();return}
   const r=g0.apply(this,arguments);try{if(S&&S.place===k)tyCharge(k)}catch(e){}return r};window.goTo=goTo})();
 /* a visitor at home while she is in trung y */

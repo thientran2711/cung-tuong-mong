@@ -44,7 +44,7 @@ const PAGE=process.argv[2]||'dev/index.html';let pass=0,fail=0;const ok=(c,m)=>{
   const o=(m.opts||[]).find(x=>x.n==='Khoác y phục rồi đi');const d0=S.danh,u0=used;if(o){Q.shift();o.go()}await new Promise(z=>setTimeout(z,80));
   r.ty=tyOn(S);r.y=w.y&&wdItem(w.y)?wdItem(w.y).n:null;r.at=S.place;r.lost=d0-S.danh;r.khac=used-u0;r.K=BAL.ty.dressK;r.k0=K[0];return r});
  ok(!C.names.includes('Ở lại')&&C.cancel>=0&&C.names[C.cancel]==='Thôi','C1 no «Ở lại» road; the kit ✕ closes: '+C.names.join(' / '));
- ok(C.lines.some(l=>/^Khoác y phục rồi đi = .*Tốn \d+ khắc.*Được mặc /.test(l))&&C.lines.some(l=>/^Vẫn đi = .*Mất Danh/.test(l)),'C2 lines name Tốn / Được / Mất: '+C.lines.join(' | '));
+ ok(C.lines.some(l=>/^Khoác y phục rồi đi = .*Tốn \d+ khắc.*Được mặc /.test(l))&&C.lines.some(l=>/^Vẫn đi = .*(Được|Thành) ra ngoài ngay.*(Mất|Bại) Danh/.test(l)),'C2 lines name Tốn / Được / Mất: '+C.lines.join(' | '));
  ok(!C.ty&&!!C.y,'C3 «Khoác y phục rồi đi» really dresses her: '+C.y);
  ok(C.at===C.k0&&C.lost===0,`C4 …walks her out with no Danh lost (at ${C.at}, lost ${C.lost})`);ok(C.khac>=C.K,`C5 …the dressing takes BAL.ty.dressK khắc + the walk (${C.khac} ≥ ${C.K})`);
  ok(errs.length===0,'E page errors: '+(errs[0]||0));
