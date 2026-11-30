@@ -44,10 +44,10 @@ const card=p=>p.evaluate(()=>{const m=document.querySelector('#modal');return m&
   ok(cardRows.includes("Truyền thái y · nặng")&&cardRows.includes("Cầu xin ngự y · nặng"),`${name} the illness card lists both nặng roads: ${cardRows}`);
   /* (3) not ill: the door is the pulse door again (regression) */
   const well=await p.evaluate(()=>{S.ill=null;deal();const r=(DOOR.D||[]).find(x=>x.k==="hs-thaiy");return deck.filter(a=>a&&r.re.test(a.n)).map(a=>a.n+":"+ONE.tierOf(r,a))});
-  ok(well.includes("Mời thái y bắt mạch:vừa")&&well.includes("Sang Thái y viện xin bắt mạch:vừa"),`${name} well: the two equal pulse roads share ONE tier (law 2, RV-195) ${well}`);
+  ok(well.includes("Mời thái y bắt mạch:vừa")&&well.includes("Xin bắt mạch:vừa"),`${name} well: the two equal pulse roads share ONE tier (law 2, RV-195) ${well}`);
   /* RV-195 (law 2): the well door card shows BOTH pulse roads as their own «· vừa» rows, each with its own Tốn (no «vừa 3 khắc < nặng 1 khắc» ladder) */
   const wrows=await p.evaluate(()=>{S.bac=200;S.suc=80;const r=(DOOR.D||[]).find(x=>x.k==="hs-thaiy");const L=[];deck.forEach((a,i)=>{if(a&&r.re.test(a.n))L.push({id:"d:"+a.n,n:a.n,a,x:optLine(a),off:false,cost:1,go:()=>{}})});return ONE.tierRows(r,L,"me").map(x=>x.n+"|"+x.t+"|"+JSON.stringify(x.c||{}))});
-  ok(wrows.length===2&&wrows.every(x=>/\|vừa\|/.test(x))&&wrows.some(x=>/^Mời thái y bắt mạch · vừa\|vừa\|\{"bac":-\d+\}/.test(x))&&wrows.some(x=>/^Sang Thái y viện xin bắt mạch · vừa\|vừa\|\{"suc":-\d+\}/.test(x)),`${name} well card: both pulse roads, one tier, own Tốn ${JSON.stringify(wrows)}`);
+  ok(wrows.length===2&&wrows.every(x=>/\|vừa\|/.test(x))&&wrows.some(x=>/^Mời thái y bắt mạch · vừa\|vừa\|\{"bac":-\d+\}/.test(x))&&wrows.some(x=>/^Xin bắt mạch · vừa\|vừa\|\{"suc":-\d+\}/.test(x)),`${name} well card: both pulse roads, one tier, own Tốn ${JSON.stringify(wrows)}`);
   if(name==='fold'){
    /* (4) numbers from BAL (law 4): the road odds = lot + BAL.illCure.way + care */
    const nb=await p.evaluate(()=>{S.ill={k:"lao",st:2,known:true};const c=careOdds(S),l=lotB(S,"Sức khỏe");return ["ty","cau","vien","rest"].every(w=>treatO(S,w)===oddsCl(l+BAL.illCure.way[w]+c))&&illCards().find(a=>a.n==="Truyền thái y").c.bac===-BAL.illCure.tyBac});
