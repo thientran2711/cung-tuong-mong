@@ -68,7 +68,10 @@ AFTER (review/sung-mark):
 | dev/test/sung-mark.js dev/index.html (28 states × her + NPC, before / after the tap) | PASS (LIVE: fails every paced row) |
 | dev/test/sung-mark-shots.js (REAL taps, Fold 755x1000 + iPad 1180x820; fx road and go road; act card «Được Sủng +», tap lands +1, Sổ ghi says +1) | ALL PASS 10, 0 page errors |
 | dev/measure/sung-mark-scan.py | NPC literal rises left 0 |
-| REGRESSION_PLACEHOLDER | |
+| dev/test/stat-pace.js (LIVE / new) | 0 FAIL / 0 FAIL |
+| dev/test/night-multi.js (LIVE / new) | 0 FAIL / 0 FAIL |
+| dev/test/sg-card-scan.js (runtime walk, 281 dialogs, every trait) | LIVE: 5 SG rows shown ≠ applied (empTeaCard 2/0, kmEmpAct ky 4/0, walk 2/0, visAfter 3/0, festival win 8/1) → new: **0** |
+| sg-card-scan UNIT + static CHECK rows | 12 UNIT («kit card draws marks, not numbers», optLine / dilLine / «real j7 card NaN») + 9 CHECK (jledger measured, jtoil, jst14, jpromob, jamove, j67) are the SAME on LIVE (stale expectations of that test, not this branch); 2 UNIT expectations updated to the new rule (sgOf NPC = her paced rise, law 1; sgRule {sg:} = sg + pace) |
 
 Shots (outside git): iPad act card «Hầu đàn — Tốn không · Được Sủng +» (LIVE: «Sủng +++»).
 
