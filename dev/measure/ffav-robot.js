@@ -11,10 +11,13 @@ const HOOK=`(function(){
  const s0=start;start=function(){const r=s0.apply(this,arguments);try{begin()}catch(e){}return r};
  const c0=window.ctnWin;window.ctnWin=function(p,t){const r=c0.apply(this,arguments);try{if(r&&H.cur){const d=wk();(H.cur.ctn[d]=H.cur.ctn[d]||[]).push(t)}}catch(e){}return r};
  const sm0=showModal;showModal=function(){const r=sm0.apply(this,arguments);try{const m=Q[0];if(H.cur&&m&&typeof m==="object"&&!m.__ffS){m.__ffS=1;
-   const f=festToday();const isF=f&&ffavIs(f.k);if(isF&&m.opts&&m.opts.some(o=>o.n==="Không dự"))H.cur.shown.push({d:wk(),k:f.k,n:m.opts.map(o=>o.n),x:m.opts.map(o=>o.x)});
+   const f=festToday();const isF=f&&ffavIs(f.k);if(isF&&(m.rk==="ffav"||(typeof evcFestCard==="function"&&evcFestCard(m)))&&m.opts&&m.opts.some(o=>o.n==="Không dự")&&!H.cur.shown.some(x=>x.d===wk()&&x.k===f.k))H.cur.shown.push({d:wk(),k:f.k,n:m.opts.map(o=>o.n),x:m.opts.map(o=>o.x)});
    if(isF&&(m.pid==="j71i"||/Lời mời|Hội thi|· Thi /.test(m.t||"")))H.cur.ctDay.push({d:wk(),k:f.k,t:m.t})}}catch(e){}return r};
  const e0=endTurn;endTurn=function(){const w0=S&&!S.dead?wk():null;const r=e0.apply(this,arguments);try{if(H.cur&&S&&wk()!==w0){const f=festToday();if(f&&ffavIs(f.k))H.cur.days[wk()]=Object.assign(H.cur.days[wk()]||{},{k:f.k,y:S.year,conf:!!(S.confined||S.out||S.dead)})}}catch(e){}return r};
- const fd0=fDay7;fDay7=function(k){const m=fd0.apply(this,arguments);try{if(H.cur&&ffavIs(k)){const D=H.cur.days[wk()]||(H.cur.days[wk()]={k});D.made=!!m;D.cf=!!S.confined}}catch(e){}return m};
+ const fd0=fDay7;fDay7=function(k){const m=fd0.apply(this,arguments);try{if(H.cur&&ffavIs(k)){const D=H.cur.days[wk()]||(H.cur.days[wk()]={k});D.y=S.year;D.made=!!m;D.cf=!!S.confined;
+   /* E2-FEST-BUDGET: the card counts as shown when she ANSWERS it (any button), whatever path showed it (the showModal hook missed cards
+      that came up behind another card); the day entry carries its year (unresolvedFest matched k:undefined before) */
+   const d0=wk();if(m&&m.opts)m.opts.forEach(o=>{const g=o.go;o.go=function(){try{if(H.cur&&!H.cur.shown.some(x=>x.d===d0&&x.k===k))H.cur.shown.push({d:d0,k,n:m.opts.map(q=>q.n),x:m.opts.map(q=>q.x),via:"go"})}catch(e){}return g.apply(this,arguments)}})}}catch(e){}return m};
  const et1=endTurn;endTurn=function(){let left=null;try{left=H.cur?Q.filter(m=>m&&m.rk==="ffav").length:null}catch(e){}const w0=S&&wk();const r=et1.apply(this,arguments);try{if(H.cur&&left&&H.cur.days[w0])H.cur.days[w0].left=left}catch(e){}return r};
  const qs0=Q;let lastQ="";window.__FFtrack=function(){try{if(!H.cur||!S||!S.ffav||!S.ffav.pend)return;const P=S.ffav.pend;if(S.ffav.y[P.k]===P.y){return}
    const inQ=Q.some(m=>m&&m.rk==="ffav");if(inQ){lastQ=Q.slice(0,4).map(m=>m&&(m.t||m.pid)).join(" / ");H.cur.lastLog=null;return}

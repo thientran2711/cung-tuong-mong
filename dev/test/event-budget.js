@@ -45,6 +45,16 @@ const [,,PAGE]=process.argv;
   const nt={t:"Thỉnh bình an mạch",kind:"notice",h:'<p class="past">Tháng năm</p><p>Lời thái y: <b class="g">Khỏe mạnh</b> · khí huyết dồi dào.</p>',__evcW:1};
   log("Thỉnh bình an mạch: Khỏe mạnh.");const nL=(S.logs||[]).length;Q.length=0;Q.push(nt);evcGate();
   ok(!Q.includes(nt)&&(S.logs||[]).length===nL&&/Thỉnh bình an mạch<\/b>: Lời thái y: Khỏe mạnh/.test(S.logs[0]),"plain notice → Sổ ghi; the physician's own short line is replaced by the full one (one line, not two)");
+  /* never the same news twice (E2-FEST-BUDGET): the world already logged the digest's sentences as plain lines → they fold into the one titled line */
+  log("Ngày cũ, dòng khác.");log("Trong cung truyền tai nhau: Thường tại C đang tình tứ, vì được Hoàng thượng lật thẻ.");log("Sứ đoàn đã lên đường về nước, mang theo quốc thư đáp lễ.");log("Ngươi đọc sách.");
+  const dL=(S.logs||[]).length;const nw2={t:"Tin trong cung buổi này",kind:"news",h:'<p class="past">Tháng tư</p><p>Trong cung truyền tai nhau: Thường tại C đang tình tứ, vì được Hoàng thượng lật thẻ.</p>',__evcW:1};
+  Q.length=0;Q.push(nw2);evcGate();const cnt=(S.logs||[]).filter(x=>x.includes("Thường tại C đang tình tứ")).length;
+  ok(!Q.includes(nw2)&&cnt===1&&(S.logs||[]).length===dL&&(S.logs||[]).some(x=>/data-evs="1">Tin trong cung buổi này<\/b>: Trong cung truyền tai nhau: Thường tại C/.test(x))&&(S.logs||[]).some(x=>x.includes("Ngươi đọc sách")),"news digest whose sentence the world already logged → ONE titled line in its place (not the same news twice), other lines kept ("+cnt+")");
+  const nw3={t:"Tin trong cung buổi này",kind:"news",h:'<p class="past">Tháng tư</p><p>Một vị Phi sai người sang ghé chơi cung ta, mang theo hộp trà.</p>',__evcW:1};
+  Q.length=0;Q.push(nw3);evcGate();ok((S.logs||[]).some(x=>x.includes("Thường tại C đang tình tứ"))&&(S.logs||[]).some(x=>x.includes("mang theo hộp trà")),"a second news digest in the same tuần is its own line: the first digest's line is kept, never overwritten");
+  Q.length=0;Q.push(Object.assign({},nw3));const sL=(S.logs||[]).length;evcGate();ok((S.logs||[]).length===sL&&(S.logs||[]).filter(x=>x.includes("mang theo hộp trà")).length===1,"the very same digest again → nothing written (not the same news twice)");
+  const pc={t:"Sứ đoàn vào triều",h:'<p>Sứ đoàn đã lên đường về nước, mang theo quốc thư đáp lễ.</p>',__evcW:1};const pL=(S.logs||[]).length;Q.length=0;Q.push(pc);evcGate();
+  ok(!Q.includes(pc)&&(S.logs||[]).filter(x=>x.includes("Sứ đoàn đã lên đường")).length===1&&(S.logs||[]).length===pL,"plain world card already logged by the world → one titled line, not two");
   for(const [t,c] of [["a news digest with a red line (a harm of hers) stays a frame",{t:"Tin trong cung buổi này",kind:"news",h:'<p><span class="r">X nắm thêm chứng cứ về ngươi.</span></p>',__evcW:1}],
     ["a notice with a stat change of hers (+N) stays a frame",{t:"Mèo ốm",kind:"notice",h:"<p>Ngươi chăm mèo: Sức −5.</p>",__evcW:1}],
     ["a notice with a Được row stays a frame",{t:"Thái hậu ban thưởng",kind:"notice",h:"<p>Được Yến sào</p>",__evcW:1}],

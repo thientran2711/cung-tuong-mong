@@ -108,8 +108,17 @@ function evcHasGL(m){const h=String((m&&m.h)||"");return /class="[^"]*\b(g|r|ef)
    Kit panels (the owner's monthly summary «Tin trong cung · tổng kết tháng», OD 26/11 ~04:40Z) keep their frame: their chips are the rows. */
 function evcRowGL(m){const h=String((m&&m.h)||""),t=evcStrip(h);return /class="[^"]*\b(ef|r)\b/.test(h)||/(^|[\s.·:;(])(Được|Mất)(?! mùa)[\s:]/.test(t)||(m.kind==="notice"&&/[+−]\s?\d/.test(t))}
 function evcSogNN(m){try{return !!(BAL.evc.sogNews&&evcWorld(m)&&evcPlainOK(m)&&(m.kind==="news"||m.kind==="notice")&&!(m.opts&&m.opts.length)&&m.h&&typeof m.h==="string"&&!evcRowGL(m))}catch(e){return false}}
-function evcSogLine(m){const h=String(m.h).replace(/^\s*<p class="past">[^<]*<\/p>/,""),t=evcStrip(m.t),line=`<b data-evs="1">${t}</b>: ${evcStrip(h).slice(0,1200)}`;
- try{const L=S.logs||[],d=`<span class="ld">T${S.month}/${S.year} ${TUAN[S.tuan]}</span>`;for(let i=0;i<Math.min(8,L.length);i++)if(L[i].startsWith(d)&&evcStrip(L[i].slice(d.length)).startsWith(t+":")){L[i]=d+line;return}}catch(e){}
+function evcSogLine(m){const h=String(m.h).replace(/^\s*<p class="past">[^<]*<\/p>/,""),t=evcStrip(m.t),line=`<b data-evs="1">${t}</b>: ${evcStrip(h).slice(0,1200)}`;evcSogPut(t,evcStrip(h),line)}
+/* one line, never the same news twice (E2-FEST-BUDGET, NOTICE-SEQ fault (c)): the world already logged some of these sentences as their own
+   plain lines this tuần (rivalsBuoi / world rites log each item, then the card repeats them) and a card's short line may sit there too
+   (jthaiy «Thỉnh bình an mạch: …»): those plain lines of the same tuần (the last BAL.evc.sogDup lines) whose text is inside this card's text
+   are taken out and the one titled line stands in their place; a line already holding this card's whole text keeps it (nothing written).
+   Our own earlier lines (data-evs) are never taken out: two digests in one tuần are two lines (the old title rule overwrote the first). */
+function evcSogPut(t,body,line){try{const L=S.logs||[],d=`<span class="ld">T${S.month}/${S.year} ${TUAN[S.tuan]}</span>`,n=Math.min(BAL.evc.sogDup||8,L.length),B=evcStrip(body),drop=[];
+  for(let i=0;i<n;i++){if(!L[i].startsWith(d))continue;const x=evcStrip(L[i].slice(d.length));if(!x)continue;
+   const E=/data-evs="1"/.test(L[i]);/* an earlier Sổ ghi line of ours (another digest of this tuần, same title) is never taken out */
+   if(!E&&(x.startsWith(t+":")||(x.length>=20&&B.includes(x))))drop.push(i);else if(B.length>=20&&x.includes(B))return}
+  if(drop.length){const at=drop[0];for(let j=drop.length-1;j>=0;j--)L.splice(drop[j],1);L.splice(at,0,d+line);return}}catch(e){}
  try{log(line)}catch(e){}}
 /* a Sổ ghi line written while one of her choices resolves (the world moved inside it) is its own line, never folded into that choice's log
    line (j1 logChoice folds every line logged since the tap): the marked lines step out, the choice line is written, they go back on top */
@@ -128,7 +137,7 @@ if(typeof logChoice==="function"){const lc0=logChoice;logChoice=function(m,c,b0,
  /* the gate is a named function (evcGate) so the unit test can drive it without the other showModal wrappers in front */
  window.evcGate=function(){if(!evcOn()||EVCLD)return;for(let g=0;g<30&&Q.length;g++){const m=Q[0];
     if(evcSogNN(m)){Q.shift();evcSogLine(m);continue}
-    if(BAL.evc.sog&&evcWorld(m)&&evcPlainOK(m)&&!(m.opts&&m.opts.length)&&!evcKind(m)&&!evcHasGL(m)&&m.h){Q.shift();try{log(`<b data-evs="1">${evcStrip(m.t)}</b>: ${evcStrip(m.h).slice(0,400)}`)}catch(e){}continue}
+    if(BAL.evc.sog&&evcWorld(m)&&evcPlainOK(m)&&!(m.opts&&m.opts.length)&&!evcKind(m)&&!evcHasGL(m)&&m.h){Q.shift();try{const tt=evcStrip(m.t),bb=evcStrip(m.h).slice(0,400);evcSogPut(tt,bb,`<b data-evs="1">${tt}</b>: ${bb}`)}catch(e){}continue}
     if(evcIsCt(m)&&!evcToday(m)){const z=evcZ(),ck=evcCtKey(m);if(z.ct&&z.ct!==ck){Q.shift();EVCW.push({m,at:wk(),k:"ct"});continue}}
     break}};
  if(typeof showModal==="function"){const m0=showModal;showModal=function(){try{stamp(NB>0);evcGate()}catch(e){console.error("evb paint",e)}return m0.apply(this,arguments)}}
