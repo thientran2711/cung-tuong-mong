@@ -81,7 +81,7 @@ function coldDaysLeft(p){coldStamp(p);return p.coldWk==null?0:Math.max(0,BAL.pun
 /* each day: stamp every NPC who entered lãnh cung by any road; her pardon that waited comes once the stay is served */
 function punDay(){if(!S||S.dead)return;try{for(const v of (rivals||[]))if(v&&v.alive!==false)coldStamp(v);coldStamp(S);
  if(S.out&&S.coldPend&&coldStayOk(S)){const P=S.coldPend;S.coldPend=null;restore(P.full,P.why)}else if(!S.out)S.coldPend=null}catch(e){console.error("punDay",e)}}
-(function(){if(typeof endTurn!=="function")return;const e0=endTurn;endTurn=function(){const r=e0.apply(this,arguments);try{punDay()}catch(e){console.error("punDay",e)}return r}})();
+(function(){if(typeof endTurn!=="function")return;const e0=endTurn;endTurn=function(){const d0=S?wk():null;const r=e0.apply(this,arguments);/* NOTICE-ORDER (law 11): the day really turned — jnf's first «Sang ngày mới» press only turns the card (flip + choice) and returns; that held press is not a new day */try{if(S&&wk()!==d0)punDay()}catch(e){console.error("punDay",e)}return r}})();
 /* an NPC leaves lãnh cung (every NPC release road): one rank below the rank she held when she went in, never Đáp ứng from any height */
 function coldFree(v,full){const T=coldTitleOf(v),from=v.coldFrom!=null?v.coldFrom:(v.coldR!=null?v.coldR:(v.queen?7:(v.rank|0)));const want=full?Math.max(from,T==null?0:T):(T==null?from:T);
  if(v.queen)v.queen=false;v.out=false;v.coldWk=null;v.coldR=null;v.coldFrom=null;v.coldX=null;v.coldLife=0;const r=coldBack(v,want);if(r>=7){v.rank=6;v.queen=true}else v.rank=r;return rkOf(v)}

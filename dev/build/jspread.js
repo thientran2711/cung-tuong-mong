@@ -27,10 +27,11 @@ const SP13SLOT=[ /* [slot 0 sáng | 1 trưa | 2 chiều | 3 tối, regex on titl
  [1,/^(Lời cảnh báo|Có người đến|Kẻ hầu xin|Kẻ hầu|Việc của kẻ hầu|Chuyện trong cung|Một ánh mắt|Thái hậu triệu|Phụ tuyến|Việc khó xử|Lập công|Hoàng thượng)/,/^(e68|rgo?|eunuch|rcp|j71m)/]];
 /* never moved: the buổi's own news card */
 const SP13KEEP=/^Tin trong cung/;
-/* moved only inside the same tuần (a warning must come before the plot it warns of, which resolves at the turn of the tuần) */
-const SP13DAY=/^(Lời cảnh báo|Mưu hại|Sau vụ mưu hại|Điềm báo|Tai mắt báo tin)|( · Lời mời| · Lễ$| · Dâng lễ| · Trò vui| · Đặt cược| · Thi |^(Tết|Tiết|Lễ|Hội) [^·]+$)/;
 /* review r1: the last buổi of this tuần, for a card that must stay in its tuần (warnings / plots / festival-day cards), else null */
-function sp13End(m,now,cs){const t=String(m.t||m.title||"").replace(/<[^>]+>/g,"");return SP13DAY.test(t)?now-cs+B4N-1:null}
+/* NOTICE-ORDER (owner 29/11 ~19:18Z «những cái khung thông báo này nó báo lộn xộn quá», law 11 whole family): NO card crosses into another
+   day: every waiting card is shown by the last buổi (tối) of the tuần it came in, before the night (the flip waits for an empty queue, jnf / jfe),
+   never the next morning as a stale card of yesterday (was: only warnings / plots / festival-day cards); a warning still comes before the plot it warns of, which resolves at the turn of the tuần */
+function sp13End(m,now,cs){return now-cs+B4N-1}
 const SP13={vo:0,L:[],stat:{plan:0,moved:0,carried:0,released:0,forced:0,void:0,held:0,flushed:0,load:0,keep:0},nb:0,held:0,
  off(){return !!(window.__spreadOff||(window.COOPW&&COOPW.on)||!S||S.dead)},
  now(){return wk()*B4N+(S.buoi||0)},
@@ -39,7 +40,11 @@ const SP13={vo:0,L:[],stat:{plan:0,moved:0,carried:0,released:0,forced:0,void:0,
  reset(){SP13.L=[];SP13.held=0;try{if(S)S.sp13={q:[],k:-1,n:0}}catch(e){}}};
 function sp13Cap(){return BAL.spread.cap}
 /* the fitting slot of a card, or null (no preference: now if there is room) */
-function sp13Slot(m){const t=String(m.t||m.title||"").replace(/<[^>]+>/g,""),p=m.pid||"";for(const [s,rt,rp] of SP13SLOT)if(rt.test(t)||(p&&rp&&rp.test(p)))return s;
+/* NOTICE-ORDER: the HOME buổi of a card = the buổi its story happens in: a slot the card's source declares (m.slot 0 sáng … 3 tối: e.g. the
+   thỉnh an consequence «Áo trái mùa», jdc) wins over the title table; null = no home (any buổi with room) */
+function sp13Home(m){if(!m||typeof m!=="object")return null;if(typeof m.slot==="number"&&m.slot>=0&&m.slot<B4N)return m.slot;
+ const t=String(m.t||m.title||"").replace(/<[^>]+>/g,""),p=m.pid||"";for(const [s,rt,rp] of SP13SLOT)if(rt.test(t)||(p&&rp&&rp.test(p)))return s;return null}
+function sp13Slot(m){const h=sp13Home(m);if(h!=null)return h;
  /* FLIGHT-DAYQ (owner 24/11 (5)): at the first buổi of a day an unslotted world card goes to BAL.spread.dawnSlot (not at dawn, never over the book) */
  return (S&&(S.buoi||0)===0&&BAL.spread.dawnSlot!=null)?BAL.spread.dawnSlot:null}
 function sp13Movable(m){if(!m||typeof m!=="object"||m.nl||m.mg||m.__held||m.kind==="news"||m.kind==="end")return false;
@@ -69,7 +74,8 @@ function sp13Release(){if(SP13.off()||!SP13.L.length)return 0;const now=SP13.now
  SP13.L.sort((a,b)=>(b.code?1:0)-(a.code?1:0)||a.due-b.due||a.b0-b.b0);/* code cards first: they cannot be saved, so they never wait long */const keep=[];
  for(const x of SP13.L){if(x.due>now){keep.push(x);continue}
   if(!sp13Alive(x.m)){x.m.__sp13r="void";SP13.stat.void++;try{if(typeof evDropInfo==="function")evDropInfo(x.m)}catch(e){}continue}
-  const lim=x.code?B.codeWait:B.maxWait;const force=now-x.b0>=lim||(x.end!=null&&now>=x.end);
+  const lim=x.code?B.codeWait:B.maxWait;const home=sp13Home(x.m);/* NOTICE-ORDER: its own buổi has come → shown now, never carried to a buổi that is not its own */
+  const end=x.end!=null?x.end:x.b0-x.b0%B4N+B4N-1;/* an old save's card (no end): the tối of the tuần it came in */const force=now-x.b0>=lim||now>=end||(home!=null&&now%B4N===home);
   /* FLIGHT-DAYQ: the first buổi of a day releases only cards that fit the morning (slot 0); the rest wait one more buổi unless forced */
   if(!force&&(S.buoi||0)===0&&BAL.spread.dawnSlot!=null&&sp13Slot(x.m)!==0){x.due=now+1;keep.push(x);continue}
   if(z.n<cap||force){if(force&&z.n>=cap)SP13.stat.forced++;if(now>x.slotDue)SP13.stat.carried++;x.m.__sp13c=now;x.m.__sp13r="rel"+now;z.n++;Q.push(x.m);SP13.stat.released++;n++}
@@ -83,7 +89,7 @@ function sp13Plan(){if(SP13.off())return;const now=SP13.now(),cs=S.buoi||0,cap=s
   if(!sp13Movable(m)){sp13Count(m);SP13.stat.keep++;continue}
   const ps=sp13Slot(m);const due=ps!=null&&ps>cs?now+(ps-cs):now;
   const code=sp13Code(m);const lim=code?BAL.spread.codeWait:BAL.spread.maxWait;
-  if(due===now&&z.n<cap){sp13Count(m);continue}
+  if(due===now&&(z.n<cap||(ps!=null&&ps===cs))){sp13Count(m);continue}/* NOTICE-ORDER: a card at its own home buổi stays in it (cap or not) */
   const end=sp13End(m,now,cs);let d=due===now?now+1:Math.min(due,now+lim);if(end!=null&&d>end)d=end;if(d<=now){sp13Count(m);continue}
   out.push(i);m.__sp13.due=d;SP13.L.push({m,b0:now,due:d,slotDue:d,code,end,ser:code?null:sp13Ser(m)});SP13.stat.moved++}
  for(let j=out.length-1;j>=0;j--)Q.splice(out[j],1);if(out.length)sp13Sync()}
@@ -137,4 +143,4 @@ function sp13RankFirst(){const shown=!$("modal").hidden&&Q[0]?Q[0]:null;const R=
    if(c){c.__sp13={b0:x.b0};SP13.L.push({m:c,b0:x.b0,due:x.due,slotDue:x.due,code:false,end:x.end==null?null:x.end,ser:x.e});SP13.stat.load++}}}catch(e){console.error("spread load",e)}return r};
  const st0=start;start=function(){SP13.L=[];SP13.held=0;const r=st0.apply(this,arguments);try{if(S)S.sp13={q:[],k:-1,n:0,id:Date.now().toString(36)+R(1e6)}}catch(e){}return r};
 })();
-window.SP13=SP13;
+window.SP13=SP13;window.sp13Home=sp13Home;

@@ -23,7 +23,7 @@ Object.assign(BAL,{stip:{
     keep = the chest ceiling of each line (jseason: above it Nội vụ phủ pays the rest of the entitlement in silver at resell, «phát bù đủ lệ, dư thì quy bạc»);
     teaAge = months before issued tea turns into Trà mốc. */
  cloth:{m:[1,4,7,10],k:["vaibong","vaibong","luahang","luahang","luahang","gamto","gamto","gamto"],n:1,cold:"vaitho",fit:1},
- keep:{on:true,vai:2,tra:2,than:3,yensao:2,nhansam:2,lx:2,dau:1,nen:3},teaAge:3,ban:{maid:2},
+ keep:{on:true,vai:2,tra:2,than:3,yensao:2,nhansam:2,lx:2,dau:1,nen:3/* ITEM-CULL (OD 30/11 ~01:16Z): dead key — candles are cut, never issued (BAL.allot.light.cut) */},teaAge:3,ban:{maid:2},
  coal:[1,1,1,1,2,2,2,3],coldGoods:[],coldCoal:1,npcKeep:4,resell:40,
  down:{bangda:"bangvun",gamto:"luahang",luahang:"vaitho",vaibong:"vaitho",trahop:"tramoc",tragoi:"tramoc",thanbac:"thanden",yensao:null,nhansam:null},
  w:{sung:30,fault:35,sup:40,eun:25,maid:20},cap:80,meekAdd:10,spiteAdd:15,
