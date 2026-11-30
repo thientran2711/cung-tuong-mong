@@ -99,7 +99,9 @@ function ssCostOnly(o){return !!(o&&mag(o.c)>0&&!mag(o.w)&&!(o.sc>0)&&!o.e&&!o.w
 /* ---------- mission state on the running chapter: A.ms = {t0, b, k, w:[ways], d:{done ways}, sc, em, vk} ---------- */
 function curM(){try{const A=S.st.M;return A&&!A.done?A:null}catch(e){return null}}
 function msOpen(){const A=curM();return A&&A.ms&&!A.ms.x?A:null}
-function wkLeft(){try{return 3-(S.tuan|0)}catch(e){return 3}}
+/* tuần in a month = the ONE clock constant (BAL.selx.tuan, j8 wk() / jselxday) */
+const TPM=()=>BAL.selx.tuan;
+function wkLeft(){try{return TPM()-(S.tuan|0)}catch(e){return TPM()}}
 function ssLog(r){try{const L=SSt().log=SSt().log||[];L.push(r);if(L.length>80)L.shift()}catch(e){}}
 function foeOf(A){try{const v=rv67(A,"v")||rv67(A,"v2")||(typeof foe67==="function"?foe67():null);if(v&&rvOk67(v))return v}catch(e){}
  try{const f=SSt().foe;const v=f!=null&&typeof RV==="function"?RV(f):null;if(v&&rvOk67(v))return v}catch(e){}return null}
@@ -302,7 +304,7 @@ window.ssChip=ssChip;
 let ssSamp=null;window.ssSamples=()=>ssSamples();
 function ssSamples(){if(ssSamp)return ssSamp;const L=[];try{const A0={a:"",act:{},f:{},sc:0,used:[],hist:[]};for(const id in ARC67){const a=ARC67[id];if(!a||!a.B||!(a.o==="rd"||a.o==="ss"||/^(tt|dtq|muoi|cn|nc|td|ch|thd|cnv)$/.test(a.o)))continue;
   for(const bk in a.B){const h=a.B[bk]&&a.B[bk].h;if(typeof h!=="string")continue;A0.a=id;let t=h;try{t=plain(fill67(h,A0))}catch(e){}L.push(t.charAt(0).toUpperCase()+t.slice(1))}}}catch(e){}
- const W=[...new Set(L)].sort((x,y)=>y.length-x.length).slice(0,3);ssSamp=(W.length?W:["Việc tháng"]).map(t=>["Việc tháng",`${t} · còn 3 tuần`,word(50)]);ssSamp.push(["Việc tháng","đã xong, chờ tháng sau"]);return ssSamp}
+ const W=[...new Set(L)].sort((x,y)=>y.length-x.length).slice(0,3);ssSamp=(W.length?W:["Việc tháng"]).map(t=>["Việc tháng",`${t} · còn ${TPM()} tuần`,word(50)]);ssSamp.push(["Việc tháng","đã xong, chờ tháng sau"]);return ssSamp}
 function ssSlot(){try{const c=ssChip();if(!c)return null;const tap=()=>{try{if(typeof kitGoalDetail==="function")kitGoalDetail()}catch(e){}};
  if(!c.left)return{l:"Việc tháng",v:"đã xong, chờ tháng sau",s:`Việc tháng: đã xong; tháng sau: ${c.next||""}`,tap};
  const v=`${c.t.replace(/^Việc tháng: /,"")} · ${c.left}`;return{l:"Việc tháng",v,odds:c.odds||undefined,s:`${c.t} · ${c.left}${c.odds?" · "+c.odds:""}${c.em?" · kẻ thù ra tay":""}`,tap}}catch(e){return null}}
