@@ -33,6 +33,7 @@ const M={
  P6:{mode:"tier",harm:1},P7:{mode:"tier",harm:1},P8:{mode:"tier",harm:1},P9:{mode:"tier",harm:1},P10:{mode:"tier",harm:1},P14:{mode:"tier",harm:1},
  /* KEEP-CHOICE (MAIN 168 per owner ~01:12Z correction): she picks WHAT / WHOM herself (charge + listener, what to do with the proof) → the old card stays */
  P11:{mode:"keep"},P12:{mode:"keep"},
+ wit:{mode:"keep"},                                   /* WORD-CLEAR (MAIN 210, owner 30/11 ~02:25Z): the witness door (jcover) — she picks the tier herself on its card (Tốn / Thành / Bại / Kèm + odds of all three first); before it was unlisted → ONE mode → one tap ran a picked tier (a blind kill) */
  P13:{mode:"tier",harm:1,t:[["nhẹ","e:cutpay"],["vừa","e:conf","a:takeaway"],["nặng","e:judge"]]},
  P13r:{mode:"one"},P13p:{mode:"one"},
  s_phan:{mode:"keep"},

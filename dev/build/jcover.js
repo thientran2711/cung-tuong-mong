@@ -129,7 +129,13 @@ function covWitOpts(p){const id=covWitId(p);if(!id||!covSaw(S,id).length)return[
  return[mk("nhe",{c:{suc:-B.nhe.suc},x:`thành: ${wn} sợ hãi, câm lặng · hỏng: ${wn} không sợ, càng ghét ta · kèm: Đức ${balSg(covB().duc.nhe)}`,risk:`${wn} không sợ, càng ghét ta`,go:()=>log(covWitDo(S,id,"nhe",true)),fail:()=>log(covWitDo(S,id,"nhe",false))}),
   mk("vua",{w:{bac:-bac},x:`thành: ${wn} nhận ${bac} lượng bạc, câm lặng · kèm: ${fmt({bac:-bac})}, Đức ${balSg(covB().duc[covTier("wbribe")])} · hỏng: ${wn} từ chối, ta không mất bạc`,risk:"từ chối thì ta không mất bạc",go:()=>log(covWitDo(S,id,"vua",true)),fail:()=>log(covWitDo(S,id,"vua",false))}),
   mk("nang",{x:`thành: ${wn} không còn trên đời · hỏng: Danh ${balSg(covB().danh[covTier("wkill")])}, ${wn} biết kẻ chủ mưu · kèm: Đức ${balSg(covB().duc[covTier("wkill")])}`,risk:`Danh ${balSg(covB().danh[covTier("wkill")])}, ${wn} biết kẻ chủ mưu`,go:()=>log(covWitDo(S,id,"nang",true)),fail:()=>log(covWitDo(S,id,"nang",false))})]}
-DOOR.add({k:"wit",n:"Xử nhân chứng",kinds:["rival","hh","npc","serv","maid"],rep:null,tier:a=>a&&a.cov&&BAL.charge.tier[a.cov]?BAL.charge.tier[a.cov].n:"",h:"Người này đã trông thấy việc ngươi làm. Chọn cách: nhẹ, vừa hay nặng.",re:/^(Đe dọa bịt miệng|Mua chuộc nhân chứng|Thủ tiêu nhân chứng)$/});
+/* WORD-CLEAR (MAIN 210, owner 30/11 ~02:25Z verbatim on the handover branch: «lúc có nhân chứng, báo là xử nhân chứng, tôi bấm vào không thấy thông tin
+   hành động đó là được mất gì, tôi bấm bừa vào thì mới biết là thủ tiêu người đó. Phải để tên cho rõ như là thủ tiêu nhân chứng và hiện thông tin như thế nào chứ»):
+   (1) the door says the deed: «Đối phó nhân chứng <tên>» on her button (the witness's own name, jcover talkOpts wrapper below), «Đối phó nhân chứng» as the card title;
+   (2) the cause of the blind kill: the row was missing from jone's ONE.M table, so it fell to the default ONE mode — the pop-up face showed ONE picked tier
+       (often «Thủ tiêu nhân chứng», odds + rows of that tier only, the tier name hidden in «Ghi chú») and a tap RAN it. Now ONE.M.wit = KEEP (jone.js):
+       a tap opens this card — the three tiers side by side, each with Tốn / Thành / Bại / Kèm + odds word before anything runs (covHint, TMK-WARN-5). */
+DOOR.add({k:"wit",n:"Đối phó nhân chứng",kinds:["rival","hh","npc","serv","maid"],rep:null,tier:a=>a&&a.cov&&BAL.charge.tier[a.cov]?BAL.charge.tier[a.cov].n:"",h:"Người này đã trông thấy việc ngươi làm. Chọn một trong ba cách đối phó (nhẹ · vừa · nặng); xem rõ Tốn, Thành, Bại của từng cách trước khi chọn:",re:/^(Đe dọa bịt miệng|Mua chuộc nhân chứng|Thủ tiêu nhân chứng)$/});
 /* the door card's option rows: the kit reads its words from o.hint (jk2b kitHint grammar «thành; hỏng thì …; nhưng …» — jopic kitOptFinal on a rolled
    card: the first part = Thành, «hỏng thì …» = Bại, «nhưng …» = Kèm, under Thành when written before «hỏng thì», under Bại when after) — the true
    result of each tier, no guess. TMK-WARN-5 (RV-189, law 3 / 4 / 11, no number changed): the SAME values as covWitOpts (BAL marks, never typed words):
@@ -144,7 +150,11 @@ function covHint(x,id){const wn=covWho(covPerson(id))||"người ấy",V=covB(),
 /* the options join the RAW list (inside the jdoor fold, so the three fold into the one door) */
 (function(){const t0=talkOpts;talkOpts=function(p){DOOR.raw++;let A;try{A=t0.apply(this,arguments)}finally{DOOR.raw--}
  try{if(Array.isArray(A)&&p&&S&&!S.dead){const X=[];if(p.kind==="maid"){const o=covWipeOpt();if(o)X.push(o)}if(p.kind!=="emp"&&p.kind!=="th")X.push(...covWitOpts(p));if(X.length){const B=A.slice();X.forEach(o=>B.push(o));A=B}}}catch(e){console.error("jcover opts",e)}
- if(DOOR.raw>0)return A;try{return doorFold(p,A)}catch(e){console.error("jdoor fold",e);return A}}})();
+ if(DOOR.raw>0)return A;let F=A;try{F=doorFold(p,A)}catch(e){console.error("jdoor fold",e);return A}
+ /* WORD-CLEAR (1): her button names the witness — «Đối phó nhân chứng <tên>» (the door row keeps its bare name for art / category / tests) */
+ try{if(Array.isArray(F)&&p){const nm=String(p.name||"").replace(/<[^>]+>/g,"").trim();for(const d of F)if(d&&d.door==="wit"&&nm)d.n=`${DOOR.byK("wit").n} ${nm}`}}catch(e){console.error("jcover door name",e)}return F}})();
+/* the named button reads the door row's art / kit group (jdoor doorRep / kitActCat match the bare row name) */
+["kitActArt","kitActCat"].forEach(f=>{if(typeof window[f]!=="function")return;const f0=window[f];window[f]=function(name){try{const r=DOOR.byK("wit"),t=String(name||"").replace(/<[^>]+>/g,"").trim();if(r&&t.startsWith(r.n+" "))return f0.call(this,r.n)}catch(e){}return f0.apply(this,arguments)}});
 /* her as the witness of an NPC's bribe: her own choice (jrcv card) */
 RCVK.witBribe={t:"Lời mua chuộc",act:"mang bạc sang mua chuộc",kind:"help",ok:(p,t)=>covSaw(p,"me").length>0,
  line:p=>`<p>Người của ${p.name} mang ${covWitBac(p,"me")} lượng bạc sang: “Chuyện hôm ấy, xin nương nương coi như chưa từng thấy.”</p>`,
