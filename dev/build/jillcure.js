@@ -48,6 +48,25 @@ function illDanger(p){const i=illOf(p);if(!i)return"";const d=ILL[i.k];
  if(i.st<3)P.push(`Không chữa, mỗi tháng tự khỏi: ${chanceW(o.cure)} · trở ${STG[i.st+1]}: ${chanceW(o.worse)}.`);
  P.push(i.st>=3?`Mỗi tháng không qua khỏi: ${chanceW(o.die3)}.`:`Đến lúc nguy kịch, mỗi tháng không qua khỏi: ${chanceW(o.die3)}.`);
  P.push(`${capW?capW+" ":""}Nghỉ ngơi không giữ được mạng; phải chạy chữa.`);return P.join(" ")}
+/* ILL-ROOT (OD 29/11 ~23:05Z, MAIN rule 2): an illness born of her mood or her life keeps its ROOT (i.root: so · buon · ghen from jemoact,
+   sung · out from j13, tang from jmort); the card names the root, says whether it is still there (it brings the illness back after a cure),
+   and the roads that remove it. Short form (illRootW) for NPC lines. Numbers: BAL.ea.ext.wk, BAL.illCure.root.sung, BAL.mort.griefMo (law 4). */
+const ROOT_W={so:"lo âu kéo dài",buon:"buồn khổ kéo dài",ghen:"ghen tuông kéo dài",sung:"bị lạnh nhạt lâu ngày",out:"cảnh lãnh cung",tang:"tang con"};
+function illRootW(p){const i=illOf(p);return i&&ROOT_W[i.root]?`do ${ROOT_W[i.root]}`:""}
+function illRoot(p){const i=illOf(p);if(!i||!ROOT_W[i.root])return"";const g=i.root,me=p===S,P=[`Gốc bệnh: ${ROOT_W[g]}.`];
+ if(g==="so"||g==="buon"||g==="ghen"){const X=typeof eaRootInfo==="function"?eaRootInfo(p,g):null;const wk=X?X.wk:BAL.ea.ext.wk;
+  const fw={so:"lo âu",buon:"buồn",ghen:"ghen"}[g];
+  P.push(`Còn ${fw} đến cực độ ${wk} tuần liền thì lại mắc, dù đã chữa khỏi.`);
+  if(me&&X&&X.still!=null)P.push(X.still?`Lòng ngươi lúc này vẫn ${String(X.band).toLowerCase()}: chữa khỏi rồi vẫn dễ tái phát.`:`Lòng ngươi lúc này đã dịu: khỏi rồi thì không tái phát vì ${fw}.`);
+  const A=(X&&X.acts||[]).slice(0,3).map(n=>`«${n}»`);
+  P.push(`Dứt gốc: giữ lòng bình thản${A.length?` — trút lòng cho nguôi ${fw} (${A.join(", ")})`:""}, hay làm việc vui cho tâm trạng lên${i.k==="matngu"?"; thái y có phương hương an thần thì nên nhận dùng":""}.`)}
+ else if(g==="sung"){const n=BAL.illCure.root.sung;P.push(`Sủng còn dưới ${n} thì dễ mắc lại.`);if(me)P.push(S.sung<n?`Sủng ngươi lúc này ${S.sung}: chữa khỏi rồi vẫn dễ tái phát.`:`Sủng ngươi đã từ ${n} trở lên: không tái phát vì bị lạnh nhạt.`);P.push(`Dứt gốc: được Hoàng thượng để mắt lại (Sủng từ ${n} trở lên).`)}
+ else if(g==="out"){P.push(`Còn ở lãnh cung thì dễ mắc lại.`);if(me&&!S.out)P.push(`Ngươi đã ra khỏi lãnh cung: không tái phát vì cảnh ấy.`)}
+ else if(g==="tang"){const m=BAL.mort.griefMo;P.push(`Trong ${m} tháng sau ngày mất con, lòng đau dễ sinh bệnh lại.`);if(me&&S.mortGrief>0)P.push(`Còn ${S.mortGrief} tháng nữa nỗi đau mới nguôi.`)}
+ return P.join(" ")}
+IC.root=illRoot;IC.rootW=illRootW;window.illRoot=illRoot;window.illRootW=illRootW;
+/* the root line rides on the danger line (the door card + the chip card + the alarm all read illDanger) */
+{const d0=illDanger;illDanger=function(p){const h=d0.apply(this,arguments);try{const r=illRoot(p);return r?`${h} ${r}`:h}catch(e){return h}}}
 IC.danger=illDanger;window.illDanger=illDanger;
 const DOOR_K="hs-thaiy";
 /* the deck door row (DOOR.D: Hành sự doors; DOOR.byK reads only the talk doors DOOR.T) */

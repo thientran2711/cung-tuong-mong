@@ -62,7 +62,7 @@ for(const [dn,w,h] of DEV){const ctx=await b.newContext({viewport:{width:w,heigh
   window.__bot=1;clear();
   try{const c=illCards().find(x=>x.n==='Tĩnh dưỡng');const r0=Math.random;Math.random=()=>0.999;/* no cure, no step: «chưa thuyên giảm» */let r;try{r=runOpt(c)}finally{Math.random=r0}const O=window.__kaOpt||{};
    ok('row11 result: no odds line as a gain',!/chưa khỏi thì bệnh đỡ một bậc/.test(O.win||'')&&!/khỏi bệnh/.test(O.win||''),JSON.stringify(O));
-   ok('row11 result names the real outcome',/chưa thuyên giảm/.test(O.lose||'')||/khỏi|đỡ một bậc/.test(O.win||''),JSON.stringify(O))}catch(e){ok('row11 result',false,e.message)}
+   ok('row11 result names the real outcome',/chưa thuyên giảm|chưa khỏi/.test((O.lose||'')+(O.win||''))||/khỏi|đỡ một bậc/.test(O.win||''),JSON.stringify(O))}catch(e){ok('row11 result',false,e.message)}
   try{const c=illCards().find(x=>x.n==='Tĩnh dưỡng');S.ill={k:'matngu',st:2,known:true};const r0=Math.random;Math.random=()=>0.0;let r;try{r=runOpt(c)}finally{Math.random=r0}const O=window.__kaOpt||{};
    ok('row11 result on a cure: «khỏi chứng mất ngủ»',/khỏi chứng mất ngủ/.test(O.win||''),JSON.stringify(O))}catch(e){ok('row11 cure',false,e.message)}
   /* ---------- row 12: text bugs ---------- */

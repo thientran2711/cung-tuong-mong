@@ -159,4 +159,4 @@ function covNpcTurn(){const B=covB().npc;let n=0;for(const v of liveRivals(true)
  const id=pick(ids);const duc=+v.duc||0;const x=duc>=B.ducHi?"nhe":(v.bac||0)>=covWitBac(v,id)?"vua":duc<B.ducLo?"nang":"nhe";
  if(x==="vua"&&id==="me"){rcvAsk("witBribe",v,S);n++;continue}
  const r=covWitDo(v,id,x);if(r&&id==="me")log(`${v.name} ${x==="nhe"?"sai người đe dọa ngươi chớ hé răng":"sai người ra tay với ngươi"}: ${r}`);n++;if(n>=B.cap)break}}
-(function(){const e0=endTurn;endTurn=function(){const r=e0.apply(this,arguments);try{if(S&&!S.dead)covNpcTurn()}catch(e){console.error("jcover npc",e)}return r}})();
+(function(){const e0=endTurn;endTurn=function(){const d0=S?wk():null;const r=e0.apply(this,arguments);/* NOTICE-ORDER (law 11): the day really turned — jnf's first «Sang ngày mới» press only turns the card (flip + choice) and returns; that held press is not a new day */try{if(S&&!S.dead&&wk()!==d0)covNpcTurn()}catch(e){console.error("jcover npc",e)}return r}})();
