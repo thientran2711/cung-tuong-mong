@@ -938,8 +938,8 @@ E-N21-IPAD4 (N21 4-people samples iPad) | review/e-n21-ipad4 | session_018GAZkAE
 E-N22-TRUNGSINH (N22 research only) | reports/trungsinh.md | session_018GAZkC3JC21wJunH4dTiUG (sonnet, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
 - (30/11 05:52Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-IPAD (kit hand under keeper B-KIT-ROWS sign-off; TASKS_OPEN N9 .khbc lift plate · N10 kg82Canvas mini-game board · N11b one row per flat set · N12 person panel no-scroll; branch review/kit-ipad-fit-r1) · B-MAID-ACCUSE (N7 law 1 NPC maid accuse; review/maid-accuse-r1 → RV-217) · B-RV-1 (B reviewer; reviews B RV READYs; never the author) · B-QC (B quickcheck/browser-leg runner).
 E2-N1-RIVAL (TASKS_OPEN N1 area (a) HH + rival button merge, helping Foreman D) | review/e2-n1-rival | session_01DgYSWprQCABQwyNzSzapPs (opus, Foreman E2 session_01DgYSWnN256CtZ3tqnKQQ9j) | RUNNING | 30/11 05:44Z
-RV-E2-1 (reviewer review/e-n19-art c04f0105) | reports/e-n19-art-rv-e2.md | session_01DgYSWkcD3cgXRhUQmdJVbU (sonnet, Foreman E2) | RUNNING | 30/11 05:57Z
-RV-E2-2 (reviewer review/e-n18-stage d73c90ab) | reports/e-n18-stage-rv-e2.md | session_01DgYSWmCKu1qQG7JW4JSPcX (sonnet, Foreman E2) | RUNNING | 30/11 06:12Z
+RV-E2-1 (reviewer review/e-n19-art c04f0105) | reports/e-n19-art-rv-e2.md | session_01DgYSWkcD3cgXRhUQmdJVbU (sonnet, Foreman E2) | DONE PASS | 30/11 05:57Z
+RV-E2-2 (reviewer review/e-n18-stage d73c90ab) | reports/e-n18-stage-rv-e2.md | session_01DgYSWmCKu1qQG7JW4JSPcX (sonnet, Foreman E2) | DONE PASS | 30/11 06:12Z
 E2-N2-NIGHT-2 (N2 successor) | review/e-n2-night | session_01DgYSWm9w29wcuGCz9EBGY3 (opus, Foreman E2) | RUNNING | 30/11 06:12Z
 E2-N4-SERV-2 (N4 successor) | review/e-n4-serv | session_01DgYSWpFaCG4wKGvwPMDHdk (opus, Foreman E2) | RUNNING | 30/11 06:12Z
 E2-N3-THAI-2 (N3 successor) | review/e-n3-thai | session_01DgYSWpPtVt9QUQqwQWzqa8 (opus, Foreman E2) | RUNNING | 30/11 06:12Z
