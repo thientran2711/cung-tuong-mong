@@ -135,3 +135,15 @@ Object.assign(BAL.eff.j7,{comet:{rel:25,sung:-15,thu:-20}/* «Sao chổi» omen 
 Object.assign(BAL.eff.j9,{ducPushPond:-12/* «Đẩy xuống hồ sen» (pushPond, her and NPCs): the pusher's Đức; j9 rule, ACT cost getter + card */});
 Object.assign(BAL.eff.j99succ,{costB:{bac:-100,suc:-10},costC:{bac:-300,suc:-20}/* succession: «Buông rèm nhiếp chính» / «Tự lên ngôi Nữ đế» cost (succTry + PEND.succ0 card) */,danhB:8,danhBFail:-10/* «Buông rèm» succeeds / court refuses: her Danh */});
 Object.assign(BAL.eff.j68f,{fishSwapBac:-10,fishSwapSuc:2/* poisonedFish «Thay hết nước, đồ ăn»: Bạc for new water / food, Sức she keeps by being safe. Was c:{bac:-10,suc:-2} w:{suc:2} = Sức cost and gain cancel (law 3, MAIN 111 21:33Z): the Sức cost is dropped, net Sức +2 for Bạc -10 */});
+/* D-BACK «Đòi lại chứng cứ» (owner OD 29/11 ~20:46Z + MAIN ruling, jdback.js): ONE door on a person who holds evidence about the doer, three tiers.
+   Cost and result rise together (law 2). Odds base + modifiers; trait tables = the holder's nết (pool names, BAL net). */
+BAL.dback={
+ doi:{o:45,affDiv:3,piece:10/* she gives back one of HER pieces on the holder: a fairer trade */,n:1/* pieces she gets back */,failAff:-3/* refused: the holder's regard */,
+  tr:{"Rộng lượng":12,"Thực dụng":10,"Trọng nghĩa":6,"Thật thà":4,"Thù dai":-15,"Kiêu ngạo":-8,"Xảo quyệt":-6}},
+ mua:{o:40,bac:20/* bạc per piece bought back */,n:2/* at most this many pieces of the top charge */,hostDiv:4,
+  tr:{"Ham lợi":22,"Thực dụng":10,"Vì mình":8,"Trọng nghĩa":-15,"Thanh liêm":-15,"Thù dai":-10},
+  knowWk:8/* refused: for this many tuần the holder knows the doer fears it */,knowW:2/* … and weighs using it against her ×this */},
+ trom:{o:30,tcDiv:4,out:15/* the holder is out of her palace this buổi */,loyal:-8/* the caught maid's lòng */,oan:8/* the holder's grudge when the maid is caught */,ev:1/* new pieces the holder gets on a catch */},
+ npcW:{doi:2,mua:2,trom:1}/* NPC mind weights (two-way, law 1), × pieces held, ×2 when the holder can already accuse */,
+ askOan:4/* an NPC turned down by her (Đổi chác / Mua lại asked of her): that NPC's grudge */
+};

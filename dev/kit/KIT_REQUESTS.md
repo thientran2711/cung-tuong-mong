@@ -584,3 +584,12 @@ K-DEAD-PORTRAIT = already built: §84b .kst-dead (review/owner-ui-a 9724b12d, MA
 - **K-DOOR-ACTCARD-ROWS (D-BACK):** KIT READY. Tốn keeps «Ân tình 1» / «Chứng cứ 1» (owner OD 26/11 ~22:02Z, Tốn exact; only a liking price stays words), Bại «nàng từ chối» and Kèm «nàng quý ngươi −−» are on the face (Fold + iPad).
 - Same family, found by the scan and fixed in the same readers: «nàng nắm N chứng cứ» read «Chứng cứ −» (as if SHE lost proof) → «nàng nắm chứng cứ về ta +»; the sent servant's «có khi bị đánh chết» read «mất mạng» (her life) at lv 0 → «kẻ được sai có khi bị đánh chết»; a target harm («nàng quỳ phạt: Sức −−», «nàng nổi mẩn mặt, Sắc giảm …») read as HER «Sức +++» / «Sắc +»; «dễ lộ» / «kẻ hầu bắt gặp …» read good (no Bại); «Bạc không đổi» read as a gain; «chờ 2 khắc (sai …)» read as a Thành gain.
 - Scan `node dev/test/kit-tier-rows.js <url> [shotDir]` (every card door × 4 rivals, Fold 755x1000 + iPad 1180x820; MUTATE=sign / bai must FAIL).
+
+## 30/11 D-BACK (review/d-back) — found, for the kit keeper (B-KIT-JOBS / KK93 «one act card»; not touched here)
+- **K-DOOR-CARDROW-SIGN (LIVE fault, law 3/9/11):** a CARD-door member (jdf doorCardBtn → doorLineOf) is read back from its rendered card button as TEXT only: the
+  minus signs and the «g» gain mark are lost, so the door dialog act card reads a cost as a gain. LIVE example: P12 «Mặc cả chứng cứ» › Uy hiếp đòi bạc shows
+  «Thành: Chứng cứ +, Bạc +++» (the Chứng cứ is SPENT), Bán cho phe khác «Được: Chứng cứ +» (all pieces are SPENT). Whole family = every card door (P5–P14). Fix in
+  doorLineOf (keep sign + class) or let members carry their raw line. D-BACK's own door P15 already passes its raw line (jdback doorCardAll wrap).
+- **K-DOOR-ACTCARD-ROWS (law 3 / OD 29/11 ~20:33Z «show the needed info on the plaque»):** on the door dialog act card a Tốn piece that is not a known stat
+  («Ân tình 1», «Chứng cứ 1» of Đổi chác) and the Bại / Kèm rows are dropped although dilLine has them (probe: Tốn «2 khắc · Ân tình 1» | Bại «nàng từ chối» |
+  Kèm «nàng quý ngươi −−»). The main Mất must stay on the plaque (OD ~20:33Z).
