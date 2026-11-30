@@ -1,0 +1,11 @@
+# FAC-GAIN — handover (KK85 rolled over before starting; owner rule: worker rollover at START_CTX + 25 %, coordinator opens the successor)
+
+ORDER (MAIN 204, 29/11 ~19:39Z, verbatim): «New task (law 3 gain-and-loss, whole family): Phe phái «Ly gián» card reads «Thành: Không được gì thêm · Bại: Tốn công, không được gì» = cost-only card. Scan every facHTML / hậu cung / phe phái card for options with no Được on success (scan script + before/after), give each a real gain from BAL (law 4, check BAL/design files first, no invented numbers; ask 204 if no design exists). Branch review/fac-gain on LIVE; RV READY to RV-205 (session_018GAZkCyvZCJqd2X8NJ7gRv) + 204.»
+Base: LIVE c019fcef (this branch = origin/main c019fcef + this note only). START here.
+
+## Pointers KK85 found (not yet verified in play — redo PRIORITY #1 yourself: sh dev/tools/prio1.sh "Ly gián lygian gDiv")
+- The card text «Không được gì thêm / Tốn công, không được gì» comes from j63.js:129 (kaRowH kr-none rows: an empty Thành / Bại row prints «không …»). The Phe phái buttons are built in facHTML (j-file with `data-fa="xin|ly" data-ff=` — git grep 'data-fa="ly"' / 'data-fa=\\"ly' on main).
+- BAL already has a Ly gián gain for NPC doers: BAL.fac (jbal2.js:1715) `gDiv:{"spite":3}, gDivTc:3` — used by jagacts3.js:201 (NPC «Ly gián» facDiv). Law 1 (two-way): her Ly gián should read the SAME BAL keys as the NPC road (reuse, no new number), e.g. the target faction's tie / her thiện cảm with the split-off member, whatever gDivTc means in jagacts3 — read it first.
+- Other BAL hints: jbal.js:476 actBac.lygian 20 (bạc road cost), jbal2.js:2602/2625 deed lists include lygian (memory / oán weights).
+- Family to scan (law 11): every facHTML option (Lập phe / Mời / Gạch tên / Hợp mưu / Xin vào phe / Ly gián / Rời phe / Bán phe …) + hậu cung act cards with an empty «Được» on success. Existing scans to reuse: dev/test/gain-empty.js (skips [data-knav]), dev/tools/act-move-law3-scan.js family, dev/tools/choice-value-scan.js.
+- NOTE: since KK85-2 (review/kk-hc-list2-rv203 e728390c, landing in LC45) the Phe phái cards are visible again (the ring opener that hid them is gone) — base the stills on LIVE, but expect that land; rebase if it lands first.
