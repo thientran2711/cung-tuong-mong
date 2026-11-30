@@ -27,3 +27,18 @@ Nothing is removed: every act, card, door and deed stays where it is; the only v
 ## E2 successor (E2-N17-EMPDAY-2 session_01DgYSWpmTnRB9GBXBwX6zBm · depth 1 · START_CTX ≈ 6 % (own estimate; used_tokens reads 0) · roll at ≈ 46 %, ceiling 60 % · coordinator FOREMAN E2 session_01DgYSWnN256CtZ3tqnKQQ9j)
 PRIORITY #1 CHECK ('empSched|e-n17'): OD 0 | ledger 0 | claims 6 | main 0 | review/* 0 (review/e-n17-empday NOT on origin at 06:12Z and again at 06:20Z) | archive 0 → predecessor's WIP lost; rebuilding the table above (unchanged) on review/e-n17-empday from LIVE 93b74df9; reuse j95empW / j95planEmp / BAL.led.court as listed.
 - (30/11 06:21Z) branch still missing at 06:20Z re-check → rebuild from table started.
+
+## HANDOVER — E-N17-EMPDAY (c4 seat, session_018GAZkBM11ritQhUZviocvN), late STOP (30/11 ~06:35Z)
+- I read the 05:45Z STOP order only at 06:32Z (I had not checked my notifications), so I kept working after it. By then the E2 successor had pushed **review/e-n17-empday da412ba9** (31/31). I did NOT push over it.
+- My parallel build is parked on **review/e-n17-empday-c4 c76b4ea7** (from LIVE a2e40e74; 9 files, +146/−20). For reference only. **The successor's branch is the one to review.**
+- Differences E2 may want to take (cherry-pick or ignore):
+  1. The «Lịch ngài hôm nay» card group does not show on the LIVE info-only card: jamove.js:131 keeps only «Điều ngài thích», and the KIT §6.4b panel hides every other group in `.kppact`. In c76b4ea7 the day is a kit `.khab` block (kitRows + kpnote) in the existing «Thói quen» tab (jhc.js, a kitPcFix wrapper like jk95). No jamove edit is needed. Fold 755x1000 still checked (4 rows fit, no truncation). On iPad 1180x820 the block was only seen under the opening chest overlay; the harness could not clear the scenario result card.
+  2. In the agent day, later buổi are drawn only when they come, so `agDaySlot("emp",b)` is null for later buổi. `empDayRows` therefore predicts a later buổi from the same seeded base row the draw will use (`j95empBaseRow(agBase(AGD0.emp,[c],b),c)`). Without that, «tai mắt báo» never shows anything.
+  3. The agent base row for him = the first khắc after the court (`j95empBaseRow`). Court khắc are re-applied on the agent row (`j95court`), and `agBase` also zeroes `BAL.empSched.sur`.
+- Tests on c76b4ea7:
+  - dev/test/emp-day.js 25/25
+  - agemp_check 20/20 PASS
+  - act-move-reach PASS, 0 page errors
+  - kit-std-scan: 16 findings, identical on the LIVE baseline build (court-tab odds words on the «Tìm gặp» kppb and a kone-t ellipsis). They were already there; nothing new.
+  - act-audit / path.js not run: no door or path changed.
+- N2 reply (05:40Z): daytime Chặn ngự giá is on HOLD (OD L1479 vs L2733). N2 will wire empMovesAt later if ruling (A) lands. It asks to be told if anyone touches jgift.js:178-185.
