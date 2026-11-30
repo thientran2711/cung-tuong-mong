@@ -2802,3 +2802,7 @@ BAL.kitReach={animMs:4000};
 BAL.kidHarm={on:1,w:{son:3,dau:1,eldest:1.5,heir:1.5,momRank:.6,aptHi:70,apt:1.4,fondHi:60,loved:1.6,ageMin:2,young:.3,unborn:2},perKid:.5,
  stake:{son:1.5,dau:1,none:.8},trait:{"Xảo quyệt":2,"Tham vọng":1.7,"Kiêu ngạo":1.2,"Kín đáo":1,"Khiêm nhường":.4,"Ân cần":.2},friendW:.3,oanDiv:50,
  rate:5,pMax:90,hold:2,j70her:1,ageAct:3/* = the age j8 tKid lets kpoison / ksab reach (k.age ≥ 3) */,act:{pond:4,kpoison:4,kframe:.5,ksab:.5,musk:2}};/* CONC-UP4 tuned by dev/measure/pop-bot.js 20 lives × 10 y: living children ≈ 10–14 at 5 y, 14–18 at 10 y (report e2-conc-up4.md) */
+/* E2-EXCESS (N6, OD L2893 «nhiều quá thì giảm bớt»): the «Có tin đang chờ · xong việc đang làm đã» kit notice (jdayq dqNextCue) is raised only when a held
+   card is REALLY held: the hold has lasted cueMs and no act result toast (#rtoast.on) is on screen. Before, it flashed after almost every act (the result
+   toast held the next card for a moment) = 11–17 a month (robot lives F7/I11/I13); the button label «Chờ tin» still changes at once. */
+BAL.dqCue={cueMs:2500};
