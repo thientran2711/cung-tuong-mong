@@ -181,7 +181,9 @@ window.kitTip=kitTip;window.kitTipOff=tipOff;
 /* ---------- helpers for the steps ---------- */
 function tabBtn(k){return $q(`#tabs [data-tab="${k}"]`)}
 function goTab(k){const b=tabBtn(k);if(!b)return false;if(typeof tab!=="undefined"&&tab===k&&!$q(".game.k3home"))return true;b.click();return true}
-function goRoom(){try{if($q(".game.k3ph")&&!$q(".game.k3home")&&typeof k3Home==="function")k3Home()}catch(e){}}
+function goRoom(){try{if($q(".game.k3ph")&&!$q(".game.k3home")&&typeof k3Home==="function")k3Home();
+ /* F-TUT: back in the room from a tab (phone one-page view) the stage rail is not re-drawn by k3Home: draw it so «Mục tiêu chương» has its icon to light */
+ if($q(".game.k3home")&&!$q("#krail [data-rail=goal]")&&typeof kitStageRail==="object"&&kitStageRail.paint)kitStageRail.paint()}catch(e){}}
 function shown(k){const b=tabBtn(k);return !!b&&vis(b)}
 /* the group button that holds a hidden member tab (Sổ ghi is inside Mệnh truyện) */
 function groupBtn(k){const b=tabBtn(k);if(b&&vis(b))return b;try{for(const g in KG)if(KG[g].keys.includes(k)){const gb=KG[g].keys.map(tabBtn).find(x=>x&&vis(x));if(gb)return gb}}catch(e){}return null}
