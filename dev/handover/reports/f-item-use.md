@@ -72,3 +72,16 @@ Tests: dev/test/item-spend.js ALL PASS Fold + iPad (new (b) block: cards Tốn +
 | 6 | never | 2·0·0·8·1 / … / 2·4·0·8·1 | 13 / 33 / 144 |
 | 6 | normal | 0·0·0·2·0 / … / 0·0·0·2·0 | 3 / 3 / 12 |
 Chest now drains by use below BAL.stip.keep; quy bạc falls ~5–6×. Note for balance (not changed, law 16): at 4 short rests a month tea runs out (1 issued a month) → most rests are plain «hết trà»; vải still sits at keep 2 (sewing not simulated).
+
+## F-RV7 FAIL fixes (30/11 ~23:05Z) → RV READY review/f-item-use-b3 ea50f171 (on part-a r2 135c4d20 / LIVE 265b8b62)
+1. Thành = the act's own gain (a.w) + every piece's gain, summed per stat (jrest iuX); rendered tier: nhẹ «Sức ++, tâm trạng +++», vừa «Sức +++, Sắc +, tâm trạng +++» (was «Sức ++» = coal only).
+2. Chest pieces reach the door tier popup Tốn through the KIT field `tonIt` (kitOptFinal / kitHideOut): jone tierRows + deckTap rows now pass the member's tonIt (one word each); jrest sets a.tonIt. Rendered: nhẹ «1 khắc · Trà Long Tĩnh 1», vừa «4 khắc · Yến sào 1 · Than bạc sương 1». The «tốn:» line parts stay only for a loose card (ONE off), so nothing prints twice. Root cause found: the tier row is a hidden-outcome card, kitRowsLine has no Tốn label, so line prices never reach it. Legacy cardH injection (a.restTon) deleted.
+3. Missing piece in the TIER POPUP: kitHideOut removes the Kèm row of a hidden-outcome card → KIT REQUEST K-HIDEOUT-MISSING (dev/kit/KIT_REQUESTS.md, Foreman B). Host ready (iuX M list). Today: said in the act's line («kèm: hết trà …», «kèm: không có băng …»), on a loose card, and the act's Thành keeps its Sức.
+4. restLat sentence: «Nằm nghỉ trong tẩm cung, pha một chén Trà Long Tĩnh.» / «Nằm nghỉ trong tẩm cung.» (no tea).
+5. Law 1: her tonic gives its own IT use gain (yến Sức +15, Sắc +1) exactly like an NPC's cx:rest (iuUse, same BAL source), shown in Thành and named after.
+6. item-spend.js (b) reads the RENDERED tier rows (opens the «Nghỉ ngơi» door, Fold + iPad). MUTATE: the new test on 5b89f27a = FAIL 5 (tier nhẹ, tier vừa, nothing-in-chest Sức, restLat sentence, tonic gain); on ea50f171 = ALL PASS.
+7. BAL.allot.oil.npcUse = getter BAL.ration.npc.use × BAL.allot.oil.every (no typed number).
+Scan 0 UNSHOWN / 0 unlisted.
+
+## HANDOVER (worker rollover: context long; coordinator opens the successor if more work comes)
+State: part a = review/f-item-use-r2 135c4d20 (F-RV5 re-check pending); part b+c = review/f-item-use-b3 ea50f171 (F-RV7 re-check). Open: KIT REQUEST K-HIDEOUT-MISSING (when B ships the field, set it from jrest iuX's M list on a.<field>). Worktree /home/user/wt/fitem (branch review/f-item-use-b = ea50f171). Tests: dev/test/item-spend.js, dev/test/item-spend-scan.py --fail, dev/measure/item-use-bot.js.
