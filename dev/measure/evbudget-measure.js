@@ -21,15 +21,15 @@ const HOOK=`(function(){
    let k=null;try{k=typeof evcKind==="function"?evcKind(m):null}catch(e){}
    let opt=null;try{opt=typeof evOptional==="function"?!!evOptional(m):null}catch(e){}
    H.cur.d1=Math.max(H.cur.d1,wk());
-   H.cur.cards.push([wk(),S.buoi||0,strip(m.t).slice(0,60),String(m.pid||""),k,m.opts&&m.opts.length?m.opts.length:0,m.must?1:0,opt?1:0,String(m.cls||"").slice(0,20),m.kind||"",strip(m.h).slice(0,70),m.__ebSrc||"?",m.evcN?1:0])}}}catch(e){if(H.errs.length<20)H.errs.push(String(e).slice(0,120))}return r};
+   H.cur.cards.push([wk(),S.buoi||0,strip(m.t).slice(0,60),String(m.pid||""),k,m.opts&&m.opts.length?m.opts.length:0,m.must?1:0,opt?1:0,String(m.cls||"").slice(0,20),m.kind||"",strip(m.h).slice(0,70),m.__ebSrc||"?",m.evcN?1:0,String(m.rk||""),m.ctk?String(m.ctk):""])}}}catch(e){if(H.errs.length<20)H.errs.push(String(e).slice(0,120))}return r};
  const nb0=nextBuoi;nextBuoi=function(){H.inNB=(H.inNB||0)+1;let r;try{r=nb0.apply(this,arguments)}finally{H.inNB--}stamp("ev");return r};
- const st0=start;start=function(){flush();const r=st0.apply(this,arguments);try{begin()}catch(e){}return r};
+ const st0=start;start=function(){try{if(H.cur&&!H.cur.end&&S)H.cur.stuck={wk:wk(),buoi:S.buoi,Q:Q.map(m=>String(m.t||'').slice(0,30)),W:(typeof EVCW!=='undefined'?EVCW:[]).map(w=>w.k+':'+String(w.m.t||'').slice(0,30)+':'+w.at+':'+(w.m.must?1:0)),hid:$('modal').hidden,mg:!!S.mg}}catch(e){}flush();const r=st0.apply(this,arguments);try{begin()}catch(e){}return r};
  const ov0=over;over=function(){try{if(H.cur)H.cur.d1=Math.max(H.cur.d1,wk());H.cur.end="over"}catch(e){}flush();return ov0.apply(this,arguments)};
  window.__EBend=function(){if(S&&!S.dead&&H.cur&&wk()-H.cur.d0>=${WEEKS}){H.cur.d1=wk();H.cur.end="cap";flush();Q=[];try{if(typeof SP13!=="undefined")SP13.reset()}catch(e){}start()}};
 })();`;
 (async()=>{const b=await chromium.launch({args:['--disable-dev-shm-usage','--disable-gpu']});const VPX=(process.env.VP||'755x1000').split('x').map(Number);const ctx=await b.newContext({viewport:{width:VPX[0],height:VPX[1]}});const page=await ctx.newPage();
  await page.route(u=>!/^file:/.test(String(u)),r=>r.abort());await page.route(/\.(webp|png|jpg|mp3|ogg|webm|mp4)$/,r=>r.abort());
- const errs=[];page.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+ const errs=[];page.on('pageerror',e=>errs.push(e.message.slice(0,200)));const cerr=[];page.on('console',m=>{if(m.type()==='error'&&cerr.length<30)cerr.push(m.text().slice(0,300))});
  await page.goto('file://'+GAME,{waitUntil:'domcontentloaded'});await page.waitForTimeout(500);
  await page.evaluate(()=>localStorage.clear());await page.reload({waitUntil:'domcontentloaded'});await page.waitForTimeout(500);
  await page.evaluate(PRE);await page.evaluate(()=>document.querySelector('#slots button[data-new="1"]').click());await page.waitForTimeout(800);
@@ -39,6 +39,6 @@ const HOOK=`(function(){
  const t0=Date.now();
  while(true){const n=await page.evaluate(([m])=>{for(let i=0;i<10;i++){window.__bot.step(m,20);window.__EBend()}return window.__EB.lives.length},[mode]);if(n>=LIVES)break;if(Date.now()-t0>(+process.env.CAP||2400)*1e3){console.log('time cap');break}}
  const out=await page.evaluate(()=>{try{if(window.__EB.cur){window.__EB.cur.end="open";window.__EB.lives.push(window.__EB.cur);window.__EB.cur=null}}catch(e){}return{lives:window.__EB.lives,errs:window.__EB.errs,evc:typeof BAL!=="undefined"?BAL.evc:null,eb:typeof BAL!=="undefined"?BAL.evb||null:null}});
- out.pageErrors=errs.slice(0,20);out.pageErrorN=errs.length;out.vp=process.env.VP||'755x1000';out.weeks=WEEKS;
+ out.pageErrors=errs.slice(0,20);out.consoleErr=cerr;try{out.state=await page.evaluate(()=>({wk:wk(),buoi:S.buoi,dead:S.dead,mg:!!S.mg,Q:Q.map(m=>String(m.t||'').slice(0,30)),W:EVCW.map(w=>w.k+':'+String(w.m.t||'').slice(0,30)+':'+w.at+':'+(w.m.must?1:0)),hid:$('modal').hidden,ew:EVCW.length}))}catch(e){out.state=String(e)}out.pageErrorN=errs.length;out.vp=process.env.VP||'755x1000';out.weeks=WEEKS;
  fs.writeFileSync(OUT,JSON.stringify(out));
  console.log('lives',out.lives.length,'days',out.lives.map(l=>l.d1-l.d0).join(','),'cards',out.lives.map(l=>l.cards.length).join(','),'pageErr',errs.length,'s',Math.round((Date.now()-t0)/1000));await b.close()})().catch(e=>{console.error(e);process.exit(1)});

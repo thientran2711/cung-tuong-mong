@@ -55,4 +55,14 @@ BAL.stpPick="A";
    A refused event is not lost: its own gate keeps its wait / pity, so it comes on a later day; a world card that reaches a full day waits
    (jevc EVCW) and comes on a later day with room, at most wait days, then it is let go. */
 BAL.evc={on:1,cap:3,q:{fest:2,harm:1,visit:1,ky:1,opt:1},pri:["fest","harm","visit","ky","opt"],res:{harm:1},wait:3};/* res: slots kept free each day for a kind that can never wait (a plot's warning / aftermath) until that kind has come that day */
+/* EVENT-BUDGET (owner OD 30/11 ~01:28Z «Các sự kiện hàng ngày vẫn còn rất nhiều, sự kiện thi thố có khi 1 ngày 2 3 cái liên tục là sao? Tôi tưởng bạn giảm rồi»;
+   MAIN 210 rules (1)–(3), law 11 whole family): the SAME daily cap (cap) now also covers
+   ct   = every contest card (j71 festival-contest invitation j71i / feast sign-up j71x / contest day card / feast contest card, j34 Tranh ghế cards):
+          at most q.ct contest a day (cards of ONE contest on one day count once), and two contest days are at least ct.gap tuần apart
+          (a festival tuần that would fall inside the gap draws one of its non-contest variants instead; a Tranh ghế round waits);
+          a contest card that would meet another contest on the same day waits for the next free day — it is NEVER dropped;
+   day  = the other optional choice cards that came to her from the world (not her own act): every card j68 already calls optional (evOptional) and the
+          bypassing families of the robot table (titles in day); never a day-flow card (the night card, stipend, edicts); keep = titles held but never let go;
+   sog  = a world card with no choice and no clear Được / Mất (no gain / loss rows) is not a frame: it becomes one line in the Sổ ghi (log). */
+Object.assign(BAL.evc,{ct:{gap:3},day:"^(Việc của kẻ hầu|Kẻ hầu xin|Kẻ hầu ăn bớt|Tiếng thơm|Tiếng xấu|Nghe đồn|Lễ tấn phong |Sứ đoàn vào triều|Phiên vương nhập triều|Thái hậu triệu|Họa sư đang vẽ|Hàng chợ đen|Người bên cạnh)|· Chuyện bên lề",sog:1,keep:"^(Bổng lộc|Khảo hạch|Danh hiệu|Sắc phong|Quốc tang|Thái hậu bệnh|Tỉnh thân)"});BAL.evc.q.ct=1;BAL.evc.pri=["fest","harm","ct","visit","ky","opt","day"];
 (function(){const o=BAL.stpPre[BAL.stpPick]||BAL.stpPre.A;BAL.stp.ceil=o.ceil.slice();BAL.stp.dm.pow=o.pow;BAL.evc.cap=o.cap})();

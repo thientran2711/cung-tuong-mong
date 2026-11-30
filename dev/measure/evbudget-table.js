@@ -4,10 +4,13 @@
    CONTEST = a card that invites her to / runs / ends a contest (thi thố). Source buckets (by pid / title) name who made the card;
    «D2» = the card was counted by the D2 cap (jevc evcKind not null, not fest), «bypass» = came to her without being counted. */
 const fs=require('fs');
-const CONTEST=r=>/^j71[ixd]$|^j71Fest|^ct$|^selC/.test(r[3])||/Lời mời|Hội thi|Tranh ghế|tranh ghế|Vòng thi|Thi tài|Yến tiệc đầu xuân|Hội Phượng|Công chúa dâng nghệ|: kết quả$/.test(r[2]);
+/* contest = the game's own rule (jevc evcIsCt): rk j71Day / j71Fest / j34R1 / j34R2 / j34Between, pid j71i / j71x, the watch-only day card (ctk),
+   Tranh ghế open / round / between titles; older runs without rk fall back to the same titles + «· Thi » / «Hội thi» festival contest titles */
+const CONTEST=r=>{const t=r[2],p=r[3],rk=r[13]||'';if(/kết quả/i.test(t))return false;return /^(j71Day|j71Fest|j34R1|j34R2|j34Between)$/.test(rk)||!!r[14]||/^j71[ix]$/.test(p)||/^Tranh ghế$|^Tranh ghế: |^Vòng [12]: /.test(t)||(r[13]===undefined&&/ · (Thi |Hội thi)/.test(t))};
 function src(r){const t=r[2],p=r[3];
- if(CONTEST(r))return /kết quả/.test(t)?'contest:result':/Lời mời/.test(t)?'contest:invite':/ranh ghế/.test(t)?'contest:tranh-ghe':'contest:day';
+ if(CONTEST(r))return /^j71[ix]$/.test(p)||/Lời mời/.test(t)?'contest:invite':/^(Tranh ghế|Vòng)/.test(t)?'contest:tranh-ghe':'contest:day';
  if(r[4])return 'D2:'+r[4];
+ if(/kết quả/i.test(t)&&/Hội thi|tranh ghế|Thi /i.test(t))return 'contest:result';
  if(r[9]==='news'||/^Tin /.test(t))return 'news';
  if(r[9]==='notice')return 'notice';
  if(/^e68|^q72|^rg|^j7c/.test(p))return 'opt-uncounted';
