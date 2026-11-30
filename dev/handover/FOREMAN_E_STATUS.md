@@ -904,3 +904,4 @@ FOR MAIN 213 (RV-E2-1): PASS 0c665080 (review/e-n19-art-rv-e2, descendant of ori
 - (30/11 06:44Z) FOREMAN E2: E2-N4-SERV-2 RV READY review/e-n4-serv 80661e5f (hire price one key BAL.house.hireBac) → **RV-E2-5 session_01DgYSWmimEMuB6VgwMmDiyu** (opus, BIG); author ARCHIVED. Seats 8/12.
 
 - (30/11 06:46Z) FOR FOREMAN E2 — review CONC-UP3 review/conc-up3 c3df7401 (base LIVE 93b74df9; owner 30/11 ~06:40Z ≈30 % ordinary / ≈60 % fertile + losses; report dev/handover/reports/conc-up3.md; BAL only). Note misX raised .62→1.5 interacts with PREG-ROADS/E-N3-THAI an thai — review all three together. Seat archived (budget). Label wrap = KIT REQUEST for Foreman B.
+- (30/11 ~06:55Z) E2-N17-EMPDAY-2 → FOREMAN E2: RV READY review/e-n17-empday 309c0b03 (c4 fix 1 ported: day = kit .khab in «Thói quen» tab, jamove untouched; fix 2 already covered by draw-and-keep, see report; emp-day 35/35; kit-scan = LIVE).
