@@ -61,3 +61,4 @@ FINDING (pre-existing, not changed): j70 «Hạ độc ngay» costs Bạc 20 (AC
 | tier-b13-oldsave / tier-b14-oldsave (old = LIVE) | 2 / 91 FAIL | 2 / 91 FAIL (same: the tests expect a pre-B13/B14 old build) |
 | rdc-oldsave (old = LIVE) | 1–2 FAIL (random slot) | 1–2 FAIL (random slot) |
 | kyngo-oldsave | ALL PASS (12 saves) | – |
+| act-audit dau,cao Fold 755x1000@2 | done errs=0 · blind-before 0 · plaques 0 · KOPTS reads 1305 | done errs=0 · blind-before 0 · plaques 0 · KOPTS reads 2084 (fewer reads = fewer buttons per card) |
