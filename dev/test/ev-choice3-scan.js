@@ -131,7 +131,7 @@ let fail=0,pass=0;const ROWS=[];const ok=(c,m)=>{if(c)pass++;else fail++;if(!c||
       try{chooseM(i)}catch(e){return{i,purse,err:"tap "+e.message}}finally{window.log=l0}const v=c.ev3||null;const named=!v||v.vars.length<2||L.some(t=>t.includes("liệu theo cách: "+v.pick));
       const tw=/không dùng bạc/.test(v?v.pick:String(c.n));const f=c.fx||{};return{i,purse,n:String(c.n).replace(/<[^>]+>/g,"").slice(0,50),pick:v&&v.pick,vars:v&&v.vars.length,named,twin:tw,bacPaid:b0-S.bac,sucPaid:s0-S.suc,fxBac:f.bac||0,log:L.slice(0,3).map(x=>x.slice(0,90))}},[i,purse]).catch(e=>({i,purse,err:'page '+String(e.message).split('\n')[0]})));
      await g.evaluate(()=>{Q.length=0;try{showModal()}catch(e){}}).catch(()=>{})}}
-   ROWS.push(Object.assign({id},o));await g.evaluate(()=>{Q.length=0;try{showModal()}catch(e){}}).catch(()=>{});k++}
+   ROWS.push(Object.assign({id},o));if(ROWS.length%40===0)fs.writeFileSync(path.join(OUT,`ev-choice3-scan-${dev}.json`),JSON.stringify(ROWS));await g.evaluate(()=>{Q.length=0;try{showModal()}catch(e){}}).catch(()=>{});k++}
   fs.writeFileSync(path.join(OUT,`ev-choice3-scan-${dev}.json`),JSON.stringify(ROWS,null,0));
   const big=ROWS.filter(r=>r.n>3),errs2=ROWS.filter(r=>r.err&&!r.fake);console.log(`${dev} units ${ROWS.length} · >3 before the fold (raw) ${ROWS.filter(r=>r.raw>3).length} · built ${ROWS.filter(r=>r.n).length} · >3 choices ${big.length} · not built ${errs2.length} · fake(ky/j71/wc) ${ROWS.filter(r=>r.fake).length}`);
   for(const r of big)console.log(`  >3 ${r.id} (${r.n}) ${r.opts.join(" | ")}`);

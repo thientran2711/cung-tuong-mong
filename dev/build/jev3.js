@@ -37,7 +37,7 @@ function ev3Fold(m){try{if(!ev3On()||!m||!Array.isArray(m.opts)||m.__ev3o===m.op
  const loose=[];O.forEach((c,i)=>{if(!ev3IsTwin(c))return;let b=c.ev3b!=null&&O[c.ev3b]&&!ev3IsTwin(O[c.ev3b])?c.ev3b:null;const n=ev3Pl(c.n);if(b==null&&n.endsWith(EV3_TW)&&byName[n.slice(0,-EV3_TW.length)]!=null)b=byName[n.slice(0,-EV3_TW.length)];
   if(b==null&&EV3_PL.test(n)){const k=n.split(EV3_PL)[0];if(byName[k]!=null)b=byName[k]}if(b==null&&n===EV3_LATER){try{const P=typeof pl67==="function"?pl67():null;if(P&&P.i!=null&&O[P.i]&&!ev3IsTwin(O[P.i]))b=P.i}catch(e){}}if(b==null){loose.push(i);return}base[i]=b;twinOf[b].push(i)});
  /* an unnamed twin («Nhờ người quen lo liệu…»): the bạc ways in order that have no twin yet */
- const free=O.map((c,i)=>i).filter(i=>!ev3IsTwin(O[i])&&O[i].fx&&O[i].fx.bac<0&&!twinOf[i].length);loose.forEach((i,k)=>{const b=free[k];if(b!=null){base[i]=b;twinOf[b].push(i)}});
+ const free=O.map((c,i)=>i).filter(i=>!ev3IsTwin(O[i])&&O[i].fx&&O[i].fx.bac<0&&!twinOf[i].some(j=>!ev3IsLater(O[j])));/* a way that has only its pledge still takes its Sức road */loose.forEach((i,k)=>{const b=free[k];if(b!=null){base[i]=b;twinOf[b].push(i)}});
  const out=[];O.forEach((c,i)=>{if(ev3IsTwin(c)&&base[i]!=null)return;if(ev3IsTwin(c)){out.push(c);return}const L=[c].concat(twinOf[i].map(j=>O[j]));if(L.length<2){out.push(c);return}
   /* now-roads first (the way, its Sức twin): the one she can pay, best for her; a «later» road (pledge / để sau) only when no now-road is payable */
   const now=L.filter(x=>!ev3IsLater(x)),lat=L.filter(ev3IsLater);const v=now.some(ev3Can)||!lat.length?ev3Best(now.length?now:L):lat[0];out.push(ev3Name(Object.assign({},v,{twin:0,alt67:0}),v,null,L))});

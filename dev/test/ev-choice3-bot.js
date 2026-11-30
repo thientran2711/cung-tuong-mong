@@ -17,7 +17,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(new URL(q.url,'http
   await ctx.route(/\.(webp|png|jpe?g|mp3|ogg|m4a|mp4|webm)(\?|$)/i,r=>r.abort());
   const p=await ctx.newPage();p.setDefaultTimeout(0);p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
   await p.goto(URL,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>window.__ctmBuilt===1&&typeof start==='function',null,{timeout:0});await p.waitForTimeout(1200);
-  await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById('title').hidden=true;start()});
+  await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();try{localStorage.clear()}catch(e){}SLOT=3;window.__forceOrigin='tt'/* as evbot.js: a palace life, not the entry picker loop */;document.getElementById('title').hidden=true;start()});
   await p.waitForFunction(()=>typeof S!=='undefined'&&S&&S.name,null,{timeout:120000});await p.evaluate(()=>{document.querySelectorAll('#kroul,#kroulw').forEach(e=>e.remove())});
   await p.addScriptTag({content:INP2});
   await p.evaluate(()=>{window.__ev3={};window.__ev3n=0;window.__ev3rec=function(m){if(!m||!Array.isArray(m.opts)||!(m.pid||m.pp||(m.kit&&m.kit.kind==="choice")))return;if(m.opts.length<2)return;
