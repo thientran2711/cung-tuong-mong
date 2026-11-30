@@ -2788,4 +2788,4 @@ BAL.gthai={see:[0,8,20,32],m:{1:1,2:2,3:3}/* RV-E2-9: an object by tier, not the
    act    pick weights of the acts open on that child (× her persW): pond (age ≥ BAL.eff.j8.pondAge), kpoison / ksab (3+), kframe (son ≥ kframeAge), musk (unborn) */
 BAL.kidHarm={on:1,w:{son:3,dau:1,eldest:1.5,heir:1.5,momRank:.6,aptHi:70,apt:1.4,fondHi:60,loved:1.6,ageMin:2,young:.3,unborn:2},perKid:.5,
  stake:{son:1.5,dau:1,none:.8},trait:{"Xảo quyệt":2,"Tham vọng":1.7,"Kiêu ngạo":1.2,"Kín đáo":1,"Khiêm nhường":.4,"Ân cần":.2},friendW:.3,oanDiv:50,
- rate:5,pMax:90,hold:2,j70her:1,act:{pond:4,kpoison:4,kframe:.5,ksab:.5,musk:2}};/* CONC-UP4 tuned by dev/measure/pop-bot.js 20 lives × 10 y: living children ≈ 10–14 at 5 y, 14–18 at 10 y (report e2-conc-up4.md) */
+ rate:5,pMax:90,hold:2,j70her:1,ageAct:3/* = the age j8 tKid lets kpoison / ksab reach (k.age ≥ 3) */,act:{pond:4,kpoison:4,kframe:.5,ksab:.5,musk:2}};/* CONC-UP4 tuned by dev/measure/pop-bot.js 20 lives × 10 y: living children ≈ 10–14 at 5 y, 14–18 at 10 y (report e2-conc-up4.md) */
