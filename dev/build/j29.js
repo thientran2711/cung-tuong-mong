@@ -35,8 +35,8 @@ function servLearn(s,why){if(!s||s.kn)return;s.kn=1;log(`${why}: biết ${s.name
 (function(){const m0=mkServ;mkServ=function(){const s=m0.apply(this,arguments);servMeta(s);s.kn=0;return s}})();
 /* the monthly pool from Nội vụ phủ: 2-3 of each kind; rivals (higher rank first) take from it too */
 function npool(){S.npool=S.npool||{maid:[],eunuch:[]};return S.npool}
-function refillPool(){const P=npool();for(const r of ["maid","eunuch"]){P[r]=P[r].filter(()=>roll(50));while(P[r].length<2+R(2)&&roomFor(r))P[r].push(mkServ(r))}}
-function takeFromPool(role){const P=npool();if(!P[role].length)return null;return P[role].splice(R(P[role].length),1)[0]}
+function refillPool(){const P=npool();for(const r of ["maid","eunuch"]){P[r]=P[r].filter(s=>s&&(s.kept/* law 6c: a servant sent back by the household table stays until someone takes her (j10 srvRehome) */||roll(50)));while(P[r].length<2+R(2)&&roomFor(r))P[r].push(mkServ(r))}}
+function takeFromPool(role){const P=npool();if(!P[role].length)return null;const s=P[role].splice(R(P[role].length),1)[0];if(s){delete s.kept;delete s.went}return s}
 /* NPC households fill from the same pool (one rule); she waits if it runs dry */
 function fillStaff(p,free){const [cm,ce]=capOf(p);let [m,e]=hhHas(p);
  const get=r=>free?mkServ(r):takeFromPool(r);
@@ -52,7 +52,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-svlook]");
 function servSellO(p,s,harsh){if(harsh==null)harsh=((p.fired||[]).filter(w=>wk()-w<18).length+1)>=2;return oddsCl(Math.min(qv({tham:55,chuyen:40,lanh:30,nhat:12,trung:4},s,25)+(harsh?15:0)-Math.round(s.loyal/3)+((p.schemes||0)>0?10:0),90))}
 function fireServ(p,s,quietly){const me=p===S;const cost=BAL.house.swapBac;if(p.bac<cost)return"";ap(p,{bac:-cost});p.fired=(p.fired||[]).filter(w=>wk()-w<18);p.fired.push(wk());const harsh=p.fired.length>=2;ap(p,{danh:harsh?-BAL.house.swapTwiceDanh:-BAL.house.swapDanh});
  if(!roll(BAL.house.fireOk)){return me?`Nội vụ phủ chưa duyệt việc trả ${s.name} về. Bạc -${cost}. `:""}
- p.staff.splice(p.staff.indexOf(s),1);const n=takeFromPool(s.role);if(n)p.staff.push(n);
+ p.staff.splice(p.staff.indexOf(s),1);const n=takeFromPool(s.role);if(n)p.staff.push(n);/* law 6c: the one sent back is in Nội vụ phủ (the pool), never gone */s.spyFor=s.spyFor==='me'?null:s.spyFor;s.went='';s.kept=1;(npool()[s.role]=npool()[s.role]||[]).push(s);
  /* he may sell what he knows: by trait, loyalty and how he was treated */
  const sell=servSellO(p,s,harsh);let leak="";
  if(roll(sell)){const foes=others(p).filter(x=>x!==p&&(x===S||x.alive)&&danger(x,p)>=netThK(x,"act","feign"));const f=npwPick(foes,x=>danger(x,p))/* npc-purpose G2a: he sells to the one who most wants to harm her (pays best) */;if(f){const g=BAL.eff.j29.evFireServ+((p.schemes||0)>2?BAL.eff.j29.evFireServ_2:0);evA(f,p,g);leak=f===S?` ${s.name} tìm đến cung ngươi, kể chuyện của ${p.name}: chứng cứ ${balSg(g)}.`:me?" Có tin hắn đã bán chuyện của ngươi cho người khác.":""}}
