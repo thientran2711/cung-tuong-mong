@@ -20,3 +20,19 @@ Not mine: rows 1/5/6/10 (Foreman D), 8 (PREG-CARD).
 - dev/test/notice-fix-w.js (Fold 755x1000 + iPad 1180x820): all checks PASS ×3 runs, 0 page errors.
 - dev/test/notice-fix-w-shots.js (HOST mode, built root): Thái y card, death notice, Emperor cards 1–3 on Fold + iPad, 0 page errors (shots in worker scratch, looked at).
 - dev/test/charge-scan.py: same as main (proof_generic 3 pre-existing jreignend).
+| add-on (MAIN 213) | TEXT-HYGIENE G4: built [tinbao] line 124 > 110 («Sang buổi trưa, ngươi vẫn ở Tân Giả khố. Nước giặt … đứng canh.») | jnotice kitNotice (the ONE notice entry) fits every chip line to BAL.noise.text.lineMax.tinbao by whole sentences (else cut at a word + «…»); the full text stays in the panel. Whole group: every caller of kitNotice / kitLineToast / kitLine | jnotice.js |
+
+## More results
+- Merged LIVE origin/main a2e40e74 (built-only conflicts + j13 ILL-ROOT: main's treat kept, outcome reporting re-applied on it).
+- dev/tools/illness-sign-scan.js: 117 cases, 0 gaps, 0 page errors. dev/test/text-hygiene.js --static: PASS, 0 new. dev/test/charge-scan.py: same as main.
+- dev/test/notice-fix-w.js: PASS (incl. hyg: reported line + 60 longest place-name fixtures, 0 over 110).
+- Real-tap robot (pin review/flight2-harness-pin robot-rt.js + audit notice-log.js recorder, pin=0, served worktree):
+  · Fold sens seed 31, 260 buổi (to 2/12): LIFE DONE, stuck 0, bugs 0; no «cáo bận» doubles, 0 «undefined».
+  · iPad cautious seed 47: hard-stopped by the harness BUILD MISMATCH (I rebuilt mid-life — my mistake), before that: Hoàng hậu death line + notice, then the world's Quốc tang; theft finding before the punishment naming the item; 19 expiries, 0 doubles.
+  · iPad sens seed 61 origin ch, stopped at 2/6 when MAIN 213 cut the seat: theft ×2 finding → punishment (item + owner named); consort death «Quý nhân … qua đời, hưởng dương 20 tuổi. Nguyên do: được tìm thấy chết … chưa rõ kẻ ra tay» → next buổi «Tang lễ …»; 25 expiries, 0 doubles; 0 «undefined».
+- Note for the reviewer / coordinator: the probe life showed witness killings (jcover covKill, NPC covNpcTurn) killed 8 consorts in 2 years on one seed — not a notice fault (now told), but a balance question for its owner.
+
+## HANDOVER (seat cut by MAIN 213 ~05:45Z; START_CTX ~4 %, stopped ~30 %)
+State: all audit rows 2/3/4/7/9/11/12 + the TEXT-HYGIENE add-on are DONE and pushed; tests green. Nothing half-done in code.
+Left for the successor (only if RV asks): (1) one clean real-tap pair to 2 years with RT_NOTICE (Fold + iPad) on a build that is NOT rebuilt during the run (serve a copy: `cp -r` the worktree root or rt-serve-build.sh); recorder tools: handover branch dev/handover/reports/notice-seq-tools/ (notice-log.js + seq.py; hook = 1 line after SAVE_OBS in robot-rt.js); (2) the done line in MAIN_STATUS + send_message to MAIN 213 and RV-219.
+Overlap: Foreman D review/d-notice-fix touches only assemble.py's module list + built files with this branch (rebuild-only conflict).
