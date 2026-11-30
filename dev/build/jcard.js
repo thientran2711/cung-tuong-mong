@@ -140,6 +140,9 @@ if(typeof nrPlay==="function")(function(){const o=nrPlay;nrPlay=function(v){let 
    (j79 KH_GRP); the «Bài» chip joins both as one more existing kit row (k3r row in jk3 k3AsRows / hc), so one tap on «Bài trên tay» opens the Kho bài
    (k3Explain clicks the hud2 chip → cdOpen). No new kit part. */
 try{const g=KH_GRP.find(x=>x[0]==="Thời gian");if(g&&!g[1].includes("bai"))g[1].push("bai")}catch(e){}
+/* KIT_REQUESTS L173 (1) «icon slot in the stage LEFT column»: the rail kit part (jrail kitStageRail.add, the same row as Lịch tháng / Mục tiêu
+   chương) + the ART-READY icon img/ui-khobai.webp (Foreman C, C3-KHOBAI 27/11, LOOK PASS); one tap opens the Kho bài */
+try{if(window.kitStageRail)kitStageRail.add({id:"khobai",order:20,icon:"img/ui-khobai.webp",title:"Kho bài",when:()=>{try{return !!(S&&!S.dead&&!isSrvRoad()&&cdOf(S))}catch(e){return false}},onTap:()=>cdOpen()})}catch(e){console.error(e)}
 /* ban thưởng may bring a card (her and NPCs) */
 (function(){const o=bestow;bestow=function(p,why){const r=o.apply(this,arguments);try{if(p&&(p===S||p.alive)&&roll(BAL.cd.earn.bestow))cdEarn(p,{n:"Hoàng thượng",why})}catch(e){console.error(e)}return r}})();
 /* nợ ân → Ân tình cards */
