@@ -1,6 +1,6 @@
 /* review/d-notice-fix (owner OD 30/11 ~01:46Z L2887 NOTICE-SEQ; audit rows 1 / 5 / 6 / 10) — unit cells on the real page, her + an NPC (law 1).
    usage: node dev/test/notice-fix.js <url> [W=755] [H=1000]   (exit 1 on a FAIL / page error)   MUTATE=1 puts back the raw-state bloom / preset-rank scene → must FAIL.
-   #1 conception = no bloom; the Thái y finding (pregFind) = ONE bloom; a verdict that takes her rank = ONE gloom with ITS reason (step), kmDiff adds none;
+   #1 conception = no bloom; the Thái y finding (pregFind) = ONE notice: the found card headed «Có tin vui» (CA-E3), no separate bloom; a verdict that takes her rank = ONE gloom with ITS reason (step), kmDiff adds none;
       a rank change with no step still plays (fallback); a tú nữ's preset rank change before her entry edict = no scene.
    #5 before the entry edict she / a kept girl is «Tú nữ» in rkName / meRankN / kitTitleOf / grAddr; after it the real rank.
    #6 an NPC birth with a lệch-ngày deed: the evidence line comes AFTER the birth line, one line for that person.
@@ -16,10 +16,10 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000']=process.ar
   const C=[];for(const k of ["kitBloom","kitGloom","kitEdict"]){const f0=window[k];window[k]=function(o){C.push([k,T(o&&(o.title||"")),T(o&&o.sub||"")]);return f0.apply(this,arguments)}}
   const on=()=>{try{return kmOn()}catch(e){return false}};const tick=()=>{try{kmDiff()}catch(e){}};const reset=()=>{C.length=0;tick();C.length=0};
   ok(on(),`motion layer on (kmOn) — the cells below need it`);
-  /* #1 pregnancy: conception silent, the finding blooms once */
+  /* #1 pregnancy: conception silent; the finding = ONE notice — E2-PREG-TAPS (CA-E3, law 2 core ≤2 taps): the found card carries «Có tin vui» as its header, no separate bloom */
   reset();S.preg=1;S.fake=0;S.pregUnk=1;S.hidden=true;S.pregDisc=wk();tick();const c1=C.filter(x=>x[0]==="kitBloom").length;
   pregFind();tick();tick();const c2=C.filter(x=>x[0]==="kitBloom").length;
-  ok(c1===0&&c2===1,`#1 conception → ${c1} bloom (want 0); Thái y finding → ${c2} bloom (want 1)`);S.preg=0;S.pregUnk=0;Q.length=0;
+  const fc=(Q.find(x=>x&&/^Có tin vui/.test(x.t||""))||{}).t||"";ok(c1===0&&c2===0&&!!fc,`#1 conception → ${c1} bloom (want 0); Thái y finding → ${c2} separate bloom (want 0) + found card «${fc}» (want «Có tin vui …»)`);S.preg=0;S.pregUnk=0;Q.length=0;
   /* #1 a verdict that takes her rank: the step plays ONE gloom with its reason */
   reset();S.rank=3;S.out=0;S.punWk=null;S.punLast=null;tick();C.length=0;Math.random=()=>0;try{punish(S,"thử lỗi bất kính",2)}finally{Math.random=r0}tick();tick();
   const g=C.filter(x=>x[0]==="kitGloom");ok(S.rank<3&&g.length===1&&/thử lỗi bất kính/.test(g[0][2]),`#1 punish giáng: rank ${S.rank}, ${g.length} gloom «${g[0]&&g[0][1]} · ${g[0]&&g[0][2]}»`);
