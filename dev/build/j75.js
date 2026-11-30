@@ -144,7 +144,12 @@ function sangNayRows(){try{if(!S||!S.snRows||S.snRows.w!==wk())return[];return S
 window.snRow=snRow;window.sangNayRows=sangNayRows;
 {const pm0=pregMonth;let lead="";
  pregMonth=function(){const k0=(S.kids||[]).length,was=S.preg;const r=pm0.apply(this,arguments);try{
-  if((S.kids||[]).length>k0&&r){lead=r;snRow("birth",r);if(typeof kmBirth==="function")kmBirth();return ""}/* the birth leads «Tin trong cung» (endTurn wrapper below) */
+  if((S.kids||[]).length>k0&&r){snRow("birth",r);const k=S.kids[S.kids.length-1];
+   /* K-SANG-NAY (KIT §107, B-CHAIN review/b-chain-r2, KEEPER OK): when the «Sáng nay» card collects this turn, the birth is its TOP row and nothing else
+      shows it (no bloom, no news line); else the old screens, birth first (the kfirst bloom + the lead of «Tin trong cung») */
+   if(typeof kitSangNayAdd==="function"&&kitSangNayAdd({k:"birth",kind:"birth",line:k&&k.sex==="m"?"Hạ sinh hoàng tử":"Hạ sinh công chúa",text:String(r).replace(/<[^>]+>/g,"").trim(),top:1})){if(typeof kmBirth==="function")kmBirth(1);log(r);return ""}
+   lead=r;if(typeof kmBirth==="function")kmBirth();return ""}
+  if(r&&typeof kitSangNayAdd==="function"&&kitSangNayAdd({k:was&&!S.preg?"lost":"show",kind:"line",line:was&&!S.preg?"Sảy thai":"Bụng đã lộ",text:String(r).replace(/<[^>]+>/g,"").trim()})){if(was&&!S.preg)snRow("lost",r);else snRow("show",r);log(r);return ""}/* the birth leads «Tin trong cung» (endTurn wrapper below) */
   if(r&&was&&!S.preg)snRow("lost",r);else if(r)snRow("show",r)}catch(e){}return r};
  const et0=endTurn;endTurn=function(){lead="";try{if(S&&!S.dead&&!Q.length&&!S.mg)S.snRows={w:-1,r:[]}}catch(e){}const r=et0.apply(this,arguments);try{if(S&&S.snRows&&S.snRows.w===-1)S.snRows.w=wk();if(lead){const m=Q.find(x=>x&&x.kind==="news"&&/^Tin trong cung/.test(x.t||"")&&typeof x.h==="string");
    if(m){const i=m.h.indexOf("</p>");m.h=i>=0?m.h.slice(0,i+4)+`<p>${lead}</p>`+m.h.slice(i+4):`<p>${lead}</p>`+m.h}else Q.unshift({t:"Tin trong cung buổi này",kind:"news",h:`<p class="past">${when()}</p><p>${lead}</p>`});log(lead)}}catch(e){console.error(e)}lead="";return r}}

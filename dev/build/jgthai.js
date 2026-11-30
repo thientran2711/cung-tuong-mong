@@ -127,7 +127,7 @@ if(typeof agReg==="function"&&typeof p3O==="function"&&typeof p3Run==="function"
 /* ---------- the pregnancy card: the chip «Mang thai» / Ân sủng cell (1 tap) → thái y lines + the Giữ thai set + bắt mạch (tap 2) ---------- */
 function deckIx(n){try{return deck.findIndex(a=>a&&a.n===n&&!a.done)}catch(e){return -1}}
 function cTxt(c){const L={bac:"Bạc",suc:"Sức",hh:"Hoàng hậu quý ngươi",th:"Thái hậu quý ngươi",duc:"Đức",danh:"Danh",sung:"Sủng"};return Object.keys(c||{}).filter(k=>c[k]).map(k=>`${L[k]||k} ${c[k]>0?"+":""}${c[k]}`).join(", ")}
-function gtCard(){const L=[];L.push(`<p><b>${pregTxt(S,false)}</b>.</p>`);
+function gtCard(){const L=[];L.push(`<p><b>${pregTxt(S)}</b>.</p>`);/* E2-PREG-TAPS: the hidden chip opens this card too — «Giấu thai N/T tuần» while hidden (PREG-DUE wording, the same as the chip) */
  try{if(typeof thyCardLines==="function")thyCardLines().forEach(x=>L.push(`<p class="past">${x}</p>`))}catch(e){}
  const g=gtOn(S);L.push(`<p class="past">${g?`Đang ${GTN[g].toLowerCase()}: còn ${gtLeft(S)} tuần.`:"Chưa canh giữ long thai: kẻ hại thai chỉ gặp sự cảnh giác thường ngày của ngươi."}${S.anthai?" Tháng này đã an thai.":""}</p>`);
  if(S.preg>=6&&typeof birthRisk==="function")L.push(`<p class="past">Hiểm sinh nở: ${chanceLvl(Math.round(birthRisk(S)))}.</p>`);

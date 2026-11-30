@@ -358,7 +358,7 @@ let KMSNAP=null,KMS=null;lifeStore("KMSNAP",()=>{KMSNAP=null;KMS=null});
    drawn render (kmDiff waits while the dawn covers the screen, so the bloom came after the book and the news); kfirst = ahead of the dawn and
    the month rewards. kmDiff still blooms a birth made by any other code path (the snapshot is moved on here, so never twice). */
 function kmBirthBloom(){const k=S.kids[S.kids.length-1];kitBloom({first:1,title:k&&k.sex==="m"?"Hạ sinh hoàng tử":"Hạ sinh công chúa",sub:k&&k.name?`${k.name} chào đời, mẹ tròn con vuông.`:"Mẹ tròn con vuông."})}
-function kmBirth(){try{if(!S||S.dead||!kmOnAny())return;if(KMS===S&&KMSNAP){if(((S.kids||[]).length)<=KMSNAP.kids)return;KMSNAP.kids=(S.kids||[]).length}kmBirthBloom()}catch(e){console.error(e)}}
+function kmBirth(quiet){try{if(!S||S.dead||!kmOnAny())return;if(KMS===S&&KMSNAP){if(((S.kids||[]).length)<=KMSNAP.kids)return;KMSNAP.kids=(S.kids||[]).length}if(!quiet)kmBirthBloom()}catch(e){console.error(e)}}/* quiet: the «Sáng nay» card shows the birth (K-SANG-NAY row) — only the snapshot moves */
 function kmOnAny(){return typeof S!=="undefined"&&!!S}
 window.kmBirth=kmBirth;
 function kmSnap(){return{srv:typeof isSrv==="function"&&isSrv(),rank:S.rank,out:!!S.out,preg:!!S.preg&&!S.pregUnk/* PREG-SEQ: the bloom comes with the thái y confirm, never at conception */,kids:(S.kids||[]).length,inv:(S.inv||[]).slice(),dead:!!S.dead}}
