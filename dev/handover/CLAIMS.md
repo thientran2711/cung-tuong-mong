@@ -924,7 +924,7 @@ D-BACK («Đòi lại chứng cứ» 3 tiers) | review/d-back | session_018GAZkC
 - (30/11 03:12Z) CLAIM Foreman B ROOT 4 child 1: B-RESGON-9 = result-gon r9 f9ce2a01 perf A/B (day-life longTasks 81/79 > 72) vs base + LIVE → SSK FOR RV-211 if not r9's change.
 - (30/11 03:55Z) CLAIM Foreman B ROOT 4 child 1: B-COOP-THING = decide review/coop-thin-g-land ec88b0e2 SUPERSEDED vs RE-LAND on LIVE + plan/build Part H (OD L1489) (ORDER MAIN 211 ~03:18Z).
 D-NOTICE-FIX (NOTICE-SEQ #1/#5/#6/#10) | review/d-notice-fix | session_01964izFF9sebwfHgkJss9jR | RUNNING | 30/11 03:51Z
-EV-SPEECH-2 (OD L2845/L2849) | review/ev-speech-r2 | session_01964izG2acbMrXuQdnrh77D | RUNNING | 30/11 03:51Z
+EV-SPEECH-2 (OD L2845/L2849) | review/ev-speech-r2 | session_01964izG2acbMrXuQdnrh77D | DONE RV READY 56afed28 (archived) | 30/11 03:51Z
 B-N7B-PARITY (law 1 role-parity open list family on LIVE; TASKS_OPEN N7b) | review/n7b-parity | session_01N1tNP3d7u4gLF2nSuN2w3V | RUNNING | 30/11 08:50Z
 F-QC (quickcheck/browser-leg runner, STANDING ORDER MAIN 213 05:18Z) | n/a (reports only) | session_01UV1Szj7LCCkvpgEoK1ejK3 | RUNNING | 30/11 05:27Z
 E-N2-NIGHT (TASKS_OPEN N2 nights: Đêm nay 1-tap, Chặn ngự giá/Tranh sủng revive, HT company + KSP info ≤2) | review/e-n2-night | session_018GAZkCDFEHkpYgoJH7hK8F (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:28Z
@@ -979,5 +979,5 @@ RV-E2-15 (reviewer review/e2-odds-word ac2b082c) | reports/e2-odds-word-rv-e2.md
 E2-EVID-DOOR-2 (fix RV-E2-11 FAIL, Foreman D area) | review/d-evid-door | session_01DgYSWkTNjtTbhjEr5Kydyv (opus, Foreman E2) | RUNNING | 30/11 10:20Z
 F-RV3 (reviewer BUOI-PERF step 2 review/buoi-perf-2 6525d653) | n/a | session_01UV1SzipfanSkVJaQ9Vwxp9 | RUNNING | 30/11 10:35Z
 B-KIT-PERF (kit hand: K-PERF-RECALC #3/#1/#4 iPad style-recalc kit CSS, Foreman F request 10:39Z) | review/kit-perf-recalc | session_01N1tNP6Lc4Zdw7uiUoMWFHe | RUNNING | 30/11 10:45Z
-RV-D-EVSPEECH (reviewer review/ev-speech-r2 56afed28, Foreman D) | review/ev-speech-r2-rvd | (opening, Foreman D root session_01964izEvxzmAV45g9pjeUpY) | RUNNING | 30/11 11:45Z
-EV-SPEECH-3 (EV-SPEECH-2 item b: iPad two-pane for long-story rd cards, kit hand jkdvch) | review/ev-speech-r3 | (opening, Foreman D root session_01964izEvxzmAV45g9pjeUpY) | RUNNING | 30/11 11:45Z
+RV-D-EVSPEECH (reviewer review/ev-speech-r2 56afed28, Foreman D) | review/ev-speech-r2-rvd | session_01964izDT89RP4fWh5QdKyPA (opus, Foreman D) | RUNNING | 30/11 11:45Z
+EV-SPEECH-3 (EV-SPEECH-2 item b: iPad two-pane for long-story rd cards, kit hand jkdvch) | review/ev-speech-r3 | session_01964izDxvnHF6QxBSZiPnc7 (opus, Foreman D) | RUNNING | 30/11 11:45Z
