@@ -12,6 +12,8 @@ const res=[];const ok=(c,m,x)=>{res.push([!!c,m]);console.log((c?'ok  ':'FAIL')+
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const REALL=require('./lib/coop-real.js');
 async function mk(b,name,vp){const ctx=await b.newContext({viewport:{width:vp[0],height:vp[1]},deviceScaleFactor:1,reducedMotion:'reduce'});await serve(ctx);await REALL.origin(ctx,name==='host'?'a':'b');
+  /* B r6: its clear() taps choices with __koptGo (the ONE choice reader, lib/kopts.js K-OPTS-READER) — never installed here → «__koptGo is not defined» crash at the first card (LIVE too) */
+  await require('./lib/kopts').install(ctx);
   await ctx.addInitScript(u=>{window.COOP_URL=u;window.__co=()=>{const c=window.COOP;if(!c)return{};return{code:c.code,seat:c.seat,world:typeof S!=='undefined'&&!!S&&!!(window.COOPW&&COOPW.on)}}},WURL);
   const p=await ctx.newPage();p.setDefaultTimeout(90000);await p.route(/\.(mp3|ogg|mp4|webm)(\?|$)/,r=>r.abort());const o={name,ctx,p,errs:[]};
   p.on('pageerror',e=>o.errs.push(e.message));return o}
@@ -67,6 +69,7 @@ async function runCase(o,A,Sx){const p=o.p;const r={seat:o.name,A,S:Sx,bad:[]};c
  await G.p.goto(BASE+'?room='+code);await G.p.waitForTimeout(3000);await tapText(G,/^(Vào phòng|Tiếp tục)/,4000);
  ok(await until(G,()=>window.COOP&&COOP.seat==='b'&&!COOP.frozen,null,60000),'guest joined seat b');
  {const t0=Date.now();while(Date.now()-t0<150000){await clear(Ho);await clear(G);const a=await Ho.p.evaluate(()=>__co().world&&rivals.some(v=>v.coop)),c=await G.p.evaluate(()=>__co().world&&rivals.some(v=>v.coop));if(a&&c)break;await sleep(500)}}
+ await REALL.lives(Ho,G,clear,ok);/* B r6 (coop-reg9-route, as every other co-op driver): no set-up on a life still being made (selection days / a ban hoa rebirth) — the realize() guard FAILed «reborn under the driver's set-up» */
  for(const o of [Ho,G])await o.p.evaluate(()=>{try{if(BAL.coopTm)BAL.coopTm.buoiMs=600000}catch(e){}if(S.srv)S.srv.risen=1;if(S.kc)S.kc.inPal=1;S.rank=3;S.sung=Math.max(S.sung||0,40);S.kpWarn=1;render()});
  if(!(await until(Ho,()=>!!COOPW.friend(),null,20000)&&await until(G,()=>!!COOPW.friend(),null,20000)))await week(Ho,G,'setup');
  await REALL.realize(Ho,G,()=>week(Ho,G,'setup'),ok);
