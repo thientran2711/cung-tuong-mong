@@ -91,7 +91,7 @@ function choose(L,strict){if(!L.length)return null;const F=L.filter(x=>fresh(kx(
  const M=mem();return L.slice().sort((a,b)=>(M.u[hk(kx(a[0]))]||0)-(M.u[hk(kx(b[0]))]||0))[0][0]}
 /* ---------- the stage ---------- */
 function stage(){return document.getElementById("stage")}
-function busy(){try{if(document.hidden)return"hidden";const md=document.getElementById("modal");if(md&&!md.hidden)return"modal";if(typeof Q!=="undefined"&&Q&&Q.length)return"queue";
+function busy(){try{if(document.hidden)return"hidden";const md=document.getElementById("modal");if(md&&!md.hidden)return"modal";if(window.kitUnderCover&&kitUnderCover(document.getElementById("stage")))return"modal";/* KIT §106 (review/veil-freeze): any veil over the stage (scene card, reward, mini-game, book …) = no chatter starts */if(typeof Q!=="undefined"&&Q&&Q.length)return"queue";
  const st=stage();if(!st||!st.offsetParent||!st.getClientRects().length)return"nostage";if(typeof tab!=="undefined"&&tab&&tab!=="act")return"tab";return""}catch(e){return"err"}}
 /* people REALLY on the stage, in view, with their figure picture */
 function present(){const st=stage();if(!st)return[];const ppl=typeof curPeople==="function"?curPeople():[];const sr=st.getBoundingClientRect();const L=[];

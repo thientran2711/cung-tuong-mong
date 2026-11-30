@@ -10,7 +10,7 @@
    Places: top-bar state chips (hud2 «fc-<id>» → K3_STATE), every person card (KIT_FACEFX pcard hook + j70 scar hook use KIT_FCOND.chip),
    the mirror reveal card (jtoil «Tình trạng» row), the HUD Sắc cell + its tap panel (HXNOW.sac). Numbers: BAL.fcond + each condition's own table. */
 (function(){if(typeof KIT_FACEFX!=="object"||!KIT_FACEFX)return;
-Object.assign(BAL,{fcond:{xinSuc:6,xinTr:2,trW:4/* weeks of the thái y treatment roads (same as «Mời thái y» s.tr) */}});/* «Sang Thái y viện xin thuốc» (the matching nặng road of «Mời thái y», law 2): Sức paid, tuần healed sooner */
+Object.assign(BAL,{fcond:{xinSuc:6,xinTr:2,trW:4/* weeks of the thái y treatment roads (same as «Mời thái y» s.tr) */,pzW:2/* tuần the thái y poison roads (Mua / Xin thuốc giải độc) take off the poison */}});/* «Sang Thái y viện xin thuốc» (the matching nặng road of «Mời thái y», law 2): Sức paid, tuần healed sooner */
 const FC={};window.KIT_FCOND=FC;
 const T=h=>String(h==null?"":h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 const nmOf=p=>{try{return p===S?"ngươi":fxName(p)||"người ấy"}catch(e){return"người ấy"}};
@@ -65,6 +65,26 @@ FC.open=function(p,id){try{if(!S||S.dead)return;p=KIT_FACEFX.person(p)||p;const 
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-kcond]");if(!b)return;e.stopPropagation();e.preventDefault();
  const r=b.dataset.kcp;const p=r==="me"?S:KIT_FACEFX.person(r);if(p)FC.open(p,b.dataset.kcond)},true);
 document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const b=e.target.closest&&e.target.closest("[data-kcond]");if(b){e.preventDefault();b.click()}},true);
+/* ---------- place 2 (KK87b, owner 29/11 18:24Z at Thái y viện, tab «Y dược»: «Tới gặp thái y mà không biết tìm mua thuốc chưa dị ứng ở đâu luôn»):
+   the physician's own cards carry the cure of every condition she has that a physician cures — the SAME option objects as the chip's cure card
+   (mkP(rashcard / pzcard / j70scar).o, law 4: one code path, one number): the physician roads of that card, named for what she buys / asks
+   («Mua thuốc trị mẩn · nặng» = the bạc road, «Xin thuốc trị mẩn · nặng» = its matching Sức road, law 2); her illness keeps «Xin chữa bệnh» (P3C.treat).
+   The pulse cards («Xin bắt mạch» · «Mời thái y bắt mạch» · «Sang Thái y viện xin bắt mạch») SAY what they do to a condition: a pulse names a hidden
+   poison (jthaiy req → pz.dx) but cures no rash / poison / wound — the card points to the cure card by name. */
+const DOCRX=/thái y|Thái y viện|Ngọc dung/;
+const DOCN={rash:["thuốc trị mẩn","khỏi mẩn sớm"],doc:["thuốc giải độc","độc mau tan"],scar:["thuốc trị vết thương","vết thương mau lành"]};
+FC.docOpts=function(){const A=[];try{if(!S||S.dead)return A;for(const c of FC.list(S)){const N=DOCN[c.id];if(!N||!c.card||c.card==="ill")continue;const d=typeof mkP==="function"?mkP(c.card,{}):null;if(!d||!d.o)continue;
+  for(const o of d.o){if(!o||!DOCRX.test(o.n||""))continue;const tier=((o.n.match(/· (nhẹ|vừa|nặng)/)||[])[1])||"";const pay=o.fx&&o.fx.bac<0;
+   const n=/Ngọc dung/.test(o.n)?`Mua thuốc Ngọc dung cao${tier?" · "+tier:""}`:`${pay?"Mua":"Xin"} ${N[0]}${tier?" · "+tier:""}`;
+   const a={n,c:Object.assign({},o.fx||{}),o:100,inner:1,dom:"Sức khỏe",fc:c.id,x:`${/Ngọc dung/.test(o.n)?"lành không sẹo":N[1]}: ${o.x||""}`,go:o.go};if(o.off){a.off=o.off;a.lock=true;a.t=o.off.why}if(o.lock){a.lock=true;a.t=o.t||a.t}A.push(a)}}}catch(e){console.error("fc docOpts",e)}const TR=a=>({"nhẹ":0,"vừa":1,"nặng":2})[(a.n.match(/· (nhẹ|vừa|nặng)$/)||[])[1]]||0;return A.sort((a,b)=>a.fc!==b.fc?0:(TR(a)-TR(b))||(/^Mua/.test(b.n)-/^Mua/.test(a.n)))};/* per condition: nhẹ · vừa · nặng (law 2), in a tier Mua (bạc) first, then its matching Xin (Sức) road */
+FC.pulseNote=function(){try{if(!S)return"";const L=FC.list(S).filter(c=>DOCN[c.id]);const P=[];
+ if(S.pz&&S.pz.until>wk()&&!S.pz.dx)P.push("nhận ra ngươi trúng độc");
+ const no=L.map(c=>c.id==="rash"?"mẩn":c.id==="doc"?"độc":"vết thương");if(no.length)P.push(`không chữa ${[...new Set(no)].join(", ")}: xem thẻ «${L.map(c=>"Mua/Xin "+DOCN[c.id][0]).join("», «")}»`);
+ return P.join(" · ")}catch(e){return""}};
+const PULSE=/^(Xin bắt mạch|Mời thái y bắt mạch|Sang Thái y viện xin bắt mạch)$/;
+const pulseX=a=>{if(!a||!PULSE.test(a.n||"")||a.__fcp)return a;const t=FC.pulseNote();return t?Object.assign({},a,{x:`${a.x||""} · kèm: ${t}`,__fcp:1}):a};
+if(typeof talkOpts==="function"){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);try{if(p&&p.kind==="ty"&&Array.isArray(A)&&S&&!S.out){const D=FC.docOpts();const r=A.map(pulseX);r.unshift(...D);return r}}catch(e){console.error("fc talk",e)}return A};window.talkOpts=talkOpts}
+if(typeof illCards==="function"){const i0=illCards;illCards=function(){const A=i0.apply(this,arguments);try{return Array.isArray(A)?A.map(pulseX):A}catch(e){return A}};window.illCards=illCards}
 /* ---------- place 1: top-bar state chips (hud2 «fc-<id>», shown by k3Stage through K3_STATE; tap → k3Explain → this button) ---------- */
 const IDS=["rash","doc","tat","phat","scar","lkface","lkhair","lkcloth","ill"];
 try{for(const id of IDS)if(!K3_STATE.includes("fc-"+id))K3_STATE.push("fc-"+id)}catch(e){}

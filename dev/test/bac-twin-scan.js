@@ -11,7 +11,7 @@
      the built twin's Sức at her rank = its own Sức + that price, and carries the tier of its way.
    MUTANTS (must FAIL): MUT=twinoff → BAL.twin.on=false; MUT=flatcap → BAL.altK.sucMax=[20] (the old flat cap).
    usage: node dev/test/bac-twin-scan.js   (from the worktree root, after dev/site/build_site.sh) */
-const {chromium}=require('playwright');const D=require('./lib/device');const path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const D=require('./lib/device');const path=require('path');
 const ROOT=path.resolve(__dirname,'../..');const MUT=process.env.MUT||'';
 let fail=0;const ok=(c,m,x)=>{if(!c)fail++;if(!c||process.env.V)console.log((c?'ok   ':'FAIL ')+m+(x!==undefined&&!c?' '+JSON.stringify(x).slice(0,500):''));return c};
 (async()=>{const srv=await D.serveRoot(ROOT);const b=await chromium.launch();const ctx=await D.newDeviceContext(b,'fold',{deviceScaleFactor:1,reducedMotion:'reduce'});

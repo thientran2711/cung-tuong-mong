@@ -96,16 +96,18 @@ function xLine(road){const tr=trusted(S);const self=road==="self";
  return `thành: rõ Sức · rõ bệnh và có thai hay chưa · thấy mưu hại ngầm (nếu có): ${chanceW(findO(self))} · kèm: ${self?"người trong cung thấy ngươi ở Thái y viện, thái y khó nói sai":"kín đáo, thái y đến tận cung"}${tr?"":", thái y chưa phải người của ngươi nên lời có khi không thật"}`}
 function req(road,paid){const self=road==="self";if(!paid){if(why(road))return"";if(self){spend(T().khSelf);apply({suc:-T().sucSelf})}else{spend(T().khPay);apply({bac:-cost()})}}
  const z=thy();z.req=(z.req||0)+1;const tr=trusted(S),by=bribedBy(S);const lie=!!by&&roll(self?T().lieSelf:T().lie);
- const [vd,cls]=verdict(lie);const P=[];const F={};const who=S.doctor?"Thái y tâm phúc của ngươi":docName();
+ let [vd,cls]=verdict(lie);const pzHit=!lie&&!!S.pz&&S.pz.until>wk();if(pzHit&&cls!=="r"){vd="Trúng độc";cls="r"}/* KK87b: a poison she carries is what the pulse reads first */const P=[];const F={};const who=S.doctor?"Thái y tâm phúc của ngươi":docName();
  P.push(`<p class="past">${when()}</p><p>${self?`Ngươi sang Thái y viện, ${who} đích thân bắt mạch.`:`${who} đến tận cung bắt mạch cho ngươi.`}</p>`);
  const i=illOf(S);P.push(`<p>Lời thái y: <b class="${cls}">${vd}</b> · Sức ${S.suc||0} · ${sucWord(S.suc||0)}${i&&!lie?` · ${illName(S)}`:""}.</p>`);if(i){F.ill=1;if(!lie)i.known=true}
+ /* KK87b: the pulse names a poison she carries (the face chip «Môi tím tái» becomes «Trúng độc»); the cure stays the cure card's (Mua / Xin thang giải độc) */
+ if(pzHit){const nw=!S.pz.dx;S.pz.dx=1;P.push(`<p class="r">${nw?"Thái y nhận ra ngươi trúng độc: môi tím là vì độc":"Độc trong người chưa tan"}; bắt mạch không giải được độc, nên mua hay xin thuốc giải độc.</p>`)}
  /* hidden harm */
  const o=findO(self);const tl=tainted(S),pl=plotsOnHer();const own=by&&pl.some(p=>p.r==="ty"&&p.a===by.id);let found=0;
  if(!lie){for(const e of tl)if(roll(o)){e.seen=1;found++;P.push(`<p class="r">Trong mạch có ${TW[e.t]}: hẳn có món đồ quanh ngươi bị ${TAINT[e.t].n} (${TWHERE[e.t]}). Nên đem đồ đi nghiệm độc.</p>`)}
   for(const p of pl){if(p.r==="ty"&&!S.doctor)continue;/* the plotting physician does not tell on himself */if(!roll(o))continue;found++;const a=RV(p.a);p.kn=1;try{p.kt.push(tellOf70(p,p.pg))}catch(e){}p.pend="seen";
    P.push(`<p class="r">Thái y nhận ra ${PW[p.r]||"dấu thuốc lạ"}: có kẻ đang ngầm hại ngươi.</p>`);if(a)try{noteAdd(a.id,`Thái y bắt mạch thấy ${PW[p.r]||"dấu thuốc lạ"}, có lẽ nàng ta đứng sau`,1)}catch(e){}}}
- if(!found&&!lie&&!(tl.length||pl.length))P.push(`<p class="past">Không thấy dấu độc, dấu thuốc lạ nào.</p>`);
- else if(!found)P.push(`<p class="past">Thái y không nói gì thêm.</p>`);
+ if(!found&&!lie&&!pzHit&&!(tl.length||pl.length))P.push(`<p class="past">Không thấy dấu độc, dấu thuốc lạ nào.</p>`);
+ else if(!found&&!pzHit)P.push(`<p class="past">Thái y không nói gì thêm.</p>`);
  if(own&&!S.doctor)rec("own",1);
  /* pregnancy */
  const w=wksPreg();
