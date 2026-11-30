@@ -158,7 +158,7 @@ function accHostK(k){if(k==="kn")return rivals.find(v=>v.queen&&v.alive&&!v.out)
 (function(){const h0=homePeople;homePeople=function(){if(isSrv())return srvVisitOf("home").people;return h0.apply(this,arguments)}})();
 (function(){const f0=pFaceOf;pFaceOf=function(p){if(p&&p.kind==="srv"){if(p.sk==="emp")return pEmp();if(p.sk==="ty")return f0({kind:"ty"});
  if(p.sk==="sv"){const s=servById(p.sid);return s?pServ(s):{src:"",ini:p.ini,col:p.col}}if(p.ref&&p.ref.id!=null){const v=RV(p.ref.id);if(v)return pv(v)}return{src:"",ini:p.ini,col:p.col}}return f0(p)}})();
-function srvGoTo(k){if(!S||S.dead||Q.length)return false;popIdx=null;popMsg="";const m=srvM();if(m&&k===palaceOf(m))k="home";
+function srvGoTo(k,qOk){if(!S||S.dead||(Q.length&&!qOk))return false;/* qOk (E2-SIMPLIFY-B): the walk IS the card she just tapped (Việc chủ sai / Theo hầu chủ); a notice the same tap queued (a goal done) must not stop it */popIdx=null;popMsg="";const m=srvM();if(m&&k===palaceOf(m))k="home";
  if(S.srv.lau>0||k==="tgk"){S.place="tgk";S.visit=srvVisitOf("tgk");if(k!=="tgk")srvToast("Đang chịu phạt ở Tân Giả khố");render();return k==="tgk"}
  if(k==="home"){if(S.place!=="home"&&m&&!window.__walkFree){const th=travel(S.place,palaceOf(m));if(!walkOk(th)&&!(typeof dayFit==="function"&&dayFit(th))){if(!S.visit||S.visit.k!==S.place)S.visit=srvVisitOf(S.place);srvToast((typeof dayWhy==="function"&&dayWhy(th))||walkWhy(th));render();return false}spend(th)}S.place="home";S.visit=srvVisitOf("home");render();return true}
  const h=window.placeEnterHook(S,k);if(h&&!h.ok){if(!S.visit||S.visit.k!==S.place)S.visit=srvVisitOf(S.place);srvToast(`${placeOf(k).n}: ${h.why}`);render();return false}
@@ -179,7 +179,7 @@ function srvTalk(p){const m=srvM();const A=[];if(!m)return A;
   if(misHome){T("Đấm lưng, hầu chuyện",od(SRVA.massage.o(S,m)),SRVA.massage.w,SRVA.massage.l,`công lao +${SRVA.massage.mp}`,ok=>{srvMerit(SRVA.massage.mp);return ok?`${m.name} dịu nét mặt.`:`${m.name} gắt: “Lui ra!”`});
   T("Xin chủ ban thưởng",od(SRVA.askRew.o(S,m)),srvWa("askRew",S,m),SRVA.askRew.l,"",null,{lock:S.tin<SRVA.askRew.tin,t:`Cần Chủ tin ${SRVA.askRew.tin}`});
   const iv=(S.srv.intel||[]).map(RV).filter(v=>v&&v.alive&&v!==m)[0];
-  T("Bẩm tin dò được",100,SRVA.tellMis.w,{},iv?`chủ nắm ${balAb(BAL.eff.j42.evSrvTalk)} chứng cứ của ${iv.name}`:"",()=>{if(iv){/*evok: servant-mode intel; capped, preview only*/evA(m,iv,BAL.eff.j42.evSrvTalk);S.srv.intel.splice(S.srv.intel.indexOf(iv.id),1)}},{lock:!iv,t:"Chưa dò được tin gì"});
+  /* E2-SIMPLIFY-B: news is bẩm at once (srvTellNow); this button shows only for a save that still holds old news */if(iv)T("Bẩm tin dò được",100,SRVA.tellMis.w,{},iv?`chủ nắm ${balAb(SRVA.tellMis.ev)} chứng cứ của ${iv.name}`:"",()=>{if(iv){/*evok: servant-mode intel; capped, preview only*/evA(m,iv,SRVA.tellMis.ev);S.srv.intel.splice(S.srv.intel.indexOf(iv.id),1)}},{lock:!iv,t:"Chưa dò được tin gì"});
   T("Xin chủ tiến cử lên Nội vụ phủ",od(SRVA.askRec.o(S,m)),{},SRVA.askRec.l,`công lao +${SRVA.askRec.mpOk}`,ok=>{if(ok)srvMerit(SRVA.askRec.mpOk)},{lock:S.tin<SRVA.askRec.tin||S.srv.rk>=srvMax(),t:S.srv.rk>=srvMax()?"Đã ở bậc cao nhất cung này cho phép":`Cần Chủ tin ${SRVA.askRec.tin}`})}
   /* AG-ALL-2 G6: what a servant of hers may do (jpromsv spAsk, the same three answers an NPC master picks from / the player consort's card) */
   {const og=typeof spOutgrown==="function"&&spOutgrown(m,S);const v=og?spUpTo(m,S):typeof spGoTo==="function"?spGoTo(m,{role:"maid",rk:S.srv.rk}):null;const cd=(S.srv.lvCd||0)>S.turn;
@@ -194,14 +194,25 @@ function srvTalk(p){const m=srvM();const A=[];if(!m)return A;
  if(p.sk==="sv"){const s=servById(p.sid);if(s){T("Trò chuyện",od(SRVA.chat.o(S)),{},{},`người ấy quý ngươi +${SRVA.chat.af}`,ok=>{srvAf(s,ok?SRVA.chat.af:SRVA.chat.afL);if(roll(SRVA.chat.know))S.srv.know[s.sid]=1;const sv=(typeof svtPeer==="function"?svtPeer(S,s,"chat",ok,S.place):"")/* servant-trust fix r1 */;return (ok?`${s.name} cười nói vui vẻ.`:`${s.name} lạnh nhạt.`)+(sv?" "+sv:"")});
    T("Biếu quà nhỏ",100,{},{},`người ấy quý ngươi +${SRVA.gift.af}`,()=>{srvAf(s,SRVA.gift.af);return (typeof svtPeer==="function"?svtPeer(S,s,"gift",true,S.place):"")||undefined},{c:SRVA.gift.c})}}
  if(p.sk==="ty"){T("Xin thuốc bổ",100,SRVA.tonic.w,{},"",null,{c:SRVA.tonic.c});T("Học lỏm nghề thuốc",od(SRVA.learn.o(S)),SRVA.learn.w,{},"",ok=>{if(ok&&roll(SRVA.learn.art))S.arts.y=Math.min(5,(S.arts.y||0)+1)})}
- if(p.sk==="task"){const sn=S.srv.sent;if(sn)T(`Làm xong: ${sn.n}`,100,{tin:3},{},`công lao ${balSg(BAL.eff.j42.srvErrandDone_2)}`,()=>srvErrandDone())}
+ if(p.sk==="task"){const sn=S.srv.sent;if(sn)T(`Làm xong: ${sn.n}`,100,{tin:BAL.errand.tin},{},`công lao ${balSg(BAL.eff.j42.srvErrandDone_2)}`,()=>srvErrandDone())}
  return A}
 (function(){const t0=talkOpts;talkOpts=function(p){if(p&&p.kind==="srv")return isSrv()?srvTalk(p):[];return t0.apply(this,arguments)}})();
 function srvErrandDone(){const sn=S.srv.sent;if(!sn||sn.done)return"";sn.done=1;srvMerit(BAL.eff.j42.srvErrandDone_2);const W=S.where||{};let r="Xong việc chủ sai.";
  if((sn.k==="thu"||sn.k==="vuon")&&W.emp===sn.k&&roll(od(BAL.odb.j42.odSrvErrandDone+S.sac/3))){srvNotice("errand",6);r+=" Hoàng thượng ngẩng lên nhìn ngươi."}
  if(sn.k==="tn"){apply({danh:1});r+=" Ma ma Đức Thọ cung khen ngươi lễ phép."}
  if(sn.v){const v=RV(sn.v),m=srvM();if(v&&m)relAdd(m,v,BAL.eff.j42.srvErrandDone)}
+ /* E2-SIMPLIFY-B: the errand is done → its «Việc chủ sai» chip leaves the stage now (the visit was built on arrival, before it was done) */try{if(S.visit&&Array.isArray(S.visit.people))S.visit.people=S.visit.people.filter(p=>!(p&&p.sk==="task"))}catch(e){}
  return r}
+/* E2-SIMPLIFY-B (law 2 no chains; owner «dò la, sau đó đem chứng cứ về»): news she hears is BẨM to her master in the same tap — the master holds
+   SRVA.tellMis.ev chứng cứ of that consort, Chủ tin + (SRVA.tellMis.w). Was: hold it (S.srv.intel) › walk to the master › «Bẩm tin dò được». NPC servants the same (jagknow / jagstaff). */
+function srvTellNow(vid){const m=srvM();const v=vid!=null?RV(vid):null;if(!m||!v||!v.alive||v===m)return"";/*evok: servant-mode intel; capped*/const d=evA(m,v,SRVA.tellMis.ev);const w=srvWa("tellMis",S,m);apply(w);
+ /* law 3 / 6a: the line says what REALLY changed: a piece only when the deed cap let one in (evA returns it) */
+ return ` Ngươi bẩm ngay với ${m.name}: ${d>0?`chủ nắm ${balAb(d)} chứng cứ của ${v.name}`:`chủ đã rõ chuyện ${v.name}, chưa thành chứng cứ mới`} · ${fmt(w)}.`}
+function srvBesideNow(m){if(!m)return"";const ok=roll(od(SRVA.beside.o(S,m)));apply(ok?SRVA.beside.w:SRVA.beside.l);
+ return `Hầu bên cạnh ${m.name}: ${ok?'<span class="g">thành</span>':'<span class="r">hỏng</span>'}. ${fmt(ok?SRVA.beside.w:SRVA.beside.l)}.`}
+/* E2-SIMPLIFY-B: the errand done in the same tap as the walk (the old chip «Làm xong» stays only for a save that holds an errand still open) */
+function srvErrandNow(){const sn=S.srv.sent;if(!sn||sn.done)return"";apply({tin:BAL.errand.tin});const r=srvErrandDone();
+ return `Việc chủ sai: ${sn.n.replace(/^./,c=>c.toLowerCase())}: <span class="g">xong</span>. Chủ tin +${BAL.errand.tin} · công lao ${balSg(BAL.eff.j42.srvErrandDone_2)}.${r.replace(/^Xong việc chủ sai\./,"")}`}
 function srvNotice(src,gain){if(!S||(S.age||0)<BAL.ageMin)return;const g=gain||(6+Math.round(S.sac/12));S.nt=cl(S.nt+amTeaG(S,g),0,100);const m=srvM();try{empMet(S,src,1)}catch(e){}/* AG3: his memory of her deed (jagmaid) */
  {const d=m?amJealD(m):0;if(d){apply({tin:-d});log(`<span class="r">${m.name} thấy Hoàng thượng nhìn ngươi, sa sầm nét mặt.</span> Chủ tin -${d}.`)}}
  /* AG3: with the loop on he calls her through his night pool (jagmaid), no 45 gate / "hỏi tên" dice */
@@ -224,7 +235,7 @@ function srvCards(){const m=srvM();const X=[];if(!m)return X;const B=bid();const
   X.forEach(a=>a.dom="");return X}
  X.push({n:S.srv.rk>=BAL.srvRk.dai?"Đốc thúc cung nữ quét dọn":"Quét sân, lau điện",t:S.srv.rk>=BAL.srvRk.dai?"Đi một vòng hậu điện, sai bảo cung nữ dưới.":"Quét lá ngoài sân, lau bàn ghế trong điện.",k:SRVA.sweep.k,c:srvCa("sweep",S),o:100,w:SRVA.sweep.w,x:`công lao +${SRVA.sweep.mp}`,rep:1,go:()=>srvMerit(SRVA.sweep.mp)});
  X.push({n:"Dâng trà, hầu điểm tâm",t:home?`Pha trà dâng ${m.name}.`:`${m.name} đi vắng: chờ chủ về`,k:SRVA.tea.k,c:SRVA.tea.c,o:od(SRVA.tea.o(S,m)),w:SRVA.tea.w,l:SRVA.tea.l,x:`công lao +${SRVA.tea.mp}`,rep:1,lock:!home,go:()=>srvMerit(SRVA.tea.mp)});
- const mw=srvWhere(m);if(mw!==palaceOf(m)&&S.place!==mw&&!srvOnce("follow","b"))X.push({n:"Theo hầu chủ",t:`${m.name} đang ở ${placeOf(mw).n}. Ngươi theo hầu.`,k:SRVA.follow.k,c:{},o:100,fix:1,w:SRVA.follow.w,x:"đến nơi chủ đang ở",once:"follow",onceS:"b",go:()=>srvGoTo(mw)});
+ const mw=srvWhere(m);if(mw!==palaceOf(m)&&S.place!==mw&&!srvOnce("follow","b"))X.push({n:"Theo hầu chủ",t:`${m.name} đang ở ${placeOf(mw).n}. Ngươi theo hầu.`,k:SRVA.follow.k,c:{},o:100,fix:1,w:SRVA.follow.w,x:`đến nơi chủ đang ở và hầu bên cạnh (${word(od(SRVA.beside.o(S,m)))}): ${fmt(SRVA.beside.w)} · hỏng: ${fmt(SRVA.beside.l)}`,once:"follow",onceS:"b",go:()=>{if(srvGoTo(mw,1))log(srvBesideNow(m))}});/* E2-SIMPLIFY-B (law 2 no chains): walk + «Hầu bên cạnh chủ» in ONE tap, as the NPC maid's beside act (jagstaff at: her place); the pop-up button stays for when she is already there */
  if(!srvOnce("nvp","b"))X.push({n:"Lĩnh đồ ở Nội vụ phủ",t:"Lĩnh than, vải vóc theo phần của cung."/* ITEM-CULL: no candles */,k:SRVA.nvp.k,c:SRVA.nvp.c,o:100,w:SRVA.nvp.w,x:`công lao +${SRVA.nvp.mp} · có thể gặp người`,once:"nvp",onceS:"b",go:()=>{srvMerit(SRVA.nvp.mp);srvMeet()}});
  X.push({n:"Học lễ nghi với cô cô",t:"Đứng nghe cô cô dạy cách đi đứng, dâng trà, quỳ lạy.",k:SRVA.rite.k,c:SRVA.rite.c,o:100,w:SRVA.rite.w,x:`công lao +${SRVA.rite.mp}`,rep:1,go:()=>srvMerit(SRVA.rite.mp)});
  X.push({n:"Luyện thêu thùa, chữ nghĩa",t:"Lén học chữ, thêu hoa dưới đèn dầu.",k:SRVA.study.k,c:SRVA.study.c,o:od(SRVA.study.o(S)),w:SRVA.study.w,l:{},rep:1});
@@ -238,7 +249,9 @@ function srvCards(){const m=srvM();const X=[];if(!m)return X;const B=bid();const
   x:"bán đi được bạc",lx:`${m.name} bắt được, tùy chủ xử (phạt: Chủ tin -${P.punLoyal}; hoặc tha, trả về Nội vụ phủ, làm ngơ)`/* d-maid-road rv (law 11): fail text in the BẠI row (kit lx) */,once:"pil",go:()=>log(eitPilTake(true)),fail:()=>{const r=eitPilTake(false);if(r)log(r)}})}
  if(S.srv.rk>=SRVA.books.rk&&!srvOnce("so"))X.push({n:"Quản sổ sách trong cung",t:"Giữ sổ đồ dùng, sắp việc cho cung nữ dưới.",k:SRVA.books.k,c:SRVA.books.c,o:od(SRVA.books.o(S)),w:SRVA.books.w,l:SRVA.books.l,x:`công lao +${SRVA.books.mp}`,once:"so",go:()=>srvMerit(SRVA.books.mp)});
  if(!S.srv.err||S.srv.err.b!==B)S.srv.err=roll(SRVA.errand.offer)?Object.assign({b:B},srvErrPick()):{b:B,none:1};
- const er=S.srv.err;if(!er.none&&!er.acc)X.push({n:"Việc chủ sai",t:er.n+".",k:1,c:{},o:100,fix:1,w:{},x:"được vào nơi ấy buổi này · đến nơi chạm “Việc chủ sai”",go:()=>{er.acc=1;S.srv.sent={k:er.k,n:er.n,until:B,done:0,v:er.v||null};srvGoTo(er.k)}});
+ /* E2-SIMPLIFY-B (law 2 «NO MULTI-STEP CHAINS», owner 30/11 ~06:22Z): ONE tap = walk there + do it + the whole result (was: accept › walk › tap the «Việc chủ sai» chip › «Làm xong»);
+    the result pool is srvErrandDone (Hoàng thượng looks up · ma ma praises · the two masters closer); she stays at the place (the people there are on the stage) */
+ const er=S.srv.err;if(!er.none&&!er.acc)X.push({n:"Việc chủ sai",t:er.n+".",k:1,c:{},o:100,fix:1,w:{},x:`đi ngay và làm xong · Chủ tin +${BAL.errand.tin} · công lao ${balSg(BAL.eff.j42.srvErrandDone_2)} · có khi: Hoàng thượng để ý, ma ma khen, hai chủ thân hơn`,go:()=>{er.acc=1;S.srv.sent={k:er.k,n:er.n,until:B,done:0,v:er.v||null};/* the place lets her in on her master's errand (placeEnterHook reads er.acc / sent) */if(!srvGoTo(er.k,1)){er.acc=0;S.srv.sent=null;return}log(srvErrandNow())}});
  if(S.tonight&&S.tonight!=="me"&&S.tonight.id===m.id&&!srvOnce("tea")){
   X.push({n:"Hầu trà khi ngự giá",t:`Tối nay Hoàng thượng ngự giá đến cung ${m.name}. Ngươi bưng khay trà vào điện.`,b:B4L,k:1,c:{},o:od(amTeaO(S,1)),w:{},l:{tin:-BAL.ag.maid.tea.fail},x:`Hoàng thượng để ý +${amTeaG(S)} · kèm: chủ ghen, Chủ tin -${amJealN(m)}: ${chanceW(amJealP(m))}`,once:"tea",go:()=>srvNotice("tea",BAL.ag.maid.tea.g)});
   X.push({n:"Lui sau bình phong",t:"Để chủ nhân một mình hầu ngài.",b:B4L,k:1,c:{},o:100,fix:1,w:{tin:2},once:"tea"})}
@@ -350,7 +363,7 @@ function srvFramedEvent(w){const m=srvM();const L=srvColleagues().filter(s=>(S.s
 function srvFriendTip(w){const f=srvFriendList();if(!f.length)return;const s=w&&f.includes(w)?w:npwPick(f,x=>S.srv.af[x.sid]||0);if(!s)return;const m=srvM();const L=liveRivals(true).filter(x=>x!==m);
  const v=ownerOf(s);const tk=npwPick(["intel","gift"],k=>k==="intel"?(v&&L.includes(v)?BAL.ag.why.srv.tipIntel+Math.max(0,hostility(m,v)):0):BAL.ag.why.srv.tipGift);/* npc-purpose G2a: a friend can only tell what goes on in the palace she serves */
  const sv=typeof svTouch==="function"?svTouch(S,s,"friend",undefined,s):""/* the friend came to her (mv = s) *//* servant-trust fix r1: a friend of another house who comes to her — her own master may come to know */;
- if(tk==="intel"){S.srv.intel.push(v.id);log(`${s.name} (thân với ngươi, hầu bên cung ${v.name}) kể nhỏ với ngươi chuyện trong cung ${v.name}. Ngươi có tin để bẩm chủ.${sv?" "+sv:""}`)}else{apply({bac:2});const gb=typeof goodsGive==="function"?goodsGive(S,"banhtrai",{from:"story",who:s.name}):"";log(`${s.name} chia cho ngươi ít bánh trái và 2 lạng bạc.${gb?` ${gb} vào rương.`:""}${sv?" "+sv:""}`)}}
+ if(tk==="intel"){const bt=srvTellNow(v.id);log(`${s.name} (thân với ngươi, hầu bên cung ${v.name}) kể nhỏ với ngươi chuyện trong cung ${v.name}.${bt}${sv?" "+sv:""}`)}else{apply({bac:2});const gb=typeof goodsGive==="function"?goodsGive(S,"banhtrai",{from:"story",who:s.name}):"";log(`${s.name} chia cho ngươi ít bánh trái và 2 lạng bạc.${gb?` ${gb} vào rương.`:""}${sv?" "+sv:""}`)}}
 
 /* ---------- saveable choices ---------- */
 PEND.cnvScold=()=>{const m=srvM();if(!isSrv()||!m)return null;
@@ -536,7 +549,7 @@ function srvCourtRow(){const m=srvM();if(!m)return null;const t=S.tin|0;return{k
 function srvStaffAct(k,s){if(!can(1))return null;const m=srvM();
  if(k==="chat"){const o=od(SRVA.chat.o(S));/* odds read before the spend (shown-odds r2) */spend(1);const ok=roll(o);srvAf(s,ok?SRVA.chat.af:SRVA.chat.afL);if(roll(SRVA.chat.know))S.srv.know[s.sid]=1;const sv=(typeof svtPeer==="function"?svtPeer(S,s,"chat",ok):"")/* servant-trust fix r1: a colleague of another house (greeting + her master may come to know) */;log(`Trò chuyện với ${s.name}: ${ok?"thân hơn":"bị lạnh nhạt"}.${sv?" "+sv:""}`);return ok}
  if(k==="gift"){if(S.bac<-SRVA.gift.c.bac)return null;spend(BAL.btn.cnv.k);apply(SRVA.gift.c);srvAf(s,SRVA.gift.af);const sv=(typeof svtPeer==="function"?svtPeer(S,s,"gift",true):"");log(`Biếu ${s.name} chút quà.${sv?" "+sv:""}`);return true}
- if(k==="ask"){if((S.srv.af[s.sid]||0)<SRVA.ask.af)return null;spend(BAL.btn.cnv.k);const L=liveRivals(true).filter(x=>x!==m);const sv=(typeof svtPeer==="function"?svtPeer(S,s,"ask",true):"");if(L.length){const v=pick(L);S.srv.intel.push(v.id);log(`${s.name} kể cho ngươi chuyện trong cung ${v.name}: có tin để bẩm chủ.${sv?" "+sv:""}`)}else log(`${s.name} không biết gì mới.${sv?" "+sv:""}`);return true}
+ if(k==="ask"){if((S.srv.af[s.sid]||0)<SRVA.ask.af)return null;spend(BAL.btn.cnv.k);const L=liveRivals(true).filter(x=>x!==m);const sv=(typeof svtPeer==="function"?svtPeer(S,s,"ask",true):"");if(L.length){const v=pick(L);const bt=srvTellNow(v.id);log(`${s.name} kể cho ngươi chuyện trong cung ${v.name}.${bt}${sv?" "+sv:""}`)}else log(`${s.name} không biết gì mới.${sv?" "+sv:""}`);return true}
  if(k==="frame"){if(ownerOf(s)!==m||S.srv.lau>0)return null;const o=od(SRVA.frame.o(S));/* odds read before the spend (shown-odds r2) */spend(1);const ok=roll(o);
   /* AG-ALL-2 G10: the framed colleague answers with the maid's own "Bị vu oan" options (cnvFrameOpts), chosen by her needs (jagstf2 stf2Framed) */
   const R=ok&&typeof stf2Framed==="function"?stf2Framed(s,S,m):null;if(R&&!R.stands){srvAf(s,SRVA.frame.af);log(`Ngươi tố ${s.name} lười nhác. ${R.r}`);return R.id==="pay"}
