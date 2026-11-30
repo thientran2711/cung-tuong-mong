@@ -36,7 +36,7 @@ Branch **review/d-chain** = review/d-evid-door a0eed564 + 2 commits (b21b5e8f co
 - kit-std-scan (REPORT_ONLY, Fold + iPad): X06 12 · X08 4 = **identical on the base build** (LIVE baseline X06 4: the base branch's growth, not this one).
 - quickcheck.js: open 2747 ms ✓ · **old save (LIVE 5b9b9830) loads and plays ✓** · perf not finished (my 400 s cap; pictures blocked). quickcheck.sh itself stops at «build failed»: assets.py cannot reach the CDN host from this box (403, same as LD-1) — the build itself is made.
 - File deletions: 0 vs the base branch; vs main 1 (dev/test/kit-wear-row.js) inherited from review/d-evid-door.
-- role-parity: see §6 (run in progress at write time).
+- role-parity: 25 cells, all pre-existing, 0 new (§6).
 
 ## 5. Overlaps / stack
 - Stacked on review/d-evid-door a0eed564 — E2-EVID-DOOR-3 is still pushing there (RV-E2-18 fixes, incl. item 2 «Bày mưu hại nàng trước» on j70thr). My j70 changes are in doAct / step70 / start70-pick, not thrOpts70 → a restack should be clean; land after d-evid-door.
@@ -45,7 +45,8 @@ Branch **review/d-chain** = review/d-evid-door a0eed564 + 2 commits (b21b5e8f co
 - e2-n1-rival / hc-ring-r4: no code of theirs touched.
 
 ## 6. role-parity
-(filled below by the run)
+`node dev/test/role-parity.test.js dev/index.html` on 734b2c22: law-1 families no new GAP row ✓; «no NEW gap» lists **25 cells** = up:staffUp · maid:gift · maid:accuse · hh:N-ONLY judge · t1–t7/up hh:reward · t1–t7/hh/up label «Răn dạy» · t1–t4 label «Trả về Nội vụ phủ». These are exactly the 25 pre-existing cells E2-N1-RIVAL recorded on its base (e2-n1-rival.md §4: «25 gap cells = base … maid accuse/gift, staffUp, Răn dạy / Trả về Nội vụ phủ labels, hh:reward»); none is an act this branch touches (Làm lành / Biếu quà / Nhờ bề trên / j70 plots). A full base re-run (~25 min on this box) was not repeated. **0 new gap from this branch.**
+(also: dev/test/d-chain.js re-run after 734b2c22 pending — killed once by the memory limit; the change was a 1-token removal.)
 
 ## 7. Open, not this seat
 - «Phòng bị» on the Nguy hiểm chung panel still opens the servant-order card (she picks WHO and WHAT = keep-choice); the panel itself shows up to 7 buttons (3 people × Làm lành + Đóng cửa + Biếu quà + Nhờ bề trên + Phòng bị) — a panel of several matters; foreman to decide if it needs a 3-per-matter layout.
