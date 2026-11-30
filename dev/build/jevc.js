@@ -138,7 +138,12 @@ function evcHasGL(m){const h=String((m&&m.h)||"");return /class="[^"]*\b(g|r|ef)
   const L=BAL.evc.ctFest||[],cur=(S.month-1)*3+S.tuan,dw=((cur+d-wk())%36+36)%36;
   for(const k of L){const f=FEST[k];if(!f||!f.t||!f.t.length)continue;const a=Math.abs(dw-woy(f)),c=Math.min(a,36-a);if(c<g)return true}return false};
  window.evcCtNear=near;
- if(typeof fvPick==="function"){const v0=fvPick;fvPick=function(k,noC){if(!ctOn(k))noC=true;return v0.call(this,k,noC)}}
+ /* a contest festival holds its ONE contest every year: a contest variant (least seen in this life / the last lives, like fvPick); other festivals: none */
+ if(typeof fvPick==="function"){const v0=fvPick;fvPick=function(k,noC){if(!ctOn(k))noC=true;
+   else if(evcOn()&&!noC&&!fxOf(k)){try{const j=j7s(),L=FV7[k]||[];const idx=[...L.keys()].filter(i=>L[i][0]==="C"&&!(S.thDead&&(L[i][1]==="th"||/Thái hậu/.test(L[i][2]))));
+    if(idx.length){const used=j.vu["f:"+k]||[];let pool=idx.filter(i=>!used.includes(i));if(!pool.length)pool=idx;let best=99,cand=[];
+     for(const i of pool){const n=typeof evHistSeen==="function"?evHistSeen(`j71:f:${k}:${i}`):0;if(n<best){best=n;cand=[i]}else if(n===best)cand.push(i)}if(cand.length)return pick(cand)}}catch(e){}}
+   return v0.call(this,k,noC)}}
  if(typeof fPlan7==="function"){const p0=fPlan7;fPlan7=function(){try{if(evcOn()){const n=nextT7(),f=festAt7(n.m,n.t);if(f&&FV7[f.k]&&ctOn(f.k)&&fxOf(f.k)){
     /* the feast is this festival's contest: no j71 plan (no 2nd invitation, no 2nd contest card) */const j=j7s();j.plans=j.plans||{};const P=j.plans[f.k];if(!(P&&P.y===n.y))j.plans[f.k]={y:-1,pp:null,me:0,fx:1};return null}}}catch(e){}
    return p0.apply(this,arguments)}}

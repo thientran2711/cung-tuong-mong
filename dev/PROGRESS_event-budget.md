@@ -1,4 +1,5 @@
-# PROGRESS event-budget (worker EVENT-BUDGET, MAIN CHÍNH 210; reviewer RV-213)
+# PROGRESS event-budget (worker EVENT-BUDGET → EVENT-BUDGET-2 session_018GAZk9G5J6yrTo3sFVpDUo, MAIN CHÍNH 210; reviewer RV-213)
+HANDOVER LINE (EVENT-BUDGET-2): START_CTX ~3 % (get_session reads 0; own estimate) → roll at ~28 %, ceiling 60 %.
 HANDOVER LINE: START_CTX ~4.5 % (get_session reads 0; own estimate) → roll at ~30 %, ceiling 60 %. Branch review/event-budget (base LIVE main 98d3566b).
 Brief: dev/handover/briefs/event-budget.md (handover branch). Owner row OD 30/11 ~01:28Z (verbatim in the brief).
 
@@ -73,3 +74,11 @@ ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
 (4) ctGap ≥ 2 tuần (BAL.evc.ct.gap, now 3).
 (5) family scan: no road / notice still names a removed contest.
 My jevc wrappers already touch fPlan7 / fvPick / fDay7 / contestWeek (ae97fd7c): ping FEST-FAVOR on every push touching these.
+
+## EVENT-BUDGET-2 — NEW SCOPE CODE (0f3ff02e +)
+PRIORITY #1 CHECK ('ctFest'): OD 2 (30/11 ~02:05Z, ~02:10Z) | main 0 | review/* fest-favor (plan only, ac86b339: reads the complement of EB's key) | claims FEST-FAVOR session_018GAZkAURymaqBNsshBxfeE.
+- BAL (dev/build/jbalsp.js): BAL.evc.ctFest=["newyear","phoenix","thattich","trungthu"], BAL.evc.ctOne=["phoenix"]; ct.gap kept 3 (fits: Hội Phượng m6t0 → Thất tịch m7t0 = 3 tuần → Trung thu m8t1 = 4 → Tết m1t0 = 14).
+- jevc «EVENT-BUDGET» (rewritten tail): fvPick forces noC on every non-ctFest festival (their festival card stays; FEST-FAVOR turns it into the favour night through window.evcCtFestOn); Hội Phượng = ONE tuần (FEST.phoenix.t trimmed on every festToday / festAt7 read — the map-hotspots json writes it back later); Tết / Thất tịch: the j3 feast (FX7 Yến tiệc đầu xuân / Thi tài ngày Thất tịch) IS the contest: j71 makes no plan, no 2nd invitation, no day card (window.evcCtFx); a watch-only contest day card (not signed up, no choice) → one Sổ ghi line; S.evcCtD = {w,k} (last contest PLAY day + its key; invitations do not move it); evcCtNear(d,key) = within ct.gap of another contest's day OR of a calendar contest day (ctFest first tuần) → a Tranh ghế round waits a tuần (every contest alike, she in it or not — law 1; its own rounds never block it); Tranh ghế «giữa các vòng» = second step of the round card (evcCont, placed right after the round card, title «Vòng n: … · rồi», one contest key). The paint gate is a named function evcGate (showModal calls it).
+- Old plan gate (fPlan7 noC by S.evcCtP) removed: the calendar does it.
+- Tests: dev/test/event-budget.js PASS (38 checks: kinds, gate hold + never dropped, Sổ ghi routing, calendar, Tết/Thất tịch single card, gap, between merge) — harness fix = drive evcGate directly (the paint checks no longer depend on the life-start toast holds of the test page). dev/test/stat-pace.js PASS.
+- Measure: evbudget-measure.js records rank-reached days (L.rk) + evcCont; evbudget-table.js prints contests/year + rank days, skips evcCont.

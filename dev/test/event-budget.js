@@ -46,7 +46,7 @@ const [,,PAGE]=process.argv;
   ok(!evcCtFestOn("doanngo")&&!evcCtFestOn("giaothua")&&evcCtFestOn("trungthu"),"evcCtFestOn: the hook FEST-FAVOR reads (complement = favour-night festivals)");
   const j=j7s();const nC=k=>{let c=0,n=0;for(let i=0;i<30;i++){j.vu["f:"+k]=[];const vi=fvPick(k);if(vi==null)continue;n++;if(FV7[k][vi][0]==="C")c++}return[c,n]};
   for(const k of Object.keys(FV7).filter(k=>!B.ctFest.includes(k))){const [c,n]=nC(k);ok(n>0&&c===0,`«${k}» (not a contest festival): ${c}/${n} contest variants drawn (must be 0; it still has its festival card)`)}
-  {const [c,n]=nC("trungthu");ok(c>0,`«trungthu» still draws its contest (${c}/${n}) — the feature stays`)}
+  {const [c,n]=nC("trungthu");ok(c===n&&n>0,`«trungthu» (contest festival) draws its contest every year (${c}/${n})`)}
   ok(evcCtFx("newyear")==="sac"&&evcCtFx("thattich")==="tai"&&!evcCtFx("trungthu")&&!evcCtFx("phoenix"),"Tết / Thất tịch: the feast (FX7) is the contest of the day");
   try{const nt=nextT7,fa=festAt7;let r1,P;nextT7=()=>({m:1,t:0,y:S.year+3});festAt7=()=>Object.assign({k:"newyear"},FEST.newyear);try{if(j.plans)delete j.plans.newyear;r1=fPlan7();P=j.plans&&j.plans.newyear}finally{nextT7=nt;festAt7=fa}
    ok(r1==null&&P&&!P.pp,"Tết: no second j71 invitation / plan (one sign-up card: the feast j71x)");if(j.plans)delete j.plans.newyear}catch(e){ok(false,"newyear plan threw "+e.message)}
