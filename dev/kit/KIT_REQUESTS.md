@@ -609,3 +609,11 @@ Total: 7 new act pictures. Until they land the scan exits 1 on exactly these 7 G
   Host notes (not kit): jmaidacc «Gạt đi» x says «khả năng thấp» (chanceW) — the ladder word `word(p)` (law 7) is the host's to use; RCVJ rougeBeg never opened in the scan (needs lxMiss).
   Status: KIT READY → B-RV-2.
 
+
+## 30/11 B-KIT-ROWS-4 (kit keeper r4, review/kit-tier-rows-r3) — FILLED
+| Date | Who | Part | Used in | Given to | Status |
+|---|---|---|---|---|---|
+| 30/11 | E2-N1-RIVAL-3 (~10:51Z, RV-E2-13 FAIL 2) | kitPick KK56 r2 `kitPickOrder`: one Nhẹ · Vừa · Nặng set stays together, locked tier dimmed in place (KIT §98.20c) | every kitPick board (talk-merge sets, E2 flat doors) | kit keeper | **DONE** |
+| 30/11 | E2-N1-RIVAL-3 (~10:51Z) | plaque face «Ra một trong: …» / «Ghi chú: (way)» row from the card's Ghi chú (`kitFaceOf().ways`, KIT §98.20d) | every plaque (jdf, jkpcard) | kit keeper | **DONE** |
+| 30/11 | B-RV-2 note a | a mark never breaks off its word / between its signs: the kit `.knw` join on every option card + plaque face (KIT §28.6 K-MK-NOWRAP) | every kit row | kit keeper | **DONE** |
+| 30/11 | E2-N15-PHUC (KIT_REQUESTS L173 (2), FOREMAN_B_STATUS 07:14Z) | `kitSilkCard` / `kitSilkCards` thẻ lụa card face: 4 grades ngà · bạc · vàng · ngọc, family seal, Một lần / Thường trực tag (KIT §98.21) | Kho bài, Rút bài đầu mùa, Hộ mệnh crisis card | kit keeper → host E2-N15 wires jcard cdLine / cdHmAsk | **BUILT** (host wiring open) |
