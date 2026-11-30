@@ -11,7 +11,7 @@ if(OUT)fs.mkdirSync(OUT,{recursive:true});
 const boot=async(p,u)=>{await p.goto(u,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function',null,{timeout:120000});await p.waitForTimeout(1500);
  await p.evaluate(()=>{for(const id of ['kload','kroul']){const x=document.getElementById(id);if(x)x.remove()}try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById('title').hidden=true;
   for(let i=0;i<80;i++){try{nlNew()}catch(e){}start();if(!isSrv()&&S.rank<=2)break}Q.length=0;showModal();S.bac=300;S.suc=90;S.hh=60;S.th=60;
-  S.staff.length=0;const m1=mkServ("maid"),m2=mkServ("maid"),e1=mkServ("eunuch");m1.rk=BAL.srvRk.dai;m2.rk=BAL.srvRk.dai;/* maid-ladder-6: nhất đẳng = old Đại cung nữ */m2.age=(m1.age||20)+5;e1.rk=1;[m1,m2,e1].forEach(s=>{s.mp=5;s.loyal=70;s.kn=1;s.tr="trung"});/* review/staff-root: the ONE household table (BAL.promo.cap) keeps 2 maids + 1 eunuch from Phi up; below that render() sends extras away */S.rank=Math.max(S.rank,4);S.prSeen={r:S.rank,s:null};S.staff=[];S.staff.push(m1,m2,e1);render()})};
+  S.staff.length=0;const m1=mkServ("maid"),m2=mkServ("maid"),e1=mkServ("eunuch");m1.rk=BAL.srvRk.dai;m2.rk=BAL.srvRk.dai;/* maid-ladder-6: nhất đẳng = old Đại cung nữ */m2.age=(m1.age||20)+5;e1.rk=1;[m1,m2,e1].forEach(s=>{s.mp=5;s.loyal=70;s.kn=1;s.tr="trung"});/* review/staff-root + staff-cap-2: the first rank whose ONE household table row (BAL.promo.cap) keeps 2 staff maids (+ the close maid) + 1 eunuch; below that render() sends extras away */S.rank=Math.max(S.rank,BAL.promo.cap.findIndex(c=>c[0]>=3&&c[1]>=1));S.prSeen={r:S.rank,s:null};S.staff=[];S.staff.push(m1,m2,e1);render()})};
 const clearQ=async p=>{for(let i=0;i<3;i++){await p.evaluate(()=>{if(!document.getElementById('tkmov')){const st=document.createElement('style');st.id='tkmov';st.textContent='.kmov{display:none!important}';document.head.appendChild(st)}/* test only: queued stage overlays (week flip, edicts) hidden for the shots */document.querySelectorAll('.kmov').forEach(e=>e.remove());try{KMQ.length=0;kmBusy=false}catch(e){}Q.length=0;showModal()});await p.waitForTimeout(700)}};
 (async()=>{const b=await chromium.launch();const T=[];const errs=[];const ok=(c,n,x)=>T.push([c?'PASS':'FAIL',n,x==null?'':JSON.stringify(x).slice(0,220)]);
  for(const [si,SZs] of SIZES.entries()){const [wh,d]=SZs.split('@');const [W,H]=wh.split('x').map(Number);
@@ -27,10 +27,10 @@ const clearQ=async p=>{for(let i=0;i<3;i++){await p.evaluate(()=>{if(!document.g
    ok(btn.r2.m===true&&/nhất đẳng/.test(btn.r2.why||'')&&btn.r4.m===false&&/Chưởng sự cô cô/.test(btn.r4.mt),'maid card: rank 2 locked (reason names the cap), rank 4 open to Chưởng sự cô cô',btn);
    ok(btn.r2.e===true&&btn.r4.e===false&&/Thủ lĩnh/.test(btn.r4.et),'eunuch card: rank 2 locked, rank 4 open to Thủ lĩnh (Tổng quản needs rank 5)',btn);
    /* 2. favour price by rank (bạc-equivalence) */
-   const fp=await p.evaluate(()=>{const s=S.staff[0];const R={};for(const r of [2,4,6,7]){S.rank=r;const f=spFav(S,s);R[r]={bac:dbCost(s),fav:f.n,k:f.k,pay:BAL.pay[r]}}S.rank=4;return R});
+   const fp=await p.evaluate(()=>{const s=S.staff[0];const R={};for(const r of [2,4,6,7]){S.rank=r;const f=spFav(S,s);R[r]={bac:dbCost(s),fav:f.n,k:f.k,pay:BAL.pay[r]}}S.rank=5/* staff-cap-2: Quý phi keeps 2 staff maids + 1 eunuch (Phi now 1+1); same maid ladder cap */;return R});
    ok(fp[2].fav>fp[4].fav&&fp[4].fav>fp[6].fav&&fp[2].k==='hh'&&fp[7].k==='th','favour price falls as her stipend rises; Hoàng hậu herself asks the Thái hậu',fp);
    /* 3. the two-road card from the real button; Bạc road */
-   await p.evaluate(()=>{S.rank=4;tab="staff";render()});await p.waitForTimeout(300);
+   await p.evaluate(()=>{S.rank=5;tab="staff";render()});await p.waitForTimeout(300);
    await p.evaluate(()=>{const b=document.querySelector('#panel [data-pg="staff"][data-pi="1"]');if(b)b.click()});await p.waitForTimeout(300);
    const open=await p.evaluate(()=>{const b=document.querySelector('#panel [data-dbsv]');if(!b)return{nobtn:1};b.click();const m=Q[0];return{t:m&&m.t,n:m&&m.opts&&m.opts.map(o=>o.n),dis:m&&m.opts&&m.opts.map(o=>!!o.tsDis),shown:!document.getElementById('modal').hidden}});
    ok(open.t&&/Đề bạt/.test(open.t)&&open.n.length===2&&open.dis.every(x=>!x)&&open.shown,'button opens the two-road card (both open)',open);
@@ -69,7 +69,7 @@ const clearQ=async p=>{for(let i=0;i<3;i++){await p.evaluate(()=>{if(!document.g
   }
   /* shots: the servant card with Đề bạt, the two-road card, the leave card */
   const tag=`${W}x${H}`;await clearQ(p);
-  await p.evaluate(()=>{Q.length=0;showModal();S.used=0;try{used=0}catch(e){}S.buoi=0;S.rank=4;S.bac=300;S.hh=60;const s=S.staff.find(x=>x.role==="maid")||S.staff[0];s.rk=2;s.mp=5;s.loyal=70;s.proud=0;tab="staff";render()});await p.waitForTimeout(300);
+  await p.evaluate(()=>{Q.length=0;showModal();S.used=0;try{used=0}catch(e){}S.buoi=0;S.rank=5;S.bac=300;S.hh=60;const s=S.staff.find(x=>x.role==="maid")||S.staff[0];s.rk=2;s.mp=5;s.loyal=70;s.proud=0;tab="staff";render()});await p.waitForTimeout(300);
   await p.evaluate(()=>{const b=document.querySelector('#panel [data-pg="staff"][data-pi="1"]');if(b)b.click()});await p.waitForTimeout(400);
   await p.evaluate(()=>{const b=document.querySelector('#panel [data-dbsv]');if(b)b.scrollIntoView({block:'center'})});await p.waitForTimeout(200);
   const ov=()=>p.evaluate(()=>({x:document.documentElement.scrollWidth>innerWidth+1,cut:[...document.querySelectorAll('#modal:not([hidden]) .opt, #panel [data-dbsv]')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left<-1)}).length}));
@@ -85,7 +85,7 @@ const clearQ=async p=>{for(let i=0;i<3;i++){await p.evaluate(()=>{if(!document.g
  if(OLD){const ctx=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'});await ctx.addInitScript(()=>{window.__nlInner=1});const p=await ctx.newPage();
   await boot(p,OLD);const sav=await p.evaluate(()=>{S.rank=4;return JSON.stringify(ser())});await ctx.close();
   const c2=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'});await c2.addInitScript(()=>{window.__nlInner=1});const q=await c2.newPage();const e2=[];q.on('pageerror',e=>e2.push(e.message));
-  await boot(q,URL);const r=await q.evaluate(sv=>{try{deser(JSON.parse(sv));render();const s=S.staff[0];const ev=servRanks();spOpen(s);const n=Q[0]&&Q[0].opts.length;Q.length=0;tab="staff";render();return{ok:true,n,proud:s.proud==null}}catch(e){return{err:String(e)}}},sav);
+  await boot(q,URL);const r=await q.evaluate(sv=>{try{deser(JSON.parse(sv));render();const s=S.staff[0];const ev=servRanks();spOpen(s);/* RV-E2-3: an old save over the new table (OD 30/11) first gets the Nội vụ phủ notice (capTrim, law 6c); the Đề bạt card is the first card with roads */const C=Q.find(q=>q&&q.opts);const n=C&&C.opts.length;Q.length=0;tab="staff";render();return{ok:true,n,proud:s.proud==null}}catch(e){return{err:String(e)}}},sav);
   await q.waitForTimeout(300);ok(r.ok&&r.n===2&&!e2.length,'old save (origin/main) loads; monthly + Đề bạt card work',{r,e2});await c2.close()}
  await b.close();ok(!errs.length,'no page errors',errs.slice(0,4));
  for(const t of T)console.log(t.join(' | '));const f=T.filter(t=>t[0]==='FAIL').length;console.log(`${T.length-f}/${T.length} PASS`);process.exit(f?1:0)})().catch(e=>{console.error(e);process.exit(2)});
