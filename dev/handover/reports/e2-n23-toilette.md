@@ -21,3 +21,18 @@ Only DELIVERY: v3.5 has never reached her. To close N23: (a) re-run m3.js/m3v.js
 
 ## 4. Proposal (waiting for Foreman E2)
 STEP 2 = (a) + (b) only, no branch code (mock is throwaway, «never land»; nothing for review/e2-n23-toilette unless E2 wants the re-run scripts patched for LIVE). If the CDN token is still missing → hand the local shots path + the one-line «FOR MAIN: send sếp mock v3.5» and stop. Otherwise «N23 DONE (code) on review/mock-stage 92e8f54f; delivery pending MAIN».
+
+## 5. STEP 2 result (30/11 ~22:05Z)
+Re-run of review/mock-stage 92e8f54f `node m3.js both` with MKROOT = sparse worktree of LIVE 265b8b62 (built index.html): exit 0, 11 Fold + 11 iPad stills (f1–f8, t1–t3), 0 crashes. Looked at f2/f4/f5 on both devices:
+| Ruling | Fold 755x1000 | iPad 1180x820 |
+|---|---|---|
+| L2280 Fold figure in the MIDDLE / L2277(1) iPad figure RIGHT, props left | ✔ between table and mirror | ✔ right of the mirror |
+| L2277(2) person scale = standard stage figure vs furniture | ✔ | ✔ |
+| L2277(3) «Thay xiêm y»: figure RIGHT, picker LEFT (real kit item grid) | ✔ | ✔ |
+| L2277(4) «Điểm trang»: only her face in the mirror, no body | ✔ | ✔ |
+| L2278 no gold outline, labels only, no tap ring | ✔ | ✔ |
+| L2554 no new time sink | ✔ mock adds nothing; LIVE already has «Điểm trang nhanh» | same |
+Upload to img/_review/mock-stage: BLOCKED — api.cloudflare.com answers 9106 «Missing Authorization» (no CDN token in this environment; same block as MOCK-STAGE L296). Stills stay in this container: /home/user/wt/mock32-shots/m3s/*.png (full) + /home/user/wt/e2n23-shots/*.jpg (small). Not committed (shots rule).
+No game code, no branch review/e2-n23-toilette (mock is «throwaway, never land»; nothing to review), no kit part, no spend (L2964 = F-ITEM).
+
+**N23 DONE on review/mock-stage 92e8f54f (re-checked on LIVE 265b8b62, all rulings ✔).** Left = delivery only, FOR MAIN: a session with the CDN token runs `MKROOT=<LIVE build> node m3.js both && node m3v.js both` on review/mock-stage, uploads stills + mp4 + page «3.4→3.5» to img/_review/mock-stage/ (recipe MOCK-STAGE.md L296), then sends sếp the link so she picks (OD L2199). Building the room into the game waits for her pick.
