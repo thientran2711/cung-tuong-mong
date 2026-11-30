@@ -34,3 +34,17 @@ Left as is (not a pregnancy status line): odds words «có thai: <odds>» (chanc
 
 ## Notes for MAIN
 - The «Có thai (năm)» cell in the Ân sủng panel still shows the chance to conceive while she is pregnant (pre-existing, not a pregnancy line) — could hide it while pregnant; not done (feature freeze).
+
+## REVIEW r1 (RV-212, 30/11 ~01:35Z) — FAIL on 550e64b1
+PRIORITY #1 CHECK: OD 29/11 ~23:56Z/~23:58Z (L2869, canon overwrite) | main j19 «th.N», j75 HUD rewrite, j15 chips, j8 pregMonthP | review/* preg-rate-r1 (conception only) | claims none.
+KIT CHECK: reuses HUD .hc chip (j19 c()), chip() (j15), favour-book .ef row (j21), noteAdd — no new part, no CSS.
+Ran myself: assemble.py + `node dev/test/preg-due.js dev/index.html` PASS (Fold + iPad). Stills looked at: hud-fold (chip «Mang thai 8/27 tuần» fits the top row, no overlap), rows-ipad (Sổ thị tẩm «Mang thai 14/27 tuần» for her and a rival). The core math is right: N = (preg−1)×3 + tuần + 1 runs 1…27 and the birth comes at the next month flip after preg 9 hạ tuần.
+
+FAIL:
+1. LAW 4 (one core): the chip's T reads the new BAL.preT.termM (9), but the birth itself still uses typed numbers — j8.js:484 `p.preg>=10` and :487 `p.preg<10` (also jagacts3.js:214 p3DrugOk `9-o` / `<=8`, the same term). Two sources for one term: change termM and the chip lies about the due date. The birth (and every term-boundary test) must read BAL.preT.termM (e.g. `p.preg>termM`); drop the `||9` fallback in pregTermW. Add a test: set termM to another value → chip T and the birth month move together.
+2. LAW 11 / owner «same short form EVERYWHERE» (status chip, Hậu cung rows, person panel, Sổ ghi, every other pregnancy line): still in the old form —
+   - j68h.js:9 «${x.name} đang có mang tháng thứ ${x.preg}» (status listing),
+   - jhaohuu.js:33 person-panel health row «Thai: đang mang thai» (the friend's person panel),
+   - jthaiy.js (thái y tells a hidden pregnancy): line «${v.name} đang mang thai, còn giấu» + Sổ ghi note «thái y kể: nàng ta đang mang thai, còn giấu» → «Giấu thai N/T tuần» short form.
+   Re-run the law-11 scan over dev/build/*.js (exclude the stale all.js) for `.preg` inside player text, including «có mang», and list every kept line with its reason in the report.
+Notes (non-blocking): (a) j68f «quả có mang (Mang thai 14/27 tuần)» says it twice — e.g. «Dò ra: X quả có mang: Mang thai 14/27 tuần.» or just the short form. (b) the branch has no rebuilt index.html/sw.js — rebuild (dev/site/build_site.sh) in the final commit so the lander gets a built sha. (c) «Có thai (năm)» cell still shows a conception chance while pregnant — MAIN's call (feature freeze), not a FAIL.
