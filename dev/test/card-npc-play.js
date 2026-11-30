@@ -1,0 +1,21 @@
+/* CARD DECK NPC→HER real play (N15 phase 1, law 1 two-way): 36 real months (endTurn's NPC parts: rivalsTurn each tuần + monthTick) with every THỦ / HỘ MỆNH guard card kept in her
+   hand (S.th high so «Thái hậu đang thương» is real). Counts the cards NPC acts on her really spent, and the result lines that name them.
+   Also counts NPC-on-NPC card plays (their own starter decks). usage: node dev/test/card-npc-play.js [dev/index.html] [months] (exit 1 if 0 plays on her) */
+const {chromium}=require('./lib/dlgs-off').pw('off');const path=require('path');
+const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.html'));const MONTHS=+(process.argv[3]||36);
+(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(600000);
+ await p.route(/^https?:/,r=>r.abort());await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cdOf==='function');
+ const R=await p.evaluate(M=>{SLOT=2;document.getElementById('title').hidden=true;start();Q.length=0;const G=["t_ngan","t_tay","t_tho","t_con","t_bac","h_chen","h_kim"];
+  const res={her:{},npc:{},lines:[],named:0,errs:[],months:0};const o=cdSpend;
+  cdSpend=function(q,t,why){const k=(CDRUN&&CDRUN.k)||why||"?";if(q===S){const key=t.id+":"+k;res.her[key]=(res.her[key]||0)+1}else res.npc[t.id]=(res.npc[t.id]||0)+1;return o.apply(this,arguments)};
+  const fill=()=>{const d=cdOf(S);if(!d)return;for(const id of G)if(!d.kho.some(t=>t.id===id&&t.at==="hand")){const t=cdTok(S,id,{n:"thử"});t.at="hand"}};
+  /* the real NPC tick of endTurn (j3): rivalsTurn() every tuần (the NPC acts), monthTick() at the 3rd tuần (season draw); agFlush for the
+     agent acts. (endTurn itself waits on the night / dialog state between buổi, so the loop calls its two NPC parts directly.) */
+  const t0=S.turn;for(let w=0;w<M*3&&!S.dead;w++){S.th=100;fill();/* two NPCs keep her as their road rival (forced: a fresh life has nobody cold to her yet) */for(const v of liveRivals(false).filter(x=>x.nr&&!x.nr.x).slice(0,2))v.nr.c="me";let ev="";Q.length=0;S.mg=null;const ls0=S.logSeq||0;
+   try{ev=rivalsTurn()||"";if(typeof agFlush==="function")ev+=agFlush()||"";if(w%3===2)ev+=monthTick()||""}catch(e){res.errs.push(String(e).slice(0,160));break}
+   const txt=String(ev)+Q.map(x=>String(x.h||"")).join(" ")+String((S.logs||[]).slice(0,Math.max(0,(S.logSeq||0)-ls0)).join(" "));for(const x of txt.replace(/<[^>]+>/g," ").match(/Lá «[^»]+» của (?:ngươi|Ngươi)[^.]*\./g)||[]){res.named++;if(res.lines.length<6&&!res.lines.includes(x))res.lines.push(x)}
+   Q.length=0;try{closeAll()}catch(e){}res.months=S.turn-t0;res.dead=S.dead?(S.fate||"dead"):""}
+  return res},MONTHS);
+ const nHer=Object.values(R.her).reduce((s,x)=>s+x,0),nNpc=Object.values(R.npc).reduce((s,x)=>s+x,0);
+ console.log(JSON.stringify(R,null,1));console.log(`months ${R.months} · cards spent on her side ${nHer} · NPC cards spent ${nNpc} · result lines naming her card ${R.named} · page errors ${errs.length}`);
+ if(errs.length)console.log(errs.slice(0,5));await b.close();process.exit(nHer>0&&!errs.length?0:1)})();

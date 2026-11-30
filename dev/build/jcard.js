@@ -16,7 +16,8 @@ BAL.cd=Object.assign({
  earn:{bestow:20/* chance a ban thưởng also brings a card */},
  earnW:{pham:60,luong:28,thuong:10,tuyet:2}/* grade weights of an earned card: the higher, the rarer (~02:15Z) */,
  real:{th:40/* Thái hậu cards: her S.th at least this */},
- npc:{malice:50/* an NPC with this malice or more is shaped to attack (2 Công), else to defend */}
+ npc:{malice:50/* an NPC with this malice or more is shaped to attack (2 Công), else to defend */},
+ road:["frame","accuse","rumor","expose"]/* an NPC road chapter against a holder is a scheme: a THỦ / ÂN TÌNH card that guards one of these acts guards the chapter */
 },BAL.cd||{});
 const CD_FAM={cong:"Công",thu:"Thủ",thoi:"Thời cơ",hm:"Hộ mệnh",an:"Ân tình"};
 const CD_GR={pham:"Phàm",luong:"Lương",thuong:"Thượng",tuyet:"Tuyệt"};
@@ -126,6 +127,15 @@ for(const k of ["poison","slowpoison"])if(ACT[k]){const f=ACT[k].f;ACT[k].f=func
   const E=BAL.eff.j8;ap(P,{danh:E.danhDeathSentence,sung:E.sungDeathSentence});const r0=rkOf(P);if(r0>0&&!punTwice(P)){seatPut(P,punDown(P));punMark(P,r0)}P.confined=Math.max(P.confined||0,E.mercyConfine);
   cdSpend(P,c,"tha tội chết");log(`<span class="r">${P===S?"Ngươi":P.name}: ${String(W).replace(/^Bị /,"suýt bị ")}.</span> <span class="g">Dâng lá «${CDC[c.id].n}», được tha chết:</span> giáng một bậc, cấm túc ${E.mercyConfine} tháng, Danh ${balSg(E.danhDeathSentence)}, ${sgOf(P,E.sungDeathSentence)}.`);
   if(P===S)try{punNote({kind:rkOf(S)<r0?"giang":"camtuc",why:W,from:r0,to:S.rank,m:E.mercyConfine})}catch(e){}}})();
+/* NPC ROADS (jnroad nrPlay): LIVE's NPC pressure on her runs as road chapters, not ACT keys. A chapter against a holder (her, or an NPC: law 1)
+   is a scheme: the holder's strongest real THỦ / ÂN TÌNH card that guards one of BAL.cd.road lowers the chapter's odds by its bậc (the same odA
+   path), is spent, and the chapter line names it */
+let CDNR=null;
+(function(){const o=odA;odA=function(a,b){if(CDNR&&CDNR.a===a&&!CDNR.on){CDNR.on=1;return o(a,b+CDNR.b)}return o(a,b)}})();
+function cdRoadCard(p){let best=null;for(const t of cdHand(p)){const C=CDC[t.id];if(!C.guard||!C.guard.some(k=>BAL.cd.road.includes(k))||!cdReal(p,t))continue;if(!best||BAL.cd.band[C.g]>BAL.cd.band[CDC[best.id].g])best=t}return best}
+if(typeof nrPlay==="function")(function(){const o=nrPlay;nrPlay=function(v){let riv=null,c=null;try{riv=typeof nrRival==="function"?nrRival(v):null;c=riv&&riv!==v&&cdOf(riv)?cdRoadCard(riv):null}catch(e){c=null}
+  if(!c)return o.apply(this,arguments);const N0=CDNR;CDNR={a:v,b:-BAL.cd.band[CDC[c.id].g]*cdStep(),on:0};let r;try{r=o.apply(this,arguments)}finally{const on=CDNR.on;CDNR=N0;
+   if(on&&r){cdSpend(riv,c,"đỡ một hồi mưu");const ln=` Lá «${cdName(c)}» của ${riv===S?"ngươi":riv.name}: mưu của ${v.name} khó thành hơn ${BAL.cd.band[CDC[c.id].g]} bậc.`;if(typeof r==="object")r.me=(r.me||"")+ln}}return r}})();
 /* ban thưởng may bring a card (her and NPCs) */
 (function(){const o=bestow;bestow=function(p,why){const r=o.apply(this,arguments);try{if(p&&(p===S||p.alive)&&roll(BAL.cd.earn.bestow))cdEarn(p,{n:"Hoàng thượng",why})}catch(e){console.error(e)}return r}})();
 /* nợ ân → Ân tình cards */
