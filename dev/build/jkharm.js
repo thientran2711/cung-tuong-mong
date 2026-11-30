@@ -54,7 +54,7 @@ function kdhMonth(){if(!kdhOn()||!S||S.dead)return"";const B=kdhB();let ev="";co
   if(BIG.includes(k)){/* a big scheme is prepared first, as every NPC scheme (j40 / jagharm): the plan falls due a few buổi later; the preparation may leave a tell */
    const tc=witOf(v);const H=BAL.ag&&BAL.ag.harm;const pat=H?(tc>=H.pat[1]?2:tc>=H.pat[0]?1:0):0;v.plan={k,t:key(x.t),due:bq()+(H?H.due:1)+pat,err:0,ag:1,kdh:1};KDH.stat.plan++;
    try{persCount(v,k)}catch(e){}/* the tell (j40 / j43) or a j70 plot that takes the plan over (newPlot70 reads the child through tKid70 → tKid): the chosen child rides along */
-   const s0=window.__kdhK,o0=window.__j70off;window.__kdhK=x.k;if(x.t!==S&&B.j70her)window.__j70off=1;try{mindTell(v,x.t,k)}catch(e){}finally{window.__kdhK=s0;window.__j70off=o0}
+   const s0=window.__kdhK,o0=window.__j70off,r0=window.__kdhRun;window.__kdhK=x.k;window.__kdhRun=v/* RV-E2-27: the j95 gate on newPlot70 (kind «plot») reads the child-harm motive too, else no plot on HER child ever passed it (probe: 0 of 24) */;if(x.t!==S&&B.j70her)window.__j70off=1;try{mindTell(v,x.t,k)}catch(e){}finally{window.__kdhK=s0;window.__j70off=o0;window.__kdhRun=r0}
    try{if(v.plan&&v.plan.j70){const pl=(j70().pl||[]).find(q=>q.id===v.plan.j70);if(pl)pl.kdh=1}}catch(e){}}
   else{KDH.stat.run++;let r="";try{persCount(v,k)}catch(e){}try{r=mindRun(v,x.t,k,0)||""}catch(e){}if(r){const s=seenNPC(v,x.t,r);if(s)ev+=s}}
   if(S.dead)break}
@@ -77,6 +77,8 @@ function kdhMonth(){if(!kdhOn()||!S||S.dead)return"";const B=kdhB();let ev="";co
 /* the motive of the child-harm road is the threat itself (her own child's road to the throne / the Emperor's love): a scheme set by kdhMonth passes the j95 motive gate
    (motiveOK) with that reason — the reason shows wherever the game prints why she acted (j95 log, «vì sao» rows) */
 const KDH_ACTS=new Set(["kpoison","pond","kframe","ksab","musk"]);
-(function(){if(typeof motiveOK!=="function")return;const g0=motiveOK;motiveOK=function(a,t,kind){const R=window.__kdhRun;if(R&&a===R&&KDH_ACTS.has(kind)){const K=window.__kdhK;
- const mine=(a.kids||[]).filter(k=>k.alive);const why=K?(mine.some(k=>k.sex==="m")&&K.sex==="m"?`${K.name} chắn đường con trai mình`:K.sex==="m"?`sợ ${K.name} được lập Thái tử`:`ghen vì ${K.name} được Hoàng thượng thương`):`sợ ${t===S?"ngươi":t.name} sinh hoàng tử`;
- return{ok:true,why,ex:1}}return g0.apply(this,arguments)}})();
+function kdhWhy(a,t,K){const mine=(a.kids||[]).filter(k=>k.alive);return K?(mine.some(k=>k.sex==="m")&&K.sex==="m"?`thấy ${K.name} chắn đường con trai mình`:K.sex==="m"?`sợ ${K.name} được lập Thái tử`:`ghen vì ${K.name} được Hoàng thượng thương`):`sợ ${t===S?"ngươi":t.name} sinh hoàng tử`}
+(function(){if(typeof motiveOK!=="function")return;const g0=motiveOK;motiveOK=function(a,t,kind){const R=window.__kdhRun;if(R&&a===R&&(KDH_ACTS.has(kind)||kind==="plot")){/* «plot»: the j70 Mưu kế a child-harm scheme on HER child becomes (RV-E2-27) */
+ return{ok:true,why:kdhWhy(a,t,window.__kdhK),ex:1}}return g0.apply(this,arguments)}})();
+/* RV-E2-27 (law 3): the j70 notice of a child-harm deed on HER child says the real reason («Vì sao: nàng sợ X được lập Thái tử»), not her grudge toward her */
+(function(){if(typeof motNow70!=="function")return;const m0=motNow70;motNow70=function(a){const R=window.__kdhRun;if(R&&a===R)return{k:"khac",v:0,t:kdhWhy(a,S,window.__kdhK)};return m0.apply(this,arguments)}})();
