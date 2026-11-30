@@ -118,7 +118,10 @@ function srFace(s,a){const H=BAL.house,B=srB(),nm=s.name,he=srHe(s),mk=v=>typeof
  else if(n==="Trả về Nội vụ phủ"){const sell=servSellO(S,s);G.push(`${nm} rời cung ta`,`Nội vụ phủ đưa người khác đến thay (nết chưa rõ)`);f=`Nội vụ phủ không duyệt: ${nm} ở lại · Bạc và Danh vẫn mất`;
   K.push(`${nm} mang hận — về Nội vụ phủ vẫn sống và có thể sang hầu cung khác`);if(sell>0)K.push(`${nm} đem chuyện của ta bán cho kẻ thù (${chanceW(sell)})`);P.push(`Bạc -${H.swapBac}`,`Danh -${H.swapDanh} (đuổi 2 người trong nửa năm: Danh -${H.swapTwiceDanh})`)}
  else return a;
- a.x=G.map(x=>`<span class="g">${x}</span>`).join(" · ")+K.map(x=>" · kèm: "+x).join("");delete a.risk;if(f)a.lx=f;else delete a.lx;
+ /* the odds word leads (Tiến cử shows it even when sure: MAIN 211 (1)); a failed roll is its own «hỏng:» row in her words (the kit's soft «Tốn công» line never stands in for it) */
+ const od=oddsOf(a)<100&&typeof word==="function"?word(oddsOf(a))+" · ":"";/* a sure row (o 100: a free seat under jagmaid) carries no word, else the kit adds a «Bại» that cannot happen */
+ a.x=od+"thành: "+G.map(x=>`<span class="g">${x}</span>`).join(" · ")+K.map(x=>" · kèm: "+x).join("")+(f?" · hỏng: "+f:"");delete a.risk;delete a.lx;
+ a.sumT=(typeof fmt==="function"?fmt(a.c||{}):"").replace(/<[^>]+>/g,"").replace(/ · /g,", ");a.sumL=K.join(", ")+(f?`${K.length?"; ":""}hỏng thì ${f.replace(/ · /g,", ")}`:"");
  if(n==="Tiến cử lên hầu Hoàng thượng")K.splice(0,K.length,`${nm} rời cung ta`,`Nội vụ phủ đưa người mới (thiện cảm ${B.newLoy})`,`thiện cảm dưới ${close} thì ${nm} thành đối thủ tranh sủng`).concat(S.tonight?[]:[]);if(n==="Tiến cử lên hầu Hoàng thượng"&&S.tonight)K.push(`mất đêm nay (nhường cho ${nm})`);
  a.hint=`${mk(G.join(", "))}${f?`; hỏng thì ${mk(f.replace(/ · /g,", "))}`:""}${K.length||P.length?`; nhưng ${mk(P.concat(K).join(", "))}`:""}`;return a}
 /* the two doors (DOOR engine, jdoor): members by name, the tier in the title «<việc> · nhẹ» */
@@ -158,4 +161,10 @@ function srNpcMonth(){let n=0;try{const B=srB().npc;for(const p of liveRivals(tr
   else if(s.ngoai&&t>=B.backTin&&roll(B.ngoaiRoll)){srNgoaiSet(p,s,false);n++}}}}catch(e){console.error("jsrvroad npc",e)}SRV_ROAD.npc+=n;return n}
 const SRV_ROAD={npc:0};
 (function(){if(typeof servMonth!=="function")return;const m0=servMonth;servMonth=function(){const ev=m0.apply(this,arguments);try{srNpcMonth()}catch(e){}return ev}})();
+
+/* MAIN 211 (4) interim door face (until B-KIT-ROWS KIT READY): the «Nâng đỡ» / «Xử trí» button line names each tier's row, what it costs and what is lost —
+   «nhẹ Ban thưởng — tốn Bạc 10 — mất …» — built from the members' own faces (srFace), never a hidden cost. */
+(function(){if(typeof doorFold!=="function")return;const f0=doorFold;doorFold=function(p,A){const out=f0.apply(this,arguments);try{const s=srOwn(p);if(!s||!Array.isArray(out))return out;
+  const R=srvRoadActs(s);for(const d of out){if(!d||(d.door!=="ndo"&&d.door!=="xtri"))continue;const re=d.door==="ndo"?SR_NDO:SR_XTRI;
+   d.x=R.filter(a=>re.test(a.n)).map(a=>`${a.tier} ${a.n}${a.lock?` (${String(a.t||"").replace(/<[^>]+>/g,"")})`:` — tốn ${talkK(a)} khắc${a.sumT?", "+a.sumT:""}${a.sumL?` — mất: ${a.sumL.replace(/^mất /,"")}`:""}`}`).join(" · ")}}catch(e){console.error("jsrvroad face",e)}return out};window.doorFold=doorFold})();
 Object.assign(window,{SRV_ROAD,srvRoadActs,srWhyTxt,srWhyAdd,srNgoaiSet,srFireMaid,srTcRun,srToPool,srNpcMonth});

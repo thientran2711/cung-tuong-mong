@@ -47,5 +47,12 @@ are replaced by TWO tier doors (jone TIER mode = choice card, she picks; never a
    Real taps iPad: compact face now shows TỐN · ĐƯỢC · MẤT per row.
 4. door face on the person card (tier names as Được, Bạc/Danh hidden) = jone tier face → waits for B-KIT-ROWS (kit).
 Old save: a LIVE 98d3566b save (ser()) loads on the branch (deser), maid card shows both doors, servMonth + srNpcMonth run, 0 page errors.
+## r2 (MAIN 211 ruling on rv215)
+(1) Tiến cử: Được/Kèm real (phong · nhớ ơn | mất <tên> khỏi cung · người mới chưa thân · đối thủ tranh sủng và oán · mất đêm nay); odds word whenever rolled (BAL.rk.maidRise,
+    or no seat); a SURE row (seat free under jagmaid) shows no word — the kit adds an impossible «Bại» to any row with a word.
+(2) Điều đi việc ngoài: Kèm/MẤT = thiện cảm −8, no dò la/việc kín/phòng bị, thôi thân cận; gains only in Được.
+(3) Trả về: «hỏng:» row in her words = BẠI «Nội vụ phủ không duyệt: <tên> ở lại» + Kèm «Bạc và Danh vẫn mất».
+(4) interim door face (until B-KIT-ROWS): «Nâng đỡ»/«Xử trí» line = per tier «nhẹ <row> — tốn <khắc, Bạc…> — mất: <losses>; hỏng thì …» (jsrvroad doorFold wrap).
+Whole group: all 6 rows of both doors on maid + staff checked (probe q10). serv-road.test 42/42.
 ## Log
 - 30/11 ~02:50Z table → MAIN 210; OK + (a)–(d) received; code 2e27e95f, a1a10f5b (+ report commit); RV READY sent.
