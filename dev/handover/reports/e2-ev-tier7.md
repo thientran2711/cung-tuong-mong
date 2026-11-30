@@ -65,3 +65,73 @@ FINDING (pre-existing, not changed): j70 «Hạ độc ngay» costs Bạc 20 (AC
 | quickcheck HEAD e5d8e332 (run 3, full; runs 1–2 cut by my 25-min cap) | FAIL: core gate LOOK-FAMILY 1 (iPad «Tâm trạng · Ngươi» covered by a «Tiền truyện» scene) + perf buổi 3450/1796 (median of 3; new runs 3450,1516,4743) · old save ok · other core gates PASS | – |
 | look-family-scan ×3 each (pre-existing flake check) | PASS, FAIL 1, PASS (fail = «Tiền truyện» scene over the «Tâm trạng» panel) | FAIL 1, PASS, FAIL 2 (same «Tâm trạng · Ngươi» fail) ⇒ pre-existing, not this change |
 | quickcheck.js perf --runs 7 (new/live medians) | render 276/266 · tab 596/551 · buổi 1818/1834 (buổi gate clears) · tasks>200ms 39/34 · old save ok | FAIL longTaskMaxMs 3433 vs 2071 (limit 3314): per run new 3704,1876,3639,3233,3306,3559,2084 · live 6524,2010,1588,2117,3064,2132,1846; in run 3 this gate PASSED (new 3905,1749,3286 vs live 2899,3110,…). 19 selection rerolls (random lives) ⇒ reviewer please re-run; mg67 does work only on the 19 hồi with >3 ways (cached per beat) |
+
+## r2 fix (E2-EV-TIER7-2 session_01DgYSWnxx2rhMXZDcqU9vZF · depth 5 · for FOREMAN E2 c4 · fixes RV-E2-29 FAIL)
+PRIORITY #1 CHECK: OD law 2 (27/11 ~00:46Z, 30/11 ~01:34Z/01:41Z: merge only same-tier duplicates, keep every FEATURE) + L2897 | main d127a760: jstory mg67/opts67, jroad rdHpTag/hpNo (b.o.indexOf), j96 tm96 copies, j70 PEND.j70start, jecon econSchemePrice, jtamco econLack/ptLand, jptime ptHarmSend | review/*: review/e2-ev-tier7-rv-e2 020ac049 (base) | claims: RV-E2-29 FAIL (report e2-ev-tier7-rv-e2.md).
+KIT CHECK: reuses kitPick option plaques + oddsChip + the Bày mưu frame ✕ (no kit part added or changed; data / engine only).
+Branch: review/e2-ev-tier7 = 020ac049 (branch on LIVE d127a760) + r2 commit(s) below. LIVE has since moved (265b8b62); the reviewer merges as usual.
+
+### 1. mg67 — no forced join (law 2 keep FEATURE, RV-E2-29 item 1)
+mg67 (jstory) now joins ONLY (a) the hand-tiered pairs of `MG67H` (17 beats, each pair read from the road text: same endings, same stance flag, same result kind, same kind of act; never ✦ rare, never a help-ask way) and (b) true duplicates (same name + endings + flag; never rare). Nothing else: a beat still above 3 keeps every way → «FOR MAIN content ruling» below. The «best for her» pick ranks by what the variant gives first: payable → better ending (win > mid > lose) → more Được → odds → lighter Tốn → random. A.mg cache is versioned (v:2) so a life saved with the old forced joins recomputes. Pledge (S.pl67.i) saved on a 4–6-way hồi is re-found by name, else dropped (reviewer's minor note).
+Scan (law 11, ALL 98 beats > 3 ways in 66 hồi; 79 of them have > 3 distinct names): `dev/tools/mg67-scan.js` + `dev/tools/mg67-maxshow.py` fold the if/need pairs that exclude each other (need th ↔ S.thDead, A.n2 ↔ thdHocTwo, egKidBig/KIDX, CHU_R ↔ srv.risen, MATQ ↔ qOn, pfO pairs …) → only 25 beats can really SHOW 4+ ways together; the other 73 never show more than 3 (no join needed, none done).
+
+| beat | ways together → buttons | joined (one button, both kept as real variants) | why same tier / same kind |
+|---|---|---|---|
+| tt_co_11 x1 | 4 → 3 | «Xin Hoàng thượng nghe lời cha» ⊕ «Xin giữ cha ở lại» | both petitions for cha's side, mid/lose, Sủng cost (NHẸ «chọn người hiền» free · NẶNG «nhắc tên môn sinh» Sức 5 win/lose) |
+| dtq_bien_7 x1 | 4 → 3 | «Đề cử lão tướng» ⊕ «Chịu tướng Binh bộ làm phó» | both the compromise appointment, win/mid |
+| dtq_binh_10 t1 | 4 → 3 | «Chạy sang Đức Thọ cung xin Thái hậu nhắn ngài» ⊕ «Viết vội mấy chữ xin ngài đừng động binh» | same plea to ngài, same wx/lx/loss; the help-ask way («Nhờ {eun}») untouched |
+| pt_hai c1 | 4 → 3 | «Mời {v} xem danh mục» ⊕ «Đáp: biển lấy của ai…» | both answer v's question (VỪA); NHẸ silent · NẶNG rumour |
+| pt_su_5 c1 | 4 → 3 | «Tâu xin bỏ câu ấy» ⊕ «Đổi ‘mỗi năm’…» | both petition to change the clause, Sức 1 |
+| pt_su_6 c1 | 4 → 3 | «Xin cho mình ngồi gần dãy sứ» ⊕ «Tâu Hoàng hậu: phi tần không nên ngồi gần sứ» | both keep v from the envoys by asking |
+| pt_su_7 c1 | 4 → 3 | «Rủ Thái hậu cùng xem» ⊕ «Xin Hoàng hậu cấm…» | both ask a senior lady to stop it |
+| pt_su_9 c1 | 4 → 3 | «Đáp: người giỏi…» ⊕ «Mời em trai {v} cùng Trọng Lữ đọc sách» | both answer v's jab openly |
+| pt_su_11 c1 | 4 → 3 | «Mời {v} đứng cạnh mình tiễn sứ» ⊕ «Đáp: {tx} về rồi…» | both answer v openly |
+| pt_tang c1 | 4 → 3 | «Đáp: y có độ điệp…» ⊕ «Cười: cung {v} cũng có đạo sĩ…» | two verbal retorts (talk family, law-2 example) |
+| pt_tang_5 c1 | 4 → 3 | «Từ chối: khoang thuyền là ân…» ⊕ «Chỉ nhà {v} sang thuê thuyền Tân La» | both decline the hold |
+| pt_tang_9 c1 | 4 → 3 | «Xin … cho khám phòng hắn» ⊕ «Sai người bắt thái giám ấy tra khảo» | both seize the relic from him (Tai mắt gain) |
+| pt_dang_7 c2 | 4 → 3 | «Đáp: ngọc là của {mh}…» ⊕ «Mời {v} góp một phần chuộc» | both answer v about the pearls; the bạc way gets a same-tier non-bạc road (law 2) |
+| ch_co_5 x1 | 4 → 3 | «Chép sổ, dâng cô mẫu» ⊕ «Dâng thẳng lên Hoàng thượng» | copy the book and hand it to a patron, win/lose, Sức 4 both |
+| ch_co_7 x1 | 4 → 3 | «Tiến cử tướng trẻ» ⊕ «Xin chia: một chính một phó» | both name a non-kin general, win/mid |
+| ch_co_11 x1 | 4 → 3 | «Xin cô mẫu cho ngồi cùng bàn» ⊕ «Đứng ra nhận phần của cô mẫu» | both take up her mantle, win/lose, Sức 5 |
+| ch_benh_6 x1 | 4 → 3 | «Mời Hoàng hậu đứng, ngươi đứng kề» ⊕ «Nhường {v} để nàng nợ ngươi» | both yield the place, mid/lose, free |
+
+**FOR MAIN content ruling** — left unmerged (4 ways each), no honest 3-tier fit without losing an act / ending / feature:
+| beat | the 4 ways (endings) | what a merge would lose |
+|---|---|---|
+| ch_co_8 x1 | Làm theo lệnh (mid/lose) · Chôn gói vải nơi không ai đào (win/mid) · Đến báo {v} (win/lose) · Trả gói vải, từ chối (mid) | obey vs fake vs betray vs refuse — 4 different acts |
+| ch_co_6 x1 | Nhận là mình xem sổ (win/lose) · Để lời nghi dồn về {v} (win/mid) · Xin Thái hậu ra mặt (mid/lose, needs th) · Quỳ im, nhận phạt chung (mid) | confess vs deflect vs ask TH vs silence |
+| ch_co_10 x1 | Đề nghị lối giữa (win/lose) · Để cô mẫu tự đánh (mid/lose) · Đứng về phía Càn Ninh cung (mid/lose, flag cn) · Nâng chén lảng đi (mid) | the cn side flag (later chapters) |
+| ch_benh_7 x1 | Đưa bã thuốc cho lương y (win/lose) · Đặt bẫy (win/mid, Bạc 20) · Lặng lẽ thay người sắc thuốc (mid, Bạc 30) · Tâu ngay (mid/lose) | 4 different acts and endings |
+| thd_hoc_10 x1 | Tâu tên {n1} (win/lose) · Tâu: mỗi đứa một tài (win/mid) · Tâu tên {k} = her own son (mid/lose) · Chỉ dạy chữ (mid) | her son's road (core feature: có thai / con) |
+| dtq_bien_9 t1 | Dâng thư can (thu) · Nhờ Hoàng hậu chuyển lời (thu, help-ask RDHP) · Thêu bản đồ ải bắc · Giữ lời, chờ | the help-ask road (law 6b) |
+| td_tha_6 t1 | Bỏ bạc chuộc đất mộ · Nhận lời nhà {v} (hate) · Nhờ {foe} (mercy, help-ask; only when foe exists) · Gác lại | stance flags hate/mercy + help-ask |
+| tm96c c6 | Chôn chặt tình cũ (c_ally/c_dead) · Xin ban hôn (c_wed) · Gặp chàng một đêm cuối (c_bimat/c_lo) · ✦ Giả chết, theo chàng rời cung (c_tron, RARE) | a rare ending (RARE_ENDINGS); 4 endings |
+Suggested ruling options for MAIN (not done here): (a) allow 4 at these story climaxes, or (b) a content rewrite per beat (e.g. ch_co_8: NHẸ Trả gói vải · VỪA Chôn nơi khác / Đến báo {v} as one «làm trái lệnh» with both outcomes · NẶNG Làm theo lệnh) — that joins two different acts, so it is hers to rule.
+
+### 2. help-ask identity (RV-E2-29 item 2, whole family)
+mg67 returns the ORIGINAL way objects. The other copies of road ways (jstory bạc-price copy, j96 tm96 cost copy) now carry `src67` → their original; jroad rdHpTag, the hpNo filter and the refusal flow find a way by `b.o.indexOf(o.src67||o)` (a bạc-priced tagged way lost its tag on LIVE too — fixed with the family).
+Gate `dev/test/mg67-gate.js` (new): static S1 originals · S2 joins = hand pairs / true duplicates only, never ✦ · S3 no tagged way joined away, every tagged shown way keeps rdHpTag · runtime R: the real opts67 chain on all 98 beats → «0 lost». MUT=copy (copies again) → 29 FAIL.
+
+### 3. j70 «<act> ngay» (RV-E2-29 item 3, reviewer ruling)
+- ngay's tier follows its Tốn on the SAME BAL scale as the routes (BAL.j70c.tier.pts: no prep, its Bạc band; cut → NHẸ/VỪA/NẶNG): Hạ độc 20 / Bỏ xạ hương 30 / Hủy dung 30 → NHẸ · Mua chuộc bà đỡ 50 / Rút thẻ bài 40 → VỪA · no-bạc acts → NHẸ. The card stands in tier order; ngay and a route of the SAME tier are ONE button (never two in one tier; the one she can pay, the act itself before the route, else the lighter Tốn). Acts whose ladder has 2 tiers (pond, rumor) show 2 buttons.
+- every bạc ngay has its twin «<act> ngay, không đợi thời cơ, không dùng bạc» (waits-kit twin form, after the ladder like every twin): Tốn = the act's other costs + Sức of its tier (twinSuc). Engine: `S.nb70` marks her flow; the act's own Bạc checks (ACT ok, jtamco econLack/econRoadOk) see the price lent, and the act's own run (ACT f) gets it lent and takes back what it spent, paying Sức instead — inside the check / run only, so her Bạc never moves and the Sổ ghi writes only «Không dùng bạc: … Sức -N» (checked: direct, «cách làm» card, sent-servant errand landing via ptLand, «Thôi» drop; pay-on-success refusal = no Sức).
+- Gate j70-tier C2 (new): every act at Bạc 0 and rich: ≤3 own buttons, one per tier, rising; ngay tier = BAL; bạc ngay has its no-bạc twin. MUT=all still FAILS.
+
+### Shots (scratch only, not in git; Fold 755x1000@2 + iPad 1180x820@2, built from rdc-shots flow; looked at)
+ch_co_8 x1: 4 kit plaques «Làm theo lệnh» back (FOR MAIN, not merged), nothing cut · tm96c c6 (rare forced on): all 4 incl. «✦ Giả chết, theo chàng rời cung» · tt_co_11 x1: 3 plaques (merged VỪA) · j70 Hạ độc at Bạc 0: «Hạ độc ngay» (Tốn Đức 10 · Bạc 20) + its twin «…, không dùng bạc» (Tốn Đức 10 · Sức 10, odds word) + routes and their twins, ✕ on the frame, inside the box. 0 page errors both devices. Plaque art showed «Đang thỉnh tranh…» (CDN blocked in the box) — pre-existing, not this change.
+
+### Tests (branch 8c08a2ff vs LIVE d127a760, same box)
+| test | branch | LIVE |
+|---|---|---|
+| mg67-gate (new) / MUT=copy | ALL PASS (98 beats static, 98 runtime, 0 help-ask lost) / 29 FAIL | – |
+| j70-tier (+C2) with old save / MUT=all | ALL PASS (130 routes, 11 acts, old save 118 plots) / 17 FAIL | – |
+| bac-twin-scan | ALL PASS | – |
+| rdc-play | ALL PASS (59) | – |
+| road-end | 50/51 (Pixi «updateLocalTransform» page error) → rerun 51/51 | 51/51 |
+| kyngo-oldsave (old = LIVE) | ALL PASS (12 saves) | – |
+| hadoc-loop | ALL PASS | ALL PASS |
+| ag-paywin | 3 FAIL | 3 FAIL (same, pre-existing) |
+| quickcheck (perf runs alternate new/live) | QUICKCHECK PASS · old save ok · render 259/267 · tab 455/522 · buổi 1775/1927 · tasks>200 33/33 · longTaskMax 2030/1779 (gate clears) | – |
+| twin ngay probe (scratch) | Bạc 0: poison/huydung via errand + direct → Bạc stays 0, Sức −10…−17, one «Không dùng bạc» line; block refused → no Sức; Thôi → nothing | – |
+
+RV READY review/e2-ev-tier7 8c08a2ff.

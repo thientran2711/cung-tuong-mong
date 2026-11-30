@@ -53,3 +53,32 @@ NEXT for the successor, in order:
 4. Send sha → KEEPER OK (B-KIT-ROWS-5 session_01N1tNP3F5LrcyG2iWZA6rvs); quickcheck --runs 5 ALONE; then RV READY line at END of FOREMAN_B_STATUS + send_message Foreman B (session_01N1tNP4xbhZ7FChxNy4RCDN). hc-ring-r4-rvb5 dd9e1bf7 stacks on the result (Foreman B).
 Worktrees: /home/user/wt/lc51b (branch), /home/user/wt/lc51live (LIVE 5b9b9830 build — refresh to d127a760 for A/B: git checkout --detach origin/main && python3 dev/build/assemble.py), /home/user/wt/lc51unit (tmp-unit build, can be deleted), /home/user/wt/lc51ho (handover). Shots: /home/user/wt/lc51b-shots (not in git). Pre-existing tickets: accuse-tier pixi «r.updateLocalTransform is not a function» (also on the unit before LIVE); TALK-MERGE Tốn «0 khắc».
 Takeover prompt must copy verbatim the ROLLOVER / LINEAGE / SLEEP lines of this seat's brief.
+
+## ROUND 2 — B-LC51-UNIT-2 (session_01N1tNP2rxKZCXhHroVLp7FW · depth 4 · START_CTX ~3 % of 1M (get_session 0; own estimate) → roll ~43 %, ceiling 60 %)
+PRIORITY #1 CHECK: OD L2855–2862 (keeper OPTION A) + FLIP OD 30/11 ~13:05Z/~13:15Z | main LIVE d127a760 → 265b8b62 | review/*: lc51-b db63a05c, kit-tier-rows-rvb3b d6e1c180, kit-act-card3-rvb5 c92876e7, kit-hand-flip d9052ccc, lb1-7 b55f1027 | claims: LC51 unit = Foreman B.
+KIT CHECK: reuses kitFocus faceHTML / kitFaceOf (§98.20b/d), kitActCore (§98.1 KK93), kitHandLay / kitHandBigPlace / BigFit (§101 FLIP), makeWay + ✓ bottom edge (jkpick), kitTalk two-box (jkstage), kitPlaqueOf, kitPickOrder. No new kit part.
+**FINAL = review/lc51-b fefe36c9** (KEEPER OK B-KIT-ROWS-6 21:06Z, condition re-based on FLIP: C2T ≤ land base + C2TF 0 — met).
+Commits: merge rvb5 c92876e7 (test-only) · 07b6c1a8 union with rvb3b d6e1c180 (jdf / jkpcard pass `ways` beside src/proof; jfocus face = odds · Tốn · Được · Mất · Chứng cứ · «Ra một trong / Ghi chú»; NEW `waysOf`: src-only acts read ways from their card through the same kitFaceOf, law 11; jkhand §101.10a + K-FACE-HAND retry; KIT.md WHERE lc51 + CARD FACE r6) · 82f10dbc (kit-no-overlap E2 FAIL after union: Fold 2 cards bottom 696 short / 647 long — r5/r6 faceW retry depended on story-length free room → now decided by the hand's own need cap×1.15; kit-set-rows harness: pop host re-rendered between boards (same crash on rvb3b) → re-found) · fefe36c9 restack on the B land stack review/lb1-7 b55f1027 (LIVE 265b8b62 + rvb3b + lb1-5/6 + kit-hand-flip + talk-log-r2 + talk-api-r2 + talk-at): jkhand FLIP placement/fit/shape wins over KK93b §101.10a anchor (newer owner ruling, law 14; FLIP is story-independent → «one fixed place» holds), §101.9a NO OVERLAP + need-based faceW + K-TALK-CARD/.kosub kept, KIT §101.10a rewritten in place; jkpick flip ✓ bottom edge (+tk) + lc51 off-act makeWay/res; jkstage two-box kitTalk + kitPlaqueOf/kitPlaqueOfOpt; jkring K-TALK-RING + WHEEL CAP; jrcv «không bị xét tội» + chFailAp; assemble + jaccp/jacct; CHANGE union; rebuilt.
+
+### Gates on fefe36c9 (Fold 755x1000 + iPad 1180x820)
+| gate | fefe36c9 | base |
+|---|---|---|
+| kit-r4 / kit-face-r3 / kit-plaque-face / kit-act-card / kit-pick / kit-tier-rows / kit-hand / badge-hand | ALL PASS | — |
+| kit-face-r3 SUMMARY | Fold C2T 106 C2TF 0 · iPad C2T 104 C2TF 0 (C1–C4 0) | lb1-7 alone: Fold 110 / 0 · iPad 106 / 0 (FLIP front has no rows = C2T by design) |
+| kit-lift-scan / kit-lift-wide | PASS 172 / PASS 28 | — |
+| kit-no-overlap (root index.html) | ALL PASS (E2 654/654 Fold, 554/554 iPad; E4 652/652, 552/552) | 07b6c1a8: E2 FAIL 696/647 |
+| kk89b-wheel7 / kk84 / kit-ring-item | PASS / BAD 0 / no crash | — |
+| accuse-plaque Fold + iPad | fails [] | — |
+| act-card-scan / one-core-guard | ALL HOSTS CARRY THE ROWS / PASS | — |
+| kit-talk-api / kit-stage / kit-card-sublink / kit-talk-ring | PASS | — |
+| kit-set-rows | FAIL 4 (pop «outside») | LIVE FAIL 6 — pre-existing |
+| kit-hand-mount | FAIL 2 (tap lands on IMG / .kprog-s → no lift), ×3 | lb1-7 b55f1027 alone: FAIL 2 — pre-existing (base) |
+Quickcheck --runs 5 on fefe36c9 ALONE: **QUICKCHECK PASS** · CORE GATES PASS (hooks 18) · open 2262 ms · old save ok · perf new/live render 235/263, tab 435/450, buổi 1554/2136, tasks>200 27/34.
+A/B of the earlier LOOK-FAMILY / button-crawl gate FAILs (82f10dbc qc: look-family FAIL 2 «Tâm trạng · Hoàng thượng» ✕, button-crawl crawler crash): re-run ALONE on branch AND LIVE → LOOK-FAMILY PASS / PASS, BUTTON CRAWL GATE PASS / PASS → box-load flakes (lb1-5 kit-look-x 6854d716 fixes the ✕ harness race; it is in the base now).
+Pictures looked (not in git): /home/user/wt/lc51b-shots/kac (Fold + iPad ring plaques, KK93 rows at rest).
+### Tickets (pre-existing, not this unit)
+- kit-hand-mount FAIL 2 on lb1-7 base (keeper ticket if Foreman B assigns).
+- kit-set-rows FAIL 4 pop host «outside» (LIVE 6).
+- accuse-tier pixi «r.updateLocalTransform is not a function» (pixi-8.5.2 render, also before LIVE).
+- TALK-MERGE Tốn «0 khắc · 1 khắc» (FOR MAIN by B-RV-1).
+- Note: lc51-b now carries lb1-7 (FLIP + talk) — it lands AFTER lb1-7; if the owner's LOOK GATE rejects FLIP, lc51-b must be restacked on lb1-6 (jkhand would take back the §101.10a anchor from 82f10dbc).
