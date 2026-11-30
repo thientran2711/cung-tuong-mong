@@ -80,7 +80,7 @@ window.ctnOf=function(){const c=S&&S.ctn;return c&&c.w===day()?c:null};
    nothing plays it (j3 resolveTonight skips "me"): her summons card plays it. jnf rooms play it themselves (endTurn → herNight). */
 PEND.ctnsum=()=>({who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,
  t:`<p>Thái giám Kính sự phòng tới báo: Hoàng thượng nhớ ngươi đứng đầu ${(S.ctn&&S.ctn.t)||"hội thi"} hôm nay, đêm nay truyền ngươi thị tẩm.</p>`,
- o:[{n:"Tắm gội chờ giá",fx:{},x:"thành: được thị tẩm, gần Hoàng thượng đêm nay",go:()=>{try{if(S.ntk&&S.ntk.w===day()&&S.ntk.who==="me")S.ntk=null}catch(e){}/* j75 takes the visit again when the night starts */nightScene()}}]});
+ o:[{n:"Tắm gội chờ giá",fx:{},x:"thành: được thị tẩm, gần Hoàng thượng đêm nay",go:()=>{try{if(S.ntk&&S.ntk.w===day()&&S.ntk.who==="me")S.ntk=null}catch(e){}/* j75 takes the visit again when the night starts */nightScene()}},kspDecl()/* EV-DECLINE: the NO road */]});
 if(typeof flip==="function"){const f0=flip;flip=function(){const r=f0.apply(this,arguments);try{
  if(on()&&S&&!S.dead&&host()/* a co-op guest gets the host's relay (ksp) */&&!(typeof window.nfOn==="function"&&window.nfOn())&&S.tonight==="me"){const c=window.ctnOf();
   if(c&&c.who==="me"&&S.ntk&&S.ntk.w===day()&&S.ntk.who==="me"&&!Q.some(m=>m&&(m.pid==="ctnsum"||m.pid==="ksp"||m.pid==="prep"||m.pid==="nfsum")))pushDil(mkP("ctnsum"),"Kính sự phòng báo tin")}}catch(e){console.error(e)}return r}}

@@ -6,6 +6,9 @@ Object.assign(BAL,{illAdd:1,illDie:2});
    tyBac = the silver of Truyền thái y (was a typed 40) · vien / cau = price {stat: −n} and k khắc · slow = the cure malus of a slow illness (Lao phổi; was a typed 15) ·
    npc = % of months a sick NPC (nặng or worse) takes the best road she can pay (law 1: the same roads, the same prices) */
 Object.assign(BAL,{illCure:{way:{rest:20,self:30,vien:40,ty:55,cau:55},tyBac:40,vien:{c:{suc:-8},k:2},cau:{c:{sung:-4},k:2},slow:15,npc:60,
+ /* ILL-ROOT (OD 29/11 ~23:05Z, law 3): a treatment that misses makes the next try easier by up (odds points, kept on the illness), at most max; at max a miss eases one stage (nhẹ → khỏi).
+    root = the cause of a mood / life-born illness (jillcure illRoot): tambenh from Sủng under sung or lãnh cung (j13) */
+ miss:{up:15,max:30},root:{sung:10},
  /* r3 (MAIN 185 Q1): Sức tối đa by illness stage (nhẹ · nặng · nguy kịch) for everyone ill (not the jmort «mort» decline); die3 = the nguy kịch death roll × ILL.die (j13 / jface / the danger line) */
  sucCap:{1:85,2:60,3:35},die3:25},
  /* r3 (MAIN 185 Q3): CHILD ILLNESS with a sign. hit = the sudden illness (lo + R(r), halved by a thái y tâm phúc) at ch % a month (young = under youngAge, storm = × per storm);
@@ -560,7 +563,8 @@ Object.assign(BAL,{promoR:{ky:{p:{newyear:85,doanngo:20,vantho:75,thanhtho:55,do
    tang vật goes to the Nội vụ phủ store after cctW weeks; Hoàng thượng / Thái hậu each keep at most heldCap offered pieces, older ones go down to the store;
    ownerless pieces outside beyond mktCap are bought back by Nội vụ phủ and handed out to a consort as allotment. */
 Object.assign(BAL,{il:{shopP:12,retW:[6,12],ransomPct:120,againW:[4,8],confW:8,confSuc:8,npcConfP:30,fixW:[2,4],resaleP:15,
- npcBackP:20,npcBuyP:8,empEv:2,logCap:600,srvW:12,cctW:48,heldCap:30,mktCap:60}});
+ npcBackP:20,npcBuyP:8,empEv:2,logCap:600,srvW:12,cctW:48,heldCap:30,mktCap:60,
+ backMin:20/* ITEM-CULL (owner OD 30/11 ~01:16Z): a piece under this bạc value (ilVal) and not a bond piece never raises a ransom / thất lạc frame (jil ilWorth) */}});
 /* NPC ROADS (Foreman D, review/npc-roads; ROAD_MAP §0 'NPC roads', reports/npc-roads.md) — ONE CORE: every number of jnroad.js */
 Object.assign(BAL,{nroad:{
  /* months from her arrival (or the game start) to her chapter .4; months between two chapters [min, max] */
@@ -678,7 +682,7 @@ Object.assign(BAL,{spread:{cap:2,maxWait:4,codeWait:2}});
 /* FLIGHT-DAYQ (owner 24/11 ~18:05Z (5): "Mới sáng sớm là có sự kiện tới tìm liền ngay lập tức"): the FIRST buổi of a day (right after the title card + Tuần lục + Tin trong cung)
    brings no event that has no fitting morning slot: dawnSlot = the buổi an unslotted world card moves to (1 = trưa); dawnOpt = odds (0..100) that an optional
    j68 event is held at day start (was a hard-coded roll(50) in j68 evGate: half of them came at dawn). jdayq: poll = ms between looks while a turn / card is held; mineLook = ms after her tap inside a person view during which a NEW queued card is hers and painted on top (E96 dialog-order); ringMine = the same for the FOCUSED people ring (DAYQ-RING: her act there runs through plaque lift → «Chọn» → in-ring speech → the reaction pop, ~1–2 s): a card queued within it after her last tap in the focused ring is hers; stale = ms a busy motion queue with no scene on screen may hold the turn; wake = ms a card may wait in Q with nothing on screen before the safety net shows it (button-crawl-fix-5 dqWake; SANGBUOI-HELD r3 folded its r2 net into it: one net); rearm = how many more looks (x poll ms, ~3 min) the held-card painter takes while an inner gate keeps swallowing its paint (review/sangbuoi-held-fix). */
-Object.assign(BAL.spread,{dawnSlot:1,dawnOpt:100});Object.assign(BAL,{dayq:{poll:300,stale:10000,rearm:600,wake:2000,mineLook:400,ringMine:3000}});
+Object.assign(BAL.spread,{dawnSlot:1,dawnOpt:100});/* NOTICE-ORDER r2: a held j68 card of a consort dropped at the end of its day = a missed meeting; her thiện cảm toward the player −aff */Object.assign(BAL,{e68miss:{aff:2}});Object.assign(BAL,{dayq:{poll:300,stale:10000,rearm:600,wake:2000,mineLook:400,ringMine:3000}});
 /* F10 renderer-mem (26/11), BAL.kobs = the kit's DOM observers. The «Kéo xuống» scroll cue (jksize kitScrollCues). short = a scroller under this many px gets the slim strip below it
    (was a typed 260); hyst = a scroller keeps its short/tall look until its own height moves by more than this (its own cue never flips it).
    K-CUE-FOOT (KK64, KIT §56.34): footTtl = ms the cue keeps its column's sticky-footer list; footZone = a stuck footer counts when its top is below this share of the column height. */
@@ -2757,3 +2761,13 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
  vua:{v:[15,59],bac:30,o:72,af:6,duc:1,danh:1,lostDanh:2},
  nang:{v:[60,9999],bac:90,o:60,af:12,duc:2,danh:3,lostDanh:3,lostDuc:1,up:20,m:3},/* BIG rv (law 2): Nặng must clearly out-gain Vừa — at base odds the expected liking / Đức / Danh of Nặng (7.2 / 0.8 / 0.6) beat Vừa (4.3 / 0.7 / 0.2); was o 50, af 10, danh 2, lost 4 / 2, up 10 = Nặng worse than Vừa in expected Danh and Đức for 60 more Bạc */
  npc:{p:6,nang:30,item:50,dad:[0,2,4]}};
+
+/* SERV-ROAD (review/serv-road, owner 30/11 ~02:25Z, MAIN 210): «Nâng đỡ» · «Xử trí» on every servant of her household (jsrvroad.js).
+   tc     = Tiến cử lên hầu Hoàng thượng: bac = lót tay Kính sự phòng (= BAL.house.upBac, the Tiến cử price before). Khắc of every row = talkK (BAL.time.cost: talk 1, a deed talkAct 2).
+   ngoai  = Điều đi việc ngoài: loy = her thiện cảm lost, back = regained when called back, leakK = × her slip odds (jsvt svtLeakO), sell = − sell odds when
+            dismissed (j29 servSellO), reach = odds another house still reaches her for a talk (jsvt svTalk).
+   newLoy = thiện cảm of the new personal maid Nội vụ phủ sends (= j8 sendMaid's 45).
+   why    = the «Bị nghi» line: keep = records kept, weeks = shown while the newest is at most this many tuần old.
+   npc    = an NPC master sends a servant to outside work when Chủ tin < ngoaiTin (and ≥ BAL.svt.tin.out, below that jsvt returns her), calls her back at
+            ≥ backTin; ngoaiRoll = odds a month. */
+BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
