@@ -24,11 +24,11 @@ function on(){try{return !!(typeof S==="object"&&S&&!S.dead&&NB().on)}catch(e){r
 function pool(){const L=[];try{for(const v of rivals||[])if(v&&v!==S&&!v.coop)L.push(v)}catch(e){}try{if(typeof allKids==="function")for(const [k] of allKids()||[])if(k)L.push(k)}catch(e){}return L}
 const isKid=p=>p&&p.rel==null&&!(typeof rivals!=="undefined"&&rivals.includes(p));
 function qKey(){try{const q=typeof queenP==="function"?queenP():null;return q&&q!==S&&q.id!=null?q.id:null}catch(e){return null}}
-function who(p){try{if(isKid(p))return p.name;if(p.id!=null&&S.dthQk===p.id)return `Hoàng hậu ${p.name}`;return `${rkName(p)} ${p.name}`}catch(e){return p.name}}
+function who(p){try{if(isKid(p))return p.name;if(p.queen||(p.id!=null&&S.dthQk===p.id))return `Hoàng hậu ${p.name}`;return `${rkName(p)} ${p.name}`}catch(e){return p.name}}
 /* the cause in words: the record jdead stamped (the same words as the site's log line), else the j8 death mark */
 const DK_W={crime:"bị xử tội chết",disgrace:"chết trong ô nhục",ill:"lâm bệnh nặng",birth:"khó sinh, băng huyết",age:"tuổi cao sức yếu",murder:"đột tử, chưa rõ nguyên do",tuan:"tuẫn táng theo tiên đế",other:"không ai rõ nguyên do"};
-function cause(p){let c="";try{const d=typeof dthOf==="function"?dthOf(p):null;if(d&&p.dth&&p.dth.c)c=d.cause}catch(e){}return c||DK_W[p.dieK]||DK_W.other}
-function kind(p){const k=p.dieK||"other";return k==="crime"||k==="disgrace"?k:isKid(p)?"kid":(p.id!=null&&S.dthQk===p.id)?"hau":"thuong"}
+function cause(p){let c="";try{const d=typeof dthOf==="function"?dthOf(p):null;if(d&&p.dth&&p.dth.c)c=d.cause}catch(e){}c=String(c||"").replace(/[,;\s]*(qua đời|mà chết|mà mất|băng hà)\s*$/,"").trim();/* «lâm trọng bệnh qua đời» → «lâm trọng bệnh» (the line already says qua đời) */return c||DK_W[p.dieK]||DK_W.other}
+function kind(p){const k=p.dieK||"other";return k==="crime"||k==="disgrace"?k:isKid(p)?"kid":(p.queen||(p.id!=null&&S.dthQk===p.id))?"hau":"thuong"}
 /* the site that killed her already wrote her death into the Sổ? (the last BAL.dth.note.look lines) */
 const DEATH_RX=/qua đời|mà chết|băng hà|bị ban chết|xử trảm|xử tử|mất vì|không qua khỏi|tự vẫn|tuẫn táng|yểu mệnh|chết /;
 function logged(p){try{const n=NB().look||40;return (S.logs||[]).slice(0,n).some(h=>{const t=plain(h);return t.includes(p.name)&&DEATH_RX.test(t)})}catch(e){return false}}
@@ -76,7 +76,7 @@ function empDieSeq(ev){try{if(!NB().emp||typeof S!=="object"||!S||S.dead||(windo
 window.empDieSeq=empDieSeq;
 function succLine(E){if(!E.h)return "Tiên đế không có hoàng tử nối ngôi; triều thần rước thân vương vào kế vị.";return `Di chiếu truyền ngôi cho ${E.h}${E.hv==="me"?", con ngươi":E.hv?`, con của ${E.hv}`:""}.`}
 if(typeof PEND==="object")PEND.empSeq=function(){const E=S&&S.empSeq;if(!E||S.dead)return null;let who=null;try{who=typeof pEmp==="function"?pEmp():null}catch(e){}
- if(!E.st)return{who,t:`<p>${E.nm} băng hà, thọ ${E.age} tuổi.</p><p>Nguyên do: ${E.why||"ngài lâm bệnh nặng rồi băng hà"}.</p>`,o:[{n:"Quỳ nghe tin dữ",fx:{},x:"tiếp: lệnh quốc tang và di chiếu",go:()=>{E.st=1;pushDil(mkP("empSeq",{}),"Quốc tang")}}]};
- return{who,t:`<p>Chuông Cảnh Dương gióng liền chín hồi; cả nước để quốc tang. Hậu cung bỏ hết trâm hoa, mặc đồ trắng, quỳ khóc ở linh cữu tiên đế.</p><p>${succLine(E)}</p>`,
-  o:[{n:"Theo lục cung để tang",fx:{},x:"tiếp: số phận của ngươi sau ngày tiên đế băng hà",go:()=>{S.empSeq=null;emperorDies("")}}]}};
+ if(!E.st)return{who,art:"img/ev-quoc-tang.webp"/* approved D32 art (j32 END_ART) */,t:`<p>${E.nm} băng hà, thọ ${E.age} tuổi.</p><p>Nguyên do: ${E.why||"ngài lâm bệnh nặng rồi băng hà"}.</p>`,o:[{n:"Quỳ nghe tin dữ",fx:{},x:"tiếp: lệnh quốc tang và di chiếu",go:()=>{E.st=1;pushDil(mkP("empSeq",{}),"Quốc tang")}}]};
+ return{who,art:"img/ev-quoc-tang.webp",t:`<p>Chuông Cảnh Dương gióng liền chín hồi; cả nước để quốc tang. Hậu cung bỏ hết trâm hoa, mặc đồ trắng, quỳ khóc ở linh cữu tiên đế.</p><p>${succLine(E)}</p>`,
+  o:[{n:"Theo lục cung để tang",fx:{},x:"tiếp: số phận của ngươi sau ngày tiên đế băng hà",go:()=>{E.st=2;/* after this tap has closed its card (the ending repaints the dialog) */setTimeout(()=>{try{if(!S||S.dead||S.empSeq!==E)return;S.empSeq=null;emperorDies("")}catch(e){console.error("empSeq end",e)}},0)}}]}};
 })();

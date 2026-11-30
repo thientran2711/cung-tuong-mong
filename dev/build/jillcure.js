@@ -53,8 +53,10 @@ const DOOR_K="hs-thaiy";
 /* the deck door row (DOOR.D: Hành sự doors; DOOR.byK reads only the talk doors DOOR.T) */
 const doorRow=()=>{try{return typeof DOOR==="object"&&DOOR?((DOOR.D||[]).find(r=>r.k===DOOR_K)||(DOOR.byK&&DOOR.byK(DOOR_K))||null):null}catch(e){return null}};
 /* the door card line: while she is ill, the danger line stands where «Chọn mức.» stood (the same card from the Hành sự door) */
-if(typeof DOOR==="object"&&DOOR&&DOOR.card){const c0=DOOR.card;DOOR.card=function(t,h,rows,who){try{const r=doorRow();if(r&&t===r.n&&S&&illOf(S))h=`${illSeen()}${illDanger(S)} Chọn mức.`}catch(e){}return c0.call(this,t,h,rows,who)}}
+if(typeof DOOR==="object"&&DOOR&&DOOR.card){const c0=DOOR.card;DOOR.card=function(t,h,rows,who){try{const r=doorRow();if(r&&t===r.n&&S&&illOf(S))h=`${illSeenD()} Chọn mức.`}catch(e){}return c0.call(this,t,h,rows,who)}}
 /* NOTICE-FIX-W (notice-seq row 11, owner: sign → Thái y → cure): the first card after the sign (j13 ILLSIGN) opens with the physician naming the illness */
+/* the Thái y line + the danger line without its own name sentence (the physician already named it) */
+function illSeenD(){const a=illSeen();const d=illDanger(S);return a?a+d.replace(/^[^.]*\.\s*/,""):d}
 function illSeen(){try{if(!S||!S.illNew||!illOf(S))return"";delete S.illNew;const d0=typeof docName==="function"?docName():"Thái y",d=/^Thái y/.test(d0)?d0:"Thái y "+d0;return `${d} bắt mạch xong, tâu: ngươi mắc ${illName(S).toLowerCase()}. `}catch(e){return""}}
 /* the cure cards stand in the deck as soon as she falls ill (a mid-buổi illness waited for the next deal before).
    r4 (law 11, life family): a cung nữ (isSrv) had NO cure road (srvCards holds none → a bare notice). She has the roads a servant really has:
@@ -80,7 +82,7 @@ function illOpen(){if(!S||S.dead||!illOf(S)||(typeof Q!=="undefined"&&Q.length))
    const rows=R.map(x=>{const o={n:x.n,x:x.x,c:x.c,hint:x.hint,ddoor:1,go:()=>{const m=ONE.pick(r,x.T,sd(x.t));if(m)ONE.runM(r,m,x.T,x.t)}};if(x.off)o.off=x.off;return o});/* same row shape as jone deckTap (main) */
    let wh=null;try{wh=typeof pMe==="function"?pMe():null}catch(e){}DOOR.card(r.n,"",rows,wh);try{showModal()}catch(e){}return true}}
  /* no deck road here (cung nữ life …): the honest card alone */
- Q.unshift({t:illName(S),h:`<p>${illSeen()}${illDanger(S)}</p>`});try{showModal()}catch(e){}return true}
+ Q.unshift({t:illName(S),h:`<p>${illSeenD()}</p>`});try{showModal()}catch(e){}return true}
 IC.open=illOpen;window.illOpen=illOpen;
 /* her status chip (hud2 «data-hx=ill», top bar «data-k3=ill»): the illness card, never a bare «Lui» */
 window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-hx="ill"],[data-k3="ill"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();

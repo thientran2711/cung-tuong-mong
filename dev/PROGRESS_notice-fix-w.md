@@ -17,5 +17,6 @@ START_CTX ~4 % (1M window).
 Not mine: rows 1/5/6/10 (Foreman D), 8 (PREG-CARD).
 
 ## Tests
-- dev/test/notice-fix-w.js (Fold 755x1000 + iPad 1180x820): all checks PASS, 0 page errors.
+- dev/test/notice-fix-w.js (Fold 755x1000 + iPad 1180x820): all checks PASS ×3 runs, 0 page errors.
+- dev/test/notice-fix-w-shots.js (HOST mode, built root): Thái y card, death notice, Emperor cards 1–3 on Fold + iPad, 0 page errors (shots in worker scratch, looked at).
 - dev/test/charge-scan.py: same as main (proof_generic 3 pre-existing jreignend).

@@ -22,13 +22,13 @@ for(const [dn,w,h] of DEV){const ctx=await b.newContext({viewport:{width:w,heigh
   const v=live()[1]||live()[0];const nm=v.name;const s0=S.logSeq;
   const kr=covKill(live()[0]===v?live()[1]:live()[0],typeof ledgerId==='function'?ledgerId(v):String(v.id));
   ok('row2 covKill marks the death (dieK murder, cause = what the world saw)',v.alive===false&&v.dieK==='murder'&&v.dth&&/chưa rõ kẻ ra tay/.test(v.dth.c),JSON.stringify({dieK:v.dieK,dth:v.dth,kr}));
-  dthNoteSweep();const L1=S.logs.slice(0,5).map(txt);const d1=L1.find(l=>/(qua đời|băng hà), hưởng (dương|thọ) \d+ tuổi\. Nguyên do: được tìm thấy chết/.test(l));
+  dthNoteSweep();const L1=S.logs.slice(0,5).map(txt);const d1=L1.find(l=>/(qua đời|băng hà), hưởng (dương|thọ) \d+ tuổi\. Nguyên do: được (tìm thấy|phát hiện) chết/.test(l));
   ok('row2 step 1: death line in the Sổ with age + cause',!!d1&&/tuổi\. Nguyên do: /.test(d1),d1||L1.join(' | '));
   const nt=(window.NT&&NT.list||[]).find(x=>/^dth:/.test(x.id));ok('row2 step 1: the kit notice (jnotice) holds it',!!nt&&nt.line&&nt.line.includes(nm),nt&&nt.line);
   /* gossip about it: only after the death notice, once */
   dthNoteSweep();const L2=S.logs.slice(0,5).map(txt);const t2=L2.find(l=>/Tang lễ|tang lễ|không được làm tang lễ|tẩm liệm/.test(l));
   ok('row2 step 2 (next buổi): the tang lễ line',!!t2,L2.join(' | '));
-  ok('row2 order: death line written before the tang lễ line',S.logs.findIndex(x=>/Nguyên do: được tìm thấy chết/.test(txt(x)))>S.logs.findIndex(x=>txt(x)===t2),'');
+  ok('row2 order: death line written before the tang lễ line',S.logs.findIndex(x=>/Nguyên do: được (tìm thấy|phát hiện) chết/.test(txt(x)))>S.logs.findIndex(x=>txt(x)===t2),'');
   /* the gossip filter: a mood line about a dead person passes once */
   ok('row2 gossip gate installed',typeof mckLeak==='function'&&String(mckLeak).includes('dthGos'),'');
   /* a death the site already wrote (jmort-like line) gets the notice but no second Sổ line */
@@ -83,7 +83,7 @@ for(const [dn,w,h] of DEV){const ctx=await b.newContext({viewport:{width:w,heigh
  for(const r of R2.out){console.log((r.ok?'PASS':'FAIL')+` [${dn}] ${r.n}${r.ok?'':' — '+r.d}`);if(!r.ok)fails++}
  await p.waitForTimeout(400);await shot('emp2');
  const R3=await p.evaluate(async()=>{const out=[];const ok=(n,c,d)=>out.push({n,ok:!!c,d:d==null?'':String(d).slice(0,300)});
-  chooseM(0);ok('row9 card 3 = her fate (the life ends or the succession choice opens)',S.dead||(S.succ&&S.succ.on),JSON.stringify({dead:S.dead,fate:S.fate,succ:!!S.succ}));try{showModal();render()}catch(e){}return{out}});
+  chooseM(0);await new Promise(r=>setTimeout(r,80));ok('row9 card 3 = her fate (the life ends or the succession choice opens)',S.dead||(S.succ&&S.succ.on),JSON.stringify({dead:S.dead,fate:S.fate,succ:!!S.succ}));try{showModal();render()}catch(e){}return{out}});
  for(const r of R3.out){console.log((r.ok?'PASS':'FAIL')+` [${dn}] ${r.n}${r.ok?'':' — '+r.d}`);if(!r.ok)fails++}
  await p.waitForTimeout(500);await shot('emp3');
  console.log(`[${dn}] page errors: ${errs.length}${errs.length?' — '+errs.join(' || '):''}`);errsAll+=errs.length;await ctx.close()}
