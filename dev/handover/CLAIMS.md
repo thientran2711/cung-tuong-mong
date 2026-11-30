@@ -926,3 +926,46 @@ D-BACK («Đòi lại chứng cứ» 3 tiers) | review/d-back | session_018GAZkC
 D-NOTICE-FIX (NOTICE-SEQ #1/#5/#6/#10) | review/d-notice-fix | session_01964izFF9sebwfHgkJss9jR | RUNNING | 30/11 03:51Z
 EV-SPEECH-2 (OD L2845/L2849) | review/ev-speech-r2 | session_01964izG2acbMrXuQdnrh77D | RUNNING | 30/11 03:51Z
 B-N7B-PARITY (law 1 role-parity open list family on LIVE; TASKS_OPEN N7b) | review/n7b-parity | session_01N1tNP3d7u4gLF2nSuN2w3V | RUNNING | 30/11 08:50Z
+F-QC (quickcheck/browser-leg runner, STANDING ORDER MAIN 213 05:18Z) | n/a (reports only) | session_01UV1Szj7LCCkvpgEoK1ejK3 | RUNNING | 30/11 05:27Z
+E-N2-NIGHT (TASKS_OPEN N2 nights: Đêm nay 1-tap, Chặn ngự giá/Tranh sủng revive, HT company + KSP info ≤2) | review/e-n2-night | session_018GAZkCDFEHkpYgoJH7hK8F (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:28Z
+E-N3-THAI (TASKS_OPEN N3 Giữ thai guard + one Cầu tự set + Thái y info) | review/e-n3-thai | session_018GAZkAVFadDx2bUaZ4E4nQ (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:28Z
+E-N4-SERV (TASKS_OPEN N4 area (b) Phận sự 9→3, Lãnh cung 7→3, Thêm người hầu) | review/e-n4-serv | session_018GAZkCdfuUKqrR5hVG8skb (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:28Z
+E-N6-EXCESS (TASKS_OPEN N6 excess audit, report only) | reports/excess-audit.md | session_018GAZkBi1a2EgEynsjWUaum (sonnet, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:28Z
+E-N15-PHUC (N15 Phúc duyên deck phase 1 + N16 rare card-acts list) | review/e-n15-phuc | session_018GAZkBJjb6NCxUyF4R7Ccb (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
+E-N17-EMPDAY (N17 BAL.empSched) | review/e-n17-empday | session_018GAZkBM11ritQhUZviocvN (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
+E-N18-STAGE (N18 sắc phong stage + N23 toilette mock-stage) | review/e-n18-stage | session_018GAZkAn39E1q9s9K1sdDsg (sonnet, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
+E-N19-ART (N19 selx art wiring + N20 cổ trang loading lines) | review/e-n19-art | session_018GAZkAMWFeiifzzGpKGFpw (sonnet, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
+E-N21-IPAD4 (N21 4-people samples iPad) | review/e-n21-ipad4 | session_018GAZkAE6GRWCRLkibBDEYU (sonnet, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
+E-N22-TRUNGSINH (N22 research only) | reports/trungsinh.md | session_018GAZkC3JC21wJunH4dTiUG (sonnet, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
+- (30/11 05:52Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-IPAD (kit hand under keeper B-KIT-ROWS sign-off; TASKS_OPEN N9 .khbc lift plate · N10 kg82Canvas mini-game board · N11b one row per flat set · N12 person panel no-scroll; branch review/kit-ipad-fit-r1) · B-MAID-ACCUSE (N7 law 1 NPC maid accuse; review/maid-accuse-r1 → RV-217) · B-RV-1 (B reviewer; reviews B RV READYs; never the author) · B-QC (B quickcheck/browser-leg runner).
+E2-N1-RIVAL (TASKS_OPEN N1 area (a) HH + rival button merge, helping Foreman D) | review/e2-n1-rival | session_01DgYSWprQCABQwyNzSzapPs (opus, Foreman E2 session_01DgYSWnN256CtZ3tqnKQQ9j) | DONE RV READY 7048800f | 30/11 05:44Z
+RV-E2-1 (reviewer review/e-n19-art c04f0105) | reports/e-n19-art-rv-e2.md | session_01DgYSWkcD3cgXRhUQmdJVbU (sonnet, Foreman E2) | DONE PASS | 30/11 05:57Z
+RV-E2-2 (reviewer review/e-n18-stage d73c90ab) | reports/e-n18-stage-rv-e2.md | session_01DgYSWmCKu1qQG7JW4JSPcX (sonnet, Foreman E2) | DONE PASS | 30/11 06:12Z
+E2-N2-NIGHT-2 (N2 successor) | review/e-n2-night | session_01DgYSWm9w29wcuGCz9EBGY3 (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
+E2-N4-SERV-2 (N4 successor) | review/e-n4-serv | session_01DgYSWpFaCG4wKGvwPMDHdk (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
+E2-N3-THAI-2 (N3 successor) | review/e-n3-thai | session_01DgYSWpPtVt9QUQqwQWzqa8 (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
+E2-N17-EMPDAY-2 (N17 successor) | review/e-n17-empday | session_01DgYSWpmTnRB9GBXBwX6zBm (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
+E2-N15-PHUC-2 (N15 successor) | review/e-n15-phuc | session_01DgYSWkUdPegMM4SEuz7qz9 (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
+- (30/11 06:16Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-ROWS-2 = THE kit keeper (successor of 4AXXh6Nj), r2 on review/kit-tier-rows-r1 553fd2e2: plaque face Tốn/Được/Mất (63 cards) + N8 markTxt band + ONE-door tier RANGE · B-RV-2 = 2nd B reviewer (first: kit-tier-rows-r1 553fd2e2).
+F-RV2 (F reviewer, successor of F-KHOST-RV; BUOI-PERF re-review) | n/a | session_01UV1SzhggabQbD1p7ThuSFG | RUNNING | 30/11 06:27Z
+RV-E2-3 (reviewer review/staff-cap-2 9ee4d62b) | reports/staff-cap-2-rv-e2.md | session_01DgYSWnMCUKsgkMzvU6oMzN (opus, Foreman E2) | DONE PASS 30b41396 | 30/11 06:30Z
+RV-E2-4 (reviewer review/e-n17-empday da412ba9) | reports/e-n17-empday-rv-e2.md | session_01DgYSWnPtgi743jwdVCXsco (opus, Foreman E2) | DONE PASS 60ebad77 | 30/11 06:38Z
+- (30/11 06:48Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-TOPBAR = kit hand (keeper B-KIT-ROWS-2 signs off) — S7 owner 30/11 ~06:10Z: TOP BAR always visible, no frame/dialog/modal/scene/plaque/overlay covers it; branch review/kit-topbar-r1.
+RV-E2-5 (reviewer review/e-n4-serv 80661e5f) | reports/e-n4-serv-rv-e2.md | session_01DgYSWmimEMuB6VgwMmDiyu (opus, Foreman E2) | DONE PASS d79ab72d | 30/11 06:44Z
+D «Chứng cứ» door (EVID-TRADE + 3-pool + Vu/Minh oan + D-BACK + act-card3 fixes) | review/d-evid-door | session_01964izF5gMtmR7opKzzoNNN | RUNNING | 30/11 06:51Z
+RV-E2-6 (reviewer review/preg-roads 35572c6e) | reports/preg-roads-rv-e2.md | session_01DgYSWmnJZDbaNTURH3UYYT (opus, Foreman E2) | RUNNING | 30/11 07:07Z
+RV-E2-7 (reviewer review/conc-up3 c3df7401) | reports/conc-up3-rv-e2.md | session_01DgYSWnA8iTgYrrpxDXnC1P (opus, Foreman E2) | DONE FAIL perf | 30/11 07:07Z
+RV-E2-8 (reviewer review/e-n15-phuc 6bf3be36) | reports/e-n15-phuc-rv-e2.md | session_01DgYSWopng3DAX2HYpHcAo5 (opus, Foreman E2) | RUNNING | 30/11 07:15Z
+RV-E2-9 (reviewer review/e-n3-thai ee2ff664) | reports/e-n3-thai-rv-e2.md | session_01DgYSWoFMWktR7muADcP2Bh (opus, Foreman E2) | RUNNING | 30/11 07:23Z
+RV-E2-10 (reviewer review/e-n2-night 79376548) | reports/e-n2-night-rv-e2.md | session_01DgYSWoh84YjZQHQfcvmk2v (opus, Foreman E2) | RUNNING | 30/11 07:24Z
+F-CORE seat (c) core find-ability (MAIN 214 SIMPLIFY ORDER 06:25Z; nights/preg/plots ≤2 taps + night contest card law-2 set) | review/f-core | session_01UV1SzjHRu2wHXSSGGtApsh | RUNNING | 30/11 07:27Z
+F-RV2 review night-twoway fa917db4 (MAIN 214 FOR FOREMAN F 06:53Z) | review/night-twoway | session_01UV1SzhggabQbD1p7ThuSFG | RUNNING | 30/11 07:27Z
+E2-SIMPLIFY-B (SIMPLIFY ORDER MAIN 214 06:25Z, area b + HT/TH/KSP/Thái y gaps + before/after list) | review/e2-simplify-b | session_01DgYSWn2cGUxkRAvCp2BpXi (opus, Foreman E2) | RUNNING | 30/11 07:35Z
+E2-N3-THAI-3 (fix RV-E2-9 FAIL 1..4, stack on preg-roads) | review/e-n3-thai | session_01DgYSWnjYdV5h8Zd4Hdnuru (opus, Foreman E2) | RUNNING | 30/11 07:37Z
+BUOI-PERF step (2) forced-layout/style writers (successor of BUOI-PERF-2) | review/buoi-perf-2 | session_01UV1Szk2E8J4MBRgWp2YMYi | RUNNING | 30/11 07:42Z
+E2-N15-PHUC-3 (fix RV-E2-8 FAIL 1..11) | review/e-n15-phuc | session_01DgYSWovs3xNi5LL9RiNiBh (opus, Foreman E2) | RUNNING | 30/11 08:10Z
+RV-E2-11 (reviewer review/d-evid-door a5c107c0, Foreman D) | reports/d-evid-door-rv-e2.md | session_01DgYSWpADUUTFCKxc7hFMAn (opus, Foreman E2) | RUNNING | 30/11 08:30Z
+E2-CONC-PERF (fix RV-E2-7 perf FAIL conc-up3) | review/conc-up3-r2 | session_01DgYSWmMGQt8qhhQ7TbWNnb (opus, Foreman E2) | RUNNING | 30/11 08:32Z
+RV-E2-12 (reviewer review/d-notice-fix e81af577, Foreman D) | reports/d-notice-fix-rv-e2.md | session_01DgYSWkbUA4f4BLUJJdSesa (opus, Foreman E2) | RUNNING | 30/11 08:34Z
+RV-E2-13 (reviewer review/e2-n1-rival 7048800f) | reports/e2-n1-rival-rv-e2.md | session_01DgYSWoLHB8rTLDv49oL4Te (opus, Foreman E2) | RUNNING | 30/11 08:36Z
+E2-STAFF-REFILL (RV-E2-3 follow-up: NPC household refill + pool exit) | review/e2-staff-refill | session_01DgYSWnzqtoyKezPcAowgud (opus, Foreman E2) | RUNNING | 30/11 08:46Z
