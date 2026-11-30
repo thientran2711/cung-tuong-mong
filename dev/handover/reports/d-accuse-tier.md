@@ -44,3 +44,9 @@ If RV finds more, the successor: worktree off review/d-accuse-tier; build OFFLIN
 Key code: jcharge chTierAt/chTierBy/chXNow/chMore/chPenShort/chLiteWhy/chSeatLoss/chFailWhy; jacct.js (chPunish weight-as-arg wrapper, notice rows «Giảm / hoãn» + «Ghế Hoàng hậu», wrapRes on ACT.accuse + ACT.trinhhh, judge, RCVJ.trinhhh «Bác», note() own log line, evidenceActs words); BAL.charge.more {per:2, top:"nang"}.
 Known, not mine: queenP() = rivals[0] only (tests must make rivals[0] the queen); kit card «Bán cho phe khác» Tốn shows only «Chứng cứ N»; kit evidence card has no «hỏng» row before the tap.
 - r3 FAIL 3dd59ff0 (r3-1): «Tố hụt» typed «Hoàng hậu quý ngươi -5» → measured change (aff before/after), dropped at 0; floor test cell. Fixed **ebe5c9e5** (current SSK). Handover above still valid (state sha now ebe5c9e5).
+
+## r5 — SSK 5190aabd (successor D-ACCUSE-TIER-2 session_01964izFF9sebwfHgkJss9jR, 30/11 ~03:20Z)
+PRIORITY #1 CHECK: OD L2868 | main jcharge/j8/jpun | review/d-accuse-tier ebe5c9e5 base, review/d-accuse-tier-rv sweep (r4-1..r4-7) reused as test cells | claims D-ACCUSE-TIER-2.
+Fix: one measured core for all miss lines (jacct msOf / msItems / missTxt + aRoll / punish capture), chBongTxt + chDelta (jcharge), j30 typed Danh dropped. Full table + tests: dev/ACCUSE_TIER_PROGRESS.md «r5» on review/d-accuse-tier.
+Build recipe (offline): build_site.sh minus assets.py; IMGJ = the CDN img/*.json list in the current sw.js (CDN index host blocked here). Worktree needs dev/{build,site,test,measure,kit,art} + rank + audio + icons.
+Tests: `node dev/test/accuse-tier.js <url> 755 1000 [shots]` and `1180 820` ALL PASS; MUTATE=1 → 4 FAIL; `python3 dev/test/accuse-tier-scan.py` 66 sites, 0.
