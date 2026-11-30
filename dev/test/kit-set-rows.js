@@ -36,10 +36,11 @@ const OFF={B4:[1]};
    const hostSel=await p.evaluate(hk=>{if(hk==='stage')return '#stage';if(hk==='pop'){const h=document.querySelector('#popw .kpc-host');if(!h)return null;h.setAttribute('data-ksr','1');return '[data-ksr="1"]'}const k=document.querySelector('.kpk');if(!k)return null;const h=k.parentElement;h.setAttribute('data-ksr','1');return '[data-ksr="1"]'},hk);
    if(ok!=='ok'||!hostSel){console.log(dev,hk,'host not reached',ok);tab.push([dev,hk,'-','host not reached']);bad++;continue}
    for(const [bk,names] of Object.entries(BOARDS)){
-    const m=await p.evaluate(({sel,names,off})=>{try{kitPick.destroy()}catch(e){}const host=document.querySelector(sel);
+    const m=await p.evaluate(({sel,names,off,hk})=>{try{kitPick.destroy()}catch(e){}let host=document.querySelector(sel);/* LC51-B-2 (harness only): a host re-rendered between boards (the pop card host after r6, also on review/kit-tier-rows-rvb3b) lost its mark → found again by the same rule */if(!host){if(hk==='stage')host=document.querySelector('#stage');else if(hk==='pop')host=document.querySelector('#popw .kpc-host');else{const k=document.querySelector('.kpk');host=k&&k.parentElement}if(host)host.setAttribute('data-ksr','1')}if(!host)return {nohost:1};
      const P=kitPick.open({host,acts:names.map((n,i)=>({id:'s'+i,n,pic:'',word:'Vững',ton:'1 khắc',off:off.includes(i),why:off.includes(i)?'Chưa làm được':''})),onPick:()=>{},dismiss:false});
      const hr=host.getBoundingClientRect();const N=[...P.el.querySelectorAll('.kpk-n')].map(n=>{const r=n.getBoundingClientRect(),bb=n.querySelector('.kfoc-t b');return {n:bb?bb.textContent.trim():'',l:r.left-hr.left,t:r.top-hr.top,r:r.right-hr.left,b:r.bottom-hr.top,cut:bb?bb.scrollHeight>bb.clientHeight+1:false}});
-     return {W:hr.width,H:hr.height,cols:P.G.cols,cw:P.G.cw,rows:P.G.rows,N}},{sel:hostSel,names,off:OFF[bk]||[]});
+     return {W:hr.width,H:hr.height,cols:P.G.cols,cw:P.G.cw,rows:P.G.rows,N}},{sel:hostSel,names,off:OFF[bk]||[],hk});
+    if(m.nohost){console.log(dev,hk,bk,'host not reached');tab.push([dev,hk,bk,'host not reached']);bad++;continue}
     await p.waitForTimeout(400);
     /* sets of this board (the kit title form) */
     const S=[];let cur=null,last=-1;const ord={'nhẹ':0,'vừa':1,'nặng':2};names.forEach(n=>{const t=(n.match(/ · (nhẹ|vừa|nặng)$/)||[])[1];if(!t){cur=null;return}/* same run rule as the kit (§98.1h) */const o=ord[t];if(!(cur&&o>last)){cur=[];S.push(cur)}cur.push(n);last=o});
