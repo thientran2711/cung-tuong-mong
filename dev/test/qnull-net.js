@@ -1,5 +1,5 @@
 /* qnull-net.js (d-ps-heir, flight play-stopper 28/11): a null / non-object card in the notice queue Q must never wedge the game.
-   Bug (LIVE fc921460, Fold kids-grow run): jdc «Y phục dự <tết>» borrow failed → Q.unshift(dcGateK(k)) with dcGateK = null → j3 showModal threw
+   Bug (LIVE fc921460, Fold kids-grow run): the jdc festival dress gate (removed by review/event-cull) borrow failed → Q.unshift(dcGateK(k)) with dcGateK = null → j3 showModal threw
    on m.cls (every later draw: jrf «RF modal», jdayq «dayq mine / wake»), j68 evGate on m.__seen → no dialog, «Chờ tin» greyed for ever.
    Family scan of the call sites: dev/test/qnull-scan.py. Net: jnolock kitQClean (outer showModal + evGate).
    Each case on a fresh page (a held draw — jrf result card, jdayq own screen — is a person's wait, not this bug):
