@@ -7,10 +7,10 @@ BAL.ffav={on:1,
  base:{sung:.25,sac:.2},              /* everyone's footing at the feast: Sủng + Sắc */
  luck:30,                              /* + 0..luck each, per feast */
  nhe:{tamco:.25,add:8},                /* Nhẹ: a courtesy — Tâm cơ part + a flat part */
- vua:{k:.6},                           /* Vừa: k × the talent score (her: the mini-game score when it plays) */
- nang:{add:30,tamco:.2,lo:45,loTc:.35,loMin:12},  /* Nặng: big part, but «lộ» = max(loMin, lo − Tâm cơ×loTc) % → part 0 + the named loss */
+ vua:{k:.75},                         /* Vừa: k × the talent score (her: the mini-game score when it plays) */
+ nang:{add:38,tamco:.2,lo:45,loTc:.35,loMin:12},  /* Nặng: big part, but «lộ» = max(loMin, lo − Tâm cơ×loTc) % → part 0 + the named loss */
  cost:{nhe:{kh:1},vua:{kh:2,suc:4},nang:{kh:2,suc:6}},
- win:{sung:3},                         /* the winner, on top of the night (jctn ctnWin) */
+ win:{nhe:{sung:2},vua:{sung:3},nang:{sung:4},none:{sung:2}},  /* the winner by her tier (rises with the tier, law 2), on top of the night (jctn ctnWin) */
  ghen:6,                               /* each attending rival when SHE wins (ghenUp) */
  hh:4,                                 /* rằm festivals: Hoàng hậu → winner (custom: rằm is her night) */
  lose:{nhe:[{danh:1},{th:1},{hh:1}],/* Nhẹ «được khen lễ độ»: the variant she needs most (owner 02:40Z: variants inside a tier) */vuaLast:{danh:-1},nangDanh:-3,nangTh:-4},

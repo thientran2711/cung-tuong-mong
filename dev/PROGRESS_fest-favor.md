@@ -31,3 +31,31 @@ NIGHT HOOK: ctnWin keeps the night; if tonight is already taken or the winner ca
 CODE: new dev/build/jffav.js wrapping j71 fPlan7 / fDay7 (+ confined case in its own endTurn hook) + BAL.ffav block; card built through rcpReg (save/reload); no j71 internals edited (EB edits j71 for contests). Assemble + sw cache bump as usual.
 ROBOT (step 3): per festival × N lives: card shown on every festival day she is free (0 missing), who wins the night (her by tier vs rivals), nights per tuần ≤1, contest+favour never same day, odds word vs real win rate per band, pageErr 0; real taps Fold 755x1000 + iPad 1180x820.
 QUESTIONS for MAIN 210: Q1 Vu Lan (rằm tháng 7, tháng cô hồn): owner row says winner thị tẩm THAT night; expert says wrong tone. Rec: keep owner's rule (same night, after the lantern rite) with chaste wording — or move Vu Lan's favour to «được giữ lại nghe kinh» (no night)? Q2 «Không dự» as a 4th exit row beside the 3 tiers (owner 02:05Z «Tham dự / Không tham dự») — rec: yes (it is not a tier).
+
+## STEP 2–3 DONE (30/11 ~03:20Z) — code + robot + real taps
+MAIN 210 OK 02:19Z (Q1 Vu Lan: kept to hear sutras + Sủng tonight, thị tẩm the NEXT night; Q2 «Không dự» row; (a) one result per tier; (b) Vu Lan Nặng = a real bold act «Xin cùng Hoàng thượng thả đèn đầu»; (c) Vừa = the same mini-game entry; (d) Tốn/thành/hỏng + odds word on every face) + owner 02:40Z (variants inside a tier, auto-picked).
+CODE (rebased on review/event-budget 3a74b618): dev/build/jbalff.js (BAL.ffav, every number) + dev/build/jffav.js (wraps j71 fPlan7 / fDay7, own endTurn hook) + assemble.py (after jctn). Contest list = BAL.evc.ctFest (EB) || BAL.ffav.contest; favour = complement.
+- Card (kit card row, ev "fest", headArt band): opening = the festival's own non-contest FV7 line + the feast; Nhẹ / Vừa / Nặng + «Không dự»; each face: odds word (Monte-Carlo vs the real attending rivals, seeded = the field shown) · tốn · thành (night + Sủng by tier 2/3/4; rằm: Hoàng hậu bất mãn −4) · hỏng (Nhẹ: được khen lễ độ, auto-variant Danh/Thái hậu/Hoàng hậu +1 = the one she needs most; Vừa: last = mất mặt Danh −1; Nặng: lộ = bị chê vượt phận Danh −3 / bị Thái hậu quở −4) + rủi ro line.
+- Vừa = startContest (same entry as contests; Lạp bát = Cắm hoa) with noCup:1 (no contest prizes / title, as the jpma duel) and the attending rivals on her talent scale (board order = true order).
+- Winner → jctn ctnWin (S.ntk; its own «not given» reason when she cannot serve); Vu Lan → S.ffav.nx → ctnWin next tuần. She absent / cấm túc / no card → the rivals still vie (law 1). Once per festival a year (fin guard).
+- Result: kit result toast (her Được/Mất); she won → jctn Kính sự phòng card; she lost → one short card naming who was noticed + the places.
+ODDS per tier (probe, her stats from bot play; ~7 attending rivals early): wk12 Nhẹ ~6 · Vừa 5–33 by talent · Nặng 28–41 | wk48 Nhẹ 5–17 · Vừa 29–68 · Nặng 12–62 | wk115 (Sủng 87, rank 5, ~3 rivals left) 47–95.
+ROBOT dev/measure/ffav-robot.js, 3 lives × 72 days each:
+| | Fold 755x1000 | iPad 1180x820 |
+|---|---|---|
+| favour days · cấm túc | 43 · 1 | 45 · 2 |
+| resolved | 40 | 38 |
+| double-resolved festivals | 0 | 0 |
+| days with 2 nights kept (ctnWin) | 0 | 0 |
+| her wins / NPC wins | 1 / 39 | 2 / 36 |
+| odds band vs her real wins (band: tries/wins) | 0:19/0 1:1/0 2:1/0 3:1/1 | 0:8/0 1:5/2 2:1/0 |
+| contest cards on favour days (EB seat) | 6 | 6 |
+| pageErr | 0 | 0 |
+(bot picks Nhẹ or Không dự almost always → few wins; per-tier odds above.)
+REAL TAPS dev/test/ffav-tap.js (act-audit scenario, Fold + iPad): Đoan ngọ Nặng → won → «đêm nay ngươi thị tẩm» / won but jctn «đêm nay ngươi không thể hầu giá» / lost → named winner; Trùng cửu Vừa → mini-game entry → podium with the real rivals, no contest prize; pageErr 0 both.
+OPEN (for RV-214 / MAIN):
+1. unresolved favour festivals 6 (Fold) / 10 (iPad): card made but never answered in robot play (bot, or a jevc hold out of Q?). No doubles after the fin guard. Check with EB's successor.
+2. Contest cards on favour days (EB seat): FX7 «Yến tiệc đầu xuân · Lời mời» lands on Lạp bát, the Tết contest invitation on Giao thừa.
+3. Vừa ends on the shared mini-game podium «Vinh danh · Nhất/Nhì/Tam» (kit part, prizes off): reads like a contest — keep (kit first) or a kit-keeper feast variant?
+4. Balance: early game she rarely wins (high-Sủng rivals); Nặng ~30–40 % is her road. Tunable in BAL.ffav.
+HANDOVER (worker rollover at ~29 % context): everything above is pushed; a successor reads this file + the jffav.js header.

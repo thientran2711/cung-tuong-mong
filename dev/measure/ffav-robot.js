@@ -13,7 +13,7 @@ const HOOK=`(function(){
  const sm0=showModal;showModal=function(){const r=sm0.apply(this,arguments);try{const m=Q[0];if(H.cur&&m&&typeof m==="object"&&!m.__ffS){m.__ffS=1;
    const f=festToday();const isF=f&&ffavIs(f.k);if(isF&&m.opts&&m.opts.some(o=>o.n==="Không dự"))H.cur.shown.push({d:wk(),k:f.k,n:m.opts.map(o=>o.n),x:m.opts.map(o=>o.x)});
    if(isF&&(m.pid==="j71i"||/Lời mời|Hội thi|· Thi /.test(m.t||"")))H.cur.ctDay.push({d:wk(),k:f.k,t:m.t})}}catch(e){}return r};
- const e0=endTurn;endTurn=function(){const w0=S&&!S.dead?wk():null;const r=e0.apply(this,arguments);try{if(H.cur&&S&&wk()!==w0){const f=festToday();if(f&&ffavIs(f.k))H.cur.days[wk()]={k:f.k,conf:!!(S.confined||S.out||S.dead)}}}catch(e){}return r};
+ const e0=endTurn;endTurn=function(){const w0=S&&!S.dead?wk():null;const r=e0.apply(this,arguments);try{if(H.cur&&S&&wk()!==w0){const f=festToday();if(f&&ffavIs(f.k))H.cur.days[wk()]=Object.assign(H.cur.days[wk()]||{},{k:f.k,y:S.year,conf:!!(S.confined||S.out||S.dead)})}}catch(e){}return r};
  const fd0=fDay7;fDay7=function(k){const m=fd0.apply(this,arguments);try{if(H.cur&&ffavIs(k)){const D=H.cur.days[wk()]||(H.cur.days[wk()]={k});D.made=!!m;D.cf=!!S.confined}}catch(e){}return m};
  const et1=endTurn;endTurn=function(){let left=null;try{left=H.cur?Q.filter(m=>m&&m.rk==="ffav").length:null}catch(e){}const w0=S&&wk();const r=et1.apply(this,arguments);try{if(H.cur&&left&&H.cur.days[w0])H.cur.days[w0].left=left}catch(e){}return r};
  window.__FFend=function(){if(S&&!S.dead&&H.cur&&wk()-H.cur.d0>=${WEEKS}){H.lives.push(H.cur);H.cur=null;Q=[];start()}else if(S&&S.dead&&H.cur){H.lives.push(H.cur);H.cur=null}};
@@ -34,7 +34,7 @@ const HOOK=`(function(){
  fs.writeFileSync(OUT,JSON.stringify(out));
  /* table */
  let fd=0,conf=0,shown=0,miss=[],rec=0,me=0,npc=0,dbl=0,ct=0;const byK={},byT={nhe:[0,0],vua:[0,0],nang:[0,0],none:[0,0]},od={};
- for(const L of out.lives){const sh=new Set(L.shown.map(x=>x.d));for(const d in L.days){fd++;const D=L.days[d];if(D.conf){conf++;continue}if(sh.has(+d))shown++;else miss.push(D.k+"@"+d)}
+ let unres=0,dup=0;for(const L of out.lives){const sh=new Set(L.shown.map(x=>x.d));const ry={};for(const r of L.rec){const q=r.k+':'+r.y;ry[q]=(ry[q]||0)+1}for(const q in ry)if(ry[q]>1)dup++;for(const d in L.days){fd++;const D=L.days[d];if(!ry[D.k+':'+D.y])unres++;if(D.conf){conf++;continue}if(sh.has(+d)||sh.has(+d+1))shown++;else miss.push(D.k+"@"+d)}
   for(const r of L.rec){rec++;(byK[r.k]=byK[r.k]||{me:0,npc:0})[r.w]++;r.w==="me"?me++:npc++;const T=byT[r.t||"none"];T[0]++;if(r.w==="me")T[1]++;if(r.od!=null){const w=Math.floor(r.od/14.3);(od[w]=od[w]||[0,0])[0]++;if(r.w==="me")od[w][1]++}}
   for(const d in L.ctn)if(L.ctn[d].length>1)dbl++;ct+=L.ctDay.length}
- console.log(JSON.stringify({vp:out.vp,lives:out.lives.length,favDays:fd,confined:conf,cardShown:shown,missing:miss.slice(0,10),resolved:rec,herWins:me,npcWins:npc,byFest:byK,byTier:byT,oddsBand:od,doubleNightDays:dbl,contestCardsOnFavDays:ct,pageErr:errs.length,sample:out.lives[0]&&out.lives[0].shown[0],s:Math.round((Date.now()-t0)/1000)}));await b.close()})().catch(e=>{console.error(e);process.exit(1)});
+ console.log(JSON.stringify({vp:out.vp,lives:out.lives.length,favDays:fd,confined:conf,cardShown:shown,missing:miss.slice(0,10),resolved:rec,herWins:me,npcWins:npc,byFest:byK,byTier:byT,oddsBand:od,doubleNightDays:dbl,unresolvedFest:unres,doubleResolved:dup,contestCardsOnFavDays:ct,pageErr:errs.length,sample:out.lives[0]&&out.lives[0].shown[0],s:Math.round((Date.now()-t0)/1000)}));await b.close()})().catch(e=>{console.error(e);process.exit(1)});

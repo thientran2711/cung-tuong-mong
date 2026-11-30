@@ -57,11 +57,12 @@ const RVp=id=>{try{return RV(id)}catch(e){return (rivals||[]).find(v=>v&&v.id===
 const fieldP=pp=>(pp.R||[]).map(([id,t])=>[RVp(id),t]).filter(([v])=>v&&present7(v));
 /* one draw: [{p,t,s,lo}] sorted */
 function draw(k,F,meT,meVs,r){const L=[];for(const [p,t] of F){const lo=t==="nang"&&r()*100<loCh(p);L.push({p,t,lo,s:lo?baseOf(p):baseOf(p)+part(k,p,t,p===S?meVs:null)+r()*B().luck})}return L.sort((a,b)=>b.s-a.s)}
+function npcDraw(k,pp){const r=rng7(pp.sd+7919);return draw(k,fieldP(pp),null,null,r)}
 function odds(k,pp,t){const F=[[S,t]].concat(fieldP(pp));const r=rng7(pp.sd+TIER.indexOf(t)*97+1);let w=0;const N=B().sims;for(let i=0;i<N;i++){if(draw(k,F,t,null,r)[0].p===S)w++}return oddsCl(Math.round(100*w/N))}
 /* the texts (law 3: what she pays / gets / risks, real numbers) */
 const fxT=o=>Object.entries(o).filter(([q])=>q!=="kh").map(([q,v])=>statTxt(q,v)).join(", ");
 function tonTxt(t){const c=B().cost[t];return `tốn: ${c.kh} khắc${c.suc?`, Sức -${c.suc}`:""}`}
-function winTxt(k){const nx=B().nextNight.includes(k);let s=nx?`thành: Hoàng thượng giữ lại nghe kinh, ${fxT(B().win)}, đêm sau thị tẩm`:`thành: đêm nay thị tẩm, ${fxT(B().win)}`;
+function winTxt(k,t){const nx=B().nextNight.includes(k);let s=nx?`thành: Hoàng thượng giữ lại nghe kinh, ${fxT(B().win[t])}, đêm sau thị tẩm`:`thành: đêm nay thị tẩm, ${fxT(B().win[t])}`;
  if(isRam(k)&&queenP()&&queenP()!==S)s+=`, Hoàng hậu bất mãn (thiện cảm -${B().hh})`;return s}
 function loseTxt(k,t){const L=B().lose;if(t==="nhe")return `hỏng: không mất gì, được khen lễ độ (${fxT(nheV(S))})`;if(t==="vua")return `hỏng: đứng chót thì mất mặt (${fxT(L.vuaLast)})`;
  const th=B().thFest.includes(k);return `hỏng: lộ thì ${th?`bị Thái hậu quở (${statTxt("th",L.nangTh)})`:`bị chê vượt phận (${statTxt("danh",L.nangDanh)})`} · rủi ro: ${actOf(k).risk}`}
@@ -70,23 +71,28 @@ const card=rcpReg("ffav",(k,pp)=>{if(!on()||!actOf(k)||!pp)return null;const A=a
  const flav=(()=>{try{const V=(FV7[k]||[]).filter(v=>v[0]!=="C");return V.length?V[pp.sd%V.length][2]:""}catch(e){return ""}})();
  const lbl=[A.n[0],vLabel(k,S),A.n[2]];
  const opts=TIER.map((t,i)=>{const p=odds(k,pp,t);const c=B().cost[t];
-  return {n:lbl[i],fx:c.suc?{suc:-c.suc}:{},od:p,x:`${word(p)} · ${tonTxt(t)} · ${winTxt(k)} · ${loseTxt(k,t)}`,go:()=>play(k,pp,t)}});
+  return {n:lbl[i],fx:c.suc?{suc:-c.suc}:{},od:p,x:`${word(p)} · ${tonTxt(t)} · ${winTxt(k,t)} · ${loseTxt(k,t)}`,go:()=>play(k,pp,t)}});
  opts.push({n:"Không dự",fx:{},x:"giữ khắc · không được không mất · đêm nay có thể về tay người khác",go:()=>fin(k,pp,null,null)});
  const who=F.length?`${F.length} phi tần dự yến: ${F.map(([v,t])=>v.name).join(", ")}.`:"Chưa phi tần nào khác dự yến.";
  return {t:`${fShort7(k)} · ${A.feast.split(",")[0]}`,h:`<p>${flav}</p><p>${A.feast}. Các phi tần dự yến đều mong lọt vào mắt Hoàng thượng; ai được ngài để ý nhất ${B().nextNight.includes(k)?"được giữ lại nghe kinh, đêm sau thị tẩm":"đêm nay được thị tẩm"}.</p><p class="past">${who} Bậc may rủi tính theo Sủng, Sắc và việc mỗi người chọn làm.</p>`,
   who:pEmp(),must:1,ev:"fest",headArt:{src:`img/ev-fest-${k}-b.webp`,label:fn},evId:"fest:"+k,opts}});
 /* Vừa = the talent mini-game when it plays (the SAME entry as contests: mgRun7 → startContest; Lạp bát = the Cắm hoa game) */
 function play(k,pp,t){const c=B().cost[t];try{spend(c.kh)}catch(e){}
- if(t==="vua"&&typeof mgOn7==="function"&&mgOn7()){const art=vk(k,S);mgRun7({title:fName7(k),big:false,fk:k,art,E:[S],kindOf:()=>art,pr:[],meB:0,
-   stakes:{win:Object.entries(B().win).map(([q,v])=>[NAMES[q],v]),top3:[],last:Object.entries(B().lose.vuaLast).map(([q,v])=>[NAMES[q],v]),paid:[["Sức",-c.suc]],note:"được Hoàng thượng để ý nhất: đêm nay thị tẩm"},
-   done:L=>{const me=L.find(x=>x.p===S);fin(k,pp,t,me?me.s:null)}});return}
+ if(t==="vua"&&typeof startContest==="function"){const art=vk(k,S),b=B(),hb=baseOf(S);const pre=npcDraw(k,pp);
+  /* the board shows the attending rivals on HER talent scale (their feast score minus her footing, ÷ k): the board's order = the true order */
+  const rv=pre.map(x=>{const sc=Math.max(0,Math.round((x.s-hb)/b.vua.k));return{id:x.p.id,name:x.p.name,face:pv(x.p),score:sc,talent:sc,prep:0,luck:0}});
+  try{startContest({art,artName:SC7[art].n,title:fName7(k),rivals:rv,noCup:1/* no contest prizes, no title: a feast, not a contest (owner 02:10Z) */,prep:0,talent:Math.round(SC7[art].f(S)),talentBy:det7(art,S),luck:J71.luck,big:false,fk:k,
+   stakes:{win:Object.entries(b.win.vua).map(([q,v])=>[NAMES[q],v]),top3:[],last:Object.entries(b.lose.vuaLast).map(([q,v])=>[NAMES[q],v]),paid:[["Sức",-c.suc]],note:"được Hoàng thượng để ý nhất: đêm nay thị tẩm"},
+   onDone:res=>{try{fin(k,pp,t,res&&typeof res.score==="number"?res.score:null,pre);showModal();render()}catch(e){console.error(e)}}});return}catch(e){console.error("ffav mg",e)}}
  fin(k,pp,t,null)}
 /* resolve the feast (her tier t or null = absent): rank, results, the night */
-function fin(k,pp,t,vs){const s=st();s.y[k]=S.year;const A=actOf(k),b=B();const F=(t?[[S,t]]:[]).concat(fieldP(pp));
- if(!F.length){log(`${fName7(k)}: không phi tần nào dự yến.`);return}
- const r=rng7(pp.sd+7919);const L=draw(k,F,t,vs,r);const w=L[0].p;const rows=[],ch=[];
+function fin(k,pp,t,vs,pre){const s=st();if(s.y[k]===S.year)return null;/* once per festival a year (a card answered late never resolves twice) */s.y[k]=S.year;const A=actOf(k),b=B();const N=pre||npcDraw(k,pp);
+ if(!t&&!N.length){log(`${fName7(k)}: không phi tần nào dự yến.`);return}
+ /* her entry: Vừa played = footing + k × her mini-game score (the game's own luck); else the same draw as everyone */
+ let me=null;if(t){if(t==="vua"&&vs!=null)me={p:S,t,lo:false,s:baseOf(S)+b.vua.k*vs};else me=draw(k,[[S,t]],t,null,rng7(pp.sd+4421))[0]}
+ const L=(me?[me]:[]).concat(N).sort((a,b2)=>b2.s-a.s);const F=L;const w=L[0].p;const rows=[],ch=[];
  /* winner */
- ap(w,b.win);ch.push(`${w===S?"Ngươi":w.name}: ${fxT(b.win)}`);
+ const wv=b.win[L[0].t]||b.win.none;ap(w,wv);ch.push(`${w===S?"Ngươi":w.name}: ${fxT(wv)}`);
  if(isRam(k)){const q=queenP();if(q&&q!==w){if(w===S){apply({hh:-b.hh});ch.push(`Hoàng hậu → ngươi: ${-b.hh}`)}else relAdd(w,q,-b.hh)}}
  if(w===S)for(const x of L)if(x.p!==S){const g=ghenUp(x.p,b.ghen,`ngươi được Hoàng thượng để ý ở ${fName7(k)}`,S);if(g)ch.push(`${x.p.name} ghen tức +${g}`)}
  /* losers: named result */
@@ -103,7 +109,9 @@ function fin(k,pp,t,vs){const s=st();s.y[k]=S.year;const A=actOf(k),b=B();const 
  const sl=t==="vua"?vLine(k,S):t?A.s[TIER.indexOf(t)]:"";const her=t?(w===S?`<p class="g">${sl} Hoàng thượng để ý ngươi nhất.</p>`:`<p>${sl} Nhưng người được để ý nhất là ${w.name}.</p>`):`<p>Ngươi không dự yến.</p>`;
  log(`${title}: ${w===S?"ngươi":w.name} được Hoàng thượng để ý nhất. ${ch.join("; ")}.`);
  try{if(window.__ffavRec)window.__ffavRec.push({k,d:wk(),y:S.year,t,w:w===S?"me":"npc",od:t?odds(k,pp,t):null,n:F.length,nx:b.nextNight.includes(k),ntk:S.ntk&&S.ntk.w===wk()?S.ntk.who:null})}catch(e){}
- if(t){Q.unshift({t:`${fShort7(k)} · Kết quả`,h:`${her}<p>${night}</p><p class="past">${rows.join("<br>")}</p><p class="past">${ch.join(" · ")}</p>`,who:pEmp()});try{showModal()}catch(e){}}
+ /* her result: the kit result toast shows her own Được / Mất; she WON → jctn's Kính sự phòng card follows (no second result card);
+    she LOST → one short card naming who won the night and the places (law 3: a real person) */
+ if(t&&w!==S){Q.unshift({t:`${fShort7(k)} · Người được để ý`,h:`${her}<p>${night}</p><p class="past">${rows.join("<br>")}</p><p class="past">${ch.join(" · ")}</p>`,who:pEmp()});try{showModal()}catch(e){}}
  return w}
 /* j71 wraps: no invitation for a favour festival; its day = the favour card */
 const p0=fPlan7;fPlan7=function(){try{if(on()){const n=nextT7(),f=festAt7(n.m,n.t);if(f&&isFav(f.k))return null}}catch(e){console.error(e)}return p0.apply(this,arguments)};
@@ -111,15 +119,12 @@ const d0=fDay7;fDay7=function(k){try{if(isFav(k)&&actOf(k)){const pp={k,sd:1+R(1
 /* tuần hook: (1) she cannot come (cấm túc: j71 pushes no card) → the rivals still vie (law 1); (2) Vu Lan next night */
 const e0=endTurn;endTurn=function(){const w0=S&&!S.dead?wk():null;const r=e0.apply(this,arguments);
  try{if(!on()||!S||S.dead||w0==null||wk()===w0)return r;const s=st();
-  const inQ=()=>{try{return Q.some(m=>m&&m.rk==="ffav")}catch(e){return false}};
-  /* a card made on an earlier day that never got an answer and is gone (dropped with a life switch / cleared queue): the rivals vied without her */
-  const P=s.pend;if(P&&P.d<wk()){if(s.y[P.k]!==P.y&&!inQ())fin(P.k,P.pp,null,null);s.pend=null}
   /* her festival day with no card for her (cấm túc, lãnh cung, not yet a consort…: j71 makes none) → the rivals still vie (law 1) */
   const f=festToday();if(f&&isFav(f.k)&&actOf(f.k)&&s.y[f.k]!==S.year&&!(s.pend&&s.pend.k===f.k&&s.pend.y===S.year)){const pp={k:f.k,sd:1+R(1e6)};pp.R=field(f.k,pp.sd);fin(f.k,pp,null,null)}
   if(s.nx&&s.nx.w<=wk()){const n=s.nx;s.nx=null;if(n.w===wk()){const p=n.who==="me"?S:RVp(n.who);if(p&&typeof ctnWin==="function")ctnWin(p,n.t)}}}catch(e){console.error("ffav tick",e)}return r};
 /* note: the j31 FESTEV light acts are no popups (jact2 moved them to the festival's place on Dư đồ: her own walk), so they stay. */
 /* testing */
-window.ffavIs=isFav;window.ffavAct=ACT;
+window.ffavIs=isFav;window.ffavAct=ACT;window.ffavOdds=function(k,t){const pp={k,sd:1+R(1e6)};pp.R=field(k,pp.sd);return [odds(k,pp,t),pp.R.length]};
 window.ffavDay=function(k){if(!S||!isFav(k))return false;const m=fDay7(k);if(!m)return false;Q.unshift(m);showModal();return true};
 window.ffavSim=function(k,t){const pp={k,sd:1+R(1e6)};pp.R=field(k,pp.sd);const w=fin(k,pp,t||null,null);return w===S?"me":w&&w.id};
 })();
