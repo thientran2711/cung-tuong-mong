@@ -476,7 +476,13 @@ function wkBookPages(){const d=wkBookData();const date=kitDate(S.month,S.year,S.
 /* ---------- the dawn: the book replaces the week panel; "Vào ngày mới" closes it and the day goes on ---------- */
 (function(){if(typeof dawn!=="function")return;const old=dawn;
  dawn=function(){let built;try{built=wkBookPages()}catch(e){console.error(e);return old.apply(this,arguments)}
-  S.wkSnap=wkSnap();try{const rt=$("rtoast");if(rt){rt.classList.remove("on");clearTimeout(window.__rtT)}document.body.classList.add("kbk-open")}catch(e){}let w=$("dawn");if(!w){w=document.createElement("div");w.id="dawn";w.className="dawn";document.body.appendChild(w)}
+  S.wkSnap=wkSnap();
+  /* K-SANG-NAY (MAIN 217 CA-B3, chain-audit §11): in the «Sáng nay» morning the book no longer opens by itself — it is kept for today and opens
+     on demand (the card's «Tuần lục» row, the stage rail «Tuần lục»): kbkWeekOpen() */
+  if(window.__snCollect){window.__kbkWeek={wk:wk(),built};return}
+  kbkWeekShow(built)};
+ window.kbkWeekOpen=function(){try{const W=window.__kbkWeek;const built=W&&W.wk===wk()&&W.built?W.built:wkBookPages();kbkWeekShow(built);return true}catch(e){console.error("kbkWeekOpen",e);return false}};
+ function kbkWeekShow(built){try{const rt=$("rtoast");if(rt){rt.classList.remove("on");clearTimeout(window.__rtT)}document.body.classList.add("kbk-open")}catch(e){}let w=$("dawn");if(!w){w=document.createElement("div");w.id="dawn";w.className="dawn";document.body.appendChild(w)}
   w.classList.add("kbkdawn");w.onclick=null;w.innerHTML=`<div class="dsky"><i class="lan l1"></i><i class="lan l2"></i><i class="lan l3"></i><i class="sun"></i></div>`;w.classList.remove("kbkskyd");{const sk=w.querySelector(".dsky"),fz=()=>w.classList.add("kbkskyd");if(sk)sk.addEventListener("animationend",fz,{once:true});setTimeout(fz,3600)}
   w.hidden=false;w.classList.toggle("rm",reducedMotion());void w.offsetWidth;w.classList.add("on");
   const tok=w.__kbkTok={};const bk=kitBook({pages:built.pages,head:built.head,host:w,label:"Tuần lục",onClose:()=>{if(window.__kbk===bk)window.__kbk=null;/* F10: a closed book holds nothing (its sheets, pictures and page HTML were kept alive through window.__kbk until the next week) */if(w.__kbkTok!==tok)return;document.body.classList.remove("kbk-open");w.classList.remove("on");setTimeout(()=>{if(w.__kbkTok!==tok)return;w.hidden=true;w.innerHTML=""},reducedMotion()?0:350)}});
