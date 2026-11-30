@@ -42,16 +42,26 @@ function capTrim(p,stay){const gone=[];try{if(!p||!Array.isArray(p.staff)||p.coo
  const keep=s=>(s===stay||s.home?5000:0)+(s.spyFor==="me"?1000:0)+(s.lover?200:0)+(s.loyal||0);
  [["maid",0],["eunuch",1]].forEach(([role,i])=>{while(h[i]>c[i]){const L=p.staff.filter(s=>s&&s.role===role&&!s.eid&&!s.coop).sort((a,b)=>keep(a)-keep(b));if(!L.length)break;
   const x=L[0];p.staff.splice(p.staff.indexOf(x),1);h[i]--;x.spyFor=x.spyFor==="me"?null:x.spyFor;delete x.home;gone.push(x);
-  try{if(x.fid&&typeof figUsed==="function"&&!(window.COOPW&&COOPW.on&&COOPW.seat==="b")){const U=figUsed();const k=U.indexOf(x.fid);if(k>=0)U.splice(k,1)}}catch(e){}}});
+  /* RV-E2-3: she still lives (an NPC household or the pool) — her face stays held; it is freed only if she went nowhere */if(!srvRehome(x,p))try{if(x.fid&&typeof figUsed==="function"&&!(window.COOPW&&COOPW.on&&COOPW.seat==="b")){const U=figUsed();const k=U.indexOf(x.fid);if(k>=0)U.splice(k,1)}}catch(e){}}});
  if(p===S&&gone.length)capTell(gone,c);
  for(const s of p.staff){const i=s&&s.role==="maid"?0:1;if(s&&s.home&&h[i]<=c[i])delete s.home}}catch(e){console.error("capTrim",e)}return gone}
+/* LAW 6c (a servant who leaves still exists somewhere; review/staff-cap-2, OD 30/11 ~05:50Z table cut): every servant Nội vụ phủ takes out of a
+   household over the table (capTrim, the cold palace) goes to a REAL place — another living consort's household with room for her kind
+   (two-way: NPCs too), else back into the Nội vụ phủ pool (S.npool, marked kept so the monthly refill never drops her; hiring / an NPC fill
+   takes her from there). x.went = where she went (named in the notice). Returns "h" (a household) / "p" (the pool) / "" (nowhere: no S). */
+function srvRehome(x,from){try{if(!x||x.coop)return"";const i=x.role==="maid"?0:1,guest=!!(window.COOPW&&COOPW.on&&COOPW.seat==="b");
+ if(!guest&&typeof rivals!=="undefined"){const D=rivals.filter(v=>v&&v!==from&&v!==(S&&S.thO)&&v.alive!==false&&!v.out&&!v.coop&&Array.isArray(v.staff)&&hhHas(v)[i]<capOf(v)[i]);
+  if(D.length){const v=D.sort((a,b)=>(rkOf(b)||0)-(rkOf(a)||0))[0];v.staff.push(x);x.went=v.name;delete x.kept;return"h"}}
+ if(S&&typeof npool==="function"){const P=npool();(P[x.role]=P[x.role]||[]).push(x);x.kept=1;x.went="";return"p"}}catch(e){console.error("srvRehome",e)}return""}
+/* where she went, as she reads it */
+function srvWent(s){return s&&s.went?`sang hầu bên ${s.went}`:"về Nội vụ phủ chờ chia việc"}
 /* the one way she is told that Nội vụ phủ took servants back (capTrim; jstaff fitCap goes through capTrim) */
 function capTell(gone,c){c=c||capOf(S);const T=gone.filter(s=>(s.loyal||0)>=BAL.promo.trimTrust),O=gone.filter(s=>!T.includes(s));
- log(`Nội vụ phủ định lại kẻ hầu theo phẩm vị: ${gone.map(s=>s.name).join(", ")} được điều sang hầu nơi khác.`);
+ log(`Nội vụ phủ định lại kẻ hầu theo phẩm vị: ${gone.map(s=>`${s.name} ${srvWent(s)}`).join("; ")}.`);
  if(O.length){const nm=O.map(s=>s.name).join(", ");try{if(typeof kitPanel==="function")kitPanel({kind:"notice",title:"Nội vụ phủ điều người",sub:"Định lại kẻ hầu theo phẩm vị",subject:pServ(O[0]),
-   facts:[capLaw(c),`${nm} ${O.length>1?"đều ":""}được điều sang hầu nơi khác.`],btn:"Đã hiểu"});
-  else Q.push({t:"Nội vụ phủ điều người",who:pServ(O[0]),h:`<p>Nội vụ phủ định lại số kẻ hầu theo phẩm vị của ngươi. ${nm} được điều sang hầu nơi khác.</p>`,btn:"Đã hiểu"})}catch(e){console.error("capTell",e)}}
- for(const s of T)Q.push({t:"Nội vụ phủ điều người",who:pServ(s),h:`<p>Nội vụ phủ định lại số kẻ hầu theo phẩm vị của ngươi. ${s.name} phải sang hầu nơi khác.</p><p>${s.name} quỳ lạy từ biệt: “Nô tỳ đi rồi, xin chủ tử giữ gìn. Có việc gì, chủ tử cứ sai người gọi, nô tỳ vẫn nhớ ơn.”</p>`,btn:"Đành vậy"});/* SELSCENE-15: capSweep runs after render / nextBuoi — a card pushed here was never shown (co-op guest: her step waited on it for ever) */try{if(Q.length){const M=document.getElementById("modal");if(M&&M.hidden)setTimeout(()=>{try{if(Q.length&&M.hidden)showModal()}catch(e){}},0)}}catch(e){}}
+   facts:[capLaw(c)].concat(O.map(s=>`${s.name} ${srvWent(s)}.`)),btn:"Đã hiểu"});
+  else Q.push({t:"Nội vụ phủ điều người",who:pServ(O[0]),h:`<p>Nội vụ phủ định lại số kẻ hầu theo phẩm vị của ngươi. ${O.map(s=>`${s.name} ${srvWent(s)}`).join("; ")}.</p>`,btn:"Đã hiểu"})}catch(e){console.error("capTell",e)}}
+ for(const s of T)Q.push({t:"Nội vụ phủ điều người",who:pServ(s),h:`<p>Nội vụ phủ định lại số kẻ hầu theo phẩm vị của ngươi. ${s.name} phải ${srvWent(s)}.</p><p>${s.name} quỳ lạy từ biệt: “Nô tỳ đi rồi, xin chủ tử giữ gìn. Có việc gì, chủ tử cứ sai người gọi, nô tỳ vẫn nhớ ơn.”</p>`,btn:"Đành vậy"});/* SELSCENE-15: capSweep runs after render / nextBuoi — a card pushed here was never shown (co-op guest: her step waited on it for ever) */try{if(Q.length){const M=document.getElementById("modal");if(M&&M.hidden)setTimeout(()=>{try{if(Q.length&&M.hidden)showModal()}catch(e){}},0)}}catch(e){}}
 /* the household law as she reads it, from the one table (BAL.promo.cap via capOf) */
 function capLaw(c){let w="";try{w=S.out?"Ở lãnh cung":`Phẩm ${typeof prRankName==="function"?prRankName(rkOf(S)):RANKS[Math.max(0,Math.min(RANKS.length-1,S.rank|0))].n}`}catch(e){}
  return `${w||"Phẩm vị này"} theo lệ giữ ${c[0]} cung nữ (kể cả cung nữ thân tín)${c[1]?`, ${c[1]} thái giám`:", không có thái giám"}.`}
