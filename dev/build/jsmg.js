@@ -70,6 +70,10 @@ function herGame(mode,o,cb){const B=M();const kind=B.art&&B.art[mode];const nm=m
 window.stealMgPlay=herGame;
 /* is her steal game really running? (jnf heal, review/fix-evening-softlock): BUSY with no game layer on screen (#kg82 closed without its onDone,
    or a reload: BUSY is not saved) is no game — BUSY drops so the next try can play */
+/* NIGHT-TWOWAY (law 1): her try on a ledger night (jnf ldMine) plays the SAME one short game first, as her played-tối try does and as every
+   NPC try of that night rolls (nfCtxUp npcUp); done() resolves the night; the rung lives only for that one resolve */
+window.nfLdGame=function(mode,done){try{if(BUSY||CO()){done();return}const o=typeof stealShown==="function"?stealShown(S,mode):o0(S,mode);
+ herGame(mode,o,up=>{NFUP=up?{d:day(),mode,up,ld:1}:null;try{done()}finally{if(NFUP&&NFUP.ld)NFUP=null}})}catch(e){console.error(e);try{done()}catch(e2){}}};
 window.stealMgBusy=function(){if(BUSY&&typeof window.__smgFake!=="function"&&!document.getElementById("kg82"))BUSY=0;return !!(BUSY||PEND)/* PEND: her pick is being recorded inside chooseM, the game opens right after */};
 
 /* her Hành sự deck cards (j2 deal; j75 marks them __steal where its buổi check matches): the game first, then the card as before with that try's odds */
@@ -103,7 +107,9 @@ const isGuest=()=>!!CO()&&!isHost();
 const VALIDM=v=>v==="feign"||v==="road"||v==="keep"?v:null;
 function nfCtxUp(a,mode){if(typeof window.nfStep!=="function"||!a)return null;
  const live=inResolve();if(!live&&!PASS)return null;
- if(a===S){if(live&&NFUP&&NFUP.d===day()&&NFUP.mode===mode)return{mode,up:NFUP.up,by:"mg"};return null}
+ if(a===S){if(live&&NFUP&&!NFUP.ld&&NFUP.d===day()&&NFUP.mode===mode)return{mode,up:NFUP.up,by:"mg"};
+  /* NIGHT-TWOWAY: her try on a ledger night rides in the NPC pass (jnf ldMine → stealPassNF me): her own game's rung, as the NPCs get theirs there */
+  if(PASS&&NFUP&&NFUP.ld&&NFUP.d===day()&&NFUP.mode===mode)return{mode,up:NFUP.up,by:"mg"};return null}
  if(a.coop){if(live&&FRUP&&FRUP.d===day()&&FRUP.mode===mode)return{mode,up:FRUP.up,by:"friend"};return null}
  const key=`${day()}|${a.id}|${mode}`;
  if(!NPCR.has(key)){if(NPCR.size>400)NPCR.clear();const up=npcUp(a,mode);NPCR.set(key,up);stat({w:day(),who:a.id,mode,up,by:"npc",path:live?"nfResolve":"nfPass"})}
