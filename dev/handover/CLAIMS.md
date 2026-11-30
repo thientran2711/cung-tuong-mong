@@ -1001,3 +1001,4 @@ E2-EVID-DOOR-3 (fix RV-E2-18 FAIL 1..4, Foreman D area) | review/d-evid-door | s
 LD-1 (FOREMAN D lander, OD 30/11 ~14:30Z throughput ruling; first unit d-notice-fix-rv-e2 6da4c12f) | review/ld1-bundle-* | session_01964izF1y7iWZbfqQ74J8jk (sonnet, Foreman D) | RUNNING | 30/11 14:45Z
 EV-TALK (dialogue-scene rebuild wiring, OD 30/11 ~12:55Z/~13:05Z/~13:15Z; on B-KIT-TALK/B-KIT-FLIP parts) | review/ev-talk | session_01964izF9Lt5e19JoQL72PAW (opus, Foreman D) | RUNNING | 30/11 14:45Z
 EV-CHOICE3 (event/dialogue cards ≥4 choices → one flat set ≤3, law 2 + OD L2897) | review/ev-choice3 | session_01964izCtrgQ4495atYqwZnY (opus, Foreman D) | RUNNING | 30/11 14:45Z
+- CLAIM LC51 session_018GAZk8rXTazEYadLxt5u6i (MAIN 216, 30/11 15:06Z): bundle L1 preg-card f2dac69c + L3 event-cull 2c51a07f + L4 d-accuse-tier d14d65c5
