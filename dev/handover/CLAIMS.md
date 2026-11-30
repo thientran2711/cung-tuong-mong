@@ -981,4 +981,4 @@ F-RV3 (reviewer BUOI-PERF step 2 review/buoi-perf-2 6525d653) | n/a | session_01
 B-KIT-PERF (kit hand: K-PERF-RECALC #3/#1/#4 iPad style-recalc kit CSS, Foreman F request 10:39Z) | review/kit-perf-recalc | session_01N1tNP6Lc4Zdw7uiUoMWFHe | RUNNING | 30/11 10:45Z
 RV-D-EVSPEECH (reviewer review/ev-speech-r2 56afed28, Foreman D) | review/ev-speech-r2-rvd | session_01964izDT89RP4fWh5QdKyPA (opus, Foreman D) | RUNNING | 30/11 11:45Z
 EV-SPEECH-3 (EV-SPEECH-2 item b: iPad two-pane for long-story rd cards, kit hand jkdvch) | review/ev-speech-r3 | session_01964izDxvnHF6QxBSZiPnc7 (opus, Foreman D) | RUNNING | 30/11 11:45Z
-B-KIT-ROWS-4 (kit keeper r4: finish r3 98cc09ee badge-hand iPad clip regression + KIT READY; KEEPER OKs D jkdvch ev-speech-r2/r3, E2-N1-RIVAL-3; Kho bài card face) | review/kit-tier-rows-r3 | Foreman B R4c2 / opening | RUNNING | 30/11 11:50Z
+B-KIT-ROWS-4 (kit keeper r4: finish r3 98cc09ee badge-hand iPad clip regression + KIT READY; KEEPER OKs D jkdvch ev-speech-r2/r3, E2-N1-RIVAL-3; Kho bài card face) | review/kit-tier-rows-r3 | session_01N1tNP3KVjvYeuK9RHggtNZ | RUNNING | 30/11 11:50Z
