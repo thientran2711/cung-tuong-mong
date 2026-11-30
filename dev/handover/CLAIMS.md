@@ -1082,3 +1082,4 @@ EV3-APPLY (push helper: apply EV-CHOICE3-3 patches jev3 + tap2 on review/ev-choi
 RV-E2-40 (reviewer review/e2-preg-taps bede639e, CA-E3/E4) | reports/e2-preg-taps-rv-e2.md | session_01DgYSWntTAaBvEJR2b6yD1S (opus, Foreman E2 c5) | RUNNING | 30/11 23:24Z
 D-CHAIN-4 (successor D-CHAIN-3: door hint Tốn khắc/Đức, K-HINT-ROAD kit request, d-chain real-tap case, LIVE merge + gates) | review/d-chain-r2 (from 85fe305a) | session_01964izCJ6QA9bH8ykUPXHrb (opus, Foreman D c2) | RUNNING | 30/11 23:25Z
 RV-D-7 (reviewer review/ev-choice3-r2 0507fa27, after RV-D-2 FAIL) | reports/ev-choice3-r2-rv7.md | session_01964izFVED5uEnnGdobGcx2 (opus, Foreman D c2) | RUNNING | 30/11 23:31Z
+B-COOP-THING-5 (W8 coop thin-g relive: g4/g4s G3 host mkSync fix + LIVE 541d6edc merge) | review/coop-thin-g-relive-r1 | session_01N1tNP4DBGNM4iKmN5snkeC (opus, FOREMAN B c4) | RUNNING | 30/11 23:43Z
