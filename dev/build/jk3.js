@@ -528,7 +528,10 @@ function k3CatTabs(){try{const P=$$("panel");if(!P)return;P.querySelectorAll(".c
  cards.forEach(b=>{b.hidden=!(cur==="all"||(b.dataset.kart||"khac")===cur);const g=b.disabled||b.classList.contains("kdis");const o=cur==="all"&&g?"1":"";if(b.style.order!==o)b.style.order=o})});(window.renderAfter||((k,g)=>g()))("kitTabStick",kitTabStick)/* oi-render: reads the panel height — at the end of a render */}catch(e){console.error("k3CatTabs",e)}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".kcattabs [data-kcat]");if(!b)return;e.stopPropagation();const row=b.closest(".kcattabs");
  try{localStorage.setItem(row.dataset.key,b.dataset.kcat)}catch(x){}k3CatTabs()},true);
-if(typeof renderPanel==="function"){const r0=renderPanel;renderPanel=function(){const r=r0.apply(this,arguments);try{setTimeout(k3CatTabs,0)}catch(e){}return r}}
+/* review/scroll-keep: the chip row + the category filter are applied in the SAME task as the render (renderAfter: at the end of the outermost render,
+   before the kept scroll is set again; at once outside a render). Before (setTimeout 0; dropped in scroll-keep2: a second full pass per redraw, LC46 long-task note; the panel MutationObserver below still re-runs it) the list
+   stood first unfiltered and without its row, then shrank: the kept scroll was clamped there (Hành sự «giựt ngược lên hàng đầu»). */
+if(typeof renderPanel==="function"){const r0=renderPanel;renderPanel=function(){const r=r0.apply(this,arguments);try{(window.renderAfter||((k,g)=>g()))("k3cat",k3CatTabs)}catch(e){}return r}}
 try{const P0=$$("panel");if(P0)new MutationObserver(()=>{clearTimeout(window.__k3ct);window.__k3ct=setTimeout(k3CatTabs,30)}).observe(P0,{childList:true,subtree:true,attributes:true,attributeFilter:["data-kart","disabled","class"]})}catch(e){}
 const cssC=document.createElement("style");cssC.id="k3-cattabs";cssC.textContent=`
 /* KIT RULE (owner 11/15, markups 1115-inv-markup + 1115-tabrow-gap): the category tab row

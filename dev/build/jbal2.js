@@ -29,7 +29,12 @@ BAL.kring={dimB:.48,dimS:.6,
  /* OWNER 26/11 ~21:45Z «3 size … small là những người ở xa, medium là những người ở gần hơn, large là những người mà tôi đang chọn»: EXACTLY 3 figure sizes in every ring
     (người · nhóm · bảo vật · danh hiệu · dung mạo): L = the front (the one she is choosing; ×1 = the LIVE stage size), M = the nearer ones (|seat| ≤ near), S = the far ones;
     dim follows the same tiers (dimL none, dimM light, dimS most = the full dim copy); between seats (while turning) the size/dim slide from one tier to the next */
- szL:1,szM:.66,szS:.46,near:1,dimL:0,dimM:.45,dimS:1};
+ szL:1,szM:.66,szS:.46,near:1,dimL:0,dimM:.45,dimS:1,
+ /* WHEEL CAP PER DEVICE (owner OD 29/11 ~20:12Z «cứ 7 món người gì đó thì ok» + CANON OVERWRITE ~20:13Z «12 người hay 7 người thì nó phụ thuộc vào cái iPad hay là cái điện
+    thoại màn hình dọc»; KK89 wheel audit): a ring (vòng người · vòng bảo vật) only for a FILTERED set of at most maxWheel[device] choices — kv1 (Fold / portrait) 7, kv2 (iPad
+    landscape) 12; a bigger set = the old grid / list; a crowded place with more people = vòng nhóm (each group ≤ the cap). minWheel = fewest people a stage-figure tap rings
+    (fewer = her plain kit card, MAIN rec on audit row 11). Read only through kitWheelMax / kitWheelFits (jkring.js). */
+ maxWheel:{kv1:7,kv2:12},minWheel:3};
 /* ACT SPLIT (jact wave 1, jact2 waves 2-3; owner-approved split 16/11). "!" happenings on Dư đồ: hapP = chance of a random happening in a buổi,
    hap2 = chance of a second one (never more than 2 per buổi); strollP = chance the Emperor's garden stroll takes the FIRST slot when he is in
    Ngự hoa viên (flag 2 of the wave-1 report: it was 9 in 300 buổi); rareMinGrade = Nội vụ phủ weekly rare item grade.
@@ -2685,6 +2690,12 @@ BAL.sideq={band:[0,0,0,1,1,2,2,2],
    defer: a pregnant consort's vừa / nặng / tử penalty waits until after the birth (待产; jpun punDefer, j8 birthP). */
 BAL.charge.tier={nhe:{n:"nhẹ",need:1},vua:{n:"vừa",need:2},nang:{n:"nặng",need:3},tu:{n:"tử tội",need:4}};
 BAL.charge.tierOrd=["nhe","vua","nang","tu"];
+/* D-ACCUSE-TIER (owner OD 29/11 ~23:50Z «Chứng cứ thì tôi có đến 5-6 cái mà sao mỗi lần tố cáo á, nó toàn là bị phạt danh hoặc là phạt đức nhẹ … không biết được là cái chứng cứ
+   nào là nó sẽ bị giáng cấp»; MAIN rule (2), law 2 / 4): MORE proof of the SAME charge raises its weight. Every «per» pieces (and witnesses) held beyond what the charge needs
+   (chNeed + chWitNeed) = one step up the ladder nhẹ → vừa → nặng (khất bổng / cấm túc → giáng một bậc → giáng + lãnh cung), never above «top» (tử tội only from a real
+   tuDeed / tuTgt, never from a count). Pieces exist only for real deeds (chCapC), so the steps follow what she really did (law 6a). jcharge chTierAt is the one reader
+   (the plaque / card preview, the punishment, phản tọa and the NPC accuser's warning, her and every NPC — law 1). */
+BAL.charge.more={per:2,top:"nang"};
 BAL.charge.tuDeed=["cyfake","catswap"];
 BAL.charge.tuTgt=["emp"];
 BAL.charge.ttProven="tu";/* MAIN 179 ruling 27/11 ~17:56Z: tư thông PROVEN (j22 ttExposed: caught, its letter, the book) = tử tội; suspected (charge road) stays C.tt.tier */
