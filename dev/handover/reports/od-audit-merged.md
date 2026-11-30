@@ -1,0 +1,12 @@
+# OD-AUDIT MERGED (MAIN CHÍNH 211, 30/11 ~03:00Z) — 4 reports: od-audit-0001-0750 / 0751-1500 / 1501-2200 / 2201-end
+Rows 2327 · LIVE 1245 (716 «verify») · NOT DONE 36 · PASSED-not-landed 16 · base main 98d3566b
+## NOT DONE → owner seat
+ART → FOREMAN C: L121-122 pregnancy 6/9-month + nun + glow/grey/smallpox figures · L528 9 ORIGIN frames · L750/L752 old-save looks look1–4 + 56 promoted old-love men · L1284 Vinh danh podium bg3 (jbd.js:18 still bg2) · L1429 card-flip tray repaint (jflip.js:34) · L1452 raised-hand anatomy + whole-figure anatomy audit · L1453 no back-turned/over-shoulder poses · L1467 makeup room less colourful · L1497a eunuchs calmer colours · L1782 flat hoa điền designs → gradient · L2021 code-drawn PERSON figures in mini-games · L2273 Đa Bảo Các as palace room (verify) · L2276 32 consorts per m09 (verify) · L2833 Hậu cung group backdrops · L1887 rank item in hand (EXPERT FIRST, law 8)
+FEATURES (owner-approved) → FOREMAN E: L2745–2763 Phúc duyên card deck (plan reports/phucduyen-plan.md, gate met) · L2760 list 10–15 rare card-acts for her pick · L2708(b) EMP-DAY BAL.empSched · L2260(b) cung nữ sắc phong stage scene · L2290/L2332 wire painted selx art (jselxsc.js:14-15 SELX_ART placeholders) · L1630 cổ trang loading/wait lines · L1841 4-people samples iPad Ngự hoa viên/Dư đồ board · L2469-2482 trungsinh (research only) · L2277-2280 toilette room (mock-stage only)
+FAILED + seat archived → FOREMAN D: L2845/2849 EV-SPEECH (RV-210 FAIL 2, base review/ev-speech-rv210 5a06ea29) · L2863 D-BACK 0b77b9ed (HOLD)
+MAIN: L1768 law-16 BAL.hd.up .28 → owner pick .38 · L2084/2085 send her UI-tour PDF (review/ui-tour-states 98fc6a8b)
+OWNER TO ANSWER: L1155 total interactive-people cap · L267 repo image-history slimming (consent) · L2396 AI narrator API key · L2362 8 AM + 8 PM progress report (scheduled task) · L2048 keep ~20–30 % of gap? · L1485 balance-core-r3 per-origin start stats dropped on a Foreman D ruling, not hers
+## PASSED-not-landed → landers
+nhv-areas 010ef82f → LC50 (lc50-nhv aba72bb9, RV-213 merge check) · coop-thin-g ec88b0e2 (L1489) → LC49 · f-khost2 rb6 (perf FAIL → F) · night-tray e9ccf7eb · bac-ton a5aedf6a · ev-decline-rv209 37f59264 · ill-root 938e13ed · item-cull d9c8758b (→ LR-RULES-8 lr14) · room-bg · preg-due 3b6fbb38 · kit-night-strip f45d2ae6 · whisper-tgt 49684f17 · kk-wheel7 (LC48 bundles) · hoa-fix 9f47583b (LC49)
+## AT RISK fixed
+L2897 owner overwrite (keep outcome variants, auto-pick best) → FOREMAN D+E STATUS 02:50Z.
