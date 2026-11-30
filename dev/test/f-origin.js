@@ -41,8 +41,8 @@ const LIVE_SUM={tt:251,dtq:271,muoi:251,cn:261,nc:251,bd:271,pf:271,td:281,ch:25
    o.mean[k]={};for(const x of K)o.mean[k][x]=acc[x]/12}
   /* 2b NPC consorts (two-way): every new consort with an origin row starts inside it (Sắc / Tài) and has Sức of her row */
   o.npc={n:0,bad:[],orgs:{}};for(let i=0;i<6;i++){try{store.set(NL_KEY,{seed:((i+31)*2654435761)>>>0||1,at:0})}catch(e){}window.__forceOrigin='thd';try{start()}finally{window.__forceOrigin=undefined}
-   for(const v of rivals){const k=v.ag&&v.ag.o,R0=k&&T[k];if(!R0)continue;o.npc.n++;o.npc.orgs[k]=(o.npc.orgs[k]||0)+1;
-    if(!(v.sac>=R0.sac[0]&&v.sac<=R0.sac[1]&&v.tai>=R0.tai[0]&&v.tai<=R0.tai[1]))o.npc.bad.push(k+' '+v.sac+'/'+v.tai+'/'+v.suc)}
+   for(const v of rivals){const k=v.ag&&v.ag.o,R0=k&&T[k];if(!R0)continue;const LF=(BAL.start.npc.lift||{})[k]||{};o.npc.n++;o.npc.orgs[k]=(o.npc.orgs[k]||0)+1;
+    if(!(v.sac>=R0.sac[0]&&v.sac<=R0.sac[1]&&v.tai>=R0.tai[0]-(LF.tai||0)&&v.tai<=R0.tai[1]-(LF.tai||0)))o.npc.bad.push(k+' '+v.sac+'/'+v.tai+'/'+v.suc)}
    try{Q=[];if(typeof closeModal==='function')closeModal()}catch(e){}}
   /* 3: means of the TABLE rows */
   const m=w=>Array.isArray(w)?(w[0]+w[1])/2:w;o.row={};for(const k of ks){o.row[k]={};for(const x of K)o.row[k][x]=m(T[k][x]);o.row[k].best=T[k].best;o.row[k].weak=T[k].weak}
@@ -67,6 +67,9 @@ const LIVE_SUM={tt:251,dtq:271,muoi:251,cn:261,nc:251,bd:271,pf:271,td:281,ch:25
  const AVG={};for(const x of ALL)AVG[x]=r.ks.reduce((a,k)=>a+r.row[k][x],0)/r.ks.length;
  for(const k of r.ks){const R=r.row[k];if(!(R[R.best]>AVG[R.best]))bw.push(k+' best '+R.best);if(!(R[R.weak]<AVG[R.weak]))bw.push(k+' weak '+R.weak)}
  ok(!off.length,'3 sum of Sắc+Tài+Tâm cơ+Đức+Sức means = the origin\'s LIVE sum (no origin stronger or weaker overall)',off.length?off:sums);
+ /* F ruling B: the nhập cung selection base (BAL.selx.w .15 Sắc + .15 Tài + .05 Đức) of each row = the LIVE one (LIVE: Sắc 40–94, Tài 30–79, Đức 30 + td Tài +15, thd Tài +20 Đức +10) */
+ const LB={},selOff=[];for(const k of r.ks){const st=k==='td'?136.5:k==='thd'?141.5:121.5,du=k==='thd'?40:30;LB[k]=.15*st+.05*du;const R=r.row[k],b=.15*(R.sac+R.tai)+.05*R.duc;if(Math.abs(b-LB[k])>.2)selOff.push(k+' '+b.toFixed(2)+' vs '+LB[k].toFixed(2))}
+ ok(!selOff.length,'3 selection base (.15 Sắc + .15 Tài + .05 Đức) of every row = LIVE (ban hoa at entry unchanged)',selOff);
  ok(!bw.length,'3 each origin: its ONE best stat above the all-origin mean, its ONE weak stat below',bw);
  const dom=[];for(const a of r.ks)for(const c of r.ks){if(a===c)continue;if(ALL.every(x=>r.row[a][x]>=r.row[c][x]))dom.push(a+'>='+c)}
  ok(!dom.length,'3 no origin is ≥ another on every start stat',dom);
