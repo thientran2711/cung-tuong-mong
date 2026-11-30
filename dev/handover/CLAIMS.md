@@ -977,3 +977,4 @@ E2-ODDS-WORD (RV-E2-14 F1 chanceW → word() + F2 look-alike) | review/e2-odds-w
 E2-N1-RIVAL-3 (fix RV-E2-13 FAIL) | review/e2-n1-rival | session_01DgYSWkZxNZT3As9u4eCRBY (opus, Foreman E2) | RUNNING | 30/11 10:13Z
 RV-E2-15 (reviewer review/e2-odds-word ac2b082c) | reports/e2-odds-word-rv-e2.md | session_01DgYSWm1ci2KiUsSyFD2YCt (sonnet, Foreman E2) | RUNNING | 30/11 10:15Z
 E2-EVID-DOOR-2 (fix RV-E2-11 FAIL, Foreman D area) | review/d-evid-door | session_01DgYSWkTNjtTbhjEr5Kydyv (opus, Foreman E2) | RUNNING | 30/11 10:20Z
+F-RV3 (reviewer BUOI-PERF step 2 review/buoi-perf-2 6525d653) | n/a | session_01UV1SzipfanSkVJaQ9Vwxp9 | RUNNING | 30/11 10:35Z
