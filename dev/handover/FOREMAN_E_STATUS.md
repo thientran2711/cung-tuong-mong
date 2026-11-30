@@ -873,3 +873,4 @@ FOR FOREMAN E: E-S5 runner FINISHED — E-S5 39/39 (37 own + speed-4-h/-5-h by E
   | N19+N20 art / loading | E-N19-ART (archived) | review/e-n19-art c04f0105 | reports/e-n19-art.md | RV READY |
   | N21 iPad 4 | E-N21-IPAD4 (archived) | none | reports/e-n21-ipad4.md | DONE no code; sếp pick A/B/C |
   | N22 trùng sinh | E-N22-TRUNGSINH (archived) | none | reports/trungsinh.md | DONE research |
+- (30/11 07:00Z) ★ LAW 2 EXTENDED (owner verbatim in OD last row; START_CORE ★ law 2 updated in place): every feature ≤3 buttons Nhẹ/Vừa/Nặng, NO tiers inside tiers, NO 2–3 buttons inside one tier; look-alike acts merge into ONE button whose RESULTS stay varied (a pool of real outcomes/texts from everything that belonged to the merged acts). Apply to every button-merge job you run (BTN-COUNT areas, N1/N2/N4…).
