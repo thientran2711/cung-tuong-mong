@@ -3307,7 +3307,8 @@ Owner: "Bất kỳ một cái thông báo nào của cái game đều phải vô
 ### 6.2l GOAL LINK + «CÁCH LÀM» PANEL (owner 26/11 ~18:05Z goal links, MAIN REC (1); KK44) — `kitGoalLink(label, how)` / `kitHowPanel(how)` (jopic)
 - Every goal / task line that names a person, place, item or act (chapter goals, Mệnh truyện, NPC requests, notices) wraps that name with `kitGoalLink(label, how)`: ONE look `.kglink` = the text underlined with a gold dotted line (no colour change, keyboard reachable).
 - Tap → the small kit info panel «Cách làm»: the person's painting (subject) + kit rows Ai · Ở đâu (place icon §78 + name) · Giờ mở · Tốn · Ghi chú (empty rows are not drawn: they are data the caller has not got, not gain/cost rows) + ONE option «Đi tới» (`tốn: N khắc` from `how.goK`) running `how.go` (walk her there), and a second option «Xem Dư đồ» when `how.map` is given (open the Dư đồ with the place pulsing + the person marked).
-- `how = {who: person object | name, where: place key | name, hours, cost, note, go, goK}` — the caller (goal list) supplies the data from BAL / the place table (law 4: no typed numbers); the kit only draws. Kit page sample §6.2l. Fixer: GOAL-LINKS.
+- `how = {who: person object | name, where: place key | name, hours, cost, note, go, goK, map, here, goN, goX}` — the caller (goal list) supplies the data from BAL / the place table (law 4: no typed numbers); the kit only draws. Kit page sample §6.2l. Fixer: GOAL-LINKS.
+- F-TUT (s22 #ktut loop, law 3): `how.here` = she already stands at `where` → row «Ở đâu» reads «<place> (đã ở đây)»; `how.goN` / `how.goX` = the button's own name and «tốn · được» line when `go` is NOT a walk (defaults unchanged: «Đi tới» + `tốn: N khắc · được: tới <place>`). Words the caller uses: «Tới thẻ việc» (opens the tab, the act card lit), «Mở <tab>», «Xem hàng» (a seller here). Link ids carry a per-page-load stamp (`g<stamp><n>`); a link whose registry entry is gone (a card restored from the sổ: `KGL.m` is memory-only) is rebuilt by the caller hook `window.kitGoalLinkMiss(el)` (jglink). The tapped link's frame is kept as `KGL.src`: «Đi tới» leaves a read-only card (no choice in it) the way her ✕ does (closeModal), never a card with a real choice; walk / shop / Dư đồ ring / act ring wait for a free board through ONE wait `kitGoalFree(fn)` (jgoal).
 - KK54 (RV-165 §6.2l, law 10): the panel's nav cards («Đi tới», «Xem Dư đồ») are ONE long row each (kitOptTier: `.kgoalhow` skips the 2-column tier); test kit-goal-link checks `data-kol=1`.
 
 ### 6.2m NAVIGATION OPTION `nav:1` (MAIN 161 on GOAL-LINKS-2 «Đi tới» printed «Được: không» + a «không được gì» result card; KK44) — j3 chooseM, j63 resultShow, jopic kitOptFinal
@@ -4552,7 +4553,13 @@ legends), buttons `.kbtn` / `.kbtn.alt`. No private frame, no new art.
   `marks` = extra gold rings with no hole (the tab button of the step). The card goes below / above / beside the target (the side with room);
   a target too big for that (a whole panel) gets the card at its lower edge, above the tab bar. A step that asks for a tap (`interact`) lets
   taps through the hole only and never puts the card over the target; every other step takes all taps outside the card. Re-measured on
-  resize, rotation, scroll and every 140 ms while open (the hole follows a target that moves: page turn, map unroll, re-render). No target =
+  resize, rotation, scroll and every 140 ms while open (the hole follows a target that moves: page turn, map unroll, re-render).
+  F-TUT (s22 #ktut loop, law 11): a target off the screen is scrolled into view ONCE in its own scroll box and measured again; a target that
+  still shows under 8 px, or that lies under a dialog layer (`#modal`, `.modal`, `.dlg`, `.kmov`, `#ov`, `.kbk`, `.kroul`), gets NO hole (never a
+  0-high hole, never «the lit card» under a card); optional `spec.say(miss)` (words re-read every tick: the board can change under the coach) or
+  `spec.miss` (words when nothing shows). Callers: tour steps (jtut), «Đi làm» / «Tới thẻ việc» act ring (jgoal goWhere: doable card «Chạm vào thẻ
+  để làm», greyed card «…chưa làm được: cần <its unmet Cần>», look-only; card absent «Lúc này <tab> chưa có thẻ việc này…», no hole), «Xem Dư đồ»
+  ring (jglink glMap). No target =
   centred card on a plain dim. Reduced motion / Cảnh động off (`kmReduced`): no slide of the hole, no card rise.
 - `kitTip({id, title, html})` → `.ktip` above the tab bar (`#tabs` / `#next`, like the "Có bản mới" card): small portrait,
   1–3 sentences, one `.kbtn` "Đã hiểu". Only the card takes taps; it never opens over a dialog, the menu, a motion moment, the week book or a
