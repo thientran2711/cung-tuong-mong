@@ -398,7 +398,7 @@ function self70(a){const out=[];const busy=ords70().map(o=>o.sid);
   const SP=["ally","gift","spy"].includes(k)?[]:self70(a);const w0=window.__j70self;window.__j70self=SP.reduce((x,y)=>x+y.b,0);
   let r;try{r=r0.apply(this,arguments)}finally{a.__err=e1;window.__j70self=w0}if(!r)return r;
   const body=String(r).replace(/^<b>\[[^\]]*\]<\/b>\s*/,"").replace(/\s*<span class="g">\(Phòng bị của ngươi:[^<]*<\/span>/,"");
-  const plain=body.replace(/<[^>]+>/g,"");const ok=!(FAILRE.test(plain)||/chặn kịp|phát giác|bắt quả tang|may có thuốc giải|không nhận|báo cho chủ|kể với/.test(plain));
+  const plain=body.replace(/<[^>]+>/g,"");const ok=loss70(snap).length>0/* RV-E2-27 (law 3): she really lost something (a child, the baby, Sức…) = the scheme landed, even when the sent servant was caught after («Kết quả: không thành. X chết đuối» was a contradiction) */||!(FAILRE.test(plain)||/chặn kịp|phát giác|bắt quả tang|may có thuốc giải|không nhận|báo cho chủ|kể với/.test(plain));
   const known=plain.includes(a.name);
   if(!ok){ordFor70(k,a).forEach(o=>{if(!traitor70(sv70(o.sid)))used.push(`lệnh ${ORD70[o.k].n.toLowerCase()} của ngươi (${svN70(o.sid)})`)});
    if(S.doctor&&/độc|xạ hương/.test(ACT[k].n))used.push("thái y tâm phúc ngươi đã kết giao");if(S.shield)used.push("Hoàng hậu đang che chở ngươi");if(S.guardWarn)used.push("thị vệ ngươi đã nhờ canh chừng");if(eyes(S)>0)used.push(`Tai mắt ${S.mat}`)}
@@ -407,8 +407,8 @@ function motNow70(a){const g=a.ghen||0,o=Math.round(oan(a,S)),h=Math.max(0,-aff(
 function loss70(sn){const L=[];const d=(k,n)=>{const v=(S[k]||0)-(sn[k]||0);if(v)L.push(`${n} ${v>0?"+":""}${v}`)};d("danh","Danh");d("sung","Sủng");d("suc","Sức");d("duc","Đức");if(S.rank<sn.rank)L.push(`bị giáng xuống ${(meRankN()||"phẩm thấp hơn")}`);if(sn.preg&&!S.preg)L.push("mất cái thai");const kd=(S.kids||[]).filter(x=>x.alive).length;if(kd<sn.kids)L.push(`mất ${sn.kids-kd} đứa con`);if(!sn.cold&&S.out)L.push("bị đày vào lãnh cung");if(S.scar&&!sn.scar)L.push(`bị hủy dung (${SCAR70[S.scar.sev].n}): Sắc -${S.scar.d} đến khi lành`);return L}
 /* one clear notice: who (rank + name), what, why (the real grudge), what stopped it (her own orders), what she gained or lost */
 function note70(o){const z=j70();const a=o.a,A=ACT[o.k];const who=o.known?title70(a):"Kẻ giấu mặt";
- /* RV-E2-27 (law 3, the «con nàng» kid acts family: kpoison / pond / kframe / takeaway): aimed at HER child the act names the real child (the child-harm road's __kdhK) or «con của ngươi», never «con nàng» */
- const K0=window.__kdhK,kidN=K0&&(S.kids||[]).includes(K0)?K0.name:"con của ngươi",kidA=!!(A&&/con nàng/.test(A.n));const what=A?A.n.toLowerCase().replace(/con nàng/,kidN):"hại ngươi";const lost=loss70(o.snap);const need=accNeed(a);const ev=evG(S,a);
+ /* RV-E2-27 (law 3, the kid acts family ACT.kid: kpoison / pond / kframe / ksab / takeaway): aimed at HER child the act names the real child (the child-harm road's __kdhK) or «con của ngươi», never «con nàng» / a bare «phá việc học ngươi» */
+ const K0=window.__kdhK,kidN=K0&&(S.kids||[]).includes(K0)?K0.name:"con của ngươi",kidA=!!(A&&A.kid);const what=A?(/con nàng/.test(A.n)?A.n.toLowerCase().replace(/con nàng/,kidN):kidA?`${A.n.toLowerCase()} của ${kidN}`:A.n.toLowerCase()):"hại ngươi";const lost=loss70(o.snap);const need=accNeed(a);const ev=evG(S,a);
  const N={wk:wk(),id:o.known?a.id:null,who,rank:o.known?rkName(a):null,act:o.k,actName:A?A.n:"",ok:o.ok,why:o.known?o.mo.t:null,whyK:o.known?o.mo.k:null,whyV:o.known?o.mo.v:null,by:o.ok?[]:o.by,gainEv:o.gain>0?o.gain:0,evNow:o.known?ev:null,evNeed:need,lost,body:String(o.body||"").replace(/<[^>]+>/g,"").trim()};
  z.nt=(z.nt||[]);z.nt.unshift(N);if(z.nt.length>20)z.nt.length=20;
  N.self=(o.self||[]).map(x=>x.t);const sent=/\(sai ([^)]+) đi\)/.exec(N.body);let body=String(o.body||"").replace(/\s*\(sai ([^)]+) đi\)/,"");N.sentBy=sent?sent[1]:null;
