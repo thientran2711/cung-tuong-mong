@@ -1,0 +1,67 @@
+# E-N15-PHUC — N16 rare card-act list + N15 card deck phase 1
+Worker session_018GAZkBJjb6NCxUyF4R7Ccb · depth 6 · START_CTX ~3 % (get_session reads 0; own estimate) → roll at ~43 %, ceiling 60 % · Foreman E ROOT c4 (session_018GAZkC3SNecYAY6XB4BRsW) · LIVE main a2e40e74.
+
+PRIORITY #1 CHECK ('phúc duyên|phucduyen|lá bài|bộ bài'): OD 31 | ledger 2 | claims 8 | main 15 | review/* 0 (no review/*phuc* branch) | archive 9 → reuse dev/handover/reports/phucduyen-plan.md (plan, gate met). On main, «Phúc duyên» is only the cross-life currency (j52.js); no card deck exists.
+KIT CHECK: reuses the HUD chip `c()` (j19 renderHud2), the event modal Q / showModal + `opts` (j3), kitChip / kitChips (j79), the odds word `word()` / `oddsCl` and the ACT odds path `odA` / `actCtx` / `runAct` (j9). No private card face. KIT REQUESTs are listed in §4.
+
+OD rows read in full: L2740–L2763 (27/11 ~01:50Z → ~02:47Z) and the E-COMMON-3011 rows.
+**Canon note (law 14):** the brief says «monthly shuffle/draw». The latest rows are ~02:25Z and ~02:32Z: a SEASON is 3 months, carry 10, draw 3. This build follows those rows. The season length is one BAL key (`BAL.cd.season`).
+**Name:** plan §0 (the name clash with the «Phúc duyên» currency) has no ruling yet. Until MAIN rules, the screen says only «Bài», «Kho bài», «Bài mang theo», «Bài trên tay». The word «Phúc duyên» is not printed for cards, so no clash ships.
+**Tuyệt:** plan §0.2 rec is applied. A HỘ MỆNH card never prints a sure win; it changes the road of the crisis (law 7 ceiling kept).
+
+## 1. BEFORE → AFTER table (posted before code; MAIN 213 order)
+
+| # | where | before (LIVE a2e40e74) | after (review/e-n15-phuc) |
+|---|---|---|---|
+| 1 | HUD chip row (renderHud2, j19) | no card chip | chip «Bài · N trên tay». One tap opens Kho bài, the same way the Quẻ chip opens its card |
+| 2 | Kho bài (modal, kit Q card + kitChips rows) | none | Lists every card she owns: family (Công / Thủ / Thời cơ / Hộ mệnh / Ân tình), grade (Phàm / Lương / Thượng / Tuyệt), «Một lần» / «Thường trực», giver (a real person), the acts it helps and by how many bậc, and where it is now (trên tay / mang theo / trong kho). Options «Mang theo» / «Cất vào kho» set the carried 10. A change counts from the NEXT season draw, so the deck can only change at a season start (~02:25Z) |
+| 3 | Season draw (monthTick, every `BAL.cd.season` = 3 months) | none | Her carried deck (≤10) is shuffled and 3 cards are drawn into her hand; every card has the same chance (~02:10Z). A result card «Rút bài đầu mùa» names the 3. At season end, unused cards and used «Thường trực» cards go back to the Kho bài. Used «Một lần» cards are gone, and Sổ ghi says why (~02:35Z) |
+| 4 | Her act odds (every ACT through odA: Dò la, Vu oan, Hạ độc, Tố giác, Tung tin, Mua chuộc …) | lot + sent-servant + spy only | + one CÔNG / THỜI CƠ card in her hand that names the act: +1/+2/+3 bậc (Phàm/Lương/Thượng) × `BAL.odds.cut`, capped by `oddsCl`. Shown odds = rolled odds (the same `odA` path). The result line names the card. One card per act (`BAL.cd.perAct`). Each drawn card works once per season |
+| 5 | An NPC's act ON HER | her defence = stats only | + one THỦ / ÂN TÌNH card in her hand that guards that act: the attacker's odds go down by the card's bậc. The result names the card («Lá “Bát bạc thử độc”: …») |
+| 6 | Poison crisis (Hạ độc / Hạ độc dần / Tặng quà ăn có độc succeed on the holder) | she or the NPC drinks it | HỘ MỆNH «Có người đổi chén» (Tuyệt, Một lần): the poison is never drunk, and the poisoner leaves a trail (the target gets evidence `BAL.cd.hm.ev`). Works for NPC holders too (law 1) |
+| 7 | Death sentence (deathSentence, j8) | the one-time early mercy, else death / phế vị | HỘ MỆNH «Miễn tử kim bài» (Tuyệt, Một lần, from Thái hậu / Hoàng thượng): the sentence becomes the existing mercy road (giáng one bậc + cấm túc, the same BAL.eff.j8 keys); the card is handed back (Sổ ghi) |
+| 8 | Ban thưởng (bestow, j8) | an item | + a `BAL.cd.earn.bestow` chance of a card (grade by `BAL.cd.earnW`: higher grade = rarer), giver = Hoàng thượng. For her and NPCs (law 1) |
+| 9 | Nợ ân ledger (q72DebtAdd, j72) | a number | Each favour an NPC owes her = one «Ân tình của <tên>» card (THỦ Thượng, Một lần). Using it repays one favour (the ledger goes −1). If the debtor dies or the debt is gone, the card fades, and Sổ ghi says why |
+| 10 | Starter deck | none | Each identity gets 4–6 «by birth» cards, all with the same total strength (6 grade points; Phàm 1 · Lương 2 · Thượng 3), shaped by real strengths (tt court CÔNG / THỜI CƠ, weak THỦ · cn servant network · ch Thái hậu …). NPC consorts get the same 6 points, shaped by their own malice (law 1). Old saves get the starter at the first open or tick (save-safe) |
+| 11 | Real-person check (law 6b) | — | A card whose giver cannot help now is dimmed for that use: Thái hậu cards need S.th ≥ `BAL.cd.real.th`; an Ân tình card needs the debtor alive and still owing |
+
+No action button is added, removed or replaced (~02:40Z). Every number is a `BAL.cd` key (law 4). Odds stay words (law 7).
+
+Phase 2 is NOT in this build (~02:45Z): trade, cards found on the road, the 40 road signature cards, rare card-acts.
+
+## 2. N16 — rare action-buttons that could become cards (for sếp to pick; NOTHING built from it)
+Source: a LIVE a2e40e74 code sweep (file:line below; the main refs were spot-checked). The tests come from the ~02:45Z row: (a) the act needs a rare chance or a secret door in real life; (b) it is off the core rank path; (c) robot change < ~5 % on Hoàng hậu / Nữ đế / throne. (c) has NOT been run: it needs F's harness after the pick.
+**What «card-act» would mean** (a rec, still under the ~02:40Z rule): the button stays, with its gate, for everyone. Holding the card opens that door once WITHOUT its rare gate (or adds bậc on it). It never takes the act from a non-holder.
+
+| # | button (as printed) | today's door (gate) | result in code | why rare | rec |
+|---|---|---|---|---|---|
+| 1 | Nghĩ cách trốn khỏi cung (jroute.js:131) | «Lối riêng» deck, only after `rtOpen` (jroute.js:48): a weary reason (jroute.js:39-46) or a lover's promise; off on the cung nữ / khuê các roads | opens the escape road `T.tc` (jroute.js:132) | gated by mood / life state | ★ |
+| 2 | Làm giả yêu bài xuất cung (jroute.js:146) | escape prep, after #1 | `P.pass=1`; a fail adds heat | needs #1 | |
+| 3 | Xin thuốc giả chết (jroute.js:149) | escape prep: a trusted thái y, or a thái y lover at stage ≥3 | `P.drug=1`, which enables #5 | narrow need | ★ |
+| 4 | Lẫn vào đoàn cung nữ xuất cung (jroute.js:153) | escape night, month 12 only, needs the dress + the yêu bài | `rtFled` (jroute.js:166): the life ends «Trốn khỏi cung»; caught = death sentence / lãnh cung | once a year, base odds 12 | |
+| 5 | Giả chết thoát cung (jroute.js:154) | escape night, drug + letter home | same as #4; caught = overdose can kill | two prep steps | |
+| 6 | Nhân lúc hỏa hoạn (jroute.js:155) | escape night, only in a palace-fire month (`RTC.fire`, jroute.js:267) | same as #4 | very rare month | ★ |
+| 7 | Trốn khỏi lãnh cung trong đêm (jroute.js:157) | only in lãnh cung, guard bribed, at night | same as #4 | lãnh cung only | |
+| 8 | Nhờ Thái hậu nói giúp (jroute.js:184) — nearest to «Mượn tay Thái hậu» | Lối riêng «Rời cung hợp lệ», Thái hậu thân, once a life | `H.plead=1`: odds + on xuất gia / ban hôn / về quê; a fail lowers Thái hậu | once a life | ★ |
+| 9 | Xin ban hôn cho {Vương gia} (jroute.js:187) | a vương gia with tình ý ≥50, rank ≤ Quý nhân, ≤2 nights, no child | the life ends «Được ban hôn»; a fail = Sủng −, he is banned | many gates | |
+| 10 | Đêm riêng với {người} (jroute.js:94) | Tư tình stage ≥3, night, a trusted watcher, a safe spot | `rtNightOk`: Sức +, tình ý +; may conceive by the true father | deep road | |
+| 11 | Sai người đổi bát nước / Lén bỏ phèn vào bát (jroute.js:327/329) — nearest to «Tráo thuốc» | only when a rival accuses her child and the blood test is pending | decides the blood-test result (`PEND.rtNg`) | needs an accusation | ★ |
+| 12 | Mật tấu với Hoàng thượng (jreignend.js:199) — the owner's «Mật tấu riêng» | only inside the «Sớ phế lập» crisis | `road(S,k,c,-1)`: the deposing house loses evidence and turns hostile | reign crisis only | ★ (as a card it could open a private audience outside the crisis) |
+| 13 | Bày tiệc lớn (j71.js:132) | festival-host event, festival months | odds roll: Danh / Sủng / guests' thiện cảm + or Danh − | festival only | |
+| 14 | Thử bằng kim bạc / Nhờ {cung nữ} nếm trước (jpoison.js:98/99) | the poisoned-gift pop-up | finds the poison, evidence on the giver; a failed taste poisons the maid | rare gift event | ★ (overlaps the THỦ card «Bát bạc thử độc» of phase 1) |
+| 15 | ✦ Cải trang nam nhi, theo quân ra Nhạn Môn (jkc.js:497) | khuê các, dtq, chapter 3, high Sức + `kcRare` | rare ending `kcR4` | once a life, one origin | |
+
+**Not in code as a player act** (they would be NEW acts, so law 18 parking lot): «Mượn tay Thái hậu» (nearest #8), «Tráo thuốc ở Thái y viện» (only an NPC road, jnroadm.js:32; nearest #11 / #3), «Gặp người thân ngoài cung» (only arc steps: j67.js:746-747 cn_than, j67.js:252 letters).
+**Left out:**
+- Giả mang thai (j2.js:58) is an everyday deck card.
+- The succession choices Buông rèm / Nữ đế (j99succ.js:79-80) are the throne path (test b).
+- The 47 ✦ Cơ duyên hiếm climaxes (j97.js) are already a rare once-per-arc system; card-ifying them doubles it.
+- Catswap (j8.js:197) sits inside the everyday Hại hoàng tự door.
+
+**My rec for sếp:** the 7 ★ rows (1, 3, 6, 8, 11, 12, 14). They are the rare doors with the clearest real-life «chance» feel, and none touches the rank path. #14 overlaps a phase-1 THỦ card, so sếp may drop it.
+
+## 3. Build + tests
+(being filled)
+
+## 4. KIT REQUESTs
+(being filled)
