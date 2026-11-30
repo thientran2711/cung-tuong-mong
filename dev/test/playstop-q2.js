@@ -1,5 +1,5 @@
 /* playstop-q2 (PLAYSTOP-DAYQ-2, MAIN 194 flight order 29/11): end-to-end proof, with REAL taps (realtap.js), that the robot «hidden queue»
-   stoppers d-ps-maid «Áo trái mùa» and «Hàng chợ đen → Mua» are a card HELD BY DESIGN behind a layer she can see and tap, not a softlock:
+   stoppers d-ps-maid «Cung nữ mang áo tới» and «Hàng chợ đen → Mua» are a card HELD BY DESIGN behind a layer she can see and tap, not a softlock:
    A  the night «Lật thẻ bài» flip scene (.kmov, jflip cfDemo) is ON SCREEN; a servant card is posted → held (gate (c), dqActEl = the scene;
       the old robot check «#modal hidden + Sang buổi disabled» fires here) → a person taps the scene through and its kit button → the card
       shows → she answers → «Sang buổi» live, Q 0.
@@ -35,10 +35,10 @@ const ST=()=>{let act=null,dawn=false;try{const a=dqActEl();act=a&&((a.id?'#'+a.
   /* A: a card posted while the night flip scene is on screen */
   await p.evaluate(FRESH);await p.waitForTimeout(1200);await play(10);
   await p.evaluate(()=>{window.__cf=cfDemo(3,1,'me')});await p.waitForTimeout(2500);
-  await p.evaluate(()=>{const s=(S.staff&&S.staff[0])||null;Q.push({t:'Áo trái mùa',who:s?pServ(s):undefined,h:'<p>Cung nữ mang áo trái mùa tới (thử của robot).</p>',opts:[{n:'Nhận',fx:{},x:'thử'},{n:'Không nhận',fx:{},x:'thử'}]});try{showModal()}catch(e){}render()});await p.waitForTimeout(1200);
+  await p.evaluate(()=>{const s=(S.staff&&S.staff[0])||null;Q.push({t:'Cung nữ mang áo tới',who:s?pServ(s):undefined,h:'<p>Cung nữ mang áo tới (thử của robot).</p>',opts:[{n:'Nhận',fx:{},x:'thử'},{n:'Không nhận',fx:{},x:'thử'}]});try{showModal()}catch(e){}render()});await p.waitForTimeout(1200);
   const a0=await st();
   ok(a0.q===1&&!a0.modal&&/kmov/.test(a0.act||'')&&a0.next===false,`${dev} A held behind the flip scene (the old robot «hidden queue» check fires here): ${JSON.stringify(a0)}`);
-  let seen=false;const LA=[];for(let i=0;i<20&&!seen;i++){const k=await step();if(k)LA.push(k);else await p.waitForTimeout(600);const s=await st();if(s.modal&&s.mt==='Áo trái mùa')seen=true}
+  let seen=false;const LA=[];for(let i=0;i<20&&!seen;i++){const k=await step();if(k)LA.push(k);else await p.waitForTimeout(600);const s=await st();if(s.modal&&s.mt==='Cung nữ mang áo tới')seen=true}
   ok(seen,`${dev} A after a person plays the scene (${LA.join(' → ')}) the card is ON SCREEN`);
   const LA2=await play();const a1=await st();
   ok(a1.q===0&&a1.next===true,`${dev} A answered (${LA2.join(' → ')}) → «Sang buổi» live, Q 0: ${JSON.stringify(a1)}`);
