@@ -34,7 +34,7 @@ const P3C={
    go:()=>{if(p===S){affAdd(t,S,-X.rel);t.ev--}else{affAdd(t,p,-X.rel);evA(p,t,-BAL.ag.ev.one)}
     /* row11-law1 r2: told on, she pays the same Sủng through apply (her bar + log), the NPC target straight */if(t===S){apply({sung:-X.sung});log(`${p.name} kể tội ngươi với Thái hậu; ngươi bị quở trách, mất sủng.`);return `${p.name} kể tội ngươi với Thái hậu; ngươi bị quở trách, mất sủng`}t.sung=cl((t.sung||0)-X.sung,0,100);
     const who=typeof j78Who==="function"?j78Who(t):t.name;if(p===S)log(`${who} bị Thái hậu quở trách, mất sủng.`);return `${p.name} kể tội ${t.name} với Thái hậu; ${t.name} bị quở trách, mất sủng`}}},
- treat:p=>({n:"Xin chữa bệnh",c:{...BAL.ag.par3.treat.c},o:100,inner:1,oi:treatO(p,"ty"),x:illName(p),run:()=>treat(p,"ty")})};
+ treat:p=>({n:"Xin chữa bệnh",c:{...BAL.ag.par3.treat.c},o:100,inner:1,oi:treatO(p,"ty"),x:typeof treatX==="function"?treatX(p):illName(p)/* ILL-ROOT r2: THÀNH / BẠI like her cure cards */,run:()=>treat(p,"ty")})};
 /* run one card for an NPC: the player's runOpt order (cost, odds, gain or loss, then go / run) */
 /* 2f3: ONE card-odds rule with her deck (j2 runOpt): o + her quẻ luck for the card's domain (lotB), then the cap (agTry) */
 /* ODDS CAP, one rule with her runOpt: a formerly-sure card (oddsCapped) rolls at BAL.odds.hi; a miss at the cap is the ONE soft fail (agSoftTxt =

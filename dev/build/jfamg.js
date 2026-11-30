@@ -79,7 +79,7 @@ function fgReply(){const q=S.fgq;if(!q||S.turn<q.w)return false;S.fgq=null;const
  if(q.t!=="nhe"){const k=pick(BAL.kcg.home.gifts.filter(x=>IT[x]));if(k){const e={k,from:"nha"};invAdd(S,e);try{lgr(e,"nha","me","quà nhà")}catch(x){}rows.push(["Nhận",itm(k).n,"g"])}}
  if(q.t==="nang"){S.fgUp={u:S.turn+F.nang.m*BAL.homeEvery,n:F.nang.up};rows.push(["Tiền nhà",`mỗi kỳ thêm Bạc ${F.nang.up}, ${F.nang.m} kỳ tới`,"g"])}
  fgLogS({m:S.month,y:S.year,what:`${m.t} hồi âm${rows.length?": "+rows.map(r=>r[1]).join(", "):""}`});
- Q.push({t:"Thư nhà",who:pMe(),h:`<p>${m.t} ${m.name} viết thư vào cung: nhà đã nhận quà, cả nhà mừng rỡ, dặn ngươi giữ gìn sức khỏe.</p>`+kitRows(rows.concat([["Cất ở","Tư trang › Thư nhà","n"]]))});return true}
+ Q.push({t:"Thư nhà",who:pMe(),h:`<p>${m.t} ${m.name} viết thư vào cung: nhà đã nhận quà, cả nhà mừng rỡ, dặn ngươi giữ gìn sức khỏe.</p>`+kitRows(rows.concat([["Cất ở","Thư nhà","n"]])),opts:[{n:"Xem thư nhà",fx:{},nav:"nha",x:"thành: mở Thư nhà, đọc thư và quà nhà gửi"},{n:"Cất thư",fx:{},x:"thành: thư cất vào Thư nhà, đọc lúc khác"}]});return true}
 /* Nặng: the home money (jecon econHome) is larger for a few rounds */
 (function(){if(typeof econHome!=="function")return;const h0=econHome;econHome=function(p){const r=h0.apply(this,arguments);try{if(p===S&&S.fgUp&&S.turn<S.fgUp.u&&S.origin&&!S.out&&!S.homeCut&&(S.month%BAL.homeEvery)===1)return r+S.fgUp.n}catch(e){}return r}})();
 /* law 1: NPC consorts send home too, same act; a stopped NPC parcel is palace news she hears */
