@@ -46,3 +46,15 @@ Roots on the card: LIVE none → branch so · buon · ghen · sung · out · tan
 - iPad row text shows the raw x «khỏi bệnh: khả năng cao» while the corner badge shows the ladder word (e.g. «Khó lường»); Fold shows the kit optLine «Thân thể +». chanceW vs ladder words predate this branch (illness-cure).
 - The bribed-thái-y branch («Thang thuốc của thái y làm bệnh nặng thêm») is a rival's real frame (law 6), kept.
 - j72 event «Dùng thử phương hương an thần của thái y» already eases Chứng mất ngủ; it is an event, not a road she picks, so the card does not list it.
+
+## REVIEW r1 (RV-212, 30/11 ~00:50Z) — FAIL on 22e3298f
+PRIORITY #1 CHECK: OD 29/11 ~23:05Z (L2867) | main j13 treat/illCards, jillcure illDanger, jemoact eaExtMe | review/* illness-cure (LIVE) | claims none.
+KIT CHECK: reuses illness tier card (DOOR.card / ONE.tierRows), kit-thanh-bai THÀNH/BẠI rows (j63), kitOdds corner meter, chanceW side chances.
+Ran myself: ill-root.test.js Fold 755x1000 + iPad 1180x820 ALL PASS (315/315 misses give something; root lines; NPC root; 0 page errors) · illness-cure.test.js ALL OK · save round-trip (ser → JSON → deser): S.ill {root:"so",tb:15} and NPC {root:"ghen",tb:30} kept. Code read in full: treat cap logic, jmort miss Sức+, BAL.illCure.miss/root (law 4 OK), eaRoot on every eaExtMe/eaExtNpc path.
+Stills looked at: fold-1-matngu-root, ipad-2-matngu-rows.
+
+FAIL (fix the whole family = all 5 treat roads + any other card that calls treat, e.g. jagacts3 «Xin chữa bệnh»):
+1. LAW 3 still visible as broken on the card (the owner's exact complaint): on Fold every cure card's BẠI block reads «Tốn công» (j63 kit-thanh-bai empty-BẠI line «Tốn công, không được gì»), while the new miss gain is written inside THÀNH («khỏi bệnh: … , chưa khỏi thì lần chữa sau dễ khỏi hơn»). The miss gain belongs in the BẠI block (the fail branch's own row, as other rolled kit cards feed it) so BẠI reads e.g. «lần chữa sau dễ khỏi hơn» / «bệnh đỡ một bậc: <chanceW>» / mort «bớt đau (Sức +n)»; THÀNH = the cure only. Kit part only, no private row. Add a test assert: no treat card shows «Tốn công» in BẠI (Fold + iPad).
+2. LAW 7 / one word per roll: the THÀNH row prints the act's OWN roll with the side-chance scale («khỏi bệnh: khả năng cao», chanceW) while the corner meter shows the ladder («Tùy duyên») — two different words for one roll on one card (Fold still, Truyền thái y / Cầu xin ngự y). KIT.md §odds: ladder for the act's own odds, chanceW only for side chances. These x lines were rewritten by this branch → drop the main-roll chanceW (the corner meter is the word) or print word(); keep chanceW only for treatStep.
+Non-blocking notes (no FAIL): (a) MAIN rule 2 also names Thái y «phương hương an thần» as a root road; the j72 event exists — mention it in the «Dứt gốc» line if cheap. (b) Thái hậu mood illness goes via KIT_FACEFX api (S.thIll); eaRoot reads illOf(p) — confirm the root is kept there or say why not.
+Re-review: ping RV-212 with the new sha; I rerun ill-root + illness-cure + kit-std-scan (hand,result) + look at Fold/iPad stills of the cure card.
