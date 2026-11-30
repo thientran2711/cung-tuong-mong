@@ -90,4 +90,8 @@ j4Merge("kidCard",[
 /* the new door names borrow the picture of the meaning group they fold (owner 15/11: one picture per meaning group); ACTS.json wins when it gains the same title */
 try{Object.assign(KIT_ACT_ALIAS,{"Học":"luyen-cam-ky","Dạy con":"day-con-hoc","Chăm con":"chua-benh-con","Thêm người":"chon-nguoi"})}catch(e){}
 
+/* E2-J4-TEST: the maid STAGE pop-up (ACT-MOVE moved the Cung nhân tab acts onto the stage, bypassing the tab fold above) keeps ONE «Thêm người» (Thêm cung nữ · Thêm thái giám) —
+   a row of J1's engine (jdoor DOOR.add, registered lazily: jdoor loads after this file), «keep» mode: she picks the role herself, the card shows each way's own Tốn / Được. */
+(function(){if(typeof talkOpts!=="function")return;const t0=talkOpts;talkOpts=function(p){try{const D=window.DOOR;if(D&&D.add&&!D.byK("hire"))D.add({k:"hire",n:"Thêm người",kinds:["maid"],rep:null,h:J4RULES.hire.intro,re:/^Thêm (cung nữ|thái giám)$/});
+  if(typeof ONE==="object"&&ONE&&ONE.M&&!ONE.M.hire)ONE.M.hire={mode:"keep"}}catch(e){console.error("j4 hire row",e)}return t0.apply(this,arguments)}})();
 /* the servant STAGE pop-up: its «Thưởng phạt» is a row of J1's engine (jhouse.js hsvDoorRow → DOOR.add), not a door of this file. */
