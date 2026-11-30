@@ -207,9 +207,11 @@ window.dhNoteGate=dhNoteGate;
 function dhNotice(key){const o=dhObj(S,key);if(!o||typeof kitPanel!=="function")return;const up=(S.dh[key].i||0)>0;
  if(typeof log==="function"&&!RCPRE)log(up?`Danh hiệu «${o.name}» lên bậc ${KIT_TIER_NAME[Math.min(7,o.tier)]}.`:`Ngươi được danh hiệu «${o.name}».`);
  const worn=wornKey(S)===key;
+ /* review/event-cull (owner 30/11 ~02:50Z, law 3): the «lên bậc» card of the title she already wears («Đã hiểu» only) that changes nothing more after the tap → the kit notice (§42.2, «Tin báo») + one Sổ ghi line, no card */
+ if(worn){try{dhApplyFx(S)}catch(e){}if(!RCPRE)try{if(typeof kitNotice==="function")kitNotice({id:"dh:"+key,line:`Danh hiệu «${o.name}» lên bậc ${KIT_TIER_NAME[Math.min(7,o.tier)]}`,text:`Danh hiệu «${o.name}» (đang đeo) lên bậc ${KIT_TIER_NAME[Math.min(7,o.tier)]}. Khi đeo: ${chTxt(key,S.dh[key].i)||o.fx||"chỉ để làm đẹp"}.`})}catch(e){}return}
  return kitPanel({kind:"reward",title:up?"Danh hiệu lên bậc":"Danh hiệu mới",sub:o.when,dh:1,
   sections:[{h:"",html:`<div class="kt3">${kitTitlePlate(o)}</div>`},{h:"",rows:[["Cách có",esc(o.how)],["Khi đeo",esc(chTxt(key,S.dh[key].i)||o.fx||"chỉ để làm đẹp")],["Xem lại","Nhiệm vụ › Danh hiệu"]]}],
-  opts:worn?[{n:"Đã hiểu",fx:{},x:"",go:()=>dhApplyFx(S)}]:[{n:"Đeo ngay",fx:{},x:chTxt(key,S.dh[key].i)||o.fx||"tấm danh hiệu trên đầu",go:()=>setTimeout(()=>{dhPick(key);if(Q.length&&$("modal").hidden)showModal()},0)/* E-TITLES3: after the choose pass closed this card (else the «Đeo «…»» panel waited in Q behind a hidden modal) */},{n:"Thôi",fx:{},x:"",go:()=>{}}]})}
+  opts:[{n:"Đeo ngay",fx:{},x:chTxt(key,S.dh[key].i)||o.fx||"tấm danh hiệu trên đầu",go:()=>setTimeout(()=>{dhPick(key);if(Q.length&&$("modal").hidden)showModal()},0)/* E-TITLES3: after the choose pass closed this card (else the «Đeo «…»» panel waited in Q behind a hidden modal) */},{n:"Thôi",fx:{},x:"",go:()=>{}}]})}
 /* save-unseen-lists r2 (rv r2 FIX 1): «Danh hiệu mới / lên bậc» is carried by its key (j3 rcpReg) and made again on load; the title itself was
    granted before the card (dhInc), the remake only rebuilds the panel (no second log line, no second grant) */
 dhNotice=rcpReg("dhNotice",dhNotice);

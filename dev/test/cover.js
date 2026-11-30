@@ -52,7 +52,7 @@ const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: 
   reset();const rp1=v=>({kind:"rival",ref:v,name:v.name});
   {COV.ctx++;COV.force=1;try{deedAdd(S,"poison",C,2,"bỏ độc")}finally{COV.ctx--;COV.force=0}chSawAdd(S,"mh",ledgerId(D));evA(A,S,4,"mh");
    const raw=doorRaw(rp1(D)).filter(a=>a&&COVN&&Object.values(COVN).includes(a.n));const fold=doorFold(rp1(D),doorRaw(rp1(D)));const door=fold.find(a=>a&&a.door==="wit");
-   ok(raw.length===3&&door&&door.n==="Xử nhân chứng"&&door.m.length===3,`witness ${D.name}: one door «${door&&door.n}» with ${door&&door.m.length} tiers (${raw.map(a=>a.n).join(" · ")})`);
+   ok(raw.length===3&&door&&door.n.startsWith("Đối phó nhân chứng")&&door.m.length===3,`witness ${D.name}: one door «${door&&door.n}» with ${door&&door.m.length} tiers (${raw.map(a=>a.n).join(" · ")})`);
    ok(!doorRaw(rp1(E)).some(a=>a&&Object.values(COVN).includes(a.n)),"not a witness → no door");
    const [n1,v1,k1]=raw;ok(n1.c.suc===-V.wit.nhe.suc&&!(n1.c.bac)&&v1.w.bac===-V.wit.vua.bac[covSawTier(S,ledgerId(D))]&&!(v1.c&&v1.c.bac)&&!(k1.c&&k1.c.bac),`costs by tier: nhẹ Sức ${n1.c.suc} · vừa bạc ${v1.w.bac} only on acceptance · nặng no bạc`);
    ok(n1.o<=v1.o&&v1.o<=k1.o,`odds rise with the tier: ${word(n1.o)} ≤ ${word(v1.o)} ≤ ${word(k1.o)}`);

@@ -61,3 +61,10 @@ no thái giám at all. Same gap after a cold-palace release (capTrim cut the hou
 - Device proof (real build, rank-up through render/prCheck; promoteP's bar not met in the probe so the rank was set directly, same prCheck path):
   LIVE stage chip «2 Cung nhân» at Tần → fix «3 Cung nhân» (iPad 1180x820); Fold 755x1000 household count 2 → 3.
 - Site NOT rebuilt (index.html/sw.js): coordinator rebuilds on merge.
+
+## SRV-COUNT2 (MAIN 206 rec after PASS of 431499e1; law 1) — branch review/srv-count2
+When the Nội vụ phủ pool and the face list are empty, prStaff moves a servant ONLY from a LOWER-ranked house, one rule for her and NPCs
+(before: she could take from ANY house, NPCs never from hers). An NPC above her may now take one of hers: the least trusted goes first
+(her eyes and ears, lovers, a servant coming home last — same order as capTrim), and she is told (prMovedTell: log + kit notice «Nội vụ phủ điều người»).
+Test dev/test/srv-count2.js: A NPC Phi, pool dry → takes 1 from her, notice shown · B she at Tần, houses only at/above her → none · C NPC Thường tại below her → she takes 1. PASS, no page errors.
+srv-count.js still 29/29 OK.

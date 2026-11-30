@@ -6,6 +6,9 @@ Object.assign(BAL,{illAdd:1,illDie:2});
    tyBac = the silver of Truyền thái y (was a typed 40) · vien / cau = price {stat: −n} and k khắc · slow = the cure malus of a slow illness (Lao phổi; was a typed 15) ·
    npc = % of months a sick NPC (nặng or worse) takes the best road she can pay (law 1: the same roads, the same prices) */
 Object.assign(BAL,{illCure:{way:{rest:20,self:30,vien:40,ty:55,cau:55},tyBac:40,vien:{c:{suc:-8},k:2},cau:{c:{sung:-4},k:2},slow:15,npc:60,
+ /* ILL-ROOT (OD 29/11 ~23:05Z, law 3): a treatment that misses makes the next try easier by up (odds points, kept on the illness), at most max; at max a miss eases one stage (nhẹ → khỏi).
+    root = the cause of a mood / life-born illness (jillcure illRoot): tambenh from Sủng under sung or lãnh cung (j13) */
+ miss:{up:15,max:30},root:{sung:10},
  /* r3 (MAIN 185 Q1): Sức tối đa by illness stage (nhẹ · nặng · nguy kịch) for everyone ill (not the jmort «mort» decline); die3 = the nguy kịch death roll × ILL.die (j13 / jface / the danger line) */
  sucCap:{1:85,2:60,3:35},die3:25},
  /* r3 (MAIN 185 Q3): CHILD ILLNESS with a sign. hit = the sudden illness (lo + R(r), halved by a thái y tâm phúc) at ch % a month (young = under youngAge, storm = × per storm);
@@ -406,11 +409,12 @@ Object.assign(BAL.mgFx,{popMax:30,/* huong-cue: longest pop / verdict kept as wo
 /* mg-craft-hoa (owner OD 20/11 ~08:15Z, design MG_CRAFTS.md §3): Cắm hoa «Chọn mùa · cắt cành · nghiêng thế» (jcraft_hoa.js). Levers = [ease 0, ease 5] through mgLev:
    ghost = share of the ruler ticks / lean fan shown · cutTol = length error that still counts full (share of the target) · angTol = lean error in degrees that counts full ·
    alike = off-season look-alikes in the tray of 6 · sway = stem wobble while it is turned (share of half a turn) · limStem = ms per stem of the vase (clock = stems × this).
+   HOA-FIX (owner OD 30/11 ~02:15Z): band = half-width of the lit cut band (share of the target length; 0 = one exact lit mark) · fan = half-width in degrees of the lit lean fan (0 = one exact lit ring); a band / fan sits off-centre by a random share up to .6 of its half-width, so at harder boards it says «about here», never the answer.
    BAL.mgTier.hoa: n = stems of the 3 vases (+ mgMore, at most maxMore) · thien = Thiên length in vase heights · k = Nhân/Thiên, Địa/Nhân · guest = guest stems ÷ the Nhân (odd) / Địa (even) they hang off ·
    ang = lean degrees per stem, signed (Thiên, Nhân, Địa, guests) · cut = uncut stem in vase heights · zero = the error (× its tolerance) at which a part scores 0 · seat = mouth radius in vase heights ·
    w = score weights (season, length, lean, balance) · wrong = season share lost per wilted pick · balTol = balance error (share of the stem lengths) that scores 0 · judgeMs = pause on the stars. */
 BAL.mgTier.hoa={n:[3,4,5],maxMore:2,thien:1.5,k:[.75,.75],guest:[.85,.85,.65,.65],ang:[-10,45,-75,25,-50,60,-30],cut:2.2,zero:3,seat:.4,w:{sea:.2,len:.4,ang:.3,bal:.1},wrong:.5,balTol:.35,judgeMs:1500};
-BAL.mgTier.tut={part:.2,ms:60000,back:1100,lead:260};/* lead = ms before a timing game's right moment that the hand says «chạm» (KG82.hint: rhythm, aim), a reaction time */
+BAL.mgTier.tut={part:.2,ms:60000,back:1100,lead:260};BAL.mgTier.step={ms:1800};/* MG-TAP-A: how long a move's «đúng / chưa đúng» stays in the step line (j82 kgGuide / kgSay) *//* lead = ms before a timing game's right moment that the hand says «chạm» (KG82.hint: rhythm, aim), a reaction time */
 /* mg-craft (owner OD 20/11 ~08:15Z "4 cái game mà chơi cái kiểu mà đồ nét chữ … boring lắm": each craft its OWN real mechanic; design dev/design/MG_CRAFTS.md):
    the board levers of the four craft boards, each [at ease 0 (hard), at ease 5 (easy)], read through mgLev(env, kind, name) — ONE CORE: no board number is typed in
    the engines. Each kind's builder adds knobs ONLY inside its own block. Kind keys, kG / kAdj, cal.k and the hand band are unchanged (MAIN ROOT-75 order).
@@ -428,7 +432,7 @@ BAL.mgTier.tut={part:.2,ms:60000,back:1100,lead:260};/* lead = ms before a timin
 Object.assign(BAL.mgTier.lev,{
  td_cong:{beat:[440,850],win:[20,65],near:[2,2],st:[3,3],alike:[3,0],sway:[.02,0],peek:[3000,40000],wC:[.35,.35],wS:[.65,.65],lim:[18000,30000],fast:[.8,.8],keep:[.6,.6]},/* td_cong tune 21/11 (Công lesson kG 1.3; mg-bots skilled graded Dễ/Vừa/Khó 8.8 / 8.1 / 5.4 vs the old dotted-line trace 9.3 / 7.9 / 5.5): beat 520→440 | 900→850 · win 45→20 | 75→65 · lim ease-0 30000→18000 */
  ve:{place:[.012,.14],tones:[5,3],ramp:[220,2600],dry:[150,30000],peek:[3000,40000],bleed:[.07,.03],flick:[420,420],holdMin:[40,40],reach:[1.1,1.5],wPlace:[.5,.5],wTone:[.4,.4],wClean:[.1,.1],lim:[7000,9500],limBase:[8000,10000],fast:[.5,.7],keep:[.6,.8]},/* mg-craft-ve «Thủy mặc» [ease 0, ease 5]: place = hit radius, share of the scroll width · tones on the stone · ramp = ms for the brush to pass every tone · dry = ms before the loaded brush pales one tone · peek = ms the master's sample stays unrolled (a tap re-opens it) · bleed = blot radius share · flick = ms a person takes to flick (bot oracle) · holdMin = ms a press counts as loading · reach = flick hit radius × the layer's radius · wPlace/wTone/wClean = score parts · lim/limBase = ms per motif / fixed · fast/keep = mgPace */
- hoa:{ghost:[0,1],cutTol:[.12,.15],angTol:[16,20],alike:[3,0],sway:[.01,0],limStem:[10000,17000]}});
+ hoa:{ghost:[0,1],cutTol:[.12,.15],angTol:[16,20],alike:[3,0],sway:[.01,0],limStem:[10000,17000],band:[.22,0],fan:[22,0]}});
 Object.assign(BAL.mgTier.lev.kim,{folds:[8,4],holes:[2,2],size:[.11,.13],place:[.09,.17],peek:[4000,60000],alike:[2,0],lim:[30000,50000],extra:[.4,.4]});
 /* danh-balance (ONE CORE, owner 16/11 07:25Z): every Danh gate that was a typed number now reads BAL.danhG, and the succession
    condition rows read BAL.succN; values unchanged. forget: j3 "Bị bỏ quên" (Sủng ≤0 and Danh ≤ forget at the two lowest ranks →
@@ -560,7 +564,8 @@ Object.assign(BAL,{promoR:{ky:{p:{newyear:85,doanngo:20,vantho:75,thanhtho:55,do
    tang vật goes to the Nội vụ phủ store after cctW weeks; Hoàng thượng / Thái hậu each keep at most heldCap offered pieces, older ones go down to the store;
    ownerless pieces outside beyond mktCap are bought back by Nội vụ phủ and handed out to a consort as allotment. */
 Object.assign(BAL,{il:{shopP:12,retW:[6,12],ransomPct:120,againW:[4,8],confW:8,confSuc:8,npcConfP:30,fixW:[2,4],resaleP:15,
- npcBackP:20,npcBuyP:8,empEv:2,logCap:600,srvW:12,cctW:48,heldCap:30,mktCap:60}});
+ npcBackP:20,npcBuyP:8,empEv:2,logCap:600,srvW:12,cctW:48,heldCap:30,mktCap:60,
+ backMin:20/* ITEM-CULL (owner OD 30/11 ~01:16Z): a piece under this bạc value (ilVal) and not a bond piece never raises a ransom / thất lạc frame (jil ilWorth) */}});
 /* NPC ROADS (Foreman D, review/npc-roads; ROAD_MAP §0 'NPC roads', reports/npc-roads.md) — ONE CORE: every number of jnroad.js */
 Object.assign(BAL,{nroad:{
  /* months from her arrival (or the game start) to her chapter .4; months between two chapters [min, max] */
@@ -678,7 +683,7 @@ Object.assign(BAL,{spread:{cap:2,maxWait:4,codeWait:2}});
 /* FLIGHT-DAYQ (owner 24/11 ~18:05Z (5): "Mới sáng sớm là có sự kiện tới tìm liền ngay lập tức"): the FIRST buổi of a day (right after the title card + Tuần lục + Tin trong cung)
    brings no event that has no fitting morning slot: dawnSlot = the buổi an unslotted world card moves to (1 = trưa); dawnOpt = odds (0..100) that an optional
    j68 event is held at day start (was a hard-coded roll(50) in j68 evGate: half of them came at dawn). jdayq: poll = ms between looks while a turn / card is held; mineLook = ms after her tap inside a person view during which a NEW queued card is hers and painted on top (E96 dialog-order); ringMine = the same for the FOCUSED people ring (DAYQ-RING: her act there runs through plaque lift → «Chọn» → in-ring speech → the reaction pop, ~1–2 s): a card queued within it after her last tap in the focused ring is hers; stale = ms a busy motion queue with no scene on screen may hold the turn; wake = ms a card may wait in Q with nothing on screen before the safety net shows it (button-crawl-fix-5 dqWake; SANGBUOI-HELD r3 folded its r2 net into it: one net); rearm = how many more looks (x poll ms, ~3 min) the held-card painter takes while an inner gate keeps swallowing its paint (review/sangbuoi-held-fix). */
-Object.assign(BAL.spread,{dawnSlot:1,dawnOpt:100});Object.assign(BAL,{dayq:{poll:300,stale:10000,rearm:600,wake:2000,mineLook:400,ringMine:3000}});
+Object.assign(BAL.spread,{dawnSlot:1,dawnOpt:100});/* NOTICE-ORDER r2: a held j68 card of a consort dropped at the end of its day = a missed meeting; her thiện cảm toward the player −aff */Object.assign(BAL,{e68miss:{aff:2}});Object.assign(BAL,{dayq:{poll:300,stale:10000,rearm:600,wake:2000,mineLook:400,ringMine:3000}});
 /* F10 renderer-mem (26/11), BAL.kobs = the kit's DOM observers. The «Kéo xuống» scroll cue (jksize kitScrollCues). short = a scroller under this many px gets the slim strip below it
    (was a typed 260); hyst = a scroller keeps its short/tall look until its own height moves by more than this (its own cue never flips it).
    K-CUE-FOOT (KK64, KIT §56.34): footTtl = ms the cue keeps its column's sticky-footer list; footZone = a stuck footer counts when its top is below this share of the column height. */
@@ -1009,7 +1014,7 @@ BAL.kh={on:1,ageFrom:30,agePer:1.2,capMin:30,maxBase:40,maxPer:.6,tmpMax:40,
  birth:10,birthScar:2,hard:15,hardScar:5,still:10,stillScar:2,mis:6,misScar:1,closeMo:18,close:6,closeScar:1,
  ocuMo:1,ocuHeavy:10,ocuScar:2,ocuIll:25,ocu:5,illSt:1,sick:3,poisonScar:4,rec:.5,recCare:.5,tonic:3,tonicMo:1,oldScar:2,
  illLo:50,illP:4,thyLo:80,thyBad:50,faceLo:45};
-BAL.preT={m8:1.5,m9:4,lowSuc:3,lowSucAt:30,lowKh:3,khLo:40,age:.2,ageFrom:35,die8:40,die9:15,od:8,odHard:1.5,odStill:3,odOmen:30,omenDanh:2,
+BAL.preT={/* PREG-DUE (owner 29/11 ~23:58Z): termM = months of a full term (birth when the month count passes it, j8 pregMonthP); the chip reads «Mang thai N/T tuần», T = termM × tuần a month */termM:9,/* PREG-CARD (owner OD 30/11 ~01:20Z): hideM = the last month a pregnancy can stay hidden (the belly shows when the month count passes it, j8 pregMonthP; «Báo hay giấu thai» j75) */hideM:3,/* PREG-SEQ (owner OD 30/11 ~01:44Z): her conception is silent; the sign + thái y confirm come discW + R(discR) tuần later (j75 pregHush; was typed 3 + R(4)) */discW:3,discR:4,m8:1.5,m9:4,lowSuc:3,lowSucAt:30,lowKh:3,khLo:40,age:.2,ageFrom:35,die8:40,die9:15,od:8,odHard:1.5,odStill:3,odOmen:30,omenDanh:2,
  evi:2,lsW:3,accEv:3,accP:20,ageMax:3,recDefend:20,recSlack:1,recMin:2,recMax:9,
  mot:{rkGap:1},drug:{bac:40,o:60,perY:6,suc:10,sucF:25},npcDrug:60};
 BAL.pgRisk={freeKhac:6,khac:.25,rain:1,freeSuc:40,work:.05,lowSuc2:3,lowSuc2At:50,lowSucAt:30,lowSuc:8,misSuc:20,cap:4};
@@ -1366,7 +1371,11 @@ BAL.net.n.wdPawn={"Kín đáo":1,"Khiêm nhường":1,"Ân cần":1,"_":0};
 BAL.net.n.meetW={"Ân cần":1.6,"Nhiều chuyện":1.8,"Xu nịnh":1.4,"Nóng nảy":1.2,"Lạnh lùng":.4,"Kín đáo":.6,"Kiêu ngạo":.8,"_":1};
 /* the person-dialog chat options (j9 topicOpts, j2 Khiêu khích): ONE table read by her options AND by the same options an NPC uses on her (AG-MEET, jgreet:
    mirrored, she is the judge). Gains are × chatF (fewer each repeat). praise odds = od(o + the speaker's Tài / div); foe = oán a third must hold to warn. */
-BAL.talk={health:4,praise:{o:60,div:5},praiseFail:2,secret:10,secretBond:30,gossip:{hit:8,miss:3,oan:5,tell:50,tellOan:10},warn:{hit:10,miss:2,oan:10},provoke:{rel:15,ghen:10,danh:1}};
+/* TALK-MERGE r2 (MAIN 212 ruling 30/11 ~03:45Z, law 2 «cost and result rise together»): the regard («quý») a way of the talk set gives, by tier, so the kit
+   marks rise NHẸ «+» < VỪA «++» < NẶNG «+++» (BAL.mark.cut, rel big 10: «+» ≤ 2.5 < «++» ≤ 15 < «+++»). nhe = the most a NHẸ talk topic adds (her talk and
+   the NPC's same topics: P3T / TW deeds; their other gains stay), vua = «Giúp đỡ nàng» (Bạc 20), nang = the least a gift between consorts adds («Tặng quà», a piece). */
+BAL.ts={talk:{rel:{nhe:2,vua:10,nang:16}}};
+BAL.talk={health:4,praise:{o:60,div:5},praiseFail:2,secret:7/* TALK-MERGE law 2 (MAIN 210 Q4): a NHẸ talk topic (1 khắc) gains less than VỪA «Giúp đỡ nàng» (Bạc 20: +10) and NẶNG «Tặng quà» (a piece: +12): 10→7 */,secretBond:30,gossip:{hit:8,miss:3,oan:5,tell:50,tellOan:10},warn:{hit:10,miss:2,oan:10},provoke:{rel:15,ghen:10,danh:1}};
 /* AG-ALL day plan (jagday.js; design dev/handover/reports/ag-all.md §10, owner OD 17/11 ~13:40Z): at the start of each day every NPC draws her
    plan (buổi by buổi: place + deed + goal); replan: when her top need changed or something touched her (the player's deed aimed at her, her own
    deed failed, an event) she weighs new vs keep on the need × 100 scale: keep + need (she holds to her plan), new + touch when touched; no change → she keeps her plan */
@@ -1432,7 +1441,7 @@ Object.assign(BAL.ag.day,{intentW:3});/* the 2nd goal of the day = BAL.ag.why.g3
            his mood × trait tr; th = the Thái hậu's (regard = her Thái hậu value) */
 BAL.ag.cx2={flat:{get o(){return BAL.odb.j2.odO_12},sd:5,w:{"sung":3},l:{"sung":-1},disc:25,g:{"sung":3}},true:{get o(){return BAL.odb.j2.odO_13},dd:3,nt:10,w:{"sung":2,"danh":2},l:{"sung":-2},disc:50,g:{"sung":2,"danh":2}},
  show:{c:{"suc":-5},get o(){return BAL.odb.j2.odO_14},k:10,w:{"sung":4,"danh":1},l:{"danh":-2},g:{"sung":4,"danh":1}},favor:{min:30,get o(){return BAL.odb.j2.odO_15},sd:3,w:{"bac":60},l:{"sung":-4},angry:40,g:{bac:6}},
- court:{get o(){return BAL.odb.j2.odO_16},td:2,thi:3,w:{"sung":4,"danh":3},l:{"sung":-2},g:{"sung":4,"danh":3}},vent:{pg:50,c:{"duc":-3},get rel(){return -BAL.eff.j2.go_3},g:{spite:5}},chest:{get o(){return BAL.odb.j2.odO_21},mat:5,get rel(){return -BAL.eff.j2.run},g:{spite:3,safe:3}},
+ court:{c:{"suc":-5}/* TALK-MERGE law 2: NẶNG of the Emperor talk set → Sức 5 like the other NẶNG ways */,get o(){return BAL.odb.j2.odO_16},td:2,thi:3,w:{"sung":6,"danh":3}/* TALK-MERGE Q4: Sủng 4→6 */,l:{"sung":-2},g:{"sung":4,"danh":3}},vent:{pg:50,c:{"duc":-3},get rel(){return -BAL.eff.j2.go_3},g:{spite:5}},chest:{get o(){return BAL.odb.j2.odO_21},mat:5,get rel(){return -BAL.eff.j2.run},g:{spite:3,safe:3}},
  fert:{c:{"bac":-40},m:3,g:{kid:4}},doctor:{c:{"bac":-50},g:{safe:2,kid:3}},kidMed:{c:{"bac":-30},hp:80,get up(){return BAL.eff.j2.hpGo_2},g:{kid:4}},likes:{c:{"bac":-15},get o(){return BAL.odb.j2.odO_5},g:{"sung":2}},
  old:{get o(){return BAL.odb.j2.odO_22},td:5,g:{spite:3,safe:2}},nurse:{c:{"suc":-10},get o(){return BAL.odb.j20.odO},y:5,w:{"sung":4,"an":2},l:{"suc":-5},best:40,g:{"sung":5}},help:{p:50,get bac(){return BAL.bacFee.lend},get fail(){return -BAL.eff.j9.run_5},g:{bac:4,safe:2}},
  kidGreet:{c:{"suc":-5},get o(){return BAL.odb.j2.odO_11},sd:10,w:{"sung":2},get fond(){return BAL.eff.j2.fondGo},g:{"sung":2,kid:2}},kidHeal:{c:{"suc":-10},y:4,hp:70,get up(){return BAL.eff.j2.hpGo},g:{kid:5}},kidAsk:{c:{"sung":-4},hp:80,get up(){return BAL.ag.cx2.kidMed.up},g:{kid:4}},kidWatch:{c:{"suc":-10},hp:80,up:10,g:{kid:3}},bac:{goal:120,w:.6},kidCare:.8};
@@ -2193,54 +2202,10 @@ BAL.gameVs={pop:320,warn:.2,end:900};/* pop = ms of the score bump; warn = share
    when he is put aside) · heirGhen = envy of the others at that day · ward = an orphan (mother dead / lãnh cung) goes to the Hoàng hậu (her or an NPC; none
    → Thái hậu): Danh of the foster mother on the day · succHoa = Mẫu tử ≥ hi / < lo moves the succession "mẹ con" (j99succ hoa) +1 / −1 · hm0 = first value */
 BAL.kid={estr:-3,visit:4,call:3,callK:1,callTal:1,npcSee:60,heirDanh:10,heirGhen:6,ward:{danh:3},succHoa:{hi:75,lo:35},hm0:[55,16]};
-/* DRESS CODE (PARKING #11, review/dresscode, jdc.js; owner 20/11 ~19:00Z, verbatim dev/PARKING_LOT.md rows 11 + 11b; expert pass dev/handover/reports/dresscode-expert.md).
-   fam  = the ONE small set of basic colour families (owner: "những cái màu cơ bản thôi"); every shade maps to one (hồng phấn / hồng đào / peach → hong …). hex = the dot colour (KIT REQUEST kitColDot).
-   who  = Foreman C's palette per painted identity [main, secondary] (consorts c01–c32: handover dev/art/t8-prompt-B/build.py DATA; maids m01–m52: dev/art/face-common/m_colours_proposed.json FINAL Lượt 603;
-          old looks: dev/figwork/jobs.json signature colour). tier: t7 (Hoàng quý phi) adds gold as the secondary, t8 (Hoàng hậu) is gold first (Foreman C t7/t8 colour rule); cold = the undyed lãnh cung linen.
-   piece= [main, secondary] of every trâm / hoa điền (from the piece's name and its j92 colour word); a robe's colours are the colours of the PAINTING the wearer shows (owner 11b: screen = rule),
-          wcol maps the j92 one-word colour for a person with no painted identity (fallback only).
-   season: a robe's season = its fabric (Qing 換季: gauze in summer, fur in winter, announced by the court); fab = the seasons as letters of k (x Xuân · h Hạ · t Thu · đ = d Đông). Cost per tuần worn off-season, by rank 0..7 (law 5),
-          the same for every consort (law 1); npcMiss = % (per consort, per season, hashed) that an NPC forgets to change.
-   fest: per festival (FEST key): need = the two families of the day, ky = taboo robe colours, gate 1 = turned away at the door when she shows NONE of the need (the only turn-away rule).
-   kyOn: a taboo robe counts as one more missing colour ONLY when the robe colour can be changed (PARKING 11c recolour); 0 until then — the robe is her painting (review r1 fix 4).
-   needN by rank: how many of the two she must show (Đáp ứng–Quý nhân 1, Tần and up 2; law 5). cut = per missing colour (a taboo robe counts as one more): phần off her festival-contest score, Danh off.
-   bor: borrow an accessory (slot list sl; only pieces shown on her: owner 11b) from a consort whose thiện cảm toward her ≥ fav; it costs khac khắc and use thiện cảm of the lender; she lends back the same way (thanks). max lenders offered.
-   chg: change to her own trâm of a needed colour (khac khắc; max pieces offered). Borrowing is offered only for a needed colour her own chest cannot cover (law 2). buy: the third road for her AND NPCs — the cheapest trâm of a missing colour at or under her phẩm from Nội vụ phủ (its j92 price in Bạc + khac khắc). stay: excuse herself at a strict festival (Sức gain; the festival's events are missed). */
-BAL.dc={on:1,
- fam:{hong:{n:"Hồng",hex:"#e48aa4"},cam:{n:"Cam",hex:"#e0904a"},do:{n:"Đỏ",hex:"#c8372d"},vang:{n:"Vàng",hex:"#e7b93e"},luc:{n:"Lục",hex:"#5f9a5f"},
-  lam:{n:"Lam",hex:"#4f74a8"},tim:{n:"Tím",hex:"#8a5fa8"},trang:{n:"Trắng",hex:"#f4efe4"},den:{n:"Đen",hex:"#2a2420"},nau:{n:"Nâu",hex:"#8a5a3a"}},
- who:{c01:["do","vang"],c02:["lam","trang"],c03:["luc","trang"],c04:["tim","tim"],c05:["lam","vang"],c06:["do","trang"],c07:["tim","hong"],c08:["hong","luc"],
-  c09:["lam","trang"],c10:["hong","trang"],c11:["tim","trang"],c12:["luc","trang"],c13:["cam","trang"],c14:["vang","trang"],c15:["hong","trang"],c16:["luc","trang"],
-  c17:["hong","vang"],c18:["hong","tim"],c19:["tim","hong"],c20:["hong","luc"],c21:["do","hong"],c22:["tim","hong"],c23:["do","vang"],c24:["do","trang"],
-  c25:["do","den"],c26:["do","vang"],c27:["do","trang"],c28:["luc","trang"],c29:["lam","trang"],c30:["lam","trang"],c31:["luc","trang"],c32:["trang","lam"],
-  m01:["luc","tim"],m02:["luc","hong"],m03:["lam","trang"],m04:["cam","lam"],m05:["do","lam"],m06:["lam","cam"],m07:["luc","do"],m08:["hong","luc"],m09:["hong","lam"],
-  m10:["luc","hong"],m11:["lam","hong"],m12:["cam","tim"],m13:["tim","lam"],m14:["trang","luc"],m15:["hong","lam"],m16:["tim","luc"],m17:["luc","hong"],m18:["lam","hong"],
-  m19:["cam","lam"],m20:["lam","cam"],m21:["luc","hong"],m22:["hong","luc"],m23:["cam","lam"],m24:["luc","tim"],m25:["tim","do"],m26:["hong","lam"],m27:["luc","do"],
-  m28:["hong","lam"],m29:["luc","hong"],m30:["tim","luc"],m31:["cam","tim"],m32:["luc","tim"],m33:["tim","cam"],m34:["hong","lam"],m35:["luc","hong"],m36:["trang","lam"],
-  m37:["lam","do"],m38:["cam","luc"],m39:["lam","trang"],m40:["hong","lam"],m41:["luc","hong"],m42:["cam","luc"],m43:["lam","hong"],m44:["trang","hong"],m45:["lam","tim"],
-  m46:["do","lam"],m47:["tim","luc"],m48:["trang","luc"],m49:["lam","trang"],m50:["hong","lam"],m51:["luc","do"],m52:["tim","luc"],
-  look1:["tim","trang"],look2:["hong","trang"],look3:["luc","trang"],look4:["hong","trang"]},
- tier:{t7:"sec-vang",t8:"main-vang"},cold:["trang","trang"],
- piece:{tram_dao:["nau","nau"],tram_dong:["vang","trang"],tramngoc:["luc","trang"],tram_hoalua:["hong","luc"],tram_ngoclan:["trang","trang"],thoa_diep:["trang","lam"],
-  tram_hong:["hong","trang"],thoa_vang:["vang","vang"],tram_phithuy:["luc","hong"],boodieu:["vang","vang"],dientu_thuy:["lam","vang"],bd_phuong:["vang","trang"],
-  tram_maudon:["do","vang"],diemthuy_cuu:["lam","vang"],kimthoa_phuong:["vang","do"],tramphuong:["vang","do"],phuongquan:["vang","do"],
-  nt_nhuy:["luc","vang"],nt_haiduong:["hong","vang"],nt_dongchau:["trang","vang"],
-  hd_mai:["trang","vang"],hd_dao:["hong","vang"],hoadien_bac:["lam","trang"],hd_diep:["lam","vang"],hd_lan:["luc","vang"],hd_sen:["hong","do"],hd_maudon:["do","lam"],hd_phuong:["vang","do"]},
- wcol:{nau:"nau",vang:"vang",xanh:"luc",hong:"hong",trang:"trang",lam:"lam",do:"do",tim:"tim"},
- season:{n:["Xuân","Hạ","Thu","Đông"],
-  k:"xhtd",fab:{vai:"xhtd",lua:"xht",sa:"h",the:"h",gam:"xtd",cat:"xhtd",trieu:"xhtd",long:"d"},
-  fabN:{vai:"vải",lua:"lụa",sa:"sa mỏng",the:"the mỏng",gam:"gấm dày",cat:"cát phục (may theo mùa)",trieu:"triều phục (may theo mùa)",long:"lông thú"},
-  y:{y_cungnu:"vai",y_luamoc:"lua",y_chuongsu:"vai",y_nuquan:"vai",y_mama:"vai",y_hoanho:"lua",y_saxanh:"sa",y_maimai:"gam",y_vanthuy:"lua",y_lan:"the",y_tramnep:"lua",
-   y_haiduong:"gam",y_chimen:"lua",y_maudon:"gam",y_hac:"cat",y_kimtuyen:"cat",y_vancam:"gam",y_trieutim:"trieu",y_bachdieu:"gam",y_minhhoang:"trieu",y_phuongbao:"trieu",
-   nt_longchon:"long",nt_bachhoa:"cat",nt_hocuu:"long",y_tang:"vai"},
-  danh:[0,0,1,1,2,2,3,3],th:[0,0,1,1,1,2,2,2],npcMiss:15},
- fest:{newyear:{need:["do","vang"],ky:["trang","den"],gate:1},nguyentieu:{need:["do","cam"],ky:[],gate:0},thanhminh:{need:["luc","trang"],ky:["do"],gate:0},
-  doanngo:{need:["luc","vang"],ky:[],gate:0},thattich:{need:["hong","tim"],ky:[],gate:0},vulan:{need:["trang","lam"],ky:["do"],gate:0},trungthu:{need:["trang","vang"],ky:[],gate:0},
-  vantho:{need:["vang","do"],ky:["trang","den"],gate:1},trungcuu:{need:["vang","do"],ky:[],gate:0},thanhtho:{need:["do","vang"],ky:["trang","den"],gate:1},
-  dongchi:{need:["lam","den"],ky:[],gate:0},lapbat:{need:["nau","vang"],ky:[],gate:0},giaothua:{need:["do","vang"],ky:["trang"],gate:0}},
- needN:[1,1,1,2,2,2,2,2],
- cut:{phan:[3,3,4,5,6,7,8,9],danh:[1,1,1,2,2,2,3,3]},
- bor:{sl:["tram"],use:6,thanks:5,khac:1,max:2,wait:4/* tuần a loan to the other co-op seat waits for its «dcin» before the book line is dropped */},chg:{khac:1,max:2},buy:{khac:1},stay:{suc:8},kyOn:0};
+/* LOAN (jdc THE ONE LOAN RULE, law 6c; the colour / season dress code BAL.dc is REMOVED, owner 30/11 ~02:55Z, review/event-cull): a piece lent to someone
+   really moves and comes back at its tuần. use = thiện cảm the lender spends, thanks = thiện cảm the borrower owes (both ways, everyone the same);
+   wait = tuần a loan to the other co-op seat waits for its «dcin» before the book line is dropped. */
+BAL.loan={use:6,thanks:5,wait:4};
 /* jkcg (GAP OR01/OR06/OR08/OR14, review/outside-gaps; OUTSIDE_PLAN §6 §9 §11): fest = home festivals played as the real mini-game: raw 0..10 ≥ top = first
    (Danh +danh[0]), ≥ ok = praised (+danh[1]), else Danh −danh[2]; skip = the quick option's score (same 5/10 as Phúc tuyển), bot = [base, spread] quick score;
    sister moves sisP % of the time (+sis[0] when she lost, +sis[1] when she did well). vpSac / vpRare = the old kcFest gate to the Vương phi rare.
@@ -2633,7 +2598,7 @@ BAL.charge={C:{
   rumor:1,trip:1,lygian:1,bribe:1,block:1,blockf:1,steal:1,uyhiep:1,batnat:1,petsteal:1,thaopet:1,rash:2,laydo:1,laydol:1,tyrob:1,tyrobl:1,tat:1,phatquy:1,nuoc:1,tea:1,ink:1},
  w:{tryst:2,pm:2,caught:2,old:2,il:1,vp:1,xx:1,plot:1,illbuy:1,flirt:1,mangift:1,sbribe:1,sthreat:1,mlbeat:1,mlframe:1,mlhframe:1,cyfake:1,cylie:1,cyforge:1,wthreat:1,wbribe:1,wkill:2}};
 /* PLAYER-NOISE BUDGET + TEXT HYGIENE (owner OD 26/11 ~06:50Z (A)+(D); review/qc-noise-hygiene; gate dev/tools/quickcheck.d/96-noise-hygiene.sh).
-   Read ONLY by the QC tools (dev/measure/noise-day.js, dev/test/text-hygiene.js); the game itself never reads it.
+   Read by the QC tools (dev/measure/noise-day.js, dev/test/text-hygiene.js); the game reads ONE key: lineMax.resrow = the result-card row cut (KIT §7.4d j79 kitRowFit / kitRowMax, jwhyn whyText, jnsieve nsNewsShort).
    day = one game day (wk(), tuần) of a real-tap robot life; a channel above its budget on ANY measured day FAILS the build.
      tinbao  new rows in the Tin báo box per day · chip  toast chips per day · seal  cards with an emotion seal per day
      dlgB    dialogs / cards per buổi (story pages she pages through on purpose are apart) · dlg  dialogs / cards per day
@@ -2758,3 +2723,13 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
  vua:{v:[15,59],bac:30,o:72,af:6,duc:1,danh:1,lostDanh:2},
  nang:{v:[60,9999],bac:90,o:60,af:12,duc:2,danh:3,lostDanh:3,lostDuc:1,up:20,m:3},/* BIG rv (law 2): Nặng must clearly out-gain Vừa — at base odds the expected liking / Đức / Danh of Nặng (7.2 / 0.8 / 0.6) beat Vừa (4.3 / 0.7 / 0.2); was o 50, af 10, danh 2, lost 4 / 2, up 10 = Nặng worse than Vừa in expected Danh and Đức for 60 more Bạc */
  npc:{p:6,nang:30,item:50,dad:[0,2,4]}};
+
+/* SERV-ROAD (review/serv-road, owner 30/11 ~02:25Z, MAIN 210): «Nâng đỡ» · «Xử trí» on every servant of her household (jsrvroad.js).
+   tc     = Tiến cử lên hầu Hoàng thượng: bac = lót tay Kính sự phòng (= BAL.house.upBac, the Tiến cử price before). Khắc of every row = talkK (BAL.time.cost: talk 1, a deed talkAct 2).
+   ngoai  = Điều đi việc ngoài: loy = her thiện cảm lost, back = regained when called back, leakK = × her slip odds (jsvt svtLeakO), sell = − sell odds when
+            dismissed (j29 servSellO), reach = odds another house still reaches her for a talk (jsvt svTalk).
+   newLoy = thiện cảm of the new personal maid Nội vụ phủ sends (= j8 sendMaid's 45).
+   why    = the «Bị nghi» line: keep = records kept, weeks = shown while the newest is at most this many tuần old.
+   npc    = an NPC master sends a servant to outside work when Chủ tin < ngoaiTin (and ≥ BAL.svt.tin.out, below that jsvt returns her), calls her back at
+            ≥ backTin; ngoaiRoll = odds a month. */
+BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
