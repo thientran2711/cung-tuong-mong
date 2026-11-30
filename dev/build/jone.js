@@ -33,6 +33,8 @@ const M={
  P6:{mode:"tier",harm:1},P7:{mode:"tier",harm:1},P8:{mode:"tier",harm:1},P9:{mode:"tier",harm:1},P10:{mode:"tier",harm:1},P14:{mode:"tier",harm:1},
  /* KEEP-CHOICE (MAIN 168 per owner ~01:12Z correction): she picks WHAT / WHOM herself (charge + listener, what to do with the proof) → the old card stays */
  P11:{mode:"keep"},P12:{mode:"keep"},
+ wit:{mode:"keep"},
+ sj:{mode:"keep"},                                    /* WORD-CLEAR-2 (law 11, same root as wit): «Thưởng phạt» (jhouse hsvDoorRow) was unlisted → ONE mode → one tap ran a picked reward / punishment / swap blind; now the card (each way with its own Tốn / Được / Mất) */                                   /* WORD-CLEAR (MAIN 210, owner 30/11 ~02:25Z): the witness door (jcover) — she picks the tier herself on its card (Tốn / Thành / Bại / Kèm + odds of all three first); before it was unlisted → ONE mode → one tap ran a picked tier (a blind kill) */
  P13:{mode:"tier",harm:1,t:[["nhẹ","e:cutpay"],["vừa","e:conf","a:takeaway"],["nặng","e:judge"]]},
  P13r:{mode:"one"},P13p:{mode:"one"},
  s_phan:{mode:"keep"},
@@ -235,3 +237,60 @@ if(typeof haOpts0==="function"){const h0=haOpts0;haOpts0=function(v){const O=h0.
    const m=L[hash(seedOf(r,(v&&v.id)+">"+(L[0].t&&L[0].t.id),L[0].door.tier))%L.length];const u=Math.max(...L.map(y=>y.u||0));
    ONE.npc=(ONE.npc||0)+1;return Object.assign({},m,{u,oneOf:L.map(y=>y.ak)})})}catch(e){console.error("jone npc",e);return O}}}
 })();
+
+/* ================= WORD-CLEAR-2 (RV-215 FAIL item 1 + MAIN ruling for (c), law 3 / 9 / 11): the DOOR FACE on the person card shows every way's real price
+   and result BEFORE the tap. A KEEP / TIER door (the tap opens the choice card; nothing runs) showed only «Tốn <khắc>» + a merged «Được» (the witness door
+   read «… nhận 15 lượng bạc» as her gain, hid Sức / Bạc / Đức / Danh; Giao hảo hid Bạc, Khiêu khích Danh, Hãm hại Bạc / Đức, Thưởng phạt Danh).
+   Now the face is read from the SAME card the tap opens (PEND «door» rows, each row's own kit line — the line the card shows, no new number, law 4):
+     Tốn     — one item per way «Nhẹ <việc>: 2 khắc, Sức 10» (exact amounts; a bạc paid only on success «Bạc 15 khi thành»)
+     Được    — one item per way «Nhẹ <việc> (<odds word>): <its Được / Thành>»
+     Ghi chú — one item per way «Mất (nhẹ <việc>): <its Kèm / Mất>; hỏng thì <its Bại>»
+   Every item is one whole kit chip (kit act row kaRowH, list layout) — never fed to the hint parser, so no tier line is torn apart (RV-215 r2 SERV-ROAD
+   lesson). A door whose ways cost only khắc and lose nothing keeps its old face. Interim until Foreman B's B-KIT-ROWS face (KIT READY → swap). ========== */
+(function(){if(typeof DOOR!=="object"||!DOOR||typeof doorFold!=="function"||typeof ONE!=="object")return;
+ const pl=h=>String(h==null?"":h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+ const OW=/^(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Rất vững|Vững)(?![\p{L}])/u;
+ const TIER={"nhẹ":"Nhẹ","vừa":"Vừa","nặng":"Nặng"};
+ /* one way's kit line (the card row's x: kb / kr rows, or the older «kl» labels) → its parts, in the card's own words */
+ function parts(h){h=String(h||"");/* a J2 act-door row carries its line as labelled words («Rất vững · tốn: 2 khắc, Đức 4 · thành: … · hỏng: …»): the kit reads it first (kitParse), as the card does */
+  let rawTon=null;if(!/class="(kb|kl|kr)/.test(h)&&/(^|·\s*)(tốn|thành|hỏng|kèm|bại)\s*:/i.test(pl(h))&&typeof kitParse==="function"){
+   /* its price is read from its own «tốn:» words (the exact amounts; the kit pass may move a Đức price to another row) */
+   const mt=pl(h).match(/(?:^|·\s*)tốn:\s*([^·]+)/i);if(mt)rawTon=mt[1].split(",").map(x=>x.trim()).filter(x=>x&&x!=="không");try{h=kitParse(h)}catch(e){}}
+  const R={odds:"",ton:[],gain:[],kem:[],fail:[],more:[]};const box=document.createElement("div");box.innerHTML=h;
+  {const oc=box.querySelector(".kodds [title], .kodds b");const t=oc?pl(oc.getAttribute("title")||oc.textContent):"";const m=t.match(OW);if(m)R.odds=m[1]}
+  const items=(v,cl)=>{if(!v)return[];const C=[...v.children].filter(e=>!e.classList.contains("ksep")&&(!cl||e.classList.contains(cl)===(cl!=="!r")));return (C.length||cl?C.map(e=>pl(e.textContent)):pl(v.textContent).split(" · ")).map(t=>t.replace(/^·\s*/,"")).filter(Boolean)};
+  const rows=[...box.querySelectorAll(".kr")];
+  if(rows.length){for(const r of rows){const l=pl((r.querySelector(".krl")||{}).textContent).toLowerCase(),v=r.querySelector(".krv"),L=items(v);
+    /* «no loss listed as Được» (RV-215 item 1): a chip the kit itself colours as a loss (ef r) inside a Thành / Được row is a Mất of that way */
+    const red=v?[...v.children].filter(e=>e.classList.contains("ef")&&e.classList.contains("r")).map(e=>pl(e.textContent)).filter(Boolean):[];
+    if(/^tốn/.test(l))R.ton.push(...L);else if(/^(được|thành)/.test(l)){R.gain.push(...L.filter(x=>!red.includes(x)));R.kem.push(...red)}else if(/^bại|^hỏng/.test(l))R.fail.push(...L);else if(/^(kèm|mất)/.test(l))R.kem.push(...L);else if(!/^(cần|gợi ý|vì sao)/.test(l))R.more.push(...L)}}
+  else{const P=String(h||"").split(/<span class="kl">([^<]*)<\/span>/);for(let i=1;i<P.length;i+=2){const l=pl(P[i]).toLowerCase(),b=document.createElement("div");b.innerHTML=P[i+1]||"";const L=items(b);
+    if(l==="tốn")R.ton.push(...L);else if(/^(thành|được|ngay)/.test(l))R.gain.push(...L);else if(/^(hỏng|bại)/.test(l))R.fail.push(...L);else if(/^(kèm|mất)/.test(l))R.kem.push(...L);else R.more.push(...L)}}
+  if(rawTon){R.ton=rawTon;const nt=x=>pl(typeof markTxt==="function"?markTxt(x,"ton"):x);R.kem=R.kem.filter(x=>!rawTon.some(t=>nt(t)===nt(x)));R.gain=R.gain.filter(x=>!rawTon.some(t=>nt(t)===nt(x)))}
+  return R}
+ const KH=/^\d+\s*khắc$/;
+ let busy=0;
+ function face(d){const p=d&&d._fp;if(!p||busy)return null;const md=ONE.mode(d.door);if(md!=="keep"&&md!=="tier")return null;
+  busy++;try{const i=curPeople().indexOf(p);if(i<0)return null;const P=PEND.door({i,k:d.door});const O=((P&&P.o)||[]).filter(o=>o&&(o.go||o.off)&&!/^Thôi/.test(pl(o.n)));if(O.length<2)return null;
+   let raw=[];try{raw=doorRaw(p)||[]}catch(e){}
+   const W=O.map(o=>{const n=pl(o.n),sp=n.split(" · "),t=TIER[sp[sp.length-1]]?sp.pop():"",nm=sp.join(" · ");const X=parts(o.x);
+    /* a price paid only when it succeeds (the way's own w, e.g. Mua chuộc: Bạc on acceptance) is a price too → Tốn «Bạc 15 khi thành», not a gain / a Kèm mark */
+    const a=raw.find(x=>x&&pl(x.n)===nm);const wn=a&&a.w?Object.fromEntries(Object.entries(a.w).filter(([k,v])=>v<0)):{};const wf=Object.keys(wn).length&&typeof fmt==="function"?pl(fmt(wn)):"";
+    let ton=X.ton.map(x=>typeof markTxt==="function"?pl(markTxt(x,"ton")):x);if(ton.some(x=>KH.test(x)&&!/^0\s/.test(x)))ton=ton.filter(x=>!/^0\s*khắc$/.test(x));ton=ton.filter(x=>!/^không( tốn gì)?$/.test(x));/* a «0 khắc» beside the way's real khắc (in-person act lines) is not a second price */if(wf)wf.split(" · ").forEach(x=>ton.push(`${pl(markTxt(x,"ton"))} khi thành`));
+    const kem=wf?X.kem.filter(x=>!wf.split(" · ").some(y=>x.split(" ")[0]===y.split(" ")[0])):X.kem;
+    return {t,nm,lab:`${t?TIER[t]+" ":""}${nm}`,low:`${t?t+" ":""}${nm}`,odds:X.odds,ton,gain:X.gain,kem,fail:X.fail,off:o.off?pl(o.off.why||"chưa làm được"):"",oneOf:X.more.filter(x=>/^ra một trong/.test(x))}});
+   /* the old face stays when no way costs more than khắc and none loses anything */
+   if(!W.some(w=>w.ton.some(x=>!KH.test(x))||w.kem.length||w.fail.length))return null;
+   const it=(h,c)=>({h,c});
+   /* a locked way still shows its price (law 3: the cost is known before she can take it) + why it is closed */
+   const T=W.map(w=>it(`${w.lab}: ${w.ton.join(", ")||"không tốn gì"}${w.off?` (chưa làm được: ${w.off})`:""}`,w.off?"n":"t"));
+   /* the pop-up keeps only Tốn + Ghi chú rows on a door face (its Được / Mất rows belong to one way): each way's result is ONE whole plain Ghi chú item,
+      «Nhẹ <việc> (<odds>): được …; mất …; hỏng thì …» — plain text (a chip inside a chip is merged / de-duplicated by the kit row pass) */
+   const L=W.filter(w=>!w.off||w.gain.length||w.kem.length).map(w=>it(`${w.lab}${w.odds?` (${w.odds})`:""}: ${[w.gain.length?`được ${w.gain.join(", ")}${w.oneOf.length?` (${w.oneOf.join(", ")})`:""}`:"",w.kem.length?`mất ${w.kem.join(", ")}`:"",w.fail.length?`hỏng thì ${w.fail.join(", ")}`:""].filter(Boolean).join("; ")}`,"n"));
+   const row=(k,lab,I)=>{if(!I.length)return"";const h=kaRowH(k,lab,I);return /class="krv[^"]*klist/.test(h)?h:h.replace('class="krv','class="krv klist')};
+   return `<span class="kb">${row("ton","Tốn",T)}${row("note","Ghi chú",L)}</span>`}
+  catch(e){console.error("word-clear face",e);return null}finally{busy--}}
+ ONE.face=face;
+ const f0=doorFold;doorFold=function(p,A){const out=f0.apply(this,arguments);try{if(Array.isArray(out))for(const d of out)if(d&&d.door&&!d._fp)Object.defineProperty(d,"_fp",{value:p,enumerable:false,configurable:true})}catch(e){}
+  if(typeof covWitName==="function")covWitName(p,out);/* «Đối phó nhân chứng <tên>» on every fold (jcover) */return out};window.doorFold=doorFold;
+ if(typeof optLine==="function"){const o0=optLine;optLine=function(a){if(a&&a.door&&a._fp&&typeof a.srvFace!=="string"){const h=(typeof ONE.face==="function"?ONE.face:face)(a);if(h)return h}return o0.apply(this,arguments)}}})();
