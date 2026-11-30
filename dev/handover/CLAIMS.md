@@ -982,3 +982,4 @@ B-KIT-PERF (kit hand: K-PERF-RECALC #3/#1/#4 iPad style-recalc kit CSS, Foreman 
 RV-D-EVSPEECH (reviewer review/ev-speech-r2 56afed28, Foreman D) | review/ev-speech-r2-rvd | session_01964izDT89RP4fWh5QdKyPA (opus, Foreman D) | RUNNING | 30/11 11:45Z
 EV-SPEECH-3 (EV-SPEECH-2 item b: iPad two-pane for long-story rd cards, kit hand jkdvch) | review/ev-speech-r3 | session_01964izDxvnHF6QxBSZiPnc7 (opus, Foreman D) | RUNNING | 30/11 11:45Z
 B-KIT-ROWS-4 (kit keeper r4: finish r3 98cc09ee badge-hand iPad clip regression + KIT READY; KEEPER OKs D jkdvch ev-speech-r2/r3, E2-N1-RIVAL-3; Kho bài card face) | review/kit-tier-rows-r3 | session_01N1tNP3KVjvYeuK9RHggtNZ | RUNNING | 30/11 11:50Z
+B-COOP-THING-3 (W8 coop thin-g re-land step 2, seat 3: g4 swap0 G1 week-1 stall guest S.dead at week 0; then RV READY) | review/coop-thin-g-relive-r1 d1eca1df | Foreman B R4c2 / opening | RUNNING | 30/11 12:02Z
