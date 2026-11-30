@@ -352,15 +352,28 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* ================= hooks into the game ================= */
 let KMSNAP=null,KMS=null;lifeStore("KMSNAP",()=>{KMSNAP=null;KMS=null});
-function kmSnap(){return{srv:typeof isSrv==="function"&&isSrv(),rank:S.rank,out:!!S.out,preg:!!S.preg&&!S.pregUnk/* PREG-SEQ: the bloom comes with the thái y confirm, never at conception */,kids:(S.kids||[]).length,inv:(S.inv||[]).slice(),dead:!!S.dead}}
+const KM_PREG={title:"Có tin vui",sub:"Thái y bắt mạch: ngươi đã mang long thai."};
+/* NOTICE-SEQ #1 (OD 30/11 L2887, audit dev/handover/reports/notice-seq.md row 1; brief d-notice-fix): the STORY STEP plays the scene — kmStep(kind, o) is called by
+   the step that caused the change (the Thái y finding → bloom, the edict → kitEdict, the verdict → kitGloom, see jnseq.js) and rebases the snapshot, so kmDiff
+   below is only the FALLBACK for a change no step claimed. Never a scene for a tú nữ's preset rank before her entry edict (kmPre: rank null), never for a
+   conception (kmSnap.preg = a KNOWN pregnancy: S.preg and not S.pregUnk). */
+/* E2-NOTICE-FIX-4 (RV-E2-12 FAIL 1, law 11 every entry road): «before the edict» = the ONE CORE rankStage (j32): "home" (kc / kc2 prelude) or "tunu" (a tú nữ whose
+   selection is not settled). It is DERIVED from what each road writes at its own edict (3-day road: selxEdict Z.done; direct road incl. hòa thân: selxSelDo X.kept / the
+   old kc2SelDo X.done + X.tier; cung nữ (cnv): never a tú nữ), so it ends on EVERY road and an old save of such a life (S.selx2 without done) reads right on load — the
+   old test `S.selx2&&!S.selx2.done` stayed true for the whole life of a hòa thân / cnv girl (rank «Tú nữ», no scene, no kỳ notice). */
+function kmPre(){try{if(!S)return false;if(typeof rankStage==="function"){const st=rankStage(S);return st==="home"||st==="tunu"}return !!(S.kc&&!S.kc.inPal)}catch(e){return false}}
+function kmStep(kind,o){o=o||{};try{if(!kmOn())return false;if(kind==="up")kitEdict(o);else if(kind==="down"||kind==="out")kitGloom(o);else if(kind==="preg"||kind==="kid")kitBloom(o);
+ if(KMS===S&&KMSNAP){const b=kmSnap();for(const k of ["srv","rank","out","preg","kids"])KMSNAP[k]=b[k]}return true}catch(e){console.error(e);return false}}
+function kmSnap(){return{srv:typeof isSrv==="function"&&isSrv(),rank:kmPre()?null:S.rank,out:!!S.out,preg:!!(S.preg&&!S.pregUnk),kids:(S.kids||[]).length,inv:(S.inv||[]).slice(),dead:!!S.dead}}
 /* rank, cold palace, pregnancy, births and new things in the chest, read from the state after each render (any code path) */
 function kmDiff(){if(!kmOn()){return}if(KMS!==S||!KMSNAP){KMS=S;KMSNAP=kmSnap();return}const a=KMSNAP,b=kmSnap();KMSNAP=b;if(b.dead)return;
- if(!a.out&&b.out)kitGloom({title:"Vào lãnh cung",sub:S.coldWhy?String(S.coldWhy).replace(/<[^>]+>/g,""):"Gió lạnh lùa qua song cửa.",from:a.srv?-1:a.rank,to:-2});
+ if(a.rank==null||b.rank==null){}/* entry: the «Nhập cung» / «Tin sắc phong» card tells the first rank; no scene from a preset rank */
+ else if(!a.out&&b.out)kitGloom({title:"Vào lãnh cung",sub:S.coldWhy?String(S.coldWhy).replace(/<[^>]+>/g,""):"Gió lạnh lùa qua song cửa.",from:a.srv?-1:a.rank,to:-2});
  else if(a.srv&&!b.srv&&!b.out&&S.srv&&S.srv.risen)kitEdict({from:-1,to:b.rank});
  else if(b.srv){}
  else if(b.rank>a.rank&&!b.out)kitEdict({from:a.rank,to:b.rank});
  else if(b.rank<a.rank&&!b.out)kitGloom({title:`Bị giáng xuống ${kmRankName(b.rank)}`,sub:`${S.punLast&&S.punLast.why&&S.punLast.wk===punNow()?`Vì ${S.punLast.why}${S.punLast.who?` (${S.punLast.who} tố)`:""}. `:""}Từ ${kmRankName(a.rank)} xuống ${kmRankName(b.rank)}.`,from:a.rank,to:b.rank});/* punish-reason: the reason is on the gloom too (jpun S.punLast) */
- if(!a.preg&&b.preg)kitBloom({title:"Có tin vui",sub:"Thái y bắt mạch: ngươi đã mang long thai."});
+ if(!a.preg&&b.preg)kitBloom(KM_PREG)/* fallback: a known pregnancy no step announced (the Thái y step calls kmStep("preg", KM_PREG)) */;
  if(b.kids>a.kids){const k=S.kids[S.kids.length-1];kitBloom({title:k&&k.sex==="m"?"Hạ sinh hoàng tử":"Hạ sinh công chúa",sub:k&&k.name?`${k.name} chào đời, mẹ tròn con vuông.`:"Mẹ tròn con vuông."})}
  const added=b.inv.filter(x=>!a.inv.includes(x));if(added.length&&added.length<=4){const gifts=added.filter(x=>x.from&&x.from!=="emp"&&x.from!=="me");const bought=added.filter(x=>!x.from);
   if(gifts.length){const g=gifts[0];const who=g.from==="th"?"Thái hậu ban":g.from==="hh"?"Hoàng hậu ban":(()=>{const v=typeof byKey==="function"?byKey(g.from):null;const r=v||(typeof rivals!=="undefined"?rivals.find(x=>x.id===g.from):null);return r&&r.name?`${r.name} tặng`:"Có người tặng"})();
@@ -389,7 +402,7 @@ function kmDiff(){if(!kmOn()){return}if(KMS!==S||!KMSNAP){KMS=S;KMSNAP=kmSnap();
  W("dawn",o=>function(){const pre=S?{m:S.month,y:S.year,t:S.tuan}:null;const r=o.apply(this,arguments);try{const w=document.getElementById("dawn");if(!w||!S)return r;const box=w.querySelector(".dbox");
    if(box&&S.lot){const sec=[...box.querySelectorAll(".kpsec")].find(s=>/Quẻ/.test(s.textContent));if(sec){sec.classList.add("kmlotsec");kitXamPlay(sec,S.lot)}}
    const sky=w;w.querySelectorAll(":scope > .kmcal").forEach(e=>e.remove());w.classList.toggle("km-nocal",kmReduced());if(!kmReduced()){const T=TUAN[S.tuan]||"";kitCalendar(sky,{to:T?T[0].toUpperCase()+T.slice(1):"",toSub:`Tháng ${S.month} · năm ${S.year}`,from:(()=>{const P=TUAN[(S.tuan+TUAN.length-1)%TUAN.length]||"";return P?P[0].toUpperCase()+P.slice(1):"Tuần qua"})(),fromSub:"đã qua"});w.classList.add("kmcal-on");sky.lastElementChild.addEventListener("click",e=>{e.stopPropagation();w.classList.remove("kmcal-on")},{once:true});setTimeout(()=>w.classList.remove("kmcal-on"),kitPace(1350))}}catch(e){console.error(e)}return r})})();
-window.kitFlipTablet=kitFlipTablet;window.kitXamPlay=kitXamPlay;window.kitResultFx=kitResultFx;window.kitEdict=kitEdict;window.kitGloom=kitGloom;window.kitBloom=kitBloom;window.kitInk=kitInk;
+window.kitFlipTablet=kitFlipTablet;window.kitXamPlay=kitXamPlay;window.kitResultFx=kitResultFx;window.kitEdict=kitEdict;window.kmStep=kmStep;window.kmPre=kmPre;window.KM_PREG=KM_PREG;window.kitGloom=kitGloom;window.kitBloom=kitBloom;window.kitInk=kitInk;
 window.kitReward=kitReward;window.kitFlyItem=kitFlyItem;window.kitAlarm=kitAlarm;window.kitDayShift=kitDayShift;window.kitCalendar=kitCalendar;window.kitWxEffects=kitWxEffects;window.kmPush=kmPush;window.kmReset=kmReset;window.kmOnReset=kmOnReset;window.kmStage=kmStage;
 
 /* ================= kit CSS (motion tokens; art img/kit/mo-*.webp) ================= */
