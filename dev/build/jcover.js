@@ -135,7 +135,7 @@ function covWitOpts(p){const id=covWitId(p);if(!id||!covSaw(S,id).length)return[
    (2) the cause of the blind kill: the row was missing from jone's ONE.M table, so it fell to the default ONE mode — the pop-up face showed ONE picked tier
        (often «Thủ tiêu nhân chứng», odds + rows of that tier only, the tier name hidden in «Ghi chú») and a tap RAN it. Now ONE.M.wit = KEEP (jone.js):
        a tap opens this card — the three tiers side by side, each with Tốn / Thành / Bại / Kèm + odds word before anything runs (covHint, TMK-WARN-5). */
-DOOR.add({k:"wit",n:"Đối phó nhân chứng",kinds:["rival","hh","npc","serv","maid"],rep:null,tier:a=>a&&a.cov&&BAL.charge.tier[a.cov]?BAL.charge.tier[a.cov].n:"",h:"Người này đã trông thấy việc ngươi làm. Chọn một trong ba cách đối phó (nhẹ · vừa · nặng); xem rõ Tốn, Thành, Bại của từng cách trước khi chọn:",re:/^(Đe dọa bịt miệng|Mua chuộc nhân chứng|Thủ tiêu nhân chứng)$/});
+DOOR.add({k:"wit",n:"Đối phó nhân chứng",cat:"muu-ke"/* MAIN 210 30/11 ~02:44Z: in the person card's «Mưu kế» tab (was the default «Giao thiệp») */,kinds:["rival","hh","npc","serv","maid"],rep:null,tier:a=>a&&a.cov&&BAL.charge.tier[a.cov]?BAL.charge.tier[a.cov].n:"",h:"Người này đã trông thấy việc ngươi làm. Chọn một trong ba cách đối phó (nhẹ · vừa · nặng); xem rõ Tốn, Thành, Bại của từng cách trước khi chọn:",re:/^(Đe dọa bịt miệng|Mua chuộc nhân chứng|Thủ tiêu nhân chứng)$/});
 /* the door card's option rows: the kit reads its words from o.hint (jk2b kitHint grammar «thành; hỏng thì …; nhưng …» — jopic kitOptFinal on a rolled
    card: the first part = Thành, «hỏng thì …» = Bại, «nhưng …» = Kèm, under Thành when written before «hỏng thì», under Bại when after) — the true
    result of each tier, no guess. TMK-WARN-5 (RV-189, law 3 / 4 / 11, no number changed): the SAME values as covWitOpts (BAL marks, never typed words):
@@ -152,9 +152,11 @@ function covHint(x,id){const wn=covWho(covPerson(id))||"người ấy",V=covB(),
  try{if(Array.isArray(A)&&p&&S&&!S.dead){const X=[];if(p.kind==="maid"){const o=covWipeOpt();if(o)X.push(o)}if(p.kind!=="emp"&&p.kind!=="th")X.push(...covWitOpts(p));if(X.length){const B=A.slice();X.forEach(o=>B.push(o));A=B}}}catch(e){console.error("jcover opts",e)}
  if(DOOR.raw>0)return A;let F=A;try{F=doorFold(p,A)}catch(e){console.error("jdoor fold",e);return A}
  /* WORD-CLEAR (1): her button names the witness — «Đối phó nhân chứng <tên>» (the door row keeps its bare name for art / category / tests) */
- try{if(Array.isArray(F)&&p){const nm=String(p.name||"").replace(/<[^>]+>/g,"").trim();for(const d of F)if(d&&d.door==="wit"&&nm)d.n=`${DOOR.byK("wit").n} ${nm}`}}catch(e){console.error("jcover door name",e)}return F}})();
-/* the named button reads the door row's art / kit group (jdoor doorRep / kitActCat match the bare row name) */
-["kitActArt","kitActCat"].forEach(f=>{if(typeof window[f]!=="function")return;const f0=window[f];window[f]=function(name){try{const r=DOOR.byK("wit"),t=String(name||"").replace(/<[^>]+>/g,"").trim();if(r&&t.startsWith(r.n+" "))return f0.call(this,r.n)}catch(e){}return f0.apply(this,arguments)}});
+ try{if(Array.isArray(F)&&p){const nm=(typeof k61Named!=="function"||!p.ref||k61Named(p.ref))?String(p.name||"").replace(/<[^>]+>/g,"").trim():"";/* a name she has not learned stays hidden (k61 name mask, as the door card title PEND.door) */for(const d of F)if(d&&d.door==="wit"&&nm)d.n=`${DOOR.byK("wit").n} ${nm}`}}catch(e){console.error("jcover door name",e)}return F}})();
+/* the named button reads the door row's art / kit group (jdoor doorRep / kitActCat match the bare row name); WORD-CLEAR (b) renamed acts keep the
+   picture + kit group of their old name (img/ACTS.json on the CDN is keyed by name: «Xử tội» → tra-khao) — label-only renames, MAIN 210 table */
+const WCOLD={"Định tội theo chứng cứ":"Xử tội"};
+["kitActArt","kitActCat"].forEach(f=>{if(typeof window[f]!=="function")return;const f0=window[f];window[f]=function(name){try{const r=DOOR.byK("wit"),t=String(name||"").replace(/<[^>]+>/g,"").trim();if(r&&t.startsWith(r.n+" "))return f0.call(this,r.n);if(WCOLD[t])return f0.call(this,WCOLD[t])}catch(e){}return f0.apply(this,arguments)}});
 /* her as the witness of an NPC's bribe: her own choice (jrcv card) */
 RCVK.witBribe={t:"Lời mua chuộc",act:"mang bạc sang mua chuộc",kind:"help",ok:(p,t)=>covSaw(p,"me").length>0,
  line:p=>`<p>Người của ${p.name} mang ${covWitBac(p,"me")} lượng bạc sang: “Chuyện hôm ấy, xin nương nương coi như chưa từng thấy.”</p>`,

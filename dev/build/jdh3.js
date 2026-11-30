@@ -225,7 +225,7 @@ const MHG={doc:["mưu hạ độc, hại thai","mưu hạ độc, hại thai","T
  vu:["mưu vu oan, cài tang vật","mưu vu oan, cài tang vật","Thoát vòng vu cáo","Vu cáo bại lộ","Ngậm máu phun người"],
  don:["lời đồn bẩn, lời tố gian","chuyện tung tin, tố gian","Lời đồn tự tan","Tung tin bại lộ","Tung tin giấu mặt"],
  pha:["mưu rút thẻ bài, mua người hay phá việc học","mưu rút thẻ bài, mua người hay phá việc học","Vượt qua ngáng trở","Ngáng chân bại lộ","Ngáng chân trong tối"],
- than:["mưu hủy dung, đẩy xuống hồ hay tráo hài nhi","mưu hủy dung, đẩy xuống hồ hay tráo hài nhi","Thoát hiểm gang tấc","Hại người lộ mặt","Ra tay trong tối"]};
+ than:["mưu hủy dung, đẩy xuống hồ hay tráo hài nhi","mưu hủy dung, đẩy xuống hồ hay tráo hài nhi","Thoát hiểm gang tấc","Hại người lộ mặt","Hại người không lộ mặt"]};
 const MHT={mh_vach:["Vạch rõ gian tay","t",x=>`Tố giác kẻ mưu hại thành công ${tms(x)}`],mh_minh:["Minh oan sau án","t",x=>`Được rửa oan khi kẻ vu oan bị kết tội ${tms(x)}`],
  mh_bao:["Báo tin cứu người","t",x=>`Báo trước cho người sắp bị hại ${tms(x)}`]};
 for(const g in MHG){const [w1,w2,n1,n2,n3]=MHG[g];MHT[`mh_${g}_thoat`]=[n1,"t",x=>`Thoát được ${w1} nhắm vào mình ${tms(x)}`];

@@ -19,7 +19,7 @@ MUTATE=onemode 6/11 FAIL, MUTATE=oldname 20/23 FAIL (as designed). cover.js ALL 
 door-loss 0 bad, door-row-hint: 0 bad on branch (main build had 9 «gh» rows on one run — flaky, unrelated). Page errors 0.
 Shots (scratchpad, not in git): wit-pop-755 / wit-door-755 / wit-pop-1180 / wit-door-1180.
 
-## (b) WHOLE-FAMILY label scan → TABLE FOR MAIN 210 (NOT renamed yet — brief: table before renaming)
+## (b) WHOLE-FAMILY label scan → TABLE — MAIN 210 OK 30/11 ~02:44Z «all 13 as written — go» + witness door → «Mưu kế» tab → APPLIED (commit below)
 Scan: every quoted label (n:/tag:/title/array) in dev/build/j*.js starting with a vague verb (Xử, Ra tay, Giải quyết, Động thủ, Lo liệu, Xử lý/trí, Hành động,
 Ra đòn, Xuống tay, Thu xếp, Dằn mặt, Trừ khử, Đối phó, Định đoạt…). «Lo lót / Lo hậu sự / Lo bạc …» = concrete deeds → keep. «Xử án» (judge a case) → keep.
 | # | where | old label | what it really does | proposed new |
@@ -39,7 +39,14 @@ Ra đòn, Xuống tay, Thu xếp, Dằn mặt, Trừ khử, Đối phó, Định
 | 13 | jgedata_w3.js:235 | Xử tất cả, khoa trường mới sạch | sentence everyone | Trị tội tất cả, khoa trường mới sạch |
 | 14 | j68q.js:110 / :111, j68e.js:32 | Xử theo lý, tra cho rõ · Xử cho <A> thắng · Xử nghiêng về <A> | a dispute ruling | Tra cho rõ rồi phân xử · Phân xử cho <A> thắng · Phân xử nghiêng về <A> |
 | keep | j7.js:79 Dằn mặt ngay buổi đầu · jmgx.js:34 Ra tay đúng lúc (mini-game skill text) · j72sd.js:178 Xử hai cung nữ tranh trâm (event title, «phân xử» is the deed) · tab «Hành sự» | — | already says the deed | keep |
-Each rename = label only (no number, no road change); NPC labels (AGC3BTN) for the same keys follow (law 1). Waiting for MAIN 210 OK / edits.
+Each rename = label only (no number, no road change). Applied in source (rdfrag/cnv_ban.js + thd_tro.js too, so a road rebuild keeps them):
+#2 her buttons j15 / j6 («Định tội» + «theo chứng cứ») / j78, result title j19, verdict jverdict, why-texts j78, NPC queen verb jagacts AGHH («định tội theo chứng cứ», law 1);
+picture + kit group kept through an alias (jcover WCOLD: img/ACTS.json is keyed «Xử tội» → tra-khao); door rows' rep:"Xử tội" = art key, not a label.
+#4 joins «vào» when the moment does not start with lúc/khi/sau («Hại thai vào một đêm vắng»). Path lists (jrd_thd path / jgedata_w3) renamed with their options.
+Tests updated for the new labels: kawhy-verdict, ob-verdict, robot-save-replay, cover. Story dialogue lines («Thái hậu dặn: “Xử kẻ đầu sỏ thôi…”») = speech, kept.
+NOT in the table, kept: jsgame «Ra tay» = the tap button of the «Thời cơ» mini-game (jmgx skill «Ra tay đúng lúc»), j84 «Hành động» (a word map).
+Name mask: her witness button shows the name only when she knows it (k61Named, as the card title); else the bare «Đối phó nhân chứng».
+Scan after: python3 dev/test/word-clear-scan.py → only the KEEP list remains.
 
 ## (c) faces that HIDE a cost (door button face on the person card shows only Tốn khắc; the member's own price sits on the opened card only)
 Runtime scan (4 boots × every place × every person × every folded door; member c/w vs the face text):
@@ -53,5 +60,11 @@ Runtime scan (4 boots × every place × every person × every folded door; membe
 The opened card (tier rows) shows every cost before the tap; the FACE does not. Per brief: rows come from Foreman B's kit unit «tier/door row cost-gain rows»
 (B-KIT-ROWS, CLAIMS 30/11 01:58Z) — NOT KIT READY yet; I wire it when it lands, no second row maker.
 
+## (b) tests (Fold 755x1000 + iPad 1180x820)
+word-clear-wit 26/26 ×3 each device (adds: witness door in «Mưu kế», «Định tội theo chứng cứ» keeps the «Xử tội» picture, no ACT named Xử tội / Ra tay…).
+After the renames: split-merge ALL PASS, accw 85/85, cover ALL PASS, hadoc-loop ALL PASS (its «Ra tay ngay» finder updated), tmk-warn-witcard 19/19, or20-j68q PASS.
+PRE-EXISTING, same on the build before the renames with the ORIGINAL test files: kawhy-verdict + ob-verdict crash «locator.click Timeout 8000ms — element is not
+stable»; shown-odds-spend 5/6 (sgplace/frame noroll); or20-j68q / tmk-warn-witcard flaky boots (fail once on the old build, pass on rerun). Not touched.
+
 ## Rollover / next
-Next: on MAIN 210 OK → apply table (b) (one commit, label-only, + scan test that no vague-verb label remains) ; on KIT READY → wire (c) faces.
+(a) + (b) RV READY. Next: on B-KIT-ROWS KIT READY → wire (c) faces. MAIN is now 211 (session_018GAZk8sS21dc37jhkCbogL).
