@@ -62,6 +62,11 @@ const card=p=>p.evaluate(()=>{const m=document.querySelector('#modal');return m&
    if(!has(/^function famLive/,/gt:S\.preg&&!S\.hidden&&S\.gt/)||!has(/^function famLive/,/gtTo:/))ngy.push('co-op famLive: no gt/gtTo');
    if(!has(/^function famIn|^  if\(\(fm\.preg/,/f\.gt=fm\.gt\|\|0;f\.gtTo=fm\.gtTo\|\|0/))ngy.push('co-op famIn: no gt/gtTo');
    if(!has(/v\.inv=bagOf\(s\.inv\)/,/v\.gt=s\.gt;v\.gtTo=s\.gtTo\|\|0/))ngy.push('co-op friend build: no gt/gtTo')}
+  /* law 2 cost ladder (Foreman E2 BAL call): Tốn bạc Nhẹ < Vừa < Nặng at every rank, Vừa = the ngự y variant when it can be hired */
+  {const L=await p.evaluate(()=>{const R=[];const k0={rank:S.rank,bac:S.bac,inv:S.inv,arts:S.arts};S.inv=(S.inv||[]).filter(e=>!(e&&itm(e.k)&&itm(e.k).ant));S.arts=Object.assign({},S.arts,{y:0});
+    for(let r=0;r<8;r++){S.rank=r;S.bac=5000;S.preg=2;S.pregWk=wk()-3;S.fake=0;S.hidden=false;S.pregUnk=0;S.gt=0;S.gtTo=0;S.pgCare=null;const A=gtActs(S).map(a=>-(a.c.bac||0));
+     R.push({r,nhe:A[0],vua:A[1],nang:A[2],ngy:gtActs(S)[1].t.indexOf('chăm thai')>=0})}Object.assign(S,k0);return R});
+   for(const x of L)ok(x.nhe<x.vua&&x.vua<x.nang&&x.ngy,`${name} rank ${x.r} Tốn bạc Nhẹ ${x.nhe} < Vừa ${x.vua}${x.ngy?' (ngự y)':''} < Nặng ${x.nang}`)}
   ok(!ngy.length,`${name} E2-N3-THAI-3 fold: ngự y = Vừa variant, one chest search, no stacked halving, trip guard, co-op mirror: ${ngy.join(' / ')||'all ok'}`);
   await p.evaluate(()=>{Q.length=0;try{$("modal").hidden=true}catch(e){}S.pgCare=null;S.gt=0;S.gtTo=0;render()});
   /* (4) the robot hại-thai trial: one rival runs ACT.musk «Bỏ xạ hương» against her N times, unguarded vs each guard tier — caught (stopped) count */

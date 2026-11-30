@@ -78,7 +78,10 @@ function gtPat(p){const H=BAL.ag.cx.hhShield,L=[];const q=typeof queenP==="funct
 function gtNang(p){const H=BAL.ag.cx.hhShield,N=G().n,mo=G().m[3];const P=gtPat(p);const lk=gtOn(p)>=3;const who=me(p)?"Ngươi":p.name;
  const k=P?P.k:"hh",gain={[k]:H.w.hh},loss={[k]:H.l.hh};
  const why=lk?`đang được che chở (còn ${gtLeft(p)} tuần)`:!P?`cần Hoàng hậu ${netHh("than")} hoặc Thái hậu ${netTh("th","than")}`:"";
- const a={n:"Xin che chở long thai · nặng",t:P?`Dâng lễ, quỳ xin ${P.n} che chở long thai.`:"Xin Hoàng hậu hay Thái hậu che chở long thai.",c:{bac:-N.bac},o:P?odA(p,P.o):0,w:gain,l:loss,dom:"Sức khỏe",gt:3,lock:!!why,...(why?{t:why}:{}),
+ /* E2-N3-THAI-3 (law 2, Foreman E2 BAL call): Tốn rises with the tier at EVERY rank — the Nặng gift is at least the ngự y price (pgCareCost, the dearest Vừa)
+    × BAL.gthai.n.cx (> 1), never under BAL.gthai.n.bac */
+ let nb=N.bac;try{if(typeof pgCareCost==="function")nb=Math.max(nb,Math.ceil(pgCareCost(p)*N.cx))}catch(e){}
+ const a={n:"Xin che chở long thai · nặng",t:P?`Dâng lễ, quỳ xin ${P.n} che chở long thai.`:"Xin Hoàng hậu hay Thái hậu che chở long thai.",c:{bac:-nb},o:P?odA(p,P.o):0,w:gain,l:loss,dom:"Sức khỏe",gt:3,lock:!!why,...(why?{t:why}:{}),
   x:`${P?P.n:"bề trên"} che chở: kẻ hại thai khó qua mắt nhất (canh giữ nặng, ${mo} tháng), ${H.sh} tháng phi tần khó hại ${nmP(p)}; tháng này an thai · hỏng: ${P?P.n:"bề trên"} không nhận lời`,
   go:function(){p.anthai=1;gtSet(p,3);p.shield=Math.max(p.shield||0,H.sh);const s=`${P?P.n:"Bề trên"} nhận lời che chở long thai của ${nmP(p)}: canh giữ bậc nặng ${gtLeft(p)} tuần, ${H.sh} tháng phi tần khó hại.`;a.rs=s;try{this.rs=s}catch(e){}if(me(p))log(s);return s},
   fail:function(){const s=`${P?P.n:"Bề trên"} không nhận lời che chở; ${who==="Ngươi"?"ngươi":p.name} mất lễ dâng.`;a.rf=s;try{this.rf=s}catch(e){}if(me(p))log(s);return s}};
