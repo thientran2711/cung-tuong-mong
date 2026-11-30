@@ -108,7 +108,7 @@ window.cauActs=cauActs;
 if(typeof agReg==="function"&&typeof p3O==="function"&&typeof p3Run==="function"){
  try{Object.assign(AGC3BTN,{gt2:"Canh giữ long thai",gt3:"Xin che chở long thai"});Object.assign(AGC3ACT,{gt2:"canh giữ long thai",gt3:"xin bề trên che chở long thai"})}catch(e){}
  agReg("consort","gthai",(v,N,need)=>{const O=[];try{if(!p3On()||v===S||v.out||v.confined||!v.alive||!v.preg||v.fake)return O;const g=G().g;if(need&&g[need]==null)return O;
-  const P=x=>x&&O.push(x);if(!v.hidden){P(p3O(v,"gt2",gtVua(v),N,g,"self"));P(p3O(v,"gt3",gtNang(v),N,g,"greet"))}}catch(e){agdErr("gthai",e)}return O});
+  const P=x=>x&&O.push(x);/* E2-PARITY-FIX (law 1, Foreman E2 c4): no `!v.hidden` gate — her gtActs offers Canh giữ / Xin che chở while she hides the pregnancy, so the NPC does too */P(p3O(v,"gt2",gtVua(v),N,g,"self"));P(p3O(v,"gt3",gtNang(v),N,g,"greet"))}catch(e){agdErr("gthai",e)}return O});
  agRunReg("cx3:gt2",v=>v.preg&&!v.fake?p3Run(v,gtVua(v),"gt2"):"");
  agRunReg("cx3:gt3",v=>v.preg&&!v.fake?p3Run(v,gtNang(v),"gt3"):"");
  /* her An thai (P3C.anthai) and theirs: the nhẹ guard rides on it (the same Nhẹ result) */

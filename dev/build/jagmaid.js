@@ -85,7 +85,9 @@ function riseCore(n,m,o,loy0){const D=BAL.ag.maid.rise,B=BAL.mline;const loy=(lo
  if(n===S)apply({danh:D.danh,bac:D.bac});else ap(n,{danh:D.danh,bac:D.bac});
  if(o&&o!==n&&o.alive!==false){relAdd(o,n,loy?B.riseRel:-B.riseRel);if(o!==S)ghenUp(o,loy?D.ghen[0]:D.ghen[1],"thấy cung nữ cũ của mình được nâng lên làm phi tần",n)}
  return loy}
-function amRise(m,o,via){const B=BAL.mline,D=amD();const close=!!(o&&o.maid===m);
+function amRise(m,o,via){/* E2-PARITY-FIX (B, law 1 + law 4 one core): the NPC maid obeys the SAME consort cap as her srvRise (wrapper below): no seat → she stays a maid, favoured (amFav), in words */
+ if(typeof roomFor==="function"&&!roomFor("consort"))return amFav(m,o,via)||"";/* amFav words it when she can see it (eyes), as every caller */
+ const B=BAL.mline,D=amD();const close=!!(o&&o.maid===m);
  if(close)o.maid=o===S?newMaid(nmNew("maid"),45):{name:nmNew("maid"),loyal:45};
  else if(o&&o.staff){const i=o.staff.indexOf(m);if(i>=0)o.staff.splice(i,1);try{if(typeof mlRose==="function")mlRose(o,m)}catch(e){}}
  const n=newRival(0);Object.assign(n,drawFace());try{f88Carry(n,m)}catch(e){}n.name=amName(m);/* her age: f88Carry */
