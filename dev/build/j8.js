@@ -44,6 +44,9 @@ function evA(h,t,n){if(!h||!t||h===t)return 0;const g=evG(h,t);let d=n;if(n>0){c
 function od(b){return odA(S,b)}
 /* AG-ALL-2 ONE CORE: the base odds of the consort cards an NPC also plays (Emperor talk, Lục rương, Hỏi chuyện cũ, Đưa con thỉnh an, Hầu thuốc), BAL.ag.cx2;
    the player's cards (j2 / j20) and the NPC options (jagacts2) read this one function; odA / od adds the doer's own state on top */
+/* Xin ân điển: what he grants (law 3, the name says «ân điển» = his grace): Ân sủng (BAL.ag.cx2.favor.ws), or bạc (w) when the asker is short of
+   bạc (bac < poor) — the variant most useful to the asker (OD L2897); her card, its face and every NPC read this one function (law 1, law 4) */
+function favorW(p){const X=BAL.ag.cx2.favor;return {...(((p&&p.bac)||0)<X.poor?X.w:X.ws)}}
 function cx2O(p,k){const X=BAL.ag.cx2[k],M=S.emp?mm():0;const A=p.arts||{};
  if(k==="flat"||k==="favor")return X.o+(p.sung||0)/X.sd+M;
  if(k==="true")return X.o+(p.duc||0)/X.dd+M+(has("nhantu")?X.nt:0);
