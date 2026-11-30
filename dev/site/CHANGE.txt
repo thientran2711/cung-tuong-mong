@@ -1,1 +1,1 @@
-Mọi dấu Sủng trên thẻ, kết quả và sổ ghi nay ghi đúng mức Sủng thật sự lên.
+Bảng kết quả: mỗi dòng nay giữ trọn tên người và việc, chỉ lược phần lời đồn mở đầu khi chật chỗ.
