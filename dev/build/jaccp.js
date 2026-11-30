@@ -20,7 +20,7 @@ ACCP.tag=tagHTML;
 /* the facts behind one accuse row of consort v (null = not an accuse row) */
 function fact(v,n){const t=T(n).replace(/\s·\s(nhẹ|vừa|nặng)$/,"");
  if(/^(Tố giác|Xử tội|Trình Hoàng hậu)/.test(t)){if(typeof accrNeed!=="function")return null;const N=accrNeed(v);
-  const crime=N.c&&typeof chName==="function"?chName(N.c).toLowerCase()+(N.have>0&&typeof chTierBy==="function"?` (${punTierN(chTierBy(S,v,N.c))})`:""):""/* D-ACCUSE-TIER rule (1): the weight her proof carries (jcharge chTierAt) */;
+  const crime=N.c&&typeof chTW==="function"?chTW(N.c,N.have>0?chTierBy(S,v,N.c):null).replace(/^tội /,""):""/* D-EVID-DOOR: «tội nhẹ», «tội nặng (tử tội)» — never «nhẹ (nhẹ)» *//* D-ACCUSE-TIER rule (1): the weight her proof carries (jcharge chTierAt) */;
   if(!N.c||(N.have<=0&&N.w<=0))return{crime,none:true,pf:{n:N.have|0,m:N.need|0,none:true}};
   const P=[[N.have>=N.need?"g":"r",`Chứng cứ ${N.have}/${N.need}`]];if(N.wn>0)P.push([N.w>=N.wn?"g":"r",`Nhân chứng ${N.w}/${N.wn}`]);return{crime,P,pf:{n:N.have|0,m:N.need|0,w:N.w|0,wm:N.wn|0}}}
  if(/^Tố xa xỉ/.test(t)){let c=null;try{c=typeof xxCause==="function"?xxCause(S,v):null}catch(e){}return c?{P:[["g","Chứng cứ: đã thấy"]],pf:{n:1,m:1,seen:true}}:{none:true,see:1,pf:{n:0,m:1,none:true}}}
