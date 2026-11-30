@@ -65,3 +65,18 @@ face), exactly as LIVE RCVJ.trinhhh / xinhh; not verified where the kit shows x 
 This branch does not touch the «Chứng cứ» door UI (j78 evidence panel / jaccr / d-accuse-tier). It touches the accusation core only: jrcv rcvJudge / PEND.rcvJudge (staff asker key) and jaccw awOn (maid doer: no prepare).
 
 HANDOVER: none needed — work complete, RV READY sent.
+
+## r2 — after B-RV-2 FAIL 1..3 (REVIEW 2 in reports/b-rv-2.md)
+Done on review/maid-accuse-r1 38c0576f0: (3) «kể hai chuyện» (kitNumVi). KIT REQUEST filed in dev/kit/KIT_REQUESTS.md (branch) for (1) the option-card FACE of the
+receiver-card family (x-only options show «Tốn: không», need Được / Mất / Kèm + odds word) and (2) the staff speaker portrait (face + name, standard size, OD L2429);
+sent to kit keeper B-KIT-ROWS-2. Worker STOPPED on those parts (law 9).
+
+### HANDOVER (worker rollover: context 32 % at 08:30Z, ceiling START+40 %) — for the successor the coordinator opens
+1. Wait for KIT READY from B-KIT-ROWS-2 (face rows + staff portrait), then use it in jmaidacc PEND.maidAccMe and jrcv PEND.rcvJudge (who for a staff asker: today pServ(a)).
+2. FAIL 1b — x lines must name the REAL result: maidAccMe «Xét tội theo lời khai» → what fall(m) does to that master (e.g. «Quý phi X bị giáng một phẩm»): read the
+   result from the same rule fall() uses (j-file of fall / demote, law 4) — do not type it; RCVJ.trinhhh «Xét tội theo chứng cứ» → punish(t,…,1) = «bị cấm túc N tháng»
+   (chPunTxt / punTierTxt used by jaccw awPunTxt). Fix the whole RCVJ family (law 11).
+3. FAIL — dev/test/maid-accuse-shots.js returns «no card» in a fresh container (intro scene): working route used in r1 = dev/test/cb-shot.js with fn files that remove
+   full-screen fixed layers + #title, then pushDil(mkP(...)); copy those fn bodies (in r1 report «Shots») into the script so it is self-contained.
+4. Keep CDN img/_review/maid-accuse (r2 shots overwrite). Re-run: one-core-guard, quickcheck, role-parity (red only by LIVE rows T10 — re-prove on LIVE alone with
+   scan opt.only ["t1","maid"]), merge newest LIVE, RV READY → B-RV-2 session_01N1tNP4wrZUKKG4KZsEBkbp + Foreman B session_01N1tNP3bEnrb2stJeTdoKjX.
