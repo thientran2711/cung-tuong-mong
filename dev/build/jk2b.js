@@ -247,7 +247,7 @@ function kitOptModel(o){let raw="";try{raw=o&&o.j67?oddsLead(o,o.j67):(o&&o.w&&t
 const KIT_MARKED=/\d|[+−]|(^|\s)-\s?\d|(^|[\s:])(oán|ghen|ghét|mất|hận|giận|trách|phạt|cấm túc|giáng|nghi|thất sủng|có thai|mang thai|long thai)(\s|$|,)/i;
 function kitPreNotes(M){if(!M||!M.pre)return M;const keep=[];for(const it of M.items){if(KIT_MARKED.test(it.p)||KIT_DEADLY.test(it.p))keep.push(it);else M.notes.push(it.p)}M.items=keep;return M}
 /* how many phrases of one kind a hint names: 2 on hand-written lines; a prebuilt card's every marked item (its rows are already the card's own short list) */
-function kitHintCut(M){return 99}/* K-FACE-RCV (law 3 «every real result clear before the tap», OD 30/11 ~01:24Z; canon overwrite of «2 phrases per kind on hand-written lines»): a hint names EVERY piece — the third gain / loss was dropped («Uyên Ương về hầu ta làm chứng», «Sức −» of a failure) */
+function kitHintCut(M){return M&&M.pre?99:2}
 /* B-RV-2 #1/#2: ONE test of a harm to the TARGET («nàng vấp ngã: Danh nàng −−», «nàng sảy thai», «nàng trúng độc», «nàng không chết (có thuốc giải)») — never a clause about
    her relation to ta (quý / thiện cảm / tin / oán / ghen / nắm chứng cứ: those are hers and keep their own rules) */
 function KIT_TGT_HARM(p){return /^(\S+ )?(nàng|con nàng)( ta)?\s/i.test(p)&&/(−|mất|trúng|ngã|bị|giảm|quở|phạt|quỳ|bẽ|giáng|nổi mẩn|lem|ướt|loang|in dấu|sảy|chết|độc|rơi|động thai|bệnh|ốm)/i.test(p)&&!/(quý|thiện cảm|tin|mến|oán|ghen|ghét|thù|nắm)/i.test(p)}
@@ -390,7 +390,7 @@ function kitHint(o,m,lv){if(lv==null)lv=kitHintLevel();if(!o)return{hint:""};
  const parts=[];parts.push(good.length?good.concat(sideGood).join(", "):sideGood.length?sideGood.join(", "):bad.length||fail.length?"chẳng được gì":"không được mất gì");
  if(od&&lv>=1)parts.push(od);/* WORDING-GAIN: the chance is the card's own odds ladder word (BAL.odds.cut), not a private 3-word map */
  if(bad.length)parts.push("nhưng "+bad.join(", "));
- const fl=uniq(fail).slice(0,cut);if(fl.length)parts.push("hỏng thì "+(lv===0&&deadly?uniq(["mất mạng"].concat(fl)):fl).join(", "));/* K-FACE-RCV (law 3): lv 0 says EVERY failure piece in its vague words (it kept only the first: «Liều» Bại read «Danh −», the «Sức −» was gone) *//* K-TIER-ROWS (law 3, OD 30/11 ~01:24Z «before: Tốn / Được / Mất»): the failure is said at EVERY clarity level (lv 0 in its vague words); lv 0 used to drop it, so the card face had no Bại row */
+ const fl=uniq(fail).slice(0,cut);if(fl.length)parts.push("hỏng thì "+(lv===0?(deadly?"mất mạng":fl[0]):fl.join(", ")));/* K-TIER-ROWS (law 3, OD 30/11 ~01:24Z «before: Tốn / Được / Mất»): the failure is said at EVERY clarity level (lv 0 in its vague words); lv 0 used to drop it, so the card face had no Bại row */
  const fg=uniq(failG).slice(0,cut);if(od&&fg.length)parts.push("hỏng thì vẫn "+fg.join(", "));/* K-HINT-BAI-GAIN: what a failure still brings → «hỏng thì vẫn …» → the face's Bại row in green (jopic kitOptFinal) */
  if(lv===2&&M.notes.length){const n=uniq(M.notes.filter(x=>!/^an toàn$/i.test(x)&&!/^chờ \d+ khắc/i.test(x)/* K-TIER-ROWS: a wait note is no reading of the moment (it fell into the Bại row) */&&!/^nhắm:/i.test(x)/* a prebuilt card's target line is not a reading */)).slice(0,1);if(n.length)parts.push(n[0])}
  return{hint:parts.join("; ")}}

@@ -39,14 +39,17 @@ function kitHandLay(g,quiet){try{if(kitHandIsLong(g))return;const bs=kitHandCard
  const mnW=cm?K.cmpW[ip][0]:K.minW[ip],mxW=cm?K.cmpW[ip][1]:K.maxW[ip],gap=K.gap[ip],side=Math.round(10+mxW*1.75*.07)/* frame padding + what a turned outer card swings out (the face is ~1.75 × its width with the Tốn line, §101.10) */,fit=Math.max(1,Math.floor((W-2*side+gap)/(mnW+gap)));let rows=Math.ceil(n/fit);const per=Math.ceil(n/rows);
  let cw=Math.min(mxW,(W-2*side-(per-1)*gap)/per);const fs=cw<100?K.nameFs[0]-.5:K.nameFs[ip];
  const face=h=>{const tl=kitHandTonL(bs,h,fs);return Math.round(h-10+fs*1.15*3+12+(tl?tl*fs*.84*1.2+4:0))};/* picture square (card width − padding) + up to 3 name lines + the Tốn line(s) (§101.10, info on the FRONT) + gaps */
- g.classList.remove("khton");const cw0=cw;let ch=face(cw);let lift=Math.round(ch*K.liftK);
+ if(!g.__khTonLift)g.classList.remove("khton");else g.classList.add("khton");const cw0=cw;let ch=face(cw);let lift=Math.round(ch*K.liftK);
  /* the hand may take at most ~46 % of the screen height (the story text and the speaker keep the rest; law 10) */
- const cap=g.__khCap?g.__khCap():Math.round(kitHandH()*(n>(ip?5:6)||(ip&&kitHandTonL(bs,K.maxW[ip],K.nameFs[ip])>1)?.46:(ip?.36:.40)))/* K-FACE-HAND: an iPad hand whose faces carry more than the Tốn line takes the .46 cap (the event stage has no figures, OD 26/11 ~22:07Z: the room is free) */;/* kitHand.mount: the host may set its own cap (o.maxH) */const need=()=>lift+6+rows*ch+(rows-1)*gap+8;
+ const cap=g.__khCap?g.__khCap():Math.round(kitHandH()*(n>(ip?5:6)||(ip&&!g.__khTonLift&&kitHandTonL(bs,K.maxW[ip],K.nameFs[ip])>1)?.46:(ip?.36:.40)))/* K-FACE-HAND: an iPad hand whose faces carry more than the Tốn line takes the .46 cap (the event stage has no figures, OD 26/11 ~22:07Z: the room is free) */;/* kitHand.mount: the host may set its own cap (o.maxH) */const need=()=>lift+6+rows*ch+(rows-1)*gap+8;
  while(need()>cap&&cw>mnW*.78){cw-=4;ch=face(cw)}
  /* K-FACE-HAND (law 3 + law 10 + OD:L177 never cut): a hand whose full faces (Tốn · Được · Mất · Kèm) cannot fit its cap even at the smallest card (7–10 cards on Fold,
     long hint sentences) keeps the hand and its faces show the Tốn line only (`.khton`, the LIVE face); every row stays on the enlarged card (first tap, §101.10) —
     never a squeezed card, never a broken word, never a scrolled hand */
  if(need()>cap){g.classList.add("khton");cw=cw0;ch=face(cw);lift=Math.round(ch*K.liftK);while(need()>cap&&cw>mnW*.78){cw-=4;ch=face(cw)}}
+ /* K-FACE-HAND: a taller face swings further out when the outer cards turn (rotation about 50% 115%): the side room is the REAL swing of this face height
+    (the old ~1.75 × width guess put the outer cards of a 7-card Fold hand past the frame edge) */
+ {const md=Math.max(0,(per-1)/2),ra=(rows===1?Math.min(2.4,8/Math.max(1,md))*md:1.1*md)*Math.PI/180,side2=Math.round(8+ch*1.15*Math.sin(ra)+cw/2*(1-Math.cos(ra)));if(side2>side){cw=Math.min(cw,(W-2*side2-(per-1)*gap)/per);ch=face(cw);lift=Math.round(ch*K.liftK)}}
  g.style.setProperty("--khtl",kitHandTonL(bs,cw,fs)||1);
  /* KIT_CHECKLIST C6 (OD:L317): an enabled card is never after a dimmed one — locked cards go last (order otherwise kept) */try{bs.filter(x=>x.disabled).forEach(x=>g.appendChild(x))}catch(e){}
  g.classList.add("khand");g.dataset.khand=n;g.dataset.khrows=rows;g.style.setProperty("--khw",Math.floor(cw)+"px");g.style.setProperty("--khh",ch+"px");g.style.setProperty("--khfs",fs+"px");g.style.setProperty("--khlift",lift+"px");
@@ -133,6 +136,10 @@ function kitHandBigPlace(b,z,dl,top0,L,R){try{const K=KIT_HAND.big,ip=kitHandWid
  z.classList.toggle("khwide",wide);window.__khdbg={top,bot,room,wide,below,w,h};
  const x=Math.round((L+R)/2-w/2),y=Math.round(Math.max(top,top+(bot-top-(h+foot))/2));
  z.style.width=w+"px";z.style.height=h+"px";z.style.left=(x-D.left)+"px";z.style.top=(y-D.top)+"px";z.style.bottom="auto";z.__khRect={l:x-D.left,t:y-D.top,w,h};z.__khArea={top,bot,L,R,D:{left:D.left,top:D.top}};z.classList.toggle("khgo",!b.disabled);z.style.setProperty("--kpgw",BAL.kpkgo.w+"px");kitHandBigGrow(z);kitHandBigWatch(z);
+ /* K-FACE-HAND: the full faces make the row taller, so less room stays above it; an enlarged card that still clips its info at the kit's smallest type gets
+    the room back: while it is up, the row's faces show the Tốn line only (`khton`, every row is on the enlarged card), the row is laid again, the card placed again.
+    Dropping the card gives the faces back (kitHandDrop). */
+ try{const g=b.parentElement,fi=z.querySelector(".khbi");if(g&&g.classList.contains("khand")&&!g.__khTonLift&&!g.classList.contains("khton")&&fi&&(()=>{const Z=z.getBoundingClientRect(),F=fi.getBoundingClientRect(),bt=Math.min(Z.bottom,F.bottom)+1;return fi.scrollHeight>fi.clientHeight+1||[...fi.querySelectorAll('.kb .krv, .kb .krl')].some(e=>{const r=e.getBoundingClientRect();return r.height>0&&r.bottom>bt})})()){g.__khTonLift=1;g.__khSig="";kitHandLay(g,1);return kitHandBigPlace(b,z,dl,top0,L,R)}}catch(e){}
  const v=dl.querySelector(":scope>.khveil");if(v){const P=dl.__khPane?dl.__khPane():null,Q=P?P.getBoundingClientRect():D;v.style.left=(Q.left-D.left)+"px";v.style.top=(Q.top-D.top)+"px";v.style.width=Q.width+"px";v.style.height=Q.height+"px"}
  kitHandConf(b)}catch(e){console.error("kitHandBigPlace",e)}}
 /* grow / shrink: the copy starts exactly over the hand card (translate + scale) and ends at its centre place; back = the reverse */
@@ -156,12 +163,12 @@ function kitHandConfOff(g){const dl=g&&g.closest&&g.closest(".dlg,.khost"),c=dl&
 function kitHandStill(){try{return typeof kfStill==="function"?kfStill():matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
 function kitHandVeilOff(dl){const v=dl&&dl.querySelector(":scope>.khveil");if(v)v.hidden=true}
 /* drop: the enlarged card shrinks back into its hand slot (anim = false when another card is lifted at once) */
-function kitHandDrop(g,anim){if(!g)return;g.style.transform="";g.style.transformOrigin="";const dl=g.closest(".dlg,.khost"),z=dl&&dl.querySelector(":scope>.khplate");const L=g.querySelector(":scope>button.klift");
+function kitHandDrop(g,anim){if(!g)return;if(g.__khTonLift){g.__khTonLift=0;g.__khSig="";try{requestAnimationFrame(()=>{if(g.isConnected&&!g.querySelector(":scope>button.klift"))kitHandLay(g,1)})}catch(e){}}g.style.transform="";g.style.transformOrigin="";const dl=g.closest(".dlg,.khost"),z=dl&&dl.querySelector(":scope>.khplate");const L=g.querySelector(":scope>button.klift");
  g.querySelectorAll(":scope>button.klift").forEach(x=>{x.classList.remove("klift");x.removeAttribute("aria-pressed")});kitHandConfOff(g);
  if(!z||z.hidden){g.querySelectorAll(":scope>button.khout").forEach(x=>x.classList.remove("khout"));kitHandVeilOff(dl);return}
  const end=()=>{if(z.__khFor===L||!L){z.hidden=true;z.getAnimations&&z.getAnimations().forEach(a=>a.cancel());z.__khFor=null;kitHandVeilOff(dl)}if(L&&!L.classList.contains("klift"))L.classList.remove("khout")};
  if(anim&&L&&L.isConnected)kitHandBigGo(L,z,true,end);else{g.querySelectorAll(":scope>button.khout").forEach(x=>x.classList.remove("khout"));z.hidden=true;z.__khFor=null;kitHandVeilOff(dl)}}
-function kitHandLift(b){const g=b.parentElement;if(!g||g.__khBusy)return;if(b.classList.contains("klift"))return;kitHandDrop(g,false);b.__khUpT=performance.now();b.classList.add("klift");b.setAttribute("aria-pressed","true");kitHandPlate(b);if(g.__khLift)try{g.__khLift(b)}catch(e){}}
+function kitHandLift(b){const g=b.parentElement;if(!g||g.__khBusy)return;if(b.classList.contains("klift"))return;kitHandDrop(g,false);b.__khUpT=performance.now();b.classList.add("klift");b.setAttribute("aria-pressed","true");if(g.classList.contains("khand")&&!g.classList.contains("khton")&&!g.closest(".khost")){g.__khTonLift=1;g.__khSig="";kitHandLay(g,1)}/* K-FACE-HAND: while a card is up, the row shows the LIVE face (Tốn line) — every row is on the enlarged card, which gets the LIVE room above the row; dropping it gives the full faces back */kitHandPlate(b);if(g.__khLift)try{g.__khLift(b)}catch(e){}}
 /* choose: the ENLARGED card flies up a little and fades, the rest sink; then the frame's own choose path (a synthetic click = detail 0, passes the tap gate) */
 function kitHandChoose(b){const g=b.parentElement;if(!g||g.__khBusy)return;g.__khBusy=1;window.__khFlyT=performance.now();const dl=g.closest(".dlg,.khost"),z=dl&&dl.querySelector(":scope>.khplate:not([hidden])");
  const go=()=>{g.__khBusy=0;g.style.transform="";g.style.transformOrigin="";if(z){z.hidden=true;z.__khFor=null}kitHandVeilOff(dl);b.classList.remove("khout");if(g.__khPick){g.__khPick(b);return}if(b.isConnected)b.click()};kitHandConfOff(g);
