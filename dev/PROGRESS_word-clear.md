@@ -66,5 +66,15 @@ After the renames: split-merge ALL PASS, accw 85/85, cover ALL PASS, hadoc-loop 
 PRE-EXISTING, same on the build before the renames with the ORIGINAL test files: kawhy-verdict + ob-verdict crash «locator.click Timeout 8000ms — element is not
 stable»; shown-odds-spend 5/6 (sgplace/frame noroll); or20-j68q / tmk-warn-witcard flaky boots (fail once on the old build, pass on rerun). Not touched.
 
+## RV-215 FAIL r1 (f05bf2d5) → fixed
+1. Door FACE hid costs (law 3): TỐN «2 khắc» only, ĐƯỢC merged the three tiers' Thành (the 15 lượng read as her gain), no Mất. INTERIM (MAIN 211 pick, until B-KIT-ROWS
+   KIT READY): jcover covWitFace → her button's face drops the merged list and shows ONE WHOLE LINE PER TIER «(Nhẹ — Đe dọa bịt miệng — <odds>: tốn Sức N; được: …;
+   hỏng thì …; kèm Đức −−)» · «(Vừa — … : được …; <tên> nhận thì ta tốn N lượng bạc, Đức −−; từ chối thì ta không mất gì)» · «(Nặng — … : được …; hỏng thì Danh −−−, …; kèm Đức −−−)».
+   Each line is wrapped in «( … )» → kit j63 kaRows puts it whole in Ghi chú (never parsed into Tốn / Được — the SERV-ROAD trap MAIN 211 warned of). Same BAL values as the
+   opened card; no kit part added. Checked on Fold + iPad: rows = Tốn · Ghi chú only, no loss under Được.
+2. Flaky tests: new dev/test/lib/witwait.js (settle = boot really over: no roulette, no boot card, 3 quiet polls; doorCard = all three tiers drawn with Tốn/Thành/Bại);
+   word-clear-wit + tmk-warn-witcard use it instead of fixed sleeps, and re-open her card if a late game card painted over it. Name check = the button's name is one her
+   card already shows (name mask; meeting her can teach the name). 12 runs each test, Fold + iPad: all PASS (word-clear-wit 28/28, tmk-warn-witcard 20/20). cover ALL PASS.
+
 ## Rollover / next
 (a) + (b) RV READY. Next: on B-KIT-ROWS KIT READY → wire (c) faces. MAIN is now 211 (session_018GAZk8sS21dc37jhkCbogL).

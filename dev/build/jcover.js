@@ -152,7 +152,17 @@ function covHint(x,id){const wn=covWho(covPerson(id))||"người ấy",V=covB(),
  try{if(Array.isArray(A)&&p&&S&&!S.dead){const X=[];if(p.kind==="maid"){const o=covWipeOpt();if(o)X.push(o)}if(p.kind!=="emp"&&p.kind!=="th")X.push(...covWitOpts(p));if(X.length){const B=A.slice();X.forEach(o=>B.push(o));A=B}}}catch(e){console.error("jcover opts",e)}
  if(DOOR.raw>0)return A;let F=A;try{F=doorFold(p,A)}catch(e){console.error("jdoor fold",e);return A}
  /* WORD-CLEAR (1): her button names the witness — «Đối phó nhân chứng <tên>» (the door row keeps its bare name for art / category / tests) */
- try{if(Array.isArray(F)&&p){const nm=(typeof k61Named!=="function"||!p.ref||k61Named(p.ref))?String(p.name||"").replace(/<[^>]+>/g,"").trim():"";/* a name she has not learned stays hidden (k61 name mask, as the door card title PEND.door) */for(const d of F)if(d&&d.door==="wit"&&nm)d.n=`${DOOR.byK("wit").n} ${nm}`}}catch(e){console.error("jcover door name",e)}return F}})();
+ try{if(Array.isArray(F)&&p){const nm=(typeof k61Named!=="function"||!p.ref||k61Named(p.ref))?String(p.name||"").replace(/<[^>]+>/g,"").trim():"";/* a name she has not learned stays hidden (k61 name mask, as the door card title PEND.door) */for(const d of F)if(d&&d.door==="wit"){if(nm)d.n=`${DOOR.byK("wit").n} ${nm}`;const fx=covWitFace(p,nm);if(fx)d.x=fx}}}catch(e){console.error("jcover door name",e)}return F}})();
+/* RV-215 FAIL 1 (law 3) — the INTERIM door face (MAIN 211 pick; swap to B-KIT-ROWS «tier/door row cost-gain rows» at KIT READY): her button on the person card
+   no longer merges the three tiers' Thành into one ĐƯỢC list (a cost — the 15 lượng — read as her gain, and no Mất row). It shows ONE WHOLE LINE PER TIER:
+   tier · way · odds word · tốn · được · hỏng · kèm, the same BAL values as the tier rows of the opened card (covWitOpts / covHint). Each line is wrapped in «( … )»
+   so the kit row reader (j63 kaRows: a «(…)» piece = one Ghi chú item, never parsed into Tốn / Được) keeps it whole. */
+function covWitFace(p,nm){try{const O=covWitOpts(p);if(O.length!==3)return "";const id=covWitId(p),V=covB(),wn=nm||"người ấy",mk=t=>typeof markTxt==="function"?markTxt(t):t,
+  ow=o=>KIT_ODDS[oddsLv(o.o)]||"",T={nhe:"Nhẹ",vua:"Vừa",nang:"Nặng"},bac=covWitBac(S,id),
+  L={nhe:o=>`tốn Sức ${-o.c.suc}; được: ${wn} câm lặng; hỏng thì ${wn} càng ghét ta; kèm ${mk(`Đức ${balSg(V.duc.nhe)}`)}`,
+   vua:o=>`được: ${wn} câm lặng; ${wn} nhận thì ta tốn ${bac} lượng bạc, ${mk(`Đức ${balSg(V.duc[covTier("wbribe")])}`)}; từ chối thì ta không mất gì`,
+   nang:o=>`được: ${wn} không còn trên đời; hỏng thì ${mk(`Danh ${balSg(V.danh[covTier("wkill")])}`)}, ${wn} biết kẻ chủ mưu; kèm ${mk(`Đức ${balSg(V.duc[covTier("wkill")])}`)}`};
+ return O.map(o=>`(${T[o.cov]} — ${COVN[o.cov]} — ${ow(o)}: ${L[o.cov](o)})`).join(" · ")}catch(e){console.error("covWitFace",e);return ""}}
 /* the named button reads the door row's art / kit group (jdoor doorRep / kitActCat match the bare row name); WORD-CLEAR (b) renamed acts keep the
    picture + kit group of their old name (img/ACTS.json on the CDN is keyed by name: «Xử tội» → tra-khao) — label-only renames, MAIN 210 table */
 const WCOLD={"Định tội theo chứng cứ":"Xử tội"};
