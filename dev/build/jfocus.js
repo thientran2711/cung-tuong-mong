@@ -28,8 +28,39 @@ function picHTML(a){const u=a.pic;if(u&&/^(https?:|img\/|data:)/.test(u))return 
 function subParts(a){const t=a.ton?String(a.ton).split(/\s*·\s*/).filter(Boolean):[];return [a.word,...t.map((x,i)=>i?x:"Tốn "+x)].filter(Boolean)}
 /* KK54 (OWNER 27/11 ~04:33Z/04:39Z: «được là xanh lá, mất là đỏ … quên hết kit chuẩn»; KIT §224 kaRows + §312 kcls + kit odds part): the sub-line of EVERY plaque / focus button is built by this ONE kit function — the odds word is the kit ODDS part (word + bar, kitOdds), each cost part is a kit .ef chip coloured by meaning: a time cost («2 khắc») = .t (ink, like the Tốn row), any other cost (bạc, Đức -2 …) = .r (red); a gain part = .g (green). Never plain one-colour text. */
 function subHTML(a){const P=subParts(a);let od=false,n=0;return P.map((x,i)=>{if(i===0&&a.word&&typeof kitOdds==="function"&&typeof kitOddsLv==="function"&&kitOddsLv(a.word)>=0){od=true;return `<span class="kfoc-od">${kitOdds(a.word)}</span> `}const t=String(x).replace(/^Tốn\s+/,""),time=typeof KA_TIME!=="undefined"&&KA_TIME.test(t),g=typeof a.gain==="string"&&a.gain===x;/* the separator dot travels WITH the part that follows it (a wrapped line never ends in «·») */return `${n++?" ":""}<span class="ef ${g?"g":time?"t":"r"}">${n>1?'<i class="ksepd">· </i>':""}${esc(x)}</span>`}).join("")}
+/* KIT §98.20b PLAQUE FACE = Tốn / Được / Mất + odds word, EACH IN ITS OWN PLACE (law 3, owner OD 30/11 ~01:24Z «before: Tốn / Được / Mất + odds word»;
+   MAIN 213 order 30/11 04:52Z + Foreman E KIT REQUEST 05:28Z, btn-count-3011 §v2 ②.a/②.b: a lifted plaque showed only «odds · Tốn», Mất empty on all 63 cards).
+   An act that carries `duoc` / `mat` (arrays of {t,c}: c = "g" green / "r" red / "n" ink, from kitFaceOf) shows the kit ROW block (.kb: label column + value column,
+   the same rows as every kit card): the odds word (kit meter, a range «Hiểm đến Có cơ» = two meters) on top, then «Tốn», «Được», «Mất» — an empty one says «không»
+   (OD 26/11 ~17:55Z KEEP ALL rows). An act without them (a pure navigation plaque: «Chọn», «Theo đến») keeps the one-line «odds · Tốn». */
+function oddsFace(w){if(!w||typeof kitOdds!=="function"||typeof kitOddsLv!=="function")return w?`<span class="ef n">${esc(w)}</span>`:"";const R=String(w).split(/\s+đến\s+/);
+ if(R.length===2&&kitOddsLv(R[0])>=0&&kitOddsLv(R[1])>=0)return `${kitOdds(R[0])}<i class="ksepd kfoc-to"> đến </i>${kitOdds(R[1])}`;return kitOddsLv(w)>=0?kitOdds(w):`<span class="ef n">${esc(w)}</span>`}
+function faceHTML(a){const ch=(x,c,i)=>`${i?'<i class="ksepd">· </i>':""}<span class="ef ${c||"n"}">${esc(x)}</span>`;
+ const tn=(a.ton?String(a.ton).split(/\s*·\s*/):[]).filter(Boolean).map(x=>({t:x,c:typeof KA_TIME!=="undefined"&&KA_TIME.test(x)?"t":"r"}));
+ const row=(k,l,L)=>`<span class="kr kr-${k}"><span class="krl">${l}</span><span class="krv">${L.length?L.map((x,i)=>ch(x.t,x.c,i)).join(" "):ch("không","n",0)}</span></span>`;
+ return (a.word?`<span class="kfoc-od kfoc-odr">${oddsFace(a.word)}</span>`:"")+row("ton","Tốn",tn)+row("duoc","Được",[].concat(a.duoc||[]))+row("mat","Mất",[].concat(a.mat||[]))}
+const hasFace=a=>!!a&&(Array.isArray(a.duoc)||Array.isArray(a.mat));
+/* the ONE reader of a kit card button's rows → the plaque face fields (every host that hangs a card's act as a plaque: jkpcard, jdf → ring / focus, jkstage).
+   Được = the gain rows (Thành, Được) + a green «hỏng thì vẫn …» piece; Mất = the loss rows (Mất, Bại, Kèm) + a «Mất (…)» note piece (tier cards that keep
+   their tier losses in Ghi chú); the odds word = the card's kit meter (or a range written «X đến Y»). Text only, the card's own colours. */
+function kitFaceOf(b){const T=e=>e?e.textContent.replace(/\s+/g," ").trim():"";const o={word:"",ton:"",duoc:[],mat:[]};if(!b||!b.querySelector)return o;
+ const cl=e=>/\bg\b/.test(e.className)?"g":/\br\b/.test(e.className)?"r":"n",seen=new Set();
+ const put=(L,e,c)=>{const t=T(e).replace(/^·\s*/,"");if(!t||/^không$/i.test(t))return;const k=(L===o.duoc?"d|":"m|")+t;if(seen.has(k))return;seen.add(k);L.push({t,c:c||cl(e)})};
+ const chips=r=>[...r.querySelectorAll(".krv .ef, .krv .kitem > .ef")].filter(e=>!e.closest(".kdup")||e.classList.contains("kdup")).filter((e,i,A)=>!A.some(x=>x!==e&&x.contains(e)));
+ b.querySelectorAll(".kr-thanh, .kr-duoc").forEach(r=>chips(r).forEach(e=>put(o.duoc,e)));
+ b.querySelectorAll(".kr-mat, .kr-bai, .kr-kem").forEach(r=>chips(r).forEach(e=>{if(cl(e)==="g"&&r.classList.contains("kr-bai"))put(o.duoc,e,"g");else if(cl(e)!=="g")put(o.mat,e,cl(e)==="n"?"n":"r")}));
+ b.querySelectorAll(".kr-note .krv .ef, .kr-note .krv").forEach(e=>{const t=T(e);const m=t.match(/^Mất \(([^)]*)\):\s*(.+)$/);if(m)put(o.mat,{textContent:`${m[1]}: ${m[2]}`,className:"ef r"},"r")});
+ /* a line in the kitParse form (odds chip + «kl» labels + «ef» pieces, no .kr rows yet): the same places by label */
+ if(!b.querySelector(".kr")){let lab="";b.querySelectorAll(".kl, .ef").forEach(e=>{if(e.classList.contains("kl")){lab=T(e).toLowerCase();return}if(e.closest(".oc"))return;
+  if(lab==="thành"||lab==="ngay"&&cl(e)==="g"||!lab&&cl(e)==="g")put(o.duoc,e);else if(lab==="hỏng"||lab==="bại"||lab==="kèm"||lab==="mất")cl(e)==="g"?put(o.duoc,e,"g"):put(o.mat,e,cl(e)==="n"?"n":"r");else if(lab==="tốn"&&!o.ton0)o.ton0=1})}
+ const ocs=[...b.querySelectorAll(".oc")].map(T).filter(w=>typeof kitOddsLv==="function"&&kitOddsLv(w)>=0);
+ o.word=T(b.querySelector(".kodm>b,.kodds b"))||"";if(ocs.length===2&&/đến/.test(T(b.querySelector(".oc").parentElement)))o.word=ocs[0]+" đến "+ocs[1];else if(!o.word&&ocs[0])o.word=ocs[0];
+ {const W="("+KIT_ODDS.join("|")+")",bt=T(b),m2=bt.match(new RegExp("khả năng từ "+W+" đến "+W)),m1=bt.match(new RegExp("\\(khả năng "+W+"[;)]"));if(m2)o.word=m2[1]+" đến "+m2[2];else if(m1&&!o.word)o.word=m1[1]}/* K-TIER-RANGE: the odds range of a tier / door face (kitLineRange note) */
+ o.ton=T(b.querySelector(".kr-ton .krv"))||"";if(/^không$/i.test(o.ton))o.ton="";return o}
+window.kitFaceOf=kitFaceOf;
 function btnHTML(a,i){const sub=[a.word,a.ton?("Tốn "+a.ton):""].filter(Boolean).join(" · ");
- const full=[a.n,sub].filter(Boolean).join(" · ");return `<button type="button" class="kfoc-b${a.off?" kfoc-off kitoff":""}${(a.info||a.off&&a.why)?" kfoc-hasi":""}" data-i="${i}" data-id="${esc(a.id)}" aria-label="${esc(full)}" title="${esc(full)}">${picHTML(a)}<span class="kfoc-t"><b>${esc(a.n)}</b>${sub?`<small>${subHTML(a)}</small>`:""}</span>${(a.info||a.off&&a.why)?`<span class="khap kfoc-i" role="button" tabindex="0" aria-label="Chi tiết" title="Chi tiết">!</span>`:""}</button>`}
+ const fl=hasFace(a)?[sub,"Được "+(([].concat(a.duoc||[])).map(x=>x.t).join(", ")||"không"),"Mất "+(([].concat(a.mat||[])).map(x=>x.t).join(", ")||"không")].filter(Boolean).join(" · "):sub;
+ const full=[a.n,fl].filter(Boolean).join(" · ");return `<button type="button" class="kfoc-b${a.off?" kfoc-off kitoff":""}${(a.info||a.off&&a.why)?" kfoc-hasi":""}" data-i="${i}" data-id="${esc(a.id)}" aria-label="${esc(full)}" title="${esc(full)}">${picHTML(a)}<span class="kfoc-t"><b>${esc(a.n)}</b>${hasFace(a)?`<small class="kb kfoc-kb">${faceHTML(a)}</small>`:sub?`<small>${subHTML(a)}</small>`:""}</span>${(a.info||a.off&&a.why)?`<span class="khap kfoc-i" role="button" tabindex="0" aria-label="Chi tiết" title="Chi tiết">!</span>`:""}</button>`}
 function fac(F){try{if(typeof j59fac==="function")return j59fac(F.src,F.p)||1}catch(e){}return 1}
 function open(o){if(CUR)CUR.destroy();const A=area(),K=KIT_FOC,m=kv(),src=(o.fig&&(o.fig.currentSrc||o.fig.src))||(typeof o.fig==="string"?o.fig:"")||"";
  const F={o,A,m,src,p:o.p,groups:o.groups||[],group:o.group||(o.groups&&o.groups[0]&&o.groups[0].k),anims:[],open:true,playing:false};CUR=F;
@@ -163,7 +194,7 @@ function close(F){if(!F.open)return;pickOff(F);const K=KIT_FOC;F.open=false;F.sk
  wa(F,F.q(".kfoc-veil"),[{opacity:1},{opacity:0}],{duration:K.veilOutMs,delay:Math.max(0,K.closeMs-K.veilOutMs)});
  setTimeout(()=>destroy(F,1),K.closeMs+K.foldCloseMs*.5+40)}
 function destroy(F,fromClose){if(!F||F.gone)return;pickOff(F);F.gone=true;if(F.playing)document.documentElement.classList.remove("kfoc-playing");F.open=false;[...F.anims].forEach(a=>{try{a.cancel()}catch(e){}});F.el.remove();try{if(F.tok)F.tok.style.visibility=F.tokVis||""}catch(e){}if(CUR===F)CUR=null;try{if(F.o.onClose)F.o.onClose()}catch(e){}}
-window.kitFocus={open,btn:btnHTML,sub:subHTML,current:()=>CUR,reposition:()=>{if(CUR&&CUR.open){CUR.A=area();const A=CUR.A;CUR.el.style.cssText=`left:${A.left}px;top:${A.top}px;width:${A.w}px;height:${A.h}px`;layout(CUR)}}};
+window.kitFocus={open,btn:btnHTML,sub:subHTML,face:faceHTML,faceOf:kitFaceOf,current:()=>CUR,reposition:()=>{if(CUR&&CUR.open){CUR.A=area();const A=CUR.A;CUR.el.style.cssText=`left:${A.left}px;top:${A.top}px;width:${A.w}px;height:${A.h}px`;layout(CUR)}}};
 try{addEventListener("resize",()=>kitFocus.reposition())}catch(e){}
 
 /* ---------- kitMoodSay: ONE short bubble beside a figure's head (K-FOCUS-1b) ---------- */
@@ -208,6 +239,7 @@ html.kf-still .kfoc-veil{-webkit-backdrop-filter:none;backdrop-filter:none;backg
 .kfoc-pic{flex:none;width:var(--kfp,56px);height:var(--kfp,56px);border-radius:8px;object-fit:cover;display:block;background:#efe3c8;overflow:hidden}
 .kfoc-ph{background:repeating-linear-gradient(45deg,#efe3c8,#efe3c8 6px,#e8d9b8 6px,#e8d9b8 12px)}
 .kfoc-t{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:0;line-height:1.1}.kfoc-t b{font-size:.84rem;font-weight:800;white-space:normal;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:2.2em}.kfoc-t small{display:block;font-size:.72rem;color:var(--dim,#7a6a58);white-space:normal;overflow:hidden;max-height:2.2em}.kfoc-t small span{white-space:nowrap}
+.kfoc-t small.kb.kfoc-kb{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:6px;row-gap:1px;max-height:none;white-space:normal;font-size:.7rem;line-height:1.3;text-align:left}.kfoc-t small.kfoc-kb .kfoc-odr{grid-column:1/-1;margin:0 0 1px}.kfoc-t small.kfoc-kb .krl{font-size:.6rem;padding-top:.1rem}/* §98.20b plaque face rows: the kit .kb row grid (label · values) */
 .kfoc-t small .ef.g{color:var(--good)}.kfoc-t small .ef.r{color:var(--bad)}.kfoc-t small .ef.t{color:var(--ink);font-weight:600}.kfoc-t small .kfoc-od{display:inline-flex;vertical-align:middle;margin-right:4px}.kfoc-t small .ksepd{font-style:normal;color:var(--dim)}.kfoc-t small .kodm b{font-size:.64rem!important;font-weight:700;color:var(--oc)!important}.kfoc-t small .kodm .kseg i{width:4px}.kfoc-t small .kfoc-od{flex-wrap:wrap;max-width:100%}.kfoc-t small .kfoc-od .kodm{flex-wrap:wrap!important;white-space:normal!important;row-gap:0;max-width:100%}/* KK54: sub-line parts by meaning (kit §224 / §312) */.kfoc-b.kfoc-sub3 .kfoc-t small{max-height:3.3em}.kfoc-b.kfoc-sub3 .kfoc-t b{-webkit-line-clamp:1;max-height:1.1em}
 .kfoc-b.kfoc-hasi{padding-right:20px}
 .kfoc-intro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,460px);max-height:90%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;z-index:5;overflow:auto;box-sizing:border-box;background:var(--k-card,#fffaf0);color:var(--ink,#3a2418);border:1px solid var(--gold,#b8892b);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.35)}

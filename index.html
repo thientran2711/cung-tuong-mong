@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
-window.CTM_BI={"s":"e488aad6+","t":"2026-11-30T05:30Z","c":"Thẻ việc ở các cửa (Dò la, Hãm hại, Mặc cả chứng cứ…): giá phải trả hiện đúng ở dòng Tốn (Đức, Bạc, Chứng cứ, Ân tình, món đồ), không còn h…","b":"161395f6991f","h":[{"s":"2f501f8d+","t":"2026-11-30T05:14Z","c":"Lúc ngươi đứng yên, tranh phòng và người ở những nơi gần nhất cùng tẩm cung của ngươi được bày sẵn; đi tới đó cảnh hiện ngay hơn."},{"s":"3996759d","t":"2026-11-30T05:14Z","c":"Khay lật thẻ nay ghi rõ đêm nào được lật; thẻ của ngươi không còn biến mất khi đang kỳ nguyệt sự. Dải 10 đêm dưới kết quả đánh dấu đêm đã h…"},{"s":"58c03995+","t":"2026-11-29T23:49Z","c":"Chơi cùng: sau khi đầu thai hai bên khớp lại ngày đêm; quà ban cho kẻ hầu không còn thất lạc."},{"s":"9b51ff5e+","t":"2026-11-29T23:43Z","c":"Đổi tab, đổi nơi nay hiện ngay, không còn màn trắng «Đang bày cảnh…»; sang nơi khác chỉ phủ nền màu của buổi chốc lát, tranh hiện dần khi t…"},{"s":"33f67488+","t":"2026-11-29T22:32Z","c":"Các chính tuyến nay mở đầu bằng cảnh đối thoại."},{"s":"4e626209+","t":"2026-11-29T22:25Z","c":"Lá bài người trong tay nay luôn hiện hình; Phi tần, Ân oán, Phe phái lại là danh sách như xưa, «Bảng tài nghệ hậu cung» là cửa ở cuối; Tư t…"},{"s":"b2104480+","t":"2026-11-29T21:44Z","c":"Luật hai chiều: điều người khác làm được với nàng, nàng cũng làm lại được với họ."},{"s":"aa7c8168","t":"2026-11-29T22:13Z","c":"Khung Kết quả nay nói rõ việc ra sao và được gì, chỉ giữ tin liên quan tới ta; màn ở nơi khác nay luôn có nút để làm; bảng xếp hạng tuyển t…"},{"s":"6963ab36","t":"2026-11-29T21:29Z","c":"Nút «Về phòng» nay luôn đi được, không còn bị chặn giữa chừng."},{"s":"3df02ba8","t":"2026-11-29T20:44Z","c":"Có thai dễ hơn: phi tần được sủng nay có con nhanh hơn, ô Có thai tính theo năm; quà được ban nay nằm thật trong rương; báo kỳ nguyệt nay c…"}]};
+window.CTM_BI={"s":"553fd2e2+","t":"2026-11-30T06:11Z","c":"Thẻ việc ở các cửa (Dò la, Hãm hại, Mặc cả chứng cứ…): giá phải trả hiện đúng ở dòng Tốn (Đức, Bạc, Chứng cứ, Ân tình, món đồ), không còn h…","b":"42fa9baa41e6","h":[{"s":"40cb73ad","t":"2026-11-23T19:49Z","c":"thay tranh hành động mới."},{"s":"2ba6c64e+","t":"2026-11-23T13:34Z","c":"SELF-MERGE LAND coop-famops-t1: merge LIVE 9f9d318c (index.html/sw.js rebuilt)"},{"s":"e74b0808+","t":"2026-11-23T12:08Z","c":"sửa các lỗi gia tộc trong chơi chung (quà tịch thu, việc thất lạc, lượt NPC) vào game"},{"s":"44fb8468+","t":"2026-11-23T11:17Z","c":"KIT-MGBG r2: cream plate under .nwb-pool and darker ring on pips/buttons on .kgbox-bg boards (one place)"},{"s":"e6894660+","t":"2026-11-23T09:44Z","c":"SELF-MERGE LAND outing-art: merge LIVE e9c0a43d (index.html/sw.js rebuilt)"},{"s":"b2f84cd0+","t":"2026-11-23T09:23Z","c":"tranh đi chơi (chùa Hộ Quốc, Cảnh Sơn) hiện trong game"},{"s":"f38a40b1+","t":"2026-11-23T08:21Z","c":"khung sự kiện truyện chính theo xuất thân (9 kiểu) vào game"},{"s":"03002dc1+","t":"2026-11-23T07:32Z","c":"tranh đại kết cục, kết cục hiếm, Kim sách, thời tiết, Đa Bảo Các, bảng giới thiệu vào game"},{"s":"87ad5da4+","t":"2026-11-23T07:31Z","c":"27 hình đồ vật/nền trong mini-game vào game"},{"s":"8a957cca+","t":"2026-11-23T07:20Z","c":"khung tang, khung đại kết cục, nền kết cục, tranh học thành tài, nền mini-game iPad, tranh sang buổi vào game"}]};
 /* KWAIT — ONE TABLE for every loading / waiting / progress / reconnect line the player sees (owner 17/11 "tranh luân hồi đang bày các thân phận,
    mình đổi cách nói ... văn chương hơn ... hơi hướng cổ trang"; task review/loading-words). Wording per dev/kit/VANPHONG.md: short, literary,
    no %, no English, no tech words (tải, kết nối, mạng, server, build, MB, tệp, bộ nhớ đệm, trình duyệt). The long road to the server is "đường xa".
@@ -5633,6 +5633,42 @@ function kitParse(str){str=String(str||"").trim();if(typeof kitNoUnk==="function
   const ml=s.match(/^\s*(?:<[^>]+>)*\s*(tốn|thành|hỏng|bại|ngay|kèm|Tốn|Thành|Hỏng|Bại|Kèm)\s*:\s*/);if(ml){cur={l:ml[1].toLowerCase().replace('bại','hỏng'),v:[s.slice(ml[0].length)]};out.push(cur);continue}
   if(cur&&cur.l!=="tốn"&&!/^(<b|<br)/.test(s)){cur.v.push(s);continue}out.push({l:"",v:[s]})}
  return (odds?oddsChip(odds):"")+out.map(o=>(o.l?`<span class="kl">${o.l}</span>`:"")+(o.l==="kèm"?kemCol(effList(o.v,"r")):effList(o.v,o.l==="thành"?"g":o.l==="hỏng"||o.l==="tốn"?"r":""))).join(" ")}
+/* KIT §28.6r TIER RANGE READER `kitLineRange(lines, o)` (owner OD 30/11 ~02:35Z/~02:40Z, OD L2896–L2897 verbatim «chi tiết kết quả vẫn giữ … kết quả là do máy tự
+   chọn»: when buttons merge, the merged ways stay as the tier's REAL outcome variants and «the face before the tap shows the tier's Tốn/Được/Mất range»; MAIN 211
+   order 30/11 ~03:17Z (1) engine-wide, every ONE door; law 3 / 4). ONE reader over the KIT LINES of the kept variants (each «odds · tốn: … · thành: … · hỏng: … ·
+   kèm: …», optLine / a member's own line) → ONE kit line of the same grammar, read by the same kit (kitParse / kaRows), nothing typed:
+     Tốn  — per stat the lowest to the highest price («Bạc 19 đến 30», «2 khắc»; a price only some variants pay stands as it is);
+     Được / Mất / Kèm — the UNION of the variants' pieces (each said once, the variant's own words and colour);
+     odds — one word when every variant has the same; else the LOWEST word in the odds place (never better than the worst way) + the note «(khả năng từ X đến Y)»
+            (the plaque reads the note back as a range, kitFaceOf). o.note = extra note text (the variants' names). A single line comes back unchanged. */
+/* a variant given as KIT ROW HTML (a member whose line is already the kit block: .kodds meter + .kb rows Tốn / Thành / Được / Bại / Mất / Kèm / Ghi chú) → the same
+   line grammar, each piece with its own colour (<span class="g|r">); a raw line comes back unchanged */
+function kitLineOf(h){h=String(h==null?"":h);if(!/class="(kb|kr |kr-|kodds)/.test(h)||typeof document==="undefined")return h;const t=document.createElement("template");t.innerHTML=h;const R=t.content;
+ const T=e=>e.textContent.replace(/\s+/g," ").trim(),out=[];const od=R.querySelector(".kodm b,.kodds b")||R.querySelector(".oc");if(od&&T(od))out.push(T(od));
+ const chips=r=>[...r.querySelectorAll(".krv .ef")].filter((e,i,A)=>!A.some(x=>x!==e&&x.contains(e))).map(e=>{const c=/\bg\b/.test(e.className)?"g":/\br\b/.test(e.className)?"r":"";const x=T(e);return c?`<span class="${c}">${x}</span>`:x}).filter(Boolean);
+ const L={ton:"tốn",thanh:"thành",duoc:"thành",bai:"hỏng",mat:"hỏng",kem:"kèm"};
+ R.querySelectorAll(".kr").forEach(r=>{const k=(r.className.match(/\bkr-(ton|thanh|duoc|bai|mat|kem|note)\b/)||[])[1];if(!k)return;const C=k==="ton"?[...r.querySelectorAll(".krv .ef")].map(T).filter(x=>x&&!/^không$/i.test(x)):chips(r);if(!C.length)return;
+  if(k==="note"){C.forEach(x=>out.push(/^\(.*\)$/.test(x.replace(/<[^>]+>/g,""))?x:`(${x})`));return}out.push(`${L[k]}: ${C.join(k==="ton"?", ":" · ")}`)});/* a chip may hold a comma («Tốn công, không được gì»): the pieces of a row are segments (kitParse continuation), the Tốn pieces stay one comma list */
+ return out.join(" · ")}
+window.kitLineOf=kitLineOf;
+function kitLineRange(L,o){o=o||{};L=[].concat(L||[]).map(x=>kitLineOf(String(x==null?"":x)).trim()).filter(Boolean);if(!L.length)return"";if(L.length===1&&!o.note&&!o.sure)return L[0];
+ const P=h=>String(h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim(),OD=new RegExp("^("+KIT_ODDS_ALT+")$");const lvs=[],ton=new Map(),tonX=[],G={thành:[],hỏng:[],kèm:[],ngay:[],"":[]},seen=new Set();let rolled=0;
+ const add=(g,h)=>{const k=g+"|"+P(h);if(!P(h)||seen.has(k))return;seen.add(k);G[g].push(h)};
+ let vi=-1;for(const ln of L){vi++;let lab="",first=true,lv=KIT_ODDS.length-1;/* a sure way reads as the top word */
+  for(const s0 of kSplitTop(ln,/ · /y)){const s=s0.trim(),p=P(s);if(!p)continue;
+   if(first&&OD.test(p)){const w=kitOddsCanon(kitOddsNorm(p));const i=KIT_ODDS.indexOf(w);if(i>=0){lv=i;rolled++}first=false;continue}first=false;
+   const ml=s.match(/^\s*(?:<[^>]+>)*\s*(tốn|thành|hỏng|bại|ngay|kèm)\s*:\s*/i);let v=s;if(ml){lab=ml[1].toLowerCase().replace("bại","hỏng");v=s.slice(ml[0].length)}else if(lab==="tốn")lab="";
+   if(lab==="tốn"){for(const q0 of kSplitTop(P(v),/, /y)){const q=q0.trim();if(!q)continue;let m=q.match(/^(\d+)\s+(khắc)$/),k,n,u=0;if(m){k="khắc";n=+m[1];u=1}else{m=q.match(/^([\p{L}][\p{L} ]*?)\s+[-−]?(\d+)$/u);if(m){k=m[1];n=+m[2]}}
+     if(k==null){if(!tonX.includes(q))tonX.push(q);continue}const e=ton.get(k)||{u,n:k,v:new Map()};e.v.set(vi,(e.v.get(vi)||0)+n);ton.set(k,e)}continue}/* one variant's pieces of the same stat add up; the range is over the variants */
+   add(G[lab]?lab:"",v.trim())}
+  lvs.push(lv)}
+ const rng=(a,u)=>{const lo=Math.min(...a),hi=Math.max(...a);return lo===hi?String(lo):`${lo} đến ${hi}`};
+ /* a price only some variants pay: its range starts at 0 (the cheaper ways pay none of it) */const T=[...ton.values()].map(e=>{const a=[...e.v.values()];if(e.v.size<L.length)a.push(0);return e.u?`${rng(a)} khắc`:`${e.n} ${rng(a)}`}).concat(tonX);
+ const lo=Math.min(...lvs),hi=Math.max(...lvs),out=[];if(rolled&&!o.sure)out.push(KIT_ODDS[lo]);if(T.length)out.push("tốn: "+T.join(", "));
+ for(const g of ["thành","hỏng","kèm","ngay"])if(G[g].length)out.push(`${g}: `+G[g].join(" · "));out.push(...G[""]);
+ const nt=[];if(rolled&&lo!==hi)nt.push(`khả năng từ ${KIT_ODDS[lo]} đến ${KIT_ODDS[hi]}`);else if(rolled&&o.sure)nt.push(`khả năng ${KIT_ODDS[lo]}`);if(o.note)nt.push(o.note);if(nt.length)out.push(`(${nt.join("; ")})`);
+ return out.join(" · ")}
+window.kitLineRange=kitLineRange;
 /* KÈM side effects read red by default, but a value is coloured by its MEANING (owner 15/11 "Tại sao + mà màu đỏ"): an explicit gain ("tiến bộ Thêu thùa +1..2", "Danh +2") stays green, never red because of the row */
 function kemCol(h){return String(h).replace(/<span class="ef ([gn])">([\s\S]*?)<\/span>/g,(m,c,x)=>{const p=x.replace(/<[^>]+>/g,"");return /\+\s?\d/.test(p)&&kcls(p)==="g"?`<span class="ef g">${x}</span>`:`<span class="ef r">${x}</span>`})}
 /* the act card */
@@ -7179,7 +7215,10 @@ const BAL={entryToastMs:5000,/* owner 18/11 ~03:4xZ: ms the place-entry line sta
  /* MARKS (owner OD 26/11 ~21:55Z + ~22:00Z, canon overwrite of «Danh +8»): ONE table for every CHOICE surface (button, plaque, card, flip back, option row, Tốn / Được / Mất cells, hint row).
     cut = the size of a change relative to its stat's scale: an amount ≤ max(1, ⌊big × lo⌋) = ONE mark, ≥ big × hi = THREE marks, between = TWO; big = the usual size of one change (group keys of KIT_HINT_MAG, jk2b);
     word = the marks of a size word in a static kit line without an amount. RULE BY ROW (owner 26/11 ~22:02Z): the TỐN row (what she pays to choose: Bạc, Sức, khắc, items) is always EXACT; ĐƯỢC / MẤT / KÈM rows are marks for every stat incl. Bạc and Sức. Exact numbers elsewhere live only in the result card + Sổ ghi. One formatter (jk2b markTxt) calls this table. */
- mark:{cut:{lo:.25,hi:1.5,big:{hon:10,hoi:40,rel:10,uu:3,sung:5,dan:4,bac:40,suc:10,cc:2},word:{nhe:1,vua:2,nang:3}},},
+ mark:{cut:{lo:.25,hi:1.5,big:{hon:10,hoi:40,rel:10,uu:3,sung:5,dan:4,bac:40,suc:10,cc:2},word:{nhe:1,vua:2,nang:3}},
+  /* N8 K-MARK-SET: the band of a FLAT SET (kitMkCut(set), kitMarkSet(line,set)); talk = the talk set «noi» (TALK-MERGE): its shown regard rises nhẹ ≤3 · vừa ~6 · nặng ≥9
+     → «+» · «++» · «+++» (lo .5 × 6 = 3, hi 1.5 × 6 = 9) */
+  set:{talk:{lo:.5,hi:1.5,big:{rel:6}}}},
  /* TRUNG Y (jty, sếp 15/11 09:15Z): the Y phục slot is empty → she is in her inner robe. ONE source for every number of that rule */
  ty:{out:2,crowd:3,crowdN:3,royal:6,royalDuc:1,meet:1,reissueWk:2,dressK:1/* event-cull: khắc to put on her robe before she walks out (jty «Khoác y phục rồi đi») */,   /* Danh lost: out of her palace / extra with ≥crowdN people / extra (tai tiếng) before the Emperor or Thái hậu (+ Đức); a visitor at home */
   robNight:12,robLonely:8,robPlot:45,robDanh:3,robWalk:2,omenWk:2,plotCh:12, /* robbery: % parts (an enemy's plot + night + lonely place), Danh lost, omen lasts N weeks, weekly % an enemy plans it.
@@ -45633,16 +45672,24 @@ const KIT_DEADLY=/(tru di|ban chết|mất mạng|lộ là chết|là chết|b�
    a loss −, −−, −−−; the size bands are BAL.mark.cut, ONE CORE). Clarity: lv 0 = name + one mark; lv 1 = name + the real size; lv 2 = also the person by name. */
 const KIT_HINT_MAG=[[/Áp lực hôn sự|Lời đồn|Gia thanh|thế lực nhà/i,"hon"],[/Hồi môn/i,"hoi"],[/Thái hậu|Hoàng hậu|thiện cảm|thân\b|quý|tình ý|(^|\s|\()lòng\s|ghen|oán/i,"rel"],[/được ưa/i,"uu"],[/Sủng/i,"sung"],[/Danh|Đức|Ân tình/i,"dan"],[/Bạc/i,"bac"],[/Sức/i,"suc"],[/chứng cứ|Tai mắt|Tâm cơ|Sắc|Tài\b/i,"cc"]];
 /* the marks of a change: n = the amount in the phrase (null = none named), sgn = +1 / −1 the stat's OWN direction, lv = clarity */
-function kitMk(sgn,p,lv){const n=(String(p).match(/[+−-]\s?(\d+)/)||[])[1];let m=1;if(!n){const k=String(p).match(/(?:^|\s)([+]{1,3}|[−-]{1,3})\s*$/);if(k)m=k[1].length}/* K-DOLA-HINT: «oán ta ++» (already marks, spSee) keeps its two marks, never shrinks to one */if(n&&lv>=1){const v=+n;const g=(KIT_HINT_MAG.find(r=>r[0].test(p))||[0,"cc"])[1];const big=BAL.mark.cut.big[g];m=v>=big*BAL.mark.cut.hi?3:v<=Math.max(1,Math.floor(big*BAL.mark.cut.lo))?1:2}return (sgn>0?"+":"−").repeat(m)}
+/* N8 K-MARK-SET (KIT REQUEST «markTxt per-set band», TALK-MERGE-2 via MAIN 213, 30/11 ~04:50Z; laws 2 / 3 / 4, OD L2677 marks only): a choice of a FLAT SET may take
+   its mark band from BAL by set — BAL.mark.set[<set>] = {lo, hi, big:{<group>: n}} over BAL.mark.cut (a key it does not name keeps the global one), so the set's
+   NHẸ · VỪA · NẶNG read «+» · «++» · «+++» as their real sizes rise together (law 2). `set` = the set key; none = the global band (every other choice). */
+function kitMkCut(set){const C=BAL.mark.cut,X=set&&BAL.mark.set&&BAL.mark.set[set];if(!X)return C;return {lo:X.lo!=null?X.lo:C.lo,hi:X.hi!=null?X.hi:C.hi,big:Object.assign({},C.big,X.big||{})}}
+function kitMk(sgn,p,lv,set){const n=(String(p).match(/[+−-]\s?(\d+)/)||[])[1];let m=1;if(!n){const k=String(p).match(/(?:^|\s)([+]{1,3}|[−-]{1,3})\s*$/);if(k)m=k[1].length}/* K-DOLA-HINT: «oán ta ++» (already marks, spSee) keeps its two marks, never shrinks to one */if(n&&lv>=1){const v=+n;const g=(KIT_HINT_MAG.find(r=>r[0].test(p))||[0,"cc"])[1];const C=kitMkCut(set);const big=C.big[g];m=v>=big*C.hi?3:v<=Math.max(1,Math.floor(big*C.lo))?1:2}return (sgn>0?"+":"−").repeat(m)}
 /* THE ONE CHOICE FORMATTER (owner OD 26/11 ~21:55Z, law 4 + 11): every CHOICE surface says a stat change as marks «Danh ++» / «Sủng −» (table BAL.mark.cut, kitMk); the TỐN row (row==='ton') and counts with a unit (khắc, người…) keep their exact number; the result card + Sổ ghi never call it. Idempotent (marks hold no digit). Text in, text out (HTML spans pass through). */
 const MARK_NUM=/([+\-−])\s?(\d+)(?:,\d+)?(?:(?: đến |\.\.)[+\-−]?\s?(\d+))?(?![\d.]|,\d|\s?%)/g;/* KK56 (E-GAIN3b #2): a Vietnamese decimal comma belongs to the number («+1,1» reads as +1, never «+,1») */
 const MARK_UNIT=/^\s?(khắc|lượng|người|việc|món|lần|ngày|tuần|tháng|năm|tuổi|buổi|lá|thẻ|cái|vị)(?![\p{L}])/u;
-function markTxt(h,row){h=String(h==null?"":h);if(row==="ton")return h.replace(/([\p{L}])\s[-−]\s?(?=\d)/gu,"$1 ");/* TỐN row = what she PAYS: the exact amount, no minus sign («Bạc 3», owner OD 26/11 ~22:02Z «Tốn: Bạc 20 · Sức 5 · 1 khắc») */if(/\d\s?→\s?\d/.test(h))h=h.replace(/([\p{L}][\p{L} ]*?) (\d+)\s?→\s?(\d+)(?:\s?\(([+\-−]\d+)\))?/gu,(m,L,a,b,d)=>+a===+b?m:L+" "+(+b>+a?"+":"-")+Math.abs(+b-+a));/* «Đức 40 → 38» = a change of −2 */
+function markTxt(h,row,set){h=String(h==null?"":h);if(row==="ton")return h.replace(/([\p{L}])\s[-−]\s?(?=\d)/gu,"$1 ");/* TỐN row = what she PAYS: the exact amount, no minus sign («Bạc 3», owner OD 26/11 ~22:02Z «Tốn: Bạc 20 · Sức 5 · 1 khắc») */if(/\d\s?→\s?\d/.test(h))h=h.replace(/([\p{L}][\p{L} ]*?) (\d+)\s?→\s?(\d+)(?:\s?\(([+\-−]\d+)\))?/gu,(m,L,a,b,d)=>+a===+b?m:L+" "+(+b>+a?"+":"-")+Math.abs(+b-+a));/* «Đức 40 → 38» = a change of −2 */
  if(!/[+\-−]\s?\d/.test(h))return h;
  return h.replace(MARK_NUM,(m,sg,a,b,off,str)=>{const pre=str.slice(Math.max(0,off-40),off),post=str.slice(off+m.length);
   const lab=pre.replace(/<[^>]*>/g,"").match(/([\p{L}][\p{L}\s]*?)\s*$/u);if(!lab||!/\s$/.test(pre.replace(/<[^>]*>$/,"").slice(-2)+" ")&&!/\s$/.test(pre))return m;
   const L=lab[1].trim();if(!L||/^\(|\($/.test(pre.trim().slice(-1))||MARK_UNIT.test(post.replace(/^<[^>]*>/,"")))return m;
-  const n=Math.max(+a,b==null?0:+b);return kitMk(sg==="+"?1:-1,L.split(/\s+/).slice(-4).join(" ")+" "+sg+n,1)})}
+  const n=Math.max(+a,b==null?0:+b);return kitMk(sg==="+"?1:-1,L.split(/\s+/).slice(-4).join(" ")+" "+sg+n,1,set)})}
+/* N8: a whole KIT LINE («odds · tốn: … · thành: … · hỏng: … · kèm: …») marked by its SET's band — the Tốn part keeps its exact numbers (as the Tốn row);
+   the marked line is then read by the kit as any line (markTxt again leaves marks alone: no digit). Used by the flat-set faces (talk set «noi»: set "talk"). */
+function kitMarkSet(line,set){let ton=false;return kSplitTop(String(line==null?"":line),/ · /y).map(s=>{const p=s.replace(/<[^>]+>/g,"").trim();const ml=p.match(/^(tốn|thành|hỏng|bại|ngay|kèm)\s*:/i);if(ml)ton=ml[1].toLowerCase()==="tốn";else if(ton)ton=false;return ton?s:markTxt(s,"",set)}).join(" · ")}
+window.kitMarkSet=kitMarkSet;window.kitMkCut=kitMkCut;
 window.KIT_HINT_KNOW=/^(rõ|biết|thấy|hiểu|dò ra|đoán ra|nhận ra|tìm ra)\s|hay chưa|hay không/i;
 /* KK79 (RV-196 FAIL-1, laws 3 + 4): a NEED phrase («Thiếu bạc (cần 20)», «chưa làm được: …», «cần 20 bạc») is a lock, never a gain — the kit hint read
    «(cần 20)» as «Bạc +» on a locked tier row */
@@ -103623,8 +103670,39 @@ function picHTML(a){const u=a.pic;if(u&&/^(https?:|img\/|data:)/.test(u))return 
 function subParts(a){const t=a.ton?String(a.ton).split(/\s*·\s*/).filter(Boolean):[];return [a.word,...t.map((x,i)=>i?x:"Tốn "+x)].filter(Boolean)}
 /* KK54 (OWNER 27/11 ~04:33Z/04:39Z: «được là xanh lá, mất là đỏ … quên hết kit chuẩn»; KIT §224 kaRows + §312 kcls + kit odds part): the sub-line of EVERY plaque / focus button is built by this ONE kit function — the odds word is the kit ODDS part (word + bar, kitOdds), each cost part is a kit .ef chip coloured by meaning: a time cost («2 khắc») = .t (ink, like the Tốn row), any other cost (bạc, Đức -2 …) = .r (red); a gain part = .g (green). Never plain one-colour text. */
 function subHTML(a){const P=subParts(a);let od=false,n=0;return P.map((x,i)=>{if(i===0&&a.word&&typeof kitOdds==="function"&&typeof kitOddsLv==="function"&&kitOddsLv(a.word)>=0){od=true;return `<span class="kfoc-od">${kitOdds(a.word)}</span> `}const t=String(x).replace(/^Tốn\s+/,""),time=typeof KA_TIME!=="undefined"&&KA_TIME.test(t),g=typeof a.gain==="string"&&a.gain===x;/* the separator dot travels WITH the part that follows it (a wrapped line never ends in «·») */return `${n++?" ":""}<span class="ef ${g?"g":time?"t":"r"}">${n>1?'<i class="ksepd">· </i>':""}${esc(x)}</span>`}).join("")}
+/* KIT §98.20b PLAQUE FACE = Tốn / Được / Mất + odds word, EACH IN ITS OWN PLACE (law 3, owner OD 30/11 ~01:24Z «before: Tốn / Được / Mất + odds word»;
+   MAIN 213 order 30/11 04:52Z + Foreman E KIT REQUEST 05:28Z, btn-count-3011 §v2 ②.a/②.b: a lifted plaque showed only «odds · Tốn», Mất empty on all 63 cards).
+   An act that carries `duoc` / `mat` (arrays of {t,c}: c = "g" green / "r" red / "n" ink, from kitFaceOf) shows the kit ROW block (.kb: label column + value column,
+   the same rows as every kit card): the odds word (kit meter, a range «Hiểm đến Có cơ» = two meters) on top, then «Tốn», «Được», «Mất» — an empty one says «không»
+   (OD 26/11 ~17:55Z KEEP ALL rows). An act without them (a pure navigation plaque: «Chọn», «Theo đến») keeps the one-line «odds · Tốn». */
+function oddsFace(w){if(!w||typeof kitOdds!=="function"||typeof kitOddsLv!=="function")return w?`<span class="ef n">${esc(w)}</span>`:"";const R=String(w).split(/\s+đến\s+/);
+ if(R.length===2&&kitOddsLv(R[0])>=0&&kitOddsLv(R[1])>=0)return `${kitOdds(R[0])}<i class="ksepd kfoc-to"> đến </i>${kitOdds(R[1])}`;return kitOddsLv(w)>=0?kitOdds(w):`<span class="ef n">${esc(w)}</span>`}
+function faceHTML(a){const ch=(x,c,i)=>`${i?'<i class="ksepd">· </i>':""}<span class="ef ${c||"n"}">${esc(x)}</span>`;
+ const tn=(a.ton?String(a.ton).split(/\s*·\s*/):[]).filter(Boolean).map(x=>({t:x,c:typeof KA_TIME!=="undefined"&&KA_TIME.test(x)?"t":"r"}));
+ const row=(k,l,L)=>`<span class="kr kr-${k}"><span class="krl">${l}</span><span class="krv">${L.length?L.map((x,i)=>ch(x.t,x.c,i)).join(" "):ch("không","n",0)}</span></span>`;
+ return (a.word?`<span class="kfoc-od kfoc-odr">${oddsFace(a.word)}</span>`:"")+row("ton","Tốn",tn)+row("duoc","Được",[].concat(a.duoc||[]))+row("mat","Mất",[].concat(a.mat||[]))}
+const hasFace=a=>!!a&&(Array.isArray(a.duoc)||Array.isArray(a.mat));
+/* the ONE reader of a kit card button's rows → the plaque face fields (every host that hangs a card's act as a plaque: jkpcard, jdf → ring / focus, jkstage).
+   Được = the gain rows (Thành, Được) + a green «hỏng thì vẫn …» piece; Mất = the loss rows (Mất, Bại, Kèm) + a «Mất (…)» note piece (tier cards that keep
+   their tier losses in Ghi chú); the odds word = the card's kit meter (or a range written «X đến Y»). Text only, the card's own colours. */
+function kitFaceOf(b){const T=e=>e?e.textContent.replace(/\s+/g," ").trim():"";const o={word:"",ton:"",duoc:[],mat:[]};if(!b||!b.querySelector)return o;
+ const cl=e=>/\bg\b/.test(e.className)?"g":/\br\b/.test(e.className)?"r":"n",seen=new Set();
+ const put=(L,e,c)=>{const t=T(e).replace(/^·\s*/,"");if(!t||/^không$/i.test(t))return;const k=(L===o.duoc?"d|":"m|")+t;if(seen.has(k))return;seen.add(k);L.push({t,c:c||cl(e)})};
+ const chips=r=>[...r.querySelectorAll(".krv .ef, .krv .kitem > .ef")].filter(e=>!e.closest(".kdup")||e.classList.contains("kdup")).filter((e,i,A)=>!A.some(x=>x!==e&&x.contains(e)));
+ b.querySelectorAll(".kr-thanh, .kr-duoc").forEach(r=>chips(r).forEach(e=>put(o.duoc,e)));
+ b.querySelectorAll(".kr-mat, .kr-bai, .kr-kem").forEach(r=>chips(r).forEach(e=>{if(cl(e)==="g"&&r.classList.contains("kr-bai"))put(o.duoc,e,"g");else if(cl(e)!=="g")put(o.mat,e,cl(e)==="n"?"n":"r")}));
+ b.querySelectorAll(".kr-note .krv .ef, .kr-note .krv").forEach(e=>{const t=T(e);const m=t.match(/^Mất \(([^)]*)\):\s*(.+)$/);if(m)put(o.mat,{textContent:`${m[1]}: ${m[2]}`,className:"ef r"},"r")});
+ /* a line in the kitParse form (odds chip + «kl» labels + «ef» pieces, no .kr rows yet): the same places by label */
+ if(!b.querySelector(".kr")){let lab="";b.querySelectorAll(".kl, .ef").forEach(e=>{if(e.classList.contains("kl")){lab=T(e).toLowerCase();return}if(e.closest(".oc"))return;
+  if(lab==="thành"||lab==="ngay"&&cl(e)==="g"||!lab&&cl(e)==="g")put(o.duoc,e);else if(lab==="hỏng"||lab==="bại"||lab==="kèm"||lab==="mất")cl(e)==="g"?put(o.duoc,e,"g"):put(o.mat,e,cl(e)==="n"?"n":"r");else if(lab==="tốn"&&!o.ton0)o.ton0=1})}
+ const ocs=[...b.querySelectorAll(".oc")].map(T).filter(w=>typeof kitOddsLv==="function"&&kitOddsLv(w)>=0);
+ o.word=T(b.querySelector(".kodm>b,.kodds b"))||"";if(ocs.length===2&&/đến/.test(T(b.querySelector(".oc").parentElement)))o.word=ocs[0]+" đến "+ocs[1];else if(!o.word&&ocs[0])o.word=ocs[0];
+ {const W="("+KIT_ODDS.join("|")+")",bt=T(b),m2=bt.match(new RegExp("khả năng từ "+W+" đến "+W)),m1=bt.match(new RegExp("\\(khả năng "+W+"[;)]"));if(m2)o.word=m2[1]+" đến "+m2[2];else if(m1&&!o.word)o.word=m1[1]}/* K-TIER-RANGE: the odds range of a tier / door face (kitLineRange note) */
+ o.ton=T(b.querySelector(".kr-ton .krv"))||"";if(/^không$/i.test(o.ton))o.ton="";return o}
+window.kitFaceOf=kitFaceOf;
 function btnHTML(a,i){const sub=[a.word,a.ton?("Tốn "+a.ton):""].filter(Boolean).join(" · ");
- const full=[a.n,sub].filter(Boolean).join(" · ");return `<button type="button" class="kfoc-b${a.off?" kfoc-off kitoff":""}${(a.info||a.off&&a.why)?" kfoc-hasi":""}" data-i="${i}" data-id="${esc(a.id)}" aria-label="${esc(full)}" title="${esc(full)}">${picHTML(a)}<span class="kfoc-t"><b>${esc(a.n)}</b>${sub?`<small>${subHTML(a)}</small>`:""}</span>${(a.info||a.off&&a.why)?`<span class="khap kfoc-i" role="button" tabindex="0" aria-label="Chi tiết" title="Chi tiết">!</span>`:""}</button>`}
+ const fl=hasFace(a)?[sub,"Được "+(([].concat(a.duoc||[])).map(x=>x.t).join(", ")||"không"),"Mất "+(([].concat(a.mat||[])).map(x=>x.t).join(", ")||"không")].filter(Boolean).join(" · "):sub;
+ const full=[a.n,fl].filter(Boolean).join(" · ");return `<button type="button" class="kfoc-b${a.off?" kfoc-off kitoff":""}${(a.info||a.off&&a.why)?" kfoc-hasi":""}" data-i="${i}" data-id="${esc(a.id)}" aria-label="${esc(full)}" title="${esc(full)}">${picHTML(a)}<span class="kfoc-t"><b>${esc(a.n)}</b>${hasFace(a)?`<small class="kb kfoc-kb">${faceHTML(a)}</small>`:sub?`<small>${subHTML(a)}</small>`:""}</span>${(a.info||a.off&&a.why)?`<span class="khap kfoc-i" role="button" tabindex="0" aria-label="Chi tiết" title="Chi tiết">!</span>`:""}</button>`}
 function fac(F){try{if(typeof j59fac==="function")return j59fac(F.src,F.p)||1}catch(e){}return 1}
 function open(o){if(CUR)CUR.destroy();const A=area(),K=KIT_FOC,m=kv(),src=(o.fig&&(o.fig.currentSrc||o.fig.src))||(typeof o.fig==="string"?o.fig:"")||"";
  const F={o,A,m,src,p:o.p,groups:o.groups||[],group:o.group||(o.groups&&o.groups[0]&&o.groups[0].k),anims:[],open:true,playing:false};CUR=F;
@@ -103758,7 +103836,7 @@ function close(F){if(!F.open)return;pickOff(F);const K=KIT_FOC;F.open=false;F.sk
  wa(F,F.q(".kfoc-veil"),[{opacity:1},{opacity:0}],{duration:K.veilOutMs,delay:Math.max(0,K.closeMs-K.veilOutMs)});
  setTimeout(()=>destroy(F,1),K.closeMs+K.foldCloseMs*.5+40)}
 function destroy(F,fromClose){if(!F||F.gone)return;pickOff(F);F.gone=true;if(F.playing)document.documentElement.classList.remove("kfoc-playing");F.open=false;[...F.anims].forEach(a=>{try{a.cancel()}catch(e){}});F.el.remove();try{if(F.tok)F.tok.style.visibility=F.tokVis||""}catch(e){}if(CUR===F)CUR=null;try{if(F.o.onClose)F.o.onClose()}catch(e){}}
-window.kitFocus={open,btn:btnHTML,sub:subHTML,current:()=>CUR,reposition:()=>{if(CUR&&CUR.open){CUR.A=area();const A=CUR.A;CUR.el.style.cssText=`left:${A.left}px;top:${A.top}px;width:${A.w}px;height:${A.h}px`;layout(CUR)}}};
+window.kitFocus={open,btn:btnHTML,sub:subHTML,face:faceHTML,faceOf:kitFaceOf,current:()=>CUR,reposition:()=>{if(CUR&&CUR.open){CUR.A=area();const A=CUR.A;CUR.el.style.cssText=`left:${A.left}px;top:${A.top}px;width:${A.w}px;height:${A.h}px`;layout(CUR)}}};
 try{addEventListener("resize",()=>kitFocus.reposition())}catch(e){}
 
 /* ---------- kitMoodSay: ONE short bubble beside a figure's head (K-FOCUS-1b) ---------- */
@@ -103803,6 +103881,7 @@ html.kf-still .kfoc-veil{-webkit-backdrop-filter:none;backdrop-filter:none;backg
 .kfoc-pic{flex:none;width:var(--kfp,56px);height:var(--kfp,56px);border-radius:8px;object-fit:cover;display:block;background:#efe3c8;overflow:hidden}
 .kfoc-ph{background:repeating-linear-gradient(45deg,#efe3c8,#efe3c8 6px,#e8d9b8 6px,#e8d9b8 12px)}
 .kfoc-t{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:0;line-height:1.1}.kfoc-t b{font-size:.84rem;font-weight:800;white-space:normal;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:2.2em}.kfoc-t small{display:block;font-size:.72rem;color:var(--dim,#7a6a58);white-space:normal;overflow:hidden;max-height:2.2em}.kfoc-t small span{white-space:nowrap}
+.kfoc-t small.kb.kfoc-kb{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:6px;row-gap:1px;max-height:none;white-space:normal;font-size:.7rem;line-height:1.3;text-align:left}.kfoc-t small.kfoc-kb .kfoc-odr{grid-column:1/-1;margin:0 0 1px}.kfoc-t small.kfoc-kb .krl{font-size:.6rem;padding-top:.1rem}/* §98.20b plaque face rows: the kit .kb row grid (label · values) */
 .kfoc-t small .ef.g{color:var(--good)}.kfoc-t small .ef.r{color:var(--bad)}.kfoc-t small .ef.t{color:var(--ink);font-weight:600}.kfoc-t small .kfoc-od{display:inline-flex;vertical-align:middle;margin-right:4px}.kfoc-t small .ksepd{font-style:normal;color:var(--dim)}.kfoc-t small .kodm b{font-size:.64rem!important;font-weight:700;color:var(--oc)!important}.kfoc-t small .kodm .kseg i{width:4px}.kfoc-t small .kfoc-od{flex-wrap:wrap;max-width:100%}.kfoc-t small .kfoc-od .kodm{flex-wrap:wrap!important;white-space:normal!important;row-gap:0;max-width:100%}/* KK54: sub-line parts by meaning (kit §224 / §312) */.kfoc-b.kfoc-sub3 .kfoc-t small{max-height:3.3em}.kfoc-b.kfoc-sub3 .kfoc-t b{-webkit-line-clamp:1;max-height:1.1em}
 .kfoc-b.kfoc-hasi{padding-right:20px}
 .kfoc-intro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,460px);max-height:90%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;z-index:5;overflow:auto;box-sizing:border-box;background:var(--k-card,#fffaf0);color:var(--ink,#3a2418);border:1px solid var(--gold,#b8892b);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
@@ -104050,7 +104129,7 @@ body.kpk-open #kshR,body.kpk-open .kshR,body.kpk-open #kpname,body.kpk-open .j59
 .kpk .kfoc-b.kpk-b .kfoc-t b{-webkit-line-clamp:2;max-height:2.3em;font-size:.8rem}.kpk.kpk-tight .kfoc-b.kpk-b .kfoc-t b{font-size:.72rem;letter-spacing:0}.kpk.kpk-three .kfoc-b.kpk-b .kfoc-t b{-webkit-line-clamp:3;max-height:3.4em}.kpk.kpk-four .kfoc-b.kpk-b .kfoc-t b{-webkit-line-clamp:unset;display:block;max-height:none;overflow:visible}/* last resort on an edge person: 3 lines, a name is never cut (OD:L177) */.kpk.kpk-slimall .kpk-n .kfoc-pic{display:none}.kpk.kpk-slimall .kpk-n .kfoc-b.kpk-b{padding-left:9px}
 .kpk .kfoc-b.kpk-b .kfoc-t b{color:var(--kpk-ink);letter-spacing:.1px}
 .kpk .kfoc-b.kpk-b .kfoc-t small{display:none!important;visibility:hidden;position:absolute;opacity:0;pointer-events:none;color:var(--kpk-sub);font-weight:600}
-.kpk-n.kpk-up .kfoc-b.kpk-b .kfoc-t small{display:block!important;visibility:visible;position:static;opacity:1}
+.kpk-n.kpk-up .kfoc-b.kpk-b .kfoc-t small{display:block!important;visibility:visible;position:static;opacity:1}.kpk-n.kpk-up .kfoc-b.kpk-b .kfoc-t small.kb.kfoc-kb{display:grid!important}/* §98.20b the lifted plaque FACE: odds word · Tốn · Được · Mất rows (kit .kb grid) */
 .kpk-n.kpk-up{height:auto!important;min-height:var(--kph,58px)}.kpk-n.kpk-up .kfoc-b.kpk-b{height:auto;min-height:var(--kph,58px);padding-top:5px;padding-bottom:5px}.kpk-n.kpk-up .kfoc-t b{-webkit-line-clamp:unset;max-height:none}.kpk-n.kpk-up .kfoc-t small{max-height:none;white-space:nowrap}.kpk-n.kpk-up.kpk-sm .kfoc-t small{font-size:.66rem}.kpk-n.kpk-up.kpk-wrap .kfoc-t small{white-space:normal}/* the small line stays on ONE line; the lifted plaque widens inside the band for it (widen), else steps down, then wraps */
 .kpk-n.kpk-up .kfoc-b.kpk-b{background:repeating-linear-gradient(115deg,rgba(201,162,74,.05) 0 1px,transparent 1px 4px),linear-gradient(180deg,#fffefa,#fff6e4);border-color:#e3c36a;box-shadow:inset 0 1px 0 #fff,0 8px 14px rgba(70,40,12,.30),0 0 0 1.5px #f1d79a,0 0 16px 3px rgba(241,205,110,.65)}/* lifted = brighter + soft gold glow */
 .kpk .kfoc-b.kpk-b.kfoc-off{filter:grayscale(.6);opacity:1}
@@ -104083,7 +104162,8 @@ const T=e=>e?e.textContent.replace(/\s+/g," ").trim():"";
 function actOf(b,i){const nEl=b.querySelector(".kan");let n=T(nEl);if(!n){const c=b.cloneNode(true);c.querySelectorAll("small,.kaart,.kpabox,.kainfo").forEach(x=>x.remove());n=T(c)}
  const img=b.querySelector(".kaart img,img");const src=img&&(img.getAttribute("src")||img.dataset.src||"");const word=T(b.querySelector(".kodm>b,.kodds b"))||"";
  const ton=T(b.querySelector(".kr-ton .krv"))||"";const why=T(b.querySelector(".kwhy"))||(b.disabled?T(b.querySelector(".kr-can .krv,.kr-need .krv")):"");
- return {id:String(i),n:n||"Việc",pic:src||"",word,ton,off:!!b.disabled,why:why||(b.disabled?"Chưa làm được":""),info:""}}
+ /* §98.20b PLAQUE FACE (law 3): Được + Mất from the card's own kit rows, the ONE reader kitFaceOf (jfocus) */const F=typeof kitFaceOf==="function"?kitFaceOf(b):null;
+ return {id:String(i),n:n||"Việc",pic:src||"",word:(F&&F.word)||word,ton,duoc:F?F.duoc:undefined,mat:F?F.mat:undefined,off:!!b.disabled,why:why||(b.disabled?"Chưa làm được":""),info:""}}
 /* the acts of the pane on show (the card's own group tabs .pctabs stay the tabs: info panes such as «Điều ngài thích» stay reachable) */
 function paneActs(pc){const pane=pc.querySelector(".pcr .pcg.on")||(pc.querySelector(".pcr .pcg")?null:pc.querySelector(".pcr"));const btns=[],acts=[];
  if(pane)pane.querySelectorAll(".pcb:not(.rows)>button").forEach(b=>{if(!isAct(b))return;acts.push(actOf(b,btns.length));btns.push(b)});return {acts,btns}}
@@ -107554,14 +107634,19 @@ function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let 
    const n=dfBtnTitle(b);if(!n)return;const sm=b.querySelector("small");const why=(b.querySelector(".kwhy")||{}).textContent||"";const o=b.dataset.o!=null?T[+b.dataset.o]:null;
    const oo=o?(typeof oddsOf==="function"?oddsOf(o):(o.o==null?100:o.o)):null;/* 100 = the game's own «sure» mark on an option (o:100), not a balance number */
    acts.push({id:"g"+dfSig(b),n,cls:o?dfCls(o):"C",eng:dfEng(n),word:oo!=null&&oo<100?dfWord(oo):"",ton:o?[talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].filter(Boolean).join(" · "):"",
-    off:!!b.disabled,why,info:b.outerHTML,small:sm?sm.innerHTML:"",pic:dfPic(n)})});
+    off:!!b.disabled,why,info:b.outerHTML,small:sm?sm.innerHTML:"",pic:dfPic(n)});
+   /* §98.20b PLAQUE FACE (law 3; btn-count-3011 §v2 ②.a: the ring «Từng người» plaques had no card behind them): Được / Mất (+ the card's odds word) from the
+      card button's own kit rows — the ONE reader kitFaceOf (jfocus) */if(typeof kitFaceOf==="function"){const F=kitFaceOf(b),A=acts[acts.length-1];A.duoc=F.duoc;A.mat=F.mat;if(!A.word&&F.word)A.word=F.word}});
   out.push({k:"g"+gi,n:(tabs[gi]||{}).n||dfCatName(acts),acts})});
  const done=S.visit&&(S.visit.talked===true||(S.visit.tk||{})[i]);
  const DIN=(T||[]).filter(a=>a&&a.door).map(a=>a.door);
  for(const x of dfInPerson(p)){try{const m=typeof DOOR==="object"&&DOOR.ofId?DOOR.ofId("a:"+x.k):null;if(m&&DIN.includes(m.r.k))continue}catch(e){}/* ACT-MERGE J2: inside its door in the pop-up (Hãm hại / Ra uy) */const a=x.a,hk=typeof harmK==="function"?harmK(rivals[x.i],x.k):BAL.time.cost.harm;const why=done?POP_DONE:can(hk)?"":dfTxt(whyTime(hk))||"hết khắc buổi này";/* r2: after the talk they stay, dimmed with the reason (j15 POP_DONE) */
   const c=(()=>{try{return (typeof kitActCat==="function"&&kitActCat(a.n))||""}catch(e){return""}})(),cn=typeof KIT_CAT!=="undefined"&&KIT_CAT[c]?KIT_CAT[c][0]:"";
   let G=out.find(g=>g.n===cn)||(!cn&&out[0]);if(!G){G={k:"x"+c,n:cn,acts:[]};out.push(G)}
-  G.acts.push({id:"a"+x.k,n:a.n,cls:x.k==="phatquy"?"C":"B",eng:dfEng(a.n),word:"",ton:[hk+" khắc",typeof fmt==="function"?dfTxt(fmt(a.c||{})):""].filter(Boolean).join(" · "),off:!!why,why,info:"",small:"",pic:dfPic(a.n)})}
+  /* §98.20b PLAQUE FACE (law 3): an in-person act has no button on the card — its Được / Mất (+ odds word) come from its OWN card line (doorCardAll, the line
+     the door shows), read by the ONE reader kitFaceOf */let F={duoc:[],mat:[],word:""};try{const cm=typeof doorCardAll==="function"?(doorCardAll(x.i)||[]).find(b=>b.id==="a:"+x.k):null;
+   if(cm&&cm.x&&typeof kitFaceOf==="function"){const d=document.createElement("div");const h=String(cm.x);d.innerHTML=/class="(kb|kr )/.test(h)?h:(typeof kitParse==="function"?kitParse(h):h);F=kitFaceOf(d)}}catch(e){}
+  G.acts.push({id:"a"+x.k,n:a.n,cls:x.k==="phatquy"?"C":"B",eng:dfEng(a.n),word:F.word||"",ton:[hk+" khắc",typeof fmt==="function"?dfTxt(fmt(a.c||{})):""].filter(Boolean).join(" · "),duoc:F.duoc,mat:F.mat,off:!!why,why,info:"",small:"",pic:dfPic(a.n)})}
  return out.filter(g=>g.acts.length).map(g=>Object.assign(g,{can:g.acts.filter(a=>!a.off).length,tot:g.acts.length}))}
 /* (2) run one act. res = {raw, skipped} from the on-figure game (undefined = no game played: plain odds) */
 function dfStep(res){if(!res||res.skipped||res.raw==null)return 0;return typeof sgStep==="function"?sgStep(res.raw):0}
@@ -110550,7 +110635,7 @@ function kstgTalkAsk(dl,B,A0){try{if(typeof kitPick==="undefined")return;const T
  if(A0)A=A0;else if(me){const r=me.getBoundingClientRect(),ob=kstgOb(im)||{l:.1,r:.9,t:.02,b:1};A={x:r.left-D.left+ob.l*r.width,y:r.top-D.top+ob.t*r.height,w:(ob.r-ob.l)*r.width,h:(ob.b-ob.t)*r.height}}else A={x:B.W*.62,y:B.H*.15,w:B.W*.3,h:B.H*.7};
  if(!B.ip&&!A0){A.h=Math.max(120,Math.min(A.h,B.by-8-A.y))}/* Fold: the plaques hang above the foot subtitle */
  const acts=bs.map((b,i)=>{const kan=b.querySelector(".kan");const kc=kan?kan.cloneNode(true):null;if(kc)kc.querySelectorAll(".kodds,.khnx,small,.kb,.kwhy,.md,img,.kitmk").forEach(e=>e.remove());const n=((kc&&kc.textContent)||"").replace(/\s+/g," ").trim()||kitOptPlain(b.textContent);const im2=b.querySelector(".kaart img");const ton=b.querySelector(".kr-ton .krv");const why=b.querySelector(".kwhy");
-  const ow=b.querySelector(".kodds .kow,.kodds b,.kodds");const wd=((b.querySelector(".kodds")||{}).textContent||"").match(new RegExp(KIT_ODDS.slice().sort((x,y)=>y.length-x.length).join("|")));/* the odds word only on a real roll (a certain answer has no .kodds, KIT_ODDS_SURE off) */return {id:String(i),n,word:wd?wd[0]:"",pic:im2&&(im2.getAttribute("src")||""),ton:ton&&!/^(không|—|-)?$/i.test(ton.textContent.trim())?ton.textContent.trim():"",off:!!b.disabled,why:why&&why.textContent.trim()||""}});
+  const ow=b.querySelector(".kodds .kow,.kodds b,.kodds");const wd=((b.querySelector(".kodds")||{}).textContent||"").match(new RegExp(KIT_ODDS.slice().sort((x,y)=>y.length-x.length).join("|")));/* the odds word only on a real roll (a certain answer has no .kodds, KIT_ODDS_SURE off) */return {id:String(i),n,word:wd?wd[0]:"",pic:im2&&(im2.getAttribute("src")||""),ton:ton&&!/^(không|—|-)?$/i.test(ton.textContent.trim())?ton.textContent.trim():"",off:!!b.disabled,why:why&&why.textContent.trim()||"",...(()=>{/* §98.20b PLAQUE FACE (law 3): Được / Mất from the answer card's own kit rows (kitFaceOf) */const F=typeof kitFaceOf==="function"?kitFaceOf(b):null;return F?{duoc:F.duoc,mat:F.mat}:{}})()}});
  const pk=!!A0,per=Math.max(acts.length,1)/* owner 26/11 ~21:25Z + MAIN 164 ruling: NO paging of thẻ gỗ either — every answer (≤ 7, KIT_HAND.max, cut at the source) hangs at once */,groups=[];for(let i=0;i<acts.length;i+=per)groups.push({k:"p"+(i/per),n:acts.length>per?`${pk?"Việc":"Đáp"} · ${i/per+1}`:"",acts:acts.slice(i,i+per)});
  const sig=acts.map(a=>a.n+(a.off?"!"+a.why:"")).join("|")+"|"+Math.round(A.x)+","+Math.round(A.y)+","+Math.round(A.h);if(T.P&&T.P.open&&T.sig===sig)return;const grp=T.P&&T.P.group;try{T.P&&T.P.destroy()}catch(e){}T.sig=sig;
  const sp=dl.querySelector("#mb>.kstg-sp");const av=[];if(sp){const r=sp.getBoundingClientRect();av.push({x:r.left-D.left,y:r.top-D.top,w:r.width,h:r.height})}
@@ -112905,7 +112990,12 @@ function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>t
   const m=pick(r,T,seedOf(r,wh,t));
   const free=T.filter(x=>!x.off);const harm=(M[r.k]||{}).harm;
   let x="",n=`${r.n} · ${t}`;if(m){const ln=String(m.x||"");/* the member's own kit line (optLine HTML: odds · tốn · được · hỏng), unchanged */
-   if(harm&&free.length>1)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
+   /* K-TIER-RANGE (kit keeper r2; OD L2896–L2897 «the face before the tap shows the tier's Tốn/Được/Mất range»; MAIN 211 03:17Z (1)): a tier that runs ONE of
+      several kept ways shows the RANGE over its open ways (kit reader kitLineRange: Tốn per stat lowest–highest, Được / Mất / Kèm union, odds floor word +
+      «khả năng từ X đến Y»), its ways named in the note; one open way = that way's own line and name, as before */
+   const RL=typeof kitLineRange==="function"&&free.length>1?free.map(y=>String(y.x||"")).filter(Boolean):[];
+   if(RL.length>1)x=kitLineRange(RL,{note:`${harm?"ra một trong":"một trong"}: ${free.map(y=>txt(y.n)).join(", ")}`});
+   else if(harm&&free.length>1)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
   const why0=(T[0]&&T[0].why)||"chưa làm được";
   /* KK79 (RV-196 FAIL-1 on K-HINT-KNOW, laws 3 + 4 + 11): a tier with NO free member read «Tốn: không · Được: Bạc +» — its line was only the lock
      words «chưa làm được: Thiếu bạc (cần 20)», and the kit hint read «(cần 20)» as a gain. A locked tier shows its first member's OWN kit line (its
@@ -112934,7 +113024,13 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
    out.push({n:r.n,door:r.k,o:100,fix:1,x:"",open:()=>doorOpen(p,r.k)})}
   for(const d of out){if(!d||!d.door)continue;const r=DOOR.byK(d.door);if(!r)continue;const {L}=memo(["m",p.kind,p.ref&&p.ref.id,p.name,r.k].join("|"),()=>members(pp0(r.k),r));if(!L.length)continue;
    const md=ONE.mode(r.k);if(md==="keep")continue;const tiers=TI.filter(t=>L.some(m=>tierOf(r,m)===t));
-   if(md==="tier"&&tiers.length>=2){const R=tierRows(r,L,who(p));d.x=R.map(x=>`${x.t} ${x.m&&!x.off?wordOf(oddsM(x.m))||txt(x.m.n):tierOffTxt(x,0)}`).join(" · ");d.one="tier";
+   if(md==="tier"&&tiers.length>=2){const R=tierRows(r,L,who(p));
+    /* K-TIER-RANGE / WORD-CLEAR-2 door face (law 3; btn-count-3011 §v2 ②.c: the door's «Được» held the tier odds «nhẹ Rất vững · vừa …», not the gain): the
+       door's face = the RANGE over its open tiers (kitLineRange; sure — the door itself does not roll, its tiers do): Tốn lowest–highest, Được / Mất union,
+       odds «khả năng từ X đến Y» in its own place (the note, read back by the plaque); a closed tier is named in the note */
+    const OK=R.filter(x=>!x.off&&x.x),shut=R.filter(x=>x.off).map(x=>x.t);const RL=(OK.length?OK:R.slice(0,1)).map(x=>x.x);
+    if(typeof kitLineRange==="function"){d.kline=kitLineRange(RL,{sure:1,note:shut.length?`${shut.join(", ")} chưa làm được`:""});d.x=d.kline}
+    else d.x=R.map(x=>`${x.t} ${x.m&&!x.off?wordOf(oddsM(x.m))||txt(x.m.n):tierOffTxt(x,0)}`).join(" · ");d.one="tier";
     if(R.every(x=>x.off)){d.lock=true;d.t=R[0].off.why}continue}
    const m=pick(r,L,seedOf(r,who(p)));d.one="one";
    if(!m){d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được";continue}
@@ -112951,6 +113047,8 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
   const paint=()=>{try{if(Q[0]!==m||m.dfSeen||!M.hidden)return;const F=typeof DF==="object"&&DF?DF.F:null;if(F&&F.open){try{F.close()}catch(e){}return}
    const dq=typeof DQ==="object"&&DQ?DQ:null;if(dq)dq.user=(dq.user||0)+1;try{showModal()}finally{if(dq)dq.user--}}catch(e){console.error("jone paint",e)}};
   [0,300,900,1500].forEach(t=>setTimeout(paint,t))}}catch(e){}return r};window.doorOpen=doorOpen})();
+/* K-TIER-RANGE: an option that carries its whole kit line (`kline`, the ONE-door tier face above) is read as that line by every face (optLine) */
+if(typeof optLine==="function"){const ol0=optLine;optLine=function(a){if(a&&typeof a.kline==="string"&&a.kline)return a.kline;return ol0.apply(this,arguments)};window.optLine=optLine}
 /* ---------- (2) the TIER card (PEND «door»: saveable) — ≤ 3 rows nhẹ · vừa · nặng ---------- */
 (function(){const P0=PEND.door;PEND.door=pp=>{try{fix()}catch(e){}const r=DOOR.byK(pp&&pp.k);if(!ONE.on||!r||pp.r!=null||ONE.mode(r.k)!=="tier")return P0(pp);
  const {p,L}=members(pp,r);if(!p||!L.length)return P0(pp);const R=tierRows(r,L,who(p));if(R.length<2)return P0(pp);
@@ -116415,7 +116513,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="161395f6991f";window.CTM_BUILD=BUILD;
+const BUILD="42fa9baa41e6";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
