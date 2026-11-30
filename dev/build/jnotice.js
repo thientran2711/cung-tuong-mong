@@ -90,9 +90,17 @@ function kitSayLine(x){if(typeof x!=="string"||!x)return x;let s=x.replace(/\s+/
  s=s.split(kRx("(?<=[.!?])\\s+")).map(q=>{let n=0;return q.replace(/: (Một|Nàng|Ngươi|Ta|Hắn|Y)?(?=\s|$)?/g,(m,w,i)=>{const pre=q.slice(0,i);if((pre.match(/\(/g)||[]).length>(pre.match(/\)/g)||[]).length)return m;/* a colon inside «(…)» is not part of the chain */return ++n===1?m:", "+(w?w.toLowerCase():"")})}).join(" ");
  return s}
 window.kitSayLine=kitSayLine;
+function kitFitLine(t){try{const mx=BAL.noise&&BAL.noise.text&&BAL.noise.text.lineMax&&BAL.noise.text.lineMax.tinbao;t=String(t||"");if(!mx||t.length<=mx)return t;
+ const P=t.split(/(?<=[.!?…])\s+/);let o="";for(const x of P){const n=o?o+" "+x:x;if(n.length>mx)break;o=n}if(o)return o;
+ const c=t.slice(0,mx-1);const i=Math.max(c.lastIndexOf(" "),c.lastIndexOf(","));return (i>mx/2?c.slice(0,i):c).replace(/[\s,;:·]+$/,"")+"…"}catch(e){return t}}
+window.kitFitLine=kitFitLine;
 function kitNotice(spec){try{if(spec==null)return null;if(typeof spec!=="object")spec={line:String(spec)};if(typeof window.placeNoteOk==="function"&&!window.placeNoteOk(spec))return null;/* the place gate (jroad8, review/ob-ngoaicung): at home no palace news by itself */if(spec.line)spec.line=kitSayLine(kitNoUnk(spec.line));if(spec.text)spec.text=kitSayLine(kitNoUnk(spec.text));if(Array.isArray(spec.items))spec.items=spec.items.map(x=>kitSayLine(kitNoUnk(x)));
  let line=plain(spec.line||spec.text||"");if(!line)return null;try{if(typeof kShort==="function")line=kShort(line)}catch(e){}
- let id=String(spec.id||line);const text=plain(spec.text||line);NT.log.push(line);
+ /* NOTICE-FIX-W (MAIN 213, TEXT-HYGIENE G4, law 11 whole group): a chip line built from parts (name + place + scene: «Sang buổi trưa, ngươi vẫn ở Tân Giả khố.
+    Nước giặt lạnh buốt … đứng canh.») is ONE short line ≤ BAL.noise.text.lineMax.tinbao — the whole text stays in the panel (it.text), the chip keeps the
+    sentences that fit (a single sentence too long: cut at a word with «…»). Every caller of this one entry is covered. */
+ const full=line;line=kitFitLine(line);
+ let id=String(spec.id||full);const text=plain(spec.text||full);NT.log.push(line);
  /* tinbao-words (MAIN 149 look): the SAME news told twice (two ids, one text: «Ở Đức Thọ cung …» from two tellers) is ONE row */
  {const d=NT.list.find(x=>x.id!==id&&!x.sticky&&x.text===text);if(d&&!NT.list.some(x=>x.id===id))id=d.id}
  let it=NT.list.find(x=>x.id===id);const again=!it||it.line!==line||!!spec.again;
