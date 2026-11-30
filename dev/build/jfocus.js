@@ -112,7 +112,7 @@ window.kitFaceOf=kitFaceOf;
 /* LC51-B union of §98.20b PLAQUE FACE (LIVE kit-tier-rows) + §98.1 ACT CARD (KK93): ONE plaque, two states — AT REST the KK93 rows (subHTML: the card's own rows, main items);
    LIFTED the §98.20b FACE block (faceHTML: odds · Tốn · Được · Mất each in its own row, «không» when empty, + «Chứng cứ» for an accuse act). The face fields come from the host
    (a.duoc / a.mat from kitFaceOf) or, for an act that only carries its source card / line (a.src / a.line: TALK-MERGE sets, dialog answers), from the SAME kitActCore. */
-function faceOf(a){if(!a)return null;const C=kitActCore(a),pf=proofParts(C.proof);if(hasFace(a))return Object.assign({},a,{word:a.word||C.word,pf});
+function faceOf(a){if(!a)return null;const C=kitActCore(a),pf=proofParts(C.proof);if(hasFace(a))return Object.assign({},a,{word:a.word||C.word,ton:C.ton.length?C.ton.join(" · "):a.ton,pf});/* the face's Tốn = the at-rest Tốn (kitActCore: the card's own Tốn row), never a second reading */
  if(!(C.g.length||C.r.length||C.ton.length||pf.length))return null;const L=(xs,c)=>xs.map(t=>({t,c}));return {word:C.word,ton:C.ton.join(" · "),duoc:L(C.g,"g"),mat:L(C.r,"r"),pf}}
 /* a.tag (ACCUSE-PLAQUE K-PLAQUE-FACT, folded into §98.1 ACT CARD): a short fact line of the act (the crime it names) — kit html from the host's kit reader, shown under the name at rest */
 function btnHTML(a,i){const sub=subParts(a).join(" · "),st=storyOf(a),tg=a.tag&&!kitActCore(a).proof?String(a.tag):""/* act-card3 ONE RENDER: an act with proof facts shows them once, as kit chips in its rows (never the tag copy too) */,tgt=tg.replace(/<[^>]+>/g,"").trim();
