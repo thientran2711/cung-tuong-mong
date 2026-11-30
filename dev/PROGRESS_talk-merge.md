@@ -115,3 +115,6 @@ Branch review/talk-merge = LIVE 98d3566b + 3 commits. Done: steps 1–3. Left: R
 ## STEP 3b — kit-std-scan (REPORT_ONLY, Fold + iPad) and role-parity
 - base LIVE 98d3566b: FAIL 24 (X06 12 · X08 4 · X18 8) · this branch: FAIL 27 (same 24 + X01 ×2 + X14 ×1). The 3 extra are all in the scan's «ipad result» scene, which taps the FIRST act of the screen: the set order (jtalkset) makes it tap another act, so another result card is scanned. Its findings are kit result-card styling (span.ef.g.kdup Được value not green: «Danh ++, Thái hậu: thiện cảm ++», «thiện cảm +++, biết thêm một chuyện kín»; X14 kpsubj portrait 179x515), not code of this slice — to the kit keeper. 0 page errors both devices.
 - role-parity.test.js: NOT RUN to the end (timed out at 25 min in this container, exit 124). Reviewer please run it.
+
+## MAIN 211 rulings (30/11 ~03:16Z)
+(1) face = tier range → Foreman B kit job (not this seat) · (2) «Thử lòng» → Dò la: do it in a fix round only (else the successor) · (3) iPad kit grid reflow → Foreman B · (4) «drawn twice» → BTN-COUNT-2. Seat stopped after RV READY; on an RV-214 FAIL MAIN opens the successor from this report.
