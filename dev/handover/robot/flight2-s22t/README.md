@@ -7,3 +7,6 @@ nohit-dong-chi-dump-full.json (has the save). Options `opt ka kart kopt` (530x17
 
 ## 21:05Z: no-way-out #3 on e4aca93f in s22t: .dlg «Tin chờ người sai đi» (y4 t37 b1, Cố Tịnh Nghi, age 23, rank 1, b450) — `dlg kpsc kipdlg kpanel`
 nohit-tin-cho-dump-full.json (has the save). The dialog has NO visible option cards at all: the only option element (`opt ka khideout kopinfo`, «Tốn Sủng 2 · Được Sức ++, nghỉ trọn…») and its ✓ are 0x0 / khideout, hit:false; exit = harness reload (lvl 3, step 11035). Plain `khideout` subfamily again (cards never dealt).
+
+## STOPPED at b602 (foreman order, baseline for F-KHOST3), seat s22 #3, 30/11 ~22:00Z
+HOST cover 452x1158 on e4aca93f (F-KHOST2) + harness p2, seed 2026112688. Result: 0 PS, 0 stuck, 0 dead, 15 bugs. 5 no-way-outs in 602 buổi (≈1 per 120), each recovered by harness reload, dumps WITH saves in this folder: «Bắt mạch, chữa bệnh» (khideout), «Tiết Đông chí · Chuyện bên lề hội» (kdreach 173px ×3-4 options), «Tin chờ người sai đi» (no option cards, khideout), «Xử trí» (khideout), «Thánh thọ Thái hậu · Chuyện bên lề hội» (kdreach, 3 options y=1156/1296/1436). Other bugs: TWOTAP hand ×2, «kipgo» off-screen ×1, harness warnings (area taps blocked, late «Ta biết rồi»). No per-bug dump exists for TWOTAP / kipgo rows (rows bugs[0], [1], [6] of the json).
