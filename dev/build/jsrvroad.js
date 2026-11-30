@@ -156,9 +156,13 @@ const SR_SEND=/^(Sai đi dò la|Nghe ngóng chung|Dò la tin tức|Giao việc p
   if(s){const M={};srvRoadActs(s).forEach(a=>{if(a.hint)M[a.n]=a.hint});for(const o of r.o||[]){const nm=String(o.n||"").split(" · ")[0];if(M[nm])o.hint=M[nm]}}
   const w=pp.k==="xtri"&&s&&srWhyTxt(s);if(w)r.t+=` <span class="r">${w}.</span>`}}catch(e){console.error("jsrvroad door",e)}return r}})();
 /* ---- (3) NPC masters: the outside work for a servant she half-trusts (law 1); Trả về below BAL.svt.tin.out stays jsvt's ---- */
-function srNpcMonth(){let n=0;try{const B=srB().npc;for(const p of liveRivals(true)){if(!p||!p.alive||p.out)continue;for(const s of (p.staff||[])){if(!s||s.spyFor)continue;let t=100;try{t=tinOf(s)}catch(e){}
-  if(!s.ngoai&&t<B.ngoaiTin&&t>=BAL.svt.tin.out&&roll(B.ngoaiRoll)){srNgoaiSet(p,s,true);n++}
-  else if(s.ngoai&&t>=B.backTin&&roll(B.ngoaiRoll)){srNgoaiSet(p,s,false);n++}}}}catch(e){console.error("jsrvroad npc",e)}SRV_ROAD.npc+=n;return n}
+/* N7b (law 1 probe, no behaviour change): the NPC master's choice rule, before the dice — who she would send out («Điều đi việc ngoài») / call back
+   («Gọi về hầu trong»); srNpcMonth rolls on exactly these, the role-parity scan reads them (her buttons = the same srNgoaiSet) */
+function srNpcWho(p,back){const B=srB().npc,O=[];try{if(!p||p===S||!p.alive||p.out)return O;for(const s of (p.staff||[])){if(!s||s.spyFor)continue;let t=100;try{t=tinOf(s)}catch(e){}
+  if(back?(s.ngoai&&t>=B.backTin):(!s.ngoai&&t<B.ngoaiTin&&t>=BAL.svt.tin.out))O.push(s)}}catch(e){console.error("jsrvroad who",e)}return O}
+function srNpcMonth(){let n=0;try{const B=srB().npc;for(const p of liveRivals(true)){if(!p||!p.alive||p.out)continue;const Wo=srNpcWho(p,false),Wb=srNpcWho(p,true);for(const s of (p.staff||[])){if(!s||s.spyFor)continue;
+  if(Wo.includes(s)&&roll(B.ngoaiRoll)){srNgoaiSet(p,s,true);n++}
+  else if(Wb.includes(s)&&roll(B.ngoaiRoll)){srNgoaiSet(p,s,false);n++}}}}catch(e){console.error("jsrvroad npc",e)}SRV_ROAD.npc+=n;return n}
 const SRV_ROAD={npc:0};
 (function(){if(typeof servMonth!=="function")return;const m0=servMonth;servMonth=function(){const ev=m0.apply(this,arguments);try{srNpcMonth()}catch(e){}return ev}})();
 
@@ -175,4 +179,4 @@ const SRV_ROAD={npc:0};
    const ton=M.map(a=>it(a.lock?"n":"t",`${T[a.tier]||a.tier} ${esc(a.n)}: ${a.lock?esc(a.t):`${talkK(a)} khắc${a.sumT?", "+esc(a.sumT).replace(/-(\d)/g,"$1"):""}`}`)).join(sep);
    const mat=ok.filter(a=>a.sumL).map(a=>it("r",`Mất (${(T[a.tier]||a.tier).toLowerCase()} ${esc(a.n)}): ${mk(esc(a.sumL).replace(/^mất /,""))}`)).join(sep);/* the pop-up keeps Tốn and Ghi chú rows on a door face (Kèm / Mất rows are its members' own), so each tier's loss is a «Mất (<tier> <việc>): …» item there */
    d.srvFace=`<span class="kb"><span class="kr kr-ton"><span class="krl">Tốn</span><span class="krv klist">${ton}</span></span>${mat?`<span class="kr kr-note"><span class="krl">Ghi chú</span><span class="krv klist">${mat}</span></span>`:""}</span>`;d.x=M.map(a=>`${T[a.tier]} ${esc(a.n)}`).join(" · ");delete d.w;d.o=100}}catch(e){console.error("jsrvroad face",e)}return out};window.doorFold=doorFold})();(function(){if(typeof optLine!=="function")return;const o0=optLine;optLine=function(a){return a&&typeof a.srvFace==="string"?a.srvFace:o0.apply(this,arguments)}})();
-Object.assign(window,{SRV_ROAD,srvRoadActs,srWhyTxt,srWhyAdd,srNgoaiSet,srFireMaid,srTcRun,srToPool,srNpcMonth});
+Object.assign(window,{SRV_ROAD,srNpcWho,srvRoadActs,srWhyTxt,srWhyAdd,srNgoaiSet,srFireMaid,srTcRun,srToPool,srNpcMonth});

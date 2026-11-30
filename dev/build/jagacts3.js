@@ -46,10 +46,10 @@ function p3Run(v,C,why){if(!C||C.lock)return"";if(!agcCan(v,C.c))return"";const 
 function p3Kc(C){try{return Math.max(1,cardCost(C))}catch(e){return 1}}
 /* the player's button each cx3 deed is (dev/test/ag-all.test.js okK, dev/test/ag-par3.js) */
 const AGC3BTN={dance:"Múa trong yến tiệc",eyes:"Cài tai mắt",anthai:"An thai",tell:"Kể tội",treat:"Xin chữa bệnh",restLat:"Nghỉ ngơi một lát",charity:"Phát bạc cứu giúp cung nhân nghèo",
- use:"Dùng",sell:"Bán",tyGift:"Biếu",work:"Tự học",staffThuong:"Thưởng",staffPhat:"Phạt",staffHoi:"Hỏi chuyện",staffDoi:"Đổi người",staffChe:"Che chở"};
+ use:"Dùng",sell:"Bán",tyGift:"Biếu",work:"Tự học",staffThuong:"Thưởng",staffPhat:"Phạt",staffHoi:"Hỏi chuyện",staffDoi:"Đổi người",staffChe:"Che chở",ban:"Ban cho kẻ hầu"};
 const AGC3ACT={dance:"múa trong yến tiệc",eyes:"cài tai mắt",anthai:"uống thuốc an thai",tell:"sang Từ Ninh cung kể tội",treat:"đến Thái y viện xin chữa bệnh",restLat:"nghỉ ngơi một lát",
  charity:"phát bạc cứu giúp cung nhân nghèo",use:"dùng một món đồ",sell:"bán bớt đồ",tyGift:"biếu quà thái y",work:"tự tay làm một tác phẩm",staffThuong:"thưởng kẻ hầu",staffPhat:"phạt kẻ hầu",
- staffHoi:"hỏi chuyện kẻ hầu",staffDoi:"trả kẻ hầu về Nội vụ phủ",staffChe:"che chở kẻ hầu"};
+ staffHoi:"hỏi chuyện kẻ hầu",staffDoi:"trả kẻ hầu về Nội vụ phủ",staffChe:"che chở kẻ hầu",ban:"ban đồ lệ cho cung nữ thân cận"};
 function p3O(v,k,C,N,g,tag,at,t){if(!C||C.lock||!agcCan(v,C.c))return null;const u=agcU(v,N,C.o==null?100:C.o,g,C.c||{},tag);if(!(u>0))return null;AG3.stat.opt++;
  return{k:"cx3:"+k,t:t||null,u,tag,act:AGC3ACT[k],kc:p3Kc(C),at:at||((kh,vv)=>palaceOf(vv||v))}}
 /* her own staff: the one this deed is for (re-picked at run time by the same rule, so a save between plan and deed needs no servant id) */
@@ -59,6 +59,10 @@ function p3Staff(v,a){const P=BAL.ag.par3.staff;const L=(v.staff||[]).filter(s=>
 function p3Inv(v,f){const I=v.inv||[];let best=-1,bv=-1e9;for(let i=0;i<I.length;i++){const e=I[i],it=e&&IT[e.k];if(!it||e.h)continue;const s=f(e,it);if(s!=null&&s>bv){bv=s;best=i}}return best}
 function p3UseIx(v){const X=BAL.ag.par3.use;return p3Inv(v,(e,it)=>{if(!it.use&&!it.ant&&!it.fert)return null;if(it.dr||it.sl||it.evi||it.anti||it.keep||it.mat||it.gv||it.il||e.k==="botngua")return null;
  if(it.ant)return v.preg&&!v.anthai?2:null;if(it.fert)return !v.preg&&!v.fert?1:null;return it.use.suc&&(v.suc||0)<X.sucBelow?it.use.suc:null})}
+/* N7b (law 1): «Ban cho kẻ hầu» (jseason ssBan: her chest menu, one rule for every consort) — an NPC gives a piece of an allotment line she already holds
+   at its keep ceiling (BAL.stip.keep: a surplus she would not use) to her close maid while that maid's lòng is under BAL.ag.par3.ban.below; the SAME ssBan */
+function p3BanIx(v){const X=BAL.ag.par3.ban;if(typeof ssBan!=="function"||typeof ssBanOk!=="function"||!v.maid||(v.maid.loyal||0)>=X.below)return -1;
+ return p3Inv(v,(e,it)=>{if(e.w||e.t||!ssBanOk(e.k))return null;const f=ssFam(e.k);return f&&typeof ssStock==="function"&&ssStock(v,f)>=ssCap(f)?ssStock(v,f)-ssCap(f):null})}
 function p3SellIx(v){return p3Inv(v,(e,it)=>(it.pr>0&&!it.sl&&!it.evi&&!it.keep&&!e.wk&&!e.t&&!(v.wear&&Object.values(v.wear).includes(e)))?-it.pr:null)}
 /* ---------------- the consort provider ---------------- */
 agReg("consort","par3",(v,N,need)=>{const O=[];if(!p3On()||v===S||v.out||v.confined||!v.alive)return O;const X=BAL.ag.par3;const P=x=>x&&O.push(x);const nd=(g)=>!need||g[need]!=null;
@@ -72,6 +76,7 @@ agReg("consort","par3",(v,N,need)=>{const O=[];if(!p3On()||v===S||v.out||v.confi
   if((v.suc||0)<X.restLat.sucBelow&&nd(X.restLat.g))P(p3O(v,"restLat",{n:"Nghỉ ngơi một lát",c:{},o:100,k:BAL.restLatK,w:{suc:BAL.restLatSuc}},N,X.restLat.g,"self"));
   if(v.charM!==S.turn&&nd(X.charity.g)){const C=BAL.charity;P(p3O(v,"charity",{n:"Phát bạc cứu giúp cung nhân nghèo",c:{bac:-C.bac},o:100,k:C.khac},N,X.charity.g,"help"))}
   if(nd(X.use.g)&&p3UseIx(v)>=0)P(p3O(v,"use",{n:"Dùng",c:{},o:100},N,X.use.g,"self"));
+  if(nd(X.ban.g)&&p3BanIx(v)>=0)P(p3O(v,"ban",{n:AGC3BTN.ban,c:{},o:100,w:{maid:BAL.stip.ban.maid}},N,X.ban.g,"staff"));
   if((need==="bac"||!need)&&(v.bac||0)<X.sell.bacBelow&&p3SellIx(v)>=0)P(p3O(v,"sell",{n:"Bán",c:{},o:100},N,X.sell.g,"self"));
   if(nd(X.tyGift.g)&&S.court&&S.court.ty&&(v.bac||0)>=BAL.bacFee.court&&others(v).some(t=>t&&t!==v&&agSpite(v,t)>0))P(p3O(v,"tyGift",{n:"Biếu",c:{bac:-BAL.bacFee.court},o:100},N,X.tyGift.g,"bribe"));
   if(nd(X.work.g)&&typeof wkMake==="function"){const a=p3WorkArt(v);if(a)P(p3O(v,"work",{n:"Tự học",c:{},o:100,k:2},N,X.work.g,"art"))}
@@ -88,6 +93,7 @@ agRunReg("cx3:treat",v=>illOf(v)?p3Run(v,P3C.treat(v),"treat"):"");
 agRunReg("cx3:restLat",v=>{ap(v,{suc:BAL.restLatSuc});restLatEmo(v);return p3Res("restLat",`${v.name} nghỉ ngơi một lát`)});
 agRunReg("cx3:charity",v=>{const C=BAL.charity;if(v.charM===S.turn||(v.bac||0)<C.bac)return"";charityFx(v);return p3Res("charity",`${v.name} phát bạc cứu giúp cung nhân nghèo`)});
 agRunReg("cx3:use",v=>{const i=p3UseIx(v);if(i<0)return"";return p3Res("use",String(useItem(v,i)||"").replace(/<[^>]+>/g,"").trim())});
+agRunReg("cx3:ban",v=>{const i=p3BanIx(v);if(i<0)return"";return p3Res("ban",String(ssBan(v,i)||"").trim())});
 agRunReg("cx3:sell",v=>{const i=p3SellIx(v);if(i<0)return"";return p3Res("sell",String(sellItem(v,i)||"").trim())});
 agRunReg("cx3:tyGift",v=>p3Res("tyGift",String(courtGive(v,"ty")||"").replace(/<[^>]+>/g,"").trim()));
 agRunReg("cx3:work",v=>{const a=p3WorkArt(v);if(!a)return"";const kind=WDEF[a];let raw;try{raw=wkNpcRaw(v,kind)}catch(e){raw=0}const e=wkMake(v,kind,0,raw);invAdd(v,e);
