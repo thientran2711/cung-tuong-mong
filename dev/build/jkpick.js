@@ -12,7 +12,7 @@
 (function(){try{
 const KIT_PLAQUE=window.KIT_PLAQUE=window.KIT_PLAQUE||{
  dropMs:700,stagger:80,swayS:[3.4,4.6],swayDeg:1.3,liftMs:200,liftDy:-8,liftScale:1.05,liftGap:3,closeMs:170,
- w:{kv1:152,kv2:200},h:{kv1:62,kv2:56},pic:{kv1:40,kv2:48},cord:{rail:18,gap:10,gapS:6},hS:50,gx:8,max:10,two:5,three:8,postIn:{kv1:10,kv2:16},postTop:{kv1:176,kv2:120},railAt:.40,railMin:.18,railLap:.34,slimW:140,minW:128,post:8,tabH:34,railPad:52,rows0:1,pen2:1500,penS:4000,obst:'#kshR,#kshL,.kshR,.kshL,.krail,.krailb,#kpname,.kchip,.tok .tag,.kscn-tag,#tomap',
+ w:{kv1:152,kv2:200},h:{kv1:62,kv2:56},faceW:{kv1:250,kv2:300}/* §98.20b the lifted face plaque width (odds · Tốn · Được · Mất rows) */,pic:{kv1:40,kv2:48},cord:{rail:18,gap:10,gapS:6},hS:50,gx:8,max:10,two:5,three:8,postIn:{kv1:10,kv2:16},postTop:{kv1:176,kv2:120},railAt:.40,railMin:.18,railLap:.34,slimW:140,minW:128,post:8,tabH:34,railPad:52,rows0:1,pen2:1500,penS:4000,obst:'#kshR,#kshL,.kshR,.kshL,.krail,.krailb,#kpname,.kchip,.tok .tag,.kscn-tag,#tomap',
  motion:null /* test hook: true = ignore reduced motion */};
 const kv=()=>document.documentElement.classList.contains("kv2")?"kv2":"kv1";
 const still=()=>{if(KIT_PLAQUE.motion===true)return false;try{return matchMedia("(prefers-reduced-motion: reduce)").matches||(typeof OPT!=="undefined"&&OPT.fxon===false)||document.documentElement.classList.contains("kf-still")}catch(e){}return false};
@@ -32,9 +32,18 @@ function btn(a,i){return typeof kitFocus!=="undefined"&&kitFocus.btn?kitFocus.bt
 function rect(el,host){host=host||document.getElementById("stage")||document.body;const h=host.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height}}
 /* the kit parts of the stage that a plaque band must never cover, as rects in host px (visible, not inside the picker, not a whole-stage container) */
 function obstacles(host,raw){const K=KIT_PLAQUE,h=host.getBoundingClientRect(),out=[];try{host.querySelectorAll(K.obst).forEach(e=>{if(e.closest(".kpk")||e.hidden||getComputedStyle(e).visibility==="hidden")return;const r=e.getBoundingClientRect();if(r.width<6||r.height<6||r.width*r.height>.55*h.width*h.height)return;out.push({x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height+(!raw&&e.classList.contains("krail")?K.railPad:0),n:(e.id||e.className||"").toString().slice(0,30)+"|"+(e.textContent||"").trim().slice(0,12)})})}catch(e){}return out}
+/* KK56 r2 (E2-N1-RIVAL-3 KIT REQUEST, RV-E2-13 FAIL 2, laws 2 + 9 + 11): the plaques of ONE Nhẹ · Vừa · Nặng set stand together in tier order, a locked
+   tier dimmed IN PLACE; «enabled first, dimmed after» (KK56) sorts the SETS (a set counts as enabled when any of its tiers is), each keeping the caller's order.
+   Set key = a.set (host) or the plaque title «<việc> · nhẹ|vừa|nặng» (jtalkset TS titles, E2 flat doors); a plaque without a tier is a set of its own. */
+const KPK_TIER={"nhẹ":0,"vừa":1,"nặng":2};
+function kitPickSetOf(a){const m=String(a&&a.n||"").match(/^(.*\S)\s*·\s*(nhẹ|vừa|nặng)$/i);return {k:a&&a.set!=null?String(a.set):m?m[1].trim().toLowerCase():null,t:m?KPK_TIER[m[2].toLowerCase()]:a&&a.ftier!=null?+a.ftier:-1}}
+function kitPickOrder(acts){const L=acts.map((a,i)=>Object.assign({a,i},kitPickSetOf(a)));const G=new Map();L.forEach(x=>{const k=x.k!=null?"s:"+x.k:"i:"+x.i;if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+ const sets=[...G.values()].map(m=>{const on=m.filter(x=>!x.a.off);return {m:m.slice().sort((x,y)=>(x.t-y.t)||(x.i-y.i)),off:on.length?0:1,i:Math.min(...(on.length?on:m).map(x=>x.i))}});
+ sets.sort((x,y)=>x.off-y.off||x.i-y.i);return [].concat(...sets.map(s=>s.m.map(x=>x.a)))}
+window.kitPickOrder=kitPickOrder;
 function open(o){o=o||{};if(CUR){const E=CUR;if(E.host!==o.host)backKeep(E);E.destroy()}const host=o.host||document.getElementById("stage")||document.body,m=kv(),K=KIT_PLAQUE;
  const P={o,host,m,anims:[],open:true,up:null};CUR=P;
- const gs=(o.groups&&o.groups.length?o.groups:[{k:"",n:"",acts:o.acts||[]}]).map(g=>Object.assign({},g,{acts:(g.acts||[]).map((a,i)=>[a,i]).sort((x,y)=>(x[0].off?1:0)-(y[0].off?1:0)||x[1]-y[1]).map(x=>x[0])}))/* KK56 (X12 / C6): the enabled plaques come first, the dimmed ones after, each keeping the caller's order */;P.groups=gs;P.group=o.group||gs[0].k;
+ const gs=(o.groups&&o.groups.length?o.groups:[{k:"",n:"",acts:o.acts||[]}]).map(g=>Object.assign({},g,{acts:kitPickOrder(g.acts||[])}))/* KK56 (X12 / C6): the enabled plaques come first, the dimmed ones after, each keeping the caller's order — between SETS (kitPickOrder: one Nhẹ · Vừa · Nặng set stays together, a locked tier dimmed in place) */;P.groups=gs;P.group=o.group||gs[0].k;
  P.obst=obstacles(host);const el=P.el=document.createElement("div");el.className="kpk kpk-"+m+(still()?" kpk-still":"");el.setAttribute("role","group");el.setAttribute("aria-label","Chọn việc");host.appendChild(el);
  document.body.classList.add("kpk-open");/* §98.1: the stage HUD under the post yields while a board is open */build(P);/* KK53 (MAIN 170 note): a tap anywhere that is not a plaque / its «Chọn» / a tab puts the lifted plaque back (the board stays) */P.dropAway=e=>{if(!P.open||!P.up)return;const t=e.target;if(t&&t.closest&&t.closest(".kpk-n,.khconf,.kpk-tabs"))return;drop(P)};document.addEventListener("pointerdown",P.dropAway,true);if(o.dismiss!==false){P.away=e=>{if(!P.open||el.contains(e.target))return;P.close()};setTimeout(()=>{if(P.open)document.addEventListener("pointerdown",P.away,true)},0)}
  P.lift=id=>lift(P,id);P.setGroup=k=>{if(k===P.group)return;P.group=k;build(P,true)};P.close=()=>close(P);P.destroy=()=>destroy(P);
@@ -132,7 +141,17 @@ function unmake(P){(P.moved||[]).forEach(o=>{if(o.__mv!=null){o.style.top=o.__mv
 function drop(P){unmake(P);const K=KIT_PLAQUE,u=P.up;if(!u)return;P.up=null;u.classList.remove("kpk-up","kpk-wrap","kpk-sm","kpk-cf");if(u.__sl){u.classList.remove("kpk-slim");u.__sl=0}u.style.width=P.G.cw+"px";u.style.left=u.__x+"px";if(u.__y!=null)u.style.top=u.__y+"px";u.querySelector(".kpk-b").setAttribute("aria-pressed","false");
  if(!still()&&u.animate)u.animate([{transform:`translateY(${K.liftDy}px) scale(${K.liftScale})`},{transform:"none"}],{duration:K.liftMs-40,easing:"ease-out"});else u.style.transform="";P.anims.forEach(x=>{try{if(x.effect&&x.effect.target===u)x.cancel()}catch(e){}});conf(P)}
 /* RING-DESIGN-5: a lifted plaque grows with its small line: «Vững · Tốn 1 khắc» stays on ONE line, so the plaque widens (towards the outer side, inside the stage) instead of growing a 4th text line */
-function widen(P,n){const G=P.G,sm=n.querySelector(".kfoc-t small"),t=n.querySelector(".kfoc-t");n.classList.remove("kpk-wrap","kpk-sm");if(n.__sl){n.classList.remove("kpk-slim");n.__sl=0}n.style.width=G.cw+"px";n.style.left=n.__x+"px";if(!sm||!t)return;let need=Math.ceil(sm.scrollWidth-t.clientWidth);if(need<=0)return;
+/* §98.20b a lifted FACE plaque (odds · Tốn · Được · Mất rows): it takes the kit face width (KIT_PLAQUE.faceW per mode), growing AWAY from the post over free room only
+   (never over a kit part of the stage nor a person it must not cover: P.obst + o.avoid), and it stays inside the visible stage: one that would run below the
+   stage / the bottom bar moves up (never above the rail). drop() puts width / left / top back. */
+function faceFit(P,n){const G=P.G,K=KIT_PLAQUE,want=(K.faceW&&K.faceW[P.m])||G.cw;n.style.width=G.cw+"px";n.style.left=n.__x+"px";if(n.__y!=null)n.style.top=n.__y+"px";
+ if(want>G.cw){let minX=4;const y0=n.__y||0,y1=y0+G.h*2.4;for(const o of (P.obst||[]).concat(P.o.avoid||[])){if(o&&o.y<y1&&o.y+o.h>y0&&o.x+o.w<=n.__x+1)minX=Math.max(minX,o.x+o.w+4)}
+  const left=Math.max(minX,n.__x+G.cw-want),w=n.__x+G.cw-left;if(w>G.cw){n.style.width=w+"px";n.style.left=left+"px"}}
+ const r=n.getBoundingClientRect();let lim=window.innerHeight;try{const bar=document.querySelector("nav.bar,.bar");const br=bar&&bar.getClientRects().length?bar.getBoundingClientRect():null;if(br&&br.top>r.top)lim=Math.min(lim,br.top)}catch(e){}
+ const st=document.getElementById("stage");if(st&&st.contains(P.host)){const sr=st.getBoundingClientRect();if(sr.height)lim=Math.min(lim,sr.bottom)}
+ /* a host inside a clipped / scrolled box (a person card in #panel): the face stays above that box's bottom too */for(let e=P.host.parentElement;e&&e!==document.body;e=e.parentElement){const cs=getComputedStyle(e);if(/(hidden|auto|scroll|clip)/.test(cs.overflowY)){const er=e.getBoundingClientRect();if(er.height)lim=Math.min(lim,er.bottom);break}}
+ const over=r.bottom+6-lim;if(over>0){const top=Math.max(G.railY+K.cord.rail,(n.__y||0)-over);n.style.top=Math.round(top)+"px"}}
+function widen(P,n){const G=P.G,sm=n.querySelector(".kfoc-t small"),t=n.querySelector(".kfoc-t");if(n.querySelector(".kfoc-b.kfoc-face")){if(n.__sl){n.classList.remove("kpk-slim");n.__sl=0}n.classList.remove("kpk-wrap","kpk-sm");faceFit(P,n);return}n.classList.remove("kpk-wrap","kpk-sm");if(n.__sl){n.classList.remove("kpk-slim");n.__sl=0}n.style.width=G.cw+"px";n.style.left=n.__x+"px";if(!sm||!t)return;let need=Math.ceil(sm.scrollWidth-t.clientWidth);if(need<=0)return;
  /* KK51: the lifted plaque widens INSIDE the band box only (over its neighbour column — it is in front while up): never left of postBox().x0, never over the post;
     a small line still too long for the band steps down once, then (last resort) wraps */
  /* KK54 (MAIN 171 «anchor the lift inside its own column, never covers the other column's text»): the lifted plaque widens ONLY over free band space — never over a plaque of its own row (the neighbour column); with a neighbour on that side it keeps its own column and the small line wraps */
@@ -202,7 +221,7 @@ body.kpk-open #kshR,body.kpk-open .kshR,body.kpk-open #kpname,body.kpk-open .j59
 .kpk .kfoc-b.kpk-b .kfoc-t b{-webkit-line-clamp:2;max-height:2.3em;font-size:.8rem}.kpk.kpk-tight .kfoc-b.kpk-b .kfoc-t b{font-size:.72rem;letter-spacing:0}.kpk.kpk-three .kfoc-b.kpk-b .kfoc-t b{-webkit-line-clamp:3;max-height:3.4em}.kpk.kpk-four .kfoc-b.kpk-b .kfoc-t b{-webkit-line-clamp:unset;display:block;max-height:none;overflow:visible}/* last resort on an edge person: 3 lines, a name is never cut (OD:L177) */.kpk.kpk-slimall .kpk-n .kfoc-pic{display:none}.kpk.kpk-slimall .kpk-n .kfoc-b.kpk-b{padding-left:9px}
 .kpk .kfoc-b.kpk-b .kfoc-t b{color:var(--kpk-ink);letter-spacing:.1px}
 .kpk .kfoc-b.kpk-b .kfoc-t small{display:none!important;visibility:hidden;position:absolute;opacity:0;pointer-events:none;color:var(--kpk-sub);font-weight:600}
-.kpk-n.kpk-up .kfoc-b.kpk-b .kfoc-t small{display:block!important;visibility:visible;position:static;opacity:1}
+.kpk-n.kpk-up .kfoc-b.kpk-b .kfoc-t small{display:block!important;visibility:visible;position:static;opacity:1}.kpk .kfoc-b.kpk-b>small.kfoc-kb{display:none!important}.kpk .kpk-n:not(.kpk-up) .kfoc-b.kpk-b.kfoc-face{flex-wrap:nowrap}.kpk-n.kpk-up .kfoc-b.kpk-b>small.kfoc-kb{display:grid!important}.kpk-n.kpk-up .kfoc-b.kpk-b.kfoc-face{flex-wrap:wrap;align-content:flex-start;padding-right:8px}.kpk-n.kpk-up .kfoc-b.kpk-b.kfoc-face .kfoc-t{flex:1 1 0;min-width:0}/* §98.20b the lifted plaque FACE: odds word · Tốn · Được · Mất rows (kit .kb grid) under the name, the whole plaque width *//* §98.20b the lifted plaque FACE: odds word · Tốn · Được · Mất rows (kit .kb grid) */
 .kpk-n.kpk-up{height:auto!important;min-height:var(--kph,58px)}.kpk-n.kpk-up .kfoc-b.kpk-b{height:auto;min-height:var(--kph,58px);padding-top:5px;padding-bottom:5px}.kpk-n.kpk-up .kfoc-t b{-webkit-line-clamp:unset;max-height:none}.kpk-n.kpk-up .kfoc-t small{max-height:none;white-space:nowrap}.kpk-n.kpk-up.kpk-sm .kfoc-t small{font-size:.66rem}.kpk-n.kpk-up.kpk-wrap .kfoc-t small{white-space:normal}/* the small line stays on ONE line; the lifted plaque widens inside the band for it (widen), else steps down, then wraps */
 .kpk-n.kpk-up .kfoc-b.kpk-b{background:repeating-linear-gradient(115deg,rgba(201,162,74,.05) 0 1px,transparent 1px 4px),linear-gradient(180deg,#fffefa,#fff6e4);border-color:#e3c36a;box-shadow:inset 0 1px 0 #fff,0 8px 14px rgba(70,40,12,.30),0 0 0 1.5px #f1d79a,0 0 16px 3px rgba(241,205,110,.65)}/* lifted = brighter + soft gold glow */
 .kpk .kfoc-b.kpk-b.kfoc-off{filter:grayscale(.6);opacity:1}
@@ -214,3 +233,41 @@ body.kpk-open #kshR,body.kpk-open .kshR,body.kpk-open #kpname,body.kpk-open .j59
 .kdim-c{transform-origin:50% 100%}
 `;document.head.appendChild(css);
 }catch(e){console.error("jkpick",e)}})();
+/* §98.21 kitSilkCard · THẺ LỤA CARD FACE (KK53 silk tokens; KIT_REQUESTS L173 (2) «Kho bài», E2-N15-PHUC; owner OD 27/11 ~01:40Z «thẻ lụa» + ~02:15Z
+   4 grades «frame tone ngà / bạc / vàng / ngọc»): the ONE face of a held card (Kho bài list, «Rút bài đầu mùa», a crisis card head). PURE DISPLAY — every
+   word and row comes from the host (law 4: no number of its own). o = {name, fam:"cong|thu|thoi|hm|an", famN, grade:"pham|luong|thuong|tuyet", gradeN,
+   tag («Một lần» / «Thường trực»), at (where it is, e.g. «Trên tay»), atC ("g" = green), rows (kit html, e.g. kitRows([...]) — Giúp / Ai cho / Ghi chú),
+   off (dimmed: cannot work now), foot (kit html under the rows: its «Mang theo» / «Cất vào kho» kit buttons)}. kitSilkCards(list) = the kit grid
+   (one column on Fold, two on iPad: columns of at least KIT_SILK.col px, law 10). */
+const KIT_SILK={col:300};
+function kitSilkCard(o){o=o||{};const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);const g=/^(pham|luong|thuong|tuyet)$/.test(o.grade)?o.grade:"pham",f=/^(cong|thu|thoi|hm|an)$/.test(o.fam)?o.fam:"cong";
+ return `<div class="kslk kslk-${g} kslk-f-${f}${o.off?" kslk-off kitoff":""}" role="group" aria-label="${e([o.name,o.famN,o.gradeN,o.tag].filter(Boolean).join(" · "))}">`
+  +`<div class="kslk-h"><span class="kslk-fam" title="${e(o.famN)}">${e(o.famN)}</span><b class="kslk-n kname">${e(o.name)}</b><span class="kslk-g">${e(o.gradeN)}</span></div>`
+  +`<div class="kslk-t">${o.tag?`<span class="kslk-tag${/thường trực/i.test(o.tag)?" kslk-keep":""}">${e(o.tag)}</span>`:""}${o.at?`<span class="kslk-at ${o.atC==="g"?"g":"n"}">${e(o.at)}</span>`:""}</div>`
+  +(o.rows?`<div class="kslk-b">${o.rows}</div>`:"")+(o.foot?`<div class="kslk-f">${o.foot}</div>`:"")+`</div>`}
+function kitSilkCards(list){return `<div class="kslks">${(list||[]).map(x=>typeof x==="string"?x:kitSilkCard(x)).join("")}</div>`}
+window.kitSilkCard=kitSilkCard;window.kitSilkCards=kitSilkCards;
+(function(){try{const st=document.createElement("style");st.id="kit-silk";st.textContent=`
+.kslks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,${KIT_SILK.col}px),1fr));gap:8px;margin:6px 0}
+.kslk{--ks1:#fffaf0;--ks2:#f6ead6;--ksl:#dcc48c;--ksg:#9a7a3a;position:relative;box-sizing:border-box;min-width:0;border-radius:8px;border:1.5px solid var(--ksl);padding:7px 9px 8px;color:#5a4326;
+ background:repeating-linear-gradient(115deg,rgba(201,162,74,.07) 0 1px,transparent 1px 4px),linear-gradient(180deg,var(--ks1),var(--ks2));box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(201,162,74,.35),0 2px 5px rgba(70,40,12,.22)}
+.kslk-pham{--ks1:#fffaf0;--ks2:#f3e7cf;--ksl:#d9c79c;--ksg:#8a6a36}
+.kslk-luong{--ks1:#fbfbfa;--ks2:#e9ebec;--ksl:#aab1b8;--ksg:#5d6670}
+.kslk-thuong{--ks1:#fff8e3;--ks2:#f5e2a8;--ksl:#c9a24a;--ksg:#8a6514}
+.kslk-tuyet{--ks1:#f4fbf7;--ks2:#d6ece2;--ksl:#5f9c86;--ksg:#2f6b56}
+.kslk-h{display:flex;align-items:center;gap:7px;min-width:0}
+.kslk-fam{flex:0 0 auto;padding:1px 6px;border-radius:4px;border:1px solid #9a2c1c;color:#9a2c1c;background:#fff6ee;font-size:.72rem;font-weight:700;line-height:1.35;white-space:nowrap}
+.kslk-f-thu .kslk-fam{border-color:#2f4f7a;color:#2f4f7a;background:#f2f6fb}.kslk-f-thoi .kslk-fam{border-color:#3c6b32;color:#3c6b32;background:#f3f8ef}
+.kslk-f-hm .kslk-fam{border-color:#8a6514;color:#8a6514;background:#fff8e3}.kslk-f-an .kslk-fam{border-color:#9a3a5c;color:#9a3a5c;background:#fbf1f4}
+.kslk-n{flex:1 1 auto;min-width:0;color:#7a2a1c;font-size:.98rem;line-height:1.2;overflow-wrap:anywhere}
+.kslk-g{flex:0 0 auto;font-size:.74rem;font-weight:700;color:var(--ksg);border-bottom:1.5px solid var(--ksl);line-height:1.3;white-space:nowrap}
+.kslk-t{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 2px}
+.kslk-tag,.kslk-at{font-size:.72rem;line-height:1.35;padding:0 6px;border-radius:9px;border:1px solid var(--ksl);background:rgba(255,255,255,.55);white-space:nowrap}
+.kslk-tag.kslk-keep{border-style:double;border-width:3px;padding:0 5px;line-height:1.1}
+.kslk-at.g{color:#3c6b32;border-color:#3c6b3288}
+.kslk-b{margin-top:3px}.kslk-b .kb,.kslk-b .krows{margin:0}
+.kslk-f{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kslk.kslk-off{filter:saturate(.55);opacity:.78}
+`;document.head.appendChild(st)}catch(e){}})();
+try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§98.21",title:"kitSilkCard · mặt thẻ lụa của lá bài (Kho bài): bốn phẩm Phàm · Lương · Thượng · Tuyệt = ngà · bạc · vàng · ngọc, dấu họ, nhãn Một lần / Thường trực",where:"Kho bài, Rút bài đầu mùa, thẻ lá bài lúc nguy",
+ html:()=>kitSilkCards([["pham","cong","Công","Phàm","Lời gièm đúng lúc","Một lần","Trên tay","g"],["luong","thu","Thủ","Lương","Thái hậu đang thương","Thường trực","Mang theo",""],["thuong","thoi","Thời cơ","Thượng","Quen lối Kính sự phòng","Thường trực","Trong kho",""],["tuyet","hm","Hộ mệnh","Tuyệt","Miễn tử kim bài","Một lần","Trong kho",""]].map(([grade,fam,famN,gradeN,name,tag,at,atC],i)=>({grade,fam,famN,gradeN,name,tag,at,atC,off:i===2,rows:typeof kitRows==="function"?kitRows([["Giúp","Khi bị vu cáo: khả năng giữ mình cao hơn"],["Ai cho","Thái hậu"]]):""})))})}catch(e){}

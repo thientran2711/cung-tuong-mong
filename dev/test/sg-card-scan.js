@@ -64,9 +64,9 @@ if(process.argv.includes('--static-only')){const ST=staticPass();const L4=law4Pa
    for(const [tr,a,w] of RC){S.emp.traits=tr;const g=P(sgTxt(a));if(g!==w)unit.push(`range ${tr} «${a}» → «${g}», want «${w}»`);if(sgTxt(sgTxt(a))!==sgTxt(a))unit.push(`range scaled twice: «${a}»`)}
    S.emp.traits=['nongnay'];const kr=P(kitParse('Khá chắc · thành: Sủng +2 đến +4'));if(!/Sủng \+3 đến \+5/.test(kr))unit.push('kit card range half-scaled: '+kr);
    if(P(sgRange(2,4))!=='Sủng +3 đến +5')unit.push('sgRange(2,4) nồng nàn: '+P(sgRange(2,4)));if(sgTxt(sgRange(2,4))!==sgRange(2,4))unit.push('sgRange rescaled by sgTxt');
-   const v0=rivals[0];if(v0&&P(sgOf(v0,4))!=='Sủng +4')unit.push('sgOf(NPC) scaled: '+P(sgOf(v0,4)));if(P(sgOf(S,4))!=='Sủng +5')unit.push('sgOf(her) not scaled: '+P(sgOf(S,4)));
+   const v0=rivals[0];/* SUNG-MARK (law 1): someone else's rise = the pace ap runs on her (sgReal(v,p)), never the trait */if(v0&&P(sgOf(v0,4))!==`Sủng +${typeof sgReal==='function'?sgReal(4,v0):4}`)unit.push('sgOf(NPC) not her real rise: '+P(sgOf(v0,4)));if(P(sgOf(S,4))!=='Sủng +5')unit.push('sgOf(her) not scaled: '+P(sgOf(S,4)));
    if(sgTxt(sgFix(2))!==sgFix(2)||P(sgFix(2))!=='Sủng +2')unit.push('sgFix (applied as is) rescaled: '+P(sgTxt(sgFix(2))));
-   if(P(sgRule('x {sg:deck.cam.w.sung} y'))!==`x Sủng +${sg(BAL.deck.cam.w.sung)} y`)unit.push('sgRule deck token: '+P(sgRule('x {sg:deck.cam.w.sung} y')));
+   if(P(sgRule('x {sg:deck.cam.w.sung} y'))!==`x Sủng +${typeof sgReal==='function'?sgReal(BAL.deck.cam.w.sung):sg(BAL.deck.cam.w.sung)} y`)/* SUNG-MARK: sg + the stat pace */unit.push('sgRule deck token: '+P(sgRule('x {sg:deck.cam.w.sung} y')));
    if(P(sgRule('{sgRaw:tho.sung5} (thay {n:tho.sung})'))!==`Sủng +${BAL.tho.sung5} (thay +${BAL.tho.sung})`)unit.push('sgRule raw token: '+P(sgRule('{sgRaw:tho.sung5} (thay {n:tho.sung})')));
    /* folded from review/kit-opt-sg (kit keeper, dev/test/kit-opt-sg.js): optLine + dilLine on synthetic options × traits — her literal x Sủng
       scaled ONCE (no 2nd rewrite: 4 → 5, never 7), fmt(w)/fmt(fx) Sủng scaled once, someone else's («nàng Sủng -5», «Hoàn Bích Sủng -15») raw,

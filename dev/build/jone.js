@@ -20,16 +20,20 @@ const TI=["nhẹ","vừa","nặng"];
 /* ---------- the table: mode, harm (equal chance) or favour (best odds), tiers by member id or name ---------- */
 /* t: [[tier, RegExp on the member NAME | "<id>" , …], …] — read after the row's own tiers (jdoor J2 / jamove dl) */
 const M={
- talk:{mode:"one",pref:"mend"},                       /* MAIN 168 Q3: ONE auto topic; «Tạ lỗi» first while she bears a grudge (j9 offers it only then) */
- gh:{mode:"tier",t:[["nhẹ",/^(Ghé chơi|Mượn son phấn)/],["vừa",/^(Giúp đỡ nàng|Giúp chăm thú nuôi)/,"a:petcare"],["nặng",/^Tặng quà/,"a:gift"]]},
+ talk:{mode:"one",pref:"mend"},hc:{mode:"one",pref:"mend"},/* TALK-MERGE: the Hoàng hậu talk row (same topics, «Hầu chuyện») */                       /* MAIN 168 Q3: ONE auto topic; «Tạ lỗi» first while she bears a grudge (j9 offers it only then) */
+ /* TALK-MERGE (OD 30/11 ~01:37Z/~01:41Z, MAIN 210): the talk side of a consort = ONE flat set NHẸ talk · VỪA «Giúp đỡ nàng» · NẶNG «Tặng quà»;
+    the «Giao hảo» door (its own nhẹ/vừa/nặng beside the talk) is cut: Ghé chơi → talk, Mượn son phấn → the «Cầu xin» set (jtalkset), gift → «tq» */
+ gh:{mode:"one",t:[["vừa",/^(Giúp đỡ nàng|Giúp chăm thú nuôi)/,"a:petcare"]]},
+ tq:{mode:"one",t:[["nặng",/^Tặng quà/,"a:gift"]]},
  kg:{mode:"one"},                                     /* SPLIT from gh: «Kết giao» (alliance = another result) */
- play:{mode:"tier",t:[["nhẹ",/^Cùng chơi/],["vừa",/^Thách đấu/]]},
+ /* the Emperor talk set: NHẸ «Hầu chuyện» (Tâng bốc · Nói thật lòng) · VỪA «Hiến nghệ» (Phô tài: her best art) · NẶNG «tk» (hầu cờ · đàn · dạo vườn · triều chính) */
  hau:{mode:"one",pref:"like"},
  pho:{mode:"one",pref:"art"},
+ tk:{mode:"one"},
  dl:{mode:"tier"},                                    /* jamove tiers: nhẹ cành hoa · vừa quà trong rương */
  so:{mode:"one"},so2:{mode:"tier",t:[["nhẹ",/^Hầu chuyện, xem lén/],["vừa",/^Xem sổ nguyệt sự/]]},
  dola:{mode:"tier",t:[["nhẹ",/^Nghe ngóng chung/],["vừa",/^Sai đi dò la/]]},
- P5:{mode:"tier",harm:1,t:[["nhẹ",/^(Dò la|Nghe lén câu chuyện)$/,"a:spy"],["vừa","a:bribe"],["nặng","a:bribel"]]},
+ P5:{mode:"tier",harm:1,t:[["nhẹ",/^(Dò la|Nghe lén câu chuyện|Thử lòng)$/,"a:spy"],["vừa","a:bribe"],["nặng","a:bribel"]]},
  P6:{mode:"tier",harm:1},P7:{mode:"tier",harm:1},P8:{mode:"tier",harm:1},P9:{mode:"tier",harm:1},P10:{mode:"tier",harm:1},P14:{mode:"tier",harm:1},
  /* KEEP-CHOICE (MAIN 168 per owner ~01:12Z correction): she picks WHAT / WHOM herself (charge + listener, what to do with the proof) → the old card stays */
  P11:{mode:"keep"},P12:{mode:"keep"},
@@ -60,7 +64,8 @@ ONE.M=M;
 ONE.mode=k=>(M[k]&&M[k].mode)||"one";
 /* ---------- SPLIT: rows cut so their members stand alone (idempotent; jamove amRows may run later and re-add, so this runs before every use) ---------- */
 function fix(){
- const gh=DOOR.byK("gh");if(gh){gh.re=/^(Tặng quà|Giúp đỡ nàng|Giúp chăm thú nuôi của nàng|Mượn son phấn|Ghé chơi)/;if(gh.acts&&gh.acts.a)gh.acts.a=gh.acts.a.filter(k=>k!=="ally")}
+ const gh=DOOR.byK("gh");if(gh){gh.n="Giúp đỡ nàng";gh.rep="Giúp đỡ nàng";gh.h="Giúp đỡ nàng.";gh.solo=1;gh.re=/^(Giúp đỡ nàng|Giúp chăm thú nuôi của nàng)/;if(gh.acts&&gh.acts.a)gh.acts.a=gh.acts.a.filter(k=>k==="petcare")}
+ if(!DOOR.byK("tq"))DOOR.add({k:"tq",n:"Tặng quà",kinds:["rival","hh","chest","card"],rep:"Tặng quà",h:"Tặng quà cho nàng.",re:/^Tặng quà/,acts:{a:["gift"]},solo:1});
  if(!DOOR.byK("kg"))DOOR.add({k:"kg",n:"Kết giao",kinds:["rival","hh","chest","card"],rep:"Kết giao",h:"Kết giao với nàng.",re:/^Kết giao/,acts:{a:["ally"]},one1:1});
  const so=DOOR.byK("so");if(so)so.re=/^Xem sổ thị tẩm/;
  if(!DOOR.byK("so2"))DOOR.add({k:"so2",n:"Xem sổ nguyệt sự",kinds:["ksp"],rep:"Xem sổ nguyệt sự",h:"Xem sổ nguyệt sự: xem lén, hay lót tay.",re:/^(Xem sổ nguyệt sự|Hầu chuyện, xem lén sổ nguyệt sự)/});
@@ -135,6 +140,22 @@ ONE.runM=runM;
 function goOne(pp,r,tier){const {p,L}=members(pp,r);if(!p)return false;const T=tier?L.filter(m=>tierOf(r,m)===tier):L;const m=pick(r,T,seedOf(r,who(p),tier));if(!m)return false;runM(r,m,T,tier);return true}
 ONE.go=goOne;
 const wordOf=o=>o>=100?"":(typeof dfWord==="function"?dfWord(o):"");
+/* TALK-MERGE r2 (RV-214 r1 item 1, law 3; MAIN 212 ruling «no cost may be hidden on the ONE face»): the face of a ONE door lists EVERY real cost of
+   the ways it may run — the picked way's own (its option fields, as before) + each other open way's cost it does not share, named «<way>: <cost>»
+   («Giúp đỡ nàng · vừa»: Bạc 20 when «Giúp đỡ nàng» runs; «Tặng quà · nặng»: one piece from her chest). Costs are read from the ways themselves
+   (their c, their «chọn món trong rương» line) — no number typed (law 4); written as kit Tốn pieces («<stat> -n»), the kit act-card Tốn row shows them. */
+const ITEM_RE=/chọn (một )?món[^·]*trong rương|chọn món trong rương/i,ITEM_COST="Món trong rương -1";
+function costP(m){const c=(m.a?m.a.c:m.c)||{};const P=[];try{for(const k in c)if((c[k]||0)<0&&typeof NAMES==="object"&&NAMES[k])P.push(txt(fmt({[k]:c[k]})))}catch(e){}
+ if(m.id==="a:gift"||ITEM_RE.test(txt(m.x)+" "+txt(m.a&&m.a.x)))P.push(ITEM_COST);return P}
+function costX(m,F){const own=costP(m),out=[];const mine=new Set(m.a?Object.keys((m.a.c)||{}).filter(k=>(m.a.c[k]||0)<0).map(k=>txt(fmt({[k]:m.a.c[k]}))):[]);
+ for(const q of own)if(!mine.has(q)&&!(!m.a&&q!==ITEM_COST)&&!out.includes(q))out.push(q);/* the picked way's own piece the option fields do not carry (the chest piece) */
+ for(const o of F){if(!o||txt(o.n)===txt(m.n))continue;for(const q of costP(o))if(!own.includes(q)){const t=`${txt(o.n)}: ${q}`;if(!out.includes(t))out.push(t)}}return out}
+ONE.costX=costX;
+/* the face line: the extra Tốn pieces join the kit line as its own «tốn:» part (the same kit read — j25 optLine → kitParse — every path keeps its rows) */
+(function(){if(typeof optLine!=="function")return;const o0=optLine;optLine=function(a){const X=a&&a.tonx;if(!Array.isArray(X)||!X.length||typeof kitParse!=="function")return o0.apply(this,arguments);
+ /* the line's OWN last kit read is redone with the pieces added (inner reads by helpers stay untouched) */
+ const k0=kitParse,add=" · tốn: "+X.join(", ");let last=null,lastR;kitParse=function(s){const r=k0.apply(this,arguments);last=String(s==null?"":s);lastR=r;return r};
+ let r;try{r=o0.apply(this,arguments)}finally{kitParse=k0}return last!=null&&r===lastR?k0(last+add):r};window.optLine=optLine})();
 /* E-GAIN3-LIVE law 3: a row that IS one member carries «Gợi ý» (jdoor doorHint, the J2 / talk door rows' own rule): base first (the E-GAIN3b-FIX rule) —
    the row's own line read by the kit; doorHint only when that says nothing gained. RV-183 (law 4 / 3, family): the kit read of the optLine HTML took a
    COST for a gain («Truyền thái y» Tốn Bạc 40 → «Thành: Bạc +»; Hối lộ Kính sự phòng, Dưỡng nhan, Sang Thái y viện xin thuốc «Sức +», Cầu xin ngự y «Sủng +»):
@@ -150,7 +171,12 @@ function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>t
   const m=pick(r,T,seedOf(r,wh,t));
   const free=T.filter(x=>!x.off);const harm=(M[r.k]||{}).harm;
   let x="",n=`${r.n} · ${t}`;if(m){const ln=String(m.x||"");/* the member's own kit line (optLine HTML: odds · tốn · được · hỏng), unchanged */
-   if(harm&&free.length>1)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
+   /* K-TIER-RANGE (kit keeper r2; OD L2896–L2897 «the face before the tap shows the tier's Tốn/Được/Mất range»; MAIN 211 03:17Z (1)): a tier that runs ONE of
+      several kept ways shows the RANGE over its open ways (kit reader kitLineRange: Tốn per stat lowest–highest, Được / Mất / Kèm union, odds floor word +
+      «khả năng từ X đến Y»), its ways named in the note; one open way = that way's own line and name, as before */
+   const RL=typeof kitLineRange==="function"&&free.length>1?free.map(y=>String(y.x||"")).filter(Boolean):[];
+   if(RL.length>1)x=kitLineRange(RL,{note:`${harm?"ra một trong":"một trong"}: ${free.map(y=>txt(y.n)).join(", ")}`});
+   else if(harm&&free.length>1)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
   const why0=(T[0]&&T[0].why)||"chưa làm được";
   /* KK79 (RV-196 FAIL-1 on K-HINT-KNOW, laws 3 + 4 + 11): a tier with NO free member read «Tốn: không · Được: Bạc +» — its line was only the lock
      words «chưa làm được: Thiếu bạc (cần 20)», and the kit hint read «(cần 20)» as a gain. A locked tier shows its first member's OWN kit line (its
@@ -179,13 +205,23 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
    out.push({n:r.n,door:r.k,o:100,fix:1,x:"",open:()=>doorOpen(p,r.k)})}
   for(const d of out){if(!d||!d.door)continue;const r=DOOR.byK(d.door);if(!r)continue;const {L}=memo(["m",p.kind,p.ref&&p.ref.id,p.name,r.k].join("|"),()=>members(pp0(r.k),r));if(!L.length)continue;
    const md=ONE.mode(r.k);if(md==="keep")continue;const tiers=TI.filter(t=>L.some(m=>tierOf(r,m)===t));
-   if(md==="tier"&&tiers.length>=2){const R=tierRows(r,L,who(p));d.x=R.map(x=>`${x.t} ${x.m&&!x.off?wordOf(oddsM(x.m))||txt(x.m.n):tierOffTxt(x,0)}`).join(" · ");d.one="tier";
+   if(md==="tier"&&tiers.length>=2){const R=tierRows(r,L,who(p));
+    /* K-TIER-RANGE / WORD-CLEAR-2 door face (law 3; btn-count-3011 §v2 ②.c: the door's «Được» held the tier odds «nhẹ Rất vững · vừa …», not the gain): the
+       door's face = the RANGE over its open tiers (kitLineRange; sure — the door itself does not roll, its tiers do): Tốn lowest–highest, Được / Mất union,
+       odds «khả năng từ X đến Y» in its own place (the note, read back by the plaque); a closed tier is named in the note */
+    const OK=R.filter(x=>!x.off&&x.x),shut=R.filter(x=>x.off).map(x=>x.t);const RL=(OK.length?OK:R.slice(0,1)).map(x=>x.x);
+    if(typeof kitLineRange==="function"){d.kline=kitLineRange(RL,{sure:1,note:shut.length?`${shut.join(", ")} chưa làm được`:""});d.x=d.kline}
+    else d.x=R.map(x=>`${x.t} ${x.m&&!x.off?wordOf(oddsM(x.m))||txt(x.m.n):tierOffTxt(x,0)}`).join(" · ");d.one="tier";
     if(R.every(x=>x.off)){d.lock=true;d.t=R[0].off.why}continue}
-   const m=pick(r,L,seedOf(r,who(p)));d.one="one";
+   const m1=pick(r,L,seedOf(r,who(p)));d.one="one";
+   /* TALK-MERGE r2 (RV-214 r1 item 2, law 3): a door with no way open NOW shows the way it WOULD run (its own line, locked with the why) — never the
+      union of every member's gains (the NHẸ talk read «thiện cảm + · quý ++ · tin +++» from ways that are never the pick) */
+   const m=m1||pick(r,L.map(x=>Object.assign({},x,{off:false})),seedOf(r,who(p)));
    if(!m){d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được";continue}
-   d.lock=false;delete d.t;const nm=txt(m.n);
+   if(m1){d.lock=false;delete d.t}else{d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được"}const nm=txt(m.n);
    if(m.a){/* the option fields the kit line reads (optLine: odds · tốn · được · hỏng) = the picked member's own */for(const f of ["o","oi","inner","c","w","l","lx","act","pk","k","tgt"]/* ACT-MOVE-6 law 3: k / tgt too — an act member (placeHarms k:spy …) keeps its AOUT result line */)if(m.a[f]!=null)d[f]=m.a[f];{const lx=String(m.a.x||"");d.x=/(^|·\s*)(thành|hỏng|kèm|được|bại)\s*:/i.test(lx.replace(/<[^>]+>/g,""))?`${lx} · (${nm})`/* ACT-MOVE-6 law 3: a labelled member line stays label-first (never «tên: thành: …» nested); the topic goes to Ghi chú */:[nm,lx].filter(Boolean).join(": ")}}
    else{d.o=oddsM(m);const ln=txt(m.x).replace(/^(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững) · /,"");d.x=`${nm} · ${ln}`}
+   {const F=L.filter(x=>!x.off);const X=costX(m,F.length?F:L);if(X.length)d.tonx=X}/* TALK-MERGE r2 (RV-214 r1 item 1, law 3, MAIN 212): no hidden cost on the ONE face */
    d.open=()=>{if(!goOne(doorPP(p,curPeople().indexOf(p),r.k),r))doorOpen(p,r.k)}}}
  catch(e){console.error("jone fold",e)}finally{ONE.raw=raw0}return out}})();
 /* a door card opened from the focus view (her tap on «Hãm hại», a KEEP door …) was queued but never painted (seen on LIVE fa722503 too: Q 1, #modal hidden,
@@ -196,6 +232,8 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
   const paint=()=>{try{if(Q[0]!==m||m.dfSeen||!M.hidden)return;const F=typeof DF==="object"&&DF?DF.F:null;if(F&&F.open){try{F.close()}catch(e){}return}
    const dq=typeof DQ==="object"&&DQ?DQ:null;if(dq)dq.user=(dq.user||0)+1;try{showModal()}finally{if(dq)dq.user--}}catch(e){console.error("jone paint",e)}};
   [0,300,900,1500].forEach(t=>setTimeout(paint,t))}}catch(e){}return r};window.doorOpen=doorOpen})();
+/* K-TIER-RANGE: an option that carries its whole kit line (`kline`, the ONE-door tier face above) is read as that line by every face (optLine) */
+if(typeof optLine==="function"){const ol0=optLine;optLine=function(a){if(a&&typeof a.kline==="string"&&a.kline)return a.kline;return ol0.apply(this,arguments)};window.optLine=optLine}
 /* ---------- (2) the TIER card (PEND «door»: saveable) — ≤ 3 rows nhẹ · vừa · nặng ---------- */
 (function(){const P0=PEND.door;PEND.door=pp=>{try{fix()}catch(e){}const r=DOOR.byK(pp&&pp.k);if(!ONE.on||!r||pp.r!=null||ONE.mode(r.k)!=="tier")return P0(pp);
  const {p,L}=members(pp,r);if(!p||!L.length)return P0(pp);const R=tierRows(r,L,who(p));if(R.length<2)return P0(pp);
