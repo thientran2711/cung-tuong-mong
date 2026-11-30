@@ -67,3 +67,40 @@ Fold 755x1000 + iPad 1180x820: lifted «Khiêu khích» plaque on Quý phi's car
 Scratch (not in git): worktree /home/user/wt/kr2, shots /home/user/wt/kr2-shots, scripts /home/user/wt/kr2s (reg.sh, shots.js, dbg.js).
 
 KIT READY: review/kit-tier-rows-r2 78f44451 (on LIVE e4d1082a) FOR B-RV-2 / MAIN 214.
+
+## r3 — B-KIT-ROWS-3 (kit keeper; session_01N1tNP4m5ukwGqaRkJ82HfM; depth 3; START_CTX ≈ 3 % of the 1M window (get_session reads 0; own estimate); rolled at ~40 %)
+
+PRIORITY #1 CHECK: OD L2429 (staff speaker face + name) + OD 26/11 ~22:07Z (no figure on event stage) + law 3 (OD 30/11 ~01:24Z) | main fc86f259: jopic kitOptFinal, jkhand §101 face, jkstage kstgFigs, jksize kitWhoPerson, jk2b kitHint | review/*: kit-tier-rows-r2 78f44451 (base), maid-accuse-r1 38c0576f (scratch merge only, to see RCVJ / maidAccMe), e-n2-night 79376548 (nfch act:1 shapes) | claims: FOREMAN_B_STATUS 09:45Z (this seat).
+KIT CHECK: reuses kitOptFinal rows (kaRows .kb kr-*), kitHand face + plate (§101), kitStage faces row (.faces / pframe / kitNameRank), kitWhoPerson, kitHint reading table, kitHandLongTo (kept unused for faces). No new part, no new art.
+
+Branch **review/kit-tier-rows-r3 98cc09ee** = r2 78f44451 + LIVE fc86f259 (merged, built files rebuilt) + r3. NOT KIT READY (one regression open, below).
+
+### What changed
+1. K-FACE-ROLL (jopic kitOptFinal, KIT §6.2 ROWS overwritten in place): a ROLLED card's Bại + Kèm and a SURE card's Kèm stand on the face (were folded behind «!»). E2-N2-NIGHT-2 nfch (act:1) now: odds · Tốn · Thành · Bại · Kèm.
+2. K-FACE-HAND (jkhand, KIT §101 CARD FACE overwritten): the Bàn bài face shows Tốn · Được/Thành · Mất/Bại · Kèm; height from the simulated lines of every face row + measured grow; side room from the real rotation swing; iPad hand with face rows takes the .46 cap; a hand too tight for full faces → `.khton` (LIVE Tốn-only face); while a card is LIFTED the row shows the Tốn-only face (`__khTonLift`), dropping it gives the full faces back.
+3. K-FACE-RCV (jk2b kitHint reading rules, KIT §28.6 new bullet): named other person keeps name + words (kitHintNamed / kitNamedW / kitNamedSign), her regard «ta quý người ấy −», escaped harm («ta không bị phạt») = gain, «chứng cứ» without number/verb ≠ Chứng cứ +, Sức/Bạc under hỏng/kèm = real loss, named death ≠ «mất mạng». Host data: jpoison pgin hints get «nhưng» (grammar).
+4. K-STAFF-SPK (jksize kitWhoPerson: `__kp` + every household) + K-SPK-FACE (jkstage, KIT §102 new bullet): on an event stage the speaker's face + rank/name tag stand first in the story box (faces row part).
+5. Kit page §53c sample (jkitpage kitPgFaceR3); KIT_REQUESTS r3 entry; CHANGE line; test `dev/test/kit-face-r3.js` (C1 rolled fold · C2 face row not seen · C2T Tốn-only hand cards · C3 x gain/loss missing · C4 speaker without face+name); `dev/test/opt-loss-ton.js` reads the canon Mất row (#72) as the face loss.
+
+### Before / after — `SCAN_ONLY=1 node dev/test/kit-face-r3.js <index.html>` (every PEND family + KK44 builders, rank 3)
+| device | build | frames | cards | C1 | C2 | C2T | C3 | C4 | hand / list |
+|---|---|---|---|---|---|---|---|---|---|
+| Fold 755x1000 | LIVE fc86f259 | 60 | 185 | 17 | 167 | – | 4 | 2 | 38 / 22 |
+| Fold 755x1000 | r3 98cc09ee | 61 | 188 | 0 | 0 | 0 | 0 | 0 | 39 / 22 |
+| iPad 1180x820 | LIVE fc86f259 | 60 | 187 | 17 | 167 | – | 4 | 2 | 38 / 22 |
+| iPad 1180x820 | r3 98cc09ee | 60 | 188 | 0 | 0 | 0 | 0 | 0 | 38 / 22 |
+
+### Regression (same r3 tests on LIVE fc86f259 index vs r3)
+kit-hand LIVE PASS → r3 PASS (after the swing fix) · kit-stage FAIL 2 = LIVE (iPad plaque tap) · kit-plaque-face LIVE FAIL → PASS · kit-tier-rows LIVE FAIL → PASS · kit-pick PASS = · door-loss LIVE FAIL → PASS · kit-hint-kem FAIL 4 = LIVE (ndo/xtri, pre-existing) · kit-ton-row PASS = · door-row-hint LIVE BAD 12 → 3 · opt-loss-ton (canon test) r3 PASS both / LIVE iPad FAIL 8 · kk78 PASS · kit-e-rows PASS = · kit-hand-dupmat PASS = · kit-page FAIL = LIVE.
+**OPEN REGRESSION (blocks KIT READY):** badge-hand iPad «every enlarged card shows every row whole» r3 4 bad of 17 (LIVE 0; c1b #1/#2, stress N3 #1/#2: the wide enlarged card's last Mất line clipped by ~12 px; same content as LIVE, the room above the row is ~13 px less — the lifted row stands higher). kit-hand-clip r3 FAIL 2 (fold + iPadAir «Nhận bạc, làm tai mắt», host text very long) vs LIVE FAIL 1 (fold only, same card). Tried: TonLift on lift (helped Fold), iPad cap back to .36 while lifted (no change), hint cut 2/3/all (no change). Next suspect: kitHandLay under `__khTonLift` → card height / --khlift / slot y differ from LIVE (compare `getComputedStyle(g).getPropertyValue('--khh'|'--khlift')` LIVE vs r3 on c1b iPad), or kitHandBigFit not re-run after the re-lay.
+Not done: hint names only 2 pieces per kind + lv 0 only the first failure (LIVE kept; naming all clips the plate — OPEN for MAIN, KIT.md §28.6 note); quickcheck A/B (not run); kit-face-r3 stills looked at (maidAccMe Fold speaker face+name, pgin iPad, thBribe Fold, n7 Fold, tsmend Fold) in /home/user/wt/kr3s (outside git).
+Host notes: jmaidacc «Gạt đi» x uses chanceW «khả năng thấp» (law 7: use word(p)); RCVJ rougeBeg not opened by the scan (needs lxMiss).
+
+## HANDOVER r4 (next kit seat; Foreman B opens it)
+1. Fix the OPEN REGRESSION above on review/kit-tier-rows-r3 (merge LIVE 1a63f5e8 first), re-run kit-face-r3 + badge-hand + kit-hand-clip + kit-hand (Fold + iPad), quickcheck A/B → KIT READY → B-RV-2/3.
+2. KEEPER OK requests waiting (FOREMAN_B_STATUS 11:45Z/11:55Z): (a) FOREMAN D jkdvch kitDlgDock.fit review/ev-speech-r2 56afed28 (RV-D-EVSPEECH waits); (b) EV-SPEECH-3 jkdvch two-pane + story clamp review/ev-speech-r3 17c3d776 — the clamp «… Đọc trọn lời» is asked as an exception to «no truncation» (OD:L177 family): a law-level rule, ask MAIN before OK.
+3. E2-N1-RIVAL-3 KIT REQUESTS (~10:51Z, RV-E2-13): kitPick KK56 set split + flat-plaque face = whole door table.
+4. KIT_REQUESTS «Kho bài» card face (thẻ lụa Phàm/Lương/Thượng/Tuyệt, family mark, Một lần/Thường trực tag): not found on main KIT_REQUESTS — ask Foreman B which branch holds it.
+5. Tell E2 hosts (e-n2-night): nfch needs nothing more (act:1 + o.x line → face Thành · Bại · Kèm). Tell the N7 maid successor: PEND cards with `who:pServ(s)` and x-only options get Được / Mất / Kèm + speaker face + name from the kit; fix jmaidacc chanceW → word(p).
+Scratch (not in git): worktree /home/user/wt/kr3, scratch merge /home/user/wt/kr3m (r3 + maid-accuse, local only), scripts /home/user/wt/kr3s (reg.sh, probe*.js).
+
