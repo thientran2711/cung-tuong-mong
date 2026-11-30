@@ -36,9 +36,9 @@ let BACK=null;(function(){const b0=chBack;chBack=function(a,t,c,n){BACK={a,t,c,x
 let DEP=0;
 function wrapRes(K){const A=ACT[K];if(!A)return;const f0=A.f;
  A.f=function(a,t){if(DEP)return f0.apply(this,arguments);let c=null,o=null,x=null,J="",k=K;try{k=K==="trinhhh"?"trinhhh":typeof chTo==="function"?chTo(a,t):"accuse";c=chReady(a,t);o=(k==="trinhhh"&&ACT.trinhhh?ACT.trinhhh:A).o(a,t);x=c?chTierBy(a,t,c):null;J=k==="trinhhh"?"Hoàng hậu":judgeName(t)}catch(e){}
-  DEP++;const pl=LAST,pb=BACK,pf=FAILED;LAST=null;BACK=null;FAILED=null;let r;try{r=f0.apply(this,arguments)}catch(e){LAST=pl;BACK=pb;FAILED=pf;throw e}finally{DEP--}
+  DEP++;const q0=k==="trinhhh"&&typeof queenP==="function"?queenP():null;let h0=null;try{if(q0&&q0!==a)h0=aff(q0,a)}catch(e){}const pl=LAST,pb=BACK,pf=FAILED;LAST=null;BACK=null;FAILED=null;let r;try{r=f0.apply(this,arguments)}catch(e){LAST=pl;BACK=pb;FAILED=pf;throw e}finally{DEP--}
   try{if(typeof r!=="string"||!r||!c)return r;const fell=!!(BACK&&BACK.a===a&&BACK.t===t);
-   if(fell||(FAILED&&FAILED.a===a)){note(a,t,`Tố hụt — ${chFailWhy(a,t,(fell&&BACK.c)||c,o,(fell&&BACK.x)||x,J,k,fell)}`)}
+   if(fell||(FAILED&&FAILED.a===a)){let dh=0;try{if(h0!=null)dh=Math.round(aff(q0,a)-h0)}catch(e){}note(a,t,`Tố hụt — ${chFailWhy(a,t,(fell&&BACK.c)||c,o,(fell&&BACK.x)||x,J,k,fell,dh)}`)}
    else if(LAST&&LAST.t===t&&LAST.c===c){note(a,t,resTxt(t,c,LAST,`Tội ${chName(c).toLowerCase()} (${punTierN(LAST.x)})`))}}catch(e){console.error("acct accuse",e)}
   return r}}
 wrapRes("accuse");wrapRes("trinhhh");
@@ -47,7 +47,7 @@ wrapRes("accuse");wrapRes("trinhhh");
  try{if(typeof r==="string"&&r&&LAST&&LAST.t===p)note(q,p,resTxt(p,LAST.c,LAST,`Mức ${punTierN(LAST.x)}`))}catch(e){}return r}})();
 /* her own card as the Hoàng hậu (jrcv «Trình chứng cứ» from an NPC): «Bác chứng cứ» says what the accuser loses and why (law 1, the same words) */
 (function(){if(typeof RCVJ!=="object"||!RCVJ.trinhhh)return;const o0=RCVJ.trinhhh.opts;RCVJ.trinhhh.opts=function(a,t,q){const O=o0.apply(this,arguments);try{if(q!==S)return O/* an NPC queen: the Tố giác result line (above) says it, with the odds */;for(const o of O){if(o.id!=="no")continue;const g0=o.go;
- o.go=function(){const pf=FAILED;FAILED=null;let r=g0.apply(this,arguments);try{if(typeof r==="string"&&FAILED&&FAILED.a===a)note(a,S,`Tố hụt — ${chFailWhy(a,t,null,null,null,q===S?"ngươi":"Hoàng hậu","trinhhh",false)}`)}catch(e){}FAILED=pf;return r}}}catch(e){}return O}})();
+ o.go=function(){const pf=FAILED;FAILED=null;let h0=null;try{h0=aff(q,a)}catch(e){}let r=g0.apply(this,arguments);let dh=0;try{if(h0!=null)dh=Math.round(aff(q,a)-h0)}catch(e){}try{if(typeof r==="string"&&FAILED&&FAILED.a===a)note(a,S,`Tố hụt — ${chFailWhy(a,t,null,null,null,q===S?"ngươi":"Hoàng hậu","trinhhh",false,dh)}`)}catch(e){}FAILED=pf;return r}}}catch(e){}return O}})();
 /* (3) her act lines: the weight the pieces carry and the next step */
 function upTxt(p,c){const mo=chMore(S,p,c);return mo?`; thêm ${mo.k} chứng cứ thì thành mức ${punTierN(mo.x)}`:""}
 function lineOf(a){return [a.odds,a.cost&&a.cost.length?"tốn: "+a.cost.join(", "):"",a.gain&&a.gain.length?"thành: "+a.gain.join(" · "):"",a.odds&&a.fail&&a.fail.length?"hỏng: "+a.fail.join(" · "):"",a.risk&&a.risk.length?"kèm: "+a.risk.join(" · "):""].filter(Boolean).join(" · ")}

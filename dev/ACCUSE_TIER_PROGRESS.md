@@ -27,3 +27,6 @@ Note (not mine): the log line may get «— Đức 18 → 21 (tiếng hiền th�
 
 ## r3 (RV FAIL f94edef7 r2-1, law 3)
 The Mất + Vì sao / «Tội X (mức) …» words are no longer appended to the act's own line: they are their OWN log line («Tố hụt — Mất: … Vì sao: …»), written after the act line (microtask), only in her cases. The act line keeps its true annotator suffix («— Danh 26 → 18 (bị chê trách)») and the result card parses only the act's words (no «Danh −8 · mất»). Test asserts added (real click, Fold + iPad): no «a → b» rise on Đức / Danh in the act line, no «· mất» on the card.
+
+## r4 (RV FAIL 3dd59ff0 r3-1, law 3/4)
+«Tố hụt» Hoàng hậu item = the MEASURED change of her regard (aff before/after the act, jacct wrapRes + RCVJ «Bác» wrapper → chFailWhy dh); 0 → no item (never a typed −5). Test: regard at the floor (−19 → −19) → no Hoàng hậu item; the moving case is the queen-road cell (−5 measured).

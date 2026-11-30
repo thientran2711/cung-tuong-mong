@@ -313,8 +313,8 @@ function chLiteWhy(t,x){const L=[];if(!t||!x)return L;const me=t===S,out=me?!!S.
 function chSeatLoss(t,x){if(!t||!(t.queen||(t===S?S.rank>=7:rkOf(t)>=7)))return"";if(x==="nang"){if(t===S?S.out:t.out)return"";return typeof punPreg==="function"&&punPreg(t)?"":"mất ghế Hoàng hậu"}
  if(x!=="vua"||chLiteWhy(t,x).length)return"";return"mất ghế Hoàng hậu"}
 /* rule (4) law 3: a failed accusation says what the accuser loses and why it failed (the odds word she saw, the judge who did not believe it) */
-function chFailWhy(a,t,c,o,x,J,k,fell){const me=a===S;/* k = the road (chTo): «trinhhh» = the Hoàng hậu heard it (jaudit / jrcv «Bác chứng cứ»: her regard, no phản tọa); fell = phản tọa really fell */
- const loss=k==="trinhhh"?[chFailTxt(),`Hoàng hậu quý ${me?"ngươi":a.name} ${balSg(BAL.eff.jaudit.f_3)}`,"chứng cứ đã trình bị hủy"]:[chFailTxt(),`${t===S?"ngươi":NM(t)} thù ${balSg(BAL.eff.j8.f_6)}`,"chứng cứ của tội ấy bị hủy"];const back=c&&fell?chBackTxt(a,t,c,x):"";
+function chFailWhy(a,t,c,o,x,J,k,fell,dh){const me=a===S;/* dh = the MEASURED change of the Hoàng hậu's regard on that road (rv r3-1: never a typed −5; 0 → no item) *//* k = the road (chTo): «trinhhh» = the Hoàng hậu heard it (jaudit / jrcv «Bác chứng cứ»: her regard, no phản tọa); fell = phản tọa really fell */
+ const loss=k==="trinhhh"?[chFailTxt()].concat(dh?[`Hoàng hậu quý ${me?"ngươi":a.name} ${balSg(dh)}`]:[]).concat(["chứng cứ đã trình bị hủy"]):[chFailTxt(),`${t===S?"ngươi":NM(t)} thù ${balSg(BAL.eff.j8.f_6)}`,"chứng cứ của tội ấy bị hủy"];const back=c&&fell?chBackTxt(a,t,c,x):"";
  return `Mất: ${loss.join(", ")}${back?`; ${back}`:""}. Vì sao: ${J||judgeName(t)} không tin lời tố${o!=null?` (khả năng ${word(oddsCl(o)).toLowerCase()})`:""}.`}
 function chWinTxt(k,a,t,W){const u=chUse(k,a,t);return u?`${W||NM(t)} ${chPunTxt(t,u.c,a)}`:null}
 (function(){if(typeof AOUT!=="object")return;for(const k of ["accuse","tocao"]){const d=Object.getOwnPropertyDescriptor(AOUT,k);const base=()=>d?(d.get?d.get.call(AOUT):d.value):null;

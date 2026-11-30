@@ -69,6 +69,11 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
   /* rv r1 F2: with a Hoàng hậu sitting, Tố giác goes to her (Trình Hoàng hậu); a miss there says Mất + Vì sao too (no phản tọa on that road) */
   reset();{const Qn=rivals[0];Qn.queen=true;Qn.rank=6;Qn.alive=true;Qn.out=false;const A=L.find(x=>x!==Qn)||L[1];S.rank=3;A.rank=3;give(S,A,"hd",chNeed(A,"hd"));const road=chTo(S,A);const s0=snap(S);ACCT.last="";lose(()=>ACT.accuse.f(S,A));const r=T(ACCT.last);
    ok(road==="trinhhh"&&/Mất: Đức -\d+, Danh -\d+, Hoàng hậu quý ngươi -\d+/.test(r)&&/Vì sao: Hoàng hậu không tin lời tố \(khả năng /.test(r)&&!/phản tọa/.test(r)&&fell(s0,snap(S))==="none",`queen-road miss: «${r.slice(0,230)}»`);Qn.queen=false}
+  /* rv r3-1: her Hoàng hậu regard already at the floor → it does not move → «Tố hụt» names no Hoàng hậu item (never a typed −5) */
+  reset();{const Qn=rivals[0];Qn.queen=true;Qn.rank=6;Qn.alive=true;Qn.out=false;const A=L.find(x=>x!==Qn)||L[1];S.rank=3;A.rank=3;give(S,A,"hd",chNeed(A,"hd"));
+   const R=BAL.linkRange.rl;affAdd(Qn,S,-999);const h0=aff(Qn,S);ACCT.last="";lose(()=>ACT.accuse.f(S,A));const h1=aff(Qn,S);const r=T(ACCT.last);
+   ok(h1===h0&&/^Tố hụt — Mất: Đức -\d+, Danh -\d+, chứng cứ đã trình bị hủy\./.test(r),`regard at floor (${h0} → ${h1}): «${r.slice(0,160)}»`);
+   Qn.queen=false}
   Math.random=r0;return out},MUT);
  let fails=0;for(const [c,m] of R){console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++}
  if(DIR){await p.evaluate(()=>{Q.length=0;closeModal();const L=liveRivals(true).filter(x=>!x.queen&&!x.out);const v=L[0];v.wrongs=[];v.evc={};v.ev=0;S.evc={};S.out=0;S.rank=3;v.rank=3;
