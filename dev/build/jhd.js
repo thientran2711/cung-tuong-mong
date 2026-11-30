@@ -31,8 +31,8 @@ Object.assign(BAL,{hd:{
  boxW:1.5,boxH:1.5,    /* … still capped: width ≤ boxW × size × face width, height ≤ boxH × size × face width (forehead cap for tall designs). */
            /* r3 (owner 17/11 ~23:00Z): a hoa điền is sized to FIT a box, width ≤ size × face width AND height ≤ boxH × that width (scaled by the LIMITING side), so wide (mẫu đơn), round and tall (kim phượng) designs read the same visual size */
  size:.135,            /* sticker width / face width (owner's pick 0.085, Foreman C huadian-size) */
- up:.28,           /* the spot: above the brows' inner-end midpoint, × eye distance, perpendicular to the eye line. mg-play2: .38 → .28 = the
-                          classic between-the-brows place, the sticker's lower edge just clears the brows (contact sheet LOOKED on all 40 pictures) */
+ up:.38,           /* the spot: above the brows' inner-end midpoint, × eye distance, perpendicular to the eye line. OWNER pick OD L1768 (18/11 ~00:53Z
+                          «Vị trí là vị trí số 2») = .38; the unapproved mg-play2 change to .28 is undone (law 16, OD-AUDIT-3 via MAIN 211, mg-tap-a) */
  tolD:.24,             /* q falls to 0 at this distance (× eye distance). mg-play2: q is the distance ONLY (tilt step removed, owner OD 20/11 ~07:45Z) */
  shownTol:.5,          /* fallback (a picture with no spot row and no face points): the spot is SHOWN and the tolerance × this (much stricter, owner ~07:55Z) */
  skTol:.5,             /* her makeup skill (toilSkill .sk 0..1) widens both tolerances by up to +50 % */

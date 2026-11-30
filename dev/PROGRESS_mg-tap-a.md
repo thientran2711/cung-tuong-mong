@@ -24,4 +24,4 @@ Lit target: these boards keep their own «?» hint glow; the first-move hand poi
 - dev/test/hoa-dien.js: TimeoutError waiting for '#kg82 [data-hdk]' — SAME on the base without this branch's change (pre-existing).
 
 ## Handover
-Done: group A + group B. Remaining: RV-214 review; MAIN may add huong / more kinds to KG82_STEP (one line each).
+Done: group A + group B + BAL.hd.up .28 → .38 restored (owner OD L1768 «vị trí số 2»; law-16 break found by OD-AUDIT-3, MAIN 211 order; runtime jhd:137 reads it, no baked anchors). Remaining: RV-214 review; MAIN may add huong / more kinds to KG82_STEP (one line each).
