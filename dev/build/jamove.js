@@ -128,7 +128,7 @@ window.amCardBtns=amCardBtns;
  if(!AMV.card||!o||o.close)return P0.apply(this,arguments);let v=null;
  try{AMV.lastW=null;const b2=amCard2(o);if(b2){const j0=window.__j70off;AMV.inCard=1;window.__j70off=1;try{return amStamp(P0.apply(this,[b2]),AMV.lastW)}finally{AMV.inCard=0;window.__j70off=j0}}}catch(e){console.error("amove card2",e)}
  try{if(o.tabKey==="rival"&&!o.status){v=rivals.find(x=>x&&x.name===o.name)||null;if(v){o=Object.assign({},o,{groups:[["",amCardBtns(v)]],note:sameHouse(S,v)?o.note:""})}}
-  else if(o.rank==="Hoàng thượng"&&Array.isArray(o.groups)&&o.groups.some(g=>g&&g[0]==="Việc hôm nay")){v="emp";o=Object.assign({},o,{groups:[["",amCardBtns("emp")]].concat(o.groups.filter(g=>g&&(g[0]==="Lịch ngài hôm nay"||g[0]==="Điều ngài thích")))/* E-N17-EMPDAY: his day (info) stays on the info card */})}
+  else if(o.rank==="Hoàng thượng"&&Array.isArray(o.groups)&&o.groups.some(g=>g&&g[0]==="Việc hôm nay")){v="emp";o=Object.assign({},o,{groups:[["",amCardBtns("emp")]].concat(o.groups.filter(g=>g&&g[0]==="Điều ngài thích"))})}
   else if(/^Thái hậu/.test(o.rank||"")&&Array.isArray(o.groups)&&o.groups.some(g=>g&&g[0]==="Việc hôm nay")){v="th";o=Object.assign({},o,{groups:[["",amCardBtns("th")]]})}}catch(e){console.error("amove card",e)}
  if(!v)return P0.apply(this,[o]);AMV.inCard=1;try{return P0.apply(this,[o])}finally{AMV.inCard=0}}})();
 /* ---- (6) BATCH 2 (OD 27/11 ~00:32Z (4) whole family): Cung nhân / Hoàng tự / lãnh cung cards = info only + «Tìm gặp» / «Ghé cung»;

@@ -187,15 +187,21 @@ function thCard(){const known=typeof window.kitCourtKnown!=="function"||window.k
  const L=[typeof tuoi==="function"&&S.thAge?tuoi(S.thAge):"",known?`Thái hậu → ta: thiện cảm: <b>${S.th|0}</b>`:"Thái hậu → ta: thiện cảm: <b>chưa rõ</b>"].filter(Boolean);
  const acts=deckFor(/Thái hậu|Đức Thọ/);
  return pcard({f:pTH(),col:"#c9a0e0",name:"Thái hậu",rank:"Thái hậu · Đức Thọ cung",lines:L,groups:[["Việc hôm nay",acts.length?acts:[`<p class="kr3note">Hôm nay Hành sự không có việc nào về Thái hậu. Thỉnh an Thái hậu: sang Đức Thọ cung (Dư đồ) buổi sáng.</p>`]]],empty:""})}
-/* E-N17-EMPDAY: «Lịch ngài hôm nay» — one kit note line per buổi (empDayRows, j95): where he is and how she knows it; info only, no button (OD 27/11 ~00:32Z) */
-function empDayLines(){const BY={now:"bây giờ",le:"theo lệ",mat:"tai mắt báo"};let R=[];try{R=typeof empDayRows==="function"?empDayRows():[]}catch(e){}
- if(!R.length)return[`<p class="kr3note">Chưa rõ lịch của ngài hôm nay.</p>`];
- return R.map(r=>`<p class="kr3note"><b>${r.name}</b>: ${r.by?`${r.pl?r.pl+(r.what?" — ":""):""}${r.what||""} <i>(${BY[r.by]})</i>`:"chưa rõ ngài ở đâu"}</p>`)}
 function empCard(){const E=S.emp;const acts=deckFor(/Hoàng thượng|ngự giá|ngự thư phòng|Dưỡng Tâm|thị tẩm/i);
  const likes=Object.keys(LIKES).map(k=>[LIKEN[k],E.known[k]?E.likes[k]:"chưa rõ",E.known[k]?"t":"n"]).concat(typeof disRow==="function"&&disRow("emp")?[disRow("emp")]:[]);
  return pcard({f:pEmp(),col:"#f0d070",name:empNm(),rank:"Hoàng thượng",rows:[["Niên hiệu",empEra(),"t"]],lines:[tuoi(E.age),`Tâm trạng: <b>${MOODS[E.mood][0]}</b>`,`Ngài sủng ngươi <b>${S.sung}</b> · Ân tình <b>${S.an||0}</b>`],
   note:E.traits.map(t=>`<b>${ETRAITS[t][0]}</b>: ${ETRAITS[t][1]}`).join("<br>"),
-  groups:[["Việc hôm nay",acts.length?acts:[`<p class="kr3note">Hôm nay Hành sự không có việc nào về Hoàng thượng (việc đổi theo buổi và theo quẻ). Gặp ngài: Dư đồ → nơi ngài ngự buổi này; tối: chờ lật thẻ.</p>`]],["Lịch ngài hôm nay",empDayLines()],["Điều ngài thích",likes.concat([`<p class="kr3note">Nói thật lòng với ngài, hoặc hỏi Kính sự phòng, để biết ngài thích gì.</p>`])]],empty:""})}
+  groups:[["Việc hôm nay",acts.length?acts:[`<p class="kr3note">Hôm nay Hành sự không có việc nào về Hoàng thượng (việc đổi theo buổi và theo quẻ). Gặp ngài: Dư đồ → nơi ngài ngự buổi này; tối: chờ lật thẻ.</p>`]],["Điều ngài thích",likes.concat([`<p class="kr3note">Nói thật lòng với ngài, hoặc hỏi Kính sự phòng, để biết ngài thích gì.</p>`])]],empty:""})}
+/* E-N17-EMPDAY: «Lịch ngài hôm nay» — his day in the person panel's «Thói quen» tab (KIT §6.4b .khab block, kitRows): one row per buổi from now
+   (empDayRows, j95): where he is and how she knows it; info only, no button (OD 27/11 ~00:32Z). */
+function empDayHTML(){const BY={now:"bây giờ",le:"theo lệ",mat:"tai mắt báo"};let R=[];try{R=typeof empDayRows==="function"?empDayRows():[]}catch(e){}if(!R.length)return"";
+ return `<div class="kpsec khab khabemp"><h4 class="kpst">Lịch ngài hôm nay</h4>`+kitRows(R.map(r=>[r.name.replace(/^Buổi\s+/,"").replace(/^./,c=>c.toUpperCase()),
+   [r.by?[r.pl,r.what].filter(Boolean).join(" — "):"chưa rõ ngài ở đâu",`<span class="ef n">${r.by?BY[r.by]:"chưa có tin"}</span>`],"t"]))+
+   `<div class="kpnote">Lịch ngài hôm nay: nơi ngài ngự bây giờ ai cũng biết; buổi sau chỉ tai mắt mới dò ra, và ngài vẫn có thể đổi ý.</div></div>`}
+window.empDayHTML=empDayHTML;
+(function(){if(typeof kitPcFix!=="function")return;const k0=kitPcFix;kitPcFix=function(pc){const r=k0.apply(this,arguments);try{if(!pc||pc.querySelector(".khabemp")||!S||!S.emp)return r;
+  const nm=((pc.querySelector(".pcname")||{}).textContent||"").trim();if(nm!==String(empNm()).replace(/<[^>]*>/g,"").trim())return r;const h=empDayHTML();if(!h)return r;
+  const f=kitFactsCol(pc);if(!f)return r;const tb=f.classList.contains("pcr")?f.querySelector(":scope > .pctabs, :scope > .pcb"):null;if(tb)tb.insertAdjacentHTML("beforebegin",h);else f.insertAdjacentHTML("beforeend",h)}catch(e){}return r}})();
 window.courtTabHTML=function(){const L=[{p:{kind:"emp",name:"Hoàng thượng"},f:pEmp(),name:"Hoàng thượng",mk:empCard}];if(!S.thDead)L.push({p:{kind:"th",name:"Thái hậu"},f:pTH(),name:"Thái hậu",mk:thCard});
  return `<div class="pgwrap">`+pager("court",L.map(x=>({p:x.p,f:x.f,name:x.name})),i=>L[i].mk())+`</div>`};
 

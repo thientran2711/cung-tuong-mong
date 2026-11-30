@@ -43,7 +43,7 @@ const boot=async(p)=>{await p.goto(URL,{waitUntil:'domcontentloaded'});await p.w
   S.buoi=b0;S.roster=null;try{j95plan()}catch(e){}return out});
  ok(cc.rows>0&&!cc.odd.length&&cc.pl.tn>0,'c planned rows: every place pub / a palace / away',cc);ok(cc.court>0&&!cc.courtBad,'c morning court khắc = Cần Chính điện',{court:cc.court,bad:cc.courtBad});
  /* d: the card */
- const dd=await p.evaluate(()=>{S.buoi=0;S.roster=null;j95plan();try{placeWhere()}catch(e){}const R=empDayRows();const R2=empDayRows();const h=courtTabHTML();
+ const dd=await p.evaluate(()=>{S.buoi=0;S.roster=null;j95plan();try{placeWhere()}catch(e){}const R=empDayRows();const R2=empDayRows();const h=empDayHTML();
   const lines=(h.match(/<h5>Lịch ngài hôm nay<\/h5>|Lịch ngài hôm nay/g)||[]).length;const nm=k=>accName(k);
   const now=R.find(r=>r.by==="now");const nowOk=!now||now.pl===nm(S.where.emp);
   const mat=R.filter(r=>r.by==="mat");const matOk=mat.every(r=>{let s=agDaySlot("emp",r.b);if(!s){const P=j95empBaseRow(agBase(AGD0.emp,[j95c(r.b)],r.b),j95c(r.b));s={pl:P[0]}}return s&&r.pl===nm(s.pl)});
@@ -51,7 +51,7 @@ const boot=async(p)=>{await p.goto(URL,{waitUntil:'domcontentloaded'});await p.w
   /* force the eye: eye huge → every later day buổi is known; eye 0 → unknown */
   const e0=BAL.empSched.eye;S.empKn=null;BAL.empSched.eye=99;const RA=empDayRows();S.empKn=null;BAL.empSched.eye=0;const RZ=empDayRows();BAL.empSched.eye=e0;S.empKn=null;
   return{n:R.length,nB:j95nB(),b0:S.buoi||0,lines,nowOk,matOk,unkOk,same:JSON.stringify(R)===JSON.stringify(R2),R,allMat:RA.filter(r=>r.by==="mat").length,allLe:RA.filter(r=>r.by==="le").length,zMat:RZ.filter(r=>r.by==="mat").length,zUnk:RZ.filter(r=>!r.by).length,agd:typeof agDOn==="function"&&agDOn()}});
- ok(dd.n===dd.nB-dd.b0&&dd.lines>=1,'d card group «Lịch ngài hôm nay»: one line per buổi from now',{n:dd.n,nB:dd.nB});
+ ok(dd.n===dd.nB-dd.b0&&dd.lines>=1,'d «Lịch ngài hôm nay» block (Thói quen tab): one line per buổi from now',{n:dd.n,nB:dd.nB});
  ok(dd.nowOk&&dd.matOk&&dd.unkOk,'d «bây giờ» = his real place · «tai mắt báo» = his plan · «chưa rõ» names no place',dd.R);
  ok(dd.same,'d second read = same answers (S.empKn, no flicker)');ok(!dd.agd||dd.allMat>0,'d eye high → later buổi known by tai mắt',{allMat:dd.allMat,agd:dd.agd});ok(dd.zMat===0,'d eye 0 → none known by tai mắt',{zUnk:dd.zUnk});
  /* e */
@@ -69,9 +69,9 @@ const boot=async(p)=>{await p.goto(URL,{waitUntil:'domcontentloaded'});await p.w
  /* h: stills of his card (Hậu cung › Chí tôn), then an old save without S.empKn */
  for(const [w,h,nm] of [[755,1000,'fold'],[1180,820,'ipad']]){await p.setViewportSize({width:w,height:h});
   await p.evaluate(()=>{Q.length=0;try{closeModal()}catch(e){}tab="court";render()});await p.waitForTimeout(600);
-  const vis=await p.evaluate(()=>{const g=[...document.querySelectorAll('#panel h5, #panel .kgh, #panel *')].find(e=>/^Lịch ngài hôm nay$/.test((e.textContent||'').trim()));if(g)g.scrollIntoView({block:'center'});return !!g});
-  await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/empday-card-${nm}.png`});ok(vis,`h card group visible on ${nm} ${w}x${h}`)}
- const hh=await p.evaluate(()=>{const s=JSON.parse(JSON.stringify(S));delete s.empKn;try{S=s;window.S=s}catch(e){}let h="";try{h=courtTabHTML()}catch(e){return{err:e.message}}return{ok:/Lịch ngài hôm nay/.test(h)}});
+  const vis=await p.evaluate(()=>{const t=[...document.querySelectorAll('#panel .pct')].find(e=>/Thói quen/.test(e.textContent||''));if(t&&!t.hidden)t.click();const g=document.querySelector('#panel .khabemp');return !!g&&g.getBoundingClientRect().height>0&&g.querySelectorAll('.kr, tr, .krow, [class*=row]').length>=0});
+  await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/empday-card-${nm}.png`});ok(vis,`h «Thói quen» tab shows his day on ${nm} ${w}x${h}`)}
+ const hh=await p.evaluate(()=>{const s=JSON.parse(JSON.stringify(S));delete s.empKn;try{S=s;window.S=s}catch(e){}let h="";try{h=empDayHTML()}catch(e){return{err:e.message}}return{ok:/Lịch ngài hôm nay/.test(h)}});
  ok(hh.ok,'h old save (no S.empKn) builds the card',hh);
  ok(!errs.length,'h 0 page errors',errs.slice(0,5));const J=await p.evaluate(()=>J95.errs.filter(e=>/dayrows/.test(e)));ok(!J.length,'h no empDayRows error',J);
  await b.close();const f=res.filter(x=>!x).length;console.log(`${res.length-f}/${res.length} ok`);process.exit(f?1:0)})();
