@@ -8,7 +8,7 @@
            the same existing buttons itself (j21 seeBtn / scoutBtn «Sai tai mắt dò nơi ở» / visitBtn, jgift courtMeet). The kit only owns the LOOK: title «Tìm gặp» /
            «Ghé cung», one short small line (place · odds word · khắc, or the lock reason), the source button's data-* attributes + disabled state are kept.
    Every other pcard (Việc nhờ, Kỳ tuyển tú, Giao tình, dialogs) keeps LIVE §6.4 unchanged. Built INSIDE the card after kitPcFix/kitPcKeyFit (no observer). */
-const KPP={ws:46,wsMin:30,wsLeftMin:26 /* KK84 K-PP-FIT: smallest wear slot under the portrait */,fSteps:[1,.96,.92,.89,.86],cur:"info",tabs:[["info","Thông tin"],["hab","Thói quen"],["rel","Giao tình"]],on:["court","rv","men","staff","kid","kvo","kin","hon","qt"]};
+const KPP={ws:46,wsMin:30,wsLeftMin:26 /* KK84 K-PP-FIT: smallest wear slot under the portrait */,lPad:4,lMin:140,lStep:4,pMin:128,pStep:4 /* N12 K-PP-IPAD: the portrait column gives back its empty width (portrait box + lPad, never under lMin, lStep px a step), then the portrait steps (pStep) down to pMin = the kit's iPad portrait range §6.4, before a tab scrolls */,fSteps:[1,.96,.92,.89,.86],cur:"info",tabs:[["info","Thông tin"],["hab","Thói quen"],["rel","Giao tình"]],on:["court","rv","men","staff","kid","kvo","kin","hon","qt"]};
 /* who is this card about: pcard stamps the face key (pv/pEmp/pTH/pMaid f.w) as data-kppw; men / staff / kids fall back to the name */
 function kppWho(pc){try{if(pc.dataset.amw&&typeof window.amWhoOf==="function"){const W=window.amWhoOf(pc.dataset.amw);if(W)return W}/* ACT-MOVE stamps staff / kids / lãnh cung cards */
  const w=(pc.dataset.kppw||"").split(":"),k=w[0];
@@ -76,13 +76,42 @@ function kitPPFitTab(pc){try{const v=pc.querySelector(`:scope>.pcr>.kppv[data-v=
     (the empty room under the frame) when it fits there whole, then the steps run again. Nothing cut, nothing copied (the real node moves). */
  const L=pc.querySelector(":scope>.pcl"),info=pc.querySelector(':scope>.pcr>.kppv[data-v="info"]');const lw=L&&L.querySelector(":scope>.kwear.kpplw");
  if(lw&&info){lw.classList.remove("kpplw");delete lw.dataset.kppz;info.appendChild(lw);kitPPWear(pc)}
- if(kppSteps(v)||v.dataset.v!=="info"||!L)return;const kw=info.querySelector(":scope>.kwear");if(!kw)return;
+ kppColBack(pc);if(kppSteps(v)||!L)return;
+ /* N12 K-PP-IPAD (RV-213, iPad 1180x820: «Thông tin» / «Thói quen» of a consort still scrolled 17–65 px at the font floor; law 10 frame → layout, law 11 every tab of
+    every person card, Fold + iPad). Before a tab scrolls, in this order (each step re-runs the font steps; the first that fits wins):
+    (1) the portrait column gives its EMPTY width to the text: it kept the kit width (kitPcWide --kpcl) while the short card shrank the portrait (kitPcFitPortrait --kpcw);
+        it narrows to the portrait box + KPP.lPad (never under KPP.lMin, never cutting the name / rank line);
+    (2) «Thông tin» only: the wear row goes under the portrait when it fits there (KK84 K-PP-FIT, unchanged);
+    (3) the portrait steps down from its fitted width to KPP.pMin (the kit's iPad portrait range §6.4 «iPad 590-page ≈ 120–140 px»; never under it), the column follows it,
+        and (2) is tried again at each step with the room this frees under the frame.
+    Still too long at the end → that tab scrolls on its own (never cut). kppColBack puts both widths back first, so every tab / card starts from the kit sizes. */
+ if(kppColFit(pc,L,v))return;if(kppWearLeft(pc,L,v,info))return;kppFigFit(pc,L,v,info)}catch(e){}}
+/* the wear row under the portrait (KK84 K-PP-FIT): the biggest slot size KPP.ws … KPP.wsLeftMin whose rows fit the room under the frame; true = the tab fits */
+function kppWearLeft(pc,L,v,info){if(v.dataset.v!=="info"||!info)return false;const kw=info.querySelector(":scope>.kwear");if(!kw)return false;
  const lr=L.getBoundingClientRect(),used=[...L.children].filter(c=>c.offsetParent&&!c.matches(".kwear")).reduce((m,c)=>Math.max(m,c.getBoundingClientRect().bottom),lr.top);
  const room=lr.bottom-used-4,n=kw.querySelectorAll(":scope>.kitem").length,W=L.clientWidth-8,g=4;let z=0;
- /* the slot size under the portrait: the biggest of KPP.ws … KPP.wsMin whose rows fit the room (rows wrap, centred) */
  for(let t=KPP.ws;t>=KPP.wsLeftMin;t--){const per=Math.max(1,Math.floor((W+g)/(t+g))),rows=Math.ceil(n/per);if(rows*t+(rows-1)*g<=room){z=t;break}}
- if(n&&z){kw.classList.add("kpplw");kw.style.setProperty("--kppws",z+"px");kw.dataset.kppz=z;L.appendChild(kw)}kppSteps(v)}catch(e){}}
+ if(n&&z){kw.classList.add("kpplw");kw.style.setProperty("--kppws",z+"px");kw.dataset.kppz=z;L.appendChild(kw)}return kppSteps(v)}
 window.kitPPFitTab=kitPPFitTab;
+/* the column width the card was given (kitPcWide sets --kpcl on every render; a width we narrowed is put back first so each tab starts from the kit width) */
+function kppColBack(pc){try{const fw=pc.dataset.kppwn;if(fw){if(pc.style.getPropertyValue("--kpcw").trim()===fw+"px"&&pc.dataset.kppw0)pc.style.setProperty("--kpcw",pc.dataset.kppw0);delete pc.dataset.kppwn;delete pc.dataset.kppw0}
+ const n=pc.dataset.kppln;if(!n)return;const cur=pc.style.getPropertyValue("--kpcl").trim();if(cur===n+"px"){const o=pc.dataset.kppl0;if(o)pc.style.setProperty("--kpcl",o);else pc.style.removeProperty("--kpcl")}delete pc.dataset.kppln;delete pc.dataset.kppl0}catch(e){}}
+function kppColFit(pc,L,v){try{const fig=L.querySelector(":scope>.pcp");const fw=fig?fig.getBoundingClientRect().width:0;if(!fw)return false;
+ const o=pc.style.getPropertyValue("--kpcl").trim(),w0=L.getBoundingClientRect().width,lo=Math.max(KPP.lMin,Math.ceil(fw+KPP.lPad));if(w0-KPP.lStep<lo)return false;
+ const fits=()=>L.scrollWidth<=L.clientWidth+1&&[...L.querySelectorAll(":scope>.pcname,:scope>.pcrk,:scope>.kpnm")].every(e=>e.scrollWidth<=e.clientWidth+1);
+ let ok=false,last=0;for(let x=Math.floor(w0-KPP.lStep);x>=lo;x-=KPP.lStep){pc.style.setProperty("--kpcl",x+"px");if(!fits())break;last=x;if(kppSteps(v)){ok=true;break}}
+ if(!last){if(o)pc.style.setProperty("--kpcl",o);else pc.style.removeProperty("--kpcl");kppSteps(v);return false}
+ if(!ok){/* narrower than the name allows: back one step */const cur=parseFloat(pc.style.getPropertyValue("--kpcl"));if(cur!==last){pc.style.setProperty("--kpcl",last+"px");kppSteps(v)}}
+ pc.dataset.kppl0=o;pc.dataset.kppln=String(last);return ok}catch(e){return false}}
+function kppFigFit(pc,L,v,info){try{const w0=parseFloat(pc.style.getPropertyValue("--kpcw"))||0;if(!w0||w0-KPP.pStep<KPP.pMin)return false;
+ const o=pc.dataset.kppl0!=null?pc.dataset.kppl0:pc.style.getPropertyValue("--kpcl").trim();if(pc.dataset.kppl0==null)pc.dataset.kppl0=o;
+ const fits=()=>L.scrollWidth<=L.clientWidth+1&&[...L.querySelectorAll(":scope>.pcname,:scope>.pcrk,:scope>.kpnm")].every(e=>e.scrollWidth<=e.clientWidth+1);
+ const lw=()=>{const k=L.querySelector(":scope>.kwear.kpplw");if(k&&info){k.classList.remove("kpplw");delete k.dataset.kppz;info.appendChild(k);kitPPWear(pc)}};
+ pc.dataset.kppw0=w0+"px";let col=parseFloat(pc.style.getPropertyValue("--kpcl"))||L.getBoundingClientRect().width;
+ for(let w=Math.floor(w0-KPP.pStep);w>=KPP.pMin;w-=KPP.pStep){lw();pc.style.setProperty("--kpcw",w+"px");pc.dataset.kppwn=String(w);try{kitPcClearTassel(pc)}catch(e){}
+  const c=Math.max(KPP.lMin,Math.ceil(w+KPP.lPad));if(c<col){pc.style.setProperty("--kpcl",c+"px");if(fits())col=c;else pc.style.setProperty("--kpcl",col+"px")}pc.dataset.kppln=String(col);
+  if(kppSteps(v)||kppWearLeft(pc,L,v,info))return true}
+ return false}catch(e){return false}}
 function kppOn(pc){try{return pc.closest("#panel")&&typeof tab!=="undefined"&&KPP.on.includes(tab)}catch(e){return false}}
 function kitPP(pc,force){try{if(!pc||!pc.classList||!pc.classList.contains("kpwide")||!pc.matches("[data-k2]")||!(force===true||pc.dataset.kpp==="1"||kppOn(pc)))return;const L=pc.querySelector(":scope > .pcl"),R=pc.querySelector(":scope > .pcr");if(!L||!R)return;
  let V=pc.dataset.kpp==="1"?{info:R.querySelector(':scope>.kppv[data-v="info"]'),hab:R.querySelector(':scope>.kppv[data-v="hab"]'),rel:R.querySelector(':scope>.kppv[data-v="rel"]'),act:R.querySelector(':scope>.kppact')}:null;

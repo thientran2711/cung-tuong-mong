@@ -97,8 +97,11 @@ for r in rows:
         if "A" in P and a=="any":err(f"{i} a=any but text uses {{A}}")
         if a not in("any",None) and "A" not in P:wrn(f"{i} a={a} but text never shows {{A}}")
         if len(re.findall(r'[.!?…]',r.get("text","").rstrip('.!?…')))>1:wrn(f"{i} opener longer than one sentence")
-        for k in (r.get("needs") or {}):
-            if k!="month":err(f"{i} open needs: only month")
+        for k,v in (r.get("needs") or {}).items():
+            # season-truth (review/story-truth-fix): an opener that names the sky says it with need rain|snow, read like a role need (j68cV joins it only to a comp with that need)
+            if k=="need":
+                if v not in("rain","snow"):err(f"{i} open needs.need: rain or snow")
+            elif k!="month":err(f"{i} open needs: only month / need")
         OPK[f].add(a)
         for x in r:
             if x not in("id","type","fam","a","text","needs"):err(f"{i} unknown field {x}")

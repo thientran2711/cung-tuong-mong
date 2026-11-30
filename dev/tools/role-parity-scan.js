@@ -175,7 +175,10 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
        her and an NPC: «Trò chuyện với cung nữ» (cx2:maidTalk) is weighed by an NPC only below that lòng — up was P-ONLY by the drawn maid's lòng only */
     const cm=a.maid&&!a.maid.out&&a.maid.loyal!=null&&!L.includes(a.maid)?a.maid:null;if(cm){const b0=cm.loyal;UNDO.push(()=>{cm.loyal=b0});cm.loyal=Math.min(cm.loyal,BAL.ag.cx2.maidTalk.below-25)}const o=liveRivals(true).find(x=>x&&x!==a&&!x.out);
     const ST=[s=>{s.loyal=10},s=>{s.loyal=25},s=>{s.loyal=45},s=>{s.trouble=wk();s.loyal=60},s=>{if(o)s.af=Object.assign({},s.af||{},{[o.id]:40});s.loyal=80}];
-    L.forEach((s,i)=>{const b={loyal:s.loyal,trouble:s.trouble,af:s.af};UNDO.push(()=>Object.assign(s,b));ST[i%ST.length](s)})}],
+    L.forEach((s,i)=>{const b={loyal:s.loyal,trouble:s.trouble,af:s.af};UNDO.push(()=>Object.assign(s,b));ST[i%ST.length](s)});
+    /* RV-E2-3 (review/staff-cap-2, smaller table OD 30/11): a household of fewer than 4 servants never reached the «in trouble» state (index 3), so
+       «Che chở» (cx3:staffChe) fell out of every NPC column by probe only; the last servant also carries it (her side and NPCs alike; undone above) */
+    if(L.length&&!L.some(s=>s.trouble===wk()))L[L.length-1].trouble=wk()}],
   /* role-parity-drift-kyngo: proof on someone she ALSO resents — the «proof» world's 3 proofs plus the doer's own grudge (oán 60) and ill regard (−60) toward
      each target, one world, the same for her and an NPC. An NPC tells / judges only from a motive (jagacts3 par3 tell: evG > 0 and agSpite > 0; jagacts
      AGHHG judge: evG ≥ BAL.ag.ev.judge and rel < 0); the player decides herself. hh / up cx3:tell and hh hh:judge were held by the NPC side only because
