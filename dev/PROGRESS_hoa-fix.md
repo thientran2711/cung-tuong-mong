@@ -39,5 +39,9 @@ B. Gesture by nature (tracing / fling / stroke; tap path not meaningful) — nee
 C. OK on tap: Hoa đăng (den) tap-tap advances; tap / timing / hold games (dan, hat, co, ban, doden, theu, mua, td_*, chai, xa, duho, tat, ne, nghe, truyen, mac, thoico, thu_choi, tuoi, co7, banh) are not drag-bound.
 D. No game besides hoa (now) draws a per-step guide line in play; most give only end-of-round stars / pops → MAIN to decide whether the step-line + «đúng / chưa đúng» rule goes to the whole family (I can do group A next, same pattern).
 
+## r2 (MAIN 210 GO + side bug 9)
+- Side bug 9 «Cắm hoa: Thủy mặc»: kg82Kind mapped art key "hoa" through KG82_PLAIN (hoa → ve, the Họa painting board) before looking at the art name, so playArt({art:'hoa',artName:'Cắm hoa'}) opened the Vẽ board/title. Fix (j82 kg82Kind): art "hoa" whose name says «cắm» → kind hoa. Check: art hoa+«Cắm hoa» → hoa; art hoa (no name) / «Họa» → ve (unchanged). Real callers today (ARTS key hoa = Họa; works go through jwkg kwkG) were already right; the test caller and any future caller now are too.
+- iPad board size: the board height is the kit cap kg82Canvas = min(W×1.08, 480, 0.56 × screen height) shared by every mini-game; on iPad 1180x820 it is ≈459 px tall beside the kit figure column. A bigger board = a kit change for the whole family (KIT REQUEST to the kit keeper), not done here.
+
 ## Handover
 Done: steps 1–2 + 3 (list). Remaining: RV-214 review; MAIN decision on groups A/B/D.
