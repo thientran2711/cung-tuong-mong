@@ -20,7 +20,7 @@
      dialog box (§93.3 kitDlgBox, kit ✕ kitXAdd); closing it goes back to the same line;
    - tap / Enter / Space = finish the typing line, the next tap = the next line («▸» while more remain); nothing is cut or shrunk (a long line scrolls inside its box);
    - calm / reduced motion = whole line at once. Geometry knobs KIT_TALK (layout px like KIT_STAGE); speed = BAL.kdlg.msWord (§95, law 4). */
-const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,dim:.5/* opacity of the box of the one NOT speaking */,fade:200};
+const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200};
 function ktalkIp(){try{return kitView().pages===2?1:0}catch(e){return document.documentElement.classList.contains("kv2")?1:0}}
 function ktalkStill(){try{return typeof kitHandStill==="function"?kitHandStill():(typeof kscnCalm==="function"&&kscnCalm())}catch(e){return false}}
 function ktalkWho(ln){let n="";try{n=typeof ln.who==="function"?ln.who():ln.who}catch(e){}return String(n||"").trim()}
@@ -52,10 +52,11 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
   /* the whole scene log (owner: «xem thêm … thấy toàn bộ những cái câu»): a kit dialog box over the scene, kit ✕ */
   T.full=()=>{if(T.dead||T.fullOn||typeof kitDlgBox!=="function")return;const lg=document.createElement("div");lg.className="ktalk-log";
    lines.slice(0,T.i+1).forEach(ln=>{const b=document.createElement("div");b.className="ktalk-b ktk-"+ln.side;const n=ln.side==="n"?"":ktalkWho(ln);if(n){const w=document.createElement("div");w.className="ktalk-who";w.textContent=n;b.appendChild(w)}const tx=document.createElement("div");tx.className="ktalk-tx";tx.textContent=ln.text;b.appendChild(tx);lg.appendChild(b)});
-   const W=host.clientWidth||600,H=host.clientHeight||600,bw=Math.min(W-16,ip?620:W-16),pos={x:Math.round((W-bw)/2),y:Math.round(H*.06),w:bw,h:Math.round(H*.88)};
-   const box=kitDlgBox(host,"Những lời đã nói",[lg],pos,null,{kind:"notice",noSeal:true});box.classList.add("ktalk-full");T.fullOn=box;
+   const W=host.clientWidth||600,H=host.clientHeight||600,bw=Math.min(W-16,ip?620:W-16),pos={x:Math.round((W-bw)/2),y:Math.round(H*.06),w:bw};/* height = its lines, at most the room (the log scrolls inside) */
+   const box=kitDlgBox(host,"Những lời đã nói",[lg],pos,null,{kind:"notice",noSeal:true});box.classList.add("ktalk-full");T.fullOn=box;box.style.maxHeight=Math.round(H*.88)+"px";box.style.display="flex";box.style.flexDirection="column";lg.style.minHeight="0";lg.style.flex="1 1 auto";{const col=lg.parentElement;if(col){col.style.minHeight="0";col.style.overflowY="auto"}}box.style.left=Math.round(Math.max(8,(W-box.offsetWidth)/2))+"px";/* centred on its REAL width (the kit box may cap it) */
    const close=()=>{try{box.remove()}catch(e){}if(host.boxes)host.boxes=host.boxes.filter(x=>x!==box);T.fullOn=null};
-   try{typeof kitXAdd==="function"&&kitXAdd(box,close)}catch(e){}box.addEventListener("click",e=>e.stopPropagation());lg.scrollTop=lg.scrollHeight};
+   /* the kit ✕ (kitXHTML) with its own data-kitx: kitCloseSync clears every data-kitx="panel" ✕ of an event frame that has no closer, never this one */
+   try{const h=box.querySelector(":scope>.kph");if(h&&typeof kitXHTML==="function"){h.insertAdjacentHTML("beforeend",kitXHTML('data-kitx="talklog"'));const x=h.lastElementChild;x.addEventListener("click",e=>{e.stopPropagation();e.preventDefault();close()})}}catch(e){}box.addEventListener("click",e=>e.stopPropagation());lg.scrollTop=lg.scrollHeight};
   T.destroy=()=>{T.dead=true;try{T.cur&&T.cur.stop()}catch(e){}try{T.fullOn&&T.fullOn.remove()}catch(e){}el.remove();document.removeEventListener("keydown",T.key)};
   T.key=e=>{if(T.dead||!el.isConnected)return document.removeEventListener("keydown",T.key);if(!/^(Enter| )$/.test(e.key)||T.ended)return;const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select,button"))return;if(T.tap())e.preventDefault()};
   document.addEventListener("keydown",T.key);
@@ -71,7 +72,7 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
 .ktalk-sb[hidden]{display:none!important}
 .ktalk-sb.ktk-l{border-top-left-radius:4px}
 .ktalk-sb.ktk-r{border-bottom-right-radius:4px;background:#fdf1f1f4;border-color:#b0607088}
-.ktalk-sb.ktoff{opacity:${KIT_TALK.dim};filter:saturate(.7)}
+.ktalk-sb.ktoff{opacity:${KIT_TALK.dim};filter:saturate(.6) brightness(.94)}
 .ktalk-sb.ktnar .ktalk-tx{font-style:italic}
 .ktalk-who{display:block!important;font-size:.8rem;font-weight:700;color:#8a5a14;margin-bottom:1px;letter-spacing:.01em}
 .ktalk-who[hidden]{display:none!important}
