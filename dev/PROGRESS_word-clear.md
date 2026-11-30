@@ -143,3 +143,16 @@ fold wrapper (jone doorFold → jcover covWitName), every fold. serv-road ndo / 
 Re-run on the merged build: word-clear-wit 35/35 Fold + iPad · tmk-warn-witcard 20/20 Fold + iPad · word-clear-sgres 15/15 Fold + iPad · serv-road.test 42/42 ×2 ·
 cover ALL PASS 755 + 1180 · door-onetap PASS · door-loss 0 bad (631 ways) · split-merge ALL PASS · face scan: 15 faces, hidden after = none, 0 page errors.
 Root index.html / sw.js not rebuilt on this branch (dev/build only; the lander rebuilds, as for ab3c3192).
+
+### r2 (b-wide) MAIN 213 ruling 04:48Z: every result / door button that says only a vague verb → name the deed (law 11 scan)
+Scan: grep of every button label / option n in dev/build/j*.js equal to a bare vague verb (Ra tay, Ra tay ngay, Làm, Làm ngay, Tiến hành, Thực hiện, Hành động,
+Động thủ, Xuống tay, Xử lý, Giải quyết, Thi hành) + every mini-game result button id (kg82ok, sgdo, toildone):
+| where | label | what the tap does | before → after |
+|---|---|---|---|
+| jsgame.js:314 result (sgdo) | Ra tay | runs the deed the play was for | → «<act> <tên>» («Hạ độc …», «Tung tin đồn …», «Dò la …», «Mua chuộc <tên>», «Nghe lén câu chuyện») + the act line (Tốn / Thành / Bại) above it — DONE |
+| jsgame.js:171 in-game tap | Ra tay | game control: tap while the watcher looks away (scores the round, runs nothing) | keep (game control, as RV-215 noted) |
+| jroute.js:431 in-game tap (poison bowl) | Ra tay | game control: tap while no gaze touches the bowl | keep (game control) |
+| jroute.js:420 / 449, j82, jexam, jts, jtd, jslap, jtoil results | Đã hiểu | closes the result of a deed already done in the game | keep (not a deed button) |
+| jtamco.js:41 road card | Làm như thường | one of three priced ways (with its own Tốn / Thành rows) | keep (names the way; KIT §28.6i) |
+Route (MAIN «through the door/act card»): the deed was picked on its act / door card before the play (sgpick card shows its full line); the result page repeats
+that card's act line with the post-play odds, and the named button runs only that deed (no other road).
