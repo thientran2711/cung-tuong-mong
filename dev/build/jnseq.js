@@ -9,7 +9,7 @@
  function step(name,why){const f0=window[name];if(typeof f0!=="function")return;window[name]=function(){const me=name==="cold"||name==="pregFind"||arguments[0]===S||typeof arguments[0]==="string";
   if(!me||STEPD||!S)return f0.apply(this,arguments);const a=snap(),pu=!!S.pregUnk;STEPD++;let r;try{r=f0.apply(this,arguments)}finally{STEPD--}
   try{if(S.dead||a.pre||kmPre())return r;const b=snap();const w=plain(why(arguments));
-   if(name==="pregFind"){if(pu&&!S.pregUnk&&S.preg)kmStep("preg",KM_PREG)}
+   if(name==="pregFind"){if(pu&&!S.pregUnk&&S.preg&&S.pgFound!==wk()/* E2-PREG-TAPS (CA-E3, RV-E2-40 stack fix): the found card carries «Có tin vui» as its header (j75 S.pgFound) — no separate scene; kmDiff skips it too */)kmStep("preg",KM_PREG)}
    else if(!a.out&&b.out)kmStep("out",{title:"Vào lãnh cung",sub:w||plain(S.coldWhy)||"Gió lạnh lùa qua song cửa.",from:a.r,to:-2});
    else if(!b.out&&b.r>a.r)kmStep("up",{from:a.r,to:b.r});
    else if(!b.out&&b.r<a.r)kmStep("down",{title:`Bị giáng xuống ${NM(b.r)}`,sub:`${w?`Vì ${w}. `:""}Từ ${NM(a.r)} xuống ${NM(b.r)}.`,from:a.r,to:b.r})}catch(e){console.error("nseq",e)}
