@@ -1,6 +1,6 @@
 # SUNG-MARK — every Sủng mark shows the REAL change (review/sung-mark)
 
-Worker SUNG-MARK (session_018GAZk8rt2eA7D1JZeUkV56), coordinator MAIN 212, reviewer RV-217. Base: LIVE origin/main 14ff770d.
+Worker SUNG-MARK (session_018GAZk8rt2eA7D1JZeUkV56), coordinator MAIN 212, reviewer RV-217. Base: LIVE origin/main a2e40e74 (restacked from 14ff770d; first build review/sung-mark d3d125f5).
 
 PRIORITY #1 CHECK ('spSee'): OD 0 | ledger 0 | claims 0 | main 113 | review/* 0 · ('sủng'): OD 130 | ledger 5 | claims 1 | main 1061 | review/* 0 (no review branch on Sủng marks; the gap was named by EVENT-CULL-2 dev/reports/event-cull.md NOTES (a) on review/event-cull). Reused: jstatpace spG / spSee (the ONE pace, BAL.stp), j1 sg / sgStat / sgOf / sgRange / sgTxt (the SG-CARD printers, already read by kitParse, kitOptModel, actLineRaw), kit hint marks kitMk (read from the drawn number). No new kit part, no CSS, no player-visible wording of its own.
 (prio1.sh lives on the handover branch and needs a handover worktree; the same greps were run by hand on the handover files + origin/main + `git ls-remote origin refs/heads/review/*`.)
