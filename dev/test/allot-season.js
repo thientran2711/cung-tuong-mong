@@ -48,10 +48,10 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(n,c,x)=>{if(!
     /* 3. stale tea */
     const tea={k:"trahop",from:"noivu",d:S.turn-B.teaAge};S.inv=S.inv.filter(e=>fam(e.k)!=="tra");S.inv.push(tea);const Gt=goods(5);o.stale=tea.k==="tramoc"&&Gt.stale===1&&/trà để lâu đã mốc/.test(stipGoodsTxt(Gt));
     const fresh={k:"tragoi",from:"noivu",d:S.turn};S.inv.push(fresh);goods(6);o.freshKept=fresh.k==="tragoi";
-    /* 4. fit bonus: sewn in Hạ, worn in Hạ → +fit; in Đông → 0 (no penalty) */
-    S.month=5;const e=wdSew(S,"luahang");o.sea=e&&e.sea==="Hạ";const f1=ssFit(S);S.month=11;const f2=ssFit(S);S.month=5;o.fit=f1===B.cloth.fit&&f2===0;
-    const w0=(()=>{S.month=11;return wearBonus(S).sac})(),w1=(()=>{S.month=5;return wearBonus(S).sac})();o.fitWear=w1-w0===B.cloth.fit;
-    o.sewTxt=ssSewTxt("luahang");o.sewTxtOk=/áo mùa hạ/.test(o.sewTxt)&&/Sắc \+1/.test(o.sewTxt);
+    /* 4. review/event-cull (OD L2900, MAIN 213): NO season-dress bonus — a robe sewn in Hạ and worn in Hạ or Đông gives the same Sắc; the «May áo» line names only the robe */
+    S.month=5;const e=wdSew(S,"luahang");o.sea=!!e;o.fit=typeof ssFit!=="function"&&!(B.cloth&&"fit" in B.cloth);
+    const w0=(()=>{S.month=11;return wearBonus(S).sac})(),w1=(()=>{S.month=5;return wearBonus(S).sac})();o.fitWear=w1===w0;
+    o.sewTxt=ssSewTxt("luahang");o.sewTxtOk=/^thành: /.test(o.sewTxt)&&!/mùa|Sắc/.test(o.sewTxt);
     /* 5. Ban cho kẻ hầu: piece to her maid, thiện cảm up, nothing vanishes */
     S.inv.push({k:"tragoi",from:"noivu",d:S.turn});const ix=S.inv.length-1,pc=S.inv[ix];const l0=S.maid.loyal;S.maid.loyal=Math.min(S.maid.loyal,90);const l1=S.maid.loyal;
     const rt=ssBan(S,ix);o.ban=!S.inv.includes(pc)&&(S.maid.inv||[]).some(x=>x.k==="tragoi"&&x.from==="ban")&&S.maid.loyal-l1===B.ban.maid&&/Thiện cảm của cung nữ \+2/.test(rt);

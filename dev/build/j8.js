@@ -157,7 +157,7 @@ function tsMonthAll(){let ev="";try{ev+=tsMonth(S);for(const v of rivals)if(v&&v
 function fall(p,why,by,x){x=x||"vua";const a=punWho(by);if(p===S){if(S.out||S.dead)return;if(a)S.framedBy=key(a)}else{if(p.out||p.alive===false)return;if(a&&a!==p)p.coldBy=key(a)}
  const pt=PUNT;PUNT={x};try{if(x==="vua"){if(p===S)apply({sung:-BAL.pun.fallSung});else p.sung=cl(p.sung-BAL.pun.fallSung,0,100)}punTier(p,x,p===S?`Ngươi ${why}`:why,a)}finally{PUNT=pt}}
 /* a fabricated charge that sticks */
-function framed(p,why){if(ACTX.a&&ACTX.a!==p)p.framedBy=key(ACTX.a);const d=Math.round(BAL.eff.j8.framedDanh*(DG()?1.3:1));ap(p,{danh:-d,sung:-BAL.eff.j8.framedSung});punish(p,why,2);return d}
+function framed(p,why){if(ACTX.a&&ACTX.a!==p)p.framedBy=key(ACTX.a);const d=Math.round(BAL.eff.j8.framedDanh*(DG()?1.3:1));ap(p,{danh:-d,sung:-BAL.eff.j8.framedSung});punish(p,String(why||"").replace(/^bị (vu )?/,""),2)/* RV-220 (law 11, same group as jtruth «Mang tội»): the punishment names the charge («dùng bùa ngải»), not «bị vu …» = punished for being slandered */;return d}
 /* the target's people notice first: same detection for everyone */
 /* the ONE caught chance (AG-ALL r1 F2): the target's eyes minus the doer's faction help (BAL.caught); caught(), jagharm, jpoison, j63, j83 read it */
 function caughtOdds(a,t,ps){const C=BAL.caught;return oddsCl(oSee(t,ps)-C.fac*(facN(a)-1))}
@@ -325,7 +325,7 @@ function taintItem(p,ix,tk){const e=p.inv[ix],T=TAINT[tk];if(!e||!T||!T.on.inclu
  const e2=p.inv.find(x=>x===e);if(!e2)return"";if(T.c)ap(p,{bac:-T.c,duc:BAL.eff.j8.taintDuc});else ap(p,{duc:BAL.eff.j8.taintDuc});e2.t=tk;e2.by=key(p);p.schemes=(p.schemes||0)+1;return `${NMc(p)} lén ${T.n} vào ${iname(e2)}. `}
 /* receiving: people's tastes */
 function giftVal(it,r){const base=it.gv||Math.round(it.pr/12)+2;/* items without a tg list (jeitem home pieces) like no one (title-sys2 fix: the gift bag threw) */if(!Array.isArray(it.tg))it=Object.assign({},it,{tg:[]});const like=r==="emp"?(it.tg.includes("emp")||((it.k==="nghien"||it.k==="dancoc")&&(has("trongtai")||has("chamchinh")))):r==="th"?it.tg.includes("th"):r&&r.queen?it.tg.includes("hh"):it.tg.includes("rv");return like?base:Math.round(base/3)}
-function giftRel(it,r){return giftVal(it,r)+BAL.eff.j8.giftRelPlus}/* ONE gift regard number (law 4) */
+function giftRel(it,r){const g=giftVal(it,r)+BAL.eff.j8.giftRelPlus;/* TALK-MERGE r2 (MAIN 212, law 2): a gift between consorts = NẶNG of the talk set — at least BAL.ts.talk.rel.nang (her and every NPC, law 1); gifts to Hoàng thượng / Thái hậu unchanged */return r&&typeof r==="object"&&(r===S||(Array.isArray(rivals)&&rivals.includes(r)))&&BAL.ts&&BAL.ts.talk?Math.max(g,BAL.ts.talk.rel.nang):g}/* ONE gift regard number (law 4) */
 /* d-giftin-like (law 1 mirror of d19 jrcv): what the GIVER gains when the receiver KEEPS a gift = {r: relAdd liking, hh: the giver's hh}.
    ONE reader for giveTo (her / an NPC giving) and every NPC→her gift card (PEND.giftin / pgin): the card carries it as pp.kg and pays it only on
    her keeping answer (Nhận · Thái y finds nothing); «Trả lại quà» pays only go_2, a found taint only the evidence. Old saved cards have no kg
@@ -357,7 +357,7 @@ function plantItem(a,t,ix){plantItem.out=null;const e=a.inv[ix];if(!e||e.h)retur
  invAdd(t,{k:e.k,t:e.t,by:key(a),h:1,iu:e.iu});/* the same piece (item ledger jil) */plantItem.out="ok";return `${NMc(a)} lén cài ${iname(e)}${e.t?" ("+TAINT[e.t].n+")":""} vào rương ${NM(t)}. `}
 /* a taint working on its holder */
 function taintHit(p,e,used){const t=e.t;if(!t)return"";let r="";
- if(t==="xa"&&p.preg&&!p.fake&&(used||roll(BAL.odb.j8.taintXa))){p.preg=0;p.hidden=false;ap(p,{suc:BAL.eff.j8.taintXaSuc});r=`<span class="r">${NMc(p)} động thai, sảy mất đứa bé.</span> `}
+ if(t==="xa"&&p.preg&&!p.fake&&(used||roll(BAL.odb.j8.taintXa))){p.preg=0;p.hidden=false;ap(p,{suc:BAL.eff.j8.taintXaSuc});r=`${pregLostPre(p)}<span class="r">${NMc(p)} động thai, sảy mất đứa bé.</span> `}
  {const E=BAL.eff.j8.taintHit;if(t==="chi")ap(p,Object.assign({},E.chi));if(t==="meo")ap(p,{suc:p.asthma?E.meoAsthma:E.meo});if(t==="bua")ap(p,{suc:E.bua})}return r}
 function itemMonth(p){let r="";for(const e of p.inv.slice())if(e.t)r+=taintHit(p,e,false);
  if(p.inv.some(e=>e.k==="ngocboi"&&!e.t&&!e.h)&&p.sung<BAL.ngocboiSung)p.sung=BAL.ngocboiSung;
@@ -390,9 +390,12 @@ function bestow(p,why){if(!p||p.dead||(p!==S&&!p.alive))return;let L=BEST[why]||
 /* ================= NIGHTS ================= */
 function nightScene(){S.tonight="me";pushFront(mkP("prep"),"Chuẩn bị thị tẩm")}
 function pushFront(d,title){if(!d)return;Q.unshift({t:title||"Việc khó xử",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,cls:d.cls,...(d.rpic?{rpic:d.rpic}:{})})}
-function night(p=S){if(p.preg)return;if(roll(conceiveCh(p))){p.preg=1;p.pregWk=wk();if(p===S){S.hidden=true;log(`<span class="g">Thái y bắt mạch: ngươi đã có thai.</span> Ngươi được giấu thai đến hết tháng thứ 3, hoặc báo tin để được sủng ái.`)}else{p.hidden=p.tamco>=40;if(!p.hidden)ap(p,{sung:6,th:5})}}}
+function night(p=S){if(p.preg)return;if(roll(conceiveCh(p))){p.preg=1;p.pregWk=wk();p.hidden=true/* PREG-SEQ: conception is silent for her and every NPC; she learns it from the thái y (j75 pregHush / pregFind), an NPC's news comes when she announces (jtwoway announce → pregNews) or it shows */}}
 function giuBlocked(p){return rkOf(p)<=1&&(p.th<0||(has("hieuthao")&&p.th<netTh("th","quen")))&&roll(30)}
-PEND.ksp=()=>({who:pEmp(),t:`<p>${(()=>{let n="";try{n=typeof ldNightName==="function"?ldNightName():""}catch(e){}return n?`Đêm ${n}, Hoàng thượng lật thẻ bài của ngươi.`:"Tối nay Hoàng thượng lật thẻ bài của ngươi."})()}</p>`,/* review/night-tray: the ledger's played night by name */o:[{n:"Tắm gội chờ giá",fx:{},x:`thành: được thị tẩm, gần Hoàng thượng ${(()=>{let n="";try{n=typeof ldNightName==="function"?ldNightName():""}catch(e){}return n?`đêm ${n}`:"đêm nay"})()}`,go:nightScene},
+/* review/event-cull (law 3): ONE Được line for every «Tắm gội chờ giá» summons (j8 ksp, jnf nfsum, jctn ctnsum): what the night really gives (the ledger night by name, review/night-tray) */
+function kspGoX(){const nm=(()=>{let n="";try{n=typeof ldNightName==="function"?ldNightName():""}catch(e){}return n?`đêm ${n}`:"đêm nay"})();return `thành: ${nm} thị tẩm bên Hoàng thượng, Sủng lên theo cách ngươi hầu ở bước sau${S&&S.preg?"":" · kèm: có thể có thai"}`}
+window.kspGoX=kspGoX;
+PEND.ksp=()=>({who:pEmp(),t:`<p>${(()=>{let n="";try{n=typeof ldNightName==="function"?ldNightName():""}catch(e){}return n?`Đêm ${n}, Hoàng thượng lật thẻ bài của ngươi.`:"Tối nay Hoàng thượng lật thẻ bài của ngươi."})()}</p>`,/* review/night-tray: the ledger's played night by name */o:[{n:"Tắm gội chờ giá",fx:{},x:kspGoX(),go:nightScene},
  {n:`Tiến cử ${S.maid.name} hầu thay`,fx:{},x:`${roomFor("consort")?`nàng được phong ${RANKS[0].n}: ${chanceW(BAL.rk.maidRise)}, rồi ${S.maid.loyal>=BAL.loy.close?"vẫn là người của ngươi":"trở mặt với ngươi"}`:"không còn ghế để phong: nàng hầu một đêm rồi ra cung"} · kèm: mất ${S.maid.name}, cung nữ mới thiện cảm 45`,go:()=>{log(sendMaid(S))}},
  kspDecl()]});
 /* EV-DECLINE (owner OD 29/11 ~20:24Z): ONE «Cáo bệnh» road for every summons to her night (ksp lật thẻ bài, nfsum ngự giá đổi ý, ctnsum đứng đầu hội thi):
@@ -430,6 +433,17 @@ function nx(b,note,p){const m=BAL.night.mood[S.emp.mood];const v=b+m;const VO=BA
 function nightFx(s){const BN=BAL.night;S.tablet=0;S.nights++;S.nightLog.push(wk());const NG=nightGain(s),g=NG.sung;apply({sung:g});S.an=cl(S.an+NG.an,0,100);ghenAll(BN.ghen,"ngươi được thị tẩm");
  if(giuBlocked(S))pushFront(mkP("giu"),"Giữ hay không giữ");else night(S);
  if(empGive(S,BN.bestow+s*BN.bestowS,"night"))bestow(S,"night");log(`Thị tẩm. ${sgStat(g)} · Ân tình +${NG.an}.`)}
+/* season-truth (law 6 real world, review/story-truth-fix, MAIN 213 30/11): the warm night's last sound follows the sky the game really has tonight
+   (S.wx.b = the state of this khắc, jwxk; its night words wxAt(b,3) from jclose WX_BUOI; states are in-season only, j12 WX/WX_KH). Before: «tiếng mưa xuân
+   trên mái ngói» on every night of every season. Words only, no number. */
+const NIGHT_SKY={"hoa đào bay":"ngoài song, hoa đào bay lả tả dưới trăng","mưa phùn":"chỉ còn tiếng mưa phùn lất phất trên mái ngói","sương sớm":"ngoài song, sương đêm giăng mờ lối",
+ "trời quang":"ngoài song, sao sáng đầy trời","nắng gắt":"đêm oi nồng, gió không lay nổi một tấm rèm","ve kêu râm ran":"chỉ còn tiếng dế kêu ngoài thềm","giông tố":"ngoài trời sấm rền, mưa giông quất vào song cửa",
+ "đom đóm":"ngoài song, đom đóm lập lòe trên mặt hồ","lá phong rơi":"ngoài song, lá phong rơi khẽ trên thềm đá","nắng vàng":"trăng thu sáng lạnh trên thềm","gió heo may":"chỉ còn gió heo may lùa qua khe cửa",
+ "trăng rằm":"trăng rằm vằng vặc ngoài song","tuyết nhẹ":"ngoài song, tuyết rơi lặng lẽ","tuyết dày":"tuyết dày phủ kín mái ngói, cả cung lặng như tờ","sương giá":"sương giá đọng trắng trên bậu cửa",
+ "mai nở trong tuyết":"hương mai lẫn trong tuyết, thoảng qua song cửa","trời âm u":"trời đêm u ám, không một vì sao","mưa rào":"chỉ còn tiếng mưa rào rào trên mái ngói","mưa thu":"chỉ còn tiếng mưa thu rả rích trên mái ngói",
+ "gió lớn":"chỉ còn gió lớn rít qua mái hiên","gió bấc":"chỉ còn gió bấc rít qua khe cửa","sương mù":"sương mù giăng kín sân, đèn lồng chỉ còn một chấm đỏ"};
+function nightSky(){try{const w=S&&S.wx;const b=w&&(w.b||w.n);if(b&&NIGHT_SKY[b])return NIGHT_SKY[b];
+ if(b&&typeof wxAt==="function"){const n=wxAt(b,3)[0];if(n)return `ngoài song, ${n}`}}catch(e){}return "chỉ còn gió đêm lùa qua song cửa"}
 /* WHISPER-TGT (owner 29/11 ~20:22Z «đổi cái đối tượng để mình thì thầm nói xấu», OD L2843; laws 1 / 6b / 7 / 9 / 11): a pillow-talk card that names
    ONE person never picks that person for her. «Thì thầm nói xấu…» opens the kit person picker (kgt portrait cards + «Thôi» = kit ✕) of the
    rivals she REALLY knows (knows(), law 6b: a stranger is never offered, so no masked «Tần» / grey silhouette), each with its own odds word
@@ -442,7 +456,7 @@ function n2Knows(v){try{if(typeof kitKnownName==="function"&&typeof kitKnown==="
 function n2Known(){return liveRivals(false).filter(v=>v&&v!==S&&n2Knows(v)).sort((a,b)=>a.rel-b.rel)}
 function n2SlX(o){const G=BAL.tw.g.pillow;return `${word(o)} · thành: nàng Sủng -${G.hit}, nàng quý ngươi -${G.rel} · hỏng: ${DG()?`ngài đa nghi, quay ra nghi ngươi: Sủng -${G.dg[0]}, Danh -${G.dg[1]}`:`Sủng -${G.fail}`}`}
 PEND.night2=p=>{const s=p.s,T=n2Known(),v=T[0],sons=mySons(),son=sons[0],o1=od(BAL.odb.j8.odO1+S.an/2+s*4),o3=od(BAL.odb.j8.odO3+S.an/2+s*3),oT=t=>od(pillowO(S,s,t));
- const txt=s>=BAL.nightEnd.warm?"Ngài khẽ cười, kéo ngươi lại gần. Tấm rèm thêu uyên ương buông xuống; ngọn nến đỏ chập chờn rồi lụi, chỉ còn tiếng mưa xuân trên mái ngói.":s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, rồi màn the khép lại.":"Ngài có vẻ xa cách. Đêm trôi qua lặng lẽ sau tấm màn vàng.";
+ const txt=s>=BAL.nightEnd.warm?`Ngài khẽ cười, kéo ngươi lại gần. Tấm rèm thêu uyên ương buông xuống; ngọn nến đỏ chập chờn rồi lụi, ${nightSky()}.`:s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, rồi màn the khép lại.":"Ngài có vẻ xa cách. Đêm trôi qua lặng lẽ sau tấm màn vàng.";
  const go=f=>()=>{nightFx(s);f()};const back={n:"Thôi",fx:{},go:()=>pushFront(mkP("night2",{s,ex:p.ex,nd:p.nd}),"Đêm thị tẩm")};
  const sonGo=k=>go(()=>{if(roll(o3))k.fond=cl(k.fond+BAL.eff.j8.fondGo,0,100);else S.an=cl(S.an-2,0,100)}),sonX=`${word(o3)} · thành: ngài thương con ${balSg(BAL.eff.j8.fondGo)}`;
  if(p.pick==="tw"&&T.length)return{cls:"night",who:pEmp(),rpic:"img/act-thi-tham-noi-xau-h.webp",t:`<p class="past">Gối đầu, nửa đêm. Ngươi muốn nói xấu ai?</p>`,o:T.map(t=>({kgt:t,n:t.name,fx:{},x:n2SlX(oT(t)),go:go(()=>pillowDo(S,t,oT(t)))})).concat([back])};
@@ -488,15 +502,23 @@ function fpLast(p,w){const W=w==null?(p.pregWk||0):w;const L=(p.nightLog||[]).fi
 function fpBook(p,w){const r=fpLast(p,w),who=p===S?"ngươi":p.name;return r.n?`Sổ Kính sự phòng ghi ${r.n} đêm thị tẩm của ${who}, đêm cuối cách ngày báo có thai ${r.gap} tuần`:`Sổ Kính sự phòng chưa ghi đêm thị tẩm nào của ${who}`}
 
 /* ================= THE MONTH FOR EVERY CONSORT ================= */
+/* PREG-DUE (owner 29/11 ~23:56Z/~23:58Z, CANON OVERWRITE): every pregnancy line reads ONLY «Mang thai N/T tuần» (hidden, to her: «Giấu thai N/T tuần»).
+   One core (law 4): T = BAL.preT.termM × tuần a month (TUAN); N = tuần of the term so far, on the same month count the birth uses (p.preg), so T − N = tuần left. */
+function pregTermM(){return BAL.preT.termM}/* the last month of a full term; the birth comes when the month count reaches termM + 1 (j8 pregMonthP, jkh, jagacts3, jagacts, jts read this) */
+function pregTermW(){return pregTermM()*TUAN.length}
+function pregWkN(p){p=p||S;if(!p||!p.preg)return 0;const t=((S&&S.tuan)||0)+1;if(p.khOd&&p.preg>=pregTermM())return pregTermW()+t;/* jkh overdue: the month count waits a month; N runs on past T («quá ngày») */return (p.preg-1)*TUAN.length+t}
+function pregNT(p){return `${pregWkN(p)}/${pregTermW()} tuần`}
+function pregLab(p,hid){p=p||S;if(hid==null)hid=!!(p&&p.hidden&&!p.fake);return hid?"Giấu thai":"Mang thai"}
+function pregTxt(p,hid){p=p||S;return p&&p.preg?`${pregLab(p,hid)} ${pregNT(p)}`:""}
 function pregMonthP(p){if(!p.preg)return"";p.preg++;const me=p===S;
  if(p.fake){const noRec=fpNoRec(p);
   if(!me&&noRec&&roll(fpX().npcExit*(p.tamco||0))){p.preg=0;p.fake=0;p.hidden=false;ap(p,{sung:-fpX().exitSung});return `${p.name} báo sảy thai. `}/* two-way: her «Báo sảy thai» (j22) */
   if(roll(fpCatch(p,noRec))){const why=noRec?`${fpBook(p)}: tháng thai không khớp sổ, giả mang thai bị lật tẩy, tội khi quân`:"Giả mang thai bị thái y khác bắt mạch phát hiện, tội khi quân";if(me){deathSentence(why);return""}deathSentence(p,why);return `${p.name} giả mang thai bị lật tẩy. `}
-  if(p.preg>=10){p.preg=0;p.fake=0;if(roll(fpSwapO(p)))return (me?"Đêm “lâm bồn”, bà đỡ lén đưa vào một hài nhi từ ngoài cung. ":"")+birthP(p,true);if(me){deathSentence("Tráo con bị bắt quả tang, tội khi quân");return""}deathSentence(p,"Tráo con bị bắt quả tang, tội khi quân");return""}
+  if(p.preg>pregTermM()){p.preg=0;p.fake=0;if(roll(fpSwapO(p)))return (me?"Đêm “lâm bồn”, bà đỡ lén đưa vào một hài nhi từ ngoài cung. ":"")+birthP(p,true);if(me){deathSentence("Tráo con bị bắt quả tang, tội khi quân");return""}deathSentence(p,"Tráo con bị bắt quả tang, tội khi quân");return""}
   return""}
- let ev="";if(p.preg===4&&p.hidden){p.hidden=false;if(me)ghenAll(BAL.ghen.preg,"ngươi mang long thai");ev+=me?"Bụng đã lộ, cả cung biết ngươi có thai. ":`${p.name} có thai đã lộ. `}
- if(p.preg<10){let risk=(p.preg<=3||p.preg>=7?6:2)*(typeof BAL==="object"&&BAL.mort&&BAL.mort.on?BAL.mort.birth.misX:1)+(p.suc<BAL.pgRisk.lowSucAt?BAL.pgRisk.lowSuc:0);if(p.anthai)risk/=2;
-  if(roll(risk)){p.preg=0;p.hidden=false;ap(p,{suc:-BAL.pgRisk.misSuc});p.misN=(p.misN||0)+1;ev+=me?`<span class="r">Ngươi động thai, sảy mất đứa bé.</span> Sức -${BAL.pgRisk.misSuc}. `:`${p.name} động thai, sảy mất đứa bé. `}return ev}
+ let ev="";if(p.preg===BAL.preT.hideM+1&&p.hidden){/* PREG-CARD law 4: the belly shows when the month count passes BAL.preT.hideM */p.hidden=false;if(me)ghenAll(BAL.ghen.preg,"ngươi mang long thai");ev+=me?"Bụng đã lộ, cả cung biết ngươi có thai. ":`${p.name} có thai đã lộ (${pregTxt(p,false)}). `}
+ if(p.preg<=pregTermM()){let risk=(p.preg<=3||p.preg>=7?6:2)*(typeof BAL==="object"&&BAL.mort&&BAL.mort.on?BAL.mort.birth.misX:1)+(p.suc<BAL.pgRisk.lowSucAt?BAL.pgRisk.lowSuc:0);if(p.anthai)risk/=2;
+  if(roll(risk)){p.preg=0;p.hidden=false;ap(p,{suc:-BAL.pgRisk.misSuc});p.misN=(p.misN||0)+1;ev+=me?`${pregLostPre(p)}<span class="r">Ngươi động thai, sảy mất đứa bé.</span> Sức -${BAL.pgRisk.misSuc}. `:`${p.name} động thai, sảy mất đứa bé. `}return ev}
  p.preg=0;p.hidden=false;return ev+birthP(p,false)}
 /* childbirth risk: 1 base, +3 if Sức<40, +0.5 per year over 30; physician -2, Y thuật 2+ -1.5, an thai -1; floor 0.5 */
 function birthP(p,fake){const me=p===S;
@@ -593,7 +615,7 @@ function npcMonthly(v){let ev="";const cost=k=>artFee(v.arts[k]);const agd=windo
  const ci=v.inv.findIndex(e=>!e.h&&(IT[e.k]||{}).dr&&(IT[e.k]||{}).rk<=rkOf(v));if(ci>=0&&!(v.dress&&v.dress.until>S.turn))useItem(v,ci);
  if(npcWhy("giftCheck",{v}))inspect(v);if(!v.fakeIll&&!illOf(v)&&npcWhy("fakeIll",{v}))twDo(v,null,"fakeIll");
  if(!v.preg&&!sonsOf(v).length&&npcWhy("fakePreg",{v}))twDo(v,null,"fakePreg");
- if(v.preg&&v.hidden&&v.preg>=2&&v.tamco<55&&roll(50))twDo(v,null,"announce");
+ if(v.preg&&v.hidden&&v.preg>=2&&v.tamco<55&&roll(50))twDo(v,null,"announce");/* PREG-SEQ: the deed itself writes the palace news (jtwoway announce → pregNews) */
  return ev}
 function rivalsTurn(){const live=liveRivals(true);let ev="";
  for(const v of live){if(!v.alive||v.out)continue;spAdd(v,"sung",R(3)-1);if(v.block)v.block--;

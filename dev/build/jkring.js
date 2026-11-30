@@ -250,7 +250,7 @@ function boxOf0(R,x){const s=R.slots[R.sel],sc=R.fSc,ox=R.fCx-s.__cx*sc,oy=R.fFe
  return {x:ox+(left+x.f.ob.l*x.fw)*sc,y:oy+(top+x.f.ob.t*x.fh)*sc,w:(x.f.ob.r-x.f.ob.l)*x.fw*sc,h:(x.f.ob.b-x.f.ob.t)*x.fh*sc}}
 function closePk(R){if(R.pk){try{R.pk.destroy()}catch(e){}R.pk=null}if(R.ftg){R.ftg.remove();R.ftg=null}}
 function focusTag(R,x){if(R.ftg)R.ftg.remove();const b=boxOf(R,x);const t=tagEl(x.p,"kring-ftg",1);t.style.left=(b.x+b.w/2)+"px";t.style.top=(b.y+b.h+2)+"px";R.W.appendChild(t);try{kitNameTagFit(t)}catch(e){}
- /* KK84 K-RING-PLATE: the big figure's feet reach the floor → the tag rides up over the lower legs by its REAL height (measured), whole inside the layer, never over a face */{const h=t.offsetHeight||40;if(b.y+b.h+2+h+KIT_RING.tagPad>R.L.g.H)t.style.top=Math.max(b.y+b.h*.6,R.L.g.H-h-KIT_RING.tagPad)+"px"}R.ftg=t;if(!calm())t.animate([{opacity:0},{opacity:1}],{duration:220,fill:"both"})}
+ /* KK84 K-RING-PLATE: the big figure's feet reach the floor → the tag rides up over the lower legs by its REAL height (measured), whole inside the layer, never over a face */{const h=t.offsetHeight||40;if(b.y+b.h+2+h+KIT_RING.tagPad>R.L.g.H)t.style.top=Math.max(b.y+b.h*.6,R.L.g.H-h-KIT_RING.tagPad)+"px"}try{if(typeof kitTagKeepIn==="function"){const sg=document.getElementById("stage");kitTagKeepIn(t,(sg&&sg.contains(R.W)?sg:R.W).getBoundingClientRect())}}catch(e){}R.ftg=t;if(!calm())t.animate([{opacity:0},{opacity:1}],{duration:220,fill:"both"})}
 /* §104.7 K-RING-INFO (owner OD 29/11 ~20:05Z «thông tin … nằm ở khung bên trái»; HC-RING KIT REQUEST): kitRing.open({info:(p,i)=>Node|html}) — a focused PERSON
    (a person slot, or a group member who steps out) shows the caller's info in ONE kit panel (.dlg.kpanel.kring-info) docked LEFT: x = KIT_SIZE.edge, width KIT_SIZE.pane.w[kv],
    top under the ring's title / tabs, bottom one edge above the layer floor, the body scrolls inside (never cut). The figure stands between the pane and the board (focusGeo);
@@ -351,7 +351,7 @@ const kitRing=window.kitRing={open,close,groupsOf,get cur(){return CUR},
  turnBy:d=>CUR&&turnBy(CUR,d),turnTo:i=>CUR&&turnTo(CUR,i),focus:()=>CUR&&focus(CUR),back:()=>CUR&&back(CUR),setMode:m=>CUR&&setMode(CUR,m),pick:i=>{const P=CUR&&CUR.pk;return P},
  front:()=>CUR?front(CUR):-1};
 /* ---------- wiring (prototype): a crowded place visit opens the ring over the place stage ---------- */
-function wants(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||!S||S.dead||(typeof Q!=="undefined"&&Q.length))return false;const V=S.visit;if(!V||V.k==="home")return false;
+function wants(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||!S||S.dead||(typeof Q!=="undefined"&&Q.length))return false;if(window.NHV&&NHV.owns&&NHV.owns())return false;/* the garden area scene shows its own people (jnhv) */const V=S.visit;if(!V||V.k==="home")return false;
  return V.people.filter(ringable).length>=KIT_RING.min&&!!ringPlan(V.people)&&(typeof tab==="undefined"||tab==="act")}catch(e){return false}}
 kitRing.wants=wants;kitRing.plan=ringPlan;
 /* the person held by the ring IS on the scene: the game's encounter flow (jdfv showModal) plays her event frames in the ring focus even when her stage token is folded («+N») under the ring */
@@ -372,7 +372,7 @@ function modalPeople(){const M=document.getElementById("modal");if(!M||M.hidden)
  return {M,g,list:out,back:aside[0]||null}}
 /* WHISPER-TGT (law 9 / 11, every person-picker frame): a NIGHT frame (cls «night»: the pillow talk) keeps its own night picture
    (kitEvBanner, the same picture the frame shows) — the bedchamber, not the place by day, and «Chọn» carries the card's own odds word (the first ladder word KIT_ODDS in its line; none = no chip) */
-function ringBgM(M){try{const m=typeof Q!=="undefined"&&Q[0];if(m&&m.cls==="night"&&typeof kitEvBanner==="function"){const e=kitEvBanner(m);if(e&&e.src)return e.src}}catch(e){}return undefined}
+function ringNightBg(M){try{const m=typeof Q!=="undefined"&&Q[0];if(m&&m.cls==="night"&&typeof kitEvBanner==="function"){const e=kitEvBanner(m);if(e&&e.src)return e.src}}catch(e){}return undefined}
 /* the «Chọn» plaque picture (law 11, every person-picker ring; before: the empty .kfoc-ph square): the frame's own act picture (Q item `rpic`, e.g.
    night2 whisper → act-thi-tham-noi-xau-h) → the frame's event picture when it is on the CDN → that person's own portrait. Never empty. */
 function ringPic(who){try{const m=typeof Q!=="undefined"&&Q[0]||{};if(m.rpic)return m.rpic;
@@ -385,7 +385,7 @@ function modalRing(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||(CU
  const m=typeof Q!=="undefined"&&Q[0]||{};const title=txt(M.querySelector(".kptitle,h2,h3"))||String(m.title||"").replace(/<[^>]*>/g,"");
  const lead=txt(M.querySelector(".mtx,.mbody>p,p"));const tabs=[...M.querySelectorAll(".pctabs .pct")].map(t=>({label:txt(t),on:t.classList.contains("on"),fn:()=>{M.classList.remove("kring-held");t.click();setTimeout(modalRing,150)}}));
  M.classList.add("kring-held");
- open({people:P.list.map(x=>({ref:x.who,name:x.who.name,kind:"pick"})),title,sub:lead.length>90?lead.slice(0,88)+"…":lead,tabs,modal:1,bg:ringBgM(M)/* KK93 merge fix: the night-frame bg helper had the SAME name as ringBg(o) (tab scenes) and replaced it */,
+ open({people:P.list.map(x=>({ref:x.who,name:x.who.name,kind:"pick"})),title,sub:lead.length>90?lead.slice(0,88)+"…":lead,tabs,modal:1,bg:ringNightBg(M),
   acts:x=>{const b=P.list[x.i].b;const sub=txt(b.querySelector(".kad,.kas,.kasub,small"));return [{id:"go",n:"Chọn",word:ringWord(b,sub),pic:ringPic(P.list[x.i].who),src:b,line:ringLine(b),ton:"",off:!!b.disabled,why:b.disabled?(b.title||sub):"",info:sub}]},
   onPick:i=>{M.classList.remove("kring-held");P.list[i].b.click()},
   onClose:()=>{M.classList.remove("kring-held");const x=P.back||M.querySelector(".kit-x,.mx");if(x)x.click()}}).then(R=>{if(!R)M.classList.remove("kring-held")})}catch(e){console.error("kitRing modal",e);try{document.getElementById("modal").classList.remove("kring-held")}catch(_){}}}
