@@ -135,9 +135,9 @@ function sgTxt(h){if(typeof h!=="string"||h.indexOf("Sủng")<0||typeof S!=="obj
  return h.replace(/(^|[^\p{L}])(Sủng(?: ngươi| ta)?) ([+\-−])(\d+)(?:(\s*(?:đến|\.\.|–)\s*)([+\-−]?)(\d+))?/gu,(m,p,l,g,n,sep,g2,n2,off,all)=>{const pre=all.slice(Math.max(0,off-40),off+p.length);
   if(/nàng(?: ta)? mất|của nàng|nàng ta\s*$/.test(pre))return m;const w=pre.replace(/<[^>]*>/g,"").match(/(\p{L}+)\s*$/u);
   if(w&&(/^(nàng|hắn|y|thị)$/.test(w[1])||/^\p{Lu}/u.test(w[1])))return m;
-  const sv=x=>`${x>0?"+":x<0?"-":""}${Math.abs(x)}`,v0=(g==="+"?1:-1)*+n,v=sg(v0);
+  const sv=x=>`${x>0?"+":x<0?"-":""}${Math.abs(x)}`,v0=(g==="+"?1:-1)*+n,v=sgReal(v0);/* SUNG-MARK: + the stat pace */
   if(sep==null)return v===v0?m:`${p}${l}${SG_NB}${sv(v)}`;
-  const u0=(g2?(g2==="+"?1:-1):(g==="+"?1:-1))*+n2,u=sg(u0);return v===v0&&u===u0?m:`${p}${l}${SG_NB}${sv(v)}${sep}${sv(u)}`})}
+  const u0=(g2?(g2==="+"?1:-1):(g==="+"?1:-1))*+n2,u=sgReal(u0);return v===v0&&u===u0?m:`${p}${l}${SG_NB}${sv(v)}${sep}${sv(u)}`})}
 /* KLOW: numbers where a FALL is good for her (Áp lực hôn sự / Nợ nhà / Phe chủ chiến, Lời đồn) — coloured by meaning (OD:L908), here and in the result card (j63) */
 const KLOW={kap:1,kld:1};function kGood(k,v){return KLOW[k]?v<=0:v>=0}
 /* AG-ALL-2f3: ONE stat-preview text. A Tai mắt GAIN is not a number handed over (OD 17/11 ~16:50Z / ~17:00Z): it is N approaches to real people who each
@@ -150,7 +150,10 @@ function statTxt(k,v,lbl){const n=lbl||NAMES[k]||k;if(k==="mat"&&v>0)return `${n
 /* SG-CARD: her Sủng change v drawn through sg() — the no-break space marks it as already drawn, so sgTxt never scales it again */
 /* sgNow(v): sg(v) when a game is loaded; before one (a card getter read at load, title screen) the number as written */
 function sgNow(v){return typeof S==="object"&&S&&S.emp?sg(v):v}
-function sgStat(v,lbl){const w=sgNow(v),t=statTxt("sung",w,lbl);return w!==v?t.replace(/ (?=[+\-−]?\d+$)/,SG_NB):t}
+/* SUNG-MARK (law 3 + law 4, owner 30/11): sgReal(v,p) = the Sủng change v REALLY makes for p — her: sg() then the stat pace (jsgmark sgSee: the
+   same spG apply runs, or the change that just landed); someone else: the pace ap runs on that person (law 1); p null → v as written */
+function sgReal(v,p){if(p===undefined)p=typeof S==="object"?S:null;if(typeof sgSee==="function")return sgSee(v,p);return p&&p===S?sgNow(v):v}
+function sgStat(v,lbl){const w=sgReal(v),t=statTxt("sung",w,lbl);return w!==v?t.replace(/ (?=[+\-−]?\d+$)/,SG_NB):t}
 /* r2 (rv sg-card): the ONE printer of a Sủng change in a result / log line. sgOf(p,v): HER change is applied through sg() (apply / ap(S,…)) →
    print sg(v) (marked); someone else's (ap(v,…) raw) → print v. Never pass a MEASURED delta (S.sung after − before): print that as it is.
    sgRange(a,b): «Sủng +sg(a) đến +sg(b)» — both ends of a range drawn as applied (one number when they meet). */
@@ -165,9 +168,9 @@ function sgRule(s){return typeof s!=="string"||s.indexOf("{")<0?s:s.replace(/\{(
 function sgRuleSet(o,k){return v=>Object.defineProperty(o,k,{value:v,writable:true,enumerable:true,configurable:true})}
 function sgRuleArr(a){if(Array.isArray(a))a.forEach((s,i)=>{if(typeof s==="string"&&/\{(sg|sgRaw|n):/.test(s))Object.defineProperty(a,i,{get:()=>sgRule(s),set:sgRuleSet(a,i),enumerable:true,configurable:true})});return a}
 function sgRuleObj(o,k){const dsc=o&&Object.getOwnPropertyDescriptor(o,k);if(!dsc||dsc.get)return o;/* a getter text (IT.ngocboi) builds itself; reading it here could touch BAL before it loads */const s=dsc.value;if(typeof s==="string"&&/\{(sg|sgRaw|n):/.test(s))Object.defineProperty(o,k,{get:()=>sgRule(s),set:sgRuleSet(o,k),enumerable:true,configurable:true});return o}
-function sgOf(p,v,lbl){return p===S?sgStat(v,lbl):statTxt("sung",v,lbl)}
-function sgRange(a,b,lbl){const x=sgNow(a),y=sgNow(b),sv=z=>`${z>0?"+":z<0?"-":""}${Math.abs(z)}`;if(x===y)return sgStat(a,lbl);return `${lbl||NAMES.sung}${x!==a||y!==b?SG_NB:" "}${sv(x)} đến ${sv(y)}`}
-function fmt(o){return Object.entries(o||{}).filter(([k,v])=>NAMES[k]&&v).map(([k,v])=>{/* stat-pace: a rise shows what it REALLY adds now (jstatpace spSee) */const pv=typeof spSee==="function"&&SP_K[k]&&(v>0||SP_SIGN[k]);if(pv&&k!=="sung")v=spSee(k,v);let t=k==="sung"?sgStat(v):statTxt(k,v);if(pv&&k==="sung"&&v>0){const w=sgNow(v),r=spSee("sung",w);if(r!==w)t=statTxt("sung",r)}if(k==="sung")v=sg(v);return `<span class="${kGood(k,v)?"g":"r"}">${t}</span>`}).join(" · ")}
+function sgOf(p,v,lbl){return p===S?sgStat(v,lbl):statTxt("sung",p?sgReal(v,p):v,lbl)}/* SUNG-MARK: someone else's rise = the pace ap runs on her (law 1) */
+function sgRange(a,b,lbl){const x=sgReal(a),y=sgReal(b),sv=z=>`${z>0?"+":z<0?"-":""}${Math.abs(z)}`;if(x===y)return sgStat(a,lbl);return `${lbl||NAMES.sung}${x!==a||y!==b?SG_NB:" "}${sv(x)} đến ${sv(y)}`}
+function fmt(o){return Object.entries(o||{}).filter(([k,v])=>NAMES[k]&&v).map(([k,v])=>{/* stat-pace: a rise shows what it REALLY adds now (jstatpace spSee) */const pv=typeof spSee==="function"&&SP_K[k]&&(v>0||SP_SIGN[k]);if(pv&&k!=="sung")v=spSee(k,v);let t=k==="sung"?sgStat(v):statTxt(k,v);/* SUNG-MARK: sgStat = sg + the stat pace (one printer) */if(k==="sung")v=sgReal(v);return `<span class="${kGood(k,v)?"g":"r"}">${t}</span>`}).join(" · ")}
 function apply(o){const pops=[];
   for(const k in o){let v=o[k];if(!v)continue;
     if(k==="maid"){S.maid.loyal=cl(S.maid.loyal+v,0,100);pops.push([k,v]);continue}
