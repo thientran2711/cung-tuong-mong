@@ -34,7 +34,7 @@ function pgXw(x){return x<=.34?"còn một phần ba":x<=.5?"còn một nửa":x
 function pgCanCare(p){p=p||S;return !!(p&&p.preg&&!p.fake&&!p.hidden&&!p.pregUnk&&!p.out&&!pgCareOn(p)&&pgDoc()&&p.preg<=pregTermM()&&!(p===S&&typeof isSrv==="function"&&isSrv()))}
 /* the text of the road (one builder: the j75 card's Nặng button and the Hành sự act read it) */
 function pgCareG(){return `${pgDocN()} chăm thai: rủi ro động thai ${pgXw(C().riskX)}`}
-function pgCareR(){return `ông bị mua chuộc thì thai dễ sảy (${chanceW(C().buyP)})`}/* the odds word is a monthly roll (BAL.pgRd.care.buyP) */
+function pgCareR(){return `ông bị mua chuộc thì thai dễ sảy (${chanceW(C().buyP)} mỗi tháng)`}/* the odds word is a monthly roll (BAL.pgRd.care.buyP) */
 function pgCareX2(act){return `được: ${pgCareG()} · ${act?"kèm":"mất"}: ${pgCareR()}`}
 /* ONE BUTTON, MANY REAL RESULTS (law 2, OD L2732/L2733): each visit of the honest physician picks ONE real result that can happen now */
 function pgCareVisit(p){if(!pgCareOn(p)||pgCareBuyer(p))return"";const me=p===S,W=me?"ngươi":p.name;const R=[];
