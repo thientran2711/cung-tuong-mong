@@ -66,6 +66,16 @@ After the renames: split-merge ALL PASS, accw 85/85, cover ALL PASS, hadoc-loop 
 PRE-EXISTING, same on the build before the renames with the ORIGINAL test files: kawhy-verdict + ob-verdict crash «locator.click Timeout 8000ms — element is not
 stable»; shown-odds-spend 5/6 (sgplace/frame noroll); or20-j68q / tmk-warn-witcard flaky boots (fail once on the old build, pass on rerun). Not touched.
 
+## RV-215 FAIL r1 (f05bf2d5) → fixed
+1. Door FACE hid costs (law 3): TỐN «2 khắc» only, ĐƯỢC merged the three tiers' Thành (the 15 lượng read as her gain), no Mất. INTERIM (MAIN 211 pick, until B-KIT-ROWS
+   KIT READY): jcover covWitFace → her button's face drops the merged list and shows ONE WHOLE LINE PER TIER «(Nhẹ — Đe dọa bịt miệng — <odds>: tốn Sức N; được: …;
+   hỏng thì …; kèm Đức −−)» · «(Vừa — … : được …; <tên> nhận thì ta tốn N lượng bạc, Đức −−; từ chối thì ta không mất gì)» · «(Nặng — … : được …; hỏng thì Danh −−−, …; kèm Đức −−−)».
+   Each line is wrapped in «( … )» → kit j63 kaRows puts it whole in Ghi chú (never parsed into Tốn / Được — the SERV-ROAD trap MAIN 211 warned of). Same BAL values as the
+   opened card; no kit part added. Checked on Fold + iPad: rows = Tốn · Ghi chú only, no loss under Được.
+2. Flaky tests: new dev/test/lib/witwait.js (settle = boot really over: no roulette, no boot card, 3 quiet polls; doorCard = all three tiers drawn with Tốn/Thành/Bại);
+   word-clear-wit + tmk-warn-witcard use it instead of fixed sleeps, and re-open her card if a late game card painted over it. Name check = the button's name is one her
+   card already shows (name mask; meeting her can teach the name). 12 runs each test, Fold + iPad: all PASS (word-clear-wit 28/28, tmk-warn-witcard 20/20). cover ALL PASS.
+
 ## Rollover / next
 (a) + (b) RV READY. Next: on B-KIT-ROWS KIT READY → wire (c) faces. MAIN is now 211 (session_018GAZk8sS21dc37jhkCbogL).
 
@@ -111,7 +121,7 @@ Reads the pop-up AFTER the tab switch (iPad opened «Giao thiệp» first; the o
 nặng names Danh, no cost under Được). MUTATE=noface (old face) → 26/35 FAIL as designed.
 
 ### r2 tests (build python3 dev/build/assemble.py → dev/index.html; Fold 755x1000 + iPad 1180x820, real taps)
-- word-clear-wit (now also reads the FACE): 35/35 Fold ×4, iPad ×9 of 10 then 35/35 ×6 after the tap check reads deed log lines only (a game log line in the same 2 s
+- tmk-warn-witcard (after merge, witwait + re-open retry): 20/20 iPad ×6 + Fold. word-clear-wit (now also reads the FACE): 35/35 Fold ×4, iPad ×9 of 10 then 35/35 ×6 after the tap check reads deed log lines only (a game log line in the same 2 s
   was the iPad flake); MUTATE=noface 26/35 FAIL, MUTATE=onemode 10/23 FAIL (as designed).
 - word-clear-sgres (new, jsgame result page): 15/15 Fold + iPad — button «Hạ độc <tên>» / «Tung tin đồn <tên>» / «Dò la <tên>», act line above, real tap runs once.
 - word-clear-face-scan (new, report only): table above; 0 page errors.
@@ -121,3 +131,8 @@ nặng names Danh, no cost under Được). MUTATE=noface (old face) → 26/35 F
   («document.scrollingElement» null on every key — replaced for this check by word-clear-sgres), kawhy-verdict / ob-verdict «element is not stable», shown-odds-spend 5/6.
 - kit-std-scan REPORT_ONLY (Fold + iPad): branch X06 12 · X08 4 · X18 8 = main X06 12 · X08 4 · X18 8 (24, nothing new).
 - Old save: no save field added or changed (face text + one ONE.M row + a button label) → loads as before.
+
+### r2 merge note (04:45Z)
+The old WORD-CLEAR seat pushed a183a98c (witness-only face via jcover covWitFace «( … )» lines + dev/test/lib/witwait.js) while WORD-CLEAR-2 worked. Merged:
+witwait.js + its tmk-warn-witcard use KEPT (word-clear-wit uses WW.settle / WW.doorCard too); covWitFace REMOVED — the witness face is drawn by the one generic
+builder ONE.face (no second face maker, law 9). MAIN 212 told.

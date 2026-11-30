@@ -4,7 +4,7 @@
    Reads the DOM of the real person pop-up and the real door card. Only covSaw is stubbed (she has a witness).
    usage: node dev/test/word-clear-wit.js [index.html] [WxH] [shotdir]   MUTATE=oldname | onemode (the old unlisted ONE-mode door) | noface (the old «2 khắc» face) → must FAIL
    Family guard (law 11): no door row with tiers (DOOR row tier fn) sits in jone's default ONE mode (one tap = a picked tier run blind). */
-const {chromium}=require('./lib/dlgs-off').pw('off');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const WW=require('./lib/witwait');const {chromium}=require('./lib/dlgs-off').pw('off');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const A=process.argv[2]||require('path').join(__dirname,'..','index.html');const URL=/^(file|https?):/.test(A)?A:'file://'+require('path').resolve(A);const MUT=process.env.MUTATE||"";
 const [W,H]=(process.argv[3]||'755x1000').split('x').map(Number);const SH=process.argv[4]||"";
 const ODDS=/Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững/;
@@ -16,6 +16,7 @@ const ODDS=/Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vữ
  /* WORD-CLEAR-2 (RV-215 flake): a boot card can arrive late («Thân phận kiếp này», a story card) and sit over the pop-up — clear the boot queue
     until it stays empty for 2 s (one stable answer for a reviewer) */
  for(let quietN=0,k=0;k<40&&quietN<4;k++){const n=await p.evaluate(()=>{const M=document.getElementById('modal');if(M.hidden||!Q.length)return 0;const B=[...M.querySelectorAll('button')].filter(b=>/Nhận thân phận|Vào cung ngay|Tiếp|Đóng|Thôi|Được/.test(b.textContent));if(B[0]){B[0].click();return 1}return 2});quietN=n?0:quietN+1;await sleep(500)}
+ await WW.settle(p);
  who=await p.evaluate((MUT)=>{try{Q.length=0;document.getElementById('modal').hidden=true;covSaw=()=>["x"];
   if(MUT==="oldname"){const r=DOOR.byK("wit");if(r)r.n="Xử nhân chứng"}if(MUT==="onemode")delete ONE.M.wit;if(MUT==="noface")ONE.face=()=>null;
   let PL=[];try{PL=(places()||[]).map(x=>x.k)}catch(e){}for(const pl of ["home"].concat(PL)){try{goTo(pl)}catch(e){continue}render();const P=curPeople()||[];
@@ -26,7 +27,7 @@ const ODDS=/Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vữ
    lab:[...new Set(Object.values({a:typeof ACT==="object"?Object.values(ACT).map(x=>x&&x.n):[]}).flat())].filter(n=>/^(Xử tội|Ra tay)/.test(n||""))}));
   ok(K.cat==="muu-ke",`witness door in the «Mưu kế» group (${K.cat})`);ok(K.art===K.art0,"«Định tội theo chứng cứ» keeps the «Xử tội» picture");ok(!K.lab.length,`no ACT named «Xử tội / Ra tay…» (${K.lab.join(", ")})`)}
  ok(who,`a witness (${JSON.stringify(who)})`);
- if(who){await sleep(1500);await p.evaluate(()=>{if(Q.length&&!/nhân chứng/.test(String(Q[0].t||""))){Q.length=0;const M=document.getElementById('modal');if(M)M.hidden=true;popIdx=window.__W;popMsg="";renderStage()}});
+ if(who){await WW.settle(p,6000);await p.evaluate(()=>{if(Q.length&&!/nhân chứng/.test(String(Q[0].t||""))){Q.length=0;const M=document.getElementById('modal');if(M)M.hidden=true;popIdx=window.__W;popMsg="";renderStage()}});
   /* 1. the person pop-up: the door button names the deed + the person */
   await p.evaluate(()=>{document.querySelectorAll('#kroul,#kroulw').forEach(e=>e.remove());Q.length=0;const M=document.getElementById('modal');if(M)M.hidden=true});for(let ti=0;ti<5;ti++){const hit=await p.evaluate(ti=>{const vis=[...document.querySelectorAll('#popw button, .pcpop button')].filter(b=>b.getClientRects().length&&/nhân chứng/.test(b.innerText));if(vis.length)return 1;const T=[...document.querySelectorAll('#popw .ktab, #popw [role=tab], .pcpop .ktab, .pcpop [role=tab]')];if(!T.length){const B=[...document.querySelectorAll('#popw button, .pcpop button')].filter(b=>/\d+\/\d+$/.test(b.innerText.trim()));if(B[ti])B[ti].click();return 0}if(T[ti])T[ti].click();return 0},ti);if(hit)break;await sleep(500)}if(SH)await p.screenshot({path:`${SH}/wit-pop-${W}.png`});
   /* WORD-CLEAR-2: read the door button AFTER the tab switch (iPad: the «Mưu kế» tab is not open first), its title only (before the ⓘ / its rows) */
@@ -51,13 +52,13 @@ const ODDS=/Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vữ
 
   /* 2. the opened door: three tiers, each with Tốn · Được(Thành) · Mất(Bại/Kèm) · odds word, before any tap */
   /* REAL TAP on her button (the old ONE-mode face ran a picked tier on this tap): it must only OPEN the card — nothing done, nobody harmed */
-  await p.evaluate(()=>{Q.length=0;const M=document.getElementById('modal');if(M)M.hidden=true});await sleep(1500);await p.evaluate(()=>{Q.length=0;const M=document.getElementById('modal');if(M)M.hidden=true});/* a late boot card (Thân phận kiếp này …) never counts as her tap */
+  await p.evaluate(()=>{Q.length=0;const M=document.getElementById('modal');if(M)M.hidden=true});await WW.settle(p,8000);/* a late boot card (Thân phận kiếp này …) never counts as her tap */
   const before=await p.evaluate(()=>({log:(S.logs||[]).slice(0,8).map(x=>String(x).replace(/<[^>]+>/g,'')).filter(x=>/Đe dọa|Mua chuộc|Thủ tiêu|nhân chứng/.test(x)).length,suc:S.suc,bac:S.bac,n:curPeople().length}));
   const tapped=await p.evaluate(()=>{document.querySelectorAll('#kroul,#kroulw').forEach(e=>e.remove());/* the Luân hồi roulette of a fresh boot sits on top */const b=[...document.querySelectorAll('#popw button, .pcpop button')].find(x=>x.getClientRects().length&&/^Đối phó nhân chứng|^Xử nhân chứng/.test(x.innerText.trim()));if(!b)return 0;b.scrollIntoView();return 1});
-  if(tapped){const bx=await p.evaluateHandle(()=>[...document.querySelectorAll('#popw button, .pcpop button')].find(x=>x.getClientRects().length&&/^Đối phó nhân chứng|^Xử nhân chứng/.test(x.innerText.trim())));try{await bx.asElement().click({timeout:8000})}catch(e){ok(0,`real tap failed: ${String(e.message).split("\n")[0]}`)}await sleep(2000)}
+  if(tapped){const bx=await p.evaluateHandle(()=>[...document.querySelectorAll('#popw button, .pcpop button')].find(x=>x.getClientRects().length&&/^Đối phó nhân chứng|^Xử nhân chứng/.test(x.innerText.trim())));try{await bx.asElement().click({timeout:8000})}catch(e){ok(0,`real tap failed: ${String(e.message).split("\n")[0]}`)}await WW.doorCard(p,8000)}
   const after=await p.evaluate(()=>({log:(S.logs||[]).slice(0,8).map(x=>String(x).replace(/<[^>]+>/g,'')).filter(x=>/Đe dọa|Mua chuộc|Thủ tiêu|nhân chứng/.test(x)).length,suc:S.suc,bac:S.bac,n:curPeople().length}));if(process.env.DBG)console.log('Q',await p.evaluate(()=>JSON.stringify(Q.map(m=>[m.t,m.pid]))),'LOG',await p.evaluate(()=>JSON.stringify((S.log||[]).slice(-3)).slice(0,600)),await p.evaluate(()=>document.getElementById('modal').innerText.slice(0,300)));
   ok(tapped,"her button tapped (real click)");ok(JSON.stringify(before)===JSON.stringify(after),`the tap did nothing yet (Sức ${before.suc}→${after.suc}, bạc ${before.bac}→${after.bac}, people ${before.n}→${after.n}, deed log lines ${before.log}→${after.log}; another game log line in the same 2 s does not count)`);
-  await p.evaluate(()=>{let n=0;while(Q.length>1&&!/nhân chứng/.test(String(Q[0].t||Q[0].h||""))&&n++<6)Q.shift();try{showModal()}catch(e){}});await sleep(800);/* a late boot story card queued before hers is dropped (test boot only) */
+  await p.evaluate(()=>{let n=0;while(Q.length>1&&!/nhân chứng/.test(String(Q[0].t||Q[0].h||""))&&n++<6)Q.shift();try{showModal()}catch(e){}});await WW.doorCard(p);/* a late boot story card queued before hers is dropped (test boot only) */
   const R=await p.evaluate(()=>{const M=document.getElementById('modal');const L={};const ttl=((M.querySelector('h2,h3,.kt,.ktit')||{}).textContent||"").trim();
    for(const btn of M.querySelectorAll('button')){const t=btn.innerText.replace(/\s+/g," ");const k=/Đe dọa bịt miệng/.test(t)?"nhe":/Mua chuộc nhân chứng/.test(t)?"vua":/Thủ tiêu nhân chứng/.test(t)?"nang":null;if(!k||L[k])continue;
     const rows=[...btn.querySelectorAll('.kr')].map(r=>((r.querySelector('.krl')||{}).textContent||"").trim());L[k]={rows,txt:t}}
