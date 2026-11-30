@@ -122,7 +122,7 @@ function kg82Veil(d,kind){try{const cap=(BAL.mgVeilMs!=null?BAL.mgVeilMs:1500);c
  const one=im=>im.decode?im.decode().catch(()=>0):new Promise(r=>{im.complete?r():(im.onload=im.onerror=()=>r())});
  let off=0;const show=()=>{if(off)return;off=1;if(d.style)d.style.visibility=""};
  Promise.race([Promise.all(L.map(one)),new Promise(r=>setTimeout(r,cap))]).then(show,show);setTimeout(show,cap+200)}catch(e){try{d.style.visibility=""}catch(x){}}}
-function kg82Open(o){const pb=KG82.preBack,pp=KG82.prePay||(typeof S!=='undefined'&&S&&S.mg&&S.mg.pay)||null;KG82.preBack=null;KG82.prePay=null;kg82Close(true);KG82.setup=0;KG82.phase="";KG82.ready=null;KG82.idNote=null;const ov=$("ov");if(!ov)return null;[...ov.children].forEach(c=>{if(c.id!=="kg82"){c.dataset.kg82h=c.hidden?"1":"0";c.hidden=true}});
+function kg82Open(o){const pb=KG82.preBack,pp=KG82.prePay||(typeof S!=='undefined'&&S&&S.mg&&S.mg.pay)||null;KG82.preBack=null;KG82.prePay=null;kg82Close(true);KG82.setup=0;KG82.phase="";KG82.ready=null;KG82.idNote=null;const ov=$("ov");if(!ov)return null;kg82TopSet();/* N10: the frame opens under the top bar */[...ov.children].forEach(c=>{if(c.id!=="kg82"){c.dataset.kg82h=c.hidden?"1":"0";c.hidden=true}});
  const d=document.createElement("div");d.id="kg82";d.className="mg kpanel kgame kg82 kg-idle";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");{const ps=KG82.preSkin;KG82.preSkin=null;kg82SkinOn(d,o.kind||KG82.picKind,o.skin!=null?o.skin:ps!=null?ps:typeof mgpSkin==="function"?mgpSkin(o.kind||KG82.picKind):null)/* ORDER THIN P1b: no skin asked = one drawn through the no-repeat memory (mgskin:<kind>); none registered = today's art */}d.innerHTML=kg82Frame(o);ov.appendChild(d);ov.hidden=false;d.scrollTop=0;kg82BackX(d);kg82Veil(d,o.kind||KG82.picKind);
  /* §13.9: a charge the caller only REMEMBERS (kgDefer) is taken on «Sẵn sàng» / the quick option / any outcome (kgPay); a lesson keeps it in S.mg.pay (a reload reopens the
     same unpaid lesson, never a free one). Until then the ✕ is a free back: nothing was spent, nothing to undo. */
@@ -135,12 +135,35 @@ const kg82Box=()=>document.getElementById("kg82box");
 function kg82ShowRes(html){kgPay();KG82.backPre=null;{const st=KG82.run&&KG82.run.stop;KG82.run=null;KG82.peek=()=>null;KG82.phase="result";if(st)try{st()}catch(e){console.error(e)}}/* kg82-phase (F ROOT #2, ★ play-stopper): THE ONE end state of every board — any result / next-round screen = phase «result» + the live run stopped, set HERE so no caller can forget (jexam «Môn kế tiếp», jmgcal «Hồi kế tiếp», jroute «Đã hiểu» left «play») */{const y=KG82.why;KG82.why=null;if(y){const r=kg82Rows([["Vì sao",y,"n"]]),i=html.indexOf('<div class="kg82act">');html=i<0?html+r:html.slice(0,i)+r+html.slice(i)}}/* KIT §13.7.2: the engine says WHY this mark (KG82.why), one kit row «Vì sao» above the button */{const n=KG82.idNote;KG82.idNote=null;if(n&&typeof mgIdRow==="function")html=mgIdRow(n)+html}/* cal-p2c: the identity row on top of the result (kit rows, jmgid) */{const d=kg82El();if(d){d.classList.remove("kg-run");d.classList.add("kg-idle")}}const bx=kg82Box(),res=$("kg82box-res");if(res){bx.innerHTML="";bx.hidden=true;res.innerHTML=html;res.hidden=false}else bx.innerHTML=html}
 
 /* ---------- canvas helper ---------- */
-function kg82Canvas(box,hRatio,hMax,hMin){const W=Math.max(240,Math.floor(box.clientWidth||300));const H=Math.round(Math.min(W*hRatio,hMax||520,Math.max(hMin||260,(innerHeight||800)*.56)));
+/* N10 K-BOARD-FIT (B-KIT-IPAD, MAIN 211 order 30/11 ~02:52Z, laws 10 + 11 + 12): the board used a fixed height cap min(W × ratio, hMax, 0.56 × screen) — ≈459 px on iPad
+   1180x820 while the screen had free room around the frame. Now, for EVERY board of the kit game frame (#kg82), Fold + iPad:
+   (1) the frame never covers the top bar (owner 30/11 ~06:10Z «thanh ở trên cùng … lúc nào cũng phải hiện ra»): #ov keeps it under the bar's bottom + KG82_FIT.gap (--kg82top);
+   (2) iPad spread (kv2): the frame takes the screen width, the picture column keeps its size (≤ KG82_FIT.picMax), the board column gets the rest;
+   (3) the height cap = the room the frame really has under the bar (screen − bar − frame chrome − one kit act row KG82_FIT.act), never less than the old cap;
+       each board's own hMax grows by the same factor (its shape stays its own); a board that still makes its column scroll gives the overflow back (kg82FitBack).
+   Geometry knobs only (law 4: no game number here). */
+const KG82_FIT={gap:8,act:56,picMax:340};
+function kg82BarB(){try{const h=document.querySelector(".hud");const r=h&&h.getClientRects().length?h.getBoundingClientRect():null;return r&&r.bottom>0?Math.round(r.bottom):0}catch(e){return 0}}
+function kg82TopSet(){try{const ov=document.getElementById("ov");if(ov)ov.style.setProperty("--kg82top",(kg82BarB()+KG82_FIT.gap)+"px")}catch(e){}}
+function kg82Room(box){try{const mg=box.closest("#kg82");if(!mg)return 0;kg82TopSet();const top=kg82BarB()+KG82_FIT.gap,bot=(innerHeight||800)-KG82_FIT.gap;
+ /* chrome = the frame minus its play column + the column's other rows (header, rules, hud…); the picture column beside it stretches to any height, so it never counts */
+ const col=box.closest(".kginfo")||box.parentElement,h=e=>e.getBoundingClientRect().height,cs=getComputedStyle(col);
+ const rows=[...col.children].filter(c=>c!==box&&c.getClientRects().length).reduce((t,c)=>t+h(c),0)+(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0);
+ const chrome=h(mg)-h(col)+rows;return Math.floor(bot-top-chrome-KG82_FIT.act)}catch(e){return 0}}
+function kg82FitBack(cv,W,H){try{requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!cv.isConnected)return;const col=cv.closest(".kginfo")||cv.closest("#kg82");if(!col)return;
+ const over=col.scrollHeight-col.clientHeight;if(over<=2)return;const h=Math.max(Math.round(H*.6),H-over-2);cv.style.height=h+"px";cv.style.width=Math.round(W*h/H)+"px";cv.style.marginLeft=cv.style.marginRight="auto";cv.style.display="block"}))}catch(e){}}
+function kg82Canvas(box,hRatio,hMax,hMin){const W=Math.max(240,Math.floor(box.clientWidth||300));const cap=Math.max(hMin||260,(innerHeight||800)*.56),room=kg82Room(box),k=room>cap?room/cap:1;
+ const H=Math.round(Math.max(Math.min(W*hRatio,hMax||520,cap),Math.min(W*hRatio,(hMax||520)*k,cap*k)));
  const cv=document.createElement("canvas");const r=Math.min(3,window.devicePixelRatio||1);cv.width=W*r;cv.height=H*r;cv.style.width=W+"px";cv.style.height=H+"px";cv.className="kg82cv";
- const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);box.appendChild(cv);
+ const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);box.appendChild(cv);if(k>1)kg82FitBack(cv,W,H);
  const at=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]};
  const client=(x,y)=>{const b=cv.getBoundingClientRect();return{x:b.left+x*b.width/W,y:b.top+y*b.height/H}};
  return{cv,g,W,H,at,client}}
+(function(){const st=document.createElement("style");st.id="kg82-fit";st.textContent=`
+#ov:has(> #kg82){padding-top:var(--kg82top,12px)!important}
+#ov:has(> #kg82)>#kg82{max-height:calc(100dvh - var(--kg82top,12px) - ${KG82_FIT.gap}px)!important}
+:where(.kv2) #ov>#kg82.mg.kg82{max-width:calc(100% - ${2*KG82_FIT.gap}px)!important}
+:where(.kv2) #kg82 .kgbody.kgpic-on{grid-template-columns:minmax(150px,min(36%,${KG82_FIT.picMax}px)) minmax(0,1fr)!important}`;document.head.appendChild(st)})();
 const KG82_SILK={};
 function kg82Silk(g,W,H,a,b){const key=[W,H,a,b].join("|");let c=KG82_SILK[key];
  if(!c){c=document.createElement("canvas");const r=Math.min(3,window.devicePixelRatio||1);c.width=W*r;c.height=H*r;const x=c.getContext("2d");x.setTransform(r,0,0,r,0,0);kg82Silk0(x,W,H,a,b);KG82_SILK[key]=c}
