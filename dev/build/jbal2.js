@@ -207,11 +207,11 @@ BAL.mort={on:1,playerFloorYears:0,
      ends instead through game-state events (nhường ngôi / phế / lật đổ — REIGN-END worker). Plots (BAL.mort.emp) unchanged. Everyone else keeps
      adult 45/15; her age-40 end (j3) unchanged. A save whose Emperor already rolled his lifespan keeps it (no reroll, jmort rule). */
   dice:{adult:{mean:45,sd:15,lo:15,hi:85},me:"adult",emp:{mean:70,sd:18,lo:30,hi:95},
-        kid:{risk:30/* conc-up3 30/11: 12 → 30, palace children die young of pox / fever / plague as in real courts (owner: control the population after conception) */,early:[[1,3,5],[3,6,3],[6,10,2]],adult:"adult"}}},
+        kid:{risk:40/* conc-up3 30/11: 12 → 30; CONC-UP4 (OD 30/11 ~13:25Z, named in the order): 30 → 40 — palace children die young of pox / fever / plague as in real courts (owner: control the population after conception) */,early:[[1,3,5],[3,6,3],[6,10,2]],adult:"adult"}}},
  oldFloor:0,thIllKeep:30,sudden:15,omen:[2,6],omenSt:[1,3],oldAge:55,thDanh:5,maidLoy:40,repl:{young:[22,8],adult:[40,10]},pre:{mo:12,ill:6,suc:2,omenSuc:3},acc:{me:.05,npc:.08,emp:.15},oddP:30,
  emp:{ass:.45,poi:.3,weak:1.2,foil:60,foilLo:20,foilHi:90,rumour:50,rumourMat:2,plotMo:[1,2]},
  illAge:[35,25,1.5],dieAge:[45,15,25],tired:{from:35,per:5,min:4},griefMo:6,griefIll:12,
- birth:{/* conc-up3 30/11 (owner: births easy, losses after): misX .62 → 1.5 (RV-E2-7 measured, j8 pregMonthP real code: a pregnancy with no protection is lost ≈ 41 % (LIVE .62 ≈ 20 %); an thai every month ≈ 24 %; with PREG-ROADS «Ngự y chăm thai» + an thai ≈ 13 %), newbornP 3 → 10; hardX kept 2 (bot with 3: she died in childbirth in 2 of 3 lives within ≈ 4 years) */misX:1.5,hardX:2,choiceP:35,hardDie:45,hardSuc:35,barrenP:8,stillP:3,stillSuc:20,stillAge:.5,newbornP:10,
+ birth:{/* conc-up3 30/11 (owner: births easy, losses after): misX .62 → 1.5 (RV-E2-7 measured, j8 pregMonthP real code: a pregnancy with no protection is lost ≈ 41 % (LIVE .62 ≈ 20 %); an thai every month ≈ 24 %; with PREG-ROADS «Ngự y chăm thai» + an thai ≈ 13 %), newbornP 3 → 10; hardX kept 2 (bot with 3: she died in childbirth in 2 of 3 lives within ≈ 4 years) */misX:1.5,hardX:2,choiceP:35,hardDie:45,hardSuc:35,barrenP:8,stillP:3,stillSuc:20,stillAge:.5,newbornP:15/* CONC-UP4 (OD 30/11 ~13:25Z, named in the order): 10 → 15 */,
   emp:{base:50,sung:.5,th:.2,heirNeed:15,boyGuess:50,boy:10,nhantu:10,datinh:5,mesac:5,lanhlung:-10,chamchinh:-5,hieuthao:2}},
  fate:{phiRank:4,homeRank:1,homeAge:30,homeP:50,tuanSung:60,tuanP:25,tuanDuc:50},
  /* D4 review/npc-death (owner OD:L641–643): ly = Phế phi họ Tần in Trường Môn viện: age when the game starts, floor = minimum years she lives
@@ -2565,8 +2565,10 @@ BAL.charge={C:{
  hd:{n:"Hại dung nhan",tier:"vua",band:3,pk:["tang vật"],wk:["lời khai người hầu"]},
  mh:{n:"Mưu hại tính mạng",tier:"nang",band:2,pk:["tang vật","dấu vết nơi ra tay"],wk:["lời khai người hầu","người tận mắt chứng kiến"]},
  vo:{n:"Vu oan giá họa",tier:"vua",band:2,pk:["thư từ giả mạo","dấu vết đồ bị cài"],wk:["lời khai kẻ được sai"]},
- tt:{n:"Tư thông",tier:"nang",band:1,pk:["tín vật, thư từ","sổ Kính sự phòng"],wk:["lời khai kẻ canh cửa","người tận mắt chứng kiến"]}},
- order:["tt","mh","vo","hd","mc","uh","il","vp"],
+ tt:{n:"Tư thông",tier:"nang",band:1,pk:["tín vật, thư từ","sổ Kính sự phòng"],wk:["lời khai kẻ canh cửa","người tận mắt chứng kiến"]},
+ /* PREG-ROADS (owner OD 30/11 ~06:00Z «tội khi quân» for hiding a pregnancy): a hidden pregnancy found out by someone else before she announces it */
+ kq:{n:"Khi quân giấu thai",tier:"vua",band:3,pk:["mạch án Thái y viện","sổ Kính sự phòng"],wk:["lời khai thái y"]}},
+ order:["tt","mh","kq","vo","hd","mc","uh","il","vp"],
  deed:{vp:"vp",il:"il",illbuy:"il",trip:"uh",batnat:"uh",uyhiep:"uh",steal:"uh",petsteal:"uh",thaopet:"uh",block:"uh",blockf:"uh",ksab:"uh",rumor:"uh",lygian:"uh",story:"uh",
   bribe:"mc",sbribe:"mc",sthreat:"mc",plot:"uh",old:"uh",caught:"uh",huydung:"hd",thathu:"hd",rash:"hd",pushp:"mh",phonghoa:"mh",
   xx:"vp",laydo:"uh",laydol:"uh",tyrob:"uh",tyrobl:"uh",tat:"uh",phatquy:"uh",nuoc:"uh",tea:"uh",ink:"uh",
@@ -2576,7 +2578,9 @@ BAL.charge={C:{
      deeds = the «thai không khớp sổ» row of Tư thông (table A, H), bribing Kính sự phòng = Mua chuộc */
   mlpoison:"mh",mlframe:"vo",mlhframe:"vo",mlbeat:"uh",ls:"tt",cyfake:"tt",cylie:"tt",cyforge:"mc",
   /* REAL-PROOF-2 (jcover): dealing with a witness is itself a deed — threat = Ức hiếp quấy phá, bribe = Mua chuộc, the attempt on a life = Mưu hại tính mạng */
-  wthreat:"uh",wbribe:"mc",wkill:"mh"},
+  wthreat:"uh",wbribe:"mc",wkill:"mh",
+  /* PREG-ROADS: hiding a pregnancy that someone found out = Khi quân giấu thai; buying the physician who cares for a pregnancy = Mưu hại tính mạng */
+  hidepreg:"kq",tycare:"mh"},
  tcStep:20,tcCap:2,bandWord:[2,5]/* chFind weight words: band ≤ [0] «tội nặng» · ≥ [1] «tội nhẹ» · else «tội vừa» */,srvHi:3,srvLo:1,matMid:2,matHigh:4,plantB:1,eyeCap:2,guardRk:4/* Phi (RANKS[4]) and up = Cung chủ, owner canon «Phi+ −1»; rv: was 5 = Quý phi */,guard:-1,missStep:1,missCap:6,
  fine:20,danh:-3,duc:-3,warnMat:2,accW:15/* Tố giác odds per piece of the proven charge (the j8 accuse weight per piece; rv: was typed in jcharge) */,
  /* charge-followups (b), D4 table A (reports/punish-reason.md): beside the charge's one punishment — Ức hiếp quấy phá: bồi uhPay lượng bạc to each person
@@ -2591,7 +2595,7 @@ BAL.charge={C:{
     deedAdd / deedOnce / mlCaught call). The weight = the evidence cap of that deed (jcharge chCapC) and its share of the «old» schemes. */
  actW:{poison:2,kpoison:2,slowpoison:2,pgift:2,musk:2,catswap:2,pond:2,pushp:2,kframe:2,frame:2,giahoa:2,plant:2,huydung:2,thathu:2,phonghoa:2,ksab:2,
   rumor:1,trip:1,lygian:1,bribe:1,block:1,blockf:1,steal:1,uyhiep:1,batnat:1,petsteal:1,thaopet:1,rash:2,laydo:1,laydol:1,tyrob:1,tyrobl:1,tat:1,phatquy:1,nuoc:1,tea:1,ink:1},
- w:{tryst:2,pm:2,caught:2,old:2,il:1,vp:1,xx:1,plot:1,illbuy:1,flirt:1,mangift:1,sbribe:1,sthreat:1,mlbeat:1,mlframe:1,mlhframe:1,cyfake:1,cylie:1,cyforge:1,wthreat:1,wbribe:1,wkill:2}};
+ w:{hidepreg:2,tycare:2,tryst:2,pm:2,caught:2,old:2,il:1,vp:1,xx:1,plot:1,illbuy:1,flirt:1,mangift:1,sbribe:1,sthreat:1,mlbeat:1,mlframe:1,mlhframe:1,cyfake:1,cylie:1,cyforge:1,wthreat:1,wbribe:1,wkill:2}};
 /* NGỰ HOA VIÊN AREAS (owner OD 24/11 ~15:40Z: second Dư đồ level, areas + head-counts, enter ONE area; plan dev/AREA_PLAN.md on review/ring-design-3; build jnhv.js, NHV-BUILD 25/11).
    vuon = the areas in garden-map order: acts = purposes from the j95 record (rule 1), net = nết pull for a plain walk (rule 3), x = crop of the stand-in garden painting
    for the area scene, hs = hotspot box on the garden map picture, cap = the one short line under the area row. near = overflow neighbours (rule 6); route = the Emperor's
@@ -2697,6 +2701,19 @@ BAL.charge.rkPlus=[0,0,0,1,1,1,2,2];/* owner 26/11 ~21:00Z: a plain COUNT by the
    names moved out of the evidence kinds pk). A found piece of a charge that still lacks witnesses goes to the witness store every other find
    (and always once its evidence is at the cap); presenting the charge spends its witnesses with its pieces. Same for her and for every NPC (law 1). */
 BAL.charge.wit={need:{nhe:0,vua:0,nang:1,tu:2},keep:8/* REAL-PROOF (owner 27/11 ~00:10Z): the most people kept per person and charge as «who really saw it» (t.wsee[c], jcharge chSawAdd); oldest drop first */};
+/* PREG-ROADS (owner OD 30/11 ~06:00Z «Câu 8 làm hết 3 ý đó»; laws 1/3/4/6): the three real roads of the «Báo hay giấu thai» card.
+   care = «Ngự y chăm thai»: the court physician (S.court.ty, a named person) cares for a KNOWN pregnancy until birth.
+     costM × BAL.thy.cost[rank] bạc once (the paid pulse visit price × costM); riskX = the natural miscarriage odds while he cares honestly (j8 pregMonthP);
+     badX = those odds while he is bought (a rival bribed him: jthaiy bribedBy, a j70 «Hại thai» plot through the physician, or a rival paid him off
+     here: buyP % a month for the most hostile rival who has buyBac bạc; she writes a «tycare» deed = Mưu hại tính mạng). npcP = % a month an NPC consort
+     with a known pregnancy and the bạc hires the same care (law 1). seeP = % a month her Tai mắt (per eye, cap seeCap) notice he was bought.
+   kq = «Khi quân giấu thai»: who finds a hidden pregnancy (a leak from the mạch án, seen at Thái y viện, a reader of the Kính sự phòng book, her own
+     Tai mắt on an NPC) holds the pieces of that charge at once (one real deed leaves its traces: chNeed). The belly showing while still hidden = proof
+     for the most hostile consort (bellyP %). Same for every consort (law 1). */
+/* care.suc = Sức the honest physician's «bồi bổ» gives; each visit (the hire tap and every month) picks ONE real result from the pool (law 2, OD L2732/L2733):
+   an thai this month (p.anthai, j8 halves the odds) · bồi bổ (Sức +suc) · finds a tainted gift in her chest = the ONE Giữ thai chest search (jgthai gtSoat, BAL.gthai.ev pieces against the giver; E2-N3-THAI-3).
+   E2-N3-THAI-3 (law 2): the hire is the Vừa variant «ngự y chăm thai» of the Giữ thai set (jgthai gtVua / gtNgy), no standalone card. */
+BAL.pgRd={care:{costM:4,riskX:.5,badX:1.5,buyP:20,buyBac:60,npcP:30,seeP:10,seeCap:60,suc:4},kq:{bellyP:60},father:{ev:1/* pieces of Tư thông her Tai mắt hold once they learn who fathered an NPC's child (j78 «father» secret) */}};
 /* REAL-PROOF-2 COVER (owner OD 27/11 ~00:15Z / ~00:24Z / ~00:38Z / ~00:50Z / ~00:57Z; jcover.js): every number of covering one's tracks, the same for her
    and every NPC. duc = Đức on ANY wicked deed (known or not) by the deed's weight — only where the road has no Đức cost of its own (ownDuc + ACT c.duc);
    danh = Danh when the deed is EXPOSED (caught red-handed / proven), by weight; trace.band = odds band (BAL.odds.cut) that a deed done in an action leaves
@@ -2748,3 +2765,29 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
 BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
 /* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
 BAL.kitReach={animMs:4000};
+/* E-N3-THAI (jgthai, law 4): «Giữ thai» + one «Cầu tự» set.
+   see  = added to oSee(t, ps) (the ONE caught odds) while pregnant, by guard tier [–, nhẹ, vừa, nặng]
+   m    = months the guard lasts by tier (× TUAN.length tuần); pond = the pond-push loss roll by guard tier (j9; [0] = the old 60)
+   v    = Vừa «Canh giữ long thai» price · n = Nặng «Xin che chở long thai» gift (odds / gate / gain / loss / months of che chở = BAL.ag.cx.hhShield)
+   cau  = Nặng «Cầu con»: price, odds bonus over Cầu tự (BAL.tw.g.prayO), months of both pray + fert · g = NPC goal weights (par3 provider)
+   E2-N3-THAI-3 (RV-E2-9 FAIL 1/3): trip = the «Ngáng chân» loss roll by guard tier (j9 trip; [0] = the old typed 25), the pond twin's ratios ·
+   ev = pieces the ONE chest search (gtSoat) gives against the giver of a found xạ hương (was BAL.pgRd.care.taintEv 1) ·
+   anX = the natural miscarriage odds × this in a month of an thai (j8 pregMonthP, was a typed /2). An thai and an HONEST ngự y (BAL.pgRd.care.riskX)
+   do not multiply: the stronger one counts (×min), so «An thai every month + ngự y» = either alone, never below LIVE's loss rate by stacking;
+   a BOUGHT ngự y (badX > 1) still worsens the month (× anX × badX). */
+BAL.gthai={see:[0,8,20,32],m:{1:1,2:2,3:3}/* RV-E2-9: an object by tier, not the literal [0,1,2,3] (one-core-guard reads every [0,1,2,3] index list in the game as a copy of it) */,pond:[60,50,35,20],trip:[25,20,15,8],ev:1,anX:.5,v:{bac:30},n:{bac:50,cx:1.25/* E2-N3-THAI-3 law 2: Nặng gift ≥ the ngự y price (BAL.pgRd.care, the dearest Vừa) × cx, so Tốn Nhẹ < Vừa < Nặng at every rank */},cau:{bac:70,suc:10,oB:20,m:3},g:{kid:3,safe:2}};
+/* CHILD HARM ROAD (CONC-UP4, owner OD 30/11 ~13:25Z; jkharm.js): NPC consorts plot against the Emperor's children with the real acts (j8 kpoison / pond /
+   kframe / ksab, musk on a known pregnancy), prepared + landed through the NPC mind road (plan, tell, caught, evidence, sentence), her children included (law 1).
+   w      threat of a child to a schemer: son / dau base; × eldest (eldest living son), × heir (Thái tử), × (1 + momRank × mother rank / 7), × apt when the
+          tư chất the palace knows (rumour tcR, else tc) ≥ aptHi; a công chúa × loved when the Emperor's fond ≥ fondHi; × young under ageMin (no act reaches
+          a baby; it still adds to the motive); unborn = the weight of a known pregnancy (musk)
+   perKid × (1 + perKid × (children − 1)) on every child of a mother of many (more children = more motive, the natural brake)
+   stake  × by the schemer's own children: a son of her own / only daughters / none;  trait = × by her nết;  friendW = × when she is close (thân) to the
+          mother;  oanDiv: × (1 + oán / oanDiv)
+   rate / pMax  one roll per consort per month: chance (whole points) = rate × Σ weights × stake × trait, at most pMax; hold = tuần a scheme already set
+          (its sent servant not gone yet) keeps her from setting another; j70her = 1: only a scheme on HER child becomes a j70 plot she can see and foil
+          (Mưu kế steps, evidence on the way); a scheme between two NPC mothers is prepared the plain way (j40 tell → due in a few buổi)
+   act    pick weights of the acts open on that child (× her persW): pond (age ≥ BAL.eff.j8.pondAge), kpoison / ksab (3+), kframe (son ≥ kframeAge), musk (unborn) */
+BAL.kidHarm={on:1,w:{son:3,dau:1,eldest:1.5,heir:1.5,momRank:.6,aptHi:70,apt:1.4,fondHi:60,loved:1.6,ageMin:2,young:.3,unborn:2},perKid:.5,
+ stake:{son:1.5,dau:1,none:.8},trait:{"Xảo quyệt":2,"Tham vọng":1.7,"Kiêu ngạo":1.2,"Kín đáo":1,"Khiêm nhường":.4,"Ân cần":.2},friendW:.3,oanDiv:50,
+ rate:5,pMax:90,hold:2,j70her:1,ageAct:3/* = the age j8 tKid lets kpoison / ksab reach (k.age ≥ 3) */,act:{pond:4,kpoison:4,kframe:.5,ksab:.5,musk:2}};/* CONC-UP4 tuned by dev/measure/pop-bot.js 20 lives × 10 y: living children ≈ 10–14 at 5 y, 14–18 at 10 y (report e2-conc-up4.md) */

@@ -199,7 +199,7 @@
 | label:Quyền Hoàng hậu 4/4 | Quyền Hoàng hậu 4/4 | ? | — | — | — | — | — | — | — | — | EXEMPT | — |
 | label:Quyền Hoàng hậu 4/5 | Quyền Hoàng hậu 4/5 | ? | — | — | — | — | — | — | — | — | EXEMPT | — |
 | label:Sai tai mắt dò nơi ở | Sai tai mắt dò nơi ở | ? | — | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | — | — | EXEMPT |
-| label:Sang Thái y viện xin bắt mạch | Sang Thái y viện xin bắt mạch | ? | — | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT |
+| label:Xin bắt mạch | Xin bắt mạch | ? | — | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT |
 | label:Sát hại 0/7 | Sát hại 0/7 | ? | — | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT | EXEMPT |
 | label:Sát hại 0/8 | Sát hại 0/8 | ? | — | — | — | — | — | — | — | — | — | EXEMPT |
 | label:Sát hại 0/9 | Sát hại 0/9 | ? | — | EXEMPT | EXEMPT | EXEMPT | — | — | — | EXEMPT | EXEMPT | EXEMPT |

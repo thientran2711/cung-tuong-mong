@@ -110,14 +110,21 @@ function pregFind(){if(!S||S.dead)return;if(!S.preg){S.pregUnk=0;return}if(!S.pr
 function pregHideM(){return BAL.preT.hideM}
 function pregCanHide(p){p=p||S;return !!(p&&p.preg&&!p.fake&&p.hidden&&!p.pregUnk&&!p.out&&p.preg<=pregHideM()&&!(p===S&&typeof isSrv==="function"&&isSrv()))}/* the servant road keeps its own hidden-pregnancy road (j42) */
 function pregHideLeft(p){p=p||S;return Math.max(1,pregHideM()*TUAN.length-pregWkN(p)+1)}
-function pregAnnRoad(act){const A=BAL.tw.g.ann;/* act: the Hành sự act card (Thành / Bại / Kèm rows) says it as «kèm:», the event card as «mất:» */return {fx:{sung:A[0],th:A[1]},x:`${act?"kèm":"mất"}: mọi phi tần ghen +${ghenN(A[2])}, kẻ ác biết ngươi có thai (có thể bỏ xạ hương hay mua chuộc bà đỡ tráo con)`,
- go:()=>{S.hidden=false;ghenAll(A[2],"ngươi mang long thai");log(`Ngươi báo tin có thai; mọi phi tần ghen +${ghenN(A[2])}.`)/* the Sủng / Thái hậu numbers: the choice line adds «Sủng a → b» (j3 logChoice) */}}}
-function pregHideX(){const A=BAL.tw.g.ann,n=pregHideLeft(S);
- return `được: kẻ ác chưa biết để bỏ xạ hương hay tráo con · mất: lỡ phần thưởng báo tin (Sủng và Thái hậu quý ngươi), ${n} tuần nữa bụng lộ thì phi tần vẫn ghen +${ghenN(BAL.ghen.preg)} · kèm: kẻ tra sổ Kính sự phòng đoán ra: ${chanceW(BAL.cyc.npcRead)} mỗi tháng, bị thấy ở Thái y viện: ${chanceW(BAL.thy.seenPreg)}`}
+function pregAnnRoad(act,short){const A=BAL.tw.g.ann;/* act: the Hành sự act card (Thành / Bại / Kèm rows) says it as «kèm:», the event card as «mất:» */
+ /* PREG-ROADS «giữ bí mật cha»: a pregnancy that does not match the book is checked once it is known (j22 affairMonth) */
+ const bk=S&&S.pregMismatch?", sổ Kính sự phòng bị tra mà lộ thai không khớp đêm thị tẩm":"";
+ return {fx:{sung:A[0],th:A[1]},x:`${act?"kèm":"mất"}: mọi phi tần ghen +${ghenN(A[2])}, kẻ ác biết ngươi có thai${short?"":" (có thể bỏ xạ hương hay mua chuộc bà đỡ tráo con)"}${bk}`,/* short: the Nặng road of the card (the iPad lift plate has a fixed height) */
+ go:()=>{S.hidden=false;S.pgAnn=1;ghenAll(A[2],"ngươi mang long thai");log(`Ngươi báo tin có thai; mọi phi tần ghen +${ghenN(A[2])}.`)/* the Sủng / Thái hậu numbers: the choice line adds «Sủng a → b» (j3 logChoice) */}}}
+/* PREG-ROADS (OD 30/11 ~06:00Z): Giấu's real sides — the father kept secret (j22: no book check while hidden), and «tội khi quân» once found out
+   (jpregroads pgKqFound: charge kq, the pieces to the finder; the punishment of its weight, chPunTxt) */
+function pregHideX(){const n=pregHideLeft(S);let pun="";try{pun=chPunTxt(S,"kq")}catch(e){}
+ return `được: kẻ ác chưa biết để bỏ xạ hương hay tráo con${S.trueFather?", giữ kín cha đứa bé (sổ Kính sự phòng chưa bị tra)":""} · mất: lỡ phần thưởng báo tin, không có ngự y chăm thai; bị lộ thì mắc tội khi quân giấu thai (${pun}) · kèm: kẻ tra sổ Kính sự phòng đoán ra: ${chanceW(BAL.cyc.npcRead)} mỗi tháng, bị thấy ở Thái y viện: ${chanceW(BAL.thy.seenPreg)}; ${n} tuần nữa bụng lộ`}
 const pregCard=rcpReg("pregFind",(h,canHide)=>{const card={ev:1,showOut:true,t:"Báo hay giấu thai",who:pDoc(),h};/* ev: an EVENT choice (KIT 28.6); showOut: law 3 (OD 30/11 01:24Z) — this one matter shows its Được / Mất before the tap */
  if(canHide&&pregCanHide(S)){const n=pregHideLeft(S),a=pregAnnRoad();card.h=h+`<p class="past">Còn ${n} tuần (hết tháng thứ ${kitNumVi(pregHideM())}) thì bụng lộ. Báo tin thì được thưởng; giấu thì kẻ ác chưa biết mà nhắm vào thai.</p>`;
-  card.opts=[{n:"Giấu thai",fx:{},x:pregHideX(),go:()=>{S.hidden=true;log(`Ngươi giấu thai: còn ${pregHideLeft(S)} tuần bụng mới lộ, phi tần chưa ai biết.`)}},
-  {n:"Báo tin cho Hoàng thượng",fx:a.fx,x:a.x,go:a.go}]}
+  card.opts=[{n:"Giấu thai",fx:{},x:pregHideX(),go:()=>{S.hidden=true;S.pgHW=1;log(`Ngươi giấu thai: còn ${pregHideLeft(S)} tuần bụng mới lộ, phi tần chưa ai biết.`)}},
+  {n:"Báo tin cho Hoàng thượng",fx:a.fx,x:a.x,go:a.go}];
+  /* PREG-ROADS law 2: one flat set Nhẹ Giấu · Vừa Báo tin · Nặng Báo tin + «Ngự y chăm thai» (Tốn bạc; jpregroads) */
+  if(typeof pgCareCost==="function"&&S.court&&S.court.ty){const cc=pgCareCost(S),a2=pregAnnRoad(0,1);card.opts.push({n:"Báo tin, xin ngự y chăm thai",fx:Object.assign({},a.fx,{bac:-cc}),x:`được: ${pgCareG()} · ${a2.x} · kèm: ${pgCareR()}`,go:()=>{a.go();/* E2-N3-THAI-3: the same act as the Giữ thai Vừa «ngự y chăm thai» variant (jgthai gtNgy) */if(typeof gtNgy==="function")log(gtNgy(S));else pgCareStart(S)}})}}
  else card.btn="Đã hiểu";return card});
 /* the hidden chip / Ân sủng cell opens the same card (owner OD 30/11 01:20Z (2): she can decide later) */
 function pregAskCard(){return pregCard(`<p>${pregTxt(S,true)}. Phi tần chưa ai biết.</p>`,true)}
