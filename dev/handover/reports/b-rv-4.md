@@ -41,3 +41,5 @@ Note: kit-no-overlap must be given the ROOT index.html (dev/index.html has no ch
 
 ## 3. review/kit-look-x bd8eb704 (B-HC-RING-4, test-only) → review/kit-look-x-rvb4 234a8e54 — PASS
 Old scan + reviewer-injected lag → FAIL 2 («gone» ✕, Fold + iPad); new scan PASS, new + LD_MUTATE=lag PASS; merged on LIVE 5b9b9830 cleanly.
+
+## 4. review/kit-plain-frame 6a207879 (B-KIT-TALK) → review/kit-plain-frame-rvb4 73340b58 — PASS (see MAIN_STATUS line)
