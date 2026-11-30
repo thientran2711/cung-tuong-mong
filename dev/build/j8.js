@@ -470,6 +470,13 @@ function fpLast(p,w){const W=w==null?(p.pregWk||0):w;const L=(p.nightLog||[]).fi
 function fpBook(p,w){const r=fpLast(p,w),who=p===S?"ngươi":p.name;return r.n?`Sổ Kính sự phòng ghi ${r.n} đêm thị tẩm của ${who}, đêm cuối cách ngày báo có thai ${r.gap} tuần`:`Sổ Kính sự phòng chưa ghi đêm thị tẩm nào của ${who}`}
 
 /* ================= THE MONTH FOR EVERY CONSORT ================= */
+/* PREG-DUE (owner 29/11 ~23:56Z/~23:58Z, CANON OVERWRITE): every pregnancy line reads ONLY «Mang thai N/T tuần» (hidden, to her: «Giấu thai N/T tuần»).
+   One core (law 4): T = BAL.preT.termM × tuần a month (TUAN); N = tuần of the term so far, on the same month count the birth uses (p.preg), so T − N = tuần left. */
+function pregTermW(){return ((BAL.preT&&BAL.preT.termM)||9)*TUAN.length}
+function pregWkN(p){p=p||S;if(!p||!p.preg)return 0;return (p.preg-1)*TUAN.length+((S&&S.tuan)||0)+1}
+function pregNT(p){return `${pregWkN(p)}/${pregTermW()} tuần`}
+function pregLab(p,hid){p=p||S;if(hid==null)hid=!!(p&&p.hidden&&!p.fake);return hid?"Giấu thai":"Mang thai"}
+function pregTxt(p,hid){p=p||S;return p&&p.preg?`${pregLab(p,hid)} ${pregNT(p)}`:""}
 function pregMonthP(p){if(!p.preg)return"";p.preg++;const me=p===S;
  if(p.fake){const noRec=fpNoRec(p);
   if(!me&&noRec&&roll(fpX().npcExit*(p.tamco||0))){p.preg=0;p.fake=0;p.hidden=false;ap(p,{sung:-fpX().exitSung});return `${p.name} báo sảy thai. `}/* two-way: her «Báo sảy thai» (j22) */

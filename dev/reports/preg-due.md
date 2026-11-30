@@ -1,0 +1,36 @@
+# PREG-DUE — report (worker PREG-DUE for MAIN 209; reviewer RV-212)
+
+PRIORITY #1 CHECK: OD L2869 (29/11 ~23:56Z/~23:58Z, CANON OVERWRITE, PARKED JOB (12) «PREG-DUE») | main 9b51ff5e: j19 HUD chip `th.${S.preg}`, j75 HUD rewrite «Có thai: tháng N · đang giấu», j15 chips «Có thai tháng N» / «Mang thai tháng N», j6, j21, j78, j68f, jkc | review/*: preg-rate-r1(-golive) = conception odds only, no due line | claims: none.
+KIT CHECK: reuses the existing parts only — HUD `.hc` chip (j19 `c()`), `chip()` on the person cards (j15/pcard), favour-book `.ef` row (j21), notes (noteAdd). No new part, no CSS.
+
+## Owner rule (verbatim, OD row 29/11 ~23:56Z + ~23:58Z)
+«Khi mà có thai á, không thấy ghi rõ là thai kỳ còn bao nhiêu tháng là sanh. … Đằng này không có thấy báo gì hết.» then «Ghi gì mà dài dòng, chỉ cần ghi là mang thai. Ví dụ như tổng 9 tháng 10 ngày của mình là bao nhiêu tuần, tôi ví dụ như là 50 tuần đi, mình mang thai được 3 tuần rồi thì ghi là mang thai 3/50 tuần là được rồi. Ghi gì dài dòng.»
+
+## What changed
+- ONE CORE (law 4), j8 (beside pregMonthP): `pregTermW()` = `BAL.preT.termM` (new key, 9 = the months of a full term; the birth comes when the month count passes it) × tuần a month (`TUAN.length` = 3) → **T = 27**. `pregWkN(p)` = `(p.preg − 1) × 3 + tuần-in-month + 1`, on the same month count the birth uses, so N runs 1…27 one per tuần and T − N = tuần left to the birth month (test checks every step). `pregNT(p)` = «N/T tuần», `pregLab(p,hid)` = «Mang thai» / «Giấu thai», `pregTxt(p,hid)` = «Mang thai N/T tuần».
+- Every pregnancy line now reads only the short form (law 11 scan — `grep` for `.preg` inside player text over dev/build):
+
+| place | before | after |
+|---|---|---|
+| HUD status chip (j19) | «Mang thai th.3» / «Giấu thai th.3» | «Mang thai 8/27 tuần» / «Giấu thai 8/27 tuần» |
+| HUD rewrite (j75) | «Có thai: tháng 3 · đang giấu» | removed (the j19 chip stands; still hidden until found) |
+| her own card chip (j15 selfCardHTML) + j75 chip() rewrite | «Có thai: tháng 3 · đang giấu» | «Mang thai 8/27 tuần» / «Giấu thai …»; hidden until found (S.pregUnk) in place; the j75 chip() wrapper removed |
+| rival card + person popup chip (j15 rvCard, popCard) | «Có thai tháng 5» | «Mang thai 14/27 tuần» |
+| Sổ thị tẩm row (j21 favorBook, = Hậu cung list) | «có thai» | «Mang thai 14/27 tuần» |
+| Sổ ghi note (j21 noteAdd) | «…, có thai» | «…, Mang thai 14/27 tuần» |
+| secret learned by spies (j78) | «X đang giấu thai, đã được 5 tháng.» | «X giấu thai 14/27 tuần.» (j78Nang still turns it into «Nàng ta giấu thai …») |
+| rumour check result (j68f) | «quả có mang (tháng 5)» | «quả có mang (Mang thai 14/27 tuần)» |
+| Kính sự lines (jkc ×2) | «đang mang thai» / «mang thai» | «Mang thai 14/27 tuần» |
+| discovery card + log (j75 pregFind) | «…đã có thai, đang tháng thứ 3.» | «…đã có thai. Mang thai 8/27 tuần.» |
+| act tab (j6) | «Mang thai tháng 3 · tháng hiểm» | short form (the variable is unused there; kept consistent) |
+
+Left as is (not a pregnancy status line): odds words «có thai: <odds>» (chance to conceive), item / deed text («Dùng khi có thai…»), reason words in punishments («đang có thai»), the servant road (j42 «tháng x/3 · tháng thứ 3 thì lộ» = a 3-month exposure timer, not a term — MAIN may rule).
+
+## Tests
+- `node dev/test/preg-due.js dev/index.html` → **PASS** (Fold 755x1000 + iPad 1180x820): T = 27 from BAL; N steps 1…27; HUD, her card, rival card, Sổ thị tẩm row, Sổ ghi note, j78 secret + j78Nang; hidden → «Giấu thai»; not yet found → no chip; old wording gone from the build; no page errors.
+- `node dev/test/preg-rate.js` → FAIL «peak notice not logged» — the SAME failure on untouched base 9b51ff5e (pre-existing, not this branch).
+- Stills looked at (dev/shots/preg-due, not in git): hud-fold (chip «Mang thai 8/27 tuần» in the top row, fits), hud-ipad, rows-ipad (Sổ thị tẩm rows). The «!» news badge (#kntbox) moves left as the top row grows; measured overlap with the HUD chips = 0 px on Fold / iPad 1180 / iPad 1366, with and without the chip.
+- Kit scan: see the last line below.
+
+## Notes for MAIN
+- The «Có thai (năm)» cell in the Ân sủng panel still shows the chance to conceive while she is pregnant (pre-existing, not a pregnancy line) — could hide it while pregnant; not done (feature freeze).
