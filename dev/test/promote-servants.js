@@ -85,7 +85,7 @@ const clearQ=async p=>{for(let i=0;i<3;i++){await p.evaluate(()=>{if(!document.g
  if(OLD){const ctx=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'});await ctx.addInitScript(()=>{window.__nlInner=1});const p=await ctx.newPage();
   await boot(p,OLD);const sav=await p.evaluate(()=>{S.rank=4;return JSON.stringify(ser())});await ctx.close();
   const c2=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'});await c2.addInitScript(()=>{window.__nlInner=1});const q=await c2.newPage();const e2=[];q.on('pageerror',e=>e2.push(e.message));
-  await boot(q,URL);const r=await q.evaluate(sv=>{try{deser(JSON.parse(sv));render();const s=S.staff[0];const ev=servRanks();spOpen(s);const n=Q[0]&&Q[0].opts.length;Q.length=0;tab="staff";render();return{ok:true,n,proud:s.proud==null}}catch(e){return{err:String(e)}}},sav);
+  await boot(q,URL);const r=await q.evaluate(sv=>{try{deser(JSON.parse(sv));render();const s=S.staff[0];const ev=servRanks();spOpen(s);/* RV-E2-3: an old save over the new table (OD 30/11) first gets the Nội vụ phủ notice (capTrim, law 6c); the Đề bạt card is the first card with roads */const C=Q.find(q=>q&&q.opts);const n=C&&C.opts.length;Q.length=0;tab="staff";render();return{ok:true,n,proud:s.proud==null}}catch(e){return{err:String(e)}}},sav);
   await q.waitForTimeout(300);ok(r.ok&&r.n===2&&!e2.length,'old save (origin/main) loads; monthly + Đề bạt card work',{r,e2});await c2.close()}
  await b.close();ok(!errs.length,'no page errors',errs.slice(0,4));
  for(const t of T)console.log(t.join(' | '));const f=T.filter(t=>t[0]==='FAIL').length;console.log(`${T.length-f}/${T.length} PASS`);process.exit(f?1:0)})().catch(e=>{console.error(e);process.exit(2)});

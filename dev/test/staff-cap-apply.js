@@ -39,10 +39,10 @@ const T=[];const ok=(c,n,x)=>T.push([c?'PASS':'FAIL',n,x==null?'':String(x).slic
    const before=S.staff.map(s=>({sid:s.sid,name:s.name}));const sv=JSON.stringify(ser());Q.length=0;deser(JSON.parse(sv));render();refillPool();refillPool();
    const h=hhHas(S),c=capOf(S),told=__T.told(),mine=new Set((S.staff||[]).map(s=>s.sid));
    const all=allServ().concat(Object.values(S.npool||{}).flat());
-   const gone=before.filter(s=>!mine.has(s.sid)).map(s=>{const w=all.find(x=>x.sid===s.sid);const o=w&&ownerOf(w);return{n:s.name,where:o?(o===S?'her':o.name):(w?'pool':'NOWHERE'),went:w&&w.went}});
+   const gone=before.filter(s=>!mine.has(s.sid)).map(s=>{const w=all.find(x=>x.sid===s.sid);const o=w&&ownerOf(w);return{n:s.name,where:o?(o===S?'her':o.name):(w?'pool':'NOWHERE'),went:w&&w.went,face:!(w&&w.fid)||figUsed().includes(w.fid)/* RV-E2-3: she still lives, so her face stays held */}});
    return{h,c,gone,told:told.map(t=>t.kind+':'+t.txt.slice(0,240))}},[loy,room]);
   const named=r.gone.every(g=>r.told.some(t=>t.includes(g.n.split(' ').pop())&&(g.where==='pool'?/Nội vụ phủ chờ chia việc/.test(t):t.includes(g.where))));
-  ok(r.h[0]<=r.c[0]&&r.h[1]<=r.c[1]&&r.gone.length>=1/* the queen also receives her named elder (jstaff post, counts as a maid) */&&r.gone.every(g=>g.where!=='NOWHERE'&&g.where!=='her')&&(room?r.gone[0].where!=='pool':true)&&named,`law 6c old save HH 5+2 -> 4+2 (${tag}): the maid who leaves still exists and the notice names where`,JSON.stringify(r));}
+  ok(r.h[0]<=r.c[0]&&r.h[1]<=r.c[1]&&r.gone.length>=1/* the queen also receives her named elder (jstaff post, counts as a maid) */&&r.gone.every(g=>g.where!=='NOWHERE'&&g.where!=='her'&&g.face)&&(room?r.gone[0].where!=='pool':true)&&named,`law 6c old save HH 5+2 -> 4+2 (${tag}): the maid who leaves still exists and the notice names where`,JSON.stringify(r));}
  /* 3. roomFor = FIGIX identity pool, independent of the old face files */
  const r3=await p.evaluate(()=>{__T.fresh('muoi');const fav=Object.keys(FAV).length,favOk=Object.entries(FAV).filter(([k,v])=>v===1&&k[0]!=='@').length;
   return{fav,favOk,maid:Object.keys(FIGIX.maid||{}).length,mama:Object.keys(FIGIX.mama||{}).length,eun:Object.keys(FIGIX.eunuch||{}).length,rm:roomFor('maid'),re:roomFor('eunuch')}});
