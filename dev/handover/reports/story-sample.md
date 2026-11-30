@@ -159,3 +159,15 @@ Note for the coder: the new `!canHide && S.preg>3` line only re-says what j8.js:
 - Pattern to apply to every scene family (law 11, the whole group): sense opening → one spoken line in the right voice (`hon()` / trẫm / nô tài) → hook line in *past*; result cards one fact per line.
 - Two small truth fixes surfaced on LIVE: «mưa xuân» in every night whatever the season (Scene 2), and the «Phát hiện có độc» / «Mang tội» cards glued into one long line (Scenes 5, 6).
 - If approved: a worker applies it as a text-only patch, then runs `node dev/test/text-hygiene.js --static` (no new fault) and checks the cards on Fold 755x1000 + iPad 1180x820.
+
+---
+
+## HANDOVER — the 2 LIVE faults (MAIN 213 order 30/11 05:45Z; it reached STORY-SAMPLE only at 05:55Z, after the fix was already pushed)
+
+1. **«mưa xuân» on every night.** `dev/build/j8.js:434` (night2, warm night) ends «…chỉ còn tiếng mưa xuân trên mái ngói» in every season and every weather (law 6). Related: 21 composed seeds (18 j68 + 3 j7) have month gates that spill outside the game's SEASON (j1: Xuân 1–3, Hạ 4–6, Thu 7–9, Đông 10–12). Also j68c.js `j68cV` ignores opener needs, so «Nắng hè gắt…» can open a snow scene (216 of 5413 opener×scene pairs).
+2. **Glued facts on result cards (law 3, OD:L83).** «Phát hiện có độc» (`jpoison.js:91`) and «Mang tội» (`jtruth.js:119`) each put several facts in one line. The same fault is on j92:349 and j92:399, j42:332 and j95:459. The «Mang tội» card also says «mang tội **vu** dùng bùa ngải» (should be «tội dùng bùa ngải»).
+
+**State:** a complete fix already exists, not reviewed and not merged: branch `review/story-truth-fix` @ 08f641ff (on LIVE a2e40e74). Its report is `dev/handover/reports/story-truth-fix.md` on that branch.
+- **Done:** text-hygiene PASS, the new season-truth-scan goes from 21 to 0, build OK, runtime checked on Fold + iPad.
+- **Still open:** Fold/iPad screenshots.
+- **Choices:** review and land it, or drop the branch. STORY-SAMPLE did not delete it.
