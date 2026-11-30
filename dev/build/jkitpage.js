@@ -69,7 +69,7 @@ function kitPgEvOpts(){const W=o=>word(o);const O=[{n:"Gói bánh ú dâng Thái
   {n:"Theo cha mưu đại sự",fx:{},x:`${W(20)} · thành: Hoàng hậu bị phế, Danh +10 · hỏng: cả họ bị tru di`}];
  return `<div class="opts kitpg-ev">${O.map((c,i)=>`<button class="opt" data-m="${i}" data-khide="1" data-kitsample="ev${i}">${c.n}<small>${typeof dilLine==="function"?dilLine(c):c.x}</small></button>`).join("")}</div>`}
 /* K-TIER-ROWS (review/kit-tier-rows-r1): three faces built from lines the way a door / tier row reads them (jdf doorLineOf: prices without a minus, marks for signs); numbers from BAL (law 4) */
-function kitPgTierRows(){const W=o=>word(o),G=BAL.kitpage.demo.gift;const O=[{n:"Uy hiếp đòi bạc",x:`${W(50)} · tốn: ${BAL.time.cost.harm} khắc, Bạc ${G.bac} · thành: Bạc +++ · kèm: người được sai bị bắt thì khai ra ngươi (nàng nắm ${BAL.eff.j9.evN} chứng cứ) · hỏng: Danh −−`},
+function kitPgTierRows(){const W=o=>word(o),G=BAL.kitpage.demo.gift;const O=[{n:"Uy hiếp đòi bạc",x:`${W(50)} · tốn: ${BAL.time.cost.harm} khắc, Bạc ${G.bac} · thành: Bạc +++ · kèm: người được sai bị bắt thì khai ra ngươi (nàng nắm chứng cứ) · hỏng: Danh −−`},
   {n:"Truyền thái y",x:`${W(45)} · tốn: Bạc ${G.bac} · thành: khỏi bệnh · hỏng: lần chữa sau dễ khỏi hơn`},
   {n:"Đem trâm đổi lại · vừa",it:"Trâm ngọc bích",x:"thành: món đồ về lại rương · mất: Trâm ngọc bích ra ngoài cung"}];
  return `<div class="opts kitpg-ev">${O.map((c,i)=>`<button class="opt" data-m="${i}" data-khide="1" data-kitsample="tr${i}"${c.it?` data-tonit="${c.it}"`:""}>${c.n}<small>${typeof dilLine==="function"?dilLine(c):c.x}</small></button>`).join("")}</div>`}
