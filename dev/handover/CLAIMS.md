@@ -988,3 +988,4 @@ B-RV-3 (reviewer opus BIG: kit-tier-rows-r3 e6b7942b, then maid-accuse r2, coop 
 B-MAID-ACCUSE-2 (N7 r2: rcv faces via keeper r3 + x lines real result + maid portrait; successor of 6dkS6ojS) | review/maid-accuse-r1 38c0576f0 | session_01N1tNP4KN5ykVz4o3J1aKyj | RUNNING | 30/11 12:47Z
 RV-E2-17 (re-reviewer review/conc-up3-r2 fa83c52d) | reports/conc-up3-rv2-e2.md | session_01DgYSWmsgkZebj9AE6Cn8jT (opus, Foreman E2 c1) | RUNNING | 30/11 12:52Z
 E2-J4-TEST (MAIN 215 ticket act-merge-j4.test.js null .click) | review/e2-j4-test | session_01DgYSWod5UVKfwYwgKKCtSP (sonnet, Foreman E2 c1) | RUNNING | 30/11 12:36Z
+RV-E2-18 (re-reviewer review/d-evid-door a0eed564, Foreman D area) | reports/d-evid-door-rv2-e2.md | session_01DgYSWn9DPthWEL8epBdtiz (opus, Foreman E2 c1) | RUNNING | 30/11 13:08Z
