@@ -163,6 +163,13 @@ if(typeof logChoice==="function"){const lc0=logChoice;logChoice=function(m,c,b0,
     if(idx.length){const used=j.vu["f:"+k]||[];let pool=idx.filter(i=>!used.includes(i));if(!pool.length)pool=idx;let best=99,cand=[];
      for(const i of pool){const n=typeof evHistSeen==="function"?evHistSeen(`j71:f:${k}:${i}`):0;if(n<best){best=n;cand=[i]}else if(n===best)cand.push(i)}if(cand.length)return pick(cand)}}catch(e){}}
    return v0.call(this,k,noC)}}
+ /* a contest's sign-up card never lands on another festival's day (MAIN 212 / FEST-FAVOR robot: the Tết feast sign-up came on Lạp bát, the
+    Thất tịch one on Hội Phượng): the feast invitation (j71 fxInvite7, «đầu tháng» before the feast) comes on the first tuần of that month with no
+    festival; the deadline stays (the feast is the month after) and it is sent once a year as before (j.fxi) */
+ const invT=m0=>{for(let t=0;t<3;t++){let f=null;try{f=festAt7(m0,t)}catch(e){}if(!f)return t}return 0};window.evcInvT=invT;
+ if(typeof fxInvite7==="function"){const fi0=fxInvite7;fxInvite7=function(){if(!evcOn())return fi0.apply(this,arguments);try{const j=j7s();
+   for(const kk in FX7){const F=FX7[kk];const m0=F.m===1?12:F.m-1;if(S.month!==m0||S.tuan!==invT(m0))continue;const y=F.m===1?S.year+1:S.year;j.fxi=j.fxi||{};if(j.fxi[F.f]===y)continue;j.fxi[F.f]=y;
+    const d=mkP("j71x",{kk,y,sd:1+R(1e6)});if(d)return{t:`${F.n} · Lời mời`,h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,must:1}}}catch(e){console.error("evb fxInvite",e)}return null}}
  if(typeof fPlan7==="function"){const p0=fPlan7;fPlan7=function(){try{if(evcOn()){const n=nextT7(),f=festAt7(n.m,n.t);if(f&&FV7[f.k]&&ctOn(f.k)&&fxOf(f.k)){
     /* the feast is this festival's contest: no j71 plan (no 2nd invitation, no 2nd contest card) */const j=j7s();j.plans=j.plans||{};const P=j.plans[f.k];if(!(P&&P.y===n.y))j.plans[f.k]={y:-1,pp:null,me:0,fx:1};return null}}}catch(e){}
    return p0.apply(this,arguments)}}

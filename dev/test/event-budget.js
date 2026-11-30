@@ -66,6 +66,12 @@ const [,,PAGE]=process.argv;
   ok(evcCtFx("newyear")==="sac"&&evcCtFx("thattich")==="tai"&&!evcCtFx("trungthu")&&!evcCtFx("phoenix"),"Tết / Thất tịch: the feast (FX7) is the contest of the day");
   try{const nt=nextT7,fa=festAt7;let r1,P;nextT7=()=>({m:1,t:0,y:S.year+3});festAt7=()=>Object.assign({k:"newyear"},FEST.newyear);try{if(j.plans)delete j.plans.newyear;r1=fPlan7();P=j.plans&&j.plans.newyear}finally{nextT7=nt;festAt7=fa}
    ok(r1==null&&P&&!P.pp,"Tết: no second j71 invitation / plan (one sign-up card: the feast j71x)");if(j.plans)delete j.plans.newyear}catch(e){ok(false,"newyear plan threw "+e.message)}
+  {const fa=(m,t)=>{try{return festAt7(m,t)}catch(e){return null}};const tT=evcInvT(12),tS=evcInvT(6);
+   ok(!fa(12,tT)&&!fa(6,tS)&&tS===1,`feast sign-up cards come on a tuần with no festival (Tết: tháng chạp tuần ${tT}, not Lạp bát / Giao thừa; Thất tịch: tháng sáu tuần ${tS}, not Hội Phượng)`);
+   const sm=S.month,st=S.tuan,j=j7s();const fx0=j.fxi;j.fxi={};S.month=6;S.tuan=0;const a=fxInvite7();S.tuan=tS;const b=fxInvite7();const c=fxInvite7();S.month=sm;S.tuan=st;j.fxi=fx0;
+   const bad=BAL.evc.ctFest.filter(k=>!evcCtFx(k)).filter(k=>{const f=FEST[k];let m=f.m,t=f.t[0]-1;if(t<0){t=2;m=m===1?12:m-1}return !!fa(m,t)});
+   ok(!bad.length,"festival-contest invitations (j71i, the tuần before Hội Phượng / Trung thu) never land on another festival's day "+bad.join(","));
+   ok(!a&&b&&b.pid==="j71x"&&b.must&&!c,"Thất tịch sign-up: none on Hội Phượng day, one on the next free tuần, once a year")}
   ok(fDay7("thattich")==null,"Thất tịch day: no second j71 card (the feast contest is the card)");
   /* gap: another contest's last day, and the calendar contest days */
   const L0=B.ctFest;B.ctFest=[];S.evcCtD={w:wk(),k:"f:phoenix"};ok(evcCtNear(wk()+1,"seat")&&!evcCtNear(wk()+B.ct.gap,"seat")&&!evcCtNear(wk()+1,"f:phoenix"),`a Tranh ghế round waits inside ct.gap ${B.ct.gap} of another contest's day (not of its own rounds)`);B.ctFest=L0;S.evcCtD=null;
