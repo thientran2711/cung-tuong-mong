@@ -260,7 +260,7 @@ function showChoice(){const x=X();if(!x||x.dlg)return;x.dlg=1;const t=entOf(x.t)
  /* review/night-tray-rv207 (law 11): the flip choice names the ledger's played night like the scene before it */const nfNight=()=>{try{return typeof window.ldNightName==="function"?window.ldNightName():""}catch(e){return""}};
  if(x.role==="def"){const ok=typeof stealShown==="function"?stealShown(S,"keep"):nfOdds(S,"keep");
   h=`<p>Thẻ bài của ngươi được lật. Kẻ khác có thể tranh mất ${nfNight()?`đêm ${nfNight()}`:"đêm nay"}; ngươi có giữ chân Hoàng thượng không?</p>${clk()}`;
-  o=[{n:"Giữ chân Hoàng thượng",fx:{},showOdds:true,x:`${word(ok)} · thành: ai tranh đêm của ngươi cũng khó thêm ${B().keep.rung} bậc, giữ được đêm thì ${sgStat(B().keep.gain)} · hỏng: không mất gì`/* RV-E2-10: «; không ai giành được thì …» fell into the kit GHI CHÚ behind «!» — the Sủng gain now sits on the face (law 3) */,go:()=>mine("keep")},
+  o=[{n:"Giữ chân Hoàng thượng",fx:{},showOdds:true,x:`${word(ok)} · thành: ai tranh đêm của ngươi cũng khó thêm ${B().keep.rung} bậc, ${sgStat(B().keep.gain)} khi giữ được đêm · hỏng: không mất gì`/* RV-E2-10: «; không ai giành được thì …» fell into the kit GHI CHÚ behind «!» and «… thì Sủng ++» was cut on iPad — the Sủng gain now leads its own Thành line (law 3) */,go:()=>mine("keep")},
      {n:"Thôi",fx:{},go:()=>mine(null)}]}
  else{h=`<p>${nfNight()?`Đêm ${nfNight()},`:"Tối nay"} thẻ bài của ${NM(t)} được lật. Ngươi có ra tay giành ${nfNight()?"đêm ấy":"đêm nay"} không?</p>${clk()}`;
   o=attOpts(t,mine)}
