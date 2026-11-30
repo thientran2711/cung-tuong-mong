@@ -409,11 +409,12 @@ Object.assign(BAL.mgFx,{popMax:30,/* huong-cue: longest pop / verdict kept as wo
 /* mg-craft-hoa (owner OD 20/11 ~08:15Z, design MG_CRAFTS.md §3): Cắm hoa «Chọn mùa · cắt cành · nghiêng thế» (jcraft_hoa.js). Levers = [ease 0, ease 5] through mgLev:
    ghost = share of the ruler ticks / lean fan shown · cutTol = length error that still counts full (share of the target) · angTol = lean error in degrees that counts full ·
    alike = off-season look-alikes in the tray of 6 · sway = stem wobble while it is turned (share of half a turn) · limStem = ms per stem of the vase (clock = stems × this).
+   HOA-FIX (owner OD 30/11 ~02:15Z): band = half-width of the lit cut band (share of the target length; 0 = one exact lit mark) · fan = half-width in degrees of the lit lean fan (0 = one exact lit ring); a band / fan sits off-centre by a random share up to .6 of its half-width, so at harder boards it says «about here», never the answer.
    BAL.mgTier.hoa: n = stems of the 3 vases (+ mgMore, at most maxMore) · thien = Thiên length in vase heights · k = Nhân/Thiên, Địa/Nhân · guest = guest stems ÷ the Nhân (odd) / Địa (even) they hang off ·
    ang = lean degrees per stem, signed (Thiên, Nhân, Địa, guests) · cut = uncut stem in vase heights · zero = the error (× its tolerance) at which a part scores 0 · seat = mouth radius in vase heights ·
    w = score weights (season, length, lean, balance) · wrong = season share lost per wilted pick · balTol = balance error (share of the stem lengths) that scores 0 · judgeMs = pause on the stars. */
 BAL.mgTier.hoa={n:[3,4,5],maxMore:2,thien:1.5,k:[.75,.75],guest:[.85,.85,.65,.65],ang:[-10,45,-75,25,-50,60,-30],cut:2.2,zero:3,seat:.4,w:{sea:.2,len:.4,ang:.3,bal:.1},wrong:.5,balTol:.35,judgeMs:1500};
-BAL.mgTier.tut={part:.2,ms:60000,back:1100,lead:260};/* lead = ms before a timing game's right moment that the hand says «chạm» (KG82.hint: rhythm, aim), a reaction time */
+BAL.mgTier.tut={part:.2,ms:60000,back:1100,lead:260};BAL.mgTier.step={ms:1800};/* MG-TAP-A: how long a move's «đúng / chưa đúng» stays in the step line (j82 kgGuide / kgSay) *//* lead = ms before a timing game's right moment that the hand says «chạm» (KG82.hint: rhythm, aim), a reaction time */
 /* mg-craft (owner OD 20/11 ~08:15Z "4 cái game mà chơi cái kiểu mà đồ nét chữ … boring lắm": each craft its OWN real mechanic; design dev/design/MG_CRAFTS.md):
    the board levers of the four craft boards, each [at ease 0 (hard), at ease 5 (easy)], read through mgLev(env, kind, name) — ONE CORE: no board number is typed in
    the engines. Each kind's builder adds knobs ONLY inside its own block. Kind keys, kG / kAdj, cal.k and the hand band are unchanged (MAIN ROOT-75 order).
@@ -431,7 +432,7 @@ BAL.mgTier.tut={part:.2,ms:60000,back:1100,lead:260};/* lead = ms before a timin
 Object.assign(BAL.mgTier.lev,{
  td_cong:{beat:[440,850],win:[20,65],near:[2,2],st:[3,3],alike:[3,0],sway:[.02,0],peek:[3000,40000],wC:[.35,.35],wS:[.65,.65],lim:[18000,30000],fast:[.8,.8],keep:[.6,.6]},/* td_cong tune 21/11 (Công lesson kG 1.3; mg-bots skilled graded Dễ/Vừa/Khó 8.8 / 8.1 / 5.4 vs the old dotted-line trace 9.3 / 7.9 / 5.5): beat 520→440 | 900→850 · win 45→20 | 75→65 · lim ease-0 30000→18000 */
  ve:{place:[.012,.14],tones:[5,3],ramp:[220,2600],dry:[150,30000],peek:[3000,40000],bleed:[.07,.03],flick:[420,420],holdMin:[40,40],reach:[1.1,1.5],wPlace:[.5,.5],wTone:[.4,.4],wClean:[.1,.1],lim:[7000,9500],limBase:[8000,10000],fast:[.5,.7],keep:[.6,.8]},/* mg-craft-ve «Thủy mặc» [ease 0, ease 5]: place = hit radius, share of the scroll width · tones on the stone · ramp = ms for the brush to pass every tone · dry = ms before the loaded brush pales one tone · peek = ms the master's sample stays unrolled (a tap re-opens it) · bleed = blot radius share · flick = ms a person takes to flick (bot oracle) · holdMin = ms a press counts as loading · reach = flick hit radius × the layer's radius · wPlace/wTone/wClean = score parts · lim/limBase = ms per motif / fixed · fast/keep = mgPace */
- hoa:{ghost:[0,1],cutTol:[.12,.15],angTol:[16,20],alike:[3,0],sway:[.01,0],limStem:[10000,17000]}});
+ hoa:{ghost:[0,1],cutTol:[.12,.15],angTol:[16,20],alike:[3,0],sway:[.01,0],limStem:[10000,17000],band:[.22,0],fan:[22,0]}});
 Object.assign(BAL.mgTier.lev.kim,{folds:[8,4],holes:[2,2],size:[.11,.13],place:[.09,.17],peek:[4000,60000],alike:[2,0],lim:[30000,50000],extra:[.4,.4]});
 /* danh-balance (ONE CORE, owner 16/11 07:25Z): every Danh gate that was a typed number now reads BAL.danhG, and the succession
    condition rows read BAL.succN; values unchanged. forget: j3 "Bị bỏ quên" (Sủng ≤0 and Danh ≤ forget at the two lowest ranks →
@@ -1370,7 +1371,11 @@ BAL.net.n.wdPawn={"Kín đáo":1,"Khiêm nhường":1,"Ân cần":1,"_":0};
 BAL.net.n.meetW={"Ân cần":1.6,"Nhiều chuyện":1.8,"Xu nịnh":1.4,"Nóng nảy":1.2,"Lạnh lùng":.4,"Kín đáo":.6,"Kiêu ngạo":.8,"_":1};
 /* the person-dialog chat options (j9 topicOpts, j2 Khiêu khích): ONE table read by her options AND by the same options an NPC uses on her (AG-MEET, jgreet:
    mirrored, she is the judge). Gains are × chatF (fewer each repeat). praise odds = od(o + the speaker's Tài / div); foe = oán a third must hold to warn. */
-BAL.talk={health:4,praise:{o:60,div:5},praiseFail:2,secret:10,secretBond:30,gossip:{hit:8,miss:3,oan:5,tell:50,tellOan:10},warn:{hit:10,miss:2,oan:10},provoke:{rel:15,ghen:10,danh:1}};
+/* TALK-MERGE r2 (MAIN 212 ruling 30/11 ~03:45Z, law 2 «cost and result rise together»): the regard («quý») a way of the talk set gives, by tier, so the kit
+   marks rise NHẸ «+» < VỪA «++» < NẶNG «+++» (BAL.mark.cut, rel big 10: «+» ≤ 2.5 < «++» ≤ 15 < «+++»). nhe = the most a NHẸ talk topic adds (her talk and
+   the NPC's same topics: P3T / TW deeds; their other gains stay), vua = «Giúp đỡ nàng» (Bạc 20), nang = the least a gift between consorts adds («Tặng quà», a piece). */
+BAL.ts={talk:{rel:{nhe:2,vua:10,nang:16}}};
+BAL.talk={health:4,praise:{o:60,div:5},praiseFail:2,secret:7/* TALK-MERGE law 2 (MAIN 210 Q4): a NHẸ talk topic (1 khắc) gains less than VỪA «Giúp đỡ nàng» (Bạc 20: +10) and NẶNG «Tặng quà» (a piece: +12): 10→7 */,secretBond:30,gossip:{hit:8,miss:3,oan:5,tell:50,tellOan:10},warn:{hit:10,miss:2,oan:10},provoke:{rel:15,ghen:10,danh:1}};
 /* AG-ALL day plan (jagday.js; design dev/handover/reports/ag-all.md §10, owner OD 17/11 ~13:40Z): at the start of each day every NPC draws her
    plan (buổi by buổi: place + deed + goal); replan: when her top need changed or something touched her (the player's deed aimed at her, her own
    deed failed, an event) she weighs new vs keep on the need × 100 scale: keep + need (she holds to her plan), new + touch when touched; no change → she keeps her plan */
@@ -1436,7 +1441,7 @@ Object.assign(BAL.ag.day,{intentW:3});/* the 2nd goal of the day = BAL.ag.why.g3
            his mood × trait tr; th = the Thái hậu's (regard = her Thái hậu value) */
 BAL.ag.cx2={flat:{get o(){return BAL.odb.j2.odO_12},sd:5,w:{"sung":3},l:{"sung":-1},disc:25,g:{"sung":3}},true:{get o(){return BAL.odb.j2.odO_13},dd:3,nt:10,w:{"sung":2,"danh":2},l:{"sung":-2},disc:50,g:{"sung":2,"danh":2}},
  show:{c:{"suc":-5},get o(){return BAL.odb.j2.odO_14},k:10,w:{"sung":4,"danh":1},l:{"danh":-2},g:{"sung":4,"danh":1}},favor:{min:30,get o(){return BAL.odb.j2.odO_15},sd:3,w:{"bac":60},l:{"sung":-4},angry:40,g:{bac:6}},
- court:{get o(){return BAL.odb.j2.odO_16},td:2,thi:3,w:{"sung":4,"danh":3},l:{"sung":-2},g:{"sung":4,"danh":3}},vent:{pg:50,c:{"duc":-3},get rel(){return -BAL.eff.j2.go_3},g:{spite:5}},chest:{get o(){return BAL.odb.j2.odO_21},mat:5,get rel(){return -BAL.eff.j2.run},g:{spite:3,safe:3}},
+ court:{c:{"suc":-5}/* TALK-MERGE law 2: NẶNG of the Emperor talk set → Sức 5 like the other NẶNG ways */,get o(){return BAL.odb.j2.odO_16},td:2,thi:3,w:{"sung":6,"danh":3}/* TALK-MERGE Q4: Sủng 4→6 */,l:{"sung":-2},g:{"sung":4,"danh":3}},vent:{pg:50,c:{"duc":-3},get rel(){return -BAL.eff.j2.go_3},g:{spite:5}},chest:{get o(){return BAL.odb.j2.odO_21},mat:5,get rel(){return -BAL.eff.j2.run},g:{spite:3,safe:3}},
  fert:{c:{"bac":-40},m:3,g:{kid:4}},doctor:{c:{"bac":-50},g:{safe:2,kid:3}},kidMed:{c:{"bac":-30},hp:80,get up(){return BAL.eff.j2.hpGo_2},g:{kid:4}},likes:{c:{"bac":-15},get o(){return BAL.odb.j2.odO_5},g:{"sung":2}},
  old:{get o(){return BAL.odb.j2.odO_22},td:5,g:{spite:3,safe:2}},nurse:{c:{"suc":-10},get o(){return BAL.odb.j20.odO},y:5,w:{"sung":4,"an":2},l:{"suc":-5},best:40,g:{"sung":5}},help:{p:50,get bac(){return BAL.bacFee.lend},get fail(){return -BAL.eff.j9.run_5},g:{bac:4,safe:2}},
  kidGreet:{c:{"suc":-5},get o(){return BAL.odb.j2.odO_11},sd:10,w:{"sung":2},get fond(){return BAL.eff.j2.fondGo},g:{"sung":2,kid:2}},kidHeal:{c:{"suc":-10},y:4,hp:70,get up(){return BAL.eff.j2.hpGo},g:{kid:5}},kidAsk:{c:{"sung":-4},hp:80,get up(){return BAL.ag.cx2.kidMed.up},g:{kid:4}},kidWatch:{c:{"suc":-10},hp:80,up:10,g:{kid:3}},bac:{goal:120,w:.6},kidCare:.8};
@@ -2587,8 +2592,26 @@ BAL.charge={C:{
  actW:{poison:2,kpoison:2,slowpoison:2,pgift:2,musk:2,catswap:2,pond:2,pushp:2,kframe:2,frame:2,giahoa:2,plant:2,huydung:2,thathu:2,phonghoa:2,ksab:2,
   rumor:1,trip:1,lygian:1,bribe:1,block:1,blockf:1,steal:1,uyhiep:1,batnat:1,petsteal:1,thaopet:1,rash:2,laydo:1,laydol:1,tyrob:1,tyrobl:1,tat:1,phatquy:1,nuoc:1,tea:1,ink:1},
  w:{tryst:2,pm:2,caught:2,old:2,il:1,vp:1,xx:1,plot:1,illbuy:1,flirt:1,mangift:1,sbribe:1,sthreat:1,mlbeat:1,mlframe:1,mlhframe:1,cyfake:1,cylie:1,cyforge:1,wthreat:1,wbribe:1,wkill:2}};
+/* NGỰ HOA VIÊN AREAS (owner OD 24/11 ~15:40Z: second Dư đồ level, areas + head-counts, enter ONE area; plan dev/AREA_PLAN.md on review/ring-design-3; build jnhv.js, NHV-BUILD 25/11).
+   vuon = the areas in garden-map order: acts = purposes from the j95 record (rule 1), net = nết pull for a plain walk (rule 3), x = crop of the stand-in garden painting
+   for the area scene, hs = hotspot box on the garden map picture, cap = the one short line under the area row. near = overflow neighbours (rule 6); route = the Emperor's
+   walk one area per khắc (rule 4); grpMax = groups per area, SAME on every device (MAIN 127 FAIL 1: who stands where comes from game state, never from the screen); span = person
+   units per area (a master 1, a follower folU); art = painted pictures once ART-NHV delivers (CDN paths, null = stand-in «tạm»). Look/motion numbers = the reviewed ring4 mock. */
+BAL.area={on:1,
+ vuon:[{k:"ngudao",n:"Ngự đạo",acts:["stroll","attend","escort","seekemp","ag_flaunt","ag_cx2:court","ag_cx2:show","ag_cx2:flat"],net:["Kiêu ngạo","Tham vọng"],x:.52,hs:{x:.42,y:.36,w:.16,h:.42},cap:"lối chính trước Khâm An điện"},
+  {k:"vuonhoa",n:"Vườn hoa",acts:["paint","walk","ag_effort","ag_cx3:talkPraise","ag_cx3:talkGossip","sell","play"],net:["Ân cần","Nhiều chuyện","Ham vui"],x:.12,hs:{x:.14,y:.24,w:.26,h:.26},cap:"khóm mẫu đơn, hiên Giáng Tuyết"},
+  {k:"thuyta",n:"Thủy tạ",acts:["music","poem","ag_cx3:qin","ag_cx3:talkHealth"],net:["Điềm tĩnh","Khiêm nhường","Ham học"],x:1,hs:{x:.66,y:.46,w:.33,h:.36},cap:"đình bên hồ sen"},
+  {k:"dinhco",n:"Đình cờ",acts:["ag_cx3:pmPlay","ag_cx3:pmDuel","wager"],net:["Nóng nảy","Thực tế"],x:.72,hs:{x:.09,y:.5,w:.15,h:.3},cap:"đình tròn có bàn cờ đá"},
+  {k:"nonbo",n:"Non bộ",acts:["tryst","spy","scheme","ambush","ag_cx3:talkSecret","changed"],net:["Kín đáo","Xảo quyệt","Thù dai"],x:0,hs:{x:.67,y:.08,w:.24,h:.37},cap:"hòn non bộ khuất sau tùng bách"}],
+ near:{ngudao:["vuonhoa","thuyta"],vuonhoa:["ngudao","thuyta"],thuyta:["dinhco","vuonhoa"],dinhco:["thuyta","nonbo"],nonbo:["dinhco","vuonhoa"]},
+ /* hs = hotspots on ART-NHV's garden map img/pl2/ngu-hoa-vien-<mùa>-<buổi> (all 16 states, one framing; MAIN 146 / ART-NHV 25/11 22:12Z). art: {s}=mùa {b}=buổi; areaHave = scene states known painted ("*" = all 16, ART-NHV 25/11 22:50Z: 80/80 live)
+    (a list: others probed at run time, fallback <area>-xuan-<buổi> → <area>-xuan-sang with the kit «tạm» chip); art.x = crop of a painted scene (centre) */
+ route:["ngudao","vuonhoa","thuyta","dinhco"],bold:{sac:75},grpMax:2,span:4.2,folU:.7,extraName:"Lối đi",extraHs:{x:.26,y:.62,w:.14,h:.2},moveKh:0,
+ fol:["follow","ag_follow"],folEmp:["attend","escort","guard"],
+ art:{map:"img/pl2/ngu-hoa-vien-{s}-{b}.webp",mapHave:"*",area:{ngudao:"img/nhv/ngu-dao-{s}-{b}.webp",vuonhoa:"img/nhv/vuon-hoa-{s}-{b}.webp",thuyta:"img/nhv/thuy-ta-{s}-{b}.webp",dinhco:"img/nhv/dinh-co-{s}-{b}.webp",nonbo:"img/nhv/non-bo-{s}-{b}.webp"},areaHave:"*",x:.5},
+ feet:.9,figH:.5,folS:.66,folGap:.05,zoom:{kv1:1,kv2:1.45},enterMs:560,walkMs:700,stepK:1.12,stepY:.045,spot:{kv1:.2,kv2:.28},band:{kv1:292,kv2:300},folMin:.5,folBack:.02,/* LRM6 bystanders yield to the plaque post (jnhv yieldFaces): face box = share of the figure box — x = side margin each side, y0..y1 = top..bottom of the face from the figure top */face:{x:.3,y0:.03,y1:.2},faceMin:.45/* smallest step back of a yielding group */,faceRise:.12/* × (1 − scale) × stage height: how much higher a group that steps back stands */};
 /* PLAYER-NOISE BUDGET + TEXT HYGIENE (owner OD 26/11 ~06:50Z (A)+(D); review/qc-noise-hygiene; gate dev/tools/quickcheck.d/96-noise-hygiene.sh).
-   Read ONLY by the QC tools (dev/measure/noise-day.js, dev/test/text-hygiene.js); the game itself never reads it.
+   Read by the QC tools (dev/measure/noise-day.js, dev/test/text-hygiene.js); the game reads ONE key: lineMax.resrow = the result-card row cut (KIT §7.4d j79 kitRowFit / kitRowMax, jwhyn whyText, jnsieve nsNewsShort).
    day = one game day (wk(), tuần) of a real-tap robot life; a channel above its budget on ANY measured day FAILS the build.
      tinbao  new rows in the Tin báo box per day · chip  toast chips per day · seal  cards with an emotion seal per day
      dlgB    dialogs / cards per buổi (story pages she pages through on purpose are apart) · dlg  dialogs / cards per day

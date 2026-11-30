@@ -107,8 +107,8 @@ EV6("q6hhLedger","day",{life:"hh",cd:Q6().cd,a:["eun"],pp:()=>q6hh()&&q6tq()!=nu
   c6("Lặng lẽ giữ phần dư",{w:{bac:E.bac.l},k:[R6(`Đức -${E.st.m}`),R6("sổ còn đó, có người tra ra được")],ok:()=>{apply({duc:-E.st.m});q6st().skim++;return "Phần dư vào kho riêng của ngươi."}})]}});
 EV6("q6hhJudge","day",{life:"hh",cd:Q6().cd,a:["rv","rv"],pp:()=>{const t=q6hh()?q6two():null;return t?{a0:t[0],a1:t[1]}:null},w:C=>Q6().w.hi,
  v:["{A} và {B} cãi nhau giữa ngự hoa viên vì một cành mẫu đơn, cùng đến xin ngươi phân xử.","{A} tố {B} xui cung nữ đổ nước bẩn trước cửa cung nàng.","{A} và {B} tranh nhau buổi hầu Thái hậu, kêu lên ngươi."],
- o:X=>{const E=Q6();return[c6("Xử theo lý, tra cho rõ",{c:{suc:-E.suc.m},p:q6od(E.od.judge+S.duc/E.dv),w:{danh:E.st.m,duc:E.st.s},lr:[[X.A,-E.rel.s],[X.B,-E.rel.s]],lt:[R6("cả hai cho ngươi xử ẩu")]}),
-  c6(`Xử cho ${X.A.n} thắng`,{r:[[X.A,E.rel.l],[X.B,-E.rel.l]],w:{tamco:E.st.s},k:[R6(`${X.B.n} ghi hận, có thể kêu lên Thái hậu`)],ok:()=>{const q=q6st();if(!q.bias.includes(X.B.o.id))q.bias.push(X.B.o.id);return `${X.A.n} đắc ý; ${X.B.n} cắn môi lui ra.`}}),
+ o:X=>{const E=Q6();return[c6("Tra cho rõ rồi phân xử",{c:{suc:-E.suc.m},p:q6od(E.od.judge+S.duc/E.dv),w:{danh:E.st.m,duc:E.st.s},lr:[[X.A,-E.rel.s],[X.B,-E.rel.s]],lt:[R6("cả hai cho ngươi xử ẩu")]}),
+  c6(`Phân xử cho ${X.A.n} thắng`,{r:[[X.A,E.rel.l],[X.B,-E.rel.l]],w:{tamco:E.st.s},k:[R6(`${X.B.n} ghi hận, có thể kêu lên Thái hậu`)],ok:()=>{const q=q6st();if(!q.bias.includes(X.B.o.id))q.bias.push(X.B.o.id);return `${X.A.n} đắc ý; ${X.B.n} cắn môi lui ra.`}}),
   c6("Hòa giải, mỗi người nhường một bước",{c:{suc:-E.suc.s},r:[[X.A,E.rel.s],[X.B,E.rel.s]],w:{duc:E.st.s},k:[R6("chuyện chưa dứt hẳn")]})]}});
 EV6("q6hhRite","court",{life:"hh",cd:Q6().cd,a:["th","rv"],pp:()=>{if(!q6hh()||S.thDead)return null;const a=rv6(v=>!v.queen);return a==null?null:{a0:0,a1:a}},w:C=>(C.m===3||C.m===9)?Q6().w.hi:Q6().w.lo,
  v:["Sắp đến lễ Thân tằm; Hoàng hậu phải dẫn lục cung hái dâu tế Tiên tằm.","Lễ tế Tiên nông, ngươi phải lo nghi trượng cho cả hậu cung.","Thái hậu muốn ngươi đứng ra lo yến mừng thọ, {B} xin được phụ."],
