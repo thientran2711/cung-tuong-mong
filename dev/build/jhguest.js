@@ -139,7 +139,8 @@ function hgScan(){if(!hgOn())return false;const z=hgZ(),R=S.roster,kh=j95kh();le
   if(S.place!=="home"){z.st[v.id]="out";hgLeave(v,kh,"sang thăm, gặp lúc chủ cung đi vắng, quay về");ch=true;try{log(`${v.name} sang thăm cung ngươi, gặp lúc ngươi đi vắng, đành quay về.`)}catch(e){}continue}
   {const m=hgQHas(v);if(m){hgOwnWrap(m,v,kh);continue}}
   /* a deed she comes to do TO her (jagent ag_*, target me): her own card «Có người tìm đến» is the announcement — the row stays (the deed reads it) */
-  if(/^ag_/.test(String(row[kh][1]||""))&&row[kh][2]==="me"){let w=false;try{w=((S.ag&&S.ag.pend)||[]).some(p=>p&&p.vid===v.id&&!p.seen&&!p.drop&&!p.gone)}catch(e){}if(w)continue/* (a deed already seen whose card was held / lost: the gate tells her) */}
+  if(/^ag_/.test(String(row[kh][1]||""))&&row[kh][2]==="me"){let w=false;try{w=((S.ag&&S.ag.pend)||[]).some(p=>p&&p.vid===v.id&&!p.seen&&!p.drop&&!p.gone)}catch(e){}
+   if(w){try{if(typeof agWatch==="function")agWatch()}catch(e){}const m=hgQHas(v);if(m){hgOwnWrap(m,v,kh);continue}}/* her deed card comes NOW (never a khắc in the room unannounced); none (put off by the day cap / held): the gate tells her */}
   z.st[v.id]="door";hgLeave(v,kh,"đứng chờ ngoài cửa");ch=true;try{Q.push(hgCard(v));card=true}catch(e){console.error("jhguest card",e);z.st[v.id]="out"}}
  try{if(hgOthers(z,R,kh))ch=true}catch(e){console.error("jhguest others",e)}
  if(card)setTimeout(()=>{try{const M=$("modal");if(Q.length&&M&&M.hidden)showModal()}catch(e){}},0);
