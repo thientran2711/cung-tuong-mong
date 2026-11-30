@@ -124,3 +124,9 @@ Row height is unchanged (44 px Fold / 35 px iPad; nothing cut, no overflow): onl
 
 ## Handover
 Done; nothing left but RV. If a successor is needed: branch review/conc-up3, bot runs in scratch (`SUNG=60 BALJS='…' node dev/measure/conc-bot.js index.html 5 60 out.json` ≈ 6 min).
+
+---
+# E2 successor — E2-CONC-PERF (session_01DgYSWmMGQt8qhhQ7TbWNnb), 30/11: RV-E2-7 FAIL 1 (perf)
+PRIORITY #1 CHECK ('conc-up|thụ thai|misX|an thai'): OD 6 | ledger 0 | claims 2 | main 15 | review/* conc-up3 c3df7401, conc-up3-rv-e2 06ef875c, buoi-perf 3c0aca07 (NOT on LIVE 7914b64d) | archive 0. Reused: dev/tools/quickcheck.js, buoi-perf's dev/measure/buoi-replay-ab.js (scratch copies with counters).
+Branch review/conc-up3-r2 = 06ef875c + merge LIVE 7914b64d (built-only conflicts, rebuilt). Diff vs LIVE = the BAL change only (jbal2, jcycle, conc-bot, preg-rate test, report, KIT_REQUESTS). No game code change: no per-pregnancy/per-child cost was found to fix (below). BAL numbers untouched.
+Full measurements: dev/handover/reports/conc-up3-r2.md (handover branch).
