@@ -1,4 +1,4 @@
-# PROGRESS word-clear (worker WORD-CLEAR for MAIN CHÍNH 210, session_018GAZkA616pqMoCLkQ7QCeF)
+# PROGRESS word-clear (worker WORD-CLEAR for MAIN CHÍNH 210, session_018GAZkA616pqMoCLkQ7QCeF; r2 = WORD-CLEAR-2 session_018GAZkBX7yVwYp18drzHKzs for MAIN CHÍNH 212)
 Brief: dev/handover/briefs/word-clear.md (handover branch), owner row 30/11 ~02:25Z verbatim there. START_CTX ~4 % (get_session reads 0; own estimate) → roll at ~29 %, ceiling 60 %.
 Branch review/word-clear on LIVE origin/main 98d3566b. Reviewer RV-215 (session_018GAZk8xGEkyYuSSopSGngm).
 
@@ -68,3 +68,56 @@ stable»; shown-odds-spend 5/6 (sgplace/frame noroll); or20-j68q / tmk-warn-witc
 
 ## Rollover / next
 (a) + (b) RV READY. Next: on B-KIT-ROWS KIT READY → wire (c) faces. MAIN is now 211 (session_018GAZk8sS21dc37jhkCbogL).
+
+## r2 — WORD-CLEAR-2 (session_018GAZkBX7yVwYp18drzHKzs, MAIN CHÍNH 212) — RV-215 FAIL on ab3c3192 fixed + (c)
+START_CTX ~5 % (get_session reads 0; own estimate) → roll at ~45 %, ceiling 60 %.
+PRIORITY #1 CHECK ('word-clear'): OD 30/11 ~02:25Z row | review/word-clear ab3c3192 (RV-215 FAIL) | review/serv-road b2543fc3 (PASS → LAND, its jsrvroad interim face for ndo/xtri = the model) | main none | claims WORD-CLEAR seat (stopped).
+KIT CHECK: reuses kaRowH (kit act row, j63) with the kit list layout (krv klist), the PEND «door» card rows the tap opens (jdoor / jone tier / jcover hint), kitParse, markTxt (Tốn form), kitRows + kitParse act line (jsgame result) — no new part, no CSS.
+
+### Item 1 + (c): the DOOR FACE on the person card (law 3; MAIN 211 interim ruling, MAIN 212 (c) ruling)
+ONE builder for every KEEP / TIER door face (jone.js end, `ONE.face`): the face is read from the SAME card the tap opens (PEND «door» rows: each way's own kit line), so
+nothing new is computed (law 4) and nothing is torn by the hint parser:
+- TỐN row = one whole item per way, exact amounts: «Nhẹ Đe dọa bịt miệng: 2 khắc, Sức 10 · Vừa Mua chuộc nhân chứng: 2 khắc, Bạc 15 khi thành · Nặng Thủ tiêu nhân chứng: 2 khắc»
+  (a price paid only on success = the way's own negative w → «… khi thành»; a locked way keeps its price + «(chưa làm được: <why>)»).
+- GHI CHÚ row = one whole item per way «Nhẹ Đe dọa bịt miệng (Khó lường): được <tên> sợ hãi, câm lặng; mất Đức −−; hỏng thì <tên> không sợ, càng ghét ta»
+  (the pop-up keeps only Tốn + Ghi chú rows on a door face; plain text — a chip inside a chip is merged / de-duplicated by the kit row pass).
+- no loss under «được»: a chip the kit colours as a loss (ef r) in a Thành / Được row goes to «mất»; the witness «nhận 15 lượng bạc» now stands beside «Tốn … Bạc 15 khi thành».
+- a door whose ways cost only khắc and lose nothing keeps its old face. Interim until B-KIT-ROWS (KIT READY → swap; serv-road's srvFace doors ndo/xtri are left to their own face).
+- sj «Thưởng phạt» (jhouse) was unlisted in ONE.M → ONE mode → one tap ran a picked reward / punishment / swap blind (same root as wit) → ONE.M.sj keep (serv-road replaces
+  these rows on her own servants when it lands; nothing else uses sj).
+Family scan (law 11), runtime, every place × person × KEEP/TIER door, 4–8 boots (script /home/user/wt/wc2/scan.js, copy in report):
+| door | kinds | mode | BEFORE face | cost hidden before | AFTER | hidden after |
+|---|---|---|---|---|---|---|
+| wit Đối phó nhân chứng | rival hh npc serv maid | keep | Tốn 2 khắc · Được «<tên> sợ hãi · nhận 15 lượng bạc · không còn trên đời» | Sức, Bạc (+ Đức/Danh losses) | per-tier Tốn exact + Ghi chú được/mất/hỏng | none |
+| sj Thưởng phạt | serv | one→keep | the picked way's line only, tap ran it | Bạc, Danh | 3 ways, Tốn exact + Ghi chú | none |
+| gh Giao hảo | rival | tier | Tốn 1 khắc · Được «nhẹ … · vừa … · nặng …» (odds words) | Bạc | per tier | none |
+| P5 Dò la | rival | tier | Tốn 1 khắc · Được … | Bạc | per tier | none |
+| P6 Khiêu khích | rival hh | tier | Tốn 1 khắc · Được «vừa … · nặng …» | Danh | per tier | none |
+| P7 Hãm hại | rival hh | tier | Tốn 2 khắc · Được «nhẹ … · nặng …» | Bạc, Đức | per tier (hh act rows: labelled words read too) | none |
+| P8 Hạ uy thế / P9 Hại con / P10 Lấy của / P14 Ra uy | rival hh | tier | Tốn 1–2 khắc · Được = tier odds words | Đức / Bạc of act rows (not in d.m) | per tier | none |
+| P11 Tố cáo / P12 Mặc cả | rival hh | keep | Tốn 2 khắc · Được merged | losses not shown | per way | none |
+| dola Dò la tin tức · play Cùng chơi / Thách đấu | maid serv / rival hh | tier | Tốn khắc · Được tier odds words | losses (Thách đấu cược, dò la bị bắt) not shown | per tier | none |
+| ndo / xtri (serv-road) | serv maid | tier | — (own srvFace, PASS b2543fc3) | — | untouched | — |
+Pop-up DOM read (real person card, Fold 755x1000 + iPad 1180x820): wit, sj, P7 faces as above, no h-overflow, 0 page errors (shots in scratch).
+
+### Item 2: jsgame.js «Ra tay» result button (law 3)
+The button after the «Thời cơ / Mặc cả / Nghe lén» play now names the deed and its person (`sgDeedName`: «<act> <tên>», «Mua chuộc <tên>», «Nghe lén câu chuyện»)
+and the result page shows the deed's own act line (Tốn / Thành / Bại with the odds after this play) in a kit row «Việc sẽ làm» right above it — the same line her
+choice card showed; the ✕ (KG82.xdo) still presses it (KIT §13.9). jsgame:171 «Ra tay» inside the timing game = a game control, kept.
+
+### Item 3: word-clear-wit
+Reads the pop-up AFTER the tab switch (iPad opened «Giao thiệp» first; the old matcher took a non-door text), title only; boot queue cleared until quiet for 2 s
+(the late «Thân phận kiếp này» card was the 8/12 flake); new face checks (exact Tốn per tier from BAL/covWitBac, Ghi chú per tier with odds + được + mất + hỏng thì,
+nặng names Danh, no cost under Được). MUTATE=noface (old face) → 26/35 FAIL as designed.
+
+### r2 tests (build python3 dev/build/assemble.py → dev/index.html; Fold 755x1000 + iPad 1180x820, real taps)
+- word-clear-wit (now also reads the FACE): 35/35 Fold ×4, iPad ×9 of 10 then 35/35 ×6 after the tap check reads deed log lines only (a game log line in the same 2 s
+  was the iPad flake); MUTATE=noface 26/35 FAIL, MUTATE=onemode 10/23 FAIL (as designed).
+- word-clear-sgres (new, jsgame result page): 15/15 Fold + iPad — button «Hạ độc <tên>» / «Tung tin đồn <tên>» / «Dò la <tên>», act line above, real tap runs once.
+- word-clear-face-scan (new, report only): table above; 0 page errors.
+- cover 755 + 1180 ALL PASS · tmk-warn-witcard 19/19 Fold + iPad · door-onetap PASS · door-loss 0 bad · split-merge PASS · word-clear-scan.py → only the KEEP list.
+- PRE-EXISTING (same on a main 98d3566b build in this container): door-row-hint 11 distinct bad card-hint rows (P11 Tố xa xỉ, gh Mượn son phấn / Tặng quà …; card
+  hint, not the face), mg-back 2/12 (jts ✕ on top, jtd pay diff), kg82-phase «pixi really loaded» (images blocked offline), schemegames.js harness broken
+  («document.scrollingElement» null on every key — replaced for this check by word-clear-sgres), kawhy-verdict / ob-verdict «element is not stable», shown-odds-spend 5/6.
+- kit-std-scan REPORT_ONLY (Fold + iPad): branch X06 12 · X08 4 · X18 8 = main X06 12 · X08 4 · X18 8 (24, nothing new).
+- Old save: no save field added or changed (face text + one ONE.M row + a button label) → loads as before.

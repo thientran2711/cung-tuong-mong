@@ -322,7 +322,7 @@ function sgEng(G,v,onEnd){const box=kg82Box();box.innerHTML="";const res=$("kg82
  kg82Preload(G.g).then(()=>{if(dead||done)return;try{stop=G.eng(box,env)}catch(e){console.error(e);env.end(5,{})}})}
 /* run the act through the normal doAct chain (cost, result card, logs, notes); the step lives only inside this call */
 /* the deed the result button runs, by name (WORD-CLEAR-2): act → «<act> <tên>» (a hidden act keeps its act name, the person only when known), Nghe lén, Mua chuộc <tên> */
-function sgDeedName(J){try{if(J.gk==="over")return "Nghe lén câu chuyện";if(J.gk==="serv")return `Mua chuộc ${J.name}`;const a=ACT[J.gk];const n=a&&a.n?String(a.n).replace(/<[^>]+>/g,"").trim():"";const who=String(J.name||"").replace(/<[^>]+>/g,"").trim();
+function sgDeedName(J){try{if(J.gk==="over")return "Nghe lén câu chuyện";if(J.gk==="serv")return `Mua chuộc ${J.name}`;const a=ACT[J.gk];const n=a&&a.n?String(a.n).replace(/<[^>]+>/g,"").trim():"";const who=String(J.name||"").replace(/<[^>]+>/g,"").replace(/\s*\?{2,}\s*/g," ").trim();/* a name she has not learned («Quý phi ???») keeps only the title */
  return n?(who&&!n.includes(who)?`${n} ${who}`:n):"Làm việc này"}catch(e){return "Làm việc này"}}
 function sgRun(id,k,m){const v=RV(id),i=rivals.indexOf(v);if(i<0)return;SG.mod=m&&m.step?m:null;try{doAct(i,k)}finally{SG.mod=null}}
 
