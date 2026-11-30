@@ -83,7 +83,7 @@ function deal(){
  const wk=live.filter(k=>k.hp<BAL.ag.cx2.kidWatch.hp&&(k.kIll||illOf(k))).sort((a,b)=>a.hp-b.hp)[0];
  if(wk)X.push({n:`Thức trông ${wk.name}`,t:`${wk.name} đang ốm, ngươi thức suốt đêm bên con, lau mồ hôi, sắc thuốc.`,c:{...BAL.ag.cx2.kidWatch.c},o:100,w:{},x:`Sức khỏe ${wk.name} +${BAL.ag.cx2.kidWatch.up}`,go:()=>{const t=kidCure(wk,BAL.ag.cx2.kidWatch.up,"rest");if(t)log(t)}});
  if(S.preg&&!S.fake)X.push(P3C.anthai(S));
- if(S.preg&&S.hidden&&S.preg<=3)X.push({n:"Báo tin có thai",t:"Đang giấu thai. Báo tin thì được sủng ái, nhưng kẻ ác cũng biết.",c:{},o:100,fix:1,w:{sung:BAL.tw.g.ann[0],th:BAL.tw.g.ann[1]},x:`kèm: mọi phi tần ghen +${ghenN(BAL.tw.g.ann[2])}, ai cũng biết ngươi mang thai`,go:()=>{S.hidden=false;ghenAll(BAL.tw.g.ann[2],"ngươi mang long thai")}});
+ if(pregCanHide(S)){const a=pregAnnRoad(1);/* PREG-CARD: the same road as the «Báo hay giấu thai» card (j75 pregAnnRoad) */X.push({n:"Báo tin có thai",t:"Đang giấu thai. Báo tin thì được sủng ái, nhưng kẻ ác cũng biết.",c:{},o:100,fix:1,w:a.fx,x:a.x,go:a.go})}
  const s=STORY[S.origin.k];if(!S.st.done&&s.acts)X.push(...s.acts());
  X.push(...directActs());X.push(...illCards());
  X.forEach(a=>{if(!a.dom)a.dom=/Dạy dỗ|con đến|Chữa bệnh/.test(a.n)?"Con cái":/an thai|Báo tin/i.test(a.n)?"Sức khỏe":/Tranh sủng|Chặn ngự giá/.test(a.n)?"Sủng":/Thỉnh an|Hối lộ/.test(a.n)?"Giao thiệp":"Tài nghệ"});

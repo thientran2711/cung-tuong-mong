@@ -121,7 +121,7 @@ try{for(const k in AGCX)ACT95["ag_cx:"+k]=AGCX[k].act;Object.assign(ACT95,{"ag_c
 /* ---------------- 4. THE EMPEROR's day: he calls someone to play đàn / cờ / du hồ with him (was jts weekly roll 14 × mood) ---------------- */
 agRegNeeds("emp",()=>{const E=BAL.ag.emp2;let m=1;try{m=tsMoodW()}catch(e){}let busy="";try{busy=empBusy()}catch(e){}return{company:E.company*m*(busy?E.busyF:1),rest:busy?E.rest:0}});
 agReg("emp","summon",(E,N,need)=>{if(need&&need!=="company")return[];if(S.dead||(typeof isSrv==="function"&&isSrv()))return[];const b=AG.cB!=null?AG.cB:agDayB();if(!BAL.ag.emp2.buoi.includes(j95c(b)))return[];
- const C=consorts().filter(p=>(p===S?!S.out&&!S.confined&&!(S.preg>=8):p.alive!==false&&!p.out&&!p.confined&&!(p.preg>=8)));if(!C.length)return[];
+ const C=consorts().filter(p=>(p===S?!S.out&&!S.confined&&!(S.preg>=pregTermM()-1):p.alive!==false&&!p.out&&!p.confined&&!(p.preg>=pregTermM()-1)));if(!C.length)return[];
  const t=mindPickBy(C,x=>tsSummonW(x),E);if(!t)return[];return[{k:"emp:summon",t,u:N.company||0,tag:"social",act:"triệu người hầu đàn, đánh cờ",at:()=>"dtd"}]});
 agRunReg("emp:summon",(E,t)=>{if(!t||S.dead)return"";if(t===S){if(S.out||S.confined)return"";tsSummonGo(S);return""}if(!t.alive||t.out||t.confined)return"";tsSummonGo(t);return""});
 window.hhAct=hhAct;
