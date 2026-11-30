@@ -27,7 +27,7 @@ function maMeOk(s,m){try{return !!s&&!s.out&&!!m&&ownerOf(s)===m&&m!==S&&m.alive
 function maMeRun(s,o){const m=ownerOf(s);if(!maMeOk(s,m))return"";asC(s,"accuse");asAp(s,o.c||{});
  if(typeof rcvCard==="function")rcvCard("maidAccMe",{s:s.sid,m:key(m)},"Cung nữ tố chủ",m);return""}
 PEND.maidAccMe=pp=>{const s=servById(pp.s),m=byKey(pp.m);if(!maMeOk(s,m))return null;const A=SRVA.accuse,wa=srvWa("accuse",s,m);
- return{who:pServ(s),t:`<p>${s.name}, cung nữ của ${m.name}, quỳ trước ngươi: “Nô tỳ biết chuyện của chủ, không dám giấu nương nương.”</p><p>Nàng kể ${s.sec} chuyện ${m.name} làm trong cung.</p>`,
+ return{who:pServ(s),t:`<p>${s.name}, cung nữ của ${m.name}, quỳ trước ngươi: “Nô tỳ biết chuyện của chủ, không dám giấu nương nương.”</p><p>Nàng kể ${typeof kitNumVi==="function"?kitNumVi(s.sec):s.sec} chuyện ${m.name} làm trong cung.</p>`,
   o:[{n:"Xét tội theo lời khai",fx:{},x:`được: ${m.name} bị xét tội, chứng cứ rành rành; ${s.name} về hầu ngươi làm chứng`,
       go:()=>{if(!maMeOk(s,m))return;asAp(s,wa);s.sec=0;const a0=ACTX.a;ACTX.a=S;try{fall(m,"bị cung nữ tố giác, chứng cứ rành rành")}finally{ACTX.a=a0}
        asOut(s,"hh");try{(S.staff=S.staff||[]).push(s);s.out=0}catch(e){}log(`Ngươi xét tội ${m.name} theo lời khai của ${s.name}; ${s.name} về hầu ngươi.`)}},
