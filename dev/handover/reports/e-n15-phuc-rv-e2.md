@@ -68,3 +68,10 @@ Other gates on bfe6a305: coop-one-world PASS, dialog-fixed all pass, button-craw
 - 13 **PASS**: cdHelps prints only the odds word.
 - card-deck.test ALL OK on e5c6621a.
 - Still OPEN: 9 robot ±10 % table (fixer restarted the branch arm on 24c45bfb). Final verdict + quickcheck/perf re-run on the final sha after it lands.
+
+## ROUND 4 — FINAL VERDICT on review/e-n15-phuc 24c45bfb: **FAIL (item 9 only)**
+Code items 1–8, 10–13: all PASS (rounds 2–3; card-deck ALL OK, card-npc-play NPC on her 2 / NPC↔NPC 10, perf A/B on acb75e80 buổi 2964/3959; the 24c45bfb delta is the nrPlay CÔNG hook + one wording line).
+**Item 9 robot (OD ~02:00Z «time to Hoàng hậu ±10 % and death/lãnh-cung rate change shown to sếp», ~02:20Z (3) «every identity's time to Hoàng hậu / summit within ±10 % of the others», ~02:32Z «robot ±10 %», ~02:45Z «PHASE 2 (after phase 1 robot is fine)») — NOT met:**
+- The fixer's table (handover e-n15-phuc.md §Robot): HH of palace lives LIVE 33 % (5/15) vs branch 64 % (7/11), pooled 58 % (11/19); HH median years 3.7 vs 5.1 (pooled 4.5). The fixer says it himself: ±10 % is not proven at this n (±25 points), and the trend is toward MORE Hoàng hậu. Every point estimate is far outside ±10 % (rate +25…+31 points, time +22…+38 %).
+- Missing from the OD list: the lãnh cung rate, the death rate (only early deaths, n 1–3), and the per-identity spread (the 9 starter shapes vs each other).
+**To PASS item 9 (fixer):** (a) enough lives for a ±10 % call: ≥ 60 palace lives per arm (LIVE vs branch, same seeds/harness, the selection exit excluded); (b) report HH rate + HH median time + lãnh cung rate + death rate per arm; (c) per-identity HH time for the starter shapes (or the closest robot proxy; say plainly if the harness cannot pick identity); (d) if the branch stays above ±10 %, tune BAL.cd (e.g. band per grade, draw, carry, earn.bestow) in jbalcd.js and re-run; numbers are decided by us (HANDOVER rule 6), the table goes to sếp (OD ~02:00Z). No code item is reopened; the next sha only needs card-deck + card-npc-play + quickcheck/perf re-run on it.
