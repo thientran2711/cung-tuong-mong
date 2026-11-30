@@ -115,7 +115,7 @@ wrapR("doAct",(i,k)=>ACT[k]?ACT[k].n:"");
 wrapR("talk",oi=>{try{return talkOpts(curPeople()[popIdx])[oi].n}catch(e){return""}});
 wrapR("servAct",a=>({thuong:"Thưởng",phat:"Phạt",hoi:"Hỏi chuyện",doi:"Đổi người",che:"Che chở",mua:"Mua chuộc",doa:"Dọa tố"})[a]||"");
 wrapR("courtAct",a=>a==="thuong"?"Biếu":"Hỏi chuyện");
-wrapR("empAct",(i,k)=>({judge:"Xử tội",conf:"Tịch thu trang sức",reward:"Ban thưởng",pardon:"Ân xá"})[k]||"");
+wrapR("empAct",(i,k)=>({judge:"Định tội theo chứng cứ",conf:"Tịch thu trang sức",reward:"Ban thưởng",pardon:"Ân xá"})[k]||"");
 wrapR("recommend",()=>"Tiến cử");
 wrapR("chooseM",i=>{try{return Q[0].opts[i].n}catch(e){return""}});
 /* exact result for deck cards: runOpt knows */
