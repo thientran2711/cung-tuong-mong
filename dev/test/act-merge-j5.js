@@ -14,7 +14,7 @@ const src=fs.readFileSync(path.join(ROOT,'dev/test/act-audit.js'),'utf8');const 
    const u0=used,ran=DOOR.run(wn);let rw=null;try{rw=b&&ONE&&ONE.deckRow?ONE.deckRow(b):null}catch(e){}const md=typeof ONE==='object'&&ONE&&ONE.mode&&rw?ONE.mode(rw.k):'keep';return{dn,wn,opened,found,used:used-u0,ran,md,nfree:d.free.length}}
    return seen?{dn,wn,opened:true,found:true,locked:1}:{dn,wn,miss:1}}}});
  /* door-onetap (OD 27/11 ~01:03Z, jone.js): a ONE door has no chooser (tap = act), a TIER door's card shows tier rows (the way itself is picked by the ONE rule), keep doors list the way by name */
- const reach=r=>!r.err&&(r.miss?false:r.locked?true:(r.md==='one'||(!r.opened&&r.nfree===1))?(!r.opened&&r.ran!==undefined&&r.used>0):/* a door with ONE free way today runs it straight (no chooser of one) */r.opened&&(r.found||r.md==='tier'));
+ const reach=r=>!r.err&&(r.miss?false:r.locked?true:(r.md==='one'||(!r.opened&&(r.nfree===1||r.md==='tier')))?(!r.opened&&r.ran!==undefined&&r.used>0):/* a TIER door whose free ways share ONE tier makes one row (jone tierRows) and runs straight, like a lone free way *//* a door with ONE free way today runs it straight (no chooser of one) */r.opened&&(r.found||r.md==='tier'));
  const R={};let fails=0;const ok=(c,m,x)=>{if(!c){fails++;console.log('FAIL',m,x===undefined?'':JSON.stringify(x))}else console.log('ok  ',m)};
  /* ---- cung nữ road ---- */
  R.srv=await p.evaluate(()=>{try{try{localStorage.clear()}catch(e){}document.getElementById("title").hidden=true;AA.reseed(11);let g=false;for(let i=0;i<60;i++){try{nlNew()}catch(e){}start();if(isSrv()){g=true;break}}if(!g)return{err:"no srv start"};AA.hide();
