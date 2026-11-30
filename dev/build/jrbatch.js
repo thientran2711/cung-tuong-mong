@@ -5,7 +5,13 @@
    nlAccept returns. Inside closeModal (the card's own close, j3) the wanted render is the one closeModal does right after onClose, so it is not
    repeated. Nothing else changes: same calls, same order, same final screen. */
 (function(){const RB=window.RB={d:0,p:0};
- const r0=render;render=function(){if(RB.d>0){RB.p=1;return}RB.q=0;return r0.apply(this,arguments)};
+ const r0=render;render=function(){if(RB.d>0||RB.t>0){RB.p=1;return}RB.q=0;return r0.apply(this,arguments)};
+ /* BUOI-PERF (MAIN 210, dev/handover/reports/BUOI-PERF.md): ONE board render per buổi turn. The turn is one synchronous task: the core (j9 nextBuoi) renders
+    at its end and wrappers outside it render AGAIN after their own change (jroute rtRefresh, j76 carry, j77 stay line, j41 barred, j42 / jkc / jkc2 / jfe
+    deal) — only the last pass is ever painted; probe: 1 wasted render() every buổi, 330–460 ms at CPU 4x (iPad). While the wrapped turn runs a render()
+    only marks "wanted" (render-only: showModal and every DOM read in the wrappers are unchanged — the scan found reads of #modal only); ONE render() runs
+    when the outermost turn returns, after every wrapper inside it changed the state = the same final board as before. */
+ RB.t=0;const nb0=nextBuoi;nextBuoi=function(){RB.t++;let r;try{r=nb0.apply(this,arguments)}finally{RB.t--;if(RB.t===0&&RB.d===0&&RB.p){RB.p=0;try{render()}catch(e){console.error("render (buổi turn)",e)}}}return r};window.nextBuoi=nextBuoi;
  /* the board behind a card that is followed by another card: drawn once at the end of the current task (microtask), not after every card.
     A run of cards closed in one go (the origin intro: life card -> 4 story panels -> selection -> Nhập cung -> …, or a bot / auto-close loop)
     drew the whole board under each next card, which covers it; a render() called before the task ends draws it at once and the queued one is
