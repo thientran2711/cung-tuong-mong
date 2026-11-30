@@ -34655,7 +34655,13 @@ window.j70Wants=j70Wants;
 /* D-CHAIN CA-D3: the pick between «act now» and a prepared route (the «Bày mưu» card's own options, PEND.j70start: same costs, needs, odds, go).
    D-CHAIN-2 (RV-D-3 #1, law 3): ONE pick (j70Pick, no side effect) serves BOTH the act's face (before the tap: the road that will run, its own Tốn /
    odds word at the deed / thành / hỏng / chờ) and the tap (j70Auto runs exactly that road, then a named kit result card «Bày mưu», never log only). */
-function j70Pick(v,k){const A=ACT[k];if(!A||!v||window.__j70inst||!j70Wants(v,k))return null;const d=mkP("j70start",{v:v.id,k});const O=(d&&d.o)||[];if(!O.length)return null;
+/* D-CHAIN-2: the odds read for the face depend on where they are read (the card's own context: feelings, mood, the servant sent …), so the tap reuses
+   the pick the face last showed for this person and act while nothing it rests on has changed (same tuần, purse, Sức, plots) — what she saw is what runs */
+const J70PC={};
+function j70Sig(v,k){try{return [wk(),S.bac,S.suc||0,j70().pl.filter(p=>p.a==="me"&&!p.end).length,v.id,k].join("|")}catch(e){return ""}}
+function j70Pick(v,k,use){if(!v||!ACT[k])return null;const key=v.id+"|"+k,sg=j70Sig(v,k);if(use&&sg&&J70PC[key]&&J70PC[key].sg===sg&&!window.__j70inst&&j70Wants(v,k))return J70PC[key].P;
+ const P=j70Pick0(v,k);if(sg&&P)J70PC[key]={sg,P};return P}
+function j70Pick0(v,k){const A=ACT[k];if(!A||!v||window.__j70inst||!j70Wants(v,k))return null;const d=mkP("j70start",{v:v.id,k});const O=(d&&d.o)||[];if(!O.length)return null;
  let o0=100;try{if(A.o)o0=oddsCl(actOdds(S,v,k))}catch(e){}const l0=A.o?oddsLv(o0):99;let best=null,bo=-1;
  if(canNew70("me",v.id)){for(const x of j70Ladder(S,v,OWN70[k])){const M=M70[x.m];if(!M)continue;const o1=oddsOf70(S,v,M.k,J70CFG.prep+6+(x.r.acc?8:0));const lv=o1==null?99:oddsLv(oddsCl(o1));
   for(const c of O){if(c.tier!==x.i||!c.go)continue;if((c.need||[]).some(z=>z&&!z.ok))continue;const f=c.fx||{};if(f.bac&&S.bac+f.bac<0)continue;if(f.suc&&(S.suc||0)+f.suc<0)continue;
@@ -34678,9 +34684,9 @@ const J70F={v:null};
 (function(){if(typeof rvGroups!=="function")return;const g0=rvGroups;rvGroups=function(v,i){const pv=J70F.v;J70F.v=v;try{return g0.apply(this,arguments)}finally{J70F.v=pv}}})();
 /* the scheme mini-game (jsgame «Thời cơ»: act now, by her own hand) opens only when the road is «act now»; a prepared plot has no deed to play now.
    A game she played runs the act now (never turned into a plot after the game). */
-(function(){if(typeof sgCan==="function"){const c0=sgCan;sgCan=function(i,k){try{const P=j70Pick(rivals[i],k);if(P&&P.plot)return false}catch(e){}return c0.apply(this,arguments)}}
+(function(){if(typeof sgCan==="function"){const c0=sgCan;sgCan=function(i,k){try{const P=j70Pick(rivals[i],k,true);if(P&&P.plot)return false}catch(e){}return c0.apply(this,arguments)}}
  if(typeof sgRun==="function"){const r0=sgRun;sgRun=function(){const p0=window.__j70inst;window.__j70inst=1;try{return r0.apply(this,arguments)}finally{window.__j70inst=p0}}}})();
-function j70Auto(v,k){const P=j70Pick(v,k);if(!P||!P.plot)return false;const z=j70(),n0=z.pl.length;
+function j70Auto(v,k){const P=j70Pick(v,k,true);if(!P||!P.plot)return false;const z=j70(),n0=z.pl.length;
  apply(P.c.fx||{});P.c.go();
  const p=z.pl.slice(n0).find(q=>q&&q.a==="me");if(p&&!p.end&&p.pend!=="ownfail"){p.bg={fx:P.c.fx||{},o1:P.o1,o0:P.o0,k,road:j70RoadTxt(P)};p.pend="began";if(push70(p,true)){mark70();try{if($("modal").hidden)showModal()}catch(e){}}}
  try{if(P.o1!=null)log(`Mưu này chờ thời cơ mà ra tay: ${word(oddsCl(P.o1))} (ra tay ngay chỉ ${word(P.o0)}).`)}catch(e){}return true}
@@ -118721,7 +118727,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="733753b3166e";window.CTM_BUILD=BUILD;
+const BUILD="ec3b14073b7c";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
