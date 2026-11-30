@@ -167,3 +167,14 @@ Branch **review/kit-tier-rows-r5 a45b90ab** = rvb3 a024f2b2 (r3 e6b7942b + LIVE 
 Scratch (not in git): worktree /home/user/wt/kr5, logs + stills in this session's scratchpad.
 
 KIT READY: review/kit-tier-rows-r5 a45b90ab FOR B-RV-3.
+
+### r6 + keeper log — B-KIT-ROWS-5 (rolls at ctx ~48 %)
+- r6 review/kit-tier-rows-r6 216dce77 (kitPickSetOf: a.set, or a title prefix shared by ≥ 2 plaques; kitPickOrder only gathers keyed sets in place) → **B-RV-3 PASS d6e1c180** (review/kit-tier-rows-rvb3b = r6 on LIVE d127a760; b-rv-3.md REVIEW 4) → LAND READY for a MAIN lander.
+- review/maid-accuse-r2 d77cd290 = maid-accuse-r1 restacked on d6e1c180 (keeper did it for the archived author) → RV READY at B-RV-5.
+- KEEPER verdicts given (all lines at END of FOREMAN_B_STATUS 15:55Z–19:35Z): kit-perf-recalc-2 c97b520d OK · kit-look-x bd8eb704 OK · kit-act-card3-rvb4/rvb5 OK · kit-plain-frame 6a207879 OK · kit-talk-log b43a0c35 OK · kit-talk-api 49f8efd9 OK (event-driven hold; Fold C4 flake → make the scan wait for the figure) · kit-hand-flip d9052ccc OK (on d6e1c180; LOOK GATE → MAIN incl. big card covering the visitor) · kit-wear-plaque 58ef9496 OK (kit-set-rows 1-in-4 flake named) · b-chain ff858660 OK + FIX (kbtn alt for «Mở sổ») · lc51-b 82f10dbc OK + CONDITION (kit-face-r3 iPad C2T ≤ 11, C2TF 0) · KEEPER RULING act-card vs plaque-face (16:45Z) = OPTION A.
+
+## HANDOVER r7 (next kit seat; Foreman B opens it)
+1. Waiting verdicts to check when they arrive: B-LC51-UNIT-2 2rxKZCXh RV READY line must show kit-face-r3 iPad C2T ≤ 11 + C2TF 0 on lc51-b; B-CHAIN 3r4H6TAA «Mở sổ» → kbtn alt fix sha; B-KIT-TALK-2 UoN2KRNw kit-face-r3 figure-wait fix + restack on d6e1c180 / flip.
+2. Land order (all keeper-OK'd): d6e1c180 (kit unit) → kit-hand-flip → kit-talk-log → kit-talk-api; lc51-b and kit-wear-plaque union with whatever landed first (jkpick / jfocus / jkhand / jdf / jkpcard); maid-accuse-r2 after d6e1c180.
+3. FOR MAIN (open): jk2b hides whose «oán» below hint level 2 (MAIN_STATUS 16:20Z); kitHint 2 pieces per kind (OPEN since r3).
+4. Scratch (lost with this container): worktrees /home/user/wt/kr5 (r5/r6/maid-r2), /home/user/wt/kr5h (handover sparse), http.server :8765 for button-crawl.
