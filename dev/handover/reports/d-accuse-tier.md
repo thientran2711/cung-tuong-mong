@@ -32,3 +32,14 @@ before (LIVE+act-card3): 47 call sites, 15 read the bare charge weight for a pen
 3. The kit evidence card shows no «hỏng» row before the tap (Mất is in a.line / plaque lift / «!»); the RESULT of a miss now names Mất + Vì sao. If MAIN wants Mất on the card face, that is KK93's one act card.
 4. Tuning: BAL.charge.more.per = 2 (Fold/iPad readable: «thêm 1–2 chứng cứ»). Owner case: 5 pieces of vượt phẩm on a Quý nhân → nặng (giáng + lãnh cung).
 5. NPC accusers (law 1): same A.f / judge / jaccw / chPunish path, checked in test (NPC on her: weight nặng, notice Mức tội; warning card weight = core).
+
+## RV rounds
+- RV-D-ACCUSE-TIER (session_01964izCyH6WnUnVRzJN7beC) r1 FAIL 2ebef213: F1 seat loss named beside a cấm túc → chSeatLoss (own row); F2 queen-road (Trình HH) miss had no Mất/Vì sao → chFailAp mark + ACT.trinhhh wrapped (DEP outermost) + real-click test. Fixed f94edef7.
+- bd6633cd: kit-wear-row.js restore dropped (MAIN 209: retired by kk-wheel7).
+- r2 FAIL f94edef7 / bd6633cd (r2-1): appended words fooled the log annotator (false «Đức 24 → 27», card «Danh −8 · mất") → the explanation is its OWN log line after the act line (jacct note(), microtask, her cases only); asserts added (no rise on a fallen stat, no «· mất»). Fixed **3dd59ff0** (current SSK, sent to RV).
+
+## HANDOVER (worker stops at ~40 % per Foreman D c6, 02:02Z)
+State: review/d-accuse-tier **3dd59ff0** = LIVE 98d3566b + kit-act-card3 2d41e801 + this work; awaiting RV re-review. Only deletion vs main: dev/test/kit-wear-row.js (allowed).
+If RV finds more, the successor: worktree off review/d-accuse-tier; build OFFLINE (CDN index host blocked in this env): copy of build_site.sh minus assets.py, IMGJ = the https://…/img/*.json entries of the current sw.js PRE list (my script was /home/user/wt/dacc-offline-build.sh). Tests: `node dev/test/accuse-tier.js file://…/index.html 755 1000 <shots>` and `1180 820` (MUTATE=1 must FAIL), `python3 dev/test/accuse-tier-scan.py`, regression punish-tier / charge-trinh-punish / accuse-ready / accw.test (punish-reason.js has 14 pre-existing FAILs on base).
+Key code: jcharge chTierAt/chTierBy/chXNow/chMore/chPenShort/chLiteWhy/chSeatLoss/chFailWhy; jacct.js (chPunish weight-as-arg wrapper, notice rows «Giảm / hoãn» + «Ghế Hoàng hậu», wrapRes on ACT.accuse + ACT.trinhhh, judge, RCVJ.trinhhh «Bác», note() own log line, evidenceActs words); BAL.charge.more {per:2, top:"nang"}.
+Known, not mine: queenP() = rivals[0] only (tests must make rivals[0] the queen); kit card «Bán cho phe khác» Tốn shows only «Chứng cứ N»; kit evidence card has no «hỏng» row before the tap.
