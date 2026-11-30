@@ -50,7 +50,11 @@ const M={
  "hs-docsach":{mode:"tier",t:[["nhẹ",/^Đọc sách giải khuây$/],["vừa",/^Đọc binh thư/]]},
  "hs-tainghe":{mode:"one",pref:"art"},
  "hs-taimat":{mode:"tier",t:[["nhẹ",/^Nghe ngóng chung$/],["vừa",/^Sai cung nữ đi dò la$/],["nặng",/^Cài tai mắt$/]]},
- "hs-roicung":{mode:"keep"},d_srv2:{mode:"keep"},d_cold1:{mode:"keep"},d_cold2:{mode:"keep"},d_cold4:{mode:"keep"},
+ "hs-roicung":{mode:"keep"},d_srv2:{mode:"keep"},d_cold4:{mode:"keep"},
+ /* E-N4-SERV (law 2, owner 30/11 ~02:40Z): ONE flat set per matter, the merged ways = the tier's real variants, the row runs the best one for her now
+    (favour pick: best odds word, never heavier than the tier); the result line names the way. Weights = the ways' own Tốn / risk (j42 SRVA, j14 BAL.ag.par3.cold). */
+ d_srv0:{mode:"tier",t:[["nhẹ",/^(Quét sân, lau điện|Đốc thúc cung nữ quét dọn|Lui sau bình phong)$/],["vừa",/^(Dâng trà, hầu điểm tâm|Lĩnh đồ ở Nội vụ phủ|Quản sổ sách trong cung)$/],["nặng",/^(Việc chủ sai|Hầu trà khi ngự giá)$/]]},
+ d_cold1:{mode:"tier",t:[["nhẹ",/^(Cầu xin|Nhờ .+ cầu xin)$/],["vừa",/^(Gửi bài thơ cũ|Nhờ người bên ngoài)$/],["nặng",/^Nhờ .+ đưa thư kêu oan$/]]},
  d_srv1:{mode:"tier",t:[["nhẹ",/^(Nghe ngóng cho chủ|Canh chừng cung chủ)$/],["vừa",/^Tự đi dò la cho chủ$/]]},
  d_srv4:{mode:"tier",harm:0,t:[["nhẹ",/^Thêu khăn bán ra ngoài$/],["vừa",/^Lén giữ đồ/]]},
 };

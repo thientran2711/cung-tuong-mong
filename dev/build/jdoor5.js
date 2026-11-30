@@ -11,19 +11,22 @@
 ].forEach(DOOR.add);
 /* ---- deck doors (jdoor.js DOOR.deck) ---- */
 const SRVG=[
- {n:"Hầu việc",t:"Việc hằng ngày hầu chủ trong cung: chọn một việc.",re:/^(Quét sân, lau điện|Đốc thúc cung nữ quét dọn|Dâng trà, hầu điểm tâm|Theo hầu chủ|Lĩnh đồ ở Nội vụ phủ|Việc chủ sai|Quản sổ sách trong cung|Hầu trà khi ngự giá|Lui sau bình phong)$/},
+ /* E-N4-SERV (law 2): «Hầu việc» = ONE tier card Nhẹ · Vừa · Nặng (jone ONE.M d_srv0); «Theo hầu chủ» is a walk to where the master is (another result) → its own card */
+ {n:"Hầu việc",t:"Việc hằng ngày hầu chủ trong cung: chọn mức.",re:/^(Quét sân, lau điện|Đốc thúc cung nữ quét dọn|Dâng trà, hầu điểm tâm|Lĩnh đồ ở Nội vụ phủ|Việc chủ sai|Quản sổ sách trong cung|Hầu trà khi ngự giá|Lui sau bình phong)$/},
  {n:"Dò la cho chủ",t:"Thay chủ để mắt đến người khác: chọn cách làm.",re:/^(Nghe ngóng cho chủ|Tự đi dò la cho chủ|Canh chừng cung chủ)$/},
  {n:"Học",t:"Học thêm một nghề hay một lễ: chọn môn.",re:/^(Học lễ nghi với cô cô|Luyện thêu thùa, chữ nghĩa)$/},
  {n:"Nghỉ ngơi",t:"Lấy lại sức và sắc: chọn cách nghỉ.",re:/^(Nghỉ lấy sức|Chải chuốt, giữ nhan sắc|Mua thuốc bổ)$/},
  {n:"Kiếm thêm",t:"Kiếm thêm chút bạc ngoài phần lương: chọn đường.",re:/^(Thêu khăn bán ra ngoài|Lén giữ đồ Nội vụ phủ phát)$/}];
 const COLDG=[
  {n:"Nghỉ ngơi",t:"Một lúc yên tĩnh trong lãnh cung: chọn cách nghỉ.",re:/^(Nghỉ ngơi một lát|Đọc sách giải khuây)$/},
- {n:"Xin ân xá",t:"Xin được tha khỏi lãnh cung: chọn đường xin.",re:/^(Cầu xin|Gửi bài thơ cũ|Nhờ .+ cầu xin)$/},
- {n:"Kêu oan",t:"Nhờ người ngoài kêu oan thay ngươi: chọn người nhờ.",re:/^(Nhờ người bên ngoài|Nhờ .+ đưa thư kêu oan)$/},
- {n:"Kiếm sống",t:"Làm lụng kiếm chút bạc và rau ăn: chọn việc.",re:/^(Trồng rau|Thêu khăn bán)$/},
- {n:"Rời cung",t:"Rời hẳn chốn này: chọn đường đi.",re:/^(Xuất gia|Nghĩ cách trốn khỏi cung|Xin phế làm thứ dân)$/},
+ /* E-N4-SERV (law 2, owner 30/11 ~02:40Z): ONE matter «Ra khỏi lãnh cung» (every way = «được tha», j14 coldActsOf + j24) = ONE tier card (jone ONE.M d_cold1):
+    nhẹ her own plea (Cầu xin · Nhờ <con> cầu xin) · vừa words through others (Gửi bài thơ cũ · Nhờ người bên ngoài) · nặng Nhờ <người> đưa thư kêu oan (his life
+    at stake); each row runs the best way of its tier. Was 2 doors «Xin ân xá» + «Kêu oan». Keys stay fixed (k) so jone rows and old tests keep their ids. */
+ {k:"d_cold1",n:"Ra khỏi lãnh cung",t:"Xin được ra khỏi lãnh cung: chọn mức.",re:/^(Cầu xin|Gửi bài thơ cũ|Nhờ .+ cầu xin|Nhờ người bên ngoài|Nhờ .+ đưa thư kêu oan)$/},
+ {k:"d_cold3",n:"Kiếm sống",t:"Làm lụng kiếm chút bạc và rau ăn: chọn việc.",re:/^(Trồng rau|Thêu khăn bán)$/},
+ {k:"d_cold4",n:"Rời cung",t:"Rời hẳn chốn này: chọn đường đi.",re:/^(Xuất gia|Nghĩ cách trốn khỏi cung|Xin phế làm thứ dân)$/},
  /* the same letter by two carriers (thái giám đưa cơm / cung nữ thân tín) = ONE letter card, the carrier is the way */
- {key:a=>{const m=/^(Gửi thư .+?) \(nhờ .+\)$/.exec(a.n||"");return m?m[1]:null},t:"Một bức thư gửi ra ngoài: chọn người đưa thư."}];
+ {k:"d_cold5",key:a=>{const m=/^(Gửi thư .+?) \(nhờ .+\)$/.exec(a.n||"");return m?m[1]:null},t:"Một bức thư gửi ra ngoài: chọn người đưa thư."}];
 /* khuê các (G13, same rule: only TRUE duplicates). Two kinds of duplicate: (1) a TWIN = the card that already says tw:"<the card it mirrors>" (r2, owner 15/11: the same act paid in
    bạc or in Sức / khắc / a favour — law 2 equal-value ways of ONE act, kept on every road jkc / jkc2 / jkc3); (2) acts of one purpose with the SAME result,
    named below. Everything else (a person's own thỉnh an, hầu cha, the places chùa / chợ / trà lâu / thư phường, Gặp riêng, scene cards) stays its own button. */
@@ -50,7 +53,7 @@ const TWN={"Mua thuốc cho mẹ":"Thuốc cho mẹ","Góp bạc cưới vợ ch
 /* register on J1's ONE deck path (jdoor.js DOOR.deck: a DISPLAY fold at render; the deck keeps every card; a picked way runs the same act(i)):
    SRVG → cung nữ Phận sự, COLDG → lãnh cung (+ the letter by name), KCR (one row each, own line) + tw twins → khuê các. `h` = the line on the door's choice card. */
 SRVG.forEach((r,i)=>DOOR.deck({k:"d_srv"+i,n:r.n,roads:["srv"],h:r.t,re:r.re}));
-COLDG.forEach((r,i)=>DOOR.deck(r.key?{k:"d_cold"+i,roads:["cold"],h:r.t,key:r.key}:{k:"d_cold"+i,n:r.n,roads:["cold"],h:r.t,re:r.re}));
+COLDG.forEach((r,i)=>DOOR.deck(r.key?{k:r.k||"d_cold"+i,roads:["cold"],h:r.t,key:r.key}:{k:r.k||"d_cold"+i,n:r.n,roads:["cold"],h:r.t,re:r.re}));
 /* J5c: TRUE pairs only — a card takes a KCR door key only when another card of a DIFFERENT name on today's deck gets the same key
    (a lone «Thăm lúc ốm mệt», «Hầu bệnh cả tháng», or two copies of one card never make a door) */
 const kk=(re,f,n)=>{const m=re.exec(n||"");return m?f(m):null};
