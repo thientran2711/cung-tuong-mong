@@ -106,7 +106,16 @@ function kstgFigs(dl,mb){try{const m=typeof Q!=="undefined"&&Q&&Q[0]||null;let w
  const two=kstgTalkWants(dl),pk=kstgPickWants(),sp2=mb.querySelector(":scope>.kstg-sp"),me2=mb.querySelector(":scope>.kstg-me");
  /* §102.7 NO FIGURE ON AN EVENT STAGE (owner OD 26/11 ~22:07Z, verbatim: "những cái khung sự kiện thế này là mình bỏ cái hình nhân vật luôn, mình chỉ để cái nền của sự kiện cho nó đẹp thôi, rồi sau đó hiện mấy cái lá bài và cái khung thông tin ở trên"; CANON OVERWRITE of «one figure»):
     a Bàn bài / thẻ gỗ event stage = the event background + the cards + the info box; figures stand only in a DIALOGUE (§102.2, two people talking). */
- if(!two){if(sp2)sp2.remove();if(me2)me2.remove()}}catch(e){console.error("kstgFigs",e)}}
+ if(!two){if(sp2)sp2.remove();if(me2)me2.remove()}
+ /* K-SPK-FACE (KIT §102.7b; B-MAID-ACCUSE KIT REQUEST, OD L2429 24/11 ~22:08Z «whoever comes to find her is ALWAYS shown with face + name», standard size; with
+    OD 26/11 ~22:07Z «no figure on an event stage»): the person who speaks on an event stage (Q item .who: a consort, a household maid / eunuch …) stands in the
+    INFO BOX as the kit face + rank/name tag of the faces row (the .faces part every story uses, j3) — before: no face and no name at all (figures are removed above).
+    Not in a dialogue (two figures carry their own tags), not when the story already names that face, not for HER. */
+ try{const pm=mb.querySelector(".kpmain"),w0=m&&m.who&&typeof m.who==="object"?m.who:null;let pr=w0&&typeof kitWhoPerson==="function"?kitWhoPerson(w0):w0;if(pr&&pr.src&&!pr.kind&&!pr.name)pr=null;
+  const old=pm&&pm.querySelector(":scope>.faces.kstg-spk");if(two||!pm||!w0||pr===S||!pr){if(old)old.remove()}else if(!old){const [r,nm]=typeof kszRankName==="function"?kszRankName(pr):["",pr.name||""];const fo=w0.src?w0:(typeof pFor==="function"?pFor(pr):w0);
+   const T=x=>String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g,"");const have=[...pm.querySelectorAll(":scope>.faces>figure figcaption")].some(c=>nm&&T(c.innerHTML).includes(T(nm)));
+   if(!have&&nm){const d=document.createElement("div");d.className="faces kstg-spk";d.innerHTML=`<figure>${pframe(Object.assign({},fo,{rw:""}))}<figcaption>${typeof kitNameRank==="function"?kitNameRank(r,nm,fo.col):`<b>${nm}</b>`}</figcaption></figure>`;pm.prepend(d)}}}catch(e){console.error("kstg spk face",e)}
+ }catch(e){console.error("kstgFigs",e)}}
 /* §102.3 kind "pick" (KIT §101.9 kitKind): the frame's choices are THẺ GỖ TREO on the stage, never a hand */
 function kstgPickWants(){try{return typeof kitKind==="function"&&typeof Q!=="undefined"&&kitKind(Q[0])==="pick"}catch(e){return false}}
 /* the painted part of a figure picture (opaque box, §93.2 kscnOpaque) — cached per picture */
