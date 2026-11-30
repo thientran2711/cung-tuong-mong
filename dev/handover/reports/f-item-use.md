@@ -44,3 +44,6 @@ Cần sếp quyết: (1) trà → «Nghỉ ngơi một lát»; than / băng / y�
 
 ## Status
 - review/f-item-use: 4e4a7dfc (a makeup) + 51430372 (a family + scan). Part (b) not started (waits for OK). Robot (c) after (b).
+
+## (c) robot baseline (dev/measure/allot-season-bot.js, «never uses», 12 months, this branch = main stock rules)
+Stock already stops at BAL.stip.keep (vải 2 · trà 2 · than 3 · son phấn 8 boxes her / 4 NPC · dầu 1); the excess is paid as quy bạc (rank 0: 39 bạc = 8 % of the year's bổng; rank 3: 111 = 10 %; rank 7: 474 = 14 %). So «piling» = the chest sits full at the ceiling and the item turns into silver. After (b) the robot «plays normally» (rest / makeup using items) must show the chest cycling below the ceiling and quy bạc falling.
