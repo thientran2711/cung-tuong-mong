@@ -41,7 +41,7 @@ function kitHandLay(g,quiet){try{if(kitHandIsLong(g))return;const bs=kitHandCard
  const face=h=>{const tl=kitHandTonL(bs,h,fs);return Math.round(h-10+fs*1.15*3+12+(tl?tl*fs*.84*1.2+4:0))};/* picture square (card width − padding) + up to 3 name lines + the Tốn line(s) (§101.10, info on the FRONT) + gaps */
  let ch=face(cw);const lift=Math.round(ch*K.liftK);
  /* the hand may take at most ~46 % of the screen height (the story text and the speaker keep the rest; law 10) */
- const cap=g.__khCap?g.__khCap():Math.round(kitHandH()*(n>(ip?5:6)?.46:(ip?.36:.40)));/* kitHand.mount: the host may set its own cap (o.maxH) */const need=()=>lift+6+rows*ch+(rows-1)*gap+8;
+ const cap=g.__khCap?g.__khCap():Math.round(kitHandH()*(n>(ip?5:6)||(ip&&kitHandTonL(bs,K.maxW[ip],K.nameFs[ip])>1)?.46:(ip?.36:.40)))/* K-FACE-HAND: an iPad hand whose faces carry more than the Tốn line takes the .46 cap (the event stage has no figures, OD 26/11 ~22:07Z: the room is free) */;/* kitHand.mount: the host may set its own cap (o.maxH) */const need=()=>lift+6+rows*ch+(rows-1)*gap+8;
  while(need()>cap&&cw>mnW*.78){cw-=4;ch=face(cw)}
  /* K-FACE-HAND (law 3 + law 10 + OD:L177 never cut): the face rows of a hand that cannot fit its cap even at the smallest card (long hint sentences: iPad «pgin»
     cards squeezed to ~55 px, words broken) → the frame takes the part of its KIND (§101.12, as a long name): thẻ gỗ treo, whose lifted plaque face shows
