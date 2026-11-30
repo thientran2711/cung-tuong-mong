@@ -72,8 +72,8 @@ const [,,PAGE]=process.argv;
    const bad=BAL.evc.ctFest.filter(k=>!evcCtFx(k)).filter(k=>{const f=FEST[k];let m=f.m,t=f.t[0]-1;if(t<0){t=2;m=m===1?12:m-1}return !!fa(m,t)});
    ok(!bad.length,"festival-contest invitations (j71i, the tuần before Hội Phượng / Trung thu) never land on another festival's day "+bad.join(","));
    {const f=FEST.vulan||FEST.trungcuu;const ft=festToday;festToday=()=>Object.assign({k:FEST.vulan?"vulan":"trungcuu"},f);const t=`${fShort7(FEST.vulan?"vulan":"trungcuu")} · Trai yến`;
-    let e1,e2;try{e1=sp13End({t,must:1},100,1);e2=sp13End({t:"Việc của kẻ hầu"},100,1)}finally{festToday=ft}
-    ok(e1!=null&&e1>=100&&e2==null,"the festival's own card (FEST-FAVOR favour card) is bound to its day by jspread; other cards are not "+e1+"/"+e2)}
+    let e1,e2,e3;try{e1=sp13Movable({t,must:1});e3=sp13Movable({t:"x",rk:"ffav"});e2=sp13Movable({t:"Lời nhận xét",h:"<p>x</p>"})}finally{festToday=ft}
+    ok(e1===false&&e3===false&&e2!==false,"the festival's own card (FEST-FAVOR favour card) is never moved by jspread; other cards still are "+[e1,e3,e2])}
    ok(!a&&b&&b.pid==="j71x"&&b.must&&!c,"Thất tịch sign-up: none on Hội Phượng day, one on the next free tuần, once a year")}
   ok(fDay7("thattich")==null,"Thất tịch day: no second j71 card (the feast contest is the card)");
   /* gap: another contest's last day, and the calendar contest days */

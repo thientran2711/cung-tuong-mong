@@ -171,11 +171,11 @@ if(typeof logChoice==="function"){const lc0=logChoice;logChoice=function(m,c,b0,
    for(const kk in FX7){const F=FX7[kk];const m0=F.m===1?12:F.m-1;if(S.month!==m0||S.tuan!==invT(m0))continue;const y=F.m===1?S.year+1:S.year;j.fxi=j.fxi||{};if(j.fxi[F.f]===y)continue;j.fxi[F.f]=y;
     const d=mkP("j71x",{kk,y,sd:1+R(1e6)});if(d)return{t:`${F.n} · Lời mời`,h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,must:1}}}catch(e){console.error("evb fxInvite",e)}return null}}
  /* the festival's own card of the day (the j71 / FEST-FAVOR card made by fDay7: «<festival> · <feast>», FEST-FAVOR rk ffav) stays in ITS day
-    when jspread spreads the buổi (MAIN 212 / FEST-FAVOR robot: 6/10 favour cards were carried past their night and never answered): jspread
-    binds it to the end of the tuần like its other festival-day cards (SP13DAY); a card that is due then is shown (forced) that day */
+    when jspread spreads the buổi (MAIN 212 / FEST-FAVOR robot: favour cards were carried past their night and never answered): jspread never
+    moves it, like its other festival-day flows (jspread header «never moved: … festival-day flows») — it is shown on its day */
  const festCard=m=>{try{if(!m||typeof m!=="object")return false;if(m.rk==="ffav")return true;const f=festToday();return !!(f&&typeof fShort7==="function"&&String(m.t||"").startsWith(fShort7(f.k)+" · "))}catch(e){return false}};
  window.evcFestCard=festCard;
- if(typeof sp13End==="function"){const se0=sp13End;sp13End=function(m,now,cs){const r=se0.apply(this,arguments);if(r!=null||!evcOn()||!festCard(m))return r;return se0.call(this,{t:"Tết x"},now,cs)}}
+ if(typeof sp13Movable==="function"){const mv0=sp13Movable;sp13Movable=function(m){if(evcOn()&&festCard(m))return false;return mv0.apply(this,arguments)}}
  if(typeof fPlan7==="function"){const p0=fPlan7;fPlan7=function(){try{if(evcOn()){const n=nextT7(),f=festAt7(n.m,n.t);if(f&&FV7[f.k]&&ctOn(f.k)&&fxOf(f.k)){
     /* the feast is this festival's contest: no j71 plan (no 2nd invitation, no 2nd contest card) */const j=j7s();j.plans=j.plans||{};const P=j.plans[f.k];if(!(P&&P.y===n.y))j.plans[f.k]={y:-1,pp:null,me:0,fx:1};return null}}}catch(e){}
    return p0.apply(this,arguments)}}
