@@ -4,7 +4,7 @@
    The night helpers (T.fresh / drain / toEvening / endDay / flipTo / recs) are night-final.js's own, read from that file (one copy).
    Each kind: the tablet is steered to an NPC (T.only) so a LIVE build shows what the flip alone gives; the branch must give the night to
    the contest winner, with no flip choice, exactly one night record that day. */
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; review road-dialogue r1, law 11) */;const fs=require('fs'),path=require('path');
 const URL=process.argv[2];const JO=(process.argv.indexOf('--json')>0)?process.argv[process.argv.indexOf('--json')+1]:null;
 const NF=fs.readFileSync(path.join(__dirname,'night-final.js'),'utf8');
 const H=NF.slice(NF.indexOf('await p.evaluate(()=>{window.T=')+'await p.evaluate('.length,NF.indexOf('\n const R={};'));

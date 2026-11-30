@@ -7,7 +7,7 @@
      B. RUNTIME (Fold): j8 giveTo (item) · j83 wkGive (a handmade work) · jpoison (a food item → pgin card) — delta at SEND = 0, then each answer
         pays exactly its own number; an OLD saved card (no pp.kg) pays nothing more on «Nhận» (its liking was added when sent: no double count).
    usage: node dev/test/giftin-like-scan.js [root]   (root = a BUILT site, default the repo root; CTM_ROOT works too)   exit 1 on any FAIL */
-const fs=require('fs'),path=require('path');const {chromium}=require('playwright');const D=require('./lib/device');
+const fs=require('fs'),path=require('path');const {chromium}=require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; review road-dialogue r1, law 11) */;const D=require('./lib/device');
 const ROOT=path.resolve(process.argv[2]||process.env.CTM_ROOT||path.join(__dirname,'../..'));
 const F=[];const ck=(ok,m)=>{console.log((ok?'PASS ':'FAIL ')+m);if(!ok)F.push(m)};
 /* ---- A. static ---- */

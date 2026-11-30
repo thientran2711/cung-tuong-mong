@@ -7,7 +7,7 @@
    usage: node dev/test/d-ps-oan-sweep.js [dev/index.html] [ids=a,b] [devs=fold,ipad] [roll=fail|ok]   → exit 1 on a FAIL
           MUTATE=nowarn … ids=caning devs=fold → C1 must FAIL (exit 1). DPSDBG=1 → screenshot + state dump on a stuck run; RTLOG=1 → realtap log.
    TEST SETUP ONLY (not game changes): entry roulette / boot title / evGate pacing off; a card's actor handed over when no NPC had a motive this run. */
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),http=require('http');
+const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const fs=require('fs'),path=require('path'),http=require('http');
 const RT=require('./realtap.js');
 const A=process.argv.slice(2);const GAME=A.find(x=>!/=/.test(x))||path.join(__dirname,'../index.html');
 const KV=Object.fromEntries(A.filter(x=>/=/.test(x)).map(x=>x.split('=')));
