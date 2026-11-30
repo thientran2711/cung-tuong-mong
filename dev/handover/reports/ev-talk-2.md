@@ -43,3 +43,24 @@ K-TALK-AT (CA-D5 live) + K-TALK-RING are kit parts; LOOK GATE needs real art. Br
 
 ## NEXT / HANDOVER
 On B's K-TALK-AT sha: merge it, rebuild, drop KT_AT_SHIM from the commands, rerun dlgs-play STEP=40 both devices (expect the CA-D5 check PASS without shim). On K-TALK-RING: rerun the listed units. Then LIVE merge after the kit lands on main (kit conflicts gone), quickcheck ×5 with the real build, «SSK review/ev-talk-2 <sha>».
+
+## ROUND 2 (30/11 ~20:15–21:05Z) — on B ★ KIT READY review/kit-talk-at ad8ae6d4 (K-TALK-AT + K-TALK-RING) + LIVE 265b8b62 → **SSK review/ev-talk-2 37519e27**
+PRIORITY #1 CHECK: FOREMAN D child 1 GO 20:10Z (kit-talk-at ad8ae6d4 = kit-talk-api-r2 264310e6 + 1; LIVE 265b8b62) | jktalk.js on ad8ae6d4: `kitTalk.open(L,{…,at:o.at|0})` ✓ | dev/test/kit-talk-ring.js new (B).
+- Branch REBUILT (not stacked on the round-1 commits: kit-talk-at's B history differs from 87566f31): review/kit-talk-at ad8ae6d4 → merge LIVE 265b8b62 (assemble.py module list union: kit +jktalk.js, LIVE +jsrvsp.js; built files rebuilt; CHANGE union) → the caller diff re-applied (jdlgs.js, jbal2.js BAL.dlgs.ask, dev/test/ev-talk-adapter.js, dev/test/dlgs-play.js) → KT_AT_SHIM REMOVED (K-TALK-AT is in the kit). LIVE 265b8b62 + kit ad8ae6d4 both ancestors ✓; 0 file deletions vs main. Built offline (CDN blocked) → lander rebuilds.
+- Test fix (test only): the robot real tap + look shots wait out a fresh test life's day-title curtain #kdaytc (z 12000, the player taps it away) — round-2's 17 «tap hit DIV» fails were the tap landing on that curtain, not a game bug.
+
+| gate (game code = 96c2a15e; 37519e27 adds test-only lines) | result |
+|---|---|
+| ev-talk-adapter.js (2681 units + seam) | ALL PASS 2687 |
+| dlgs-play two-box, NO shim, STEP=40, Fold + iPad | 3579 pass / 21 fail → 17 = #kdaytc tap timing (test fixed; those 12 units × 2 devices re-run ALL PASS 678) + 4 = offline / LIVE casting misses (j68c-kid-027 LIVE miss as round 1; ky:kyc-sv-007 kid picture absent without CDN) |
+| CA-D5 live through the kit (no shim): only the last 2 lines type, earlier lines read + whole in «Xem thêm» | PASS every unit run |
+| one unit per family × Fold + iPad, shots (37519e27) | ALL PASS 510 |
+| robot REAL tap flip ≥1 card per family, both devices | PASS 9/9 |
+| kit-talk-ring.js (B, K-TALK-RING) | ALL PASS |
+| oldsave-r1 (LIVE 265b8b62 save) | 16 / 16 |
+| kit-std-scan REPORT_ONLY SUBS=0 | 6 (2 rules) ≤ LIVE 265b8b62 8 (3 rules) |
+| one-core-guard | PASS |
+| quickcheck ×5 (browser part vs LIVE 265b8b62) | QUICKCHECK PASS · open 2575 ms · old save ok · median new/live render 296/286, tab 601/629, buổi 2433/2441, tasks>200ms 45/43 |
+| flip frame times | kit-only (unchanged from round 1: 1× PASS, 4× lift long frame = B kit base) |
+
+LOOK GATE files (this container, stub art — CDN blocked; real-art reshoot command above, now WITHOUT KT_AT_SHIM): /home/user/wt/ev-talk-2-shots/fam3/talk-<fam>-{1-mid,2-xemthem,3-hand,4-flip}-{fold,ipadAir}.png + fam3/sheet-*.jpg; video talk-scene-final-{fold,ipadAir}.webm. Keeper note still visible (turned card over both speech boxes, fam3/talk-*-4-flip-*).
