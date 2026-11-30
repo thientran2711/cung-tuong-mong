@@ -1,0 +1,21 @@
+# REPORT E2-HOME-GUEST — review/e2-home-guest (worker session_01DgYSWmJePxHmwhjzuuUxaD, Foreman E2 c4)
+
+PRIORITY #1 CHECK: OD 30/11 ~18:30Z (home guest bug + MAIN RULING (1)–(4)), 23/11 arrival lines by rank (jgreet visitArrive, LIVE), VISITOR-FIX DONE (face/name/greeting) | main d127a760: j95 j95intent/j95itPlace «visit» 4 khắc at home + outer placeWhere «được mời / sang thăm cung ngươi» (j95.js:529), j24 approachOne cards, j95b E95B at:"home", jgreet gmCard, jagday agShOpts «Tiếp chuyện / Không tiếp» (agent deeds only), jrcv RCVK.call; witness model jcharge chHere/chSawAdd on every deedAdd + jcover «Ẩn lộ» row; evidence evA (j8), rumours rumA (jtruth) | review/* visitor-fix* (landed), lc13-step10-visitor, coop-arrive-see: none announces a home visit or makes the visitor leave | claims: CLAIMS row E2-HOME-GUEST (this seat).
+KIT CHECK: reuses the Q event card (showModal opts n/fx/x, kitParse words odds · tốn · thành · hỏng), kitNotice sticky chip (jnotice, as jstagehere close chip), kit act row «Ẩn lộ» (jcover covLine), actLine preview words (j17). No new CSS / frame / chip.
+
+## Probe on LIVE (before)
+Fresh consort lives, 60–150 buổi, Fold 755x1000: a rival sits in her rooms with why «được mời / sang thăm cung ngươi» (j95 placeWhere wrapper, all 4 khắc of the buổi) with NO card queued (Q.push spy: 0 cards for her); in one life from the very first buổi to the end of the run.
+
+## BEFORE → AFTER (table before code)
+| # | Thing | BEFORE (LIVE d127a760) | AFTER (this branch) |
+|---|---|---|---|
+| 1 | A consort comes to her palace (j95 weekly «visit»/«provoke», invite answers, j95b home events, j24 cards) | put straight into the roster at "home" for the whole buổi; she only sees her by swiping the stage | ONE gate (jhguest, on j95sync): every newcomer at "home" is held at the door and ANNOUNCED with a card «Có khách tới thăm»: the rank arrival line (visitArrive: «… giá đáo!» / «… xin cầu kiến.») + the visitor's real reason (roster why) + ONE set Nhẹ · Vừa · Nặng |
+| 2 | Nhẹ | — | «Nhẹ · Cáo bệnh, không tiếp»: visitor goes back to her own palace for the rest of the buổi (roster rows → palaceOf, law 6b); Mất: thiện cảm −BAL.hg.decl (× her nết: Kiêu ngạo/ Nóng nảy heavier) |
+| 3 | Vừa | — | «Vừa · Mời trà, tiếp chuyện»: she enters this khắc (on the stage, talkable); Tốn BAL.hg.tea Bạc; Được thiện cảm +BAL.hg.recv; then she LEAVES at the next khắc — unless her own reason keeps her (hostile intent / Tâm cơ ≥ BAL.hg.lingerTc: «nấn ná dò xét»), shown on the chip and in the result |
+| 4 | Nặng | — | «Nặng · Giữ lại dùng bữa, dò ý»: Tốn BAL.hg.feast Bạc + 1 khắc; Được thiện cảm +BAL.hg.feastRel + one REAL fact about her (j78facts, the same facts Tai mắt tell); Mất: she stays the whole buổi (more chance to witness); odds word on the fact |
+| 5 | She is away when the visitor comes | visitor waits in her rooms | visitor finds the palace empty and goes back; one log line «X sang thăm, ngươi đi vắng» |
+| 6 | Visitor already announced by her own card (j24 «Có người đến», agent «Có người tìm đến») | card, then she stays all buổi | that card counts as the announcement (no second card); after it she leaves at the next khắc (same rule as Vừa) |
+| 7 | Chip | none; Fold portrait must swipe | kitNotice sticky «Đang có khách: <tên>» (+ «nấn ná: <lý do>») while any guest is in; dropped when the last leaves (Fold top chip + iPad both panes: kitNotice is the global top bar) |
+| 8 | Her secret act with someone present (any place, law 11) | every person in the roster at her place+khắc is a CERTAIN silent witness (jcharge chHere) | each present person sees with ODDS BAL.hg.wit (base + their Tâm cơ − hers, oddsCl), rolled once per deed; a guest who sees = real witness (chSawAdd) + real piece evA(guest, her, 1) (capped by deedCap: only a real deed) + gossip rumA; BEFORE the tap the act line shows «kèm/mất: <tên> đang ở đây, có thể thấy (<odds word>)»; AFTER: «Ẩn lộ» row names who saw («X đã trông thấy») or «Không ai hay biết» |
+| 9 | Dò la (not a deed) with a guest present | nothing | same odds; seen = gossip rumA(guest, her) + thiện cảm −BAL.hg.spyRel, named in the result |
+| 10 | Law 1 | NPC deeds: same chHere (her as witness at their place) | same odds rule for NPC doers (she can catch them with the same odds) |
