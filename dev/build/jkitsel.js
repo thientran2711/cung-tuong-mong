@@ -130,7 +130,7 @@ kitScene.focus=function(L,o){if(!L||!L.figs)return;o=o||{};const i=o.fig||0,f=L.
  const K=(window.BAL&&BAL.kdlg)||{},sc=K.focusScale||1.5,g=L.g,r=f.getBoundingClientRect(),lr=L.getBoundingClientRect();const cx=(r.left+r.width/2)-lr.left,tx=(o.cx!=null?o.cx:g.w*.32)-cx;
  f.classList.add("kscn-fbig");f.style.transformOrigin="50% 18%";f.style.transform=`translateX(${Math.round(tx)}px) scale(${sc})`;const bg=L.querySelector(".kscn-bg");if(bg)bg.style.filter=`blur(${K.focusBlur||14}px) brightness(.8)`;L.__kfi=i};
 kitScene.unfocus=function(L){if(!L||!L.figs)return;L.figs.forEach(g=>{try{g.getAnimations().forEach(x=>x.cancel())}catch(e){}});L.classList.remove("kscn-focus");L.figs.forEach(g=>{g.classList.remove("kscn-fhide","kscn-fbig");g.style.transform="";g.style.transformOrigin=""});const bg=L.querySelector(".kscn-bg");if(bg)bg.style.filter="";L.__kfi=null};
-const kitDialogue={play(Sc,o){o=o||{};const L=Sc.L,lines=(o.lines||[]).slice();let i=-1,cur=null,box=null,lineEl=null,ended=false;
+const kitDialogue={play(Sc,o){o=o||{};if(o.log&&typeof kitTalk!=="undefined")return kitDialogue.log(Sc,o);const L=Sc.L,lines=(o.lines||[]).slice();let i=-1,cur=null,box=null,lineEl=null,ended=false;
   const pos=(ln,n)=>typeof o.box==="function"?o.box(ln,n):(o.box||{x:Math.round(L.g.w*.46),y:L.g.H-190,w:Math.round(L.g.w*.5)});
   const mk=ln=>{if(box){box.remove();L.boxes=L.boxes.filter(b=>b!==box)}lineEl=document.createElement("div");lineEl.className="kdv-line";const hint=document.createElement("div");hint.className="kdv-next";hint.textContent="Chạm để tiếp ▸";
    box=Sc.box(ln.who||"",[lineEl,hint],pos(ln,i),{y:36});box.classList.add("kdv-box");return box};
@@ -139,6 +139,17 @@ const kitDialogue={play(Sc,o){o=o||{};const L=Sc.L,lines=(o.lines||[]).slice();l
   const tap=e=>{if(ended)return;if(e&&e.type==="keydown"&&!/^(Enter| )$/.test(e.key))return;if(e&&e.target&&e.target.closest&&e.target.closest(".kmend,button"))return;if(cur&&!cur.done)cur.finish();else next()};
   const stop=fin=>{if(ended)return;ended=true;L.removeEventListener("click",tap);document.removeEventListener("keydown",tap);if(cur)cur.stop();kitScene.light(L,null);kitScene.unfocus(L);if(box){box.remove();L.boxes=L.boxes.filter(b=>b!==box)}if(fin)try{o.onDone&&o.onDone()}catch(e){console.error(e)}};
   L.addEventListener("click",tap);document.addEventListener("keydown",tap);next();return{skip:()=>tap(),stop:()=>stop(false),get index(){return i}}}};
+/* §95.6 TWO-BOX MODE (owner OD 30/11 ~12:55Z + ~14:45Z): kitDialogue.play(Sc,{log:true,lines,box,onLine,onDone}) = the same scene with the KIT §95.6 kitTalk layout:
+   fig 0 (left) → TOP box, fig 1 (her / the second person, right) → BOTTOM box, fig null → narration; the speaker + own box lit (kitScene.light); «Xem thêm» = the whole log;
+   after the last line is typed the NEXT tap ends (onDone) — the caller then shows its choices in the same scene. box = the log column {x,y,w,h} (default: the
+   scene width under the faces). Returns {skip(),stop(),index}. */
+kitDialogue.log=function(Sc,o){const L=Sc.L,g=L.g||{w:L.clientWidth,H:L.clientHeight},src=(o.lines||[]);let ended=false,T=null;
+ const lines=src.map(l=>({side:l.fig===0?"l":l.fig===1?"r":l.fig==null?"n":(l.fig>1?"l":"r"),who:l.who||"",text:l.text,fig:l.fig}));
+ const b0=typeof o.box==="function"?o.box(null,0):o.box,box=b0&&b0.h?b0:{x:Math.round(g.w*.05),y:Math.round(g.H*.28),w:Math.round(g.w*.90),h:Math.round(g.H*.68)};/* a speech-box place (no height) is not a log column: the log takes the scene under the faces */
+ const stop=fin=>{if(ended)return;ended=true;L.removeEventListener("click",tap);try{T&&T.destroy()}catch(e){}kitScene.light(L,null);if(fin)try{o.onDone&&o.onDone()}catch(e){console.error(e)}};
+ const tap=e=>{if(ended)return;if(e&&e.target&&e.target.closest&&e.target.closest(".kmend,button,.ktalk-full"))return;if(T&&T.fullOn)return;if(T&&T.ended)return stop(true);T&&T.tap()};
+ T=kitTalk.open(L,{lines,box,light:s=>{const k=s==="l"?lines[Math.max(0,T?T.i:0)].fig:s==="r"?1:null;kitScene.light(L,s==null?null:(k==null?(s==="l"?0:1):k))},onLine:(i,ln)=>{try{o.onLine&&o.onLine(i,src[i])}catch(e){}}});
+ L.addEventListener("click",tap);return{skip:()=>tap(),stop:()=>stop(false),get index(){return T?T.i:-1},talk:T}};
 window.kitTypeLine=kitTypeLine;window.kitDialogue=kitDialogue;
 (function(){const st=document.createElement("style");st.id="kdv-css";st.textContent=`
 .kdw{visibility:hidden}.kdw.on{visibility:visible}
