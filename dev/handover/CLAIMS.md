@@ -1050,3 +1050,4 @@ RV-E2-30 (reviewer review/e2-ht-seeks 2aa7b4be, on N17 60ebad77) | reports/e2-ht
 E2-NIGHT-FLOW-2 (fix RV-E2-22 FAIL: FIX-6 hook 95 next-dead stale S.mg + preg-roads rerun) | review/e2-night-flow (base e2-night-flow-rv-e2 ab2a973c) | session_01DgYSWoeWJ3cG9scY5p1H6R (opus, Foreman E2 c4) | RUNNING | 30/11 19:27Z
 ITEM-USE (allotment items spent by existing buttons + every consumable spend shown before/after; OD 30/11 ~18:50Z + ~19:00Z) | review/f-item-use | session_01UV1SzmJ5fB5FYMoMSajqPA (opus, FOREMAN F c1) | RUNNING | 30/11 19:32Z
 RV-E2-31 (reviewer review/e2-excess b6f9b0318f rows 11+12) | reports/e2-excess-rv-e2.md | session_01DgYSWpH2keDnRsRWEVLgs8 (opus, Foreman E2 c4) | RUNNING | 30/11 19:32Z
+F-RV4 (reviewer review/f-origin bd9c3a25) | reports/F-RV4.md | session_01UV1SziLi5ej1R8vTDYsZSF (opus, FOREMAN F c1) | RUNNING | 30/11 19:35Z
