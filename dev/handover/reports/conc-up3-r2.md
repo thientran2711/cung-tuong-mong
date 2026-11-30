@@ -29,3 +29,11 @@ preg-seq PASS (Fold + iPad) · preg-due PASS · preg-rate only «peak notice not
 
 ## Status
 NOT a clean PASS: buổi gate PASS, tasks>200 FAIL by rule (98/70) with no code cause found. Asking E2 / MAIN: (a) accept (cost not in any pregnancy/child code; owner rates kept), (b) order the one-key bisect, or (c) land buoi-perf first and re-gate.
+
+## BISECT (FOREMAN E2 c1 order 12:12Z, time-box ≈ 60 min) — each half = LIVE 7914b64d index.html with ONLY that half's BAL keys, quickcheck perf interleaved 5 + 5 vs LIVE, same box
+| half | keys | buổi new / LIVE ms | tasks>200 new / LIVE | per-run tasks>200 new · LIVE |
+|---|---|---|---|---|
+| A conception | BAL.nt.concF .065→1.6, BAL.cyc.fert 1.6/.5→1.2/.6 | 2969 / 2874 | **39 / 97** | 80 94 67 39 36 · 115 75 98 95 67 |
+| B mortality | BAL.mort.birth.misX .62→1.5, newbornP 3→10, life.dice.kid.risk 12→30 | 3759 / 3432 (cards 1/2 runs on both sides) | **52 / 74** | 110 65 34 56 48 · 68 36 81 79 74 |
+Reading: NEITHER half raises tasks>200 — both come out BELOW their own LIVE runs; buổi within noise (card-carrying runs dominate B). With the earlier LIVE-vs-LIVE control (62 / 52) and the full-diff runs (98 / 70 gate; 90 / 67 pooled), the tasks>200 gap does not reproduce per hunk and moves ± 30–60 % between batches of the same builds → box noise on 5–8 run samples, no guilty hunk. No code change made; rates unchanged (OD L2920).
+**→ RV READY review/conc-up3-r2 fa83c52d** with this table as evidence (E2 order: stop after the time-box, reviewer decides).
