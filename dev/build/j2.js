@@ -83,6 +83,7 @@ function deal(){
  const wk=live.filter(k=>k.hp<BAL.ag.cx2.kidWatch.hp&&(k.kIll||illOf(k))).sort((a,b)=>a.hp-b.hp)[0];
  if(wk)X.push({n:`Thức trông ${wk.name}`,t:`${wk.name} đang ốm, ngươi thức suốt đêm bên con, lau mồ hôi, sắc thuốc.`,c:{...BAL.ag.cx2.kidWatch.c},o:100,w:{},x:`Sức khỏe ${wk.name} +${BAL.ag.cx2.kidWatch.up}`,go:()=>{const t=kidCure(wk,BAL.ag.cx2.kidWatch.up,"rest");if(t)log(t)}});
  if(S.preg&&!S.fake)X.push(P3C.anthai(S));
+ if(typeof pgCanCare==="function"&&pgCanCare(S)){/* PREG-ROADS «Ngự y chăm thai» once the pregnancy is known (same road as the j75 card's Nặng button) */const cc=pgCareCost(S);X.push({n:"Xin ngự y chăm thai",t:`Mời ${pgDocN()} chăm thai cho đến ngày sinh.`,c:{bac:-cc},o:100,w:{},x:pgCareX2(true),dom:"Sức khỏe",go:()=>pgCareStart(S)})}
  if(pregCanHide(S)){const a=pregAnnRoad(1);/* PREG-CARD: the same road as the «Báo hay giấu thai» card (j75 pregAnnRoad) */X.push({n:"Báo tin có thai",t:"Đang giấu thai. Báo tin thì được sủng ái, nhưng kẻ ác cũng biết.",c:{},o:100,fix:1,w:a.fx,x:a.x,go:a.go})}
  const s=STORY[S.origin.k];if(!S.st.done&&s.acts)X.push(...s.acts());
  X.push(...directActs());X.push(...illCards());
