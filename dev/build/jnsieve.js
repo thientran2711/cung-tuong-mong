@@ -308,7 +308,7 @@ function nsNewsW(t,k){t=txtOf(t);k=String(k||"");if(!t)return 0;if(/^id:/.test(k
  const d=nsDirect(t)||NW_TOWARD.test(t)/* r8: a deed toward her («… mời cùng chơi với ta») touches her */;if(d&&NW_DANGER.test(t))return 6;if(d)return 5;if(NW_DANGER.test(t)&&/chứng cứ|bằng chứng|tang vật|độc|tố giác|tố cáo/.test(t))return 3;
  if(NW_RANK.test(t)&&hasAny(t,npcWords()))return 3;if(NW_LIFE.test(t)&&hasAny(t,npcWords()))return 2;if(/^i:/.test(k))return 2;return 0}
 /* the card form of a news line: its first sentence, no «(…)» aside, no «Lý do: …» (the Sổ ghi keeps the whole line) */
-function nsNewsShort(t){let s=txtOf(t).replace(/\s*\([^()]*(\([^()]*\)[^()]*)*\)/g,"").replace(/\s*Lý do:.*$/,"").trim();const m=s.match(/^(.+?[.!?…])(\s|$)/);if(m&&m[1].length>=12)s=m[1];return s}
+function nsNewsShort(t){let s=txtOf(t).replace(/\s*\([^()]*(\([^()]*\)[^()]*)*\)/g,"").replace(/\s*Lý do:.*$/,"").trim();const m=s.match(/^(.+?[.!?…])(\s|$)/);if(m&&m[1].length>=12)s=m[1];/* KIT §7.4d: the card row ≤ BAL.noise.text.lineMax.resrow (kitRowFit; the full line stays in the Sổ ghi) */return typeof kitRowFit==="function"?kitRowFit(s):s}
 const nwKey=t=>nsNewsShort(t).toLowerCase().replace(/\bnay\s+/g,"").replace(/[.!?…\s]+$/,"").replace(/\s+/g," ");
 /* split the KAK lines of a span: [own lines (gains), kept news (≤ newsMax, by weight), folded news] */
 function nsNewsSplit(n,before){const own=[],nw=[];try{if(n==null||typeof KAK==="undefined")return null;const B=(BAL.news&&BAL.news.card)||{};const b0=before&&before.nsB;
