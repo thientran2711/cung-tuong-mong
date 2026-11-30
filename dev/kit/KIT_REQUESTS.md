@@ -570,3 +570,12 @@ K-DEAD-PORTRAIT = already built: §84b .kst-dead (review/owner-ui-a 9724b12d, MA
 - **K-FCOND (BUILT, KIT §28.8f):** condition chip «Tên (bậc) · vì … · còn N tuần ›» + tap = vì sao · cách chữa, for every face / body condition, her + NPC; HUD Sắc = the Sắc she plays with. Branch review/kk-face-cond.
 - **K-NTBOX-FULLBAR (LIVE fault, law 10/11, for the §42.2 notice owner):** when the top bar's state line is long (Có thai + Giả bệnh, or any new state chip such as «Nổi mẩn 2 tuần») the «!» notice box finds no free spot and falls back over the words (iPad: over «Buổi sáng» dots; Fold Hậu cung: over the last chip word). Seen on LIVE be5d963e. Ask: the bar reserves the box's slot (or the state line wraps before it).
 - **K-RASH-SCALE (art, for Foreman C):** a vừa rash (img/rash-2) on the stage figure at Fold / iPad stage size reads as blush, not as spots (owner 18:08Z «stage figure no rash»): the layer IS drawn on every figure (checked: stage, portrait, mirror); a stronger small-size variant (or a higher opacity at figure size) is an art call.
+
+## 30/11 D-BACK (review/d-back) — found, for the kit keeper (B-KIT-JOBS / KK93 «one act card»; not touched here)
+- **K-DOOR-CARDROW-SIGN (LIVE fault, law 3/9/11):** a CARD-door member (jdf doorCardBtn → doorLineOf) is read back from its rendered card button as TEXT only: the
+  minus signs and the «g» gain mark are lost, so the door dialog act card reads a cost as a gain. LIVE example: P12 «Mặc cả chứng cứ» › Uy hiếp đòi bạc shows
+  «Thành: Chứng cứ +, Bạc +++» (the Chứng cứ is SPENT), Bán cho phe khác «Được: Chứng cứ +» (all pieces are SPENT). Whole family = every card door (P5–P14). Fix in
+  doorLineOf (keep sign + class) or let members carry their raw line. D-BACK's own door P15 already passes its raw line (jdback doorCardAll wrap).
+- **K-DOOR-ACTCARD-ROWS (law 3 / OD 29/11 ~20:33Z «show the needed info on the plaque»):** on the door dialog act card a Tốn piece that is not a known stat
+  («Ân tình 1», «Chứng cứ 1» of Đổi chác) and the Bại / Kèm rows are dropped although dilLine has them (probe: Tốn «2 khắc · Ân tình 1» | Bại «nàng từ chối» |
+  Kèm «nàng quý ngươi −−»). The main Mất must stay on the plaque (OD ~20:33Z).
