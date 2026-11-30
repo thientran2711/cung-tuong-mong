@@ -1,0 +1,664 @@
+{
+ "at": "2026-11-30T19:18:04.176Z",
+ "url": "http://127.0.0.1:8938/?khost=1&krot=1",
+ "S": {
+  "name": "Cố Tịnh Nghi",
+  "year": 2,
+  "turn": 17,
+  "tuan": 0,
+  "buoi": 1,
+  "dead": false,
+  "rank": 1,
+  "place": "home"
+ },
+ "top": {
+  "cls": "dlg kpsc kpanel",
+  "id": "",
+  "els": [
+   {
+    "tag": "SPAN",
+    "cls": "kdh kdh-t2 kdh-still kdh-cap",
+    "ds": "kdh",
+    "dis": false,
+    "pe": "auto",
+    "t": "Trăng soi rèm ngọc",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "I",
+    "cls": "kdh-s",
+    "ds": "",
+    "dis": false,
+    "pe": "none",
+    "t": "",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Trăng soi rèm ngọc",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kdh kdh-t2 kdh-still kdh-cap",
+    "ds": "kdh",
+    "dis": false,
+    "pe": "auto",
+    "t": "Trăng soi rèm ngọc",
+    "r": [
+     517,
+     1097,
+     147,
+     20
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "kdh-s",
+    "ds": "",
+    "dis": false,
+    "pe": "none",
+    "t": "",
+    "r": [
+     516,
+     1096,
+     149,
+     22
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Trăng soi rèm ngọc",
+    "r": [
+     530,
+     1099,
+     121,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "opt ka kart kopt khideout kodw",
+    "ds": "m,ka,kopt,kopic,kocr,kofin,khide,khid,kbs,kapic",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tĩnh dưỡng · nhẹKhó lườngTốn4 khắcThànhk",
+    "r": [
+     325,
+     1058,
+     530,
+     132
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kaart",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1094,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "ksart ksart-tall kartf2 kopic kok",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1094,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "IMG",
+    "cls": "",
+    "ds": "kld",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     336,
+     1094,
+     60,
+     60
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kabody",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tĩnh dưỡng · nhẹKhó lườngTốn4 khắcThànhk",
+    "r": [
+     406,
+     1082,
+     438,
+     87
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kat",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tĩnh dưỡng · nhẹKhó lường",
+    "r": [
+     406,
+     1082,
+     438,
+     20
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kan",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tĩnh dưỡng · nhẹ",
+    "r": [
+     406,
+     1083,
+     296,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kodds",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Khó lường",
+    "r": [
+     708,
+     1082,
+     112,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kodm oc",
+    "ds": "kodds",
+    "dis": false,
+    "pe": "auto",
+    "t": "Khó lường",
+    "r": [
+     708,
+     1082,
+     112,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kseg",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     708,
+     1083,
+     50,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     711,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     718,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     724,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     731,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     737,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     744,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "I",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "",
+    "r": [
+     750,
+     1086,
+     5,
+     9
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Khó lường",
+    "r": [
+     763,
+     1082,
+     57,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SMALL",
+    "cls": "kb",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn4 khắcThànhkhỏi bệnhBạibệnh đỡ một bậ",
+    "r": [
+     406,
+     1102,
+     438,
+     68
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-ton",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn4 khắc",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Tốn",
+    "r": [
+     406,
+     1102,
+     39,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "4 khắc",
+    "r": [
+     451,
+     1102,
+     393,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef t kef1",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "4 khắc",
+    "r": [
+     451,
+     1102,
+     42,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kfill kr-thanh kwinrow",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thànhkhỏi bệnh",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Thành",
+    "r": [
+     406,
+     1119,
+     39,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "khỏi bệnh",
+    "r": [
+     451,
+     1119,
+     393,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef g kdup",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "khỏi bệnh",
+    "r": [
+     451,
+     1119,
+     57,
+     15
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kdup kr-bai",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Bạibệnh đỡ một bậc: khả năng cao, không ",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Bại",
+    "r": [
+     406,
+     1137,
+     39,
+     16
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "bệnh đỡ một bậc: khả năng cao, không đỡ ",
+    "r": [
+     451,
+     1137,
+     393,
+     33
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "ef g kdup",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "bệnh đỡ một bậc: khả năng cao, không đỡ ",
+    "r": [
+     451,
+     1137,
+     369,
+     31
+    ],
+    "hit": false,
+    "cover": null
+   },
+   {
+    "tag": "SPAN",
+    "cls": "kr kr-hint kofold",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Gợi ýkhỏi bệnh; Khó lường; hỏng thì vẫn ",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krl",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "Gợi ý",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "krv",
+    "ds": "",
+    "dis": false,
+    "pe": "auto",
+    "t": "khỏi bệnh; Khó lường; hỏng thì vẫn bệnh ",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hit": false,
+    "cover": "DIV.modal"
+   }
+  ]
+ },
+ "Q": [
+  "Hoàng thượng",
+  "Kẻ hầu ăn bớt"
+ ]
+}

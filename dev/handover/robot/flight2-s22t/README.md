@@ -1,0 +1,3 @@
+# flight2-s22t (s22 #3, 30/11) — HOST cover 452x1158 on e4aca93f (F-KHOST2, pin d29dc2a5), seed 2026112688, harness p2
+## 19:20Z: no-way-out on .dlg «Bắt mạch, chữa bệnh» (y2 t17 b1, Cố Tịnh Nghi, rank 1, age 21, b198) — ILLNESS-TREATMENT dialog
+nohit-bat-mach-dump-min.json / -full.json (full has the save). Class `dlg kpsc kpanel`; options `opt ka kart kopt khideout kodw` (y=1058 …) in the DOM, `khideout`, below the 820 frame, hit:false; exit = harness reload (lvl 3, step 4792). Same plain `khideout` subfamily as «Xử trí» (flight2-s22r/). F-KHOST2 (e4aca93f) does NOT fix it. A player who falls ill on the Fold OUTER screen can be left with no visible cure option on some opens.
