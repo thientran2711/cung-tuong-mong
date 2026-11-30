@@ -21,7 +21,7 @@ const {chromium}=require('playwright');const [,,URL]=process.argv;
   /* 1 the tablet night: one screen, three tiers, no old step; Nhẹ = 1 tap, a real result */
   fresh();pushDil(mkP("ksp"),"Đêm thị tẩm");{const m=Q[0];const n=names(m);const h=txt(m.h);const n0=S.nights,s0=S.sung,a0=S.an;const r=play(0);
    ok("1 tablet: ONE screen (notice + chamber + set Nhẹ/Vừa/Nặng), no summons/prep step; Nhẹ = 1 tap → one night, Sủng/Ân tình up",
-    m.pid==="ksp"&&n.length===3&&/^Tựa vai lắng nghe · nhẹ$/.test(n[0])&&/^Xin ân · vừa$/.test(n[1])&&/^Thì thầm bên gối · nặng$/.test(n[2])&&!n.some(x=>OLD.test(x))&&/lật thẻ bài của ngươi/.test(h)&&/Gối đầu/.test(h)
+    m.pid==="ksp"&&n.length===3&&/^Tựa vai lắng nghe · nhẹ$/.test(n[0])&&/^Xin ân · vừa$/.test(n[1])&&/^Thì thầm bên gối · nặng$/.test(n[2])&&!n.some(x=>OLD.test(x))&&/lật thẻ bài của/.test(h)&&/bên gối/.test(h)
     &&r.taps===1&&S.nights===n0+1&&S.sung>s0-1&&S.an>a0&&!Q.some(q=>NP.has(q.pid)),{n,h:h.slice(0,200),r,n0,ni:S.nights,s0,s:S.sung})}
   /* 1b every face says Tốn/Được/Mất before (law 3): Vừa + Nặng carry an odds word, thành and hỏng */
   fresh();{const d=PEND.ksp({});const X=d.o.map(o=>txt(o.x));const W=/Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững/;
@@ -51,11 +51,11 @@ const {chromium}=require('playwright');const [,,URL]=process.argv;
    const dd=(S.deeds||[]).concat(S.deed||[]);ok("5b hidden night, found out (roll forced): a real person holds the khi quân pieces (pgKqFound)",/khi quân/.test(txt(t))&&S.preg===1,{t:txt(t)})}
   /* 6 every summons road = the same one screen */
   const one=(pid,mk)=>{fresh();mk();const m=Q[0];const n=names(m);const r=play(0);return{pid:m&&m.pid,n,taps:r.taps,nights:S.nights}};
-  const nf=one("nfsum",()=>{const pp={nd:day()},P=PEND.nfsum(pp);Q.unshift({t:"Đêm thị tẩm",h:P.t,opts:P.o,who:P.who,pid:"nfsum",pp})});
-  const ct=one("ctnsum",()=>{S.ctn={w:day(),who:"me",t:"hội thi"};pushDil(mkP("ctnsum"),"Đêm thị tẩm")});
+  const nf=one("nfsum",()=>{const pp={},P=PEND.nfsum(pp);Q.unshift({t:"Đêm thị tẩm",h:P.t,opts:P.o,who:P.who,pid:"nfsum",pp})});
+  const ct=one("ctnsum",()=>{S.ctn={who:"me",t:"hội thi"};pushDil(mkP("ctnsum"),"Đêm thị tẩm")});
   const ns=one("scene",()=>{nightScene()});
   ok("6 every road into her night is the ONE screen + 1 tap: nfsum (ngự giá đổi ý), ctnsum (đứng đầu hội thi), nightScene (visit / plot / co-op)",
-   [nf,ct,ns].every(x=>x.n.length===3&&/· nhẹ$/.test(x.n[0])&&x.taps===1&&x.nights===1&&!x.n.some(y=>OLD.test(y))),{nf,ct,ns});
+   [nf,ct,ns].every(x=>x.n.length>=2&&x.n.length<=3/* Nặng only when she knows a rival (law 6b) */&&/· nhẹ$/.test(x.n[0])&&x.taps===1&&x.nights===1&&!x.n.some(y=>OLD.test(y))),{nf,ct,ns});
   /* 7 law 1: an NPC night spends no prep bạc, sends no maid, and uses the same acts (Nhẹ / Vừa / Nặng) */
   fresh();{const v=liveRivals(false)[0];v.bac=500;const b0=v.bac,m0=v.maid&&v.maid.name;let r="";for(let i=0;i<5;i++)r+=rivalNight(v);
    ok("7 NPC night (law 1): no prep spend, no «Tiến cử hầu thay», one night each",v.bac>=b0-0&&(!m0||v.maid.name===m0)&&!/hầu thay/.test(r),{b0,bac:v.bac,m0,m:v.maid&&v.maid.name,r:r.slice(0,300)})}

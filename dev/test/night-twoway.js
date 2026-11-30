@@ -44,7 +44,7 @@ const {chromium}=require('./lib/dlgs-off').pw('tap');const [,,URL]=process.argv;
   return{seen:T.seen.nfld||null,st,lines,lines2,nights:(S.nights||0)-n0,vN:(v.nights||0)-v0,d:e&&e.d}});
  const s1=r.seen;
  ok("1 nfld card after her own played tối: Tranh sủng / Chặn ngự giá / Thôi, odds word + thành + hỏng, named night",
-  s1&&s1.opts.join("/")==="Tranh sủng/Chặn ngự giá/Thôi"&&/thành: Hoàng thượng sang cung ngươi đêm ấy: .+ · hỏng: /.test(s1.x[0])&&/thành: .+ · hỏng: /.test(s1.x[1])&&s1.x[0].split(" · ")[0].length>2&&new RegExp(`Đêm (mồng|ngày) ${r.d}`).test(s1.h),r.seen);
+  s1&&s1.opts.join("/")==="Thôi/Chặn ngự giá/Tranh sủng"/* CHAIN-AUDIT CA-E1: Nhẹ · Vừa · Nặng order */&&/thành: Hoàng thượng sang cung ngươi đêm ấy: .+ · hỏng: /.test(s1.x[2])&&/thành: .+ · hỏng: /.test(s1.x[1])&&s1.x[2].split(" · ")[0].length>2&&new RegExp(`Đêm (mồng|ngày) ${r.d}`).test(s1.h),r.seen);
  ok("2 her win → the day is hers in the book, true line, extra-night record at the settle",r.st.c===1&&r.st.w==="me"&&r.st.s===1&&r.st.o===r.st.v&&r.lines.some(s=>new RegExp(`Ngày ${r.d}: .*cung ngươi`).test(s.replace(/<[^>]+>/g,"")))&&r.lines2.length>=1&&r.nights>=2&&r.vN===0,r);
  /* 3: Chặn ngự giá that fails → the mode's own loss, the day stays the NPC's */
  r=await p.evaluate(()=>{const L=T.fresh();const v=L[1]||L[0];const un=T.noNpc();T.toEvening();T.pin(S,v);T.ans={nfch:"Thôi",nfld:"Chặn ngự giá"};

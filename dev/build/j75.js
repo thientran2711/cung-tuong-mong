@@ -165,7 +165,7 @@ PEND.prep=()=>PEND.night2({});
 const FAIRN=window.FAIRN={eff:1,fav:4,sat:.2,satMin:.35,satO:8};
 const MOODW=["vui","bình thường","phiền muộn","giận dữ"];
 function talkOpts(p){const E=S.emp;return [has("trongtai")?3:(p.tai||0)>=60?1:0,has("chamchinh")?3:-1,has("datinh")||has("mesac")?3:has("lanhlung")?-1:0,E.mood>=2?2:1]}
-/* (a) an NPC's night: same formula as hers (PEND.prep q, PEND.night1 talk + mood + R(3), nightFx gains and reward) */
+/* (a) an NPC's night: same formula as hers (BAL.pillow.q + jewellery, the best-fit talk + mood + R(3), nightFx gains and reward; E2-NIGHT-FLOW: no prep step) */
 /* htCan: may v send her maid in her place tonight (kept for jagmaid amSendQ readers). E2-NIGHT-FLOW (OD 30/11 ~13:50Z (A), law 1): the summons has
    no «Tiến cử hầu thay» for her any more, so rivalNight no longer lets an NPC do it either. */
 function htCan(v){try{if(!v||v===S||v.coop)return false;const w=wk(),d=S.nightWhy,x=S.visNpc;/* S.ntk is NOT a steal mark: resolveTonight (below) writes it for every holder */

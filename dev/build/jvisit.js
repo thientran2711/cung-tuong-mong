@@ -6,7 +6,7 @@
    1. The visit is its own daily roll after the tablet flip: visCh(p) = BAL.visit (base + slope × (Sủng − minSung) + anK × Ân tình) × his nature
       (đa tình / lạnh lùng), capped; rare at low favour, more often at high favour; none within BAL.visit.gap days of the last one, none while she
       is pregnant, in lãnh cung, already has tonight, or he is gravely ill; one night per day (j75 ntTake through nightScene). empnight leaves the pool.
-   2. "Thắp đèn hầu rượu": he stays in HER palace — the night cards are the normal night (j8 night1 → night2 → nightFx, BAL.night) with the visit's
+   2. "Thắp đèn hầu rượu": he stays in HER palace — the night is the normal night screen (j8 night2: chamber + pillow set → nightFx, BAL.night; E2-NIGHT-FLOW) with the visit's
       own opening (no bath, no quilt); then on top: Sủng / Danh, every consort's jealousy, the consort whose tablet he left (ghen, quý ngươi −),
       the Hoàng hậu displeased, and the Thái hậu displeased by chance (her archetype, jtrong TH_ARCH.neg) for breaking the Kính sự phòng custom,
       scaled by her trọng (DEED.empvisit offends Lễ). The night's own closing card (jne kitNightEnd, KIT §62/§81) shows the whole night before → after with these extras, and the visit caption (r1: no second modal).
