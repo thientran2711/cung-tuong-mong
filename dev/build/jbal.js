@@ -198,6 +198,7 @@ Object.assign(BAL,{
   upBac:30,         /* Tiến cử: bạc paid, and bạc needed */
   upDanh:2,         /* Tiến cử: Danh -N */
   swapBac:20,       /* Đổi người: bạc paid, and bạc needed */
+  fireOk:80,        /* Trả về Nội vụ phủ (j29 fireServ, jsrvroad srFireMaid): odds Nội vụ phủ approves the dismissal (was a typed roll(80), law 4) */
   swapDanh:1,       /* Đổi người: Danh -N */
   swapTwiceDanh:3   /* Đổi người: firing 2 servants within half a year, Danh -N (card risk text) */
  },

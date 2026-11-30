@@ -38,7 +38,10 @@ const KIT_SIZE={
  /* §104.7 K-RING-INFO: the LEFT info pane of a focused ring person (kitRing.open({info})): width per canvas (kv1 = Fold one page, kv2 = iPad spread), at most maxR of the layer; gap = pane → figure */
  pane:{w:{kv1:200,kv2:300},maxR:.4,gap:10},
  /* KIT 56.13 (reviewer, ROOT-55): the painted figure (robe, hem, sleeve) keeps at least this many px from the left edge of its frame / the screen: whole but never touching */
- edge:12};
+ edge:12,
+ /* KIT §105 kitNightStrip (K-NIGHT-STRIP, owner 29/11 19:25Z): the tuần's nights as one row of equal square boxes in the night result.
+    box = side px (≥ 40 so the day label + mark read on Fold), gap px, cols = boxes per row (one row of 10 fits Fold 755 + iPad 1180); narrowCols = a narrow host's {cols} (2×5 like §58) */
+ nstrip:{box:40,gap:4,cols:10,narrowCols:5}};
 window.KIT_SIZE=KIT_SIZE;KIT_SIZE.opt=window.KIT_OPT;
 function kitSzMode(){try{return kitView().pages===2?"kv2":"kv1"}catch(e){return document.documentElement.classList.contains("kv2")?"kv2":"kv1"}}
 /* kitBtnSize(info) — THE button rule. info = {rows:<Cần/Tốn/Được/Mất/Kèm rows; GỢI Ý not counted: it has its own box>, chars:<title + rows>} or a button element.
