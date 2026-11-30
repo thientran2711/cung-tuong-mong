@@ -2400,7 +2400,7 @@ BAL.dlgs={on:true,min:3,max:8,maxCh:170,intro:600,
     scene layer per device (the faces above it stay in view); col = the narrowest option column (px) — the box lays its options in as many equal columns as fit
     (law 10: one row on Fold, two on iPad); resWait = ms after the pick the box waits for the result card (then it shows the result in the same box, tap = end);
     resMax = ms the result stays if never tapped (0 = until tapped) */
- dock:{on:true,maxH:{fold:.64,ipad:.70},col:330,colMin:250,pref:{fold:1,ipad:2},maxH2:{fold:.75,ipad:.76},resWait:450,resMax:0,two:{on:true,minW:700,story:1.15,opts:1},clamp:{on:true,minPx:66}}};
+ dock:{on:true,maxH:{fold:.64,ipad:.70},col:330,colMin:250,pref:{fold:1,ipad:2},maxH2:{fold:.75,ipad:.76},resWait:450,resMax:0,two:{on:true,minW:700,story:1.15,opts:1},clamp:{on:false,minPx:66}}};
 /* jscent (review/scent, PARKING #10 HƯƠNG RIÊNG, owner 20/11 ~06:35Z): every number of the signature scent (law 4).
    list: the four scents (key → name, the monthly gain while she burns it; equal value, law 2: one stat each at the huongtram ratio Đức 1 ≈ Sức 5).
    pr: one box of that incense (all equal); npcStock: boxes an NPC brings from home [min,max]; keep: bạc an NPC keeps after a restock buy.
