@@ -29,12 +29,12 @@ async function pick(p,name){/* the lifted card's confirm: tap the same card agai
   /* (1) found by the thái y: the card, two roads */
   let r=await p.evaluate(()=>{Q.length=0;/* an intro notice may be queued */S.pregUnk=1;S.pregDisc=0;pregFind();showModal();return {t:Q[0]&&Q[0].t,n:(Q[0]&&Q[0].opts||[]).map(o=>o.n),hm:BAL.preT.hideM,left:pregHideLeft(S)}});
   await p.waitForTimeout(800);
-  if(r.t!=='Báo hay giấu thai')F('found card title '+r.t);if(JSON.stringify(r.n)!=='["Giấu thai","Báo tin cho Hoàng thượng"]')F('roads '+JSON.stringify(r.n));
+  if(r.t!=='Báo hay giấu thai')F('found card title '+r.t);if(JSON.stringify(r.n)!=='["Giấu thai","Báo tin cho Hoàng thượng","Báo tin, xin ngự y chăm thai"]')/* PREG-ROADS: the Nặng road (jpregroads) */F('roads '+JSON.stringify(r.n));
   if(r.hm!==3||r.left!==6)F(`hideM ${r.hm} left ${r.left} (want 3 / 6 at month 2 thượng tuần)`);
   const body=T(await p.evaluate(()=>document.getElementById('modal').innerText));if(!/Còn 6 tuần \(hết tháng thứ ba\) thì bụng lộ/.test(body))F('card body: no weeks left');
   await lift(p,'Giấu thai');let R=await rowsOf(p,'Giấu thai');
   if(!/kẻ ác chưa biết để bỏ xạ hương hay tráo con/.test(R['Được']||''))F('Giấu Được: '+R['Được']);
-  if(!/lỡ phần thưởng báo tin/.test(R['Mất']||'')||!/6 tuần nữa bụng lộ thì phi tần vẫn ghen/.test(R['Mất']||''))F('Giấu Mất: '+R['Mất']);
+  if(!/lỡ phần thưởng báo tin/.test(R['Mất']||'')||!/6 tuần nữa bụng lộ/.test(R['Kèm']||''))/* PREG-ROADS: Mất also names «khi quân giấu thai» (preg-roads.js) */F('Giấu Mất: '+R['Mất']);
   if(!/Kính sự phòng đoán ra: khả năng/.test(R['Kèm']||'')||!/bị thấy ở Thái y viện: khả năng/.test(R['Kèm']||''))F('Giấu Kèm: '+R['Kèm']);
   if(OUT)await p.screenshot({path:`${OUT}/${tag}-hide.png`});
   await lift(p,'Báo tin cho Hoàng thượng');R=await rowsOf(p,'Báo tin cho Hoàng thượng');
@@ -49,7 +49,7 @@ async function pick(p,name){/* the lifted card's confirm: tap the same card agai
   let chip=null;for(let i=0;i<10&&!chip;i++){/* the top bar is redrawn after the dialog closes (renderSoon) */await p.evaluate(()=>{Q.length=0;try{modalOff()}catch(e){}render();renderHud2()});await p.waitForTimeout(400);chip=await p.$('#k3tt [data-k3="preg"]')}
   if(!chip)console.error(tag+' top bar now: '+await p.evaluate(()=>{const e=document.getElementById('k3tt');return (e?e.innerText.replace(/\s+/g,' '):'no #k3tt')+' :: '+JSON.stringify({preg:S.preg,hid:S.hidden,unk:S.pregUnk,out:S.out,dead:S.dead,road:window.kitRoad&&kitRoad(),place:S.place,buoi:S.buoi,hud2:!!document.querySelector('#hud2 .hc[data-hx="preg"]')})}));if(!chip)F('no top-bar chip');else{const tx=T(await chip.textContent());if(tx!=='Giấu thai4/27 tuần'&&tx!=='Giấu thai 4/27 tuần')F('chip text '+tx);
    await chip.tap();await p.waitForTimeout(800);r=await p.evaluate(()=>({t:Q[0]&&Q[0].t,n:(Q[0]&&Q[0].opts||[]).map(o=>o.n)}));
-   if(r.t!=='Báo hay giấu thai'||r.n.length!==2)F('chip tap → '+JSON.stringify(r));
+   if(r.t!=='Báo hay giấu thai'||r.n.length!==3)F('chip tap → '+JSON.stringify(r));
    const s0=await p.evaluate(()=>({sung:S.sung,th:S.th,ann:BAL.tw.g.ann}));
    await lift(p,'Báo tin cho Hoàng thượng');await pick(p,'Báo tin cho Hoàng thượng');
    r=await p.evaluate(()=>({q:Q.length&&Q[0].t,hid:S.hidden,sung:S.sung,th:S.th,lg:S.logs.slice(0,8).join(' | ').replace(/<[^>]*>/g,'')}));
