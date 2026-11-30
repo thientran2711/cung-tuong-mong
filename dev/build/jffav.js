@@ -123,6 +123,9 @@ const e0=endTurn;endTurn=function(){const w0=S&&!S.dead?wk():null;const r=e0.app
   /* her festival day with no card for her (cấm túc, lãnh cung, not yet a consort…: j71 makes none) → the rivals still vie (law 1) */
   const f=festToday();if(f&&isFav(f.k)&&actOf(f.k)&&s.y[f.k]!==S.year&&!(s.pend&&s.pend.k===f.k&&s.pend.y===S.year)){const pp={k:f.k,sd:1+R(1e6)};pp.R=field(f.k,pp.sd);fin(f.k,pp,null,null)}
   if(s.nx&&s.nx.w<=wk()){const n=s.nx;s.nx=null;if(n.w===wk()){const p=n.who==="me"?S:RVp(n.who);if(p&&typeof ctnWin==="function")ctnWin(p,n.t)}}}catch(e){console.error("ffav tick",e)}return r};
+/* jdc «Cáo lỗi, về cung nghỉ» (dress-code family, being removed by EVENT-CULL, owner 02:55Z) drops the festival's cards from Q: she left the
+   feast → the rivals still vie for the night (law 1). Only while dcOut exists. */
+try{if(typeof dcOut==="function"){const o0=dcOut;dcOut=function(f){const r=o0.apply(this,arguments);try{const k=f&&f.k;const s=st();if(k&&isFav(k)&&actOf(k)&&s.y[k]!==S.year&&!Q.some(m=>m&&m.rk==="ffav")){const P=s.pend&&s.pend.k===k&&s.pend.y===S.year?s.pend.pp:(()=>{const pp={k,sd:1+R(1e6)};pp.R=field(k,pp.sd);return pp})();fin(k,P,null,null)}}catch(e){console.error("ffav dc",e)}return r}}}catch(e){}
 /* note: the j31 FESTEV light acts are no popups (jact2 moved them to the festival's place on Dư đồ: her own walk), so they stay. */
 /* testing */
 window.ffavIs=isFav;window.ffavAct=ACT;window.ffavOdds=function(k,t){const pp={k,sd:1+R(1e6)};pp.R=field(k,pp.sd);return [odds(k,pp,t),pp.R.length]};

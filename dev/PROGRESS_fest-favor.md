@@ -59,3 +59,10 @@ OPEN (for RV-214 / MAIN):
 3. Vừa ends on the shared mini-game podium «Vinh danh · Nhất/Nhì/Tam» (kit part, prizes off): reads like a contest — keep (kit first) or a kit-keeper feast variant?
 4. Balance: early game she rarely wins (high-Sủng rivals); Nặng ~30–40 % is her road. Tunable in BAL.ffav.
 HANDOVER (worker rollover at ~29 % context): everything above is pushed; a successor reads this file + the jffav.js header.
+
+## r2 (30/11 ~04:05Z) — MAIN 210 calls 03:39Z + EB-2 interface (merged review/event-budget a9087532)
+- (3) Vừa no longer looks like a contest: the mini-game result board always ranks her («Hạng Nhất / N») + the «Vinh danh» podium → BAL.ffav.vuaMg = 0: Vừa resolves by the same talent formula (SC7) straight to the favour outcome (who caught His eye / the night). The mini-game path stays behind vuaMg = 1 for when the kit keeper has a no-placing result (KIT REQUEST if MAIN wants it).
+- Contest list read through EB-2's window.evcCtFestOn(k) (jevc) when present, else BAL.evc.ctFest / BAL.ffav.contest.
+- No colour / dress-code modifier anywhere in jffav (owner 02:55Z). Cause of the «unresolved» festivals found: jdc dcOut («Cáo lỗi, về cung nghỉ», dress-code family) splices the festival's cards out of Q → guard: when dcOut drops her favour card, the rivals still vie (law 1). Only active while dcOut exists (EVENT-CULL removes jdc).
+ROBOT r2 (3–4 lives × 72 days): Fold 37 favour days → 36 resolved, unresolved 1 (a card still waiting at the robot's life cut), double 0, doubled nights 0, pageErr 0 · iPad 42 → 42 resolved, unresolved 0, double 0, doubled nights 0, pageErr 0. Contest cards on favour days 3 / 4 (EB seat, item 2).
+REAL TAPS r2 (Fold + iPad): Đoan ngọ Nặng and Trùng cửu Vừa → straight favour outcome (win → «đêm nay ngươi thị tẩm» or jctn's «không thể hầu giá»), no board, no podium; pageErr 0.

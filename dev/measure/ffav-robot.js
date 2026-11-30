@@ -16,6 +16,9 @@ const HOOK=`(function(){
  const e0=endTurn;endTurn=function(){const w0=S&&!S.dead?wk():null;const r=e0.apply(this,arguments);try{if(H.cur&&S&&wk()!==w0){const f=festToday();if(f&&ffavIs(f.k))H.cur.days[wk()]=Object.assign(H.cur.days[wk()]||{},{k:f.k,y:S.year,conf:!!(S.confined||S.out||S.dead)})}}catch(e){}return r};
  const fd0=fDay7;fDay7=function(k){const m=fd0.apply(this,arguments);try{if(H.cur&&ffavIs(k)){const D=H.cur.days[wk()]||(H.cur.days[wk()]={k});D.made=!!m;D.cf=!!S.confined}}catch(e){}return m};
  const et1=endTurn;endTurn=function(){let left=null;try{left=H.cur?Q.filter(m=>m&&m.rk==="ffav").length:null}catch(e){}const w0=S&&wk();const r=et1.apply(this,arguments);try{if(H.cur&&left&&H.cur.days[w0])H.cur.days[w0].left=left}catch(e){}return r};
+ const qs0=Q;let lastQ="";window.__FFtrack=function(){try{if(!H.cur||!S||!S.ffav||!S.ffav.pend)return;const P=S.ffav.pend;if(S.ffav.y[P.k]===P.y){return}
+   const inQ=Q.some(m=>m&&m.rk==="ffav");if(inQ){lastQ=Q.slice(0,4).map(m=>m&&(m.t||m.pid)).join(" / ");H.cur.lastLog=null;return}
+   const v=(H.cur.van=H.cur.van||{});const q=P.k+":"+P.y;if(!v[q])v[q]={d:wk(),madeD:P.d,lastQ,Qnow:Q.slice(0,3).map(m=>m&&(m.t||m.pid)).join(" / "),log:S.logs.slice(0,3).join(" || ").replace(/<[^>]+>/g,"").slice(0,300),mg:!!S.mg,modal:!$("modal").hidden}}catch(e){}};
  window.__FFend=function(){if(S&&!S.dead&&H.cur&&wk()-H.cur.d0>=${WEEKS}){H.lives.push(H.cur);H.cur=null;Q=[];start()}else if(S&&S.dead&&H.cur){H.lives.push(H.cur);H.cur=null}};
 })();`;
 (async()=>{const b=await chromium.launch({args:['--disable-dev-shm-usage','--disable-gpu']});const VPX=(process.env.VP||'755x1000').split('x').map(Number);const ctx=await b.newContext({viewport:{width:VPX[0],height:VPX[1]}});const page=await ctx.newPage();
@@ -28,7 +31,7 @@ const HOOK=`(function(){
  for(const f of ['inpage6.js','inbal.js'])await page.evaluate(fs.readFileSync(path.join(M,f),'utf8'));
  await page.evaluate(HOOK);await page.evaluate(()=>start());
  const t0=Date.now();
- while(true){const n=await page.evaluate(([m])=>{for(let i=0;i<10;i++){window.__bot.step(m,20);window.__FFend()}return window.__FF.lives.length},[mode]);if(n>=LIVES)break;if(Date.now()-t0>(+process.env.CAP||1800)*1e3){console.log('time cap');break}}
+ while(true){const n=await page.evaluate(([m])=>{for(let i=0;i<10;i++){window.__bot.step(m,20);window.__FFtrack();window.__FFend()}return window.__FF.lives.length},[mode]);if(n>=LIVES)break;if(Date.now()-t0>(+process.env.CAP||1800)*1e3){console.log('time cap');break}}
  const out=await page.evaluate(()=>{if(window.__FF.cur){window.__FF.lives.push(window.__FF.cur);window.__FF.cur=null}return{lives:window.__FF.lives}});
  out.pageErrors=errs.slice(0,20);out.pageErrorN=errs.length;out.vp=process.env.VP||'755x1000';
  fs.writeFileSync(OUT,JSON.stringify(out));
