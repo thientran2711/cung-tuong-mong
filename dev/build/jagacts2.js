@@ -74,7 +74,7 @@ let ag2Sf=false,ag2SfC=null;/* ag2SfC = the cost of the softly failed deed, not 
 function ag2Res(v,k,ok,txt){AG2.stat.land++;AG2.stat.by[k]=(AG2.stat.by[k]||0)+1;if(!ok&&ag2Sf)txt=agSoftTxt(v,"",ag2SfC);ag2Sf=false;ag2SfC=null;return txt}
 function ag2Soft(c){ag2Sf=true;ag2SfC=c||null;return false}
 /* the card of a deed with odds: cost → roll odA(cx2O) → w or l (the player's go / fail effects after) */
-function ag2Roll(v,k,c){const X=BAL.ag.cx2[k],cc=c||X.c;if(!agcCan(v,cc))return null;const o=odA(v,cx2O(v,k)),ok=agTry(o);if(!ok&&agSoft(o))return ag2Soft(cc);agcPay(v,cc);ap(v,ok?X.w||{}:X.l||{});return ok}
+function ag2Roll(v,k,c){const X=BAL.ag.cx2[k],cc=c||X.c;if(!agcCan(v,cc))return null;const o=odA(v,cx2O(v,k)),ok=agTry(o);if(!ok&&agSoft(o))return ag2Soft(cc);agcPay(v,cc);ap(v,ok?(k==="favor"?favorW(v):X.w||{}):X.l||{});return ok}
 agRunReg("cx2:flat",v=>{const ok=ag2Roll(v,"flat");if(ok==null)return"";return ag2Res(v,"flat",ok,ok?`${v.name} khéo lời tâng bốc, Hoàng thượng vui vẻ`:`${v.name} tâng bốc vụng về, Hoàng thượng nhíu mày`)});
 agRunReg("cx2:true",v=>{const ok=ag2Roll(v,"true");if(ok==null)return"";if(ok&&roll(agCap(BAL.ag.cx2.true.disc))){const u=Object.keys(LIKES).filter(k=>!(v.eK||{})[k]);if(u.length)(v.eK=v.eK||{})[pick(u)]=1}
  return ag2Res(v,"true",ok,ok?`${v.name} thưa chuyện thật lòng, được Hoàng thượng để tâm`:`${v.name} nói thật lòng, Hoàng thượng không vui`)});

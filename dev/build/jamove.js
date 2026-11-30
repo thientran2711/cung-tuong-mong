@@ -6,7 +6,7 @@
    (1) the act-binding lists BAL.df.person / palace / either / personE (jbaldf) feed the stage pop-up doors (dfInPerson + DOOR.more of jdf),
    (2) doors P5–P14 + «Giao hảo» also open for her pop-up away from the card and for the chest «Rương của …» at her palace,
    (3) every resident consort who is out gets her chest at her palace (law 6c: her things are there),
-   (4) the Emperor's pop-up = 6 moves: Hiến nghệ · Dâng lễ vật · Hầu chuyện (doors, tiers inside) · Chặn ngự giá · Xin ân điển · Đút lót lật thẻ;
+   (4) the Emperor's pop-up = 6 moves: Hiến nghệ · Dâng lễ vật · Hầu chuyện (doors, tiers inside) · Chặn ngự giá (only in jnf nfParked rooms; else the 10-s flip, ruling B 30/11) · Xin ân điển · Đút lót lật thẻ;
        each result names the real cause from game data (his likes, nết, mood, her art + level, the real item),
    (5) the Hậu cung consort / Chí tôn cards show info only + amCardBtns(v) (the hook KK51-P's person card calls).
    Draws nothing of its own: buttons are pbtn (kit), doors are the ONE door engine (jdoor), cards are pcard. ===================================== */
@@ -80,18 +80,19 @@ function amCause(a){const n=txt(a&&a.n);
  if(n==="Bàn chuyện triều chính")return ok=>ok?"Ngươi bàn việc nước có kiến giải, ngài nể tài.":"Bàn chuyện triều chính, Hoàng thượng không vui: hậu cung không được bàn chính sự.";
  if(/^Phô tài/.test(n))return ok=>{let s="";try{const b=bestArt();s=b.k?`${b.n} bậc ${b.l} · ${artNm(b.l)}`:b.n}catch(e){}return ok?`Ngươi phô tài ${s}, ngài khen hay.`:`Ngươi phô tài ${s}, ngài nghe chưa vừa ý.`};
  if(/^Dâng /.test(n))return ok=>{let f="";try{f=S.emp.known.flower?S.emp.likes.flower:""}catch(e){}return f?`Dâng đúng loài hoa ngài ưa: ${f}.`:ok?"Ngài nhận cành hoa, khen ngươi có lòng.":"Ngài liếc qua cành hoa rồi để sang bên: chưa phải loài ngài ưa."};
- if(n==="Xin ân điển")return ok=>ok?`Ngài đang ${moodN()}, chuẩn lời ngươi xin: ban ${fmt(BAL.ag.cx2.favor.w)}.`/* E-N2-NIGHT law 3 ③: the result names the gift (BAL) */:`Ngài đang ${moodN()}, không muốn bị làm phiền.`;
+ if(n==="Xin ân điển")return ok=>ok?`Ngài đang ${moodN()}, chuẩn lời ngươi xin: ban ${fmt(favorW(S))}.`/* E2-N2-NIGHT-2 law 3 ③: the result names the gift (favorW, BAL) */:`Ngài đang ${moodN()}, không muốn bị làm phiền.`;
  return null}
 function amEmpOpts(p,A){const gate=!!(A[0]&&A[0].k61);/* a stranger (j61 gate: greet first): the added moves wait behind the greeting like the rest */
  const n0=A.length;
  for(const a of A)if(a&&!a.door&&!a.cause){const c=amCause(a);if(c)a.cause=c}
  for(const d of A)if(d&&d.door&&Array.isArray(d.m))for(const a of d.m)if(a&&!a.cause){const c=amCause(a);if(c)a.cause=c}
  /* Xin ân điển: always one of the six (greyed with its own gate when Sủng is short) */
- if(!A.some(a=>a&&txt(a.n)==="Xin ân điển"))A.push({n:"Xin ân điển",o:100,lock:true,t:`cần Sủng ${AM_FAV()}`,x:`thành: ngài ban ${fmt(BAL.ag.cx2.favor.w)}`/* ACT-MOVE-6 law 3: what the real option gives (j2 favor w) */});
- /* Chặn ngự giá: the night act against the consort he picked tonight (j8 ACT road, its own cost / odds / result) */
+ if(!A.some(a=>a&&txt(a.n)==="Xin ân điển"))A.push({n:"Xin ân điển",o:100,lock:true,t:`cần Sủng ${AM_FAV()}`,x:`thành: ngài ban ${fmt(favorW(S))}`/* law 3: what the real option gives (j8 favorW) */});
+ /* Chặn ngự giá: the night act against the consort he picked tonight (j8 ACT road, its own cost / odds / result) — ONLY while ACT.road is live
+    (jnf nfParked rooms). Outside that it lives only in the 10-s flip choice (OD L1479 (2); MAIN 213 ruling B, 30/11): the old grey placeholder
+    «chỉ khi đêm nay ngài đã lật thẻ người khác» was a dead button and is gone (E2-N2-NIGHT-2, law 3 / law 11) */
  try{const t=typeof tonightOf==="function"?tonightOf():null;const ri=t&&t!==S?rivals.indexOf(t):-1;let ok=false;try{ok=ri>=0&&!!ACT.road&&!!ACT.road.ok(S,t)}catch(e){}
-  A.push(ok?{n:"Chặn ngự giá",o:100,fix:1,act:1,x:`${typeof oSteal==="function"?word(oSteal(S,"road"))+" · ":""}tốn: ${fmt(stealCost("road"))} · thành: Hoàng thượng dừng bước, sang cung ngươi đêm nay thay vì cung ${t.name} · hỏng: ${fmt(stealLose("road"))}`/* ACT-MOVE-6 law 3: j8 ACT road → stealNight (cost / loss = BAL.steal via stealCost / stealLose) */,open:()=>doorFireAct(ri,"road")}
-   :{n:"Chặn ngự giá",o:100,lock:true,t:"chỉ khi đêm nay ngài đã lật thẻ người khác",x:"thành: Hoàng thượng dừng bước, sang cung ngươi đêm nay"})}catch(e){console.error("amove road",e)}
+  if(ok)A.push({n:"Chặn ngự giá",o:100,fix:1,act:1,x:`${typeof oSteal==="function"?word(oSteal(S,"road"))+" · ":""}tốn: ${fmt(stealCost("road"))} · thành: Hoàng thượng dừng bước, sang cung ngươi đêm nay thay vì cung ${t.name} · hỏng: ${fmt(stealLose("road"))}`/* ACT-MOVE-6 law 3: j8 ACT road → stealNight (cost / loss = BAL.steal via stealCost / stealLose) */,open:()=>doorFireAct(ri,"road")})}catch(e){console.error("amove road",e)}
  /* Đút lót lật thẻ: the Kính sự phòng act (j2 talk ksp + jtwoway cost), sent from here */
  try{const kp={kind:"ksp",name:(S.court&&S.court.ksp&&S.court.ksp.name)||"Tổng quản"};let R=[];/* she sends someone: the Tổng quản's stranger gate (j61) is about HER meeting him, not about a sent bribe */const k0=K61RAW;K61RAW=true;try{R=typeof doorRaw==="function"?doorRaw(kp):talkOpts(kp)}finally{K61RAW=k0}const b=(R||[]).find(a=>a&&a.n==="Đút lót lật thẻ");
   if(b)A.push(Object.assign({},b,{x:`sai người sang Kính sự phòng · ${b.x||""}`}))}catch(e){console.error("amove ksp",e)}
