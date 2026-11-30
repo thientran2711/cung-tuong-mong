@@ -918,4 +918,3 @@ EV-DECLINE-2 («Đồ cũ trở về» non-bạc tiers) | review/ev-decline-2 | 
 D-BACK («Đòi lại chứng cứ» 3 tiers) | review/d-back | session_018GAZkCNU7HDmbTC19fybyj (opus, MAIN 209) | RUNNING | 30/11 00:28Z
 - (30/11 00:40Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-JOBS-2 (successor of 5wDtH2mC; brief briefs/b-kit-jobs-208.md, START AT JOB 2 hc-ring r3 → job 3 result-gon r9; job 1 act-card3 = KIT READY review/kit-act-card3 2d41e801 at RV-210).
 | D-ACCUSE-TIER (accuse preview + proof tier + result reasons, OD L2868) | review/d-accuse-tier | session_01964izE6KnF6ewNYjj6kduw (opus, Foreman D) | RUNNING | 30/11 00:55Z |
-- (30/11 01:58Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-ROWS = THE kit keeper (successor of B-KIT-JOBS-2 for kit work) — ONE kit unit «tier/door row cost-gain rows» (K-HINT-BAI-GAIN + Tốn item price (EV-DECLINE-2) + door +/- signs LIVE bug + door act card Bại/Kèm/Tốn (D-BACK)), base LIVE 98d3566b, branch review/kit-tier-rows-r1 → RV-213.
