@@ -140,7 +140,7 @@ function loRaise(c,o){c.hear=wk()+LO.hearW[0]+R(LO.hearW[1]-LO.hearW[0]+1);c.acc
  if(h===S){Q.push({t:"Đồ thất lạc",who:pv(o),h:`<p>${wdNmC(o)} báo Cung Chính ti: ${loNm(c.k)} của nàng thất lạc, nay thấy ở cung ngươi. Cung Chính ti sẽ xét trong ${c.hear-wk()} tuần.</p><p class="past">${c.keep&&c.at==="me"?"Lén trả lại trước khi xét thì êm chuyện.":"Tra xét trước để minh oan."}</p>`,opts:LO_NAV(c.keep&&c.at==="me"?"Lén trả lại":"Tra xét")});log(`${wdNmC(o)} báo Cung Chính ti: ${loNm(c.k)} thấy ở cung ngươi.`)}}
 function loAskOdds(h,o,c){return oddsCl(Math.round(40+aff(h,o)/2+(loHonest(h)?20:-10)-(c&&c.keep&&c.by===key(h)?20:0)))}
 /* NOTICE-FIX-W row 3: an NPC hearing she heard of — the finding line caseVerdict already wrote is not written twice */
-function caseSaid(r){try{const f=String(r).replace(/<[^>]+>/g,"").split(/(?<=\.)\s/)[0].trim();return !!f&&(S.logs||[]).slice(0,6).some(h=>String(h).replace(/<[^>]+>/g,"").includes(f))}catch(e){return false}}
+function caseSaid(r){try{const f=String(r).replace(/<[^>]+>/g,"").split(kRx("(?<=\\.)\\s"))[0].trim();return !!f&&(S.logs||[]).slice(0,6).some(h=>String(h).replace(/<[^>]+>/g,"").includes(f))}catch(e){return false}}
 /* the hearing when the holder is the real thief (steal and keep): Cung Chính ti searches her palace; only true evidence counts */
 function loKeepOdds(c,a,h){return oddsCl(Math.round(40+lostEv(c.id)*10+evG(a,h)*10+((a.danh||0)-(h.danh||0))/10-eyes(h)*3))}
 function loKeepHear(c,a,h){const nm=loNm(c.k);const o=loKeepOdds(c,a,h);
