@@ -1,5 +1,0 @@
-# BRIEF E-N22-TRUNGSINH (TASKS_OPEN N22 Trùng sinh, RESEARCH ONLY — no game code) — Foreman E ROOT c4, 30/11
-PRIORITY #1 CHECK ('trùng sinh|trungsinh'): OD 9 | ledger 2 | claims 5 | main 2 | review/* 1 | archive 47
-MODEL sonnet (research). READ dev/handover/briefs/E-COMMON-3011.md FIRST and every file it lists, in full (★18 LAWS first; law 18 FEATURE FREEZE: these rows are OWNER-APPROVED parking-lot items given to Foreman E, OD-AUDIT MAIN 211, dev/handover/reports/od-audit-merged.md line 5). Read the OD rows named below IN FULL in dev/OWNER_DECISIONS.md (her exact words — law 15). ALL DRAWING goes to FOREMAN C (OD:L1231): you only wire / use existing art; missing art → «ART REQUEST» line at END of dev/handover/FOREMAN_C_STATUS.md. Law 8: history/drama ideas → expert first — you are that expert step.
-OD rows: L2469–2482 in full (robot plays a «trùng sinh» game; what that genre does).
-JOB: research report dev/handover/reports/trungsinh.md: what trùng sinh (rebirth) palace games/dramas do, which mechanics fit our game's existing systems, 3–5 options with cost; one line FOR MAIN 213 at END of MAIN_STATUS. No build.

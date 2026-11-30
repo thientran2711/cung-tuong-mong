@@ -1,5 +1,0 @@
-# BRIEF E-N6-EXCESS (TASKS_OPEN N6, excess audit, AUDIT ONLY — no game code) — Foreman E ROOT c4, 30/11
-PRIORITY #1 CHECK ('excess|quá nhiều|giảm bớt'): OD 26 | ledger 0 | claims 1 | main 15 | review/* 0 | archive 6. MAIN CHÍNH 210 order 30/11 ~02:20Z in dev/handover/FOREMAN_E_STATUS.md (owner 02:15Z verbatim «Coi lại game coi có các gì nhiều quá thì giảm bớt.»).
-MODEL sonnet. READ dev/handover/briefs/E-COMMON-3011.md FIRST (rules part), in full.
-JOB: robot + real-tap sweep on LIVE (Fold 755x1000 + iPad 1180x820) for anything that comes in TOO MANY: mini-game kinds, menus / tabs / sub-tabs, panel rows, people shown at once, notice / news types, repeated cards … Table «what · count now · met per day / month · keep / merge / cut (features stay, duplicates go)» → dev/handover/reports/excess-audit.md + a 6-line summary line FOR MAIN 213 at END of dev/handover/MAIN_STATUS.md BEFORE any cut. NOT redone (already owned): buttons (BTN-COUNT-2 report), popups / contests (EVENT-BUDGET / EVENT-CULL), notice order (NOTICE-SEQ), item kinds (ITEM-CULL) — read their reports and only point to them.
-DONE WHEN: report pushed + summary line + one line to Foreman E.
