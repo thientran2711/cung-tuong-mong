@@ -26,3 +26,9 @@ NOTE: Foreman B's 00:41Z order (kit unit FIRST) reached this seat only at 01:55Z
 - Before / after (result-gon-scan r9 check «.kitem ≤ 70», 8 tuần): r8 build seed 1 → 34 rows over (15 distinct, all «Vì sao» rows, max 85) · r9 seeds 1/2/3 → 0. Samples: «Hoàng hậu Lục Hương Ngưng: tính Lạnh lùng, Trọng nghĩa, Vì mình → thiện cảm với ta +4» 85 → «…: tính Lạnh lùng → thiện cảm với ta +4» 63; MAIN's news 117 → «Liêu Thục Hoa ở tận Chung Tú cung, dù ở xa vẫn được ngự giá.» 60.
 - Tests: one-core-guard PASS · selx-know-len ALL OK 7 · why-words PASS · kit-why-scan exit 0 · kit-res-fold FAIL 2 = PRE-EXISTING (r8 build FAIL 3: «Xem đủ trong Sổ ghi (+8)» record check). Night card rows not exercised by the scan (n 0).
 ### (A) act-card3 doc fix — review/kit-act-card3 4f34d50d (KIT.md K-WEAR-ROW: kit-wear-row.js retired by kk-wheel7 981a0ae6, MAIN 209 00:16Z) → RV-210
+### SEAT 2 HANDOVER (03:09Z, seat STOPPED at ctx ~30 %)
+- hc-ring r3 a1540bbe: SSK FOR RV-210 (quickcheck PASS; mk-layer gate re-run with dev/art PASS). Successor B-HC-RING-4 builds r4 on it.
+- act-card3 4f34d50d: KIT READY FOR RV-210 (doc line only).
+- result-gon r9 f9ce2a01: code + scan DONE, NOT SSK — quickcheck perf gate «day life longTasks200 79–81 > day ceiling 72» on the new build's day-life run (2 of 2 runs; live 49). Next seat: run `node dev/tools/quickcheck.js <rg9 root> <live index.html>` and compare the dayLife run (PG.dayLife, quickcheck.js:140) of r9 vs r8 90087933 to see whether r8 (the base) already exceeds it; if r9-only, profile jwhyn whyText(fit)/kitRowFit calls per render. Then SSK → RV-211.
+- Pre-existing open items: act-move-reach random «hh person miss e:*» (r2 too); kit-res-fold «Xem đủ trong Sổ ghi» record check (r8 too).
+- Worktrees on this box: /home/user/wt/hc3 (hc-ring-r3), /home/user/wt/rg9 (result-gon-r9), /home/user/wt/ac3b (act-card3 doc). Probes /tmp/claude-0/probe/*.js.
