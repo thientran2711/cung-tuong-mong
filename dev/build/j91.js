@@ -38,12 +38,14 @@ function k91Tile(g,x,y,w,h,txt,st,fs,skin){skin=skin||K91SK;const red=skin==="do
    A tap on the same spot again drops it back (the engine's own up there). Read by KG82.inHand (step lines / tests). */
 function k91Pointer(C,h){const cv=C.cv;let dn=null,stk=null;
  cv.addEventListener("pointerdown",e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}const [x,y]=C.at(e);
+  /* RV-217 3: a thing held from a board that closed / changed round is dropped where it was (KG82.inHand was cleared), never carried */
+  if(stk&&KG82.inHand!==stk.tok){const s=stk;stk=null;if(h.up)try{h.up(s.x,s.y,s.id)}catch(_){}}
   if(stk){const s=stk;stk=null;KG82.inHand=null;dn={x,y,t:performance.now(),carry:1,id:s.id};if(h.move)h.move(x,y,s.id);return}
   dn={x,y,t:performance.now()};if(h.down)h.down(x,y,e.pointerId)});
- cv.addEventListener("pointermove",e=>{if(!h.move||stk)return;const [x,y]=C.at(e);if(dn&&dn.carry)return;h.move(x,y,e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!h.move||stk)return;const [x,y]=C.at(e);if(dn&&dn.carry)return;if(dn&&Math.hypot(x-dn.x,y-dn.y)>3)dn.mv=1;h.move(x,y,e.pointerId)});
  const up=e=>{const [x,y]=C.at(e);const d=dn;dn=null;if(stk)return;
   if(d&&d.carry){if(h.up)h.up(x,y,d.id);return}
-  if(h.held&&d&&e.type==="pointerup"&&Math.hypot(x-d.x,y-d.y)<12&&performance.now()-d.t<600&&h.held()){stk={id:e.pointerId,x,y};KG82.inHand={x,y};return}
+  if(h.held&&d&&!d.mv&&e.type==="pointerup"&&Math.hypot(x-d.x,y-d.y)<12&&performance.now()-d.t<600&&h.held()){const tok={x,y};stk={id:e.pointerId,x,y,tok};KG82.inHand=tok;return}
   if(h.up)h.up(x,y,e.pointerId)};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up)}
 /* a button in play is a sign (✓ done / ? hint); its word lives only in the tooltip (list item = [id, sign, small, tooltip]) */
 function k91Btns(box,list){const d=document.createElement("div");d.className="kg82act";d.innerHTML=list.map(([id,t,s,tip])=>`<button class="kgbtn" id="${id}"${tip?` title="${tip}" aria-label="${tip}"`:""}>${t}${s?`<small>${s}</small>`:""}</button>`).join("");box.appendChild(d);return d}

@@ -128,7 +128,7 @@ function kg82Open(o){const pb=KG82.preBack,pp=KG82.prePay||(typeof S!=='undefine
     same unpaid lesson, never a free one). Until then the ✕ is a free back: nothing was spent, nothing to undo. */
  if(pp){KG82.payOnGo=pp;try{if(typeof pp==="object"&&S.mg&&S.mg.pay!==pp){S.mg.pay=pp;save()}}catch(e){}KG82.backPre=()=>{KG82.payOnGo=null;try{if(typeof pb==="function")pb()}catch(e){console.error(e)}try{if(S.mg)S.mg=null}catch(e){}}}
  else if(typeof pb==="function")KG82.backPre=pb;return d}
-function kg82Close(silent){KG82.skin={id:"",name:"",pal:"son"};kgPay();/* closed by an outcome before «Sẵn sàng» (jsgame «Giao cho người làm»): the remembered charge is due */if(KG82.run&&KG82.run.stop){try{KG82.run.stop()}catch(e){}}KG82.run=null;KG82.peek=()=>null;KG82.hint=null;KG82.phase="";KG82.back=null;KG82.backPre=null;KG82.payOnGo=null;KG82.quit=null;KG82.xdo=null;KG82.giveUp=0;KG82.engX=KG82.onHud=KG82.onVs=KG82.guardMs=KG82.vs=KG82.kyNet=KG82.kyNoise=KG82.kyOut=KG82.onFin=KG82.endMark=null;/* round C (jpma): engine / live plate / Cờ net hooks */
+function kg82Close(silent){KG82.inHand=null;KG82.skin={id:"",name:"",pal:"son"};kgPay();/* closed by an outcome before «Sẵn sàng» (jsgame «Giao cho người làm»): the remembered charge is due */if(KG82.run&&KG82.run.stop){try{KG82.run.stop()}catch(e){}}KG82.run=null;KG82.peek=()=>null;KG82.hint=null;KG82.phase="";KG82.back=null;KG82.backPre=null;KG82.payOnGo=null;KG82.quit=null;KG82.xdo=null;KG82.giveUp=0;KG82.engX=KG82.onHud=KG82.onVs=KG82.guardMs=KG82.vs=KG82.kyNet=KG82.kyNoise=KG82.kyOut=KG82.onFin=KG82.endMark=null;/* round C (jpma): engine / live plate / Cờ net hooks */
  const d=kg82El();if(!d)return;const ov=$("ov");d.remove();[...ov.children].forEach(c=>{if(c.dataset.kg82h!=null){c.hidden=c.dataset.kg82h==="1";delete c.dataset.kg82h}});
  if(typeof mgDone==="undefined"||mgDone)ov.hidden=true}
 const kg82Box=()=>document.getElementById("kg82box");
@@ -441,51 +441,49 @@ function kg82Aim(box,env){if(env.kind==="dauho"&&typeof KG82_ENG.fling==="functi
 const KG82_ENG={rhythm:kg82Rhythm,go:kg82Go,pattern:kg82Pattern,steps:kg82Steps,aim:kg82Aim};
 
 /* ---------- running one game inside the frame ---------- */
-function kg82Play(kind,onEnd,po){KG82.setup=0;KG82.why=null;kgPay();const box=kg82Box();if(!box)return;box.classList.remove("kgintro");box.innerHTML="";box.hidden=false;const res=$("kg82box-res");if(res){res.hidden=true;res.innerHTML=""}KG82.phase="play";{const d=kg82El();if(d){d.classList.add("kg-run");d.classList.remove("kg-idle")}}
+function kg82Play(kind,onEnd,po){KG82.setup=0;KG82.inHand=null;KG82.say=null;KG82.why=null;kgPay();const box=kg82Box();if(!box)return;box.classList.remove("kgintro");box.innerHTML="";box.hidden=false;const res=$("kg82box-res");if(res){res.hidden=true;res.innerHTML=""}KG82.phase="play";{const d=kg82El();if(d){d.classList.add("kg-run");d.classList.remove("kg-idle")}}
  let done=false,dead=false,stop=null;const env=KG82.cur={kind,lv:KG82.lv||0,hud:o=>{for(const k in o)kg82Set(k,kg82Cap(o[k]));if(KG82.onHud)try{KG82.onHud(o)}catch(e){console.error(e)}},end:raw=>{if(done)return;done=true;clearTimeout(guard);KG82.quit=null;const st=KG82.run&&KG82.run.stop;KG82.peek=()=>null;if(st)try{st()}catch(e){}KG82.run=null;KG82.rawF=raw;if(KG82.onFin)try{KG82.onFin(raw,!!KG82.gaveUp)}catch(e){console.error(e)}/* jpma co-op live board: the board ended (a give-up reaches the friend's device at once) */if(KG82.engX||(KG82_KIND[kind]&&KG82_KIND[kind].own))return onEnd(raw);/* an engX board (jpma 7×7 Cờ) hands its own raw (win / hòa / loss), not the kind's graded curve */let gm;if(KG82.endMark!=null){gm=KG82.endMark;KG82.idNote=null}/* KG82.endMark (jpma): the board stopped from outside on the mark it showed so far (already graded) */else if(raw===0&&KG82.gaveUp){gm=0;KG82.idNote=null}else{const g0=mgGrade(raw,kind);gm=typeof mgIdRes==="function"?mgIdRes(kind,g0,po):g0}kg82Set0("score",`${gm}/10`);/* review/mg-score-same: the board ends on the mark given (cal-p2c: the identity-adjusted mark; the result row says why; a give-up stays 0/10 with no offset and her hand b learns nothing) */onEnd(gm)}};/* mg-balance: engines pass a float; graded by BAL.mgTier.gamma; cal-p2c: + her identity offset, her hand b learns the play (jmgid; po.raw = none) */
  let guard=0;KG82.gaveUp=0;KG82.endMark=null;if(KG82.giveUp){KG82.giveUp=0;KG82.gaveUp=1;env.end(0);return}/* KIT §13.9 kit ✕ «Quay lại» on the rules screen: given up before «Sẵn sàng» = the caller's own 0/10 result, no board, no clock */
  guard=setTimeout(()=>env.end(0),KG82.guardMs||(KG82_KIND[kind]&&KG82_KIND[kind].guard)||97500);/* KG82.guardMs (jpma: the untimed 7×7 Cờ board) */KG82.run={stop:()=>{dead=true;clearTimeout(guard);if(stop)stop()}};KG82.quit=()=>{KG82.gaveUp=1;env.end(0)};/* §13.9: given up during play */
  /* the board paintings load first (≤2.5 s), then the game starts */
  kg82Preload(kind).then(()=>{if(dead||done)return;try{if(typeof kitGameMark==="function")kitGameMark("–/10");/* kit-mark: the chip shows 0/10 from the first moment, engines that call env.hud overwrite it */stop=KG82_ENG[KG82.engX||KG82_KIND[kind].e](box,env);if(!KG82.engX)kgGuide(box,kind,env)}catch(e){console.error(e);env.end(5)}})}/* KG82.engX (jpmc): the caller's engine on this kind's numbers (talent, hand, board tier stay the kind's) */
-/* MG-TAP-A (owner OD 30/11 ~02:15Z, whole family of drag boards): the ONE step line under the board (kit .kgstep, KIT.md §13 «step line») +
-   the kit hand (.kgt-hand) on the FIRST move only. Text per kind: KG82_STEP[kind] = {grab, put, hold?, done?} — grab while nothing is in hand,
-   put once a thing is in hand (k91Pointer tap-tap KG82.inHand, or a drag), hold when the oracle asks to hold, done when it asks for the ✓ button.
-   Engines tell how a move went with kgSay(ok, text) (true = «đúng», false = «chưa đúng», null = plain); it shows in the same line for BAL.mgTier.step.ms.
-   The hand follows the engine's own oracle KG82.peek (as «Hướng dẫn») until the first move changes it. Not in «Hướng dẫn» (env.tut). */
+/* MG-TAP-A (owner OD 30/11 ~02:15Z, whole family of drag boards; RV-217 r3): the step line IS the kit's ONE guiding line kg82Guide (KIT §13.7.2),
+   never a second part. KG82_STEP[kind] = {grab, put?, hold?, done?, y?, own?}: short lines (≤ 34 letters, kg82Guide rule). own = the board draws its
+   own kg82Guide already (doi) → only the first-move hand. A board with a feedback slot of its own (jnwq tip) calls kgStepLine itself; for the
+   others kgGuide paints the line on the board canvas right after the board's frame, at y × board height. kgSay(ok, text): how the last move went
+   (true → tone go, false → tone bad) for BAL.mgTier.step.ms. The kit hand (.kgt-hand) shows the FIRST move from the engine's oracle KG82.peek
+   (tap-tap boards: the thing, then — once in hand — the place the oracle named before). Not in «Hướng dẫn» (env.tut). hoadien: none (one-move
+   board: a hand would show the answer, RV-217 law 5). KG82.inHand is cleared whenever a board starts or closes. */
 const KG82_STEP={
- doi:{grab:"Chạm một nét trong khay (nét lật gương của nét bên trái)",put:"Chạm ô đang trống bên phải để đặt nét"},
- ve:{grab:"Chạm núi, nước, thuyền hay tùng dưới khay",put:"Chạm chỗ trên lụa giống bức mẫu để đặt",hold:"Giữ bút trên nghiên cho mực đậm dần, buông đúng sắc của lớp đang sáng",done:"Đặt đủ rồi: chạm ✓ để sang phần mực"},
- kim:{grab:"Chạm một hình kéo cắt trong khay",put:"Chạm lên tờ giấy gấp, chỗ sẽ thành lỗ như mẫu",done:"Đã cắt đủ: chạm ✓ để mở giấy"},
- le:{grab:"Chạm một vật lễ",put:"Chạm chỗ trên bàn giống bàn lễ mẫu để đặt",done:"Đặt đủ rồi: chạm ✓"},
- tc:{grab:"Chạm một món đồ",put:"Chạm kho có hàng mẫu cùng loại để cất",done:"Cất đủ rồi: chạm ✓"},
- thq:{grab:"Chạm một người",put:"Chạm ghế đúng phẩm: phẩm cao ngồi gần Thái hậu",done:"Xếp đủ rồi: chạm ✓"},
- hoadien:{tapTo:1,grab:"Chạm ngay giữa hai đầu mày để đặt hoa điền (kéo để chỉnh)",done:"Vừa chỗ rồi thì chạm Dán"},
- /* group B: gestures by nature (tracing / fling / stroke) keep the gesture; the line + the hand show it (no put: the hand runs the drag path) */
- tho:{grab:"Đặt ngón tay ở đầu nét sáng rồi kéo theo nét mờ, đúng số thứ tự"},
- kinh:{grab:"Đặt ngón tay ở đầu nét sáng rồi kéo theo nét kinh mờ, đúng số thứ tự"},
- may:{grab:"Đặt ngón tay ở đầu đường may sáng rồi kéo kim theo đường mờ"},
- thu_tam:{grab:"Đặt ngón tay lên lưng thú rồi vuốt dọc theo lông, đều tay"},
- dauho:{grab:"Đặt ngón tay lên mũi tên, kéo ngược về sau rồi buông để ném vào bình"}};
+ doi:{own:1},
+ ve:{grab:"Chạm núi, thuyền, tùng dưới khay",put:"Chạm chỗ trên lụa giống mẫu",hold:"Giữ bút ở nghiên, buông đúng sắc",done:"Đủ rồi: chạm ✓ sang phần mực",y:.04},
+ kim:{grab:"Chạm một hình cắt trong khay",put:"Chạm lên giấy gấp chỗ cần khoét",done:"Cắt đủ: chạm ✓ để mở giấy",y:.04},
+ le:{grab:"Chạm một vật lễ",put:"Chạm chỗ giống bàn lễ mẫu",done:"Đặt đủ: chạm ✓",slot:1},
+ tc:{grab:"Chạm một món đồ",put:"Chạm kho cùng loại với mẫu",done:"Cất đủ: chạm ✓",slot:1},
+ thq:{grab:"Chạm một người",put:"Chạm ghế: phẩm cao ngồi gần",done:"Xếp đủ: chạm ✓",slot:1},
+ tho:{grab:"Kéo theo nét mờ, đúng thứ tự",y:.04},kinh:{grab:"Kéo theo nét kinh mờ, đúng thứ tự",y:.04},may:{grab:"Kéo kim theo đường may mờ",y:.04},
+ thu_tam:{own:1,drag:1},/* a DOM board (jpetcare), no canvas for the kit line: the first-move hand only */dauho:{grab:"Kéo mũi tên về sau rồi buông",y:.04}};
 function kgSay(ok,t){KG82.say={ok,t:String(t||""),a:performance.now()}}
-function kgGuide(box,kind,env){const S=KG82_STEP[kind];if(!S||env.tut||!box)return;KG82.say=null;
- const cv=box.querySelector("canvas");const p=document.createElement("p");p.className="kgstep";p.setAttribute("aria-live","polite");if(cv&&cv.nextSibling)cv.after(p);else box.appendChild(p);
- const hand=document.createElement("div");hand.className="kgt-hand";hand.setAttribute("aria-hidden","true");hand.innerHTML=KG82_HAND+`<b class="kgr-ring"></b><em>chạm</em>`;document.body.appendChild(hand);
- const ms=(BAL.mgTier.step||{}).ms||1800,t0=performance.now();let moves=0;/* a move = a finger lifted with nothing left in hand (drag drop, or the second tap of tap-tap) */
+/* the line's words + tone now: the last move's word (for step.ms), else the step (in hand → put, the oracle asks to hold → hold, asks for ✓ → done, else grab) */
+function kgStepT(kind){const S=KG82_STEP[kind];if(!S||S.own)return null;const now=performance.now(),ms=(BAL.mgTier.step||{}).ms||1800;const sy=KG82.say&&now-KG82.say.a<ms?KG82.say:null;
+ if(sy&&sy.t)return{t:sy.t,tone:sy.ok===true?"go":sy.ok===false?"bad":"wait"};let pk=null;try{pk=KG82.peek&&KG82.peek()}catch(e){}
+ return{t:KG82.inHand&&S.put?S.put:pk&&(pk.hold!=null||pk.hsel)&&S.hold?S.hold:pk&&pk.sel&&S.done?S.done:S.grab,tone:"wait"}}
+function kgStepLine(g,W,y,kind){const q=kgStepT(kind);if(q&&q.t)kg82Guide(g,q.t,W/2,y,q.tone,13,W-16);return!!q}
+function kgGuide(box,kind,env){const S=KG82_STEP[kind];if(!S||env.tut||!box)return;KG82.say=null;KG82.inHand=null;
+ const cv=box.querySelector("canvas");const hand=document.createElement("div");hand.className="kgt-hand";hand.setAttribute("aria-hidden","true");hand.innerHTML=KG82_HAND+`<b class="kgr-ring"></b><em>chạm</em>`;document.body.appendChild(hand);
+ const t0=performance.now();let moves=0,lastPk=null,raf=0;/* a move = a finger lifted with nothing left in hand (a drop, or the second tap of tap-tap) */
  const onUp=()=>setTimeout(()=>{if(!KG82.inHand)moves++},30);box.addEventListener("pointerup",onUp,true);
- const tick=()=>{if(!box.isConnected||!p.isConnected||KG82.phase!=="play"||(cv&&!cv.isConnected)){clearInterval(iv);hand.remove();box.removeEventListener("pointerup",onUp,true);if(p.isConnected)p.remove();return}
-  let pk=null;try{pk=KG82.peek&&KG82.peek()}catch(e){}const ih=!!KG82.inHand,now=performance.now();
-  const sy=KG82.say&&now-KG82.say.a<ms?KG82.say:null;
-  const t=sy&&sy.t?sy.t:ih?S.put:pk&&(pk.hold!=null||pk.hsel)?(S.hold||S.grab):pk&&pk.sel?(S.done||"Xong rồi: chạm nút ✓"):S.grab;
-  if(t!==p.textContent)p.textContent=t;p.classList.toggle("ok",!!(sy&&sy.ok===true));p.classList.toggle("bad",!!(sy&&sy.ok===false));
-  /* the first move: the hand on the oracle's next spot (the target once a thing is in hand) */
-  
-  if(moves||now-t0>20000||!pk){hand.classList.remove("on");return}
-  /* in hand (tap-tap) → the target, «chạm»; a tap-tap board (S.put) → the thing, «chạm»; a gesture board → the kit tutor path (kgTutPt: drag / hold), as «Hướng dẫn» */
-  let q=null;if(ih&&pk.drag){const L=pk.drag[pk.drag.length-1];q={x:L[0],y:L[1],m:"tap"}}else if(pk.drag&&S.put){q={x:pk.drag[0][0],y:pk.drag[0][1],m:"tap"}}else if(pk.drag&&S.tapTo){const L=pk.drag[pk.drag.length-1];q={x:L[0],y:L[1],m:"tap"}}else{try{q=kgTutPt(pk,now)}catch(e){}}
-  if(!q||q.x==null){hand.classList.remove("on");return}hand.style.transform=`translate(${Math.round(q.x)}px,${Math.round(q.y)}px)`;hand.classList.add("on");
-  const w={tap:"chạm",drag:"kéo",hold:"giữ",up:"thả"}[q.m]||"chạm";const em=hand.querySelector("em");if(em.textContent!==w)em.textContent=w};
- const iv=setInterval(tick,60);tick()}
-window.kgSay=kgSay;
+ const g=cv&&cv.getContext("2d"),cssW=cv?parseFloat(cv.style.width)||cv.width:0,cssH=cv?parseFloat(cv.style.height)||cv.height:0;
+ const frame=now=>{if(!box.isConnected||KG82.phase!=="play"||(cv&&!cv.isConnected)){hand.remove();box.removeEventListener("pointerup",onUp,true);KG82.inHand=null;return}
+  /* the line: painted after the board's own frame (rAF order), in the board's css pixels */
+  if(g&&S.y!=null&&!S.slot){g.save();g.setTransform(cv.width/cssW,0,0,cv.height/cssH,0,0);kgStepLine(g,cssW,Math.max(14,S.y*cssH),kind);g.restore()}
+  let pk=null;try{pk=KG82.peek&&KG82.peek()}catch(e){}const ih=!!KG82.inHand;if(pk&&!ih)lastPk=pk;
+  if(moves||now-t0>20000){hand.classList.remove("on")}else{
+   let q=null;const P=ih?lastPk:pk;if(P&&P.drag&&(S.put||S.own)&&!S.drag){const L=ih?P.drag[P.drag.length-1]:P.drag[0];q={x:L[0],y:L[1],m:"tap"}}else if(P&&!ih){try{q=kgTutPt(P,now)}catch(e){}}
+   if(!q||q.x==null)hand.classList.remove("on");else{hand.style.transform=`translate(${Math.round(q.x)}px,${Math.round(q.y)}px)`;hand.classList.add("on");
+    const w={tap:"chạm",drag:"kéo",hold:"giữ",up:"thả"}[q.m]||"chạm";const em=hand.querySelector("em");if(em.textContent!==w)em.textContent=w}}
+  raf=requestAnimationFrame(frame)};raf=requestAnimationFrame(frame)}
+window.kgSay=kgSay;window.kgStepLine=kgStepLine;
 function kg82Word(raw){return mgWord(raw)}/* thresholds in BAL.mgTier.word (jmgt) */
 function kg82Norm(st){if(!st)return[];if(Array.isArray(st))return st.filter(x=>x&&x[1]);return Object.entries(st).filter(([k,v])=>v&&typeof v==="number").map(([k,v])=>[(typeof NAMES!=="undefined"&&NAMES[k])||k,v])}
 
@@ -764,7 +762,6 @@ try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§13.7",title:"kgR
 
 .kgt-bar{display:flex;flex-direction:column;gap:2px;margin:0 0 8px;padding:6px 10px;border:1px solid var(--k-hair);border-left:4px solid var(--good,#2d7a52);border-radius:var(--k-rad,8px);background:var(--k-card)}
 .kgt-bar b{font-family:var(--display);color:var(--ink)}.kgt-msg{font-weight:600;color:var(--ink)}.kgt-bar small{color:var(--dim);font-size:.74rem}
-.kgstep{margin:6px 0 0;padding:4px 10px;border:1px solid var(--k-hair);border-left:4px solid var(--gold,#8f5f0c);border-radius:var(--k-rad,8px);background:var(--k-card);font-weight:600;color:var(--ink);text-align:center;line-height:1.3}.kgstep.ok{border-left-color:var(--good,#2d7a52);color:var(--good,#2d7a52)}.kgstep.bad{border-left-color:var(--red,#c23b22);color:var(--red,#c23b22)}
 .kgt-hand{position:fixed;left:0;top:0;width:44px;height:50px;margin:-3px 0 0 -21px;z-index:2147480000;pointer-events:none;opacity:0;transition:opacity .2s;filter:drop-shadow(0 2px 4px rgba(60,30,10,.45))}
 .kgt-hand.on{opacity:1}.kgt-hand.on.dim{opacity:.45}
 .kgt-hand .kgr-ring{left:44%;top:0;margin:-11px 0 0 -11px;width:22px;height:22px;opacity:0}

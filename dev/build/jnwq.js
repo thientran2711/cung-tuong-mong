@@ -40,17 +40,17 @@ function nwqPlace(box,env,cfg){const MU=[],kind=env.kind,B=BAL.nwq,tier=nwqTier(
  function unseat(it){const s=slotOf(it);if(s){s.list=s.list.filter(x=>x!==it);relayout(s)}it.slot=-1}
  function home(it,fly){if(fly)it.bk={x:it.x,y:it.y,a:performance.now()};unseat(it);it.x=it.hx;it.y=it.hy;it.sc=1}
  function seat(it,s){unseat(it);if(!s.multi)s.list.slice().forEach(o=>home(o,true));s.list.push(it);it.slot=P.slots.indexOf(s);relayout(s)}
- function next(){r++;if(r>=NR){done=true;return setTimeout(()=>env.end(10*pts/Math.max(1,tot)),300)}/* float: graded once by kg82 mgGrade */
+ function next(){r++;KG82.inHand=null;try{dd=null;drag=null}catch(e){}/* RV-217 3: nothing held carries into the next round */if(r>=NR){done=true;return setTimeout(()=>env.end(10*pts/Math.max(1,tot)),300)}/* float: graded once by kg82 mgGrade */
   P=nwqBuild(cfg,kind,r,tier,W,H,MU);P.miss=0;P.cost=0;P.glow=null;P.tip=null;P.say=null;P.items.forEach(it=>{it.x=it.hx;it.y=it.hy;it.slot=-1;it.locked=false;it.sc=1;it.res=null});P.slots.forEach(s=>{s.list=[]});
   phase="play";t0=tAct=performance.now();drag=null;const d=hb.querySelector("#nwqdone");if(d)d.disabled=false;hb.querySelector("#nwqhint").disabled=false}
  const itemAt=(x,y)=>{for(let i=P.items.length-1;i>=0;i--){const it=P.items[i];if(it.locked)continue;const h=it.size*it.sc/2+4;if(Math.abs(x-it.x)<=h&&Math.abs(y-it.y)<=h)return it}return null};
  const slotAtPt=(x,y)=>{let bi=-1,bd=1e9;P.slots.forEach((s,i)=>{const inside=Math.abs(x-s.x)<=s.w/2*1.12&&Math.abs(y-s.y)<=s.h/2*1.12;const d=inside?0:k91Dist(x,y,s.x,s.y)-Math.max(s.w,s.h)*.6;if(d<bd){bd=d;bi=i}});return bd<=0?bi:-1};
  const tip=(t,c)=>{P.tip={t,c:c||K91C.red(),until:performance.now()+2400}}/* huong-cue-2: guiding tip words back (short, <= BAL.mgFx.popMax) */;
  function drop(it,si){const s=P.slots[si];tAct=performance.now();
-  if(imm){if(!s.ok(it)){P.miss++;P.glow=null;const wt=cfg.wrong(it,s,P);tip(wt);typeof kgSay==="function"&&kgSay(false,/^Chưa/.test(wt)?wt:"Chưa đúng: "+wt);kg82Pluck(0,false);home(it,true);return}
-   if(!s.multi&&s.list.length){typeof kgSay==="function"&&kgSay(false,"Chưa đúng: chỗ này đã có người");home(it,true);return}
-   seat(it,s);it.locked=true;P.glow=null;kg82Pluck(si,true);typeof kgSay==="function"&&kgSay(true,"Đúng chỗ");if(P.items.every(i=>i.locked))setTimeout(()=>{if(phase==="play")judge()},420);return}
-  seat(it,s);kg82Pluck(1,true);typeof kgSay==="function"&&kgSay(null,"Đã đặt; xong hết thì chạm ✓ để chấm")}
+  if(imm){if(!s.ok(it)){P.miss++;P.glow=null;tip(cfg.wrong(it,s,P));kg82Pluck(0,false);home(it,true);return}
+   if(!s.multi&&s.list.length){tip("Chưa đúng: chỗ này đã có");home(it,true);return}
+   seat(it,s);it.locked=true;P.glow=null;kg82Pluck(si,true);tip("Đúng chỗ",K91C.good());if(P.items.every(i=>i.locked))setTimeout(()=>{if(phase==="play")judge()},420);return}
+  seat(it,s);kg82Pluck(1,true);tip("Đã đặt · xong thì chạm ✓",K91C.gold())}
  function wrongOnes(){return P.items.filter(it=>!it.locked&&!(it.slot>=0&&P.slots[it.slot].ok(it)))}
  function hint(auto){if(phase!=="play"||(dm&&dm.on))return;const w=wrongOnes();if(!w.length)return;const it=w.find(i=>i.slot<0)||w[0];const si=P.slots.findIndex(s=>s.ok(it)&&(s.multi||imm||!s.list.length||s.list[0]===it));const now=performance.now();
   P.glow={it,si,until:now+(auto?5000:6500)};P.cost+=auto?B.auto:B.hint;tAct=now;if(P.peekAt!=null)P.peekAt=now;tip(cfg.hint(it,P.slots[si],P),K91C.gold())}
@@ -71,6 +71,7 @@ function nwqPlace(box,env,cfg){const MU=[],kind=env.kind,B=BAL.nwq,tier=nwqTier(
   if(P.glow&&phase==="play"){const it=P.glow.it,s=P.slots[P.glow.si];const h=it.size*it.sc;k91Glow(g,it.x-h/2,it.y-h/2,h,h,now);if(s)k91Glow(g,s.x-s.w/2,s.y-s.h/2,s.w,s.h,now)}
   const ty=P.tipY*H;if(phase==="judge"&&P.say){g.fillStyle="rgba(255,250,236,.9)";g.fillRect(8,ty-17,W-16,24);k91Say(g,P.say[0],P.say[1],W/2,ty,W-24)}
   else if(P.tip){g.fillStyle="rgba(255,250,236,.9)";g.fillRect(8,ty-17,W-16,24);g.textAlign="center";g.textBaseline="alphabetic";g.font=k91F(700,Math.min(14,W/26),1);g.fillStyle=P.tip.c;kg82Lbl(g,P.tip.t,W/2,ty,W-24)}
+  else if(phase==="play"&&!(dm&&dm.on)&&typeof kgStepLine==="function")kgStepLine(g,W,ty-5,kind);/* MG-TAP-A: the same slot holds the kit guiding line (the step) when no tip is up — one line */
   kg82DrawPops(g,pops,now);env.hud({score:mgLive(env,(()=>{const j=cl(r+(phase==="judge"?1:0),0,NR),pl=phase==="play"&&P&&j<NR?1:0,n=P?P.items.length:0,fut=(NR-j-pl)*n;return 10*(pts+(pl?Math.max(0,n-P.miss*B.miss-P.cost)*mgPace(env,kind,now-t0,LIM):0)+fut)/Math.max(1,tot+pl*n+fut)})()),round:`Hồi ${Math.min(r+1,NR)}/${NR}`,time:phase==="play"?`${Math.max(0,Math.ceil(left/1000))} giây`:"–"})});
  let dd=null;k91Pointer(C,{held:()=>!!dd,down:(x,y)=>{if(phase!=="play"||(dm&&dm.on))return;tAct=performance.now();const it=itemAt(x,y);if(!it)return;delete it.bk;if(it.slot>=0)unseat(it);dd={it,ox:x-it.x,oy:y-it.y};drag=it},
   move:(x,y)=>{if(!dd)return;dd.it.x=x-dd.ox;dd.it.y=y-dd.oy},

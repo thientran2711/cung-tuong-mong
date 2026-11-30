@@ -78,7 +78,7 @@ function crkPaper(box,env){const C=kg82Canvas(box,(box.clientWidth||300)<420?1.1
   up:(x,y)=>{if(!drag||!P||P.ph!=="cut"){drag=null;return}const [rr,ph]=fromXY(x,y,P.a);
    if(inW(rr,ph,P.a)){const c={sh:drag.c.sh,r:Math.min(1,rr),ph:cl(ph,0,P.a)};/* the hole of the sample this cut was meant for (the oracle's bookkeeping) */
     const free=P.T.map((t,i)=>i).filter(i=>P.T[i].sh===c.sh&&!P.cuts.some(q=>q.aim===i));let ai=-1,ad=1e9;free.forEach(i=>{const d=dist(c,P.T[i]);if(d<ad){ad=d;ai=i}});c.aim=ai;
-    P.cuts.push(c);kg82Pluck(P.cuts.length,true);typeof kgSay==="function"&&kgSay(ai>=0&&ad<=TOL,ai<0?"Chưa đúng: mẫu không còn lỗ hình này":ad<=TOL?"Đúng chỗ như mẫu":"Chưa đúng: lệch chỗ, chạm hình ấy rồi chạm chỗ khác để dời")}drag=null}});
+    P.cuts.push(c);kg82Pluck(P.cuts.length,true);typeof kgSay==="function"&&kgSay(ai>=0&&ad<=TOL,ai<0?"Chưa đúng: thừa hình này":ad<=TOL?"Đúng chỗ như mẫu":"Chưa đúng: lệch chỗ, dời lại")}drag=null}});
  /* the oracle: drag the shape of the next hole not yet cut from the tray to its place on the wedge, then ✓ */
  KG82.peek=()=>{if(phase!=="play"||!P||P.ph!=="cut"||drag)return null;const i=P.T.findIndex((t,k)=>!P.cuts.some(c=>c.aim===k));if(i<0)return{sel:"#crkok"};
   const t=P.T[i],s=P.tray.find(s=>s.sh===t.sh);const [tx,ty]=toXY(t.r,t.ph,P.a);const A=C.client(s.x,s.y),B=C.client(tx,ty);return{drag:[[A.x,A.y],[(A.x+B.x)/2,Math.min(A.y,B.y)-20],[B.x,B.y]]}};
