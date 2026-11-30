@@ -22,11 +22,12 @@ const URL=process.argv[2]||'file://'+path.resolve(__dirname,'../../index.html');
    S.tuan=2;S.buoi=B4L;used=4;S.cyb=Object.assign(S.cyb||{},{lie:wk(),rk:wk(),rv:"lui"});S.tonight=null;try{nfOn=()=>false}catch(e){}window.__d0=wk();render();
    try{nextBuoi()}catch(e){window.__terr=e.message}});await sleep(1500);
   /* the night passes: tap its scenes away like a player (a scene button / the scene; a night choice = «Thôi» / «Cáo bệnh»), until the day turns */
-  for(let k=0;k<25;k++){const st=await p.evaluate(()=>{if(wk()!==window.__d0)return 'turned';const km=[...document.querySelectorAll('.kmov:not(.km-out)')].find(e=>e.getBoundingClientRect().width>4);
+  for(let k=0;k<40;k++){const st=await p.evaluate(()=>{if(wk()!==window.__d0)return 'turned';const dw=document.getElementById('dawn');if(dw&&!dw.hidden&&dw.classList.contains('on')){const bt=[...dw.querySelectorAll('button')].find(x=>x.offsetParent);if(bt)bt.click();else dw.click();return 'dawn'}const km=[...document.querySelectorAll('.kmov:not(.km-out)')].find(e=>e.getBoundingClientRect().width>4);
     if(km){const bt=[...km.querySelectorAll('button')].find(x=>x.offsetParent);if(bt)bt.click();else km.click();return 'km'}
     const m=Q[0];if(m&&!document.getElementById('modal').hidden&&m.opts&&m.opts.length){let i=m.opts.findIndex(o=>/Thôi|Cáo bệnh/.test(o.n||""));if(i<0)i=m.opts.findIndex(o=>!o.off);try{chooseM(i<0?0:i)}catch(e){Q.shift()}return 'opt'}
     if(m&&!document.getElementById('modal').hidden){try{closeModal()}catch(e){Q.shift()}return 'close'}
     const ov=document.getElementById('ov');if(ov&&!ov.hidden){const x=[...ov.querySelectorAll('button')].find(b=>b.offsetParent);if(x)x.click();return 'ov'}
+    if(!Q.length&&!document.querySelector('.kmov:not(.km-out)')&&(window.__rep=(window.__rep||0)+1)%3===0){used=4;S.buoi=B4L;try{nextBuoi()}catch(e){}return 'repress'}/* a press that did not turn the day (a khắc given back): press again, as she would */
     return 'wait'});if(st==='turned')break;await sleep(900)}
   await sleep(2000);
   return p.evaluate(()=>{const o={};o.dbg=[wk(),window.__d0,S.buoi,used,typeof dqOldPending==='function'&&dqOldPending(),typeof kmBusy!=='undefined'&&kmBusy,Q.length,S.mg,document.querySelectorAll('.kmov:not(.km-out)').length].join(',');o.turned=wk()!==window.__d0;o.err=window.__terr||"";const m=Q[0];o.first=m&&m.t;o.kind=m&&m.kind;o.sn=!!(m&&m.__sn);
