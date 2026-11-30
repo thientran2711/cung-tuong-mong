@@ -74,7 +74,9 @@ function ev3Tier(name,tier,vars,pick,kept){let L=(vars||[]).filter(Boolean);if(!
  /* name null = a SPOKEN line (selection answers): the button keeps the line she says (the variant), the tier rides on o.tier */
  const o=name==null?Object.assign({},v,{tier}):Object.assign({},v,{n:name,tier,x:ev3Pl(v.n)===name?v.x:[ev3Pl(v.n),v.x||""].filter(Boolean).join(" · ")});
  /* the kit draws a j67 line (story / PEND cards) before x: the variant's name leads its «thành» there too, so the face names the road that will run (law 3) */
- if(name!=null&&v.j67&&ev3Pl(v.n)!==name){const j=String(v.j67);o.j67=/thành: /.test(j)?j.replace(/thành: /,`thành: ${ev3Pl(v.n)}, `):j+` · thành: ${ev3Pl(v.n)}`}return ev3Keep(ev3Name(o,v,tier,L),{name,tier,L,pick})}
+ if(name!=null&&v.j67&&ev3Pl(v.n)!==name){const j=String(v.j67);o.j67=/thành: /.test(j)?j.replace(/thành: /,`thành: ${ev3Pl(v.n)}, `):j+` · thành: ${ev3Pl(v.n)}`}
+ /* a hidden-outcome card (KIT 28.6: Tốn + ONE hint row, e.g. Kỳ nguyệt sự cyrep) shows o.hint as its «Thành» row, not x / j67: the variant's name leads the hint too (law 3, OD L2897) */
+ if(name!=null&&v.hint&&ev3Pl(v.n)!==name){const h=v.hint,nm=ev3Pl(v.n);o.hint=typeof h==="function"?(lv=>nm+": "+h(lv)):nm+": "+String(h)}return ev3Keep(ev3Name(o,v,tier,L),{name,tier,L,pick})}
 /* j70: numeric odds on every way (pick by odds), read from its own p (law 4: the way's own number) */
 (function(){if(typeof ch70!=="function")return;const c0=ch70;ch70=function(n,s){const o=c0.apply(this,arguments);try{if(o&&s&&s.p!=null)o.p=oddsCl(Math.round(s.p));/* its spec, for its law-2 twin (ev3Twin) */if(o&&typeof o==="object")Object.defineProperty(o,"__s",{value:{s:s||{},go0:o.go},configurable:true,writable:true,enumerable:false})}catch(e){}return o}})();
 (function(){if(typeof optsSeen70!=="function")return;const o0=optsSeen70;optsSeen70=function(p){const O=o0.apply(this,arguments);try{if(!ev3On()||!Array.isArray(O)||(O.length<=BAL.ev3.max&&!O.some(ev3IsBac)))return O;
