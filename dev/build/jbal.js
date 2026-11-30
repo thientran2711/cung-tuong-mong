@@ -69,7 +69,7 @@ Object.assign(BAL,{time:{khac:4,sucMin:5,/* khắc a deed costs, ONE source for 
  /* RESIDENCE (owner 17/11 04:20Z + 04:32Z): every chủ vị (Tần, Phi, Quý phi; the player too) takes at most side co-residents in each
     of the halls (Đông phối điện, Tây phối điện), one room each; Hoàng hậu and Hoàng quý phi live alone. harem.cap = most consorts alive at once
     (the player counted); a new game still starts with BAL.ps.harem and grows by tuyển tú and maids raised to rank (roomFor('consort')). */
- res:{side:1,halls:["dong","tay"]},harem:{cap:20}});
+ res:{side:1,halls:["dong","tay"]},harem:{cap:8/* CONC-UP4 (OD 30/11 ~13:25Z (3) «phi tần cũng cao, cũng nhiều nữa»): 20 → 8 = her + 7 consorts alive at most (the cap the start harem of 10 shrinks to by attrition; tuyển tú only fills the gap) */}});
 /* co-residents one chủ vị may take (one core: jpal palFix, j95c cap, jres resSidePart, j27 read this) */
 function resCap(){return BAL.res.side*BAL.res.halls.length}
 /* ONE CORE r2 (review/one-core-land, 16/11): rule numbers of the modules that landed after review/one-core: story roads (jroute),
