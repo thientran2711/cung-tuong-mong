@@ -36,7 +36,7 @@ const host=()=>{if(typeof window.worldOn==="function")return !!window.worldOn();
 const fEnt=()=>(typeof rivals!=="undefined"?rivals:[]).find(v=>v&&v.coop&&v.alive!==false&&!v.out)||null;
 const say=(mode,o)=>{try{COOP.send(Object.assign({t:"act",k:CK,mode,id:CK+":"+mode+":"+Date.now()+":"+Math.random().toString(36).slice(2,7)},o||{}))}catch(e){console.error(e)}};
 function herCard(t){try{Q.push({t:"Kính sự phòng báo tin",who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,art:"img/ev-ksp.webp",
-  h:`<p>Hoàng thượng khen tài nghệ của ngươi ở ${t}. Thái giám Kính sự phòng tới báo: tối nay ngài truyền ngươi thị tẩm.</p><p class="past">Hết buổi tối, ngươi tắm gội chờ giá; đêm nay không ai tranh được.</p>`})}catch(e){console.error(e)}}
+  h:`<p>“Hoàng thượng khen tài nghệ ${typeof kspGoi==="function"?kspGoi():"tiểu chủ"} ở ${t}, đêm nay truyền thị tẩm.”</p><p class="past">Đêm nay không ai tranh được.</p>`})}catch(e){console.error(e)}}
 /* rv #4 ORDER: her night card comes AFTER the contest's own result — the kit result toast «KẾT QUẢ» (#rtoast, j63 resultShow, shown after
    the option's go), the podium (#kpodov) or the mini-game board: it waits until none is on screen; the toast's «Được» row also lists the
    night (the same kit item markup as every gain there). No result toast within BAL.ctn.waitMs → the card follows anyway. Bots: at once. */
@@ -79,7 +79,7 @@ window.ctnOf=function(){const c=S&&S.ctn;return c&&c.w===day()?c:null};
 /* the live night path (no jnf: a parked co-op room, jfe flips at the start of tối): realFlip leaves S.tonight = "me" for a taken night but
    nothing plays it (j3 resolveTonight skips "me"): her summons card plays it. jnf rooms play it themselves (endTurn → herNight). */
 PEND.ctnsum=()=>({who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,
- t:`<p>Thái giám Kính sự phòng tới báo: Hoàng thượng nhớ ngươi đứng đầu ${(S.ctn&&S.ctn.t)||"hội thi"} hôm nay, đêm nay truyền ngươi thị tẩm.</p>`,
+ t:`<p>“Hoàng thượng nhớ ${typeof kspGoi==="function"?kspGoi():"tiểu chủ"} đứng đầu ${(S.ctn&&S.ctn.t)||"hội thi"} hôm nay. Đêm nay, truyền thị tẩm.”</p>`,
  o:[{n:"Tắm gội chờ giá",fx:{},x:typeof kspGoX==="function"?kspGoX():"thành: được thị tẩm, gần Hoàng thượng đêm nay",go:()=>{try{if(S.ntk&&S.ntk.w===day()&&S.ntk.who==="me")S.ntk=null}catch(e){}/* j75 takes the visit again when the night starts */nightScene()}},kspDecl()/* EV-DECLINE: the NO road */]});
 if(typeof flip==="function"){const f0=flip;flip=function(){const r=f0.apply(this,arguments);try{
  if(on()&&S&&!S.dead&&host()/* a co-op guest gets the host's relay (ksp) */&&!(typeof window.nfOn==="function"&&window.nfOn())&&S.tonight==="me"){const c=window.ctnOf();
