@@ -5019,7 +5019,7 @@ Fold 755x1000 + iPad 1180x820, the Hồi kết nhánh dialogs + Đại kết c�
 
 ### 7.4d ONE ROW LENGTH — every result-card row ≤ `BAL.noise.text.lineMax.resrow` (70) letters (MAIN 208 29/11 ~22:10Z TEXT-HYGIENE G4 [resrow]; laws 4, 7, 11)
 - A row (`.kitem` of `#rtoast` / the night card) is ONE line of at most `kitRowMax()` letters = `BAL.noise.text.lineMax.resrow` (the number text-hygiene measures; one key, law 4).
-- `kitRowFit(text)` (j79) shortens a PLAIN line by meaning: (1) clauses after the last «;» go, (2) a lead-in «Hậu cung truyền nhau:» (≤ 30 letters before the first «:») goes, (3) clauses after the last «,» / «—» go, (4) last resort word cut + «…». Palace news on a card (jnsieve `nsNewsShort`) = `kitRowFit` of its first sentence.
+- `kitRowFit(text)` (j79) shortens a PLAIN line by meaning: (1) clauses after the last «;» go, (2) a hearsay lead-in from the one list `KIT_ROW_LEAD` (j79: «Hậu cung truyền nhau:», «Trong cung truyền tai nhau:», «Tai mắt thấy:», «Lời đồn hậu sự:», «Nghe nói:», «Có người thấy:») goes — a name or deed lead («Tần Lý Uyển: …», «Tết Nguyên đán: …») never goes, (3) clauses after the last «,» / «—» go, (4) last resort word cut + «…». Palace news on a card (jnsieve `nsNewsShort`) = `kitRowFit` of its first sentence.
 - A person line «Tên: …» never goes through (2): the «Vì sao» row (jwhyn `whyText(e,d,fit)`) drops its LATER causes first (a whole part, then the later traits of «tính A, B», then a «(…)» note); the first real cause stays; a row that still does not fit is not drawn (its number stays on Được / Mất / Kèm).
 - The Sổ ghi keeps the FULL line (law 6c): only the card row is cut. Test: `node dev/test/result-gon-scan.js <index.html> [tuần] [seed]` (check «r9 TEXT-HYGIENE»; r8 build seed 1: 34 rows over → 0).
 
