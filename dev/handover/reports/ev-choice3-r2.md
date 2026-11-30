@@ -29,3 +29,36 @@ Next seat (from review/ev-choice3-r2 bf0c1c90 or later):
 4. Gates: MUT=ev3off EXTRA=1 (must FAIL), oldsave-r1 16/16, kit-std-scan REPORT_ONLY=1 ≤ LIVE, quickcheck, full scan EXTRA=1 PLAY=1 (0 >3, 0 bạc-only, 0 poor-locked).
 5. Report line «SSK review/ev-choice3-r2 <sha>» in FOREMAN_D_STATUS.md + send_message to Foreman D child 1 session_01964izC8mKHjvakAiCM5vDZ.
 Role-parity 25-cell FAIL is pre-existing on LIVE (RV-D-2 A/B) — unchanged by jev3.
+
+---
+# EV-CHOICE3-3 — handover steps 1–4 done + LIVE merged (worker report)
+
+PRIORITY #1 CHECK: law 2 bạc-road rule + OD L2897 (purse cap, BAL.ev3.purseCap) + law 3 | main b8f2bd02 (merged in) | review/ev-choice3-r2 004800ee (base; code bf0c1c90), review/ev-choice3-rvd cee422ff, review/ev-choice3 5f95c72e | reused: jev3 ev3Tier naming (x / j67), game switches __e68off / EVCLD / __j95boff, dlgs-play STUB_CDN recipe | claims: EV-CHOICE3 = Foreman D (this lane).
+KIT CHECK: no kit / CSS / layout change; options stay the kit option objects (kopt / kopinfo Tốn·Thành·Mất / kitPick plaques / kpk-gob ✓). kit-std-scan branch 6 = LIVE 6.
+Worker session_01964izEnPobkH6w48NPvHLy (START_CTX ~5 %). Foreman D child 1 session_01964izC8mKHjvakAiCM5vDZ → child 2 session_01964izE1iDYgsDAn1wim9zG; applied + pushed by EV3-APPLY session_01964izDp3FJ4SZMXb9HdKCy (review/ev-choice3-r2 0507fa27, merged LIVE 541d6edc; hashes jev3 643f44bd, tap2 7f5abfb3 verified) (worker box: push 403).
+
+## Code change (dev/build/jev3.js, 2 lines)
+- **Hidden-outcome tiers name the road that runs (law 3, OD L2897).** Found by the real taps: Kỳ nguyệt sự (cyrep) NẶNG «Giữ thẻ bài trên khay» runs «Báo sớm, nói đã sạch kỳ», but its kit card is a KIT 28.6 hidden-outcome card whose «Thành» row reads `o.hint` — jev3 had put the variant name only in x / j67, so the face before the tap did not name the road. `ev3Tier` now puts the variant's name at the head of `o.hint` too (function or string hint), for every tier (whole family, same place as the j67 rule).
+  Before: «Giữ thẻ bài trên khay · Tốn Đức 3 · Thành: thẻ bài vẫn trên khay …» → after: «Thành: Báo sớm, nói đã sạch kỳ: thẻ bài vẫn trên khay …».
+
+## Real taps — dev/test/ev-choice3-tap2.js (RV-D-2 #4), Fold 755x1000 + iPad 1180x820
+Tool changes (test only): j7 hand = tap the kitPick plaque (data-id = the button's place; the modal .opt under it is hidden), then its ✓; stage plaque ✓ found page-wide; waits for re-hung plaques; kit scenes ended by their ONE end button (.kmend); BÁO notices closed with «Đã hiểu» / ✕; staff filled at rank 3 WITHOUT a rank jump; j68 forced draw uses the game's own switches (__e68off = evGate one-optional-per-buổi pacing, EVCLD = daily big-event cap evcPaint) — both are pacing, not bugs; cyrep cast on her cycle's tuần (PEND.cyrep reads the module's own cycOn); j70thr casts a rival with a REAL plot record (j95b role «plot», law 6b; the __j95boff fallback was not needed); STUB_CDN=1 (offline box: 1×1 png + figFor stub); a below-fold button is scrolled into view (r.scrolled); proof-locked tiers (law 6a) reported apart; checks cover ONLY the cards asked.
+Run: `STUB_CDN=1 STUB_CDN_PNG=<1x1 png> ONLY=<card> node dev/test/ev-choice3-tap2.js <out> fold,ipadAir` — one fresh life per card (one life for all cards gives cross-talk: the Tuyển tú flow keeps posting its own cards over the next card).
+Final sweep (code = the head's code; merge adds LIVE only), one life per card, both devices, every tier × rich/poor: j70 aft ALL PASS 12 (NẶNG «Tố giác» need-locked at every purse = no proof, law 6a) · j70thr 12 · cyrep 12 (after the jev3 fix; before: face fail #2 rich/poor) · ttw 12 · rg (Tân quân) 12 · selx drama 12 · selx test 12 · j68 sickServant 12 · j68 maidQuarrel 12 · j7 (hanging tags) 12 — 120 real taps, all pass.
+Every poor tap: no Bạc spent, the Sức twin «…, không dùng bạc» runs and the face names it before the tap (e.g. maidQuarrel NHẸ «Hòa giải, mỗi người một phần, không dùng bạc · Tùy duyên · Tốn Sức 6»; j7 «Nhờ <tâm phúc> lặng lẽ hỏi thợ kim hoàn …, không dùng bạc · Tốn Sức 10»); rich taps run the bạc road.
+**Edict overlay (handover step 1):** `.kmov.km-edict.km-skip.km-endon` = the promotion edict the TEST itself queued (it raised S.rank to fill staff → kmSnap saw the rank change). Not stuck: a tap skips it and its «Đã hiểu» button ends it (2 taps). **No bug to flag.**
+Shots looked at (law 12, scratch only; stub pictures show as red blocks offline): Fold + iPad j7 / maidQuarrel / sickServant / selx / cyrep — poor faces show the Sức road with Tốn Sức n before the tap.
+
+## Gates
+Pre-merge: MUT=ev3off EXTRA=1 → **FAILS as required** (35 cards back to 4–7 choices) · oldsave-r1 (LIVE 265b8b62 as old) **16/16** · kit-std-scan REPORT_ONLY SUBS=0 branch **6 = LIVE 6** (X06×4, X08×2) · full scan EXTRA=1 DLGS_STEP=30 PLAY=1 **ALL PASS 7** (90 units, 82 built, raw>3 31 → >3 = 0, 0 bạc-only tiers, 0 poor-locked, 214 taps all named, poor took Bạc 0, rich took Sức twin 0) · one-core-guard PASS.
+**Merged LIVE**: 265b8b62 (assemble union jsrvsp + jev3) then **b8f2bd02** (index.html only) → FF-able to LIVE, **0 file deletions**, 9 files vs LIVE. sw.js not rebuilt (CDN host 403 here — lander rebuilds).
+Post-merge (worker-local merge, same tree): one-core PASS · oldsave-r1 (LIVE b8f2bd02 as old) **16/16** · kit-std **6 = LIVE b8f2bd02 6** · full scan EXTRA=1 PLAY=1 **ALL PASS 7** (>3 = 0, 214 taps named, poor took Bạc 0) · MUT=ev3off **FAILS** (35).
+quickcheck: **not runnable here** — step 1 (build_site.sh) fails at assets.py: picture CDN host 403 in this box (same as RV-D-2 / EV-CHOICE3-2); coregates.sh standalone timed out without the quickcheck env; its one-core part = PASS. Lander / reviewer with CDN access runs it.
+Role-parity 25-cell FAIL = pre-existing on LIVE (RV-D-2 A/B), untouched.
+
+## Notes for the reviewer (not fixed here)
+1. Post-merge scan: «rich took a Sức twin 2» (pre-merge 0) — j67 ALT67 «Nhờ người quen lo liệu, không dùng bạc» picked at Bạc 99999 on rd:nc_tuc#7 and rd:st_the#arc (Sức 10 / 12). The scan has no FAIL check for it; worth a look (odds-first pick vs the ALT67 penalty).
+2. Layout (law 10, kit — not jev3): the j68 / j7 pop cards with a big scene picture + 3 options need a scroll to reach the 3rd option on Fold AND iPad (offline stub pictures; real art size not checked here).
+3. Push from the worker box = 403 (repo not attached; add_repo refused) → code sent by message; EV3-APPLY applied + pushed.
+
+~92% xong / ~85% chơi được (EV-CHOICE3: every tier tapped for real on both devices; review pending)
