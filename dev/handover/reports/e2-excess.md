@@ -35,3 +35,13 @@ Cuts go on review/e2-excess from origin/main, kit only (law 9), numbers in BAL (
 
 ## Files
 dev/handover/reports/e2-excess/: tabs.js, stage.js (sweep; need scratch h.js from btn-count-3011/v2 with the path changed to the repo), run4.sh + notice-log.js (recorder; preload = notice-seq-tools/rt-notice-preload.js), ex2.py (analyzer), freq.txt (output), tabs-fold.json, tabs-ipadAir.json, stage-fold.json.
+
+## UNIT review/e2-excess — rows 11 + 12 (GO Foreman E2 c3 17:25Z; rows 4–7 wait for MAIN, untouched)
+Branch review/e2-excess from origin/main 5b9b9830; head b6f9b0318f (3 commits; site rebuilt from dev/build, diff = the 3 source edits only).
+| row | before (LIVE) | after (branch) | change |
+|---|---|---|---|
+| 11 «Đủ chứng cứ tố giác <tên>» | robot: 28–72 per life for one person (F7 ×41, I11 ×72, I13 ×44); test: 5 lock/unlock → 5 new notices; best charge A↔B ×6 → 6 | test: 0 and 2 (one per charge); robot Fold F11 verify 15 months: max 5 for one person before the 2nd fix (ping-pong theft ↔ vu oan found and fixed in b6f9b031) | jaccr.js accrSync: the memory key `id:charge` lives while THAT charge is still full (chReady(S,v,c)), not while its road can run this buổi and not only while it is the best charge; notice again only after spent / lost (= the written design jaccr.js:10) |
+| 12 «Có tin đang chờ · xong việc đang làm đã» | 12.1–16.9 / month (flashed after almost every act: the result toast held the next card a moment) | iPad I11 24 months: 1.8 / month · Fold F11 15 months: 3.4 / month | jdayq.js dqNextCue: the kit notice only after the hold lasted BAL.dqCue.cueMs (2500, jbal2.js, law 4) with no act result toast (#rtoast.on) up; the button label «Chờ tin» still changes at once (law 3: she still sees why the button waits) |
+Law 11 family scan (all kitNotice texts, 3 lives): the other repeats are separate real events («X sai người sang», «<hầu> đã về: có tin báo») or one call 3× in the same instant that the kit already merges (same id + same line = no new chip). No other member.
+Tests: dev/test/accr-once.js (new) Fold + iPad PASS (LIVE FAIL 0,1,2,3,4,5 / A↔B 6) · accuse-ready Fold + iPad PASS · kit-notice-hold PASS · dayq-hold FAIL 2 «N2×next-tap card not painted first» = SAME on LIVE 5b9b9830 (pre-existing, not this unit). act-audit / find-ability: no door, button or tab changed (notices only) → n/a. Old save: S.accrN keys unchanged in format; a stale key whose charge is no longer full is dropped on the first sync.
+Kit: only kitNotice / kitNoticeDrop (law 9). Words: no new player text.
