@@ -36,7 +36,7 @@ function srvspLines(c){const rk=RANKS[0].n,pal=(()=>{try{return palName("home")}
  out.push({fig:0,who:c.eunName,text:`Cung nữ ${c.nm}: ${srvspWhy(c.why)}. Nay đặc cách phong ${rk}, ở ${pal}. Khâm thử.`});
  out.push({fig:1,who:c.nm,text:`Thần thiếp tạ ơn Hoàng thượng.`});
  c.staff.forEach((s,i)=>{const k=srvspKind(s);out.push({fig:2+i,who:s.name,text:srvspLine(k,s)})});
- if(c.m&&c.m.alive){const warm=c.tin>=60;out.push({fig:2+c.staff.length,who:c.m.name,text:warm?`Ngươi theo ta bấy lâu, nay được phúc phần ấy, ta cũng mừng. Có chuyện gì, cứ tới tìm ta.`:`Chúc mừng. Từ nay ngươi là người bề trên, ta không dám coi ngươi như trước nữa.`})}
+ if(c.m&&c.m.alive){const warm=c.tin>=BAL.tinLv.hi;out.push({fig:2+c.staff.length,who:c.m.name,text:warm?`Ngươi theo ta bấy lâu, nay được phúc phần ấy, ta cũng mừng. Có chuyện gì, cứ tới tìm ta.`:`Chúc mừng. Từ nay ngươi là người bề trên, ta không dám coi ngươi như trước nữa.`})}
  out.push({fig:null,who:"",narr:1,text:`Tin ${c.nm} được phong ${rk} lan khắp sở trước khi chiếu chỉ kịp cuộn lại.`});return out.map(l=>Object.assign(l,{text:srvspVp(l.text,!l.narr)}))}
 const SRVSP_HOW={joy:"mừng cho ngươi",envy:"ganh tị",fear:"e dè",cool:"đứng xa nhìn",talk:"đi báo tin khắp sở",plain:"đã hay tin"};
 /* LAST BEAT: «Tin sắc phong» = the kit news rows (§93.6) of who now knows: her new rank, her old mistress, each maid who saw it */
