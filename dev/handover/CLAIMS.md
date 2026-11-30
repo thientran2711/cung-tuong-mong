@@ -1028,3 +1028,4 @@ E2-EXCESS (N6 excess audit, OD L2893) | review/e2-excess | session_01DgYSWkistVV
 RV-E2-23 (re-reviewer review/d-evid-door 9054637e, Foreman D area) | reports/d-evid-door-rv3-e2.md | session_01DgYSWkjzsF1gHGu9iESc7T (opus, Foreman E2 c3) | DONE FAIL 1 | 30/11 16:14Z
 EV-TALK-2 (successor of EV-TALK: wire dialogue events onto kit-talk-log 069daeb0 + kit-hand-flip + CA-D5 ≤2 lines) | review/ev-talk-2 | session_01964izGQPGyTEGP5VqnJRhW (opus, Foreman D) | RUNNING | 30/11 16:35Z
 E2-EVID-DOOR-4 (fix RV-E2-23 FAIL 1 law 3 Vu oan card gain, Foreman D area) | review/d-evid-door (base review/d-evid-door-rv3-e2 0c850e3e) | session_01DgYSWoshJ3e7sQ9WE9x8vg (opus, Foreman E2 c3) | RUNNING | 30/11 16:49Z
+RV-E2-24 (re-reviewer review/e2-n1-rival b15b8e33, with kit-tier-rows r5) | reports/e2-n1-rival-rv3-e2.md | session_01DgYSWm3qQWx98BDPMbcFac (opus, Foreman E2 c3) | RUNNING | 30/11 16:50Z
