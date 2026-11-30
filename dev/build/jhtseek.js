@@ -36,7 +36,7 @@ function htsCutter(p){const C=BAL.htSeek.cut;let b=null;try{for(const v of liveR
 function htsCutP(v){const C=BAL.htSeek.cut;return v?Math.min(C.cap,Math.round(C.p+(+v.ghen||0)*C.w)):0}
 /* ---------- HER card ---------- */
 function htsLines(k,at,home){const g=kSay("emp",S,"{goi}"),x=kSay(S,"emp","{xung}");const A=HTS_ART[k];
- const L1=home?`Mấy hôm không gặp, trẫm nhớ ${g}. Bày ${A[1]} ra, cùng trẫm ${A[0]} một lúc.`:`${placeName(at)} cảnh đẹp mà một mình trẫm thấy buồn. Nhớ ${g}, nên cho người đón đến cùng trẫm ${A[0]}.`;
+ const L1=home?`Mấy hôm không gặp, trẫm nhớ ${g}. Bày ${A[1]} ra, cùng trẫm ${A[0]} một lúc.`:`${at==="vuon"?placeName(at)+" hoa đang nở":"Tấu chương đã phê xong"}, một mình trẫm thấy buồn. Nhớ ${g}, nên cho người đón đến cùng trẫm ${A[0]}.`;
  const L2=home?`${x} xin hầu bệ hạ, chỉ mong không làm rộn long tâm.`:`${x} tạ ơn bệ hạ còn nhớ đến, xin hầu bệ hạ.`;return[L1,L2]}
 function htsDlg(L,at){try{if(typeof dlgsOn!=="function"||!dlgsOn())return null;const E=dlgsActor({k:"emp",o:S.emp,n:"Hoàng thượng"}),M=dlgsMe();if(!E||!M)return null;
  let bg="";try{const a=kitPlaceArt(at);bg=a&&a.src||""}catch(e){}

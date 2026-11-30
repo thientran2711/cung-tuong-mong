@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
-window.CTM_BI={"s":"60ebad77+","t":"2026-11-30T08:26Z","c":"Hoàng thượng nhớ ngươi thì tự tìm đến cung (hoặc cho người đón ra Ngự hoa viên) cùng đánh cờ, gảy đàn, vẽ tranh, họa thơ — ba cách hầu nhẹ …","b":"b99b60f53cf2","h":[{"s":"9b10d883+","t":"2026-11-23T23:29Z","c":"Thêm nút «Tải hết để chơi offline» trong Thiết lập"},{"s":"dbbbf3c6+","t":"2026-11-23T21:52Z","c":"Chơi chung: đồ gia tộc không còn mất/nhân đôi khi chuyển"},{"s":"1a94dca1+","t":"2026-11-23T22:43Z","c":"Thang khả năng mới 7 bậc đều, chữ nằm cạnh thanh"},{"s":"7091cc7f+","t":"2026-11-23T21:12Z","c":"Sửa lỗi đồ vật nhân đôi/biến mất sau Kỳ ngộ (Giữ lại, chuộc lại, món quý)"},{"s":"f1ee0636+","t":"2026-11-23T21:16Z","c":"Chữ cơ may \"có thai\" dùng đúng thang khả năng riêng, thêm bài quét không trộn hai thang"},{"s":"5d0039de","t":"2026-11-23T20:52Z","c":"Hàng tên góc trên trái hiện thêm số kiếp: Kiếp thứ nhất, thứ hai…"},{"s":"40cb73ad","t":"2026-11-23T19:49Z","c":"thay tranh hành động mới."},{"s":"2ba6c64e+","t":"2026-11-23T13:34Z","c":"SELF-MERGE LAND coop-famops-t1: merge LIVE 9f9d318c (index.html/sw.js rebuilt)"},{"s":"e74b0808+","t":"2026-11-23T12:08Z","c":"sửa các lỗi gia tộc trong chơi chung (quà tịch thu, việc thất lạc, lượt NPC) vào game"},{"s":"44fb8468+","t":"2026-11-23T11:17Z","c":"KIT-MGBG r2: cream plate under .nwb-pool and darker ring on pips/buttons on .kgbox-bg boards (one place)"}]};
+window.CTM_BI={"s":"c4abd3ae+","t":"2026-11-30T18:58Z","c":"Hoàng thượng nhớ ngươi thì tự tìm đến cung (hoặc cho người đón ra Ngự hoa viên) cùng đánh cờ, gảy đàn, vẽ tranh, họa thơ — ba cách hầu nhẹ …","b":"286e9758acf8","h":[{"s":"9b10d883+","t":"2026-11-23T23:29Z","c":"Thêm nút «Tải hết để chơi offline» trong Thiết lập"},{"s":"dbbbf3c6+","t":"2026-11-23T21:52Z","c":"Chơi chung: đồ gia tộc không còn mất/nhân đôi khi chuyển"},{"s":"1a94dca1+","t":"2026-11-23T22:43Z","c":"Thang khả năng mới 7 bậc đều, chữ nằm cạnh thanh"},{"s":"7091cc7f+","t":"2026-11-23T21:12Z","c":"Sửa lỗi đồ vật nhân đôi/biến mất sau Kỳ ngộ (Giữ lại, chuộc lại, món quý)"},{"s":"f1ee0636+","t":"2026-11-23T21:16Z","c":"Chữ cơ may \"có thai\" dùng đúng thang khả năng riêng, thêm bài quét không trộn hai thang"},{"s":"5d0039de","t":"2026-11-23T20:52Z","c":"Hàng tên góc trên trái hiện thêm số kiếp: Kiếp thứ nhất, thứ hai…"},{"s":"40cb73ad","t":"2026-11-23T19:49Z","c":"thay tranh hành động mới."},{"s":"2ba6c64e+","t":"2026-11-23T13:34Z","c":"SELF-MERGE LAND coop-famops-t1: merge LIVE 9f9d318c (index.html/sw.js rebuilt)"},{"s":"e74b0808+","t":"2026-11-23T12:08Z","c":"sửa các lỗi gia tộc trong chơi chung (quà tịch thu, việc thất lạc, lượt NPC) vào game"},{"s":"44fb8468+","t":"2026-11-23T11:17Z","c":"KIT-MGBG r2: cream plate under .nwb-pool and darker ring on pips/buttons on .kgbox-bg boards (one place)"}]};
 /* KWAIT — ONE TABLE for every loading / waiting / progress / reconnect line the player sees (owner 17/11 "tranh luân hồi đang bày các thân phận,
    mình đổi cách nói ... văn chương hơn ... hơi hướng cổ trang"; task review/loading-words). Wording per dev/kit/VANPHONG.md: short, literary,
    no %, no English, no tech words (tải, kết nối, mạng, server, build, MB, tệp, bộ nhớ đệm, trình duyệt). The long road to the server is "đường xa".
@@ -114751,7 +114751,7 @@ function htsCutter(p){const C=BAL.htSeek.cut;let b=null;try{for(const v of liveR
 function htsCutP(v){const C=BAL.htSeek.cut;return v?Math.min(C.cap,Math.round(C.p+(+v.ghen||0)*C.w)):0}
 /* ---------- HER card ---------- */
 function htsLines(k,at,home){const g=kSay("emp",S,"{goi}"),x=kSay(S,"emp","{xung}");const A=HTS_ART[k];
- const L1=home?`Mấy hôm không gặp, trẫm nhớ ${g}. Bày ${A[1]} ra, cùng trẫm ${A[0]} một lúc.`:`${placeName(at)} cảnh đẹp mà một mình trẫm thấy buồn. Nhớ ${g}, nên cho người đón đến cùng trẫm ${A[0]}.`;
+ const L1=home?`Mấy hôm không gặp, trẫm nhớ ${g}. Bày ${A[1]} ra, cùng trẫm ${A[0]} một lúc.`:`${at==="vuon"?placeName(at)+" hoa đang nở":"Tấu chương đã phê xong"}, một mình trẫm thấy buồn. Nhớ ${g}, nên cho người đón đến cùng trẫm ${A[0]}.`;
  const L2=home?`${x} xin hầu bệ hạ, chỉ mong không làm rộn long tâm.`:`${x} tạ ơn bệ hạ còn nhớ đến, xin hầu bệ hạ.`;return[L1,L2]}
 function htsDlg(L,at){try{if(typeof dlgsOn!=="function"||!dlgsOn())return null;const E=dlgsActor({k:"emp",o:S.emp,n:"Hoàng thượng"}),M=dlgsMe();if(!E||!M)return null;
  let bg="";try{const a=kitPlaceArt(at);bg=a&&a.src||""}catch(e){}
@@ -116818,7 +116818,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="b99b60f53cf2";window.CTM_BUILD=BUILD;
+const BUILD="286e9758acf8";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
