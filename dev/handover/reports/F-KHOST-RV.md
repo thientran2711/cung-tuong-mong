@@ -174,3 +174,15 @@ F-KHOST-RV PASS review/lc42-khost2 0de0ec87bdb1c8f1a149a152e7525f1ba32860e3 (23:
 ## ROUND 11 (30/11 03:55Z): PASS lc50-khost2 323e2f2f vs LIVE 98d3566b (5-run: 2063 vs 4175, LIVE 3/5 spikes) — then stale (LIVE 14ff770d).
 ## ROUND 12 (30/11 05:05Z): HOLD f-khost2-rb7 4ece1b8c — see MAIN_STATUS 05:05Z table: vs LIVE 14ff770d rb7 is slower in two 5-run A/Bs (pooled median 2138 vs 1688; runs >3 s 2/10 vs 0/10). Gate PASS, touch PASS, build OK. Not landed until a probe explains / fixes the slow rb7 turns.
 ## ROUND 13 (30/11 05:45Z): ★ LAND READY f-khost2-rb7 4ece1b8c — cards-matched 8-run A/B vs LIVE 14ff770d: 0-card turns 1780 vs 1806, card turns 3330/4239 vs 5662, overall 1860 vs 1855, tasks 36/52. HOLD lifted.
+
+## HANDOVER (30/11 07:00Z, F-KHOST-RV session_01UV1SzjeBKmbUf3UfqBXGgk → successor; ctx ≈ 40 %, past roll mark)
+State:
+- F-KHOST2: ★ LAND READY review/f-khost2-rb7c adbb6fa3 FOR MAIN 213 (MAIN_STATUS 06:25Z). Rule (F ROOT 10): if LIVE moves, the LANDER does a build-only restack + quickcheck alone; no new RV A/B. Nothing open for the reviewer.
+- BUOI-PERF: FAIL review/buoi-perf 6ba137ce (MAIN_STATUS 06:55Z): stale board after «Sang buổi» when a j76 stand card was played (j76.js:127 resets a.done after the core pass; jroute rtFp keys deck cards by id only). Waiting for BUOI-PERF-2 session_01UV1SzgxJuevjYT1TJ5joQo's fixed sha.
+Next for the successor when the fixed sha arrives:
+1. FF of LIVE, 0 del, rebuild reproduces index.html (CTM_BI only), sw.js V only.
+2. Correctness: `bash dev/handover/robot/F-KHOST-RV/brv-j76.sh <live index.html>` must print «would change board 0 · save 0»; also the branch's own `RRCHK=1 node dev/test/buoi-render-once.js . <live> --turns 12 --lives 6`. Look for other per-card state the face reads (price / done / rep counters) that an inner nextBuoi wrapper changes; the inner wrappers are the files before jroute.js in assemble.py (j41 j42 j68 j76×2 j77 j70 jmen).
+3. Perf: quickcheck step 3 `--runs 5` (the branch's quickcheck.js now logs buoiCards per run) — judge like for like: 0-card turns vs 0-card turns, card turns vs card turns (card turns cost ~1–2 s per card on every build). PASS if the 0-card median is not worse than LIVE and no new spikes.
+4. Core gates (bash dev/tools/coregates.sh), old save (quickcheck step 2), real touch Fold 755 + iPad 1180: branch test `node dev/test/buoi-touch.js . --taps 6`, plus `CTM_ROOT=. SAVE=<ht5 dump> node khrv.js 755x1000h,1180x820h save` (khrv.js here; the s22m nohit-5 «Hoàng thượng» dump = review/flight2-s22 f9a188a6 flight2-s22m/nohit-5-hoang-thuong-loop-dump-full.json).
+5. Write PASS + «★ LAND READY review/buoi-perf <sha>» FOR MAIN 213 (or FAIL with table) at the END of MAIN_STATUS, tell Foreman F ROOT 10 session_01UV1Szh118SyD3tP764hC8K and BUOI-PERF-2.
+Tools: khrv.js (independent real-touch reach; usage in its header), brv-j76.sh (MUTATE). Worktrees: sparse, fetch --depth=30 under flock /home/user/wt/fetch.lock.
