@@ -49,12 +49,23 @@ function j72cTwist(sd,X,x){const w=sd.twist;if(!w||!(x&&x.p&&x.p.tw))return"";co
 function j72cPl(at){return at==="A"||at==="B"||at==="home"?at:(at||"")}
 function j72cOdds(o){return o==null?100:BAL.j72c.odds[o]}
 function j72cGo(st,tier){const k=BAL.j72c.khac[tier];const g=q72G(j72cPl(st.at)||"home",st.n,st.sk||"",j72cOdds(st.odds),k,{},J72C_FAIL[st.fail||"retry"]);return g}
+/* review/event-cull (owner 30/11 ~02:50Z, law 3 + 6c): a pick that hands a REAL item to {A}. o.toA:"<IT key>" = a new piece goes into {A}'s chest
+   (named under Được); o.give:"<wsl slot>" = her own free piece of that slot leaves her chest for {A} (the cheapest, named under Tốn; no piece = the road is shut). */
+function j72cGivePc(sl){const L=(S&&Array.isArray(S.inv)?S.inv:[]).filter(e=>e&&IT[e.k]&&(IT[e.k].wsl||IT[e.k].sl)===sl&&(typeof dcFree!=="function"||dcFree(e)));
+ L.sort((a,b)=>((a.w?1:0)-(b.w?1:0))||((itm(a.k).pr||0)-(itm(b.k).pr||0)))/* not the one she wears, then the cheapest */;return L[0]||null}
+function j72cReal(o,op){if(o.toA&&IT[o.toA]){const k=o.toA;op.x=`${itm(k).n} về tay {A}`;
+  op.fn=(X,x,ok)=>{if(!ok||!X.A)return"";invAdd(X.A,{k,from:"me",d:S.turn,giver:S.name||""});return `${itm(k).n} nay ở trong rương của ${X.A.n}.`}}
+ if(o.give){const sl=o.give,t0=op.t,tw0=op.tw,nw="trong rương ngươi không còn món nào của chính mình để trao";/* the piece first, then the place gate */
+  op.t=X=>!!j72cGivePc(sl)&&(!t0||t0(X));op.tw=X=>!j72cGivePc(sl)?nw:(typeof tw0==="function"?tw0(X):tw0||"");
+  op.cx=()=>{const e=j72cGivePc(sl);return e?`${itm(e.k).n} của ngươi`:""};
+  op.fn=(X,x,ok)=>{if(!ok||!X.A)return"";const e=j72cGivePc(sl);if(!e)return"";const i=S.inv.indexOf(e);if(i>=0)S.inv.splice(i,1);
+   e.w=0;e.from="me";e.giver=S.name||"";e.d=S.turn;invAdd(X.A,e);return `${itm(e.k).n} rời rương ngươi, nay ở trong rương của ${X.A.n}.`}}}
 function j72cOpt(o,tier){const g=j72cVal(o.gain,tier,1),l=j72cVal(o.loss,tier,-1);const pl=j72cPl(o.at);
  const op={c:l.fx,w:g.fx,r:g.r||0,rb:g.rb||0,cr:-l.r||0,crb:-l.rb||0,lto:o.fail==="end"?"fail":o.fail==="bad"?"bad":"stay",k:BAL.j72c.khac[tier]};
  if(o.odds!=null){op.p=j72cOdds(o.odds);op.sk=o.sk||""}
  if(pl)op.opl=pl/* where this option is done (q72Bot walks there) */;if(pl&&pl!=="home"){op.t=X=>S.place===q72StepPl({pl},X);op.tw=X=>`phải đến ${q72PlN(q72StepPl({pl},X))}`}
  else if(pl==="home"){op.t=()=>S.place==="home";op.tw="phải về tẩm cung"}
- return q72O(o.n,op)}
+ j72cReal(o,op);return q72O(o.n,op)}
 function j72cSteps(sd){const tier=sd.tier||"m";return (sd.steps||[]).map(st=>{
  if(st.t==="wait")return q72W(st.n,BAL.j72c.wait[tier]);
  if(st.t==="pick"){const c=q72C(st.n,...st.opts.map(o=>j72cOpt(o,tier)));if(st.at)c.pl=j72cPl(st.at);return c}

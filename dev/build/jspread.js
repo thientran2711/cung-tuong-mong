@@ -41,7 +41,7 @@ const SP13={vo:0,L:[],stat:{plan:0,moved:0,carried:0,released:0,forced:0,void:0,
 function sp13Cap(){return BAL.spread.cap}
 /* the fitting slot of a card, or null (no preference: now if there is room) */
 /* NOTICE-ORDER: the HOME buổi of a card = the buổi its story happens in: a slot the card's source declares (m.slot 0 sáng … 3 tối: e.g. the
-   thỉnh an consequence «Áo trái mùa», jdc) wins over the title table; null = no home (any buổi with room) */
+   source declares) wins over the title table; null = no home (any buổi with room) */
 function sp13Home(m){if(!m||typeof m!=="object")return null;if(typeof m.slot==="number"&&m.slot>=0&&m.slot<B4N)return m.slot;
  const t=String(m.t||m.title||"").replace(/<[^>]+>/g,""),p=m.pid||"";for(const [s,rt,rp] of SP13SLOT)if(rt.test(t)||(p&&rp&&rp.test(p)))return s;return null}
 function sp13Slot(m){const h=sp13Home(m);if(h!=null)return h;
