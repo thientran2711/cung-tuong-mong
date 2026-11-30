@@ -62,7 +62,9 @@ function p3UseIx(v){const X=BAL.ag.par3.use;return p3Inv(v,(e,it)=>{if(!it.use&&
 /* N7b (law 1): «Ban cho kẻ hầu» (jseason ssBan: her chest menu, one rule for every consort) — an NPC gives a piece of an allotment line she already holds
    at its keep ceiling (BAL.stip.keep: a surplus she would not use) to her close maid while that maid's lòng is under BAL.ag.par3.ban.below; the SAME ssBan */
 function p3BanIx(v){const X=BAL.ag.par3.ban;if(typeof ssBan!=="function"||typeof ssBanOk!=="function"||!v.maid||(v.maid.loyal||0)>=X.below)return -1;
- return p3Inv(v,(e,it)=>{if(e.w||e.t||!ssBanOk(e.k))return null;const f=ssFam(e.k);return f&&typeof ssStock==="function"&&ssStock(v,f)>=ssCap(f)?ssStock(v,f)-ssCap(f):null})}
+ /* one pass: the stock of each line (as jseason ssStock counts it), then the piece of the line most over its ceiling */
+ const C={},F=[];for(const e of v.inv||[]){let f=null;if(e&&!e.h&&!e.w&&!e.t&&(e.u==null||e.u>0)&&ssBanOk(e.k)){f=ssFam(e.k);if(f)C[f]=(C[f]||0)+1}F.push(f)}
+ let best=-1,bv=-1;F.forEach((f,i)=>{if(!f)return;const o=C[f]-ssCap(f);if(o>=0&&o>bv){bv=o;best=i}});return best}
 function p3SellIx(v){return p3Inv(v,(e,it)=>(it.pr>0&&!it.sl&&!it.evi&&!it.keep&&!e.wk&&!e.t&&!(v.wear&&Object.values(v.wear).includes(e)))?-it.pr:null)}
 /* ---------------- the consort provider ---------------- */
 agReg("consort","par3",(v,N,need)=>{const O=[];if(!p3On()||v===S||v.out||v.confined||!v.alive)return O;const X=BAL.ag.par3;const P=x=>x&&O.push(x);const nd=(g)=>!need||g[need]!=null;
