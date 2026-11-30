@@ -6,7 +6,7 @@
       every buổi finds every newly dead consort / imperial child (jdead dthIs: not a nun, not sent away) and tells it in order:
         step 1 — the death: «X qua đời, hưởng dương N tuổi. Nguyên do: …» (cause = jdead p.dth as the world knows it, else the j8 death mark dieK);
                  a notice always, a Sổ line only when the site that killed her did not already write one (no double line);
-        step 2 — the next buổi: the tang lễ, by kind (an honourable death: Nội vụ phủ, linh đường, N days of mourning; the Hoàng hậu: lục cung để tang N ngày;
+        step 2 — the next buổi: the tang lễ, by kind (an honourable death: Nội vụ phủ, linh đường, N days of mourning; the Hoàng hậu / Thái tử: none here — the world's «Quốc tang» (jworld EVD.tang) is that step;
                  a crime: no tang lễ, the body taken out of the palace; a disgrace: a bare funeral nobody may attend; a child: tẩm liệm theo nghi hoàng tự).
       The gossip about the death (jmoodknow mckLeak) is said only after step 1 and ONCE per dead person, whoever is sad. Old saves: the dead already on the
       books are marked told at the first sweep (no flood). Co-op: each seat tells its own feed (nothing sent).
@@ -28,7 +28,7 @@ function who(p){try{if(isKid(p))return p.name;if(p.queen||(p.id!=null&&S.dthQk==
 /* the cause in words: the record jdead stamped (the same words as the site's log line), else the j8 death mark */
 const DK_W={crime:"bị xử tội chết",disgrace:"chết trong ô nhục",ill:"lâm bệnh nặng",birth:"khó sinh, băng huyết",age:"tuổi cao sức yếu",murder:"đột tử, chưa rõ nguyên do",tuan:"tuẫn táng theo tiên đế",other:"không ai rõ nguyên do"};
 function cause(p){let c="";try{const d=typeof dthOf==="function"?dthOf(p):null;if(d&&p.dth&&p.dth.c)c=d.cause}catch(e){}c=String(c||"").replace(/[,;\s]*(qua đời|mà chết|mà mất|băng hà)\s*$/,"").trim();/* «lâm trọng bệnh qua đời» → «lâm trọng bệnh» (the line already says qua đời) */return c||DK_W[p.dieK]||DK_W.other}
-function kind(p){const k=p.dieK||"other";return k==="crime"||k==="disgrace"?k:isKid(p)?"kid":(p.queen||(p.id!=null&&S.dthQk===p.id))?"hau":"thuong"}
+function kind(p){if(p.dthK)return p.dthK;const k=p.dieK||"other";return k==="crime"||k==="disgrace"?k:isKid(p)?"kid":(p.queen||(p.id!=null&&S.dthQk===p.id))?"hau":"thuong"}
 /* the site that killed her already wrote her death into the Sổ? (the last BAL.dth.note.look lines) */
 const DEATH_RX=/qua đời|mà chết|băng hà|bị ban chết|xử trảm|xử tử|mất vì|không qua khỏi|tự vẫn|tuẫn táng|yểu mệnh|chết /;
 function logged(p){try{const n=NB().look||40;return (S.logs||[]).slice(0,n).some(h=>{const t=plain(h);return t.includes(p.name)&&DEATH_RX.test(t)})}catch(e){return false}}
@@ -39,17 +39,18 @@ function tangLine(p){const T=NB().tang||{},w=who(p),k=kind(p);
  if(k==="crime")return `${w} chết vì tội, không được làm tang lễ; thi hài đưa ra ngoài cung chôn cất.`;
  if(k==="disgrace")return `Tang lễ ${w} làm sơ sài; trong cung không ai được đến viếng.`;
  if(k==="kid")return `Hoàng thượng thương xót, truyền tẩm liệm ${w} theo nghi hoàng tự; cung trong để tang ${nw(T.kid||7)} ngày.`;
- if(k==="hau")return `Hoàng thượng truyền để tang Hoàng hậu: lục cung bỏ trâm hoa, mặc đồ trắng ${nw(T.hau||27)} ngày; các phi tần thay nhau quỳ ở linh đường.`;
  return `Tang lễ ${w}: Nội vụ phủ lo việc tang theo nghi phẩm của nàng; lục cung mặc đồ trắng ${nw(T.thuong||3)} ngày, các phi tần đến linh đường dâng hương.`}
+function worldTang(p){try{const n=NB().look||40;return (S.logs||[]).slice(0,n).some(h=>{const t=plain(h);return t.includes(p.name)&&/để tang|Quốc tang/.test(t)})||(Q||[]).some(m=>m&&m.t==="Quốc tang"&&plain(m.h).includes(p.name))}catch(e){return false}}
 function say(id,line,text){try{if(typeof kitNotice==="function")kitNotice({id,line,text,pic:"img/ev-tang-le.webp"})}catch(e){console.error("dthNote notice",e)}}
 const DN=window.DTHN={stat:{death:0,tang:0,quiet:0,init:0,gosKeep:0,gosDrop:0},log:[]};
 function dthNoteSweep(){if(!on())return;try{const P=pool();
  if(S.dthNi==null){S.dthNi=1;for(const p of P)if(typeof dthIs==="function"&&dthIs(p)&&!p.dthN){p.dthN=2;DN.stat.init++}S.dthQk=qKey();return}
  S.dthClk=(S.dthClk||0)+1;
  for(const p of P){if(typeof dthIs!=="function"||!dthIs(p))continue;
-  if(!p.dthN){p.dthN=1;p.dthAt=S.dthClk;try{if(!p.dth&&typeof dthStamp==="function")dthStamp(p,"","")}catch(e){}const L=deathLine(p);const had=logged(p);
+  if(!p.dthN){p.dthN=1;p.dthAt=S.dthClk;p.dthK=kind(p)/* kept: the queen flag / the queen key move on after the death */;try{if(!p.dth&&typeof dthStamp==="function")dthStamp(p,"","")}catch(e){}const L=deathLine(p);const had=logged(p);
    if(!had)log(`<span class="r">${L.text}</span>`);else DN.stat.quiet++;say("dth:"+(p.id!=null?p.id:p.name),L.chip,L.text);DN.stat.death++;DN.log.push({n:p.name,s:1,c:S.dthClk});continue}
-  if(p.dthN===1&&S.dthClk>(p.dthAt||0)){p.dthN=2;const t=tangLine(p);log(t);say("tang:"+(p.id!=null?p.id:p.name),`Tang lễ ${p.name}`,t);DN.stat.tang++;DN.log.push({n:p.name,s:2,c:S.dthClk})}}
+  if(p.dthN===1&&S.dthClk>(p.dthAt||0)){p.dthN=2;/* the Hoàng hậu / Thái tử: the world's own «Quốc tang» (jworld EVD.tang: months of mourning, real effects) IS the tang lễ step — no second, shorter one */
+   if(p.dthK==="hau"||worldTang(p)){DN.stat.tangWorld=(DN.stat.tangWorld||0)+1;continue}const t=tangLine(p);log(t);say("tang:"+(p.id!=null?p.id:p.name),`Tang lễ ${p.name}`,t);DN.stat.tang++;DN.log.push({n:p.name,s:2,c:S.dthClk})}}
  S.dthQk=qKey()}catch(e){console.error("dthNoteSweep",e)}}
 window.dthNoteSweep=dthNoteSweep;
 /* after every buổi (the turn's deaths are in), and before the morning gossip (so a death is told before anyone is said to grieve it) */
