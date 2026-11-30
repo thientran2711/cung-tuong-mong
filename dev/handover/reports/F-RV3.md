@@ -2,7 +2,7 @@
 PRIORITY #1 CHECK: OD ORDER MAIN 210 (buổi perf family) + NO QUEUEING 28/11 | main 7914b64d (LIVE) | review/buoi-perf-2 6525d653 (RV READY, BUOI-PERF-3) on review/buoi-perf 3c0aca07 (LAND READY, not in LIVE yet) | claims: F-RV2 busy → this seat.
 KIT CHECK: reuses jscrv late guard (KIT §97.3), j79 odds meter fit, jksize kszListCols3, jph wait line (§59.1), j59 stage lay — no new part; KIT_CHECKLIST: kit-std-scan Fold+iPad REPORT_ONLY new 16 = LIVE 16 (same 2 rules).
 
-## JOB: BIG review of review/buoi-perf-2 6525d653 (BUOI-PERF step 2) — **FAIL (law 11 family incomplete)**; law 9 proof PASS, perf no regression
+## JOB: BIG review of review/buoi-perf-2 6525d653 (BUOI-PERF step 2) — PARKED by F ROOT 10 after this review · **FAIL (law 11 family incomplete)**; law 9 proof PASS, perf no regression
 Restack: review/buoi-perf-2-rv3 cd302077 = 6525d653 merged on LIVE 7914b64d (only index.html/sw.js conflicted) + rebuilt. Carries 3c0aca07 (step 1).
 Source read by hand (5 seats): every batch reads the same values the old per-element order read, because each write in a batch cannot move a later read: kscrv-nobg/-gnd change background-image only (no box); scrvGround's --kscrv-gnd is used only by already-marked elements and #kveil (excluded); duplicates guarded (__scrvB re-checked in the write phase); jph marks are an absolute ::after / absolute span inside a non-static host; j59 border never changes in the pass; j79 kodrow / jksize data-kcols CAN change a sibling's width only through a classic scrollbar or a shrink-to-fit parent (none on the owner's touch devices: overlay scrollbars; lists stack vertically) — and j79's ResizeObserver refits any card whose width moved, before paint.
 | check | result |
