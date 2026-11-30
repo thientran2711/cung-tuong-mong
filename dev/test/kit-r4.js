@@ -10,7 +10,7 @@ for(const [dn,W,H] of [['fold',755,1000],['ipad',1180,820]]){const ctx=await b.n
  const r=await p.evaluate(()=>{const o={};const N=L=>L.map(a=>a.n+(a.off?'~':''));
   o.k1a=N(kitPickOrder(['Làm nhục · nhẹ','Làm nhục · vừa','Mượn son phấn · nhẹ','Nhờ giúp đỡ · vừa','Làm nhục · nặng'].map((n,i)=>({n,off:i===1})))).join('|');
   o.k1b=N(kitPickOrder(['Hạ uy thế · nhẹ','Hạ uy thế · vừa','Dò la','Hạ uy thế · nặng'].map((n,i)=>({n,off:i===1||i===3})))).join('|');
-  o.k1c=N(kitPickOrder(['A','B','C'].map((n,i)=>({n,off:i===0})))).join('|');
+  o.k1c=N(kitPickOrder(['A','B','C'].map((n,i)=>({n,off:i===0})))).join('|');o.k1d=N(kitPickOrder(['Trò chuyện · nhẹ','Giúp đỡ nàng ta · vừa','Tặng quà · nặng','Dò la'].map((n,i)=>({n,off:i===1})))).join('|');
   const d=document.createElement('div');d.innerHTML='<button class="ka kopt"><span class="kb"><span class="kr kr-mat"><span class="krl">Mất</span><span class="krv"><span class="ef r">Danh nàng ta −−</span> · <span class="ef r">oán ta +++</span></span></span><span class="kr kr-note"><span class="krl">Ghi chú</span><span class="krv">ra một trong: Hắt nước, Hắt trà, Quạt mực</span></span></span></button>';document.body.appendChild(d);
   const t0=d.textContent;kNwMkDom(d);o.k2n=d.querySelectorAll('.knw').length;o.k2t=d.textContent===t0;o.k2w=[...d.querySelectorAll('.knw')].every(e=>getComputedStyle(e).whiteSpace==='nowrap');kNwMkDom(d);o.k2i=d.querySelectorAll('.knw').length;
   o.k2h=kNwMk('Danh nàng −− và +');
@@ -18,7 +18,7 @@ for(const [dn,W,H] of [['fold',755,1000],['ipad',1180,820]]){const ctx=await b.n
   d.querySelector('.kr-note .krv').textContent='(Hạ nhục)';const F1=kitFaceOf(d.firstChild);o.k3b=F1.ways.join('|');o.k3bh=/Ghi chú.*Hạ nhục/.test(kitFocus.face(F1).replace(/<[^>]+>/g,''));d.remove();return o});
  ok(r.k1a==='Làm nhục · nhẹ|Làm nhục · vừa~|Làm nhục · nặng|Mượn son phấn · nhẹ|Nhờ giúp đỡ · vừa',`${dn} K1 set together, locked tier in place: ${r.k1a}`);
  ok(r.k1b==='Hạ uy thế · nhẹ|Hạ uy thế · vừa~|Hạ uy thế · nặng~|Dò la',`${dn} K1 set with two locked tiers stays whole: ${r.k1b}`);
- ok(r.k1c==='B|C|A~',`${dn} K1 KK56 enabled-first between plaques without a tier: ${r.k1c}`);
+ ok(r.k1c==='A~|B|C',`${dn} K1 r6 kitPickOrder never moves an unkeyed plaque (enabled-first = LIVE sets() §98.1h): ${r.k1c}`);ok(r.k1d==='Trò chuyện · nhẹ|Giúp đỡ nàng ta · vừa~|Tặng quà · nặng|Dò la',`${dn} K1 r6 a talk set with 3 prefixes is not split (kit-set-rows B4): ${r.k1d}`);
  ok(r.k2n===2&&r.k2t&&r.k2w&&r.k2i===2,`${dn} K2 kNwMkDom (.knw): 2 marks joined to their word, nowrap, text unchanged, idempotent (${r.k2n}/${r.k2t}/${r.k2w}/${r.k2i})`);
  ok(r.k2h==='Danh <span class="knw">nàng −−</span> <span class="knw">và +</span>',`${dn} K2 kNwMk: ${r.k2h}`);
  ok(r.k3==='Hắt nước|Hắt trà|Quạt mực'&&r.k3h,`${dn} K3 ways from Ghi chú + face row «Ra một trong»: ${r.k3}`);

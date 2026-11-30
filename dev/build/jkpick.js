@@ -44,13 +44,15 @@ function rect(el,host){host=host||document.getElementById("stage")||document.bod
 /* the kit parts of the stage that a plaque band must never cover, as rects in host px (visible, not inside the picker, not a whole-stage container) */
 function obstacles(host,raw){const K=KIT_PLAQUE,h=host.getBoundingClientRect(),out=[];try{host.querySelectorAll(K.obst).forEach(e=>{if(e.closest(".kpk")||e.hidden||getComputedStyle(e).visibility==="hidden")return;const r=e.getBoundingClientRect();if(r.width<6||r.height<6||r.width*r.height>.55*h.width*h.height)return;out.push({x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height+(!raw&&e.classList.contains("krail")?K.railPad:0),n:(e.id||e.className||"").toString().slice(0,30)+"|"+(e.textContent||"").trim().slice(0,12)})})}catch(e){}return out}
 /* KK56 r2 (E2-N1-RIVAL-3 KIT REQUEST, RV-E2-13 FAIL 2, laws 2 + 9 + 11): the plaques of ONE Nhẹ · Vừa · Nặng set stand together in tier order, a locked
-   tier dimmed IN PLACE; «enabled first, dimmed after» (KK56) sorts the SETS (a set counts as enabled when any of its tiers is), each keeping the caller's order.
-   Set key = a.set (host) or the plaque title «<việc> · nhẹ|vừa|nặng» (jtalkset TS titles, E2 flat doors); a plaque without a tier is a set of its own. */
+   tier dimmed IN PLACE; «enabled first, dimmed after» (KK56) is LIVE sets() (§98.1h), not this step.
+   Set key = a.set (host), else a title prefix «<việc> · nhẹ|vừa|nặng» shared by ≥ 2 plaques (E2 flat doors); anything else keeps its place. */
 const KPK_TIER={"nhẹ":0,"vừa":1,"nặng":2};
-function kitPickSetOf(a){const m=String(a&&a.n||"").match(/^(.*\S)\s*·\s*(nhẹ|vừa|nặng)$/i);return {k:a&&a.set!=null?String(a.set):m?m[1].trim().toLowerCase():null,t:m?KPK_TIER[m[2].toLowerCase()]:a&&a.ftier!=null?+a.ftier:-1}}
-function kitPickOrder(acts){const L=acts.map((a,i)=>Object.assign({a,i},kitPickSetOf(a)));const G=new Map();L.forEach(x=>{const k=x.k!=null?"s:"+x.k:"i:"+x.i;if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
- const sets=[...G.values()].map(m=>{const on=m.filter(x=>!x.a.off);return {m:m.slice().sort((x,y)=>(x.t-y.t)||(x.i-y.i)),off:on.length?0:1,i:Math.min(...(on.length?on:m).map(x=>x.i))}});
- sets.sort((x,y)=>x.off-y.off||x.i-y.i);return [].concat(...sets.map(s=>s.m.map(x=>x.a)))}
+function kitPickSetOf(a){const m=String(a&&a.n||"").match(/^(.*\S)\s*·\s*(nhẹ|vừa|nặng)$/i);return {k:a&&a.set!=null&&a.set!==""?String(a.set):null,p:m?m[1].trim().toLowerCase():null,t:m?KPK_TIER[m[2].toLowerCase()]:a&&a.ftier!=null?+a.ftier:-1}}
+/* r6 (B-RV-3 REVIEW 3, kit-set-rows B4): the set key is a.set; a title prefix «<việc> · tier» keys a set ONLY when ≥ 2 plaques share it (a talk set «Trò chuyện · nhẹ / Giúp đỡ nàng ta · vừa / Tặng quà · nặng» has three prefixes = one host set, never three);
+   kitPickOrder only GATHERS a keyed set at its first member's place (nhẹ → vừa → nặng); it never moves an unkeyed plaque and never sorts by off — LIVE sets() (§98.1h) puts enabled sets → plain → dimmed, the locked tier in place */
+function kitPickOrder(acts){const L=acts.map((a,i)=>Object.assign({a,i},kitPickSetOf(a)));const pc={};L.forEach(x=>{if(x.k==null&&x.p)pc[x.p]=(pc[x.p]||0)+1});
+ const G=new Map();L.forEach(x=>{const k=x.k!=null?"s:"+x.k:x.p&&pc[x.p]>=2?"p:"+x.p:"i:"+x.i;if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+ return [].concat(...[...G.values()].map(m=>m.slice().sort((x,y)=>(x.t-y.t)||(x.i-y.i)).map(x=>x.a)))}
 window.kitPickOrder=kitPickOrder;
 function open(o){o=o||{};if(CUR){const E=CUR;if(E.host!==o.host)backKeep(E);E.destroy()}const host=o.host||document.getElementById("stage")||document.body,m=kv(),K=KIT_PLAQUE;
  const P={o,host,m,anims:[],open:true,up:null};CUR=P;
