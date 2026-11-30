@@ -124,14 +124,15 @@ function runOpt(a){if(!canPay(a))return null;window.__oddsSoft="";const capd=odd
    for numbers: «+3», «++», «−−−»), another person's change («nàng …», «người ấy …»: the «Người ấy» row tells it), an odds word (the 7-band ladder
    or «khả năng …»: a piece «X: Có cơ → …» keeps only «X»), a label («thành:», «được:») is stripped, a piece repeated is shown once */
 const KA_ODDSW=/(^|[\s,.;:(])(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Rất vững|Vững|khả năng|chắc chắn)(?=$|[\s,.;:)])/i;
-function kaPromiseW(t){const seen=new Set();return plain(String(t||"")).split(/\s·\s|;\s*/).map(x=>{x=x.trim();for(let i=0;i<3;i++)x=x.replace(/^(thành|được|tốt)\s*:\s*/i,"");x=x.replace(/\s*\(([^)]*)\)?/g,(m,i)=>KA_ODDSW.test(" "+i)?"":m);/* «(nay khả năng thấp)» */const c=x.indexOf(":");if(c>0&&KA_ODDSW.test(x.slice(c)))x=x.slice(0,c);return x.trim().replace(/[.\s]+$/,"")})
+function kaPromiseW(t,dc){const seen=new Set();return plain(String(t||"")).split(/\s·\s|;\s*/).map(x=>{x=x.trim();for(let i=0;i<3;i++)x=x.replace(/^(thành|được|tốt)\s*:\s*/i,"");x=x.replace(/\s*\(([^)]*)\)?/g,(m,i)=>KA_ODDSW.test(" "+i)?"":m);/* «(nay khả năng thấp)» */const c=x.indexOf(":");if(c>0&&KA_ODDSW.test(x.slice(c)))x=dc?""/* NOTICE-FIX-W row 11: an inner-roll card (no roll of its own) — «X: <odds>» is a chance, not a promise */:x.slice(0,c);return x.trim().replace(/[.\s]+$/,"")})
  .filter(x=>{if(!x||x.length<4)return false;if(/^(chờ|tốn)(\s|:)/i.test(x)||/(^|\s)khắc(\s|$|[,.;])/i.test(x))return false;if(/có khi|có thể|nếu\s|hay không|chọn một|may ra|tùy/i.test(x))return false;
   if(/[+−-]\s*\d|[+−]{2,}|-{2,}|(^|\s)[+−-](?=[\s,.;)]|$)/.test(x))return false;if(KA_ODDSW.test(x))return false;if(/(^|\s)(nàng|người ấy|hắn)(\s|$)/i.test(x))return false;
   if(/\s(được|đúng|là|của)$/i.test(x))return false;/* a clause cut from a longer line, ending on a dangling word («mỗi món ghi đúng điều được») */
   const k=x.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).join(" · ")}
 /* the state under go / fail, logs left out (a log line is told by the sentence) */
 function kaStateKey(){try{return JSON.stringify(S,(k,v)=>k==="logs"||k==="logSeq"?undefined:v)}catch(e){return null}}
-function kaOptNote(a,ok,rolled,did){try{const x=String(a&&a.x||"").split(/ · kèm: /)[0],H=x.split(/ · hỏng: /),win=did?kaPromiseW(H[0]):"",lose=did?kaPromiseW(H[1]):"";
+function kaOptNote(a,ok,rolled,did){try{const x=String(a&&a.x||"").split(/ · kèm: /)[0],H=x.split(/ · hỏng: /),dc=!!(a&&a.inner&&!rolled);let win=did?kaPromiseW(H[0],dc):"",lose=did?kaPromiseW(H[1],dc):"";
+ if(a&&(a.ow||a.ol)){win=a.ow||"";lose=a.ol||"";ok=!!a.ow;a.ow=a.ol=""}/* NOTICE-FIX-W row 11: the card's go told the real outcome (j13 treatGo) */
  window.__kaOpt={seq:S.logSeq||0,n:a.n,ok:!!ok,rolled:!!rolled,win,lose,sen:plain(String((ok?a.rs:a.rf)||"")).trim()}}catch(e){window.__kaOpt=null}}
 function cardCost(a){return a.k||(a.c&&a.c.suc<=-20?4:a.c&&(a.c.suc||a.c.bac||a.c.duc)?2:1)}
 /* K-GROUP-COST (RV-188 note a, laws 2/4): a door group card (jdoor DOOR.deck fold) carries its members' cost span: k = the cheapest usable way, kHi = the dearest way it lists;

@@ -6,7 +6,12 @@ const STG=["","nhẹ","nặng","nguy kịch"];
 function illOf(p){return p&&p.ill&&ILL[p.ill.k]?p.ill:null}
 function illName(p){const i=illOf(p);return i?`${ILL[i.k].n} · ${STG[i.st]}`:""}
 function illKnown(p){const i=illOf(p);if(!i)return false;return p===S||i.known||ILL[i.k].cont&&i.st>=2||eyes(S)>=3}
-function catchIll(p,k){if(illOf(p)||p.dead||p.alive===false)return"";p.ill={k,st:1,known:p===S};return p===S?`<span class="r">Ngươi mắc ${ILL[k].n.toLowerCase()}.</span> `:""}
+/* NOTICE-FIX-W (notice-seq row 11; owner: sign → Thái y → cure): she first FEELS the illness (its sign, no name); the Thái y names it on the card
+   that opens by itself (jillcure illOpen «… bắt mạch: ngươi mắc …»), then the cure roads */
+const ILLSIGN={phonghan:"Ngươi hắt hơi liền mấy cái, người ớn lạnh, đầu nặng trĩu.",sotret:"Ngươi lúc rét run lúc nóng bừng, mồ hôi vã ra như tắm.",kietly:"Ngươi đau quặn bụng, ăn gì cũng không giữ được.",
+ lao:"Ngươi ho khan mãi không dứt, khăn tay vương chút máu.",daumua:"Ngươi sốt cao, trên da nổi lấm tấm những nốt đỏ.",tambenh:"Ngươi buồn bã, biếng ăn, cả ngày ngồi thừ bên cửa sổ.",
+ hausan:"Ngươi ra huyết mãi không dứt, người lả đi.",docman:"Môi ngươi thâm lại, người mệt rã rời mà không rõ vì sao.",matngu:"Mấy đêm liền ngươi trằn trọc không ngủ được, người mệt rã rời.",longthe:"Ngươi thấy trong người khó ở."};
+function catchIll(p,k){if(illOf(p)||p.dead||p.alive===false)return"";p.ill={k,st:1,known:p===S};return p===S?`<span class="r">${ILLSIGN[k]||"Ngươi thấy trong người khó ở."} Phải mời thái y bắt mạch mới biết là bệnh gì.</span> `:""}
 function careOdds(p){return (p.doctor?15:0)+(p.arts?careY(p):0)+(p.anthai?5:0)}
 function illMonthP(p){const me=p===S;let ev="";const i=illOf(p);
  if(!i){const sea=SEASON[S.month-1];let base=1.5+(p.suc<40?4:0)+(S.storms||0)*1.5;const L=Object.entries(ILL).filter(([k,d])=>d.sea&&d.sea.includes(sea));
@@ -41,16 +46,18 @@ function treat(p,way){const i=illOf(p);if(!i)return"";let o=treatRaw(p,way);
  const bribed=typeof thyBribedBy==="function"?thyBribedBy(p):mindPickBy(liveRivals(true).filter(v=>v!==p&&!v.coop/* E44j (c) T9 family: a co-op friend entry is a player seat, never the NPC briber (as jthaiy bribers rv) */&&S.court&&(S.court.ty.af[v.id]||0)>=30&&hostility(v,p)>=netTh(v,"host")),v=>hostility(v,p)*mindW(v,"bribe"),null);/* npc-mind: was FIRST */
  const ob=way==="ty"&&bribed?npcWhy("thyHarm",{p,b:bribed},()=>roll(BAL.ag.why.thyHarm.p)):null;/* npc-purpose G2: only a rival who really paid the physician (thyBribedBy) and still wants her harmed; the old 25 = the success */
  if(ob){i.st=Math.min(3,i.st+1);return `<span class="r">Thang thuốc của thái y làm bệnh nặng thêm.</span> (Có kẻ đã mua chuộc thái y?) `}
- if(roll(oddsCl(o))){p.ill=null;return `${NMc(p)} khỏi bệnh. `}if(i.st>1&&roll(BAL.rk.treatStep)){i.st--;return `Bệnh đỡ, còn ${STG[i.st]}. `}return "Bệnh chưa thuyên giảm. "}
+ const nm=ILL[i.k].n.toLowerCase();if(roll(oddsCl(o))){p.ill=null;treat.res={w:`khỏi ${nm}`};return `${NMc(p)} khỏi ${nm}. `}if(i.st>1&&roll(BAL.rk.treatStep)){const s0=i.st;i.st--;treat.res={w:`${nm} đỡ một bậc: ${STG[s0]} → ${STG[i.st]}`};return `${ILL[i.k].n} đỡ, còn ${STG[i.st]}. `}treat.res={l:`${nm} chưa thuyên giảm (còn ${STG[i.st]})`};return `${ILL[i.k].n} chưa thuyên giảm. `}
+/* NOTICE-FIX-W row 11 (law 3 after the tap): the cure card's result names what really happened (treat.res → a.ow / a.ol, j2 kaOptNote), never its own odds line */
+function treatGo(way){return function(){treat.res=null;const r=treat(S,way);log(r);const R=treat.res||{};treat.res=null;this.rs=this.rf=String(r).replace(/<[^>]+>/g,"").trim();this.ow=R.w||"";this.ol=R.l||""}}
 function illCards(){const A=[];const i=illOf(S);
- if(i){A.push({n:"Truyền thái y",t:`Mời thái y đến chữa ${ILL[i.k].n.toLowerCase()}.`,c:{bac:-BAL.illCure.tyBac},o:100,inner:1,oi:treatO(S,"ty"),k:2,w:{},x:`khỏi bệnh: ${chanceW(treatO(S,"ty"))} · chưa khỏi thì bệnh đỡ một bậc: ${chanceW(BAL.rk.treatStep)}`,go:()=>log(treat(S,"ty"))});
-  if(S.arts.y>=3)A.push({n:"Tự bốc thuốc",t:"Dùng y thuật của mình.",c:{suc:-5},o:100,inner:1,oi:treatO(S,"self"),k:2,w:{},x:`khỏi bệnh: ${chanceW(treatO(S,"self"))} (Y thuật bậc ${S.arts.y})`,go:()=>log(treat(S,"self"))});
-  A.push({n:"Tĩnh dưỡng",t:"Đóng cửa nằm nghỉ cả buổi.",c:{},o:100,inner:1,oi:treatO(S,"rest"),k:4,w:{suc:15},x:`khỏi bệnh: ${chanceW(treatO(S,"rest"))} · chưa khỏi thì bệnh đỡ một bậc: ${chanceW(BAL.rk.treatStep)}`,go:()=>log(treat(S,"rest"))});
+ if(i){A.push({n:"Truyền thái y",t:`Mời thái y đến chữa ${ILL[i.k].n.toLowerCase()}.`,c:{bac:-BAL.illCure.tyBac},o:100,inner:1,oi:treatO(S,"ty"),k:2,w:{},x:`khỏi bệnh: ${chanceW(treatO(S,"ty"))} · chưa khỏi thì bệnh đỡ một bậc: ${chanceW(BAL.rk.treatStep)}`,go:treatGo("ty")});
+  if(S.arts.y>=3)A.push({n:"Tự bốc thuốc",t:"Dùng y thuật của mình.",c:{suc:-5},o:100,inner:1,oi:treatO(S,"self"),k:2,w:{},x:`khỏi bệnh: ${chanceW(treatO(S,"self"))} (Y thuật bậc ${S.arts.y})`,go:treatGo("self")});
+  A.push({n:"Tĩnh dưỡng",t:"Đóng cửa nằm nghỉ cả buổi.",c:{},o:100,inner:1,oi:treatO(S,"rest"),k:4,w:{suc:15},x:`khỏi bệnh: ${chanceW(treatO(S,"rest"))} · chưa khỏi thì bệnh đỡ một bậc: ${chanceW(BAL.rk.treatStep)}`,go:treatGo("rest")});
   /* ILLNESS-CURE (MAIN 182, law 2): the vừa road (thuốc, no bạc) and the non-bạc road of the nặng tier (cầu xin) */
   const V=BAL.illCure.vien,C=BAL.illCure.cau;const vw=S.out?"Ở lãnh cung, không ra khỏi cửa được":S.confined?"Đang bị cấm túc, không ra khỏi cung được":"";
-  A.push({n:"Sang Thái y viện xin thuốc",t:"Tự đi lấy thang thuốc theo đơn của thái y trực viện.",c:{...V.c},o:100,inner:1,oi:treatO(S,"vien"),k:V.k,w:{},dom:"Sức khỏe",lock:!!vw,...(vw?{t:vw}:{}),x:`khỏi bệnh: ${chanceW(treatO(S,"vien"))} · chưa khỏi thì bệnh đỡ một bậc: ${chanceW(BAL.rk.treatStep)}`,go:()=>log(treat(S,"vien"))});
+  A.push({n:"Sang Thái y viện xin thuốc",t:"Tự đi lấy thang thuốc theo đơn của thái y trực viện.",c:{...V.c},o:100,inner:1,oi:treatO(S,"vien"),k:V.k,w:{},dom:"Sức khỏe",lock:!!vw,...(vw?{t:vw}:{}),x:`khỏi bệnh: ${chanceW(treatO(S,"vien"))} · chưa khỏi thì bệnh đỡ một bậc: ${chanceW(BAL.rk.treatStep)}`,go:treatGo("vien")});
   const cw=S.out?"Ở lãnh cung, không dâng thư lên Hoàng thượng được":S.sung+C.c.sung<0?"Chưa đủ Sủng để cầu xin":"";
-  A.push({n:"Cầu xin ngự y",t:"Dâng thư cầu Hoàng thượng ban ngự y đến chữa bệnh.",c:{...C.c},o:100,inner:1,oi:treatO(S,"cau"),k:C.k,w:{},dom:"Sức khỏe",lock:!!cw,...(cw?{t:cw}:{}),x:`khỏi bệnh: ${chanceW(treatO(S,"cau"))} · chưa khỏi thì bệnh đỡ một bậc: ${chanceW(BAL.rk.treatStep)}`,go:()=>log(treat(S,"cau"))})}
+  A.push({n:"Cầu xin ngự y",t:"Dâng thư cầu Hoàng thượng ban ngự y đến chữa bệnh.",c:{...C.c},o:100,inner:1,oi:treatO(S,"cau"),k:C.k,w:{},dom:"Sức khỏe",lock:!!cw,...(cw?{t:cw}:{}),x:`khỏi bệnh: ${chanceW(treatO(S,"cau"))} · chưa khỏi thì bệnh đỡ một bậc: ${chanceW(BAL.rk.treatStep)}`,go:treatGo("cau")})}
  else if(!S.fakeIll)A.push({n:"Giả bệnh",t:"Cáo bệnh để Hoàng thượng thương xót, tránh việc khó.",c:BAL.tw.fakeIll,o:100,inner:1,oi:100-fakeIllRisk()/* law 7 (review/m-fix-3): the corner word = the whole road, the months of being found out included */,k:1,w:{sung:BAL.tw.g.ill},x:`${BAL.tw.g.illWk} tháng: dễ được lật thẻ hơn · kèm: thái y bắt mạch ra (Danh -${BAL.tw.g.illDanh}, cấm túc ${punishMonths()} tháng): ${chanceW(fakeIllRisk())}`,go:()=>{S.fakeIll=BAL.tw.g.illWk}});
  return A}
 

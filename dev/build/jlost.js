@@ -133,11 +133,13 @@ function loEmpEv(c,a,h){return (lostEv(c.id)|0)+((typeof chHave==="function"?chH
 function loRaise(c,o){c.hear=wk()+LO.hearW[0]+R(LO.hearW[1]-LO.hearW[0]+1);c.acc=key(o);const h=loP(c.at);
  if(h===S){Q.push({t:"Đồ thất lạc",who:pv(o),h:`<p>${wdNmC(o)} báo Cung Chính ti: ${loNm(c.k)} của nàng thất lạc, nay thấy ở cung ngươi. Cung Chính ti sẽ xét trong ${c.hear-wk()} tuần.</p><p class="past">${c.keep&&c.at==="me"?"Lén trả lại trước khi xét thì êm chuyện: Tư trang › Việc › Đồ thất lạc.":"Tra xét trước để minh oan: Tư trang › Việc › Đồ thất lạc."}</p>`,btn:"Đã hiểu"});log(`${wdNmC(o)} báo Cung Chính ti: ${loNm(c.k)} thấy ở cung ngươi.`)}}
 function loAskOdds(h,o,c){return oddsCl(Math.round(40+aff(h,o)/2+(loHonest(h)?20:-10)-(c&&c.keep&&c.by===key(h)?20:0)))}
+/* NOTICE-FIX-W row 3: an NPC hearing she heard of — the finding line caseVerdict already wrote is not written twice */
+function caseSaid(r){try{const f=String(r).replace(/<[^>]+>/g,"").split(/(?<=\.)\s/)[0].trim();return !!f&&(S.logs||[]).slice(0,6).some(h=>String(h).replace(/<[^>]+>/g,"").includes(f))}catch(e){return false}}
 /* the hearing when the holder is the real thief (steal and keep): Cung Chính ti searches her palace; only true evidence counts */
 function loKeepOdds(c,a,h){return oddsCl(Math.round(40+lostEv(c.id)*10+evG(a,h)*10+((a.danh||0)-(h.danh||0))/10-eyes(h)*3))}
 function loKeepHear(c,a,h){const nm=loNm(c.k);const o=loKeepOdds(c,a,h);
  if(roll(o)){const x=loEntry(c);if(x){lostUnwear(x.h,a);const i=x.h.inv.indexOf(x.e);if(i>=0)x.h.inv.splice(i,1);lostReturn(x.e,"xet")}
-  if(evG(a,h)>0)evA(a,h,BAL.eff.jlost.evLoKeepHear);ap(h,LO.thief);punish(h,"lấy trộm đồ",1);relAdd(h,a,BAL.eff.jlost.loKeepHear);
+  if(evG(a,h)>0)evA(a,h,BAL.eff.jlost.evLoKeepHear);ap(h,LO.thief);caseVerdict(h,a,nm,`Cung Chính ti soát ${loPal(h)}, thấy ${nm} của ${wdNm(a)}.`)/* NOTICE-FIX-W row 3: finding first, the item named */;relAdd(h,a,BAL.eff.jlost.loKeepHear);
   return h===S?`<span class="r">Cung Chính ti soát cung ngươi, thấy ${nm} của ${wdNm(a)}.</span> Ngươi mang tội lấy trộm: Danh ${LO.thief.danh}, ${sgStat(LO.thief.sung)}, bị phạt. Món đồ về lại với chủ.`
    :`Cung Chính ti soát ${loPal(h)}, thấy ${nm} của ${wdNm(a)}. ${wdNmC(h)} mang tội lấy trộm: Danh ${LO.thief.danh}, Sủng ${LO.thief.sung}, bị phạt. Món đồ về lại với ${wdNm(a)}.`}
  c.asked=0;c.reT=wk()+LO.hearCd;relAdd(h,a,BAL.eff.jlost.loKeepHear_2);
@@ -186,7 +188,7 @@ function loWeek(){if(!S||S.dead)return;for(const c of loL()){if(c.st==="done")co
    if(c.st==="held"&&c.keep&&o!==S&&!c.kn[c.own]&&npcWhy("loTry",{p:o,c}))loNpcTry(o,c);
    if(c.st==="found"&&o!==S)loOwnerMove(c);
    if(c.hear){const h=loP(c.at);if(h&&h!==S&&npcWhy("loClear",{p:h,c}))loNpcTry(h,c);
-    if(wk()>=c.hear){c.hear=0;const a=loP(c.acc);if(a&&h){const r=c.keep&&c.by===c.at?loKeepHear(c,a,h):(!c.by&&!c.lied)?loQuietHear(c,a,h):wdFrameResolve(a,h);if(r&&h===S&&a!==S)Q.push({t:"Cung Chính ti xét xử",who:pv(a),h:`<p>${r}</p>`,btn:"Đã hiểu"});if(r&&(a===S||h===S||c.heard))log(r);if(r&&a===S)Q.push({t:"Cung Chính ti xét xử",who:pv(h),h:`<p>${r}</p>`,btn:"Đã hiểu"});if(c.st!=="done"&&!loEntry(c)){c.st="done";c.how="xet"}}}}}
+    if(wk()>=c.hear){c.hear=0;const a=loP(c.acc);if(a&&h){const q0=Q.length;const r=c.keep&&c.by===c.at?loKeepHear(c,a,h):(!c.by&&!c.lied)?loQuietHear(c,a,h):wdFrameResolve(a,h);if(r&&h===S&&a!==S)Q.splice(Math.min(q0,Q.length),0,{t:"Cung Chính ti xét xử",who:pv(a),h:`<p>${r}</p>`,btn:"Đã hiểu"})/* NOTICE-FIX-W row 3: the hearing card before the punishment card it caused */;if(r&&(a===S||h===S||(c.heard&&!caseSaid(r))))log(r);if(r&&a===S)Q.push({t:"Cung Chính ti xét xử",who:pv(h),h:`<p>${r}</p>`,btn:"Đã hiểu"});if(c.st!=="done"&&!loEntry(c)){c.st="done";c.how="xet"}}}}}
   if(c.st!=="done"&&wk()-c.w>LO.expire){c.st="done";c.how="mat";const x=c.at?loEntry(c):null;if(x){for(const f of ["lo","by","h"])delete x.e[f];try{if(typeof ilLog==="function")ilLog(x.e,c.own,key(x.h),"giữ luôn")}catch(z){}}else loGoneOwner(c,null)}}catch(e){console.error(e)}}
  S.lost=loL().filter(c=>c.st!=="done"||wk()-(c.end||c.w)<=12).slice(-40)}
 function loMonth(){if(!S||S.dead)return;for(const p of consorts()){if(!loAlive(p)||(p.loCd||0)>S.turn)continue;if(loL().some(c=>c.own===key(p)&&c.st!=="done"))continue;if(!(p.inv||[]).some(loOk))continue;/* nothing to take → nobody plans a theft (no cd, no charge) */const o=npcWhy("loTake",{p},()=>roll(LO.rate));if(o){const cz=loCauseOf(p,o);if(cz.cause==="riv"&&loKeepPick(loP(cz.by),p)==="keep")cz.keep=1;/* the cause is passed in, so loLose skips its own keep pick: make it here (keep was never chosen: 0 of 56) */loLose(p,cz)}}
