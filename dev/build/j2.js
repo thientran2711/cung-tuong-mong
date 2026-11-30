@@ -95,6 +95,14 @@ function directActs(){const A=[],mk=(p,i,n,t)=>{const a=talkOpts(p)[i];if(a)A.pu
  /* hotfix 11/15: the deck act is the "Thỉnh an" talk option (moves S.hh), not option 0 "Hỏi han sức khỏe" whose run() a deck act never calls */
  if(qOn())mk({kind:"hh",ref:rivals[0]},Math.max(0,talkOpts({kind:"hh",ref:rivals[0]}).findIndex(a=>a.n==="Thỉnh an")),"Thỉnh an Hoàng hậu",`Sang Càn Ninh cung vấn an Hoàng hậu ${rivals[0].name}.`);A.forEach(a=>{a.lock=false;a.b=0});
  mk({kind:"ksp"},0,"Hối lộ Kính sự phòng","Đút lót Tổng quản thái giám giữ thẻ bài.");
+ /* F-CORE (law 2 CORE ≤2 taps, OD 30/11 ~08:05Z; BTN-COUNT v2.2 N3/P5): the night book, the Emperor's likes and the fertility draught were only at
+    Kính sự phòng / Thái y viện (≥4–6 taps); the SAME option objects are dealt here (same cost / odds / result; ACT = A PLACE walks her there, jstagehere) */
+ const mkN=(p,on,n,t)=>{const L=talkOpts(p),i=L.findIndex(a=>a&&a.n===on);if(i<0)return;mk(p,i,n,t);const a=A[A.length-1];
+  /* a pop-up option that SHOWS its result (run → html, e.g. j21 favorBook «Sổ thị tẩm») shows the same panel from the card (law 3: the result is seen) */
+  if(a&&typeof a.run==="function"&&!a.go){const r=a.run;delete a.run;a.go=()=>{const h=r();if(h&&typeof h==="string"){Q.push({t:n,h});try{showModal()}catch(e){}}}}};
+ mkN({kind:"ksp"},"Xem sổ thị tẩm","Xem sổ thị tẩm","Sang Kính sự phòng xem sổ: ai đang được sủng.");
+ mkN({kind:"ksp"},"Hỏi sở thích Hoàng thượng","Hỏi sở thích Hoàng thượng","Hỏi Tổng quản Kính sự phòng điều ngài thích hay không ưa.");
+ if(!S.preg)mkN({kind:"ty"},"Bài thuốc dễ thụ thai","Bài thuốc dễ thụ thai","Sang Thái y viện xin bài thuốc dễ có thai.");
  return A}
 /* review ag-all-2 r2 A5 (OD 17/11 ~17:10Z (1), bạc only on success): an option whose bạc buys a person carries it in w (paid when it lands);
    she must still hold it to try (canPay), and the card's BẠI row says a failure costs no bạc (payWinFail: j17/j19/j25 card lines) */

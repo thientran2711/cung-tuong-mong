@@ -90,8 +90,8 @@ function amEmpOpts(p,A){const gate=!!(A[0]&&A[0].k61);/* a stranger (j61 gate: g
  if(!A.some(a=>a&&txt(a.n)==="Xin ân điển"))A.push({n:"Xin ân điển",o:100,lock:true,t:`cần Sủng ${AM_FAV()}`,x:`thành: ngài ban ${fmt(BAL.ag.cx2.favor.w)}`/* ACT-MOVE-6 law 3: what the real option gives (j2 favor w) */});
  /* Chặn ngự giá: the night act against the consort he picked tonight (j8 ACT road, its own cost / odds / result) */
  try{const t=typeof tonightOf==="function"?tonightOf():null;const ri=t&&t!==S?rivals.indexOf(t):-1;let ok=false;try{ok=ri>=0&&!!ACT.road&&!!ACT.road.ok(S,t)}catch(e){}
-  A.push(ok?{n:"Chặn ngự giá",o:100,fix:1,act:1,x:`${typeof oSteal==="function"?word(oSteal(S,"road"))+" · ":""}tốn: ${fmt(stealCost("road"))} · thành: Hoàng thượng dừng bước, sang cung ngươi đêm nay thay vì cung ${t.name} · hỏng: ${fmt(stealLose("road"))}`/* ACT-MOVE-6 law 3: j8 ACT road → stealNight (cost / loss = BAL.steal via stealCost / stealLose) */,open:()=>doorFireAct(ri,"road")}
-   :{n:"Chặn ngự giá",o:100,lock:true,t:"chỉ khi đêm nay ngài đã lật thẻ người khác",x:"thành: Hoàng thượng dừng bước, sang cung ngươi đêm nay"})}catch(e){console.error("amove road",e)}
+  const rd=(ok?{n:"Chặn ngự giá",o:100,fix:1,act:1,x:`${typeof oSteal==="function"?word(oSteal(S,"road"))+" · ":""}tốn: ${fmt(stealCost("road"))} · thành: Hoàng thượng dừng bước, sang cung ngươi đêm nay thay vì cung ${t.name} · hỏng: ${fmt(stealLose("road"))}`/* ACT-MOVE-6 law 3: j8 ACT road → stealNight (cost / loss = BAL.steal via stealCost / stealLose) */,open:()=>doorFireAct(ri,"road")}
+   :null);if(rd)A.push(rd)/* F-CORE (OD L2914, 30/11 06:05Z MAIN ruling B + OD L1479): the always-grey «Chặn ngự giá» plaque is gone; the night choice lives ONLY in the card-flip card (jnf showChoice) */}catch(e){console.error("amove road",e)}
  /* Đút lót lật thẻ: the Kính sự phòng act (j2 talk ksp + jtwoway cost), sent from here */
  try{const kp={kind:"ksp",name:(S.court&&S.court.ksp&&S.court.ksp.name)||"Tổng quản"};let R=[];/* she sends someone: the Tổng quản's stranger gate (j61) is about HER meeting him, not about a sent bribe */const k0=K61RAW;K61RAW=true;try{R=typeof doorRaw==="function"?doorRaw(kp):talkOpts(kp)}finally{K61RAW=k0}const b=(R||[]).find(a=>a&&a.n==="Đút lót lật thẻ");
   if(b)A.push(Object.assign({},b,{x:`sai người sang Kính sự phòng · ${b.x||""}`}))}catch(e){console.error("amove ksp",e)}
@@ -241,3 +241,12 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* the greyed info button «Tìm gặp / Ghé cung» never fires anything */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-amoff]");if(b){e.stopPropagation();e.preventDefault()}},true);
 })();
+/* ---- (7) F-CORE (law 2 CORE ≤2 taps, OD 30/11 ~08:05Z; BTN-COUNT v2.2 N4): «Tìm gặp» Hoàng thượng / «Ghé cung» Thái hậu from the Hậu cung card is
+   the meeting itself (OD 27/11 ~00:32Z «acts only by MEETING the person» kept): when that walk lands her where he / she really is, the person's
+   pop-up opens at once (as the consort «Tìm gặp» already does, j21 seeBtn) instead of a second tap on the stage. Reach only: same pop-up, acts, odds. */
+(function(){const want=k=>{AMV.meet={k,kind:k==="tn"?"th":"emp",t:Date.now()}};
+ document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("[data-kgmgo],[data-acask]");if(!g||g.disabled)return;const k=g.dataset.kgmgo||g.dataset.acask;
+  if(g.dataset.acask&&!(typeof accState==="function"&&(accState(k)||{}).ask==="yk"))return;want(k)},true);
+ const g0=goTo;goTo=function(k){const m=AMV.meet;const r=g0.apply(this,arguments);
+  try{if(m&&m.k===k&&S&&S.place===k&&Date.now()-m.t<6e5){AMV.meet=null;if(popIdx==null&&!Q.length){const i=curPeople().findIndex(p=>p&&p.kind===m.kind);if(i>=0){popIdx=i;popMsg="";render()}}}}catch(err){console.error("amove meet",err)}
+  return r}})();
