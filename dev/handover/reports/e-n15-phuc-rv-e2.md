@@ -61,3 +61,10 @@ Other gates on bfe6a305: coop-one-world PASS, dialog-fixed all pass, button-craw
 ### New in round 2 (for the fixer)
 12. **Law 1 two-way: NPC cards are inert in real play.** card-npc-play 36 months ×2: **NPC cards spent 0** (round 1: 13 — those came from the NPC «Thái hậu đang thương» that was never gated). Probe: LIVE NPCs run **0 ACT acts** in 12 months (cdScope a≠S: 0); their whole pressure = road chapters (nrPlay 18), and a chapter only lets the DEFENDER's road guard (t_tho / an) play. So her CÔNG / THỜI CƠ cards raise her acts on them, while their CÔNG cards (c_gie, c_tai, c_mon …) never raise their schemes on her (nor on each other). Fix (same hook, law 11): in the nrPlay wrapper, the chapter actor's strongest real CÔNG card whose acts touch BAL.cd.road raises the chapter odds by its bậc, is spent, and the line names it («Lá «…» của <tên>: mưu … dễ thành hơn N bậc»); card-npc-play must show NPC plays > 0 on her and NPC↔NPC. (My miss in round 1: I only counted her side.)
 13. Wording nit (VANPHONG / checklist B5 «never “Chắc chắn”»): cdHelps prints «Vững, không chắc chắn» on Kho bài / draw rows — drop «, không chắc chắn» (the odds word already says it).
+
+## ROUND 3 — review/e-n15-phuc 24c45bfb (items 12 + 13) — INTERIM
+24c45bfb is a descendant of LIVE 7914b64d (FF); rebuilt → **review/e-n15-phuc-rv-e2-r3 e5c6621a**.
+- 12 **PASS**: nrPlay hook plays the chapter actor's strongest real CÔNG card (acts touching BAL.cd.road) with the defender's THỦ in ONE odds shift on the odA path; both spent and named. card-npc-play 36 mo: her side 10, NPC cards 12, **NPC CÔNG on her 2, NPC↔NPC 10**, page errors 0 (test exits 1 if either is 0).
+- 13 **PASS**: cdHelps prints only the odds word.
+- card-deck.test ALL OK on e5c6621a.
+- Still OPEN: 9 robot ±10 % table (fixer restarted the branch arm on 24c45bfb). Final verdict + quickcheck/perf re-run on the final sha after it lands.
