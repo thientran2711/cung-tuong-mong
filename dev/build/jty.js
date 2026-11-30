@@ -57,6 +57,12 @@ function tyCharge(k){try{if(!tyOn(S)||!S.visit)return;const key=`${wk()}.${S.buo
  const fx={danh:-c.danh};if(c.duc)fx.duc=-c.duc;apply(fx);S.tyShame=(S.tyShame||0)+1;
  log(`Ngươi mặc trung y ${k==="home"?"tiếp người":"ra ngoài"}: ${c.L.join(" · ")}.`);
  if(tyRoyalAt(k,curPeople()))for(const v of liveRivals(true).slice(0,3))try{newsAdd(v,"ty",`${S.name} mặc trung y mà ra mắt bề trên, khắp cung xì xào`,true)}catch(e){}}catch(e){console.error(e)}}
+/* review/event-cull: the robe wdAutoFor would put on her (by her own belief, as Tự chọn đồ) */
+function tyDressPick(){try{const pr=wdBest(S,Math.min(8,wdPOf(S)),e=>wdBelPE(S,e,S));const it=pr&&pr[1]&&wdItem(pr[1].e);return it?it.n:""}catch(e){return""}}
+function tyDressOpt(k){const K=BAL.ty.dressK,nm=tyDressPick();if(!nm||S.coop)return[];
+ return[{n:"Khoác y phục rồi đi",fx:{},x:`tốn: ${K} khắc · được: mặc ${nm}, ra ngoài không bị chê`,go:()=>{if(typeof can==="function"&&!can(K)){log("Không còn khắc để thay y phục.");return}
+  spend(K);wdAutoFor(S);const w=wdOf(S),it=w&&w.y&&wdItem(w.y);log(`Ngươi khoác ${it?it.n:nm} rồi mới ra khỏi tẩm cung.`);
+  setTimeout(()=>{try{goTo(k)}catch(e){console.error(e)}},0)}}]}
 /* the card before she walks out in trung y: exactly what she loses */
 (function(){if(typeof goTo!=="function")return;const g0=goTo;goTo=function(k){
   if(window.__tyCardK===k){window.__tyCardK=null;window.__tyGo=1;try{const r=g0.apply(this,arguments);try{if(S&&S.place===k)tyCharge(k)}catch(e){}return r}finally{window.__tyGo=0}}
@@ -65,8 +71,10 @@ function tyCharge(k){try{if(!tyOn(S)||!S.visit)return;const key=`${wk()}.${S.buo
   if(S&&!S.dead&&k&&k!=="home"&&k!==S.place&&tyOn(S)&&!window.__tyGo&&!Q.length&&!S.out&&S.tyWent===`${wk()}.${S.buoi||0}`){window.__tyGo=1;try{const r=g0.apply(this,arguments);try{if(S&&S.place===k)tyCharge(k)}catch(e){}return r}finally{window.__tyGo=0}}
   if(S&&!S.dead&&k&&k!=="home"&&k!==S.place&&tyOn(S)&&!window.__tyGo&&!Q.length&&!S.out){const c=tyCost(k,null);
    Q.push({t:"Ra ngoài khi mặc trung y?",kind:"notice",act:1,h:`<p class="past">${when()}</p><p>Ngươi đang mặc trung y (${TY_COL[tyTier(S)]}), chưa khoác y phục.</p><p>Mặc trung y ra khỏi tẩm cung là thiếu lễ, người trong cung sẽ chê cười: ${c.L.join("; ")}.</p>`,
-    opts:[{n:"Vẫn đi",fx:{},x:`tốn: Danh -${c.danh}${c.duc?` · tốn: Đức -${c.duc}`:""}`,go:()=>{try{S.tyWent=`${wk()}.${S.buoi||0}`}catch(e){}setTimeout(()=>{window.__tyGo=1;try{goTo(k)}finally{window.__tyGo=0}},0)}},
-          {n:"Ở lại",fx:{},x:"(thay y phục trong Tư trang: Y phục → Mặc, rồi hãy đi)",go:()=>{}}]});render();return}
+    /* review/event-cull (owner 30/11 ~02:50Z, law 3): «Ở lại — không đổi gì» is gone (the kit ✕ stays home); «Khoác y phục rồi đi» REALLY dresses her
+       (wdAutoFor: the robe that suits her phẩm, her own chest first, the issued one always at hand) for BAL.ty.dressK khắc, then she walks out unshamed */
+    opts:[].concat(tyDressOpt(k),[{n:"Vẫn đi",fx:{},x:`mất: Danh -${c.danh}${c.duc?` · Đức -${c.duc}`:""}`,go:()=>{try{S.tyWent=`${wk()}.${S.buoi||0}`}catch(e){}setTimeout(()=>{window.__tyGo=1;try{goTo(k)}finally{window.__tyGo=0}},0)}},
+          {n:"Thôi",fx:{},go:()=>{}}])});render();return}
   const r=g0.apply(this,arguments);try{if(S&&S.place===k)tyCharge(k)}catch(e){}return r};window.goTo=goTo})();
 /* a visitor at home while she is in trung y */
 (function(){if(typeof renderStage!=="function")return;const r0=renderStage;renderStage=function(){const r=r0.apply(this,arguments);try{if(S&&!S.dead&&S.place==="home"&&tyOn(S)&&!Q.length)tyCharge("home")}catch(e){}return r}})();

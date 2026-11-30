@@ -35,5 +35,17 @@ const PAGE=process.argv[2]||'dev/index.html';let pass=0,fail=0;const ok=(c,m)=>{
  ok(!B.card2&&B.at2===(B.K[1]||B.K[0]),'B3 the next walk of the same buổi asks no more: card '+B.card2+', at '+B.at2);
  ok(B.lost2>0,'B4 …and still costs Danh: −'+B.lost2);
  ok(B.card3==='Ra ngoài khi mặc trung y?','B5 a new buổi asks again: '+B.card3);
+ /* (C) review/event-cull (owner 30/11 ~02:50Z, law 3): no «Ở lại — không đổi gì» road (the kit ✕ stays home); «Khoác y phục rồi đi» REALLY dresses her
+    for BAL.ty.dressK khắc and walks her out with no Danh lost; «Vẫn đi» names its Mất */
+ const C=await p.evaluate(async()=>{const r={};const w=wdOf(S);w.y=null;S.buoi=2;S.tyWent=null;used=0;
+  const K=['vuon','ngu','tyv','thu','nvp','ycv','bh'].filter(k=>{try{return accessOf(S,k).ok}catch(e){return false}});
+  Q.length=0;document.getElementById('modal').hidden=true;S.place='home';S.visit={k:'home',people:homePeople(),talked:false,tk:{}};S.out=null;
+  goTo(K[0]);const m=Q[0]||{};r.names=(m.opts||[]).map(o=>o.n);r.lines=(m.opts||[]).map(o=>o.n+' = '+plain(dilLine(o)));r.cancel=kitCancelIx(m);
+  const o=(m.opts||[]).find(x=>x.n==='Khoác y phục rồi đi');const d0=S.danh,u0=used;if(o){Q.shift();o.go()}await new Promise(z=>setTimeout(z,80));
+  r.ty=tyOn(S);r.y=w.y&&wdItem(w.y)?wdItem(w.y).n:null;r.at=S.place;r.lost=d0-S.danh;r.khac=used-u0;r.K=BAL.ty.dressK;r.k0=K[0];return r});
+ ok(!C.names.includes('Ở lại')&&C.cancel>=0&&C.names[C.cancel]==='Thôi','C1 no «Ở lại» road; the kit ✕ closes: '+C.names.join(' / '));
+ ok(C.lines.some(l=>/^Khoác y phục rồi đi = .*Tốn \d+ khắc.*Được mặc /.test(l))&&C.lines.some(l=>/^Vẫn đi = .*Mất Danh/.test(l)),'C2 lines name Tốn / Được / Mất: '+C.lines.join(' | '));
+ ok(!C.ty&&!!C.y,'C3 «Khoác y phục rồi đi» really dresses her: '+C.y);
+ ok(C.at===C.k0&&C.lost===0,`C4 …walks her out with no Danh lost (at ${C.at}, lost ${C.lost})`);ok(C.khac>=C.K,`C5 …the dressing takes BAL.ty.dressK khắc + the walk (${C.khac} ≥ ${C.K})`);
  ok(errs.length===0,'E page errors: '+(errs[0]||0));
  await b.close();console.log(fail?`FAIL ${fail} / PASS ${pass}`:`ALL PASS ${pass}`);process.exit(fail?1:0)})().catch(e=>{console.error(e);process.exit(2)});
