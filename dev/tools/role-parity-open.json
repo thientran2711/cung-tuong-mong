@@ -100,11 +100,5 @@
 "key": "cx:gift",
 "side": "P-ONLY",
 "note": "law 18 parking lot P-N7b-2 (N7b, on LIVE fc86f259): her maid-life «Dâng lễ vật» on the Thái hậu's pop-up (jamove door x:giftemp = a gift from her chest, read as cx:gift); no NPC maid ever brings the Thái hậu a gift (the NPC maid gift road jagstaff maid:gift reaches a fellow servant only) — an NPC maid road to the Thái hậu = new road, not built (law 18)"
-},
-{
-"role": "maid",
-"key": "harm:accuse",
-"side": "P-ONLY",
-"note": "N7 (B-MAID-ACCUSE, review/maid-accuse-r1 17b1fddd5, FAIL r1 → r2): her maid-life «Tố giác» (deck); the NPC maid road jmaidacc «Tố giác» closes it when it lands — not touched here (stack-safe, brief)"
 }
 ]
