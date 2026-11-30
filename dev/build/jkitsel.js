@@ -139,15 +139,15 @@ const kitDialogue={play(Sc,o){o=o||{};if(o.log&&typeof kitTalk!=="undefined")ret
   const tap=e=>{if(ended)return;if(e&&e.type==="keydown"&&!/^(Enter| )$/.test(e.key))return;if(e&&e.target&&e.target.closest&&e.target.closest(".kmend,button"))return;if(cur&&!cur.done)cur.finish();else next()};
   const stop=fin=>{if(ended)return;ended=true;L.removeEventListener("click",tap);document.removeEventListener("keydown",tap);if(cur)cur.stop();kitScene.light(L,null);kitScene.unfocus(L);if(box){box.remove();L.boxes=L.boxes.filter(b=>b!==box)}if(fin)try{o.onDone&&o.onDone()}catch(e){console.error(e)}};
   L.addEventListener("click",tap);document.addEventListener("keydown",tap);next();return{skip:()=>tap(),stop:()=>stop(false),get index(){return i}}}};
-/* §95.6 LOG MODE (owner OD 30/11 ~12:55Z): kitDialogue.play(Sc,{log:true,lines,box,onLine,onDone}) = the same scene, the lines as a DIALOGUE LOG (KIT §95.6 kitTalk):
-   fig 0 (left) → left bubble, fig 1 (her, right) → right bubble, fig null → narration; the speaker lit (kitScene.light); each line stays, the next one under it;
+/* §95.6 TWO-BOX MODE (owner OD 30/11 ~12:55Z + ~14:45Z): kitDialogue.play(Sc,{log:true,lines,box,onLine,onDone}) = the same scene with the KIT §95.6 kitTalk layout:
+   fig 0 (left) → TOP box, fig 1 (her / the second person, right) → BOTTOM box, fig null → narration; the speaker + own box lit (kitScene.light); «Xem thêm» = the whole log;
    after the last line is typed the NEXT tap ends (onDone) — the caller then shows its choices in the same scene. box = the log column {x,y,w,h} (default: the
    scene width under the faces). Returns {skip(),stop(),index}. */
 kitDialogue.log=function(Sc,o){const L=Sc.L,g=L.g||{w:L.clientWidth,H:L.clientHeight},src=(o.lines||[]);let ended=false,T=null;
  const lines=src.map(l=>({side:l.fig===0?"l":l.fig===1?"r":l.fig==null?"n":(l.fig>1?"l":"r"),who:l.who||"",text:l.text,fig:l.fig}));
  const b0=typeof o.box==="function"?o.box(null,0):o.box,box=b0&&b0.h?b0:{x:Math.round(g.w*.05),y:Math.round(g.H*.28),w:Math.round(g.w*.90),h:Math.round(g.H*.68)};/* a speech-box place (no height) is not a log column: the log takes the scene under the faces */
  const stop=fin=>{if(ended)return;ended=true;L.removeEventListener("click",tap);try{T&&T.destroy()}catch(e){}kitScene.light(L,null);if(fin)try{o.onDone&&o.onDone()}catch(e){console.error(e)}};
- const tap=e=>{if(ended)return;if(e&&e.target&&e.target.closest&&e.target.closest(".kmend,button"))return;if(T&&T.ended)return stop(true);T&&T.tap()};
+ const tap=e=>{if(ended)return;if(e&&e.target&&e.target.closest&&e.target.closest(".kmend,button,.ktalk-full"))return;if(T&&T.fullOn)return;if(T&&T.ended)return stop(true);T&&T.tap()};
  T=kitTalk.open(L,{lines,box,light:s=>{const k=s==="l"?lines[Math.max(0,T?T.i:0)].fig:s==="r"?1:null;kitScene.light(L,s==null?null:(k==null?(s==="l"?0:1):k))},onLine:(i,ln)=>{try{o.onLine&&o.onLine(i,src[i])}catch(e){}}});
  L.addEventListener("click",tap);return{skip:()=>tap(),stop:()=>stop(false),get index(){return T?T.i:-1},talk:T}};
 window.kitTypeLine=kitTypeLine;window.kitDialogue=kitDialogue;

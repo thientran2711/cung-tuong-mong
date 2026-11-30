@@ -195,12 +195,12 @@ function kstgTalkWants(dl,g){try{const m=typeof Q!=="undefined"&&Q[0];if(m&&m.ta
 function kstgTalkOn(dl,g){try{if(!dl.classList.contains("kstage"))return false;const pk=kstgPickWants(),on=pk||kstgTalkWants(dl,g);dl.classList.toggle("kstalk",on);dl.classList.toggle("kspick",pk&&on);if(!on||pk){if(dl.__kstK){try{dl.__kstK.destroy()}catch(e){}dl.__kstK=null}}if(!on){if(dl.__kstT){try{dl.__kstT.P&&dl.__kstT.P.destroy()}catch(e){}dl.__kstT=null}return false}
  /* the talk state lives on the Q item (a re-render of the frame makes a new .dlg: the line she reached and the open plaques stay) */
  const m=typeof Q!=="undefined"&&Q[0]||null;if(m){if(!m.__kstT)m.__kstT={i:0,asked:false,P:null};if(dl.__kstT!==m.__kstT){const o=dl.__kstT;dl.__kstT=m.__kstT;if(o&&o.P&&o!==m.__kstT)try{o.P.destroy()}catch(e){}if(dl.__kstT.P&&dl.__kstT.P.host!==dl){try{dl.__kstT.P.destroy()}catch(e){}dl.__kstT.P=null;dl.__kstT.sig=""}}}else if(!dl.__kstT)dl.__kstT={i:0,asked:false,P:null};
- if(!dl.__kstL){dl.__kstL=1;dl.addEventListener("click",e=>{try{const t=e.target;if(!dl.__kstT||!dl.classList.contains("kstalk"))return;if(t.closest(".kpk,.khconf,.kph,.kseal,button"))return;if(dl.classList.contains("kspick"))return;kstgTalkNext(dl)}catch(x){}})}
+ if(!dl.__kstL){dl.__kstL=1;dl.addEventListener("click",e=>{try{const t=e.target;if(!dl.__kstT||!dl.classList.contains("kstalk"))return;if(t.closest(".kpk,.khconf,.kph,.kseal,button,.ktalk-full,.khplate"))return;if(dl.classList.contains("kspick"))return;kstgTalkNext(dl)}catch(x){}})}
  if(pk&&dl.__kstT)dl.__kstT.asked=true;/* §102.3: the plaques hang at once (no lines to step through) */
  return true}catch(e){return false}}
 function kstgLines(dl){return[...dl.querySelectorAll(".kpmain .kfacts>.kfact")].filter(x=>(x.textContent||"").trim())}
-/* §95.6 kitTalk (owner OD 30/11 ~12:55Z, canon overwrite of the one-box talk bubble + thẻ gỗ answers): the lines of a two-person talk = a DIALOGUE LOG
-   (each line its own bubble under the last, the speaker on the left, her on the right, earlier lines stay, typewriter, the speaker lit); when the last
+/* §95.6 kitTalk (owner OD 30/11 ~12:55Z + point (2) overwrite ~14:45Z; canon overwrite of the one-box talk bubble + thẻ gỗ answers): the lines of a two-person talk =
+   TWO speech boxes (top = the left person, bottom = the right person; a new line types in its speaker's own box, the speaker + box lit, «Xem thêm» = the whole log); when the last
    line is typed the frame's own hand of cards (KIT §101 «Bàn bài», the same buttons → chooseM) deals under the log. The talk state lives on the Q item
    (m.__kstT: i = line reached, asked = the hand is out), so a re-rendered frame shows the read lines at once. Lines: m.talkLines [{who:"sp"|"me"|"nar",text}]
    (a family that knows its script) else the story lines of the frame (.kpmain .kfacts>.kfact, .kfme = hers). */
@@ -216,7 +216,7 @@ function kstgLight(dl,s){const mb=dl.querySelector(":scope>#mb");if(!mb)return;c
 function kstgTalkDeal(dl){try{if(!dl.isConnected)return;const T=dl.__kstT;if(T)T.asked=true;dl.classList.add("ktalk-ask");const g=dl.querySelector(".opts.khand");if(g&&!(typeof kitHandStill==="function"&&kitHandStill()))kitHandDealGo(g)}catch(e){console.error("kstgTalkDeal",e)}}
 function kstgTalkPlace(dl,c){try{if(dl.classList.contains("kspick"))return kstgPickPlace(dl,c||dl.__kstC);/* KK83: a call without c (board back) re-uses the stage box */const T=dl.__kstT;if(!T||typeof kitTalk==="undefined")return;c=c||dl.__kstC;if(!c)return;dl.__kstC=c;
  const K=KIT_STAGE,{W,H,ip,T0,faceBot,midL,midR}=c,hTop=dl.__kstHandTop||H-4,side=!!(ip&&midR-midL>=K.midMin);let x,w,y;
- /* iPad: the log column stands BETWEEN the two figures from under the plaque; one page (Fold): the whole width from under the faces (bubbles lie over the bodies, faces clear) */
+ /* the room of the two boxes — iPad: BETWEEN the two figures from under the plaque to the hand; one page (Fold): the whole width from under the faces to the hand (boxes over the bodies, faces clear) */
  if(side){w=Math.min(K.boxMaxW[ip],midR-midL);x=Math.round(midL+(midR-midL-w)/2);y=T0+6}else{w=Math.min(K.boxMaxW[ip],W-2*K.pad);x=Math.round((W-w)/2);y=Math.round(Math.max(T0+6,faceBot+6))}
  const box={x,y,w,h:Math.max(80,hTop-8-y)};let L=dl.__kstK;if(L&&(L.dead||L.host!==dl||!L.el.isConnected))L=dl.__kstK=null;
  if(T.asked)dl.classList.add("ktalk-ask");
