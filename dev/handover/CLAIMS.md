@@ -991,7 +991,7 @@ E2-J4-TEST (MAIN 215 ticket act-merge-j4.test.js null .click) | review/e2-j4-tes
 RV-E2-18 (re-reviewer review/d-evid-door a0eed564, Foreman D area) | reports/d-evid-door-rv2-e2.md | session_01DgYSWn9DPthWEL8epBdtiz (opus, Foreman E2 c1) | RUNNING | 30/11 13:08Z
 E2-J4-TEST (act-merge-j4 test null .click on LIVE) | review/e2-j4-test | session_01DgYSWod5UVKfwYwgKKCtSP | DONE (RV READY 42851d1fa) | 30/11 13:15Z
 E2-NIGHT-FLOW (OD 30/11 ~13:50Z night flow + ~13:35Z hidden-preg nights; MAIN 216 13:55Z) | review/e2-night-flow | session_01DgYSWpQp48uFCNcT36HcMZ (opus, Foreman E2 c1) | RUNNING | 30/11 13:36Z
-E2-CONC-UP4 (OD 30/11 ~13:25Z child harm + population caps) | review/e2-conc-up4 | session_01DgYSWnKPLFQchYC7rr5bUg (opus, Foreman E2 c1) | RUNNING | 30/11 13:36Z
+E2-CONC-UP4 (OD 30/11 ~13:25Z child harm + population caps) | review/e2-conc-up4 | session_01DgYSWnKPLFQchYC7rr5bUg (opus, Foreman E2 c1) | DONE RV READY bb2d3555 (archived) | 30/11 13:36Z
 B-KIT-FLIP (kit hand: kitHand card flip + ✓ centred on card bottom edge + odds squares bar front; OD 30/11 ~13:05Z/~13:10Z/~13:15Z/~13:42Z, OD L2766/L2943-2944) | review/kit-hand-flip | session_01N1tNP3rjD81XawpkEyUpRM | RUNNING | 30/11 13:50Z
 B-KIT-TALK (kit hand: kitTalk dialogue LOG L/R bubbles + event choices as Bàn bài kitHand in dialogue scene + remove AP01 main-road ornamental frame; OD 30/11 ~12:55Z/~13:00Z, OD L2939/L2941) | review/kit-talk-log | session_01N1tNP2MvKuKS8UCc5tJiX5 | RUNNING | 30/11 13:50Z
 B-KIT-ROWS-5 (kit keeper r5: KEEPER OKs for B-KIT-FLIP/B-KIT-TALK/B-KIT-PERF + D/E kit hands; B-RV-3 fix items on kit-tier-rows-r3 e6b7942b) | review/kit-tier-rows-r3 | session_01N1tNP3F5LrcyG2iWZA6rvs | RUNNING | 30/11 13:55Z
@@ -1037,5 +1037,6 @@ RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e
 RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | session_01964izDdwGuPYcfwLjy8bBV (opus, Foreman D) | RUNNING | 30/11 17:45Z
 CLAIM F-TUT tutorial coach loop (lit card off-screen; «Đi tới» when already here) | review/f-tut | session_01UV1SzhPdR1iwqK1tZYJnpG | RUNNING | 30/11 17:55Z
 RV-E2-26 (re-reviewer review/d-evid-door 97ec6aeb, with/after lc51-b, Foreman D area) | reports/d-evid-door-rv4-e2.md | session_01DgYSWoozZCrFs9HihuLJrg (opus, Foreman E2 c3) | DONE PASS 4a3dc3f2 | 30/11 17:54Z
-E2-HOME-GUEST (MAIN 217 18:35Z, owner bug OD 30/11 ~18:30Z: announced visitor + tiếp/không tiếp + guest leaves + guest witness) | review/e2-home-guest | (opening) Foreman E2 c4 | RUNNING | 30/11 18:22Z
-E2-HT-SEEKS (MAIN 217 18:12Z, owner OD 30/11 ~18:10Z: HT comes because he misses her, shared art scene; replaces empTeaCard; on top of e-n17-empday-rv-e2 60ebad77) | review/e2-ht-seeks | (opening) Foreman E2 c4 | RUNNING | 30/11 18:22Z
+E2-HOME-GUEST (MAIN 217 18:35Z, owner bug OD 30/11 ~18:30Z: announced visitor + tiếp/không tiếp + guest leaves + guest witness) | review/e2-home-guest | session_01DgYSWmJePxHmwhjzuuUxaD (opus, Foreman E2 c4) | RUNNING | 30/11 18:22Z
+E2-HT-SEEKS (MAIN 217 18:12Z, owner OD 30/11 ~18:10Z: HT comes because he misses her, shared art scene; replaces empTeaCard; on top of e-n17-empday-rv-e2 60ebad77) | review/e2-ht-seeks | session_01DgYSWojoYJEkbWuoheR7mZ (opus, Foreman E2 c4) | RUNNING | 30/11 18:22Z
+RV-E2-27 (reviewer review/e2-conc-up4 bb2d3555 + conc-up3-rv2-e2 471b1569, land together) | reports/e2-conc-up4-rv-e2.md | session_01DgYSWmBEAkrYNPAxd2yGb9 (opus, Foreman E2 c4) | RUNNING | 30/11 18:20Z
