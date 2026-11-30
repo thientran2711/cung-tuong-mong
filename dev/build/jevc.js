@@ -108,9 +108,14 @@ function evcHasGL(m){const h=String((m&&m.h)||"");return /class="[^"]*\b(g|r|ef)
    Kit panels (the owner's monthly summary «Tin trong cung · tổng kết tháng», OD 26/11 ~04:40Z) keep their frame: their chips are the rows. */
 function evcRowGL(m){const h=String((m&&m.h)||""),t=evcStrip(h);return /class="[^"]*\b(ef|r)\b/.test(h)||/(^|[\s.·:;(])(Được|Mất)(?! mùa)[\s:]/.test(t)||(m.kind==="notice"&&/[+−]\s?\d/.test(t))}
 function evcSogNN(m){try{return !!(BAL.evc.sogNews&&evcWorld(m)&&evcPlainOK(m)&&(m.kind==="news"||m.kind==="notice")&&!(m.opts&&m.opts.length)&&m.h&&typeof m.h==="string"&&!evcRowGL(m))}catch(e){return false}}
-function evcSogLine(m){const h=String(m.h).replace(/^\s*<p class="past">[^<]*<\/p>/,""),t=evcStrip(m.t),line=`<b>${t}</b>: ${evcStrip(h).slice(0,1200)}`;
+function evcSogLine(m){const h=String(m.h).replace(/^\s*<p class="past">[^<]*<\/p>/,""),t=evcStrip(m.t),line=`<b data-evs="1">${t}</b>: ${evcStrip(h).slice(0,1200)}`;
  try{const L=S.logs||[],d=`<span class="ld">T${S.month}/${S.year} ${TUAN[S.tuan]}</span>`;for(let i=0;i<Math.min(8,L.length);i++)if(L[i].startsWith(d)&&evcStrip(L[i].slice(d.length)).startsWith(t+":")){L[i]=d+line;return}}catch(e){}
  try{log(line)}catch(e){}}
+/* a Sổ ghi line written while one of her choices resolves (the world moved inside it) is its own line, never folded into that choice's log
+   line (j1 logChoice folds every line logged since the tap): the marked lines step out, the choice line is written, they go back on top */
+if(typeof logChoice==="function"){const lc0=logChoice;logChoice=function(m,c,b0,s0){let K=[];try{if(S&&S.logs){const n=Math.max(0,Math.min((S.logSeq||0)-s0,S.logs.length));
+   for(let i=n-1;i>=0;i--)if(/data-evs="1"/.test(S.logs[i]))K.unshift(S.logs.splice(i,1)[0]);S.logSeq=(S.logSeq||0)-K.length}}catch(e){K=[]}
+  try{return lc0.apply(this,arguments)}finally{try{if(K.length){S.logs.unshift(...K);S.logSeq=(S.logSeq||0)+K.length}}catch(e){}}}}
 (function(){
  const k0=evcKind;evcKind=function(m){if(evcIsCt(m))return"ct";const k=k0.apply(this,arguments);if(k)return k;
   try{const D=BAL.evc.day;if(D&&evcWorld(m)&&evcPlainOK(m)&&m.opts&&m.opts.length&&m.kind!=="news"&&((typeof evOptional==="function"&&evOptional(m))||new RegExp(D).test(evcStrip(m.t))))return"day"}catch(e){}return null};
@@ -123,7 +128,7 @@ function evcSogLine(m){const h=String(m.h).replace(/^\s*<p class="past">[^<]*<\/
  /* the gate is a named function (evcGate) so the unit test can drive it without the other showModal wrappers in front */
  window.evcGate=function(){if(!evcOn()||EVCLD)return;for(let g=0;g<30&&Q.length;g++){const m=Q[0];
     if(evcSogNN(m)){Q.shift();evcSogLine(m);continue}
-    if(BAL.evc.sog&&evcWorld(m)&&evcPlainOK(m)&&!(m.opts&&m.opts.length)&&!evcKind(m)&&!evcHasGL(m)&&m.h){Q.shift();try{log(`<b>${evcStrip(m.t)}</b>: ${evcStrip(m.h).slice(0,400)}`)}catch(e){}continue}
+    if(BAL.evc.sog&&evcWorld(m)&&evcPlainOK(m)&&!(m.opts&&m.opts.length)&&!evcKind(m)&&!evcHasGL(m)&&m.h){Q.shift();try{log(`<b data-evs="1">${evcStrip(m.t)}</b>: ${evcStrip(m.h).slice(0,400)}`)}catch(e){}continue}
     if(evcIsCt(m)&&!evcToday(m)){const z=evcZ(),ck=evcCtKey(m);if(z.ct&&z.ct!==ck){Q.shift();EVCW.push({m,at:wk(),k:"ct"});continue}}
     break}};
  if(typeof showModal==="function"){const m0=showModal;showModal=function(){try{stamp(NB>0);evcGate()}catch(e){console.error("evb paint",e)}return m0.apply(this,arguments)}}
@@ -166,7 +171,7 @@ function evcSogLine(m){const h=String(m.h).replace(/^\s*<p class="past">[^<]*<\/
   const m=d0.apply(this,arguments);
   try{if(c&&m&&typeof m==="object"&&!m.rk){m.ctk=k;
     /* (3) the contest she only watched (not signed up): no choice, nothing of hers changed → one Sổ ghi line, not a frame */
-    if(evcOn()&&BAL.evc.sog&&!(m.opts&&m.opts.length)&&!m.onClose){try{log(`<b>${evcStrip(m.t)}</b>: ${evcStrip(m.h).slice(0,400)}`)}catch(e){}return null}}}catch(e){}return m}}
+    if(evcOn()&&BAL.evc.sog&&!(m.opts&&m.opts.length)&&!m.onClose){try{log(`<b data-evs="1">${evcStrip(m.t)}</b>: ${evcStrip(m.h).slice(0,400)}`)}catch(e){}return null}}}catch(e){}return m}}
  /* Tranh ghế: a round inside the gap of another contest day waits a tuần (S.contest.t0 moves: every candidate alike, law 1) */
  if(typeof contestWeek==="function"&&typeof ct==="function"){const c0=contestWeek;contestWeek=function(){try{const c=ct();
    if(c&&(wk()-c.t0)%c.len===0&&wk()!==c.t0&&near(wk(),"seat")){c.t0++;return}}catch(e){}return c0.apply(this,arguments)}}

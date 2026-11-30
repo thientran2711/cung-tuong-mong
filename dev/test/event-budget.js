@@ -52,6 +52,8 @@ const [,,PAGE]=process.argv;
     ["a must news card stays a frame",{t:"Quốc tang",kind:"news",h:"<p>x</p>",must:1,__evcW:1}],
     ["the monthly summary kit panel (owner OD 26/11) stays a frame",{t:"Tin trong cung · tổng kết tháng",kind:"news",h:"",kit:{facts:["a"]},__evcW:1}]]){Q.length=0;Q.push(c);evcGate();ok(Q[0]===c,t)}
   ok(BAL.evc.sogNews===1,"BAL.evc.sogNews (one core)");
+  {const s0=S.logSeq||0;log("Ngươi dạo vườn: ngắm hoa");evcSogLine({t:"Tin trong cung buổi này",h:"<p>Trời đổ mưa.</p>"});logChoice({t:"Dạo vườn"},{n:"Ngắm hoa"},null,s0);
+   const L=S.logs.slice(0,3).join("|");ok(/Tin trong cung buổi này<\/b>: Trời đổ mưa/.test(S.logs[0])&&/Dạo vườn/.test(S.logs[1])&&!/Dạo vườn.*Trời đổ mưa/.test(S.logs[1]),"a Sổ ghi line written during her choice stays its own line (not folded into the choice line) "+L.slice(0,160))}
   Q.length=0;return R});
  /* the contest calendar (OD 30/11 ~02:05Z / ~02:10Z) */
  await E(()=>{const R=[];const ok=(c,m)=>R.push([!!c,m]);const B=BAL.evc;
