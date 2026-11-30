@@ -926,16 +926,16 @@ D-BACK («Đòi lại chứng cứ» 3 tiers) | review/d-back | session_018GAZkC
 D-NOTICE-FIX (NOTICE-SEQ #1/#5/#6/#10) | review/d-notice-fix | session_01964izEo6E9T9wd2URuLL1y | RUNNING | 30/11 03:51Z
 EV-SPEECH-2 (OD L2845/L2849) | review/ev-speech-r2 | session_01964izG2acbMrXuQdnrh77D | RUNNING | 30/11 03:51Z
 F-QC (quickcheck/browser-leg runner, STANDING ORDER MAIN 213 05:18Z) | n/a (reports only) | session_01UV1Szj7LCCkvpgEoK1ejK3 | RUNNING | 30/11 05:27Z
-E-N2-NIGHT (TASKS_OPEN N2 nights: Đêm nay 1-tap, Chặn ngự giá/Tranh sủng revive, HT company + KSP info ≤2) | review/e-n2-night | session_018GAZkCDFEHkpYgoJH7hK8F (opus, Foreman E c4) | RUNNING | 30/11 05:28Z
-E-N3-THAI (TASKS_OPEN N3 Giữ thai guard + one Cầu tự set + Thái y info) | review/e-n3-thai | session_018GAZkAVFadDx2bUaZ4E4nQ (opus, Foreman E c4) | RUNNING | 30/11 05:28Z
-E-N4-SERV (TASKS_OPEN N4 area (b) Phận sự 9→3, Lãnh cung 7→3, Thêm người hầu) | review/e-n4-serv | session_018GAZkCdfuUKqrR5hVG8skb (opus, Foreman E c4) | RUNNING | 30/11 05:28Z
-E-N6-EXCESS (TASKS_OPEN N6 excess audit, report only) | reports/excess-audit.md | session_018GAZkBi1a2EgEynsjWUaum (sonnet, Foreman E c4) | RUNNING | 30/11 05:28Z
-E-N15-PHUC (N15 Phúc duyên deck phase 1 + N16 rare card-acts list) | review/e-n15-phuc | session_018GAZkBJjb6NCxUyF4R7Ccb (opus, Foreman E c4) | RUNNING | 30/11 05:31Z
-E-N17-EMPDAY (N17 BAL.empSched) | review/e-n17-empday | session_018GAZkBM11ritQhUZviocvN (opus, Foreman E c4) | RUNNING | 30/11 05:31Z
-E-N18-STAGE (N18 sắc phong stage + N23 toilette mock-stage) | review/e-n18-stage | session_018GAZkAn39E1q9s9K1sdDsg (sonnet, Foreman E c4) | RUNNING | 30/11 05:31Z
-E-N19-ART (N19 selx art wiring + N20 cổ trang loading lines) | review/e-n19-art | session_018GAZkAMWFeiifzzGpKGFpw (sonnet, Foreman E c4) | RUNNING | 30/11 05:31Z
-E-N21-IPAD4 (N21 4-people samples iPad) | review/e-n21-ipad4 | session_018GAZkAE6GRWCRLkibBDEYU (sonnet, Foreman E c4) | RUNNING | 30/11 05:31Z
-E-N22-TRUNGSINH (N22 research only) | reports/trungsinh.md | session_018GAZkC3JC21wJunH4dTiUG (sonnet, Foreman E c4) | RUNNING | 30/11 05:31Z
+E-N2-NIGHT (TASKS_OPEN N2 nights: Đêm nay 1-tap, Chặn ngự giá/Tranh sủng revive, HT company + KSP info ≤2) | review/e-n2-night | session_018GAZkCDFEHkpYgoJH7hK8F (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:28Z
+E-N3-THAI (TASKS_OPEN N3 Giữ thai guard + one Cầu tự set + Thái y info) | review/e-n3-thai | session_018GAZkAVFadDx2bUaZ4E4nQ (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:28Z
+E-N4-SERV (TASKS_OPEN N4 area (b) Phận sự 9→3, Lãnh cung 7→3, Thêm người hầu) | review/e-n4-serv | session_018GAZkCdfuUKqrR5hVG8skb (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:28Z
+E-N6-EXCESS (TASKS_OPEN N6 excess audit, report only) | reports/excess-audit.md | session_018GAZkBi1a2EgEynsjWUaum (sonnet, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:28Z
+E-N15-PHUC (N15 Phúc duyên deck phase 1 + N16 rare card-acts list) | review/e-n15-phuc | session_018GAZkBJjb6NCxUyF4R7Ccb (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
+E-N17-EMPDAY (N17 BAL.empSched) | review/e-n17-empday | session_018GAZkBM11ritQhUZviocvN (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
+E-N18-STAGE (N18 sắc phong stage + N23 toilette mock-stage) | review/e-n18-stage | session_018GAZkAn39E1q9s9K1sdDsg (sonnet, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
+E-N19-ART (N19 selx art wiring + N20 cổ trang loading lines) | review/e-n19-art | session_018GAZkAMWFeiifzzGpKGFpw (sonnet, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
+E-N21-IPAD4 (N21 4-people samples iPad) | review/e-n21-ipad4 | session_018GAZkAE6GRWCRLkibBDEYU (sonnet, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
+E-N22-TRUNGSINH (N22 research only) | reports/trungsinh.md | session_018GAZkC3JC21wJunH4dTiUG (sonnet, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:31Z
 - (30/11 05:52Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-IPAD (kit hand under keeper B-KIT-ROWS sign-off; TASKS_OPEN N9 .khbc lift plate · N10 kg82Canvas mini-game board · N11b one row per flat set · N12 person panel no-scroll; branch review/kit-ipad-fit-r1) · B-MAID-ACCUSE (N7 law 1 NPC maid accuse; review/maid-accuse-r1 → RV-217) · B-RV-1 (B reviewer; reviews B RV READYs; never the author) · B-QC (B quickcheck/browser-leg runner).
 E2-N1-RIVAL (TASKS_OPEN N1 area (a) HH + rival button merge, helping Foreman D) | review/e2-n1-rival | session_01DgYSWprQCABQwyNzSzapPs (opus, Foreman E2 session_01DgYSWnN256CtZ3tqnKQQ9j) | RUNNING | 30/11 05:44Z
 RV-E2-1 (reviewer review/e-n19-art c04f0105) | reports/e-n19-art-rv-e2.md | session_01DgYSWkcD3cgXRhUQmdJVbU (sonnet, Foreman E2) | RUNNING | 30/11 05:57Z
