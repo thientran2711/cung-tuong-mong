@@ -10,3 +10,17 @@ F-QC's 4 failed tries = script: the Hậu cung tab opens on sub-tab «Phi tần�
 
 ## JOB B: BUOI-PERF step (1) re-review — waiting for BUOI-PERF-2's fixed sha (branch still 6ba137ce).
 Tool check: brv-j76.sh on 6ba137ce vs LIVE 93b74df9 → «would change board 4 · save 0» (FAIL reproduced; the MUTATE catches the stale board).
+
+## JOB B (30/11 ~08:10Z): BUOI-PERF step (1) re-review — PASS review/buoi-perf 3c0aca07 → ★ LAND READY
+KIT CHECK: no visual change (jroute repaint guard only). Laws: 4 n/a (no number), 11 (whole family: buoi-wrap-scan 37 nextBuoi wrappers, 8 inner; read by hand: j41/j76#1/j77 render after their change, j68/j70/jmen change Q/modal only — both in rtFp; j76#2 card.done now in rtFp), 16 (same calls, same order; only an identical repaint is skipped).
+| step | result |
+| 1 build | FF of LIVE 93b74df9, 0 deletions; build_site.sh reproduces index.html except CTM_BI; sw.js identical. LIVE moved to e4d1082a since: trial merge = jroute.js clean (LIVE changed other lines), only index.html + sw.js conflict → lander build-only restack |
+| 2a MUTATE (RV repro brv-j76.sh, played j76 stand card) | 6ba137ce: would change board 4 → 3c0aca07: board 0 · save 0 (PASS) ; branch MUTATE=1 RRCHK=1 6×10: 0 skips taken (fingerprint moves, repaint kept) |
+| 2b RRCHK=1 6×12 | 9 skips, 0 board / 0 save change |
+| 2c cross-build (no RRCHK, skip live) 4×10 | game state identical every turn (first state-diff −1); board passes 8→6 per life; only board diff = #next ` style="width: 84px;"` (kitNextSize timer) — CONTROL=1 LIVE vs LIVE shows the same diff (pre-existing noise) |
+| 3 perf quickcheck.js --runs 5 (iPad CPU 4x, interleaved) | QUICKCHECK PASS: render 373/323, tab 697/659, buổi 2667/2342, tasks>200 49/74. Cards per run new 0,0,0,0,0 / LIVE 2,2,0,0,0. 0-card buổi new 2041/2828/2814/2196/2520 vs LIVE 1976/2342/1967 (different lives) |
+| 3b same-save replay A/B (buoi-replay-ab 3 lives × 3 reps × 6 turns) | cards-matched lives: task 17288→16903, 27533→25877 ms; passes 10→8, 17→16; life 3 cards 2/5 not comparable. (The tool's st hash differs between reps of the SAME build too: its seeding is loose, not this branch) |
+| 3c fingerprint cost in page (iPad, CPU 4x) | rtFp 0.33–0.72 ms vs render() 322–359 ms (≈0.2 %) → the 0-card gap in 3 is life content, not this code |
+| 4 core gates (coregates.sh on 3c0aca07 vs 93b74df9) | G1 one-core PASS, G2 rules 200 bad 0 + old save ok, G3 floats none, G4 all 18 hooks PASS (button-crawl 0 faults, kit-std-scan 6 vs baseline 28, coop-one-world PASS). Run hit my 30-min shell cap right after the last hook; no gate printed FAIL |
+| 4b old save | quickcheck step 2: old save ok |
+| 4c real touch | buoi-touch.js 6 taps Fold 755x1000 + iPad Air: PASS, 0 page errors; khrv.js save nohit-5 «Hoàng thượng» Fold 755h + iPad 1180h: reach 3/3 + life moves on, KHRV PASS |
