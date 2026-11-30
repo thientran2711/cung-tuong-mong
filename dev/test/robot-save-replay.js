@@ -15,7 +15,7 @@ const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line di
   if(MODE==="A"){let k=0;const d=wk();for(;k<12&&wk()===d;k++){drain();used=Math.max(used,BAL.time.khac);nextBuoi();await sl(50)}drain();o.presses=k;o.turned=wk()!==d;o.x1=JSON.stringify(S.nfX)}
   else{S.bac=Math.max(S.bac||0,5000);S.confined=0;S.out=0;/* test only: the save holds 5 bạc */const K=Object.keys(ACT).filter(k=>ACT[k].n==="Hạ độc");o.keys=K;const k=K[0];const L=liveRivals(false);o.nR=L.length;o.okR=L.filter(x=>ACT[k].ok(S,x)).length;o.can2=can(2);o.used=used;o.bac=S.bac;
    o.logs=(S.logs||[]).slice(0,6).map(x=>String(x).replace(/<[^>]+>/g,"").slice(0,90));const v=L.find(x=>ACT[k].ok(S,x));o.target=v&&v.name;const u0=used;let bm=0,rp=0,taps=0;Q.length=0;
-   if(v){doAct(rivals.indexOf(v),k);while(Q.length&&taps<8){const m=Q[0],op=m.opts||[];let j=-1;if(m.pid==="j70start"){bm++;j=op.findIndex(x=>/^Ra tay ngay/.test(x.n))}else if(m.pid==="roadpick"){rp++;j=op.findIndex(x=>x.n==="Làm như thường")}else break;taps++;chooseM(j)}}
+   if(v){doAct(rivals.indexOf(v),k);while(Q.length&&taps<8){const m=Q[0],op=m.opts||[];let j=-1;if(m.pid==="j70start"){bm++;j=op.findIndex(x=>/ngay, không đợi thời cơ$/.test(x.n))}else if(m.pid==="roadpick"){rp++;j=op.findIndex(x=>x.n==="Làm như thường")}else break;taps++;chooseM(j)}}
    o.bm=bm;o.rp=rp;o.taps=taps;o.spent=used-u0;o.loop=taps>=8}
   return o},MODE);
  r.errs=errs.length;console.log(JSON.stringify(r));await b.close();process.exit((MODE==="A"?!r.turned:r.loop||!r.target)||r.errs?1:0)})();
