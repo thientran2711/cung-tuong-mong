@@ -171,3 +171,35 @@ PRIORITY #1 CHECK: OD L2742/L2744/L2746/L2750/L2755/L2763 (robot ±10 % rows) re
 Restack: review/e-n15-phuc merged LIVE 5b9b9830 → 5cc46c02 (assemble.py = main's list incl. new jnhv.js / jtalkset.js + jbalcd.js, jcard.js at the end; jpoison pgin = the card hit hook + main's one-fact-per-line «Phát hiện có độc» line). On 5cc46c02: card-deck.test ALL OK; card-npc-play exit 0 (36 mo: her side 11 · NPC CÔNG on her 6 · NPC↔NPC 15 · page errors 0).
 Robot design (why it differs from PHUC-3's run): PHUC-3 ran whole lives (≈20 page-min each) → 11–19 palace lives in hours. Now: NEW dev/measure/inpage6pd.js = inpage6.js + inpage6pd.add.js: (1) stop at Hoàng hậu (`__hhStop`, inpage6's own switch) — the HH time is the measure; (2) a life cap of 8 game years (fate CAP = neither HH nor dead in 8 y); (3) «ever sent to lãnh cung» (S.coldTurn seen) on every record. Same file, same seeds (run_par seed 1, 2 pages/arm), both arms in parallel (4 cores: 2 pages per arm). Selection exit («Bị ban hoa» < 4 tháng) excluded from palace lives, as RV (a) asked. Identity = inpage6's own cycle of the 8 noble origins (tt dtq muoi cn nc td ch thd; cung nữ / servant road has no deck). Analyzer: NEW dev/measure/an_pd4.py (HH rate + 95 % Wilson band, HH median years, lãnh cung rate, death-before-HH rate, per-identity table).
 Started 15:36Z (LIVE = main 5b9b9830 dev page, no deck · branch = 5cc46c02 dev page).
+
+### E2-N15-PHUC-4 — RESULT (RV-E2-8 item 9) on review/e-n15-phuc a7e94447 (= 5cc46c02 game code + robot tools)
+Runs 15:36Z → 22:46Z, two batches per arm (run_par seed 1 then seed 2; the 4 h cap of run_par ended batch 1), 2 pages per arm in parallel, 0 bad lives (no TIMEOUT / CRASH), 0 page errors. Out files kept in scratch (not committed); re-run: `node dev/measure/run_par.js file://<repo>/dev/index.html sens 400 out.json inpage6pd.js 2 <seed>` then `python3 dev/measure/an_pd4.py live1.json+live2.json br1.json+br2.json`.
+**Measure** (RV (a)–(c)): palace lives = every life minus the selection exit («Bị ban hoa» in the tú nữ weeks); a life ends at Hoàng hậu (HH), at death / end of reign, or at the 8-year cap.
+
+| per arm | LIVE 5b9b9830 (no deck) | branch a7e94447 (deck) | Δ |
+|---|---|---|---|
+| lives run / selection exit / **palace lives** | 138 / 68 / **70** | 124 / 64 / **60** | — |
+| **Hoàng hậu rate** (of palace lives, 95 % band) | **63 %** (44/70; 51–73) | **60 %** (36/60; 47–71) | −2.9 pts = **−5 % relative** (Fisher p 0.86) |
+| **median time to HH** (game years) | **4.97** | **5.08** | **+2 %** |
+| **lãnh cung rate** (ever sent there) | 1.4 % (1/70) | 6.7 % (4/60) | +5.2 pts (counts 1 vs 4, Fisher p 0.18 — not significant; direction to watch) |
+| **death rate** before HH (real deaths) | 12.9 % (9/70: childbirth 7, illness 2) | 13.3 % (8/60: childbirth 8) | +0.4 pts (p 1.0) |
+| reign ended before HH (Thái phi / xuất gia) | 12 | 12 | 0 |
+| 8-year cap (neither) | 5 | 4 | — |
+
+**Per identity** (palace n · HH % · HH median yrs) — the harness CAN pick identity (inpage6 cycles the 8 noble origins; the servant road cnv has no deck, 1 slipped-in cnv life in the branch arm):
+| identity | LIVE | branch |
+|---|---|---|
+| ch | 6 · 50 % · 6.19 | 4 · 75 % · 5.58 |
+| cn | 12 · 42 % · 4.47 | 7 · 43 % · 5.03 |
+| dtq | 7 · 71 % · 5.00 | 5 · 60 % · 6.03 |
+| muoi | 6 · 67 % · 4.76 | 8 · 75 % · 6.44 |
+| nc | 16 · 75 % · 5.07 | 15 · 73 % · 4.53 |
+| td | 7 · 71 % · 3.89 | 6 · 50 % · 4.33 |
+| thd | 10 · 60 % · 6.03 | 8 · 50 % · 5.36 |
+| tt | 6 · 67 % · 3.67 | 6 · 50 % · 6.53 |
+| spread | HH 42–75 % · 3.67–6.19 y | HH 43–75 % · 4.33–6.53 y |
+Honest read: with 4–16 palace lives per identity, the per-identity cells are noise (95 % band ≈ ±30 pts); the branch spread is the same width as LIVE's own spread (LIVE itself is NOT within ±10 % across identities — pre-existing, not from the deck). Proving the ~02:20Z (3) «every identity within ±10 % of the others» needs ~60 palace lives PER identity (≈ 8× this run) — flagged for Foreman/MAIN, not claimed.
+
+**Verdict item 9:** time to Hoàng hậu +2 % and HH rate −5 % relative → **inside ±10 % of LIVE**; death rate unchanged; lãnh cung 1 → 4 shown to sếp (small counts, not significant). **No BAL.cd tuning done** (law 4: nothing to tune — jbalcd.js unchanged, the before/after table for sếp = the table above, «before» = LIVE).
+
+**Tests on the final sha a7e94447** (game code = 5cc46c02; dev/index.html + built root for perf, not committed): card-deck.test **ALL OK**; card-npc-play exit 0 (36 mo: her side 10 · NPC CÔNG on her 2 · NPC↔NPC 8 · page errors 0); one-core-guard PASS. QUICKCHECK (quickcheck.js, iPad CPU×4, vs LIVE 5b9b9830 built index.html) ×3: run 1 **PASS** (render 275/245 · tab 446/490 · buổi 1463/1601 · tasks 33/26); run 2 FAIL on the worst single task only (2959 vs live 1357 ms; render 211/231 · tab 495/490 · buổi 1476/1622 · tasks 28/26) — LIVE's own worst task was 2862 ms in run 1 and 2573 in run 3, so this gate is noise-bound; run 3 **PASS** (render 273/248 · tab 513/565 · buổi 2291/1853 · tasks 34/32). 2 of 3 PASS, medians at parity.
