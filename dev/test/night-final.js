@@ -55,7 +55,7 @@ const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line di
        night + Sủng gain; (b) the same roll but she says Thôi → B wins (80 < 85), she gets the Kính sự phòng notice, B the night */
  r=await p.evaluate(()=>{const out={};for(const ch of ["Giữ chân Hoàng thượng"]){/* CHAIN-AUDIT CA-E1: the holder keeps automatically (no «Thôi» card for her any more) */const L=T.fresh();const B=L[1];const sw=window.stealWant;window.stealWant=v=>v===B?{u:1,p:.999,mode:"feign",o:85}:{u:0,p:0,mode:null};
    const os=oSteal;oSteal=function(a,m){return a===B?85:os.apply(this,arguments)};B.confined=0;B.sung=0;S.sung=50;
-   T.toEvening();B.confined=0;B.out=0;const b=T.recs(L);T.flipTo(S);const sg=S.sung;T.ch=ch;const rs=T.seq(ch==="Thôi"?[.80]:[.01,.80]);T.drain(1);rs();const a={sung:S.sung-sg,notice:Q.some(m=>m.t==="Kính sự phòng"&&!m.opts),x:JSON.parse(JSON.stringify(S.nfX||{}))};
+   T.toEvening();B.confined=0;B.out=0;const b=T.recs(L);const sg=S.sung;T.ch=ch;const rs=T.seq([.01,.80]);/* CA-E1: her keep is automatic, so the night resolves inside the flip: the rolls are set before it */T.flipTo(S);T.drain(1);rs();const a={sung:S.sung-sg,notice:Q.some(m=>m.t==="Kính sự phòng"&&!m.opts),x:JSON.parse(JSON.stringify(S.nfX||{}))};
    T.endDay();window.stealWant=sw;oSteal=os;const e=T.recs(L);a.me=e.me-b.me;a.B=e.r1-b.r1;a.tot=Object.keys(e).reduce((s,k)=>s+e[k]-b[k],0);out[ch]=a}
   out.gain=BAL.steal.keep.gain;out.rung=[nfRungDown(85,1),nfRungDown(50,1),nfRungDown(20,1),word(nfRungDown(85,1))];return out});
  {const g=r["Giữ chân Hoàng thượng"];

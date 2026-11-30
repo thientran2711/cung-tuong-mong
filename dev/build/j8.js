@@ -508,7 +508,7 @@ PEND.night2=p=>{nightPP(p);const s=p.s,T=n2Known(),v=T[0],X=BAL.pillow,oT=t=>od(
  if(v)O.push({n:"Thì thầm bên gối · nặng",fx:{},tier:"nặng",x:`${n2SlX(oT(v))} · chọn người: ${T.length>1?`${v.name} hay ${T.length-1} người khác ngươi biết`:v.name}`,go:()=>pushFront(mkP("night2",Object.assign({},p,{pick:"tw"})),"Đêm thị tẩm")});
  const ch=p.chT?String(p.chT).replace(/<p[^>]*>/g,"").replace(/<\/p>/g," ").trim():"";
  const hidW=S.preg&&S.hidden&&!S.fake&&!S.pregUnk&&p.src!=="am"?`<p class="past">Ngươi đang giấu thai: đêm nay có thể động thai (${chanceW(X.hid.mis)}); Kính sự phòng, thái y có thể biết (${chanceW(X.hid.see)}) thì mắc tội khi quân giấu thai.</p>`:"";
- return{cls:"night",who:pEmp(),t:`${nt?`<p>${nt}</p>`:""}${hidW}${ch?`<p class="past">${ch}</p>`:""}<p>${txt}</p><p class="past">Canh ba, ngài chưa ngủ. Một lời bên gối, nặng hơn trăm tờ tấu.</p>`,o:O}};
+ return{cls:"night",who:pEmp(),t:`${nt?`<p>${nt}</p>`:""}${hidW}${ch&&!nt/* OD 30/11 ~14:20Z short notices: with the messenger's line the chamber line is dropped */?`<p class="past">${ch}</p>`:""}<p>${txt}</p><p class="past">Canh ba, ngài chưa ngủ. Một lời bên gối, nặng hơn trăm tờ tấu.</p>`,o:O}};
 window.NSTART=NSTART;window.nsDirect=nsDirect;window.pregShown=pregShown;window.nightHid=nightHid;window.n2Ask=n2Ask;window.n2AskDo=n2AskDo;window.n2AskO=n2AskO;
 PEND.giu=()=>{const o1=od(BAL.odb.j8.odO1_2+S.tamco/3),o2=od(BAL.odb.j8.odO2+S.an/2);return{who:pTH(),t:`<p>Tổng quản Kính sự phòng quỳ ngoài điện: “Thái hậu có lời, phẩm vị chưa tới thì không được giữ long thai. Theo lệ, nô tài xin hỏi: giữ, hay không giữ?”</p>`,o:[
  {n:"Cúi đầu tuân lệnh",fx:{th:5},x:"lần này không thể có thai"},

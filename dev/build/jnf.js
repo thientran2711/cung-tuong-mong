@@ -232,7 +232,7 @@ function openChoice(){const x=X();if(!x)return;x.st="open";x.at=Date.now();
  if(!t||(typeof ntTaken==="function"&&ntTaken())){x.me=null;x.fr=null;x.st="done";send("open");finish();return}
  x.role=roleOf(S,t);
  /* the NPCs choose NOW, the same moment as the players (hidden from her) */
- x.npc=npcAttackers(t);x.nk=t!==S&&!t.coop;/* CHAIN-AUDIT CA-E1 (law 1): the holder always keeps (keeping costs nothing) — her (showChoice) and every NPC alike */
+ x.npc=npcAttackers(t);x.nk=t!==S&&!t.coop?Math.random()<B().keep.npcP:false;/* CHAIN-AUDIT CA-E1 (law 1): the holder keeps (keeping costs nothing) — her (showChoice) and every NPC alike: BAL.steal.keep.npcP = 1 */
  send("open")}
 /* the GỢI Ý line of each flip option (owner 22:50Z: the trade-off must be visible): only what DIFFERS between the two attacks, read from
    BAL.steal.m (what it leans on, art weight, win / loss size vs the other attack, Hoàng hậu) — short, so the card fits the kit frame */
