@@ -177,7 +177,8 @@ W("oOf67",o=>function(A,op,b){let x=o.apply(this,arguments);try{if(ssOn()&&A&&A.
   p.sst={};for(const t of TIERS){const P=(T[t]||[]).map(x=>base[x]);if(!P.length)continue;let i=pk67(P);const o=O[i];if(o.c&&o.c.bac<0&&S.bac+o.c.bac<0&&alt[i]!=null)i=alt[i];p.sst[t]=i}}
  const out=[];for(const t of TIERS){const i=p.sst[t];if(i==null||!d.o[i])continue;const c=Object.assign({},d.o[i]);const o=O[i];
   c.n=`${c.n} · ${t}`;c.tsw=t;c.set="ss67";
-  if(ssCostOnly(o)){const g=`Lợi thế +${SB().coSc}`;c.j67=String(c.j67||"").replace(/(thành: )/,`$1${g} · `);if(c.j67.indexOf(g)<0)c.j67+=` · được: ${g}`;c.x=String(c.x||"")+` · ${g}`;c.ssco=1}
+  const line0=String(c.j67||"").replace(/tốn:[^·]*/,"");
+  if(ssCostOnly(o)||(/tốn:/.test(String(c.j67||""))&&!/thành:|được:|Lợi thế|kết:|kèm:/.test(line0))){/* a way whose only gain is an unnamed effect reads cost-only on its face (law 3): it gets the named Lợi thế */const g=`Lợi thế +${SB().coSc}`;c.j67=String(c.j67||"").replace(/(thành: )/,`$1${g} · `);if(c.j67.indexOf(g)<0)c.j67+=` · được: ${g}`;c.x=String(c.x||"")+` · ${g}`;c.ssco=1}
   const g0=c.go;c.go=function(){try{A.ms.ti=t;if(c.ssco)A.sc=(A.sc||0)+SB().coSc}catch(e){}return g0.apply(this,arguments)};out.push(c)}
  if(out.length)d.o=out;
  const h=fill67(b.h||"",A);d.t=String(d.t).replace(/(<br>)/,`$1<span class="past">Việc tháng: ${h} · còn ${wkLeft()} tuần · đường đã làm: ${Object.keys(A.ms.d).map(wayT).join("; ")||"chưa"}.</span><br>`)}catch(e){console.error(e)}return d}}
