@@ -25,9 +25,17 @@ function gtName(p){const g=gtOn(p);return g?`${GTN[g]} (còn ${gtLeft(p)} tuần
 window.gtOn=gtOn;window.gtSet=gtSet;window.gtName=gtName;window.gtLeft=gtLeft;
 /* the ONE caught odds: + the guard while pregnant (ps = a poison / medicine road: the tasting, the own physician, the checked bowls) */
 if(typeof oSee==="function"){const o0=oSee;oSee=function(t,ps){const r=o0.apply(this,arguments);const g=ps?gtOn(t||S):0;return g?oddsCl(r+G().see[g]):r};window.oSee=oSee}
-/* a xạ hương planted in her chest: vừa / nặng guards search what comes in (the same oSee roll) */
-if(typeof taintHit==="function"){const h0=taintHit;taintHit=function(p,e){try{if(e&&e.t==="xa"&&p&&p.preg&&!p.fake&&gtOn(p)>=2&&roll(oSee(p,true))){e.t=null;
-  const t=`${me(p)?"Người canh giữ long thai":`Người của ${p.name}`} soát đồ, tìm thấy xạ hương giấu trong ${iname(e)}, đem đổ bỏ; ${me(p)?"thai của ngươi":"thai nàng"} vẫn yên.`;if(me(p))log(`<span class="g">${t}</span>`);return ""}}catch(x){console.error("jgthai taint",x)}return h0.apply(this,arguments)};window.taintHit=taintHit}
+/* E2-N3-THAI-3 (law 2 / law 11, RV-E2-9 FAIL 1): the ONE chest search of a pregnant consort. A xạ hương someone else put in her chest is found,
+   taken out as a tang vật (jil ilGone «evid»: the real object stays traceable, law 6c) and the finder holds BAL.gthai.ev pieces against the giver.
+   Two moments call it, never a second search: (a) a vừa / nặng guard while the taint works (taintHit, the same oSee roll); (b) the honest
+   ngự y's monthly visit (jpregroads pgCareVisit pool). */
+function gtSoatL(p){const tk=key(p);return (p.inv||[]).filter(e=>e&&e.t==="xa"&&e.by!==tk)}
+function gtSoat(p,e){const ix=(p.inv||[]).indexOf(e);if(ix<0)return"";p.inv.splice(ix,1);e.t=null;try{if(typeof ilGone==="function")ilGone(p,e,"evid")}catch(x){}
+ const g=e.by?byKey(e.by):null;let x="";if(g&&g!==p){let n="";try{n=typeof pgGain==="function"?pgGain(p,g,G().ev):(evA(p,g,G().ev)?`${G().ev} chứng cứ`:"")}catch(z){}if(n)x=`, ${nmP(p)} nắm thêm ${n} về ${g===S?"ngươi":g.name}`}
+ return `tìm thấy ${iname(e)} tẩm xạ hương trong rương ${me(p)?"của ngươi":"của "+p.name} (${g?(g===S?"do ngươi tặng":"do "+g.name+" tặng"):"không rõ ai tặng"}), đem đi làm tang vật${x}`}
+window.gtSoat=gtSoat;window.gtSoatL=gtSoatL;
+if(typeof taintHit==="function"){const h0=taintHit;taintHit=function(p,e){try{if(e&&e.t==="xa"&&p&&p.preg&&!p.fake&&gtOn(p)>=2&&gtSoatL(p).includes(e)&&roll(oSee(p,true))){
+  const t=`${me(p)?"Người canh giữ long thai":`Người của ${p.name}`} soát đồ: ${gtSoat(p,e)}; ${me(p)?"thai của ngươi":"thai nàng"} vẫn yên.`;if(me(p))log(`<span class="g">${t}</span>`);return ""}}catch(x){console.error("jgthai taint",x)}return h0.apply(this,arguments)};window.taintHit=taintHit}
 
 /* ---------- GIỮ THAI: the three acts, one builder for her and every NPC (P3C card form: n t c o w l x go fail lock) ---------- */
 /* Nhẹ «An thai»: variants by what is most useful to p now — a Thuốc an thai already in the chest (no bạc) · self-brewed (Y thuật gate) · bought */
@@ -42,14 +50,25 @@ function gtNhe(p){const X=BAL.ag.par3.anthai,mo=G().m[1];const lk=p.anthai&&gtOn
   go:function(){if(v.k==="item"){const i=antIx(p);if(i>=0)useItem(p,i)}p.anthai=1;gtSet(p,1);const s=`${who} ${v.how}: tháng này nguy cơ sảy thai giảm một nửa; canh giữ long thai bậc nhẹ, ${gtLeft(p)} tuần.`;a.rs=s;try{this.rs=s}catch(e){}if(me(p))log(s);return s}};
  return a}
 /* Vừa «Canh giữ long thai»: the counter-roads (j70 gd), the way p has — her own physician brews · a trusted maid tastes · no gift comes in */
-function gtVuaWay(p){const mt=me(p)?S.maid:p.maid;if(p.doctor)return{k:"doc",t:"Thái y tâm phúc tự tay sắc thuốc an thai, giữ lại bã thuốc."};
+/* E2-N3-THAI-3 (law 2, RV-E2-9 FAIL 1; E2 decision): PREG-ROADS «Xin ngự y chăm thai» is the Vừa variant «ngự y chăm thai» — picked first while
+   the court physician can take a KNOWN pregnancy that he does not care for yet and p has his price (pgCanCare / pgCareCost): it lasts to the birth;
+   its real downside stays (he can be bought: BAL.pgRd.care.badX). Otherwise the old ways. */
+function gtNgyOk(p){try{return typeof pgCanCare==="function"&&pgCanCare(p)&&((me(p)?S.bac:p.bac)||0)>=pgCareCost(p)}catch(e){return false}}
+function gtVuaWay(p){const mt=me(p)?S.maid:p.maid;
+ if(gtNgyOk(p))return{k:"ngy",t:`Mời ${pgDocN()} chăm thai cho đến ngày sinh.`,c:{bac:-pgCareCost(p)}};
+ if(p.doctor)return{k:"doc",t:"Thái y tâm phúc tự tay sắc thuốc an thai, giữ lại bã thuốc."};
  if(mt&&mt.loyal>=BAL.loy.trust)return{k:"maid",t:`Cung nữ ${mt.name} nếm thử từng bát canh, từng chén thuốc trước.`};
  return{k:"door",t:"Đóng cửa không nhận đồ ai tặng; mọi món ăn qua tay người của mình."}}
-function gtVua(p){const V=G().v,mo=G().m[2];const lk=gtOn(p)>=2;const w=gtVuaWay(p);const who=me(p)?"Ngươi":p.name;
- const a={n:"Canh giữ long thai · vừa",t:w.t,c:{bac:-V.bac},o:100,w:{},dom:"Sức khỏe",gt:2,lock:lk,...(lk?{t:`đang canh giữ (còn ${gtLeft(p)} tuần)`}:{}),
-  x:`kẻ bỏ xạ hương, bỏ độc khó qua mắt hơn nhiều (canh giữ vừa, ${mo} tháng); đồ lạ trong rương bị soát; tháng này an thai`,
-  go:function(){p.anthai=1;gtSet(p,2);const s=`${who} canh giữ long thai: ${w.t.charAt(0).toLowerCase()+w.t.slice(1).replace(/\.$/,"")}. Canh giữ bậc vừa, ${gtLeft(p)} tuần.`;a.rs=s;try{this.rs=s}catch(e){}if(me(p))log(s);return s}};
+function gtVua(p){const V=G().v,mo=G().m[2];const lk=gtOn(p)>=2;const w=gtVuaWay(p);const who=me(p)?"Ngươi":p.name;const ngy=w.k==="ngy";
+ const a={n:"Canh giữ long thai · vừa",t:w.t,c:w.c||{bac:-V.bac},o:100,w:{},dom:"Sức khỏe",gt:2,lock:lk,...(lk?{t:`đang canh giữ (còn ${gtLeft(p)} tuần)`}:{}),
+  x:ngy?`${pgCareG()} đến ngày sinh; kẻ bỏ xạ hương, bỏ độc khó qua mắt hơn nhiều (canh giữ vừa, ${mo} tháng); đồ lạ trong rương bị soát · kèm: ${pgCareR()}`
+   :`kẻ bỏ xạ hương, bỏ độc khó qua mắt hơn nhiều (canh giữ vừa, ${mo} tháng); đồ lạ trong rương bị soát; tháng này an thai`,
+  go:function(){const s=ngy?gtNgy(p):(p.anthai=1,gtSet(p,2),`${who} canh giữ long thai: ${w.t.charAt(0).toLowerCase()+w.t.slice(1).replace(/\.$/,"")}. Canh giữ bậc vừa, ${gtLeft(p)} tuần.`);a.rs=s;try{this.rs=s}catch(e){}if(me(p))log(s);return s}};
  return a}
+/* the ngự y variant's result (one function: the Vừa act, the j75 «Báo tin, xin ngự y chăm thai» road, the NPC monthly hire pgNpcCare); the bạc is paid by the caller */
+function gtNgy(p){p.anthai=1;gtSet(p,2);const v=typeof pgCareStart==="function"?pgCareStart(p,1):"";const who=me(p)?"Ngươi":p.name;
+ return `${who} canh giữ long thai: ${pgDocN()} nhận chăm thai đến ngày sinh, rủi ro động thai ${typeof pgXw==="function"?pgXw(BAL.pgRd.care.riskX):"giảm"}${v?`; ngay hôm ấy ông ${v}`:""}. Canh giữ bậc vừa, ${gtLeft(p)} tuần.`}
+window.gtNgy=gtNgy;
 /* Nặng «Xin che chở long thai»: the patron who likes p more (Hoàng hậu / Thái hậu), the old hhShield odds + gate; win: guard nặng + che chở months */
 function gtPat(p){const H=BAL.ag.cx.hhShield,L=[];const q=typeof queenP==="function"?queenP():null;
  const hh=me(p)?(S.hh||0):(p.hh||0),th=me(p)?(S.th||0):(p.th||0);
@@ -102,7 +121,10 @@ function gtCard(){const L=[];L.push(`<p><b>${pregTxt(S,false)}</b>.</p>`);
  try{if(typeof thyCardLines==="function")thyCardLines().forEach(x=>L.push(`<p class="past">${x}</p>`))}catch(e){}
  const g=gtOn(S);L.push(`<p class="past">${g?`Đang ${GTN[g].toLowerCase()}: còn ${gtLeft(S)} tuần.`:"Chưa canh giữ long thai: kẻ hại thai chỉ gặp sự cảnh giác thường ngày của ngươi."}${S.anthai?" Tháng này đã an thai.":""}</p>`);
  if(S.preg>=6&&typeof birthRisk==="function")L.push(`<p class="past">Hiểm sinh nở: ${chanceLvl(Math.round(birthRisk(S)))}.</p>`);
- const names=gtActs(S).map(a=>a.n).concat(["Mời thái y bắt mạch","Xin bắt mạch"]);const src=gtActs(S);
+ /* E2-N3-THAI-3 (law 2, RV-E2-9 FAIL 2): this door opens ONE level of ≤3 buttons = the Giữ thai set; bắt mạch (a different result kind) stays on
+    the Thái y door, the deck and the nausea card, unchanged — the card names where */
+ L.push(`<p class="past">Bắt mạch: «Mời thái y bắt mạch» hay «Xin bắt mạch» ở Hành sự hoặc Thái y viện.</p>`);
+ const names=gtActs(S).map(a=>a.n);const src=gtActs(S);
  const opts=names.map(n=>{const i=deckIx(n),a=i>=0?deck[i]:src.find(x=>x.n===n);if(!a)return null;const c=cTxt(a.c);
   const ow=a.o!=null&&a.o<100?` · ${word(oddsCl(a.o))}`:"";
   const why=()=>{const j=deckIx(n);if(j<0)return S.out?"đang ở lãnh cung":"buổi này đã làm";const b=deck[j];if(b.lock)return b.t||"chưa đủ điều kiện";if(!can(cardCost(b)))return "hết khắc buổi này";if(!canPay(b))return "không đủ";return ""};

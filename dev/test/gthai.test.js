@@ -22,14 +22,48 @@ const card=p=>p.evaluate(()=>{const m=document.querySelector('#modal');return m&
   let chip=null;for(let i=0;i<10&&!chip;i++){await p.evaluate(()=>{Q.length=0;try{modalOff()}catch(e){}render();try{renderHud2()}catch(e){}});await p.waitForTimeout(400);chip=await p.$('#k3tt [data-k3="preg"]')}
   if(chip){await p.evaluate(()=>{Q.length=0;try{modalOff()}catch(e){}});await p.waitForTimeout(700);await chip.click();await p.waitForTimeout(800)}
   const qd=await p.evaluate(()=>JSON.stringify({q:Q.map(x=>x.t),mh:document.getElementById('modal').hidden}));
-  let t=await card(p);ok(chip&&/Long thai/.test(t)&&/An thai · nhẹ/.test(t)&&/Canh giữ long thai · vừa/.test(t)&&/Xin che chở long thai · nặng/.test(t)&&/bắt mạch/i.test(t),`${name} top-bar chip (tap 1) → Long thai card: ${t.slice(0,520)} ${qd} chip=${!!chip}`);
+  let t=await card(p);ok(chip&&/Long thai/.test(t)&&/An thai · nhẹ/.test(t)&&/Canh giữ long thai · vừa/.test(t)&&/Xin che chở long thai · nặng/.test(t)&&!/Mời thái y bắt mạch \| tốn|Xin bắt mạch \| tốn/.test(t),`${name} top-bar chip (tap 1) → Long thai card (≤3 buttons, no bắt mạch button): ${t.slice(0,520)} ${qd} chip=${!!chip}`);
   await p.screenshot({path:`${OUT}/${name}-1-long-thai.png`});
+  {const o=await p.evaluate(()=>gtCard().opts.map(x=>x.n));ok(JSON.stringify(o)==='["An thai · nhẹ","Canh giữ long thai · vừa","Xin che chở long thai · nặng","Lui"]',`${name} E2-N3-THAI-3 Long thai door = one level of 3 + Lui (law 2): ${JSON.stringify(o)}`)}
   const vb=p.locator('#modal button',{hasText:'Canh giữ long thai · vừa'}).first();if(await vb.count())await vb.click();await p.waitForTimeout(500);
   {const c=await p.$('#modal .khconf:not([hidden]), #modal .klift .kcheck, #modal [data-khok]');if(c){await c.click();await p.waitForTimeout(1200)}}
   const g2=await p.evaluate(()=>({gt:gtOn(S),left:gtLeft(S),anthai:S.anthai,card:(document.querySelector('#modal')&&!document.querySelector('#modal').hidden)?document.querySelector('#modal').innerText.replace(/\n+/g,' | ').slice(0,300):''}));
   ok(g2.gt===2&&g2.anthai,`${name} tap 2 «Canh giữ long thai · vừa» → guard vừa ${g2.left} tuần; result: ${g2.card}`);
   await p.screenshot({path:`${OUT}/${name}-2-result.png`});
   await p.evaluate(()=>{Q.length=0;try{$("modal").hidden=true}catch(e){}render()});
+  /* (3b) E2-N3-THAI-3 (RV-E2-9 FAIL 1): «Xin ngự y chăm thai» is the Vừa variant, no standalone card; one chest search; no stacked halvings */
+  const ngy=await p.evaluate(()=>{const f=[];Q.length=0;try{$("modal").hidden=true}catch(e){}S.preg=2;S.pregWk=wk()-3;S.fake=0;S.hidden=false;S.pregUnk=0;S.gt=0;S.gtTo=0;S.anthai=0;S.pgCare=null;S.bac=500;deal();
+   if(!S.court||!S.court.ty)return['no court physician'];
+   if(deck.some(a=>a.n==="Xin ngự y chăm thai"))f.push('standalone «Xin ngự y chăm thai» still in the deck');
+   const all=deck.filter(a=>/long thai|^An thai|ngự y/.test(a.n)).map(a=>a.n);if(all.length!==3)f.push('pregnancy guard buttons in deck: '+all.join(' | '));
+   const i=deck.findIndex(a=>a.n==="Canh giữ long thai · vừa"),a=deck[i];if(!a)return f.concat(['no Vừa']);
+   if(a.c.bac!==-pgCareCost(S))f.push(`Vừa (ngự y) Tốn bạc ${a.c.bac} ≠ −${pgCareCost(S)}`);if(!/kèm: ông bị mua chuộc thì thai dễ sảy/.test(a.x)||!/chăm thai: rủi ro động thai còn một nửa/.test(a.x))f.push('Vừa (ngự y) face: '+a.x);
+   const b0=S.bac;{const r1=roll,a1=aRoll;roll=()=>true;aRoll=()=>true;/* the sure-row soft fail (BAL.odds.hi) is not what this checks */try{act(i)}finally{roll=r1;aRoll=a1}}if(!pgCareOn(S))f.push('Vừa (ngự y): no care');if(gtOn(S)!==2)f.push('Vừa (ngự y): guard '+gtOn(S));if(b0-S.bac!==pgCareCost(S))f.push(`Vừa (ngự y) bạc ${b0}→${S.bac}`);
+   const lg=String(S.logs[0]||'').replace(/<[^>]*>/g,'');if(!/canh giữ long thai: thái y .* nhận chăm thai đến ngày sinh, rủi ro động thai còn một nửa.*Canh giữ bậc vừa/.test(lg))f.push('Vừa (ngự y) log: '+lg);
+   /* once he cares, the Vừa falls back to the old ways (no double hire) */deal();const a2=deck.find(x=>x.n==="Canh giữ long thai · vừa");if(a2&&a2.c.bac!==-BAL.gthai.v.bac)f.push('Vừa after hire: '+JSON.stringify(a2.c));
+   /* no stacked halvings: an thai + honest ngự y = the stronger one (BAL.gthai.anX vs riskX); bought = anX × badX */
+   const r0=roll;let got=[];roll=x=>{got.push(x);return false};const t0=pregMonthP;
+   const one=(an,care,bad)=>{got=[];S.preg=4;S.anthai=an;S.suc=90;S.pgCare=care?{w:S.pregWk,at:wk(),bad:bad||null}:null;try{pregMonthP(S)}catch(e){}return got.find(x=>typeof x==='number')};
+   let base,both,an1,bought;try{base=one(0,0);an1=one(1,0);both=one(1,1);const v=liveRivals(true).find(x=>x.alive&&!x.out);bought=one(1,1,v&&v.id)}finally{roll=r0}
+   if(!(Math.abs(an1-base*BAL.gthai.anX)<1e-9))f.push(`an thai ×${an1/base}`);if(!(Math.abs(both-base*Math.min(BAL.gthai.anX,BAL.pgRd.care.riskX))<1e-9))f.push(`an thai + ngự y ×${both/base} (want ×min)`);
+   if(!(Math.abs(bought-base*BAL.gthai.anX*BAL.pgRd.care.badX)<1e-9))f.push(`bought ×${bought/base}`);
+   S.pgCare=null;S.preg=2;S.anthai=0;
+   /* ONE chest search: the guard (taintHit) and the ngự y visit both take it out through gtSoat */
+   const v=liveRivals(true).find(x=>x.alive&&!x.out);S.gt=2;S.gtTo=wk()+9;const e={k:Object.keys(IT)[0],t:"xa",by:v.id};S.inv.push(e);const ev0=evG(S,v);roll=()=>true;let tx;try{tx=taintHit(S,e,false)}finally{roll=r0}
+   if(S.inv.includes(e)||!S.preg)f.push('guard: planted xạ hương not taken out / pregnancy lost');if(evG(S,v)+0<ev0)f.push('guard: evidence');if(!/soát đồ: tìm thấy .* tẩm xạ hương/.test(String(S.logs[0]||'')))f.push('guard log '+S.logs[0]);
+   S.gt=0;S.gtTo=0;
+   /* «Ngáng chân» (j9 trip) reads BAL.gthai.trip[guard tier] (was a typed 25) */
+   const ar=aRoll;aRoll=()=>true;const seen=[];roll=x=>{seen.push(x);return false};try{for(const g of [0,1,2,3]){S.preg=3;S.gt=g;S.gtTo=g?wk()+9:0;seen.length=0;trip(v,S);if(!seen.includes(BAL.gthai.trip[g]))f.push(`trip guard ${g}: rolls ${seen.join(',')}`)}}finally{aRoll=ar;roll=r0}
+   S.gt=0;S.gtTo=0;
+   /* co-op (law 1): her guard crosses to the friend mirror */
+   /* (famLive / famIn / the friend build sit inside the jcoopworld closure: checked on the source below) */
+   return f});
+  {const src=fs.readFileSync(path.resolve(__dirname,'../build/jcoopworld.js'),'utf8');const L=src.split('\n');const has=(re,k)=>L.some(l=>re.test(l)&&k.test(l));
+   if(!has(/^function famLive/,/gt:S\.preg&&!S\.hidden&&S\.gt/)||!has(/^function famLive/,/gtTo:/))ngy.push('co-op famLive: no gt/gtTo');
+   if(!has(/^function famIn|^  if\(\(fm\.preg/,/f\.gt=fm\.gt\|\|0;f\.gtTo=fm\.gtTo\|\|0/))ngy.push('co-op famIn: no gt/gtTo');
+   if(!has(/v\.inv=bagOf\(s\.inv\)/,/v\.gt=s\.gt;v\.gtTo=s\.gtTo\|\|0/))ngy.push('co-op friend build: no gt/gtTo')}
+  ok(!ngy.length,`${name} E2-N3-THAI-3 fold: ngự y = Vừa variant, one chest search, no stacked halving, trip guard, co-op mirror: ${ngy.join(' / ')||'all ok'}`);
+  await p.evaluate(()=>{Q.length=0;try{$("modal").hidden=true}catch(e){}S.pgCare=null;S.gt=0;S.gtTo=0;render()});
   /* (4) the robot hại-thai trial: one rival runs ACT.musk «Bỏ xạ hương» against her N times, unguarded vs each guard tier — caught (stopped) count */
   const tri=await p.evaluate(()=>{const v=liveRivals(true).find(x=>x.alive&&!x.out)||rivals[1];const N=400,R={};const keep=JSON.stringify({preg:S.preg,suc:S.suc});
    const snapS=()=>({preg:S.preg,hidden:S.hidden,suc:S.suc});
