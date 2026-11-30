@@ -82,8 +82,8 @@ const ng0=night;night=function(p){p=p||S;if(p!==S)return ng0.apply(this,argument
  if(!was&&S.preg&&!S.fake){S.pregUnk=1;S.hidden=true;S.pregDisc=wk()+3+R(4)}return r};
 function pregFind(){if(!S||S.dead)return;if(!S.preg){S.pregUnk=0;return}if(!S.pregUnk)return;if(wk()<(S.pregDisc||0)&&S.preg<4)return;
  S.pregUnk=0;const m=S.preg;const canHide=S.hidden&&S.preg<=3;
- const h=`<p>Mấy hôm nay ${S.maid?`cung nữ ${S.maid.name}`:"cung nữ"} thấy ngươi biếng ăn, hay buồn nôn, liền mời thái y.</p><p><b class="g">Thái y bắt mạch: ngươi đã có thai, đang tháng thứ ${m}.</b></p>${canHide?`<p class="past">Ngươi có thể giấu thai đến hết tháng thứ 3, hoặc báo tin để được sủng ái.</p>`:""}`;
- log(`<span class="g">Thái y bắt mạch: ngươi đã có thai, đang tháng thứ ${m}.</span>`);Q.push(pregCard(h,canHide))}
+ const h=`<p>Mấy hôm nay ${S.maid?`cung nữ ${S.maid.name}`:"cung nữ"} thấy ngươi biếng ăn, hay buồn nôn, liền mời thái y.</p><p><b class="g">Thái y bắt mạch: ngươi đã có thai.</b> ${pregTxt(S,false)}.</p>${canHide?`<p class="past">Ngươi có thể giấu thai đến hết tháng thứ 3, hoặc báo tin để được sủng ái.</p>`:""}`;
+ log(`<span class="g">Thái y bắt mạch: ngươi đã có thai.</span> ${pregTxt(S,false)}.`);Q.push(pregCard(h,canHide))}
 /* save r6 (LAW 11, the «.opts=» family): the finding card got its keep-secret / announce options AFTER the literal (card.opts=…), so it was a code
    card made at the week flip — the step write left it out and, S.pregUnk being cleared, a reload lost the choice for good (the census parsed only
    literals). Now made by a registered generator (body, can-hide): written {rk,ra}, made again on load with the same two answers */
@@ -96,11 +96,11 @@ window.pregFind=pregFind;
 const nc0=nightCh;nightCh=function(p){p=p||S;if(p===S&&S.pregUnk&&S.preg){const k=S.preg;S.preg=0;try{return nc0.call(this,p)}finally{S.preg=k}}return nc0.apply(this,arguments)};
 const fl0=flip;flip=function(){const r=fl0.apply(this,arguments);try{pregFind()}catch(e){console.error(e)}return r};
 
-/* HUD / status: hidden until found; once found "Có thai: tháng N" */
+/* HUD / status: hidden until found; once found the j19 chip «Mang thai N/T tuần» (PREG-DUE, j8 pregTxt) */
 const rh0=renderHud2;renderHud2=function(){const r=rh0.apply(this,arguments);try{const el=$("hud2");if(!el||!S)return r;const b=el.querySelector('.hc[data-hx="preg"]');
  if(S.preg&&S.pregUnk){if(b)b.remove();const bb=el.querySelector('.hc[data-hx="birth"]');if(bb)bb.remove()}
- else if(b&&S.preg){const cc=el.querySelector('.hc[data-hx="con"]');if(cc)cc.remove();const i=b.querySelector(".ic");b.innerHTML=(i?i.outerHTML:"")+`Có thai: <b>tháng ${S.preg}</b>${S.hidden&&!S.fake?" · đang giấu":""}`}}catch(e){}return r};
-const ch0=chip;chip=function(t,cls){if(S&&S.preg&&/Mang thai tháng/.test(String(t||""))){if(S.pregUnk)return "";t=String(t).replace(/Mang thai tháng \d+/,`Có thai: tháng ${S.preg}${S.hidden&&!S.fake?" · đang giấu":""}`)}return ch0.call(this,t,cls)};
+ else if(b&&S.preg){const cc=el.querySelector('.hc[data-hx="con"]');if(cc)cc.remove()}}catch(e){}return r};
+/* PREG-DUE: her own chip (j15 meCard) is hidden until found there (S.pregUnk); no rewrite here any more */
 
 /* --- prep: every option a real effect and a real cost; numbers it shows are the numbers it uses --- */
 const UA="mỗi +1: Ân tình +1 · mỗi +2: Sủng +1 · dễ được ban thưởng hơn";
