@@ -27,7 +27,7 @@ const DEV=[["fold",755,1000],["ipad",1180,820]];let bad=0;
    const ix=p3BanIx(v),l=v.maid.loyal,n=(v.maid.inv||[]).length;const r=AGRUN["cx3:ban"](v);return{ix,txt:r,loy:[l,v.maid.loyal],bag:[n,(v.maid.inv||[]).length]}});
   const ok1n=R.npc1.ix>=0&&R.npc1.bag[1]===R.npc1.bag[0]+1&&R.npc1.loy[1]>R.npc1.loy[0];
   /* (2) her side: the «Xử trí» door on her close maid, at home */
-  await p.evaluate(()=>{try{closeModal()}catch(e){}tab="act";goTo("home");Q.length=0;render()});await p.waitForTimeout(700);
+  await p.evaluate(()=>{try{closeModal()}catch(e){}/* B-RV-3: a motion box queued by the life (kitReward «Hộp gấm · Mẫu thân tặng», j93 .kmov) can stand over the door — clear the motion layer first */try{KMQ.length=0;document.querySelectorAll(".kmov").forEach(e=>e.remove())}catch(e){}tab="act";goTo("home");Q.length=0;render()});await p.waitForTimeout(700);
   const who=await p.evaluate(()=>{const P=(S.visit&&S.visit.people)||[];return P.findIndex(x=>x.kind==="maid")});R.maidAt=who;
   let ok2=false;
   if(who>=0){await p.evaluate(i=>{try{PEND.door?pushDil(mkP("door",{k:"xtri",i}),"Xử trí"):0;render()}catch(e){console.error(e)}},who);await p.waitForTimeout(700);
