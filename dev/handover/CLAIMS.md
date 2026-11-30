@@ -965,3 +965,4 @@ BUOI-PERF step (2) forced-layout/style writers (successor of BUOI-PERF-2) | revi
 E2-N15-PHUC-3 (fix RV-E2-8 FAIL 1..11) | review/e-n15-phuc | session_01DgYSWovs3xNi5LL9RiNiBh (opus, Foreman E2) | RUNNING | 30/11 08:10Z
 RV-E2-11 (reviewer review/d-evid-door a5c107c0, Foreman D) | reports/d-evid-door-rv-e2.md | session_01DgYSWpADUUTFCKxc7hFMAn (opus, Foreman E2) | RUNNING | 30/11 08:30Z
 E2-CONC-PERF (fix RV-E2-7 perf FAIL conc-up3) | review/conc-up3-r2 | session_01DgYSWmMGQt8qhhQ7TbWNnb (opus, Foreman E2) | RUNNING | 30/11 08:32Z
+RV-E2-12 (reviewer review/d-notice-fix e81af577, Foreman D) | reports/d-notice-fix-rv-e2.md | session_01DgYSWkbUA4f4BLUJJdSesa (opus, Foreman E2) | RUNNING | 30/11 08:34Z
