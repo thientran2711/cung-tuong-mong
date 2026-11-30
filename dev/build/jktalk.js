@@ -23,7 +23,17 @@
 const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200};
 function ktalkIp(){try{return kitView().pages===2?1:0}catch(e){return document.documentElement.classList.contains("kv2")?1:0}}
 function ktalkStill(){try{return typeof kitHandStill==="function"?kitHandStill():(typeof kscnCalm==="function"&&kscnCalm())}catch(e){return false}}
-function ktalkWho(ln){let n="";try{n=typeof ln.who==="function"?ln.who():ln.who}catch(e){}return String(n||"").trim()}
+/* the speaker label = THE ONE kit rank + name entry (KIT 48.6 kitRankName → kitNameRank, OD L2429; keeper B-KIT-ROWS-5 15:55Z (5)): who = a person object
+   (rank + name from kszRankName, so the §61 name veil «???» holds) | {rank,name,col,me} parts | a plain name (no rank known) | a function giving one of these */
+function ktalkWhoParts(ln){let v=null;try{v=typeof ln.who==="function"?ln.who():ln.who}catch(e){}if(v==null||v==="")return null;
+ if(typeof v==="object"){const parts=typeof v.rank==="string"&&!v.src&&!v.kind&&v.id==null&&!(typeof S!=="undefined"&&v===S);if(!parts){let p=v;try{if(typeof kitWhoPerson==="function")p=kitWhoPerson(v)}catch(e){}
+   if(p&&typeof kszRankName==="function"&&(p.name||p.nm||(typeof S!=="undefined"&&p===S))){const rn=kszRankName(p);let col="";try{col=kitPersonCol(p)}catch(e){}return {rank:rn[0]||"",name:rn[1]||"",col,me:typeof S!=="undefined"&&p===S}}
+   const n=String(v.nm||v.name||"").trim();return n?{rank:"",name:n}:null}
+  return v.name||v.rank?{rank:v.rank||"",name:v.name||"",col:v.col,me:v.me}:null}
+ const n=String(v).trim();return n?{rank:"",name:n}:null}
+function ktalkWho(ln){const q=ktalkWhoParts(ln);return q?[q.rank,q.name].filter(Boolean).join(" "):""}
+function ktalkWhoH(ln,line){const q=ktalkWhoParts(ln);if(!q)return"";try{if(typeof kitRankName==="function")return kitRankName(null,{form:line?"line":"",parts:q,small:!line})}catch(e){}return ""}
+function ktalkWhoSet(w,ln,line){const h=ln.side==="n"?"":ktalkWhoH(ln,line);w.innerHTML=h;w.hidden=!h;return !!h}
 const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&String(l.text||"").trim()).map(l=>Object.assign({},l,{side:l.side==="r"?"r":l.side==="n"?"n":"l"}));
   const el=document.createElement("div");el.className="ktalk";el.setAttribute("aria-live","polite");const ip=ktalkIp();
   const T={host,el,lines,i:-1,cur:null,ended:false,dead:false};
@@ -33,7 +43,7 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
   more.addEventListener("click",e=>{e.stopPropagation();T.full()});
   const boxOf=ln=>ln.side==="r"?B.r:B.l;
   const show=(ln,now)=>{const b=boxOf(ln);b.hidden=false;b.classList.toggle("ktnar",ln.side==="n");const w=b.querySelector(":scope>.ktalk-who"),tx=b.querySelector(":scope>.ktalk-tx");
-   w.textContent=ln.side==="n"?"":ktalkWho(ln);w.hidden=!w.textContent;b.__ln=ln;
+   ktalkWhoSet(w,ln);b.__ln=ln;
    /* lit = the speaker's box; the other dimmed (narration: both lit) */
    B.l.classList.toggle("ktoff",ln.side==="r");B.r.classList.toggle("ktoff",ln.side!=="r"&&ln.side!=="n");
    if(!now&&!ktalkStill())b.animate([{opacity:.35},{opacity:1}],{duration:KIT_TALK.fade,easing:"ease-out"});
@@ -48,10 +58,10 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
   T.place=b=>{if(!b)return;T.box=b;const w=Math.round(b.w*KIT_TALK.bw[ip]),half=Math.max(56,Math.floor((b.h-KIT_TALK.gap)/2));
    Object.assign(B.l.style,{left:Math.round(b.x)+"px",top:Math.round(b.y)+"px",width:w+"px",maxHeight:half+"px"});
    Object.assign(B.r.style,{left:Math.round(b.x+b.w-w)+"px",bottom:Math.round((host.clientHeight||0)-(b.y+b.h))+"px",width:w+"px",maxHeight:half+"px"});
-   [B.l,B.r].forEach(x=>{const wv=x.querySelector(":scope>.ktalk-who");if(x.__ln&&x.__ln.side!=="n"&&!wv.textContent){const n=ktalkWho(x.__ln);wv.textContent=n;wv.hidden=!n}})};
+   [B.l,B.r].forEach(x=>{const wv=x.querySelector(":scope>.ktalk-who");if(x.__ln&&x.__ln.side!=="n"&&!wv.textContent.trim())ktalkWhoSet(wv,x.__ln)})};
   /* the whole scene log (owner: «xem thêm … thấy toàn bộ những cái câu»): a kit dialog box over the scene, kit ✕ */
   T.full=()=>{if(T.dead||T.fullOn||typeof kitDlgBox!=="function")return;const lg=document.createElement("div");lg.className="ktalk-log";
-   lines.slice(0,T.i+1).forEach(ln=>{const b=document.createElement("div");b.className="ktalk-b ktk-"+ln.side;const n=ln.side==="n"?"":ktalkWho(ln);if(n){const w=document.createElement("div");w.className="ktalk-who";w.textContent=n;b.appendChild(w)}const tx=document.createElement("div");tx.className="ktalk-tx";tx.textContent=ln.text;b.appendChild(tx);lg.appendChild(b)});
+   lines.slice(0,T.i+1).forEach(ln=>{const b=document.createElement("div");b.className="ktalk-b ktk-"+ln.side;{const w=document.createElement("div");w.className="ktalk-who";if(ktalkWhoSet(w,ln,true))b.appendChild(w)}const tx=document.createElement("div");tx.className="ktalk-tx";tx.textContent=ln.text;b.appendChild(tx);lg.appendChild(b)});
    const W=host.clientWidth||600,H=host.clientHeight||600,bw=Math.min(W-16,ip?620:W-16),pos={x:Math.round((W-bw)/2),y:Math.round(H*.06),w:bw};/* height = its lines, at most the room (the log scrolls inside) */
    const box=kitDlgBox(host,"Những lời đã nói",[lg],pos,null,{kind:"notice",noSeal:true});box.classList.add("ktalk-full");T.fullOn=box;box.style.maxHeight=Math.round(H*.88)+"px";box.style.display="flex";box.style.flexDirection="column";lg.style.minHeight="0";lg.style.flex="1 1 auto";{const col=lg.parentElement;if(col){col.style.minHeight="0";col.style.overflowY="auto"}}box.style.left=Math.round(Math.max(8,(W-box.offsetWidth)/2))+"px";/* centred on its REAL width (the kit box may cap it) */
    const close=()=>{try{box.remove()}catch(e){}if(host.boxes)host.boxes=host.boxes.filter(x=>x!==box);T.fullOn=null};
@@ -74,9 +84,9 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
 .ktalk-sb.ktk-r{border-bottom-right-radius:4px;background:#fdf1f1f4;border-color:#b0607088}
 .ktalk-sb.ktoff{opacity:${KIT_TALK.dim};filter:saturate(.6) brightness(.94)}
 .ktalk-sb.ktnar .ktalk-tx{font-style:italic}
-.ktalk-who{display:block!important;font-size:.8rem;font-weight:700;color:#8a5a14;margin-bottom:1px;letter-spacing:.01em}
+.ktalk-who{display:block!important;margin-bottom:2px}
 .ktalk-who[hidden]{display:none!important}
-.ktalk-sb.ktk-r .ktalk-who{color:#9a3c50}
+.ktalk-who>.knr{align-items:flex-start;text-align:left}
 .ktalk-tx{display:block!important;overflow-wrap:anywhere}
 .ktalk-sb.ktmore{padding-right:24px}
 .ktalk-sb.ktmore::after{content:"▸";position:absolute;right:8px;bottom:2px;font-size:.85rem;color:#9a6a1c;animation:kstg-blink 1.1s ease-in-out infinite alternate}
