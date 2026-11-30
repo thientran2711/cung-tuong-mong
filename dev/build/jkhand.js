@@ -38,7 +38,7 @@ function kitHandLay(g,quiet){try{if(kitHandIsLong(g))return;const bs=kitHandCard
  const cm=g.dataset.khc==="1";const sig=W+"|"+n+"|"+kitHandH()+"|"+cm;
  const mnW=cm?K.cmpW[ip][0]:K.minW[ip],mxW=cm?K.cmpW[ip][1]:K.maxW[ip],gap=K.gap[ip],side=Math.round(10+mxW*1.75*.07)/* frame padding + what a turned outer card swings out (the face is ~1.75 × its width with the Tốn line, §101.10) */,fit=Math.max(1,Math.floor((W-2*side+gap)/(mnW+gap)));let rows=Math.ceil(n/fit);const per=Math.ceil(n/rows);
  let cw=Math.min(mxW,(W-2*side-(per-1)*gap)/per);const fs=cw<100?K.nameFs[0]-.5:K.nameFs[ip];
- const face=h=>{const tl=kitHandTonL(bs,h,fs);return Math.round(h-10+fs*1.15*3+12+(tl?tl*fs*.84*1.2+4:0))};/* picture square (card width − padding) + up to 3 name lines + the Tốn line(s) (§101.10, info on the FRONT) + gaps */
+ const face=h=>Math.round(h-10+fs*1.15*3+12);/* KIT §101.10 FLIP (OD 30/11 ~13:05Z/~13:40Z): the FRONT = picture square (card width − padding, the odds squares bar on its top edge) + up to 3 short-name lines + gaps — no rows; every row is on the BACK */
  if(!g.__khTonLift)g.classList.remove("khton");else g.classList.add("khton");const cw0=cw;let ch=face(cw);let lift=Math.round(ch*K.liftK);
  /* the hand may take at most ~46 % of the screen height (the story text and the speaker keep the rest; law 10) */
  const cap=g.__khCap?g.__khCap():Math.round(kitHandH()*(n>(ip?5:6)||(ip&&!g.__khTonLift&&kitHandTonL(bs,K.maxW[ip],K.nameFs[ip])>1)?.46:(ip?.36:.40)))/* K-FACE-HAND: an iPad hand whose faces carry more than the Tốn line takes the .46 cap (the event stage has no figures, OD 26/11 ~22:07Z: the room is free) */;/* kitHand.mount: the host may set its own cap (o.maxH) */const need=()=>lift+6+rows*ch+(rows-1)*gap+8;
@@ -82,26 +82,32 @@ function kitHandIsLong(g){return !!(g&&g.__khLong&&g.__khLong===kitHandSig(g))}
 function kitHandLongOff(g){try{g.__khLong=kitHandSig(g);g.__khSig="";g.classList.remove("khand","khn1","khn2","khpre");delete g.dataset.khand;delete g.dataset.khrows;delete g.dataset.khc;["--khw","--khh","--khfs","--khlift","--khH"].forEach(p=>g.style.removeProperty(p));
  [...g.children].forEach(b=>{if(b.tagName!=="BUTTON")return;b.classList.remove("klift","khfly","khout");delete b.dataset.khi;["--kx","--ky","--kr"].forEach(p=>b.style.removeProperty(p))});kitHandConfOff(g);
  const dl=g.closest(".dlg,.khost");if(dl){dl.querySelectorAll(":scope>.khplate,:scope>.khconf,:scope>.khveil").forEach(e=>e.remove());dl.classList.remove("khdlg");if(dl.classList.contains("kstage")&&typeof kstgOff==="function")kstgOff(dl);if(typeof kszLiveRepick3==="function")kszLiveRepick3(dl)}}catch(e){console.error("kitHandLongOff",e)}}
-/* KIT §101.10 «THẺ PHÓNG TO» — Game-of-Dice hand, NO FLIP (owner 26/11 ~23:58Z, verbatim: "Ok bỏ lật, làm theo Game of Dice"; CANON OVERWRITE of the 22:07Z
-   «tap 1 enlarge, tap 2 flip» ruling; spec dev/handover/reports/god-research.md). Every card shows its info on the FRONT; there is no back side anywhere.
-   - The hand card face = picture + short name + its Tốn line (exact, from the kit card rows = BAL, law 4).
-   - Tap a card: it ENLARGES in the centre of the frame / pane (`.khplate.khbig`, transform + opacity only, from its hand slot) — plaque (the WHOLE name) ·
-     picture · Tốn row with the odds word at its right end · Được · Mất (a locked card: its kit «why») — every number from the SAME kit card the «!» overlay
-     shows (a disabled copy, nothing typed). The hand stays small behind it under a soft veil (`.khveil`, never takes taps).
-   - ONE small green ✓ (kit `.kbtn.khok.kpk-gob`, BAL.kpkgo) INSIDE the enlarged card, top-right = choose: the card flies up, then the frame's own choose path runs.
-     A locked card has no «Chọn». Tap another card = switch; tap anywhere else = it shrinks back into its slot. Tapping the enlarged card does nothing.
+/* KIT §101.10 «LẬT LÁ BÀI» — the hand card TURNS OVER (owner 30/11 ~13:05Z + ~13:10Z + ~13:40Z, MAIN 216; CANON OVERWRITE of the 26/11 ~23:58Z «bỏ lật» Game-of-Dice
+   no-flip card and of the 27/11 ~04:00Z top-right ✓; verbatim: dev/OWNER_DECISIONS.md L2943–2944 + L2766). Front and back are ALWAYS the card shape, big or small.
+   - FRONT (hand card) = picture + short name + at its TOP only the odds squares bar (kit kitOdds bar lit to the level, NO word); no rows.
+   - Tap a card: it LEAVES its slot, GROWS (one scale, the hand card's own proportions) and MOVES to the centre WHILE turning over (rotateY, one smooth motion, transform only)
+     → the BACK (`.khplate` › `.khfl` › `.khbc`) = NO picture, only the card's info: the WHOLE name (tier «· nhẹ / vừa / nặng» when the option has one) · the FULL odds
+     (the same kit .kodm: bar + word, law 7) · Tốn · Được · Mất (Thành / Bại / Kèm; a locked card: its kit «why») — every number from the ONE read-only card copy
+     (jopic kitOptCopy, the same rows the «!» overlay shows, law 4).
+   - ONE small green ✓ (kit `.kbtn.khok.kpk-gob`, BAL.kpkgo) CENTRED ON the big card's BOTTOM EDGE (straddling the border, OD 30/11 ~13:15Z) = choose: the card flies up,
+     then the frame's own choose path runs. A 2nd real tap on the big card = choose too (KK86). A locked card has no ✓. Tap another card = switch; tap anywhere else = it
+     turns back and shrinks into its slot. The thẻ gỗ (kitPick) ✓ sits the same way (§98.1).
    - ONE part for every hand (frame hand, stage Bàn bài via jkstage kstgPlate → kitHandBigPlace, kitHand.mount panes). «Cảnh động» off / reduced motion = no motion.
    The element keeps the class .khplate (the stage and the tests key on it). Geometry knobs: KIT_HAND.big. */
-KIT_HAND.big={w:[360,340]/* enlarged card width [Fold, iPad] (god-research 360x504 / 340x476) */,asp:1.4/* 5:7 */,minH:220,under:.8,tall:380/* room (px) above the hand under which the card takes the wide tier */,wMax:[700,760]/* R13: the card may grow this wide [Fold, iPad] when its text needs the room (law 10) */,ww:[420,520]/* the wide tier: card width [Fold, iPad] (picture left, info right) */,minHw:170,gapHand:8,shrinkMin:.4/* a hand that fills its pane shrinks to this share at most while a card is enlarged */,tick:[3,2]/* the green ✓ sits 3 px in from the right, 2 px down from the top of the card (the same as the thẻ gỗ ✓, kitPick) — its size = BAL.kpkgo */,ms:200,backMs:150,fs:[22,21,20,19,18,17,16,15,14,13]/* info type scale px: the largest that fits wins */};
+KIT_HAND.big={w:[360,340]/* enlarged card width [Fold, iPad] (god-research 360x504 / 340x476) */,asp:1.4/* 5:7 */,minH:220,under:.8,tall:380/* room (px) above the hand under which the card takes the wide tier */,wMax:[700,760]/* R13: the card may grow this wide [Fold, iPad] when its text needs the room (law 10) */,ww:[420,520]/* the wide tier: card width [Fold, iPad] (picture left, info right) */,minHw:170,gapHand:8,shrinkMin:.4/* a hand that fills its pane shrinks to this share at most while a card is enlarged */,tick:[0,0]/* FLIP (OD 30/11 ~13:15Z): the green ✓ is centred on the card's bottom edge (straddles the border), the same as the thẻ gỗ ✓ (kitPick) — its size = BAL.kpkgo */,ms:440/* grow + move + turn, one motion */,backMs:320,fs:[22,21,20,19,18,17,16,15,14,13]/* info type scale px: the largest that fits wins */};
 function kitHandBigBuild(b,z){const c=kitOptCopy(b,1);/* KIT §6.2o K-HAND-MAT (KK63) + §101.10: the enlarged card's info is the ONE read-only card copy (jopic kitOptCopy: every Được AND Mất row, a locked card keeps .khlock, ids / picture / «!» dropped; face=1 keeps the face Tốn / Được rows) — never its own cloneNode *//* the Gợi ý row repeats Được / Mất in prose: shown only when the card has neither row */if(c.querySelector(".kr-duoc,.kr-thanh,[class*=kr-mat],.kr-bai"))c.querySelectorAll(".kr-hint").forEach(e=>e.remove());
  /* a hint clause the kit pass appended twice («…; hên xui; hên xui», a re-run of kitOptFinal on the hand card) reads once */c.querySelectorAll(".kb .ef").forEach(e=>{if(e.children.length)return;const p=e.textContent.split("; "),q=p.filter((x,i)=>i===0||x!==p[i-1]);if(q.length<p.length)e.textContent=q.join("; ")});c.querySelectorAll(".kofold").forEach(e=>e.classList.remove("kofold"));if(typeof kNwMkDom==="function")kNwMkDom(c);/* R13: «Sủng +» / «thiện cảm --» never split from its mark */
  c.querySelectorAll(".kr-thanh").forEach(r=>{if(!r.querySelector(".krv > *")&&!(r.querySelector(".krv")||{}).textContent)r.remove()});
  c.classList.remove("khout");c.removeAttribute("aria-pressed");
- /* KK56 §93.8 (owner 27/11 ~06:10Z): the odds never sit in a row of the enlarged card — only as the kit badge on its picture (copied from the small card's badge below) */
+ /* FLIP (OD 30/11 ~13:40Z): the BACK shows the FULL odds — the kit odds part (kitOdds: squares bar + the ladder word, law 7), the SAME .kodm as the small card's badge — as its own row under the name, never on a picture */
  c.querySelectorAll(".kodds,.kodb").forEach(e=>e.remove());const kan=c.querySelector(".kan");const name=kan?kan.textContent.trim():"";if(kan)kan.remove();
  const card=document.createElement("div");card.className="khbc";const pn=document.createElement("div");pn.className="khbn";pn.textContent=name;card.appendChild(pn);
- const im=b.querySelector(".kaart img.kpor")||b.querySelector(".kaart figure img")||b.querySelector(".kaart img");const pic=document.createElement("div");pic.className="khbp";if(im){const i=document.createElement("img");i.src=im.currentSrc||im.src;i.alt="";pic.appendChild(i)}const bd=b.querySelector(":scope > .kaart > .kodb");if(bd)pic.appendChild(bd.cloneNode(true));/* the same kit odds badge as the small card, on the big picture */card.appendChild(pic);
- const inf=document.createElement("div");inf.className="khbi";inf.appendChild(c);card.appendChild(inf);z.innerHTML="";z.appendChild(card);z.__khFor=b}
+ const bd=b.querySelector(":scope > .kaart > .kodb .kodm");if(bd){const od=document.createElement("div");od.className="khbo";od.appendChild(bd.cloneNode(true));card.appendChild(od)}
+ const inf=document.createElement("div");inf.className="khbi";inf.appendChild(c);card.appendChild(inf);
+ /* the FRONT face of the big card (seen only while it turns): picture + odds squares bar + short name, the same as the small card */
+ const fr=document.createElement("div");fr.className="khff";const im=b.querySelector(".kaart img.kpor")||b.querySelector(".kaart figure img")||b.querySelector(".kaart img");const fp=document.createElement("div");fp.className="khfp";if(im){const q=document.createElement("img");q.src=im.currentSrc||im.src;q.alt="";fp.appendChild(q)}const bb=b.querySelector(":scope > .kaart > .kodb");if(bb)fp.appendChild(bb.cloneNode(true));fr.appendChild(fp);
+ const fn=document.createElement("div");fn.className="khfn";const k0=b.querySelector(".kan");if(k0){const kc=k0.cloneNode(true);kc.querySelectorAll(".khnx").forEach(e=>e.remove());fn.textContent=kc.textContent.replace(/\s+/g," ").trim()}fr.appendChild(fn);
+ const fl=document.createElement("div");fl.className="khfl";fl.appendChild(fr);fl.appendChild(card);z.innerHTML="";z.appendChild(fl);z.__khFor=b;z.__khAsp=(()=>{const w=b.offsetWidth,h=b.offsetHeight;return w>0&&h>0?h/w:KIT_HAND.big.asp})()}
 /* fill: the largest step of the kit scale whose info fits the card */
 function kitHandBigFit(z){const bc=z.querySelector(".khbc"),fi=z.querySelector(".khbi");if(!fi||!bc)return;const K=KIT_HAND.big,F=K.fs,A=z.__khArea,cur=z.__khRect;
  /* R13 (MAIN 175 LOOK R12 FAIL, law 10 «the card grows / the picture shrinks, text never clipped»): the card is whole when NOTHING of its body sticks out of the box — the picture floor included; the info is never a scroll box.
@@ -110,30 +116,32 @@ function kitHandBigFit(z){const bc=z.querySelector(".khbc"),fi=z.querySelector("
  const set=(w,h)=>{if(!cur||!A)return;z.style.width=w+"px";z.style.height=h+"px";const x=Math.round(Math.max(A.L,Math.min((A.L+A.R)/2-w/2,A.R-w))),y=Math.round(Math.max(A.top,Math.min(A.top+(A.bot-A.top-h)/2,A.bot-h)));z.style.left=(x-A.D.left)+"px";z.style.top=(y-A.D.top)+"px";cur.w=w;cur.h=h;cur.l=x-A.D.left;cur.t=y-A.D.top};
  const over=()=>Math.max(bc.scrollHeight-bc.clientHeight,fi.scrollHeight-Math.max(fi.clientHeight,1),bc.scrollWidth-bc.clientWidth);
  const maxH=A?Math.max(H0,Math.round(A.bot-A.top)):H0,maxW=A?Math.max(W0,Math.min(Math.round(A.R-A.L),K.wMax[kitHandWide()?1:0])):W0;let ok=false;
+ /* FLIP (OD 30/11 ~13:05Z «kích thước của nó vẫn là kích thước của cái lá bài, chẳng qua là nó scale to ra thôi»): the card grows in BOTH sides at its own proportions (z.__khAsp = the hand card's h / w), never wider only */
+ const asp=z.__khAsp||K.asp,cap=Math.min(maxW,Math.floor(maxH/asp));
  for(let i=0;i<F.length&&!ok;i++){z.style.setProperty("--khbfs",F[i]+"px");
-  for(let w=W0;;w=Math.min(maxW,w+40)){set(w,H0);let o=over();if(o<=1){ok=true;break}if(maxH>H0){set(w,Math.min(maxH,H0+o+2));if(over()<=1){ok=true;break}}if(w>=maxW)break}}
- if(!ok){z.style.setProperty("--khbfs",F[F.length-1]+"px");set(maxW,maxH)}}
+  for(let w=Math.min(W0,cap);;w=Math.min(cap,w+24)){set(w,Math.round(w*asp));if(over()<=1){ok=true;break}if(w>=cap)break}}
+ if(!ok){z.style.setProperty("--khbfs",F[F.length-1]+"px");set(cap,Math.round(cap*asp))}}
 function kitHandBigGrow(z){kitHandBigFit(z)}
 /* a late change inside the info (a portrait that loads, a font that arrives) re-fits the card */
 function kitHandBigWatch(z){try{if(typeof ResizeObserver==="undefined")return;if(z.__khRO)z.__khRO.disconnect();let busy=0;const fi=z.querySelector(".khbi");if(!fi)return;/* the card element is reused: the info inside it is new for every card, so every call watches the new one */const go=()=>{if(busy||z.hidden)return;busy=1;requestAnimationFrame(()=>{try{kitHandBigGrow(z);if(z.__khFor&&typeof kitHandConf==="function")kitHandConf(z.__khFor)}finally{busy=0}})};z.__khRO=new ResizeObserver(go);z.__khRO.observe(fi);fi.querySelectorAll(".kabody,.kb,.kopinfo").forEach(e=>z.__khRO.observe(e));/* the info box itself may not change size (a grid cell): watch its content boxes */fi.querySelectorAll("img").forEach(m=>{if(!m.complete)m.addEventListener("load",go,{once:true})});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go)}catch(e){}}
 /* place the enlarged card in the CENTRE of [L,R] × [top0, bottom] with its «Chọn» block under it; the room caps the height (5:7 kept) */
 function kitHandBigPlace(b,z,dl,top0,L,R){try{const K=KIT_HAND.big,ip=kitHandWide(),D=dl.getBoundingClientRect();
  L=L==null?D.left+8:L;R=R==null?D.right-8:R;let top=top0==null?D.top+4:top0;let bot=dl.__khBot?dl.__khBot():Math.min(innerHeight-4,D.bottom-4);
- const foot=0;/* the green ✓ stands INSIDE the card (top-right corner), no block under it */
+ const foot=Math.ceil(BAL.kpkgo.h/2)+2;/* OD 30/11 ~13:15Z: the green ✓ is CENTRED ON the card's BOTTOM EDGE — its lower half stands under the card */
  /* OD 27/11 ~04:36Z: the enlarged card NEVER covers the hand — it opens ABOVE the row (between the story and the row); the row stays in place, all cards visible, the picked one lifted in its slot.
     Not enough room above → the smaller WIDE tier (picture left, info right), never over the row. */
  let below=false;try{const g=b.parentElement;g.style.transform="";g.style.transformOrigin="";const gr=g.getBoundingClientRect(),lf=parseFloat(getComputedStyle(g).getPropertyValue("--khlift"))||0;/* the card stays inside the VISIBLE part of the pane that scrolls (a hand in a scrolling panel: never clipped at its edge) */
   {let e=g.parentElement;while(e&&e!==document.body){const o=getComputedStyle(e).overflowY;if(/auto|scroll|hidden/.test(o)&&e.scrollHeight>=e.clientHeight&&e!==dl){const r=e.getBoundingClientRect();top=Math.max(top,Math.round(r.top+4));bot=Math.min(bot,Math.round(r.bottom-4));/* a sticky strip at the pane's top (the tab chips) is not free room */[...e.children].forEach(c=>{const cs=getComputedStyle(c);if(/sticky|fixed/.test(cs.position)){const q=c.getBoundingClientRect();if(q.height>0&&q.top<=r.top+80)top=Math.max(top,Math.round(q.bottom+4))}});break}e=e.parentElement}}
   const bot0=bot,top0b=top;
-  const pm0=dl.querySelector(".kpmain");if(pm0&&pm0.getClientRects().length){const pb=pm0.getBoundingClientRect().bottom+8;if(pb>top)top=pb}
+  /* FLIP (OD 30/11 ~13:05Z «nó to ra ngay giữa màn hình để mình đọc»): the big card may stand over the story box while it is up (the story comes back when it turns back); it still never covers the hand row */
   const above=Math.round(gr.top-lf-K.gapHand-top),under=Math.round(bot0-(gr.bottom+K.gapHand));
   /* a hand that stands at the very top of its pane (outside #modal: no story above it) has no room above: the card goes UNDER the row instead, still never over it */
   if(above<K.tall&&under>above){below=true;top=Math.round(gr.bottom+K.gapHand)}else bot=Math.min(bot,Math.round(gr.top-lf-K.gapHand));
   /* a hand that fills its whole pane (iPad side panel, 4 × 3 cards): neither side has room → the WHOLE hand shrinks toward its top (every card still visible, in its slot) to free the room for the card under it, never under the card */
   g.style.transform="";g.style.transformOrigin="";if(Math.max(above,under)<K.minHw+20&&g.offsetHeight>0){const H0=g.offsetHeight,need=K.minHw+60,k=Math.max(K.shrinkMin,Math.min(1,(bot0-gr.top-K.gapHand-need)/H0));/* K-HAND-CLIP (KK71, law 10 «text never clipped»): shrink only when the room it frees UNDER the hand beats the room above it — a short dialog (Fold) left 127 px under the shrunk hand while 186 px stood free above, and the wide card clipped its last line */if(k<1&&Math.round(bot0-(gr.top+H0*k+K.gapHand))>above){g.style.transformOrigin="50% 0";g.style.transform=`scale(${k.toFixed(3)})`;below=true;bot=bot0;top=Math.round(gr.top+H0*k+K.gapHand)}}}catch(e){}
- const room=Math.max(80,Math.round(bot-top-4));let w=Math.round(Math.min(K.w[ip],R-L)),h=Math.round(w*K.asp);const wide=room<K.tall;
- if(wide){w=Math.round(Math.min(K.ww[ip],R-L));h=Math.min(room,Math.max(K.minHw,Math.round(w*.62)))}else if(h>room){h=room;w=Math.round(h/K.asp)}
- z.classList.toggle("khwide",wide);window.__khdbg={top,bot,room,wide,below,w,h};
+ bot-=foot;const asp=z.__khAsp||K.asp;const room=Math.max(80,Math.round(bot-top-4));let w=Math.round(Math.min(K.w[ip],R-L)),h=Math.round(w*asp);const wide=false;/* FLIP: front and back are ALWAYS the card shape (portrait, the hand card's proportions) — never a wide / horizontal info frame (OD 30/11 ~13:05Z) */
+ if(h>room){h=room;w=Math.round(h/asp)}
+ z.classList.remove("khwide");window.__khdbg={top,bot,room,wide,below,w,h};
  const x=Math.round((L+R)/2-w/2),y=Math.round(Math.max(top,top+(bot-top-(h+foot))/2));
  z.style.width=w+"px";z.style.height=h+"px";z.style.left=(x-D.left)+"px";z.style.top=(y-D.top)+"px";z.style.bottom="auto";z.__khRect={l:x-D.left,t:y-D.top,w,h};z.__khArea={top,bot,L,R,D:{left:D.left,top:D.top}};z.classList.toggle("khgo",!b.disabled);z.style.setProperty("--kpgw",BAL.kpkgo.w+"px");kitHandBigGrow(z);kitHandBigWatch(z);
  /* K-FACE-HAND: the full faces make the row taller, so less room stays above it; an enlarged card that still clips its info at the kit's smallest type gets
@@ -143,22 +151,24 @@ function kitHandBigPlace(b,z,dl,top0,L,R){try{const K=KIT_HAND.big,ip=kitHandWid
  const v=dl.querySelector(":scope>.khveil");if(v){const P=dl.__khPane?dl.__khPane():null,Q=P?P.getBoundingClientRect():D;v.style.left=(Q.left-D.left)+"px";v.style.top=(Q.top-D.top)+"px";v.style.width=Q.width+"px";v.style.height=Q.height+"px"}
  kitHandConf(b)}catch(e){console.error("kitHandBigPlace",e)}}
 /* grow / shrink: the copy starts exactly over the hand card (translate + scale) and ends at its centre place; back = the reverse */
-function kitHandBigGo(b,z,back,done){try{if(kitHandStill()||!z.animate){if(done)done();return}const K=KIT_HAND.big,R=z.getBoundingClientRect(),B=b.getBoundingClientRect();if(!R.width||!R.height){if(done)done();return}
- const from=`translate(${Math.round(B.left-R.left)}px,${Math.round(B.top-R.top)}px) scale(${(B.width/R.width).toFixed(3)},${(B.height/R.height).toFixed(3)})`;
- z.style.transformOrigin="0 0";const a=z.animate(back?[{transform:"none",opacity:1},{transform:from,opacity:.6}]:[{transform:from,opacity:.6},{transform:"none",opacity:1}],{duration:back?K.backMs:K.ms,easing:"cubic-bezier(.2,.8,.3,1)",fill:back?"forwards":"none"});
+function kitHandBigGo(b,z,back,done){try{const fl=z.querySelector(":scope>.khfl");if(kitHandStill()||!z.animate){if(done)done();return}const K=KIT_HAND.big,R=z.getBoundingClientRect(),B=b.getBoundingClientRect();if(!R.width||!R.height){if(done)done();return}
+ /* FLIP (OD 30/11 ~13:05Z): ONE smooth motion — the card leaves its hand slot, GROWS (one scale, its own proportions) and MOVES to the centre WHILE it turns over (rotateY 0 → 180°, front → back); back = the reverse into its slot. transform only (smoothness gate OD 24/11 (f)) */
+ const k=(B.width/R.width).toFixed(3),from=`translate(${Math.round(B.left+B.width/2-(R.left+R.width/2))}px,${Math.round(B.top+B.height/2-(R.top+R.height/2))}px) scale(${k})`;
+ z.style.transformOrigin="50% 50%";const ms=back?K.backMs:K.ms,ez="cubic-bezier(.3,.7,.3,1)";const a=z.animate(back?[{transform:"none"},{transform:from}]:[{transform:from},{transform:"none"}],{duration:ms,easing:ez,fill:back?"forwards":"none"});
+ if(fl)fl.animate(back?[{transform:"rotateY(180deg)"},{transform:"rotateY(0deg)"}]:[{transform:"rotateY(0deg)"},{transform:"rotateY(180deg)"}],{duration:ms,easing:ez,fill:back?"forwards":"none"});
  if(done)a.onfinish=done}catch(e){if(done)done()}}
 function kitHandPlate(b){try{const g=b.parentElement,dl=g&&g.closest(".dlg,.khost");if(!dl)return;let z=dl.querySelector(":scope>.khplate");if(!z){z=document.createElement("div");z.className="khplate khbig";z.setAttribute("role","status");dl.appendChild(z)}
  let v=dl.querySelector(":scope>.khveil");if(!v){v=document.createElement("div");v.className="khveil";dl.insertBefore(v,z)}v.hidden=false;
  const fresh=z.hidden||z.__khFor!==b;if(fresh){z.getAnimations&&z.getAnimations().forEach(a=>a.cancel());kitHandBigBuild(b,z)}z.hidden=false;
  const hd=dl.querySelector(":scope>.kph"),D=dl.getBoundingClientRect(),top0=dl.__khTop?dl.__khTop():(hd&&hd.getClientRects().length?hd.getBoundingClientRect().bottom:D.top)+6;
  const LR=dl.__khLR?dl.__khLR():[D.left+8,D.right-8];if(!dl.classList.contains("khup")){dl.classList.add("khup");void dl.offsetHeight}if(g.classList.contains("khand")&&!g.classList.contains("khton")&&!g.__khTonLift&&!g.closest(".khost")){g.__khTonLift=1;g.__khSig="";kitHandLay(g,1)}/* K-FACE-HAND r4: every path that opens the enlarged card (a tap = kitHandLift, a host / test calling kitHandPlate) gives the row its Tốn-only face first — one rule *//* K-SPK-FACE r4: a card is up → the stage speaker face steps aside (jkstage .khup) before the room is measured */kitHandBigPlace(b,z,dl,top0,LR[0],LR[1]);
- /* the picked card stays in its slot, lifted (klift) — never hidden */if(fresh&&!kitHandStill()){const cf=dl.querySelector(":scope>.khconf");if(cf)cf.style.opacity="0";/* «Chọn» shows when the card has grown */Promise.resolve().then(()=>{if(z.__khFor===b&&!z.hidden)kitHandBigGo(b,z,false,()=>{if(cf)cf.style.opacity=""});else if(cf)cf.style.opacity=""})}}catch(e){console.error("kitHandPlate",e)}}
+ /* FLIP: the picked card LEAVES its slot (khout) — the big card is that card, turned over; it flies back on close (kitHandDrop) */b.classList.add("khout");if(fresh&&!kitHandStill()){const cf=dl.querySelector(":scope>.khconf");if(cf)cf.style.opacity="0";/* «Chọn» shows when the card has grown */Promise.resolve().then(()=>{if(z.__khFor===b&&!z.hidden)kitHandBigGo(b,z,false,()=>{if(cf)cf.style.opacity=""});else if(cf)cf.style.opacity=""})}}catch(e){console.error("kitHandPlate",e)}}
 /* ONE green ✓ (owner 27/11 ~04:00Z, CANON OVERWRITE of the 280x64 bar and of the «Chọn» chip): the small kit tick INSIDE the enlarged card, top-right (3 in / 2 down), size BAL.kpkgo, the same tick as the thẻ gỗ (kitPick).
    A locked card: none. Putting a card back = a tap anywhere else (or on another card = switch). (The thẻ gỗ picker kitPick has the same chip, §98.1.) */
 function kitHandConf(b){try{const g=b&&b.parentElement,dl=g&&g.closest(".dlg,.khost");if(!dl)return;let c=dl.querySelector(":scope>.khconf");const z=dl.querySelector(":scope>.khplate:not([hidden])"),Rz=z&&z.__khRect;
  if(!b.classList.contains("klift")||b.disabled||!Rz){if(c)c.hidden=true;return}
  if(!c){c=document.createElement("div");c.className="khconf khgo";c.innerHTML=`<button type="button" class="kbtn khok kpk-gob" aria-label="Chọn lá này">✓</button>`;dl.appendChild(c)}
- const K=KIT_HAND.big,bw=BAL.kpkgo.w,bh=BAL.kpkgo.h;c.hidden=false;c.style.left=Math.round(Rz.l+Rz.w-bw-K.tick[0])+"px";c.style.top=Math.round(Rz.t+K.tick[1])+"px";c.style.setProperty("--kpgw",bw+"px");c.style.setProperty("--kpgh",bh+"px")}catch(e){console.error("kitHandConf",e)}}
+ const K=KIT_HAND.big,bw=BAL.kpkgo.w,bh=BAL.kpkgo.h;c.hidden=false;c.style.left=Math.round(Rz.l+Rz.w/2-bw/2)+"px";c.style.top=Math.round(Rz.t+Rz.h-bh/2)+"px";/* OD 30/11 ~13:15Z: centred ON the bottom edge (straddles the border, Game-of-Dice pattern) — the thumb never covers the card */c.style.setProperty("--kpgw",bw+"px");c.style.setProperty("--kpgh",bh+"px")}catch(e){console.error("kitHandConf",e)}}
 function kitHandConfOff(g){const dl=g&&g.closest&&g.closest(".dlg,.khost"),c=dl&&dl.querySelector(":scope>.khconf");if(c){c.hidden=true;c.style.opacity=""}}
 function kitHandStill(){try{return typeof kfStill==="function"?kfStill():matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
 function kitHandVeilOff(dl){const v=dl&&dl.querySelector(":scope>.khveil");if(v)v.hidden=true}
@@ -254,14 +264,8 @@ html body #modal#modal#modal#modal .k3right>.opts.khand{margin-top:auto!importan
 #modal .dlg>.khplate{position:absolute;z-index:6;pointer-events:auto}/* §101.10 the ENLARGED card (front only, no flip): taps on it do nothing (never fall through to the cards under it) */
 #modal .dlg>.khplate[hidden],#modal .dlg>.khveil[hidden]{display:none}
 #modal .dlg>.khveil{display:none!important}/* no veil any more: the enlarged card stands above the row and never covers it (OD 27/11 ~04:36Z) */
-#modal .dlg>.khplate>.khbc{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:var(--k-card,#fffaf0);box-shadow:0 0 0 2px var(--k-gold,#c9a24a),0 14px 30px rgba(40,20,8,.42);overflow:hidden;font-size:var(--khbfs,16px)}
+#modal .dlg>.khplate>.khfl>.khbc{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:var(--k-card,#fffaf0);box-shadow:0 0 0 2px var(--k-gold,#c9a24a),0 14px 30px rgba(40,20,8,.42);overflow:hidden;font-size:var(--khbfs,16px)}
 #modal .dlg>.khplate .khbn{flex:none;text-align:center;font-weight:800;font-size:1.12em;line-height:1.2;color:#5a2a12;padding:5px 10px;border-radius:10px;background:linear-gradient(#fff3d6,#f3dfae);box-shadow:inset 0 0 0 1px var(--k-gold,#c9a24a)}/* plaque: the WHOLE name */
-#modal .dlg>.khplate.khwide>.khbc{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:auto minmax(var(--khbpmin,56px),1fr);gap:6px 8px}
-#modal .dlg>.khplate.khwide .khbn{grid-column:1/-1}
-#modal .dlg>.khplate.khwide .khbp{grid-column:1;grid-row:2;min-height:0}
-#modal .dlg>.khplate.khwide .khbi{grid-column:2;grid-row:2;justify-content:flex-start}/* the wide tier: picture left, info right */
-#modal .dlg>.khplate .khbp{position:relative;flex:1 1 0;min-height:var(--khbpmin,56px);border-radius:9px;overflow:hidden;background:#efe2c4}
-#modal .dlg>.khplate .khbp>img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
 #modal .dlg>.khplate .khbi{flex:0 0 auto;min-height:0;overflow:visible;display:flex;flex-direction:column;justify-content:center}/* the info takes its own height, type from ONE kit scale (KIT_HAND.big.fs, largest that fits); the picture (≥ 45 %) takes the rest — no empty band */
 #modal .dlg>.khplate .khbi>button.kopinfo{font-size:1em!important;width:100%;margin:0;padding:0 2px!important;flex:none;min-height:0!important;box-shadow:none!important;border:0!important;text-align:left;opacity:1!important;filter:none!important;background:transparent!important;color:var(--ink,#2a1a12)!important;cursor:default;pointer-events:none}
 #modal .dlg>.khplate .khbi>button.kopinfo:not(.khlock) .kodds{filter:none!important;opacity:1!important}/* a disabled COPY: the odds word keeps its live colours unless the card is locked */
@@ -281,7 +285,23 @@ html body #modal#modal#modal#modal .opts.khand>button.kopt.khout{opacity:0!impor
 #modal .dlg>.khplate .khbi>button.kopinfo .kb [class*=kr-mat] .krl,#modal .dlg>.khplate .khbi>button.kopinfo .kb .kr-ton .krl,#modal .dlg>.khplate .khbi>button.kopinfo .kb .kr-kem .krl,#modal .dlg>.khplate .khbi>button.kopinfo .kb .kr-bai .krl{color:#a8321e!important}/* Được green mark · Mất red mark (law 3) */
 #modal .dlg>.khplate .khbi>button.kopinfo .kwhy{display:block!important;color:#7a2a1c!important;font-weight:700!important;opacity:1!important}
 #modal .dlg>.khconf.khgo{display:block;gap:0}/* the ONE small green ✓ INSIDE the enlarged card, top-right (OD 27/11 ~04:00Z): look = the shared rule in jkpick.js, size = BAL.kpkgo */
-#modal .dlg>.khplate.khgo .khbn{padding-left:calc(var(--kpgw,24px) + 6px);padding-right:calc(var(--kpgw,24px) + 6px)}/* the title never runs under the ✓ (kept centred) */`;document.head.appendChild(st)})();
+/* KIT §101.10 FLIP (OD 30/11 ~13:05Z/~13:10Z/~13:40Z, canon overwrite of the no-flip front card): FRONT = picture + odds squares bar (no word) + short name; BACK = NO picture, only the info */
+html body #modal#modal#modal#modal .opts.khand>button.kopt .kb{display:none!important}
+html body #modal#modal#modal#modal .opts.khand>button.kopt>.kaart>.kodb .kodm>b,#modal .dlg>.khplate .khff .kodb .kodm>b{display:none!important}
+html body #modal#modal#modal#modal .opts.khand>button.kopt>.kaart>.kodb,#modal .dlg>.khplate .khff .kodb{padding:2px 5px}
+#modal .dlg>.khplate{perspective:1600px}
+#modal .dlg>.khplate>.khfl{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(180deg)}
+#modal .dlg>.khplate .khff,#modal .dlg>.khplate .khfl>.khbc{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#modal .dlg>.khplate .khfl>.khbc{transform:rotateY(180deg)}
+#modal .dlg>.khplate .khff{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:var(--k-card,#fffaf0);box-shadow:0 0 0 2px var(--k-gold,#c9a24a),0 14px 30px rgba(40,20,8,.42);overflow:hidden}
+#modal .dlg>.khplate .khfp{position:relative;flex:none;width:100%;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#efe2c4;--kas:200px}
+#modal .dlg>.khplate .khfp>img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+#modal .dlg>.khplate .khfn{flex:1 1 auto;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:1.25em;line-height:1.2;color:#5a2a12}
+#modal .dlg>.khplate .khbo{flex:none;display:flex;justify-content:center}
+#modal .dlg>.khplate .khbo>.kodm{display:flex;align-items:center;gap:.45em;margin:0;font-size:1em;pointer-events:none}
+#modal .dlg>.khplate .khbo>.kodm .kseg i{width:.8em;height:.8em}
+#modal .dlg>.khplate .khbo>.kodm>b{white-space:nowrap;font-size:1.05em;color:var(--oc,#5a2a12)}
+#modal .dlg>.khplate.khgo>.khfl>.khbc{padding-bottom:calc(var(--kpgh,24px) / 2 + 8px)}/* the lower edge holds the upper half of the ✓: no text under it */`;document.head.appendChild(st)})();
 /* KK35 — a PERSON card inside a hand (the option names her: «Thì thầm nói xấu …», kopic face:avatar) shows her PORTRAIT as the card picture,
    like kitOptLead: the avatar's frame / crest / gem / tassel stay off the face (they overflowed onto the name); the role tag keeps a space before it. */
 (function(){const st=document.createElement("style");st.id="kit-hand-face";const P="html body #modal#modal#modal#modal .opts.khand>button.kopt.kopav";
