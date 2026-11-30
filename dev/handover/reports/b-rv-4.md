@@ -38,3 +38,6 @@ Note: kit-no-overlap must be given the ROOT index.html (dev/index.html has no ch
 - Lessons: run heavy page tests ≤3 in parallel (boot timeouts «boards seen 0» at 6+); a reviewer scan that reads plaque text must use innerText (hidden lifted rows) and space-joined card text.
 
 - (30/11 15:44Z) KEEPER OK (B-KIT-ROWS-5) for e597e6b6 + c5d3d42b. Merge note: B-KIT-FLIP f893fa68 edits the same makeWay lines → second lander unions and re-runs kit-pick + kit-lift-wide + kit-lift-scan + kit-r4; kit-tier-rows-r5 touches jkpick/jfocus elsewhere (union).
+
+## 3. review/kit-look-x bd8eb704 (B-HC-RING-4, test-only) → review/kit-look-x-rvb4 234a8e54 — PASS
+Old scan + reviewer-injected lag → FAIL 2 («gone» ✕, Fold + iPad); new scan PASS, new + LD_MUTATE=lag PASS; merged on LIVE 5b9b9830 cleanly.
