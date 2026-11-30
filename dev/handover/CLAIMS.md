@@ -970,5 +970,5 @@ RV-E2-12 (reviewer review/d-notice-fix e81af577, Foreman D) | reports/d-notice-f
 RV-E2-13 (reviewer review/e2-n1-rival 7048800f) | reports/e2-n1-rival-rv-e2.md | session_01DgYSWoLHB8rTLDv49oL4Te (opus, Foreman E2) | RUNNING | 30/11 08:36Z
 E2-STAFF-REFILL (RV-E2-3 follow-up: NPC household refill + pool exit) | review/e2-staff-refill | session_01DgYSWnzqtoyKezPcAowgud (opus, Foreman E2) | RUNNING | 30/11 08:46Z
 RV-E2-14 (reviewer review/e2-simplify-b a9b03c55) | reports/e2-simplify-b-rv-e2.md | session_01DgYSWpsBpqgFy4JCeogRoQ (opus, Foreman E2) | RUNNING | 30/11 08:54Z
-B-KIT-ROWS-3 (kit keeper r3: rolled dialog option face Bại/Kèm + receiver cards rcvCard/RCVJ face + staff speaker portrait + r2 fix items; after r3: KIT_REQUESTS L173 Kho bài card face) | review/kit-tier-rows-r3 | Foreman B R4c2 / opening | RUNNING | 30/11 09:43Z
+B-KIT-ROWS-3 (kit keeper r3: rolled dialog option face Bại/Kèm + receiver cards rcvCard/RCVJ face + staff speaker portrait + r2 fix items; after r3: KIT_REQUESTS L173 Kho bài card face) | review/kit-tier-rows-r3 | session_01N1tNP4m5ukwGqaRkJ82HfM | RUNNING | 30/11 09:43Z
 E2-NOTICE-FIX-4 (fix RV-E2-12 FAIL, helping Foreman D) | review/d-notice-fix | session_01DgYSWok2SNjjpfd41vrBSc (opus, Foreman E2) | RUNNING | 30/11 09:41Z
