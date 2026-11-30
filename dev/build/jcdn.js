@@ -75,4 +75,40 @@ let lineT=0;const lineOk=()=>{const t=Date.now();if(t-lineT<2000)return;lineT=t;
 document.addEventListener("load",e=>{const el=e.target;if(PEND.size&&el&&el.tagName==="IMG"&&(el.currentSrc||el.src||"").startsWith(IMG_BASE))lineOk()},true);
 let probing=false;setInterval(()=>{if(probing||!PEND.size||document.hidden||navigator.onLine===false)return;let el=null;for(const x of PEND){if(!x.isConnected){PEND.delete(x);continue}if(x.__cdnT){el=x;break}}if(!el)return;
  probing=true;probe(el.__cdnBase).then(st=>{probing=false;if(st>=200&&st<300)lineOk();else if(GONE[st]&&el.__cdnT){clearTimeout(el.__cdnT);el.__cdnT=0;giveUp(el)}},()=>{probing=false})},5000);
+/* 3. CSS BACKGROUND PICTURES — review/room-bg (owner 29/11 ~19:23Z, iPad: «Cái bàn này là nó mất cái nền phòng nãy giờ chưa thấy sửa lại luôn.»):
+   part 2 only sees <img>. The room backdrop (#scimg, renderStage is its only writer) and every other picture painted as a CSS background-image
+   (kit backdrops .kbg, scene / event / veil pictures, map tiles…) had NO retry: one failed load on a weak line left the element empty for the rest of
+   the session (the stage then shows its own plain kit stripes), and renderStage writing the SAME url again never asks the browser again.
+   Now: every on-screen CDN background url is checked by ONE detached probe Image of the same url (it shares the browser's own request, so it fails
+   when the CSS load failed); a failed url is probed again on the same back-off (RETRY), at once on 'online' / foreground / any picture landing; when
+   it lands, every element showing that url is re-painted in place (its background-image is set to none and back inside one task — no flash, no new
+   url string, so every reader of #scimg sees the same value). 404 / 403 / 410 = the file is really absent → the url is listed in KCDN.bgGone
+   (ART REQUEST) and the stage room falls back to the stand-in room painting (SCIMG home / rv stand-in), never the stripes.
+   Cheap: inline-style elements every 3 s, a full computed-style sweep every 15 s, both skipped in the background. Test: dev/test/room-bg.js.
+   Test hook: KCDN.bg() (url → state), KCDN.bgRetries, KCDN.bgRepaints, KCDN.bgGone, KCDN.bgScan(). */
+
+const BG=new Map();K.bgRetries=0;K.bgRepaints=0;K.bgGone=[];
+const urlsOf=v=>{const o=[];if(!v||v.indexOf("url(")<0)return o;const re=/url\(\s*["']?([^"')]+)["']?\s*\)/g;let m;while((m=re.exec(v)))o.push(m[1]);return o};
+const bgAbs=u=>{const a=IMG_U(u);return a.startsWith(SAME+"img/")?IMG_BASE+a.slice(SAME.length):a};
+/* re-paint in place: none → the same value, inside one task (style is recomputed twice, nothing is painted in between) — the browser asks for the url again
+   and now finds the picture the probe brought into its cache */
+const repaint=s=>{s.els.forEach(e=>{if(!e.isConnected){s.els.delete(e);return}const had=e.style.backgroundImage;e.style.backgroundImage="none";void getComputedStyle(e).backgroundImage;
+ if(had)e.style.backgroundImage=had;else e.style.removeProperty("background-image");void getComputedStyle(e).backgroundImage;K.bgRepaints++})};
+/* a room painting the CDN says is absent: the stand-in room of that stage (the same stand-ins jres uses when a room has no painting) under it */
+const BGFALL=u=>{try{if(typeof SCIMG!=="object")return"";const f=/\/img\/([^/?]+)\.webp/.exec(u);if(!f)return"";for(const k in SCIMG)if(SCIMG[k]===f[1]){const st={home:"tam-cung-dem",rv:"phi-tan-cung"}[k];if(st&&st!==f[1])return IMG_BASE+"img/"+st+".webp"}}catch(x){}return""};
+const bgGoneNow=(u,s)=>{if(s.gone)return;s.gone=1;K.bgGone.push(u);const fb=BGFALL(u);if(!fb)return;s.els.forEach(e=>{if(e.id==="scimg"&&e.isConnected&&urlsOf(e.style.backgroundImage).length===1)e.style.backgroundImage=`url("${u}"), url("${fb}")`})};
+const bgTry=u=>{const s=BG.get(u);if(!s||s.busy)return;s.busy=1;s.n++;if(s.n>1)K.bgRetries++;const im=new Image();im.decoding="async";
+ im.onload=()=>{s.busy=0;s.ok=1;s.bad=0;repaint(s)/* also the first time: the CSS load may have failed before this probe asked */};
+ im.onerror=()=>{s.busy=0;s.bad=1;s.ok=0;s.at=Date.now()+RETRY[Math.min(s.n-1,RETRY.length-1)];if(s.n>=2)probe(u).then(st=>{if(GONE[st])bgGoneNow(u,s)})};
+ im.src=u};
+const bgSeen=(u,e)=>{u=bgAbs(u);if(!u.startsWith(IMG_BASE)||!/\.(webp|jpe?g|png)(\?|$)/.test(u))return;let s=BG.get(u);
+ if(!s){s={n:0,ok:0,bad:0,at:0,busy:0,gone:0,els:new Set([e])};BG.set(u,s);bgTry(u);return}
+ if(!s.els.has(e)){s.els.add(e);if(s.ok&&!s.busy){const im=new Image();im.src=u;if(!(im.complete&&im.naturalWidth))bgTry(u)}/* a new place for a known picture: not in the cache any more → ask again (repaints when it lands) */}
+ if(s.bad&&!s.gone&&Date.now()>=s.at)bgTry(u)};
+let bgN=0;const bgScan=full=>{try{if(document.hidden||!document.body)return;const L=full?document.body.getElementsByTagName("*"):document.querySelectorAll('[style*="url("]');
+ for(const e of L){let v="";try{v=full?getComputedStyle(e).backgroundImage:e.style.backgroundImage}catch(x){continue}if(v&&v!=="none")urlsOf(v).forEach(u=>bgSeen(u,e))}}catch(x){}};
+K.bgScan=()=>bgScan(true);K.bg=()=>{const o={};BG.forEach((s,u)=>{o[u.split("/img/")[1]]=s.gone?"gone":s.ok?"ok":s.bad?"bad":"wait"});return o};
+const bgKick=()=>{BG.forEach((s,u)=>{if(s.bad&&!s.gone){s.at=0;bgTry(u)}})};
+setInterval(()=>bgScan(!(bgN++%5)),3000);addEventListener("online",bgKick);document.addEventListener("visibilitychange",()=>{if(!document.hidden){bgKick();bgScan(true)}});
+document.addEventListener("load",e=>{const el=e.target;if(el&&el.tagName==="IMG"&&(el.currentSrc||el.src||"").startsWith(IMG_BASE)){let b=0;BG.forEach(s=>{if(s.bad&&!s.gone)b=1});if(b){const t=Date.now();if(t-(bgKick.t||0)>2000){bgKick.t=t;bgKick()}}}},true);
 })();

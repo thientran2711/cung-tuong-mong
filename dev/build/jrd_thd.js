@@ -658,8 +658,8 @@ rdDef("thd_tro",9,{t:"Triều đình chấn động",w:"emp",sj:"khoa án rung c
   {n:"Xin Thái hậu chỉ dạy",f:"narrow",wx:"Thái hậu hài lòng",lx:"bị dắt theo ý bà, Hoàng thượng thấy ngươi theo Thái hậu, Sủng −",rt:"Thái hậu dặn: “Xử kẻ đầu sỏ thôi. Đừng đụng đến những nhà khác.”"},
   {n:"Lặng im nghe",wx:"không để lộ ý",lx:"im lặng trước người hỏi thật lòng, tổn đức; Thái hậu không biết ngươi nghĩ gì",rt:"Ngươi cúi đầu đến khi Thái hậu cho lui."}]},
  x1:{h:"Hoàng thượng hỏi đến đâu",w:"emp",t:"Đêm khuya ở Ngự thư phòng, Hoàng thượng đặt trước mặt ngươi bản tấu án khoa cử — Tam pháp ty đã theo chỉ ngài mà xét: “Xử đến đâu là việc của trẫm. Nàng nghĩ sao, nói thử.”",o:[
-  {n:"Xử kẻ đầu sỏ, tha kẻ bị lôi theo",e:["win","mid"],rt:"Thị lang bộ Lễ bị cách chức tra xét. Hai mươi nhà kia thở phào và nhớ ơn ngươi.",rf:"Thị lang thoát, chỉ vài thư lại bị xử."},
-  {n:"Xử tất cả, khoa trường mới sạch",e:["win","lose"],rt:"Thị lang bị cách, ba khoa thi được xét lại. Cả triều run.",rf:"Nửa triều dâng sớ nói hậu cung khuấy triều chính."},
+  {n:"Trị tội kẻ đầu sỏ, tha kẻ bị lôi theo",e:["win","mid"],rt:"Thị lang bộ Lễ bị cách chức tra xét. Hai mươi nhà kia thở phào và nhớ ơn ngươi.",rf:"Thị lang thoát, chỉ vài thư lại bị xử."},
+  {n:"Trị tội tất cả, khoa trường mới sạch",e:["win","lose"],rt:"Thị lang bị cách, ba khoa thi được xét lại. Cả triều run.",rf:"Nửa triều dâng sớ nói hậu cung khuấy triều chính."},
   {n:"Thưa: việc triều, thần thiếp không dám bàn",e:"mid",lx:"để người khác quyết thay, sĩ lâm bảo ngươi bỏ dở, Danh −−",rt:"Hoàng thượng thở dài, tự phê."}]}},
  E:{win:{tag:"Thị lang bộ Lễ bị cách chức",w:"emp",t:"Thị lang bị cách chức chờ xét, nhà ngoại {v} bị niêm phong sổ sách. Sĩ lâm khắp nơi biết tên ngươi.",go:(A,G)=>{rdOan(A,"v",G[0]);return""}},
   mid:{tag:"Chỉ kẻ nhỏ bị xử",t:"Vài thư lại bị xử, Thị lang được giữ chức. Án chưa khép, ai cũng chờ nước sau."},
@@ -727,7 +727,7 @@ rdDef("thd_tro",11,{t:"Công bằng khoa cử",w:"emp",sj:"công bằng cho khoa
   mid:{tag:"Học trò được trả tên",t:"{n1} được trả tên, làm quan. Kẻ mua đề phần lớn lặng lẽ về hưu. Chuyện khép lại mà không ai hô to."},
   lose:{tag:"Khoa án bị chôn vùi",t:"Án khoa cử bị gác mãi. {n1} về quê dạy học cạnh {dad}. Ngươi vẫn giữ ngôi vị trong cung, nhưng sĩ lâm thôi nhắc tên ngươi.",go:(A,G)=>{rdOan(A,"v",G[0]);return""}}}});
 RD97L.push(rdRare({a:"thd_tro_11",tag:"Học trò thành Ngự sử, một lòng với ngươi",w:"emp",n:"Xin Hoàng thượng cho {n1} vào Ngự sử đài",
- path:["Mua một bản làm chứng","Mua bản sao sổ khắc đề","Lấy danh sách khoa trước","Đưa nhân chứng tửu lâu","Dâng cả đơn và chứng","Xử kẻ đầu sỏ","Gửi ra một mảnh giấy","rọc phách"],bad:["Nhận lời, đổi lấy mạng","Mua chuộc hắn khai","Lo lót cho bộ khoái","Không đưa, để sĩ tử tự lo"],x:[()=>S.danh>=RR("thd_tro_11").bar,"Danh từ "+RR("thd_tro_11").bar],
+ path:["Mua một bản làm chứng","Mua bản sao sổ khắc đề","Lấy danh sách khoa trước","Đưa nhân chứng tửu lâu","Dâng cả đơn và chứng","Trị tội kẻ đầu sỏ","Gửi ra một mảnh giấy","rọc phách"],bad:["Nhận lời, đổi lấy mạng","Mua chuộc hắn khai","Lo lót cho bộ khoái","Không đưa, để sĩ tử tự lo"],x:[()=>S.danh>=RR("thd_tro_11").bar,"Danh từ "+RR("thd_tro_11").bar],
  t:"Hoàng thượng chuẩn cho {n1} làm Giám sát Ngự sử. Ngày nhận ấn, hắn quỳ ngoài cửa cung ngươi lạy ba lạy: “Đời con, ngòi bút này không cong.” Từ đó trên triều có một Ngự sử chỉ biết phép nước và ơn thầy.",
  go:(A,G)=>{rdOan(A,"v",G[0]);return""},rw:"nt_haiduong",ti:"Ân nhân của khoa trường"}));
 

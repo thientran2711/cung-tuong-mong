@@ -22,7 +22,8 @@ const URL='file://'+path.resolve(P[0]||'dev/index.html');const WK=+P[1]||8;const
   const isNews=t=>/[.!…]$/.test(t)&&!/^(Ta|Ngươi) biết được|^Biết được|^Dò la|^Không ai hay/.test(t)&&!/^[^:]{1,40}: /.test(t);
   window.__card=function(title,bf,ok){const t0=document.getElementById('rtoast');if(t0)t0.innerHTML='';window.__bot=0;try{resultShow(title,bf,ok)}catch(e){}window.__bot=1;const t=document.getElementById('rtoast');if(!t||!t.innerHTML||!t.classList.contains('on'))return;
    const it=[...t.querySelectorAll('.kb .kr:not(.kr-vi):not(.kr-note) .kitem')].map(x=>tx(x.innerHTML));const all=t.querySelectorAll('.kb .kitem').length;
-   R.result.push({title,lines:all,news:it.filter(isNews).length,kn:it.filter(x=>/: (biết tên|thấy mặt|quen biết)$/.test(x)).length,unk:(t.textContent.match(/\?\?\?/g)||[]).length,link:tx(t.querySelector('.kalog')?.textContent),newsTxt:it.filter(isNews),rows:[...t.querySelectorAll('.kb .kr')].map(r=>(r.querySelector('.krl')?.textContent||r.className)+': '+[...r.querySelectorAll('.kitem')].map(x=>tx(x.innerHTML)).join(' | '))});t.classList.remove('on')};
+   const D=[...t.querySelectorAll('.kb .kr-duoc .kitem')].map(x=>tx(x.innerHTML));const TW=/sai người sang|cho người sang|sang mời|mời (ta|ngươi)|ghé chơi|ghé thăm|đến thăm|sang thăm|gửi thiệp|gửi thư|gửi lời/i;
+   R.result.push({duocTw:D.filter(x=>TW.test(x)&&!/^(Ta|Ngươi) (biết|nghe|gặp)|^Biết được/.test(x)),title,lines:all,news:it.filter(isNews).length,kn:it.filter(x=>/: (biết tên|thấy mặt|quen biết)$/.test(x)).length,unk:(t.textContent.match(/\?\?\?/g)||[]).length,link:tx(t.querySelector('.kalog')?.textContent),newsTxt:it.filter(isNews),rows:[...t.querySelectorAll('.kb .kr')].map(r=>(r.querySelector('.krl')?.textContent||r.className)+': '+[...r.querySelectorAll('.kitem')].map(x=>tx(x.innerHTML)).join(' | '))});t.classList.remove('on')};
   window.__kseen=new Set();
   return 1},SEED);
  for(let d=0;d<WK;d++){
@@ -40,7 +41,7 @@ const URL='file://'+path.resolve(P[0]||'dev/index.html');const WK=+P[1]||8;const
   },d)}
  const out=await p.evaluate(()=>{const R=window.__G;const B=(BAL.news&&BAL.news.card)||{};const st=(L,f)=>L.length?{n:L.length,max:Math.max(...L.map(f)),avg:Math.round(L.reduce((a,x)=>a+f(x),0)/L.length*10)/10}:{n:0,max:0,avg:0};
   const top=R.result.slice().sort((a,b)=>b.lines-a.lines)[0]||null;const ntop=R.result.slice().sort((a,b)=>b.news-a.news)[0]||null;const ktop=R.know.slice().sort((a,b)=>b.items-a.items)[0]||null;
-  return {B:{newsMax:B.newsMax,knowMax:B.knowMax},result:{lines:st(R.result,x=>x.lines),news:st(R.result,x=>x.news),kn:st(R.result,x=>x.kn),unk:R.result.reduce((a,x)=>a+x.unk,0),plus:R.result.filter(x=>/\(\+\d+\)/.test(x.link)).length},
+  return {tw:[].concat(...R.result.map(x=>x.duocTw||[])),B:{newsMax:B.newsMax,knowMax:B.knowMax},result:{lines:st(R.result,x=>x.lines),news:st(R.result,x=>x.news),kn:st(R.result,x=>x.kn),unk:R.result.reduce((a,x)=>a+x.unk,0),plus:R.result.filter(x=>/\(\+\d+\)/.test(x.link)).length},
    know:{items:st(R.know,x=>x.items),unk:R.know.reduce((a,x)=>a+x.unk,0)},night:{lines:st(R.night,x=>x.lines),unk:R.night.reduce((a,x)=>a+x.unk,0)},dawn:{lines:st(R.dawn,x=>x.lines),unk:R.dawn.reduce((a,x)=>a+x.unk,0)},top,ntop,ktop}});
  console.log(JSON.stringify(out));
  const nm=out.B.newsMax!=null?out.B.newsMax:3,km=out.B.knowMax!=null?out.B.knowMax:2;let bad=0;const ok=(c,m)=>{if(!c)bad++;console.log((c?'ok  ':'FAIL')+' '+m)};
@@ -48,5 +49,6 @@ const URL='file://'+path.resolve(P[0]||'dev/index.html');const WK=+P[1]||8;const
  ok(out.result.kn.max<=km,`result card «biết tên» rows max ${out.result.kn.max} <= ${km}`);
  ok(out.result.unk+out.know.unk+out.night.unk+out.dawn.unk===0,`no «???» (result ${out.result.unk}, know ${out.know.unk}, night ${out.night.unk}, dawn ${out.dawn.unk})`);
  ok(out.result.plus>0,`«Xem đủ trong Sổ ghi (+n)» shown on ${out.result.plus} cards`);
+ ok(out.tw.length===0,`r8: no invitation / visit / message line in «Được» (KIT §7 item 5) ${JSON.stringify(out.tw.slice(0,3))}`);
  ok(errs.length===0,`page errors ${errs.length} ${errs.slice(0,2).join(' | ')}`);
  await b.close();if(bad&&!REP)process.exit(1)})();
