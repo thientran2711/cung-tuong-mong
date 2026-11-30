@@ -35,7 +35,7 @@ async function pick(p,name){/* the lifted card's confirm: tap the same card agai
   await lift(p,'Giấu thai');let R=await rowsOf(p,'Giấu thai');
   if(!/kẻ ác chưa biết để bỏ xạ hương hay tráo con/.test(R['Được']||''))F('Giấu Được: '+R['Được']);
   if(!/lỡ phần thưởng báo tin/.test(R['Mất']||'')||!/6 tuần nữa bụng lộ thì phi tần vẫn ghen/.test(R['Mất']||''))F('Giấu Mất: '+R['Mất']);
-  if(!/Kính sự phòng đoán ra: khả năng/.test(R['Kèm']||'')||!/bị thấy ở Thái y viện: khả năng/.test(R['Kèm']||''))F('Giấu Kèm: '+R['Kèm']);
+  if(!/Kính sự phòng đoán ra: (?:Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững|không thể)/.test(R['Kèm']||'')||!/bị thấy ở Thái y viện: (?:Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững|không thể)/.test(R['Kèm']||''))F('Giấu Kèm: '+R['Kèm']);
   if(OUT)await p.screenshot({path:`${OUT}/${tag}-hide.png`});
   await lift(p,'Báo tin cho Hoàng thượng');R=await rowsOf(p,'Báo tin cho Hoàng thượng');
   if(!/Sủng/.test(R['Được']||'')||!/Thái hậu/.test(R['Được']||''))F('Báo Được: '+R['Được']);

@@ -14,7 +14,7 @@ const A=process.argv[2]||require('path').join(__dirname,'..','index.html');const
   /* (a) the take card names the jcharge road in odds words */
   const card=PEND.cnvBribe({r:v.id});const take=card&&card.o.find(o=>/Nhận bạc/.test(o.n));const need=chNeed(v,"mc");
   ok(take&&new RegExp(`bị đuổi khỏi cung khi .+ bị nắm đủ ${need} chứng tội mua chuộc người hầu`).test(take.x),`take card: ${take&&take.x}`);
-  ok(take&&/ra một chứng: (không có khả năng|khả năng (rất thấp|thấp|vừa|cao|rất cao))\)/.test(take.x),"take card: one search's odds in a law-7 word (chanceW)");
+  ok(take&&/ra một chứng: ((?:Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững|không thể))\)/.test(take.x),"take card: one search's odds in a law-7 word (chanceW)");
   {const R=kitParse(take.x).replace(/<[^>]+>/g,"|");const mi=R.indexOf("|Mất|"),ki=R.search(/\|(Kèm|Ghi chú)\|/);const seg=R.slice(mi,ki<0?undefined:ki);ok(mi>=0&&/bị đuổi khỏi cung/.test(seg),`take card: the charge stands in the kit Mất row, not Kèm (${R.slice(0,400)})`)}
   ok(!/%/.test(take&&take.x||"%"),"no % on the card");
   /* she takes it */

@@ -65,7 +65,7 @@ const {chromium}=require('./lib/pw-roulette');const [,,URL]=process.argv;
   return out});
  const F=r.fake||{};const ok=[
   ['fake road ≠ Rất vững at M4 state',F.word!=='Rất vững'&&F.road<F.o1&&F.noRec===true],
-  ['fake card cites the real book',/đêm cuối 7 tuần trước/.test(F.txt)&&/không khớp tháng thai/.test(F.txt)&&/ban chết \(tội khi quân\): khả năng/.test(F.txt)],
+  ['fake card cites the real book',/đêm cuối 7 tuần trước/.test(F.txt)&&/không khớp tháng thai/.test(F.txt)&&/ban chết \(tội khi quân\): (?:Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững|không thể)/.test(F.txt)],
   ['fake road better with a fresh night + doctor',r.fakeGood&&r.fakeGood.road>F.road&&r.fakeGood.noRec===false],
   ['staged first step THÀNH',r.stepWin&&r.stepWin.seal==='THÀNH'&&r.stepWin.fake===1&&r.stepWin.preg===1],
   ['staged first step BẠI',r.stepLose&&r.stepLose.seal==='BẠI'&&!r.stepLose.fake&&r.stepLose.dDanh<0],
