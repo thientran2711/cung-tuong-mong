@@ -351,7 +351,7 @@ Rules
   Dialog `.opts`: auto-fill min 250px (1 column in the dialog), 1 under 600px.
 - CSS is scoped to `button.ka`, `.kb`, `.kr*`, and to `.cards/.pcb/.opts/.rbtn:has(> button.ka)`; other kit parts are untouched.
 - A gain that rounds to 0 is never shown as a gain: "Sắc +0" becomes "Sắc không đổi" in Ghi chú.
-- A piece that changes nothing with NO sign («nàng quý ngươi 0», «Bạc 0», «thiện cảm 0 (12)») is dropped by kaRows (card + every plaque, one row core; Tốn / Cần pieces kept) — B-RV-1 30/11, law 3. kitActCore items carry the on-screen words (VP.fix, the j84 wording pass) so plaque = card = core.
+- A piece that changes nothing with NO sign («nàng quý ngươi 0», «Bạc 0», «thiện cảm 0 (12)») is dropped by kaRows (card + every plaque, one row core; Tốn / Cần pieces kept) — B-RV-1 30/11, law 3. kitActCore items carry the on-screen words (VP.fix, the j84 wording pass) so plaque = card = core. A rolled act's either-way gain (the card's «Được ngay» row, block a) is labelled «Được ngay» on the plaque too (first, as the card prints it), never «Thành» (`gainParts`, jfocus; B-RV-4 30/11, law 3/4).
 - Not converted on purpose: the tiny map hotspot chips (`.mspot .acb`, j41) stay chips so the map is not covered; their odds use `oddsChip`.
 - Text integrity (owner 15/11 "act card text broken", review/act-text): values are split at TOP LEVEL only — `kSplitTop(str, /sep/y)` (j19)
   never splits inside ( ) « » [ ] “ ” or a tag; `effList`, `kaModelStr`, `kaModel` all use it, so "(chơi 5 phần ra Khá, 9 phần ra Tinh xảo)"

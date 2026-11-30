@@ -46,14 +46,14 @@ function coreOf(src,line){/* → {word,ton:[],g:[],r:[],one} from the act's sour
     if(body&&typeof kaModel==="function"&&typeof kaRows==="function"){const M=kaModel(body);R=kaRows(M);word=M.odds||""}}}
   else if(typeof kaModelStr==="function"&&typeof kaRows==="function"){const M=kaModelStr(typeof sgTxt==="function"?sgTxt(raw):raw);R=kaRows(M);word=M.odds||""}
   if(R){const vp=t=>{try{return window.VP&&VP.fix?VP.fix(t):t}catch(e){return t}}/* B-RV-1 (law 4): the core holds the words the screen shows (the j84 wording pass «nàng quý ngươi» → «Nàng → ta: thiện cảm»), so plaque = card = core */,mk=(L,k)=>(L||[]).map(x=>vp(plain(typeof markTxt==="function"?markTxt(x.h,k):x.h))).filter(Boolean);/* MARKS as the card (kaBody markTxt) */
-   const one=R.one!==false,g=(R.duoc||[]).filter(x=>x.c!=="r"&&(one||x.b!=="b")),loss=(R.mat||[]).filter(x=>one||x.b==="b").concat((R.mat||[]).filter(x=>!one&&x.b!=="b"),(R.duoc||[]).filter(x=>!one&&x.b==="b"&&x.c==="r"),(R.kem||[]).filter(x=>x.c==="r"));
+   const one=R.one!==false,g0=(R.duoc||[]).filter(x=>x.c!=="r"&&(one||x.b!=="b")),g=one?g0:g0.filter(x=>x.b==="a").concat(g0.filter(x=>x.b!=="a"))/* B-RV-4 (law 3/4): a rolled act's either-way gain is the card's «Được ngay» row (printed first) — the plaque labels it so, never «Thành» */,ga=one?0:g0.filter(x=>x.b==="a").length,loss=(R.mat||[]).filter(x=>one||x.b==="b").concat((R.mat||[]).filter(x=>!one&&x.b!=="b"),(R.duoc||[]).filter(x=>!one&&x.b==="b"&&x.c==="r"),(R.kem||[]).filter(x=>x.c==="r"));
    const w0=typeof KIT_ODDS!=="undefined"?(KIT_ODDS.slice().sort((x,y)=>y.length-x.length).find(w=>plain(word).indexOf(w)>=0)||""):"";
-   out={word:w0,ton:mk(R.ton,"ton"),g:mk(g,"duoc"),r:mk(loss,"mat"),one}}}catch(e){console.error("kitActCore",e)}
+   out={word:w0,ton:mk(R.ton,"ton"),g:mk(g,"duoc"),ga:mk(g.slice(0,ga),"duoc").length,r:mk(loss,"mat"),one}}}catch(e){console.error("kitActCore",e)}
  if(CORE.size>800)CORE.clear();CORE.set(key,out);return out}
 function kitActCore(a){if(!a)return {word:"",ton:[],g:[],r:[],one:true,proof:null};const arr=v=>v==null||v===""?[]:Array.isArray(v)?v.map(plain).filter(Boolean):String(v).split(/\s*·\s*/).map(plain).filter(Boolean);
  const src=a.src||(typeof a.info==="string"&&/^\s*<button[\s>]/i.test(a.info)?a.info:null),C=coreOf(src,a.line)||{};
  const ton0=arr(a.ton);const ton=C.ton&&C.ton.length?C.ton:ton0;/* exact Tốn = the card's own Tốn row; a host's ton only when the act has no source card */
- return {word:a.word||C.word||"",ton,g:a.duoc!=null?arr(a.duoc):(C.g||[]),r:a.mat!=null?arr(a.mat):(C.r||[]),one:a.duoc!=null||a.mat!=null?!a.word:C.one!==false,proof:a.proof&&(a.proof.m||a.proof.none)?{n:a.proof.n|0,m:a.proof.m|0,w:a.proof.w|0,wm:a.proof.wm|0,none:!!a.proof.none,seen:!!a.proof.seen}:null}}
+ return {word:a.word||C.word||"",ton,g:a.duoc!=null?arr(a.duoc):(C.g||[]),r:a.mat!=null?arr(a.mat):(C.r||[]),one:a.duoc!=null||a.mat!=null?!a.word:C.one!==false,ga:a.duoc!=null?0:(C.ga|0),proof:a.proof&&(a.proof.m||a.proof.none)?{n:a.proof.n|0,m:a.proof.m|0,w:a.proof.w|0,wm:a.proof.wm|0,none:!!a.proof.none,seen:!!a.proof.seen}:null}}
 window.kitActCore=kitActCore;
 /* the act's long story («!»): a.info only when it is text, not the source card (the card's rows are on the plaque itself now) */
 function storyOf(a){const i=a&&a.info;if(!i)return"";if(typeof i==="string"&&/^\s*<button[\s>]/i.test(i))return"";
@@ -63,17 +63,19 @@ function mainOf(x){x=String(x||"");if(x.length<=KAC.short)return x;const P=(type
 /* act-card3 ONE RENDER of the accuse facts (ACCUSE-PLAQUE jaccp = data only, a.proof={n,m,w,wm,none,seen} from jcharge / jaccr; OD 29/11 ~20:31Z): [cls, words] parts, green enough · red short */
 function proofParts(P){if(!P)return[];if(P.none)return[["r","Chưa có chứng cứ"]];if(P.seen)return[["g","Chứng cứ: đã thấy"]];const o=[[P.n>=P.m?"g":"r",`Chứng cứ ${P.n}/${P.m}`]];if(P.wm>0)o.push([P.w>=P.wm?"g":"r",`Nhân chứng ${P.w}/${P.wm}`]);return o}
 /* sub-line parts (plain text, aria / popover): odds · Tốn … · Được … · Mất … · Chứng cứ n/m (every item whole) */
-function subParts(a){const C=kitActCore(a),gl=C.one?"Được":"Thành",rl=C.one?"Mất":"Bại";return [C.word,...C.ton.map((x,i)=>i?x:"Tốn "+x),C.g.length?gl+" "+C.g.join(", "):"",C.r.length?rl+" "+C.r.join(", "):"",...proofParts(C.proof).map(x=>x[1])].filter(Boolean)}
+/* B-RV-4: the gain parts as the card labels them: [label, items] — a rolled act's «Được ngay» items (either way) first, then «Thành» */
+function gainParts(C){const gl=C.one?"Được":"Thành",k=C.one?0:Math.min(C.ga|0,C.g.length);return [k?["Được ngay",C.g.slice(0,k)]:null,C.g.length>k?[gl,C.g.slice(k)]:null].filter(Boolean)}
+function subParts(a){const C=kitActCore(a),rl=C.one?"Mất":"Bại";return [C.word,...C.ton.map((x,i)=>i?x:"Tốn "+x),...gainParts(C).map(p=>p[0]+" "+p[1].join(", ")),C.r.length?rl+" "+C.r.join(", "):"",...proofParts(C.proof).map(x=>x[1])].filter(Boolean)}
 /* KK54 (OWNER 27/11 ~04:33Z/04:39Z «được là xanh lá, mất là đỏ … quên hết kit chuẩn»; KIT §224 kaRows + §312 kcls + kit odds part) + KK93 ACT CARD: the sub-line of EVERY plaque / focus button is built by this ONE kit function, in kit rows:
    row 1 = the odds word (kit ODDS part, kitOdds) + each Tốn cost as a kit .ef chip (time «2 khắc» = .t ink, any other cost = .r red) + «Chứng cứ n/m» (.ef.n);
    row 2 (AT REST, .kac-main) = the main gain (.ef.g green, «Được …» / «Thành …») + the main loss (.ef.r red, «Mất …» / «Bại …»);
    rows 2–3 (LIFTED, .kac-full) = every gain item, every loss item, whole. Never plain one-colour text; the separator dot travels WITH the part after it. */
-function subHTML(a){const C=kitActCore(a),gl=C.one?"Được":"Thành",rl=C.one?"Mất":"Bại";let n=0;const keep=x=>String(x).replace(/ (?=[+−\-]{1,3}(?:[\s,;]|$))/g,"\u00a0").replace(/ (?=\d)/g,"\u00a0").replace(/([+−\-])(?=[+−\-])/g,"$1\u2060")/* line-break law (OD 23/11 ~20:30Z): «thiện cảm +», «Bạc 30», «quý ta −−» never split */;const chip=(cls,x)=>`${n++?" ":""}<span class="ef ${cls}">${n>1?'<i class="ksepd">· </i>':""}${esc(keep(x))}</span>`;
+function subHTML(a){const C=kitActCore(a),GP=gainParts(C),gl=GP.length?GP[0][0]:"Được",rl=C.one?"Mất":"Bại";let n=0;const keep=x=>String(x).replace(/ (?=[+−\-]{1,3}(?:[\s,;]|$))/g,"\u00a0").replace(/ (?=\d)/g,"\u00a0").replace(/([+−\-])(?=[+−\-])/g,"$1\u2060")/* line-break law (OD 23/11 ~20:30Z): «thiện cảm +», «Bạc 30», «quý ta −−» never split */;const chip=(cls,x)=>`${n++?" ":""}<span class="ef ${cls}">${n>1?'<i class="ksepd">· </i>':""}${esc(keep(x))}</span>`;
  let r1="";if(C.word){if(typeof kitOdds==="function"&&typeof kitOddsLv==="function"&&kitOddsLv(C.word)>=0)r1+=`<span class="kfoc-od">${kitOdds(C.word)}</span> `;else r1+=chip("n",C.word)}
  C.ton.forEach((x,i)=>{const time=typeof KA_TIME!=="undefined"&&KA_TIME.test(x);r1+=chip(time?"t":"r",(i?"":"Tốn ")+x)});
  proofParts(C.proof).forEach(x=>{r1+=chip(x[0]+" kac-pf",x[1])});
  n=0;let r2="";if(C.g.length)r2+=chip("g",gl+" "+mainOf(C.g[0]));if(C.r.length)r2+=chip("r",rl+" "+mainOf(C.r[0]));
- n=0;let fg=C.g.length?chip("g",gl+" "+C.g.join(", ")):"";n=0;let fr=C.r.length?chip("r",rl+" "+C.r.join(", ")):"";
+ n=0;let fg=GP.map(p=>chip("g",p[0]+" "+p[1].join(", "))).join("");n=0;let fr=C.r.length?chip("r",rl+" "+C.r.join(", ")):"";
  const same=fg+fr===""||(C.g.length<=1&&C.r.length<=1&&mainOf(C.g[0]||"")===(C.g[0]||"")&&mainOf(C.r[0]||"")===(C.r[0]||""));
  return (r1?`<span class="kac-r kac-r1">${r1}</span>`:"")+(r2?`<span class="kac-r kac-r2${same?"":" kac-main"}">${r2}</span>`:"")+(same?"":(fg?`<span class="kac-r kac-full">${fg}</span>`:"")+(fr?`<span class="kac-r kac-full">${fr}</span>`:""))}
 /* a.tag (ACCUSE-PLAQUE K-PLAQUE-FACT, folded into §98.1 ACT CARD): a short fact line of the act (the crime it names) — kit html from the host's kit reader, shown under the name at rest */
