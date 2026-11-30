@@ -45,3 +45,9 @@ Note for RESULT-OUTCOME / MAIN: the remaining long cards are her OWN rows of the
 
 ## Branch
 review/result-gon on LIVE c019fcef, built (index.html + sw.js). Deletions vs LIVE: 10 lines, all edited lines (jbal2 card row, jnotice flush line, jnsieve export, index.html / sw.js rebuild). CHANGE.txt left to the coordinator; suggested line: «Khung kết quả gọn lại: chỉ việc của ta và tối đa 3 tin liên quan đến ta (dòng Tin), còn lại xem trong Sổ ghi.»
+
+## r8 (MAIN 207 nit on r7 c7d11b24, KIT §7 item 5)
+Fault: «một vị Phi sai người sang mời cùng chơi với ta» sat in «Được» (same-buổi KAK line, not tagged as news).
+Fix (jnsieve only): NW_TOWARD — another person's deed toward her (sai người sang / sang mời / mời ta|ngươi / ghé chơi / ghé thăm / đến thăm / gửi thiệp|thư|lời / tặng|ban … cho ta|ngươi) is NEWS, weight 5 (touches her) → «Tin»; her own learning forms («Ta / Ngươi biết|nghe|gặp …», «Biết được», «Dò la», «Sổ ghi thêm») stay gains. Key `news:` (j28 newsAdd rumours «Nghe nói …») added to the news keys; her own `n:` (Sổ note) / `i:` (tin) learned by her act are exempt from the other-people rule — this also restores ka-know 4/6 (r7 had dropped to 2/6).
+Family scan: result-gon-scan.js gains check «no invitation / visit / message line in Được»: r7 FAIL («Lư Ngọc Khê sai người sang ghé chơi cung ngươi.» in Được) → r8 PASS (seeds 1, 2, 3). Unit: the exact line → r7 «Được», r8 «Tin».
+Tests r8: result-gon-scan PASS ×3 seeds, one-sieve 7/7, news-sieve 10/10, kit-kem-row PASS, ka-know 4/6 (= LIVE; learnTrait cases pre-existing), 0 page errors. Stills looked at: Fold 755x1000 + iPad 1180x820 (Được: «Ta biết được…», Tin: the invitation).
