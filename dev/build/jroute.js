@@ -210,7 +210,28 @@ function rtAdCards(){const T=rtS(),A=[],ad=T.ad;
 function rtCards(){if(!rtRoad()||(window.__bot&&!window.__rtGo))return[];/* the balance bots climb; only the route bot (dev/measure/routes.js) takes «Lối riêng» */let A=[];try{A=A.concat(rtNgCards());if(!rtOpen())return A;const T=rtS();if(!S.out)A=A.concat(rtTtCards());else if(T.tt)A=A.concat(rtTtCards());A=A.concat(rtTcCards(),rtHlCards(),rtAdCards())}catch(e){console.error("rtCards",e)}return A}
 function rtRefresh(){try{if(!S||!Array.isArray(deck))return;const d=deck.filter(a=>!a.rt);deck.length=0;deck.push(...d,...rtCards())}catch(e){console.error(e)}}
 (function(){const d0=deal;deal=function(){const r=d0.apply(this,arguments);try{if(rtRoad()&&Array.isArray(deck)){deck.push(...rtCards());rtNgDue()}}catch(e){console.error(e)}return r}})();
-(function(){const n0=nextBuoi;nextBuoi=function(){const t=S&&S.turn,b=S&&S.buoi;const r=n0.apply(this,arguments);try{if(S&&!S.dead&&(S.turn!==t||S.buoi!==b)){rtRefresh();rtNpcMeet();if(!window.__bot)render()}}catch(e){console.error(e)}return r}})();
+/* BUOI-PERF (MAIN 210, dev/handover/reports/BUOI-PERF.md): the turn's core already drew the board (j9 nextBuoi -> render); this wrapper draws it AGAIN only
+   when its own step changed what the board shows — the «Lối riêng» cards (rtRefresh) or a new dialog (rtNpcMeet) — or when no board pass ran inside the turn.
+   Before: one extra full render() every buổi (250–460 ms at CPU 4x) that drew the same board. Same calls, same order; only the identical repaint is skipped.
+   window.__rtRrChk=1 (test only): rtRrCheck renders anyway and counts boards / saves that would have differed — must stay 0. */
+let RT_RN=0,RT_FP="";
+/* what the board is drawn from that a wrapper can change after a pass: the queue, the waiting cards (S.P), the log, time, place, people here, every value
+   field of every deck card (law 11, RV FAIL 6ba137ce: j76's inner wrapper resets a played stand card's done AFTER the core pass — a card keyed by name
+   alone hid it) and every value field of S one level deep (the HUD numbers). Fields that are objects deeper than one level, functions and arrays (by length)
+   are left out; the in-page check (dev/test/buoi-render-once.js RRCHK=1, + its MUTATE=1 played-card case) proves nothing drawn hides there. */
+function rtPrim(o,deep){if(o==null||typeof o!=="object")return String(o);const r=[];try{for(const k in o){let v;try{v=o[k]}catch(e){continue}const t=typeof v;
+  if(v==null||t==="string"||t==="number"||t==="boolean")r.push(k+":"+v);else if(Array.isArray(v))r.push(k+"#"+v.length);
+  else if(t==="object"&&deep&&Object.getPrototypeOf(v)===Object.prototype)r.push(k+"{"+rtPrim(v,0)+"}")}}catch(e){}return r.join(",")}
+function rtFp(){try{const M=document.getElementById("modal"),v=S.visit,pp=(v&&v.people)||[];const d=Array.isArray(deck)?deck.map(a=>rtPrim(a,1)).join("\u0001"):"";
+ return [Q.length,(S.P||[]).length,S.logSeq,(S.logs||[]).length,used,v&&v.k,pp.map(p=>p&&typeof p==="object"?(p.id!=null?p.id:p.name):p).join(","),!!S.mg,!!S.dead,(S.nt||[]).length,M?M.hidden+"/"+M.className:"",popIdx,popMsg,tab,rtPrim(S,1),d].join("\u0002")}catch(e){return "x"+Math.random()}}
+(function(){const r0=render;render=function(){RT_RN++;const r=r0.apply(this,arguments);RT_FP=rtFp();return r}})();
+function rtBoardH(){return ["hud","stage","panel","next"].map(i=>{const e=document.getElementById(i);return e?e.outerHTML.replace(/ data-kav="\d+"/g,"")+(e.disabled?"D":""):""}).join("|")}/* data-kav = the avatar hook's per-pass stamp (jk2b KIT_AV), not what she sees */
+function rtSkipBook(){try{if(typeof emoSee==="function")emoSee()}catch(e){}try{if(typeof dqNextCue==="function")dqNextCue()}catch(e){}}/* the cheap non-drawing steps of a board pass: the jemo record of who was seen, the jdayq «Sang buổi» wait cue */
+(function(){const n0=nextBuoi;nextBuoi=function(){const t=S&&S.turn,b=S&&S.buoi,rn=RT_RN;const r=n0.apply(this,arguments);try{if(S&&!S.dead&&(S.turn!==t||S.buoi!==b)){rtRefresh();rtNpcMeet();
+ if(!window.__bot){const same=RT_RN!==rn&&rtFp()===RT_FP;if(!same)render();else if(!window.__rtRrChk)rtSkipBook();else rtRrCheck()}}}catch(e){console.error(e)}return r}})();
+/* test only (dev/test/buoi-render-once.js RRCHK=1): at a skip point, what the skipped pass would have changed — the board and the save — must be nothing */
+function rtRrCheck(){const C=window.__rtRrC=window.__rtRrC||{n:0,board:0,state:0,d:[]};C.n++;const h=rtBoardH();rtSkipBook();const s1=JSON.stringify(ser());render();const h2=rtBoardH(),s2=JSON.stringify(ser());
+ const df=(a,b)=>{let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(Math.max(0,i-120),i+120)+"  =>  "+b.slice(Math.max(0,i-120),i+120)};if(h2!==h){C.board++;C.d.push("BOARD "+df(h,h2))}if(s2!==s1){C.state++;C.d.push("STATE "+df(s1,s2))}}
 /* category «Lối riêng» for the kit act art / category tabs */
 try{KIT_CAT["loi-rieng"]=["Lối riêng","#2c6e5a"]}catch(e){}
 (function(){if(typeof kitActArt!=="function")return;const k0=kitActArt;kitActArt=function(name){const s=window.__rtArt&&window.__rtArt[name];if(s)return{src:s,cat:"loi-rieng",label:"Lối riêng",col:"#2c6e5a"};return k0.apply(this,arguments)}})();
