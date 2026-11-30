@@ -2707,6 +2707,12 @@ BAL.sideq={band:[0,0,0,1,1,2,2,2],
    defer: a pregnant consort's vừa / nặng / tử penalty waits until after the birth (待产; jpun punDefer, j8 birthP). */
 BAL.charge.tier={nhe:{n:"nhẹ",need:1},vua:{n:"vừa",need:2},nang:{n:"nặng",need:3},tu:{n:"tử tội",need:4}};
 BAL.charge.tierOrd=["nhe","vua","nang","tu"];
+/* D-ACCUSE-TIER (owner OD 29/11 ~23:50Z «Chứng cứ thì tôi có đến 5-6 cái mà sao mỗi lần tố cáo á, nó toàn là bị phạt danh hoặc là phạt đức nhẹ … không biết được là cái chứng cứ
+   nào là nó sẽ bị giáng cấp»; MAIN rule (2), law 2 / 4): MORE proof of the SAME charge raises its weight. Every «per» pieces (and witnesses) held beyond what the charge needs
+   (chNeed + chWitNeed) = one step up the ladder nhẹ → vừa → nặng (khất bổng / cấm túc → giáng một bậc → giáng + lãnh cung), never above «top» (tử tội only from a real
+   tuDeed / tuTgt, never from a count). Pieces exist only for real deeds (chCapC), so the steps follow what she really did (law 6a). jcharge chTierAt is the one reader
+   (the plaque / card preview, the punishment, phản tọa and the NPC accuser's warning, her and every NPC — law 1). */
+BAL.charge.more={per:2,top:"nang"};
 BAL.charge.tuDeed=["cyfake","catswap"];
 BAL.charge.tuTgt=["emp"];
 BAL.charge.ttProven="tu";/* MAIN 179 ruling 27/11 ~17:56Z: tư thông PROVEN (j22 ttExposed: caught, its letter, the book) = tử tội; suspected (charge road) stays C.tt.tier */

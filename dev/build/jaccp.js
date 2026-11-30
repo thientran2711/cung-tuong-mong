@@ -20,7 +20,7 @@ ACCP.tag=tagHTML;
 /* the facts behind one accuse row of consort v (null = not an accuse row) */
 function fact(v,n){const t=T(n).replace(/\s·\s(nhẹ|vừa|nặng)$/,"");
  if(/^(Tố giác|Xử tội|Trình Hoàng hậu)/.test(t)){if(typeof accrNeed!=="function")return null;const N=accrNeed(v);
-  const crime=N.c&&typeof chName==="function"?chName(N.c).toLowerCase():"";
+  const crime=N.c&&typeof chName==="function"?chName(N.c).toLowerCase()+(N.have>0&&typeof chTierBy==="function"?` (${punTierN(chTierBy(S,v,N.c))})`:""):""/* D-ACCUSE-TIER rule (1): the weight her proof carries (jcharge chTierAt) */;
   if(!N.c||(N.have<=0&&N.w<=0))return{crime,none:true,pf:{n:N.have|0,m:N.need|0,none:true}};
   const P=[[N.have>=N.need?"g":"r",`Chứng cứ ${N.have}/${N.need}`]];if(N.wn>0)P.push([N.w>=N.wn?"g":"r",`Nhân chứng ${N.w}/${N.wn}`]);return{crime,P,pf:{n:N.have|0,m:N.need|0,w:N.w|0,wm:N.wn|0}}}
  if(/^Tố xa xỉ/.test(t)){let c=null;try{c=typeof xxCause==="function"?xxCause(S,v):null}catch(e){}return c?{P:[["g","Chứng cứ: đã thấy"]],pf:{n:1,m:1,seen:true}}:{none:true,see:1,pf:{n:0,m:1,none:true}}}
@@ -30,7 +30,8 @@ ACCP.fact=fact;
 /* for the ONE kit act card (KK93 review/kit-act-card, a.proof={n,m}): the proof count of an accuse act on consort v by act id
    (a:accuse · e:judge · a:trinhhh → the charge she is closest to; a:xx / a:vp → what she saw). null = not an accuse act. Numbers = jcharge (law 4). */
 function accpProof(v,id){try{const k=String(id||"").replace(/^[ae]:/,"");if(!v)return null;
- if(["accuse","judge","trinhhh"].includes(k)){const N=accrNeed(v);return{n:N.have|0,m:N.need|0,w:N.w|0,wm:N.wn|0,crime:N.c&&typeof chName==="function"?chName(N.c).toLowerCase():"",none:!N.c||(N.have<=0&&N.w<=0)}}
+ if(["accuse","judge","trinhhh"].includes(k)){const N=accrNeed(v);const x=N.c&&typeof chTierBy==="function"?chTierBy(S,v,N.c):null,mo=N.c&&typeof chMore==="function"?chMore(S,v,N.c):null;
+  return{n:N.have|0,m:N.need|0,w:N.w|0,wm:N.wn|0,crime:N.c&&typeof chName==="function"?chName(N.c).toLowerCase():"",x:x?punTierN(x):"",pen:x?chPenShort(v,N.c,S,x):"",up:mo?{k:mo.k,x:punTierN(mo.x)}:null,none:!N.c||(N.have<=0&&N.w<=0)}}/* D-ACCUSE-TIER: weight + penalty + next step for the one act card */
  if(k==="xx"||k==="vp"){let c=null;try{c=k==="xx"?xxCause(S,v):wdCause(S,v)}catch(e){}return{n:c?1:0,m:1,w:0,wm:0,crime:k==="xx"?"ăn mặc xa xỉ":"ăn mặc sai phẩm",none:!c,seen:!!c}}
  return null}catch(e){return null}}
 window.accpProof=accpProof;

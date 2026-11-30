@@ -24,6 +24,19 @@ function chTier(t,c){const C=chC(c);if(!C)return"nhe";if(t){const D=chDeedMap(t)
 function chTierN(t,c){return punTierN(chTier(t,c))}
 /* «tội X (nặng)» — every place that names a charge with its pieces shows its weight */
 function chNameW(t,c){return `${chName(c)} (${chTierN(t,c)})`}
+/* ---------- D-ACCUSE-TIER (owner OD 29/11 ~23:50Z; MAIN rules (1)–(4); BAL.charge.more): ONE reader of the weight a charge carries WITH the proof presented ----------
+   chTier = the charge's own weight (it sets how many pieces are needed); chTierAt = the weight it is PUNISHED at: every BAL.charge.more.per pieces + witnesses beyond the
+   need = one step up (nhẹ → vừa → nặng, never above more.top; tử tội stays tử tội). Read by the preview (plaque / card / evidence rows / NPC warning) AND by the
+   punishment (chPunish via CHX, phản tọa chBack) — the same numbers, her and every NPC (law 1, law 4). */
+function chTierAt(t,c,n,w){const b=chTier(t,c);if(b==="tu"||!chC(c))return b;const O=chB().tierOrd,M=chB().more||{per:99,top:b};const i0=O.indexOf(b),top=Math.max(i0,O.indexOf(M.top));
+ const ex=Math.max(0,(n|0)-chNeed(t,c))+Math.max(0,(w|0)-chWitNeed(t,c));return O[Math.min(top,i0+Math.floor(ex/Math.max(1,M.per)))]}
+/* the weight if holder a presented what she holds on t's charge c now */
+function chTierBy(a,t,c){if(!a||!t||a===t)return chTier(t,c);return chTierAt(t,c,chHave(a,t,c),chWit(a,t,c))}
+/* the weight of the case running now (CHX: Tố giác / Xử tội / Trình Hoàng hậu / every road that sets CHX before chPunish), else the charge's own */
+function chXNow(t,c){const X=CHX;if(X&&X.t===t&&X.c===c){if(X.x)return X.x;const w=X.w!=null?X.w:(CHWS&&CHWS.h===X.a&&CHWS.t===t&&CHWS.c===c?CHWS.w:chWit(X.a,t,c));return chTierAt(t,c,X.n,w)}return chTier(t,c)}
+/* how many more pieces raise the weight one step, and only when that many still exist (her real deeds, chCapC; law 6a): {k, x} or null */
+function chMore(a,t,c){if(!a||!t||a===t||!chC(c))return null;const O=chB().tierOrd,M=chB().more||{};const x=chTierBy(a,t,c);if(x==="tu"||O.indexOf(x)>=O.indexOf(M.top))return null;
+ const n=chHave(a,t,c);for(let k=1;k<=(M.per|0)*2;k++){if(n+k>chCapC(t,c))return null;const y=chTierAt(t,c,n+k,chWit(a,t,c));if(y!==x)return{k,x:y}}return null}
 /* band (0..6, the 7 equal odds bands) → the middle odds of that band */
 function chBandO(b){const K=BAL.odds.cut,lo=BAL.odds.lo,hi=BAL.odds.hi;b=Math.max(0,Math.min(K.length,b|0));const a=b===0?lo:K[b-1],z=b===K.length?hi:K[b]-1;return Math.round((a+z)/2)}
 /* the target's real deeds per charge (memo per day and ledger size) */
@@ -149,10 +162,10 @@ accOK=function(a,t){return chOK(a,t)&&(rkOf(t)<7||rkOf(a)>=3)};
 accNeed=function(t,h){h=h||S;const c=(h&&t&&h!==t&&chChase(h,t))||"vp";return chNeed(t,c)};
 (function(){const o0=oAccuse;oAccuse=function(a,t){const c=chReady(a,t);const n=c?chHave(a,t,c):0,g=evG(a,t);return oddsCl(Math.round(o0.apply(this,arguments)+(n-g)*BAL.charge.accW))/* the charge's own pieces weigh, not the total */}})();
 /* the punishment a proven charge brings (one punishment, D1 punish-reason; NPC and player alike) */
-function chPunTxt(t,c){const C=chC(c);if(!C)return"bị phạt";const x=chTier(t,c);const m=typeof punishMonths==="function"?punishMonths():1;
+function chPunTxt(t,c,a,x){const C=chC(c);if(!C)return"bị phạt";x=x||(a?chTierBy(a,t,c):chTier(t,c));const m=typeof punishMonths==="function"?punishMonths():1;
  if(x==="nhe")return C.lite==="bong"?`bị phạt bổng ${BAL.charge.fine} lượng`:`bị cấm túc ${m} tháng`;return punTierTxt(t,x)}
 /* PUNISH-TIER: the one penalty of a proven charge = its WEIGHT (chTier) — jpun punTier, the same for every rank (vừa = giáng + lãnh cung, nặng = ban chết) */
-function chPunish(t,c,why,by,x){return chPunishX(t,c,why,by,x||chTier(t,c),false)}/* x (optional): a set weight — row 12 r3: the jaccw «Nhẹ · Nhận tội trước» of a held chPunish (one step lighter, its extras kept) */
+function chPunish(t,c,why,by,x){return chPunishX(t,c,why,by,x||chXNow(t,c),false)}/* x (optional): a set weight — row 12 r3: the jaccw «Nhẹ · Nhận tội trước» of a held chPunish (one step lighter, its extras kept) */
 /* x = the weight; back = PHẢN TỌA on the accuser (no seizure of her things: the pieces were about the other one) */
 function chPunishX(t,c,why,by,x,back){const C=chC(c);if(!C||!t)return;let W=back?why:`${why} (tội ${chName(c).toLowerCase()})`;const a=typeof punWho==="function"?punWho(by):by;
  /* REPEAT (BAL.charge.rep): the n-th nhẹ conviction within win wk() counts as vừa (her and an NPC) */
@@ -166,13 +179,13 @@ function chPunishX(t,c,why,by,x,back){const C=chC(c);if(!C||!t)return;let W=back
  punTier(t,x,W,a)}finally{PUNT=pt}}
 /* PHẢN TỌA (OD 26/11 ~19:50Z, 诬告反坐): a failed accusation of t for charge c puts that charge's weight back on accuser a — everyone, her too (law 1) */
 let CHBACK=null;
-function chBack(a,t,c,n){if(!a||!t||!c)return;const x=chTier(t,c);const pb=CHBACK;CHBACK={a,t,c,n:n|0};try{chPunishX(a,c,`tố ${NM(t)} tội ${chName(c).toLowerCase()} không thành, bị phản tọa`,t,x,true)}finally{CHBACK=pb}}
+function chBack(a,t,c,n){if(!a||!t||!c)return;const x=chXNow(t,c);const pb=CHBACK;CHBACK={a,t,c,n:n|0,x};try{chPunishX(a,c,`tố ${NM(t)} tội ${chName(c).toLowerCase()} không thành, bị phản tọa`,t,x,true)}finally{CHBACK=pb}}
 /* her phản tọa notice: «Chứng cứ» = the accusation that did not stand (never «không có chứng cứ» — the pieces were hers, about the other one) */
-(function(){if(typeof punEvTxt!=="function")return;const p0=punEvTxt;punEvTxt=function(a,t){const B=CHBACK;if(B&&(t||S)===B.a)return `lời tố của ${B.a===S?"ngươi":B.a.name} về tội ${chName(B.c).toLowerCase()} (${chTierN(B.t,B.c)}) không đứng vững; ${B.n} món chứng${CHWS&&CHWS.h===B.a&&CHWS.c===B.c&&CHWS.w?`, ${CHWS.w} nhân chứng`:""} bị hủy`;return p0.apply(this,arguments)}})();
+(function(){if(typeof punEvTxt!=="function")return;const p0=punEvTxt;punEvTxt=function(a,t){const B=CHBACK;if(B&&(t||S)===B.a)return `lời tố của ${B.a===S?"ngươi":B.a.name} về tội ${chName(B.c).toLowerCase()} (${punTierN(B.x||chTier(B.t,B.c))}) không đứng vững; ${B.n} món chứng${CHWS&&CHWS.h===B.a&&CHWS.c===B.c&&CHWS.w?`, ${CHWS.w} nhân chứng`:""} bị hủy`;return p0.apply(this,arguments)}})();
 /* TỰ THÚ / LIE (BAL.charge.conf): she confesses before the verdict → one step lighter; a lie under a proven charge → one step heavier */
-function chConfess(t,c,why,by){if(!t||!c)return;chPunishX(t,c,`${why} (tự thú, giảm một bậc tội)`,by,punStep(chTier(t,c),-chB().conf.down),false)}
-function chLie(t,c,why,by){if(!t||!c)return;chPunishX(t,c,`${why} (chối tội mà bị vạch, tăng một bậc tội)`,by,punStep(chTier(t,c),chB().conf.up),false)}
-function chBackTxt(a,t,c){if(!a||!t||!c)return"";const x=chTier(t,c),C=chC(c);const w=x==="nhe"?(C.lite==="bong"?`bị phạt bổng ${BAL.charge.fine} lượng`:`bị cấm túc ${punishMonths(1)} tháng`):punTierTxt(a,x);return `phản tọa tội ${punTierN(x)}: ${a===S?"ngươi":a.name} ${w}`}
+function chConfess(t,c,why,by,x){if(!t||!c)return;chPunishX(t,c,`${why} (tự thú, giảm một bậc tội)`,by,punStep(x||chTierBy(by,t,c),-chB().conf.down),false)}
+function chLie(t,c,why,by,x){if(!t||!c)return;chPunishX(t,c,`${why} (chối tội mà bị vạch, tăng một bậc tội)`,by,punStep(x||chTierBy(by,t,c),chB().conf.up),false)}
+function chBackTxt(a,t,c,x){if(!a||!t||!c)return"";x=x||chTierBy(a,t,c);const C=chC(c);const w=x==="nhe"?(C.lite==="bong"?`bị phạt bổng ${BAL.charge.fine} lượng`:`bị cấm túc ${punishMonths(1)} tháng`):punTierTxt(a,x);return `phản tọa tội ${punTierN(x)}: ${a===S?"ngươi":a.name} ${w}`}
 /* charge-followups (b) — table A extras beside the one punishment (numbers BAL.charge.uhPay / mcFire; NPC and her alike, law 1):
    Ức hiếp quấy phá → she pays bạc to each person she harmed; Mua chuộc người hầu → the servants she bought are dismissed (asOut "expel").
    The rows go into her notice (punRows) under the punishment; an NPC's case goes to the log. */
@@ -214,7 +227,7 @@ function chSrvEnd(o){if(!o||typeof isSrv!=="function"||!isSrv()||S.dead)return;S
 function chExtras(t,c){const R=[];try{const a=c==="uh"?chUhPay(t):c==="mc"?chMcFire(t):null;if(a)R.push(a)}catch(e){console.error("chExtras",e)}return R}
 (function(){if(typeof punRows!=="function")return;const r0=punRows;punRows=function(o){const R=r0.apply(this,arguments);if(CHPX&&CHPX.length)for(const x of CHPX)R.push([x[0],punEsc(x[1])]);return R}})();
 (function(){const c0=chPunish;chPunish=function(t,c,why,by){if(!t||(c!=="uh"&&c!=="mc"))return c0.apply(this,arguments);const px=CHPX,sx=CHSRV;CHSRV=null;CHPX=chExtras(t,c);let me=null;try{return c0.apply(this,arguments)}finally{CHPX=px;me=CHSRV;CHSRV=sx;if(me)chSrvEnd(me)/* O1: her ending after the guilty one's punishment is written */}}})();
-(function(){const t0=chPunTxt;chPunTxt=function(t,c){const r=t0.apply(this,arguments);return c==="uh"?`${r}, bồi bạc cho người bị hại`:c==="mc"?`${r}, người hầu bị mua bị đuổi khỏi cung`:r}})();
+(function(){const t0=chPunTxt;chPunTxt=function(t,c,a,x){const r=t0.apply(this,arguments);return c==="uh"?`${r}, bồi bạc cho người bị hại`:c==="mc"?`${r}, người hầu bị mua bị đuổi khỏi cung`:r}})();
 /* charge-followups (c): «Trình Hoàng hậu» weighs the pieces of the proven charge (BAL.charge.trinh), never the total (jaudit card, j78) */
 function chTrinhO(a,t,q){const B=chB().trinh,c=chReady(a,t);return B.base+aff(q,a)/B.affD+(c?chHave(a,t,c):0)*B.per}
 /* the accusation act itself (j8 «Tố giác»): the full charge only; its pieces are spent, the others kept */
@@ -233,21 +246,21 @@ function chTrinhO(a,t,q){const B=chB().trinh,c=chReady(a,t);return B.base+aff(q,
 /* «Trình Hoàng hậu» (rv: the live executor is jaudit T.f → jrcv rcvJudge — her card when she is the Hoàng hậu, the same options for an NPC queen):
    one full charge — only its pieces are spent, and «Xét tội theo chứng cứ» punishes by that charge (as Tố giác / Xử tội), even when she decides later */
 (function(){const T=ACT.trinhhh;if(!T)return;const f0=T.f;T.f=function(a,t){const c=chReady(a,t);if(!c){if(t)t.chTr=null;return f0.apply(this,arguments)}
- const n=chHave(a,t,c);t.chTr={a:key(a),c,n};const ps=CHSKIP;CHSKIP={a,t,c,n};try{return f0.apply(this,arguments)}finally{CHSKIP=ps}}})();
+ const n=chHave(a,t,c);t.chTr={a:key(a),c,n,x:chTierBy(a,t,c)};const ps=CHSKIP;CHSKIP={a,t,c,n};try{return f0.apply(this,arguments)}finally{CHSKIP=ps}}})();
 (function(){const p0=punish;punish=function(p,why,sev){if(p&&typeof p==="object"&&p.chTr&&why==="bị Hoàng hậu xét tội theo chứng cứ"){const z=p.chTr;p.chTr=null;
- const a=byKey(z.a);const px=CHX;CHX={a,t:p,c:z.c,n:z.n};try{chPunish(p,z.c,why,a||queenP())/* AI TỐ = the one who presented the proof */}finally{CHX=px}return}return p0.apply(this,arguments)}})();
+ const a=byKey(z.a);const px=CHX;CHX={a,t:p,c:z.c,n:z.n,x:z.x||null};try{chPunish(p,z.c,why,a||queenP())/* AI TỐ = the one who presented the proof */}finally{CHX=px}return}return p0.apply(this,arguments)}})();
 /* WHICH EVIDENCE in her notice: the charge and each piece behind it (jpun punEvTxt) */
 (function(){if(typeof punEvTxt!=="function")return;const p0=punEvTxt;punEvTxt=function(a,t){t=t||S;if(!a||!CHX||CHX.a!==a||CHX.t!==t)return p0.apply(this,arguments);
  const D=chDeedMap(t)[CHX.c];const DL=((D&&D.list)||[]).filter(d=>d&&d.x);const PK=(chC(CHX.c)||{}).pk||[];const L=[];/* rv: one line per piece, «deed · kind» (table A rule 4) */
  for(let i=0;i<CHX.n&&DL.length;i++)L.push(`${DL[i%DL.length].x}${PK.length?" · "+PK[i%PK.length]:""}`)
  L.splice(0,L.length,...pieceFold(L).slice(0,BAL.pun.evShow).map(([x,n])=>pieceN(x,n)));/* RV-163D §1: identical pieces of one deed fold into one «… (N món)» */
  const ws=CHWS&&CHWS.h===a&&CHWS.t===t&&CHWS.c===CHX.c?CHWS:null;const WS=ws?ws.w:0;const WL=ws?chWitNames(t,CHX.c,ws.ids||[]):[];/* REAL-PROOF: each witness by name */
- return `tội ${chName(CHX.c).toLowerCase()} (${chTierN(t,CHX.c)}), ${CHX.n} món chứng${L.length?": "+L.join("; "):""}${WS?`; ${WS} nhân chứng${WL.length?": "+WL.join("; "):""}`:""}`}})();
+ return `tội ${chName(CHX.c).toLowerCase()} (${punTierN(chXNow(t,CHX.c))}), ${CHX.n} món chứng${L.length?": "+L.join("; "):""}${WS?`; ${WS} nhân chứng${WL.length?": "+WL.join("; "):""}`:""}`}})();
 if(typeof PUNK==="object")PUNK.phat="Phạt bổng";
 /* «phat» Hình phạt row: jpun punRows (PUNISH-TIER: before the tier rows) */
 /* ---------- the evidence lines for the cards ---------- */
 /* «Tư thông 2/3 · Vượt phẩm 1/1» — every charge she holds a piece of */
-function chLine(h,t){if(!h||!t||h===t)return"";const m=chSync(h,t),W=chWitS(h,t);return chB().order.filter(c=>(m[c]||0)>0||chWitL(W,c).length>0).map(c=>{const w=chWitTxt(h,t,c);return `${chNameW(t,c)}: chứng cứ ${m[c]||0}/${chNeed(t,c)}${w?`, ${w.toLowerCase()}`:""}`}).join(" · ")}
+function chLine(h,t){if(!h||!t||h===t)return"";const m=chSync(h,t),W=chWitS(h,t);return chB().order.filter(c=>(m[c]||0)>0||chWitL(W,c).length>0).map(c=>{const w=chWitTxt(h,t,c);return `${chName(c)} (${punTierN(chTierBy(h,t,c))}): chứng cứ ${m[c]||0}/${chNeed(t,c)}${w?`, ${w.toLowerCase()}`:""}`}).join(" · ")}
 function chNeedTxt(h,t,c){const L=chLine(h,t);if(c){const wn=chWitNeed(t,c);return `cần ${chNeed(t,c)} chứng cứ tội ${chName(c).toLowerCase()}, tội ${chTierN(t,c)} (có ${chHave(h,t,c)})${wn?`, và ${wn} nhân chứng (có ${chWit(h,t,c)})`:""}`}
  return L?`chưa đủ chứng một tội: ${L}`:`chưa có chứng cứ về ${chWho(t,"ngươi")}`}
 kitWhyEv=function(a,n){return a?chNeedTxt(S,a):`thiếu chứng cứ`};
@@ -257,7 +270,10 @@ function chTocao(h,t){for(const c of ["uh","il","vp"])if(chReady(h,t,c))return c
 function chHitDeed(t){const x=(CHLAST&&CHLAST.tries||[]).filter(z=>z.hit).pop();if(!x)return null;const D=chDeedMap(t)[x.c];return D&&D.list[0]||null}
 /* evidence card rows (kit fact rows): one row per charge she holds a piece of — pieces / need, and the next search's odds word */
 function chRows(h,t){if(!h||!t||h===t)return[];const m=chSync(h,t),W=chWitS(h,t);const ag=h===S?S.maid:null;return chB().order.filter(c=>(m[c]||0)>0||chWitL(W,c).length>0).map(c=>{const need=chNeed(t,c),n=m[c]||0;const w=chWitTxt(h,t,c);const x=`Chứng cứ ${n}/${need}${w?` · ${w}`:""}`;/* ONE line per charge (OD 27/11 ~00:13Z): «Chứng cứ a/b · Nhân chứng c/d» + the odds word */
- return [chNameW(t,c),chReady(h,t,c)?`${x} · đủ để tố`:`${x} · Tìm chứng: ${word(chFind(h,t,c,ag).o)}`]})}
+ const ready=chReady(h,t,c);const P=`Phạt: ${chPenShort(t,c,h)}`,mo=chMore(h,t,c);const up=mo?` · thêm ${mo.k} chứng cứ thì thành mức ${punTierN(mo.x)}`:"";
+ return [`${chName(c)} (${punTierN(chTierBy(h,t,c))})`,ready?`${x} · đủ để tố · ${P}${up}`:`${x} · Tìm chứng: ${word(chFind(h,t,c,ag).o)} · ${P}`]})}
+/* the penalty in short words for a row / plaque («khất bổng 20 lượng», «cấm túc 1 tháng», «giáng một bậc», «giáng một bậc, đày lãnh cung») */
+function chPenShort(t,c,a,x){return String(chPunTxt(t,c,a,x)).replace(/^bị /,"").replace(/ và đày vào lãnh cung/,", đày lãnh cung").replace(/^đày vào /,"đày ")}
 /* the short word for a picker sub-line, and the one plain paragraph that says what decides it (the search dialog) */
 function chFindWord(h,t,ag){if(!h||!t||h===t)return"";const c=chChase(h,t);return `Tìm chứng: ${word(chFind(h,t,c||"hd",ag).o)}`}
 function chHowTxt(h,ag){const B=chB(),n=+h.mat||0;return `«Tìm chứng» là may rủi của một lần dò: có tìm ra một món chứng cứ hay không. Tội nhẹ dấu vết dễ lộ, tội nặng giấu kỹ; ${chWho(h,"Ngươi")} có Tâm cơ ${h.tamco||0}: hơn người bị dò thì dễ tìm, kém thì khó tìm; ${chWho(h)} có ${n} tai mắt (từ ${B.matMid} người trở lên thì dễ hơn), cài được người trong cung nàng thì dễ hơn nữa; cung từ ${RANKS[B.guardRk].n} trở lên canh nghiêm hơn; ${ag&&ag.name?ag.name+" chỉ giúp được chút ít; ":""}mỗi lần dò hụt, lần sau dễ hơn.`}
@@ -277,7 +293,7 @@ let CHBY=null;
    chTocao, Bóc chuyện tư tình = tư thông: its pieces (chHave) and its punishment (chPunTxt) — never the total, never BAL.eff.j30.evF / j78.evF_2. */
 const CH_USE={accuse:(a,t)=>chReady(a,t),trinhhh:(a,t)=>chReady(a,t),judge:(a,t)=>chReady(a,t),tocao:(a,t)=>chTocao(a,t),expose:(a,t)=>chOK(a,t,"tt")?"tt":null};
 function chUse(k,a,t){const f=CH_USE[k];if(!f||!a||!t||a===t)return null;let c=null;try{c=f(a,t)}catch(e){}return c?{c,n:chHave(a,t,c)}:null}
-function chUseTxt(k,a,t){const u=chUse(k,a,t);return u?`Chứng cứ ${balSg(-u.n)} (tội ${chName(u.c).toLowerCase()}, ${chTierN(t,u.c)})`:null}
+function chUseTxt(k,a,t){const u=chUse(k,a,t);return u?`Chứng cứ ${balSg(-u.n)} (tội ${chName(u.c).toLowerCase()}, ${punTierN(chTierBy(a,t,u.c))})`:null}
 /* PUNISH-TIER: what a failed Tố giác of t costs her (the same as the act: base Danh + PHẢN TỌA of the ready charge) */
 function chFailDanh(){return BAL.eff.j8.accuseFailDanh}
 /* act-card3 (OD 29/11 ~20:31Z «false accusation → Đức/Danh loss», law 3/4): ONE cost of a failed accusation on EVERY road (Tố giác accuse, Trình Hoàng hậu trinhhh, a judge's «Bác chứng cứ»), for her and every NPC (law 1); the plaque's Mất line = chFailTxt (never «… 0») */
@@ -285,7 +301,19 @@ function chFailFx(){return{danh:BAL.eff.j8.accuseFailDanh,duc:-BAL.actDuc.accuse
 function chFailAp(a){if(!a)return;const F=chFailFx();ap(a,{danh:F.danh});if(typeof ducAdd==="function")ducAdd(a,F.duc,"tố giác không thành");else ap(a,{duc:F.duc})}
 function chFailTxt(){const F=chFailFx();return `Đức ${balSg(F.duc)}, Danh ${balSg(F.danh)}`}
 function chFailPun(t,a){a=a||S;const c=t?chReady(a,t):null;return c?chBackTxt(a,t,c):""}
-function chWinTxt(k,a,t,W){const u=chUse(k,a,t);return u?`${W||NM(t)} ${chPunTxt(t,u.c)}`:null}
+/* D-ACCUSE-TIER rule (3) (owner OD 29/11 ~23:50Z «Có đứa thì bị cấm túc, có đứa thì không»): every reason that makes the penalty of weight x on t lighter, held or
+   nothing — read from the same state the punishment core reads (jpun punPreg / punTwice / punGiang rank floor / punCold «already inside»), before it falls.
+   [] = it falls as the weight says. Named in the result line, her notice («Giảm / hoãn» row) and the NPC log (law 1). */
+function chLiteWhy(t,x){const L=[];if(!t||!x)return L;const me=t===S,out=me?!!S.out:!!t.out,W=me?"ngươi":t.name;
+ if(out&&(x==="vua"||x==="nang"))return [`${W} đã ở lãnh cung: không giáng, không đày thêm`];
+ if(x!=="nhe"&&typeof punPreg==="function"&&punPreg(t))return [`${W} đang mang long thai: hình phạt hoãn đến sau khi sinh`];
+ if(x==="vua"){const r=t.queen?7:rkOf(t);if(r<=0)L.push(`${W} đã ở phẩm thấp nhất, không giáng được: chỉ bị cấm túc`);else if(typeof punTwice==="function"&&punTwice(t))L.push(`${W} vừa chịu phạt trong ${BAL.pun.gapDays} ngày qua, không phạt hai lần: chỉ bị cấm túc`)}
+ if((x==="vua"||x==="nang")&&(t.queen||rkOf(t)>=7))L.push(`${W} mất ghế Hoàng hậu`);
+ return L}
+/* rule (4) law 3: a failed accusation says what the accuser loses and why it failed (the odds word she saw, the judge who did not believe it) */
+function chFailWhy(a,t,c,o,x,J){const me=a===S;const loss=[chFailTxt(),`${me?NM(t):t===S?"ngươi":NM(t)} thù ${balSg(BAL.eff.j8.f_6)}`,"chứng cứ của tội ấy bị hủy"];const back=c?chBackTxt(a,t,c,x):"";
+ return `Mất: ${loss.join(", ")}${back?`; ${back}`:""}. Vì sao: ${J||judgeName(t)} không tin lời tố${o!=null?` (khả năng ${word(oddsCl(o)).toLowerCase()})`:""}.`}
+function chWinTxt(k,a,t,W){const u=chUse(k,a,t);return u?`${W||NM(t)} ${chPunTxt(t,u.c,a)}`:null}
 (function(){if(typeof AOUT!=="object")return;for(const k of ["accuse","tocao"]){const d=Object.getOwnPropertyDescriptor(AOUT,k);const base=()=>d?(d.get?d.get.call(AOUT):d.value):null;
  try{Object.defineProperty(AOUT,k,{configurable:true,enumerable:true,get(){const b=base()||["",""];const t=typeof J78==="object"&&J78.cardV;const w=t?chWinTxt(k,S,t,j78who(t)):null;/* E-GAIN3b law 3: the target's punishment is HER gain (explicit green, kit KP12 — the kit reads «bị giáng / cấm túc» as red) + her real Danh (accuse: j8 accuseDanh; tocao: j30 f danhTocao) */const f=k==="accuse"&&t?`${chFailTxt()}, thù ${balSg(BAL.eff.j8.f_6)}, chứng cứ bị hủy${chFailPun(t)?"; "+chFailPun(t):""}`:b[1];const dn=k==="accuse"?BAL.eff.j8.accuseDanh:BAL.eff.j30.danhTocao;const w0=w||(k==="tocao"&&!(b[0])?"nàng chịu phạt theo tội ấy":"");return w0?[`<span class="g">${w0}</span>; Danh ${balSg(dn)}`,f]:[b[0],f]}})}catch(e){}}})();
 /* split-merge B1/B3/P6 (owner 26/11 ~21:00Z «hạn chế tách 1 việc», 27/11 ~00:46Z one matter = one road, ~01:00Z general button + specific true result):
