@@ -1053,7 +1053,7 @@ RV-E2-31 (reviewer review/e2-excess b6f9b0318f rows 11+12 + small check review/l
 F-RV4 (reviewer review/f-origin bd9c3a25) | reports/F-RV4.md | session_01UV1SziLi5ej1R8vTDYsZSF (opus, FOREMAN F c1) | RUNNING | 30/11 19:35Z
 E2-HOME-GUEST-2 (fix RV-E2-28 FAIL 1–5: actLineRaw warning, real tea, other palaces' servants, BAL must-visit list, real thiện cảm number) | review/e2-home-guest (base e2-home-guest-rv-e2 3090afe5) | session_01DgYSWpKT6uekf5HotqCTCp (opus, Foreman E2 c4) | DONE RV READY cd9078e0 (archived) | 30/11 19:35Z
 F-RV5 (reviewer review/f-item-use 51430372 part a) | reports/F-RV5.md | session_01UV1SzjtVnm6kfxks8ALXZh (sonnet, FOREMAN F c1) | RUNNING | 30/11 19:50Z
-E2-EV-TIER7-2 (fix RV-E2-29 FAIL: mg67 true-dupes only, RDHP identity, j70 «Hạ độc ngay» twin) | review/e2-ev-tier7 (base e2-ev-tier7-rv-e2 020ac049) | session_01DgYSWnxx2rhMXZDcqU9vZF (opus, Foreman E2 c4) | RUNNING | 30/11 19:47Z
+E2-EV-TIER7-2 (fix RV-E2-29 FAIL: mg67 true-dupes only, RDHP identity, j70 «Hạ độc ngay» twin) | review/e2-ev-tier7 (base e2-ev-tier7-rv-e2 020ac049) | session_01DgYSWnxx2rhMXZDcqU9vZF (opus, Foreman E2 c4) | DONE RV READY 8c08a2ff (archived) | 30/11 19:47Z
 E2-LDX-W0 (queue (a) ldX W0 zero-prize filter + family; (b) CA-E5 check report-only) | review/e2-ldx-w0 (on le1-bundle-2 2c058f7b) | session_01DgYSWptWgxEfySfGzpqZuH (sonnet, Foreman E2 c4) | DONE RV READY 60d239a8; CA-E5 already on LIVE (archived) | 30/11 19:48Z
 F-RV6 (reviewer review/f-tut b2da78b8, play-stopper) | reports/F-RV6.md | session_01UV1Szj3spgaqT8uKqXhtR8 (opus, FOREMAN F c1) | RUNNING | 30/11 20:06Z
 RV-E2-32 (reviewer review/e2-ldx-w0 60d239a8) | reports/e2-ldx-w0-rv-e2.md | session_01DgYSWnDCkkZZShGjqdecrY (sonnet, Foreman E2 c4) | DONE PASS 60d239a8 (archived) | 30/11 20:25Z
@@ -1069,3 +1069,4 @@ SS-TAG-B (STORY-SPINE step 7, origins 6–9) | review/ss-tag-b | session_01964iz
 F-RV7 (reviewer review/f-item-use-b2 5b89f27a) | reports/F-RV7.md | session_01UV1SziRTL7r4yo6b8GTYVW (opus, FOREMAN F c1) | RUNNING | 30/11 21:46Z
 E2-N23 (TASKS_OPEN N23 toilette mock: check first, finish only what is missing) | review/e2-n23-toilette | session_01DgYSWnBqegvTXXmSv5htuM (opus, Foreman E2 c4) | RUNNING | 30/11 21:48Z
 E2-HOME-GUEST-3 (fix RV-E2-34 FAIL: one visit one card, tea at tap + stack count, must-visit both ways, applied deltas, robot dead paths) | review/e2-home-guest (base e2-home-guest-rv2-e2 5f375440) | session_01DgYSWoynfBR6ic2TYXKaoF (opus, Foreman E2 c4) | RUNNING | 30/11 21:48Z
+RV-E2-35 (re-reviewer review/e2-ev-tier7 8c08a2ff) | reports/e2-ev-tier7-rv2-e2.md | session_01DgYSWmW1mhN2YUWxrQXBdm (opus, Foreman E2 c4) | RUNNING | 30/11 22:07Z
