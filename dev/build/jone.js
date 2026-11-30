@@ -20,12 +20,16 @@ const TI=["nhẹ","vừa","nặng"];
 /* ---------- the table: mode, harm (equal chance) or favour (best odds), tiers by member id or name ---------- */
 /* t: [[tier, RegExp on the member NAME | "<id>" , …], …] — read after the row's own tiers (jdoor J2 / jamove dl) */
 const M={
- talk:{mode:"one",pref:"mend"},                       /* MAIN 168 Q3: ONE auto topic; «Tạ lỗi» first while she bears a grudge (j9 offers it only then) */
- gh:{mode:"tier",t:[["nhẹ",/^(Ghé chơi|Mượn son phấn)/],["vừa",/^(Giúp đỡ nàng|Giúp chăm thú nuôi)/,"a:petcare"],["nặng",/^Tặng quà/,"a:gift"]]},
+ talk:{mode:"one",pref:"mend"},hc:{mode:"one",pref:"mend"},/* TALK-MERGE: the Hoàng hậu talk row (same topics, «Hầu chuyện») */                       /* MAIN 168 Q3: ONE auto topic; «Tạ lỗi» first while she bears a grudge (j9 offers it only then) */
+ /* TALK-MERGE (OD 30/11 ~01:37Z/~01:41Z, MAIN 210): the talk side of a consort = ONE flat set NHẸ talk · VỪA «Giúp đỡ nàng» · NẶNG «Tặng quà»;
+    the «Giao hảo» door (its own nhẹ/vừa/nặng beside the talk) is cut: Ghé chơi → talk, Mượn son phấn → the «Cầu xin» set (jtalkset), gift → «tq» */
+ gh:{mode:"one",t:[["vừa",/^(Giúp đỡ nàng|Giúp chăm thú nuôi)/,"a:petcare"]]},
+ tq:{mode:"one",t:[["nặng",/^Tặng quà/,"a:gift"]]},
  kg:{mode:"one"},                                     /* SPLIT from gh: «Kết giao» (alliance = another result) */
- play:{mode:"tier",t:[["nhẹ",/^Cùng chơi/],["vừa",/^Thách đấu/]]},
+ /* the Emperor talk set: NHẸ «Hầu chuyện» (Tâng bốc · Nói thật lòng) · VỪA «Hiến nghệ» (Phô tài: her best art) · NẶNG «tk» (hầu cờ · đàn · dạo vườn · triều chính) */
  hau:{mode:"one",pref:"like"},
  pho:{mode:"one",pref:"art"},
+ tk:{mode:"one"},
  dl:{mode:"tier"},                                    /* jamove tiers: nhẹ cành hoa · vừa quà trong rương */
  so:{mode:"one"},so2:{mode:"tier",t:[["nhẹ",/^Hầu chuyện, xem lén/],["vừa",/^Xem sổ nguyệt sự/]]},
  dola:{mode:"tier",t:[["nhẹ",/^Nghe ngóng chung/],["vừa",/^Sai đi dò la/]]},
@@ -58,7 +62,8 @@ ONE.M=M;
 ONE.mode=k=>(M[k]&&M[k].mode)||"one";
 /* ---------- SPLIT: rows cut so their members stand alone (idempotent; jamove amRows may run later and re-add, so this runs before every use) ---------- */
 function fix(){
- const gh=DOOR.byK("gh");if(gh){gh.re=/^(Tặng quà|Giúp đỡ nàng|Giúp chăm thú nuôi của nàng|Mượn son phấn|Ghé chơi)/;if(gh.acts&&gh.acts.a)gh.acts.a=gh.acts.a.filter(k=>k!=="ally")}
+ const gh=DOOR.byK("gh");if(gh){gh.n="Giúp đỡ nàng";gh.rep="Giúp đỡ nàng";gh.h="Giúp đỡ nàng.";gh.solo=1;gh.re=/^(Giúp đỡ nàng|Giúp chăm thú nuôi của nàng)/;if(gh.acts&&gh.acts.a)gh.acts.a=gh.acts.a.filter(k=>k==="petcare")}
+ if(!DOOR.byK("tq"))DOOR.add({k:"tq",n:"Tặng quà",kinds:["rival","hh","chest","card"],rep:"Tặng quà",h:"Tặng quà cho nàng.",re:/^Tặng quà/,acts:{a:["gift"]},solo:1});
  if(!DOOR.byK("kg"))DOOR.add({k:"kg",n:"Kết giao",kinds:["rival","hh","chest","card"],rep:"Kết giao",h:"Kết giao với nàng.",re:/^Kết giao/,acts:{a:["ally"]},one1:1});
  const so=DOOR.byK("so");if(so)so.re=/^Xem sổ thị tẩm/;
  if(!DOOR.byK("so2"))DOOR.add({k:"so2",n:"Xem sổ nguyệt sự",kinds:["ksp"],rep:"Xem sổ nguyệt sự",h:"Xem sổ nguyệt sự: xem lén, hay lót tay.",re:/^(Xem sổ nguyệt sự|Hầu chuyện, xem lén sổ nguyệt sự)/});
