@@ -1017,7 +1017,7 @@ E2-N1-RIVAL-4 (fix RV-E2-19 FAIL 1; item 2 waits kit r5) | review/e2-n1-rival | 
 E2-FINISH (W4 notice-fix-w + W10 ev-decline-2 to RV READY) | review/notice-fix-w + review/ev-decline-2 | session_01DgYSWkTXfGi9j1YSTdbcQN (opus, Foreman E2 c2) | RUNNING | 30/11 15:22Z
 E2-N15-PHUC-4 (RV-E2-8 item 9 robot ±10 % + BAL.cd tune) | review/e-n15-phuc | session_01DgYSWkYSagxPSyDJLGLpgo (opus, Foreman E2 c2) | RUNNING | 30/11 15:24Z
 RV-D-1 (reviewer review/voice-sieve 7321eab2, ORDER MAIN 217) | review/voice-sieve-rvd | session_01964izDub7rivN5Bxj7XzQy (sonnet, Foreman D) | DONE PASS 9465e62e, archived | 30/11 15:35Z
-D-CHAIN (CHAIN-AUDIT CA-D1 Lời cảnh báo + CA-D3 plot on rival card + CA-D4 hộp bánh → news line) | review/d-chain | session_01964izGBDH3VwPa5GQSQu5r (opus, Foreman D) | RUNNING | 30/11 15:35Z
+D-CHAIN (CHAIN-AUDIT CA-D1 Lời cảnh báo + CA-D3 plot on rival card + CA-D4 hộp bánh → news line) | review/d-chain | session_01964izGBDH3VwPa5GQSQu5r (opus, Foreman D) | DONE SSK 734b2c22 (on d-evid-door a0eed564), archived | 30/11 15:35Z
 RV-E2-22 (reviewer review/e2-night-flow 67dfccee) | reports/e2-night-flow-rv-e2.md | session_01DgYSWo4PhnC3SRH1ASmof3 (opus, Foreman E2 c2) | RUNNING | 30/11 15:40Z
 | CLAIM B-KIT-TALK-2 (kit-talk-log keeper fix kitNameRank speaker + re-merge kit-tier-rows-r5 + K-TALK-API/HOLD/CARD/TAG for EV-TALK) | review/kit-talk-log | FOREMAN B child 3 session_01N1tNP4xbhZ7FChxNy4RCDN (seat opening) | RUNNING | 30/11 16:05Z |
 | CLAIM LC51 unit takeover (lc51-bundle f500fb80: act card TALK-MERGE rows FAIL 11, kk89b-wheel7, kk84 ring tags, kit-ring-item, kit-no-overlap; rebase on LIVE 5b9b98301) | review/lc51-b | FOREMAN B child 3 session_01N1tNP4xbhZ7FChxNy4RCDN (seat B-LC51-UNIT opening) | RUNNING | 30/11 16:05Z |
@@ -1034,3 +1034,4 @@ CLAIM L7 bundle-z perf (TASKS_OPEN OWNER SPLIT row F) | review/f-l7 | session_01
 CLAIM F-KHOST3 host-cover khideout options never dealt («Xử trí» s22r b22 + Nghỉ ngơi/Bắt mạch/Tin báo subfamily) | review/f-khost3 | session_01UV1SzkYqdRSfebv79e4Cde | RUNNING | 30/11 17:28Z
 RV-D-2 (BIG reviewer review/ev-choice3 5f95c72e) | review/ev-choice3-rvd | session_01964izGMDXfWxwDzc92shBp (opus, Foreman D) | RUNNING | 30/11 17:40Z
 RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e2.md | session_01DgYSWoD4rMgUhq2PvA1qv7 (opus, Foreman E2 c3) | RUNNING | 30/11 17:31Z
+RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | (opening, Foreman D root) | RUNNING | 30/11 17:45Z
