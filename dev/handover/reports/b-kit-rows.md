@@ -68,3 +68,10 @@ PASS: build reproduces, old save loads + plays, open 2731 ms, perf median of 3 n
 After merging LIVE 93b74df9: kit-tier-rows ALL PASS (Fold 154 / iPad 159 rows, every T = 0).
 
 KIT READY: review/kit-tier-rows-r1 553fd2e2 (on LIVE 93b74df9).
+
+## HANDOVER r2 (B-KIT-ROWS stops at ctx ~37 % of 1M; START 4 % + 40 % = 44 % would not hold r2 + its scans). Successor = next kit keeper, branch review/kit-tier-rows-r2 ON TOP of 553fd2e2:
+1. PLAQUE FACE (MAIN 213 order, FOREMAN_B_STATUS 04:52Z + E 05:28Z, btn-count-3011.md §v2 @1c94214d item 2): lifted plaques (button.kpk-b, jkpick btn → kitFocus.btn small line; jkpcard §98.20) show only odds + Tốn, Mất EMPTY on all 63 cards; door cards put tier odds in «Được». Every plaque (incl. the 19 Fold plaques with no card behind) shows Tốn / Được / Mất + odds word each in its own place (law 3). Reader to reuse: kitHint + the r1 reading rules (jk2b), never a second parser. Scan all 63 before/after, both devices. Foreman D/E seats E-N2-NIGHT / E-N3-THAI / E-N4-SERV wait on it.
+2. N8 markTxt band per set (NẶNG «+++»): jk2b markTxt / kitMk bands per flat set (BAL.mark.cut).
+3. ONE-door tier RANGE (OD L2896–L2897): jone tierRows shows the picked member m's line; build ONE kit range reader over T (Tốn per stat min–max, Được/Mất/Kèm union, odds range) as the row's x; WORD-CLEAR-2 door-face Tốn/Mất rows ride on it.
+Second kit hand B-KIT-IPAD (iPad-fit family) sends its kit diff to the keeper for OK. TALK-MERGE-2 «FLAT TIER SET TITLE» / span.ktw sign-off pending.
+Scratch (not in git): worktree /home/user/wt/kit-rows (branch r1), shots /home/user/wt/kr-shots, regression runner /home/user/wt/kr-scratch/reg.sh.
