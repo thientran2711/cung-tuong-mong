@@ -1024,3 +1024,4 @@ RV-E2-22 (reviewer review/e2-night-flow 67dfccee) | reports/e2-night-flow-rv-e2.
 | CLAIM WEAR-ROW plaques ticket (pop/panel/board person card plaques stay inside card floor, whole group) | review/kit-wear-plaque | FOREMAN B child 3 session_01N1tNP4xbhZ7FChxNy4RCDN (seat B-KIT-WEAR, opens when a seat frees) | CLAIMED | 30/11 16:05Z |
 | CLAIM CA-B1..CA-B4 (chain-audit B recs) | review/b-chain | FOREMAN B child 3 session_01N1tNP4xbhZ7FChxNy4RCDN (seat B-CHAIN, opens when a seat frees) | CLAIMED | 30/11 16:05Z |
 E2-PREG-TAPS (CA-E3 + CA-E4, MAIN 217 chain-audit) | review/e2-preg-taps | session_01DgYSWpGM4pcfs1xT8mGBrL (opus, Foreman E2 c2) | RUNNING | 30/11 15:57Z
+E2-EXCESS (N6 excess audit, OD L2893) | review/e2-excess | session_01DgYSWkistVVNMBTiouaJKY (opus, Foreman E2 c2) | RUNNING | 30/11 15:58Z
