@@ -163,4 +163,9 @@ current painting with an old one. The archive bucket has no Worker / public URL,
 - Read back later: `GET …/r2/buckets/ctm-img-archive/objects/<key>` (api.cloudflare.com), `tar -xf`.
 
 ### Phase 2 status
-- (running) upload started ~05:47Z.
+- **DONE ~06:20Z — B = 0, D = 0.** Bucket `ctm-img-archive`: **440 objects, 6 392.8 MB** = 368 B single objects + 71 D tar packs
+  (38 918 members) + `_map.json` (39 286 rows). Every PUT etag = local MD5 (0 mismatches, 0 errors); re-listing: 440/440 etags match,
+  0 missing. Spot check by content: packs 0000, 0035, 0070 downloaded, 3 102/3 102 members' MD5 = git blob MD5.
+- After phase 2, every image blob that ever existed in git history (43 750) has a byte-identical copy on Cloudflare
+  (A + C in `ctm-img`, B + D in `ctm-img-archive`). Nothing deleted, no history rewritten; `ctm-img` untouched.
+- Handover: none needed (task complete; worker stops). History slimming = separate planned step (CDN.md «Lịch sử git»).
