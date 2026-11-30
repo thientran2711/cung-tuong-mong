@@ -40,7 +40,7 @@ function covDanh(p,x,why){const n=covB().danh[x||"nhe"];if(!p||!n)return 0;try{w
 /* caught red-handed: the j85 «caught» Danh (her and every NPC, printed on the line) now reads the weight of the act being done (law 4: cover.danh;
    canon overwrite of the flat BAL.eff.j85.caughtDanh −5); a caught road outside an act = nhẹ */
 try{Object.defineProperty(BAL.eff.j85,"caughtDanh",{configurable:true,enumerable:true,get(){return covB().danh[COV.k?covTier(COV.k):"nhe"]}})}catch(e){}
-(function(){const p0=chPunishX;chPunishX=function(t,c,why,by,x,back){const r=p0.apply(this,arguments);try{const C=chC(c);if(t&&C&&!back&&!(x==="nhe"&&C.lite==="bong"))covDanh(t,x,why)}catch(e){}return r}})();
+(function(){const p0=chPunishX;chPunishX=function(t,c,why,by,x,back){const r=p0.apply(this,arguments);try{const C=chC(c);if(t&&C&&!back&&!(x==="nhe"&&chLite(t,c)==="bong"))covDanh(t,x,why)}catch(e){}return r}})();
 /* ---- 2: the exposure line (her result card row «Ẩn lộ», kit row j63) ---- */
 function covNames(ids){const L=(ids||[]).filter(id=>chWitP(id)).map(chWitNm).filter(Boolean);const n=covB().names;if(L.length<=n)return L.join(", ");return `${L.slice(0,n).join(", ")} và ${L.length-n} người khác`}
 function covLine(E){if(!E||!E.length)return"";const tr=E.some(e=>e.d&&e.d.w>0);const ids=[...new Set([].concat(...E.map(e=>e.sw||[])))];const nm=covNames(ids);

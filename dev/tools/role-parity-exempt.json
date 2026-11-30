@@ -1,192 +1,210 @@
 [
-{
-"reason": "UI only (a tab / group header / pager / navigation button, not an act)",
-"re": "^label:.*\\d+/\\d+$"
-},
-{
-"reason": "UI only (a tab / group header / pager / navigation button, not an act)",
-"re": "^label:(Trang sức|Y phục|Vải vóc|Thuốc men|Hương liệu|Lễ vật|Thư từ|Tác phẩm|Dấu ấn|Tạp vật|Tất cả) \\d+$"
-},
-{
-"reason": "UI only (a tab / group header / pager / navigation button, not an act)",
-"label": "ⓘ"
-},
-{
-"reason": "UI only (a tab / group header / pager / navigation button, not an act)",
-"label": "Phe phái hậu cung"
-},
-{
-"reason": "UI only (a tab / group header / pager / navigation button, not an act)",
-"label": "Triều đình"
-},
-{
-"reason": "UI only (a tab / group header / pager / navigation button, not an act)",
-"label": "Các lối, sách phổ"
-},
-{
-"reason": "UI only (a tab / group header / pager / navigation button, not an act)",
-"label": "Túi đồ"
-},
-{
-"reason": "UI only (a tab / group header / pager / navigation button, not an act)",
-"label": "Thú cưng"
-},
-{
-"reason": "UI only (a tab / group header / pager / navigation button, not an act)",
-"label": "Việc"
-},
-{
-"reason": "UI only (a tab / group header / pager / navigation button, not an act)",
-"label": "Đổi ›"
-},
-{
-"reason": "UI only (a tab / group header / pager / navigation button, not an act)",
-"label": "Cùng cung"
-},
-{
-"reason": "UI only: the person card's kit tab «Chuyện cũ» (jpcf SKIP_TAB, data-pct) switches the card to the info panel of past events (Sở trọng / Đã biết / Dạo này + jmem blocks); it is a tab, not an act — reviewer item (d)",
-"label": "Chuyện cũ"
-},
-{
-"reason": "movement (Dư đồ / day-plan place): NPCs move by their day plan (agDrawB + travel(), same khắc) — not an act key",
-"re": "^label:(Đến gặp|Đến cung nàng thăm|Đến cung nàng( ta)? thỉnh an)"
-},
-{
-"reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
-"label": "Xem sổ nguyệt sự"
-},
-{
-"reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
-"label": "Xem lén sổ nguyệt sự"
-},
-{
-"reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
-"label": "Hầu chuyện, xem lén sổ nguyệt sự"
-},
-{
-"reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
-"label": "Xem sổ thị tẩm"
-},
-{
-"reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
-"label": "Xem người"
-},
-{
-"reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
-"label": "Hỏi người hầu: đó là ai?"
-},
-{
-"reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
-"label": "Sai tai mắt dò nơi ở"
-},
-{
-"reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
-"label": "Nghe ngóng chung"
-},
-{
-"reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
-"label": "Mời thái y bắt mạch"
-},
-{
-"reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
-"label": "Sang Thái y viện xin bắt mạch"
-},
-{
-"reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
-"label": "Xin bắt mạch"
-},
-{
-"reason": "mini-game: an NPC plays Điểm trang through its draw (jagtoil tl2, OD L1640 minigame fairness); same judgement toilFx (ag-all-parity part 5)",
-"label": "Điểm trang"
-},
-{
-"reason": "emotion card (BAL.ea.card): NPC side jemoact eaNpcWeek, same card table, chance by feeling (ag-all-parity 1a, NUM, no AG key)",
-"re": "^label:(Đọc sách giải khuây|Đàn hát tự thưởng|Đập đồ|Mắng cung nữ|Khóc thầm|Viết thư nhà)"
-},
-{
-"reason": "first meeting (k61 greet): NPCs already know each other; NPC→her approach = jgreet gmOpts (ag-all-parity 1b); the whole k61 stranger gate (j61 k61Gate: «Chào hỏi» / «Hành lễ», then «Hỏi danh tính» / «Kính cẩn hỏi danh tính»): an NPC learns a name through k61Week npcWit / npcTell (npc-purpose G3) — law 11 family (G1 #14)",
-"re": "^label:(Chào hỏi|Hành lễ|Hỏi danh tính|Kính cẩn hỏi danh tính)$"
-},
-{
-"reason": "witness card: an NPC who sees a deed answers through agSeeNpc hear/join/mediate/ignore (ag-all-parity 1c, SAME choice set)",
-"label": "Nghe lén câu chuyện"
-},
-{
-"reason": "Tố xa xỉ: her card may accuse on a GUESS (jshelf shelfCause 'guess', owner rule in jshelf: 'The player may guess at anyone; an NPC guesses only in the monthly pass'); the NPC side is that monthly pass (shelfNpcAccuse: seen room / guess at BAL.shelf.acc.guessO → the same shelfAccuse / ACT.xx) + the day plan on a SEEN lavish dress (jdress mindMenu, xxCause). Both sides run one act; the probe's day plan sees only the second (role-parity part 2, verified)",
-"key": "harm:xx"
-},
-{
-"reason": "UI only (jstaff elderGroups kit group tab «Chức việc» of a palace elder's card: shows her post, not an act; role-parity-3)",
-"label": "Chức việc"
-},
-{
-"reason": "information only (jrcp food-taste knowledge: «Hỏi thái y kiêng kỵ» / «Sai cung nữ dò la khẩu vị» tell her what a person likes or must avoid; an NPC cook already reads that record, as the other information-only rows; role-parity-3)",
-"re": "^label:(Hỏi thái y kiêng kỵ|Sai cung nữ dò la khẩu vị)$"
-},
-{
-"reason": "self-dress (jwdinv / jinv item menu Đeo / Tháo / Cài / Mặc / May áo): an NPC dresses through j92 wdNpcDress → wdAutoFor → wdApply, the same wdApply as her «Tự chọn đồ»; a choice of what to wear, not an act on anyone (role-parity-3; listed for C-AG as a judgement call: the NPC side is a monthly auto-dress, not an AG option)",
-"re": "^label:(Đeo|Tháo|Cài|Mặc|May áo)$"
-},
-{
-"reason": "law1-audit (OD 24/11 ~08:35Z): her wardrobe «Cầm cố» (j92 wdPawn) — an NPC short of silver holds HER two roads in the monthly world pass (j92 wdMonth → npcWhyAll wdPawn → wdNpcPawn: wdPawn by nết BAL.net.n.wdPawn, else wdSell) and redeems with the same wdRedeem (wdNpcRedeem, above BAL.ag.why.wd.poor); expiry wdPawnMonth for everyone. Same functions, same numbers; the NPC side is a monthly pass, not a day-plan provider (as «Chọn làm cung nữ thân cận»). Test dev/test/law1-audit.test.js",
-"label": "Cầm cố"
-},
-{
-"label": "Cúi đầu lui tránh",
-"roles": [
-"maid"
-],
-"reason": "the decline of srvTalk emp (keep her place, Đức +1): an NPC maid's same choice is keeping her routine instead of «Quỳ dâng trà» (jagstaff mindPick vs BAL.ag.routine) — not an act (B4 role-parity-4b, applied by B3)"
-},
-{
-"reason": "cung nữ thân cận (jtc, owner OD 20/11 ~15:55Z, review/thancan): her person-card button and every NPC master (consort, Hoàng hậu, Thái hậu) run the SAME thcSet with the same BAL.thc gain/loss; the NPC side is the monthly world pass thcNpcAll (monthTick: picks her most loyal trusted maid at BAL.thc.npc.p, lets one go under BAL.thc.npc.drop), not a day-plan provider",
-"label": "Chọn làm cung nữ thân cận"
-},
-{
-"reason": "cung nữ thân cận (jtc, owner OD 20/11 ~15:55Z, review/thancan): her person-card button and every NPC master (consort, Hoàng hậu, Thái hậu) run the SAME thcSet with the same BAL.thc gain/loss; the NPC side is the monthly world pass thcNpcAll (monthTick: picks her most loyal trusted maid at BAL.thc.npc.p, lets one go under BAL.thc.npc.drop), not a day-plan provider",
-"label": "Thôi làm cung nữ thân cận"
-},
-{
-"reason": "Cùng chơi (jpma): ACT.pmplay is only the co-op ask carrier of the ONE act whose NPC side is cx3:pmPlay (agReg consort pm, the same RCVK receiver answers and pmRun); the probe reads the label through ACT.n as a harm key. Both sides hold it (person-minigame-acts, dev/test/person-minigame-acts.test.js)",
-"key": "harm:pmplay"
-},
-{
-"reason": "Thách đấu (jpma): ACT.pmduel is only the co-op ask carrier of the ONE act whose NPC side is cx3:pmDuel (agReg consort pm, the same RCVK receiver answers and pmRun); the probe reads the label through ACT.n as a harm key. Both sides hold it (person-minigame-acts, dev/test/person-minigame-acts.test.js)",
-"key": "harm:pmduel"
-},
-{
-"reason": "UI only (a VIEW: the per-art palace ladder standings «Bảng tài nghệ hậu cung», jpma round C; opens a notice, changes nothing in the world, not an act toward anyone); row11-law1 r2: the same view under its door-era label «ⓘ Bảng tài nghệ»",
-"re": "^label:(ⓘ )?Bảng tài nghệ( hậu cung)?$"
-},
-{
-"label": "Hỏi lén",
-"reason": "«Hỏi lén» (talk-others-people, j10 servAct hoi3 / jstaff): the covert talk with another palace's servant runs svTalk(S,s,1); the NPC side is the SAME svTalk(p,s,len) in the monthly world pass svtMonth (jsvt: every NPC master asks a servant of another house, her household included, the covert road by svtLenO) — not a day-plan provider (row11-law1 r2)"
-},
-{
-"re": "^label:Đề bạt lên ",
-"reason": "«Đề bạt lên …» (jaudit dbsv, servant promotion): her button and every NPC master run the SAME dbDo(o,s,road) with dbOdds / dbCost / dbNeed (BAL.db*); the NPC side is the monthly world pass (jaudit npcWhy «dbPromo» → dbDo, lót tay or favour road) — not a day-plan provider (row11-law1 r2)"
-},
-{
-"key": "harm:tyrobl",
-"reason": "LIVE 42b55b80 DRESS-FIX (jty, not this branch): «Sai cung nữ thân tín giật y phục» (ACT.tyrobl) is the maid road INSIDE the one act «Giật y phục» (ACT.tyrob: ok = tyBac(a) || tyM(a), f picks the Bạc road or the trusted-maid road tyActDo(a,t,true) for ANY doer, her and every NPC); tyrobl itself stays internal (jagharm HA_VAR note «tyrobl stays internal», jty «not offered: Giật y phục is the one road»); the NPC side holds it through tyrob (BANDS[2][2] push, dress-fix-n1). RV row11-law1-r3 code read"
-},
-{
-"key": "harm:road",
-"reason": "«Chặn ngự giá» (j8 ACT.road, jsteal): ONE stealNight(a,t,\"road\") for her and every NPC consort; the NPC side is the NIGHT FLIP pass (jsteal stealPass: whoever wants the holder's night most tries, mode feign | road by stealWant, her night included) — never a day-plan option (jagharm HA_NO), so the AGREG probe cannot see it. Her old card button (ACT-MOVE keeps it as a door member) made it P-ONLY by probe only (row11-law1 r2)"
-},
-{
-"re": "^harm:(expose|trinhhh|trinhth|tocao|tieuhuy)$",
-"reason": "split-merge B1 (LIVE, j78 J78FOLD): «Bóc chuyện tư tình» / «Trình Thái hậu» / «Trình Hoàng hậu» / «Tố tội thật» / «Tiêu hủy» are folded into ONE «Tố giác» (accuse, listener by chTo) for her AND every NPC — RVGRP and BANDS no longer hold them for either side; only the old ACT entry is left, so the scan's ACT-gate probe (harm:<k>) sees her gate alone. The act both sides hold is accuse (RV row11-law1-r2)"
-},
-{
-"re": "^label:(Thủ tiêu nhân chứng|Đe dọa bịt miệng|Xóa dấu vết)$",
-"reason": "jcover (LIVE, PUNISH-TIER-5): her «Xử nhân chứng» door ways / «Xóa dấu vết»; the NPC side is the SAME covWitDo / covWipe road in the end-of-turn pass covNpcTurn (every NPC wipes her traces and deals with her witnesses by her nết, same BAL.charge.cover numbers) — never a day-plan option, so the AGREG probe cannot see it (RV row11-law1-r2)"
-},
-{
-"re": "^label:Hoàng hậu đề cử$",
-"roles": [
-"hh"
-],
-"reason": "jpromob promo-build-2: her Empress card «Hoàng hậu đề cử» takes the candidates of the NPC Hoàng hậu route pbTry «hh» (same cut, same once-per-life rule, pbGrant «hh»); the NPC side is that monthly promotion pass, not a day-plan option (RV row11-law1-r2)"
-}
+ {
+  "reason": "UI only (a tab / group header / pager / navigation button, not an act)",
+  "re": "^label:.*\\d+/\\d+$"
+ },
+ {
+  "reason": "UI only (a tab / group header / pager / navigation button, not an act)",
+  "re": "^label:(Trang sức|Y phục|Vải vóc|Thuốc men|Hương liệu|Lễ vật|Thư từ|Tác phẩm|Dấu ấn|Tạp vật|Tất cả) \\d+$"
+ },
+ {
+  "reason": "UI only (a tab / group header / pager / navigation button, not an act)",
+  "label": "ⓘ"
+ },
+ {
+  "reason": "UI only (a tab / group header / pager / navigation button, not an act)",
+  "label": "Phe phái hậu cung"
+ },
+ {
+  "reason": "UI only (a tab / group header / pager / navigation button, not an act)",
+  "label": "Triều đình"
+ },
+ {
+  "reason": "UI only (a tab / group header / pager / navigation button, not an act)",
+  "label": "Các lối, sách phổ"
+ },
+ {
+  "reason": "UI only (a tab / group header / pager / navigation button, not an act)",
+  "label": "Túi đồ"
+ },
+ {
+  "reason": "UI only (a tab / group header / pager / navigation button, not an act)",
+  "label": "Thú cưng"
+ },
+ {
+  "reason": "UI only (a tab / group header / pager / navigation button, not an act)",
+  "label": "Việc"
+ },
+ {
+  "reason": "UI only (a tab / group header / pager / navigation button, not an act)",
+  "label": "Đổi ›"
+ },
+ {
+  "reason": "UI only (a tab / group header / pager / navigation button, not an act)",
+  "label": "Cùng cung"
+ },
+ {
+  "reason": "UI only: the person card's kit tab «Chuyện cũ» (jpcf SKIP_TAB, data-pct) switches the card to the info panel of past events (Sở trọng / Đã biết / Dạo này + jmem blocks); it is a tab, not an act — reviewer item (d)",
+  "label": "Chuyện cũ"
+ },
+ {
+  "reason": "movement (Dư đồ / day-plan place): NPCs move by their day plan (agDrawB + travel(), same khắc) — not an act key",
+  "re": "^label:(Đến gặp|Đến cung nàng thăm|Đến cung nàng( ta)? thỉnh an)"
+ },
+ {
+  "reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
+  "label": "Xem sổ nguyệt sự"
+ },
+ {
+  "reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
+  "label": "Xem lén sổ nguyệt sự"
+ },
+ {
+  "reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
+  "label": "Hầu chuyện, xem lén sổ nguyệt sự"
+ },
+ {
+  "reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
+  "label": "Xem sổ thị tẩm"
+ },
+ {
+  "reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
+  "label": "Xem người"
+ },
+ {
+  "reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
+  "label": "Hỏi người hầu: đó là ai?"
+ },
+ {
+  "reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
+  "label": "Sai tai mắt dò nơi ở"
+ },
+ {
+  "reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
+  "label": "Nghe ngóng chung"
+ },
+ {
+  "reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
+  "label": "Mời thái y bắt mạch"
+ },
+ {
+  "reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
+  "label": "Sang Thái y viện xin bắt mạch"
+ },
+ {
+  "reason": "information only — an NPC already holds that knowledge from the record (ag-all-parity.md exemption lists, parts 2e/3)",
+  "label": "Xin bắt mạch"
+ },
+ {
+  "reason": "mini-game: an NPC plays Điểm trang through its draw (jagtoil tl2, OD L1640 minigame fairness); same judgement toilFx (ag-all-parity part 5)",
+  "label": "Điểm trang"
+ },
+ {
+  "reason": "emotion card (BAL.ea.card): NPC side jemoact eaNpcWeek, same card table, chance by feeling (ag-all-parity 1a, NUM, no AG key)",
+  "re": "^label:(Đọc sách giải khuây|Đàn hát tự thưởng|Đập đồ|Mắng cung nữ|Khóc thầm|Viết thư nhà)"
+ },
+ {
+  "reason": "first meeting (k61 greet): NPCs already know each other; NPC→her approach = jgreet gmOpts (ag-all-parity 1b); the whole k61 stranger gate (j61 k61Gate: «Chào hỏi» / «Hành lễ», then «Hỏi danh tính» / «Kính cẩn hỏi danh tính»): an NPC learns a name through k61Week npcWit / npcTell (npc-purpose G3) — law 11 family (G1 #14)",
+  "re": "^label:(Chào hỏi|Hành lễ|Hỏi danh tính|Kính cẩn hỏi danh tính)$"
+ },
+ {
+  "reason": "witness card: an NPC who sees a deed answers through agSeeNpc hear/join/mediate/ignore (ag-all-parity 1c, SAME choice set)",
+  "label": "Nghe lén câu chuyện"
+ },
+ {
+  "reason": "Tố xa xỉ: her card may accuse on a GUESS (jshelf shelfCause 'guess', owner rule in jshelf: 'The player may guess at anyone; an NPC guesses only in the monthly pass'); the NPC side is that monthly pass (shelfNpcAccuse: seen room / guess at BAL.shelf.acc.guessO → the same shelfAccuse / ACT.xx) + the day plan on a SEEN lavish dress (jdress mindMenu, xxCause). Both sides run one act; the probe's day plan sees only the second (role-parity part 2, verified)",
+  "key": "harm:xx"
+ },
+ {
+  "reason": "UI only (jstaff elderGroups kit group tab «Chức việc» of a palace elder's card: shows her post, not an act; role-parity-3)",
+  "label": "Chức việc"
+ },
+ {
+  "reason": "information only (jrcp food-taste knowledge: «Hỏi thái y kiêng kỵ» / «Sai cung nữ dò la khẩu vị» tell her what a person likes or must avoid; an NPC cook already reads that record, as the other information-only rows; role-parity-3)",
+  "re": "^label:(Hỏi thái y kiêng kỵ|Sai cung nữ dò la khẩu vị)$"
+ },
+ {
+  "reason": "self-dress (jwdinv / jinv item menu Đeo / Tháo / Cài / Mặc / May áo): an NPC dresses through j92 wdNpcDress → wdAutoFor → wdApply, the same wdApply as her «Tự chọn đồ»; a choice of what to wear, not an act on anyone (role-parity-3; listed for C-AG as a judgement call: the NPC side is a monthly auto-dress, not an AG option)",
+  "re": "^label:(Đeo|Tháo|Cài|Mặc|May áo)$"
+ },
+ {
+  "reason": "law1-audit (OD 24/11 ~08:35Z): her wardrobe «Cầm cố» (j92 wdPawn) — an NPC short of silver holds HER two roads in the monthly world pass (j92 wdMonth → npcWhyAll wdPawn → wdNpcPawn: wdPawn by nết BAL.net.n.wdPawn, else wdSell) and redeems with the same wdRedeem (wdNpcRedeem, above BAL.ag.why.wd.poor); expiry wdPawnMonth for everyone. Same functions, same numbers; the NPC side is a monthly pass, not a day-plan provider (as «Chọn làm cung nữ thân cận»). Test dev/test/law1-audit.test.js",
+  "label": "Cầm cố"
+ },
+ {
+  "label": "Cúi đầu lui tránh",
+  "roles": [
+   "maid"
+  ],
+  "reason": "the decline of srvTalk emp (keep her place, Đức +1): an NPC maid's same choice is keeping her routine instead of «Quỳ dâng trà» (jagstaff mindPick vs BAL.ag.routine) — not an act (B4 role-parity-4b, applied by B3)"
+ },
+ {
+  "reason": "cung nữ thân cận (jtc, owner OD 20/11 ~15:55Z, review/thancan): her person-card button and every NPC master (consort, Hoàng hậu, Thái hậu) run the SAME thcSet with the same BAL.thc gain/loss; the NPC side is the monthly world pass thcNpcAll (monthTick: picks her most loyal trusted maid at BAL.thc.npc.p, lets one go under BAL.thc.npc.drop), not a day-plan provider",
+  "label": "Chọn làm cung nữ thân cận"
+ },
+ {
+  "reason": "cung nữ thân cận (jtc, owner OD 20/11 ~15:55Z, review/thancan): her person-card button and every NPC master (consort, Hoàng hậu, Thái hậu) run the SAME thcSet with the same BAL.thc gain/loss; the NPC side is the monthly world pass thcNpcAll (monthTick: picks her most loyal trusted maid at BAL.thc.npc.p, lets one go under BAL.thc.npc.drop), not a day-plan provider",
+  "label": "Thôi làm cung nữ thân cận"
+ },
+ {
+  "reason": "Cùng chơi (jpma): ACT.pmplay is only the co-op ask carrier of the ONE act whose NPC side is cx3:pmPlay (agReg consort pm, the same RCVK receiver answers and pmRun); the probe reads the label through ACT.n as a harm key. Both sides hold it (person-minigame-acts, dev/test/person-minigame-acts.test.js)",
+  "key": "harm:pmplay"
+ },
+ {
+  "reason": "Thách đấu (jpma): ACT.pmduel is only the co-op ask carrier of the ONE act whose NPC side is cx3:pmDuel (agReg consort pm, the same RCVK receiver answers and pmRun); the probe reads the label through ACT.n as a harm key. Both sides hold it (person-minigame-acts, dev/test/person-minigame-acts.test.js)",
+  "key": "harm:pmduel"
+ },
+ {
+  "reason": "UI only (a VIEW: the per-art palace ladder standings «Bảng tài nghệ hậu cung», jpma round C; opens a notice, changes nothing in the world, not an act toward anyone); row11-law1 r2: the same view under its door-era label «ⓘ Bảng tài nghệ»",
+  "re": "^label:(ⓘ )?Bảng tài nghệ( hậu cung)?$"
+ },
+ {
+  "label": "Hỏi lén",
+  "reason": "«Hỏi lén» (talk-others-people, j10 servAct hoi3 / jstaff): the covert talk with another palace's servant runs svTalk(S,s,1); the NPC side is the SAME svTalk(p,s,len) in the monthly world pass svtMonth (jsvt: every NPC master asks a servant of another house, her household included, the covert road by svtLenO) — not a day-plan provider (row11-law1 r2)"
+ },
+ {
+  "re": "^label:Đề bạt lên ",
+  "reason": "«Đề bạt lên …» (jaudit dbsv, servant promotion): her button and every NPC master run the SAME dbDo(o,s,road) with dbOdds / dbCost / dbNeed (BAL.db*); the NPC side is the monthly world pass (jaudit npcWhy «dbPromo» → dbDo, lót tay or favour road) — not a day-plan provider (row11-law1 r2)"
+ },
+ {
+  "key": "harm:tyrobl",
+  "reason": "LIVE 42b55b80 DRESS-FIX (jty, not this branch): «Sai cung nữ thân tín giật y phục» (ACT.tyrobl) is the maid road INSIDE the one act «Giật y phục» (ACT.tyrob: ok = tyBac(a) || tyM(a), f picks the Bạc road or the trusted-maid road tyActDo(a,t,true) for ANY doer, her and every NPC); tyrobl itself stays internal (jagharm HA_VAR note «tyrobl stays internal», jty «not offered: Giật y phục is the one road»); the NPC side holds it through tyrob (BANDS[2][2] push, dress-fix-n1). RV row11-law1-r3 code read"
+ },
+ {
+  "key": "harm:road",
+  "reason": "«Chặn ngự giá» (j8 ACT.road, jsteal): ONE stealNight(a,t,\"road\") for her and every NPC consort; the NPC side is the NIGHT FLIP pass (jsteal stealPass: whoever wants the holder's night most tries, mode feign | road by stealWant, her night included) — never a day-plan option (jagharm HA_NO), so the AGREG probe cannot see it. Her old card button (ACT-MOVE keeps it as a door member) made it P-ONLY by probe only (row11-law1 r2)"
+ },
+ {
+  "re": "^harm:(expose|trinhhh|trinhth|tocao|tieuhuy)$",
+  "reason": "split-merge B1 (LIVE, j78 J78FOLD): «Bóc chuyện tư tình» / «Trình Thái hậu» / «Trình Hoàng hậu» / «Tố tội thật» / «Tiêu hủy» are folded into ONE «Tố giác» (accuse, listener by chTo) for her AND every NPC — RVGRP and BANDS no longer hold them for either side; only the old ACT entry is left, so the scan's ACT-gate probe (harm:<k>) sees her gate alone. The act both sides hold is accuse (RV row11-law1-r2)"
+ },
+ {
+  "re": "^label:(Thủ tiêu nhân chứng|Đe dọa bịt miệng|Xóa dấu vết)$",
+  "reason": "jcover (LIVE, PUNISH-TIER-5): her «Xử nhân chứng» door ways / «Xóa dấu vết»; the NPC side is the SAME covWitDo / covWipe road in the end-of-turn pass covNpcTurn (every NPC wipes her traces and deals with her witnesses by her nết, same BAL.charge.cover numbers) — never a day-plan option, so the AGREG probe cannot see it (RV row11-law1-r2)"
+ },
+ {
+  "re": "^label:Hoàng hậu đề cử$",
+  "roles": [
+   "hh"
+  ],
+  "reason": "jpromob promo-build-2: her Empress card «Hoàng hậu đề cử» takes the candidates of the NPC Hoàng hậu route pbTry «hh» (same cut, same once-per-life rule, pbGrant «hh»); the NPC side is that monthly promotion pass, not a day-plan option (RV row11-law1-r2)"
+ },
+ {
+  "reason": "Vu oan Vừa / Nặng (D-EVID-DOOR jevdoor): ONE act for her and every NPC (ACT ok = voWhy: Bạc BAL.vuoan.bac + a real servant to buy as witness); NPCs pick it from the j24 mind bands. The probe's fresh rank-0 NPC clone of a promoted maid owns no servant and too little bạc, so the shared resource gate closes it — not a role gate (evid-door.js: an NPC frames her through the same act)",
+  "key": "harm:vovua",
+  "roles": [
+   "up"
+  ]
+ },
+ {
+  "reason": "Vu oan Vừa / Nặng (D-EVID-DOOR jevdoor): ONE act for her and every NPC (ACT ok = voWhy: Bạc BAL.vuoan.bac + a real servant to buy as witness); NPCs pick it from the j24 mind bands. The probe's fresh rank-0 NPC clone of a promoted maid owns no servant and too little bạc, so the shared resource gate closes it — not a role gate (evid-door.js: an NPC frames her through the same act)",
+  "key": "harm:vonang",
+  "roles": [
+   "up"
+  ]
+ },
+ {
+  "re": "^harm:(frame|plant|giahoa)$",
+  "reason": "E2-EVID-DOOR-2 (RV-E2-11 #1, OD L2935 one-button Vu oan, law 1 + law 2): the old framing roads «Vu oan» (frame) / «Cài đồ vào rương» (plant) / «Giá họa trộm đồ» (giahoa) are RETIRED for her AND every NPC — gone from BANDS / RVGRP / mind menus, runAct(any doer, frame|plant|giahoa) and wdFrame run the one-tap Vu oan act of the doer's band (vonhe / vovua / vonang), her doAct / chest row open the «Vu oan» door P16; only the old ACT entry is left, so the scan's ACT-gate probe sees it on her side (same as split-merge B1). evid-door.js #1 checks the redirect."
+ }
 ]

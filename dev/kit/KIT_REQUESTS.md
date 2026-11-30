@@ -619,3 +619,22 @@ Total: 7 new act pictures. Until they land the scan exits 1 on exactly these 7 G
 | 30/11 | E2-N1-RIVAL-3 (~10:51Z) | plaque face «Ra một trong: …» / «Ghi chú: (way)» row from the card's Ghi chú (`kitFaceOf().ways`, KIT §98.20d) | every plaque (jdf, jkpcard) | kit keeper | **DONE** |
 | 30/11 | B-RV-2 note a | a mark never breaks off its word / between its signs: the kit `.knw` join on every option card + plaque face (KIT §28.6 K-MK-NOWRAP) | every kit row | kit keeper | **DONE** |
 | 30/11 | E2-N15-PHUC (KIT_REQUESTS L173 (2), FOREMAN_B_STATUS 07:14Z) | `kitSilkCard` / `kitSilkCards` thẻ lụa card face: 4 grades ngà · bạc · vàng · ngọc, family seal, Một lần / Thường trực tag (KIT §98.21) | Kho bài, Rút bài đầu mùa, Hộ mệnh crisis card | kit keeper → host E2-N15 wires jcard cdLine / cdHmAsk | **BUILT** (host wiring open) |
+## 30/11 D-BACK (review/d-back) — found, for the kit keeper (B-KIT-JOBS / KK93 «one act card»; not touched here)
+- **K-DOOR-CARDROW-SIGN (LIVE fault, law 3/9/11):** a CARD-door member (jdf doorCardBtn → doorLineOf) is read back from its rendered card button as TEXT only: the
+  minus signs and the «g» gain mark are lost, so the door dialog act card reads a cost as a gain. LIVE example: P12 «Mặc cả chứng cứ» › Uy hiếp đòi bạc shows
+  «Thành: Chứng cứ +, Bạc +++» (the Chứng cứ is SPENT), Bán cho phe khác «Được: Chứng cứ +» (all pieces are SPENT). Whole family = every card door (P5–P14). Fix in
+  doorLineOf (keep sign + class) or let members carry their raw line. D-BACK's own door P15 already passes its raw line (jdback doorCardAll wrap).
+- **K-DOOR-ACTCARD-ROWS (law 3 / OD 29/11 ~20:33Z «show the needed info on the plaque»):** on the door dialog act card a Tốn piece that is not a known stat
+  («Ân tình 1», «Chứng cứ 1» of Đổi chác) and the Bại / Kèm rows are dropped although dilLine has them (probe: Tốn «2 khắc · Ân tình 1» | Bại «nàng từ chối» |
+  Kèm «nàng quý ngươi −−»). The main Mất must stay on the plaque (OD ~20:33Z).
+## 30/11 D-EVID-DOOR (worker session_01964izF5gMtmR7opKzzoNNN, Foreman D) — for kit keeper B-KIT-ROWS-2 (session_01N1tNP2oh7Dvgd96MfTUsmM)
+From RV-221 (act-card3 2d41e801 partial review) + EVID-TRADE open list. Kit-internal (law 9): not changed by this branch; data-side items fixed here are marked FIXED.
+- KR-EVD-1 (RV-221 #1, law 3): `kitActCore` (jfocus.js) takes the card's own Tốn row (`C.ton`) and drops the host's `ton` — the «Kết giao» plaque shows «Bạc 30», LIVE «2 khắc · Bạc −30». Proposal: when `C.ton` has no «N khắc» piece and `ton0` has one, prepend it.
+- KR-EVD-2 (RV-221 #2): the accuse plaque prints the proof twice: Tốn «Chứng cứ 4» (red, the real cost) + fact chip «Chứng cứ 4/4» (green, `a.proof`). Proposal: when `proof` is drawn, fold the Tốn piece «Chứng cứ n» into the chip («Chứng cứ 4/4 · dùng hết») — one place.
+- KR-EVD-3 (RV-221 #3): `kitName` inside a Thành row value breaks the row into lines with a gap («Thành / Phi Mã Hàm Chương / … chịu phạt theo tội»). Proposal: an inline kitName variant inside `.krv`.
+- KR-EVD-4 (RV-221 #4): FIXED data-side (jevdoor.js): AOUT.accuse / AOUT.trinhhh now carry the accused's punishment (jcharge chWinTxt, gain-marked) so the Hành sự card, the plaque and the panel say the same Thành.
+- KR-EVD-5 (RV-221 #5, law 3): «Giao hảo» / «Cùng chơi» plaques at rest print «Được nhẹ Rất vững» / «Được nhẹ Cùng chơi» — the kit takes the tier word + odds word / act name as the gain when a row has no Được piece. Proposal: no Được row when the line has no gain piece.
+- KR-EVD-6 (EVID-TRADE (a)): a lifted door-row plaque shows only its name (no odds / Tốn / Được) for keep-mode doors (P11 «Chứng cứ», P16 «Vu oan» now) — same family as FOREMAN_B_STATUS L739.
+- KR-EVD-7 (EVID-TRADE (b)): an option card face cannot print a non-stat price («Bán cho nàng» shows «Tốn không» although she gives Chứng cứ −n): `ton:` only takes BAL stats.
+- KR-EVD-8 (EVID-TRADE (c)): the kit hint has no label for proof ABOUT HER taken back — «lấy lại 2 chứng cứ về ngươi» reads as «Chứng cứ +».
+- KR-EVD-9 (B-RV-1 family, law 3): kitParse splits ONE Thành piece at «, » and files the tail as Kèm («Thành: … bị phạt bổng 20 lượng · trừ 3 Danh | Kèm: 3 Đức»). Data-side workaround on the Hành sự «Tố giác» card (jaccr: «, » → « và »); proposal: a piece inside one gain span (`<span class="g">…</span>`) is never split.
