@@ -108,7 +108,7 @@ function dcLedger(back){const L=[S].concat(dcWorld()?(typeof rivals!=="undefined
 function dcReturn(){if(!S)return;const me=dcOwnKey(S);const back=[];
  const scan=(p,mine)=>{if(!p)return;const w=wdOf(p);const W=dcWorld(),G=dcGuest();const isMe=f=>f===me||f==='me'||/^me:/.test(f||'');const due=e=>e&&e.bor&&e.bor.due<dcWk()&&(mine||(W&&(isMe(e.bor.from)||/^id:/.test(e.bor.from))));/* r3: the guest's lent pieces on her copies of NPCs: her book (dcLedger, her clock) settles them, not the host's due on the copy */
   if(w&&due(w.tram)){const e=w.tram;const o=dcGiveBack(p,e,"slot");back.push([e,p,o])}
-  if(w&&due(w.y)){const e=w.y;const o=dcGiveBack(p,e,"yslot");back.push([e,p,o])}/* NOTICE-ORDER r3: a borrowed robe worn for the season (dcSeasonBorrow) */
+  if(w&&due(w.y)){const e=w.y;const o=dcGiveBack(p,e,"yslot");back.push([e,p,o])}/* OLD SAVES only (law 6c): a robe borrowed under the removed season-loan road comes home; her own set-aside robe (dcPrevY) goes back on */
   for(const e of dcInv(p).slice())if(due(e)){const o=dcGiveBack(p,e,"inv");back.push([e,p,o])}};
  const sc=(p,m)=>{try{scan(p,m)}catch(x){console.error("dcReturn",x)}};/* one odd chest never stops the others' returns */
  sc(S,true);for(const v of (typeof rivals!=="undefined"?rivals:[]))if(v&&!v.coop)sc(v,false);

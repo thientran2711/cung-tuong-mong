@@ -305,10 +305,8 @@ function toilChip(){if(!toilOn(S))return null;const rec=toilToday(S);
  if(!rec)return(S.buoi||0)===0?{t:"Chưa điểm trang",full:"Hôm nay: chưa điểm trang",c:""}:{t:`Hôm nay ${toilMkW("moc")}`,full:`Hôm nay: ${toilMkW("moc")}`,c:""};
  const bad=rec.dv==="giandi"||rec.dv==="photruong"||rec.dv==="diem"||rec.dv==="vuot"||rec.dv==="tang"||!rec.makeup||toilMk(rec)==="vung";
  const mk=toilMk(rec);
- /* NOTICE-ORDER (law 4 one core): the robe out of season (jdc dcOffSeason, the same check as the «Áo trái mùa» card) is said here too — the bar never
-    reads «hợp phẩm» while the card says the robe is out of season */
- let off=false;try{off=typeof dcOn==="function"&&dcOn()&&typeof dcOffSeason==="function"&&dcOffSeason(S)}catch(e){}
- const dv=off?"trái mùa":(TOIL_DV[rec.dv]||"như hôm qua");return{t:`Y phục ${dv} · ${toilMkW(mk)}`,full:`Hôm nay: y phục ${dv} · dung nhan ${toilMkW(mk)}`,c:bad||off?"hot":"ok"}}
+ /* review/event-cull (owner OD L2900): no season-dress check any more (the jdc season cards are removed) */
+ const dv=TOIL_DV[rec.dv]||"như hôm qua";return{t:`Y phục ${dv} · ${toilMkW(mk)}`,full:`Hôm nay: y phục ${dv} · dung nhan ${toilMkW(mk)}`,c:bad?"hot":"ok"}}
 /* the k3 top row (jk3 k3Stage) rebuilds #k3tt from #hud2's state chips (K3_STATE is private to jk3): the chip joins line 1 after each rebuild */
 function toilChipPaint(){try{const tt=document.getElementById("k3tt");if(!tt)return;const l1=tt.querySelector(".k3l1");const c=S&&toilChip();const old=tt.querySelector('[data-k3="toil"]');
  if(!c||!l1){if(old)old.remove();return}const h=k3row("toil",String(c.t).replace(/[&<>"]/g,""),"",c.c);/* the kit's top-bar row builder (jk3 k3row), never own markup */

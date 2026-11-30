@@ -115,7 +115,7 @@ async function nl4(b,dev,url,seed){return play(b,dev,url,seed,async(p,open,pe)=>
 
 /* ---------- flipcards (rv r2 FIX 2, save-year-rollback «## REVIEW r2» probe) ----------
    The cards of the new buổi are left OPEN at the month / year flip (stipend «Bổng lộc tháng …» + «· Lễ nghĩa», the Nội vụ phủ skim answers, «Danh
-   hiệu mới», «Y phục dự Tết», «Chuyện bên lề», «Có người đến», data cards) for FC_WAIT ms (0 = the instant the step is over, 3000 = what a player who
+   hiệu mới», «Chuyện bên lề», «Có người đến», data cards) for FC_WAIT ms (0 = the instant the step is over, 3000 = what a player who
    reloads has), then a TRUE reload → «Tiếp tục kiếp này»: every unseen card (Q + SP13.L + EVHOLD, data AND code) comes back, the date is the new one
    and every top-bar number is the same (no second stipend pay, no second Danh). Then «Chu toàn / Bớt lễ nghĩa» is answered after the reload and
    costs as on the card (LAW 2/3: the cost card cannot be skipped by reload). env SUL_FC=month,year (flips) · SUL_FCW=0,3000 (waits) · SUL_FCS=1,2 (seeds).
@@ -224,7 +224,7 @@ const FAMJS=`(()=>{const R=liveRivals(true).filter(v=>v&&v.alive&&!v.out);const 
  mk('banCung',()=>bcCard(S.pal!=null?S.pal:0));
  mk('j95Caught',()=>j95CaughtCard(v,{a:'v'+v.id,kind:'meet',spot:'ngự hoa viên',k:'vuon',kh:[0],key:'t'},'see','thì thầm trao đồ với tay chân'));mk('j95Bribe',()=>j95BribeCard(v,20));
  mk('spLeave',()=>spLeaveCard(sv));mk('slapNpc',()=>K('slapNpc',v,'tat',null,2));mk('lkNpc',()=>K('lkNpc',v,Object.keys(LK_ACT)[0],null,1));
- mk('toilPop',()=>toilPopCard({k:'th-scold',host:'th',n:-3,name:'Thái hậu',line:'áo trái mùa: Thái hậu thiện cảm -3',say:'Áo này không hợp mùa.',ctx:{}},''));
+ mk('toilPop',()=>toilPopCard({k:'th-scold',host:'th',n:-3,name:'Thái hậu',line:'y phục quá giản dị: Thái hậu thiện cảm -3',say:'Ăn mặc thế này mà đến thỉnh an.',ctx:{}},''));
  mk('facAsk',()=>{const l=R.find(x=>facOf(x));return l?facAskCard(l,'cùng chung kẻ thù'):null});/* dcAsk card removed with the dress code (event-cull, owner 30/11 ~02:55Z) */
  mk('shelfWither',()=>{const z=shelfOf(S);const g=z&&z.g&&Object.keys(z.g)[0];return g!=null?shelfWitherCard(g):null});
  mk('j34Between',()=>typeof ct==='function'&&ct()?j34BetweenCard():null);mk('mbComfort',()=>K('mbComfort',v));
