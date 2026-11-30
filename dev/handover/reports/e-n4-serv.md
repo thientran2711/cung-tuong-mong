@@ -52,4 +52,28 @@ Dò la for the chủ: already ONE face (deck door d_srv1, tier Nhẹ nghe ngóng
 No feature cut. NPCs: the same cards (coldActsOf p, SRVA) are what NPC servants / NPCs inside run (law 1); tiers only change her picker.
 
 ## Status
-- 05:5xZ table posted, line sent to Foreman E; coding on review/e-n4-serv (LIVE a2e40e74).
+- 05:45Z table posted (handover de911151), line sent to Foreman E; no stop received → coded.
+- **review/e-n4-serv 160d091c** (base LIVE origin/main a2e40e74). Files: jdoor5.js (SRVG «Hầu việc» re without Theo hầu chủ; COLDG one row «Ra khỏi lãnh cung», explicit door keys d_cold1/3/4/5), jone.js (ONE.M d_srv0 + d_cold1 tier rows; d_cold2 keep removed), j29.js (hireKinds / hireWhy / hireOpts; hireCard("any") = one candidate card, kind named per row), j15.js + j10.js (one `data-hire="any"` «Thêm người hầu» button), j6.js (dispatcher for "any"), jactj4.js (J4 «Thêm người» fold rule removed: one button, no door), dev/test/e-n4-serv.js. Sources only; dev/index.html is git-ignored, root index.html + sw.js = lander rebuild (python3 dev/build/assemble.py builds clean).
+
+## Results
+- **dev/test/e-n4-serv.js: ALL OK** on Fold 755x1000 and iPad 1180x820. It checks:
+  - A: «Hầu việc» tier card, ≤3 rows, nhẹ→nặng; a tap on nhẹ or vừa runs a way of that tier and Nhật ký / ONE.last names it; Theo hầu chủ is not inside the door.
+  - B: one door «Ra khỏi lãnh cung»; «Xin ân xá» and «Kêu oan» are gone; the card has 2–3 rows; nhẹ runs Cầu xin or Nhờ <con> cầu xin.
+  - C: the maid pop-up has ONE «Thêm người hầu» (LIVE: «Thêm cung nữ» + «Thêm thái giám»). Tapping it opens «Nội vụ phủ đưa người» with both kinds named. Taking a thái giám adds exactly one and costs the card's bạc. When every seat is full the button says «đủ số theo phẩm».
+  - D: a save loads and renders; 0 page errors.
+- **Old saves:** saves written by the LIVE root build were loaded into this build (cung-nữ road, lãnh cung, household), then deal() + render(). All 3 OK and 0 errors on both builds. The doors after loading are: Phận sự «Hầu việc, Học, Nghỉ ngơi, Kiếm thêm, Dò la cho chủ»; lãnh cung «Nghỉ ngơi, Ra khỏi lãnh cung, Kiếm sống, Rời cung».
+- **act-merge-j5.js:** LIVE root and this build give the same result, 5 FAIL. They are stale checks from before DOOR-ONETAP: a ONE door tap runs at once, and «Xin chủ» was split by jone. Every other check passes on both. No regression.
+- **Looked at (scratch /home/user/wt/en4-shots, not in git; CDN blocked in the harness, so pictures are blank boxes):**
+  - Fold, Hầu việc card: «Quét sân, lau điện · nhẹ» Rất vững, Tốn 1 khắc Sức 5, Thành Chủ tin +, công lao ++. «Lĩnh đồ ở Nội vụ phủ · vừa» Rất vững, Tốn 2 khắc Sức 8, Kèm Sức −− khả năng vừa. «Việc chủ sai · nặng» Tốn 1 khắc, Được: trả lời lệnh chủ.
+  - iPad, Ra khỏi lãnh cung card: «Cầu xin · nhẹ» Khó lường, Tốn 2 khắc Bạc 20, Thành được tha. «Gửi bài thơ cũ · vừa» Tùy duyên, Tốn 2 khắc, Thành ngài nhớ chuyện cũ. «Nhờ <người> đưa thư kêu oan · nặng» Tùy duyên, Tốn 2 khắc Sức 5, Thành được minh oan.
+  - Kit layout is clean on both devices, with no overflow.
+
+## Honest limits / for review
+- **Law 2 cost order:** the Nặng row of «Hầu việc» can cost LESS khắc on its face than Vừa. Việc chủ sai shows 1 khắc, because the walk and the errand come after the tap. Hầu trà khi ngự giá shows 1 khắc, but its risk is the master's jealousy. The weight is the stake, not the price. The reviewer may prefer Việc chủ sai in Vừa (then Nặng exists only on a ngự giá night).
+- **② Mất on the tier-row face** is still missing. The row shows Thành but not the hỏng line, e.g. the kêu oan letter's «thư bị chặn, hắn bị nghi» / his death roll. That is the plaque / row face KIT job (B-KIT-ROWS, review/kit-tier-rows-r1), already requested by Foreman E. No private part was built.
+- **Find-ability re-run (btn-count v2/path.js): NOT run.** Its harness serves the lander's ROOT build (openHost waits for #krotf), and dev/index.html cannot stand in for it. My changes do not touch any core path (nights / pregnancy / plots). Tap counts for my matters:
+  - Phận sự / Lãnh cung: Hành sự (1) › door (2) › tier row (3). Before: Hầu việc was 2 taps (ONE, no control); Xin ân xá / Kêu oan were 3.
+  - Thêm người hầu: maid pop-up › button › person. Before there was one more step, the kind card.
+- **act-audit.js** has no cung-nữ or lãnh-cung scenario. Its «hau» scenario (which has the hire button) was run on LIVE and on this build; result below.
+- **Pre-existing law 4 issue, not mine:** the hire price is two constants, BAL.house.hireBac (face) and BAL.eff.j29.bacFx (charged), both 20 today. Left as is and flagged.
+- NPCs (law 1) run the same SRVA / coldActsOf cards. The tiers change only her picker, so NPC parity is unchanged.
