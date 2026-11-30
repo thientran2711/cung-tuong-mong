@@ -1,0 +1,13 @@
+[{"id":"N1-hoilo-ksp","target":"Hối lộ Kính sự phòng","steps":["Hành sự",{"scroll":"Hối lộ Kính sự phòng"}]},
+ {"id":"N2-xemso-hanhsu","target":"Xem sổ Kính sự phòng","steps":["Hành sự",{"scroll":"Xem sổ Kính sự phòng"}]},
+ {"id":"N3-xemso-thitam-ksp","target":"Xem sổ thị tẩm","steps":["Dư đồ","Ty sở","Kính sự phòng",{"dp":"Tổng quản"},"Mưu kế"]},
+ {"id":"N4-hauchuyen-HT","target":"Hầu chuyện","steps":["Hậu cung","Tìm gặp",{"dp":"Hoàng thượng"}]},
+ {"id":"N5-chan-ngu-gia","target":"Chặn ngự giá","steps":["Hậu cung","Tìm gặp",{"dp":"Hoàng thượng"},"Tranh sủng"]},
+ {"id":"P1-cau-tu","target":"Cầu tự","steps":["Hành sự",{"scroll":"Cầu tự"}]},
+ {"id":"P2-gia-mang-thai","target":"Giả mang thai","steps":["Hành sự",{"scroll":"Giả mang thai"}]},
+ {"id":"P3-an-thai","target":"An thai","steps":["Hành sự",{"scroll":"An thai"}]},
+ {"id":"P4-bao-tin","target":"Báo tin","steps":["Hành sự",{"scroll":"Báo tin"}]},
+ {"id":"P5-bai-thuoc","target":"Bài thuốc","steps":["Dư đồ","Ty sở","Thái y viện",{"dp":"Thái y"}]},
+ {"id":"C1-ham-hai","target":"Hãm hại","steps":["Hậu cung","Phi tần","Tìm gặp",{"dp":"phi"},"Hại người"]},
+ {"id":"C2-ha-uy-the","target":"Hạ uy thế","steps":["Hậu cung","Phi tần","Tìm gặp",{"dp":"phi"},"Mưu kế"]},
+ {"id":"C3-tai-mat","target":"Tai mắt","steps":["Hành sự",{"scroll":"Tai mắt"}]}]
