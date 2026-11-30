@@ -165,3 +165,43 @@ It goes to E2's reviewer pool.
 - Do 1(a)+(b), then 2, then 3.
 - Re-run: /home/user/wt/n2-test t1/t2/t3 + path.js (copies of btn-count-3011/v2 with fixed paths) + kit-std-scan (LIVE baseline FAIL 16, X06 12 · X08 4, tab:court).
 - Act-audit on the 10-s choice.
+
+---
+## E2 successor — E2-N2-NIGHT-2 (session_01DgYSWm9w29wcuGCz9EBGY3, account E, coordinator FOREMAN E2)
+START_CTX ≈ 6 % (own estimate) · roll at 46 %, ceiling 60 %.
+PRIORITY #1 CHECK ('Chặn ngự giá|Xin ân điển|e-n2-night'): OD 15 | ledger 1 | claims 8 | main 15 | review/* 1 (review/e-n2-night b160bce1) | archive 0 → reused that branch; NIGHT-TWOWAY (MAIN seat) owns «she can't Chặn ngự giá when another is flipped» — not touched.
+KIT CHECK: reuses the kit dialog option card (button.ka.kopt, kaRows / kitOptFinal), the odds meter (kitOdds), the §69 clock chip; no new part, no CSS.
+
+Branch: review/e-n2-night = b160bce1 + merge of LIVE 93b74df9 (clean) + this work. Rulings followed: MAIN 213 = (B) (no «Đêm nay» pre-pick, OD L1479 stays).
+
+### Before → after
+| # | item | before (b160bce1 / LIVE) | after | file |
+|---|---|---|---|---|
+| 1a | HT pop-up «Chặn ngự giá» | grey dead plaque «chỉ khi đêm nay ngài đã lật thẻ người khác» on every visit (ACT.road.ok is false outside nfParked → never live) | gone; the live plaque stays only while ACT.road is live (nfParked rooms, untouched) | jamove.js amEmpOpts |
+| 1b | law 11 scan: every Tranh sủng / Chặn ngự giá door outside the flip | deck cards j2:72-74 (nfParked only) · RVGRP / BANDS (spliced by jnf nfActs unless parked) · SOC.steal (off) · j75 / jcycle deck wrappers (act only on those parked cards) · HT pop-up placeholder (DEAD) | only the HT placeholder was dead → removed; the rest already show only in parked rooms; runtime check t3: HT pop-up with another consort flipped → no «Chặn ngự giá» (before: LOCKED) | — |
+| 2 | 10-s flip choice face (law 3) | treated as an EVENT (KIT §28.6 cost mode): attacker's two options fell into the kitStage card form = odds + «Tốn: không» only; defender's row = the private nfHint text glued into one Thành row («dựa vào … · thành: … · hỏng: …», not kit grammar) | dialog flagged `act:1` (her act, not a hidden event) → normal kit option card from o.x via kaRows: odds word · Tốn · Được/Thành (the night Sủng / Ân tình, its own prize, có thai, ban thưởng) — Kèm (ghen / oán of the flipped one) and Bại (Sủng / Đức / Danh lost) behind the kit «!»; private `hint` dropped (nfHint kept for old callers) | jnf.js showChoice |
+| 2b | «thêm Sủng 0» on Tranh sủng | a 0 prize printed | zero items dropped | j79.js stealX |
+| 3 | «Xin ân điển» result (law 3, name = result) | Bạc +60 always | Ân sủng: Sủng +BAL.ag.cx2.favor.ws (3); only when the asker is short of bạc (bac < favor.poor 60) the bạc variant Bạc +60 (OD L2897 variant most useful to her). ONE function `favorW(p)` (j8) for her card, its locked face, the result line, and every NPC (jagacts2 ag2Roll) — law 1/4; NPC pick weight g = {bac 6, sung 3} | jbal2.js, j8.js, j2.js, jamove.js, jagacts2.js |
+
+Faces after (shots in /home/user/wt/n2-shots, not in git; Fold 755×1000 + iPad 1180×820, both roles): attacker card «Tranh sủng — Có cơ · Tốn không · Thành thị tẩm đêm nay Sủng ++, Ân tình ++ trở lên, thêm Sủng +, có thai …, ban thưởng …»; «Chặn ngự giá — Tùy duyên · … thêm Sủng ++, Danh ++ …»; defender «Giữ chân — Có cơ · Tốn không · Thành ai tranh đêm của ta cũng khó thêm một bậc, Sủng ++». 0 page errors.
+
+### KIT REQUEST (law 9) — not built here
+A ROLLED dialog option card folds its Bại row (what failure costs) and Kèm row behind «!» (KIT §6.2 «a rolled card's Bại stays folded»). Law 3 wants Mất visible BEFORE the tap. Request: the rolled kit option card shows its Bại (and Kèm) row on the face, whole family (every rolled dialog option, not only the flip). Written at END of FOREMAN_B_STATUS. The flip cards pick it up with no change on my side.
+
+### Tests (branch 79376548 vs LIVE 93b74df9, both built here)
+| test | LIVE | branch | note |
+|---|---|---|---|
+| night-final ×2 | fails 4 / 7 / 9 | fails 4 / 7 / 8 / 9 | 4 / 7 / 9 pre-existing. 8 («his visit after the choice») is FLAKY on both: cases 7+8 alone (c78 harness) LIVE 0/4 pass, branch 2/4 pass; with act:1 removed the full run passed 8 once — no link to the flip card found |
+| night-multi | ALL OK | ALL OK | |
+| steal-mg-nf | — | PASS, 0 page errors | |
+| timed-choice-fit | — | OK 12 cases | the 10-s clock fits |
+| night-coop-park | — | ALL OK 13/13 | parked live path intact |
+| act-merge-j1 | 40 ✗ | 40 ✗ | identical, servant/maid rows, not this branch |
+| act-move-reach | PASS | FAIL→ updated F (ruling B) → PASS | F now: «Chặn ngự giá» on the HT pop-up only in nfParked rooms; outside = FAIL (dead button) |
+| kit-std-scan Fold+iPad | FAIL 16 (2 rules) | FAIL 16 (2 rules) | identical, pre-existing tab:court |
+| old save (LIVE save → branch) | — | loads, renders, 0 page errors | no new save state |
+| t3 Xin ân điển / HT pop-up | — | rich: Sủng +3 · poor (bạc<60): Bạc +60 · NPC same via favorW · locked face «thành: ngài ban Sủng +3» · HT pop-up with another flipped: no «Chặn ngự giá» (LIVE: grey LOCKED) | |
+Find-ability: no door moved (only a dead plaque removed); the b160bce1 counts stand (KSP info 2, HT 2 to his face, Hối lộ 1).
+Scripts: /home/user/wt/n2-test (choice.js shots, c78.js, t3.js, oldsave.js, cmp.sh); shots /home/user/wt/n2-shots (not in git).
+
+RV READY review/e-n2-night 79376548.
