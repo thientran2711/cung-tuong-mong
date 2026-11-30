@@ -11,7 +11,9 @@ const src=fs.readFileSync(path.join(ROOT,'dev/test/act-audit.js'),'utf8');const 
 const URL='file://'+path.resolve(process.argv[2]||path.join(ROOT,'dev/index.html'));
 const RUN=String.raw`(()=>{const R=[];const ok=(c,m,x)=>R.push([!!c,m,x===undefined?"":JSON.stringify(x)]);
  /* RV-E2-11 #5b: the rolls this test measures are seeded (mulberry32, ET_SEED or 20261130) — the same world and the same NPC choices every run */
- {let s=(+window.__etSeed||20261130)>>>0;Math.random=function(){s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+ {let s=(+window.__etSeed||20261130)>>>0;Math.random=function(){s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
+  /* E2-EVID-DOOR-3 (RV-E2-18 #4): the world seed itself comes from crypto (j52 nlSeed, j67 rnd67, jrank) — pinned too, so start() draws the same world (traits / nết) every run */
+  crypto.getRandomValues=function(a){for(let i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*4294967296)%(2**(8*(a.BYTES_PER_ELEMENT||1)));return a}}
  AA.scen("cao");S.nkn=null;window.__e68off=1;BAL.evtrade.npc.host=0;
  const L=rivals.filter(x=>x.alive&&!x.out&&!x.queen&&!sameHouse(S,x));const v=L[0],o=L[1],z=L[2];
  for(let k=0;k<6;k++){deedAdd(S,"plot",v);deedAdd(v,"plot",S);deedAdd(z,"plot",o);deedAdd(o,"plot",v);deedAdd(v,"plot",z)}

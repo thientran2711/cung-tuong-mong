@@ -95,7 +95,7 @@ function voTierFor(a,t){if(!a||!t||a===t)return -1;let b=1;try{if(typeof bandVT=
 /* one tap's REAL result (no roll): one outcome of the tier's pool, the planted deed + pieces (+ bought witnesses) — the caller rolled already */
 function voHit(a,t,i){const B=VB(),P=B.P[i];const W=voWays(a,i);const w=W[Math.floor(Math.random()*W.length)];let what="",item=null;
  if(w==="cai"){const ix=voItem(a);const e=a.inv.splice(ix,1)[0];e.pby=e.by;e.gh=key(a);e.by=key(a);e.pl=1;t.inv=t.inv||[];t.inv.push(e);item=e.k;what=`lén cài ${(itm(e.k)||{}).n||"món đồ"} của mình vào rương ${nmOf(t)}`}
- else if(w==="thu"){const e={k:"thumao",gh:key(a),by:key(a),pl:1};t.inv=t.inv||[];t.inv.push(e);item="thumao";what=`sai người viết ${IT.thumao.n.toLowerCase()} ${nmOf(t)}, nhét vào rương nàng`}
+ else if(w==="thu"){const e={k:"thumao",gh:key(a),by:key(a),pl:1};t.inv=t.inv||[];t.inv.push(e);item="thumao";what=`sai người viết ${IT.thumao.n.toLowerCase()} ${nmOf(t)}, nhét vào rương ${t===S?"ngươi":"nàng"}`/* RV-E2-18 #3: her as the target reads «ngươi» (VANPHONG) */}
  const d=deedAdd(t,B.dk[i],null,B.n[i],`bị vu: ${w==="cai"?"đồ cấm trong rương":w==="thu"?"thư từ mạo bút tích":"tang vật"}`);if(d){d.pl=key(a);d.w=Math.max(d.w||0,B.n[i])}try{CHM.clear()}catch(e){}
  const h0=chHave(a,t,P);let n=0;for(let q=0;q<4&&n<B.n[i];q++){evA(a,t,B.n[i]-n,P);const n2=chHave(a,t,P)-h0;if(n2<=n)break;n=n2}/* the planted pieces are all pieces: a find that went to a witness (chWitGo) is topped up, measured on the store */const ids=[];if(B.wit[i]){const L=voSrv(a).slice(0,B.wit[i]);for(const s of L){const id="s"+s.sid;chSawAdd(t,P,id);ids.push(id)}const Wm=chWitS(a,t);Wm[P]=(Wm[P]||[]).concat(ids.filter(x=>!(Wm[P]||[]).includes(x)));
   if(!L.length){}else if(w==="mua"||!what)what=`bỏ bạc mua ${L.map(s=>s.name).join(", ")} khai đã thấy ${nmOf(t)} làm việc ấy`;else what+=`; bỏ bạc mua ${L.map(s=>s.name).join(", ")} làm chứng`}
@@ -144,12 +144,36 @@ const VO_OLD=["frame","plant","giahoa"];window.VO_OLD=VO_OLD;
 /* the NPC motive gate (j95 H95: no grudge / envy → no harm act) reads the vo* acts like the old roads it replaces */
 try{if(typeof H95==="object"&&H95)for(const k of VB().k)H95.add(k)}catch(e){}
 try{for(const G of RVGRP)G[1]=G[1].filter(k=>!VO_OLD.includes(k));const G=RVGRP.find(g=>g[0]==="Hại nặng");if(G)for(const k of VB().k)if(!G[1].includes(k))G[1].push(k)}catch(e){}
-try{for(const b of BANDS)b[2]=b[2].filter(k=>!VO_OLD.includes(k));for(const [band,k] of [[1,"vonhe"],[2,"vovua"],[3,"vonang"]]){const b=BANDS[band];if(b&&!b[2].includes(k))b[2].push(k)}}catch(e){}
-if(typeof mindMenu==="function"){const m0=mindMenu;mindMenu=function(v,t){const O=m0.apply(this,arguments);try{if(!Array.isArray(O)||!O.some(x=>x&&VO_OLD.includes(x[0])))return O;const R=[];
+/* E2-EVID-DOOR-3 (RV-E2-18 #1, law 1): the old keys leave BANDS, but each band remembers them (VO_BAND) — the mind menu below lets the inner layers
+   (j40 base add("frame") / add("plant"), j92 giahoa, jtruth frameW) see them while they run, then maps them to the vo* act of the doer's band: an NPC with a
+   strong grudge frames at Vừa / Nặng again, never only at Nhẹ */
+const VO_BAND=[];window.VO_BAND=VO_BAND;
+try{BANDS.forEach((b,i)=>{VO_BAND[i]=b[2].filter(k=>VO_OLD.includes(k));b[2]=b[2].filter(k=>!VO_OLD.includes(k))});for(const [band,k] of [[1,"vonhe"],[2,"vovua"],[3,"vonang"]]){const b=BANDS[band];if(b&&!b[2].includes(k))b[2].push(k)}}catch(e){}
+if(typeof mindMenu==="function"){const m0=mindMenu;mindMenu=function(v,t){let O;const add=[];try{BANDS.forEach((b,i)=>{for(const k of (VO_BAND[i]||[]))if(!b[2].includes(k)){b[2].push(k);add.push([b,k])}})}catch(e){}
+  try{O=m0.apply(this,arguments)}finally{for(const [b,k] of add){const j=b[2].lastIndexOf(k);if(j>=0)b[2].splice(j,1)}}try{if(!Array.isArray(O)||!O.some(x=>x&&VO_OLD.includes(x[0])))return O;const R=[];
   for(const x of O){if(!x||!VO_OLD.includes(x[0])){R.push(x);continue}const i=voTierFor(v,t);if(i<0)continue;const k=VB().k[i];const y=R.find(z=>z[0]===k);if(y)y[1]+=x[1];else R.push([k,x[1]])}return R}catch(e){return O}}}
 {const ra0=runAct;runAct=function(a,t,k){if(VO_OLD.includes(k)&&a&&t){const i=voTierFor(a,t);if(i<0)return"";return ra0.call(this,a,t,VB().k[i])}return ra0.apply(this,arguments)}}
 if(typeof wdFrame==="function"){wdFrame=function(a,t){const i=voTierFor(a,t);return i<0?"":voDo(a,t,i)}}
 if(typeof doAct==="function"){const d0=doAct;doAct=function(i,k){if(VO_OLD.includes(k)){const v=rivals[i];if(v&&v.alive&&!v.out&&typeof doorOpen==="function"){doorOpen(v,"P16");try{render()}catch(e){}return}}return d0.apply(this,arguments)}}
+/* ---- RV-E2-18 #2 (law 2 «no multi-step chains», OD L2935): HER old multi-week framing chain is closed everywhere ----
+   (e) j70: OWN70 loses frame / plant / giahoa (j70Wants → false: no «Bày mưu» card for them); start70(v, old key) — the threat card «Lời cảnh báo» row
+       and any other caller — opens the ONE «Vu oan» door P16 instead (one level Nhẹ · Vừa · Nặng, one tap, the tier's result pool); the row itself
+       reads «Vu oan nàng trước» (j70 thrOpts70)
+   (f) jsgame: the scheme mini-game no longer sits on the old keys (a data-a="frame" act card falls through to doAct → P16)
+   (g) law 1 + law 11 (the family of tables keyed by the old act): her defence orders (j70 ORD70 canh / giuchung), the BIG / rash / crime / caught /
+       dirty / emotion / route / memory tables read vo* like the old «frame» they replace — run after the whole script (some tables load later) */
+function voDoorCard(v){try{const i=rivals.indexOf(v);if(i<0||!v.alive||v.out)return null;const d=mkP("door",{r:i,k:"P16"});if(!d)return null;
+ return{t:(DOOR.byK("P16")||{}).n||"Vu oan",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp}}catch(e){console.error("vo door card",e);return null}}
+window.voDoorCard=voDoorCard;
+try{if(typeof OWN70==="object")for(const k of VO_OLD)delete OWN70[k]}catch(e){}
+if(typeof start70==="function"){const s0=start70;start70=function(v,k){if(VO_OLD.includes(k)){const c=voDoorCard(v);return c||{t:"Vu oan",h:"<p>Lúc này chưa vu oan nàng được.</p>",opts:[{n:"Thôi"}]}}return s0.apply(this,arguments)}}
+try{if(typeof SG==="object"&&SG&&SG.K)for(const k of VO_OLD)delete SG.K[k]}catch(e){}
+function voAlias(){const V=VB().k;const T=[];
+ for(const n of ["BIG","CRIME","ACAUGHT","DIRTY","EMO_HARM","RT_HARM"]){try{const L=eval(n);if(Array.isArray(L)&&L.includes("frame")){for(const k of V)if(!L.includes(k))L.push(k);T.push(n)}}catch(e){}}
+ for(const n of ["MIND_MENU"]){try{const O=window[n];if(O&&typeof O==="object"&&O.frame!=null){for(const k of V)if(O[k]==null)O[k]=O.frame;T.push(n)}}catch(e){}}
+ try{for(const o of ["canh","giuchung"])if(ORD70[o]&&Array.isArray(ORD70[o].acts)){for(const k of V)if(!ORD70[o].acts.includes(k))ORD70[o].acts.push(k);T.push("ORD70."+o)}}catch(e){}
+ window.VO_ALIAS=T;return T}
+window.voAlias=voAlias;setTimeout(voAlias,0);
 /* Minh oan for HER: in the panel of a person holding evidence on her (jdback's section), one button */
 if(typeof evidenceOf==="function"){const e0=evidenceOf;evidenceOf=function(p){const E=e0.apply(this,arguments);try{if(E&&p&&p!==S&&(S.voL||[]).length){const A0=ACT.minhoan;
   E.back=(E.back||[]).concat([{k:"minhoan",n:"Minh oan",why:"",line:`${word(oddsCl(A0.o(S,p)))} · tốn: ${voKh(p,"minhoan")} khắc · thành: <span class="g">chứng cứ vu oan về ngươi bị hủy, kẻ vu oan mang tội vu oan giá họa (tội vừa)</span> · hỏng: chưa tìm ra`}])}}catch(e){console.error("minh panel",e)}return E}}

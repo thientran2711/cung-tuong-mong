@@ -55,7 +55,25 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
    /* 6 (E2-EVID-DOOR-2, RV-E2-11 #1 / #3 / #4) */
    ok(BAL.vuoan.k.every(k=>H95.has(k)),`#1 the NPC motive gate (j95 H95) covers the vo* acts`);
    ok(BANDS.every(b=>!b[2].some(k=>VO_OLD.includes(k)))&&RVGRP.every(g=>!g[1].some(k=>VO_OLD.includes(k))),`#1 old roads frame / plant / giahoa gone from every BANDS / RVGRP list`);
-   reset();{const M=mindMenu(w,S);ok(!M.some(x=>VO_OLD.includes(x[0])),`#1 NPC mind menu has no old key [${M.map(x=>x[0]).join(",")}]`)}
+   /* RV-E2-18 #1 (law 1): the NPC mind menu offers the one-tap Vu oan at EVERY band — band 1 / 2 / 3 → vonhe / vovua / vonang (the tier voTierFor gives),
+      never an old key, never an EMPTY menu (the old check passed on an empty one); measured for every live consort toward her and toward each other */
+   reset();{const b0=bandVT,mo0=window.motiveOK,nk0=window.npcKnows;let B=1;bandVT=function(a,t){return B};window.motiveOK=()=>({ok:true,why:"test"});window.npcKnows=()=>true;
+    const D=liveRivals(true).filter(x=>x!==S&&x.alive&&!x.out&&!x.coop).slice(0,6);const bad=[],hit={1:0,2:0,3:0},tot={1:0,2:0,3:0},seen=[];
+    try{for(const b of [1,2,3]){B=b;for(const a of D){a.bac=Math.max(a.bac||0,500);for(const t of [S].concat(D)){if(t===a||sameHouse(a,t))continue;const M=mindMenu(a,t);tot[b]++;
+       const i=voTierFor(a,t),want=i>=0?BAL.vuoan.k[i]:null;if(!M.length||M.some(x=>VO_OLD.includes(x[0]))||(want&&persW(a,"frame")>0/* a nết that never frames (persW 0) had no frame on LIVE either */&&!M.some(x=>x[0]===want)))bad.push(`${b}:${a.name}>${t===S?"S":t.name}[${M.map(x=>x[0]).join(",")}]`);else if(want)hit[b]++}}}
+     /* a mind run on the band's key lands the Vừa / Nặng act itself */
+     const F={};for(const k of BAL.vuoan.k){F[k]=ACT[k].f;ACT[k].f=function(a,t){seen.push(k);return F[k].apply(this,arguments)}}
+     const pt0=BAL.ptime.on;BAL.ptime.on=false/* jptime: an NPC away sends a servant and the act lands later; here it runs now */;
+     try{for(const b of [2,3]){B=b;const k=BAL.vuoan.k[b-BAL.vuoan.bandOff];for(const a of D.filter(x=>!sameHouse(x,S))){a.bac=500;if(voTierFor(a,S)!==b-BAL.vuoan.bandOff)continue;win(()=>mindRun(a,S,k));if(seen.includes(k))break}}}/* the first doer whose gates (time, place, cooldown) let her act now */finally{for(const k in F)ACT[k].f=F[k];BAL.ptime.on=pt0}}
+    finally{bandVT=b0;window.motiveOK=mo0;window.npcKnows=nk0}
+    ok(!bad.length&&hit[1]>0&&hit[2]>0&&hit[3]>0,`#1 NPC mind menu: band 1 / 2 / 3 hold vonhe / vovua / vonang (${hit[1]}/${tot[1]} · ${hit[2]}/${tot[2]} · ${hit[3]}/${tot[3]}), no old key, never empty ${JSON.stringify(bad.slice(0,4))}`);
+    ok(seen.includes("vovua")&&seen.includes("vonang"),`#1 an NPC mind run at band nặng / sát hại lands Vu oan Vừa / Nặng [${seen.join(",")}]`)}
+   reset();{const L=VO_ALIAS||[];ok(!OWN70.frame&&!OWN70.plant&&!OWN70.giahoa&&!j70Wants(v,"frame"),`#2 j70: OWN70 has no old framing key, «Bày mưu» never opens for frame`);
+    const c=start70(v,"frame");ok(c&&c.pid==="door"&&c.pp&&c.pp.k==="P16",`#2 start70(v,"frame") (any old caller) → the ONE «Vu oan» door P16 [${c&&c.pid}]`);
+    const O=thrOpts70(v);const tx=O.map(o=>o.n||"");ok(!tx.some(n=>/Bày mưu/.test(n))&&tx.includes("Vu oan nàng trước"),`#2 threat card «Lời cảnh báo»: «Bày mưu hại nàng trước» → «Vu oan nàng trước» [${tx.join(" | ")}]`);
+    const r=O.find(o=>o.n==="Vu oan nàng trước");Q.length=0;try{r.go()}catch(e){}const q=Q[0];ok(q&&q.pid==="door"&&q.pp.k==="P16"&&(q.opts||[]).filter(o=>o.n!=="Thôi").length<=3,`#2 the row opens P16: one level (≤3 rows Nhẹ · Vừa · Nặng), one tap [${q&&(q.opts||[]).map(o=>o.n).join(" | ")}]`);Q.length=0;
+    ok(!(SG&&SG.K&&(SG.K.frame||SG.K.plant||SG.K.giahoa)),`#2 jsgame: no scheme mini-game on the old keys`);
+    ok(["BIG","CRIME","ACAUGHT","DIRTY","EMO_HARM","RT_HARM","MIND_MENU","ORD70.canh","ORD70.giuchung"].every(n=>L.includes(n))&&ORD70.giuchung.acts.includes("vovua")&&BIG.includes("vonang"),`#2 law 11: tables keyed by the old act read vo* (her defence orders, BIG, crime, memory) [${L.join(",")}]`)}
    reset();{/* the redirect itself, measured with a spy on the vo* acts (the act's own roll / caught are tested above); a doer from another palace who stands with v */
     const u=liveRivals(true).find(x=>x!==v&&x!==S&&!x.out&&!x.queen&&!sameHouse(x,v)&&!x.coop)||w;u.bac=500;u.voL=[];v.voL=[];
     const seen=[];const F={};for(const k of BAL.vuoan.k){F[k]=ACT[k].f;ACT[k].f=function(a,t){seen.push(k);return F[k].apply(this,arguments)}}
@@ -68,6 +86,15 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
    reset();{const i2=rivals.indexOf(v);const c=PEND.door({r:i2,k:"P16"});const X=c?c.o.filter(o=>T(o.n)!=="Thôi").map(o=>String(o.x||"")):[];
     ok(X.length===3&&X.every(x=>/class="g"[^>]*>\d+ chứng cứ tội/.test(x)||/thành: <span class="g">/.test(x)),`#3 Vu oan rows mark the pieces as the gain (${X.map(x=>T(x).replace(/^.*thành:/,"thành:").slice(0,48)).join(" | ")})`);
     ok(/class="g"/.test(AOUT.vonhe[0])&&/class="g"/.test(AOUT.minhoan[0]),`#3 AOUT vo* / minhoan Thành marked as gain`)}
+   /* RV-E2-18 #3 (VANPHONG person word): the whole vo* / Minh oan text family read with HER as the target says «ngươi», never «nàng»; with her as the
+      doer it opens «Ngươi»; every tier × every real way (cài / thư / mua), the exposed / failed lines and both Minh oan lines */
+   {const bad=[];const chk=(s,who)=>{s=T(s);if(who==="tS"&&/nàng/.test(s))bad.push(s.slice(0,120));if(who==="aS"&&s&&(s.includes(S.name)||/^Nàng /.test(s)))bad.push(s.slice(0,120))/* her as the doer is «ngươi», never her name or «nàng» */};
+    const o0=window.odA,c0=window.caught;
+    for(let rep=0;rep<12;rep++)for(let i=0;i<3;i++){reset();w.bac=500;S.bac=500;chk(voHit(w,S,i),"tS");reset();chk(voHit(S,v,i),"aS")}
+    reset();caught=()=>"";odA=()=>0;try{chk(voDo(w,S,1),"tS");chk(voDo(S,v,1),"aS")}finally{odA=o0;caught=c0}
+    reset();caught=()=>"[x] ";try{chk(voDo(w,S,1).replace(/^\[x\] /,""),"tS")}finally{caught=c0}
+    reset();chk(voMinh(S,w),"aS");reset();win(()=>voHit(w,S,1));odA=()=>0;try{chk(voMinh(S,w),"aS")}finally{odA=o0}reset();win(()=>voHit(w,S,1));odA=()=>100;try{chk(voMinh(S,w),"aS")}finally{odA=o0}
+    ok(!bad.length,`#3 vo* / Minh oan text family: her as target → «ngươi», her as doer → «ngươi» (never her name) (3 tiers × 12 draws + lộ / hỏng / Minh oan lines) ${JSON.stringify(bad.slice(0,3))}`)}
    reset();{const inv0=S.inv;S.inv=(S.inv||[]).filter(e=>!(IT[e.k]&&itm(e.k).il));const c0=(v.inv||[]).filter(e=>e&&e.k==="thumao").length;const r=T(win(()=>ACT.vonhe.f(S,v)));S.inv=inv0;const L=(v.inv||[]).filter(e=>e&&e.k==="thumao");
     ok(IT.thumao&&L.length===c0+1&&L.some(e=>e.gh===key(S)&&e.pl)&&/thư mạo bút tích/.test(r),`#4 «thư mạo bút tích» is a real item in her chest, traceable to the framer: «${r.slice(0,110)}»`);
     const m=T(win(()=>voMinh(v,S)));ok((v.inv||[]).filter(e=>e&&e.k==="thumao").length===c0&&/thư mạo bút tích bị đốt/.test(m),`#4 Minh oan finds and burns the letter: «${m.slice(0,140)}»`)}
