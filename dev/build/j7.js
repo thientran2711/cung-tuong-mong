@@ -105,7 +105,7 @@ ev("comet",()=>S.year>=2,()=>{const X=rvWhy("omen");if(!X||!X.tgt)return null;co
   {n:"Trai giới cầu đảo",fx:{suc:-15,duc:4,danh:2}},{n:"Mua chuộc Khâm Thiên giám",fx:{bac:-80},x:"lời tâu đổi hướng"},{n:"Cắn răng chịu tiếng",fx:{danh:-8,sung:-5}}]};
  return{who:pv(v),t:`Sao chổi hiện. Khâm Thiên giám tâu: ${v.name} mệnh khắc với long thể.<br>Nàng quỳ ngoài Dưỡng Hòa điện cả đêm.${rvOmen(p)}`,o:[
   {n:"Đứng ra nói đỡ",fx:{duc:3,danh:-2},x:`${v.name} thiện cảm ${balSg(spSee("rel",BAL.eff.j7.comet.rel,v))}`,go:()=>{spAdd(v,"rel",BAL.eff.j7.comet.rel)}},
-  {n:"Đổ thêm dầu vào lửa",fx:{duc:-5},x:`${v.name} Sủng ${balSg(BAL.eff.j7.comet.sung)}, thù ${affSg(v,S,BAL.eff.j7.comet.thu)/* PVQUY-POST-3: the dry run of the same affAdd (ghét step + chain) */}`,go:()=>{spAdd(v,"sung",BAL.eff.j7.comet.sung);affAdd(v,S,BAL.eff.j7.comet.thu)}},
+  {n:"Đổ thêm dầu vào lửa",fx:{duc:-5},x:`${sgOf(v,BAL.eff.j7.comet.sung,`${v.name} Sủng`)/* SUNG-MARK: one printer (law 1 pace) */}, thù ${affSg(v,S,BAL.eff.j7.comet.thu)/* PVQUY-POST-3: the dry run of the same affAdd (ghét step + chain) */}`,go:()=>{spAdd(v,"sung",BAL.eff.j7.comet.sung);affAdd(v,S,BAL.eff.j7.comet.thu)}},
   {n:"Im lặng",fx:{}}]}});
 ev("phoenix",()=>S.rank>=3&&S.rank<7,null,()=>({
  t:"Thầy tướng ở chùa Bảo Hoa phán: trong hậu cung có một người mệnh phượng hoàng, và chỉ vào cung ngươi.",o:[
@@ -143,7 +143,7 @@ ev("caning",()=>qOn()&&liveRivals(false).length,()=>{const X=rvWhy("hhCane");ret
  t:`Trước Càn Ninh cung, ${v.name} bị lột trâm, đánh hai mươi trượng vì tội bất kính. Hoàng hậu bắt các phi tần đứng xem.${p.y?`<br>Ai cũng biết Hoàng hậu ${p.y}.`:""}`,o:[
  {n:"Quỳ xin tha cho nàng",fx:{hh:-6,duc:3},x:`${v.name} thiện cảm ${balSg(spSee("rel",BAL.eff.j7.cane.rel,v))}`,go:()=>{spAdd(v,"rel",BAL.eff.j7.cane.rel)}},
  {n:"Đứng xem, mặt không đổi sắc",fx:{tamco:2,duc:-2}},
- {n:"Thêm một lời buộc tội",fx:{hh:5,duc:-4},x:`${v.name} Sủng ${balSg(BAL.eff.j7.cane.sung)}, thù ${affSg(v,S,BAL.eff.j7.cane.thu)/* PVQUY-POST-3: the dry run of the same affAdd */}`,go:()=>{spAdd(v,"sung",BAL.eff.j7.cane.sung);affAdd(v,S,BAL.eff.j7.cane.thu)}}]}});
+ {n:"Thêm một lời buộc tội",fx:{hh:5,duc:-4},x:`${sgOf(v,BAL.eff.j7.cane.sung,`${v.name} Sủng`)/* SUNG-MARK: one printer (law 1 pace) */}, thù ${affSg(v,S,BAL.eff.j7.cane.thu)/* PVQUY-POST-3: the dry run of the same affAdd */}`,go:()=>{spAdd(v,"sung",BAL.eff.j7.cane.sung);affAdd(v,S,BAL.eff.j7.cane.thu)}}]}});
 ev("condemnedmaid",()=>true,()=>({o:od(BAL.odb.j7.odO_12+S.duc/2+(has("nhantu")?20:0))}),p=>({
  t:"Một cung nữ cung khác bị khép tội trộm, sắp bị đánh chết. Nàng gào tên ngươi khi bị lôi qua cửa.",o:[
  {n:"Quỳ xin tha",fx:{},x:`${word(p.o)} · thành: Đức ${balSg(BAL.eff.j7.ducGo)}, ${statTxt("mat",BAL.eff.j7.matGo_3)} · bại: Sủng ${balSg(BAL.eff.j7.sungGo_8)}`,go:()=>apply(roll(p.o)?{duc:BAL.eff.j7.ducGo,danh:2,mat:BAL.eff.j7.matGo_3}:{sung:BAL.eff.j7.sungGo_8})},
