@@ -48,7 +48,7 @@ const EXEMPT=require('./role-parity-exempt.json');
 const SRCONLY={"cx3:facDiv":/^facHTML$/};
 /* role-parity-bundle-fix: harm:petcare = cx3:petcare (jagacts3 agRunReg cx3:petcare → runAct(v,t,"petcare") = ACT.petcare, the same act as her button);
    P-ONLY by mapping only once the night-balance-bundle dice gave a consort a pet in the maid-life world (up column) */
-const ALIAS={"harm:ally":"cx:ally","harm:gift":"cx:gift","harm:petcare":"cx3:petcare"};
+const ALIAS={"harm:ally":"cx:ally","harm:gift":"cx:gift","harm:petcare":"cx3:petcare"};const NALIAS={"maid:chAcc":"harm:accuse"};
 const CON=["t1","t2","t3","t4","t5","t6","t7"];const ROLES=["maid","t1","t2","t3","t4","t5","t6","t7","hh","up"];
 const ROLE_N={maid:"cung nữ",t1:"Đáp ứng",t2:"Thường tại",t3:"Quý nhân",t4:"Tần",t5:"Phi",t6:"Quý phi",t7:"Hoàng quý phi",hh:"Hoàng hậu",up:"cung nữ → phi tần"};
 
@@ -439,7 +439,10 @@ function build(o){const LT=Object.assign({},o.LT);for(const k in KEYLAB)LT[k]=(L
    /* the promotion check compares the ACT SET: an option seen only under her own real needs (#real pass) depends on her life, not her rank */
    if(Object.keys(o.N[role][k]).some(x=>!/#real$/.test(x)))NKA[role][kk]=1}}
  /* aliases: the same ACT function under two keys (her gate key harm:x = an NPC's cx:x option, jagacts cx:ally → ACT.ally.f, cx:gift → giveTo) */
- for(const role in NK)for(const a in ALIAS)if(NK[role][ALIAS[a]])NK[role][a]=1;o.N=NK;
+ for(const role in NK)for(const a in ALIAS)if(NK[role][ALIAS[a]])NK[role][a]=1;
+ /* B-MAID-ACCUSE: a staff day-plan key that IS a harm act — «maid:chAcc» = ACT accuse run by an NPC maid (jmaidacc; every «harm:» pend lands as a consort deed in
+    jagharm, so the staff plan carries its own key): read as harm:accuse, the key her «Tố giác» deck card maps to (one act, one row) */
+ for(const role in NK)for(const k in NALIAS)if(NK[role][k]){NK[role][NALIAS[k]]=1;delete NK[role][k];if(NKA[role]&&NKA[role][k]){NKA[role][NALIAS[k]]=1;delete NKA[role][k]}}o.N=NK;
  const keys=new Set();for(const R of [PK,o.N])for(const role in R)for(const k in R[role])keys.add(k);
  const isEx=(role,k)=>EXEMPT.find(e=>(e.key===k||"label:"+e.label===k||e.re&&new RegExp(e.re).test(k))&&(!e.roles||e.roles.includes(role)));
  const GRP={maid:["maid"],t1:CON,t2:CON,t3:CON,t4:CON,t5:CON,t6:CON,t7:CON,hh:["hh"],up:["up"]};
