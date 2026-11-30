@@ -95,13 +95,13 @@ function k91Ve(box,env){const C=kg82Canvas(box,1.12,520),{g,W,H}=C;const NR=3;
    if(d+bl>R*REACH*.9){P.blots.push({x,y,r:bl});P.bl++}P.li++;if(P.li>=P.lay.length)crLater(()=>{if(phase==="ink")paintEnd(crNow())},500)}
   else{P.blots.push({x,y,r:bl});P.bl++;l.miss++;kg82Pluck(0,false);if(l.miss>=2){l.done=true;l.at=now;l.tonePut=0;l.ts=0;P.li++;if(P.li>=P.lay.length)crLater(()=>{if(phase==="ink")paintEnd(crNow())},500)}}
   fl.mode="idle";fl.down=null}
- k91Pointer(C,{down:(x,y,id)=>{const now=crNow();if(!P)return;if(act!=null){if(fl&&fl.mode==="load")return;drag=null;if(fl)fl.down=null}act=id;/* a new finger replaces a finished-looking one, never a brush being loaded */
+ k91Pointer(C,{held:()=>!!drag&&phase==="place",down:(x,y,id)=>{const now=crNow();if(!P)return;if(act!=null){if(fl&&fl.mode==="load")return;drag=null;if(fl)fl.down=null}act=id;/* a new finger replaces a finished-looking one, never a brush being loaded */
    if(x>=TX&&x<=TX+TW&&y>=TY&&y<=TY+TH&&(phase==="place"||phase==="ink")){peekAt=now;return}
    if(phase==="place"){let s=nearStamp(x,y);if(s)drag={s,x:s.x,y:s.y,dx:s.x-x,dy:s.y-y};else{s=P.S.find(s=>!s.placed&&Math.abs(x-s.hx)<P.tw/2&&y>H*.82);if(s)drag={s,x,y:y-OFF,dx:0,dy:-OFF}}return}
    if(phase==="ink"){if(onStone(x,y)){fl.mode="load";fl.loadAt=now;fl.down=null;return}if(fl.mode==="loaded")fl.down=[x,y]}},
   move:(x,y,id)=>{if(id===act&&drag){drag.x=x+drag.dx;drag.y=y+drag.dy}},
   up:(x,y,id)=>{const now=crNow();if(!P||id!==act)return;act=null;
-   if(drag){const s=drag.s,cx=x+drag.dx,cy=y+drag.dy;drag=null;if(phase!=="place")return;if(cx>=SX&&cx<=SX+SW&&cy>=SY&&cy<=SY+SH){s.placed=true;s.x=cx;s.y=cy;kg82Pluck(1,true)}else s.placed=false;bd.disabled=!P.S.every(s=>s.placed);return}
+   if(drag){const s=drag.s,cx=x+drag.dx,cy=y+drag.dy;drag=null;if(phase!=="place")return;if(cx>=SX&&cx<=SX+SW&&cy>=SY&&cy<=SY+SH){s.placed=true;s.x=cx;s.y=cy;kg82Pluck(1,true);if(typeof kgSay==="function"){/* RV-217 5: the same rule assign() scores with: full when within PLACE (× silk width) of a same-kind spot of the model */const d=Math.min(...P.M.filter(t=>t.type===s.type).map(t=>{const [tx,ty]=tgPt(t);return Math.hypot(cx-tx,cy-ty)/SW}));const ok=d<=PLACE;kgSay(ok,ok?"Đúng chỗ như mẫu":"Chưa đúng: lệch mẫu, dời lại")}}else{s.placed=false;typeof kgSay==="function"&&kgSay(false,"Chưa đúng: đặt lên lụa")}bd.disabled=!P.S.every(s=>s.placed);return}
    if(phase==="ink"&&fl){if(fl.mode==="load"){if(now-fl.loadAt<HOLDMIN){fl.mode="idle";return}fl.tone=Math.min(T-1,Math.floor(T*(now-fl.loadAt)/RAMP));fl.mode="loaded";fl.loadedAt=now;
      if(!onStone(x,y)&&P.li<P.lay.length)flick(x,y,now);/* one gesture: load on the stone, lift on the layer */return}
     if(fl.mode==="loaded"&&fl.down&&P.li<P.lay.length)flick(x,y,now)}}});
