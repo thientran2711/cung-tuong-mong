@@ -67,6 +67,19 @@ function kitChips(list){return `<span class="kchips">${(list||[]).map(x=>Array.i
 function kitNoteBang(text,title){const t=title||"Ghi chú";return `<span class="khap kgl kfx kgnb" role="button" tabindex="0" aria-label="${kpEsc(t)}" title="${kpEsc(t)}" data-kfxt="${kpEsc(t)}" data-kfx="${kpEsc(String(text))}">!</span>`}/* title optional (mini-game intro «Phần của ngươi» …): the ONE «!» part */
 /* a line that starts a row starts with a capital (owner 24/11: «Một vị Phi …», never «một vị …» at the start of a line) */
 function kitLineCap(x){return String(x).replace(/^(\s*<span class="ef t">)m(ột )/,"$1M$2")}
+/* KIT §7.4d ONE ROW LENGTH (MAIN 208 29/11 ~22:10Z TEXT-HYGIENE G4 [resrow] > 70, law 11 + law 4): a result-card row is ONE line of at most
+   BAL.noise.text.lineMax.resrow letters (the number text-hygiene measures). kitRowMax() reads it; kitRowFit(text) shortens a PLAIN line that is over it, by meaning first:
+   (1) the clauses after the last «;» go, (2) a lead-in «Hậu cung truyền nhau:» / «Nghe nói:» (≤ 30 letters before the first «:») goes, (3) the clauses after the
+   last «,» / « — » go, (4) last resort: cut at a word + «…». The full line stays where it was written (Sổ ghi); only the card row is the short form. For news / plain lines only: a person line «Tên: …» shortens by its own parts (jwhyn whyText), never by (2). */
+const KIT_ROW_LEAD=/^(Hậu cung truyền nhau|Trong cung truyền tai nhau|Tai mắt thấy|Lời đồn hậu sự|Nghe nói|Có người thấy)$/;/* KIT §7.4d step (2): the hearsay lead-ins a card row may drop (RV-216 r9: a «Tên: …» lead is the subject, never dropped) */
+function kitRowMax(){try{const T=BAL.noise&&BAL.noise.text,m=T&&T.lineMax&&T.lineMax.resrow;return m>0?m:70}catch(e){return 70}}
+function kitRowFit(t,max){max=max||kitRowMax();let s=String(t==null?"":t).replace(/\s+/g," ").trim();const L=x=>[...x].length;if(L(s)<=max)return s;
+ const end=/[.!?…]$/.test(s)?s.slice(-1):"";const dot=x=>x.replace(/[\s,;:·—-]+$/,"")+(end&&!/[.!?…]$/.test(x)?end:"");
+ const back=(x,re)=>{let m,best=-1;re.lastIndex=0;while((m=re.exec(x)))if(L(x.slice(0,m.index))>=12)best=m.index;return best>0?dot(x.slice(0,best)):x};
+ for(let k=0;k<4&&L(s)>max;k++){const n=back(s,/;\s/g);if(n===s)break;s=n}
+ if(L(s)>max){const m=s.match(/^([^:]{3,30}):\s+(.+)$/);if(m&&KIT_ROW_LEAD.test(m[1].trim())&&L(m[2])>=12)/* RV-216: only a hearsay lead-in goes, never a name or a deed («Tần Lý Uyển: được thăng…» keeps who) */s=m[2].charAt(0).toLocaleUpperCase("vi")+m[2].slice(1)}
+ for(let k=0;k<6&&L(s)>max;k++){const n=back(s,/(?:,| —)\s/g);if(n===s)break;s=n}
+ if(L(s)>max){s=[...s].slice(0,max-1).join("").replace(/\s+\S*$/,"").replace(/[\s,;:·—-]+$/,"")+"…"}return s}
 const KIT_PLINE=/^\s*<span class="ef t">[^<]{1,80}:<\/span>/;
 function kitRows(rows){const R=[];(rows||[]).filter(r=>r&&r[1]!=null&&r[1]!==""&&!(Array.isArray(r[1])&&!r[1].length)).forEach(r=>{
   if(/^\s*ghi chú\s*$/i.test(String(r[0]))&&R.length){const v=Array.isArray(r[1])?r[1]:[r[1]];const prev=R[R.length-1];prev.bang=(prev.bang?prev.bang+" · ":"")+v.join(" · ");return}

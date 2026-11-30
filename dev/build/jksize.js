@@ -35,6 +35,8 @@ const KIT_SIZE={
  /* buttons: S = square 56; LS = square 72; LR = 3:4 rectangle 84x112. In a frame every button is full width; the class only sets the picture. */
  btn:{S:{pic:"Q56",maxRows:2,maxChars:70},LS:{pic:"Q72",maxRows:3,maxChars:160},LR:{pic:"PS"}},
  head:56,
+ /* §104.7 K-RING-INFO: the LEFT info pane of a focused ring person (kitRing.open({info})): width per canvas (kv1 = Fold one page, kv2 = iPad spread), at most maxR of the layer; gap = pane → figure */
+ pane:{w:{kv1:200,kv2:300},maxR:.4,gap:10},
  /* KIT 56.13 (reviewer, ROOT-55): the painted figure (robe, hem, sleeve) keeps at least this many px from the left edge of its frame / the screen: whole but never touching */
  edge:12,
  /* KIT §105 kitNightStrip (K-NIGHT-STRIP, owner 29/11 19:25Z): the tuần's nights as one row of equal square boxes in the night result.

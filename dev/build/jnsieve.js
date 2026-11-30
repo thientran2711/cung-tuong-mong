@@ -294,23 +294,27 @@ const NWS={more:0,kept:[],fold:[]};window.NSV.news=NWS;
 const bK=()=>{try{return [S.year,S.month,S.tuan,S.buoi||0].join(":")}catch(e){return""}};
 try{if(typeof KAK!=="undefined"&&KAK&&Array.isArray(KAK.L)){const L=KAK.L;L.push=function(){for(const x of arguments)if(x&&typeof x==="object"&&x.b==null)x.b=bK();return Array.prototype.push.apply(this,arguments)}}}catch(e){}
 if(typeof rsnap==="function"){const r0=rsnap;rsnap=function(){const b=r0.apply(this,arguments);try{if(b&&b.nsB==null)b.nsB=bK()}catch(e){}return b}}
-const NW_NEWSK=/^(hr|rk|id):/;
+const NW_NEWSK=/^(hr|rk|id|news):/;/* news: = j28 newsAdd («Nghe nói …», a rumour heard) */
+/* r8 (MAIN 207 nit, KIT §7 item 5): another person's deed TOWARD her (an invitation, a visit, a message, a gift sent) is news of the palace, never
+   her act's own gain — «Tin», not «Được»; her own learning («Ta / Ngươi biết được …», «Biết được», «Dò la», «Sổ ghi thêm») stays a gain */
+const NW_TOWARD=/sai người sang|cho người sang|sang mời|mời (ta|ngươi|nàng)|ghé chơi|ghé thăm|đến thăm|sang thăm|gửi thiệp|gửi thư|gửi lời|tặng .{0,40}(cho )?(ta|ngươi)\b|ban .{0,40}(cho )?(ta|ngươi)\b/i;
+const NW_OWNL=/^(Ta|Ngươi) (biết|nghe|gặp)|^Biết được|^Dò la|^Sổ ghi thêm/;
 const NW_DANGER=/chứng cứ|bằng chứng|tang vật|nhân chứng|tố giác|tố cáo|vu (cho|khống|oan)|hãm hại|hại |độc|nhắm vào|bị phạt|cấm túc|nghi ngờ|dò xét|theo dõi/i;
 const NW_RANK=/tấn phong|sắc phong|thăng phẩm|giáng|bị phế|phế ngôi|lãnh cung|cấm túc|lập .*Hoàng hậu/i;
 const NW_LIFE=/mang thai|có thai|hạ sinh|sinh hạ|sảy thai|băng hà|qua đời|mà chết/i;
 function nsDirect(t){return /(^|[^\p{L}])(ngươi|Ngươi)([^\p{L}]|$)/u.test(t)||hasAny(t,herWords())}
 /* weight of one news line for HER play; 0 = the Sổ ghi only */
 function nsNewsW(t,k){t=txtOf(t);k=String(k||"");if(!t)return 0;if(/^id:/.test(k))return 0;/* a face met / a name told: the «biết tên» row */
- const d=nsDirect(t);if(d&&NW_DANGER.test(t))return 6;if(d)return 5;if(NW_DANGER.test(t)&&/chứng cứ|bằng chứng|tang vật|độc|tố giác|tố cáo/.test(t))return 3;
+ const d=nsDirect(t)||NW_TOWARD.test(t)/* r8: a deed toward her («… mời cùng chơi với ta») touches her */;if(d&&NW_DANGER.test(t))return 6;if(d)return 5;if(NW_DANGER.test(t)&&/chứng cứ|bằng chứng|tang vật|độc|tố giác|tố cáo/.test(t))return 3;
  if(NW_RANK.test(t)&&hasAny(t,npcWords()))return 3;if(NW_LIFE.test(t)&&hasAny(t,npcWords()))return 2;if(/^i:/.test(k))return 2;return 0}
 /* the card form of a news line: its first sentence, no «(…)» aside, no «Lý do: …» (the Sổ ghi keeps the whole line) */
-function nsNewsShort(t){let s=txtOf(t).replace(/\s*\([^()]*(\([^()]*\)[^()]*)*\)/g,"").replace(/\s*Lý do:.*$/,"").trim();const m=s.match(/^(.+?[.!?…])(\s|$)/);if(m&&m[1].length>=12)s=m[1];return s}
+function nsNewsShort(t){let s=txtOf(t).replace(/\s*\([^()]*(\([^()]*\)[^()]*)*\)/g,"").replace(/\s*Lý do:.*$/,"").trim();const m=s.match(/^(.+?[.!?…])(\s|$)/);if(m&&m[1].length>=12)s=m[1];/* KIT §7.4d: the card row ≤ BAL.noise.text.lineMax.resrow (kitRowFit; the full line stays in the Sổ ghi) */return typeof kitRowFit==="function"?kitRowFit(s):s}
 const nwKey=t=>nsNewsShort(t).toLowerCase().replace(/\bnay\s+/g,"").replace(/[.!?…\s]+$/,"").replace(/\s+/g," ");
 /* split the KAK lines of a span: [own lines (gains), kept news (≤ newsMax, by weight), folded news] */
 function nsNewsSplit(n,before){const own=[],nw=[];try{if(n==null||typeof KAK==="undefined")return null;const B=(BAL.news&&BAL.news.card)||{};const b0=before&&before.nsB;
   const m=new Map();for(const x of KAK.L.slice(Math.max(0,n-KAK.base))){const e=m.get(x.k);if(!e||x.p>=e.p)m.set(x.k,x)}
   const V=[...m.values()];const T=V.map(x=>x.t);const V2=V.filter((x,i)=>!T.some((u,j)=>j!==i&&u!==x.t&&x.t.includes(u)));
-  for(const x of V2){const later=b0!=null&&x.b!=null&&x.b!==b0;const tt=txtOf(x.t);if(NW_NEWSK.test(String(x.k||""))||later||(NW_RANK.test(tt)||NW_LIFE.test(tt)||nsNpcLine(tt)||NS_NPC_LEAD.test(tt))&&!nsDirect(tt))nw.push(x);/* a rumour / other people's business is news even inside her act's buổi */else own.push(x.t)}
+  for(const x of V2){const later=b0!=null&&x.b!=null&&x.b!==b0;const tt=txtOf(x.t);const ownK=/^(n|i):/.test(String(x.k||""))/* her Sổ note / her tin learned by her act: a gain (ka-know, ROOT D) */;if(NW_NEWSK.test(String(x.k||""))||later||!ownK&&(NW_TOWARD.test(tt)&&!NW_OWNL.test(tt)||(NW_RANK.test(tt)||NW_LIFE.test(tt)||nsNpcLine(tt)||NS_NPC_LEAD.test(tt))&&!nsDirect(tt)))nw.push(x);/* a rumour / other people's business is news even inside her act's buổi */else own.push(x.t)}
   const seen=new Set(),kept=[],fold=[];const sc=nw.map((x,i)=>({x,i,w:nsNewsW(x.t,x.k)})).sort((a,b)=>b.w-a.w||a.i-b.i);
   const mx=B.newsMax!=null?B.newsMax:3,mn=B.newsMin!=null?B.newsMin:2;
   for(const o of sc){const k=nwKey(o.x.t);if(seen.has(k)){continue}seen.add(k);if(o.w>=mn&&kept.length<mx)kept.push(nsNewsShort(o.x.t));else fold.push(o.x.t)}
