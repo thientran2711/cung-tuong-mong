@@ -195,9 +195,32 @@ function tsTalkOpt(a,n,need0){if(!a)return null;const k=talkK(a),run=!!a.run,sur
 function tsTalkL(p){return typeof doorRaw==="function"?doorRaw(p):talkOpts(p)}
 function tsMendL(v){const p=v&&v.queen&&rivals[0]===v?{kind:"hh",ref:v}:{kind:"rival",ref:v};let A=[];try{A=tsTalkL(p)}catch(e){}
  return ["Tạ lỗi","Nhún nhường","Thỉnh an"].map(n=>A.find(a=>a.n===n)).filter(Boolean)}
-function tsOptMend(v){if(!v)return null;const L=tsMendL(v),G=BAL.tsGift;const can0=L.length>0||S.bac>=G.bac;
- return tsOpt({n:`Làm lành với ${tsNm(v)}`,need:can0?[]:[{t:`Bạc ${G.bac} để biếu quà (có ${S.bac})`,ok:false}],duoc:[L.map(a=>a.n).concat(["Biếu quà làm lành"]).join(", ")],kem:[`${tsOanTxt(v)} · ghen ${v.ghen||0}`],
-  later:1,go:()=>{tsOpener();/* an opener: the act it opens shows its own result */tsDil(mkP("tsmend",{v:v.id}),`Làm lành với ${tsNm(v)}`)}})}
+/* D-CHAIN CA-D1 (START_CORE law 2 «NO MULTI-STEP CHAINS», OD 30/11 ~08:05Z; OD L2897 merged buttons keep their outcome variants, the game picks the one
+   MOST USEFUL TO HER now; report dev/handover/reports/d-chain.md): «Làm lành với <người>» was an OPENER — a 2nd card (Tạ lỗi · Nhún nhường · Thỉnh an ·
+   Biếu quà làm lành) whose gift road opened a 3rd card (Lễ bạc · Tác phẩm · Đồ trong rương) and a piece picker = tiers inside tiers. Now ONE tap: the
+   variants are the same real roads (tsMendL talk options with their own odds / khắc / lock, the bạc share BAL.tsGift.bac, a piece worth that share to her
+   by tsGiftWorth); pick = the best odds word she has (a sure gift = the top word), tie → the lighter price (khắc only < a piece worth no more than the
+   bạc share < bạc). The face is the picked road (its own Tốn / Được / Mất + odds, its name first), «ra một trong: …» names the others; the road's own
+   go runs and its own result line names it (law 3). Nothing typed here (law 4). PEND.tsmend stays for a card saved before this change. */
+function tsLvOf(od){return od==null||od>=100?99:oddsLv(oddsCl(Math.round(od)))}
+function tsBest(C){let b=null;for(const c of C){if(!b){b=c;continue}const d=tsLvOf(c.od)-tsLvOf(b.od);if(d>0||(d===0&&c.load<b.load))b=c}return b}
+/* the real roads of «Làm lành» with one person: [{n, o (her option card), od, load}] — only the ones she can take now */
+function tsMendWays(v){const G=BAL.tsGift,out=[];const fg=netForgive(v,S);
+ for(const a of tsMendL(v)){if(/^(Tạ lỗi|Nhún nhường)$/.test(a.n)&&!fg)continue;if(a.lock||!canPay(a)||!can(talkK(a)))continue;
+  const o=tsTalkOpt(a);if(!o||o.tsDis)continue;const sure=!!a.run||a.o==null||a.o>=100;out.push({n:a.n,o,od:sure?100:a.o,load:0})}
+ const P=tsGiftPieces(S,v,null).filter(x=>x.w.ok),pc=P[0];
+ /* her own things stay hers while her purse can pay the share (law 6c): a piece is the road only when the bạc share is out of reach */
+ if(pc&&S.bac<G.bac&&can(G.khac)){const nm=giftName(pc.e);
+  out.push({n:`Biếu ${nm}`,od:100,load:2,o:tsOpt({n:`Biếu ${nm}`,ton:[`${G.khac} khắc`,`${nm} −1 (bán được ${pc.w.bac} bạc)`],duoc:[tsGiftEaseTxt(S,v),"thiện cảm theo món quà, nàng ưa thì thêm"],mat:[],kem:[`thay cho ${G.bac} bạc lễ`],go:()=>tsGiftPieceGo(v,pc.i)})})}
+ if(S.bac>=G.bac)out.push({n:"Lễ bạc",od:100,load:1,o:tsOpt({n:"Lễ bạc",fx:{bac:-G.bac},duoc:[tsGiftEaseTxt(S,v)],kem:[`${G.bac} bạc biếu ${v.name}`],go:()=>tsGiftBacGo([v])})});
+ return out}
+function tsOptMend(v){if(!v)return null;const W=tsMendWays(v);const n=`Làm lành với ${tsNm(v)}`;
+ if(!W.length){const G=BAL.tsGift;return tsOpt({n,need:[{t:`Bạc ${G.bac} để biếu quà (có ${S.bac}), hoặc một món đủ lễ; oán dưới ${netTh(v,"nguoi")} thì tạ lỗi được`,ok:false}],duoc:[`${v.name} bớt oán, bớt ghen`]})}
+ const b=tsBest(W);const rest=W.filter(x=>x!==b).map(x=>x.n);
+ const kem=rest.length?[`ra một trong: ${[b.n].concat(rest).join(", ")} (lần này: ${b.n})`]:[];
+ return Object.assign({},b.o,{n,x:tsXKem(b.n,b.o.x,kem[0]),tsWay:b.n,tsWays:W.map(x=>x.n),tsLater:false})}
+/* the face line: the picked road's name first, then its own line; «ra một trong» joins its «kèm:» piece (one kèm per line) */
+function tsXKem(nm,x,k){x=String(x||"").replace(/^(\s*·\s*)+/,"");if(k)x=/ · kèm: /.test(x)||/^kèm: /.test(x)?x.replace(/(^|· )kèm: /,"$1kèm: "+k+" · "):(x?x+" · ":"")+"kèm: "+k;return [nm,x].filter(Boolean).join(" · ")}
 PEND.tsmend=p=>{const v=RV(p.v);if(!v||v.alive===false||v.out)return null;const G=BAL.tsGift;
  /* Tạ lỗi / Nhún nhường are gạt đi while her oán is at or above her own forgiving line (jnet netForgive, the same check the act runs): said on the card */
  const fg=netForgive(v,S),th=netTh(v,"nguoi");
@@ -209,8 +232,12 @@ PEND.tsmend=p=>{const v=RV(p.v);if(!v||v.alive===false||v.out)return null;const 
 /* the patrons (Xin Hoàng hậu che chở / Xin Thái hậu đỡ lời: the same talkOpts options, odds and gates) */
 function tsHelpL(){const A=[];try{if(typeof qOn==="function"&&qOn()&&rivals[0]&&rivals[0]!==S){const h=tsTalkL({kind:"hh",ref:rivals[0]}).find(a=>a.n==="Xin Hoàng hậu che chở");if(h)A.push(h)}}catch(e){}
  try{if(!S.thDead){const t=tsTalkL({kind:"th"}).find(a=>a.n==="Xin Thái hậu đỡ lời");if(t)A.push(t)}}catch(e){}return A}
-function tsOptHelp(){if(tsSrv())return null;const L=tsHelpL();if(!L.length)return null;
- return tsOpt({n:"Nhờ bề trên che chở",need:[{t:L.filter(a=>!a.lock).length?"có người để nhờ":L.map(a=>a.t).join("; "),ok:L.some(a=>!a.lock)}],duoc:[L.map(a=>a.n).join(", ")],later:1,go:()=>{tsOpener();/* an opener: the act it opens shows its own result */tsDil(mkP("tshelp",{}),"Nhờ bề trên che chở")}})}
+/* D-CHAIN (law 2 + 11): «Nhờ bề trên che chở» opened a 2nd card (Xin Hoàng hậu che chở · Xin Thái hậu đỡ lời) → ONE tap: the road with her best odds
+   word now (tie → the first), its own option card (tsTalkOpt: odds, khắc, gates); the face names it, its own result names it. PEND.tshelp stays for a saved card. */
+function tsOptHelp(){if(tsSrv())return null;const L=tsHelpL();if(!L.length)return null;const n="Nhờ bề trên che chở";
+ const W=L.filter(a=>!a.lock&&canPay(a)&&can(talkK(a))).map(a=>({n:a.n,o:tsTalkOpt(a),od:a.run||a.o==null?100:a.o,load:0})).filter(w=>w.o&&!w.o.tsDis);
+ if(!W.length)return tsOpt({n,need:[{t:L.map(a=>a.t||a.n).join("; ")||"chưa có người để nhờ",ok:false}],duoc:[L.map(a=>a.n).join(", ")]});
+ const b=tsBest(W);const k=L.length>1?`ra một trong: ${L.map(a=>a.n).join(", ")} (lần này: ${b.n})`:"";return Object.assign({},b.o,{n,x:tsXKem(b.n,b.o.x,k),tsWay:b.n,tsLater:false})}
 PEND.tshelp=()=>{const L=tsHelpL();if(!L.length)return null;return{t:`<p>Nhờ bề trên đứng ra che chở, kẻ muốn hại ngươi phải dè chừng.</p>`,o:L.map(a=>tsTalkOpt(a)).concat([{n:"Thôi",fx:{}}])}};
 /* Phòng bị: the servants' standing orders (j70, the same dialog as the Kẻ hầu tab) */
 function tsOptDef(){if(typeof def70m!=="function"||typeof j70On!=="function"||!j70On())return null;
@@ -268,10 +295,17 @@ function tsGiftPiece(a,v,i){const e=a.inv[i];const w=tsGiftWorth(e,v,a);if(!w.ok
     (same item key / same work), is back in her chest — a second guard beside giveTo.out. */
  const o=giveTo.out;if(o==="back"||o==="refused"||home)return{r,nm,bac:w.bac,kept:true};if(o==="found"||o==="caught")return{r,nm,bac:w.bac,lost:true};const N=tsGiftEase(a,v);return{r,nm,bac:w.bac,N}}
 /* the act card (one card, in the panel and in the warning) */
+/* D-CHAIN (law 2 + 11, same family as «Làm lành»): «Biếu quà làm lành» opened a card of three roads (Lễ bạc · Tác phẩm · Đồ trong rương) and then a
+   piece picker. Now ONE tap: the bạc road (everyone on the list, BAL.tsGift.bac each) when she can pay it — it eases every person; else the piece worth
+   her share that she gives up most cheaply, for the person who resents her most (tsGiftPieces order: enough first, then cheapest). The face names the
+   road; PEND.tsgift / tsgiftpick stay for a saved card. */
 function tsOptGifts(D){const L=tsGiftL(D);if(!L.length)return null;const G=BAL.tsGift,c=L.length*G.bac,x=L[0];
- const nW=tsGiftPieces(S,x.v,"wk").filter(o=>o.w.ok).length,nI=tsGiftPieces(S,x.v,"it").filter(o=>o.w.ok).length;
- return tsOpt({n:"Biếu quà làm lành",need:[{t:`Bạc ${c} (có ${S.bac}), hoặc một tác phẩm hay món đồ đủ lễ`,ok:S.bac>=c||nW+nI>0}],duoc:L.map(y=>tsGiftEaseTxt(S,y.v)),
-  kem:[`trả bằng lễ bạc (${G.bac} bạc mỗi người), hoặc một tác phẩm tự tay làm hay một món trong rương cho ${x.v.name}`],later:1,go:()=>{tsOpener();/* an opener: the act it opens shows its own result */tsDil(mkP("tsgift",{L:L.map(y=>y.v.id)}),"Biếu quà làm lành")}})}
+ const n="Biếu quà làm lành",vs=L.map(y=>y.v);const P=tsGiftPieces(S,x.v,null).filter(o=>o.w.ok),pc=P[0];const ways=["Lễ bạc"].concat(pc?[`Biếu ${giftName(pc.e)}`]:[]);
+ const k=ways.length>1?`ra một trong: ${ways.join(", ")}`:"";
+ if(S.bac>=c){const o=tsOpt({n,fx:{bac:-c},duoc:L.map(y=>tsGiftEaseTxt(S,y.v)),kem:[`${L.length} người, ${G.bac} bạc mỗi người`],go:()=>tsGiftBacGo(vs)});o.x=tsXKem("Lễ bạc",o.x,k?k+" (lần này: Lễ bạc)":"");o.tsWay="Lễ bạc";return o}
+ if(pc&&can(G.khac)){const nm=giftName(pc.e);const o=tsOpt({n,ton:[`${G.khac} khắc`,`${nm} −1 (bán được ${pc.w.bac} bạc)`],duoc:[tsGiftEaseTxt(S,x.v),"thiện cảm theo món quà, nàng ưa thì thêm"],kem:[`thay cho ${G.bac} bạc lễ của ${x.v.name}`],go:()=>tsGiftPieceGo(x.v,pc.i)});
+  o.x=tsXKem(`Biếu ${nm}`,o.x,k?k+` (lần này: Biếu ${nm})`:"");o.tsWay=`Biếu ${nm}`;return o}
+ return tsOpt({n,need:[{t:`Bạc ${c} (có ${S.bac}), hoặc một tác phẩm hay món đồ đủ lễ`,ok:false}],duoc:L.map(y=>tsGiftEaseTxt(S,y.v))})}
 PEND.tsgift=p=>{const L=(p.L||[]).map(RV).filter(v=>v&&v.alive!==false&&!v.out);if(!L.length)return null;const G=BAL.tsGift,c=L.length*G.bac,v=L[0];
  const P=k=>tsGiftPieces(S,v,k).filter(o=>o.w.ok),W=P("wk"),I=P("it");const cheap=A=>A.length?Math.min(...A.map(o=>o.w.bac)):0;
  const piece=(k,n,A,what)=>tsOpt({n,need:[{t:`${what} đủ lễ với ${v.name} (có ${A.length})`,ok:A.length>0}],duoc:[tsGiftEaseTxt(S,v),"thiện cảm theo món quà, nàng ưa thì thêm"],
@@ -314,7 +348,9 @@ function tsDangerOmen(){const s=tsS();const D=tsDangerOf(S,true);const st=TS_DW.
 /* save-unseen-lists r4 (LAW 11 / 6c): the card is BUILT by a registered generator (j3 rcpReg) from the warned-of rival only — the step mark (s.dStep)
    is set before it — so it is written into the sổ as {rk,ra} and made again on load (before: a code card a step write left out = lost on reload) */
 const tsWarnCard=rcpReg("tsWarn",xv=>{if(!xv||!S.maid)return null;const D=tsDangerOf(S,true);return tsPanel({t:"Lời cảnh báo",who:pMaid(),h:`<p>${S.maid.name} khẽ thưa: ${kLine("ts:warn",kTP("ts:warn")||TS_WARN,{sp:{srv:"f"},ls:S,t:kToneSt(S.maid,S.maid&&S.maid.name)}).replace(/\{V\}/g,xv.name)}</p>${tsRows([["Nguy hiểm chung",`${D.n} · ${tsDWord(D.n)}`,"r"]])}`,
-  opts:[tsOptMend(xv),tsOptGuard(),tsOptGifts(D),tsOpt({n:"Ghi nhớ, cứ như thường",duoc:[`Sức +${BAL.cv.rest}`],kem:["kẻ muốn hại vẫn rình"],go:()=>apply({suc:BAL.cv.rest})})].filter(Boolean)})});
+  /* D-CHAIN CA-D1: ONE flat set NHẸ «Ghi nhớ, cứ như thường» · VỪA «Làm lành» (one tap, the game picks the road) · NẶNG «Đóng cửa giữ mình»;
+     «Biếu quà làm lành» left this card: its road for this person is a variant of «Làm lành» (the many-person gift stays in the Nguy hiểm chung panel) */
+  opts:[tsOpt({n:"Ghi nhớ, cứ như thường",duoc:[`Sức +${BAL.cv.rest}`],kem:["kẻ muốn hại vẫn rình"],go:()=>apply({suc:BAL.cv.rest})}),tsOptMend(xv),tsOptGuard()].filter(Boolean)})});
 
 /* =============== Ý 5 · NGƯỠNG XÉT PHẨM HIỆN TRƯỚC (promoReqP j8: cùng điều kiện cho mọi phi tần) =============== */
 function tsPromoRows(){const L=promoReqP(S);return L.map(([ok,t])=>[ok?"Đủ":"Thiếu",t,ok?"g":"r"])}

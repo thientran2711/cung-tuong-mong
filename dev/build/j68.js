@@ -147,7 +147,11 @@ function evDropInfo(m){if(!m.opts&&m.h){try{log(evTxt(m).slice(0,200))}catch(e){
 /* dry=1 (D13 jspread, during a buổi change): hold / drop the optional cards exactly as at a real show, but mark nothing as shown */
 function evGate(dry){if(typeof kitQClean==="function")kitQClean();/* d-ps-heir: no null card (jnolock) */if(!S||S.dead||window.__e68off||!Q.length||E68LD)return;const sc=evS();const b=bk6(),day=wk();if(sc.day!==day){sc.day=day;sc.dn=0}
  const now=wk();let keepOpt=Q[0]&&Q[0]===EVLAST&&evOptional(Q[0]);const hasMust=Q.some(m=>!evOptional(m)&&!m.__seen);
- for(let i=0;i<Q.length;i++){const m=Q[i];if(m===EVLAST&&i===0)continue;if(!evOptional(m))continue;
+ /* D-CHAIN CA-D4 (law 3 + 6a, chain-audit 3d «hộp bánh: 6 dialogue taps, no choice»): a card ALREADY SHOWN to her (__seen: painted, its dialogue scene
+    played) is never gated again. Live: poisongift played its scene, a card arrived in front of it (reward / Kính sự phòng), and the next gate read the
+    card's OWN template mark (set when it was shown) as «same template too soon» → the card with her defence was deleted (not even held). It now keeps
+    its place and shows when it is in front again (its scene is not replayed: DLGS d.done). Test dev/test/d-chain.js «gate». */
+ for(let i=0;i<Q.length;i++){const m=Q[i];if(m===EVLAST&&i===0)continue;if(m&&m.__seen)continue;if(!evOptional(m))continue;
   const K=evKeys(m);const tl=sc.tpl[K.tpl],kl=sc.key[K.key];
   if((tl!=null&&now-tl<E68S.tpl)||(kl!=null&&now-kl<E68S.key)){Q.splice(i,1);i--;evDropInfo(m);continue}
   const ak=evActorKey(m);

@@ -215,8 +215,14 @@ function mockerOf(){try{const L=(typeof liveRivals==="function"?liveRivals(false
 function morningAfter(){const M=S&&S.neMorn;if(!M||S.dead)return;if(M.d===wk())return;S.neMorn=null;const A=BAL.nightEnd.after;
  const ui=!window.__bot&&!(typeof quiet!=="undefined"&&quiet)&&typeof Q!=="undefined";
  if(M.tier==="warm"){apply({danh:A.warmDanh});if(!ui)return;
-  Q.push(neMornCard("warm",null,false));return}
+  /* D-CHAIN (chain-audit whole-group rule 1, law 2 + 3: a card with ONE option whose result is «không đổi gì» is never a screen): the warm morning
+     «Kính sự phòng ghi sổ · Tiếp tục» card → ONE notice (kit §42.2 kitNotice: top-bar «!» + chip + «Tin báo» panel, its own picture) + the log line;
+     the Danh it gives is the same (applied above). neMornCard("warm") stays for a card saved before this change. */
+  try{neMornNote(A.warmDanh)}catch(e){console.error(e);Q.push(neMornCard("warm",null,false))}return}
  if(M.tier==="cold"){apply({danh:A.coldDanh});if(!ui)return;const m=mockerOf();Q.push(neMornCard("cold",m&&m.v||null,!!(m&&m.v&&m.known)))}}
+function neMornNote(d){const line=`Kính sự phòng ghi sổ: ${S.name} hầu giá đêm qua · Danh +${d}`;
+ const text=`Sáng sớm, tổng quản Kính sự phòng đến cung ngươi, mở sổ ghi: “Đêm qua ${(meRankN()?meRankN()+" ":"")}${S.name} hầu giá, Hoàng thượng rất vừa ý.” Cung nữ các cung đã xì xào bàn tán. Danh +${d}.`;
+ log(line);if(typeof kitNotice==="function")kitNotice({id:"neMorn:"+wk(),line,text,pic:"img/act-tong-quan-ksp-dem-chuyen.webp"});else Q.push(neMornCard("warm",null,false))}
 /* save-unseen-lists r2 (rv r2 FIX 1/3, LAW 11): the morning card is carried as data (j3 rcpReg: tier + the mocker as an id + named); its Danh was
    applied BEFORE the card (and is in the same write), the remake only rebuilds it (no second Danh) */
 const neMornCard=rcpReg("neMorn",(tier,v,named)=>{const A=BAL.nightEnd.after;
@@ -230,6 +236,7 @@ return {t:"Lời ra tiếng vào",who,art:"img/ev-toil-rival-tease.webp",hideOut
     {n:"Đáp lại",fx:{suc:A.replySuc},p:BAL.toil.replyWin,hideOut:true,hint:lv=>`đáp khéo thì Danh +, ${KIT_ODDS[oddsLv(BAL.toil.replyWin)]}, hỏng thì nàng ta: oán +`,risk:"có rủi ro",
      go:()=>{if(roll(BAL.toil.replyWin)){apply({danh:BAL.toil.replyDanh});log("Ta đáp lại khéo léo, người nghe gật gù.")}else{if(v){try{relAdd(S,v,BAL.eff.jne.go)}catch(e){}ghenUp(v,2,"bị ngươi đáp lời không nể",S)}log("Ta đáp lại, không khí càng gượng.")}}}]}});
 {const et1=endTurn;endTurn=function(){const r=et1.apply(this,arguments);try{morningAfter()}catch(e){console.error(e)}return r}}
+window.__neMorn={after:morningAfter};/* test handle (dev/test/d-chain.js «ksp»): the morning beat without a whole UI day turn */
 window.kneMorningAfter=morningAfter;
 
 /* ---------- (3) the in-night pillow-talk dialog picture follows the night's tone (owner s8: "Ảnh này là gì mà nhìn như bị ghẻ lạnh vậy") ----------
