@@ -82,7 +82,7 @@ function kg82Parts(p,kind){const F=kg82FormulaOf(kind);const raw=[];F.forEach(([
   if(w!==l)raw.push([`${kg82Art(s)}: Hoàng thượng ${s==="vu"?"mê sắc":"trọng tài"} ×2`,(w-l)*c])});
  const tot=Math.round(raw.reduce((a,x)=>a+x[1],0));const P=raw.map(([l,v])=>[l,Math.round(v)]);let d=tot-P.reduce((a,x)=>a+x[1],0);
  if(d&&P.length){let bi=0;P.forEach((x,i)=>{if(x[1]>P[bi][1])bi=i});P[bi][1]+=d}return{parts:P.filter(x=>x[1]),total:tot}}
-function kg82Kind(art,artName,plain){let k=String(art||"");if(plain&&KG82_PLAIN[k])k=KG82_PLAIN[k];else if(!KG82_KIND[k]&&KG82_PLAIN[k])k=KG82_PLAIN[k];
+function kg82Kind(art,artName,plain){let k=String(art||"");if(k==="hoa"&&artName&&/cắm/i.test(artName))return "hoa";/* HOA-FIX side bug: art "hoa" named «Cắm hoa» is the flower board, never the plain Họa (Vẽ) board («Cắm hoa: Thủy mặc») */if(plain&&KG82_PLAIN[k])k=KG82_PLAIN[k];else if(!KG82_KIND[k]&&KG82_PLAIN[k])k=KG82_PLAIN[k];
  if(k==="hoa"&&artName&&!/cắm/i.test(artName)&&/họa|vẽ/i.test(artName))k="ve";return KG82_KIND[k]?k:"dan"}
 function kg82Pluck(i,ok){try{if(typeof auOk!=="function"||!auOk())return;const C=window.__bellCtx||(window.__bellCtx=new (window.AudioContext||window.webkitAudioContext)());const t=C.currentTime;
  const f=ok?[392,440,523,587,659][i%5]:196;const o=C.createOscillator(),v=C.createGain();o.type=ok?"triangle":"sine";o.frequency.value=f;const g=(typeof OPT!=="undefined"&&OPT.sfx!=null?OPT.sfx:.6)*(ok?.18:.08);
