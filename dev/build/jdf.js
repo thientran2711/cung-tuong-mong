@@ -54,7 +54,7 @@ function dfTxt(h){if(!h)return"";const d=document.createElement("div");d.innerHT
 function dfIsAct(b){return !(b.classList.contains("pct")||b.id==="popx"||b.classList.contains("pcx")||b.classList.contains("kit-x")||b.classList.contains("chip")||b.classList.contains("kchipb")||b.hasAttribute("data-kintel")||b.hasAttribute("data-kev")||!!b.closest(".pcinfo"))}
 window.dfIsAct=dfIsAct;
 function dfCatName(acts){for(const a of acts){let c="";try{c=(typeof kitActCat==="function"&&kitActCat(a.n))||""}catch(e){}if(c&&typeof KIT_CAT!=="undefined"&&KIT_CAT[c])return KIT_CAT[c][0]}return""}
-function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let T=null;try{T=talkOpts(p)}catch(e){T=[]}
+function dfActs(i){dfActs.__ca={};const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let T=null;try{T=talkOpts(p)}catch(e){T=[]}
  const tabs=[...d.querySelectorAll(".pctabs .pct")].map(t=>({n:t.dataset.pct||t.textContent.trim()}));
  const panes=[...d.querySelectorAll(".pcg")];const src=panes.length?panes:[d];const out=[];
  src.forEach((g,gi)=>{const acts=[];[...g.querySelectorAll("button")].forEach((b,bi)=>{if(!dfIsAct(b))return;
@@ -71,7 +71,7 @@ function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let 
   const c=(()=>{try{return (typeof kitActCat==="function"&&kitActCat(a.n))||""}catch(e){return""}})(),cn=typeof KIT_CAT!=="undefined"&&KIT_CAT[c]?KIT_CAT[c][0]:"";
   let G=out.find(g=>g.n===cn)||(!cn&&out[0]);if(!G){G={k:"x"+c,n:cn,acts:[]};out.push(G)}
   /* §98.20b PLAQUE FACE (law 3): an in-person act has no button on the card — its Được / Mất (+ odds word) come from its OWN card line (doorCardAll, the line
-     the door shows), read by the ONE reader kitFaceOf */let F={duoc:[],mat:[],word:""};try{const cm=typeof doorCardAll==="function"?(doorCardAll(x.i)||[]).find(b=>b.id==="a:"+x.k):null;
+     the door shows), read by the ONE reader kitFaceOf */let F={duoc:[],mat:[],word:""};try{const CA=dfActs.__ca||(dfActs.__ca={});if(typeof doorCardAll==="function"&&!CA[x.i])CA[x.i]=doorCardAll(x.i)||[];/* once per person per dfActs call (rvGroups is not cheap) */const cm=(CA[x.i]||[]).find(b=>b.id==="a:"+x.k);
    if(cm&&cm.x&&typeof kitFaceOf==="function"){const d=document.createElement("div");const h=String(cm.x);d.innerHTML=/class="(kb|kr )/.test(h)?h:(typeof kitParse==="function"?kitParse(h):h);F=kitFaceOf(d)}}catch(e){}
   G.acts.push({id:"a"+x.k,n:a.n,cls:x.k==="phatquy"?"C":"B",eng:dfEng(a.n),word:F.word||"",ton:[hk+" khắc",typeof fmt==="function"?dfTxt(fmt(a.c||{})):""].filter(Boolean).join(" · "),duoc:F.duoc,mat:F.mat,off:!!why,why,info:"",small:"",pic:dfPic(a.n)})}
  return out.filter(g=>g.acts.length).map(g=>Object.assign(g,{can:g.acts.filter(a=>!a.off).length,tot:g.acts.length}))}
