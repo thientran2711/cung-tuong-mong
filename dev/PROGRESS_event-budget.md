@@ -61,3 +61,15 @@ ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
 - The "Lượt n/30" counter from the owner's global chat preferences is ONLY a display counter here. It is NOT the rollover trigger for the Cung Tường Mộng main chat or any foreman. Never hand over because n reached 30.
 - Trigger = context (owner OD:L1217 + ceiling 16/11 08:15Z s13): at session start note your starting context as a % of the window (START_CTX; get_session context_usage.used_tokens, or your own estimate when it reads 0) in your first handover line. Roll over when context >= START_CTX % + 25 % of the window, and NEVER above 60 % of the window (hard ceiling). Then write the handover, open the next session yourself (create_session), and stop.
 - Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 25 % of the window, ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
+
+## NEW SCOPE for the successor (MAIN 210 orders 30/11 01:56Z–02:03Z; owner OD last rows ~02:05Z «Bỏ bớt các cuộc thi đi. Gì mà quá trời» + ~02:10Z — read them VERBATIM in OD, law 15)
+(a) start daily total q.total 3 (BAL); contests q.ct 1/day; never 2 contest cards same day incl. invitation + feast sign-up.
+(b) a delayed card never loses its deadline / window: dated must cards (stipend, tấn phong, invitations) keep priority, never dropped; law 6 traceable.
+(c) NPCs same calendar (law 1).
+(d) after-table same robot Fold+iPad + time-to-Hoàng-hậu ±10 % check + contests/year before→after (target ≤ ~6 incl. Tranh ghế).
+(1) contests ONLY at 4 festivals: newyear, phoenix (ONE tuần, not three), thattich, trungthu → list in BAL.evc.ctFest (agreed key with FEST-FAVOR; it reads the complement). Other festivals keep their feast card — FEST-FAVOR (session_018GAZkAURymaqBNsshBxfeE, review/fest-favor, new file jffav.js wrapping fPlan7/fDay7) replaces it with the favour night; leave that hook clean, do not delete their feast card.
+(2) ONE card per contest: invitation + feast sign-up merged (Tham dự / Không tham dự with Tốn/Được/Mất).
+(3) Tranh ghế stays; its «giữa các vòng» card merged into the round card.
+(4) ctGap ≥ 2 tuần (BAL.evc.ct.gap, now 3).
+(5) family scan: no road / notice still names a removed contest.
+My jevc wrappers already touch fPlan7 / fvPick / fDay7 / contestWeek (ae97fd7c): ping FEST-FAVOR on every push touching these.
