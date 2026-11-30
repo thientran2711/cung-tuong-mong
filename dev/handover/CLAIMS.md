@@ -1024,7 +1024,7 @@ RV-E2-22 (reviewer review/e2-night-flow 67dfccee) | reports/e2-night-flow-rv-e2.
 | CLAIM WEAR-ROW plaques ticket (pop/panel/board person card plaques stay inside card floor, whole group) | review/kit-wear-plaque | FOREMAN B child 3 session_01N1tNP4xbhZ7FChxNy4RCDN (seat B-KIT-WEAR, opens when a seat frees) | CLAIMED | 30/11 16:05Z |
 | CLAIM CA-B1..CA-B4 (chain-audit B recs) | review/b-chain | FOREMAN B child 3 session_01N1tNP4xbhZ7FChxNy4RCDN (seat B-CHAIN, opens when a seat frees) | CLAIMED | 30/11 16:05Z |
 E2-PREG-TAPS (CA-E3 + CA-E4, MAIN 217 chain-audit) | review/e2-preg-taps | session_01DgYSWpGM4pcfs1xT8mGBrL (opus, Foreman E2 c2) | RUNNING | 30/11 15:57Z
-E2-EXCESS (N6 excess audit, OD L2893) | review/e2-excess | session_01DgYSWkistVVNMBTiouaJKY (opus, Foreman E2 c2) | RUNNING | 30/11 15:58Z
+E2-EXCESS (N6 excess audit, OD L2893) | review/e2-excess | session_01DgYSWkistVVNMBTiouaJKY (opus, Foreman E2 c2) | DONE RV READY b6f9b0318f rows 11+12; rows 4–7 wait MAIN (archived) | 30/11 15:58Z
 RV-E2-23 (re-reviewer review/d-evid-door 9054637e, Foreman D area) | reports/d-evid-door-rv3-e2.md | session_01DgYSWkjzsF1gHGu9iESc7T (opus, Foreman E2 c3) | DONE FAIL 1 | 30/11 16:14Z
 EV-TALK-2 (successor of EV-TALK: wire dialogue events onto kit-talk-log 069daeb0 + kit-hand-flip + CA-D5 ≤2 lines) | review/ev-talk-2 | session_01964izGQPGyTEGP5VqnJRhW (opus, Foreman D) | RUNNING | 30/11 16:35Z
 E2-EVID-DOOR-4 (fix RV-E2-23 FAIL 1 law 3 Vu oan card gain, Foreman D area) | review/d-evid-door (base review/d-evid-door-rv3-e2 0c850e3e) | session_01DgYSWoshJ3e7sQ9WE9x8vg (opus, Foreman E2 c3) | DONE RV READY 97ec6aeb (archived) | 30/11 16:49Z
@@ -1049,3 +1049,4 @@ RV-E2-29 (reviewer review/e2-ev-tier7 e5d8e332) | reports/e2-ev-tier7-rv-e2.md |
 RV-E2-30 (reviewer review/e2-ht-seeks 2aa7b4be, on N17 60ebad77) | reports/e2-ht-seeks-rv-e2.md | session_01DgYSWkerJUDZjEe6m2mVUg (opus, Foreman E2 c4) | RUNNING | 30/11 19:21Z
 E2-NIGHT-FLOW-2 (fix RV-E2-22 FAIL: FIX-6 hook 95 next-dead stale S.mg + preg-roads rerun) | review/e2-night-flow (base e2-night-flow-rv-e2 ab2a973c) | session_01DgYSWoeWJ3cG9scY5p1H6R (opus, Foreman E2 c4) | RUNNING | 30/11 19:27Z
 ITEM-USE (allotment items spent by existing buttons + every consumable spend shown before/after; OD 30/11 ~18:50Z + ~19:00Z) | review/f-item-use | session_01UV1SzmJ5fB5FYMoMSajqPA (opus, FOREMAN F c1) | RUNNING | 30/11 19:32Z
+RV-E2-31 (reviewer review/e2-excess b6f9b0318f rows 11+12) | reports/e2-excess-rv-e2.md | session_01DgYSWpH2keDnRsRWEVLgs8 (opus, Foreman E2 c4) | RUNNING | 30/11 19:32Z
