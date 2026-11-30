@@ -4,8 +4,7 @@
       (need + bac + acc, tier.pts) falls in the band of the SAME tier (tier.cut) → cost and result rise together;
    B  NPC plotters (law 1): pickRoute70 over many draws returns only routes of the method's ladder — ≤3 a draw, one per tier;
    C  her «Bày mưu» card (PEND.j70start) for every act of OWN70: ≤3 route options, distinct tiers in order NHẸ → NẶNG with Tốn and hiddenness
-      rising; E2-EV-TIER7: ≤3 buttons («<act> ngay» + ≤2 routes when the ladder has 3); a bạc route
-      she cannot pay shows as its twin «…, không dùng bạc» (no Bạc, Sức of its tier) IN ITS PLACE, never as a 2nd button;
+      rising; every bạc route has its twin «…, không dùng bạc» (no Bạc, Sức of its tier) after the ladder;
    D  an NPC with 0 Bạc plotting a bạc route takes the twin: Bạc untouched, Sức paid = j70TwSuc; with Bạc she pays Bạc as before;
    E  her twin of a «pay on success» route never pays Bạc later (no p.payW);
    F  (with an old build) a LIVE save holding a running plot on EVERY live route loads in the new build: each plot keeps p.r and its route
@@ -47,14 +46,12 @@ const boot=()=>{try{store.set(NL_KEY,null)}catch(e){}document.getElementById('ti
    for(let k=0;k<60;k++){const r=pickRoute70(v,S,M);if(!r)continue;n++;seen.add(r.id)}
    const lad=j70Ladder(v,S,[m]);out.B.push({m,n,distinct:seen.size,lad:lad.map(x=>x.i),ladIds:lad.map(x=>x.r.id),inR:[...seen].every(id=>M.R.some(r=>r.id===id))})}
   /* C: her card for every act */
-  for(const k in OWN70){const v=L.find(x=>(x.staff||[]).length)||L[0];let d=null,dp=null;const b0=S.bac;const r0=Math.random;const sd=()=>{let z=7;Math.random=()=>{z=(z*16807)%2147483647;return (z-1)/2147483646}};try{try{S.bac=999;sd();d=PEND.j70start({v:v.id,k});S.bac=0;sd();dp=PEND.j70start({v:v.id,k})}finally{S.bac=b0;Math.random=r0}}catch(e){out.C.push({k,err:String(e).slice(0,200)});continue}
-   if(!d||!dp){out.C.push({k,none:1});continue}const O=d.o.filter(o=>/^Bày mưu: /.test(o.n||""));const way=O.filter(o=>!o.twin);const OP=dp.o.filter(o=>/^Bày mưu: /.test(o.n||""));const tw=OP.filter(o=>o.twin);
-   /* E2-EV-TIER7 (law 2 ≤3): rich = no twin button; poor = each bạc route's slot holds its twin; buttons (the kit turns «Thôi» into its ✕) ≤3 */
-   const btn=x=>x.o.filter(o=>o.n!=="Thôi").length;
+  for(const k in OWN70){const v=L.find(x=>(x.staff||[]).length)||L[0];let d=null;try{d=PEND.j70start({v:v.id,k})}catch(e){out.C.push({k,err:String(e).slice(0,200)});continue}
+   if(!d){out.C.push({k,none:1});continue}const O=d.o.filter(o=>/^Bày mưu: /.test(o.n||""));const way=O.filter(o=>!o.twin),tw=O.filter(o=>o.twin);
    const idx=O.map(o=>d.o.indexOf(o));const R0=way.map(o=>{const nm=(o.n||"").replace(/^Bày mưu: /,"");for(const m of OWN70[k]){const r=M70[m].R.find(r=>r.n.toLowerCase()===nm);if(r)return r}return null});
-   out.C.push({k,n:way.length,tiers:way.map(o=>o.tier),ton:R0.map(r=>r?ton(r):null),bac:R0.map(r=>r?r.bac:null),twins:tw.length,bacP:OP.filter(o=>{const nm=(o.n||'').replace(/^Bày mưu: /,'').replace(/, không dùng bạc$/,'');let r=null;for(const m of OWN70[k]){r=M70[m].R.find(x=>x.n.toLowerCase()===nm)||r}return r&&r.bac}).length,
+   out.C.push({k,n:way.length,tiers:way.map(o=>o.tier),ton:R0.map(r=>r?ton(r):null),bac:R0.map(r=>r?r.bac:null),twins:tw.length,
     twinOk:tw.every(o=>{const c=JSON.stringify(o.fx||{});return !/"bac":-/.test(c)}),twinSuc:tw.map(o=>((o.fx||{}).suc)),twTier:tw.map(o=>o.tier),
-    after:O.length===OP.length&&!O.some(o=>o.twin)&&OP.every(o=>{const nm=(o.n||'').replace(/^Bày mưu: /,'').replace(/, không dùng bạc$/,'');let r=null;for(const m of OWN70[k]){r=M70[m].R.find(x=>x.n.toLowerCase()===nm)||r}return r&&!!o.twin===!!r.bac}),btn:[btn(d),btn(dp)],bacN:R0.filter(r=>r&&r.bac).length,names:O.map(o=>o.n)})}
+    after:tw.every(o=>d.o.indexOf(o)>Math.max(...way.map(w=>d.o.indexOf(w)))),bacN:R0.filter(r=>r&&r.bac).length,names:O.map(o=>o.n)})}
   /* D: NPC twin */
   {const v=L[1]||L[0];for(const m of ["poison","musk","bribe"]){const r=M70[m].R.find(x=>x.bac&&!x.acc&&!payWin70(M70[m],x));if(!r)continue;
    /* the rich run first: Sức its plot costs anyway (an outer wrapper's own effort) is the base; the poor one pays that + the twin's Sức */
@@ -71,8 +68,7 @@ const boot=()=>{try{store.set(NL_KEY,null)}catch(e){}document.getElementById('ti
  for(const x of R.C){if(x.err||x.none){ok(false,`C ${x.k}: card`,x);continue}
   const rise=x.tiers.every((t,i)=>!i||t>x.tiers[i-1])&&x.ton.every((t,i)=>!i||t>x.ton[i-1]);
   ok(x.n>=1&&x.n<=3&&rise,`C ${x.k}: «Bày mưu» ${x.n} routes, tiers ${x.tiers.map(t=>T3[t]).join(' · ')}, Tốn ${x.ton.join(' < ')}`,x);
-  ok(x.twins===x.bacP&&x.twinOk&&x.after&&x.twinSuc.every(s=>s<0),`C ${x.k}: poor card: ${x.twins} bạc routes shown as their twin IN PLACE (no Bạc, Sức ${x.twinSuc.join('/')}); rich card: no twin`,x);
-  ok(x.btn[0]<=3&&x.btn[1]<=3,`C ${x.k}: «Bày mưu» card ≤3 buttons (rich ${x.btn[0]} · poor ${x.btn[1]}; law 2)`,x)}
+  ok(x.twins===x.bacN&&x.twinOk&&x.after&&x.twinSuc.every(s=>s<0),`C ${x.k}: ${x.twins} bạc twins (no Bạc, Sức ${x.twinSuc.join('/')}) after the ladder`,x)}
  for(const x of R.D)ok(x.made&&(x.rich?(!x.nb&&x.bac===x.want):(x.nb&&x.bac===0&&x.suc===x.want)),`D ${x.m}/${x.r}: NPC ${x.rich?'with Bạc pays Bạc':'with 0 Bạc takes the twin (Sức)'}`,x);
  ok(R.D.length>=4,'D: NPC twin cases run '+R.D.length);for(const x of R.E)ok(x.nb&&!x.payW,`E ${x.m}/${x.r}: her twin never pays Bạc on success`,x);ok(R.E.length>=1,'E run');
  if(saved){const F=await g.evaluate(s=>{try{store.set(NL_KEY,null)}catch(e){}document.getElementById('title').hidden=true;deser(JSON.parse(s.s));const z=j70();

@@ -10,7 +10,7 @@
    (3) Price by rank: every Bạc cost of a chapter option × BAL.cost67[rank] (a Đáp ứng pays less than a Quý phi), rounded to 5.
    (4) Every chapter beat with a Bạc option also offers a route WITHOUT silver (ALT67 hand-written, else "nhờ người quen lo liệu"):
        Sức instead of Bạc, odds from the silver route's own odds − BAL.alt67Pen + Tai mắt + her maid's Lòng; same success, failure = the
-       route's own loss + Danh −2. It stands IN PLACE of its bạc way, shown only while her Bạc does not cover that way (E2-EV-TIER7, law 2 ≤3); indices stay stable.
+       route's own loss + Danh −2. Indices stay stable (appended after the beat's own options).
    Audit: dev/review/story-deadlines.md (script dev/review/story_audit.js). ====================================================== */
 Object.assign(BAL,{dl67Khan:4,dl67Vua:9,dl67Lon:21,dl67Pen:2,cost67:[.6,.7,.8,.9,1,1.1,1.25,1.4,1.5],alt67Pen:15,alt67Suc:-6});
 function absB67(){try{return wk()*B4N+(S.buoi||0)}catch(e){return 0}}
@@ -56,9 +56,9 @@ function altOf67(A,bid,o,named,t){const base=typeof o.o==="function"?o.o:(o.o==n
 /* ONE bạc twin (law 2 «a bạc road always has another road of matching tier», owner OD 27/11 ~00:46Z; Foreman E C11 ruling Q4 (a), 28/11 12:28Z):
    EVERY way that costs Bạc gets its twin «…, không dùng bạc»: the same way and the same result, the Bạc paid instead as Sức by the ONE bạc→Sức
    rule above (altCost: BAL.bacTuan + BAL.altK at her rank, floor BAL.alt67Suc, Sức band of the way's tier BAL.altK.sucMax) — the non-bạc road of THAT tier, never a 4th tier.
-   ONE BUTTON per way (E2-EV-TIER7, law 2 ≤3): the card shows the twin IN PLACE of its bạc way only while her Bạc does not cover the way.
-   j67 hồi: one twin per bạc way (altOf67; a hồi with hand-written ALT67 routes keeps them as the twins of its first bạc ways), same index as
-   its bạc way (S.pl67.i never moves). Composed cards j7c / j68c / j71c / jworldc: twin6 builds the c6 way OR its twin (option i stays stance i). NPCs too (law 1): an NPC in the jworldc round who cannot pay a stance's Bạc takes its twin (twinNpc). j72 keeps alt72.
+   j67 hồi: one twin per bạc way (altOf67, appended after the hồi's ways so a kept way's index S.pl67.i never moves; a hồi with hand-written
+   ALT67 routes keeps them as the twins of its first bạc ways). Composed cards j7c / j68c / j71c / jworldc: twin6 builds the c6 way and its
+   twin, twinsLast puts every twin after the card's NHẸ · VỪA · NẶNG ways (option i stays stance i for the saved card, bots and co-op). NPCs too (law 1): an NPC in the jworldc round who cannot pay a stance's Bạc takes its twin (twinNpc). j72 keeps alt72.
    BAL.twin.on = the hook switch (the scan dev/test/bac-twin-scan.js: every bạc way has its twin; its mutant MUT=twinoff must FAIL). */
 BAL.twin={on:true};
 function twinOn(){return !!(BAL.twin&&BAL.twin.on)}
@@ -66,12 +66,7 @@ function twinN(n){return `${n}, không dùng bạc`}/* no brackets: the kit plaq
 function twinSuc(bac,rk,t){return altCost(bac,rk==null?(S&&S.rank):rk,BAL.alt67Suc,0,t).suc}
 function twinC(c,rk,t){const x=Object.assign({},c);const b=x.bac;delete x.bac;x.suc=(x.suc||0)-twinSuc(b,rk,t);return x}
 function twinsLast(A){return A.map(x=>x[0]).concat(A.flatMap(x=>x.slice(1)))}
-/* E2-EV-TIER7 (law 2 ONE FLAT SET ≤3, «never 2 buttons inside one tier» + «a bạc road always has another road of matching tier», L2897 «the game
-   picks the variant best for her»): the bạc way and its twin are the TWO cost variants of ONE button of that tier, never two buttons. The card shows
-   the variant she can pay NOW: the Bạc one while her Bạc covers it, else the twin «…, không dùng bạc» (its Sức by altCost) — what twinNpc does for
-   every NPC (law 1). Face = the shown variant's own Tốn / Được / Mất (law 3). Replaces in place «every bạc way gets a 2nd button after the tiers». */
-function twinPay(bac){return ((S&&S.bac)||0)+(bac||0)>=0}
-function twin6(n,s,t){const o=c6(n,s);if(!twinOn()||!s||!s.c||!(s.c.bac<0)||twinPay(s.c.bac))return[o];return[Object.assign(c6(twinN(n),Object.assign({},s,{c:twinC(s.c,null,t)})),{twin:1,tier:t})]}
+function twin6(n,s,t){const o=c6(n,s);if(!twinOn()||!s||!s.c||!(s.c.bac<0))return[o];return[o,Object.assign(c6(twinN(n),Object.assign({},s,{c:twinC(s.c,null,t)})),{twin:1,tier:t})]}
 /* an NPC's stance loss (stat → amount, positive = paid): Bạc she cannot pay becomes the twin's Sức at her own rank */
 function twinNpc(v,loss,rk,t){if(!twinOn()||!loss||!(loss.bac>0)||(v&&v.bac||0)>=loss.bac)return loss;const x=Object.assign({},loss);const b=x.bac;delete x.bac;x.suc=(x.suc||0)+twinSuc(-b,rk,t);return x}
 /* j67 hồi ways carry no tier field: the tier of a bạc way = its place among the hồi's bạc ways by Bạc (cheapest = NHẸ, ties keep the
@@ -99,13 +94,7 @@ BAL.mg67={max:3};
  L=L.map(o=>o&&o.c&&typeof o.c==="object"&&o.c.bac<0?Object.assign({},o,{c:Object.assign({},o.c,{bac:price67(o.c.bac)}),c0:o.c.bac}):o);
  const silver=L.filter(o=>o.c&&o.c.bac<0);if(!silver.length)return L;const bid=beatId67(A,b);
  const hand=ALT67[A.a+"."+bid]||[];const tr=tier67(silver);const alts=hand.concat(twinOn()?silver.slice(hand.length).map((o,j)=>altOf67(A,bid,o,silver.length>1,tr[j+hand.length])):hand.length?[]:[altOf67(A,bid,silver[0])]).map(x=>Object.assign({},x,{alt67:1}));
- /* E2-EV-TIER7 (law 2, see twin6): the j-th road without silver is the other cost variant of the j-th bạc way, IN ITS PLACE (one button per way, the
-    index of every way never moves: S.pl67.i, res67, bots, co-op); shown only while her Bạc does not cover the way (bw = the bạc way it stands for).
-    A hand road with no bạc way of its own (more ALT67 roads than bạc ways) is added only while the hồi has fewer than 3 buttons. */
- const ok=x=>{try{return oNeed67(x)}catch(e){return true}};
- L=L.map(o=>{const j=silver.indexOf(o);if(j<0||!alts[j]||twinPay(o.c.bac)||!ok(alts[j]))return o;return Object.assign({},alts[j],{bw:o})});
- for(const x of alts.slice(silver.length))if(L.length<3&&ok(x))L.push(x);
- return L}catch(e){console.error("jstory opts",e);return L}}})();
+ return L.concat(alts.filter(x=>{try{return oNeed67(x)}catch(e){return true}}))}catch(e){console.error("jstory opts",e);return L}}})();
 /* ---------- the dialog: label, pledge option, "để sau" ---------- */
 function quest67(){try{return (QUEST67[S.origin.k]||QUEST67.tt).t}catch(e){return"Mệnh truyện"}}
 function title67(A){if(!A)return"Mệnh truyện";const main=A===S.st.M;return `${main?"Chính tuyến":"Phụ tuyến"} · ${main?quest67():ARC67[A.a].t} · ${lab67(A)}`}
@@ -114,15 +103,13 @@ function pl67(){const P=S&&S.pl67;if(!P)return null;let A=null;try{A=th67(P.t)}c
  d.t=String(d.t).replace(/^<b>([^<]*)<\/b> <span class="past">· hồi \d+\/\d+<\/span>/,(m,x)=>`<b>${(pos67(A)||{}).c?`Chương ${pos67(A).c} · `:""}${x}</b>`);
  const P=pl67();
  if(P&&P.a===p.a&&P.b===p.b){const left=P.due-absB67();d.t+=`<br><span class="past">Ngươi đã nhận lời «${P.n}»: còn ${dlT67(left)} để lo đủ Bạc ${P.cost}.</span>`;
-  /* E2-EV-TIER7 (law 2 ≤3): «Để sau» only while the hồi has room; the kit frame's ✕ also leaves the pledged card (the pledge keeps running) */
-  if(d.o.length<3)d.o.push({n:"Để sau, còn lo liệu",fx:{},x:"",j67:`kèm: còn ${dlT67(left)} tới hạn`,hint:"việc chưa xong, hạn vẫn chạy",risk:"an toàn",go:()=>log(`Ngươi khất việc «${P.n}», còn ${dlT67(left)}.`)})}
- else if(!P){/* E2-EV-TIER7: a bạc way she cannot pay now shows as its road without silver (o.bw = the bạc way); the pledge on that bạc way stays while the hồi has room (≤3) */
-  const poor=O.map((o,i)=>[o.bw||o,i]).filter(([o])=>o.c&&o.c.bac<0&&!o.alt67&&S.bac+o.c.bac<0);
-  if(poor.length&&d.o.length<3){const [o,i]=poor[0];const sv=sev67(A,p.b,b),nb=BAL["dl67"+sv];const nm=fill67(o.n,A);
+  d.o.push({n:"Để sau, còn lo liệu",fx:{},x:"",j67:`kèm: còn ${dlT67(left)} tới hạn`,hint:"việc chưa xong, hạn vẫn chạy",risk:"an toàn",go:()=>log(`Ngươi khất việc «${P.n}», còn ${dlT67(left)}.`)})}
+ else if(!P){const poor=O.map((o,i)=>[o,i]).filter(([o])=>o.c&&o.c.bac<0&&!o.alt67&&S.bac+o.c.bac<0);
+  if(poor.length){const [o,i]=poor[0];const sv=sev67(A,p.b,b),nb=BAL["dl67"+sv];const nm=fill67(o.n,A);
    d.o.push({n:`${nm}: nhận lời, lo liệu trong ${dlT67(nb)}`,fx:{},x:"",pl67:1,j67:`kèm: quá ${dlT67(nb)} chưa nộp thì việc hỏng`,
     kneed:[{t:`nộp Bạc ${-o.c.bac} trong ${dlT67(nb)} (đang có ${S.bac})`,ok:true}],hint:`giữ việc lại; phải gom đủ bạc trong ${dlT67(nb)}`,risk:"an toàn"/* KC-ODDS-CHIP: the outcome follows her Bạc at the deadline, not a roll */,go:()=>pledge67(p,i,sv,nb)})}}
  return d}catch(e){console.error("jstory PEND",e);return d}}})();
-function pledge67(p,i,sv,nb){const A=th67(p.t);if(!A||A.cur!==p.b)return;const b=beatDef67(A,p.b);const o0=opts67(A,b)[i];const o=o0&&(o0.bw||o0);if(!o)return;
+function pledge67(p,i,sv,nb){const A=th67(p.t);if(!A||A.cur!==p.b)return;const b=beatDef67(A,p.b);const o=opts67(A,b)[i];if(!o)return;
  S.pl67={a:p.a,b:p.b,t:p.t,pp:p,i,sev:sv,due:absB67()+nb,t0:absB67(),n:plain(fill67(o.n,A)),h:plain(fill67(b.h||"",A)),cost:-o.c.bac,chap:A.chap||1};
  if(A.dl!=null)A.dl=Math.max(A.dl,S.turn+Math.ceil(nb/9)+1);
  log(`Ngươi nhận lời: <b>${S.pl67.n}</b>. Việc ${SEVN67[sv]}: hạn ${dlT67(nb)} để lo đủ Bạc ${S.pl67.cost} (đang có ${S.bac}).`)}
