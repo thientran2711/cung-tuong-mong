@@ -40,3 +40,13 @@ Test-tool note: kit-hand-god-video.js routes EVERY ctm.test request to the 24 MB
 ## Coordination
 - B-KIT-TALK session_01N1tNP2MvKuKS8UCc5tJiX5: API unchanged; DOM .khplate>.khfl>(.khff,.khbc); told.
 - KEEPER OK asked from B-KIT-ROWS-5 session_01N1tNP3F5LrcyG2iWZA6rvs (pending). QC asked from B-QC «QC review/kit-hand-flip 9d19b885» (pending).
+
+## Update 17:22Z — keeper conditions done → 7af8768c
+- (a) RESTACKED on review/kit-tier-rows-r5 181b1092 (a214ef03): r5 kitHandLay face-width retry kept, FLIP face height kept; KIT.md FLIP face kept (canon overwrite of r5's face-rows text); kit-face-r3 C2TF is void for a flip front (a front without rows = C2T). CHANGE.txt: r3 line «ghi ngay trên mặt thẻ đủ Tốn…» removed (overwritten by the flip line).
+- (b) jkpick conf()/makeWay() = B-RV-4 c5d3d42b's code + the ✓ centred on the bottom edge (1c1c1b09); not the whole act-card3 branch.
+- (c) LOOK GATE NOTE for MAIN / sếp: while turned, the big card may cover the story box INCLUDING the visitor face + name (K-SPK-FACE, OD L2429); they come back when it turns back. MAIN/owner decide.
+- 7af8768c: the turned card takes the hand card's proportions at place time (r5 re-lay changed them).
+- NOT merged with the new LIVE 5b9b9830 (it carries tier-rows rvb2 + ipad-fit N9 K-PLATE-GROW on the same jkhand/jkpick lines): r5 must restack on LIVE first; this branch follows r5.
+- Tests on cbe0131e/7af8768c: kit-hand PASS · kit-hand-mount PASS (Fold flaky on the boot cover in some runs) · badge-hand PASS · kit-plaque-face ALL PASS · kit-tier-rows ALL PASS · kit-hand-clip ALL OK (6) · kit-pick ALL PASS · kit-std-scan X06 12 · X08 4 (= base) · kit-face-r3: C4 2 on Fold (cmTt/cmTd speaker Thải Liên) in the full run only; ONLY=cmT on Fold = ALL PASS (order-dependent; reviewer please look).
+- QUICKCHECK cbe0131e --runs 5 (self-run, Foreman B order): core gates PASS · old save ok · open 2975 ms · median new/live: render 310/361, tab 665/663, buổi 2968/2571, tasks>200 ms 82/87 → FAIL «day life longTasks200 > day ceiling 72» on 3/5 runs — the LIVE build is over the same ceiling (median 87) in this container, new ≤ live on long tasks; buổi +15 % (one run 4708 ms).
+- New videos on 7af8768c (same URLs, replaced): https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/fold-banbai.mp4 · https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/ipad-banbai.mp4 · https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/fold-plaque.mp4 · https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/ipad-plaque.mp4 · strips https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/{fold,ipad}-flip-strip.png.
