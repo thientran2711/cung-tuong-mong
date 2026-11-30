@@ -18,13 +18,17 @@ function restDsK(){return Math.max(BAL.restDsMinK,typeof j76left==="function"?j7
 function restDs(a){if(!a||a.rest!=="ds")return a;const T=restTonic(),k=restDsK();a.k=k;a.b=restDsB();a.o=100;a.w={suc:BAL.restDsSuc};a.l={};
  a.c=T?{}:{bac:-BAL.restDsBac};
  const B=BUOI[restDsB()].toLowerCase();a.t=`Uống thuốc bổ, ngủ sớm: ${(S.buoi||0)!==restDsB()?`chỉ ${B}, dùng hết số khắc còn lại trong ngày.`:(typeof j76left==="function"?j76left():BAL.time.khac-used)<BAL.restDsMinK?`cần còn ít nhất ${BAL.restDsMinK} khắc; hết ${B}.`:`dùng hết ${k} khắc còn lại trong ngày, hết ${B}.`}${T?"":" Rương không có thuốc bổ: sai người mua một chén."}`;
- a.x=[T?`tốn: 1 ${T.it.n} (rương còn ${iuLeft(S,T.e.k)} ${iuUnit(T.e.k)})`:"",typeof iuLine==="function"?iuLine(S,"rest",false):""].filter(Boolean).join(" · ");a.restTon="";/* ITEM-USE (b): the tonic and the season piece are prices in the kit Tốn row («tốn:» parts); the old legacy-cardH injection is retired */ /* review R6: the tonic is a COST — it goes in the Tốn row (cardH below), not in a.x (a.x is read as Được); the "(thang thuốc bổ rẻ nhất…)" aside ran past the card at 844x390 */
- a.go=()=>{const t=restTonic();if(t&&!(a.c&&a.c.bac)){const k=t.e.k;S.inv.splice(t.i,1);log(`Ngươi sắc ${t.it.n} uống rồi ngủ sớm. Rương còn ${iuLeft(S,k)} ${iuUnit(k)} ${iuNm(k)}.`)}else log("Ngươi sai người mua chén thuốc bổ, uống rồi ngủ sớm.");
+ /* ITEM-USE (b) (F-RV7 1/2/3/5): ONE line: Tốn = the tonic (with its unit, so the tier reader keeps it) + the season piece; Thành = the act's own gain
+    (a.w) PLUS every piece's gain (the tonic's own IT use, the same BAL source as an NPC's cx:rest — law 1); Kèm = a missing season piece */
+ a.restTon="";a.x=iuX(S,"rest",a.w,T?T.i:-1);a.tonIt=iuX.last.length?iuX.last.slice():undefined;
+ a.go=()=>{const t=restTonic();if(t&&!(a.c&&a.c.bac)){const k=t.e.k,u=itm(k).use||{};const r=iuUse(S,t.i);log(`Ngươi sắc ${t.it.n} uống rồi ngủ sớm. ${typeof fmt==="function"?fmt(u):""} · rương còn ${iuLeft(S,k)} ${iuUnit(k)}.`.replace(/\s+·/," ·"));void r}
+  else log("Ngươi sai người mua chén thuốc bổ, uống rồi ngủ sớm.");
   const s2=typeof iuSpend==="function"?iuSpend(S,"rest",false):"";if(s2)log(s2)};return a}
 function restLat(a){if(!a||a.rest!=="lat")return a;const e=typeof emoGet==="function"?emoGet(S):{k:"binh",v:0};const bad=restBad(e.k)&&e.v>=15;
  a.k=BAL.restLatK;a.c={};a.o=100;a.w={suc:BAL.restLatSuc};a.l={};
- a.t=`Nằm nghỉ trong tẩm cung, uống chén trà sen.${bad?"":` Tâm trạng đang ${typeof mbBand==="function"&&typeof kitMoodVal==="function"?mbBand(kitMoodVal()).name.toLowerCase():"bình thường"}: không đổi.`}`;
- a.x=[bad?`được: bớt ${EMO[e.k]} ${Math.min(BAL.restLatEmo,e.v)} (${e.v} → ${Math.max(0,e.v-BAL.restLatEmo)})`:"",typeof iuLine==="function"?iuLine(S,"lat"):""].filter(Boolean).join(" · ");/* ITEM-USE (b): the tea it brews */
+ const tea=typeof iuPick==="function"&&iuOn()?iuPick(S,IU_TEA):-1;/* F-RV7 4: the sentence follows the real tea (or names none) */
+ a.t=`Nằm nghỉ trong tẩm cung${tea>=0?`, pha một chén ${iuNm(S.inv[tea].k)}`:""}.${bad?"":` Tâm trạng đang ${typeof mbBand==="function"&&typeof kitMoodVal==="function"?mbBand(kitMoodVal()).name.toLowerCase():"bình thường"}: không đổi.`}`;
+ a.x=[typeof iuX==="function"?iuX(S,"lat",a.w,-1):"",bad?`được: bớt ${EMO[e.k]} ${Math.min(BAL.restLatEmo,e.v)} (${e.v} → ${Math.max(0,e.v-BAL.restLatEmo)})`:""].filter(Boolean).join(" · ");/* ITEM-USE (b): the tea it brews; Thành = rest + tea (F-RV7 1) */a.tonIt=typeof iuX==="function"&&iuX.last.length?iuX.last.slice():undefined;
  a.go=()=>{const d=restLatEmo(S);if(d)log(`Nghỉ một lát, lòng nhẹ đi: bớt ${EMO[d[0]]} ${d[1]}.`);const s2=typeof iuSpend==="function"?iuSpend(S,"lat"):"";if(s2)log(s2)};return a}
 /* ONE function (her card and an NPC's cx3:restLat, jagacts3): a bad feeling ≥ 15 eases by BAL.restLatEmo; returns [feeling, points eased] */
 function restLatEmo(p){try{const m=p.emo;if(m&&restBad(m.k)&&m.v>=15){const v0=m.v;m.v=Math.max(0,m.v-BAL.restLatEmo);if(p===S)emoSync(S);return[m.k,v0-m.v]}}catch(x){}return null}
@@ -52,10 +56,21 @@ function iuPlan(kind,tonic){if(kind==="lat")return[{keys:IU_TEA,miss:"hết trà
  const s=iuSeason(),L=[];if(s==="Đông")L.push({keys:["thanbac","thanden"],miss:"không có than: phòng lạnh, không sưởi"});else if(s==="Hạ")L.push({keys:["bangda","bangvun"],miss:"không có băng: trời oi, không giải nhiệt"});
  if(tonic)L.push({keys:IU_TONIC,miss:""});return L}
 function iuGain(k){const u=itm(k).use||{};return Object.keys(u).filter(x=>u[x]).map(x=>`${NAMES[x]||x} ${balSg(u[x])}`).join(", ")}
-/* BEFORE: the line parts for her card */
-function iuLine(p,kind,tonic){const T=[],G=[],M=[];for(const P of iuPlan(kind,tonic)){const i=iuPick(p,P.keys);if(i<0){if(P.miss)M.push(P.miss);continue}const k=p.inv[i].k;
-  T.push(`tốn: 1 ${iuUnit(k)} ${iuNm(k)} (rương còn ${iuLeft(p,k)} ${iuUnit(k)})`);const g=iuGain(k);if(g)G.push(`${g} (${iuNm(k)})`)}
- return [T.join(" · "),G.length?"thành: "+G.join(", "):"",M.length?"kèm: "+M.join(", "):""].filter(Boolean).join(" · ")}
+/* BEFORE: the card line — one «tốn:» part per piece (unit word + name: the tier reader keeps «1 gói …», drops a bare «1 Yến sào»), ONE «thành:»
+   part = the act's own gain w + each piece's gain (summed per stat, law 3: the act's Sức never disappears), «kèm:» = a piece she lacks.
+   tonicIx = her tonic's index (restDs, restTonic) or -1 */
+function iuGainTxt(G){return Object.keys(G).filter(x=>G[x]).map(x=>`${NAMES[x]||x} ${balSg(G[x])}`).join(", ")}
+function iuX(p,kind,w,tonicIx){const T=[],G=Object.assign({},w||{}),M=[];const add=k=>{const u=itm(k).use||{};for(const x in u)if(u[x])G[x]=(G[x]||0)+u[x]};
+ /* one kit price piece per item «<Tên> -1» (the KIT «Tên N» Tốn form, like «Món trong rương -1»: kept in Tốn by every reader, card and tier popup) */
+ if(tonicIx>=0&&p.inv[tonicIx]){const k=p.inv[tonicIx].k;T.push(`${iuNm(k)} -1`);add(k)}
+ if(iuOn())for(const P of iuPlan(kind,false)){const i=iuPick(p,P.keys);if(i<0){if(P.miss)M.push(P.miss);continue}const k=p.inv[i].k;T.push(`${iuNm(k)} -1`);add(k)}
+ iuX.last=T.map(t=>t.replace(/ -1$/," 1"));/* the same pieces as the kit option field tonIt (door tier rows print them in Tốn: jone tierRows → kitOptFinal / kitHideOut) */
+ /* the pieces reach Tốn ONCE: in the door tier popup (ONE on: the two cards live in the «Nghỉ ngơi» door) through tonIt; a loose card (ONE off) through «tốn:» */
+ const viaDoor=typeof ONE==="object"&&ONE&&ONE.on;if(T.length)T.splice(0,T.length,viaDoor?"":"tốn: "+T.join(", "));
+ /* «thành:» FIRST: the door tier reader (kitLineRange) takes a line's first segment as its lead, so a «tốn:» there was dropped (F-RV7 2) */
+ const g=iuGainTxt(G);return [g?"thành: "+g:"",T.filter(Boolean).join(" · "),M.length?"kèm: "+M.join(", "):""].filter(Boolean).join(" · ")}
+/* kept for the scan / old callers: the item parts only */
+function iuLine(p,kind,tonic){return iuX(p,kind,{},-1)}
 /* the consumable branch of useItem (j8) for these pieces: useItem refuses a piece that is also a gift (it.gv: Trà Quân Sơn, yến…), which an act
    that brews / burns it must still spend — same gain (IT[k].use, BAL), same taint hurt (taintHit), the piece is used up (ilDur) */
 function iuUse(p,i){const e=p.inv[i],it=e&&IT[e.k];if(!it||e.h)return"";p.inv.splice(i,1);const u=itm(e.k).use||{};if(Object.keys(u).length)ap(p,u);if(e.t&&typeof taintHit==="function")taintHit(p,e,true);
@@ -67,6 +82,7 @@ function iuSpend(p,kind,tonic){if(!iuOn()||!p||p.dead)return"";const out=[];for(
 (function(){const p0=pool;pool=function(){const A=p0.apply(this,arguments);try{for(const a of A)if(a&&a.n==="Nghỉ ngơi dưỡng sức"){a.rest="ds";restDs(a)}}catch(e){}return A}})();
 (function(){const s0=j76stand;j76stand=function(){const A=s0.apply(this,arguments);try{for(const a of A)if(a&&a.n==="Nghỉ ngơi một lát"){a.rest="lat";restLat(a)}}catch(e){}return A}})();
 /* refresh from the live state on every draw and before playing */
-(function(){const ch=cardH;cardH=function(a){try{restFix(a)}catch(e){}let h=ch.apply(this,arguments);
- try{if(a&&a.rest==="ds"&&a.restTon)h=h.replace('<span class="kl">Tốn</span><span>',m=>m+eff(`<span class="r">${a.restTon}</span>`)+'<span class="ksep">·</span>')}catch(e){}return h}})();
+(function(){const ch=cardH;cardH=function(a){try{restFix(a)}catch(e){}const h=ch.apply(this,arguments);return h}})();
+/* ITEM-USE (b) (F-RV7): the tier popup reads the cards straight from the deck — refresh them from the live chest on every render */
+(function(){const r0=render;render=function(){try{if(Array.isArray(deck))deck.forEach(restFix)}catch(e){}return r0.apply(this,arguments)}})();
 (function(){const a0=act;act=function(i){try{if(Array.isArray(deck))restFix(deck[i])}catch(e){}return a0.apply(this,arguments)}})();
