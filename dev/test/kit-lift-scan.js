@@ -9,13 +9,15 @@ const ix=(a,b)=>Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Math.
 for(const wh of (process.env.SIZES||"755x1000,1180x820").split(",")){const [W,H]=wh.split("x").map(Number);
  const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,hasTouch:true,isMobile:W<1100,serviceWorkers:'block',reducedMotion:'reduce'});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  const ck=(ok,msg)=>{if(!ok||process.env.V)console.log(`${wh} ${ok?"ok  ":"FAIL"} ${msg}`);if(!ok)fail++};
- await boot(p,{url:'file://'+FILE});let boards=0,n0=0;
+ await boot(p,{url:'file://'+FILE});let boards=0,n0=0,reopen=0;
  const N=await p.evaluate(()=>kitRing.cur?kitRing.cur.slots.length:0);
  for(let si=0;si<N;si++){
   await p.evaluate(()=>{try{kitPick.destroy()}catch(e){}try{kitRing.back()}catch(e){}});await p.waitForTimeout(500);
   await p.evaluate(si=>kitRing.turnTo(si),si);await p.waitForTimeout(700);
   const fr=await p.evaluate(()=>{const R=kitRing.cur;if(!R)return null;const s=R.slots[kitRing.front()];const e=s.__g.members[0].el.getBoundingClientRect();return {x:e.left+e.width/2,y:e.top+e.height*.45,g:s.__g.members.length}});if(!fr)continue;
   await p.mouse.click(fr.x,fr.y);await p.waitForTimeout(2200);
+  /* harness: a tap that lands while the ring is still settling opens no board (seen 1 run in ~4 on a loaded box) → the ring's own focus, counted */
+  if(!(await p.evaluate(()=>!!document.querySelector('.kpk .kpk-n')))){reopen++;await p.evaluate(()=>{try{kitRing.focus()}catch(e){}});await p.waitForTimeout(2200)}
   /* a group board: open the first «Nói với …» (the person board inside the group) too */
   for(let pass=0;pass<(fr.g>1?2:1);pass++){
    if(pass===1){const t=await p.evaluate(()=>{const k=[...document.querySelectorAll('.kpk .kpk-b')].find(b=>/Nói với/.test(b.textContent));if(!k)return null;const r=k.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}});if(!t)break;
@@ -36,5 +38,5 @@ for(const wh of (process.env.SIZES||"755x1000,1180x820").split(",")){const [W,H]
      if(m.st)ck(u.box.b<=m.st.b+1&&u.box.t>=m.st.t-1,`slot ${si} tab ${ti}: lifted «${u.n}» inside the stage (box ${Math.round(u.box.t)}–${Math.round(u.box.b)} stage ${Math.round(m.st.t)}–${Math.round(m.st.b)})`);
      if((lap.length||(m.st&&u.box.b>m.st.b+1))&&OUT)await p.screenshot({path:`${OUT}/${wh}-s${si}-t${ti}-${id}.png`})}}}
  }
- console.log(`${wh} boards ${boards} · plaques lifted ${n0}`);ck(boards>0&&n0>0,`boards were scanned`);ck(!errs.length,`page errors ${JSON.stringify(errs)}`);await ctx.close()}
+ console.log(`${wh} boards ${boards} · plaques lifted ${n0} · harness focus ${reopen}`);ck(boards>0&&n0>0,`boards were scanned`);ck(!errs.length,`page errors ${JSON.stringify(errs)}`);await ctx.close()}
 await b.close();if(process.env.KMUT==='1')try{fs.unlinkSync(FILE)}catch(e){}console.log(fail?`FAIL ${fail}`:`PASS (${lifts} lifts)`);process.exit(fail?1:0)})();
