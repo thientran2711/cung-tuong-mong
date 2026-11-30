@@ -155,3 +155,12 @@ KIT CHECK: kitRows (card rows, crisis head, Kho bài head), the kit option rows 
 | 13 | cdHelps «Vững, không chắc chắn» | odds word only (`word(cdHmOdds(..))`); grep «không chắc chắn» in jcard = 0 |
 Checks on 24c45bfb: one-core-guard PASS; card-deck.test ALL OK; card-npc-play exit 0.
 Robot (item 9): the branch arm was restarted on 24c45bfb (item 12 changes NPC scheme odds, so the acb75e80 arm no longer measures the branch); LIVE arm (e4d1082a dev page, no deck) keeps running. Table follows when both arms end (run_par 4 h cap).
+
+### Robot (item 9) — run_par sens, inpage6.js, 2 pages/arm, seeds 11/12/13; an7.py; branch dev page vs LIVE e4d1082a dev page (no deck)
+Three runs were cut (harness 2 h cap ×2, container reclaim once); every finished life is banked, nothing dropped.
+| arm | lives | «Bị ban hoa, xuất cung» <2 wk | entered palace | HH (all) | HH of entered | HH median years | other early deaths |
+|---|---|---|---|---|---|---|---|
+| LIVE (no deck) | 25 | 10 | 15 | 5 (20 %) | 33 % | 3.7 (n=5) | childbirth 3, 2 event deaths |
+| branch 24c45bfb | 19 | 8 | 11 | 7 (37 %) | 64 % | 5.1 (n=7) | childbirth 1 |
+| branch pooled (24c45bfb + acb75e80) | 38 | 19 | 19 | 11 (29 %) | 58 % | 4.5 (n=11) | childbirth 3, illness 1 |
+Judgment, honest: **±10 % NOT proven either way.** With 11–19 palace lives per arm the 95 % band on an HH rate is about ±25 points, so the gap (branch higher HH of entered, slower median) is inside noise; the selection exit (identical cause and rate in both arms, before any card plays) dominates both. Direction to watch: the branch trends toward MORE HH (her CÔNG/THỜI CƠ cards raise her own acts) — if RV wants the gate closed, it needs ~150+ palace lives per arm (≈ 10+ h at this bot speed on 4 cores) or a faster bot that skips the selection exit. No crash, 0 bad lives in either arm.
