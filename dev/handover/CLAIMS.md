@@ -1047,7 +1047,7 @@ RV-E2-28 (reviewer review/e2-home-guest 792e716f + small check review/le1-test-g
 EV-CHOICE3-2 (fix RV-D-2 FAIL 1..4: bạc-only tiers, draw-time picks, purse cap per L2897, real taps) | review/ev-choice3-r2 | session_01964izFYTvxkoH485qSMAKx (opus, Foreman D) | RUNNING | 30/11 19:20Z
 RV-E2-29 (reviewer review/e2-ev-tier7 e5d8e332) | reports/e2-ev-tier7-rv-e2.md | session_01DgYSWm15Da7Ls1AWdjQJJF (opus, Foreman E2 c4) | DONE FAIL 020ac049 (archived) | 30/11 19:20Z
 RV-E2-30 (reviewer review/e2-ht-seeks 2aa7b4be, on N17 60ebad77) | reports/e2-ht-seeks-rv-e2.md | session_01DgYSWkerJUDZjEe6m2mVUg (opus, Foreman E2 c4) | DONE FAIL d885b94f (archived) | 30/11 19:21Z
-E2-NIGHT-FLOW-2 (fix RV-E2-22 FAIL: FIX-6 hook 95 next-dead stale S.mg + preg-roads rerun) | review/e2-night-flow (base e2-night-flow-rv-e2 ab2a973c) | session_01DgYSWoeWJ3cG9scY5p1H6R (opus, Foreman E2 c4) | RUNNING | 30/11 19:27Z
+E2-NIGHT-FLOW-2 (fix RV-E2-22 FAIL: FIX-6 hook 95 next-dead stale S.mg + preg-roads rerun) | review/e2-night-flow (base e2-night-flow-rv-e2 ab2a973c) | session_01DgYSWoeWJ3cG9scY5p1H6R (opus, Foreman E2 c4) | DONE RV READY 66b2cbab (archived) | 30/11 19:27Z
 ITEM-USE (allotment items spent by existing buttons + every consumable spend shown before/after; OD 30/11 ~18:50Z + ~19:00Z) | review/f-item-use | session_01UV1SzmJ5fB5FYMoMSajqPA (opus, FOREMAN F c1) | RUNNING | 30/11 19:32Z
 RV-E2-31 (reviewer review/e2-excess b6f9b0318f rows 11+12 + small check review/le1-test-gaps) | reports/e2-excess-rv-e2.md | session_01DgYSWpH2keDnRsRWEVLgs8 (opus, Foreman E2 c4) | DONE PASS b8f2bd02 + le1-test-gaps c82d6387 (archived) | 30/11 19:32Z
 F-RV4 (reviewer review/f-origin bd9c3a25) | reports/F-RV4.md | session_01UV1SziLi5ej1R8vTDYsZSF (opus, FOREMAN F c1) | RUNNING | 30/11 19:35Z
@@ -1071,3 +1071,4 @@ E2-N23 (TASKS_OPEN N23 toilette mock: check first, finish only what is missing) 
 E2-HOME-GUEST-3 (fix RV-E2-34 FAIL: one visit one card, tea at tap + stack count, must-visit both ways, applied deltas, robot dead paths) | review/e2-home-guest (base e2-home-guest-rv2-e2 5f375440) | session_01DgYSWoynfBR6ic2TYXKaoF (opus, Foreman E2 c4) | RUNNING | 30/11 21:48Z
 RV-E2-35 (re-reviewer review/e2-ev-tier7 8c08a2ff) | reports/e2-ev-tier7-rv2-e2.md | session_01DgYSWmW1mhN2YUWxrQXBdm (opus, Foreman E2 c4) | RUNNING | 30/11 22:07Z
 F-QC2 (standing QC + reviewer review/f-gate-log fd09cfc1) | reports/F-QC2.md | session_01UV1SziJ5KZroPsCHkakie5 (sonnet, FOREMAN F c1) | RUNNING | 30/11 22:27Z
+RV-E2-36 (re-reviewer review/e2-night-flow 66b2cbab) | reports/e2-night-flow-rv2-e2.md | session_01DgYSWkfxXsQSpWwwFyVHrh (opus, Foreman E2 c4) | RUNNING | 30/11 22:45Z
