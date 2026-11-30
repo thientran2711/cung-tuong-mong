@@ -78,11 +78,18 @@ function groupsOf(list){const id2=new Map();list.forEach((x,i)=>{const id=rid(x.
 const KR_KINDS=["rival","hh","emp","th","ty","ksp","lc","man","official"];
 function ringable(p){return !!p&&p.kind!=="chest"&&(KR_KINDS.includes(p.kind)||!!p.ref)}
 /* ---------- picture loading (figure painting + painted bbox) ---------- */
-async function loadFig(p){let src="";try{const q=p&&p.ref||p;src=typeof kitFigOf==="function"?kitFigOf(q):figFor(q)}catch(e){}if(!src)return null;
- const im=new Image();im.crossOrigin="anonymous";im.alt="";im.src=src;/* KK83: capped decode (a stalled picture never freezes the ring) */try{if(typeof kitDecodeCap==="function"){if(!await kitDecodeCap(im))return null}else await im.decode()}catch(e){return null}
- const ob=typeof kscnOpaque==="function"?kscnOpaque(im):{l:0,r:1,t:0,b:1};return {src,ob,ar:im.naturalWidth/Math.max(1,im.naturalHeight)}}
+/* WHITE-VEIL-2 (KIT §97.4, owner 29/11 «màn hình trắng»): the ring NEVER waits for its pictures. A member not loaded yet stands AT ONCE with the KIT §59.1 silhouette
+   ratio of its kind (kitFigLate) on its kit ground and fades in when decoded; when its real ratio + painted box land the ring re-lays (R.dirty → watch → relay).
+   A picture jcdn gave up on stands as the §59.1 silhouette (unknown-fig-f|m|e, as j59 does on the place stage) — never a hole, never left out. */
+function loadFig(p){let src="";try{const q=p&&p.ref||p;src=typeof kitFigOf==="function"?kitFigOf(q):figFor(q)}catch(e){}if(!src)return null;
+ const im=new Image();im.crossOrigin="anonymous";im.alt="";im.src=src;const f={src,ob:{l:0,r:1,t:0,b:1},ar:730/1350,late:0};
+ const G=typeof kitFigLate==="function"?kitFigLate(im,g=>{f.ob=g.ob;f.ar=g.ar;f.late=0;if(CUR)CUR.dirty=1},()=>{let k="f";try{k=(typeof kitPhFigG==="function"&&kitPhFigG(src))||"f"}catch(e){}
+   const u=`img/kit/unknown-fig-${k}.webp`;if(f.src===u)return;f.src=u;f.late=1;im.src=u;if(CUR)CUR.dirty=1}):{ar:im.naturalWidth?im.naturalWidth/Math.max(1,im.naturalHeight):730/1350,ob:{l:0,r:1,t:0,b:1},ok:!!im.naturalWidth};
+ f.ob=G.ob;f.ar=G.ar;f.late=G.ok?0:1;f.probe=im;return f}
+/* re-lay the ring once a late picture has landed (same rotation; never while busy / focused — the watch tries again) */
+function relay(R){if(CUR!==R||R.busy||R.sel>=0||raf)return;R.dirty=0;const rot=R.rot,at=R.o.at;R.o.at=null;build(R);R.o.at=at;R.rot=rot;place(R);arrows(R);yieldCard(R)}
 function memberEl(x,fh){const d=document.createElement("div");d.className="kring-m";const fw=fh*x.f.ar;d.style.cssText=`width:${fw}px;height:${fh}px`;
- const s=esc(x.f.src);d.innerHTML=`<img src="${s}" alt=""><img class="kring-dim" src="${s}" alt="" style="filter:brightness(${(BAL.kring||BAL.kdim).dimB||BAL.kdim.b}) saturate(${(BAL.kring||BAL.kdim).dimS||BAL.kdim.s})">`;x.el=d;x.dim=d.querySelector(".kring-dim");x.fw=fw;x.fh=fh;return d}
+ const s=esc(x.f.src);d.innerHTML=`<img src="${s}" alt=""><img class="kring-dim" src="${s}" alt="" style="filter:brightness(${(BAL.kring||BAL.kdim).dimB||BAL.kdim.b}) saturate(${(BAL.kring||BAL.kdim).dimS||BAL.kdim.s})">`;x.el=d;x.dim=d.querySelector(".kring-dim");if(x.f.late&&typeof kitFigLate==="function")d.querySelectorAll("img").forEach(i=>kitFigLate(i));x.fw=fw;x.fh=fh;return d}
 function tagEl(p,cls,fix){const t=document.createElement("div");t.className=cls;try{t.innerHTML=kitNameTagBox(p.ref||p,fix?{fix:1}:{})}catch(e){t.innerHTML=`<span class="kscn-tag">${esc(p.name)}</span>`}return t}
 /* ---------- build a slot ---------- */
 /* OWNER 26/11 ~20:27Z «kích thước lúc trong vòng quay không to như ban đầu»: the FRONT figure = the LIVE stage figure size, px for px. Read from the place stage under the ring
@@ -125,7 +132,7 @@ const front=R=>KRING_MATH.front(R.rot,R.slots.length);
 async function open(o){o=o||{};close(true);css();const m=kv();
  if(o.groups){o.people=[];o.gi=[];o.groups.forEach((G,gi)=>(G.people||[]).forEach(p=>{o.people.push(p);o.gi.push(gi)}));o.mode="group";o.acts=o.acts||(()=>[])}
  const ppl=(o.people||(typeof curPeople==="function"?curPeople():[])).map((p,i)=>({p,i:o.idx?o.idx[i]:i,gi:o.gi?o.gi[i]:-1})).filter(x=>x.p&&(o.acts||ringable(x.p)));if(!ppl.length)return null;
- const figs=await Promise.all(ppl.map(x=>loadFig(x.p)));const list=ppl.filter((x,k)=>{x.f=figs[k];return !!x.f});if(!list.length)return null;
+ const figs=ppl.map(x=>loadFig(x.p));const list=ppl.filter((x,k)=>{x.f=figs[k];return !!x.f});if(!list.length)return null;
  const Sc=kitScene.open({bg:o.bg});const L=Sc.L;L.classList.add("kring");document.body.classList.add("kring-on");L.style.opacity="0";
  const R={Sc,L,list,rot:0,v:0,mode:o.mode||"person",slots:[],sel:-1,busy:0,pk:null,o};CUR=R;
  const band=document.createElement("div");band.className="kring-band";L.appendChild(band);R.band=band;const wrap=document.createElement("div");wrap.className="kring-wrap";L.appendChild(wrap);R.W=wrap;
@@ -274,7 +281,7 @@ function personPickScaled(R,x,k){const fw=x.fw,fh=x.fh,l=x.left,lf=x.lift||0;x.l
        (scaled from their head line until the feet clear the card top); back to full size when the card goes. Never over the card, never over a button. */
 function geoSig(){try{const g=kscnGeo();return [g.t,g.H,g.L,g.R,g.w].join(",")}catch(e){return ""}}
 function cardBox(){const t=document.getElementById("rtoast");if(!t||!t.classList.contains("on"))return null;try{const c=getComputedStyle(t);if(c.display==="none"||c.visibility==="hidden"||+c.opacity<.05)return null}catch(e){return null}const r=t.getBoundingClientRect();return r.width>4&&r.height>4?r:null}
-function watch(R){if(CUR!==R){clearInterval(R.watch);return}try{const gs=geoSig();if(gs&&gs!==R.gsig){const first=R.gsig==null;R.gsig=gs;if(!first)refit(R)}
+function watch(R){if(CUR!==R){clearInterval(R.watch);return}try{if(R.dirty)relay(R);const gs=geoSig();if(gs&&gs!==R.gsig){const first=R.gsig==null;R.gsig=gs;if(!first)refit(R)}
  const c=cardBox(),cs=c?[c.left,c.top,c.width,c.height].map(Math.round).join(","):"";if((cs!==R.csig||(cs&&++R.ct%4===0))&&!R.busy&&!raf){R.csig=cs;yieldCard(R)}}catch(e){console.error("kitRing watch",e)}}
 function refit(R){if(CUR!==R||typeof kscnGeo!=="function")return;const g=kscnGeo(),L=R.L;L.style.left=g.L+"px";L.style.right=g.R+"px";L.style.top=g.t+"px";L.style.height=g.H+"px";L.g=g;
  if(R.sel<0){place(R)}else{const s=R.slots[R.sel];s.getAnimations().forEach(a=>{if(a.effect&&a.effect.getKeyframes().some(k=>k.transform))a.cancel()});const FG=focusGeo(R,s);R.fSc=FG.sc;R.fCx=FG.cx;R.fFeet=FG.feet;
@@ -333,24 +340,8 @@ function modalRing(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||(CU
 {let tq=0;const chk=()=>{tq=0;try{const M=document.getElementById("modal");if(CUR&&CUR.o.modal&&(!M||M.hidden||!M.classList.contains("kring-held")))close(true);if(M&&!M.hidden&&!M.classList.contains("kring-held"))modalRing()}catch(e){}};
  const watch=()=>{const M=document.getElementById("modal");if(!M)return setTimeout(watch,500);new MutationObserver(()=>{if(!tq)tq=requestAnimationFrame(()=>requestAnimationFrame(chk))}).observe(M,{attributes:true,attributeFilter:["hidden"],childList:true,subtree:true})};watch()}
 kitRing.modalPeople=modalPeople;kitRing.ringable=ringable;
-/* ---------- §104.2 wiring B: EVERY face strip (pager: Phi tần, Con cái, Nam nhân, Kế vị, Thân tộc, Hôn, Quan, Khuê các …) → vòng người. The strip goes; one kit button names
-   who is shown («‹ tên · i/n ›») and opens the ring of that list at her; front-tap → her card's own buttons drop RIGHT («Xem» = show her card). Items without a person stay the old strip. ---------- */
-const PGI=window.__kringPG={};
-if(typeof pager==="function"){const pg0=pager;pager=window.pager=function(key,items,mk){try{if(KIT_RING.wire&&KIT_RING.strip!==false&&!window.__bot&&items&&items.length>1&&items.every(t=>t&&t.p&&typeof t.p==="object")){
-  const n=items.length;let i=PG[key];if(i==null||i<0||i>=n)i=0;PG[key]=i;PGI[key]={items,mk};const nm=String(items[i].name||"").replace(/<[^>]*>/g,"");
-  return `<div class="kring-pg"><button type="button" class="kbtn" data-knav="ring" data-kring-pg="${esc(key)}">‹ ${esc(nm)} · ${i+1}/${n} ›</button></div>`+mk(i)}}catch(e){console.error("kitRing pager",e)}return pg0.apply(this,arguments)};
- document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-kring-pg]");if(!b)return;e.preventDefault();e.stopPropagation();stripRing(b.dataset.kringPg)},true)}
-function cardBtns(host){const out=[];for(let n=host&&host.nextElementSibling;n;n=n.nextElementSibling)out.push(...n.querySelectorAll(".pcg button"));return out}
-const actNm=b=>{const e=b.querySelector(".kan")||b.querySelector("b,strong")||b.firstElementChild||b;let t=txt(e);try{if(typeof kpActName==="function"&&b.querySelector(".kan"))t=kpActName(b.querySelector(".kan"))}catch(_){}return t.slice(0,40)};
-function stripRing(key){const G=PGI[key];if(!G)return;const {items,mk}=G;
- /* her card's own act groups (.pcg[data-g]) = the plaque groups; «Xem» (show her card) leads the first group */
- const actsOf=j=>{const d=document.createElement("div");try{d.innerHTML=mk(j)}catch(e){}let k=0;const see={id:"see",n:"Xem",pic:ringActPic("Xem"),word:"",ton:""};
-  const G=[...d.querySelectorAll(".pcg")].map(g=>({k:g.dataset.g||String(k),n:g.dataset.g||"",acts:[...g.querySelectorAll("button")].map(b=>({id:"b"+(k++),n:actNm(b),word:"",ton:"",off:!!b.disabled,why:b.disabled?(b.title||""):""}))})).filter(g=>g.acts.length);
-  if(!G.length)return [see];G[0].acts.unshift(see);return G};
- let title="";try{title=txt(document.querySelector(`button[data-tab="${typeof tab!=="undefined"?tab:""}"]`))}catch(e){}
- open({people:items.map(t=>t.p),title,at:PG[key],acts:x=>actsOf(x.i),
-  onPick:(i,id)=>{PG[key]=i;try{render()}catch(e){console.error(e)}if(id==="see")return;const k=+id.slice(1);requestAnimationFrame(()=>{const bar=document.querySelector(`[data-kring-pg="${CSS.escape(key)}"]`);const b=cardBtns(bar&&bar.closest(".kring-pg"))[k];if(b)b.click()})}})}
-kitRing.stripRing=stripRing;
+/* ---------- §104.2 wiring B REMOVED (KK85, owner 29/11 ~17:50Z on Hậu cung › Phi tần «‹ tên · i/n ›»: «cái danh sách hồi xưa đâu, danh sách hồi xưa xem còn dễ hơn á»):
+   every face strip pager() is the old kit LIST again (j15 .pstrip: all faces in one row, tap a face = her card); no strip → ring button. Rings stay for pickers / stage / groups. ---------- */
 /* ---------- §104.2 wiring C: the place stage — a tapped stage figure / rail person opens the ring at that person (any count; the old token pop-up card does not open) ---------- */
 function stageRing(idx){try{const P=typeof curPeople==="function"?curPeople():[];const p=P[idx];if(!p||!ringable(p))return false;open({mode:"person",people:P,at:idx}).then(R=>{if(R&&R.list.length)setTimeout(()=>{if(CUR===R&&R.sel<0&&front(R)===R.list.findIndex(x=>x.i===idx))focus(R)},700)});return true}catch(e){return false}}
 kitRing.stageRing=stageRing;
@@ -359,54 +350,12 @@ if(typeof dfOpen==="function"){const do0=dfOpen;dfOpen=window.dfOpen=function(i)
 /* ---------- §104.2 wiring D: Việc nhờ strips (q72 «Đang làm / Đã qua») — the requester as a person object (a record with no living person = a face stand-in: silhouette figure) ---------- */
 window.q72Pp=function(a){try{if(!a)return{name:"?"};if(a.o&&typeof a.o==="object")return a.o;if(a.o==="th"||a.k==="th")return{kind:"th"};if(a.k==="emp")return S.emp;
  const v=(rivals||[]).find(x=>x.name===a.n);if(v)return v;return{name:a.n||a.pn||"?",f:a.f}}catch(e){return{name:"?"}}};
-/* ---------- §104.2 wiring E: Ân oán person slot (relPopOpen: kit dialog + group tabs + face strip) → vòng người. Group tabs (Ta · Chí tôn · Phi tần · Nam nhân · Cung nhân) ride on
-   the ring; «Chọn» = the slot takes that person (relSel / relYk), exactly as the old strip tap. ---------- */
-const relP=q=>q.k==="me"?S:q.k==="emp"?S.emp:q.k==="th"?{kind:"th"}:q.p;
-function relRing(w,g){const C=relCands();const L=w==="x"?C.all:C.Ys;const cur=w==="x"?C.X:C.Y;const GR=["Ta","Chí tôn","Phi tần","Nam nhân","Cung nhân"].filter(n=>L.some(x=>x.g===n));
- g=g||cur.g;const items=L.filter(x=>x.g===g);const at=Math.max(0,items.findIndex(x=>String(x.k)===String(cur.k)));
- return open({people:items.map(x=>relP(x.q)),title:w==="x"?"Xem quan hệ của":"Quan hệ với",at,tabs:GR.length>1?GR.map(n=>({label:n,on:n===g,fn:()=>relRing(w,n)})):null,
-  acts:x=>[{id:"go",n:"Chọn",word:"",ton:""}],onPick:i=>{const q=items[i];if(!q)return;if(w==="x")relSel=q.k;else window.relSetY(q.k);try{renderPanel()}catch(e){console.error(e)}}})}
-if(typeof relPopOpen==="function"){const rp0=relPopOpen;relPopOpen=window.relPopOpen=function(w){try{if(KIT_RING.wire&&!window.__bot&&!window.__kringOff&&typeof relCands==="function"){relRing(w);return null}}catch(e){console.error("kitRing rel",e)}return rp0.apply(this,arguments)}}
-kitRing.relRing=relRing;
-/* ---------- §104.2 wiring F: the map / stage group buttons «Cung nhân» (Đồng liêu) · «Chí tôn» (kitGroupBtns, rail kgf-*, the #kgfdrop list, #kshR court rows) → vòng người of
-   that group; «Xem» = the old row tap (court → kitCourtOpen(k); household → the Cung nhân tab at that person). ---------- */
-function grpBtnRing(k,at){try{let P=[],go=[],ks=[];
- if(k==="ct"){(typeof kitCourtRows==="function"?kitCourtRows():[]).forEach(r=>{const p=r.k==="emp"?S.emp:r.k==="th"?{kind:"th"}:r.ref||r.p||r.o;if(!p)return;P.push(p);ks.push(r.k);go.push(()=>kitCourtOpen(r.k))})}
- else{const tabGo=j=>()=>{if(typeof PG==="object")PG.staff=j;try{if(typeof kgfShut==="function")kgfShut()}catch(e){}const b=document.querySelector('[data-tab="staff"]');if(b)b.click()};
-  if(typeof isSrv==="function"&&isSrv())srvColleagues().forEach((s,j)=>{P.push(s);go.push(tabGo(j))});
-  else{let j=0;if(S.maid){P.push(S.maid);go.push(tabGo(j++))}(S.staff||[]).forEach(s=>{if(!s||s===S.maid)return;P.push(s);go.push(tabGo(j++))})}}
- if(P.length<1)return false;let title=k;try{title=typeof kgfLab==="function"?kgfLab(k):k}catch(e){}
- const a0=typeof at==="string"?Math.max(0,ks.indexOf(at)):Math.max(0,Math.min(P.length-1,at|0));open({people:P,title,at:a0,acts:()=>[{id:"see",n:"Xem",pic:ringActPic("Xem"),word:"",ton:""}],onPick:i=>{try{go[i]&&go[i]()}catch(e){console.error(e)}}});return true}catch(e){console.error("kitRing grp",e);return false}}
-document.addEventListener("click",e=>{try{if(!KIT_RING.wire||window.__bot||window.__kringOff||CUR)return;const b=e.target.closest&&e.target.closest('.kgfbtns [data-kgf],#krail [data-rail^="kgf-"],#kshR [data-kc],#kshR [data-k3go],#kgfdrop [data-k3go]');if(!b)return;
- const k=b.dataset.kgf||(b.dataset.rail?b.dataset.rail.slice(4,6):b.dataset.kc?"ct":"cn");if(k!=="cn"&&k!=="ct")return;
- if(b.dataset.kc&&!b.closest("#kshR"))return;
- if(grpBtnRing(k,b.dataset.kc||+(b.dataset.k3pi||0))){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();window.__kgfOpen=null}}catch(x){}},true);
-kitRing.grpBtnRing=grpBtnRing;
-/* ---------- §104.2 wiring G: Phe phái «Lập phe cùng …» / «Mời …» face buttons (facHTML) → ONE kit button «… · N ›» + vòng người of those consorts; the plaque = the old button
-   (its words, its cost line, locked = its why); pick = the old button's own click (kept in the panel, hidden). ---------- */
-/* KIT §104.2d (KIT REQUEST #11, KK59): a ring OPENER («Lập phe cùng ai · N ›», «Các phe · N ›», the strip «‹ tên · i/n ›») is a door to a list, not an act: it carries data-knav="ring";
-   law 3 (Được–Mất) is checked on the plaques the ring drops (each the old button's own Tốn / Được / Mất rows), never on the opener — act scans (gain-empty …) skip [data-knav]. */
-const FA_KINDS=["lap","moi","gach","hop"],FA_LAB={lap:["Lập phe cùng ai","Lập phe"],moi:["Mời người vào phe","Mời vào phe"],gach:["Gạch tên ai","Gạch tên"],hop:["Hợp mưu hạ ai","Hợp mưu"]};
+/* ---------- §104.2 wirings E · F · G REMOVED (KK85-2, MAIN 202 applying KK85 wider recs on the owner 29/11 ~17:50Z words «cái danh sách hồi xưa đâu, danh sách hồi xưa xem còn dễ hơn á»):
+   the Ân oán person slot (relPopOpen dialog + its face strip), the stage group buttons «Chí tôn / Cung nhân» (#kgfdrop list, #kshR court rows) and the Phe phái face-button
+   lists («Lập phe cùng … / Mời … / Gạch tên … / Hợp mưu …», the faction rows «Xin vào phe · Ly gián») are their own kit LISTS again — no «… · N ›» ring opener hides them. ---------- */
 /* KIT §104.2e PLAQUE PICTURE (KK63, queue (3), MAIN 181 22:40Z: img/ACTS.json on the CDN): a ring plaque shows its OWN act picture (kitActArt → img/act-<key>.webp:
    «Lập phe» act-ket-minh-h · «Mời vào phe» act-nhan-loi-vao-phe-h · «Gạch tên» act-gach-ten-h · «Hợp mưu» act-hop-muu · «Xem» act-xem-nguoi-h); only a real act picture —
    a category fallback (act-cat-*) or no key keeps the §59 pending box. */
 function ringActPic(n){try{const a=typeof kitActArt==="function"&&kitActArt(n);return a&&a.src&&!/\/act-cat-/.test(a.src)?a.src:""}catch(e){return""}}
 kitRing.actPic=ringActPic;
-if(typeof facHTML==="function"){const fh0=facHTML;facHTML=window.facHTML=function(){let h=fh0.apply(this,arguments);try{if(!KIT_RING.wire||window.__bot||window.__kringOff)return h;
- FA_KINDS.forEach(kind=>{const re=new RegExp(`<button data-fa="${kind}" data-fv="([^"]+)"[^>]*>[\\s\\S]*?<\\/button>`,"g");const n=(h.match(re)||[]).length;if(!n)return;let first=true;
-  h=h.replace(re,(m)=>{const hid=m.replace("<button ","<button hidden data-kring-fh ");if(first){first=false;return `<button type="button" class="kbtn" data-knav="ring" data-kring-fa="${kind}">${FA_LAB[kind][0]} · ${n} ›</button>`+hid}return hid})});
- /* §104.3 the faction rows' own acts (Xin vào phe · Ly gián) → ONE kit button «Các phe · N ›» = vòng nhóm of the factions (a slot = the faction's people, her own figure never) */
- const fre=/<button data-fa="(xin|ly)" data-ff="([^"]+)"[^>]*>[\s\S]*?<\/button>/g;const ff=new Set([...h.matchAll(fre)].map(m=>m[2]));
- if(ff.size){h=h.replace(fre,m=>m.replace("<button ","<button hidden data-kring-fh "));h=h.replace(/(<\/div>)/,`$1<div class="rbtn"><button type="button" class="kbtn" data-knav="ring" data-kring-fac="1">Các phe · ${ff.size} ›</button></div>`)}
- }catch(e){console.error("kitRing fac",e)}return h};
- document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-kring-fa]");if(!b)return;e.preventDefault();e.stopPropagation();const kind=b.dataset.kringFa;
-  const B=[...document.querySelectorAll(`button[data-kring-fh][data-fa="${kind}"]`)];const P=B.map(x=>{const id=x.dataset.fv;return(rivals||[]).find(v=>String(v.id)===String(id))});
-  const ok=B.filter((x,i)=>P[i]);const PP=P.filter(Boolean);if(!PP.length)return;
-  open({people:PP,title:txt(b).replace(/ · \d+ ›$/,""),at:0,acts:x=>{const o=ok[x.i];const sm=txt(o.querySelector("small"));return [{id:"go",n:FA_LAB[kind][1],pic:ringActPic(FA_LAB[kind][1]),word:"",ton:"",info:sm,off:!!o.disabled,why:o.disabled?"Hết khắc buổi này":""}]},
-   onPick:i=>{const o=ok[i];if(o&&!o.disabled)o.click()}})},true);
- document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-kring-fac]");if(!b)return;e.preventDefault();e.stopPropagation();
-  const F=((S&&S.facs)||[]).filter(f=>document.querySelector(`button[data-kring-fh][data-ff="${f.id}"]`));if(!F.length)return;
-  open({title:"Các phe",groups:F.map(f=>{const l=facLeader(f);return{name:f.name,line:"đứng đầu: "+(l===S?"ngươi":l.name),people:facMembers(f).filter(m=>m&&m!==S)}}),at:0,
-   gacts:gi=>[...document.querySelectorAll(`button[data-kring-fh][data-ff="${F[gi].id}"]`)].map(o=>({id:o.dataset.fa,n:txt(o.firstChild),word:"",ton:"",info:txt(o.querySelector("small")),off:!!o.disabled,why:o.disabled?"Chưa làm được lúc này":""})),
-   onGroupPick:(gi,id)=>{const o=document.querySelector(`button[data-kring-fh][data-ff="${F[gi].id}"][data-fa="${id}"]`);if(o&&!o.disabled)o.click()}})},true)}
 }catch(e){console.error("jkring",e)}})();
