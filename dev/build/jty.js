@@ -141,8 +141,9 @@ function tyActOk(a,t){try{if(!t||a===t||t.out||t.alive===false)return false;cons
 function tyActO(a,t,self){return loStealO(a,t,self)}/* one odds rule for taking a piece from someone (jlost laydo / laydol) */
 /* the omen card: an enemy v plans to have her robed snatched (tyWeek's oán-driven plot and an NPC's own «Thuê người giật y phục» on her — one card) */
 function tyOmenSet(v){const T=BAL.ty;S.tyOmen={by:v.id,until:wk()+T.omenWk};
- Q.push({t:"Điềm báo",kind:"notice",act:1,h:`<p class="past">${when()}</p><p>Cung nhân báo: mấy đêm nay có kẻ lạ lảng vảng quanh lối đi vắng, hỏi han giờ giấc ngươi ra vào.</p><p>Có người thấy kẻ ấy từng ra vào chỗ ${v.name}.</p>`,
-  opts:[{n:"Đã rõ",fx:{},x:`kèm: ${T.omenWk} tuần tới đi đêm, qua nơi vắng dễ bị giật y phục (ở nơi đông người, đi ban ngày thì không sao)`,go:()=>{}}]})}
+ /* review/event-cull (owner 30/11 ~02:50Z, law 3): a one-button card that changes nothing more after the tap → the kit notice (§42.2, «Tin báo») + one Sổ ghi line, no card */
+ const txt=`Cung nhân báo: mấy đêm nay có kẻ lạ lảng vảng quanh lối đi vắng, hỏi han giờ giấc ngươi ra vào; có người thấy kẻ ấy từng ra vào chỗ ${v.name}. ${T.omenWk} tuần tới đi đêm, qua nơi vắng dễ bị giật y phục (ở nơi đông người, đi ban ngày thì không sao).`;
+ try{log(`Điềm báo: ${txt}`)}catch(e){}try{if(typeof kitNotice==="function")kitNotice({id:"tyomen",line:`Điềm báo: kẻ lạ rình lối vắng (dính tới ${v.name})`,text:txt,sticky:1})}catch(e){}}
 function tyActDo(a,t,self){const T=BAL.ty;
  /* dress-fix-n1 (law 1): an NPC's «Thuê người giật y phục» on HER = the hired man lies in wait (the omen plot: a real risk on her night walks to lonely places, the robe then goes into a's chest) — never a robe snatched off-screen */
  if(t===S&&a!==S){if(S.tyOmen&&S.tyOmen.until>=wk())return"";a.schemes=(a.schemes||0)+1;if(typeof ducAdd==="function")ducAdd(a,T.act.duc,"thuê người giật y phục");else ap(a,{duc:T.act.duc});
