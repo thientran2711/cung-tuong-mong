@@ -6,6 +6,9 @@ Object.assign(BAL,{illAdd:1,illDie:2});
    tyBac = the silver of Truyền thái y (was a typed 40) · vien / cau = price {stat: −n} and k khắc · slow = the cure malus of a slow illness (Lao phổi; was a typed 15) ·
    npc = % of months a sick NPC (nặng or worse) takes the best road she can pay (law 1: the same roads, the same prices) */
 Object.assign(BAL,{illCure:{way:{rest:20,self:30,vien:40,ty:55,cau:55},tyBac:40,vien:{c:{suc:-8},k:2},cau:{c:{sung:-4},k:2},slow:15,npc:60,
+ /* ILL-ROOT (OD 29/11 ~23:05Z, law 3): a treatment that misses makes the next try easier by up (odds points, kept on the illness), at most max; at max a miss eases one stage (nhẹ → khỏi).
+    root = the cause of a mood / life-born illness (jillcure illRoot): tambenh from Sủng under sung or lãnh cung (j13) */
+ miss:{up:15,max:30},root:{sung:10},
  /* r3 (MAIN 185 Q1): Sức tối đa by illness stage (nhẹ · nặng · nguy kịch) for everyone ill (not the jmort «mort» decline); die3 = the nguy kịch death roll × ILL.die (j13 / jface / the danger line) */
  sucCap:{1:85,2:60,3:35},die3:25},
  /* r3 (MAIN 185 Q3): CHILD ILLNESS with a sign. hit = the sudden illness (lo + R(r), halved by a thái y tâm phúc) at ch % a month (young = under youngAge, storm = × per storm);
