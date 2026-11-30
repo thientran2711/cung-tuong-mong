@@ -36,3 +36,5 @@ Note: kit-no-overlap must be given the ROOT index.html (dev/index.html has no ch
 - Next: act-card3 re-check when B-HC-RING-4 sends RV READY on rvb4; then hc-ring-r4 restack; then coop-thin-g relive (B-COOP-THING-3) when RV READY.
 - Worktrees: /home/user/wt/rv4 (act-card3 rvb4), /home/user/wt/live (LIVE 77352d20 build), /home/user/wt/fix0 (6e91168c build), /home/user/wt/ho (handover).
 - Lessons: run heavy page tests ≤3 in parallel (boot timeouts «boards seen 0» at 6+); a reviewer scan that reads plaque text must use innerText (hidden lifted rows) and space-joined card text.
+
+- (30/11 15:44Z) KEEPER OK (B-KIT-ROWS-5) for e597e6b6 + c5d3d42b. Merge note: B-KIT-FLIP f893fa68 edits the same makeWay lines → second lander unions and re-runs kit-pick + kit-lift-wide + kit-lift-scan + kit-r4; kit-tier-rows-r5 touches jkpick/jfocus elsewhere (union).
