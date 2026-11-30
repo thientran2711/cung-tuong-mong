@@ -97,7 +97,7 @@ Sizes of the 26 NOT STARTED jobs: L 3 · M 7 · S 16.
 
 | id | question | note |
 |---|---|---|
-| S1 | L1155: total cap on people she can interact with? | – |
+| S1 | CLOSED — answered: servants per rank = BAL.promo.cap (OD L1794, owner FINAL 18/11 ~02:50Z, LIVE jpromo.js:23); total people follows the table (OD L1790 «kể cả 76 người… cứ việc làm cho đúng luật»). Do not ask again (law 17). | – |
 | S2 | L267: slim the repo image history? | needs her consent |
 | S3 | L2396: AI narrator API key | – |
 | S4 | L2362: 8 AM + 8 PM progress report: which time zone? | – |
