@@ -113,12 +113,7 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
  const VAR=[
   ["base",a=>{}],
   ["tired",a=>{a.suc=20;a.bac=30;if(a.st&&typeof a.st==="object")Object.assign(a.st,{suc:20,bac:30})}],
-  /* N7b (T3, apol P-RANK t2–t7): the social world's grudges / liking were never undone, so each consort rank probed next found the others' oán toward the
-     SAME doer grown (28 → 56 …) past their «nguoi» level (jnet netForgive: an apology is refused, so SOC.apologise is not offered) — apol read P-RANK by
-     probe order only (the NPC road and her TW apol share the gate shape). Every relation store it touches is put back after the world (UNDO) */
-  ["social",a=>{{const RK=["rl","ro","aff","rel","oan","opz"],RW=[S].concat(rivals).map(h=>[h,JSON.stringify(RK.map(k=>h[k]===undefined?null:h[k]))]);
-    UNDO.push(()=>{for(const [h,j] of RW){const V=JSON.parse(j);RK.forEach((k,i)=>{if(V[i]===null)delete h[k];else h[k]=V[i]})}})}
-   for(const t of others(a)){try{oanAdd(t,a,40);affAdd(a,t,50);relAdd(a,t,40);if(t!==S){t.suc=30;t.sung=15}}catch(e){}}
+  ["social",a=>{for(const t of others(a)){try{oanAdd(t,a,40);affAdd(a,t,50);relAdd(a,t,40);if(t!==S){t.suc=30;t.sung=15}}catch(e){}}
    /* role-parity-drift-2: NPCs already know each other (k61 «Quen biết» 3, exempt «first meeting»); her Phe phái / person lists show only people she knows
       (j61 k61Hide). In the social world she is acquainted (Quen biết) with them too, so «Lập phe cùng» is judged by its rule at her rank, never by whom
       the drawn life had met (hh / up cx3:facFound were N-ONLY by draw only after 98f9f0f1 shifted the dice) */
@@ -328,8 +323,14 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
     if(st){HA.here={[a===S?"me":a.id]:"vuon",[L.id]:"vuon"};L.slap=null;const ik=lokK();if(ik)L.inv=(b.inv||[]).concat([{k:ik}]);L.ro=Object.assign({},b.ro||{});if(X)oanAdd(L,X,40)}
     try{if(test(L)){hit=true;throw 0}}catch(e){if(hit)throw e}}}catch(e){if(!hit)E("ladder",e)}
   finally{Object.assign(L,b);HA.here=h0}return hit};
- const gates=(role,a)=>{const T=liveRivals(true).filter(x=>x&&x!==a&&x!==S&&x!==window.__rpV&&!x.out&&x.alive!==false);for(const k in TW){const D=TW[k];if(!D.req){addGate(role,a,k);continue}let f=false;for(const t of T.concat([null])){try{if(D.req(a,t)){f=true;break}}catch(e){}}
-   if(f||ladder(a,T,t=>D.req(a,t)))addGate(role,a,k)}
+ /* N7b (T3, apol P-RANK t2–t7): TW apol req lets HER pass a grudge past the wronged one's «nguoi» level (jtwoway `a===S||netForgive`) so her «Tạ lỗi» row
+    still shows, LOCKED, pointing to the jmend roads (Hậu lễ tạ tội / Nhờ người đứng giữa); an NPC's gate is closed there instead (she never pays for a
+    refused apology). Locked or absent = the same act held the same way, and the probe counts her locked rows as held (talk / topic labels). So the NPC
+    doer is read by the SAME shape as her row: a grudge on her (oán > 0) = the act is held, open below «nguoi», locked past it. The social world's grudge
+    grows each rank probed, so from t2/t3 on the two reads split (pre-existing ticket T3, row11-law1) */
+ const GREQ={apol:(a,t)=>a===S?TW.apol.req(a,t):!!t&&oan(t,a)>0};
+ const gates=(role,a)=>{const T=liveRivals(true).filter(x=>x&&x!==a&&x!==S&&x!==window.__rpV&&!x.out&&x.alive!==false);for(const k in TW){const D=TW[k];if(!D.req){addGate(role,a,k);continue}const RQ=GREQ[k]||D.req;let f=false;for(const t of T.concat([null])){try{if(RQ(a,t)){f=true;break}}catch(e){}}
+   if(f||ladder(a,T,t=>RQ(a,t)))addGate(role,a,k)}
   /* E22h r4 (drift-2 method): «Phóng hỏa kho đồ» opens on a target whose store holds something that burns (jtsb tsbBurnable); the drawn stores decided it
      (t1 P-ONLY harm:phonghoa by draw). Every target holds one burnable piece while the gates are asked (the same world as the NPC target loop), taken out after */
   const IV=T.map(t=>[t,t.inv]);for(const t of T)t.inv=(t.inv||[]).concat([{k:"tuithom",rp:1}]);
