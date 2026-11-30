@@ -25,6 +25,15 @@ const {chromium}=(require('./lib/bigpage'),require('playwright'));const fs=requi
   let s1=s0;for(let k=0;k<4&&(s1=await st()).i<1;k++)await tapXY(mid);s1=await st();await shot('scene-line2');
   chk('a person speaks: one box lit, the other dimmed',s1.i>=1&&(s1.boxes.length<2||s1.boxes.filter(x=>!x.off).length===1),JSON.stringify(s1));
   chk('speaker label = KIT 48.6 entry (.knr)',s1.lab.length>0&&s1.lab.every(Boolean),JSON.stringify(s1.lab));
+  /* K-TALK-LOG-Z (FOREMAN D RV-D-4, 30/11 21:15Z): with «Xem thêm» open the log sits OVER the speech boxes — every visible box centre inside the log rect and every log entry centre hit the log (elementFromPoint) */
+  for(let k=0;k<6&&(await st()).i<2;k++)await tapXY(mid);
+  const xt=await p.evaluate(()=>{const L=document.querySelector('.kscn');const T=L&&L.__ktalk;if(!T)return{err:'no talk'};T.full();return{on:!!T.fullOn}});await p.waitForTimeout(500);await shot('log-open');
+  const lz=await p.evaluate(()=>{const L=document.querySelector('.kscn');const g=L&&L.querySelector('.ktalk-full');if(!g)return{err:'no log'};const r=g.getBoundingClientRect();const bad=[];let nb=0,ne=0;
+   for(const b of L.querySelectorAll('.ktalk>.ktalk-sb')){if(b.hidden)continue;const q=b.getBoundingClientRect();const x=q.left+q.width/2,y=q.top+q.height/2;if(x<r.left||x>r.right||y<r.top||y>r.bottom)continue;nb++;const h=document.elementFromPoint(x,y);if(!h||!h.closest('.ktalk-full'))bad.push('box '+b.className+' over log')}
+   for(const e of g.querySelectorAll('.ktalk-b')){const q=e.getBoundingClientRect();if(q.bottom<r.top||q.top>r.bottom)continue;const y=Math.min(Math.max(q.top+q.height/2,r.top+2),r.bottom-2);const h=document.elementFromPoint(q.left+q.width/2,y);ne++;if(!h||!h.closest('.ktalk-full'))bad.push('entry hit '+(h?h.className:'none'))}
+   return{nb,ne,bad,z:getComputedStyle(g).zIndex}});
+  chk('«Xem thêm» log on top of the speech boxes (K-TALK-LOG-Z)',xt.on&&lz.ne>0&&lz.bad.length===0,JSON.stringify(lz));
+  await p.evaluate(()=>{const x=document.querySelector('.ktalk-full [data-kitx="talklog"]');x&&x.click()});await p.waitForTimeout(400);
   for(let k=0;k<14&&!(await st()).ended;k++)await tapXY(mid);let s2=await st();
   chk('after the last line: left person TOP, right person BOTTOM',s2.ended&&s2.boxes.length===2&&s2.boxes.find(x=>x.s==='l').t<s2.boxes.find(x=>x.s==='r').t,JSON.stringify(s2));
   chk('no card before the tap after the last line (onDone waits)',!s2.up,JSON.stringify(s2));

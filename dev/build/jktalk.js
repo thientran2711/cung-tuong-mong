@@ -157,7 +157,7 @@ kitTalk.hold=function(Sc,o){o=o||{};const L=Sc&&Sc.L;if(!L)return{release(){}};c
 .ktalk-sb.ktmore::after{content:"▸";position:absolute;right:8px;bottom:2px;font-size:.85rem;color:#9a6a1c;animation:kstg-blink 1.1s ease-in-out infinite alternate}
 .ktalk-xt{display:block;margin:2px 0 -2px auto;font-size:.8rem;pointer-events:auto}
 .ktalk-xt[hidden]{display:none!important}
-.ktalk-full{z-index:12;pointer-events:auto}
+.ktalk-full,.kscn .dlg.kscn-box.ktalk-full{z-index:12;pointer-events:auto}/* K-TALK-LOG-Z: beats the kit scene-box z 4 (.kscn .dlg.kscn-box) so the log sits OVER the .ktalk speech boxes (z 6) */
 .ktalk-log{display:flex;flex-direction:column;gap:8px;padding:4px 2px 8px;overflow-y:auto;max-height:100%}
 .ktalk-b{max-width:86%;box-sizing:border-box;padding:6px 12px 7px;border-radius:12px;background:#fffaf0;border:1px solid #b8901f66;color:#3a2616;font-size:.98rem;line-height:1.42}
 .ktalk-b.ktk-l{align-self:flex-start}.ktalk-b.ktk-r{align-self:flex-end;background:#fdf1f1;border-color:#b0607066}.ktalk-b.ktk-n{align-self:center;font-style:italic;text-align:center}
