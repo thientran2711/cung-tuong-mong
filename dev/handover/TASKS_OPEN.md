@@ -98,11 +98,11 @@ Sizes of the 26 NOT STARTED jobs: L 3 · M 7 · S 16.
 | id | question | note |
 |---|---|---|
 | S1 | CLOSED — answered: servants per rank = BAL.promo.cap (OD L1794, owner FINAL 18/11 ~02:50Z, LIVE jpromo.js:23); total people follows the table (OD L1790 «kể cả 76 người… cứ việc làm cho đúng luật»). Do not ask again (law 17). | – |
-| S2 | L267: slim the repo image history? | needs her consent |
+| S2 | ANSWERED 30/11 05:55Z + 14:40Z («cứ việc dọn kho GitHub»): all 43 750 history images on Cloudflare (MAIN 213) → REPO-SLIM: backup bundle off-repo, then history rewrite in ONE freeze window. Do not ask again (law 17). | – |
 | S3 | HOLD by sếp 30/11 05:45Z («Hiện tại cứ đợi đi» — writing too weak first); do not ask | – |
-| S4 | L2362: 8 AM + 8 PM progress report: which time zone? | – |
+| S4 | ANSWERED 30/11 05:40Z: Atlanta (America/New_York). | – |
 | S5 | ANSWERED 30/11 06:00Z: keep 25 % (20–30 %) → Foreman B co-op | – |
-| S6 | L1485: per-origin start stats were dropped on a Foreman D ruling, not hers. Keep or restore? | – |
+| S6 | ANSWERED 30/11 05:40Z + 14:40Z: per-origin start stats MUST fit the origin (L1485, her rule since the start) → Foreman F restores. Do not ask again (law 17). | – |
 | S7 | ANSWERED 30/11 06:10Z: top bar ALWAYS visible, no frame covers it → Foreman B kit | – |
 | S8 | APPROVED 30/11 06:00Z: build all 3 → PREG-CARD seat | core: có thai |
 
