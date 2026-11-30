@@ -19,7 +19,7 @@ const J95={errs:[],OWN:[8,12,8,36],SUR:22,FOLLOW:70,IT:70,KH:4,B4:["Buổi sáng
 const ACT95={offduty:"nghỉ tay ở dãy nhà cung nhân",laundry:"chịu phạt giặt giũ",teach:"dạy học",oversee:"trông coi việc giặt giũ",read:"đọc sách",eat:"dùng bữa",rest:"nghỉ trong cung",sleep:"ngủ",greet:"thỉnh an Hoàng hậu",receive:"nhận thỉnh an",pray:"lễ Phật, tụng kinh",
  music:"gảy đàn",paint:"vẽ tranh, ngắm hoa",poem:"ngâm thơ",dance:"tập múa",herb:"học y thuật",walk:"dạo vườn",spy:"dò la tin tức",visit:"sang chơi",
  seekemp:"chờ gặp Hoàng thượng",ambush:"rình chờ",provoke:"tìm đến gây sự",tryst:"hẹn hò lén",meet:"gặp tay chân",scheme:"chuẩn bị mưu",heal:"bắt mạch, uống thuốc",
- court:"thượng triều",memo:"phê tấu chương",dine:"ngự thiện",stroll:"ngự du",bed:"ngự tẩm",attend:"hầu Hoàng thượng",book:"giữ sổ thị tẩm",brew:"sắc thuốc",
+ court:"thượng triều",memo:"phê tấu chương",thinhth:"thỉnh an Thái hậu",dine:"ngự thiện",stroll:"ngự du",bed:"ngự tẩm",attend:"hầu Hoàng thượng",book:"giữ sổ thị tẩm",brew:"sắc thuốc",
  sell:"bán hàng rong",guard:"canh gác",serve:"hầu hạ chủ",clean:"quét dọn",follow:"theo hầu chủ",errand:"đi việc vặt",study:"học chữ",play:"chơi đùa",nap:"ngủ trưa",
  nurse:"được nhũ mẫu trông",cold:"sống lay lắt",confined:"bị cấm túc",called:"bị gọi đi",back:"quay về cung",changed:"đổi ý",go:"đi lại",away:"ở ngoài cung",here:"ở đây",work:"làm việc",
  audience:"chầu vua",watch:"đứng hầu",escort:"đi theo hộ giá"};
@@ -172,24 +172,27 @@ function j95intent(v,cs){const O=[],z=j95z();const af=aff(v,S),ho=hostility(v,S)
  const it=j95pw(O.map(x=>[x,x[1]]));if(!it||it[0]==="none")return null;
  const mid=cs.filter(c=>c===1||c===2);let s;
  /* npc-purpose: the buổi = where her aim is likeliest met — the Emperor's garden hours (his own vuon weight), else when her palace needs her least (j95fr) */
- if(it[0]==="ambush")s=[mk.c];else if(it[0]==="avoid")s=cs.slice();else if(it[0]==="emp"){const E=cs.filter(c=>j95empW(c).vuon>=15);const e=npwPick(E,c=>j95empW(c).vuon);s=e!=null?[e]:[]}
+ if(it[0]==="ambush")s=[mk.c];else if(it[0]==="avoid")s=cs.slice();else if(it[0]==="emp"){const E=cs.filter(c=>j95seekW(v,c)[1]>=BAL.empSched.seekMin);const e=npwPick(E,c=>j95seekW(v,c)[1]);s=e!=null?[e]:[]}
  else{const L=mid.length?mid:cs;const x=npwPick(L,j95fr);s=[x!=null?x:L[0]]}
  if(it[0]==="ally"&&j95dice(BAL.odb.j95.dcJ95intent)&&mid.length>1)s=mid.slice();
  return{k:it[0],t:it[2],s,why:it[3]}}
 
 /* ---------------- 5. THE PLAN OF A BUỔI (per khắc) ---------------- */
-function j95empW(c){const z=j95z();const W={thu:[75,25,45,5][c],dtd:[10,50,20,85][c],vuon:[5,25,35,10][c]};
- try{if(has("chamchinh"))W.thu*=1.6;if(has("datinh"))W.vuon*=1.5}catch(e){}W.vuon*=j95seaV(c);
- const md=S.emp&&S.emp.mood;if(md===0)W.vuon*=1.3;if(md>=2)W.vuon*=.6;
- if(z.empWk&&z.empWk.busy)W.thu*=2;if(z.emp&&z.emp.lean&&z.emp.lean.c===c)W[z.emp.lean.k]+=30;
- try{const fav=liveRivals(true).slice().sort((a,b)=>(b.sung||0)-(a.sung||0))[0];if(fav&&j95likely(fav,c)==="vuon")W.vuon*=1.3}catch(e){}return W}
-function j95empAct(k,c){return k==="thu"?(c===0?"court":"memo"):k==="dtd"?(c===1?"dine":c===3?"bed":"rest"):"stroll"}
-function j95planEmp(c){const W=j95empW(c);const k=j95pw(Object.entries(W));const P=[];const why=k==="thu"&&c===0?"lệ thượng triều buổi sáng":k==="dtd"&&c===3?"giờ ngự tẩm":k==="vuon"?"ngài thích dạo vườn lúc này":"việc triều chính";
- for(let i=0;i<4;i++)P.push([k,j95empAct(k,c),null,why]);
- if(j95dice(J95.SUR)){const alt=j95pw(Object.entries(W).filter(x=>x[0]!==k));if(alt){const s=1+Math.floor(Math.random()*3);for(let i=s;i<4;i++)P[i]=[alt,j95empAct(alt,c),null,alt==="thu"?"có tấu khẩn":alt==="vuon"?"đổi ý ra vườn":"mệt, hồi điện nghỉ"]}}
+function j95empW(c){/* N17 EMP-DAY: every number from BAL.empSched (law 4) */const z=j95z(),E=BAL.empSched,W={};for(const k in E.w)W[k]=+E.w[k][c]||0;if(S.thDead||W.tn==null)W.tn=0;
+ try{if(has("chamchinh"))W.thu*=E.trait.chamchinh;if(has("datinh"))W.vuon*=E.trait.datinh}catch(e){}W.vuon*=j95seaV(c);
+ const md=S.emp&&S.emp.mood;if(md===0)W.vuon*=E.mood.calm;if(md>=2)W.vuon*=E.mood.angry;
+ if(z.empWk&&z.empWk.busy)W.thu*=E.busy;if(z.emp&&z.emp.lean&&z.emp.lean.c===c&&W[z.emp.lean.k]!=null)W[z.emp.lean.k]+=E.lean;
+ try{const fav=liveRivals(true).slice().sort((a,b)=>(b.sung||0)-(a.sung||0))[0];if(fav&&j95likely(fav,c)==="vuon")W.vuon*=E.fav}catch(e){}return W}
+/* N17 (law 1): where an NPC seeking him waits = his likeliest PUBLIC place she may enter by day (garden, Đức Thọ cung at thỉnh an), same weights as his plan */
+function j95seekW(v,c){const W=j95empW(c);let b=null,w=0;for(const k of ["vuon","tn"])if((W[k]||0)>w&&j95acc(v,k)){b=k;w=W[k]}return[b,w]}
+function j95empAct(k,c){/* N17: the court itself = the BAL.led.court khắc laid on by the court wrappers; the rest of his time at Cần Chính điện = phê tấu */return k==="thu"?(c===0&&J95.court===false?"court":"memo"):k==="dtd"?(c===1?"dine":c===3?"bed":"rest"):k==="tn"?"thinhth":"stroll"}
+function j95planEmp(c){const W=j95empW(c);const k=j95pw(Object.entries(W).filter(x=>x[1]>0));const P=[];const why=k==="thu"&&c===0&&J95.court===false?"lệ thượng triều buổi sáng":k==="dtd"&&c===3?"giờ ngự tẩm":k==="vuon"?"ngài thích dạo vườn lúc này":k==="tn"?"lệ thỉnh an Thái hậu":"việc triều chính";
+ for(let i=0;i<4;i++)P.push([k,j95empAct(k,c),null,why]);J95.empAt=J95.empAt||{};J95.empAt[c]=k;/* j95planTH: Thái hậu stays home while he calls on her */
+ /* the surprise: BAL.empSched.sur (agBase turns every surprise off with J95.SUR=0); never a sudden thỉnh an */
+ if(J95.SUR&&j95dice(BAL.empSched.sur)){const alt=j95pw(Object.entries(W).filter(x=>x[0]!==k&&x[0]!=="tn"&&x[1]>0));if(alt){const s=1+Math.floor(Math.random()*3);for(let i=s;i<4;i++)P[i]=[alt,j95empAct(alt,c),null,alt==="thu"?"có tấu khẩn":alt==="vuon"?"đổi ý ra vườn":"mệt, hồi điện nghỉ"]}}
  return P}
 function j95planTH(c){let k="tn",a=["receive","pray","rest","sleep"][c],why=c===0?"giờ các cung thỉnh an":"Thái hậu ở cung";
- if((c===1||c===2)&&j95seaV(c)>=1&&j95dice(BAL.odb.j95.dcJ95planTH)){k="vuon";a="walk";why="trời đẹp, Thái hậu ra vườn"}return [0,1,2,3].map(()=>[k,a,null,why])}
+ if((c===1||c===2)&&!(J95.empAt&&J95.empAt[c]==="tn")&&j95seaV(c)>=1&&j95dice(BAL.odb.j95.dcJ95planTH)){k="vuon";a="walk";why="trời đẹp, Thái hậu ra vườn"}return [0,1,2,3].map(()=>[k,a,null,why])}
 function j95dist(v,c,it){const own=palaceOf(v);const M={};const add=(k,w,a,why)=>{if(!k||!(w>0))return;if(k!==own&&!j95acc(v,k))return;const o=M[k];if(o){o.w+=w;if(w>o.top){o.top=w;o.a=a;o.why=why}}else M[k]={w,a,why,top:w}};
  add(own,J95.OWN[c]/((j95z().mood||{})[v.id]||1),["read","eat","rest","sleep"][c],"ở cung mình");
  try{if(qOn()&&!v.queen&&c===0)add("kn",30,"greet","lệ thỉnh an Hoàng hậu buổi sáng")}catch(e){}
@@ -200,7 +203,7 @@ function j95dist(v,c,it){const own=palaceOf(v);const M={};const add=(k,w,a,why)=
  if(it&&it.k==="avoid"){const f=byKey(it.t);const fk=f&&j95likely(f,c);if(fk&&fk!==own&&M[fk]){M[fk].w*=.2}}
  return M}
 function j95itPlace(v,it,c){const z=j95z();
- if(it.k==="emp"){if(j95empW(c).vuon>=15&&j95acc(v,"vuon"))return["vuon","seekemp",null,it.why];return null}
+ if(it.k==="emp"){const q=j95seekW(v,c);if(q[0]&&q[1]>=BAL.empSched.seekMin)return[q[0],"seekemp",null,it.why];return null}
  if(it.k==="ally"){const p=byKey(it.t);const k=p&&p.alive&&!p.out?palaceOf(p):null;if(k&&k!==palaceOf(v)&&j95acc(v,k)&&motiveOK(v,p,"visit").ok)return[k,"visit",j95id(p),it.why];return null}
  if(it.k==="visit"){if(!sameHouse(S,v)&&j95acc(v,"home")&&motiveOK(v,S,"visit").ok)return["home","visit","me",it.why];return null}
  if(it.k==="ambush"){const m=z.meK[v.id];const g=motiveOK(v,S,"ambush");if(m&&g.ok&&j95acc(v,m.k))return[m.k,"ambush","me",it.why];return null}

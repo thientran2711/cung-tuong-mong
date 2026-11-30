@@ -88,7 +88,7 @@ const AGD0={};const AGDRAW=[];
 function agDrawReg(f){AGDRAW.push(f)}const AGBASE={};function agBaseReg(grp,fn){AGBASE[grp]=fn}/* the unwrapped schedule functions (set at wiring) */
 function agDrawPerson(p,id,from,kind,to){const D=agDz();const L=D.P[id]=D.P[id]||[];const nB=to==null?j95nB():Math.min(j95nB(),to+1);const W=agWorld(p);
  const bo=S.buoi;AGD.bo=bo||0;for(let b=from;b<nB;b++){AG.cB=b;S.buoi=b;/* the access rules / weather of THAT buổi (accessOf reads S.buoi) */try{const c=j95c(b);
-   let base;if(kind==="emp")base=agBase(AGD0.emp,[c],b)[0];else if(kind==="th")base=agBase(AGD0.th,[c],b)[0];else if(AGBASE[kind])base=agBase(AGBASE[kind],[p,c],b)[0];else base=agBase(AGD0.rv,[p,c],b)[0];
+   let base;if(kind==="emp"){/* N17: his buổi's MAIN place (the last khắc; the morning-court khắc are laid back on by jempday) — was row 0 = always the court */const R0=agBase(AGD0.emp,[c],b);base=R0[R0.length-1]}else if(kind==="th")base=agBase(AGD0.th,[c],b)[0];else if(AGBASE[kind])base=agBase(AGBASE[kind],[p,c],b)[0];else base=agBase(AGD0.rv,[p,c],b)[0];
    L[b]=kind==="consort"||kind==="hh"?agDrawB(p,id,b,base,W):(()=>{const s={pl:base[0],a:base[1],t:base[2],why:base[3],k:null,need:null};
     /* the Emperor / Thái hậu: their own providers when a part registers them (AG-ALL part A), else their schedule weights */
     if(Object.keys(AGREG[kind]||{}).length)return agDrawB(p,id,b,base,W);return s})();

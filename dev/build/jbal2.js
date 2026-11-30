@@ -674,6 +674,17 @@ BAL.seatCap=SEATCAP;
    "now" (owner 13:50Z wording: every place's count at ONE moment, the counts add up to the record, nobody twice / missing) or "arrive"
    (main's dev/test/stage-counts.js: a place's count = the people she meets on arrival, after the walk's khắc). One switch, read by j95. */
 Object.assign(BAL,{led:{court:2,cnt:"now"}});
+/* N17 EMP-DAY (OD 27/11 ~00:26Z L2708 (b), law 4 + law 6b): the Emperor's real day — where he is each buổi (0 sáng · 1 trưa · 2 chiều · 3 tối).
+   w = place weights per buổi (thu Cần Chính điện · dtd Dưỡng Hòa điện · vuon Ngự hoa viên: the old typed j95empW numbers, moved as they are;
+   tn Đức Thọ cung «thỉnh an Thái hậu», law 8 Qing routine, 0 while Thái hậu is dead). trait / mood / busy / lean / fav = the old multipliers.
+   sur = chance points of an in-buổi change of mind (was J95.SUR for him). eye = share of oSee (her Tai mắt odds) with which a later buổi of his
+   day reaches her ear (one roll per buổi, hashed, never flickers). seekMin = an NPC seeking him only goes where his weight there ≥ this.
+   pub = the public places where he is counted / drawn on Dư đồ (a consort's palace by day = the agent deeds emp:tea / emp:visit).
+   at = which Emperor moves do not fit his place (door key → reason shown greyed; data for the HT pop-up path, plan §3.2). */
+Object.assign(BAL,{empSched:{w:{thu:[75,25,45,5],dtd:[10,50,20,85],vuon:[5,25,35,10],tn:[18,0,6,0]},
+ trait:{chamchinh:1.6,datinh:1.5},mood:{calm:1.3,angry:.6},busy:2,lean:30,fav:1.3,sur:22,eye:.6,seekMin:15,
+ pub:["thu","dtd","vuon","tn"],
+ at:{tn:{pho:"trước mặt Thái hậu không tiện phô tài"}}}});
  /* BAL.road (full origin roads) lives in jbalroad.js: it must load before jroad.js / jrd_<origin>.js (review/road-onecore) */
 
 /* D13 spread events across buổi (jspread, owner 15/11 23:20Z): world cards shown per buổi at most cap; a card waits at most maxWait buổi
