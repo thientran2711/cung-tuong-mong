@@ -33,10 +33,10 @@ ok(!r.bs.some(x=>/Thưởng|Phạt|Đổi người|Thêm/.test(x)),'Cung nhân t
 ok(r.A.includes('Nâng đỡ')&&r.A.includes('Xử trí')&&!r.A.some(x=>/^(Thưởng vô|Phạt vô|Đổi người|Thưởng phạt)/.test(x)),'servant stage pop-up: the two tier doors, no loose Thưởng/Phạt/Đổi người: '+r.A.join(' | '));
 ok(r.nd&&r.nd.length>=2&&r.xt&&r.xt.length>=2,'doors list their ways — Nâng đỡ: '+(r.nd||[]).join(' / ')+' · Xử trí: '+(r.xt||[]).join(' / '));
 ok(r.b1<r.b0,'Ban thưởng runs the old engine (Bạc '+r.b0+' → '+r.b1+')');
-/* E-N4-SERV (LIVE, owner 30/11 ~02:40Z): «Thêm người hầu» is ONE button on the maid tab (j15/j10 data-hire="any" → j29 hireCard, the kind = the person picked), no door; the stage holds no loose Thêm cung nữ / Thêm thái giám */
+/* E-N4-SERV (LIVE, owner 30/11 ~02:40Z): «Thêm người hầu» is ONE row on her maid's stage (j15/j10 data-hire="any" → j29 hireCard, the kind = the person picked), no J4 door; no loose Thêm cung nữ / Thêm thái giám anywhere */
 r=await E(()=>{AA.scen('cao');AA.restore(1);const L=talkOpts({kind:'maid',ref:S.maid});AA.show(AA.surfaces().find(s=>s.id==='staff:0'));const tab=[...document.querySelectorAll('#panel button')].map(x=>(x.querySelector('.kan')||x.firstChild).textContent.replace(/\s+/g,' ').trim()).filter(x=>/^Thêm/.test(x));return {A:L.map(a=>a.n),tab}});
-ok(!r.A.some(x=>/^Thêm (cung nữ|thái giám)$/.test(x)),'no loose Thêm cung nữ / Thêm thái giám on her maid stage: '+r.A.join(' | '));
-ok(r.tab.length===1&&r.tab[0]==='Thêm người hầu','one «Thêm người hầu» on the Cung nhân tab (E-N4-SERV): '+r.tab.join());
+ok(!r.A.some(x=>/^Thêm (cung nữ|thái giám)$/.test(x))&&!r.tab.some(x=>/^Thêm (cung nữ|thái giám)$/.test(x)),'no loose Thêm cung nữ / Thêm thái giám on her maid stage or tab: '+r.A.join(' | '));
+ok(r.A.filter(x=>x==='Thêm người hầu').length===1,'one «Thêm người hầu» on her maid stage (E-N4-SERV): '+r.A.filter(x=>/^Thêm/.test(x)).join());
 r=await E(()=>{const row=DOOR.byK('sj');return {sj:!!row&&row.n}});
 ok(r.sj==='Thưởng phạt','doors are rows of J1\'s engine (DOOR.byK sj)');
 /* 3. Hoàng tự */
