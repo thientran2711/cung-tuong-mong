@@ -155,8 +155,8 @@ KY.buyPr=buyPr;
 /* the Bạc an option asks (its cost × V + a buy price): the card disables it when she holds less (j3) */
 /* law 2 tiers (E-TIER-B14d): of a choice the lighter option by Tốn (Σ costs × vw) is NHẸ (tier 0), the other VỪA (tier 1) — the same rule as
    dev/test/kyngo-eq.js; a bạc option — its own cost AND / OR a piece's buy price (buyOf: cuPr / nguPr at runtime, Foreman E C14 «buy» ruling) — has
-   its twin «…, không dùng bạc» (jstory twinN / twinSuc: ALL that Bạc paid as Sức in the Sức band of its tier, BAL.altK.sucMax), shown after the two
-   options; the piece still moves (law 6c), the twin taker pays no Bạc and gets none back (c.tw); an NPC who cannot pay the Bạc takes the twin (law 1). */
+   its twin «…, không dùng bạc» (jstory twinN / twinSuc: ALL that Bạc paid as Sức in the Sức band of its tier, BAL.altK.sucMax), shown IN PLACE of
+   its bạc option while her Bạc does not cover it (E2-EV-TIER7, law 2 ≤3); the piece still moves (law 6c), the twin taker pays no Bạc and gets none back (c.tw); an NPC who cannot pay the Bạc takes the twin (law 1). */
 function kyTier(E,i){const B=KB(),T=E.o.map(O=>{let v=0;for(const k in O.c||{})v+=O.c[k]*(B.vw[k]||0);return v}),V=E.o.map((O,j)=>optVal(E,j,0)+T[j]);
  const l=T[0]<T[1]||T[0]===T[1]&&V[0]<=V[1]?0:1;return i===l?0:1}
 /* the buy price option i adds (0 when it buys nothing: the box's «dâng» option, no piece) */
@@ -257,8 +257,9 @@ function fireMe(c){ctx(c);const D=c.D;KY.cur=c;const title="Kỳ ngộ";
  const opts=c.E.o.map((O,i)=>{const C=sc(O.c||{},c.b);const fx={};if(C.suc)fx.suc=-C.suc;if(C.bac)fx.bac=-C.bac;
   {const pr=buyOf(c,i);if(pr)fx.bac=(fx.bac||0)-pr}
   return{n:D.n[i],fx,x:optX(c,i),ev:1,go:()=>{const r=runOpt(c,i);log(`Kỳ ngộ «${D.n[i]}»: ${r||"xong"}.`);Q.unshift({t:title,h:`<p>${r||"Việc đã xong."}</p>`,who:face(c.W),evId:"kyngo:"+c.id,ky:1});meet(c,D.n[i])}}});
- c.E.o.forEach((O,i)=>{if(!kyTwOk(c,i))return;const o=opts[i],fx=Object.assign({},o.fx),C=kyTw(sc(O.c||{},c.b),c,i);fx.bac=(fx.bac||0)+optBac(c,i,0);if(!fx.bac)delete fx.bac;fx.suc=-(C.suc||0);const n=twinN(D.n[i]);
-  opts.push({n,fx,x:optX(c,i,1),ev:1,twin:1,tier:kyTier(c.E,i),go:()=>{const r=runOpt(c,i,1);log(`Kỳ ngộ «${n}»: ${r||"xong"}.`);Q.unshift({t:title,h:`<p>${r||"Việc đã xong."}</p>`,who:face(c.W),evId:"kyngo:"+c.id,ky:1});meet(c,D.n[i])}})});
+ /* E2-EV-TIER7 (law 2 ≤3, jstory twin6): the twin stands IN PLACE of its bạc option, only while her Bạc does not cover it (one button per tier) */
+ c.E.o.forEach((O,i)=>{if(!kyTwOk(c,i)||(S.bac||0)>=optBac(c,i,0))return;const o=opts[i],fx=Object.assign({},o.fx),C=kyTw(sc(O.c||{},c.b),c,i);fx.bac=(fx.bac||0)+optBac(c,i,0);if(!fx.bac)delete fx.bac;fx.suc=-(C.suc||0);const n=twinN(D.n[i]);
+  opts[i]=({n,fx,x:optX(c,i,1),ev:1,twin:1,tier:kyTier(c.E,i),go:()=>{const r=runOpt(c,i,1);log(`Kỳ ngộ «${n}»: ${r||"xong"}.`);Q.unshift({t:title,h:`<p>${r||"Việc đã xong."}</p>`,who:face(c.W),evId:"kyngo:"+c.id,ky:1});meet(c,D.n[i])}})});
  Q.unshift({t:title,h:D.t(c),opts,who:face(c.W),pid:"kyngo",pp:{id:c.id},evId:"kyngo:"+c.id,ky:1,ev:1})}
 /* a save made with a kỳ ngộ card open: the card is not rebuilt (its people may have moved); the encounter stays used */
 PEND.kyngo=()=>null;

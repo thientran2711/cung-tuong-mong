@@ -306,12 +306,13 @@ PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const 
  const busyOwn=!canNew70("me",v.id);
  /* law 2 NHẸ · VỪA · NẶNG (owner OD 27/11 ~00:46Z; replaces in place «every route of the method, up to 5»): ONE route per tier over the act's
     methods (j70c j70Ladder, fresh-first), the same ladder every NPC plotter picks from (law 1); Tốn and how hidden it is rise together by tier.
-    Every bạc route also has its twin «…, không dùng bạc» (the same route, Sức of its tier, jstory twinSuc), after the ladder (twinsLast). */
+    A bạc route she cannot pay now shows as its twin «…, không dùng bạc» IN ITS PLACE (the same route, Sức of its tier, jstory twinSuc; E2-EV-TIER7). */
  const LD=j70Ladder(S,v,OWN70[k]);
  const card=(x,nb)=>{const m=x.m,r=x.r,M=M70[m];const o1=oddsOf70(S,v,M.k,J70CFG.prep+6+(r.acc?8:0));const pw=payWin70(M,r)&&!nb;
    const c=ch70(`Bày mưu: ${nb?twinN(r.n.toLowerCase()):r.n.toLowerCase()}`,{c:nb?{suc:-twinSuc(r.bac,null,x.i)}:r.bac&&!pw?{bac:-r.bac}:{},need:pw?[{t:`cần ${r.bac} bạc`,ok:(S.bac||0)>=r.bac}]:undefined,wt:[G70(`chuẩn bị ${r.need} tuần, chờ ${OPP70[M.opp[0]].n}`),G70(o1!=null?`lúc ra tay: ${word(o1)}`:"dễ thành hơn")].concat(AO[0]?[G70(`thành: ${AO[0]}`)]:[]),k:(AO[1]?[R70(`ra tay mà hỏng: ${AO[1]}`)]:[]).concat([R70(`dấu vết: ${r.tl[0].replace(/nạn nhân/g,v.name)}`),R70(`${v.name} có thể phát hiện: mưu khó thành hơn, có khi nàng nắm ${balAb(seeEv70())} chứng cứ`)]).concat(pw?[R70(`Bạc -${r.bac} chỉ khi ${r.win?"mưu thành":"người ấy nhận"}`)]:[])});
    c.go=()=>{if(!canNew70("me",v.id)){log("Ngươi đang theo đuổi đủ mưu rồi.");return}spend(2);const p=newPlot70(S,v,m,r.id,"own",nb?{nb:1}:undefined);if(p&&!p.end)log(`Ngươi bắt đầu bày mưu ${M.n.toLowerCase()} nhắm vào ${v.name}: ${r.n.toLowerCase()}.`);if(p&&p.pend==="ownfail"){push70(p,true)}};c.tier=x.i;if(nb)c.twin=1;return c};
- if(!busyOwn){for(const x of LD)O.push(card(x,0));if(typeof twinOn==="function"&&twinOn())for(const x of LD)if(x.r.bac)O.push(card(x,1))}
+ /* E2-EV-TIER7 (law 2 ≤3, jstory twin6): ONE button per tier; a bạc route shows its twin «…, không dùng bạc» in its place only while her Bạc does not cover it */
+ if(!busyOwn){const tw=typeof twinOn==="function"&&twinOn();for(const x of LD)O.push(card(x,tw&&x.r.bac&&(S.bac||0)<x.r.bac?1:0))}
  O.push(ch70("Thôi",{ok:()=>"Ngươi gác lại ý định."}));
  return{t:`<p>Ngươi định ${A.n.toLowerCase()} ${v.name}.</p><p class="past">Ra tay ngay thì nhanh mà dễ hỏng; bày mưu từ từ thì dễ thành hơn, nhưng mỗi tuần chuẩn bị là thêm một lần người của nàng có thể bắt gặp.${busyOwn?" Ngươi đang theo đuổi đủ mưu, chỉ có thể ra tay ngay.":""}</p>`,o:O,who:pv(v)}};
 /* her pending decision on a held plot comes back when the awaited moment arrives (or after a while) */

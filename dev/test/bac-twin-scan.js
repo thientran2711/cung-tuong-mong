@@ -1,10 +1,12 @@
 /* E-TIER-B14b bạc-twin gate (law 2 «a bạc road always has another road of matching tier», owner OD 27/11 ~00:46Z; Foreman E C11 ruling Q4 (a)):
    ONE jstory hook (twin6 / altOf67 / twinNpc). On the built game (index.html) every card of the families is made from a real roster and checked:
-   - j7c (every J7SEEDS seed), j68c (every composed E68 card), j71c (every festival comp), jworldc (every WC seed): each way that costs Bạc has its
-     twin «<way>, không dùng bạc» (jstory twinN) on the SAME card: no Bạc in its cost, more Sức than the bạc way (the Bạc priced by altCost), the same Được line;
-     the card keeps BAL.<fam>.tier.length real ways (twins are not a 4th tier);
-   - j67 (every ARC67 hồi, wrapped opts67): a hồi with k bạc ways carries ≥ k routes «không dùng bạc» (alt67), each without Bạc; the kept ways
-     come first in their own order (S.pl67.i of a kept way never moves);
+   ONE BUTTON PER WAY (E2-EV-TIER7, law 2 ≤3 «never 2 buttons inside one tier»; replaces in place «the twin is a 2nd button after the tiers»):
+   every card is built TWICE from the same cast — RICH (Bạc 999) and POOR (Bạc 0):
+   - j7c (every J7SEEDS seed), j68c (every composed E68 card), j71c (every festival comp), jworldc (every WC seed): RICH = exactly BAL.<fam>.tier.length
+     buttons, none a twin; POOR = the same number of buttons, and each RICH bạc way's slot holds its twin «<way>, không dùng bạc» (jstory twinN):
+     no Bạc in its cost, more Sức than the bạc way (the Bạc priced by altCost of its tier), the same Được line;
+   - j67 (every ARC67 hồi, wrapped opts67): RICH = the hồi's own ways, no alt67; POOR = the same count, each bạc way's slot holds a road «không dùng
+     bạc» (alt67) without Bạc (S.pl67.i of a way never moves);
    - jworldc NPC round (law 1): an NPC with 0 bạc under a bạc stance pays Sức (the twin), never goes below 0 bạc.
    - TIER LADDER (law 2 «cost rises together by tier», Foreman E C13 ruling 28/11 14:48Z): on every card / hồi with ≥2 bạc ways, the twin's Sức
      (the Bạc priced by altCost in the Sức band of the way's tier, BAL.altK.sucMax) rises STRICTLY by tier at EVERY rank 0..BAL.bacTuan.length-1;
@@ -27,27 +29,31 @@ let fail=0;const ok=(c,m,x)=>{if(!c)fail++;if(!c||process.env.V)console.log((c?'
   const ladder=(fam,id,L)=>{/* L = [[bạc paid (>0), tier]] of one card / hồi: the twin's Sức must rise strictly by tier at every rank */if(new Set(L.map(x=>x[1])).size<2)return;out.lad.sets++;out.lad.L[id]=L;
    for(let rk=0;rk<RK;rk++){const v=L.map(([b,t])=>[t,twinSuc(-b,rk,t)]).sort((a,b)=>a[0]-b[0]);for(let j=1;j<v.length;j++)if(v[j][0]>v[j-1][0]&&!(v[j][1]>v[j-1][1])){out.lad.bad.push([fam,id,'rank '+rk,JSON.stringify(L),JSON.stringify(v)]);return}}};const T=f=>out.card[f]=out.card[f]||{cards:0,bacWays:0,twins:0};
   const sucOf=o=>(o.fx||{}).suc||0;const wOf=o=>String(o.x||'').split(' · kèm')[0];
-  const chk=(fam,id,opts,tiers)=>{const t=T(fam);t.cards++;const real=opts.filter(o=>!o.twin);if(real.length!==tiers)out.bad.push([fam,id,'real ways '+real.length]);
+  /* mk(f) builds the card's options once with Bạc 999 (rich) and once with Bạc 0 (poor) from the SAME cast: [rich, poor] */
+  const mk=f=>{const b0=S.bac;try{S.bac=999;const R0=f();S.bac=0;const P0=f();return[R0,P0]}finally{S.bac=b0}};
+  const chk=(fam,id,RP,tiers)=>{if(!RP||!RP[0]||!RP[1])return;const [real,poor]=RP;const t=T(fam);t.cards++;if(real.length!==tiers||real.some(o=>o.twin))out.bad.push([fam,id,'rich buttons '+real.length+(real.some(o=>o.twin)?' (a twin)':'')]);
+   if(poor.length!==real.length)out.bad.push([fam,id,'poor buttons '+poor.length+' ≠ rich '+real.length]);t.max=Math.max(t.max||0,real.length,poor.length);
    const L=[];real.forEach((o,ti)=>{if((o.fx||{}).bac<0)L.push([-(o.fx||{}).bac,ti])});
-   for(const o of real){if(!((o.fx||{}).bac<0))continue;t.bacWays++;const n0=o.n.replace(/ \(mệt\)$/,'');const tw=opts.find(x=>x.twin&&x.n.replace(/ \(mệt\)$/,'')===twinN(n0));
+   for(const o of real){if(!((o.fx||{}).bac<0))continue;t.bacWays++;const n0=o.n.replace(/ \(mệt\)$/,'');const tw0=poor[real.indexOf(o)];const tw=tw0&&tw0.twin&&tw0.n.replace(/ \(mệt\)$/,'')===twinN(n0)?tw0:null;
     if(!tw){out.bad.push([fam,id,'no twin «'+n0+'»']);continue}
     if((tw.fx||{}).bac)out.bad.push([fam,id,'twin pays bạc «'+n0+'»']);else if(!(sucOf(tw)<sucOf(o)))out.bad.push([fam,id,'twin Sức not dearer «'+n0+'»']);
     else if(wOf(tw)!==wOf(o))out.bad.push([fam,id,'twin result differs «'+n0+'»',wOf(o),wOf(tw)]);
     else if(tw.tier!==real.indexOf(o)||sucOf(tw)!==sucOf(o)-twinSuc((o.fx||{}).bac,S.rank,tw.tier))out.bad.push([fam,id,'twin Sức ≠ own + altCost of its tier «'+n0+'»',tw.tier,sucOf(o),sucOf(tw)]);else t.twins++}
    if(twinOn())ladder(fam,id,L)};
-  try{for(const sd of j7cSeeds()){let C=null;try{C=j7cCast(sd)}catch(e){}if(!C)continue;const d=mkP("j7c",{sid:sd.id,c:C});if(d)chk('j7c',sd.id,d.o,BAL.j7c.tier.length)}}catch(e){out.err.push('j7c '+e.message)}
-  try{for(const s of E68){if(!s.cs)continue;let pp=null;for(let k=0;k<12&&!pp;k++)try{pp=s.pp&&s.pp()}catch(e){}/* a card's people are cast at random: retry so every listed set is built */if(!pp)continue;const d=mkP("e68"+s.id,Object.assign({vi:0},pp));if(d)chk('j68c',s.cs,d.o,BAL.j68c.tier.length)}}catch(e){out.err.push('j68c '+e.message)}
+  try{for(const sd of j7cSeeds()){let C=null;try{C=j7cCast(sd)}catch(e){}if(!C)continue;chk('j7c',sd.id,mk(()=>{const d=mkP("j7c",{sid:sd.id,c:C});return d&&d.o}),BAL.j7c.tier.length)}}catch(e){out.err.push('j7c '+e.message)}
+  try{for(const s of E68){if(!s.cs)continue;let pp=null;for(let k=0;k<12&&!pp;k++)try{pp=s.pp&&s.pp()}catch(e){}/* a card's people are cast at random: retry so every listed set is built */if(!pp)continue;chk('j68c',s.cs,mk(()=>{const d=mkP("e68"+s.id,Object.assign({vi:0},pp));return d&&d.o}),BAL.j68c.tier.length)}}catch(e){out.err.push('j68c '+e.message)}
   try{const X_=window.J71C_X,SD=window.J71C_SEEDS,L=liveRivals(true);let n=0;for(const id in SD.CI){const sd=SD.CI[id];const fest=sd.fest==="*"?Object.keys(FV7)[0]:sd.fest;
-   const m=X_.compCard(fest,{id,b:(sd.roles||{}).B?L[n++%L.length].id:null});if(m)chk('j71c',id,m.opts,BAL.j71c.tier.length)}}catch(e){out.err.push('j71c '+e.message)}
+   const bb=(sd.roles||{}).B?L[n++%L.length].id:null;chk('j71c',id,mk(()=>{const m=X_.compCard(fest,{id,b:bb});return m&&m.opts}),BAL.j71c.tier.length)}}catch(e){out.err.push('j71c '+e.message)}
   try{const X_=window.WC_X;const L=liveRivals(true).filter(v=>v&&v.alive);for(const [id,sd] of Object.entries(window.WC_SEEDS)){
    let O=null;const w0={id:-1,k:sd.k,x:{}};let c=null;for(let i=0;i<6&&!c;i++){try{c=X_.wcCast(sd,w0)}catch(e){}}
-   if(c){const w={id:-1,k:sd.k,x:{wc:c}};try{O=X_.wcCard(w)}catch(e){O=null}}if(O)chk('wc',id,O.opts,BAL.wc.tier.length);else T('wc').skip=(T('wc').skip||0)+1}}catch(e){out.err.push('wc '+e.message)}
+   if(c){const w={id:-1,k:sd.k,x:{wc:c}};try{O=mk(()=>{const m=X_.wcCard(w);return m&&m.opts})}catch(e){O=null}}if(O&&O[0])chk('wc',id,O,BAL.wc.tier.length);else T('wc').skip=(T('wc').skip||0)+1}}catch(e){out.err.push('wc '+e.message)}
   /* j67: every hồi of every arc, through the wrapped opts67 */
   try{const ok67=typeof v267==='function'&&v267();for(const aid of Object.keys(ARC67)){const a=ARC67[aid];for(const bid of Object.keys(a.B||{})){const A={a:aid,kind:'x',act:{},f:{},sc:0,used:[],hist:[],cur:bid,nb:null,done:0,tag:'',end:'',i:0};
-    let L=null;try{L=opts67(A,beatDef67(A,bid))}catch(e){continue}if(!Array.isArray(L))continue;const sil=L.filter(o=>o&&!o.alt67&&o.c&&o.c.bac<0);if(!sil.length)continue;out.j67.hoi++;out.j67.bac+=sil.length;
-    const alts=L.filter(o=>o&&o.alt67),first=L.findIndex(o=>o&&o.alt67);const tail=first<0||L.slice(first).every(o=>o.alt67);
+    let L=null,P=null;try{[L,P]=mk(()=>opts67(A,beatDef67(A,bid)))}catch(e){continue}if(!Array.isArray(L)||!Array.isArray(P))continue;const T7=T('j67');T7.max=Math.max(T7.max||0,L.length,P.length);T7.n=(T7.n||0)+1;T7.h=T7.h||{};T7.h[L.length]=(T7.h[L.length]||0)+1;
+    const sil=L.filter(o=>o&&!o.alt67&&o.c&&o.c.bac<0);if(!sil.length)continue;out.j67.hoi++;out.j67.bac+=sil.length;
+    const alts=sil.map(o=>P[L.indexOf(o)]).filter(o=>o&&o.alt67);const tail=P.length===L.length&&!L.some(o=>o&&o.alt67);
     if(twinOn()&&!(ALT67[aid+'.'+bid]||[]).length){const tr=tier67(sil);ladder('j67',aid+'.'+bid,sil.map((o,j)=>[-o.c.bac,tr[j]]).filter(x=>x[1]!=null))}
-    if(alts.length>=sil.length&&alts.every(o=>!(o.c&&o.c.bac<0))&&tail)out.j67.ok++;else out.bad.push(['j67',aid+'.'+bid,'bạc ways '+sil.length+' twins '+alts.length+(tail?'':' (alts not last)')])}}if(!ok67)out.err.push('j67 v267 off')}catch(e){out.err.push('j67 '+e.message)}
+    if(alts.length>=sil.length&&alts.every(o=>!(o.c&&o.c.bac<0))&&tail)out.j67.ok++;else out.bad.push(['j67',aid+'.'+bid,'bạc ways '+sil.length+' twins in place '+alts.length+(tail?'':' (count differs / alt while rich)')])}}if(!ok67)out.err.push('j67 v267 off')}catch(e){out.err.push('j67 '+e.message)}
   /* kỳ ngộ (jky, E-TIER-B14d): every BAL.kyngo.E choice option with its own Bạc cost has a twin (kyTwOk) whose cost carries no Bạc and more Sức
      (own Sức + twinSuc of its tier, kyTier = the NHẸ / VỪA rule of kyngo-eq); encounters with 2 bạc options are laddered like the cards */
   /* «buy» encounters (Foreman E C14 ruling): the piece's runtime price (KY.buyOf: cuPr of a dead consort's piece in the box, nguPr of the Nội vụ phủ rare)
@@ -76,7 +82,8 @@ let fail=0;const ok=(c,m,x)=>{if(!c)fail++;if(!c||process.env.V)console.log((c?'
    const v=L.map(([bb,t])=>[t,bb,twinSuc(-bb,rk,t)]).sort((a,b)=>a[0]-b[0]);out.cap.rows.push([rk,id,v.map(x=>'T'+x[0]+' Bạc '+x[1]+'→Sức '+x[2]).join(' · ')]);
    for(let j=1;j<v.length;j++)if(v[j][0]>v[j-1][0]&&!(v[j][2]>v[j-1][2])){out.cap.flat.push([rk,id,JSON.stringify(v)]);break}}
   tr6=tr0;return out},[MUT,CAP]);
- for(const [f,t] of Object.entries(R.card))console.log(`${f}: cards ${t.cards} · bạc ways ${t.bacWays} · with twin ${t.twins}${t.skip?' · not castable '+t.skip:''}`);
+ for(const [f,t] of Object.entries(R.card))console.log(`${f}: cards ${t.cards||t.n} · most buttons ${t.max} · bạc ways ${t.bacWays||0} · twin in place ${t.twins||0}${t.skip?' · not castable '+t.skip:''}${t.h?' · hồi by buttons '+JSON.stringify(t.h):''}`);
+ for(const f of ['j7c','j68c','j71c','wc'])ok(R.card[f]&&R.card[f].max<=3,f+': no card above 3 buttons (rich and poor)',R.card[f]);
  console.log(`j67: hồi with bạc ${R.j67.hoi} · bạc ways ${R.j67.bac} · hồi with a twin per bạc way ${R.j67.ok}`);console.log('npc round: '+JSON.stringify(R.npc));console.log('kỳ ngộ NPC: '+JSON.stringify(R.kyNpc));ok(R.kyNpc&&R.kyNpc.tw&&R.kyNpc.bac===0&&R.kyNpc.suc<60,'kỳ ngộ: an NPC with 0 bạc takes the twin (Sức), keeps 0 bạc',R.kyNpc);console.log(`tier ladder: sets with ≥2 bạc tiers ${R.lad.sets} · not rising ${R.lad.bad.length}`);
  console.log('buy encounters (id · opt · special · own Bạc · buy price · twin · tier):');for(const r of R.buy)console.log(`  ${r.id} · opt${r.opt} · ${r.s} · ${r.own} · ${r.price} · ${r.twin?'twin':'—'} · ${['NHẸ','VỪA'][r.tier]}`);
  const BID=[...new Set(R.buy.map(r=>r.id))];ok(BID.length===8,'8 buy encounters found ('+BID.join(' ')+')',BID);ok(R.buy.every(r=>!(r.own+r.price>0)||r.twin),'every buy option that costs Bạc (own or price) has its twin',R.buy.filter(r=>r.own+r.price>0&&!r.twin));
@@ -84,7 +91,7 @@ let fail=0;const ok=(c,m,x)=>{if(!c)fail++;if(!c||process.env.V)console.log((c?'
  const NCAP=CAP.reduce((a,[,ids])=>a+ids.length,0);console.log(`twincap.tsv (reviewer): ${NCAP} set×rank rows · laddered ${R.cap.rows.length} · from seed (not castable) ${R.cap.seed.length} ${R.cap.seed.join(' ')} · not found ${R.cap.miss.length} · not rising ${R.cap.flat.length}`);
  ok(R.cap.miss.length===0&&R.cap.flat.length===0&&R.cap.rows.length===NCAP,'reviewer twincap sets (55/45/45 at ranks 0/1/2) rise by tier',{miss:R.cap.miss.slice(0,8),flat:R.cap.flat.slice(0,6)});
  ok(R.err.length===0,'harness errors',R.err);for(const f of ['j7c','j68c','j71c','wc','ky'])ok(R.card[f]&&R.card[f].cards>0&&R.card[f].bacWays>0,f+' has cards with bạc ways',R.card[f]);
- ok(R.j67.hoi>0,'j67 hồi with bạc found');ok(R.lad.sets>0&&R.lad.bad.length===0,'twin Sức rises strictly by tier at every rank 0..'+(R.RK-1)+' ('+R.lad.bad.length+' sets not rising)',R.lad.bad.slice(0,6));ok(R.bad.length===0,'every bạc way has its twin ('+R.bad.length+' bad)',R.bad.slice(0,12));
+ ok(R.j67.hoi>0,'j67 hồi with bạc found');ok(R.lad.sets>0&&R.lad.bad.length===0,'twin Sức rises strictly by tier at every rank 0..'+(R.RK-1)+' ('+R.lad.bad.length+' sets not rising)',R.lad.bad.slice(0,6));ok(R.bad.length===0,'every bạc way: one button, its twin in its slot when poor ('+R.bad.length+' bad)',R.bad.slice(0,12));
  ok(R.npc&&R.npc.n>0&&R.npc.neg===0&&R.npc.paidSuc===R.npc.n,'NPC who cannot pay bạc takes the twin (Sức), none below 0 bạc',R.npc);
  ok(errs.length===0,'page errors '+errs.length+' '+(errs[0]||''));
  console.log(fail?`BAC-TWIN${MUT?' [MUT '+MUT+']':''}: ${fail} FAIL`:`BAC-TWIN${MUT?' [MUT '+MUT+']':''}: ALL PASS`);await b.close();srv.close&&srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});
