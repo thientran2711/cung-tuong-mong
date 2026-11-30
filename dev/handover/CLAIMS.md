@@ -1032,7 +1032,7 @@ RV-E2-24 (re-reviewer review/e2-n1-rival b15b8e33, with kit-tier-rows r5) | repo
 CLAIM per-origin start stats L1485 (ORDER MAIN 213 05:42Z, re-confirmed MAIN 216 14:42Z) | review/f-origin | session_01UV1SzkdKWr5NWbTn2RXRyk | RUNNING | 30/11 17:27Z
 CLAIM L7 bundle-z perf (TASKS_OPEN OWNER SPLIT row F) | review/f-l7 | session_01UV1Szkm56MiNf8rCvcoiAN | RUNNING | 30/11 17:27Z
 CLAIM F-KHOST3 host-cover khideout options never dealt («Xử trí» s22r b22 + Nghỉ ngơi/Bắt mạch/Tin báo subfamily) | review/f-khost3 | session_01UV1SzkYqdRSfebv79e4Cde | RUNNING | 30/11 17:28Z
-RV-D-2 (BIG reviewer review/ev-choice3 5f95c72e) | review/ev-choice3-rvd | session_01964izGMDXfWxwDzc92shBp (opus, Foreman D) | RUNNING | 30/11 17:40Z
+RV-D-2 (BIG reviewer review/ev-choice3 5f95c72e) | review/ev-choice3-rvd | session_01964izGMDXfWxwDzc92shBp (opus, Foreman D) | DONE FAIL 1..4 (merge cee422ff), archived | 30/11 17:40Z
 RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e2.md | session_01DgYSWoD4rMgUhq2PvA1qv7 (opus, Foreman E2 c3) | RUNNING | 30/11 17:31Z
 RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | session_01964izDdwGuPYcfwLjy8bBV (opus, Foreman D) | DONE FAIL 1..4 (merge 370b7aaa1), archived | 30/11 17:45Z
 CLAIM F-TUT tutorial coach loop (lit card off-screen; «Đi tới» when already here) | review/f-tut | session_01UV1SzhPdR1iwqK1tZYJnpG | RUNNING | 30/11 17:55Z
@@ -1044,3 +1044,4 @@ STORY-SPINE (expert + audit + plan PDF; ORDER MAIN 217 17:05Z/17:12Z/18:02Z, OD 
 D-CHAIN-2 (fix RV-D-3 FAIL 1..4 on d-chain, base d-evid-door-rv4-e2 4a3dc3f2) | review/d-chain-r2 | session_01964izD2u8TzPMo6haZSJ3Z (opus, Foreman D) | RUNNING | 30/11 18:50Z
 E2-N1-RIVAL-5 (fix RV-E2-24 FAIL 1 law 3/11 green «thành» own-loss; land with/after kit-tier-rows r6) | review/e2-n1-rival (base e2-n1-rival-rv3-e2 d267d211) | session_01DgYSWp2Bn9StKMv5mPiJhZ (opus, Foreman E2 c4) | RUNNING | 30/11 18:46Z
 RV-E2-28 (reviewer review/e2-home-guest 792e716f + small check review/le1-test-gaps) | reports/e2-home-guest-rv-e2.md + le1-test-gaps-rv-e2.md | session_01DgYSWphMy8tjZk39UwgucT (opus, Foreman E2 c4) | RUNNING | 30/11 18:55Z
+EV-CHOICE3-2 (fix RV-D-2 FAIL 1..4: bạc-only tiers, draw-time picks, purse cap per L2897, real taps) | review/ev-choice3-r2 | (opening, Foreman D root) | RUNNING | 30/11 19:20Z
