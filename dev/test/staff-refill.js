@@ -30,6 +30,8 @@ const {chromium}=require('playwright');const path=require('path');const HTML=pro
   ok('kept waits poolWait months then goes (recorded, her line)',still===H.poolWait-1&&!npool().eunuch.includes(k)&&g&&g.why==='wait'&&ev.includes(k.name),`waited ${still}, rec ${JSON.stringify(g)}, ev «${ev.slice(0,90)}»`);
   /* 6. a pool maid at BAL.srvAge.out leaves (xuất cung) */const a=mkServ('maid');a.kept=1;a.keptT=S.turn;a.age=BAL.srvAge.out;npool().maid.push(a);S.turn++;refillPool();
   ok('pool maid at srvAge.out: xuất cung, recorded',!npool().maid.includes(a)&&(S.nvpGone||[]).some(x=>x.sid===a.sid&&x.why==='age'));
+  /* 6b. RV-E2-21: a ma ma sent back keeps the household leave age (BAL.srvAge.mama, jagstaff asOut), not srvAge.out */const mm=mkServ('maid');mm.mama=1;mm.kept=1;mm.keptT=S.turn;mm.age=BAL.srvAge.out+1;npool().maid.push(mm);S.turn++;refillPool();
+  ok('pool ma ma past srvAge.out but under srvAge.mama does not xuất cung',!(S.nvpGone||[]).some(x=>x.sid===mm.sid&&x.why==='age'),`age ${mm.age}`);
   /* 7. pool people age with everyone */const c=npool().maid[0];const a0=c&&c.age;ageYear();ok('ageYear ages the pool',c&&c.age===a0+1,`${a0}→${c&&c.age}`);
   /* 8. the log is bounded */for(let m=0;m<200;m++){S.turn++;refillPool()}ok('S.nvpGone bounded by BAL.house.poolLog',S.nvpGone.length<=H.poolLog,String(S.nvpGone.length));
   /* 9. old save: pool entries without keptT / no nvpGone */S.npool={maid:[mkServ('maid')],eunuch:[mkServ('eunuch')]};delete S.npool.maid[0].keptT;delete S.nvpGone;let e9='';try{S.turn++;refillPool();S.turn++;refillPool()}catch(e){e9=String(e)}

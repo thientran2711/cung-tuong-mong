@@ -50,7 +50,7 @@ function nvpSend(s,why){const H=BAL.house;S.nvpGone=S.nvpGone||[];const to=why==
  if(s.from&&s.from===key(S))return why==="age"?`${s.name}, người cũ trong cung ngươi, đến tuổi được xuất cung. `:`${s.name}, người cũ trong cung ngươi, được Nội vụ phủ chia sang ${to}. `;return""}
 function refillPool(){const P=npool(),H=BAL.house;let ev="";for(const r of ["maid","eunuch"]){const keep=[];
   for(const s of (P[r]||[])){if(!s)continue;if(s.keptT==null)s.keptT=S.turn;const wait=S.turn-s.keptT;
-   const why=r==="maid"&&(s.age||0)>=BAL.srvAge.out?"age":s.kept?(wait>=H.poolWait?"wait":""):(wait>=1&&roll(H.poolGo)?"go":"");
+   const why=r==="maid"&&(s.age||0)>=(s.mama?BAL.srvAge.mama:BAL.srvAge.out)/* RV-E2-21: the same leave age as a household maid (jagstaff asOut: a ma ma stays to srvAge.mama) */?"age":s.kept?(wait>=H.poolWait?"wait":""):(wait>=1&&roll(H.poolGo)?"go":"");
    if(why)ev+=nvpSend(s,why);else keep.push(s)}
   P[r]=keep;while(P[r].length<H.poolMin+R(H.poolAdd)&&roomFor(r)){const s=mkServ(r);s.keptT=S.turn;P[r].push(s)}}
  return ev}
