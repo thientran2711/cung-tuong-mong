@@ -498,19 +498,19 @@ const oaCell=()=>{const c=navigator.connection;return !!(c&&(c.type==="cellular"
 
 /* ---- the Thiết lập row (kit row + kit button) and the kit panel ---- */
 function oaWord(){const s=ALL.state,o=oaGet();
- if(s==="done")return["Đã tải đủ, chơi offline được","g"];
- if(s==="run")return[ALL.counting||ALL.planning&&!ALL.total?"Đang tải · đang đếm phần còn lại…":"Đang tải · còn "+oaSize(ALL.total-ALL.have),"n"];
+ if(s==="done")return["Đã thỉnh đủ, đường xa đứt vẫn chơi được","g"];
+ if(s==="run")return[ALL.counting||ALL.planning&&!ALL.total?"Đang thỉnh · đang đếm phần còn lại…":"Đang thỉnh · còn "+oaSize(ALL.total-ALL.have),"n"];
  if(s==="paused")return["Tạm ngưng · còn "+(ALL.counting?"đang đếm…":oaSize(ALL.total-ALL.have)),"n"];
  if(s==="quota")return["Máy hết chỗ · đã cất "+oaSize(ALL.have),"r"];
- if(s==="offline")return["Đường xa đứt · thông lại sẽ tải tiếp","n"];
- if(s==="net")return["Đường xa chập chờn · chạm để tải tiếp","r"];
- if(allPlanned&&!ALL.left)return["Đã tải đủ, chơi offline được","g"];
+ if(s==="offline")return["Đường xa đứt · thông lại sẽ thỉnh tiếp","n"];
+ if(s==="net")return["Đường xa chập chờn · chạm để thỉnh tiếp","r"];
+ if(allPlanned&&!ALL.left)return["Đã thỉnh đủ, đường xa đứt vẫn chơi được","g"];
  if(allPlanned&&ALL.counting)return["Đang đếm tranh đã cất trong máy…","n"];
- if(allPlanned&&o.done)return["Có "+ALL.left.toLocaleString("vi-VN")+" tranh mới cần tải","r"];
+ if(allPlanned&&o.done)return["Có "+ALL.left.toLocaleString("vi-VN")+" tranh mới cần thỉnh","r"];
  if(allPlanned)return["Còn "+ALL.left.toLocaleString("vi-VN")+" tranh · "+oaSize(ALL.total-ALL.have),"n"];
- return["Chưa tải hết · chạm để xem còn bao nhiêu","n"]}
-function oaSection(){const w=oaWord(),btn=ALL.state==="run"?"Xem tiến độ":ALL.state==="paused"?"Tải tiếp":ALL.state==="done"?"Xem chi tiết":"Tải hết để chơi offline";
- return `<div class="kslot"><h4 class="kpst">Chơi offline</h4>${kitRows([["Tình trạng",w[0],w[1]],["Để làm gì","Tải sẵn mọi tranh vẽ và tiếng nhạc vào máy, lúc mất mạng vẫn chơi đủ hình","t"]])}<div class="kslot-a"><button class="kbtn" data-oa="open">${btn}<small>${ALL.state==="idle"&&!allPlanned?"xem còn bao nhiêu, rồi bắt đầu":"mở bảng tải"}</small></button></div></div>`}
+ return["Chưa thỉnh hết · chạm để xem còn bao nhiêu","n"]}
+function oaSection(){const w=oaWord(),btn=ALL.state==="run"?"Xem tiến độ":ALL.state==="paused"?"Thỉnh tiếp":ALL.state==="done"?"Xem chi tiết":"Thỉnh đủ tranh để chơi lúc đường xa đứt";
+ return `<div class="kslot"><h4 class="kpst">Chơi lúc đường xa đứt</h4>${kitRows([["Tình trạng",w[0],w[1]],["Để làm gì","Thỉnh sẵn mọi tranh vẽ và tiếng nhạc vào máy, lúc đường xa đứt vẫn chơi đủ hình","t"]])}<div class="kslot-a"><button class="kbtn" data-oa="open">${btn}<small>${ALL.state==="idle"&&!allPlanned?"xem còn bao nhiêu, rồi bắt đầu":"mở bảng thỉnh"}</small></button></div></div>`}
 function oaWire(){let w=document.querySelector("#modal .offwrap");const T=document.getElementById("title");if(!w&&T)w=T.querySelector(".offwrap");
  if(!w){const box=T&&T.querySelector(".tbox");if(!box)return;w=document.createElement("div");w.className="offwrap";box.appendChild(w)}
  w.innerHTML=oaSection();if(!allPlanned&&!allPlanning&&!OFF)allPlan()}
@@ -518,22 +518,22 @@ function oaPaint(){try{document.querySelectorAll(".offwrap").forEach(w=>{if(w.qu
  try{oaPaintPanel()}catch(e){}}
 const oaLeftWords=()=>ALL.state==="done"||(allPlanned&&!ALL.left)?"không còn":ALL.counting?"đang đếm…":ALL.left.toLocaleString("vi-VN")+" món · "+oaSize(ALL.total-ALL.have);
 const oaDone=()=>ALL.state==="done"||(allPlanned&&!ALL.left);
-const oaProg=()=>({key:"offall",fresh:true,have:ALL.have,total:ALL.total||1,sub:oaDone()?"Đã tải đủ, chơi offline được.":ALL.state==="run"?"Tải ngầm, chơi cứ như thường. Có thể đóng bảng này.":ALL.state==="paused"?"Đang tạm ngưng, chạm Tải tiếp để đi tiếp.":ALL.counting?"Đang đếm tranh đã cất trong máy…":""});
+const oaProg=()=>({key:"offall",fresh:true,have:ALL.have,total:ALL.total||1,sub:oaDone()?"Đã thỉnh đủ, đường xa đứt vẫn chơi được.":ALL.state==="run"?"Thỉnh ngầm, chơi cứ như thường. Có thể lui bảng này.":ALL.state==="paused"?"Đang tạm ngưng, chạm Thỉnh tiếp để đi tiếp.":ALL.counting?"Đang đếm tranh đã cất trong máy…":""});
 const oaShort=()=>{const left=Math.max(0,ALL.total-ALL.have);return !!oaFree&&!oaDone()&&!ALL.counting&&oaFree.free<left*1.05+50e6};
 function oaNotes(){const s=ALL.state,left=Math.max(0,ALL.total-ALL.have),done=oaDone(),n=[];
- if(!done)n.push(`<div class="kpnote">Nên dùng Wi-Fi: cả bộ tranh vẽ và tiếng nhạc nặng ${oaSize(ALL.counting?ALL.total:left)}. Có thể tạm ngưng, đóng máy, tải tiếp lúc khác; phần đã về vẫn giữ.</div>`);
- if(oaCell()&&!done)n.push(`<div class="kpnote">Máy đang dùng mạng di động hoặc chế độ tiết kiệm dữ liệu. Nên đợi có Wi-Fi rồi hãy tải.</div>`);
- if(oaShort())n.push(`<div class="kpnote">Máy chỉ còn trống ${oaSize(oaFree.free)}, chưa đủ chỗ cho ${oaSize(left)}. Vẫn tải được tới khi hết chỗ; muốn đủ cả bộ, dọn bớt chỗ trong máy trước.</div>`);
- if(IOSB&&!done)n.push(`<div class="kpnote">Trên iPad, iPhone: Safari và ứng dụng ở màn hình chính cất tranh riêng. Nên mở từ màn hình chính rồi hãy tải; Safari có thể tự dọn tranh nếu lâu ngày không mở.</div>`);
- if(s==="quota")n.push(`<div class="kpnote">Máy báo hết chỗ cất. Đã cất ${oaSize(ALL.have)}; phần còn lại tranh sẽ về khi chơi tới, hoặc tải tiếp sau khi dọn chỗ.</div>`);
+ if(!done)n.push(`<div class="kpnote">Nên thỉnh lúc đường xa vững: cả bộ tranh vẽ và tiếng nhạc nặng ${oaSize(ALL.counting?ALL.total:left)}. Có thể tạm ngưng, đóng máy, thỉnh tiếp lúc khác; phần đã về vẫn giữ.</div>`);
+ if(oaCell()&&!done)n.push(`<div class="kpnote">Máy đang dặn tiết kiệm đường xa. Nên đợi lúc đường xa thong thả rồi hãy thỉnh.</div>`);
+ if(oaShort())n.push(`<div class="kpnote">Máy chỉ còn trống ${oaSize(oaFree.free)}, chưa đủ chỗ cho ${oaSize(left)}. Vẫn thỉnh được tới khi hết chỗ; muốn đủ cả bộ, dọn bớt chỗ trong máy trước.</div>`);
+ if(IOSB&&!done)n.push(`<div class="kpnote">Trên iPad, iPhone: Safari và ứng dụng ở màn hình chính cất tranh riêng. Nên mở từ màn hình chính rồi hãy thỉnh; Safari có thể tự dọn tranh nếu lâu ngày không mở.</div>`);
+ if(s==="quota")n.push(`<div class="kpnote">Máy báo hết chỗ cất. Đã cất ${oaSize(ALL.have)}; phần còn lại tranh sẽ về khi chơi tới, hoặc thỉnh tiếp sau khi dọn chỗ.</div>`);
  if(s==="offline")n.push(`<div class="kpnote">${CTM_WAIT.dlOffline}</div>`);if(s==="net")n.push(`<div class="kpnote">${CTM_WAIT.dlFlaky}</div>`);
  if(ALL.skipped)n.push(`<div class="kpnote">${ALL.skipped.toLocaleString("vi-VN")} món không còn trên đường xa, đã bỏ qua.</div>`);
- return n.join("")||`<div class="kpnote">Mọi tranh vẽ và tiếng nhạc đã nằm trong máy. Bản mới ra chỉ tải phần đổi khác.</div>`}
-const oaClose=`<button class="kbtn alt" data-oa="close">Đóng<small>về Thiết lập</small></button>`;
-function oaBtns(){const s=ALL.state;if(oaDone())return `<div class="kslot-a">${oaClose}</div>`;if(s==="run")return `<div class="kslot-a"><button class="kbtn" data-oa="pause">Tạm ngưng<small>cho việc tải nghỉ chân, muốn thì tải tiếp sau</small></button>${oaClose}</div>`;
- const go=["paused","quota","net","offline"].includes(s)?"Tải tiếp":"Bắt đầu tải";
- return `<div class="kslot-a"><button class="kbtn" data-oa="start">${go}<small>${s==="quota"?"thử tiếp sau khi đã dọn chỗ":"tải ngầm lúc chơi, tranh ngươi cần vẫn đi trước"}</small></button>${oaClose}</div>`}
-const oaRowsHTML=()=>kitRows([["Còn phải tải",`<span class="oa-left">${oaLeftWords()}</span>`,"n"],["Chỗ trống trong máy",oaFree?oaSize(oaFree.free):oaRoom.done?"chưa rõ":"đang xem…",oaShort()?"r":"n"],["Cất sẵn",`<span class="oa-files">${ALL.files.toLocaleString("vi-VN")} / ${(ALL.files+ALL.left+ALL.skipped).toLocaleString("vi-VN")} món</span>`,"n"]]);
+ return n.join("")||`<div class="kpnote">Mọi tranh vẽ và tiếng nhạc đã nằm trong máy. Bản mới ra chỉ thỉnh phần đổi khác.</div>`}
+const oaClose=`<button class="kbtn alt" data-oa="close">Lui<small>về Thiết lập</small></button>`;
+function oaBtns(){const s=ALL.state;if(oaDone())return `<div class="kslot-a">${oaClose}</div>`;if(s==="run")return `<div class="kslot-a"><button class="kbtn" data-oa="pause">Tạm ngưng<small>cho việc thỉnh nghỉ chân, muốn thì thỉnh tiếp sau</small></button>${oaClose}</div>`;
+ const go=["paused","quota","net","offline"].includes(s)?"Thỉnh tiếp":"Bắt đầu thỉnh";
+ return `<div class="kslot-a"><button class="kbtn" data-oa="start">${go}<small>${s==="quota"?"thử tiếp sau khi đã dọn chỗ":"thỉnh ngầm lúc chơi, tranh ngươi cần vẫn đi trước"}</small></button>${oaClose}</div>`}
+const oaRowsHTML=()=>kitRows([["Còn phải thỉnh",`<span class="oa-left">${oaLeftWords()}</span>`,"n"],["Chỗ trống trong máy",oaFree?oaSize(oaFree.free):oaRoom.done?"chưa rõ":"đang xem…",oaShort()?"r":"n"],["Cất sẵn",`<span class="oa-files">${ALL.files.toLocaleString("vi-VN")} / ${(ALL.files+ALL.left+ALL.skipped).toLocaleString("vi-VN")} món</span>`,"n"]]);
 function oaPaintPanel(){const m=document.querySelector("#modal .oa-prog");if(!m)return;const root=m.closest(".dlg")||document;
  try{if(typeof kitProgressSet==="function")kitProgressSet(m,oaProg())}catch(e){}
  const set=(sel,h)=>{const n=root.querySelector(sel);if(n&&n.innerHTML!==h)n.innerHTML=h};
@@ -541,8 +541,8 @@ function oaPaintPanel(){const m=document.querySelector("#modal .oa-prog");if(!m)
 async function oaPanel(){if(typeof kitPanel!=="function")return;
  /* offline-fast: the plan is instant (known list); the free room (storage.estimate can take a while with a big cache) fills in after the panel is up */
  if(!allPlanned)await allPlan();oaRoom().then(()=>oaPaint());
- try{const onT=(()=>{const t=document.getElementById("title");return !!t&&!t.hidden})();kitPanel({kind:"notice",cls:onT?"kptitle":undefined,title:"Tải hết để chơi offline",sub:"Tải sẵn mọi tranh vẽ và tiếng nhạc vào máy, mất mạng vẫn chơi đủ hình",
-  sections:[{h:"Tiến độ",html:`<div class="oa-prog">${kitProgress(oaProg())}</div>`},{h:"Chi tiết",html:`<div class="oa-rows">${oaRowsHTML()}</div>`},{h:"Lưu ý",html:`<div class="oa-notes">${oaNotes()}</div>`},{h:"",html:`<div class="oa-btns">${oaBtns()}</div>`}],opts:[{n:"Đóng",fx:{},nav:1,go:()=>{}}]},true);showModal();setTimeout(oaPaint,50)}catch(e){ALL.panelErr=String(e&&e.stack);console.error("offall panel",e)}}
+ try{const onT=(()=>{const t=document.getElementById("title");return !!t&&!t.hidden})();kitPanel({kind:"notice",cls:onT?"kptitle":undefined,title:"Thỉnh đủ tranh để chơi lúc đường xa đứt",sub:"Thỉnh sẵn mọi tranh vẽ và tiếng nhạc vào máy, đường xa đứt vẫn chơi đủ hình",
+  sections:[{h:"Tiến độ",html:`<div class="oa-prog">${kitProgress(oaProg())}</div>`},{h:"Chi tiết",html:`<div class="oa-rows">${oaRowsHTML()}</div>`},{h:"Lưu ý",html:`<div class="oa-notes">${oaNotes()}</div>`},{h:"",html:`<div class="oa-btns">${oaBtns()}</div>`}],opts:[{n:"Lui",fx:{},nav:1,go:()=>{}}]},true);showModal();setTimeout(oaPaint,50)}catch(e){ALL.panelErr=String(e&&e.stack);console.error("offall panel",e)}}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-oa]");if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.oa;
  if(a==="open")oaPanel();else if(a==="start")oaStart().then(oaPaint);else if(a==="pause"){oaPause();oaPaint()}else if(a==="close"){try{closeModal()}catch(x){}setTimeout(()=>{const g=document.querySelector('#modal [data-tgo="opt"]');if(g)g.click()},120)}},true);
 window.CTM_OFFLINE={wire:oaWire,panel:oaPanel,plan:allPlan,start:oaStart,pause:oaPause,state:()=>ALL.state,size:oaSize,words:oaWord,list:()=>allList.slice(),reset:()=>{allPlanned=false;allList=[];ALL.state="idle"}};
