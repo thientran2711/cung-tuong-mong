@@ -171,7 +171,7 @@ function herWin(){if(!S||S.dead)return;const d=day();if(S.nfN===d)return;S.nfN=d
  const P=PEND.nfsum();Q.unshift({t:"Kính sự phòng báo tin",h:P.t,opts:P.o,who:P.who,pid:"nfsum",pp:{nd:d},art:"img/ev-ksp.webp"});
  send();try{render()}catch(e){}showSoon()}
 PEND.nfsum=()=>({who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,t:"<p>Thái giám Kính sự phòng chạy tới báo: Hoàng thượng đổi ý, ngự giá đang sang cung ngươi. Tắm gội trang điểm cho kịp!</p>",
- o:[{n:"Tắm gội chờ giá",fx:{},x:"chuẩn bị thị tẩm",go:()=>{try{if(S.ntk&&S.ntk.w===day()&&S.ntk.who==="me")S.ntk=null}catch(e){}/* j75 takes the visit again when the night starts */IN=1;try{nightScene()}finally{IN=0}}}]});
+ o:[{n:"Tắm gội chờ giá",fx:{},x:"chuẩn bị thị tẩm",go:()=>{try{if(S.ntk&&S.ntk.w===day()&&S.ntk.who==="me")S.ntk=null}catch(e){}/* j75 takes the visit again when the night starts */IN=1;try{nightScene()}finally{IN=0}}},kspDecl()/* EV-DECLINE: the NO road */]});
 
 /* ---------- 2b. THE FLIP CHOICE ---------- */
 /* who may try against holder t: alive, in the palace, able to serve tonight (nightCh: not pregnant / ill / confined / cold palace), not in her
@@ -244,12 +244,13 @@ function showChoice(){const x=X();if(!x||x.dlg)return;x.dlg=1;const t=entOf(x.t)
  if(!x.role||!t){mine(null);return}
  const E=B().choice.ms,clk=()=>`<p class="nfcd" id="nfcd">${typeof kitCoopClock==="function"?kitCoopClock({left:E,len:E}):""}</p>`;
  let h,o;
+ /* review/night-tray-rv207 (law 11): the flip choice names the ledger's played night like the scene before it */const nfNight=()=>{try{return typeof window.ldNightName==="function"?window.ldNightName():""}catch(e){return""}};
  if(x.role==="def"){const ok=typeof stealShown==="function"?stealShown(S,"keep"):nfOdds(S,"keep");
-  h=`<p>Thẻ bài của ngươi được lật. Kẻ khác có thể tranh mất đêm nay; ngươi có giữ chân Hoàng thượng không?</p>${clk()}`;
+  h=`<p>Thẻ bài của ngươi được lật. Kẻ khác có thể tranh mất ${nfNight()?`đêm ${nfNight()}`:"đêm nay"}; ngươi có giữ chân Hoàng thượng không?</p>${clk()}`;
   o=[{n:"Giữ chân Hoàng thượng",fx:{},showOdds:true,hint:nfHint("keep"),x:`${word(ok)} · thành: ai tranh đêm của ngươi cũng khó thêm ${B().keep.rung} bậc; không ai giành được thì ${sgStat(B().keep.gain)} · hỏng: không mất gì`,go:()=>mine("keep")},
      {n:"Thôi",fx:{},go:()=>mine(null)}]}
  else{const sh=m=>typeof stealShown==="function"?stealShown(S,m):nfOdds(S,m),o1=sh("feign"),o2=sh("road");/* the word she may know (the month's art unread = neutral, jbalcore) */const gx=r=>{try{return stealX(t,r)}catch(e){return ""}};
-  h=`<p>Tối nay thẻ bài của ${NM(t)} được lật. Ngươi có ra tay giành đêm nay không?</p>${clk()}`;
+  h=`<p>${nfNight()?`Đêm ${nfNight()},`:"Tối nay"} thẻ bài của ${NM(t)} được lật. Ngươi có ra tay giành ${nfNight()?"đêm ấy":"đêm nay"} không?</p>${clk()}`;
   o=[{n:"Tranh sủng",fx:{},showOdds:true,hint:nfHint("feign"),x:`${word(o1)} · thành: ${gx(0)||"Hoàng thượng sang cung ngươi"} · hỏng: ${fmt(stealLose("feign"))}`,go:()=>mine("feign")},
      {n:"Chặn ngự giá",fx:{},showOdds:true,hint:nfHint("road"),x:`${word(o2)} · thành: ${gx(1)||"Hoàng thượng sang cung ngươi"} · hỏng: ${fmt(stealLose("road"))}`,go:()=>mine("road")},
      {n:"Thôi",fx:{},go:()=>mine(null)}]}

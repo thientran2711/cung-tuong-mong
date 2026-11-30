@@ -17,17 +17,17 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(n,c,x)=>{if(!
    Q.length=0;document.getElementById('modal').hidden=true;render()});await sleep(800);
   await p.evaluate(()=>{try{const dw=document.getElementById('dawn');if(dw){dw.classList.remove('on');dw.hidden=true}document.querySelectorAll('[id^=kroul],.kroul-ov,.kroul').forEach(e=>e.remove());KMQ.length=0;document.querySelectorAll('.kmov').forEach(o=>o.remove());kmBusy=false}catch(e){}});
   if(first){first=false;
-   const r=await p.evaluate(()=>{const o={};const K=[];for(const k of ["dau","nen"])for(let t=0;t<3;t++)K.push("al"+k+t);
+   const r=await p.evaluate(()=>{const o={};const K=[];for(const k of ["dau"])for(let t=0;t<3;t++)K.push("al"+k+t);/* ITEM-CULL (OD 30/11 ~01:16Z): the candle kinds are cut — only hair oil */
     o.items=K.every(k=>IT[k]&&IT[k].n&&IT[k].pr>0);o.names=new Set(K.map(k=>IT[k].n)).size===K.length;o.art=K.every(k=>{const a=itemArt(k);return a&&a.grade===+k.slice(-1)&&/item-/.test(a.src)});
-    o.init=!!S.alInit&&alHasOil(S)&&S.inv.some(e=>alOf(e.k)&&alOf(e.k).kind==="nen");o.npcInit=consorts().filter(v=>v!==S&&v.alive!==false&&!v.out).every(v=>v.alInit);
+    o.init=!!S.alInit&&alHasOil(S)&&!S.inv.some(e=>alOf(e.k)&&alOf(e.k).kind==="nen");o.npcInit=consorts().filter(v=>v!==S&&v.alive!==false&&!v.out).every(v=>v.alInit);
     /* the rank lines (law C: counts flat, grade by rank) */
     const al=r=>stipList(r,false,false,false).filter(([k])=>alOf(k));o.lines=[0,3,7].map(r=>al(r).map(x=>x.join("×")));
-    o.linesOk=[0,1,2,3,4,5,6,7].every(r=>{const L=al(r);const d=L.find(([k])=>alOf(k).kind==="dau"),n=L.find(([k])=>alOf(k).kind==="nen");return d&&n&&alOf(d[0]).t===BAL.allot.oil.tier[r]&&d[1]===BAL.allot.oil.n[r]&&alOf(n[0]).t===BAL.allot.light.tier[r]&&n[1]===BAL.allot.light.n[r]})&&new Set(BAL.allot.oil.n).size===1&&new Set(BAL.allot.light.n).size===1;
-    o.cold=stipList(3,true,false,false).filter(([k])=>alOf(k)).length===1;o.rankTxt=/lọ/.test(stipRankTxt(3))&&/cây/.test(stipRankTxt(3));
-    o.down=BAL.stip.down.aldau2==="aldau1"&&BAL.stip.down.aldau0===null&&BAL.stip.down.alnen1==="alnen0";
+    o.linesOk=[0,1,2,3,4,5,6,7].every(r=>{const L=al(r);const d=L.find(([k])=>alOf(k).kind==="dau"),n=L.find(([k])=>alOf(k).kind==="nen");return d&&!n&&alOf(d[0]).t===BAL.allot.oil.tier[r]&&d[1]===BAL.allot.oil.n[r]})&&new Set(BAL.allot.oil.n).size===1;/* ITEM-CULL: no candle line */
+    o.cold=stipList(3,true,false,false).filter(([k])=>alOf(k)).length===0;/* ITEM-CULL: cold palace had only the candle line → none */o.rankTxt=/lọ/.test(stipRankTxt(3))&&!/nến/i.test(stipRankTxt(3))&&!stipList(3,false,false).some(([k])=>alOf(k)&&alOf(k).kind==="nen");
+    o.down=BAL.stip.down.aldau2==="aldau1"&&BAL.stip.down.aldau0===null&&!("alnen1" in BAL.stip.down);
     const r0=S.rank;const sh=[];for(let r=0;r<8;r++){S.rank=r;sh.push(+(alPrice(S,"dau",BAL.allot.oil.tier[r])/BAL.pay[r]).toFixed(3))}S.rank=r0;o.sh=sh;o.lawC=Math.max(...sh)-Math.min(...sh)<=.03;
     /* a month's goods: oil bottle with lượt + candles into the bag */
-    /* allot-season: the chest ceiling (BAL.stip.keep) — empty her oil/candle stock first so the month really issues them */S.inv=S.inv.filter(e=>!alOf(e.k));const n0=S.inv.length;stipGoods(S,null);const add=S.inv.slice(n0).filter(e=>alOf(e.k));o.goods=add.filter(e=>alOf(e.k).kind==="dau").every(e=>e.u===BAL.allot.oil.uses)&&add.filter(e=>alOf(e.k).kind==="nen").length===BAL.allot.light.n[S.rank];
+    /* allot-season: the chest ceiling (BAL.stip.keep) — empty her oil/candle stock first so the month really issues them */S.inv=S.inv.filter(e=>!alOf(e.k));const n0=S.inv.length;stipGoods(S,null);const add=S.inv.slice(n0).filter(e=>alOf(e.k));o.goods=add.filter(e=>alOf(e.k).kind==="dau").every(e=>e.u===BAL.allot.oil.uses)&&add.filter(e=>alOf(e.k).kind==="nen").length===0;
     /* hair oil: Kiểu cầu kỳ spends it; without oil it falls back (cap) */
     S.inv.filter(e=>lxOf(e.k)).forEach(e=>e.u=9);const oilU=()=>alOil(S).reduce((a,e)=>a+e.u,0);const u0=oilU();
     const rb={wk:toilWk(),makeup:true,score:70,look:"dep",col:Object.assign(toilColFix({}),{want:"diem"})};lxSit(S,rb);o.oilSpend=u0-oilU()===BAL.allot.oil.use&&rb.col.want==="diem";
@@ -46,8 +46,8 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(n,c,x)=>{if(!
     /* PACE-SPEED (RV-163E, sếp FINAL 26/11 ~23:24Z): Tài rises × max(min, 1 − (now/100)^pow) through the one funnel, so the raw «+2 +add» no longer holds:
        compare the same evening card from the same Tài / carry WITHOUT and WITH a candle — the candle burns one and adds a real rise on top */
     S.buoi=B4L;const tb=40,cand=S.inv.filter(e=>alOf(e.k)&&alOf(e.k).kind==="nen");S.inv=S.inv.filter(e=>!cand.includes(e));S.tai=tb;S.spc=Object.assign(S.spc||{},{tai:0});runOpt(card);const g0=S.tai-tb;
-    S.inv.push(...cand);S.tai=tb;S.spc.tai=0;const c1=nC(S);runOpt(card);const g1=S.tai-tb;o.evDbg={g0,g1,c1,c2:nC(S)};o.evening=nC(S)===c1-1&&g0>0&&g1>g0;o.cardNote=/nến/.test(alLightNote("arts"))&&!alLightNote("rest");
-    v.inv.push({k:"alnen2",from:"noivu",d:S.turn});const vt=v.tai,vc=nC(v);const R=alLight(v,"book");o.npcLight=!!R&&nC(v)===vc-1&&v.tamco!=null;S.buoi=0;
+    S.inv.push(...cand);S.tai=tb;S.spc.tai=0;const c1=nC(S);runOpt(card);const g1=S.tai-tb;o.evDbg={g0,g1,c1,c2:nC(S)};o.evening=g0>0&&g1===g0;o.cardNote=!alLightNote("arts")&&!alLightNote("book");/* ITEM-CULL: no candle study bonus, no card note */
+    v.inv.push({k:"alnen2",from:"noivu",d:S.turn});const vt=v.tai,vc=nC(v);const R=alLight(v,"book");o.npcLight=!R;/* ITEM-CULL */S.buoi=0;
     o.deckTag=(()=>{try{return typeof alLightNote==="function"}catch(e){return false}})();
     /* servants: NPC staff get their lệ (skimmed one step when the mistress is) */
     const w=consorts().find(x=>x!==S&&x.alive!==false&&!x.out&&(x.staff||[]).some(s=>s.sid!=null));o.staffHas=!!w;
