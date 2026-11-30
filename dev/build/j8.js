@@ -157,7 +157,7 @@ function tsMonthAll(){let ev="";try{ev+=tsMonth(S);for(const v of rivals)if(v&&v
 function fall(p,why,by,x){x=x||"vua";const a=punWho(by);if(p===S){if(S.out||S.dead)return;if(a)S.framedBy=key(a)}else{if(p.out||p.alive===false)return;if(a&&a!==p)p.coldBy=key(a)}
  const pt=PUNT;PUNT={x};try{if(x==="vua"){if(p===S)apply({sung:-BAL.pun.fallSung});else p.sung=cl(p.sung-BAL.pun.fallSung,0,100)}punTier(p,x,p===S?`Ngươi ${why}`:why,a)}finally{PUNT=pt}}
 /* a fabricated charge that sticks */
-function framed(p,why){if(ACTX.a&&ACTX.a!==p)p.framedBy=key(ACTX.a);const d=Math.round(BAL.eff.j8.framedDanh*(DG()?1.3:1));ap(p,{danh:-d,sung:-BAL.eff.j8.framedSung});punish(p,why,2);return d}
+function framed(p,why){if(ACTX.a&&ACTX.a!==p)p.framedBy=key(ACTX.a);const d=Math.round(BAL.eff.j8.framedDanh*(DG()?1.3:1));ap(p,{danh:-d,sung:-BAL.eff.j8.framedSung});punish(p,String(why||"").replace(/^bị (vu )?/,""),2)/* RV-220 (law 11, same group as jtruth «Mang tội»): the punishment names the charge («dùng bùa ngải»), not «bị vu …» = punished for being slandered */;return d}
 /* the target's people notice first: same detection for everyone */
 /* the ONE caught chance (AG-ALL r1 F2): the target's eyes minus the doer's faction help (BAL.caught); caught(), jagharm, jpoison, j63, j83 read it */
 function caughtOdds(a,t,ps){const C=BAL.caught;return oddsCl(oSee(t,ps)-C.fac*(facN(a)-1))}
@@ -433,6 +433,17 @@ function nx(b,note,p){const m=BAL.night.mood[S.emp.mood];const v=b+m;const VO=BA
 function nightFx(s){const BN=BAL.night;S.tablet=0;S.nights++;S.nightLog.push(wk());const NG=nightGain(s),g=NG.sung;apply({sung:g});S.an=cl(S.an+NG.an,0,100);ghenAll(BN.ghen,"ngươi được thị tẩm");
  if(giuBlocked(S))pushFront(mkP("giu"),"Giữ hay không giữ");else night(S);
  if(empGive(S,BN.bestow+s*BN.bestowS,"night"))bestow(S,"night");log(`Thị tẩm. ${sgStat(g)} · Ân tình +${NG.an}.`)}
+/* season-truth (law 6 real world, review/story-truth-fix, MAIN 213 30/11): the warm night's last sound follows the sky the game really has tonight
+   (S.wx.b = the state of this khắc, jwxk; its night words wxAt(b,3) from jclose WX_BUOI; states are in-season only, j12 WX/WX_KH). Before: «tiếng mưa xuân
+   trên mái ngói» on every night of every season. Words only, no number. */
+const NIGHT_SKY={"hoa đào bay":"ngoài song, hoa đào bay lả tả dưới trăng","mưa phùn":"chỉ còn tiếng mưa phùn lất phất trên mái ngói","sương sớm":"ngoài song, sương đêm giăng mờ lối",
+ "trời quang":"ngoài song, sao sáng đầy trời","nắng gắt":"đêm oi nồng, gió không lay nổi một tấm rèm","ve kêu râm ran":"chỉ còn tiếng dế kêu ngoài thềm","giông tố":"ngoài trời sấm rền, mưa giông quất vào song cửa",
+ "đom đóm":"ngoài song, đom đóm lập lòe trên mặt hồ","lá phong rơi":"ngoài song, lá phong rơi khẽ trên thềm đá","nắng vàng":"trăng thu sáng lạnh trên thềm","gió heo may":"chỉ còn gió heo may lùa qua khe cửa",
+ "trăng rằm":"trăng rằm vằng vặc ngoài song","tuyết nhẹ":"ngoài song, tuyết rơi lặng lẽ","tuyết dày":"tuyết dày phủ kín mái ngói, cả cung lặng như tờ","sương giá":"sương giá đọng trắng trên bậu cửa",
+ "mai nở trong tuyết":"hương mai lẫn trong tuyết, thoảng qua song cửa","trời âm u":"trời đêm u ám, không một vì sao","mưa rào":"chỉ còn tiếng mưa rào rào trên mái ngói","mưa thu":"chỉ còn tiếng mưa thu rả rích trên mái ngói",
+ "gió lớn":"chỉ còn gió lớn rít qua mái hiên","gió bấc":"chỉ còn gió bấc rít qua khe cửa","sương mù":"sương mù giăng kín sân, đèn lồng chỉ còn một chấm đỏ"};
+function nightSky(){try{const w=S&&S.wx;const b=w&&(w.b||w.n);if(b&&NIGHT_SKY[b])return NIGHT_SKY[b];
+ if(b&&typeof wxAt==="function"){const n=wxAt(b,3)[0];if(n)return `ngoài song, ${n}`}}catch(e){}return "chỉ còn gió đêm lùa qua song cửa"}
 /* WHISPER-TGT (owner 29/11 ~20:22Z «đổi cái đối tượng để mình thì thầm nói xấu», OD L2843; laws 1 / 6b / 7 / 9 / 11): a pillow-talk card that names
    ONE person never picks that person for her. «Thì thầm nói xấu…» opens the kit person picker (kgt portrait cards + «Thôi» = kit ✕) of the
    rivals she REALLY knows (knows(), law 6b: a stranger is never offered, so no masked «Tần» / grey silhouette), each with its own odds word
@@ -445,7 +456,7 @@ function n2Knows(v){try{if(typeof kitKnownName==="function"&&typeof kitKnown==="
 function n2Known(){return liveRivals(false).filter(v=>v&&v!==S&&n2Knows(v)).sort((a,b)=>a.rel-b.rel)}
 function n2SlX(o){const G=BAL.tw.g.pillow;return `${word(o)} · thành: nàng Sủng -${G.hit}, nàng quý ngươi -${G.rel} · hỏng: ${DG()?`ngài đa nghi, quay ra nghi ngươi: Sủng -${G.dg[0]}, Danh -${G.dg[1]}`:`Sủng -${G.fail}`}`}
 PEND.night2=p=>{const s=p.s,T=n2Known(),v=T[0],sons=mySons(),son=sons[0],o1=od(BAL.odb.j8.odO1+S.an/2+s*4),o3=od(BAL.odb.j8.odO3+S.an/2+s*3),oT=t=>od(pillowO(S,s,t));
- const txt=s>=BAL.nightEnd.warm?"Ngài khẽ cười, kéo ngươi lại gần. Tấm rèm thêu uyên ương buông xuống; ngọn nến đỏ chập chờn rồi lụi, chỉ còn tiếng mưa xuân trên mái ngói.":s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, rồi màn the khép lại.":"Ngài có vẻ xa cách. Đêm trôi qua lặng lẽ sau tấm màn vàng.";
+ const txt=s>=BAL.nightEnd.warm?`Ngài khẽ cười, kéo ngươi lại gần. Tấm rèm thêu uyên ương buông xuống; ngọn nến đỏ chập chờn rồi lụi, ${nightSky()}.`:s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, rồi màn the khép lại.":"Ngài có vẻ xa cách. Đêm trôi qua lặng lẽ sau tấm màn vàng.";
  const go=f=>()=>{nightFx(s);f()};const back={n:"Thôi",fx:{},go:()=>pushFront(mkP("night2",{s,ex:p.ex,nd:p.nd}),"Đêm thị tẩm")};
  const sonGo=k=>go(()=>{if(roll(o3))k.fond=cl(k.fond+BAL.eff.j8.fondGo,0,100);else S.an=cl(S.an-2,0,100)}),sonX=`${word(o3)} · thành: ngài thương con ${balSg(BAL.eff.j8.fondGo)}`;
  if(p.pick==="tw"&&T.length)return{cls:"night",who:pEmp(),rpic:"img/act-thi-tham-noi-xau-h.webp",t:`<p class="past">Gối đầu, nửa đêm. Ngươi muốn nói xấu ai?</p>`,o:T.map(t=>({kgt:t,n:t.name,fx:{},x:n2SlX(oT(t)),go:go(()=>pillowDo(S,t,oT(t)))})).concat([back])};

@@ -56,7 +56,11 @@ const M={
  "hs-docsach":{mode:"tier",t:[["nhẹ",/^Đọc sách giải khuây$/],["vừa",/^Đọc binh thư/]]},
  "hs-tainghe":{mode:"one",pref:"art"},
  "hs-taimat":{mode:"tier",t:[["nhẹ",/^Nghe ngóng chung$/],["vừa",/^Sai cung nữ đi dò la$/],["nặng",/^Cài tai mắt$/]]},
- "hs-roicung":{mode:"keep"},d_srv2:{mode:"keep"},d_cold1:{mode:"keep"},d_cold2:{mode:"keep"},d_cold4:{mode:"keep"},
+ "hs-roicung":{mode:"keep"},d_srv2:{mode:"keep"},d_cold4:{mode:"keep"},
+ /* E-N4-SERV (law 2, owner 30/11 ~02:40Z): ONE flat set per matter, the merged ways = the tier's real variants, the row runs the best one for her now
+    (favour pick: best odds word, never heavier than the tier); the result line names the way. Weights = the ways' own Tốn / risk (j42 SRVA, j14 BAL.ag.par3.cold). */
+ d_srv0:{mode:"tier",t:[["nhẹ",/^(Quét sân, lau điện|Đốc thúc cung nữ quét dọn|Lui sau bình phong)$/],["vừa",/^(Dâng trà, hầu điểm tâm|Lĩnh đồ ở Nội vụ phủ|Quản sổ sách trong cung)$/],["nặng",/^Hầu trà khi ngự giá$/]]}/* RV-E2-5: «Việc chủ sai» (a sure walk to the errand place, o 100) left the door like «Theo hầu chủ»: inside nặng its sure odds always beat Hầu trà khi ngự giá (favour pick), so the ngự giá tea was never picked */,
+ d_cold1:{mode:"tier",t:[["nhẹ",/^(Cầu xin|Nhờ .+ cầu xin|Gửi bài thơ cũ|Nhờ người bên ngoài)$/],["nặng",/^Nhờ .+ đưa thư kêu oan$/]]}/* RV-E2-5 (law 2: same result kind merges; Tốn/Được rise by tier): the 4 pleas all give «được tha» (free) and the old vừa was cheaper or weaker than nhẹ → ONE row, the game picks the best of the 4 for her; nặng = the kêu oan letter (minh oan + phục vị, his life at stake) */,
  d_srv1:{mode:"tier",t:[["nhẹ",/^(Nghe ngóng cho chủ|Canh chừng cung chủ)$/],["vừa",/^Tự đi dò la cho chủ$/]]},
  d_srv4:{mode:"tier",harm:0,t:[["nhẹ",/^Thêu khăn bán ra ngoài$/],["vừa",/^Lén giữ đồ/]]},
 };
@@ -171,7 +175,12 @@ function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>t
   const m=pick(r,T,seedOf(r,wh,t));
   const free=T.filter(x=>!x.off);const harm=(M[r.k]||{}).harm;
   let x="",n=`${r.n} · ${t}`;if(m){const ln=String(m.x||"");/* the member's own kit line (optLine HTML: odds · tốn · được · hỏng), unchanged */
-   if(harm&&free.length>1)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
+   /* K-TIER-RANGE (kit keeper r2; OD L2896–L2897 «the face before the tap shows the tier's Tốn/Được/Mất range»; MAIN 211 03:17Z (1)): a tier that runs ONE of
+      several kept ways shows the RANGE over its open ways (kit reader kitLineRange: Tốn per stat lowest–highest, Được / Mất / Kèm union, odds floor word +
+      «khả năng từ X đến Y»), its ways named in the note; one open way = that way's own line and name, as before */
+   const RL=typeof kitLineRange==="function"&&free.length>1?free.map(y=>String(y.x||"")).filter(Boolean):[];
+   if(RL.length>1)x=kitLineRange(RL,{note:`${harm?"ra một trong":"một trong"}: ${free.map(y=>txt(y.n)).join(", ")}`});
+   else if(harm&&free.length>1)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
   const why0=(T[0]&&T[0].why)||"chưa làm được";
   /* KK79 (RV-196 FAIL-1 on K-HINT-KNOW, laws 3 + 4 + 11): a tier with NO free member read «Tốn: không · Được: Bạc +» — its line was only the lock
      words «chưa làm được: Thiếu bạc (cần 20)», and the kit hint read «(cần 20)» as a gain. A locked tier shows its first member's OWN kit line (its
@@ -200,7 +209,13 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
    out.push({n:r.n,door:r.k,o:100,fix:1,x:"",open:()=>doorOpen(p,r.k)})}
   for(const d of out){if(!d||!d.door)continue;const r=DOOR.byK(d.door);if(!r)continue;const {L}=memo(["m",p.kind,p.ref&&p.ref.id,p.name,r.k].join("|"),()=>members(pp0(r.k),r));if(!L.length)continue;
    const md=ONE.mode(r.k);if(md==="keep")continue;const tiers=TI.filter(t=>L.some(m=>tierOf(r,m)===t));
-   if(md==="tier"&&tiers.length>=2){const R=tierRows(r,L,who(p));d.x=R.map(x=>`${x.t} ${x.m&&!x.off?wordOf(oddsM(x.m))||txt(x.m.n):tierOffTxt(x,0)}`).join(" · ");d.one="tier";
+   if(md==="tier"&&tiers.length>=2){const R=tierRows(r,L,who(p));
+    /* K-TIER-RANGE / WORD-CLEAR-2 door face (law 3; btn-count-3011 §v2 ②.c: the door's «Được» held the tier odds «nhẹ Rất vững · vừa …», not the gain): the
+       door's face = the RANGE over its open tiers (kitLineRange; sure — the door itself does not roll, its tiers do): Tốn lowest–highest, Được / Mất union,
+       odds «khả năng từ X đến Y» in its own place (the note, read back by the plaque); a closed tier is named in the note */
+    const OK=R.filter(x=>!x.off&&x.x),shut=R.filter(x=>x.off).map(x=>x.t);const RL=(OK.length?OK:R.slice(0,1)).map(x=>x.x);
+    if(typeof kitLineRange==="function"){d.kline=kitLineRange(RL,{sure:1,note:shut.length?`${shut.join(", ")} chưa làm được`:""});d.x=d.kline}
+    else d.x=R.map(x=>`${x.t} ${x.m&&!x.off?wordOf(oddsM(x.m))||txt(x.m.n):tierOffTxt(x,0)}`).join(" · ");d.one="tier";
     if(R.every(x=>x.off)){d.lock=true;d.t=R[0].off.why}continue}
    const m1=pick(r,L,seedOf(r,who(p)));d.one="one";
    /* TALK-MERGE r2 (RV-214 r1 item 2, law 3): a door with no way open NOW shows the way it WOULD run (its own line, locked with the why) — never the
@@ -221,6 +236,8 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
   const paint=()=>{try{if(Q[0]!==m||m.dfSeen||!M.hidden)return;const F=typeof DF==="object"&&DF?DF.F:null;if(F&&F.open){try{F.close()}catch(e){}return}
    const dq=typeof DQ==="object"&&DQ?DQ:null;if(dq)dq.user=(dq.user||0)+1;try{showModal()}finally{if(dq)dq.user--}}catch(e){console.error("jone paint",e)}};
   [0,300,900,1500].forEach(t=>setTimeout(paint,t))}}catch(e){}return r};window.doorOpen=doorOpen})();
+/* K-TIER-RANGE: an option that carries its whole kit line (`kline`, the ONE-door tier face above) is read as that line by every face (optLine) */
+if(typeof optLine==="function"){const ol0=optLine;optLine=function(a){if(a&&typeof a.kline==="string"&&a.kline)return a.kline;return ol0.apply(this,arguments)};window.optLine=optLine}
 /* ---------- (2) the TIER card (PEND «door»: saveable) — ≤ 3 rows nhẹ · vừa · nặng ---------- */
 (function(){const P0=PEND.door;PEND.door=pp=>{try{fix()}catch(e){}const r=DOOR.byK(pp&&pp.k);if(!ONE.on||!r||pp.r!=null||ONE.mode(r.k)!=="tier")return P0(pp);
  const {p,L}=members(pp,r);if(!p||!L.length)return P0(pp);const R=tierRows(r,L,who(p));if(R.length<2)return P0(pp);
