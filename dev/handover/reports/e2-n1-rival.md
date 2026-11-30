@@ -96,3 +96,38 @@ START_CTX ≈ 3 %. Read: START_CORE ★18 laws, E2-SUCC-3011, E-COMMON-3011, RV-
 - Shots: not kept (in-game event cards cover the pop-up in the harness); the rendered DOM text of every plaque is checked instead — reviewer to shoot Fold + iPad.
 
 **RV READY review/e2-n1-rival 22f6a938.**
+
+## E2-N1-RIVAL-4 (fixer of RV-E2-19 FAIL on 22f6a938; worker session_01DgYSWoXB2E6NirvHRKJpTD, opened by FOREMAN E2 c2)
+PRIORITY #1 CHECK: OD law 3 (START_CORE ★3) + L2897 | main = LIVE origin/main 5b9b9830 | review/e2-n1-rival-rv2-e2 d84d1cf7 (RV-E2-19 base = 22f6a938 + LIVE 016a8c7c) · review/kit-tier-rows-r3 e6b7942b / **r5 181b1092 (posted, keeper B-KIT-ROWS-5)** | claims: E2-N1-RIVAL-4 only. Reused: kitLineRange (§28.6r), kitLineOf, kitFaceOf (§98.20b), the jaccr (4b) «<span class="g">» gain convention — no new kit part, no number typed.
+START_CTX ≈ 3 %. **Branch review/e2-n1-rival b15b8e33** = d84d1cf7 + r4 fix + rebuilt (index.html / sw.js). Lands with/after kit-tier-rows r5 (item 2).
+
+### Item 1 (law 3 + law 11) — FIXED: one labelled reader for every flat tier face
+Cause (two layers, both data side): (a) a LOCKED tier used the face of its picked way = the raw act text «<way>: <x>» (no thành/hỏng labels), and that way's own kit line was painted as a SHUT card, which files the deed under «Mất» (j63 kaBody drops red Thành pieces on a disabled card → «Không được gì thêm»); (b) an OPEN tier's «thành» piece about the target carries red marks («Sức −−», «Danh nàng −−−»), so the kit sorted it by colour → Mất, Được empty.
+Fix (dev/build/jone.js only, the whole family P6 P7 P8 P9 P10 P13 × rival / hh / chest, open one way + open many ways + locked):
+- every flat tier face = kitLineRange over its ways' labelled kit lines (open: the pool the tap draws from, note «ra một trong: …» / the one way's name; locked: the tier's own ways, note «gồm: …», the lock and its why unchanged);
+- `fLine`: a locked way's line is read as if open (optLine of an unlocked copy) — never its shut-card line;
+- `fGain` (ONE.gain): in «thành», the deed piece (first) and every later piece about the target («nàng …») are marked gain (`<span class="g">`, jaccr (4b) convention) so the kit files them under Được; her own cost inside the same piece (thiện cảm / oán) is split off and stays red → Mất; hỏng / kèm untouched.
+Rendered after (iPad, dau rival locked «Hãm hại · nhẹ», was «Được không · Mất nàng ta vấp ngã: Danh −− …»): line «tốn: 2 khắc, Đức 4 · thành: nàng vấp ngã: Danh nàng −− (có thai: có thể động thai) [Được] · thiện cảm −−, oán ta ++ [Mất] · hỏng: bị thấy: nàng nắm 1 chứng cứ … · (Ngáng chân)». act-audit card «Làm nhục · vừa» = «THÀNH nàng quỳ phạt: Sức −−, đi lại chậm một tuần · KÈM thiện cảm −−−, nàng oán ngươi ++»; locked «Làm nhục · nặng» = «THÀNH Danh nàng −−».
+
+| scan (dev/test/e2-n1-rival-face.js G0 = Được empty / «không» / «Không được gì thêm» on a flat plaque) | before (d84d1cf7) | after (b15b8e33) |
+|---|---|---|
+| iPad 1180×820 open plaques | 45 | **0** |
+| iPad 1180×820 locked plaques | 103 | **0** |
+| Fold 755×1000 open + locked | (not run before) | **0 + 0** |
+(counts per plaque per tab; RV-E2-19 counted 40 open + 101 locked on its sweep.)
+
+Test changes (dev/test/e2-n1-rival-face.js): NEW **G0** content check (open + locked: Được not empty / not «Không được gì thêm» — F4 only checked the rows exist); P1 regex case-insensitive (kit row reads «Ra một trong»); «nàng ta» = «nàng» in the name match (RV-E2-19 F2 nit); BAD list keeps non-O1 lines first.
+
+### Item 2 (law 2 set split) — KIT dependency, no author code
+Probe = b15b8e33 + merge review/kit-tier-rows-**r5 181b1092** (jdf.js conflict → kit side, adds A.ways; CHANGE union; scratch worktree, not pushed): `ORDER=1 node dev/test/e2-n1-rival-face.js` → **iPad 1180×820: 503 plaques, G0 0, F1–F5 0, O1 0, P1 0, ALL PASS; Fold 755×1000: 437 plaques, all 0, O1 0, P1 0, ALL PASS**, 0 page errors. Without the kit (this branch alone) O1 = 121–143, P1 = 111–133 (report-only). → This branch must land TOGETHER WITH or AFTER kit-tier-rows r5.
+
+### Tests r4 (b15b8e33 build; one browser at a time; 0 page errors in every run)
+- dev/test/e2-n1-rival-face.js: **ALL PASS** iPad 508 plaques / Fold 450 plaques (G0 0, F1–F5 0; O1/P1 report-only as above); with r5 ORDER=1 ALL PASS (above).
+- dev/test/e2-n1-rival.js: **ALL PASS** — 304 flat · 184 real taps · 184 named «<set> · <tier>: <variant>» · 30 faces changed after a tap · NPC grouped 172.
+- dev/test/door-onetap.js: **PASS** — 13 289 doors, 204 408 picks, 16 real taps (P5–P11, P13, P13r …); members 97 / picked 96, never-picked 2 dominated (tk Xin hầu cờ / Xin đánh đàn).
+- dev/test/act-audit.js scenario hh, Fold 755×1000@1 (branch vs LIVE 5b9b9830): branch errs 0, KOPTS reads 1063, blind-before 0; area cards read THÀNH = the target's loss on every flat tier (open + locked); LIVE errs 0, KOPTS reads 949, blind-before 0 (runs differ in life/people, no 1:1 count; the LIVE pop-up still holds tier-card doors).
+- dev/tools/quickcheck.js ×2 (A/B vs LIVE 5b9b9830 inside the script, iPad CPU ×4): **PASS ×2** · **old save (LIVE → new) ok ×2** · render 277/279 · 262/289 ms, tab 567/534 · 591/570, buổi 2538/2483 · 2075/3614, tasks>200 43/53 · 44/45 → no regression.
+- law 4 / 7: no number typed, no % (diff read); odds words from the kit only. Law 9: no UI part (jone.js data + test only).
+- Shots: none kept (shots rule); the plaque rows are checked as rendered DOM text on both devices.
+
+**RV READY review/e2-n1-rival b15b8e33** (lands with/after review/kit-tier-rows-r5).
