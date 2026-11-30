@@ -2748,3 +2748,15 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
 BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
 /* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
 BAL.kitReach={animMs:4000};
+/* E2-HOME-GUEST (owner OD 30/11 ~18:30Z + MAIN 217 ruling (1)–(4)): visitors to HER palace are announced (one card, Nhẹ · Vừa · Nặng), leave after
+   (linger only with a stated reason), and anyone present at a secret act can witness it with odds (jhguest).
+   decl    = thiện cảm lost when she sends word she is ill (Nhẹ), × BAL.net.n.hgDecl by the visitor's nết (a proud one takes it worse)
+   recv    = thiện cảm gained by receiving her over tea (Vừa); tea = Bạc the tea costs
+   feast   = Bạc for the meal (Nặng); feastRel = thiện cảm gained; feastKh = khắc the meal takes; fact = odds the talk over the meal gives a real fact
+   lingerTc / lingerOan = a received guest stays one more khắc on her own reason when her Tâm cơ ≥ lingerTc or her oán toward her ≥ lingerOan
+   wit     = odds a person present sees / hears a secret act: base + tc × (witness Tâm cơ − doer Tâm cơ) + guest (a visitor sitting with her) ;
+             a guest who sees takes ev pieces (evA, capped by the doer's real deeds) and rum gossip (rumA); spyRel = thiện cảm lost when a guest
+             catches her sending a servant to pry (dò la is not a deed: gossip only) */
+BAL.hg={on:1,decl:4,recv:3,tea:2,feast:10,feastRel:6,feastKh:1,fact:65,
+ lingerTc:60,lingerOan:30,wit:{base:50,tc:.4,guest:15},ev:1,rum:1,spyRel:5,names:2};
+BAL.net.n.hgDecl={"Kiêu ngạo":2,"Nóng nảy":1.5,"Khiêm nhường":.5,"Ân cần":.5,"_":1};
