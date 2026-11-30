@@ -603,3 +603,8 @@ Total: 7 new act pictures. Until they land the scan exits 1 on exactly these 7 G
 - **«markTxt per-set band» (TALK-MERGE-2 via MAIN 213, ~04:50Z):** KIT READY (KIT §28.6 marks line; BAL.mark.set.talk). Host (review/talk-merge jtalkset / jone doorFold talk-set face): pass the set's line through `kitMarkSet(line,"talk")` (Tốn stays exact) before it reaches the card; tune the band only in `BAL.mark.set.talk` ({lo, hi, big:{rel}}).
 - Not this unit (iPad grid one row per set, (2) of the 03:17Z order): B-KIT-IPAD-2 (review/kit-ipad-fit-r1).
 - Scan `node dev/test/kit-plaque-face.js <url> [WxH]` (A F1–F4 plaques · B F5 ring acts · C R1–R2 tier ranges · D N8; SCAN_ONLY=1 = table).
+
+## KIT REQUEST — K-HIDEOUT-MISSING (F-ITEM, ITEM-USE (b), 30/11 ~22:55Z; F-RV7 item 3; laws 3 / 9) → Foreman B keeper
+- Host: the «Nghỉ ngơi» ONE door tier popup (jone deckTap → DOOR.card rows → kitOptFinal / kitHideOut). A tier row is a hidden-outcome card (`khideout`): it keeps Tốn (+ its `tonIt` chest pieces, now passed through by jone tierRows), Thành, Bại, Gợi ý — and REMOVES the Kèm row.
+- Need: a SURE note that the act runs without a piece she lacks («kèm: hết trà: chỉ nằm nghỉ, không có chén trà», «kèm: không có băng: trời oi, không giải nhiệt») must stay on the tier row face (law 3: «no item → says what is missing»). Today it is only on a loose card (ONE off) and in the readback line (kitRowsLine keeps «kèm:»), never on screen in the popup.
+- Ask: a kit field (e.g. option `miss:[text]` → a muted Kèm / Ghi chú line kept by kitHideOut, like `tonIt` is for Tốn), or a rule that kitHideOut keeps a «kèm:» piece of a SURE act (no roll). Host side is ready: jrest iuX has the text (M list) to pass as that field.

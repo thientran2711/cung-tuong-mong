@@ -16,11 +16,13 @@
       best line is one step worse too (BAL.stip.down). NPC staff keep BAL.allot.srv.keep pieces (older ones are used up).
    BAL.allot.on = false turns it all off (no new lines, no gates). ============ */
 Object.assign(BAL,{allot:{on:true,
- oil:{tier:[0,0,0,1,1,2,2,2],n:[1,1,1,1,1,1,1,1],uses:6,use:1,every:1/* ITEM-USE (b) (owner OD 30/11 ~21:15Z «dầu hao 1 lần mỗi lần điểm trang»): every made sitting combs with oil; Kiểu cầu kỳ spends `use` more */,npcUse:4/* ITEM-USE (b) law 1: an NPC combs with oil at each of her sittings too (= BAL.ration.npc.use sittings a month × every) */,price:[3,7,12],buyK:.08,shop:[0,1]},
+ oil:{tier:[0,0,0,1,1,2,2,2],n:[1,1,1,1,1,1,1,1],uses:6,use:1,every:1/* ITEM-USE (b) (owner OD 30/11 ~21:15Z «dầu hao 1 lần mỗi lần điểm trang»): every made sitting combs with oil; Kiểu cầu kỳ spends `use` more */,price:[3,7,12],buyK:.08,shop:[0,1]},
  light:{cut:true/* ITEM-CULL (owner OD 30/11 ~01:16Z «những món nào mà không có công dụng gì… bỏ bớt đi», MAIN 210 OK): the candle family is cut — no issue, shop, study bonus; old pieces → bạc once (alNenCull) */,tier:[0,0,1,1,1,2,2,2],n:[3,3,3,3,3,3,3,3],add:1,acts:["arts","book"],price:[2,4,6],buyK:.04,shop:[0,1],coldN:1},
  srv:{goods:[[["vaitho",1],["aldau0",1]],[["vaibong",1],["aldau0",1]],[["vaibong",1],["aldau0",1]],[["vaibong",1],["aldau0",1],["tragoi",1]],
    [["vaibong",1],["aldau1",1],["tragoi",1]],[["luahang",1],["aldau1",1],["trahop",1]]],/* by bậc (SRK.maid: thô sử … nữ quan): seasonal cloth, hair oil, tea from nhất đẳng */
    cloth:[1,4,7,10],coal:1,keep:4,lau:[["vaitho",1]]}}});
+/* ITEM-USE (b) (F-RV7 7, law 4): an NPC combs with oil at each of her sittings too → her month's oil = her sittings a month (BAL.ration.npc.use) × every — derived, never typed */
+Object.defineProperty(BAL.allot.oil,"npcUse",{enumerable:true,configurable:true,get(){return ((BAL.ration&&BAL.ration.npc&&BAL.ration.npc.use)||0)*(BAL.allot.oil.every||0)}});
 const AL_N={dau:["Nước bào hoa","Dầu hoa quế","Dầu hoa lan ngự chế"]};/* ITEM-CULL: the candle kinds (alnen0-2) are cut; their old pieces turn into bạc on load (alNenCull) */
 function alNenOn(){return !(BAL.allot.light&&BAL.allot.light.cut)}
 const AL_OILW="dầu chải tóc";/* the word for the hair-oil family on the mirror */
