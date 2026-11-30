@@ -54,5 +54,11 @@ Old save: a LIVE 98d3566b save (ser()) loads on the branch (deser), maid card sh
 (3) Trả về: «hỏng:» row in her words = BẠI «Nội vụ phủ không duyệt: <tên> ở lại» + Kèm «Bạc và Danh vẫn mất».
 (4) interim door face (until B-KIT-ROWS): «Nâng đỡ»/«Xử trí» line = per tier «nhẹ <row> — tốn <khắc, Bạc…> — mất: <losses>; hỏng thì …» (jsrvroad doorFold wrap).
 Whole group: all 6 rows of both doors on maid + staff checked (probe q10). serv-road.test 42/42.
+## r3 (RV-215 on r1 item 4 + MAIN 211 «don't wait for KIT READY»)
+Door face «Nâng đỡ»/«Xử trí» on the person card (pop-up opt button + door rows): optLine of these two doors = srvFace (kit act-row parts kb/kr/krl/krv/ef):
+TỐN row lists every tier «Nhẹ <việc>: 1 khắc, Bạc 10 · Vừa …: 1 khắc, Bạc 30, Danh 2 · Nặng …» (exact amounts), GHI CHÚ row «Mất (<tier> <việc>): …» per tier
+(the pop-up keeps only Tốn / Ghi chú rows on a door face — a Kèm/Mất row there is dropped); no tier names under ĐƯỢC. Checked Fold + iPad pop-up text, 0 errors.
+Swap to B-KIT-ROWS at KIT READY. «thôi làm cung nữ thân cận» shows only for the CHOSEN thân cận (jtc thcOf); «Cung nữ thân tín» is the personal-maid title
+(kitMaidTitle), not the thân cận — correct as is.
 ## Log
 - 30/11 ~02:50Z table → MAIN 210; OK + (a)–(d) received; code 2e27e95f, a1a10f5b (+ report commit); RV READY sent.

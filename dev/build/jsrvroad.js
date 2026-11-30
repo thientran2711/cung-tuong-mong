@@ -166,5 +166,13 @@ const SRV_ROAD={npc:0};
    «nhẹ Ban thưởng — tốn Bạc 10 — mất …» — built from the members' own faces (srFace), never a hidden cost. */
 (function(){if(typeof doorFold!=="function")return;const f0=doorFold;doorFold=function(p,A){const out=f0.apply(this,arguments);try{const s=srOwn(p);if(!s||!Array.isArray(out))return out;
   const R=srvRoadActs(s);for(const d of out){if(!d||(d.door!=="ndo"&&d.door!=="xtri"))continue;const re=d.door==="ndo"?SR_NDO:SR_XTRI;
-   d.x=R.filter(a=>re.test(a.n)).map(a=>`${a.tier} ${a.n}${a.lock?` (${String(a.t||"").replace(/<[^>]+>/g,"")})`:` — tốn ${talkK(a)} khắc${a.sumT?", "+a.sumT:""}${a.sumL?` — mất: ${a.sumL.replace(/^mất /,"")}`:""}`}`).join(" · ")}}catch(e){console.error("jsrvroad face",e)}return out};window.doorFold=doorFold})();
+   /* MAIN 211 interim face (until B-KIT-ROWS): one kit act row per tier (kb / kr / krl / krv / ef — the act-card row parts j19/j63 draw for every card):
+      «Nhẹ  <việc> · Tốn 1 khắc Bạc 10 · Mất …» — exact amounts paid (as the Tốn row), losses in the kit marks (markTxt), no tier name in Được */
+   const T={"nhẹ":"Nhẹ","vừa":"Vừa","nặng":"Nặng"},M=R.filter(a=>re.test(a.n)),esc=v=>String(v||"").replace(/<[^>]+>/g,""),mk=v=>typeof markTxt==="function"?markTxt(v):v;
+   /* the act card keeps only its own row kinds (Tốn / Được / Mất / Kèm / Ghi chú; any other row folds into «Ghi chú»): ONE Tốn row and ONE Mất row, each listing
+      the tiers in order «Nhẹ <việc> 1 khắc, Bạc 10 · Vừa … · Nặng …» */
+   const ok=M.filter(a=>!a.lock),it=(c,h)=>`<span class="ef ${c}">${h}</span>`,sep=`<span class="ksep">·</span>`;
+   const ton=M.map(a=>it(a.lock?"n":"t",`${T[a.tier]||a.tier} ${esc(a.n)}: ${a.lock?esc(a.t):`${talkK(a)} khắc${a.sumT?", "+esc(a.sumT).replace(/-(\d)/g,"$1"):""}`}`)).join(sep);
+   const mat=ok.filter(a=>a.sumL).map(a=>it("r",`Mất (${(T[a.tier]||a.tier).toLowerCase()} ${esc(a.n)}): ${mk(esc(a.sumL).replace(/^mất /,""))}`)).join(sep);/* the pop-up keeps Tốn and Ghi chú rows on a door face (Kèm / Mất rows are its members' own), so each tier's loss is a «Mất (<tier> <việc>): …» item there */
+   d.srvFace=`<span class="kb"><span class="kr kr-ton"><span class="krl">Tốn</span><span class="krv klist">${ton}</span></span>${mat?`<span class="kr kr-note"><span class="krl">Ghi chú</span><span class="krv klist">${mat}</span></span>`:""}</span>`;d.x=M.map(a=>`${T[a.tier]} ${esc(a.n)}`).join(" · ");delete d.w;d.o=100}}catch(e){console.error("jsrvroad face",e)}return out};window.doorFold=doorFold})();(function(){if(typeof optLine!=="function")return;const o0=optLine;optLine=function(a){return a&&typeof a.srvFace==="string"?a.srvFace:o0.apply(this,arguments)}})();
 Object.assign(window,{SRV_ROAD,srvRoadActs,srWhyTxt,srWhyAdd,srNgoaiSet,srFireMaid,srTcRun,srToPool,srNpcMonth});
