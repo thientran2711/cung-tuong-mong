@@ -18,10 +18,12 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   await p.goto(BASE,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof render==='function'&&typeof qWait==='function');await sleep(2500);
   await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();window.__forceOrigin='thd';SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;quiet=false;Q.length=0;deal();render()});await sleep(3000)};
  const put=(mode,ix)=>p.evaluate(([mode,ix])=>{try{kmReset()}catch(e){}document.querySelectorAll('.kmov').forEach(e=>e.remove());Q.length=0;const M=document.getElementById('modal');M.hidden=true;window.__e68off=1;
-   const v=liveRivals(true).filter(x=>!x.queen)[ix];window.kitFigOf=()=>'http://hang.local/fig-'+v.id+'-'+Date.now()+'.webp';
-   const m={t:'Có người đến',who:pv(v),stage:[v],h:`<p>${v.name} đến thăm.</p>`,opts:[{n:'Nhịn',fx:{duc:2},x:'giữ lễ',go:()=>{}}]};
-   if(mode==='old')Object.assign(m,{__fcW:1,__dfWait:1});
-   Q.unshift(m);window.DQ&&(DQ.user=(DQ.user||0)+1);try{showModal()}finally{window.DQ&&DQ.user--}
+   const VV=liveRivals(true).filter(x=>!x.queen);let v=null,m=null;/* the first visitor whose face preload really starts (a card about a person the queue gates skip, or a face already cached, never waits): that wait is the case's precondition */
+   for(let j=ix;j<VV.length&&!m;j++){v=VV[j];window.kitFigOf=()=>'http://hang.local/fig-'+v.id+'-'+Date.now()+'.webp';
+   const c={t:'Có người đến',who:pv(v),stage:[v],h:`<p>${v.name} đến thăm.</p>`,opts:[{n:'Nhịn',fx:{duc:2},x:'giữ lễ',go:()=>{}}]};
+   if(mode==='old')Object.assign(c,{__fcW:1,__dfWait:1});
+   Q.length=0;M.hidden=true;Q.unshift(c);window.DQ&&(DQ.user=(DQ.user||0)+1);try{showModal()}finally{window.DQ&&DQ.user--}if(M.hidden&&qWait(c,'fc')===1)m=c}
+   if(!m)return{hid0:false,noWait:VV.length};
    const r={hid0:M.hidden,fc:qWait(m,'fc')};
    if(mode==='copy'){const c=Object.assign({},m);Q[0]=c;window.DQ&&(DQ.user=(DQ.user||0)+1);try{showModal()}finally{window.DQ&&DQ.user--}r.copyHid=M.hidden;window.__qwc=c}
    window.__qwm=m;return r},[mode,ix]);
