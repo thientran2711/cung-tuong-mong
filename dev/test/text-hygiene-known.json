@@ -272,16 +272,9 @@
   "leak|jkysd.js|knowledge: đồ quý để lâu khó bán, kho phải trông giữ",
   "leak|jload.js|1. Chạm nút Chia sẻ (ô vuông có mũi tên chỉ lên) trên thanh của Safari.",
   "leak|jload.js|3. Đóng Safari, mở Cung Tường Mộng từ biểu tượng mới trên màn hình chính. Ở đó mới thỉnh tranh vẽ, tiếng nhạc, chỉ một lần.",
-  "leak|jload.js|Chơi offline",
-  "leak|jload.js|Máy đang dùng mạng di động hoặc chế độ tiết kiệm dữ liệu. Nên đợi có Wi-Fi rồi hãy tải.",
-  "leak|jload.js|Nên dùng Wi-Fi: cả bộ tranh vẽ và tiếng nhạc nặng §. Có thể tạm ngưng, đóng máy, tải tiếp lúc khác; phần đã về vẫn giữ.",
   "leak|jload.js|Safari và ứng dụng ở màn hình chính cất tranh riêng: nếu sau này ngươi thêm vào màn hình chính, ứng dụng sẽ thỉnh lại một lần nữa.",
   "leak|jload.js|Sổ đang cất trong Safari không tự sang ứng dụng. Muốn mang theo, chọn “Mở sổ mây trước” bên dưới.",
   "leak|jload.js|Sổ đang cất trong Safari không tự sang ứng dụng. Trước khi chuyển, vào Chọn sổ › Một mình › Sổ mây › Giữ sổ trên mây; ở ứng dụng chọn Nối sổ.",
-  "leak|jload.js|Trên iPad, iPhone: Safari và ứng dụng ở màn hình chính cất tranh riêng. Nên mở từ màn hình chính rồi hãy tải; Safari có thể tự dọn tranh nếu lâu ngày không mở.",
-  "leak|jload.js|Tải hết để chơi offline",
-  "leak|jload.js|Đã tải đủ, chơi offline được",
-  "leak|jload.js|Đã tải đủ, chơi offline được.",
   "leak|jpm.js|Phượng Lệnh art repo thientran2711/phuong-lenh-art commit a9becbe, places/palace/nhat/x/L2/ / .webp (resized 1792 px, webp q80)",
   "leak|jpm.js|RANKS index of the palace's current chủ vị (3 Tần, 4 Phi, 5 Quý phi, 6 Hoàng quý phi, 7 Hoàng hậu) → PL L2 form; empty = no chủ vị (PHUONG_LENH_ART_REUSE.md §9)",
   "leak|jrdcsd.js|documented: gate tokens (lệnh bài) controlled who could enter and leave the palace, and forged copies were a recorded offence",
@@ -289,7 +282,8 @@
   "leak|jselxd.js|H/stances: «bênh» here = shield (G/L fixed above: it is not cost-free; the royals may later learn she shielded).",
   "leak|jselxd.js|V có chị ruột đang là phi tần trong cung; là người thật trong roster, law 6b",
   "leak|jselxd.js|tin đồn; không có bằng chứng — law 6a: nàng bị vu được, biện minh có thể hỏng",
-  "leak|jselxsc.js|full figures: Giáo tập ma ma, Tổng quản thái giám (today: the maid / eunuch figure sets)"
+  "leak|jselxsc.js|full figures: Giáo tập ma ma, Tổng quản thái giám (today: the maid / eunuch figure sets)",
+  "leak|jload.js|Trên iPad, iPhone: Safari và ứng dụng ở màn hình chính cất tranh riêng. Nên mở từ màn hình chính rồi hãy thỉnh; Safari có thể tự dọn tranh nếu lâu ngày không mở"
  ],
  "runtime": [
   {
