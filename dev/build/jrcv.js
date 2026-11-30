@@ -244,7 +244,7 @@ RCVJ.trinhhh={t:"Trình chứng cứ",say:(a,t)=>`${NMc(a)} trình chứng cứ 
   {id:"yes",n:"Xét tội theo chứng cứ",fx:{danh:P.danh},x:`được: tiếng công minh, Danh ${balSg(P.danh)} · mất: ${t.name} oán ${me?"ngươi":"Hoàng hậu"} ${balSg(J.oan)}`,
    go:()=>{if(!me)ap(q,{danh:P.danh});oanAdd(t,q,J.oan);punish(t,"bị Hoàng hậu xét tội theo chứng cứ",1);affAdd(t,a,BAL.eff.jaudit.f_2);return `${j78Who(a)} trình chứng cứ lên ${me?"ngươi":"Hoàng hậu"}: ${j78who(t)} bị xét tội. `}},
   {id:"no",n:"Bác chứng cứ",fx:{},x:`được: ${t.name} quý ${me?"ngươi":"Hoàng hậu"} ${balSg(af)} · mất: ${me?"ngươi":"Hoàng hậu"} quý ${a.name} ${balSg(BAL.eff.jaudit.f_3)}`,
-   go:()=>{affAdd(t,q,af);affAdd(q,a,BAL.eff.jaudit.f_3);return `${qn} bác chứng cứ ${j78who(a)} trình về ${j78who(t)}. `}}]}};
+   go:()=>{affAdd(t,q,af);affAdd(q,a,BAL.eff.jaudit.f_3);if(typeof chFailAp==="function")chFailAp(a)/* the accuser's failed accusation (OD 29/11 ~20:31Z) */;return `${qn} bác chứng cứ ${j78who(a)} trình về ${j78who(t)}. `}}]}};
 /* ---- Mời đến cung ta (j21 her invite, AG cx3:invite2 the NPC host; landing p3InvLand / the parallel-time runner): the guest answers with the 4 answers.
    x = nothing; yes / qua loa = the guest is at the host's palace this buổi (rcvInvAt). rcvInviteGo(h,g) = an NPC guest's answer → true if she comes ---- */
 function rcvInvAt(h,g){try{const k=h===S?"home":palaceOf(h);if(g!==S){S.where[g.id]=k;if(h===S)seeLoc(g,k)}if(h!==S){S.where[h.id]=palaceOf(h);if(g===S)seeLoc(h,palaceOf(h))}}catch(e){}}

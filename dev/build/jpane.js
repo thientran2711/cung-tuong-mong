@@ -21,7 +21,7 @@ function kitPane(){try{const P=$("panel");if(!P)return;let bar=P.querySelector("
  if(!bar){bar=document.createElement("div");bar.className="kpbar";}
  if(P.firstElementChild!==bar)P.prepend(bar);
  const want=[sub,pg,cat].filter(Boolean);
- want.forEach((r,i)=>{const w=r.parentElement;if(bar.children[i]!==r)bar.insertBefore(r,bar.children[i]||null);
+ want.forEach((r,i)=>{const w=r.parentElement;if(bar.children[i]!==r){const sl=r.scrollLeft;bar.insertBefore(r,bar.children[i]||null);/* review/scroll-keep2: a moved row keeps its sideways scroll (a DOM move resets it to 0) */if(sl&&typeof SKL!=="undefined")SKL.set.call(r,sl)}
   if(w&&w!==bar&&w!==P&&!w.children.length&&!w.textContent.trim())w.remove()});
  [...bar.children].forEach(c=>{if(!want.includes(c))c.remove()});
  P.classList.add("kpane");

@@ -87,7 +87,7 @@ function rk(p){try{return p===S?S.rank:rkOf(p)}catch(e){return p&&p.rank||0}}
 function cycleOf(p){try{if(typeof cyTray==="function")return !!cyTray(p);if(typeof inCycle==="function")return !!inCycle(p);if(typeof cycleDaysOf==="function"){const d=cycleDaysOf(p,S.month);return Array.isArray(d)&&d.includes(S.tuan)}}catch(e){}return false}
 function known(p){try{return typeof kitKnownName==="function"?kitKnownName(p):true}catch(e){return true}}
 function rankName(p){const r=rk(p);return r>=7?"Hoàng hậu":(RANKS[Math.max(0,r)]||{}).n||""}
-function nameOf(p){return p===S?S.name:known(p)?p.name||"":"???"}
+function nameOf(p){return p===S?S.name:known(p)?p.name||"":(typeof k61MaskT==="function"&&typeof k61Cap==="function"?k61Cap(k61MaskT(p)):"Người lạ")/* act-card3: role word, never «???» */}
 function tagOf(p,w){try{const r=rk(p),col=typeof kitRankCol==='function'?kitRankCol(r):'#7a5530',rn=rankName(p),nm=nameOf(p),me=p===S;
   return `<div class="kcf-tag">${kitNameRank(esc(rn),esc(nm),col,me,w<112)}</div><div class="kcf-tag kcf-tag-l">${kitNameRank(esc(rn),esc(nm),col,me,false)}</div>`}catch(e){return""}}
 function face(p){try{return mdH(p===S?pMe():pv(p),"big")}catch(e){return""}}

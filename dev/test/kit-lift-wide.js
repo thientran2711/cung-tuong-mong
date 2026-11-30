@@ -1,0 +1,18 @@
+/* KIT §98 LIFT NEVER COVERS — forced WIDE case (B-RV-4 30/11, law 11): usage: node dev/test/kit-lift-wide.js <dev/index.html>  (no shots). The 6e91168c bug: a widened lifted plaque, scaled about its centre, reached over its own-row neighbour; makeWay's last resort then read that neighbour as «below» and crushed the plaque to 24 px (name hidden). Forced case: every plaque that has a same-row neighbour on its LEFT and free space on its right gets a long nowrap chip → widen() widens it right; lift it: name visible, covers nothing */
+const {chromium}=require('playwright');const boot=require('./kit-ring-boot.js');const path=require('path');const FILE=path.resolve(process.argv[2]);
+const ix=(a,b)=>Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t));
+(async()=>{const b=await chromium.launch();let fail=0,n0=0;
+for(const wh of ["1180x820","755x1000"]){const [W,H]=wh.split("x").map(Number);const ctx=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:W<1100,serviceWorkers:'block',reducedMotion:'reduce'});const p=await ctx.newPage();
+await boot(p,{url:'file://'+FILE});const N=await p.evaluate(()=>kitRing.cur?kitRing.cur.slots.length:0);
+for(let si=0;si<N;si++){await p.evaluate(()=>{try{kitPick.destroy()}catch(e){}try{kitRing.back()}catch(e){}});await p.waitForTimeout(400);await p.evaluate(si=>kitRing.turnTo(si),si);await p.waitForTimeout(600);
+ const fr=await p.evaluate(()=>{const R=kitRing.cur;if(!R)return null;const s=R.slots[kitRing.front()];const e=s.__g.members[0].el.getBoundingClientRect();return {x:e.left+e.width/2,y:e.top+e.height*.45,g:s.__g.members.length}});if(!fr||fr.g>1)continue;
+ await p.mouse.click(fr.x,fr.y);await p.waitForTimeout(2000);
+ const ids=await p.evaluate(()=>{const L=[...document.querySelectorAll('.kpk .kpk-n')];return L.filter(n=>L.some(o=>o!==n&&Math.abs(o.__y-n.__y)<10&&o.__x<n.__x)).map(n=>n.dataset.id)});
+ for(const id of ids){await p.evaluate(()=>{try{kitPick.drop()}catch(e){}});await p.waitForTimeout(150);
+  const c=await p.evaluate(id=>{const n=document.querySelector(`.kpk .kpk-n[data-id="${CSS.escape(id)}"]`);const sm=n.querySelector('.kfoc-t small');if(!sm)return null;if(!sm.querySelector('.rv4x'))sm.insertAdjacentHTML('afterbegin','<span class="ef t rv4x" style="white-space:nowrap">'+'Tốn dài dài dài dài dài dài dài dài dài dài dài dài dài dài dài dài dài dài'+'</span>');const r=n.querySelector('.kpk-b').getBoundingClientRect();return {x:r.left+r.width*.3,y:r.top+r.height*.3}},id);if(!c)continue;
+  await p.mouse.click(c.x,c.y);await p.waitForTimeout(500);
+  const m=await p.evaluate(()=>{const R=e=>{const b=e.getBoundingClientRect();return {l:b.left,t:b.top,r:b.right,b:b.bottom}};const u=document.querySelector('.kpk .kpk-n.kpk-up');if(!u)return null;const nm=u.querySelector('.kfoc-t b').getBoundingClientRect();const e=document.elementFromPoint(nm.left+4,nm.top+nm.height/2);
+   return {name:u.querySelector('.kfoc-t b').textContent,vis:!!e&&u.contains(e),h:Math.round(u.querySelector('.kpk-b').getBoundingClientRect().height),box:R(u.querySelector('.kpk-b')),others:[...document.querySelectorAll('.kpk .kpk-n')].filter(o=>o!==u).map(o=>({n:o.querySelector('.kfoc-t b').textContent,box:R(o.querySelector('.kpk-b'))}))}});
+  if(!m)continue;n0++;const lap=m.others.filter(o=>ix(o.box,m.box)>1).map(o=>o.n);
+  if(!m.vis||lap.length){fail++;console.log(`${wh} FAIL s${si} «${m.name}» name visible ${m.vis} h ${m.h} covers ${lap.join(',')||'-'}`)}else if(process.env.V)console.log(`${wh} ok s${si} «${m.name}» h ${m.h}`)}}
+await ctx.close()}await b.close();console.log(fail?`FAIL ${fail} / ${n0}`:`PASS ${n0}`);process.exit(fail?1:0)})();
