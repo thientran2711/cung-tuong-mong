@@ -42,3 +42,22 @@ PRIORITY #1 CHECK ('empSched|e-n17'): OD 0 | ledger 0 | claims 6 | main 0 | revi
   - kit-std-scan: 16 findings, identical on the LIVE baseline build (court-tab odds words on the «Tìm gặp» kppb and a kone-t ellipsis). They were already there; nothing new.
   - act-audit / path.js not run: no door or path changed.
 - N2 reply (05:40Z): daytime Chặn ngự giá is on HOLD (OD L1479 vs L2733). N2 will wire empMovesAt later if ruling (A) lands. It asks to be told if anyone touches jgift.js:178-185.
+- (30/11 ~07:10Z) DONE on review/e-n17-empday **da412ba9** (from LIVE 93b74df9). Table rows 1–10 built as tabled, with these notes:
+  KIT CHECK: reuses pcard groups (kit group tab) + kr3note lines (the same parts the card already uses); no new chip/row/frame/button.
+
+  | # | done | where |
+  |---|---|---|
+  | 1 | BAL.empSched.w/.trait/.mood/.busy/.lean/.fav (old numbers as they were); j95empW reads BAL only | jbal2.js (after BAL.led), j95.js j95empW |
+  | 2 | Đức Thọ cung «thỉnh an Thái hậu»: w.tn = [18,0,6,0] (sáng, a little chiều), 0 while Thái hậu is dead; Thái hậu skips her garden walk the buổi he calls on her (law 6b); act label ACT95.thinhth | jbal2, j95 j95planEmp / j95planTH / ACT95 |
+  | 3 | surprise = BAL.empSched.sur (22); J95.SUR stays only as agBase's off-switch; never a sudden thỉnh an | j95 j95planEmp |
+  | 4 | court khắc = BAL.led.court, unchanged; **group fix found**: the agent day took his buổi row 0 = the court row → his WHOLE morning was always Cần Chính điện «thượng triều» (tn/dtd/vuon never by morning). Now his slot = the buổi's main place and the court khắc are laid back on the outer plan; the rest of his Cần Chính time reads «phê tấu chương» | jagday.js:91, jempday.js (1), j95 j95empAct |
+  | 5 | «Lịch ngài hôm nay» kit group tab on BOTH Emperor cards (Chí tôn tab empCard + modal empCardHTML, law 11), one kr3note line per buổi: lệ triều (sáng) · lệ hằng đêm (tối «chờ lật thẻ ở Kính sự phòng») · bây giờ · tai mắt báo (oSee(S) × BAL.empSched.eye .6, hashed per buổi, kept once heard) · đã qua · chưa rõ. LIVE agent day draws only the buổi now (perf), so a later buổi her eyes hear of is drawn then and KEPT («told»: the per-buổi re-pick skips it) → the report is always true | jempday.js, jhc.js:194, j15.js:115, **jamove.js:131** (card filter keeps the group; told to E2-N2-NIGHT-2 before) |
+  | 6 | one list BAL.empSched.pub (thu, dtd, vuon, tn) via empPub(k) in countAt / k61SexAt / coop stage / seenAt; seenAt shows his face wherever he is now (dtd: old trưa/tối rule or Sủng ≥ BAL.m95.dtdSung). Left as is: jky.js de_but event places (one event's own list) | j9, j61, jcoopworld, j21 |
+  | 7 | NPC seek: j95seekW(v,c) = his likeliest public place she may enter (vuon / tn) by the same weights, ≥ BAL.empSched.seekMin (15) — in j95intent and j95itPlace | j95 |
+  | 8 | BAL.empSched.at {tn:{pho:«trước mặt Thái hậu không tiện phô tài»}} + empMovesAt(k) — data only, NOT wired (N2's HT pop-up path; told) | jbal2, jempday |
+  | 9 | old saves: only lazy S.empKn {d, m}; missing/stale → rebuilt; co-op guest (no agent day) → «chưa rõ» for later buổi | jempday |
+  | 10 | dev/test/emp-day.js **31/31** | test |
+
+  TESTS (branch vs LIVE 93b74df9 built side by side): emp-day.js 31/31 (shares per buổi within .04 of BAL weights over 3000 plans; BAL edits move results; court khắc 0 misses; both cards 4 lines; «chưa rõ» names no place; no flicker; tai mắt lines true + kept; NPC seek; Dư đồ counts him at tn; 16 buổi played, 0 page errors; Fold 755x1000 + iPad 1180x820 tab shown, 4 lines visible, no overflow) · ledger.js ALL PASS both · agemp_check.js 16 ok / 4 FAIL on BOTH (pre-existing: off-switch + nightWhy rows) · kit-std-scan REPORT_ONLY: FAIL 16 (2 rules: X06 odds word on HT buttons kbtn.kppb, X08 «Dạo này» truncation) on BOTH — pre-existing, not in this change. act-audit / find-ability: no button added or changed (0 doors touched) → not re-run.
+  Shots (scratch, not in git): Fold + iPad of the Emperor card, «Lịch ngài hôm nay» tab open — 2 columns of buổi lines, readable, kit tab look, no overflow.
+  Root index.html / sw.js NOT rebuilt (sources + test only; the lander rebuilds).
