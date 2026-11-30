@@ -29,7 +29,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(n,c,x)=>{if(!
     const G1=goods(1);o.issueSeason=G1.some(g=>fam(g.k)==="vai"&&g.E.length===1);const G2=goods(2);o.noIssueMid=!G2.some(g=>fam(g.k)==="vai");
     /* 2. the ceiling: stock at keep → no new piece, silver instead */
     const st=f=>S.inv.filter(e=>fam(e.k)===f&&!e.h&&!e.w&&(e.u==null||e.u>0)).length;
-    for(let m=3;m<=12;m++)goods(m);o.teaCap=st("tra")<=B.keep.tra;o.vaiCap=st("vai")<=B.keep.vai;o.nenCap=st("nen")<=B.keep.nen;o.dauCap=st("dau")<=B.keep.dau;
+    for(let m=3;m<=12;m++)goods(m);o.teaCap=st("tra")<=B.keep.tra;o.vaiCap=st("vai")<=B.keep.vai;o.nenCap=st("nen")===0;/* ITEM-CULL: no candles issued */o.dauCap=st("dau")<=B.keep.dau;
     o.lxCap=["may","son","ma","mat"].every(x=>st("lx:"+x)<=B.keep.lx);
     const b0=S.bac,q0=S.stip.qb||0;const G=goods(1);o.qb=G.qb>0&&S.bac-b0===G.qb&&S.stip.qb-q0===G.qb;o.qbTxt=stipGoodsTxt(G);o.qbTxtOk=/quy ra \d+ lượng bạc/.test(o.qbTxt)&&!/%/.test(o.qbTxt)&&!/(^|· )0 /.test(o.qbTxt);
     o.noVanish=G.every(g=>g.lost||g.E.every(e=>S.inv.includes(e)));
@@ -38,12 +38,12 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(n,c,x)=>{if(!
     /* NPC: the same ceiling, no silent trim */
     const v=consorts().find(x=>x!==S&&x.alive!==false&&!x.out&&!x.queen);v.rank=3;v.sung=80;v.inv=(v.inv||[]).filter(e=>!fam(e.k));v.stip={};
     for(let m=1;m<=12;m++){S.month=m;S.turn++;v.stip.tip=S.turn;stipGoods(v,null)}
-    const sv=f=>v.inv.filter(e=>fam(e.k)===f&&!e.h&&!e.w&&(e.u==null||e.u>0)).length;o.npcCap=sv("tra")<=B.keep.tra&&sv("vai")<=B.keep.vai&&sv("nen")<=B.keep.nen;o.npcQb=(v.stip.qb||0)>0;
+    const sv=f=>v.inv.filter(e=>fam(e.k)===f&&!e.h&&!e.w&&(e.u==null||e.u>0)).length;o.npcCap=sv("tra")<=B.keep.tra&&sv("vai")<=B.keep.vai&&sv("nen")===0;o.npcQb=(v.stip.qb||0)>0;
     const gift={k:"huongtram",from:"noivu",d:S.turn};v.inv.push(gift);stipGoods(v,null);o.npcNoTrim=v.inv.includes(gift);
     /* RV-187 (law 6c): an NPC candle the issue takes out of the Nội vụ phủ COUNTED stock (jstip ilStockTake) and the ceiling refuses goes back to that stock */
-    {const I=ilS();I.stock=I.stock||{};const ck=(stipList(rkOf(v),false,false,false,false).find(([k])=>alOf(k)&&alOf(k).kind==="nen")||[])[0];/* the candle grade her rank is issued */
-     I.stock[ck]=(I.stock[ck]||0)+6;v.inv=v.inv.filter(e=>fam(e.k)!=="nen");for(let i=0;i<B.keep.nen;i++)v.inv.push({k:ck,from:"noivu",d:S.turn});
-     const st0=v.staff;v.staff=[];/* her servants' surplus also returns to the stock: kept out so the count is the ceiling's alone */const s0=I.stock[ck];S.month=5;S.turn++;v.stip.tip=S.turn;const Gk=stipGoods(v,null);v.staff=st0;const gl=Gk.find(g=>fam(g.k)==="nen"&&g.qbN>0);o.npcStockBackS={s0,s1:I.stock[ck]||0,qbN:gl&&gl.qbN};
+    {const I=ilS();I.stock=I.stock||{};const ck=(stipList(rkOf(v),false,false,false,false).find(([k])=>alOf(k)&&alOf(k).kind==="dau")||[])[0];/* ITEM-CULL: candles cut → the hair-oil grade her rank is issued (same ceiling rule) */
+     I.stock[ck]=(I.stock[ck]||0)+6;v.inv=v.inv.filter(e=>fam(e.k)!=="dau");for(let i=0;i<B.keep.dau;i++)v.inv.push({k:ck,from:"noivu",d:S.turn,u:BAL.allot.oil.uses});
+     const st0=v.staff;v.staff=[];/* her servants' surplus also returns to the stock: kept out so the count is the ceiling's alone */const s0=I.stock[ck];S.month=5;S.turn++;v.stip.tip=S.turn;const Gk=stipGoods(v,null);v.staff=st0;const gl=Gk.find(g=>fam(g.k)==="dau"&&g.qbN>0);o.npcStockBackS={s0,s1:I.stock[ck]||0,qbN:gl&&gl.qbN};
      o.npcStockBack=!!ck&&!!gl&&(I.stock[ck]||0)===s0}
     /* 3. stale tea */
     const tea={k:"trahop",from:"noivu",d:S.turn-B.teaAge};S.inv=S.inv.filter(e=>fam(e.k)!=="tra");S.inv.push(tea);const Gt=goods(5);o.stale=tea.k==="tramoc"&&Gt.stale===1&&/trà để lâu đã mốc/.test(stipGoodsTxt(Gt));

@@ -44,3 +44,18 @@ Live dump of `IT` after boot (431 kinds, 26 groups) + every field that gives a u
 
 ## Tests planned
 Fold 755x1000 + iPad 1180x820: a low piece lost / sold → no frame, a Sổ ghi line; a valuable / bond / stolen piece → frame as today; old save with candles → bạc once, no candle left anywhere; family scan: no road / shop / allotment / text names a cut kind (grep + live IT scan).
+
+## MAIN 210 ruling (30/11 ~01:30Z): OK both — (a) CULL the 3 Nến kinds incl. the hidden study bonus; (b) BAL.il.backMin = 20, bond + on-purpose always framed, ilconf unchanged.
+
+## CODE (WIP commit on review/item-cull, worker rolled at START+25 % ctx — HANDOVER below)
+- jallot.js: `BAL.allot.light.cut:true` + `alNenOn()`: no candle IT kind / shop (SHOP_ALL) / stip unit / priceTier / stip.down / monthly line (alLines, cold palace too) / study bonus (alCandle → [], alLight → 0, alLightNote → "" so the j2 study cards lose the candle note; jagacts NPC study the same). AL_N.nen names removed. `alNenCull()` on normAll (every load): every candle in any chest (S, rivals, their staff), the jil box, a lost case (closed, how "doibac"), the counted stock → its alPrice bạc to its holder, ilLog «đổi ra bạc»; her one Sổ ghi line «Nội vụ phủ thu N cây nến trong rương ngươi về kho đèn của cung, trả Bạc +X.» (story candles = palace lighting fixtures, kept). Idempotent.
+- j42.js: errand text «Lĩnh than, vải vóc…» (no nến).
+- jil.js: `ilBond(e)` / `ilWorth(e)` (BAL.il.backMin 20 in jbal2): ransom visit «Đồ cũ trở về» (her seat + co-op ilAsk) only for worth pieces.
+- jlost.js: `loLoud(c)` / `loPush(c,m,logged)`: «Đồ thất lạc» / «Tìm thấy đồ thất lạc» / found-at / returned frames only when worth, cause riv or a named taker; else one Sổ ghi line (case stays in Tư trang › Việc). Theft accusations (j92 wdframe), seals (jdh2), co-op NPC thief, fire (jtsb) unchanged (on purpose / event).
+- Story mentions of «nến» (j68sd/jdlgsd lines, jnrask_m «Dò hộp nến» road, jtds «Nến sáp ong» charity craft name) = palace lighting / craft product, NOT the cut chest item — kept; reviewer to confirm.
+
+## TESTS
+- NEW `node dev/test/item-cull.js index.html <out>` PASS Fold 755x1000 + iPad 1180x820 (cut: no IT / shop / month line / note; migration: chest + NPC + box + lost case → exact bạc, twice = once; ransom low/high/bond = no/yes/yes; lost found low-srv = no frame + piece back, low-riv / high-srv = frame).
+- `dev/test/allot-season.js` (candle assertions updated to the cut): all PASS except `npcStockBack` (I switched its RV-187 example from candles to hair oil; oil issue path differs — fix the example or pick another stock good).
+- `dev/test/monthly-allotment.js` (candle assertions updated): FAIL `cold` (expects a cold-palace candle line → should now expect none) and `rankTxt` (expects «nến» in the rank text → expect none). Slow (~10 min).
+## HANDOVER (successor): fix those 3 test assertions to the cut rule, re-run item-cull.js + both allot tests + lost-items.js + item-ledger.js (url = http server of the worktree; a background `python3 -m http.server` was refused by the auto-mode classifier here — use the tests' own serve() / file path), kit-std-scan REPORT_ONLY vs base, then RV READY line in MAIN_STATUS → RV-210.
