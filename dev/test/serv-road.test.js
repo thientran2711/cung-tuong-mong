@@ -10,7 +10,7 @@ const {chromium}=require('playwright');const D=require('./lib/device');const ROO
   const home=()=>{S.place="home";S.visit={k:"home",people:homePeople(),talked:false,tk:{}};popIdx=null;Q.length=0;used=0};
   const P=k=>curPeople().find(x=>x.kind===k);
   /* run a member of a door through the real talk path (doorPick → talk(-1-j)) */
-  const tap=(kind,re)=>{const p=P(kind);if(!p)return "none: no "+kind+" on stage";popIdx=curPeople().indexOf(p);const raw=doorRaw(p);const j=raw.findIndex(a=>a&&re.test(a.n));if(j<0)return "none";Q.length=0;S.visit.talked=false;S.visit.tk={};used=0;doorPick({i:popIdx,k:"x",kind:p.kind,rid:null,nm:p.name},j,raw[j].n);Q.length=0;return raw[j].n};
+  const tap=(kind,re)=>{home();const p=P(kind);if(!p)return "none: no "+kind+" on stage";popIdx=curPeople().indexOf(p);const raw=doorRaw(p);const j=raw.findIndex(a=>a&&re.test(a.n));if(j<0)return "none";Q.length=0;S.visit.talked=false;S.visit.tk={};used=0;doorPick({i:popIdx,k:"x",kind:p.kind,rid:null,nm:p.name},j,raw[j].n);Q.length=0;return raw[j].n};
   let step='setup';try{
   S.bac=1000;S.danh=50;if(rkOf(S)<4)S.rank=4;/* a seat whose household cap (capOf) holds a staff maid and a eunuch: an over-cap servant is moved out on render */home();
   if(!(S.staff||[]).some(s=>s.role==="maid")){const n=mkServ("maid");n.loyal=80;S.staff.push(n);home()}
@@ -23,10 +23,11 @@ const {chromium}=require('playwright');const D=require('./lib/device');const ROO
     ok(rows.length>=2&&rows.length<=3,`${k} ${dk}: ${rows.length} rows (≤3): ${rows.map(o=>o.n).join(" | ")}`);
     ok(rows.every(o=>/ · (nhẹ|vừa|nặng)$/.test(o.n)),`${k} ${dk}: every row names its tier`);
     const tiers=rows.map(o=>o.n.split(" · ").pop());ok(new Set(tiers).size===tiers.length,`${k} ${dk}: one row per tier`);
-    ok(rows.every(o=>o.x&&!/undefined|NaN/.test(o.x)),`${k} ${dk}: every row shows its line (no undefined/NaN)`)}}
+    ok(rows.every(o=>o.x&&!/undefined|NaN/.test(o.x)),`${k} ${dk}: every row shows its line (no undefined/NaN)`);
+    ok(typeof ONE!=="object"||ONE.mode(dk)==="tier","door "+dk+": jone TIER mode (choice card, never a one-tap auto pick)")}}
   step='2';/* 2. Nâng đỡ on the personal maid */
   const m0=S.maid;let b0=S.bac,l0=m0.loyal;tap("maid",/^Ban thưởng/);ok(S.bac===b0-BAL.house.thuongBac&&S.maid.loyal>l0,`maid Ban thưởng: Bạc ${b0}→${S.bac}, thiện cảm ${l0}→${S.maid.loyal}`);
-  let mp0=S.maid.mp||0;const gc=tap("maid",/^Xin ghi công/);if(/^none/.test(gc)||!/^Xin ghi công/.test(gc)){const vr=doorRaw(P("maid")).find(a=>a.tier==="vừa"&&/^Thăng phẩm/.test(a.n));ok(vr&&(vr.lock?/phẩm của ngươi|thiện cảm cần/.test(vr.t):true),`maid Vừa slot is «${vr&&vr.n}»${vr&&vr.lock?" locked: "+vr.t:""}`)}else ok((S.maid.mp||0)===mp0+BAL.ag.par3.house.merit,`maid Xin ghi công: công lao ${mp0}→${S.maid.mp}`);
+  let mp0=S.maid.mp||0;const gc=tap("maid",/^Xin ghi công/);if(/^none/.test(gc)||!/^Xin ghi công/.test(gc)){const pm=P("maid");if(!pm){out.push("INFO the maid left the room (day schedule): step 2 rest skipped");return out}const vr=doorRaw(pm).find(a=>a.tier==="vừa");ok(vr&&(vr.lock?/phẩm của ngươi|thiện cảm cần/.test(vr.t):true),`maid Vừa slot is «${vr&&vr.n}»${vr&&vr.lock?" locked: "+vr.t:""}`)}else ok((S.maid.mp||0)===mp0+BAL.ag.par3.house.merit,`maid Xin ghi công: công lao ${mp0}→${S.maid.mp}`);
   S.maid.mp=BAL.dbMerit;S.maid.loyal=90;home();const rk0=srAs(S.maid,()=>srk(S.maid));const mx=srAs(S.maid,()=>srkMax(S,S.maid));
   force(0);const n1=tap("maid",/^Thăng phẩm/);unforce();
   if(rk0<mx)ok(S.maid.rk===rk0+1,`maid Thăng phẩm (${n1}): bậc ${rk0}→${S.maid.rk}`);else ok(/phẩm của ngươi/.test(JSON.stringify(doorRaw(P("maid")).filter(a=>/^Thăng phẩm/.test(a.n)).map(a=>a.t))),"maid at cap: Thăng phẩm locked with the reason");

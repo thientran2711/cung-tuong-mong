@@ -64,45 +64,48 @@ function srTcOdds(){const room=roomFor("consort");return typeof amOn==="function
 function srvRoadActs(s){const A=[],H=BAL.house,B=srB();if(!s||!srOn())return A;const isM=srIsM(s);if(!isM&&!(S.staff||[]).includes(s))return A;
  const nm=s.name,he=srHe(s),c=s.cause,fault=c&&c.fault,merit=c&&!c.fault,mk=(t,n,o)=>Object.assign({tier:t,srv:1,dom:"Sai bảo"},o,{n});
  /* NÂNG ĐỠ · Nhẹ */
- if(fault)A.push(mk("nhẹ",`Tha lỗi cho ${nm}`,{door:0,o:100,c:{},x:`thiện cảm ${balSg(BAL.eff.j24.loyalJudgeServ_5)}`,risk:`kẻ hầu khác thiện cảm -${balAb(BAL.eff.j24.loyalJudgeServ_6)}`,run:()=>{judgeServ(s,"tha")}}));
- else A.push(mk("nhẹ",`Ban thưởng ${nm}`,Object.assign({o:100,c:{bac:-H.thuongBac},x:merit?`thưởng vì ${c.txt}: thiện cảm ${balSg(BAL.eff.j24.loyalJudgeServ_7)}, kẻ hầu khác thiện cảm ${balSg(BAL.eff.j24.loyalJudgeServ_8)}`:`thiện cảm ${balSg(BAL.eff.j24.loyalJudgeServ_9)} (không có công, ít hơn thưởng có cớ)`},S.bac<H.thuongBac?{lock:true,t:`thiếu bạc (cần ${H.thuongBac})`}:{},{run:()=>{if(S.bac<H.thuongBac)return;judgeServ(s,"thuong")}})));
+ if(fault)A.push(mk("nhẹ",`Tha lỗi cho ${he}`,{door:0,o:100,c:{},x:`thiện cảm ${balSg(BAL.eff.j24.loyalJudgeServ_5)}`,risk:`kẻ hầu khác thiện cảm -${balAb(BAL.eff.j24.loyalJudgeServ_6)}`,run:()=>{judgeServ(s,"tha")}}));
+ else A.push(mk("nhẹ","Ban thưởng",Object.assign({o:100,c:{bac:-H.thuongBac},x:merit?`thưởng vì ${c.txt}: thiện cảm ${balSg(BAL.eff.j24.loyalJudgeServ_7)}, kẻ hầu khác thiện cảm ${balSg(BAL.eff.j24.loyalJudgeServ_8)}`:`thiện cảm ${balSg(BAL.eff.j24.loyalJudgeServ_9)} (không có công, ít hơn thưởng có cớ)`},S.bac<H.thuongBac?{lock:true,t:`thiếu bạc (cần ${H.thuongBac})`}:{},{run:()=>{if(S.bac<H.thuongBac)return;judgeServ(s,"thuong")}})));
  /* NÂNG ĐỠ · Vừa */
  srAs(s,()=>{const r=srk(s),mx=srkMax(S,s),nx=SRK[s.role][r+1];
-  if(!nx||r>=mx){A.push(mk("vừa",`Thăng phẩm cho ${nm}`,{o:100,lock:true,t:`phẩm của ngươi chỉ cho kẻ hầu đến ${SRK[s.role][mx]}`,x:"lên bậc kế"}));return}
+  if(!nx||r>=mx){A.push(mk("vừa","Thăng phẩm",{o:100,lock:true,t:`phẩm của ngươi chỉ cho kẻ hầu đến ${SRK[s.role][mx]}`,x:"lên bậc kế"}));return}
   const N=dbNeed(S,s),lo=N[1],mp=N[2];
-  if(!mp.ok){const left=BAL.dbMerit-(s.mp||0);A.push(mk("vừa",`Xin ghi công cho ${nm}`,Object.assign({o:100,c:{bac:-H.upBac,danh:-H.upDanh},x:`${nm} công lao +${BAL.ag.par3.house.merit} (còn thiếu ${left} mới đủ thăng lên ${nx})`},S.bac<H.upBac?{lock:true,t:`cần ${H.upBac} bạc`}:{},{run:()=>{if(S.bac<H.upBac)return;if(isM){apply({bac:-H.upBac,danh:-H.upDanh});servMerit(s,BAL.ag.par3.house.merit);log(`Xin Nội vụ phủ ghi công cho ${nm}: công lao +${BAL.ag.par3.house.merit} (nay ${s.mp}/${BAL.dbMerit}). Bạc -${H.upBac}, Danh -${H.upDanh}.`)}else{recommend(s.sid);log(`Ghi công cho ${nm}: công lao nay ${s.mp}/${BAL.dbMerit}.`)}}})));return}
-  if(!lo.ok){A.push(mk("vừa",`Thăng phẩm ${nm} lên ${nx}`,{o:0,lock:true,t:`thiện cảm cần ${BAL.dbLoyal} (nay ${s.loyal})`,x:`${nm} lên ${nx}`}));return}
+  if(!mp.ok){const left=BAL.dbMerit-(s.mp||0);A.push(mk("vừa","Xin ghi công",Object.assign({o:100,c:{bac:-H.upBac,danh:-H.upDanh},x:`${nm} công lao +${BAL.ag.par3.house.merit} (còn thiếu ${left} mới đủ thăng lên ${nx})`},S.bac<H.upBac?{lock:true,t:`cần ${H.upBac} bạc`}:{},{run:()=>{if(S.bac<H.upBac)return;if(isM){apply({bac:-H.upBac,danh:-H.upDanh});servMerit(s,BAL.ag.par3.house.merit);log(`Xin Nội vụ phủ ghi công cho ${nm}: công lao +${BAL.ag.par3.house.merit} (nay ${s.mp}/${BAL.dbMerit}). Bạc -${H.upBac}, Danh -${H.upDanh}.`)}else{recommend(s.sid);log(`Ghi công cho ${nm}: công lao nay ${s.mp}/${BAL.dbMerit}.`)}}})));return}
+  if(!lo.ok){A.push(mk("vừa",`Thăng phẩm lên ${nx}`,{o:0,lock:true,t:`thiện cảm cần ${BAL.dbLoyal} (nay ${s.loyal})`,x:`${nm} lên ${nx}`}));return}
   const cost=dbCost(s),od=dbOdds(S,s);
-  A.push(mk("vừa",`Thăng phẩm ${nm} lên ${nx}`,Object.assign({o:od,c:{bac:-cost},x:`${nm} lên ${nx}, thiện cảm +${BAL.dbGain}`,risk:`kẻ hầu khác ghen tị (thiện cảm -${BAL.dbEnvy}) · hỏng: không mất bạc, ${nm} thiện cảm -${BAL.dbFail}${!isM?" · có thể xin Hoàng hậu / Thái hậu chuẩn thay bạc":""}`},S.bac<cost&&isM?{lock:true,t:`cần ${cost} bạc`}:{},
+  A.push(mk("vừa",`Thăng phẩm lên ${nx}`,Object.assign({o:od,c:{bac:-cost},x:`${nm} lên ${nx}, thiện cảm +${BAL.dbGain}`,risk:`kẻ hầu khác ghen tị (thiện cảm -${BAL.dbEnvy}) · hỏng: không mất bạc, ${nm} thiện cảm -${BAL.dbFail}${!isM?" · có thể xin Hoàng hậu / Thái hậu chuẩn thay bạc":""}`},S.bac<cost&&isM?{lock:true,t:`cần ${cost} bạc`}:{},
    {act:1,nopay:1,run:()=>{if(!isM&&typeof spOpen==="function"){S.payOnPick=0;spOpen(s);return}if(S.bac<cost||!can(BAL.btn.dbsv.k))return;const fz=dbOdds(S,s);spend(BAL.btn.dbsv.k);return srAs(s,()=>fzRun(fz,null,()=>dbDo(S,s)))}})))});
  /* NÂNG ĐỠ · Nặng (maids only) */
  if(s.role==="eunuch")A.push(mk("nặng","Tiến cử lên hầu Hoàng thượng",{o:0,lock:true,t:"chỉ cung nữ mới được tiến cử hầu Hoàng thượng",x:"được phong phi tần"}));
  else{const od=srTcOdds(),room=roomFor("consort"),am=typeof amOn==="function"&&amOn(),close=am?BAL.mline.riseLoy:BAL.loy.close;
-  A.push(mk("nặng",`Tiến cử ${nm} lên hầu Hoàng thượng`,Object.assign({o:room?od:100,c:{bac:-B.tc.bac},x:room?`${nm} được phong ${RANKS[0].n}${am?"":` (${chanceW(BAL.rk.maidRise)})`}; thiện cảm từ ${close} trở lên: nàng nhớ ơn, thành người phe ngươi`:`hậu cung chưa có chỗ: ${nm} được sủng hạnh, có chỗ thì được phong`,
+  A.push(mk("nặng","Tiến cử lên hầu Hoàng thượng",Object.assign({o:room?od:100,c:{bac:-B.tc.bac},x:room?`${nm} được phong ${RANKS[0].n}${am?"":` (${chanceW(BAL.rk.maidRise)})`}; thiện cảm từ ${close} trở lên: nàng nhớ ơn, thành người phe ngươi`:`hậu cung chưa có chỗ: ${nm} được sủng hạnh, có chỗ thì được phong`,
    risk:`${nm} rời cung ngươi, Nội vụ phủ đưa người mới (thiện cảm ${B.newLoy}) · thiện cảm dưới ${close}: nàng quay lưng, thành đối thủ tranh sủng${S.tonight?" · đêm nay của ngươi nhường cho nàng":""}`},
    S.bac<B.tc.bac?{lock:true,t:`cần ${B.tc.bac} bạc (lót tay Kính sự phòng)`}:(S.emp&&S.emp.away)?{lock:true,t:"Hoàng thượng không có trong cung"}:{},
    {act:1,run:()=>{if(S.bac<B.tc.bac)return;log(srTcRun(s))}})))}
  /* XỬ TRÍ · Nhẹ (Tra khảo of a found spy comes from hsvActs and takes this slot) */
  const spy=!isM&&s.spyFor&&s.spyFor!=="me"&&typeof knSoldK==="function"&&knSoldK(s);
- if(!spy)A.push(mk("nhẹ",fault?`Răn dạy ${nm} vì ${c.txt}`:`Răn dạy ${nm}`,{o:100,c:{},x:fault?`giữ kỷ cương: kẻ hầu khác thiện cảm ${balSg(BAL.eff.j24.loyalJudgeServ_2)}`:`<span class="g">${typeof svDreadTxt==="function"?svDreadTxt():"kẻ hầu khác sợ, khó bị mua chuộc"}</span>`,
+ if(!spy)A.push(mk("nhẹ",fault?`Răn dạy vì ${c.txt}`:"Răn dạy",{o:100,c:{},x:fault?`giữ kỷ cương: kẻ hầu khác thiện cảm ${balSg(BAL.eff.j24.loyalJudgeServ_2)}`:`<span class="g">${typeof svDreadTxt==="function"?svDreadTxt():"kẻ hầu khác sợ, khó bị mua chuộc"}</span>`,
   risk:fault?`${nm} thiện cảm -${balAb(BAL.eff.j24.loyalJudgeServ)}`:`không có lỗi: ${nm} thiện cảm -${balAb(BAL.eff.j24.loyalJudgeServ_3)}, Đức ${balSg(BAL.eff.j24.ducJudgeServ)}, kẻ hầu khác thiện cảm -${balAb(BAL.eff.j24.loyalJudgeServ_4)}; ${he} mang hận, có thể lén bán tin`,run:()=>{judgeServ(s,"phat")}}));
  /* XỬ TRÍ · Vừa */
- if(srNgoai(s))A.push(mk("vừa",`Gọi ${nm} về hầu trong`,{o:100,c:{},x:`thiện cảm ${balSg(B.ngoai.back)} · lại sai việc kín được`,run:()=>{log(srNgoaiSet(S,s,false))}}));
- else A.push(mk("vừa",`Điều ${nm} đi việc ngoài`,{o:100,c:{},x:`<span class="g">${he} ít nghe chuyện trong phòng: lỡ miệng ít đi một nửa, người cung khác khó gặp ${he}, bị đuổi cũng ít chuyện để bán</span>`,risk:`thiện cảm -${B.ngoai.loy} · không sai đi dò la, việc kín, phòng bị được${!isM&&typeof thcIs==="function"&&thcIs(S,s)||isM&&typeof thcIs==="function"&&thcIs(S,s)?" · thôi làm cung nữ thân cận":""}`,run:()=>{log(srNgoaiSet(S,s,true))}}));
+ if(srNgoai(s))A.push(mk("vừa","Gọi về hầu trong",{o:100,c:{},x:`thiện cảm ${balSg(B.ngoai.back)} · lại sai việc kín được`,run:()=>{log(srNgoaiSet(S,s,false))}}));
+ else A.push(mk("vừa","Điều đi việc ngoài",{o:100,c:{},x:`<span class="g">${he} ít nghe chuyện trong phòng: lỡ miệng ít đi một nửa, người cung khác khó gặp ${he}, bị đuổi cũng ít chuyện để bán</span>`,risk:`thiện cảm -${B.ngoai.loy} · không sai đi dò la, việc kín, phòng bị được${!isM&&typeof thcIs==="function"&&thcIs(S,s)||isM&&typeof thcIs==="function"&&thcIs(S,s)?" · thôi làm cung nữ thân cận":""}`,run:()=>{log(srNgoaiSet(S,s,true))}}));
  /* XỬ TRÍ · Nặng */
  const sell=servSellO(S,s);
- A.push(mk("nặng",`Trả ${nm} về Nội vụ phủ`,Object.assign({o:H.fireOk,fix:1,c:{bac:-H.swapBac,danh:-H.swapDanh},x:`${nm} rời cung ngươi, Nội vụ phủ đưa người khác đến thay (nết chưa rõ)`,
+ A.push(mk("nặng","Trả về Nội vụ phủ",Object.assign({o:H.fireOk,fix:1,c:{bac:-H.swapBac,danh:-H.swapDanh},x:`${nm} rời cung ngươi, Nội vụ phủ đưa người khác đến thay (nết chưa rõ)`,
   risk:`đuổi 2 người trong nửa năm: Danh -${H.swapTwiceDanh} · ${nm} mang hận, về Nội vụ phủ vẫn sống, có thể sang hầu cung khác${sell>0?` · ${he} đem chuyện của ngươi bán cho kẻ thù: ${chanceW(sell)}`:""}`},S.bac<H.swapBac?{lock:true,t:`thiếu bạc (cần ${H.swapBac})`}:{},
   {run:()=>{if(S.bac<H.swapBac)return;if(isM)log(srFireMaid());else servAct("doi",s.sid)}})));
  /* every row: the run is wrapped with the result frame (one result per tier: real numbers + the person, MAIN 210 (a)) */
- A.forEach(a=>{const f=a.run;delete a.run;const lab=a.n;a.open=()=>{if(a.lock)return;const bf=rsnap();const kk=a.nopay?0:talkK(a);const ok=f();srPay(kk);srDone(lab,bf,ok===false?false:ok===true?true:null);try{render()}catch(e){}}});
+ A.forEach(a=>{const f=a.run;delete a.run;const lab=`${a.n} · ${nm}`;a.open=()=>{if(a.lock)return;const bf=rsnap();const kk=a.nopay?0:talkK(a);const ok=f();srPay(kk);srDone(lab,bf,ok===false?false:ok===true?true:null);try{render()}catch(e){}}});
  return A}
 /* the two doors (DOOR engine, jdoor): members by name, the tier in the title «<việc> · nhẹ» */
-const SR_NDO=/^(Ban thưởng |Tha lỗi cho |Thăng phẩm |Xin ghi công cho |Tiến cử .*lên hầu Hoàng thượng)/,SR_XTRI=/^(Răn dạy |Tra khảo$|Điều .+ đi việc ngoài$|Gọi .+ về hầu trong$|Trả .+ về Nội vụ phủ$)/;
+const SR_NDO=/^(Ban thưởng$|Tha lỗi cho (nàng|hắn)$|Thăng phẩm( lên |$)|Xin ghi công$|Tiến cử lên hầu Hoàng thượng$)/,SR_XTRI=/^(Răn dạy( vì |$)|Tra khảo$|Điều đi việc ngoài$|Gọi về hầu trong$|Trả về Nội vụ phủ$)/;
 function srTierOf(a){if(a&&a.tier)return a.tier;if(a&&a.n==="Tra khảo")return "nhẹ";return ""}
 function srDoorRows(){try{const D=window.DOOR;if(!D||!D.add||D.byK("ndo"))return;
  D.add({k:"ndo",n:"Nâng đỡ",kinds:["serv","maid"],rep:null,h:"Nâng đỡ kẻ hầu của ngươi:",re:SR_NDO,tier:srTierOf});
  D.add({k:"xtri",n:"Xử trí",kinds:["serv","maid"],rep:null,h:"Xử trí kẻ hầu của ngươi:",re:SR_XTRI,tier:srTierOf});
+ /* jone (door-onetap): a door not in ONE.M is a ONE-TAP auto pick — these two are TIER doors: the choice card nhẹ · vừa · nặng, she picks (law 2) */
+ try{if(typeof ONE==="object"&&ONE&&ONE.M){ONE.M.ndo={mode:"tier",t:[["nhẹ",/^(Ban thưởng|Tha lỗi cho )/],["vừa",/^(Thăng phẩm|Xin ghi công)/],["nặng",/lên hầu Hoàng thượng$/]]};
+  ONE.M.xtri={mode:"tier",t:[["nhẹ",/^(Răn dạy|Tra khảo$)/],["vừa",/(đi việc ngoài|về hầu trong)$/],["nặng",/về Nội vụ phủ$/]]}}}catch(e){}
  /* the old «Thưởng phạt» door (jhouse hsvDoorRow) has no members left on her own servants */
  try{const o=D.byK("sj");if(o)o.re=/^(Thưởng|Phạt|Tha lỗi$|Đổi người$)/}catch(e){}}catch(e){}}
 /* the old rows these two doors replace (same features, now in their tier) */
