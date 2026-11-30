@@ -80,3 +80,41 @@ sent to kit keeper B-KIT-ROWS-2. Worker STOPPED on those parts (law 9).
    full-screen fixed layers + #title, then pushDil(mkP(...)); copy those fn bodies (in r1 report «Shots») into the script so it is self-contained.
 4. Keep CDN img/_review/maid-accuse (r2 shots overwrite). Re-run: one-core-guard, quickcheck, role-parity (red only by LIVE rows T10 — re-prove on LIVE alone with
    scan opt.only ["t1","maid"]), merge newest LIVE, RV READY → B-RV-2 session_01N1tNP4wrZUKKG4KZsEBkbp + Foreman B session_01N1tNP3bEnrb2stJeTdoKjX.
+
+## r2 DONE — B-MAID-ACCUSE-2 (session_01N1tNP4KN5ykVz4o3J1aKyj, depth 3, START_CTX ~4 %), review/maid-accuse-r1 6d5a599b8
+PRIORITY #1 CHECK ('maidAccMe|RCVJ|punTierTxt|K-SPK-FACE|K-FACE-RCV'): OD L2429 (visitor face + name) + law 3 (OD 30/11 ~01:24Z) | main 28b98051: jpun punTierTxt, jcharge chPunTxt, jaccw awPunTxt, j10 capTrim/capTell, jk2b kitHintNamed | review/*: kit-tier-rows-r3 e6b7942b (stacked on, K-FACE-RCV / K-SPK-FACE / K-STAFF-SPK), maid-accuse-r1 38c0576f | claims FOREMAN_B_STATUS 12:49Z (this seat); n7b-parity rows not touched.
+KIT CHECK: reuses the PEND dialog (pushDil / rcvCard), kitOptFinal / kitHand option faces (K-FACE-RCV reads the x lines), K-SPK-FACE speaker face + name (who:pServ(s)), kitNumVi; no new kit part, no CSS.
+Stack: merged review/kit-tier-rows-r3 e6b7942b (91bcf727; assemble union + jmaidacc.js last; KIT_REQUESTS both kept) + LIVE origin/main 28b98051 (39687956; assemble = LIVE union incl. jnhv.js + jmaidacc.js last; CHANGE.txt both + this unit's line). Rebuilt each time.
+
+### B-RV-2 FAIL 1..3 → done
+1. Law 3 face (whole RCVJ / rcvCard family, law 11): x-only options now show Được / Mất / Kèm on the face via the keeper's r3 kit (K-FACE-RCV); a tight hand (.khton, KIT §101) shows Tốn on the face and every row on the enlarged card (first tap) — kit rule, as every hand.
+   x lines name the REAL result, read from the same rules (new helper jpun `punResTxt(p,x)` next to punTierTxt: cam = punish 1 → «cấm túc N tháng» (punishMonths(1)); giang = j30 demote; vua = fall → «bị giáng xuống <rank by punDown>», or cấm túc when rank 0 / punTwice, pregnancy wait):
+   | card / option | before (r1) | after |
+   |---|---|---|
+   | Cung nữ tố chủ · Xét tội theo lời khai | «X bị xét tội, chứng cứ rành rành; Y về hầu ngươi làm chứng» | Được «X bị giáng xuống Phi, Y về hầu ta» · Kèm «X Sủng −» (BAL.pun.fallSung) [+ «chỗ cung nữ đã đủ, Nội vụ phủ điều một cung nữ khác của ta đi» when her seats are full] |
+   | Cung nữ tố chủ · Gạt đi | «X giữ nguyên phẩm vị» | Được «X không bị xét tội» · Mất «Y Sức −, chủ nàng mỗi tháng có thể biết nàng phản: khả năng …» |
+   | RCVJ.trinhhh · Xét tội theo chứng cứ | «tiếng công minh, Danh +» | Được «Danh +, X bị cấm túc một/hai tháng» · Mất «oán ++» |
+   | RCVJ.trinhhh · Bác chứng cứ | «X quý ngươi +» | Được «X không bị xét tội, thiện cảm +» · Mất «ta quý người ấy −» |
+   | RCVJ.xinhh · Nhận lễ, tâu xin giáng | «lễ N lượng» | «lễ N lượng, X bị giáng xuống <rank>» (nothing added at rank 0) |
+   | RCVJ.rougeBeg | already named the box | unchanged |
+2. Visiting maid face + name: who:pServ(s) on both cards → K-SPK-FACE shows «Cung nữ tam đẳng <tên>» + face in the story box (Fold + iPad; on iPad the row steps aside while a card is enlarged, kit .khup).
+3. «kể hai chuyện» (r1 d6bc665d, kept). dev/test/maid-accuse-shots.js is self-contained (cb-shot boot, direct open, dlgs off, every full-screen layer removed, a tight hand tapped + enlarged card shot): Fold 755x1000 + iPad 1180x820 PASS.
+Found by real taps (law 6/3): the maid who «về hầu ngươi» was sent away at once by Nội vụ phủ (capTrim ran later without `stay`) → jmaidacc pushes then `capTrim(S, s)` (she stays, another is moved and named by capTell) + the card says so before the tap.
+Odds word: the keeper's note «chanceW → word(p)» NOT applied — the «chủ biết nàng phản» chance is a Kèm side chance, which VANPHONG.md L67 (and j1 word/chance rule) puts on the Rất thấp…Rất cao scale; the player maid's own «Mật báo» card (j42 L192) uses the same chanceW. The judge cards have no roll for her (no odds word).
+
+### Tests (branch 6d5a599b8 unless said)
+| check | result |
+|---|---|
+| maid-accuse-shots.js Fold + iPad | PASS (card, speaker face, Được row, no overflow, 0 page errors) |
+| real taps Fold + iPad (scratch probe = shots + a tap on the first option) | trinhhh → «X bị cấm túc N tháng vì …» = card; maidAccMe → «X … bị giáng xuống Phi», maid stays, «<other> được điều sang hầu nơi khác» told; 0 page errors |
+| one-core-guard | PASS (fails 0) |
+| role-parity (full, branch) | 1 FAIL = LIVE debt only: up:P-ONLY:cx3:staffUp, maid:P-ONLY:cx:gift, hh:N-ONLY:hh:judge, t1–t7/up P-ONLY hh:reward, label Răn dạy / Trả về Nội vụ phủ … (T10 list). hh:judge proven on LIVE 28b98051 alone AND kit-tier-rows-r3 alone (scan only t8: same N-ONLY row). No maid / harm:accuse row. |
+| quickcheck | asked B-QC session_01N1tNP2BorsrmkBWjMMUP5H «QC review/maid-accuse-r1 6d5a599b8» — queued ~15:00Z, result ~15:50Z → B-RV-3. My own run (quickcheck.sh, this box): timed out at 1500 s; its button crawl showed 1 fault «fold · selx · Tiền sảnh · Tập thật kỹ… · 1st tap: the tapped card did not take the lift» — the intro kitPick lift (KK56 kitPickOrder area of kit-tier-rows-r3 / LIVE), no file of this unit; B-QC A/B decides |
+Shots: CDN img/_review/maid-accuse/r2-*.jpg (Fold + iPad, card + enlarged card); r1 files also there; wipe at the verdict.
+
+### Notes for the kit keeper B-KIT-ROWS-5 (not changed here, law 9)
+- K-FACE-RCV keeps «X oán ngươi +N» / «X quý ngươi +N» as her relation rule → the face reads «oán ++» / «thiện cảm +» without the name (RCVJ.trinhhh yes / no). Whose oán / thiện cảm is clear only from the card's story line.
+- A clause «… quý <name> −N» about two other people reads «−mười» (number word with a sign) — I dropped that clause from trinhhh; same family elsewhere may show it.
+- kitHint keeps at most 2 clauses per row (a 3rd clause in Được vanished) → hosts must split into Được + Kèm.
+- Fold hand, first card: a tall empty gap between the title and its rows (r2-755x1000-maidAccMe.jpg).
+HANDOVER: none needed if QC + role-parity green.
