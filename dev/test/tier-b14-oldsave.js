@@ -62,7 +62,10 @@ const cnt={};const tally=(f,c)=>{const t=cnt[f]=cnt[f]||{ok:0,fail:0};c?t.ok++:t
   tally('wc',good)}
  /* ---- j72c: same way names per pick step (order may change) ---- */
  const new72=await g.evaluate(()=>J72SEEDS.map(r=>[r.id,(r.steps||[]).map(s=>s.t==='pick'?s.opts.map(o=>o.n).sort():null)]));
- const NM=Object.fromEntries(new72);for(const [id,st] of live72){const c=JSON.stringify(NM[id])===JSON.stringify(st);ok(c,'j72 '+id+' pick ways unchanged by name');tally('j72',c)}
+ const NM=Object.fromEntries(new72);/* review/event-cull (owner 30/11 ~02:50Z): 4 taste seeds CUT (an open one ends «gone» on load, q72X null) and fam-043's 3 ways
+   renamed in the same order (each now hands a real piece to the daughter) — the way index a save holds still means the same tier */
+ const EC_CUT=new Set(["j72c-court-040","j72c-craft-013","j72c-craft-036","j72c-fam-065"]),EC_REN=new Set(["j72c-fam-043"]);
+ for(const [id,st] of live72){const c=EC_CUT.has(id)?NM[id]==null:EC_REN.has(id)?!!NM[id]&&JSON.stringify(NM[id].map(a=>a?a.length:null))===JSON.stringify(st.map(a=>a?a.length:null)):JSON.stringify(NM[id])===JSON.stringify(st);ok(c,'j72 '+id+' pick ways unchanged by name');tally('j72',c)}
  ok(errs.length===0,'page errors '+errs.length+' '+(errs[0]||''));
  console.log('LIVE saves per family: '+JSON.stringify(saves.reduce((a,x)=>(a[x.fam||'err']=(a[x.fam||'err']||0)+1,a),{}))+' · per family (sets ok / fail): '+JSON.stringify(cnt));
  console.log(fail?`TIER-B14 OLDSAVE${MUT?' [MUT '+MUT+']':''}: ${fail} FAIL`:`TIER-B14 OLDSAVE${MUT?' [MUT '+MUT+']':''}: ALL PASS`);await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});
