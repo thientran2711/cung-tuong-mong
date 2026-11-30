@@ -2,8 +2,9 @@
    Scenarios dau / cao / hh / con × every place × every rival / hh / chest there:
      A. law 2: no plot / punishment door (P6–P10, P13; the «Chứng cứ» side P5/P11/P12 = D-EVID-DOOR) opens a tier card any more — each stands as ≤ 3 flat buttons, distinct tiers, nhẹ → vừa → nặng, adjacent;
         «Ra uy» (P14) no longer stands alone (folded into «Làm nhục»); the chest look-alike «Lấy trộm son phấn» is no plain button any more.
-     B. OD L2897: the variant a flat button names on its face = the variant its tap runs (face name in x/«(name)» ↔ ONE.last), inside its own tier, and it is within her
-        best odds word or the one below (law 2 «many real results», pick favours her).
+     B. law 3 + OD L2897 (r3, RV-E2-13 FAIL 1): a flat button's face is ITS tier only — the tier range (kit kitLineRange) naming every way of its pool
+        («ra một trong: …»; one way = its name), no way / label of another tier; the pool = her best odds word or the one below (law 2 «many real results»,
+        pick favours her); the tap runs a way of that pool (ONE.last). The rendered plaque is checked by dev/test/e2-n1-rival-face.js.
      C. law 3 ③: after the tap the log line names «<set> · <tier>: <variant>».
      D. law 1: an NPC's grouped harm option is her highest-u variant of that door + tier.
    → exit 1 on any failure. */
@@ -29,11 +30,16 @@ const RUN=String.raw`(()=>{window.__bot=1;const R={fail:[],n:{flat:0,tap:0,named
        const A2=talkOpts(p2);const j=A2.findIndex(x=>x&&x.door===dk&&x.ftier===a0.ftier);if(j<0)continue;const a=A2[j];if(a.lock)continue;
        const {L:M}=ONE.members(doorPP(p2,i2,dk),r);const Tm=M.filter(m=>ONE.tierOf(r,m)===a.ftier);const free=Tm.filter(m=>!m.off);
        if(!free.length){F("open flat with no open variant "+dk+" "+a.ftier);continue}
-       const best=Math.max(...free.map(ONE.lv));const face=T(a.x);const named=free.filter(m=>face.includes(T(m.n))).sort((u,v)=>T(v.n).length-T(u.n).length)[0];
-       if(!named)F("face names no variant "+dk+" "+a.ftier+": "+face.slice(0,80));else if(ONE.lv(named)<best-1)F("face variant below her best word −1 "+dk+" "+a.ftier+" "+T(named.n));
+       /* r3 (RV-E2-13 FAIL 1, law 3 + OD L2897): the face = ITS tier only — every way of its pool named («ra một trong: …», one way = its name), no way of another tier */
+       const pool=ONE.pool(r,Tm);const face=T(a.x);const best=Math.max(...free.map(ONE.lv));
+       const miss=pool.filter(m=>!face.includes(T(m.n)));if(miss.length)F("face lacks pool way "+dk+" "+a.ftier+": "+miss.map(m=>T(m.n)).join(", ")+" | "+face.slice(0,80));
+       if(pool.length>1&&!/ra một trong/.test(face))F("face lacks «ra một trong» "+dk+" "+a.ftier);
+       const oth=M.filter(m=>ONE.tierOf(r,m)!==a.ftier&&!Tm.some(x=>T(x.n).includes(T(m.n)))).filter(m=>face.includes(T(m.n)));if(oth.length)F("face names another tier's way "+dk+" "+a.ftier+": "+oth.map(m=>T(m.n)).join(", "));
+       if(/(^|[\s:;·(])(Nhẹ|Vừa|Nặng) [A-ZĐÂÊÔƠƯ]/u.test(face))F("face carries a tier label "+dk+" "+a.ftier);
+       if(pool.some(m=>ONE.lv(m)<best-1))F("pool below her best word −1 "+dk+" "+a.ftier);
        popIdx=i2;Q.splice(0);ONE.last=null;talk(j);R.n.tap++;const L1=ONE.last;
        if(!L1)F("tap ran nothing "+dk+" "+a.ftier);else{if(L1.tier!==a.ftier)F("ran other tier "+dk+" "+a.ftier+"→"+L1.tier);
-        if(named&&L1.n!==T(named.n))F("ran ≠ face "+dk+" "+a.ftier+": face "+T(named.n)+" ran "+L1.n);
+        if(!pool.some(m=>T(m.n)===L1.n))F("ran a way outside the face's pool "+dk+" "+a.ftier+": ran "+L1.n+" pool "+pool.map(m=>T(m.n)).join(", "));
         const lg=JSON.stringify(S.logs||S.log||[]);const head=r.n+" · "+a.ftier+": "+L1.n;
         /* law 2 «differently each time»: a second tap (after a logged deed) may name another variant when ≥2 are in her pool */try{const A3=talkOpts(p2);const a3=A3.find(x=>x&&x.door===dk&&x.ftier===a.ftier);if(a3&&!a3.lock&&T(a3.x)!==T(a.x))R.n.vary++}catch(e){}if(lg.includes(head))R.n.named++;else F("log lacks «"+head+"»")}}
       catch(e){F("tap "+dk+" "+e.message)}finally{Q.splice(0);popIdx=null;try{deser(snap)}catch(e){AA.scen(sc)}go(k)}}}})}}

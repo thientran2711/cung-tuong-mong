@@ -126,7 +126,7 @@ function pick(r,L,seed){const ok=L.filter(m=>!m.off);if(!ok.length)return null;c
     next tap of the same tier reads another real outcome; the face, painted with the same seed, names the one the tap runs */
  /* RV-E2-13: only the area-(a) flat doors (FLAT); «Dò la» P5 = the «Chứng cứ» side (D-EVID-DOOR) keeps its LIVE equal-chance pick */
  if((M[r.k]||{}).harm&&!FLAT.has(r.k))return ok[h%ok.length];
- if((M[r.k]||{}).harm){const lv=ONE.lv;const top=Math.max(...ok.map(lv));const B=ok.filter(m=>lv(m)>=top-1);return B[h%B.length]}
+ if((M[r.k]||{}).harm){const B=pool(ok);return B[h%B.length]}
  /* FAVOUR: the members whose odds WORD is the best word she has (never worse than her best old way, as she reads it), then the pref
     (his liked topic she knows / his favourite art · her strongest), then equal chance among the rest (seeded): variety of real outcomes, same word */
  /* a sure way and a «Rất vững» way read the same top word to her: one band */const lv=m=>{const o=oddsM(m);return o>=100?KIT_ODDS.length-1:(typeof oddsLv==="function"?oddsLv(o):Math.floor(o*KIT_ODDS.length/100))};
@@ -134,6 +134,9 @@ function pick(r,L,seed){const ok=L.filter(m=>!m.off);if(!ok.length)return null;c
  return P[h%P.length]}
 ONE.lv=m=>{const o=oddsM(m);return o>=100?KIT_ODDS.length-1:(typeof oddsLv==="function"?oddsLv(o):Math.floor(o*KIT_ODDS.length/100))};
 ONE.pick=pick;
+/* the pool a FLAT harm tier draws from (law 2 «many real results» + OD L2897 favour her): her best odds word and the word just below; the face lists exactly these (r3) */
+function pool(ok){const lv=ONE.lv;if(!ok.length)return ok;const top=Math.max(...ok.map(lv));return ok.filter(m=>lv(m)>=top-1)}
+ONE.pool=(r,L)=>{const ok=L.filter(m=>!m.off);return (M[r.k]||{}).harm&&FLAT.has(r.k)?pool(ok):ok};
 function seedOf(r,who,tier){let t=0,b=0,q=0;try{t=S.turn||0;b=S.buoi||0;q=(M[r.k]||{}).harm&&FLAT.has(r.k)?(S.logSeq||0):0}catch(e){}return [t,b,who==null?"":who,r.k,tier||"",q].join(":")}/* q: E2-N1-RIVAL law 2 «differently each time» (harm rows only) */
 /* the why of a pick (~01:00Z: the result says what really happened and why it was the one) */
 function whyOf(r,m,L){const ok=L.filter(x=>!x.off);if((M[r.k]||{}).harm)return"";
@@ -244,7 +247,12 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
       (best for her now, OD L2897) with that variant's own Tốn / Được / Mất + odds; the tap runs it (goOne with the tier) and the result names it */
    if(md==="tier"&&FLAT.has(r.k)&&FLATK.has(p.kind)&&tiers.length){const pos=out.indexOf(d);if(pos<0)continue;const B=[];
     for(const t of tiers){const T=L.filter(m=>tierOf(r,m)===t);const fd={n:r.n,door:r.k,o:100,fix:1,cat:d.cat,ftier:t,tsw:t,x:""};
-     if(!face(fd,r,T,seedOf(r,who(p),t)))continue;fd.one="one";fd.open=()=>{if(!goOne(doorPP(p,curPeople().indexOf(p),r.k),r,t))doorOpen(p,r.k)};
+     if(!face(fd,r,T,seedOf(r,who(p),t)))continue;fd.one="one";
+     /* r3 (RV-E2-13 FAIL 1, law 3 + OD L2897 «the face before the tap shows the tier's Tốn/Được/Mất range»): a flat tier button's face = ITS OWN tier
+        only — the kit tier range reader (kitLineRange §28.6r) over this tier's open variants: odds word (lowest, «khả năng từ X đến Y» when they differ),
+        Tốn lowest–highest, Được / Mất / hỏng union, «ra một trong: …» naming the variants; one open variant = its own line (face above). Never the
+        door's whole table (WORD-CLEAR-2 face skips `ftier`); the result names the variant that ran (ONE.runM log) */
+     {const Fv=ONE.pool(r,T).filter(m=>String(m.x||""));if(!fd.lock&&Fv.length&&typeof kitLineRange==="function"){fd.kline=kitLineRange(Fv.map(m=>String(m.x)),{note:Fv.length>1?`ra một trong: ${Fv.map(m=>txt(m.n)).join(", ")}`:txt(Fv[0].n)});fd.x=fd.kline;delete fd.tonx}}/* one way: its own line, its name in the note */fd.open=()=>{if(!goOne(doorPP(p,curPeople().indexOf(p),r.k),r,t))doorOpen(p,r.k)};
      Object.defineProperty(fd,"m",{value:T,enumerable:false});B.push(fd)}
     if(B.length)out.splice(pos,1,...B);continue}
    if(md==="tier"&&tiers.length>=2){const R=tierRows(r,L,who(p));
@@ -343,7 +351,7 @@ if(typeof haOpts0==="function"){const h0=haOpts0;haOpts0=function(v){const O=h0.
   return R}
  const KH=/^\d+\s*khắc$/;
  let busy=0;
- function face(d){const p=d&&d._fp;if(!p||busy)return null;const md=ONE.mode(d.door);if(md!=="keep"&&md!=="tier")return null;
+ function face(d){const p=d&&d._fp;if(!p||busy||d.ftier)return null;/* r3 (RV-E2-13 FAIL 1): a flat tier button (E2-N1-RIVAL, d.ftier) is ONE tier, never the door's table */const md=ONE.mode(d.door);if(md!=="keep"&&md!=="tier")return null;
   busy++;try{const i=curPeople().indexOf(p);if(i<0)return null;const P=PEND.door({i,k:d.door});const O=((P&&P.o)||[]).filter(o=>o&&(o.go||o.off)&&!/^Thôi/.test(pl(o.n)));if(O.length<2)return null;
    let raw=[];try{raw=doorRaw(p)||[]}catch(e){}
    const W=O.map(o=>{const n=pl(o.n),sp=n.split(" · "),t=TIER[sp[sp.length-1]]?sp.pop():"",nm=sp.join(" · ");const X=parts(o.x);
