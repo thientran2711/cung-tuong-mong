@@ -1080,3 +1080,4 @@ RV-E2-38 (re-reviewer review/e2-ht-seeks 89a29cfc7) | reports/e2-ht-seeks-rv2-e2
 RV-E2-39 (reviewer review/e-n15-phuc a7e94447, robot ≥60/arm) | reports/e-n15-phuc-rv-e2.md | session_01DgYSWnN16PoHNxJqLKw548 (opus, Foreman E2 c5) | RUNNING | 30/11 23:12Z
 EV3-APPLY (push helper: apply EV-CHOICE3-3 patches jev3 + tap2 on review/ev-choice3-r2 004800ee, merge LIVE b8f2bd02, push) | review/ev-choice3-r2 | session_01964izDp3FJ4SZMXb9HdKCy (sonnet, Foreman D c2) | RUNNING | 30/11 23:21Z
 RV-E2-40 (reviewer review/e2-preg-taps bede639e, CA-E3/E4) | reports/e2-preg-taps-rv-e2.md | session_01DgYSWntTAaBvEJR2b6yD1S (opus, Foreman E2 c5) | RUNNING | 30/11 23:24Z
+D-CHAIN-4 (successor D-CHAIN-3: door hint Tốn khắc/Đức, K-HINT-ROAD kit request, d-chain real-tap case, LIVE merge + gates) | review/d-chain-r2 (from 85fe305a) | session_01964izCJ6QA9bH8ykUPXHrb (opus, Foreman D c2) | RUNNING | 30/11 23:25Z
