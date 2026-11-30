@@ -104,13 +104,19 @@ function amNight(m,o,via){amNightGain(m);if(m.sid!=null)empMet(m,"night",1);if(r
 function amMeNight(){const m=srvM();amNightGain(S);empMet(S,"night",1);const d=amJealD(m);if(d){apply({tin:-d});log(`<span class="r">${m.name} biết đêm qua Hoàng thượng cho gọi ngươi, sa sầm nét mặt.</span> Chủ tin -${d}.`)}
  if(roomFor("consort")){srvRise("Hoàng thượng cho gọi ngươi đến hầu, sủng hạnh rồi phong");try{if(!isSrv())night(S)}catch(e){}return}
  S.srv.fav={w:wk(),n:((S.srv.fav&&S.srv.fav.n)||0)+1};AMN.fav++;log("Đêm qua ngươi được Hoàng thượng sủng hạnh. Hậu cung không còn chỗ phong: ngươi vẫn là cung nữ, nhưng cả cung biết ngươi đã được sủng hạnh.")}
-PEND.amNight=()=>{if(!isSrv()||(S.age||0)<BAL.ageMin)return null;const m=srvM();const room=roomFor("consort");const D=amD();
- const k=empMemK(S);const mem=EMPMEM[k]?`<p class="past">Ngài còn nhớ ${EMPMEM[k]} hôm trước của ngươi.</p>`:"";
- return{t:`<p>Tổng quản Càn Thanh cung đến truyền: đêm nay Hoàng thượng cho gọi ngươi đến Dưỡng Hòa điện hầu.</p>${mem}`,who:pEmp(),o:[
-  {n:"Tắm gội chờ giá",fx:{},x:`thành: được sủng hạnh${room?`, rồi được phong ${RANKS[0].n}`:"; hậu cung không còn chỗ phong, ngươi vẫn là cung nữ"}${m?` · kèm: chủ ghen, Chủ tin -${amJealN(m)}: ${chanceW(amJealP(m))}`:""}`,go:()=>amMeNight()},
-  {n:"Cáo bệnh",fx:{sung:-D.decline,suc:BAL.cv.decl.suc},x:`thành: nghỉ trọn một đêm cho lại sức · kèm: nhường đêm, Hoàng thượng để ý -${D.decline}`,go:()=>{AMN.decline++}}]}};
-/* the kit scene of the summons: the Kính sự phòng picture (jevban KIT_DLGMAP, the same as the consort's "ksp") */
-try{if(typeof KIT_DLGMAP==="object"&&KIT_DLGMAP.ksp&&!KIT_DLGMAP.amNight)KIT_DLGMAP.amNight=KIT_DLGMAP.ksp}catch(e){}
+/* E2-NIGHT-FLOW (owner OD 30/11 ~13:50Z (A), law 11 — the same group as her consort summons): his call = she goes; no «Tắm gội chờ giá /
+   Cáo bệnh» card. ONE screen: the Càn Thanh notice line + the chamber + the ONE pillow set (j8 PEND.night2, src "am"); the maid's night itself
+   (amMeNight: rise or favour, conception) runs when an act is tapped (NSTART.am), the consort night gains (nightFx) do not apply to a maid. */
+PEND.amNight=p=>{if(!isSrv()||(S.age||0)<BAL.ageMin)return null;p=p||{};const m=srvM(),room=roomFor("consort");
+ if(p.amT==null){const k=empMemK(S);p.amT=`Tổng quản Càn Thanh cung đến truyền: đêm nay Hoàng thượng cho gọi ngươi đến Dưỡng Hòa điện hầu${room?`; hầu xong được phong ${RANKS[0].n}`:"; hậu cung không còn chỗ phong, ngươi vẫn là cung nữ"}.${EMPMEM[k]?` Ngài còn nhớ ${EMPMEM[k]} hôm trước của ngươi.`:""}${m?` Chủ ghen, Chủ tin -${amJealN(m)}: ${chanceW(amJealP(m))}.`:""}`}
+ return PEND.night2(Object.assign(p,{src:"am"}))};
+if(typeof NSTART==="object")NSTART.am=()=>{amMeNight();return true};
+/* E2-NIGHT-FLOW: every summons card IS the night now (j8 PEND.night2) → the chamber scene of night2, not the Kính sự phòng tablet room */
+try{if(typeof KIT_DLGMAP==="object"&&KIT_DLGMAP.night2)for(const k of ["ksp","nfsum","ctnsum","amNight"])KIT_DLGMAP[k]=KIT_DLGMAP.night2}catch(e){}
+/* the three pillow acts' card pictures = the paintings the merged acts already had (no new art): Tựa vai lắng nghe ← «Im lặng, tựa vai ngài»,
+   Thì thầm bên gối ← «Thì thầm nói xấu…», Xin ân ← «Xin ân điển» (the tier word «· nhẹ|vừa|nặng» is not part of the picture key) */
+if(typeof kitActKey==="function"){const NA={"Tựa vai lắng nghe":"Im lặng, tựa vai ngài","Thì thầm bên gối":"Thì thầm nói xấu…","Xin ân":"Xin ân điển"};const ka0=kitActKey;
+ kitActKey=function(name){try{const n=String(name==null?"":name).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().replace(/ · (nhẹ|vừa|nặng)$/,"");if(NA[n])return ka0.call(this,NA[n])}catch(e){}return ka0.apply(this,arguments)};window.kitActKey=kitActKey}
 /* ---------- 5 Tiến cử: the consort's own choice on her night ---------- */
 function amSendQ(v){if(!amOn())return false;try{const m=v&&v.maid;if(!m)return false;const N=agNeedsC(v);let ill=0;try{ill=illOf(v)?1:0}catch(e){}
   /* the reason is hers: tired or ill tonight (no reason → no option, so no slip either); a trusted maid (lòng ≥ riseLoy) is also an ally in his bed */
@@ -146,10 +152,10 @@ Object.assign(EMPMEM,{tea:"chén trà",teaN:"chén trà",meet:"chén trà",erran
  const rw0=rivalsTurn;rivalsTurn=function(){const r=rw0.apply(this,arguments);let x="";try{x=amWeek()}catch(e){}return (r||"")+x};
  /* rows 6, 7, 12: Tiến cử */
  const sm0=sendMaid;sendMaid=function(a){if(!amOn()||!a||!a.maid)return sm0.apply(this,arguments);const m=a.maid;if(a===S)S.tonight=null;
-  /* law 1: an NPC sends her maid BEFORE her night (j75 rivalNight → htCan), so she has no night record to give up — the book holds ONE night */
+  /* law 1: whoever sends a maid (her Hành sự «Tiến cử», jsrvroad) gives no night of her own — the book holds ONE night */
   AMN.send++;amNightGain(m);
   if(roomFor("consort")){AMN.sendRise++;return amRise(m,a,"send")}return amFav(m,a,"send")||""};
- const k0=PEND.ksp;PEND.ksp=function(){const d=k0.apply(this,arguments);try{if(amOn()&&d&&d.o&&d.o[1])d.o[1].x=amSendX()}catch(e){}return d};
+ /* E2-NIGHT-FLOW (OD 30/11 ~13:50Z (A)): the summons card has no «Tiến cử hầu thay» any more (PEND.ksp = the night itself); her Tiến cử road is the Hành sự act (jsrvroad srTcRun) */
  /* the month: his regard fades (the player's: j42), a free seat goes to a favoured maid first */
  const amMonth=()=>{let r="";const D=amD();const mine=typeof agMine==="function"&&agMine();
    for(const [s] of amMaids())if(s.sung>0)s.sung=Math.max(0,s.sung-D.decay);
