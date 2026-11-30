@@ -46,9 +46,9 @@ const RUN=String.raw`(()=>{const R=[];const ok=(c,m,x)=>R.push([!!c,m,x===undefi
  /* NPC turn: the trade happens from npcAct (law 1) */
  evA(S,v,1);v.bac=200;Q.length=0;{const p0=BAL.evtrade.npc.p;BAL.evtrade.npc.p=100;npcAct(v,S);BAL.evtrade.npc.p=p0;ok(Q.some(m=>m.pid==="etOffer")||evG(S,v)===0,"npcAct: an NPC turn can be an evidence deal (offer to her)",Q.map(m=>m.pid))}
  /* doors (law 2) */
- {const r=DOOR.byK("P15"),q=DOOR.byK("P12");ok(r&&r.acts.a.length<=3&&r.tiers["a:doichung"]==="nhẹ"&&r.tiers["a:muachung"]==="vừa","door «Đổi chác chứng cứ»: Đổi nhẹ · Mua vừa (≤ 3)");
-  ok(q&&q.tiers["a:banphe"]==="nhẹ"&&q.tiers["a:uyhiep"]==="nặng","door «Mặc cả chứng cứ»: Bán nhẹ · Uy hiếp nặng");
-  ok(DOOR.ofKey("muachung")&&DOOR.ofKey("muachung").k==="P15"&&DOOR.ofKey("doichung").tier==="nhẹ","two-way: an NPC deed sits in the same door + tier (DOOR.ofKey)");
+ {const r=DOOR.byK("P11");ok(r&&r.n==="Chứng cứ"&&!DOOR.byK("P15")&&!DOOR.byK("P12")&&["muachung","doichung","banphe","uyhiep"].every(k=>r.acts.a.includes(k)),"D-EVID-DOOR: one door «Chứng cứ» (P11) holds Mua / Đổi / Bán / Uy hiếp; P12 / P15 folded");
+  ok(["muachung","doichung","banphe"].every(k=>DOOR.ofKey(k).tier==="nhẹ")&&DOOR.ofKey("uyhiep").tier==="vừa","tiers: Giao dịch (Mua / Bán / Đổi) nhẹ · Uy hiếp vừa");
+  ok(DOOR.ofKey("muachung")&&DOOR.ofKey("muachung").k==="P11"&&DOOR.ofKey("doichung").k==="P11","two-way: an NPC deed sits in the same door + tier (DOOR.ofKey)");
   ok(BAL.df.person.includes("muachung")&&BAL.df.person.includes("doichung"),"face to face acts (BAL.df.person)")}
  /* law 3 on the door rows: a price is never read as a gain */
  {const h=kitHint({n:"x",x:"tốn: 2 khắc, Chứng cứ -2 · thành: Bạc +30"}).hint;ok(!/Chứng cứ \+/.test(h),"door hint: a spent piece is a price, not a gain",h);

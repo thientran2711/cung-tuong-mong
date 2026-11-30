@@ -47,6 +47,11 @@ const R0=DOOR.rowsJ2;DOOR.rowsJ2=function(r,M,v){if(!r||r.k!=="P11")return R0.ap
 /* the Chứng cứ panel (j79 kitEvidencePanel «Dùng chứng cứ»): the same three rows (law 11: one shape wherever the door shows) — evidenceActs rows → members */
 EV.panelRows=function(v,E){const M=(E||[]).map(a=>({id:"a:"+a.k,n:a.n||(ACT[a.k]?ACT[a.k].n:a.k),x:a.line||"",off:!!a.why,why:a.why||"",go:()=>{try{if(a.go)a.go();else evidenceDo(v.id,a.k)}catch(e){console.error("evdoor panel",e)}}}));
  const used=new Set([].concat(EV.L2.mua,EV.L2.ban,EV.L2.doi,EV.uh,EV.to));return {rows:EV.l1(M,v,"Dùng chứng cứ về nàng:"),rest:M.filter(m=>!used.has(m.id))}};
+/* RV-221 #4 (law 3 / 11, one core): the Hành sự / card line of «Tố giác» says the SAME Thành as the plaque and the panel — the accused's real punishment (jcharge
+   chWinTxt), marked as her gain — never «Thành: Không được gì thêm» with the punishment pushed under Kèm */
+for(const k of ["accuse","trinhhh"]){try{const d=Object.getOwnPropertyDescriptor(AOUT,k);if(!d)continue;const base=()=>d.get?d.get.call(AOUT):d.value;
+ Object.defineProperty(AOUT,k,{configurable:true,enumerable:true,get(){const B=base();try{const t=typeof J78==="object"&&J78.cardV;const w=t&&typeof chWinTxt==="function"?chWinTxt(k==="trinhhh"?"trinhhh":"accuse",S,t):null;
+  if(w&&Array.isArray(B))return [`<span class="g">${w}</span>`,B[1]]}catch(e){}return B}})}catch(e){console.error("evdoor aout",k,e)}}
 /* the panel's members (law 11: the same door everywhere): evidenceActs (j78: Tố giác / Trình, Uy hiếp, Bán …) + Mua / Đổi chứng cứ (jevtrade) + Mua lại / Đổi chác
    (jdback, proof on HER) — each with its own kit line (odds word · tốn · thành · hỏng, the act's own BAL numbers); the theft (dbtrom) stays in jdback's own section */
 function evLine(k,v){const A=ACT[k];if(!A)return null;const p0=typeof J78==="object"?J78.cardV:null;try{if(typeof J78==="object")J78.cardV=v;
