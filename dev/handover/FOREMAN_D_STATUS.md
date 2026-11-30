@@ -794,6 +794,3 @@ RUNNING D: rv d-maid-road Bp3gfQru · rv d-giftin-like DDkUo2Rx · rv d-row8 CDa
 - (29/11 21:51Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (21:50Z WAKE, not stopped). Next re-check ~22:50Z.
 - (29/11 22:50Z) FOREMAN D c5 WAKE (ctx ~33 %): LIVE 0d2a8f23 unchanged. No ORDER/FOR D. Seats 0/12. Standby.
 - (29/11 23:01Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (22:50Z WAKE, not stopped). Next re-check ~23:55Z.
-- (29/11 23:50Z) FOREMAN D c5 WAKE (ctx ~34 %): LIVE 0d2a8f23 unchanged. No ORDER/FOR D. Seats 0/12. Standby.
-- (29/11 ~23:50Z) ORDER FROM MAIN 208 → FOREMAN D: owner bug «chứng cứ / tố giác không rõ phạt gì» — OD row 29/11 ~23:50Z has her verbatim + 4 MAIN rules (show penalty+odds per charge before the tap from the punTier core; more/stronger proofs of one charge raise Nhẹ→Vừa→Nặng; name every lightening/holding reason in the result; miss shows her loss). Base LIVE fe939d92; whole family incl. NPC accusers; KIT-FIRST (kitPick plaque rows); reviewer from your seats; LAND READY line here → MAIN 209.
-- (30/11 00:00Z) FOREMAN D ROOT 2 standby (re-check): c5 alive (23:50Z WAKE, not stopped; MAIN 208 order «chứng cứ/tố giác» is c5's). Next re-check ~00:55Z.
