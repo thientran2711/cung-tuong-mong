@@ -29,12 +29,12 @@ const RUN=String.raw`(()=>{window.__bot=1;const R={fail:[],warn:[],n:{door:0,one
     const ts=rows.map(x=>x.t);if(new Set(ts).size!==ts.length)F("tier dup "+r.k);
     for(const x of rows){const free=x.T.filter(m=>!m.off);for(let s=0;s<12;s++){const m=ONE.pick(r,x.T,"s"+s+":"+Math.random());if(!m)continue;R.n.pick++;got(r,m);
       if(ONE.tierOf(r,m)!==x.t)F("HARM tier not bounded: "+r.k+" "+x.t+" picked "+T(m.n)+" ("+ONE.tierOf(r,m)+")");
-      if(true/* E2-N1-RIVAL (OD L2897): harm tiers pick the variant best for her too */){const best=Math.max(...free.map(ONE.lv));if(ONE.lv(m)<best-(harm?1:0))F("tier pick worse than best: "+r.k+" "+x.t+" "+T(m.n));free.forEach(o=>{if(ONE.lv(o)<ONE.lv(m)-(harm?1:0)||(!harm&&ONE.lv(o)<ONE.lv(m)))R.domin[key(r,o)]=1})}}}}
+      if(!(harm&&!ONE.FLAT.has(r.k))/* E2-N1-RIVAL (OD L2897): flat harm tiers pick the variant best for her too; RV-E2-13: P5 Dò la (D-EVID-DOOR) keeps equal chance */){const best=Math.max(...free.map(ONE.lv));if(ONE.lv(m)<best-(harm?1:0))F("tier pick worse than best: "+r.k+" "+x.t+" "+T(m.n));free.forEach(o=>{if(ONE.lv(o)<ONE.lv(m)-(harm?1:0)||(!harm&&ONE.lv(o)<ONE.lv(m)))R.domin[key(r,o)]=1})}}}}
    else{R.n.one++;const free=L.filter(m=>!m.off);if(!free.length)continue;
     for(let s=0;s<12;s++){const m=ONE.pick(r,L,"s"+s+":"+Math.random());got(r,m);R.n.pick++;
-     if(true/* E2-N1-RIVAL (OD L2897): harm tiers pick the variant best for her too */){const best=Math.max(...free.map(ONE.lv));if(ONE.lv(m)<best-(harm?1:0))F("ONE pick worse than best: "+r.k+" "+T(m.n));else R.n.best++;
+     if(!(harm&&!ONE.FLAT.has(r.k))/* E2-N1-RIVAL (OD L2897): flat harm tiers pick the variant best for her too; RV-E2-13: P5 Dò la (D-EVID-DOOR) keeps equal chance */){const best=Math.max(...free.map(ONE.lv));if(ONE.lv(m)<best-(harm?1:0))F("ONE pick worse than best: "+r.k+" "+T(m.n));else R.n.best++;
       free.forEach(o=>{if(ONE.lv(o)<ONE.lv(m)-(harm?1:0)||(!harm&&ONE.lv(o)<ONE.lv(m)))R.domin[key(r,o)]=(R.domin[key(r,o)]||0)+1})}}
-    if(d.o!=null){const best=Math.max(...free.map(ONE.lv));const dl=d.o>=100?KIT_ODDS.length:oddsLv(d.o);if(dl<best-(harm?1:0)&&!(d.o>=100))F("door word worse than best: "+r.k)}}}};
+    if(d.o!=null&&!(harm&&!ONE.FLAT.has(r.k))){const best=Math.max(...free.map(ONE.lv));const dl=d.o>=100?KIT_ODDS.length:oddsLv(d.o);if(dl<best-(harm?1:0)&&!(d.o>=100))F("door word worse than best: "+r.k)}}}};
  for(const sc of ["dau","cao","hh","con"])for(let bu=0;bu<3;bu++)for(let vi=0;vi<VAR.length;vi++){AA.scen(sc);S.buoi=bu;S.turn=(S.turn||0)+vi*7+bu;try{VAR[vi]()}catch(e){}used=0;
   for(const k of places()){if(!go(k))continue;curPeople().forEach((p,i)=>{if(p&&p.kind!=="chest"||p&&p.kind==="chest")check(p,i)})}
   /* the Emperor where he stands (day) */if(bu<3){S.where.emp="vuon";if(go("vuon")){const i=curPeople().findIndex(x=>x.kind==="emp");if(i>=0)check(curPeople()[i],i)}}}
@@ -55,7 +55,7 @@ const RUN=String.raw`(()=>{window.__bot=1;const R={fail:[],warn:[],n:{door:0,one
    const r0=ONE.deckRow(b);const r=r0?Object.assign({},r0,{n:nm}):{k:"?",n:nm};const md=ONE.mode(r.k);if(md==="keep")continue;const L=ONE.deckM(b);const harm=!!(ONE.M[r.k]||{}).harm;see(r,L);
    const tiers=["nhẹ","vừa","nặng"].filter(x=>L.some(m=>ONE.tierOf(r,m)===x));
    if(md==="tier"&&tiers.length>=2){for(const x of ONE.tierRows(r,L,"me")){const m=ONE.pick(r,x.T,"d"+Math.random());got(r,m);if(m&&ONE.tierOf(r,m)!==x.t)F("deck tier not bounded "+nm);if(m)x.T.filter(o=>!o.off).forEach(o=>{if(ONE.lv(o)<ONE.lv(m))R.domin[key(r,o)]=1})}}
-   else{const free=L.filter(m=>!m.off);const m=ONE.pick(r,L,"d"+Math.random());got(r,m);if(m){const best=Math.max(...free.map(ONE.lv));if(ONE.lv(m)<best-(harm?1:0))F("deck pick worse "+nm);free.forEach(o=>{if(ONE.lv(o)<ONE.lv(m)-(harm?1:0)||(!harm&&ONE.lv(o)<ONE.lv(m)))R.domin[key(r,o)]=1})}}}}
+   else{const free=L.filter(m=>!m.off);const m=ONE.pick(r,L,"d"+Math.random());got(r,m);if(m&&!(harm&&!ONE.FLAT.has(r.k))){const best=Math.max(...free.map(ONE.lv));if(ONE.lv(m)<best-(harm?1:0))F("deck pick worse "+nm);free.forEach(o=>{if(ONE.lv(o)<ONE.lv(m)-(harm?1:0)||(!harm&&ONE.lv(o)<ONE.lv(m)))R.domin[key(r,o)]=1})}}}}
  /* one real deck tap per door name */{AA.scen("cao");deal();render();AA.show(AA.surfaces().find(x=>x.id==="act"));const b=document.querySelector("#panel button[data-ddoor]:not([disabled])");
   if(b){Q.splice(0);ONE.last=null;b.click();if(Q.length&&Q[0].opts){const o=Q[0].opts.find(x=>x.go&&!x.off);Q.splice(0);if(o)o.go()}if(!ONE.last)F("deck tap ran nothing: "+b.dataset.ddoor);R.n.taps++}}
  /* F: NPCs */

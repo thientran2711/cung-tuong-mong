@@ -124,6 +124,8 @@ function pick(r,L,seed){const ok=L.filter(m=>!m.off);if(!ok.length)return null;c
  /* START_CORE law 2 (repeated 30/11 ~07:00Z «ONE BUTTON, MANY REAL RESULTS … results read differently each time»): the pool = her best odds word and the
     word just below it (the pick favours her real state, never a far worse way), and the seed moves with every logged deed (seedOf: S.logSeq), so the
     next tap of the same tier reads another real outcome; the face, painted with the same seed, names the one the tap runs */
+ /* RV-E2-13: only the area-(a) flat doors (FLAT); «Dò la» P5 = the «Chứng cứ» side (D-EVID-DOOR) keeps its LIVE equal-chance pick */
+ if((M[r.k]||{}).harm&&!FLAT.has(r.k))return ok[h%ok.length];
  if((M[r.k]||{}).harm){const lv=ONE.lv;const top=Math.max(...ok.map(lv));const B=ok.filter(m=>lv(m)>=top-1);return B[h%B.length]}
  /* FAVOUR: the members whose odds WORD is the best word she has (never worse than her best old way, as she reads it), then the pref
     (his liked topic she knows / his favourite art · her strongest), then equal chance among the rest (seeded): variety of real outcomes, same word */
@@ -132,7 +134,7 @@ function pick(r,L,seed){const ok=L.filter(m=>!m.off);if(!ok.length)return null;c
  return P[h%P.length]}
 ONE.lv=m=>{const o=oddsM(m);return o>=100?KIT_ODDS.length-1:(typeof oddsLv==="function"?oddsLv(o):Math.floor(o*KIT_ODDS.length/100))};
 ONE.pick=pick;
-function seedOf(r,who,tier){let t=0,b=0,q=0;try{t=S.turn||0;b=S.buoi||0;q=(M[r.k]||{}).harm?(S.logSeq||0):0}catch(e){}return [t,b,who==null?"":who,r.k,tier||"",q].join(":")}/* q: E2-N1-RIVAL law 2 «differently each time» (harm rows only) */
+function seedOf(r,who,tier){let t=0,b=0,q=0;try{t=S.turn||0;b=S.buoi||0;q=(M[r.k]||{}).harm&&FLAT.has(r.k)?(S.logSeq||0):0}catch(e){}return [t,b,who==null?"":who,r.k,tier||"",q].join(":")}/* q: E2-N1-RIVAL law 2 «differently each time» (harm rows only) */
 /* the why of a pick (~01:00Z: the result says what really happened and why it was the one) */
 function whyOf(r,m,L){const ok=L.filter(x=>!x.off);if((M[r.k]||{}).harm)return"";
  const p=prefOf(r,m);const md=(M[r.k]||{}).pref;
