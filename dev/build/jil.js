@@ -160,8 +160,8 @@ function ilWeek(){if(!S||S.dead)return;const I=ilS(),B=BAL.il;let ask=false,askF
  for(const x of I.box.slice()){const o=ilP(x.own);const live=o&&ilAlive(o)&&!(o!==S&&o.out);
   if(x.at==="mkt"){
    if(live&&o===S){if(!x.shop&&roll(B.shopP)){x.shop=1;log(`Thái giám Nội vụ phủ báo: khay đồ mua ngoài cung có ${ilNm(x.e)}, giống đồ cũ của ngươi.`)}
-    /* the ceiling holds (reviewer r1): due → queued even when other dialogs wait (one ransom visit a week) */if(!ask&&wk()>=x.ret){ask=true;x.ret=wk()+ilRng(B.againW);pushDil(mkP("ilback",{u:x.e.iu}),"Đồ cũ trở về")}continue}
-   if(live&&o.coop){if(!askF&&wk()>=x.ret&&typeof COOPW==="object"&&COOPW.ilAsk){askF=true;x.ret=wk()+ilRng(B.againW);COOPW.ilAsk("back",x)}continue}/* E44j (b): her piece: the same ransom visit, on her seat */
+    /* the ceiling holds (reviewer r1): due → queued even when other dialogs wait (one ransom visit a week) */if(!ask&&wk()>=x.ret&&ilWorth(x.e)){ask=true;x.ret=wk()+ilRng(B.againW);pushDil(mkP("ilback",{u:x.e.iu}),"Đồ cũ trở về")}continue}
+   if(live&&o.coop){if(!askF&&wk()>=x.ret&&ilWorth(x.e)&&typeof COOPW==="object"&&COOPW.ilAsk){askF=true;x.ret=wk()+ilRng(B.againW);COOPW.ilAsk("back",x)}continue}/* E44j (b): her piece: the same ransom visit, on her seat */
    if(live&&o!==S&&(o.bac||0)>=x.pr&&npcWhy("ilBack",{p:o,x},()=>roll(B.npcBackP))){/* npc-purpose G2c: she wants her piece back and can pay */ap(o,{bac:-x.pr});ilTake(x,o,"chuộc về");continue}
    {const bw=npcWhy("ilBuy",{x,o},()=>roll(B.npcBuyP));if(bw){const v=bw.who;ap(v,{bac:-x.pr});ilTake(x,v,"mua");continue}}/* npc-purpose G2c: the buyer = one who wants that piece and can pay */
    if(!live&&!x.shop&&npwPick(liveRivals(true),v=>ilWant(v,x,null))&&roll(B.shopP))x.shop=1;continue}/* npc-purpose G2c: put on the tray only when someone would buy it */
@@ -182,6 +182,14 @@ function ilWeek(){if(!S||S.dead)return;const I=ilS(),B=BAL.il;let ask=false,askF
  ilCensus()}
 function ilFind(u){return ilS().box.find(x=>x.e&&x.e.iu===u)||null}
 function ilTag(e){try{if(typeof kitItemTag==="function"&&typeof kitItemInfo==="function")return kitItemTag(kitItemInfo(e)).replace('class="kiev"','class="kiev kiev-own kiev-txt"')}catch(x){}return""}
+/* ITEM-CULL rule 1 (owner OD 30/11 ~01:16Z «Những cái món nào có giá trị thôi… Hay là những cái món mà tôi bị người ta ăn cắp hay… vu oan»):
+   a piece is worth a NOTICE (ransom visit «Đồ cũ trở về», «Đồ thất lạc» frames) only when it is worth ≥ BAL.il.backMin bạc, or it is a bond piece
+   (keep / ngự tứ / story / gift of Hoàng thượng · Thái hậu · Hoàng hậu · kin · dowry · heirloom · prize, or a named giver). Pieces TAKEN ON PURPOSE are
+   loud at the caller (jlost cause riv / a named taker). A low piece still exists and stays traceable (box / case / Tư trang › Việc): only a Sổ ghi line. */
+const IL_BOND_FROM=["emp","th","hh","kc","nha","home","story","rare","ge","ban","thi"];
+function ilBond(e){if(!e||!e.k)return false;const it=(typeof IT==="object"&&IT[e.k])||{};if(it.keep||it.nt||it.story||it.grOf||it.evi)return true;if(e.giver||IL_BOND_FROM.includes(e.from))return true;
+ if(!(it.pr>0)&&!e.wk&&e.k!=="tp"&&it.kd!=="Y phục")return true/* a pr-0 prize piece (Núi ngọc, Ngọc tỷ nhỏ…) */;return false}
+function ilWorth(e){if(!e||!e.k)return false;if(ilBond(e))return true;let v=0;try{v=ilVal(e)}catch(z){}return v>=((BAL.il&&BAL.il.backMin)||0)}
 /* ransom visit (owner: "có người mang đến cho mình chuộc", ceiling time; cannot pay → it comes again later) */
 /* E44j (b) (E52r finding b, law 1 + 6c): pp.f = HER piece in the HOST's box (co-op guest seat): the host keeps the box record (world truth) and asks
    her seat with the same dialog (jcoopworld ilAsk); her choice goes back (COOPW.ilWant) and the host hands the piece to her entry (one «add») */
@@ -283,3 +291,5 @@ function ilRob(p,e,by){if(!e||!ilDur(e)||!p)return null;ilUid(e);
 window.ilRob=ilRob;
 /* §64 item events: the ransom / atonement dialogs show the piece in the picture frame; "Chuộc về" / "xin lại" fly it into the chest */
 setTimeout(()=>{try{IEV_PID.ilback=pp=>{const x=ilFx(pp)||ilFind(pp&&pp.u);return x?{e:x.e,acts:["back",null]}:null};IEV_PID.ilconf=pp=>{const x=ilFx(pp)||ilFind(pp&&pp.u);return x?{e:x.e,acts:["back",null]}:null}}catch(e){}},0);
+
+window.ilWorth=ilWorth;window.ilBond=ilBond;
