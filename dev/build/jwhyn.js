@@ -69,7 +69,7 @@ const WHY_STAT={aff:"thiện cảm với ta",oan:"oán ta",th:"thiện cảm v�
 /* her own stats are said in words ("Sủng thêm 5"): the Sổ ghi replay (jlogsync) reads "Sủng +5" as a second change */
 const WHY_OWN=new Set(["sung"]);
 function whyUnnamed(p){try{return p!=="th"&&p!=="emp"&&typeof kaNamed==="function"&&!kaNamed(p)}catch(e){return false}}
-function whyText(e,d){const p=e.who;let kn=[],tk=false;try{kn=p==="th"||p==="emp"?[]:trKnown(p)||[]}catch(x){}try{tk=p!=="emp"&&trongKnown(p)}catch(x){}
+function whyText(e,d,fit){const p=e.who;let kn=[],tk=false;try{kn=p==="th"||p==="emp"?[]:trKnown(p)||[]}catch(x){}try{tk=p!=="emp"&&trongKnown(p)}catch(x){}
  /* a person she has not met (name masked) is never described by her nết or trọng either */
  if(whyUnnamed(p)){kn=[];tk=false}
  const parts=[];let unkNet=false,unkTr=false;
@@ -79,7 +79,16 @@ function whyText(e,d){const p=e.who;let kn=[],tk=false;try{kn=p==="th"||p==="emp
  {const Ns=parts.filter(x=>/^tính /.test(x));if(Ns.length>1){const i=parts.indexOf(Ns[0]);for(const x of Ns.slice(1))parts.splice(parts.indexOf(x),1);parts[i]="tính "+Ns.map(x=>x.slice(5)).join(", ")}}
  /* «Vì sao» only when it tells her a real cause (owner 24/11 ~21:57Z): a cause she does not know («ta chưa rõ tính nết nàng») explains nothing → no line; the number stays on the Được / Mất / Kèm line */
  if(!parts.length)return"";const n=d!=null?d:e.d;if(!n)return"";
- return `${p==="emp"?"Đêm thị tẩm":whyWho(p)}: ${parts.join(", ")} → ${WHY_STAT[e.stat]||e.stat} ${WHY_OWN.has(e.stat)?(n>0?"thêm ":"bớt "):(n>0?"+":"−")}${Math.abs(n)}`}
+ const line=P=>`${p==="emp"?"Đêm thị tẩm":whyWho(p)}: ${P.join(", ")} → ${WHY_STAT[e.stat]||e.stat} ${WHY_OWN.has(e.stat)?(n>0?"thêm ":"bớt "):(n>0?"+":"−")}${Math.abs(n)}`;
+ /* KIT §7.4d ONE ROW LENGTH (TEXT-HYGIENE G4, law 11): the row is ≤ kitRowMax() letters (BAL.noise.text.lineMax.resrow) — the later causes go first (a whole part,
+    then the later traits of «tính A, B», then a «(…)» note); the first real cause always stays; a row that still does not fit says nothing (its number stays on
+    the Được / Mất / Kèm row, the rule above) */
+ if(!fit)return line(parts);/* the Sổ ghi keeps every cause (law 6c); only the card row (fit) is cut */
+ const max=typeof kitRowMax==="function"?kitRowMax():70,len=P=>[...line(P)].length;let P=parts.slice();
+ for(let g=0;g<12&&len(P)>max;g++){if(P.length>1){P.pop();continue}const q=P[0];
+  if(/\s\([^()]*\)/.test(q)){P[0]=q.replace(/\s\([^()]*\)/,"");continue}
+  if(/^tính [^,]+, /.test(q)){P[0]=q.replace(/, [^,]*$/,"");continue}break}
+ return len(P)>max?"":line(P)}
 /* identical lines of one result (two strangers of the same bậc) say it once with the count */
 function whyUniq(T){const c=new Map();for(const t of T)c.set(t,(c.get(t)||0)+1);return[...c].map(([t,k])=>k>1?`${t} (${k} người)`:t)}
 /* entries of one act merged per person + stat */
@@ -97,7 +106,7 @@ function whyFlushLate(){if(!S||!Array.isArray(S.logs))return;const L=WHYL.filter
 /* ---------- the result card: one more row of the kit grid ---------- */
 (function(){const r0=rsnap;rsnap=function(){const o=r0.apply(this,arguments);if(o)o.whyAt=WHYN;return o}})();
 function whyRowsE(before){if(!before)return[];const k=before.whyAt!=null?WHYN-before.whyAt:0;const L=k>0?WHYL.slice(-Math.min(k,WHYL.length)):WHYL.filter(e=>e.tk===WHYN_T);
- const out=[],seen=new Set();for(const e of whyMerge(L)){let d=e.d;if((e.stat==="th"||e.stat==="hh")&&before[e.stat]!=null){const m=(S[e.stat]||0)-before[e.stat];if(m)d=m}const t=whyText(e,d);if(!t||seen.has(t))continue;seen.add(t);out.push({who:e.who,d,t})}return out}
+ const out=[],seen=new Set();for(const e of whyMerge(L)){let d=e.d;if((e.stat==="th"||e.stat==="hh")&&before[e.stat]!=null){const m=(S[e.stat]||0)-before[e.stat];if(m)d=m}const t=whyText(e,d,1);if(!t||seen.has(t))continue;seen.add(t);out.push({who:e.who,d,t})}return out}
 function whyRows(before){return whyRowsE(before).map(x=>x.t)}
 /* ONE SIEVE on the «Vì sao» row (owner OD 26/11 ~22:07Z (1) family, MAIN 167): her own lines, Thái hậu / Hoàng thượng, her household and every person
    still NAMED on the card (Được / Mất / Kèm rows, title) keep their reason; the reasons of other people (bystanders) show at most BAL.news.card.rowMax
