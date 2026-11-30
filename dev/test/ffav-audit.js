@@ -13,6 +13,18 @@ const HIDE='.kmov,#kroulw,#kroul,.kbd-roulette,#kdaytc,#klife,#title{display:non
  await p.goto(URL,{waitUntil:'load',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function',null,{timeout:0});await p.waitForTimeout(2500);
  await p.evaluate(LIB);await p.addStyleTag({content:HIDE});
  await p.evaluate(()=>{AA.reseed(2);AA.scen('cao');AA.restore(1)});const FK=await p.evaluate(()=>Object.keys(window.ffavAct||{}).filter(k=>ffavIs(k)));console.log('favour festivals',FK.join(' '));let bad=0,n=0;const tally={win:0,lose:0};
+ /* RV-E2-25 family checks (law 3 / 6): (a) the card's scene line never shows an unfilled «{A}» nor a G (gamble) / B (host a party) invitation this card
+    does not offer; (b) the Thái hậu gone → no «Thái hậu» in any face; (c) an NPC's named result (win rise, «bị Thái hậu quở», «bị chê vượt phận»,
+    «mất mặt») is her REAL change, named for her (not «→ ta») */
+ const fam=await p.evaluate(FK=>{const F=[];const G=/\{[A-Z]\}|rủ ngươi|ngươi có thể bày/;
+  for(const k of FK)for(let i=0;i<40;i++){AA.restore(1);Q.length=0;if(S.ffav){S.ffav.y={};S.ffav.nx=null}if(!ffavDay(k))continue;const m=Q[0];if(G.test(m.h))F.push(`${k}: scene line «${(m.h.match(/<p>([^<]*)<\/p>/)||[])[1]}»`);Q.length=0}
+  for(const k of FK.filter(k=>k!=="thanhtho"/* her own feast: never held once she is gone (festToday / festAt7) */)){AA.restore(1);S.thDead=1;Q.length=0;if(S.ffav){S.ffav.y={};S.ffav.nx=null}if(ffavDay(k)){for(const o of Q[0].opts)if(/Thái hậu/.test(o.x))F.push(`${k} thDead: «${o.n}» face names the Thái hậu`)}Q.length=0;S.thDead=0}
+  let lines=0;for(const k of FK)for(let i=0;i<25;i++){AA.restore(1);Q.length=0;if(S.ffav){S.ffav.y={};S.ffav.nx=null}const R0=new Map(rivals.filter(v=>v&&v.alive).map(v=>[v,{th:v.th||0,danh:v.danh||0,sung:v.sung||0}]));
+   ffavSim(k,null);const L=String((S.logs||[])[0]||"").replace(/<[^>]+>/g,"");
+   for(const [v,b0] of R0){const re=new RegExp(v.name+"(?: (?:bị Thái hậu quở|bị chê vượt phận|mất mặt))?: ([^;.]*)","g");let mm;while((mm=re.exec(L))){const seg=mm[1];if(/→ ta/.test(seg))F.push(`${k}: «${v.name}» line says «→ ta»: ${seg}`);
+     for(const [q,rx] of [["th",/Thái hậu → [^:]*: thiện cảm ([+-]\d+)/],["danh",/Danh ([+-]\d+)/],["sung",/Sủng ([+-]\d+)/]]){const x=seg.match(rx);if(x){lines++;const d=(v[q]||0)-b0[q];if(d!==+x[1])F.push(`${k}: ${v.name} ${q} line ${x[1]} real ${d}`)}}}}}
+  return {F,lines}},FK);
+ console.log(fam.F.length?'FAIL':'ok  ','family: scene lines / Thái hậu gone / NPC lines real ('+fam.lines+' NPC numbers checked)',fam.F.slice(0,6).join(' | '));if(fam.F.length||!fam.lines)bad++;
  for(const k of FK)for(let ti=0;ti<3;ti++)for(let sd=1;sd<=SEEDS;sd++){
   const pre=await p.evaluate(([k,ti,sd])=>{AA.reseed(sd*31+ti);AA.scen('cao');AA.restore(1);S.buoi=0;used=0;Q.length=0;S.ntk=null;if(S.ffav){S.ffav.y={};S.ffav.nx=null}try{$("modal").hidden=true}catch(e){}
     if(!ffavDay(k))return null;const m=Q[0];const o=m.opts[ti];
