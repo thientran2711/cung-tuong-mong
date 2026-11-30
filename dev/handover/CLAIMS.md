@@ -1018,3 +1018,4 @@ E2-FINISH (W4 notice-fix-w + W10 ev-decline-2 to RV READY) | review/notice-fix-w
 E2-N15-PHUC-4 (RV-E2-8 item 9 robot ±10 % + BAL.cd tune) | review/e-n15-phuc | session_01DgYSWkYSagxPSyDJLGLpgo (opus, Foreman E2 c2) | RUNNING | 30/11 15:24Z
 RV-D-1 (reviewer review/voice-sieve 7321eab2, ORDER MAIN 217) | review/voice-sieve-rvd | session_01964izDub7rivN5Bxj7XzQy (sonnet, Foreman D) | RUNNING | 30/11 15:35Z
 D-CHAIN (CHAIN-AUDIT CA-D1 Lời cảnh báo + CA-D3 plot on rival card + CA-D4 hộp bánh → news line) | review/d-chain | session_01964izGBDH3VwPa5GQSQu5r (opus, Foreman D) | RUNNING | 30/11 15:35Z
+RV-E2-22 (reviewer review/e2-night-flow 67dfccee) | reports/e2-night-flow-rv-e2.md | session_01DgYSWo4PhnC3SRH1ASmof3 (opus, Foreman E2 c2) | RUNNING | 30/11 15:40Z
