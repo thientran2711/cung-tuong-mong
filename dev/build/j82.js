@@ -143,7 +143,7 @@ function kg82ShowRes(html){kgPay();KG82.backPre=null;{const st=KG82.run&&KG82.ru
        each board's own hMax grows by the same factor (its shape stays its own); a board that still makes its column scroll gives the overflow back (kg82FitBack).
    Geometry knobs only (law 4: no game number here). */
 const KG82_FIT={gap:8,act:56,picMax:340};
-function kg82BarB(){try{return typeof ktbTop==="function"?Math.round(ktbTop()):0}catch(e){return 0}}
+function kg82BarB(){try{const h=document.querySelector(".hud");const r=h&&h.getClientRects().length?h.getBoundingClientRect():null;return r&&r.bottom>0?Math.round(r.bottom):0}catch(e){return 0}}
 function kg82TopSet(){try{const ov=document.getElementById("ov");if(ov)ov.style.setProperty("--kg82top",(kg82BarB()+KG82_FIT.gap)+"px")}catch(e){}}
 function kg82Room(box){try{const mg=box.closest("#kg82");if(!mg)return 0;kg82TopSet();const top=kg82BarB()+KG82_FIT.gap,bot=(innerHeight||800)-KG82_FIT.gap;
  /* chrome = the frame minus its play column + the column's other rows (header, rules, hud…); the picture column beside it stretches to any height, so it never counts */
@@ -160,6 +160,8 @@ function kg82Canvas(box,hRatio,hMax,hMin){const W=Math.max(240,Math.floor(box.cl
  const client=(x,y)=>{const b=cv.getBoundingClientRect();return{x:b.left+x*b.width/W,y:b.top+y*b.height/H}};
  return{cv,g,W,H,at,client}}
 (function(){const st=document.createElement("style");st.id="kg82-fit";st.textContent=`
+#ov:has(> #kg82){padding-top:var(--kg82top,12px)!important}
+#ov:has(> #kg82)>#kg82{max-height:calc(100dvh - var(--kg82top,12px) - ${KG82_FIT.gap}px)!important}
 :where(.kv2) #ov>#kg82.mg.kg82{max-width:calc(100% - ${2*KG82_FIT.gap}px)!important}
 :where(.kv2) #kg82 .kgbody.kgpic-on{grid-template-columns:minmax(150px,min(36%,${KG82_FIT.picMax}px)) minmax(0,1fr)!important}`;document.head.appendChild(st)})();
 const KG82_SILK={};
