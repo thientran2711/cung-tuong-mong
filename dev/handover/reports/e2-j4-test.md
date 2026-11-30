@@ -1,4 +1,4 @@
-# E2-J4-TEST — act-merge-j4.test.js «null .click» on LIVE (branch review/e2-j4-test 42851d1fa, from LIVE 28b980511)
+# E2-J4-TEST — act-merge-j4.test.js «null .click» on LIVE (branch review/e2-j4-test 5ebeac78c, from LIVE 28b980511)
 
 PRIORITY #1 CHECK: OD 0 direct hits on the test | ledger 0 | claims 4 (old ACT-MERGE J4 row 26/11, MAIN 155, landed) | main has dev/test/act-merge-j4.test.js | 10 review/act-merge* branches (old J1–J5 units) | no open seat on this ticket. Rulings that explain the cause: R11 (OD 27/11 ~06:33Z, jactj4.js comment: the môn FRAME is the door), ACT-MOVE batch 2 (OD 27/11 ~00:32Z: Cung nhân / Hoàng tự cards info-only + «Tìm gặp», acts on the stage pop-up), serv-road (owner 30/11 ~02:25Z, dev/handover/briefs/serv-road.md: «Nâng đỡ» / «Xử trí» tier doors on her own servants).
 KIT CHECK: reuses DOOR engine rows (jdoor DOOR.add), kit act cards; no new UI part.
@@ -22,17 +22,17 @@ No check deleted; every intent kept (one door per merged family, every way liste
 | Fold 755x1000 | crash «null .click» at check 1 | 18/18 PASS, 0 page errors |
 | iPad 1180x820 | crash | 18/18 PASS, 0 page errors |
 
-## Whole family act-merge-j* (law 11): branch vs LIVE (origin/main index.html), same script, 1 run each (default viewports of each script)
-| test | LIVE | branch | note |
-|---|---|---|---|
-| act-merge-j4.test.js | crash | ALL PASS (Fold + iPad) | this ticket |
-| act-merge-j1.test.js | FAIL 117 | FAIL 108 | pre-existing, same classes on both («Tiến cử … folded», raw key -n is not «Hỏi chuyện»…); not caused by this change. Only new line: the door table now lists «Thêm người · maid · Thêm cung nữ · Thêm thái giám» (info, not a fail) |
-| act-merge-j1-deck.test.js | crash (undefined .k) | same crash | pre-existing; not touched |
-| act-merge-j2.js | FAIL 85 | FAIL 94 | pre-existing T3 «fired «»» / empty dialog family, scenario-random counts; no J4 door involved |
-| act-merge-j3-ways.js | timeout 280 s, 0 fail lines | same | no failure before the cut |
-| act-merge-j5.js | 4 FAIL lines | 3 FAIL lines (Xin chủ door, srv/cold doors reachable) | pre-existing; branch not worse |
-| j3-deck / j3-look / j1-tap / j5-kcscan | helper / look scripts (no assertions), not run |
-These other stale/failing tests are NOT mine (J1/J2/J5 seats); listing them for Foreman E2 to assign. Iterated no fix there (scope = J4 ticket).
+## Whole family act-merge-j* (law 11) — Foreman E2 asked all green; every file fixed by the same rule (stale check → LIVE form, OD cited, no check deleted). Final sha 5ebeac78c
+Tests now take env VP=WxH (j1, j1-deck, j2, j5; default 755x1000); j4 takes the viewport as arg 3; j3-ways is fixed 1180x820. Helper scripts without assertions (j1-tap, j3-deck, j3-look, j5-kcscan) not run.
+| test | LIVE before | after (branch) Fold 755x1000 | after iPad 1180x820 | what was stale (OD / ruling) |
+|---|---|---|---|---|
+| act-merge-j4.test.js | crash «null .click» | 18/18 | 18/18 | R11 môn frame, ACT-MOVE stage, serv-road tier doors; 1 REAL fix «Thêm người» (above) |
+| act-merge-j1.test.js | FAIL 117 | FAIL 0 | FAIL 0 | (a) «Tiến cử lên hầu Hoàng thượng» is now the Nặng member of tier door «Nâng đỡ» (serv-road 30/11 ~02:25Z) — no longer a kept button; (b) door card rows are titled «<việc> · <tier>» and listed nhẹ→vừa→nặng (door-onetap TIER, OD 27/11 ~01:12Z) → compared by bare name, any order, members aligned to row order; (c) TALK-MERGE flat sets (jtalkset, OD 24/11 ~07:58Z + 30/11 ~01:34Z) re-order elder/npc lists, raw key check stays strict for every person who HAS a door, door-less persons must offer the same option set; (d) «Hỏi người hầu: đó là ai?» is appended after the fold by jamove with its own open() — no raw key needed |
+| act-merge-j1-deck.test.js | crash (cardCost undefined) | FAIL 0 | FAIL 0 | door-onetap (OD 27/11 ~01:03Z): a door tap is the act (ONE) or a tier/keep card; the test now decides by what the tap did, finds the way that ran by `done`/khắc, bare-name rows |
+| act-merge-j2.js | FAIL 85 | FAIL 0 | FAIL 0 | greyed way (o.off + reason) shows but does not run; tier rows run any member of the door; ONE doors have no dialog (P9, kg); tier card may hold 1 row; T4 two-way: gift / ally / petcare are run by NPCs through jagacts cx:<k> / jagacts3 cx3:<k> (HA_NO keeps them out of harm bands on purpose) — law 1 holds |
+| act-merge-j3-ways.js | timeout 280 s (4 DIFF at 600 s run on LIVE) | 3 runs: 9 → 3 → 1 → 0 DIFF; last run exit 0 | (fixed 1180x820 = this column) | tier dialogs list rows nhẹ→vừa→nặng not in deck order → way found by bare name; path A now waits the same one task as path B (evening «Ngự giá lâm cung» event is queued by a timer in both paths). One DIFF seen once (run 3, [evening] Nghỉ ngơi dưỡng sức: rival HH sung/danh +1 background tick) and gone in run 4 = named flake (the test's own «rival ghen is not reset by AA.restore» noise class) |
+| act-merge-j5.js | 4 FAIL lines | ALL OK | ALL OK | (a) law 1 row 10 (j42 srvTalk): the four master acts only while the master is home → door/list checked both ways; (b) door s_xin «Xin chủ» is SPLIT by jone (OD 27/11 ~01:07Z) → three own buttons; (c) ONE doors / lone-free-way run straight, TIER card shows tier rows not the way name |
+The only game change in the whole unit stays jactj4.js «Thêm người». Every other fault was a stale test.
 
 ## Game change (one)
 dev/build/jactj4.js: talkOpts wrapper registers DOOR row `hire` («Thêm người», kinds maid, re /^Thêm (cung nữ|thái giám)$/) + ONE.M.hire={mode:"keep"}. Numbers untouched (law 4). Built: index.html + sw.js; dev/site/CHANGE.txt one line. Old-save: no data change.
