@@ -95,10 +95,10 @@ ACT.banphe.f=(a,t)=>{const b=j78buyer(a,t);const n=etSellN(a,t,b);if(!b||n<1)ret
 /* her card lines (law 3: before the tap, what she pays, gets, may lose — real names and numbers) */
 function etOut(k,t){const W=t?j78who(t):"nàng";if(!t)return["",""];
  if(k==="muachung"){const x=etWant(S,t);const n=etBuyN(S,t,x);const B=BAL.evtrade.buy;
-  return[x===S?`lấy lại ${n} chứng cứ về ngươi, đốt đi · ${W} ${pvQuy(t,B.rel,"thiện cảm")}`:`nắm ${n} chứng cứ về ${x?j78who(x):"người ngươi ghét"} · ${W} ${pvQuy(t,B.rel,"thiện cảm")}`,
+  return[x===S?`nàng mất ${n} món đang nắm về ngươi, bị đốt · ${W} ${pvQuy(t,B.rel,"thiện cảm")}`:`nắm ${n} chứng cứ về ${x?j78who(x):"người ngươi ghét"} · ${W} ${pvQuy(t,B.rel,"thiện cảm")}`,
    x&&x!==S?`${W} không bán · có khi nàng bán cho ${j78who(x)} · ${pvOan(x,B.oan,`${j78who(x)} oán ngươi`)}`:`${W} không bán`]}
  if(k==="doichung"){const {x,y,n}=etSwap(S,t);const B=BAL.evtrade.swap;
-  return[(x===S?`lấy lại ${n} chứng cứ về ngươi, đốt đi`:`nắm ${n} chứng cứ về ${x?j78who(x):"người ngươi ghét"}`)+` · ${W} ${pvQuy(t,B.rel,"thiện cảm")}`,
+  return[(x===S?`nàng mất ${n} món đang nắm về ngươi, bị đốt`/* E2-EVID-DOOR-4 (law 3/11): the kit face read «lấy lại … đốt đi» as «Chứng cứ +, đốt đi»; jdback's wording, which the kit keeps */:`nắm ${n} chứng cứ về ${x?j78who(x):"người ngươi ghét"}`)+` · ${W} ${pvQuy(t,B.rel,"thiện cảm")}`,
    y&&y!==t?`${W} không đổi · có khi lộ ra · ${pvOan(y,B.oan,`${j78who(y)} oán ngươi`)}`:`${W} không đổi`]}
  return["",""]}
 for(const k of ET.k){try{Object.defineProperty(AOUT,k,{configurable:true,enumerable:true,get(){return etOut(k,typeof J78==="object"&&J78.cardV)}})}catch(e){}}

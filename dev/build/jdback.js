@@ -119,10 +119,10 @@ BANDS[1][2].push(...K3);
 /* her choice card when an NPC asks HER (the holder) to trade / sell back (saveable PEND, kit option rows) */
 PEND.dbask=pp=>{const a=RV(pp.a);if(!a||!a.alive||a.out||evG(S,a)<1)return null;const B=D();const k=pp.k;const c=dbTop(S,a);const n=dbN(k,a,S);const T=W(a);const tn=c?` (tội ${dbCName(a,c)})`:"";
  const swap=evG(a,S)>=1;/* she gets one of HIS pieces on her back in a trade */const p=k==="dbmua"?Math.min(dbPrice(a,S),Math.floor(a.bac||0)):0;
- const yes=k==="dbdoi"?{n:"Nhận đổi",fx:{},x:`tốn: trả ${T} ${n} chứng cứ${tn} · thành: <span class="g">${swap?`${T} trả 1 chứng cứ về ngươi`:`${T} nợ ngươi một ân`}</span>`,
+ const yes=k==="dbdoi"?{n:"Nhận đổi",fx:{},x:`tốn: trả ${T} ${n} chứng cứ${tn} · thành: <span class="g">${swap?`nàng mất 1 món đang nắm về ngươi`/* E2-EVID-DOOR-4 (law 3/11): «${T} trả 1 chứng cứ về ngươi» read «Chứng cứ về ${T} +» (the wrong person) */:`${T} nợ ngươi một ân`}</span>`,
    go:()=>{const got=dbTake(S,a,n,c,"đổi chác");let r="";if(swap){dbTake(a,S,1,dbTop(a,S),"đổi chác");r=`${T} trả lại 1 chứng cứ về ngươi`}else{q72DebtAdd(dbQA(a),1);r=`${T} nợ ngươi một ân`}log(`Ngươi đổi chác với ${T}: trả ${got} chứng cứ về nàng; ${r}.`)}}
   :{n:"Bán lại",fx:{},x:`tốn: trả ${T} ${n} chứng cứ${tn} · thành: <span class="g">Bạc +${p}</span>`,go:()=>{ap(a,{bac:-p});apply({bac:p});const got=dbTake(S,a,n,c,"mua lại");log(`Ngươi bán lại ${got} chứng cứ về ${T}, được ${p} lượng bạc.`)}};
- const no={n:k==="dbdoi"?"Không đổi":"Không bán",fx:{},x:`giữ ${evG(S,a)} chứng cứ về ${T} · kèm: ${pvOan(a,B.askOan,`${T} oán ngươi`)}`,go:()=>{oanAdd(a,S,B.askOan);if(k==="dbmua")dbKnow(S,a);log(`Ngươi không chịu ${k==="dbdoi"?"đổi chác":"bán lại"} chứng cứ về ${T}.`)}};
+ const no={n:k==="dbdoi"?"Không đổi":"Không bán",fx:{},x:`vẫn nắm ${evG(S,a)} chứng cứ về nàng · kèm: ${pvOan(a,B.askOan,`${T} oán ngươi`)}`,go:()=>{oanAdd(a,S,B.askOan);if(k==="dbmua")dbKnow(S,a);log(`Ngươi không chịu ${k==="dbdoi"?"đổi chác":"bán lại"} chứng cứ về ${T}.`)}};
  return{who:pv(a),t:`<p>${Wc(a)} ${k==="dbdoi"?"ngỏ ý đổi chác":`mang ${p} lượng bạc đến xin mua lại`} chứng cứ ngươi nắm về nàng.</p>`,o:[yes,no]}};
 /* ---------- the Chứng cứ panel (j79 kitEvidencePanel): «Nàng nắm chứng cứ về ngươi» + the three tiers, same kit rows as «Dùng chứng cứ» ---------- */
 function dbActs(v){if(!S||!v||v===S||evG(v,S)<1)return[];return K3.map(k=>{const L=dbInfo(k,S,v);const why=dbWhy(k,S,v)||(typeof whyTime==="function"?whyTime(typeof harmK==="function"?harmK(v,k):BAL.time.cost.harm):"")||"";
