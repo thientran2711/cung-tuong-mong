@@ -1018,7 +1018,7 @@ E2-FINISH (W4 notice-fix-w + W10 ev-decline-2 to RV READY) | review/notice-fix-w
 E2-N15-PHUC-4 (RV-E2-8 item 9 robot ±10 % + BAL.cd tune) | review/e-n15-phuc | session_01DgYSWkYSagxPSyDJLGLpgo (opus, Foreman E2 c2) | RUNNING | 30/11 15:24Z
 RV-D-1 (reviewer review/voice-sieve 7321eab2, ORDER MAIN 217) | review/voice-sieve-rvd | session_01964izDub7rivN5Bxj7XzQy (sonnet, Foreman D) | DONE PASS 9465e62e, archived | 30/11 15:35Z
 D-CHAIN (CHAIN-AUDIT CA-D1 Lời cảnh báo + CA-D3 plot on rival card + CA-D4 hộp bánh → news line) | review/d-chain | session_01964izGBDH3VwPa5GQSQu5r (opus, Foreman D) | DONE SSK 734b2c22 (on d-evid-door a0eed564), archived | 30/11 15:35Z
-RV-E2-22 (reviewer review/e2-night-flow 67dfccee) | reports/e2-night-flow-rv-e2.md | session_01DgYSWo4PhnC3SRH1ASmof3 (opus, Foreman E2 c2) | RUNNING | 30/11 15:40Z
+RV-E2-22 (reviewer review/e2-night-flow 67dfccee) | reports/e2-night-flow-rv-e2.md | session_01DgYSWo4PhnC3SRH1ASmof3 (opus, Foreman E2 c2) | DONE FAIL ab2a973c (archived) | 30/11 15:40Z
 | CLAIM B-KIT-TALK-2 (kit-talk-log keeper fix kitNameRank speaker + re-merge kit-tier-rows-r5 + K-TALK-API/HOLD/CARD/TAG for EV-TALK) | review/kit-talk-log | FOREMAN B child 3 session_01N1tNP4xbhZ7FChxNy4RCDN (seat opening) | RUNNING | 30/11 16:05Z |
 | CLAIM LC51 unit takeover (lc51-bundle f500fb80: act card TALK-MERGE rows FAIL 11, kk89b-wheel7, kk84 ring tags, kit-ring-item, kit-no-overlap; rebase on LIVE 5b9b98301) | review/lc51-b | FOREMAN B child 3 session_01N1tNP4xbhZ7FChxNy4RCDN (seat B-LC51-UNIT opening) | RUNNING | 30/11 16:05Z |
 | CLAIM WEAR-ROW plaques ticket (pop/panel/board person card plaques stay inside card floor, whole group) | review/kit-wear-plaque | FOREMAN B child 3 session_01N1tNP4xbhZ7FChxNy4RCDN (seat B-KIT-WEAR, opens when a seat frees) | CLAIMED | 30/11 16:05Z |
@@ -1047,3 +1047,4 @@ RV-E2-28 (reviewer review/e2-home-guest 792e716f + small check review/le1-test-g
 EV-CHOICE3-2 (fix RV-D-2 FAIL 1..4: bạc-only tiers, draw-time picks, purse cap per L2897, real taps) | review/ev-choice3-r2 | session_01964izFYTvxkoH485qSMAKx (opus, Foreman D) | RUNNING | 30/11 19:20Z
 RV-E2-29 (reviewer review/e2-ev-tier7 e5d8e332) | reports/e2-ev-tier7-rv-e2.md | session_01DgYSWm15Da7Ls1AWdjQJJF (opus, Foreman E2 c4) | RUNNING | 30/11 19:20Z
 RV-E2-30 (reviewer review/e2-ht-seeks 2aa7b4be, on N17 60ebad77) | reports/e2-ht-seeks-rv-e2.md | session_01DgYSWkerJUDZjEe6m2mVUg (opus, Foreman E2 c4) | RUNNING | 30/11 19:21Z
+E2-NIGHT-FLOW-2 (fix RV-E2-22 FAIL: FIX-6 hook 95 next-dead stale S.mg + preg-roads rerun) | review/e2-night-flow (base e2-night-flow-rv-e2 ab2a973c) | session_01DgYSWoeWJ3cG9scY5p1H6R (opus, Foreman E2 c4) | RUNNING | 30/11 19:27Z
