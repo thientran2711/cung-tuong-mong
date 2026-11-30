@@ -45,3 +45,15 @@ Branch review/e2-excess from origin/main 5b9b9830; head b6f9b0318f (3 commits; s
 Law 11 family scan (all kitNotice texts, 3 lives): the other repeats are separate real events («X sai người sang», «<hầu> đã về: có tin báo») or one call 3× in the same instant that the kit already merges (same id + same line = no new chip). No other member.
 Tests: dev/test/accr-once.js (new) Fold + iPad PASS (LIVE FAIL 0,1,2,3,4,5 / A↔B 6) · accuse-ready Fold + iPad PASS · kit-notice-hold PASS · dayq-hold FAIL 2 «N2×next-tap card not painted first» = SAME on LIVE 5b9b9830 (pre-existing, not this unit). act-audit / find-ability: no door, button or tab changed (notices only) → n/a. Old save: S.accrN keys unchanged in format; a stale key whose charge is no longer full is dropped on the first sync.
 Kit: only kitNotice / kitNoticeDrop (law 9). Words: no new player text.
+
+## Page crash (Foreman E2 c3 order: rerun the crashed seeds ALONE)
+F7 (Fold seed 7, crashed buổi 114) and F11 (Fold seed 11, crashed buổi 41) rerun ONE life at a time on LIVE (site build s 9518def8+, b 9bbe376561ce), no recorder: C7 → buổi 130, C11 → buổi 60, **no crash**, dead buttons 0, stuck 0 (C11 2 harness/two-tap notes, not crashes). Verdict: **memory from 4 parallel lives on 4 cores**, not a play-stopper; no FOR MAIN line.
+
+## HANDOVER (worker stops here; Foreman E2 opens the reviewer for b6f9b0318f)
+- DONE: table (rows 1–14) · unit rows 11+12 RV READY review/e2-excess b6f9b0318f (built on LIVE 5b9b9830; LIVE has since moved to d127a760 — restack built-only at landing, source diff = jaccr.js + jdayq.js + jbal2.js + dev/test/accr-once.js) · crash check.
+- WAITING FOR MAIN (nothing coded, nothing on the branch):
+  - Row 4 Hoàng tự: merge «Hôn sự» + «Quý tộc kén rể · kén dâu» into one «Hôn sự» (5 → 4 sub-tabs). MAIN rules: merge yes/no. Ready to build: the .ksub row of the kid tab; the empty card «chưa có con» stays (L2105/L2109).
+  - Rows 5 + 6 «hide at 0»: Mệnh truyện «Đã qua 0» and Tư trang item tabs «Lễ vật 0 · Thư từ 0 · Tác phẩm 0» shown only from their first entry. MAIN rules: is a 0 tab allowed to hide, given L2608 «keep all rows, nothing hidden» (which is about result rows)? Plus row 6b: «Tác phẩm» is both a Tư trang item tab and Tài nghệ › Tác phẩm; which one stays?
+  - Row 7 Hành sự: a filter tab only when it holds ≥ BAL.pane.catMin (2) cards (8 → 6 now: «Y dược 1», «Buôn bán 1» stay under «Tất cả»). MAIN rules yes/no.
+  - Each is a kit tab row (.ksub / .pctabs.kcattabs) → kit only (law 9), find-ability re-run btn-count-3011/v2/path.js Fold + iPad after.
+- Tools for the next seat: reports/e2-excess/ (tabs.js, stage.js, run4.sh, notice-log.js, ex2.py); scratch h.js = btn-count-3011/v2/h.js with its path changed to the repo.
