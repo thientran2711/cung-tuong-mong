@@ -72,33 +72,46 @@ function twinNpc(v,loss,rk,t){if(!twinOn()||!loss||!(loss.bac>0)||(v&&v.bac||0)>
 /* j67 hồi ways carry no tier field: the tier of a bạc way = its place among the hồi's bạc ways by Bạc (cheapest = NHẸ, ties keep the
    hồi's order, a 4th and later = NẶNG); a hồi with ONE bạc way has nothing to rank → no tier (the whole span, as before) */
 function tier67(sil){if(sil.length<2)return sil.map(()=>null);const ix=sil.map((o,i)=>i).sort((a,b)=>(-sil[a].c.bac)-(-sil[b].c.bac)||a-b);const top=[].concat(BAL.altK.sucMax).length-1,t=[];ix.forEach((i,r)=>t[i]=Math.min(top,r));return t}
-/* E2-EV-TIER7 law-2 guard (ONE FLAT SET ≤3 + «look-alike buttons with the same result kind merge» + L2897 «outcome details KEPT; the game picks
-   the variant best for her»): a hồi that shows MORE than 3 ways (79 hand-written road hồi: 4–6) shows 3 buttons. The two most alike ways (same
-   ending, same stance flag, shared Được / Tốn kinds; ties: the nearer pair in the hồi's order) join, again until 3 are left; each joined group is ONE
-   button = the variant best for her when the hồi is first shown (every Tốn payable, then a road to a «win» ending, then the best odds, then the lighter
-   Tốn, then a random one of the equal variants), kept on the thread
-   (A.mg[beat]) so the face, the tap and a reload read the same way; the other variants stay real (another life / another moment shows them). */
-function mgSim67(x,y){const ks=o=>Object.keys(o||{});const sh=(p,q)=>ks(p).filter(k=>ks(q).includes(k)).length;
- return (JSON.stringify(x.e||null)===JSON.stringify(y.e||null)?3:0)+((x.f||"")===(y.f||"")?2:0)+sh(x.w,y.w)+sh(x.c,y.c)}
-function mg67(A,b,L){if(!BAL.mg67||L.length<=BAL.mg67.max)return L;const bid=beatId67(A,b);A.mg=A.mg||{};const sig=L.map(o=>plain(String(typeof o.n==="function"?"":o.n||""))).join("|");
- let K=A.mg[bid];if(!K||K.sig!==sig){let G=L.map((o,i)=>[i]);while(G.length>BAL.mg67.max){let best=null;
-   for(let p=0;p<G.length;p++)for(let q=p+1;q<G.length;q++){let v=0;for(const i of G[p])for(const j of G[q])v=Math.max(v,mgSim67(L[i],L[j]));if(!best||v>best[0]||v===best[0]&&q-p<best[2]-best[1])best=[v,p,q]}
-   G[best[1]]=G[best[1]].concat(G[best[2]]);G.splice(best[2],1)}
-  const pick=g=>{const pay=o=>Object.entries(o.c||{}).every(([k,v])=>!(v<0)||k==="bac"||(S[k]==null)||(S[k]+v>=0));const od=o=>{try{const x=typeof o.o==="function"?o.o(A):o.o;return x==null?80:+x||0}catch(e){return 0}};const ton=o=>Object.values(o.c||{}).reduce((t,v)=>t+Math.abs(v<0?v:0),0);
-   const win=o=>[].concat(o.e||[]).includes("win")?1:0;const rnd=g.map(()=>Math.random());/* equal variants: a random one, kept on the thread (another life shows another) */
-   return g.map((i,x)=>[i,rnd[x]]).sort(([i,ri],[j,rj])=>(pay(L[j])-pay(L[i]))||(win(L[j])-win(L[i]))||(od(L[j])-od(L[i]))||(ton(L[i])-ton(L[j]))||(ri-rj))[0][0]};
-  K=A.mg[bid]={sig,k:G.map(pick).sort((x,y)=>x-y),g:G}}
- return K.k.map(i=>Object.assign({},L[i],{mg67:K.g.find(g=>g.includes(i)).length}))}
+/* E2-EV-TIER7 law-2 guard, r2 (RV-E2-29 items 1–2; law 2 «keep every FEATURE — merging removes same-tier duplicates only», «look-alike buttons
+   with the same result kind merge», ONE FLAT SET ≤3; L2897 «outcome details KEPT; the game picks the variant best for her»):
+   a hồi that shows MORE than 3 of its ways (BAL.mg67.max) joins ONLY
+   (1) its hand-tiered pairs (MG67H, below: two ways of the SAME tier — same endings / same result kind, same kind of act — read one by one from
+       the road text; the rest of the hồi is its other tier(s)), one pair at a time while it still shows more than 3, and
+   (2) true duplicates (the same way twice: same name, same endings, same stance flag; never a ✦ rare way).
+   Never a forced join: a hồi still above 3 after that keeps every way (its content goes to MAIN, report e2-ev-tier7 «FOR MAIN content ruling»).
+   Each joined group = ONE button = the variant best for her when the hồi is first shown (one she can pay → the better ending → more Được →
+   better odds → lighter Tốn → a random one of equals), kept on the thread A.mg[beat] (v:2) so the face, the tap and a reload read the same way;
+   the other variant stays real (another life / another moment shows it). The ORIGINAL way objects are returned (jroad rdHpTag / hpNo find a way
+   by identity in b.o; a copy made by a later wrapper carries src67 → its original). */
+const MG67H={"tt_co_11.x1":[[1,3]],"dtq_bien_7.x1":[[1,2]],"dtq_binh_10.t1":[[1,2]],"pt_hai.c1":[[0,1]],"pt_su_5.c1":[[0,1]],"pt_su_6.c1":[[0,1]],
+ "pt_su_7.c1":[[0,1]],"pt_su_9.c1":[[0,1]],"pt_su_11.c1":[[0,1]],"pt_tang.c1":[[1,2]],"pt_tang_5.c1":[[1,2]],"pt_tang_9.c1":[[0,3]],"pt_dang_7.c2":[[0,1]],
+ "ch_co_5.x1":[[0,2]],"ch_co_7.x1":[[1,2]],"ch_co_11.x1":[[0,1]],"ch_benh_6.x1":[[1,2]]};
+function src67(o){return o&&o.src67||o}
+function mgNm67(A,o){try{return plain(String(typeof o.n==="function"?o.n(A):o.n||""))}catch(e){return""}}
+function mgDupe67(A,x,y){if(x.rare||y.rare)return false;const n=mgNm67(A,x);return !!n&&n===mgNm67(A,y)&&JSON.stringify(x.e||null)===JSON.stringify(y.e||null)&&(x.f||"")===(y.f||"")}
+function mg67(A,b,L){if(!BAL.mg67||L.length<=BAL.mg67.max)return L;const bid=beatId67(A,b);A.mg=A.mg||{};const sig=L.map(o=>mgNm67(A,o)).join("|");
+ let K=A.mg[bid];if(!K||K.sig!==sig||K.v!==2){const raw=o=>Array.isArray(b.o)?b.o.indexOf(src67(o)):-1;let G=L.map((o,i)=>[i]);const join=(p,q)=>{G[p]=G[p].concat(G[q]);G.splice(q,1)};
+   for(const hg of MG67H[A.a+"."+bid]||[]){if(G.length<=BAL.mg67.max)break;const m=G.map((g,p)=>g.some(i=>hg.includes(raw(L[i]))&&!L[i].rare)?p:-1).filter(p=>p>=0);if(m.length===2)join(m[0],m[1])}
+   for(let p=0;p<G.length;p++)for(let q=G.length-1;q>p;q--)if(G[p].every(i=>G[q].every(j=>mgDupe67(A,L[i],L[j]))))join(p,q);
+   const ER={win:3,win2:3,mid:2,lose:1};const pick=g=>{const pay=o=>Object.entries(o.c||{}).every(([k,v])=>!(v<0)||(k==="bac"?(S.bac||0)+v>=0:(S[k]==null)||(S[k]+v>=0)));
+    const od=o=>{try{const x=typeof o.o==="function"?o.o(A):o.o;return x==null?80:+x||0}catch(e){return 0}};const ton=o=>Object.values(o.c||{}).reduce((t,v)=>t+Math.abs(v<0?v:0),0);
+    const end=o=>ER[[].concat(o.e||[])[0]]||0;const get=o=>Object.values(o.w||{}).reduce((t,v)=>t+(v>0?v:0),0);const rnd=g.map(()=>Math.random());
+    return g.map((i,x)=>[i,rnd[x]]).sort(([i,ri],[j,rj])=>(pay(L[j])-pay(L[i]))||(end(L[j])-end(L[i]))||(get(L[j])-get(L[i]))||(od(L[j])-od(L[i]))||(ton(L[i])-ton(L[j]))||(ri-rj))[0][0]};
+  K=A.mg[bid]={v:2,sig,k:G.map(pick).sort((x,y)=>x-y),g:G}}
+ return K.k.map(i=>L[i])}
 BAL.mg67={max:3};
 (function(){const o0=opts67;opts67=function(A,b){let L=o0.apply(this,arguments);try{if(!v267()||!A||!b||!Array.isArray(L))return L;L=mg67(A,b,L);
- L=L.map(o=>o&&o.c&&typeof o.c==="object"&&o.c.bac<0?Object.assign({},o,{c:Object.assign({},o.c,{bac:price67(o.c.bac)}),c0:o.c.bac}):o);
+ L=L.map(o=>o&&o.c&&typeof o.c==="object"&&o.c.bac<0?Object.assign({},o,{c:Object.assign({},o.c,{bac:price67(o.c.bac)}),c0:o.c.bac,src67:src67(o)}):o);
  const silver=L.filter(o=>o.c&&o.c.bac<0);if(!silver.length)return L;const bid=beatId67(A,b);
  const hand=ALT67[A.a+"."+bid]||[];const tr=tier67(silver);const alts=hand.concat(twinOn()?silver.slice(hand.length).map((o,j)=>altOf67(A,bid,o,silver.length>1,tr[j+hand.length])):hand.length?[]:[altOf67(A,bid,silver[0])]).map(x=>Object.assign({},x,{alt67:1}));
  return L.concat(alts.filter(x=>{try{return oNeed67(x)}catch(e){return true}}))}catch(e){console.error("jstory opts",e);return L}}})();
 /* ---------- the dialog: label, pledge option, "để sau" ---------- */
 function quest67(){try{return (QUEST67[S.origin.k]||QUEST67.tt).t}catch(e){return"Mệnh truyện"}}
 function title67(A){if(!A)return"Mệnh truyện";const main=A===S.st.M;return `${main?"Chính tuyến":"Phụ tuyến"} · ${main?quest67():ARC67[A.a].t} · ${lab67(A)}`}
-function pl67(){const P=S&&S.pl67;if(!P)return null;let A=null;try{A=th67(P.t)}catch(e){}if(!A||A.a!==P.a||A.cur!==P.b||A.done){S.pl67=null;return null}return P}
+function pl67(){const P=S&&S.pl67;if(!P)return null;let A=null;try{A=th67(P.t)}catch(e){}if(!A||A.a!==P.a||A.cur!==P.b||A.done){S.pl67=null;return null}
+ /* E2-EV-TIER7 r2: a pledge saved while the hồi showed 4–6 ways keeps its index; re-find its way by name (mg67 may show fewer), else drop it */
+ try{const O=opts67(A,beatDef67(A,P.b)),nm=o=>o?plain(fill67(o.n,A)):"";if(nm(O[P.i])!==P.n){const j=O.findIndex(o=>!o.alt67&&nm(o)===P.n);if(j<0){S.pl67=null;return null}P.i=j}}catch(e){}
+ return P}
 (function(){const p0=PEND.j67;PEND.j67=function(p){const d=p0.apply(this,arguments);try{if(!d||!v267())return d;const A=th67(p.t);if(!A)return d;const b=beatDef67(A,p.b);const O=opts67(A,b);
  d.t=String(d.t).replace(/^<b>([^<]*)<\/b> <span class="past">· hồi \d+\/\d+<\/span>/,(m,x)=>`<b>${(pos67(A)||{}).c?`Chương ${pos67(A).c} · `:""}${x}</b>`);
  const P=pl67();

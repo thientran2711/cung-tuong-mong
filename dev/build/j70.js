@@ -300,6 +300,31 @@ window.j70Wants=j70Wants;
   try{if(j70On()&&k==="spy"&&v){const p=j70().pl.find(p=>!p.end&&p.a===v.id&&!p.kn);if(p&&roll(50)){p.kn=1;p.dig=1;p.kt.push(tellOf70(p,p.pg));p.pend=p.t==="me"?"seen":"npc";noteAdd(v.id,`dò la ra: nàng đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}`);log(`Dò la ra: ${v.name} đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}.`)}}}catch(e){console.error(e)}
   return r}})();
 function start70(v,k){const d=mkP("j70start",{v:v.id,k});return{t:"Bày mưu",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,kit:{kind:"choice",title:"Bày mưu",subject:v,facts:pfacts70(d.t)}}}
+/* E2-EV-TIER7 r2: a route's Tốn on the tier scale (j70c ton70, BAL.j70c.tier.pts) */
+function ton70Of(r){try{return typeof j70Tier==="function"?j70Tier(r).ton:0}catch(e){return 0}}
+/* the twin of «<act> ngay» (law 2: a bạc road always has another road of matching tier): the same act at once, its Bạc paid as Sức of its tier
+   (jstory twinSuc, the same rule as every twin). S.nb70 = {pr, t} marks her flow (pr = the price the act really asks, jecon econSchemePrice);
+   while it is set, the act's own Bạc checks (ACT ok, jtamco econLack / econRoadOk) see that price lent, and the act's own run (ACT f) gets it lent
+   and takes back what it spent, paying Sức instead — all inside the check / the run, so her Bạc never moves and the Sổ ghi writes only the Sức
+   (law 3); the act's costs and rules stay ONE core (law 4). Sent as an errand (jptime), the errand carries the mark to its landing; a flow left
+   without running (Thôi) drops the mark. Saved with the life. */
+function nbLend70(fn,self,args){const N=S&&S.nb70;if(!N)return fn.apply(self,args);S.bac=(S.bac||0)+N.pr;try{return fn.apply(self,args)}finally{S.bac-=N.pr}}
+function nbRun70(f0,self,args){const N=S&&S.nb70;delete S.nb70;const b1=(S.bac||0)+N.pr;S.bac=b1;let r;try{r=f0.apply(self,args)}finally{const d=(S.bac||0)-b1,paid=Math.min(N.pr,Math.max(0,-d));S.bac=b1+d+paid-N.pr;
+  if(paid>0){const s=twinSuc(paid,null,N.t);apply({suc:-s});log(`Không dùng bạc: ngươi bỏ sức thay ${paid} bạc (Sức -${s}).`)}}return r}
+function nbWire70(){try{for(const k in OWN70){const A=ACT[k];if(!A||A.__nb70)continue;const o0=A.ok,f0=A.f;
+   A.ok=function(a){return a===S&&S&&S.nb70?nbLend70(o0,this,arguments):o0.apply(this,arguments)};A.f=function(a){return a===S&&S&&S.nb70?nbRun70(f0,this,arguments):f0.apply(this,arguments)};A.__nb70=1}
+  for(const n of ["econLack","econRoadOk"])if(typeof window[n]==="function"&&!window[n].__nb70){const g=window[n];window[n]=function(a){return a===S&&S&&S.nb70?nbLend70(g,this,arguments):g.apply(this,arguments)};window[n].__nb70=1}
+  if(typeof ptHarmSend==="function"&&!ptHarmSend.__nb70){const s0=ptHarmSend;ptHarmSend=function(){const r=s0.apply(this,arguments);try{const N=S&&S.nb70;if(r&&N){const x=ptZ()[ptZ().length-1];if(x&&x.kind==="harm"){x.a.nb70=N;delete S.nb70}}}catch(e){}return r};ptHarmSend.__nb70=1}
+  if(typeof ptLand==="function"&&!ptLand.__nb70){const l0=ptLand;/* outermost (jtamco wraps ptLand later: re-wired on the next render) */
+   ptLand=function(x){const N=x&&!x.back&&x.a&&x.a.nb70;if(!N||!S)return l0.apply(this,arguments);delete x.a.nb70;S.nb70=N;try{return l0.apply(this,arguments)}finally{delete S.nb70}};ptLand.__nb70=1}}catch(e){console.error("nbWire70",e)}}
+function twinNow70(v,k,A,bac,t){const suc=twinSuc(bac,null,t);const c0=Object.assign({},A.c||{});delete c0.bac;c0.suc=(c0.suc||0)-suc;
+ const c=ch70(twinN(`${A.n} ngay, không đợi thời cơ`),{wt:[G70(A.x&&!/^cần|^lộ/.test(A.x)?A.x:A.n)],lt:[R70("dễ bị lộ, nàng nắm chứng cứ")],k:[R70(fmt(c0))]});
+ c.go=()=>{nbWire70();S.nb70={pr:Math.max(bac,(typeof econSchemePrice==="function"&&econSchemePrice(k,S,v))||0),t};window.__j70inst=1;
+  try{doAct(rivals.indexOf(v),k)}finally{window.__j70inst=0;setTimeout(()=>{try{if(S&&S.nb70&&!Q.length)delete S.nb70}catch(e){}},0)}};
+ /* its face = the act's own card line (jsgame sgLine, as «ngay»), with the twin's Tốn: no Bạc, Sức of its tier (law 3) */
+ try{const o0=A.o?oddsCl(actOdds(S,v,k)):null;if(o0!=null)c.p=o0;if(typeof sgLine==="function"&&o0!=null){c.x=sgLine(v,k,word(o0),fmt(c0));c.showOut=true}}catch(e){}
+ c.tier=t;c.twin=1;c.ng70=1;return c}
+(function(){const r0=render;render=function(){const x=r0.apply(this,arguments);try{nbWire70();if(S&&S.nb70)setTimeout(()=>{try{if(S&&S.nb70&&!Q.length)delete S.nb70}catch(e){}},0)}catch(e){}return x}})();
 PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const k=pp.k;const o0=A.o?(()=>{try{return oddsCl(actOdds(S,v,k))}catch(e){return null}})():null;const O=[];
  const now=ch70(`${A.n} ngay, không đợi thời cơ`/* WORD-CLEAR #4 */,{p:o0,wt:[G70(A.x&&!/^cần|^lộ/.test(A.x)?A.x:A.n)],lt:[R70("dễ bị lộ, nàng nắm chứng cứ")],k:A.c&&Object.keys(A.c).length?[R70(fmt(A.c))]:[]});now.go=()=>{window.__j70inst=1;try{doAct(rivals.indexOf(v),k)}finally{window.__j70inst=0}};if(o0==null)now.x=`thành: ${G70(A.x||A.n)} · kèm: ${R70("dễ bị lộ")}${A.c&&Object.keys(A.c).length?", "+R70(fmt(A.c)):""}`;/* NB-a: the act card's own line (jsgame sgLine → actLineRaw, target v): every thành / hỏng / bị phát giác number it applies */try{if(typeof sgLine==="function"&&o0!=null){now.x=sgLine(v,k,word(o0),fmt(A.c)||"không tốn bạc");/* W9: the act's own card, shown in full (KIT 6b showOut) like the act list: as a hidden-outcome hint the kit misread it (her «thêm thể diện» from the target's Danh −8, «không tốn bạc» as a gain, the sent maid's «bị đánh chết» as «mất mạng») */now.showOut=true}}catch(e){}O.push(now);
  const AO=(()=>{const pv=J78.cardV;J78.cardV=v;try{const L=AOUT[k];return L?[L[0]||"",L[1]||""]:["",""]}catch(e){return["",""]}finally{J78.cardV=pv}})();
@@ -311,11 +336,21 @@ PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const 
  const card=(x,nb)=>{const m=x.m,r=x.r,M=M70[m];const o1=oddsOf70(S,v,M.k,J70CFG.prep+6+(r.acc?8:0));const pw=payWin70(M,r)&&!nb;
    const c=ch70(`Bày mưu: ${nb?twinN(r.n.toLowerCase()):r.n.toLowerCase()}`,{c:nb?{suc:-twinSuc(r.bac,null,x.i)}:r.bac&&!pw?{bac:-r.bac}:{},need:pw?[{t:`cần ${r.bac} bạc`,ok:(S.bac||0)>=r.bac}]:undefined,wt:[G70(`chuẩn bị ${r.need} tuần, chờ ${OPP70[M.opp[0]].n}`),G70(o1!=null?`lúc ra tay: ${word(o1)}`:"dễ thành hơn")].concat(AO[0]?[G70(`thành: ${AO[0]}`)]:[]),k:(AO[1]?[R70(`ra tay mà hỏng: ${AO[1]}`)]:[]).concat([R70(`dấu vết: ${r.tl[0].replace(/nạn nhân/g,v.name)}`),R70(`${v.name} có thể phát hiện: mưu khó thành hơn, có khi nàng nắm ${balAb(seeEv70())} chứng cứ`)]).concat(pw?[R70(`Bạc -${r.bac} chỉ khi ${r.win?"mưu thành":"người ấy nhận"}`)]:[])});
    c.go=()=>{if(!canNew70("me",v.id)){log("Ngươi đang theo đuổi đủ mưu rồi.");return}spend(2);const p=newPlot70(S,v,m,r.id,"own",nb?{nb:1}:undefined);if(p&&!p.end)log(`Ngươi bắt đầu bày mưu ${M.n.toLowerCase()} nhắm vào ${v.name}: ${r.n.toLowerCase()}.`);if(p&&p.pend==="ownfail"){push70(p,true)}};c.tier=x.i;if(nb)c.twin=1;return c};
- /* E2-EV-TIER7 (law 2 ONE FLAT SET ≤3): «<act> ngay» is the NHẸ button (no prep, most easily caught); the ladder's two lighter routes are ONE VỪA
-    button (L2897: the variant best for her — one she can pay, else the lighter; the other stays a real route of the method), its NẶNG route the NẶNG one.
-    The bạc twins stay after them (her choice how to pay, law 2) until the kit plaque has a pay-with switch (KIT REQUEST, E2-EV-TIER7). */
- if(!busyOwn){let L=LD.slice();if(O.length+L.length>3&&L.length>=2){const pay=x=>!x.r.bac||(S.bac||0)>=x.r.bac?1:0;const k=pay(L[1])>pay(L[0])?1:0;L.splice(1-k,1)}
-  for(const x of L)O.push(card(x,0));if(typeof twinOn==="function"&&twinOn())for(const x of L)if(x.r.bac)O.push(card(x,1))}
+ /* E2-EV-TIER7 r2 (law 2 ONE FLAT SET ≤3, «cost and result rise together by tier», «a bạc road always has another road of matching tier»;
+    RV-E2-29 item 3): «<act> ngay» has NO tier by fiat — its tier follows its Tốn on the SAME BAL scale as the routes (BAL.j70c.tier.pts: no prep
+    weeks, the act's Bạc band; cut → NHẸ · VỪA · NẶNG). The buttons stand in tier order (Tốn rising); ngay and a route of the SAME tier are
+    ONE button (never two buttons inside one tier) (L2897: the variant best for her — one she can pay, the act itself before a route of the same tier, else the lighter
+    Tốn; the other stays real: a route of the method / the act in the act list). A ngay whose act costs Bạc gets its twin «…, không dùng bạc» (Sức
+    of its tier, jstory twinSuc) like every bạc route, after the ladder, until the kit plaque has a pay-with switch (KIT REQUEST, E2-EV-TIER7). */
+ const ngB=-((A.c&&A.c.bac)||0),TTc=BAL.j70c.tier;const ngTon=(()=>{let bk="0";for(const q in BAL.j70c.bac)if(ngB>=BAL.j70c.bac[q]&&BAL.j70c.bac[q]>=BAL.j70c.bac[bk])bk=q;return TTc.pts.bac[bk]||0})();
+ const ngT=TTc.cut.filter(c=>ngTon>=c).length;now.tier=ngT;now.ng70=1;
+ const payR=x=>!x.r.bac||payWin70(M70[x.m],x.r)||(S.bac||0)>=x.r.bac?1:0;
+ let It=[{ng:1,t:ngT,ton:ngTon,pay:(S.bac||0)>=ngB?1:0}];if(!busyOwn)It=It.concat(LD.map(x=>({x,t:x.i,ton:ton70Of(x.r),pay:payR(x)})));
+ It.sort((a,b)=>a.t-b.t||a.ton-b.ton||(b.ng?1:0)-(a.ng?1:0));
+ for(let j=It.findIndex((y,q)=>q+1<It.length&&y.t===It[q+1].t);j>=0;j=It.findIndex((y,q)=>q+1<It.length&&y.t===It[q+1].t)){const P=It[j],Q2=It[j+1];
+  const keep=(P.pay!==Q2.pay)?(P.pay?P:Q2):(P.ng&&P.pay)?P:(Q2.ng&&Q2.pay)?Q2:(P.ton<=Q2.ton?P:Q2);It.splice(It.indexOf(keep===P?Q2:P),1)}
+ O.length=0;for(const y of It)O.push(y.ng?now:card(y.x,0));
+ if(typeof twinOn==="function"&&twinOn()){if(ngB>0)O.push(twinNow70(v,k,A,ngB,ngT));if(!busyOwn)for(const y of It)if(!y.ng&&y.x.r.bac)O.push(card(y.x,1))}
  O.push(ch70("Thôi",{ok:()=>"Ngươi gác lại ý định."}));
  return{t:`<p>Ngươi định ${A.n.toLowerCase()} ${v.name}.</p><p class="past">Ra tay ngay thì nhanh mà dễ hỏng; bày mưu từ từ thì dễ thành hơn, nhưng mỗi tuần chuẩn bị là thêm một lần người của nàng có thể bắt gặp.${busyOwn?" Ngươi đang theo đuổi đủ mưu, chỉ có thể ra tay ngay.":""}</p>`,o:O,who:pv(v)}};
 /* her pending decision on a held plot comes back when the awaited moment arrives (or after a while) */
