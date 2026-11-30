@@ -72,7 +72,7 @@ function dfActs(i){dfActs.__ca={};const p=curPeople()[i],d=dfCard(i);if(!p||!d)r
   let G=out.find(g=>g.n===cn)||(!cn&&out[0]);if(!G){G={k:"x"+c,n:cn,acts:[]};out.push(G)}
   /* §98.20b PLAQUE FACE (law 3): an in-person act has no button on the card — its Được / Mất (+ odds word) come from its OWN card line (doorCardAll, the line
      the door shows), read by the ONE reader kitFaceOf */let F={duoc:[],mat:[],word:""};try{const CA=dfActs.__ca||(dfActs.__ca={});if(typeof doorCardAll==="function"&&!CA[x.i])CA[x.i]=doorCardAll(x.i)||[];/* once per person per dfActs call (rvGroups is not cheap) */const cm=(CA[x.i]||[]).find(b=>b.id==="a:"+x.k);
-   if(cm&&cm.x&&typeof kitFaceOf==="function"){const d=document.createElement("div");const h=String(cm.x);d.innerHTML=/class="(kb|kr )/.test(h)?h:(typeof kitParse==="function"?kitParse(h):h);F=kitFaceOf(d)}}catch(e){}
+   if(cm&&cm.x&&typeof kitFaceOf==="function"){const h=String(cm.x),FC=dfActs.__fc||(dfActs.__fc=new Map());F=FC.get(h);if(!F){const d=document.createElement("div");d.innerHTML=/class="(kb|kr )/.test(h)?h:(typeof kitParse==="function"?kitParse(h):h);F=kitFaceOf(d);if(FC.size>300)FC.clear();FC.set(h,F)}}}catch(e){}
   G.acts.push({id:"a"+x.k,n:a.n,cls:x.k==="phatquy"?"C":"B",eng:dfEng(a.n),word:F.word||"",ton:[hk+" khắc",typeof fmt==="function"?dfTxt(fmt(a.c||{})):""].filter(Boolean).join(" · "),duoc:F.duoc,mat:F.mat,off:!!why,why,info:"",small:"",pic:dfPic(a.n)})}
  return out.filter(g=>g.acts.length).map(g=>Object.assign(g,{can:g.acts.filter(a=>!a.off).length,tot:g.acts.length}))}
 /* (2) run one act. res = {raw, skipped} from the on-figure game (undefined = no game played: plain odds) */

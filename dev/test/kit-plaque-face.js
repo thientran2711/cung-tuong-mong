@@ -30,7 +30,7 @@ async function run(sz){const [W,H]=sz.split('x').map(Number);const b=await chrom
    const idx=[...new Set([...document.querySelectorAll('[data-p]')].map(e=>+e.dataset.p))];
    for(const i of idx){const pp=curPeople()[i];if(!pp)continue;const key=pp.kind+"|"+(pp.name||"");if(seenP.has(key))continue;seenP.add(key);
     /* B. ring / focus acts */
-    try{const G=typeof dfActs==="function"?dfActs(i):null;for(const g of (G||[]))for(const a of g.acts){C.ring++;if(!Array.isArray(a.duoc)||!Array.isArray(a.mat))bad("F5",`${pl} ${pp.kind} «${a.n}»: ring plaque has no Được / Mất`)}}catch(e){}
+    try{const G=typeof dfData==="function"?dfData(i):typeof dfActs==="function"?dfActs(i):null;/* dfData = what the ring «Từng người» and the focus view hang */for(const g of (G||[]))for(const a of g.acts){C.ring++;if(!Array.isArray(a.duoc)||!Array.isArray(a.mat))bad("F5",`${pl} ${pp.kind} «${a.n}»: ring plaque has no Được / Mất`)}}catch(e){}
     popIdx=i;renderStage();await sleep(450);let pc=document.querySelector('#popw .pc');if(!pc)continue;const nt=Math.max(1,pc.querySelectorAll('.pctabs [data-pct]').length);
     for(let t=0;t<nt;t++){if(nt>1){const tb=[...document.querySelectorAll('#popw .pctabs [data-pct]')][t];tb&&tb.click();await sleep(380)}pc=document.querySelector('#popw .pc');if(!pc)break;
      const pane=pc.querySelector('.pcr .pcg.on')||pc.querySelector('.pcr');if(!pane)continue;const cards=[...pane.querySelectorAll('.pcb:not(.rows)>button')].filter(b=>typeof dfIsAct!=="function"||dfIsAct(b));

@@ -56,7 +56,9 @@ function kitParse(str){str=String(str||"").trim();if(typeof kitNoUnk==="function
             (the plaque reads the note back as a range, kitFaceOf). o.note = extra note text (the variants' names). A single line comes back unchanged. */
 /* a variant given as KIT ROW HTML (a member whose line is already the kit block: .kodds meter + .kb rows Tốn / Thành / Được / Bại / Mất / Kèm / Ghi chú) → the same
    line grammar, each piece with its own colour (<span class="g|r">); a raw line comes back unchanged */
-function kitLineOf(h){h=String(h==null?"":h);if(!/class="(kb|kr |kr-|kodds)/.test(h)||typeof document==="undefined")return h;const t=document.createElement("template");t.innerHTML=h;const R=t.content;
+const KLO=new Map(),KLR=new Map();/* perf (quickcheck long tasks): one read per distinct line / line set — a paint folds the same doors many times */
+function kitLineOf(h){h=String(h==null?"":h);if(!/class="(kb|kr |kr-|kodds)/.test(h)||typeof document==="undefined")return h;{const c=KLO.get(h);if(c!=null)return c}const r=kitLineOf0(h);if(KLO.size>600)KLO.clear();KLO.set(h,r);return r}
+function kitLineOf0(h){const t=document.createElement("template");t.innerHTML=h;const R=t.content;
  const T=e=>e.textContent.replace(/\s+/g," ").trim(),out=[];const od=R.querySelector(".kodm b,.kodds b")||R.querySelector(".oc");if(od&&T(od))out.push(T(od));
  const chips=r=>[...r.querySelectorAll(".krv .ef")].filter((e,i,A)=>!A.some(x=>x!==e&&x.contains(e))).map(e=>{const c=/\bg\b/.test(e.className)?"g":/\br\b/.test(e.className)?"r":"";const x=T(e);return c?`<span class="${c}">${x}</span>`:x}).filter(Boolean);
  const L={ton:"tốn",thanh:"thành",duoc:"thành",bai:"hỏng",mat:"hỏng",kem:"kèm"};
@@ -64,7 +66,8 @@ function kitLineOf(h){h=String(h==null?"":h);if(!/class="(kb|kr |kr-|kodds)/.tes
   if(k==="note"){C.forEach(x=>out.push(/^\(.*\)$/.test(x.replace(/<[^>]+>/g,""))?x:`(${x})`));return}out.push(`${L[k]}: ${C.join(k==="ton"?", ":" · ")}`)});/* a chip may hold a comma («Tốn công, không được gì»): the pieces of a row are segments (kitParse continuation), the Tốn pieces stay one comma list */
  return out.join(" · ")}
 window.kitLineOf=kitLineOf;
-function kitLineRange(L,o){o=o||{};L=[].concat(L||[]).map(x=>kitLineOf(String(x==null?"":x)).trim()).filter(Boolean);if(!L.length)return"";if(L.length===1&&!o.note&&!o.sure)return L[0];
+function kitLineRange(L,o){o=o||{};const key=[].concat(L||[]).join("\u0001")+"\u0002"+(o.note||"")+"\u0002"+(o.sure?1:0);{const c=KLR.get(key);if(c!=null)return c}const r=kitLineRange0(L,o);if(KLR.size>400)KLR.clear();KLR.set(key,r);return r}
+function kitLineRange0(L,o){L=[].concat(L||[]).map(x=>kitLineOf(String(x==null?"":x)).trim()).filter(Boolean);if(!L.length)return"";if(L.length===1&&!o.note&&!o.sure)return L[0];
  const P=h=>String(h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim(),OD=new RegExp("^("+KIT_ODDS_ALT+")$");const lvs=[],ton=new Map(),tonX=[],G={thành:[],hỏng:[],kèm:[],ngay:[],"":[]},seen=new Set();let rolled=0;
  const add=(g,h)=>{const k=g+"|"+P(h);if(!P(h)||seen.has(k))return;seen.add(k);G[g].push(h)};
  let vi=-1;for(const ln of L){vi++;let lab="",first=true,lv=KIT_ODDS.length-1;/* a sure way reads as the top word */
