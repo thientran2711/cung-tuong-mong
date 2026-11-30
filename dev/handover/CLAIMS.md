@@ -983,3 +983,4 @@ RV-D-EVSPEECH (reviewer review/ev-speech-r2 56afed28, Foreman D) | review/ev-spe
 EV-SPEECH-3 (EV-SPEECH-2 item b: iPad two-pane for long-story rd cards, kit hand jkdvch) | review/ev-speech-r3 | session_01964izDxvnHF6QxBSZiPnc7 (opus, Foreman D) | RUNNING | 30/11 11:45Z
 B-KIT-ROWS-4 (kit keeper r4: finish r3 98cc09ee badge-hand iPad clip regression + KIT READY; KEEPER OKs D jkdvch ev-speech-r2/r3, E2-N1-RIVAL-3; Kho bài card face) | review/kit-tier-rows-r3 | session_01N1tNP3KVjvYeuK9RHggtNZ | RUNNING | 30/11 11:50Z
 B-COOP-THING-3 (W8 coop thin-g re-land step 2, seat 3: g4 swap0 G1 week-1 stall guest S.dead at week 0; then RV READY) | review/coop-thin-g-relive-r1 d1eca1df | session_01N1tNP6WFVTWX9x8yhdz2iU | RUNNING | 30/11 12:02Z
+RV-E2-16 (re-reviewer review/d-notice-fix c53ecc49, Foreman D area) | reports/d-notice-fix-rv-e2-r2.md | session_01DgYSWnAxa8xsEvY2CJWpiQ (opus, Foreman E2 c1) | RUNNING | 30/11 12:36Z
