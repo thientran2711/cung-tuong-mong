@@ -1052,3 +1052,4 @@ ITEM-USE (allotment items spent by existing buttons + every consumable spend sho
 RV-E2-31 (reviewer review/e2-excess b6f9b0318f rows 11+12 + small check review/le1-test-gaps) | reports/e2-excess-rv-e2.md | session_01DgYSWpH2keDnRsRWEVLgs8 (opus, Foreman E2 c4) | RUNNING | 30/11 19:32Z
 F-RV4 (reviewer review/f-origin bd9c3a25) | reports/F-RV4.md | session_01UV1SziLi5ej1R8vTDYsZSF (opus, FOREMAN F c1) | RUNNING | 30/11 19:35Z
 E2-HOME-GUEST-2 (fix RV-E2-28 FAIL 1–5: actLineRaw warning, real tea, other palaces' servants, BAL must-visit list, real thiện cảm number) | review/e2-home-guest (base e2-home-guest-rv-e2 3090afe5) | session_01DgYSWpKT6uekf5HotqCTCp (opus, Foreman E2 c4) | RUNNING | 30/11 19:35Z
+F-RV5 (reviewer review/f-item-use 51430372 part a) | reports/F-RV5.md | session_01UV1SzjtVnm6kfxks8ALXZh (sonnet, FOREMAN F c1) | RUNNING | 30/11 19:50Z
