@@ -247,7 +247,7 @@ function kitOptModel(o){let raw="";try{raw=o&&o.j67?oddsLead(o,o.j67):(o&&o.w&&t
 const KIT_MARKED=/\d|[+−]|(^|\s)-\s?\d|(^|[\s:])(oán|ghen|ghét|mất|hận|giận|trách|phạt|cấm túc|giáng|nghi|thất sủng|có thai|mang thai|long thai)(\s|$|,)/i;
 function kitPreNotes(M){if(!M||!M.pre)return M;const keep=[];for(const it of M.items){if(KIT_MARKED.test(it.p)||KIT_DEADLY.test(it.p))keep.push(it);else M.notes.push(it.p)}M.items=keep;return M}
 /* how many phrases of one kind a hint names: 2 on hand-written lines; a prebuilt card's every marked item (its rows are already the card's own short list) */
-function kitHintCut(M){return M&&M.pre?99:2}
+function kitHintCut(M){return 99}/* K-FACE-RCV (law 3 «every real result clear before the tap», OD 30/11 ~01:24Z; canon overwrite of «2 phrases per kind on hand-written lines»): a hint names EVERY piece — the third gain / loss was dropped («Uyên Ương về hầu ta làm chứng», «Sức −» of a failure) */
 /* B-RV-2 #1/#2: ONE test of a harm to the TARGET («nàng vấp ngã: Danh nàng −−», «nàng sảy thai», «nàng trúng độc», «nàng không chết (có thuốc giải)») — never a clause about
    her relation to ta (quý / thiện cảm / tin / oán / ghen / nắm chứng cứ: those are hers and keep their own rules) */
 function KIT_TGT_HARM(p){return /^(\S+ )?(nàng|con nàng)( ta)?\s/i.test(p)&&/(−|mất|trúng|ngã|bị|giảm|quở|phạt|quỳ|bẽ|giáng|nổi mẩn|lem|ướt|loang|in dấu|sảy|chết|độc|rơi|động thai|bệnh|ốm)/i.test(p)&&!/(quý|thiện cảm|tin|mến|oán|ghen|ghét|thù|nắm)/i.test(p)}
