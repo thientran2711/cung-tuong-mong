@@ -155,9 +155,9 @@ function rung(id){const F=RPOF[id];if(!F)return "";const L=RPF[F[0]],j=F[1];cons
  return j>0?`${w} · trên «${RP[L[j-1]][0]}»`:`${w} · dưới «${RP[L[j+1]][0]}»`}
 /* her new reputation title: a kit panel (reward for a good name, info for a bad one) with the plate + Vì sao / Được / Mất / Mất khi */
 function rpNotice(id){try{if(!RP[id]||!held(S,id))return false;const o=typeof dhObj==="function"&&dhObj(S,RKEY(id));if(!o||typeof kitPanel!=="function")return false;const [n,sh,why,lost]=RP[id],t=rT(id);
- kitPanel({kind:sh==="t"?"reward":"info",title:sh==="t"?"Tiếng thơm":"Tiếng xấu",sub:o.when,dh:1,sections:[{h:"",html:`<div class="kt3">${kitTitlePlate(o)}</div>`},
-  {h:"",rows:[["Vì sao",esc(why)]].concat(rung(id)?[["Bậc",esc(rung(id))]]:[],[["Được",esc(fxW(t.g[0],t.g[1]))]]).concat([["Mất",esc(fxW(t.l[0],t.l[1]))],["Mất khi",esc(lost)],["Xem lại","Nhiệm vụ › Danh hiệu"]])}],
-  opts:[{n:"Đã hiểu",fx:{},x:"danh tiếng do người đời gán, không đeo hay tháo được",go:()=>{}}]});return true}catch(e){console.error("rp",e);return false}}
+ /* review/event-cull (owner 30/11 ~02:50Z, law 3): a one-button card that changes nothing more after the tap → the kit notice (§42.2, «Tin báo») + one Sổ ghi line, no card */
+ const T0=sh==="t"?"Tiếng thơm":"Tiếng xấu",txt=`«${n}» — vì ${why}${rung(id)?` (${rung(id)})`:""}. Được: ${fxW(t.g[0],t.g[1])}. Mất: ${fxW(t.l[0],t.l[1])}. Mất khi: ${lost}. Xem lại: Nhiệm vụ › Danh hiệu.`;
+ if(typeof kitNotice!=="function")return false;kitNotice({id:"rp:"+id,line:`${T0}: người đời gọi ngươi là «${n}»`,text:`${T0} ${txt}`});return true}catch(e){console.error("rp",e);return false}}
 window.DH_NOTE=window.DH_NOTE||{};window.DH_NOTE.rp=rpNotice;window.rpNotice=rpNotice;
 /* the info card of a reputation plate (tap a plate): the same kit info panel, with the words of a gán title (not «Khi đeo») */
 (function(){const o0=window.kitTitleOpen;if(typeof o0!=="function")return;window.kitTitleOpen=kitTitleOpen=function(t){try{const id=typeof t==="string"?t:t&&t.id;const m=/^dh-rp_([a-z]+)@?(.*)$/.exec(String(id||""));

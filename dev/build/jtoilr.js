@@ -63,7 +63,8 @@ function toilRxOpts(r){const R=toilRx(),L=[];const h=r.host,cons=h&&h!=="th"&&h!
  return L}
 /* ---- hook: remember each reaction, then add the options to the dialogs toilFlush made for them (same order: strongest first, popMax of them) ---- */
 (function(){const f0=toilFlush;toilFlush=function(){const L=(typeof TOIL_POP!=="undefined"?TOIL_POP.slice():[]).sort((a,b)=>Math.abs(b.n)-Math.abs(a.n)).slice(0,BAL.toil.popMax);const n0=Q.length;
- const r=f0.apply(this,arguments);try{const A=Q.slice(n0).filter(m=>m&&m.toilEv);let first=false;A.forEach((m,i)=>{const x=L[i];if(!x||m.toilEv!==x.k||m.toilRx)return;m.toilRx=1;const E=toilRxOpts(x);if(!E.length)return;m.opts=m.opts.concat(E);if(m===Q[0])first=true});
+ const r=f0.apply(this,arguments);try{const A=Q.slice(n0).filter(m=>m&&m.toilEv);let first=false;const used=new Set();/* review/event-cull: a praise with no answer makes no card, so match each card to its reaction by kind in order, not by index */
+  A.forEach(m=>{const j=L.findIndex((z,k)=>!used.has(k)&&z.k===m.toilEv);if(j<0)return;used.add(j);const x=L[j];if(m.toilRx)return;m.toilRx=1;const E=toilRxOpts(x);if(!E.length)return;m.opts=m.opts.concat(E);if(m===Q[0])first=true});
   if(first)showModal()}catch(e){console.error("toil rx",e)}return r};window.toilFlush=toilFlush})();
 /* save r6 (LAW 11, the «.opts=» family): the four answers above are put on the toilPop card (jtoil, rcpReg) AFTER it was made, so a true reload
    (rcpMk → the bare generator) showed the card without them. The remake now adds them the same way, from the same reaction record (the

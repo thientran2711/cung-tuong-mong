@@ -12,7 +12,7 @@ const {chromium}=require('playwright');const [,,URL,VP]=process.argv;const m=/(\
    const q=Q[0];out.push({mk,h:q?q.h:'',opts:q?q.opts.map(o=>o.n):[]})}}
   Q.length=0;toilReact({k:'th-scold',who:pTH(),host:'th',n:-2,name:'Thái hậu',line:'x',ctx:{mk:'vung',dress:'chinh'}});toilFlush();out.push({mk:'th',h:Q[0]?Q[0].h:'',opts:Q[0]?Q[0].opts.map(o=>o.n):[]});return out});
  for(const r of R){if(r.mk==='th'){chk(r.opts.includes('Xin lỗi'),'a scolding from Thái hậu keeps Xin lỗi');continue}
-  chk(!r.opts.includes('Xin lỗi'),'tease: no Xin lỗi');for(const n of['Cười cho qua','Đáp lại khéo','Đáp trả gay gắt','Im lặng lui đi'])chk(r.opts.includes(n),'tease has '+n);
+  chk(!r.opts.includes('Xin lỗi'),'tease: no Xin lỗi');for(const n of['Đáp lại khéo','Đáp trả gay gắt'])chk(r.opts.includes(n),'tease has '+n);for(const n of['Cười cho qua','Im lặng lui đi'])chk(!r.opts.includes(n),'tease: no no-change road '+n+' (event-cull)');
   const ps=[...r.h.matchAll(/<p[^>]*>(.*?)<\/p>/g)].map(x=>x[1]);const story=ps[0]||'',why=ps[1]||'';
   chk(!/\d/.test(story),'no number in the story line: '+story);chk(!/bớt ghen \d|khúc khích.*cười khẩy|cười khẩy.*khúc khích/.test(why+story),'one reaction line only');
   chk(!/che miệng cười[^.]*của ta: bớt/.test(why),'no mechanic phrase in the story');

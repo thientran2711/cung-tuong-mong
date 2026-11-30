@@ -121,23 +121,22 @@ function wdStatusChip(){try{const lab=wdKnownStatus(S);if(lab)return kitChip(`Đ
   const sum=(C.length?kitChips(C):`<span class="past">chưa mang gì: không thêm</span>`)+kitLuxChip(luxOf(S))+wdStatusChip()+(vp?kitChip(`${vp} món vượt phẩm: dễ bị tố`,"no"):"");
   return kitEquipSlots({key:"tutrang",title:"Đang mang",slots:o.slots,sum,onPick:keqPick,col:true})}catch(e){console.error("keqTT wd",e);return html}}})();
 function wdSlotOpen(x){const sl=x.wd;const s=wdSlotItem(sl);const seen=new Set();
- /* NOTICE-ORDER: x.season (the «Thay bộ hợp mùa» button of the jdc season cards) = only the robes / cloth of this season (jdc dcYSeasons, the ONE season check) */
- const sea=!!(x.season&&sl==="y"&&typeof dcYSeasons==="function"&&typeof dcSeason==="function");const inSea=k=>!sea||(!!k&&dcYSeasons(k).includes(dcSeason()));
+ /* review/event-cull (owner OD L2900, 30/11 ~02:55Z): the season-dress filter of the removed jdc season cards is gone — every robe / cloth she owns is offered */
+ const inSea=()=>true;
  const T=(S.inv||[]).map((e,i)=>[e,i]).filter(([e])=>e&&!e.h&&wdItem(e)&&wdItem(e).sl===sl&&inSea(e.k)&&!seen.has(e.k)&&seen.add(e.k)).map(([e,i])=>{const w=wdItem(e);
   return kitItem({src:w.icon,name:w.n,grade:w.g,size:"md",label:[wdKnowsE(e)?"đồ phẩm "+wdPName(wdP(e,S)):(plainFx(w.w)||"giản dị"),"n"],data:`data-kid="${e.k}" data-kix="${i}" data-kidpick="wear" role="button" tabindex="0"`,
    tip:`${sl==="tram"?"Cài":"Mặc"}: ${w.n} · ${plainFx(w.w)||"giản dị"} · tốn ${BAL.btn.wear.k} khắc`})});
  if(sl==="y"){const fs=new Set();(S.inv||[]).forEach((e,i)=>{const it=e&&IT[e.k];if(!it||e.h||!it.dr||fs.has(e.k))return;fs.add(e.k);const g=wdFabOf(e.k);if(!g||!inSea(g))return;let a=null;try{a=itemArt(e.k)}catch(x){}
   T.push(kitItem({src:a?a.src:keqArt(e.k),name:it.n,grade:a?a.grade:0,size:"md",label:["may áo","n"],data:`data-kid="${e.k}" data-kix="${i}" data-kidpick="use" role="button" tabindex="0"`,tip:`May áo: ${WD_ITEMS[g].n}`}))})}
  const B=[];if(s&&sl==="tram")B.push(pbtn(`data-wd="off" data-sl="tram"`,"Tháo trâm","thành: cất vào rương, để tóc trơn",""));
- if(!sea)/* rv204 (a): «Tự chọn đồ» picks by phẩm, not by season — not offered in the «hợp mùa» slot */B.push(pbtn(`data-wd="auto"`,"Tự chọn đồ",`${word(wdAutoOdds())} · thành: thay ngay bộ ngươi cho là hợp phẩm · kèm: có thể trúng bộ sai phẩm (${wdUnknownN()} món chưa rõ phẩm)`,""));
+ B.push(pbtn(`data-wd="auto"`,"Tự chọn đồ",`${word(wdAutoOdds())} · thành: thay ngay bộ ngươi cho là hợp phẩm · kèm: có thể trúng bộ sai phẩm (${wdUnknownN()} món chưa rõ phẩm)`,""));
  B.push(pbtn(`data-wd="groom"`,"Chải chuốt",`tốn: ${BAL.btn.groom.k} khắc · thành: trò chải chuốt ${WD.groomSec} giây, kim dừng giữa là đúng phẩm · kèm: cao quá thành vượt phẩm, thấp quá thành quá giản dị`,whyTime(BAL.btn.groom.k)));
  const st=wdStatusChip();
- const seaN=sea?BAL.dc.season.n[dcSeason()]:"";
- kitModal({kind:"info",title:`Ô ${x.label.toLowerCase()}`+(sea?` · hợp mùa ${seaN}`:""),sub:s?s.w.n:"trống",
+ kitModal({kind:"info",title:`Ô ${x.label.toLowerCase()}`,sub:s?s.w.n:"trống",
   itemPic:kitItem(s?{src:s.w.icon,name:"",grade:s.w.g,size:"lg",lux:wdLux(s.w.k)}:{empty:true,ghost:x.ghost,size:"lg",name:""}).replace('<span class="kitn"></span>',''),
   html:(s?`<div class="kinvrows">${wdItemRowsE(s.e)}</div>`:"")+(st?`<p>${st}</p>`:"")+
    (T.length?`<p class="past">Chạm một món để xem rồi ${sl==="tram"?"cài":"thay"} (${BAL.btn.wear.k} khắc).</p><div class="keqpick">${T.join("")}</div>`
-    :kitFacts([sl==="tram"?"Rương chưa có trâm cài nào khác.":sea?`Rương chưa có y phục hay vải hợp mùa ${seaN}.`:"Rương chưa có y phục hay vải nào khác.","Nhờ thái giám mua đồ, hoặc chờ được ban thưởng."]))+
+    :kitFacts([sl==="tram"?"Rương chưa có trâm cài nào khác.":"Rương chưa có y phục hay vải nào khác.","Nhờ thái giám mua đồ, hoặc chờ được ban thưởng."]))+
    `<div class="rbtn kinvacts">${B.join("")}</div>`,btn:"Lui"})}
 (function(){const p0=keqPick;keqPick=function(x){if(x&&x.wd)return wdSlotOpen(x);return p0.apply(this,arguments)}})();
 window.wdLux=wdLux;window.wdSew=wdSew;
