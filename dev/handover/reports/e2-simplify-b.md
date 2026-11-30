@@ -46,3 +46,17 @@ FOREMAN E2 07:46Z guard: «Merge LIVE before RV READY». Done: fc86f259.
 2. «Theo hầu chủ» can still trigger the separate «order missed» line of an earlier master order when she walks away. That is the ptime order queue, not this fold.
 
 RV READY review/e2-simplify-b 91c8c57f
+
+## 4. Restack on review/e-n4-serv-rv-e2 d79ab72d (FOREMAN E2 08:21Z / 08:51Z)
+
+**New sha: review/e2-simplify-b a9b03c55.**
+- It is now based on e-n4-serv-rv-e2 d79ab72d (RV-E2-5 PASS fixes) + LIVE fc86f259. The merge was clean.
+- RV-E2-5 moved «Việc chủ sai» onto its OWN Phận sự card. My fold works on that card unchanged: one tap = walk + errand done + named result. Taps from home: Hành sự › «Việc chủ sai» = **2** (LIVE 5).
+- Test A now taps the own card (runOpt on the deck card).
+- Results after the restack:
+  - e2-simplify-b.js ALL OK (Fold 755x1000 + iPad 1180x820, 0 page errors)
+  - e-n4-serv.js ALL OK (the reviewer's version)
+  - maid-mis-away PASS
+- The other runs in §3 are unchanged: my files were not touched by d79ab72d (its diff: jdoor5 / jone / 2 tests).
+
+RV READY review/e2-simplify-b a9b03c55
