@@ -63,6 +63,14 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000']=process.ar
      or one a line BEFORE it announced («tấn phong <rank>») — never a rank written but not yet told */
   {const {iB,iE,L,rk0,vn}=window.__nf6;const e=iE.length?L[iE[0]]:"";const NM=RANKS.map(r=>r.n).sort((a,b)=>b.length-a.length);const hd=(e.match(/có thêm chứng cứ về (?:một vị )?([^:]*)/)||[])[1]||"";const nm=NM.find(n=>hd.toLowerCase().includes(n.toLowerCase()))||"";/* E2-NOTICE-FIX-4: a phong hiệu before the rank («Trinh quý nhân …») */
    const told=!nm||nm===rk0||L.slice(0,iE[0]).some(x=>x.toLowerCase().includes("tấn phong "+nm.toLowerCase()));ok(!!e&&!!nm&&told&&iB===0,`#5 NPC birth promotion: birth line first (at ${iB}, want 0) · evidence names «${nm}» (before birth «${rk0}»; told earlier: ${told}) · «${L.slice(0,(iE[0]||0)+1).join(" ¦ ").slice(0,400)}»`)}
+  /* #10 per ENTRY ROAD (E2-NOTICE-FIX-4, RV-E2-12 FAIL 1 «pbNotice never speaks»): after each road's edict — 3-day, hòa thân / direct (old-save shape: S.selx2 without
+     done), cnv risen (old-save shape S.selx2 {v}) — a year of tuần brings her kỳ notice; at home (kc, not entered) none */
+  {const O=S.origin;const st1={kc:S.kc,selx:S.selx,selx2:S.selx2,origin:S.origin,srv:S.srv,rank:S.rank,pbV:S.pbV,pb:S.pb,month:S.month,year:S.year,tuan:S.tuan};const res={};
+   const RD={"3-day":{kc:null,srv:null,selx:{done:1,tier:2,step:1},selx2:{v:1,days:0,done:1},origin:Object.assign({},O,{k:"tt"})},"hòa thân":{kc:null,srv:null,selx:{done:1,kept:true,tier:2,step:1},selx2:{v:1,pod:[]},origin:Object.assign({},O,{k:"nc"})},
+    "cnv risen":{kc:null,srv:{rk:0,risen:1},selx:{done:1,tier:1},selx2:{v:1},origin:Object.assign({},O,{k:"cnv"})},"home":{kc:Object.assign({},st1.kc||{},{inPal:0}),srv:null,selx:null,selx2:null,origin:O}};
+   for(const k in RD){Object.assign(S,{rank:1,out:0,pbV:1,pb:null},JSON.parse(JSON.stringify(RD[k])));let n=0;const L0=log;log=function(h){if(/kỳ sắc phong/.test(T(h)))n++};
+    try{for(let i=0;i<48;i++){S.tuan=i%4;if(i%4===0&&i){S.month++;if(S.month>12){S.month=1;S.year++}}try{pbNotice()}catch(e){}}}finally{log=L0}res[k]=n}
+   Object.assign(S,st1);ok(res["3-day"]>0&&res["hòa thân"]>0&&res["cnv risen"]>0&&res.home===0,`#10 kỳ notices over a year per road ${JSON.stringify(res)} (want >0 after each edict, 0 at home)`)}
   /* #10 one promotion rule */
   {const t=typeof pbRuleTxt==="function"?pbRuleTxt():"";const k0=S.kc;S.kc=Object.assign({},k0||{},{inPal:0});const n0=(S.logs||[]).length;try{pbNotice()}catch(e){}const pre=(S.logs||[]).length-n0;S.kc=k0;
    Q.length=0;S.rank=2;S.out=0;try{tsPromoPanel(true)}catch(e){}const card=Q.find(m=>m&&m.tsk==="promo");const ex=typeof exOn==="function"&&exOn();
