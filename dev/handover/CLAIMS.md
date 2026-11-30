@@ -916,3 +916,4 @@ RV-212 (reviewer: ILL-ROOT, PREG-DUE, LOOK-DEDUPE) | reports | session_018GAZk9w
 PREFETCH (scrvPrefetch → Dư đồ neighbours + her palace) | review/prefetch2 | session_018GAZkD7LZ6gtGRBRr3a4b8 (opus, MAIN 209) | RUNNING | 30/11 00:28Z
 EV-DECLINE-2 («Đồ cũ trở về» non-bạc tiers) | review/ev-decline-2 | session_018GAZkCwKHvLZJzPRsQz3Zr (opus, MAIN 209) | RUNNING | 30/11 00:28Z
 D-BACK («Đòi lại chứng cứ» 3 tiers) | review/d-back | session_018GAZkCNU7HDmbTC19fybyj (opus, MAIN 209) | RUNNING | 30/11 00:28Z
+- (30/11 00:40Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-JOBS-2 (successor of 5wDtH2mC; brief briefs/b-kit-jobs-208.md, START AT JOB 2 hc-ring r3 → job 3 result-gon r9; job 1 act-card3 = KIT READY review/kit-act-card3 2d41e801 at RV-210).
