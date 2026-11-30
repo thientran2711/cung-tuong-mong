@@ -1,0 +1,369 @@
+{
+"fold": {
+"cao": {
+"state": {
+"srv": false,
+"rank": 5
+},
+"deck": [
+{
+"name": "Điểm trang",
+"vis": true,
+"plaque": false,
+"dis": false,
+"ton": "1 khắc",
+"duoc": "hôm nay thỉnh an thái hậu·thỉnh an hoàng hậu·tiết thanh minh: người gặp ta xét y phục và dung nhan",
+"mat": "",
+"odds": "",
+"tiers": "",
+"txt": "Giao thiệpGiao thiệpĐiểm trangNgồi trước gương: chọn y phục theo dịp hôm nay, kẻ mày, đánh phấn, chấm son.Cần✓ 1 khắc (còn 4)·✓ Buổi sáng (đang buổi sáng)Tốn1 khắcĐượchôm nay thỉnh an thái hậu·thỉnh an hoàng hậu·tiết thanh minh: người gặp t"
+},
+{
+"name": "Nghỉ ngơi",
+"vis": true,
+"plaque": false,
+"dis": false,
+"ton": "1–4 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngnhẹ: Nghỉ ngơi một lát · vừa: Nghỉ ngơi dưỡng sức (chưa làm được)Cần✓ 1 khắc (còn 4)Tốn1–4 khắcThànhNghỉ ngơi một lát·Nghỉ ngơi dưỡng sứcBạichỉ uổng công·không mất gì khác"
+},
+{
+"name": "Trò chuyện với cung nữ",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1 khắc",
+"duoc": "Thiện cảm của cung nữ +++·có khi nghe được tin",
+"mat": "",
+"odds": "",
+"tiers": "",
+"txt": "Giao thiệpGiao thiệpTrò chuyện với cung nữNgồi nghe Cung nữ thân tín tam đẳng Tiễn Thu kể chuyện trong cung.Cần✓ 1 khắc (còn 4)Tốn1 khắcĐượcThiện cảm của cung nữ +++·có khi nghe được tin"
+},
+{
+"name": "Đọc sách",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1–2 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Học tập · Tài nghệHọc tập · Tài nghệĐọc sáchRất vữngnhẹ: Đọc sách giải khuây · vừa: Đọc binh thư, sử sáchCần✓ 1 khắc (còn 4)Tốn1–2 khắcThànhĐọc sách giải khuây·Đọc binh thưBạichỉ uổng công·không mất gì khác"
+},
+{
+"name": "Thỉnh an Thái hậu",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "2 khắc·Sức 5",
+"duoc": "",
+"mat": "",
+"odds": "Vững",
+"tiers": "",
+"txt": "Lễ nghiLễ nghiThỉnh an Thái hậuVữngSang Đức Thọ cung vấn an, chép kinh cho Thái hậu.Cần✓ 2 khắc (còn 4)·✓ Sức trên 5 (có 100)·✓ Buổi sáng (đang buổi sáng)Tốn2 khắc·Sức 5ThànhThái hậu → ta: thiện cảm ++·Danh +·Đức +Kèmthiếu lễ (y phục dưới p"
+},
+{
+"name": "Thỉnh an Hoàng hậu",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "2 khắc·Sức 5",
+"duoc": "",
+"mat": "",
+"odds": "Vững",
+"tiers": "",
+"txt": "Lễ nghiLễ nghiThỉnh an Hoàng hậuVữngSang Càn Ninh cung vấn an Hoàng hậu Chu Yên Nhiên.Cần✓ 2 khắc (còn 4)·✓ Sức trên 5 (có 100)·✓ Buổi sáng (đang buổi sáng)Tốn2 khắc·Sức 5ThànhHoàng hậu → ta: thiện cảm ++·Danh +·Đức +·nàng ta bớt ghen 5Kèmt"
+},
+{
+"name": "Hối lộ Kính sự phòng",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "2 khắc·Bạc 30",
+"duoc": "2 tuần tới dễ được lật thẻ: khả năng thấp → dễ hơn một bậc",
+"mat": "",
+"odds": "",
+"tiers": "",
+"txt": "Mưu kếMưu kếHối lộ Kính sự phòngĐút lót Tổng quản thái giám giữ thẻ bài.Cần✓ 2 khắc (còn 4)·✓ Sức ≥5 (có 100)Tốn2 khắc·Bạc 30Được2 tuần tới dễ được lật thẻ: khả năng thấp → dễ hơn một bậc"
+},
+{
+"name": "Giả bệnh",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1 khắc·Đức 3",
+"duoc": "",
+"mat": "",
+"odds": "Vững",
+"tiers": "",
+"txt": "Nghỉ ngơiNghỉ ngơiGiả bệnhVữngQuẻ: dễ hơn một chútCáo bệnh để Hoàng thượng thương xót, tránh việc khó.Cần✓ 1 khắc (còn 4)Tốn1 khắc·Đức 3ThànhSủng ++·2 tháng: dễ được lật thẻ hơnKèmthái y bắt mạch ra (Danh −−−, cấm túc 1 tháng): khả năng vừa"
+},
+{
+"name": "Bắt mạch, chữa bệnh",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1–3 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Y dượcY dượcBắt mạch, chữa bệnhRất vữngvừa: Mời thái y bắt mạch · vừa: Sang Thái y viện xin bắt mạchCần✓ 1 khắc (còn 4)Tốn1–3 khắcThànhMời thái y bắt mạch·Sang Thái y viện xin bắt mạchBạichỉ uổng công·không mất gì khác"
+},
+{
+"name": "Dưỡng nhan",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "2 khắc·Bạc 30",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Nghỉ ngơiNghỉ ngơiDưỡng nhanRất vữngNgọc trai nghiền, sữa dê tắm, ngủ đủ giấc.Cần✓ 2 khắc (còn 4)·✓ Sức ≥5 (có 100)Tốn2 khắc·Bạc 30ThànhSắc +BạiTốn công, không được gì"
+},
+{
+"name": "Cầu tự ở Phụng Tiên điện",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "2 khắc·Bạc 10",
+"duoc": "",
+"mat": "",
+"odds": "Tùy duyên",
+"tiers": "",
+"txt": "Lễ nghiLễ nghiĐang thỉnh tranh…Cầu tự ở Phụng Tiên điệnTùy duyênđang có hiệu lựcCần✓ 2 khắc (còn 4)·✓ Sức ≥5 (có 100)Tốn2 khắc·Bạc 10Thành2 tháng dễ có thai hơn (nay có thai trong năm: rất thấp)BạiTốn công, không được gì"
+},
+{
+"name": "Xem sổ Kính sự phòng",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1–2 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Mưu kếMưu kếĐang thỉnh tranh…Xem sổ Kính sự phòngRất vữngnhẹ: Xem lén sổ nguyệt sự · vừa: Xem sổ nguyệt sựCần✓ 1 khắc (còn 4)Tốn1–2 khắcThànhXem sổ nguyệt sự·Xem lén sổ nguyệt sựBạichỉ uổng công·không mất gì khác"
+},
+{
+"name": "Múa trong yến tiệc",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "4 khắc·Sức 20·Bạc 10",
+"duoc": "",
+"mat": "",
+"odds": "Vững",
+"tiers": "",
+"txt": "Học tập · Tài nghệHọc tập · Tài nghệĐang thỉnh tranh…Múa trong yến tiệcVữngCả hậu cung nhìn vào.Cần✓ 4 khắc (còn 4)·✓ Sức trên 20 (có 100)Tốn4 khắc·Sức 20·Bạc 10ThànhSủng ++·Danh ++Kèmphi tần ghen ++BạiDanh −−−"
+},
+{
+"name": "Tai mắt",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Có cơ",
+"tiers": "",
+"txt": "Mưu kếMưu kếĐang thỉnh tranh…Tai mắtCó cơnhẹ: Nghe ngóng chung · vừa: Sai cung nữ đi dò la · nặng: Cài tai mắtCần✓ 1 khắc (còn 4)Tốn1 khắcThànhCài tai mắt·Sai cung nữ đi dò la·Nghe ngóng chungBạiTốn công, không được gì"
+},
+{
+"name": "Phát bạc cứu giúp cung nhân nghèo",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1 khắc·Bạc 35",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Buôn bánBuôn bánĐang thỉnh tranh…Phát bạc cứu giúp cung nhân nghèoRất vữngBan bạc cho cung nhân nghèo khó; mỗi tháng một lần (cùng việc ở mục Tài nghệ · Tứ đức).Cần✓ 1 khắc (còn 4)Tốn1 khắc·Bạc 35ThànhĐức ++·Danh ++Bạichỉ uổng công·không mấ"
+}
+],
+"doors": [
+{
+"name": "Điểm trang",
+"miss": 1
+},
+{
+"name": "Nghỉ ngơi",
+"modal": {
+"title": "Nghỉ ngơi",
+"opts": [
+{
+"name": "Nghỉ ngơi một lát · nhẹ",
+"vis": true,
+"plaque": false,
+"dis": false,
+"ton": "1 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Nghỉ ngơi một lát · nhẹRất vữngTốn1 khắcThànhtâm trạng +++Kèmbớt Giận tám; chỉ uổng côngGợi ýtâm trạng +++; Rất vững; nhưng bớt Giận tám; chỉ uổng công!"
+},
+{
+"name": "Nghỉ ngơi dưỡng sức · vừa",
+"vis": true,
+"plaque": false,
+"dis": true,
+"ton": "4 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Nghỉ ngơi dưỡng sức · vừaRất vữngTốn4 khắcThànhSức +++, tâm trạng +++; chỉ uổng côngCần✗ Chỉ buổi tối — chờ đến buổi tốiGợi ýSức +++, tâm trạng +++; Rất vững; chỉ uổng công!"
+}
+]
+}
+}
+]
+},
+"srv": {
+"state": {
+"srv": true,
+"rank": 0
+},
+"deck": [
+{
+"name": "Hầu việc",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1–2 khắc·Sức 5",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Hầu hạHầu hạHầu việcRất vữngQuét sân, lau điệnCần✓ 1 khắc (còn 4)Tốn1–2 khắc·Sức 5ThànhChủ tin +·công lao ++Bạichỉ uổng công·không mất gì khác"
+},
+{
+"name": "Học",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Học tập · Tài nghệHọc tập · Tài nghệHọcRất vữngHọc thêm một nghề hay một lễ: chọn môn.Cần✓ 1 khắc (còn 4)Tốn1 khắcThànhHọc lễ nghi với cô cô·Luyện thêu thùaBạichỉ uổng công·không mất gì khác"
+},
+{
+"name": "Nghỉ ngơi",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất vữngNghỉ lấy sứcCần✓ 1 khắc (còn 4)Tốn1 khắcThànhSức ++Bạichỉ uổng công·không mất gì khác"
+},
+{
+"name": "Kiếm thêm",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1–2 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Vững",
+"tiers": "",
+"txt": "Học tập · Tài nghệHọc tập · Tài nghệKiếm thêmVữngnhẹ: Thêu khăn bán ra ngoài · vừa: Lén giữ đồ Nội vụ phủ phátCần✓ 1 khắc (còn 4)Tốn1–2 khắcThànhThêu khăn bán ra ngoài·Lén giữ đồ Nội vụ phủ phátBạiTốn công, không được gì"
+},
+{
+"name": "Dò la cho chủ",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1–2 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Mưu kếMưu kếDò la cho chủRất vữngnhẹ: Canh chừng cung chủ · vừa: Tự đi dò la cho chủCần✓ 1 khắc (còn 4)Tốn1–2 khắcThànhNghe ngóng cho chủ·Tự đi dò la cho chủ·Canh chừng cung chủBạichỉ uổng công·không mất gì khác"
+}
+],
+"doors": []
+},
+"cold": {
+"state": {
+"srv": false,
+"out": 1,
+"rank": 0
+},
+"deck": [
+{
+"name": "Nghỉ ngơi",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1 khắc",
+"duoc": "Sức +·có khi Tâm cơ +",
+"mat": "",
+"odds": "",
+"tiers": "",
+"txt": "Nghỉ ngơiNghỉ ngơiNghỉ ngơiĐọc sách giải khuâyCần✓ 1 khắc (còn 4)Tốn1 khắcĐượcSức +·có khi Tâm cơ +"
+},
+{
+"name": "Cầu xin",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "2 khắc·Bạc 20",
+"duoc": "",
+"mat": "",
+"odds": "Hiểm",
+"tiers": "",
+"txt": "Lễ nghiLễ nghiCầu xinHiểmĐút bạc cho lính gác, gửi thư lên Dưỡng Hòa điện.Cần✓ 2 khắc (còn 4)·✓ Sức ≥5 (có 80)Tốn2 khắc·Bạc 20Thànhđược thaBạiTốn công, không được gì"
+},
+{
+"name": "Chép kinh, giữ đức",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "2 khắc·Sức 3",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Giao thiệpGiao thiệpChép kinh, giữ đứcRất vữngNgày ngày chép kinh Kim Cương.Cần✓ 2 khắc (còn 4)·✓ Sức ≥5 (có 80)Tốn2 khắc·Sức 3ThànhĐức ++Bạichỉ uổng công·không mất gì khác"
+},
+{
+"name": "Kiếm sống",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "2 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Giao thiệpGiao thiệpKiếm sốngRất vữngTrồng rauCần✓ 2 khắc (còn 4)·✓ Sức ≥5 (có 80)Tốn2 khắcThànhSức ++Bạichỉ uổng công·không mất gì khác"
+},
+{
+"name": "Rời cung",
+"vis": false,
+"plaque": false,
+"dis": false,
+"ton": "1–4 khắc",
+"duoc": "",
+"mat": "",
+"odds": "Rất vững",
+"tiers": "",
+"txt": "Giao thiệpGiao thiệpRời cungRất vữngRời hẳn chốn này: chọn đường đi.Cần✓ 1 khắc (còn 4)Tốn1–4 khắcThànhXuất gia·Nghĩ cách trốn khỏi cung·Xin phế làm thứ dânBạichỉ uổng công·không mất gì khác"
+}
+],
+"doors": []
+}
+}
+}

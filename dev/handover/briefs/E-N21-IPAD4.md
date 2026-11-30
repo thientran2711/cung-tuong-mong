@@ -1,0 +1,5 @@
+# BRIEF E-N21-IPAD4 (TASKS_OPEN N21 4-people samples on iPad, Ngự hoa viên / Dư đồ board) — Foreman E ROOT c4, 30/11
+PRIORITY #1 CHECK ('4 người|bốn người|ngự hoa viên.*người|board.*4'): OD 53 | ledger 2 | claims 8 | main 15 | review/* 0 | archive 214
+MODEL sonnet (UI layout). READ dev/handover/briefs/E-COMMON-3011.md FIRST and every file it lists, in full (★18 LAWS first; law 18 FEATURE FREEZE: these rows are OWNER-APPROVED parking-lot items given to Foreman E, OD-AUDIT MAIN 211, dev/handover/reports/od-audit-merged.md line 5). Read the OD rows named below IN FULL in dev/OWNER_DECISIONS.md (her exact words — law 15). ALL DRAWING goes to FOREMAN C (OD:L1231): you only wire / use existing art; missing art → «ART REQUEST» line at END of dev/handover/FOREMAN_C_STATUS.md.
+OD row: L1841 in full (why only fewer people on the Ngự hoa viên / Dư đồ board when 4 fit).
+JOB: samples (mock) of the board with 4 people on iPad 1180x820 (and Fold 755x1000 check) using kit figure parts only; report with described shots for sếp's pick before any game change. Branch review/e-n21-ipad4.

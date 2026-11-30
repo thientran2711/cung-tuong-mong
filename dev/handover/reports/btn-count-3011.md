@@ -93,3 +93,216 @@ Scripts, all in `dev/handover/reports/btn-count-3011/`:
 - `probe.js`: overlay probe
 
 The tier-audit scripts are reused from `dev/handover/reports/tier-audit/`. LIVE main checkout used: 98d3566b9.
+
+---
+
+# v2 — BTN-COUNT-2 (30/11, LIVE origin/main 98d3566b9, audit only, no game code)
+
+PRIORITY #1 CHECK: OD 30/11 ~01:13Z, 01:24Z, 01:31Z, 01:34Z, 01:37Z, 01:41Z (read verbatim) + START_CORE law 2/3 | main 98d3566b9 jdoor.js / jdoor5.js / jone.js / jamove.js / jnf.js | review/* none for this audit | claims: BTN-COUNT (v1, this file §1–4).
+START_CTX ≈ 3 % (get_session reads 0; own estimate). Rollover not reached.
+
+**Harness fixed (v1 §4 note): every still below is a real game screen.**
+- Opened with `openHost`, then played through the start with real taps: Vào cung ngay › Chơi một mình › Bắt đầu kiếp mới › origin card (Vào cung ngay ✓ › Nhận thân phận) › Tiếp/Bỏ qua › the tú nữ «Giáo tập ma ma» lines (`.kdv-next`). iPad also needs «Chơi luôn ở đây» (iOS add-to-home note).
+- The loader seen in v1 is `#klife`, the portrait loader. It comes back each time `start()` runs (inside `AA.scen`) and on the first visit to a place with new faces. The harness now taps through it again after every scenario and every `goTo`.
+- `goTo(place)` silently opens «Chọn người theo hầu» (j41). The harness sets `__accStay`; a real player pays that extra tap on every walk.
+- Scripts are in `btn-count-3011/v2/`: `h.js` (boot + advance), `pops.js` (person pop-ups, every place), `decks.js` (Hành sự / Phận sự / Lãnh cung), `find2.js` (find-ability BFS, real taps).
+- Stills were taken at Fold 755×1000 and iPad 1180×820, but they are not in git (shots rule). The ones I looked at: Dư đồ map · Càn Ninh cung stage · Hoàng thượng pop-up with «Hầu chuyện» lifted (Fold) · phi pop-up at Càn Ninh, Giao thiệp 5/6 (iPad) · Hành sự deck (Fold) · lãnh cung entry notice (Fold).
+- Not clean: the Phận sự still. The cung-nữ origin card stayed on top, so that deck was read from the DOM under it and cross-checked with jdoor5.js:13-18.
+
+## v2.1 Per-MATTER table (law 2: one matter = one flat set of ≤3 buttons Nhẹ·Vừa·Nặng; law 3: «clear?»)
+
+«clear?» has three checks:
+- **①** real effect in code
+- **②** shown BEFORE the tap: Tốn / Được / Mất + odds
+- **③** result names what changed
+
+Findings that apply to every pop-up, on both devices:
+- **②.a Plaques.** Pop-up acts hang as wooden plaques (`button.kpk-b`). Lifted, a plaque shows only the odds and «Tốn 1 khắc»; there is no Được and no Mất. Example: Hoàng thượng › Hầu chuyện (Fold still: «Có cơ · Tốn 1 khắc»). The full card stays hidden in `#popw .pcb`.
+- **②.b Mất.** The **Mất row is empty on every pop-up card read** (0 of 63). Thành/Bại show only on Hành sự deck cards.
+- **②.c Door cards.** On door cards (Giao hảo, Khiêu khích, Hạ uy thế, Hãm hại, Ra uy, Dò la at a chest, Lấy của at a chest, Xem sổ nguyệt sự, Dâng lễ vật), the «Được» line holds the tier odds («nhẹ Rất vững · vừa chưa làm được · nặng Tặng quà»), not the gain. ② = FAIL.
+- **③** comes from code: the doors' results name the cause (jamove.js:74-81, DOOR-ONETAP real reason). It was not re-measured live, because act-audit.js is >10 min a run (v1 note).
+- **① gap.** In P5/P7–P10/P14 tier mode (jone.js:14-28, 93-97), each tier runs ONE random member (`hash(seed)%n`). She cannot aim the act («Hãm hại» may turn out to be ink, tea or Ngáng chân). The effect is real, but the outcome is unpredictable, so «named before» is impossible.
+
+Column «now» = plaques seen live (iPad kn = Fold). «nested» = choices hidden inside a door card.
+
+| pop-up / deck | matter (result kind) | buttons now | nested inside | ① | ② | after (flat ≤3) | action |
+|---|---|---|---|---|---|---|---|
+| **Phi tần (rival)** 14 plaques / 4 tabs (iPad kn: Giao thiệp 6 · Mưu kế 4 · Hại người 3 · Trừng phạt 1) | Kết thân (her thiện cảm +) | Trò chuyện · Giao hảo · Kết giao · Cùng chơi | Giao hảo 3 (nhẹ/vừa/nặng Tặng quà) · Cùng chơi/Thách đấu 2 | yes | Trò chuyện: Được only · Giao hảo: FAIL ②.c · Kết giao: no card behind plaque | **Nhẹ Trò chuyện · Vừa Cùng chơi · Nặng Kết giao (absorbs Giao hảo/Tặng quà)** | MERGE Giao hảo→Kết giao |
+| | Nhờ vả | Nhờ giúp đỡ | — | yes | Được text only | 1 | KEEP |
+| | Làm nhục (her Danh −, ghen) | Khiêu khích · Ra uy · Thách đấu (inside Cùng chơi) | Khiêu khích 3 · Ra uy 2 (tát / phạt quỳ) | yes | FAIL ②.c | **Nhẹ Khiêu khích · Vừa Tát · Nặng Phạt quỳ**; Thách đấu stays in Cùng chơi (a contest, not a humiliation) | MERGE Ra uy→Làm nhục |
+| | Hạ thanh danh (her Danh/Đức −) | Hạ uy thế · Tố cáo · (chest) Cài đồ vào rương | Hạ uy thế 3 (tung tin / vu oan / rút thẻ bài…, random) | yes; Rút thẻ bài ×2 same result (j8.js:192 = jecon.js:206) | Tố cáo: Được ok, no Mất · Hạ uy thế FAIL | **Nhẹ Tung tin · Vừa Cài đồ / vu oan · Nặng Tố cáo** | MERGE Hạ uy thế + Cài đồ → one set; CUT twin Rút thẻ bài |
+| | Chứng cứ | Dò la · Mặc cả chứng cứ · (chest) Lục rương tìm chứng cứ | chest Dò la 3 | yes | Dò la: Tốn+odds, no Được | **Dò la: Nhẹ hỏi dò · Vừa mua chuộc cung nữ · Nặng lục rương**; Mặc cả = a different result (bạc) | MERGE Lục rương→Dò la; KEEP Mặc cả |
+| | Hãm hại (her Sức/Sắc −) | Hãm hại | 2–3, random member | yes, unaimable | FAIL | **3 NAMED ways** (e.g. Nhẹ Ngáng chân · Vừa bỏ thuốc trà · Nặng Hạ độc), no random pick | SPLIT door into flat named tiers |
+| | Lấy của | Lấy của · (chest) Lấy trộm son phấn | chest Lấy của 2 | yes | odds only | **Nhẹ son phấn · Nặng món quý** | MERGE |
+| | Hại hoàng tự | Hại hoàng tự · «Đẩy con nàng ta xuống hồ» (a separate plaque, iPad kn) | P9 random of 6 | yes | FAIL | **≤3 named** (Nhẹ xạ hương · Vừa đẩy xuống hồ · Nặng tráo hài nhi) | MERGE the stray plaque into the set |
+| **Hoàng hậu** v1 16 (Giao thiệp 7 · Lễ nghi 1 · Hại người 3 · Mưu kế 4 · Trừng phạt 1); live Fold «Từng người» 7 | rival rows above, plus Cầu xin | Nhờ giúp đỡ · Xin HH che chở · Xin son phấn | — | yes | text only | **Cầu xin: Nhẹ son phấn · Vừa nhờ giúp · Nặng xin che chở** | MERGE 3→1 set |
+| **Hoàng thượng** 6 (Giao thiệp 3 · Hầu hạ 1 · Tranh sủng 2) | Lấy lòng (Sủng +) = the 01:37/01:41 TEMPLATE | Hầu chuyện · Hiến nghệ · Dâng lễ vật | Hầu chuyện door (Tâng bốc / Nói thật lòng / Bàn triều chính, jdoor.js:29) · Dâng lễ vật 2 | yes | Hầu chuyện: odds+Tốn only; Dâng lễ vật FAIL ②.c | **Nhẹ Hầu chuyện · Vừa Hiến nghệ (Phô tài) · Nặng Dâng lễ vật**: no inner tiers (01:41Z) | MERGE inner doors flat |
+| | Xin ân điển | 1 | — | gives **Bạc +60** (jbal2.js:1434), not favour | name ≠ result | 1, renamed or its result fixed | KEEP, fix ③ |
+| | Tranh đêm (night) | Đút lót lật thẻ · Chặn ngự giá **(always grey: dead, jnf.js:74; wrong reason)** | — | Chặn ngự giá: NO effect | — | **Nhẹ Đút lót KSP · Vừa Chặn ngự giá (live) · Nặng Tranh sủng (steal the night)** | revive (feature exists) |
+| **Thái hậu** 5 | Lấy lòng | Thỉnh an, chép kinh · Dâng lễ vật | Dâng lễ vật 2 | yes | odds+Tốn | Nhẹ Thỉnh an · Vừa/Nặng Dâng lễ | flat |
+| | Cầu xin | Xin TH đỡ lời · Xin son phấn | — | yes | no Được | Nhẹ son phấn · Vừa đỡ lời | flat |
+| | Kể tội một phi tần | 1 | — | yes | Được ok | 1 | KEEP |
+| **Tổng quản KSP** 6 (Tranh sủng 1 · Giao thiệp 3 · Mưu kế 2) | Tin đêm | Hỏi chuyện (Được = «xem sổ thị tẩm») · Xem sổ thị tẩm · Xem sổ nguyệt sự · Hỏi sở thích HT | Xem sổ nguyệt sự 2 | yes | mixed | **Nhẹ Xem sổ thị tẩm · Vừa Hỏi sở thích · Nặng Xem sổ nguyệt sự (xem lén)** | CUT dup Hỏi chuyện→Xem sổ |
+| | Đút lót lật thẻ | 1 (= Hành sự «Hối lộ KSP» = HT pop-up: 3 places, one weekly lock) | — | yes | Được ok | 1 | KEEP one face, same act |
+| | Biếu | 1 | — | yes | ok | 1 | KEEP |
+| **Người hầu (serv / ma ma / NVP)** 2–3 | Biếu · Hỏi chuyện (+ NVP «Để ta xem» shop) | 2–3 | — | yes | Hỏi chuyện: odds only | ≤3 already | KEEP |
+| **Cung nữ thân tín (maid)** Giao thiệp 5 + Mưu kế 1 + Trừng phạt 1 + Đi lại 1 = 8 | Thêm người hầu | Thêm cung nữ · Thêm thái giám (same 20 bạc, +1 servant; both locked) | — | yes | Tốn on plaque | **1 «Thêm người hầu», kind picked** | MERGE |
+| | Gần gũi | Trò chuyện với cung nữ (also a Hành sự card) · Chọn làm thân cận | — | yes | ok | 2 | KEEP; dup card in Hành sự |
+| **Cung nữ lạ** | Tai mắt | Mua chuộc cung nữ · Sai cung nữ thân tín lấy lòng | — | yes | odds+Tốn, no Được | Nhẹ lấy lòng · Nặng mua chuộc | flat already |
+| **Người lạ (npc)** | Nhận mặt | Chào hỏi · Chào hỏi đúng lễ (stranger gate j61.js:215) | — | yes | Được ok | 2 | KEEP |
+| **Hành sự deck** Fold 16 / iPad 20 cards, 8 category tabs | Nghỉ ngơi | 1 door (Nghỉ một lát · dưỡng sức) | 2 | yes | Thành/Bại ✓ | 2 | ok |
+| | Đêm | Hối lộ Kính sự phòng · Xem sổ Kính sự phòng | — | yes | ✓ | same acts as the KSP pop-up | KEEP here (1 tap), mark same |
+| | Con | Cầu tự · Giả mang thai (+ while pregnant An thai · Báo tin) | — | yes | ✓ | Cầu tự vs Bài thuốc (Thái y viện only) vs Cầu con (lantern event) = 3 roads, 1 result kind | **Nhẹ Cầu tự · Vừa Bài thuốc · Nặng (rare) Cầu con** in ONE set |
+| | Y dược | Giả bệnh · Bắt mạch, chữa bệnh | — | yes | ✓ | 2 | ok |
+| | Phô tài | Múa trong yến tiệc · Dâng tài nghệ (iPad) | — | yes | ✓ | same kind as HT Hiến nghệ | MERGE into the template set |
+| | other | Điểm trang · Dưỡng nhan · Đọc sách · Thỉnh an TH · Thỉnh an HH · Tai mắt · Phát bạc · Trò chuyện với cung nữ · Rời cung · Nhờ TH nói giúp · Xin rút thẻ bài | — | yes | ✓ | distinct | KEEP (Trò chuyện với cung nữ dup of maid pop-up) |
+| **Phận sự (cung nữ road)** 5 doors (was 12 in v1: J5 deck fold landed) | Hầu việc | 1 door | **9 ways** (jdoor5.js:14) | yes | odds+Tốn | **>3 inside one matter.** Nhẹ Quét sân · Vừa Dâng trà / theo hầu · Nặng Việc chủ sai (rank-gated) | MERGE 9→3 |
+| | Dò la cho chủ / Học / Nghỉ ngơi / Kiếm thêm | 4 doors | 3 · 2 · 3 · 2 | yes | odds+Tốn | ≤3 each | ok |
+| **Lãnh cung** 5 (Nghỉ ngơi · Cầu xin · Chép kinh · Kiếm sống · Rời cung) | Xin ra | Cầu xin door (Cầu xin / Gửi bài thơ cũ / Nhờ X cầu xin) + Kêu oan door (Nhờ người bên ngoài / Nhờ X đưa thư) + letter door (2 carriers) | 3 + 2 + 2 | yes | odds | one matter «Ra khỏi lãnh cung», 7 ways → **Nhẹ Cầu xin · Vừa Gửi thư / thơ · Nặng Nhờ người kêu oan** | MERGE 3 doors→1 set |
+
+**Count (choices she can actually tap, plaques plus their nested ways):**
+
+| pop-up / deck | now (plaques + nested ways) | after |
+|---|---|---|
+| rival | ≈ 14 + 15 = 29 | ≈ 20 flat, 8 sets |
+| HH | ≈ 16 + 13 | ≈ 21 |
+| HT | 6 + 5 | 9 (3 sets) |
+| KSP | 6 + 2 | 5 |
+| Phận sự | 5 + 19 | ≈ 13 |
+| Lãnh cung | 5 + 13 | ≈ 11 |
+
+No feature is cut. The only CUTs are same-tier, same-result twins (Rút thẻ bài ×2, Hỏi chuyện = Xem sổ).
+
+## v2.5 «Acts twice in DOM?» — ANSWERED: not a double
+
+On both devices, each act exists twice in the DOM:
+- the visible plaque (`button.kpk-b`, wooden board);
+- its hidden source card (`#popw .pcb button.ka`, `display:none`). K-OPTS-READER pairs it to the plaque by name (dev/test/lib/kopts.js:5-6).
+
+Live counts of names on first view:
+
+| device | plaque + hidden card | plaque only | hidden card only (other tabs) | 2 visible copies |
+|---|---|---|---|---|
+| Fold | 14 | 19 | 30 | **0** |
+| iPad | 18 | 5 | 24 | **0** |
+
+She sees one button. v1's «serv ×3 / maid ×1 / npc ×1 / elder ×1» was this pairing.
+
+Side issues:
+- 19 plaques on Fold have **no card behind them**, e.g. Kết giao, Đẩy con nàng ta xuống hồ, Hoàng hậu's Từng người row. Their Tốn/Được therefore cannot be shown anywhere before the tap, which is a ② gap.
+- The «Từng người / Từng nhóm» view on a crowded stage (HH at Ngự hoa viên, rivals at Thái y viện) shows all of Giao thiệp in one row and leaves the other tabs empty. Unverified: does the group view hide the Mưu kế / Hại người acts?
+
+## v2.2 FIND-ABILITY: real taps from home (Fold 755×1000 + iPad 1180×820), target ≤2
+
+Script: `v2/path.js` + `v2/paths*.json`. Raw lines are in `v2/paths-live.txt`.
+
+**Method:**
+- Each path starts from her room, with state restored.
+- The count is real taps (scrolling is not counted).
+- «✓» means the target button was hit-testable on the final still.
+- The BFS version (`v2/find2.js`) was dropped: random visitors and events at each replay made it too slow and too noisy.
+
+| core act | path (taps) | Fold | iPad | ≤2? |
+|---|---|---|---|---|
+| Hối lộ Kính sự phòng (= Đút lót lật thẻ) | Hành sự (1) + scroll | 1 ✓ | 1 ✓ | yes |
+| Xem sổ Kính sự phòng | Hành sự (1) + scroll | 1 ✓ | 1 ✓ | yes |
+| Xem sổ thị tẩm · Hỏi sở thích HT | Dư đồ › Ty sở › Kính sự phòng › **arrival scene with its own choices** («Ngồi xuống nghe lệ phạt» / «Hỏi ông việc…») › Tổng quản › tab Mưu kế | ≥6 | ≥6 | **NO** |
+| Hầu chuyện / Hiến nghệ / Dâng lễ vật with HT | Hậu cung › Tìm gặp (a roll, «Có cơ», can fail) › «Vào» (result card «Được yết kiến») › tap HT | 4 | 4 (HT figure partly covered) | **NO** |
+| Chặn ngự giá / Tranh sủng | dead button (jnf.js:74); the real choice is only the 10-second tối modal | ∞ | ∞ | **NO** |
+| Lật thẻ / thị tẩm itself | no button, automatic at tối | — | — | **NO** (owner: «những đêm tranh sủng … giấu đi đâu mất tiêu») |
+| Cầu tự | Hành sự (1) + scroll | 1 (seen in deck, run state noisy) | 1 ✓ | yes |
+| Giả mang thai | Hành sự (1) + scroll | 1 ✓ | 1 ✓ | yes |
+| An thai · Báo tin có thai (pregnant, hidden) | Hành sự (1) + scroll | 1 ✓ (Báo tin) | 1 ✓ / 1 ✓ | yes |
+| Giữ kín / Báo tin (the real choice) | event card only (Thái y bắt mạch) | — | — | no button |
+| Bài thuốc dễ thụ thai | Dư đồ › Ty sở › Thái y viện › arrival scene shows only chữa bệnh / học phương thuốc | ≥4, not seen | ≥4, not seen | **NO** |
+| Tai mắt (own spies) | Hành sự (1) | 1 ✓ | 1 ✓ | yes |
+| Hãm hại · Hạ uy thế · Hại hoàng tự on a rival | Hậu cung › Phi tần › Tìm gặp / Ghé cung (walk; she may not be there) › tap her › tab Hại người / Mưu kế › door › tier | 5–6 + tier | 5–6 + tier | **NO** |
+
+**Reading:**
+- What sits in the Hành sự deck is 1 tap: KSP bribe, KSP book, Cầu tự, Giả mang thai, An thai, Báo tin, Tai mắt.
+- What the owner calls the core is NOT within 2 taps: the NIGHT choice itself, the emperor's company, plots against a rival, and KSP or Thái y information.
+- Two hidden costs that a player feels as «giấu đi»:
+  - every walk silently adds the «Chọn người theo hầu» dialog (j41);
+  - KSP and Thái y viện open an arrival scene with other choices before their pop-up.
+- Seat (c) proposal, for MAIN to decide; no feature is cut, only an entry point is added:
+  - **«Đêm nay»**: Hành sự card or HUD chip «Lật thẻ: Vừa». One tap opens a flat Nhẹ Đút lót KSP · Vừa Chặn ngự giá · Nặng Tranh sủng, the same acts as today.
+  - **«Âm mưu»**: from Hậu cung › thẻ phi tần, the plot set without walking, or with the walk priced on the card.
+
+## v2.3 Content gap: nights / pregnancy / plots (in code vs reachable)
+
+Source: a code sweep of LIVE 98d3566b9 (file:line below), cross-checked with the live pop-ups in v2.1.
+
+**A. Nights (tranh sủng)**
+
+| act | in code | reachable how | gap |
+|---|---|---|---|
+| Lật thẻ (the flip) | jnf.js:1-20 | automatic at tối, no button | she can never ask for the night; HUD «Lật thẻ: Vừa» is the only trace |
+| Tranh sủng / Chặn ngự giá / Thôi | jnf.js:252-254 | ONLY inside a **10-second timed modal** after someone else is flipped (jnf.js:241-259); the default is «Thôi» | the core «tranh đêm» is a timed pop-up she can miss |
+| Tranh sủng / Chặn ngự giá as cards | j2.js:75-78, jamove.js:91-93 | **DEAD.** `ACT.road.ok` is forced false (jnf.js:74); HT pop-up «Chặn ngự giá» is always grey with a wrong reason (seen live) | revive as the Vừa/Nặng of «Tranh đêm» |
+| Giữ chân Hoàng thượng | jnf.js:248 | same modal, only when she is flipped | — |
+| Đút lót lật thẻ / Hối lộ KSP | j2.js:214, j2.js:97, jamove.js:95-96 | 3 faces (Hành sự 1 tap · HT pop-up · KSP pop-up), one weekly lock (jact.js:19) | dup faces; fine |
+| Hỏi sở thích HT · Xem sổ thị tẩm | j2.js:215-216 | **KSP only**: Dư đồ › Ty sở/KSP › Tổng quản › tab (≥3 taps + walk) | deep |
+| Xem sổ nguyệt sự | jcycle.js:248-258 | KSP pop-up + Hành sự (door H6) | dup |
+| Hầu chuyện / Hiến nghệ / Dâng lễ vật with HT | jamove.js:40-44, jdoor.js:29-30 | HT pop-up, only where his schedule puts him (vuon / thu / dtd; dtd needs Sủng ≥ 50, jbal.js:231) | she must find him |
+| Thắp đèn hầu rượu · Chuẩn bị thị tẩm | j7.js:56 · j75.js:107 | random event only · after winning a night | — |
+
+**B. Pregnancy**
+
+| act | in code | reachable how | gap |
+|---|---|---|---|
+| Cầu tự ở Phụng Tiên điện | j2.js:48 | Hành sự (seen live, Mưu kế/Con tab) | ok, 1 tap |
+| Bài thuốc dễ thụ thai | j2.js:207 | **Thái y viện only** | deep; same result as Cầu tự |
+| Cầu con | jact2.js:57 | lantern-festival event only | same result |
+| Giả mang thai | j2.js:58 | Hành sự (seen live), Tâm cơ ≥ 50 | ok |
+| Báo sảy thai / Hối lộ KSP sửa sổ | j22.js:59-70 | Hành sự while the pregnancy is fake | ok |
+| Giữ kín / Báo tin cho HT | j75.js:91-92 | **event card only** («Thái y bắt mạch», 3–6 weeks after conception, j75.js:78-85) | owner 01:20Z: she does not know what Giấu thai gains/loses; the card has no Được/Mất for «Giữ kín» |
+| Báo tin có thai (card) | j2.js:86 | Hành sự while hidden and tháng ≤ 3; removed while not yet found (j75.js:43) | **same result as j75.js:92** (dup) |
+| An thai / Tự bào chế thuốc an thai | jagacts3.js:28-30, j2.js:85 | Hành sự while pregnant (door hs-anthai off, jone.js:71) | + item «Thuốc an thai» j8.js:251 same result |
+| Mời thái y / Xin bắt mạch (×3 wordings) | jthaiy.js:130-160 | Hành sự, Thái y viện, nausea event | 3 faces; the Thái y pop-up has **no pregnancy button** |
+| Thúc sinh · Phá thai / Thú tội | jagacts3.js:212 · j22.js:73-77 | Hành sự, narrow states | — |
+| Sinh nở | j8.js:484 | automatic, no choice | — |
+| Defence against hại thai | j70.js:47-55 counter-roads, Xin HH che chở j2.js:195 | no direct «Giữ thai» button | gap (law 1, two-way: they can harm her pregnancy; her direct guard is missing) |
+
+**C. Plots (cung đấu)**
+- Every plot needs her face-to-face (meet her on stage) or a walk to her palace or chest, then pop-up › tab › door.
+- P7 Hãm hại has 9 members (jlooks.js:146-152, j9.js:236-237, j70.js:525, jrash.js:54, jtsb.js:54, j8.js:178, j30.js:28, jpoison.js:112).
+- P9 Hại hoàng tự has 6 (j8.js:194-206).
+- P8 Hạ uy thế has 7.
+- P5 Dò la has 3, plus Tự đi dò la (hidden).
+- **Each tier runs ONE random member**, so Hạ độc, Hủy dung, Bỏ xạ hương and the other named plots can never be chosen.
+- Folded and dead for the player: tocao, expose, trinhth, trinhhh, tieuhuy (j78.js:183). Unverified whether they still show standalone (jdf.js:68).
+- P10 «Lấy của» also contains arson and pet harm (jlost.js:279-281, jtsb.js:74/93): the label does not match the result.
+
+**Gap summary:**
+- In code but unreachable: Chặn ngự giá / Tranh sủng cards, 5 folded P11 members.
+- Reachable only by chance: the 10-second night modal, and random door members.
+- Reachable only deep: KSP info, Bài thuốc, every plot.
+- Same-result duplicates: Báo tin ×2 · An thai card vs item · Cầu tự / Bài thuốc / Cầu con · Hối lộ KSP ×3 faces · Rút thẻ bài ×2 · Dò la ×4 faces · Xem sổ nguyệt sự ×2.
+
+## v2.4 AREA PLAN — 3 worker seats (owner 01:13Z (3): one whole area per seat until done)
+
+Every seat follows the 01:37Z/01:41Z TEMPLATE:
+- one matter = ONE flat row of ≤3 named buttons, Nhẹ · Vừa · Nặng;
+- no door-inside-a-button, no random member;
+- each button passes ①②③ (Tốn / Được / Mất + odds on the plaque face, result names the change);
+- no feature cut, only same-tier same-result twins merge.
+
+Talk family first as the pattern: HT «Lấy lòng» = Nhẹ Hầu chuyện · Vừa Hiến nghệ · Nặng Dâng lễ vật.
+
+Shared kit job before or at seat start (law 9, one owner): the plaque face (`kpk-b`, jkpick / jkpcard §98.20) must print Được + Mất + odds, not only Tốn. One kit change fixes ② for every pop-up (law 11).
+
+| seat | area | scope | done when |
+|---|---|---|---|
+| **(a) HH + rival pop-ups** | rival + Hoàng hậu person pop-ups and chests | sets from v2.1: Kết thân · Làm nhục · Hạ thanh danh · Chứng cứ · Hãm hại (named, no random) · Lấy của · Hại hoàng tự · Cầu xin (HH) · Thưởng phạt (HH power). Doors jdoor.js:24-32, 200-220, jone.js tier mode, jdh3.js:203, j79.js:1067, jface.js:179-185 | rival ≈ 20 flat buttons, 0 nested, 0 random members; every plot member nameable |
+| **(b) serv / maid / Phận sự** | own staff pop-ups, cung nữ lạ, Phận sự deck, Lãnh cung deck | Thêm người hầu (merge), Phận sự «Hầu việc» 9→3, Lãnh cung «Ra khỏi lãnh cung» 7→3, Dò la for the chủ; jdoor5.js:13-28 SRVG/COLDG, jdoor.js:32 | no door >3, no twin buttons |
+| **(c) npc + CORE find-ability** | HT, Thái hậu, KSP, Thái y pop-ups + nights / pregnancy / plot reach | revive Chặn ngự giá / Tranh sủng as a «Tranh đêm» set (jnf.js:74); a non-timed way into the night choice; Giấu thai / Báo tin with Được/Mất (owner 01:20Z); one Cầu tự set; pregnancy guard; KSP info (Hỏi chuyện dup → Xem sổ). Plus one 1-tap «Đêm nay» / «Thai» entry from home (see v2.2) | each core act ≤2 taps from home on Fold + iPad (re-run v2/find2.js) |
+
+Order inside each seat: nights → pregnancy → plots (owner 01:41Z: «những đêm tranh sủng … khi mà có thai … âm mưu hãm hại»).
+
+## v2 — open items (honest limits)
+
+- **③ «named after» was NOT measured live.** It comes from code (jamove.js:74-81, the DOOR-ONETAP reason). One live example: Hành sự «Múa trong yến tiệc» → THÀNH card with real Sủng +4 · Danh +3 · item · Mất Sức −20 / Bạc −10 · ghen per person, so ③ passes on that card. A full ③ pass needs `dev/test/act-audit.js` (>10 min per run) on the seat branches.
+- **Phận sự deck:** the cung-nữ origin card stayed on top of the still. Deck content was read from the DOM and matches jdoor5.js:13-18.
+- **Hoàng hậu Mưu kế / Hại người tabs:** in the «Từng người» crowd view the HH tabs came back empty. The per-tab counts are v1's.
+- **Rival plot paths:** not completed end to end, because «Tìm gặp» walked her to a palace where the rival was not standing. The 5–6 tap count is the shortest path seen (Hậu cung › Phi tần › Tìm gặp › her › tab › door).
+- 0 page errors in every run. Worktree `/home/user/wt/btn2` (LIVE 98d3566b9). Stills are in scratch `/home/user/wt/btn2-shots`, not in git.

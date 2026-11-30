@@ -1,0 +1,661 @@
+{
+ "dev": "ipadAir",
+ "kinds": 39,
+ "kindList": "dan,hat,co,dauho,ban,tho,doi,doden,ve,hoa,theu,kim,mua,banh,huong,td_cong,td_dung,td_ngon,td_hanh,chai,le,tc,xa,thq,hoadien,duho,den,tat,ne,kinh,may,nghe,truyen,mac,thoico,thu_tam,thu_choi,tuoi,co7",
+ "tabsVisible": [
+  "Hành sự",
+  "Dư đồ",
+  "Hậu cung",
+  "Giao tình",
+  "Hoàng tự",
+  "Tư trang",
+  "Tài nghệ",
+  "Mệnh truyện"
+ ],
+ "screens": {
+  "Hành sự": {
+   "ok": 1,
+   "tappable": 52,
+   "sub": [
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3"
+   ],
+   "rows": 2,
+   "kids": 2,
+   "ptext": 3715,
+   "names": [
+    "☰",
+    "Hoàng hậu",
+    "Sắc77Tài39Tâm cơ27Đức30Danh70Sủng70",
+    "Bạc200Sức80/100",
+    "Buổi sáng",
+    "Chưa điểm trang",
+    "sương sớm",
+    "Quẻ Thượng (Con cái)",
+    "Tâm trạngBình thản0Sắc phong9/15 tuần",
+    "Sắc phong9/15 tuần",
+    "Về phòng Dực Khôn cung",
+    "!",
+    "Cung nữ thân tín tam đẳngLiễu Nhi",
+    "7Cung nhân",
+    "2Chí tôn",
+    "Tai mắt0",
+    "Có thai (năm)Cao",
+    "Lật thẻKhông có",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3",
+    "Rất vững",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện",
+    "Sang buổi",
+    "✕"
+   ]
+  },
+  "Dư đồ": {
+   "ok": 1,
+   "tappable": 52,
+   "sub": [
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3"
+   ],
+   "rows": 2,
+   "kids": 2,
+   "ptext": 3715,
+   "names": [
+    "☰",
+    "Hoàng hậu",
+    "Sắc77Tài39Tâm cơ27Đức30Danh70Sủng70",
+    "Bạc200Sức80/100",
+    "Buổi sáng",
+    "Chưa điểm trang",
+    "sương sớm",
+    "Quẻ Thượng (Con cái)",
+    "Tâm trạngBình thản0Sắc phong9/15 tuần",
+    "Sắc phong9/15 tuần",
+    "Về phòng Dực Khôn cung",
+    "!",
+    "Cung nữ thân tín tam đẳngLiễu Nhi",
+    "7Cung nhân",
+    "2Chí tôn",
+    "Tai mắt0",
+    "Có thai (năm)Cao",
+    "Lật thẻKhông có",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3",
+    "Rất vững",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện",
+    "Sang buổi",
+    "✕"
+   ]
+  },
+  "Hậu cung": {
+   "ok": 1,
+   "tappable": 56,
+   "sub": [
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3"
+   ],
+   "rows": 4,
+   "kids": 2,
+   "ptext": 3664,
+   "names": [
+    "☰",
+    "Hoàng hậu",
+    "Sắc77Tài39Tâm cơ27Đức30Danh70Sủng70",
+    "Bạc200Sức80/100",
+    "Buổi sáng",
+    "Chưa điểm trang",
+    "sương sớm",
+    "Quẻ Thượng (Con cái)",
+    "Tâm trạngBình thản0Sắc phong9/15 tuần",
+    "Sắc phong9/15 tuần",
+    "Về phòng Dực Khôn cung",
+    "!",
+    "Cung nữ thân tín tam đẳngLiễu Nhi",
+    "7Cung nhân",
+    "2Chí tôn",
+    "Tai mắt0",
+    "Có thai (năm)Cao",
+    "Lật thẻKhông có",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3",
+    "Rất vững",
+    "Tùy duyên",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện",
+    "Sang buổi",
+    "✕"
+   ]
+  },
+  "Giao tình": {
+   "ok": 1,
+   "tappable": 56,
+   "sub": [
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3"
+   ],
+   "rows": 4,
+   "kids": 2,
+   "ptext": 3664,
+   "names": [
+    "☰",
+    "Hoàng hậu",
+    "Sắc77Tài39Tâm cơ27Đức30Danh70Sủng70",
+    "Bạc200Sức80/100",
+    "Buổi sáng",
+    "Chưa điểm trang",
+    "sương sớm",
+    "Quẻ Thượng (Con cái)",
+    "Tâm trạngBình thản0Sắc phong9/15 tuần",
+    "Sắc phong9/15 tuần",
+    "Về phòng Dực Khôn cung",
+    "!",
+    "Cung nữ thân tín tam đẳngLiễu Nhi",
+    "7Cung nhân",
+    "2Chí tôn",
+    "Tai mắt0",
+    "Có thai (năm)Cao",
+    "Lật thẻKhông có",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3",
+    "Rất vững",
+    "Tùy duyên",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện",
+    "Sang buổi",
+    "✕"
+   ]
+  },
+  "Hoàng tự": {
+   "ok": 1,
+   "tappable": 56,
+   "sub": [
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3"
+   ],
+   "rows": 4,
+   "kids": 2,
+   "ptext": 3664,
+   "names": [
+    "☰",
+    "Hoàng hậu",
+    "Sắc77Tài39Tâm cơ27Đức30Danh70Sủng70",
+    "Bạc200Sức80/100",
+    "Buổi sáng",
+    "Chưa điểm trang",
+    "sương sớm",
+    "Quẻ Thượng (Con cái)",
+    "Tâm trạngBình thản0Sắc phong9/15 tuần",
+    "Sắc phong9/15 tuần",
+    "Về phòng Dực Khôn cung",
+    "!",
+    "Cung nữ thân tín tam đẳngLiễu Nhi",
+    "7Cung nhân",
+    "2Chí tôn",
+    "Tai mắt0",
+    "Có thai (năm)Cao",
+    "Lật thẻKhông có",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3",
+    "Rất vững",
+    "Tùy duyên",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện",
+    "Sang buổi",
+    "✕"
+   ]
+  },
+  "Tư trang": {
+   "ok": 1,
+   "tappable": 56,
+   "sub": [
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3"
+   ],
+   "rows": 4,
+   "kids": 2,
+   "ptext": 3664,
+   "names": [
+    "☰",
+    "Hoàng hậu",
+    "Sắc77Tài39Tâm cơ27Đức30Danh70Sủng70",
+    "Bạc200Sức80/100",
+    "Buổi sáng",
+    "Chưa điểm trang",
+    "sương sớm",
+    "Quẻ Thượng (Con cái)",
+    "Tâm trạngBình thản0Sắc phong9/15 tuần",
+    "Sắc phong9/15 tuần",
+    "Về phòng Dực Khôn cung",
+    "!",
+    "Cung nữ thân tín tam đẳngLiễu Nhi",
+    "7Cung nhân",
+    "2Chí tôn",
+    "Tai mắt0",
+    "Có thai (năm)Cao",
+    "Lật thẻKhông có",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3",
+    "Rất vững",
+    "Tùy duyên",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện",
+    "Sang buổi",
+    "✕"
+   ]
+  },
+  "Tài nghệ": {
+   "ok": 1,
+   "tappable": 51,
+   "sub": [
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3"
+   ],
+   "rows": 2,
+   "kids": 2,
+   "ptext": 3664,
+   "names": [
+    "☰",
+    "Hoàng hậu",
+    "Sắc77Tài39Tâm cơ27Đức30Danh70Sủng70",
+    "Bạc200Sức80/100",
+    "Buổi sáng",
+    "Chưa điểm trang",
+    "sương sớm",
+    "Quẻ Thượng (Con cái)",
+    "Tâm trạngBình thản0Sắc phong9/15 tuần",
+    "Sắc phong9/15 tuần",
+    "Về phòng Dực Khôn cung",
+    "!",
+    "Cung nữ thân tín tam đẳngLiễu Nhi",
+    "7Cung nhân",
+    "2Chí tôn",
+    "Tai mắt0",
+    "Có thai (năm)Cao",
+    "Lật thẻKhông có",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Tất cả 15/15",
+    "Giao thiệp 2/2",
+    "Nghỉ ngơi 3/3",
+    "Học tập · Tài nghệ 2/2",
+    "Lễ nghi 3/3",
+    "Mưu kế 3/3",
+    "Rất vững",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Mệnh truyện",
+    "Sang buổi"
+   ]
+  },
+  "Mệnh truyện": {
+   "ok": 1,
+   "tappable": 53,
+   "sub": [
+    "Mệnh truyện",
+    "Việc nhờ",
+    "Sổ ghi",
+    "Chương này",
+    "Sắc phong",
+    "Đã qua 0",
+    "Triều cục",
+    "Tâm nguyện"
+   ],
+   "rows": 0,
+   "kids": 3,
+   "ptext": 712,
+   "names": [
+    "☰",
+    "Hoàng hậu",
+    "Sắc77Tài39Tâm cơ27Đức30Danh70Sủng70",
+    "Bạc200Sức80/100",
+    "Buổi sáng",
+    "Chưa điểm trang",
+    "sương sớm",
+    "Quẻ Thượng (Con cái)",
+    "Tâm trạngBình thản0Sắc phong9/15 tuần",
+    "Sắc phong9/15 tuần",
+    "Về phòng Dực Khôn cung",
+    "!",
+    "Cung nữ thân tín tam đẳngLiễu Nhi",
+    "7Cung nhân",
+    "2Chí tôn",
+    "Tai mắt0",
+    "Có thai (năm)Cao",
+    "Lật thẻKhông có",
+    "Ân tình (đêm)0",
+    "Số lần ân thưởng0",
+    "Bổng lộcsau 3 tuần",
+    "Nguy hiểm chung0",
+    "Mệnh truyện",
+    "Việc nhờ",
+    "Sổ ghi",
+    "Chương này",
+    "Sắc phong",
+    "Đã qua 0",
+    "Triều cục",
+    "Tâm nguyện",
+    "Mục lục",
+    "Thỉnh an Thái hậu hoặc Hoàng hậu",
+    "Đi một nơi trong cung",
+    "Đi làm: Hành sự",
+    "Hành sự",
+    "Dư đồ",
+    "Hậu cung",
+    "Giao tình",
+    "Hoàng tự",
+    "Tư trang",
+    "Tài nghệ",
+    "Sang buổi"
+   ]
+  }
+ },
+ "stage": {
+  "vuon": {
+   "at": "vuon",
+   "people": 4,
+   "names": [
+    "Người lạNgười lạ",
+    "Hoàng quý phiLục Như Ý",
+    "Quý phiKhâu Tử Yên",
+    "Người lạNgười lạ"
+   ]
+  },
+  "thu": {
+   "at": "thu",
+   "people": 5,
+   "names": [
+    "Hoàng thượng",
+    "Người lạNgười lạ",
+    "Người lạNgười lạ",
+    "Người lạNgười lạ",
+    "AViên Trường An"
+   ]
+  },
+  "dtd": {
+   "at": "dtd",
+   "people": 1,
+   "names": [
+    "Người lạNgười lạ"
+   ]
+  },
+  "tn": {
+   "at": "tn",
+   "people": 6,
+   "names": [
+    "Thái hậu",
+    "Thường tạiQuách Uyển Ninh",
+    "Đáp ứngThượng Quan Bạch Lộ",
+    "Chưởng sự cô côHà cô cô",
+    "Qcung nữ ???",
+    "Ccung nữ ???"
+   ]
+  },
+  "r1": {
+   "at": "r1",
+   "people": 4,
+   "names": [
+    "RươngHoàng quý phiRương của ",
+    "Người lạNgười lạ",
+    "Người lạNgười lạ",
+    "Công chúaĐoan Nhu"
+   ]
+  },
+  "r2": {
+   "at": "r2",
+   "people": 8,
+   "names": [
+    "RươngQuý phiRương của Khâu T",
+    "Lcung nữ ???",
+    "Người lạNgười lạ",
+    "Người lạNgười lạ",
+    "Đcung nữ ???",
+    "Người lạNgười lạ",
+    "Hoàng tửVĩnh Chiếu",
+    "RươngQuý nhânRương của Lục T"
+   ]
+  },
+  "r3": {
+   "at": "r3",
+   "people": 8,
+   "names": [
+    "PhiPhùng Tịnh Sơ",
+    "Thường tạiKhổng Nhu Tắc",
+    "Người lạNgười lạ",
+    "Người lạNgười lạ",
+    "Người lạNgười lạ",
+    "Đcung nữ ???",
+    "Người lạNgười lạ",
+    "Hoàng tửVĩnh Chiêm"
+   ]
+  },
+  "r4": {
+   "at": "r4",
+   "people": 4,
+   "names": [
+    "RươngTầnRương của Phương Hàn",
+    "Ncung nữ ???",
+    "Người lạNgười lạ",
+    "RươngĐáp ứngRương của Tăng C"
+   ]
+  },
+  "r5": {
+   "at": "r5",
+   "people": 5,
+   "names": [
+    "TầnTrình Mạn Châu",
+    "Người lạNgười lạ",
+    "Người lạNgười lạ",
+    "RươngThường tạiRương của Quá",
+    "RươngĐáp ứngRương của Thượng"
+   ]
+  },
+  "tyv": {
+   "at": "tyv",
+   "people": 4,
+   "names": [
+    "Quý nhânLục Thục Nghi",
+    "Người lạNgười lạ",
+    "Người lạNgười lạ",
+    "Ncung nữ ???"
+   ]
+  },
+  "ksp": {
+   "at": "ksp",
+   "people": 3,
+   "names": [
+    "Tổng quản Kính sự phòngKhổng",
+    "Người lạNgười lạ",
+    "Người lạNgười lạ"
+   ]
+  },
+  "lc": {
+   "at": "lc",
+   "people": 1,
+   "names": [
+    "Phế phiTần Uyển Dung"
+   ]
+  },
+  "cnh": {
+   "at": "cnh",
+   "people": 2,
+   "names": [
+    "Người lạNgười lạ",
+    "Người lạNgười lạ"
+   ]
+  },
+  "tgk": {
+   "at": "tgk",
+   "people": 2,
+   "names": [
+    "QuảnQuản sự Tân Giả khố",
+    "Tcung nữ ???"
+   ]
+  },
+  "ttp": {
+   "at": "ttp",
+   "people": 0,
+   "names": []
+  },
+  "acs": {
+   "at": "acs",
+   "people": 0,
+   "names": []
+  },
+  "dc": {
+   "at": "dc",
+   "people": 0,
+   "names": []
+  },
+  "nth": {
+   "at": "nth",
+   "people": 1,
+   "names": [
+    "QuảnQuản sự Ngự thiện phòng"
+   ]
+  },
+  "pd": {
+   "at": "pd",
+   "people": 1,
+   "names": [
+    "SưSư cô Phật đường"
+   ]
+  },
+  "nvp": {
+   "at": "nvp",
+   "people": 4,
+   "names": [
+    "Thái giám Nội vụ phủTiểu Trụ",
+    "Lcung nữ ???",
+    "Vcung nữ ???",
+    "Người lạNgười lạ"
+   ]
+  },
+  "dtv": {
+   "at": "dtv",
+   "people": 0,
+   "names": []
+  }
+ },
+ "errs": []
+}

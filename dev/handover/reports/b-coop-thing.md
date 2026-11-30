@@ -48,3 +48,46 @@ ONE re-merge of ec88b0e2 onto LIVE (the 3-way merge carries only the missing lin
 
 ## PART H — plan (NOT built: not small; depends on G being LIVE)
 Audit §3 row H: «Reconnect = full snapshot + cleanup» — reconnect/rejoin from any device = full host snapshot; DELETE wkIn / re-end / re-bend, Worker seat/seatd storage, CW.snap/restore; twin rule keeps only the socket part; PROTOCOL.md rewritten. Risk: a delta on a stale snapshot (version check guards). Tests: COOP_RECONNECT, sleep/wake, rejoin from another device, reload mid-dialog, host drop + return, coop-twin. Leftovers G handed to H (coop-thin-g.md «FOR H»): device-ledger replay on her phone (G.dev keys ctm-e68h, ctm-phucduyen), Tranh ghế Vòng 1 mini game = score intent on her phone (today dice), ONE contest board (G21), «live» cards → real pids (G.liveK), world-window tick effects on her entry as deltas. Size M (1 worker + BIG co-op reviewer), only after the relive land + Worker THINMAX 13 deploy are LIVE and steady. → STOP for MAIN 212.
+
+## STEP 2 — BUILT (not RV READY): review/coop-thin-g-relive-r1 d77bb63a (= LIVE 14ff770d + 2 commits; 0 deleted files)
+Method: ec88b0e2 vs base 5e013076 applied with `git apply -3` (a plain `git merge` saw TWO merge bases 5e013076 + 43cf5434 and gave ~200 false conflict files). 30 hunks / 20 files, each ONE rule:
+| file | resolution |
+|---|---|
+| jcoopworld nCheck | LIVE flight-coop-sync + rebirth-resync comment/whereWait + part-G `gG` guest line + `gW&&host&&CW.gNight` + week-wait `stepQ("night",…)` with LIVE `dateFix("run")` inside + fix-4 trace |
+| jcoopworld onBuoi | week-wait stepQ("buoi") + LIVE SELSCENE-15 showModal on hold |
+| jcoopworld nightEnd / tryEnd / G_NOADD / snapSave | token 3-way (both kept); snapSave = LIVE slotPut/saveBlocked + `if(!gG())seatPush` |
+| jpal | LIVE pcSort seat-stable rule = SAME rule as fix-3-r5 byP (friend never moved, host's player keeps) → LIVE kept (superseded) |
+| j95c | LIVE (same `!y.coop`) |
+| jdayq | token 3-way: dqHoldC at dqPull + act-hold sites (week-wait) on LIVE SANGBUOI r4 |
+| j1 / j8 | LIVE stat-pace spG kept + BAL.personRange (jbalpr) clamp |
+| j23 / j83 / jrcp / j92 / jveil / jkc2 | branch named ends (artLessonGain, wkLessonEnd, wdGroomEnd, vlCraftEnd/Game, kc2SelGame/End) carrying LIVE BAL keys (artLes.k, lesG/crsAfterW, kStepW, btn.groom.k, btn.veilCraft.k — VL.craftK dropped, ONE key) + LIVE SELSCENE-13 inChoice |
+| j34 | LIVE rcpReg generators = ONE card source (branch PEND.ctMid/ctR1/ctR2 dropped; the G «live» path carries them); her-context Vòng 1 = dice guard moved into j34R1Card |
+| jts / jcoopthinf6b / coop-thin-f6b | LIVE removed Hội phối đồ (owner 28/11) → F6b section 11 + test case H dropped; Hoa đăng split (tsDenEnd) + invAdd |
+| jtoil | toilFinShow carries LIVE dem + dung rows |
+| jrcv / jdis / jworld / jbal2 / assemble | branch coopAccepted + LIVE rcvLine; wwc pid on LIVE worldCardK; mgSc; + jbalpr.js |
+| tests | LIVE __koptsOn + branch visible #mr filter; coop-clear 5b/5c/6 + mg(); kopts install ×9, lifeWait before press ×8 (LIVE families), G6 stat-pace check |
+| tools | coop-range-scan exempt site j67:1594→1596 (same code); ranges.gen.js regenerated |
+
+### Gates (local wrangler dev :8787 of this branch, THINMAX 13; Fold host + iPad guest)
+| gate | result |
+|---|---|
+| coop/worker npm test (merge vault seat stale thin range presence) | ALL OK |
+| coop-range-scan / coop-range-identity | PASS / PASS |
+| undef-scan | = LIVE (only known `mkPart`) |
+| one-core-guard | PASS (0 fails) |
+| coop-house-unit / coop-keymove-unit | 52/52 / 11/12 (= LIVE 11/12, same row) |
+| coop-thin-g g4 (WEEKS=4) | run 1 24/25 (G1 week 2 transient `inv` 22 vs 21, weeks 3–4 equal) · run 2 **24/24** |
+| coop-thin-g g4s | **24/24** |
+| coop-presence-reload | **35/35** |
+| coop-e2e COOP_B_BANHOA=1 COOP_B_ORIGIN=tt | 120/121 (1 = «after rejoin same world» R#12.evc.902 — LC44's known LIVE row) |
+| **coop-week-wait** | **27/34 FAIL A1 / A2 / C** — old ec88b0e2 build + its Worker :8788: **34/34** → caused by the merge with newer LIVE |
+| not run yet | coop-night THIN 13, coop-e2e SWAP0/1 plain, coop-cal-rebirth, dayq-hold-coop, coop-hang-e / rebirth-end / gift-reload (LC44's), quickcheck ALONE, real 2-seat Fold+iPad video |
+
+### OPEN — week-wait A1 (the owner's P89H deadlock family: must be closed before RV)
+Host dump at «host night ran, his week end is out»: pend true, Q=6 [«Phụ tuyến · Tân quân lập uy · Chương 1 · Hồi 1/2», «Tin trong cung · tổng kết tháng», «Kính sự phòng ghi sổ», «Sứ đoàn vào triều» ×2, «Hỏa hoạn lớn»], **#modal hidden**, qA (reshowQ armed) true, tr «endHold Q10 … Q6» then stuck. Suspects (LIVE parts newer than ec88b0e2): (1) jdlgs side-line scene hides #modal while DLGS.playing (the «Phụ tuyến» card is first in Q); (2) jdayq dqHoldC / DQ hide; (3) LIVE reshowQ / qBlocked. Probe ready: add to coop-week-wait.js line 39 D() `dl:{p:DLGS.playing,c:!!DLGS.cur}` + `dq:{h:dqHoldC(),ro:dqRoomOwes(),qh:dqQHidden(),st:DQ.stat}` and run `ONLY=A1 node dev/test/coop-week-wait.js http://127.0.0.1:8787` (one ONLY run closed its page once — rerun). Fix in the game if a held panel stays hidden (law 3/11), not by the bot.
+
+### Q5 (owner 30/11 ~06:00Z, OD L2913 / L2048 «câu 5 theo khuyến nghị 20-30%»)
+Not this stack: mini-game hand-b normalization (jmgcal mgCalShare, BAL.ag.mg2.hand) — keep 25 % (band 20–30 %, a BAL key) of the gap between a player's own b and the median. In a level-13 room her games play on HER phone (F5), so her b stays hers. Told Foreman B: needs a jmgcal seat.
+
+## ROLLOVER HANDOVER (30/11 ~06:55Z; ctx ≈ 40 % est. ≥ START 3 % + 40 % soon) — the COORDINATOR opens the successor
+Successor: worktree from `review/coop-thin-g-relive-r1` (fetch it + origin/main, --depth=30), `cd coop/worker && npm install && npx wrangler dev --local --port 8787 --ip 127.0.0.1`, `python3 dev/build/assemble.py`. 1) close week-wait A1/A2/C (above) → rerun week-wait SWAP 0/1 34/34; 2) run the «not run yet» gates (one browser test at a time; under load the coop tests flake — rerun ALONE); 3) re-merge newest LIVE if it moved (use `git apply -3` from base 5e013076 only for the first land; now plain `git merge origin/main` works: single base 14ff770d); 4) RV READY line «FOR MAIN 214» + send Foreman B. Worker deploy at land: THINMAX 13 + presence + ranges (coop-worker.yml runs on a push touching coop/worker/**). Part H stays unbuilt until this land + deploy are LIVE.

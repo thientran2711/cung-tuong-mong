@@ -1,0 +1,68 @@
+fold N1-hoilo-ksp 1 true scroll
+fold N2-xemso-hanhsu 1 false scroll
+fold N3-xemso-thitam-ksp 3 false MISS {"dp":"Tổng quản"}
+fold N4-hauchuyen-HT 2 false MISS {"dp":"Hoàng thượng"}
+fold N5-chan-ngu-gia 1 false MISS "Tìm gặp"
+fold P1-cau-tu 1 false scroll
+fold P2-gia-mang-thai 1 true scroll
+fold P3-an-thai 1 false scroll
+fold P4-bao-tin 1 false scroll
+fold P5-bai-thuoc 3 false MISS {"dp":"Thái y"}
+fold C1-ham-hai 1 false MISS "Phi tần"
+fold C2-ha-uy-the 2 false MISS "Tìm gặp"
+fold C3-tai-mat 1 true scroll
+ipadAir N1-hoilo-ksp 1 true scroll
+ipadAir N2-xemso-hanhsu 1 true scroll
+ipadAir N3-xemso-thitam-ksp 3 false MISS {"dp":"Tổng quản"}
+ipadAir N4-hauchuyen-HT 1 false MISS "Tìm gặp"
+ipadAir N5-chan-ngu-gia 1 false MISS "Tìm gặp"
+ipadAir P1-cau-tu 1 true scroll
+ipadAir P2-gia-mang-thai 1 true scroll
+ipadAir P3-an-thai 1 false scroll
+ipadAir P4-bao-tin 1 false scroll
+ipadAir P5-bai-thuoc 3 false MISS {"dp":"Thái y"}
+ipadAir C1-ham-hai 1 false MISS "Phi tần"
+ipadAir C2-ha-uy-the 1 false MISS "Phi tần"
+ipadAir C3-tai-mat 1 true scroll
+fold N1-hoilo-ksp 1 true scroll
+fold N2-xemso-hanhsu 1 false scroll
+fold N3-xemso-thitam-ksp 3 false MISS {"dp":"Tổng quản"}
+fold N4-hauchuyen-HT 2 false MISS {"dp":"Hoàng thượng"}
+fold N5-chan-ngu-gia 1 false MISS "Tìm gặp"
+fold P1-cau-tu 1 false scroll
+fold P2-gia-mang-thai 1 false scroll
+fold P3-an-thai 1 false scroll
+fold P4-bao-tin 1 true scroll
+fold P5-bai-thuoc 3 false MISS {"dp":"Thái y"}
+fold C1-ham-hai 1 false MISS "Phi tần"
+fold C2-ha-uy-the 1 false MISS "Phi tần"
+fold C3-tai-mat 1 true scroll
+ipadAir N1-hoilo-ksp 1 true scroll
+ipadAir N2-xemso-hanhsu 1 true scroll
+ipadAir N3-xemso-thitam-ksp 3 false MISS {"dp":"Tổng quản"}
+ipadAir N4-hauchuyen-HT 2 false MISS {"dp":"Hoàng thượng"}
+ipadAir N5-chan-ngu-gia 2 false MISS {"dp":"Hoàng thượng"}
+ipadAir P1-cau-tu 1 true scroll
+ipadAir P2-gia-mang-thai 1 false scroll
+ipadAir P3-an-thai 1 true scroll
+ipadAir P4-bao-tin 1 true scroll
+ipadAir P5-bai-thuoc 3 false MISS {"dp":"Thái y"}
+ipadAir C1-ham-hai 3 false MISS {"dp":"phi"}
+ipadAir C2-ha-uy-the 3 false MISS {"dp":"phi"}
+ipadAir C3-tai-mat 1 true scroll
+fold N2-xemso-hanhsu 1 true scroll
+fold N3-xemso-thitam-ksp 3 false MISS {"dp":"Tổng quản"} vis=["Ngồi xuống nghe lệ phạtTốnSức 7·4 khắcĐượcDanh ++, Thái hậu:","!","Hỏ
+fold N4-hauchuyen-HT 2 false MISS "Vào" vis=["✕",""]
+fold N5-chan-ngu-gia 1 false MISS "Tìm gặp" vis=["Không tiếpTốnkhôngĐượcNam Cung Thần Hi ra về·khắc của ta còn","Tiếp chuyệnTốn1 kh
+fold P1-cau-tu 1 false scroll
+fold P5-bai-thuoc 3 false MISS {"dp":"Thái y"} vis=[]
+fold C1-ham-hai 1 false MISS "Phi tần" vis=["Xem đủ trong Sổ ghi (+8)","Tiếp ▸","",""]
+fold C2-ha-uy-the 0 false MISS "Hậu cung" vis=["",""]
+ipadAir N2-xemso-hanhsu 1 true scroll
+ipadAir N3-xemso-thitam-ksp 3 false MISS {"dp":"Tổng quản"} vis=["✕","Thỉnh an Thái hậu hoặc Hoàng hậu","Thay y phục hay trang sức trong Tư
+ipadAir N4-hauchuyen-HT 4 false covered:Hoàng thượng
+ipadAir N5-chan-ngu-gia 2 false MISS "Vào" vis=["✕",""]
+ipadAir P1-cau-tu 1 true scroll
+ipadAir P5-bai-thuoc 3 false MISS {"dp":"Thái y"} vis=["Xin thái y chữa dứtTốnBạc 36Đượcdứt bệnh cũGợi ýdứt bệnh cũ!","!","Xin học 
+ipadAir C1-ham-hai 3 false MISS "Vào" vis=["☰","Triệu Lan ÂmQuý phi19 tuổiKiếp thứ nhấtTháng ba · thượng tuầ","","Quý phi","Sắc77Tài76
+ipadAir C2-ha-uy-the 3 false MISS "Vào" vis=["☰","Triệu Lan ÂmQuý phi19 tuổiKiếp thứ nhấtTháng ba · thượng tuầ","","Quý phi","Sắc77Tài
