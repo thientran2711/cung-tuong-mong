@@ -2752,11 +2752,14 @@ BAL.kitReach={animMs:4000};
    (linger only with a stated reason), and anyone present at a secret act can witness it with odds (jhguest).
    decl    = thiện cảm lost when she sends word she is ill (Nhẹ), × BAL.net.n.hgDecl by the visitor's nết (a proud one takes it worse)
    recv    = thiện cảm gained by receiving her over tea (Vừa); tea = Bạc the tea costs
+   recv    = thiện cảm of a plain «Tiếp chuyện» (no tea in her chest); with tea, «Mời trà, tiếp chuyện» gives that tea's own hosting value
+             (BAL.stip.teaHost: Long Tĩnh 3, Quân Sơn 5 — the tea's item card prints the same number; Trà mốc is never served) and spends 1 real tea
+   must    = must-visits she cannot turn away (no «Cáo bệnh»): queen = the Hoàng hậu; re = words of the visitor's reason that mean an order / edict
    feast   = Bạc for the meal (Nặng); feastRel = thiện cảm gained; feastKh = khắc the meal takes; fact = odds the talk over the meal gives a real fact
    lingerTc / lingerOan = a received guest stays one more khắc on her own reason when her Tâm cơ ≥ lingerTc or her oán toward her ≥ lingerOan
    wit     = odds a person present sees / hears a secret act: base + tc × (witness Tâm cơ − doer Tâm cơ) + guest (a visitor sitting with her) ;
              a guest who sees takes ev pieces (evA, capped by the doer's real deeds) and rum gossip (rumA); spyRel = thiện cảm lost when a guest
              catches her sending a servant to pry (dò la is not a deed: gossip only) */
-BAL.hg={on:1,decl:4,recv:3,tea:2,feast:10,feastRel:6,feastKh:1,fact:65,
- lingerTc:60,lingerOan:30,wit:{base:50,tc:.4,guest:15},ev:1,rum:1,spyRel:5,names:2};
+BAL.hg={on:1,decl:4,recv:2,feast:10,feastRel:6,feastKh:1,fact:65,must:{queen:1,re:"vâng chỉ|phụng mệnh|ý chỉ|có lệnh|theo lệnh|truyền gọi"},
+ lingerTc:60,lingerOan:30,wit:{base:50,tc:.4,guest:15},ev:1,rum:1,spyRel:5};
 BAL.net.n.hgDecl={"Kiêu ngạo":2,"Nóng nảy":1.5,"Khiêm nhường":.5,"Ân cần":.5,"_":1};
