@@ -19,6 +19,10 @@ night1 «Hầu chuyện» → fix, but coordinate with TALK-MERGE session_018GAZ
   - Smoke after: robot Fold + iPad, 0 page errors, 0 dress-code cards. Root index.html + sw.js rebuilt (dev/site/build_site.sh).
   - KIT NOTE for the kit keeper: kitColDot / kitColDots (KIT §60.1, jtoil) now have NO caller in the game (their only user was the dress code). They read BAL.dc.fam (gone) behind a guard → retiring or keeping them is the kit keeper's call. dev/test/kit-e-rows.js sets BAL.dc itself and still runs.
 
+## EVENT-CULL-2 (session_018GAZk9bSNSShZmbm3x7nrV, START_CTX ~4 %): NEXT 1→8 ALL DONE — see dev/reports/event-cull.md «STEP 2 + 3 DONE». RV READY sent to RV-215 + MAIN 211.
+Commits: afbfc0b4 (1) · 22f39f65 (2) · 848aea29 (3) · b74e66ec (4) · 24d1f9f6 + rebuild (5) · (6) · 815a7f1b (7) · step 3 commit (shots test, toil hint wording, after table).
+If RV-215 asks for fixes: worktree /home/user/wt/ecull2; build python3 dev/build/assemble.py && sh dev/site/build_site.sh; tests listed in the report table.
+
 ## NEXT (successor), in this order; every line through the kit / dilLine, numbers from BAL
 1. A: CUT j72c-court-040, j72c-craft-013, j72c-craft-036, j72c-fam-065 at their writer files dev/handover/content/thin/j72seeds*.md + rebuild (python3 dev/build/j72sd_build.py; validator dev/test/j72seeds_validate.py); CUT road step pf_lich#4 (writer dev/handover/content/thin/rdseeds_*.md → dev/build/jrdcsd_build.py). FIX j72c-court-009 (TH taste vs emperor: right pick named Được, wrong named Mất) and j72c-fam-043 (the pin becomes a real item that leaves her chest for the daughter + named Được/Mất). Family scan first (git grep the ids: DLGS_DATA «j72:<id>» dialogue scenes ride on them → cut those dlg rows too, writer dev/handover/content/dlg/*.md + jdlgsd_build.py).
 2. C: jtoil.js ~L735-743 (TOIL reaction opts): praise cards (one «Tạ ơn / Cảm tạ — không đổi gì») → no card, one Sổ ghi line naming the change; scold / tease cards: drop «Cười trừ / Cười cho qua / Im lặng lui đi» (no-change roads), the rest name Được/Mất in the hint.
