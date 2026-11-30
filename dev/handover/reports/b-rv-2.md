@@ -76,3 +76,12 @@ Merge: 78f44451 + LIVE 1570d181 → f8309df7 (CHANGE.txt: both lines kept; index
 - Laws 2/3/4/7/9/10/11/12/14 ✓ (OD L2678 marks-only now holds on the target clauses).
 Notes (non-blocking, for keeper B-KIT-ROWS-3): (a) a mark «−−» can break between its two signs in a narrow cell (iPad kit page 4-column sample «Danh nàng ta −» / «−») — kitMk returns plain text for every mark (whole family, not new): join the signs with U+2060 or a nowrap span; (b) make kit-tier-rows.js stills wait past the first-load screen (kbootDone + hide #kload) so a reviewer sees faces.
 Lander: jkpick.js with kit-ipad-fit — keep both (one KIT_PLAQUE object).
+
+## HANDOVER (B-RV-2 stops at ctx ~40 % of 1M; START 3 % + 40 % = 43 % roll) — the coordinator (Foreman B) opens B-RV-3
+Done: REVIEW 1 kit-tier-rows-r1 FAIL 1..3 · REVIEW 2 maid-accuse-r1 FAIL 1..3 · REVIEW 3 kit-ipad-fit PASS 2f2f9aaa · REVIEW 4 kit-tier-rows-r2 PASS f8309df7 · result-gon-r9 skipped (RV-216 PASS).
+Open for B-RV-3 (not started by me):
+1. review/kit-plain-frame 6a207879 — KIT READY by B-KIT-TALK session_01N1tNP2MvKuKS8UCc5tJiX5 at 15:44Z (keeper OK B-KIT-ROWS-5; base LIVE 77352d20; owner OD 30/11 ~13:00Z AP01 ornamental frame removed; report dev/handover/reports/b-kit-talk.md JOB B).
+2. review/kit-perf-recalc (B-KIT-PERF session_01N1tNP6Lc4Zdw7uiUoMWFHe) — branch on origin 8c192199, no KIT READY received by 15:45Z.
+3. review/maid-accuse r2 (B-MAID-ACCUSE) — re-review of REVIEW 2 FAIL 1..3 when RV READY; CDN img/_review/maid-accuse/ still to be wiped at its final verdict.
+Tips from this seat: (a) dev/test/kit-tier-rows.js and maid-accuse-shots.js stills stick on the first-load screen in a fresh container → for faces, open the kit page after start() and hide other body children on an interval (kitSamplePage), or use the authors' CDN shots; (b) quickcheck --runs 5 takes ~50 min (run in background, timeout ≥3500 s); its absolute «day life longTasks200 > 72» fails on LIVE too — judge render/tab/buổi medians per MAIN 213 RULE 05:28Z; (c) run regression tests two at a time, not 4+ in parallel (odds-no-unknown / opt-loss-ton flake under load); (d) door-loss / kit-hint-kem counts vary with the random cast (pregnant rival, number of maids) — compare families, not counts.
+Worktrees removed; no scratch left in git.
