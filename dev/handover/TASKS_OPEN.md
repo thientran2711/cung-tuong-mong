@@ -132,3 +132,14 @@ N16 also becomes a sếp pick once the list is made.
 3. Perf gate noise (W6, L7): the same build can pass on one run and fail on the next.
 
 Path: dev/handover/TASKS_OPEN.md (branch claude/cung-tuong-mong-handover-hj0h8w).
+
+## ★ OWNER SPLIT — ONE OWNER PER JOB (MAIN 216, 30/11 14:55Z; owner «mỗi tài khoản 10 việc … nó làm trùng thì sao?»)
+RULE: every job id below has exactly ONE owner account. A foreman starts ONLY ids in its own row; before starting, it writes «CLAIM <id> <session>» in CLAIMS.md and greps CLAIMS for the id (someone else's claim = hands off). A job not in this table = ask MAIN first, MAIN adds it to ONE row. Landers land only their own account's bundles. Already LIVE today (closed): R1 sung-mark, R2 talk-merge, W2 nhv, W7 result-gọn r9, night-twoway, E2 simplify-b/serv.
+| owner | jobs (ids from this file + today's OD orders) |
+|---|---|
+| MAIN (+ LC51/LC54, CHAIN-AUDIT, VOICE-SIEVE, REPO-SLIM) | landing of all READY bundles; L6 prefetch; story-truth; lr19 whisper (L5); CHAIN-AUDIT; VOICE-SIEVE (short cổ ngữ lines); REPO-SLIM; N13 verify; N24 UI-tour PDF; N25 ledger; N26 perf ruling |
+| FOREMAN B (kit) | R4 tier-rows (+ipad-fit), R5 hc-ring, R6 act-card/wheel7, N7 maid accuse, N8–N12 kit, N14 coop H, W8 coop thin-g, KIT: Bàn bài card flip + bottom-centre ✓ + front odds bar (OD 13:05/13:10/13:15/13:40Z), AP01 frame removal (OD 13:00Z), top-bar kit, dialogue two-box kit part (OD 14:45Z) |
+| FOREMAN D (plots / evidence / dialogue scenes) | L4 tố cáo tiers, W1 word-clear, W3 notices #1/5/6/10, W9 + EV-SPEECH redo as two-box dialogue + Bàn bài (OD 12:55Z/14:45Z), N1 area (a) HH + rival sets, N5 «Đòi lại chứng cứ» |
+| FOREMAN E / E2 (nights / pregnancy / servants / features) | L1 preg-card/due, L3 event-cull, R3 fest-favor, W4 notices #2–12, W5 event-budget, W10 decline roads, N2 area (c) core reach, N3 Giữ thai, N4 servants (rest), N6 excess audit, N15–N23 features, NIGHT FLOW (OD 13:50Z + 14:20Z), hidden-pregnancy nights (13:35Z), CONC-UP4 child harm + consort cap (13:25Z), law-2 4–7-option event cards (12:40Z) |
+| FOREMAN F (perf / balance) | W6 buổi-perf + F-KHOST2, L7 bundle-z perf, per-origin start stats L1485 (OD 05:40Z/14:40Z), perf gate tools |
+| FOREMAN C (art, no character art) | non-character art rows of od-audit-merged; any art a row above asks for (KIT REQUEST → C) |
