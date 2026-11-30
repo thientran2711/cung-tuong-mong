@@ -1034,4 +1034,4 @@ CLAIM L7 bundle-z perf (TASKS_OPEN OWNER SPLIT row F) | review/f-l7 | session_01
 CLAIM F-KHOST3 host-cover khideout options never dealt («Xử trí» s22r b22 + Nghỉ ngơi/Bắt mạch/Tin báo subfamily) | review/f-khost3 | session_01UV1SzkYqdRSfebv79e4Cde | RUNNING | 30/11 17:28Z
 RV-D-2 (BIG reviewer review/ev-choice3 5f95c72e) | review/ev-choice3-rvd | session_01964izGMDXfWxwDzc92shBp (opus, Foreman D) | RUNNING | 30/11 17:40Z
 RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e2.md | session_01DgYSWoD4rMgUhq2PvA1qv7 (opus, Foreman E2 c3) | RUNNING | 30/11 17:31Z
-RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | (opening, Foreman D root) | RUNNING | 30/11 17:45Z
+RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | session_01964izDdwGuPYcfwLjy8bBV (opus, Foreman D) | RUNNING | 30/11 17:45Z
