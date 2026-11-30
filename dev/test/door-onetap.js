@@ -4,7 +4,7 @@
      A. a ONE door carries the pick's odds (no o:100 «sure» mask unless the pick is sure); a TIER card has ≤ 3 rows, distinct tiers, nhẹ→nặng order;
         a SPLIT row never stands as a door (Quyền Hoàng hậu, Thỉnh an, Cáo bệnh, An thai, Xin chủ).
      B. FAVOUR doors: the picked member's odds ≥ the best odds of every runnable member (never worse than her best old option).
-     C. HARM tiers are bounded: every pick of a tier row is a member of that tier; equal chance → over the seeds every runnable member of the tier is picked.
+     C. HARM tiers are bounded: every pick of a tier row is a member of that tier; E2-N1-RIVAL (OD L2897): inside the tier the pick = the best odds word for her (as B), the rest «dominated».
      D. law 6c: every old member seen (raw list / DOOR.more / deck ways) happens as a RESULT somewhere (picked by a ONE door or a tier row) — a member
         never picked = listed (FAIL unless it is a favour member that is always strictly worse than another, listed as «dominated» for MAIN).
      E. real taps: one ONE tap and one tier-row tap per door kind run the member's own road; Nhật ký gets «<door>: <member thật>»; 0 page errors.
@@ -29,12 +29,12 @@ const RUN=String.raw`(()=>{window.__bot=1;const R={fail:[],warn:[],n:{door:0,one
     const ts=rows.map(x=>x.t);if(new Set(ts).size!==ts.length)F("tier dup "+r.k);
     for(const x of rows){const free=x.T.filter(m=>!m.off);for(let s=0;s<12;s++){const m=ONE.pick(r,x.T,"s"+s+":"+Math.random());if(!m)continue;R.n.pick++;got(r,m);
       if(ONE.tierOf(r,m)!==x.t)F("HARM tier not bounded: "+r.k+" "+x.t+" picked "+T(m.n)+" ("+ONE.tierOf(r,m)+")");
-      if(!harm){const best=Math.max(...free.map(ONE.lv));if(ONE.lv(m)<best)F("tier pick worse than best: "+r.k+" "+x.t+" "+T(m.n));free.forEach(o=>{if(ONE.lv(o)<ONE.lv(m))R.domin[key(r,o)]=1})}}}}
+      if(true/* E2-N1-RIVAL (OD L2897): harm tiers pick the variant best for her too */){const best=Math.max(...free.map(ONE.lv));if(ONE.lv(m)<best)F("tier pick worse than best: "+r.k+" "+x.t+" "+T(m.n));free.forEach(o=>{if(ONE.lv(o)<ONE.lv(m))R.domin[key(r,o)]=1})}}}}
    else{R.n.one++;const free=L.filter(m=>!m.off);if(!free.length)continue;
     for(let s=0;s<12;s++){const m=ONE.pick(r,L,"s"+s+":"+Math.random());got(r,m);R.n.pick++;
-     if(!harm){const best=Math.max(...free.map(ONE.lv));if(ONE.lv(m)<best)F("ONE pick worse than best: "+r.k+" "+T(m.n));else R.n.best++;
+     if(true/* E2-N1-RIVAL (OD L2897): harm tiers pick the variant best for her too */){const best=Math.max(...free.map(ONE.lv));if(ONE.lv(m)<best)F("ONE pick worse than best: "+r.k+" "+T(m.n));else R.n.best++;
       free.forEach(o=>{if(ONE.lv(o)<ONE.lv(m))R.domin[key(r,o)]=(R.domin[key(r,o)]||0)+1})}}
-    if(!harm&&d.o!=null){const best=Math.max(...free.map(ONE.lv));const dl=d.o>=100?KIT_ODDS.length:oddsLv(d.o);if(dl<best&&!(d.o>=100))F("door word worse than best: "+r.k)}}}};
+    if(d.o!=null){const best=Math.max(...free.map(ONE.lv));const dl=d.o>=100?KIT_ODDS.length:oddsLv(d.o);if(dl<best&&!(d.o>=100))F("door word worse than best: "+r.k)}}}};
  for(const sc of ["dau","cao","hh","con"])for(let bu=0;bu<3;bu++)for(let vi=0;vi<VAR.length;vi++){AA.scen(sc);S.buoi=bu;S.turn=(S.turn||0)+vi*7+bu;try{VAR[vi]()}catch(e){}used=0;
   for(const k of places()){if(!go(k))continue;curPeople().forEach((p,i)=>{if(p&&p.kind!=="chest"||p&&p.kind==="chest")check(p,i)})}
   /* the Emperor where he stands (day) */if(bu<3){S.where.emp="vuon";if(go("vuon")){const i=curPeople().findIndex(x=>x.kind==="emp");if(i>=0)check(curPeople()[i],i)}}}

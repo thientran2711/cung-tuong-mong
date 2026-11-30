@@ -15,6 +15,8 @@
    lock, roll, result, co-op intent and log line. No number typed (law 4): odds, costs and gains are the members' own (BAL). ============================ */
 (function(){if(typeof DOOR!=="object"||!DOOR||!DOOR.add)return;
 const ONE={on:1};window.ONE=ONE;
+/* E2-N1-RIVAL: the doors shown as ONE FLAT SET of tier buttons in a person pop-up (area (a): rival, Hoàng hậu, her chest) */
+const FLAT=new Set(["P5","P6","P7","P8","P9","P10","P13"]),FLATK=new Set(["rival","hh","chest"]);ONE.FLAT=FLAT;
 const txt=h=>String(h==null?"":h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 const TI=["nhẹ","vừa","nặng"];
 /* ---------- the table: mode, harm (equal chance) or favour (best odds), tiers by member id or name ---------- */
@@ -33,8 +35,11 @@ const M={
  dl:{mode:"tier"},                                    /* jamove tiers: nhẹ cành hoa · vừa quà trong rương */
  so:{mode:"one"},so2:{mode:"tier",t:[["nhẹ",/^Hầu chuyện, xem lén/],["vừa",/^Xem sổ nguyệt sự/]]},
  dola:{mode:"tier",t:[["nhẹ",/^Nghe ngóng chung/],["vừa",/^Sai đi dò la/]]},
- P5:{mode:"tier",harm:1,t:[["nhẹ",/^(Dò la|Nghe lén câu chuyện|Thử lòng)$/,"a:spy"],["vừa","a:bribe"],["nặng","a:bribel"]]},
- P6:{mode:"tier",harm:1},P7:{mode:"tier",harm:1},P8:{mode:"tier",harm:1},P9:{mode:"tier",harm:1},P10:{mode:"tier",harm:1},P14:{mode:"tier",harm:1},
+ P5:{mode:"tier",harm:1,t:[["nhẹ",/^(Dò la|Nghe lén câu chuyện|Thử lòng)$/,"a:spy"],["vừa","a:bribe"],["nặng","a:bribel",/^Lục rương tìm chứng cứ$/]]},
+ /* E2-N1-RIVAL (OD 30/11 ~01:41Z law 2, BTN-COUNT v2.1): the chest's plain look-alikes fold into their matter as variants of a tier (their own odds / cost /
+    result kept, OD L2897): «Lục rương tìm chứng cứ» → Dò la nặng · «Cài đồ vào rương nàng» (= a:plant done on the spot) → Hạ uy thế vừa · «Lấy trộm son phấn» → Lấy của nhẹ;
+    «Ra uy» (P14: Tát · Phạt quỳ) folds into P6 = ONE matter «Làm nhục» (same result kind: she is shamed) */
+ P6:{mode:"tier",harm:1},P7:{mode:"tier",harm:1},P8:{mode:"tier",harm:1,t:[["vừa",/^Cài đồ vào rương nàng$/]]},P9:{mode:"tier",harm:1},P10:{mode:"tier",harm:1,t:[["nhẹ",/^Lấy trộm son phấn$/]]},P14:{mode:"tier",harm:1},
  /* KEEP-CHOICE (MAIN 168 per owner ~01:12Z correction): she picks WHAT / WHOM herself (charge + listener, what to do with the proof) → the old card stays */
  P11:{mode:"keep"},P12:{mode:"keep"},
  P13:{mode:"tier",harm:1,t:[["nhẹ","e:cutpay"],["vừa","e:conf","a:takeaway"],["nặng","e:judge"]]},
@@ -70,6 +75,16 @@ function fix(){
  const p13=DOOR.byK("P13");if(p13){p13.n="Trừng phạt";p13.rep="Xử tội";p13.h="Chọn mức trừng phạt nàng.";p13.acts={e:["judge","conf","cutpay"],a:["takeaway"]}}
  if(!DOOR.byK("P13r"))DOOR.add({k:"P13r",n:"Ban thưởng",cat:"trung-phat",kinds:["rival","hh","chest","card"],rep:"Ban thưởng",h:"Ban thưởng cho nàng.",re:/^$/,acts:{e:["reward"]},one1:1});
  if(!DOOR.byK("P13p"))DOOR.add({k:"P13p",n:"Tha tội",cat:"trung-phat",kinds:["rival","hh","chest","card"],rep:"Tha tội",h:"Tha tội cho nàng.",re:/^$/,acts:{e:["pardon"]},one1:1});
+ /* E2-N1-RIVAL: «Làm nhục» = P6 (Khoe quà ngự ban · Khiêu khích · Trút giận · Hạ nhục) + the P14 acts (Tát nhẹ · Phạt quỳ vừa, their own tiers); P14 keeps no member,
+    so DOOR.ofId(a:tat) — hers and an NPC's (law 1) — reads «Làm nhục» */
+ const p6=DOOR.byK("P6"),p14=DOOR.byK("P14");if(p6&&!p6.n1){p6.n1=1;p6.n="Làm nhục";p6.rep="Khiêu khích";p6.h="Làm nhục nàng.";
+  const a6=((p6.acts||{}).a||[]),a14=(p14&&p14.acts&&p14.acts.a)||["tat","phatquy"];p6.acts=Object.assign({},p6.acts,{a:a6.concat(a14.filter(k=>!a6.includes(k)))});
+  p6.tiers=Object.assign({},(p14&&p14.tiers)||{"a:tat":"nhẹ","a:phatquy":"vừa"},p6.tiers);if(!p6.kinds.includes("card"))p6.kinds.push("card")}
+ if(p14){p14.acts={a:[]};p14.re=/^$/}
+ /* a lone member of a flat matter (the chest's «Lục rương …» when no servant way is open, a lone «Tát» …) is still «<việc> · <tier>» (law 2: one face per matter) */
+ for(const k of FLAT){const r=DOOR.byK(k);if(r)r.solo=1}
+ const RX={P5:/^Lục rương tìm chứng cứ$/,P8:/^Cài đồ vào rương nàng$/,P10:/^Lấy trộm son phấn$/};
+ for(const k in RX){const r=DOOR.byK(k);if(!r||r.n1)continue;r.n1=1;r.re=new RegExp(`(?:${r.re.source})|(?:${RX[k].source})`);for(const x of ["rival","hh","chest"])if(!r.kinds.includes(x))r.kinds.push(x)}
  for(const k of ["s_xin"]){const i=DOOR.T.findIndex(r=>r.k===k);if(i>=0)DOOR.T.splice(i,1)}
  /* deck rows (Hành sự): cut the members that are another matter */
  for(const r of DOOR.D||[]){if(r.oneFx)continue;
@@ -101,7 +116,9 @@ function prefOf(r,m){const p=(M[r.k]||{}).pref;const n=txt(m.n);try{
   for(const k in L)if(L[k].test(n))s=Math.max(s,(+A[k]||0)+((S.emp&&S.emp.known&&S.emp.known.art&&S.emp.likes&&S.emp.likes.art===k)?2:0));return s}}catch(e){}return 0}
 /* ONE pick among members M (each {id, n, x, off, a?, cost?}); seed fixed per target + buổi + door (+ tier) → co-op host and guest agree */
 function pick(r,L,seed){const ok=L.filter(m=>!m.off);if(!ok.length)return null;const h=hash(seed);
- if((M[r.k]||{}).harm)return ok[h%ok.length];
+ /* E2-N1-RIVAL (OD L2897, owner 30/11 ~02:40Z «kết quả là do máy tự chọn theo cái nào tôi có lợi nhất lúc đó»): a HARM tier runs the variant MOST USEFUL TO HER
+    now = the best odds word among the tier's open variants (never heavier than the tier: the caller passes that tier only), tie → seeded rotation (co-op agree) */
+ if((M[r.k]||{}).harm){const lv=ONE.lv;const top=Math.max(...ok.map(lv));const B=ok.filter(m=>lv(m)===top);return B[h%B.length]}
  /* FAVOUR: the members whose odds WORD is the best word she has (never worse than her best old way, as she reads it), then the pref
     (his liked topic she knows / his favourite art · her strongest), then equal chance among the rest (seeded): variety of real outcomes, same word */
  /* a sure way and a «Rất vững» way read the same top word to her: one band */const lv=m=>{const o=oddsM(m);return o>=100?KIT_ODDS.length-1:(typeof oddsLv==="function"?oddsLv(o):Math.floor(o*KIT_ODDS.length/100))};
@@ -196,19 +213,30 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
    if(L.length===1&&L[0].id&&L[0].id[0]==="t")continue;/* a bare talk option already stands for it */
    if(L.every(m=>m.id&&m.id[0]==="a")&&typeof dfInPerson==="function"&&L.every(m=>dfInPerson(p).some(x=>"a:"+x.k===m.id)))continue;/* dfActs shows a lone ACT itself */
    out.push({n:r.n,door:r.k,o:100,fix:1,x:"",open:()=>doorOpen(p,r.k)})}
-  for(const d of out){if(!d||!d.door)continue;const r=DOOR.byK(d.door);if(!r)continue;const {L}=memo(["m",p.kind,p.ref&&p.ref.id,p.name,r.k].join("|"),()=>members(pp0(r.k),r));if(!L.length)continue;
-   const md=ONE.mode(r.k);if(md==="keep")continue;const tiers=TI.filter(t=>L.some(m=>tierOf(r,m)===t));
-   if(md==="tier"&&tiers.length>=2){const R=tierRows(r,L,who(p));d.x=R.map(x=>`${x.t} ${x.m&&!x.off?wordOf(oddsM(x.m))||txt(x.m.n):tierOffTxt(x,0)}`).join(" · ");d.one="tier";
-    if(R.every(x=>x.off)){d.lock=true;d.t=R[0].off.why}continue}
-   const m1=pick(r,L,seedOf(r,who(p)));d.one="one";
+  const face=(d,r,L,sd)=>{
+   const m1=pick(r,L,sd);
    /* TALK-MERGE r2 (RV-214 r1 item 2, law 3): a door with no way open NOW shows the way it WOULD run (its own line, locked with the why) — never the
       union of every member's gains (the NHẸ talk read «thiện cảm + · quý ++ · tin +++» from ways that are never the pick) */
-   const m=m1||pick(r,L.map(x=>Object.assign({},x,{off:false})),seedOf(r,who(p)));
-   if(!m){d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được";continue}
+   const m=m1||pick(r,L.map(x=>Object.assign({},x,{off:false})),sd);
+   if(!m){d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được";return false}
    if(m1){d.lock=false;delete d.t}else{d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được"}const nm=txt(m.n);
    if(m.a){/* the option fields the kit line reads (optLine: odds · tốn · được · hỏng) = the picked member's own */for(const f of ["o","oi","inner","c","w","l","lx","act","pk","k","tgt"]/* ACT-MOVE-6 law 3: k / tgt too — an act member (placeHarms k:spy …) keeps its AOUT result line */)if(m.a[f]!=null)d[f]=m.a[f];{const lx=String(m.a.x||"");d.x=/(^|·\s*)(thành|hỏng|kèm|được|bại)\s*:/i.test(lx.replace(/<[^>]+>/g,""))?`${lx} · (${nm})`/* ACT-MOVE-6 law 3: a labelled member line stays label-first (never «tên: thành: …» nested); the topic goes to Ghi chú */:[nm,lx].filter(Boolean).join(": ")}}
    else{d.o=oddsM(m);const ln=txt(m.x).replace(/^(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững) · /,"");d.x=`${nm} · ${ln}`}
    {const F=L.filter(x=>!x.off);const X=costX(m,F.length?F:L);if(X.length)d.tonx=X}/* TALK-MERGE r2 (RV-214 r1 item 1, law 3, MAIN 212): no hidden cost on the ONE face */
+   return true};
+  for(const d of out.slice()){if(!d||!d.door)continue;const r=DOOR.byK(d.door);if(!r)continue;const {L}=memo(["m",p.kind,p.ref&&p.ref.id,p.name,r.k].join("|"),()=>members(pp0(r.k),r));if(!L.length)continue;
+   const md=ONE.mode(r.k);if(md==="keep")continue;const tiers=TI.filter(t=>L.some(m=>tierOf(r,m)===t));
+   /* E2-N1-RIVAL (law 2 «one matter = ONE FLAT SET ≤ 3, no door inside a button», OD 30/11 ~01:41Z; area (a) rival / HH / chest): a plot / punishment
+      door no longer opens a tier card — it stands as up to 3 flat buttons «<việc> · nhẹ|vừa|nặng» side by side; each face = the variant it WILL run
+      (best for her now, OD L2897) with that variant's own Tốn / Được / Mất + odds; the tap runs it (goOne with the tier) and the result names it */
+   if(md==="tier"&&FLAT.has(r.k)&&FLATK.has(p.kind)&&tiers.length){const pos=out.indexOf(d);if(pos<0)continue;const B=[];
+    for(const t of tiers){const T=L.filter(m=>tierOf(r,m)===t);const fd={n:r.n,door:r.k,o:100,fix:1,cat:d.cat,ftier:t,tsw:t,x:""};
+     if(!face(fd,r,T,seedOf(r,who(p),t)))continue;fd.one="one";fd.open=()=>{if(!goOne(doorPP(p,curPeople().indexOf(p),r.k),r,t))doorOpen(p,r.k)};
+     Object.defineProperty(fd,"m",{value:T,enumerable:false});B.push(fd)}
+    if(B.length)out.splice(pos,1,...B);continue}
+   if(md==="tier"&&tiers.length>=2){const R=tierRows(r,L,who(p));d.x=R.map(x=>`${x.t} ${x.m&&!x.off?wordOf(oddsM(x.m))||txt(x.m.n):tierOffTxt(x,0)}`).join(" · ");d.one="tier";
+    if(R.every(x=>x.off)){d.lock=true;d.t=R[0].off.why}continue}
+   if(!face(d,r,L,seedOf(r,who(p))))continue;d.one="one";
    d.open=()=>{if(!goOne(doorPP(p,curPeople().indexOf(p),r.k),r))doorOpen(p,r.k)}}}
  catch(e){console.error("jone fold",e)}finally{ONE.raw=raw0}return out}})();
 /* a door card opened from the focus view (her tap on «Hãm hại», a KEEP door …) was queued but never painted (seen on LIVE fa722503 too: Q 1, #modal hidden,
@@ -257,6 +285,7 @@ if(typeof haOpts0==="function"){const h0=haOpts0;haOpts0=function(v){const O=h0.
  try{const G=new Map(),out=[];for(const o of O){const d=o&&o.door;if(!d||!d.tier||!(M[d.k]||{}).harm){out.push(o);continue}const key=[d.k,d.tier,o.t&&o.t.id].join("|");
    if(!G.has(key)){G.set(key,[]);out.push(key)}G.get(key).push(o)}
   return out.map(x=>{if(typeof x!=="string")return x;const L=G.get(x);if(L.length===1)return L[0];const r=DOOR.byK(L[0].door.k)||{k:L[0].door.k};
-   const m=L[hash(seedOf(r,(v&&v.id)+">"+(L[0].t&&L[0].t.id),L[0].door.tier))%L.length];const u=Math.max(...L.map(y=>y.u||0));
+   /* E2-N1-RIVAL (OD L2897 «NPCs pick the variant best for THEM», law 1): inside the door + tier the NPC runs her most useful variant (highest u), tie → seeded */
+   const u=Math.max(...L.map(y=>y.u||0));const BU=L.filter(y=>(y.u||0)===u);const m=BU[hash(seedOf(r,(v&&v.id)+">"+(L[0].t&&L[0].t.id),L[0].door.tier))%BU.length];
    ONE.npc=(ONE.npc||0)+1;return Object.assign({},m,{u,oneOf:L.map(y=>y.ak)})})}catch(e){console.error("jone npc",e);return O}}}
 })();

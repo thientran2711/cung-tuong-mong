@@ -15,12 +15,15 @@ const SETS=[
  ["choi",["rival","hh"],[["nhẹ",/^Cùng chơi/],["vừa",/^Thách đấu/]]],                                  /* play (MAIN 210 Q2: own matter, flat) */
  ["hau",["emp"],[["nhẹ","hau"],["vừa","pho"],["nặng","tk"]]],                                          /* the Emperor: Hầu chuyện · Hiến nghệ · Hầu ngài tiêu khiển */
  ["ai",null,[["nhẹ",/^Chào hỏi$/],["vừa",/^Hỏi người hầu: đó là ai\?$/]]],                             /* who is she: greet · ask a servant */
- ["hoi",["npc","elder"],[["nhẹ",/^Hỏi chuyện$/],["vừa",/^Hỏi lén$/],["nặng",/^Biếu$/]]]                /* open talk · covert talk (OD 24/11 ~07:58Z) · gift */
+ ["hoi",["npc","elder"],[["nhẹ",/^Hỏi chuyện$/],["vừa",/^Hỏi lén$/],["nặng",/^Biếu$/]]],               /* open talk · covert talk (OD 24/11 ~07:58Z) · gift */
+ /* E2-N1-RIVAL (area (a), law 2): the plot / punishment doors stand as flat tier buttons (jone FLAT: one door key, a.ftier = its tier) — each its own set,
+    side by side nhẹ → vừa → nặng: Làm nhục · Dò la · Hạ uy thế · Hãm hại · Hại hoàng tự · Lấy của · Trừng phạt (Quyền Hoàng hậu) */
+ ...["P6","P5","P8","P7","P9","P10","P13"].map(k=>["f"+k,["rival","hh","chest"],[["nhẹ",k],["vừa",k],["nặng",k]]])
 ];
 const TS={on:1,SETS};window.TS=TS;
 /* the tier + set of one option (door option: its door key; plain option: its name) */
 TS.of=function(a,kind){if(!a)return null;const n=txt(a.n);for(const [id,K,L] of SETS){if(K&&kind&&!K.includes(kind))continue;
-  for(const [t,m] of L){if(typeof m==="string"?a.door===m:(!a.door&&m.test(n)))return {set:id,tier:t}}}return null};
+  for(const [t,m] of L){if(typeof m==="string"?(a.door===m&&(!a.ftier||a.ftier===t)):(!a.door&&m.test(n)))return {set:id,tier:t}}}return null};/* E2-N1-RIVAL: a flat tier button (a.ftier) matches its own tier only */
 TS.tierOf=(name,kind)=>{const r=TS.of({n:name},kind);return r&&r.tier};
 const ORD={"nhẹ":0,"vừa":1,"nặng":2};
 function decorate(p,A){if(!Array.isArray(A)||!A.length)return A;const kind=p&&p.kind;
