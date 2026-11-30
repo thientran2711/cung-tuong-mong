@@ -19,3 +19,15 @@ Base: one commit 58ef9496 on d6e1c180; origin/main d127a760 is an ancestor (fast
 Code read: postBox H=Infinity for a grow host → never compact, over 0; build sets host height = board bottom + cord.gap; upFit + ResizeObserver disconnected in drop/destroy; external postBox callers (jkring plaqueNeed, jnhv pkRects) pass stage / nhv hosts, not .kpc-host → unchanged.
 Author's look-points checked: (1) Fold maid card: facts (Tin cậy / Thích / Ghét) reached by scrolling the card, all visible after scroll, nothing cut (also iPad). (2) «Xử trí» merged face very tall (Fold lift: host grows to 1140, card scrolls) = kit-tier-rows matter, known. (3) iPad «Áo lụa mộc hồng nhạt» label cut at the left column bottom = LIVE too. (4) look-family not hit in my run.
 NEW TICKET (pre-existing, LIVE same, not a FAIL): iPad pop person card SCROLLED (maid, scrollTop ~270–300) → the plaque board rides up over the sticky header rows (Tính nết / Sở trường), the group tabs «Giao thiệp / Mưu kế / Hầu hạ / Đi lại» and the card ✕ (measured overlap on LIVE d127a760 and on 58ef9496). Kit keeper: the board should stay under the header (clip the board to the card body below .pctabs, or keep the header out of the scroll). Family = every scrolling .kpc-host card.
+
+## REVIEW 2 — review/kit-talk-log-z 394dd92e (keeper B-KIT-ROWS-7, K-TALK-LOG-Z, KIT §95.7; FOREMAN D RV-D-4 request)
+KIT CHECK: reuses kitTalk (jktalk) T.full log box = kitDlgBox `.ktalk-full`, kit scene box `.kscn .dlg.kscn-box` — no new part; one CSS selector in jktalk (the ONE place that builds the log), so every kitTalk caller gets it (consistency: all talk scenes, OD L1095).
+Base: one commit on review/kit-talk-at ad8ae6d4 (LAND READY by B-RV-5) → lands right after it (not on LIVE alone).
+### VERDICT: ★ PASS — LAND READY review/kit-talk-log-z 394dd92e
+| gate | result |
+|---|---|
+| kit-talk-api.js (my run, Fold 755x1000 + iPad 1180x820) | base ad8ae6d4 FAIL 2 («box ktalk-sb … over log», log z 4) → 394dd92e KIT-TALK-API PASS (log z 12, every entry hit = log) |
+| pictures (log open, Fold + iPad, looked 3×) | before: Quý phi speech box text printed over «Những lời đã nói» (Fold); after: the log lies on top, its entries clean; the speech box shows only below the log's bottom edge |
+| quickcheck 394dd92e --runs 5 | CORE GATES PASS (hooks 18) · old save ok · perf medians new/live render 362/366, tab 694/673, buổi 2472/2786, tasks>200 78/90 (new better) · day-life ceiling 72 crossed in 3 runs = the box (LIVE median 90 > 72 too) |
+| laws | 4: no number · 9/11: kit part, one rule for every talk scene · 10: no text over text · KIT.md §95.7 line written |
+Nit (not a FAIL): on Fold the lower half of the dimmed speech box still shows under the log's bottom edge — not text over text, reads as a layer behind.
