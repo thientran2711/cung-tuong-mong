@@ -1044,4 +1044,4 @@ STORY-SPINE (expert + audit + plan PDF; ORDER MAIN 217 17:05Z/17:12Z/18:02Z, OD 
 D-CHAIN-2 (fix RV-D-3 FAIL 1..4 on d-chain, base d-evid-door-rv4-e2 4a3dc3f2) | review/d-chain-r2 | session_01964izD2u8TzPMo6haZSJ3Z (opus, Foreman D) | RUNNING | 30/11 18:50Z
 E2-N1-RIVAL-5 (fix RV-E2-24 FAIL 1 law 3/11 green «thành» own-loss; land with/after kit-tier-rows r6) | review/e2-n1-rival (base e2-n1-rival-rv3-e2 d267d211) | session_01DgYSWp2Bn9StKMv5mPiJhZ (opus, Foreman E2 c4) | RUNNING | 30/11 18:46Z
 RV-E2-28 (reviewer review/e2-home-guest 792e716f + small check review/le1-test-gaps) | reports/e2-home-guest-rv-e2.md + le1-test-gaps-rv-e2.md | session_01DgYSWphMy8tjZk39UwgucT (opus, Foreman E2 c4) | RUNNING | 30/11 18:55Z
-EV-CHOICE3-2 (fix RV-D-2 FAIL 1..4: bạc-only tiers, draw-time picks, purse cap per L2897, real taps) | review/ev-choice3-r2 | (opening, Foreman D root) | RUNNING | 30/11 19:20Z
+EV-CHOICE3-2 (fix RV-D-2 FAIL 1..4: bạc-only tiers, draw-time picks, purse cap per L2897, real taps) | review/ev-choice3-r2 | session_01964izFYTvxkoH485qSMAKx (opus, Foreman D) | RUNNING | 30/11 19:20Z
