@@ -27,9 +27,9 @@ const BUOI=async()=>{const sl=t=>new Promise(r=>setTimeout(r,t));const k0=JSON.s
  for(let s=3;s>=1;s--){const r=await g.evaluate(async([s,tid])=>{const d=loadSlot(s);if(!d)return{ok:false};SLOT=s;document.getElementById('title').hidden=true;deser(d);try{deal()}catch(e){}
    ['kroul','dawn','kload'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});window.__bot=1;window.quiet=1;render();const q=q72();const x=q.a.find(z=>z.tid===tid);
    const X=x&&q72X(x);let played=0,why='';for(let i=0;i<40&&x&&q.a.includes(x);i++){used=0;S.suc=Math.max(S.suc,60);for(let j=0;j<8&&Q.length;j++){const m=Q[0];try{if(m.opts&&m.opts.length)chooseM(Math.max(0,m.opts.findIndex(c=>!c.off)));else closeModal()}catch(e){Q.shift()}}const st=X.T.s[x.st];if(st&&st.w){x.wt=wk();q72Tick();played++;continue}if(q72Bot())played++;else if(Q.length){why='Q:'+(Q[0]&&Q[0].t);continue}else{const st2=X.T.s[x.st];why=`${x.st}:${q72StepPl(st2,X)}:${S.place}:${q72Why(x,X,st2,st2&&st2.ch?st2.ch[0]:null)}`;break}}
-   /* a composed seed can be offered in the old save (the 256 seeds register on load) */
+   /* a composed seed can be offered in the old save (every built seed registers on load) */
    q.cd={};let c=null;for(const T of T72.filter(T=>T.cs)){c=q72Make(T);if(c)break}if(c){q72Offer(c,'')}const sh=Q.find(z=>z.t==='Việc nhờ');Q.length=0;
-   return{ok:true,name:S.name,kept:!!x,X:!!X,played,comp:!!c,shown:!!sh,why,cnt:Object.values(j72cCount()).reduce((a,b)=>a+b,0)}},[s,old[s-1].tid]);
-  ok(r.ok&&r.name===old[s-1].name&&r.kept&&r.X&&r.comp&&r.shown&&r.cnt===256,`slot ${s} (${r.name}) loads, open việc nhờ ${old[s-1].tid} kept + played ${r.played} step(s)${r.why?' [bot stops at: '+r.why+']':''}, a composed việc nhờ offered (${r.cnt} registered)`)}
+   return{ok:true,name:S.name,kept:!!x,X:!!X,played,comp:!!c,shown:!!sh,why,nSd:(typeof J72SEEDS!=="undefined"?J72SEEDS.length:-1),cnt:Object.values(j72cCount()).reduce((a,b)=>a+b,0)}},[s,old[s-1].tid]);
+  ok(r.ok&&r.name===old[s-1].name&&r.kept&&r.X&&r.comp&&r.shown&&r.cnt===r.nSd/* every built seed registers (was a typed 256; event-cull cut 4 taste seeds) */,`slot ${s} (${r.name}) loads, open việc nhờ ${old[s-1].tid} kept + played ${r.played} step(s)${r.why?' [bot stops at: '+r.why+']':''}, a composed việc nhờ offered (${r.cnt} registered)`)}
  ok(errs.length===0,'new build: '+errs.length+' page errors '+(errs[0]||''));
  console.log(fail?`J72C OLDSAVE: ${fail} FAIL`:'J72C OLDSAVE: ALL PASS');await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});
