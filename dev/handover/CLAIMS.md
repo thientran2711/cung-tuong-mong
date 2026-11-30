@@ -1035,3 +1035,4 @@ CLAIM F-KHOST3 host-cover khideout options never dealt («Xử trí» s22r b22 +
 RV-D-2 (BIG reviewer review/ev-choice3 5f95c72e) | review/ev-choice3-rvd | session_01964izGMDXfWxwDzc92shBp (opus, Foreman D) | RUNNING | 30/11 17:40Z
 RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e2.md | session_01DgYSWoD4rMgUhq2PvA1qv7 (opus, Foreman E2 c3) | RUNNING | 30/11 17:31Z
 RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | session_01964izDdwGuPYcfwLjy8bBV (opus, Foreman D) | RUNNING | 30/11 17:45Z
+CLAIM F-TUT tutorial coach loop (lit card off-screen; «Đi tới» when already here) | review/f-tut | session_01UV1SzhPdR1iwqK1tZYJnpG | RUNNING | 30/11 17:55Z
