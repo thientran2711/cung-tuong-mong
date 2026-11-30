@@ -27,9 +27,12 @@ const {chromium}=require('playwright');const [,,URL,W='1180',H='820',OUT='.',TAG
   const r0=accrRoad;const out=[];accrSync(true);out.push(n);
   for(let i=0;i<5;i++){accrRoad=x=>({k:"accuse",why:"đang bận"});accrSync(true);accrRoad=r0;accrSync(true);out.push(n)}
   const c0=chReady;chReady=()=>null;accrSync(true);chReady=c0;accrSync(true);out.push(n);
+  /* best charge moves between two full charges (robot F11 2/2–2/6: theft ↔ vu oan): each charge noticed once, no ping-pong */
+  {const c1=chReady;let f=0;chReady=function(h,t,c){if(t&&t.id===id)return c?c:(f?"chX":"chY");return c1.apply(this,arguments)};const chN0=window.chName;window.chName=c=>/^ch[XY]$/.test(c)?c:chN0(c);
+   const n0=n;for(let i=0;i<6;i++){f=i%2;accrSync(true)}out.push(n-n0);chReady=c1;window.chName=chN0}
   kitNotice=k0;return out},su.v);
  const c=R.cycles;const once=c[5]===c[0]&&c[0]<=1,again=c[6]===c[5]+1;
  console.log(JSON.stringify(R));console.log('errs',JSON.stringify(errs));
  console.log((once?'ok  ':'FAIL')+' lock/unlock ×5 raises no new notice',c.slice(0,6).join(','));
  console.log((again?'ok  ':'FAIL')+' spent/lost then full again raises it once more',c[5]+'→'+c[6]);
- const pass=once&&again&&!errs.length;console.log(pass?'ACCR-ONCE PASS':'ACCR-ONCE FAIL');await b.close();process.exit(pass?0:1)})().catch(e=>{console.error(e);process.exit(1)});
+ const pp=c[7]<=2;console.log((pp?'ok  ':'FAIL')+' best charge A↔B ×6: at most one notice per charge',c[7]);const pass=once&&again&&pp&&!errs.length;console.log(pass?'ACCR-ONCE PASS':'ACCR-ONCE FAIL');await b.close();process.exit(pass?0:1)})().catch(e=>{console.error(e);process.exit(1)});

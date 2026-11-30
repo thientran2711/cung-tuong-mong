@@ -43,8 +43,9 @@ function accrSync(force){try{if(!S||S.dead||typeof rivals==="undefined")return;c
  /* notices */S.accrN=S.accrN||{};for(const [id,{v,r}] of R){const k=id+":"+r.c;if(!S.accrN[k]){S.accrN[k]=1;try{if(typeof kitNotice==="function")kitNotice({id:"accr:"+id,line:`Đủ chứng cứ tố giác ${NM(v)}`,text:`Ngươi đã đủ chứng cứ tội ${chName(r.c).toLowerCase()} của ${NM(v)}. Tố giác ở thẻ «Tố giác» (Hành sự) hoặc mục chứng cứ trên thẻ của nàng.`,go:()=>{const x=RV(id);if(x)kitEvidencePanel(x)},goLabel:"Xem chứng cứ"})}catch(e){console.error("accr notice",e)}}}
  /* E2-EXCESS (N6, OD L2893): the memory key lives while the charge stays FULL (chReady), not while its road can run this instant — before, a busy / locked
     buổi deleted the key and the same «Đủ chứng cứ tố giác <tên>» came back 28–72 times a life for one person (robot lives F7/I11/I13); now once until spent / lost */
- for(const k of Object.keys(S.accrN)){const id=k.split(":")[0];const x=R.get(isNaN(+id)?id:+id)||R.get(id);let full=null;try{const v=x?x.v:(typeof RV==="function"?RV(isNaN(+id)?id:+id):null);full=v&&accrFor(v)&&v.alive&&!v.out?chReady(S,v):null}catch(e){}
-  if(!x){try{if(typeof kitNoticeDrop==="function")kitNoticeDrop("accr:"+id)}catch(e){}}if(!full||k!==id+":"+full)delete S.accrN[k]}
+ for(const k of Object.keys(S.accrN)){const id=k.split(":")[0];const x=R.get(isNaN(+id)?id:+id)||R.get(id);let full=null;try{const v=x?x.v:(typeof RV==="function"?RV(isNaN(+id)?id:+id):null);const kc=k.slice(id.length+1);full=v&&accrFor(v)&&v.alive&&!v.out?chReady(S,v,kc):null}catch(e){}/* THIS key's own charge (chReady with c): when her best charge moves to
+    another full one (theft ↔ vu oan, robot F11 2/2–2/6) the first stays remembered while it is still full */
+  if(!x){try{if(typeof kitNoticeDrop==="function")kitNoticeDrop("accr:"+id)}catch(e){}}if(!full)delete S.accrN[k]}
  /* deck */if(!Array.isArray(deck))return;const have=new Set();deck=deck.filter(a=>{if(!a||a.accr==null)return true;if(!R.has(a.accr)||have.has(a.accr))return false;have.add(a.accr);return true});
  for(let i=0;i<deck.length;i++){const a=deck[i];if(a&&a.accr!=null){const x=R.get(a.accr);deck[i]=accrCard(x.v,x.r)}}
  for(const [id,{v,r}] of R)if(!have.has(id))deck.unshift(accrCard(v,r))/* on TOP of Hành sự: a ready charge is the first thing she sees there */}catch(e){console.error("accr sync",e)}}
