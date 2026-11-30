@@ -23,3 +23,34 @@ KIT CHECK: reuses the Hành sự deck card (Tốn / Thành / Bại / Kèm rows),
 | **Thái y info** (mạch án, next visit, thai state) | Hậu cung › Cung nhân › thái y card (≥4 taps) | the pregnancy chip card (1–2 taps): thai tuần/tháng, last pulse verdict, next visit, guard state + how long, Hiểm sinh nở word | — |
 
 No feature cut. Every new number is a BAL key (`BAL.gthai.*`); every face prints Tốn / Được / Mất + odds word; every result names the variant and the change.
+
+## RESULT — RV READY review/e-n3-thai d140ee58 (base review/preg-card-rv213 f2dac69c)
+
+Files: new `dev/build/jgthai.js` (assembled last) · `BAL.gthai` (jbal2 end) · j2 (deck sets, Thái y pop-up) · j19 + jk3 (chip / Ân sủng cell → «Long thai» card when the pregnancy is not hideable; hideable keeps PREG-CARD) · j70 (Đề phòng on a musk plot = Vừa guard) · j9 (pond loss BAL.gthai.pond, was typed 60) · j24 (defence list names the guard) · jstagehere (Cầu tự faces walk to tn) · «Sang Thái y viện xin bắt mạch» → «Xin bắt mạch» in jthaiy/jact2/jone/jfcond/jstagehere + 6 test/tool files · test `dev/test/gthai.test.js` · act-audit scenario «thai».
+
+**Robot life — hại thai vs guard (ACT.musk «Bỏ xạ hương», a real rival, ×400 each, gthai.test.js):**
+
+| guard | oSee (her caught odds) | Fold: stopped / 400 | iPad: stopped / 400 |
+|---|---|---|---|
+| none | 6 / 25 (two lives) | 19 | 82 |
+| Nhẹ An thai | +8 | 62 | 134 |
+| Vừa Canh giữ long thai | +20 | 107 | 191 |
+| Nặng Xin che chở long thai | +32 (+ che chở: harm frequency ½, j24) | 153 | 224 |
+
+NPC (law 1): a pregnant rival's provider offers «cx3:gt2» (needs-driven); run → «Thượng Quan Tư Dao canh giữ long thai: đóng cửa không nhận đồ ai tặng… bậc vừa, 6 tuần», her oSee 31 → 51.
+
+**Tests (all on this branch build):** gthai.test.js ALL OK (Fold 755x1000 + iPad 1180x820: Cầu tự set, Giữ thai set, chip → Long thai card real tap, tap 2 runs Vừa, robot trial, NPC, old save without gt fields, Cầu con runs, 0 page errors) · preg-card.js PASS · illness-cure.test.js 79 ok / 0 FAIL · act-audit «thai» Fold: 0 page errors, ③ result names the variant + numbers (e.g. «Ngươi canh giữ long thai: đóng cửa không nhận đồ ai tặng… Canh giữ bậc vừa, 6 tuần.»); its «HIỆU ỨNG ẨN» on the Tốn bạc row hits every bạc act in this build (Hối lộ KSP, Dưỡng nhan, Phát bạc …) = harness baseline, not this change · kit-std-scan REPORT_ONLY: 16 hits, all on tab:court (X06 bare odds word, X08 ellipsis), none on the changed doors.
+KIT CHECK: reuses deck act card (Tốn/Thành/Bại/Kèm rows), event choice plaques (the Long thai card renders as 5 kit plaques with art), odds chip word, tier title form «· nhẹ|vừa|nặng». No private part. Plaque face prints Tốn + odds only (Được/Mất after lift) = the known kit job B-KIT-ROWS (btn-count ②.a), not a new request.
+
+**Find-ability (btn-count v2/path.js, real taps from home, built root index.html):**
+
+| act | Fold | iPad |
+|---|---|---|
+| An thai · nhẹ / Canh giữ long thai · vừa / Xin che chở long thai · nặng (Hành sự) | 1 + scroll ✓ | 1 + scroll ✓ |
+| same three + Mời thái y / Xin bắt mạch (chip «Mang thai» → Long thai card) | 1 ✓ | 1 ✓ |
+| Thái y info (mạch án, next visit, guard, hiểm sinh nở) on the Long thai card | 1 ✓ (was ≥4) | 1 ✓ |
+| Cầu tự · nhẹ / Bài thuốc · vừa / Cầu con · nặng (Hành sự) | 1 + scroll ✓ (was random pool / ≥4 / festival only) | 1 + scroll ✓ |
+(Fold G2/C2 missed once in the batch = the deck-toggle noise btn-count noted; re-run alone: 1 ✓.)
+
+**Honest limits:** (1) at a place stage with an activity open, the chip card waits (DIALOG-ORDER jdayq) until she leaves — the same for PREG-CARD's card (measured), pre-existing. (2) Xin che chở win shows Thái hậu +1 real against BAL hhShield.w 3 (regard scaling of the existing road). (3) act-audit run on Fold only (≈10 min/run); iPad covered by gthai.test.js + path.js. (4) Giấu thai pregnancies: NPC guard acts only after announcement (an NPC hiding hers does not guard openly), her own set is shown either way.
+Handover: none needed (work done). Worktree /home/user/wt/n3thai.
