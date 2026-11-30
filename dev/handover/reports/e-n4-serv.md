@@ -82,3 +82,26 @@ No feature cut. NPCs: the same cards (coldActsOf p, SRVA) are what NPC servants 
 - DONE + pushed: review/e-n4-serv **160d091c** (base LIVE a2e40e74) — all 3 jobs coded; dev/test/e-n4-serv.js ALL OK Fold + iPad; old saves OK; act-merge-j5 no regression.
 - LEFT: (1) act-audit «hau» run was stopped before the end (no result) — re-run `node dev/test/act-audit.js file://<wt>/dev/index.html out.jsonl 755x1000@1 hau` and compare the hire row with LIVE; (2) find-ability path.js needs the lander's root build; (3) reviewer decisions in «Honest limits» (Việc chủ sai tier, Mất on row face = B-KIT-ROWS); (4) RV READY line not yet written — next seat writes it after (1).
 - Scratch (not git): /home/user/wt/en4-shots (shots, shots.js, oldsave.js). Worktrees /home/user/wt/en4, /home/user/wt/en4docs.
+
+## E2 successor (E2-N4-SERV-2 session_01DgYSWpFaCG4wKGvwPMDHdk · depth 1 · START_CTX ≈ 3 % → roll at 43 %, ceiling 60 %)
+PRIORITY #1 CHECK ('Phận sự|Lãnh cung|e-n4-serv'): OD 56 | ledger 2 | claims 8 | main 15 | review/* 1 (review/e-n4-serv 160d091c) | archive 0 → continued on that branch, nothing redone (law 13). SERV-ROAD owns «Nâng đỡ» / «Xử trí»: not touched.
+KIT CHECK: reuses DOOR.card kit option rows, jone tierRows / deckPaint, kit odds words, hireCard ring (KIT §101.9), ✕ = Thôi. No new kit part.
+
+### What this seat did
+- Merged LIVE origin/main 93b74df9 into review/e-n4-serv (clean, no conflicts) → 0e04ba3e.
+- **Law 4 double hire price, fixed (inside my file j29.js, law 11):** hireOpts charged `BAL.eff.j29.bacFx` (−20) while the face, hireWhy, the click guard, NPC hire (jagacts3 hireTake / p3HireRole) and fillStaff all use `BAL.house.hireBac` (20). Now the charge, the refund (seat full after the pick) and the log line all use `BAL.house.hireBac`; the dead key `bacFx` is removed from `BAL.eff.j29` (jbaleff.js). Scan: `grep -rn "j29.bacFx" dev/build/j*.js dev/test dev/measure` → 0 hits (before: 3 in j29.js + 1 in the test). → **80661e5f**.
+- **Law 2 re-check (as written 30/11 ~07:00Z):** each matter opens ONE level of ≤3 buttons, one per tier; no button inside a tier splits again; inside a tier the game picks among that tier's real ways (jone favour pick: ways with the best odds word, then equal chance among them, seeded) and the result line names the way (ONE.last / Nhật ký, test A/B). «Hầu việc» = nhẹ · vừa · nặng (3 rows). «Ra khỏi lãnh cung» = nhẹ · vừa · nặng (2–3 rows). PASS. «Thêm người hầu» = ONE button → the Nội vụ phủ candidate card lists the PEOPLE (4–6 rows + Thôi): that is the KEEP-CHOICE «she picks WHOM herself» (MAIN 168 / owner ~01:12Z), not tiers; the per-kind step (cung nữ / thái giám card) is gone.
+- **Honest limit ② (Mất on the tier-row face) is now met by LIVE:** after the merge the rows print Bại, e.g. «Nhờ … đưa thư kêu oan · nặng | Có cơ · Tốn 2 khắc · Sức 5 · Thành được minh oan · Bại thư bị chặn · hắn bị nghi».
+
+### Results (this seat)
+- dev/test/e-n4-serv.js: **ALL OK** (36 checks) Fold 755x1000 + iPad 1180x820, after the merge and again after the law-4 fix (hire paid 20 = the face's Bạc 20).
+- **act-audit.js «hau» 755x1000** on LIVE (93b74df9, dev/index.html assembled in scratch) vs this build: 436 vs 432 runs; page errors 0 / 0. The hire row on this build: «Thêm người hầu» Tốn Bạc 20 · Được «thêm 1 người hầu: chọn một cung nữ hay thái giám Nội vụ phủ đưa sang», disabled with its reason «✗ đủ số theo phẩm» (the scenario fills the staff) — (d) OK. Differences: 3 runs of «Trò chuyện» («Chia sẻ bí mật» variant) at Đông cung / Diên thọ đường give `no option` on this build only — another NPC in that seat (the scenario world differs between the two builds: different names), talk family (TALK-MERGE seat), no file of mine touches it (`git diff origin/main -- dev/build | grep "Chia sẻ\|talk("` = 0). «Đọc sách» `no option` on both. No regression in my doors.
+- **Find-ability (btn-count-3011 v2/path.js, cao, 13 core paths: nights / pregnancy / plots)** served from the built ROOT (LIVE /home/user/cung-tuong-mong vs this worktree, build_site.sh): iPad 1180x820 — LIVE and this build give the SAME 13 lines (N1 N2 P1 P2 C3 found in 1 tap; the same MISS lines as the v2 baseline paths-live.txt). Fold 755x1000 — this build = the v2 baseline line for line; the LIVE run stuck on a «Xem đủ trong Sổ ghi» modal after N3 (harness flake, every later path 0 taps). My changes touch no core path. My matters: Hành sự › door › tier row = 3 taps (Phận sự / Lãnh cung); maid pop-up › «Thêm người hầu» › person (one step fewer than LIVE).
+- **kit-std-scan (REPORT_ONLY) Fold + iPad**: LIVE FAIL 20 (X06 12, X08 4, X18 4) · this build FAIL 16 (X06 12, X08 4). X06/X08 identical (pre-existing, not mine). X18 on LIVE only = a random NPC named «Thôi Yên La» read as a «Thôi» close button (false positive of the world, not code).
+- Root index.html / sw.js were rebuilt only to test; not committed (sources only, as the first seat).
+
+### For the reviewer (open points, unchanged)
+- «Việc chủ sai» in Nặng shows 1 khắc on its face (the walk / errand comes after); the reviewer may move it to Vừa (then Nặng exists only on a ngự giá night).
+- The deck door face prints «Tốn không» next to «1–2 khắc» (deckPaint, engine-wide, not mine).
+
+RV READY review/e-n4-serv 80661e5f
