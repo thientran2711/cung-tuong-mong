@@ -225,7 +225,7 @@ const FAMJS=`(()=>{const R=liveRivals(true).filter(v=>v&&v.alive&&!v.out);const 
  mk('j95Caught',()=>j95CaughtCard(v,{a:'v'+v.id,kind:'meet',spot:'ngự hoa viên',k:'vuon',kh:[0],key:'t'},'see','thì thầm trao đồ với tay chân'));mk('j95Bribe',()=>j95BribeCard(v,20));
  mk('spLeave',()=>spLeaveCard(sv));mk('slapNpc',()=>K('slapNpc',v,'tat',null,2));mk('lkNpc',()=>K('lkNpc',v,Object.keys(LK_ACT)[0],null,1));
  mk('toilPop',()=>toilPopCard({k:'th-scold',host:'th',n:-3,name:'Thái hậu',line:'áo trái mùa: Thái hậu thiện cảm -3',say:'Áo này không hợp mùa.',ctx:{}},''));
- mk('facAsk',()=>{const l=R.find(x=>facOf(x));return l?facAskCard(l,'cùng chung kẻ thù'):null});mk('dcAsk',()=>dcAskCard(v));
+ mk('facAsk',()=>{const l=R.find(x=>facOf(x));return l?facAskCard(l,'cùng chung kẻ thù'):null});/* dcAsk card removed with the dress code (event-cull, owner 30/11 ~02:55Z) */
  mk('shelfWither',()=>{const z=shelfOf(S);const g=z&&z.g&&Object.keys(z.g)[0];return g!=null?shelfWitherCard(g):null});
  mk('j34Between',()=>typeof ct==='function'&&ct()?j34BetweenCard():null);mk('mbComfort',()=>K('mbComfort',v));
  return out})()`;
