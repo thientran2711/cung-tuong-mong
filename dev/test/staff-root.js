@@ -70,7 +70,7 @@ ok(!hits.length,'one table: no private capOf table / wrapper / +1 count outside 
     or she stays over the table; the mark is honoured once. Host seat and guest seat behave the same. */
  for(const seat of ["a","b"]){
   await newGame('tt');const hm=await p.evaluate(seat=>{Q.length=0;S.logs=[];const W0=window.COOPW;window.COOPW=Object.assign({},W0||{},{on:seat==="b",seat});let r={};try{
-   /* past the first month: the Giáo tập ma ma (a named woman, never sent away) has left her room */S.turn=20;S.rank=1;const c=capOf(S);const x=mkServ("maid");x.loyal=30;const back=srvHome(mkServ("maid"));back.loyal=5;S.staff=[x,back];
+   /* past the first month: the Giáo tập ma ma (a named woman, never sent away) has left her room */S.turn=20;S.rank=BAL.promo.cap.findIndex(c=>c[0]===2&&c[1]===0)/* staff-cap-2: the lowest rank with ONE staff maid seat (Thường tại 1+0 since OD 30/11 ~06:25Z) */;const c=capOf(S);const x=mkServ("maid");x.loyal=30;const back=srvHome(mkServ("maid"));back.loyal=5;S.staff=[x,back];
    capSweep();r.cap=c;r.backStays=S.staff.includes(back);r.otherGone=!S.staff.includes(x);r.markCleared=!back.home;r.log=(S.logs||[]).some(l=>String(l).includes(x.name));
    /* only she could go: she stays over the table (no loss of the returning servant), on every later sweep too */
    const e=srvHome(mkServ("eunuch"));S.staff=[back,e];capSweep();capSweep();render();capSweep();/* owner 18/11 (review/staff-cap-fix): never over the table — alone she goes too, told */r.aloneStays=!S.staff.includes(e)&&Q.some(q=>q&&q.t==="Nội vụ phủ điều người");
