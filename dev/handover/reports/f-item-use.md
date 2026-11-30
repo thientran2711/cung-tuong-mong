@@ -24,7 +24,7 @@ Scan `python3 dev/test/item-spend-scan.py --fail` (before → after):
 | Kiểu cầu kỳ dầu chải tóc | dầu | NO / NO | YES / YES |
 Nến: cut by the owner (OD 30/11 ~01:16Z), not touched. NPC spends (law 1): lxNpcSpend, alNpcSpend, NPC useItem — same rules, no screen of hers.
 
-Tests: `node dev/test/item-spend.js dev <out>` ALL PASS (Fold 755x1000 + iPad 1180x820: card Tốn per part + left, cap in Kèm, result names the spend and the emptied box which leaves the chest (only that box), old record, no page errors). monthly-allotment.js ALL PASS. monthly-ration.js: 1 FAIL «goods» — checking against main (see below).
+Tests: `node dev/test/item-spend.js dev <out>` ALL PASS (Fold 755x1000 + iPad 1180x820: card Tốn per part + left, cap in Kèm, result names the spend and the emptied box which leaves the chest (only that box), old record, no page errors). monthly-allotment.js ALL PASS. monthly-ration.js: 1 FAIL «goods» = PRE-EXISTING (same FAIL on origin/main d127a760 build: the jseason keep ceiling withholds boxes the old test expects; not touched here).
 
 ## (b) PLAN — waiting for OK (PDF: f-item-use/ITEM-USE_Plan.pdf; same text)
 Kế hoạch ITEM-USE: dùng đồ cấp phát vào việc hằng ngày. Không thêm nút mới, không bảng chọn đồ.
