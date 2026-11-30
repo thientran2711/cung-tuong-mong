@@ -1028,7 +1028,7 @@ E2-EXCESS (N6 excess audit, OD L2893) | review/e2-excess | session_01DgYSWkistVV
 RV-E2-23 (re-reviewer review/d-evid-door 9054637e, Foreman D area) | reports/d-evid-door-rv3-e2.md | session_01DgYSWkjzsF1gHGu9iESc7T (opus, Foreman E2 c3) | DONE FAIL 1 | 30/11 16:14Z
 EV-TALK-2 (successor of EV-TALK: wire dialogue events onto kit-talk-log 069daeb0 + kit-hand-flip + CA-D5 ≤2 lines) | review/ev-talk-2 | session_01964izGQPGyTEGP5VqnJRhW (opus, Foreman D) | RUNNING | 30/11 16:35Z
 E2-EVID-DOOR-4 (fix RV-E2-23 FAIL 1 law 3 Vu oan card gain, Foreman D area) | review/d-evid-door (base review/d-evid-door-rv3-e2 0c850e3e) | session_01DgYSWoshJ3e7sQ9WE9x8vg (opus, Foreman E2 c3) | DONE RV READY 97ec6aeb (archived) | 30/11 16:49Z
-RV-E2-24 (re-reviewer review/e2-n1-rival b15b8e33, with kit-tier-rows r5) | reports/e2-n1-rival-rv3-e2.md | session_01DgYSWm3qQWx98BDPMbcFac (opus, Foreman E2 c3) | RUNNING | 30/11 16:50Z
+RV-E2-24 (re-reviewer review/e2-n1-rival b15b8e33, with kit-tier-rows r5) | reports/e2-n1-rival-rv3-e2.md | session_01DgYSWm3qQWx98BDPMbcFac (opus, Foreman E2 c3) | DONE FAIL 1 (+kit dep) (archived) | 30/11 16:50Z
 CLAIM per-origin start stats L1485 (ORDER MAIN 213 05:42Z, re-confirmed MAIN 216 14:42Z) | review/f-origin | session_01UV1SzkdKWr5NWbTn2RXRyk | RUNNING | 30/11 17:27Z
 CLAIM L7 bundle-z perf (TASKS_OPEN OWNER SPLIT row F) | review/f-l7 | session_01UV1Szkm56MiNf8rCvcoiAN | RUNNING | 30/11 17:27Z
 CLAIM F-KHOST3 host-cover khideout options never dealt («Xử trí» s22r b22 + Nghỉ ngơi/Bắt mạch/Tin báo subfamily) | review/f-khost3 | session_01UV1SzkYqdRSfebv79e4Cde | RUNNING | 30/11 17:28Z
@@ -1042,3 +1042,4 @@ E2-HT-SEEKS (MAIN 217 18:12Z, owner OD 30/11 ~18:10Z: HT comes because he misses
 RV-E2-27 (reviewer review/e2-conc-up4 bb2d3555 + conc-up3-rv2-e2 471b1569, land together) | reports/e2-conc-up4-rv-e2.md | session_01DgYSWmBEAkrYNPAxd2yGb9 (opus, Foreman E2 c4) | RUNNING | 30/11 18:20Z
 STORY-SPINE (expert + audit + plan PDF; ORDER MAIN 217 17:05Z/17:12Z/18:02Z, OD L2958–2960) | dev/handover/reports/story-spine.* | session_01964izGHXHNmZc7rLNnuHVT (opus, Foreman D) | RUNNING | 30/11 18:35Z
 D-CHAIN-2 (fix RV-D-3 FAIL 1..4 on d-chain, base d-evid-door-rv4-e2 4a3dc3f2) | review/d-chain-r2 | session_01964izD2u8TzPMo6haZSJ3Z (opus, Foreman D) | RUNNING | 30/11 18:50Z
+E2-N1-RIVAL-5 (fix RV-E2-24 FAIL 1 law 3/11 green «thành» own-loss; land with/after kit-tier-rows r6) | review/e2-n1-rival (base e2-n1-rival-rv3-e2 d267d211) | session_01DgYSWp2Bn9StKMv5mPiJhZ (opus, Foreman E2 c4) | RUNNING | 30/11 18:46Z
