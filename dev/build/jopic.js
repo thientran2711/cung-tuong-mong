@@ -353,7 +353,7 @@ function kitOptFinal(b){try{if(!b||!b.matches||!b.matches("button.ka.kopt")||b.c
  const lead=b.querySelector(".klead");if(lead){lead.classList.add("kofold");extra=true}
  if(b.dataset.knav==="1")extra=false;/* §6.2m a nav card has nothing to explain */if(extra&&![...b.querySelectorAll(".kofold")].some(r=>{const v=r.querySelector(":scope > .krv")||r;return (v.textContent||"").replace(/\s+/g,"").length>0}))extra=false;/* KIT §6.2 «!» only when something real is folded behind it (MAIN 161: a lone «!» with nothing to show, whole family) */if(extra){const m=document.createElement("span");m.className="kobang";m.setAttribute("role","button");m.setAttribute("aria-label","Xem thêm");m.title="Xem thêm";m.textContent="!";b.appendChild(m)}
  /* KIT §6.6 GAIN LIST (OB-KIEP): the rows assembled here from copies follow the one list rule */if(typeof kaListFix==="function")[ton,gain,matRow,kemRow].forEach(r=>r&&kaListFix(r.querySelector(":scope > .krv")));
- b.dataset.kofin="1";b.__kofSig=kitOptSig(b,kb)}catch(e){console.error("kitOptFinal",e)}}
+ if(typeof kitMkNowrap==="function")kitMkNowrap(b);/* K-MK-NOWRAP: a mark never breaks between its signs (display only) */b.dataset.kofin="1";b.__kofSig=kitOptSig(b,kb)}catch(e){console.error("kitOptFinal",e)}}
 /* KIT §56.19 (opt-scroll-reset): the signature covers the card's SOURCE rows only, never kitOptFinal's own copies (.kdup chips, .kfill rows, the «!»).
    The rank-name painter (jaudit kitRankNamePaint) titles a bare name inside a copied chip one frame later; with the copies in the signature that edit
    made the next kaNorm pass rebuild every copy (bare again), the painter titled them again, … — ~1900 DOM edits / 600 ms, the option list re-laid out

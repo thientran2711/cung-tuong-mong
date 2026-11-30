@@ -293,6 +293,17 @@ const KIT_HINT_MAG=[[/Áp lực hôn sự|Lời đồn|Gia thanh|thế lực nh�
 /* N8 K-MARK-SET (KIT REQUEST «markTxt per-set band», TALK-MERGE-2 via MAIN 213, 30/11 ~04:50Z; laws 2 / 3 / 4, OD L2677 marks only): a choice of a FLAT SET may take
    its mark band from BAL by set — BAL.mark.set[<set>] = {lo, hi, big:{<group>: n}} over BAL.mark.cut (a key it does not name keeps the global one), so the set's
    NHẸ · VỪA · NẶNG read «+» · «++» · «+++» as their real sizes rise together (law 2). `set` = the set key; none = the global band (every other choice). */
+/* K-MK-NOWRAP (B-RV-2 note a, law 11 whole family): a stat mark «++» / «−−» / «+++» never breaks between its signs in a narrow cell (iPad 4-column
+   sample «Danh nàng ta −» / «−»). Display only: the run is wrapped in <span class="kmk"> (white-space:nowrap); the text (textContent) stays the same,
+   so every reader / test that parses marks reads the same string. kitMkHTML(escaped html text) for writers that build html; kitMkNowrap(root) for
+   rendered kit rows (.kb .krv, .kr-hint, the plaque face .kfoc-b) — kitOptFinal runs it on every option card. */
+const KIT_MK_RUN=/\+{2,3}|−{2,3}/g;
+function kitMkHTML(h){return String(h==null?"":h).replace(KIT_MK_RUN,m=>`<span class="kmk">${m}</span>`)}
+function kitMkNowrap(root){try{if(!root||!root.querySelectorAll)return;const hosts=root.matches&&root.matches(".krv,.kr-hint")?[root]:[...root.querySelectorAll(".krv,.kr-hint")];
+ for(const h of hosts){const tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const L=[];let n;while(n=tw.nextNode()){KIT_MK_RUN.lastIndex=0;if(KIT_MK_RUN.test(n.nodeValue)&&!(n.parentElement&&n.parentElement.closest(".kmk")))L.push(n)}
+  for(const t of L){const f=document.createDocumentFragment();let i=0;const v=t.nodeValue;v.replace(KIT_MK_RUN,(m,o)=>{if(o>i)f.appendChild(document.createTextNode(v.slice(i,o)));const sp=document.createElement("span");sp.className="kmk";sp.textContent=m;f.appendChild(sp);i=o+m.length;return m});if(i<v.length)f.appendChild(document.createTextNode(v.slice(i)));t.parentNode.replaceChild(f,t)}}}catch(e){}}
+window.kitMkHTML=kitMkHTML;window.kitMkNowrap=kitMkNowrap;
+(function(){const st=document.createElement("style");st.id="k2b-mk";st.textContent=`.kmk{white-space:nowrap}`;document.head.appendChild(st)})();
 function kitMkCut(set){const C=BAL.mark.cut,X=set&&BAL.mark.set&&BAL.mark.set[set];if(!X)return C;return {lo:X.lo!=null?X.lo:C.lo,hi:X.hi!=null?X.hi:C.hi,big:Object.assign({},C.big,X.big||{})}}
 function kitMk(sgn,p,lv,set){const n=(String(p).match(/[+−-]\s?(\d+)/)||[])[1];let m=1;if(!n){const k=String(p).match(/(?:^|\s)([+]{1,3}|[−-]{1,3})\s*$/);if(k)m=k[1].length}/* K-DOLA-HINT: «oán ta ++» (already marks, spSee) keeps its two marks, never shrinks to one */if(n&&lv>=1){const v=+n;const g=(KIT_HINT_MAG.find(r=>r[0].test(p))||[0,"cc"])[1];const C=kitMkCut(set);const big=C.big[g];m=v>=big*C.hi?3:v<=Math.max(1,Math.floor(big*C.lo))?1:2}return (sgn>0?"+":"−").repeat(m)}
 /* THE ONE CHOICE FORMATTER (owner OD 26/11 ~21:55Z, law 4 + 11): every CHOICE surface says a stat change as marks «Danh ++» / «Sủng −» (table BAL.mark.cut, kitMk); the TỐN row (row==='ton') and counts with a unit (khắc, người…) keep their exact number; the result card + Sổ ghi never call it. Idempotent (marks hold no digit). Text in, text out (HTML spans pass through). */

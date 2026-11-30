@@ -35,10 +35,10 @@ function subHTML(a){const P=subParts(a);let od=false,n=0;return P.map((x,i)=>{if
    (OD 26/11 ~17:55Z KEEP ALL rows). An act without them (a pure navigation plaque: «Chọn», «Theo đến») keeps the one-line «odds · Tốn». */
 function oddsFace(w){if(!w||typeof kitOdds!=="function"||typeof kitOddsLv!=="function")return w?`<span class="ef n">${esc(w)}</span>`:"";const R=String(w).split(/\s+đến\s+/);
  if(R.length===2&&kitOddsLv(R[0])>=0&&kitOddsLv(R[1])>=0)return `${kitOdds(R[0])}<i class="ksepd kfoc-to"> đến </i>${kitOdds(R[1])}`;return kitOddsLv(w)>=0?kitOdds(w):`<span class="ef n">${esc(w)}</span>`}
-function faceHTML(a){const ch=(x,c,i)=>`${i?'<i class="ksepd">· </i>':""}<span class="ef ${c||"n"}">${esc(x)}</span>`;
+function faceHTML(a){const ch=(x,c,i)=>`${i?'<i class="ksepd">· </i>':""}<span class="ef ${c||"n"}">${typeof kitMkHTML==="function"?kitMkHTML(esc(x)):esc(x)}</span>`;/* K-MK-NOWRAP */
  const tn=(a.ton?String(a.ton).split(/\s*·\s*/):[]).filter(Boolean).map(x=>({t:x,c:typeof KA_TIME!=="undefined"&&KA_TIME.test(x)?"t":"r"}));
  const row=(k,l,L)=>`<span class="kr kr-${k}"><span class="krl">${l}</span><span class="krv">${L.length?L.map((x,i)=>ch(x.t,x.c,i)).join(" "):ch("không","n",0)}</span></span>`;
- return (a.word?`<span class="kfoc-od kfoc-odr">${oddsFace(a.word)}</span>`:"")+row("ton","Tốn",tn)+row("duoc","Được",[].concat(a.duoc||[]))+row("mat","Mất",[].concat(a.mat||[]))}
+ return (a.word?`<span class="kfoc-od kfoc-odr">${oddsFace(a.word)}</span>`:"")+row("ton","Tốn",tn)+row("duoc","Được",[].concat(a.duoc||[]))+row("mat","Mất",[].concat(a.mat||[]))+(a.ways&&a.ways.length?row("note",a.ways.length>1?"Ra một trong":"Ghi chú",[{t:a.ways.join(", "),c:"n"}]):"")}/* K-FACE-WAYS */
 const hasFace=a=>!!a&&(Array.isArray(a.duoc)||Array.isArray(a.mat));
 /* the ONE reader of a kit card button's rows → the plaque face fields (every host that hangs a card's act as a plaque: jkpcard, jdf → ring / focus, jkstage).
    Được = the gain rows (Thành, Được) + a green «hỏng thì vẫn …» piece; Mất = the loss rows (Mất, Bại, Kèm) + a «Mất (…)» note piece (tier cards that keep
@@ -56,6 +56,9 @@ function kitFaceOf(b){const T=e=>e?e.textContent.replace(/\s+/g," ").trim():"";c
  const ocs=[...b.querySelectorAll(".oc")].map(T).filter(w=>typeof kitOddsLv==="function"&&kitOddsLv(w)>=0);
  o.word=T(b.querySelector(".kodm>b,.kodds b"))||"";if(ocs.length===2&&/đến/.test(T(b.querySelector(".oc").parentElement)))o.word=ocs[0]+" đến "+ocs[1];else if(!o.word&&ocs[0])o.word=ocs[0];
  {const W="("+KIT_ODDS.join("|")+")",bt=T(b),m2=bt.match(new RegExp("khả năng từ "+W+" đến "+W)),m1=bt.match(new RegExp("\\(khả năng "+W+"[;)]"));if(m2)o.word=m2[1]+" đến "+m2[2];else if(m1&&!o.word)o.word=m1[1]}/* K-TIER-RANGE: the odds range of a tier / door face (kitLineRange note) */
+ /* K-FACE-WAYS (E2-N1-RIVAL-3 KIT REQUEST, law 3 + OD L2897 «the face before the tap shows the tier's range»): the card's Ghi chú names the ways the tier
+    picks among («ra một trong: Hắt nước, Hắt trà, Quạt mực», kitLineRange note) or the one way it runs «(Hạ nhục)» → o.ways = those names (the face row «Ra một trong») */
+ {const nt=T(b.querySelector(".kr-note .krv"))||"";const m=nt.match(/ra một trong:?\s*([^;.()]+)/i),m1=!m&&nt.match(/^\(([^()]{1,40})\)$/);o.ways=m?m[1].split(/\s*,\s*|\s+hoặc\s+/).map(x=>x.trim()).filter(Boolean):m1?[m1[1].trim()]:[]}
  o.ton=T(b.querySelector(".kr-ton .krv"))||"";if(/^không$/i.test(o.ton))o.ton="";return o}
 window.kitFaceOf=kitFaceOf;
 function btnHTML(a,i){const sub=[a.word,a.ton?("Tốn "+a.ton):""].filter(Boolean).join(" · ");
