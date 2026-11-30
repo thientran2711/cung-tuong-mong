@@ -82,7 +82,7 @@ EV6("newServSus","serv",{a:["sv"],pp:()=>{const a=sv6();return a==null?null:{a0:
 /* ---------- TIN ĐỒN (true or false; she can check; the game reports only the truth) ---------- */
 EV6("rumorPreg","rumor",{a:["rv"],pp:()=>{const a=rv6(v=>v.rank>=1);return a==null?null:{a0:a}},w:C=>1.2,
  v:["Cung nhân xì xào: {A} có mang đã hai tháng, đang giấu.","Lời đồn: {A} lén mời bà đỡ ngoài cung vào.","Người ta bảo {A} dạo này hay nôn, chỉ ăn đồ chua.","Có tin {A} xin Thái y viện thuốc an thai."],
- o:X=>[c6("Cho người dò cho chắc",{c:{bac:-15},p:od(BAL.odb.j68f.odP_14+eyes(S)*6),wt:[G6("biết sự thật")],w:{mat:1},l:{danh:-1},lt:[R6("bị lộ là đi dò")],ok:()=>{const v=X.A.o;return v.preg?`Dò ra: ${v.name} quả có mang (tháng ${v.preg}).`:`Dò ra: ${v.name} không có mang; lời đồn sai.`}}),
+ o:X=>[c6("Cho người dò cho chắc",{c:{bac:-15},p:od(BAL.odb.j68f.odP_14+eyes(S)*6),wt:[G6("biết sự thật")],w:{mat:1},l:{danh:-1},lt:[R6("bị lộ là đi dò")],ok:()=>{const v=X.A.o;return v.preg?`Dò ra: ${v.name} quả thật ${pregTxt(v,false).toLowerCase()}.`:`Dò ra: ${v.name} không có mang; lời đồn sai.`}}),
   c6("Sang chúc mừng thăm dò",{c:{bac:-10},p:od(BAL.odb.j68f.odP_8+S.tamco/3),r:[[X.A,3]],wt:[G6("biết sự thật")],lr:[[X.A,-5]],lt:[R6("nàng thấy ngươi tọc mạch")],ok:()=>{const v=X.A.o;return v.preg?`${v.name} ngượng ngùng nhận là có mang.`:`${v.name} bật cười: chẳng có chuyện ấy.`}}),
   c6("Mặc kệ lời đồn",{w:{duc:1},k:[R6("không biết thật hư")]})]});
 EV6("rumorSpy","rumor",{a:["sv"],pp:()=>{const a=sv6();return a==null?null:{a0:a}},w:C=>1,

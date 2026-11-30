@@ -74,15 +74,15 @@ function khDeed(p){const P=BAL.preT;if(!p||!S||typeof deedAdd!=="function")retur
 const p0=pregMonthP;pregMonthP=function(p){if(!p||!p.preg||p.fake||(p!==S&&khGuest()))return p0.apply(this,arguments);
  const me=p===S;let ev="";const c=p.preg;let realM=0;
  /* the drug taken last month: the birth comes now, really early, looking full-term */
- if(p.khInd){p.khInd=0;if(c<9){realM=c+1;p.preg=9;p.khPreM=realM;khStat("drug_birth")}}
- else if((c===7||c===8)&&!p.khOd){let r=(c===7?P.m8:P.m9)+((p.suc||0)<P.lowSucAt?P.lowSuc:0)+(khOf(p)<P.khLo?P.lowKh:0)+Math.max(0,khAge(p)-P.ageFrom)*P.age;if(p.anthai)r/=2;
-  if(roll(agCap(r))){realM=c+1;p.preg=9;p.khPreM=realM;khStat("pre"+realM);ev+=me?`<span class="r">Mới ${realM===8?"tám":"chín"} tháng, ngươi đã trở dạ (sinh non).</span> `:`${p.name} trở dạ sớm (sinh non). `}}
- else if(c===9&&!p.khOd&&roll(P.od)){p.khOd=1;khStat("od");p.pgK=p.pgR=p.pgS=0;return me?"Đã qua chín tháng mười ngày mà ngươi vẫn chưa trở dạ; bà đỡ bảo cứ chờ thêm. ":""}
+ if(p.khInd){p.khInd=0;if(c<pregTermM()){realM=c+1;p.preg=pregTermM();p.khPreM=realM;khStat("drug_birth")}}
+ else if((c===pregTermM()-2||c===pregTermM()-1)&&!p.khOd){let r=(c===pregTermM()-2?P.m8:P.m9)+((p.suc||0)<P.lowSucAt?P.lowSuc:0)+(khOf(p)<P.khLo?P.lowKh:0)+Math.max(0,khAge(p)-P.ageFrom)*P.age;if(p.anthai)r/=2;
+  if(roll(agCap(r))){realM=c+1;p.preg=pregTermM();p.khPreM=realM;khStat("pre"+(realM-pregTermM()+9));ev+=me?`<span class="r">Mới ${kitNumVi(realM)} tháng, ngươi đã trở dạ (sinh non).</span> `:`${p.name} trở dạ sớm (sinh non). `}}
+ else if(c===pregTermM()&&!p.khOd&&roll(P.od)){p.khOd=1;khStat("od");p.pgK=p.pgR=p.pgS=0;return me?`Đã qua ${kitNumVi(pregTermM())} tháng mười ngày mà ngươi vẫn chưa trở dạ; bà đỡ bảo cứ chờ thêm. `:""}
  /* miscarriage causes (a month that is not the birth month) */
- if(p.preg+1<10){const [x,why]=khPgRisk(p);p.pgK=p.pgR=p.pgS=0;if(x>0&&roll(agCap(x))){const G=BAL.pgRisk;p.preg=0;p.hidden=false;ap(p,{suc:-G.misSuc});p.misN=(p.misN||0)+1;khStat("mis_cause");khHit(p,K.mis,K.misScar,"b");p.khBook=0;
-  return ev+(me?`<span class="r">Ngươi ${why}, động thai, sảy mất đứa bé.</span> Sức -${G.misSuc}. `:`${p.name} động thai, sảy mất đứa bé. `)}}
+ if(p.preg+1<=pregTermM()){const [x,why]=khPgRisk(p);p.pgK=p.pgR=p.pgS=0;if(x>0&&roll(agCap(x))){const G=BAL.pgRisk;p.preg=0;p.hidden=false;ap(p,{suc:-G.misSuc});p.misN=(p.misN||0)+1;khStat("mis_cause");khHit(p,K.mis,K.misScar,"b");p.khBook=0;
+  return ev+(me?`${pregLostPre(p)}<span class="r">Ngươi ${why}, động thai, sảy mất đứa bé.</span> Sức -${G.misSuc}. `:`${p.name} động thai, sảy mất đứa bé. `)}}
  p.pgK=p.pgR=p.pgS=0;
- const birth=p.preg+1>=10;const off=birth?khRecOff(p):0,mism=!!p.pregMismatch,od=!!p.khOd;
+ const birth=p.preg+1>pregTermM();/* PREG-CARD: the last typed term boundary (law 4, one term BAL.preT.termM) */const off=birth?khRecOff(p):0,mism=!!p.pregMismatch,od=!!p.khOd;
  const n0=(p.kids||[]).length,s0=p.stillN||0,h0=p.hardN||0,m0=p.misN||0,ch0=p.choiceN||0;
  const disc=me&&S.thy?S.pregDisc:null;/* F9: the thái y mạch án holds the month the pregnancy was found */
  const br0=birthRisk,st0=BAL.mort&&BAL.mort.birth?BAL.mort.birth.stillP:0;
@@ -128,7 +128,7 @@ if(typeof chooseM==="function"){const c0=chooseM;chooseM=function(i){const m=Q&&
  try{/* chosen = the dialog left the queue (a choice it could not pay for stays) */if(c&&Q[0]!==m&&S&&!S.dead&&/thuốc bổ|bồi bổ/i.test(String(c.n||"")))khTonic(S)}catch(e){}return r}}
 /* ---- the world each month: rivals with chứng cứ demand the blood test on a 'lệch sổ' child; NPCs take the drug in that spot ---- */
 window.khWorld=function(){let ev="";if(!S||S.dead||khGuest())return ev;
- for(const v of liveRivals(true))if(v.preg&&!v.fake&&!v.khInd){const o=khRecOff(v);if(o>=1&&v.preg===9-o&&!(typeof p3On==="function"&&p3On())&&roll(P.npcDrug)){v.khInd=1;khStat("drug_npc")}}/* AG-ALL-2e2: with the day plan on, an NPC takes the SAME card (P3C.drug, cx3:drug) */
+ for(const v of liveRivals(true))if(v.preg&&!v.fake&&!v.khInd){const o=khRecOff(v);if(o>=1&&v.preg===pregTermM()-o&&!(typeof p3On==="function"&&p3On())&&roll(P.npcDrug)){v.khInd=1;khStat("drug_npc")}}/* AG-ALL-2e2: with the day plan on, an NPC takes the SAME card (P3C.drug, cx3:drug) */
  const moms=[S].concat(liveRivals(true));
  for(const m of moms){if(m!==S&&(!m.alive||m.out))continue;if(m===S&&S.out)continue;for(const k of (m===S?S.kids:m.kids)||[]){if(!k.alive||!k.dateOff||k.tfOk||(k.age||0)>P.ageMax)continue;
   if(m===S&&S.rt&&S.rt.ng)break;
@@ -140,7 +140,7 @@ window.khWorld=function(){let ev="";if(!S||S.dead||khGuest())return ev;
 const m0=monthTick;monthTick=function(){let ev=m0.apply(this,arguments);try{ev+=khWorld()}catch(e){console.error(e)}return ev};
 window.monthTick=monthTick;
 /* ---- her cards: thuốc thúc sinh; the blood test on an NPC's 'lệch sổ' child (kit card rtCard, the existing PEND.rtNgNpc dialog) ---- */
-const d0=deal;deal=function(){d0.apply(this,arguments);try{if(!S||S.out||S.dead||!S.preg||S.fake||S.khInd)return;const o=khRecOff(S);if(o<1||S.preg<9-o||S.preg>8)return;deck.unshift(P3C.drug(S))}catch(e){console.error(e)}};/* AG-ALL-2e2: ONE builder P3C.drug(p) — her card and an NPC's cx3:drug */
+const d0=deal;deal=function(){d0.apply(this,arguments);try{if(!S||S.out||S.dead||!S.preg||S.fake||S.khInd)return;const o=khRecOff(S);if(o<1||S.preg<pregTermM()-o||S.preg>pregTermM()-1)return;deck.unshift(P3C.drug(S))}catch(e){console.error(e)}};/* AG-ALL-2e2: ONE builder P3C.drug(p) — her card and an NPC's cx3:drug */
 if(typeof rtCards==="function"){const r0=rtCards;rtCards=function(){let A=r0.apply(this,arguments);try{if(!rtRoad()||S.out||(window.__bot&&!window.__rtGo))return A;
  for(const v of liveRivals(true)){const k=(v.kids||[]).find(x=>x.alive&&x.dateOff&&x.dateKnown&&!x.tfOk&&(x.age||0)<=P.ageMax);if(!k)continue;if(A.some(c=>c.rtId==="ngn_"+v.id))continue;
   const ev=typeof chHave==="function"?chHave(S,v,"tt"):0,evN=typeof chNeed==="function"?chNeed(v,"tt"):P.accEv;
