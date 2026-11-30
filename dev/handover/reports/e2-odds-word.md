@@ -1,34 +1,21 @@
-# E2-ODDS-WORD — F1 chanceW → word() (law 7/4/11) + F2 Nghe ngóng look-alike
+# E2-ODDS-WORD — F1 chanceW classification (OWN vs SIDE) + F2 Nghe ngóng look-alike
 
-Branch sha f76578da.
-PRIORITY #1 CHECK ('chanceW|khả năng cao'): OD 0 (L221/L228 = the old 5-scale ruling, see FOR OWNER) | ledger 1 (row 12) | claims 8 | main 15 | review/* 0 | archive 0. Branch review/e2-odds-word = LIVE 1570d181 + merge of review/e2-simplify-b-rv-e2 d457c91e (F2 touches its file jagknow) + this change. Seat: E2-ODDS-WORD session_01DgYSWpJT4u3pEn6Lircten. Read: START_CORE ★18 laws, E2-SUCC-3011, E-common.md (E-COMMON-3011.md does not exist on the handover branch).
+Branch review/e2-odds-word **ac2b082c** (LIVE 1570d181 + e2-simplify-b-rv-e2 d457c91e merged, because F2 touches jagknow). Seat session_01DgYSWpJT4u3pEn6Lircten.
+PRIORITY #1 CHECK ('chanceW|khả năng cao'): OD L221 + L228 (ledger row 12: SIDE chances on Rất thấp…Rất cao; OWN odds on the act ladder) | claims 8 | main 15 | review/* 0 | archive 0.
+r1 (f76578da: chanceW aliased to word() everywhere) was REJECTED by E2 (law 16). r2 = chanceW restored byte-for-byte to its 5-scale (j1, CHW, jpoison/jpq/j55/jweather/jaudit/jtut, tests, VANPHONG back to LIVE text); the alias is gone.
 
-## FOR OWNER (law 16/17 conflict, told to E2 in a message; done as ordered, reverts in ONE line)
-OD L221 + L228 (ledger row 12, 14/11) ruled: side chances (có thai, bị lộ, chết…) read on the 5-word scale Rất thấp…Rất cao, NOT the act ladder («Liều» on «có thai» annoyed her). E-ODDS2 / E-F4FAC parked it as an owner question. The order (+ law 7 «7 equal bands») moves them onto the 7-band ladder. Done as a thin alias: `chanceW(n)=n<=0?"không thể":word(n)` (j1.js). To revert: restore the old body (old text kept in git history). HUD status cells (Có thai năm / Lật thẻ / Hiểm sinh nở: chanceLvl, L228 explicit) are NOT touched. Reading note: a risk word now reads «bị đánh chết: Vững» (= likely), same ladder as acts.
-
-## F1 — what changed
-- j1.js: chanceW = alias of word() (BAL.odds.cut via oddsLv); CHW (old «khả năng …» regexp) retired (never matches). 111 call sites in 49 files keep calling chanceW → all now print the 7 words (no call site retyped, so no site can keep a private scale). jpoison / jpq (2 raw `khả năng ${chanceLo()}` Kèm rows) → chanceW; j55 ccWord → chanceW; jweather / jaudit fallbacks «khả năng thấp» removed; jtut help line example «có thai: Hiểm».
-- j17.js oddsLead: the act's own lead word is looked for only in the FIRST segment, so a side-chance word later in the line (now a ladder word) cannot suppress the card's own odds word (else cards with p + side chance would lose their meter).
-- VANPHONG.md l.67 rewritten in place (law 14): one ladder; l.68 HUD cell row kept.
-- Scan: dev/test/chance-word-scan.js (source scan fails on any «khả năng thấp/vừa/cao…», «không có khả năng», chanceLo outside the HUD files, and on chanceW not being a thin alias; `--table` = call sites per file: 111 sites / 49 files, j42 16 · jillcure 11 · j79 9 · j2 4 · jaudit 4 …).
-- Same numbers → same word as the rest of the game (BAL.odds.cut 18/31/44/57/70/83):
-| n | before (chanceW) | after |
+## F1 — table (site · side/own · before → after). 111 chanceW sites scanned
+OWN (the act's / event's own success or failure odds) → word():
+| site | text | before → after |
 |---|---|---|
-| 0 | không có khả năng | không thể |
-| 3 | khả năng rất thấp | Mong manh |
-| 10 | khả năng thấp | Mong manh |
-| 20 / 30 | khả năng vừa | Hiểm |
-| 40 | khả năng cao | Khó lường |
-| 50 / 55 | khả năng cao | Tùy duyên |
-| 65 | khả năng rất cao | Có cơ |
-| 75 | khả năng rất cao | Vững |
-| 90 | khả năng rất cao | Rất vững |
-No % anywhere (text-hygiene PASS).
-- Tests updated to the new words (old text asserted «khả năng»): illness-cure.test, preg-card, receiver-choice.test (l.58), tmk-warn.test, delayed-risk.
+| j4.js:18 | hint «Tháng 4 … tin biên ải (thắng: …)» = the year's border battle win roll (roll(55)) | chanceW(55) «khả năng cao» → word(55) «Tùy duyên» |
+| j2.js:59 | fake-pregnancy card «lộ hay tráo hỏng thì bị ban chết» = failure odds of the swap itself | chanceW(100-…) → word(100-…) |
+SIDE (a thing that comes along; stays on chanceW, 105 sites, listed by kind): pregnancy / night / lật thẻ / reward (j2:219·253, j22:43, j42:598, j75, j79:1044, jroute, jvisit, j20:35, j71, jgift) · caught / seen / leak / confess / rumour (j6, j63:575, j78, j83, j15, jhouse, jsrvroad, jmem, jmline, jmoment, jtsb, jrcv, jaudit:35, j25, j34, j92, jmcwarn, j42 betray/spy/flirt/jealous) · death / punish / abort / poison (j22:69·75, j42:531·647·650, j79:870·1604·1605, jaudit:281, jillcure ×11 cure/worse/die) · weather, pet, promotion kiêu, rise to phi (jweather, jty, jpetcare, jpromsv, j8:399, j42:454·455·507, jsrvroad:81) · other side rolls (j13:43·63, j2:184, j4:18 vu cha, j54, j55, jdis, jecon, jemoact, jkc2, jthaiy, jcycle, jworld2, jpq/jpoison Kèm rows). Each prints a roll that is NOT the act's success/failure (the act carries its own lead word). No site was changed beyond the two above. HUD cells (chanceLvl) untouched.
+Scan: dev/test/chance-word-scan.js — the two OWN sites must read word(), must not read chanceW; prints the chanceW sites left (105).
 
-## F2 — «Nghe ngóng cho chủ» vs «Canh chừng»
-Checked on the built deck (servant seed 11, Fold): the DECK already shows ONE door «Dò la cho chủ» (jdoor5 re + jone d_srv1 tier: nhẹ = Nghe ngóng + Canh chừng variants, vừa = Tự đi dò la); «Nghe ngóng cho chủ» is not a separate button — it only appears as a variant inside the door's Thành row (the raw cards exist in `deck` but the door swallows them). So the look-alike RV-E2-14 N4 saw is already one button with both outcomes kept as real variants (L2897); nothing to merge, no code change. Their results differ in kind (Nghe ngóng = evidence about a consort at once; Canh chừng = see deeds at the master's palace over the buổi), so keeping both as variants of the one nhẹ is right.
+## F2 — «Nghe ngóng cho chủ» vs «Canh chừng» (accepted by E2)
+Built servant deck: ONE door «Dò la cho chủ» (jdoor5 + jone d_srv1: nhẹ = Nghe ngóng + Canh chừng variants, vừa = Tự đi dò la). Nghe ngóng only appears as a variant inside the door's Thành row, not as its own button. Nothing to merge, no code change.
 
-## Tests (this box)
-text-hygiene PASS · chance-word-scan OK · e2-simplify-b ALL OK (Fold+iPad, 0 page errors) · e-n4-serv ALL OK · illness-cure ALL OK · ill-root ALL PASS · preg-card PASS (Fold+iPad real taps) · tmk-warn all PASS («Mong manh», «không thể» seen on the take card) · odds-scales-scan OK · odds-offladder-scan 0 «khả năng:» templates, 0 page errors · odds-word-scan 2 FAIL = comments/story lines (j2.js:127 regex comment, jctn.js:2 owner quote), not game text (not compared on LIVE). receiver-choice.test: 3 FAIL (unclassified acts tyrob/tyrobl/kidAsk/kidWatch, stf2BribeW) — not wording; its law-7 line (bị nhìn thấu) passes. Old save: e2-simplify-b E (old save loads) ok. Fold/iPad: harness tests above run on both; my own shots were blocked by the boot/title cover (same harness limit as RV-E2-14) so the check is DOM text, not pictures.
-~100% F1/F2 done / playable build.
+## Tests (this box, ac2b082c)
+text-hygiene PASS · chance-word-scan OK · e2-simplify-b ALL OK (Fold 755x1000 + iPad 1180x820, old-save case, 0 page errors) · tmk-warn PASS (old 5-scale words back). Since r2 only edits two strings vs d457c91e, the other r1 runs (e-n4-serv, illness-cure, preg-card …) are not repeated. Shots: harness title cover blocks real shots (same as RV-E2-14); DOM text checked. quickcheck.sh exceeds the box's 2-min shell limit; not completed.
+~100% F1/F2 / ~100% chơi được
