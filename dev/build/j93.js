@@ -357,7 +357,11 @@ const KM_PREG={title:"Có tin vui",sub:"Thái y bắt mạch: ngươi đã mang 
    the step that caused the change (the Thái y finding → bloom, the edict → kitEdict, the verdict → kitGloom, see jnseq.js) and rebases the snapshot, so kmDiff
    below is only the FALLBACK for a change no step claimed. Never a scene for a tú nữ's preset rank before her entry edict (kmPre: rank null), never for a
    conception (kmSnap.preg = a KNOWN pregnancy: S.preg and not S.pregUnk). */
-function kmPre(){try{return !!((S.kc&&!S.kc.inPal)||(S.selx2&&!S.selx2.done))}catch(e){return false}}
+/* E2-NOTICE-FIX-4 (RV-E2-12 FAIL 1, law 11 every entry road): «before the edict» = the ONE CORE rankStage (j32): "home" (kc / kc2 prelude) or "tunu" (a tú nữ whose
+   selection is not settled). It is DERIVED from what each road writes at its own edict (3-day road: selxEdict Z.done; direct road incl. hòa thân: selxSelDo X.kept / the
+   old kc2SelDo X.done + X.tier; cung nữ (cnv): never a tú nữ), so it ends on EVERY road and an old save of such a life (S.selx2 without done) reads right on load — the
+   old test `S.selx2&&!S.selx2.done` stayed true for the whole life of a hòa thân / cnv girl (rank «Tú nữ», no scene, no kỳ notice). */
+function kmPre(){try{if(!S)return false;if(typeof rankStage==="function"){const st=rankStage(S);return st==="home"||st==="tunu"}return !!(S.kc&&!S.kc.inPal)}catch(e){return false}}
 function kmStep(kind,o){o=o||{};try{if(!kmOn())return false;if(kind==="up")kitEdict(o);else if(kind==="down"||kind==="out")kitGloom(o);else if(kind==="preg"||kind==="kid")kitBloom(o);
  if(KMS===S&&KMSNAP){const b=kmSnap();for(const k of ["srv","rank","out","preg","kids"])KMSNAP[k]=b[k]}return true}catch(e){console.error(e);return false}}
 function kmSnap(){return{srv:typeof isSrv==="function"&&isSrv(),rank:kmPre()?null:S.rank,out:!!S.out,preg:!!(S.preg&&!S.pregUnk),kids:(S.kids||[]).length,inv:(S.inv||[]).slice(),dead:!!S.dead}}

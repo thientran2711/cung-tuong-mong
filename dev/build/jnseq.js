@@ -41,7 +41,10 @@
 (function(){
  /* r3 (robot, entry day 1 Đông sở, before Điện tuyển: KẾT QUẢ «Tú nữ Đáp ứng Tần Vân Thường»): a girl of the selection (jselx p.tuNu) not kept yet is pre-edict too while
     SHE is (kmPre) — jselxsc's own «Tú nữ» wrappers only cover the selection days (selxDaysOn / rankStage), not the Đông sở day before them */
- function nsPre(p){try{if(!S||!p)return false;if(p===S)return kmPre();if(p.tuNu&&kmPre())return true;const Z=S.selx2;return !!(Z&&!Z.done&&(Z.keptV||[]).includes(p))}catch(e){return false}}
+ /* E2-NOTICE-FIX-4 (RV-E2-12 FAIL 2, OD L104 Tiểu thư ngoài cung): «Tú nữ» only while she IS a tú nữ (rankStage "tunu"); at home (rankStage "home", jkc isKc) her name
+    stays jkc's own word (Tiểu thư / Thôn nữ / Công chúa chờ hòa thân) — the scene hold (kmPre) still covers home */
+ function nsTu(){try{return typeof rankStage==="function"?rankStage(S)==="tunu":false}catch(e){return false}}
+ function nsPre(p){try{if(!S||!p)return false;if(p===S)return nsTu();if(p.tuNu&&nsTu())return true;const Z=S.selx2;return !!(Z&&!Z.done&&(Z.keptV||[]).includes(p))}catch(e){return false}}
  const W=(n,f)=>{const o=window[n];if(typeof o!=="function")return;window[n]=f(o)};
  W("rkName",o=>function(p){return nsPre(p)?"Tú nữ":o.apply(this,arguments)});
  W("meRankN",o=>function(){return S&&nsPre(S)?"Tú nữ":o.apply(this,arguments)});
