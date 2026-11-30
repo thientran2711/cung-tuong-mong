@@ -57,6 +57,9 @@ const [,,PAGE]=process.argv;
     log("Ngươi tự tay pha một ấm trà mới.");ok((S.logs||[]).length===n0+1,"any other plain line is written as before"); }
   log("Đêm qua Hoàng thượng được mời sang cung <b>một vị Quý nhân</b>.");const qL=(S.logs||[]).length;Q.length=0;Q.push({t:"Tin trong cung buổi này",kind:"news",h:'<p>Đêm qua Hoàng thượng được mời sang cung <span class="pn">một vị Quý nhân</span> .</p>',__evcW:1});evcGate();
   ok((S.logs||[]).length===qL&&(S.logs||[]).filter(x=>/mời sang cung/.test(x)).length===1,"the same sentence in other markup (card vs log line: «Quý nhân .» / «Quý nhân.») still folds into one line");
+  { Q.length=0;Q.push({t:"Tin trong cung buổi này",kind:"news",h:'<p>Đêm qua thẻ bài của D được lật.</p>',__evcW:1});evcGate();const n1=(S.logs||[]).length;
+    log("Đêm qua thẻ bài của D được lật. E sai người sang ghé chơi cung ngươi.");
+    ok((S.logs||[]).length===n1&&(S.logs||[]).filter(x=>x.includes("thẻ bài của D")).length===1&&(S.logs||[]).some(x=>/data-evs="1">Tin trong cung buổi này<\/b>: Đêm qua thẻ bài của D được lật\. E sai/.test(x)),"the world's later FULLER line of the same news → our one titled line takes the fuller text (one line)"); }
   const pc={t:"Sứ đoàn vào triều",h:'<p>Sứ đoàn đã lên đường về nước, mang theo quốc thư đáp lễ.</p>',__evcW:1};const pL=(S.logs||[]).length;Q.length=0;Q.push(pc);evcGate();
   ok(!Q.includes(pc)&&(S.logs||[]).filter(x=>x.includes("Sứ đoàn đã lên đường")).length===1&&(S.logs||[]).length===pL,"plain world card already logged by the world → one titled line, not two");
   for(const [t,c] of [["a news digest with a red line (a harm of hers) stays a frame",{t:"Tin trong cung buổi này",kind:"news",h:'<p><span class="r">X nắm thêm chứng cứ về ngươi.</span></p>',__evcW:1}],
