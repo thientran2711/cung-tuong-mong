@@ -36,3 +36,8 @@ Honest limits: «met per day/month» is NOT measured by play for most rows (no m
 - iPad: the deck panel stays beside every tab, so the «count per tab» there includes the deck (52–56); Fold per-tab counts are the true tab size.
 - «met per day» columns n/m where not measured; no number was invented.
 - Rows 2, 4, 5, 6 are proposals for MAIN to rule; no code changed. If ruled, each is a kit-tab job (law 9, B kit keeper) + one find-ability re-run (btn-count-3011/v2/path.js).
+
+## HANDOVER (stopped by Foreman E / MAIN 213 seat cap, 30/11 ~05:46Z)
+- Done: static + live sweep (Fold + iPad, 8 tabs, 21 places, 39 mini-game kinds), table above, 6-line summary at END of MAIN_STATUS.md. Audit only; no code branch.
+- Left: (1) per-day / per-month frequency of mini-games, lessons, pet/garden games, notices — needs a multi-life robot run (robot-rt.js + notice-seq-tools recorder, 3 lives per device). (2) Verify rows 2/4/5/6 with the owner/MAIN (merge «Giao tình», hide empty chips at 0, Mệnh truyện 8 → ~5, Hoàng tự 5 → 3–4) before any code. (3) Check names not cut at 8 people on Fold stage.
+- Next steps: scripts in dev/handover/reports/excess-audit/ (sweep2.js needs h.js + decks.js from btn-count-3011/v2 with the worktree path changed); boot takes ~3 min per device.
