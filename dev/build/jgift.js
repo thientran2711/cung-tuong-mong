@@ -177,7 +177,7 @@ function courtMeet(t){const B=[];try{
  return B}
 document.addEventListener("click",ev=>{const g=ev.target.closest&&ev.target.closest("[data-kgmgo],[data-kgmgive]");if(!g||g.disabled)return;ev.stopPropagation();ev.preventDefault();
  try{closeModal()}catch(e){}
- if(g.dataset.kgmgo){const k=g.dataset.kgmgo;if(typeof walkGo==="function")walkGo(k);else if(typeof goTo==="function")goTo(k);return} /* walkGo = goTo, or the spill walk (arrives next buổi) */
+ if(g.dataset.kgmgo){const k=g.dataset.kgmgo;if(k===(S.where||{}).emp&&g.closest&&g.closest(".pc,.kppbtns"))kgmEmpMark(k);if(typeof walkGo==="function")walkGo(k);else if(typeof goTo==="function")goTo(k);kgmEmpOpen();return} /* walkGo = goTo, or the spill walk (arrives next buổi) */
  const t=g.dataset.kgmgive;if(!can(BAL.time.cost.give)||Q.length)return;pushDil(mkP("giftto",{t}),t==="emp"?"Dâng quà lên Hoàng thượng":"Dâng quà lên Thái hậu");render()},true);
 (function(){const P0=typeof pcard==="function"?pcard:null;if(!P0)return;pcard=function(o){try{const gi=o&&o.groups?o.groups.findIndex(g=>g&&g[0]==="Việc hôm nay"):-1;if(gi>=0){
    const t=o.rank==="Hoàng thượng"?"emp":/^Thái hậu/.test(o.rank||"")?"th":null;if(t){const B=courtMeet(t);if(B.length){o.groups=o.groups.slice();o.groups.splice(gi,0,["Gặp "+(t==="emp"?"ngài":"Thái hậu")+" ban ngày",B])}}}}catch(e){}return P0.apply(this,arguments)}})();
@@ -247,3 +247,12 @@ window.kmEmpRun=kmEmpRun;
 /* NPC consorts: the same acts — the one who wants his favour most seeks him (kind seekEmp, BAL.ag.why.seekEmp), with the art she is best at */
 (function(){if(typeof nextBuoi!=="function")return;const n0=nextBuoi;nextBuoi=function(){const r=n0.apply(this,arguments);try{if(S&&!S.dead&&(S.buoi||0)===1&&worldOn()/* one world (coop-one-world-r1): NPCs' day with the Emperor rolls on the host only */){const o=npcWhy("seekEmp");/* npc-purpose: the consort who wants his favour most seeks him, with her best art */
    if(o){const v=o.who;const kind=npw1Art(v);kmEmpAct(v,kind)}}}catch(e){}return r}})();
+
+/* E-N2-NIGHT (owner 30/11 ~01:41Z core ≤2 taps; btn-count v2.2 HT row 4 → 2): «Tìm gặp» Hoàng thượng from his person card — the walk (kgmgo) or the
+   «Xin yết kiến» road (j41 accAsk, its own roll) — opens his pop-up when she arrives where he is, as goSee does for a consort (j21). The mark is
+   in memory only (no save state): any other walk clears it. */
+let KGM_EMP=null;function kgmEmpMark(k){KGM_EMP={k,t:S&&S.turn,b:S&&S.buoi}}
+function kgmEmpOpen(){try{const m=KGM_EMP;if(!m||!S||!S.visit)return;if(S.place!==m.k){if(S.turn!==m.t)KGM_EMP=null;return}KGM_EMP=null;
+ const i=curPeople().findIndex(p=>p&&p.kind==="emp");if(i>=0){popIdx=i;popMsg="";if(typeof renderStage==="function")renderStage()}}catch(e){console.error("kgm emp open",e)}}
+if(typeof goTo==="function"){const g0=goTo;goTo=function(k){const r=g0.apply(this,arguments);try{if(KGM_EMP&&KGM_EMP.k!==k)KGM_EMP=null;else kgmEmpOpen()}catch(e){}return r}}
+window.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.closest(".pc [data-acask],.kppbtns [data-acask]");if(a&&!a.disabled&&a.dataset.acask===(S&&(S.where||{}).emp))kgmEmpMark(a.dataset.acask)},true);

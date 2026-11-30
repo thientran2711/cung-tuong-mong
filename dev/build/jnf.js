@@ -245,10 +245,14 @@ function nfHint(mode){try{const M=BAL.steal.m,K=B().keep;
 /* the attacker's three cards (law 2: one flat set — Tranh sủng · Chặn ngự giá · Thôi), the SAME for the played tối and a ledger night (NIGHT-TWOWAY):
    odds word she may know (the month's art unread = neutral, jbalcore stealShown), thành = stealX (the night's gains), hỏng = the mode's own loss */
 function attOpts(t,pick,thanh){const sh=m=>typeof stealShown==="function"?stealShown(S,m):nfOdds(S,m),o1=sh("feign"),o2=sh("road");const gx=r=>{try{return thanh?thanh(t,r?"road":"feign"):stealX(t,r)}catch(e){return ""}};
- return [{n:"Tranh sủng",fx:{},showOdds:true,hint:nfHint("feign"),x:`${word(o1)} · thành: ${gx(0)||"Hoàng thượng sang cung ngươi"} · hỏng: ${fmt(stealLose("feign"))}`,go:()=>pick("feign")},
-  {n:"Chặn ngự giá",fx:{},showOdds:true,hint:nfHint("road"),x:`${word(o2)} · thành: ${gx(1)||"Hoàng thượng sang cung ngươi"} · hỏng: ${fmt(stealLose("road"))}`,go:()=>pick("road")},
+ return [{n:"Tranh sủng",fx:{},showOdds:true,x:`${word(o1)} · thành: ${gx(0)||"Hoàng thượng sang cung ngươi"} · hỏng: ${fmt(stealLose("feign"))}`,go:()=>pick("feign")},
+  {n:"Chặn ngự giá",fx:{},showOdds:true,x:`${word(o2)} · thành: ${gx(1)||"Hoàng thượng sang cung ngươi"} · hỏng: ${fmt(stealLose("road"))}`,go:()=>pick("road")},
   {n:"Thôi",fx:{},go:()=>pick(null)}]}
 /* her own choice: one kit dialog (option cards, ✕ = Thôi) with the §69 clock chip; the countdown starts when it is on screen */
+/* E2-N2-NIGHT-2 (law 3 «Tốn / Được / Mất before the tap», MAIN 213 ruling B 30/11): the three options carry NO own hint any more — nfHint wrote
+   «dựa vào … · thành: … · hỏng: …», which is not the kit hint grammar, so the whole line fell into one Thành row and the failure loss never showed.
+   The kit card now reads each option's own line (o.x: odds word · thành · kèm · hỏng — the true BAL numbers; see act:1 below). nfHint stays
+   for its old callers (tests / tools). */
 function showChoice(){const x=X();if(!x||x.dlg)return;x.dlg=1;const t=entOf(x.t);
  if(!x.role||!t){mine(null);return}
  const E=B().choice.ms,clk=()=>`<p class="nfcd" id="nfcd">${typeof kitCoopClock==="function"?kitCoopClock({left:E,len:E}):""}</p>`;
@@ -256,13 +260,16 @@ function showChoice(){const x=X();if(!x||x.dlg)return;x.dlg=1;const t=entOf(x.t)
  /* review/night-tray-rv207 (law 11): the flip choice names the ledger's played night like the scene before it */const nfNight=()=>{try{return typeof window.ldNightName==="function"?window.ldNightName():""}catch(e){return""}};
  if(x.role==="def"){const ok=typeof stealShown==="function"?stealShown(S,"keep"):nfOdds(S,"keep");
   h=`<p>Thẻ bài của ngươi được lật. Kẻ khác có thể tranh mất ${nfNight()?`đêm ${nfNight()}`:"đêm nay"}; ngươi có giữ chân Hoàng thượng không?</p>${clk()}`;
-  o=[{n:"Giữ chân Hoàng thượng",fx:{},showOdds:true,hint:nfHint("keep"),x:`${word(ok)} · thành: ai tranh đêm của ngươi cũng khó thêm ${B().keep.rung} bậc; không ai giành được thì ${sgStat(B().keep.gain)} · hỏng: không mất gì`,go:()=>mine("keep")},
+  o=[{n:"Giữ chân Hoàng thượng",fx:{},showOdds:true,x:`${word(ok)} · thành: ai tranh đêm của ngươi cũng khó thêm ${B().keep.rung} bậc, ${sgStat(B().keep.gain)} khi giữ được đêm · hỏng: không mất gì`/* RV-E2-10: «; không ai giành được thì …» fell into the kit GHI CHÚ behind «!» and «… thì Sủng ++» was cut on iPad — the Sủng gain now leads its own Thành line (law 3) */,go:()=>mine("keep")},
      {n:"Thôi",fx:{},go:()=>mine(null)}]}
  else{h=`<p>${nfNight()?`Đêm ${nfNight()},`:"Tối nay"} thẻ bài của ${NM(t)} được lật. Ngươi có ra tay giành ${nfNight()?"đêm ấy":"đêm nay"} không?</p>${clk()}`;
   o=attOpts(t,mine)}
  /* the forced 10-second choice comes RIGHT after the flip scene (owner OD 16/11 22:45Z): it goes to the FRONT of the dialog queue, over any
     dialog that was waiting (a person met on the way, the entering-the-palace card …); those show after it, untouched */
- Q.unshift({t:"Kính sự phòng",h,opts:o,who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,pid:"nfch",pp:{d:day()}});
+ /* act:1 (E2-N2-NIGHT-2, law 3; MAIN 213 ruling B 30/11): the flip choice is HER act, not a hidden-outcome event (KIT §28.6 kitIsEventChoice) —
+    as an event the attacker's two options fell into the kitStage card form, whose face showed only the odds + «Tốn: không»; as an act the kit option
+    card shows the true rows from o.x (kaRows): odds word · Tốn · Được (the night + its own prize, real numbers) · Kèm / Bại behind the kit «!» */
+ Q.unshift({t:"Kính sự phòng",h,opts:o,act:1,who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,pid:"nfch",pp:{d:day()}});
  try{render()}catch(e){}if(!window.__bot&&Q[0]&&Q[0].pid==="nfch")try{showModal()}catch(e){}else showSoon()}
 function mine(v){const x=X();if(!x||x.me!==undefined)return;x.me=VALID(v);x.myAt=Date.now();TM.stop();
  if(guest())send("ch");step()}
@@ -328,7 +335,7 @@ function ldAsk(x){try{if(x.role==="att"||x.ld||CO()||typeof window.ldMineDay!=="
  const L=window.ldNow&&window.ldNow();const e=L&&L.days[i];const t=e&&entOf(e.w);if(!t)return;
  x.ld={i,w:e.w,d:e.d};const E=B().choice.ms,nm=`${e.d<=10?"mồng ":"ngày "}${e.d}`;
  const h=`<p>Đêm ${nm}, thẻ bài của ${NM(t)} được lật. Ngươi có ra tay giành đêm ấy không?</p><p class="nfcd">${typeof kitCoopClock==="function"?kitCoopClock({left:E,len:E}):""}</p>`;
- Q.unshift({t:"Kính sự phòng",h,opts:attOpts(t,ldMine,ldX),who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,pid:"nfld",pp:{d:day(),i}})}catch(e){console.error(e)}}
+ Q.unshift({t:"Kính sự phòng",h,opts:attOpts(t,ldMine,ldX),who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,act:1,pid:"nfld",pp:{d:day(),i}})}catch(e){console.error(e)}}
 /* law 3: what a WON ledger night really gives (not the played tối's night): the not-played night's gains BAL.nt.extraFx (jledger gain, the same
    for every woman), the mode's own win BAL.steal.m[mode].win, the conception roll of that night (conceiveCh × BAL.nt.concF while the ledger runs), and
    the steal's toll on the holder (stealKem) */
