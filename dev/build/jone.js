@@ -53,8 +53,8 @@ const M={
  "hs-roicung":{mode:"keep"},d_srv2:{mode:"keep"},d_cold4:{mode:"keep"},
  /* E-N4-SERV (law 2, owner 30/11 ~02:40Z): ONE flat set per matter, the merged ways = the tier's real variants, the row runs the best one for her now
     (favour pick: best odds word, never heavier than the tier); the result line names the way. Weights = the ways' own Tốn / risk (j42 SRVA, j14 BAL.ag.par3.cold). */
- d_srv0:{mode:"tier",t:[["nhẹ",/^(Quét sân, lau điện|Đốc thúc cung nữ quét dọn|Lui sau bình phong)$/],["vừa",/^(Dâng trà, hầu điểm tâm|Lĩnh đồ ở Nội vụ phủ|Quản sổ sách trong cung)$/],["nặng",/^(Việc chủ sai|Hầu trà khi ngự giá)$/]]},
- d_cold1:{mode:"tier",t:[["nhẹ",/^(Cầu xin|Nhờ .+ cầu xin)$/],["vừa",/^(Gửi bài thơ cũ|Nhờ người bên ngoài)$/],["nặng",/^Nhờ .+ đưa thư kêu oan$/]]},
+ d_srv0:{mode:"tier",t:[["nhẹ",/^(Quét sân, lau điện|Đốc thúc cung nữ quét dọn|Lui sau bình phong)$/],["vừa",/^(Dâng trà, hầu điểm tâm|Lĩnh đồ ở Nội vụ phủ|Quản sổ sách trong cung)$/],["nặng",/^Hầu trà khi ngự giá$/]]}/* RV-E2-5: «Việc chủ sai» (a sure walk to the errand place, o 100) left the door like «Theo hầu chủ»: inside nặng its sure odds always beat Hầu trà khi ngự giá (favour pick), so the ngự giá tea was never picked */,
+ d_cold1:{mode:"tier",t:[["nhẹ",/^(Cầu xin|Nhờ .+ cầu xin|Gửi bài thơ cũ|Nhờ người bên ngoài)$/],["nặng",/^Nhờ .+ đưa thư kêu oan$/]]}/* RV-E2-5 (law 2: same result kind merges; Tốn/Được rise by tier): the 4 pleas all give «được tha» (free) and the old vừa was cheaper or weaker than nhẹ → ONE row, the game picks the best of the 4 for her; nặng = the kêu oan letter (minh oan + phục vị, his life at stake) */,
  d_srv1:{mode:"tier",t:[["nhẹ",/^(Nghe ngóng cho chủ|Canh chừng cung chủ)$/],["vừa",/^Tự đi dò la cho chủ$/]]},
  d_srv4:{mode:"tier",harm:0,t:[["nhẹ",/^Thêu khăn bán ra ngoài$/],["vừa",/^Lén giữ đồ/]]},
 };
