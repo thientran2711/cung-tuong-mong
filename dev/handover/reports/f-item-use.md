@@ -47,3 +47,9 @@ Cần sếp quyết: (1) trà → «Nghỉ ngơi một lát»; than / băng / y�
 
 ## (c) robot baseline (dev/measure/allot-season-bot.js, «never uses», 12 months, this branch = main stock rules)
 Stock already stops at BAL.stip.keep (vải 2 · trà 2 · than 3 · son phấn 8 boxes her / 4 NPC · dầu 1); the excess is paid as quy bạc (rank 0: 39 bạc = 8 % of the year's bổng; rank 3: 111 = 10 %; rank 7: 474 = 14 %). So «piling» = the chest sits full at the ceiling and the item turns into silver. After (b) the robot «plays normally» (rest / makeup using items) must show the chest cycling below the ceiling and quy bạc falling.
+
+## F-RV5 FAIL fixes (30/11 ~20:30Z) → RV READY review/f-item-use-r2 135c4d20 (restacked on LIVE 265b8b62; a force-push to review/f-item-use was refused by the session guard, so the restacked branch is pushed as -r2)
+- law 11 hương: «Xông làm hương riêng» (jinv) Tốn «1 hộp ngay rồi mỗi tháng 1 hộp (rương có N hộp)» (or «tháng này đã xông; sang tháng đốt 1 hộp»); scPick result «Hao 1 hộp hương X, rương còn N hộp.»; scMonth logs every monthly burn «Lò tháng này đốt 1 hộp hương X: <gain> · rương còn N hộp.» (scLeft = live + stacked boxes).
+- scan per act: dev/test/item-spend-scan.py reads before/after from the act's OWN function / slice and fails on any spend site (e.u-= / ilUsedUp / scBurn / takeItem) whose enclosing function is not listed (would have caught jscent). Now 0 UNSHOWN, 0 unlisted.
+- nit: card and result name the same box: card «Son 1–2 lần (hộp đang dùng còn 6 lần; rương có 2 hộp son)», result «Hao 1 lần son, hộp son còn 5 lần; rương còn 2 hộp son».
+- tests: item-spend.js ALL PASS Fold + iPad (+ hương card / pick / month). quickcheck 135c4d20: CORE GATES PASS (hooks 18), open ok, old save ok; summary «FAIL» only on «perf: day life longTasks200 84 > day ceiling 72» while the A/B medians beat live (tasks>200ms 65 new / 97 live; buổi 2650 / 4996 ms) → box load, not this display-only change.
