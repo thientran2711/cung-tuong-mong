@@ -20,7 +20,7 @@
      dialog box (§93.3 kitDlgBox, kit ✕ kitXAdd); closing it goes back to the same line;
    - tap / Enter / Space = finish the typing line, the next tap = the next line («▸» while more remain); nothing is cut or shrunk (a long line scrolls inside its box);
    - calm / reduced motion = whole line at once. Geometry knobs KIT_TALK (layout px like KIT_STAGE); speed = BAL.kdlg.msWord (§95, law 4). */
-const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,minH:64/* the least a dimmed box keeps when the speaker needs the room (its label + a line) */,pad:10,midMin:340/* iPad: the boxes go BETWEEN the figures when that gap is this wide */,faceK:.24/* face = the top share of a painted figure the boxes keep clear of (one page) */,holdTick:250,holdMax:180000/* a held scene never outlives 3 min without its card */,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200};
+const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,minH:64/* the least a dimmed box keeps when the speaker needs the room (its label + a line) */,pad:10,midMin:340/* iPad: the boxes go BETWEEN the figures when that gap is this wide */,faceK:.24/* face = the top share of a painted figure the boxes keep clear of (one page) */,holdMax:180000/* a held scene never outlives 3 min without its card */,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200};
 function ktalkIp(){try{return kitView().pages===2?1:0}catch(e){return document.documentElement.classList.contains("kv2")?1:0}}
 function ktalkStill(){try{return typeof kitHandStill==="function"?kitHandStill():(typeof kscnCalm==="function"&&kscnCalm())}catch(e){return false}}
 /* the speaker label = THE ONE kit rank + name entry (KIT 48.6 kitRankName → kitNameRank, OD L2429; keeper B-KIT-ROWS-5 15:55Z (5)): who = a person object
@@ -111,18 +111,25 @@ kitTalk.play=function(Sc,o){o=o||{};const L=Sc.L,ppl=o.people||[];let ended=fals
  T=kitTalk.open(L,{lines,box:o.box||kitTalk.room(L),light:lit,onLine});L.__ktalk=T;
  L.addEventListener("click",tap);document.addEventListener("keydown",key);
  return{skip:()=>tap(),stop:()=>{ended=true;off();try{T.destroy()}catch(e){}lit(null)},get index(){return T?T.i:-1},talk:T}};
-kitTalk.hold=function(Sc,o){o=o||{};const L=Sc&&Sc.L;if(!L)return{release(){}};const card=o.card||null,t0=Date.now(),T=L.__ktalk;let gone=false,sig="",wd=0;
+kitTalk.hold=function(Sc,o){o=o||{};const L=Sc&&Sc.L;if(!L)return{release(){}};const card=o.card||null,T=L.__ktalk;let gone=false,sig="",raf=0,tmax=0,gObs=null;
  L.classList.add("kscn-held");document.body.classList.add("ktalk-held");
+ /* EVENT-DRIVEN (keeper condition 30/11 16:35Z: no polling while held): DOM changes of #modal / #rtoast / the scene's host, size changes of the card frame + hand, window resize → ONE check per frame */
  const res=()=>{const r=document.getElementById("rtoast");return !!(r&&!r.hidden&&r.getClientRects().length&&r.classList.contains("karesult"))};
- const release=now=>{if(gone)return;gone=true;clearInterval(wd);document.body.classList.remove("ktalk-held");try{if(kitScene.cur===Sc)kitScene.close(!!now);else L.remove()}catch(e){try{L.remove()}catch(x){}}};
- wd=setInterval(()=>{try{if(gone)return clearInterval(wd);if(!L.isConnected)return release(true);const M=document.getElementById("modal"),q=typeof Q!=="undefined"?Q[0]:null,up=!!(M&&!M.hidden);
-  if(Date.now()-t0>KIT_TALK.holdMax)return release();
+ const mo=new MutationObserver(()=>kick()),ro=typeof ResizeObserver==="function"?new ResizeObserver(()=>kick()):null;
+ const release=now=>{if(gone)return;gone=true;cancelAnimationFrame(raf);clearTimeout(tmax);try{mo.disconnect();ro&&ro.disconnect()}catch(e){}removeEventListener("resize",kick);document.body.classList.remove("ktalk-held");try{if(kitScene.cur===Sc)kitScene.close(!!now);else L.remove()}catch(e){try{L.remove()}catch(x){}}};
+ const check=()=>{raf=0;try{if(gone)return;if(!L.isConnected)return release(true);const M=document.getElementById("modal"),q=typeof Q!=="undefined"?Q[0]:null,up=!!(M&&!M.hidden);
   if(card?q!==card:!up){if(up&&q)return release(true);if(!res())return release()}/* the card left: its result card keeps the scene; another card = its own frame */
-  /* the two boxes re-lay above the dealt hand and under the card's plaque (never over the cards) */
-  if(T&&!T.dead&&up){const g=M.querySelector(".opts.khand"),k=M.querySelector(".dlg>.kph"),R=L.getBoundingClientRect(),b0=kitTalk.room(L);let y=b0.y,bt=b0.y+b0.h;
-   if(k&&k.getClientRects().length){const kr=k.getBoundingClientRect();y=Math.max(y,Math.round(kr.bottom-R.top+6))}
-   if(g&&g.getClientRects().length){const gr=g.getBoundingClientRect(),ct=[...g.querySelectorAll(":scope>button.kopt")].reduce((a,c)=>Math.min(a,c.getBoundingClientRect().top),gr.bottom);bt=Math.min(bt,Math.round(ct-R.top-KIT_TALK.pad))}
-   const b={x:b0.x,y,w:b0.w,h:Math.max(KIT_TALK.minH*2,bt-y)},s2=[b.x,b.y,b.w,b.h].join();if(s2!==sig){sig=s2;T.place(b)}}}catch(e){console.error("kitTalk.hold",e)}},KIT_TALK.holdTick);
+  if(!T||T.dead||!up)return;const g=M.querySelector(".opts.khand"),k=M.querySelector(".dlg>.kph");
+  if(ro&&g&&g!==gObs){if(gObs)try{ro.unobserve(gObs)}catch(e){}gObs=g;ro.observe(g)}
+  /* the two boxes re-lay above the dealt hand (layout place of the cards, not their deal / lift transform) and under the card's plaque — never over the cards */
+  const R=L.getBoundingClientRect(),b0=kitTalk.room(L);let y=b0.y,bt=b0.y+b0.h;
+  if(k&&k.getClientRects().length){const kr=k.getBoundingClientRect();y=Math.max(y,Math.round(kr.bottom-R.top+6))}
+  if(g&&g.getClientRects().length){const gr=g.getBoundingClientRect(),cs=[...g.querySelectorAll(":scope>button.kopt")],ot=cs.length?Math.min(...cs.map(c=>c.offsetTop)):0;bt=Math.min(bt,Math.round(gr.top+ot-R.top-KIT_TALK.pad))}
+  const b={x:b0.x,y,w:b0.w,h:Math.max(KIT_TALK.minH*2,bt-y)},s2=[b.x,b.y,b.w,b.h].join();if(s2!==sig){sig=s2;T.place(b)}}catch(e){console.error("kitTalk.hold",e)}};
+ const kick=()=>{if(!gone&&!raf)raf=requestAnimationFrame(check)};
+ try{const M=document.getElementById("modal");if(M){mo.observe(M,{attributes:true,attributeFilter:["hidden","class"],childList:true,subtree:true});if(ro){const d=M.querySelector(".dlg");if(d)ro.observe(d)}}
+  mo.observe(document.body,{childList:true});const r=document.getElementById("rtoast");if(r)mo.observe(r,{attributes:true,attributeFilter:["hidden","class"]});if(L.parentNode&&L.parentNode!==document.body)mo.observe(L.parentNode,{childList:true})}catch(e){console.error("kitTalk.hold",e)}
+ addEventListener("resize",kick);tmax=setTimeout(()=>release(),KIT_TALK.holdMax);kick();
  return{release:()=>release()}};
 (function(){try{const st=document.createElement("style");st.id="kit-talk";st.textContent=`
 .ktalk{position:absolute;inset:0;z-index:6;pointer-events:none}
