@@ -40,5 +40,16 @@ Quickcheck --runs 5 on 45bbdf7c: perf medians = LIVE (render 358/350, tab 694/68
 Pictures (looked, not in git): /home/user/wt/lc51b-shots (Fold group board «Nói với …» rows at rest; Fold «Cùng chơi · nhẹ» lifted face; iPad «Bài thuốc dễ thụ thai» lifted face).
 Pre-existing (not this unit): TALK-MERGE Tốn «0 khắc · 1 khắc» (FOR MAIN by B-RV-1); pixi page error above.
 
-## HANDOVER (if this seat rolls)
-Worktrees: /home/user/wt/lc51b (branch), /home/user/wt/lc51live (LIVE build + dev/index.html), /home/user/wt/lc51unit (tmp-unit build), /home/user/wt/lc51ho (handover). Tools /home/user/wt/lc51b-tools (ab.sh A/B runner, shot-lift.js). Next: KEEPER OK (B-KIT-ROWS-5) → RV READY line to Foreman B → reviewer → LB-1.
+## STATE 30/11 ~18:45Z
+- review/lc51-b **db63a05c** = all of the above + LIVE d127a760 merged (assemble union + jnseq.js; CHANGE = unit + LIVE lines). KEEPER OK 45bbdf7c (17:00Z) + db63a05c (18:20Z, B-KIT-ROWS-5).
+- Gates on db63a05c Fold+iPad: kit-act-card, kit-plaque-face, kit-pick, kit-lift-scan 175, kit-lift-wide 38, kit-no-overlap, kk89b-wheel7, kit-tier-rows, kit-hand, accuse-plaque, one-core-guard = PASS.
+- Quickcheck --runs 5 on db63a05c: running at handover (log /home/user/wt/lc51b-out/qc3.log; early line LOOK-FAMILY FAIL 1 — on 45bbdf7c look-family passed ALONE on branch and LIVE; re-run `node dev/test/look-family-scan.js /home/user/wt/lc51b/index.html` alone vs LIVE to A/B).
+
+## HANDOVER (seat rolls at ctx ~40 %+; Foreman B opens the successor)
+NEXT for the successor, in order:
+1. Fold test-only review/kit-act-card3-rvb5 c92876e7 (85060c40 + kit-lift-scan harness: a tap that opens no board → kitRing.focus) into review/lc51-b (merge; only dev/test/kit-lift-scan.js).
+2. UNION with the PASSED kit unit **review/kit-tier-rows-rvb3b d6e1c180** (= kit-tier-rows r6 + LIVE d127a760, B-RV-3 PASS, LAND READY) — keeper orders 17:00Z / 18:09Z / 18:20Z: conflicts in jdf / jfocus / jkhand / jkpcard / jkpick; keep lc51-b's union (KK93 at rest + §98.20b lifted face + faceOf + faceFit band rule + §101.10a/K-PLATE-GROW) AND r5/r6's: kitFaceOf .ways → «Ra một trong» / «Ghi chú» row (§98.20d), kNwMk .knw marks on the face, kitPickOrder set order (§98.20c), K-FACE-ROLL/HAND/RCV faces, r5 kitHandLay spill / faceW / kitHandRoom, speaker tag rules. Merge base for both = d127a760 → `git merge origin/review/kit-tier-rows-rvb3b` in /home/user/wt/lc51b. Tool for hunk picks: /home/user/wt/lc51b-tools/res.py <file> ours|theirs|both (per hunk).
+3. Re-run Fold+iPad: kit-r4, kit-face-r3, kit-plaque-face, kit-act-card, kit-pick, kit-lift-scan, kit-lift-wide, badge-hand, kit-no-overlap (ROOT index.html), kk89b-wheel7, accuse-plaque, kit-set-rows (LIVE 6), one-core-guard; act-card-scan. Runner: /home/user/wt/lc51b-tools/ab.sh <gate> <build-root> (≤ 2–3 parallel; NEVER run heavy tests while quickcheck runs — the box overload made 3 G4 hooks FAIL falsely).
+4. Send sha → KEEPER OK (B-KIT-ROWS-5 session_01N1tNP3F5LrcyG2iWZA6rvs); quickcheck --runs 5 ALONE; then RV READY line at END of FOREMAN_B_STATUS + send_message Foreman B (session_01N1tNP4xbhZ7FChxNy4RCDN). hc-ring-r4-rvb5 dd9e1bf7 stacks on the result (Foreman B).
+Worktrees: /home/user/wt/lc51b (branch), /home/user/wt/lc51live (LIVE 5b9b9830 build — refresh to d127a760 for A/B: git checkout --detach origin/main && python3 dev/build/assemble.py), /home/user/wt/lc51unit (tmp-unit build, can be deleted), /home/user/wt/lc51ho (handover). Shots: /home/user/wt/lc51b-shots (not in git). Pre-existing tickets: accuse-tier pixi «r.updateLocalTransform is not a function» (also on the unit before LIVE); TALK-MERGE Tốn «0 khắc».
+Takeover prompt must copy verbatim the ROLLOVER / LINEAGE / SLEEP lines of this seat's brief.
