@@ -1,0 +1,82 @@
+/* ================= jhtseek: HT-SEEKS — the Emperor comes because he MISSES her (owner OD 30/11 ~18:10Z; MAIN 217 order «NEW JOB HT-SEEKS»;
+   report dev/handover/reports/e2-ht-seeks.md on the handover branch). Stacked on N17 (BAL.empSched / S.where.emp).
+   CANON OVERWRITE (law 14): the old random tea visit (j24 empTeaCard: flat Sủng / Ân tình, no choice) is GONE; its two doors now build THIS card:
+     (a) the approach pool key «empTea» (j24 AP_MK, carried key ap.empTea kept so an old queued card still loads), who = jagwhy1 npwReg «empTea»;
+     (b) the agent day «emp:tea» (jagacts2) — his day plan picks WHOM he misses most (htsMiss × his memory empMemF).
+   «Nhớ» weight (law 4, BAL.htSeek): Sủng · tuần since he last saw her (his empMet log / p.htsW) · her best bậc of cầm / kỳ / thi / họa.
+   Place: her palace, or (BAL.htSeek.fetch) a eunuch fetches her to Ngự hoa viên (cờ / đàn) or Ngự thư phòng (thơ / họa) where his day takes him.
+   Scene: 2 lines cổ ngữ (OD 30/11 ~14:20Z) on the jdlgs scene (m.dlg → KIT §95; the two-box talk when ev-talk-2 lands, OD ~14:45Z). Nothing drawn here (law 9).
+   ONE set (law 2): Nhẹ «Hầu trà, nghe ngài kể» · Vừa «Cùng ngài <chơi>» (her bậc sets the odds; pool: ngài khen tài / ngài cầm tay chỉ thêm) ·
+   Nặng «Khéo thắng / Khéo nhường để ngài nhớ mãi» (the variant best for her: bậc ≥ win → khéo thắng (Danh), else khéo nhường (Ân tình)).
+   Law 1: rivals ghen by tier; the most jealous rival may CHEN NGANG (Vừa / Nặng) — her gain × cut.k, named before (Mất) and after.
+   Two-way: NPC consorts are sought by the same weight and get the same pool; a rival may cut in on theirs, and when he seeks a rival at a
+   public place (Ngự hoa viên / Ngự thư phòng) SHE hears and gets ONE set: Mặc kệ · Ghé qua chen ngang.
+   STORY-SPINE hook (Foreman D): window event «ctm:htseek» {first, who, art, tier, ok, at} after each of HER seeks + htsFirst() / HTS.first.
+   ===================================================================================================================== */
+const HTS={n:0,npc:0,cut:0};
+/* the four shared arts: [verb with him, the thing he remembers] */
+const HTS_ART={ky:["đánh cờ","ván cờ"],cam:["gảy đàn","khúc đàn"],thi:["họa thơ","bài thơ"],hoa:["vẽ tranh","bức tranh"]};
+try{Object.assign(EMPMEM,{thi:"bài thơ",hoa:"bức tranh"})}catch(e){}
+function htsLv(p,k){try{const A=p===S?S.arts:p&&p.arts;return Math.max(0,Math.min(BAL.art.tier.length-1,(A&&+A[k])||0))}catch(e){return 0}}
+/* her best of the arts L (ties: the first in L) */
+function htsBest(p,L){let b=L[0],bv=-1;for(const k of L){const v=htsLv(p,k);if(v>bv){b=k;bv=v}}return b}
+/* tuần since he last saw p: his meeting log (jagemp empMet) or the last seek stamp (capped gapCap) */
+function htsGap(p){const H=BAL.htSeek,w=wk();let last=-1;try{const L=typeof empMetL==="function"?empMetL(p):null;if(L)for(const e of L)if(e[0]>last)last=e[0]}catch(e){}
+ if(p&&p.htsW!=null&&p.htsW>last)last=p.htsW;if(last<0)last=0;/* never seen since she came: count from the start of her life */return Math.max(0,Math.min(H.gapCap,w-last))}
+/* how much he misses p (0 = not at all: below the Sủng gate, gone, out, confined) */
+function htsMiss(p){try{const H=BAL.htSeek;if(!p)return 0;if(p===S){if(S.dead||S.out||S.confined)return 0}else if(p.alive===false||p.out||p.confined)return 0;
+ const sg=(p===S?S.sung:p.sung)||0;if(sg<H.minSung)return 0;return Math.round(H.wS*sg+H.wG*htsGap(p)+H.wA*htsLv(p,htsBest(p,H.arts)))}catch(e){return 0}}
+function htsOk(p){return htsMiss(p)>=BAL.htSeek.min}
+/* where: her palace, or he sends for her to the garden (cờ / đàn) / the study (thơ / họa) — decided once when he plans it (law 6b: his day goes there) */
+function htsPlan(p){const H=BAL.htSeek;const k=htsBest(p,H.arts);const at=roll(H.fetch)?(H.atOf[k]||"vuon"):palaceOf(p);p.htsPl={k,at,w:wk()};return at}
+function htsPl(p){const x=p&&p.htsPl;if(x&&x.w===wk()&&HTS_ART[x.k])return x;htsPlan(p);return p.htsPl}
+function htsHome(p,at){return at===palaceOf(p)}
+/* the rival who may cut in (law 1): the most jealous living consort at ghen ≥ cut.g, not p, not confined */
+function htsCutter(p){const C=BAL.htSeek.cut;let b=null;try{for(const v of liveRivals(true)){if(v===p||v.confined||v.out||(+v.ghen||0)<C.g)continue;if(!b||(+v.ghen||0)>(+b.ghen||0))b=v}}catch(e){}return b}
+function htsCutP(v){const C=BAL.htSeek.cut;return v?Math.min(C.cap,Math.round(C.p+(+v.ghen||0)*C.w)):0}
+/* ---------- HER card ---------- */
+function htsLines(k,at,home){const g=kSay("emp",S,"{goi}"),x=kSay(S,"emp","{xung}");const A=HTS_ART[k];
+ const L1=home?`Mấy hôm không gặp, trẫm nhớ ${g}. Bày ${A[1]} ra, cùng trẫm ${A[0]} một lúc.`:`${placeName(at)} cảnh đẹp mà một mình trẫm thấy buồn. Nhớ ${g}, nên cho người đón đến cùng trẫm ${A[0]}.`;
+ const L2=home?`${x} xin hầu bệ hạ, chỉ mong không làm rộn long tâm.`:`${x} tạ ơn bệ hạ còn nhớ đến, xin hầu bệ hạ.`;return[L1,L2]}
+function htsDlg(L,at){try{if(typeof dlgsOn!=="function"||!dlgsOn())return null;const E=dlgsActor({k:"emp",o:S.emp,n:"Hoàng thượng"}),M=dlgsMe();if(!E||!M)return null;
+ let bg="";try{const a=kitPlaceArt(at);bg=a&&a.src||""}catch(e){}
+ return{bg,figs:[E.src,M.src],names:[E.n,M.n],lines:[{fig:0,who:E.n,text:dlgsVp(L[0],true),focus:false},{fig:1,who:M.n,text:dlgsVp(L[1],true),focus:false}],watch:false}}catch(e){console.error("jhtseek dlg",e);return null}}
+function htsCard(){try{if(!S||S.dead||!S.emp||S.out||S.confined)return null;const H=BAL.htSeek;const pl=htsPl(S);delete S.htsPl;const k=pl.k,at=pl.at,home=htsHome(S,at);
+ const l=htsLv(S,k),A=HTS_ART[k],an=artNm(l).toLowerCase(),O=BAL.art.odds[l]||0;const oV=od(H.mid.o+O*H.mid.w),oN=od(H.hi.o+O*H.hi.w);
+ const win=l>=H.win,cv=htsCutter(S),cp=htsCutP(cv),ck=H.cut.k;S.htsW=wk();
+ const L=htsLines(k,at,home);const cutX=n=>cv?`, ${cv.name} có thể chen ngang (thì Sủng chỉ ${balSg(Math.max(1,Math.round(n*ck)))})`:"";
+ const lo=H.lo,mi=H.mid,hi=H.hi;
+ const fin=(tier,ok,cut,what)=>{HTS.n++;const first=!S.htsN;S.htsN=(S.htsN||0)+1;try{empMet(S,k,ok)}catch(e){}if(tier==="nang"&&ok)try{empMet(S,k,1)}catch(e){}
+  if(cut){HTS.cut++;try{relAdd(S,cut,-H.cut.rel)}catch(e){}log(`<span class="r">${cut.name} «tình cờ» ghé ${placeName(at)}, chen ngang buổi ${A[0]} của ngươi với Hoàng thượng.</span>`)}
+  log(`Hoàng thượng ${home?"đến cung ngươi":"cho người đón ngươi đến "+placeName(at)}${tier==="nhe"?"":", cùng "+A[0]}: ${what}.`);
+  try{window.dispatchEvent(new CustomEvent("ctm:htseek",{detail:{first,who:"me",art:k,tier,ok:!!ok,at}}))}catch(e){}};
+ const cutRoll=()=>cv&&roll(cp)?cv:null,gk=(n,c)=>c?Math.max(1,Math.round(n*ck)):n;
+ /* law 3: the result names what REALLY changed (stat pace / his nature bend the raw number) */const ap1=o=>{const s0=S.sung||0,d0=S.danh||0;apply(o);return{s:balSg(Math.round(((S.sung||0)-s0)*10)/10),d:balSg(Math.round(((S.danh||0)-d0)*10)/10)}};
+ const opts=[
+  {n:"Hầu trà, nghe ngài kể · nhẹ",fx:{suc:-lo.suc},x:`thành: Sủng ${balSg(lo.sung)}, Ân tình +${lo.an}, ngài nhớ chén trà của ngươi · kèm: các phi tần ghen +${ghenN(lo.ghen)}`,
+   go:()=>{const r=ap1({sung:lo.sung});S.an=cl((S.an||0)+lo.an,0,100);ghenAll(lo.ghen,"thấy Hoàng thượng tìm đến ngươi");fin("nhe",1,null,`ngươi pha trà, ngồi nghe ngài kể chuyện; Sủng ${r.s}, Ân tình +${lo.an}`)}},
+  {n:`Cùng ngài ${A[0]} · vừa`,fx:{suc:-mi.suc},x:`${word(oV)} · tài ${A[0]} của ngươi: ${an} · thành: Sủng ${balSg(mi.sung)}, ${win?`Danh +${mi.danh} (ngài khen tài)`:`Ân tình +${mi.an} (ngài cầm tay chỉ thêm)`}, ngài nhớ ${A[1]} · bại: ngài mất hứng, Sủng ${balSg(-mi.lose)} · kèm: các phi tần ghen +${ghenN(mi.ghen)}${cutX(mi.sung)}`,
+   go:()=>{const c=cutRoll();ghenAll(mi.ghen,"thấy Hoàng thượng tìm đến ngươi");if(roll(oV)){const r=ap1(win?{sung:gk(mi.sung,c),danh:mi.danh}:{sung:gk(mi.sung,c)});if(!win)S.an=cl((S.an||0)+mi.an,0,100);
+     fin("vua",1,c,win?`${A[1]} hay, ngài khen tài; Sủng ${r.s}, Danh ${r.d}`:`ngài cười, cầm tay chỉ thêm; Sủng ${r.s}, Ân tình +${mi.an}`)}
+    else{const r=ap1({sung:-mi.lose});fin("vua",0,c,`${A[1]} vụng, ngài mất hứng; Sủng ${r.s}`)}}},
+  {n:`${win?"Khéo thắng":"Khéo nhường"} để ngài nhớ mãi · nặng`,fx:{suc:-hi.suc},x:`${word(oN)} · tài ${A[0]} của ngươi: ${an} · thành: Sủng ${balSg(hi.sung)}, ${win?`Danh +${hi.danh}`:`Ân tình +${hi.an}`}, ngài nhớ mãi ${A[1]} · bại: ngài nhận ra ngươi cố ý, Sủng ${balSg(-hi.lose)} · kèm: các phi tần ghen +${ghenN(hi.ghen)}${cutX(hi.sung)}`,
+   go:()=>{const c=cutRoll();ghenAll(hi.ghen,"thấy Hoàng thượng tìm đến ngươi");if(roll(oN)){const r=ap1(win?{sung:gk(hi.sung,c),danh:hi.danh}:{sung:gk(hi.sung,c)});if(!win)S.an=cl((S.an||0)+hi.an,0,100);
+     fin("nang",1,c,win?`ngươi thắng một nước thật đẹp, ngài phục tài; Sủng ${r.s}, Danh ${r.d}`:`ngươi nhường khéo, ngài thắng mà vui; Sủng ${r.s}, Ân tình +${hi.an}`)}
+    else{const r=ap1({sung:-hi.lose});fin("nang",0,c,`ngài nhận ra ngươi cố ý ${win?"phô tài":"nhường"}, không vui; Sủng ${r.s}`)}}}];
+ return{ev:1,t:home?"Hoàng thượng đến":"Hoàng thượng cho đón",who:pEmp(),h:`${home?"":`<p>Thái giám Ngự tiền truyền khẩu dụ, đón ngươi đến ${placeName(at)}.</p>`}<p>“${L[0]}”</p>`,opts,mustChoose:1,must:1/* he is at her door / his eunuch waits: never held by the pacing gate (as j7 empnight) */,dlg:htsDlg(L,at)}}catch(e){console.error("jhtseek card",e);return null}}
+/* ---------- an NPC consort he seeks (two-way: the same pool, by HER own art) ---------- */
+function htsNpc(t){const H=BAL.htSeek;const pl=htsPl(t);delete t.htsPl;const k=pl.k,at=pl.at,l=htsLv(t,k),A=HTS_ART[k];t.htsW=wk();HTS.npc++;
+ const O=BAL.art.odds[l]||0,tier=l>=H.win?"nang":"vua",T=tier==="nang"?H.hi:H.mid;const ok=roll(odA(t,T.o+O*T.w));const cv=htsCutter(t);const c=cv&&roll(htsCutP(cv))?cv:null;
+ if(ok){const s=c?Math.max(1,Math.round(T.sung*H.cut.k)):T.sung;ap(t,{sung:s,an:T.an})}else ap(t,{sung:-T.lose});try{empMet(t,k,ok)}catch(e){}
+ if(c)try{relAdd(t,c,-H.cut.rel)}catch(e){}
+ /* she hears of it at a public place → ONE set (law 1: she can cut in as they can) */
+ try{if(!htsHome(t,at)&&!S.out&&!S.confined&&!S.dead&&roll(H.hear))Q.push(htsHearCard(t,k,at))}catch(e){console.error("jhtseek hear",e)}
+ return `Hoàng thượng ${htsHome(t,at)?"ghé cung "+t.name:"cho đón "+t.name+" đến "+placeName(at)} cùng ${A[0]}${c?`, ${c.name} chen ngang`:""}`}
+function htsHearCard(t,k,at){const H=BAL.htSeek,C=H.cut,A=HTS_ART[k],o=od(C.me.o);return{ev:1,t:"Tin đồn trong cung",who:pv(t),
+ h:`<p>Cung nhân xì xào: Hoàng thượng đang cùng ${t.name} ${A[0]} ở ${placeName(at)}.</p>`,opts:[
+ {n:"Mặc kệ · nhẹ",fx:{duc:C.me.duc},x:`thành: Đức +${C.me.duc}`,go:()=>{log(`Ngươi mặc kệ chuyện ${t.name} ${A[0]} với Hoàng thượng.`)}},
+ {n:"Ghé qua chen ngang · vừa",fx:{suc:-C.me.suc},x:`${word(o)} · thành: Sủng ${balSg(C.me.sung)}, ${t.name} mất hứng, thiện cảm ${balSg(-C.rel)} · bại: ngài phật ý, Sủng ${balSg(-C.me.lose)}, ${t.name} oán ngươi`,
+  go:()=>{const s0=S.sung||0,dS=()=>balSg(Math.round(((S.sung||0)-s0)*10)/10);if(roll(o)){apply({sung:C.me.sung});try{relAdd(S,t,-C.rel)}catch(e){}log(`Ngươi ghé ${placeName(at)} chen ngang ${t.name}: Sủng ${dS()}.`)}
+   else{apply({sung:-C.me.lose});try{oanAdd(t,S,C.rel)}catch(e){}log(`<span class="r">Ngươi ghé ${placeName(at)} chen ngang, Hoàng thượng phật ý: Sủng ${dS()}.</span>`)}}}]}}
+/* STORY-SPINE: true until her first seek has happened (D serves the «lần đầu Hoàng thượng để ý» beat on ctm:htseek detail.first) */
+function htsFirst(){return !(S&&S.htsN)}

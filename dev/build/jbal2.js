@@ -290,6 +290,16 @@ Object.assign(BAL,{coopBribe:{pay:20,tin:5,grudge:5}});
    npcCut = odds an NPC bought servant quietly cuts ties on such news (two-way: the same road as her «nhẹ»); conf = her «nặng» road «Bẩm chủ, khai kẻ mua chuộc»:
    odds base + (Chủ tin − tinMid) / tinD, holds → Chủ tin +tin and her master gets ev pieces of the mc charge on the buyer (spyLearn: she learns who); fails → Tân Giả khố (BAL.ag.why.srv.pun.lauWk). */
 Object.assign(BAL,{mcw:{npcCut:50,conf:{base:50,tinMid:50,tinD:2,tin:10,ev:1}}});/* grudge: the briber's thiện cảm for the servant, −grudge when she tells her mistress, +grudge when she refuses quietly (law 2 «Bạc lạ», j42 + jcoopworld twins) */
+/* HT-SEEKS (jhtseek.js, owner OD 30/11 ~18:10Z; CANON OVERWRITE of the old flat tea visit BAL.visit.tea): the Emperor comes because he MISSES her.
+   miss = wS × Sủng + wG × tuần since he last saw her (capped gapCap) + wA × her best bậc of arts (cầm / kỳ / thi / họa); 0 under minSung; he seeks when miss ≥ min
+   (approach pool npwReg «empTea» + agent day «emp:tea» weight miss × empMemF). fetch = % he sends a eunuch to fetch her to atOf[art] instead of coming to her palace.
+   ONE set (law 2): lo = Nhẹ «Hầu trà, nghe ngài kể» (sure) · mid = Vừa «Cùng ngài <chơi>» (odds o + w × BAL.art.odds[bậc]) · hi = Nặng «Khéo thắng / Khéo nhường»
+   (win = bậc from which the game picks «khéo thắng» (Danh), below it «khéo nhường» (Ân tình)); suc = Sức cost, sung/danh/an = gains, lose = Sủng lost on bại,
+   ghen = every rival's ghen. cut (law 1): a rival at ghen ≥ g cuts in with odds p + w × ghen (≤ cap) → her Sủng gain × k, the cutter's thiện cảm − rel;
+   hear = % she hears when he seeks a rival at a public place → her set Mặc kệ (duc) · Ghé qua chen ngang (me.o odds, me.sung / me.lose, the rival − rel). */
+BAL.htSeek={minSung:35,min:60,wS:1,wG:5,wA:6,gapCap:8,arts:["ky","cam","thi","hoa"],fetch:35,atOf:{ky:"vuon",cam:"vuon",thi:"thu",hoa:"thu"},win:3,
+ lo:{suc:1,sung:2,an:2,ghen:2},mid:{suc:3,o:42,w:1.5,sung:4,danh:2,an:3,lose:2,ghen:4},hi:{suc:6,o:30,w:2,sung:7,danh:4,an:5,lose:4,ghen:7},
+ cut:{g:55,p:5,w:.3,cap:40,k:.5,rel:4,me:{duc:1,suc:3,o:45,sung:2,lose:3}},hear:40};
 /* review/emperor-visit (owner OD:L603): the Emperor comes to HER palace and stays the night (event "empnight", j7 + jvisit).
    visit: a daily roll after the tablet flip, % = base + slope × (Sủng − minSung) + anK × Ân tình, × the Emperor's nature (datinh / lanhlung),
    capped; none within gap days of the last visit, none while she is pregnant, in lãnh cung, or he is gravely ill. On top of the night
@@ -297,12 +307,11 @@ Object.assign(BAL,{mcw:{npcCut:50,conf:{base:50,tinMid:50,tinD:2,tin:10,ev:1}}})
    the Hoàng hậu − hh; Thái hậu displeased at thP + neg × thNeg % (neg = her archetype, jtrong TH_ARCH), Thái hậu quý ngươi − thLoss × her trọng.
    show: "Phô tài" on the visit card (odds o + w × her best art's level, Sức − suc, Sủng / Danh on success).
    Advising him to rest: Đức + adviseDuc, Sủng − adviseSung, Thái hậu + adviseTh. q = the night's prep quality (no bath, no wrapping: he came).
-   tea: the short visit "Hoàng thượng ghé cung uống chén trà" (j24 Có người đến pool): gate Sủng ≥ minSung, p %, Sủng / Ân tình gains.
    night: the one night rule (j8 nightGain / nightFx) for every road into a night (tablet, Tranh sủng, Chặn ngự giá, the visit) and every NPC night (j75 rivalNight);
    stealS = the night score the Tranh sủng / Chặn ngự giá line (j79 stealX) prices the reward chance at. */
 Object.assign(BAL,{visit:{minSung:20,base:.3,slope:.07,anK:.01,cap:8,datinh:1.5,lanhlung:.5,gap:9,illSt:2,q:2,
  sung:3,danh:3,ghen:6,lostGhen:15,lostRel:8,hh:3,thP:25,thNeg:15,thLoss:4,adviseDuc:3,adviseSung:1,adviseTh:2,
- show:{o:40,w:8,suc:5,sung:6,danh:2},tea:{minSung:60,sung:2,an:2}},
+ show:{o:40,w:8,suc:5,sung:6,danh:2}},
  night:{sung:3,an:2,ghen:8,bestow:10,bestowS:4,stealS:3,vO:[40,50,60,75,85] /* night score v ≤-1 / 0 / 1 / 2 / ≥3 → odds read by word() (Khó … Nắm chắc) */,mood:[1,0,-1,-2] /* his mood 0..3 (vui, thường, buồn, giận) → night score add-on (j8 night1; jwhyn reads it) */}});
 /* ACTIVE MAID LINE (jmline.js, review/servant-system, owner 16/11): % per month unless named. eye[rank] = the Emperor's eye by servant rank
    (thô sử, tam đẳng, nhị đẳng, nhất đẳng = đại cung nữ, chưởng sự, nữ quan; maid-ladder-6 inserted nhị đẳng .4; was 0/0/1.2/1.2/1.2), eyeSung = ×(1 + master Sủng/100 × eyeSung), eyeAge = ages that can rise;

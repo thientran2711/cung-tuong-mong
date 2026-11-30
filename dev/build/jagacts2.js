@@ -9,8 +9,8 @@
               Trút giận · Lục rương tìm chứng cứ · Nhờ giúp đỡ. Each = the player's card: cost, odds (odA over cx2O), gain / loss, the same side effects.
               Two needs join hers: bac (silver short: Xin ân điển, Nhờ giúp đỡ) and kid for a mother whose child is sick (kidCare).
    2 EMPEROR  Ngự giá lâm cung: his evening plan picks WHOM he visits among every consort (her, the co-op friend, NPC consorts) by visCh × his memory of
-              them (mindPick), visGo (jvisit) runs the one visit — the daily roll is off while the loop runs. Ghé uống trà: his day plan, any consort with
-              Sủng ≥ BAL.visit.tea.minSung (her card = empTeaCard, j24; the approach-pool roll is off). Bestowal (bestow, every site): empGive = his choice
+              them (mindPick), visGo (jvisit) runs the one visit — the daily roll is off while the loop runs. HT-SEEKS (jhtseek): his day plan seeks the consort he
+              misses most (htsMiss × empMemF ≥ BAL.htSeek.min; her card = htsCard, an NPC = htsNpc; the approach-pool roll is off). Bestowal (bestow, every site): empGive = his choice
               from his regard (Sủng, Ân tình, memory, mood, traits) at the site's old % — no flat roll; the Thái hậu's pet gift: thGive (her regard).
    Off: BAL.ag.on = 0 / agDOn false → the old paths (cx2O / empGive fall back to roll(%) at the same numbers).
    ===================================================================================================================== */
@@ -116,12 +116,12 @@ agReg("emp","visit",(E,N,need)=>{if(need&&need!=="desire")return[];if(S.dead||!(
  const C=ag2VisC();if(!C.length)return[];const t=mindPickBy(C,x=>visCh(x)*empMemF(x),E);if(!t)return[];
  return[{k:"emp:visit",t,u:N.desire,tag:"social",act:"ngự giá lâm cung",at:()=>{try{return palaceOf(t)}catch(e){return"dtd"}}}]});
 agRunReg("emp:visit",(E,t)=>{if(!t||S.dead||typeof visOk!=="function"||!visOk(t))return"";AG2.stat.visit++;/* RECEIVER CHOICE (jrcv rcvVisit): an NPC answers with her card's roads */if(t!==S&&!t.coop&&typeof rcvVisit==="function"){const c=rcvVisit(t);if(c!=="go")return c==="adv"?`${t.name} khuyên Hoàng thượng giữ long thể, ngài về Dưỡng Hòa điện`:`${t.name} phô tài cho Hoàng thượng xem rồi tiễn ngài về`}visGo(t);return""});
-agReg("emp","tea",(E,N,need)=>{if(need&&need!=="tea")return[];if(S.dead||!(N.tea>0))return[];const b=AG.cB!=null?AG.cB:agDayB();if(!BAL.ag.emp3.teaB.includes(j95c(b)))return[];const VT=BAL.visit.tea,g=BAL.ag.emp3.teaGap;
- const C=consorts().filter(p=>(p===S?!S.out&&!S.confined&&!S.mg:p.alive!==false&&!p.out&&!p.confined)&&(p.sung||0)>=VT.minSung&&!(p.teaW!=null&&wk()-p.teaW<g));if(!C.length)return[];
- const t=mindPickBy(C,x=>(x.sung||0)*empMemF(x),E);if(!t)return[];return[{k:"emp:tea",t,u:N.tea,tag:"social",act:"ghé uống chén trà",at:()=>palaceOf(t)}]});
-agRunReg("emp:tea",(E,t)=>{if(!t||S.dead)return"";const VT=BAL.visit.tea;t.teaW=wk();AG2.stat.tea++;
- if(t===S){if(S.out||S.confined)return"";try{const c=empTeaCard();if(c)Q.push(c)}catch(e){agdErr("tea",e)}return""}
- if(!t.alive||t.out)return"";ap(t,{"sung":VT.sung,"an":VT.an});return `Hoàng thượng ghé cung ${t.name} uống chén trà`});
+agReg("emp","tea",(E,N,need)=>{if(need&&need!=="tea")return[];if(S.dead||!(N.tea>0))return[];const b=AG.cB!=null?AG.cB:agDayB();if(!BAL.ag.emp3.teaB.includes(j95c(b)))return[];const g=BAL.ag.emp3.teaGap;
+ const C=consorts().filter(p=>(p===S?!S.out&&!S.confined&&!S.mg:p.alive!==false&&!p.out&&!p.confined)&&htsOk(p)&&!(p.teaW!=null&&wk()-p.teaW<g));if(!C.length)return[];
+ const t=mindPickBy(C,x=>htsMiss(x)*empMemF(x),E);if(!t)return[];return[{k:"emp:tea",t,u:N.tea,tag:"social",act:"nhớ, tìm đến cùng chơi",at:()=>htsPl(t).at}]});
+agRunReg("emp:tea",(E,t)=>{if(!t||S.dead)return"";t.teaW=wk();AG2.stat.tea++;
+ if(t===S){if(S.out||S.confined)return"";try{const c=htsCard();if(c)Q.push(c)}catch(e){agdErr("tea",e)}return""}
+ if(!t.alive||t.out)return"";return htsNpc(t)});
 /* ---------------- 3. BESTOWAL: his (her) choice from regard at the site's own % ---------------- */
 function ag2Reg(p){const G=BAL.ag.give;const sg=(p===S?S.sung:p.sung)||0,an=(p===S?S.an:p.an)||0;let r=cl(G.b+(sg-G.ref)/G.div+an/G.anDiv,G.lo,G.hi);
  try{r*=empMemF(p)}catch(e){}try{r*=tsMoodW()}catch(e){}try{for(const t of S.emp.traits||[])r*=G.tr[t]||1}catch(e){}return r}
