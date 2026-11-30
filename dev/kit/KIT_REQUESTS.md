@@ -604,3 +604,4 @@ From RV-221 (act-card3 2d41e801 partial review) + EVID-TRADE open list. Kit-inte
 - KR-EVD-6 (EVID-TRADE (a)): a lifted door-row plaque shows only its name (no odds / Tốn / Được) for keep-mode doors (P11 «Chứng cứ», P16 «Vu oan» now) — same family as FOREMAN_B_STATUS L739.
 - KR-EVD-7 (EVID-TRADE (b)): an option card face cannot print a non-stat price («Bán cho nàng» shows «Tốn không» although she gives Chứng cứ −n): `ton:` only takes BAL stats.
 - KR-EVD-8 (EVID-TRADE (c)): the kit hint has no label for proof ABOUT HER taken back — «lấy lại 2 chứng cứ về ngươi» reads as «Chứng cứ +».
+- KR-EVD-9 (B-RV-1 family, law 3): kitParse splits ONE Thành piece at «, » and files the tail as Kèm («Thành: … bị phạt bổng 20 lượng · trừ 3 Danh | Kèm: 3 Đức»). Data-side workaround on the Hành sự «Tố giác» card (jaccr: «, » → « và »); proposal: a piece inside one gain span (`<span class="g">…</span>`) is never split.
