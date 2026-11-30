@@ -19,7 +19,8 @@ const T=e=>e?e.textContent.replace(/\s+/g," ").trim():"";
 function actOf(b,i){const nEl=b.querySelector(".kan");let n=T(nEl);if(!n){const c=b.cloneNode(true);c.querySelectorAll("small,.kaart,.kpabox,.kainfo").forEach(x=>x.remove());n=T(c)}
  const img=b.querySelector(".kaart img,img");const src=img&&(img.getAttribute("src")||img.dataset.src||"");const word=T(b.querySelector(".kodm>b,.kodds b"))||"";
  const ton=T(b.querySelector(".kr-ton .krv"))||"";const why=T(b.querySelector(".kwhy"))||(b.disabled?T(b.querySelector(".kr-can .krv,.kr-need .krv")):"");
- return {id:String(i),n:n||"Việc",pic:src||"",word,ton,off:!!b.disabled,why:why||(b.disabled?"Chưa làm được":""),info:""}}
+ /* §98.20b PLAQUE FACE (law 3): Được + Mất from the card's own kit rows, the ONE reader kitFaceOf (jfocus) */const F=typeof kitFaceOf==="function"?kitFaceOf(b):null;
+ return {id:String(i),n:n||"Việc",pic:src||"",word:(F&&F.word)||word,ton,duoc:F?F.duoc:undefined,mat:F?F.mat:undefined,ways:F?F.ways:undefined,off:!!b.disabled,why:why||(b.disabled?"Chưa làm được":""),info:""}}
 /* the acts of the pane on show (the card's own group tabs .pctabs stay the tabs: info panes such as «Điều ngài thích» stay reachable) */
 function paneActs(pc){const pane=pc.querySelector(".pcr .pcg.on")||(pc.querySelector(".pcr .pcg")?null:pc.querySelector(".pcr"));const btns=[],acts=[];
  if(pane)pane.querySelectorAll(".pcb:not(.rows)>button").forEach(b=>{if(!isAct(b))return;acts.push(actOf(b,btns.length));btns.push(b)});return {acts,btns}}
