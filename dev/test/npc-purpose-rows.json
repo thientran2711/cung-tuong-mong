@@ -70,7 +70,7 @@
 "group": "G1",
 "event": "KSP book checked; affair conception; foe learns date mismatch",
 "fp": "   if(roll(BAL.odb.j22.rbTop+eyes(S)*5)){/*evo",
-"done": "if(tw0&&npcWhy(\"taimat\",{w:tw0,v},()=>roll("
+"done": "if(tw0&&kn(S)&&npcWhy(\"taimat\",{w:tw0,v},()=>roll("
 },
 {
 "f": "jmen.js",
