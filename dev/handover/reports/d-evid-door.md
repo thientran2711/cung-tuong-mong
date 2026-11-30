@@ -110,3 +110,48 @@ KIT: no new part (door engine P16, kit option rows, E.back panel row); kit-tier-
 
 ### HANDOVER (E2-EVID-DOOR-2)
 State: review/d-evid-door **a0eed564** (built index.html + sw.js committed; LIVE 7914b64d merged). Key code: jevdoor.js Vu oan block (voTierFor / voHit / voDo / voMinh, IT.thumao, VO_OLD chokepoints: RVGRP / BANDS / mindMenu / runAct / wdFrame / doAct, H95), jtruth PEND.vuoan + j92 PEND.wdframe (ONE Minh oan), j42 srvDoOrder plant, j2 chest row, jbal2 BAL.evtrade / BAL.vuoan. Tests: evid-door.js (#1 / #3 / #4 sections), accuse-tier.js, evid-trade.test.js, charge-smoke.js. Nothing left open in this seat.
+
+## § E2-EVID-DOOR-3 (fix round of RV-E2-18; worker session_01DgYSWnYtBguCpJYLRyXozC, coordinator FOREMAN E2 c1 session_01DgYSWmFjnLp5RtuCoPTaY3)
+PRIORITY #1 CHECK ('d-evid-door|evid-door|Minh oan'): OD 6 (L2934 3-POOL, L2935 one Minh oan, law 2 NO MULTI-STEP CHAINS) | claims D-EVID-DOOR rows, RV-E2-11 FAIL, E2-EVID-DOOR-2 done, RV-E2-18 FAIL, E2-EVID-DOOR-3 RUNNING | main 0 | review/* d-evid-door a0eed564, d-evid-door-rv2-e2 26fe937b | archive n/a — reused: jevdoor VO_OLD chokepoints, DOOR P16 + PEND.door rival path (jdf mkP("door",{r,k})), j70 ch70 rows.
+KIT CHECK: reuses DOOR P16 (jone TIER), PEND.door rows (kit option rows), j70 ch70 threat-card rows; no new chip / row / frame. kit-std-scan gate (96-kit-std-scan.sh, Fold + iPad, SUBS=0): total 6 (X06 4 · X08 2) vs baseline 28 → PASS (same as RV-E2-18).
+START_CTX ~4 % (40k / 1M); depth 2. Base: review/d-evid-door-rv2-e2 26fe937b + LIVE **016a8c7c** merged (3357ed22: CHANGE.txt union LIVE night-twoway line + branch lines, index.html / sw.js rebuilt; all sources auto-merged).
+
+### FAIL 1 (law 1 regression: NPC mind menu Vu oan only at band 1) — FIXED
+Cause (as the reviewer found): jevdoor stripped frame / plant / giahoa from BANDS, so the base menu (j40 add("frame") / add("plant"), j92 giahoa, jtruth frameW) never saw them and the old→vo* map had nothing to map. Fix: each band remembers its old keys (VO_BAND); the jevdoor mindMenu wrapper puts them back ONLY while the inner layers run (try/finally), then maps every old key to the vo* act of voTierFor(doer, target) (weights add up). BANDS stay clean for everyone else.
+| band (bandVT pinned, motive + knows pinned) | LIVE 016a8c7c (old roads) | a0eed564 (RV-E2-18) | this branch |
+|---|---|---|---|
+| 1 nhỏ | frame 228/228 | vonhe 64/64 | vonhe 228/228 |
+| 2 nặng | frame/plant/giahoa 228/228 | **none** 0/64 | vovua 228/228 |
+| 3 sát hại | frame/plant/giahoa 228/228 | **none** 0/64 | vonang 228/228 |
+(probe: 4 fresh worlds × 8 consorts × (her + 7 consorts), LIVE root index.html vs this build.)
+Test (evid-door #1, rewritten): for every live consort toward her and toward each other, bands 1 / 2 / 3: the menu the old roads would give (`__voRaw` hook, same rolls) vs the real menu — wherever an old road stood, the real menu holds vonhe / vovua / vonang (the tier voTierFor gives), never an old key, never empty (the old check passed on an empty menu); hit counts per band must be > 0 (34/34 · 34/34 · 34/34). Plus «an NPC mind run at band nặng / sát hại lands Vu oan Vừa / Nặng» (spy on ACT.vovua / vonang .f) PASS.
+
+### FAIL 2 (law 2 no chains / OD L2935: her old frame chain via j70) — FIXED, whole family
+Scan of every entry into the old framing chain (grep of frame / plant / giahoa / start70 / OWN70 / j70start / plantpick / SG.K over dev/build):
+| entry | before (a0eed564) | after |
+|---|---|---|
+| j70 threat card «Lời cảnh báo» row «Bày mưu hại nàng trước» → start70(v,"frame") → «Bày mưu» 7 rows (bài vị / búp bê / thầy cúng …) multi-week plot | open | row «Vu oan nàng trước» → ONE «Vu oan» door P16 (rival path mkP("door",{r,k:"P16"}): Vu oan · nhẹ / vừa / nặng + Thôi, one tap) |
+| j70 OWN70.frame (j70Wants → «Bày mưu» card for her doAct frame) | present (doAct was caught first by jevdoor, but OWN70 kept the road alive) | OWN70 frame / plant / giahoa deleted; j70Wants(v,"frame") false |
+| start70(v, frame / plant / giahoa) from any other caller | multi-step card | wrapped → P16 card (fallback «Lúc này chưa vu oan nàng được.» + Thôi) |
+| jsgame scheme mini-game on frame (SG_THOI → SG.K.frame; act-card data-a="frame" / place «Vu oan» → sgpick → play → act) | chain reachable | SG.K frame / plant / giahoa removed → falls through to doAct → P16 |
+| doAct plant / frame / giahoa · j2 chest · j42 servant plant · runAct · wdFrame | redirected (E2-EVID-DOOR-2) | unchanged, still redirected (evid-door #1 PASS) |
+| j8 PEND.plantpick | only via doAct("plant") / j8:652 inside doAct | unreachable (doAct redirect) |
+NPC side (law 1 mirror): NPC j70 plots read mindMenu → vo* keys have no M70 method, so NPCs frame through the same one-tap vo* acts too (no multi-week «Vu oan bùa ngải» plot for anyone).
+Law 11 family (tables keyed by the old act, so the one-tap Vu oan keeps what the old «frame» had): voAlias() after the whole script adds vonhe / vovua / vonang to BIG (NPC plans + tells + Xảo quyệt clue), CRIME (cấm túc gate), ACAUGHT (card line «có thể bị phát giác» = voDo's real caught()), DIRTY (sent servant when not together), EMO_HARM, RT_HARM, window.MIND_MENU (jmind tag «frame»), **j70 ORD70 canh / giuchung (her defence orders now guard against Vu oan as they guarded against frame)**; j40 rash list + vo*; jmem ACT2DEED vo* → "frame" (NPC memory of being framed → mirror). Tests: evid-door #2 ×6 PASS (OWN70 / j70Wants, start70 → P16, threat row text, row opens P16 ≤3 rows one level, jsgame, alias list).
+
+### FAIL 3 (wording: «nhét vào rương nàng» when the target is her) — FIXED, family scanned
+voHit «thư» outcome: «… nhét vào rương ${t===S?"ngươi":"nàng"}». Scan (evid-door #3 new): every vo* tier × 12 draws (cài / thư / mua) with her as target (must never say «nàng») and her as doer (never her name / «Nàng …»), voDo lộ + hỏng lines, voMinh «là thật» / fail / success lines → 0 hits after (1 before: the «rương nàng» line). Other strings checked by reading: AOUT vo* / minhoan, panel Minh oan row («về ngươi»), voMinhO / voMinh («về ${fr===S?"ngươi":"nàng"}»), P16 h «Chọn mức vu oan nàng.» (her → NPC) — all right.
+
+### FAIL 4 (evid-trade flaky 1/9) — FIXED
+Root cause: the seed was set, but the world seed itself comes from crypto.getRandomValues (j52 nlSeed, also j67 rnd67, jrank), so start() drew a different world each run (3 fingerprint runs → 3 different hashes). The test now pins crypto.getRandomValues to the seeded mulberry32 before AA.scen → same world every run (3/3 same hash). **evid-trade.test.js 10/10 ALL PASS.** Same family in evid-door: the pre-existing runAct-redirect check (#1) picks the next doer when an earlier check confined the first one (was 1 flaky run in 4).
+
+### KEPT (re-run on this build = LIVE 016a8c7c + branch, built root index.html)
+- evid-door.js: Fold 755x1000 ALL PASS ×4, iPad 1180x820 ALL PASS ×4 (last 3+3 consecutive clean), 0 page errors. (Note: on the raw dev/index.html the test now stops at the real-tap step — document.scrollingElement null — on the merge BEFORE my change too; run it on the built root index.html as the reviewer did.)
+- accuse-tier.js Fold + iPad (with shotDir): 28 checks PASS each; 1 page error «r.updateLocalTransform is not a function» (pre-existing Pixi, RV-E2-18 saw the same).
+- charge-smoke.js ALL PASS (31) · dback.js ALL PASS · evid-trade 10/10.
+- one-core / Thành pieces / thư mạo bút tích real item / Minh oan one button: evid-door #1/#3/#4 PASS unchanged. «Nhận tội» second tier stays dropped (OD L2935, law 17).
+- role-parity: role-parity.test.js 1 FAIL = 25 «new gap» rows, LINE-FOR-LINE IDENTICAL to LIVE 016a8c7c's own run (0 only-branch, 0 only-LIVE; cx3:hire, labels Nội vụ phủ …); 0 rows on frame / plant / giahoa / vo* / minhoan / evidence.
+- perf: quickcheck.js (root = this build, old = LIVE 016a8c7c index.html, interleaved 5 + 5, quiet box): **QUICKCHECK PASS** · open 2398 ms · OLD SAVE OK · medians new/LIVE render 292/244 ms (new runs 335/292/277…, LIVE 228/228/285… — box noise range as in RV-E2-18 276–303), tab 523/578, buổi 2213/2267 (new faster; the RV-E2-18 watch item), tasks>200 37/36, longTaskMax 2106/4023.
+
+### HANDOVER (E2-EVID-DOOR-3)
+State: review/d-evid-door **9054637e** (LIVE 016a8c7c merged, built files committed). Key code: jevdoor.js (VO_BAND + mindMenu wrapper with __voRaw hook; voDoorCard / OWN70 / start70 / SG.K / voAlias block), j70.js thrOpts70 row, j40 rash list, jmem ACT2DEED, tests evid-door.js #1–#3 + evid-trade crypto seed. Nothing open from RV-E2-18. Old FOR MAIN asks of RV-E2-18 unchanged (not decided here, law 16).
