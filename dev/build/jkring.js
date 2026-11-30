@@ -26,6 +26,10 @@ const E="cubic-bezier(.2,.75,.25,1)";
 /* §104.1 KRING_MATH — the ONE ring maths of the whole ring kit (vòng người · vòng nhóm · vòng bảo vật): same semantics as MOTION-BUILD's KRI_MATH (jkring-item.js reads
    window.KRING_MATH when present). N > seats: one seat spacing (2π/seats), only the seats around the front show (a scrolling ring of many). */
 const KB=()=>BAL.kring||{};
+/* WHEEL CAP (owner OD 29/11 ~20:12Z, KK89 audit): the ONE check every ring caller asks before it opens a ring — n choices (already filtered to what she can choose here)
+   fit a wheel when 1 ≤ n ≤ BAL.kring.maxWheel; otherwise the caller keeps its old grid / list (a crowded place: vòng nhóm). Shared by jkring-item.js and the Hậu cung ring. */
+const kitWheelMax=window.kitWheelMax=()=>{const m=KB().maxWheel;return m&&typeof m==="object"?m[kv()]:m};/* owner 20:13Z: the cap of THIS device class (kv1 portrait 7 · kv2 iPad 12) */
+const kitWheelFits=window.kitWheelFits=n=>{const m=kitWheelMax();return m>0&&n>=1&&n<=m};
 const KRING_MATH=window.KRING_MATH=window.KRING_MATH||{get seats(){return KB().seats||12},get decay(){return KB().decay||.93},get stop(){return KB().stop||.0012},get snapMs(){return KB().snapMs||200},get stepMs(){return KB().stepMs||280},
  slot(i,rot,N){let a=((i-rot)%N+N)%N;if(a>N/2)a-=N;const n=Math.max(3,Math.min(N,this.seats)),th=a*2*Math.PI/n,c=Math.cos(th),s=Math.sin(th),k=(1+c)/2;return{a,c,s,k,hide:Math.abs(a)>n/2-.5}},
  /* §104.1 the 3 SIZE TIERS (owner 21:45Z; BAL.kring szL/szM/szS · dimL/dimM/dimS · near): seat distance |a| → {sc, dim, t} (t 0 = L, 1 = M, 2 = S); at rest every slot is exactly one tier */
@@ -55,6 +59,10 @@ function css(){if(document.getElementById("k-ring"))return;const s=document.crea
 .kring-act .kscn-tag{position:static;display:inline-block;font-style:italic}
 body.kring-on #rtoast{z-index:290!important}body.kring-on #modal:not([hidden]){z-index:280!important}
 .kring-ui{position:absolute;z-index:60}
+/* §104.7 K-RING-INFO: the LEFT info pane of a focused person (kit panel; kitRing.open({info})) — under the ✕ ‹ › tabs (60), over the figure layer (10) */
+.kring-info.dlg{position:absolute;z-index:58;margin:0;max-width:none;display:flex;flex-direction:column;min-height:0;padding:10px 12px 12px;box-sizing:border-box;will-change:transform,opacity}
+.kring-info .kring-ib{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px}
+.kring-info .kpbars{display:flex;flex-direction:column;gap:3px}.kring-info .kpbars>*{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
 .kring-tabs{position:absolute;z-index:60;left:50%;top:8px;transform:translateX(-50%);display:flex;gap:4px;margin:0}
 .kring-x{position:absolute;z-index:61;top:8px;right:8px}
 .kring-tt{position:absolute;z-index:60;left:12px;right:60px;top:10px;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}
@@ -73,7 +81,11 @@ function groupsOf(list){const id2=new Map();list.forEach((x,i)=>{const id=rid(x.
  list.forEach((x,i)=>{const e=rost(x.p);x.why=e&&e[3]||"";x.with=e&&e[2]!=null?String(e[2]):"";const w=x.with&&(id2.has(x.with)?x.with:id2.has("v"+x.with)?"v"+x.with:"");if(w){const j=id2.get(w);par[f(i)]=f(j);x.lead=j}});
  const G=new Map();list.forEach((x,i)=>{const r=f(i);if(!G.has(r))G.set(r,[]);G.get(r).push(x)});
  return [...G.values()].map(m=>{const lead=m.find(x=>x.lead==null)||m[0];const ms=[lead,...m.filter(x=>x!==lead)];
-  const line=lead.why||ms.map(x=>x.why).find(Boolean)||(ms.length>1?"Đang chuyện trò":"Đang dạo vườn");return {members:ms,line}})}
+  const line=lead.why||ms.map(x=>x.why).find(Boolean)||(ms.length>1?"Đang chuyện trò":"Đang dạo vườn");return {members:ms,line}})
+  /* WHEEL CAP: one group slot never holds more than BAL.kring.maxWheel people (its plaques = «Đứng nghe» + one «Nói với …» each) — a bigger real group stands as several slots, same line */
+  .flatMap(g=>{const m=kitWheelMax();if(!(m>0)||g.members.length<=m)return[g];const out=[];for(let k=0;k<g.members.length;k+=m)out.push({members:g.members.slice(k,k+m),line:g.line});return out})}
+/* WHEEL CAP plan of a crowd (owner OD 29/11 ~20:12Z): ≤ maxWheel people → vòng người; more → vòng nhóm when the groups fit a wheel; else no ring (the place stage / old list stays) */
+function ringPlan(people){try{const L=(people||[]).filter(ringable).map(p=>({p}));if(kitWheelFits(L.length))return "person";return kitWheelFits(groupsOf(L).length)?"group":null}catch(e){return null}}
 /* who stands in the ring: the people of rank (consorts, Hoàng hậu, Hoàng thượng, Thái hậu, court officers) — never servants beside consorts (owner OD 24/11 ~07:58Z «không muốn là cung nữ và phi tần đứng chung một vòng»), never a chest */
 const KR_KINDS=["rival","hh","emp","th","ty","ksp","lc","man","official"];
 function ringable(p){return !!p&&p.kind!=="chest"&&(KR_KINDS.includes(p.kind)||!!p.ref)}
@@ -118,8 +130,9 @@ function buildSlot(R,g,fh0){const s=document.createElement("div");s.className="k
 /* ---------- ring maths (the vòng bảo vật maths: angle per slot, depth scale, dim, z) ---------- */
 function geo(R){const m=kv(),K=KIT_RING,L=R.L,w=L.g.w,H=L.g.H;return {w,H,cx:w/2,floor:H*K.floor,Rx:w*K.rx[m],Ry:H*K.ry[m]}}
 function place(R){const N=R.slots.length,g=geo(R);R.slots.forEach((s,i)=>{const q=KRING_MATH.slot(i,R.rot,N),a=q.a,c=q.c,sn=q.s,k=q.k;s.style.visibility=q.hide?"hidden":"";
-  const T=KRING_MATH.tier(N>1?a:0)/* one seat = the L tier (BAL.kring szL / dimL) */,sc=T.sc,y=g.floor-g.Ry*(1-c);let x=g.cx+g.Rx*sn;
-  /* RING-BUILD-6: a wide slot (a group cluster at M / L size) stays between the ‹ › arrows (overlap gate: no figure over a tap target) */if(N>1&&!q.hide){const P=s.__px||(s.__px=paintX(s)),aw=(KIT_RING.arrow[kv()]||44)+12,l=x+(P.l-s.__cx)*sc,r=x+(P.r-s.__cx)*sc;if(r-l<g.w-2*aw){if(l<aw)x+=aw-l;else if(r>g.w-aw)x-=r-(g.w-aw)}}
+  const T=KRING_MATH.tier(N>1?a:0)/* one seat = the L tier (BAL.kring szL / dimL) */,y=g.floor-g.Ry*(1-c);let x=g.cx+g.Rx*sn;
+  /* RING-BUILD-6: a wide slot (a group cluster at M / L size) stays between the ‹ › arrows (overlap gate: no figure over a tap target) *//* act-card3 (RV-208 FAIL 3, Fold vòng nhóm of 7: plates off both edges): a group cluster + its name plates WIDER than the room between the ‹ › arrows shrinks to that room (one rule, every ring, every device; the plates never leave the layer) */let sc=T.sc;if(!q.hide&&s.__g&&s.__g.members.length>1){const P=s.__px||(s.__px=paintX(s)),aw=(KIT_RING.arrow[kv()]||44)+12,tw=s.__tw||(s.__tw=Math.max(0,...[...s.querySelectorAll(":scope>.kring-tg")].map(e=>e.offsetWidth||0))),room=g.w-2*aw,wid=(P.r-P.l)+tw;if(wid>0&&wid*sc>room)sc=room/wid}
+  if(N>1&&!q.hide){const P=s.__px||(s.__px=paintX(s)),aw=(KIT_RING.arrow[kv()]||44)+12,l=x+(P.l-s.__cx)*sc,r=x+(P.r-s.__cx)*sc;if(r-l<g.w-2*aw){if(l<aw)x+=aw-l;else if(r>g.w-aw)x-=r-(g.w-aw)}}
   s.style.transform=`translate(${(x-s.__cx).toFixed(1)}px,${(y-s.__feet).toFixed(1)}px) scale(${sc.toFixed(3)})`;s.style.zIndex=String(Math.round(100+c*50));
   const st=N>1?Math.abs(a):0,d=T.dim;s.__halo&&(s.__halo.style.opacity=Math.max(0,1-st*1.6).toFixed(3));s.__g.members.forEach(x=>{x.dim.style.opacity=d.toFixed(3)});s.classList.toggle("kring-front",Math.abs(a)<.5);/* the name tag under the feet never leaves the layer: near the bottom edge it rides up over the lower legs */const tgs=s.__tg||(s.__tg=[...s.querySelectorAll(":scope>.kring-tg")]);if(tgs.length){/* KK84 K-RING-PLATE (OWNER 29/11 ~17:48Z «Lỗi tên dưới chân kìa»): the tag's REAL height (title plate + rank + name), measured once (offsetHeight, unscaled), never a guessed 44 / 50 px */tgs.forEach(tg=>{const h=tg.__h||(tg.__h=tg.offsetHeight)||0;/* RV-202 nit: read once, cached (0 = not laid out yet → read again next frame) */const over=y+((parseFloat(tg.style.top)||0)+h-s.__feet)*sc+KIT_RING.tagPad-g.H;tg.style.transform=over>0?`translate(-50%,${(-over/sc).toFixed(1)}px)`:"translateX(-50%)"})}s.__x=x;s.__y=y;s.__sc=sc})}
 let raf=0;function loop(fn){cancelAnimationFrame(raf);let lt=performance.now();const f=now=>{const dt=Math.min(48,now-lt);lt=now;if(fn(dt)!==false)raf=requestAnimationFrame(f);else raf=0};raf=requestAnimationFrame(f)}
@@ -132,14 +145,19 @@ const front=R=>KRING_MATH.front(R.rot,R.slots.length);
 async function open(o){o=o||{};close(true);css();const m=kv();
  if(o.groups){o.people=[];o.gi=[];o.groups.forEach((G,gi)=>(G.people||[]).forEach(p=>{o.people.push(p);o.gi.push(gi)}));o.mode="group";o.acts=o.acts||(()=>[])}
  const ppl=(o.people||(typeof curPeople==="function"?curPeople():[])).map((p,i)=>({p,i:o.idx?o.idx[i]:i,gi:o.gi?o.gi[i]:-1})).filter(x=>x.p&&(o.acts||ringable(x.p)));if(!ppl.length)return null;
+ if(!o.acts&&!o.groups){const pl=ringPlan(ppl.map(x=>x.p));if(!pl)return null;if(pl==="group"){o.mode="group";o.noPerson=1}}
+ else if(o.acts&&!o.groups&&!kitWheelFits(ppl.length))return null;/* WHEEL CAP: a picker ring of more than maxWheel people never opens (its caller keeps the old list) */
  const figs=ppl.map(x=>loadFig(x.p));const list=ppl.filter((x,k)=>{x.f=figs[k];return !!x.f});if(!list.length)return null;
- const Sc=kitScene.open({bg:o.bg});const L=Sc.L;L.classList.add("kring");document.body.classList.add("kring-on");L.style.opacity="0";
+ const Sc=kitScene.open({bg:ringBg(o)});const L=Sc.L;L.classList.add("kring");document.body.classList.add("kring-on");L.style.opacity="0";
  const R={Sc,L,list,rot:0,v:0,mode:o.mode||"person",slots:[],sel:-1,busy:0,pk:null,o};CUR=R;
  const band=document.createElement("div");band.className="kring-band";L.appendChild(band);R.band=band;const wrap=document.createElement("div");wrap.className="kring-wrap";L.appendChild(wrap);R.W=wrap;
  /* top: kit tabs «Từng người · Từng nhóm» + ✕ */
  const tabs=document.createElement("div");tabs.className="pctabs kring-tabs";tabs.innerHTML=[["person","Từng người"],["group","Từng nhóm"]].map(([k,n])=>`<button type="button" class="pct" data-kr="${k}">${n}</button>`).join("");
  tabs.addEventListener("click",e=>{const b=e.target.closest("[data-kr]");if(b&&!R.busy)setMode(R,b.dataset.kr)});L.appendChild(tabs);R.tabs=tabs;
+ /* WHEEL CAP: a crowd of more than maxWheel people is vòng nhóm only — no «Từng người» ring of them all */if(o.noPerson)tabs.style.display="none";
  /* a PICKER ring (o.acts: the caller's own choices): its kit title on top; the caller's own tabs (o.tabs = [{label,on,fn}]) replace «Từng người · Từng nhóm» */
+ /* §104.7b the caller's own tabs (o.tabs = [{label,on,fn,bg}]) replace «Từng người · Từng nhóm» in EVERY mode (Hậu cung group tabs Chí tôn · Phi tần · Cung nhân …); a tab's bg = its own scene */
+ if(o.tabs&&o.tabs.length&&!o.acts){tabs.innerHTML=o.tabs.map((t,k)=>`<button type="button" class="pct${t.on?" on":""}" data-kt="${k}">${esc(t.label)}</button>`).join("");tabs.onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-kt]");if(b&&!R.busy){const t=o.tabs[+b.dataset.kt];if(t.on)return;close(true);t.fn()}}}
  if(o.acts){if(o.tabs&&o.tabs.length){tabs.innerHTML=o.tabs.map((t,k)=>`<button type="button" class="pct${t.on?" on":""}" data-kt="${k}">${esc(t.label)}</button>`).join("");tabs.onclick=e=>{const b=e.target.closest("[data-kt]");if(b&&!R.busy){const t=o.tabs[+b.dataset.kt];close(true);t.fn()}}}else tabs.style.display="none";
   if(o.title){const tt=document.createElement("div");tt.className="kring-tt";tt.innerHTML=`<span class="kptitle">${esc(o.title)}</span>`+(o.sub?`<small>${esc(o.sub)}</small>`:"");L.appendChild(tt);if(o.tabs&&o.tabs.length)tt.style.top="52px"}}
  const xw=document.createElement("div");xw.className="kring-x";xw.innerHTML=typeof kitXHTML==="function"?kitXHTML("","Lui"):`<button type="button" class="kit-x" aria-label="Lui">✕</button>`;xw.firstElementChild.addEventListener("click",e=>{e.stopPropagation();if(R.busy)return;if(R.sel>=0)return back(R);close();if(o.onClose)try{o.onClose()}catch(x){console.error(x)}});L.appendChild(xw);R.x=xw;
@@ -156,12 +174,12 @@ async function open(o){o=o||{};close(true);css();const m=kv();
 async function build(R){R.slots.forEach(s=>s.remove());R.slots=[];const m=kv(),g0=R.L.g;if(R.stdPx==null)R.stdPx=stdImgR()||g0.H*KIT_RING.stdR[m];R.stdR=R.stdPx/g0.H;const fh0=Math.round(R.stdPx);
  const groups=R.o.groups?R.o.groups.map((G,gi)=>({gi,members:R.list.filter(x=>x.gi===gi),line:G.line||G.name||""})).filter(g=>g.members.length):R.mode==="group"?groupsOf(R.list):R.list.map(x=>({members:[x],line:""}));
  R.groups=groups;R.slots=groups.map(g=>{const s=buildSlot(R,g,fh0);R.W.appendChild(s);/* KIT §93.5a: one plate height per row (KK49), measured once the slot is in the page */try{kitNameTagFit(s)}catch(e){}return s});R.rot=0;
- if(R.o.at!=null){const k=R.o.groups?groups.findIndex(g=>g.gi===R.o.at):R.list.findIndex(x=>x.i===R.o.at);if(k>=0)R.rot=k}place(R);
+ if(R.o.at!=null){const k=R.o.groups?groups.findIndex(g=>g.gi===R.o.at):R.mode==="group"?groups.findIndex(g=>g.members.some(x=>x.i===R.o.at)):R.list.findIndex(x=>x.i===R.o.at);if(k>=0)R.rot=k}place(R);
  if(!R.o.acts)R.tabs.querySelectorAll(".pct").forEach(b=>b.classList.toggle("on",b.dataset.kr===R.mode));
  arrows(R);yieldCard(R)}
 function arrows(R){const m=kv(),g=geo(R),a=KIT_RING.arrow[m],fy=g.floor-g.H*(R.stdR||KIT_RING.stdR[m])*.45;R.arL.style.left="6px";R.arR.style.left=(g.w-a-6)+"px";R.arL.style.top=R.arR.style.top=fy+"px";
  [R.arL,R.arR].forEach(b=>b.style.visibility=R.slots.length>1?"":"hidden")}
-async function setMode(R,m){if(m===R.mode)return;R.busy=1;try{if(R.sel>=0)await back(R,true);const out=R.slots.map(s=>s.animate([{opacity:1},{opacity:0}],{duration:calm()?1:180,fill:"both"}).finished);await Promise.all(out);R.mode=m;await build(R);
+async function setMode(R,m){if(m===R.mode||(m==="person"&&R.o.noPerson))return;R.busy=1;try{if(R.sel>=0)await back(R,true);const out=R.slots.map(s=>s.animate([{opacity:1},{opacity:0}],{duration:calm()?1:180,fill:"both"}).finished);await Promise.all(out);R.mode=m;await build(R);
  if(!calm())R.slots.forEach((s,i)=>s.animate([{opacity:0,transform:s.style.transform+" scale(.85)"},{opacity:1,transform:s.style.transform}],{duration:300,delay:i*40,easing:E}))}finally{R.busy=0}}
 function slotAt(R,x,y){const hit=document.elementsFromPoint(x,y).map(e=>e.closest&&e.closest(".kring-s")).filter(Boolean);if(hit.length)return hit.sort((a,b)=>+b.style.zIndex-+a.style.zIndex)[0];
  /* slots have no pointer events: hit-test the painted boxes in z order */let best=null;R.slots.forEach(s=>{const r=s.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom&&(!best||+s.style.zIndex>+best.style.zIndex))best=s});return best}
@@ -182,7 +200,7 @@ async function focus(R){if(R.busy||R.sel>=0)return;R.busy=1;try{const i=front(R)
  R.slots.forEach((o,k)=>{if(k===i)return;o.animate([{opacity:1},{opacity:0}],{duration:calm()?1:260,fill:"both"})});
  [R.arL,R.arR,R.tabs].forEach(b=>b.animate([{opacity:1},{opacity:0}],{duration:calm()?1:200,fill:"both"}));
  s.__g.members.forEach(x=>{x.dim.style.opacity="0"});s.classList.remove("kring-front");
- const grp=s.__g.members.length>1;R.nPk=pkCount(R,s);const FG=focusGeo(R,s),sc=FG.sc,cx=FG.cx,feet=FG.feet;
+ const grp=s.__g.members.length>1;R.nPk=pkCount(R,s);R.infoOn=!!R.o.info&&!grp&&!R.o.groups;if(R.infoOn)infoPane(R,s.__g.members[0]);const FG=focusGeo(R,s),sc=FG.sc,cx=FG.cx,feet=FG.feet;
  R.fT=`translate(${(cx-s.__cx).toFixed(1)}px,${(feet-s.__feet).toFixed(1)}px) scale(${sc.toFixed(3)})`;R.fSc=sc;R.fCx=cx;R.fFeet=feet;s.style.zIndex="200";
  await anim(s,R.fT,K.focusMs);yieldCard(R);
  if(R.o.groups)return groupChoose(R,s);if(grp)return groupPick(R);return personPick(R,s.__g.members[0])}finally{R.busy=0}}
@@ -198,13 +216,22 @@ function plaqueNeed(m,R,n){try{if(R&&R.L&&kitPick.postBox){const B=kitPick.postB
 function maxActs(G){return Math.max(0,...(G||[]).map(g=>g&&g.acts?g.acts.length:1))}
 function personN(R,x){let n=0;try{if(R.o.acts){const A=R.o.acts(x)||[];n=A.length&&A[0].acts?maxActs(A):A.length}else n=maxActs(acts(R,x))}catch(e){}return Math.max(1,n)}
 function pkCount(R,s){const M=s.__g.members;try{if(R.o.groups){const A=R.o.gacts?R.o.gacts(s.__g.gi)||[]:[];return Math.max(1,A.length&&A[0].acts?maxActs(A):A.length)}}catch(e){return 7}return M.length>1?1+M.length:personN(R,M[0])}
-async function reyield(R,n){const s=R.slots[R.sel];if(!s||n===R.nPk)return;const B0=plaqueNeed(kv(),R,R.nPk),B1=plaqueNeed(kv(),R,n);R.nPk=n;if(Math.abs(B0-B1)<2)return;
+async function reyield(R,n,force){const s=R.slots[R.sel];if(!s||(n===R.nPk&&!force))return;const B0=plaqueNeed(kv(),R,R.nPk),B1=plaqueNeed(kv(),R,n);R.nPk=n;if(Math.abs(B0-B1)<2&&!force)return;
  const FG=focusGeo(R,s);R.fSc=FG.sc;R.fCx=FG.cx;R.fFeet=FG.feet;R.fT=`translate(${(FG.cx-s.__cx).toFixed(1)}px,${(FG.feet-s.__feet).toFixed(1)}px) scale(${FG.sc.toFixed(3)})`;await anim(s,R.fT,360)}
 function focusGeo(R,s){const m=kv(),g=geo(R),K=KIT_RING,grp=s.__g.members.length>1,fwS=s.offsetWidth,edge=8,need=plaqueNeed(m,R),P=paintX(s),hh=s.__feet-s.__top;
  let sc=(g.H*K.fhF[m])/hh;if(grp)sc=Math.min(sc,g.w*K.grpW[m]/fwS);let cx=g.w*(grp?K.fx[m]+.03:K.fx[m]);const feet=g.H*.995;
- const right=()=>cx+(P.r-s.__cx)*sc,left=()=>cx+(P.l-s.__cx)*sc;let over=right()+need-g.w;
- if(over>0){cx-=Math.min(over,Math.max(0,left()-edge));over=right()+need-g.w}
- if(over>0){sc=Math.max(.3,(g.w-need-edge)/Math.max(1,P.r-P.l));cx=edge+(s.__cx-P.l)*sc}
+ /* §104.7 K-RING-INFO: with the LEFT info pane the figure stands in the room BETWEEN the pane and the board (panel | figure | board), centred there; it shrinks only when that room is too narrow (Fold) — never under the pane (§104.5) */
+ const IB=R.infoOn?infoBox(R):null,lb=IB?IB.x+IB.w+IB.gap:edge;
+ const right=()=>cx+(P.r-s.__cx)*sc,left=()=>cx+(P.l-s.__cx)*sc;
+ /* two fits, the bigger figure wins (Fold call, law 10 frame → layout): BESIDE = in the column between pane and board (iPad); UNDER = the figure stands under the pane's
+    real bottom, in the whole room left of the board (Fold portrait: the pane is short, the figure keeps more height). Never any overlap with the pane either way. */
+ if(IB){const Pw=Math.max(1,P.r-P.l),up0=grp?1.08:1,ph=R.info?R.info.offsetHeight:IB.h,pBot=IB.y+ph+IB.gap;R.infoH=ph;
+  const scA=Math.max(.3,Math.min(sc,(g.w-need-lb)/Pw)),scB=Math.min(sc,(feet-pBot)/(hh*up0),(g.w-need-edge)/Pw);
+  if(scB>scA){sc=scB;cx=edge+Math.max(0,(g.w-need-edge-Pw*sc)/2)+(s.__cx-P.l)*sc}else{sc=scA;cx=lb+Math.max(0,(g.w-need-lb-Pw*sc)/2)+(s.__cx-P.l)*sc}
+  R.infoFit=scB>scA?"under":"beside";return{sc,cx,feet}}
+ let over=right()+need-g.w;
+ if(over>0){cx-=Math.min(over,Math.max(0,left()-lb));over=right()+need-g.w}
+ if(over>0){sc=Math.max(.3,(g.w-need-lb)/Math.max(1,P.r-P.l));cx=lb+(s.__cx-P.l)*sc}
  /* a group member who steps out grows ×1.06 from her feet: the head line keeps that room */const up=grp?1.08:1;if(feet-hh*sc*up<4)sc=(feet-4)/(hh*up);return{sc,cx,feet}}
 /* every ring picker opens through here: with TWO plaque columns the left column's ✓ / ✕ sits on its outer (left) side = toward the figure → the band moves right by that room */
 function pickOpen(R,o){try{const n=o.groups?maxActs(o.groups):(o.acts||[]).length;if(R.sel>=0&&n&&plaqueNeed(kv(),R,n)>plaqueNeed(kv(),R,R.nPk)+2)reyield(R,n)}catch(e){console.error("kitRing reyield",e)}let P=kitPick.open(o);try{const G=P&&P.G,A=o.anchor;if(G&&!G.fixed&&A&&G.cols===2&&G.side==="r"){const cw=((typeof KIT_HAND!=="undefined"&&KIT_HAND.confPx)||44)*2+6+12,fr=A.x+A.w;if(G.x0-cw<fr){P.destroy();P=kitPick.open(Object.assign({},o,{anchor:Object.assign({},A,{w:A.w+(fr-(G.x0-cw))})}))}}}catch(e){console.error("kitRing pick",e)}return P}
@@ -224,11 +251,25 @@ function boxOf0(R,x){const s=R.slots[R.sel],sc=R.fSc,ox=R.fCx-s.__cx*sc,oy=R.fFe
 function closePk(R){if(R.pk){try{R.pk.destroy()}catch(e){}R.pk=null}if(R.ftg){R.ftg.remove();R.ftg=null}}
 function focusTag(R,x){if(R.ftg)R.ftg.remove();const b=boxOf(R,x);const t=tagEl(x.p,"kring-ftg",1);t.style.left=(b.x+b.w/2)+"px";t.style.top=(b.y+b.h+2)+"px";R.W.appendChild(t);try{kitNameTagFit(t)}catch(e){}
  /* KK84 K-RING-PLATE: the big figure's feet reach the floor → the tag rides up over the lower legs by its REAL height (measured), whole inside the layer, never over a face */{const h=t.offsetHeight||40;if(b.y+b.h+2+h+KIT_RING.tagPad>R.L.g.H)t.style.top=Math.max(b.y+b.h*.6,R.L.g.H-h-KIT_RING.tagPad)+"px"}R.ftg=t;if(!calm())t.animate([{opacity:0},{opacity:1}],{duration:220,fill:"both"})}
+/* §104.7 K-RING-INFO (owner OD 29/11 ~20:05Z «thông tin … nằm ở khung bên trái»; HC-RING KIT REQUEST): kitRing.open({info:(p,i)=>Node|html}) — a focused PERSON
+   (a person slot, or a group member who steps out) shows the caller's info in ONE kit panel (.dlg.kpanel.kring-info) docked LEFT: x = KIT_SIZE.edge, width KIT_SIZE.pane.w[kv],
+   top under the ring's title / tabs, bottom one edge above the layer floor, the body scrolls inside (never cut). The figure stands between the pane and the board (focusGeo);
+   the board stays RIGHT. Re-drawn on every personPick (after an act the numbers are the new ones). Gone on back / close / the group board. */
+function infoBox(R){const m=kv(),Z=(typeof KIT_SIZE==="object"&&KIT_SIZE.pane)||{w:{kv1:200,kv2:300},maxR:.4,gap:10},e=(typeof KIT_SIZE==="object"&&KIT_SIZE.edge)||12,L=R.L.getBoundingClientRect();
+ let top=e;[R.tabs,R.L.querySelector(".kring-tt")].forEach(n=>{if(!n||getComputedStyle(n).display==="none")return;const r=n.getBoundingClientRect();if(r.height>1)top=Math.max(top,r.bottom-L.top+6)});
+ const w=Math.min(Z.w[m]||Z.w.kv1,Math.round(R.L.g.w*(Z.maxR||.4)));return{x:e,y:Math.round(top),w,h:Math.max(80,Math.round(R.L.g.H-top-e)),gap:Z.gap||10}}
+function infoPane(R,x){if(!R.o.info||!R.infoOn){infoDrop(R);return}let c=null;try{c=R.o.info(x.p,x.i)}catch(e){console.error("kitRing info",e)}if(c==null||c===""){infoDrop(R);return}
+ const B=infoBox(R);let p=R.info;const fresh=!p;if(!p){p=document.createElement("div");p.className="dlg kpanel kring-info";p.setAttribute("data-kring-info","");R.L.appendChild(p);R.info=p}
+ p.style.cssText=`left:${B.x}px;top:${B.y}px;width:${B.w}px;max-height:${B.h}px`;const sc=p.querySelector(".kring-ib"),st=sc?sc.scrollTop:0;
+ const b=document.createElement("div");b.className="kring-ib";if(typeof c==="string")b.innerHTML=c;else b.appendChild(c);p.replaceChildren(b);if(!fresh)b.scrollTop=st;
+ p.onpointerdown=e=>e.stopPropagation();if(fresh&&!calm())p.animate([{opacity:0,transform:"translateX(-16px)"},{opacity:1,transform:"none"}],{duration:260,easing:E})}
+function infoDrop(R){if(R&&R.info){R.info.remove();R.info=null}}
+function ringBg(o){try{const t=o.tabs&&o.tabs.find(t=>t.on&&t.bg);const b=o.bg||(t&&t.bg);return typeof b==="function"?b():b}catch(e){return o.bg}}
 function acts(R,x){let G=[];try{G=dfData(x.i)||[]}catch(e){}return G.filter(g=>g.acts&&g.acts.length).map(g=>({k:g.k,n:g.n,acts:g.acts}))}
 /* the person she talks to = the game's OWN focus-view flow (jdfv: DF.p / DF.F, dfTap → dfRun → dfAfter; an event frame about this person (Q, e.g. «Trò chuyện» topics)
    plays in the same focus: its lines in the kit speech bubble, its answers as thẻ gỗ on the right). The ring is that view's FIGURE + PICKER (adapter F below);
    the old kitFocus figure view is not opened while the ring holds the person (ONE figure on the scene). On-figure mini-games: F.play → null = the plain result (game layer later, KK44). */
-function personPick(R,x,G){closePk(R);R.who=x;focusTag(R,x);
+function personPick(R,x,G){closePk(R);R.who=x;infoPane(R,x);if(R.info&&R.infoH!=null&&Math.abs(R.info.offsetHeight-R.infoH)>2){const n=R.nPk;R.infoH=R.info.offsetHeight;reyield(R,n,true).then(()=>{if(CUR===R&&R.who===x&&R.sel>=0)focusTag(R,x)})}focusTag(R,x);
  if(R.o.acts){let A=[];try{A=R.o.acts(x)||[]}catch(e){console.error("kitRing acts",e)}const others=R.slots[R.sel].__g.members.filter(y=>y!==x).map(y=>boxOf(R,y));
   R.repick=()=>personPick(R,x);R.pk=pickOpen(R,Object.assign({host:R.L,anchor:unionBox(R),avoid:others,side:"r",dismiss:false,noLap:true},A.length&&A[0].acts?{groups:A}:{acts:A},{onPick:id=>{const fn=R.o.onPick;close(true);if(fn)try{fn(x.i,id,x.p)}catch(e){console.error("kitRing pick",e)}}}));return R.pk}
  try{if(typeof DF==="object"&&DF){if(!R.tk||DF.F!==R.F){const tk={};R.tk=tk;DF.tk=tk}DF.p=x.p;DF.i=x.i;popIdx=x.i;DF.F=R.F=adapter(R,x)}}catch(e){console.error("kitRing DF",e)}
@@ -254,13 +295,13 @@ function adapter(R,x){const F={get el(){return R.L},get figEl(){return x.el&&x.e
    R.tl=typeof kitTypeLine==="function"?kitTypeLine(st,l.text):(st.textContent=l.text,{done:true,finish(){}});if(!calm())b.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:200,fill:"both"})};
   const next=e=>{if(e){e.stopPropagation();e.preventDefault()}if(R.tl&&!R.tl.done){R.tl.finish();return}k++;if(k<L.length){show();return}R.L.removeEventListener("pointerup",next,true);R.saying=0;b.remove();R.say=null;o.onDone&&o.onDone()};
   R.L.addEventListener("pointerup",next,true);show()},
- choices(list,cb){closePk(R);R.repick=()=>F.choices(list,cb);R.pk=pickOpen(R,{host:R.L,anchor:unionBox(R),side:"r",noLap:true,acts:(list||[]).map(a=>({id:a.id,n:a.n,pic:a.pic||"",word:a.word||"",ton:a.ton||"",off:!!a.off,why:a.why||""})),dismiss:false,onPick:id=>{closePk(R);cb&&cb(id);setTimeout(()=>{showQ()},60)}})},
+ choices(list,cb){closePk(R);R.repick=()=>F.choices(list,cb);R.pk=pickOpen(R,{host:R.L,anchor:unionBox(R),side:"r",noLap:true,acts:(list||[]).map(a=>({id:a.id,n:a.n,pic:a.pic||"",word:a.word||"",ton:a.ton||"",off:!!a.off,why:a.why||"",src:a.src,line:a.line,duoc:a.duoc,mat:a.mat,proof:a.proof,tag:a.tag||"",info:a.info})),dismiss:false,onPick:id=>{closePk(R);cb&&cb(id);setTimeout(()=>{showQ()},60)}})},
  setGroups(G){if(CUR!==R||R.sel<0||R.who!==x||R.saying)return;if(typeof Q!=="undefined"&&Q.length&&!heldBy(R))return;personPick(R,x,(G||[]).filter(g=>g.acts&&g.acts.length))},
  react(o){try{const ln=o&&o.line;if(!ln)return;const b=sayBox(R,x);b.innerHTML=`<span class="kring-st">${esc(ln)}</span>`;if(!calm())b.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.85},{opacity:0}],{duration:2600,fill:"both"}).onfinish=()=>{if(R.say===b&&!R.saying){b.remove();R.say=null}}}catch(e){}},
  open(){},close(){if(CUR===R&&R.sel>=0)back(R)},destroy(){closePk(R)}};return F}
 function dfLeave(R){try{if(typeof DF==="object"&&DF&&R.F&&DF.F===R.F){const tk=R.tk;R.F=null;R.tk=null;if(typeof dfClosed==="function")dfClosed(tk)}}catch(e){}if(R.say){R.say.remove();R.say=null}R.saying=0}
 /* group focus: «Đứng nghe» + «Nói với …» per member */
-function groupPick(R){closePk(R);dfLeave(R);R.who=null;const s=R.slots[R.sel],M=s.__g.members;if(R.nPk!==1+M.length){reyield(R,1+M.length).then(()=>{if(CUR===R&&R.sel>=0&&!R.who)groupPick(R)});return}const face=p=>{try{const f=kitFace(p.ref||p);return f&&f.src||""}catch(e){return""}};
+function groupPick(R){closePk(R);dfLeave(R);R.who=null;infoDrop(R);const s=R.slots[R.sel],M=s.__g.members;if(R.nPk!==1+M.length){reyield(R,1+M.length).then(()=>{if(CUR===R&&R.sel>=0&&!R.who)groupPick(R)});return}const face=p=>{try{const f=kitFace(p.ref||p);return f&&f.src||""}catch(e){return""}};
  const nm=p=>{const q=p.ref||p;try{return typeof kitIsKnown==="function"&&!kitIsKnown(q)&&typeof kitUnkName==="function"?kitUnkName(q):(q.name||p.name)}catch(e){return p.name}};
  const list=[{id:"listen",n:"Đứng nghe",pic:typeof kitActArt==="function"&&(kitActArt("Nghe ngóng")||{}).src||"",word:"",ton:""},...M.map((x,k)=>({id:"m"+k,n:"Nói với "+nm(x.p),pic:face(x.p),word:"",ton:""}))];
  const a=M.map(x=>boxOf(R,x));const all={x:Math.min(...a.map(b=>b.x)),y:Math.min(...a.map(b=>b.y)),w:0,h:0};all.w=Math.max(...a.map(b=>b.x+b.w))-all.x;all.h=Math.max(...a.map(b=>b.y+b.h))-all.y;
@@ -270,7 +311,7 @@ function listen(R){const s=R.slots[R.sel],M=s.__g.members;const nm=p=>{const q=p
 /* a member STEPS OUT of the group toward her: she comes forward, the others dim and draw back */
 async function stepOut(R,x){if(R.busy)return;R.busy=1;try{closePk(R);const s=R.slots[R.sel],M=s.__g.members;
  const ps=[];M.forEach(y=>{if(y===x)return;const t=(y.lift?`translateY(${-y.lift}px) `:"")+`translateX(${(y.cx<x.cx?-1:1)*y.fw*.12}px) scale(.94)`;ps.push(anim(y.el,t,420));if(!calm())y.dim.animate([{opacity:0},{opacity:1}],{duration:420,fill:"forwards"}).onfinish=()=>{y.dim.style.opacity="1"};else y.dim.style.opacity="1"});
- x.el.style.zIndex="9";ps.push(anim(x.el,`scale(1.06)`,460));/* the plaques are placed on the cluster as it ENDS (every member's move done) */await Promise.all(ps);await reyield(R,personN(R,x));
+ x.el.style.zIndex="9";ps.push(anim(x.el,`scale(1.06)`,460));/* the plaques are placed on the cluster as it ENDS (every member's move done) */await Promise.all(ps);/* §104.7: the member who steps out gets the LEFT info pane → the cluster re-yields into the room between pane and board */const io=!!R.o.info&&!R.o.groups;R.infoOn=io;if(io)infoPane(R,x);await reyield(R,personN(R,x),io);
  /* boxOf reads the member box unscaled: correct for the step-out scale */personPickScaled(R,x,1.06);R.repick=()=>personPickScaled(R,x,1.06)}finally{R.busy=0}}
 function personPickScaled(R,x,k){const fw=x.fw,fh=x.fh,l=x.left,lf=x.lift||0;x.left=l-(fw*(k-1))/2;x.lift=lf+fh*(k-1);x.fw=fw*k;x.fh=fh*k;try{personPick(R,x)}finally{x.left=l;x.fw=fw;x.fh=fh;x.lift=lf}}
 /* RING-BUILD-4 WATCH (one 250 ms check while the ring is open):
@@ -292,7 +333,7 @@ function yieldCard(R){if(CUR!==R||!R.W)return;const W=R.W;W.getAnimations().forE
  try{const c=cardBox();if(c){const L=R.L.getBoundingClientRect();const vis=e=>{for(let n=e;n&&n!==R.L;n=n.parentElement){const k=getComputedStyle(n);if(k.visibility==="hidden"||k.display==="none"||+k.opacity<.05)return false}return true};
   const F=[];R.slots.forEach(s=>{if(!vis(s))return;s.__g.members.forEach(x=>{if(!vis(x.el))return;const r=x.el.getBoundingClientRect(),o=x.f.ob;F.push({x:r.left+o.l*r.width,y:r.top+o.t*r.height,w:(o.r-o.l)*r.width,h:(o.b-o.t)*r.height})})});
   const hit=(a,b)=>Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)>.5&&Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)>.5;const C={x:c.left-6,y:c.top-6,w:c.width+12,h:c.height+12};
-  if(F.length&&F.some(f=>hit(f,C))){const T=[C];R.L.querySelectorAll(".kring-x button,.kring-ar,.kring-tabs .pct,.kpk .kpk-b,.kpk .kpk-tabs .pct,.kring-say").forEach(e=>{if(!vis(e))return;const r=e.getBoundingClientRect();if(r.width>4)T.push({x:r.left,y:r.top,w:r.width,h:r.height})});
+  if(F.length&&F.some(f=>hit(f,C))){const T=[C];R.L.querySelectorAll(".kring-x button,.kring-ar,.kring-tabs .pct,.kpk .kpk-b,.kpk .kpk-tabs .pct,.kring-say,.kring-info").forEach(e=>{if(!vis(e))return;const r=e.getBoundingClientRect();if(r.width>4)T.push({x:r.left,y:r.top,w:r.width,h:r.height})});
    const ux0=Math.min(...F.map(f=>f.x)),ux1=Math.max(...F.map(f=>f.x+f.w)),uy0=Math.min(...F.map(f=>f.y)),uy1=Math.max(...F.map(f=>f.y+f.h));
    const ok=G=>G.every(f=>f.x>=L.left+2&&f.x+f.w<=L.right-2&&T.every(t=>!hit(f,t)));
    const sh=[C.x+C.w-ux0,-(ux1-C.x)].filter(d=>R.sel<0||d<0).sort((a,b)=>Math.abs(a)-Math.abs(b)).find(d=>ok(F.map(f=>Object.assign({},f,{x:f.x+d}))));
@@ -300,18 +341,19 @@ function yieldCard(R){if(CUR!==R||!R.W)return;const W=R.W;W.getAnimations().forE
    else{const k=Math.max(.4,Math.min(1,(C.y-2-uy0)/Math.max(1,uy1-uy0))),ox=(ux0+ux1)/2;to=`scale(${k.toFixed(3)})`;org=`${(ox-L.left).toFixed(1)}px ${(uy0-L.top).toFixed(1)}px`}}}}catch(e){console.error("kitRing card",e)}
  W.style.transformOrigin=org||po||"";W.style.transform=to;if(to!==prev&&!calm())W.animate([{transform:prev||"none",transformOrigin:po||org||"50% 0"},{transform:to||"none",transformOrigin:org||po||"50% 0"}],{duration:260,easing:E});if(!to)W.style.transformOrigin=""}
 /* back to the ring */
-async function back(R,quick){closePk(R);dfLeave(R);const i=R.sel;if(i<0)return;R.busy=1;try{const s=R.slots[i];R.sel=-1;
+async function back(R,quick){closePk(R);dfLeave(R);infoDrop(R);R.infoOn=false;const i=R.sel;if(i<0)return;R.busy=1;try{const s=R.slots[i];R.sel=-1;
  R.repick=null;s.__g.members.forEach(y=>{y.el.getAnimations().forEach(a=>a.cancel());y.dim.getAnimations().forEach(a=>a.cancel());y.el.style.transform=y.lift?`translateY(${-y.lift}px)`:"";y.el.style.zIndex=""});
  R.slots.forEach(o=>o.getAnimations().forEach(a=>a.cancel()));[R.arL,R.arR,R.tabs].forEach(b=>b.getAnimations().forEach(a=>a.cancel()));
  const from=s.style.transform;place(R);const to=s.style.transform;if(!quick&&!calm()){s.animate([{transform:from},{transform:to}],{duration:420,easing:E});R.slots.forEach((o,k)=>{if(k!==i)o.animate([{opacity:0},{opacity:1}],{duration:320,delay:120,fill:"backwards"})})}yieldCard(R)}finally{R.busy=0}}
-function close(now){const R=CUR;if(!R)return;CUR=null;clearInterval(R.watch);document.body.classList.remove("kring-on");cancelAnimationFrame(raf);closePk(R);dfLeave(R);try{if(kitScene.cur&&kitScene.cur.L===R.L)kitScene.close(!!now);else R.L.remove()}catch(e){try{R.L.remove()}catch(_){}}}
+function close(now){const R=CUR;if(!R)return;CUR=null;clearInterval(R.watch);infoDrop(R);document.body.classList.remove("kring-on");cancelAnimationFrame(raf);closePk(R);dfLeave(R);try{if(kitScene.cur&&kitScene.cur.L===R.L)kitScene.close(!!now);else R.L.remove()}catch(e){try{R.L.remove()}catch(_){}}}
 const kitRing=window.kitRing={open,close,groupsOf,get cur(){return CUR},
+ /* §104.7c swap the scene picture in place (C's painted backdrop arrives, a season / time change) */setBg:u=>{try{const b=CUR&&CUR.L.querySelector(".kscn-bg");if(b&&u)b.style.backgroundImage=`url('${String(u).replace(/'/g,"%27")}')`}catch(e){}},infoBox:()=>CUR&&CUR.info?CUR.info.getBoundingClientRect():null,
  turnBy:d=>CUR&&turnBy(CUR,d),turnTo:i=>CUR&&turnTo(CUR,i),focus:()=>CUR&&focus(CUR),back:()=>CUR&&back(CUR),setMode:m=>CUR&&setMode(CUR,m),pick:i=>{const P=CUR&&CUR.pk;return P},
  front:()=>CUR?front(CUR):-1};
 /* ---------- wiring (prototype): a crowded place visit opens the ring over the place stage ---------- */
 function wants(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||!S||S.dead||(typeof Q!=="undefined"&&Q.length))return false;const V=S.visit;if(!V||V.k==="home")return false;
- return V.people.filter(ringable).length>=KIT_RING.min&&(typeof tab==="undefined"||tab==="act")}catch(e){return false}}
-kitRing.wants=wants;
+ return V.people.filter(ringable).length>=KIT_RING.min&&!!ringPlan(V.people)&&(typeof tab==="undefined"||tab==="act")}catch(e){return false}}
+kitRing.wants=wants;kitRing.plan=ringPlan;
 /* the person held by the ring IS on the scene: the game's encounter flow (jdfv showModal) plays her event frames in the ring focus even when her stage token is folded («+N») under the ring */
 if(typeof dfHasFig==="function"){const h0=dfHasFig;dfHasFig=window.dfHasFig=function(i){try{if(CUR&&CUR.sel>=0&&CUR.who&&CUR.who.i===i&&CUR.F&&DF.F===CUR.F)return true}catch(e){}return h0.apply(this,arguments)}}
 if(typeof goTo==="function"){const g0=goTo;goTo=window.goTo=function(k){const r=g0.apply(this,arguments);try{if(k!=="home"){const V=S.visit;let n=0;const tick=()=>{if(S.visit!==V||kitRing.cur||++n>240)return;/* a walk encounter / place event (Q) first: the ring opens when its frame is done */if(wants()&&document.getElementById("modal").hidden)open({mode:KIT_RING.mode0||"person"});else setTimeout(tick,250)};setTimeout(tick,60)}}catch(e){console.error("kitRing wire",e)}return r}}
@@ -328,12 +370,23 @@ function modalPeople(){const M=document.getElementById("modal");if(!M||M.hidden)
   let who=b.__kwho||null;if(!who)try{const kan=b.querySelector(".kan"),pp=kitOptPic(typeof kpActName==="function"&&kan?kpActName(kan):txt(kan),b);who=pp&&pp.who}catch(e){}
   if(!who||typeof who!=="object")return null;out.push({b,who})}
  return {M,g,list:out,back:aside[0]||null}}
-function modalRing(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||(CUR&&CUR.o.modal))return;const P=modalPeople();if(!P)return;const M=P.M;
+/* WHISPER-TGT (law 9 / 11, every person-picker frame): a NIGHT frame (cls «night»: the pillow talk) keeps its own night picture
+   (kitEvBanner, the same picture the frame shows) — the bedchamber, not the place by day, and «Chọn» carries the card's own odds word (the first ladder word KIT_ODDS in its line; none = no chip) */
+function ringBgM(M){try{const m=typeof Q!=="undefined"&&Q[0];if(m&&m.cls==="night"&&typeof kitEvBanner==="function"){const e=kitEvBanner(m);if(e&&e.src)return e.src}}catch(e){}return undefined}
+/* the «Chọn» plaque picture (law 11, every person-picker ring; before: the empty .kfoc-ph square): the frame's own act picture (Q item `rpic`, e.g.
+   night2 whisper → act-thi-tham-noi-xau-h) → the frame's event picture when it is on the CDN → that person's own portrait. Never empty. */
+function ringPic(who){try{const m=typeof Q!=="undefined"&&Q[0]||{};if(m.rpic)return m.rpic;
+  if(typeof kitEvBanner==="function"){const e=kitEvBanner(m);if(e&&e.src&&(typeof kitOptOnCdn!=="function"||kitOptOnCdn(e.src)))return e.src}
+  const f=who&&(typeof pv==="function"&&who.name&&!("fond" in who)?pv(who):typeof kitFace==="function"?kitFace(who):null);return f&&f.src||""}catch(e){return""}}
+/* KIT §98.1 ACT CARD (KK93 review/kit-act-card): the plaque's ROW SOURCE = its card button (src) + the raw option line it was built from (line) */
+function ringLine(b){try{const m=typeof Q!=="undefined"&&Q[0];const o=m&&m.opts&&b&&b.dataset&&b.dataset.m!=null?m.opts[+b.dataset.m]:null;return o&&typeof o.x==="string"?o.x:""}catch(e){return""}}
+function ringWord(b,sub){try{if(typeof KIT_ODDS==="undefined")return"";const s=txt(b.querySelector(".kodm"))+" "+(sub||"");let at=-1,w="";for(const k of KIT_ODDS){const i=s.indexOf(k);if(i>=0&&(at<0||i<at||(i===at&&k.length>w.length))){at=i;w=k}}return w}catch(e){return""}}
+function modalRing(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||(CUR&&CUR.o.modal))return;const P=modalPeople();if(!P||!kitWheelFits(P.list.length))return;/* WHEEL CAP: more people → the frame's own face-card list */const M=P.M;
  const m=typeof Q!=="undefined"&&Q[0]||{};const title=txt(M.querySelector(".kptitle,h2,h3"))||String(m.title||"").replace(/<[^>]*>/g,"");
  const lead=txt(M.querySelector(".mtx,.mbody>p,p"));const tabs=[...M.querySelectorAll(".pctabs .pct")].map(t=>({label:txt(t),on:t.classList.contains("on"),fn:()=>{M.classList.remove("kring-held");t.click();setTimeout(modalRing,150)}}));
  M.classList.add("kring-held");
- open({people:P.list.map(x=>({ref:x.who,name:x.who.name,kind:"pick"})),title,sub:lead.length>90?lead.slice(0,88)+"…":lead,tabs,modal:1,
-  acts:x=>{const b=P.list[x.i].b;const sub=txt(b.querySelector(".kad,.kas,.kasub,small"));return [{id:"go",n:"Chọn",word:"",ton:"",off:!!b.disabled,why:b.disabled?(b.title||sub):"",info:sub}]},
+ open({people:P.list.map(x=>({ref:x.who,name:x.who.name,kind:"pick"})),title,sub:lead.length>90?lead.slice(0,88)+"…":lead,tabs,modal:1,bg:ringBgM(M)/* KK93 merge fix: the night-frame bg helper had the SAME name as ringBg(o) (tab scenes) and replaced it */,
+  acts:x=>{const b=P.list[x.i].b;const sub=txt(b.querySelector(".kad,.kas,.kasub,small"));return [{id:"go",n:"Chọn",word:ringWord(b,sub),pic:ringPic(P.list[x.i].who),src:b,line:ringLine(b),ton:"",off:!!b.disabled,why:b.disabled?(b.title||sub):"",info:sub}]},
   onPick:i=>{M.classList.remove("kring-held");P.list[i].b.click()},
   onClose:()=>{M.classList.remove("kring-held");const x=P.back||M.querySelector(".kit-x,.mx");if(x)x.click()}}).then(R=>{if(!R)M.classList.remove("kring-held")})}catch(e){console.error("kitRing modal",e);try{document.getElementById("modal").classList.remove("kring-held")}catch(_){}}}
 /* the frame is watched, not wrapped (showModal is re-wrapped at run time by later layers): any change of #modal → one check on the next frames */
@@ -343,7 +396,8 @@ kitRing.modalPeople=modalPeople;kitRing.ringable=ringable;
 /* ---------- §104.2 wiring B REMOVED (KK85, owner 29/11 ~17:50Z on Hậu cung › Phi tần «‹ tên · i/n ›»: «cái danh sách hồi xưa đâu, danh sách hồi xưa xem còn dễ hơn á»):
    every face strip pager() is the old kit LIST again (j15 .pstrip: all faces in one row, tap a face = her card); no strip → ring button. Rings stay for pickers / stage / groups. ---------- */
 /* ---------- §104.2 wiring C: the place stage — a tapped stage figure / rail person opens the ring at that person (any count; the old token pop-up card does not open) ---------- */
-function stageRing(idx){try{const P=typeof curPeople==="function"?curPeople():[];const p=P[idx];if(!p||!ringable(p))return false;open({mode:"person",people:P,at:idx}).then(R=>{if(R&&R.list.length)setTimeout(()=>{if(CUR===R&&R.sel<0&&front(R)===R.list.findIndex(x=>x.i===idx))focus(R)},700)});return true}catch(e){return false}}
+function stageRing(idx){try{const P=typeof curPeople==="function"?curPeople():[];const p=P[idx];if(!p||!ringable(p))return false;const pl=ringPlan(P);if(!pl||P.filter(ringable).length<(KB().minWheel||0))return false;/* WHEEL CAP: too many people and groups → the old figure view; fewer than BAL.kring.minWheel (1–2) → her plain kit card (the old figure view) */
+ open({mode:pl,people:P,at:idx}).then(R=>{if(R&&R.list.length&&pl==="person")setTimeout(()=>{if(CUR===R&&R.sel<0&&front(R)===R.list.findIndex(x=>x.i===idx))focus(R)},700)});return true}catch(e){return false}}
 kitRing.stageRing=stageRing;
 /* the stage figure tap enters jdfv's focus view (dfOpen): with the ring wired, the ring holds her instead (ONE figure view) */
 if(typeof dfOpen==="function"){const do0=dfOpen;dfOpen=window.dfOpen=function(i){try{if(KIT_RING.wire&&!window.__bot&&!window.__kringOff&&!CUR&&S&&S.visit&&typeof i==="number"&&stageRing(i))return}catch(e){}return do0.apply(this,arguments)}}

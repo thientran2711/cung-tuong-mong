@@ -49,7 +49,7 @@ function hang(pc,k=0){if(!pc.isConnected)return;try{if(pc.__kp){pc.__kp.destroy(
 function entry(){const st=document.getElementById("stage"),t=document.getElementById("sc-t");if(!st||!t||!st.getClientRects().length)return false;
  const B=[...t.querySelectorAll(":scope>button")];if(!B.length){if(st.__kpcK){st.__kpcK="";const P=kitPick.current();if(P&&P.host===st)P.destroy()}return false}const key=B.map(b=>b.outerHTML).join("");
  const P0=kitPick.current();if(st.__kpcK===key&&P0&&P0.host===st&&P0.open)return true;st.__kpcK=key;
- const acts=B.map((b,i)=>{const c=b.cloneNode(true);const sm=c.querySelector("small");const ton=sm?T(sm).replace(/^Tốn\s*/,""):"";if(sm)sm.remove();return {id:String(i),n:T(c)||"Đi",pic:"",word:"",ton,off:!!b.disabled,why:b.disabled?"Chưa làm được":"",info:""}});
+ const acts=B.map((b,i)=>{const c=b.cloneNode(true);const sm=c.querySelector("small");const ton=sm?T(sm).replace(/^Tốn\s*/,""):"";if(sm)sm.remove();return {id:String(i),n:T(c)||"Đi",pic:"",word:"",ton,off:!!b.disabled,why:b.disabled?"Chưa làm được":"",info:"",src:b.outerHTML/* KK93 act card */}});
  const go=(k=0)=>{const sr=st.getBoundingClientRect();if(!sr.width||!sr.height){if(k<30)setTimeout(()=>go(k+1),100);return}
   const avoid=[...st.querySelectorAll(".tok,.kstg-fig,.kfig")].filter(x=>x.getClientRects().length).map(x=>{const r=x.getBoundingClientRect();return {x:r.left-sr.left,y:r.top-sr.top,w:r.width,h:r.height}});
   const nm=parseFloat(getComputedStyle(st).getPropertyValue("--kpnh"))||40;const A={x:sr.width*.5-10,y:nm+4,w:20,h:Math.max(160,sr.height*.6)};
