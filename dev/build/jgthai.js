@@ -31,7 +31,7 @@ if(typeof oSee==="function"){const o0=oSee;oSee=function(t,ps){const r=o0.apply(
    ngự y's monthly visit (jpregroads pgCareVisit pool). */
 function gtSoatL(p){const tk=key(p);return (p.inv||[]).filter(e=>e&&e.t==="xa"&&e.by!==tk)}
 function gtSoat(p,e){const ix=(p.inv||[]).indexOf(e);if(ix<0)return"";p.inv.splice(ix,1);e.t=null;try{if(typeof ilGone==="function")ilGone(p,e,"evid")}catch(x){}
- const g=e.by?byKey(e.by):null;let x="";if(g&&g!==p){let n="";try{n=typeof pgGain==="function"?pgGain(p,g,G().ev):(evA(p,g,G().ev)?`${G().ev} chứng cứ`:"")}catch(z){}if(n)x=`, ${nmP(p)} nắm thêm ${n} về ${g===S?"ngươi":g.name}`}
+ const g=e.by?byKey(e.by):null;let x="";if(g&&g!==p){let n="";try{n=typeof pgGain==="function"?pgGain(p,g,G().ev,chOfDeed("musk")):(evA(p,g,G().ev,chOfDeed("musk"))?`${G().ev} chứng cứ`:"")}catch(z){}if(n)x=`, ${nmP(p)} nắm thêm ${n} về ${g===S?"ngươi":g.name}`}
  return `tìm thấy ${iname(e)} tẩm xạ hương trong rương ${me(p)?"của ngươi":"của "+p.name} (${g?(g===S?"do ngươi tặng":"do "+g.name+" tặng"):"không rõ ai tặng"}), đem đi làm tang vật${x}`}
 window.gtSoat=gtSoat;window.gtSoatL=gtSoatL;
 if(typeof taintHit==="function"){const h0=taintHit;taintHit=function(p,e){try{if(e&&e.t==="xa"&&p&&p.preg&&!p.fake&&gtOn(p)>=2&&gtSoatL(p).includes(e)&&roll(oSee(p,true))){

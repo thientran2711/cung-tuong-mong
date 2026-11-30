@@ -92,6 +92,10 @@ async function pick(p,name){const b=await p.$(`#modal button.opt:has-text("${nam
    if(!pgCareOn(u))f.push('NPC did not hire care');else if(500-ub!==pgCareCost(u))f.push('NPC care bạc '+(500-ub));
    Object.assign(u,{hidden:true,dkeys:[],kqBy:{}});intelAdd(u,{k:"preg",kind:"secret",txt:"x"},{by:"me",how:"t"});
    if(!(u.wrongs||[]).some(d=>d.k==="hidepreg"))f.push('NPC hidden: no deed');if(chReady(S,u)!=="kq")f.push('NPC hidden: she is not ready to accuse kq ('+chHave(S,u,"kq")+'/'+chNeed(u,"kq")+') ready '+chReady(S,u));
+   /* E2-NIGHT-FLOW-2 (RV-E2-22 item 2, law 6a): the khi quân pieces go to «kq» even when she also holds a NEWER deed of another charge
+      (a random NPC with a tư thông deed after the hidden pregnancy took them: «not ready to accuse kq (0/3)», flaky by world) */
+   {S.evc={};S.evq={};u.ev=0;Object.assign(u,{wrongs:[],dw:0,dws:0,schemes:0,dkeys:[],kqBy:{}});deedOnce(u,"kq:"+u.pregWk,"hidepreg",null,"giấu long thai, khi quân");deedAdd(u,"tryst",null,null,"tư thông");
+    S.intel[u.id]=[];intelAdd(u,{k:"preg",kind:"secret",txt:"x"},{by:"me",how:"t"});if(chReady(S,u,"kq")!=="kq")f.push('NPC hidden + newer tư thông deed: kq pieces went elsewhere ('+chHave(S,u,"kq")+'/'+chNeed(u,"kq")+') '+JSON.stringify(chStore(S,u)))}
    const mm=(S.men||[]).find(x=>x.alive);if(mm){Object.assign(u,{trueFather:mm.id,affair:mm.id});if(!j78facts(u).some(x=>x.k==="father"))f.push('no j78 father fact');}
    return f});
   r.forEach(F);

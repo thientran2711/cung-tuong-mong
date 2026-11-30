@@ -53,7 +53,7 @@ function pgCareStart(p,q){p=p||S;if(!p.preg)return"";p.pgCare={w:p.pregWk,at:wk(
 window.pgCareX=pgCareX;window.pgCareOn=pgCareOn;window.pgCareBuyer=pgCareBuyer;window.pgCareCost=pgCareCost;window.pgCareX2=pgCareX2;window.pgCareG=pgCareG;window.pgCareR=pgCareR;window.pgCareStart=pgCareStart;window.pgCanCare=pgCanCare;window.pgDocN=pgDocN;window.pgXw=pgXw;
 
 /* what a holder really gained (jcharge evA: a found item may be a piece OR a witness, law 6a): «N chứng cứ» / «N nhân chứng» */
-function pgGain(h,t,n){const e0=evG(h,t);let got=0;try{got=evA(h,t,n)}catch(e){}const d=evG(h,t)-e0,w=Math.max(0,got-d);
+function pgGain(h,t,n,c){const e0=evG(h,t);let got=0;try{got=evA(h,t,n,c)}catch(e){}/* E2-NIGHT-FLOW-2 (law 6a): c = the charge these pieces prove (jcharge one evidence write); without it a holder's older deed (e.g. tư thông) took them */const d=evG(h,t)-e0,w=Math.max(0,got-d);
  return [d>0?`${d} chứng cứ`:"",w>0?`${w} nhân chứng`:""].filter(Boolean).join(" và ")}
 /* ---------- 2. KHI QUÂN: a hidden pregnancy found out ---------- */
 function pgKqOn(p){return !!(p&&p.preg&&!p.fake&&p.pregWk!=null)}
@@ -61,7 +61,7 @@ function pgKqOn(p){return !!(p&&p.preg&&!p.fake&&p.pregWk!=null)}
 function pgKqFound(p,f,how){if(!S||!pgKqOn(p)||!f||f===p)return"";if(f!==S&&(f.alive===false||f.out))return"";if(p===S&&S.dead)return"";
  try{deedOnce(p,"kq:"+p.pregWk,"hidepreg",null,"giấu long thai, khi quân")}catch(e){return""}
  p.kqBy=p.kqBy||{};const fk=key(f);if(p.kqBy[fk]===p.pregWk)return"";p.kqBy[fk]=p.pregWk;
- if(p===S)S.pgHW=0;const got=pgGain(f,p,chNeed(p,"kq"))||"chưa đủ chứng cứ";
+ if(p===S)S.pgHW=0;const got=pgGain(f,p,chNeed(p,"kq"),"kq")||"chưa đủ chứng cứ";
  let t="";if(p===S)t=`<span class="r">${f.name} ${how} — biết ngươi giấu thai: tội khi quân giấu thai (${chTierN(S,"kq")}), ${f.name} nắm ${got}.</span>`;
  else if(f===S)t=`Ngươi ${how}: ${p.name} giấu thai — tội khi quân giấu thai (${chTierN(p,"kq")}), ngươi nắm ${got}.`;
  if(t){try{log(t)}catch(e){}}return t}
@@ -78,7 +78,7 @@ if(typeof pregMonthP==="function"){const m0=pregMonthP;pregMonthP=function(p){co
 /* her Tai mắt learn an NPC's secret (j78 intelAdd): a hidden pregnancy → Khi quân pieces; the true father → Tư thông pieces */
 if(typeof intelAdd==="function"){const i0=intelAdd;intelAdd=function(v,f){const r=i0.apply(this,arguments);try{if(v&&v!==S&&f){
   if(f.k==="preg"&&v.hidden)pgKqFound(v,S,"nhờ tai mắt biết");
-  if(f.k==="father"&&v.preg&&v.trueFather){v.fsBy=v.fsBy||{};if(v.fsBy.me!==v.pregWk){v.fsBy.me=v.pregWk;const g=pgGain(S,v,BAL.pgRd.father.ev);if(g)log(`Tai mắt biết cha thật của thai trong bụng ${v.name}: ngươi nắm thêm ${g} (tư thông).`)}}}}catch(e){console.error("pg intel",e)}return r};window.intelAdd=intelAdd}
+  if(f.k==="father"&&v.preg&&v.trueFather){v.fsBy=v.fsBy||{};if(v.fsBy.me!==v.pregWk){v.fsBy.me=v.pregWk;const g=pgGain(S,v,BAL.pgRd.father.ev,chOfDeed("tryst"));if(g)log(`Tai mắt biết cha thật của thai trong bụng ${v.name}: ngươi nắm thêm ${g} (tư thông).`)}}}}catch(e){console.error("pg intel",e)}return r};window.intelAdd=intelAdd}
 
 /* ---------- monthly (host only in co-op: rivalsMonth) ---------- */
 function pgBuyOne(p){/* the most hostile rival with the bạc pays off the physician who cares for p */
