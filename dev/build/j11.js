@@ -184,7 +184,13 @@ async function pxScene(){if(!S||RM||!OPT.fxon){if(PX.app)PX.app.canvas.style.dis
  for(const p of PX.parts)p.destroy();PX.parts=[];/* KIT §102.6 (KK38, RV-OB-NGOAICUNG iPad Khuê phòng buổi chiều: a FLAT GREY box while the next room picture loaded): the old painting stays until the new one is drawn */PX.oldBg=PX.oldBg||[];if(PX.bg){PX.oldBg.push(PX.bg);PX.bg=null}const dropOld=()=>{for(const b of PX.oldBg.splice(0))try{b.destroy({texture:false})}catch(e){}};
  /* ONE backdrop (owner 11/15): the Pixi room copy uses the very picture #scimg shows (kitFloorFit may swap in the portrait painting) */
  const m0=/url\(["']?([^"')]+)["']?\)/.exec(($("scimg")||{}).style?$("scimg").style.backgroundImage||"":"");
- const src=SCIMG[P.sc]?(m0?m0[1]:`img/${SCIMG[P.sc]}.webp`):null;PX.bgSrc=src;PX.src=src;if(src){try{const t=await PIXI.Assets.load(src);if(PX.key!==k||PX.src!==src)return;const sp=new PIXI.Sprite(t);sp.anchor.set(.5);PX.bg=sp;PX.layer.addChildAt(sp,0);dropOld();$("scimg").style.opacity="0"}catch(e){dropOld();$("scimg").style.opacity="1"}}else{dropOld();$("scimg").style.opacity="1"}}
+ const src=SCIMG[P.sc]?(m0?m0[1]:`img/${SCIMG[P.sc]}.webp`):null;PX.bgSrc=src;PX.src=src;if(src){try{const t=await PIXI.Assets.load(src);if(PX.key!==k||PX.src!==src)return;const sp=new PIXI.Sprite(t);sp.anchor.set(.5);PX.bg=sp;PX.layer.addChildAt(sp,0);dropOld();PX.bgTry=0;$("scimg").style.opacity="0"}catch(e){dropOld();$("scimg").style.opacity="1";pxBgRetry(src)}}else{dropOld();$("scimg").style.opacity="1"}}
+/* review/room-bg (owner 29/11 ~19:23Z iPad: «mất cái nền phòng nãy giờ»): a room painting the Pixi copy failed to load (weak line) was never asked again
+   — PX.key kept this buổi's key, and PIXI.Assets keeps the failed promise — so the stage showed the CSS #scimg alone, itself empty after the same
+   failure (jcdn part 3 now retries that one) → the stage's own kit stripes until the next buổi. Now: the same back-off as jcdn (1.5 / 4 / 10 / 30 s,
+   then every 30 s) while that picture is still the stage's; the failed promise is dropped so PIXI asks the line again. */
+function pxBgRetry(src){if(!src)return;PX.bgTry=PX.bgTrySrc===src?(PX.bgTry||0)+1:1;PX.bgTrySrc=src;clearTimeout(PX.bgT);
+ PX.bgT=setTimeout(()=>{if(PX.src!==src||PX.bg)return;if(document.hidden){pxBgRetry(src);return}try{const L=PIXI.Assets.loader;if(L&&L.promiseCache)delete L.promiseCache[src]}catch(x){}PX.key="";try{pxScene()}catch(x){}},[1500,4000,10000,30000][Math.min(PX.bgTry-1,3)])}
 /* celebration bursts are PAINTED sprites on the jfx canvas (kfPx); no code-drawn particles remain in j11 */
 function pxBurst(kind,n){try{const m={gold:"goldpetals",petal:"petals",ash:"ash",red:"ash"}[kind];if(m&&typeof kfPx==="function")kfPx(m)}catch(e){}}
 function pxTick(tk){const d=tk.deltaTime,W=PX.app.screen.width,H=PX.app.screen.height;PX.t+=d/60;
