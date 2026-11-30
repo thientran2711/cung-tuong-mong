@@ -1067,6 +1067,6 @@ E2-N16-BUILD (OD 30/11 ~21:15Z L2965: build ALL 19 rare card-acts; unit 1 = 12 r
 SS-TAG-A (STORY-SPINE step 7, origins 1–5) | review/ss-tag-a | session_01964izCjnVD8oM1RugtMnqA (opus, Foreman D) | DONE review/ss-tag-a 5229f22e → merge into story-spine-b, archived | 30/11 21:55Z
 SS-TAG-B (STORY-SPINE step 7, origins 6–9) | review/ss-tag-b | session_01964izD9fB18qoECWiyCjZW (opus, Foreman D) | DONE review/ss-tag-b d9c6de98 → merge into story-spine-b, archived | 30/11 21:57Z
 F-RV7 (reviewer review/f-item-use-b2 5b89f27a) | reports/F-RV7.md | session_01UV1SziRTL7r4yo6b8GTYVW (opus, FOREMAN F c1) | RUNNING | 30/11 21:46Z
-E2-N23 (TASKS_OPEN N23 toilette mock: check first, finish only what is missing) | review/e2-n23-toilette | session_01DgYSWnBqegvTXXmSv5htuM (opus, Foreman E2 c4) | RUNNING | 30/11 21:48Z
+E2-N23 (TASKS_OPEN N23 toilette mock: check first, finish only what is missing) | review/e2-n23-toilette | session_01DgYSWnBqegvTXXmSv5htuM (opus, Foreman E2 c4) | DONE on review/mock-stage 92e8f54f; upload needs MAIN (archived) | 30/11 21:48Z
 E2-HOME-GUEST-3 (fix RV-E2-34 FAIL: one visit one card, tea at tap + stack count, must-visit both ways, applied deltas, robot dead paths) | review/e2-home-guest (base e2-home-guest-rv2-e2 5f375440) | session_01DgYSWoynfBR6ic2TYXKaoF (opus, Foreman E2 c4) | RUNNING | 30/11 21:48Z
 RV-E2-35 (re-reviewer review/e2-ev-tier7 8c08a2ff) | reports/e2-ev-tier7-rv2-e2.md | session_01DgYSWmW1mhN2YUWxrQXBdm (opus, Foreman E2 c4) | RUNNING | 30/11 22:07Z
