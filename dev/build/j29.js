@@ -35,8 +35,28 @@ function servLearn(s,why){if(!s||s.kn)return;s.kn=1;log(`${why}: biết ${s.name
 (function(){const m0=mkServ;mkServ=function(){const s=m0.apply(this,arguments);servMeta(s);s.kn=0;return s}})();
 /* the monthly pool from Nội vụ phủ: 2-3 of each kind; rivals (higher rank first) take from it too */
 function npool(){S.npool=S.npool||{maid:[],eunuch:[]};return S.npool}
-function refillPool(){const P=npool();for(const r of ["maid","eunuch"]){P[r]=P[r].filter(s=>s&&(s.kept/* law 6c: a servant sent back by the household table stays until someone takes her (j10 srvRehome) */||roll(50)));while(P[r].length<2+R(2)&&roomFor(r))P[r].push(mkServ(r))}}
-function takeFromPool(role){const P=npool();if(!P[role].length)return null;const s=P[role].splice(R(P[role].length),1)[0];if(s){delete s.kept;delete s.went}return s}
+/* review/e2-staff-refill (RV-E2-3 follow-up 1+2, laws 1 / 4 / 6b): the pool is real people and every one has a real way out.
+   - the refill runs at the END of the one servant month (servMonth: every road — palace, servant road j42, outside the palace jkc/jkc2 —
+     runs it, while the endTurn wrapper below was skipped by the j42 / jkc endTurn bypasses, so NPC households drew from a pool that never refilled);
+   - a candidate nobody took stays a month or more, then Nội vụ phủ sends her/him to another palace office (BAL.house.poolGo odds a month);
+     one sent back by a household (kept) waits up to BAL.house.poolWait months, then is sent too; a maid at BAL.srvAge.out leaves the palace (xuất cung);
+     every one who goes is written in S.nvpGone (name, role, age, where, why, month; last BAL.house.poolLog kept), never dropped unseen;
+   - pool people age with everyone (j17 ageYear reads poolServ). */
+const NVP_OFF={maid:["Thượng y cục","Ngự thiện phòng","Hoán y cục","Ngự hoa viên"],eunuch:["Ngự thiện phòng","Kính sự phòng","Ngự hoa viên","Ngự dược phòng"]};
+function poolServ(){if(!S||!S.npool)return[];return(S.npool.maid||[]).concat(S.npool.eunuch||[]).filter(Boolean)}
+function nvpSend(s,why){const H=BAL.house;S.nvpGone=S.nvpGone||[];const to=why==="age"?"":pick(NVP_OFF[s.role]||NVP_OFF.maid);
+ S.nvpGone.push({sid:s.sid,n:s.name,r:s.role,a:s.age,to,why,t:S.turn,from:s.from||""});if(S.nvpGone.length>H.poolLog)S.nvpGone.splice(0,S.nvpGone.length-H.poolLog);
+ try{if(s.fid&&typeof figUsed==="function"&&!(window.COOPW&&COOPW.on&&COOPW.seat==="b")){const U=figUsed();const k=U.indexOf(s.fid);if(k>=0)U.splice(k,1)}}catch(e){}
+ if(s.from&&s.from===key(S))return why==="age"?`${s.name}, người cũ trong cung ngươi, đến tuổi được xuất cung. `:`${s.name}, người cũ trong cung ngươi, được Nội vụ phủ chia sang ${to}. `;return""}
+function refillPool(){const P=npool(),H=BAL.house;let ev="";for(const r of ["maid","eunuch"]){const keep=[];
+  for(const s of (P[r]||[])){if(!s)continue;if(s.keptT==null)s.keptT=S.turn;const wait=S.turn-s.keptT;
+   const why=r==="maid"&&(s.age||0)>=BAL.srvAge.out?"age":s.kept?(wait>=H.poolWait?"wait":""):(wait>=1&&roll(H.poolGo)?"go":"");
+   if(why)ev+=nvpSend(s,why);else keep.push(s)}
+  P[r]=keep;while(P[r].length<H.poolMin+R(H.poolAdd)&&roomFor(r)){const s=mkServ(r);s.keptT=S.turn;P[r].push(s)}}
+ return ev}
+let NP_REF=0;/* set when this month's refill ran inside servMonth; the endTurn wrapper then does not run it twice */
+(function(){const m0=servMonth;servMonth=function(){let ev=m0.apply(this,arguments)||"";try{if(S&&!S.dead&&!(window.COOPW&&COOPW.on&&COOPW.seat==="b")){ev+=refillPool();NP_REF=1}}catch(e){console.error("refillPool",e)}return ev}})();
+function takeFromPool(role){const P=npool();if(!P[role].length)return null;const s=P[role].splice(R(P[role].length),1)[0];if(s){delete s.kept;delete s.went;delete s.keptT;delete s.from}return s}
 /* NPC households fill from the same pool (one rule); she waits if it runs dry */
 function fillStaff(p,free){const [cm,ce]=capOf(p);let [m,e]=hhHas(p);
  const get=r=>free?mkServ(r):takeFromPool(r);
@@ -52,7 +72,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-svlook]");
 function servSellO(p,s,harsh){if(harsh==null)harsh=((p.fired||[]).filter(w=>wk()-w<18).length+1)>=2;return oddsCl(Math.min(qv({tham:55,chuyen:40,lanh:30,nhat:12,trung:4},s,25)+(harsh?15:0)-Math.round(s.loyal/3)+((p.schemes||0)>0?10:0),90))}
 function fireServ(p,s,quietly){const me=p===S;const cost=BAL.house.swapBac;if(p.bac<cost)return"";ap(p,{bac:-cost});p.fired=(p.fired||[]).filter(w=>wk()-w<18);p.fired.push(wk());const harsh=p.fired.length>=2;ap(p,{danh:harsh?-BAL.house.swapTwiceDanh:-BAL.house.swapDanh});
  if(!roll(BAL.house.fireOk)){return me?`Nội vụ phủ chưa duyệt việc trả ${s.name} về. Bạc -${cost}. `:""}
- p.staff.splice(p.staff.indexOf(s),1);const n=takeFromPool(s.role);if(n)p.staff.push(n);/* law 6c: the one sent back is in Nội vụ phủ (the pool), never gone */s.spyFor=s.spyFor==='me'?null:s.spyFor;s.went='';s.kept=1;(npool()[s.role]=npool()[s.role]||[]).push(s);
+ p.staff.splice(p.staff.indexOf(s),1);const n=takeFromPool(s.role);if(n)p.staff.push(n);/* law 6c: the one sent back is in Nội vụ phủ (the pool), never gone */s.spyFor=s.spyFor==='me'?null:s.spyFor;s.went='';s.kept=1;s.keptT=S.turn;s.from=key(p);(npool()[s.role]=npool()[s.role]||[]).push(s);
  /* he may sell what he knows: by trait, loyalty and how he was treated */
  const sell=servSellO(p,s,harsh);let leak="";
  if(roll(sell)){const foes=others(p).filter(x=>x!==p&&(x===S||x.alive)&&danger(x,p)>=netThK(x,"act","feign"));const f=npwPick(foes,x=>danger(x,p))/* npc-purpose G2a: he sells to the one who most wants to harm her (pays best) */;if(f){const g=BAL.eff.j29.evFireServ+((p.schemes||0)>2?BAL.eff.j29.evFireServ_2:0);evA(f,p,g);leak=f===S?` ${s.name} tìm đến cung ngươi, kể chuyện của ${p.name}: chứng cứ ${balSg(g)}.`:me?" Có tin hắn đã bán chuyện của ngươi cho người khác.":""}}
@@ -78,7 +98,7 @@ function servTraitMonth(){let ev="";for(const p of consorts()){for(const s of (p
 /* a trung servant takes the blame when her sent man is caught, at the cost of his own life or freedom */
 (function(){const c0=servCaught;servCaught=function(p,s){if(p===S){const t=(S.staff||[]).find(x=>netIs(x,"loyal")&&x!==s&&x.loyal>=60);if(t&&roll(40)){S.staff.splice(S.staff.indexOf(t),1);servLearn(t,"Nhận tội thay");return `${t.name} đứng ra nhận hết tội thay chủ, bị đưa vào Thận Hình ti. `}}return c0.apply(this,arguments)}})();
 /* her monthly hook */
-(function(){const e0=endTurn;endTurn=function(){const t0=S&&S.turn;const r=e0.apply(this,arguments);try{if(S&&!S.dead&&S.turn!==t0){refillPool();const ev=servTraitMonth();if(ev)log(ev);servPolicy();if(Q.length&&$("modal").hidden)showModal()}}catch(e){}return r}})();
+(function(){const e0=endTurn;endTurn=function(){const t0=S&&S.turn;NP_REF=0;const r=e0.apply(this,arguments);try{if(S&&!S.dead&&S.turn!==t0){if(!NP_REF){const e1=refillPool();if(e1)log(e1)}NP_REF=0;const ev=servTraitMonth();if(ev)log(ev);servPolicy();if(Q.length&&$("modal").hidden)showModal()}}catch(e){}return r}})();
 /* for the measure only: a bot policy (window.__servPolicy = 'fire' looks at every servant and fires greedy and timid ones; 'keep' never fires) */
 function servPolicy(){const pol=window.__servPolicy;if(pol!=="fire")return;for(const s of (S.staff||[]).slice()){if(!s.kn&&S.bac>=BAL.house.lookBac){apply({bac:-BAL.house.lookBac});s.kn=1}if(s.kn&&(netIs(s,"greed")||netIs(s,"timid"))&&S.bac>=BAL.house.swapBac){fireServ(S,s);S.firedN=(S.firedN||0)+1}}}
 (function(){const c0=servCauses;servCauses=function(){const r=c0.apply(this,arguments);try{for(const s of (S.staff||[]))if(s.cause&&s.cause.w===wk()&&roll(50))servLearn(s,`Việc ${s.cause.txt}`)}catch(e){}return r}})();
