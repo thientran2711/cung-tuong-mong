@@ -5,7 +5,7 @@
    Bại), vừa the bạc + Đức paid only when she accepts (written under Thành). Every number = the BAL value through the kit marks (no typed number).
    Reads the PLAQUE ROWS in the DOM (not x, not the hint string). Real game functions; only covSaw is stubbed (her maid saw a deed).
    usage: node dev/test/tmk-warn-witcard.js [index.html] [WxH]   MUTATE=oldhint (the pre-fix covHint) | nokem (kit: «nhưng» back into Bại) → must FAIL */
-const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const WW=require('./lib/witwait');const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const A=process.argv[2]||require('path').join(__dirname,'..','index.html');const URL=/^(file|https?):/.test(A)?A:'file://'+require('path').resolve(A);const MUT=process.env.MUTATE||"";
 const [W,H]=(process.argv[3]||'755x1000').split('x').map(Number);
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:W,height:H}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
@@ -14,17 +14,19 @@ const [W,H]=(process.argv[3]||'755x1000').split('x').map(Number);
  let who=null;for(let boot=0;boot<8&&!who;boot++){
  await p.evaluate(()=>{window.__bot=1;localStorage.clear();SLOT=4;document.getElementById('title').hidden=true;start();quiet=false});
  for(let k=0;k<12;k++){const n=await p.evaluate(()=>{const M=document.getElementById('modal');if(M.hidden||!Q.length)return 0;const B=[...M.querySelectorAll('button')].filter(b=>/Nhận thân phận|Vào cung ngay|Tiếp|Đóng|Thôi|Được/.test(b.textContent));if(B[0]){B[0].click();return 1}return 2});if(!n)break;await sleep(700)}
+ await WW.settle(p);
  who=await p.evaluate((MUT)=>{try{Q.length=0;document.getElementById('modal').hidden=true;covSaw=()=>["x"];
   if(MUT==="oldhint")covHint=function(x,id){const wn=covWho(covPerson(id))||"người ấy";if(x==="nhe")return `${wn} sợ hãi, câm lặng; nhưng mang tiếng thất đức (chút ít); hỏng thì ${wn} càng ghét ta`;if(x==="vua")return `${wn} nhận ${covWitBac(S,id)} lượng bạc, câm lặng; nhưng mang tiếng thất đức (chút ít); hỏng thì ${wn} từ chối, ta không mất bạc`;return `${wn} không còn trên đời; nhưng mang tiếng thất đức (nhiều); hỏng thì bị lộ: mất thể diện (nhiều), ${wn} biết kẻ chủ mưu`};
   if(MUT==="nokem"){const h0=covHint;covHint=function(){return String(h0.apply(this,arguments)).replace(/; nhưng ([^;]*)(; hỏng thì )?([^;]*)?$/,(m,k,h,f)=>h?`; hỏng thì ${k}, ${f}`:`, ${k}`)}}
   let PL=[];try{PL=(places()||[]).map(x=>x.k)}catch(e){}for(const pl of ["home"].concat(PL)){try{goTo(pl)}catch(e){continue}render();const P=curPeople()||[];
    for(let i=0;i<P.length;i++){let c=null;try{c=PEND.door({i,k:"wit"})}catch(e){}if(c&&c.o&&c.o.filter(o=>o.go).length===3){window.__W=i;doorOpen(P[i],"wit");return {pl,kind:P[i].kind,boot:0}}}}}catch(e){}return null},MUT)}
  const out=[];const ok=(c,m)=>out.push([!!c,m]);ok(who,`a witness with the «Xử nhân chứng» door (${JSON.stringify(who)})`);
- if(who){await sleep(2500);
-  const R=await p.evaluate(()=>{const V=covB(),mk=t=>markTxt(t);const id=covWitId(curPeople()[__W]);const M=document.getElementById('modal');const L={};
+ if(who){let drawn=await WW.doorCard(p);for(let tr=0;!drawn&&tr<3;tr++){/* WORD-CLEAR-2: a late game card painted over hers (iPad, 1 run in 4) — clear it, open her card again */await WW.settle(p,6000);await p.evaluate(()=>{try{doorOpen(curPeople()[__W],"wit")}catch(e){}});drawn=await WW.doorCard(p)}ok(drawn,"the door card drew all three tiers with Tốn · Thành · Bại");
+  let R=null;for(let tr=0;tr<4;tr++){if(tr){await WW.settle(p,6000);await p.evaluate(()=>{try{doorOpen(curPeople()[__W],"wit")}catch(e){}});await WW.doorCard(p)}
+  R=await p.evaluate(()=>{const V=covB(),mk=t=>markTxt(t);const id=covWitId(curPeople()[__W]);const M=document.getElementById('modal');const L={};
    for(const btn of M.querySelectorAll('button')){const t=(btn.querySelector('.kan,b')||btn).textContent;const k=/Đe dọa bịt miệng/.test(t)?"nhe":/Mua chuộc nhân chứng/.test(t)?"vua":/Thủ tiêu nhân chứng/.test(t)?"nang":null;if(!k)continue;
     const rr=[...btn.querySelectorAll('.kb > .kr')].filter(r=>!r.classList.contains('kofold')).map(r=>({l:((r.querySelector('.krl')||{}).textContent||"").trim(),v:[...r.querySelectorAll('.krv .ef')].map(e=>e.textContent.trim()).join(" | "),red:[...r.querySelectorAll('.krv .ef')].some(e=>e.classList.contains('r'))}));if(rr.length&&!L[k])L[k]=rr}
-   return {L,hidden:M.hidden,exp:{nhe:mk(`Đức ${balSg(V.duc.nhe)}`),vua:mk(`Bạc ${balSg(-covWitBac(S,id))}, Đức ${balSg(V.duc[covTier("wbribe")])}`),nang:mk(`Đức ${balSg(V.duc[covTier("wkill")])}`),danh:mk(`Danh ${balSg(V.danh[covTier("wkill")])}`)}}});
+   return {L,hidden:M.hidden,exp:{nhe:mk(`Đức ${balSg(V.duc.nhe)}`),vua:mk(`Bạc ${balSg(-covWitBac(S,id))}, Đức ${balSg(V.duc[covTier("wbribe")])}`),nang:mk(`Đức ${balSg(V.duc[covTier("wkill")])}`),danh:mk(`Danh ${balSg(V.danh[covTier("wkill")])}`)}}});if(Object.keys(R.L).length===3)break;/* a late game card painted over hers (boot / turn notice): clear it, open her card again */}
   ok(!R.hidden,"the door card is open");const LOSS=/Đức|Bạc|Danh|thất đức|thể diện|ghét|lộ|từ chối/;
   for(const k of ["nhe","vua","nang"]){const rows=R.L[k]||[];const lab=rows.map(r=>r.l);const g=n=>rows.find(r=>r.l===n);const th=g("Thành"),ba=g("Bại"),ke=g("Kèm");
    ok(rows.length,`${k}: plaque rows ${lab.join(" · ")}`);
