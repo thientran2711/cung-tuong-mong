@@ -1055,3 +1055,4 @@ E2-HOME-GUEST-2 (fix RV-E2-28 FAIL 1–5: actLineRaw warning, real tea, other pa
 F-RV5 (reviewer review/f-item-use 51430372 part a) | reports/F-RV5.md | session_01UV1SzjtVnm6kfxks8ALXZh (sonnet, FOREMAN F c1) | RUNNING | 30/11 19:50Z
 E2-EV-TIER7-2 (fix RV-E2-29 FAIL: mg67 true-dupes only, RDHP identity, j70 «Hạ độc ngay» twin) | review/e2-ev-tier7 (base e2-ev-tier7-rv-e2 020ac049) | session_01DgYSWnxx2rhMXZDcqU9vZF (opus, Foreman E2 c4) | RUNNING | 30/11 19:47Z
 E2-LDX-W0 (queue (a) ldX W0 zero-prize filter + family; (b) CA-E5 check report-only) | review/e2-ldx-w0 (on le1-bundle-2 2c058f7b) | session_01DgYSWptWgxEfySfGzpqZuH (sonnet, Foreman E2 c4) | RUNNING | 30/11 19:48Z
+F-RV6 (reviewer review/f-tut b2da78b8, play-stopper) | reports/F-RV6.md | session_01UV1Szj3spgaqT8uKqXhtR8 (opus, FOREMAN F c1) | RUNNING | 30/11 20:06Z
