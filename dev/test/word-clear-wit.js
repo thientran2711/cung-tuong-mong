@@ -2,7 +2,7 @@
    on a person card is named for the deed and its person («Đối phó nhân chứng <tên>»), and the OPENED door shows each tier
    «Đe dọa bịt miệng» · «Mua chuộc nhân chứng» · «Thủ tiêu nhân chứng» with Tốn + Thành (Được) + Bại/Kèm (Mất) + an odds word BEFORE any tap.
    Reads the DOM of the real person pop-up and the real door card. Only covSaw is stubbed (she has a witness).
-   usage: node dev/test/word-clear-wit.js [index.html] [WxH] [shotdir]   MUTATE=oldname | onemode (the old unlisted ONE-mode door) → must FAIL
+   usage: node dev/test/word-clear-wit.js [index.html] [WxH] [shotdir]   MUTATE=oldname | onemode (the old unlisted ONE-mode door) | noface (the old «2 khắc» face) → must FAIL
    Family guard (law 11): no door row with tiers (DOOR row tier fn) sits in jone's default ONE mode (one tap = a picked tier run blind). */
 const {chromium}=require('./lib/dlgs-off').pw('off');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const A=process.argv[2]||require('path').join(__dirname,'..','index.html');const URL=/^(file|https?):/.test(A)?A:'file://'+require('path').resolve(A);const MUT=process.env.MUTATE||"";
@@ -13,9 +13,11 @@ const ODDS=/Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vữ
  await p.goto(URL,{waitUntil:'domcontentloaded'});for(let i=0;i<300;i++){if(await p.evaluate(()=>typeof start==='function'&&!!window.__ctmBuilt).catch(()=>false))break;await sleep(300)}
  let who=null;for(let boot=0;boot<8&&!who;boot++){
  await p.evaluate(()=>{window.__bot=1;localStorage.clear();SLOT=4;document.getElementById('title').hidden=true;start();quiet=false});
- for(let k=0;k<12;k++){const n=await p.evaluate(()=>{const M=document.getElementById('modal');if(M.hidden||!Q.length)return 0;const B=[...M.querySelectorAll('button')].filter(b=>/Nhận thân phận|Vào cung ngay|Tiếp|Đóng|Thôi|Được/.test(b.textContent));if(B[0]){B[0].click();return 1}return 2});if(!n)break;await sleep(700)}
+ /* WORD-CLEAR-2 (RV-215 flake): a boot card can arrive late («Thân phận kiếp này», a story card) and sit over the pop-up — clear the boot queue
+    until it stays empty for 2 s (one stable answer for a reviewer) */
+ for(let quietN=0,k=0;k<40&&quietN<4;k++){const n=await p.evaluate(()=>{const M=document.getElementById('modal');if(M.hidden||!Q.length)return 0;const B=[...M.querySelectorAll('button')].filter(b=>/Nhận thân phận|Vào cung ngay|Tiếp|Đóng|Thôi|Được/.test(b.textContent));if(B[0]){B[0].click();return 1}return 2});quietN=n?0:quietN+1;await sleep(500)}
  who=await p.evaluate((MUT)=>{try{Q.length=0;document.getElementById('modal').hidden=true;covSaw=()=>["x"];
-  if(MUT==="oldname"){const r=DOOR.byK("wit");if(r)r.n="Xử nhân chứng"}if(MUT==="onemode")delete ONE.M.wit;
+  if(MUT==="oldname"){const r=DOOR.byK("wit");if(r)r.n="Xử nhân chứng"}if(MUT==="onemode")delete ONE.M.wit;if(MUT==="noface")ONE.face=()=>null;
   let PL=[];try{PL=(places()||[]).map(x=>x.k)}catch(e){}for(const pl of ["home"].concat(PL)){try{goTo(pl)}catch(e){continue}render();const P=curPeople()||[];
    for(let i=0;i<P.length;i++){let c=null;try{c=PEND.door({i,k:"wit"})}catch(e){}if(c&&c.o&&c.o.filter(o=>o.go).length===3){window.__W=i;popIdx=i;popMsg="";renderStage();return {pl,kind:P[i].kind,name:covWho(covPerson(covWitId(P[i]))),real:String(P[i].name||""),named:typeof k61Named!=="function"||!P[i].ref||k61Named(P[i].ref)}}}}}catch(e){console.error(e)}return null},MUT)}
  const out=[];const ok=(c,m)=>out.push([!!c,m]);
@@ -24,13 +26,29 @@ const ODDS=/Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vữ
    lab:[...new Set(Object.values({a:typeof ACT==="object"?Object.values(ACT).map(x=>x&&x.n):[]}).flat())].filter(n=>/^(Xử tội|Ra tay)/.test(n||""))}));
   ok(K.cat==="muu-ke",`witness door in the «Mưu kế» group (${K.cat})`);ok(K.art===K.art0,"«Định tội theo chứng cứ» keeps the «Xử tội» picture");ok(!K.lab.length,`no ACT named «Xử tội / Ra tay…» (${K.lab.join(", ")})`)}
  ok(who,`a witness (${JSON.stringify(who)})`);
- if(who){await sleep(1500);
+ if(who){await sleep(1500);await p.evaluate(()=>{if(Q.length&&!/nhân chứng/.test(String(Q[0].t||""))){Q.length=0;const M=document.getElementById('modal');if(M)M.hidden=true;popIdx=window.__W;popMsg="";renderStage()}});
   /* 1. the person pop-up: the door button names the deed + the person */
-  const pop=await p.evaluate(()=>{const B=[...document.querySelectorAll('#popw button, .pcpop button')].map(b=>b.innerText.replace(/\s+/g," ").trim());return B});
-  const db=pop.find(t=>/nhân chứng/.test(t))||"";
-  ok(/^Đối phó nhân chứng/.test(db)&&(who.named?db.includes(who.name.split(" ").pop()):!db.includes(who.real)),`person card door «${db}» names the deed and ${who.name}`);
-  ok(!pop.some(t=>/^Xử nhân chứng/.test(t)),"no «Xử nhân chứng» left on the card");
   await p.evaluate(()=>{document.querySelectorAll('#kroul,#kroulw').forEach(e=>e.remove());Q.length=0;const M=document.getElementById('modal');if(M)M.hidden=true});for(let ti=0;ti<5;ti++){const hit=await p.evaluate(ti=>{const vis=[...document.querySelectorAll('#popw button, .pcpop button')].filter(b=>b.getClientRects().length&&/nhân chứng/.test(b.innerText));if(vis.length)return 1;const T=[...document.querySelectorAll('#popw .ktab, #popw [role=tab], .pcpop .ktab, .pcpop [role=tab]')];if(!T.length){const B=[...document.querySelectorAll('#popw button, .pcpop button')].filter(b=>/\d+\/\d+$/.test(b.innerText.trim()));if(B[ti])B[ti].click();return 0}if(T[ti])T[ti].click();return 0},ti);if(hit)break;await sleep(500)}if(SH)await p.screenshot({path:`${SH}/wit-pop-${W}.png`});
+  /* WORD-CLEAR-2: read the door button AFTER the tab switch (iPad: the «Mưu kế» tab is not open first), its title only (before the ⓘ / its rows) */
+  const pop=await p.evaluate(()=>[...document.querySelectorAll('#popw button, .pcpop button')].map(b=>({t:b.innerText.replace(/\s+/g," ").trim(),title:(((b.querySelector('h4,.kan,.kname,b')||{}).textContent)||b.innerText.split(/ⓘ|\n/)[0]).replace(/\s+/g," ").trim()})));
+  const dbo=pop.find(o=>/^(Đối phó nhân chứng|Xử nhân chứng)/.test(o.t))||{t:"",title:""};const db=dbo.t.split(/ ⓘ| TỐN /)[0];
+  ok(/^Đối phó nhân chứng/.test(db)&&(who.named?db.includes(who.name.split(" ").pop()):!db.includes(who.real)),`person card door «${db}» names the deed and ${who.name}`);
+  ok(!pop.some(o=>/^Xử nhân chứng/.test(o.t)),"no «Xử nhân chứng» left on the card");
+  /* RV-215 item 1 (law 3, MAIN 211 ruling): the FACE shows every tier's real price, gain and loss before the tap — Tốn one item per tier with the exact
+     cost (2 khắc, Sức 10 · Bạc <n> khi thành), Ghi chú one whole item per tier «… : được …; mất …; hỏng thì …»; no Được row holding a cost */
+  const F=await p.evaluate(()=>{const b=[...document.querySelectorAll('#popw button, .pcpop button')].find(x=>x.getClientRects().length&&/^Đối phó nhân chứng/.test(x.innerText.trim()));if(!b)return null;
+   const R={};b.querySelectorAll('.kr').forEach(r=>{const l=((r.querySelector('.krl')||{}).textContent||"").trim();R[l]=[...(r.querySelector('.krv')||r).children].filter(e=>!e.classList.contains('ksep')).map(e=>e.textContent.replace(/\s+/g," ").trim())});
+   return {R,bac:covWitBac(S,covWitId(curPeople()[window.__W])),suc:covB().wit.nhe.suc,k:talkK(talkOpts(curPeople()[window.__W]).find(d=>d&&d.door==="wit").m[0])}});
+  ok(F,"face of the witness door read from the pop-up");
+  if(F){const T=F.R["Tốn"]||[],N=F.R["Ghi chú"]||[];
+   ok(T.some(x=>x===`Nhẹ Đe dọa bịt miệng: ${F.k} khắc, Sức ${F.suc}`),`face Tốn nhẹ exact «${T[0]||""}»`);
+   ok(T.some(x=>x===`Vừa Mua chuộc nhân chứng: ${F.k} khắc, Bạc ${F.bac} khi thành`),`face Tốn vừa exact «${T[1]||""}»`);
+   ok(T.some(x=>x===`Nặng Thủ tiêu nhân chứng: ${F.k} khắc`),`face Tốn nặng exact «${T[2]||""}»`);
+   for(const [t,n] of [["Nhẹ","Đe dọa bịt miệng"],["Vừa","Mua chuộc nhân chứng"],["Nặng","Thủ tiêu nhân chứng"]]){const it=N.find(x=>x.startsWith(`${t} ${n}`))||"";
+    ok(/: được .+; mất .*Đức .+; hỏng thì .+/.test(it)&&/\((Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững)\)/.test(it),`face Ghi chú ${t}: one whole item with odds, được, mất, hỏng thì «${it.slice(0,140)}»`)}
+   ok(N.some(x=>/^Nặng Thủ tiêu nhân chứng.*hỏng thì Danh/.test(x)),"face: nặng failure names its Danh loss");
+   ok(!F.R["Được"]||!F.R["Được"].some(x=>/bạc|Bạc|−|Sức/.test(x)),`no cost listed under Được (${(F.R["Được"]||[]).join(" | ")})`)}
+
   /* 2. the opened door: three tiers, each with Tốn · Được(Thành) · Mất(Bại/Kèm) · odds word, before any tap */
   /* REAL TAP on her button (the old ONE-mode face ran a picked tier on this tap): it must only OPEN the card — nothing done, nobody harmed */
   await p.evaluate(()=>{Q.length=0;const M=document.getElementById('modal');if(M)M.hidden=true});await sleep(1500);await p.evaluate(()=>{Q.length=0;const M=document.getElementById('modal');if(M)M.hidden=true});/* a late boot card (Thân phận kiếp này …) never counts as her tap */

@@ -307,8 +307,11 @@ function sgPlay(J){const G=J.G;if(typeof S==="undefined"||!S||S.dead){try{render
   if(G.g==="mac")parts.push(["Mặc cả",o.deal?`nàng nhận lời ở hồi ${o.deal}${o.over?", nhưng giá quá hậu nên sinh nghi":""}`:"nàng chưa nhận lời"]);
   const xr=[["Cơ may",`${kitOdds(p0)} <span class="ksep">→</span> ${kitOdds(p1)}`]];
   const note=st>0?"Khéo léo: cơ may lên một bậc.":st<0?"Vụng về: cơ may xuống một bậc.":"Cơ may giữ nguyên.";
-  const html=kitGameResult({parts,note:note+" Chạm «Ra tay»: việc làm theo cơ may này, kết quả hiện ở thẻ kết quả."})+kitRows(xr)+
-   `<div class="kg82act"><button class="${kg82Btn()}" id="sgdo">Ra tay</button></div>`;
+  /* WORD-CLEAR-2 (RV-215 item 2, law 3): the button that DOES the deed names the deed and its person («Hạ độc <tên>», «Mua chuộc <tên>»), and the
+     deed's own act line (Tốn / Thành / Bại, odds word = the odds after this play) stands above it — the same line her choice card showed, never a blind «Ra tay» */
+  const dn=sgDeedName(J);let ln="";try{ln=kitParse(J.line(word(p1)))}catch(e){}if(ln)xr.push(["Việc sẽ làm",`<b>${dn}</b> ${ln}`]);
+  const html=kitGameResult({parts,note:note+` Chạm «${dn}»: việc làm theo cơ may này, kết quả hiện ở thẻ kết quả.`})+kitRows(xr)+
+   `<div class="kg82act"><button class="${kg82Btn()}" id="sgdo">${dn}</button></div>`;
   kg82ShowRes(html,st>0?true:st<0?false:null);/* merge-train-4: result sound (result-sfx): odds up = win, down = lose */kg82Set("score",`${raw}/10`);kg82Set("time","đã hết");$("sgdo").onclick=()=>{kg82Close();J.run(m)};KG82.quit=null;/* §13.9: the ✕ never acts silently: it asks first; «Ra tay» stays the only way on (the pay is spent), «Ở lại» keeps this card */
   KG82.xdo=()=>{const b=$("sgdo");if(b)b.click()};const dd=kg82El();if(dd)dd.scrollTop=0};
  intro()}
@@ -318,6 +321,9 @@ function sgEng(G,v,onEnd){const box=kg82Box();box.innerHTML="";const res=$("kg82
  guard=setTimeout(()=>env.end(0,{}),70000);KG82.run={stop:()=>{dead=true;clearTimeout(guard);if(stop)stop()}};KG82.quit=()=>env.end(0,{gaveUp:1});
  kg82Preload(G.g).then(()=>{if(dead||done)return;try{stop=G.eng(box,env)}catch(e){console.error(e);env.end(5,{})}})}
 /* run the act through the normal doAct chain (cost, result card, logs, notes); the step lives only inside this call */
+/* the deed the result button runs, by name (WORD-CLEAR-2): act → «<act> <tên>» (a hidden act keeps its act name, the person only when known), Nghe lén, Mua chuộc <tên> */
+function sgDeedName(J){try{if(J.gk==="over")return "Nghe lén câu chuyện";if(J.gk==="serv")return `Mua chuộc ${J.name}`;const a=ACT[J.gk];const n=a&&a.n?String(a.n).replace(/<[^>]+>/g,"").trim():"";const who=String(J.name||"").replace(/<[^>]+>/g,"").trim();
+ return n?(who&&!n.includes(who)?`${n} ${who}`:n):"Làm việc này"}catch(e){return "Làm việc này"}}
 function sgRun(id,k,m){const v=RV(id),i=rivals.indexOf(v);if(i<0)return;SG.mod=m&&m.step?m:null;try{doAct(i,k)}finally{SG.mod=null}}
 
 /* ---------- the temporary step: player only (a === S), only while SG.mod is set; NPCs and skipped games use the plain odds ---------- */
