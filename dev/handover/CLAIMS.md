@@ -947,7 +947,7 @@ E2-N17-EMPDAY-2 (N17 successor) | review/e-n17-empday | session_01DgYSWpmTnRB9GB
 E2-N15-PHUC-2 (N15 successor) | review/e-n15-phuc | session_01DgYSWkUdPegMM4SEuz7qz9 (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
 - (30/11 06:16Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-ROWS-2 = THE kit keeper (successor of 4AXXh6Nj), r2 on review/kit-tier-rows-r1 553fd2e2: plaque face Tốn/Được/Mất (63 cards) + N8 markTxt band + ONE-door tier RANGE · B-RV-2 = 2nd B reviewer (first: kit-tier-rows-r1 553fd2e2).
 F-RV2 (F reviewer, successor of F-KHOST-RV; BUOI-PERF re-review) | n/a | session_01UV1SzhggabQbD1p7ThuSFG | RUNNING | 30/11 06:27Z
-RV-E2-3 (reviewer review/staff-cap-2 9ee4d62b) | reports/staff-cap-2-rv-e2.md | session_01DgYSWnMCUKsgkMzvU6oMzN (opus, Foreman E2) | RUNNING | 30/11 06:30Z
+RV-E2-3 (reviewer review/staff-cap-2 9ee4d62b) | reports/staff-cap-2-rv-e2.md | session_01DgYSWnMCUKsgkMzvU6oMzN (opus, Foreman E2) | DONE PASS 30b41396 | 30/11 06:30Z
 RV-E2-4 (reviewer review/e-n17-empday da412ba9) | reports/e-n17-empday-rv-e2.md | session_01DgYSWnPtgi743jwdVCXsco (opus, Foreman E2) | RUNNING | 30/11 06:38Z
 - (30/11 06:48Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-TOPBAR = kit hand (keeper B-KIT-ROWS-2 signs off) — S7 owner 30/11 ~06:10Z: TOP BAR always visible, no frame/dialog/modal/scene/plaque/overlay covers it; branch review/kit-topbar-r1.
 RV-E2-5 (reviewer review/e-n4-serv 80661e5f) | reports/e-n4-serv-rv-e2.md | session_01DgYSWmimEMuB6VgwMmDiyu (opus, Foreman E2) | DONE PASS d79ab72d | 30/11 06:44Z
