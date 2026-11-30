@@ -32,6 +32,12 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000']=process.ar
   /* #5 a girl kept in the same selection is «Tú nữ» until the edict */
   {const v=liveRivals(true).find(x=>!x.queen);const z0=S.selx2;S.selx2={done:0,keptV:[v]};v.rank=2;const a=[kitTitleOf(v),rkName(v)];S.selx2.done=1;const b2=[kitTitleOf(v),rkName(v)];S.selx2=z0;
    ok(a[0]==="Tú nữ"&&a[1]==="Tú nữ"&&b2[1]!=="Tú nữ",`#5 kept girl before edict ${JSON.stringify(a)} · after ${JSON.stringify(b2)}`)}
+  /* #5 r3 (robot, entry day 1 Đông sở): a selection girl not kept yet (p.tuNu) is «Tú nữ» in EVERY rank reader while she (kmPre) is before her edict — law 11 */
+  {const v=liveRivals(true).find(x=>!x.queen);const kc0=S.kc,t0=v.tuNu,r0v=v.rank;S.kc=Object.assign({},kc0||{},{inPal:0});v.tuNu=1;v.rank=1;
+   const rd=()=>{const o={};const F={rkName:()=>rkName(v),kitTitleOf:()=>kitTitleOf(v),k61Short:()=>k61Short(v),k61Title:()=>k61Title(v),k61Desc:()=>k61Desc(v),k61MaskT:()=>k61MaskT(v),kszRankName:()=>kszRankName(v)[0],kitName:()=>T(kitName(v)),rkOfFace:()=>rkOfFace("consort",v)[1],kaTitled:()=>kaTitled(`Tú nữ ${v.name} hành lễ`).replace(/^Tú nữ /,""),grLine:()=>T(greetName(S,v).line)};for(const k in F){try{o[k]=F[k]()}catch(e){o[k]="ERR"}}return o};
+   const RN=RANKS.map(r=>r.n);const bad=o=>Object.entries(o).filter(([k,x])=>RN.some(n=>String(x).includes(n))).map(([k])=>k);
+   const a=rd();S.kc.inPal=1;const b2=rd();S.kc=kc0;v.tuNu=t0;v.rank=r0v;
+   ok(!bad(a).length&&bad(b2).length>0,`#5 r3 selection girl before her edict: readers naming a rank ${JSON.stringify(bad(a))} (want none) · after entry ${bad(b2).length} name the rank · ${JSON.stringify(a).slice(0,300)}`)}
   /* #6 an NPC birth with a lệch-ngày deed: the evidence after the birth line, one line */
   {let res=null;for(const v of liveRivals(true).filter(x=>!x.queen&&!x.out&&x.alive!==false).slice(0,8)){v.preg=8;v.fake=0;v.khInd=1;v.pregMismatch=0;v.khOd=0;v.kids=v.kids||[];const n0=(S.logs||[]).length;const rk0=RANKS[v.rank]&&RANKS[v.rank].n,vn=v.name;
     /* a drug birth at 9 months with the book on time (khRecOff 0) = «sinh non, lệch ngày» for sure */const ro=window.khRecOff;if(typeof ro==="function")window.khRecOff=()=>0;

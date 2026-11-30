@@ -17,3 +17,19 @@ print('| file:line | call | owner |\n|---|---|---|')
 for r in rows:print(f'| {r[0]}:{r[1]} | {r[2]} | {r[3]} |')
 bad=[r for r in rows if r[3]=='OTHER']
 print(f'\nnotice-fix-scan: {len(rows)} scene calls, {len(bad)} outside a step / the fallback / the kit sample page')
+# r3 law 11: every RAW rank reader (RANKS[<x>.rank].n written in place) by its enclosing function; WRAPPED = jnseq nsPre names «Tú nữ» before the edict
+J=open(os.path.join(B,'jnseq.js'),encoding='utf-8').read();WR=set(re.findall(r'W\("(\w+)"',J))
+R=[]
+for f in sorted(glob.glob(os.path.join(B,'j*.js'))):
+    n=os.path.basename(f)
+    if n=='all.js':continue
+    fn='?'
+    for i,l in enumerate(open(f,encoding='utf-8'),1):
+        for m in re.finditer(r'function\s+(\w+)\s*\(|(\w+)\s*=\s*function\s*\(',l):
+            fn=m.group(1) or m.group(2)
+        for m in re.finditer(r'RANKS\[[^\]]*\.rank[^\]]*\]\.n',l):R.append((n,i,fn))
+fs={};[fs.setdefault((r[0],r[2]),[]).append(r[1]) for r in R]
+print('\n| file | function | raw rank reads | before-edict name |\n|---|---|---|---|')
+for (n,fn),L in sorted(fs.items()):print(f'| {n} | {fn} | {len(L)} (L{L[0]}) | {"WRAPPED «Tú nữ»" if fn in WR else "-"} |')
+w=sum(1 for k in fs if k[1] in WR)
+print(f'\nrank-reader scan: {len(R)} raw reads in {len(fs)} functions; {w} wrapped by nsPre ({", ".join(sorted(WR))})')
