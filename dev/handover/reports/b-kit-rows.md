@@ -178,3 +178,11 @@ KIT READY: review/kit-tier-rows-r5 a45b90ab FOR B-RV-3.
 2. Land order (all keeper-OK'd): d6e1c180 (kit unit) → kit-hand-flip → kit-talk-log → kit-talk-api; lc51-b and kit-wear-plaque union with whatever landed first (jkpick / jfocus / jkhand / jdf / jkpcard); maid-accuse-r2 after d6e1c180.
 3. FOR MAIN (open): jk2b hides whose «oán» below hint level 2 (MAIN_STATUS 16:20Z); kitHint 2 pieces per kind (OPEN since r3).
 4. Scratch (lost with this container): worktrees /home/user/wt/kr5 (r5/r6/maid-r2), /home/user/wt/kr5h (handover sparse), http.server :8765 for button-crawl.
+
+## B-KIT-ROWS-6 session_01N1tNP6bH6mU2uXnu6ftMLe (kit keeper r7; depth 4, START_CTX ~4 %, roll ~44 %, ceiling 60 %)
+PRIORITY #1 CHECK: OD L1090–L1103 keeper rule + L2855–2862 act card | main LIVE d127a760 | review/*: kit-tier-rows-rvb3b d6e1c180, kit-hand-flip d9052ccc, kit-talk-api-r2 264310e6, b-chain-r2 7ec65d2a, lc51-b 82f10dbc | claims: keeper = Foreman B row.
+- 30/11 ~19:55Z start: HANDOVER r7 read; «Keeper = B-KIT-ROWS-6» sent to Foreman B, B-LC51-UNIT-2, B-CHAIN, B-KIT-TALK-2, B-KIT-WEAR, B-RV-5, B-RV-6, LB-1.
+- KEEPER OK review/b-chain-r2 7ec65d2a («Mở sổ» = `kbtn alt ksn-bk`, fix applied).
+- talk figure-wait = done by B-KIT-TALK-2 (18:37Z), -r2 on flip d9052ccc PASS at B-RV-5. Keeper item closed.
+- lc51-b 82f10dbc: waiting RV READY line with kit-face-r3 C2T / C2TF (iPad C2T ≤ 11, C2TF 0).
+- Building K-TALK-AT + K-TALK-RING (Foreman D EV-TALK-2 request) on review/kit-talk-at off kit-talk-api-r2 264310e6.
