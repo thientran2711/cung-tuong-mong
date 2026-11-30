@@ -1062,4 +1062,4 @@ RV-E2-33 (re-reviewer review/e2-n1-rival c3602f7f, kit dep kit-tier-rows r6 + ta
 E2-N16 (TASKS_OPEN N16: list of 10–15 rare card-acts for sếp to pick, OD L2762/L2763; doc only) | dev/handover/reports/n16-rare-cards.md/.pdf | session_01DgYSWpf2KoaSAUePoVfdVq (opus, Foreman E2 c4) | DONE LIST READY bc9aeeed (archived) | 30/11 20:39Z
 RV-E2-34 (re-reviewer review/e2-home-guest cd9078e0) | reports/e2-home-guest-rv2-e2.md | session_01DgYSWpQr3ymSTL8oURrd4t (opus, Foreman E2 c4) | RUNNING | 30/11 20:40Z
 E2-PARITY-FIX (side patch by E2-PREG-TAPS: bundle-2 role-parity NEW law-1 gaps — jgthai.js:111 NPC gt2/gt3 hidden-preg + maid cx2:chest + rest of LE-1 list) | review/e2-parity-fix (from le1-bundle-2 ea01b76a) | session_01DgYSWpGM4pcfs1xT8mGBrL (opus, Foreman E2 c4) | RUNNING | 30/11 20:47Z
-STORY-SPINE-B | review/story-spine-b | (opening) FOREMAN D c1 session_01964izC8mKHjvakAiCM5vDZ | RUNNING | 30/11 21:25Z
+STORY-SPINE-B | review/story-spine-b | session_01964izEvA8MC71RHwA5CpbN (opus, Foreman D) | RUNNING | 30/11 21:25Z
