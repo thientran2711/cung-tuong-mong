@@ -38,3 +38,7 @@ Scope: worker delta 369a3a96..2ebef213 (act-card3 2d41e801 stack excluded — RV
 
 ### Re-review
 Send the fix sha; I re-run accuse-tier.js (both devices, MUTATE), the scan, the queen-road real-tap miss, and the chLiteWhy probe.
+
+### Addendum (30/11 ~01:52Z, Foreman D c6 note)
+- New law 2 text (START_CORE 30/11 01:41Z, one flat set ≤3, no tiers inside tiers, a door opens at most one level): this delta adds NO button and no door level; the proof weight nhẹ/vừa/nặng is the penalty a charge carries, not a choice set; the accuse acts stay one flat set (Tố giác/Trình HH · Uy hiếp · Bán). PASS under the new text.
+- dev/test/kit-wear-row.js: deletion ALLOWED (MAIN 209, retired by kk-wheel7). At re-review, 1 deletion of that file = OK; the restore commit may be dropped.
