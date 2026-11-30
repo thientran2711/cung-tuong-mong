@@ -22,7 +22,7 @@ const FAIL=[];const chk=(tag,n,ok,d)=>{console.log(`${tag} ${ok?'ok  ':'FAIL'} $
   const ringInfo=()=>p.evaluate(()=>{const R=kitRing.cur;if(!R)return null;const tb=R.tabs;return{mode:R.mode,n:R.list.length,slots:R.slots.length,maxSlot:Math.max(0,...R.slots.map(s=>s.__g.members.length)),
    tabsShown:!!tb&&getComputedStyle(tb).display!=='none',max:BAL.kring.maxWheel}});
   const iring=()=>p.evaluate(()=>!!(kitRingItem.cur&&document.querySelector('.kri .kri-t')));
-  const reset=async()=>{await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}try{kitRingItem.close(true)}catch(e){}Q.length=0;try{S.evc=null;EVCW.length=0}catch(e){}const m=document.getElementById('modal');m.hidden=true;m.classList.remove('kri-hide','kring-held');
+  const reset=async()=>{await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}try{const F=kitFocus.current&&kitFocus.current();if(F&&F.destroy)F.destroy();else if(F&&F.el)F.el.remove()}catch(e){}try{kitPick.destroy&&kitPick.destroy()}catch(e){}/* LC51-B: a focus view / plaque board left open never blocks the next check */try{kitRingItem.close(true)}catch(e){}Q.length=0;try{S.evc=null;EVCW.length=0}catch(e){}const m=document.getElementById('modal');m.hidden=true;m.classList.remove('kri-hide','kring-held');
    const k=document.getElementById('kg82');if(k){k.hidden=true;k.classList.remove('kri-hide')}document.querySelectorAll('#kdaytc,#klife,#kmrew,.kroul,#kroulw').forEach(e=>e.remove());const t=document.getElementById('rtoast');if(t)t.classList.remove('on');render()});await w(700)};
   /* ---- people: the RING-BUILD boot = Ngự hoa viên with 6 consorts in 3 real groups → the crowd ring opens by itself ---- */
   await boot(p,{url:URL});await w(800);
@@ -30,15 +30,15 @@ const FAIL=[];const chk=(tag,n,ok,d)=>{console.log(`${tag} ${ok?'ok  ':'FAIL'} $
   const cap=await p.evaluate(()=>({kv:document.documentElement.classList.contains('kv2')?'kv2':'kv1',max:kitWheelMax(),T:BAL.kring.maxWheel,min:BAL.kring.minWheel}));
   const want=cap.kv==='kv2'?12:7;
   chk(tag,`BAL.kring.maxWheel = {kv1:7, kv2:12} → this device ${cap.kv} cap ${want}`,cap.T&&cap.T.kv1===7&&cap.T.kv2===12&&cap.max===want&&await p.evaluate(m=>kitWheelFits(m)&&!kitWheelFits(m+1)&&!kitWheelFits(0),want),cap);
-  let r=await ringInfo();chk(tag,'P1 crowd ≤ cap → vòng người',!!r&&r.mode==='person'&&r.n<=want&&r.tabsShown,r);await shot('P1-person');
+  let r=await ringInfo();/* LC51-B (test fix): the boot place's real crowd varies (NPC day plans): ≤ cap → vòng người, more → vòng nhóm (the same WHEEL CAP rule) */if(r&&r.n>want)chk(tag,'P1 boot crowd > cap → vòng nhóm',r.mode==='group'&&!r.tabsShown,r);else chk(tag,'P1 crowd ≤ cap → vòng người',!!r&&r.mode==='person'&&r.n<=want&&r.tabsShown,r);await shot('P1-person');
   /* a crowd bigger than the iPad cap: a palace intake of 10 new consorts (the game's own newRival + drawFace, as j27 does), all in the garden, in threes */
   const n12=await p.evaluate(()=>{kitRing.close(true);for(let i=0;i<10;i++){const v=newRival(0);try{Object.assign(v,drawFace())}catch(e){}rivals.push(v)}try{palFix()}catch(e){}
    const V=S.visit;const have=new Set(V.people.map(x=>x.ref).filter(Boolean));
    const kh=j95kh(),RP=(S.roster=S.roster||{}).P=S.roster.P||{};/* their day-plan rows put them in the garden too (the place re-reads its people from S.roster), two by two */let lead=null;
-   liveRivals(true).filter(v=>v.alive&&!v.out&&!have.has(v)&&v!==S).slice(0,12).forEach((v,j)=>{const l=j%3;RP['v'+v.id]=RP['v'+v.id]||[];RP['v'+v.id][kh]=['vuon',l?'visit':'stroll',l&&lead?'v'+lead.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)lead=v;
+   liveRivals(true).filter(v=>v.alive&&!v.out&&!have.has(v)&&v!==S).slice(0,12).forEach((v,j)=>{const l=j%3;RP['v'+v.id]=RP['v'+v.id]||[];RP['v'+v.id][kh]=[S.place/* LC51-B (test fix): the boot place (kit-ring-boot NHV-FIX: Thái y viện), not «vuon» — a place re-read put the seeded crowd back in the garden mid-test (timing-dependent P1/P2 FAIL) */,l?'visit':'stroll',l&&lead?'v'+lead.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)lead=v;
     V.people.push(rp(v));S.met=S.met||{};S.met[v.id]=S.met[v.id]||0});
    /* everyone of rank here stands in groups of four (lead + three by her), so the groups fit the Fold cap too (> 7 groups = no ring, by the rule) */
-   const all=V.people.filter(x=>kitRing.ringable(x)&&x.ref&&x.ref.id!=null);let ld=null;all.forEach((x,j)=>{const id='v'+x.ref.id;RP[id]=RP[id]||[];const l=j%4;RP[id][kh]=['vuon',l?'visit':'stroll',l&&ld?'v'+ld.ref.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)ld=x});
+   const all=V.people.filter(x=>kitRing.ringable(x)&&x.ref&&x.ref.id!=null);let ld=null;all.forEach((x,j)=>{const id='v'+x.ref.id;RP[id]=RP[id]||[];const l=j%4;RP[id][kh]=[S.place,l?'visit':'stroll',l&&ld?'v'+ld.ref.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)ld=x});
    return V.people.filter(x=>kitRing.ringable(x)).length});
   await w(600);
   const plan=await p.evaluate(()=>kitRing.plan(S.visit.people));
@@ -54,7 +54,7 @@ const FAIL=[];const chk=(tag,n,ok,d)=>{console.log(`${tag} ${ok?'ok  ':'FAIL'} $
   await p.evaluate(()=>kitRing.setMode('person'));await w(600);r=await ringInfo();chk(tag,'P2 setMode(person) refused',!!r&&r.mode==='group',r&&r.mode);
   /* P3: a stage figure tap in that crowd (real tap on a #tokens figure) → vòng nhóm */
   await p.evaluate(()=>kitRing.close(true));await w(900);
-  const tk=await p.evaluate(()=>{const P=curPeople();const t=[...document.querySelectorAll('#tokens .tok[data-p]')].find(t=>{const p=P[+t.dataset.p];return p&&kitRing.ringable(p)&&t.getBoundingClientRect().width>0});if(!t)return null;const r=t.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.4,+t.dataset.p]});
+  const tk=await p.evaluate(()=>{const P=curPeople();/* LC51-B (test fix): the tap point must really hit THIS figure — a non-ring figure standing in front (the Thái y at Thái y viện, random boot place) took the tap and its focus view blocked every later check */for(const t of document.querySelectorAll('#tokens .tok[data-p]')){const p=P[+t.dataset.p];if(!p||!kitRing.ringable(p))continue;const r=t.getBoundingClientRect();if(!r.width)continue;for(const fy of [.4,.3,.55,.2,.7])for(const fx of [.5,.35,.65]){const x=r.left+r.width*fx,y=r.top+r.height*fy,h=document.elementFromPoint(x,y),ht=h&&h.closest&&h.closest('.tok[data-p]');if(ht===t)return [x,y,+t.dataset.p]}}return null});
   if(tk){await tapXY(tk[0],tk[1]);await w(2500);r=await ringInfo();chk(tag,'P3 stage figure tap in a crowd > cap → vòng nhóm',!!r&&r.mode==='group',r)}
   else{const ok=await p.evaluate(()=>{const P=curPeople();const i=P.findIndex(x=>kitRing.ringable(x));return kitRing.stageRing(i)});await w(2500);r=await ringInfo();chk(tag,'P3 stage ring (no figure drawn: called) in a crowd > 7 → vòng nhóm',ok&&!!r&&r.mode==='group',r)}
   await shot('P3-stage');

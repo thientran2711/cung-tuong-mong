@@ -12,7 +12,7 @@
 (function(){try{
 const KIT_PLAQUE=window.KIT_PLAQUE=window.KIT_PLAQUE||{
  dropMs:700,stagger:80,swayS:[3.4,4.6],swayDeg:1.3,liftMs:200,liftDy:-8,liftScale:1.05,liftGap:3,closeMs:170,
- w:{kv1:152,kv2:200},h:{kv1:84,kv2:80},faceW:{kv1:250,kv2:300}/* §98.20b the lifted face plaque width (odds · Tốn · Được · Mất rows) */,pic:{kv1:34,kv2:40},fs:{kv1:.66,kv2:.74}/* act-card3 (law 10, RV-208 nit «iPad plaque line .66rem»): ONE text size of the plaque rows + fact line per mode (rem), the plaque tier's own; set as --kpfs */,cord:{rail:18,gap:10,gapS:6},hS:72,gx:8,max:10,two:5,three:8,postIn:{kv1:10,kv2:16},postTop:{kv1:176,kv2:120},railAt:.40,railMin:.18,railLap:.34,slimW:140,minW:128,post:8,tabH:34,railPad:52,rows0:1,pen2:1500,penS:4000,obst:'#kshR,#kshL,.kshR,.kshL,.krail,.krailb,#kpname,.kchip,.tok .tag,.kscn-tag,#tomap',
+ w:{kv1:152,kv2:200},h:{kv1:84,kv2:80},faceW:{kv1:250,kv2:300}/* §98.20b the lifted face plaque width (odds · Tốn · Được · Mất rows) */,pic:{kv1:34,kv2:40},fs:{kv1:.66,kv2:.74}/* act-card3 (law 10, RV-208 nit «iPad plaque line .66rem»): ONE text size of the plaque rows + fact line per mode (rem), the plaque tier's own; set as --kpfs */,cord:{rail:18,gap:10,gapS:6},hS:72,gx:8,max:10,two:5,three:8,postIn:{kv1:10,kv2:16},postTop:{kv1:176,kv2:120},railAt:.40,railMin:.18,railLap:.34,slimW:140,minW:128,post:8,tabH:34,railPad:52,rows0:1,pen2:1500,penS:4000,setW:{kv1:140,kv2:140},setMin:80,obst:'#kshR,#kshL,.kshR,.kshL,.krail,.krailb,#kpname,.kchip,.tok .tag,.kscn-tag,#tomap',
  motion:null /* test hook: true = ignore reduced motion */};
 const kv=()=>document.documentElement.classList.contains("kv2")?"kv2":"kv1";
 const still=()=>{if(KIT_PLAQUE.motion===true)return false;try{return matchMedia("(prefers-reduced-motion: reduce)").matches||(typeof OPT!=="undefined"&&OPT.fxon===false)||document.documentElement.classList.contains("kf-still")}catch(e){}return false};
@@ -171,8 +171,12 @@ function drop(P){unmake(P);const K=KIT_PLAQUE,u=P.up;if(!u)return;P.up=null;if(u
    (never over a kit part of the stage nor a person it must not cover: P.obst + o.avoid), and it stays inside the visible stage: one that would run below the
    stage / the bottom bar moves up (never above the rail). drop() puts width / left / top back. */
 function faceFit(P,n){const G=P.G,K=KIT_PLAQUE,want=(K.faceW&&K.faceW[P.m])||G.cw;n.style.width=G.cw+"px";n.style.left=n.__x+"px";if(n.__y!=null)n.style.top=n.__y+"px";
- if(want>G.cw){let minX=4;const y0=n.__y||0,y1=y0+G.h*2.4;for(const o of (P.obst||[]).concat(P.o.avoid||[])){if(o&&o.y<y1&&o.y+o.h>y0&&o.x+o.w<=n.__x+1)minX=Math.max(minX,o.x+o.w+4)}
-  const left=Math.max(minX,n.__x+G.cw-want),w=n.__x+G.cw-left;if(w>G.cw){n.style.width=w+"px";n.style.left=left+"px"}}
+ if(want>G.cw){let minX=Math.max(4,G.x0!=null?G.x0:4);const y0=n.__y||0,y1=y0+G.h*2.4;for(const o of (P.obst||[]).concat(P.o.avoid||[])){if(o&&o.y<y1&&o.y+o.h>y0&&o.x+o.w<=n.__x+1)minX=Math.max(minX,o.x+o.w+4)}
+  /* LC51-B (KK54 MAIN 171 + B-RV-4 c5d3d42b rule, law 11 — ONE widening rule for every lifted plaque): the face plaque grows only over FREE band room — never past the band box
+     (G.x0 … G.x0 + G.bandW), never over a plaque of its OWN row (the neighbour column); left first (away from the post), then right; no room → it keeps its column and its rows wrap */
+  const nb=[...P.el.querySelectorAll(".kpk-n")].filter(o=>o!==n&&Math.abs((o.__y!=null?o.__y:o.offsetTop)-(n.__y!=null?n.__y:n.offsetTop))<G.h*.6);
+  for(const o of nb)if(o.__x<n.__x)minX=Math.max(minX,o.__x+G.cw+(K.gx||4));let maxX=G.bandW!=null&&G.x0!=null?G.x0+G.bandW:Infinity;for(const o of nb)if(o.__x>n.__x)maxX=Math.min(maxX,o.__x-(K.gx||4));
+  const addL=Math.max(0,Math.min(want-G.cw,n.__x-minX)),addR=Math.max(0,Math.min(want-G.cw-addL,maxX-(n.__x+G.cw)));const w=G.cw+addL+addR;if(w>G.cw){n.style.width=w+"px";n.style.left=(n.__x-addL)+"px"}}
  const r=n.getBoundingClientRect();let lim=window.innerHeight;try{const bar=document.querySelector("nav.bar,.bar");const br=bar&&bar.getClientRects().length?bar.getBoundingClientRect():null;if(br&&br.top>r.top)lim=Math.min(lim,br.top)}catch(e){}
  const st=document.getElementById("stage");if(st&&st.contains(P.host)){const sr=st.getBoundingClientRect();if(sr.height)lim=Math.min(lim,sr.bottom)}
  /* a host inside a clipped / scrolled box (a person card in #panel): the face stays above that box's bottom too */for(let e=P.host.parentElement;e&&e!==document.body;e=e.parentElement){const cs=getComputedStyle(e);if(/(hidden|auto|scroll|clip)/.test(cs.overflowY)){const er=e.getBoundingClientRect();if(er.height)lim=Math.min(lim,er.bottom);break}}
