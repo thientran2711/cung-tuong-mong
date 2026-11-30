@@ -43,6 +43,7 @@ const {chromium}=(require('./lib/bigpage'),require('playwright'));const fs=requi
   /* keeper FIX 15:55Z (5): every speaker label = the KIT 48.6 rank + name entry (.knr from kitNameRank), never a bare text label */
   const lab=()=>p.evaluate(()=>[...document.querySelectorAll('#modal .ktalk-who:not([hidden])')].map(w=>({kit:!!w.querySelector(':scope>.knr .knr-n,:scope>.knr .knr-only'),t:(w.innerText||'').replace(/\s+/g,' ').trim()})));
   {const L1=await lab();chk('speaker label = KIT rank + name entry (.knr)',L1.length>0&&L1.every(x=>x.kit&&x.t),JSON.stringify(L1))}
+  {const ft=await p.evaluate(()=>[...document.querySelectorAll('#modal .dlg.kstalk .kstg-fig>.kt3')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>(e.innerText||'').trim()));chk('two-box talk: no figure tag over the picture (name once, on the box; OD L2849)',ft.length===0,JSON.stringify(ft))}
   for(let k=0;k<16&&!(await st()).asked;k++)await tapXY(mid);await p.waitForTimeout(1400);let s2=await st();await shot('talk-hand');
   const two=s2.boxes.length===2?s2.boxes.find(b=>b.s==='l').y<s2.boxes.find(b=>b.s==='r').y:s2.boxes.length===1;
   chk('after the last line: two boxes (left person TOP, right person BOTTOM) + the Bàn bài hand dealt (no thẻ gỗ)',s2.asked&&s2.n===2&&two&&s2.hand==='visible'&&s2.cards>1&&s2.plaques===0,JSON.stringify(s2).slice(0,300));
