@@ -18,3 +18,9 @@ before (LIVE+act-card3): 47 call sites, 15 read the bare charge weight for a pen
 
 ## Tests
 `node dev/test/accuse-tier.js <url> 755 1000 <shots>` and `1180 820`: grid 60 cells (vp/uh/hd/mh × need/+2/+4 × plain/pregnant/punished today/Đáp ứng/lãnh cung) preview = applied, reasons named; owner case 5 vượt phẩm → nặng; hint; miss text + phản tọa same weight; NPC on her (notice Mức tội); pregnancy hold; «Giảm / hoãn» row; jaccw warning weight; family lines; real-tap evidence panel. MUTATE=1 (core broken) → 4 FAIL.
+
+## r2 (RV-D-ACCUSE-TIER FAIL 2ebef213, 2 items)
+1. chLiteWhy no longer names the seat; new `chSeatLoss(t,x)` = «mất ghế Hoàng hậu» only when the rank really goes (nặng not held / not inside; vừa with no lightener). Its own row «Ghế Hoàng hậu» in her notice, own clause in the result line / NPC log.
+2. Every miss of the family carries Mất + Vì sao: `chFailAp` marks the miss (FAILED); Tố giác (ACT.accuse) AND her direct tap road ACT.trinhhh (evidence card data-kevact = trinhhh when a Hoàng hậu sits) share one result wrapper (DEP = outermost only); road words: Hoàng hậu road «Mất: Đức, Danh, Hoàng hậu quý ngươi −5, chứng cứ đã trình bị hủy. Vì sao: Hoàng hậu không tin lời tố (khả năng …)» (no phản tọa there); her own Hoàng hậu card «Bác chứng cứ» on an NPC's case says the same of the NPC.
+Tests added: seat-loss probe; queen-road miss unit; REAL CLICK on the «Tố giác» card (Playwright click → j79 → evidenceDo → doAct) with a Hoàng hậu sitting, Fold + iPad → S.logs line has Mất + Vì sao.
+Note (not mine): the log line may get «— Đức 18 → 21 (tiếng hiền thêm)» glued from an unrelated earlier Đức gain (log merge); her Đức really falls (30 → 27 probed).

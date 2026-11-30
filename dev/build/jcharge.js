@@ -308,10 +308,13 @@ function chLiteWhy(t,x){const L=[];if(!t||!x)return L;const me=t===S,out=me?!!S.
  if(out&&(x==="vua"||x==="nang"))return [`${W} đã ở lãnh cung: không giáng, không đày thêm`];
  if(x!=="nhe"&&typeof punPreg==="function"&&punPreg(t))return [`${W} đang mang long thai: hình phạt hoãn đến sau khi sinh`];
  if(x==="vua"){const r=t.queen?7:rkOf(t);if(r<=0)L.push(`${W} đã ở phẩm thấp nhất, không giáng được: chỉ bị cấm túc`);else if(typeof punTwice==="function"&&punTwice(t))L.push(`${W} vừa chịu phạt trong ${BAL.pun.gapDays} ngày qua, không phạt hai lần: chỉ bị cấm túc`)}
- if((x==="vua"||x==="nang")&&(t.queen||rkOf(t)>=7))L.push(`${W} mất ghế Hoàng hậu`);
  return L}
+/* the Hoàng hậu seat really lost by weight x on t (rv r1 F1: only when the rank really goes — never beside a cấm túc / hoãn / no-op); "" = none. Its own words, not a lightener */
+function chSeatLoss(t,x){if(!t||!(t.queen||(t===S?S.rank>=7:rkOf(t)>=7)))return"";if(x==="nang"){if(t===S?S.out:t.out)return"";return typeof punPreg==="function"&&punPreg(t)?"":"mất ghế Hoàng hậu"}
+ if(x!=="vua"||chLiteWhy(t,x).length)return"";return"mất ghế Hoàng hậu"}
 /* rule (4) law 3: a failed accusation says what the accuser loses and why it failed (the odds word she saw, the judge who did not believe it) */
-function chFailWhy(a,t,c,o,x,J){const me=a===S;const loss=[chFailTxt(),`${me?NM(t):t===S?"ngươi":NM(t)} thù ${balSg(BAL.eff.j8.f_6)}`,"chứng cứ của tội ấy bị hủy"];const back=c?chBackTxt(a,t,c,x):"";
+function chFailWhy(a,t,c,o,x,J,k,fell){const me=a===S;/* k = the road (chTo): «trinhhh» = the Hoàng hậu heard it (jaudit / jrcv «Bác chứng cứ»: her regard, no phản tọa); fell = phản tọa really fell */
+ const loss=k==="trinhhh"?[chFailTxt(),`Hoàng hậu quý ${me?"ngươi":a.name} ${balSg(BAL.eff.jaudit.f_3)}`,"chứng cứ đã trình bị hủy"]:[chFailTxt(),`${t===S?"ngươi":NM(t)} thù ${balSg(BAL.eff.j8.f_6)}`,"chứng cứ của tội ấy bị hủy"];const back=c&&fell?chBackTxt(a,t,c,x):"";
  return `Mất: ${loss.join(", ")}${back?`; ${back}`:""}. Vì sao: ${J||judgeName(t)} không tin lời tố${o!=null?` (khả năng ${word(oddsCl(o)).toLowerCase()})`:""}.`}
 function chWinTxt(k,a,t,W){const u=chUse(k,a,t);return u?`${W||NM(t)} ${chPunTxt(t,u.c,a)}`:null}
 (function(){if(typeof AOUT!=="object")return;for(const k of ["accuse","tocao"]){const d=Object.getOwnPropertyDescriptor(AOUT,k);const base=()=>d?(d.get?d.get.call(AOUT):d.value):null;

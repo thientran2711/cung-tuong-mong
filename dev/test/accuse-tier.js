@@ -62,6 +62,13 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
   /* Uy hiếp / Bán chứng cứ name the charge and its weight */
   reset();A.rank=3;give(S,A,"hd",3);{const E=evidenceActs(A);const u=E.find(a=>a.k==="uyhiep"),bp=E.find(a=>a.k==="banphe"),ac=E.find(a=>a.k==="accuse"||a.k==="trinhhh");
    ok(u&&/mức (vừa|nặng)/.test(T(u.line))&&(!bp||/mức/.test(T(bp.line)))&&ac&&/mức /.test(T(ac.line)),`family lines: Tố giác «${T(ac&&ac.line).slice(0,150)}» · Uy hiếp «${T(u&&u.line).slice(-90)}»`)}
+  /* rv r1 F1: a Hoàng hậu punished today at vừa keeps her seat (cấm túc) — the seat loss is named only when it really goes */
+  {const q={queen:true,punWk:wk(),name:"Q",rank:6};const q2={queen:true,punWk:null,name:"Q2",rank:6};
+   ok(!chLiteWhy(q,"vua").some(x=>/ghế/.test(x))&&chSeatLoss(q,"vua")===""&&chSeatLoss(q2,"vua")==="mất ghế Hoàng hậu"&&chSeatLoss(q2,"nang")==="mất ghế Hoàng hậu"&&chSeatLoss({rank:3},"nang")==="",
+    `seat loss: punished today «${chLiteWhy(q,"vua").join("; ")}» + seat «${chSeatLoss(q,"vua")}» · not punished «${chSeatLoss(q2,"vua")}»`)}
+  /* rv r1 F2: with a Hoàng hậu sitting, Tố giác goes to her (Trình Hoàng hậu); a miss there says Mất + Vì sao too (no phản tọa on that road) */
+  reset();{const Qn=rivals[0];Qn.queen=true;Qn.rank=6;Qn.alive=true;Qn.out=false;const A=L.find(x=>x!==Qn)||L[1];S.rank=3;A.rank=3;give(S,A,"hd",chNeed(A,"hd"));const road=chTo(S,A);const s0=snap(S);const r=T(lose(()=>ACT.accuse.f(S,A))||"");
+   ok(road==="trinhhh"&&/Mất: Đức -\d+, Danh -\d+, Hoàng hậu quý ngươi -\d+/.test(r)&&/Vì sao: Hoàng hậu không tin lời tố \(khả năng /.test(r)&&!/phản tọa/.test(r)&&fell(s0,snap(S))==="none",`queen-road miss: «${r.slice(0,230)}»`);Qn.queen=false}
   Math.random=r0;return out},MUT);
  let fails=0;for(const [c,m] of R){console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++}
  if(DIR){await p.evaluate(()=>{Q.length=0;closeModal();const L=liveRivals(true).filter(x=>!x.queen&&!x.out);const v=L[0];v.wrongs=[];v.evc={};v.ev=0;S.evc={};S.out=0;S.rank=3;v.rank=3;
@@ -73,5 +80,15 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
   const sc=await p.evaluate(()=>{const M=document.getElementById("modal");if(!M)return 0;const h=[...M.querySelectorAll("h3,h4,.kpst,.kpsh")].find(e=>/Dùng chứng cứ/i.test(e.textContent||""));if(h){h.scrollIntoView({block:"start"});return 1}return 0});
   if(sc){await sleep(400);await p.screenshot({path:`${DIR}/accuse-tier-acts-${W}x${H}.png`})}
   await p.evaluate(()=>{const M=document.getElementById("modal");const h=M&&[...M.querySelectorAll("h3,h4,.kpst,.kpsh")][0];if(h)h.scrollIntoView({block:"start"})});await sleep(400);await p.screenshot({path:`${DIR}/accuse-tier-rows-${W}x${H}.png`})}
+ if(DIR){/* rv r1 F2 real tap: the Hoàng hậu road miss — a real click on the «Tố giác» card of her evidence panel (j79 data-kevact → evidenceDo → doAct) */
+  const road=await p.evaluate(()=>{Q.length=0;closeModal();const L=liveRivals(true).filter(x=>!x.out);for(const x of L)x.queen=false;const Qn=rivals[0];Qn.queen=true;Qn.rank=6;Qn.alive=true;Qn.out=false;const v=L.find(x=>x!==Qn);
+   v.rank=3;v.wrongs=[];v.evc={};v.ev=0;v.punWk=null;S.evc={};S.rank=3;S.out=0;deedAdd(v,"huydung",L[1],3,`hủy dung ${L[1].name}`);try{CHM.clear()}catch(e){}evA(S,v,chNeed(v,"hd"),"hd");
+   S.place=whereOf(v)/* she stands with the accused: the act runs now */;try{k61Know(v,"",true,2)}catch(e){}window.__awoff=1;window.__lg0=(S.logs||[]).length;Q.length=0;kitEvidencePanel(v);return chTo(S,v)});
+  await sleep(1500);await p.evaluate(()=>{document.querySelectorAll('#kroul,#kroulw,#kload,#kboot,#klife,.kroul,.kmov').forEach(e=>e.remove());window.__r0=Math.random;Math.random=()=>0.999});
+  let clicked=false;try{await p.locator('#modal button.opt',{hasText:'Tố giác'}).first().click({timeout:5000});clicked=true}catch(e){}await sleep(1200);
+  const t2=await p.evaluate(()=>{Math.random=window.__r0;return (S.logs||[]).filter(x=>/tố|bác/.test(x)).map(x=>x.replace(/<[^>]+>/g,"")).join(" ¦ ")});
+  try{await p.screenshot({path:`${DIR}/accuse-tier-qmiss-${W}x${H}.png`})}catch(e){}
+  const okQ=clicked&&road==="trinhhh"&&/Vì sao: Hoàng hậu không tin lời tố \(khả năng /.test(t2)&&/Mất: Đức/.test(t2);
+  console.log((okQ?"PASS ":"FAIL ")+`real tap queen-road miss ${W}x${H}: road ${road}, clicked ${clicked} · «${t2.slice(0,260)}»`);if(!okQ)fails++}
  console.log('page errors:',errs.length,JSON.stringify(errs.slice(0,3)));if(errs.length)fails++;
  console.log(fails?`accuse-tier: ${fails} FAIL`:'accuse-tier: ALL PASS');await b.close();process.exit(fails?1:0)})();
