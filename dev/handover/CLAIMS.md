@@ -925,3 +925,4 @@ D-BACK («Đòi lại chứng cứ» 3 tiers) | review/d-back | session_018GAZkC
 - (30/11 03:55Z) CLAIM Foreman B ROOT 4 child 1: B-COOP-THING = decide review/coop-thin-g-land ec88b0e2 SUPERSEDED vs RE-LAND on LIVE + plan/build Part H (OD L1489) (ORDER MAIN 211 ~03:18Z).
 D-NOTICE-FIX (NOTICE-SEQ #1/#5/#6/#10) | review/d-notice-fix | session_01964izFF9sebwfHgkJss9jR | RUNNING | 30/11 03:51Z
 EV-SPEECH-2 (OD L2845/L2849) | review/ev-speech-r2 | session_01964izG2acbMrXuQdnrh77D | RUNNING | 30/11 03:51Z
+B-N7B-PARITY (law 1 role-parity open list family on LIVE; TASKS_OPEN N7b) | review/n7b-parity | Foreman B R4c2 / worker (opening) | RUNNING | 30/11 08:50Z
