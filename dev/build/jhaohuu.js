@@ -30,7 +30,7 @@ function kidsWord(e){const L=(e.kids||[]).filter(k=>k&&k.alive!==false);if(!L.le
 function healthRows(e){const R=[];let known=true;try{known=typeof kitStatKnown0==="function"?kitStatKnown0(e,"suc"):true}catch(x){}
  R.push(["Sức khỏe",known&&e.suc!=null?String(Math.round(e.suc)):UNK,known?"":"t"]);
  if(known){let il="";try{il=typeof illName==="function"?illName(e):""}catch(x){}R.push(["Bệnh",il||"không",il?"r":"g"])}
- if(known&&e.preg&&!e.fake)R.push(["Thai","đang mang thai","g"]);return R}
+ if(known&&e.preg&&!e.fake)R.push([pregLab(e,e===S?undefined:false),pregNT(e),"g"])/* PREG-DUE: «Mang thai N/T tuần» (her own hidden one: «Giấu thai») */;return R}
 /* the live status of this buổi = the header chip's own data (anyone sees it: the chip shows it to strangers too) */
 function nowRows(e){const R=[];let o=null;try{o=typeof CW.frInfo==="function"?CW.frInfo():null}catch(x){}
  if(o){R.push(["Hảo hữu",`${o.glyph} ${es(o.word)}`,o.tone]);R.push(["Ngươi",o.meRd?"đã sẵn sàng":`còn ${o.myKh||0} khắc`,o.meRd?"g":"n"])}

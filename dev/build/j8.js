@@ -472,8 +472,9 @@ function fpBook(p,w){const r=fpLast(p,w),who=p===S?"ngươi":p.name;return r.n?`
 /* ================= THE MONTH FOR EVERY CONSORT ================= */
 /* PREG-DUE (owner 29/11 ~23:56Z/~23:58Z, CANON OVERWRITE): every pregnancy line reads ONLY «Mang thai N/T tuần» (hidden, to her: «Giấu thai N/T tuần»).
    One core (law 4): T = BAL.preT.termM × tuần a month (TUAN); N = tuần of the term so far, on the same month count the birth uses (p.preg), so T − N = tuần left. */
-function pregTermW(){return ((BAL.preT&&BAL.preT.termM)||9)*TUAN.length}
-function pregWkN(p){p=p||S;if(!p||!p.preg)return 0;return (p.preg-1)*TUAN.length+((S&&S.tuan)||0)+1}
+function pregTermM(){return BAL.preT.termM}/* the last month of a full term; the birth comes when the month count reaches termM + 1 (j8 pregMonthP, jkh, jagacts3, jagacts, jts read this) */
+function pregTermW(){return pregTermM()*TUAN.length}
+function pregWkN(p){p=p||S;if(!p||!p.preg)return 0;const t=((S&&S.tuan)||0)+1;if(p.khOd&&p.preg>=pregTermM())return pregTermW()+t;/* jkh overdue: the month count waits a month; N runs on past T («quá ngày») */return (p.preg-1)*TUAN.length+t}
 function pregNT(p){return `${pregWkN(p)}/${pregTermW()} tuần`}
 function pregLab(p,hid){p=p||S;if(hid==null)hid=!!(p&&p.hidden&&!p.fake);return hid?"Giấu thai":"Mang thai"}
 function pregTxt(p,hid){p=p||S;return p&&p.preg?`${pregLab(p,hid)} ${pregNT(p)}`:""}
@@ -481,10 +482,10 @@ function pregMonthP(p){if(!p.preg)return"";p.preg++;const me=p===S;
  if(p.fake){const noRec=fpNoRec(p);
   if(!me&&noRec&&roll(fpX().npcExit*(p.tamco||0))){p.preg=0;p.fake=0;p.hidden=false;ap(p,{sung:-fpX().exitSung});return `${p.name} báo sảy thai. `}/* two-way: her «Báo sảy thai» (j22) */
   if(roll(fpCatch(p,noRec))){const why=noRec?`${fpBook(p)}: tháng thai không khớp sổ, giả mang thai bị lật tẩy, tội khi quân`:"Giả mang thai bị thái y khác bắt mạch phát hiện, tội khi quân";if(me){deathSentence(why);return""}deathSentence(p,why);return `${p.name} giả mang thai bị lật tẩy. `}
-  if(p.preg>=10){p.preg=0;p.fake=0;if(roll(fpSwapO(p)))return (me?"Đêm “lâm bồn”, bà đỡ lén đưa vào một hài nhi từ ngoài cung. ":"")+birthP(p,true);if(me){deathSentence("Tráo con bị bắt quả tang, tội khi quân");return""}deathSentence(p,"Tráo con bị bắt quả tang, tội khi quân");return""}
+  if(p.preg>pregTermM()){p.preg=0;p.fake=0;if(roll(fpSwapO(p)))return (me?"Đêm “lâm bồn”, bà đỡ lén đưa vào một hài nhi từ ngoài cung. ":"")+birthP(p,true);if(me){deathSentence("Tráo con bị bắt quả tang, tội khi quân");return""}deathSentence(p,"Tráo con bị bắt quả tang, tội khi quân");return""}
   return""}
  let ev="";if(p.preg===4&&p.hidden){p.hidden=false;if(me)ghenAll(BAL.ghen.preg,"ngươi mang long thai");ev+=me?"Bụng đã lộ, cả cung biết ngươi có thai. ":`${p.name} có thai đã lộ. `}
- if(p.preg<10){let risk=(p.preg<=3||p.preg>=7?6:2)*(typeof BAL==="object"&&BAL.mort&&BAL.mort.on?BAL.mort.birth.misX:1)+(p.suc<BAL.pgRisk.lowSucAt?BAL.pgRisk.lowSuc:0);if(p.anthai)risk/=2;
+ if(p.preg<=pregTermM()){let risk=(p.preg<=3||p.preg>=7?6:2)*(typeof BAL==="object"&&BAL.mort&&BAL.mort.on?BAL.mort.birth.misX:1)+(p.suc<BAL.pgRisk.lowSucAt?BAL.pgRisk.lowSuc:0);if(p.anthai)risk/=2;
   if(roll(risk)){p.preg=0;p.hidden=false;ap(p,{suc:-BAL.pgRisk.misSuc});p.misN=(p.misN||0)+1;ev+=me?`<span class="r">Ngươi động thai, sảy mất đứa bé.</span> Sức -${BAL.pgRisk.misSuc}. `:`${p.name} động thai, sảy mất đứa bé. `}return ev}
  p.preg=0;p.hidden=false;return ev+birthP(p,false)}
 /* childbirth risk: 1 base, +3 if Sức<40, +0.5 per year over 30; physician -2, Y thuật 2+ -1.5, an thai -1; floor 0.5 */

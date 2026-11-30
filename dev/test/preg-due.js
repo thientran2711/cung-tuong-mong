@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const path=require('path');const fs=requi
 const IDX=path.resolve(process.argv[2]||'dev/index.html'),OUT=process.argv[3]||'dev/shots/preg-due';
 const fails=[];
 {const js=fs.readFileSync(path.join(path.dirname(IDX),'build/all.js'),'utf8');
- for(const re of [/Có thai tháng \$\{/,/Mang thai tháng \$\{/,/`th\.\$\{S\.preg\}`/,/đang tháng thứ \$\{m\}/,/Có thai: <b>tháng/,/đã được \$\{v\.preg\} tháng/])if(re.test(js))fails.push('old wording still in build: '+re)}
+ for(const re of [/Có thai tháng \$\{/,/Mang thai tháng \$\{/,/`th\.\$\{S\.preg\}`/,/đang tháng thứ \$\{m\}/,/Có thai: <b>tháng/,/đã được \$\{v\.preg\} tháng/,/đang có mang tháng thứ/,/"Thai","đang mang thai"/,/đang mang thai, còn giấu/,/quả có mang \(/])if(re.test(js))fails.push('old wording still in build: '+re)}
 (async()=>{const b=await chromium.launch();fs.mkdirSync(OUT,{recursive:true});
  for(const [w,h,tag] of [[755,1000,'fold'],[1180,820,'ipad']]){
   const p=await (await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,reducedMotion:'reduce',serviceWorkers:'block'})).newPage();
@@ -22,6 +22,14 @@ const fails=[];
    S.preg=1;S.hidden=false;S.fake=0;S.pregUnk=0;let last=0;
    for(let m=1;m<=9;m++)for(let tu=0;tu<3;tu++){S.preg=m;S.tuan=tu;const n=pregWkN(S);if(n!==last+1)f.push(`N ${m}/${tu}: ${n} after ${last}`);last=n}
    if(last!==T)f.push('N at the last tuần '+last);
+   /* law 4 (RV-212 r1): ONE term — change BAL.preT.termM and the chip T and the birth month move together (j8 pregMonthP + jkh read pregTermM) */
+   {const keep=BAL.preT.termM,r0=roll;roll=()=>false;/* no miscarriage / preterm / overdue / birth death: the plain road */
+    for(const tm of [9,7,11]){BAL.preT.termM=tm;if(pregTermW()!==tm*3)f.push(`termM ${tm}: T ${pregTermW()}`);
+     const v=liveRivals(true).find(x=>!x.male&&!x.queen&&x.alive!==false);const k0=(v.kids||[]).length;Object.assign(v,{preg:1,fake:0,hidden:false,khInd:0,khOd:0,anthai:0});
+     let m=0;while(v.preg&&m<20){S.tuan=2;const n=pregWkN(v);m++;pregMonthP(v)}
+     if(m!==tm)f.push(`termM ${tm}: birth after ${m} month ticks`);if(!((v.kids||[]).length>k0))f.push(`termM ${tm}: no child born`);}
+    BAL.preT.termM=keep;roll=r0}
+   {const v={preg:9,khOd:1};S.tuan=1;if(pregWkN(v)!==29)f.push('overdue N '+pregWkN(v)+' (want 29, past T)')}
    S.preg=3;S.tuan=1;const want='Mang thai 8/27 tuần';if(pregTxt(S)!==want)f.push('pregTxt '+pregTxt(S));
    render();renderHud2();const hc=document.querySelector('#hud2 .hc[data-hx="preg"]');const ht=hc?pl(hc.textContent).trim():'';
    if(ht!==want)f.push('HUD chip «'+ht+'»');
@@ -32,6 +40,7 @@ const fails=[];
    S.pregUnk=0;S.hidden=false;
    const v=liveRivals(true).find(x=>!x.male&&!x.queen);if(v){kn();S.met[v.id]=S.met[v.id]??wk();v.preg=5;v.hidden=false;v.fake=0;const wv='Mang thai 14/27 tuần';
     /* the card hides a stranger's chips (knows / kitKnown): this test is about the pregnancy wording, so treat her as known */knows=()=>true;kitKnown=()=>true;k61St=()=>3;k61Named=()=>true;const c=pl(rvCard(v,0));if(!c.includes(wv))f.push('rival card: «'+c+'»');
+    {let ok=false;for(let i=0;i<40&&!ok;i++)ok=String(fact6(v)).includes('mang thai 14/27 tuần');if(!ok)f.push('j68h fact never reads the short form')}
     kn();const fb=pl(favorBook(true));if(!fb.includes(wv))f.push('favour row: no «'+wv+'»');
     const nt=((kn().notes||{})[v.id]||[]).map(x=>pl(x.t||x.txt||x)).join(' | ');if(!nt.includes(wv))f.push('Sổ ghi note: «'+nt.slice(-160)+'»');
     v.hidden=true;const fx=j78facts(v).find(x=>x.k==='preg');if(!fx||!fx.txt.includes('giấu thai 14/27 tuần'))f.push('j78 secret: '+(fx&&fx.txt));
@@ -48,5 +57,5 @@ const fails=[];
   await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/rows-${tag}.png`});
   if(errs.length)fails.push(tag+' page errors: '+errs.slice(0,3).join(' | '));await p.close()}
  await b.close();
- console.log(fails.length?'FAIL\n'+fails.join('\n'):'PASS preg-due: core T=27 from BAL, N 1..27, HUD/her card/rival card/favour row/Sổ ghi/secret read «Mang thai N/T tuần» / «Giấu thai N/T tuần», none before found, old wording gone');
+ console.log(fails.length?'FAIL\n'+fails.join('\n'):'PASS preg-due: core T=27 from BAL, termM 9/7/11 moves chip T + birth month together, overdue N past T, N 1..27, j68h fact, co-op Hảo hữu row old text gone, HUD/her card/rival card/favour row/Sổ ghi/secret read «Mang thai N/T tuần» / «Giấu thai N/T tuần», none before found, old wording gone');
  process.exit(fails.length?1:0)})();

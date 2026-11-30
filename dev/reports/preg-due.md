@@ -48,3 +48,15 @@ FAIL:
    - jthaiy.js (thái y tells a hidden pregnancy): line «${v.name} đang mang thai, còn giấu» + Sổ ghi note «thái y kể: nàng ta đang mang thai, còn giấu» → «Giấu thai N/T tuần» short form.
    Re-run the law-11 scan over dev/build/*.js (exclude the stale all.js) for `.preg` inside player text, including «có mang», and list every kept line with its reason in the report.
 Notes (non-blocking): (a) j68f «quả có mang (Mang thai 14/27 tuần)» says it twice — e.g. «Dò ra: X quả có mang: Mang thai 14/27 tuần.» or just the short form. (b) the branch has no rebuilt index.html/sw.js — rebuild (dev/site/build_site.sh) in the final commit so the lander gets a built sha. (c) «Có thai (năm)» cell still shows a conception chance while pregnant — MAIN's call (feature freeze), not a FAIL.
+
+## FIX r1 (PREG-DUE, answer to REVIEW r1)
+1. LAW 4 one term: `pregTermM()` = `BAL.preT.termM` (the `||9` fallback dropped). Every term boundary now reads it:
+   j8 pregMonthP fake-birth `p.preg>=10` → `p.preg>pregTermM()`, miscarriage month `p.preg<10` → `p.preg<=pregTermM()`;
+   jkh (wraps pregMonthP): thuốc thúc sinh `c<9 … p.preg=9`, preterm months `c===7||c===8` / `m8:m9`, overdue `c===9`, miscarriage-cause `p.preg+1<10`, NPC drug `9-o`, her drug card `9-o … >8`;
+   jagacts3 p3DrugOk `9-o / <=8`; jagacts + jts «not in the last month» `preg>=8` → `pregTermM()-1`.
+   Words that said the number now read it: «Mới ${kitNumVi(realM)} tháng…», «Đã qua ${kitNumVi(termM)} tháng mười ngày…» (khStat keys pre8/pre9 kept).
+   Overdue (jkh khOd: the month count waits one month) → N runs on past T (e.g. 29/27) instead of repeating 25–27.
+   Test: termM 9 / 7 / 11 → chip T = termM×3 AND the birth comes after exactly termM month ticks (roll stubbed off). Mutation check: putting back the typed `p.preg<10` makes termM 7 / 11 FAIL («birth after 9 month ticks»).
+2. LAW 11 rescan of dev/build/*.js (incl. «có mang»): fixed j68h fact6 «X đang có mang tháng thứ N» → «X mang thai N/T tuần»; jhaohuu (co-op Hảo hữu sheet) row «Thai: đang mang thai» → «Mang thai N/T tuần» (her own hidden one «Giấu thai…»); jthaiy line + Sổ ghi note «đang mang thai, còn giấu» → «giấu thai N/T tuần»; j68f no longer doubled: «Dò ra: X quả thật mang thai N/T tuần.»
+   KEPT (not a pregnancy status line — reason): action / road names and their lines («Giả mang thai», «Báo tin có thai», «Thuốc an thai» …: deeds, not status); conception odds («có thai: <odds>», «Có thai (năm)»); condition / reason words («khi nàng đang mang thai» j70, punishment reason «đang có thai» j75:229, «đang mang thai nên dễ trượt hơn» jweather, j9 «nàng đang có thai», j95 schedule why, jmen letter reason, jroute need «không mang thai»); event narration of the moment it happens / is found out (j8 / j22 / j42 / jcycle / jthaiy:59,124 «biết ngươi đang mang thai», j75 «Ngươi giữ kín tin có thai»); NPC chat lines (jchatl); the servant road j42 «tháng x/3 · tháng thứ 3 thì lộ» (an exposure timer, not a term — MAIN may rule).
+   Note for MAIN: jhaohuu shows a partner's pregnancy without a `hidden` check (unchanged behaviour, co-op partner = the other player).
