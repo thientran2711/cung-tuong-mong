@@ -11,22 +11,26 @@
      tap     real taps (Fold 755x1000 + iPad 1180x820): «Lời cảnh báo» → «Làm lành» → result = 2 taps (card + ✓).
    usage: node dev/test/d-chain.js [url=http://127.0.0.1:8765/index.html]  (serve the BUILT repo root) · exit 0 = ALL PASS */
 const {chromium}=require('playwright');const URL=process.argv[2]||'http://127.0.0.1:8765/index.html';
-const R=[];const ok=(n,c,d)=>{R.push([n,!!c]);console.log((c?'PASS ':'FAIL ')+n+(d?'  '+d:''))};
-async function page(b,vp){const p=await b.newPage({viewport:vp});const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
+let STAGE='boot';const WD=setTimeout(()=>{console.log('FAIL watchdog: stuck at «'+STAGE+'» (harness, 480 s)');process.exit(2)},480000);
+const R=[];const ok=(n,c,d)=>{STAGE='after '+n;R.push([n,!!c]);console.log((c?'PASS ':'FAIL ')+n+(d?'  '+d:''))};
+/* RV-D-3 #4 harness: a page load that stalls (server / browser, seen once in 8 runs before the game even starts) is retried on a fresh page, never waited on for ever */
+async function page(b,vp){for(let a=0;a<3;a++){const P=page1(b,vp);const r=await Promise.race([P,new Promise(z=>setTimeout(()=>z(null),150000))]);if(r)return r;console.log('  (page load stalled, harness retry)');P.then(x=>x&&x.p.close().catch(()=>{})).catch(()=>{})}throw new Error('page load stalled 3x')}
+async function page1(b,vp){STAGE='page '+vp.width;const p=await b.newPage({viewport:vp});const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
  await p.route(/\.(webp|png|jpg|jpeg|mp3|ogg|m4a|mp4|webm)(\?|$)/,r=>r.abort());await p.route(/workers\.dev/,r=>r.abort());
  await p.goto(URL+'?khost=0');await p.waitForFunction(()=>typeof start==='function',null,{timeout:120000});await p.waitForTimeout(1500);
- await p.evaluate(()=>{document.getElementById('title').hidden=true;if(typeof kc2SelOn==='function')kc2SelOn=()=>false;start();try{NLP=null}catch(e){}
+ await p.evaluate(()=>{document.getElementById('title').hidden=true;if(typeof kc2SelOn==='function')kc2SelOn=()=>false;start();if(S.srv){delete S.srv;try{deal()}catch(e){}}/* a consort life (start() may keep the maid road of the last life): her harm acts + «Làm lành» exist */try{NLP=null}catch(e){}
   for(let i=0;i<3&&!S.dead;i++){Q.length=0;endTurn()}Q.length=0;S.bac=500;S.suc=80;S.rank=Math.max(S.rank,2);S.buoi=1;render()});return {p,errs}}
 const clear=p=>p.evaluate(()=>{for(const id of ['kroul','kload']){const x=document.getElementById(id);if(x)x.remove()}for(const x of document.querySelectorAll('#kpodov,[id^="kroul"],.kroul-ov,.kmov'))x.remove();try{kmReset()}catch(e){}try{KMQ.length=0}catch(e){}try{kmBusy=false}catch(e){}{const o=document.getElementById('ov');if(o)o.hidden=true}const d=document.getElementById('dawn');if(d){d.hidden=true;d.classList.remove('on','kbkdawn')}Q.length=0});
 (async()=>{const b=await chromium.launch();
+ if(process.env.DC_ONLY!=='tap'){
  const {p,errs}=await page(b,{width:755,height:1000});await p.waitForTimeout(1500);await clear(p);
  /* warn */
  const w=await p.evaluate(()=>{const v=liveRivals(true).filter(x=>x.alive&&!x.out)[0];v.ghen=60;oanAdd(v,S,40);Q.length=0;const m=tsWarnCard(v);const names=m.opts.map(o=>o.n);
-  const i=m.opts.findIndex(o=>/^Làm lành/.test(o.n));const o=m.opts[i];const q0=Q.length;const L0=(S.log||[]).length;Q.splice(0,Q.length,m);chooseM(i);
-  return{names,dis:!!o.tsDis,way:o.tsWay,x:o.x,later:!!o.tsLater,q:Q.map(x=>x.t),log:(S.log||[]).slice(L0).map(x=>String(x&&x.t||x).replace(/<[^>]+>/g,'')).join(' | ').slice(0,300)}});
+  const i=m.opts.findIndex(o=>/^Làm lành/.test(o.n));const o=m.opts[i];const q0=Q.length;const L0=S.logSeq||0;Q.splice(0,Q.length,m);chooseM(i);
+  return{names,dis:!!o.tsDis,way:o.tsWay,n:o.n,x:o.x,later:!!o.tsLater,q:Q.map(x=>x.t),log:S.logs.slice(0,Math.max(0,(S.logSeq||0)-L0)).map(x=>String(x).replace(/<[^>]+>/g,'')).join(' | ').slice(0,300)}});
  ok('warn: ≤3 flat, order Ghi nhớ · Làm lành · Đóng cửa, no gift twin',w.names.length<=3&&/^Ghi nhớ/.test(w.names[0])&&/^Làm lành/.test(w.names[1])&&/Đóng cửa|Nép mình/.test(w.names[2])&&!w.names.some(n=>/^Biếu quà/.test(n)),JSON.stringify(w.names));
  ok('warn: Làm lành = one tap (no opener, no 2nd card), card gone',!w.later&&!w.q.some(t=>/Làm lành|Biếu quà|Lời cảnh báo/.test(t)),JSON.stringify(w.q)+' way='+w.way);
- ok('warn: face names the road, result logged',!!w.way&&w.x.indexOf(w.way)>=0,w.x.slice(0,160)+' || '+w.log);
+ ok('warn: title names the road, the line never starts with it (no «Được: Lễ bạc»), result logged',!!w.way&&w.n.replace(/\u00a0/g,' ').indexOf(w.way)>=0&&w.x.split(' · ')[0]!==w.way&&w.log.replace(/\u00a0/g,' ').indexOf(w.way)>=0,w.n+' || '+w.x.slice(0,160)+' || '+w.log);
  /* mend picks */
  const m=await p.evaluate(()=>{const v=liveRivals(true).filter(x=>x.alive&&!x.out)[1]||liveRivals(true)[0];oanAdd(v,S,95);const out={};S.bac=500;out.bac=tsOptMend(v).tsWay;
   S.bac=0;const inv0=S.inv.slice();const ml0=tsMendL;tsMendL=()=>[];S.inv=S.inv.filter(e=>!tsGiftPieces(S,v,null).some(x=>x.w.ok&&x.e===e));out.none=tsOptMend(v);out.none={dis:!!out.none.tsDis,need:(out.none.need||[]).map(x=>x.t).join(';')};
@@ -46,29 +50,47 @@ const clear=p=>p.evaluate(()=>{for(const id of ['kroul','kload']){const x=docume
  const g=await p.evaluate(()=>{Q.length=0;EVHOLD.length=0;const R=liveRivals(true);const d=mkP('poisongift',{v:R[0].id,a:R[1].id,y:'ghen',o:50});const m={t:'Hộp điểm tâm',h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp};
   Q.push(m);evGate();const shown=!!m.__seen;Q.unshift({t:'Kính sự phòng',pid:'ksp',h:'<p>x</p>',opts:[{n:'Tiếp',fx:{}}]});evGate();const kept=Q.includes(m);Q.shift();evGate();const back=Q[0]===m;Q.length=0;return{shown,kept,back}});
  ok('gate: a shown card (her choice) is kept and comes back',g.shown&&g.kept&&g.back,JSON.stringify(g));
- /* plot */
+ STAGE='plot';
+ /* plot (RV-D-3 #1 + #2): the face = the road that runs; one tap = that road + a named result card; the wary target is an outcome, never a card */
  await clear(p);
  const pl=await p.evaluate(()=>{Q.length=0;used=0;S.buoi=0;S.suc=80;S.bac=500;const out={};const V=liveRivals(true).filter(x=>x.alive&&!x.out&&!(typeof sameHouse==='function'&&sameHouse(S,x)));
-  let hit=null;for(const v of V){for(const k of Object.keys(OWN70)){try{if(j70Wants(v,k)){hit={v,k};break}}catch(e){}}if(hit)break}
-  out.found=!!hit;out.dbg={can2:can(2),q:Q.length,used,suc:S.suc,V:V.length,dead:!!S.dead};if(hit){const L0=(S.log||[]).length;const n0=j70().pl.length;doAct(rivals.indexOf(hit.v),hit.k);out.k=hit.k;out.card=Q.some(m=>m.t==='Bày mưu');out.plot=j70().pl.length>n0;
-   out.log=(S.log||[]).slice(L0).map(x=>String(x&&x.t||x).replace(/<[^>]+>/g,'')).join(' | ').slice(0,260);Q.length=0;
-   const p=j70().pl.find(x=>x.a==='me'&&!x.end);if(p){p.st='wait';p.pend=0;p.g=0;p.wt=J70CFG.waitMax+1;step70(p);out.when=!!(p.pend==='when');out.fired=!!p.end||p.pend==='ownres';
-    const v2=V.find(x=>x!==hit.v)||hit.v;const p2=j70().pl.find(x=>x.a==='me'&&!x.end&&x!==p);if(p2){p2.st='wait';p2.pend=0;p2.g=10;p2.wt=0;step70(p2);out.wary=p2.pend==='when'}}}
+  const face=(v,k)=>{const h=rvGroups(v,rivals.indexOf(v)).flatMap(g=>g[1]).find(x=>String(x).indexOf('data-a="'+k+'"')>=0)||'';const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
+  const raw=(v,k)=>{const pv=J70F.v;J70F.v=v;try{return actLineRaw(k,'',fmt(ACT[k].c||{}))}finally{J70F.v=pv}};
+  let hit=null,pick=null,now=null;for(const v of V){for(const k of Object.keys(OWN70)){try{const P=j70Pick(v,k);if(P&&P.plot&&!hit){hit={v,k};pick=P}if(P&&!P.plot&&!now)now={v,k}}catch(e){}}}
+  out.found=!!hit;if(now){out.nowFace=raw(now.v,now.k).slice(0,140);out.nowOk=out.nowFace.indexOf('Bày mưu')<0}
+  if(hit){out.k=hit.k;pick=j70Pick(hit.v,hit.k)||pick;out.raw=raw(hit.v,hit.k);out.face=face(hit.v,hit.k).slice(0,260);out.w1=word(oddsCl(pick.o1));out.faceParts=[/kèm: Bày mưu /.test(out.raw),out.raw.indexOf(out.w1)===0,/ra tay ngay chỉ /.test(out.raw),/sinh nghi/.test(out.raw)];out.faceOk=out.faceParts.every(Boolean);
+   const L0=S.logSeq||0;const n0=j70().pl.length;doAct(rivals.indexOf(hit.v),hit.k);out.card=Q.some(m=>m.t==='Bày mưu');out.plot=j70().pl.length>n0;
+   const rc=Q.find(m=>m.t==='Bắt đầu bày mưu');out.result=rc?String(rc.h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,300):null;out.resultKit=!!(rc&&rc.kit&&rc.kit.kind==='result');out.cardW=(String(rc&&rc.h||'').replace(/<[^>]+>/g,'').match(/Lúc ra tay: ([^·.]+?) ·/)||[])[1]||'';out.faceW=String(out.raw||'').split(' · ')[0];
+   out.log=S.logs.slice(0,Math.max(0,(S.logSeq||0)-L0)).map(x=>String(x).replace(/<[^>]+>/g,'')).join(' | ').slice(0,260);Q.length=0;
+   const s0=npcSee70;npcSee70=()=>0;/* seed the weekly «they saw it» roll: the case sets p.g itself */
+   try{const p=j70().pl.find(x=>x.a==='me'&&!x.end);if(p){p.st='wait';p.pend=0;p.g=0;p.wt=J70CFG.waitMax+1;step70(p);out.when=p.pend==='when';out.fired=!!p.end&&(p.pend==='ownres'||!!p.res)}
+    const m=OWN70[hit.k][0];const mk=g=>{let q=null;for(const r of (M70[m].R||[]).concat([null])){j70().pl.forEach(x=>{if(x.a==='me'&&!x.end&&x.st!=='wait')x.end='test'});q=newPlot70(S,hit.v,m,r?r.id:null,'own');if(q&&!q.end)break}if(!q||q.end)return null;q.st='wait';q.pend=0;q.g=g;q.wt=J70CFG.waitMax+1;step70(q);return q};
+    const d=mk(1e4);if(d){out.dropWhen=d.pend==='when';out.drop=d.pend==='owndrop'&&/đành bỏ/.test(d.res||'');out.dropRes=(d.res||'').slice(0,160);
+     const dc=d.pend==='owndrop'&&mkP('j70',{id:d.id,s:'owndrop'});out.dropCard=!!(dc&&dc.kit&&dc.kit.kind==='result');d.pend=0}
+    const w=mk(5);if(w){out.waryWhen=w.pend==='when';out.waryOut=w.pend||'';out.waryRes=(w.res||'').slice(0,200);w.pend=0}}finally{npcSee70=s0}}
   return out});
- ok('plot: her act opens no «Bày mưu» card (one tap: plot or act)',pl.found&&!pl.card,JSON.stringify(pl));
- ok('plot: a ready plot fires itself (no «Thời cơ ra tay»)',!pl.plot||pl.fired===undefined||(pl.fired&&!pl.when),JSON.stringify({plot:pl.plot,fired:pl.fired,when:pl.when}));
+ ok('plot: the face names the road that will run (Bày mưu + its odds word at the deed + act-now word + wary risk); an act-now face is unchanged',pl.found&&pl.faceOk&&pl.nowOk!==false,JSON.stringify({parts:pl.faceParts,w1:pl.w1,nowOk:pl.nowOk,now:pl.nowFace,raw:(pl.raw||'').slice(0,120)}));
+ ok('plot: one tap = that road (no «Bày mưu» choice card) + a named kit result card whose odds word = the face\'s',pl.found&&!pl.card&&pl.plot&&pl.resultKit&&/bày mưu/.test(pl.result||'')&&pl.cardW===pl.faceW,JSON.stringify({card:pl.card,plot:pl.plot,faceW:pl.faceW,cardW:pl.cardW,result:pl.result,log:pl.log}));
+ ok('plot: a ready plot fires itself (no «Thời cơ ra tay»)',pl.fired&&!pl.when,JSON.stringify({fired:pl.fired,when:pl.when}));
+ ok('plot: a wary target is an outcome, never a card (sunk → «Bỏ mưu» result card; else it runs, the result names the guard)',pl.drop&&pl.dropCard&&!pl.dropWhen&&!pl.waryWhen&&(pl.waryOut==='ownres'||pl.waryOut==='owndrop'||/sinh nghi/.test(pl.waryRes||'')),JSON.stringify({drop:pl.dropRes,dropOk:pl.drop,card:pl.dropCard,dw:pl.dropWhen,ww:pl.waryWhen,wary:pl.waryOut,res:pl.waryRes}));
  ok('page errors 0 (Fold)',errs.length===0,errs.join(' | '));
  await p.close();
+ }
  /* tap: real taps on both devices */
  for(const [nm,vp] of [['Fold',{width:755,height:1000}],['iPad',{width:1180,height:820}]])for(let att=0;att<2;att++){const {p,errs}=await page(b,vp);await p.waitForTimeout(2500);await clear(p);
-  await p.evaluate(()=>{const v=liveRivals(true).filter(x=>x.alive&&!x.out)[0];v.ghen=60;oanAdd(v,S,40);Q.length=0;tsWarnCard(v);showModal()});
-  let taps=0,seen=[];for(let s=0;s<12;s++){await p.waitForTimeout(900);
+  /* RV-D-3 #4 harness: let the opening cards (night «Kính sự phòng» nfch, morning notices) arrive and drain first, in the morning, so nothing stacks over the warning */
+  for(let d=0;d<8;d++){const n=await p.evaluate(()=>{S.buoi=0;const n=Q.length;Q.length=0;const M=document.getElementById('modal');if(M&&!M.hidden){try{closeModal()}catch(e){M.hidden=true}}return n});if(!n&&d>=2)break;await p.waitForTimeout(700)}
+  await p.evaluate(()=>{const v=liveRivals(true).filter(x=>x.alive&&!x.out)[0];v.ghen=60;oanAdd(v,S,40);Q.length=0;tsWarnCard(v);const M=document.getElementById('modal');if(M)M.hidden=true;showModal()});
+  let taps=0,seen=[];for(let s=0;s<12;s++){STAGE=`tap ${nm} att ${att} step ${s}`;await p.waitForTimeout(900);
    const st=await p.evaluate(()=>{for(let i=Q.length-1;i>=0;i--)if(Q[i]&&Q[i].t!=='Lời cảnh báo'&&!/Làm lành|Biếu quà/.test(Q[i].t||''))Q.splice(i,1);try{kmReset()}catch(e){}const d=document.getElementById('dawn');if(d&&!d.hidden){d.hidden=true;d.classList.remove('on','kbkdawn')}
     const vis=e=>{const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&e.offsetParent!==null};const M=document.getElementById('modal');if(Q.length&&M.hidden)showModal();
     const c=[...document.querySelectorAll('#modal button.ka, #modal .opt')].filter(vis).filter(x=>!x.disabled).map(x=>{const r=x.getBoundingClientRect();return{t:x.textContent.replace(/\s+/g,' ').trim().slice(0,60),x:r.x+r.width/2,y:r.y+r.height/2}});
-    return{q:Q.map(m=>m.t),c}});
-   if(!st.q.length)break;const c=st.c.find(x=>/^Làm lành/.test(x.t)||/Làm lành/.test(x.t))||null;if(!c)continue;seen.push(st.q[0]);await p.mouse.click(c.x,c.y);taps++;
-   const cf=await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&/^(✓|Xác nhận|Chọn)$/.test(x.textContent.trim()));if(b){const r=b.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}}return null});if(cf){await p.waitForTimeout(250);await p.mouse.click(cf.x,cf.y);taps++}else{await p.waitForTimeout(700);const c2=await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&/^(✓|Xác nhận|Chọn)$/.test(x.textContent.trim()));if(b){const r=b.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}}return null});if(c2){await p.mouse.click(c2.x,c2.y);taps++}}}
+    /* RV-D-3 #4 harness: the modal can still show another layer (the night hand deal, a stale card) while Q[0] is the warning — draw Q[0] again */if(Q.length&&!c.some(x=>/Làm lành/.test(x.t))){try{M.hidden=true;showModal()}catch(e){}}return{q:Q.map(m=>m.t),c}});
+   if(process.env.DCDBG)console.log('  dbg',nm,att,s,JSON.stringify(st).slice(0,300));if(!st.q.length)break;const c=st.c.find(x=>/^Làm lành/.test(x.t)||/Làm lành/.test(x.t))||null;if(!c)continue;
+   /* RV-D-3 #4 harness: tap only a card that has stopped moving (the dialog opens with a slide; a tap mid-slide lands beside the card) */
+   await p.waitForTimeout(400);const c1=await p.evaluate(t=>{const x=[...document.querySelectorAll('#modal button.ka, #modal .opt')].find(e=>e.offsetParent&&e.textContent.replace(/\s+/g,' ').trim().slice(0,60)===t);if(!x)return null;const r=x.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}},c.t);
+   if(!c1||Math.abs(c1.x-c.x)>1||Math.abs(c1.y-c.y)>1)continue;seen.push(st.q[0]);await p.mouse.click(c1.x,c1.y);taps++;
+   if(process.env.DCDBG){const st2=await p.evaluate(()=>[...document.querySelectorAll('#modal button')].filter(x=>x.offsetParent).map(x=>x.textContent.trim().slice(0,30)));console.log('  after tap',JSON.stringify(st2))}const cf=await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&/^(✓|Xác nhận|Chọn)$/.test(x.textContent.trim()));if(b){const r=b.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}}return null});if(cf){await p.waitForTimeout(250);await p.mouse.click(cf.x,cf.y);taps++}else{await p.waitForTimeout(1500);const c2=await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&/^(✓|Xác nhận|Chọn)$/.test(x.textContent.trim()));if(b){const r=b.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}}return null});if(c2){await p.mouse.click(c2.x,c2.y);taps++}}}
   const left=await p.evaluate(()=>Q.map(m=>m.t));if(!taps&&att===0){console.log(`  (tap ${nm}: card not reached, harness retry)`);await p.close();continue}ok(`tap ${nm}: Lời cảnh báo → Làm lành → result in ≤2 taps, no 2nd card`,taps>0&&taps<=2&&!left.length&&seen.every(t=>t==='Lời cảnh báo'),`taps ${taps} screens ${JSON.stringify(seen)} left ${JSON.stringify(left)}`);
   ok(`page errors 0 (${nm})`,errs.length===0,errs.join(' | '));await p.close();break}
- await b.close();const f=R.filter(x=>!x[1]).length;console.log(f?`D-CHAIN FAIL ${f}/${R.length}`:`D-CHAIN ALL PASS ${R.length}/${R.length}`);process.exit(f?1:0)})();
+ clearTimeout(WD);STAGE='close';await b.close();const f=R.filter(x=>!x[1]).length;console.log(f?`D-CHAIN FAIL ${f}/${R.length}`:`D-CHAIN ALL PASS ${R.length}/${R.length}`);process.exit(f?1:0)})();

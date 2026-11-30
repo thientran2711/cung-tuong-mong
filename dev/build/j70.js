@@ -273,7 +273,7 @@ function push70(p,front){if(inQ70(p))return false;const st=p.pend;const d=mkP("j
  if(st!=="seen"&&st!=="warn"&&st!=="npc")p.pend=0;return true}
 /* one big beat per tuần; aftermath and her own decisions first */
 function show70(){const z=j70();if(!z)return;const L=z.pl.filter(p=>p.pend&&!inQ70(p));if(!L.length)return;
- const pr={aft:0,serv:1,seen:2,warn:2,when:3,ownfail:3,ownres:4,npc:5};L.sort((x,y)=>(pr[x.pend]||9)-(pr[y.pend]||9));
+ const pr={aft:0,serv:1,seen:2,warn:2,when:3,ownfail:3,began:3,ownres:4,owndrop:4,npc:5};L.sort((x,y)=>(pr[x.pend]||9)-(pr[y.pend]||9));
  const urgent=L[0].pend==="aft"||(L[0].forced);if(Q.length>2&&!urgent)return;if(busy70()&&!urgent)return;
  const p=L[0];if(p.pend==="npc"){if(typeof evCooldown==="function"&&!evCooldown("j70npc",3)){p.pend=0;return}}
  if(push70(p))mark70()}
@@ -303,14 +303,38 @@ window.j70Wants=j70Wants;
   const r=d0.apply(this,arguments);
   try{if(j70On()&&k==="spy"&&v){const p=j70().pl.find(p=>!p.end&&p.a===v.id&&!p.kn);if(p&&roll(50)){p.kn=1;p.dig=1;p.kt.push(tellOf70(p,p.pg));p.pend=p.t==="me"?"seen":"npc";noteAdd(v.id,`dò la ra: nàng đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}`);log(`Dò la ra: ${v.name} đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}.`)}}}catch(e){console.error(e)}
   return r}})();
-/* D-CHAIN CA-D3: the pick between «act now» and a prepared route (the «Bày mưu» card's own options, PEND.j70start: same costs, needs, odds, go) */
-function j70Auto(v,k){const A=ACT[k];if(!A||!v)return false;const d=mkP("j70start",{v:v.id,k});const O=(d&&d.o)||[];if(!O.length)return false;
+/* D-CHAIN CA-D3: the pick between «act now» and a prepared route (the «Bày mưu» card's own options, PEND.j70start: same costs, needs, odds, go).
+   D-CHAIN-2 (RV-D-3 #1, law 3): ONE pick (j70Pick, no side effect) serves BOTH the act's face (before the tap: the road that will run, its own Tốn /
+   odds word at the deed / thành / hỏng / chờ) and the tap (j70Auto runs exactly that road, then a named kit result card «Bày mưu», never log only). */
+function j70Pick(v,k){const A=ACT[k];if(!A||!v||window.__j70inst||!j70Wants(v,k))return null;const d=mkP("j70start",{v:v.id,k});const O=(d&&d.o)||[];if(!O.length)return null;
  let o0=100;try{if(A.o)o0=oddsCl(actOdds(S,v,k))}catch(e){}const l0=A.o?oddsLv(o0):99;let best=null,bo=-1;
  if(canNew70("me",v.id)){for(const x of j70Ladder(S,v,OWN70[k])){const M=M70[x.m];if(!M)continue;const o1=oddsOf70(S,v,M.k,J70CFG.prep+6+(x.r.acc?8:0));const lv=o1==null?99:oddsLv(oddsCl(o1));
   for(const c of O){if(c.tier!==x.i||!c.go)continue;if((c.need||[]).some(z=>z&&!z.ok))continue;const f=c.fx||{};if(f.bac&&S.bac+f.bac<0)continue;if(f.suc&&(S.suc||0)+f.suc<0)continue;
-   if(lv>bo||(lv===bo&&best&&best.c.twin&&!c.twin))(bo=lv,best={c,o1})}}}
- if(!best||bo<=l0)return false;
- apply(best.c.fx||{});best.c.go();try{if(best.o1!=null)log(`Mưu này chờ thời cơ mà ra tay: ${word(oddsCl(best.o1))} (ra tay ngay chỉ ${word(o0)}).`)}catch(e){}return true}
+   if(lv>bo||(lv===bo&&best&&best.c.twin&&!c.twin))(bo=lv,best={c,o1,x,M})}}}
+ if(!best||bo<=l0)return {plot:false,o0};return Object.assign({plot:true,o0,k,v},best)}
+window.j70Pick=j70Pick;
+/* the act's own thành / hỏng words for target v (AOUT, the same pair the «Bày mưu» card prints) */
+function j70AO(v,k){const pv=J78.cardV;J78.cardV=v;try{const L=AOUT[k];return L?[L[0]||"",L[1]||""]:["",""]}catch(e){return["",""]}finally{J78.cardV=pv}}
+/* the road of a prepared plot in words: route · weeks · moment · act-now odds · the wary variant (one «kèm» piece) */
+function j70RoadTxt(P){const r=P.x.r,M=P.M,v=P.v;const nb=!!P.c.twin;const pw=payWin70(M,r)&&!nb;
+ return `Bày mưu ${(nb?twinN(r.n.toLowerCase()):r.n.toLowerCase())}: chuẩn bị ${r.need} tuần, chờ ${OPP70[M.opp[0]].n}`+(pw?`; Bạc -${r.bac} chỉ khi ${r.win?"mưu thành":"người ấy nhận"}`:"")+
+  `; ra tay ngay chỉ ${word(P.o0)}; ${v.name} sinh nghi thì khó thành hơn, sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`}
+/* the face line of the act when the game will prepare a plot (kit labels: odds word · tốn · thành · hỏng · kèm) */
+function j70FaceLine(P){const AO=j70AO(P.v,P.k);const c=fmt(P.c.fx||{});const L=[word(oddsCl(P.o1))];if(c)L.push(`tốn: ${c}`);
+ L.push(`thành: ${AO[0]||ACT[P.k].n}`);if(AO[1])L.push(`hỏng: ${AO[1]}`);L.push(`kèm: ${j70RoadTxt(P)}`);return L.join(" · ")}
+const J70F={v:null};
+(function(){if(typeof actLineRaw!=="function")return;const a0=actLineRaw;actLineRaw=function(k,w,c){try{const v=J70F.v||(typeof J78==="object"&&J78.cardV);
+  if(v&&v!==S&&OWN70[k]){const P=j70Pick(v,k);if(P&&P.plot)return j70FaceLine(P)}}catch(e){console.error("j70 face",e)}return a0.apply(this,arguments)}})();
+/* her act card (rvGroups: Phi tần card, pop-up, door rows read back from it) draws each act line for ONE target: tell the face who */
+(function(){if(typeof rvGroups!=="function")return;const g0=rvGroups;rvGroups=function(v,i){const pv=J70F.v;J70F.v=v;try{return g0.apply(this,arguments)}finally{J70F.v=pv}}})();
+/* the scheme mini-game (jsgame «Thời cơ»: act now, by her own hand) opens only when the road is «act now»; a prepared plot has no deed to play now.
+   A game she played runs the act now (never turned into a plot after the game). */
+(function(){if(typeof sgCan==="function"){const c0=sgCan;sgCan=function(i,k){try{const P=j70Pick(rivals[i],k);if(P&&P.plot)return false}catch(e){}return c0.apply(this,arguments)}}
+ if(typeof sgRun==="function"){const r0=sgRun;sgRun=function(){const p0=window.__j70inst;window.__j70inst=1;try{return r0.apply(this,arguments)}finally{window.__j70inst=p0}}}})();
+function j70Auto(v,k){const P=j70Pick(v,k);if(!P||!P.plot)return false;const z=j70(),n0=z.pl.length;
+ apply(P.c.fx||{});P.c.go();
+ const p=z.pl.slice(n0).find(q=>q&&q.a==="me");if(p&&!p.end&&p.pend!=="ownfail"){p.bg={fx:P.c.fx||{},o1:P.o1,o0:P.o0,k,road:j70RoadTxt(P)};p.pend="began";if(push70(p,true)){mark70();try{if($("modal").hidden)showModal()}catch(e){}}}
+ try{if(P.o1!=null)log(`Mưu này chờ thời cơ mà ra tay: ${word(oddsCl(P.o1))} (ra tay ngay chỉ ${word(P.o0)}).`)}catch(e){}return true}
 function start70(v,k){const d=mkP("j70start",{v:v.id,k});return{t:"Bày mưu",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,kit:{kind:"choice",title:"Bày mưu",subject:v,facts:pfacts70(d.t)}}}
 PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const k=pp.k;const o0=A.o?(()=>{try{return oddsCl(actOdds(S,v,k))}catch(e){return null}})():null;const O=[];
  const now=ch70(`${A.n} ngay, không đợi thời cơ`/* WORD-CLEAR #4 */,{p:o0,wt:[G70(A.x&&!/^cần|^lộ/.test(A.x)?A.x:A.n)],lt:[R70("dễ bị lộ, nàng nắm chứng cứ")],k:A.c&&Object.keys(A.c).length?[R70(fmt(A.c))]:[]});now.go=()=>{window.__j70inst=1;try{doAct(rivals.indexOf(v),k)}finally{window.__j70inst=0}};if(o0==null)now.x=`thành: ${G70(A.x||A.n)} · kèm: ${R70("dễ bị lộ")}${A.c&&Object.keys(A.c).length?", "+R70(fmt(A.c)):""}`;/* NB-a: the act card's own line (jsgame sgLine → actLineRaw, target v): every thành / hỏng / bị phát giác number it applies */try{if(typeof sgLine==="function"&&o0!=null){now.x=sgLine(v,k,word(o0),fmt(A.c)||"không tốn bạc");/* W9: the act's own card, shown in full (KIT 6b showOut) like the act list: as a hidden-outcome hint the kit misread it (her «thêm thể diện» from the target's Danh −8, «không tốn bạc» as a gain, the sent maid's «bị đánh chết» as «mất mạng») */now.showOut=true}}catch(e){}O.push(now);
@@ -330,11 +354,33 @@ PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const 
 /* W8: the one amount of «nàng phát giác mưu đang chờ» (the step70 rule below) and the Bày mưu line that prints it (one-core-bind: one reader) */
 function seeEv70(){return BAL.eff.j70.evTop}
 (function(){const s0=step70;step70=function(p){if(p.a==="me"&&p.st==="wait"&&!p.end&&!p.pend){const t=pt70(p);if(!alive70(t)){abandon70(p,"gone");return}p.wt++;if(t!==S&&roll(npcSee70(p))){p.g+=10;if(roll(25))evA(t,S,seeEv70())}
-  /* D-CHAIN CA-D3: «Thời cơ ra tay» no longer asks every time — the plot fires itself at the first good moment (the same rule as every NPC plotter, law 1:
-     a non-night moment that is open now, else the night after J70CFG.waitMax weeks) and «Mưu đã xong» is the result card of that moment. The card
-     (Ra tay · Đợi · Bỏ mưu) stays ONLY when the target has grown wary (p.g>0: a real new risk, her choice to drop it), once. */
-  if(!inQ70(p)){if(p.g>0&&!p.askW){p.askW=1;p.pend="when";return}const M=pm70(p);const o=M.opp.find(k=>k!=="night"&&OPP70[k].ok(p,t));if(o||p.wt>J70CFG.waitMax){p.hold=null;exec70(p,o||"night")}}return}return s0.apply(this,arguments)}})();
+  /* D-CHAIN CA-D3: «Thời cơ ra tay» never asks — the plot fires itself at the first good moment (the same rule as every NPC plotter, law 1:
+     a non-night moment that is open now, else the night after J70CFG.waitMax weeks) and «Mưu đã xong» is the result card of that moment.
+     (PEND.j70 «when» stays registered only so a card saved before still opens.) */
+  /* D-CHAIN-2 (RV-D-3 #2): the wary target is no extra card any more — it is one of the outcomes of this same moment (exec70 wrapper below):
+     the deed runs at the lower odds word it now stands, or, if that sank to the lowest word, the plot is dropped; the result card names which. */
+  if(!inQ70(p)){const M=pm70(p);const o=M.opp.find(k=>k!=="night"&&OPP70[k].ok(p,t));if(o||p.wt>J70CFG.waitMax){p.hold=null;exec70(p,o||"night")}}return}return s0.apply(this,arguments)}})();
 
+/* D-CHAIN-2 (RV-D-3 #2, law 2 + law 1): a wary target (p.g>0) is a real outcome of the deed's moment, for everyone (her plots and every NPC plotter):
+   the odds word at the deed is read with the guard (the same err exec70 rolls with); sunk to the lowest word → the plot is dropped (named), else it runs
+   at that word and her result card says the guard cost her. A deed she ordered herself on an old saved «Thời cơ ra tay» card (__j70force) is never dropped. */
+function j70DeedOdds(p,opp){const a=pa70(p),t=pt70(p),M=pm70(p);if(!a||!t||!M)return null;const O=OPP70[opp]||OPP70.night;return oddsOf70(a,t,M.k,J70CFG.prep+O.b+(p.bonus||0)-p.g-(p.err||0))}
+(function(){const x0=exec70;exec70=function(p,opp){try{if(p&&p.g>0&&!p.foil&&!p.trap&&!window.__j70force){const o=j70DeedOdds(p,opp);if(o!=null&&oddsLv(oddsCl(o))<1){const a=pa70(p),t=pt70(p),M=pm70(p);
+    p.opp=opp;p.st="done";abandon70(p,"wary");const tx=`Mưu ${M.n.toLowerCase()} nhắm vào ${nm70(t)} đành bỏ: bên ${nm70(t)} đã sinh nghi, lúc ra tay chỉ còn ${word(oddsCl(o))}.`;
+    if(a===S){p.res=tx;p.pend="owndrop";log(`${R70("Bỏ mưu")} · ${tx}`)}else if(p.kn)log(`Tai mắt báo: ${a.name} thấy ${nm70(t)} đã đề phòng, đành bỏ mưu ${M.n.toLowerCase()}.`);return ""}}}catch(e){console.error("j70 wary",e)}
+  const g=p&&p.g>0&&pa70(p)===S?j70DeedOdds(p,opp):null;const r=x0.apply(this,arguments);
+  try{if(g!=null&&p.res)p.res=`${p.res} (Bên ${nm70(pt70(p))} đã sinh nghi: lúc ra tay chỉ còn ${word(oddsCl(g))}.)`}catch(e){}return r}})();
+(function(){const f0=optsWhen70;optsWhen70=function(p){const O=f0.apply(this,arguments);try{const ex=O[0];if(ex&&ex.go){const g=ex.go;ex.go=function(){window.__j70force=1;try{return g.apply(this,arguments)}finally{window.__j70force=0}}}}catch(e){}return O}})();
+T70.began="Bắt đầu bày mưu";T70.owndrop="Bỏ mưu";
+(function(){const b0=PEND.j70;PEND.j70=function(pp){const st=pp&&pp.s;
+  if(st==="owndrop")return b0.call(this,Object.assign({},pp,{s:"ownres"}))/* same body + options as «Mưu đã xong»; title «Bỏ mưu» (T70 by state) */;
+  if(st!=="began")return b0.apply(this,arguments);
+  const p=P70(pp.id);if(!p||!S||!p.bg)return null;const t=pt70(p),M=pm70(p),r=pr70(p),B=p.bg;if(!t||!M)return null;const AO=j70AO(t,B.k);const c=fmt(B.fx||{});
+  const h=`<p>Ngươi bắt đầu bày mưu <b>${M.n.toLowerCase()}</b> nhắm vào ${t.name}${r?`: ${r.n.toLowerCase()}`:""}.</p>`+
+   `<p>Đã tốn: ${BAL.time.cost.harm} khắc${c?`, ${c}`:""}.</p>`+
+   `<p>${B.road.replace(/^Bày mưu [^:]*: /,"").replace(/^./,x=>x.toUpperCase())}.</p>`+
+   `<p>Lúc ra tay: ${B.o1!=null?word(oddsCl(B.o1)):"chưa rõ"} · thành: ${AO[0]||M.n}${AO[1]?` · hỏng: ${AO[1]}`:""}.</p>`;
+  return{t:h,o:[{n:"Đã rõ",fx:{}}],who:who70(t),kit:{kind:"result",title:T70.began,subject:t,facts:pfacts70(h)}}}})();
 /* ---------- testing helpers (in page) ---------- */
 window.j70Force=function(m,rid,aId,tKey){const M=M70[m];if(!M||!S)return null;const a=aId==null?liveRivals(true).filter(v=>!v.plan)[0]:(aId==="me"?S:RV(aId));const t=tKey==null||tKey==="me"?S:RV(tKey);if(!a||!t)return null;
  const p=newPlot70(a,t,m,rid||null,"band");if(p&&a!==S&&!p.end)a.plan={k:M.k,t:key(t),due:1e9,err:0,j70:p.id};return p};
@@ -522,7 +568,7 @@ function stage70(p){const M=pm70(p);return p.st==="prep"?`đang chuẩn bị (${
 (function(){const b0=PEND.j70;PEND.j70=function(pp){const d=b0.apply(this,arguments);try{if(!d||typeof kitThreat!=="function")return d;const p=P70(pp.id);if(!p)return d;const a=pa70(p),t=pt70(p),M=pm70(p);const st=pp.s;const tl=p.kt.length?p.kt[p.kt.length-1]:tellOf70(p,0);
   if(st==="seen"||st==="warn"){d.kit={kind:"threat",title:T70[st],subject:st==="warn"&&RV(p.ally)?RV(p.ally):null,sections:[{facts:[st==="warn"?pfacts70(intro70(p,st))[0]:(p.forced&&S.maid?`${S.maid.name} tận mắt thấy và báo cho ngươi.`:"Tai mắt của ngươi tận mắt thấy."),thrLine70({who:a,how:st==="warn"?`mưu ${M.n.toLowerCase()}`:`mưu ${M.n.toLowerCase()}: người của nàng ${tl}${where70(p)&&tl.indexOf(where70(p))<0?` (ở ${where70(p)})`:""}`,when:stage70(p)})].concat([`Vì ${mot70(p)}.`,`Chứng cứ ngươi có về ${a.name}: ${evG(S,a)} (cần ${accNeed(a)} để tố giác).`])}]}}
   else if(st==="npc")d.kit={kind:"intel",title:T70[st],sections:[{facts:[thrLine70({who:a,how:`mưu ${M.n.toLowerCase()} nhắm vào ${t.name}: người của nàng ${tl}`,when:stage70(p)})]}]};
-  else if(st==="aft"||st==="ownres"||st==="ownfail"||st==="when"||st==="serv")d.kit={kind:st==="when"?"choice":"result",title:T70[st],subject:st==="aft"&&p.kn?a:(st==="serv"?null:t),facts:pfacts70(d.t)}}catch(e){console.error(e)}return d}})();
+  else if(st==="aft"||st==="ownres"||st==="owndrop"||st==="ownfail"||st==="when"||st==="serv")d.kit={kind:st==="when"?"choice":"result",title:T70[st],subject:st==="aft"&&p.kn?a:(st==="serv"?null:t),facts:pfacts70(d.t)}}catch(e){console.error(e)}return d}})();
 (function(){const b0=PEND.j70thr;PEND.j70thr=function(pp){const d=b0.apply(this,arguments);try{if(!d||typeof kitThreat!=="function")return d;const v=RV(pp.v);const b=bandVT(v,S);
   d.kit={kind:"threat",title:"Lời cảnh báo",subject:pp.m&&S.maid?null:null,sections:[{facts:(()=>{const F=pfacts70(pp.h||"").filter(f=>String(f).replace(/<[^>]*>/g,"").indexOf("biết "+v.name)<0);/* the maid's «thành: biết X có ý hại ngươi» row says what the one plain line below says */return F.slice(0,1).concat([thrLine70({who:v,how:b?`có thể hại ngươi mức ${BANDS[b][1]} (vì ${motNow70(v).t})`:`chưa tới mức ra tay (${/^vì /.test(motNow70(v).t)?"":"vì "}${motNow70(v).t})`,when:"chưa rõ lúc nào"})],F.slice(1),[`Chứng cứ ngươi có về ${v.name}: ${evG(S,v)} (cần ${accNeed(v)} để tố giác).`])})()}]}}catch(e){console.error(e)}return d}})();
 
