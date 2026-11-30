@@ -717,7 +717,32 @@ BAL.steal={cost:{feign:{duc:4},road:{suc:5}},failSung:3,rel:15,ghen:25,
    (nobc, D ruling «A + drop growth/start»: start values and growth are LIVE's again; kept here: the course ladder §7 (owner: learning times) and the night-choice odds §4.)
    ONE ladder for every art and Tứ đức course, the night-choice odds. */
 BAL.start={
- npc:{study:60,focus:4}  /* study = % a month an NPC takes a lesson (j85 npcStudy, beside j8 npcMonthly), focus = weight of her best art in that pick (§7 course ladder). Start VALUES are LIVE's (j2 start + ORIGINS o, j8 rstats for NPCs: review/night-final-r3-nobc, D ruling «A + drop growth/start») */
+ npc:{study:60,focus:4}  /* study = % a month an NPC takes a lesson (j85 npcStudy, beside j8 npcMonthly), focus = weight of her best art in that pick (§7 course ladder). Start VALUES of a new life: BAL.start.o below (review/f-origin, owner OD:L1485 + 30/11 ~05:40Z / ~14:40Z); NPC consorts keep j8 rstats */,
+ /* PER-ORIGIN START STATS (review/f-origin; owner OD:L1485 16/11 ~23:08Z verbatim: «Không phải là cân bằng mỗi cái chỉ số tàu, phải cân bằng các cái chỉ số
+    khác nữa, và nó phải phù hợp với đúng cái thân phận nữa»; restored by owner 30/11 ~05:40Z «chỉ số ban đầu phải hợp với thân phận chứ» and ~14:40Z
+    «mỗi một thân phận sẽ có một cái chỉ số riêng»). ONE table (law 4): j2 start (every player origin, country branches bd / pf too) and j42 (cnv) read
+    ONLY this; ORIGINS / ORIGIN_BR keep no start number (law 14). Read once, when a NEW life starts: an old save never passes here (it keeps its own S).
+    [lo,hi] = an even roll (one R draw each, in the old order, so a seed gives the same world as before); a plain number = that value.
+    sac tai tamco duc suc  = Sắc / Tài / Tâm cơ / Đức / Sức. Each origin moves the old common start (Sắc 40–94, Tài 30–79, Tâm cơ 10–29, Đức 30) to
+      fit its upbringing (history check: dev/handover/reports/balance-core.md §1, f-origin.md) WITHOUT changing its total: the sum of the means of
+      these five = the LIVE sum of that origin (251 · cn 261 · dtq bd pf 271 · td thd 281), so a strong stat is paid by a weak one (no origin
+      gets stronger or weaker overall; dev/test/f-origin.js checks it).
+    danh sung bac th hh thu = Danh / Sủng / Bạc / Thái hậu → her / Hoàng hậu → her (before the court mood) / thù: the approved origin values
+      (OD:L19/L43) unchanged, except cn Bạc 120 → 70 (OD:L1485: a cung nữ has low Danh / Bạc). tin (cnv only) = her mistress's trust.
+    best / weak = the ONE strong and ONE weak start stat of the origin (shown in f-origin.md; the arts keep their own 3–4 sở trường + 1–2 sở đoản:
+      BAL.orig.art / BAL.orig.doan, OD:L2018 / L2020). */
+ o:{
+  tt:  {sac:[37,77],tai:[50,80],tamco:[13,25],duc:45,suc:65, danh:33,sung:8, bac:210,th:5,  hh:-15,best:"duc",  weak:"suc"},  /* tutors, rites (lễ nghi); sheltered */
+  dtq: {sac:[52,92],tai:[25,55],tamco:[13,25],duc:40,suc:100,danh:23,sung:8, bac:140,th:0,  hh:0,  best:"suc",  weak:"tai"},  /* riding, sword-dance, camp discipline; letters weak */
+  muoi:{sac:[52,92],tai:[30,60],tamco:[18,30],duc:30,suc:80, danh:8, sung:8, bac:380,th:-5, hh:0,  best:"bac",  weak:"danh"}, /* richest, lowest status; money sense */
+  cn:  {sac:[52,92],tai:[25,55],tamco:[23,35],duc:30,suc:90, danh:14,sung:28,bac:70, th:5,  hh:0,  best:"tamco",weak:"tai"},  /* knows every servant, noticed for her looks */
+  nc:  {sac:[58,94],tai:[30,60],tamco:[13,25],duc:30,suc:80, danh:38,sung:8, bac:180,th:-15,hh:0,  best:"sac",  weak:"tai"},  /* court dance, foreign beauty; Hán văn weak */
+  bd:  {sac:[52,92],tai:[25,55],tamco:[13,25],duc:40,suc:100,danh:23,sung:8, bac:150,th:-20,hh:0,  best:"suc",  weak:"tai"},  /* steppe: horse, bow; Hán letters / rites weak */
+  pf:  {sac:[58,94],tai:[30,60],tamco:[14,26],duc:30,suc:100,danh:28,sung:8, bac:170,th:-15,hh:0,  best:"sac",  weak:"tai"},  /* island court grace; Hán letters weak */
+  td:  {sac:[52,92],tai:[55,85],tamco:[33,45],duc:30,suc:70, danh:14,sung:18,bac:130,th:0,  hh:0,  thu:1,best:"tamco",weak:"suc"}, /* noble schooling, then hard years */
+  ch:  {sac:[47,87],tai:[40,70],tamco:[6,18], duc:45,suc:72, danh:28,sung:8, bac:160,th:40, hh:-5, best:"duc",  weak:"tamco"},/* raised by the Thái hậu: rites; sheltered */
+  thd: {sac:[42,82],tai:[65,94],tamco:[13,25],duc:45,suc:75, danh:8, sung:8, bac:80, th:0,  hh:5,  best:"tai",  weak:"bac"},  /* letters from her father; poor */
+  cnv: {sac:[42,82],tai:[20,50],tamco:[23,35],duc:30,suc:95, danh:2, sung:0, bac:[6,11],th:0,hh:0,  tin:[40,50],best:"suc",weak:"tai"}} /* commoner, labour */
 };
 /* ONE ladder for every art (ARTS) and every Tứ đức course (VIR): points 0–100, bậc 0–5 by floor (tier), named (nm); bậc 5 Tông sư = 100 points = a lifetime's mastery.
    gain: points per lesson point (the lesson game gives 1–3; teachers more) at each bậc — the higher, the slower (bot table in the report).
