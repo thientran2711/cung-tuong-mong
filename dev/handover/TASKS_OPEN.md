@@ -99,7 +99,7 @@ Sizes of the 26 NOT STARTED jobs: L 3 · M 7 · S 16.
 |---|---|---|
 | S1 | CLOSED — answered: servants per rank = BAL.promo.cap (OD L1794, owner FINAL 18/11 ~02:50Z, LIVE jpromo.js:23); total people follows the table (OD L1790 «kể cả 76 người… cứ việc làm cho đúng luật»). Do not ask again (law 17). | – |
 | S2 | L267: slim the repo image history? | needs her consent |
-| S3 | L2396: AI narrator API key | – |
+| S3 | HOLD by sếp 30/11 05:45Z («Hiện tại cứ đợi đi» — writing too weak first); do not ask | – |
 | S4 | L2362: 8 AM + 8 PM progress report: which time zone? | – |
 | S5 | L2048: keep ~20–30 % of the gap? | – |
 | S6 | L1485: per-origin start stats were dropped on a Foreman D ruling, not hers. Keep or restore? | – |
