@@ -170,3 +170,6 @@ F-KHOST-RV PASS review/lc42-khost2 0de0ec87bdb1c8f1a149a152e7525f1ba32860e3 (23:
 - rb6 3725328 source == c2328e3f merged on 98d3566b (measured build a91b0ea3); index.html differs from the measured build only in CTM_BI; sw.js identical; rebuild reproduces; 0 deletions.
 - Perf (3 runs vs LIVE 98d3566b): buổi 1584/1797/1903 vs 1966/1675/1560, median 1797/1675, tasks 30/26, worst 3661/2290 (limit ok) → QUICKCHECK PASS; old save ok.
 - Real touch khrv.js: save «Hoàng thượng» 3/3 + life moves on at 452h/755h/1180h; «Lễ Phật đản» 4/4 all sizes, Fold/iPad positions = LIVE. 0 page errors.
+
+## ROUND 11 (30/11 03:55Z): PASS lc50-khost2 323e2f2f vs LIVE 98d3566b (5-run: 2063 vs 4175, LIVE 3/5 spikes) — then stale (LIVE 14ff770d).
+## ROUND 12 (30/11 05:05Z): HOLD f-khost2-rb7 4ece1b8c — see MAIN_STATUS 05:05Z table: vs LIVE 14ff770d rb7 is slower in two 5-run A/Bs (pooled median 2138 vs 1688; runs >3 s 2/10 vs 0/10). Gate PASS, touch PASS, build OK. Not landed until a probe explains / fixes the slow rb7 turns.
