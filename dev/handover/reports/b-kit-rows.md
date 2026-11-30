@@ -186,3 +186,5 @@ PRIORITY #1 CHECK: OD L1090–L1103 keeper rule + L2855–2862 act card | main L
 - talk figure-wait = done by B-KIT-TALK-2 (18:37Z), -r2 on flip d9052ccc PASS at B-RV-5. Keeper item closed.
 - lc51-b 82f10dbc: waiting RV READY line with kit-face-r3 C2T / C2TF (iPad C2T ≤ 11, C2TF 0).
 - Building K-TALK-AT + K-TALK-RING (Foreman D EV-TALK-2 request) on review/kit-talk-at off kit-talk-api-r2 264310e6.
+- 30/11 ~20:20Z KEEPER OK review/lc51-b 82f10dbc (condition met: kit-face-r3 Fold C2T 0 / C2TF 0, iPad C2T 11 / C2TF 0).
+- 30/11 ~20:20Z ★ KIT READY review/kit-talk-at ad8ae6d4 (= kit-talk-api-r2 264310e6 + 1): K-TALK-AT (play forwards at) + K-TALK-RING (kitTalkHolds(m) = evTalk:1 && kitKind "hand"; jkring modalRing yields). dev/test/kit-talk-ring.js OLD FAIL 10 / NEW ALL PASS Fold + iPad (looked at); kit-talk-api, kit-stage, kit-ring-wire PASS; one-core PASS; kit-std 16 = LIVE. → B-RV-5. Shots /home/user/wt/ktat-out (container only).
