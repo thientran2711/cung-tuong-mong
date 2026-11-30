@@ -968,8 +968,10 @@ RV-E2-11 (reviewer review/d-evid-door a5c107c0, Foreman D) | reports/d-evid-door
 E2-CONC-PERF (fix RV-E2-7 perf FAIL conc-up3) | review/conc-up3-r2 | session_01DgYSWmMGQt8qhhQ7TbWNnb (opus, Foreman E2) | RUNNING | 30/11 08:32Z
 RV-E2-12 (reviewer review/d-notice-fix e81af577, Foreman D) | reports/d-notice-fix-rv-e2.md | session_01DgYSWkbUA4f4BLUJJdSesa (opus, Foreman E2) | DONE FAIL 1..3 | 30/11 08:34Z
 RV-E2-13 (reviewer review/e2-n1-rival 7048800f) | reports/e2-n1-rival-rv-e2.md | session_01DgYSWoLHB8rTLDv49oL4Te (opus, Foreman E2) | DONE FAIL 1-2 (rv fix 0caca6d9) | 30/11 ~09:55Z
+RV-E2-13 (reviewer review/e2-n1-rival 7048800f) | reports/e2-n1-rival-rv-e2.md | session_01DgYSWoLHB8rTLDv49oL4Te (opus, Foreman E2) | DONE FAIL 1..2 | 30/11 08:36Z
 E2-STAFF-REFILL (RV-E2-3 follow-up: NPC household refill + pool exit) | review/e2-staff-refill | session_01DgYSWnzqtoyKezPcAowgud (opus, Foreman E2) | RUNNING | 30/11 08:46Z
 RV-E2-14 (reviewer review/e2-simplify-b a9b03c55) | reports/e2-simplify-b-rv-e2.md | session_01DgYSWpsBpqgFy4JCeogRoQ (opus, Foreman E2) | DONE PASS d457c91e | 30/11 08:54Z
 B-KIT-ROWS-3 (kit keeper r3: rolled dialog option face Bại/Kèm + receiver cards rcvCard/RCVJ face + staff speaker portrait + r2 fix items; after r3: KIT_REQUESTS L173 Kho bài card face) | review/kit-tier-rows-r3 | session_01N1tNP4m5ukwGqaRkJ82HfM | RUNNING | 30/11 09:43Z
 E2-NOTICE-FIX-4 (fix RV-E2-12 FAIL, helping Foreman D) | review/d-notice-fix | session_01DgYSWok2SNjjpfd41vrBSc (opus, Foreman E2) | RUNNING | 30/11 09:41Z
 E2-ODDS-WORD (RV-E2-14 F1 chanceW → word() + F2 look-alike) | review/e2-odds-word | session_01DgYSWpJT4u3pEn6Lircten (sonnet, Foreman E2) | RUNNING | 30/11 09:56Z
+E2-N1-RIVAL-3 (fix RV-E2-13 FAIL) | review/e2-n1-rival | session_01DgYSWkZxNZT3As9u4eCRBY (opus, Foreman E2) | RUNNING | 30/11 10:13Z
