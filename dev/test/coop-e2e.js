@@ -9,7 +9,7 @@ const {serve,BASE}=require('./coop-serve.js');const QTR=require('./coop-qtrace.j
 const OUT=path.resolve(process.argv[2]||path.join(__dirname,'../shots/coop'));fs.mkdirSync(OUT,{recursive:true});
 const WURL=process.argv[3]||'https://ctm-coop.victoria-tntt.workers.dev';
 const ROOT=path.resolve(__dirname,'../..');
-const res=[];const ok=(c,m,x)=>{res.push([!!c,m]);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
+let __lastOut=Date.now();const res=[];const ok=(c,m,x)=>{__lastOut=Date.now();res.push([!!c,m]);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* real boot condition (the game script ran to its end: window.__ctmBuilt, assemble.py), not a 3-3.5 s timer; a page that never boots still reaches the next step, whose own check then fails */
 const booted=o=>o.p.waitForFunction(()=>window.__ctmBuilt===1,null,{timeout:60000}).catch(()=>{});
@@ -21,6 +21,23 @@ async function mk(b,name,vp){const ctx=await b.newContext({viewport:{width:vp[0]
   await ctx.addInitScript(()=>{/* stuck dumps: the night relay (jnf ctm-nf) both ways, last 24 */const t=setInterval(()=>{if(window.__ctmBuilt!==1||typeof COOP!=='object'||!COOP.on||!COOP.send)return;clearInterval(t);const L=window.__nfTr=[];const P=(d,m)=>{try{if(m&&m.k==='ctm-nf'){L.push([d,m.mode,m.ph||'',m.d,m.fin?1:0,m.open?1:0,typeof S!=='undefined'&&S&&typeof wk==='function'?wk():null]);if(L.length>24)L.shift()}}catch(e){}};/* a trace never throws into the game's listener (S is null between lives) */const s0=COOP.send;COOP.send=function(m){P('>',m);return s0.apply(this,arguments)};COOP.on('act',m=>P('<',m))},200)});
   await ctx.addInitScript(()=>{/* rv night-ledger-coop-r2 FAIL 2 (S.emp.mood host ≠ guest after week 2): every change of the Emperor's mood on this seat, with where it happened */setInterval(()=>{try{if(typeof S==='undefined'||!S||!S.emp)return;const L=window.__moodTr=window.__moodTr||[];const v=S.emp.mood;if(v!==window.__moodV){L.push([window.__moodV,v,typeof COOP==='object'&&COOP.state?COOP.state.week:null,S.buoi,typeof wk==='function'?wk():null,window.COOPW&&COOPW.sent,Q[0]&&(Q[0].pid||String(Q[0].t||'').slice(0,24)),String((S.logs||[])[0]||'').replace(/<[^>]+>/g,'').slice(0,90)]);window.__moodV=v;if(L.length>40)L.shift()}}catch(e){}},100)});
   await ctx.addInitScript(()=>{/* stuck dumps: every day step on this seat (calendar day wk(), buổi, room week, sent) in → out, last 30 */const t=setInterval(()=>{if(window.__ctmBuilt!==1||typeof endTurn!=='function')return;clearInterval(t);const L=window.__dayTr=[];const st=()=>{try{return [wk(),S.buoi||0,COOP.state.week,COOPW.sent,Q.length]}catch(e){return null}};const W=n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){const a=st();let r;try{r=f.apply(this,arguments)}finally{const b=st();if(n!=='nextBuoi'||JSON.stringify(a)!==JSON.stringify(b)){L.push([n,a,b,(new Error().stack||'').split('\n').slice(2,5).map(x=>x.trim().replace(/^at /,'').slice(0,40)).join('<')]);if(L.length>30)L.shift()}}return r}};['endTurn','nightScene','nextBuoi','nightFx'].forEach(W)},200)});
+  /* review/coop-rebirth-resync (RV-163K «same world on both seats» after week n / rejoin, R10RV): this test presses every buổi itself; on a slow
+     box the post-merge check chain outlived the room clock (BAL.coopTm 5 min), the HOST's time-up stepped BOTH seats into buổi 1 (forceBend)
+     and the compare then read the host's in-buổi NPC numbers, which by design ride the next merge (jcoophl: a number with a numeric base waits
+     for the merge) → «600 paths differ». The clock has its own tests (coop-timer.js, coop-rejoin-stats.js); here it is long (COOP_CLOCK=1 keeps it). */
+  /* review/coop-rebirth-resync: the canonical world of this seat (same flattening the «same world» check reads) and a copy of it taken AT each
+     merged week (COOP "week", after the game's own onWeek): a NUMBER this seat moved after the merge (its own play: a deferred night card,
+     a buổi step) rides the next merge by design (jcoophl) and is printed, not gated; everything else must already be equal */
+  await ctx.addInitScript(()=>{window.__wFlat=()=>{try{for(const v of rivals||[]){if(!v||v.coop)continue;for(const p of [v,...(v.staff||[]).filter(x=>x&&!x.coop),...(v.kids||[])]){try{if(typeof trongOf==='function')trongOf(p)}catch(e){}try{if(typeof netOf==='function')netOf(p)}catch(e){}try{if(typeof khInit==='function')khInit(p)}catch(e){}}}
+      for(const p of [S.thO,...((S.thO&&S.thO.staff)||[]),...(S.men||[])]){if(!p)continue;try{if(typeof trongOf==='function')trongOf(p)}catch(e){}try{if(typeof netOf==='function')netOf(p)}catch(e){}}}catch(e){}
+      const X=COOPW.X,J=X.J;const d=ser();const sS=d.S;const pid=((COOPW.base&&COOPW.base.P&&COOPW.base.P[COOP.state.you])||{}).pid;
+      const W={};for(const k of X.W_KEYS)if(k in sS){const v=J(sS[k]);if(k==='cm'&&v)for(const f of X.CM_P)delete v[f];if(k==='men'&&Array.isArray(v))for(const x of v)if(x)for(const f of X.MEN_P)delete x[f];W[k]=v}
+      if(W.emp)delete W.emp.known;delete W.tn;
+      const R=d.R.filter(r=>!r.coop).map(r=>{for(const f of ['rel','oan','ghen','ev','rl','ro','gp','ep','evm','evR'])delete r[f];if(r.staff)r.staff=r.staff.filter(s=>!s.coop);return X.mapMe(r,true,pid)});
+      X.mapMe(W,true,pid);const out={};const fl=(v,p)=>{if(v&&typeof v==='object'){const ks=Object.keys(v);if(!ks.length)out[p]=Array.isArray(v)?'[]':'{}';for(const k of ks)fl(v[k],p+'.'+(Array.isArray(v)&&v[k]&&(v[k].id!=null||v[k].sid!=null)?'#'+(v[k].id!=null?v[k].id:'s'+v[k].sid):k))}else out[p]=v};
+      fl(W,'S');R.forEach(r=>fl(r,'R#'+r.id));return out};
+   const t=setInterval(()=>{if(window.__ctmBuilt!==1||typeof COOP!=='object'||!COOP.on)return;clearInterval(t);COOP.on('week',m=>{try{window.__wAtMerge={wk:m&&m.week,w:window.__wFlat()}}catch(e){window.__wAtMerge={wk:m&&m.week,err:e.message}}})},100)});
+  if(!process.env.COOP_CLOCK)await ctx.addInitScript(()=>{try{localStorage.removeItem('ctm-coop-len')}catch(e){}const t=setInterval(()=>{if(typeof BAL!=='object'||!BAL||!BAL.coopTm)return;clearInterval(t);BAL.coopTm.buoiMs=3600000},50)});
   if(process.env.COOP_LIFETR)await ctx.addInitScript(()=>{/* debug (SELSCENE-17): this seat's screen over time — life, end card, selection scene, days — one row per change (stuck dumps print it) */const t0=Date.now();window.__lifeTr=[];let last='';
     setInterval(()=>{try{if(typeof S==='undefined'||!S)return;const M=document.getElementById('modal');const r=[S.name,S.dead?1:0,typeof selxDaysOn==='function'&&selxDaysOn()?(S.selx2.days|0):0,Q.length,String(Q[0]&&Q[0].t||'').slice(0,20),M&&!M.hidden?1:0,document.body.classList.contains('kscn-on')?1:0,!!document.querySelector('.kscn .kdv-box')?1:0,window.COOPW&&COOPW.inLife?1:0,typeof wk==='function'?wk():null,(S.buoi||0),(document.getElementById('next')||{}).textContent];const k=JSON.stringify(r);if(k!==last){last=k;window.__lifeTr.push([Date.now()-t0].concat(r));if(window.__lifeTr.length>80)window.__lifeTr.splice(0,20)}}catch(e){}},250)});
   if(process.env.COOP_KKTR)await ctx.addInitScript(()=>{/* debug: every j61 «x<n>» key written on this seat (who, seat, counter, stack) */window.__kkTr=[];Error.stackTraceLimit=30;
@@ -131,6 +148,8 @@ async function nightGap(A,B){const w0=(await C(A)).week;await clear(A);await cle
  /* COOP_SWAP=1 (review/coop-thin-a): roles swapped — the iPad hosts (seat a), the Fold joins (seat b) */
  const FOLD=['fold',[686,880,2.2]],IPAD=['ipad',[1180,820,2]];const [VA,VB]=process.env.COOP_SWAP?[IPAD,FOLD]:[FOLD,IPAD];
  const A=await mk(b,VA[0],VA[1]),B=await mk(b,VB[0],VB[1]);ALL.push(A,B);
+ /* B r6 watchdog (test only): no check printed for 5 min → print both seats' screens (lib/coop-clear SCR + MAKING + the last trace) once per 5 min — a silent stall (s1-3 / s1-4) left no dump before */
+ setInterval(async()=>{if(Date.now()-__lastOut<300000)return;__lastOut=Date.now();for(const o of [A,B]){try{const L=require('./lib/coop-clear.js');console.log('WATCHDOG '+o.name,JSON.stringify({making:await o.p.evaluate(L.MAKING).catch(e=>e.message),leak:await o.p.evaluate(()=>({k:window.__kscnLeak||null,body:document.body.className.slice(0,160),kscn:document.querySelectorAll('.kscn').length,cur:!!(typeof kitScene==='object'&&kitScene&&kitScene.cur)})).catch(e=>e.message),tr:await o.p.evaluate(()=>(window.COOPW&&COOPW.tr||[]).slice(-16)).catch(e=>e.message),st:await o.p.evaluate(()=>({w:COOP.state.week,ended:COOP.state.ended,pend:COOPW.pend,sent:COOPW.sent,inLife:COOPW.inLife,life:COOPW.life,dead:!!(S&&S.dead),Q:(Q||[]).map(m=>m&&m.t).slice(0,4)})).catch(e=>e.message),scr:await o.p.evaluate(L.SCR).catch(e=>e.message)}).slice(0,6000))}catch(e){}}},60000).unref();
  /* COOP_MLINE: the guest must be a consort with her own maids (a random cung nữ start has none, the mline check would be void) */
  if(+process.env.COOP_MLINE)await B.ctx.addInitScript(()=>{window.__forceOrigin='thd'});
  /* COOP_A_ORIGIN / COOP_B_ORIGIN=<ORIGINS k> (e.g. cn = cung nữ): pin a seat's thân phận (the random draw makes some paths rare) */
@@ -201,15 +220,18 @@ async function nightGap(A,B){const w0=(await C(A)).week;await clear(A);await cle
    /* lazy values a screen stores on its first READ (jtrong trongOf, jnet netOf: drawn from a fixed hash of the person; jkh khInit: from her
       children count; the same on both seats):
       one seat that drew a person's card holds them, the other not yet; both seats read every world person first, so a difference left is real */
-   if(tag!=='start'){const wc=o=>o.p.evaluate(()=>{try{for(const v of rivals||[]){if(!v||v.coop)continue;for(const p of [v,...(v.staff||[]).filter(x=>x&&!x.coop),...(v.kids||[])]){try{if(typeof trongOf==='function')trongOf(p)}catch(e){}try{if(typeof netOf==='function')netOf(p)}catch(e){}try{if(typeof khInit==='function')khInit(p)}catch(e){}}}
-      for(const p of [S.thO,...((S.thO&&S.thO.staff)||[]),...(S.men||[])]){if(!p)continue;try{if(typeof trongOf==='function')trongOf(p)}catch(e){}try{if(typeof netOf==='function')netOf(p)}catch(e){}}}catch(e){}
-      const X=COOPW.X,J=X.J;const d=ser();const sS=d.S;const pid=((COOPW.base&&COOPW.base.P&&COOPW.base.P[COOP.state.you])||{}).pid;
-      const W={};for(const k of X.W_KEYS)if(k in sS){const v=J(sS[k]);if(k==='cm'&&v)for(const f of X.CM_P)delete v[f];if(k==='men'&&Array.isArray(v))for(const x of v)if(x)for(const f of X.MEN_P)delete x[f];W[k]=v}
-      if(W.emp)delete W.emp.known;delete W.tn;
-      const R=d.R.filter(r=>!r.coop).map(r=>{for(const f of ['rel','oan','ghen','ev','rl','ro','gp','ep','evm','evR'])delete r[f];if(r.staff)r.staff=r.staff.filter(s=>!s.coop);return X.mapMe(r,true,pid)});
-      X.mapMe(W,true,pid);const out={};const fl=(v,p)=>{if(v&&typeof v==='object'){const ks=Object.keys(v);if(!ks.length)out[p]=Array.isArray(v)?'[]':'{}';for(const k of ks)fl(v[k],p+'.'+(Array.isArray(v)&&v[k]&&(v[k].id!=null||v[k].sid!=null)?'#'+(v[k].id!=null?v[k].id:'s'+v[k].sid):k))}else out[p]=v};
-      fl(W,'S');R.forEach(r=>fl(r,'R#'+r.id));return out});
+   if(tag!=='start'){const wc=o=>o.p.evaluate(()=>window.__wFlat());
     const t0=Date.now();let dif=[];while(Date.now()-t0<8000){const wa=await wc(A),wb=await wc(B);dif=[...new Set(Object.keys(wa).concat(Object.keys(wb)))].filter(k=>!DERIVED.test(k)&&JSON.stringify(wa[k])!==JSON.stringify(wb[k])).map(k=>k+' A='+JSON.stringify(wa[k])+' B='+JSON.stringify(wb[k]));if(!dif.length)break;await sleep(500)}
+    /* a number one seat moved after its own merge copy (same merged week on both): in-week play, the next merge carries it */
+    {const ma=await A.p.evaluate(()=>window.__wAtMerge||null);let mb=await B.p.evaluate(()=>window.__wAtMerge||null);
+     /* the guest opened a fresh page after the merge (rejoin): her merge copy is gone; her world since the restore IS the merged one (she has not
+        played yet), so her current copy stands in for it: a path then passes only if the guest still holds the host's merge value and the HOST
+        alone moved a NUMBER after it (the same rule as below) */
+     if(ma&&ma.w&&(!mb||!mb.w||mb.wk!==ma.wk)&&/rejoin/.test(tag))mb={wk:ma.wk,w:await wc(B)};
+     if(ma&&mb&&ma.w&&mb.w&&ma.wk===mb.wk&&ma.wk===(await C(A)).week){const wa=await wc(A),wb=await wc(B);const isN=v=>typeof v==='number'||v===undefined;
+      const E=(x,y)=>JSON.stringify(x)===JSON.stringify(y);/* equal at the merge; then the GUEST alone moved it (her own play reaches the host at the next merge: level < 3 never relays her world writes) or the HOST moved a NUMBER (jcoophl: numbers wait for the merge); a host string / face / name still gates (jcoophl relays those at once) */
+      const moved=k=>{if(!E(ma.w[k],mb.w[k]))return false;const H=[wa,ma],G=[wb,mb];/* A hosts in both seatings (SWAP only swaps the devices) */const hM=!E(H[0][k],H[1].w[k]),gM=!E(G[0][k],G[1].w[k]);return (gM&&!hM)||(hM&&!gM&&isN(H[0][k])&&isN(H[1].w[k]))};
+      const inw=dif.filter(x=>moved(x.split(' ')[0]));if(inw.length){console.log('   info '+tag+': moved after the merge by one seat\'s own play (next merge carries them) '+inw.length+' '+inw.slice(0,4).join(' ; ').slice(0,300));dif=dif.filter(x=>!inw.includes(x))}}}
     if(process.env.COOP_WDIFF)fs.appendFileSync(OUT+'/wdiff.txt',tag+' '+dif.length+'\n'+dif.slice(0,80).join('\n')+'\n');
     if(process.env.COOP_EMOTRACE&&dif.length){const ids=[...new Set(dif.map(x=>(x.match(/^R#(\d+)\.(emoH|emo|mk)/)||[])[1]).filter(Boolean))].slice(0,3).map(Number);
      for(const o of [A,B])fs.appendFileSync(OUT+'/wdiff.txt','EMOH '+o.name+' '+JSON.stringify(await o.p.evaluate(ids=>ids.map(id=>{const v=rivals.find(x=>x.id===id);const b=COOPW.base&&COOPW.base.W&&(COOPW.base.W.R||[]).find(x=>x.id===id);
@@ -226,6 +248,7 @@ async function nightGap(A,B){const w0=(await C(A)).week;await clear(A);await cle
     ok(!badRef.length,tag+': every person a world record points to (house head, spy master) exists',badRef.length?badRef.slice(0,8):undefined);
     if(dif.some(x=>/^S\.emp\.mood /.test(x)))for(const o of [A,B])console.log('MOODTR '+o.name+' '+JSON.stringify(await o.p.evaluate(()=>window.__moodTr||[])));
     if(process.env.COOP_KKTR)for(const o of [A,B])fs.appendFileSync(OUT+'/fidtr.txt',tag+' '+o.name+' DIF '+JSON.stringify(dif.slice(0,6))+'\n'+JSON.stringify(await o.p.evaluate(()=>window.__fidTr||[]))+'\n');
+    if(dif.length)for(const o of [A,B])console.log('   WDIFF-SEAT '+tag+' '+o.name+' '+JSON.stringify(await o.p.evaluate(()=>({wk:COOP.state.week,day:typeof wk==='function'?wk():null,buoi:S.buoi||0,used,wxNow:typeof wxkNow==='function'?wxkNow():null,wxd:S.wxDay&&{d:S.wxDay.d,at:S.wxDay.at,sk:S.wxDay.sk},sent:COOPW.sent,pend:COOPW.pend,dtr:(window.__dayTr||[]).slice(-6),tr:(COOPW.tr||[]).slice(-14),lg:(S.logs||[]).slice(0,6).map(x=>String(x).replace(/<[^>]+>/g,'').slice(0,80))})).catch(e=>e.message)).slice(0,3000));
     ok(!dif.length,tag+': the same world on both seats (canonical W; coop-host-lag family)',dif.length?{n:dif.length,d:dif.slice(0,12).map(s=>s.slice(0,160))}:undefined)}
    /* art-wiring-1119: the Thái hậu is a pool face drawn by the host; both seats show the same picture (her own face's Thái hậu robe) */
    {const th=o=>o.p.evaluate(()=>({f:typeof figFor==='function'?figFor({kind:'th'},'fig'):'',fid:S.thO&&S.thO.fid||null}));let x,y;const t0=Date.now();
@@ -291,6 +314,7 @@ async function nightGap(A,B){const w0=(await C(A)).week;await clear(A);await cle
  for(let w=0;w<(+process.env.COOP_WEEKS||3);w++){const wk=(await C(A)).week;
   await weekBoth(A,B,w);
   for(const o of [A,B]){const r=await untilC(o,x=>__co().week===x+1,wk,90000);ok(r,`week ${w+1}: ${o.name} advanced`,r?undefined:await o.p.evaluate(()=>({co:__co(),sent:COOPW.sent,pend:COOPW.pend,pendBuoi:!!COOPW.pendBuoi,bend:COOPW.bend,buoi:S.buoi,Q:Q.map(m=>(m.pid||'')+':'+String(m.t||'').slice(0,30)),mg:!!S.mg,tm:S.toMorning,stale:window.__nightStale,modal:(document.getElementById('modal')||{}).hidden,tr:COOPW.tr.slice(-20)})))}
+  for(const o of [A,B]){const k=await o.p.evaluate(()=>window.__kscnLeak||null).catch(()=>null);if(k)console.log('KSCN-LEAK week '+(w+1)+' '+o.name+' '+JSON.stringify(k))}/* B r7: leaked body.kscn-on seen by lib/coop-clear MAKING */
   await clear(A);await clear(B);await same('after week '+(w+1));
   /* COOP_NC_FORCE=1 (coop-name-clash): after week 1 force the two clash kinds the host decides:
      F1 a WORLD person takes the guest's own full name (a consort = her name, a servant = her maid's) → the host's world gives way;
@@ -396,7 +420,7 @@ async function nightGap(A,B){const w0=(await C(A)).week;await clear(A);await cle
   else ok(false,'host: a free moment to check the #next heal',await A.p.evaluate(()=>({Q:Q.length,mg:!!S.mg,dis:document.getElementById('next').disabled,txt:document.getElementById('next').textContent})))}
  /* 6 one more week after rebirth */
  {const wk=(await C(A)).week;await weekBoth(A,B,1);const adv=await untilC(B,x=>__co().week===x+1,wk,90000);
-  const dump=o=>o.p.evaluate(()=>({co:__co(),k:wk()+':'+(S.buoi||0),used,Q:Q.length,mg:!!S.mg,dead:!!S.dead,next:document.getElementById('next').textContent,dis:document.getElementById('next').disabled,bend:COOPW.bend,pend:COOPW.pend,sent:COOPW.sent,rb:[COOPW.rweek,COOPW.rbuoi],tm:S.toMorning,tr:COOPW.tr.slice(-20)})).catch(e=>e.message);
+  const dump=o=>o.p.evaluate(()=>({co:__co(),k:wk()+':'+(S.buoi||0),used,Q:Q.length,mg:!!S.mg,dead:!!S.dead,next:document.getElementById('next').textContent,dis:document.getElementById('next').disabled,bend:COOPW.bend,pend:COOPW.pend,sent:COOPW.sent,rb:[COOPW.rweek,COOPW.rbuoi],tm:S.toMorning,q0:Q[0]&&String(Q[0].t||'').slice(0,40),modal:!document.getElementById('modal').hidden,cy:COOPW.cyHold,rp:Object.keys(COOPW.rpend||{}).length,fz:!!__co().frozen,selx:typeof selxDaysOn==='function'&&selxDaysOn(),life:window.__lifeTr&&window.__lifeTr.slice(-8),tr:COOPW.tr.slice(-20)})).catch(e=>e.message);
   ok(adv,'week after rebirth advances',adv?undefined:{w0:wk,A:await dump(A),B:await dump(B)});}
  /* 7 single player untouched + old save loads */
  /* COOP_OLD_REF: the build whose save must still load (default origin/main; in a shared checkout whose origin/main ref was moved, pass the base main commit) */
@@ -419,5 +443,6 @@ async function nightGap(A,B){const w0=(await C(A)).week;await clear(A);await cle
  for(const o of [A,B,D])ok(!o.errs.length,o.name+': no page errors',o.errs.slice(0,5));
  /* review/life-preload-fu (B): lifeGate runs per seat over the whole run (weeks played, rebirth, rejoin): 'life' = a real life change, never one per week merge */
  for(const o of [A,B]){const c=await o.p.evaluate(()=>window.KLIFE&&KLIFE.calls||[]).catch(()=>null);const w=await o.p.evaluate(()=>window.COOP&&COOP.week||0).catch(()=>0);console.log('lifeGate calls',o.name,'week',w,JSON.stringify(c&&c.reduce((m,x)=>(m[x]=(m[x]||0)+1,m),{})))}
+ try{console.log('kring ring step 0b / plaque step 4c (lib/coop-clear.js) taps [ring,plaque] per seat',JSON.stringify(await Promise.all([A,B].map(o=>o.p.evaluate(()=>[window.__kringN||0,window.__kpkN||0]).catch(()=>'gone')))),process.env.COOP_NORING?'(COOP_NORING: step off)':'')}catch(e){}
  const bad=res.filter(r=>!r[0]);if(NIGHTS)console.log('forced nights',COOPW_n);console.log(`\n${res.length-bad.length}/${res.length} passed`);fs.writeFileSync(OUT+'/result.txt',res.map(r=>(r[0]?'ok  ':'FAIL')+' '+r[1]).join('\n')+'\n');
  await b.close();process.exit(bad.length?1:0)})().catch(e=>{console.error(e);process.exit(2)});
