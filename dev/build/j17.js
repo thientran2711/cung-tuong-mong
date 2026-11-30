@@ -107,6 +107,23 @@ function oddsLead(c,s){s=String(s||"");if(!c||typeof c.p!=="number"||!isFinite(c
 /* kit-ton-row (econ-tamco, FOREMAN_D): an option may carry `ton:{tamco:-n}` / `ton:{bac:-pr}` = a PRICE the fx does not pay itself (the act pays it elsewhere); the card shows it in the «Tốn» row.
    It is inserted as «tốn: …» right after the odds word unless the line already has a «tốn:» part. Display only: nothing is charged here. */
 function dilTon(c,x){const t=c&&c.ton?fmt(c.ton):"";if(!t||/(^|\s·\s)\s*(?:<[^>]+>)*\s*tốn\s*:/i.test(x))return x;const P=String(x||"").split(" · ");const i=P.length&&ODDW.test(P[0])?1:0;P.splice(i,0,"tốn: "+t);return P.join(" · ")}
+/* DECLINE ROADS (review/event-cull, owner 30/11 ~02:50Z + RV-214 «Thôi» note; law 3, whole family law 11): a DRAWN road with no effect and no line
+   («Không dự», «Ngồi xem», «Đứng xem rồi về», «Lễ Phật rồi về», «Không cược, chỉ xem», «Để sau» …; the close-only «Thôi» is the kit ✕, never drawn)
+   names under Được what she KEEPS (what the other roads cost) and under Kèm what she GIVES UP (what they win; «mất:» beside «được:» reads as the Bại row), read from those roads' own lines. */
+const DIL_BARE_K=["x","j67","wx","lx","risk","hint","sub","gain","loss","w","wt","k","l","lt","c","ton","odds","open","nav"];
+const DIL_DECL=/^(?:Thôi|Không (?:dự|đi|cược|nhận|tham|theo|đến|vào)|Để (?:sau|dịp khác|lúc khác)|Ngồi (?:xem|yên)|Đứng xem|Chỉ (?:xem|đứng)|Từ chối|Cáo (?:từ|lỗi)|Xin (?:cáo|kiếu)|Về thôi|Lui (?:về|ra)|Rời đi|Im lặng|Bỏ qua|Lễ Phật rồi về)|(?:rồi về|chỉ xem|đứng xem)$/i;
+function dilBare(c){return !!c&&!(c.fx&&Object.keys(c.fx).some(k=>c.fx[k]))&&typeof c.p!=="number"&&!DIL_BARE_K.some(k=>c[k]!=null&&String(typeof c[k]==="function"?"f":c[k]).trim()&&!(typeof c[k]==="object"&&!Object.keys(c[k]).length))}
+function dilSeg(s,re){return String(s||"").split(" · ").filter(p=>re.test(p)).map(p=>p.replace(re,"").trim()).filter(Boolean)}
+function dilDecl(m){try{if(!m||!Array.isArray(m.opts)||m.opts.length<2||m.dilDecl)return;m.dilDecl=1;const ci=typeof kitCancelIx==="function"?kitCancelIx(m):-1;
+ const sib=m.opts.filter((c,i)=>i!==ci&&c&&!dilBare(c));if(!sib.length)return;const T=[],G=[];
+ const fxS=(o,sg)=>{const r={};for(const k in o||{})if(typeof o[k]==="number"&&o[k]*sg>0)r[k]=o[k];return Object.keys(r).length?plain(fmt(r)):""};
+ for(const s of sib.slice(0,2)){const X=plain(String(typeof s.x==="function"?"":s.x||""));
+  const t=[fxS(s.fx,-1).replace(/[-−](?=\d)/g,""),s.ton?plain(fmt(s.ton)).replace(/[-−](?=\d)/g,""):"",...dilSeg(X,/^\s*tốn\s*:\s*/i)].filter(Boolean).join(", "),g=[fxS(s.fx,1),...dilSeg(X,/^\s*(?:thành|được|ngay)\s*:\s*/i)].filter(Boolean).join(", ");
+  if(t&&!T.includes(t))T.push(t);if(g&&!G.includes(g))G.push(g)}
+ if(!T.length&&!G.length)return;const cut=a=>a.map(x=>x.length>48?x.slice(0,46).replace(/[ ,]+\S*$/,"")+"…":x).join(" hoặc ");
+ m.opts.forEach((c,i)=>{if(i===ci||!dilBare(c)||!DIL_DECL.test(String(c.n||"").replace(/<[^>]*>/g,"").trim()))return;c.x=[T.length?`được: giữ ${cut(T)}`:"",G.length?`kèm: không có ${cut(G)}`:""].filter(Boolean).join(" · ");
+  c.hint=[T.length?`giữ ${cut(T)}`:"",G.length?`không có ${cut(G)}`:""].filter(Boolean).join("; ")/* the kit cost-mode card (KIT 28.6) shows the hint */})}catch(e){console.error("dilDecl",e)}}
+window.dilDecl=dilDecl;
 function dilLine(c){const fx=fmt(c.fx||{}),x=dilTon(c,oddsLead(c,c.x));const src=dilSrc(c);let s=x;
  if(!ODDW.test(x)&&!CHW.test(x)){if(/roll\(/.test(src))s=x;/* a roll with no p and no word: j79 reads a literal / global roll(expr); the scan dev/test/odds-unknown-scan.js keeps this at zero */else{if(!fx&&!x)return /^Thôi|^Im lặng|^Để /.test(c.n||"")?"không được mất gì":c.go||c.open?"chọn rồi xem kết quả ở bước sau":"không được mất gì";return [fx?"ngay: "+fx:"",x?(/^\s*(?:<[^>]+>)*\s*(tốn|thành|hỏng|ngay|kèm|được|mất)\s*:/i.test(x)?x:"thành: "+x):""].filter(Boolean)/* kit-option-rows s34: a sure option whose x already leads with a label keeps it (was "thành: thành: …" -> literal "thành:" under ĐƯỢC) */.join(" · ")}}
  if(!/hỏng/.test(s))s+=" · hỏng: không mất gì";return [fx?"ngay: "+fx:"",s].filter(Boolean).join(" · ")}
