@@ -55,6 +55,8 @@ const [,,PAGE]=process.argv;
   Q.length=0;Q.push(Object.assign({},nw3));const sL=(S.logs||[]).length;evcGate();ok((S.logs||[]).length===sL&&(S.logs||[]).filter(x=>x.includes("mang theo hộp trà")).length===1,"the very same digest again → nothing written (not the same news twice)");
   { const n0=(S.logs||[]).length;log("Một vị Phi sai người sang ghé chơi cung ta, mang theo hộp trà.");ok((S.logs||[]).length===n0,"the world's plain line logged AFTER our titled line of the same tuần is not written again");
     log("Ngươi tự tay pha một ấm trà mới.");ok((S.logs||[]).length===n0+1,"any other plain line is written as before"); }
+  log("Đêm qua Hoàng thượng được mời sang cung <b>một vị Quý nhân</b>.");const qL=(S.logs||[]).length;Q.length=0;Q.push({t:"Tin trong cung buổi này",kind:"news",h:'<p>Đêm qua Hoàng thượng được mời sang cung <span class="pn">một vị Quý nhân</span> .</p>',__evcW:1});evcGate();
+  ok((S.logs||[]).length===qL&&(S.logs||[]).filter(x=>/mời sang cung/.test(x)).length===1,"the same sentence in other markup (card vs log line: «Quý nhân .» / «Quý nhân.») still folds into one line");
   const pc={t:"Sứ đoàn vào triều",h:'<p>Sứ đoàn đã lên đường về nước, mang theo quốc thư đáp lễ.</p>',__evcW:1};const pL=(S.logs||[]).length;Q.length=0;Q.push(pc);evcGate();
   ok(!Q.includes(pc)&&(S.logs||[]).filter(x=>x.includes("Sứ đoàn đã lên đường")).length===1&&(S.logs||[]).length===pL,"plain world card already logged by the world → one titled line, not two");
   for(const [t,c] of [["a news digest with a red line (a harm of hers) stays a frame",{t:"Tin trong cung buổi này",kind:"news",h:'<p><span class="r">X nắm thêm chứng cứ về ngươi.</span></p>',__evcW:1}],

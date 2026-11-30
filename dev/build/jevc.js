@@ -88,6 +88,8 @@ function evcSeen(m){try{if(!evcOn()||!m||evcToday(m))return;const k=evcKind(m);i
    (3) NO CLEAR ĐƯỢC / MẤT (sog): a world card with no choice, no gain / loss row, no close action is written as one Sổ ghi line (log) instead of a frame.
    Must / forced / ending / story / co-op cards and her own act results are untouched. No random draw, no player-visible number. */
 function evcStrip(x){return String(x||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()}
+/* the same text whatever its markup (a card and a log line wrap names differently: «Quý nhân .» vs «Quý nhân.»): no spaces at all */
+function evcNZ(x){return evcStrip(x).replace(/\s+/g,"")}
 function evcIsCt(m){if(!m||typeof m!=="object")return false;const t=evcStrip(m.t),rk=String(m.rk||""),pid=String(m.pid||"");if(/kết quả/i.test(t))return false;
  return !!m.ctk||/^(j71Day|j71Fest|j34R1|j34R2|j34Between)$/.test(rk)||/^j71[ix]$/.test(pid)||t==="Tranh ghế"||/^Tranh ghế: /.test(t)||/^Vòng [12]: /.test(t)}
 function evcCtKey(m){const rk=String(m.rk||""),pid=String(m.pid||""),t=evcStrip(m.t),pp=m.pp||{},ra=m.ra||[];
@@ -114,17 +116,17 @@ function evcSogLine(m){const h=String(m.h).replace(/^\s*<p class="past">[^<]*<\/
    (jthaiy «Thỉnh bình an mạch: …»): those plain lines of the same tuần (the last BAL.evc.sogDup lines) whose text is inside this card's text
    are taken out and the one titled line stands in their place; a line already holding this card's whole text keeps it (nothing written).
    Our own earlier lines (data-evs) are never taken out: two digests in one tuần are two lines (the old title rule overwrote the first). */
-function evcSogPut(t,body,line){try{const L=S.logs||[],d=`<span class="ld">T${S.month}/${S.year} ${TUAN[S.tuan]}</span>`,n=Math.min(BAL.evc.sogDup||8,L.length),B=evcStrip(body),drop=[];
-  for(let i=0;i<n;i++){if(!L[i].startsWith(d))continue;const x=evcStrip(L[i].slice(d.length));if(!x)continue;
+function evcSogPut(t,body,line){try{const L=S.logs||[],d=`<span class="ld">T${S.month}/${S.year} ${TUAN[S.tuan]}</span>`,n=Math.min(BAL.evc.sogDup||8,L.length),B=evcNZ(body),drop=[];
+  for(let i=0;i<n;i++){if(!L[i].startsWith(d))continue;const x=evcNZ(L[i].slice(d.length));if(!x)continue;
    const E=/data-evs="1"/.test(L[i]);/* an earlier Sổ ghi line of ours (another digest of this tuần, same title) is never taken out */
-   if(!E&&(x.startsWith(t+":")||(x.length>=20&&B.includes(x))))drop.push(i);else if(B.length>=20&&x.includes(B))return}
+   if(!E&&(x.startsWith(evcNZ(t)+":")||(x.length>=16&&B.includes(x))))drop.push(i);else if(B.length>=16&&x.includes(B))return}
   if(drop.length){const at=drop[0];for(let j=drop.length-1;j>=0;j--)L.splice(drop[j],1);L.splice(at,0,d+line);return}}catch(e){}
  try{log(line)}catch(e){}}
 /* the other order: the world logs its plain line AFTER the card became our titled line (same tuần, inside the last BAL.evc.sogDup lines)
    → that plain line is not written again (its text already stands in the titled line) */
-if(typeof log==="function"){const lg0=log;log=function(h){try{if(evcOn()&&BAL.evc.sogNews&&typeof h==="string"&&!/data-evs="1"/.test(h)&&S&&S.logs){const x=evcStrip(h);
-   if(x.length>=20){const d=`<span class="ld">T${S.month}/${S.year} ${TUAN[S.tuan]}</span>`,L=S.logs,n=Math.min(BAL.evc.sogDup||8,L.length);
-    for(let i=0;i<n;i++)if(L[i].startsWith(d)&&/data-evs="1"/.test(L[i])&&evcStrip(L[i]).includes(x))return}}}catch(e){}return lg0.apply(this,arguments)}}
+if(typeof log==="function"){const lg0=log;log=function(h){try{if(evcOn()&&BAL.evc.sogNews&&typeof h==="string"&&!/data-evs="1"/.test(h)&&S&&S.logs){const x=evcNZ(h);
+   if(x.length>=16){const d=`<span class="ld">T${S.month}/${S.year} ${TUAN[S.tuan]}</span>`,L=S.logs,n=Math.min(BAL.evc.sogDup||8,L.length);
+    for(let i=0;i<n;i++)if(L[i].startsWith(d)&&/data-evs="1"/.test(L[i])&&evcNZ(L[i]).includes(x))return}}}catch(e){}return lg0.apply(this,arguments)}}
 /* a Sổ ghi line written while one of her choices resolves (the world moved inside it) is its own line, never folded into that choice's log
    line (j1 logChoice folds every line logged since the tap): the marked lines step out, the choice line is written, they go back on top */
 if(typeof logChoice==="function"){const lc0=logChoice;logChoice=function(m,c,b0,s0){let K=[];try{if(S&&S.logs){const n=Math.max(0,Math.min((S.logSeq||0)-s0,S.logs.length));
@@ -198,7 +200,7 @@ if(typeof logChoice==="function"){const lc0=logChoice;logChoice=function(m,c,b0,
   const m=d0.apply(this,arguments);
   try{if(c&&m&&typeof m==="object"&&!m.rk){m.ctk=k;
     /* (3) the contest she only watched (not signed up): no choice, nothing of hers changed → one Sổ ghi line, not a frame */
-    if(evcOn()&&BAL.evc.sog&&!(m.opts&&m.opts.length)&&!m.onClose){try{log(`<b data-evs="1">${evcStrip(m.t)}</b>: ${evcStrip(m.h).slice(0,400)}`)}catch(e){}return null}}}catch(e){}return m}}
+    if(evcOn()&&BAL.evc.sog&&!(m.opts&&m.opts.length)&&!m.onClose){try{const tt=evcStrip(m.t),bb=evcStrip(m.h).slice(0,400);evcSogPut(tt,bb,`<b data-evs="1">${tt}</b>: ${bb}`)}catch(e){}return null}}}catch(e){}return m}}
  /* Tranh ghế: a round inside the gap of another contest day waits a tuần (S.contest.t0 moves: every candidate alike, law 1) */
  if(typeof contestWeek==="function"&&typeof ct==="function"){const c0=contestWeek;contestWeek=function(){try{const c=ct();
    if(c&&(wk()-c.t0)%c.len===0&&wk()!==c.t0&&near(wk(),"seat")){c.t0++;return}}catch(e){}return c0.apply(this,arguments)}}
