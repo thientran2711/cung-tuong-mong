@@ -1366,6 +1366,10 @@ BAL.net.n.wdPawn={"Kín đáo":1,"Khiêm nhường":1,"Ân cần":1,"_":0};
 BAL.net.n.meetW={"Ân cần":1.6,"Nhiều chuyện":1.8,"Xu nịnh":1.4,"Nóng nảy":1.2,"Lạnh lùng":.4,"Kín đáo":.6,"Kiêu ngạo":.8,"_":1};
 /* the person-dialog chat options (j9 topicOpts, j2 Khiêu khích): ONE table read by her options AND by the same options an NPC uses on her (AG-MEET, jgreet:
    mirrored, she is the judge). Gains are × chatF (fewer each repeat). praise odds = od(o + the speaker's Tài / div); foe = oán a third must hold to warn. */
+/* TALK-MERGE r2 (MAIN 212 ruling 30/11 ~03:45Z, law 2 «cost and result rise together»): the regard («quý») a way of the talk set gives, by tier, so the kit
+   marks rise NHẸ «+» < VỪA «++» < NẶNG «+++» (BAL.mark.cut, rel big 10: «+» ≤ 2.5 < «++» ≤ 15 < «+++»). nhe = the most a NHẸ talk topic adds (her talk and
+   the NPC's same topics: P3T / TW deeds; their other gains stay), vua = «Giúp đỡ nàng» (Bạc 20), nang = the least a gift between consorts adds («Tặng quà», a piece). */
+BAL.ts={talk:{rel:{nhe:2,vua:10,nang:16}}};
 BAL.talk={health:4,praise:{o:60,div:5},praiseFail:2,secret:7/* TALK-MERGE law 2 (MAIN 210 Q4): a NHẸ talk topic (1 khắc) gains less than VỪA «Giúp đỡ nàng» (Bạc 20: +10) and NẶNG «Tặng quà» (a piece: +12): 10→7 */,secretBond:30,gossip:{hit:8,miss:3,oan:5,tell:50,tellOan:10},warn:{hit:10,miss:2,oan:10},provoke:{rel:15,ghen:10,danh:1}};
 /* AG-ALL day plan (jagday.js; design dev/handover/reports/ag-all.md §10, owner OD 17/11 ~13:40Z): at the start of each day every NPC draws her
    plan (buổi by buổi: place + deed + goal); replan: when her top need changed or something touched her (the player's deed aimed at her, her own

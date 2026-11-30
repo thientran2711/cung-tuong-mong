@@ -35,6 +35,21 @@ function decorate(p,A){if(!Array.isArray(A)||!A.length)return A;const kind=p&&p.
 TS.decorate=decorate;
 const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);if(!TS.on||(typeof DOOR==="object"&&DOOR&&DOOR.raw>0))return A;try{return decorate(p,A)}catch(e){console.error("jtalkset",e);return A}};
 window.talkOpts=talkOpts;
+/* TALK-MERGE r2 (MAIN 212 ruling, law 2 + law 1): a NHẸ talk topic adds at most BAL.ts.talk.rel.nhe regard («+»), its other gains kept. ONE cap on the ONE
+   regard road (affAdd, which the preview affPreview / pvQuy runs dry): on while a NHẸ topic is built (its face) and while it runs — her topics (topicOpts,
+   the ways of the «talk» / «hc» rows) and the NPC's same topics (P3T cards, TW deeds of those names) alike. */
+TS.cap=null;
+const CAP=()=>{try{return BAL.ts.talk.rel.nhe}catch(e){return null}};
+const isNhe=n=>{try{const r=DOOR.byK("talk");return !!(r&&r.re.test(txt(n)))}catch(e){return false}};
+const withCap=f=>typeof f!=="function"?f:function(){const o=TS.cap;TS.cap=CAP();try{return f.apply(this,arguments)}finally{TS.cap=o}};
+const capRun=x=>{if(x&&typeof x==="object"){for(const k of ["run","go"])if(typeof x[k]==="function"&&!x[k].__tsc){x[k]=withCap(x[k]);x[k].__tsc=1}}return x};
+if(typeof affAdd==="function"){const a0=affAdd;affAdd=function(x,y,n){if(TS.cap!=null&&n>0)n=Math.min(n,TS.cap);return a0.call(this,x,y,n)};window.affAdd=affAdd}
+if(typeof topicOpts==="function"){const t0=topicOpts;topicOpts=function(v){const B=t0.apply(this,arguments);if(!Array.isArray(B)||!B.some(x=>x&&isNhe(x.n)))return B;
+ let A;{const o=TS.cap;TS.cap=CAP();try{A=t0.apply(this,arguments)}finally{TS.cap=o}}if(!Array.isArray(A))return B;
+ /* the NHẸ topics from the capped pass (face + run), every other way from the plain pass */const byN=new Map(B.filter(Boolean).map(x=>[txt(x.n),x]));
+ return A.map(x=>!x?x:isNhe(x.n)?capRun(x):(byN.get(txt(x.n))||x))};window.topicOpts=topicOpts}
+if(typeof P3T==="object"&&P3T)for(const k of ["health","praise","gossip","secret"])if(typeof P3T[k]==="function"){const f=P3T[k];P3T[k]=function(){return capRun(withCap(f).apply(this,arguments))}}
+if(typeof TW==="object"&&TW)for(const k in TW){const d=TW[k];if(d&&typeof d.run==="function"&&isNhe(d.n)){d.run=withCap(d.run)}}
 /* the title of a button: «<việc> · <tier>» in plain text — the SAME title form as the kit tier rows of a ONE door (jone tierRows «<way> · <tier>»);
    RV-214 r1 item 4 (law 9): no own span / class (the r1 «ktw» part is gone); readers of the bare name strip the tier word (TS.bare) */
 TS.title=a=>a&&a.tsw?`${a.n} · ${a.tsw}`:(a?a.n:"");

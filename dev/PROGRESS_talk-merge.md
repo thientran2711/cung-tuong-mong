@@ -146,4 +146,19 @@ START_CTX: ~3 % of 1M (own estimate; get_session reads 0). Roll at 43 % (+40 %, 
 - In-page faces with a pet (gh.js, 8 turns): pet way picked → «Giúp đỡ nàng · vừa» Tốn 1 khắc · 2 khắc · Giúp đỡ nàng: Bạc 20; talk way picked → Tốn 1 khắc · Bạc 20. Focus tiles every turn: «Trò chuyện · nhẹ | Giúp đỡ nàng · vừa | Tặng quà · nặng | Mượn son phấn · nhẹ | Nhờ giúp đỡ · vừa | Cùng chơi · nhẹ | Thách đấu · vừa | Khiêu khích (| Kết giao)».
 - Pop-up card (not the focus view) still lays cards out by size on both devices (Cùng chơi / Thách đấu before Mượn son phấn): r1 finding 1 → Foreman B (MAIN 211 ruling 3), not this seat.
 - OPEN for MAIN 212 (sent 30/11 ~04:05Z): law 2 «Được words rise» — kit marks put NHẸ 4–9 / VỪA 10 / NẶNG 12 in one «++» band; faces now read NHẸ «+»/«++» ≤ VỪA «++» = NẶNG «++». A visible rise needs a BAL band retune (talk / gift economy) — MAIN rec asked.
-- role-parity.test.js: running (index.html), result below when done.
+- role-parity.test.js: see r2b below.
+
+### r2b — MAIN 212 ruling 30/11 ~03:45Z «RETUNE HERE, BAL only, scoped to this set» (law 2 rise of the Được words)
+New keys `BAL.ts.talk.rel {nhe:2, vua:10, nang:16}` (jbal2.js). Readers: jtalkset (cap on the ONE regard road affAdd while a NHẸ topic is built / runs — her topicOpts ways of the «talk»/«hc» rows, the NPC's same P3T cards (health / praise / gossip / secret) and TW deeds of those names: law 1, same key), j9 «Giúp đỡ nàng» (vua, was BAL.eff.j9.run_11 = 10, same value), j8 giftRel (a gift between consorts ≥ nang, her and every NPC; Hoàng thượng / Thái hậu gifts unchanged). Shared keys (BAL.talk.*, BAL.eff.j8.giftRelPlus) untouched; NHẸ keeps its other gains (biết nàng khỏe hay yếu, thấy phòng ốc, oán −, info…).
+| tier · way | before: value → shown (stat-pace) · mark | after: value → shown · mark |
+|---|---|---|
+| NHẸ Hỏi han sức khỏe | 4 → ~3 · «+»/«++» | min(4,2)=2 → 1 · «+» |
+| NHẸ Chia sẻ bí mật | 7 → ~4 · «++» | 2 → 1 · «+» |
+| NHẸ Bàn tán về X (hit) | 8 → ~5 · «++» | 2 → 1 · «+» |
+| NHẸ Ghé chơi / Khen tài nghệ / Cảnh báo / Nương theo / Nhắc lại ân xưa / Nhún nhường | 3–10 → «+»/«++» | ≤2 → «+» |
+| VỪA Giúp đỡ nàng (Bạc 20) | 10 → 6 · «++» | 10 → 6 · «++» |
+| NẶNG Tặng quà (món quý nhất) | giftVal+3 (≈12) → ~7 · «++» | max(giftVal+3, 16) → 9 · «++» |
+In-page faces after (gh.js, 6 turns): NHẸ «nàng quý ngươi +» every topic · VỪA «++» · NẶNG «++».
+⚠ NẶNG cannot read «+++»: the stat-pace band (BAL.stp, jstatpace spSee/affAdd) shrinks ONE regard rise — measured affPreview: 16→9, 20→9, 30→11, 40→12 — and «+++» needs > 15 shown (BAL.mark.cut rel big 10 × hi 1.5). Words now: NHẸ «+» < VỪA «++» = NẶNG «++» (shown numbers 1 < 6 < 9 rise). Reaching «+++» needs a pace exemption for the NẶNG gift (global stat-pace rule) — MAIN's call, not done here.
+- night1 «Hầu chuyện» (EVENT-CULL-2 note, review/event-cull dev/reports/event-cull.md row 7): the night scene card, not the day talk set; this branch changes no night code → no double card, no lost road.
+- door-onetap on r2b: **PASS**, 0 page errors (doors 10368, picks 125604, real taps 17 incl. talk hc gh tq P5); dominated: hs-tainghe|Đánh cờ, hs-thaiy|Tĩnh dưỡng (not this slice).
