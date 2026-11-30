@@ -12,6 +12,8 @@
      the scene already starts at `--ktb`): its animated stage `.kmst` can hold the layer's position, so moving it again would be wrong;
    - the overlay ✕ (`.kit-x.kxov`, kitOvX: «!» info, picture zoom) sits 8 px under the bar's edge, not at the screen top; the picture zoom
      (`#kpzoom .kpzf`, 3:4) takes its width from the area's height, so the whole picture shows with no cut;
+   - the kit game frame (#kg82, review/kit-ipad-fit-r1 K-BOARD-FIT) puts itself under the bar by #ov padding (`--kg82top` = bar bottom + gap); #ov
+     already starts at `--ktb` here, so `--kg82top` = the gap only and #kg82 is capped to #ov's area (no double offset, whichever lands first);
    - the coach card (jtut place) never sits above that edge (`ktbTop()`: below / above / corner choices start at it);
    - the coach spotlight (#ktut) dims only below the bar, unless its lit target IS in the top bar (tour steps «#menu», «#k3tt», «#kstrow»);
    - while a frame is open the bar stays visible but is not tappable (html.ktb-lock → pointer-events none): the same as before, when the open
@@ -31,6 +33,8 @@ ${C}{max-height:100%!important}
 html.ktb-on:not(.ktb-off) body #ktut .ktut-dim{top:var(--ktb,0px)!important}
 html.ktb-on:not(.ktb-off) body #ktut:not(.ktb-in) .ktut-hole{clip-path:inset(calc(-1 * var(--ktbh,0px)) -5000px -5000px -5000px)}
 html.ktb-on:not(.ktb-off) body .kmov:has(>.kmst>:is(.kmgloom,.kmalarm,.kmink)){clip-path:inset(0)}
+html.ktb-on:not(.ktb-off) body #ov#ov{--kg82top:8px!important}
+html.ktb-on:not(.ktb-off) body #ov#ov:has(>#kg82)>#kg82{max-height:calc(100% - 8px)!important}
 html.ktb-on:not(.ktb-off) body .kit-x.kxov{top:calc(var(--ktb,0px) + 8px)!important}
 html.ktb-on:not(.ktb-off) body #kpzoom .kpzf{width:min(78vw,calc((100*var(--kvh,1vh) - var(--ktb,0px) - 32px) * 3 / 4),506px)!important}
 html.ktb-on.ktb-lock:not(.ktb-off) body #game>header.hud{pointer-events:none!important}`;document.head.appendChild(st)}catch(e){}})();

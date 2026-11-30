@@ -2,8 +2,8 @@
    cùng là phải lúc nào cũng phải hiện ra»; laws 9/10/11/12). Whole group: opens EVERY frame / dialog / modal / scene / plaque / overlay kind of the
    game at Fold 755x1000 + iPad 1180x820 (+ any extra WxH) and checks the top bar (`#game > header.hud`):
      covers = how many of 15 points spread over the top bar are PAINTED over by a layer above it (elementsFromPoint: a layer with a colour,
-       picture, shadow or text; a fully transparent tap blocker is not a cover; with the bar's pointer-events
-       forced on; while a frame is open the kit pauses the bar's taps, html.ktb-lock, printed as «bar taps paused») → must be 0;
+       picture, shadow or text; a fully transparent tap blocker is not a cover; with EVERY layer's pointer-events
+       forced on for the reading, so a no-tap layer that paints (a dim, a veil) is seen too; while a frame is open the kit pauses the bar's taps, html.ktb-lock, printed as «bar taps paused») → must be 0;
      frameTop = the top edge of the frame's own box (dialog / card / layer) → must be >= the top bar bottom;
      fits = the frame's box ends inside the screen (no new cut / scroll: the box bottom <= innerHeight, law 10).
    usage: node dev/test/kit-topbar-scan.js <url|index.html> [shotdir] [WxH,..]   (ONLY=<regex> runs only the matching kinds; DBG=1 prints --ktb)   KMUT=1 turns the kit rule off (html.ktb-off) → the scan must FAIL.
@@ -59,7 +59,7 @@ const KINDS=[
   if(process.env.KMUT)await p.evaluate(()=>document.documentElement.classList.add('ktb-off'));
   for(const [name,open,sel] of KINDS.filter(k=>!process.env.ONLY||new RegExp(process.env.ONLY,'i').test(k[0]))){await clear();await sleep(500);
    await p.evaluate(`(${open.toString()})()`);await sleep(1400);
-   const r=await p.evaluate(sel=>{const pe=document.createElement('style');pe.textContent='html body #game#game>header.hud,html body #game#game>header.hud *{pointer-events:auto!important}';document.head.appendChild(pe);const hud=document.querySelector('#game>header.hud');if(!hud||!hud.getClientRects().length)return{nohud:1};const q=hud.getBoundingClientRect();
+   const r=await p.evaluate(sel=>{const pe=document.createElement('style');pe.textContent='html body *,html body *::before,html body *::after{pointer-events:auto!important}'/* paint only: a layer that takes no taps (pointer-events none) still paints over the bar */;document.head.appendChild(pe);const hud=document.querySelector('#game>header.hud');if(!hud||!hud.getClientRects().length)return{nohud:1};const q=hud.getBoundingClientRect();
     const pts=[];for(const a of [.04,.25,.5,.75,.96])for(const c of [.15,.5,.85])pts.push([q.left+q.width*a,q.top+q.height*c]);
     const paints=e=>{const cs=getComputedStyle(e);if(+cs.opacity===0||cs.visibility==='hidden')return false;const a=(cs.backgroundColor.match(/[\d.]+/g)||[]).map(Number);if(a.length===4?a[3]>0.02:a.length===3)return true;if(cs.backgroundImage!=='none'||/^(IMG|CANVAS|VIDEO|svg)$/i.test(e.tagName))return true;if(cs.boxShadow!=='none'||cs.backdropFilter&&cs.backdropFilter!=='none')return true;for(const n of e.childNodes)if(n.nodeType===3&&n.textContent.trim())return true;return false};
     const by={};let cov=0;for(const [x,y] of pts){const st=document.elementsFromPoint(x,y);let hit=null;for(const e of st){if(hud.contains(e))break;if(e===document.body||e===document.documentElement||e.contains(hud))continue;if(paints(e)){hit=e;break}}
