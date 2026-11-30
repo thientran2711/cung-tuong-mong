@@ -77,3 +77,8 @@ No feature cut. NPCs: the same cards (coldActsOf p, SRVA) are what NPC servants 
 - **act-audit.js** has no cung-nữ or lãnh-cung scenario. Its «hau» scenario (which has the hire button) was run on LIVE and on this build; result below.
 - **Pre-existing law 4 issue, not mine:** the hire price is two constants, BAL.house.hireBac (face) and BAL.eff.j29.bacFx (charged), both 20 today. Left as is and flagged.
 - NPCs (law 1) run the same SRVA / coldActsOf cards. The tiers change only her picker, so NPC parity is unchanged.
+
+## HANDOVER (STOP ORDER Foreman E / MAIN 213, 30/11 ~05:45Z; stopped ~06:00Z)
+- DONE + pushed: review/e-n4-serv **160d091c** (base LIVE a2e40e74) — all 3 jobs coded; dev/test/e-n4-serv.js ALL OK Fold + iPad; old saves OK; act-merge-j5 no regression.
+- LEFT: (1) act-audit «hau» run was stopped before the end (no result) — re-run `node dev/test/act-audit.js file://<wt>/dev/index.html out.jsonl 755x1000@1 hau` and compare the hire row with LIVE; (2) find-ability path.js needs the lander's root build; (3) reviewer decisions in «Honest limits» (Việc chủ sai tier, Mất on row face = B-KIT-ROWS); (4) RV READY line not yet written — next seat writes it after (1).
+- Scratch (not git): /home/user/wt/en4-shots (shots, shots.js, oldsave.js). Worktrees /home/user/wt/en4, /home/user/wt/en4docs.
