@@ -27,3 +27,9 @@ The rank level is a filter / navigation level, not a tier of choices: no act but
 
 ## SSK
 SẴN SÀNG KIỂM review/hc-ring-r4 89ca11b5 → B-RV-1 / RV-210 (quickcheck line on 89ca11b5 to follow). Worktree /home/user/wt/hcr4 (deleted after push).
+
+## Round 2 — act-card3 fix + hc-ring-r4 restack (Foreman B child 2 order 30/11 ~12:34Z; B-RV-1 FAIL 2 in b-rv-1.md)
+- **review/kit-act-card3-rvb1-fix 6e91168c** (from d5c89159): (1) jkpick makeWay(P,n) for EVERY lifted plaque (closed acts skipped it before → «Mượn/Xin son phấn · nhẹ» covered the row below); floor rise pushes plaques above up (never above the tabs); full column → kpk-sm, then the lifted .kpk-b keeps the free height and scrolls; drop() restores. (2) j63 kaRows drops unsigned zero pieces («nàng quý ngươi 0», «Bạc 0»; Tốn/Cần kept). (3) jfocus coreOf items = VP.fix (on-screen words) → plaque = card = core. (4) kit-act-card skips group navigation plaques (item 3). KIT.md §98.1 + zero line. NEW dev/test/kit-lift-scan.js. KEEPER OK B-KIT-ROWS-4 13:45Z (stands under B-KIT-ROWS-5). Merge note from keeper: kit-tier-rows-r3 e6b7942b also edits jkpick/jfocus → second lander unions + re-runs kit-pick, kit-lift-scan, kit-r4.
+- Tests on 6e91168c: kit-lift-scan Fold+iPad PASS 2 lives (383 lifts), KMUT=1 FAIL 8 ✓; kit-act-card PASS (2 lives); kit-no-overlap ALL PASS; one-core-guard PASS.
+- **review/hc-ring-r4-rvb2 12edc5f0** = review/hc-ring-r4-rvb1 a240fd46 + merge 6e91168c (only index.html/sw.js conflicted → rebuilt). Tests: hc-ring-rank PASS (+HCBIG PASS), kit-act-card PASS, kit-no-overlap ALL PASS, kit-lift-scan Fold PASS 87 / iPad PASS 87 (one earlier iPad run opened 0 boards = harness boot, re-run PASS), kit-std-scan X06 12 · X08 4 · X18 0 (= B-RV-1 LIVE baseline), one-core-guard PASS. Not merged with LIVE 28b98051 (base stays 1a63f5e8 as B-RV-1 set it). Quickcheck not run on this stack yet.
+- RV READY → B-RV-4 session_01N1tNP4PjXEUK2NXEYSTqpz.
