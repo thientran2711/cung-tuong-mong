@@ -45,7 +45,7 @@ function awDel(a,t){if(S.accw)delete S.accw[awId(a,t)];if(a&&a!==S&&a.plan&&a.pl
 function awLive(p){return p===S?!S.dead:!!p&&p.alive!==false&&!p.out}/* r4 (rv r3 FAIL 1): she is still alive in lãnh cung (S.out) — an NPC road whose penalty still lands on her there prepares + warns like any other */
 function awWorld(){try{return !(typeof worldOn==="function"&&!worldOn())}catch(e){return true}}
 function awOn(a,t,k){if(window.__awoff/* the penalty-core tests (punish-tier) call the acts' f() directly: the warning step is tested in accw.test.js */||!S||S.dead||!a||!t||a===t||a.coop||t.coop||!AWK.includes(k))return false;if(!awLive(a)||!awLive(t)||!awWorld())return false;
- try{if(typeof isSrv==="function"&&isSrv())return false}catch(e){}try{return !!ACT[k].ok(a,t)}catch(e){return false}}
+ try{if(typeof isSrv==="function"&&isSrv())return false}catch(e){}if(a.sid!=null)return false;/* B-MAID-ACCUSE: an NPC maid's «Tố giác» (jmaidacc) has no prepare, as the player maid's has none (isSrv above) — one rule */try{return !!ACT[k].ok(a,t)}catch(e){return false}}
 function awN(a,t,c){try{return c?chHave(a,t,c):0}catch(e){return 0}}
 function awAll(a,t){try{return evG(a,t)}catch(e){return 0}}
 function awSettle(a,t,c){const B=W().settle;return Math.min(B.cap,B.bac+B.per*awN(a,t,c))}

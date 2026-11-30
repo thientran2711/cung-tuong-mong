@@ -214,13 +214,13 @@ function rcvMaidBribe(a,t,odds,pay){const m=t&&t.maid;if(!m||typeof cnvBribeOpts
    the odds the asker's card shows (ACT[k].o, the shown-odds one path — no mindPick slip on a shown number). Numbers: BAL.rcv.judge + the acts' own keys. ---- */
 const RCVJ={};
 function rcvJudge(k,a,t,o0){const D=RCVJ[k],q=typeof queenP==="function"?queenP():null;if(!D||!q||q===a||q===t)return"";
- if(q===S){rcvCard("rcvJudge",{k,a:key(a),t:key(t)},D.t,a);return D.say(a,t)}
+ if(q===S){rcvCard("rcvJudge",{k,a:a&&a.sid!=null?"s"+a.sid:key(a)/* B-MAID-ACCUSE: an NPC maid asker (jmaidacc) is keyed by her sid */,t:key(t)},D.t,a);return D.say(a,t)}
  const c=rcvOddsPick(q,D.opts(a,t,q),o0!=null?o0:ACT[k].o(a,t),k);/* jaudit X.f / T.f pass the odds they read (odA, the card's number) */return c.go()||""}
 /* the NPC receiver's pick between the yes / no answers of a request whose asker's card shows ODDS (judge requests, Mượn son phấn): yes at those
    shown odds o (the shown-odds one path; o0 = the odds read before the act spent anything — trinhhh hands over its chứng cứ first), the SAME option list as her card */
 function rcvOddsPick(q,O,o,k){const c=roll(o)?O[0]:O[1];(window.__rcvN=window.__rcvN||{})["judge_"+k+"_"+c.id]=((window.__rcvN||{})["judge_"+k+"_"+c.id]||0)+1;return c}
-PEND.rcvJudge=pp=>{const D=RCVJ[pp.k],a=byKey(pp.a),t=byKey(pp.t);if(!D||!a||!t||a===S||t===S||!a.alive||a.out||t.out||t.alive===false||queenP()!==S||(D.ok&&!D.ok(a,t)))return null;
- return{who:pv(a),t:D.line(a,t),o:D.opts(a,t,S).map(o=>({n:o.n,fx:o.fx,x:o.x,risk:o.risk,go:()=>{const r=o.go();if(r)log(r)}}))}};
+PEND.rcvJudge=pp=>{const sv=/^s\d+$/.test(String(pp.a||"")),D=RCVJ[pp.k],a=sv?servById(+String(pp.a).slice(1)):byKey(pp.a),t=byKey(pp.t);if(!D||!a||!t||a===S||t===S||(sv?a.out:(!a.alive||a.out))||t.out||t.alive===false||queenP()!==S||(D.ok&&!D.ok(a,t)))return null;
+ return{who:sv?pServ(a):pv(a),t:D.line(a,t),o:D.opts(a,t,S).map(o=>({n:o.n,fx:o.fx,x:o.x,risk:o.risk,go:()=>{const r=o.go();if(r)log(r)}}))}};
 RCVJ.xinhh={t:"Lời xin giáng",say:(a,t)=>`${NMc(a)} sai người dâng lễ, xin ngươi tâu giáng ${NM(t)}. `,
  line:(a,t)=>`<p>${a.name} sai người dâng ${rcvXinPr(a,t)} lượng bạc làm lễ: “Xin nương nương tâu với Hoàng thượng giáng ${t.name} một phẩm.”</p>`,
  opts:(a,t,q)=>{const me=q===S,J=BAL.rcv.judge,P=BAL.rcv.prop,pr=rcvXinPr(a,t),qn=me?"Ngươi":"Hoàng hậu";return[
