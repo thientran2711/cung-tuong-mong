@@ -104,3 +104,13 @@ quickcheck step 3, last two runs on LIVE 98d3566b (ms, tasks>200, max task):
 | B3 | 1936 | 1770 | 33 | 50 | 3560 | 3894 |
 | B median | 1928 | 2476 | 28 | 59 | 2860 | 5282 |
 Both QUICKCHECK PASS. Tests on the fix: kpanel-reach host 452x1158 (real CDP touch) PASS, direct 755x1000 + 1180x820 PASS, khost-reach PASS.
+
+# HANDOVER for «BUOI-PERF» (MAIN 210, F c7 30/11 02:26Z) — F-KHOST rolls over (context near START+25 %), successor takes the job
+Job (F c7 verbatim order in F c7's message): 5-run A/B of the buổi turn on CURRENT LIVE (quickcheck step 3, iPad CPU x4) with a per-turn trace; root cause in the 2-card buổi path; fix the family; 5-run A/B after; core gates + old save; branch review/buoi-perf on CURRENT LIVE; report sha + before/after table to F c7. Keep review/f-khost2-rb6 (3725328669) untouched.
+Leads already measured (F-KHOST perf round, 8 quickcheck runs on 9b51ff5e / 98d3566b):
+- Slow buổi = a turn that leaves 2 cards to close (bu.cards == 2 in quickcheck BUOI): LIVE 4394 ms (2 cards), LIVE 3181 ms, new 5444 ms (2 cards); all 0-card turns 1.4–2.2 s. Happens on LIVE as much as on any branch → a game-path cost, not a branch regression.
+- Long tasks swing on LIVE alone: tasks>200 29…88 per run, max task 1955…6670 ms, same build, same box. playableMs (3 selection days) varies 16–182 s: the day-life length drives the long-task count.
+- The KIT 32.5d reach guard is NOT in it: KIT_REACH = 0 in every timed buổi and over the whole perf life (instrumented copy).
+Tools ready:
+- Instrumented quickcheck copy recipe: in dev/tools/quickcheck.js add a console.warn hook in page() addInitScript and after `const lt=await g.evaluate(()=>window.__lt.slice());` log `KRALL ver bu.ms bu.cards tasks>200 maxTask`; run `node dev/tools/<copy>.js . <live index.html> --out <dir>` (step 3 only needs the built root; ~8–11 min for 3+3 runs). For the per-turn trace add a long-animation-frame observer (robot10-lag.js REAL_INIT has one with script attribution) and log Q card ids (Q[0].pid / .t) as BUOI closes them.
+- PRIORITY #1 not yet done for this job: git grep origin/review/ag-deed-perf*, ag2-perf*, buoi-transition*, dev/measure/robot10-lag.js, dev/test/ag2perf-probe.js, PROGRESS files for past buổi-perf fixes.
