@@ -16,7 +16,7 @@ const {chromium}=require('playwright');const path=require('path');const HTML=pro
   window.srvWhere=W0;
   return{srv:isSrv(),home,away,homeNpc,awayNpc,awayAt:away0,realHome,realAway,qHome,qHomeNpc,qAway,qAwayNpc,qAt}});
  const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
- const TO=['Đấm lưng, hầu chuyện','Xin chủ ban thưởng','Bẩm tin dò được','Xin chủ tiến cử lên Nội vụ phủ'];
+ const TO=['Đấm lưng, hầu chuyện','Xin chủ ban thưởng','Xin chủ tiến cử lên Nội vụ phủ'];/* E2-SIMPLIFY-B (law 2 no chains): news is bẩm in the tap that finds it (j42 srvTellNow), so «Bẩm tin dò được» shows only for a save still holding old news — not one of the standing acts */
  ok(r.srv,'a maid life started',r.err);
  ok(r.homeNpc&&TO.every(n=>r.home.includes(n))&&!r.home.includes('Hầu bên cạnh chủ'),'master in her palace: the four «to the master» acts (NPC maid: same, asMisHome true)',r.home);
  ok(!r.awayNpc&&TO.every(n=>!r.away.includes(n))&&r.away.includes('Hầu bên cạnh chủ'),'master away ('+r.awayAt+'): only «Hầu bên cạnh chủ» (NPC maid: beside, asMisHome false)',r.away);

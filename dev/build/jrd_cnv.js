@@ -505,7 +505,7 @@ rdDef("cnv_ban",9,{t:"Chủ phân xử",w:"mis",sj:"lời phân xử của {mis}
   {n:"Xin xử nhẹ cả hai, giữ êm cung",e:"mid",lx:"Xuân Đào chưa được rửa sạch, Lòng −; vụ chỉ dừng ở giữa",rt:"Thu Cúc bị phạt bổng, Xuân Đào được về phòng cũ."},
   {n:"Dâng chứng cứ thẳng lên Nội vụ phủ, bỏ qua {mis}",lx:"{mis} mất mặt, không bao giờ quên ngươi vượt đầu nàng",e:["out","lose"],rt:"Nội vụ phủ xử Thu Cúc theo phép.",rf:"Nội vụ phủ trả hồ sơ về cho {mis}."}]}},
  E:{win:{tag:"Chủ xử theo lẽ phải",w:"mis",t:"Thu Cúc bị đuổi về Tân Giả khố. Xuân Đào được rửa oan trước cả cung. {mis} nói với ngươi: “Ngươi làm ta mất một người, nhưng trả lại cho ta chữ tín.”",go:(_A,G)=>{BAN_MIS(G[0]);return e67merit(G[1])}},
-  mid:{tag:"Xử cho êm",t:"Cả hai bị phạt nhẹ, không ai được rửa hẳn. Cung {mis} yên, nhưng chỉ yên bề ngoài."},
+  mid:{tag:"Phạt nhẹ cả hai cho êm chuyện",t:"Cả hai bị phạt nhẹ, không ai được rửa hẳn. Cung {mis} yên, nhưng chỉ yên bề ngoài."},
   out:{tag:"Vượt mặt chủ",w:"eun",t:"Nội vụ phủ xử đúng, nhưng {mis} không bao giờ quên ngươi đã đi qua đầu nàng.",go:(_A,G)=>BAN_MIS(G[0])},
   lose:{tag:"Chủ che Thu Cúc",w:"mis",t:"{mis} không nỡ xử Thu Cúc. Xuân Đào vẫn mang tiếng, còn Thu Cúc nhìn ngươi bằng ánh mắt của kẻ được tha.",go:(_A,G)=>BAN_MIS(G[0])}}});
 

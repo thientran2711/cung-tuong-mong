@@ -83,9 +83,14 @@ try{window.kitEvBg=kitEvBg;window.KIT_EVBG=KIT_EVBG;window.KIT_EVBG_PID=KIT_EVBG
 /* the two full figures of the stage (made once per dialog): the SPEAKER = the frame's speaker (Q item .who; else the frame's figure picture), with
    the frame's own name tag; HER = kitFigOf(S) (right tier / age band / dress), unless she is the speaker */
 function kstgFig(mb,cls,src,tagHTML){const grey=!!src&&typeof KIT_GREYSRC!=="undefined"&&KIT_GREYSRC.test(src);if(grey)src="";/* KK36: the grey stand-in (§59.1 silhouette) never stands on the stage */
- let f=mb.querySelector(":scope>."+cls);if(f){const im=f.querySelector("img");if(im&&src&&im.getAttribute("src")!==src){f.style.visibility="hidden";f.classList.remove("kstg-nofig");im.src=src;const sh=()=>{if(!(mb.closest(".dlg")||{}).__kstHold)f.style.visibility=""};(im.decode?im.decode().then(sh,()=>f.classList.add("kstg-nofig")):sh())}if(grey){f.remove();return null}return f}if(!src)return null;
+ let f=mb.querySelector(":scope>."+cls);if(f){const im=f.querySelector("img");if(im&&src&&im.getAttribute("src")!==src){f.classList.remove("kstg-nofig");im.src=src;/* WHITE-VEIL-2 (KIT §97.4): the new picture waits in place on its kit ground and fades in (never a hidden / empty slot); failed = kstg-nofig */kstgLate(mb.closest(".dlg"),im)}if(grey){f.remove();return null}return f}if(!src)return null;
  f=document.createElement("div");f.className="kstg-fig "+cls;f.setAttribute("aria-hidden","true");const im=document.createElement("img");im.alt="";im.decoding="async";im.crossOrigin="anonymous";im.src=src;f.appendChild(im);
- if(tagHTML){const tg=document.createElement("div");tg.className="kt3";tg.innerHTML=tagHTML;f.appendChild(tg)}if(mb.closest(".dlg")&&mb.closest(".dlg").__kstHold)f.style.visibility="hidden";mb.appendChild(f);return f}
+ if(tagHTML){const tg=document.createElement("div");tg.className="kt3";tg.innerHTML=tagHTML;f.appendChild(tg)}mb.appendChild(f);kstgLate(mb.closest(".dlg"),im);return f}
+/* WHITE-VEIL-2 (KIT §97.4, owner 29/11 «màn hình trắng»): a stage figure NEVER waits hidden for its picture. It stands AT ONCE on its kit ground (jph §59.1 silhouette glow,
+   kitFigLate), the picture fades in when decoded (never half-painted: its content stays off until decoded); when it loads the stage re-lays with its painted box (KST_OB);
+   a picture jcdn gave up on = kstg-nofig (as before) */
+function kstgLate(dl,im){try{if(!im||(im.complete&&im.naturalWidth)||im.__kstL===im.getAttribute("src"))return;im.__kstL=im.getAttribute("src");
+ if(typeof kitFigLate==="function")kitFigLate(im,()=>{try{if(dl&&dl.isConnected)kstgPlace(dl)}catch(e){}},()=>{try{im.parentNode.classList.add("kstg-nofig")}catch(e){}})}catch(e){}}
 function kstgFigs(dl,mb){try{const m=typeof Q!=="undefined"&&Q&&Q[0]||null;let who=m&&m.who&&typeof m.who==="object"?m.who:null;
  /* KK36 (vlnvp: the speaker slot showed HER): a FACE object (pEunCourt / pMaid style {src,nm}) is resolved to the real person it names (kitWhoPerson, jksize) — his own figure + tag */
  let own="";if(who&&who.src&&!who.kind){const r=typeof kitWhoPerson==="function"?kitWhoPerson(who):who;if(r&&r!==who&&!(r.src&&!r.kind)){who=r;try{const d=document.createElement("div");d.innerHTML=kszFigHtml(r);const k=d.querySelector(".kt3");own=k?k.innerHTML:""}catch(e){}}else who=null}
@@ -144,15 +149,13 @@ function kstgPlace(dl){try{if(!dl||!dl.classList.contains("kstage"))return;const
 /* entrance: picture settles, speaker in from the left, she from the right, the speech box drops in (cards: kitHand deal) */
 function kstgIn(dl){try{const still=typeof kitHandStill==="function"&&kitHandStill();const mb=dl.querySelector(":scope>#mb");if(!mb)return;
  /* the frame's layout passes may rebuild the body in the first frames: the figures are looked up when the entrance starts, never captured early */
- const figsNow=()=>[...mb.querySelectorAll(":scope>.kstg-fig")];figsNow().forEach(f=>f.style.visibility="hidden");dl.__kstHold=1;
- /* smooth (MD4 lesson): nobody walks in half-painted — the figures wait (hidden) until their pictures are decoded, at most KIT_HAND.readyMs */
- const ims=()=>figsNow().map(f=>f.querySelector("img")).filter(Boolean),cap=(typeof KIT_HAND!=="undefined"&&KIT_HAND.readyMs)||700;
- /* KK36 (MAIN 151 look, figure-wait family): no cap — a figure shows ONLY once its painting is decoded (a slow network never shows a half-painted
-    or grey figure); a picture that fails stays hidden (kstg-nofig) */
- const dec=i=>!i.decode?Promise.resolve(i.complete&&i.naturalWidth>0):i.decode().then(()=>i.naturalWidth>0,()=>false);void cap;
- const ready=new Promise(r=>typeof kitRaf2==="function"?kitRaf2(r):requestAnimationFrame(()=>requestAnimationFrame(r))).then(()=>Promise.all(ims().map(i=>dec(i).then(ok=>{if(!ok)try{i.parentNode.classList.add("kstg-nofig")}catch(e){}}))));
+ const figsNow=()=>[...mb.querySelectorAll(":scope>.kstg-fig")];
+ /* WHITE-VEIL-2 (KIT §97.4, overwrites KK36 «hidden until decoded, no cap»): nobody is hidden. A figure whose picture is not decoded walks in on its kit ground and its
+    picture fades in when decoded (kstgLate); never half-painted, never grey, never an empty stage while the line is slow */
+ figsNow().forEach(f=>{const i=f.querySelector("img");if(i)kstgLate(dl,i)});
+ const ready=new Promise(r=>typeof kitRaf2==="function"?kitRaf2(r):requestAnimationFrame(()=>requestAnimationFrame(r)));
  const pm=mb.querySelector(".kpmain");if(pm&&!still)pm.animate([{transform:"translateY(-14px)",opacity:0},{transform:"none",opacity:1}],{duration:KIT_STAGE.inMs[2],delay:380,easing:"ease-out",fill:"backwards"});
- ready.then(()=>{dl.__kstHold=0;try{kstgPlace(dl)}catch(e){}const F=figsNow().filter(f=>!f.classList.contains("kstg-nofig"));F.forEach(f=>f.style.visibility="");if(still)return;const [a,b]=KIT_STAGE.inMs,E="cubic-bezier(.2,.8,.3,1)";
+ ready.then(()=>{try{kstgPlace(dl)}catch(e){}if(still)return;const [a,b]=KIT_STAGE.inMs,E="cubic-bezier(.2,.8,.3,1)";
   const bg=dl.querySelector(":scope>.kstg-bg");if(bg)bg.animate([{transform:"scale(1.05)"},{transform:"none"}],{duration:900,easing:"ease-out"});
   const sp=mb.querySelector(":scope>.kstg-sp"),me=mb.querySelector(":scope>.kstg-me");
   if(sp)sp.animate([{transform:"translateX(-36%)"},{transform:"none"}],{duration:a,easing:E,fill:"backwards"});
@@ -212,7 +215,7 @@ function kstgTalkAsk(dl,B,A0){try{if(typeof kitPick==="undefined")return;const T
  if(A0)A=A0;else if(me){const r=me.getBoundingClientRect(),ob=kstgOb(im)||{l:.1,r:.9,t:.02,b:1};A={x:r.left-D.left+ob.l*r.width,y:r.top-D.top+ob.t*r.height,w:(ob.r-ob.l)*r.width,h:(ob.b-ob.t)*r.height}}else A={x:B.W*.62,y:B.H*.15,w:B.W*.3,h:B.H*.7};
  if(!B.ip&&!A0){A.h=Math.max(120,Math.min(A.h,B.by-8-A.y))}/* Fold: the plaques hang above the foot subtitle */
  const acts=bs.map((b,i)=>{const kan=b.querySelector(".kan");const kc=kan?kan.cloneNode(true):null;if(kc)kc.querySelectorAll(".kodds,.khnx,small,.kb,.kwhy,.md,img,.kitmk").forEach(e=>e.remove());const n=((kc&&kc.textContent)||"").replace(/\s+/g," ").trim()||kitOptPlain(b.textContent);const im2=b.querySelector(".kaart img");const ton=b.querySelector(".kr-ton .krv");const why=b.querySelector(".kwhy");
-  const ow=b.querySelector(".kodds .kow,.kodds b,.kodds");const wd=((b.querySelector(".kodds")||{}).textContent||"").match(new RegExp(KIT_ODDS.slice().sort((x,y)=>y.length-x.length).join("|")));/* the odds word only on a real roll (a certain answer has no .kodds, KIT_ODDS_SURE off) */return {id:String(i),n,word:wd?wd[0]:"",pic:im2&&(im2.getAttribute("src")||""),ton:ton&&!/^(không|—|-)?$/i.test(ton.textContent.trim())?ton.textContent.trim():"",off:!!b.disabled,why:why&&why.textContent.trim()||""}});
+  const ow=b.querySelector(".kodds .kow,.kodds b,.kodds");const wd=((b.querySelector(".kodds")||{}).textContent||"").match(new RegExp(KIT_ODDS.slice().sort((x,y)=>y.length-x.length).join("|")));/* the odds word only on a real roll (a certain answer has no .kodds, KIT_ODDS_SURE off) */return {id:String(i),n,word:wd?wd[0]:"",pic:im2&&(im2.getAttribute("src")||""),ton:ton&&!/^(không|—|-)?$/i.test(ton.textContent.trim())?ton.textContent.trim():"",off:!!b.disabled,why:why&&why.textContent.trim()||"",...(()=>{/* §98.20b PLAQUE FACE (law 3): Được / Mất from the answer card's own kit rows (kitFaceOf) */const F=typeof kitFaceOf==="function"?kitFaceOf(b):null;return F?{duoc:F.duoc,mat:F.mat}:{}})()}});
  const pk=!!A0,per=Math.max(acts.length,1)/* owner 26/11 ~21:25Z + MAIN 164 ruling: NO paging of thẻ gỗ either — every answer (≤ 7, KIT_HAND.max, cut at the source) hangs at once */,groups=[];for(let i=0;i<acts.length;i+=per)groups.push({k:"p"+(i/per),n:acts.length>per?`${pk?"Việc":"Đáp"} · ${i/per+1}`:"",acts:acts.slice(i,i+per)});
  const sig=acts.map(a=>a.n+(a.off?"!"+a.why:"")).join("|")+"|"+Math.round(A.x)+","+Math.round(A.y)+","+Math.round(A.h);if(T.P&&T.P.open&&T.sig===sig)return;const grp=T.P&&T.P.group;try{T.P&&T.P.destroy()}catch(e){}T.sig=sig;
  const sp=dl.querySelector("#mb>.kstg-sp");const av=[];if(sp){const r=sp.getBoundingClientRect();av.push({x:r.left-D.left,y:r.top-D.top,w:r.width,h:r.height})}

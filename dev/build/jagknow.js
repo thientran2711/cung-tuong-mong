@@ -230,10 +230,11 @@ function knErrPick(s,m){const T=knB().tell;const lo=cl(s.loyal||0,0,100)/100;con
 /* what one errand found: k = listen | listenF | scout | scoutF | caught; t = the consort it was about */
 function knErrWhat(k,t){const w=t?spyWho(t):"";return k==="listen"?`đi nghe ngóng được chuyện về ${w}`:k==="listenF"?"có đi nghe ngóng một vòng nhưng chưa nghe được chuyện gì đáng bẩm"
  :k==="scout"?`tự đi dò la ${w}`:k==="scoutF"?`có đi dò la ${w} nhưng không dò được gì`:`đi dò la ${w} thì bị bắt gặp, e rằng nàng đã đoán ra`}
+function knTellNow(s,m,t){if(!s||!m||!t||t===m||(t!==S&&!t.alive))return;/*evok: servant intel, capped*/evA(m,t,SRVA.tellMis.ev);if(typeof asAp==="function")asAp(s,srvWa("tellMis",s,m))}
 /* the master hears it (now or late): the gain lands only now */
 function knErrGive(s,m,k,t,late){if(!m||(m!==S&&(!m.alive||m.out)))return;let f="";
- if(k==="listen"&&t){if(s.sid!=null)s.intel=(s.intel||[]).concat([t.id]).slice(-3);if(m===S)try{f=typeof intelLearn==="function"?intelLearn(t,1,{by:s.name,how:"Nghe ngóng"}):""}catch(e){}}
- if(k==="scout"&&t){const n=chSearch(m,s,()=>evA(m,t,BAL.ag.ev.one));if(s.sid!=null)s.intel=(s.intel||[]).concat([t.id]).slice(-3);if(m===S){let ff="";try{ff=typeof intelLearn==="function"?intelLearn(t,2,{by:s.name,how:"Tự đi dò la"}):""}catch(e){}f=(n?", nắm được chứng cứ":chMissed()?", chưa tìm ra chứng":"")+(ff?": "+ff:"")}}
+ if(k==="listen"&&t){/* E2-SIMPLIFY-B (law 1, the same fold as her card): the news is bẩm now — evidence + the servant's loyalty credit, no pending tellMis act */if(s.sid!=null)knTellNow(s,m,t);if(m===S)try{f=typeof intelLearn==="function"?intelLearn(t,1,{by:s.name,how:"Nghe ngóng"}):""}catch(e){}}
+ if(k==="scout"&&t){const n=chSearch(m,s,()=>evA(m,t,BAL.ag.ev.one));if(s.sid!=null&&typeof asAp==="function")asAp(s,srvWa("tellMis",s,m));/* E2-SIMPLIFY-B: evidence found here, no 2nd one later */if(m===S){let ff="";try{ff=typeof intelLearn==="function"?intelLearn(t,2,{by:s.name,how:"Tự đi dò la"}):""}catch(e){}f=(n?", nắm được chứng cứ":chMissed()?", chưa tìm ra chứng":"")+(ff?": "+ff:"")}}
  if(m===S)knBao(s,m,knErrWhat(k,t)+(k==="listen"&&f?": "+f:k==="scout"&&f?f:""),t?palaceOf(t):null,late)}
 /* she sells it: the one who bought her hears the truth about her master's errand (the scouted consort learns she is watched) */
 function knErrSell(s,m,k,t){const b=byKey(s.spyFor);if(!b)return;KN.stat.sold=(KN.stat.sold||0)+1;if(m===S&&b!==S)spyLeak(S,1);/* TAI-MAT-KNOW: her errand sold → the sign only */
@@ -255,16 +256,16 @@ function knWatchLand(p){if(!knOn()||!p||!knHarmK(p.k)||p.vid==null)return;const 
   for(const s of knStaff(m)){const kk=knSlotK(s);const here=/:watch$/.test(kk)||knAt("s"+s.sid,p.kh)===p.pl;if(!here)continue;
    const c=knTell(s,m,hid);if(c!=="tell")continue;evA(m,doer,BAL.ag.ev.one);if(m===S)knBao(s,m,`thấy người của ${doer.name} lén lút ở cung ${m===S?"ta":NM(m)}: ${p.act||"giở trò"}`,p.pl);break}}
  /* the player maid keeping watch at her master's palace */
- try{if(typeof isSrv==="function"&&isSrv()&&S.srv&&S.srv.watch===agKey()){const m=srvM();if(m&&m!==doer&&palaceOf(m)===p.pl){S.srv.intel=(S.srv.intel||[]).concat([doer.id]).slice(-3);log(`Ngươi canh cửa cung ${m.name}, thấy người của ${doer.name} lén lút: ${p.act||"giở trò"}.`)}}}catch(e){}}
+ try{if(typeof isSrv==="function"&&isSrv()&&S.srv&&S.srv.watch===agKey()){const m=srvM();if(m&&m!==doer&&palaceOf(m)===p.pl){log(`Ngươi canh cửa cung ${m.name}, thấy người của ${doer.name} lén lút: ${p.act||"giở trò"}.${typeof srvTellNow==="function"?srvTellNow(doer.id):""}`)/* E2-SIMPLIFY-B: bẩm at once */}}}catch(e){}}
 /* the player maid's cards (same rows, same run) */
 function knMeAg(){return {name:S.name,loyal:S.tin||0,rk:S.srv&&S.srv.rk||1,kn:1}}
 function knMeServ(){return {sid:"me",name:S.name,role:"maid",loyal:S.tin||0,tamco:S.tamco||0}}
 function knSrvCards(m){if(!m||!knOn())return[];const X=[];const once=k=>typeof isSrv==="function"&&isSrv()&&typeof srvOnce==="function"&&srvOnce(k);
- if(!once("listen"))X.push({n:"Nghe ngóng cho chủ",t:`Đi một vòng các cung, nghe xem có chuyện gì đáng bẩm ${m.name}.`,k:SRVA.listen.k,c:{},o:od(SRVA.listen.o(S)),w:SRVA.listen.w,l:{},x:`biết chuyện về một phi tần (để bẩm chủ) · công lao +${SRVA.listen.mp}`,once:"listen",
-  go:()=>{const v=knListenPick(m);KN.stat.listen++;if(v){S.srv.intel=(S.srv.intel||[]).concat([v.id]).slice(-3);log(`Ngươi nghe ngóng được chuyện về ${v.name}, chờ dịp bẩm ${m.name}.`)}srvMerit(SRVA.listen.mp)}});
+ if(!once("listen"))X.push({n:"Nghe ngóng cho chủ",t:`Đi một vòng các cung, nghe xem có chuyện gì đáng bẩm ${m.name}.`,k:SRVA.listen.k,c:{},o:od(SRVA.listen.o(S)),w:SRVA.listen.w,l:{},x:`biết chuyện về một phi tần, bẩm chủ ngay: chủ nắm ${balAb(SRVA.tellMis.ev)} chứng cứ, ${fmt(SRVA.tellMis.w)} · công lao +${SRVA.listen.mp}`,once:"listen",
+  go:()=>{const v=knListenPick(m);KN.stat.listen++;if(v)log(`Ngươi nghe ngóng được chuyện về ${v.name}.${srvTellNow(v.id)}`)/* E2-SIMPLIFY-B: bẩm at once (was «chờ dịp bẩm» › «Bẩm tin dò được») */;srvMerit(SRVA.listen.mp)}});
  const t=knScoutT(m);if(t&&!once("scout"))X.push({n:"Tự đi dò la cho chủ",t:`Lén dò la ${t.name}, người đang có chuyện với ${m.name}.`,k:SRVA.scout.k,c:{},o:spyO(m,t,knMeAg()),w:SRVA.scout.w,l:SRVA.scout.l,
   x:`thành: ${m.name} được ${evSg(BAL.ag.ev.one)} về ${t.name} nếu nàng từng làm điều sai và tìm ra (${chFindTxt(m,t,knMeAg())}) · hỏng: nàng đoán ra, oán ${m.name}`,once:"scout",
-  go:()=>{KN.stat.scout++;KN.stat.scoutOk++;chSearch(m,knMeAg(),()=>evA(m,t,BAL.ag.ev.one));S.srv.intel=(S.srv.intel||[]).concat([t.id]).slice(-3);srvMerit(SRVA.scout.mp)},fail:()=>{KN.stat.scout++;if(roll(agCap(knB().scout.caught))){affAdd(t,m,-knB().scout.oan);log(`${t.name} bắt gặp ngươi lén dò la, e rằng nàng đã đoán ra.`)}else log(`Ngươi có đi dò la ${t.name} nhưng không dò được gì.`)}});
+  go:()=>{KN.stat.scout++;KN.stat.scoutOk++;{const n=chSearch(m,knMeAg(),()=>evA(m,t,BAL.ag.ev.one));const w=srvWa("tellMis",S,m);apply(w);log(`Ngươi dò la ${t.name} rồi bẩm ngay với ${m.name}: ${n?`chủ nắm được chứng cứ của ${t.name}`:"chưa tìm ra chứng"} · ${fmt(w)}.`)}srvMerit(SRVA.scout.mp)}/* E2-SIMPLIFY-B: the evidence is found in this tap (chSearch) and bẩm at once; the old 2nd evidence through «Bẩm tin dò được» is gone */,fail:()=>{KN.stat.scout++;if(roll(agCap(knB().scout.caught))){affAdd(t,m,-knB().scout.oan);log(`${t.name} bắt gặp ngươi lén dò la, e rằng nàng đã đoán ra.`)}else log(`Ngươi có đi dò la ${t.name} nhưng không dò được gì.`)}});
  if(!once("watch"))X.push({n:"Canh chừng cung chủ",t:`Ở lại canh cửa cung ${m.name} suốt buổi này.`,k:SRVA.watch.k,c:{},o:100,w:SRVA.watch.w,x:"kẻ nào đến giở trò ở cung chủ buổi này, ngươi đều thấy",once:"watch",
   go:()=>{KN.stat.watch++;S.srv.watch=agKey();srvMerit(SRVA.watch.mp)}});
  return X}

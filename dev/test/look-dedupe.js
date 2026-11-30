@@ -23,30 +23,41 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'PASS ':'FAIL ')+msg);if(!c)fails+
    for(let i=0;i<60;i++){try{nlNew()}catch(e){}start();if(!isSrv())break}/* save-unseen-lists r3: «Nhận thân phận» as a player (as save-boundary-reload newLife) — the identity card is unseen and comes back from the sổ while NLP is open *//* look-dedupe fix rv22: accepting a tú nữ life starts the 3 selection days (jselxday nlAccept wrap), whose day card selxRefill puts back after every render — the
       look-ups below would meet «Ngày thứ nhất — Nhập cung» instead of the home screen (LC26 hold: FAIL 6 on rv21 AND on LIVE with this harness). Harness setup: this life is past its selection. */
    try{if(typeof nlAccept==='function')nlAccept(false)}catch(e){}try{if(S.selx2&&S.selx2.days){S.selx2.days=0;S.selx2.done=1}}catch(e){}try{S.tutTour=1;coachOff&&coachOff()}catch(e){}Q.length=0;document.getElementById('modal').hidden=true;document.querySelectorAll('#kload,#kroul,#kroulw,#klife,.kroul,#dawn').forEach(e=>e.remove());render()});
-  for(let i=0;i<8;i++){await p.waitForTimeout(800);await p.evaluate(()=>{document.querySelectorAll('#kload,#kroul,#kroulw,#klife,.kroul,#dawn').forEach(e=>e.remove());if(Q.length||!document.getElementById('modal').hidden){Q.length=0;document.getElementById('modal').hidden=true;render()}})}
+  /* LOOK-DEDUPE fix (MAIN 209, G4 «opens «undefined»» · «✕ tap false» · «body:false» under quickcheck load): ROOT = a life-start REWARD STAGE (j93 kmPush
+     reward, #kmrew «Chạm để mở», manual, holds the dialogs: kmFree) that a slow page queues AFTER this setup — it covers the home row (the seal tap hits
+     #kmrew, nothing opens, Q stays empty = the old «undefined» title), holds #modal hidden (✕ not tappable) and the hidden modal reads innerText '' (body:false).
+     Harness setup only: the motion queue + stages are cleared with the game's own kmReset (as dialog-fixed.js), here and before every press below. */
+  const clearLayers=()=>p.evaluate(()=>{document.querySelectorAll('#kload,#kroul,#kroulw,#klife,.kroul,#dawn').forEach(e=>e.remove());const mv=document.querySelector('.kmov,#kmrew')||(typeof KMQ!=='undefined'&&KMQ.length)||(typeof kmBusy!=='undefined'&&kmBusy);if(mv){try{kmReset()}catch(e){}}
+   if(mv||Q.length||!document.getElementById('modal').hidden){Q.length=0;document.getElementById('modal').hidden=true;render()}});
+  for(let i=0;i<8;i++){await p.waitForTimeout(800);await clearLayers()}
   /* KK36 (look-dedupe flake, kit-stage 1/4): portrait preloads (PORK / kidPre onload → kitRenderSoon 250 → render) can land after the setup and
      rebuild the home row, so a seal handle taken earlier is detached («gone»). Harness setup only: wait until the page is quiet (no render for
      1.5 s, no portrait preload pending, at most 12 s), then take the seal. */
   await p.evaluate(()=>{window.__ldR=performance.now();const r0=render;render=function(){window.__ldR=performance.now();return r0.apply(this,arguments)}});
   await p.waitForFunction(()=>{const busy=o=>{try{return o&&Object.values(o).some(v=>v===2)}catch(e){return false}};const pend=(typeof PORK!=='undefined'&&busy(PORK))||(typeof KPORK!=='undefined'&&busy(KPORK));
-   return !pend&&performance.now()-window.__ldR>1500},null,{timeout:12000,polling:250}).catch(()=>{});
+   const mv=!!document.querySelector('.kmov,#kmrew')||(typeof KMQ!=='undefined'&&KMQ.length>0)||(typeof kmBusy!=='undefined'&&kmBusy);
+   return !pend&&!mv&&performance.now()-window.__ldR>1500},null,{timeout:12000,polling:250}).catch(()=>{});await clearLayers();
   const findSeal=()=>p.evaluateHandle(()=>[...document.querySelectorAll('img.kemo[data-emo="me"],[data-emo-open="me"]')].find(e=>{const r=e.getBoundingClientRect();return r.width>3&&!e.closest('[hidden]')})||null);
   const rt=RT.make(p,{dev,log:x=>{if(x.k!=='tap')console.log('  realtap',JSON.stringify(x))}});let hit=false;
   /* a late render may still rebuild the row between taking the handle and the tap: the SAME seal (re-found, a real finger hits the new node) is tapped again, at most 3 times; a seal that is not there at all still fails */
-  for(let k=0;k<3&&!hit;k++){const live=await p.evaluate(()=>Q.length===0&&document.getElementById('modal').hidden);if(!live)break;hit=await rt.tap(await findSeal(),{label:'mood seal',screen:'home'});if(!hit)await p.waitForTimeout(600)}await p.waitForTimeout(800);
-  let st=await p.evaluate(()=>({q:Q.length,t:Q[0]&&Q[0].t,body:(document.querySelector('#modal .dlg')||{}).innerText||''}));
-  ok(hit&&st.q===1&&/^Tâm trạng · /.test(st.t||'')&&st.body.replace(/\s+/g,'').length>40,`${dev}: real tap on the mood seal opens «${st.t}» with a body (${st.body.length} chars)`);
+  for(let k=0;k<3&&!hit;k++){await clearLayers();/* LD_MUTATE=stage: the reward box comes AFTER the clearing (the load race, made sure) — must FAIL «NOTHING opened … kmrew» */if(process.env.LD_MUTATE==='stage'){await p.evaluate(()=>{try{kitReward({kind:'chest',title:'Thử thưởng',items:[{n:'Bạc',v:5}]})}catch(e){}});await p.waitForTimeout(1200)}const live=await p.evaluate(()=>Q.length===0&&document.getElementById('modal').hidden);if(!live)break;hit=await rt.tap(await findSeal(),{label:'mood seal',screen:'home'});if(!hit)await p.waitForTimeout(600)}await p.waitForTimeout(800);
+  let st=await p.evaluate(()=>{const se=[...document.querySelectorAll('img.kemo[data-emo="me"],[data-emo-open="me"]')].find(e=>e.getBoundingClientRect().width>3);let top='';if(se){const r=se.getBoundingClientRect();const h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);top=h?(h.closest('[id]')||h).id||h.tagName:''}
+   return{q:Q.length,t:Q[0]&&Q[0].t,top,body:(document.querySelector('#modal .dlg')||{}).innerText||''}});
+  ok(hit&&st.q===1&&/^Tâm trạng · /.test(st.t||'')&&st.body.replace(/\s+/g,'').length>40,`${dev}: real tap on the mood seal opens «Tâm trạng · …» with a body — ${st.q?`opened «${st.t}» (${st.body.length} chars)`:`NOTHING opened (tap ${hit}, top layer at the seal: ${st.top||'none'})`}`);
   st=await p.evaluate(()=>{for(let i=0;i<20;i++)emoBox('me');const v=rivals.find(x=>x.alive);let k=0;if(v&&typeof kitIntelPanel==='function'){try{kitIntelPanel(v);kitIntelPanel(v);k=1}catch(e){}}
    const by={};for(const m of Q)by[m.t]=(by[m.t]||0)+1;return{q:Q.length,by,k}});
   ok(Object.values(st.by).every(n=>n===1),`${dev}: 20× the same look-up (+ «Đã biết về» ×2: ${st.k?'run':'n/a'}) → one card per title ${JSON.stringify(st.by)}`);
-  await p.evaluate(()=>{Q=Q.filter(m=>/^Tâm trạng · /.test(m.t));showModal()});await p.waitForTimeout(400);
+  await p.evaluate(()=>{if(document.querySelector('.kmov,#kmrew')){try{kmReset()}catch(e){}}Q=Q.filter(m=>/^Tâm trạng · /.test(m.t));showModal()});await p.waitForTimeout(400);
   const P=await p.evaluate(()=>serQ().map(e=>e.t));ok(P.length===0,`${dev}: look-up panels are not saved (serQ ${JSON.stringify(P)})`);
+  /* a person waits while the dialog shows its picture-wait ring (jload #modal.klifewait, the portrait still loading, cap 3 s) — the ✕ is not tappable under it */
+  await p.waitForFunction(()=>!document.getElementById('modal').classList.contains('klifewait'),null,{timeout:4500,polling:50}).catch(()=>{});
   const close=await p.evaluateHandle(()=>[...document.querySelectorAll('#modal button.kit-x,#modal #mclose')].find(b=>b.getBoundingClientRect().width>3)||null);
   const ch=await rt.tap(close,{label:'✕',screen:'Tâm trạng'});await p.waitForTimeout(600);
   st=await p.evaluate(()=>({q:Q.length,t:JSON.stringify(Q.map(m=>m.t)),hid:document.getElementById('modal').hidden}));ok(ch&&st.q===0&&st.hid,`${dev}: ONE real tap on its ✕ closes it (tap ${ch}, Q ${st.q} ${st.t}, modal hidden ${st.hid})`);
   /* 3) a kit notice comes back whole */
   /* rv22: the save round trip runs on its own queue (whatever else is waiting stays aside), every notice shape a restore reads: a kit notice about her,
      a kit notice about another person (@p id), a plain text notice; each must come back once, with its body. LD_MUTATE=kit drops the kit spec on save (must FAIL). */
+  await clearLayers();
   st=await p.evaluate(MU=>{const Q0=Q;Q=[];if(MU==='kit'){window.__kq0=kqKit;kqKit=()=>undefined}const v=rivals.find(x=>x.alive&&x.id!=null);const out=[];
    try{kitModal({kind:'info',title:'Thử sổ',sub:'phụ',subject:S,sections:[{h:'Mục',rows:[['Điều','giá trị thử 123']]}],btn:'Đã rõ'});
     if(v)kitModal({kind:'info',title:'Thử sổ hai',sub:'phụ',subject:v,sections:[{h:'Mục',rows:[['Người',v.name],['Điều','giá trị thử 456']]}],btn:'Đã rõ'});

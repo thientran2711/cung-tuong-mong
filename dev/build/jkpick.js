@@ -12,7 +12,7 @@
 (function(){try{
 const KIT_PLAQUE=window.KIT_PLAQUE=window.KIT_PLAQUE||{
  dropMs:700,stagger:80,swayS:[3.4,4.6],swayDeg:1.3,liftMs:200,liftDy:-8,liftScale:1.05,liftGap:3,closeMs:170,
- w:{kv1:152,kv2:200},h:{kv1:62,kv2:56},pic:{kv1:40,kv2:48},cord:{rail:18,gap:10,gapS:6},hS:50,gx:8,max:10,two:5,three:8,postIn:{kv1:10,kv2:16},postTop:{kv1:176,kv2:120},railAt:.40,railMin:.18,railLap:.34,slimW:140,minW:128,post:8,tabH:34,railPad:52,rows0:1,pen2:1500,penS:4000,obst:'#kshR,#kshL,.kshR,.kshL,.krail,.krailb,#kpname,.kchip,.tok .tag,.kscn-tag,#tomap',
+ w:{kv1:152,kv2:200},h:{kv1:62,kv2:56},faceW:{kv1:250,kv2:300}/* §98.20b the lifted face plaque width (odds · Tốn · Được · Mất rows) */,pic:{kv1:40,kv2:48},cord:{rail:18,gap:10,gapS:6},hS:50,gx:8,max:10,two:5,three:8,postIn:{kv1:10,kv2:16},postTop:{kv1:176,kv2:120},railAt:.40,railMin:.18,railLap:.34,slimW:140,minW:128,post:8,tabH:34,railPad:52,rows0:1,pen2:1500,penS:4000,setW:{kv1:140,kv2:140},setMin:80,obst:'#kshR,#kshL,.kshR,.kshL,.krail,.krailb,#kpname,.kchip,.tok .tag,.kscn-tag,#tomap',
  motion:null /* test hook: true = ignore reduced motion */};
 const kv=()=>document.documentElement.classList.contains("kv2")?"kv2":"kv1";
 const still=()=>{if(KIT_PLAQUE.motion===true)return false;try{return matchMedia("(prefers-reduced-motion: reduce)").matches||(typeof OPT!=="undefined"&&OPT.fxon===false)||document.documentElement.classList.contains("kf-still")}catch(e){}return false};
@@ -27,6 +27,17 @@ let CUR=null;
 const BACK=[];
 function backKeep(E){if(E&&E.o&&typeof E.o.back==="function"){const i=BACK.indexOf(E);if(i>=0)BACK.splice(i,1);BACK.push(E);if(BACK.length>6)BACK.shift()}}
 function backAsk(){setTimeout(()=>{if(CUR)return;while(BACK.length){const P=BACK.pop();try{if(P.o.back&&P.o.back())return}catch(e){console.error("kitPick back",e)}}},0)}
+/* §98.1h SET ROWS (N11b, MAIN 211 order 30/11 ~03:17Z (2) + START_CORE law 2 ONE FLAT SET): a flat set of 2–3 tier buttons (Nhẹ · Vừa · Nặng) hangs as ONE ROW of the board, nhẹ → vừa → nặng.
+   A set = act.set (same key, explicit) or, without a key, a run of plaques whose kit tier titles «<việc> · nhẹ|vừa|nặng» (KIT §7.1 / §123 title form) rise in tier order. A lone tier button is a plain plaque.
+   sets(acts) → [{set:1|0,acts:[…]}] in the caller's order; layout(blocks,cols) → {cols,rows,slot:[{c,r}]}: every set starts a new row, plain plaques fill rows after. */
+const TIERW=/\s·\s(nhẹ|vừa|nặng)$/,TORD={"nhẹ":0,"vừa":1,"nặng":2};
+function tierOf(a){if(!a)return null;if(a.tier&&TORD[a.tier]!=null)return a.tier;const m=typeof a.n==="string"&&a.n.trim().match(TIERW);return m?m[1]:null}
+function sets(acts){const out=[];let cur=null,last=-1;(acts||[]).forEach(a=>{const t=tierOf(a),k=a&&a.set!=null&&a.set!==""?String(a.set):null;
+  if(t==null&&k==null){cur=null;out.push({set:0,acts:[a]});return}const o=t==null?last+1:TORD[t];
+  if(!(cur&&cur.acts.length<3&&(k!=null?k===cur.k:cur.k==null&&o>last))){cur={set:1,k,acts:[]};out.push(cur)}cur.acts.push(a);last=o});
+ out.forEach(b=>{if(b.set&&b.acts.length<2)b.set=0});return out}
+function layout(bl,cols){const S=bl.filter(b=>b.set);if(!S.length)return null;cols=Math.min(3,Math.max(cols,...S.map(b=>b.acts.length)));const slot=[];let r=0,c=0;
+ bl.forEach(b=>{if(b.set||(c&&c>=cols)){if(c){r++;c=0}}b.acts.forEach(()=>{if(c>=cols){r++;c=0}slot.push({c,r});c++});if(b.set){r++;c=0}});return {cols,rows:r+(c?1:0),slot}}
 function btn(a,i){return typeof kitFocus!=="undefined"&&kitFocus.btn?kitFocus.btn(a,i):`<button type="button" class="kfoc-b" data-i="${i}" data-id="${esc(a.id)}"><span class="kfoc-t"><b>${esc(a.n)}</b></span></button>`}
 /* anchor of a stage figure inside the host (host px) */
 function rect(el,host){host=host||document.getElementById("stage")||document.body;const h=host.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height}}
@@ -34,7 +45,7 @@ function rect(el,host){host=host||document.getElementById("stage")||document.bod
 function obstacles(host,raw){const K=KIT_PLAQUE,h=host.getBoundingClientRect(),out=[];try{host.querySelectorAll(K.obst).forEach(e=>{if(e.closest(".kpk")||e.hidden||getComputedStyle(e).visibility==="hidden")return;const r=e.getBoundingClientRect();if(r.width<6||r.height<6||r.width*r.height>.55*h.width*h.height)return;out.push({x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height+(!raw&&e.classList.contains("krail")?K.railPad:0),n:(e.id||e.className||"").toString().slice(0,30)+"|"+(e.textContent||"").trim().slice(0,12)})})}catch(e){}return out}
 function open(o){o=o||{};if(CUR){const E=CUR;if(E.host!==o.host)backKeep(E);E.destroy()}const host=o.host||document.getElementById("stage")||document.body,m=kv(),K=KIT_PLAQUE;
  const P={o,host,m,anims:[],open:true,up:null};CUR=P;
- const gs=(o.groups&&o.groups.length?o.groups:[{k:"",n:"",acts:o.acts||[]}]).map(g=>Object.assign({},g,{acts:(g.acts||[]).map((a,i)=>[a,i]).sort((x,y)=>(x[0].off?1:0)-(y[0].off?1:0)||x[1]-y[1]).map(x=>x[0])}))/* KK56 (X12 / C6): the enabled plaques come first, the dimmed ones after, each keeping the caller's order */;P.groups=gs;P.group=o.group||gs[0].k;
+ const gs=(o.groups&&o.groups.length?o.groups:[{k:"",n:"",acts:o.acts||[]}]).map(g=>Object.assign({},g,{acts:(()=>{const bl=sets(g.acts),on=b=>b.acts.some(a=>!a.off);/* §98.1h: sets first (one row each), then plain plaques; KK56 inside each: enabled before dimmed */const o=[...bl.filter(b=>b.set&&on(b)),...bl.filter(b=>!b.set&&on(b)),...bl.filter(b=>b.set&&!on(b)),...bl.filter(b=>!b.set&&!on(b))];return o.flatMap(b=>b.acts)})()}))/* KK56 (X12 / C6): the enabled plaques come first, the dimmed ones after, each keeping the caller's order; §98.1h a flat set moves as one block (its dimmed tier keeps its place in the row) */;P.groups=gs;P.group=o.group||gs[0].k;
  P.obst=obstacles(host);const el=P.el=document.createElement("div");el.className="kpk kpk-"+m+(still()?" kpk-still":"");el.setAttribute("role","group");el.setAttribute("aria-label","Chọn việc");host.appendChild(el);
  document.body.classList.add("kpk-open");/* §98.1: the stage HUD under the post yields while a board is open */build(P);/* KK53 (MAIN 170 note): a tap anywhere that is not a plaque / its «Chọn» / a tab puts the lifted plaque back (the board stays) */P.dropAway=e=>{if(!P.open||!P.up)return;const t=e.target;if(t&&t.closest&&t.closest(".kpk-n,.khconf,.kpk-tabs"))return;drop(P)};document.addEventListener("pointerdown",P.dropAway,true);if(o.dismiss!==false){P.away=e=>{if(!P.open||el.contains(e.target))return;P.close()};setTimeout(()=>{if(P.open)document.addEventListener("pointerdown",P.away,true)},0)}
  P.lift=id=>lift(P,id);P.setGroup=k=>{if(k===P.group)return;P.group=k;build(P,true)};P.close=()=>close(P);P.destroy=()=>destroy(P);
@@ -46,17 +57,21 @@ function open(o){o=o||{};if(CUR){const E=CUR;if(E.host!==o.host)backKeep(E);E.de
    7 is not a hard cap, an event that needs more keeps them, all at once, no paging; KIT_PLAQUE.max 10 = the design size, never a cut: more = the compact tier).
    The figure / cluster yields to the post (kitPick.postBox before opening), never the reverse; the kit result card yields too (yieldCard). Group tabs (really different groups) sit in
    the fixed room above the rail. */
-function postBox(host,n,hx){const K=KIT_PLAQUE,m=kv(),hr=(host||document.getElementById("stage")||document.body).getBoundingClientRect(),W=hr.width,H=hr.height,post=K.post;
- n=Math.max(1,n||1);const cols=n>=K.three?3:n>=K.two?2:1,xR=Math.round(W-K.postIn[m]-post-4),free=xR-8;
- const cw=Math.max(cols>1?K.minW:120,Math.min(K.w[m],cols>1?Math.floor((free-(cols-1)*K.gx)/cols):free)),bw=cols*cw+(cols-1)*K.gx,x0=xR-bw;
- const top=K.postTop[m],railY=top+K.tabH+8,rows=Math.ceil(n/cols);let hh=Math.max(K.h[m],hx||0),gap=K.cord.gap,comp=false;
+function postBox(host,n,hx,L){const K=KIT_PLAQUE,m=kv(),hr=(host||document.getElementById("stage")||document.body).getBoundingClientRect(),W=hr.width,H=hr.height,post=K.post;
+ if(Array.isArray(n)){L=L||layout(sets(n),cnt(n.length));n=n.length}/* §98.1h: callers may pass the acts → the set rows are measured too */
+ n=Math.max(1,n||1);const c0=cnt(n),cols=L?L.cols:c0,xR=Math.round(W-K.postIn[m]-post-4),free=xR-8;
+ const cwOf=c=>c>1?(f=>f>=K.minW?Math.min(K.w[m],f):Math.max(K.setMin,f))(Math.floor((free-(c-1)*K.gx)/c)):Math.max(120,Math.min(K.w[m],free));/* §98.1h: a band of 2–3 columns that cannot hold minW plaques (the iPad pop-up card, ~300 px) narrows to the room (slim plaques, ≥ setMin) instead of leaving the host */
+ /* §98.1h SET ROWS: the band keeps the width the plaque count gives (re-flow, the figure yields no more) but is never narrower than cols × setW; never wider than the free room */
+ const cw=L&&cols>c0?Math.max(K.setMin,Math.min(cwOf(cols),Math.floor((Math.min(free,Math.max(c0*cwOf(c0)+(c0-1)*K.gx,cols*K.setW[m]+(cols-1)*K.gx))-(cols-1)*K.gx)/cols))):cwOf(cols),bw=cols*cw+(cols-1)*K.gx,x0=xR-bw;
+ const top=K.postTop[m],railY=top+K.tabH+8,rows=L?L.rows:Math.ceil(n/cols);let hh=Math.max(K.h[m],hx||0),gap=K.cord.gap,comp=false;
  const tot=()=>K.cord.rail+rows*hh+(rows-1)*gap;if(railY+tot()>H-6&&!hx){hh=K.hS;gap=K.cord.gapS;comp=true}
  return {x0,x1:xR+post+4,top,railY,bottom:railY+tot(),cols,cw,bw,rows,h:hh,gap,comp,post,W,H}}
+function cnt(n){const K=KIT_PLAQUE;return n>=K.three?3:n>=K.two?2:1}
 function geo(P){const K=KIT_PLAQUE,hr=P.host.getBoundingClientRect(),A=P.o.anchor||{x:hr.width*.3,y:hr.height*.2,w:hr.width*.2,h:hr.height*.6};
  const gr=P.groups.find(g=>g.k===P.group)||P.groups[0],all=gr.acts||[],acts=all,n=acts.length;
  if(all.length>K.max)console.warn("kitPick: "+all.length+" plaques > "+K.max+" — all shown (compact tier); KIT REQUEST if it leaves the stage");
- const B=postBox(P.host,n,P.hx);
- return {over:Math.max(0,B.bottom-(B.H-2)),lapped:false,comp:B.comp,A,acts,n,side:"l"/* the outer side of a plaque = away from the post (✓ / ✕, widen) */,cols:B.cols,cw:B.cw,h:B.h,gap:B.gap,rows:B.rows,
+ const L=layout(sets(acts),cnt(n)),B=postBox(P.host,n,P.hx,L);
+ return {slot:L?L.slot:null,sets:L?sets(acts).filter(b=>b.set).length:0,over:Math.max(0,B.bottom-(B.H-2)),lapped:false,comp:B.comp,A,acts,n,side:"l"/* the outer side of a plaque = away from the post (✓ / ✕, widen) */,cols:B.cols,cw:B.cw,h:B.h,gap:B.gap,rows:B.rows,
   railY:B.railY,bandW:B.bw,x0:B.x0,post:B.post,postTop:B.top,floor:B.H-2,tabsH:P.groups.length>1?K.tabH+8:0,W:B.W,H:B.H}}
 function build(P,swap){const K=KIT_PLAQUE;const G=geo(P),el=P.el,m=P.m;P.G=G;P.up=null;
  const old=[...el.querySelectorAll(".kpk-n,.kpk-tabs")];old.forEach(x=>x.remove());
@@ -71,7 +86,7 @@ function build(P,swap){const K=KIT_PLAQUE;const G=geo(P),el=P.el,m=P.m;P.G=G;P.u
   /* ONE row: a label that does not fit its tab steps down (kpk-ts1, kpk-ts2); never a second row, never cut */
   for(const c of ["kpk-ts1","kpk-ts2","kpk-ts3"]){if(![...t.querySelectorAll(".pct")].some(x=>x.scrollWidth>x.clientWidth+1||x.scrollHeight>x.clientHeight+1))break;t.classList.add(c)}
   const th=Math.ceil(t.getBoundingClientRect().height);t.style.top=Math.max(2,G.railY-th-8)+"px";t.style.visibility=""}
- G.acts.forEach((a,i)=>{const c=i%G.cols,r=(i/G.cols)|0,n=document.createElement("div");n.className="kpk-n";n.dataset.id=a.id;
+ G.acts.forEach((a,i)=>{const c=G.slot?G.slot[i].c:i%G.cols,r=G.slot?G.slot[i].r:(i/G.cols)|0/* §98.1h set rows */,n=document.createElement("div");n.className="kpk-n";n.dataset.id=a.id;
   const kc=r?G.gap:K.cord.rail,x=G.x0+c*(G.cw+K.gx),y=G.railY+K.cord.rail+r*(G.h+G.gap);
   n.__x=x;n.__y=y;n.style.cssText=`left:${x}px;top:${y}px;width:${G.cw}px;height:${G.h}px;--kc:${kc}px;--kph:${G.h}px;--kpp:${K.pic[m]}px;--sd:${(K.swayDeg*(1-.12*r)).toFixed(2)}deg;--ss:${(K.swayS[0]+(K.swayS[1]-K.swayS[0])*((i*37%10)/10)).toFixed(2)}s;--sdl:${(-(i*.9+c*1.3)).toFixed(2)}s`;
   n.innerHTML=`<i class="kpk-cord"></i>`+btn(a,i);if(G.cw<K.slimW)n.classList.add("kpk-slim");/* narrow side: no picture, the whole name gets the room (OD:L177 names never cut) */const b=n.querySelector(".kfoc-b");b.classList.add("kpk-b");b.dataset.id=a.id;b.setAttribute("aria-pressed","false");
@@ -88,7 +103,8 @@ function build(P,swap){const K=KIT_PLAQUE;const G=geo(P),el=P.el,m=P.m;P.G=G;P.u
   P.__nmo.observe(P.el,{subtree:true,childList:true,characterData:true})}else if(P.__nmo)P.__nsig=[...P.el.querySelectorAll(".kpk-n .kfoc-t b")].map(b=>b.textContent).join("|")}catch(e){}}
 /* a closed plaque shows its name in 2 lines at most (owner 24/11, Fold): too long with the picture -> the whole band goes slim (no picture), still too long -> a slightly smaller name; the lifted plaque shows the whole name */
 function fitNames(P){const el=P.el;el.classList.remove("kpk-slimall","kpk-tight","kpk-three","kpk-four");const B=()=>[...el.querySelectorAll(".kpk-n:not(.kpk-up) .kfoc-t b")],over=()=>B().some(b=>b.scrollHeight>b.clientHeight+1);
- if(!over())return;el.classList.add("kpk-slimall");if(!over())return;el.classList.add("kpk-tight");if(!over())return;el.classList.add("kpk-three");if(!over())return;
+ /* KK90 (RV-203 / MAIN 203: Fold Thái y viện plaques drew NO picture, iPad did; law 11 = every plaque picker): the picture is the LAST thing a long name takes — first the tight letters, then 3 lines, only then every picture drops (kpk-slimall) */
+ if(!over())return;el.classList.add("kpk-tight");if(!over())return;el.classList.add("kpk-three");if(!over())return;el.classList.add("kpk-slimall");if(!over())return;
  /* KK35 (NHV area test 6 «Bàn tán về Hoàng hậu Dư Sơ Ảnh» cut at 3 lines): a name is NEVER cut (OD:L177) — the whole set of plaques grows to the height the longest
     name needs (ONE plaque height per picker, law 10) and is laid again; the 4th line shows (.kpk-four, no clamp) */
  el.classList.add("kpk-four");if(P.__fitR)return;/* the plaque box (.kpk-b) must hold the unclamped name: grow by what spills (only grows → never loops with a name pass) */
@@ -131,7 +147,17 @@ function unmake(P){(P.moved||[]).forEach(o=>{if(o.__mv!=null){o.style.top=o.__mv
 function drop(P){unmake(P);const K=KIT_PLAQUE,u=P.up;if(!u)return;P.up=null;u.classList.remove("kpk-up","kpk-wrap","kpk-sm","kpk-cf");if(u.__sl){u.classList.remove("kpk-slim");u.__sl=0}u.style.width=P.G.cw+"px";u.style.left=u.__x+"px";if(u.__y!=null)u.style.top=u.__y+"px";u.querySelector(".kpk-b").setAttribute("aria-pressed","false");
  if(!still()&&u.animate)u.animate([{transform:`translateY(${K.liftDy}px) scale(${K.liftScale})`},{transform:"none"}],{duration:K.liftMs-40,easing:"ease-out"});else u.style.transform="";P.anims.forEach(x=>{try{if(x.effect&&x.effect.target===u)x.cancel()}catch(e){}});conf(P)}
 /* RING-DESIGN-5: a lifted plaque grows with its small line: «Vững · Tốn 1 khắc» stays on ONE line, so the plaque widens (towards the outer side, inside the stage) instead of growing a 4th text line */
-function widen(P,n){const G=P.G,sm=n.querySelector(".kfoc-t small"),t=n.querySelector(".kfoc-t");n.classList.remove("kpk-wrap","kpk-sm");if(n.__sl){n.classList.remove("kpk-slim");n.__sl=0}n.style.width=G.cw+"px";n.style.left=n.__x+"px";if(!sm||!t)return;let need=Math.ceil(sm.scrollWidth-t.clientWidth);if(need<=0)return;
+/* §98.20b a lifted FACE plaque (odds · Tốn · Được · Mất rows): it takes the kit face width (KIT_PLAQUE.faceW per mode), growing AWAY from the post over free room only
+   (never over a kit part of the stage nor a person it must not cover: P.obst + o.avoid), and it stays inside the visible stage: one that would run below the
+   stage / the bottom bar moves up (never above the rail). drop() puts width / left / top back. */
+function faceFit(P,n){const G=P.G,K=KIT_PLAQUE,want=(K.faceW&&K.faceW[P.m])||G.cw;n.style.width=G.cw+"px";n.style.left=n.__x+"px";if(n.__y!=null)n.style.top=n.__y+"px";
+ if(want>G.cw){let minX=4;const y0=n.__y||0,y1=y0+G.h*2.4;for(const o of (P.obst||[]).concat(P.o.avoid||[])){if(o&&o.y<y1&&o.y+o.h>y0&&o.x+o.w<=n.__x+1)minX=Math.max(minX,o.x+o.w+4)}
+  const left=Math.max(minX,n.__x+G.cw-want),w=n.__x+G.cw-left;if(w>G.cw){n.style.width=w+"px";n.style.left=left+"px"}}
+ const r=n.getBoundingClientRect();let lim=window.innerHeight;try{const bar=document.querySelector("nav.bar,.bar");const br=bar&&bar.getClientRects().length?bar.getBoundingClientRect():null;if(br&&br.top>r.top)lim=Math.min(lim,br.top)}catch(e){}
+ const st=document.getElementById("stage");if(st&&st.contains(P.host)){const sr=st.getBoundingClientRect();if(sr.height)lim=Math.min(lim,sr.bottom)}
+ /* a host inside a clipped / scrolled box (a person card in #panel): the face stays above that box's bottom too */for(let e=P.host.parentElement;e&&e!==document.body;e=e.parentElement){const cs=getComputedStyle(e);if(/(hidden|auto|scroll|clip)/.test(cs.overflowY)){const er=e.getBoundingClientRect();if(er.height)lim=Math.min(lim,er.bottom);break}}
+ const over=r.bottom+6-lim;if(over>0){const top=Math.max(G.railY+K.cord.rail,(n.__y||0)-over);n.style.top=Math.round(top)+"px"}}
+function widen(P,n){const G=P.G,sm=n.querySelector(".kfoc-t small"),t=n.querySelector(".kfoc-t");if(n.querySelector(".kfoc-b.kfoc-face")){if(n.__sl){n.classList.remove("kpk-slim");n.__sl=0}n.classList.remove("kpk-wrap","kpk-sm");faceFit(P,n);return}n.classList.remove("kpk-wrap","kpk-sm");if(n.__sl){n.classList.remove("kpk-slim");n.__sl=0}n.style.width=G.cw+"px";n.style.left=n.__x+"px";if(!sm||!t)return;let need=Math.ceil(sm.scrollWidth-t.clientWidth);if(need<=0)return;
  /* KK51: the lifted plaque widens INSIDE the band box only (over its neighbour column — it is in front while up): never left of postBox().x0, never over the post;
     a small line still too long for the band steps down once, then (last resort) wraps */
  /* KK54 (MAIN 171 «anchor the lift inside its own column, never covers the other column's text»): the lifted plaque widens ONLY over free band space — never over a plaque of its own row (the neighbour column); with a neighbour on that side it keeps its own column and the small line wraps */
@@ -157,9 +183,9 @@ function yieldCard(){try{const t=document.getElementById("rtoast");if(!t)return;
 setTimeout(()=>{for(const f of ["resultShow","kitResultCard"]){const f0=window[f];if(typeof f0!=="function"||f0.__ky)continue;const w=function(){const r=f0.apply(this,arguments);try{yieldCard()}catch(e){}return r};w.__ky=1;window[f]=w;try{if(f==="resultShow")resultShow=w;else kitResultCard=w}catch(e){}}},0);
 window.kitPick={open,postBox,yieldCard,drop:()=>{if(CUR)drop(CUR)},rect,obstacles,current:()=>CUR,close:()=>{if(CUR){backKeep(CUR);CUR.close()}},destroy:()=>{if(CUR){backKeep(CUR);CUR.destroy()}}};/* §98.1g: a board closed from OUTSIDE (not by its owner's own P.destroy) waits for its owner's back() */
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§98.1",title:"kitPick · cột treo thẻ lụa MỘT chỗ (1–4 thẻ một cột, 5–7 hai cột, 8+ ba cột mọc sang trái) · MỘT nút «Chọn» dưới thẻ đang nâng",where:"mọi bảng chọn thẻ gỗ: vòng người, vòng nhóm, bảo vật, lời đáp, việc với một người",
- html:()=>`<div data-kpkdemo style="position:relative;height:540px;border-radius:8px;background:linear-gradient(#efe4cf,#d9c7a4);overflow:hidden"></div><div class="kitpg-row"><button type="button" class="kbtn alt" data-kpkd="2">2 thẻ</button><button type="button" class="kbtn alt" data-kpkd="4">4 thẻ</button><button type="button" class="kbtn alt" data-kpkd="7">7 thẻ</button><button type="button" class="kbtn alt" data-kpkd="7" data-kpkup="a2">7 thẻ · nâng một thẻ</button></div>`});
+ html:()=>`<div data-kpkdemo style="position:relative;height:540px;border-radius:8px;background:linear-gradient(#efe4cf,#d9c7a4);overflow:hidden"></div><div class="kitpg-row"><button type="button" class="kbtn alt" data-kpkd="2">2 thẻ</button><button type="button" class="kbtn alt" data-kpkd="4">4 thẻ</button><button type="button" class="kbtn alt" data-kpkd="7">7 thẻ</button><button type="button" class="kbtn alt" data-kpkd="7" data-kpkup="a2">7 thẻ · nâng một thẻ</button><button type="button" class="kbtn alt" data-kpkd="set">Bộ ba bậc · mỗi bộ một hàng</button></div>`});
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#kitpage [data-kpkd]");if(!b)return;e.stopPropagation();const h=document.querySelector("#kitpage [data-kpkdemo]");if(!h)return;
-  const N=["Trò chuyện","Giao hảo","Khiêu khích","Cùng chơi / Thách đấu","Tặng quà","Hỏi han chuyện nhà","Nhờ dò la tin tức"];const P=kitPick.open({host:h,acts:N.slice(0,+b.dataset.kpkd).map((n,i)=>({id:"d"+i,n,pic:"",word:"Vững",ton:BAL.time.cost.talk+" khắc",off:false,why:""})),onPick:()=>kitPick.close()});if(b.dataset.kpkup)setTimeout(()=>P.lift("d2"),900)},true)}catch(e){}
+  const N=["Trò chuyện","Giao hảo","Khiêu khích","Cùng chơi / Thách đấu","Tặng quà","Hỏi han chuyện nhà","Nhờ dò la tin tức"];/* §98.1h sample: two flat sets + one set of two + plain plaques, one set per row */const SN=["Trò chuyện · nhẹ","Giúp đỡ nàng ta · vừa","Tặng quà · nặng","Mượn son phấn · nhẹ","Nhờ giúp đỡ · vừa","Xin Hoàng hậu che chở · nặng","Cùng chơi · nhẹ","Thách đấu · vừa","Khiêu khích"];const P=kitPick.open({host:h,acts:(b.dataset.kpkd==="set"?SN:N.slice(0,+b.dataset.kpkd)).map((n,i)=>({id:"d"+i,n,pic:"",word:"Vững",ton:BAL.time.cost.talk+" khắc",off:false,why:""})),onPick:()=>kitPick.close()});if(b.dataset.kpkup)setTimeout(()=>P.lift("d2"),900)},true)}catch(e){}
 
 /* ---------- kitDim: ONE dim for the people who are not chosen (owner OD 24/11 ~09:05Z + ~15:30Z) ----------
    figure only, never the background, never see-through: a copy of the figure image with a STATIC filter (brightness + saturate from BAL.kdim) cross-fades on top of the figure
@@ -201,7 +227,7 @@ body.kpk-open #kshR,body.kpk-open .kshR,body.kpk-open #kpname,body.kpk-open .j59
 .kpk .kfoc-b.kpk-b .kfoc-t b{-webkit-line-clamp:2;max-height:2.3em;font-size:.8rem}.kpk.kpk-tight .kfoc-b.kpk-b .kfoc-t b{font-size:.72rem;letter-spacing:0}.kpk.kpk-three .kfoc-b.kpk-b .kfoc-t b{-webkit-line-clamp:3;max-height:3.4em}.kpk.kpk-four .kfoc-b.kpk-b .kfoc-t b{-webkit-line-clamp:unset;display:block;max-height:none;overflow:visible}/* last resort on an edge person: 3 lines, a name is never cut (OD:L177) */.kpk.kpk-slimall .kpk-n .kfoc-pic{display:none}.kpk.kpk-slimall .kpk-n .kfoc-b.kpk-b{padding-left:9px}
 .kpk .kfoc-b.kpk-b .kfoc-t b{color:var(--kpk-ink);letter-spacing:.1px}
 .kpk .kfoc-b.kpk-b .kfoc-t small{display:none!important;visibility:hidden;position:absolute;opacity:0;pointer-events:none;color:var(--kpk-sub);font-weight:600}
-.kpk-n.kpk-up .kfoc-b.kpk-b .kfoc-t small{display:block!important;visibility:visible;position:static;opacity:1}
+.kpk-n.kpk-up .kfoc-b.kpk-b .kfoc-t small{display:block!important;visibility:visible;position:static;opacity:1}.kpk .kfoc-b.kpk-b>small.kfoc-kb{display:none!important}.kpk .kpk-n:not(.kpk-up) .kfoc-b.kpk-b.kfoc-face{flex-wrap:nowrap}.kpk-n.kpk-up .kfoc-b.kpk-b>small.kfoc-kb{display:grid!important}.kpk-n.kpk-up .kfoc-b.kpk-b.kfoc-face{flex-wrap:wrap;align-content:flex-start;padding-right:8px}.kpk-n.kpk-up .kfoc-b.kpk-b.kfoc-face .kfoc-t{flex:1 1 0;min-width:0}/* §98.20b the lifted plaque FACE: odds word · Tốn · Được · Mất rows (kit .kb grid) under the name, the whole plaque width *//* §98.20b the lifted plaque FACE: odds word · Tốn · Được · Mất rows (kit .kb grid) */
 .kpk-n.kpk-up{height:auto!important;min-height:var(--kph,58px)}.kpk-n.kpk-up .kfoc-b.kpk-b{height:auto;min-height:var(--kph,58px);padding-top:5px;padding-bottom:5px}.kpk-n.kpk-up .kfoc-t b{-webkit-line-clamp:unset;max-height:none}.kpk-n.kpk-up .kfoc-t small{max-height:none;white-space:nowrap}.kpk-n.kpk-up.kpk-sm .kfoc-t small{font-size:.66rem}.kpk-n.kpk-up.kpk-wrap .kfoc-t small{white-space:normal}/* the small line stays on ONE line; the lifted plaque widens inside the band for it (widen), else steps down, then wraps */
 .kpk-n.kpk-up .kfoc-b.kpk-b{background:repeating-linear-gradient(115deg,rgba(201,162,74,.05) 0 1px,transparent 1px 4px),linear-gradient(180deg,#fffefa,#fff6e4);border-color:#e3c36a;box-shadow:inset 0 1px 0 #fff,0 8px 14px rgba(70,40,12,.30),0 0 0 1.5px #f1d79a,0 0 16px 3px rgba(241,205,110,.65)}/* lifted = brighter + soft gold glow */
 .kpk .kfoc-b.kpk-b.kfoc-off{filter:grayscale(.6);opacity:1}
