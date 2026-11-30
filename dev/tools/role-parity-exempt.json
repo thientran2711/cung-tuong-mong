@@ -179,7 +179,7 @@
 "reason": "split-merge B1 (LIVE, j78 J78FOLD): «Bóc chuyện tư tình» / «Trình Thái hậu» / «Trình Hoàng hậu» / «Tố tội thật» / «Tiêu hủy» are folded into ONE «Tố giác» (accuse, listener by chTo) for her AND every NPC — RVGRP and BANDS no longer hold them for either side; only the old ACT entry is left, so the scan's ACT-gate probe (harm:<k>) sees her gate alone. The act both sides hold is accuse (RV row11-law1-r2)"
 },
 {
-"re": "^label:(Thủ tiêu nhân chứng|Đe dọa bịt miệng|Xóa dấu vết)$",
+"re": "^label:(Thủ tiêu nhân chứng|Đe dọa bịt miệng|Mua chuộc nhân chứng|Xóa dấu vết)$",
 "reason": "jcover (LIVE, PUNISH-TIER-5): her «Xử nhân chứng» door ways / «Xóa dấu vết»; the NPC side is the SAME covWitDo / covWipe road in the end-of-turn pass covNpcTurn (every NPC wipes her traces and deals with her witnesses by her nết, same BAL.charge.cover numbers) — never a day-plan option, so the AGREG probe cannot see it (RV row11-law1-r2)"
 },
 {

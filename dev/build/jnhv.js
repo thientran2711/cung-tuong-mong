@@ -322,8 +322,9 @@ let LASTBG=null;/* the last painting the scene showed (decoded) */
 function preloadAreas(){try{plan().areas.forEach(a=>{const P=areaArt(a.k);if(P)decode(P.src)});decode(mapSrc())}catch(e){}}
 let HOLD=null;
 /* the hold steps aside for a dialog of the walk in the SAME frame the dialog shows / goes (CSS, not the rAF tick: no frame where the dialog closed and the hold is still
-   hidden, NHV-FIX); a Q entry not shown yet (modal hidden) keeps the hold up. Browsers without :has() keep the tick rule. */
-const HASCSS=(()=>{try{if(!(window.CSS&&CSS.supports&&CSS.supports("selector(:has(a))")))return false;const c=document.createElement("style");c.id="nhv-hold-css";c.textContent="body:has(#modal:not([hidden])) #nhv-hold{visibility:hidden}";document.head.appendChild(c);return true}catch(e){return false}})();
+   hidden, NHV-FIX); a Q entry not shown yet (modal hidden) keeps the hold up. (Was a body:has rule; now the kit body-state class, so the tick rule is no longer needed in any browser.) */
+/* K-PERF-RECALC #4 (KIT §106.5): the body-state class body.kbh-modal (jvfrz kitBodyHas) stands for body:has(#modal:not([hidden])), same specificity, every browser */
+const HASCSS=(()=>{try{const c=document.createElement("style");c.id="nhv-hold-css";c.textContent="body.kbh-modal:not(#kbh-x) #nhv-hold{visibility:hidden}";document.head.appendChild(c);return true}catch(e){return false}})();
 function sceneUp(){try{if(!(CUR&&L&&L.isConnected&&CUR.bgReady&&CUR.D&&CUR.D.H>80&&typeof tab!=="undefined"&&tab==="act"))return false;const r=L.getBoundingClientRect();if(r.height<80||getComputedStyle(L).visibility==="hidden")return false;
  const F=typeof kitFocus==="object"&&kitFocus.current?kitFocus.current():null;return !(F&&F.open)}catch(e){return false}}
 function bgNow(){try{return BG&&(BG.style.backgroundImage.match(/url\(["']?([^"')]+)/)||[])[1]}catch(e){return null}}

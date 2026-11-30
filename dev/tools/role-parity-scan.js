@@ -17,7 +17,7 @@ const KEYLAB={
  "cx:face":["Dưỡng nhan"],"cx:arts":["Luyện cầm kỳ thi họa"],"cx:book":["Đọc binh thư, sử sách"],"cx:alms":["Phát chẩn cho cung nhân"],"cx:sutra":["Tụng kinh, làm việc thiện"],
  "cx:maidR":["Thưởng cung nữ"],"cx:rest":["Nghỉ ngơi dưỡng sức"],"cx:study":["Tự học","Học với thầy","Luyện "],"cx:thHelp":["Xin Thái hậu đỡ lời"],"cx:hhShield":["Xin Hoàng hậu che chở"],
  "cx:buy":["Xem hàng Nội vụ phủ","Mua ","Nhờ thái giám mua đồ","Để ta xem"],"cx:ally":["Kết giao"],"cx:portrait":["Vẽ chân dung tặng Thái hậu"],"cx:humble":["Nhún nhường"],"cx:mendGift":["Hậu lễ tạ tội"],"cx:mendGo":["Nhờ người đứng giữa"],"cx:tqGift":["Biếu"],
- "hh:judge":["Xử tội"],"hh:conf":["Tịch thu trang sức (có cớ)","Tịch thu vô cớ"],"hh:reward":["Ban thưởng"],"hh:pardon":["Ân xá"],"hh:cutpay":["Khất bổng lộc"],
+ "hh:judge":["Xử tội","Định tội theo chứng cứ"],"hh:conf":["Tịch thu trang sức (có cớ)","Tịch thu vô cớ"],"hh:reward":["Ban thưởng"],"hh:pardon":["Ân xá"],"hh:cutpay":["Khất bổng lộc"],
  "maid:sweep":["Quét sân, lau điện","Đốc thúc cung nữ quét dọn"],"maid:tea":["Dâng trà, hầu điểm tâm"],"maid:follow":["Theo hầu chủ"],"maid:nvp":["Lĩnh đồ ở Nội vụ phủ"],
  "maid:rite":["Học lễ nghi với cô cô"],"maid:study":["Luyện thêu thùa, chữ nghĩa"],"maid:groom":["Chải chuốt, giữ nhan sắc"],"maid:rest":["Nghỉ lấy sức"],"maid:embro":["Thêu khăn bán ra ngoài"],
  "maid:med":["Mua thuốc bổ"],"maid:books":["Quản sổ sách trong cung"],"maid:spy":["Lén báo tin cho"],"maid:massage":["Đấm lưng, hầu chuyện"],"maid:askRew":["Xin chủ ban thưởng"],
@@ -38,7 +38,7 @@ KEYLAB["cx:study"]=KEYLAB["cx:study"].concat(["Học với Thái hậu","Học l
 /* row11-law1 r2 (door era): ACT-MERGE / ACT-MOVE door and way labels → the same act keys the NPC side holds: «Dâng lễ vật» (jamove Emperor / Thái hậu
    door, x:giftemp = a gift from her chest = cx:gift, the NPC's cx:gift reaches emp / th) · «Mua đồ» (j83 illDoor: the shop way «Nhờ thái giám mua đồ» = cx:buy)
    · «Thêm thái giám» (j10 hire eunuch: the NPC's cx3:hire p3HireRole picks maid OR eunuch) */
-KEYLAB["cx:gift"]=KEYLAB["cx:gift"].concat(["Dâng lễ vật"]);KEYLAB["cx:buy"]=KEYLAB["cx:buy"].concat(["Mua đồ"]);KEYLAB["cx3:hire"]=["Thêm cung nữ","Thêm thái giám","Nội vụ phủ: thêm cung nữ","Nội vụ phủ: thêm thái giám"];
+KEYLAB["cx:gift"]=KEYLAB["cx:gift"].concat(["Dâng lễ vật"]);KEYLAB["cx:buy"]=KEYLAB["cx:buy"].concat(["Mua đồ"]);KEYLAB["cx3:hire"]=["Thêm cung nữ","Thêm thái giám","Nội vụ phủ: thêm cung nữ","Nội vụ phủ: thêm thái giám","Thêm người hầu","Nội vụ phủ: thêm người hầu"];/* B-RV-3 (merge on LIVE 016a8c7c): E-N4-SERV made ONE «Thêm người hầu» button (j15 / j10 data-hire="any" → j29 hireCard) — the same hire road as the NPC cx3:hire */
 /* function class of a key (from the AG-ALL-2 parity table, after part 5): SAME = both sides call ONE function; NUM = same BAL row, two code paths */
 const SAMEPFX=["harm:","cx3:","hh:","ml:"];const SAMEK=new Set(["help","apol","visit","mediate","humil","test","drop","follow","gossip","flaunt","admon","warn","provoke","check","cx:buy","cx:gift","cx:ally",
  "cx2:bribeSrv","cx2:plantSrv","cx2:help","cx2:maidTalk","cx2:maidSpy","cx:study","maid:leave","maid:empTea","maid:poison","maid:follow","maid:cut","maid:listen","maid:scout","maid:watch","maid:pil"]);
@@ -49,6 +49,17 @@ const SRCONLY={"cx3:facDiv":/^facHTML$/};
 /* role-parity-bundle-fix: harm:petcare = cx3:petcare (jagacts3 agRunReg cx3:petcare → runAct(v,t,"petcare") = ACT.petcare, the same act as her button);
    P-ONLY by mapping only once the night-balance-bundle dice gave a consort a pet in the maid-life world (up column) */
 const ALIAS={"harm:ally":"cx:ally","harm:gift":"cx:gift","harm:petcare":"cx3:petcare"};
+/* N7b (law 11, whole family): the «Nâng đỡ» / «Xử trí» doors on HER OWN servants (jsrvroad srvRoadActs, LIVE MAIN 210) carry new button words; on a servant's
+   card (source talk:maid = her close maid, talk:serv = a staff servant) they are the household acts the NPC master holds under the old keys — «Ban thưởng»
+   = judgeServ thuong = cx3:staffThuong (not the Hoàng hậu's hh:reward of the same word on a consort card), «Răn dạy» = judgeServ phat = cx3:staffPhat,
+   «Trả về Nội vụ phủ» = fireServ / servDo doi = cx3:staffDoi, «Xin ghi công» = recommend / servMerit = cx3:staffUp, and three monthly / nightly NPC
+   rules read by the RULE below (srNpcWho, amSendQ): «Điều đi việc ngoài» = srv:ngoai, «Gọi về hầu trong» = srv:back, «Tiến cử lên hầu Hoàng thượng» =
+   srv:send (sendMaid / amRise «send»; was read as cx3:staffUp «Tiến cử» by prefix) */
+const SRCKEY=[[/^Ban thưởng$/,"cx3:staffThuong"],[/^Răn dạy( vì .*)?$/,"cx3:staffPhat"],[/^Trả về Nội vụ phủ$/,"cx3:staffDoi"],[/^Xin ghi công$/,"cx3:staffUp"],
+ [/^Điều đi việc ngoài$/,"srv:ngoai"],[/^Gọi về hầu trong$/,"srv:back"],[/^Tiến cử lên hầu Hoàng thượng$/,"srv:send"]];const SRCSRV=/^talk:(maid|serv)$/;
+/* N7b: a label that only LOOKS like a key by prefix — «Mua chuộc nhân chứng» is the jcover witness way (exempt row, covNpcTurn), never cx2:bribeSrv «Mua chuộc»
+   a servant (maid column P-ONLY cx2:bribeSrv by prefix only) */
+const NOKEY=new Set(["Mua chuộc nhân chứng"]);
 const CON=["t1","t2","t3","t4","t5","t6","t7"];const ROLES=["maid","t1","t2","t3","t4","t5","t6","t7","hh","up"];
 const ROLE_N={maid:"cung nữ",t1:"Đáp ứng",t2:"Thường tại",t3:"Quý nhân",t4:"Tần",t5:"Phi",t6:"Quý phi",t7:"Hoàng quý phi",hh:"Hoàng hậu",up:"cung nữ → phi tần"};
 
@@ -146,6 +157,9 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
   ["staff-room",a=>{const s0=a.staff;UNDO.push(()=>{a.staff=s0});a.staff=(a.staff||[]).filter(s=>s&&s.role!=="maid"&&s.role!=="eunuch");
    /* and Nội vụ phủ holds candidates this month (j29 npool, refilled monthly by refillPool): her hireCard and the NPC p3HireRole take from the SAME pool —
       a new life's pool is empty until the first month, so only her (unlocked) button showed */try{const P=npool();const P0={maid:P.maid.slice(),eunuch:P.eunuch.slice()};UNDO.push(()=>{P.maid=P0.maid;P.eunuch=P0.eunuch});if(!P.maid.length||!P.eunuch.length)refillPool()}catch(e){}}],
+  /* N7b: one servant of the doer's own household works OUTSIDE (jsrvroad s.ngoai) — «Gọi về hầu trong» (her card) and the NPC master's call-back
+     (srNpcWho back) are judged in the same state for both doers; her close maid too (her card shows the door on the close maid), undone after */
+  ["srv-out",a=>{const L=[(a.staff||[]).find(x=>x&&!x.out&&!x.spyFor),a===S?S.maid:null].filter(Boolean);for(const sv of L){const n0=sv.ngoai;UNDO.push(()=>{if(n0===undefined)delete sv.ngoai;else sv.ngoai=n0});sv.ngoai={w:wk()}}}],
   ["rival-down",a=>{for(const t of others(a))if(t!==S){t.confined=2}}],
   /* part 2: her rouge boxes ran out (jration): both doers miss every part, so the borrow / beg / steal roads open for her and for an NPC */
   ["rouge",a=>{try{for(const part of BAL.ration.parts)for(const e of lxBoxes(a,part))a.inv.splice(a.inv.indexOf(e),1)}catch(e){}}],
@@ -161,7 +175,10 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
      jagacts3 p3UseIx / p3SellIx / p3TestIx: the NPC roads her item menu offers — Tặng quà / Dùng / Bán / Nghiệm độc — open for both doers) */
   ["wares",a=>{const o=others(a).find(t=>t&&t!==S)||others(a)[0];a.inv=a.inv||[];a.bac=30;a.suc=40;if(a.st&&typeof a.st==="object")Object.assign(a.st,{bac:30,suc:40});
    try{const tonic=Object.keys(IT).find(k=>{const it=itm(k);return it.use&&it.use.suc&&!(it.ant||it.fert||it.dr||it.sl||it.evi||it.anti||it.keep||it.mat||it.gv||it.il)});
-    for(const k of [tonic,"tranhco","tramngoc"])if(k&&IT[k])a.inv.push({k});if(IT.nghien&&o)a.inv.push({k:"nghien",from:key(o)})}catch(e){}}],
+    for(const k of [tonic,"tranhco","tramngoc"])if(k&&IT[k])a.inv.push({k});if(IT.nghien&&o)a.inv.push({k:"nghien",from:key(o)})
+    /* N7b: an allotment line held at its keep ceiling (jseason BAL.stip.keep: two packs of tea) and a close maid not yet fully won (lòng 60) — «Ban cho kẻ hầu»
+       (her chest menu; the NPC cx3:ban gives a surplus piece) is judged by its rule for both doers; the maid's lòng is put back after */
+    if(IT.tragoi)for(let i=0;i<3;i++)a.inv.push({k:"tragoi",d:S.turn});if(a.maid&&a.maid.loyal!=null){const m=a.maid,l0=m.loyal;UNDO.push(()=>{m.loyal=l0});m.loyal=Math.min(l0,60)}}catch(e){}}],
   /* B3: a rival faction of three other consorts the doer hates (j10 found / jagacts3 p3FacFoe): her Phe phái card «Ly gián» and the NPC cx3:facDiv */
   ["faction",a=>{try{const T=others(a).filter(t=>t&&t!==S&&!facOf(t)).slice(0,3);if(T.length<3)return;S.facs=(S.facs||[]).concat([{id:9090901,m:T.map(key),name:"Phe dò"}]);for(const t of T)oanAdd(a,t,60)}catch(e){}}],
   /* B3: consorts in disfavour (jagacts AGHHG conf / cutpay): Hoàng hậu standing low, bad relation with the doer, a jewel worth stealing in each chest (vòng ngọc, ≥ LO.minPr) — the NPC
@@ -245,6 +262,14 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
  const snapW=()=>JSON.stringify({sv:allServ().map(x=>({sid:x.sid,loyal:x.loyal,tin:x.tin,af:x.af})),facs:S.facs||[],menW:S.menW||null,S:{malice:S.malice,hh:S.hh,cutPay:S.cutPay,rank:S.rank,preg:S.preg,hidden:S.hidden,kids:S.kids,inv:S.inv,confined:S.confined},R:rivals.map(v=>({id:v.id,rank:v.rank,queen:v.queen,confined:v.confined,suc:v.suc,sung:v.sung,preg:v.preg,hidden:v.hidden,kids:v.kids,inv:v.inv,ev:v.ev,evm:v.evm||{},malice:v.malice,hh:v.hh,cutPay:v.cutPay}))});
  const restoreW=j=>{while(UNDO.length)try{UNDO.pop()()}catch(e){}const o=JSON.parse(j);for(const x of o.sv||[]){const s=servById(x.sid);if(s)Object.assign(s,x)}S.facs=o.facs||[];S.menW=o.menW||{};Object.assign(S,o.S);for(const x of o.R){const v=rivals.find(r=>r.id===x.id);if(v)Object.assign(v,x)}};
  const npcOpts=(role,v,grps,VL)=>{for(const [vn,f] of (VL||VAR)){const W=snapW(),W2=/^m-/.test(vn)?mSnap():null;SEED(7);try{AG.sc={}}catch(e){}try{rich(v);RAWP(()=>f(v))}catch(e){E("var "+vn,e)}
+   /* N7b (law 1): the servant-door roads of an NPC master are not day-plan options: «Điều đi việc ngoài» / «Gọi về hầu trong» = her monthly pass
+      (jsrvroad srNpcMonth → srNpcWho, the same srNgoaiSet as her buttons), «Tiến cử lên hầu Hoàng thượng» = her night (jagmaid amSendQ → sendMaid, the same
+      amRise «send»). Read by the RULE (as maid:pil): who she would send out over the Chủ tin states of her own servants (a ladder, undone after); who she
+      would call back among those already outside (the «srv-out» world, the same for her household); whether she would send her maid in any of 300 tries (a rare pick: amD().send weighs it small; pure, no state) */
+   if(g0(v)==="consort"||g0(v)==="hh"){try{if(typeof srNpcWho==="function"){for(const sv of (v.staff||[]).filter(x=>x&&!x.spyFor&&!x.ngoai).slice(0,3)){const t0=sv.tin;
+       for(const tn of [10,25,30,45,60]){sv.tin=tn;if(srNpcWho(v,false).includes(sv))addN(role,"srv:ngoai","srNpcWho")}if(t0===undefined)delete sv.tin;else sv.tin=t0}
+      for(const sv of (v.staff||[]).filter(x=>x&&!x.spyFor&&x.ngoai)){const t0=sv.tin;for(const tn of [10,45,60,80]){sv.tin=tn;if(srNpcWho(v,true).includes(sv))addN(role,"srv:back","srNpcWho")}if(t0===undefined)delete sv.tin;else sv.tin=t0}}
+     if(typeof amSendQ==="function"&&v.maid){try{if(AG.nc)delete AG.nc[v.id]}catch(e){}/* her needs of THIS world (agNeedsC keeps one per week) */}if(typeof amSendQ==="function"&&v.maid)for(let i=0;i<300;i++)if(amSendQ(v)){addN(role,"srv:send","amSendQ");break}}catch(e){E("srvRoadNpc",e)}}
    for(let t=0;t<TRIES;t++){try{for(const o of agOptsG(v,Object.assign({},N0),null)||[])(addN(role,o.k,"agOptsG"),addT(role,o.k,v,o.t))}catch(e){E("agOptsG",e)}
     /* allot-pace (drift-2 method, no exempt): a social act's target (jagent AGSOC: «Lạnh nhạt», «Khiêu khích»…) is ONE hashed pick (mindPickBy keyed on
        the doer) among the people its req allows, so which acts the probe saw hung on the doer's id (the risen maid and her born clone: PROMO onlyBorn
@@ -298,8 +323,14 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
     if(st){HA.here={[a===S?"me":a.id]:"vuon",[L.id]:"vuon"};L.slap=null;const ik=lokK();if(ik)L.inv=(b.inv||[]).concat([{k:ik}]);L.ro=Object.assign({},b.ro||{});if(X)oanAdd(L,X,40)}
     try{if(test(L)){hit=true;throw 0}}catch(e){if(hit)throw e}}}catch(e){if(!hit)E("ladder",e)}
   finally{Object.assign(L,b);HA.here=h0}return hit};
- const gates=(role,a)=>{const T=liveRivals(true).filter(x=>x&&x!==a&&x!==S&&x!==window.__rpV&&!x.out&&x.alive!==false);for(const k in TW){const D=TW[k];if(!D.req){addGate(role,a,k);continue}let f=false;for(const t of T.concat([null])){try{if(D.req(a,t)){f=true;break}}catch(e){}}
-   if(f||ladder(a,T,t=>D.req(a,t)))addGate(role,a,k)}
+ /* N7b (T3, apol P-RANK t2–t7): TW apol req lets HER pass a grudge past the wronged one's «nguoi» level (jtwoway `a===S||netForgive`) so her «Tạ lỗi» row
+    still shows, LOCKED, pointing to the jmend roads (Hậu lễ tạ tội / Nhờ người đứng giữa); an NPC's gate is closed there instead (she never pays for a
+    refused apology). Locked or absent = the same act held the same way, and the probe counts her locked rows as held (talk / topic labels). So the NPC
+    doer is read by the SAME shape as her row: a grudge on her (oán > 0) = the act is held, open below «nguoi», locked past it. The social world's grudge
+    grows each rank probed, so from t2/t3 on the two reads split (pre-existing ticket T3, row11-law1) */
+ const GREQ={apol:(a,t)=>a===S?TW.apol.req(a,t):!!t&&oan(t,a)>0};
+ const gates=(role,a)=>{const T=liveRivals(true).filter(x=>x&&x!==a&&x!==S&&x!==window.__rpV&&!x.out&&x.alive!==false);for(const k in TW){const D=TW[k];if(!D.req){addGate(role,a,k);continue}const RQ=GREQ[k]||D.req;let f=false;for(const t of T.concat([null])){try{if(RQ(a,t)){f=true;break}}catch(e){}}
+   if(f||ladder(a,T,t=>RQ(a,t)))addGate(role,a,k)}
   /* E22h r4 (drift-2 method): «Phóng hỏa kho đồ» opens on a target whose store holds something that burns (jtsb tsbBurnable); the drawn stores decided it
      (t1 P-ONLY harm:phonghoa by draw). Every target holds one burnable piece while the gates are asked (the same world as the NPC target loop), taken out after */
   const IV=T.map(t=>[t,t.inv]);for(const t of T)t.inv=(t.inv||[]).concat([{k:"tuithom",rp:1}]);
@@ -333,6 +364,10 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
      in a palace whose owner is away (P.v not here); whether any visited palace was empty this khắc hung on the seeded day plan (the coop-name-clash
      names draw moved every owner home in the hh probe: hh N-ONLY cx2:chest / cx4:rougeSteal). The card has no rank gate; the NPC road (jagacts2
      cx2:chest, jagacts4 p4StealT) goes to the target's palace by rule. So the chest of every other consort is asked directly (owner away) */
+  /* N7b (up cx4:rougeBorrow N-ONLY by probe only): just after her srvRise she stands in the maid-life page world, whose place roster (j95 S.roster) holds
+     no consort where she walks, so no consort's talk card was read for the «up» column («Mượn son phấn» lives only there; the NPC risen maid asks a lender
+     directly, jagacts4 p4Lender). As her chest probe below, every live consort is asked as the person she meets (j2 rp), for this column only (and its born-Đáp ứng twin t1me, the promotion check) */
+  if((role==="up"||role==="t1me")&&!isSrv()&&typeof rp==="function")for(const v of liveRivals(true)){if(!v||v===S||v.out||v.alive===false)continue;try{for(const a of talkOpts(rp(v))||[])addP(role,a.n,"talk:rival-direct")}catch(e){E("talk rival",e)}}
   if(!isSrv())for(const v of liveRivals(true)){if(!v||v===S||v.out||v.alive===false)continue;try{for(const a of talkOpts({kind:"chest",ref:v,name:`Rương của ${v.name}`,ini:"Rương",col:"#8a6a4a",info:"Chủ nhân đi vắng"})||[])addP(role,a.n,"talk:chest-direct")}catch(e){E("talk chest",e)}}
   S.place="home";Q.length=0;
   /* m-meet world: the Hoàng hậu before her (the same person entry j42 srvVisitOf builds: kind srv, sk hh) */
@@ -421,7 +456,7 @@ async function scan(html,opt){opt=opt||{};const {chromium}=require('playwright')
    for(let i=0;i<60&&(phase==="maid"?!isSrv():isSrv());i++)start();window.__nlInner=0;window.__bot=1;quiet=false;Q.length=0;try{render()}catch(e){}},{phase});
   const r=await p.evaluate(inPage,{phase,ranks,TRIES:opt.tries||4});
   Object.assign(out.P,r.P);out.T=out.T||{};for(const role in r.T||{}){const T=out.T[role]=out.T[role]||{};for(const k in r.T[role])T[k]=Object.assign(T[k]||{},r.T[role][k])}for(const role in r.N){const T=out.N[role]=out.N[role]||{};for(const k in r.N[role])T[k]=Object.assign(T[k]||{},r.N[role][k])}for(const x of r.err.map(x=>phase+": "+x))if(!out.err.includes(x))out.err.push(x);if(r.upNpc)out.upNpc=r.upNpc;if(r.upMe)out.upMe=r.upMe;if(r.reach){out.reach=out.reach||{seen:{},lost:{}};for(const w of ["seen","lost"])for(const role in r.reach[w])out.reach[w][role]=Object.assign(out.reach[w][role]||{},r.reach[w][role])}out.LT=Object.assign(out.LT||{},r.LT);await p.close()}
- await b.close();return build(out)}
+ await b.close();if(opt.raw)require('fs').writeFileSync(opt.raw,JSON.stringify(out));/* N7b: --raw out.json keeps the probe's raw read, so build() can be re-run offline */return build(out)}
 
 /* ---------------- table ---------------- */
 function build(o){const LT=Object.assign({},o.LT);for(const k in KEYLAB)LT[k]=(LT[k]||[]).concat(KEYLAB[k]);
@@ -429,6 +464,9 @@ function build(o){const LT=Object.assign({},o.LT);for(const k in KEYLAB)LT[k]=(L
   hits.sort((a,b)=>b[1]-a[1]);return hits.length?hits.filter(h=>h[1]===hits[0][1]).map(h=>h[0]):[]};
  /* player keys per role: gate keys (§k) + labels mapped to keys; unmapped labels stay as label rows */
  const PK={},UNM={};for(const role in o.P){PK[role]={};for(const n in o.P[role]){if(n[0]==="§"){PK[role][n.slice(1)]=1;continue}
+   /* N7b: a servant-door word on her own servant's card → its household key; the same word from any other source keeps its own mapping */
+   {const src=Object.keys(o.P[role][n]),sk=SRCKEY.find(x=>x[0].test(n));if(sk&&src.some(x=>SRCSRV.test(x))){PK[role][sk[1]]=1;if(src.every(x=>SRCSRV.test(x)))continue}}
+   if(NOKEY.has(n)){(UNM[n]=UNM[n]||{})[role]=Object.keys(o.P[role][n]).join("|");continue}
    let ks=keyOfLabel(n);/* one label, two roads: a maid key counts in the maid column, a consort key (cx*) in the consort columns */
    if(ks.length>1){const mk=ks.filter(k=>k.startsWith("maid:")),ck=ks.filter(k=>/^cx\d?:/.test(k));if(mk.length&&ck.length)ks=role==="maid"?ks.filter(k=>!/^cx\d?:/.test(k)):ks.filter(k=>!k.startsWith("maid:"))}
    /* B3: one label, two acts by SOURCE: «Ly gián» is the faction card's cx3:facDiv only on the Phe phái tab (facHTML); elsewhere (Hành sự deck,
@@ -469,7 +507,7 @@ if(require.main===module){(async()=>{const a=process.argv.slice(2);const html=a.
  const mo=a.indexOf('--md'),jo=a.indexOf('--json');
  if(a.includes('--fam')){const F=await FAM.famScan(html);if(mo>=0)require('fs').writeFileSync(a[mo+1],FAM.famMd(F.rows)+"\n");if(jo>=0)require('fs').writeFileSync(a[jo+1],JSON.stringify(F,null,1));
   console.log("LAW-1 FAMILIES: rows "+F.rows.length+" · GAP "+F.gaps.length+" · "+F.gaps.map(g=>g.owner+":"+g.fam+"/"+g.item).join(" ; "));if(F.pageErr.length)console.log("PAGE ERRORS: "+F.pageErr.slice(0,5).join(" ; "));return}
- const R=await scan(html);const F=await FAM.famScan(html);R.fam=F;
+ const ro=a.indexOf('--raw');const R=await scan(html,ro>=0?{raw:a[ro+1]}:{});const F=await FAM.famScan(html);R.fam=F;
  if(mo>=0)require('fs').writeFileSync(a[mo+1],md(R)+"\n\n## Rule families (law 1, whole game)\n\n"+FAM.famMd(F.rows)+"\n");if(jo>=0)require('fs').writeFileSync(a[jo+1],JSON.stringify(R,null,1));
  console.log("LAW-1 FAMILIES: rows "+F.rows.length+" · GAP "+F.gaps.length+" · "+F.gaps.map(g=>g.owner+":"+g.fam+"/"+g.item).join(" ; "));
  const cnt={};for(const r of R.rows)for(const x of R.roles){const c=r.cells[x];cnt[c]=(cnt[c]||0)+1}
