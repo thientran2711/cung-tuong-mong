@@ -126,7 +126,7 @@ function kitCardFlip(o){o=o||{};const deck=o.deck||[];if(!deck.length)return;
   <img class="kcf-pl kcf-a" src="${ART.a}" alt="" draggable="false"><img class="kcf-pl kcf-b" src="${ART.b}" alt="" draggable="false">
   <div class="kcf-cards">${cards}</div><div class="kcf-lamp"></div><div class="kcf-vig"></div></div>
   <div class="kcf-hand"><img class="kcf-hs" src="${ART.hand}" alt="" draggable="false"><img class="kcf-hi" src="${ART.hand}" alt="" draggable="false"></div>
-  <div class="kmcap kcf-cap">Kính sự phòng dâng thẻ bài</div><div class="kcf-res"></div><div class="kmhint">Chạm để bỏ qua</div>`;
+  <div class="kmcap kcf-cap">Kính sự phòng dâng thẻ bài${o.night?` đêm ${esc(o.night)}`:""}</div><div class="kcf-res"></div><div class="kmhint">Chạm để bỏ qua</div>`;
  document.body.appendChild(ov);
  const W=ov.querySelector(".kcf-w"),cap=ov.querySelector(".kcf-cap"),res=ov.querySelector(".kcf-res"),hand=ov.querySelector(".kcf-hand");
  const els=[...ov.querySelectorAll(".kcf-c")];const ti=deck.findIndex(c=>c.id===o.turned);const tel=ti>=0?els[ti]:null;
@@ -169,7 +169,7 @@ function kitCardFlip(o){o=o||{};const deck=o.deck||[];if(!deck.length)return;
   ov.querySelectorAll(".kcf-c:not(.kcf-pick) .kcf-tag:not(.kcf-tag-l)").forEach(t=>{t.style.visibility="";const b=t.getBoundingClientRect();if(b.width&&(hit(b,P)||hit(b,RR)))t.style.visibility="hidden"})}catch(e){}}
  function showRes(now){if(shown)return;shown=true;edgeLight();res.innerHTML=o.resHTML||"";res.classList.add("on");coverTags();setTimeout(coverTags,560*SL);
   if(me){ov.classList.add("kcf-mine");if(seal)stamp();if(!still)petals();snd("sfx-win");snd("sfx-buoi-bell",now?0:350)}
-  cap.textContent=o.cap2||"Hoàng thượng lật thẻ bài"}
+  cap.textContent=o.cap2||`Hoàng thượng lật thẻ bài${o.night?` đêm ${o.night}`:""}`}
  function petals(){try{if(typeof kitFxBurst==="function"){kitFxBurst("petal-peach",null,18);return}}catch(e){}
   let h="";for(let i=0;i<14;i++)h+=`<img class="kcf-pt" src="${ART.petal}" alt="" draggable="false" style="--x:${(i*37+9)%96}%;--d:${((i*.41)%1.8).toFixed(2)}s;--s:${(.55+((i*29)%45)/100).toFixed(2)};--r:${(i*67)%360}deg;--w:${((i%5)-2)*24}px">`;
   const box=document.createElement("div");box.className="kcf-pts";box.innerHTML=h;ov.appendChild(box)}
@@ -208,16 +208,20 @@ function kitCardFlip(o){o=o||{};const deck=o.deck||[];if(!deck.length)return;
 
 /* ---------- the result line (VANPHONG: thẻ bài, thị tẩm; names by HER knowledge) ---------- */
 function resHTML(o,d){const tp=o.turned?byId(o.turned):null,fp=o.pick?byId(o.pick):null;let txt="";try{const w=typeof nightWhy==="function"?nightWhy():null;txt=w&&w.text||""}catch(e){}
- const chip=(p,b,s)=>`<div class="kmres">${p?face(p):""}<div><b>${b}</b>${s?`<small>${s}</small>`:""}</div></div>`;
+ /* review/night-tray (owner 29/11): with the 10-night ledger every line names the PLAYED night ("đêm ngày 21"), never a bare «đêm nay» / «tối nay» */
+ const nn=o.night||"",DN=nn?`Đêm ${esc(nn)}`:"Đêm nay",dn=nn?`đêm ${esc(nn)}`:"đêm nay";
+ /* owner 29/11 19:25Z + 20:15Z: under every result line, HER tuần as the kit night strip (KIT §105 kitNightStripNow: ✓ turned / ✗ not / red kỳ, the played night ringed); "" without the ledger */
+ const ns=(()=>{try{return typeof kitNightStripNow==="function"?kitNightStripNow():""}catch(e){return""}})();
+ const chip=(p,b,s)=>`<div class="kmres">${p?face(p):""}<div><b>${b}</b>${s?`<small>${s}</small>`:""}${ns}</div></div>`;
  /* r1 (review/npc-agent-ag2-r1): HIS reason (AG2 jagemp empWhyTxt: he rests / remembers her deed / breaks the lệ) in the same result line */
  let ew="";try{ew=typeof empWhyTxt==="function"?esc(empWhyTxt(S.nightWhy)||""):""}catch(e){}const sp=x=>ew?`${x} ${ew}`:x;
- if(!tp)return chip(null,"Đêm nay Hoàng thượng không lật thẻ bài nào.",ew);
+ if(!tp)return chip(null,`${DN} Hoàng thượng không lật thẻ bài nào.`,ew);
  const tn=`${esc(rankName(tp))} ${esc(nameOf(tp))}`;
- if(o.pick==="me"&&o.turned==="me")return o.pending?chip(S,"Thẻ bài của ngươi được lật.",sp("Hoàng thượng chọn ngươi hầu đêm nay.")):`${chip(S,"Đêm nay ngươi được thị tẩm.",sp("Thẻ bài của ngươi được lật."))}`;   /* pending: the flip choice comes next (jnf), nothing is sealed yet */
- if(o.turned===o.pick)return chip(tp,`Tối nay: ${tn}`,sp("được chọn hầu đêm nay."));
+ if(o.pick==="me"&&o.turned==="me")return o.pending?chip(S,"Thẻ bài của ngươi được lật.",sp(`Hoàng thượng chọn ngươi hầu ${dn}.`)):`${chip(S,`${DN} ngươi được thị tẩm.`,sp("Thẻ bài của ngươi được lật."))}`;   /* pending: the flip choice comes next (jnf), nothing is sealed yet */
+ if(o.turned===o.pick)return chip(tp,`${nn?DN:"Tối nay"}: ${tn}`,sp(`được chọn hầu ${dn}.`));
  /* he turned one card, the night went elsewhere (custom: the Empress on mùng một / rằm; stolen on the way) */
  const why=d.cause==="custom"?esc(txt):"Giữa đường, Hoàng thượng bị mời sang cung khác.";
- const fin=fp?(fp===S?"Đêm nay ngươi được thị tẩm.":`Đêm nay: ${esc(rankName(fp))} ${esc(nameOf(fp))}`):"";
+ const fin=fp?(fp===S?`${DN} ngươi được thị tẩm.`:`${DN}: ${esc(rankName(fp))} ${esc(nameOf(fp))}`):"";
  return chip(tp,o.turned==="me"?"Thẻ bài của ngươi được lật":`Hoàng thượng lật thẻ ${tn}`,`${why}${fin?" "+fin:""}`)}
 
 /* ---------- wiring: the week's flip (outermost wrapper; j93 piece 1 is retired while this runs) ---------- */
@@ -231,7 +235,7 @@ if(typeof kitFlipNote==="function"){const b0=kitFlipNote;kitFlipNote=function(){
 function want(){return typeof S!=="undefined"&&S&&!S.dead&&!screenOff()&&!(typeof isSrv==="function"&&isSrv())&&typeof kmPush==="function"}
 function cfPlan(){const d=S.nightWhy;if(!d||(typeof wk==="function"&&d.wk!==wk()))return null;
  const was=S.tonight;const pick=d.pick||null;const turned=stoleFrom||d.flip0||pick;
- if(!turned&&CF.skipNoPick)return null;return{wk:d.wk,pick,turned,cause:d.cause,pending:typeof window.nfOn==="function"&&window.nfOn()}}   /* pending = the palace night: the flip choice (jnf) follows the scene */
+ if(!turned&&CF.skipNoPick)return null;let night="";try{night=typeof window.ldNightName==="function"?window.ldNightName():""}catch(e){}return{wk:d.wk,pick,turned,cause:d.cause,night,pending:typeof window.nfOn==="function"&&window.nfOn()}}   /* pending = the palace night: the flip choice (jnf) follows the scene */
 /* the week panel / Tuần lục book (#dawn, j87 .kbk) or the title cover the screen: the tablet comes after them */
 /* review/tainghe-open-fix: the wait is for the identity card being OPEN (queued in Q or on screen), not for NLP alone: a life whose card left the
    queue without nlAccept (a harness that empties Q after start(), any future path that drops it) kept NLP set for ever, so this scene never played,
@@ -261,19 +265,19 @@ function cfPlay(plan){dbg('push '+plan.wk);const gen=life;CFN++;let out=0;const 
    const cw=window.COOPW;if((cw&&cw.on&&cw.pend)||busy()){setTimeout(go,300);return}   /* co-op: wait for the merged week, both players see it together */
    if(!S||S.dead||(S.nightWhy&&S.nightWhy.wk!==plan.wk)){dbg('stale');done();return}
    const deck=deckOf(S.nightWhy);if(!deck.length){dbg('nodeck');done();return}dbg('play '+deck.length);
-   Promise.all([ART.a,ART.b,ART.hand,ART.seal].map(preload)).then(()=>{try{if(gen!==life){done();return}if(j.v){done();return}const sc=kitCardFlip({deck,pick:plan.pick,turned:plan.turned,resHTML:resHTML(plan,plan),seal:!plan.pending,onEnd:()=>{if(cur===sc)cur=null;done()}});cur=sc||null;window.cfLast=plan}catch(e){console.error(e);done()}})}catch(e){console.error(e);done()}};go()})}
+   Promise.all([ART.a,ART.b,ART.hand,ART.seal].map(preload)).then(()=>{try{if(gen!==life){done();return}if(j.v){done();return}const sc=kitCardFlip({deck,pick:plan.pick,turned:plan.turned,night:plan.night,resHTML:resHTML(plan,plan),seal:!plan.pending,onEnd:()=>{if(cur===sc)cur=null;done()}});cur=sc||null;window.cfLast=plan}catch(e){console.error(e);done()}})}catch(e){console.error(e);done()}};go()})}
 if(typeof flip==="function"){const f0=flip;flip=function(){inFlip=true;stoleFrom=null;let r;try{r=f0.apply(this,arguments)}finally{inFlip=false}
  try{if(want()){const plan=cfPlan();if(plan)cfPlay(plan)}}catch(e){console.error(e)}return r}}
 setTimeout(function warm(){try{if(typeof S==="undefined"||!S){setTimeout(warm,7000);return}[ART.a,ART.b,ART.hand,ART.seal].forEach(preload)}catch(e){}},12000);
 /* play the scene of today's decided tablet now (the co-op guest: the host's flip arrives over the act channel, jnf §4) */
 window.cfShow=function(){try{if(want()){const plan=cfPlan();if(plan)cfPlay(plan)}}catch(e){console.error(e)}};
-window.kitCardFlip=kitCardFlip;window.cfDeckOf=deckOf;window.cfGrid=grid;
+window.kitCardFlip=kitCardFlip;window.cfDeckOf=deckOf;window.cfGrid=grid;window.cfPlanOf=cfPlan;window.cfResHTML=resHTML;/* review/night-tray scan (dev/test/night-tray-scan.js) */
 /* the seal AFTER the flip choice (main s26 23:39Z, night-final): she kept her flipped night or won it → her card alone, at rest, gets the painted
    "THỊ TẨM" seal (same scene, final still, KIT §81 ONE button "Chuẩn bị thị tẩm"); robbed → nothing (the winner's seat stamps hers). Once a day. */
 window.cfSeal=function(){try{if(!want()||!S||S.dead)return false;const d=typeof wk==="function"?wk():0;if(S.cfSl===d)return false;S.cfSl=d;const gen=life;CFN++;let out=0;const j=cfJob();
  kmPush(done0=>{const done=()=>{if(!out){out=1;CFN=Math.max(0,CFN-1);JOBS.delete(j)}done0()};const go=()=>{try{if(gen!==life||!S||S.dead||j.v||(typeof wk==="function"&&wk()!==d)/* dropped, or the day moved on: no seal of an old night */){done();return}if(busy()){setTimeout(go,300);return}
-   Promise.all([ART.a,ART.b,ART.seal].map(preload)).then(()=>{try{if(gen!==life||j.v){done();return}const sc=kitCardFlip({deck:[{id:"me",p:S,bar:false}],pick:"me",turned:"me",still:true,seal:true,
-    resHTML:resHTML({pick:"me",turned:"me"},{}),end:"Chuẩn bị thị tẩm",onEnd:()=>{if(cur===sc)cur=null;done()}});cur=sc||null}catch(e){console.error(e);done()}})}catch(e){console.error(e);done()}};go()});return true}catch(e){console.error(e);return false}};
+   Promise.all([ART.a,ART.b,ART.seal].map(preload)).then(()=>{try{if(gen!==life||j.v){done();return}const nt=(()=>{try{return typeof window.ldNightName==="function"?window.ldNightName():""}catch(e){return""}})();const sc=kitCardFlip({deck:[{id:"me",p:S,bar:false}],pick:"me",turned:"me",still:true,seal:true,night:nt,
+    resHTML:resHTML({pick:"me",turned:"me",night:nt},{}),end:"Chuẩn bị thị tẩm",onEnd:()=>{if(cur===sc)cur=null;done()}});cur=sc||null}catch(e){console.error(e);done()}})}catch(e){console.error(e);done()}};go()});return true}catch(e){console.error(e);return false}};
 /* demo (kit page / tests): n cards from the live court, k of them barred; who = "me" | index | null */
 window.cfDemo=function(n,k,who){const L=[S].concat(typeof rivals!=="undefined"?rivals.filter(v=>v.alive&&!v.out):[]);const deck=[];n=Math.min(n,L.length);/* one card per person, never a duplicate or a fake extra */for(let i=0;i<n;i++){const p=L[i];deck.push({id:i===0?"me":"x"+i,p,bar:i>0&&i<=k})}
  const tid=who==="me"?"me":who==null?null:"x"+who;if(tid&&tid!=="me")deck.forEach(c=>{if(c.id===tid)c.bar=false});

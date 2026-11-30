@@ -179,9 +179,10 @@ PEND.cyrep=()=>{if(!S||!S.maid||!cycOn(S))return null;const R=B().rep,c=cyb(),lo
  /* with the 10-night ledger the card is off only on her cycle days (review/night-ledger-r1, OD 19:00Z): the words say so (LUẬT SỬA CẢ NHÓM) */
  const TN=cyLdDay()!==undefined?"những đêm ấy":"tuần này";
  const H=[[`sổ ghi đúng, không ai bắt bẻ được; nhưng thẻ bài tạm cất ${TN}`,"an toàn"], /* review r3: hints shortened to fit the kit option card at 755 (KIT REQUEST K11 aside); giấu now names the evidence risk too; ODDS-SHOW: the ladder word lives on the card's badge only, never again inside a row (OD 27/11 ~06:10Z) */
-  [`có thai thì người ngoài muộn đoán ra; tổn Đức, tuần sau khó được lật thẻ; hỏng thì Tổng quản biết`,"có rủi ro"],
-  [`thẻ bài vẫn trên khay; tổn Đức; hỏng thì bị ma ma soát ra, mất sủng, Tổng quản biết; kẻ thù có thể nắm chứng cứ`,"có rủi ro"],
-  [`thẻ bài vẫn trên khay; tổn Đức; Hoàng thượng nghe tin vui, thêm sủng; không có thai thì mừng hụt; hỏng thì bị soát ra, mất sủng nặng nhất; kẻ thù có thể nắm chứng cứ`,"liều"]];
+  /* BAC-TON (owner 29/11 ~19:48Z, OD 26/11 ~22:02Z): the Đức a lie costs is its price — it stands in TỐN with its exact number (fx, jk2b kitHideOut), so the hints no longer say «tổn Đức» */
+  [`có thai thì người ngoài muộn đoán ra; tuần sau khó được lật thẻ; hỏng thì Tổng quản biết`,"có rủi ro"],
+  [`thẻ bài vẫn trên khay; hỏng thì bị ma ma soát ra, mất sủng, Tổng quản biết; kẻ thù có thể nắm chứng cứ`,"có rủi ro"],
+  [`thẻ bài vẫn trên khay; Hoàng thượng nghe tin vui, thêm sủng; không có thai thì mừng hụt; hỏng thì bị soát ra, mất sủng nặng nhất; kẻ thù có thể nắm chứng cứ`,"liều"]];
  const O=[
   mk("Báo đúng ngày",{wt:[G6("sổ ghi đúng")],k:[`thẻ bài tạm cất ${TN}`],wl:`Ma ma báo đúng ngày; Kính sự phòng tạm cất thẻ bài của ngươi ${TN}.`},"dung"),
   mk("Báo lùi vài hôm",{c:{duc:-R.luiDuc},p:lo,wt:[G6("nếu sắp có thai: ngày khớp đêm thị tẩm"),G6("người ngoài muộn một tháng mới đoán ra")],l:{danh:-B().backDanh},lt:[R6("Tổng quản biết chuyện của ngươi")],
@@ -222,7 +223,7 @@ function cyRep(p,k){const mi=cyCur()+k,t=cyBase(p).t;if(cyAge(p)>=50)return{s:"o
 /* evidence-truth (main, jtruth): evidence only for a real wrong in the ledger; write the deed first, announce what evA really gave */
 function cyDeed(p,id,k,x){try{if(typeof deedOnce==="function")deedOnce(p,id,k,deedW(k),x)}catch(e){}}
 function cyCover(p){p=p||S;const c=cybOf(p);return !!c&&c.back!=null&&p.pregWk!=null&&p.pregWk-c.back>=0&&p.pregWk-c.back<=((B().rep||{}).luiCover||3)}
-function cyRepText(r){if(r.s==="old")return kitChip("đã dứt kỳ","n");if(r.s==="wait")return `chưa tới kỳ (${TU[r.t]})`;if(r.s==="miss")return kitChip("không báo","r");return `đã báo, ${dName(r.d)}`}
+function cyRepText(r){if(r.s==="old")return kitChip("đã dứt kỳ","n");if(r.s==="wait")return `chưa tới kỳ (${TU[r.t]})`;if(r.s==="miss")return kitChip("không báo","r");return `đã báo, ${typeof kitKyMark==="function"?kitKyMark()+" ":""}${dName(r.d)}`}
 function cyNights(p){const m0=wk()-(S.tuan||0);return (p.nightLog||[]).filter(w=>w>=m0&&w<=wk()).length}
 function cyBook(how){const c=cyb();c.read=cyCur();const F=[];const L=consorts().filter(p=>p===S||(p.alive&&!p.out));S.cyKnow=S.cyKnow||{};let found=[];
  for(const p of L){const a=cyRep(p,0),b=cyRep(p,-1);const n=cyNights(p);

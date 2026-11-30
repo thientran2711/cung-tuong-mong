@@ -24,7 +24,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
   const open=R.rows.filter(r=>!r.hid),hid=R.rows.filter(r=>r.hid);
   ok(open.every(r=>r.has),`${tag} open card: Tốn row shows the price in all ${open.length} cases (7 stats × fx / «tốn:» / ton)`,open.filter(r=>!r.has).map(r=>r.mn+':'+r.k));
   ok(hid.filter(r=>r.mn!=='fx').every(r=>r.has),`${tag} hidden-outcome card: a «tốn:» price and a ton:{…} price stay in the Tốn row (14 cases, was 8 hidden)`,hid.filter(r=>r.mn!=='fx'&&!r.has).map(r=>r.mn+':'+r.k));
-  ok(hid.filter(r=>r.mn==='fx'&&["tamco","duc","danh","sung"].includes(r.k)).every(r=>!r.has),`${tag} hidden-outcome card: a plain fx consequence (Tâm cơ / Đức / Danh / Sủng) stays hidden`);
+  ok(hid.filter(r=>r.mn==='fx'&&["tamco","duc","danh","sung"].includes(r.k)).every(r=>r.has),`${tag} hidden-outcome card: an fx price (Tâm cơ / Đức / Danh / Sủng) paid on choosing stands in Tốn (BAC-TON, OD 26/11 ~22:02Z «tốn gì vẫn ghi rõ»; canon overwrite of «stays hidden»)`);
   ok(hid.filter(r=>r.mn==='fx'&&["bac","suc","khm"].includes(r.k)).every(r=>r.has),`${tag} hidden-outcome card: fx Bạc / Sức / Hồi môn price still shown (as before)`);
   ok(R.qn.every(t=>/thiện cảm hai bên −/.test(t)),/* WORDING-GAIN: stat + marks */ `${tag} «quý nhau» decline line: the liking loss is in the hint at every level`,R.qn);
   ok(!/\d/.test(R.rel||'')&&!/thiện cảm/.test(R.rel||''),`${tag} hidden-outcome card: a relation price («thiện cảm -3») stays words only, no number in Tốn`,R.rel);
