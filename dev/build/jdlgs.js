@@ -14,7 +14,7 @@ function dlgsData(){if(!DLGS.idx){DLGS.idx={};try{(typeof DLGS_DATA!=="undefined
 function dlgsGet(id){return dlgsData()[id]||null}
 function dlgsOn(){try{return !!(BAL.dlgs&&BAL.dlgs.on)&&typeof kitDialogue!=="undefined"&&typeof kitScene!=="undefined"}catch(e){return false}}
 /* a person → {src,n}; her = S (figFor knows her dress / rank) */
-function dlgsPer(o,n){try{if(!o)return null;const src=figFor(o)||"";if(!src)return null;return{src,n:n||o.name||""}}catch(e){return null}}
+function dlgsPer(o,n){try{if(!o)return null;const src=figFor(o)||"";if(!src)return null;return{src,n:n||o.name||"",p:o&&o.ref&&typeof o.ref==="object"&&(o.ref.name||o.ref===S.thO||o.ref===S.emp)?o.ref:o}}catch(e){return null}}/* p = the person (EV-TALK-2: the kit label = KIT 48.6 rank + name entry with the §61 veil, K-TALK-TAG) */
 function dlgsMe(){return dlgsPer(S,S&&S.name)}
 /* the screen-word pass (j84 VP) on a WHOLE line (fix, every family): the §95 box types a line word by word (one span a word), so the page-wide pass
    saw lone words — «nàng» became «nàng ta» (and «nàng ta» «nàng ta ta»), «ngươi» became «ta», a split item name kept its capital. A spoken line is
@@ -28,7 +28,7 @@ function dlgsResolve(spec,c){try{if(!spec||!dlgsOn()||!Array.isArray(spec.lines)
  const lines=[];for(const ln of spec.lines){const f=ln.who==="nar"?null:ln.who===L?0:ln.who===R?1:-1;if(f<0)return null;
   const sp=f==null?null:[L,R][f],ls=f==null?null:[R,L][f];const t=String(c.txt?c.txt(ln.text,sp,ls):ln.text||"").trim();if(!t||/\{[^}]*\}/.test(t))return null;lines.push({fig:f,who:f==null?"":[pL.n,pR.n][f],text:dlgsVp(t,f!=null),focus:!!ln.focus&&f!=null})}
  let bg="";try{const a=typeof kitPlaceArt==="function"?kitPlaceArt(spec.at||c.at||(S&&S.place)||"home"):null;bg=a&&a.src||""}catch(e){}
- return{bg,figs:[pL.src,pR.src],names:[pL.n,pR.n],lines,watch:!!spec.watch}}catch(e){console.error(e);return null}}
+ return{bg,figs:[pL.src,pR.src],names:[pL.n,pR.n],pers:[pL.p||null,pR.p||null],lines,watch:!!spec.watch}}catch(e){console.error(e);return null}}
 /* attach to the card the family just pushed (the last Q item pushed since n0, matched by test) */
 function dlgsAttach(n0,d,test){if(!d)return false;for(let i=Q.length-1;i>=Math.max(0,n0);i--){const m=Q[i];if(m&&!m.dlg&&(!test||test(m))){m.dlg=d;DLGS.n++;return true}}return false}
 /* the player: one kit scene, two full figures (her right), the KIT §95 dialogue; cb when the last line is read */
@@ -36,15 +36,34 @@ async function dlgsPlay(d,cb){let done=false,Sc=null,wd=0,to=0;const B=BAL.dlgs,
  const fin=()=>{if(done)return;done=true;clearInterval(wd);clearTimeout(to);DLGS.playing=false;DLGS.cur=null;document.body.classList.remove("kdlgs-on");try{cb&&cb()}catch(e){console.error(e)}};
  /* close OUR layer only (kitScene.close acts on kitScene.cur: another scene opened since then must not be closed in our place, and our callback must not wait on it) */
  const drop=()=>{try{if(Sc&&kitScene.cur===Sc)kitScene.close(true);else if(Sc&&Sc.L&&Sc.L.isConnected)Sc.L.remove();if(!kitScene.cur)document.body.classList.remove("kscn-on")}catch(e){console.error(e)}};
- DLGS.playing=true;document.body.classList.add("kdlgs-on");
+ DLGS.playing=true;DLGS.held=null;document.body.classList.add("kdlgs-on");
  /* F4 WATCHDOG: DLGS.playing is never left on — the scene layer gone from the page (another scene / a re-render removed it) = end now;
     the last line read but the fade-out never called back within BAL.dlgs.wd.close ms = drop the layer, end (the card shows) */
  wd=setInterval(()=>{if(done)return clearInterval(wd);if(Sc&&Sc.L&&!Sc.L.isConnected){try{DLGS.cur&&DLGS.cur.stop()}catch(e){}drop();fin()}},W.tick);
  try{const U=typeof IMG_U==="function"?IMG_U:(x=>x);Sc=kitScene.open({bg:U(d.bg),intro:B.intro});try{Sc.L.setAttribute("data-vp-skip","")}catch(e){}const g=Sc.L.g,ip=document.documentElement.classList.contains("kv2"),K=ip?B.ipad:B.fold,fh=Math.round(g.H*K.fh);
   await Sc.fig(d.figs[0],{cx:g.w*K.lx,top:g.H-fh,fh,z:2});await Sc.fig(d.figs[1],{cx:g.w*K.rx,top:g.H-fh,fh,z:3});if(done)return;
   Sc.show();const bh=Math.round(g.H*K.boxH),bw=Math.round(g.w*K.boxW);
+  /* EV-TALK (OD 30/11 ~12:55Z, point (2) canon ~14:45Z): the kit TWO-BOX dialogue (kitTalk, keeper B) when it is on the page; else the §95 one box (LIVE).
+     The data handed over is dlgsTalk(d) (one shape for every family, law 11); the kit draws everything (law 9). */
+  const KT=dlgsTalkKit();if(KT){DLGS.cur=KT.play(Sc,Object.assign(dlgsTalk(d),{onDone:()=>{DLGS.cur=null;/* the scene stays as the backdrop of the Bàn bài cards + the result (OD 26/11 ~18:15Z) when the kit can hold it */if(typeof KT.hold==="function"&&kitScene.cur===Sc){try{DLGS.held=KT.hold(Sc,{card:DLGS.card})||null;fin();return}catch(e){console.error(e)}}to=setTimeout(()=>{drop();fin()},W.close);if(kitScene.cur===Sc)Sc.close(fin);else{drop();fin()}}}))}else
   DLGS.cur=kitDialogue.play(Sc,{lines:d.lines,box:()=>({x:Math.round((g.w-bw)/2),y:g.H-bh,w:bw}),onDone:()=>{DLGS.cur=null;to=setTimeout(()=>{drop();fin()},W.close);if(kitScene.cur===Sc)Sc.close(fin);else{drop();fin()}}});
   DLGS.log.unshift({t:Date.now(),n:d.lines.length,who:d.names.join(" · ")});DLGS.log.length=Math.min(DLGS.log.length,20)}catch(e){console.error(e);drop();fin()}}
+/* ---------- EV-TALK ADAPTER (worker EV-TALK, FOREMAN D; OD 30/11 ~12:55Z + ~14:45Z + ~13:05Z/~13:15Z + L2849) ----------
+   ONE data shape for the kit two-box dialogue (kitTalk, built by keeper B — law 9: this file draws nothing):
+     {bg, people:[{src,name,side:"L",box:"top"},{src,name,side:"R",box:"bottom"}], lines:[{side:0|1|null,who,text,focus}], watch, log:true}
+     people[0] = the LEFT figure + the TOP speech box (the person who comes / speaks first); people[1] = the RIGHT figure + the BOTTOM box (her,
+     or the second person when two others quarrel: watch). side 0/1 = whose box the line types into (that figure + box lit, the other dimmed);
+     side null = a narration line (no one lit; the kit decides where it reads). log:true = the «Xem thêm» full log of the scene (owner ~14:45Z).
+     Name tags are DATA (people[i].name): the kit places them, never over a picture (OD L2849).
+   Every family (j68 j7 j70 j71 j72 ky wc nr rd — 9 adapters above) reaches the screen only through dlgsPlay, so this one seam wires all of them. */
+/* EV-TALK-2 (KIT §95.7 real API): people[i].person = the person object (the kit prints the KIT 48.6 rank + name entry on top of the box, never over a picture, L2849);
+   at = CA-D5 (chain-audit, owner ~12:55Z «Ta nên liệu thế nào?» comes quickly): at most BAL.dlgs.ask lines type (one tap each) before the Bàn bài cards; the earlier
+   lines stand already read in their boxes and stay whole in «Xem thêm» (the scene log) — nothing cut, whole family (law 11: every unit goes through here). */
+function dlgsAt(n){try{const k=BAL.dlgs.ask;return k>0&&n>k?n-k:0}catch(e){return 0}}
+function dlgsTalk(d){/* a person object that names no one (the Hoàng thượng / Thái hậu painting key {kind}) gives the kit no label: then the plain name is the label */const P=(d.pers||[]).map(p=>p&&(p.name||p.nm||(typeof S!=="undefined"&&p===S))?p:null);return{bg:d.bg,people:[{src:d.figs[0],name:d.names[0],person:P[0]||undefined,side:"L",box:"top"},{src:d.figs[1],name:d.names[1],person:P[1]||undefined,side:"R",box:"bottom"}],
+ lines:d.lines.map(l=>({side:l.fig==null?null:l.fig,who:l.who||"",text:l.text,focus:!!l.focus})),watch:!!d.watch,log:true,at:dlgsAt(d.lines.length)}}
+/* the kit two-box dialogue, when it is on the page and on (BAL.dlgs.talk !== false: off = the §95 one box, LIVE look) */
+function dlgsTalkKit(){try{if(BAL.dlgs&&BAL.dlgs.talk===false)return null;const K=window.kitTalk;return K&&typeof K.play==="function"?K:null}catch(e){return null}}
 /* the card waits under the scene: showModal resolves the card's scene ONCE (m.dlg, or a family resolver by the card's pid / tag), plays it, then the card */
 DLGS.R=[];/* [{test:m=>bool, fn:m=>resolved|null}] — one per family */
 function dlgsFor(m){if(m.dlg)return m.dlg;if(m.__dlgk)return null;m.__dlgk=1;for(const r of DLGS.R){try{if(r.test(m)){const d=r.fn(m);if(d){m.dlg=d;DLGS.n++;return d}return null}}catch(e){console.error(e);return null}}return null}
@@ -52,7 +71,7 @@ function dlgsFor(m){if(m.dlg)return m.dlg;if(m.__dlgk)return null;m.__dlgk=1;for
   if(DLGS.playing){/* the card stays hidden under the scene; it shows when the last line is read */if(M)M.hidden=true;return}
   /* the card's own gates run first (evGate / j95 actor gate / clash filter may drop or replace it): only a card that is really shown gets its scene */
   const r=s0.apply(this,arguments);try{const m=Q[0];if(!M||M.hidden||!m||!dlgsOn()||!S||S.dead)return r;const d=dlgsFor(m);
-   if(d&&!d.done){d.done=1;M.hidden=true;dlgsPlay(d,()=>{if(Q[0]===m){M.hidden=false;/* jnolock (outer) judged the screen while the card hid under the scene: judge it now — every visible road greyed → the ONE rule redraws it with «Lui» (law 11, r3 jdeadcard family) */if(typeof kitDomDead==="function"&&m.opts&&!m.opts.some(c=>c&&(c.__nlAdd||c.kgx))&&!(typeof kitCancelIx==="function"&&kitCancelIx(m)>=0)&&kitDomDead()){showModal();return}const f=M.querySelector(".opt:not(:disabled),#mclose");if(f)f.focus({preventScroll:true})}else if(Q.length)showModal()})}}catch(e){console.error(e)}
+   if(d&&!d.done){d.done=1;m.evTalk=1;DLGS.card=m;M.hidden=true;dlgsPlay(d,()=>{if(Q[0]===m){M.hidden=false;/* EV-TALK-2 (K-TALK-CARD): the card was drawn BEFORE it became evTalk:1 (its gates run first): with the kit holding the scene it is drawn again now, so it deals as the Bàn bài FLIP hand over the held scene (kitKind → "hand"; the scene was played: no second talk) */if(DLGS.held&&m.evTalk===1){showModal();return}/* jnolock (outer) judged the screen while the card hid under the scene: judge it now — every visible road greyed → the ONE rule redraws it with «Lui» (law 11, r3 jdeadcard family) */if(typeof kitDomDead==="function"&&m.opts&&!m.opts.some(c=>c&&(c.__nlAdd||c.kgx))&&!(typeof kitCancelIx==="function"&&kitCancelIx(m)>=0)&&kitDomDead()){showModal();return}const f=M.querySelector(".opt:not(:disabled),#mclose");if(f)f.focus({preventScroll:true})}else if(Q.length)showModal()})}}catch(e){console.error(e)}
   return r};window.showModal=showModal})();
 
 /* ---------- family adapters (each resolves its OWN cast: law 6b) ---------- */
@@ -61,7 +80,7 @@ function dlgsActor(a,nm){if(!a)return null;if(a===S)return dlgsMe();
  /* Thái hậu / Hoàng thượng: figFor picks their painting by kind (figRole), their actor object carries none → pass the kind (law 11: every th/emp scene) */
  if(a.k==="th"||a.k==="emp"){const o=a.k==="emp"?(S.emp||a.o):(S.thO||a.o);return dlgsPer({kind:a.k,ref:o||{},name:a.n},nm||a.n)}
  /* her grown child (j72 req ak): the kid painting set (kidFig), never figFor */
- if((a.k==="ak"||a.k==="kid")&&a.o){try{const src=typeof kidFigSrc==="function"?kidFigSrc(a.o):"";return src?{src,n:nm||a.n||a.o.name||""}:null}catch(e){return null}}
+ if((a.k==="ak"||a.k==="kid")&&a.o){try{const src=typeof kidFigSrc==="function"?kidFigSrc(a.o):"";return src?{src,n:nm||a.n||a.o.name||"",p:a.o}:null}catch(e){return null}}
  return dlgsPer(a.f&&a.f.ref?a.f.ref:a.o,nm||a.n)}
 function dlgsVoice(a){if(!a)return null;if(a===S)return S;if(a.vo)return a.vo;try{return kSpk(a)||{srv:"f",name:a.n}}catch(e){return null}}
 function dlgsCtx(act,fill,at){const maid=S.maid?{k:"maid",o:S.maid,n:S.maid.name}:null;const get=r=>r==="me"?S:r==="M"||r==="maid"?maid:act[r]||null;
@@ -142,4 +161,4 @@ DLGS.R.push({test:m=>m.pid==="j67"&&!!m.pp&&typeof th67==="function",fn:m=>dlgsR
 /* one scene at a time (review r3): a game kit motion scene (reward chest, edict, stipend … kmPush) waits while a side-line scene plays (kmPump retries every 250 ms);
    before, a «Phẩm phục» chest could open over the dialogue. The other way round, jdayq holds the card (so its scene) while a motion scene is on screen. */
 (function(){if(typeof kmFree!=="function")return;const f0=kmFree;kmFree=function(){if(DLGS.playing)return false;return f0.apply(this,arguments)};window.kmFree=kmFree})();
-try{window.DLGS=DLGS;window.dlgsResolve=dlgsResolve;window.dlgsPlay=dlgsPlay;window.dlgsGet=dlgsGet;window.dlgsMk=dlgsMk;window.dlgsRdId=dlgsRdId;window.dlgsRd=dlgsRd;window.dlgsRdAct=dlgsRdAct}catch(e){}
+try{window.DLGS=DLGS;window.dlgsResolve=dlgsResolve;window.dlgsPlay=dlgsPlay;window.dlgsGet=dlgsGet;window.dlgsMk=dlgsMk;window.dlgsRdId=dlgsRdId;window.dlgsRd=dlgsRd;window.dlgsRdAct=dlgsRdAct;window.dlgsTalk=dlgsTalk;window.dlgsTalkKit=dlgsTalkKit}catch(e){}

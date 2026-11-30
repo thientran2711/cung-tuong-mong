@@ -9,8 +9,8 @@ const ROOT=path.resolve(__dirname,'../..');const OUT=process.argv[2]||fs.mkdtemp
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(new URL(q.url,'http://x').pathname);if(p==='/')p='/index.html';const f=path.join(ROOT,p);if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.statusCode=404;return r.end()}fs.createReadStream(f).pipe(r)});
 let fail=0,pass=0;const ok=(c,m)=>{if(c)pass++;else fail++;if(!c||process.env.V)console.log((c?'ok   ':'FAIL ')+m)};
 (async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const b=await chromium.launch();
- for(const dev of DEVS){const ctx=await D.newDeviceContext(b,dev,{deviceScaleFactor:1});/* LIVE since 25/11 (law 11, test drift): the jdayq day-queue holds a card the GAME posts (no player tap) while a view / dawn is up, and the stat-pace rule (BAL.stp) + daily big-event cap (BAL.evc) drop forced cards — this test forces one card per unit, as a player tap would (DQ.user, as dead-card.js / receiver-choice do); the queue's own release of a held card is the game path: showModal again → the scene plays then */await ctx.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{try{BAL.stp.on=0;BAL.evc.on=0}catch(e){}try{KIT_RING.min=1e9/* LIVE place ring (jkring, its own test kit-ring.js): a random life standing in a busy place opened it over this test's scene */}catch(e){}setInterval(()=>{try{if(typeof DQ!=='undefined'&&!(DQ.user>0))DQ.user=1}catch(e){}},100)}));const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
-  await D.openDirect(p,'http://127.0.0.1:'+srv.address().port+'/',{timeout:180000});const g=p;await g.waitForFunction(()=>window.__ctmBuilt===1&&typeof start==='function'&&typeof dlgsResolve==='function',null,{timeout:180000});
+ for(const dev of DEVS){const ctx=await D.newDeviceContext(b,dev,Object.assign({deviceScaleFactor:1},process.env.TALK_VIDEO?{recordVideo:{dir:path.join(OUT,'video-'+dev),size:D.DEVICES&&D.DEVICES[dev]?{width:D.DEVICES[dev].w,height:D.DEVICES[dev].h}:undefined}}:{}));/* TALK_VIDEO=1: a webm of the run per device (LOOK GATE) *//* STUB_CDN=1 (offline box: the picture CDN is not reachable): every image from a *.workers.dev host answers a 1×1 png, so a scene's backdrop / figures load and the layout is measured */if(process.env.STUB_CDN){await ctx.route(/127\.0\.0\.1:\d+\/img\/.*\.(webp|png|jpe?g)/i,r=>r.fulfill({status:200,contentType:'image/png',body:fs.readFileSync(process.env.STUB_CDN_PNG||path.join(os.tmpdir(),'px.png'))}));const PX=fs.readFileSync(process.env.STUB_CDN_PNG||path.join(os.tmpdir(),'px.png'));await ctx.route(/workers\.dev\//,r=>/\.(webp|png|jpe?g|gif)(\?|$)/i.test(r.request().url())?r.fulfill({status:200,contentType:'image/png',body:PX}):r.fulfill({status:404,body:''}))}/* LIVE since 25/11 (law 11, test drift): the jdayq day-queue holds a card the GAME posts (no player tap) while a view / dawn is up, and the stat-pace rule (BAL.stp) + daily big-event cap (BAL.evc) drop forced cards — this test forces one card per unit, as a player tap would (DQ.user, as dead-card.js / receiver-choice do); the queue's own release of a held card is the game path: showModal again → the scene plays then */await ctx.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{try{BAL.stp.on=0;BAL.evc.on=0}catch(e){}try{KIT_RING.min=1e9/* LIVE place ring (jkring, its own test kit-ring.js): a random life standing in a busy place opened it over this test's scene */}catch(e){}setInterval(()=>{try{if(typeof DQ!=='undefined'&&!(DQ.user>0))DQ.user=1}catch(e){}},100)}));const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+  await D.openDirect(p,'http://127.0.0.1:'+srv.address().port+'/',{timeout:180000});const g=p;await g.waitForFunction(()=>window.__ctmBuilt===1&&typeof start==='function'&&typeof dlgsResolve==='function',null,{timeout:180000});if(process.env.STUB_CDN)await g.evaluate(()=>{window.figFor=o=>o?'img/stub-fig.png':''});
   /* a fresh life: run at the start and again every 15 units / at each family change, so one long life's drift (rank, staff, kids, deaths) never decides whether a unit can be cast */
   /* the page can reload under the test (a service-worker update): wait for the game again and retry */
   const life=async()=>{for(let t=0;;t++){try{return await life0()}catch(e){if(t>=3)throw e;await g.waitForTimeout(2000);await g.waitForFunction(()=>window.__ctmBuilt===1&&typeof start==='function',null,{timeout:180000})}}};
@@ -22,6 +22,8 @@ let fail=0,pass=0;const ok=(c,m)=>{if(c)pass++;else fail++;if(!c||process.env.V)
   /* rd: the origin each unit belongs to (null = any life: shared / st / eg / tm arcs) */
   const RDO=await g.evaluate(ids=>{const o={};for(const id of ids){if(!/^rd:/.test(id))continue;const hi=id.lastIndexOf("#"),x=id.slice(3,hi),y=id.slice(hi+1);
    const a=y==="open"?RDC.ids[x]:ARC67[x];o[id]=a&&QUEST67[a.o]?a.o:null}return o},ids);
+  /* EV-TALK-2: the kit two-box dialogue is on the page → two-box mode (TALK=0 forces the old §95 checks on a page without it) */
+  const TALK=await g.evaluate(()=>typeof dlgsTalkKit==='function'&&!!dlgsTalkKit());const SHOTS=!!process.env.TALK_SHOTS;let famShot=null;ok(true,`${dev} mode ${TALK?'two-box kitTalk':'§95 one box'}`);
   let k=0,fam0=null,nu=0,o0=null;for(const id of ids){
    {const f=id.split(':')[0],ro=f==='rd'?RDO[id]:null;if(f==='rd'&&ro!==o0){o0=ro;await g.evaluate(o=>{window.__dlgsO=o||undefined},ro);await life();nu=0;fam0=f}else if(f!=='rd'&&o0!==null){o0=null;await g.evaluate(()=>{window.__dlgsO=undefined});await life();nu=0;fam0=f}
     if((f!==fam0||++nu>=15)&&fam0!==null){await life();nu=0}fam0=f}
@@ -133,6 +135,61 @@ let fail=0,pass=0;const ok=(c,m)=>{if(c)pass++;else fail++;if(!c||process.env.V)
    let o=await cast2();for(let t=0;t<3&&o.err&&/cannot cast/.test(o.err);t++){await life();nu=0;o=await cast2()}
    if(o.err){ok(false,`${dev} ${id}: ${o.err} ${JSON.stringify(Object.assign({},o,{err:undefined})).slice(0,300)}`);continue}
    ok(o.dlg&&o.scene&&!o.modal,`${dev} ${id}: scene plays before the card (card hidden)`);
+   /* EV-TALK-2 TWO-BOX MODE (kit §95.6/§95.7 on the page: dlgsPlay → kitTalk.play / hold; OD 30/11 ~12:55Z + ~14:45Z, ~13:05Z/~13:15Z, L2849, CA-D5):
+      two boxes on the scene (left person TOP, right person BOTTOM), the speaker + her/his box lit and the other dimmed, each typed line = the resolved line in its
+      speaker's own box, the label = the speaker (kit name entry, never over a figure); at most BAL.dlgs.ask lines type (CA-D5), the earlier ones stand read and are
+      whole in «Xem thêm»; after the last line the scene STAYS and the card deals as the Bàn bài hand over it (kitKind hand, no thẻ gỗ, boxes above the cards); a REAL
+      tap on a card (first unit of each family) flips it big to the centre with the ✓ on its bottom edge; the scene never plays twice; the hold lets go when the card leaves. */
+   if(TALK){await g.waitForFunction(()=>document.querySelector('.kscn .ktalk .ktalk-sb:not([hidden])'),null,{timeout:30000}).catch(()=>{});await g.waitForTimeout(500);
+    const at=await g.evaluate(n=>dlgsAt(n),o.n),s0=await g.evaluate(()=>{const T=document.querySelector('.kscn').__ktalk;return T?T.i:-1});ok(o.n-at===Math.min(o.n,2)&&s0===at,`${dev} ${id}: CA-D5 ${o.n-s0} line(s) type before the card (of ${o.n}; caller at ${at}, kit starts at line ${s0+1})`);
+    const FAM=id.split(':')[0],fam1=FAM!==famShot;
+    for(let i=Math.max(0,s0);i<o.n;i++){
+     if(process.env.TALK_SLOW)await g.waitForTimeout(2600);/* video pace: let the typewriter run as a player sees it */
+     await g.evaluate(()=>{const T=document.querySelector('.kscn').__ktalk;if(T&&T.cur&&!T.cur.done)document.querySelector('.kscn').click()});await g.waitForTimeout(120);
+     const s=await g.evaluate(()=>{const L=document.querySelector('.kscn'),T=L&&L.__ktalk,lr=L.getBoundingClientRect();const box=b=>b&&!b.hidden?{r:b.getBoundingClientRect().toJSON(),off:b.classList.contains('ktoff'),who:((b.querySelector(':scope>.ktalk-who:not([hidden])')||{}).innerText||'').replace(/\s+/g,' ').trim(),tx:(b.querySelector(':scope>.ktalk-tx')||{}).textContent||''}:null;
+      const B={l:box(L.querySelector('.ktalk-sb.ktk-l')),r:box(L.querySelector('.ktalk-sb.ktk-r'))};const fr=[...L.querySelectorAll('.kscn-fig')].map(x=>x.getBoundingClientRect());
+      const tags=[...L.querySelectorAll('.kscn-fig ~ *, .kscn-tag, .kftag')].filter(e=>!e.closest('.ktalk')&&e.getClientRects().length&&/\S/.test(e.textContent||'')&&fr.some(r=>{const q=e.getBoundingClientRect();return q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top})).map(e=>e.className+':'+e.textContent.slice(0,20));
+      return{i:T?T.i:-1,done:!!(T&&T.cur&&T.cur.done),B,lit:L.dataset.klit,dim:[...L.querySelectorAll('.kscn-fig')].map(x=>x.classList.contains('kscn-dim')),
+       inside:[B.l,B.r].filter(Boolean).every(b=>b.r.top>=lr.top-1&&b.r.bottom<=lr.bottom+1&&b.r.left>=lr.left-1&&b.r.right<=lr.right+1),order:!(B.l&&B.r)||B.l.r.top<B.r.r.top,more:!!L.querySelector('.ktalk-xt:not([hidden])'),tags,
+       veil:(()=>{try{return [B.l,B.r].filter(Boolean).every(b=>typeof k61Scrub!=="function"||!S.known||k61Scrub(b.tx,true,"",b.tx)===b.tx)}catch(e){return true}})()}});
+     const w=o.who[i],sd=w===1?'r':'l',want=w==null?"":w===0?o.L:o.R,bx=s.B[sd];const nz=x=>String(x).replace(/\s+/g," ").trim();
+     ok(s.i===i&&s.done,`${dev} ${id} line ${i+1}: typed (index ${s.i})`);
+     ok(!!bx&&nz(bx.tx)===nz(o.txt[i]),`${dev} ${id} line ${i+1}: «${nz(bx?bx.tx:'').slice(0,50)}» in the ${sd==='l'?'TOP':'BOTTOM'} box = the resolved line`);
+     ok(!!bx&&!bx.off&&(w==null||!s.B[sd==='l'?'r':'l']||s.B[sd==='l'?'r':'l'].off),`${dev} ${id} line ${i+1}: speaker box lit, the other dimmed`);
+     ok(w==null?s.lit==="":s.lit===String(w)&&s.dim.join()===(w===0?"false,true":"true,false"),`${dev} ${id} line ${i+1}: spotlight ${JSON.stringify({lit:s.lit,dim:s.dim})}`);
+     {const vt=want?await g.evaluate(n=>{try{return typeof k61Scrub==='function'&&S&&S.known?k61Scrub(n,true,'',n):n}catch(e){return n}},want):'';const lab=bx?bx.who:'';
+      ok(w==null?!lab:(!!lab&&(lab.includes(want)||(!!vt&&lab.toLowerCase().includes(vt.toLowerCase()))||/\?\?\?/.test(lab)||(vt!==want&&lab.length>1))),`${dev} ${id} line ${i+1}: label «${lab}» = the speaker «${want}»`)}
+     ok(s.order&&s.inside,`${dev} ${id} line ${i+1}: top box above bottom box, both inside the scene`);
+     ok(s.tags.length===0,`${dev} ${id} line ${i+1}: no name tag over a figure (L2849) ${JSON.stringify(s.tags)}`);
+     ok(s.veil,`${dev} ${id} line ${i+1}: no unmet name in a box (j61 veil)`);
+     ok(i<1||s.more,`${dev} ${id} line ${i+1}: «Xem thêm» shown`);
+     if(fam1&&SHOTS&&i===o.n-1)await p.screenshot({path:path.join(OUT,`talk-${FAM}-1-mid-${dev}.png`)});
+     if(i===o.n-1&&o.n>1){const lg=await g.evaluate(()=>{const b=document.querySelector('.kscn .ktalk-xt:not([hidden])');if(!b)return -1;b.click();const n=document.querySelectorAll('.ktalk-full .ktalk-b').length;return n});
+      ok(lg===o.n,`${dev} ${id}: «Xem thêm» holds every line (${lg}/${o.n})`);if(fam1&&SHOTS)await p.screenshot({path:path.join(OUT,`talk-${FAM}-2-xemthem-${dev}.png`)});
+      await g.evaluate(()=>{const x=document.querySelector('.ktalk-full [data-kitx="talklog"], .ktalk-full .kitx, .ktalk-full button');if(x)x.click()});await g.waitForTimeout(200);ok(await g.evaluate(()=>!document.querySelector('.ktalk-full')),`${dev} ${id}: the log closes with its ✕`)}
+     await g.evaluate(()=>document.querySelector('.kscn').click());await g.waitForTimeout(i===o.n-1?600:300)}
+    await g.waitForFunction(()=>!DLGS.playing&&!$('modal').hidden,null,{timeout:8000}).catch(()=>{});
+    await g.evaluate(()=>{const k=[...document.querySelectorAll('.kmov,#kmrew')].filter(e=>!e.closest('.kscn'));if(!k.length)return;k.forEach(e=>e.remove());try{kmBusy=false;KMQ.length=0}catch(e){}}).catch(()=>{});
+    await g.waitForTimeout(900);
+    const e=await g.evaluate(()=>{const M=$("modal"),L=document.querySelector('.kscn[data-vp-skip]'),m=Q[0];const cards=[...M.querySelectorAll('.opts.khand>button.kopt')];const ct=cards.reduce((a,c)=>Math.min(a,c.getBoundingClientRect().top),1e9);
+     const bb=L?[...L.querySelectorAll('.ktalk-sb:not([hidden])')].reduce((a,b)=>Math.max(a,b.getBoundingClientRect().bottom),0):0;
+     return{held:!!L&&L.classList.contains('kscn-held')&&document.body.classList.contains('ktalk-held'),modal:!M.hidden,ev:!!(m&&m.evTalk===1),kind:typeof kitKind==='function'?kitKind(m):'?',hand:cards.length,pick:!!document.querySelector('.kpk'),above:!cards.length||bb<=ct+1,bb:Math.round(bb),ct:Math.round(ct),playing:DLGS.playing,opts:M.querySelectorAll('.opt').length,talk2:document.querySelectorAll('.ktalk').length,same:Q[0]===DLGS.card,pid:m&&m.pid,hd:!!DLGS.held,rt:!!document.querySelector('#rtoast:not([hidden])')}});
+    ok(e.held&&e.modal&&e.ev&&!e.playing,`${dev} ${id}: after the last line the scene STAYS and the card shows over it ${JSON.stringify(e)}`);
+    ok(e.kind==='hand'&&e.hand>=1&&!e.pick,`${dev} ${id}: the card = Bàn bài hand (kitKind ${e.kind}, ${e.hand} cards, no thẻ gỗ)`);
+    ok(e.above,`${dev} ${id}: the two boxes stand above the cards (box bottom ${e.bb} ≤ card top ${e.ct})`);
+    if(fam1&&SHOTS)await p.screenshot({path:path.join(OUT,`talk-${FAM}-3-hand-${dev}.png`)});if(process.env.TALK_SLOW)await g.waitForTimeout(1500);
+    if(fam1&&e.hand){/* robot REAL tap (touch on the screen, not a JS click) on the first open card: it flips big to the centre, ✓ centred on its bottom edge */
+     const c=await g.evaluate(()=>{const b=[...document.querySelectorAll('#modal .opts.khand>button.kopt')].find(x=>!x.disabled);if(!b)return null;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y);return{x,y,hit:h?(h.closest('button.kopt')===b?'card':(h.className||h.tagName)+''):'none',n:b.textContent.slice(0,30)}});
+     if(c){await p.touchscreen.tap(c.x,c.y);await g.waitForTimeout(1100);
+      const z=await g.evaluate(()=>{const z=document.querySelector('.khplate.khbig'),cf=document.querySelector('.khconf');if(!z||!z.getClientRects().length)return{big:false,lift:!!document.querySelector('#modal .opts.khand>button.kopt.khout,#modal .opts.khand>button.kopt.khup'),kc:(document.querySelector('#modal .opts.khand')||{}).className};const r=z.getBoundingClientRect(),q=cf&&cf.getBoundingClientRect();
+       return{big:true,w:Math.round(r.width),h:Math.round(r.height),cx:Math.round(r.left+r.width/2-innerWidth/2),port:r.height>r.width,back:!!z.querySelector('.khbc'),conf:!!q&&Math.abs((q.left+q.width/2)-(r.left+r.width/2))<=3&&q.top<r.bottom&&q.bottom>r.bottom}});
+      ok(z.big&&z.port&&z.back&&z.conf,`${dev} ${id}: real tap → the card flips big (portrait, back = info) with ✓ on its bottom edge ${JSON.stringify(Object.assign({tap:c},z))}`);
+      if(process.env.TALK_SLOW)await g.waitForTimeout(2500);if(SHOTS)await p.screenshot({path:path.join(OUT,`talk-${FAM}-4-flip-${dev}.png`)})}
+     famShot=FAM}
+    await g.evaluate(()=>{showModal()});await g.waitForTimeout(300);ok(await g.evaluate(()=>!DLGS.playing&&document.querySelectorAll('.ktalk').length<=1),`${dev} ${id}: the scene never plays twice`);
+    await g.evaluate(()=>{Q.length=0;closeModal&&$('modal')&&($('modal').hidden=true);showModal()});
+    await g.waitForFunction(()=>!document.querySelector('.kscn[data-vp-skip]'),null,{timeout:4000}).catch(()=>{});ok(await g.evaluate(()=>!document.querySelector('.kscn[data-vp-skip]')&&!document.body.classList.contains('ktalk-held')),`${dev} ${id}: the hold lets the scene go when the card leaves`);
+    await g.evaluate(()=>{document.querySelectorAll('.kscn').forEach(x=>x.remove());document.body.classList.remove('ktalk-held','kscn-on')});k++;continue}
    await g.waitForFunction(()=>document.querySelector('.kdv-box .kdv-line'),null,{timeout:30000}).catch(()=>{});await g.waitForTimeout(700);
    const f0=await g.evaluate(()=>{const L=document.querySelector('.kscn');return{figs:L&&L.figs?L.figs.length:document.querySelectorAll('.kscn .kscn-fig').length,loaded:[...document.querySelectorAll('.kscn .kscn-fig')].map(i=>i.naturalWidth>0)}});
    ok(f0.figs===2&&f0.loaded.every(Boolean),`${dev} ${id}: two full figures, both painted ${JSON.stringify(f0)}`);
