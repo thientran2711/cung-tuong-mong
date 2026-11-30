@@ -2748,3 +2748,5 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
    npc    = an NPC master sends a servant to outside work when Chủ tin < ngoaiTin (and ≥ BAL.svt.tin.out, below that jsvt returns her), calls her back at
             ≥ backTin; ngoaiRoll = odds a month. */
 BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
+/* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
+BAL.kitReach={animMs:4000};
