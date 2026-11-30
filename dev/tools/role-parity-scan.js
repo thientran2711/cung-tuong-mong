@@ -270,7 +270,7 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
    /* N7b (law 1): the servant-door roads of an NPC master are not day-plan options: «Điều đi việc ngoài» / «Gọi về hầu trong» = her monthly pass
       (jsrvroad srNpcMonth → srNpcWho, the same srNgoaiSet as her buttons), «Tiến cử lên hầu Hoàng thượng» = her night (jagmaid amSendQ → sendMaid, the same
       amRise «send»). Read by the RULE (as maid:pil): who she would send out over the Chủ tin states of her own servants (a ladder, undone after); who she
-      would call back among those already outside (the «srv-out» world, the same for her household); whether she would send her maid in any of 300 tries (a rare pick: amD().send weighs it small; pure, no state) *
+      would call back among those already outside (the «srv-out» world, the same for her household); whether she would send her maid in any of 300 tries (a rare pick: amD().send weighs it small; pure, no state) */
    if(g0(v)==="consort"||g0(v)==="hh"){try{if(typeof srNpcWho==="function"){for(const sv of (v.staff||[]).filter(x=>x&&!x.spyFor&&!x.ngoai).slice(0,3)){const t0=sv.tin;
        for(const tn of [10,25,30,45,60]){sv.tin=tn;if(srNpcWho(v,false).includes(sv))addN(role,"srv:ngoai","srNpcWho")}if(t0===undefined)delete sv.tin;else sv.tin=t0}
       for(const sv of (v.staff||[]).filter(x=>x&&!x.spyFor&&x.ngoai)){const t0=sv.tin;for(const tn of [10,45,60,80]){sv.tin=tn;if(srNpcWho(v,true).includes(sv))addN(role,"srv:back","srNpcWho")}if(t0===undefined)delete sv.tin;else sv.tin=t0}}
