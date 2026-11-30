@@ -964,7 +964,7 @@ E2-SIMPLIFY-B (SIMPLIFY ORDER MAIN 214 06:25Z, area b + HT/TH/KSP/Thái y gaps +
 E2-N3-THAI-3 (fix RV-E2-9 FAIL 1..4, stack on preg-roads) | review/e-n3-thai | session_01DgYSWnjYdV5h8Zd4Hdnuru (opus, Foreman E2) | DONE RV READY fde6202d | 30/11 07:37Z
 BUOI-PERF step (2) forced-layout/style writers (successor of BUOI-PERF-2) | review/buoi-perf-2 | session_01UV1Szk2E8J4MBRgWp2YMYi | RUNNING | 30/11 07:42Z
 E2-N15-PHUC-3 (fix RV-E2-8 FAIL 1..11) | review/e-n15-phuc | session_01DgYSWovs3xNi5LL9RiNiBh (opus, Foreman E2) | RUNNING | 30/11 08:10Z
-RV-E2-11 (reviewer review/d-evid-door a5c107c0, Foreman D) | reports/d-evid-door-rv-e2.md | session_01DgYSWpADUUTFCKxc7hFMAn (opus, Foreman E2) | RUNNING | 30/11 08:30Z
+RV-E2-11 (reviewer review/d-evid-door a5c107c0, Foreman D) | reports/d-evid-door-rv-e2.md | session_01DgYSWpADUUTFCKxc7hFMAn (opus, Foreman E2) | DONE FAIL 1..5 | 30/11 08:30Z
 E2-CONC-PERF (fix RV-E2-7 perf FAIL conc-up3) | review/conc-up3-r2 | session_01DgYSWmMGQt8qhhQ7TbWNnb (opus, Foreman E2) | RUNNING | 30/11 08:32Z
 RV-E2-12 (reviewer review/d-notice-fix e81af577, Foreman D) | reports/d-notice-fix-rv-e2.md | session_01DgYSWkbUA4f4BLUJJdSesa (opus, Foreman E2) | DONE FAIL 1..3 | 30/11 08:34Z
 RV-E2-13 (reviewer review/e2-n1-rival 7048800f) | reports/e2-n1-rival-rv-e2.md | session_01DgYSWoLHB8rTLDv49oL4Te (opus, Foreman E2) | DONE FAIL 1-2 (rv fix 0caca6d9) | 30/11 ~09:55Z
@@ -976,3 +976,4 @@ E2-NOTICE-FIX-4 (fix RV-E2-12 FAIL, helping Foreman D) | review/d-notice-fix | s
 E2-ODDS-WORD (RV-E2-14 F1 chanceW → word() + F2 look-alike) | review/e2-odds-word | session_01DgYSWpJT4u3pEn6Lircten (sonnet, Foreman E2) | DONE RV READY ac2b082c | 30/11 09:56Z
 E2-N1-RIVAL-3 (fix RV-E2-13 FAIL) | review/e2-n1-rival | session_01DgYSWkZxNZT3As9u4eCRBY (opus, Foreman E2) | RUNNING | 30/11 10:13Z
 RV-E2-15 (reviewer review/e2-odds-word ac2b082c) | reports/e2-odds-word-rv-e2.md | session_01DgYSWm1ci2KiUsSyFD2YCt (sonnet, Foreman E2) | RUNNING | 30/11 10:15Z
+E2-EVID-DOOR-2 (fix RV-E2-11 FAIL, Foreman D area) | review/d-evid-door | session_01DgYSWkTNjtTbhjEr5Kydyv (opus, Foreman E2) | RUNNING | 30/11 10:20Z
