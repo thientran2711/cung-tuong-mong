@@ -1,0 +1,53 @@
+# EV-CHOICE3 — event / dialogue cards with 4–7 choices → ONE flat set ≤3 (worker report)
+
+PRIORITY #1 CHECK: law 2 (START_CORE ★18 LAWS, OD 27/11 ~00:46Z, 30/11 ~01:34Z/01:41Z, ~07:00Z, ~08:05Z) + OD L2897 (merged buttons KEEP their outcome variants, game auto-picks the best for her; NPC best for them) | main: no variant-merge helper on LIVE (git grep «best for her / auto-pick / L2897» = 0); bạc twins = jstory twin6 / twinsLast / altOf67 / ALT67 (law 2 «a bạc road has another road of matching tier»), pledge «nhận lời, lo liệu» (jstory (2)) | review/*: talk-merge (talk sets, face = the variant that runs — same model reused), e2-simplify-b / e2-n1-rival / f-core / event-cull: not event cards' choice counts | claims: CLAIMS row 1003 (this seat) only; selx / cycle / ttw / reign cards: no other seat.
+KIT CHECK: no kit / layout change (data + rules only; EV-TALK seat wires the scene). Options stay the existing option objects (n / fx / x / j67 / go), the kit renders them unchanged.
+Branch **review/ev-choice3** (base LIVE origin/main 016a8c7c). Worker session_01964izCtrgQ4495atYqwZnY (opus). Foreman D session_01964izEvxzmAV45g9pjeUpY.
+
+## What changed (one new module dev/build/jev3.js + one hook line in j3 showModal + assemble)
+- **(A) Bạc twin fold — every family at once.** The twin «…, không dùng bạc» (j7c / j68c / j71c / jworldc / jky twin6; j67 hồi altOf67 «Nhờ người quen lo liệu, không dùng bạc» + hand ALT67 routes) and the pledge roads («…: nhận lời, lo liệu trong N», «Để sau, còn lo liệu») are the SAME act of the SAME tier (law 2: never 2 buttons in one tier). They fold into their way's ONE button where every card is drawn (j3 showModal → `ev3Fold`), so later wrappers and old saves get it too. The button shows the road that runs for her NOW, with its own name / cost / odds (face = the variant that runs, as RV-214 asked on TALK-MERGE). Pick (`ev3Best`): the road she can pay; both payable → better odds, then the lighter share of her own purse (Bạc ÷ her Bạc vs Sức ÷ her Sức); a pledge only when no now-road is payable. Nothing is deleted: twin6 / altOf67 / twinNpc build as before (option index i = stance i for saved cards, bots, co-op; NPCs keep twinNpc, law 1). The result log names the road: «Ngươi liệu theo cách: …».
+- **(B) Hand-written cards → NHẸ · VỪA · NẶNG** (`ev3Tier`: tier act name on the button, face = the variant that runs, every merged way kept as a variant, result names it):
+  - j70 «Mưu hại» seen / warn (7–9 ways): NHẸ «Giữ mình» = Đề phòng · Xin Thái hậu che chở (≥2 plots on her) · Mặc kệ, đợi xem (nothing payable) — VỪA «Cho người chặn mưu» = Chặn từ gốc (payable and odds ≥ dò) · Cho người dò tiếp — NẶNG «Phản đòn» = Tố giác ngay (proof enough, odds ≥ trap) · Lấy kế trả kế · Xui khiến nàng nhắm sang X (no Sức for the trap, bạc enough). «Ra lệnh phòng bị» (a door to a 2nd card = a chain, law 2) leaves the event card; it stays on the servant row «Phòng bị» (j70 staffHTML) — feature kept.
+  - j70 «Sau vụ mưu hại» (4): NHẸ Nuốt giận, đợi thời · VỪA «Truy kẻ chủ mưu» = Tra xét đến cùng / Giao <kẻ phản> cho Thận Hình ti (traced) · NẶNG Tố giác.
+  - j70thr threat warning (≤6): NHẸ «Giữ mình» = Nhờ <bạn> để ý giúp / Tránh mặt · VỪA Xin Thái hậu che chở · NẶNG «Ra đòn trước» = Tố giác (proof) / Dò la.
+  - Kỳ nguyệt sự (jcycle, 4): Báo đúng ngày · Báo lùi vài hôm · NẶNG «Giữ thẻ bài trên khay» = Báo sớm (better odds) / Giấu, không báo (when a pregnancy nobody knows yet: S.pregUnk — the rumour comes true).
+  - Lời đồn hậu sự (jttw, 4 + ✕): NHẸ thỉnh an / chép kinh · VỪA bạc road + Sức road of the same weight (BAL.mort.ttw.road.bac / .sl: same pz/rel/odds) = one button · NẶNG Cáo bệnh. «Để sau» stays the ✕.
+  - Tuyển tú (jselxday, 196 drama seeds + 88 tests, all 4): drama (bystander) NHẸ ngoài · VỪA hòa giải · NẶNG «lên tiếng» = bênh victim / hùa bully (the side whose person likes her more; tie = victim, Đức); she is the victim: NHẸ cười xòa / nhịn (bully hates her → nhịn) · VỪA xin ma ma phân xử · NẶNG đáp thẳng. Tests (spoken answers: the button keeps her line): đối đáp NHẸ khiêm / dịu (the one the asker likes more, selxReactR) · VỪA thật · NẶNG mạnh; hành xử NHẸ giữ yên · VỪA nhân / tự xử (asker's liking) · NẶNG cầu người.
+  - Tân quân lập uy (jreign «Ngươi theo ai?», 4): NHẸ Đứng ngoài · VỪA Theo Hoàng thượng · NẶNG Theo Thái hậu / Theo <Tể tướng> (her family's side first, else Tể tướng when her Bạc < his gift, else Thái hậu).
+  - j68 hand situations: sickServant NHẸ Bắt làm tiếp · VỪA Cho nghỉ · NẶNG Mời thái y / Tự sắc thuốc; maidQuarrel NHẸ Hòa giải · VỪA Phân xử nghiêng về <the maid more loyal to her> · NẶNG Phạt cả hai; every consort visit with the tea road (jstip «Pha <trà> mời khách») folds the tea into the visit's welcoming way (tea runs only when its odds stand better; else the tea is kept).
+- **Numbers (law 4):** no new number; picks use the ways' own costs / odds / gifts. BAL.ev3 = {on, max:3} (switch + the cap). one-core-guard PASS.
+- **Count rule:** «buttons on a card» = options less the one the kit draws as the ✕ (kitCancelIx, a no-effect «Thôi / Để sau»), the same as j3 showModal draws.
+
+## Tests (all on review/ev-choice3, built site; shots none — data only)
+- **dev/test/ev-choice3-scan.js** (new; casts every DLGS_DATA unit the way dlgs-play casts it + EXTRA every EV6 / old ev() template, reads the card's buttons as drawn: options less the ✕). BEFORE (LIVE 016a8c7c): built 2 407 cards (j68 549 · j7 114 · j70 129 · j72 370 · nr 636 · rd 609) → **813 with >3** (j68 296 · j7 81 · j70 129 · rd 307; n=4: 298+, 5: 87, 6: 3, 7: 129 in the DLGS-only pass). AFTER (EXTRA=1, Fold): 2 681 units · built 2 407 · **>3 = 0** (8 cnv-life rd cards failed on the first after-pass — a bạc way with only its pledge left the Sức road unpaired — fixed 5f95c72e, rerun 8/8 ≤3). Not built: ky 102 / j71 80 / wc 91 (their cards are built inside the family closure; their ways are 3 stances by data — J71SEEDS 80, JWSEEDS 91, all 3 — + twin6 twins, folded by the same flag; ky twins likewise) and 172 cast misses (casting is random, same misses as dlgs-play).
+- **PLAY=1** (robot taps every tier, card cast again per tap, once rich and once poor; DLGS_STEP=9 sample of the whole set + the 8 cnv cards): **520 taps, 520 run and the result names the variant** («Ngươi liệu theo cách: …»); poor never took a Bạc road when its Sức road exists (0); rich took the Sức road once (rd:tt_mat#5: the «nhờ người quen» road stands better there — its odds add Tai mắt + her maid's Lòng — so it is the better road for her, by rule).
+- **MUT=ev3off** (BAL.ev3.on=false): FAILS as it must (25 cards >3 on a DLGS_STEP=40 sample).
+- **dev/test/ev-choice3-bot.js** (new; the event bot player inpage4 records every choice card she meets, folded as drawn): selection days + nights + a palace life (3 seeds): selxD drama / tests, ttw, cyrep, tsbFireW (3 + ✕), rg after the fold = ≤3. Bot limit: inpage4 loops on the entry «Chọn người theo hầu» picker for most of a seed (2 805 of 2 836 cards) — harness issue (cf. HARNESS FIXER #25), so the long court life is covered by the unit scan, not the bot. In-page probe: tsbFireW 3 + ✕, rg «Ngươi theo ai?» 3 (Đứng ngoài · Theo Hoàng thượng · Theo Thái hậu).
+- one-core-guard PASS (fails 0, inline 2662 ≤ baseline 3592). Old save (dev/test/oldsave-r1.js, LIVE build → this build, 755x1000 / 1180x820 / 1366x1024): **16/16**, no page errors. Role parity: dev/test/role-parity.test.js on this build: 11 ok, **1 FAIL «no NEW gap»: N-ONLY cx3:hire for t2…t7 + hh** (the staff «hire» act). jev3 changes no act set (it only folds the option list of a drawn card; no «hire» anywhere in it), so this looks LIVE-side drift, but the LIVE A/B run was NOT done (machine budget: the scan + robot runs crashed the shared browser twice) — reviewer: run role-parity.test.js on LIVE 016a8c7c dev/index.html to confirm «unchanged». 0 file deletions vs main (git diff --diff-filter=D empty). sw.js not rebuilt here (CDN host blocked in this container: assets.py) — the lander's built-only restack rebuilds it.
+
+## Before → after table
+Full card-by-card table (813 rows: card id · kind · before n + choices · after n + buttons with ⟨kept variants⟩): **dev/handover/reports/ev-choice3-cards.md** (generated). Summary:
+
+| family | cards built | >3 before | ≤3 after | how |
+|---|---|---|---|---|
+| rd (j67 main / phụ hồi + composed openings) | 609 | 307 | 307 | bạc twin «…, không dùng bạc» / «Nhờ người quen lo liệu» / ALT67 + pledge → one button per way |
+| j68 (j68c composed + EV6 hand) | 549 | 296 | 296 | j68c: twin6 fold · EV6: sickServant / maidQuarrel / tea-visit groups |
+| j7 (j7c composed) | 114 | 81 | 81 | twin6 fold |
+| j70 (plots on her, every route) | 129 | 129 (7 each) | 129 | Giữ mình · Cho người chặn mưu · Phản đòn |
+| j72 / nr | 1 006 | 0 | — | already ≤3 |
+| selx · cyrep · ttw · rg · j70 aft / thr (no DLGS unit) | robot + probe | 4–6 | ≤3 | tiers above |
+
+Examples (before → after):
+- rd:rc-bd-o01#open (6): Mở rương · Chia một nửa · Tặng một áo + 3 «…, không dùng bạc» → 3 buttons, each ⟨bạc road / Sức road⟩.
+- j7:j7-045 (5): 3 ways + 2 twins → 3.
+- j70:j70c-poison-001 (7): Đề phòng · Dò tiếp · Chặn từ gốc · Lấy kế trả kế · Ra lệnh phòng bị · Xin Thái hậu · Mặc kệ → Giữ mình ⟨Đề phòng / Xin Thái hậu / Mặc kệ⟩ · Cho người chặn mưu ⟨Chặn từ gốc / Dò tiếp⟩ · Phản đòn ⟨Tố giác / Lấy kế trả kế / Xui khiến⟩.
+- j68:sickServant (4) → Bắt làm tiếp · Cho nghỉ · ⟨Mời thái y / Tự sắc thuốc⟩.
+
+## Out of this seat (found by the robot sweep, NOT event cards — flagged for their owners)
+- selxD place hub menus (Tiền sảnh / Đông sở / Tây sở / Bắc sở: 6–7 = moves «Sang … sở» ×3 + acts): a NAVIGATION hub, not an event card → BTN-COUNT owner / Foreman for selection (law 2 applies; not changed here).
+- «Chuẩn bị thị tẩm» (prep, 4) and «Đêm thị tẩm» (night2 pillow talk, 4): the night area — OD 30/11 ~13:50Z ruling (A) removes the dress-up step and (B) makes pillow talk one flat set: owner FOREMAN E2 (nights). Not touched.
+- «Chọn người theo hầu» (entpick: companions + Lên đường / Đi một mình + ✕): a people picker at entry, not a tier matter → flagged.
+- j71 / wc / ky cards: covered by data + the shared fold, not cast one by one by the scan (see Tests).
+
+## Handover
+Done: module, scan, robot sweep, report. Remaining for the next seat if FAIL: see open items above. START_CTX ~0 % → ~60 % (rolled at the ceiling; only push + report were left). Open for the next seat / reviewer: (1) LIVE A/B of role-parity (cx3:hire); (2) j71 / wc / ky cards are proven by data + the shared fold, not cast one by one; (3) the robot (inpage4) loops on the entry picker — court-life coverage comes from the unit scan; (4) out-of-seat cards listed above go to their owners.
