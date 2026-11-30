@@ -158,6 +158,9 @@ function npcAttackers(t){const R=[];if(!t)return R;
 function stealPassNF(t,opt){opt=opt||{};const live=opt.live!==false;const out0={holder:t,lines:[],tries:0,res:[]};if(!S||S.dead||!t)return out0;
  if(guest()&&t!==S)return out0;
  const L=npcAttackers(t).map(x=>{const v=entOf(x.w);tryMark(v);return{a:v,mode:x.mode,o:nfOdds(v,x.mode)}}).filter(x=>x.a);
+ /* NIGHT-TWOWAY (law 1): her own try on a not-played NPC night (jledger ldContestMe, chosen in the 10-second card ldAsk below) joins that
+    night's NPC batch: the same odds function, one roll, the same tie rule — never a side roll of her own */
+ const me=VALID(opt.me);if(me&&me!=="keep"&&t!==S&&!S.dead){tryMark(S);L.push({a:S,mode:me,o:nfOdds(S,me)})}
  return nfResolve(t,L,live,"pass")}
 if(typeof window.stealPass==="function"){const sp0=window.stealPass;window.stealPass=function(){return nfParked()?sp0.apply(this,arguments):stealPassNF.apply(this,arguments)}}   /* co-op parked: jsteal's own pass (live) */
 window.nfResolve=nfResolve;window.nfSeedPick=seedPick;
@@ -197,7 +200,7 @@ const scene=()=>{try{const on=()=>!!document.querySelector(".kmov.kcf:not(.km-ou
    own popover (jemo emoTip) is a tooltip, not a dialog, and is not what is stopped here: the whole tap is. Window capture = before every other listener. */
 const LOOKUP="img.kemo[data-emo],[data-emo-open],[data-svlook]";
 window.addEventListener("click",e=>{try{const t=e.target;if(!t||!t.closest||!t.closest(LOOKUP)||!S||!nfOn())return;const x=X();
- if(!(scene()||(x&&x.st==="open"&&Q[0]&&Q[0].pid==="nfch")))return;e.stopPropagation();e.preventDefault()}catch(z){}},true);
+ if(!(scene()||(x&&x.st==="open"&&Q[0]&&Q[0].pid==="nfch")||(Q[0]&&Q[0].pid==="nfld")))return;e.stopPropagation();e.preventDefault()}catch(z){}},true);
 let WT=null;
 /* the forced choice comes right after the flip scene (owner OD 16/11 22:45Z): only the flip's OWN dialogs (what realFlip itself pushed, e.g. the
    Kính sự phòng mama check that can take the night away) and a won-night notice (nfsum) go before it. Every other dialog — waiting before the flip
@@ -239,6 +242,12 @@ function nfHint(mode){try{const M=BAL.steal.m,K=B().keep;
  const win=big(me.win.sung,ot.win.sung)?`sủng nhiều${me.win.danh?", nổi danh":""}`:"sủng chút ít";
  const lose=big(me.lose.sung,ot.lose.sung)?`mất sủng nhiều${me.lose.danh?", mất danh":""}${me.hh?", Hoàng hậu phật ý":""}`:`mất chút sủng${me.lose.duc?", chút đức":""}`;
  return `dựa vào ${lean(me.w).join(", ")}; ${art} · thành: ${win} · hỏng: ${lose}`}catch(e){return ""}}
+/* the attacker's three cards (law 2: one flat set — Tranh sủng · Chặn ngự giá · Thôi), the SAME for the played tối and a ledger night (NIGHT-TWOWAY):
+   odds word she may know (the month's art unread = neutral, jbalcore stealShown), thành = stealX (the night's gains), hỏng = the mode's own loss */
+function attOpts(t,pick,thanh){const sh=m=>typeof stealShown==="function"?stealShown(S,m):nfOdds(S,m),o1=sh("feign"),o2=sh("road");const gx=r=>{try{return thanh?thanh(t,r?"road":"feign"):stealX(t,r)}catch(e){return ""}};
+ return [{n:"Tranh sủng",fx:{},showOdds:true,x:`${word(o1)} · thành: ${gx(0)||"Hoàng thượng sang cung ngươi"} · hỏng: ${fmt(stealLose("feign"))}`,go:()=>pick("feign")},
+  {n:"Chặn ngự giá",fx:{},showOdds:true,x:`${word(o2)} · thành: ${gx(1)||"Hoàng thượng sang cung ngươi"} · hỏng: ${fmt(stealLose("road"))}`,go:()=>pick("road")},
+  {n:"Thôi",fx:{},go:()=>pick(null)}]}
 /* her own choice: one kit dialog (option cards, ✕ = Thôi) with the §69 clock chip; the countdown starts when it is on screen */
 /* E2-N2-NIGHT-2 (law 3 «Tốn / Được / Mất before the tap», MAIN 213 ruling B 30/11): the three options carry NO own hint any more — nfHint wrote
    «dựa vào … · thành: … · hỏng: …», which is not the kit hint grammar, so the whole line fell into one Thành row and the failure loss never showed.
@@ -253,11 +262,8 @@ function showChoice(){const x=X();if(!x||x.dlg)return;x.dlg=1;const t=entOf(x.t)
   h=`<p>Thẻ bài của ngươi được lật. Kẻ khác có thể tranh mất ${nfNight()?`đêm ${nfNight()}`:"đêm nay"}; ngươi có giữ chân Hoàng thượng không?</p>${clk()}`;
   o=[{n:"Giữ chân Hoàng thượng",fx:{},showOdds:true,x:`${word(ok)} · thành: ai tranh đêm của ngươi cũng khó thêm ${B().keep.rung} bậc; không ai giành được thì ${sgStat(B().keep.gain)} · hỏng: không mất gì`,go:()=>mine("keep")},
      {n:"Thôi",fx:{},go:()=>mine(null)}]}
- else{const sh=m=>typeof stealShown==="function"?stealShown(S,m):nfOdds(S,m),o1=sh("feign"),o2=sh("road");/* the word she may know (the month's art unread = neutral, jbalcore) */const gx=r=>{try{return stealX(t,r)}catch(e){return ""}};
-  h=`<p>${nfNight()?`Đêm ${nfNight()},`:"Tối nay"} thẻ bài của ${NM(t)} được lật. Ngươi có ra tay giành ${nfNight()?"đêm ấy":"đêm nay"} không?</p>${clk()}`;
-  o=[{n:"Tranh sủng",fx:{},showOdds:true,x:`${word(o1)} · thành: ${gx(0)||"Hoàng thượng sang cung ngươi"} · hỏng: ${fmt(stealLose("feign"))}`,go:()=>mine("feign")},
-     {n:"Chặn ngự giá",fx:{},showOdds:true,x:`${word(o2)} · thành: ${gx(1)||"Hoàng thượng sang cung ngươi"} · hỏng: ${fmt(stealLose("road"))}`,go:()=>mine("road")},
-     {n:"Thôi",fx:{},go:()=>mine(null)}]}
+ else{h=`<p>${nfNight()?`Đêm ${nfNight()},`:"Tối nay"} thẻ bài của ${NM(t)} được lật. Ngươi có ra tay giành ${nfNight()?"đêm ấy":"đêm nay"} không?</p>${clk()}`;
+  o=attOpts(t,mine)}
  /* the forced 10-second choice comes RIGHT after the flip scene (owner OD 16/11 22:45Z): it goes to the FRONT of the dialog queue, over any
     dialog that was waiting (a person met on the way, the entering-the-palace card …); those show after it, untouched */
  /* act:1 (E2-N2-NIGHT-2, law 3; MAIN 213 ruling B 30/11): the flip choice is HER act, not a hidden-outcome event (KIT §28.6 kitIsEventChoice) —
@@ -270,12 +276,16 @@ function showChoice(){const x=X();if(!x||x.dlg)return;x.dlg=1;const t=entOf(x.t)
 function mine(v){const x=X();if(!x||x.me!==undefined)return;x.me=VALID(v);x.myAt=Date.now();TM.stop();
  if(guest())send("ch");step()}
 /* the countdown (kit §69 kitCoopClock chip, words "Còn N giây"): starts when the dialog is first shown; at 0 → Thôi */
-const TM={t0:0,id:null,stop(){if(this.id){clearInterval(this.id);this.id=null}this.t0=0},
+/* NIGHT-TWOWAY: one clock maker for both 10-second cards (the played tối «nfch», a ledger night «nfld»): done() = the answer is in, pick() = Thôi */
+function mkTM(pid,done,pick){return {t0:0,id:null,stop(){if(this.id){clearInterval(this.id);this.id=null}this.t0=0},
  start(){if(this.id||window.__bot)return;this.t0=Date.now();const E=B().choice.ms;
-  this.id=setInterval(()=>{try{const x=X();if(!x||x.me!==undefined){this.stop();return}const left=E-(Date.now()-this.t0);
+  this.id=setInterval(()=>{try{if(done()){this.stop();return}if(scene()){this.t0=Date.now();return}   /* a card-flip scene (the THỊ TẨM seal) covers the card: the 10 s start when she can see it */
+   const left=E-(Date.now()-this.t0);
    const el=document.querySelector("#mb .kchips.kctm");if(el&&typeof kitCoopClock==="function")el.outerHTML=kitCoopClock({left:Math.max(0,left),len:E});   /* the kit text pass drops the wrapper id: find the chip row itself */
-   if(left<=0){this.stop();const i=Q.findIndex(m=>m&&m.pid==="nfch");
-    const j=i===0&&!$("modal").hidden?Q[0].opts.findIndex(c=>c&&c.n==="Thôi"):-1;/* flight-choose-guard: never chooseM(−1) */if(j>=0)chooseM(j);else{if(i>=0)Q.splice(i,1);mine(null);try{showModal();render()}catch(e){}}}}catch(e){console.error(e)}},250)}};
+   if(left<=0){this.stop();const i=Q.findIndex(m=>m&&m.pid===pid);
+    const j=i===0&&!$("modal").hidden?Q[0].opts.findIndex(c=>c&&c.n==="Thôi"):-1;/* flight-choose-guard: never chooseM(−1) */if(j>=0)chooseM(j);else{if(i>=0)Q.splice(i,1);pick(null);try{showModal();render()}catch(e){}}}}catch(e){console.error(e)}},250)}}}
+const TM=mkTM("nfch",()=>{const x=X();return !x||x.me!==undefined},v=>mine(v));
+const TL=mkTM("nfld",()=>{const x=X();return !x||!x.ld||x.ld.me!==undefined},v=>ldMine(v));
 /* DAYQ-NOTURN (law 11, the card ⇄ queued-scene family of Q-SOFTLOCK / dqNewsPass): a flip that is only QUEUED (nothing of it on screen, no scene
    job running) and that the kit queue cannot start now (j93 kmFree false: a host / end card up; kmRankWait: a rank card waits in Q first) never
    holds a card — the card is painted (no choice put up early: showChoice stays with step()), and the flip plays once the queue frees. Without
@@ -292,7 +302,7 @@ if(typeof showModal==="function"){const sm0=showModal;showModal=function(){
  try{const x=S&&nfOn()?X():null;if(x&&x.st==="open"&&x.me===undefined&&!x.dlg&&!(typeof window.dqNewsPass==="function"&&window.dqNewsPass())){if(scene()){if(!window.__bot&&!cfStuck())return}else showChoice()}}catch(e){console.error(e)}
  /* the choice is due but the flip scene still plays: no other dialog opens under / over it (a card queued before the flip, a reward, a rumour);
     step() puts the choice up the moment the scene closes and the rest follow it (night-final #7) */
- const r=sm0.apply(this,arguments);try{if(Q[0]&&Q[0].pid==="nfch"&&!$("modal").hidden)TM.start()}catch(e){}return r}}
+ const r=sm0.apply(this,arguments);try{if(Q[0]&&Q[0].pid==="nfch"&&!$("modal").hidden)TM.start();if(Q[0]&&Q[0].pid==="nfld"&&!$("modal").hidden)TL.start()}catch(e){}return r}}
 /* everyone has chosen: ONE resolve (host / single player) */
 function resolveAll(){const x=X();if(!x||x.st!=="open")return;x.st="done";sleep();
  const t=tonightOf();if(!t||(typeof ntTaken==="function"&&ntTaken())){finish();return}
@@ -313,7 +323,38 @@ function resolveAll(){const x=X();if(!x||x.st!=="open")return;x.st="done";sleep(
  gres(out,t===f?x.def:null);
  if(t===S&&!won)sealMe();   /* she kept her own flipped night */
  if(S.tonight==="me"&&!won&&x.ksp&&S.nfN!==day()&&!Q.some(m=>m.pid==="ksp")){try{pushDil(mkP("ksp"),"Kính sự phòng báo tin")}catch(e){console.error(e)}}
+ if(!won||won.w!=="me")ldAsk(x);   /* NIGHT-TWOWAY: her try on an NPC night of the tuần (not when she has just won the played tối) */
  finish()}
+/* ---------- 2c. NIGHT-TWOWAY (law 1, owner 30/11 ~06:20Z): HER choice on an NPC night of the tuần ----------
+   The NPCs contest every not-played night of the 10-night ledger (jledger ldSettle → stealPassNF), her own extra nights included, but she was
+   offered a try only when an NPC held the PLAYED tối — and the played tối is HER night whenever she has one (OD:L1392), so she never saw it.
+   Now, when she did not attack on the played tối (she held it, kept it, or sat out), right after that choice she gets the SAME 10-second card
+   (attOpts: Tranh sủng · Chặn ngự giá · Thôi, same odds / gains / losses, no khắc, no Sức) for the tuần's first NPC night she could serve
+   (jledger ldMineDay). Her try joins that night's ONE NPC batch (ldContestMe → stealPassNF me), resolved at once: the true line goes to the
+   Sổ ghi; a won night is written to the book as hers (ldSettle: «ngươi được lật thẻ thêm một đêm», its gains, its conception roll).
+   Solo / host only: a co-op room's ledger nights are settled per seat (jledger room() → ldMineDay −1); the played tối stays two-way there. */
+function ldAsk(x){try{if(x.role==="att"||x.ld||CO()||typeof window.ldMineDay!=="function")return;const i=window.ldMineDay();if(i<0)return;
+ const L=window.ldNow&&window.ldNow();const e=L&&L.days[i];const t=e&&entOf(e.w);if(!t)return;
+ x.ld={i,w:e.w,d:e.d};const E=B().choice.ms,nm=`${e.d<=10?"mồng ":"ngày "}${e.d}`;
+ const h=`<p>Đêm ${nm}, thẻ bài của ${NM(t)} được lật. Ngươi có ra tay giành đêm ấy không?</p><p class="nfcd">${typeof kitCoopClock==="function"?kitCoopClock({left:E,len:E}):""}</p>`;
+ Q.unshift({t:"Kính sự phòng",h,opts:attOpts(t,ldMine,ldX),who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,act:1,pid:"nfld",pp:{d:day(),i}})}catch(e){console.error(e)}}
+/* law 3: what a WON ledger night really gives (not the played tối's night): the not-played night's gains BAL.nt.extraFx (jledger gain, the same
+   for every woman), the mode's own win BAL.steal.m[mode].win, the conception roll of that night (conceiveCh × BAL.nt.concF while the ledger runs), and
+   the steal's toll on the holder (stealKem) */
+function ldX(t,mode){const M=(BAL.steal.m||{})[mode]||{},F=(BAL.nt&&BAL.nt.extraFx)||{};let c=0;try{c=conceiveCh(S)}catch(e){}
+ const pw=n=>n==null||n>=100?"":` (${word(n)})`;const g=[];if(F.sung)g.push(`Sủng +${F.sung}${pw(F.sungP)}`);if(F.an)g.push(`Ân tình +${F.an}${pw(F.anP)}`);
+ const w=M.win&&Object.keys(M.win).length?` · thêm ${fmt(M.win)}`:"";
+ return `Hoàng thượng sang cung ngươi đêm ấy: ${g.join(", ")||"không thêm gì"}${w}${S.preg?"":` · có thai: ${typeof chanceW==="function"?chanceW(c):word(c)}`} · kèm: ${stealKem(t,mode)}`}
+function ldMine(v){const x=X();const z=x&&x.ld;if(!z||z.me!==undefined)return;z.me=VALID(v);TL.stop();if(!z.me||z.me==="keep"){z.me=null;return}
+ z.mg=1;if(typeof window.nfLdGame==="function")window.nfLdGame(z.me,()=>ldGo(z));else ldGo(z)}
+function ldGo(z){z.mg=0;
+ try{const r=window.ldContestMe(z.i,z.me);if(!r)return;const my=(r.res||[]).find(q=>q.w==="me");const best=(r.res||[]).find(q=>q.won);
+  z.won=r.holder===S?1:0;
+  if(my)log(`Ngày ${r.d}: ${String(my.txt||"").trim()}`);
+  if(best&&best.w!=="me"&&(S.mat||0)>=2)log(`Ngày ${r.d}: ${String(best.txt||"").trim()}`);
+  if(z.won&&typeof kitLine==="function"&&!window.__bot)kitLine(`Đêm ${r.d<=10?"mồng ":"ngày "}${r.d}: Hoàng thượng sang cung ngươi`,4000);
+  try{render()}catch(e){}}catch(e){console.error(e)}}
+window.nfLdMine=ldMine;
 /* co-op: the friend's own result goes back to her seat (she applies her own Sủng and plays her own night) */
 function gres(o,def){try{const f=friend();if(!f)return;const r=o&&o.res&&o.res.find(z=>z.w===f.id);
  S.nfG={d:day(),L:r?[{k:"flip",won:r.won,mode:r.mode,lost:r.lost,txt:(()=>{const s=String(r.txt||""),p=NMc(f);return p&&s.startsWith(p)?"Ngươi"+s.slice(p.length):s})()/* her name → "Ngươi" (exact prefix: a name has 2-4 words) */,tie:r.tie||null}]:[],def:def||null}}catch(e){}}
@@ -325,6 +366,7 @@ const showSoon=()=>{if(window.__bot)return;setTimeout(()=>{try{if(S&&Q.length&&$
 /* after the choice and its dialogs, the seat runs its night step again (co-op: through the room's allowN gate; the room's night `go` ran
    nextBuoi once). Single player: only when her own night is not playing (jnight ends that day itself). */
 function rerun(){if(RR!==day()||!S||S.dead||Q.length||S.mg||(S.buoi||0)<B4()||(guest()&&S.nfFin!==day())||scene())return;
+ {const x=X();if(x&&x.ld&&x.ld.mg&&typeof window.stealMgBusy==="function"&&window.stealMgBusy())return}   /* NIGHT-TWOWAY: her ledger-night game is on */
  const x=X();if(!guest()&&x&&x.st!=="done")return;if(!CO()&&S.nfN===day())return;
  RR=null;
  setTimeout(()=>{try{if(!S||S.dead||Q.length||S.mg||(S.buoi||0)<B4())return;
