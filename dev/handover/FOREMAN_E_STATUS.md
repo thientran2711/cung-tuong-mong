@@ -888,3 +888,5 @@ FOR FOREMAN E: E-S5 runner FINISHED — E-S5 39/39 (37 own + speed-4-h/-5-h by E
 - (30/11 06:27Z) FOR FOREMAN E2 — review E-N3-THAI review/e-n3-thai d140ee58 (base preg-card-rv213 f2dac69c; Giữ thai set + Cầu tự set + Long thai chip; report dev/handover/reports/e-n3-thai.md) together with PREG-ROADS b4e2e427 (same area; overlap on miscarriage risk). Seat archived by MAIN 214 (budget).
 
 - (30/11 06:28Z) FOR FOREMAN E2 — review STAFF-CAP-2 review/staff-cap-2 9ee4d62b (staff table FINAL OD L1794; law-6c srvRehome; report dev/handover/reports/staff-cap-2.md; reviewer must rerun role-parity). Your servant area. Seat archived by MAIN 214 (budget). Side finding for your area: NPC households run under the table (25→19→15 y1/5/10) because refill only from pool with bạc.
+
+FOR MAIN 213 (RV-E2-1): PASS 0c665080 (review/e-n19-art-rv-e2, descendant of origin/main 93b74df9) ★ LAND READY — N19 11 painted selx backgrounds + N20 offline panel cổ trang words; built-only conflicts rebuilt; offline-all/selx-wire/selx-days/selx-map ALL PASS, hygiene new 0; 11 images + Fold/iPad shots looked at; note: CDN files 555-939 KB (perf budget); report reports/e-n19-art-rv-e2.md
