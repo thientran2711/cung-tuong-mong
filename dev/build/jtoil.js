@@ -708,6 +708,9 @@ function toilLit(r){const g=toilGest(r);let l=String(r.line||"");if(!g)l=l.charA
    the result card keeps the short facts (kShort) */
 function toilReact(r){if(r&&r.k==="rival-tease"&&r.host&&typeof r.host==="object"&&!mockOK(r.host,S)){try{if(r.line)log(`<span class="past">${r.line}</span>`)}catch(e){}return}/* rank respect: no mocking dialog from a lower rank (the effect stays) */try{if(r.say==null)r.say=toilSay(r.k,Object.assign({host:r.host},r.ctx));toilGest(r);if(r.s0!=null)kLitLog(r.s0,r.g)}catch(e){}TOIL_POP.push(r);clearTimeout(TOIL_POPT);TOIL_POPT=setTimeout(toilFlush,0)}
 /* a host's regard moves for person p (default her): Thái hậu → p.th, Hoàng thượng → Sủng ±1, a consort → thiện cảm (NPCs: the same rows on their own record) */
+/* review/event-cull (law 3): what toilBack(host, n) really moves for her, in words + the BAL number */
+function toilBackW(host,n){if(!n)return"";const sg=n>0?"+":"−",a=Math.abs(n);if(host==="th")return `Thái hậu: thiện cảm ${sg}${a}`;
+ if(host==="emp")return `Sủng ${sg}${BAL.eff.jtoil.empSung}`;return `${host&&typeof host==="object"?host.n:"nàng ta"}: thiện cảm ${sg}${a}`}
 function toilBack(host,n,p){if(!n)return;if(p&&p!==S){if(host==="th")spAdd(p,"th",n);else if(host==="emp")ap(p,{sung:n>0?BAL.eff.jtoil.empSung:-BAL.eff.jtoil.empSung});else if(host&&host!==p)affAdd(host,p,n);return}
  if(host==="th")apply({th:n});else if(host==="emp")apply({sung:n>0?BAL.eff.jtoil.empSung:-BAL.eff.jtoil.empSung});else if(host&&host!==S)affAdd(host,S,n)}
 /* the answer to a reaction to one's look (Xin lỗi / Cười trừ / Đáp lại / Đáp trả gay gắt): ONE function for her (the dialog below) and for an NPC (jagtoil, G11).
@@ -717,10 +720,14 @@ function toilAns(p,r,c){const B=BAL.toil;if(c==="sorry"){toilBack(r.host,Math.ce
   if(me)apply({danh:B.harshDanh,duc:B.harshDuc});else ap(p,{danh:B.harshDanh,duc:B.harshDuc});return false}
  if(!me)ap(p,{suc:B.replySuc})/* replySuc = the Sức change (main: −2); her own is the option fx */;if(roll(B.replyWin)){if(me)apply({danh:B.replyDanh});else ap(p,{danh:B.replyDanh});return true}
  toilBack(r.host,-B.replyLose,p);if(r.v){if(me)ghenUp(r.v,B.replyGhen,"bị ngươi đáp lời không nể",S);else affAdd(r.v,p,-B.replyGhen)}return false}
+function toilPraiseCard(r){return r.n<0||(typeof toilRxOpts==="function"&&(()=>{try{return toilRxOpts(r).length>0}catch(e){return false}})())}
 function toilFlush(){if(!TOIL_POP.length||!S||S.dead)return;const L=TOIL_POP.splice(0).sort((a,b)=>Math.abs(b.n)-Math.abs(a.n));const top=L.slice(0,BAL.toil.popMax),rest=L.slice(BAL.toil.popMax);
  top.forEach((r,i)=>{const more=i===top.length-1&&rest.length?`<p class="past">Còn: ${rest.map(x=>`${x.name||toilWho(x.host)} — ${x.line}`).join(" · ")}.</p>`:"";
   /* save-unseen-lists r4 (LAW 11 / 6c): each reaction card (thỉnh an / the crowd, also at the turn of a buổi) is BUILT by a registered generator from
      the reaction record (plain data, the host / consort as ids; its line was drawn before) — written into the sổ and made again on load */
+  /* review/event-cull (owner 30/11 ~02:50Z, law 3): a praise with no real answer (jtoilr «Tặng lại» / «Hỏi bí quyết» need a giver she can thank)
+     changes nothing more after the tap → no card; ONE Sổ ghi line names the change already made (r.line: the real numbers) */
+  if(!toilPraiseCard(r)){try{log(`${TOIL_EV[r.k]||"Dung nhan"}: ${toilLit(r)}${more?" "+plain(more):""}`)}catch(e){}return}
   const r1=Object.assign({},r);delete r1.who;toilPopCard(r1,more)});
  try{render()}catch(e){}}
 const toilPopCard=rcpReg("toilPop",(r,more)=>{if(!r||!S)return null;r=Object.assign({},r);if(r.host&&typeof r.host==="object"&&r.host.alive===false)return null;
@@ -732,15 +739,15 @@ const toilPopCard=rcpReg("toilPop",(r,more)=>{if(!r||!S)return null;r=Object.ass
   const nm=r.name||who,boss=r.host==="th"||r.host==="emp"||(r.host&&r.host.queen),them=lv=>lv?nm:boss?"bề trên":"nàng ta";
   const peer=bad&&!boss&&r.host&&r.host!=="th"&&r.host!=="emp";/* mocked / envied by a consort: she answers, she does not apologise (owner 17/11 06:30Z); a scolding from above keeps "Xin lỗi" */
   const opts=peer?[
-    {n:"Cười cho qua",fx:{},hideOut:true,hint:"cho qua, không đổi gì",risk:"an toàn",go:()=>{log("Ta mỉm cười cho qua, như chẳng nghe thấy.")}},
-    {n:"Đáp lại khéo",fx:{suc:BAL.toil.replySuc},p:BAL.toil.replyWin,hideOut:true,hint:lv=>lv?`đáp khéo thì Danh +, ${KIT_ODDS[oddsLv(BAL.toil.replyWin)]}, hỏng thì ${nm}: thiện cảm −${r.v?", nàng ta: ghen +":""}`:"Danh +, hoặc thiện cảm −",risk:"có rủi ro",go:()=>{if(toilAns(S,r,"reply"))log(`Ta đáp lại khéo léo, ${nm} đỏ mặt, người nghe gật gù.`);else log("Ta đáp lại, không khí càng gượng.")}},
-    {n:"Đáp trả gay gắt",fx:{},p:BAL.toil.harshWin,hideOut:true,hint:lv=>lv?`đáp thẳng thì ${nm} nể ta hơn hoặc oán ta hơn; nàng ta chắc kém quý ta đi, hỏng thì mất danh, mất đức`:"đáp thẳng, mất chút thiện cảm; có thể được nể, cũng có thể mất lòng",risk:"có rủi ro",go:()=>{if(toilAns(S,r,"harsh"))log(`Ta đáp trả thẳng thừng; ${nm} cứng họng, không dám trêu nữa.`);else log(`Ta đáp trả gay gắt, ai nghe cũng chê ta nóng nảy.`)}},
-    {n:"Im lặng lui đi",fx:{},hideOut:true,hint:"lặng lẽ rời đi, không đổi gì",risk:"an toàn",go:()=>{log("Ta im lặng quay đi, không đáp lời.")}}]
+    {n:"Đáp lại khéo",fx:{suc:BAL.toil.replySuc},p:BAL.toil.replyWin,hideOut:true,hint:lv=>`Được (${KIT_ODDS[oddsLv(BAL.toil.replyWin)]}): Danh +${BAL.toil.replyDanh} · Mất nếu hỏng: ${toilBackW(r.host,-BAL.toil.replyLose)}${r.v?`, ${lv?nm:"nàng ta"}: ghen +${BAL.toil.replyGhen}`:""}`,risk:"có rủi ro",go:()=>{if(toilAns(S,r,"reply"))log(`Ta đáp lại khéo léo, ${nm} đỏ mặt, người nghe gật gù.`);else log("Ta đáp lại, không khí càng gượng.")}},
+    {n:"Đáp trả gay gắt",fx:{},p:BAL.toil.harshWin,hideOut:true,hint:lv=>`Mất: ${toilBackW(r.host,-BAL.toil.harshAff)} · Được (${KIT_ODDS[oddsLv(BAL.toil.harshWin)]}): Danh +${BAL.toil.replyDanh}${r.v?`, ghen −${BAL.toil.harshGhen}`:""} · hỏng: Danh ${BAL.toil.harshDanh}, Đức ${BAL.toil.harshDuc}`,risk:"có rủi ro",go:()=>{if(toilAns(S,r,"harsh"))log(`Ta đáp trả thẳng thừng; ${nm} cứng họng, không dám trêu nữa.`);else log(`Ta đáp trả gay gắt, ai nghe cũng chê ta nóng nảy.`)}},
+    {n:"Thôi",fx:{},hideOut:true,go:()=>{}}/* review/event-cull: the kit ✕ (KIT 32.10) — the old «Cười cho qua / Im lặng lui đi / Cười trừ» roads changed nothing */]
   :bad?[
-    {n:"Xin lỗi",fx:{},hideOut:true,hint:lv=>`${them(lv)} nguôi giận phần nào`,risk:"an toàn",go:()=>{toilAns(S,r,"sorry");log(`Ta cúi đầu nhận lỗi; ${r.name||who} nguôi giận phần nào.`)}},
-    {n:"Cười trừ",fx:{},hideOut:true,hint:"cho qua, không đổi gì",risk:"an toàn",go:()=>{log("Ta cười trừ cho qua.")}},
-    {n:"Đáp lại",fx:{suc:BAL.toil.replySuc},p:BAL.toil.replyWin,hideOut:true,hint:lv=>lv?`đáp khéo thì Danh +, ${KIT_ODDS[oddsLv(BAL.toil.replyWin)]}, hỏng thì ${nm}: thiện cảm −${r.v?", nàng ta: ghen +":""}`:"Danh +, hoặc thiện cảm −",risk:"có rủi ro",go:()=>{if(toilAns(S,r,"reply"))log("Ta đáp lại khéo léo, người nghe gật gù.");else log("Ta đáp lại, không khí càng gượng.")}}]
-   :[{n:r.host==="emp"||r.host==="th"||(r.host&&r.host.queen)?"Tạ ơn":"Cảm tạ",fx:{},hideOut:true,hint:"nhận lời khen, không đổi gì",risk:"an toàn",go:()=>{}}];
+    {n:"Xin lỗi",fx:{},hideOut:true,hint:lv=>`Được: ${them(lv)} nguôi giận, ${toilBackW(r.host,back)}`,risk:"an toàn",go:()=>{toilAns(S,r,"sorry");log(`Ta cúi đầu nhận lỗi; ${r.name||who} nguôi giận (${toilBackW(r.host,back)}).`)}},
+    {n:"Đáp lại",fx:{suc:BAL.toil.replySuc},p:BAL.toil.replyWin,hideOut:true,hint:lv=>`Được (${KIT_ODDS[oddsLv(BAL.toil.replyWin)]}): Danh +${BAL.toil.replyDanh} · Mất nếu hỏng: ${toilBackW(r.host,-BAL.toil.replyLose)}${r.v?`, ${lv?nm:"nàng ta"}: ghen +${BAL.toil.replyGhen}`:""}`,risk:"có rủi ro",go:()=>{if(toilAns(S,r,"reply"))log("Ta đáp lại khéo léo, người nghe gật gù.");else log("Ta đáp lại, không khí càng gượng.")}},
+    {n:"Thôi",fx:{},hideOut:true,go:()=>{}}/* review/event-cull: the kit ✕ (KIT 32.10) — the old «Cười cho qua / Im lặng lui đi / Cười trừ» roads changed nothing */]
+   :toilPraiseCard(r)?[{n:"Thôi",fx:{},hideOut:true,go:()=>{}}/* the kit ✕: «Tạ ơn / Cảm tạ — không đổi gì» was a no-change road; jtoilr adds the real answers */]:[];
+  if(!opts.length)return null/* a praise with no real answer never reaches a card (toilFlush logs it) */;
   const m={t:TOIL_EV[r.k]||"Dung nhan",who:r.who,h,opts,hideOut:true,toilEv:r.k,art:`img/ev-toil-${r.k}.webp`/* banner by ab06, 640×480 */};Q.push(m);return m});
 /* hook the three places that apply a reaction */
 (function(){const ap1=aaThieuLeApply;aaThieuLeApply=function(host,f0){const L=leAttire(S,"",host);const s0=S.logSeq||0;const r=ap1.apply(this,arguments);try{const t=L.toil;const f=f0||L.delta;const n=f.aff||0;
