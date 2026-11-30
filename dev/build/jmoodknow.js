@@ -146,7 +146,7 @@ function mckMorning(){if(!mckOn()||!S||S.dead)return;let L=[];try{L=mckLeak()}ca
  try{mckPrune(S.mck);mckPrune(S.mckPub);if(mckWorld())for(const v of rivals||[])if(v&&v.mck)mckPrune(v.mck)}catch(e){}
  if(!L.length)return;const line=L.join(" ");try{log(line)}catch(e){}
  try{const m=Q.find(x=>x&&/^Tin trong cung/.test(x.t||"")&&typeof x.h==="string");if(m)m.h+=`<p>${line}</p>`;else Q.push({t:"Tin trong cung buổi này",kind:"news",h:`<p class="past">${when()}</p><p>${line}</p>`})}catch(e){}}
-(function(){if(typeof endTurn!=="function")return;const e0=endTurn;endTurn=function(){const r=e0.apply(this,arguments);try{mckMorning()}catch(e){console.error(e)}return r}})();
+(function(){if(typeof endTurn!=="function")return;const e0=endTurn;endTurn=function(){const d0=S?wk():null;const r=e0.apply(this,arguments);/* NOTICE-ORDER (law 11): the day really turned — jnf's first «Sang ngày mới» press only turns the card (flip + choice) and returns; that held press is not a new day */try{if(S&&wk()!==d0)mckMorning()}catch(e){console.error(e)}return r}})();
 /* ---------- the knowing routes that already exist ---------- */
 /* scouting / servants' reports / info sellers: the mood cause is one more TRUE j78 fact about a consort (picked by intelLearn, sold by knSellNews) */
 (function(){if(typeof j78facts!=="function")return;const f0=j78facts;j78facts=function(v){const F=f0.apply(this,arguments);try{if(!mckOn()||!v||v===S)return F;const e=emoGet(v);if(e.k==="binh"||!e.why)return F;

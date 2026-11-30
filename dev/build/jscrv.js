@@ -154,11 +154,30 @@ function scrvPlaceDest(d){return !!d&&!["event","board","scene","tab"].includes(
 /* 97.7 IDLE PREFETCH (MAIN 118, 24/11): once a view is settled, the room pictures of the places one walk away (nearest KIT_SCRV.pre,
    by travel time, reachable now) are fetched + decoded one at a time when the device is idle, so most moves find them ready (no veil). */
 let SCRV_PRE_T=0;
-function scrvPrefetch(){clearTimeout(SCRV_PRE_T);SCRV_PRE_T=setTimeout(()=>{try{if(!KIT_SCRV.pre||typeof S==="undefined"||!S||S.dead||typeof places!=="function"||typeof SCIMG!=="object")return;
+/* PREFETCH-2 (MAIN 209, owner wider rec via WHITE-VEIL-2): her NEXT-WALK places = the nearest KIT_SCRV.pre by travel (her Dư đồ neighbours) + her own palace
+   («home», always: she walks back there most). For each one the idle queue now warms what that view will REALLY show, asked of the game's own resolvers (nothing re-built):
+   (1) the room picture: scrvPlaceRooms(L) swaps S.place in ONE synchronous pass of jres resApply + j94 scnSync and reads SCIMG (a consort palace = that consort's own
+       painted room, her palace = her own room; the old code read SCIMG[sc] of the CURRENT view: every r<N> palace warmed the shared stand-in, «home» warmed nothing);
+   (2) the place glyph (jact kitPlaceIcon) and (3) the people expected there (S.where): their figure (j90 kitFigOf, the 900 file) + face / frame / crest
+       (mdH(pFaceOf(rp(v)))), and at home her household (homePeople). Rooms of every place first (nearest first), then glyphs + people; at most KIT_SCRV.preN pictures
+   per settled view (BAL.kscrv.preN, law 4); one at a time on idle; stops when a veil runs (SCRV_RUN). Test: node dev/test/prefetch2.js [root] fold,ipadAir */
+const SCRV_URLRE=/(?:https?:\/\/[^"'\s()]+?\/)?img\/[^"'\s()&]+?\.webp/g;
+function scrvUrlsOf(h){const o=[];try{String(h||"").replace(SCRV_URLRE,m=>{o.push(/^https?:/.test(m)?m:(typeof IMG_U==="function"?IMG_U(m):m));return m})}catch(e){}return o}
+function scrvPlaceRooms(L){const o=[];if(!S||!L.length)return o;const here=S.place,snap=Object.assign({},SCIMG);const re=()=>{try{if(typeof resApply==="function")resApply();if(typeof scnSync==="function")scnSync()}catch(e){}};
+ try{for(const k of L){let f="";try{S.place=k;re();const P=placeOf(k);f=(P&&SCIMG[P.sc])||""}catch(e){}o.push(f?"img/"+f+".webp":"")}}
+ finally{S.place=here;re();for(const k in SCIMG)if(!(k in snap))delete SCIMG[k];Object.assign(SCIMG,snap)/* SCIMG exactly as before (the view's painters read it; jres re-applies at every render anyway) */}return o}
+function scrvPlacePeople(k){const o=[];const add=p=>{try{if(!p)return;if(typeof kitFigOf==="function")o.push(...scrvUrlsOf(kitFigOf(p)));if(typeof mdH==="function"&&typeof pFaceOf==="function")o.push(...scrvUrlsOf(mdH(pFaceOf(p))))}catch(e){}};
+ try{const W=S.where||{};if(k==="home"){if(typeof homePeople==="function")for(const p of homePeople())add(p)}
+  else{for(const v of (typeof liveRivals==="function"?liveRivals(true):[]))if(W[v.id]===k)add(typeof rp==="function"?rp(v):v);if(W.emp===k&&S.emp)add(S.emp)}}catch(e){}return o}
+function scrvPrefetch(){clearTimeout(SCRV_PRE_T);SCRV_PRE_T=setTimeout(()=>{const idle=window.requestIdleCallback||(f=>setTimeout(f,200));idle(()=>{try{if(SCRV_RUN)return;if(!KIT_SCRV.pre||typeof S==="undefined"||!S||S.dead||typeof places!=="function"||typeof SCIMG!=="object")return;
   const here=S.place;const L=places().map(p=>p.k).concat(["home"]).filter(k=>k&&k!==here).map(k=>{let t=99;try{t=travel(here,k)}catch(e){}return [k,t]})
-   .filter(([k,t])=>{try{return typeof walkOk!=="function"||walkOk(t)}catch(e){return true}}).sort((a,b)=>a[1]-b[1]).slice(0,KIT_SCRV.pre);
-  const U=[...new Set(L.map(([k])=>{try{const f=SCIMG[placeOf(k).sc];return f?scrvAbs("img/"+f+".webp"):""/* FLIGHT-OFFLINE A3: no IMG_BASE+ here — assemble.py already turns the quoted "img/" into the CDN base; IMG_BASE+ doubled it («https://cdn/https://cdn/img/…» 404, every neighbour-room prefetch lost, offline each miss walked the SW cache) */}catch(e){return ""}}).filter(u=>u&&!SCRV_OK.has(u)))];
-  const idle=window.requestIdleCallback||(f=>setTimeout(f,200));const next=()=>{if(SCRV_RUN||!U.length)return;const u=U.shift();idle(()=>scrvWaitUrl(u).then(next),{timeout:4000})};next();KIT_SCRV.stat.pre=(KIT_SCRV.stat.pre||0)+U.length}catch(e){}},1500)}
+   .filter(([k,t])=>{try{return typeof walkOk!=="function"||walkOk(t)}catch(e){return true}}).sort((a,b)=>a[1]-b[1]).slice(0,KIT_SCRV.pre).map(([k])=>k);
+  if(here!=="home"&&!L.includes("home"))L.push("home");/* her own palace, always */
+  const R=scrvPlaceRooms(L),G=[],F=[];/* FLIGHT-OFFLINE A3: no IMG_BASE+ here — assemble.py already turns the quoted "img/" into the CDN base; IMG_BASE+ doubled it («https://cdn/https://cdn/img/…» 404) */
+  for(const k of L){try{if(typeof kitPlaceIcon==="function")G.push(...scrvUrlsOf(kitPlaceIcon(k)))}catch(e){}F.push(...scrvPlacePeople(k))}
+  const n=KIT_SCRV.preN==null?30:+KIT_SCRV.preN;
+  const U=[...new Set(R.concat(G,F).filter(Boolean).map(scrvAbs))].filter(u=>!SCRV_OK.has(u)&&!SCRV_KEEP.has(u)).slice(0,n);
+  const S0=S;const next=()=>{if(SCRV_RUN||!U.length||S!==S0)return;/* a new life (S replaced) drops the old plan */const u=U.shift();idle(()=>scrvWaitUrl(u).then(next),{timeout:KIT_SCRV.preIdle||800})};/* preIdle: a busy page (buổi fx, Pixi) never starves the queue; each step is one Image (decode is off the main thread) */for(let i=Math.max(1,KIT_SCRV.preLanes||1);i>0;i--)next();/* preLanes queues side by side (nearest rooms first) */KIT_SCRV.stat.pre=(KIT_SCRV.stat.pre||0)+U.length;KIT_SCRV.stat.preL=L}catch(e){}},{timeout:4000})},1500)}/* the plan itself (≈10–15 ms at 4× CPU) also runs on idle, never inside a tap */
 /* veil at once (before building a new view); kitScreenVeilDone() = reveal as soon as the built view's pictures are decoded */
 function kitScreenVeil(dest){SCRV_HOLD=1;scrvEl(dest);SCRV_RUN={t0:performance.now(),hold:1}}
 function kitScreenVeilDone(root,dest){SCRV_HOLD=0;SCRV_RUN=null;scrvKeyNow();return kitScreenVeilUntil(root||document.body,dest).then(v=>{if(!v)scrvReveal();return v})}

@@ -14,7 +14,7 @@ Object.assign(BAL,{eff:{
  j2:{start:35,go:9,go_3:-20,run:-15,fondGo:8,hpGo:30,hpGo_2:25},
  j20:{bacQueenRewards:20},
  j21:{top:-3,meTop:1},
- j22:{evGo:1,evAffairMonth:3,evAffairMonth_2:2,evTop:2,evTop_2:3,evTop_3:2,sucGo:-20,sucL:-30,sucTryst:12},
+ j22:{/* PREG-CARD law 4: the tryst cards' typed numbers (abortBac «Uống thuốc phá thai», kspBac / kspDanh «Hối lộ Kính sự phòng sửa sổ») */abortBac:30,kspBac:80,kspDanh:5,evGo:1,evAffairMonth:3,evAffairMonth_2:2,evTop:2,evTop_2:3,evTop_3:2,sucGo:-20,sucL:-30,sucTryst:12},
  j23:{evTop:1,talArtMonth:1},
  j24:{go:20,go_2:-5,go_3:12,go_4:-6,approachOne:3,go_5:-10,go_6:-15,go_7:5,go_8:-3,evTop:1,loyalGo:15,loyalGo_2:10,loyalGo_3:3,loyalJudgeServ:5,loyalJudgeServ_2:1,loyalJudgeServ_3:25,loyalJudgeServ_4:5,loyalJudgeServ_5:5,loyalJudgeServ_6:1,loyalJudgeServ_7:15,loyalJudgeServ_8:2,loyalJudgeServ_9:6,bacTop:40,ducJudgeServ:-3,bacApproaches:20,bacTop_2:-20},
  j25:{go:10,go_2:-3,evTop:1,hpKidAct:10,fondKidAct:8,sungKidAct:2,sucKidAct:-5/* r3 sg-card: kid greet Sức (was typed on card + apply) */},

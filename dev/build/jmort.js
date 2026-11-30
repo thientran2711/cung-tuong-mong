@@ -156,7 +156,7 @@ window.mortKill=function(p,why){return kill(p,why,kidSet())};
 /* treatment of the omen illness: switch 3 (care) — 0: the lifespan holds, thuốc chỉ đỡ đau; 1: a cure adds careAdd years once per careMax */
 (function(){const t0=treat;treat=function(p,way){const i=p&&p.ill;if(!M.on||!(i&&i.mort))return t0.apply(this,arguments);
  if(!M.life.care||(p.thoX||0)>=M.life.careMax){ap(p,{suc:M.life.cureSuc});return "Thái y lắc đầu: tuổi trời đã định, thang thuốc chỉ giúp bớt đau. "}
- if(roll(way==="ty"?M.life.cureTy:M.life.cureOther)){const add=Math.min(M.life.careAdd,M.life.careMax-(p.thoX||0));p.thoX=(p.thoX||0)+add;p.tho+=add;p.ill=null;return `${NMc(p)} qua cơn nguy, sức khỏe hồi lại. `}return "Bệnh chưa thuyên giảm. "}})();
+ if(roll(way==="ty"?M.life.cureTy:M.life.cureOther)){const add=Math.min(M.life.careAdd,M.life.careMax-(p.thoX||0));p.thoX=(p.thoX||0)+add;p.tho+=add;p.ill=null;return `${NMc(p)} qua cơn nguy, sức khỏe hồi lại. `}ap(p,{suc:M.life.cureSuc});/* ILL-ROOT (law 3): a missed treatment still eases the pain */return `Chưa qua cơn nguy, nhưng thang thuốc giúp bớt đau (Sức +${M.life.cureSuc}). `}})();
 /* switch 3, care=1 (owner 16/11: care lengthens life only a little, HARD CEILING careMax years in all; số trời decides the rest; care counts
    only while kept up, and it lowers illness risk a bit). careN(p) = sources kept up now: Sức ≥ careSuc, a thái y of her own (doctor), Y thuật ≥ 2.
    Each new year: each source gives careP % for +1 year (total never above careMax); a year with no source and Sức < careLapse takes one
@@ -171,7 +171,7 @@ function careN(p){return p?(p.suc>=M.life.careSuc?1:0)+(p.doctor?1:0)+(p.arts&&p
 (function(){if(typeof j76sleep!=="function")return;const s0=j76sleep;j76sleep=function(p){const r=s0.apply(this,arguments);if(!M.on||!p||(typeof khB==="function"&&khB()))return r;/* folded into the Sức khỏe ceiling (jkh, owner 16/11 18:05Z: age acts through Sức max only) */const a=ageOf(p)||20;return a>M.tired.from?Math.max(M.tired.min,r-Math.floor((a-M.tired.from)/M.tired.per)):r}})();
 /* grief: losing her child weighs on her health (illness easier for griefMo months) */
 (function(){const k0=kidDie;kidDie=function(k,why,mine){if(mine&&S)S.mortGrief=M.griefMo;return k0.apply(this,arguments)}})();
-(function(){const p0=illMonthP;illMonthP=function(p){if(p===S&&S.mortGrief>0){S.mortGrief--;if(!illOf(S)&&roll(M.griefIll))return catchIll(S,"tambenh")+p0.apply(this,arguments)}return p0.apply(this,arguments)}})();
+(function(){const p0=illMonthP;illMonthP=function(p){if(p===S&&S.mortGrief>0){S.mortGrief--;if(!illOf(S)&&roll(M.griefIll)){const r=catchIll(S,"tambenh");const j=illOf(S);if(j&&j.k==="tambenh"&&!j.root)j.root="tang";/* ILL-ROOT */return r+p0.apply(this,arguments)}}return p0.apply(this,arguments)}})();
 /* ================= BIRTH (owner 16/11 approved: stillbirth, newborn death, hard birth survived, "giữ mẹ hay giữ con" = the Emperor's choice) =========
    Same rule for her and every NPC consort. The old death roll of birthP (roll birthRisk) is taken over here: birthRisk is set to 0 inside birthP. */
 function sonsAlive(){try{return allKids().filter(([k])=>k.alive&&k.sex==="m").length}catch(e){return 1}}

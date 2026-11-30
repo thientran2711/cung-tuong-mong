@@ -67,15 +67,21 @@ function prGive(p,L){const E=[];p.inv=p.inv||[];for(const [k,n,kind] of L)for(le
    rank's table BAL.promo.cap (capOf) — every missing place, not only the one the step adds (a servant who died, rose, was moved or sent away
    earlier left a hole the old one-per-step rule never filled). Same rule for her and every NPC consort. Each new servant is a real person
    Nội vụ phủ sends: one from its pool (takeFromPool), else a new face (mkServ, while the face list has room), else one moved from the
-   lowest-ranked other household below this rank (never her household for an NPC). Returns the servants placed (her: a person reveal each). */
+   lowest-ranked household BELOW this rank (SRV-COUNT2: one rule for her and NPCs, hers included). Returns the servants placed (her: a person reveal each). */
 function prStaff(p){const out=[];try{if(!p||typeof mkServ!=="function")return out;p.staff=p.staff||[];
  for(let g=0;g<12;g++){const [cm,ce]=capOf(p),[m,e]=hhHas(p);if(m>=cm&&e>=ce)break;
   const role=cm-m>=ce-e?"maid":"eunuch";let s=null;
   try{s=typeof takeFromPool==="function"?takeFromPool(role):null}catch(x){}
   if(!s&&roomFor(role))s=mkServ(role);
-  if(!s){const H=(typeof rivals!=="undefined"?rivals:[]).filter(v=>v&&v!==p&&v.alive!==false&&!v.out&&!v.coop&&(p===S||rkOf(v)<rkOf(p))&&(v.staff||[]).some(x=>x.role===role&&!x.coop&&!x.eid)).sort((a,b)=>rkOf(a)-rkOf(b));
-   const v=H[0];if(v){const L=v.staff.filter(x=>x.role===role&&!x.coop&&!x.eid).sort((a,b)=>srk(a)-srk(b));s=L[0];v.staff.splice(v.staff.indexOf(s),1);s.spyFor=null;s.loyal=cl(40+R(21),0,100);s.from=v.id}}
+  if(!s){/* SRV-COUNT2 (MAIN 206 rec, law 1): only from a LOWER-ranked house, the same rule for her and every NPC — so an NPC above her may take
+     one of hers (she is told: prMovedTell); the least trusted goes first (her own eyes and ears, lovers, a servant coming home last, as capTrim) */
+   const H=[S].concat(typeof rivals!=="undefined"?rivals:[]).filter(v=>v&&v!==p&&(v===S?!S.dead&&!S.out&&!(typeof isSrv==="function"&&isSrv()):v.alive!==false&&!v.out&&!v.coop)&&rkOf(v)<rkOf(p)&&(v.staff||[]).some(x=>x.role===role&&!x.coop&&!x.eid)).sort((a,b)=>rkOf(a)-rkOf(b));
+   const v=H[0];if(v){const kp=x=>(x.home?5000:0)+(x.spyFor==="me"?1000:0)+(x.lover?200:0)+(x.loyal||0);const L=v.staff.filter(x=>x.role===role&&!x.coop&&!x.eid).sort((a,b)=>v===S?kp(a)-kp(b):srk(a)-srk(b));s=L[0];v.staff.splice(v.staff.indexOf(s),1);s.spyFor=null;delete s.home;s.loyal=cl(40+R(21),0,100);s.from=v===S?"me":v.id;if(v===S)prMovedTell(s,p)}}
   if(!s)break;if(s.rk==null)s.rk=1;p.staff.push(s);out.push(s);if(p===S)try{if(typeof k61Know==="function")k61Know(s,"Nội vụ phủ đưa đến hầu",true,2)}catch(x){}}}catch(x){console.error("prStaff",x)}return out}
+/* SRV-COUNT2: she is told when Nội vụ phủ moves one of her servants to a higher-ranked consort's house (law 1: the move works both ways) */
+function prMovedTell(s,p){try{const who=typeof NMc==="function"?NMc(p):p.name;log(`Nội vụ phủ điều ${s.name} từ cung ngươi sang hầu ${who}.`);
+ if(typeof kitPanel==="function")kitPanel({kind:"notice",title:"Nội vụ phủ điều người",sub:"Sang hầu cung phẩm cao hơn",subject:pServ(s),facts:[`Nội vụ phủ không còn người, phải điều ${s.name} từ cung ngươi sang hầu ${who}.`],btn:"Đã hiểu"});
+ else Q.push({t:"Nội vụ phủ điều người",who:pServ(s),h:`<p>Nội vụ phủ không còn người, phải điều ${s.name} từ cung ngươi sang hầu ${who}.</p>`,btn:"Đã hiểu"})}catch(e){console.error("prMovedTell",e)}}
 /* ---------- the two screens ---------- */
 function prItemsOf(E){const M=new Map();for(const e of E){const it=typeof kgItem==="function"?kgItem(e):{n:itm(e.k).n,d:"",img:kmItemImg(e.k),tier:kmTierOf(e.k)};
   const key=e.k;if(M.has(key))M.get(key).c++;else M.set(key,Object.assign({c:1},it))}

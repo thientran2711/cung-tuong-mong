@@ -156,7 +156,7 @@ PEND.dhlost=pp=>{const c=typeof loGet==="function"?loGet(pp.id):null;if(!c||c.st
  const O=[];const add=(kind,n,x)=>{const C0=L[kind]||{};if((C0.k&&typeof can==="function"&&!can(C0.k))||(C0.bac&&S.bac<C0.bac))return;O.push({n,fx:{},p:kind!=="soat"&&typeof loOdds==="function"?loOdds(kind,S):undefined/* law 4: loDo rolls loOdds */,j67:`${typeof loCostTxt==="function"?loCostTxt(kind):""} · ${x}`,
   go:()=>{try{if(typeof spend==="function"&&C0.k)spend(C0.k);const r=loDo(kind,S,c);if(r){log(r);Q.push({t:"Tra xét",who:typeof pMe==="function"?pMe():null,h:`<p>${r}</p>`,btn:"Đã hiểu"})}}catch(e){console.error(e)}}})};
  add("cct","Báo Cung Chính ti tra xét","chứng cứ thật mới thành án; báo lên thì ai cũng biết");add("ask","Lặng lẽ hỏi cung nhân","kín đáo, có khi dò ra dấu vết");
- O.push({n:"Để sau",fx:{},j67:`kèm: tra xét sau ở Tư trang › Việc › Đồ thất lạc; không tìm lại được thì Danh -${I().lostDanh}`,go:()=>{}});
+ O.push({n:"Để sau",fx:{},j67:`kèm: vụ thất lạc còn tra xét được sau; không tìm lại được thì Danh -${I().lostDanh}`,go:()=>{}});
  return{who:typeof pMe==="function"?pMe():null,t:`<p><b>${nm}</b> ngự ban của ngươi không còn trong rương.</p><p>Mất ấn tín Hoàng thượng ban là tội không nhỏ. Tra xét ngay, hay âm thầm tìm?</p>`,o:O}};
 function lostTick(){for(const p of people()){if(!alive(p))continue;if(p!==S&&!npcOK())continue;const E=slots(p).filter(e=>isDh(e)&&e.own===pk(p)&&!e.lo);if(!E.length)continue;/* one taker with a reason per owner; each piece is at risk (old: break only on a loss); cd stamped only on a real loss */
   let hit=null;const o=npcWhy("dhTake",{p},()=>{hit=E.find(()=>roll(I().lose))||null;return !!hit});if(o&&hit)window.dhLose(p,hit,o)}}
