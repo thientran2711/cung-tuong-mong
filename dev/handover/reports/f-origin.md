@@ -18,7 +18,7 @@ No conflict found between L1485 and L2020 / later rows: L2020 is about ARTS (3�
 |---|---|
 | jbal2.js | `BAL.start.o` = ONE row per player origin (tt dtq muoi cn nc bd pf td ch thd cnv): sac/tai/tamco [lo,hi], duc, suc, danh, sung, bac, th, hh, thu (td), tin (cnv), best, weak; the BAL.start comment «Start VALUES are LIVE's» overwritten in place (law 14) |
 | j1.js | ORIGINS keep key / name / rank / ally / text only (o / th / hh removed); new `origStartRow(k)` (branch without a row → its origin's row) + `origRoll([lo,hi])` (one R draw) |
-| j2.js start() | every start number from `B0 = origStartRow(o.k)`; `apply(o.o)` gone; the R draws stay in the old order (age, Bạc only for cnv, Tài, Sắc, Tâm cơ) so one seed builds the same world as before |
+| j2.js start() | every start number from `B0 = origStartRow(o.k)`; `apply(o.o)` gone; her own R draws stay in the old order (age, Bạc only for cnv, Tài, Sắc, Tâm cơ), but a seed does NOT build the same world as LIVE: j8 rstats now calls jagent agOrg for every new NPC consort (pick of clan + origin), which takes extra RNG draws, so rival names / stats differ from LIVE for the same seed (F-RV4 note (a)); robot arms are compared statistically, not life by life |
 | j42.js | cnv ORIGINS entry: no o/th/hh; srvInit reads `BAL.start.o.cnv` (tin, Sủng, Danh, Bạc) |
 | jorigins.js / jrd_pt.js / jbal.js / jbalpt.js | ORIGIN_BR.bd / pf keep no start number; `BAL.orig.bd` (o, th) removed, `BAL.orig.pf` keeps only r |
 
@@ -84,6 +84,7 @@ READING: too few lives for a ±10-point verdict either way. LIVE itself reads 20
 Selection only (`dev/measure/selx-fair.js 20`, real 3 days, 4 player profiles) — kept-rate LIVE → branch: skip .35 → .35 · fair .75 → .70 · good .95 → .85 · best 1.00 → 1.00; cut score p50 77 → 78 (NPC tú nữ now carry their origin rows). Within noise at n = 20; the branch is not easier.
 
 ## 7. Open / for F ROOT 10
+- j8 rstats fallback (co-op guest / an origin without a row) still uses the old typed NPC start numbers (40+R(55) …): one-core follow-up, not this branch (F-RV4 note (b)).
 - HH-reach guard: see §6 — sample too small; needs a long run before landing / tuning.
 - Start screen: the life card shows Tài / Sắc / Tâm cơ / Đức / Danh / Thái hậu ưa / Bạc (no Sức, no Sủng) — unchanged, it prints S. Shots (before / after, Fold 755x1000 + iPad 1180x820, 11 origins): 44 JPEG, before / after × Fold 755x1000 + iPad 1180x820 × 11 origins, CDN https://ctm-img.victoria-tntt.workers.dev/img/_review/f-origin/<before|after>-<fold|ipad>-<origin>.jpg (looked at: tt, cn Fold; thd iPad before + after — same card, only the numbers move; the iPad «Lúc này không còn việc để chọn» line under Con đường is LIVE's, same on before).
 
