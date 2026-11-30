@@ -91,3 +91,51 @@ Not this stack: mini-game hand-b normalization (jmgcal mgCalShare, BAL.ag.mg2.ha
 
 ## ROLLOVER HANDOVER (30/11 ~06:55Z; ctx ≈ 40 % est. ≥ START 3 % + 40 % soon) — the COORDINATOR opens the successor
 Successor: worktree from `review/coop-thin-g-relive-r1` (fetch it + origin/main, --depth=30), `cd coop/worker && npm install && npx wrangler dev --local --port 8787 --ip 127.0.0.1`, `python3 dev/build/assemble.py`. 1) close week-wait A1/A2/C (above) → rerun week-wait SWAP 0/1 34/34; 2) run the «not run yet» gates (one browser test at a time; under load the coop tests flake — rerun ALONE); 3) re-merge newest LIVE if it moved (use `git apply -3` from base 5e013076 only for the first land; now plain `git merge origin/main` works: single base 14ff770d); 4) RV READY line «FOR MAIN 214» + send Foreman B. Worker deploy at land: THINMAX 13 + presence + ranges (coop-worker.yml runs on a push touching coop/worker/**). Part H stays unbuilt until this land + deploy are LIVE.
+
+## SEAT 2 — B-COOP-THING-2 session_01N1tNP4W8VVpjhYCKCw7PhR (opus, depth 2, START_CTX ≈ 3 %) — 30/11 ~07:00Z–11:45Z
+PRIORITY #1 CHECK ('coop-thin-g|qWait|__fcW|__dfWait|stepQ'): continuation of this report (reused, nothing rebuilt); LIVE merged twice.
+Branch **review/coop-thin-g-relive-r1 d1eca1df** (pushed) = d77bb63a + merge LIVE 93b74df9 (3e4f7d7f) + merge LIVE fc86f259 (83a8083b) + 3 seat-2 commits.
+
+### ROOT of week-wait A1 (game, law 11 whole family)
+Host stuck with Q «Có người đến» + 2, #modal hidden for ever. Proved with a per-wrapper showModal trace (instrumented build): the jgreet visitor
+face-preload wrapper returned at `m.__fcW===1`. The wait lived ON the card (jgreet `__fcW`, jdfv `__dfWait` = 1) and its only end was a timer bound
+to that one object → any copy (save + reload, co-op seat queue / snapshot) kept 1 with no timer = hidden for ever (solo too: save during the ≤ 4 s wait).
+FIX c1cd08a9: j3 `qWait(m,k[,v])` WeakMap = the ONE store of a card's show-wait (live object only); jgreet «fc», jdfv «df», jdayq dqQHidden read it;
+old-save data flags are ignored. Family scan: `grep -nE "(m|Q\[0\])\.__\w+===?1\)return"` → only these 2 flags / 3 sites (jpres __seal = post-show decor).
+New test **dev/test/qwait-copy.js**: old code 5/7 (copy + old-save card hidden), new **7/7**.
+
+### A2 (game): stepQ ONE hold rule paints the holding card — a9f2e283
+Her night held by «Phòng bị» with #modal hidden: only onBuoi (SELSCENE-15) showed a holding card, nCheck's night hold did not; render-armed reshowQ
+waits for a render a quiet seat never makes. `qHoldShow()` inside stepQ for every hold (buổi + night); SELSCENE-15's inline copy removed (one rule).
+
+### Bots (test only, each a player tap)
+coop-clear row 7: selection-days Dư đồ opened by a random «Ra Dư đồ» → its «‹ Dư đồ» back (was: warm-up stuck, card hidden under the map by design).
+coop-week-wait: room date = CW.base.W.S (coop-cal-rebirth rule; COOP.state.week is a step count) · LIVE KK56 notice close = frame ✕ (was «Để sau») ·
+host night-card read bound 120→300 · kit book (.kbk-bar) closed with «Lui» in clr and the A2 loop · failure PROBE dumps. title-sys / dialog-order-scan / dlgs-play read qWait.
+
+### Gates on head 83a8083b..d1eca1df (local wrangler :8787, THINMAX 13; Fold host + iPad guest)
+| gate | result |
+|---|---|
+| coop/worker npm test | ALL OK |
+| coop-range-scan / identity | PASS / PASS |
+| one-core-guard | PASS |
+| undef-scan | 1 = LIVE's own `BLG` (j20/jecon unchanged from LIVE; typeof-guarded) |
+| coop-house-unit / keymove | 52/52 / 11/12 (= LIVE) |
+| qwait-copy | 7/7 |
+| **coop-week-wait SWAP0 / SWAP1** | **34/34 / 34/34** (SWAP1 also 34/34 ×3 before the 2nd LIVE merge) |
+| coop-thin-g g4s | 24/24 |
+| coop-presence-reload | 35/35 (one earlier run 34/35 R2 «room advances one buổi after host reload», rerun PASS) |
+| coop-e2e COOP_B_BANHOA=1 COOP_B_ORIGIN=tt | 143/143 |
+| **coop-thin-g g4 (swap 0)** | **OPEN — 2 runs timed out (40 min) in G1 week 1** |
+
+### OPEN for seat 3 — g4 G1 week 1 stall (DBG dump: `DBG=1 WEEKS=4 node dev/test/coop-thin-g.js http://127.0.0.1:8787 13 0`, log lines «DBG»)
+At G1 week 1 start the host is in the selection days («Đông sở», kscn-focus), trace «dying date 3 -> room 0»; one step later the GUEST is
+`S.dead:true, Q:[], #modal hidden, no scene, «Sẵn sàng» enabled, trace endmark 1`, week 0, host waits with «Sẵn sàng». lib/coop-clear MAKING()
+counts S.dead as «making her life» → press() lifeWait waits 6 min per press → stall. Decide: (a) GAME — a dead seat must SEE her ending
+(part G: her over() is flagged S.coopOver and played on onWeek, but no week can come while she is dead and unpressed → her «Kiếp này» card never
+shows = blank screen, law 3) → show her ending at once on her phone (or let the host step the week for a dead seat); (b) if the design says she
+presses «Sẵn sàng» first, MAKING must not count a G-flagged death (S.coopOver) as making. Look at jcoopthing.js (G over path: jcoopworld over wrapper
+`CW.gWk&&CW.ctx` sets S.dead+S.coopOver) and why she died at week 0 (selection-days loss on the host in her context?). g4s (swap 1) does not hit it.
+Then: rerun g4 ×2, rebuild root index/sw on the final head (build line), RV READY → B-RV-1 session_01N1tNP5YhJqHAUx9f2v4sK5 + «RV READY … FOR B-RV-1 / MAIN <n>» at END of MAIN_STATUS.
+Part H stays unbuilt. Setup: worktree from review/coop-thin-g-relive-r1, `cd coop/worker && npm install && npx wrangler dev --local --port 8787 --ip 127.0.0.1`, `python3 dev/build/assemble.py`; one browser test at a time.
+ROLLOVER (seat 2 ctx near START + 40 %): the COORDINATOR opens seat 3.
