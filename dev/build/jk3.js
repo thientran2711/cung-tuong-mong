@@ -137,9 +137,11 @@ function k3AsRows(){if(!S||S.dead)return[];const rd=window.kitRoad&&kitRoad();
  /* consort-only facts (Lật thẻ, Có thai, Bổng lộc…): none in lãnh cung nor at home (review/small-bugs-2) */if(rd)return[];const L=[];const hv=k=>{const b=k3hc(k);return b?k3val(b):""};
  L.push(["mat","Tai mắt",S.mat|0]);
  let c="",n="";try{c=seasonConcW()}catch(e){}try{n=chanceLvl(nightCh())}catch(e){}
- if(c)L.push(["con","Có thai (năm)",c]);if(n)L.push(["dem","Lật thẻ",n]);
+ /* PREG-DUE (MAIN 209 ruling 30/11): while she is pregnant (and knows it) the cell is no conception chance but the short form «Mang thai N/T tuần» / «Giấu thai N/T tuần» (j8 pregLab / pregNT) */
+ if(S.preg&&!S.pregUnk)L.push(["con",pregLab(S),pregNT(S)]);else if(c)L.push(["con","Có thai (năm)",c]);if(n)L.push(["dem","Lật thẻ",n]);
  L.push(["an","Ân tình (đêm)",S.an|0]);const aw=hv("aw");if(aw!=="")L.push(["aw","Số lần ân thưởng",aw]);
  const bl=k3hc("bl");if(bl)L.push(["bl",k3lab(bl).replace(/\s*sau$/,"")||"Bổng lộc","sau "+k3val(bl)]);return L}
+window.k3AsRows=k3AsRows;/* the Ân sủng rows, for tests (dev/test/preg-due.js) */
 function k3AnSung(one,open){const L=k3AsRows();if(!L.length)return"";
  if(one)return `<div class="k3p kas kas1"><button type="button" class="k3r kas-one" data-kasall="1" title="Ân sủng · chạm để mở"><span class="k3l">Ân sủng</span><b>›</b></button></div>`;
  return `<div class="k3p kas${open?" kasopen":""}">`+(open?`<button type="button" class="k3h kasfold" data-kasfold="1" title="Ân sủng · chạm để thu lại"><span>Ân sủng</span><b>‹</b></button>`:`<span class="k3h">Ân sủng</span>`)+L.map(([k,l,v])=>`<button type="button" class="k3r kasr" data-kas="${k}" title="${esc(l)}: ${esc(String(v))} · chạm để xem"><span class="k3l">${esc(l)}</span><b>${esc(String(v))}</b></button>`).join("")+`</div>`}
