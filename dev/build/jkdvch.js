@@ -53,7 +53,7 @@ const kitDlgDock={cur:null,res:null,_seen:typeof WeakSet==="function"?new WeakSe
     width, §6.2d kitOptPersonEq one height); when even the widest layout still needs a scroll, the rows go compact (picture square + padding of the kit's S tier). */
  fit(M,g){const D=this.B()||{},bs=[...g.querySelectorAll(":scope > button")].filter(b=>b.getClientRects().length||b.offsetParent!==null||!b.hidden);const n=bs.length;if(!n)return;
   const W=g.clientWidth,max=Math.max(1,Math.min(n,3,Math.floor(W/(D.col||330)))),c0=Math.min(max,(this.ip()?(D.pref&&D.pref.ipad)||2:(D.pref&&D.pref.fold)||1));
-  const cut=()=>{let t=0;for(const b of g.querySelectorAll(":scope > button"))t+=Math.max(0,b.scrollHeight-b.clientHeight-1);return t},fits=()=>g.scrollHeight<=g.clientHeight+1&&cut()===0;g.classList.add("kdv-grid");g.classList.remove("kdv-cp");let used=c0;
+  const cut=()=>{let t=0;for(const b of g.querySelectorAll(":scope > button"))t+=Math.max(0,b.scrollHeight-b.clientHeight-1);return t},fits=()=>g.scrollHeight<=g.clientHeight+1&&cut()===0;this.unpane(M);g.classList.add("kdv-grid");g.classList.remove("kdv-cp");let used=c0;
   for(let c=c0;c<=max;c++){used=c;g.style.setProperty("--kdvN",c);g.classList.toggle("kdv-multi",c>1);try{g.__kotSig=null;if(typeof kitOptTier==="function")kitOptTier(g);if(typeof kitOptPersonEq==="function")kitOptPersonEq(g)}catch(e){}void g.offsetHeight;if(fits())break}
   /* still scrolls: 2nd step compact rows (picture square scaled), 3rd step the story line one size smaller, 4th step the box may grow to BAL.dlgs.dock.maxH2 (the faces still stay in view) */
   const rt=document.documentElement.style,H=this.cur&&this.geo(this.cur.Sc),H2=D.maxH2&&this.cur?Math.round(this.cur.Sc.L.g.H*(this.ip()?D.maxH2.ipad:D.maxH2.fold)):0;
@@ -66,9 +66,33 @@ const kitDlgDock={cur:null,res:null,_seen:typeof WeakSet==="function"?new WeakSe
   /* still scrolls at the most compact level: take the column count whose list is shortest (a wide row shows long text in fewer lines than a narrow card) */
   if(!fits()){let best=used,bh=g.scrollHeight+cut();for(let c=1;c<=cl;c++){if(c===used)continue;g.style.setProperty("--kdvN",c);g.classList.toggle("kdv-multi",c>1);try{g.__kotSig=null;if(typeof kitOptTier==="function")kitOptTier(g);if(typeof kitOptPersonEq==="function")kitOptPersonEq(g)}catch(e){}void g.offsetHeight;if(g.scrollHeight+cut()<bh){bh=g.scrollHeight+cut();best=c}}
    g.style.setProperty("--kdvN",best);g.classList.toggle("kdv-multi",best>1);try{g.__kotSig=null;if(typeof kitOptTier==="function")kitOptTier(g);if(typeof kitOptPersonEq==="function")kitOptPersonEq(g)}catch(e){}used=best;void g.offsetHeight}
+  /* EV-SPEECH-3 (open item b): a LONG story still pushes the rows out. WIDE box (iPad, box ≥ BAL.dlgs.dock.two.minW) → TWO PANES in the same box: the story LEFT,
+     the options RIGHT in ONE column (the kit rows asked again of kitOptTier / kitOptPersonEq for that column width, §31.16 / §6.2d), stepping through the same
+     compact levels (rows → story one size smaller + taller box); NARROW box (Fold) or still cut → the story clamp «…» (the full text opens in the same box). */
+  if(!fits()){used=this.pane(M,g,D,fits,H,H2)||used}
   g.dataset.kdvc=used;
   /* the kit's own late passes (pictures / fonts arriving, kitOptTier's ResizeObserver) can change a row height after this fit: check again twice and step on */
   g.__kdvR=(g.__kdvR|0);if(g.__kdvR<3){g.__kdvR++;setTimeout(()=>{try{if(this.cur&&g.isConnected&&(g.scrollHeight>g.clientHeight+1||[...g.children].some(b=>b.scrollHeight>b.clientHeight+1)))this.fit(M,g)}catch(e){}},g.__kdvR*350)}},
+ /* EV-SPEECH-3: the pane / clamp steps (one kit layout step, numbers BAL.dlgs.dock.two / .clamp) */
+ story(M){return[...M.querySelectorAll("#mb .kpmain,#mb .spkt,#mb .kpnote")].filter(e=>e.getClientRects().length)},
+ unpane(M){M.classList.remove("kdv-2p","kdv-clamp","kdv-full");for(const e of M.querySelectorAll("#mb .kdv-sclip"))e.classList.remove("kdv-sclip"),e.style.removeProperty("--kdvSc");for(const b of M.querySelectorAll("#mb .kdv-more"))b.remove()},
+ tier(g){try{g.__kotSig=null;if(typeof kitOptTier==="function")kitOptTier(g);if(typeof kitOptPersonEq==="function")kitOptPersonEq(g)}catch(e){}void g.offsetHeight},
+ pane(M,g,D,fits,H,H2){const T=D.two||{},C=D.clamp||{},rt=document.documentElement.style,mb=M.querySelector("#mb"),st=this.story(M);
+  const all=()=>fits()&&(!mb||mb.scrollHeight<=mb.clientHeight+1);let used=0;
+  if(T.on&&this.ip()&&mb&&st.length&&mb.clientWidth>=(T.minW||700)){
+   M.classList.add("kdv-2p");rt.setProperty("--kdv2s",(T.story||1)+"fr");rt.setProperty("--kdv2o",(T.opts||1)+"fr");mb.style.setProperty("--kdv2r",st.length);
+   g.style.setProperty("--kdvN",1);g.classList.remove("kdv-multi","kdv-cp");M.classList.remove("kdv-cq");rt.setProperty("--kdvH",(H?H.h:0)+"px");used=1;
+   const steps=[()=>{},()=>g.classList.add("kdv-cp"),()=>{M.classList.add("kdv-cq");if(H2)rt.setProperty("--kdvH",H2+"px")}];
+   for(const f of steps){f();this.tier(g);if(all())break}}
+  if(!all()&&C.on)this.clamp(M,g,mb,C,all);
+  return used},
+ /* the story clamp: the story keeps its first lines, ends in «…»; the kit button opens the WHOLE text in the same box (the options step aside), again = back */
+ clamp(M,g,mb,C,all){const st=this.story(M);if(!st.length||!mb)return;const s=st.reduce((a,b)=>b.offsetHeight>a.offsetHeight?b:a);
+  const b=document.createElement("button");b.type="button";b.className="kbtn alt kdv-more";b.textContent="… Đọc trọn lời";s.after(b);void mb.offsetHeight;
+  const over=()=>Math.max(0,mb.scrollHeight-mb.clientHeight)+Math.max(0,g.scrollHeight-g.clientHeight)+[...g.children].reduce((t,x)=>t+Math.max(0,x.scrollHeight-x.clientHeight-1),0);
+  M.classList.add("kdv-clamp");s.classList.add("kdv-sclip");let h=s.offsetHeight;
+  for(let i=0;i<4&&!all();i++){h=Math.max(C.minPx||66,h-over()-2);s.style.setProperty("--kdvSc",h+"px");this.tier(g);if(h<=(C.minPx||66))break}
+  b.onclick=e=>{e.stopPropagation();const on=M.classList.toggle("kdv-full");b.textContent=on?"Thu lời lại ▴":"… Đọc trọn lời"}},
  /* the card left: the result (if any) in the same box, then the scene ends */
  release(){const c=this.cur;if(!c)return;this.cur=null;clearInterval(this.wd);try{if(this.mo)this.mo.disconnect()}catch(e){}const M=document.getElementById("modal");if(M){M.classList.remove("kdvin","kdv-cq");const d=M.querySelector(".dlg");if(d)d.classList.remove("kdv-card")}
   if(typeof DLGS==="object")DLGS.playing=true;/* the next card waits under the scene (jdlgs showModal gate) */if(M&&Q.length)M.hidden=true;
@@ -125,6 +149,14 @@ ${X}.kdv-cq>.dlg.kdv-card>.kph{padding-top:3px!important;padding-bottom:3px!impo
 ${X}.kdv-cq>.dlg.kdv-card>.kph *{line-height:1.1!important}
 ${X}.kdv-cq>.dlg.kdv-card>.kph .kseal,${X}.kdv-cq>.dlg.kdv-card>.kph .kti{transform:none!important}
 ${X}>.dlg.kdv-card>#mr{flex:0 0 auto!important}
+${X}.kdv-2p>.dlg.kdv-card>#mb{display:grid!important;grid-template-columns:var(--kdv2s,1fr) var(--kdv2o,1fr)!important;grid-template-rows:repeat(var(--kdv2r,1),auto) minmax(0,1fr)!important;column-gap:14px!important;row-gap:6px!important;align-items:start!important}
+${X}.kdv-2p>.dlg.kdv-card>#mb .kpmain,${X}.kdv-2p>.dlg.kdv-card>#mb .spkt,${X}.kdv-2p>.dlg.kdv-card>#mb .kpnote,${X}.kdv-2p>.dlg.kdv-card>#mb .kdv-more{grid-column:1!important;min-width:0!important}
+${X}.kdv-2p>.dlg.kdv-card>#mb .opts{grid-column:2!important;grid-row:1 / -1!important;align-self:stretch!important;max-height:100%!important}
+${X}.kdv-clamp>.dlg.kdv-card>#mb .kdv-sclip{max-height:var(--kdvSc)!important;overflow:hidden!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 1.6em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.6em),transparent)}
+${X}>.dlg.kdv-card>#mb .kdv-more{flex:0 0 auto!important;align-self:flex-end!important;justify-self:end!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:2px 12px!important;min-height:0!important;font-size:.82rem!important;line-height:1.3!important}
+${X}.kdv-full>.dlg.kdv-card>#mb{overflow-y:auto!important;overscroll-behavior:contain;display:flex!important}
+${X}.kdv-full>.dlg.kdv-card>#mb .opts{display:none!important}
+${X}.kdv-full>.dlg.kdv-card>#mb .kdv-sclip{max-height:none!important;-webkit-mask-image:none;mask-image:none}
 .kscn.kdv-dock{cursor:default}
 body.kdvres #rtoast.rtoast.on{position:fixed!important;left:var(--kdvL)!important;width:var(--kdvW)!important;max-width:none!important;min-width:0!important;right:auto!important;top:auto!important;bottom:var(--kdvB)!important;
  transform:none!important;translate:none!important;margin:0!important;box-sizing:border-box;z-index:${(typeof KIT_SCN==="object"?KIT_SCN.z:57)+3}!important;max-height:var(--kdvH)!important;overflow-y:auto!important;box-shadow:0 6px 22px rgba(0,0,0,.38)!important;cursor:pointer}
