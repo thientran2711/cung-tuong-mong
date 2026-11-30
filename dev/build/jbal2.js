@@ -2774,3 +2774,16 @@ BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:4
    do not multiply: the stronger one counts (×min), so «An thai every month + ngự y» = either alone, never below LIVE's loss rate by stacking;
    a BOUGHT ngự y (badX > 1) still worsens the month (× anX × badX). */
 BAL.gthai={see:[0,8,20,32],m:{1:1,2:2,3:3}/* RV-E2-9: an object by tier, not the literal [0,1,2,3] (one-core-guard reads every [0,1,2,3] index list in the game as a copy of it) */,pond:[60,50,35,20],trip:[25,20,15,8],ev:1,anX:.5,v:{bac:30},n:{bac:50,cx:1.25/* E2-N3-THAI-3 law 2: Nặng gift ≥ the ngự y price (BAL.pgRd.care, the dearest Vừa) × cx, so Tốn Nhẹ < Vừa < Nặng at every rank */},cau:{bac:70,suc:10,oB:20,m:3},g:{kid:3,safe:2}};
+/* CHILD HARM ROAD (CONC-UP4, owner OD 30/11 ~13:25Z; jkharm.js): NPC consorts plot against the Emperor's children with the real acts (j8 kpoison / pond /
+   kframe / ksab, musk on a known pregnancy), prepared + landed through the NPC mind road (plan, tell, caught, evidence, sentence), her children included (law 1).
+   w      threat of a child to a schemer: son / dau base; × eldest (eldest living son), × heir (Thái tử), × (1 + momRank × mother rank / 7), × apt when the
+          tư chất the palace knows (rumour tcR, else tc) ≥ aptHi; a công chúa × loved when the Emperor's fond ≥ fondHi; × young under ageMin (no act reaches
+          a baby; it still adds to the motive); unborn = the weight of a known pregnancy (musk)
+   perKid × (1 + perKid × (children − 1)) on every child of a mother of many (more children = more motive, the natural brake)
+   stake  × by the schemer's own children: a son of her own / only daughters / none;  trait = × by her nết;  friendW = × when she is close (thân) to the
+          mother;  oanDiv: × (1 + oán / oanDiv)
+   rate / pMax  one roll per consort per month: chance (whole points) = rate × Σ weights × stake × trait, at most pMax
+   act    pick weights of the acts open on that child (× her persW): pond (age ≥ BAL.eff.j8.pondAge), kpoison / ksab (3+), kframe (son ≥ kframeAge), musk (unborn) */
+BAL.kidHarm={on:1,w:{son:3,dau:1,eldest:1.5,heir:1.5,momRank:.6,aptHi:70,apt:1.4,fondHi:60,loved:1.6,ageMin:2,young:.3,unborn:2},perKid:.25,
+ stake:{son:1.5,dau:1,none:.8},trait:{"Xảo quyệt":2,"Tham vọng":1.7,"Kiêu ngạo":1.2,"Kín đáo":1,"Khiêm nhường":.4,"Ân cần":.2},friendW:.3,oanDiv:50,
+ rate:.3,pMax:20,act:{pond:3,kpoison:3,kframe:1,ksab:1,musk:2}};
