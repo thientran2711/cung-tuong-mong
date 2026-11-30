@@ -56,3 +56,22 @@ Branch base: review/evid-trade 460a298f + merge d-accuse-tier d14d65c5 (carries 
 ## HANDOVER
 State: review/d-evid-door **a5c107c0** (SSK; built index.html + sw.js committed). Worktree recipe: sparse worktree, offline build script above. Key code: jbal2 BAL.charge (C pools / K kinds / tier / wit), jcharge (pool core + wrapper list at the end), jevdoor.js (door P11 shape, panel rows, AOUT fix, Vu oan / Minh oan + P16, BAL.vuoan), j78 evidenceDo «__evN» rows, j79 panel section, jaccp/jaccw/jacct/jmcwarn/jcover/j30/j71 pool reads.
 Open: KIT REQUESTs KR-EVD-1/2/3/5/6/7/8 (kit keeper); tieuhuy fold (MAIN); tuDeed khi quân still tử tội (MAIN confirm); PREG-ROADS merge must put kq in BAL.charge.K (not C); act-card3 KIT review (kit-no-overlap PASS here, kit-std-scan family above).
+
+## E2-EVID-DOOR-2 (fix round for RV-E2-11; worker session_01DgYSWkTNjtTbhjEr5Kydyv, coordinator FOREMAN E2) — START_CTX ~4 %
+PRIORITY #1 CHECK ('evid|chứng cứ|3-pool|Vu oan'): OD 95 (L2934 3-pool, L2935 one-button Vu oan / Minh oan, L2936 SIMPLIFY, EVID-TRADE FINAL 07:20Z) | ledger 1 | claims 8 | main 15 | review/d-evid-door a5c107c0 + review/d-evid-door-rv-e2 40823574 | archive 0 — reuse: jevdoor voDo / voMinh / P16, jtruth frameDef (variant picker), j92 wdFrame clear/guilty, doorOpen(p,"P16").
+KIT CHECK: no new part; door rows = the ONE door engine (P16), her defence card = the existing PEND dialog with one kit option (button.opt), panel row = E.back (jdback section).
+Base: review/d-evid-door-rv-e2 40823574 + merge LIVE 7914b64d (assemble list + jsgmark.js; CHANGE = branch lines).
+
+### TABLE (before → after), posted before code
+| # | place | before (40823574) | after |
+|---|---|---|---|
+| 1a | NPC scheme bands j24 BANDS[2] / j15 RVGRP «Hại nặng» | frame, plant, giahoa, vonhe, vovua, vonang | vonhe, vovua, vonang (frame / plant / giahoa removed from every band + group) |
+| 1b | NPC mind menus (j40 / jtruth §5 frameW / j92 giahoa w2) | may pick frame / plant / giahoa | the option is mapped to the vo* act of the doer's band toward the target (band 1 nhẹ · 2 vừa · 3 nặng, falls to a lower tier the doer can pay); weight kept |
+| 1c | runAct(a,t,"frame"/"plant"/"giahoa") — npcFrame (jtruth), jwd92b monthly giá họa, any old caller | old roads (framed() → PEND.vuoan / wdFrame → PEND.wdframe) | ONE chokepoint: redirected to vo* (same band rule); jwd92b calls wdFrame directly → redirected too |
+| 1d | her own old roads: doAct «plant»/«frame»/«giahoa», j2 chest «Cài đồ vào rương nàng» (chọn món đồ = 2 steps) | item picker chain | open the «Vu oan» door P16 (Nhẹ · Vừa · Nặng, one tap) |
+| 1e | j42 servant-role order «plant» (mistress orders her maid) | framed() → old defence | the mistress's Vu oan Vừa hit (voHit, same pool / deed / witness rules) |
+| 1f | her defence PEND.vuoan (5 options) / PEND.wdframe (3 options) — still fire from old saves, j8 month search (bùa), j70 plot «Vu oan bùa ngải», j4 story | multi-choice | ONE button «Minh oan»: the game auto-picks the best real road she has (sổ Kính sự phòng / cung nữ làm chứng / Thái y / chứng cứ về kẻ vu / Cung Chính ti; OD L2897 variants kept); result names the road that worked or that failed |
+| 2 | law 4 | jevtrade evA(-1)×2, jevdoor relAdd -10, typed «1 khắc», BAL.vuoan in jevdoor, r.n||2, slice(-6) | all in jbal2 (BAL.vuoan beside BAL.charge; BAL.evtrade.mv; BAL.vuoan.mo.rel / keep / nDef); text prints hkK / the constant; one-core-guard + khac PASS |
+| 3 | law 3 Vu oan rows (P16 card, AOUT) | Nhẹ «thành: Không được gì thêm» | Thành = «2 chứng cứ tội nhẹ về nàng» (+ «1 nhân chứng mua được» Vừa/Nặng) — the gain is the Được row |
+| 4 | law 6c «thư mạo bút tích» | no object | a real item «Thư mạo bút tích» (IT.thumao, il) written by the framer (e.gh = framer, e.pl) lands in the target's chest; found + burnt by Minh oan (traceable, log names it); NPC/her same |
+| 5 | tests | accuse-tier real tap 3 FAIL; evid-trade random | accuse-tier real tap on the 3-pool panel (enough real deeds for Tố giác); evid-trade seeded Math.random |
