@@ -23,16 +23,17 @@ KIT CHECK: reuses the Hành sự act card (deck card from the place option, j2 d
 | Xem sổ thị tẩm | ≥6 (Dư đồ › Ty sở › KSP › scene › Tổng quản › tab) | **1** (Hành sự) Fold ✓ iPad ✓ |
 | Hỏi sở thích Hoàng thượng | ≥6 | **1** Fold ✓ iPad ✓ |
 | Xem sổ nguyệt sự | 1 (Hành sự door) | 1 |
-| Hầu chuyện / Hiến nghệ / Dâng lễ vật with HT | 4 (Hậu cung › Tìm gặp roll › «Vào» › tap HT) | **3** (Hậu cung › Chí tôn › Tìm gặp → pop-up opens); 2 when Hậu cung is already on Chí tôn |
+| Hầu chuyện / Hiến nghệ / Dâng lễ vật with HT | 4 (Hậu cung › Tìm gặp roll › «Vào» › tap HT) | **2** (Hậu cung › Tìm gặp on his card → his pop-up opens; «Vào» gone) Fold ✓ iPad ✓; +1 (Chí tôn tab) when Hậu cung was left on another tab; refused roll / he moved = no meeting, as before |
 | Cầu tự · Giả mang thai · An thai · Báo tin | 1 | 1 |
 | Bài thuốc dễ thụ thai | ≥4 | **1** Fold ✓ iPad ✓ |
 | Giấu thai / Báo tin (the real choice) | event card only | owned by PREG-ROADS (3 roads card + Hành sự act) |
 | Hãm hại · Hạ uy thế · Hại hoàng tự | 5–6 + tier | NOT CHANGED yet — see open question Q1 |
 
-## Tests (built dev/index.html + site; shots outside git: /home/user/wt/fcore-shots)
-- dev/test/f-core.js (engine, ALL PASS): book panel real rows; walk to ksp / tyv; Hỏi sở thích pays BAL.ag.cx2.likes.c; Bài thuốc = the Thái y viện option (cost, odds, line), S.fert = BAL.ag.cx2.fert.m; not dealt while pregnant; no «Chặn ngự giá» on HT; old save (no new field) loads and deals.
-- dev/test/f-core-real.js (REAL TAPS host build, Fold + iPad): Hành sự 1 tap → the 3 new cards hit-testable (PASS both devices); HT path → pop-up kind emp with Hầu chuyện · Hiến nghệ · Dâng lễ vật, no Chặn ngự giá.
-- BTN-COUNT v2 path.js re-run on this build: see the table.
+## Tests (built dev/index.html + site; shots outside git: /home/user/wt/fcore-shots, looked at)
+- dev/test/f-core.js (engine) ALL PASS 9/9: book panel with real rows (each consort Sủng + nights, hers); walk to ksp / tyv; Hỏi sở thích pays BAL.ag.cx2.likes.c and learns a like; Bài thuốc = the Thái y viện option (cost, odds, line), S.fert = BAL.ag.cx2.fert.m; not dealt while pregnant; no «Chặn ngự giá» on HT; 7 Tìm gặp HT granted → arrival cards closed → his pop-up, first line «Được yết kiến: …»; old save (no new field) loads and deals.
+- dev/test/f-core-real.js (REAL TAPS, host build, Fold 755x1000 + iPad 1180x820): Hành sự 1 tap → «Xem sổ thị tẩm», «Hỏi sở thích Hoàng thượng», «Bài thuốc dễ thụ thai» hit-testable: PASS both devices, every run (4 runs). HT: Hậu cung › Tìm gặp (his card) = 2 taps → pop-up kind emp with Hầu chuyện · Hiến nghệ · Dâng lễ vật, no Chặn ngự giá: PASS Fold + iPad (last run: iPad PASS, Fold harness missed its own tap once — random arrival cards «Kỳ ngộ», reward reveal #kmrew; 0 page errors).
+- KIT CHECK scan `REPORT_ONLY=1 node dev/test/kit-std-scan.js dev/index.html`: FAIL 16 (X06 12 · X08 4) = IDENTICAL on LIVE 93b74df9 (same 16: Hậu cung card «Tìm gặp» small line bare odds word, «Trong cung: Chương 1…» ellipsis) → pre-existing, not touched here.
+- Stills looked at: Fold Hành sự with the «Bài thuốc dễ thụ thai» card (Cần ✓ 2 khắc · Sức; Tốn 2 khắc · Bạc 40; Thành 3 tháng dễ có thai hơn; Bại; Rất vững) · iPad HT arrival (Kỳ ngộ card on top, pop-up under it).
 
 ## Open (for F ROOT 10 / MAIN 214)
 - Q1 PLOTS ≤2: OD 27/11 ~00:32Z keeps acts only by MEETING her (Hậu cung card = info + Tìm gặp / Ghé cung). Today: Hậu cung › Phi tần › Tìm gặp (her pop-up opens) › tab Hại người › door = 4–5. Reaching ≤2 needs either a Hành sự plot card (sent people, like «Hối lộ KSP» is sent) or acts on the Hậu cung card — both touch an owner ruling (law 16). Not built; waiting for a ruling.
