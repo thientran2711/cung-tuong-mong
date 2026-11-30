@@ -25,21 +25,25 @@ const FAIL=[];const chk=(tag,n,ok,d)=>{console.log(`${tag} ${ok?'ok  ':'FAIL'} $
   const reset=async()=>{await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}try{kitRingItem.close(true)}catch(e){}Q.length=0;try{S.evc=null;EVCW.length=0}catch(e){}const m=document.getElementById('modal');m.hidden=true;m.classList.remove('kri-hide','kring-held');
    const k=document.getElementById('kg82');if(k){k.hidden=true;k.classList.remove('kri-hide')}document.querySelectorAll('#kdaytc,#klife,#kmrew,.kroul,#kroulw').forEach(e=>e.remove());const t=document.getElementById('rtoast');if(t)t.classList.remove('on');render()});await w(700)};
   /* ---- people: the RING-BUILD boot = Ngự hoa viên with 6 consorts in 3 real groups → the crowd ring opens by itself ---- */
-  await boot(p,{url:URL});await w(800);
+  await boot(p,{url:URL,hold:1});/* HARNESS hold: the boot crowd stays the fixture's 6 (+ the stage people) while P1 counts it */await w(800);
   /* owner CANON OVERWRITE 29/11 ~20:13Z: the cap depends on the device — Fold / portrait (kv1) 7, iPad landscape (kv2) 12 */
   const cap=await p.evaluate(()=>({kv:document.documentElement.classList.contains('kv2')?'kv2':'kv1',max:kitWheelMax(),T:BAL.kring.maxWheel,min:BAL.kring.minWheel}));
   const want=cap.kv==='kv2'?12:7;
   chk(tag,`BAL.kring.maxWheel = {kv1:7, kv2:12} → this device ${cap.kv} cap ${want}`,cap.T&&cap.T.kv1===7&&cap.T.kv2===12&&cap.max===want&&await p.evaluate(m=>kitWheelFits(m)&&!kitWheelFits(m+1)&&!kitWheelFits(0),want),cap);
   let r=await ringInfo();chk(tag,'P1 crowd ≤ cap → vòng người',!!r&&r.mode==='person'&&r.n<=want&&r.tabsShown,r);await shot('P1-person');
   /* a crowd bigger than the iPad cap: a palace intake of 10 new consorts (the game's own newRival + drawFace, as j27 does), all in the garden, in threes */
-  const n12=await p.evaluate(()=>{kitRing.close(true);for(let i=0;i<10;i++){const v=newRival(0);try{Object.assign(v,drawFace())}catch(e){}rivals.push(v)}try{palFix()}catch(e){}
-   const V=S.visit;const have=new Set(V.people.map(x=>x.ref).filter(Boolean));
+  /* HARNESS (HC-RING r3, 30/11): the NPC day world keeps living — a queued agent job (jagent agLater «sync» → agSyncNow → j95sync → j95stage) re-reads the
+     place's people from S.roster a tick after the seed and dropped the intake (iPad 3/6 FAIL on act-card3 2d41e801 WITHOUT jhcring = a harness race, not a game bug).
+     The fixture holds the agent world still (window.__agOff = jagent's own measuring switch), flushes the queued jobs, then places the intake (twice: before and after the flush). */
+  const n12=await p.evaluate(()=>{kitRing.close(true);window.__agOff=1;const flush=()=>{try{for(let k=0;k<4&&typeof AGL!=='undefined'&&AGL.L&&AGL.L.length;k++)agLaterRun()}catch(e){}};flush();
+   for(let i=0;i<10;i++){const v=newRival(0);try{Object.assign(v,drawFace())}catch(e){}rivals.push(v)}try{palFix()}catch(e){}
+   const place=()=>{const V=S.visit;const have=new Set(V.people.map(x=>x.ref).filter(Boolean));
    const kh=j95kh(),RP=(S.roster=S.roster||{}).P=S.roster.P||{};/* their day-plan rows put them in the garden too (the place re-reads its people from S.roster), two by two */let lead=null;
    liveRivals(true).filter(v=>v.alive&&!v.out&&!have.has(v)&&v!==S).slice(0,12).forEach((v,j)=>{const l=j%3;RP['v'+v.id]=RP['v'+v.id]||[];RP['v'+v.id][kh]=['vuon',l?'visit':'stroll',l&&lead?'v'+lead.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)lead=v;
     V.people.push(rp(v));S.met=S.met||{};S.met[v.id]=S.met[v.id]||0});
    /* everyone of rank here stands in groups of four (lead + three by her), so the groups fit the Fold cap too (> 7 groups = no ring, by the rule) */
-   const all=V.people.filter(x=>kitRing.ringable(x)&&x.ref&&x.ref.id!=null);let ld=null;all.forEach((x,j)=>{const id='v'+x.ref.id;RP[id]=RP[id]||[];const l=j%4;RP[id][kh]=['vuon',l?'visit':'stroll',l&&ld?'v'+ld.ref.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)ld=x});
-   return V.people.filter(x=>kitRing.ringable(x)).length});
+   const all=V.people.filter(x=>kitRing.ringable(x)&&x.ref&&x.ref.id!=null);let ld=null;all.forEach((x,j)=>{const id='v'+x.ref.id;RP[id]=RP[id]||[];const l=j%4;RP[id][kh]=['vuon',l?'visit':'stroll',l&&ld?'v'+ld.ref.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)ld=x})};
+   place();flush();place();return S.visit.people.filter(x=>kitRing.ringable(x)).length});
   await w(600);
   const plan=await p.evaluate(()=>kitRing.plan(S.visit.people));
   chk(tag,`crowd of > ${want} people seeded`,n12>want,n12);chk(tag,'plan(> cap) = vòng nhóm',plan==='group',plan);
@@ -53,6 +57,7 @@ const FAIL=[];const chk=(tag,n,ok,d)=>{console.log(`${tag} ${ok?'ok  ':'FAIL'} $
   if(tk){await tapXY(tk[0],tk[1]);await w(2500);r=await ringInfo();chk(tag,'P3 stage figure tap in a crowd > cap → vòng nhóm',!!r&&r.mode==='group',r)}
   else{const ok=await p.evaluate(()=>{const P=curPeople();const i=P.findIndex(x=>kitRing.ringable(x));return kitRing.stageRing(i)});await w(2500);r=await ringInfo();chk(tag,'P3 stage ring (no figure drawn: called) in a crowd > 7 → vòng nhóm',ok&&!!r&&r.mode==='group',r)}
   await shot('P3-stage');
+  await p.evaluate(()=>{delete window.__agOff});/* the agent world lives again (HARNESS hold above ends with the crowd checks) */
   /* P5 (MAIN rec on audit row 11, BAL.kring.minWheel 3): a stage tap where only 1–2 people of rank stand → no ring (her plain card / the old figure view) */
   const p5=await p.evaluate(()=>{kitRing.close(true);const V=S.visit,keep=V.people;const two=keep.filter(x=>kitRing.ringable(x)).slice(0,2);V.people=two;let ok=null;
    try{ok=kitRing.stageRing(0)}finally{V.people=keep}return{min:BAL.kring.minWheel,n:two.length,ring:ok}});
