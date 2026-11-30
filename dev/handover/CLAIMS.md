@@ -1026,3 +1026,4 @@ RV-E2-22 (reviewer review/e2-night-flow 67dfccee) | reports/e2-night-flow-rv-e2.
 E2-PREG-TAPS (CA-E3 + CA-E4, MAIN 217 chain-audit) | review/e2-preg-taps | session_01DgYSWpGM4pcfs1xT8mGBrL (opus, Foreman E2 c2) | RUNNING | 30/11 15:57Z
 E2-EXCESS (N6 excess audit, OD L2893) | review/e2-excess | session_01DgYSWkistVVNMBTiouaJKY (opus, Foreman E2 c2) | RUNNING | 30/11 15:58Z
 RV-E2-23 (re-reviewer review/d-evid-door 9054637e, Foreman D area) | reports/d-evid-door-rv3-e2.md | session_01DgYSWkjzsF1gHGu9iESc7T (opus, Foreman E2 c3) | RUNNING | 30/11 16:14Z
+EV-TALK-2 (successor of EV-TALK: wire dialogue events onto kit-talk-log 069daeb0 + kit-hand-flip + CA-D5 ≤2 lines) | review/ev-talk-2 | (opening, Foreman D root) | RUNNING | 30/11 16:35Z
