@@ -45,7 +45,7 @@ function coreOf(src,line){/* → {word,ton:[],g:[],r:[],one} from the act's sour
    else{const sm=root.querySelector&&[...root.children||[]].find(c=>c.tagName==="SMALL");const body=sm?sm.innerHTML:(root.querySelector&&root.querySelector("small")?root.querySelector("small").innerHTML:"");
     if(body&&typeof kaModel==="function"&&typeof kaRows==="function"){const M=kaModel(body);R=kaRows(M);word=M.odds||""}}}
   else if(typeof kaModelStr==="function"&&typeof kaRows==="function"){const M=kaModelStr(typeof sgTxt==="function"?sgTxt(raw):raw);R=kaRows(M);word=M.odds||""}
-  if(R){const mk=(L,k)=>(L||[]).map(x=>plain(typeof markTxt==="function"?markTxt(x.h,k):x.h)).filter(Boolean);/* MARKS as the card (kaBody markTxt) */
+  if(R){const vp=t=>{try{return window.VP&&VP.fix?VP.fix(t):t}catch(e){return t}}/* B-RV-1 (law 4): the core holds the words the screen shows (the j84 wording pass «nàng quý ngươi» → «Nàng → ta: thiện cảm»), so plaque = card = core */,mk=(L,k)=>(L||[]).map(x=>vp(plain(typeof markTxt==="function"?markTxt(x.h,k):x.h))).filter(Boolean);/* MARKS as the card (kaBody markTxt) */
    const one=R.one!==false,g=(R.duoc||[]).filter(x=>x.c!=="r"&&(one||x.b!=="b")),loss=(R.mat||[]).filter(x=>one||x.b==="b").concat((R.mat||[]).filter(x=>!one&&x.b!=="b"),(R.duoc||[]).filter(x=>!one&&x.b==="b"&&x.c==="r"),(R.kem||[]).filter(x=>x.c==="r"));
    const w0=typeof KIT_ODDS!=="undefined"?(KIT_ODDS.slice().sort((x,y)=>y.length-x.length).find(w=>plain(word).indexOf(w)>=0)||""):"";
    out={word:w0,ton:mk(R.ton,"ton"),g:mk(g,"duoc"),r:mk(loss,"mat"),one}}}catch(e){console.error("kitActCore",e)}

@@ -29,7 +29,9 @@ for(const wh of (process.env.SIZES||"755x1000,1180x820").split(",")){const [W,H]
   if(!r.length)continue;boards++;
   if(OUT)await p.screenshot({path:`${OUT}/${wh}-slot${si}.png`});
   console.log(`${wh}       slot ${si}: ${r.length} plaques (${r.filter(x=>x.up).length} lifted by the opening tap; checked at rest = the others)`);
-  for(const x of r.filter(x=>!x.up)){ck(x.vis&&x.line.length>0,`  «${x.n}» rows at rest: ${x.line||"(none)"}`);
+  /* B-RV-1 (3): a GROUP board («Đứng nghe» / «Nói với …») holds navigation plaques with no source card (no rows by design) — they are not act cards: skip them here */
+  const nav=await p.evaluate(()=>{const P=kitPick.current&&kitPick.current();if(!P)return [];const g=P.groups.find(g=>g.k===P.group)||P.groups[0];return g.acts.filter(a=>!a.src&&!a.line&&!a.duoc&&!a.mat&&!a.ton&&!a.word).map(a=>a.n)});
+  for(const x of r.filter(x=>!x.up&&!nav.includes(x.n))){ck(x.vis&&x.line.length>0,`  «${x.n}» rows at rest: ${x.line||"(none)"}`);
    if(x.sm)ck(x.sm.b<=x.box.b+1&&x.sm.t>=x.box.t-1&&x.sm.r<=x.box.r+1,`  «${x.n}» rows inside the plaque (never cut) sm.b ${x.sm.b.toFixed(0)} ≤ box.b ${x.box.b.toFixed(0)}`)}
   const lap=[];for(let i=0;i<r.length;i++)for(let j=i+1;j<r.length;j++)if(ix(r[i].box,r[j].box)>1)lap.push(r[i].n+"×"+r[j].n);ck(!lap.length,`slot ${si}: no plaque overlaps (${lap.join(",")||0})`);
   const core=await p.evaluate(()=>{/* law 4: the plaque's first green item = the first Được/Thành item the kit row core reads from the act's own source card */const P=kitPick.current&&kitPick.current();if(!P)return null;const g=P.groups.find(g=>g.k===P.group)||P.groups[0];return g.acts.map(a=>{const C=kitFocus.core(a);return {n:a.n,g:C.g[0]||"",r:C.r[0]||"",src:!!(a.src||a.line)}})});

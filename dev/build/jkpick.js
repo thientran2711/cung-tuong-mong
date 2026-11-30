@@ -113,23 +113,39 @@ function pick(P,a,b){if(!P.open)return;if(a.off){whyShow(P,a,b);try{P.o.onOff&&P
 function tap(P,a,n,b,ev){if(!P.open)return;if(whyTap(P,a,n,b,ev))return;if(P.up===n){pick(P,a,b);return}
  lift(P,a.id)}
 function conf(P){try{let c=P.el.querySelector(":scope>.khconf");const n=P.up;if(!n||!P.open){if(c)c.hidden=true;return}
- const a=(P.G&&P.G.acts||[]).find(x=>String(x.id)===n.dataset.id);if(!a||a.off){if(c)c.hidden=true;return}
+ const a=(P.G&&P.G.acts||[]).find(x=>String(x.id)===n.dataset.id);if(!a||a.off){if(c)c.hidden=true;/* B-RV-1 (law 11): a lifted plaque with no ✓ (a closed act: «son phấn còn đủ») still grows its rows → the row below makes way the same */makeWay(P,n);return}
  if(!c){c=document.createElement("div");c.className="khconf kpk-conf kpk-go";c.innerHTML=`<button type="button" class="kbtn khok kpk-gob" aria-label="Chọn">✓</button>`;
   c.addEventListener("click",e=>{e.stopPropagation();const k=e.target.closest("button");if(!k||!P.up)return;const u=P.up,aa=(P.G.acts||[]).find(x=>String(x.id)===u.dataset.id);if(aa)pick(P,aa,u.querySelector(".kpk-b"))});P.el.appendChild(c)}
  /* KK53 v2 (owner 03:17Z «nút chọn dưới thẻ nhìn kì quá, choáng chỗ»; MAIN 170 rec): NO bar under the plaque. A SMALL kit «Chọn» chip (BAL.kpkgo {w,h}) stands INSIDE the lifted plaque's bottom-right corner, in a strip the plaque grows at its bottom
     (.kpk-cf, one chip tall), so the lifted plaque grows by one line and never covers the row below / a neighbour. The chip sits where the odds line is NOT (strip under the text). Near the stage floor the plaque rises. */
  const K=KIT_PLAQUE,G=P.G,bw=BAL.kpkgo.w,bh=BAL.kpkgo.h;n.style.setProperty("--kpgw",bw+"px");n.style.setProperty("--kpgh",bh+"px");
+ const L=makeWay(P,n);if(!L)return;const x=Math.round(L.l+L.w-bw*k0()-3*k0()),y=Math.round(L.t+2*k0());/* OD 27/11 ~04:00Z: the small green ✓ stands in the lifted plaque's TOP-RIGHT corner */
+ c.hidden=false;c.style.left=x+"px";c.style.top=y+"px";c.style.setProperty("--kpgw",bw+"px");c.style.setProperty("--kpgh",bh+"px");c.style.transform=`scale(${k0()})`;c.style.transformOrigin="0 0"}catch(e){console.error("kitPick conf",e)}}
+const k0=()=>KIT_PLAQUE.liftScale;
+/* the lifted plaque's place + the KK54 make-way of the plaques below it (every lifted plaque, with or without its ✓) → the LIFTED box in band px */
+function makeWay(P,n){try{const K=KIT_PLAQUE,G=P.G;
  n.style.top=n.__y+"px";const hh=n.offsetHeight||G.h,wd=n.offsetWidth||G.cw,x0=parseFloat(n.style.left)||n.__x,k=K.liftScale,kc=parseFloat(n.style.getPropertyValue("--kc"))||12;
  const over=n.__y+K.liftDy+(hh+kc)*k-kc-(G.H-4);if(over>0)n.style.top=Math.round(n.__y-over)+"px";const y0=n.offsetTop;
  /* the LIFTED box (translateY liftDy + scale liftScale about its cord top), whatever moment of the lift animation this runs in */
- const oy=y0-kc,L={l:x0+wd/2-wd*k/2,t:oy+kc*k+K.liftDy,w:wd*k,h:hh*k};
+ const oy=y0-kc,L={l:x0+wd/2-wd*k/2,t:oy+kc*k+K.liftDy,w:wd*k,h:hh*k};let res=0;
  /* KK54 (MAIN nit «lifted plaque bottom edge touches the next row by a few px»; law 11 = every lift): the plaques BELOW the lifted one (same column span) make way: they slide down by the excess so the lifted bottom stays K.liftGap clear above the nearest one (clamped at the stage floor); drop() puts them back */
  try{unmake(P);const bl=[];let nt=1e9,fl=0;P.el.querySelectorAll(".kpk-n").forEach(o=>{if(o===n)return;const ox=o.offsetLeft,ow=o.offsetWidth,ot=o.offsetTop;if(ot<=y0+hh*.5||ox+ow<=L.l+1||ox>=L.l+L.w-1)return;bl.push(o);nt=Math.min(nt,ot);fl=Math.max(fl,ot+o.offsetHeight)});
-  const ex=Math.ceil(L.t+L.h-(nt-K.liftGap)),room=Math.max(0,G.H-4-fl),dn=Math.min(ex,room);if(bl.length&&dn>0){bl.forEach(o=>{o.__mv=parseFloat(o.style.top)||o.offsetTop;o.style.top=(o.__mv+dn)+"px"});P.moved=bl}}catch(e){}
- const x=Math.round(L.l+L.w-bw*k-3*k),y=Math.round(L.t+2*k);/* OD 27/11 ~04:00Z: the small green ✓ stands in the lifted plaque's TOP-RIGHT corner */
- c.hidden=false;c.style.left=x+"px";c.style.top=y+"px";c.style.setProperty("--kpgw",bw+"px");c.style.setProperty("--kpgh",bh+"px");c.style.transform=`scale(${k})`;c.style.transformOrigin="0 0"}catch(e){console.error("kitPick conf",e)}}
+  const ex=Math.ceil(L.t+L.h-(nt-K.liftGap)),room=Math.max(0,G.H-4-fl),dn=Math.min(ex,room);if(bl.length&&dn>0){bl.forEach(o=>{o.__mv=parseFloat(o.style.top)||o.offsetTop;o.style.top=(o.__mv+dn)+"px"});P.moved=bl}if(bl.length&&ex>dn)res=ex-dn}catch(e){}
+  /* B-RV-1 (law 11): the rows below hit the stage floor (res > 0) → the lifted plaque rises by the rest */if(res>0){n.style.top=Math.round(n.offsetTop-res)+"px";L.t-=res}
+  /* B-RV-1 (law 11): a lifted plaque near the stage floor RISES (over > 0) → the plaques ABOVE it (same column span) make way upward the same, never above the board top (tabs) */
+  if(over>0||res>0){const ab=[];let nb=-1e9,tp=1e9;P.el.querySelectorAll(".kpk-n").forEach(o=>{if(o===n||(P.moved||[]).includes(o))return;const ox=o.offsetLeft,ow=o.offsetWidth,ot=o.offsetTop;if(ot>=y0-hh*.25-res||ox+ow<=L.l+1||ox>=L.l+L.w-1)return;ab.push(o);nb=Math.max(nb,ot+o.offsetHeight);tp=Math.min(tp,ot)});
+   const tb=P.el.querySelector(":scope>.kpk-tabs"),top=tb?tb.offsetTop+tb.offsetHeight+2:2,eu=Math.ceil(nb+K.liftGap-L.t),up=Math.min(eu,Math.max(0,tp-top));
+   if(ab.length&&up>0){ab.forEach(o=>{o.__mv=parseFloat(o.style.top)||o.offsetTop;o.style.top=(o.__mv-up)+"px"});P.moved=(P.moved||[]).concat(ab)}}
+  /* B-RV-1 (law 11) LAST RESORT: the column is full (no room above / below) → the lifted plaque never covers a neighbour: its rows step down once (kpk-sm),
+     then it keeps the free height and its rows scroll inside it */
+  {const rem=()=>{let a=-1e9,b=1e9;P.el.querySelectorAll(".kpk-n").forEach(o=>{if(o===n)return;const ox=o.offsetLeft,ow=o.offsetWidth;if(ox+ow<=L.l+1||ox>=L.l+L.w-1)return;const ot=o.offsetTop,oh=o.offsetHeight;
+     if(ot+oh/2<L.t+L.h/2)a=Math.max(a,ot+oh);else b=Math.min(b,ot)});return{a,b,need:Math.max(0,a+K.liftGap-L.t)+Math.max(0,L.t+L.h-(b-K.liftGap))}};
+   let q=rem();if(q.need>1&&!n.__fitSm&&!n.classList.contains("kpk-sm")){n.__fitSm=1;n.classList.add("kpk-sm");unmake(P);const L2=makeWay(P,n);n.__fitSm=0;return L2}
+   if(q.need>1){const t0=Math.max(q.a+K.liftGap,L.t);if(t0>L.t){n.style.top=Math.round(n.offsetTop+(t0-L.t))+"px";L.t=t0}const bot=Math.min(q.b-K.liftGap,G.H-6),kb=n.querySelector(".kpk-b"),free=Math.max(24,Math.floor((bot-L.t)/k));
+    if(kb){kb.style.maxHeight=free+"px";kb.style.minHeight="0";kb.style.overflowY="auto";n.style.minHeight="0";n.__cap=1}L.h=free*k}}
+ return L}catch(e){console.error("kitPick makeWay",e);return null}}
 function unmake(P){(P.moved||[]).forEach(o=>{if(o.__mv!=null){o.style.top=o.__mv+"px";o.__mv=null}});P.moved=null}
-function drop(P){unmake(P);const K=KIT_PLAQUE,u=P.up;if(!u)return;P.up=null;u.classList.remove("kpk-up","kpk-wrap","kpk-sm","kpk-cf");if(u.__sl){u.classList.remove("kpk-slim");u.__sl=0}u.style.width=P.G.cw+"px";u.style.left=u.__x+"px";if(u.__y!=null)u.style.top=u.__y+"px";u.querySelector(".kpk-b").setAttribute("aria-pressed","false");
+function drop(P){unmake(P);const K=KIT_PLAQUE,u=P.up;if(!u)return;P.up=null;if(u.__cap){const kb=u.querySelector(".kpk-b");if(kb){kb.style.maxHeight="";kb.style.minHeight="";kb.style.overflowY=""}u.style.minHeight="";u.__cap=0}u.classList.remove("kpk-up","kpk-wrap","kpk-sm","kpk-cf");if(u.__sl){u.classList.remove("kpk-slim");u.__sl=0}u.style.width=P.G.cw+"px";u.style.left=u.__x+"px";if(u.__y!=null)u.style.top=u.__y+"px";u.querySelector(".kpk-b").setAttribute("aria-pressed","false");
  if(!still()&&u.animate)u.animate([{transform:`translateY(${K.liftDy}px) scale(${K.liftScale})`},{transform:"none"}],{duration:K.liftMs-40,easing:"ease-out"});else u.style.transform="";P.anims.forEach(x=>{try{if(x.effect&&x.effect.target===u)x.cancel()}catch(e){}});conf(P)}
 /* RING-DESIGN-5: a lifted plaque grows with its small line: «Vững · Tốn 1 khắc» stays on ONE line, so the plaque widens (towards the outer side, inside the stage) instead of growing a 4th text line */
 function widen(P,n){const G=P.G,sm=n.querySelector(".kfoc-t small"),t=n.querySelector(".kfoc-t");n.classList.remove("kpk-wrap","kpk-sm");if(n.__sl){n.classList.remove("kpk-slim");n.__sl=0}n.style.width=G.cw+"px";n.style.left=n.__x+"px";if(!sm||!t)return;let need=Math.ceil(sm.scrollWidth-t.clientWidth);if(need<=0)return;
