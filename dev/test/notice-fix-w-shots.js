@@ -6,9 +6,9 @@ const URL0=process.argv[2]||'http://127.0.0.1:8931/',OUT=process.argv[3]||'/tmp/
 for(const dv of ['fold','ipadAir']){const ctx=await D.newDeviceContext(b,dv);const p=await ctx.newPage();p.on('console',m=>{if(/EMP3/.test(m.text()))console.log(m.text().slice(0,400))});p.on('pageerror',e=>{errs++;console.log('ERR',dv,String(e).slice(0,200))});
  const g=await D.openHost(p,URL0);await g.waitForFunction(()=>typeof start==='function'&&window.__ctmBuilt,null,{timeout:120000});
  await g.evaluate(()=>{window.__bot=1;try{localStorage.clear()}catch(e){}SLOT=4;document.getElementById('title').hidden=true;window.__forceOrigin='dtq';for(let i=0;i<30;i++){if(i)try{store.set(NL_KEY,null)}catch(e){}start();if(!(window.isSrv&&isSrv()))break}
-  ['kroul','dawn','kload'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});Q.length=0;window.__bot=0;(()=>{try{render()}catch(e){}})()});
+  ['kroul','dawn','kload','klife'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});Q.length=0;window.__bot=0;(()=>{try{render()}catch(e){}})()});
  await p.waitForTimeout(6000);
- const clean=()=>g.evaluate(()=>{['kroul','dawn','kload'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});document.querySelectorAll('body *').forEach(e=>{if(!e.isConnected)return;const cs=getComputedStyle(e);if(cs.position==='fixed'&&/Luân hồi xoay vần/.test(e.innerText||'')&&!e.querySelector('#modal,#next,#mt')&&e.id!=='modal')e.remove()})});
+ const clean=()=>g.evaluate(()=>{/* E2-FINISH: a slow box can still show the life-asset cover #klife («Sửa soạn nhập cung») over the frame under test: remove it like #kload */['kroul','dawn','kload','klife'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});document.querySelectorAll('body *').forEach(e=>{if(!e.isConnected)return;const cs=getComputedStyle(e);if(cs.position==='fixed'&&/Luân hồi xoay vần/.test(e.innerText||'')&&!e.querySelector('#modal,#next,#mt')&&e.id!=='modal')e.remove()})});
  const shot=async n=>{await p.waitForTimeout(900);await clean();await p.waitForTimeout(300);await p.screenshot({path:path.join(OUT,`${dv}-${n}.png`)})};
  /* the Emperor */
  await g.evaluate(()=>{S.mort=S.mort||{};S.mort.empWhy='Thích khách lẻn vào tẩm điện hành thích';empDieSeq('');showModal();(()=>{try{render()}catch(e){}})()});await shot('emp1');

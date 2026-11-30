@@ -12,15 +12,38 @@
    B  world card first → gift dialog (must still carry kgiftdlg: the gift look is kept) → ✕ → the same card again: (1)(2) again.
    MUTATE: drop the jgift clear → (1) FAILS; drop kitDlgReach → (3) + (3b) FAIL.
    C  KPR_SAVE=<dump.json>: a healthy kstage hand dealing with normal motion (CPU ×4, 3 loads) keeps KIT_REACH 0 (E-KPANEL-RV #1).
+   (3d) / (3e) F-KHOST host-cover dead ends (s22m «Lễ Phật đản»: .kdreach fired but the dialog unbounded; «Nghỉ ngơi»: a stripped talk-stage hand
+      skipped forever). MUTATE (LIVE 64444069, host 452x1158): (3d) + (3e) FAIL 0/4.
+   KPR_SCAN=1: phase S = the whole-group scan over every world-card seed (normal + long text).
+   HOST mode: a ?khost=1 url (or KPR_HOST=1) runs every check inside the #krotf game frame (dev/test/khost-reach.js; default sizes 452x1158,412x1058).
    usage: [KPR_SAVE=<dump.json>] node dev/test/kpanel-reach.js <url> [WxH,...]   default 1180x820,755x1000   (exit 1 on any FAIL) */
 const {chromium}=require('playwright');const [,,URL,SIZES]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
-const VPS=(SIZES||'1180x820,755x1000').split(',');
+const HOST=!!process.env.KPR_HOST||/[?&]khost=1/.test(URL||'');const VPS=(SIZES||(HOST?'452x1158,412x1058':'1180x820,755x1000')).split(',');
+/* host mode: a page-like handle on the game frame (evaluate / waitForFunction / addStyleTag on the frame; mouse in design space) */
+async function hostWrap(P){let f=null;for(let i=0;i<240&&!f;i++){f=P.frames().find(x=>/[?&]krot=1/.test(x.url()))||null;if(!f)await sleep(500)}if(!f)throw new Error('host frame #krotf not found');
+ const geo=async()=>P.evaluate(()=>{const e=document.getElementById('krotf');const m=new DOMMatrix(getComputedStyle(e).transform);return {m:[m.a,m.b,m.c,m.d,m.e,m.f],rot:!!(window.__krot&&__krot.rotated)}});
+ const map=async(x,y)=>{const g=await geo();const [a,b2,c,d,e,f2]=g.m;return {x:a*x+c*y+e,y:b2*x+d*y+f2,rot:g.rot}};
+ /* REAL TOUCH (F-KHOST round 2, RV: a wheel scrolls where a finger does not): a one-finger swipe by CDP Input.dispatchTouchEvent, points given in
+    DESIGN space and mapped to the page through #krotf's transform, 8 move steps */
+ const cdp=await P.context().newCDPSession(P);
+ const swipe=async(x,y,dx,dy)=>{const pts=[];for(let i=0;i<=8;i++)pts.push(await map(x+dx*i/8,y+dy*i/8));
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:pts[0].x,y:pts[0].y}]});
+  for(let i=1;i<pts.length;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:pts[i].x,y:pts[i].y}]});await sleep(16)}
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})};
+ return {swipe,evaluate:(fn,a)=>f.evaluate(fn,a),waitForFunction:(fn,a,o)=>f.waitForFunction(fn,a,o),addStyleTag:o=>f.addStyleTag(o),
+  mouse:{click:async(x,y)=>{const q=await map(x,y);return P.mouse.click(q.x,q.y)},move:async(x,y)=>{const q=await map(x,y);return P.mouse.move(q.x,q.y)},
+   /* measured (F-KHOST 29/11): Chromium hands a page wheel delta to the rotated frame UNROTATED (page dy → frame dy); a rotated delta (-dy,dx), as the
+      robot adapter rt-khost.js sends, scrolls nothing (body 0/615 over 8 wheels). So the delta goes through as is */wheel:(dx,dy)=>P.mouse.wheel(dx,dy)}}}
 (async()=>{const b=await chromium.launch();let bad=0;const rows=[];
  const fail=(sz,what,info)=>{bad++;rows.push(`FAIL ${sz} ${what} ${info||''}`)},pass=(sz,what,info)=>rows.push(`ok   ${sz} ${what} ${info||''}`);
  for(const sz of VPS){const [W,H]=sz.split('x').map(Number);const errs=[];
-  const ctx=await b.newContext({viewport:{width:W,height:H},hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'});
-  const p=await ctx.newPage();p.setDefaultTimeout(60000);p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
-  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.addStyleTag({content:'#kroul,#kroulw,.kroul,#krottip{display:none!important}'});
+  const ctx=await b.newContext({viewport:{width:W,height:H},hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce',isMobile:HOST});
+  const P0=await ctx.newPage();P0.setDefaultTimeout(60000);P0.on('pageerror',e=>errs.push(e.message.slice(0,160)));
+  await P0.goto(URL,{waitUntil:'domcontentloaded'});
+  /* F-KHOST: host mode (?khost=1, the phone / Fold cover canvas): the game runs inside #krotf (design 1180x820, scaled, rotated 90° on a narrow
+     portrait screen). p = the game frame; mouse points / wheel deltas are given in DESIGN space and mapped through #krotf's own transform */
+  const p=HOST?await hostWrap(P0):P0;await p.addStyleTag({content:'#kroul,#kroulw,.kroul,#krottip{display:none!important}'});if(HOST)await P0.addStyleTag({content:'#krottip{display:none!important}'});
+  if(HOST){const v=await p.evaluate(()=>({w:innerWidth,h:innerHeight,k:parent.__krot}));if(!v.k||!v.k.host)fail(sz,'host mode on',JSON.stringify(v));else pass(sz,'host mode on',`frame ${v.w}x${v.h} s ${v.k.s} rotated ${v.k.rotated}`)}
   await p.waitForFunction(()=>typeof start==='function'&&typeof showModal==='function'&&typeof kitDlgReach==='function'&&window.WC_X,null,{timeout:180000});await sleep(2500);
   await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById('title').hidden=true;for(let i=0;i<60;i++){try{nlNew()}catch(e){}start();if(!isSrv())break}});
   await sleep(2500);
@@ -36,7 +59,7 @@ const VPS=(SIZES||'1180x820,755x1000').split(',');
    await p.mouse.click(x[0],x[1]);await sleep(900);if(!(await p.evaluate(()=>Q[0]&&Q[0].pid==='giftpick')))return true}
    return !(await p.evaluate(()=>Q[0]&&Q[0].pid==='giftpick'))};
   /* the world card: same builder the game's flush uses; the opening scene is tapped through for real */
-  const card=async()=>{const r=await p.evaluate(()=>{const X=window.WC_X;const sd=X.WC.thb.find(s=>s.id==='wc-thb-001');const w={id:900001,k:'thb',x:{st:2},cause:''};const c=X.wcCast(sd,w);if(!c)return 'cast fail';w.x.wc=c;const m=X.wcCard(w);if(!m)return 'card fail';m.__kpr=1;Q.unshift(m);render();return 'ok'});
+  const card=async(K,SID,LG)=>{const r=await p.evaluate(([K,SID,LG])=>{const X=window.WC_X;const sd=X.WC[K||'thb'].find(s=>s.id===(SID||'wc-thb-001'));const w={id:900001+(SID?Math.floor(Math.random()*9e4):0),k:K||'thb',x:{st:2},cause:''};let c=null;try{c=X.wcCast(sd,w)}catch(e){}if(!c)return 'cast fail';w.x.wc=c;const m=X.wcCard(w);if(!m)return 'card fail';if(LG)m.h=(m.h||'')+'<p>'+'Chuyện này kéo dài qua nhiều ngày, người trong cung bàn tán không thôi, ai nấy đều dò xét ý tứ của nhau. '.repeat(8)+'</p>';m.__kpr=1;Q.unshift(m);render();return 'ok'},[K,SID,LG]);
    if(r!=='ok')return r;
    for(let i=0;i<30;i++){await sleep(700);const s=await p.evaluate(()=>{const M=document.getElementById('modal');const d=M&&!M.hidden&&M.querySelector('.dlg');const on=!!(d&&Q[0]&&Q[0].__kpr&&!d.classList.contains('kscn-box')&&d.querySelector('button.opt[data-m]'));
      if(on)return {on};const bx=[...document.querySelectorAll('.kscn-box,.kscn,.dlg')].filter(x=>x.getClientRects().length).pop();if(!bx)return {on:false};const q=bx.getBoundingClientRect();return {on:false,tap:[q.x+q.width/2,Math.min(q.y+q.height-20,innerHeight-10)]}});
@@ -46,7 +69,7 @@ const VPS=(SIZES||'1180x820,755x1000').split(',');
    for(let i=0;i<14;i++){const g=await p.evaluate(()=>{const d=document.querySelector('#modal .dlg');const B=[...d.querySelectorAll('button.opt[data-m]')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length);const P=d.getBoundingClientRect();
      const hit=B.map((b,i)=>{const r=b.getBoundingClientRect();const y=r.top+Math.min(r.height/2,24),x=r.left+r.width/2;if(y<0||y>innerHeight)return -1;const e=document.elementFromPoint(x,y);return e&&(e===b||b.contains(e))?i:-1}).filter(i=>i>=0);
      return {n:B.length,hit,P:[P.left+P.width/2,Math.max(P.top,0)+Math.min(P.height,innerHeight)/2]}});n=g.n;g.hit.forEach(i=>seen.add(i));if(seen.size>=n)break;
-    await p.mouse.move(g.P[0],g.P[1]);await p.mouse.wheel(0,i<7?300:-300);await sleep(250)}
+    if(HOST)await p.swipe(g.P[0],g.P[1]+(i<7?120:-120),0,i<7?-240:240);/* host: a real finger (up = scroll down) */else{await p.mouse.move(g.P[0],g.P[1]);await p.mouse.wheel(0,i<7?300:-300)}await sleep(250);if(process.env.KPR_DBG)console.log('wheel',i,JSON.stringify(g),await p.evaluate(()=>[...document.querySelectorAll('#modal .dlg, #modal .dlg *')].filter(e=>e.scrollTop>0||(e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY))).map(e=>e.className.slice(0,30)+':'+e.scrollTop+'/'+(e.scrollHeight-e.clientHeight)).join(' ')))}
    return {n,seen:seen.size}};
   /* «untouched»: the guard may only ever add .kdreach — on a healthy dialog the dialog classes and every option's rect stay exactly the same over the guard's watch */
   const snap=()=>p.evaluate(()=>{const d=document.querySelector('#modal .dlg');return JSON.stringify([d.className,[...d.querySelectorAll('button.opt')].map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]})])});
@@ -88,12 +111,50 @@ const VPS=(SIZES||'1180x820,755x1000').split(',');
      return {n:B.length,on,seen,k3h:R.clientHeight}});
     if(pre.seen>0||pre.on<1)fail(sz,'A (3c) KHDLG clipped state is a real dead end with options on screen',JSON.stringify(pre));else pass(sz,'A (3c) KHDLG clipped state is a real dead end with options on screen',JSON.stringify(pre));
     await sleep(3500);const R=await reach();const s5=await st();if(R.seen<R.n)fail(sz,'A (3c) KHDLG clipped state: options reachable',`${R.seen}/${R.n} cls=${s5.cls}`);else pass(sz,'A (3c) KHDLG clipped state: options reachable',`${R.seen}/${R.n} cls=${s5.cls}`)}
+   /* (3d) F-KHOST s22m «Lễ Phật đản» (host cover, flight build 64444069): `dlg kpsc kpanel` with the frame's own height cap gone (the dialog grows with
+      its content past the 820 frame, its foot off screen) and nothing scrolls → the guard fired (.kdreach) yet the options stayed at y 1292+ : .kdreach
+      made #mb the scroller but never bounded the dialog, so #mb grew too. Must: every option reached. MUTATE (64444069): FAIL. */
+   await clearQ();r=await card();if(r!=='ok')fail(sz,'A3d world card shown',r);else{
+    const pre=await p.evaluate(()=>{const d=document.querySelector('#modal .dlg');d.className='dlg kpsc kpanel';/* a class rule (not inline) lifts the cap, like any later layout pass would */const cs=document.createElement('style');cs.id='kpr-3d';cs.textContent='html body #modal#modal .dlg.kpsc.kpanel{max-height:none!important;height:auto!important;overflow:visible!important}';document.head.appendChild(cs);
+     const mb=document.getElementById('mb');mb.style.overflow='hidden';mb.style.maxHeight='none';mb.scrollTop=0;mb.querySelectorAll('*').forEach(e=>{if(/auto|scroll/.test(getComputedStyle(e).overflowY))e.style.overflow='visible'});
+     const sp=document.createElement('div');sp.className='kpr-tall';sp.style.cssText='height:'+Math.round(innerHeight*1.1)+'px';const o=mb.querySelector('.opts');o.parentElement.insertBefore(sp,o);
+     const B=[...d.querySelectorAll('button.opt[data-m]')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length);const seen=B.filter(b=>{const q=b.getBoundingClientRect();const y=q.top+Math.min(q.height/2,24);if(y<0||y>innerHeight)return false;const e=document.elementFromPoint(q.left+q.width/2,y);return e&&(e===b||b.contains(e))}).length;
+     const sc=[d,...d.querySelectorAll('*'),document.getElementById('modal')].some(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+2);return {n:B.length,seen,sc,dh:Math.round(d.getBoundingClientRect().height),ih:innerHeight}});
+    if(pre.seen>0||pre.sc||pre.dh<=pre.ih)fail(sz,'A (3d) host-cover unbounded state is a real dead end before the guard',JSON.stringify(pre));else pass(sz,'A (3d) host-cover unbounded state is a real dead end before the guard',JSON.stringify(pre));
+    await sleep(4200);if(process.env.KPR_SHOT)await P0.screenshot({path:process.env.KPR_SHOT+'/3d-'+sz+'.png'});const R=await reach();const s6=await st();await p.evaluate(()=>{const e=document.getElementById('kpr-3d');if(e)e.remove()});if(R.seen<R.n)fail(sz,'A (3d) host-cover unbounded state: options reachable',`${R.seen}/${R.n} cls=${s6.cls}`);else pass(sz,'A (3d) host-cover unbounded state: options reachable',`${R.seen}/${R.n} cls=${s6.cls}`)}
+   /* (3e) F-KHOST s22m «Nghỉ ngơi» / F-OFFLINE-QA2 maid lives (`dlg kpsc kipdlg kpanel`, option cards below the frame, guard never fired): the stage
+      classes stripped but its talk-stage hand (.kstalk .opts.khand) left behind, below the frame, nothing scrolls. The old guard skipped a talk-stage
+      hand forever («dealt after the lines») — with no stage alive it is a dead end. MUTATE (64444069): FAIL 0/n. */
+   await clearQ();r=await card();if(r!=='ok')fail(sz,'A3e world card shown',r);else{
+    const pre=await p.evaluate(()=>{const d=document.querySelector('#modal .dlg');d.className='dlg kpsc kipdlg kpanel';const mb=document.getElementById('mb');mb.style.overflow='hidden';mb.scrollTop=0;
+     mb.querySelectorAll('*').forEach(e=>{if(/auto|scroll/.test(getComputedStyle(e).overflowY))e.style.overflow='visible'});
+     const o=mb.querySelector('.opts');o.classList.add('khand');const T=document.createElement('div');T.className='kstalk';T.style.cssText='position:absolute;left:0;right:0;top:'+(innerHeight+40)+'px';o.parentElement.insertBefore(T,o);T.appendChild(o);mb.style.position='relative';
+     const B=[...d.querySelectorAll('button.opt[data-m]')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length);const seen=B.filter(b=>{const q=b.getBoundingClientRect();const y=q.top+Math.min(q.height/2,24);if(y<0||y>innerHeight)return false;const e=document.elementFromPoint(q.left+q.width/2,y);return e&&(e===b||b.contains(e))}).length;
+     const sc=[d,...d.querySelectorAll('*')].some(e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+2);return {n:B.length,seen,sc}});
+    if(pre.seen>0||pre.sc)fail(sz,'A (3e) stripped talk-stage hand is a real dead end before the guard',JSON.stringify(pre));else pass(sz,'A (3e) stripped talk-stage hand is a real dead end before the guard',JSON.stringify(pre));
+    await sleep(4200);if(process.env.KPR_DBG)console.log('3e',await p.evaluate(()=>{const d=document.querySelector('#modal .dlg');const R=e=>{const q=e.getBoundingClientRect();return [q.left|0,q.top|0,q.width|0,q.height|0]};const out=[];for(let a=d.querySelector('button.opt[data-m]');a&&a!==document.body;a=a.parentElement){const c=getComputedStyle(a);out.push(a.tagName+'.'+String(a.className).slice(0,40)+' '+JSON.stringify(R(a))+' '+c.position+'/'+c.overflowY+'/'+c.display+' sh'+a.scrollHeight+' ch'+a.clientHeight)}return out.join('\n')}));if(process.env.KPR_SHOT)await P0.screenshot({path:process.env.KPR_SHOT+'/3e-'+sz+'.png'});const R=await reach();const s7=await st();if(R.seen<R.n)fail(sz,'A (3e) stripped talk-stage hand: options reachable',`${R.seen}/${R.n} cls=${s7.cls}`);else pass(sz,'A (3e) stripped talk-stage hand: options reachable',`${R.seen}/${R.n} cls=${s7.cls}`)}
    /* ---- order B ---- */
    await clearQ();r=await card();if(r!=='ok')fail(sz,'B world card shown',r);else await check('B1');
    await gift();s=await st();if(s.pid!=='giftpick'||!/kgiftdlg/.test(s.cls))fail(sz,'B gift dialog keeps its look (kgiftdlg)',JSON.stringify(s));else pass(sz,'B gift dialog keeps its look (kgiftdlg)');
    await untouched('B gift dialog');
    if(!(await closeX()))fail(sz,'B ✕ closes the gift dialog');
    r=await card();if(r!=='ok')fail(sz,'B world card shown again',r);else await check('B2');
+   /* S  (F-KHOST, LAW 11 whole group, KPR_SCAN=1): EVERY world-card seed (WC_X.WC, every kind; «Lễ Phật đản» = phat), normal + LONG text, opened
+      like the card above: per dialog, after the guard's watch, every enabled option must be hit by a real tap after the real wheel (reach) — and the
+      guard must not mark a dialog that was reachable without it (false positive). KPR_SCAN_KIND=phat,thb limits the kinds. */
+   if(process.env.KPR_SCAN){const seeds=await p.evaluate(()=>{const o=[];for(const k in WC_X.WC)(WC_X.WC[k]||[]).forEach(sd=>o.push([k,sd.id]));return o});const KS=process.env.KPR_SCAN_KIND?process.env.KPR_SCAN_KIND.split(','):null;
+    let n=0,sk=0,un=[],fp=[],fired=0,ringN=0;
+    for(const lg of [0,1])for(const [k,sid] of seeds){if(KS&&!KS.includes(k))continue;await clearQ();const rr=await card(k,sid,lg).catch(e=>'err');if(rr!=='ok'){sk++;continue}n++;
+     const pre=await p.evaluate(()=>{const d=document.querySelector('#modal .dlg');return {fired:/\bkdreach/.test(d.className)}});const R=await reach();const s2=await st();const f2=/\bkdreach/.test(s2.cls);if(f2)fired++;
+     if(R.seen<R.n&&process.env.KPR_DBG)console.log('UN',k,sid,lg,JSON.stringify(await p.evaluate(()=>{const d=document.querySelector('#modal .dlg');return [...d.querySelectorAll('button.opt[data-m]')].filter(b=>!b.disabled&&!b.hidden&&b.getClientRects().length).map(b=>{const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+Math.min(r.height/2,24);const e=document.elementFromPoint(x,y);return [b.className,Math.round(r.top),Math.round(r.height),e&&(e.tagName+'.'+e.className).slice(0,60),getComputedStyle(b).pointerEvents]}).concat([window.kitRing&&kitRing.cur?JSON.stringify(Object.keys(kitRing.cur)).slice(0,200)+' '+String(kitRing.cur.kind||kitRing.cur.id||kitRing.cur.t||''):'noring',document.querySelector('.kring-band')&&document.querySelector('.kring-band').closest('[id]')&&document.querySelector('.kring-band').closest('[id]').id,Q[0]&&Q[0].t,Q.length])})));
+     /* a card the game presents as the KIT RING (jkring modalRing: the ring band over #modal kring-held) is answered on the ring, not on the panel
+        under it: then the ring's own buttons must be hit by a tap */
+     const ring=await p.evaluate(()=>{if(!(window.kitRing&&kitRing.cur))return null;const B=[...document.querySelectorAll('.kring-band button,.kring button')].filter(b=>b.getClientRects().length&&!b.disabled);return {n:B.length,hit:B.filter(b=>{const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>innerWidth||y>innerHeight)return false;const e=document.elementFromPoint(x,y);return e&&(e===b||b.contains(e))}).length}});
+     if(ring){ringN++;if(!ring.hit)un.push((lg?'long:':'')+k+'/'+sid+' ring 0/'+ring.n);await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}});continue}
+     const tag=(lg?'long:':'')+k+'/'+sid;if(R.seen<R.n)un.push(tag+' '+R.seen+'/'+R.n+' '+s2.cls);if(f2&&!pre.fired&&R.seen>=R.n)fp.push(tag+' '+s2.cls)}
+    rows.push(`scan ${sz} world cards: ${n} dialogs (${ringN} presented as the kit ring, ring buttons hit; ${sk} seeds not castable in this life), unreachable ${un.length}, guard fired ${fired}`);
+    if(un.length)fail(sz,'S every world card: options reachable',un.slice(0,6).join(' | '));else pass(sz,'S every world card: options reachable',`${n} dialogs`);
+    rows.push(`note ${sz} S guard marked during the watch: ${fp.length}${fp.length?' — '+fp.slice(0,4).join(' | '):''}`)}
   }catch(e){fail(sz,'exception',e.message.slice(0,200))}
   if(errs.length)fail(sz,'page errors',errs.slice(0,3).join(' | '));
   await ctx.close()}
