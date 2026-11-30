@@ -1075,3 +1075,4 @@ RV-E2-36 (re-reviewer review/e2-night-flow 66b2cbab) | reports/e2-night-flow-rv2
 B-KIT-ROWS-8 (B kit keeper, HANDOVER r9; §101 flip back words) | review/kit-* | session_01N1tNP5iVAQURiNqJAQsCfW (opus, FOREMAN B c4) | RUNNING | 30/11 22:46Z
 RV-D-6 (reviewer review/ev-talk-2 b1fa99df, delta after RV-D-4 FAIL + K-TALK-LOG-Z) | reports/ev-talk-2-rv6.md | session_01964izCFmkTp1TTcJ8nroTP (opus, Foreman D c2) | RUNNING | 30/11 22:50Z
 RV-E2-37 (reviewer review/e2-parity-fix 9281bfb7, bundle-2 law-1 side patch) | reports/e2-parity-fix-rv-e2.md | session_01DgYSWmZnUPC4iJ9Pd29vqF (opus, Foreman E2 c5) | RUNNING | 30/11 22:50Z
+D-CHAIN-3 (fix RV-D-5 FAIL 1–2 + plot tap test: one pick face=tap, Đức in Tốn, Kèm shown, locked Nhờ bề trên Được) | review/d-chain-r2 (base 5ac8c29f) | session_01964izGC2teijU4or6EyXL8 (opus, Foreman D c2) | RUNNING | 30/11 22:52Z
