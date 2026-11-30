@@ -42,3 +42,14 @@ Send the fix sha; I re-run accuse-tier.js (both devices, MUTATE), the scan, the 
 ### Addendum (30/11 ~01:52Z, Foreman D c6 note)
 - New law 2 text (START_CORE 30/11 01:41Z, one flat set ≤3, no tiers inside tiers, a door opens at most one level): this delta adds NO button and no door level; the proof weight nhẹ/vừa/nặng is the penalty a charge carries, not a choice set; the accuse acts stay one flat set (Tố giác/Trình HH · Uy hiếp · Bán). PASS under the new text.
 - dev/test/kit-wear-row.js: deletion ALLOWED (MAIN 209, retired by kk-wheel7). At re-review, 1 deletion of that file = OK; the restore commit may be dropped.
+
+## RE-REVIEW r2 — f94edef7 (30/11 ~02:20Z): RV FAIL f94edef7 — 1 item (new, caused by the F2 fix)
+Fixed and verified:
+- F1 ✓ chSeatLoss: my probe (queen Q): twice+vừa → only the cấm túc reason, seat ""; plain vừa / plain nặng / twice nặng → «mất ghế Hoàng hậu»; pregnant vừa/nặng and out nặng → seat "" with the hold reason. Own notice row «Ghế Hoàng hậu» (kit row).
+- F2 ✓ words: queen road real tap miss (evidenceDo, Fold + iPad) now logs «Mất: Đức -3, Danh -8, Hoàng hậu quý ngươi -5, chứng cứ đã trình bị hủy. Vì sao: Hoàng hậu không tin lời tố (khả năng …)»; no-queen road keeps phản tọa.
+- accuse-tier.js Fold + iPad ALL PASS (now incl. seat-loss + queen-road miss unit + real tap); MUTATE=1 → 4 FAIL; scan 0/68; built index.html = sources; main 98d3566b ancestor; 0 deletions.
+FAIL item r2-1 (law 3 — the result must name exactly what changed; regression from f94edef7, reproduced 2/2 on f94edef7, 0/2 on 2ebef213, same probe):
+  On the queen-road miss, the appended «Mất: … Vì sao: …» text breaks the log/result annotator:
+  (a) the log line's change suffix becomes FALSE: «… (khả năng vững) — Đức 24 → 27 (tiếng hiền thêm).» (her Đức FELL by 3; the true suffix on 2ebef213 was «— Danh 28 → 20 (bị chê trách), Hoàng hậu → ta: thiện cảm -5 → -10 (Hoàng hậu phật lòng)», and «(tại <nơi>)» is lost too);
+  (b) the kit result card's Mất row shows a stray word: «Danh −8 · mất» (was «Danh −8»).
+  The worker's note calls (a) a pre-existing log merge; it is not pre-existing: 2ebef213 gives the true suffix in the same probe. Likely cause: the annotator reads stat words already in the line («Đức -3, Danh -8 …», «Mất:») and treats them as named or as a reason. Fix: keep the Mất + Vì sao words out of what the annotator parses (for example a separate log line after it, or the result-card sentence), so the true suffix + location come back and Danh carries no stray «mất»; add a test assert on both (no «→» rise for a stat that fell; no «· mất» item).
