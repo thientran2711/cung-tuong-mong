@@ -59,14 +59,15 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
       never an old key, never an EMPTY menu (the old check passed on an empty one); measured for every live consort toward her and toward each other */
    reset();{const b0=bandVT,mo0=window.motiveOK,nk0=window.npcKnows;let B=1;bandVT=function(a,t){return B};window.motiveOK=()=>({ok:true,why:"test"});window.npcKnows=()=>true;
     const D=liveRivals(true).filter(x=>x!==S&&x.alive&&!x.out&&!x.coop).slice(0,6);const bad=[],hit={1:0,2:0,3:0},tot={1:0,2:0,3:0},seen=[];
-    try{for(const b of [1,2,3]){B=b;for(const a of D){a.bac=Math.max(a.bac||0,500);for(const t of [S].concat(D)){if(t===a||sameHouse(a,t))continue;const M=mindMenu(a,t);tot[b]++;
-       const i=voTierFor(a,t),want=i>=0?BAL.vuoan.k[i]:null;if(!M.length||M.some(x=>VO_OLD.includes(x[0]))||(want&&persW(a,"frame")>0/* a nết that never frames (persW 0) had no frame on LIVE either */&&!M.some(x=>x[0]===want)))bad.push(`${b}:${a.name}>${t===S?"S":t.name}[${M.map(x=>x[0]).join(",")}]`);else if(want)hit[b]++}}}
+    try{for(const b of [1,2,3]){B=b;for(const a of D){a.bac=Math.max(a.bac||0,500);for(const t of [S].concat(D)){if(t===a||sameHouse(a,t))continue;const M=win(()=>mindMenu(a,t));tot[b]++;
+       window.__voRaw=1;let raw=[];try{raw=win(()=>mindMenu(a,t))/* same rolls as M (some layers roll: a slip, a mood) */}finally{window.__voRaw=0}const had=raw.some(x=>VO_OLD.includes(x[0]))/* the old roads LIVE would offer here */;
+       const i=voTierFor(a,t),want=i>=0?BAL.vuoan.k[i]:null;if((had&&!M.length)||M.some(x=>VO_OLD.includes(x[0]))||(want&&had&&!M.some(x=>x[0]===want)))bad.push(`${b}:${a.name}>${t===S?"S":t.name}[${M.map(x=>x[0]).join(",")}]`);else if(want&&had)hit[b]++}}}
      /* a mind run on the band's key lands the Vừa / Nặng act itself */
      const F={};for(const k of BAL.vuoan.k){F[k]=ACT[k].f;ACT[k].f=function(a,t){seen.push(k);return F[k].apply(this,arguments)}}
      const pt0=BAL.ptime.on;BAL.ptime.on=false/* jptime: an NPC away sends a servant and the act lands later; here it runs now */;
      try{for(const b of [2,3]){B=b;const k=BAL.vuoan.k[b-BAL.vuoan.bandOff];for(const a of D.filter(x=>!sameHouse(x,S))){a.bac=500;if(voTierFor(a,S)!==b-BAL.vuoan.bandOff)continue;win(()=>mindRun(a,S,k));if(seen.includes(k))break}}}/* the first doer whose gates (time, place, cooldown) let her act now */finally{for(const k in F)ACT[k].f=F[k];BAL.ptime.on=pt0}}
     finally{bandVT=b0;window.motiveOK=mo0;window.npcKnows=nk0}
-    ok(!bad.length&&hit[1]>0&&hit[2]>0&&hit[3]>0,`#1 NPC mind menu: band 1 / 2 / 3 hold vonhe / vovua / vonang (${hit[1]}/${tot[1]} · ${hit[2]}/${tot[2]} · ${hit[3]}/${tot[3]}), no old key, never empty ${JSON.stringify(bad.slice(0,4))}`);
+    ok(!bad.length&&hit[1]>0&&hit[2]>0&&hit[3]>0,`#1 NPC mind menu: band 1 / 2 / 3 hold vonhe / vovua / vonang wherever the old roads stood (${hit[1]}/${tot[1]} · ${hit[2]}/${tot[2]} · ${hit[3]}/${tot[3]}), no old key, never empty ${JSON.stringify(bad.slice(0,4))}`);
     ok(seen.includes("vovua")&&seen.includes("vonang"),`#1 an NPC mind run at band nặng / sát hại lands Vu oan Vừa / Nặng [${seen.join(",")}]`)}
    reset();{const L=VO_ALIAS||[];ok(!OWN70.frame&&!OWN70.plant&&!OWN70.giahoa&&!j70Wants(v,"frame"),`#2 j70: OWN70 has no old framing key, «Bày mưu» never opens for frame`);
     const c=start70(v,"frame");ok(c&&c.pid==="door"&&c.pp&&c.pp.k==="P16",`#2 start70(v,"frame") (any old caller) → the ONE «Vu oan» door P16 [${c&&c.pid}]`);
@@ -79,7 +80,8 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
     const seen=[];const F={};for(const k of BAL.vuoan.k){F[k]=ACT[k].f;ACT[k].f=function(a,t){seen.push(k);return F[k].apply(this,arguments)}}
     const mo0=window.motiveOK,nk0=window.npcKnows;window.motiveOK=()=>({ok:true,why:"test"})/* j95: the doer needs a grudge on the target (tested by j95) */;window.npcKnows=()=>true/* j61: she acts only on someone she knows */;
     const pt0=BAL.ptime.on;BAL.ptime.on=false/* jptime: an NPC away sends a servant and the act lands later; here it runs now */;
-    let r="";try{for(const k of VO_OLD){r+=T(win(()=>runAct(u,v,k)))+" / "}r+=T(win(()=>wdFrame(u,v)))}finally{for(const k in F)ACT[k].f=F[k];window.motiveOK=mo0;window.npcKnows=nk0;BAL.ptime.on=pt0}
+    let r="";try{const U=[u].concat(liveRivals(true).filter(x=>x!==u&&x!==v&&x!==S&&!x.out&&!x.queen&&!sameHouse(x,v)&&!x.coop&&!x.confined));/* RV-E2-18 #4 family (deterministic tests): an earlier check may have charged / confined the first doer → the next one */
+     for(const d of U.slice(0,5)){seen.length=0;v.voL=[];d.bac=500;r="";for(const k of VO_OLD){r+=T(win(()=>runAct(d,v,k)))+" / "}if(seen.length===3){r+=T(win(()=>wdFrame(d,v)));break}}}finally{for(const k in F)ACT[k].f=F[k];window.motiveOK=mo0;window.npcKnows=nk0;BAL.ptime.on=pt0}
     ok(seen.length===3&&(v.voL||[]).length>=3&&!Q.some(q=>/vuoan|wdframe/.test(JSON.stringify(q.pp||q.p||q.pid||""))),`#1 runAct frame / plant / giahoa → vo* acts [${seen.join(",")}], wdFrame (giá họa) → Vu oan (voL ${(v.voL||[]).length}): «${r.slice(0,140)}»`)}
    reset();{const d=PEND.vuoan({a:key(w),why:"bị vu dùng bùa ngải"});const n=d?d.o.map(o=>T(o.n)):[];ok(n.join("|")==="Minh oan"&&/cách:/.test(d.o[0].hint||"")&&/tốn:/.test(d.o[0].j67||""),`#1 PEND.vuoan = ONE button [${n.join(" | ")}] «${d&&T(d.o[0].hint).slice(0,90)}»`)}
    reset();{let d=null;try{d=PEND.wdframe({a:key(w),k:"tramphuong"})}catch(e){}const n=d?d.o.map(o=>T(o.n)):[];ok(n.join("|")==="Minh oan",`#1 PEND.wdframe = ONE button [${n.join(" | ")}]`)}

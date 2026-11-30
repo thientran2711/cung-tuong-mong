@@ -150,7 +150,7 @@ try{for(const G of RVGRP)G[1]=G[1].filter(k=>!VO_OLD.includes(k));const G=RVGRP.
 const VO_BAND=[];window.VO_BAND=VO_BAND;
 try{BANDS.forEach((b,i)=>{VO_BAND[i]=b[2].filter(k=>VO_OLD.includes(k));b[2]=b[2].filter(k=>!VO_OLD.includes(k))});for(const [band,k] of [[1,"vonhe"],[2,"vovua"],[3,"vonang"]]){const b=BANDS[band];if(b&&!b[2].includes(k))b[2].push(k)}}catch(e){}
 if(typeof mindMenu==="function"){const m0=mindMenu;mindMenu=function(v,t){let O;const add=[];try{BANDS.forEach((b,i)=>{for(const k of (VO_BAND[i]||[]))if(!b[2].includes(k)){b[2].push(k);add.push([b,k])}})}catch(e){}
-  try{O=m0.apply(this,arguments)}finally{for(const [b,k] of add){const j=b[2].lastIndexOf(k);if(j>=0)b[2].splice(j,1)}}try{if(!Array.isArray(O)||!O.some(x=>x&&VO_OLD.includes(x[0])))return O;const R=[];
+  try{O=m0.apply(this,arguments)}finally{for(const [b,k] of add){const j=b[2].lastIndexOf(k);if(j>=0)b[2].splice(j,1)}}try{if(window.__voRaw/* test hook: the menu the old roads would give (LIVE parity check) */||!Array.isArray(O)||!O.some(x=>x&&VO_OLD.includes(x[0])))return O;const R=[];
   for(const x of O){if(!x||!VO_OLD.includes(x[0])){R.push(x);continue}const i=voTierFor(v,t);if(i<0)continue;const k=VB().k[i];const y=R.find(z=>z[0]===k);if(y)y[1]+=x[1];else R.push([k,x[1]])}return R}catch(e){return O}}}
 {const ra0=runAct;runAct=function(a,t,k){if(VO_OLD.includes(k)&&a&&t){const i=voTierFor(a,t);if(i<0)return"";return ra0.call(this,a,t,VB().k[i])}return ra0.apply(this,arguments)}}
 if(typeof wdFrame==="function"){wdFrame=function(a,t){const i=voTierFor(a,t);return i<0?"":voDo(a,t,i)}}
