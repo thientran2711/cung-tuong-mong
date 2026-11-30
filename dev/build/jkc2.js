@@ -399,9 +399,10 @@ function kc2Best(L,p){let b=null,bp=-1,bl=-1;for(const x of L){let q=-1;try{q=p(
 function kc2ExP(art){const dan=S.kc.kd==="dan";return entOdds(dan?"dan":"nc",entSkipRaw(),art,1)}
 function kc2ExRisk(o,art){try{const K=S.kc;const dan=K.kd==="dan";return kitRiskOpt(o,entOdds(dan?"dan":"nc",entSkipRaw(),art,1),dan?"phải giặt đồ ở Tân Giả khố trước":`bị phong thấp hơn hòa ước ${K.selx2?"một":"hai"} bậc`)}catch(e){console.error("kc2ExRisk",e);return o}}
 function kc2Exam(art){const K=S.kc;if(!isKc()||K.ex&&K.ex.done)return;K.ex={art,play:1};
- const fin=raw=>{if(!S.kc||K.ex.done)return;K.ex.done=1;K.ex.raw=raw;try{kc2Enter(raw)}catch(e){console.error("kc2Enter",e)}try{showModal();render()}catch(e){}};
- if(!art){fin(entSkipRaw());return}/* entry-exam: the same value as "Để tài nghệ quyết định" */const dan=K.kd==="dan";
- kc2Play(art,dan?"Tuyển cung nữ":"Lễ ra mắt",dan?"Điểm màn chơi cộng vào kết quả tuyển":"Điểm màn chơi cộng vào phẩm vị",fin)}
+ if(!art){kc2ExamEnd(entSkipRaw());return}/* entry-exam: the same value as "Để tài nghệ quyết định" */kc2ExamGame(art)}
+/* co-op thin F6b: the game part (opened on HER phone when the start ran in her context on the host) and the ONE named end (the host runs it) */
+function kc2ExamGame(art){const dan=S.kc&&S.kc.kd==="dan";kc2Play(art,dan?"Tuyển cung nữ":"Lễ ra mắt",dan?"Điểm màn chơi cộng vào kết quả tuyển":"Điểm màn chơi cộng vào phẩm vị",kc2ExamEnd)}
+function kc2ExamEnd(raw){const K=S.kc;if(!K||!K.ex||K.ex.done)return;K.ex.done=1;K.ex.raw=raw;try{kc2Enter(raw)}catch(e){console.error("kc2Enter",e)}try{showModal();render()}catch(e){}}
 /* a stale card (the exam already done) never opens the game twice: jkc's own "Phúc tuyển left without a result" rule, for this round */
 (function(){const e0=kcEndTurn;kcEndTurn=function(){try{if(S&&S.kc&&S.kc.kd&&isKc()&&S.kc.ex&&S.kc.ex.play&&!S.kc.ex.done&&!Q.length){S.kc.ex.done=1;kc2Enter(5)}}catch(e){console.error(e)}return e0.apply(this,arguments)}})();
 /* the score: one rule, the people of this life inside it (lý trưởng's word, the envoy's report, Thái hậu's dislike) */
@@ -536,9 +537,12 @@ PEND.kc2Sel=pp=>{if(!S||S.dead||!S.selx||S.selx.done)return null;const srv=S.ori
  return{who:srv?pMe():pEmp(),t:srv?`<p>Nội vụ phủ chọn cung nữ. Ma ma xem dung mạo, khéo tay, lễ nghi; người tốt được chia về hầu các vị nương nương bậc cao, người kém phải giặt đồ ở Tân Giả khố trước.</p>`
   :S.selx2&&typeof SELX_SELW!=="undefined"?(ht?`<p>Sứ đoàn vào chầu. Hoàng thượng và Thái hậu cho ngươi ra mắt. Hòa ước ứng với bậc <b>${top}</b>; ${SELX_SELW}.</p>`:`<p>Trước ngày phong, Hoàng thượng và Thái hậu cho gọi ngươi ra mắt. Thân phận ngươi ứng với bậc <b>${top}</b>; ${SELX_SELW}, hoặc bị ban hoa về nhà.</p>`):(S.origin.r||0)>0?`<p>Trước ngày phong, Hoàng thượng và Thái hậu cho gọi ngươi ra mắt. Thân phận cho ngươi được phong tới <b>${top}</b>; được hay không là ở buổi hôm nay.</p>`
   :`<p>Trước ngày phong, Hoàng thượng và Thái hậu cho gọi ngươi ra mắt. Ngươi sẽ được phong <b>${top}</b>; buổi hôm nay định Hoàng thượng và Thái hậu nhìn ngươi thế nào.</p>`,o}};
-function kc2SelPlay(art){if(!S.selx||S.selx.done)return;S.selx.art=art;const fin=(raw,inChoice)=>{if(!S.selx||S.selx.done)return;S.selx.done=1;S.selx.raw=raw;try{kc2SelDo(raw)}catch(e){console.error("kc2Sel",e)}if(!inChoice)try{showModal();render()}catch(e){}};
+function kc2SelPlay(art){if(!S.selx||S.selx.done)return;S.selx.art=art;
  /* SELSCENE-13 (perf, MAIN 124 (b)): «Cúi đầu chờ xét» runs inside chooseM, which shows the next card and renders right after — showing it here too laid the kit frame out twice (the third show was selxMiniDone) */
- if(!art){fin(entSkipRaw(),1);return}/* entry-exam: the same value as "Để tài nghệ quyết định" */kc2Play(art,"Tuyển chọn","Điểm màn chơi quyết định phẩm vị",fin)}
+ if(!art){kc2SelEnd(entSkipRaw(),1);return}/* entry-exam: the same value as "Để tài nghệ quyết định" */kc2SelGame(art)}
+/* co-op thin F6b: the game part and the ONE named end, as kc2Exam */
+function kc2SelGame(art){kc2Play(art,"Tuyển chọn","Điểm màn chơi quyết định phẩm vị",raw=>kc2SelEnd(raw))}
+function kc2SelEnd(raw,inChoice){if(!S.selx||S.selx.done)return;S.selx.done=1;S.selx.raw=raw;try{kc2SelDo(raw)}catch(e){console.error("kc2Sel",e)}if(!inChoice)try{showModal();render()}catch(e){}}
 function kc2SelDo(raw){if(S.selx2&&S.origin.k!=="cnv"&&typeof selxSelDo==="function")return selxSelDo(raw);/* SELSCENE: new lives, ±1 cap Tần / ban hoa (jselx) */const X=S.selx;const g=X.art;const sc=Math.round(entScore("dir",raw,g));/* ONE CORE: jentry entScore */const tier=sc>=KC2CUT[1]?2:sc>=KC2CUT[0]?1:0;X.sc=sc;X.tier=tier;
  const note=`kỳ tuyển chọn: ${KC2SW[tier]}, màn chơi ${raw}/10`;
  if(S.origin.k==="cnv"){const st=[S.age,S.sac,S.tai,S.duc,S.tamco,S.bac];kc2Place(tier,true);[S.age,S.sac,S.tai,S.duc,S.tamco,S.bac]=st;if(S.srv){if(tier===2)S.tin=cl((S.tin||40)+BAL.eff.jkc2.tinKc2SelDo,0,100);if(tier===0){S.srv.lau=4;S.place="tgk";try{S.visit=srvVisitOf("tgk")}catch(e){}}}

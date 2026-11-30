@@ -92,9 +92,11 @@ function rcvSabO(p,t,o){const H=BAL.road.hp,R=BAL.rcv.help,me=t===S,tq=rcvQ(p,t)
 const RCVK={};
 function rcvAsk(k,p,t,x){const D=RCVK[k];if(!D||!p||!t||p===t)return"";if(D.ok&&!D.ok(p,t,x))return"";
  if(t===S){rcvCard("rcvAsk",{k,a:key(p),x:x||null},D.t,p);return `${p.name} sai người sang ${D.act} ngươi. `}
- /* the co-op friend is a PLAYER (law 1): inside her accepted offer (jcoopworld invHer: he already tapped «Nhận» on his own card, COOPW.inv) his
-    answer is that «Nhận» = the first (yes) option, never a roll for him (coop-ptime-reds: coop-thin-d «Kết giao» came back as «mách lẻo») */
- const O=D.opts(p,t,x);const c=t.coop&&window.COOPW&&COOPW.inv?O[0]:rcvPick(t,p,O,D.kind||"help");if(!c)return"";const r=c.go();const s=r&&typeof r==="object"?r.r:r;return rcvLine(t,p,c,s)}
+ const O=D.opts(p,t,x);let c=null;
+ if((typeof coopAccepted==="function"&&coopAccepted(t))||(t.coop&&window.COOPW&&COOPW.inv)){/* + coop-ptime-reds (main): inside her accepted offer (COOPW.inv) *//* co-op (law 1 two-way, hostnull e, merged here by review r1): the other PLAYER already said «Nhận» on the
+   co-op ask card (jcoopworld ASK → CW.inv): the yes road (full; half when her Sức is short), never an NPC pick that refuses or tells (mách) after it */
+  const ok=O.filter(o=>o&&!(typeof o.lk==="function"&&o.lk()));c=ok.find(o=>o.id==="full")||ok.find(o=>o.id==="half")||ok.find(o=>o.id==="no")||null}
+ else c=rcvPick(t,p,O,D.kind||"help");if(!c)return"";const r=c.go();const s=r&&typeof r==="object"?r.r:r;return rcvLine(t,p,c,s)}
 /* ONE closing of an answer line (E-F4FAC, law 6c): an answer that spent her khắc always leaves a Sổ ghi line; an empty one reads as the option's own name; ends with exactly one full stop (the old
    .replace(/([^.!?])$/,"$1. ") saw the trailing space of «… phe Khổng gia. » and wrote «. .») */
 function rcvLine(t,p,c,s){s=String(s||"").trim();if(!s)s=`${t===S?"Ngươi":t.name} đáp lời ${NM(p)}: ${String(c&&c.n||"đã nhận lời").toLowerCase()}`;return s.replace(/[.!?]*$/,m=>m||".")+" "}

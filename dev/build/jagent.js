@@ -24,7 +24,7 @@
    ===================================================================================================================== */
 const AG={self:0,inTick:0,errs:[],ms:[],bt:[],q:null,tm:{needs:0,opts:0,sync:0,land:0},stat:{tick:0,slice:0,qdrop:0,acts:0,by:{},wit:0,witNpc:0,land:0,drop:0,mute:0}};
 function agErr(w,e){try{AG.errs.push(w+": "+(e&&e.message||e));if(AG.errs.length>40)AG.errs.shift();console.error("jagent",w,e)}catch(x){}}
-function agGuest(){try{return !!(window.COOPW&&COOPW.on&&COOPW.seat!=="a")}catch(e){return false}}
+function agGuest(){try{return !!(window.coopGuest&&coopGuest())}catch(e){return false}}/* coop-thin G seat-guard family: her week end on the host (CW.gWk) counts as her seat */
 function agLive(){try{return !!(typeof S!=="undefined"&&S&&!S.dead&&BAL.ag&&BAL.ag.on&&!window.__agOff)}catch(e){return false}}
 function agOn(){try{return agLive()&&(!agGuest()||AG.self>0)}catch(e){return false}}
 /* coop-guest-agent r2: agMine() = this seat may run ONLY her own household: a co-op guest's phone, or the host inside her context (TH.withSeat).
@@ -93,7 +93,9 @@ const AGWHY={sung:"muốn được Hoàng thượng để ý hơn",th:"muốn đ
 
 /* ---------------- OPTIONS: the deeds she could tap if she were the player ---------------- */
 /* place of a person at khắc kh: the ledger when there is one, else her home */
-function agAt(p,kh){const R=agRec();const id=p===S?"me":ledgerId(p);if(R&&id&&R.P[id]&&R.P[id][kh])return R.P[id][kh][0];if(p===S)return"home";if(S.emp&&p===S.emp)return"dtd";if(p==="th")return"tn";return p.out?"lc":palaceOf(p)}
+/* co-op (robot-coop-fix-3 r4, A/B r3 «host sees guest at tn, guest is at tyv»: an NPC's face-to-face harm landed on the friend at the place
+   of HER NPC day plan): the friend is a player — where she is = whereOf (her relayed place, jcoopworld keepFriendPos), never a plan row */
+function agAt(p,kh){if(p&&p.coop&&p!==S)return whereOf(p);const R=agRec();const id=p===S?"me":ledgerId(p);if(R&&id&&R.P[id]&&R.P[id][kh])return R.P[id][kh][0];if(p===S)return"home";if(S.emp&&p===S.emp)return"dtd";if(p==="th")return"tn";return p.out?"lc":palaceOf(p)}
 function agEmpAt(kh){const R=agRec();return R&&R.P.emp?R.P.emp[kh][0]:"dtd"}
 function agThAt(kh){const R=agRec();return R&&R.P.th?R.P.th[kh][0]:"tn"}
 /* the deeds of TW she does for herself (target fixed by the deed) */

@@ -12,7 +12,7 @@ const BIG = 8000;               // send gzip binary above this many chars (robot
 const STALE = 45000;            // ms of silence before a socket counts as gone
 const IDLE_DAYS = 30;
 const SEATMAX = 3000000;        // chars of one seat's week copy
-const SNAPMAX = 6000000, DOMAX = 20000, THINMAX = 9;   // thin guest (review/coop-thin-a): host snapshot cap, one intent cap, highest part level
+const SNAPMAX = 6000000, DOMAX = 20000, THINMAX = 13;   // thin guest (review/coop-thin-a): host snapshot cap, one intent cap, highest part level
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "content-type" };
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", ...CORS } });
@@ -99,6 +99,10 @@ export class Room {
   socks(seat) { return this.ctx.getWebSockets(seat ? "seat-" + seat : undefined).filter(ws => { if (typeof ws.readyState === "number" && ws.readyState > 1) return false; const at = ws.deserializeAttachment && ws.deserializeAttachment(); return !(at && at.gone); }); }
   bury(ws, code, why) { try { const at = ws.deserializeAttachment() || {}; at.gone = 1; ws.serializeAttachment(at); } catch (e) {} try { ws.close(code, why); } catch (e) {} }
   online(seat) { return this.socks(seat).length > 0; }
+  /* review/coop-presence-reload: ONE presence rule. Every message that carries the seats (room, presence) is stamped with ps, a clock that only
+     goes up (wall ms, +1 within one event; it survives hibernation because the wall clock does). The client keeps the newest view only, so a
+     view read earlier but delivered later (a room reply compressed while the friend rejoined) can never undo a newer one. */
+  psNext() { this.psq = Math.max((this.psq || 0) + 1, Date.now()); return this.psq; }
   seatsView() {
     const m = this.meta, o = {};
     for (const x of ["a", "b"]) { const s = m.seats[x]; o[x] = s ? { name: s.name || "", online: this.online(x) } : null; }
@@ -110,7 +114,7 @@ export class Room {
   }
   async bcast(obj, exceptWs) { const s = JSON.stringify(obj); let z = null; if (s.length > BIG) z = await gzipText(s);
     for (const ws of this.socks()) { if (ws === exceptWs) continue; try { ws.send(z || s); } catch (e) {} } }
-  async presence() { await this.bcast({ t: "presence", seats: this.seatsView(), ended: this.endedView(), week: this.meta.week, buoi: this.meta.buoi || 0, bended: this.bendedView() }); }
+  async presence() { await this.bcast({ t: "presence", ps: this.psNext(), seats: this.seatsView(), ended: this.endedView(), week: this.meta.week, buoi: this.meta.buoi || 0, bended: this.bendedView() }); }
   bendedView() { const e = this.meta.bended || {}; return { a: !!e.a, b: !!e.b }; }
   buoiView() { const m = this.meta; return { buoi: m.buoi || 0, bended: this.bendedView(), where: m.where || null, pos: m.pos || {} }; }
   endedView() { const e = this.meta.ended || {}; return { a: !!e.a, b: !!e.b }; }
@@ -147,7 +151,7 @@ export class Room {
       s2.serializeAttachment({ seat, last: Date.now() });
       const C = await this.loadC();
       const mine = await this.seatCopy(seat);
-      await this.send(s2, { t: "room", code: m.code, you: seat, seats: this.seatsView(), week: m.week, ended: this.endedView(), state: C, chat: await this.chatLoad(), ...this.buoiView(), mine, msv: (m.sv && m.sv[seat]) || 0, caps: ["seatd", "thin"], thin: m.thin || 0 });
+      await this.send(s2, { t: "room", code: m.code, you: seat, ps: this.psNext(), seats: this.seatsView(), week: m.week, ended: this.endedView(), state: C, chat: await this.chatLoad(), ...this.buoiView(), mine, msv: (m.sv && m.sv[seat]) || 0, caps: ["seatd", "thin"], thin: m.thin || 0 });
       if (seat === "b" && m.thin && m.hv) await this.snapTo(s2);   /* thin guest: her view = the host's latest snapshot */
       await this.presence();
       await this.ctx.storage.setAlarm(Date.now() + 20000);
@@ -158,11 +162,18 @@ export class Room {
 
   async webSocketMessage(ws, data) {
     let msg; try { const s = typeof data === "string" ? data : await gunzipText(data); if (s.length > 9e6) throw 0; msg = JSON.parse(s); } catch (e) { return this.send(ws, { t: "error", code: "bad", msg: "bad message" }); }
-    const at = ws.deserializeAttachment() || {}; const seat = at.seat; if (!seat || at.gone) return; /* a buried socket (stale / replaced) never writes again */
+    const at = ws.deserializeAttachment() || {}; const seat = at.seat;
+    /* a buried socket (stale / replaced) never writes again. review/coop-presence-reload: it is told so (a page that never got the close frame,
+       e.g. its tab hung while the alarm buried it, kept sending into nothing and its friend read it absent for ever) and closed again */
+    if (!seat || at.gone) { if (seat && !(typeof data === "string" && data === '{"t":"ping"}')) { await this.send(ws, { t: "error", code: "gone" }); try { ws.close(4003, "gone"); } catch (e) {} } return; }
     at.last = Date.now(); ws.serializeAttachment(at);
     const m = await this.loadMeta(); if (!m) return;
     const t = msg.t;
     if (t === "ping") return this.send(ws, { t: "pong" });
+    /* review/coop-presence-reload: "who" = this seat asks for the room's presence now (its view says the friend is away); "here" = a seat that
+       (re)joined and applied its room reply re-announces itself: everybody gets a fresh presence after it */
+    if (t === "who") return this.send(ws, { t: "presence", who: 1, ps: this.psNext(), seats: this.seatsView(), ended: this.endedView(), week: m.week, buoi: m.buoi || 0, bended: this.bendedView() });
+    if (t === "here") return this.presence();
     if (t === "bend") {
       if (msg.week !== m.week || msg.buoi !== (m.buoi || 0)) return this.send(ws, { t: "error", code: "badbuoi", msg: "tuần " + m.week + " buổi " + (m.buoi || 0) });
       /* buổi per week: 3 (old clients) or what the host said at init (4 since jtime4: sáng, trưa, chiều, tối) */
@@ -187,6 +198,8 @@ export class Room {
     /* per-seat copy of her week (review/coop-rejoin-xdev): the client's rolling snapshot (jcoopworld CW.snap), so a rejoin from ANOTHER
        device (same pid via Sổ mây) or with cleared storage restores her exact week. Version = server counter m.sv[seat]; a write based on an
        older version than the stored one is refused (a stale device must not overwrite a newer copy). */
+    /* part G: at level >= 13 her week lives on the host: no guest seat copy is kept (nothing to restore it from) */
+    if ((t === "seat" || t === "seatd") && seat !== "a" && (m.thin | 0) >= 13) return this.send(ws, { t: "seatok", sv: (m.sv && m.sv[seat]) || 0 });
     if (t === "seat") {
       const o = msg.o; if (!o || typeof o !== "object" || o.seat !== seat || o.week !== m.week) return this.send(ws, { t: "error", code: "badseat", msg: "tuần " + m.week });
       m.sv = m.sv || {}; const cur = m.sv[seat] || 0;
@@ -261,6 +274,13 @@ export class Room {
     if (t === "end") {
       if (msg.week !== m.week) return this.send(ws, { t: "error", code: "badweek", msg: "tuần " + m.week });
       if (!msg.state || typeof msg.state !== "object") return;
+      /* thin guest part G (level >= 13, review/coop-thin-g): the HOST runs the week end for both seats; his C is the room's next state as it is
+         (no merge3, no sub-b). A guest `end` is refused (old client in a level-13 room: impossible by the build match, answered anyway). */
+      if ((m.thin | 0) >= 13) {
+        if (seat !== "a") return this.send(ws, { t: "error", code: "thinend", week: m.week });
+        m.ended = m.ended || {}; m.ended.a = true; await this.delBig("sub-b");
+        return this.tick(msg.state);
+      }
       await this.putBig("sub-" + seat, msg.state);
       m.ended = m.ended || {}; m.ended[seat] = true; await this.saveMeta();
       const other = seat === "a" ? "b" : "a";
@@ -343,21 +363,28 @@ export class Room {
   async seatCopy(seat) { const o = await this.getBig("seat-" + seat); return o && typeof o === "object" && o.week === this.meta.week ? o : null; }
   async delBig(key) { const n = (await this.ctx.storage.get(key)) || 0; const keys = [key]; for (let i = 0; i < n; i++) keys.push(key + ":" + i); await this.ctx.storage.delete(keys); }
 
-  async tick() {
+  async tick(hostC) {
     const m = this.meta; const base = await this.loadC();
-    const A = await this.getBig("sub-a"), B = await this.getBig("sub-b");
     let F;
-    if (!base) F = A || B; else if (A && B) F = merge3(base, A, B); else F = A || B || base;
+    if (hostC) F = hostC;   /* part G: the host's week, both persons */
+    else {
+      const A = await this.getBig("sub-a"), B = await this.getBig("sub-b");
+      if (!base) F = A || B; else if (A && B) F = merge3(base, A, B); else F = A || B || base;
+    }
     m.week = (m.week || 0) + 1; F.week = m.week; m.ended = {}; m.buoi = 0; m.bended = {}; m.sv = {};
     await this.saveC(F); await this.delBig("sub-a"); await this.delBig("sub-b"); await this.delBig("seat-a"); await this.delBig("seat-b"); await this.saveMeta();
     await this.bcast({ t: "week", week: m.week, state: F });
     await this.presence();
   }
 
-  async webSocketClose(ws) { try { ws.close(); } catch (e) {} await this.loadMeta(); if (this.meta) await this.presenceSoon(ws); }
+  async webSocketClose(ws) { try { ws.close(); } catch (e) {} await this.loadMeta(); if (!this.meta) return;
+    /* review/coop-presence-reload: the newest socket of a seat wins. An old socket that was already replaced / buried closing late (the reloaded
+       page's socket, a twin abandoned while connecting) never marks the seat absent: nothing changed, nothing is sent */
+    const at = ws.deserializeAttachment && ws.deserializeAttachment(); if (at && at.gone) return;
+    await this.presenceSoon(ws); }
   async webSocketError(ws) { await this.webSocketClose(ws); }
   async presenceSoon(closed) {
-    const s = { t: "presence", seats: this.seatsView(), ended: this.endedView(), week: this.meta.week };
+    const s = { t: "presence", ps: this.psNext(), seats: this.seatsView(), ended: this.endedView(), week: this.meta.week };
     // the closing socket may still be listed; correct it
     const at = closed && closed.deserializeAttachment && closed.deserializeAttachment();
     if (at && at.seat && s.seats[at.seat]) s.seats[at.seat].online = this.socks(at.seat).filter(w => w !== closed).length > 0;
