@@ -240,7 +240,7 @@ function tsHelpL(){const A=[];try{if(typeof qOn==="function"&&qOn()&&rivals[0]&&
    word now (tie → the first), its own option card (tsTalkOpt: odds, khắc, gates); the face names it, its own result names it. PEND.tshelp stays for a saved card. */
 function tsOptHelp(){if(tsSrv())return null;const L=tsHelpL();if(!L.length)return null;const n="Nhờ bề trên che chở";
  const W=L.filter(a=>!a.lock&&canPay(a)&&can(talkK(a))).map(a=>({n:a.n,o:tsTalkOpt(a),od:a.run||a.o==null?100:a.o,load:0})).filter(w=>w.o&&!w.o.tsDis);
- if(!W.length)return tsOpt({n,need:[{t:L.map(a=>a.t||a.n).join("; ")||"chưa có người để nhờ",ok:false}],duoc:[L.map(a=>a.n).join(", ")]});
+ if(!W.length)return tsOpt({n,need:[{t:L.map(a=>a.t?`${a.n}: ${a.t}`:a.n).join("; ")||"chưa có người để nhờ",ok:false}],duoc:["bề trên che chở: kẻ muốn hại ngươi phải dè chừng"]});/* D-CHAIN-3 (RV-D-5 #2, law 3 + 11): the locked face says the REAL gain (the same words as PEND.tshelp); the road names sit in the need with their reasons, never as a gain (like tsOptMend's locked face) */
  const b=tsBest(W);const k=L.length>1?`ra một trong: ${L.map(a=>a.n).join(", ")} (lần này: ${b.n})`:"";return Object.assign({},b.o,{n:tsRoadN(n,b.n),x:tsXKem(b.n,b.o.x,k),tsWay:b.n,tsLater:false})}
 PEND.tshelp=()=>{const L=tsHelpL();if(!L.length)return null;return{t:`<p>Nhờ bề trên đứng ra che chở, kẻ muốn hại ngươi phải dè chừng.</p>`,o:L.map(a=>tsTalkOpt(a)).concat([{n:"Thôi",fx:{}}])}};
 /* Phòng bị: the servants' standing orders (j70, the same dialog as the Kẻ hầu tab) */

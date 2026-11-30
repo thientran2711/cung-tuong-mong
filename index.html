@@ -34663,42 +34663,64 @@ window.j70Wants=j70Wants;
   try{if(j70On()&&k==="spy"&&v){const p=j70().pl.find(p=>!p.end&&p.a===v.id&&!p.kn);if(p&&roll(50)){p.kn=1;p.dig=1;p.kt.push(tellOf70(p,p.pg));p.pend=p.t==="me"?"seen":"npc";noteAdd(v.id,`dò la ra: nàng đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}`);log(`Dò la ra: ${v.name} đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}.`)}}}catch(e){console.error(e)}
   return r}})();
 /* D-CHAIN CA-D3: the pick between «act now» and a prepared route (the «Bày mưu» card's own options, PEND.j70start: same costs, needs, odds, go).
-   D-CHAIN-2 (RV-D-3 #1, law 3): ONE pick (j70Pick, no side effect) serves BOTH the act's face (before the tap: the road that will run, its own Tốn /
-   odds word at the deed / thành / hỏng / chờ) and the tap (j70Auto runs exactly that road, then a named kit result card «Bày mưu», never log only). */
-/* D-CHAIN-2: the odds read for the face depend on where they are read (the card's own context: feelings, mood, the servant sent …), so the tap reuses
-   the pick the face last showed for this person and act while nothing it rests on has changed (same tuần, purse, Sức, plots) — what she saw is what runs */
+   D-CHAIN-3 (RV-D-5 #1, law 3 «before = after»): ONE pick per draw. The route cards come from ONE ladder call (PEND.j70start → j70Ladder, each card
+   keeps its own ladder entry c.j70x / odds c.o1 / khắc c.kh) — the road text, the odds word, the price and the plot that starts are all read from that
+   SAME card (before: text / odds from one ladder roll, price + go from a second roll inside mkP, matched only by tier). The pick is frozen per
+   (her, target, act, sig) in J70PC and served to EVERY reader — the face (door rows, Phi tần card, pop-up, hints) and the tap — so no draw re-rolls it. */
 const J70PC={};
-function j70Sig(v,k){try{return [wk(),S.bac,S.suc||0,j70().pl.filter(p=>p.a==="me"&&!p.end).length,v.id,k].join("|")}catch(e){return ""}}
-function j70Pick(v,k,use){if(!v||!ACT[k])return null;const key=v.id+"|"+k,sg=j70Sig(v,k);if(use&&sg&&J70PC[key]&&J70PC[key].sg===sg&&!window.__j70inst&&j70Wants(v,k))return J70PC[key].P;
+function j70Sig(v,k){try{const z=j70();return [wk(),S.bac,S.suc||0,S.duc||0,z.pl.filter(p=>p.a==="me"&&!p.end).length,canNew70("me",v.id)?1:0,v.id,k].join("|")}catch(e){return ""}}
+/* the pick may be read while a card is up (the door card draws its rows with that card in the queue): the frozen pick ignores the queue, the tap
+   (j70Wants, queue empty) then runs that same pick */
+function j70WantsP(v,k){const q=Q.length;if(!q)return j70Wants(v,k);const L=Q.splice(0,q);try{return j70Wants(v,k)}finally{Q.unshift(...L)}}
+function j70Pick(v,k){if(!v||!ACT[k]||window.__j70inst)return null;const key=v.id+"|"+k,sg=j70Sig(v,k);if(sg&&J70PC[key]&&J70PC[key].sg===sg)return J70PC[key].P;
  const P=j70Pick0(v,k);if(sg&&P)J70PC[key]={sg,P};return P}
-function j70Pick0(v,k){const A=ACT[k];if(!A||!v||window.__j70inst||!j70Wants(v,k))return null;const d=mkP("j70start",{v:v.id,k});const O=(d&&d.o)||[];if(!O.length)return null;
+function j70Pick0(v,k){const A=ACT[k];if(!A||!v||window.__j70inst||!j70WantsP(v,k))return null;const d=mkP("j70start",{v:v.id,k});const O=(d&&d.o)||[];if(!O.length)return null;
  let o0=100;try{if(A.o)o0=oddsCl(actOdds(S,v,k))}catch(e){}const l0=A.o?oddsLv(o0):99;let best=null,bo=-1;
- if(canNew70("me",v.id)){for(const x of j70Ladder(S,v,OWN70[k])){const M=M70[x.m];if(!M)continue;const o1=oddsOf70(S,v,M.k,J70CFG.prep+6+(x.r.acc?8:0));const lv=o1==null?99:oddsLv(oddsCl(o1));
-  for(const c of O){if(c.tier!==x.i||!c.go)continue;if((c.need||[]).some(z=>z&&!z.ok))continue;const f=c.fx||{};if(f.bac&&S.bac+f.bac<0)continue;if(f.suc&&(S.suc||0)+f.suc<0)continue;
-   if(lv>bo||(lv===bo&&best&&best.c.twin&&!c.twin))(bo=lv,best={c,o1,x,M})}}}
+ if(canNew70("me",v.id))for(const c of O){if(!c.j70x||!c.go)continue;if((c.need||[]).some(z=>z&&!z.ok))continue;const f=c.fx||{};if(f.bac&&S.bac+f.bac<0)continue;if(f.suc&&(S.suc||0)+f.suc<0)continue;
+  const lv=c.o1==null?99:oddsLv(oddsCl(c.o1));if(lv>bo||(lv===bo&&best&&best.c.twin&&!c.twin))(bo=lv,best={c,o1:c.o1,x:c.j70x,M:M70[c.j70x.m]})}
  if(!best||bo<=l0)return {plot:false,o0};return Object.assign({plot:true,o0,k,v},best)}
-window.j70Pick=j70Pick;
+window.j70Pick=j70Pick;window.J70PC=J70PC;
 /* the act's own thành / hỏng words for target v (AOUT, the same pair the «Bày mưu» card prints) */
 function j70AO(v,k){const pv=J78.cardV;J78.cardV=v;try{const L=AOUT[k];return L?[L[0]||"",L[1]||""]:["",""]}catch(e){return["",""]}finally{J78.cardV=pv}}
-/* the road of a prepared plot in words: route · weeks · moment · act-now odds · the wary variant (one «kèm» piece) */
-function j70RoadTxt(P){const r=P.x.r,M=P.M,v=P.v;const nb=!!P.c.twin;const pw=payWin70(M,r)&&!nb;
- return `Bày mưu ${(nb?twinN(r.n.toLowerCase()):r.n.toLowerCase())}: chuẩn bị ${r.need} tuần, chờ ${OPP70[M.opp[0]].n}`+(pw?`; Bạc -${r.bac} chỉ khi ${r.win?"mưu thành":"người ấy nhận"}`:"")+
+/* the harm Đức the plot really takes when it starts (jtruth newPlot70 → deedAdd «plot» → jcover deed hook, the same for her and every NPC, law 1) */
+function j70Duc(){try{return typeof covDucOf==="function"?covDucOf("plot"):0}catch(e){return 0}}
+/* how the route's Bạc is paid: «now» (on the card's own cost), «take» (a servant of the target takes it: paid at once when she takes it),
+   «win» (paid only once the deed lands: payW) */
+function j70PayK(P){const r=P.x.r;if(!r.bac||P.c.twin)return"";if(!payWin70(P.M,r))return"now";return r.acc==="tsv"?"take":"win"}
+const j70Cl=s=>String(s||"").replace(/,\s*/g," ").replace(/;\s*/g," ").trim();/* one kit piece: no «, » / «; » inside (the kit and the door split there) */
+function j70RouteN(P){const r=P.x.r;return P.c.twin?twinN(r.n.toLowerCase()):r.n.toLowerCase()}
+function j70Moment(P){return OPP70[P.M.opp[0]].n}
+/* the road of a prepared plot in words (the result card «Bắt đầu bày mưu»): weeks · moment · when the route's Bạc is paid · act-now word · wary */
+function j70RoadTxt(P){const r=P.x.r,v=P.v,pk=j70PayK(P);
+ return `Bày mưu ${j70RouteN(P)}: chuẩn bị ${r.need} tuần, chờ ${j70Moment(P)}`+(pk==="win"?`; Bạc -${r.bac} trả khi mưu thành`:"")+
   `; ra tay ngay chỉ ${word(P.o0)}; ${v.name} sinh nghi thì khó thành hơn, sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`}
-/* the face line of the act when the game will prepare a plot (kit labels: odds word · tốn · thành · hỏng · kèm) */
-function j70FaceLine(P){const AO=j70AO(P.v,P.k);const c=fmt(P.c.fx||{});const L=[word(oddsCl(P.o1))];if(c)L.push(`tốn: ${c}`);
- L.push(`thành: ${AO[0]||ACT[P.k].n}`);if(AO[1])L.push(`hỏng: ${AO[1]}`);L.push(`kèm: ${j70RoadTxt(P)}`);return L.join(" · ")}
-const J70F={v:null};
-(function(){if(typeof actLineRaw!=="function")return;const a0=actLineRaw;actLineRaw=function(k,w,c){try{const v=J70F.v||(typeof J78==="object"&&J78.cardV);
-  if(v&&v!==S&&OWN70[k]){const P=j70Pick(v,k);if(P&&P.plot)return j70FaceLine(P)}}catch(e){console.error("j70 face",e)}return a0.apply(this,arguments)}})();
-/* her act card (rvGroups: Phi tần card, pop-up, door rows read back from it) draws each act line for ONE target: tell the face who */
-(function(){if(typeof rvGroups!=="function")return;const g0=rvGroups;rvGroups=function(v,i){const pv=J70F.v;J70F.v=v;try{return g0.apply(this,arguments)}finally{J70F.v=pv}}})();
+/* the Tốn of the plot face: the route's own price (card fx, or the Bạc a servant takes at once) + the harm Đức; the khắc is the act's own need row */
+function j70Ton(P){const f=Object.assign({},P.c.fx||{});if(j70PayK(P)==="take")f.bac=(f.bac||0)-P.x.r.bac;const d=j70Duc();if(d)f.duc=(f.duc||0)+d;return f}
+/* the face line of the act when the game will prepare a plot (kit labels: odds word · tốn · thành · hỏng · kèm). Kèm = TWO pieces (the pieces the
+   kit keeps on the card face): the road (route · weeks · moment) and the act-now word + the wary risk; a Bạc paid only on success is a red Thành
+   piece → the kit's Tốn «Bạc N (khi thành)» (KA_PAY_WIN). */
+const j70Fm=f=>Object.entries(f).filter(e=>e[1]).map(([k,n])=>fmt({[k]:n})).filter(Boolean).join(", ");/* one «tốn:» row: «, » between pieces (fmt joins with « · », which ends the label) */
+function j70FaceLine(P){const AO=j70AO(P.v,P.k);const r=P.x.r;const c=j70Fm(j70Ton(P));const L=[word(oddsCl(P.o1))];if(c)L.push(`tốn: ${c}`);
+ L.push(`thành: ${AO[0]||ACT[P.k].n}`+(j70PayK(P)==="win"?`, <span class="r">Bạc -${r.bac}</span>`:""));if(AO[1])L.push(`hỏng: ${AO[1]}`);
+ L.push(`kèm: Bày mưu ${j70Cl(j70RouteN(P))}: chuẩn bị ${r.need} tuần chờ ${j70Cl(j70Moment(P).split(/,\s*/)[0])}${j70PayK(P)==="take"?" – người ấy không nhận thì không mất bạc":""}; ra tay ngay chỉ ${word(P.o0)} – ${P.v.name} sinh nghi thì khó thành hơn – sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`);return L.join(" · ")}
+const J70F={v:null,plot:0};
+(function(){if(typeof actLineRaw!=="function")return;const a0=actLineRaw;actLineRaw=function(k,w,c){J70F.plot=0;try{const v=J70F.v||(typeof J78==="object"&&J78.cardV);
+  if(v&&v!==S&&OWN70[k]){const P=j70Pick(v,k);if(P&&P.plot){J70F.plot=1;return j70FaceLine(P)}}}catch(e){console.error("j70 face",e)}return a0.apply(this,arguments)}})();
+/* her act card (rvGroups: Phi tần card, pop-up, door rows read back from it) draws each act line for ONE target: tell the face who.
+   The pieces rvGroups appends after the act line for the ACT-NOW deed (the act's own Đức «a → b», the sent servant's wait / runner) are not the
+   plot's: on a plot face they are left out (the plot's Đức is in its Tốn; no servant is sent now). */
+(function(){if(typeof rvGroups!=="function")return;const g0=rvGroups;rvGroups=function(v,i){const pv=J70F.v;J70F.v=v;try{return g0.apply(this,arguments)}finally{J70F.v=pv;J70F.plot=0}}
+ if(typeof ducWarnTxt==="function"){const d0=ducWarnTxt;ducWarnTxt=function(){return J70F.plot&&J70F.v?"":d0.apply(this,arguments)}}
+ if(typeof ptHarmX==="function"){const h0=ptHarmX;ptHarmX=function(v,k){if(J70F.plot&&J70F.v===v){J70F.plot=0;return""}return h0.apply(this,arguments)}}})();
 /* the scheme mini-game (jsgame «Thời cơ»: act now, by her own hand) opens only when the road is «act now»; a prepared plot has no deed to play now.
    A game she played runs the act now (never turned into a plot after the game). */
-(function(){if(typeof sgCan==="function"){const c0=sgCan;sgCan=function(i,k){try{const P=j70Pick(rivals[i],k,true);if(P&&P.plot)return false}catch(e){}return c0.apply(this,arguments)}}
+(function(){if(typeof sgCan==="function"){const c0=sgCan;sgCan=function(i,k){try{const P=j70Pick(rivals[i],k);if(P&&P.plot)return false}catch(e){}return c0.apply(this,arguments)}}
  if(typeof sgRun==="function"){const r0=sgRun;sgRun=function(){const p0=window.__j70inst;window.__j70inst=1;try{return r0.apply(this,arguments)}finally{window.__j70inst=p0}}}})();
-function j70Auto(v,k){const P=j70Pick(v,k,true);if(!P||!P.plot)return false;const z=j70(),n0=z.pl.length;
- apply(P.c.fx||{});P.c.go();
- const p=z.pl.slice(n0).find(q=>q&&q.a==="me");if(p&&!p.end&&p.pend!=="ownfail"){p.bg={fx:P.c.fx||{},o1:P.o1,o0:P.o0,k,road:j70RoadTxt(P)};p.pend="began";if(push70(p,true)){mark70();try{if($("modal").hidden)showModal()}catch(e){}}}
+/* the tap: runs the frozen pick (the face she saw), then the named result card «Bắt đầu bày mưu» repeats what she REALLY paid (S before → after) */
+function j70Auto(v,k){const P=j70Pick(v,k);if(!P||!P.plot)return false;const z=j70(),n0=z.pl.length;const s0={bac:S.bac,suc:S.suc||0,duc:S.duc||0};
+ apply(P.c.fx||{});P.c.go();delete J70PC[v.id+"|"+k];
+ const paid={kh:P.c.kh,bac:S.bac-s0.bac,suc:(S.suc||0)-s0.suc,duc:(S.duc||0)-s0.duc};
+ const p=z.pl.slice(n0).find(q=>q&&q.a==="me");if(p&&!p.end&&p.pend!=="ownfail"){p.bg={fx:P.c.fx||{},paid,o1:P.o1,o0:P.o0,k,road:j70RoadTxt(P)};p.pend="began";if(push70(p,true)){mark70();try{if($("modal").hidden)showModal()}catch(e){}}}
  try{if(P.o1!=null)log(`Mưu này chờ thời cơ mà ra tay: ${word(oddsCl(P.o1))} (ra tay ngay chỉ ${word(P.o0)}).`)}catch(e){}return true}
 function start70(v,k){const d=mkP("j70start",{v:v.id,k});return{t:"Bày mưu",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,kit:{kind:"choice",title:"Bày mưu",subject:v,facts:pfacts70(d.t)}}}
 PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const k=pp.k;const o0=A.o?(()=>{try{return oddsCl(actOdds(S,v,k))}catch(e){return null}})():null;const O=[];
@@ -34711,7 +34733,7 @@ PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const 
  const LD=j70Ladder(S,v,OWN70[k]);
  const card=(x,nb)=>{const m=x.m,r=x.r,M=M70[m];const o1=oddsOf70(S,v,M.k,J70CFG.prep+6+(r.acc?8:0));const pw=payWin70(M,r)&&!nb;
    const c=ch70(`Bày mưu: ${nb?twinN(r.n.toLowerCase()):r.n.toLowerCase()}`,{c:nb?{suc:-twinSuc(r.bac,null,x.i)}:r.bac&&!pw?{bac:-r.bac}:{},need:pw?[{t:`cần ${r.bac} bạc`,ok:(S.bac||0)>=r.bac}]:undefined,wt:[G70(`chuẩn bị ${r.need} tuần, chờ ${OPP70[M.opp[0]].n}`),G70(o1!=null?`lúc ra tay: ${word(o1)}`:"dễ thành hơn")].concat(AO[0]?[G70(`thành: ${AO[0]}`)]:[]),k:(AO[1]?[R70(`ra tay mà hỏng: ${AO[1]}`)]:[]).concat([R70(`dấu vết: ${r.tl[0].replace(/nạn nhân/g,v.name)}`),R70(`${v.name} có thể phát hiện: mưu khó thành hơn, có khi nàng nắm ${balAb(seeEv70())} chứng cứ`)]).concat(pw?[R70(`Bạc -${r.bac} chỉ khi ${r.win?"mưu thành":"người ấy nhận"}`)]:[])});
-   c.go=()=>{if(!canNew70("me",v.id)){log("Ngươi đang theo đuổi đủ mưu rồi.");return}spend(2);const p=newPlot70(S,v,m,r.id,"own",nb?{nb:1}:undefined);if(p&&!p.end)log(`Ngươi bắt đầu bày mưu ${M.n.toLowerCase()} nhắm vào ${v.name}: ${r.n.toLowerCase()}.`);if(p&&p.pend==="ownfail"){push70(p,true)}};c.tier=x.i;if(nb)c.twin=1;return c};
+   c.go=()=>{if(!canNew70("me",v.id)){log("Ngươi đang theo đuổi đủ mưu rồi.");return}spend(c.kh);const p=newPlot70(S,v,m,r.id,"own",nb?{nb:1}:undefined);if(p&&!p.end)log(`Ngươi bắt đầu bày mưu ${M.n.toLowerCase()} nhắm vào ${v.name}: ${r.n.toLowerCase()}.`);if(p&&p.pend==="ownfail"){push70(p,true)}};c.tier=x.i;c.j70x=x;c.o1=o1;c.kh=typeof harmK==="function"?harmK(v,k):BAL.time.cost.harm/* the khắc her act row shows (its need list), law 3/4 */;if(nb)c.twin=1;return c};
  if(!busyOwn){for(const x of LD)O.push(card(x,0));if(typeof twinOn==="function"&&twinOn())for(const x of LD)if(x.r.bac)O.push(card(x,1))}
  O.push(ch70("Thôi",{ok:()=>"Ngươi gác lại ý định."}));
  return{t:`<p>Ngươi định ${A.n.toLowerCase()} ${v.name}.</p><p class="past">Ra tay ngay thì nhanh mà dễ hỏng; bày mưu từ từ thì dễ thành hơn, nhưng mỗi tuần chuẩn bị là thêm một lần người của nàng có thể bắt gặp.${busyOwn?" Ngươi đang theo đuổi đủ mưu, chỉ có thể ra tay ngay.":""}</p>`,o:O,who:pv(v)}};
@@ -34740,9 +34762,9 @@ T70.began="Bắt đầu bày mưu";T70.owndrop="Bỏ mưu";
 (function(){const b0=PEND.j70;PEND.j70=function(pp){const st=pp&&pp.s;
   if(st==="owndrop")return b0.call(this,Object.assign({},pp,{s:"ownres"}))/* same body + options as «Mưu đã xong»; title «Bỏ mưu» (T70 by state) */;
   if(st!=="began")return b0.apply(this,arguments);
-  const p=P70(pp.id);if(!p||!S||!p.bg)return null;const t=pt70(p),M=pm70(p),r=pr70(p),B=p.bg;if(!t||!M)return null;const AO=j70AO(t,B.k);const c=fmt(B.fx||{});
+  const p=P70(pp.id);if(!p||!S||!p.bg)return null;const t=pt70(p),M=pm70(p),r=pr70(p),B=p.bg;if(!t||!M)return null;const AO=j70AO(t,B.k);const pd=B.paid;const c=pd?j70Fm({bac:pd.bac||0,suc:pd.suc||0,duc:pd.duc||0}):j70Fm(B.fx||{});/* D-CHAIN-3: what she REALLY paid at the tap (S before → after) */
   const h=`<p>Ngươi bắt đầu bày mưu <b>${M.n.toLowerCase()}</b> nhắm vào ${t.name}${r?`: ${r.n.toLowerCase()}`:""}.</p>`+
-   `<p>Đã tốn: ${BAL.time.cost.harm} khắc${c?`, ${c}`:""}.</p>`+
+   `<p>Đã tốn: ${pd&&pd.kh!=null?pd.kh:BAL.time.cost.harm} khắc${c?`, ${c}`:""}.</p>`+
    `<p>${B.road.replace(/^Bày mưu [^:]*: /,"").replace(/^./,x=>x.toUpperCase())}.</p>`+
    `<p>Lúc ra tay: ${B.o1!=null?word(oddsCl(B.o1)):"chưa rõ"} · thành: ${AO[0]||M.n}${AO[1]?` · hỏng: ${AO[1]}`:""}.</p>`;
   return{t:h,o:[{n:"Đã rõ",fx:{}}],who:who70(t),kit:{kind:"result",title:T70.began,subject:t,facts:pfacts70(h)}}}})();
@@ -70111,7 +70133,7 @@ function tsHelpL(){const A=[];try{if(typeof qOn==="function"&&qOn()&&rivals[0]&&
    word now (tie → the first), its own option card (tsTalkOpt: odds, khắc, gates); the face names it, its own result names it. PEND.tshelp stays for a saved card. */
 function tsOptHelp(){if(tsSrv())return null;const L=tsHelpL();if(!L.length)return null;const n="Nhờ bề trên che chở";
  const W=L.filter(a=>!a.lock&&canPay(a)&&can(talkK(a))).map(a=>({n:a.n,o:tsTalkOpt(a),od:a.run||a.o==null?100:a.o,load:0})).filter(w=>w.o&&!w.o.tsDis);
- if(!W.length)return tsOpt({n,need:[{t:L.map(a=>a.t||a.n).join("; ")||"chưa có người để nhờ",ok:false}],duoc:[L.map(a=>a.n).join(", ")]});
+ if(!W.length)return tsOpt({n,need:[{t:L.map(a=>a.t?`${a.n}: ${a.t}`:a.n).join("; ")||"chưa có người để nhờ",ok:false}],duoc:["bề trên che chở: kẻ muốn hại ngươi phải dè chừng"]});/* D-CHAIN-3 (RV-D-5 #2, law 3 + 11): the locked face says the REAL gain (the same words as PEND.tshelp); the road names sit in the need with their reasons, never as a gain (like tsOptMend's locked face) */
  const b=tsBest(W);const k=L.length>1?`ra một trong: ${L.map(a=>a.n).join(", ")} (lần này: ${b.n})`:"";return Object.assign({},b.o,{n:tsRoadN(n,b.n),x:tsXKem(b.n,b.o.x,k),tsWay:b.n,tsLater:false})}
 PEND.tshelp=()=>{const L=tsHelpL();if(!L.length)return null;return{t:`<p>Nhờ bề trên đứng ra che chở, kẻ muốn hại ngươi phải dè chừng.</p>`,o:L.map(a=>tsTalkOpt(a)).concat([{n:"Thôi",fx:{}}])}};
 /* Phòng bị: the servants' standing orders (j70, the same dialog as the Kẻ hầu tab) */
@@ -112819,6 +112841,8 @@ function covO(b){return chBandO(Math.max(0,Math.min(BAL.odds.cut.length,b|0)))}
 const COV={ctx:0,sync:0,k:null,last:[]};
 /* deeds whose road already takes Đức (ACT cost c.duc, or listed in cover.ownDuc after the scan) — the hook never takes it twice */
 function covOwnDuc(k){try{if(covB().ownDuc.includes(k))return true;const A2=ACT[k];return !!(A2&&A2.c&&A2.c.duc<0)}catch(e){return false}}
+/* D-CHAIN-3 (law 3 + 4): the ONE reader of the Đức this hook takes for deed kind k (0 when the road already takes it) — the j70 plot face shows it in its Tốn */
+function covDucOf(k){try{if(covOwnDuc(k))return 0;return covB().duc[covTier(k)]||0}catch(e){return 0}}window.covDucOf=covDucOf;
 /* ---- 1 + 5: the deed hook (outside jcharge's witness hook: the witnesses are already written) ---- */
 (function(){const s0=deedSync;deedSync=function(){COV.sync++;try{return s0.apply(this,arguments)}finally{COV.sync--}}})();
 (function(){const d0=deedAdd;deedAdd=function(p,k,t){const d=d0.apply(this,arguments);try{if(!d||!p||COV.sync||deedSyncGuest(p))return d;const B=covB(),x=covTier(k);
@@ -118809,7 +118833,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="8e4475917d22";window.CTM_BUILD=BUILD;
+const BUILD="c0f27f014dd0";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};

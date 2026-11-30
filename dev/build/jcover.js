@@ -24,6 +24,8 @@ function covO(b){return chBandO(Math.max(0,Math.min(BAL.odds.cut.length,b|0)))}
 const COV={ctx:0,sync:0,k:null,last:[]};
 /* deeds whose road already takes Đức (ACT cost c.duc, or listed in cover.ownDuc after the scan) — the hook never takes it twice */
 function covOwnDuc(k){try{if(covB().ownDuc.includes(k))return true;const A2=ACT[k];return !!(A2&&A2.c&&A2.c.duc<0)}catch(e){return false}}
+/* D-CHAIN-3 (law 3 + 4): the ONE reader of the Đức this hook takes for deed kind k (0 when the road already takes it) — the j70 plot face shows it in its Tốn */
+function covDucOf(k){try{if(covOwnDuc(k))return 0;return covB().duc[covTier(k)]||0}catch(e){return 0}}window.covDucOf=covDucOf;
 /* ---- 1 + 5: the deed hook (outside jcharge's witness hook: the witnesses are already written) ---- */
 (function(){const s0=deedSync;deedSync=function(){COV.sync++;try{return s0.apply(this,arguments)}finally{COV.sync--}}})();
 (function(){const d0=deedAdd;deedAdd=function(p,k,t){const d=d0.apply(this,arguments);try{if(!d||!p||COV.sync||deedSyncGuest(p))return d;const B=covB(),x=covTier(k);
