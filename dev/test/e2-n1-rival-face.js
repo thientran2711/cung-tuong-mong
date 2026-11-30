@@ -6,7 +6,7 @@
      F2 the face (plaque + the card it stands for) names none of its own tier's pool variants (law 3: which ways can run)
      F3 (card behind the plaque) a tier with ≥ 2 pool variants lacks «ra một trong» or lists a variant outside the pool (the pick never runs it)
      F4 the face lacks Tốn, Được or Mất (law 3 «before: Tốn / Được / Mất + odds word»)
-     F5 the face lacks the odds word (an open plot rolls)
+     F5 the face lacks the odds word while its card shows one (an open plot rolls; a sure way — no roll — has none on either)
      G0 / G1 the Được row is empty / holds HER OWN loss (thiện cảm −, oán ta +, her ghen +, quý ta −: RV-E2-24 FAIL 1; the TARGET's «nàng ghen +» is the deed, RV-E2-24 fix (b)); TT a doubled «ta ta» on the raw face;
      R1 a raw motive number on the face («cớ: ghen 31»)
      P1 (report-only until KIT READY) the lifted plaque face drops the card's Ghi chú row «ra một trong: …» (kitFaceOf reads odds / Tốn / Được / Mất only)
@@ -61,7 +61,7 @@ const lk=x.classList.contains('kfoc-off')||x.disabled;if(!lk&&f.pool.length>1&&!
       {const raw=String(sm&&sm.textContent||"")+" ‖ "+String(cb&&cb.textContent||"");if(/(^|[^\p{L}])ta ta(?!\p{L})/u.test(raw)){bad("TT",`${sc} ${p.kind}${lk?" locked":""} «${titles[j]}»: «ta ta»: ${raw.replace(/\s+/g," ").slice(0,220)}`)}
        const rn=raw.match(/cớ:[^‖·)]*?\d+/);if(rn){bad("R1",`${sc} ${p.kind}${lk?" locked":""} «${titles[j]}»: raw motive number «${rn[0]}»`)}}
       const miss=["Tốn","Được","Mất"].filter(l=>!(l in rows));if(miss.length)bad("F4",`${sc} ${p.kind} «${titles[j]}»: face lacks ${miss.join("/")}: ${face0.slice(0,120)}`);
-      if(!lk&&!(sm&&sm.querySelector('.kfoc-od,.kodm,.oc'))&&!new RegExp(KIT_ODDS.join("|")).test(face0))bad("F5",`${sc} ${p.kind} «${titles[j]}»: no odds word`)})}
+      if(!lk&&!(sm&&sm.querySelector('.kfoc-od,.kodm,.oc'))&&!new RegExp(KIT_ODDS.join("|")).test(face0)&&(cb?!!cb.querySelector('.kodm,.kodds,.oc')||new RegExp(KIT_ODDS.join("|")).test(cardT):true)/* r5: a SURE way (no roll: the Empress's «Khất bổng lộc», «Tịch thu») has no odds word on its card either — F5 = the card rolls but the plaque drops its word */)bad("F5",`${sc} ${p.kind} «${titles[j]}»: no odds word`)})}
     popIdx=null;try{renderStage()}catch(e){}}}}
  return {C,BAD,SAMPLE}};
 (async()=>{let fail=0;for(const sz of VPS){const [W,H]=sz.split('x').map(Number);const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:W,height:H},reducedMotion:'reduce',serviceWorkers:'block'});
