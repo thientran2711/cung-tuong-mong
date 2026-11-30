@@ -83,7 +83,7 @@ function deal(){
  if(wk)X.push({n:`Thức trông ${wk.name}`,t:`${wk.name} đang ốm, ngươi thức suốt đêm bên con, lau mồ hôi, sắc thuốc.`,c:{...BAL.ag.cx2.kidWatch.c},o:100,w:{},x:`Sức khỏe ${wk.name} +${BAL.ag.cx2.kidWatch.up}`,go:()=>{const t=kidCure(wk,BAL.ag.cx2.kidWatch.up,"rest");if(t)log(t)}});
  /* E-N3-THAI (law 2): ONE «Giữ thai» set while pregnant (jgthai gtActs: An thai · Canh giữ · Xin che chở) and ONE «Cầu tự» set otherwise (jgthai cauActs; Cầu tự left the random pool); E2-N3-THAI-3 (law 2, RV-E2-9 FAIL 1): PREG-ROADS «Xin ngự y chăm thai» is the Vừa variant of this set (jgthai gtVua), no standalone card */
  if(S.preg&&!S.fake)X.push(...(typeof gtActs==="function"?gtActs(S):[P3C.anthai(S)]));else if(typeof cauActs==="function")X.push(...cauActs());
- if(pregCanHide(S)){const a=pregAnnRoad(1);/* PREG-CARD: the same road as the «Báo hay giấu thai» card (j75 pregAnnRoad) */X.push({n:"Báo tin có thai",t:"Đang giấu thai. Báo tin thì được sủng ái, nhưng kẻ ác cũng biết.",c:{},o:100,fix:1,w:a.fx,x:a.x,go:a.go})}
+ /* E2-PREG-TAPS (CA-E3): the Hành sự «Báo tin có thai» twin is gone — «Báo tin có thai · nặng» is the Nặng of the Thai set above while she hides it (jgthai gtBao) */
  const s=STORY[S.origin.k];if(!S.st.done&&s.acts)X.push(...s.acts());
  X.push(...directActs());X.push(...illCards());
  X.forEach(a=>{if(!a.dom)a.dom=/Dạy dỗ|con đến|Chữa bệnh/.test(a.n)?"Con cái":/an thai|Báo tin/i.test(a.n)?"Sức khỏe":/Tranh sủng|Chặn ngự giá/.test(a.n)?"Sủng":/Thỉnh an|Hối lộ/.test(a.n)?"Giao thiệp":"Tài nghệ"});

@@ -232,7 +232,7 @@ document.addEventListener("click",e=>{const p=e.target.closest&&e.target.closest
  k3Explain(k)},true);
 /* owner 11/15 04:05Z: the "Tư chất · trạng thái" sheet is GONE — every fact lives in the top bar, the stage plaques or the court / Ân sủng
    chips. A tap on a fact opens its own explanation (the j19 status-cell card: HX text, Bổng lộc card, Ân thưởng card), never a sheet. */
-function k3Explain(k){try{if(!S||S.dead||Q.length)return;if(k==="con"&&S.preg&&!S.pregUnk)k="preg";if(k==="preg"&&typeof pregCanHide==="function"&&pregCanHide(S)){Q.unshift(pregAskCard());showModal();return}if(k==="preg"&&S.preg&&!S.fake&&typeof gtCard==="function"){Q.unshift(gtCard());showModal();return}/* E-N3-THAI: else «Long thai» · PREG-CARD: while pregnant the cell is the pregnancy line; hidden → «Báo hay giấu thai» (the same card as the j19 chip), else the chip text */try{window.kitHxRoad&&kitHxRoad()}catch(e){}const b=k3hc(k);
+function k3Explain(k){try{if(!S||S.dead||Q.length)return;if(k==="con"&&S.preg&&!S.pregUnk)k="preg";if(k==="preg"&&S.preg&&!S.fake&&typeof gtCard==="function"){Q.unshift(gtCard());showModal();return}/* E-N3-THAI: else «Long thai» · PREG-CARD: while pregnant the cell is the pregnancy line; hidden → «Báo hay giấu thai» (the same card as the j19 chip), else the chip text */try{window.kitHxRoad&&kitHxRoad()}catch(e){}const b=k3hc(k);
  if(b&&!b.classList.contains("keep")){b.click();return}
  const t=typeof HX==="object"&&HX[k];if(t){const hc=$$("hud-"+k),hl=hc&&hc.querySelector(".kstl");Q.unshift({t:b?k3lab(b)||T(b.textContent):hl?T(hl.textContent):k,h:`<p>${t}</p>${k==="duc"&&k3DucNeed()?`<p>${k3DucNeed()}</p>`:""}`});showModal()}}catch(e){}}
 window.k3Explain=k3Explain;

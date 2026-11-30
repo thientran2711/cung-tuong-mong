@@ -29,11 +29,11 @@ const IDX=path.resolve(process.argv[2]||'dev/index.html');const fails=[];
    if(deck.some(c=>/phá thai|Thú tội|Kính sự phòng sửa sổ|Khai lùi/.test(c.n)))f.push('tryst / book card before the thái y: '+deck.filter(c=>/phá thai|Thú tội|Kính sự phòng|Khai lùi/.test(c.n)).map(c=>c.n).join(','));
    /* (2) the thái y confirms: the card, with the book mismatch line */
    S.preg=2;S.tuan=0;S.pregDisc=0;n0=S.logSeq||0;Q.length=0;pregFind();
-   if(!(Q[0]&&Q[0].t==='Báo hay giấu thai'))f.push('confirm card: '+(Q[0]&&Q[0].t));
+   if(!(Q[0]&&Q[0].t==='Có tin vui · báo hay giấu thai'))f.push('confirm card: '+(Q[0]&&Q[0].t));
    if(!/không khớp đêm thị tẩm nào trong sổ Kính sự phòng/.test(pl(Q[0]&&Q[0].h)))f.push('confirm card: no book mismatch line');
    if(!newLogs(n0).some(x=>/Thái y bắt mạch: ngươi đã có thai/.test(x)))f.push('confirm: no log line');
    /* (3) only now the bloom and the chip */
-   Q.length=0;render();renderHud2();if(!blooms.includes('Có tin vui'))f.push('no bloom after the confirm: '+blooms.join(','));
+   Q.length=0;render();renderHud2();/* E2-PREG-TAPS (CA-E3): the bloom words are the confirm card's header — no separate «Có tin vui» scene the week the thái y finds it */if(blooms.includes('Có tin vui'))f.push('a separate bloom after the confirm card: '+blooms.join(','));
    if(!document.querySelector('#hud2 .hc[data-hx="preg"]'))f.push('no chip after the confirm');
    deal();if(!deck.some(c=>/phá thai/.test(c.n)))f.push('tryst card missing after the confirm');
    /* a loss before the confirm names the pregnancy in the same line */
@@ -51,4 +51,4 @@ const IDX=path.resolve(process.argv[2]||'dev/index.html');const fails=[];
   for(const re of [/S\.pregWk=wk\(\);S\.trueFather=m\.id;const ok=\(S\.nightLog\|\|\[\]\)\.some\(\w=>Math\.abs\(\w-wk\(\)\)<=1\);S\.pregMismatch=!ok;r\+=ok\?" Mấy hôm sau/,/S\.pregDisc=wk\(\)\+3\+R\(4\)/,/Thái y nói chưa thấy hỉ mạch\./,/function kmSnap\(\)\{[^}]*preg:!!S\.preg,/,/if\(!p\.hidden\)ap\(p,\{sung:/])if(re.test(js))fails.push('old line still in the build: '+re);
   if((js.match(/if\(a!==S&&typeof pregNews==="function"\)pregNews\(a,r\)/g)||[]).length!==2)fails.push('jtwoway announce / fakePreg do not write pregNews');
   if(!/else if\(!S\.preg\)P\.push\(`<p class="past">Chưa có hỉ mạch/.test(js))fails.push('jthaiy «Chưa có hỉ mạch» no longer guarded by !S.preg')}
- await b.close();if(fails.length){console.log('FAIL\n'+fails.join('\n'));process.exit(1)}console.log('PASS preg-seq (Fold + iPad): silent conception → thái y confirm card → bloom + chip; tryst/book cards wait; loss names it; NPC announce is news')})();
+ await b.close();if(fails.length){console.log('FAIL\n'+fails.join('\n'));process.exit(1)}console.log('PASS preg-seq (Fold + iPad): silent conception → thái y confirm card (bloom words = its header, no separate scene) + chip; tryst/book cards wait; loss names it; NPC announce is news')})();

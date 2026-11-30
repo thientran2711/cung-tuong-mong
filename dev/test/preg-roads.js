@@ -16,7 +16,7 @@ async function rowsOf(p,name){const t=await p.evaluate(()=>document.getElementBy
  const o={};let cur='';for(const x of L.slice(1)){if(/^(Tốn|Được|Mất|Kèm|Ghi chú|Cần)$/.test(x)){if(o[x]!=null)break;cur=x;o[cur]='';continue}if(cur)o[cur]+=x+' '}return o}
 async function lift(p,name){const b=await p.$(`#modal button.opt:has-text("${name}")`);if(!b)return false;await b.tap();await p.waitForTimeout(700);return true}
 async function pick(p,name){const b=await p.$(`#modal button.opt:has-text("${name}")`);if(b){await b.tap();await p.waitForTimeout(900)}
- if(await p.evaluate(()=>Q.length&&/Báo hay giấu thai/.test(Q[0].t||''))){const c=await p.$('#modal .khconf:not([hidden]), #modal .klift .kcheck, #modal [data-khok]');if(c){await c.tap();await p.waitForTimeout(900)}}}
+ if(await p.evaluate(()=>Q.length&&/báo hay giấu thai/i.test(Q[0].t||''))){const c=await p.$('#modal .khconf:not([hidden]), #modal .klift .kcheck, #modal [data-khok]');if(c){await c.tap();await p.waitForTimeout(900)}}}
 (async()=>{const b=await chromium.launch();if(OUT)fs.mkdirSync(OUT,{recursive:true});
  for(const [w,h,tag] of [[755,1000,'fold'],[1180,820,'ipad']]){
   const p=await (await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,reducedMotion:'reduce',serviceWorkers:'block',hasTouch:true})).newPage();
@@ -27,7 +27,7 @@ async function pick(p,name){const b=await p.$(`#modal button.opt:has-text("${nam
   /* (1) the card: one flat set of 3 */
   let r=await p.evaluate(()=>{Q.length=0;S.pregUnk=1;S.pregDisc=0;pregFind();showModal();return {t:Q[0]&&Q[0].t,n:(Q[0]&&Q[0].opts||[]).map(o=>o.n),cost:pgCareCost(S),thy:BAL.thy.cost[Math.max(0,Math.min(7,rkOf(S)))],m:BAL.pgRd.care.costM}});
   await p.waitForTimeout(800);
-  if(r.t!=='Báo hay giấu thai')F('card title '+r.t);if(JSON.stringify(r.n)!=='["Giấu thai","Báo tin cho Hoàng thượng","Báo tin, xin ngự y chăm thai"]')F('roads '+JSON.stringify(r.n));
+  if(r.t!=='Có tin vui · báo hay giấu thai')F('card title '+r.t);if(JSON.stringify(r.n)!=='["Giấu thai","Báo tin cho Hoàng thượng","Báo tin, xin ngự y chăm thai"]')F('roads '+JSON.stringify(r.n));
   if(r.cost!==Math.round(r.thy*r.m))F(`care cost ${r.cost} ≠ ${r.thy}×${r.m}`);const cost=r.cost;
   await lift(p,'Giấu thai');let R=await rowsOf(p,'Giấu thai');
   if(!/kẻ ác chưa biết/.test(R['Được']||''))F('Giấu Được: '+JSON.stringify(R).slice(0,300));
@@ -44,7 +44,7 @@ async function pick(p,name){const b=await p.$(`#modal button.opt:has-text("${nam
   /* pick the Nặng road by real taps */
   const b0=await p.evaluate(()=>S.bac);await pick(p,'Báo tin, xin ngự y chăm thai');
   r=await p.evaluate(()=>({q:Q.length&&Q[0].t,hid:S.hidden,bac:S.bac,care:pgCareOn(S),x:pgCareX(S),rx:BAL.pgRd.care.riskX,lg:S.logs.slice(0,8).join(' | ').replace(/<[^>]*>/g,''),doc:pgDocN()}));
-  if(r.q==='Báo hay giấu thai')F('Nặng: card did not close');if(r.hid)F('Nặng: still hidden');if(!r.care)F('Nặng: no care');if(r.x!==r.rx)F(`care odds × ${r.x} (want ${r.rx})`);
+  if(/báo hay giấu thai/i.test(r.q||''))F('Nặng: card did not close');if(r.hid)F('Nặng: still hidden');if(!r.care)F('Nặng: no care');if(r.x!==r.rx)F(`care odds × ${r.x} (want ${r.rx})`);
   /* RV-E2-9: the first visit's pool can be empty (gtNgy gives this month's an thai itself; Sức 100; no tainted gift) → «ngay hôm ấy» is optional */
   if(b0-r.bac!==cost)F(`Nặng bạc ${b0} → ${r.bac} (want −${cost})`);if(!/canh giữ long thai: thái y .* nhận chăm thai đến ngày sinh, rủi ro động thai còn một nửa(; ngay hôm ấy ông [^.]+)?\. Canh giữ bậc vừa/.test(r.lg))F('Nặng log: '+r.lg.slice(0,300));
   if(!/thái y \S/.test(r.doc))F('physician not named after hiring: '+r.doc);

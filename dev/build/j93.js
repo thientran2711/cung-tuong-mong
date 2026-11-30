@@ -27,7 +27,7 @@ function kmEsc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;"
 /* ---------- queue: one big moment at a time, after blocking screens ---------- */
 const KMQ=[];let kmBusy=false;
 function kmFree(job){const d=document.getElementById("dawn");if(!(job&&job.kend)&&kitEndUp())return false;/* END CARD HOLD (MAIN 179, law 11 with RANK SCREEN FIRST): while an end card is up (the life end, or a living ending card such as «Đại kết cục» drawn .kes), no kit scene opens over it — it waits; a dead life drops them (kmLifeOver) */
- if(d&&!d.hidden&&d.classList.contains("on"))return false;
+ if(d&&!d.hidden&&d.classList.contains("on")&&!(job&&job.kfirst))return false;/* E2-PREG-TAPS: the birth (kfirst) opens the morning, before the dawn book */
  if(document.getElementById("kpodov")||document.querySelector('[id^="kroul"],.kroul-ov'))return false;if(document.getElementById("kmrew"))return false;return true}
 function kmPush(fn){if(kmLifeOver()&&!(fn&&fn.kend))return;KMQ.push(fn);if(fn&&(fn.kend||fn.krank))kmPump();else{clearTimeout(kmPump.t);kmPump.t=setTimeout(kmPump,0)}}
 /* RANK SCREEN FIRST (MAIN 179 rule, DLG-DEAD-BTN-2, Foreman F s2h FLIGHT2-S2H on LIVE 772bee4f: the «Bổng lộc tháng chín» chest sat over the board while
@@ -78,8 +78,10 @@ function kmReset(){kmGen++;KMQ.length=0;kmBusy=false;clearTimeout(kmPump.t);
  try{document.querySelectorAll(".kmov,#kmrew,.kmfly,.kmalarm").forEach(e=>e.remove())}catch(e){}}
 function kmPump(){if(kmLifeOver())for(let i=KMQ.length-1;i>=0;i--)if(!(KMQ[i]&&KMQ[i].kend))KMQ.splice(i,1);if(kmBusy||!KMQ.length)return;
  let qi=KMQ.findIndex(f=>f&&(f.kend||f.krank));/* RANK SCREEN FIRST: the ending's entrance / a rank scene goes ahead of every queued reward or notice */
- if(!kmFree(KMQ[qi<0?0:qi])||(qi<0&&kmRankWait())){clearTimeout(kmPump.t);kmPump.t=setTimeout(kmPump,250);return}
- if(qi<0)qi=KMQ.findIndex(f=>f&&(f.kend||f.krank));if(qi<0)qi=0;/* kmRankWait may have drawn a pending rank change (kmDiff) into the queue */
+ /* E2-PREG-TAPS (CA-E3): BIRTH FIRST — the birth bloom (kfirst) goes ahead of the dawn book and the month rewards / notices; a rank scene still goes before it */
+ const qf=qi<0?KMQ.findIndex(f=>f&&f.kfirst):-1;
+ if(!kmFree(KMQ[qi>=0?qi:qf>=0?qf:0])||(qi<0&&qf<0&&kmRankWait())){/* the birth is the cause of its own promotion: it plays first, the rank screen right after (a queued rank SCENE still goes first) */clearTimeout(kmPump.t);kmPump.t=setTimeout(kmPump,250);return}
+ if(qi<0)qi=KMQ.findIndex(f=>f&&(f.kend||f.krank));if(qi<0)qi=KMQ.findIndex(f=>f&&f.kfirst);if(qi<0)qi=0;/* kmRankWait may have drawn a pending rank change (kmDiff) into the queue */
  kmBusy=true;const fn=KMQ.splice(qi,1)[0];let done=false;const g=kmGen;const fin=()=>{if(done||g!==kmGen)return;done=true;clearTimeout(sf);kmBusy=false;setTimeout(kmPump,80)};const sf=setTimeout(fin,600000);
  try{fn(fin)}catch(e){console.error(e);fin()}}
 
@@ -253,7 +255,7 @@ function kitCalendar(el,o){if(!el)return null;o=o||{};const d=document.createEle
 /* ================= 6 CÓ THAI / SINH CON / CHẾT ================= */
 function kitBloom(o){o=o||{};const pet=Array.from({length:12},(_,i)=>`<img class="kmpet" src="${KM_DIR}mo-petal-peach.webp" alt="" style="--a:${i*30}deg;--d:${(.55+(i%4)*.08)*BAL.pace}s;--v:${110+(i*29)%80}px;width:${Math.round(15*(typeof kfUnit==="function"?kfUnit():1))}px">`).join("");
  const html=`<div class="kmbloom"><div class="kmglow"></div><img class="kmpeony" src="${KM_DIR}mo-peony.webp" alt="" draggable="false">${pet}<div class="kmbcap"><b>${kmEsc(o.title||"")}</b>${o.sub?`<small>${kmEsc(o.sub)}</small>`:""}</div></div>`;
- kmPush(done=>kmStage("km-bloom",html,{dur:1800,hold:1600,onEnd:done}))}
+ const job=done=>kmStage("km-bloom"+(o.first?" km-first":""),html,{dur:1800,hold:1600,onEnd:done});if(o.first)job.kfirst=1;kmPush(job)}/* km-first: the birth opens the morning ABOVE the dawn scene (z 9300 > .dawn.kne-day 9200) */
 function kitInk(o){o=o||{};const html=`<div class="kmink"><img class="kmblot b1" src="${KM_DIR}mo-ink.webp" alt="" draggable="false"><img class="kmblot b2" src="${KM_DIR}mo-ink.webp" alt="" draggable="false"><div class="kmicap"><b>${kmEsc(o.title||"Hồng nhan bạc mệnh")}</b><small>Mở Sổ luân hồi</small></div></div>`;
  /* death jumps the queue: nothing else matters now */
  KMQ.length=0;const job=done=>kmStage("km-inkov",html,{dur:2000,hold:900,onEnd:done});job.kend=1;kmPush(job)}
@@ -352,6 +354,13 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* ================= hooks into the game ================= */
 let KMSNAP=null,KMS=null;lifeStore("KMSNAP",()=>{KMSNAP=null;KMS=null});
+/* E2-PREG-TAPS (CA-E3 «birth FIRST in the morning»): the birth bloom is queued AT the birth (j75 pregMonth wrapper → kmBirth), not at the next
+   drawn render (kmDiff waits while the dawn covers the screen, so the bloom came after the book and the news); kfirst = ahead of the dawn and
+   the month rewards. kmDiff still blooms a birth made by any other code path (the snapshot is moved on here, so never twice). */
+function kmBirthBloom(){const k=S.kids[S.kids.length-1];kitBloom({first:1,title:k&&k.sex==="m"?"Hạ sinh hoàng tử":"Hạ sinh công chúa",sub:k&&k.name?`${k.name} chào đời, mẹ tròn con vuông.`:"Mẹ tròn con vuông."})}
+function kmBirth(){try{if(!S||S.dead||!kmOnAny())return;if(KMS===S&&KMSNAP){if(((S.kids||[]).length)<=KMSNAP.kids)return;KMSNAP.kids=(S.kids||[]).length}kmBirthBloom()}catch(e){console.error(e)}}
+function kmOnAny(){return typeof S!=="undefined"&&!!S}
+window.kmBirth=kmBirth;
 function kmSnap(){return{srv:typeof isSrv==="function"&&isSrv(),rank:S.rank,out:!!S.out,preg:!!S.preg&&!S.pregUnk/* PREG-SEQ: the bloom comes with the thái y confirm, never at conception */,kids:(S.kids||[]).length,inv:(S.inv||[]).slice(),dead:!!S.dead}}
 /* rank, cold palace, pregnancy, births and new things in the chest, read from the state after each render (any code path) */
 function kmDiff(){if(!kmOn()){return}if(KMS!==S||!KMSNAP){KMS=S;KMSNAP=kmSnap();return}const a=KMSNAP,b=kmSnap();KMSNAP=b;if(b.dead)return;
@@ -360,8 +369,8 @@ function kmDiff(){if(!kmOn()){return}if(KMS!==S||!KMSNAP){KMS=S;KMSNAP=kmSnap();
  else if(b.srv){}
  else if(b.rank>a.rank&&!b.out)kitEdict({from:a.rank,to:b.rank});
  else if(b.rank<a.rank&&!b.out)kitGloom({title:`Bị giáng xuống ${kmRankName(b.rank)}`,sub:`${S.punLast&&S.punLast.why&&S.punLast.wk===punNow()?`Vì ${S.punLast.why}${S.punLast.who?` (${S.punLast.who} tố)`:""}. `:""}Từ ${kmRankName(a.rank)} xuống ${kmRankName(b.rank)}.`,from:a.rank,to:b.rank});/* punish-reason: the reason is on the gloom too (jpun S.punLast) */
- if(!a.preg&&b.preg)kitBloom({title:"Có tin vui",sub:"Thái y bắt mạch: ngươi đã mang long thai."});
- if(b.kids>a.kids){const k=S.kids[S.kids.length-1];kitBloom({title:k&&k.sex==="m"?"Hạ sinh hoàng tử":"Hạ sinh công chúa",sub:k&&k.name?`${k.name} chào đời, mẹ tròn con vuông.`:"Mẹ tròn con vuông."})}
+ if(!a.preg&&b.preg&&S.pgFound!==wk())kitBloom({title:"Có tin vui",sub:"Thái y bắt mạch: ngươi đã mang long thai."});
+ if(b.kids>a.kids)kmBirthBloom()
  const added=b.inv.filter(x=>!a.inv.includes(x));if(added.length&&added.length<=4){const gifts=added.filter(x=>x.from&&x.from!=="emp"&&x.from!=="me");const bought=added.filter(x=>!x.from);
   if(gifts.length){const g=gifts[0];const who=g.from==="th"?"Thái hậu ban":g.from==="hh"?"Hoàng hậu ban":(()=>{const v=typeof byKey==="function"?byKey(g.from):null;const r=v||(typeof rivals!=="undefined"?rivals.find(x=>x.id===g.from):null);return r&&r.name?`${r.name} tặng`:"Có người tặng"})();
    kitReward({kind:g.from==="th"||g.from==="hh"?"tray":"gift",title:g.from==="th"||g.from==="hh"?"Mâm thưởng":"Hộp gấm",from:who,items:gifts.map(x=>({n:itm(x.k).n,d:IT[x.k]?itm(x.k).d:"",img:kmItemImg(x.k),tier:kmTierOf(x.k)}))})}
@@ -402,7 +411,7 @@ window.kitReward=kitReward;window.kitFlyItem=kitFlyItem;window.kitAlarm=kitAlarm
 @keyframes kmIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes kmUp{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1}}
 /* stage overlay */
-.kmov{position:fixed;inset:0;z-index:9100;display:flex;align-items:center;justify-content:center;background:var(--km-dim);animation:kmFade .25s ease both;
+.kmov.km-first{z-index:9300;background:#0e0b1cf2}.kmov{position:fixed;inset:0;z-index:9100;display:flex;align-items:center;justify-content:center;background:var(--km-dim);animation:kmFade .25s ease both;
  padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;cursor:pointer;overflow:hidden}
 .kmov.km-out{animation:kmFadeOut .24s ease forwards}
 .kmst{position:relative;width:100%;max-width:760px;max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}

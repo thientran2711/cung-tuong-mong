@@ -284,7 +284,7 @@ window.dqKmStale=dqKmStale;
   /* a scene posted inside a tap waits one pump (kmPump retries in 250 ms): the tap may be opening an activity (her «Điểm trang» tap spends the
      khắc first, then opens the mirror) — a scene of the khắc never starts before / under that screen */
   const ev=window.event;if(ev&&/click|pointer|touch|key|mouse/.test(ev.type)&&!DQ.kmTap){DQ.kmTap=1;setTimeout(()=>{DQ.kmTap=0},0);DQ.stat.actKm++;return false}}}catch(e){}
- try{if(DQ.newsHold){if(dqUi()&&Q.some(dqIsNews)){
+ try{if(DQ.newsHold&&!(arguments[0]&&arguments[0].kfirst)/* E2-PREG-TAPS (CA-E3): the birth opens the morning, before the news */){if(dqUi()&&Q.some(dqIsNews)){
   /* SANGBUOI-HELD (Robot M4 night dump, rv 2yv2CZAt): the news card is held UNPAINTED and the scene waits on it → paint it now; if an inner gate
      still swallows it (any gate that waits on THIS queued scene: jnf night gate ⇄ the unstarted flip = an ~80 s mutual wait), let the scene
      through — a scene never waits on a card that cannot be painted */

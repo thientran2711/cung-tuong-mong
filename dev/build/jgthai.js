@@ -86,7 +86,14 @@ function gtNang(p){const H=BAL.ag.cx.hhShield,N=G().n,mo=G().m[3];const P=gtPat(
   go:function(){p.anthai=1;gtSet(p,3);p.shield=Math.max(p.shield||0,H.sh);const s=`${P?P.n:"Bề trên"} nhận lời che chở long thai của ${nmP(p)}: canh giữ bậc nặng ${gtLeft(p)} tuần, ${H.sh} tháng phi tần khó hại.`;a.rs=s;try{this.rs=s}catch(e){}if(me(p))log(s);return s},
   fail:function(){const s=`${P?P.n:"Bề trên"} không nhận lời che chở; ${who==="Ngươi"?"ngươi":p.name} mất lễ dâng.`;a.rf=s;try{this.rf=s}catch(e){}if(me(p))log(s);return s}};
  return a}
-function gtActs(p){p=p||S;if(!p||!p.preg||p.fake)return[];return[(P3C&&P3C.anthai?P3C.anthai(p):gtNhe(p)),gtVua(p),gtNang(p)]}
+/* E2-PREG-TAPS (CA-E3, law 2 ONE flat set): while SHE still hides it the Nặng of the set is «Báo tin có thai» (j75 pregAnnRoad — the same road as the found
+   card and the pillow «Báo tin có thai · vừa», e2-night-flow); once announced it is «Xin che chở long thai». The old Hành sự twin (j2) is gone.
+   PREG-SEQ (law 11, the same leak family): nothing of the set before the thái y has found it (S.pregUnk). */
+function gtBao(p){const a=pregAnnRoad(1);return{n:"Báo tin có thai · nặng",t:"Đang giấu thai. Báo tin thì được sủng ái, nhưng kẻ ác cũng biết.",c:{},o:100,fix:1,w:a.fx,x:a.x,dom:"Sức khỏe",gt:3,
+ go:function(){a.go();const s=`Ngươi báo tin có thai: ${pregTxt(S,false)}.`;this.rs=s;return s}}}
+window.gtBao=gtBao;
+function gtActs(p){p=p||S;if(!p||!p.preg||p.fake||(p===S&&S.pregUnk))return[];const hid=p===S&&typeof pregCanHide==="function"&&pregCanHide(S);
+ return[(P3C&&P3C.anthai?P3C.anthai(p):gtNhe(p)),gtVua(p),hid?gtBao(p):gtNang(p)]}
 window.gtActs=gtActs;
 
 /* ---------- CẦU TỰ: one set while not pregnant ---------- */
@@ -133,7 +140,7 @@ function gtCard(){const L=[];L.push(`<p><b>${pregTxt(S,false)}</b>.</p>`);
   const why=()=>{const j=deckIx(n);if(j<0)return S.out?"đang ở lãnh cung":"buổi này đã làm";const b=deck[j];if(b.lock)return b.t||"chưa đủ điều kiện";if(!can(cardCost(b)))return "hết khắc buổi này";if(!canPay(b))return "không đủ";return ""};
   return{n,fx:{},x:`${c?`tốn: ${c} · `:""}được: ${String(a.x||"").replace(/ · hỏng: /," · mất: ")}${ow}`,lk:why,go:()=>{setTimeout(()=>{const j=deckIx(n);if(j>=0)act(j)},0)}}}).filter(Boolean);
  opts.push({n:"Lui",fx:{},x:"",go:()=>{}});
- return{t:"Long thai",who:typeof pDoc==="function"?pDoc():undefined,h:L.join(""),opts}}
+ return{t:S.hidden&&!S.fake?"Long thai · đang giấu":"Long thai",who:typeof pDoc==="function"?pDoc():undefined,h:L.join(""),opts}}
 /* save r6 (LAW 11): a card with choices is made by a registered generator (j3 rcpReg) so a save while it is open makes it again on load */
 window.gtCard=typeof rcpReg==="function"?rcpReg("gtLong",gtCard):gtCard;
 })();

@@ -40,7 +40,7 @@ const rt0=resolveTonight;resolveTonight=function(){const t=S&&S.tonight;if(t&&t!
 
 /* --- deck cards Tranh sủng / Chặn ngự giá: closed with the reason, true result text --- */
 const d0=deal;deal=function(){const r=d0.apply(this,arguments);try{if(!S||!Array.isArray(deck))return r;
- deck=deck.filter(a=>!(S.pregUnk&&a&&a.n==="Báo tin có thai"));
+ deck=deck.filter(a=>!(S.pregUnk&&a&&/^Báo tin có thai/.test(a.n)));
  for(const a of deck){if(!a||a.__steal||!(a.n==="Tranh sủng"||a.n==="Chặn ngự giá")||a.b!==(typeof B4L==="number"?B4L:2))continue;const road=a.n==="Chặn ngự giá";const desc=a.t;const v=tonightOf();if(!v||v===S)continue;
   a.__steal=1;Object.defineProperty(a,"lock",{get:()=>!ntCan(S),set:()=>{},enumerable:true,configurable:true});Object.defineProperty(a,"t",{get:()=>ntCan(S)?desc:ntReason(S),set:()=>{},enumerable:true,configurable:true});
   a.x=`thành: đêm nay Hoàng thượng sang cung ngươi (Sủng, Ân tình tính theo đêm) · kèm: ${stealKem(v)} · mỗi đêm chỉ thử một lần`;
@@ -93,9 +93,9 @@ const ng0=night;night=function(p){p=p||S;if(p!==S)return ng0.apply(this,argument
  try{r=ng0.call(this,p)}finally{log=L0}
  if(!was&&S.preg&&!S.fake)pregHush(S);return r};
 function pregFind(){if(!S||S.dead)return;if(!S.preg){S.pregUnk=0;return}if(!S.pregUnk)return;if(wk()<(S.pregDisc||0)&&S.preg<4)return;
- S.pregUnk=0;const m=S.preg;const canHide=pregCanHide(S);
+ S.pregUnk=0;S.pgFound=wk();const m=S.preg;const canHide=pregCanHide(S);
  const h=`<p>Mấy hôm nay ${S.maid?`cung nữ ${S.maid.name}`:"cung nữ"} thấy ngươi biếng ăn, hay buồn nôn, liền mời thái y.</p><p><b class="g">Thái y bắt mạch: ngươi đã có thai.</b> ${pregTxt(S,false)}.</p>${S.pregMismatch?`<p class="r">Tính ngày, thai này không khớp đêm thị tẩm nào trong sổ Kính sự phòng.</p>`:""}`;
- log(`<span class="g">Thái y bắt mạch: ngươi đã có thai.</span> ${pregTxt(S,false)}.`);Q.push(pregCard(h,canHide))}
+ log(`<span class="g">Thái y bắt mạch: ngươi đã có thai.</span> ${pregTxt(S,false)}.`);try{snRow("preg",`Thái y bắt mạch: ngươi đã có thai. ${pregTxt(S,false)}.`)}catch(e){}Q.push(pregCard(h,canHide))}
 /* save r6 (LAW 11, the «.opts=» family): the finding card got its keep-secret / announce options AFTER the literal (card.opts=…), so it was a code
    card made at the week flip — the step write left it out and, S.pregUnk being cleared, a reload lost the choice for good (the census parsed only
    literals). Now made by a registered generator (body, can-hide): written {rk,ra}, made again on load with the same two answers */
@@ -114,12 +114,12 @@ function pregAnnRoad(act,short){const A=BAL.tw.g.ann;/* act: the Hành sự act 
  /* PREG-ROADS «giữ bí mật cha»: a pregnancy that does not match the book is checked once it is known (j22 affairMonth) */
  const bk=S&&S.pregMismatch?", sổ Kính sự phòng bị tra mà lộ thai không khớp đêm thị tẩm":"";
  return {fx:{sung:A[0],th:A[1]},x:`${act?"kèm":"mất"}: mọi phi tần ghen +${ghenN(A[2])}, kẻ ác biết ngươi có thai${short?"":" (có thể bỏ xạ hương hay mua chuộc bà đỡ tráo con)"}${bk}`,/* short: the Nặng road of the card (the iPad lift plate has a fixed height) */
- go:()=>{S.hidden=false;S.pgAnn=1;ghenAll(A[2],"ngươi mang long thai");log(`Ngươi báo tin có thai; mọi phi tần ghen +${ghenN(A[2])}.`)/* the Sủng / Thái hậu numbers: the choice line adds «Sủng a → b» (j3 logChoice) */}}}
+ go:()=>{S.hidden=false;S.pgAnn=1;ghenAll(A[2],"ngươi mang long thai");log(`Ngươi báo tin có thai; mọi phi tần ghen +${ghenN(A[2])}.`);try{snRow("ann",`Ngươi báo tin có thai; mọi phi tần ghen +${ghenN(A[2])}.`)}catch(e){}/* the Sủng / Thái hậu numbers: the choice line adds «Sủng a → b» (j3 logChoice) */}}}
 /* PREG-ROADS (OD 30/11 ~06:00Z): Giấu's real sides — the father kept secret (j22: no book check while hidden), and «tội khi quân» once found out
    (jpregroads pgKqFound: charge kq, the pieces to the finder; the punishment of its weight, chPunTxt) */
 function pregHideX(){const n=pregHideLeft(S);let pun="";try{pun=chPunTxt(S,"kq")}catch(e){}
  return `được: kẻ ác chưa biết để bỏ xạ hương hay tráo con${S.trueFather?", giữ kín cha đứa bé (sổ Kính sự phòng chưa bị tra)":""} · mất: lỡ phần thưởng báo tin, không có ngự y chăm thai; bị lộ thì mắc tội khi quân giấu thai (${pun}) · kèm: kẻ tra sổ Kính sự phòng đoán ra: ${chanceW(BAL.cyc.npcRead)} mỗi tháng, bị thấy ở Thái y viện: ${chanceW(BAL.thy.seenPreg)}; ${n} tuần nữa bụng lộ`}
-const pregCard=rcpReg("pregFind",(h,canHide)=>{const card={ev:1,showOut:true,t:"Báo hay giấu thai",who:pDoc(),h};/* ev: an EVENT choice (KIT 28.6); showOut: law 3 (OD 30/11 01:24Z) — this one matter shows its Được / Mất before the tap */
+const pregCard=rcpReg("pregFind",(h,canHide)=>{const card={ev:1,showOut:true,t:"Có tin vui · báo hay giấu thai",who:pDoc(),h};/* E2-PREG-TAPS (CA-E3): the bloom «Có tin vui» IS this card's header — no separate scene before it (j93 kmDiff skips the bloom the week the thái y finds it, S.pgFound) *//* ev: an EVENT choice (KIT 28.6); showOut: law 3 (OD 30/11 01:24Z) — this one matter shows its Được / Mất before the tap */
  if(canHide&&pregCanHide(S)){const n=pregHideLeft(S),a=pregAnnRoad();card.h=h+`<p class="past">Còn ${n} tuần (hết tháng thứ ${kitNumVi(pregHideM())}) thì bụng lộ, cả cung đều biết. Báo tin sớm thì được thưởng; giấu thì kẻ ác chưa biết mà nhắm vào thai.</p>`;
   card.opts=[{n:"Giấu thai",fx:{},x:pregHideX(),go:()=>{S.hidden=true;S.pgHW=1;log(`Ngươi giấu thai: còn ${pregHideLeft(S)} tuần bụng mới lộ, phi tần chưa ai biết.`)}},
   {n:"Báo tin cho Hoàng thượng",fx:a.fx,x:a.x,go:a.go}];
@@ -133,6 +133,21 @@ window.pregFind=pregFind;
 /* before it is found nobody knows: the tablet still treats her as not pregnant (no second conception: night() skips) */
 const nc0=nightCh;nightCh=function(p){p=p||S;if(p===S&&S.pregUnk&&S.preg){const k=S.preg;S.preg=0;try{return nc0.call(this,p)}finally{S.preg=k}}return nc0.apply(this,arguments)};
 const fl0=flip;flip=function(){const r=fl0.apply(this,arguments);try{pregFind()}catch(e){console.error(e)}return r};
+/* E2-PREG-TAPS (CA-E3 «birth FIRST in the morning» + CA-E4 «rows to the «Sáng nay» card», B owns the kit card K-SANG-NAY / CA-B3):
+   S.snRows = {w: the tuần the morning belongs to, r: [{k, t, first}]} — the birth / pregnancy news of this morning, birth first. Written by the
+   month roll (pregMonth), the thái y finding (pregFind) and her announcement (pregAnnRoad go); read by sangNayRows() (the «Sáng nay» card's data
+   hook, ready before the card: until it is LIVE the same order rules the old screens — the birth bloom first in the kit queue (j93 kfirst), the
+   birth sentence first in «Tin trong cung»). Kinds: birth · preg (found) · show (the belly shows) · lost (miscarriage) · ann (announced). */
+function snRow(k,t){try{if(!S||!t)return;t=String(t).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();if(!t)return;const w=wk();if(!S.snRows||(S.snRows.w!==-1&&S.snRows.w!==w))S.snRows={w,r:[]};/* w −1 = the day turn is being rolled (endTurn wrapper) */
+ if(!S.snRows.r.some(x=>x.k===k&&x.t===t))S.snRows.r.push({k,t,first:k==="birth"?1:0})}catch(e){}}
+function sangNayRows(){try{if(!S||!S.snRows||S.snRows.w!==wk())return[];return S.snRows.r.slice().sort((a,b)=>(b.first||0)-(a.first||0))}catch(e){return[]}}
+window.snRow=snRow;window.sangNayRows=sangNayRows;
+{const pm0=pregMonth;let lead="";
+ pregMonth=function(){const k0=(S.kids||[]).length,was=S.preg;const r=pm0.apply(this,arguments);try{
+  if((S.kids||[]).length>k0&&r){lead=r;snRow("birth",r);if(typeof kmBirth==="function")kmBirth();return ""}/* the birth leads «Tin trong cung» (endTurn wrapper below) */
+  if(r&&was&&!S.preg)snRow("lost",r);else if(r)snRow("show",r)}catch(e){}return r};
+ const et0=endTurn;endTurn=function(){lead="";try{if(S&&!S.dead&&!Q.length&&!S.mg)S.snRows={w:-1,r:[]}}catch(e){}const r=et0.apply(this,arguments);try{if(S&&S.snRows&&S.snRows.w===-1)S.snRows.w=wk();if(lead){const m=Q.find(x=>x&&x.kind==="news"&&/^Tin trong cung/.test(x.t||"")&&typeof x.h==="string");
+   if(m){const i=m.h.indexOf("</p>");m.h=i>=0?m.h.slice(0,i+4)+`<p>${lead}</p>`+m.h.slice(i+4):`<p>${lead}</p>`+m.h}else Q.unshift({t:"Tin trong cung buổi này",kind:"news",h:`<p class="past">${when()}</p><p>${lead}</p>`});log(lead)}}catch(e){console.error(e)}lead="";return r}}
 
 /* HUD / status: hidden until found; once found the j19 chip «Mang thai N/T tuần» (PREG-DUE, j8 pregTxt) */
 const rh0=renderHud2;renderHud2=function(){const r=rh0.apply(this,arguments);try{const el=$("hud2");if(!el||!S)return r;const b=el.querySelector('.hc[data-hx="preg"]');
