@@ -63,7 +63,12 @@ fi
 # G4 hooks
 for h in $(ls "$KIT/dev/tools/quickcheck.d/"*.sh 2>/dev/null | sort); do
   n=$(basename "$h" .sh)
-  QC_WT=$WT QC_URL=$U/_aa.html QC_OLD_URL=$OLDU QC_OUT=$OUT QC_KIT=$KIT timeout 600 bash "$h" > "$OUT/g4-$n.txt" 2>&1 || { tail -6 "$OUT/g4-$n.txt"; FAILS+=("G4 $n ($OUT/g4-$n.txt)"); }
+  # F-GATE-LOG (11/30): one progress line per hook (a healthy run takes ~30 min and used to print nothing until the end); timeout -k 10: GNU timeout puts the hook
+  # in its own process group and signals the whole group, -k 10 sends KILL 10 s later so a hook that ignores TERM (a browser driver) cannot survive as an orphan node
+  echo "hook $n start"; H0=$(date +%s)
+  QC_WT=$WT QC_URL=$U/_aa.html QC_OLD_URL=$OLDU QC_OUT=$OUT QC_KIT=$KIT timeout -k 10 600 bash "$h" > "$OUT/g4-$n.txt" 2>&1; HRC=$?
+  if [ "$HRC" != 0 ]; then tail -6 "$OUT/g4-$n.txt"; FAILS+=("G4 $n ($OUT/g4-$n.txt)"); fi
+  echo "hook $n done in $(( $(date +%s)-H0 )) s$([ "$HRC" != 0 ] && echo " · FAIL rc=$HRC")"
 done
 # G5 co-op one world (owner CO-OP FIRST): until the 50-coop-one-world.sh hook is in this kit, run the probe straight from the sha if it has one
 if ! ls "$KIT/dev/tools/quickcheck.d/"*coop-one-world*.sh >/dev/null 2>&1 && ! skip G5; then
