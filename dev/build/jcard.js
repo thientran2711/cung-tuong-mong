@@ -115,7 +115,7 @@ function cdAnSync(){try{if(!S||typeof q72Debtors!=="function"||!cdOf(S))return;c
    if(!w||w.foe||have[t.src.k]>w.n){d.kho.splice(d.kho.indexOf(t),1);log(`Lá «${cdName(t)}» phai đi: ${w&&w.foe?"người ấy đã thành kẻ thù của ngươi":"người ấy không còn nợ ngươi ân tình"}.`)}}
   for(const k in want){if(want[k].foe)continue;const n=want[k].n-(have[k]||0);for(let i=0;i<n;i++){cdTok(S,"an",{n:want[k].nm,k});log(`${want[k].nm} nợ ngươi một ân tình: thêm lá «Ân tình của ${want[k].nm}».`)}}}catch(e){console.error(e)}}
 /* ---- the card rows: the kit table kitRows, one fact per line (KIT §7 / §9, checklist A9 / A11); the card face itself = KIT_REQUESTS L173 ---- */
-function cdHelps(C){if(C.hm)return C.hm==="poison"?["Khi bị hạ độc: một lựa chọn đổi chén",`${word(cdHmOdds("poison"))}, không chắc chắn`]:["Khi bị xử tội chết: một lựa chọn dâng kim bài xin tha",`${word(cdHmOdds("death"))}, không chắc chắn`,"Tha thì giáng một bậc, cấm túc"];
+function cdHelps(C){if(C.hm)return C.hm==="poison"?["Khi bị hạ độc: một lựa chọn đổi chén",word(cdHmOdds("poison"))]:["Khi bị xử tội chết: một lựa chọn dâng kim bài xin tha",word(cdHmOdds("death")),"Tha thì giáng một bậc, cấm túc"];
  const L=(C.acts||C.guard).map(k=>ACT[k]?ACT[k].n:"").filter(Boolean).slice(0,4);return [`${C.acts?"Việc ngươi làm":"Kẻ nhắm vào ngươi"}: ${L.join(", ")}`,`${C.acts?"Dễ":"Khó"} thành hơn ${BAL.cd.band[C.g]} bậc`]}
 function cdLine(t,p){const C=CDC[t.id];const at=t.at==="hand"?"Trên tay":t.at==="used"?"Đã dùng mùa này":t.c?"Mang theo":"Trong kho";const off=p&&t.at==="hand"&&!cdReal(p,t);
  return kitRows([["Lá bài",`<b class="kname">${cdName(t)}</b>`],["Loại",CD_FAM[C.fam]],["Bậc",CD_GR[C.g]],["Tính",C.once?"Một lần":"Thường trực"],["Ở đâu",at,t.at==="hand"?"g":""],
@@ -182,11 +182,15 @@ function cdPgHit(f,hit,found){return cdHmAsk(S,"poison",()=>found("Có người 
    hook called nrRival a second time, which drew the RNG and picked the rival before the chapter did) */
 let CDNR=null;
 (function(){const o=odA;odA=function(a,b){if(CDNR&&CDNR.a===a&&!CDNR.on){CDNR.on=1;return o(a,b+CDNR.b)}return o(a,b)}})();
-function cdRoadCard(p){let best=null;for(const t of cdHand(p)){const C=CDC[t.id];if(!C.guard||!C.guard.some(k=>BAL.cd.road.includes(k))||!cdReal(p,t))continue;if(!best||BAL.cd.band[C.g]>BAL.cd.band[CDC[best.id].g])best=t}return best}
+function cdRoadCard(p,atk){let best=null;for(const t of cdHand(p)){const C=CDC[t.id];const L=atk?(C.fam==="cong"&&C.acts):C.guard;if(!L||!L.some(k=>BAL.cd.road.includes(k))||!cdReal(p,t))continue;if(!best||BAL.cd.band[C.g]>BAL.cd.band[CDC[best.id].g])best=t}return best}
 function cdNrSet(v){try{const c=v&&v.nr&&v.nr.c;if(c==null)return null;const p=c==="me"?S:RV(c);return p&&p!==v&&(p===S?!S.dead:p.alive)?p:null}catch(e){return null}}
-if(typeof nrPlay==="function")(function(){const o=nrPlay;nrPlay=function(v){let riv=null,c=null;try{riv=cdNrSet(v);c=riv&&cdOf(riv)?cdRoadCard(riv):null}catch(e){c=null}
-  if(!c)return o.apply(this,arguments);const N0=CDNR;CDNR={a:v,b:-BAL.cd.band[CDC[c.id].g]*cdStep(),on:0};let r;try{r=o.apply(this,arguments)}finally{const on=CDNR.on;CDNR=N0;
-   if(on&&r){cdSpend(riv,c,"đỡ một hồi mưu");const ln=` Lá «${cdName(c)}» của ${riv===S?"ngươi":riv.name}: mưu của ${v.name} khó thành hơn ${BAL.cd.band[CDC[c.id].g]} bậc.`;if(typeof r==="object")r.me=(r.me||"")+ln}}return r}})();
+/* RV-E2-8 round 2 item 12 (law 1 two-way): the chapter ACTOR plays too — her strongest real CÔNG card whose acts touch BAL.cd.road raises
+   the chapter odds by its bậc (same odA path), is spent, and the line names it. Both cards fold into one odds shift. */
+if(typeof nrPlay==="function")(function(){const o=nrPlay;nrPlay=function(v){let riv=null,c=null,ca=null;try{riv=cdNrSet(v);c=riv&&cdOf(riv)?cdRoadCard(riv):null;ca=riv&&cdOf(v)?cdRoadCard(v,true):null}catch(e){c=ca=null}
+  if(!c&&!ca)return o.apply(this,arguments);const bd=t=>t?BAL.cd.band[CDC[t.id].g]:0;const N0=CDNR;CDNR={a:v,b:(bd(ca)-bd(c))*cdStep(),on:0};let r;try{r=o.apply(this,arguments)}finally{const on=CDNR.on;CDNR=N0;
+   if(on&&r){let ln="";if(ca){cdSpend(v,ca,"đẩy một hồi mưu");ln+=` Lá «${cdName(ca)}» của ${v.name}: mưu của ${v.name} dễ thành hơn ${bd(ca)} bậc.`}
+    if(c){cdSpend(riv,c,"đỡ một hồi mưu");ln+=` Lá «${cdName(c)}» của ${riv===S?"ngươi":riv.name}: mưu của ${v.name} khó thành hơn ${bd(c)} bậc.`}
+    if(typeof r==="object")r.me=(r.me||"")+ln}}return r}})();
 /* LAW 3 «before» (RV-E2-8 item 6): every act face that prints the act's own line (ACT[k].x: rival plaques, act lists, the j15 / j6 / j9 cards)
    names the card her roll will use, as a kit Tốn value: «Lá “…” (Một lần)» is gone after the tap, «(Thường trực)» is used for this season */
 function cdFace(k){try{if(!S||S.dead||!S.cd)return"";const c=cdPick(S,k,false);if(!c)return"";return CDC[c.id].once?`tốn: Lá «${cdName(c)}» -1`:`kèm: Lá «${cdName(c)}» dùng hết mùa này`}catch(e){return""}}

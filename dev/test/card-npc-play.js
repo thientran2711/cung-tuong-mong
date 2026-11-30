@@ -1,13 +1,13 @@
 /* CARD DECK NPC→HER real play (N15 phase 1, law 1 two-way): 36 real months (endTurn's NPC parts: rivalsTurn each tuần + monthTick) with every THỦ / HỘ MỆNH guard card kept in her
    hand (S.th high so «Thái hậu đang thương» is real). Counts the cards NPC acts on her really spent, and the result lines that name them.
-   Also counts NPC-on-NPC card plays (their own starter decks). usage: node dev/test/card-npc-play.js [dev/index.html] [months] (exit 1 if 0 plays on her) */
+   Also counts NPC-on-NPC card plays (their own starter decks). usage: node dev/test/card-npc-play.js [dev/index.html] [months] (exit 1 if 0 plays on her, 0 NPC CÔNG plays on her, or 0 NPC↔NPC CÔNG plays) */
 const {chromium}=require('./lib/dlgs-off').pw('off');const path=require('path');
 const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.html'));const MONTHS=+(process.argv[3]||36);
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(600000);
  await p.route(/^https?:/,r=>r.abort());await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cdOf==='function');
  const R=await p.evaluate(M=>{SLOT=2;document.getElementById('title').hidden=true;start();Q.length=0;const G=["t_ngan","t_tay","t_tho","t_con","t_bac","h_chen","h_kim"];
-  const res={her:{},npc:{},lines:[],named:0,errs:[],months:0};const o=cdSpend;
-  cdSpend=function(q,t,why){const k=(CDF&&CDF.k)||why||"?";if(q===S){const key=t.id+":"+k;res.her[key]=(res.her[key]||0)+1}else res.npc[t.id]=(res.npc[t.id]||0)+1;return o.apply(this,arguments)};
+  const res={her:{},npc:{},lines:[],named:0,errs:[],months:0};const o=cdSpend;res.atkHer=0;res.atkNpc=0;let cur=null;const n0=nrPlay;nrPlay=function(v){const c0=cur;cur=cdNrSet(v);try{return n0.apply(this,arguments)}finally{cur=c0}};
+  cdSpend=function(q,t,why){if(why==="đẩy một hồi mưu"){if(cur===S)res.atkHer++;else res.atkNpc++}const k=(CDF&&CDF.k)||why||"?";if(q===S){const key=t.id+":"+k;res.her[key]=(res.her[key]||0)+1}else res.npc[t.id]=(res.npc[t.id]||0)+1;return o.apply(this,arguments)};
   /* HỘ MỆNH on her = a crisis card (cdHmAsk): count each one and answer it the way a player keeping her life would (use the card) */
   res.ask={};const a0=cdHmAsk;cdHmAsk=function(q,kind){const r=a0.apply(this,arguments);if(r&&q===S){res.ask[kind]=(res.ask[kind]||0)+1;const c=Q[0];if(c&&c.opts&&c.opts[0])try{Q.shift();c.opts[0].go()}catch(e){res.errs.push("ask "+e)}}return r};
   const fill=()=>{const d=cdOf(S);if(!d)return;for(const id of G)if(!d.kho.some(t=>t.id===id&&t.at==="hand")){const t=cdTok(S,id,{n:"thử"});t.at="hand"}};
@@ -19,5 +19,5 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
    Q.length=0;try{closeAll()}catch(e){}res.months=S.turn-t0;res.dead=S.dead?(S.fate||"dead"):""}
   return res},MONTHS);
  const nHer=Object.values(R.her).reduce((s,x)=>s+x,0),nNpc=Object.values(R.npc).reduce((s,x)=>s+x,0);
- console.log(JSON.stringify(R,null,1));console.log(`months ${R.months} · cards spent on her side ${nHer} · NPC cards spent ${nNpc} · result lines naming her card ${R.named} · page errors ${errs.length}`);
- if(errs.length)console.log(errs.slice(0,5));await b.close();process.exit(nHer>0&&!errs.length?0:1)})();
+ console.log(JSON.stringify(R,null,1));console.log(`months ${R.months} · cards spent on her side ${nHer} · NPC cards spent ${nNpc} · result lines naming her card ${R.named} · NPC CÔNG cards on her ${R.atkHer} · NPC CÔNG cards NPC↔NPC ${R.atkNpc} · page errors ${errs.length}`);
+ if(errs.length)console.log(errs.slice(0,5));await b.close();process.exit(nHer>0&&R.atkHer>0&&R.atkNpc>0&&!errs.length?0:1)})();
