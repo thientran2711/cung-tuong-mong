@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const fs=require('fs');const [,,URL,OUT]=
  for(const [dev,w,h] of [['fold',755,1000],['ipad',1180,820]]){const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',serviceWorkers:'block'});const p=await ctx.newPage();p.setDefaultTimeout(0);
   await p.goto(URL,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof NSTART==='object',null,{timeout:0});await p.waitForTimeout(3000);
   const prep=async(mode)=>{await p.evaluate((mode)=>{for(const id of ['kload','kroul']){const x=document.getElementById(id);if(x)x.remove()}try{localStorage.clear()}catch(e){}SLOT=3;window.__nlInner=1;window.__bot=1;document.getElementById('title').hidden=true;
-    for(let i=0;i<60;i++){start();if(!isSrv()&&!(typeof isKc==="function"&&isKc()))break}Q.length=0;S.preg=0;S.pregUnk=0;S.hidden=false;S.sung=50;S.bac=200;
+    for(let i=0;i<60;i++){start();if(!isSrv()&&!(typeof isKc==="function"&&isKc())&&!(window.cycOn&&cycOn(S))&&!(typeof cyTray==="function"&&cyTray(S)))break}/* RV-E2-22: a start not in kỳ nguyệt sự (else every act is locked) */Q.length=0;S.preg=0;S.pregUnk=0;S.hidden=false;S.sung=50;S.bac=200;S.ntk=null;S.ntTry=null;
     if(mode==='hid'){S.preg=1;S.pregWk=wk();S.hidden=true}
     window.__bot=0;for(const id of ['kload','kroul','klife']){const x=document.getElementById(id);if(x)x.remove()}try{render()}catch(e){}pushDil(mkP("ksp"),"Đêm thị tẩm");showModal()},mode);
    await p.waitForTimeout(1500);await p.evaluate(()=>{const x=document.getElementById('klife');if(x)x.remove()});await p.waitForTimeout(6000)};
