@@ -12,7 +12,7 @@
 /* ---- deck doors (jdoor.js DOOR.deck) ---- */
 const SRVG=[
  /* E-N4-SERV (law 2): «Hầu việc» = ONE tier card Nhẹ · Vừa · Nặng (jone ONE.M d_srv0); «Theo hầu chủ» is a walk to where the master is (another result) → its own card */
- {n:"Hầu việc",t:"Việc hằng ngày hầu chủ trong cung: chọn mức.",re:/^(Quét sân, lau điện|Đốc thúc cung nữ quét dọn|Dâng trà, hầu điểm tâm|Lĩnh đồ ở Nội vụ phủ|Việc chủ sai|Quản sổ sách trong cung|Hầu trà khi ngự giá|Lui sau bình phong)$/},
+ {n:"Hầu việc",t:"Việc hằng ngày hầu chủ trong cung: chọn mức.",re:/^(Quét sân, lau điện|Đốc thúc cung nữ quét dọn|Dâng trà, hầu điểm tâm|Lĩnh đồ ở Nội vụ phủ|Quản sổ sách trong cung|Hầu trà khi ngự giá|Lui sau bình phong)$/},
  {n:"Dò la cho chủ",t:"Thay chủ để mắt đến người khác: chọn cách làm.",re:/^(Nghe ngóng cho chủ|Tự đi dò la cho chủ|Canh chừng cung chủ)$/},
  {n:"Học",t:"Học thêm một nghề hay một lễ: chọn môn.",re:/^(Học lễ nghi với cô cô|Luyện thêu thùa, chữ nghĩa)$/},
  {n:"Nghỉ ngơi",t:"Lấy lại sức và sắc: chọn cách nghỉ.",re:/^(Nghỉ lấy sức|Chải chuốt, giữ nhan sắc|Mua thuốc bổ)$/},

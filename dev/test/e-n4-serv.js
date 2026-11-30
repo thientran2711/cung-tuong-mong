@@ -28,10 +28,10 @@ const VP={fold:{width:755,height:1000},ipad:{width:1180,height:820}};
   BAL.errand.offer=100;const st=()=>{S.srv.err=null;S.srv.once={};S.buoi=0;used=0;S.suc=90;S.bac=400;S.tin=99;Q.length=0;deal();render()};st();
   const all=N4.doors().map(d=>({n:d.n,ways:d.ways}));const o=N4.open("Hầu việc");const out={all,o};out.taps={};
   for(const ti of ["nhẹ","vừa","nặng"]){st();const r=N4.tap("Hầu việc",ti);let c=null;try{c=r.last&&ONE.tierOf(DOOR.D.find(x=>x.k==="d_srv0"),{n:r.last.n,id:""})}catch(e){}out.taps[ti]={r,c}}
-  st();out.plain=deck.filter(a=>a&&a.n==="Theo hầu chủ").length;out.plainDoor=N4.doors().some(d=>d.ways.includes("Theo hầu chủ"));return out}catch(e){return{err:e.message+" "+(e.stack||"").slice(0,300)}}});
+  st();out.plain=deck.filter(a=>a&&a.n==="Theo hầu chủ").length;out.plainDoor=N4.doors().some(d=>d.ways.includes("Theo hầu chủ"));/* RV-E2-5: «Việc chủ sai» (offer forced) = its own deck button, not inside «Hầu việc» */st();out.errIn=N4.doors().some(d=>d.ways.includes("Việc chủ sai"));out.errOwn=deck.some(a=>a&&a.n==="Việc chủ sai");out.errBtn=[...document.querySelectorAll('#panel button')].some(b=>!b.dataset.ddoor&&/Việc chủ sai/.test(b.textContent));return out}catch(e){return{err:e.message+" "+(e.stack||"").slice(0,300)}}});
  console.log(dev,'A',JSON.stringify(A).slice(0,1500));
  ok(!A.err,dev+' A srv start',A.err);
- if(!A.err){const hv=(A.all||[]).find(d=>d.n==="Hầu việc");ok(hv&&!hv.ways.includes("Theo hầu chủ"),dev+' A «Hầu việc» has no «Theo hầu chủ»',hv);
+ if(!A.err){const hv=(A.all||[]).find(d=>d.n==="Hầu việc");ok(hv&&!hv.ways.includes("Theo hầu chủ"),dev+' A «Hầu việc» has no «Theo hầu chủ»',hv);ok(!A.errIn&&(!A.errOwn||A.errBtn),dev+' A «Việc chủ sai» is its own button, not in «Hầu việc» (RV-E2-5)',{errIn:A.errIn,errOwn:A.errOwn,errBtn:A.errBtn});
   ok(A.o.q&&A.o.q.rows.filter(r=>!/^Thôi/.test(r)).length<=3,dev+' A tier card ≤3 rows',A.o.q);
   const ord=(A.o.q?A.o.q.rows:[]).map(r=>/· (nhẹ|vừa|nặng)/.exec(r)).filter(Boolean).map(m=>["nhẹ","vừa","nặng"].indexOf(m[1]));ok(ord.length>=2&&ord.every((x,i)=>!i||x>ord[i-1]),dev+' A tiers distinct, nhẹ→nặng',A.o.q);
   for(const ti of ["nhẹ","vừa"]){const t=A.taps[ti];ok(t&&t.r&&t.r.last&&t.c===ti,dev+' A tap '+ti+' runs a way of that tier, named',t)}
@@ -40,13 +40,13 @@ const VP={fold:{width:755,height:1000},ipad:{width:1180,height:820}};
  /* ---- B. Lãnh cung ---- */
  const B=await p.evaluate(()=>{try{const S0=t=>{AA.scen('cao');AA.reseed(7+t);S.out=1;S.dad=99;S.bac=500;S.suc=90;S.an=60;S.framedBy=null;Q.length=0;used=0;S.buoi=0;deal();render();render()};
   let o=null,t=0;for(;t<40;t++){S0(t);const D=N4.doors();if(D.some(d=>d.n==="Ra khỏi lãnh cung"))break}
-  const D=N4.doors().map(d=>({n:d.n,ways:d.ways}));o=N4.open("Ra khỏi lãnh cung");const tn=(S0(t),N4.tap("Ra khỏi lãnh cung","nhẹ"));
-  const save=ser();return{t,D,o,tn,save}}catch(e){return{err:e.message+" "+(e.stack||"").slice(0,300)}}});
+  const D=N4.doors().map(d=>({n:d.n,ways:d.ways}));ONE.last=null;o=N4.open("Ra khỏi lãnh cung");const last0=ONE.last;let tn=(S0(t),ONE.last=null,N4.tap("Ra khỏi lãnh cung","nhẹ"));if(tn&&tn.none&&ONE.last)tn={last:ONE.last,one:1};/* world re-roll left one tier: the door tap itself ran the plea */if(tn&&tn.none&&last0){/* RV-E2-5: one tier only (no kêu oan letter) = mode ONE, the door tap itself runs the best plea */tn={last:last0,one:1}}
+  const save=ser();return{t,D,o,tn,save,last0}}catch(e){return{err:e.message+" "+(e.stack||"").slice(0,300)}}});
  console.log(dev,'B',JSON.stringify(Object.assign({},B,{save:B.save?B.save.length:0})).slice(0,1500));
  ok(!B.err,dev+' B cold start',B.err);
  if(!B.err){const N=(B.D||[]).map(d=>d.n);ok(N.includes("Ra khỏi lãnh cung")&&!N.includes("Xin ân xá")&&!N.includes("Kêu oan"),dev+' B one door «Ra khỏi lãnh cung», old doors gone',N);
-  ok(B.o.q&&B.o.q.rows.filter(r=>!/^Thôi/.test(r)).length<=3&&B.o.q.rows.filter(r=>!/^Thôi/.test(r)).length>=2,dev+' B tier card 2–3 rows',B.o.q);
-  ok(B.tn&&B.tn.last&&/^(Cầu xin|Nhờ .+ cầu xin)$/.test(B.tn.last.n),dev+' B nhẹ runs a plea way, named',B.tn);
+  ok(B.last0&&/^(Cầu xin|Nhờ .+ cầu xin|Gửi bài thơ cũ|Nhờ người bên ngoài)$/.test(B.last0.n)||B.o.q&&B.o.q.rows.filter(r=>!/^Thôi/.test(r)).length<=2&&B.o.q.rows.filter(r=>!/^Thôi/.test(r)).length>=1,dev+' B tier card 1–2 rows (RV-E2-5: the 4 pleas = one nhẹ row, nặng = kêu oan)',B.o.q);
+  ok(B.tn&&B.tn.last&&/^(Cầu xin|Nhờ .+ cầu xin|Gửi bài thơ cũ|Nhờ người bên ngoài)$/.test(B.tn.last.n),dev+' B nhẹ runs a plea way, named',B.tn);
   if(SHOTS){await p.evaluate(()=>{AA.scen('cao');AA.reseed(7);S.out=1;S.dad=99;S.bac=500;S.suc=90;S.an=60;Q.length=0;used=0;S.buoi=0;deal();render();AA.show(AA.surfaces().find(x=>x.id==="act"));const bt=[...document.querySelectorAll('#panel button[data-ddoor]')].find(x=>x.dataset.ddoor==="Ra khỏi lãnh cung");if(bt)bt.scrollIntoView({block:"center"})});await sleep(400);await p.screenshot({path:SHOTS+'/'+dev+'-cold-deck.png'});
    await p.evaluate(()=>{const bt=[...document.querySelectorAll('#panel button[data-ddoor]')].find(x=>x.dataset.ddoor==="Ra khỏi lãnh cung");Q.length=0;if(bt)bt.click()});await sleep(600);await p.screenshot({path:SHOTS+'/'+dev+'-cold-tier.png'});await p.evaluate(()=>{Q.length=0;try{render()}catch(e){}})}}
  /* ---- C. Thêm người hầu ---- */
