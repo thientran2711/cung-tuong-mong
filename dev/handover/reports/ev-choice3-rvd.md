@@ -1,0 +1,36 @@
+# RV-D-2 — BIG review of review/ev-choice3 5f95c72e (EV-CHOICE3) — verdict: **RV FAIL**
+
+PRIORITY #1 CHECK: law 2 (★ START_CORE) + OD L2897 + law 3 | main e4aca93f (LIVE) | review/ev-choice3 5f95c72e (worker report dev/handover/reports/ev-choice3.md + ev-choice3-cards.md) | claims: none on this branch | reviewer session_01964izGMDXfWxwDzc92shBp, brief dev/handover/briefs/rv-d-2.md (FOREMAN D session_01964izEvxzmAV45g9pjeUpY).
+KIT CHECK: reuses the existing hand-card kit (kart / kopt / kopinfo Tốn·Thành·Mất panel / kpk-gob ✓ / oddsChip); the branch adds no CSS, frame or chip (data + rules only; diff = jev3.js + one j3 hook line + assemble + 2 tests).
+
+Review branch **review/ev-choice3-rvd** = origin/main e4aca93f + merge of review/ev-choice3 5f95c72e (only conflict: built index.html → rebuilt with dev/site/build_site.sh). sw.js NOT rebuilt: the picture CDN host is blocked in this container (assets.py 403), same as the worker — the lander's built-only restack rebuilds it. Shots: scratch only (none in git).
+
+## Verdict: RV FAIL (numbered, for the worker)
+
+1. **LAW 2 «a bạc road always has another road of matching tier» — BROKEN in the j70 tier sets the branch creates.** jev3 now calls these buttons tiers, so each tier must hold a non-bạc road when she cannot pay. It does not:
+   - j70 «Mưu hại» seen / warn — **VỪA «Cho người chặn mưu» = Chặn từ gốc (Bạc) + Cho người dò tiếp (Bạc 15)**: both variants bạc (j70.js optsSeen70). Real tap, fresh card built at Bạc 0 (Fold + iPad, j70c-poison-001/003): VỪA face «Tốn Bạc 30», button locked (grey), click refused. A poor woman has no VỪA at all.
+   - j70 «Sau vụ mưu hại» — **VỪA «Truy kẻ chủ mưu» = Tra xét đến cùng (Bạc 20) / Giao <kẻ phản> (only when traced)**: untraced = bạc-only VỪA.
+   - j70thr threat warning — **VỪA «Xin Thái hậu che chở» (Bạc 20)** single variant: bạc-only VỪA.
+   Fix: every tier that has a bạc variant also carries a non-bạc variant of the same weight (reuse the jstory twin rule: twinC / altOf67-style Sức road with the bạc road's odds − BAL.alt67Pen, or move a real non-bạc way into that tier), so ev3Best can hand her the payable road. Whole family (law 11): scan every ev3Tier / EV3_HAND tier for «all variants cost Bạc» and list before/after.
+2. **The pick is made when the card is BUILT, not when it is DRAWN, for every hand tier (j70 seen/aft/thr, cyrep, ttw, rg, selx).** Only the twin fold (ev3Fold at j3 showModal) re-picks at draw. A card held in Q (jdayq holds cards during an activity) keeps a pick made at the old purse. Real tap (iPad 1180x820, j70c-poison-001, card built at Bạc 150 then drawn at Bạc 0): NHẸ «Giữ mình» still shows «Đề phòng — Tốn Bạc 10» (locked) although its free variant «Mặc kệ, đợi xem» is inside the same button; with item 1 the poor woman sees 2 of 3 tiers locked (shot tap1-j70-ipadAir: Giữ mình Bạc 10 grey, Cho người chặn mưu Bạc 30 grey, only Phản đòn open). Fix: keep each tier's variant list on the option (o.ev3 already holds names; keep the objects) and re-run the pick in ev3Fold at draw for every tiered option, not only for bạc twins. The worker's PLAY rich/poor test did not catch it because it re-folds only cards with __ev3src (twin cards); the j70/hand tiers were never re-picked at the tapped purse.
+3. **«will not pay» (brief check 1) is not served on j67 hồi cards:** ev3Best sorts by odds first, purse share only on a tie. The ALT67 / altOf67 Sức road always stands BAL.alt67Pen lower, so whenever she can pay, the bạc road runs — even when it takes almost all her Bạc (e.g. Bạc 100, road −90). On c6 families (j7c/j68c/j71c/wc/ky) the ways carry no numeric odds, so the purse share decides (lighter share wins) — that part is fine. Fix proposal for Foreman D to rule (OD L2897 «most useful to her» vs law 2 «picks by what she is willing to lose»): on j67 too, compare odds only when the bạc road takes a small share of her purse (e.g. ≤ the BAL share cap used elsewhere), else the lighter road. Not a worker invention: needs Foreman D / MAIN wording.
+4. **Robot coverage still missing (brief check 5):** real-tap sweep ran on rd (twin + ALT67), j70 (hand tiers) on Fold 755x1000 + iPad 1180x820 — see Tests. Not reached by real tap: j68 (composed + EV6 hand: the test life's day queue keeps the card off Q), j7 hanging-tag hand (tags still swinging, click times out), selx / cyrep / ttw / rg (no DLGS unit). The worker must add real taps for these (≥1 card per family) — tool committed: dev/test/ev-choice3-tap.js (TAP=1).
+
+## Checks that PASS
+- Card count: scan on the merged build, 7 sampled cards (rd twin, ALT67, j7c, j70 ×3, j68c, EV6 sickServant) Fold + iPad: >3 choices = 0 (raw 6–7 → 3).
+- Law 2 twin fold (rd / j67 hồi): real tap Fold + iPad, rd:rc-bd-o01#open at Bạc 0: all 3 buttons show the «…, không dùng bạc» road («Tốn Sức 10/15/20» + odds word) BEFORE the tap (law 3); tap → Sức −10, Bạc 0 spent, log «Ngươi liệu theo cách: Mở rương trước mặt cung nhân, không dùng bạc.» + «Đức +2 vì …» (result names the variant, OD L2897). Rich (Bạc 99999), rd:tt_mat#5: no-bạc way taps clean.
+- Law 3 face on tier buttons: the kit info panel shows Tốn / Thành (variant name first) / Mất + odds word (e.g. «Phản đòn — Tốn Sức 5 — Thành: Lấy kế trả kế … — Mất: bẫy hở» + «Khó lường»). No %, wording cổ trang.
+- No nested tiers (one level of ≤3), no new chain («Ra lệnh phòng bị» moved to the servant row, feature kept).
+- Law 4: one-core-guard PASS (fails 0, inline 2662 ≤ 3592); BAL.ev3 is the only new key; no typed numbers in jev3 picks (the ways' own costs / odds).
+- 0 file deletions vs origin/main.
+- Role parity (law 1, brief check 3): A/B run of dev/test/role-parity.test.js — LIVE e4aca93f dev/index.html: 11 ok + 1 FAIL «no NEW gap» with 25 cells (t2…t7/hh N-ONLY cx3:hire, up P-ONLY cx3:staffUp, maid P-ONLY cx:gift / harm:accuse, hh N-ONLY hh:judge, t1…t7/up P-ONLY hh:reward, t2…t7 P-ONLY label «Nội vụ phủ: thêm người hầu»); merged build: the SAME 25 cells, diff of the FAIL lines = identical. → pre-existing on LIVE (staff / household acts, not touched by jev3), NPC side unchanged by this branch — not a fail of this seat; flag to the role-parity owner (the worker saw only «cx3:hire» because the open list moved since).
+- Mutant: MUT=ev3off EXTRA=1 on 5 cards (rd, j7c, j70, EV6, j68c) → scan FAILS as it must (5/5 cards back to 4–7 choices).
+- Old save: dev/test/oldsave-r1.js (LIVE e4aca93f build as the old save → merged build, 755x1000 / 1180x820 / 1366x1024): RESULT 16/16, no page errors, no overflow.
+- kit-std-scan (REPORT_ONLY=1 SUBS=0, Fold 755x1000 + iPad 1180x820): LIVE FAIL 6 (2 rules: X06 ×4, X08 ×2, all tab:court) = merged FAIL 6, same cells → ≤ LIVE.
+
+## Notes (not fail items)
+- Merges that remove a real player decision but are forced by ≤3 (law 2): selection drama NẶNG «lên tiếng» = bênh victim / hùa bully auto-picked by who likes her; Tân quân «Theo Thái hậu / Theo Tể tướng» auto-picked (family side → purse → Thái hậu). Defensible under OD L2897; Foreman may want MAIN to look.
+- «(mệt)» suffix on a twin name breaks the name match; jev3 falls back to the twin flag + order pairing (works on the sample; edge for cards with a pw way).
+
+## Handover
+Reviewer done; branch review/ev-choice3-rvd carries the merge + rebuilt index.html + dev/test/ev-choice3-tap.js (real-tap tool). Next seat: worker fixes 1–2 (+4), Foreman rules 3, then re-review.
