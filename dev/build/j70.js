@@ -398,7 +398,7 @@ function self70(a){const out=[];const busy=ords70().map(o=>o.sid);
   const SP=["ally","gift","spy"].includes(k)?[]:self70(a);const w0=window.__j70self;window.__j70self=SP.reduce((x,y)=>x+y.b,0);
   let r;try{r=r0.apply(this,arguments)}finally{a.__err=e1;window.__j70self=w0}if(!r)return r;
   const body=String(r).replace(/^<b>\[[^\]]*\]<\/b>\s*/,"").replace(/\s*<span class="g">\(Phòng bị của ngươi:[^<]*<\/span>/,"");
-  const plain=body.replace(/<[^>]+>/g,"");const ok=loss70(snap).length>0/* RV-E2-27 (law 3): she really lost something (a child, the baby, Sức…) = the scheme landed, even when the sent servant was caught after («Kết quả: không thành. X chết đuối» was a contradiction) */||!(FAILRE.test(plain)||/chặn kịp|phát giác|bắt quả tang|may có thuốc giải|không nhận|báo cho chủ|kể với/.test(plain));
+  const plain=body.replace(/<[^>]+>/g,"");const ok=loss70(snap).length>0/* RV-E2-27 (law 3): she really lost something (a child, the baby, Sức…) = the scheme landed, even when the sent servant was caught after («Kết quả: không thành. X chết đuối» was a contradiction) */||!(FAILRE.test(plain)||/chặn kịp|phát giác|bắt quả tang|may có thuốc giải|không nhận|báo cho chủ|kể với|bị thử ra/.test(plain)/* RV-E2-27: «Bát chè độc … bị thử ra» (j8 kpoison caught by the taster) = not landed */);
   const known=plain.includes(a.name);
   if(!ok){ordFor70(k,a).forEach(o=>{if(!traitor70(sv70(o.sid)))used.push(`lệnh ${ORD70[o.k].n.toLowerCase()} của ngươi (${svN70(o.sid)})`)});
    if(S.doctor&&/độc|xạ hương/.test(ACT[k].n))used.push("thái y tâm phúc ngươi đã kết giao");if(S.shield)used.push("Hoàng hậu đang che chở ngươi");if(S.guardWarn)used.push("thị vệ ngươi đã nhờ canh chừng");if(eyes(S)>0)used.push(`Tai mắt ${S.mat}`)}
