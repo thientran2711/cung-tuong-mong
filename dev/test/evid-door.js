@@ -52,6 +52,21 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
    reset();const nr=T(win(()=>ACT.vovua.f(w,S)));ok((S.voL||[]).length===1&&chHave(w,S,"vua")>0,`NPC frames her through the same act: «${nr.slice(0,120)}»`);
    const E=evidenceOf(w);ok(E&&(E.back||[]).some(a=>a.k==="minhoan"),`her «Minh oan» button sits in the holder's panel`);
    const mr=T(win(()=>ACT.minhoan.f(S,w)));ok(/minh oan được/.test(mr)&&chHave(w,S,"vua")===0&&chHave(S,w,"vua")>0,`her Minh oan: «${mr.slice(0,150)}»`);
+   /* 6 (E2-EVID-DOOR-2, RV-E2-11 #1 / #3 / #4) */
+   ok(BAL.vuoan.k.every(k=>H95.has(k)),`#1 the NPC motive gate (j95 H95) covers the vo* acts`);
+   ok(BANDS.every(b=>!b[2].some(k=>VO_OLD.includes(k)))&&RVGRP.every(g=>!g[1].some(k=>VO_OLD.includes(k))),`#1 old roads frame / plant / giahoa gone from every BANDS / RVGRP list`);
+   reset();{const M=mindMenu(w,S);ok(!M.some(x=>VO_OLD.includes(x[0])),`#1 NPC mind menu has no old key [${M.map(x=>x[0]).join(",")}]`)}
+   reset();{/* the redirect itself, measured with a spy on the vo* acts (the act's own roll / caught are tested above) */const seen=[];const F={};for(const k of BAL.vuoan.k){F[k]=ACT[k].f;ACT[k].f=function(a,t){seen.push(k);return F[k].apply(this,arguments)}}
+    const mo0=window.motiveOK;window.motiveOK=()=>({ok:true,why:"test"})/* j95: the doer needs a grudge on the target (tested by j95) */;S.where=S.where||{};const wh0=S.where[w.id];S.where[w.id]=whereOf(v)/* together: an NPC away sends a servant (jptime lands the act later) */;let r="";try{for(const k of VO_OLD){r+=T(win(()=>runAct(w,v,k)))+" / "}r+=T(win(()=>wdFrame(w,v)))}finally{for(const k in F)ACT[k].f=F[k];window.motiveOK=mo0;S.where[w.id]=wh0}
+    ok(seen.length===3&&(v.voL||[]).length>=3&&!Q.some(q=>/vuoan|wdframe/.test(JSON.stringify(q.pp||q.p||q.pid||""))),`#1 runAct frame / plant / giahoa → vo* acts [${seen.join(",")}], wdFrame (giá họa) → Vu oan (voL ${(v.voL||[]).length}): «${r.slice(0,140)}»`)}
+   reset();{const d=PEND.vuoan({a:key(w),why:"bị vu dùng bùa ngải"});const n=d?d.o.map(o=>T(o.n)):[];ok(n.join("|")==="Minh oan"&&/cách:/.test(d.o[0].hint||"")&&/tốn:/.test(d.o[0].j67||""),`#1 PEND.vuoan = ONE button [${n.join(" | ")}] «${d&&T(d.o[0].hint).slice(0,90)}»`)}
+   reset();{let d=null;try{d=PEND.wdframe({a:key(w),k:"tramphuong"})}catch(e){}const n=d?d.o.map(o=>T(o.n)):[];ok(n.join("|")==="Minh oan",`#1 PEND.wdframe = ONE button [${n.join(" | ")}]`)}
+   reset();{const i2=rivals.indexOf(v);const c=PEND.door({r:i2,k:"P16"});const X=c?c.o.filter(o=>T(o.n)!=="Thôi").map(o=>String(o.x||"")):[];
+    ok(X.length===3&&X.every(x=>/class="g"[^>]*>\d+ chứng cứ tội/.test(x)||/thành: <span class="g">/.test(x)),`#3 Vu oan rows mark the pieces as the gain (${X.map(x=>T(x).replace(/^.*thành:/,"thành:").slice(0,48)).join(" | ")})`);
+    ok(/class="g"/.test(AOUT.vonhe[0])&&/class="g"/.test(AOUT.minhoan[0]),`#3 AOUT vo* / minhoan Thành marked as gain`)}
+   reset();{const inv0=S.inv;S.inv=(S.inv||[]).filter(e=>!(IT[e.k]&&itm(e.k).il));const c0=(v.inv||[]).filter(e=>e&&e.k==="thumao").length;const r=T(win(()=>ACT.vonhe.f(S,v)));S.inv=inv0;const L=(v.inv||[]).filter(e=>e&&e.k==="thumao");
+    ok(IT.thumao&&L.length===c0+1&&L.some(e=>e.gh===key(S)&&e.pl)&&/thư mạo bút tích/.test(r),`#4 «thư mạo bút tích» is a real item in her chest, traceable to the framer: «${r.slice(0,110)}»`);
+    const m=T(win(()=>voMinh(v,S)));ok((v.inv||[]).filter(e=>e&&e.k==="thumao").length===c0&&/thư mạo bút tích bị đốt/.test(m),`#4 Minh oan finds and burns the letter: «${m.slice(0,140)}»`)}
   }finally{window.caught=cf}
   Math.random=r0;return out},MUT);
  let fails=0;for(const [c,m] of R){console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++}

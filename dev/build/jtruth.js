@@ -113,19 +113,20 @@ PEND.vuoan=pp=>{const a=byKey(pp.a);if(!a||!S)return null;const T=BAL.truth;cons
  const clamp=x=>cl(Math.round(x),T.clearMin,T.clearMax);
  const clear=how=>{try{window.__framesMe=(window.__framesMe||0)+1;window.__framesMeClear=(window.__framesMeClear||0)+1}catch(e){}const t=frameExpose(a,S,how);
   Q.push({t:"Minh oan",who:pMe(),h:`<p>${t}</p>`});log(t)};
- const guilty=light=>{try{window.__framesMe=(window.__framesMe||0)+1}catch(e){}S.framedBy=pp.a;
+ const guilty=(light,tried)=>{try{window.__framesMe=(window.__framesMe||0)+1}catch(e){}S.framedBy=pp.a;
   if(light){apply({danh:BAL.eff.jtruth.danhGuilty});const t=`Ngươi nhận tội, xin khoan hồng: Danh ${balSg(BAL.eff.jtruth.danhGuilty)}. Kẻ vu oan vẫn chưa lộ mặt.`;log(t);Q.push({t:"Nhận tội",who:pMe(),h:`<p>${t}</p>`});return}
   const A0=ACTX.a;ACTX.a=a;let d=0;window.__truthAuto=1;try{d=framed(S,why)}finally{window.__truthAuto=0;ACTX.a=A0}
-  const t=`Không minh oan được: ngươi mang tội ${why.replace(/^bị /,"")}. Danh -${d}, ${sgStat(-BAL.eff.j8.framedSung)}, bị phạt.`;log(t);Q.push({t:"Mang tội",who:pMe(),h:`<p class="r">${t}</p>`});};
- const go=(o,how)=>()=>{if(roll(clamp(o)))clear(how);else guilty(false)};
+  const t=`Không minh oan được${tried?` (${tried} nhưng không ai tin)`:""}: ngươi mang tội ${why.replace(/^bị /,"")}. Danh -${d}, ${sgStat(-BAL.eff.j8.framedSung)}, bị phạt.`;log(t);Q.push({t:"Mang tội",who:pMe(),h:`<p class="r">${t}</p>`});};
+ /* law 2 + OD L2935 (RV-E2-11 #1): her defence is ONE button «Minh oan»; the roads she really has stay as its variants (OD L2897) and the game takes the one
+    most useful to her now (best odds among those she can pay); the result names the road tried */
  const H="minh oan được thì kẻ vu oan bị lộ, bị phạt; hỏng thì ngươi mang tội: mất Danh, Sủng, bị phạt",RK="có rủi ro";
- const O=[];
- O.push({n:"Xin tra sổ Kính sự phòng",fx:{},p:clamp(base+(ks?T.ksB:-10)),hint:H,risk:RK,j67:"tốn: không tốn gì",go:go(base+(ks?T.ksB:-10),ks?"sổ Kính sự phòng ghi đêm ấy ngươi hầu Hoàng thượng":"sổ Kính sự phòng và người gác cửa xác nhận ngươi không rời cung")});
- O.push(kitOffIf({n:S.maid?`Gọi ${S.maid.name} làm chứng`:"Gọi cung nữ tâm phúc làm chứng",fx:{},p:clamp(base+T.wB),hint:H,risk:RK,j67:"tốn: không tốn gì",go:go(base+T.wB,`cung nữ ${S.maid.name} làm chứng ngươi không rời cung`)},!!wit,S.maid?`thiện cảm ${S.maid.name} chưa tới ${T.witLoy} (có ${S.maid.loyal||0})`:"thiếu cung nữ thân cận",kitWhenWit()));
- O.push(kitOffIf({n:"Mời Thái y nghiệm hình nhân",fx:{bac:BAL.eff.jtruth.bacFx},p:clamp(base+T.tyB),hint:H,risk:RK,j67:`tốn: Bạc ${balSg(BAL.eff.jtruth.bacFx)}`,go:go(base+T.tyB,"Thái y nghiệm ra hình nhân còn mới, kim chỉ không phải của cung ngươi")},!!ty,`thiếu thái y tâm phúc hoặc y thuật ${T.tyArts} trở lên`,kitWhenTy()));
- O.push(kitOffIf({n:`Trình chứng cứ về ${a.name}`,fx:{},p:clamp(base+T.evB*2+10),hint:H,risk:RK,j67:`tốn: ${balAb(BAL.eff.jtruth.evGo)} chứng cứ về ${a.name}`,go:()=>{evA(S,a,BAL.eff.jtruth.evGo);if(roll(clamp(base+T.evB*2+10)))clear(`ngươi trình chứng cứ về ${a.name}`);else guilty(false)}},ev>=1,kitWhyEv(a,1),kitWhenEv()));
- O.push({n:"Nhận tội, xin khoan hồng",fx:{},hint:`chịu tiếng nhẹ: Danh ${balSg(BAL.eff.jtruth.danhGuilty)}; kẻ vu oan không bị lộ`,risk:"an toàn",j67:"tốn: không tốn gì",go:()=>guilty(true)});
- return{t:`<p>Cung Chính ti khám tẩm cung ngươi, tìm thấy hình nhân bùa ngải. Có kẻ tố ngươi ${why.replace(/^bị vu /,"")}.</p><p class="past">Ngươi không làm việc ấy. Chọn cách minh oan.</p>`,o:O,who:pv(a)}};
+ const R=[{o:base+(ks?T.ksB:-10),how:ks?"sổ Kính sự phòng ghi đêm ấy ngươi hầu Hoàng thượng":"sổ Kính sự phòng và người gác cửa xác nhận ngươi không rời cung",j67:"tốn: không tốn gì"}];
+ if(wit)R.push({o:base+T.wB,how:`cung nữ ${S.maid.name} làm chứng ngươi không rời cung`,j67:"tốn: không tốn gì"});
+ if(ty&&S.bac>=-BAL.eff.jtruth.bacFx)R.push({o:base+T.tyB,how:"Thái y nghiệm ra hình nhân còn mới, kim chỉ không phải của cung ngươi",j67:`tốn: Bạc ${balSg(BAL.eff.jtruth.bacFx)}`,pay:()=>apply({bac:BAL.eff.jtruth.bacFx})});
+ if(ev>=1)R.push({o:base+T.evB*2+10,how:`ngươi trình chứng cứ về ${a.name}`,j67:`tốn: ${balAb(BAL.eff.jtruth.evGo)} chứng cứ về ${a.name}`,pay:()=>evA(S,a,BAL.eff.jtruth.evGo)});
+ const B=R.sort((x,y)=>clamp(y.o)-clamp(x.o))[0];
+ const O=[{n:"Minh oan",fx:{},p:clamp(B.o),hint:`${H} · cách: ${B.how}`,risk:RK,j67:B.j67,go:()=>{if(B.pay)B.pay();if(roll(clamp(B.o)))clear(B.how);else guilty(false,B.how)}}];
+ return{t:`<p>Cung Chính ti khám tẩm cung ngươi, tìm thấy hình nhân bùa ngải. Có kẻ tố ngươi ${why.replace(/^bị vu /,"")}.</p><p class="past">Ngươi không làm việc ấy. Xin minh oan.</p>`,o:O,who:pv(a)}};
 
 /* ---------- 4. evidence card + intel: the rumours, shown as weak ---------- */
 (function(){if(typeof evidenceOf!=="function")return;const e0=evidenceOf;evidenceOf=function(p){const E=e0.apply(this,arguments);if(E&&p&&p!==S)E.rumours=rumG(S,p);return E}})();

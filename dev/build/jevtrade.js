@@ -18,12 +18,7 @@
    Her card: the two acts sit in the card group «Dùng chứng cứ» and fold into ONE door «Đổi chác chứng cứ» (P15) — law 2: one matter, one flat set,
    nhẹ «Đổi chứng cứ» · vừa «Mua chứng cứ»; «Mặc cả chứng cứ» (P12) gets its tiers too: nhẹ «Bán cho phe khác» · nặng «Uy hiếp đòi bạc».
    Numbers: BAL.evtrade (law 4); price = BAL.eff.j78.bacBanphe (one evidence price). Kit: the card buttons (pbtn rows) and the door choice card. ===== */
-BAL.evtrade={
- get price(){return BAL.eff.j78.bacBanphe},/* bạc per piece: ONE evidence price, buying or selling (was the seller's typed 15 × n) */
- buy:{o:45,aff:3,self:2,hate:4,tip:35,oan:6,rel:5},/* odds base, + holder's regard / aff, − her grudge on the buyer when it is proof ON the buyer / self, + holder's grudge on the subject / hate; refusal: tip = chance she sells it to the subject; oan = the subject's grudge on the would-be buyer; rel = buyer ↔ holder after a deal */
- swap:{o:40,aff:4,self:2,hate:3,own:25,leak:30,oan:8,rel:5},/* + own = the holder gets her OWN proof back; leak = chance a refused offer reaches the person the offered proof is about; oan = that person's grudge */
- npc:{p:10,host:20}/* an NPC's turn: chance she trades evidence instead of scheming; host = the least grudge that makes an NPC want proof on someone */
-};
+/* BAL.evtrade lives in jbal2.js (law 4, E2-EVID-DOOR-2) */
 const ET={k:["muachung","doichung"]};window.ET=ET;
 function etBac(p){return Math.max(0,Math.floor(p===S?S.bac:(p&&p.bac)||0))}
 function etAlive(x){return x===S?!S.dead:!!(x&&x.alive&&!x.out)}
@@ -47,10 +42,10 @@ function etSwapO(a,t){const B=BAL.evtrade.swap;const {x,y}=etSwap(a,t);let b=B.o
 function etMove(f,to,x,n,how){let moved=0;if(!f||!to||!x||f===to||f===x)return 0;const prev=typeof J78==="object"?J78.ctx:null;
  try{if(to===S&&typeof J78==="object")J78.ctx={how:how||`Mua của ${j78who(f)}`};
   for(let i=0;i<n;i++){if(evG(f,x)<1)break;
-   if(to===x){if(evA(f,x,-1)<0)moved++;else break;continue}
+   if(to===x){if(evA(f,x,-BAL.evtrade.mv)<0)moved++;else break;continue}
    const mf=chSync(f,x),mt=chSync(to,x);const C=Object.keys(mf).filter(c=>(mf[c]||0)>0).sort((p,q)=>(mf[q]||0)-(mf[p]||0));
    const c=C.find(c=>(mt[c]||0)<chCapC(x,c));if(!c)break;const top=C[0];
-   if(evA(f,x,-1)>=0)break;/* the seller's piece leaves (her record too: j78 evdSync) */
+   if(evA(f,x,-BAL.evtrade.mv)>=0)break;/* the seller's piece leaves (her record too: j78 evdSync) */
    if(top!==c){const m2=chStore(f,x);if((m2[c]||0)>0){m2[top]=(m2[top]||0)+1;m2[c]--;if(!m2[c])delete m2[c]}}/* evA took the fullest charge; the piece that moves is c */
    if(to===S)x.ev=(x.ev||0)+1;else{to.evm=to.evm||{};const k=key(x);to.evm[k]=(to.evm[k]||0)+1}
    const st=chStore(to,x);st[c]=(st[c]||0)+1;moved++}

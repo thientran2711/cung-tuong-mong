@@ -2600,6 +2600,22 @@ BAL.charge={C:{
  actW:{poison:2,kpoison:2,slowpoison:2,pgift:2,musk:2,catswap:2,pond:2,pushp:2,kframe:2,frame:2,giahoa:2,plant:2,huydung:2,thathu:2,phonghoa:2,ksab:2,
   rumor:1,trip:1,lygian:1,bribe:1,block:1,blockf:1,steal:1,uyhiep:1,batnat:1,petsteal:1,thaopet:1,rash:2,laydo:1,laydol:1,tyrob:1,tyrobl:1,tat:1,phatquy:1,nuoc:1,tea:1,ink:1},
  w:{tryst:2,pm:2,caught:2,old:2,il:1,vp:1,xx:1,plot:1,illbuy:1,flirt:1,mangift:1,sbribe:1,sthreat:1,mlbeat:1,mlframe:1,mlhframe:1,cyfake:1,cylie:1,cyforge:1,wthreat:1,wbribe:1,wkill:2}};
+/* E2-EVID-DOOR-2 (RV-E2-11 FAIL 2, law 4 ONE CORE): the evidence-door numbers live here beside BAL.charge (were declared inside jevtrade.js / jevdoor.js).
+   BAL.evtrade = the evidence trade (Mua / Bán / Đổi, jevtrade): price = the ONE evidence price; mv = pieces one move step carries (evA(f,x,-mv)).
+   BAL.vuoan = the one-button «Vu oan» (OD L2935, jevdoor): per tier [Nhẹ, Vừa, Nặng]: dk = the deed planted (its kind's pool = the tier), n = pieces the framer
+   holds after one tap, wit = bought witnesses, duc / bac = cost, o = odds base (± Tâm cơ diff / tcD); keep = the newest plants a person remembers (voL);
+   mo = «Minh oan»: o / tcD odds, npc = chance an NPC framed tries it at once, rel = the cleared accused's regard on the framer, nDef = pieces on the framer
+   when a plant record has no count (old save); bandOff: an NPC harm band (j24 bandVT nhỏ 1 · nặng 2 · sát hại 3) minus bandOff = the Vu oan tier it may use (Nhẹ 0 · Vừa 1 · Nặng 2) (old frame / plant / giahoa roads). */
+BAL.evtrade={
+ get price(){return BAL.eff.j78.bacBanphe},/* bạc per piece: ONE evidence price, buying or selling (was the seller's typed 15 × n) */
+ mv:1,/* pieces one move step carries (etMove) */
+ buy:{o:45,aff:3,self:2,hate:4,tip:35,oan:6,rel:5},/* odds base, + holder's regard / aff, − her grudge on the buyer when it is proof ON the buyer / self, + holder's grudge on the subject / hate; refusal: tip = chance she sells it to the subject; oan = the subject's grudge on the would-be buyer; rel = buyer ↔ holder after a deal */
+ swap:{o:40,aff:4,self:2,hate:3,own:25,leak:30,oan:8,rel:5},/* + own = the holder gets her OWN proof back; leak = chance a refused offer reaches the person the offered proof is about; oan = that person's grudge */
+ npc:{p:10,host:20}/* an NPC's turn: chance she trades evidence instead of scheming; host = the least grudge that makes an NPC want proof on someone */
+};
+BAL.vuoan={k:["vonhe","vovua","vonang"],T:["nhẹ","vừa","nặng"],P:["nhe","vua","nang"],dk:["il","huydung","poison"],
+ n:[2,2,2],wit:[0,1,1],duc:[-2,-4,-6],bac:[0,30,60],o:[60,45,32],tcD:20,keep:6,bandOff:1,
+ mo:{o:40,tcD:20,npc:35,rel:-10,nDef:2}};
 /* PLAYER-NOISE BUDGET + TEXT HYGIENE (owner OD 26/11 ~06:50Z (A)+(D); review/qc-noise-hygiene; gate dev/tools/quickcheck.d/96-noise-hygiene.sh).
    Read by the QC tools (dev/measure/noise-day.js, dev/test/text-hygiene.js); the game reads ONE key: lineMax.resrow = the result-card row cut (KIT §7.4d j79 kitRowFit / kitRowMax, jwhyn whyText, jnsieve nsNewsShort).
    day = one game day (wk(), tuần) of a real-tap robot life; a channel above its budget on ANY measured day FAILS the build.
