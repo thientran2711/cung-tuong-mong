@@ -21,7 +21,7 @@ const BAL={entryToastMs:5000,/* owner 18/11 ~03:4xZ: ms the place-entry line sta
     word = the marks of a size word in a static kit line without an amount. RULE BY ROW (owner 26/11 ~22:02Z): the TỐN row (what she pays to choose: Bạc, Sức, khắc, items) is always EXACT; ĐƯỢC / MẤT / KÈM rows are marks for every stat incl. Bạc and Sức. Exact numbers elsewhere live only in the result card + Sổ ghi. One formatter (jk2b markTxt) calls this table. */
  mark:{cut:{lo:.25,hi:1.5,big:{hon:10,hoi:40,rel:10,uu:3,sung:5,dan:4,bac:40,suc:10,cc:2},word:{nhe:1,vua:2,nang:3}},},
  /* TRUNG Y (jty, sếp 15/11 09:15Z): the Y phục slot is empty → she is in her inner robe. ONE source for every number of that rule */
- ty:{out:2,crowd:3,crowdN:3,royal:6,royalDuc:1,meet:1,reissueWk:2,   /* Danh lost: out of her palace / extra with ≥crowdN people / extra (tai tiếng) before the Emperor or Thái hậu (+ Đức); a visitor at home */
+ ty:{out:2,crowd:3,crowdN:3,royal:6,royalDuc:1,meet:1,reissueWk:2,dressK:1/* event-cull: khắc to put on her robe before she walks out (jty «Khoác y phục rồi đi») */,   /* Danh lost: out of her palace / extra with ≥crowdN people / extra (tai tiếng) before the Emperor or Thái hậu (+ Đức); a visitor at home */
   robNight:12,robLonely:8,robPlot:45,robDanh:3,robWalk:2,omenWk:2,plotCh:12, /* robbery: % parts (an enemy's plot + night + lonely place), Danh lost, omen lasts N weeks, weekly % an enemy plans it.
      DRESS-FIX (MAIN 161 ruling 26/11 ~18:40Z, canon overwrite of (5)): «lột đồ» is ONLY an enemy's CHOICE (no random thug); how often = the oán numbers (OAN-PACE), no rarity knob here */
   npcOut:2,npcRob:2,                                                 /* NPC: Danh per week seen out in trung y; weekly % an NPC is robbed (night walks) */
