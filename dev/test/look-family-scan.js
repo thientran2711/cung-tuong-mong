@@ -24,6 +24,8 @@ const BAD=/undefined|null|NaN|\[object/;
    try{if(typeof nlAccept==='function')nlAccept(false)}catch(e){}try{if(S.selx2&&S.selx2.days){S.selx2.days=0;S.selx2.done=1}}catch(e){}try{S.tutTour=1;coachOff&&coachOff()}catch(e){}});
   const clear=()=>p.evaluate(()=>{document.querySelectorAll('#kload,#kroul,#kroulw,#klife,.kroul,#dawn').forEach(e=>e.remove());try{kmReset()}catch(e){}Q.length=0;document.getElementById('modal').hidden=true;render()});
   for(let i=0;i<6;i++){await p.waitForTimeout(700);await clear()}
+  /* B-HC-RING-4 (G4 92b flake): a late life-start card can still come after these clean-ups → wait for a QUIET page (nothing queued, no stage, dialog hidden) 1.5 s in a row, cap 15 s */
+  {let quiet=0;const T0=Date.now();while(Date.now()-T0<15000&&quiet<1500){await p.waitForTimeout(250);const busy=await p.evaluate(()=>Q.length>0||!document.getElementById('modal').hidden||!!document.querySelector('.kmov,#kmrew'));if(busy){quiet=0;await clear()}else quiet+=250}}
   /* LOOK-X2 ROOT (MISS diag on the FIRST panel «Tâm trạng · Ngươi»: #klife over the ✕, or #modal hidden with the panel still in Q): the life gate (jload lifeGate,
      LIFE.on: the «Sửa soạn nhập cung» cover + its render() rounds) was still running when the scan opened the panel; it covers / redraws the screen and the dialog
      is hidden under it, so the ✕ tap meets nothing. A person cannot open a look-up under that cover: the scan starts once the gate is over and stays over 1.5 s (cap 60 s) */
