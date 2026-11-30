@@ -123,12 +123,12 @@ function cdLine(t,p){const C=CDC[t.id];const at=t.at==="hand"?"Trên tay":t.at==
 function cdHTML(L,draw){return (draw?`<p class="past">Mỗi ${BAL.cd.season} tháng xáo bài mang theo, rút ${BAL.cd.draw} lá. Mỗi lá dùng được một lần trong mùa, tự dùng khi đúng việc; lá Hộ mệnh hiện ra thành một lựa chọn lúc nguy.</p>`:"")+(L.length?L.map(t=>cdLine(t,S)).join(""):"<p>Chưa có lá nào.</p>")}
 function cdChip(c){try{if(!S||S.dead||isSrvRoad())return"";const d=cdOf(S);return d?c("bai","Bài",cdHand(S).length+" trên tay",""):""}catch(e){return""}}
 /* Kho bài: every card she owns; «Mang theo» / «Cất vào kho» set the carried deck, used from the NEXT season draw (owner ~02:25Z).
-   Leaving = the frame's ✕ (checklist E2: no close-only option) */
+   Leaving = the frame's ✕ (checklist E2): the kit's own close entry «Đóng» (j3 KIT_CLOSE_W → kitCancelIx draws it as the ✕, never as a card) */
 function cdOpen(){if(!S||S.dead)return;cdAnSync();const d=cdOf(S);if(!d)return;const L=[...d.kho].sort((x,y)=>(x.at==="hand"?0:1)-(y.at==="hand"?0:1)||y.c-x.c);
  const nC=d.kho.filter(t=>t.c).length,next=BAL.cd.season-(S.turn%BAL.cd.season);
  const opts=L.map(t=>t.c?{n:`Cất vào kho: ${cdName(t)}`,fx:{},x:"được: chừa một chỗ mang theo · mất: không được rút từ mùa sau",go:()=>{t.c=0;setTimeout(cdOpen,0)}}
   :{n:`Mang theo: ${cdName(t)}`,fx:{},off:nC>=BAL.cd.carry,x:nC>=BAL.cd.carry?`cần: bớt một lá (đã mang đủ ${BAL.cd.carry} lá)`:"được: xáo vào bài rút từ mùa sau",go:()=>{t.c=1;setTimeout(cdOpen,0)}});
- Q.unshift({t:"Kho bài",item:CD_NOIT,h:kitRows([["Mang theo",`${nC}/${BAL.cd.carry} lá`],["Trên tay",`${cdHand(S).length} lá`],["Mùa mới",`${next} tháng nữa rút bài`]])+cdHTML(L,false),opts});showModal()}
+ opts.push({n:"Đóng",fx:{}});Q.unshift({t:"Kho bài",item:CD_NOIT,h:kitRows([["Mang theo",`${nC}/${BAL.cd.carry} lá`],["Trên tay",`${cdHand(S).length} lá`],["Mùa mới",`${next} tháng nữa rút bài`]])+cdHTML(L,false),opts});showModal()}
 /* ---- HỘ MỆNH: ONE extra option inside a real crisis (OD ~02:00Z / ~02:10Z (4)), never a sure win (its odds word, BAL.cd.hm.save ≤ BAL.odds.hi).
    save() = the card worked, fail() = the crisis goes on as it would without a card. Her: the crisis card asks (she decides: Một lần).
    An NPC holder: uses it at once (best for her, law 1). Returns true when the crisis was taken over (asked, or the NPC's card saved her). ---- */
