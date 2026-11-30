@@ -67,3 +67,9 @@ FAIL:
 1. MAIN 209 ruling (30/11 ~00:52Z, sent to you): «Có thai (năm)» — while she is pregnant, HIDE the conception chance and show the pregnancy line there instead. Not done: jk3.js:139-140 (Ân sủng panel row «Có thai (năm)»), j64.js:6 (set("con","Có thai (năm):",…)), and the j19 HUD «con» chip if it shows while pregnant. Same short form «Mang thai N/T tuần» (her hidden one «Giấu thai …», nothing while S.pregUnk). Add an assert (Fold + iPad).
 2. Owner rule «hidden pregnancy shown only to her» on a line this branch rewrote: jhaohuu healthRows shows the co-op partner's pregnancy with pregLab(e,false) and no hidden check → a partner who hides her pregnancy is shown as «Mang thai N/T tuần» to the other player (you flagged it). Rule: e.hidden && e!==S → no row (or «Thai: không rõ» if the kit row needs a value); her own hidden one «Giấu thai».
 Then: rebuild (build_site.sh). Note LIVE moved to 98d3566b (look-dedupe landed) — I will merge + rebuild for the land sha myself on PASS.
+
+## FIX r2 (PREG-DUE)
+1. MAIN 209 ruling (30/11 ~00:52Z, wrong-info fix): the Ân sủng cell «Có thai (năm)» (jk3 k3AsRows) shows «Mang thai N/T tuần» / «Giấu thai N/T tuần» while she is pregnant and knows it; before the thái y finds it (S.pregUnk) and when not pregnant it stays the conception chance. The HUD «con» chip was already removed while pregnant (j75). Test checks all three states; still hud-fold shows the cell «Mang thai 8/27 tuần». (k3AsRows exported on window for the test.)
+Site rebuilt (dev/site/build_site.sh) in this commit.
+   HUD: the «Có thai (năm)» chip (j64 set("con")) is removed while she is pregnant and knows it (j75), asserted; before found it stays the chance (she does not know yet). Her hidden one in the cell: «Giấu thai N/T tuần», asserted.
+2. jhaohuu healthRows: a partner's hidden pregnancy shows no row (`!e.hidden||e===S`); her own hidden one «Giấu thai N/T tuần». Asserted on the build.

@@ -8,6 +8,7 @@ const {chromium}=require('playwright');const path=require('path');const fs=requi
 const IDX=path.resolve(process.argv[2]||'dev/index.html'),OUT=process.argv[3]||'dev/shots/preg-due';
 const fails=[];
 {const js=fs.readFileSync(path.join(path.dirname(IDX),'build/all.js'),'utf8');
+ if(!js.includes('e.preg&&!e.fake&&(!e.hidden||e===S)'))fails.push('jhaohuu: a partner\'s hidden pregnancy is not guarded (shown only to her)');
  for(const re of [/Có thai tháng \$\{/,/Mang thai tháng \$\{/,/`th\.\$\{S\.preg\}`/,/đang tháng thứ \$\{m\}/,/Có thai: <b>tháng/,/đã được \$\{v\.preg\} tháng/,/đang có mang tháng thứ/,/"Thai","đang mang thai"/,/đang mang thai, còn giấu/,/quả có mang \(/])if(re.test(js))fails.push('old wording still in build: '+re)}
 (async()=>{const b=await chromium.launch();fs.mkdirSync(OUT,{recursive:true});
  for(const [w,h,tag] of [[755,1000,'fold'],[1180,820,'ipad']]){
@@ -33,6 +34,12 @@ const fails=[];
    S.preg=3;S.tuan=1;const want='Mang thai 8/27 tuần';if(pregTxt(S)!==want)f.push('pregTxt '+pregTxt(S));
    render();renderHud2();const hc=document.querySelector('#hud2 .hc[data-hx="preg"]');const ht=hc?pl(hc.textContent).trim():'';
    if(ht!==want)f.push('HUD chip «'+ht+'»');
+   /* MAIN 209 ruling: the Ân sủng cell «Có thai (năm)» shows the short form while pregnant (found), the chance otherwise */
+   {const rows=()=>k3AsRows().filter(r=>r[0]==='con').map(r=>r[1]+' '+r[2]);const a=rows();if(a.length!==1||a[0]!==want)f.push('Ân sủng cell pregnant: '+JSON.stringify(a));
+    S.hidden=true;const ah=rows();if(ah[0]!=='Giấu thai 8/27 tuần')f.push('Ân sủng cell hidden: '+JSON.stringify(ah));S.hidden=false;
+    render();renderHud2();if(document.querySelector('#hud2 .hc[data-hx="con"]'))f.push('HUD «Có thai (năm)» chip shows while pregnant');
+    S.pregUnk=1;const b=rows();if(b.some(x=>/tuần/.test(x)))f.push('Ân sủng cell before found: '+JSON.stringify(b));S.pregUnk=0;
+    const p0=S.preg;S.preg=0;const c=rows();if(c.length&&!/^Có thai \(năm\)/.test(c[0]))f.push('Ân sủng cell not pregnant: '+JSON.stringify(c));S.preg=p0}
    const me=pl(selfCardHTML());if(!me.includes(want))f.push('her card: no «'+want+'»');
    S.hidden=true;renderHud2();const h2=pl((document.querySelector('#hud2 .hc[data-hx="preg"]')||{}).textContent).trim();if(h2!=='Giấu thai 8/27 tuần')f.push('hidden HUD «'+h2+'»');
    if(!pl(selfCardHTML()).includes('Giấu thai 8/27 tuần'))f.push('hidden her card');
@@ -57,5 +64,5 @@ const fails=[];
   await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/rows-${tag}.png`});
   if(errs.length)fails.push(tag+' page errors: '+errs.slice(0,3).join(' | '));await p.close()}
  await b.close();
- console.log(fails.length?'FAIL\n'+fails.join('\n'):'PASS preg-due: core T=27 from BAL, termM 9/7/11 moves chip T + birth month together, overdue N past T, N 1..27, j68h fact, co-op Hảo hữu row old text gone, HUD/her card/rival card/favour row/Sổ ghi/secret read «Mang thai N/T tuần» / «Giấu thai N/T tuần», none before found, old wording gone');
+ console.log(fails.length?'FAIL\n'+fails.join('\n'):'PASS preg-due: core T=27 from BAL, termM 9/7/11 moves chip T + birth month together, overdue N past T, N 1..27, j68h fact, Ân sủng cell, co-op Hảo hữu row old text gone, HUD/her card/rival card/favour row/Sổ ghi/secret read «Mang thai N/T tuần» / «Giấu thai N/T tuần», none before found, old wording gone');
  process.exit(fails.length?1:0)})();
