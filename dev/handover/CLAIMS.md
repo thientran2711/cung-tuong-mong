@@ -1046,7 +1046,7 @@ E2-N1-RIVAL-5 (fix RV-E2-24 FAIL 1 law 3/11 green «thành» own-loss; land with
 RV-E2-28 (reviewer review/e2-home-guest 792e716f + small check review/le1-test-gaps) | reports/e2-home-guest-rv-e2.md + le1-test-gaps-rv-e2.md | session_01DgYSWphMy8tjZk39UwgucT (opus, Foreman E2 c4) | DONE FAIL 5 items 3090afe5 (unit 2 → RV-E2-31) (archived) | 30/11 18:55Z
 EV-CHOICE3-2 (fix RV-D-2 FAIL 1..4: bạc-only tiers, draw-time picks, purse cap per L2897, real taps) | review/ev-choice3-r2 | session_01964izFYTvxkoH485qSMAKx (opus, Foreman D) | RUNNING | 30/11 19:20Z
 RV-E2-29 (reviewer review/e2-ev-tier7 e5d8e332) | reports/e2-ev-tier7-rv-e2.md | session_01DgYSWm15Da7Ls1AWdjQJJF (opus, Foreman E2 c4) | DONE FAIL 020ac049 (archived) | 30/11 19:20Z
-RV-E2-30 (reviewer review/e2-ht-seeks 2aa7b4be, on N17 60ebad77) | reports/e2-ht-seeks-rv-e2.md | session_01DgYSWkerJUDZjEe6m2mVUg (opus, Foreman E2 c4) | RUNNING | 30/11 19:21Z
+RV-E2-30 (reviewer review/e2-ht-seeks 2aa7b4be, on N17 60ebad77) | reports/e2-ht-seeks-rv-e2.md | session_01DgYSWkerJUDZjEe6m2mVUg (opus, Foreman E2 c4) | DONE FAIL d885b94f (archived) | 30/11 19:21Z
 E2-NIGHT-FLOW-2 (fix RV-E2-22 FAIL: FIX-6 hook 95 next-dead stale S.mg + preg-roads rerun) | review/e2-night-flow (base e2-night-flow-rv-e2 ab2a973c) | session_01DgYSWoeWJ3cG9scY5p1H6R (opus, Foreman E2 c4) | RUNNING | 30/11 19:27Z
 ITEM-USE (allotment items spent by existing buttons + every consumable spend shown before/after; OD 30/11 ~18:50Z + ~19:00Z) | review/f-item-use | session_01UV1SzmJ5fB5FYMoMSajqPA (opus, FOREMAN F c1) | RUNNING | 30/11 19:32Z
 RV-E2-31 (reviewer review/e2-excess b6f9b0318f rows 11+12 + small check review/le1-test-gaps) | reports/e2-excess-rv-e2.md | session_01DgYSWpH2keDnRsRWEVLgs8 (opus, Foreman E2 c4) | RUNNING | 30/11 19:32Z
@@ -1057,3 +1057,4 @@ E2-EV-TIER7-2 (fix RV-E2-29 FAIL: mg67 true-dupes only, RDHP identity, j70 «H�
 E2-LDX-W0 (queue (a) ldX W0 zero-prize filter + family; (b) CA-E5 check report-only) | review/e2-ldx-w0 (on le1-bundle-2 2c058f7b) | session_01DgYSWptWgxEfySfGzpqZuH (sonnet, Foreman E2 c4) | DONE RV READY 60d239a8; CA-E5 already on LIVE (archived) | 30/11 19:48Z
 F-RV6 (reviewer review/f-tut b2da78b8, play-stopper) | reports/F-RV6.md | session_01UV1Szj3spgaqT8uKqXhtR8 (opus, FOREMAN F c1) | RUNNING | 30/11 20:06Z
 RV-E2-32 (reviewer review/e2-ldx-w0 60d239a8) | reports/e2-ldx-w0-rv-e2.md | session_01DgYSWnDCkkZZShGjqdecrY (sonnet, Foreman E2 c4) | RUNNING | 30/11 20:25Z
+E2-HT-SEEKS-2 (fix RV-E2-30 FAIL: real tea via ONE helper shared with HOME-GUEST, sg-card-scan DF row, zero pieces, season lines, seeks/year table) | review/e2-ht-seeks (base e2-ht-seeks-rv-e2 d885b94f) | session_01DgYSWqFXF8CHHxuJKgHMan (opus, Foreman E2 c4) | RUNNING | 30/11 20:26Z
