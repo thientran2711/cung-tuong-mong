@@ -101,10 +101,10 @@ Sizes of the 26 NOT STARTED jobs: L 3 · M 7 · S 16.
 | S2 | L267: slim the repo image history? | needs her consent |
 | S3 | HOLD by sếp 30/11 05:45Z («Hiện tại cứ đợi đi» — writing too weak first); do not ask | – |
 | S4 | L2362: 8 AM + 8 PM progress report: which time zone? | – |
-| S5 | L2048: keep ~20–30 % of the gap? | – |
+| S5 | ANSWERED 30/11 06:00Z: keep 25 % (20–30 %) → Foreman B co-op | – |
 | S6 | L1485: per-origin start stats were dropped on a Foreman D ruling, not hers. Keep or restore? | – |
 | S7 | XL frame over the top bar on iPad | MAIN sends stills of both devices first |
-| S8 | Preg-card parking lot (law 18): «ngự y chăm thai», «tội khi quân» for hiding, «giữ bí mật cha» | core: có thai |
+| S8 | APPROVED 30/11 06:00Z: build all 3 → PREG-CARD seat | core: có thai |
 
 N16 also becomes a sếp pick once the list is made.
 
