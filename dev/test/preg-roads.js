@@ -45,7 +45,7 @@ async function pick(p,name){const b=await p.$(`#modal button.opt:has-text("${nam
   const b0=await p.evaluate(()=>S.bac);await pick(p,'Báo tin, xin ngự y chăm thai');
   r=await p.evaluate(()=>({q:Q.length&&Q[0].t,hid:S.hidden,bac:S.bac,care:pgCareOn(S),x:pgCareX(S),rx:BAL.pgRd.care.riskX,lg:S.logs.slice(0,8).join(' | ').replace(/<[^>]*>/g,''),doc:pgDocN()}));
   if(r.q==='Báo hay giấu thai')F('Nặng: card did not close');if(r.hid)F('Nặng: still hidden');if(!r.care)F('Nặng: no care');if(r.x!==r.rx)F(`care odds × ${r.x} (want ${r.rx})`);
-  if(b0-r.bac!==cost)F(`Nặng bạc ${b0} → ${r.bac} (want −${cost})`);if(!/nhận chăm thai cho ngươi đến ngày sinh: rủi ro động thai còn một nửa/.test(r.lg))F('Nặng log: '+r.lg.slice(0,300));
+  if(b0-r.bac!==cost)F(`Nặng bạc ${b0} → ${r.bac} (want −${cost})`);if(!/nhận chăm thai cho ngươi đến ngày sinh: rủi ro động thai còn một nửa\. Ngay hôm ấy ông /.test(r.lg))F('Nặng log: '+r.lg.slice(0,300));
   if(!/thái y \S/.test(r.doc))F('physician not named after hiring: '+r.doc);
   await p.evaluate(()=>{Q.length=0;try{modalOff()}catch(e){}render();renderHud2()});await p.waitForTimeout(500);
   if(!await p.evaluate(()=>/Ngự y chăm thai/.test(document.body.innerHTML)))F('no «Ngự y chăm thai» chip after hiring');
@@ -59,6 +59,13 @@ async function pick(p,name){const b=await p.$(`#modal button.opt:has-text("${nam
    if(!S.pgCare||S.pgCare.bad!==v.id)f.push('buy: care not bought by the hostile rival '+JSON.stringify(S.pgCare));
    if(pgCareX(S)!==B.care.badX)f.push('bought odds × '+pgCareX(S));if(vb-v.bac<bc)f.push(`buyer bạc ${vb} → ${v.bac}`);
    if(!(v.wrongs||[]).some(d=>d.k==="tycare"&&d.t==="me"))f.push('no tycare deed on the buyer');if(chOfDeed("tycare")!=="mh")f.push('tycare charge '+chOfDeed("tycare"));
+   /* one button, many real results (law 2): honest care visits pick from the pool; each result changes real state */
+   {S.pgCare={w:S.pregWk,at:wk()};S.court.ty.af=S.court.ty.af||{};for(const x of liveRivals(true))S.court.ty.af[x.id]=0;S.doctor=1;/* an honest physician (the buy test above bought him) */if(pgCareBuyer(S))f.push('pool: still bought');const seen=new Set();for(let i=0;i<40;i++){S.anthai=0;S.suc=50;const it=IT.tuithom?{k:"tuithom",t:"xa",by:v.id}:null;if(it&&i%2)S.inv.push(it);
+     const e0=evG(S,v),t=pgCareVisit(S);if(/an thai/.test(t)){seen.add("an");if(!S.anthai)f.push('pool an thai: anthai not set')}else if(/Sức 50 →/.test(t)){seen.add("suc");if(S.suc<=50)f.push('pool suc: no gain')}
+     else if(/tẩm xạ hương/.test(t)){seen.add("xa");if(S.inv.includes(it))f.push('pool xa: item not taken');const m=/nắm thêm (\d+) chứng cứ/.exec(t);if(m&&evG(S,v)-e0!==+m[1])f.push('pool xa: line says '+m[1]+' pieces, got '+(evG(S,v)-e0))}else f.push('pool: unknown result '+t);
+     if(it){const k=S.inv.indexOf(it);if(k>=0)S.inv.splice(k,1)}}
+    if(seen.size<3)f.push('pool: only '+[...seen].join(',')+' seen in 40 visits');S.pgCare=null;S.doctor=0}
+   /* a bought physician gives no visit result */{S.pgCare={w:S.pregWk,at:wk(),bad:v.id};if(pgCareVisit(S))f.push('bought physician still gave a result');S.pgCare=null}
    /* khi quân: a leak note while hidden */
    S.pgCare=null;S.hidden=true;S.pgAnn=0;S.pgHW=1;S.pregWk=wk()-4;S.dkeys=[];S.kqBy={};
    S.hidden=false;noteAdd(v.id,"nhờ thái y mà biết ngươi đang mang thai");

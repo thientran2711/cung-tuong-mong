@@ -2731,7 +2731,9 @@ BAL.charge.wit={need:{nhe:0,vua:0,nang:1,tu:2},keep:8/* REAL-PROOF (owner 27/11 
    kq = «Khi quân giấu thai»: who finds a hidden pregnancy (a leak from the mạch án, seen at Thái y viện, a reader of the Kính sự phòng book, her own
      Tai mắt on an NPC) holds the pieces of that charge at once (one real deed leaves its traces: chNeed). The belly showing while still hidden = proof
      for the most hostile consort (bellyP %). Same for every consort (law 1). */
-BAL.pgRd={care:{costM:4,riskX:.5,badX:1.5,buyP:20,buyBac:60,npcP:30,seeP:10,seeCap:60},kq:{bellyP:60},father:{ev:1/* pieces of Tư thông her Tai mắt hold once they learn who fathered an NPC's child (j78 «father» secret) */}};
+/* care.suc = Sức the honest physician's «bồi bổ» gives; each visit (the hire tap and every month) picks ONE real result from the pool (law 2, OD L2732/L2733):
+   an thai this month (p.anthai, j8 halves the odds) · bồi bổ (Sức +suc) · finds a tainted gift in her chest (TAINT, j8) and takes it as proof against the giver (evidence +1). */
+BAL.pgRd={care:{costM:4,riskX:.5,badX:1.5,buyP:20,buyBac:60,npcP:30,seeP:10,seeCap:60,suc:4,taintEv:1},kq:{bellyP:60},father:{ev:1/* pieces of Tư thông her Tai mắt hold once they learn who fathered an NPC's child (j78 «father» secret) */}};
 /* REAL-PROOF-2 COVER (owner OD 27/11 ~00:15Z / ~00:24Z / ~00:38Z / ~00:50Z / ~00:57Z; jcover.js): every number of covering one's tracks, the same for her
    and every NPC. duc = Đức on ANY wicked deed (known or not) by the deed's weight — only where the road has no Đức cost of its own (ownDuc + ACT c.duc);
    danh = Danh when the deed is EXPOSED (caught red-handed / proven), by weight; trace.band = odds band (BAL.odds.cut) that a deed done in an action leaves
