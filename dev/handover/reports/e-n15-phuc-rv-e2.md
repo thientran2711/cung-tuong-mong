@@ -37,3 +37,27 @@ Base: origin/main 93b74df9 is an ancestor of 6bf3be36 (nothing to merge). Review
 
 ## Shots (scratch only, not in git; deleted with this verdict)
 fold-kho, fold-draw, fold-1-stage, ipad-2-kho, ipad-3-draw, ipad-1-stage (/home/user/wt/rv-e2-8-shots). Probes: /home/user/wt/rv-e2-8-probe/probe.js, probe2.js (scratch).
+
+## ROUND 2 — review/e-n15-phuc acb75e80 (fixer E2-N15-PHUC-3) — INTERIM (final verdict waits for item 9 robot table)
+Merged LIVE fc86f259 (clean) + rebuilt → **review/e-n15-phuc-rv-e2-r2 bfe6a305** (descendant of fc86f259). (review/e-n15-phuc-rv-e2 stays at the round-1 build 1c5c7f64; not force-pushed.)
+PRIORITY #1 CHECK: same as round 1 (no new OD row on the deck after L2763). KIT CHECK: kitRows (A9/A11), kitCancelIx ✕, kit Q/opts, kitStageRail; kit-std-scan total 6 {"X06":4,"X08":2} (baseline 28, no new).
+
+| # | round-1 item | round 2 |
+|---|---|---|
+| 1 | one-core gate | **PASS** — BAL.cd in jbalcd.js; g1-guard «no new inline rule number» |
+| 2 | spend on ACTX side paths | **PASS** — cdWrapF on every ACT[k].f + plantHereGo + pgGive; test lists every `ACTX=actCtx` site (j8 1, j9 2, jaccw 1); jaccw + plantHereGo spend proven |
+| 3 | poison family / shown≠rolled | **PASS** — pgift, j83 dish (→ACT.poison), jpoison pgin all covered; NPC holder = fold on odA (shown == rolled), her = crisis card |
+| 4 | sure win | **PASS** — save odds BAL.cd.hm.save 80 / 75 ≤ BAL.odds.hi, rolled; face shows the odds word (Vững) |
+| 5 | crisis option / free mercy | **PASS** — «Chén có độc» crisis card (Fold still looked at: 2 options «Sai người đổi chén · Vững · Tốn Lá … -1» / «Cứ dùng như thường»), kim bài crisis card; free first-year mercy first, card kept (test) |
+| 6 | law 3 before | **PASS** — ACT[k].x names the card: «tốn: Lá «…» -1» (Một lần) / «kèm: … dùng hết mùa này» |
+| 7 | Ân tình enemy fade | **PASS** — cdFoe (hostility ≥ netTh host); test «debtor turned enemy → fades» |
+| 8 | kit | **PASS** — Kho bài + draw = kitRows tables, ✕ in the frame, no close-only card, no stray item tile (CD_NOIT); iPad 1180x820 + Fold 755x1000 stills looked at, no overflow, 0 page errors |
+| 10 | NPC decks | **PASS** — clan → identity deck (9 checked, 0 off); NPC Thái hậu card gated by v.th |
+| 11 | perf | **PASS** — interleaved A/B vs LIVE fc86f259, 5+5: render 314/356, tab 654/663, **buổi 2964/3959 ms**; tasks>200 71/92 (both builds over the day ceiling 72 = pre-existing, report only) |
+| 9 | robot ±10 % | **OPEN** — fixer's run pending |
+
+Other gates on bfe6a305: coop-one-world PASS, dialog-fixed all pass, button-crawl GATE PASS, q-softlock, next-dead, odds-cap, webkit, noise-hygiene PASS; old LIVE save loads + plays a buổi. look-family: branch FAIL 2/4 runs on «Tâm trạng · Ngươi» (✕ leaves q:1, or a «Tiền truyện» card on top) — **LIVE fc86f259 fails the same 2/4** (lfl3/lfl4) → pre-existing flake, not this branch. card-deck.test ALL OK; card-npc-play exit 0.
+
+### New in round 2 (for the fixer)
+12. **Law 1 two-way: NPC cards are inert in real play.** card-npc-play 36 months ×2: **NPC cards spent 0** (round 1: 13 — those came from the NPC «Thái hậu đang thương» that was never gated). Probe: LIVE NPCs run **0 ACT acts** in 12 months (cdScope a≠S: 0); their whole pressure = road chapters (nrPlay 18), and a chapter only lets the DEFENDER's road guard (t_tho / an) play. So her CÔNG / THỜI CƠ cards raise her acts on them, while their CÔNG cards (c_gie, c_tai, c_mon …) never raise their schemes on her (nor on each other). Fix (same hook, law 11): in the nrPlay wrapper, the chapter actor's strongest real CÔNG card whose acts touch BAL.cd.road raises the chapter odds by its bậc, is spent, and the line names it («Lá «…» của <tên>: mưu … dễ thành hơn N bậc»); card-npc-play must show NPC plays > 0 on her and NPC↔NPC. (My miss in round 1: I only counted her side.)
+13. Wording nit (VANPHONG / checklist B5 «never “Chắc chắn”»): cdHelps prints «Vững, không chắc chắn» on Kho bài / draw rows — drop «, không chắc chắn» (the odds word already says it).
