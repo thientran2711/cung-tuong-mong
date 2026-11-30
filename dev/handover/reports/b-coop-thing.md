@@ -200,3 +200,49 @@ Branch review/coop-thin-g-relive-r1 **cbf1891e** (pushed). NOT RV READY: OPEN 3 
 session_01N1tNP4PjXEUK2NXEYSTqpz + FOREMAN B session_01N1tNP4xbhZ7FChxNy4RCDN. Setup as seat 2 (worktree, `cd coop/worker && npm install && npx wrangler dev --local
 --port 8787 --ip 127.0.0.1`, `bash dev/site/build_site.sh`); one browser test at a time (coop tests flake under load); a gate chain script =
 run each gate with `timeout 3600` and grep ^ok/^FAIL. Merge newest LIVE first (plain `git merge origin/main`; assemble.py conflict = LIVE list + 'jbalpr.js' after 'jbal.js').
+
+## SEAT 4 — B-COOP-THING-4 session_01N1tNP3XfUeBRa4xgs9Ntx1 (opus, depth 4, START_CTX ≈ 3 %) — 30/11 ~20:27Z–
+PRIORITY #1 CHECK: W8 coop thin-g in B's OWNER SPLIT row | main LIVE 265b8b62 | review/*: review/coop-thin-g-relive-r1 (this branch) | claims: B-COOP-THING seat → reused, nothing rebuilt.
+Branch **review/coop-thin-g-relive-r1 ede1a484** = cbf1891e + merge LIVE 265b8b62 (523fd61e) + rebuild (5c883e4d) + selxKept (ede1a484).
+
+### Merge LIVE 265b8b62 (523fd61e)
+Conflicts: assemble.py = LIVE list (+ jsrvsp, jnseq) + 'jbalpr.js' after 'jbal.js'; j10 capTrim/srvRehome (LIVE staff-cap-2) guest test → `coopGuest()` (thin seats beyond b, same family seat 1 moved); index/sw rebuilt.
+
+### OPEN 3 (seat 3) — quickcheck core gate 95-next-dead: NOT reproduced, not a branch defect found
+- jdayq branch diff is solo-neutral: every changed gate is `dqHoldC = dqUiC && !dqRoomOwes` (dqRoomOwes false outside a room) and `qWait(Q[0],"df")` (same flag, WeakMap store).
+- next-dead alone on cbf1891e: 4/4 PASS; under 3 busy CPU loops via python http.server (QC's serving): 4/4 PASS; inside QC on 5c883e4d: PASS (g4-95 FIX-6 PASS).
+- the same kind of flake WAS caught in its sibling gate 92b-look-family (QC FAIL 1 on 5c883e4d, fold «Tâm trạng · Ngươi» ✕ «gone»): alternating runs branch 1/6 FAIL, **LIVE 265b8b62 1/6 FAIL**, same row; dump at the fail: Q=[the panel], act null, a late `#klife.kload` (life-load scene) over the modal → harness race on the FIRST panel after a fresh life (the scan's `clear()` removes #klife only before opening). = LIVE-shared harness flake, not this branch. next-dead's B rows use the same fresh-life setup → same family most likely (seat 3's d1eca1df/e76813e8 fails).
+  FOR the gate owner (not this branch): look-family-scan / next-dead should wait for `#klife` gone (or treat it as a late card) before the first panel.
+
+### OPEN 1 (seat 3) — week-wait SWAP1 «Lễ Phật đản» plaque loop: not seen again
+SWAP1 ×2 on 5c883e4d: **34/34, 34/34**. Code read: plaques' ✓ hides for `a.off`; kitOffBac marks a bạc-short road off at draw, chooseM (j3:145) refuses a bạc-short road silently — a road made short AFTER the draw (purse changed, no repaint) would be the same dead button; no repro, left as a note.
+
+### New find (g4s run 3): selxCarry TypeError on the host in her context (law 3/11) — ede1a484
+`thin do pick TypeError: Cannot read properties of null (reading 'id') at selxCarry ← selxEdict ← selxNight`: her store on the host held a NULL in S.selx2.keptV → the edict threw. Fix: ONE reader `selxKept(Z)` (null / non-object slots dropped) for all 6 keptV readers (selxBy, selxAll, edict rows, selxPhanCung, selxCarry, selxNpcOut room). OPEN: why a kept girl became null in her store (part-D patch / ref rebuild of rivals inside S.selx2) — next seat / H.
+
+### Gates on 5c883e4d (merge) / ede1a484 (selxKept) — local wrangler :8787, THINMAX 13
+| gate | result |
+|---|---|
+| coop/worker npm test | ALL OK |
+| one-core-guard | PASS |
+| coop-thin-g g4 (swap 0, WEEKS=4) | 5c883e4d **27/27** · ede1a484 25/26 (**G3**) |
+| coop-thin-g g4s (swap 1) | 5c883e4d 24/26 (G3, G6 bot «tapped:false») · 26/26 · 25/26 (selxCarry page error → fixed ede1a484) · ede1a484 25/26 (**G3**) |
+| coop-week-wait SWAP0 / SWAP1 | 34/34 / **34/34 ×2** |
+| coop-presence-reload | 35/35 |
+| qwait-copy | 7/7 |
+| coop-e2e BANHOA tt | 141/143 (after week 3 same world R#2 staff svtK / emoH; host #next heal «Chờ hảo hữu…») → rerun **143/143** |
+| selx-days | ALL PASS |
+| quickcheck --runs 5 (5c883e4d vs LIVE 265b8b62) | next-dead **PASS**; 92b-look-family FAIL 1 (LIVE-shared #klife race, above); perf medians new/live render 341/360, tab 703/706, buổi 2403/2493, tasks>200 61/46, two runs over the day ceiling 72 (74, 89; LIVE's own runs 85/42/51/50/38) |
+
+## ROLLOVER HANDOVER (seat 4, 30/11 ~23:55Z; ctx ≈ 45 % ≥ START 3 % + 40 %) — the COORDINATOR opens seat 5
+Branch review/coop-thin-g-relive-r1 **ede1a484** (pushed). **NOT RV READY**: G3 «the host's own person unchanged by her week end» now FAILS 2/2 on ede1a484
+(g4 + g4s; it passed 27/27 on 5c883e4d's first g4 run and on cbf1891e → the leak is data-dependent, seen since the LIVE 265b8b62 merge).
+G3 detail (`dev/test/g4dbg.js` = coop-thin-g with per-field diffs, untracked): the HOST's own person after her week end: `__mkAt 112 → 128` on him AND on his
+staff 0/1, his `mk` marks (w:suc / w:maid / w:wx, k1 128) gone, `mood.v −1 → 0`, `mood.log` entries gone = jmoodknow mkSync ran on the host's
+person/staff at HER clock (k 128). Lead: mkAll() (jmoodknow:83) = [S]+rivals (+staff, kids); mkTick / the khắc step sweep (jmoodknow:85, :267) in her
+context or a sweep right after it reaches his objects (shared refs via persTake/persPut/swapView/standIn in TH.withSeat, jcoopthin:147). Check which
+caller (trace mkSync with p === TH.outerS or his staff) — then either skip the host's person in mkAll while CW.ctx, or put his __mkAt/mk/mood back
+in withSeat's finally (law 11: the whole feeling group EMO_G jcoopone:68). Compare: does LIVE 265b8b62 add a new mkTick caller in the week end
+(git log 016a8c7c..265b8b62 -S mkTick)? Then rerun g4 / g4s ×2, quickcheck, RV READY → B-RV-6 session_01N1tNP3AZjJUHB6kV96mPg1.
+Keeper now B-KIT-ROWS-7 session_01N1tNP56CMdfxQt6jYNShaC (no kit file touched by seat 4). Foreman B = session_01N1tNP59eyLmTgm94oBmZFs.
+Setup: worktree + `cd coop/worker && npm install && npx wrangler dev --local --port 8787 --ip 127.0.0.1`; `bash dev/site/build_site.sh`; one browser test at a time.
