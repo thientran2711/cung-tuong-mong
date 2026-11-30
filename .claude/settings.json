@@ -10,7 +10,9 @@
       "Bash(python3 dev/site/cdn_sync.py:*)",
       "Bash(python3 dev/site/cdn_sync.py *)",
       "Bash(CLOUDFLARE_API_TOKEN=proxy-injected python3 dev/site/cdn_sync.py:*)",
-      "Bash(CLOUDFLARE_API_TOKEN=proxy-injected python3 dev/site/cdn_sync.py *)"
+      "Bash(CLOUDFLARE_API_TOKEN=proxy-injected python3 dev/site/cdn_sync.py *)",
+      "Bash(git push origin *:refs/heads/main)",
+"Bash(timeout * git push origin *:refs/heads/main)"
     ]
   }
 }
