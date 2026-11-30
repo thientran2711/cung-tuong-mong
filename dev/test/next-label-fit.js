@@ -13,9 +13,10 @@ const {chromium}=(require('./lib/bigpage'),require('./lib/dlgs-off').pw('tap'));
     const range=document.createRange();range.selectNodeContents(n);const lines=new Set([...range.getClientRects()].map(q=>Math.round(q.top))).size;out.push({t,lines,clip:n.scrollHeight>n.clientHeight+1||n.scrollWidth>n.clientWidth+1,w:Math.round(rr.width),h:Math.round(rr.height)});if(c){n.classList.remove(c);n.style.maxWidth=mw}}
    n.textContent=t0;
    /* the held cue, live: a card waits while nothing on screen shows it */let cue=null;try{Q.push({t:'Thử',h:'<p>thử</p>',o:[{n:'Ừ',fx:{},go:()=>{}}]});document.getElementById('modal').hidden=true;n.disabled=true;const dh=window.dqHidden;window.dqHidden=()=>true;dqNextCue();await sl(50);
-    cue={txt:n.textContent,note:(typeof kitNoticeList==='function'?kitNoticeList():[]).some(x=>x.id==='dqcue'&&/Có tin đang chờ/.test(x.line)),title:n.title};Q.length=0;n.disabled=false;dqNextCue();await sl(50);cue.after=n.textContent;cue.noteAfter=(kitNoticeList()||[]).some(x=>x.id==='dqcue');window.dqHidden=dh}catch(e){cue={err:String(e)}}
+    /* E2-EXCESS (N6, OD L2893): the reason line comes only for a REAL hold (BAL.dqCue.cueMs, no act result toast up); the short label + title at once */const nl=()=>(typeof kitNoticeList==='function'?kitNoticeList():[]).some(x=>x.id==='dqcue'&&/Có tin đang chờ/.test(x.line));const early=nl();const ms=((window.BAL&&BAL.dqCue&&BAL.dqCue.cueMs)||0);await sl(ms+300);dqNextCue();await sl(50);
+    cue={txt:n.textContent,early,note:nl(),title:n.title};Q.length=0;n.disabled=false;dqNextCue();await sl(50);cue.after=n.textContent;cue.noteAfter=(kitNoticeList()||[]).some(x=>x.id==='dqcue');window.dqHidden=dh}catch(e){cue={err:String(e)}}
    return {base,out,cue}});
   for(const o of r.out)chk(`${wh} «${o.t}» ≤2 lines, not clipped, size kept`,o.lines<=2&&!o.clip&&Math.abs(o.w-r.base.w)<=1&&Math.abs(o.h-r.base.h)<=1,{lines:o.lines,clip:o.clip,w:o.w,h:o.h,base:r.base});
-  chk(wh+' held cue = short label + reason in the notice line, dropped after',r.cue&&r.cue.txt==='Chờ tin'&&r.cue.note&&!r.cue.noteAfter&&/Sang/.test(r.cue.after),r.cue);
+  chk(wh+' held cue = short label + reason in the notice line, dropped after',r.cue&&r.cue.txt==='Chờ tin'&&r.cue.note&&!r.cue.early&&!r.cue.noteAfter&&/Sang/.test(r.cue.after),r.cue);
   chk(wh+' no page errors',errs.length===0,errs.slice(0,3));await p.close()}
  await b.close();console.log(fails?'FAIL '+fails:'PASS');process.exit(fails?1:0)})();

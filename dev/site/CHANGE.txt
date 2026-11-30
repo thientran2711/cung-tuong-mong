@@ -6,6 +6,7 @@ Thẻ việc ở các cửa (Dò la, Hãm hại, Mặc cả chứng cứ…): gi
 Nền phòng và các nơi không còn mất khi tranh tải hụt, tranh tự về lại; bấm «Về phòng» lúc đang có cảnh diễn nay được giữ lại; thẻ kết quả: lời mời, thăm hỏi, quà gửi tới ghi ở «Tin»; bảng kết quả ban đêm không còn tràn màn hình, mỗi việc mang tranh đúng của việc ấy, vòng chọn người có ô xem thông tin; tên các việc nay rõ nghĩa, Mưu kế có cửa «Đối phó nhân chứng», mỗi cửa ghi rõ Tốn từng bậc.
 Ngự hoa viên nay có bản đồ riêng từng khu: thấy ai đang ở đâu, làm gì, chạm vào khu để đến gặp họ.
 Phận sự người hầu gọn lại: thêm người hầu chỉ còn một nút, ở Lãnh cung mỗi lời xin một hàng; dò la cho chủ thì bẩm tin ngay khi tìm thấy, ghi rõ đã đổi gì.
+Bớt báo lặp: «Đủ chứng cứ tố giác» chỉ báo một lần cho mỗi tội đến khi đã tố hoặc chứng cứ mất; «Có tin đang chờ» chỉ hiện khi tin thật sự phải chờ.
 Ngày tuyển tú nay mỗi chốn một bức tranh riêng; khi đường xa đứt, bảng báo dùng lời xưa: «Thỉnh», «Lui», không còn chữ lạ.
 Cung nữ được phong làm tiểu chủ nay có hẳn một màn sắc phong: thái giám tuyên chỉ, người trong cung kẻ mừng người sợ, rồi mới hiện Thánh chỉ.
 Người hầu theo phẩm vị nay đúng lệ mới; ai thôi hầu đều về Nội vụ phủ chờ chia việc hoặc sang hầu cung khác, không một ai biến mất.
