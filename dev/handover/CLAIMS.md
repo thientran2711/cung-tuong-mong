@@ -960,3 +960,4 @@ RV-E2-10 (reviewer review/e-n2-night 79376548) | reports/e-n2-night-rv-e2.md | s
 F-CORE seat (c) core find-ability (MAIN 214 SIMPLIFY ORDER 06:25Z; nights/preg/plots ≤2 taps + night contest card law-2 set) | review/f-core | session_01UV1SzjHRu2wHXSSGGtApsh | RUNNING | 30/11 07:27Z
 F-RV2 review night-twoway fa917db4 (MAIN 214 FOR FOREMAN F 06:53Z) | review/night-twoway | session_01UV1SzhggabQbD1p7ThuSFG | RUNNING | 30/11 07:27Z
 E2-SIMPLIFY-B (SIMPLIFY ORDER MAIN 214 06:25Z, area b + HT/TH/KSP/Thái y gaps + before/after list) | review/e2-simplify-b | session_01DgYSWn2cGUxkRAvCp2BpXi (opus, Foreman E2) | RUNNING | 30/11 07:35Z
+E2-N3-THAI-3 (fix RV-E2-9 FAIL 1..4, stack on preg-roads) | review/e-n3-thai | session_01DgYSWnjYdV5h8Zd4Hdnuru (opus, Foreman E2) | RUNNING | 30/11 07:37Z
