@@ -109,6 +109,10 @@ let LAST="";
 function place(force){const R0=ROOT;if(!R0||!CUR||R0.hidden)return;const s=CUR;const vw=innerWidth,vh=innerHeight;
  const card=R0.querySelector(".ktut-card"),hole=R0.querySelector(".ktut-hole");if(!card)return;
  const r0=s.target?rectOf(s.target):null;let r=r0?clip(r0,s.pad==null?6:s.pad):null;
+ /* F-TUT (s22 #ktut loop, law 11): a target outside the screen (a card far down a long list) is brought into view ONCE in its own scroll box,
+    then measured again after the scroll / layout; before, clip() gave a 0-high hole off-screen and the tap blockers covered the whole screen */
+ if(r0&&!s.__sv){const sh=Math.min(r0.bottom,vh)-Math.max(r0.top,0);if(sh<Math.min(r0.height,40)){s.__sv=1;try{const te0=typeof s.target==="function"?s.target():typeof s.target==="string"?$q(s.target):s.target;if(te0)te0.scrollIntoView({block:"center",inline:"nearest"})}catch(e){}
+   LAST="";setTimeout(()=>{if(CUR===s)place(true)},90);return}}
  /* a target that runs under the bottom bar (a tall act card on a phone in landscape) is lit only above the bar */
  try{const te=typeof s.target==="function"?s.target():typeof s.target==="string"?$q(s.target):s.target;const tb=$q("#tabs");
   /* only the part that shows inside its scroll box (a card scrolled half under the pane's sticky tabs / the top bar) */
@@ -116,6 +120,14 @@ function place(force){const R0=ROOT;if(!R0||!CUR||R0.hidden)return;const s=CUR;c
      p.querySelectorAll(":scope > .ksub, :scope > .kcattabs, :scope .kpanebar").forEach(x=>{const xr=x.getBoundingClientRect();if(getComputedStyle(x).position==="sticky"&&xr.bottom>top&&xr.bottom<q.bottom)top=xr.bottom});
      const T2=Math.max(r.top,top-2),B2=Math.min(r.bottom,q.bottom+2);if(B2-T2>30)r=Object.assign({},r,{top:T2,bottom:B2,height:B2-T2})}p=p.parentElement}}
   if(r&&te&&tb&&vis(tb)&&!te.closest("#tabs")&&te.id!=="next"){const tt=tb.getBoundingClientRect().top-2;if(r.bottom>tt&&r.top<tt-40){r=Object.assign({},r,{bottom:tt,height:tt-r.top})}}}catch(e){}
+ /* F-TUT: nothing of the target shows (still off-screen), or a dialog lies over it: no hole at all (never a 0-high hole, never «the lit card» under a card);
+    the coach says the step's own miss words (spec.miss) when it has them; it re-checks on every tick, so the hole comes back when the target shows.
+    spec.say(miss) (optional): the caller's words read again on every tick (the board can change under the coach: a buổi turns, a card greys) */
+ let miss=!!s.target&&!r;if(r&&r.height<8){r=null;miss=true}
+ if(r){try{const te=typeof s.target==="function"?s.target():typeof s.target==="string"?$q(s.target):s.target;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+   const F="#modal,.modal,.dlg,.kmov,#ov,.kbk,.kroul";if(te&&e&&!te.contains(e)&&!e.closest("#ktut")&&e.closest(F)&&!(te.closest&&te.closest(F)&&te.closest(F)===e.closest(F))){r=null;miss=true}}catch(e){}}
+ {let h=null;if(typeof s.say==="function"){try{h=s.say(miss)}catch(e){h=null}}else if(s.miss)h=miss?s.miss:(s.html||"");
+  if(h!=null&&h!==s.__h){s.__h=h;const el=R0.querySelector(".ktut-say");if(el&&el.innerHTML!==h)el.innerHTML=h}}
  const marks=(s.marks||[]).map(m=>rectOf(m)).filter(Boolean).map(m=>clip(m,3));
  const key=[vw,vh,r?[r.left,r.top,r.width,r.height].map(Math.round).join(","):"-",marks.map(m=>[m.left,m.top,m.width].map(Math.round).join(",")).join(";"),card.offsetHeight].join("|");
  if(!force&&key===LAST)return;LAST=key;
@@ -169,7 +181,9 @@ window.kitTip=kitTip;window.kitTipOff=tipOff;
 /* ---------- helpers for the steps ---------- */
 function tabBtn(k){return $q(`#tabs [data-tab="${k}"]`)}
 function goTab(k){const b=tabBtn(k);if(!b)return false;if(typeof tab!=="undefined"&&tab===k&&!$q(".game.k3home"))return true;b.click();return true}
-function goRoom(){try{if($q(".game.k3ph")&&!$q(".game.k3home")&&typeof k3Home==="function")k3Home()}catch(e){}}
+function goRoom(){try{if($q(".game.k3ph")&&!$q(".game.k3home")&&typeof k3Home==="function")k3Home();
+ /* F-TUT: back in the room from a tab (phone one-page view) the stage rail is not re-drawn by k3Home: draw it so «Mục tiêu chương» has its icon to light */
+ if($q(".game.k3home")&&!$q("#krail [data-rail=goal]")&&typeof kitStageRail==="object"&&kitStageRail.paint)kitStageRail.paint()}catch(e){}}
 function shown(k){const b=tabBtn(k);return !!b&&vis(b)}
 /* the group button that holds a hidden member tab (Sổ ghi is inside Mệnh truyện) */
 function groupBtn(k){const b=tabBtn(k);if(b&&vis(b))return b;try{for(const g in KG)if(KG[g].keys.includes(k)){const gb=KG[g].keys.map(tabBtn).find(x=>x&&vis(x));if(gb)return gb}}catch(e){}return null}
@@ -272,7 +286,8 @@ const STEPS=[
   prep(){goTab(grpFirst(k))},marks:[()=>groupBtn(k)],html:()=>grpHTML(k)})),
  {id:"tutrang",title:"Tư trang",when:()=>!!groupBtn("inv"),target:()=>panelBox(),pad:0,prep(){goTab("inv")},marks:[()=>groupBtn("inv")],
   html:()=>say(`<p>Tư trang là rương đồ của {x}: trâm cài, y phục, quà được ban.</p><p>Mặc hợp phẩm thì yên; vượt phẩm hay quá giản dị đều có người để ý. Đồ ngự tứ không được bán.</p>`)},
- {id:"muctieu",title:"Mục tiêu chương",when:()=>typeof kitGoalNow==="function"&&!!kitGoalNow(),target:()=>goalEl(),pad:4,prep(){goRoom();if(!goalEl())goTab("act")},marks:[()=>groupBtn("story")],
+ {id:"muctieu",title:"Mục tiêu chương",when:()=>typeof kitGoalNow==="function"&&!!kitGoalNow(),target:()=>goalEl(),pad:4,/* F-TUT: the rail is painted a frame AFTER k3Home (phone one-page view): checking goalEl() at once sent her to Hành sự, where the rail is hidden, so «Cuộn chiếu này» lit nothing on Fold */
+  prep(){goRoom();setTimeout(()=>{if(!goalEl()){goRoom();setTimeout(()=>{if(!goalEl())goTab("act")},350)}},350)},marks:[()=>groupBtn("story")],
   html:()=>say(`<p>Cuộn chiếu này là mục tiêu của chương đang đi: việc phải làm và tiến độ. {X} chạm vào để xem chi tiết chương và những việc nên làm, có lối "Đi làm" dẫn thẳng tới chỗ.</p><p>Truyện riêng của thân phận {x} nằm ở mục <b>${grpLabel("story")}</b>; Sổ ghi chép mọi việc đã qua cũng ở đó.</p>`)},
  {id:"so",title:"Ghi sổ · Nạp sổ",target:"#menu",pad:4,prep(){goRoom()},
   html:()=>say(`<p>Sổ tự ghi sau mỗi việc. Chạm ☰ để về màn đầu: chọn sổ, nạp lại kiếp đang chơi, xem Sổ luân hồi.</p><p>Chép sổ và Nạp sổ nằm trong Thiết lập; muốn nghe {m} dặn lại thì chọn <b>Xem lại lời dặn</b>.</p>`)},
