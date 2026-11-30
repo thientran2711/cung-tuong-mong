@@ -31,6 +31,22 @@ function kvMark(){var r=document.documentElement,p=kvPages();r.classList.toggle(
  if(!kvMark.on){kvMark.on=1;addEventListener("resize",kvMark)}}
 (function(){var inFrame;try{inFrame=window.top!==window}catch(e){inFrame=true}
  if(inFrame){document.documentElement.classList.add("kview-in");
+  /* ROTATED-HOST TOUCH SCROLL (F-KHOST round 2, PLAYSTOP host cover 29/11; RV live repro: on the rotated cover host (412x1058 / 452x1158) a real
+     touch swipe moved #mb 0 px — the same swipe scrolls 0→362 in direct mode — so a dialog whose options sit below the fold had no way down;
+     only a mouse wheel scrolled). Chromium does not run native touch panning inside the 90°-rotated #krotf. ONE layer for the whole game, here in
+     the host layer: while the frame is rotated, a one-finger drag scrolls the nearest scroller (overflow auto/scroll that can still move that
+     way) under the finger, along the axis the finger moves in FRAME coordinates (touch points arrive already mapped into the frame). An element
+     that owns its drags (touch-action none / pan-x on the y axis…) keeps them; an unrotated frame (Fold portrait / iPad) is untouched (native). */
+  (function(){var tp=null;function rot(){try{return !!(parent.__krot&&parent.__krot.rotated)}catch(e){return false}}
+   function own(a,ax){var t=getComputedStyle(a).touchAction;return t==="none"||(ax==="y"&&/pan-x/.test(t)&&!/pan-y/.test(t))||(ax==="x"&&/pan-y/.test(t)&&!/pan-x/.test(t))}
+   function pick(el,ax,d){for(var a=el;a&&a.nodeType===1;a=a.parentElement){if(own(a,ax))return null;var c=getComputedStyle(a),o=ax==="y"?c.overflowY:c.overflowX;
+     if(/auto|scroll/.test(o)){var mx=ax==="y"?a.scrollHeight-a.clientHeight:a.scrollWidth-a.clientWidth,p=ax==="y"?a.scrollTop:a.scrollLeft;if(mx>1&&(d<0?p<mx-0.5:p>0.5))return a}}
+    var se=document.scrollingElement;if(se){var m2=ax==="y"?se.scrollHeight-se.clientHeight:se.scrollWidth-se.clientWidth;if(m2>1)return se}return null}
+   addEventListener("touchstart",function(e){tp=null;if(e.touches.length!==1||!rot())return;var t=e.touches[0];tp={x:t.clientX,y:t.clientY,el:e.target,ax:null,sc:null}},{passive:true,capture:true});
+   addEventListener("touchmove",function(e){if(!tp)return;if(e.touches.length!==1){tp=null;return}var t=e.touches[0],dx=t.clientX-tp.x,dy=t.clientY-tp.y;
+    if(!tp.ax){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;tp.ax=Math.abs(dy)>=Math.abs(dx)?"y":"x";tp.sc=pick(tp.el,tp.ax,tp.ax==="y"?dy:dx);if(!tp.sc){tp=null;return}}
+    var d=tp.ax==="y"?dy:dx;if(tp.ax==="y")tp.sc.scrollTop-=d;else tp.sc.scrollLeft-=d;tp.x=t.clientX;tp.y=t.clientY;window.KROT_PAN=(window.KROT_PAN||0)+1;if(e.cancelable)e.preventDefault()},{passive:false,capture:true});
+   addEventListener("touchend",function(){tp=null},{passive:true,capture:true});addEventListener("touchcancel",function(){tp=null},{passive:true,capture:true})})();
   window.kitView=function(){var h=null;try{h=parent.__krot}catch(e){}return{w:innerWidth,h:innerHeight,s:h&&h.s||1,rot:!!(h&&h.rotated),design:true,pages:kvPages()}};kvMark();return}
  var q=location.search||"";
  if(/[?&]khost=0/.test(q)||(navigator.webdriver&&!/[?&]khost=1/.test(q))){window.__krot={host:false,rotated:false,s:1};
