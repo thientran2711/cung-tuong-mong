@@ -36,7 +36,7 @@ async function mkCtx(b,name,vp){const ctx=await b.newContext({viewport:{width:vp
    w.addEventListener('close',e=>{if(window.__missClose){L.push([Date.now()-t0,'MISSED close',i,e.code]);return}if(hc)hc.call(w,e)});
    const sd=w.send.bind(w);w.send=x=>{if(window.__missClose)return;return sd(x)};return w};
   window.WebSocket.prototype=W0.prototype;Object.assign(window.WebSocket,{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3})});
- const o={name,ctx,errs:[]};o.page=async()=>{const p=await ctx.newPage();p.setDefaultTimeout(30000);p.setDefaultNavigationTimeout(180000);p.on('pageerror',e=>o.errs.push(e.message.slice(0,160)));return p};return o}
+ const o={name,ctx,errs:[]};o.page=async()=>{const p=await ctx.newPage();await require('./lib/kopts').install(p);p.setDefaultTimeout(30000);p.setDefaultNavigationTimeout(180000);p.on('pageerror',e=>o.errs.push(e.message.slice(0,160)));return p};return o}
 async function tapText(p,re,ms=8000){const t0=Date.now();while(Date.now()-t0<ms){const h=await p.evaluateHandle(src=>{const R=new RegExp(src);
   return [...document.querySelectorAll('button,a,[role=button]')].find(b=>b.offsetParent!==null&&!b.disabled&&R.test(b.textContent.trim()))||null},re.source).catch(()=>null);
   const el=h&&h.asElement();if(el){try{await el.click({noWaitAfter:true,timeout:15000});return true}catch(e){}}await sleep(250)}return false}
@@ -45,7 +45,7 @@ const CLEAR1=()=>{const c=__co();if(typeof S!=='undefined'&&S&&S.mg){try{S.mg=nu
  const m=document.getElementById('modal');if(!m||m.hidden)return'';const all=[...m.querySelectorAll('button:not([disabled])')].filter(x=>x.offsetParent!==null&&!x.dataset.kcp);
  const b=all.find(x=>/^Nhận thân phận/.test(x.textContent.trim()))||m.querySelector('.opts button:not([disabled])')||all.pop();if(b){b.click();return'x'}return''};
 async function clear(o){for(let i=0;i<25;i++){const s=await require('./lib/coop-clear.js').first(o,CLEAR1).catch(()=>'');if(s!=='x'&&s!=='mg')return s;await sleep(200)}}
-async function press(o){for(let t=0;t<80;t++){await clear(o);const r=await o.p.evaluate(()=>{if(__co().bend)return'end';const b=document.getElementById('next');if(!b||b.disabled||b.offsetParent===null)return'';b.click();return'pressed'}).catch(()=>'');if(r)return r;await sleep(250)}return''}
+async function press(o){/* LAW 11 (LIVE SELSCENE-17 lifeWait): a seat still making / ending her life has no «Sẵn sàng» — wait it out like a player */await require('./lib/coop-clear.js').lifeWait(o,clear);for(let t=0;t<80;t++){await clear(o);const r=await o.p.evaluate(()=>{if(__co().bend)return'end';const b=document.getElementById('next');if(!b||b.disabled||b.offsetParent===null)return'';b.click();return'pressed'}).catch(()=>'');if(r)return r;await sleep(250)}return''}
 const co=o=>o.p.evaluate(()=>__co()).catch(e=>({err:e.message}));
 const dbg=async o=>{const r=await o.p.evaluate(()=>({co:__co(),ws:(window.__wsLog||[]).slice(-14),tr:window.COOPW&&COOPW.tr?COOPW.tr.slice(-8):null})).catch(e=>({err:e.message}));r.scr=await o.p.evaluate(require('./lib/coop-clear.js').SCR).catch(e=>e.message);return r};
 /* both seats: status open + the friend online, for `ms` */

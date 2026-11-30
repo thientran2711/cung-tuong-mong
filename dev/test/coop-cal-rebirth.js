@@ -32,7 +32,7 @@ async function mk(b,name,vp,wurl){const ctx=await b.newContext({viewport:{width:
         frozen:!!(on&&(s.status!=='open'||!s.peerOnline)),waiting:!!(window.COOPW&&COOPW.on&&(COOPW.sent===(s.week||0)||(you&&ended[you]))),world:typeof S!=='undefined'&&!!S&&!!(window.COOPW&&COOPW.base)}}},wurl||WURL);
   /* TRIP=1 (review/coop-thin-a): the guest tripwire (thin-guest progress meter) on the guest page */
   if(process.env.TRIP&&name==='B')await ctx.addInitScript({path:path.join(__dirname,'coop-thin-trip.js')});
-  const p=await ctx.newPage();p.setDefaultTimeout(30000);const o={name,ctx,p,errs:[],acts:0,deaths:0,names:[],meets:0,harms:0,hk:{}};
+  const p=await ctx.newPage();await require('./lib/kopts').install(p);p.setDefaultTimeout(30000);const o={name,ctx,p,errs:[],acts:0,deaths:0,names:[],meets:0,harms:0,hk:{}};
   p.on('pageerror',e=>o.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|favicon|navigator.vibrate/.test(m.text()))o.errs.push('console: '+m.text())});return o}
 const tapText=async(o,re,ms=8000)=>{const t0=Date.now();while(Date.now()-t0<ms){const r=await o.p.evaluate(src=>{const R=new RegExp(src);
   const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent!==null&&!b.disabled&&R.test(b.textContent.trim()));if(b){b.click();return true}return false},re.source);if(r)return true;await sleep(250)}return false};
@@ -96,7 +96,7 @@ async function rebirthCase(A,B,X,tag,how){
  if(ON(3))await rebirthCase(A,B,A,'3','tuan');
  /* 4 reload with her snapshot ahead (her night moved her date, the page went away before the merge) */
  if(ON(4)){ok(await play(A,B,async()=>await alive(A)&&await alive(B),90000),'4: both live');const w0=(await D(B)).w;
-  await B.p.evaluate(()=>{if(S.tuan<2)S.tuan++;else{S.turn++;S.tuan=0}COOPW.snapNow()});await B.p.close();B.p=await B.ctx.newPage();B.p.setDefaultTimeout(30000);B.p.on('pageerror',e=>B.errs.push(e.message));await A.p.waitForFunction(()=>COOP.frozen,null,{timeout:60000}).catch(()=>{});
+  await B.p.evaluate(()=>{if(S.tuan<2)S.tuan++;else{S.turn++;S.tuan=0}COOPW.snapNow()});await B.p.close();B.p=await B.ctx.newPage();await require('./lib/kopts').install(B.p);B.p.setDefaultTimeout(30000);B.p.on('pageerror',e=>B.errs.push(e.message));await A.p.waitForFunction(()=>COOP.frozen,null,{timeout:60000}).catch(()=>{});
   await B.p.goto(BASE+'?room='+code,DCL);await B.p.waitForTimeout(3000);await CB.tapText(B,/^Vào phòng|^Tiếp tục/,6000);
   ok(await play(A,B,async()=>{const d=await D(B);return d.w===w0&&await alive(B)},120000),'4: guest back in the room week');const d=await D(B);
   ok(d.my===d.roomN,'4: her week is at the room date after the reload',d);

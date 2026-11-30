@@ -20,7 +20,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));const ON=n=>!process.env.ONLY||
 async function mk(b,name,vp){const ctx=await b.newContext({viewport:{width:vp[0],height:vp[1]},deviceScaleFactor:1,reducedMotion:'reduce'});await serve(ctx);
  await ctx.addInitScript(u=>{window.COOP_URL=u;window.__co=()=>{const c=window.COOP;if(!c)return{};const s=c.state||{};const you=s.you||null;const ended=s.ended||{};const on=!!(s.playing||(s.status&&s.status!=='off'));
    return{seat:you,week:s.week||0,frozen:!!(on&&(s.status!=='open'||!s.peerOnline)),waiting:!!(window.COOPW&&COOPW.on&&(COOPW.sent===(s.week||0)||(you&&ended[you])))}}},WURL);
- const p=await ctx.newPage();p.setDefaultTimeout(30000);const o={name,ctx,p,errs:[]};p.on('pageerror',e=>o.errs.push(e.message));return o}
+ const p=await ctx.newPage();await require('./lib/kopts').install(p);p.setDefaultTimeout(30000);const o={name,ctx,p,errs:[]};p.on('pageerror',e=>o.errs.push(e.message));return o}
 const tapText=async(o,re,ms=8000)=>{const t0=Date.now();while(Date.now()-t0<ms){const r=await o.p.evaluate(src=>{const R=new RegExp(src);
   const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent!==null&&!b.disabled&&R.test(b.textContent.trim()));if(b){b.click();return true}return false},re.source);if(r)return true;await sleep(250)}return false};
 const until=async(o,fn,arg,ms=30000)=>{try{await o.p.waitForFunction(fn,arg,{timeout:ms,polling:250});return true}catch(e){return false}};
@@ -46,7 +46,7 @@ const REW=o=>o.p.evaluate(()=>{const ke=[...document.querySelectorAll('.kmov .km
 async function clr(o){if(await REW(o))return;if(await CLR.tap(o).catch(()=>'')==='x')return;if(await o.p.evaluate(()=>!document.getElementById('modal').hidden).catch(()=>false))await step(o)}
 /* press the seat's #next (Hết buổi / Sẵn sàng) as a player: clear what is on top first */
 const nx=o=>o.p.evaluate(()=>{const n=document.getElementById('next');if(!n||n.disabled||!document.getElementById('modal').hidden)return false;n.click();return true});
-async function press(o){for(let i=0;i<40;i++){if(await nx(o))return true;await clr(o);await sleep(300)}return false}
+async function press(o){/* LAW 11 (LIVE SELSCENE-17 lifeWait): a seat still making / ending her life has no «Sẵn sàng» — wait it out like a player */await CLR.lifeWait(o,clr);for(let i=0;i<40;i++){if(await nx(o))return true;await clr(o);await sleep(300)}return false}
 const longClock=o=>o.p.evaluate(()=>{try{Object.assign(BAL.coopTm,{buoiMs:3600000,nightMs:3600000,pauseCapMs:3600000});COOPW.tm&&COOPW.tm.reset&&COOPW.tm.reset()}catch(e){}});
 /* both seats at buổi b of one live week, nothing queued */
 async function toBuoi(A,B,b,tag){const LAST=await A.p.evaluate(()=>typeof LASTB==='function'?LASTB():(typeof B4L==='number'?B4L:3)).catch(()=>3);
