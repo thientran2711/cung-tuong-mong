@@ -60,7 +60,7 @@ const VP={fold:{width:755,height:1000},ipad:{width:1180,height:820}};
   hireCard("any");const q=Q[Q.length-1];const rows=(q&&q.opts||[]).map(o=>N4.T(o.n)+" | "+N4.T(o.x));const eu=(q.opts||[]).find(o=>/^thái giám ·/.test(N4.T(o.x)));
   const n0=S.staff.filter(s=>s.role==="eunuch").length,b0=S.bac;if(eu){ap(S,eu.fx);eu.go()}const n1=S.staff.filter(s=>s.role==="eunuch").length;Q.length=0;
   const c=capOf(S);S.staff=[];for(let i=0;i<c[0];i++)S.staff.push(mkServ("maid"));for(let i=0;i<c[1];i++)S.staff.push(mkServ("eunuch"));const whyFull=hireWhy();
-  return{one,old,kinds,why,rows,n0,n1,paid:b0-S.bac,whyFull,hasLabel:/Thêm người hầu/.test(h),tapQ,names,fx:BAL.eff.j29.bacFx}}catch(e){return{err:e.message+" "+(e.stack||"").slice(0,300)}}});
+  return{one,old,kinds,why,rows,n0,n1,paid:b0-S.bac,whyFull,hasLabel:/Thêm người hầu/.test(h),tapQ,names,fx:-BAL.house.hireBac}}catch(e){return{err:e.message+" "+(e.stack||"").slice(0,300)}}});
  console.log(dev,'C',JSON.stringify(C).slice(0,1200));
  ok(!C.err,dev+' C hire',C.err);
  if(!C.err){ok(C.one===1&&C.old===0&&C.hasLabel,dev+' C ONE «Thêm người hầu» on the maid pop-up (no per-kind twins)',C);
