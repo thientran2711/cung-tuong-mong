@@ -45,7 +45,8 @@ async function pick(p,name){const b=await p.$(`#modal button.opt:has-text("${nam
   const b0=await p.evaluate(()=>S.bac);await pick(p,'Báo tin, xin ngự y chăm thai');
   r=await p.evaluate(()=>({q:Q.length&&Q[0].t,hid:S.hidden,bac:S.bac,care:pgCareOn(S),x:pgCareX(S),rx:BAL.pgRd.care.riskX,lg:S.logs.slice(0,8).join(' | ').replace(/<[^>]*>/g,''),doc:pgDocN()}));
   if(r.q==='Báo hay giấu thai')F('Nặng: card did not close');if(r.hid)F('Nặng: still hidden');if(!r.care)F('Nặng: no care');if(r.x!==r.rx)F(`care odds × ${r.x} (want ${r.rx})`);
-  if(b0-r.bac!==cost)F(`Nặng bạc ${b0} → ${r.bac} (want −${cost})`);if(!/canh giữ long thai: thái y .* nhận chăm thai đến ngày sinh, rủi ro động thai còn một nửa; ngay hôm ấy ông .*Canh giữ bậc vừa/.test(r.lg))F('Nặng log: '+r.lg.slice(0,300));
+  /* RV-E2-9: the first visit's pool can be empty (gtNgy gives this month's an thai itself; Sức 100; no tainted gift) → «ngay hôm ấy» is optional */
+  if(b0-r.bac!==cost)F(`Nặng bạc ${b0} → ${r.bac} (want −${cost})`);if(!/canh giữ long thai: thái y .* nhận chăm thai đến ngày sinh, rủi ro động thai còn một nửa(; ngay hôm ấy ông [^.]+)?\. Canh giữ bậc vừa/.test(r.lg))F('Nặng log: '+r.lg.slice(0,300));
   if(!/thái y \S/.test(r.doc))F('physician not named after hiring: '+r.doc);
   await p.evaluate(()=>{Q.length=0;try{modalOff()}catch(e){}render();renderHud2()});await p.waitForTimeout(500);
   if(!await p.evaluate(()=>/Ngự y chăm thai/.test(document.body.innerHTML)))F('no «Ngự y chăm thai» chip after hiring');
