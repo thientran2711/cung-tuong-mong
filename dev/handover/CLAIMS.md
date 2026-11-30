@@ -1064,3 +1064,5 @@ RV-E2-34 (re-reviewer review/e2-home-guest cd9078e0) | reports/e2-home-guest-rv2
 E2-PARITY-FIX (side patch by E2-PREG-TAPS: bundle-2 role-parity NEW law-1 gaps — jgthai.js:111 NPC gt2/gt3 hidden-preg + maid cx2:chest + rest of LE-1 list) | review/e2-parity-fix (from le1-bundle-2 ea01b76a) | session_01DgYSWpGM4pcfs1xT8mGBrL (opus, Foreman E2 c4) | RUNNING | 30/11 20:47Z
 STORY-SPINE-B | review/story-spine-b | session_01964izEvA8MC71RHwA5CpbN (opus, Foreman D) | RUNNING | 30/11 21:25Z
 E2-N16-BUILD (OD 30/11 ~21:15Z L2965: build ALL 19 rare card-acts; unit 1 = 12 recommended, unit 2 = other 7) | review/e2-n16-cards | session_01DgYSWm7uF9ETfnjFzFgXTp (opus, Foreman E2 c4) | RUNNING | 30/11 21:26Z
+SS-TAG-A (STORY-SPINE step 7, origins 1–5) | review/ss-tag-a | session_01964izCjnVD8oM1RugtMnqA (opus, Foreman D) | RUNNING | 30/11 21:43Z
+SS-TAG-B (STORY-SPINE step 7, origins 6–9) | review/ss-tag-b | session_01964izD9fB18qoECWiyCjZW (opus, Foreman D) | RUNNING | 30/11 21:43Z
