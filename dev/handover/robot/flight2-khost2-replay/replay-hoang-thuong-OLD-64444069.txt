@@ -1,0 +1,26 @@
+16:49:52 loader gone after 40 s
+16:49:52 chơi một mình true
+16:49:56 tiếp tục true
+16:50:06 R0 [{"cls":"kszf ksz3 kszlive","title":"BÁO Bộ sưu tập ✕ Diệu thủ hồ","vh":820,"opts":[]}]
+16:50:07  close btn
+16:50:10 R1 []
+16:50:11  advance true
+16:50:15 R2 [{"cls":"kscn-box kscn-tl kdv-box","title":"VIỆC Cây tỳ bà cũ dấu Giáo p","vh":820,"opts":[]}]
+16:50:15  tapped scene box
+16:50:19 R3 [{"cls":"kscn-box kscn-tl kdv-box kdv-done","title":"VIỆC Hoàng thượng Trẫm không","vh":820,"opts":[]}]
+16:50:19 TARGET {"cls":"kscn-box kscn-tl kdv-box kdv-done","title":"VIỆC Hoàng thượng Trẫm không","vh":820,"opts":[]}
+16:50:19  tapped scene box
+16:50:23 R4 [{"cls":"kscn-box kscn-tl kdv-box kdv-done","title":"VIỆC Yến Phù Dung Đây là nhạ","vh":820,"opts":[]}]
+16:50:23  tapped scene box
+16:50:27 R5 [{"cls":"kscn-box kscn-tl kdv-box kdv-done","title":"VIỆC Hoàng thượng Trẫm không","vh":820,"opts":[]}]
+16:50:27 TARGET {"cls":"kscn-box kscn-tl kdv-box kdv-done","title":"VIỆC Hoàng thượng Trẫm không","vh":820,"opts":[]}
+16:50:27  tapped scene box
+16:50:31 R6 [{"cls":"kscn-box kscn-tl kdv-box kdv-done","title":"VIỆC Yến Phù Dung Một ánh nh","vh":820,"opts":[]}]
+16:50:31  tapped scene box
+16:50:35 R7 [{"cls":"keskdscroll kdper kdpbanner kdpall kdreach","title":"VIỆC Hoàng thượng Hoàng thượ","vh":820,"opts":[{"t":"Giải thích đó là v","y":1059,"h":132,"hit":false,"hid":true},{"t":"Đưa đàn cho ngài t","y":1199,"h":132,"hit":false,"hid":true},{"t":"Cho nhạc sư lui, x","y":1339,"h":132,"hit":false,"hid":true}]}]
+16:50:35 TARGET {"cls":"keskdscroll kdper kdpbanner kdpall kdreach","title":"VIỆC Hoàng thượng Hoàng thượ","vh":820,"opts":[{"t":"Giải thích đó là v","y":1059,"h":132,"hit":false,"hid":true},{"t":"Đưa đàn cho ngài t","y":1199,"h":132,"hit":false,"hid":true},{"t":"Cho nhạc sư lui, x","y":1339,"h":132,"hit":false,"hid":true}]}
+16:50:35 OPTIONS [{"t":"Giải thích đó là v","y":1059,"h":132,"hit":false,"hid":true},{"t":"Đưa đàn cho ngài t","y":1199,"h":132,"hit":false,"hid":true},{"t":"Cho nhạc sư lui, x","y":1339,"h":132,"hit":false,"hid":true}]
+16:50:35  NO HITTABLE OPTION (opts 3)
+16:50:35  tapped scene box
+16:50:39 AFTER-TAP [{"cls":"keskdscroll kdper kdpbanner kdpall kdreach","title":"VIỆC Hoàng thượng Hoàng thượ","vh":820,"opts":[{"t":"Giải thích đó là v","y":1059,"h":132,"hit":false,"hid":true},{"t":"Đưa đàn cho ngài t","y":1199,"h":132,"hit":false,"hid":true},{"t":"Cho nhạc sư lui, x","y":1339,"h":132,"hit":false,"h
+16:50:39 FOUND true
