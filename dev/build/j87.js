@@ -615,7 +615,7 @@ function wkBookPages(){const d=wkBookData();const date=kitDate(S.month,S.year,S.
 .kbk-ev>.kfacts .kfact{border-bottom:0}
 .kbk-evart{display:block;width:3em;height:4em;object-fit:cover;margin:.3em 0;padding:2px;background:var(--k-card,#fffaf0);border:1px solid #9a2c1c88;box-shadow:0 1px 3px #3a210f55;transform:rotate(1.2deg)}
 .kbk-ev:nth-child(even) .kbk-evart{transform:rotate(-1deg)}
-body.kbk-open #rtoast,body:has(#dawn.kbkdawn:not([hidden])) #rtoast{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body.kbk-open #rtoast,body.kbh-bkdawn.kbh-bkdawn:not(#kbh-x) #rtoast{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 /* cover: indigo cloth, thread binding, title label */
 .kbk-pg.k-cover{background:repeating-linear-gradient(45deg,#ffffff08 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,#00000014 0 2px,transparent 2px 5px),radial-gradient(ellipse at 40% 30%,#34405f,var(--cloth2));box-shadow:inset 0 0 50px #0008;border-radius:0 5px 5px 0}
 .kbk.art-cover .kbk-pg.k-cover{background:url(${KBK_ART.cover}) center/100% 100% no-repeat}
