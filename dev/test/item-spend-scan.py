@@ -19,6 +19,9 @@ ACTS=[
  ("  ↳ lxTonLine / lxResRows","son phấn + dầu",("jration.js","function lxTonLine"),r"tốn: ",("jration.js","function lxResRows"),r"Hao \$\{n\} lần"),
  ("Xông làm hương riêng (Tư trang)","hương",("jinv.js","data-kinvact=\"scent\""),r"tốn: .*1 hộp",("jscent.js","function scPick"),r"Hao 1 hộp"),
  ("Lò hương mỗi tháng (automatic)","hương",None,None,("jscent.js","function scMonth"),r"đốt 1 hộp .*rương còn"),
+ ("Nghỉ ngơi một lát (trà) — ITEM-USE b","trà",("jrest.js","function restLat"),r"iuLine\(S,\"lat\"\)",("jrest.js","function restLat"),r"iuSpend\(S,\"lat\"\)"),
+ ("Nghỉ ngơi dưỡng sức (than / băng + thuốc bổ) — ITEM-USE b","than, băng, thuốc bổ",("jrest.js","function restDs(a)"),r"tốn: 1 \$\{T\.it\.n\}",("jrest.js","function restDs(a)"),r"(?s)Rương còn .*iuSpend\(S,\"rest\",false\)"),
+ ("  ↳ iuLine / iuSpend","trà, than, băng, thuốc bổ",("jrest.js","function iuLine"),r"tốn: 1 ",("jrest.js","function iuSpend"),r"rương còn"),
  ("Pha trà mời khách (khách tới chơi)","trà",("jstip.js","if(s.fam===\"visit\""),r"tốn: 1 \$\{STIP_UNIT",("jstip.js","if(s.fam===\"visit\""),r"Hao 1 \$\{STIP_UNIT"),
  ("Uống thuốc giải trong rương","thuốc",("jface.js","the antidote is a PRICE"),r"tốn: 1 \$\{itm\(\"giaidoc\"\)",("jface.js","Uống thuốc giải trong rương"),r"uống thuốc giải"),
  ("Tư trang › Dùng (trà, than, băng, yến, sâm, thuốc bổ)","trà, than, băng, thuốc",None,None,("j8.js","function useItem"),r"dùng \$\{it\.n\}"),
@@ -37,7 +40,7 @@ for act,fam,cs,b,rs,a in ACTS:
 # every spend site of a consumable must be one of the known ones (a new silent one fails)
 KNOWN={"jration.js":["lxSpend","lxNpcSpend","lxFix","lxGive"]}  # lxGive: a lend / borrow / steal MOVES lượt to another chest (named by its own card), not a spend
 KNOWN.update({"jallot.js":["alNpcSpend","lxSpend","alLight","alNenCull"],"jil.js":["ilUsedUp","ilStock"],
-       "jscent.js":["scBurn"],"jstip.js":["S.inv.splice(j,1)"],"j8.js":["takeItem","useItem"],"jface.js":["takeItem(S,\"giaidoc\")"]})
+       "jscent.js":["scBurn"],"jstip.js":["S.inv.splice(j,1)"],"j8.js":["takeItem","useItem"],"jface.js":["takeItem(S,\"giaidoc\")"],"jrest.js":["restDs","iuSpend"]})
 new=[]
 for p in sorted(glob.glob(os.path.join(R,"j*.js"))):
   b=os.path.basename(p)

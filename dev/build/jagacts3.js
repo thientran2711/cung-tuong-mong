@@ -85,7 +85,7 @@ agRunReg("cx3:eyes",v=>p3Run(v,P3C.eyes(v),"eyes"));
 agRunReg("cx3:anthai",v=>v.preg&&!v.fake?p3Run(v,P3C.anthai(v),"anthai"):"");
 agRunReg("cx3:tell",(v,t)=>t&&!S.thDead&&evG(v,t)>0?p3Run(v,P3C.tell(v,t),"tell"):"");
 agRunReg("cx3:treat",v=>illOf(v)?p3Run(v,P3C.treat(v),"treat"):"");
-agRunReg("cx3:restLat",v=>{ap(v,{suc:BAL.restLatSuc});restLatEmo(v);return p3Res("restLat",`${v.name} nghỉ ngơi một lát`)});
+agRunReg("cx3:restLat",v=>{ap(v,{suc:BAL.restLatSuc});restLatEmo(v);/* ITEM-USE (b) law 1: she brews a tea of her own chest, as her card does (jrest iuSpend) */if(typeof iuSpend==="function"&&!v.coop)iuSpend(v,"lat");return p3Res("restLat",`${v.name} nghỉ ngơi một lát`)});
 agRunReg("cx3:charity",v=>{const C=BAL.charity;if(v.charM===S.turn||(v.bac||0)<C.bac)return"";charityFx(v);return p3Res("charity",`${v.name} phát bạc cứu giúp cung nhân nghèo`)});
 agRunReg("cx3:use",v=>{const i=p3UseIx(v);if(i<0)return"";return p3Res("use",String(useItem(v,i)||"").replace(/<[^>]+>/g,"").trim())});
 agRunReg("cx3:sell",v=>{const i=p3SellIx(v);if(i<0)return"";return p3Res("sell",String(sellItem(v,i)||"").trim())});

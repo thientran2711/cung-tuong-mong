@@ -18,16 +18,51 @@ function restDsK(){return Math.max(BAL.restDsMinK,typeof j76left==="function"?j7
 function restDs(a){if(!a||a.rest!=="ds")return a;const T=restTonic(),k=restDsK();a.k=k;a.b=restDsB();a.o=100;a.w={suc:BAL.restDsSuc};a.l={};
  a.c=T?{}:{bac:-BAL.restDsBac};
  const B=BUOI[restDsB()].toLowerCase();a.t=`Uống thuốc bổ, ngủ sớm: ${(S.buoi||0)!==restDsB()?`chỉ ${B}, dùng hết số khắc còn lại trong ngày.`:(typeof j76left==="function"?j76left():BAL.time.khac-used)<BAL.restDsMinK?`cần còn ít nhất ${BAL.restDsMinK} khắc; hết ${B}.`:`dùng hết ${k} khắc còn lại trong ngày, hết ${B}.`}${T?"":" Rương không có thuốc bổ: sai người mua một chén."}`;
- a.x="";a.restTon=T?`1 ${T.it.n} trong rương`:""; /* review R6: the tonic is a COST — it goes in the Tốn row (cardH below), not in a.x (a.x is read as Được); the "(thang thuốc bổ rẻ nhất…)" aside ran past the card at 844x390 */
- a.go=()=>{const t=restTonic();if(t&&!(a.c&&a.c.bac)){S.inv.splice(t.i,1);log(`Ngươi sắc ${t.it.n} uống rồi ngủ sớm.`)}else log("Ngươi sai người mua chén thuốc bổ, uống rồi ngủ sớm.")};return a}
+ a.x=[T?`tốn: 1 ${T.it.n} (rương còn ${iuLeft(S,T.e.k)} ${iuUnit(T.e.k)})`:"",typeof iuLine==="function"?iuLine(S,"rest",false):""].filter(Boolean).join(" · ");a.restTon="";/* ITEM-USE (b): the tonic and the season piece are prices in the kit Tốn row («tốn:» parts); the old legacy-cardH injection is retired */ /* review R6: the tonic is a COST — it goes in the Tốn row (cardH below), not in a.x (a.x is read as Được); the "(thang thuốc bổ rẻ nhất…)" aside ran past the card at 844x390 */
+ a.go=()=>{const t=restTonic();if(t&&!(a.c&&a.c.bac)){const k=t.e.k;S.inv.splice(t.i,1);log(`Ngươi sắc ${t.it.n} uống rồi ngủ sớm. Rương còn ${iuLeft(S,k)} ${iuUnit(k)} ${iuNm(k)}.`)}else log("Ngươi sai người mua chén thuốc bổ, uống rồi ngủ sớm.");
+  const s2=typeof iuSpend==="function"?iuSpend(S,"rest",false):"";if(s2)log(s2)};return a}
 function restLat(a){if(!a||a.rest!=="lat")return a;const e=typeof emoGet==="function"?emoGet(S):{k:"binh",v:0};const bad=restBad(e.k)&&e.v>=15;
  a.k=BAL.restLatK;a.c={};a.o=100;a.w={suc:BAL.restLatSuc};a.l={};
  a.t=`Nằm nghỉ trong tẩm cung, uống chén trà sen.${bad?"":` Tâm trạng đang ${typeof mbBand==="function"&&typeof kitMoodVal==="function"?mbBand(kitMoodVal()).name.toLowerCase():"bình thường"}: không đổi.`}`;
- a.x=bad?`được: bớt ${EMO[e.k]} ${Math.min(BAL.restLatEmo,e.v)} (${e.v} → ${Math.max(0,e.v-BAL.restLatEmo)})`:"";
- a.go=()=>{const d=restLatEmo(S);if(d)log(`Nghỉ một lát, lòng nhẹ đi: bớt ${EMO[d[0]]} ${d[1]}.`)};return a}
+ a.x=[bad?`được: bớt ${EMO[e.k]} ${Math.min(BAL.restLatEmo,e.v)} (${e.v} → ${Math.max(0,e.v-BAL.restLatEmo)})`:"",typeof iuLine==="function"?iuLine(S,"lat"):""].filter(Boolean).join(" · ");/* ITEM-USE (b): the tea it brews */
+ a.go=()=>{const d=restLatEmo(S);if(d)log(`Nghỉ một lát, lòng nhẹ đi: bớt ${EMO[d[0]]} ${d[1]}.`);const s2=typeof iuSpend==="function"?iuSpend(S,"lat"):"";if(s2)log(s2)};return a}
 /* ONE function (her card and an NPC's cx3:restLat, jagacts3): a bad feeling ≥ 15 eases by BAL.restLatEmo; returns [feeling, points eased] */
 function restLatEmo(p){try{const m=p.emo;if(m&&restBad(m.k)&&m.v>=15){const v0=m.v;m.v=Math.max(0,m.v-BAL.restLatEmo);if(p===S)emoSync(S);return[m.k,v0-m.v]}}catch(x){}return null}
 function restFix(a){return a&&a.rest==="ds"?restDs(a):a&&a.rest==="lat"?restLat(a):a}
+/* ---------- ITEM-USE (b) (owner OD 30/11 ~18:50Z «Cái trà này nè, lấy dùng luôn ... sinh động không có nghĩa là tùm lum tùm la» + ruling ~21:15Z (3), both YES):
+   the monthly allotment is spent by THESE two cards — NO new button, NO picker (the act takes the piece itself, law 2):
+   «Nghỉ ngơi một lát» brews 1 tea (the oldest good tea; musty tea is never brewed for rest); «Nghỉ ngơi dưỡng sức» burns 1 coal in Đông / 1 ice in Hạ
+   (SEASON) beside its tonic (restTonic, unchanged). Each piece goes through useItem (j8, the ONE item-use path: its own gain from BAL via
+   IT[k].use / heat / cool; a tainted piece hurts as anywhere) → law 4, law 6c. BEFORE: one «tốn: 1 gói Trà … (rương còn N gói)» part per piece +
+   «thành: <the piece's gain>»; none → the plain act, and the card says what is missing («kèm: hết trà …»), never blocked. AFTER: the log names
+   each piece and what is left. NPCs (law 1): the NPC agents' same acts (jagacts3 cx3:restLat, jagacts cx:rest) call iuSpend on their own chest
+   (+ the tonic, which her card buys / takes through restTonic). On/off: BAL.itemUse.on. ---------- */
+Object.assign(BAL,{itemUse:{on:true}});
+const IU_TEA=["trahop","tragoi"];/* good tea only: musty tea (tramoc) is never brewed for rest (it only loses) */
+const IU_TONIC=["yensao","nhansam"];
+function iuOn(){return !!(BAL.itemUse&&BAL.itemUse.on)}
+function iuSeason(){try{return SEASON[S.month-1]}catch(e){return""}}
+function iuUnit(k){return (typeof STIP_UNIT==="object"&&STIP_UNIT[k])||"món"}
+function iuNm(k){return itm(k).n.replace(/ \(hàng kém\)$/,"")}
+function iuLeft(p,k){return typeof invCount==="function"?invCount(p,e=>e&&e.k===k&&!e.h):(p.inv||[]).filter(e=>e&&e.k===k&&!e.h).length}
+/* the piece an act takes: keys in preference order; among pieces of a key the OLDEST first (tea ages) */
+function iuPick(p,keys){for(const k of keys){let best=-1;(p.inv||[]).forEach((e,i)=>{if(e&&e.k===k&&!e.h&&IT[k]&&(best<0||(e.d||0)<(p.inv[best].d||0)))best=i});if(best>=0)return best}return -1}
+/* what each act spends: [{keys, miss}] */
+function iuPlan(kind,tonic){if(kind==="lat")return[{keys:IU_TEA,miss:"hết trà: chỉ nằm nghỉ, không có chén trà"}];
+ const s=iuSeason(),L=[];if(s==="Đông")L.push({keys:["thanbac","thanden"],miss:"không có than: phòng lạnh, không sưởi"});else if(s==="Hạ")L.push({keys:["bangda","bangvun"],miss:"không có băng: trời oi, không giải nhiệt"});
+ if(tonic)L.push({keys:IU_TONIC,miss:""});return L}
+function iuGain(k){const u=itm(k).use||{};return Object.keys(u).filter(x=>u[x]).map(x=>`${NAMES[x]||x} ${balSg(u[x])}`).join(", ")}
+/* BEFORE: the line parts for her card */
+function iuLine(p,kind,tonic){const T=[],G=[],M=[];for(const P of iuPlan(kind,tonic)){const i=iuPick(p,P.keys);if(i<0){if(P.miss)M.push(P.miss);continue}const k=p.inv[i].k;
+  T.push(`tốn: 1 ${iuUnit(k)} ${iuNm(k)} (rương còn ${iuLeft(p,k)} ${iuUnit(k)})`);const g=iuGain(k);if(g)G.push(`${g} (${iuNm(k)})`)}
+ return [T.join(" · "),G.length?"thành: "+G.join(", "):"",M.length?"kèm: "+M.join(", "):""].filter(Boolean).join(" · ")}
+/* the consumable branch of useItem (j8) for these pieces: useItem refuses a piece that is also a gift (it.gv: Trà Quân Sơn, yến…), which an act
+   that brews / burns it must still spend — same gain (IT[k].use, BAL), same taint hurt (taintHit), the piece is used up (ilDur) */
+function iuUse(p,i){const e=p.inv[i],it=e&&IT[e.k];if(!it||e.h)return"";p.inv.splice(i,1);const u=itm(e.k).use||{};if(Object.keys(u).length)ap(p,u);if(e.t&&typeof taintHit==="function")taintHit(p,e,true);
+ return `${typeof NMc==="function"?NMc(p):p.name} dùng ${it.n}. ${typeof fmt==="function"?fmt(u):""}`}
+/* AFTER: spend through useItem (j8) and name it; returns the text (her: logged; NPC: appended to the agent's line) */
+function iuSpend(p,kind,tonic){if(!iuOn()||!p||p.dead)return"";const out=[];for(const P of iuPlan(kind,tonic)){const i=iuPick(p,P.keys);if(i<0)continue;const k=p.inv[i].k;
+  const r=iuUse(p,i);if(!r)continue;out.push(`${r.replace(/\s+$/,"")} · rương còn ${iuLeft(p,k)} ${iuUnit(k)}`)}return out.join(" ")}
 /* mark the two cards wherever they are dealt */
 (function(){const p0=pool;pool=function(){const A=p0.apply(this,arguments);try{for(const a of A)if(a&&a.n==="Nghỉ ngơi dưỡng sức"){a.rest="ds";restDs(a)}}catch(e){}return A}})();
 (function(){const s0=j76stand;j76stand=function(){const A=s0.apply(this,arguments);try{for(const a of A)if(a&&a.n==="Nghỉ ngơi một lát"){a.rest="lat";restLat(a)}}catch(e){}return A}})();
