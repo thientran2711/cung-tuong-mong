@@ -32,10 +32,19 @@ function k91Tile(g,x,y,w,h,txt,st,fs,skin){skin=skin||K91SK;const red=skin==="do
  g.fillStyle=st==="blank"?"rgba(255,250,236,.55)":st==="on"?"#fff3d6":K91C.paper;g.fill();g.shadowBlur=0;g.shadowOffsetY=0;g.lineWidth=st==="n"||st==="blank"?1.2:2.4;
  if(st==="blank")g.setLineDash([5,4]);g.strokeStyle=col;g.stroke();g.setLineDash([]);
  if(txt){g.fillStyle=st==="ok"?K91C.good():st==="bad"?K91C.red():K91C.ink;g.font=k91F(600,fs||15);g.textAlign="center";g.textBaseline="middle";g.fillText(txt,x+w/2,y+h/2+1)}g.restore()}
-function k91Pointer(C,h){const cv=C.cv;
- cv.addEventListener("pointerdown",e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}const [x,y]=C.at(e);if(h.down)h.down(x,y,e.pointerId)});
- cv.addEventListener("pointermove",e=>{if(!h.move)return;const [x,y]=C.at(e);h.move(x,y,e.pointerId)});
- const up=e=>{const [x,y]=C.at(e);if(h.up)h.up(x,y,e.pointerId)};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up)}
+/* MG-TAP-A (owner OD 30/11 ~02:15Z rule 2 «controls that work by plain tap … if drag is used, the tap path also works», whole family):
+   an engine that drags things passes h.held() = «a thing is in hand now». Then a plain TAP on a thing keeps it in hand (the up is held back,
+   KG82.inHand is set) and the NEXT tap anywhere carries it there (move + up at that spot), exactly like a drag; dragging still works as before.
+   A tap on the same spot again drops it back (the engine's own up there). Read by KG82.inHand (step lines / tests). */
+function k91Pointer(C,h){const cv=C.cv;let dn=null,stk=null;
+ cv.addEventListener("pointerdown",e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}const [x,y]=C.at(e);
+  if(stk){const s=stk;stk=null;KG82.inHand=null;dn={x,y,t:performance.now(),carry:1,id:s.id};if(h.move)h.move(x,y,s.id);return}
+  dn={x,y,t:performance.now()};if(h.down)h.down(x,y,e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!h.move||stk)return;const [x,y]=C.at(e);if(dn&&dn.carry)return;h.move(x,y,e.pointerId)});
+ const up=e=>{const [x,y]=C.at(e);const d=dn;dn=null;if(stk)return;
+  if(d&&d.carry){if(h.up)h.up(x,y,d.id);return}
+  if(h.held&&d&&e.type==="pointerup"&&Math.hypot(x-d.x,y-d.y)<12&&performance.now()-d.t<600&&h.held()){stk={id:e.pointerId,x,y};KG82.inHand={x,y};return}
+  if(h.up)h.up(x,y,e.pointerId)};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up)}
 /* a button in play is a sign (✓ done / ? hint); its word lives only in the tooltip (list item = [id, sign, small, tooltip]) */
 function k91Btns(box,list){const d=document.createElement("div");d.className="kg82act";d.innerHTML=list.map(([id,t,s,tip])=>`<button class="kgbtn" id="${id}"${tip?` title="${tip}" aria-label="${tip}"`:""}>${t}${s?`<small>${s}</small>`:""}</button>`).join("");box.appendChild(d);return d}
 function k91Loop(fn){let stop=false,raf=0;const L=now=>{if(stop)return;fn(now);if(!stop)raf=requestAnimationFrame(L)};raf=requestAnimationFrame(L);return()=>{stop=true;cancelAnimationFrame(raf)}}

@@ -149,9 +149,10 @@ function hdBoard(o){const B=BAL.hd,{C,G}=o,{g,W,H}=C;let stop=false,raf=0;const 
  const Wd=()=>B.size*G.fws;
  function sticker(){if(!img.complete||!img.naturalWidth)return;const F=hdFit(o.k,img.naturalWidth,img.naturalHeight,G.fws,hdSizeOf(S)),w=F.w,h=F.h;g.save();g.translate(pos[0],pos[1]);g.rotate(ang*Math.PI/180);g.drawImage(img,-w/2,-h/2,w,h);g.restore()}
  function frame(now){if(stop)return;o.paint(g,now);spot();sticker();kg82DrawPops(g,pops,now);raf=requestAnimationFrame(frame)}
- function down(e){if(stop)return;e.preventDefault();drag=C.at(e);try{C.cv.setPointerCapture(e.pointerId)}catch(x){}}
+ let tp0=null;/* MG-TAP-A (owner OD 30/11 ~02:15Z rule 2): a plain TAP puts the hoa điền on that spot; dragging still slides it */
+ function down(e){if(stop)return;e.preventDefault();drag=C.at(e);tp0=drag.slice();try{C.cv.setPointerCapture(e.pointerId)}catch(x){}}
  function move(e){if(stop||!drag)return;const p=C.at(e);pos=[Math.max(0,Math.min(W,pos[0]+p[0]-drag[0])),Math.max(0,Math.min(H,pos[1]+p[1]-drag[1]))];drag=p}
- function up(){drag=null}
+ function up(e){const p=e&&e.type==="pointerup"?C.at(e):null;if(p&&tp0&&Math.hypot(p[0]-tp0[0],p[1]-tp0[1])<10)pos=[Math.max(0,Math.min(W,p[0])),Math.max(0,Math.min(H,p[1]))];drag=null;tp0=null}
  C.cv.addEventListener("pointerdown",down);C.cv.addEventListener("pointermove",move);C.cv.addEventListener("pointerup",up);C.cv.addEventListener("pointercancel",up);
  function result(){const d=A?Math.hypot(pos[0]-A.x,pos[1]-A.y)/A.ed:9;const q=hdQ(d,o.sk,(o.lvF||1)*(shown?B.shownTol:1));
   return{q,info:{k:o.k,dx:A?+((pos[0]-A.x)/A.ed).toFixed(3):0,dy:A?+((pos[1]-A.y)/A.ed).toFixed(3):0,shown:shown?1:0}}}
