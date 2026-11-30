@@ -12,6 +12,8 @@
    (j8 plantHereGo, jpoison pgGive) open the same scope. Display reads (actOdds, pgOdds on a card) see the card but never spend it.
    The screen says «Bài», never «Phúc duyên» (the cross-life currency, j52): plan §0 name clash, waiting for MAIN's ruling.
    Phase 2 (NOT here): trade, found on the road, 40 road signature cards, rare card-acts (N16 list). ===== */
+/* a card frame names no object: jitev's noun finder (ievOf) reads «kim bài» as the item Lệnh bài (RV-E2-8 8c) — m.item with no key = no item tile */
+const CD_NOIT={};
 const CD_FAM={cong:"Công",thu:"Thủ",thoi:"Thời cơ",hm:"Hộ mệnh",an:"Ân tình"};
 const CD_GR={pham:"Phàm",luong:"Lương",thuong:"Thượng",tuyet:"Tuyệt"};
 /* the catalogue: fam · grade · nature (once = Một lần, keep = Thường trực) · acts (ACT keys) · giver (who gives the strength; law 6b)
@@ -99,7 +101,7 @@ function cdSettle(U,r,out){let L="";for(const c of U.use){const who=U.own.get(c)
 function cdDraw(p,quiet){const d=p.cd;for(const t of d.kho)if(t.at!=="kho")t.at="kho";
  const C=d.kho.filter(t=>t.c);for(let i=C.length-1;i>0;i--){const j=R(i+1);[C[i],C[j]]=[C[j],C[i]]}
  const H=C.slice(0,BAL.cd.draw);for(const t of H)t.at="hand";d.turn=S?S.turn:0;
- if(p===S&&!quiet){log(`Rút bài đầu mùa: ${H.map(cdName).join(", ")||"không có lá nào"}.`);if(!window.__dawnOn)Q.push({t:"Rút bài đầu mùa",h:cdHTML(H,true)})}return H}
+ if(p===S&&!quiet){log(`Rút bài đầu mùa: ${H.map(cdName).join(", ")||"không có lá nào"}.`);if(!window.__dawnOn)Q.push({t:"Rút bài đầu mùa",item:CD_NOIT,h:cdHTML(H,true)})}return H}
 function cdSeason(){if(!S||S.dead||!(S.turn%BAL.cd.season===0))return;cdAnSync();if(cdOf(S))cdDraw(S,false);try{for(const v of liveRivals(true))if(cdOf(v))cdDraw(v,true)}catch(e){console.error(e)}}
 /* an earned card (law 6c: who gave it, why) */
 function cdEarn(p,src){if(!cdOf(p))return null;const W=BAL.cd.earnW;let r=R(W.pham+W.luong+W.thuong+W.tuyet),g="pham";for(const x of ["pham","luong","thuong","tuyet"]){if(r<W[x]){g=x;break}r-=W[x]}
@@ -126,7 +128,7 @@ function cdOpen(){if(!S||S.dead)return;cdAnSync();const d=cdOf(S);if(!d)return;c
  const nC=d.kho.filter(t=>t.c).length,next=BAL.cd.season-(S.turn%BAL.cd.season);
  const opts=L.map(t=>t.c?{n:`Cất vào kho: ${cdName(t)}`,fx:{},x:"được: chừa một chỗ mang theo · mất: không được rút từ mùa sau",go:()=>{t.c=0;setTimeout(cdOpen,0)}}
   :{n:`Mang theo: ${cdName(t)}`,fx:{},off:nC>=BAL.cd.carry,x:nC>=BAL.cd.carry?`cần: bớt một lá (đã mang đủ ${BAL.cd.carry} lá)`:"được: xáo vào bài rút từ mùa sau",go:()=>{t.c=1;setTimeout(cdOpen,0)}});
- Q.unshift({t:"Kho bài",h:kitRows([["Mang theo",`${nC}/${BAL.cd.carry} lá`],["Trên tay",`${cdHand(S).length} lá`],["Mùa mới",`${next} tháng nữa rút bài`]])+cdHTML(L,false),opts});showModal()}
+ Q.unshift({t:"Kho bài",item:CD_NOIT,h:kitRows([["Mang theo",`${nC}/${BAL.cd.carry} lá`],["Trên tay",`${cdHand(S).length} lá`],["Mùa mới",`${next} tháng nữa rút bài`]])+cdHTML(L,false),opts});showModal()}
 /* ---- HỘ MỆNH: ONE extra option inside a real crisis (OD ~02:00Z / ~02:10Z (4)), never a sure win (its odds word, BAL.cd.hm.save ≤ BAL.odds.hi).
    save() = the card worked, fail() = the crisis goes on as it would without a card. Her: the crisis card asks (she decides: Một lần).
    An NPC holder: uses it at once (best for her, law 1). Returns true when the crisis was taken over (asked, or the NPC's card saved her). ---- */
@@ -135,7 +137,7 @@ function cdHmOpen(){return !!CDHM&&Array.isArray(Q)&&Q.includes(CDHM)}
 function cdHmAsk(p,kind,save,fail,T){const c=cdHmCard(p,kind);if(!c)return false;const o=cdHmOdds(kind),nm=CDC[c.id].n;
  if(p!==S){cdSpend(p,c,"");if(roll(o)){save(c);return true}return false}
  if(cdHmOpen())return false;const go=f=>()=>{CDHM=null;f()};
- Q.unshift(CDHM={t:T.t,h:`<p class="r">${T.h}</p><p class="past">Trên tay ngươi có lá «${nm}» (Hộ mệnh · Tuyệt · Một lần).</p>`,opts:[
+ Q.unshift(CDHM={t:T.t,item:CD_NOIT,h:`<p class="r">${T.h}</p><p class="past">Trên tay ngươi có lá «${nm}» (Hộ mệnh · Tuyệt · Một lần).</p>`,opts:[
   {n:T.use,fx:{},p:o,x:`tốn: Lá «${nm}» (Một lần) · thành: ${T.win} · hỏng: ${T.lose}`,go:go(()=>{cdSpend(S,c,T.why);if(roll(o)){save(c)}else{log(`<span class="r">Lá «${nm}» không cứu được ngươi.</span>`);fail()}})},
   {n:T.no,fx:{},x:`được: giữ lá «${nm}» · mất: ${T.lose}`,go:go(()=>fail())}]});try{showModal()}catch(e){}return true}
 /* ---- hooks ---- */
@@ -188,8 +190,9 @@ if(typeof nrPlay==="function")(function(){const o=nrPlay;nrPlay=function(v){let 
 /* LAW 3 «before» (RV-E2-8 item 6): every act face that prints the act's own line (ACT[k].x: rival plaques, act lists, the j15 / j6 / j9 cards)
    names the card her roll will use, as a kit Tốn value: «Lá “…” (Một lần)» is gone after the tap, «(Thường trực)» is used for this season */
 function cdFace(k){try{if(!S||S.dead||!S.cd)return"";const c=cdPick(S,k,false);if(!c)return"";return `tốn: Lá «${cdName(c)}» (${CDC[c.id].once?"Một lần":"Thường trực, dùng hết mùa này"})`}catch(e){return""}}
-for(const k in ACT)(function(k){const A2=ACT[k];const d=Object.getOwnPropertyDescriptor(A2,"x");if(!d||d.set)return;const get=d.get?(()=>d.get.call(A2)):(()=>d.value);
- Object.defineProperty(A2,"x",{configurable:true,enumerable:true,get(){const b=get();const c=cdFace(k);return c?(b?b+" · "+c:c):b}})})(k);
+for(const k in ACT)(function(k){const A2=ACT[k];if(!A2||typeof A2!=="object")return;const d=Object.getOwnPropertyDescriptor(A2,"x");if(d&&(d.set||d.configurable===false))return;
+ let g=d&&d.get?d.get:null,v=d?d.value:undefined;/* a later plain write (ACT[k].x = "…") replaces the base text, as before */
+ Object.defineProperty(A2,"x",{configurable:true,enumerable:true,get(){const b=g?g.call(A2):v;const c=cdFace(k);return c?(b?b+" · "+c:c):b},set(n){g=null;v=n}})})(k);
 /* FIND-ABILITY (LIVE stage layout): the hud2 chips show only through the stage's Ân sủng column (jk3 k3AsRows) and the grouped status
    (j79 KH_GRP); the «Bài» chip joins both as one more existing kit row (k3r row in jk3 k3AsRows / hc), so one tap on «Bài trên tay» opens the Kho bài
    (k3Explain clicks the hud2 chip → cdOpen). No new kit part. */
