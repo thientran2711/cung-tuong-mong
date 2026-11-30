@@ -3,6 +3,14 @@
    Ân tình from the nợ ân ledger, old save (no S.cd) loads. usage: node dev/test/card-deck.test.js [dev/index.html] (exit 1 on a fail) */
 const {chromium}=require('./lib/dlgs-off').pw('off');const path=require('path');
 const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.html'));
+/* STATIC SCAN (law 11, RV-E2-8 items 2 + 3): every site that rolls an act outside runAct must run inside the card spend scope, and every
+   poison road must reach a HỘ MỆNH hook. Fails on a NEW «ACTX=actCtx(» site that is not in this table. */
+const fs=require('fs');const BD=path.join(__dirname,'../build');const SRC=f=>fs.readFileSync(path.join(BD,f),'utf8');const SCAN=[];
+{const KNOWN={"j9.js":["actOdds (display only: no spend)","runAct → ACT[k].f (wrapped by cdWrapF)"],"jaccw.js":["her accusation window → ACT[R.k].f (wrapped by cdWrapF)"],"j8.js":["plantHereGo → plantItem (wrapped: cdScope plant)"]};
+ const ORDER=SRC("assemble.py").match(/for f in \[([^\]]+)\]/)[1].match(/'([^']+)'/g).map(x=>x.slice(1,-1)).filter(f=>!/\.\./.test(f));
+ for(const f of ORDER.filter(f=>f!=="jcard.js")){const n=(SRC(f).match(/ACTX=actCtx\(/g)||[]).length;if(!n)continue;const k=KNOWN[f]||[];SCAN.push([n===k.length,`ACTX=actCtx site ${f}: ${n} (known ${k.length}: ${k.join("; ")||"NONE — add a cdScope"})`])}
+ const J=SRC("jcard.js");SCAN.push([/plantHereGo=function\(v,i\)\{return cdScope\(S,v,"plant"/.test(J),"jcard wraps plantHereGo in cdScope"],[/pgGive=function[^}]*cdScope\(a,t,"pgift"/.test(J),"jcard wraps pgGive in cdScope"],[/for\(const k in ACT\)cdWrapF\(k\)/.test(J),"jcard wraps every ACT[k].f"]);
+ SCAN.push([/function wkPoison[\s\S]{0,400}ACT\.poison\.f\(/.test(SRC("j83.js")),"poison road j83 wkPoison → ACT.poison.f (hooked: crisis on her, fold on an NPC holder)"],[/cdPgHit\(f,hitNow,found\)/.test(SRC("jpoison.js")),"poison road jpoison pgin (her food gift) → cdPgHit"],[/A\("pgift"[\s\S]{0,600}pgGive\(/.test(SRC("jpoison.js")),"poison road ACT pgift → pgGive (scope + fold through pgOdds)"])}
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  p.setDefaultTimeout(180000);await p.route(/^https?:/,r=>r.abort());
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cdOf==='function');
@@ -15,14 +23,13 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   const d=cdOf(S);const pts=d.kho.reduce((s,t)=>s+BAL.cd.pts[CDC[t.id].g],0);
   ok(pts===BAL.cd.starterPts,`starter deck ${S.origin.k}: ${pts} points`);
   for(const k in CD_START)ok(cdPtsOf(CD_START[k])===BAL.cd.starterPts,`starter ${k} = ${cdPtsOf(CD_START[k])} points`);
-  for(const k in CD_NPC)ok(cdPtsOf(CD_NPC[k])===BAL.cd.starterPts,`npc starter ${k} = ${cdPtsOf(CD_NPC[k])}`);
   ok(cdHand(S).length===Math.min(BAL.cd.draw,d.kho.filter(t=>t.c).length),`first hand ${cdHand(S).length}`);
   /* every card names real acts */
   for(const id in CDC){const C=CDC[id];for(const k of (C.acts||[]).concat(C.guard||[]))ok(ACT[k],`${id}: act ${k} exists`)}
   /* her CÔNG card raises her shown odds by its bậc, and the roll spends it */
   d.kho.length=0;
   /* the rival she has the best (non-capped) odds on, so a LIVE cap never hides the card */
-  const v=liveRivals(false).filter(x=>od(S,x,"frame")<BAL.odds.hi-30).reduce((m,x)=>!m||od(S,x,"frame")>od(S,m,"frame")?x:m,null)||liveRivals(false)[0];
+  const v=liveRivals(false).filter(x=>!sameHouse(S,x)&&od(S,x,"frame")<BAL.odds.hi-30).reduce((m,x)=>!m||od(S,x,"frame")>od(S,m,"frame")?x:m,null)||liveRivals(false)[0];
 const t1=cdTok(S,"c_tai",{n:"test"});t1.at="hand";
   const o1=od(S,v,"frame");t1.at="kho";const o0=od(S,v,"frame");t1.at="hand";
   /* a LIVE clamp after odA (rare, a protected target) can hide the bậc in the final number: then check the card bậc itself */
@@ -35,23 +42,52 @@ const t1=cdTok(S,"c_tai",{n:"test"});t1.at="hand";
   ok(g1<g0||g0===BAL.odds.lo,`Vu oan against her: ${g0} → ${g1} with THỦ`);S.th=0;t3.at="kho";const g0b=od(vh,S,"frame");t3.at="hand";const g2=od(vh,S,"frame");ok(g2===g0b,`Thái hậu card dims when S.th is low (law 6b): ${g0b} → ${g2}`);S.th=100;
   /* season end: used Thường trực back to the Kho bài, new hand drawn */
   S.turn=BAL.cd.season*5-1;Q.length=0;monthTick();ok(!d.kho.some(t=>t.at==="used"),"season: used cards back");ok(cdHand(S).length===Math.min(BAL.cd.draw,d.kho.filter(t=>t.c).length),"season: new hand");
-  /* HỘ MỆNH poison: NPC poisons her with the card → never drunk */
-  /* (her poisoning an NPC who holds it: the same function for every holder, law 1) */
-  Q.length=0;const w=liveRivals(false).find(x=>x!==v&&!sameHouse(S,x))||v;const wd=cdOf(w);const h=cdTok(w,"h_chen",{n:"test"});h.at="hand";const suc0=w.suc;let saved=0,rr="";
-  for(let i=0;i<60&&wd.kho.includes(h);i++){S.dead=0;S.bac=Math.max(S.bac||0,9999);const r=runAct(S,w,"poison");rr=r;if(/đổi chén/.test(r))saved=1}
-  ok(saved&&!wd.kho.includes(h),"Có người đổi chén saved the NPC holder once and was spent: "+rr.replace(/<[^>]+>/g,"").slice(0,120));ok(w.alive,"holder alive");S.dead=0;
-  /* HỘ MỆNH death sentence */
-  const k1=cdTok(S,"h_kim",{n:"test"});k1.at="hand";S.dead=0;const r0=S.rank;deathSentence(S,"Bị xử tội chết thử","nang");
-  ok(!S.dead&&!d.kho.includes(k1),`Miễn tử kim bài: alive, card handed back (rank ${r0}→${S.rank})`);
-  /* NPC deck (law 1) */
-  const vd=cdOf(v);ok(vd&&vd.kho.length&&cdPtsOf(vd.kho.map(t=>t.id))===BAL.cd.starterPts,"NPC starter deck, 6 points");
+  /* LAW 3 before (item 6): the act face names the card her roll will use */
+  {const tf=cdTok(S,"c_tai",{n:"test"});tf.at="hand";ok(/Lá «Tai mắt trong cung nàng» \(Thường trực/.test(ACT.frame.x),"act face (ACT.frame.x) names the card: "+String(ACT.frame.x).slice(-70));
+   const tg=cdTok(S,"c_gie",{n:"test"});tg.at="hand";ok(/Lá «Lời gièm đúng lúc» \(Một lần\)/.test(ACT.accuse.x),"Một lần card on the accuse face");d.kho.splice(d.kho.indexOf(tf),1);
+   /* item 2: the jaccw road (ACTX=actCtx then ACT.accuse.f directly, no runAct) spends the card */
+   const p2=liveRivals(false).find(x=>x!==v&&!sameHouse(S,x)&&rkOf(x)<7)||v;evA(S,p2,accNeed(p2)+5);const X0=ACTX;ACTX=actCtx(S,p2,"rumor");let ra="";try{ra=ACT.rumor.f(S,p2)||""}finally{ACTX=X0}
+   ok(!d.kho.includes(tg),"jaccw road (ACTX=actCtx + ACT[k].f, no runAct): Một lần card spent: "+String(ra).replace(/<[^>]+>/g,"").slice(0,140));
+   /* plantHereGo (j8) opens the same scope */
+   const tp=cdTok(S,"c_tai",{n:"test"});tp.at="hand";const ii=S.inv.findIndex(e=>e&&!e.h);if(ii>=0){S.dead=0;let pe="";try{plantHereGo(p2,ii)}catch(e){pe=e.message}ok(tp.at==="used",`plantHereGo: Thường trực card used (${pe||plantItem.out||""} · ${String((S.log||[]).slice(-1)[0]||"").replace(/<[^>]+>/g,"").slice(0,90)})`)}d.kho.splice(d.kho.indexOf(tp),1)}
+  /* HỘ MỆNH «Có người đổi chén» on an NPC target (item 3b/4): her shown odds = the odds the roll uses, × (100 − save); never 0 */
+  Q.length=0;const w=liveRivals(false).find(x=>x!==v&&!sameHouse(S,x))||v;const wd=cdOf(w);
+  {const p0=od(S,w,"poison");const h=cdTok(w,"h_chen",{n:"test"});h.at="hand";const p1=od(S,w,"poison");const want=oddsCl(Math.round(p0*(100-cdHmOdds("poison"))/100));
+   ok(p1===want&&p1>0,`her poison odds on a đổi chén holder ${p0} → ${p1} (want ${want}): shown == rolled, not 0`);
+   ok(cdHmOdds("poison")<=BAL.odds.hi&&cdHmOdds("death")<=BAL.odds.hi,`hộ mệnh odds ${cdHmOdds("poison")} / ${cdHmOdds("death")} ≤ BAL.odds.hi ${BAL.odds.hi} (never sure)`);
+   let r="";for(let i=0;i<30&&wd.kho.includes(h);i++){S.dead=0;S.mercy=1;w.alive=true;S.bac=Math.max(S.bac||0,9999);r=runAct(S,w,"poison")}
+   ok(!wd.kho.includes(h),"đổi chén spent after her roll read it: "+String(r).replace(/<[^>]+>/g,"").slice(0,160));S.dead=0;S.mercy=1}
+  /* HỘ MỆNH on HER: an NPC's poison waits for her answer (item 5: an option in the crisis, not auto-spent) */
+  for(const pick of [0,1]){Q.length=0;const h=cdTok(S,"h_chen",{n:"test"});h.at="hand";const suc0=S.suc;const r=ACT.poison.f(w,S);
+   const c=Q[0];ok(c&&c.t==="Chén có độc"&&c.opts&&c.opts.length===2&&c.opts[0].p===cdHmOdds("poison")&&/Một lần/.test(c.opts[0].x),`her crisis card «Chén có độc» with the card option (odds ${c&&c.opts[0].p}) + keep option`);
+   ok(d.kho.includes(h)&&S.suc===suc0,"nothing spent / drunk before she answers");
+   const mr=Math.random;Math.random=()=>0;try{c.opts[pick].go()}finally{Math.random=mr}
+   ok(pick===0?!d.kho.includes(h):d.kho.includes(h),pick===0?"used: card gone":"kept: card still in hand");if(pick===1)d.kho.splice(d.kho.indexOf(h),1);S.dead=0;w.alive=true}
+  /* every poison road reaches a hook: ACT poison / slowpoison (j83 wkPoison runs ACT.poison.f), pgift (pgOdds fold + pgGive scope), her food gift (jpoison pgin → cdPgHit) */
+  ok(CDC.t_bac.guard.includes("pgift")&&BAL.cd.hm.poisonK.includes("pgift"),"pgift guarded by Bát bạc thử độc and đổi chén");
+  /* HỘ MỆNH «Miễn tử kim bài»: the FREE first-year mercy first, card kept (item 5) */
+  {const k1=cdTok(S,"h_kim",{n:"test"});k1.at="hand";S.dead=0;S.turn=0;S.mercy=0;Q.length=0;deathSentence(S,"Bị xử tội chết thử","thuong");
+   ok(!S.dead&&S.mercy&&d.kho.includes(k1),"first-year free mercy used, kim bài kept");
+   S.turn=BAL.eff.j8.mercyTurn+1;Q.length=0;deathSentence(S,"Bị xử tội chết thử","nang");const c=Q[0];
+   ok(!S.dead&&c&&c.t==="Tội chết"&&c.opts.length===2&&c.opts[0].p<100&&d.kho.includes(k1),`death crisis card, kim bài option odds ${c&&c.opts[0].p}, nothing spent yet`);
+   const r0=S.rank;const mr=Math.random;Math.random=()=>0;try{c.opts[0].go()}finally{Math.random=mr}ok(!S.dead&&!d.kho.includes(k1),`kim bài used and saved her (rank ${r0}→${S.rank})`)}
+  /* NPC kim bài (law 1): she uses it herself; it can fail */
+  {const z=liveRivals(false).find(x=>x!==v&&x!==w&&x.alive)||w;cdOf(z);const k2=cdTok(z,"h_kim",{n:"test"});k2.at="hand";const mr=Math.random;Math.random=()=>0;try{deathSentence(z,"Bị ban chết vì thử","nang")}finally{Math.random=mr}
+   ok(z.alive!==false&&!z.cd.kho.includes(k2),"NPC holder: kim bài used, alive");}
+  /* NPC decks by identity (item 10) */
+  {let n=0,bad=0;for(const x of liveRivals(false)){if(!x.cd)continue;const birth=x.cd.kho.filter(t=>t.src&&t.src.birth).map(t=>t.id).sort().join();const want=(CD_START[cdNpcKey(x)]||CD_START._).slice().sort().join();n++;if(birth!==want)bad++}
+   ok(n&&!bad,`NPC birth decks follow their identity (clan → ${Object.entries(BAL.cd.npcDeck).map(e=>e.join("=")).join(", ")}): ${n} checked, ${bad} off`);
+   const y=liveRivals(false).find(x=>x.cd)||v;const ty=cdTok(y,"t_tho",{n:"test"});ty.at="hand";const th0=y.th;y.th=0;ok(!cdReal(y,ty),"NPC «Thái hậu đang thương» needs her own Thái hậu favour (gate)");y.th=BAL.cd.real.th;ok(cdReal(y,ty),"… and works at BAL.cd.real.th");y.th=th0;y.cd.kho.splice(y.cd.kho.indexOf(ty),1)}
   /* bestow may bring a card */
   const n0=d.kho.length;const e0=BAL.cd.earn.bestow;BAL.cd.earn.bestow=100;const mr=Math.random;Math.random=()=>0;/* roll() caps at BAL.odds.hi */try{bestow(S,"night")}finally{Math.random=mr}BAL.cd.earn.bestow=e0;ok(d.kho.length===n0+1,"ban thưởng → +1 card");
-  /* Ân tình from the ledger */
+  /* Ân tình from the ledger; fades when the debt is gone or the debtor turns enemy (item 7) */
   try{q72DebtAdd(Object.assign({k:"rv",id:v.id,n:v.name},{}),2);const an=d.kho.filter(t=>t.id==="an");ok(an.length===2,`2 favours owed → ${an.length} Ân tình cards`);
-   q72DebtAdd({k:"rv",id:v.id,n:v.name},-2);ok(d.kho.filter(t=>t.id==="an").length===0,"debt gone → Ân tình fades")}catch(e){ok(0,"ân tình: "+e.message)}
+   q72DebtAdd({k:"rv",id:v.id,n:v.name},-2);ok(d.kho.filter(t=>t.id==="an").length===0,"debt gone → Ân tình fades");
+   q72DebtAdd({k:"rv",id:v.id,n:v.name},1);ok(d.kho.filter(t=>t.id==="an").length===1,"1 favour → 1 card");const H0=window.hostility;window.hostility=()=>999;try{cdAnSync()}finally{window.hostility=H0}
+   ok(d.kho.filter(t=>t.id==="an").length===0,"debtor turned enemy → Ân tình fades");q72DebtAdd({k:"rv",id:v.id,n:v.name},-1)}catch(e){ok(0,"ân tình: "+e.message)}
   /* Kho bài opens; HUD chip shows */
-  Q.length=0;cdOpen();ok(Q[0]&&Q[0].t==="Kho bài"&&Q[0].opts.length===d.kho.length+1,"Kho bài card with one option per card + close");Q.length=0;
+  Q.length=0;cdOpen();ok(Q[0]&&Q[0].t==="Kho bài"&&Q[0].opts.length===d.kho.length&&!Q[0].opts.some(o=>/Đóng/.test(o.n)),"Kho bài: one option per card, no close-only option (E2)");
+  ok(/class="kb kpkb"/.test(Q[0].h)&&!/<p>[^<]*<span class="kchips/.test(Q[0].h)&&!/<small>/.test(Q[0].h),"Kho bài rows are kit kitRows tables (A9/A11), no private <p>/<small> rows");Q.length=0;
   render();ok(document.querySelector('[data-hx="bai"]'),"HUD chip «Bài»");
   ok(window.kitStageRail&&kitStageRail.items().some(x=>x.id==="khobai"),"stage-left rail item «Kho bài» (kit rail, art img/ui-khobai.webp)");
   ok((k3AsRows()||[]).some(r=>r[0]==="bai"),"stage Ân sủng column has the row «Bài trên tay» (find-ability on the LIVE layout)");
@@ -59,5 +95,5 @@ const t1=cdTok(S,"c_tai",{n:"test"});t1.at="hand";
   const sv=ser();delete sv.S.cd;for(const r of sv.R)delete r.cd;deser(JSON.parse(JSON.stringify(sv)));ok(!S.cd,"old save loads without a deck");ok(cdOf(S)&&S.cd.kho.length>0,"old save gets its starter on first read");
   const sv2=JSON.parse(JSON.stringify(ser()));deser(sv2);ok(S.cd&&S.cd.kho.length>0,"deck survives save/load");
   return out});
- let bad=0;for(const [g,m] of R){if(!g)bad++;console.log((g?"ok   ":"FAIL ")+m)}
+ let bad=0;for(const [g,m] of SCAN.concat(R)){if(!g)bad++;console.log((g?"ok   ":"FAIL ")+m)}
  if(errs.length){bad++;console.log("page errors:",errs.slice(0,5))}console.log(bad?`${bad} FAIL`:"ALL OK");await b.close();process.exit(bad?1:0)})();

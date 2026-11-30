@@ -7,7 +7,9 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
  await p.route(/^https?:/,r=>r.abort());await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cdOf==='function');
  const R=await p.evaluate(M=>{SLOT=2;document.getElementById('title').hidden=true;start();Q.length=0;const G=["t_ngan","t_tay","t_tho","t_con","t_bac","h_chen","h_kim"];
   const res={her:{},npc:{},lines:[],named:0,errs:[],months:0};const o=cdSpend;
-  cdSpend=function(q,t,why){const k=(CDRUN&&CDRUN.k)||why||"?";if(q===S){const key=t.id+":"+k;res.her[key]=(res.her[key]||0)+1}else res.npc[t.id]=(res.npc[t.id]||0)+1;return o.apply(this,arguments)};
+  cdSpend=function(q,t,why){const k=(CDF&&CDF.k)||why||"?";if(q===S){const key=t.id+":"+k;res.her[key]=(res.her[key]||0)+1}else res.npc[t.id]=(res.npc[t.id]||0)+1;return o.apply(this,arguments)};
+  /* HỘ MỆNH on her = a crisis card (cdHmAsk): count each one and answer it the way a player keeping her life would (use the card) */
+  res.ask={};const a0=cdHmAsk;cdHmAsk=function(q,kind){const r=a0.apply(this,arguments);if(r&&q===S){res.ask[kind]=(res.ask[kind]||0)+1;const c=Q[0];if(c&&c.opts&&c.opts[0])try{Q.shift();c.opts[0].go()}catch(e){res.errs.push("ask "+e)}}return r};
   const fill=()=>{const d=cdOf(S);if(!d)return;for(const id of G)if(!d.kho.some(t=>t.id===id&&t.at==="hand")){const t=cdTok(S,id,{n:"thử"});t.at="hand"}};
   /* the real NPC tick of endTurn (j3): rivalsTurn() every tuần (the NPC acts), monthTick() at the 3rd tuần (season draw); agFlush for the
      agent acts. (endTurn itself waits on the night / dialog state between buổi, so the loop calls its two NPC parts directly.) */
