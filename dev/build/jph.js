@@ -143,13 +143,18 @@ function kitPhWaitMark(im){try{if(!im||im.tagName!=="IMG"||im.hasAttribute("data
  if(!KPHW_T)KPHW_T=requestAnimationFrame(()=>{KPHW_T=0;const L=KPHW_Q;KPHW_Q=[];/* the line: one layout read per frame for the whole batch */
   /* one line per picture area: a slot whose centre lies inside an area that already carries the line (layered art bands) gets none */
   const has=[...document.querySelectorAll("[data-kwaitp],[data-kwaitq]")].map(e=>e.getBoundingClientRect());
-  for(const x of L){if(!x.hasAttribute("data-kwait"))continue;const p=x.parentElement;if(!p||p.hasAttribute("data-kwaitp")||p.hasAttribute("data-kwaitq"))continue;const r=x.getBoundingClientRect();
+  /* BUOI-PERF step 2 (law 11, read-after-own-write family): every box / style this batch needs is read FIRST, in one layout (the marks below only add an
+     absolutely placed ::after / span inside a positioned host: no measured box moves), then the marks are written — was one forced style + layout per picture */
+  const M=new Map();for(const x of L){const p=x.parentElement;if(!p||M.has(x))continue;try{const r=x.getBoundingClientRect();let ps="",own="",pr=null;if(r.width&&r.height&&r.height>=72&&r.width>=64){ps=getComputedStyle(p).position;if(ps!=="static"){own=getComputedStyle(p,"::after").content;pr=p.getBoundingClientRect()}}M.set(x,{r,ps,own,pr})}catch(e){}}
+  for(const x of L){if(!x.hasAttribute("data-kwait"))continue;const p=x.parentElement;if(!p||p.hasAttribute("data-kwaitp")||p.hasAttribute("data-kwaitq"))continue;const G=M.get(x);if(!G)continue;const r=G.r;
    /* entry-blank-r3: a slot not laid out yet when it was marked (a tab / card drawn hidden, opened later) is looked at again (≤ 20 × 0.5 s) instead of never getting its line */
    if(!r.width||!r.height){if(window.kitUnderCover&&kitUnderCover(x)){if(!x.__kcovW){x.__kcovW=1;kitCoverOn(()=>{x.__kcovW=0;if(x.isConnected&&x.hasAttribute("data-kwait")){x.removeAttribute("data-kwait");kitPhWaitMark(x)}},true)}continue}/* KIT §106 (review/veil-freeze): no retry under a veil; it retries once the veil goes */const n=+(x.dataset.kwr||0);if(n<20){x.dataset.kwr=n+1;setTimeout(()=>{if(x.isConnected&&x.hasAttribute("data-kwait")){x.removeAttribute("data-kwait");kitPhWaitMark(x)}},500)}continue}
-   if(r.height<72||r.width<64||getComputedStyle(p).position==="static")continue;const cx=r.left+r.width/2,cy=r.top+r.height/2;
+   if(r.height<72||r.width<64||G.ps==="static")continue;const cx=r.left+r.width/2,cy=r.top+r.height/2;
    if(has.some(q=>cx>=q.left&&cx<=q.right&&cy>=q.top&&cy<=q.bottom))continue;
-   {const own=getComputedStyle(p,"::after").content;if(own&&own!=="none"&&own!=="normal"){const sp=document.createElement("span");sp.className="kwaitl";sp.textContent=KPHW_TXT();p.appendChild(sp);p.setAttribute("data-kwaitq","1");has.push(p.getBoundingClientRect());continue}}
-   p.setAttribute("data-kwaitp",KPHW_TXT());has.push(p.getBoundingClientRect())}})}catch(e){}}
+   {const own=G.own;if(own&&own!=="none"&&own!=="normal"){const sp=document.createElement("span");sp.className="kwaitl";sp.textContent=KPHW_TXT();p.appendChild(sp);p.setAttribute("data-kwaitq","1");has.push(G.pr);continue}}
+   p.setAttribute("data-kwaitp",KPHW_TXT());has.push(G.pr)}
+  /* test hook (dev/test/buoi-batch-same.js): the boxes read first must equal the boxes after the marks (else the old read-after-write order would decide otherwise) */
+  if(window.__kbpChk)for(const [x,G] of M){const k=(r,q)=>!!r===!!q&&(!r||["left","top","width","height"].every(n=>Math.abs(r[n]-q[n])<.01));const st=window.__kbpChk.jph=window.__kbpChk.jph||{n:0,bad:0};st.n++;try{if(!k(G.r,x.getBoundingClientRect())||(G.pr&&!k(G.pr,x.parentElement.getBoundingClientRect()))){st.bad++;(st.ex=st.ex||[]).push(x.outerHTML.slice(0,120))}}catch(e){}}})}catch(e){}}
 window.kitPhWaitMark=kitPhWaitMark;
 /* KP16 (review/kit-modal-spin, life-preload part b; KIT §59.2) kitSpin(o) = the ONE small loading spinner: a gold ring on the parchment hair-line, turns at the game pace; still (a gentle breath) under reduced motion / «Hiệu ứng: Gọn».
    kitSpin({s:true}) = 18 px for a button / chip, default 28 px; o.label = the spoken label (CTM_WAIT.spin). The dialog wait of the life gate (#modal.klifewait, jload.js) draws the SAME ring with a pseudo-element: one look. */

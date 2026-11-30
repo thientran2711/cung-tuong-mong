@@ -890,8 +890,12 @@ window.kitFrameTagAll=kitFrameTagAll;
    the list is wide enough for two columns of colMin px + gap. The whole group = every .kfacts in every frame (kszLiveLay3 runs it before the frame size is picked, so the
    smaller height can choose a smaller frame; the tag pass runs it for page frames). Test: dialog-fixed (k). */
 KIT_SIZE.list={colMin:260,gap:12,minRows:3,maxChars:110};
-function kszListCols3(root){try{const L=KIT_SIZE.list,two=kitSzMode()==="kv2";(root||document).querySelectorAll(".kfacts").forEach(f=>{f.removeAttribute("data-kcols");if(!two)return;const rows=[...f.children].filter(c=>c.classList.contains("kfact"));
- if(rows.length>=L.minRows&&f.clientWidth>=2*L.colMin+L.gap&&rows.every(r=>(r.textContent||"").replace(/\s+/g," ").trim().length<=L.maxChars))f.setAttribute("data-kcols","2")})}catch(e){}}
+/* BUOI-PERF step 2 (law 11, read-after-own-write family): in phases — every mark is lifted, then every width is read (one layout), then the marks are set.
+   Was: lift / read / set per list (one forced style + layout per list on every pass). The text tests need no layout and run first. */
+function kszListCols3(root){try{const L=KIT_SIZE.list,two=kitSzMode()==="kv2";const F=[...(root||document).querySelectorAll(".kfacts")];
+ const want=F.map(f=>{if(!two)return false;const rows=[...f.children].filter(c=>c.classList.contains("kfact"));return rows.length>=L.minRows&&rows.every(r=>(r.textContent||"").replace(/\s+/g," ").trim().length<=L.maxChars)});
+ for(const f of F)if(f.hasAttribute("data-kcols"))f.removeAttribute("data-kcols");if(!two)return;
+ const ok=F.map((f,i)=>want[i]&&f.clientWidth>=2*L.colMin+L.gap);F.forEach((f,i)=>{if(ok[i])f.setAttribute("data-kcols","2")})}catch(e){}}
 /* #82: on the iPad a long list of short rows that would scroll in a narrow text column takes the next size (wide enough for two columns) instead of scrolling */
 function kszListWantsWide3(dlg){try{if(kitSzMode()!=="kv2")return false;if(dlg.querySelector(".ktn-pop"))return true;/* KIT §21e (KK24 kit-tntile, R11): the Tài nghệ môn frame is a LIST frame: on iPad it takes the widest frame (XL, 2 act columns), never a narrow one that scrolls */const L=KIT_SIZE.list,R=dlg.querySelector(".k3right");if(!R||![dlg,...dlg.querySelectorAll("*:not(img):not(figure)")].some(e=>e.scrollHeight>e.clientHeight+8&&/(auto|scroll|hidden|clip)/.test(getComputedStyle(e).overflowY)))return false;
  return [...dlg.querySelectorAll(".kfacts")].some(f=>{const rows=[...f.children].filter(c=>c.classList.contains("kfact"));return !f.dataset.kcols&&rows.length>=L.minRows&&f.clientWidth<2*L.colMin+L.gap&&rows.every(r=>(r.textContent||"").replace(/\s+/g," ").trim().length<=L.maxChars)})}catch(e){return false}}
