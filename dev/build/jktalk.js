@@ -86,7 +86,7 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
   return T}};
 /* ===== KIT §95.7 K-TALK-API / K-TALK-HOLD / K-TALK-TAG (EV-TALK KIT REQUEST, KIT_REQUESTS 30/11 ~15:30Z; B-KIT-TALK-2, review/kit-talk-api) =====
    The ONE call of a dialogue scene (jdlgs dlgsPlay = every dialogue family): the caller opened the kitScene (bg + figs[0] LEFT, figs[1] RIGHT); the kit draws the rest.
-   kitTalk.play(Sc,{people:[{src,name,person?,side:"L",box:"top"},{…,side:"R",box:"bottom"}],lines:[{side:0|1|null,who,text,focus}],watch,log:true,box?,onLine,onDone})
+   kitTalk.play(Sc,{people:[{src,name,person?,side:"L",box:"top"},{…,side:"R",box:"bottom"}],lines:[{side:0|1|null,who,text,focus}],watch,log:true,box?,at?,onLine,onDone})
      → {skip(),stop(),index,talk}: the §95.6 TWO boxes on the scene (people[0] = the TOP box + left figure, people[1] = the BOTTOM box + right figure; side null =
      narration, top box, no name, both lit); the speaker's figure (kitScene.light) + box lit, the other dimmed; «Xem thêm» = the whole log. onDone = the tap AFTER the
      last line is typed (nothing is torn down: the caller may hold the scene). box = the room {x,y,w,h} (default kitTalk.room(L): iPad between the two figures when
@@ -95,7 +95,14 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
    kitTalk.hold(Sc,{card}) → {release()}: the scene STAYS (figures + the two boxes, read) under the next card (OD 26/11 ~18:15Z «same scene»): the card's own stage
      ground / figures / story box step aside (body.ktalk-held, CSS below) so the Bàn bài hand deals in the scene; the boxes re-lay above the hand. The kit releases the
      scene when the card has left Q[0] and its result card is gone, when another card shows, or after KIT_TALK.holdMax ms.
-   K-TALK-CARD: a Q item with evTalk:1 is a «Bàn bài» hand (jkhand kitKind → "hand", never thẻ gỗ / the long-name list; jkstage: no second talk on its stage). */
+   K-TALK-CARD: a Q item with evTalk:1 is a «Bàn bài» hand (jkhand kitKind → "hand", never thẻ gỗ / the long-name list; jkstage: no second talk on its stage).
+   K-TALK-AT (FOREMAN D EV-TALK-2 KIT REQUEST 30/11 ~17:55Z; keeper B-KIT-ROWS-6): play forwards o.at to kitTalk.open = the first `at` lines stand READ in their boxes
+     (each box shows its last read line at once, whole in «Xem thêm»), typing starts at line `at` (caller CA-D5: at = lines − BAL.dlgs.ask). Default 0 = every line types.
+   K-TALK-RING (same request): a talk card dealt as the Bàn bài hand (evTalk:1 → kitKind "hand", K-TALK-CARD) is NEVER turned into the people ring (jkring modalRing),
+     even when every card is a face: the ring would open its own kitScene (the held scene closes) and its .kring-band would lie over the dealt hand and take the tap.
+     Its face cards stay the hand IN the held scene (OD 26/11 ~18:15Z «same scene»). A real person / group picker (kind "ring" / "group") keeps its own part, as
+     K-TALK-CARD says. kitTalkHolds(m) is the ONE test (jkring reads it). */
+function kitTalkHolds(m){try{return !!(m&&m.evTalk===1&&typeof kitKind==="function"&&kitKind(m)==="hand")}catch(e){return false}}
 kitTalk.room=function(L){const g=L.g||{w:L.clientWidth,H:L.clientHeight},W=g.w,H=g.H,ip=ktalkIp(),R=L.getBoundingClientRect();let midL=0,midR=W,faceBot=0;
  (L.figs||[]).forEach((f,i)=>{const r=f.getBoundingClientRect(),ob=f.ob||{l:.1,r:.9,t:0,b:1},l=r.left-R.left+ob.l*r.width,rr=r.left-R.left+ob.r*r.width,t=r.top-R.top+ob.t*r.height,h=(ob.b-ob.t)*r.height;
   if(i===0)midL=Math.max(midL,rr);else midR=Math.min(midR,l);faceBot=Math.max(faceBot,t+h*KIT_TALK.faceK)});
@@ -110,7 +117,7 @@ kitTalk.play=function(Sc,o){o=o||{};const L=Sc.L,ppl=o.people||[];let ended=fals
  const done=()=>{if(ended)return;ended=true;off();try{typeof kitScene.unfocus==="function"&&kitScene.unfocus(L)}catch(e){}try{o.onDone&&o.onDone()}catch(e){console.error("kitTalk.play onDone",e)}};
  const tap=e=>{if(ended||!T)return;if(e&&e.target&&e.target.closest&&e.target.closest(".kmend,button,.ktalk-full"))return;if(T.fullOn)return;if(T.ended)return done();T.tap()};
  const key=e=>{if(ended||!T||!T.ended||T.fullOn||!/^(Enter| )$/.test(e.key))return;const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select,button"))return;e.preventDefault();done()};
- T=kitTalk.open(L,{lines,box:o.box||kitTalk.room(L),light:lit,onLine});L.__ktalk=T;
+ T=kitTalk.open(L,{lines,box:o.box||kitTalk.room(L),light:lit,onLine,at:o.at|0});/* K-TALK-AT: lines already read stand in their boxes (+ «Xem thêm») */L.__ktalk=T;
  L.addEventListener("click",tap);document.addEventListener("keydown",key);
  return{skip:()=>tap(),stop:()=>{ended=true;off();try{T.destroy()}catch(e){}lit(null)},get index(){return T?T.i:-1},talk:T}};
 kitTalk.hold=function(Sc,o){o=o||{};const L=Sc&&Sc.L;if(!L)return{release(){}};const card=o.card||null,T=L.__ktalk;let gone=false,sig="",raf=0,tmax=0,gObs=null;

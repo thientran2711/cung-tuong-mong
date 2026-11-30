@@ -369,7 +369,7 @@ function ringPic(who){try{const m=typeof Q!=="undefined"&&Q[0]||{};if(m.rpic)ret
 /* KIT §98.1 ACT CARD (KK93 review/kit-act-card): the plaque's ROW SOURCE = its card button (src) + the raw option line it was built from (line) */
 function ringLine(b){try{const m=typeof Q!=="undefined"&&Q[0];const o=m&&m.opts&&b&&b.dataset&&b.dataset.m!=null?m.opts[+b.dataset.m]:null;return o&&typeof o.x==="string"?o.x:""}catch(e){return""}}
 function ringWord(b,sub){try{if(typeof KIT_ODDS==="undefined")return"";const s=txt(b.querySelector(".kodm"))+" "+(sub||"");let at=-1,w="";for(const k of KIT_ODDS){const i=s.indexOf(k);if(i>=0&&(at<0||i<at||(i===at&&k.length>w.length))){at=i;w=k}}return w}catch(e){return""}}
-function modalRing(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||(CUR&&CUR.o.modal))return;const P=modalPeople();if(!P)return;const M=P.M;
+function modalRing(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||(CUR&&CUR.o.modal))return;if(typeof kitTalkHolds==="function"&&kitTalkHolds(typeof Q!=="undefined"&&Q[0]))return/* §95.7 K-TALK-RING: a card in a held talk scene stays the Bàn bài hand */;const P=modalPeople();if(!P)return;const M=P.M;
  const m=typeof Q!=="undefined"&&Q[0]||{};const title=txt(M.querySelector(".kptitle,h2,h3"))||String(m.title||"").replace(/<[^>]*>/g,"");
  const lead=txt(M.querySelector(".mtx,.mbody>p,p"));const tabs=[...M.querySelectorAll(".pctabs .pct")].map(t=>({label:txt(t),on:t.classList.contains("on"),fn:()=>{M.classList.remove("kring-held");t.click();setTimeout(modalRing,150)}}));
  M.classList.add("kring-held");
