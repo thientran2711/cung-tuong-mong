@@ -66,5 +66,9 @@ const css=document.createElement("style");css.textContent=`
 /* the card's own act rows / tabs: kept as the click path, never shown while the plaques hang (KIT §98.20) */
 .pc.kpc-pick .kpc-src{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;pointer-events:none!important}
 .pc.kpc-pick .kpc-host{position:relative;width:100%;margin:4px 0 6px;overflow:visible}
+/* K-PC-SCROLL (B-RV-6 ticket, keeper B-KIT-ROWS-6; law 11 every person card that hangs plaques: POP #popw .pc + PANEL #panel .pc): the board (.kpk z 30) lives in its
+   own layer UNDER the card's fixed parts — the sticky header .kpstick (z 6: Tính nết / Sở trường, the group tabs, the ✕) — so a SCROLLED card never lets its plaques
+   ride over them; inside the host the board keeps its own order (lifted plaque, ✓) */
+.pc .kpc-host{position:relative;z-index:1}
 `;document.head.appendChild(css);
 }catch(e){console.error("jkpcard",e)}})();
