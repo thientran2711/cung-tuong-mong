@@ -125,7 +125,7 @@ PEND.vuoan=pp=>{const a=byKey(pp.a);if(!a||!S)return null;const T=BAL.truth;cons
  O.push(kitOffIf({n:"Mời Thái y nghiệm hình nhân",fx:{bac:BAL.eff.jtruth.bacFx},p:clamp(base+T.tyB),hint:H,risk:RK,j67:`tốn: Bạc ${balSg(BAL.eff.jtruth.bacFx)}`,go:go(base+T.tyB,"Thái y nghiệm ra hình nhân còn mới, kim chỉ không phải của cung ngươi")},!!ty,`thiếu thái y tâm phúc hoặc y thuật ${T.tyArts} trở lên`,kitWhenTy()));
  O.push(kitOffIf({n:`Trình chứng cứ về ${a.name}`,fx:{},p:clamp(base+T.evB*2+10),hint:H,risk:RK,j67:`tốn: ${balAb(BAL.eff.jtruth.evGo)} chứng cứ về ${a.name}`,go:()=>{evA(S,a,BAL.eff.jtruth.evGo);if(roll(clamp(base+T.evB*2+10)))clear(`ngươi trình chứng cứ về ${a.name}`);else guilty(false)}},ev>=1,kitWhyEv(a,1),kitWhenEv()));
  O.push({n:"Nhận tội, xin khoan hồng",fx:{},hint:`chịu tiếng nhẹ: Danh ${balSg(BAL.eff.jtruth.danhGuilty)}; kẻ vu oan không bị lộ`,risk:"an toàn",j67:"tốn: không tốn gì",go:()=>guilty(true)});
- return{t:`<p>Cung Chính ti khám tẩm cung ngươi, tìm thấy hình nhân bùa ngải. Có kẻ tố ngươi ${why.replace(/^bị vu /,"")}.</p><p class="past">Ngươi không làm việc ấy. Chọn cách minh oan.</p>`,o:O,who:pv(a)}};
+ return{t:`<p>Cung Chính ti lục tẩm cung, lôi từ gầm giường ra một hình nhân bùa ngải: “Có người tố ${typeof kspGoi==="function"?kspGoi():"tiểu chủ"} ${why.replace(/^bị vu /,"")}.”</p><p class="past">Ngươi chưa từng thấy vật này. Nhưng trong cung, chỉ chứng cứ mới nói được.</p>`,o:O,who:pv(a)}};
 
 /* ---------- 4. evidence card + intel: the rumours, shown as weak ---------- */
 (function(){if(typeof evidenceOf!=="function")return;const e0=evidenceOf;evidenceOf=function(p){const E=e0.apply(this,arguments);if(E&&p&&p!==S)E.rumours=rumG(S,p);return E}})();

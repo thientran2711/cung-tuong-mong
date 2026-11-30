@@ -94,7 +94,7 @@ const ng0=night;night=function(p){p=p||S;if(p!==S)return ng0.apply(this,argument
  if(!was&&S.preg&&!S.fake)pregHush(S);return r};
 function pregFind(){if(!S||S.dead)return;if(!S.preg){S.pregUnk=0;return}if(!S.pregUnk)return;if(wk()<(S.pregDisc||0)&&S.preg<4)return;
  S.pregUnk=0;const m=S.preg;const canHide=pregCanHide(S);
- const h=`<p>Mấy hôm nay ${S.maid?`cung nữ ${S.maid.name}`:"cung nữ"} thấy ngươi biếng ăn, hay buồn nôn, liền mời thái y.</p><p><b class="g">Thái y bắt mạch: ngươi đã có thai.</b> ${pregTxt(S,false)}.</p>${S.pregMismatch?`<p class="r">Tính ngày, thai này không khớp đêm thị tẩm nào trong sổ Kính sự phòng.</p>`:""}`;
+ const h=`<p>${S.maid?S.maid.name:"Cung nữ"} thấy ngươi biếng ăn, nôn khan, lén mời thái y.</p><p><b class="g">Thái y bắt mạch rồi quỳ xuống: “Chúc mừng ${typeof kspGoi==="function"?kspGoi():"tiểu chủ"}, là hỉ mạch.”</b> ${pregTxt(S,false)}.</p>${S.pregMismatch?`<p class="r">Tính ngày, thai này không khớp đêm thị tẩm nào trong sổ Kính sự phòng.</p>`:""}`;
  log(`<span class="g">Thái y bắt mạch: ngươi đã có thai.</span> ${pregTxt(S,false)}.`);Q.push(pregCard(h,canHide))}
 /* save r6 (LAW 11, the «.opts=» family): the finding card got its keep-secret / announce options AFTER the literal (card.opts=…), so it was a code
    card made at the week flip — the step write left it out and, S.pregUnk being cleared, a reload lost the choice for good (the census parsed only

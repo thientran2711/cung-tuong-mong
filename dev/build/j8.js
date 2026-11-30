@@ -387,7 +387,7 @@ const BWHY={night:"sau đêm thị tẩm",contest:"vì tài nghệ hơn người
 function bestow(p,why){if(!p||p.dead||(p!==S&&!p.alive))return;let L=BEST[why]||BEST.night;L=L.filter(k=>!itm(k).rk||itm(k).rk<=rkOf(p)||why==="son");const k=pick(L.length?L:["tramngoc"]);invAdd(p,{k,from:"emp"});try{if(typeof giftTaste==="function")giftTaste("emp",p,{k})}catch(e){}/* law 1: a bestowal meets the receiver's tastes too (jmind giftTaste) */
  /* hiệu (title-sys2): granted by the ONE threshold rule dhHieuOK / dhHieuGrant (jdh2, BAL.dh.hieu), no roll; book + seal come with it */
  let tt="";if(["son","promo","contest"].includes(why)&&typeof dhHieuOK==="function"&&dhHieuOK(p).ok)tt=dhHieuGrant(p,why,{quiet:1});
- if(p===S){Q.push({t:"Thánh thượng ban thưởng",who:pEmp(),h:`<p style="text-align:center">${iic(k,48)}</p><p>Thái giám tuyên khẩu dụ ${BWHY[why]||""}: ban cho ngươi <b>${itm(k).n}</b>.</p><p class="past">${itm(k).d}</p>${tt?`<p>Lại ban hiệu <b>${tt}</b>, gọi là ${tt} ${RANKS[Math.min(6,S.rank)].n.toLowerCase()}, kèm Sắc phong và Ngọc ấn. Danh +${BAL.dh.hieu.danhG}.</p>`:""}`});log(`Được ban ${itm(k).n}${tt?`, ban hiệu ${tt}`:""}.`)}
+ if(p===S){Q.push({t:"Thánh thượng ban thưởng",who:pEmp(),h:`<p style="text-align:center">${iic(k,48)}</p><p>“Hoàng thượng có khẩu dụ: ${BWHY[why]?BWHY[why]+", ":""}ban ${kspGoi()} <b>${itm(k).n}</b>. Khâm thử.”</p><p class="past">${itm(k).d}</p>${tt?`<p>Lại ban hiệu <b>${tt}</b>, gọi là ${tt} ${RANKS[Math.min(6,S.rank)].n.toLowerCase()}, kèm Sắc phong và Ngọc ấn. Danh +${BAL.dh.hieu.danhG}.</p>`:""}`});log(`Được ban ${itm(k).n}${tt?`, ban hiệu ${tt}`:""}.`)}
  else log(`${p.name} được Hoàng thượng ban ${itm(k).n}${tt?`, ban hiệu ${tt}`:""}.`)}
 
 /* ================= NIGHTS ================= */
@@ -400,7 +400,7 @@ function giuBlocked(p){return rkOf(p)<=1&&(p.th<0||(has("hieuthao")&&p.th<netTh(
 PEND.night1=p=>{const E=S.emp,mood=BAL.night.mood[E.mood],go=b=>()=>{let s=p.q+b+mood+R(3),ex="";
   if(p.vp&&roll(BAL.rk.vpTake)){const n=vpItems(S).map(e=>(IT[e.k]||{}).n).join(", ");vpSeize(S);apply({danh:BAL.rl.j8.danhGo_2});s-=2;ex=`Hoàng thượng nhíu mày nhìn ${n}: “Phẩm vị gì mà dám dùng thứ này?” Đồ bị thu lại. Danh ${balSg(BAL.rl.j8.danhGo_2)}.`;log(ex)}
   pushFront(mkP("night2",{s,ex}),"Đêm thị tẩm")};
- return{who:pEmp(),t:`<p>Canh một, thái giám Kính sự phòng cởi xiêm ngoài, cuộn ngươi trong tấm chăn gấm thêu phượng, khiêng vào Dưỡng Hòa điện theo lệ cũ.</p><p>Màn vàng rủ thấp. Hoàng thượng đặt quyển sách xuống${E.mood>=2?", vẻ mệt mỏi":""}, nhìn ngươi.</p>`,o:[
+ return{who:pEmp(),t:`<p>Canh một, chăn gấm thêu phượng đưa ngươi vào Dưỡng Hòa điện.</p><p>Màn vàng rủ thấp. Hoàng thượng gác quyển sách${E.mood>=2?", day nhẹ thái dương":""}: “Lại đây.”</p>`,o:[
  {n:"Bàn thơ văn, cầm kỳ",fx:{},od:(has("trongtai")?3:S.tai>=60?1:0),x:nx(has("trongtai")?3:S.tai>=60?1:0,has("trongtai")?"ngài trọng tài, rất hợp":"",p),go:go(has("trongtai")?3:S.tai>=60?1:0)},
  {n:"Bàn chuyện thiên hạ",fx:{},od:(has("chamchinh")?3:-1),x:nx(has("chamchinh")?3:-1,has("chamchinh")?"ngài chăm chính sự, rất hợp":"ngài không thích phi tần bàn việc nước",p),go:go(has("chamchinh")?3:-1)},
  {n:"Rót rượu, nũng nịu",fx:{},od:(has("datinh")||has("mesac")?3:has("lanhlung")?-1:0),x:nx(has("datinh")||has("mesac")?3:has("lanhlung")?-1:0,has("datinh")||has("mesac")?"ngài đa tình, rất hợp":has("lanhlung")?"ngài lạnh lùng, dễ chán":"",p),go:go(has("datinh")||has("mesac")?3:has("lanhlung")?-1:0)},
@@ -458,10 +458,14 @@ function nightPP(p){if(p.s!=null)return p;const V=window.__nsVia;if(V&&V.via&&!p
 /* an over-rank piece she wears is taken when the night starts (the same roll as before, BAL.rk.vpTake) */
 function nightVp(p){if(!p.vpT||p.vpD)return;p.vpD=1;const n=vpItems(S).map(e=>(IT[e.k]||{}).n).join(", ");if(!n)return;vpSeize(S);apply({danh:BAL.rl.j8.danhGo_2});
  log(`Hoàng thượng nhíu mày nhìn ${n}: “Phẩm vị gì mà dám dùng thứ này?” Đồ bị thu lại. Danh ${balSg(BAL.rl.j8.danhGo_2)}.`)}
-function nightNote(p){const s=p.src;if(s==="nfsum")return "Thái giám Kính sự phòng chạy tới báo: Hoàng thượng đổi ý, ngự giá sang cung ngươi.";
- if(s==="ctnsum")return `Thái giám Kính sự phòng tới báo: Hoàng thượng nhớ ngươi đứng đầu ${(S.ctn&&S.ctn.t)||"hội thi"} hôm nay, đêm nay truyền ngươi thị tẩm.`;
+/* VOICE-SIEVE (owner OD 30/11 ~14:20Z): how the Kính sự phòng eunuch addresses her (jvoice kAddr: tiểu chủ / nương nương by rank) */
+function kspGoi(){try{return (typeof kAddr==="function"&&kAddr({srv:"m"},S).goi)||"tiểu chủ"}catch(e){return"tiểu chủ"}}
+window.kspGoi=kspGoi;
+/* the notice line of each summons (VOICE-SIEVE wording, OD 30/11 ~14:20Z: one messenger, 1–2 cổ ngữ lines, no dialogue) */
+function nightNote(p){const s=p.src,g=kspGoi();if(s==="nfsum")return `“Hoàng thượng đổi ý, ngự giá đang sang! Xin ${g} mau tắm gội nghênh giá.”`;
+ if(s==="ctnsum")return `“Hoàng thượng nhớ ${g} đứng đầu ${(S.ctn&&S.ctn.t)||"hội thi"} hôm nay. Đêm nay, truyền thị tẩm.”`;
  if(s==="am")return p.amT||"";
- if(s==="ksp"){let n="";try{n=typeof ldNightName==="function"?ldNightName():""}catch(e){}return `Kính sự phòng báo: ${n?`đêm ${n}`:"tối nay"} Hoàng thượng lật thẻ bài của ngươi.`}return ""}
+ if(s==="ksp"){let n="";try{n=typeof ldNightName==="function"?ldNightName():""}catch(e){}return `“${n?`Đêm ${n}, `:""}Hoàng thượng lật thẻ bài của ${g}. Canh một, xin ${g} tắm gội chờ giá.”`}return ""}
 /* «Xin ân» (law 2 merge of xin ân cho gia đình + xin tha nô tỳ + xin cho con, OD 30/11 ~13:50Z (B)): the game asks for the REAL person most
    in need right now (law 6b; the variant most useful to her, OD L2897) — a servant of hers in trouble, a son he neglects, her family when
    she is short of bạc, else her family. NPC consorts ask the same way for their own house (j75 npcPillow, law 1). */
@@ -492,8 +496,8 @@ PEND.night2=p=>{nightPP(p);const s=p.s,T=n2Known(),v=T[0],X=BAL.pillow,oT=t=>od(
  const st=()=>{if(p.src&&!p.go1){const f=NSTART[p.src]||nsDirect;if(!f())return false;p.go1=1}nightVp(p);return true};
  const go=f=>()=>{if(!st())return;if(p.src!=="am")nightFx(s);f()};/* a maid's night (jagmaid amMeNight) is not a consort night */const back={n:"Thôi",fx:{},go:()=>pushFront(mkP("night2",Object.assign({},p,{pick:null})),"Đêm thị tẩm")};
  const twGo=t=>go(()=>pillowDo(S,t,oT(t)));/* its named result line: jverdict (one sentence in her Sổ ghi) */
- if(p.pick==="tw"&&T.length)return{cls:"night",who:pEmp(),rpic:"img/act-thi-tham-noi-xau-h.webp",t:`<p class="past">Gối đầu, nửa đêm. Ngươi muốn nói xấu ai?</p>`,o:T.map(t=>({kgt:t,n:t.name,fx:{},x:n2SlX(oT(t)),go:twGo(t)})).concat([back])};
- const txt=s>=BAL.nightEnd.warm?"Ngài khẽ cười, kéo ngươi lại gần; ngọn nến đỏ chập chờn rồi lụi.":s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, rồi màn the khép lại.":"Ngài có vẻ xa cách. Đêm trôi qua lặng lẽ sau tấm màn vàng.";
+ if(p.pick==="tw"&&T.length)return{cls:"night",who:pEmp(),rpic:"img/act-thi-tham-noi-xau-h.webp",t:`<p class="past">Lời bên gối, nhắm vào ai?</p>`,o:T.map(t=>({kgt:t,n:t.name,fx:{},x:n2SlX(oT(t)),go:twGo(t)})).concat([back])};
+ const txt=s>=BAL.nightEnd.warm?"Ngài khẽ cười, kéo ngươi vào lòng. Rèm uyên ương buông, nến đỏ lụi dần.":s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, chẳng nói một lời.":"Ngài nằm quay lưng. Một tấc gối mà như cách cả sông Ngân.";/* VOICE-SIEVE wording */
  const nt=nightNote(p),hidP=p.src!=="am"&&S.preg&&S.hidden&&!S.fake&&!S.pregUnk;
  const O=[{n:"Tựa vai lắng nghe · nhẹ",fx:{},tier:"nhẹ",x:`thành: Sủng +${X.nhe.sung}, Ân tình +${X.nhe.an} · kèm: ngài kể chuyện lòng, ngươi biết thêm một điều ngài thích: ${chanceW(X.nhe.disc)}`,
    go:go(()=>{apply({sung:X.nhe.sung});S.an=cl(S.an+X.nhe.an,0,100);const k=roll(X.nhe.disc)&&discover();log(`Tựa vai lắng nghe: ngài nhớ tới ngươi, Sủng +${X.nhe.sung}, Ân tình +${X.nhe.an}${k?"; ngài kể chuyện lòng":""}.`)})}];
@@ -504,9 +508,9 @@ PEND.night2=p=>{nightPP(p);const s=p.s,T=n2Known(),v=T[0],X=BAL.pillow,oT=t=>od(
  if(v)O.push({n:"Thì thầm bên gối · nặng",fx:{},tier:"nặng",x:`${n2SlX(oT(v))} · chọn người: ${T.length>1?`${v.name} hay ${T.length-1} người khác ngươi biết`:v.name}`,go:()=>pushFront(mkP("night2",Object.assign({},p,{pick:"tw"})),"Đêm thị tẩm")});
  const ch=p.chT?String(p.chT).replace(/<p[^>]*>/g,"").replace(/<\/p>/g," ").trim():"";
  const hidW=S.preg&&S.hidden&&!S.fake&&!S.pregUnk&&p.src!=="am"?`<p class="past">Ngươi đang giấu thai: đêm nay có thể động thai (${chanceW(X.hid.mis)}); Kính sự phòng, thái y có thể biết (${chanceW(X.hid.see)}) thì mắc tội khi quân giấu thai.</p>`:"";
- return{cls:"night",who:pEmp(),t:`${nt?`<p>${nt}</p>`:""}${hidW}${ch?`<p class="past">${ch}</p>`:""}<p>${txt}</p><p class="past">Gối đầu, nửa đêm. Ngươi muốn nói gì?</p>`,o:O}};
+ return{cls:"night",who:pEmp(),t:`${nt?`<p>${nt}</p>`:""}${hidW}${ch?`<p class="past">${ch}</p>`:""}<p>${txt}</p><p class="past">Canh ba, ngài chưa ngủ. Một lời bên gối, nặng hơn trăm tờ tấu.</p>`,o:O}};
 window.NSTART=NSTART;window.nsDirect=nsDirect;window.pregShown=pregShown;window.nightHid=nightHid;window.n2Ask=n2Ask;window.n2AskDo=n2AskDo;window.n2AskO=n2AskO;
-PEND.giu=()=>{const o1=od(BAL.odb.j8.odO1_2+S.tamco/3),o2=od(BAL.odb.j8.odO2+S.an/2);return{who:pTH(),t:"<p>Sáng sớm, tổng quản Kính sự phòng quỳ ngoài điện hỏi theo lệ: “Giữ hay không giữ?”</p><p>Lời Thái hậu truyền xuống: phẩm vị thấp, không được giữ long thai.</p>",o:[
+PEND.giu=()=>{const o1=od(BAL.odb.j8.odO1_2+S.tamco/3),o2=od(BAL.odb.j8.odO2+S.an/2);return{who:pTH(),t:`<p>Tổng quản Kính sự phòng quỳ ngoài điện: “Thái hậu có lời, phẩm vị chưa tới thì không được giữ long thai. Theo lệ, nô tài xin hỏi: giữ, hay không giữ?”</p>`,o:[
  {n:"Cúi đầu tuân lệnh",fx:{th:5},x:"lần này không thể có thai"},
  {n:"Đút bạc xin giữ",fx:{bac:-40},x:`${word(o1)} · thành: được giữ long thai (nếu có) · hỏng: Thái hậu ${balSg(BAL.eff.j8.thGo)}`,go:()=>{if(roll(o1))night(S);else apply({th:BAL.eff.j8.thGo})}},
  {n:"Cầu xin Hoàng thượng",fx:{},x:`${word(o2)} · thành: được giữ long thai (nếu có) · hỏng: Sủng ${balSg(BAL.eff.j8.sungGo_2)}`,go:()=>{if(roll(o2))night(S);else apply({sung:BAL.eff.j8.sungGo_2})}}]}};

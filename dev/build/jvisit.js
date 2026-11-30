@@ -81,7 +81,7 @@ PEND.empnight=function(p){p=p||{};const V=B(),d=p0.call(this,Object.assign({o:od
  return d};
 /* the visit's night: the normal night cards (BAL.night), its own opening — no bath, no quilt */
 PEND.vnight=function(p){const d=PEND.night1({q:(p&&p.q)||B().q,vp:0});if(!d)return d;const E=S.emp;
- d.t=`<p>Cung nhân lui cả ra ngoài. Hoàng thượng cởi áo choàng, tự tay khép cửa, ngồi xuống bên án của ngươi.</p><p>Ngọn đèn ngươi vừa thắp soi chén rượu ấm${E&&E.mood>=2?"; ngài có vẻ mệt mỏi":""}. Đêm nay ngài nghỉ lại nơi này.</p>`;return d};
+ d.t=`<p>Cung nhân lui cả. Hoàng thượng tự tay khép cửa, ngồi xuống bên án của ngươi${E&&E.mood>=2?", vẻ mệt mỏi":""}.</p><p>Đêm nay ngài nghỉ lại nơi này.</p>`;return d};
 /* the visit's extras, once, right after the night itself (nightFx) */
 (function(){const n0=nightFx;nightFx=function(s){const vis=S&&S.visNight!=null&&day()-S.visNight<=1;const r=n0.apply(this,arguments);
  if(vis)try{S.visNight=null;visAfter()}catch(e){console.error("visit after",e)}return r}})();
