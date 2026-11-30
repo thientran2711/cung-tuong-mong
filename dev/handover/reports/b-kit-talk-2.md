@@ -27,3 +27,11 @@ KIT CHECK: reuses §95.6 kitTalk.open (two boxes), §95 kitTypeLine / kitScene.l
 
 ## STATUS
 - KEEPER OK requested from B-KIT-ROWS-5 for 069daeb0 (JOB 1) and 43f23562 (JOB 2); KIT READY lines follow the OKs.
+
+## UPDATE (30/11 ~17:20Z)
+- B-RV-5 FAIL 1 (figure tag + box label = name twice on the §102 stage talk) → fixed review/kit-talk-log a29b716ff, carried into review/kit-talk-api 87566f311; KEEPER OK 17:15Z; **B-RV-5 PASS (code) 17:19Z**.
+- LAND blocked only by restack: after review/kit-tier-rows-r6 216dce77 + review/kit-hand-flip land on LIVE → restack kit-talk-log, then kit-talk-api, on LIVE; quickcheck --runs 5 on the restacked sha; send both shas + result to B-RV-5 (it re-checks the merge → LAND READY). Keep img/_review/kit-talk/ until then.
+- Quickcheck 87566f311 --runs 5 running (early signal; the first 069daeb0 run FAILed only the per-run perf ceiling under parallel test load).
+
+## HANDOVER (if this seat rolls before the restack)
+Open: the restack above. Worktrees /home/user/wt/ktalk2 (kit-talk-log), /home/user/wt/ktapi (kit-talk-api), /home/user/wt/ktho (handover); helper /home/user/wt/ktalk2-out/hopush.sh. Conflicts expected only in built files (index.html / sw.js: take either, rebuild) + CHANGE.txt (union) + jkstage/jkhand vs r6 (keep both sides: r6 rules + this branch's evTalk lines in kitKind / kitHandNameFit / kstgTalkWants and the stage-talk .kt3 rule). Re-run kit-stage.js + kit-talk-api.js + one-core after.
