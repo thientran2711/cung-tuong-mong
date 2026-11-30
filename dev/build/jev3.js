@@ -14,25 +14,49 @@
        the result log names the variant. Every way stays as a variant; «Ra lệnh phòng bị» (a door to a 2nd card = a multi-step chain, law 2) leaves these cards
        and stays on the servant row «Phòng bị» (j70 staffHTML) and the threat card's NHẸ variant list is unchanged otherwise.
    BAL.ev3.on = the switch (mutant MUT=ev3off in the scan must FAIL). No number is typed here (law 4): costs / odds are the ways' own. */
-BAL.ev3={on:true,max:3};
+/* EV-CHOICE3-2 (RV-D-2 FAIL 1–3): purseCap = the share of her purse above which the auto-pick never takes a bạc road while a non-bạc road of the same
+   tier is payable (FOREMAN D ruling under OD L2897 «most useful to her»: usefulness = odds weighed against the share of her purse, not odds alone; law 4) */
+BAL.ev3={on:true,max:3,purseCap:.5};
 function ev3On(){return !!(BAL.ev3&&BAL.ev3.on)}
 const ev3Pl=n=>String(n==null?"":n).replace(/<[^>]*>/g,"").trim();
 const EV3_TW=", không dùng bạc",EV3_ALT="Nhờ người quen lo liệu, không dùng bạc";
-function ev3IsTwin(c){if(!c)return false;const n=ev3Pl(c.n);return !!(c.twin||c.alt67||n===EV3_ALT||n.endsWith(EV3_TW)||ev3IsLater(c))}
+function ev3IsTwin(c){if(!c||c.__ev3r)return false;const n=ev3Pl(c.n);return !!(c.twin||c.alt67||n===EV3_ALT||n.endsWith(EV3_TW)||ev3IsLater(c))}
 /* the «later» roads of a bạc way (jstory (2)): «<way>: nhận lời, lo liệu trong N» (pledge, pl67) and, once pledged, «Để sau, còn lo liệu» — the same way, paid later */
 const EV3_PL=/: nhận lời, lo liệu trong /,EV3_LATER="Để sau, còn lo liệu";
 function ev3IsLater(c){if(!c)return false;const n=ev3Pl(c.n);return !!(c.pl67||c.ev3later||EV3_PL.test(n)||n===EV3_LATER)}
 /* can she pay this road now (its own cost, its own lock) */
-function ev3Can(c){if(!c||c.off||!S)return false;const f=c.fx||{};if(f.bac&&S.bac+f.bac<0)return false;if(f.suc&&(S.suc||0)+f.suc<0)return false;return true}
+/* the Bạc a road takes: its fx, or a price its own go charges (ev3bac: e.g. «Dò la» pays actBac inside runAct) */
+function ev3BacOf(c){const f=(c&&c.fx)||{};return Math.max(f.bac<0?-f.bac:0,(c&&c.ev3bac)||0)}
+function ev3Can(c){if(!c||c.off||!S)return false;const f=c.fx||{};if(ev3BacOf(c)>(S.bac||0))return false;if(f.suc&&(S.suc||0)+f.suc<0)return false;return true}
 function ev3Od(c){const v=c&&(c.od!=null?c.od:c.p);return typeof v==="number"?v:100}
 /* the share of her own purse a road takes (Bạc road vs Sức road): lighter = better for her */
-function ev3Load(c){const f=(c&&c.fx)||{};let x=0;if(f.bac<0)x+=-f.bac/Math.max(1,S.bac||0);if(f.suc<0)x+=-f.suc/Math.max(1,S.suc||0);return x}
-function ev3Best(L){const ok=L.filter(ev3Can),P=ok.length?ok:L;let b=P[0];for(const c of P.slice(1)){const d=ev3Od(c)-ev3Od(b);if(d>0||(d===0&&ev3Load(c)<ev3Load(b)))b=c}return b}
+function ev3Load(c){const f=(c&&c.fx)||{};let x=0;const b=ev3BacOf(c);if(b>0)x+=b/Math.max(1,S.bac||0);if(f.suc<0)x+=-f.suc/Math.max(1,S.suc||0);return x}
+/* a bạc road that takes more than BAL.ev3.purseCap of her purse, while a payable road without bạc stands in the same tier: never auto-picked */
+function ev3Heavy(c,L){const b=ev3BacOf(c);return b>0&&b>(BAL.ev3.purseCap!=null?BAL.ev3.purseCap:1)*Math.max(0,S.bac||0)&&L.some(x=>x!==c&&ev3Can(x)&&!ev3BacOf(x))}
+function ev3Ok(c,L){return ev3Can(c)&&!ev3Heavy(c,L)}
+function ev3Best(L){const ok=L.filter(c=>ev3Ok(c,L)),P=ok.length?ok:L.filter(ev3Can).length?L.filter(ev3Can):L;let b=P[0];for(const c of P.slice(1)){const d=ev3Od(c)-ev3Od(b);if(d>0||(d===0&&ev3Load(c)<ev3Load(b)))b=c}return b}
+/* LAW 2 «a bạc road always has another road of matching tier» (RV-D-2 #1): a tier whose every variant costs Bạc gets the jstory twin of each —
+   «…, không dùng bạc»: the SAME act and result, the Bạc paid as Sức by the ONE bạc→Sức rule of THAT tier (twinC / twinSuc: BAL.bacTuan + BAL.altK.sucMax[t]),
+   built the way twin6 builds a composed card's twin (the same c6 spec, only the cost changes). A road whose own go charges the Bạc (ev3bac: «Dò la» → runAct spy)
+   keeps its act: the Sức is paid instead and the act's own charge is covered, so no Bạc moves (the same as twinNpc does for an NPC). */
+function ev3IsBac(c){return ev3BacOf(c)>0}
+function ev3Twin(v,t){try{if(!v||!ev3IsBac(v)||typeof twinN!=="function"||typeof twinSuc!=="function")return null;const b=ev3BacOf(v),sc=twinSuc(-b,null,t==null?null:t),nm=ev3Pl(v.n),sp=v.__s;
+ let o;if(sp&&typeof ch70==="function"&&!v.ev3bac&&v.go===sp.go0){const x=Object.assign({},sp.s,{c:twinC(sp.s.c||{},null,t==null?null:t)});o=ch70(twinN(nm),x)}
+ else{const g0=v.go,fb=v.fx&&v.fx.bac<0?-v.fx.bac:0,cb=v.ev3bac||0;const fx=Object.assign({},v.fx||{});delete fx.bac;fx.suc=(fx.suc||0)-sc;
+  o=Object.assign({},v,{n:twinN(nm),fx,ev3bac:0,x:String(v.x||"").replace(/(kèm: )?Bạc -\d+(, )?/g,"").replace(/ · $/,""),
+   go:function(){const b0=S.bac||0;if(cb)S.bac=b0+cb;let r;try{r=g0?g0.apply(this,arguments):undefined}finally{if(cb&&(S.bac||0)>=b0+cb)S.bac=(S.bac||0)-cb}return r}})}
+ o.ev3tw=1;if(t!=null)o.tier=t;return o}catch(e){console.error("ev3Twin",e);return null}}
+function ev3Tw(L,t){if(!L.length||!L.every(ev3IsBac))return L;return L.concat(L.map(v=>ev3Twin(v,t)).filter(Boolean))}
+/* (re-pick at DRAW, RV-D-2 #2): every tier / fold button keeps its variant list + pick on itself (__ev3r, not saved, not copied); j3 showModal → ev3Fold re-runs the pick
+   from her state at the moment the card is drawn — a held card never shows a locked bạc road while a payable one sits in the same button */
+function ev3Keep(o,r){try{Object.defineProperty(o,"__ev3r",{value:r,configurable:true,writable:true,enumerable:false})}catch(e){}return o}
+function ev3Rebuild(r){try{return r.fold?ev3FoldOut(r.L):ev3Tier(r.name,r.tier,r.L,r.pick,true)}catch(e){console.error("ev3Rebuild",e);return null}}
+function ev3Repick(m){if(!m||!Array.isArray(m.opts)||!m.opts.some(o=>o&&o.__ev3r))return false;m.opts=m.opts.map(o=>{if(!o||!o.__ev3r)return o;const n=ev3Rebuild(o.__ev3r);return n||o});return true}
 /* the variant that ran is named in the result (OD L2897) */
 function ev3Name(o,v,tier,vars){const g0=v.go,nm=ev3Pl(v.n);o.ev3={tier:tier==null?null:tier,pick:nm,vars:vars.map(x=>ev3Pl(x.n))};
  o.go=function(){try{if(vars.length>1)log(`<span class="past">Ngươi liệu theo cách: ${nm}.</span>`)}catch(e){}return g0?g0.apply(this,arguments):undefined};return o}
 /* (A) fold every bạc twin into its way's button (in place: the way's index is kept, the twins after it leave the list) */
-function ev3Fold(m){try{if(!ev3On()||!m||!Array.isArray(m.opts)||m.__ev3o===m.opts)return m;const O=m.opts;if(!O.some(ev3IsTwin)){let R=O;try{R=ev3Hand(m,O)}catch(e){console.error("ev3Hand",e)}if(R!==O){m.opts=R;m.__ev3n=O.length;try{Object.defineProperty(m,"__ev3src",{value:O,configurable:true,writable:true,enumerable:false})}catch(e){}}m.__ev3o=m.opts;return m}
+function ev3Fold(m){try{if(!ev3On()||!m||!Array.isArray(m.opts))return m;const rp=ev3Repick(m);if(rp&&!m.opts.some(ev3IsTwin)){m.__ev3o=m.opts;return m}if(!rp&&m.__ev3o===m.opts)return m;const O=m.opts;if(!O.some(ev3IsTwin)){let R=O;try{R=ev3Hand(m,O)}catch(e){console.error("ev3Hand",e)}if(R!==O){m.opts=R;m.__ev3n=O.length;try{Object.defineProperty(m,"__ev3src",{value:O,configurable:true,writable:true,enumerable:false})}catch(e){}}m.__ev3o=m.opts;return m}
  const base=O.map(()=>null),twinOf=O.map(()=>[]);const byName={};O.forEach((c,i)=>{if(!ev3IsTwin(c))byName[ev3Pl(c.n)]=i});
  const loose=[];O.forEach((c,i)=>{if(!ev3IsTwin(c))return;let b=c.ev3b!=null&&O[c.ev3b]&&!ev3IsTwin(O[c.ev3b])?c.ev3b:null;const n=ev3Pl(c.n);if(b==null&&n.endsWith(EV3_TW)&&byName[n.slice(0,-EV3_TW.length)]!=null)b=byName[n.slice(0,-EV3_TW.length)];
   if(b==null&&EV3_PL.test(n)){const k=n.split(EV3_PL)[0];if(byName[k]!=null)b=byName[k]}if(b==null&&n===EV3_LATER){try{const P=typeof pl67==="function"?pl67():null;if(P&&P.i!=null&&O[P.i]&&!ev3IsTwin(O[P.i]))b=P.i}catch(e){}}if(b==null){loose.push(i);return}base[i]=b;twinOf[b].push(i)});
@@ -40,15 +64,20 @@ function ev3Fold(m){try{if(!ev3On()||!m||!Array.isArray(m.opts)||m.__ev3o===m.op
  const free=O.map((c,i)=>i).filter(i=>!ev3IsTwin(O[i])&&O[i].fx&&O[i].fx.bac<0&&!twinOf[i].some(j=>!ev3IsLater(O[j])));/* a way that has only its pledge still takes its Sức road */loose.forEach((i,k)=>{const b=free[k];if(b!=null){base[i]=b;twinOf[b].push(i)}});
  const out=[];O.forEach((c,i)=>{if(ev3IsTwin(c)&&base[i]!=null)return;if(ev3IsTwin(c)){out.push(c);return}const L=[c].concat(twinOf[i].map(j=>O[j]));if(L.length<2){out.push(c);return}
   /* now-roads first (the way, its Sức twin): the one she can pay, best for her; a «later» road (pledge / để sau) only when no now-road is payable */
-  const now=L.filter(x=>!ev3IsLater(x)),lat=L.filter(ev3IsLater);const v=now.some(ev3Can)||!lat.length?ev3Best(now.length?now:L):lat[0];out.push(ev3Name(Object.assign({},v,{twin:0,alt67:0}),v,null,L))});
+  out.push(ev3FoldOut(L))});
  let R=out;try{R=ev3Hand(m,out)}catch(e){console.error("ev3Hand",e)}m.opts=R;m.__ev3o=R;m.__ev3n=O.length;try{Object.defineProperty(m,"__ev3src",{value:O,configurable:true,writable:true,enumerable:false})}catch(e){}}catch(e){console.error("ev3Fold",e)}return m}
+function ev3FoldOut(L){const now=L.filter(x=>!ev3IsLater(x)),lat=L.filter(ev3IsLater);const v=now.some(ev3Can)||!lat.length?ev3Best(now.length?now:L):lat[0];return ev3Keep(ev3Name(Object.assign({},v,{twin:0,alt67:0}),v,null,L),{fold:1,L})}
 /* (B) one tier button from its real variants: name = the tier's act, face = the variant that runs now */
-function ev3Tier(name,tier,vars,pick){const L=(vars||[]).filter(Boolean);if(!L.length)return null;let v=null;try{v=pick?pick(L):null}catch(e){v=null}if(!v||!L.includes(v))v=ev3Best(L);
+function ev3Tier(name,tier,vars,pick,kept){let L=(vars||[]).filter(Boolean);if(!L.length)return null;if(!kept)L=ev3Tw(L,tier);let v=null;try{v=pick?pick(L):null}catch(e){v=null}
+ /* the hand pick names the best road by the matter; it never hands her a road she cannot pay, nor a heavy bạc road while a payable non-bạc one stands (purseCap) */
+ if(!v||!L.includes(v)||!ev3Ok(v,L)){const tw=v&&typeof twinN==="function"&&L.find(x=>x.ev3tw&&ev3Pl(x.n)===ev3Pl(twinN(ev3Pl(v.n))));v=tw&&ev3Ok(tw,L)?tw:ev3Best(L)}
  /* name null = a SPOKEN line (selection answers): the button keeps the line she says (the variant), the tier rides on o.tier */
- const o=name==null?Object.assign({},v,{tier}):Object.assign({},v,{n:name,tier,x:ev3Pl(v.n)===name?v.x:[ev3Pl(v.n),v.x||""].filter(Boolean).join(" · ")});return ev3Name(o,v,tier,L)}
+ const o=name==null?Object.assign({},v,{tier}):Object.assign({},v,{n:name,tier,x:ev3Pl(v.n)===name?v.x:[ev3Pl(v.n),v.x||""].filter(Boolean).join(" · ")});
+ /* the kit draws a j67 line (story / PEND cards) before x: the variant's name leads its «thành» there too, so the face names the road that will run (law 3) */
+ if(name!=null&&v.j67&&ev3Pl(v.n)!==name){const j=String(v.j67);o.j67=/thành: /.test(j)?j.replace(/thành: /,`thành: ${ev3Pl(v.n)}, `):j+` · thành: ${ev3Pl(v.n)}`}return ev3Keep(ev3Name(o,v,tier,L),{name,tier,L,pick})}
 /* j70: numeric odds on every way (pick by odds), read from its own p (law 4: the way's own number) */
-(function(){if(typeof ch70!=="function")return;const c0=ch70;ch70=function(n,s){const o=c0.apply(this,arguments);try{if(o&&s&&s.p!=null)o.p=oddsCl(Math.round(s.p))}catch(e){}return o}})();
-(function(){if(typeof optsSeen70!=="function")return;const o0=optsSeen70;optsSeen70=function(p){const O=o0.apply(this,arguments);try{if(!ev3On()||!Array.isArray(O)||O.length<=BAL.ev3.max)return O;
+(function(){if(typeof ch70!=="function")return;const c0=ch70;ch70=function(n,s){const o=c0.apply(this,arguments);try{if(o&&s&&s.p!=null)o.p=oddsCl(Math.round(s.p));/* its spec, for its law-2 twin (ev3Twin) */if(o&&typeof o==="object")Object.defineProperty(o,"__s",{value:{s:s||{},go0:o.go},configurable:true,writable:true,enumerable:false})}catch(e){}return o}})();
+(function(){if(typeof optsSeen70!=="function")return;const o0=optsSeen70;optsSeen70=function(p){const O=o0.apply(this,arguments);try{if(!ev3On()||!Array.isArray(O)||(O.length<=BAL.ev3.max&&!O.some(ev3IsBac)))return O;
  const f=re=>O.find(c=>re.test(ev3Pl(c.n)));const de=f(/^Đề phòng:/),th=f(/^Xin Thái hậu che chở/),mk=f(/^Mặc kệ/),dt=f(/^Cho người dò tiếp/),ch=f(/^Chặn từ gốc:/),tg=f(/^Tố giác/),tr=f(/^Lấy kế trả kế/),xk=f(/^Xui khiến/);
  const mine=()=>{try{return j70().pl.filter(x=>x.t==="me"&&!x.end).length}catch(e){return 1}};
  /* NHẸ «Giữ mình»: guard this plot (Đề phòng) · many plots on her → the Thái hậu's shield (3 tuần, every plotter) · nothing she can pay → wait and rest (Sức +) */
@@ -59,15 +88,16 @@ function ev3Tier(name,tier,vars,pick){const L=(vars||[]).filter(Boolean);if(!L.l
  const acc=()=>{try{return typeof accOK==="function"&&accOK(S,pa70(p))}catch(e){return false}};
  const nang=ev3Tier("Phản đòn",2,[tg,tr,xk],L=>tg&&acc()&&ev3Od(tg)>=ev3Od(tr||tg)?tg:tr&&!ev3Can(tr)&&xk&&ev3Can(xk)?xk:tr||xk||tg);
  const R=[nhe,vua,nang].filter(Boolean);return R.length?R:O}catch(e){console.error("ev3 seen70",e);return O}}})();
-(function(){if(typeof optsAft70!=="function")return;const o0=optsAft70;optsAft70=function(p){const O=o0.apply(this,arguments);try{if(!ev3On()||!Array.isArray(O)||O.length<=BAL.ev3.max)return O;
+(function(){if(typeof optsAft70!=="function")return;const o0=optsAft70;optsAft70=function(p){const O=o0.apply(this,arguments);try{if(!ev3On()||!Array.isArray(O)||(O.length<=BAL.ev3.max&&!O.some(ev3IsBac)))return O;
  const f=re=>O.find(c=>re.test(ev3Pl(c.n)));const nu=f(/^Nuốt giận/),tx=f(/^Tra xét/),gi=f(/^Giao /),tg=f(/^Tố giác/);
  /* VỪA «Truy kẻ chủ mưu»: the traitor in her palace is known (traced) → hand her over; else trace on */
  const R=[ev3Tier("Nuốt giận, đợi thời",0,[nu]),ev3Tier("Truy kẻ chủ mưu",1,[tx,gi],L=>gi&&p&&p.dig?gi:tx||gi),ev3Tier(tg?ev3Pl(tg.n):"Tố giác",2,[tg])].filter(Boolean);return R.length?R:O}catch(e){console.error("ev3 aft70",e);return O}}})();
-(function(){if(typeof thrOpts70!=="function")return;const o0=thrOpts70;thrOpts70=function(v){const O=o0.apply(this,arguments);try{if(!ev3On()||!Array.isArray(O)||O.length<=BAL.ev3.max)return O;
+(function(){if(typeof thrOpts70!=="function")return;const o0=thrOpts70;thrOpts70=function(v){const O=o0.apply(this,arguments);try{if(!ev3On()||!Array.isArray(O)||(O.length<=BAL.ev3.max&&!O.some(ev3IsBac)))return O;
  /* (the seen card's splice, j70 «the 'seen' dialog also offers…», reads «Xin Thái hậu…» by name from here: the VỪA button keeps that name, so it still finds it) */
  const f=re=>O.find(c=>re.test(ev3Pl(c.n)));const tm=f(/^Tránh mặt/),nh=f(/^Nhờ .* để ý/),th=f(/^Xin Thái hậu che chở/),dl=f(/^Dò la/),tg=f(/^Tố giác/);
+ /* «Dò la» pays its Bạc inside runAct spy (actBac, jecon): its price is a Bạc cost for the pick and for law 2 */try{if(dl&&typeof actBac==="function")dl.ev3bac=actBac("spy",S,v)}catch(e){}
  /* NHẸ «Giữ mình»: a friend who watches for her (when she has one) · else keep away from her · VỪA «Xin Thái hậu che chở» · NẶNG «Ra đòn trước»: accuse (proof enough) else spy for proof */
- const R=[ev3Tier("Giữ mình",0,[nh,tm],L=>nh||tm),ev3Tier("Xin Thái hậu che chở",1,[th]),ev3Tier("Ra đòn trước",2,[tg,dl],L=>tg||dl)].filter(Boolean);return R.length?R:O}catch(e){console.error("ev3 thr70",e);return O}}})();
+ const R=[ev3Tier("Giữ mình",0,[nh,tm],L=>nh||tm),ev3Tier("Xin Thái hậu che chở",1,[th]),ev3Tier("Ra đòn trước",2,[tg,dl],L=>tg&&ev3Can(tg)?tg:dl)].filter(Boolean);return R.length?R:O}catch(e){console.error("ev3 thr70",e);return O}}})();
 /* j67 hồi: the card's ways carry the twin flag and their way's index (opts67 appends ALT67 / altOf67 after the hồi's ways; the hand ALT67 routes have their own names) */
 (function(){if(typeof PEND==="undefined"||!PEND.j67)return;const p0=PEND.j67;PEND.j67=function(p){const d=p0.apply(this,arguments);try{if(!d||!Array.isArray(d.o)||typeof opts67!=="function")return d;const A=th67(p.t);if(!A)return d;const b=beatDef67(A,p.b);if(!b)return d;const O=opts67(A,b);if(O.length!==d.o.length)return d;
  const silver=O.map((o,i)=>i).filter(i=>!O[i].alt67&&O[i].c&&O[i].c.bac<0),alt=O.map((o,i)=>i).filter(i=>O[i].alt67);
@@ -110,8 +140,8 @@ function ev3Selx(X,O){const rk={"+":2,"":1,"−":0};
    her family's side first (rgFam), else the Tể tướng when her purse holds less than his gift (his own w.bac), else the Thái hậu. The button keeps the side's own name. */
 (function(){if(typeof PEND==="undefined"||!PEND.rg)return;const p0=PEND.rg;PEND.rg=function(pp){const d=p0.apply(this,arguments);try{if(!ev3On()||!d||!Array.isArray(d.o))return d;const m={opts:d.o};if(ev3Count(m)<=BAL.ev3.max)return d;
  const f=re=>d.o.find(c=>re.test(ev3Pl(c.n)));const ng=f(/^Đứng ngoài/),em=f(/^Theo Hoàng thượng/),th=f(/^Theo Thái hậu/),q=d.o.find(c=>/^Theo /.test(ev3Pl(c.n))&&c!==em&&c!==th);if(!ng||!em||!th||!q)return d;
- const fam=(()=>{try{return rgFam()}catch(e){return null}})();const rest=d.o.filter(c=>![ng,em,th,q].includes(c));
- d.o=[ev3Tier(null,0,[ng]),ev3Tier(null,1,[em]),ev3Tier(null,2,[th,q],()=>fam==="th"?th:fam==="quyen"?q:(S.bac||0)<((q.w&&q.w.bac)||0)?q:th)].concat(rest)}catch(e){console.error("ev3 rg",e)}return d}})();
+ const fam0=()=>{try{return rgFam()}catch(e){return null}};const rest=d.o.filter(c=>![ng,em,th,q].includes(c));
+ d.o=[ev3Tier(null,0,[ng]),ev3Tier(null,1,[em]),ev3Tier(null,2,[th,q],()=>{const fam=fam0();return fam==="th"?th:fam==="quyen"?q:(S.bac||0)<((q.w&&q.w.bac)||0)?q:th})].concat(rest)}catch(e){console.error("ev3 rg",e)}return d}})();
 /* the buttons a card really shows: its options less the one the kit draws as the ✕ (j3 showModal: kitCancelIx) */
 function ev3Count(m){if(!m||!Array.isArray(m.opts))return 0;let cx=-1;try{cx=typeof kitCancelIx==="function"?kitCancelIx(m):-1}catch(e){}return m.opts.length-(cx>=0?1:0)}
 /* (C) HAND-WRITTEN j68 situations with 4 ways (scan: dev/test/ev-choice3-scan.js, whole EV6 family) — grouped by the same result kind, ONE button per group,
@@ -125,8 +155,8 @@ const EV3_HAND={
    (the first way: she receives the guest) → one button; the tea road runs when it stands better (its own odds), else the plain way keeps the tea */
 function ev3Hand(m,O){const pid=m&&m.pid;if(!pid||O.length-(ev3Cx(m,O)>=0?1:0)<=BAL.ev3.max)return O;
  const tea=O.findIndex(c=>/^Pha .+ mời khách$/.test(ev3Pl(c.n)));
- if(tea>0&&/^e68/.test(pid)){const L=[O[0],O[tea]];const v=ev3Od(O[tea])>ev3Od(O[0])?O[tea]:O[0];const R=O.slice();R[0]=ev3Name(Object.assign({},v),v,0,L);R.splice(tea,1);return R}
+ if(tea>0&&/^e68/.test(pid)){const a=O[0],b=O[tea];const R=O.slice();R[0]=ev3Tier(null,0,[a,b],L=>ev3Od(b)>ev3Od(a)&&ev3Can(b)?b:a);R.splice(tea,1);return R}
  const G=EV3_HAND[pid];if(!G)return O;const used=new Set(),R=[];
- for(const [t,res,pk] of G){const L=O.filter(c=>!used.has(c)&&res.some(r=>r.test(ev3Pl(c.n))));if(!L.length)continue;L.forEach(c=>used.add(c));let v=null;try{v=pk?pk(L,m):null}catch(e){}if(!v)v=ev3Best(L);R.push(L.length>1?ev3Name(Object.assign({},v,{tier:t}),v,t,L):Object.assign(L[0],{tier:t}))}
+ for(const [t,res,pk] of G){const L=O.filter(c=>!used.has(c)&&res.some(r=>r.test(ev3Pl(c.n))));if(!L.length)continue;L.forEach(c=>used.add(c));R.push(ev3Tier(null,t,L,pk?(X=>pk(X,m)):null))}
  return R.concat(O.filter(c=>!used.has(c)))}
 function ev3Cx(m,O){try{return typeof kitCancelIx==="function"?kitCancelIx({opts:O,mustChoose:m&&m.mustChoose}):-1}catch(e){return -1}}
