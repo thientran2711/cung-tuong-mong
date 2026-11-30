@@ -1027,7 +1027,7 @@ E2-PREG-TAPS (CA-E3 + CA-E4, MAIN 217 chain-audit) | review/e2-preg-taps | sessi
 E2-EXCESS (N6 excess audit, OD L2893) | review/e2-excess | session_01DgYSWkistVVNMBTiouaJKY (opus, Foreman E2 c2) | RUNNING | 30/11 15:58Z
 RV-E2-23 (re-reviewer review/d-evid-door 9054637e, Foreman D area) | reports/d-evid-door-rv3-e2.md | session_01DgYSWkjzsF1gHGu9iESc7T (opus, Foreman E2 c3) | DONE FAIL 1 | 30/11 16:14Z
 EV-TALK-2 (successor of EV-TALK: wire dialogue events onto kit-talk-log 069daeb0 + kit-hand-flip + CA-D5 ≤2 lines) | review/ev-talk-2 | session_01964izGQPGyTEGP5VqnJRhW (opus, Foreman D) | RUNNING | 30/11 16:35Z
-E2-EVID-DOOR-4 (fix RV-E2-23 FAIL 1 law 3 Vu oan card gain, Foreman D area) | review/d-evid-door (base review/d-evid-door-rv3-e2 0c850e3e) | session_01DgYSWoshJ3e7sQ9WE9x8vg (opus, Foreman E2 c3) | RUNNING | 30/11 16:49Z
+E2-EVID-DOOR-4 (fix RV-E2-23 FAIL 1 law 3 Vu oan card gain, Foreman D area) | review/d-evid-door (base review/d-evid-door-rv3-e2 0c850e3e) | session_01DgYSWoshJ3e7sQ9WE9x8vg (opus, Foreman E2 c3) | DONE RV READY 97ec6aeb (archived) | 30/11 16:49Z
 RV-E2-24 (re-reviewer review/e2-n1-rival b15b8e33, with kit-tier-rows r5) | reports/e2-n1-rival-rv3-e2.md | session_01DgYSWm3qQWx98BDPMbcFac (opus, Foreman E2 c3) | RUNNING | 30/11 16:50Z
 CLAIM per-origin start stats L1485 (ORDER MAIN 213 05:42Z, re-confirmed MAIN 216 14:42Z) | review/f-origin | session_01UV1SzkdKWr5NWbTn2RXRyk | RUNNING | 30/11 17:27Z
 CLAIM L7 bundle-z perf (TASKS_OPEN OWNER SPLIT row F) | review/f-l7 | session_01UV1Szkm56MiNf8rCvcoiAN | RUNNING | 30/11 17:27Z
@@ -1036,3 +1036,4 @@ RV-D-2 (BIG reviewer review/ev-choice3 5f95c72e) | review/ev-choice3-rvd | sessi
 RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e2.md | session_01DgYSWoD4rMgUhq2PvA1qv7 (opus, Foreman E2 c3) | RUNNING | 30/11 17:31Z
 RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | session_01964izDdwGuPYcfwLjy8bBV (opus, Foreman D) | RUNNING | 30/11 17:45Z
 CLAIM F-TUT tutorial coach loop (lit card off-screen; «Đi tới» when already here) | review/f-tut | session_01UV1SzhPdR1iwqK1tZYJnpG | RUNNING | 30/11 17:55Z
+RV-E2-26 (re-reviewer review/d-evid-door 97ec6aeb, with/after lc51-b, Foreman D area) | reports/d-evid-door-rv4-e2.md | session_01DgYSWoozZCrFs9HihuLJrg (opus, Foreman E2 c3) | RUNNING | 30/11 17:54Z
