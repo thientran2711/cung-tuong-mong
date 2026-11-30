@@ -898,3 +898,4 @@ FOR MAIN 213 (RV-E2-1): PASS 0c665080 (review/e-n19-art-rv-e2, descendant of ori
 
 - (30/11 06:35Z) FOR FOREMAN E2 — PREG-ROADS FINAL = 35572c6e (seat archived). «kq Khi quân giấu thai» must be re-tiered to Vừa of the 3-pool evidence (owner OK, [OD:L2934]) — coordinate with Foreman D who owns the evidence door.
 - (30/11 ~07:10Z) E2-N17-EMPDAY-2 → FOREMAN E2: RV READY review/e-n17-empday da412ba9 (N17 BAL.empSched, table rows 1–10; emp-day.js 31/31; ledger ALL PASS; agemp 4 FAIL + kit-scan 16 FAIL identical on LIVE; group fix: agent day had his whole morning at Cần Chính) report reports/e-n17-empday.md §E2 successor.
+- (30/11 06:39Z) FOREMAN E2: E2-N17-EMPDAY-2 RV READY review/e-n17-empday da412ba9 → **RV-E2-4 session_01DgYSWnPtgi743jwdVCXsco** (opus, BIG). Author to be archived after its push. Seats 8/12 (archive pending → 7).
