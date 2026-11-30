@@ -77,7 +77,25 @@ function twinNpc(v,loss,rk,t){if(!twinOn()||!loss||!(loss.bac>0)||(v&&v.bac||0)>
 /* j67 hồi ways carry no tier field: the tier of a bạc way = its place among the hồi's bạc ways by Bạc (cheapest = NHẸ, ties keep the
    hồi's order, a 4th and later = NẶNG); a hồi with ONE bạc way has nothing to rank → no tier (the whole span, as before) */
 function tier67(sil){if(sil.length<2)return sil.map(()=>null);const ix=sil.map((o,i)=>i).sort((a,b)=>(-sil[a].c.bac)-(-sil[b].c.bac)||a-b);const top=[].concat(BAL.altK.sucMax).length-1,t=[];ix.forEach((i,r)=>t[i]=Math.min(top,r));return t}
-(function(){const o0=opts67;opts67=function(A,b){let L=o0.apply(this,arguments);try{if(!v267()||!A||!b||!Array.isArray(L))return L;
+/* E2-EV-TIER7 law-2 guard (ONE FLAT SET ≤3 + «look-alike buttons with the same result kind merge» + L2897 «outcome details KEPT; the game picks
+   the variant best for her»): a hồi that shows MORE than 3 ways (79 hand-written road hồi: 4–6) shows 3 buttons. The two most alike ways (same
+   ending, same stance flag, shared Được / Tốn kinds; ties: the nearer pair in the hồi's order) join, again until 3 are left; each joined group is ONE
+   button = the variant best for her when the hồi is first shown (every Tốn payable, then a road to a «win» ending, then the best odds, then the lighter
+   Tốn, then a random one of the equal variants), kept on the thread
+   (A.mg[beat]) so the face, the tap and a reload read the same way; the other variants stay real (another life / another moment shows them). */
+function mgSim67(x,y){const ks=o=>Object.keys(o||{});const sh=(p,q)=>ks(p).filter(k=>ks(q).includes(k)).length;
+ return (JSON.stringify(x.e||null)===JSON.stringify(y.e||null)?3:0)+((x.f||"")===(y.f||"")?2:0)+sh(x.w,y.w)+sh(x.c,y.c)}
+function mg67(A,b,L){if(!BAL.mg67||L.length<=BAL.mg67.max)return L;const bid=beatId67(A,b);A.mg=A.mg||{};const sig=L.map(o=>plain(String(typeof o.n==="function"?"":o.n||""))).join("|");
+ let K=A.mg[bid];if(!K||K.sig!==sig){let G=L.map((o,i)=>[i]);while(G.length>BAL.mg67.max){let best=null;
+   for(let p=0;p<G.length;p++)for(let q=p+1;q<G.length;q++){let v=0;for(const i of G[p])for(const j of G[q])v=Math.max(v,mgSim67(L[i],L[j]));if(!best||v>best[0]||v===best[0]&&q-p<best[2]-best[1])best=[v,p,q]}
+   G[best[1]]=G[best[1]].concat(G[best[2]]);G.splice(best[2],1)}
+  const pick=g=>{const pay=o=>Object.entries(o.c||{}).every(([k,v])=>!(v<0)||k==="bac"||(S[k]==null)||(S[k]+v>=0));const od=o=>{try{const x=typeof o.o==="function"?o.o(A):o.o;return x==null?80:+x||0}catch(e){return 0}};const ton=o=>Object.values(o.c||{}).reduce((t,v)=>t+Math.abs(v<0?v:0),0);
+   const win=o=>[].concat(o.e||[]).includes("win")?1:0;const rnd=g.map(()=>Math.random());/* equal variants: a random one, kept on the thread (another life shows another) */
+   return g.map((i,x)=>[i,rnd[x]]).sort(([i,ri],[j,rj])=>(pay(L[j])-pay(L[i]))||(win(L[j])-win(L[i]))||(od(L[j])-od(L[i]))||(ton(L[i])-ton(L[j]))||(ri-rj))[0][0]};
+  K=A.mg[bid]={sig,k:G.map(pick).sort((x,y)=>x-y),g:G}}
+ return K.k.map(i=>Object.assign({},L[i],{mg67:K.g.find(g=>g.includes(i)).length}))}
+BAL.mg67={max:3};
+(function(){const o0=opts67;opts67=function(A,b){let L=o0.apply(this,arguments);try{if(!v267()||!A||!b||!Array.isArray(L))return L;L=mg67(A,b,L);
  L=L.map(o=>o&&o.c&&typeof o.c==="object"&&o.c.bac<0?Object.assign({},o,{c:Object.assign({},o.c,{bac:price67(o.c.bac)}),c0:o.c.bac}):o);
  const silver=L.filter(o=>o.c&&o.c.bac<0);if(!silver.length)return L;const bid=beatId67(A,b);
  const hand=ALT67[A.a+"."+bid]||[];const tr=tier67(silver);const alts=hand.concat(twinOn()?silver.slice(hand.length).map((o,j)=>altOf67(A,bid,o,silver.length>1,tr[j+hand.length])):hand.length?[]:[altOf67(A,bid,silver[0])]).map(x=>Object.assign({},x,{alt67:1}));
