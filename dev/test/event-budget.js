@@ -34,10 +34,24 @@ const [,,PAGE]=process.argv;
   const t0=[S.turn,S.tuan];S.turn+=Math.ceil((BAL.evc.wait+2)/3)+1;S.evc=null;Q.length=0;S.mg=null;evcRelease();
   ok(Q.includes(c2),`after more than wait ${BAL.evc.wait} days the held contest card still comes (never dropped)`);
   S.turn=t0[0];S.tuan=t0[1];Q.length=0;EVCW.length=0;S.evcCtD=null;S.evc=null;
-  const n0=JSON.stringify(S.logs||[]).length;const i1={t:"Áo trái mùa",h:"<p>Nội vụ phủ đưa áo mùa mới tới các cung.</p>",__evcW:1};Q.push(i1);evcGate();
-  ok(!Q.includes(i1)&&JSON.stringify(S.logs||[]).includes("Áo trái mùa"),"plain world info card (no choice, no Được/Mất) → Sổ ghi line, no frame");
+  const n0=JSON.stringify(S.logs||[]).length;const i1={t:"Đồ thất lạc",h:"<p>Nội vụ phủ tìm thấy một chiếc khăn rơi ở hành lang.</p>",__evcW:1};Q.push(i1);evcGate();
+  ok(!Q.includes(i1)&&JSON.stringify(S.logs||[]).includes("Đồ thất lạc"),"plain world info card (no choice, no Được/Mất) → Sổ ghi line, no frame");
   for(const [t,c] of [["a world card WITH a gain row stays a frame",{t:"Thánh thượng ban thưởng",h:'<p>Được ban: <span class="g">Sủng +2</span></p>',__evcW:1}],
     ["a must card stays a frame",{t:"Thánh chỉ",h:"<p>x</p>",must:1,__evcW:1}],["her own act's card stays a frame",{t:"Ngươi dạo vườn",h:"<p>x</p>",__evcW:0}]]){Q.length=0;Q.push(c);evcGate();ok(Q[0]===c,t)}
+  /* news digests + notices (MAIN 211 ruling 30/11): no choice, no Được / Mất row → one Sổ ghi line; a red line / Được row / must / choice keeps the frame */
+  const lg=()=>JSON.stringify(S.logs||[]);
+  const nw={t:"Tin trong cung buổi này",kind:"news",h:'<p class="past">Tháng tư</p><p>Đêm qua thẻ bài của A được lật. B gặp Họa Nhi (cung ngươi) giữa đường; nàng về khóc với ngươi (thiện cảm +3).</p>',__evcW:1};
+  Q.length=0;Q.push(nw);evcGate();ok(!Q.includes(nw)&&/Tin trong cung buổi này<\/b>: Đêm qua thẻ bài/.test(lg())&&lg().includes("thiện cảm +3"),"news digest (no choice, no Được/Mất row) → one Sổ ghi line, its numbers kept word for word");
+  const nt={t:"Thỉnh bình an mạch",kind:"notice",h:'<p class="past">Tháng năm</p><p>Lời thái y: <b class="g">Khỏe mạnh</b> · khí huyết dồi dào.</p>',__evcW:1};
+  log("Thỉnh bình an mạch: Khỏe mạnh.");const nL=(S.logs||[]).length;Q.length=0;Q.push(nt);evcGate();
+  ok(!Q.includes(nt)&&(S.logs||[]).length===nL&&/Thỉnh bình an mạch<\/b>: Lời thái y: Khỏe mạnh/.test(S.logs[0]),"plain notice → Sổ ghi; the physician's own short line is replaced by the full one (one line, not two)");
+  for(const [t,c] of [["a news digest with a red line (a harm of hers) stays a frame",{t:"Tin trong cung buổi này",kind:"news",h:'<p><span class="r">X nắm thêm chứng cứ về ngươi.</span></p>',__evcW:1}],
+    ["a notice with a stat change of hers (+N) stays a frame",{t:"Mèo ốm",kind:"notice",h:"<p>Ngươi chăm mèo: Sức −5.</p>",__evcW:1}],
+    ["a notice with a Được row stays a frame",{t:"Thái hậu ban thưởng",kind:"notice",h:"<p>Được Yến sào</p>",__evcW:1}],
+    ["a news card with a choice stays a frame",{t:"Tin đồn",kind:"news",h:"<p>x</p>",opts:[{n:"Nghe"}],__evcW:1}],
+    ["a must news card stays a frame",{t:"Quốc tang",kind:"news",h:"<p>x</p>",must:1,__evcW:1}],
+    ["the monthly summary kit panel (owner OD 26/11) stays a frame",{t:"Tin trong cung · tổng kết tháng",kind:"news",h:"",kit:{facts:["a"]},__evcW:1}]]){Q.length=0;Q.push(c);evcGate();ok(Q[0]===c,t)}
+  ok(BAL.evc.sogNews===1,"BAL.evc.sogNews (one core)");
   Q.length=0;return R});
  /* the contest calendar (OD 30/11 ~02:05Z / ~02:10Z) */
  await E(()=>{const R=[];const ok=(c,m)=>R.push([!!c,m]);const B=BAL.evc;

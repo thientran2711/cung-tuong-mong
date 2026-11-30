@@ -98,6 +98,19 @@ function evcPlainOK(m){return !!(m&&typeof m==="object"&&!m.must&&!m.forced&&!m.
 function evcKeepCard(m){try{const K=BAL.evc.keep;return !!(K&&new RegExp(K).test(evcStrip(m&&m.t)))}catch(e){return false}}
 /* a gain / loss row or a stat sign in the body = a clear Được / Mất: the card stays a frame */
 function evcHasGL(m){const h=String((m&&m.h)||"");return /class="[^"]*\b(g|r|ef)\b|Được|Mất|[+−]\s?\d/.test(h)}
+/* (4) NEWS DIGESTS + NOTICES (MAIN 211 ruling 30/11: they stop going round the daily cap): a world card of kind news («Tin trong cung buổi này»)
+   or notice (the monthly «Thỉnh bình an mạch», «Thái y bắt mạch» …) with no choice, no close action, not a must card and no Được / Mất row is one
+   Sổ ghi line (its whole text, numbers kept: law 3 — the line still names what changed). Được / Mất row = the row label «Được» / «Mất» or an effect
+   chip (class ef); a notice also keeps its frame for a stat sign (+N / −N: a change of hers). The digest's signs sit inside its own sentences
+   (a servant's thiện cảm, evidence +1) and stay word for word in the line. A red line (class r: a harm / loss of hers — poison found, evidence
+   against her, «Hơi yếu») keeps the frame; a green colour word alone (class g: «Khỏe mạnh») is not a gain row. A card whose title already has
+   its own short line in the Sổ ghi this day (the monthly physician logs «Thỉnh bình an mạch: …») gets that line replaced by the full one (one line).
+   Kit panels (the owner's monthly summary «Tin trong cung · tổng kết tháng», OD 26/11 ~04:40Z) keep their frame: their chips are the rows. */
+function evcRowGL(m){const h=String((m&&m.h)||""),t=evcStrip(h);return /class="[^"]*\b(ef|r)\b/.test(h)||/(^|[\s.·:;(])(Được|Mất)(?! mùa)[\s:]/.test(t)||(m.kind==="notice"&&/[+−]\s?\d/.test(t))}
+function evcSogNN(m){try{return !!(BAL.evc.sogNews&&evcWorld(m)&&evcPlainOK(m)&&(m.kind==="news"||m.kind==="notice")&&!(m.opts&&m.opts.length)&&m.h&&typeof m.h==="string"&&!evcRowGL(m))}catch(e){return false}}
+function evcSogLine(m){const h=String(m.h).replace(/^\s*<p class="past">[^<]*<\/p>/,""),t=evcStrip(m.t),line=`<b>${t}</b>: ${evcStrip(h).slice(0,1200)}`;
+ try{const L=S.logs||[],d=`<span class="ld">T${S.month}/${S.year} ${TUAN[S.tuan]}</span>`;for(let i=0;i<Math.min(8,L.length);i++)if(L[i].startsWith(d)&&evcStrip(L[i].slice(d.length)).startsWith(t+":")){L[i]=d+line;return}}catch(e){}
+ try{log(line)}catch(e){}}
 (function(){
  const k0=evcKind;evcKind=function(m){if(evcIsCt(m))return"ct";const k=k0.apply(this,arguments);if(k)return k;
   try{const D=BAL.evc.day;if(D&&evcWorld(m)&&evcPlainOK(m)&&m.opts&&m.opts.length&&m.kind!=="news"&&((typeof evOptional==="function"&&evOptional(m))||new RegExp(D).test(evcStrip(m.t))))return"day"}catch(e){}return null};
@@ -109,6 +122,7 @@ function evcHasGL(m){const h=String((m&&m.h)||"");return /class="[^"]*\b(g|r|ef)
  /* paint: (3) Sổ ghi line for a plain world card; (1) a contest card on a day that already has another contest waits */
  /* the gate is a named function (evcGate) so the unit test can drive it without the other showModal wrappers in front */
  window.evcGate=function(){if(!evcOn()||EVCLD)return;for(let g=0;g<30&&Q.length;g++){const m=Q[0];
+    if(evcSogNN(m)){Q.shift();evcSogLine(m);continue}
     if(BAL.evc.sog&&evcWorld(m)&&evcPlainOK(m)&&!(m.opts&&m.opts.length)&&!evcKind(m)&&!evcHasGL(m)&&m.h){Q.shift();try{log(`<b>${evcStrip(m.t)}</b>: ${evcStrip(m.h).slice(0,400)}`)}catch(e){}continue}
     if(evcIsCt(m)&&!evcToday(m)){const z=evcZ(),ck=evcCtKey(m);if(z.ct&&z.ct!==ck){Q.shift();EVCW.push({m,at:wk(),k:"ct"});continue}}
     break}};

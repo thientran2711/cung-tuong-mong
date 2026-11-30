@@ -4,7 +4,8 @@
    day, title, pid, the D2 kind (jevc evcKind: fest / harm / visit / ky / opt, null = not under the D2 cap) and whether it is a CONTEST.
    CONTEST = any card that asks her to enter or runs a contest (thi thố): j71 festival invitation / day card / tribute sign-up (j71i / j71x /
    title «Lời mời» / «Hội thi» / «thi»), j82 mini-game contests, j34 Tranh ghế rounds.
-   usage: node dev/measure/evbudget-measure.js <lives> <out.json> [weeks=72]   env GAME=<path to index.html> VP=755x1000 MODE=sens
+   usage: node dev/measure/evbudget-measure.js <lives> <out.json> [weeks=72]   env GAME=<path to index.html> VP=755x1000 MODE=sens PROBE=1 (row 20 = body text)
+   rows: 16 world-stamped · 17 kit panel · 18 onClose · 19 evcHasGL (a Được / Mất row) · 20 body (PROBE)
    Output: raw per-day rows; dev/measure/evbudget-table.js prints the table. Read-only on the game (only wraps showModal to log). */
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const LIVES=+process.argv[2]||3,OUT=process.argv[3]||'/dev/stdout',WEEKS=+process.argv[4]||72,mode=process.env.MODE||'sens',SH=+process.env.SH||0;
@@ -21,7 +22,7 @@ const HOOK=`(function(){
    let k=null;try{k=typeof evcKind==="function"?evcKind(m):null}catch(e){}
    let opt=null;try{opt=typeof evOptional==="function"?!!evOptional(m):null}catch(e){}
    H.cur.d1=Math.max(H.cur.d1,wk());
-   H.cur.cards.push([wk(),S.buoi||0,strip(m.t).slice(0,60),String(m.pid||""),k,m.opts&&m.opts.length?m.opts.length:0,m.must?1:0,opt?1:0,String(m.cls||"").slice(0,20),m.kind||"",strip(m.h).slice(0,70),m.__ebSrc||"?",m.evcN?1:0,String(m.rk||""),m.ctk?String(m.ctk):"",m.evcCont?1:0])}}}catch(e){if(H.errs.length<20)H.errs.push(String(e).slice(0,120))}return r};
+   H.cur.cards.push([wk(),S.buoi||0,strip(m.t).slice(0,60),String(m.pid||""),k,m.opts&&m.opts.length?m.opts.length:0,m.must?1:0,opt?1:0,String(m.cls||"").slice(0,20),m.kind||"",strip(m.h).slice(0,70),m.__ebSrc||"?",m.evcN?1:0,String(m.rk||""),m.ctk?String(m.ctk):"",m.evcCont?1:0,m.__evcW?1:0,m.kit?1:0,m.onClose?1:0,(typeof evcHasGL==="function"&&evcHasGL(m))?1:0,${process.env.PROBE?1:0}?strip(m.h||(m.kit&&JSON.stringify(m.kit.facts||m.kit.rows||""))).slice(0,300):""])}}}catch(e){if(H.errs.length<20)H.errs.push(String(e).slice(0,120))}return r};
  const nb0=nextBuoi;nextBuoi=function(){H.inNB=(H.inNB||0)+1;let r;try{r=nb0.apply(this,arguments)}finally{H.inNB--}stamp("ev");return r};
  const st0=start;start=function(){try{if(H.cur&&!H.cur.end&&S)H.cur.stuck={wk:wk(),buoi:S.buoi,Q:Q.map(m=>String(m.t||'').slice(0,30)),W:(typeof EVCW!=='undefined'?EVCW:[]).map(w=>w.k+':'+String(w.m.t||'').slice(0,30)+':'+w.at+':'+(w.m.must?1:0)),hid:$('modal').hidden,mg:!!S.mg}}catch(e){}flush();const r=st0.apply(this,arguments);try{begin()}catch(e){}return r};
  const ov0=over;over=function(){try{if(H.cur)H.cur.d1=Math.max(H.cur.d1,wk());H.cur.end="over"}catch(e){}flush();return ov0.apply(this,arguments)};
