@@ -260,14 +260,12 @@ function showChoice(){const x=X();if(!x||x.dlg)return;x.dlg=1;const t=entOf(x.t)
  /* review/night-tray-rv207 (law 11): the flip choice names the ledger's played night like the scene before it */const nfNight=()=>{try{return typeof window.ldNightName==="function"?window.ldNightName():""}catch(e){return""}};
  if(x.role==="def"){const ok=typeof stealShown==="function"?stealShown(S,"keep"):nfOdds(S,"keep");
   h=`<p>Thẻ bài của ngươi được lật. Kẻ khác có thể tranh mất ${nfNight()?`đêm ${nfNight()}`:"đêm nay"}; ngươi có giữ chân Hoàng thượng không?</p>${clk()}`;
-  o=[{n:"Giữ chân Hoàng thượng",fx:{},showOdds:true,x:`${word(ok)} · thành: ai tranh đêm của ngươi cũng khó thêm ${B().keep.rung} bậc; không ai giành được thì ${sgStat(B().keep.gain)} · hỏng: không mất gì`,go:()=>mine("keep")},
+  o=[{n:"Giữ chân Hoàng thượng",fx:{},showOdds:true,x:`${word(ok)} · thành: ai tranh đêm của ngươi cũng khó thêm ${B().keep.rung} bậc, giữ được đêm thì ${sgStat(B().keep.gain)} · hỏng: không mất gì`/* RV-E2-10: «; không ai giành được thì …» fell into the kit GHI CHÚ behind «!» — the Sủng gain now sits on the face (law 3) */,go:()=>mine("keep")},
      {n:"Thôi",fx:{},go:()=>mine(null)}]}
  else{h=`<p>${nfNight()?`Đêm ${nfNight()},`:"Tối nay"} thẻ bài của ${NM(t)} được lật. Ngươi có ra tay giành ${nfNight()?"đêm ấy":"đêm nay"} không?</p>${clk()}`;
   o=attOpts(t,mine)}
  /* the forced 10-second choice comes RIGHT after the flip scene (owner OD 16/11 22:45Z): it goes to the FRONT of the dialog queue, over any
     dialog that was waiting (a person met on the way, the entering-the-palace card …); those show after it, untouched */
- /* act:1 (E2-N2-NIGHT-2, law 3; MAIN 213 ruling B 30/11): the flip choice is HER act, not a hidden-outcome event (KIT §28.6 kitIsEventChoice) —
-    so the kit option card shows the full rows before the tap: odds word · Tốn · THÀNH Được / Mất · BẠI Mất, read from o.x (kaRows) */
  /* act:1 (E2-N2-NIGHT-2, law 3; MAIN 213 ruling B 30/11): the flip choice is HER act, not a hidden-outcome event (KIT §28.6 kitIsEventChoice) —
     as an event the attacker's two options fell into the kitStage card form, whose face showed only the odds + «Tốn: không»; as an act the kit option
     card shows the true rows from o.x (kaRows): odds word · Tốn · Được (the night + its own prize, real numbers) · Kèm / Bại behind the kit «!» */
