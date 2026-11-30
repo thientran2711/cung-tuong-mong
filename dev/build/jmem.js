@@ -60,7 +60,8 @@ const MEM_DEEDS={
  srvshield:[1,1,"che chở {o} trước Thận Hình ti"],rescue:[1,1,"cứu {o} một mạng"]};
 window.MEM_DEEDS=MEM_DEEDS;
 const ACT2DEED={spy:"spy",rumor:"rumor",frame:"frame",poison:"poison",accuse:"accuse",bribe:"bribe",block:"block",musk:"musk",catswap:"kidharm",
- ksab:"kidharm",kpoison:"kidharm",pond:"kidharm",kframe:"kidharm",takeaway:"takeaway",plant:"plant",steal:"steal",ally:"ally"};
+ ksab:"kidharm",kpoison:"kidharm",pond:"kidharm",kframe:"kidharm",takeaway:"takeaway",plant:"plant",steal:"steal",ally:"ally",
+ vonhe:"frame",vovua:"frame",vonang:"frame"/* RV-E2-18 law 1 + 11: the one-tap Vu oan (jevdoor) is remembered like the old frame it replaces */};
 /* ---------- keys and names ("me" her, "emp", "th", a rival id, "s<sid>" a servant) ---------- */
 function mk(p){try{if(p==null)return null;if(typeof p==="string"||typeof p==="number"){const s=String(p);return s==="S"?"me":s.replace(/^rv:/,"")}
  if(p===S)return"me";if(S.emp&&p===S.emp)return"emp";if(p.kind==="th"||(S.thO&&p===S.thO))return"th";if(p.id!=null)return String(p.id);return p.sid!=null?"s"+p.sid:null}catch(e){return null}}
