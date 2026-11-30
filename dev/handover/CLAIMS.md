@@ -1064,3 +1064,14 @@ RV-E2-34 (re-reviewer review/e2-home-guest cd9078e0) | reports/e2-home-guest-rv2
 E2-PARITY-FIX (side patch by E2-PREG-TAPS: bundle-2 role-parity NEW law-1 gaps — jgthai.js:111 NPC gt2/gt3 hidden-preg + maid cx2:chest + rest of LE-1 list) | review/e2-parity-fix (from le1-bundle-2 ea01b76a) | session_01DgYSWpGM4pcfs1xT8mGBrL (opus, Foreman E2 c4) | RUNNING | 30/11 20:47Z
 STORY-SPINE-B | review/story-spine-b | session_01964izEvA8MC71RHwA5CpbN (opus, Foreman D) | RUNNING | 30/11 21:25Z
 RV-D-6 (reviewer review/ev-talk-2 b1fa99df, delta after RV-D-4 FAIL + K-TALK-LOG-Z) | reports/ev-talk-2-rv6.md | session_01964izCFmkTp1TTcJ8nroTP (opus, Foreman D c2) | RUNNING | 30/11 22:50Z
+E2-N16-BUILD (OD 30/11 ~21:15Z L2965: build ALL 19 rare card-acts; unit 1 = 12 recommended, unit 2 = other 7) | review/e2-n16-cards | session_01DgYSWm7uF9ETfnjFzFgXTp (opus, Foreman E2 c4) | RUNNING | 30/11 21:26Z
+SS-TAG-A (STORY-SPINE step 7, origins 1–5) | review/ss-tag-a | session_01964izCjnVD8oM1RugtMnqA (opus, Foreman D) | DONE review/ss-tag-a 5229f22e → merge into story-spine-b, archived | 30/11 21:55Z
+SS-TAG-B (STORY-SPINE step 7, origins 6–9) | review/ss-tag-b | session_01964izD9fB18qoECWiyCjZW (opus, Foreman D) | DONE review/ss-tag-b d9c6de98 → merge into story-spine-b, archived | 30/11 21:57Z
+F-RV7 (reviewer review/f-item-use-b2 5b89f27a) | reports/F-RV7.md | session_01UV1SziRTL7r4yo6b8GTYVW (opus, FOREMAN F c1) | RUNNING | 30/11 21:46Z
+E2-N23 (TASKS_OPEN N23 toilette mock: check first, finish only what is missing) | review/e2-n23-toilette | session_01DgYSWnBqegvTXXmSv5htuM (opus, Foreman E2 c4) | DONE on review/mock-stage 92e8f54f; upload needs MAIN (archived) | 30/11 21:48Z
+E2-HOME-GUEST-3 (fix RV-E2-34 FAIL: one visit one card, tea at tap + stack count, must-visit both ways, applied deltas, robot dead paths) | review/e2-home-guest (base e2-home-guest-rv2-e2 5f375440) | session_01DgYSWoynfBR6ic2TYXKaoF (opus, Foreman E2 c4) | RUNNING | 30/11 21:48Z
+RV-E2-35 (re-reviewer review/e2-ev-tier7 8c08a2ff) | reports/e2-ev-tier7-rv2-e2.md | session_01DgYSWmW1mhN2YUWxrQXBdm (opus, Foreman E2 c4) | RUNNING | 30/11 22:07Z
+F-QC2 (standing QC + reviewer review/f-gate-log fd09cfc1) | reports/F-QC2.md | session_01UV1SziJ5KZroPsCHkakie5 (sonnet, FOREMAN F c1) | RUNNING | 30/11 22:27Z
+RV-E2-36 (re-reviewer review/e2-night-flow 66b2cbab) | reports/e2-night-flow-rv2-e2.md | session_01DgYSWkfxXsQSpWwwFyVHrh (opus, Foreman E2 c4) | RUNNING | 30/11 22:45Z
+B-KIT-ROWS-8 (B kit keeper, HANDOVER r9; §101 flip back words) | review/kit-* | session_01N1tNP5iVAQURiNqJAQsCfW (opus, FOREMAN B c4) | RUNNING | 30/11 22:46Z
+RV-E2-37 (reviewer review/e2-parity-fix 9281bfb7, bundle-2 law-1 side patch) | reports/e2-parity-fix-rv-e2.md | session_01DgYSWmZnUPC4iJ9Pd29vqF (opus, Foreman E2 c5) | RUNNING | 30/11 22:50Z
