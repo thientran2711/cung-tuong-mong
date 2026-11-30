@@ -9,7 +9,7 @@
    Output: one row per life (medians of the reps) + the pooled median delta. Nothing is gated; it is a measuring tool. */
 const {chromium}=require('playwright');const D=require('../test/lib/device');const http=require('http'),fs=require('fs'),path=require('path');
 const A=process.argv.slice(2);const ROOT=path.resolve(A[0]);const OLD=A[1];const arg=(k,d)=>A.includes(k)?A[A.indexOf(k)+1]:d;
-const TURNS=+arg('--turns',8),LIVES=+arg('--lives',3),REPS=+arg('--reps',2),CPU=+arg('--cpu',4),DEV=arg('--dev','ipadAir');
+const NETC=arg('--net',null);/* --net <cache dir>: CDN pictures through the disk cache (lib/cdn-cache.js), as a player's device with the SW cache */const TURNS=+arg('--turns',8),LIVES=+arg('--lives',3),REPS=+arg('--reps',2),CPU=+arg('--cpu',4),DEV=arg('--dev','ipadAir');
 let VER='old';
 const srvP=new Promise(res=>{const s=http.createServer((q,r)=>{const p=decodeURIComponent(new URL(q.url,'http://x').pathname);
  if(p==='/'||p==='/index.html'){r.setHeader('Content-Type','text/html; charset=utf-8');return fs.createReadStream(VER==='old'?OLD:path.join(ROOT,'index.html')).pipe(r)}
@@ -29,7 +29,7 @@ const PLAY=async turns=>{const task=f=>new Promise(r=>setTimeout(()=>{try{f()}ca
  let st='';try{const o=JSON.parse(JSON.stringify(ser()));try{(o.S.hrec||[]).forEach(r=>{delete r.q})}catch(e){}st=h(JSON.stringify(o))}catch(e){st='ERR'}return {cards,passes:window.__rp,st,turn:S.turn,buoi:S.buoi}};
 const med=a=>{a=a.slice().sort((x,y)=>x-y);return a.length?a[(a.length-1)>>1]:0};
 (async()=>{const srv=await srvP;const b=await chromium.launch();const rows=[];
- const page=async()=>{const ctx=await D.newDeviceContext(b,DEV,{reducedMotion:'reduce'});await ctx.route(u=>!/^http:\/\/127\.0\.0\.1[:/]/.test(u.href)&&/^https?:/.test(u.href),r=>r.abort());
+ const page=async()=>{const ctx=await D.newDeviceContext(b,DEV,{reducedMotion:'reduce'});if(NETC)await require('./lib/cdn-cache').route(ctx,NETC);else await ctx.route(u=>!/^http:\/\/127\.0\.0\.1[:/]/.test(u.href)&&/^https?:/.test(u.href),r=>r.abort());
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const g=await D.openHost(p,srv.url,{timeout:120000});await g.waitForFunction(()=>window.__ctmBuilt===1&&typeof start==='function',null,{timeout:120000});return {ctx,p,g,errs}};
  for(let L=0;L<LIVES;L++){VER='old';let P=await page();for(let k=0;k<20;k++){await P.g.evaluate(()=>{try{store.set(NL_KEY,null)}catch(e){}});await P.g.evaluate(NEWLIFE);await P.g.waitForFunction(SETTLE,null,{polling:150,timeout:240000});if(!await P.g.evaluate(()=>!!S.dead))break}
   const save=await P.g.evaluate(()=>JSON.stringify(ser()));const who=await P.g.evaluate(()=>S.name+' · '+(S.origin&&S.origin.k));await P.ctx.close();
