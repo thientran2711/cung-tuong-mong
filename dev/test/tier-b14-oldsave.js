@@ -7,7 +7,7 @@
    j72c (no way removed; ways re-ordered): every pick step keeps the SAME set of way names as LIVE (data, all 256 seeds) → a saved favour's step stays valid.
    MUTANTS (env MUT): wcOm=id (no mapping) · wcOm=first (always the first stance) · j7c4 (j7c card still wants 4 ways) — each must FAIL.
    usage: git show <live sha>:index.html > /tmp/old.html && node dev/test/tier-b14-oldsave.js /tmp/old.html [N=12] */
-const {chromium}=require('playwright');const D=require('./lib/device');const http=require('http'),fs=require('fs'),path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const D=require('./lib/device');const http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'../..');const OLD=process.argv[2];const N=+(process.argv[3]||12);const MUT=process.env.MUT||'';let VER='old';
 let NEWHTML=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
 if(MUT==='wcOm=id')NEWHTML=NEWHTML.replace('function wcOm(sd,k){return sd.stances[k]?k:','function wcOm(sd,k){return sd.stances[k]?k:null;return ');

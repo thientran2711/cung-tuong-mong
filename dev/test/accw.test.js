@@ -6,7 +6,7 @@
       shelved, pieces burnt, accuser Danh −); waiting: on the due buổi the accusation runs with its own roll.
    C  NPC → NPC: the same prepare step, the accused answers with the same list; HER act on an NPC runs at once (no prepare).
    usage: node dev/test/accw.test.js [index.html]   → exit 1 on FAIL or page error */
-const {chromium}=require('playwright');const path=require('path');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const {chromium}=require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const path=require('path');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const A=process.argv[2]||path.join(__dirname,'..','..','index.html');const URL=/^(file|https?):/.test(A)?A:'file://'+path.resolve(A);
 (async()=>{const b=await chromium.launch();const errs=[];const ctx=await b.newContext({viewport:{width:755,height:1000}});const p=await ctx.newPage();
  p.on('pageerror',e=>errs.push(e.message.slice(0,200)));await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());await p.goto(URL,{waitUntil:'domcontentloaded'});

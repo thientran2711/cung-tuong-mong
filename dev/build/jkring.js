@@ -90,11 +90,18 @@ function ringPlan(people){try{const L=(people||[]).filter(ringable).map(p=>({p})
 const KR_KINDS=["rival","hh","emp","th","ty","ksp","lc","man","official"];
 function ringable(p){return !!p&&p.kind!=="chest"&&(KR_KINDS.includes(p.kind)||!!p.ref)}
 /* ---------- picture loading (figure painting + painted bbox) ---------- */
-async function loadFig(p){let src="";try{const q=p&&p.ref||p;src=typeof kitFigOf==="function"?kitFigOf(q):figFor(q)}catch(e){}if(!src)return null;
- const im=new Image();im.crossOrigin="anonymous";im.alt="";im.src=src;/* KK83: capped decode (a stalled picture never freezes the ring) */try{if(typeof kitDecodeCap==="function"){if(!await kitDecodeCap(im))return null}else await im.decode()}catch(e){return null}
- const ob=typeof kscnOpaque==="function"?kscnOpaque(im):{l:0,r:1,t:0,b:1};return {src,ob,ar:im.naturalWidth/Math.max(1,im.naturalHeight)}}
+/* WHITE-VEIL-2 (KIT §97.4, owner 29/11 «màn hình trắng»): the ring NEVER waits for its pictures. A member not loaded yet stands AT ONCE with the KIT §59.1 silhouette
+   ratio of its kind (kitFigLate) on its kit ground and fades in when decoded; when its real ratio + painted box land the ring re-lays (R.dirty → watch → relay).
+   A picture jcdn gave up on stands as the §59.1 silhouette (unknown-fig-f|m|e, as j59 does on the place stage) — never a hole, never left out. */
+function loadFig(p){let src="";try{const q=p&&p.ref||p;src=typeof kitFigOf==="function"?kitFigOf(q):figFor(q)}catch(e){}if(!src)return null;
+ const im=new Image();im.crossOrigin="anonymous";im.alt="";im.src=src;const f={src,ob:{l:0,r:1,t:0,b:1},ar:730/1350,late:0};
+ const G=typeof kitFigLate==="function"?kitFigLate(im,g=>{f.ob=g.ob;f.ar=g.ar;f.late=0;if(CUR)CUR.dirty=1},()=>{let k="f";try{k=(typeof kitPhFigG==="function"&&kitPhFigG(src))||"f"}catch(e){}
+   const u=`img/kit/unknown-fig-${k}.webp`;if(f.src===u)return;f.src=u;f.late=1;im.src=u;if(CUR)CUR.dirty=1}):{ar:im.naturalWidth?im.naturalWidth/Math.max(1,im.naturalHeight):730/1350,ob:{l:0,r:1,t:0,b:1},ok:!!im.naturalWidth};
+ f.ob=G.ob;f.ar=G.ar;f.late=G.ok?0:1;f.probe=im;return f}
+/* re-lay the ring once a late picture has landed (same rotation; never while busy / focused — the watch tries again) */
+function relay(R){if(CUR!==R||R.busy||R.sel>=0||raf)return;R.dirty=0;const rot=R.rot,at=R.o.at;R.o.at=null;build(R);R.o.at=at;R.rot=rot;place(R);arrows(R);yieldCard(R)}
 function memberEl(x,fh){const d=document.createElement("div");d.className="kring-m";const fw=fh*x.f.ar;d.style.cssText=`width:${fw}px;height:${fh}px`;
- const s=esc(x.f.src);d.innerHTML=`<img src="${s}" alt=""><img class="kring-dim" src="${s}" alt="" style="filter:brightness(${(BAL.kring||BAL.kdim).dimB||BAL.kdim.b}) saturate(${(BAL.kring||BAL.kdim).dimS||BAL.kdim.s})">`;x.el=d;x.dim=d.querySelector(".kring-dim");x.fw=fw;x.fh=fh;return d}
+ const s=esc(x.f.src);d.innerHTML=`<img src="${s}" alt=""><img class="kring-dim" src="${s}" alt="" style="filter:brightness(${(BAL.kring||BAL.kdim).dimB||BAL.kdim.b}) saturate(${(BAL.kring||BAL.kdim).dimS||BAL.kdim.s})">`;x.el=d;x.dim=d.querySelector(".kring-dim");if(x.f.late&&typeof kitFigLate==="function")d.querySelectorAll("img").forEach(i=>kitFigLate(i));x.fw=fw;x.fh=fh;return d}
 function tagEl(p,cls,fix){const t=document.createElement("div");t.className=cls;try{t.innerHTML=kitNameTagBox(p.ref||p,fix?{fix:1}:{})}catch(e){t.innerHTML=`<span class="kscn-tag">${esc(p.name)}</span>`}return t}
 /* ---------- build a slot ---------- */
 /* OWNER 26/11 ~20:27Z «kích thước lúc trong vòng quay không to như ban đầu»: the FRONT figure = the LIVE stage figure size, px for px. Read from the place stage under the ring
@@ -139,7 +146,7 @@ async function open(o){o=o||{};close(true);css();const m=kv();
  const ppl=(o.people||(typeof curPeople==="function"?curPeople():[])).map((p,i)=>({p,i:o.idx?o.idx[i]:i,gi:o.gi?o.gi[i]:-1})).filter(x=>x.p&&(o.acts||ringable(x.p)));if(!ppl.length)return null;
  if(!o.acts&&!o.groups){const pl=ringPlan(ppl.map(x=>x.p));if(!pl)return null;if(pl==="group"){o.mode="group";o.noPerson=1}}
  else if(o.acts&&!o.groups&&!kitWheelFits(ppl.length))return null;/* WHEEL CAP: a picker ring of more than maxWheel people never opens (its caller keeps the old list) */
- const figs=await Promise.all(ppl.map(x=>loadFig(x.p)));const list=ppl.filter((x,k)=>{x.f=figs[k];return !!x.f});if(!list.length)return null;
+ const figs=ppl.map(x=>loadFig(x.p));const list=ppl.filter((x,k)=>{x.f=figs[k];return !!x.f});if(!list.length)return null;
  const Sc=kitScene.open({bg:ringBg(o)});const L=Sc.L;L.classList.add("kring");document.body.classList.add("kring-on");L.style.opacity="0";
  const R={Sc,L,list,rot:0,v:0,mode:o.mode||"person",slots:[],sel:-1,busy:0,pk:null,o};CUR=R;
  const band=document.createElement("div");band.className="kring-band";L.appendChild(band);R.band=band;const wrap=document.createElement("div");wrap.className="kring-wrap";L.appendChild(wrap);R.W=wrap;
@@ -266,7 +273,7 @@ function personPick(R,x,G){closePk(R);R.who=x;infoPane(R,x);if(R.info&&R.infoH!=
   R.repick=()=>personPick(R,x);R.pk=pickOpen(R,Object.assign({host:R.L,anchor:unionBox(R),avoid:others,side:"r",dismiss:false,noLap:true},A.length&&A[0].acts?{groups:A}:{acts:A},{onPick:id=>{const fn=R.o.onPick;close(true);if(fn)try{fn(x.i,id,x.p)}catch(e){console.error("kitRing pick",e)}}}));return R.pk}
  try{if(typeof DF==="object"&&DF){if(!R.tk||DF.F!==R.F){const tk={};R.tk=tk;DF.tk=tk}DF.p=x.p;DF.i=x.i;popIdx=x.i;DF.F=R.F=adapter(R,x)}}catch(e){console.error("kitRing DF",e)}
  G=G||acts(R,x);const others=R.slots[R.sel].__g.members.filter(y=>y!==x).map(y=>boxOf(R,y));
- if(!G.length){try{kitResultCard({title:x.p.name,ok:true,rows:[{k:"note",label:"",items:["Lúc này không có việc gì để làm với người này."]}]})}catch(e){}return}
+ if(!G.length){try{kitResultCard({title:x.p.name,ok:null/* nothing was tried: KẾT QUẢ, never a THÀNH stamp (KIT §7.1; RV-206) */,rows:[{k:"note",label:"",items:["Lúc này không có việc gì để làm với người này."]}]})}catch(e){}return}
  R.repick=()=>personPick(R,x);R.pk=pickOpen(R,{host:R.L,anchor:unionBox(R),avoid:others,side:"r",noLap:true,groups:G.map(g=>({k:g.k,n:g.n,acts:g.acts})),dismiss:false,onPick:(id,a)=>runAct(R,x,id,a)});return R.pk}
 function showQ(){try{if(typeof Q!=="undefined"&&Q.length&&document.getElementById("modal").hidden){if(typeof render==="function")render();if(Q.length&&document.getElementById("modal").hidden&&typeof showModal==="function")showModal()}}catch(e){console.error("kitRing frame",e)}}
 async function runAct(R,x,id,a){closePk(R);R.last=a&&a.n;try{if(typeof dfTap==="function"&&DF.F===R.F)dfTap(id);else dfRun(x.i,id)}catch(e){console.error("kitRing act",e)}
@@ -314,7 +321,7 @@ function personPickScaled(R,x,k){const fw=x.fw,fh=x.fh,l=x.left,lf=x.lift||0;x.l
        (scaled from their head line until the feet clear the card top); back to full size when the card goes. Never over the card, never over a button. */
 function geoSig(){try{const g=kscnGeo();return [g.t,g.H,g.L,g.R,g.w].join(",")}catch(e){return ""}}
 function cardBox(){const t=document.getElementById("rtoast");if(!t||!t.classList.contains("on"))return null;try{const c=getComputedStyle(t);if(c.display==="none"||c.visibility==="hidden"||+c.opacity<.05)return null}catch(e){return null}const r=t.getBoundingClientRect();return r.width>4&&r.height>4?r:null}
-function watch(R){if(CUR!==R){clearInterval(R.watch);return}try{const gs=geoSig();if(gs&&gs!==R.gsig){const first=R.gsig==null;R.gsig=gs;if(!first)refit(R)}
+function watch(R){if(CUR!==R){clearInterval(R.watch);return}try{if(R.dirty)relay(R);const gs=geoSig();if(gs&&gs!==R.gsig){const first=R.gsig==null;R.gsig=gs;if(!first)refit(R)}
  const c=cardBox(),cs=c?[c.left,c.top,c.width,c.height].map(Math.round).join(","):"";if((cs!==R.csig||(cs&&++R.ct%4===0))&&!R.busy&&!raf){R.csig=cs;yieldCard(R)}}catch(e){console.error("kitRing watch",e)}}
 function refit(R){if(CUR!==R||typeof kscnGeo!=="function")return;const g=kscnGeo(),L=R.L;L.style.left=g.L+"px";L.style.right=g.R+"px";L.style.top=g.t+"px";L.style.height=g.H+"px";L.g=g;
  if(R.sel<0){place(R)}else{const s=R.slots[R.sel];s.getAnimations().forEach(a=>{if(a.effect&&a.effect.getKeyframes().some(k=>k.transform))a.cancel()});const FG=focusGeo(R,s);R.fSc=FG.sc;R.fCx=FG.cx;R.fFeet=FG.feet;

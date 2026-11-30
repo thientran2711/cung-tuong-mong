@@ -12,6 +12,10 @@ Object.assign(BAL,{df:{
  /* REACH (owner OD 29/11 ~20:15Z «có những hành động nào mình có thể làm được từ xa và … bắt buộc phải làm ở gần»; MAIN 206 approved
     dev/handover/reports/hc-ring-reach.md; CANON OVERWRITE of the ACT-MOVE lists person / palace / either / personE of 27/11): the ONE reach table is BAL.reach
     (below); BAL.df.person / palace / either / personE are read-only views of it (jamove + old tests read them). */
+ /* NO-BTN part 2 (MAIN 206, laws 1 + 6b, reuse only): the stage people of ANOTHER consort who had no act get HER mistress's existing Hậu cung acts that
+    are about them — her thân tín maid: the acts whose target IS that maid (j8 bribe / jecon bribel: «the maid of the target chooses», jrcv); her child:
+    every ACT with kid:1 (narrowed to the tapped child, the j51 kidsOf way). Her own consort-card buttons (j15 rvGroups), j61 name lock, doAct; WHERE as above (palace keys only at her palace). jdfkin.js. */
+ kinMaid:["bribe","bribel"],
  art:0,                /* 1 when Foreman C's hand / prop sprites are on the CDN (ART REQUEST df-hand / df-props / df-npc-hand) */
  /* engine knobs (all lerp pairs are [at ease 0, at ease 5]; ease = mgTier(kind,{occ:"df"}).ease clamped 0..5). ms = play time.
     geo = where on the figure box each target sits (share of the figure height from its top; x share of the height from the centre line). */
