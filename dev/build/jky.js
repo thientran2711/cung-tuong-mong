@@ -252,13 +252,16 @@ function specW(c,O,i){const s=O.s||(O.buy?"item":"");if(!s)return"";try{
   if(c.X.rr)return i===1?"món quý dâng lên Đức Thọ cung":"món quý vào rương ngươi"}
  return {loi:"học được một lối mới",kn:"biết trước một mưu nhắm vào ngươi",intel:"biết thêm một chuyện kín",ev:"thêm một chứng cứ",spy:"thêm một tai mắt",cure:"dứt bệnh cũ",rk:"lên một bậc"}[s]||""}catch(e){return""}}
 function ctx(c){c.wn=wName(c.W);return c}
+/* CA-B2 (MAIN 217 chain-audit §4, owner law 2 NO MULTI-STEP CHAINS + law 3 one clear result): a kỳ ngộ with choices = the card, ONE tap, ONE result
+   card (the kit result card of the pick, «Được / Mất» with the real numbers and this file's outcome line folded in). The extra «Kỳ ngộ» modal that
+   repeated the same numbers is gone. A no-choice kỳ ngộ stays one read card (its result is on it). */
 function fireMe(c){ctx(c);const D=c.D;KY.cur=c;const title="Kỳ ngộ";
  if(!c.E.o){const r=runOpt(c,0);const h=D.t(c)+`<p class="past">${r}.</p>`;Q.unshift({t:title,h,who:face(c.W),evId:"kyngo:"+c.id,ky:1});log(`Kỳ ngộ: ${String(D.t(c)).replace(/<[^>]+>/g,"").slice(0,80)}… ${r}.`);meet(c);return}
  const opts=c.E.o.map((O,i)=>{const C=sc(O.c||{},c.b);const fx={};if(C.suc)fx.suc=-C.suc;if(C.bac)fx.bac=-C.bac;
   {const pr=buyOf(c,i);if(pr)fx.bac=(fx.bac||0)-pr}
-  return{n:D.n[i],fx,x:optX(c,i),ev:1,go:()=>{const r=runOpt(c,i);log(`Kỳ ngộ «${D.n[i]}»: ${r||"xong"}.`);Q.unshift({t:title,h:`<p>${r||"Việc đã xong."}</p>`,who:face(c.W),evId:"kyngo:"+c.id,ky:1});meet(c,D.n[i])}}});
+  return{n:D.n[i],fx,x:optX(c,i),ev:1,go:()=>{const r=runOpt(c,i);log(`Kỳ ngộ «${D.n[i]}»: ${r||"xong"}.`);meet(c,D.n[i])}}});/* CA-B2: the choice's ONE result card (j3 chooseM → logChoice folds this log line + the real changes) — no second «Kỳ ngộ» result modal */
  c.E.o.forEach((O,i)=>{if(!kyTwOk(c,i))return;const o=opts[i],fx=Object.assign({},o.fx),C=kyTw(sc(O.c||{},c.b),c,i);fx.bac=(fx.bac||0)+optBac(c,i,0);if(!fx.bac)delete fx.bac;fx.suc=-(C.suc||0);const n=twinN(D.n[i]);
-  opts.push({n,fx,x:optX(c,i,1),ev:1,twin:1,tier:kyTier(c.E,i),go:()=>{const r=runOpt(c,i,1);log(`Kỳ ngộ «${n}»: ${r||"xong"}.`);Q.unshift({t:title,h:`<p>${r||"Việc đã xong."}</p>`,who:face(c.W),evId:"kyngo:"+c.id,ky:1});meet(c,D.n[i])}})});
+  opts.push({n,fx,x:optX(c,i,1),ev:1,twin:1,tier:kyTier(c.E,i),go:()=>{const r=runOpt(c,i,1);log(`Kỳ ngộ «${n}»: ${r||"xong"}.`);meet(c,D.n[i])}})});
  Q.unshift({t:title,h:D.t(c),opts,who:face(c.W),pid:"kyngo",pp:{id:c.id},evId:"kyngo:"+c.id,ky:1,ev:1})}
 /* a save made with a kỳ ngộ card open: the card is not rebuilt (its people may have moved); the encounter stays used */
 PEND.kyngo=()=>null;
