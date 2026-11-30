@@ -539,7 +539,12 @@ CW.qKind=qKind;
 const passive=x=>qKind(x)!=="hold";CW.passiveQ=passive;
 const lookKey=x=>{try{const k=x.kit;const sj=k.subject;return (k.kind||"")+"|"+(k.title||x.t||"")+"|"+(sj&&(sj.id!=null?sj.id:sj.name)||"")}catch(e){return null}};
 /* ONE carry routine: true = the step ran (fn), false = held (a real choice / a mini game / an unknown panel is open) */
-function stepQ(why,fn){if(!S||S.mg)return false;if(!Q.length){fn();return true}if(!Q.every(passive))return false;
+/* the card that HOLDS a room step is ON SCREEN (law 3 «a choice's result is clear», no blank wait): week-wait A2 r2 (relive seat 2, 32/34): her night was
+   held by «Phòng bị» with #modal hidden and nothing painted it — only the buổi hold (onBuoi SELSCENE-15) showed it, the night hold (nCheck) did not; the
+   render-armed reshowQ waits for a render that a quiet seat never makes. ONE rule for every stepQ hold (buổi + night): show it now; a gate that still
+   keeps it hidden is looked at again by reshowQ */
+function qHoldShow(){try{const M=$("modal");if(!Q.length||!S||S.mg||S.dead||!M||!M.hidden)return;showModal();if(M.hidden&&!qT)qT=setTimeout(reshowQ,400)}catch(e){console.error(e)}}
+function stepQ(why,fn){if(!S||S.mg)return false;if(!Q.length){fn();return true}if(!Q.every(passive)){qHoldShow();return false}
  const seen=new Set();const carry=Q.splice(0).filter(x=>{if(!isLook(x))return true;const k=lookKey(x);if(k==null)return true;if(seen.has(k)){CW.lookDup=(CW.lookDup||0)+1;return false}seen.add(k);return true});
  try{const M=$("modal");if(M)M.hidden=true}catch(e){}T("carry "+carry.length+" "+why);
  try{fn()}finally{if(carry.length){Q.unshift(...carry);CW.carried=(CW.carried||0)+carry.length}try{if(Q.length&&!(S&&S.dead))showModal()}catch(e){console.error(e)}}return true}
@@ -547,7 +552,7 @@ CW.stepQ=stepQ;
 function onBuoi(m){T("onBuoi "+m.week+"."+m.buoi+" me "+wk()+"."+(S&&S.buoi)+" Q"+Q.length+(S&&S.mg?" mg":""));if(!CW.on||!S||eW())return;CW.bend=false;CW.wantB=null;drainAg();
  /* the room moved on: step now, carrying every panel with nothing to choose (stepQ); a real choice / mini game holds it until closed */
  if(m.week===wk()&&(S.buoi||0)===m.buoi-1){const run=()=>{CW.pendBuoi=null;if(!S.dead){CW.allow=true;try{nextBuoi()}finally{CW.allow=false}}};
-  if(!stepQ("buoi",run)){CW.pendBuoi=m;lockNext();/* SELSCENE-15 (coop-e2e a1 / r5 stall): a card pushed to Q AFTER the last show (j10 capTell from the render / nextBuoi capSweep) sat unseen while the step waited for it to close → show it */try{const M=document.getElementById("modal");if(Q.length&&!S.mg&&M&&M.hidden)showModal()}catch(e){}return}}else CW.pendBuoi=null;
+  if(!stepQ("buoi",run)){CW.pendBuoi=m;lockNext();/* SELSCENE-15 (coop-e2e a1 / r5 stall: a card pushed to Q AFTER the last show sat unseen while the step waited for it): shown by stepQ's ONE hold rule (qHoldShow) */return}}else CW.pendBuoi=null;
  /* the room is further on (came back after both steps, or a pendBuoi older than the room): next step at once */
  if(!S.dead&&typeof CW.rbuoi==="number"&&CW.rweek===wk()&&CW.rbuoi>(S.buoi||0)&&(S.buoi||0)===m.buoi)setTimeout(()=>{if(CW.on&&S&&CW.rweek===wk()&&CW.rbuoi>(S.buoi||0))onBuoi({week:wk(),buoi:(S.buoi||0)+1})},0);
  if(host())sendWhere();else if(CW.lastWhere)applyWhere(CW.lastWhere);sendPos();lockNext()}
