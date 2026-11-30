@@ -155,3 +155,56 @@ Root cause: the seed was set, but the world seed itself comes from crypto.getRan
 
 ### HANDOVER (E2-EVID-DOOR-3)
 State: review/d-evid-door **9054637e** (LIVE 016a8c7c merged, built files committed). Key code: jevdoor.js (VO_BAND + mindMenu wrapper with __voRaw hook; voDoorCard / OWN70 / start70 / SG.K / voAlias block), j70.js thrOpts70 row, j40 rash list, jmem ACT2DEED, tests evid-door.js #1–#3 + evid-trade crypto seed. Nothing open from RV-E2-18. Old FOR MAIN asks of RV-E2-18 unchanged (not decided here, law 16).
+
+## § E2-EVID-DOOR-4 (fix round of RV-E2-23 FAIL 1; worker session_01DgYSWoshJ3e7sQ9WE9x8vg, coordinator FOREMAN E2 c3 session_01DgYSWm6eLUGEUK9U7eZ6fw)
+PRIORITY #1 CHECK ('Vu oan|Minh oan|evid-door|kitHintSign|chứng cứ về nàng'): OD law 3 (18/11 ~09:20Z, 30/11 ~01:24Z) + Vu oan rulings (L2934/L2935) | main none (unit not LIVE) | review/* d-evid-door 9054637e, d-evid-door-rv3-e2 0c850e3e (base), lc51-b 5c674f50 | claims E2-EVID-DOOR-4 = me. Reused: the kit's own reading (jk2b kitHintPhrase «nắm (thêm) N chứng cứ về …» story rule, jdback «nàng mất N món đang nắm về ngươi» wording) — no kit code touched.
+KIT CHECK: reuses DOOR P16 (jone TIER), PEND.door / PEND.dbask / PEND.wdframe / PEND.vuoan option rows, j70 ch70 rows, j79 kitEvidencePanel (kaRows, button.opt) — data/wording only. kit-std-scan gate (96-kit-std-scan.sh, Fold + iPad, SUBS=0): total 6 (X06 4 · X08 2) vs baseline 28 → PASS (unchanged).
+Depth 4, START_CTX ~4 %. Base review/d-evid-door-rv3-e2 0c850e3e (= origin/main e4aca93f + review/lc51-b 5c674f50 + review/d-evid-door 9054637e). ⇒ this unit LANDS ONLY WITH / AFTER review/lc51-b.
+
+### Cause (FAIL 1)
+jk2b kitHintSign() runs kaSent() on the plain words of each Thành piece; «2 chứng cứ tội nhẹ về nàng» carries «tội» → coloured as a LOSS (−1) → kitHint put it in «nhưng …» / dropped it, so the face's THÀNH kept only the runner's «tin cậy <cung nữ> +++» (Nhẹ, or «chẳng được gì» when no runner was free / high Tâm cơ) and «một nhân chứng mua được» (Vừa / Nặng). The AOUT span also held « · », and jaudit tin() splices «· Chủ tin …» at the FIRST « · » → the raw line duplicated «1 nhân chứng mua được». The kit's own rule keeps «nắm (thêm) N chứng cứ về <người>» in its own words (kitHintPhrase pattern «sw») → fixed in DATA (law 9: no kit change, no KIT REQUEST needed).
+
+### Fix (data / wording only)
+| place | before | after |
+|---|---|---|
+| jevdoor AOUT vonhe/vovua/vonang (P16 card, Hậu cung + face-to-face) | `<g>2 chứng cứ tội nhẹ về nàng · 1 nhân chứng mua được</g>` | `<g>nắm thêm ${BAL.vuoan.n} chứng cứ về nàng (mức ${T})[ và ${wit} nhân chứng mua được]</g>` — one piece, no « · » |
+| j70 «Lời cảnh báo» row «Vu oan nàng trước» | «một lần bấm, chọn mức Nhẹ · Vừa · Nặng: nàng mang tội, ngươi nắm chứng cứ về nàng» | «nắm thêm chứng cứ về nàng (chọn mức Nhẹ, Vừa hay Nặng)» |
+| jevtrade etOut muachung / doichung, her own proof (P11 L2 Mua / Đổi) | «lấy lại N chứng cứ về ngươi, đốt đi» | «nàng mất N món đang nắm về ngươi, bị đốt» (jdback wording) |
+| jdback PEND.dbask «Nhận đổi» (NPC → her) | «<tên> trả 1 chứng cứ về ngươi» | «nàng mất 1 món đang nắm về ngươi» |
+| jdback PEND.dbask «Không bán» / «Không đổi» | «giữ N chứng cứ về <tên>» | «vẫn nắm N chứng cứ về nàng» |
+| j92 PEND.wdframe «Minh oan» hint | «cách: … · minh oan được thì …» | «minh oan được thì … · cách: …» (same order as PEND.vuoan) |
+| jevdoor L1 «Giao dịch» fallback (all ways locked) | «thành: Mua · Bán · Đổi chứng cứ» (kit cut to «Mua, Bán») | «thành: mua / bán / đổi chứng cứ» |
+
+### LAW 11 scan — dev/test/evid-card-scan.js (NEW; reads the RENDERED #modal face, never the raw line), hint level 0 / 1 / 2 (S.tamco 0 / BAL.hintMid / BAL.hintSharp)
+Family: P16 «Vu oan» (her), j70 threat card (her), PEND.vuoan + PEND.wdframe «Minh oan» (NPC framed her), Chứng cứ panel of the framer (Minh oan row + door rows, NPC → her), P11 «Chứng cứ» L1 (her), P11 L2 Mua / Bán / Đổi by a REAL tap (panel → Giao dịch), NPC offers dbask «Mua lại» / «Đổi chác», and the result of her Vu oan tap (Nhẹ / Vừa / Nặng, forced success). Checks: G no cost-only face («chẳng được gì» beside a Tốn) · P her real proof / witness gain named · D no «·» inside a chip, no clause twice · R result names pieces + tier (+ witness).
+| card (lv 0 shown; lv 1 / 2 same verdict) | BEFORE 0c850e3e — rendered Được / Thành | AFTER — rendered Được / Thành |
+|---|---|---|
+| P16 Vu oan · nhẹ | «tin cậy <cung nữ> +++» or «chẳng được gì» (G P) | «nắm thêm hai chứng cứ về nàng ta (mức nhẹ), tin cậy <cung nữ> +++» |
+| P16 Vu oan · vừa / nặng | «tin cậy … +++, một nhân chứng mua được» (P) | «nắm thêm hai chứng cứ về nàng ta (mức vừa / nặng) và một nhân chứng mua được, tin cậy … +++» |
+| j70 «Vu oan nàng trước» | «một lần chạm, chọn mức Nhẹ, Vừa» + Mất «Nặng: nàng ta mang tội, ta nắm chứng cứ về nàng ta» (P) | «nắm thêm chứng cứ về nàng ta (chọn mức Nhẹ, Vừa hay Nặng)»; Mất «lộ: ta mang tội vu oan giá họa (tội vừa)» |
+| PEND.wdframe Minh oan | «cách: xin Cung Chính ti tra xét · minh oan được …» (D) | «minh oan được thì kẻ giá họa bị lộ» |
+| PEND.vuoan Minh oan · panel Minh oan row | «minh oan được thì kẻ vu oan bị lộ, bị phạt» · «chứng cứ vu oan về ngươi bị hủy» | unchanged (right) |
+| P11 L2 Đổi (her proof back) | «Chứng cứ +, đốt đi» (P: reads as if she GAINS proof) | «nàng ta mất một món đang nắm về ta, bị đốt» |
+| P11 L2 Mua (dbmua) / Bán | «nàng ta mất một món … (tội nhẹ)» / «Bạc +++, thiện cảm ++» | unchanged (right) |
+| dbask «Nhận đổi» | lv0 «Chứng cứ +», lv2 «Chứng cứ về <the holder> +» (wrong person) | «nàng ta mất một món đang nắm về ta» |
+| dbask «Không bán» / «Không đổi» | «Chứng cứ +» (fake gain) | «vẫn nắm bốn chứng cứ về nàng ta» |
+| P11 L1 Giao dịch / Uy hiếp / Tố giác | right | unchanged |
+| result after her Vu oan tap ×3 | «… nhét vào rương nàng: 2 chứng cứ tội nhẹ về X» / «… 2 chứng cứ tội vừa về X · 1 nhân chứng» | unchanged (already names pieces + tier + witness) |
+Scan totals: **BEFORE Fold 755x1000 12 FAIL · iPad 1180x820 13 FAIL → AFTER ALL PASS both**, 0 page errors (the dbask wrong-person / fake «Chứng cứ +» rows were found by reading the scan rows; fixed too).
+Note for B-KIT-ROWS-5 (not blocking, no request): a gain kept «in its own words» (kitHintPhrase story) renders in the neutral ink, not green; the face is still clear (law 3 needs the words). Kit keeper's call.
+
+### Tests (built root index.html of this branch)
+- evid-card-scan.js Fold 755x1000 ALL PASS · iPad 1180x820 ALL PASS (0 page errors).
+- evid-door.js Fold ALL PASS · iPad ALL PASS (#3 tightened: Thành = «nắm thêm N chứng cứ về nàng (mức …)», no « · » inside a gain span).
+- dback.js ALL PASS · evid-trade.test.js ALL PASS · charge-smoke.js 0 FAIL, 0 page errors · one-core-guard / -text / -khac / -bind / -text-rule PASS · kit-std-scan gate PASS (6 vs 28).
+- Shots (scratch only, looked at): P16 Fold lv0 + iPad lv2 — all three tiers show the pieces (+ witness), Tốn / Thành / Kèm / Bại + odds word, no overflow, no cut text; her tap sends a free runner (notice «… đã đi vu oan …», the result comes back with the runner — the same voDo string the R check reads).
+- QUICKCHECK (node dev/tools/quickcheck.js, new = this branch 97ec6aeb root build, old = origin/main e4aca93f index.html, interleaved 3 + 3): **QUICKCHECK PASS** · open 2054 ms · **OLD SAVE OK** · medians new/live render 306/290 ms, tab 574/505 ms, buổi 2334/1889 ms, tasks>200 41/42, longTaskMax 2975/3296. This commit only changes 8 text lines; the buổi gap is the base (main + lc51-b + unit, RV-E2-23 measured 1731/1677 on a quieter box) — for the lc51-b landing watch, not this fix.
+- Full quickcheck.sh: the gate set ran past my 25-min bound (button-crawl etc.); its one gate fail LOOK-FAMILY («Tâm trạng · Ngươi» panel covered by a «Tiền truyện» story card) re-run alone on this build: **LOOK-FAMILY PASS** (Fold + iPad, 0 page errors) → flaky, not this change. kit-std-scan gate PASS (above).
+
+### RESULT
+review/d-evid-door **97ec6aeb** (fast-forward of 9054637e → RV merge 0c850e3e → this fix; built files committed). Files: dev/build/jevdoor.js, j70.js, jevtrade.js, jdback.js, j92.js (text only), dev/test/evid-card-scan.js (new), dev/test/evid-door.js (#3). No kit code, no BAL change (numbers print BAL.vuoan n / T / wit), no KIT REQUEST.
+LAND: only WITH / AFTER review/lc51-b 5c674f50 (the branch now holds main e4aca93f + lc51-b).
+FOR MAIN asks of RV-E2-18 / RV-E2-23 unchanged (not decided here, law 16).
+
+### HANDOVER (E2-EVID-DOOR-4)
+Done; nothing open. Next = reviewer of FOREMAN E2 on review/d-evid-door 97ec6aeb: run `node dev/test/evid-card-scan.js file://<wt>/index.html 755 1000` and `… 1180 820` (reads the rendered card at hint 0/1/2).
