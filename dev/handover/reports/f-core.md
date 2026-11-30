@@ -1,5 +1,8 @@
 # F-CORE — seat (c) CORE find-ability (nights → pregnancy → plots)
 
+**STATUS (30/11 ~10:05Z): SUPERSEDED — NOT FOR REVIEW.** F ROOT 10 09:27Z: nights + HT company + pregnancy reach are already built in E2 branches (review/e-n2-night-x-twoway-rv-e2 7cbdb392, review/e-n3-thai-rv-e2 01eb0f11; plots flat sets review/e2-n1-rival-rv-e2 0caca6d9). This branch does the same reach changes (law 13 duplicate) and is kept only for its tests (dev/test/f-core.js, dev/test/f-core-real.js + lib/btn2-boot.js), which any lander may reuse. The all-core-acts BEFORE/AFTER list + gaps (G1 plots ≤2 = HC-RING review/hc-ring-r4-rvb1 not landed; G2 E2 pairwise conflicts; G3 flip-card tier set not done) is at the END of dev/handover/FOREMAN_F_STATUS.md (handover 12b74f64).
+HANDOVER: none needed (F-CORE stops; no open code). Worktrees removed.
+
 Worker F-CORE session_01UV1SzjHRu2wHXSSGGtApsh · coordinator F ROOT 10 session_01UV1Szh118SyD3tP764hC8K · branch review/f-core (base LIVE 93b74df9).
 START_CTX ≈ 5 % (get_session reads 0; own estimate). Roll at 45 %, ceiling 60 %.
 
