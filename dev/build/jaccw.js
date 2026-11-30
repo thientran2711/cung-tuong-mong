@@ -37,8 +37,8 @@ function awRun(f){AWRUN++;try{return f()}finally{AWRUN--}}
 function awOk(f){AWOKN++;try{return f()}finally{AWOKN--}}
 /* ---------- shared helpers (the act roads and the core gate run the same code) ---------- */
 function awC(k,a,t){try{if(k==="tocao")return chTocao(a,t)||null;if(k==="expose")return "tt";return chReady(a,t)||null}catch(e){return null}}
-function awX(k,t,c){try{return c?chTier(t,c):"vua"}catch(e){return "vua"}}
-function awPunTxt(t,c,x){const C=chC(c)||{};if(x==="nhe")return C.lite==="bong"?`bị phạt bổng ${BAL.charge.fine} lượng`:`bị cấm túc ${typeof punishMonths==="function"?punishMonths():1} tháng`;return punTierTxt(t,x)}
+function awX(k,t,c,a){try{return c?(a&&typeof chTierBy==="function"?chTierBy(a,t,c):chTier(t,c)):"vua"}catch(e){return "vua"}}/* D-ACCUSE-TIER: the weight the accuser's proof carries (jcharge chTierAt, the same reader as the punishment) */
+function awPunTxt(t,c,x){const C=chC(c)||{};if(x==="nhe")return chLite(t,c)==="bong"?`bị phạt bổng ${BAL.charge.fine} lượng`:`bị cấm túc ${typeof punishMonths==="function"?punishMonths():1} tháng`;return punTierTxt(t,x)}
 function awId(a,t){return `${a===S?"me":a.id}>${key(t)}`}
 function awRec(a,t){const R=(S.accw||{})[awId(a,t)]||null;if(R&&a!==S&&R.k!=="judge"&&!(a.plan&&a.plan.aw)&&bq()>R.due+W().due){delete S.accw[awId(a,t)];return null}return R}
 function awDel(a,t){if(S.accw)delete S.accw[awId(a,t)];if(a&&a!==S&&a.plan&&a.plan.aw)a.plan=null}
@@ -56,8 +56,8 @@ function awShieldO(a,t,P){const B=W().shield;let f=0;try{f=P.k==="th"?(t===S?(S.
 function awPay(p,n,to){if(p===S)apply({bac:-n});else p.bac=Math.max(0,(p.bac|0)-n);if(to)ap(to,{bac:n})}
 function awNm(p){return p===S?"ngươi":p.name}
 /* ---------- the act roads: the three ways out (her card and an NPC's answer run the same code) ---------- */
-function awConfess(a,t,c,x){awDel(a,t);const n=awN(a,t,c);if(n&&c)evA(a,t,-n,c);
- awRun(()=>chConfess(t,c,`${t===S?"Ngươi":t.name} tự thú trước khi bị ${NM(a)} tố`,a));
+function awConfess(a,t,c,x){awDel(a,t);x=x||awX("",t,c,a)/* read before the pieces are spent */;const n=awN(a,t,c);if(n&&c)evA(a,t,-n,c);
+ awRun(()=>chConfess(t,c,`${t===S?"Ngươi":t.name} tự thú trước khi bị ${NM(a)} tố`,a,x));
  return `${t===S?"Ngươi":t.name} tự thú trước khi ${NM(a)} kịp tố; tội nhẹ đi một bậc.`}
 function awSettleGo(a,t,c,paid){const pr=awSettle(a,t,c),o=awSettleO(a,t);if(!paid&&awBac(t)<pr)return null;
  if(!roll(o)){if(paid)awPay(t,-pr)/* her card took the bạc up front (kit Tốn row): handed back */;try{oanAdd(t,a,W().settle.oan)}catch(e){}return `${NMc(a)} không nhận bạc dàn xếp của ${awNm(t)}; vụ tố vẫn tới.`}
@@ -70,12 +70,12 @@ function awShieldGo(a,t,c,P,paid){const B=W().shield;if(!P||(!paid&&awBac(t)<B.b
  const n=awAll(a,t);awDel(a,t);if(n)evA(a,t,-n);ap(a,{danh:-B.foeDanh});try{oanAdd(a,t,B.oan)}catch(e){}
  return `${P.n} gác vụ tố của ${NM(a)} lại; mọi chứng cứ ${NM(a)} nắm về ${awNm(t)} bị đốt, ${NM(a)} Danh ${balSg(-B.foeDanh)}.`}
 /* an NPC's answer: the same list, weighted (BAL.accw.npcW) — «cho» = wait for the verdict; «xep» toward HER = an offer she takes or refuses */
-function awNpcPick(a,t,c){const N=W().npcW,P=awPat(a,t),O=[["cho",N.cho]];if(c&&punStep(awX("",t,c),-BAL.charge.conf.down)!==awX("",t,c))O.push(["tu",N.tu]);
+function awNpcPick(a,t,c){const N=W().npcW,P=awPat(a,t),O=[["cho",N.cho]];if(c&&punStep(awX("",t,c,a),-BAL.charge.conf.down)!==awX("",t,c,a))O.push(["tu",N.tu]);
  if(c&&awBac(t)>=awSettle(a,t,c))O.push(["xep",N.xep]);if(P&&awBac(t)>=W().shield.bac)O.push(["che",N.che]);
  let k="cho";try{k=mindPick(O,t)||"cho"}catch(e){}return k}
 function awNpcDo(a,t,k,c,x){if(k==="tu"&&c)return awConfess(a,t,c,x);if(k==="xep"&&c){if(a===S){pushDil(mkP("accwx",{t:key(t)}),"Xin dàn xếp");return `${t.name} sai người sang xin dàn xếp.`}return awSettleGo(a,t,c)}if(k==="che")return awShieldGo(a,t,c,awPat(a,t));return null}
 /* step 1: the accuser prepares the case (her, an NPC, the Hoàng hậu's «Xử tội» — the same record) */
-function awStart(a,t,k,c0){const c=c0===undefined?awC(k,a,t):c0;if(!c&&k!=="judge")return false;const x=awX(k,t,c);const due=bq()+W().due;
+function awStart(a,t,k,c0){const c=c0===undefined?awC(k,a,t):c0;if(!c&&k!=="judge")return false;const x=awX(k,t,c,a);const due=bq()+W().due;
  S.accw=S.accw||{};S.accw[awId(a,t)]={a:key(a),t:key(t),k,c,x,due};if(k!=="judge"&&a!==S)a.plan={k,t:key(t),due,err:0,aw:1};/* her case and «Xử tội»: the due runner below */
  if(t===S){pushDil(mkP("accw",{a:key(a)}),"Sắp bị tố giác");return true}
  const r=awNpcDo(a,t,awNpcPick(a,t,c),c,x);if(r)try{log(r)}catch(e){}return true}
@@ -86,10 +86,10 @@ PEND.accw=pp=>{if(pp&&pp.id)return awCoreCard(pp.id);const a=byKey(pp.a);if(!S||
  if(lt!==x)O.push({n:"Nhẹ · Tự thú trước",fx:{},j67:`tốn: chịu phạt ngay · được: ngươi ${awPunTxt(S,c,lt)} thay vì ${awPunTxt(S,c,x)}, vụ tố khép lại`,go:()=>{if(!awRec(a,S))return;const r=awConfess(a,S,c,x);log(r)}});
  if(S.bac>=pr)O.push({n:`Vừa · Dàn xếp với ${a.name}`,fx:{bac:-pr},p:awSettleO(a,S),ton:{bac:-pr},j67:`tốn: Bạc ${balSg(-pr)} · thành: nàng trả lại chứng cứ tội ${chName(c).toLowerCase()}, vụ tố bỏ · hỏng: nàng không nhận, bạc trả lại, vẫn tố`,go:()=>{if(!awRec(a,S)){awPay(S,-pr);return}const r=awSettleGo(a,S,c,true);if(r)log(r)}});
  if(P&&S.bac>=Sh.bac)O.push({n:`Nặng · Cầu ${P.n} che chở`,fx:{bac:-Sh.bac},p:awShieldO(a,S,P),ton:{bac:-Sh.bac},j67:`tốn: Bạc ${balSg(-Sh.bac)} (lễ dâng ${P.n}) · thành: vụ tố bị gác, mọi chứng cứ ${a.name} nắm về ngươi bị đốt, Danh nàng ${balSg(-Sh.foeDanh)} · hỏng: vẫn bị tố`,go:()=>{if(!awRec(a,S)){awPay(S,-Sh.bac);return}const r=awShieldGo(a,S,c,P,true);if(r)log(r)}});
- return {who:pv(a),t:`<p>Cung Chính ti báo tin: ${R.k==="judge"?`Hoàng hậu ${a.name} đã nắm đủ chứng cứ, sắp xử ngươi tội <b>${chName(c).toLowerCase()}</b> (${punTierN(x)})`:`${a.name} đã gom đủ chứng cứ, sắp tố ngươi tội <b>${chName(c).toLowerCase()}</b> (${punTierN(x)}) trước ${judgeName(S)}`}, trong ${n} buổi tới.</p><p>Nếu tố thành, ngươi ${awPunTxt(S,c,x)}. Không làm gì thì chờ ngày xét.</p>`,o:O}};
+ return {who:pv(a),t:`<p>Cung Chính ti báo tin: ${R.k==="judge"?`Hoàng hậu ${a.name} đã nắm đủ chứng cứ, sắp xử ngươi <b>${chTW(c,x)}</b>`:`${a.name} đã gom đủ chứng cứ, sắp tố ngươi <b>${chTW(c,x)}</b> trước ${judgeName(S)}`}, trong ${n} buổi tới.</p><p>Nếu tố thành, ngươi ${awPunTxt(S,c,x)}. Không làm gì thì chờ ngày xét.</p>`,o:O}};
 /* her card when the NPC she accuses offers a settlement (law 1: the same «Dàn xếp» she can offer, now offered to her) */
 PEND.accwx=pp=>{const t=byKey(pp.t);if(!S||!t||t===S||!awLive(t)||!awLive(S))return null;const R=awRec(S,t);if(!R||!R.c)return null;const c=R.c,pr=awSettle(S,t,c),n=awN(S,t,c);if(awBac(t)<pr)return null;
- return {who:pv(t),t:`<p>${t.name} biết ngươi sắp tố nàng tội <b>${chName(c).toLowerCase()}</b> (${punTierN(R.x)}), sai người mang ${pr} lượng bạc sang xin ngươi bỏ qua.</p><p>Không trả lời thì vụ tố vẫn tới ngày xét.</p>`,
+ return {who:pv(t),t:`<p>${t.name} biết ngươi sắp tố nàng <b>${chTW(c,R.x)}</b>, sai người mang ${pr} lượng bạc sang xin ngươi bỏ qua.</p><p>Không trả lời thì vụ tố vẫn tới ngày xét.</p>`,
   o:[{n:"Nhận bạc, bỏ vụ tố",fx:{},j67:`tốn: trả lại ${n} chứng cứ tội ${chName(c).toLowerCase()}, vụ tố bỏ · được: Bạc +${pr}`,go:()=>{if(!awRec(S,t)||awBac(t)<pr)return;awDel(S,t);awPay(t,pr,S);if(n)evA(S,t,-n,c);log(`Ngươi nhận ${pr} lượng bạc của ${t.name}, trả lại ${n} chứng cứ; vụ tố bỏ.`)}},
      {n:"Không nhận, cứ tố",fx:{},j67:`tốn: ${t.name} thêm oán · được: vụ tố vẫn tới ngày xét`,go:()=>{try{oanAdd(t,S,W().settle.oan)}catch(e){}log(`Ngươi không nhận bạc của ${t.name}; vụ tố vẫn tới ngày xét.`)}}]}};
 /* the hook sits on the act's own f() (after every gate of runAct: knowing her, motive, a sent servant's road, j70): the act is really
@@ -123,7 +123,7 @@ function awOutNoop(fn,A){if(!S||!S.out||(typeof isSrv==="function"&&isSrv())||(t
  const preg=typeof punPreg==="function"&&punPreg(S),hard=x=>(x==="vua"||x==="nang")&&!preg;
  if(fn==="fall"||fn==="demote"||fn==="cold")return true;if(fn==="punTier")return hard(A[1]);
  if(fn==="chPunishX")return hard(A[4])&&(A[5]||(A[1]!=="vp"&&A[1]!=="il"));
- if(fn==="chPunish"){let x=A[4];try{x=x||chTier(S,A[1])}catch(e){}return hard(x)&&!["vp","il","uh","mc"].includes(A[1])}
+ if(fn==="chPunish"){let x=A[4];try{x=x||chXNow(S,A[1])}catch(e){}return hard(x)&&!["vp","il","uh","mc"].includes(A[1])}
  return false}
 function awNeed(fn,A){if(window.__awoff||AWRUN||AWIN||AWOKN||!S||S.dead||!awWorld())return false;if(awTgt(fn,A)!==S)return false;
  if(awOutNoop(fn,A))return false/* r4 (rv r3 FAIL 1): only a core that REALLY lands nothing on her in lãnh cung passes unheld; every other is held + warned */;
@@ -156,12 +156,12 @@ function awPen(fn,A){try{if(fn==="punish")return aaPunishTxt(awSev(A)).replace(/
  if(fn==="srvAffairCaught")return "bị trị tội tư tình: đòn roi, có khi bị đuổi khỏi cung";if(fn==="srvLaundry")return `bị đày xuống Tân giả khố ${A[1]|0} tuần`;if(fn==="srvKill")return "mất mạng";if(fn==="chSrvEnd")return "bị đuổi khỏi cung";
  if(fn==="cutPayOn")return `bị khất bổng lộc ${kitNumVi(Math.max(1,A[1]|0))} tháng`;if(fn==="confJewel"){const n=confJewelN(S);return n?`bị thu ${n} về kho Nội vụ phủ`:"bị thu một món trang sức về kho Nội vụ phủ"}}catch(e){}return "bị trị tội"}
 /* chPunish's penalty words: the weight's words + its extras (bồi bạc / người hầu bị đuổi), as jcharge chPunTxt says them */
-function awChTxt(c,x){const r=awPunTxt(S,c,x||chTier(S,c));return c==="uh"?`${r}, bồi bạc cho người bị hại`:c==="mc"?`${r}, người hầu bị mua bị đuổi khỏi cung`:r}
+function awChTxt(c,x){const r=awPunTxt(S,c,x||chXNow(S,c));return `${r}${chHasK(S,c,"uh")?", bồi bạc cho người bị hại":""}${chHasK(S,c,"mc")?", người hầu bị mua bị đuổi khỏi cung":""}`}
 function awLite(fn,A){const st=x=>{const y=punStep(x,-1);return y!==x?y:null};const w=typeof A[0]==="string"?A[0]:A[1];
  if(fn==="punish"){const s=awSev(A);return s>=1?{fn:"punish",A:[S,w,s-1]}:null}
  if(fn==="fall"){const y=st(A[3]||"vua");return y?{fn:"fall",A:[S,A[1],A[2],y]}:null}if(fn==="punTier"){const y=st(A[1]);return y?{fn:"punTier",A:[S,y].concat(A.slice(2))}:null}
  if(fn==="chPunishX"){const y=st(A[4]);return y?{fn:"chPunishX",A:[S,A[1],`${A[2]} (nhận tội trước, giảm một bậc)`,A[3],y,A[5]]}:null}
- if(fn==="chPunish"){const y=st(A[4]||chTier(S,A[1]));return y?{fn:"chPunish",A:[S,A[1],`${A[2]} (nhận tội trước, giảm một bậc)`,A[3],y]}:null}/* extras kept: the lighter weight goes through the same entry */
+ if(fn==="chPunish"){const y=st(A[4]||chXNow(S,A[1]));return y?{fn:"chPunish",A:[S,A[1],`${A[2]} (nhận tội trước, giảm một bậc)`,A[3],y]}:null}/* extras kept: the lighter weight goes through the same entry */
  if(fn==="framed")return {fn:"punish",A:[S,w,1]};
  if(fn==="srvBeat"){const k=Math.max(1,Math.round((A[1]|0)/W().srvLite));return k<(A[1]|0)?{fn:"srvBeat",A:[A[0],k,A[2]]}:null}
  if(fn==="srvLaundry"){const k=Math.max(1,Math.ceil((A[1]|0)/W().srvLite));return k<(A[1]|0)?{fn:"srvLaundry",A:[A[0],k]}:null}
@@ -185,7 +185,7 @@ function awHold(fn,A){S.accw=S.accw||{};const by=awBy(fn,A);const ser=A.map(awSe
  try{pushDil(mkP("accw",{id}),"Sắp bị trị tội")}catch(e){console.error("accw hold",e)}}
 function awFire(id){const R=(S.accw||{})[id];if(!R)return "";delete S.accw[id];if(!S||S.dead)return "";const A=R.A.map(awDes);let r="";
  const px=typeof CHX!=="undefined"?CHX:null,pp=typeof PUNT!=="undefined"?PUNT:null;
- try{if(R.cx&&typeof CHX!=="undefined")CHX={a:R.cx.a?byKey(R.cx.a):null,t:S,c:R.cx.c,n:R.cx.n};if(R.pt&&typeof PUNT!=="undefined")PUNT=R.pt;const ta=window.__truthAuto;if(R.fn==="framed")window.__truthAuto=1;try{r=awCall(R.fn,A)}finally{window.__truthAuto=ta}if(R.fx&&!S.dead)ap(S,R.fx)/* its side penalty falls with it */}catch(e){console.error("accw fire",e)}
+ try{if(R.cx&&typeof CHX!=="undefined")CHX={a:R.cx.a?byKey(R.cx.a):null,t:S,c:chPool(R.cx.c),n:R.cx.n};if(R.pt&&typeof PUNT!=="undefined")PUNT=R.pt;const ta=window.__truthAuto;if(R.fn==="framed")window.__truthAuto=1;try{r=awCall(R.fn,A)}finally{window.__truthAuto=ta}if(R.fx&&!S.dead)ap(S,R.fx)/* its side penalty falls with it */}catch(e){console.error("accw fire",e)}
  finally{try{if(typeof CHX!=="undefined")CHX=px}catch(e){}try{if(typeof PUNT!=="undefined")PUNT=pp}catch(e){}}return typeof r==="string"?r:""}
 /* her card for a held core */
 function awCoreCard(id){const R=(S.accw||{})[id];if(!S||!R||R.k!=="core"||S.dead)return null;const A=R.A.map(awDes),a=R.a?byKey(R.a):null,al=a&&a!==S&&awLive(a)?a:null;const srv=SRVF.includes(R.fn);

@@ -1,0 +1,71 @@
+/* review/d-evid-door — the ONE door «Chứng cứ» + 3 pools + one-button Vu oan / Minh oan, on the real page (her + NPCs, law 1).
+   usage: node dev/test/evid-door.js <url> [W=755] [H=1000] [shotDir]   exit 1 on a FAIL / page error.   MUTATE=1 breaks the door (old flat rows) → must FAIL.
+   1 door table: P11 «Chứng cứ» holds every evidence trade; P12 / P15 gone; P16 «Vu oan» TIER; NPC deeds read the same tiers (DOOR.ofKey).
+   2 card door: L1 = Giao dịch · nhẹ / Uy hiếp · vừa / Tố giác · nặng (+ Thôi); Giao dịch → L2 Mua / Bán / Đổi and nothing deeper (law 2, depth ≤ 2).
+   3 pools (OD L2934): summary row «Nhẹ x/3+ · Vừa y/4+ (nhân chứng a/1+) · Nặng z/5+ (nhân chứng b/2+)», needs = BAL + rank plus; tier word on every record row.
+   4 Vu oan Nhẹ / Vừa / Nặng: pieces land in that pool (+ a bought witness for Vừa / Nặng); Minh oan clears them and the framer carries a Vừa deed; on TRUE
+     evidence Minh oan fails; an NPC framing her goes through the same act; her Minh oan from the holder's panel.
+   5 real tap (both sizes): the Chứng cứ panel → «Giao dịch» → the L2 card (Mua / Bán / Đổi), no horizontal overflow. */
+const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));const MUT=!!process.env.MUTATE;
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:+W,height:+H},deviceScaleFactor:1,serviceWorkers:'block'});
+ const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+ await p.goto(URL,{waitUntil:'domcontentloaded'});for(let i=0;i<300;i++){if(await p.evaluate(()=>typeof start==='function'&&!!window.__ctmBuilt).catch(()=>false))break;await sleep(300)}
+ await p.evaluate(()=>{window.__bot=1;window.__awoff=1;localStorage.clear();SLOT=4;document.getElementById('title').hidden=true;window.__nlInner=1;start();for(let i=0;i<60&&isSrv();i++)start();window.__nlInner=0;quiet=false})
+ await p.evaluate(()=>{document.querySelectorAll('#kroul,#kroulw,#kload,#kboot,#klife,.kroul,.kmov').forEach(e=>e.remove());Q.length=0;try{closeModal()}catch(e){}render()});
+ const R=await p.evaluate(async(MUT)=>{const out=[];const ok=(c,m)=>out.push([!!c,m]);const T=h=>String(h||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();const r0=Math.random;
+  if(MUT){const R1=DOOR.rowsJ2;EVDOOR.l1=(M)=>M.map(m=>({n:m.n,x:m.x,go:m.go}))}
+  const win=f=>{Math.random=()=>0;try{return f()}finally{Math.random=r0}};const lose=f=>{Math.random=()=>0.999;try{return f()}finally{Math.random=r0}};
+  const L=liveRivals(true).filter(x=>!x.queen&&!x.out&&!sameHouse(S,x));const v=L[0],w=L[1];
+  const clean=x=>{x.wrongs=[];x.dw=0;x.schemes=0;x.dws=0;x.ev=0;x.evm={};x.evc={};x.ewc={};x.evq={};x.wsee={};x.voL=[]};
+  const reset=()=>{for(const x of [S,v,w])clean(x);try{CHM.clear()}catch(e){}S.rank=3;v.rank=3;w.rank=3;S.bac=500;w.bac=500;v.bac=300;Q.length=0;BAL.vuoan.mo.npc=0;try{k61Know(v,"",true,2);k61Know(w,"",true,2)}catch(e){}S.met=S.met||{};S.met[v.id]=wk();S.met[w.id]=wk()};
+  /* 1 door table */
+  const P11=DOOR.byK("P11"),P16=DOOR.byK("P16");
+  ok(P11&&P11.n==="Chứng cứ"&&!DOOR.byK("P12")&&!DOOR.byK("P15")&&["accuse","uyhiep","banphe","muachung","doichung","dbmua","dbdoi"].every(k=>P11.acts.a.includes(k)),`door table: P11 «Chứng cứ» holds every evidence trade; P12 / P15 folded (${P11&&P11.acts.a.join(",")})`);
+  ok(P16&&P16.n==="Vu oan"&&ONE.mode("P16")==="tier"&&["vonhe","vovua","vonang"].every((k,i)=>DOOR.ofKey(k).tier===["nhẹ","vừa","nặng"][i]),`door «Vu oan» P16 TIER Nhẹ · Vừa · Nặng`);
+  const TW={muachung:"nhẹ",banphe:"nhẹ",doichung:"nhẹ",dbmua:"nhẹ",dbdoi:"nhẹ",uyhiep:"vừa",accuse:"nặng",dbtrom:"nặng"};const bad=Object.keys(TW).filter(k=>{const m=DOOR.ofKey(k);return !m||m.tier!==TW[k]});
+  ok(!bad.length,`two-way (law 1): an NPC deed reads the same tier ${bad.length?"BAD "+bad.join(","):"(8 acts)"}`);
+  ok(["vonhe","vovua","vonang"].every(k=>BANDS.some(b=>b[2].includes(k))),`NPC minds can pick Vu oan (j24 BANDS)`);
+  /* 2 card door rows */
+  reset();for(let i=0;i<4;i++){deedAdd(v,"vp",null,1,"ăn vận vượt phẩm")}deedAdd(S,"trip",v,1,"ngáng chân nàng");try{CHM.clear()}catch(e){}evA(S,v,chNeed(v,"vp"),"vp");evA(v,S,1,"nhe");evA(v,w,1,"nhe");
+  const i=rivals.indexOf(v);const c=PEND.door({r:i,k:"P11"});const N=c?c.o.map(r=>T(r.n).replace(/ · tội .*$/,"").replace(/Chứng cứ \d+\/\d+.*$/,"").trim()):[];
+  ok(N.join("|")==="Giao dịch · nhẹ|Uy hiếp · vừa|Tố giác · nặng|Thôi",`card door L1 rows: ${N.join(" | ")}`);
+  ok(c&&c.o.filter(r=>T(r.n)!=="Thôi").every(r=>/tốn:/.test(r.x)&&!/%/.test(r.x)),`every L1 row says Tốn before the tap, no % (law 3 / 7)`);
+  {Q.length=0;const g=c&&c.o[0];if(g&&g.go)g.go();const q=Q[Q.length-1];const qo=q?(q.o||q.opts||[]):[];const n2=qo.map(r=>T(r.n));
+   ok(q&&/Giao dịch/.test(q.t||"")&&n2.filter(x=>x!=="Thôi").every(x=>["Mua","Bán","Đổi"].includes(x))&&n2.length>=2,`Giao dịch → L2 ${n2.join(" | ")}`);
+   ok(q&&qo.length&&qo.every(r=>T(r.n)==="Thôi"||/tốn:/.test(r.x||"")),`every L2 row is an act with its own Tốn (no third level)`);Q.length=0}
+  /* 3 pools */
+  {const s=chSumRow(S,v);const B=BAL.charge,rk=B.rkPlus[rkOf(v)]||0;const want=`Nhẹ ${chHave(S,v,"nhe")}/${B.tier.nhe.need+rk} · Vừa 0/${B.tier.vua.need+rk} (nhân chứng 0/${B.wit.need.vua+rk}) · Nặng 0/${B.tier.nang.need+rk} (nhân chứng 0/${B.wit.need.nang+rk})`;
+   ok(s&&s[1]===want,`summary row «${s&&s[1]}» = BAL «${want}»`);
+   ok(B.tier.nhe.need===3&&B.tier.vua.need===4&&B.tier.nang.need===5&&B.tier.tu.need===6&&B.wit.need.nhe===0&&B.wit.need.vua===1&&B.wit.need.nang===2&&B.wit.need.tu===3,`BAL pools Nhẹ 3/0 · Vừa 4/1 · Nặng 5/2 · tử tội 6/3`);
+   const E=evidenceOf(v);ok(E.items.length&&E.items.every(e=>e.pool),`tier word on every record row (${E.items.map(e=>e.pool).join(",")})`);
+   ok(chPool("vp")==="nhe"&&chPool("uh")==="nhe"&&chPool("hd")==="vua"&&chPool("kq")==="vua"&&chPool("vo")==="vua"&&chPool("mh")==="nang"&&chPool("tt")==="nang",`every kind maps to ONE pool (kq Khi quân giấu thai = Vừa)`)}
+  {/* old save: a per-charge store folds into its pool */const m={vp:2,uh:1,hd:1};chFold(m);ok(m.nhe===3&&m.vua===1&&!m.vp&&!m.uh,`old save store {vp:2,uh:1,hd:1} → ${JSON.stringify(m)}`)}
+  {/* tử tội = a Nặng deed that really took a life */reset();const d=deedAdd(v,"poison",w,1,"bỏ độc");try{CHM.clear()}catch(e){}const x0=chTier(v,"nang");const al=w.alive;w.alive=false;try{CHM.clear()}catch(e){}const x1=chTier(v,"nang");w.alive=al;
+   ok(x0==="nang"&&x1==="tu",`Nặng ${x0} → victim dead → ${x1}`)}
+  /* 4 Vu oan / Minh oan */
+  reset();const cf=window.caught;window.caught=()=>"";try{
+   const got=[0,1,2].map(j=>{const k=BAL.vuoan.k[j],P=BAL.vuoan.P[j];const h0=chHave(S,v,P);const r=T(win(()=>ACT[k].f(S,v)));return [P,chHave(S,v,P)-h0,r]});
+   ok(got.every(g=>g[1]===BAL.vuoan.n[BAL.vuoan.P.indexOf(g[0])]),`Vu oan Nhẹ/Vừa/Nặng pieces land in their pool: ${got.map(g=>g[0]+"+"+g[1]).join(" ")} · «${got[1][2].slice(0,120)}»`);
+   ok(got.every(g=>/(cài|thư mạo bút tích|mua)/.test(g[2])&&/chứng cứ tội (nhẹ|vừa|nặng)/.test(g[2])),`result names what was done + the pool`);
+   const fr=T(win(()=>voMinh(v,S)));ok(/minh oan được/.test(fr)&&chHave(S,v,"nang")===0&&(S.wrongs||[]).some(d=>d&&d.k==="frame"),`Minh oan clears the newest plant, framer charged: «${fr.slice(0,140)}»`);
+   reset();for(let k=0;k<3;k++)deedAdd(v,"vp",null,1,"xa xỉ");try{CHM.clear()}catch(e){}evA(S,v,2,"vp");const tr=T(win(()=>voMinh(v,S)));ok(/là thật/.test(tr)&&chHave(S,v,"nhe")===2,`Minh oan on TRUE evidence fails (law 6a): «${tr}»`);
+   reset();const nr=T(win(()=>ACT.vovua.f(w,S)));ok((S.voL||[]).length===1&&chHave(w,S,"vua")>0,`NPC frames her through the same act: «${nr.slice(0,120)}»`);
+   const E=evidenceOf(w);ok(E&&(E.back||[]).some(a=>a.k==="minhoan"),`her «Minh oan» button sits in the holder's panel`);
+   const mr=T(win(()=>ACT.minhoan.f(S,w)));ok(/minh oan được/.test(mr)&&chHave(w,S,"vua")===0&&chHave(S,w,"vua")>0,`her Minh oan: «${mr.slice(0,150)}»`);
+  }finally{window.caught=cf}
+  Math.random=r0;return out},MUT);
+ let fails=0;for(const [c,m] of R){console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++}
+ /* 5 real tap */
+ await p.evaluate(()=>{Q.length=0;try{closeModal()}catch(e){}const L=liveRivals(true).filter(x=>!x.queen&&!x.out&&!sameHouse(S,x));const v=L[0],w=L[1];for(const x of [S,v])x.voL=[];
+  v.wrongs=[];v.evc={};v.ev=0;S.evc={};S.rank=3;v.rank=3;S.bac=500;for(let i=0;i<4;i++)deedAdd(v,"vp",null,1,"ăn vận vượt phẩm");deedAdd(S,"trip",v,1,"ngáng chân nàng");try{CHM.clear()}catch(e){}
+  evA(S,v,chNeed(v,"vp"),"vp");evA(v,S,1,"nhe");try{k61Know(v,"",true,2)}catch(e){}S.met=S.met||{};S.met[v.id]=wk();kitEvidencePanel(v)});await sleep(1500);
+ await p.evaluate(()=>document.querySelectorAll('#kroul,#kroulw,#kload,#kboot,#klife,.kroul,.kmov').forEach(e=>e.remove()));
+ const panel=await p.evaluate(()=>[...document.querySelectorAll('#modal button.opt')].map(b=>b.innerText.replace(/\s+/g," ").slice(0,40)));
+ if(DIR)await p.screenshot({path:`${DIR}/evid-door-panel-${W}x${H}.png`});
+ let clicked=false;try{await p.locator('#modal button.opt',{hasText:'Giao dịch'}).first().click({timeout:5000});clicked=true}catch(e){}await sleep(1200);
+ const l2=await p.evaluate(()=>{const M=document.getElementById('modal');return {t:M?M.innerText.replace(/\s+/g," ").slice(0,300):"",ov:document.scrollingElement.scrollWidth>innerWidth+1}});
+ if(DIR)await p.screenshot({path:`${DIR}/evid-door-l2-${W}x${H}.png`});
+ const okT=clicked&&/Mua/.test(l2.t)&&/Bán|Đổi/.test(l2.t)&&!l2.ov&&panel.some(x=>/Giao dịch/.test(x))&&panel.some(x=>/Tố giác/.test(x));
+ console.log((okT?"PASS ":"FAIL ")+`real tap ${W}x${H}: panel [${panel.join(" | ")}] → Giao dịch clicked ${clicked} → «${l2.t.slice(0,160)}» overflow ${l2.ov}`);if(!okT)fails++;
+ console.log('page errors:',errs.length,JSON.stringify(errs.slice(0,3)));if(errs.length)fails++;
+ console.log(fails?`evid-door: ${fails} FAIL`:'evid-door: ALL PASS');await b.close();process.exit(fails?1:0)})();

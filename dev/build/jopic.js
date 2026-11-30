@@ -218,7 +218,7 @@ function kitOptAvatar(b,f,who,src){try{if(!b||!f||typeof mdH!=="function")return
   const tl=()=>{const t=kan.querySelector(":scope > .kanx");return t?t.outerHTML:ix>=0?`<span class="kanx">${tx.slice(ix+3).replace(/[<>&]/g,"")}</span>`:""};
   const nm0=who.name||"";/* the title may carry her REAL name while the kit shows "???" for a stranger (kszRankName masks): both count as "just the person" */
   if(rn[1]&&(head===rn[1]||head===(rn[0]+" "+rn[1]).trim()||nm0&&(head===nm0||head===(rn[0]+" "+nm0).trim()))||!rn[1]&&head===rn[0])kan.innerHTML=kitRankName(who,{form:"stack"})+tl();
-  else if(rn[0]&&head===rn[0]+" ???"){let col="";try{col=kitPersonCol(who)}catch(e){}/* a stranger: the rank is known, the name is not (kit: "???") */kan.innerHTML=kitRankName(null,{form:"stack",parts:{rank:rn[0],name:"???",col}})+tl()}
+  else if(rn[0]&&(head===rn[0]+" ???"||head===rn[0]&&!rn[1])){let col="";try{col=kitPersonCol(who)}catch(e){}/* a stranger: the rank is known, the name is not (kit: "???") */kan.innerHTML=kitRankName(null,{form:"stack",parts:{rank:rn[0],name:"",col}})+tl()}
   else try{kitOptStackTitle(kan)}catch(e){}}
  b.dataset.kopt="1";b.dataset.kopic="face:avatar";b.classList.add("kart","kopt","kopav");return true}catch(e){return false}}
 window.kitOptAvatar=kitOptAvatar;
@@ -303,7 +303,7 @@ function kitOptUnify0(c){if(KIT_OPT_UNI)return;try{KIT_OPT_UNI=1;const sib=[...c
 function kitOptFinal(b){try{if(!b||!b.matches||!b.matches("button.ka.kopt")||b.classList.contains("kcard")||b.closest(".pc")||b.classList.contains("kbare"))return;/* KIT §93.7 bare selection card: no rows */
 
  {const k1=b.querySelector("small.kb");if(b.__kofSig&&k1&&b.__kofSig===kitOptSig(b,k1))return}/* idempotent: our own DOM edits must not re-trigger the observers that call us */
- b.querySelectorAll(".kfill,.kobang,.kdup").forEach(e=>e.remove());b.querySelectorAll(".kofold").forEach(e=>e.classList.remove("kofold"));b.querySelectorAll(".kcpsrc").forEach(e=>e.classList.remove("kcpsrc"));
+ b.querySelectorAll(".kfill,.kobang,.kdup,.ktonrow").forEach(e=>e.remove());b.querySelectorAll(".kofold").forEach(e=>e.classList.remove("kofold"));b.querySelectorAll(".kcpsrc").forEach(e=>e.classList.remove("kcpsrc"));
  const body=b.querySelector(":scope > .kabody")||b;let kb=body.querySelector(":scope > small.kb, :scope > .kb");if(!kb){kb=document.createElement("small");kb.className="kb";body.appendChild(kb)}
  const row=(cls,lab,chips)=>{const r=document.createElement("span");r.className="kr "+cls;r.innerHTML=`<span class="krl">${lab}</span><span class="krv"></span>`;const v=r.querySelector(".krv");chips.forEach((c,i)=>{if(i){const sp=document.createElement("span");sp.className="ksep kdup";sp.textContent="·";v.appendChild(sp)}v.appendChild(c)});return r};
  const chipsOf=r=>r?[...r.querySelectorAll(":scope > .krv > .ef, :scope > .krv > .kwhy")]:[];
@@ -317,6 +317,11 @@ function kitOptFinal(b){try{if(!b||!b.matches||!b.matches("button.ka.kopt")||b.c
     «mất: …» (parsed as a Bại row beside Thành) is a CERTAIN loss and stands in Tốn like a Mất row, never folded behind «!» */
  const sure=!b.querySelector(".kat .kodds,:scope > .kaart .kodb");if(sure)mats=mats.concat(R("bai"));
  /* OD 21/11 ~05:0xZ (#72): the LOSS has its own «Mất» row (Tốn = the price, Được = the gain, Mất = what can be lost), never folded into Tốn */
+ /* K-TIER-ROWS (EV-DECLINE-2 KIT REQUEST «Tốn: <a piece of hers>», BAC-TON OD 26/11 ~22:02Z «tốn gì vẫn ghi rõ»): an option paid with a PIECE from her chest names it in
+    `tonIt:[<inventory entry> | <name>]` — the kit prints each piece by name in the Tốn row (never «Tốn: không»), on the face and behind «!», hidden-outcome or not */
+ {let ob=null;try{ob=(typeof Q!=="undefined"&&Q[0]&&Q[0].opts&&b.dataset.m!=null)?Q[0].opts[+b.dataset.m]:null}catch(e){}const TI=(ob&&ob.tonIt?[].concat(ob.tonIt):b.dataset.tonit?b.dataset.tonit.split("|"):[]).map(kitTonItName).filter(Boolean);/* a button built outside Q (kit page, a DOM builder) names its pieces in data-tonit="a|b" */
+  if(TI.length){if(!ton){ton=row("kr-ton ktonrow","Tốn",[]);/* not .kfill (the grey filler look): a real price */kb.insertBefore(ton,kb.firstChild)}const v=ton.querySelector(".krv");[...v.querySelectorAll(":scope > .ef")].forEach(e=>{if(/^không$/i.test(e.textContent.trim()))e.remove()});
+   TI.forEach(nm=>{if(v.querySelector(".ef")){const sp=document.createElement("span");sp.className="ksep kdup kton-it";sp.textContent="·";v.appendChild(sp)}const e=document.createElement("span");e.className="ef r kdup kton-it";e.textContent=nm;v.appendChild(e)})}}
  const loss=[];let kemC=null,kemAfter=false;/* TMK-WARN-5 (RV-189, law 3 / 11): a ROLLED card's hint «…; nhưng X» = what comes WITH the deed (kitHint: the kèm / side losses), not what failure adds → its own Kèm row (below) */if(!ton){ton=row("kr-ton kfill","Tốn",[]);const e=document.createElement("span");e.className="ef n kdup";e.textContent="không";ton.querySelector(".krv").appendChild(e)}
  mats.forEach(m=>chipsOf(m).forEach(c=>loss.push(dupOf(c))));
  if(gain){const v=gain.querySelector(".krv");gains.slice(1).forEach(g=>chipsOf(g).forEach(c=>{const sp=document.createElement("span");sp.className="ksep kdup";sp.textContent="·";v.append(sp,dupOf(c))}))}
@@ -330,7 +335,8 @@ function kitOptFinal(b){try{if(!b||!b.matches||!b.matches("button.ka.kopt")||b.c
    if(!sure&&parts.length>1){const fi=ht.search(/;\s*hỏng thì\s/),ni=ht.search(/\s*;\s*nhưng\s+|\s+nhưng\s+/);const K=[],F=gl.slice(1).map(x=>x.trim());
     parts.slice(1).forEach(x=>{const z=x.trim().split(/\s*;\s*(?=hỏng thì\s)/);K.push(z[0].trim());F.push(...z.slice(1).map(y=>y.trim()))});
     l0=F.join("; ").trim();const kt=K.filter(Boolean).join("; ");if(kt){kemC=cp(kt,"r");kemAfter=fi>=0&&fi<ni;try{(window.__kitKem=window.__kitKem||[]).push({t:(b.querySelector(".kan,b")||b).textContent.trim().slice(0,60),hint:ht.slice(0,160),kem:kt,fail:l0,after:kemAfter})}catch(x){}/* K-HINT-KEM census hook (test only, no effect; like __kitNoGain) */}}/* KK56-R10 (MAIN LOOK 27/11, KIT §224 kaRows): a loss clause («hỏng thì …») NEVER sits in Được: split by meaning, the Thành/Được part green, the «hỏng thì …» part red in its own Mất row */gain.querySelector(".krv").appendChild(cp(g0,"g"));
-   if(l0)loss.push(cp(l0.replace(/(^|;\s*)hỏng thì\s+/g,"$1"),"r"))/* the Bại / Mất label says it: never «hỏng thì …» inside a row (OD 27/11 ~05:27Z) */}
+   if(l0){const C=l0.split(/\s*;\s*/).map(x=>x.replace(/^hỏng thì\s+/,"").trim()).filter(Boolean),G=C.filter(x=>/^vẫn\s/.test(x)).map(x=>/[+−]$/.test(x)?x:x.replace(/^vẫn\s+/,"")),Rd=C.filter(x=>!/^vẫn\s/.test(x));
+    if(Rd.length)loss.push(cp(Rd.join("; "),"r"));if(G.length)loss.push(cp(G.join("; "),"g"))}/* (a stat piece keeps «vẫn»: «Bại: vẫn Sủng +» = a miss still brings the smaller gain, never read as a copy of Thành) K-HINT-BAI-GAIN (ILL-ROOT face): kitHint writes what a failure still brings as «hỏng thì vẫn …» — that clause is a GAIN in the Bại row (green), the rest of the Bại is red *//* the Bại / Mất label says it: never «hỏng thì …» inside a row (OD 27/11 ~05:27Z) */}
   else{const e=document.createElement("span");e.className="ef n kdup";e.textContent="không";gain.querySelector(".krv").appendChild(e);try{(window.__kitNoGain=window.__kitNoGain||[]).push((b.querySelector(".kan,b")||b).textContent.trim().slice(0,60))}catch(x){}/* KK54 (law 3 census, MAIN 171): every card whose Được falls back to «không» is listed here (test hook, no effect) */}}
  /* BAC-TON (owner 29/11 ~19:48Z, OD 26/11 ~22:02Z): on a SURE card a price now standing in TỐN with its exact number («Danh 3») is not said again as a mark in Mất («Danh −»): one cost, one place */
  if(sure&&loss.length){const tl=new Set(chipsOf(ton).map(c=>(c.textContent||"").trim()).filter(t=>!/khi thành/.test(t)).map(t=>(t.match(/^([\p{L}][\p{L} ]*?)\s+\d/u)||[])[1]).filter(Boolean));
@@ -367,6 +373,9 @@ window.kitOddsBadge=kitOddsBadge;window.kitOddsBadgeOn=kitOddsBadgeOn;window.kit
 .kodb .kodm b{font-size:1em;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}.kodb .kseg i{height:.55em;width:.55em}
 .kodb .kodm.kodm.kodm{flex-wrap:wrap!important;row-gap:1px}.kodb .kodm.kodm.kodm>b{flex:none;white-space:nowrap!important;max-width:100%}/* wins over the kit-odfit nowrap!important: on a ~80 px picture the bar wraps above the word and the word stays whole (KIT-STAGE-R12 finding) */
 `;document.head.appendChild(st)})();
+/* K-TIER-ROWS: the name of a piece an option pays (tonIt): an inventory entry (its own woven name, else the item's kit name) or a name string */
+function kitTonItName(e){try{if(!e)return"";if(typeof e==="string")return e;if(e.wk&&e.wk.n)return e.wk.n;const it=typeof IT==="object"&&IT?IT[e.k]:null;return (it&&it.n)||e.n||""}catch(x){return""}}
+window.kitTonItName=kitTonItName;
 window.kitOptFinal=kitOptFinal;
 (function(){const k0=kpOptArt;kpOptArt=function(b){const r=k0.apply(this,arguments);try{kitOptCompactRows(b);kitOptFinal(b);kitOptUnify(b)}catch(e){}return r};window.kpOptArt=kpOptArt})();
 /* KIT §6.2d — TWO OPTION LAYOUTS (1 long row per line / 2-column grid), phone AND iPad, and ONE SIZE PER BUTTON TIER (owner 18/11 ~16:05Z + 16:15Z).

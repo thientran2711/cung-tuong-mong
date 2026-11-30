@@ -23,7 +23,7 @@ const BAD=/\?\?\?|(^|[^\p{L}])một vị|(^|[^\p{L}])một người|chưa quen b
   chk(wh+' resultShow title',r.res&&!BAD.test(r.res)&&/Yến tiệc mời/.test(r.res),r.res);
   chk(wh+' kitResultCard title',r.card&&!BAD.test(r.card),r.card);
   chk(wh+' dialog title',r.dlg&&/Yến tiệc/.test(r.dlg)&&!BAD.test(r.dlg),r.dlg);
-  chk(wh+' name tag in title keeps ???',!r.tag||/\?\?\?/.test(r.tag),r.tag);
+  chk(wh+' name tag in title = role word, never ??? (act-card3, OD 29/11 ~19:34Z)',!r.tag||!/\?\?\?/.test(r.tag),r.tag);
   chk(wh+' family scan titles',r.bad.length===0&&r.scanned>5,{scanned:r.scanned,bad:r.bad});
   chk(wh+' no page errors',errs.length===0,errs.slice(0,3));await p.close()}
  await b.close();console.log(fails?'FAIL '+fails:'PASS');process.exit(fails?1:0)})();

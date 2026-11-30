@@ -61,14 +61,15 @@ function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let 
    const n=dfBtnTitle(b);if(!n)return;const sm=b.querySelector("small");const why=(b.querySelector(".kwhy")||{}).textContent||"";const o=b.dataset.o!=null?T[+b.dataset.o]:null;
    const oo=o?(typeof oddsOf==="function"?oddsOf(o):(o.o==null?100:o.o)):null;/* 100 = the game's own «sure» mark on an option (o:100), not a balance number */
    acts.push({id:"g"+dfSig(b),n,cls:o?dfCls(o):"C",eng:dfEng(n),word:oo!=null&&oo<100?dfWord(oo):"",ton:o?[talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].filter(Boolean).join(" · "):"",
-    off:!!b.disabled,why,info:b.outerHTML,small:sm?sm.innerHTML:"",pic:dfPic(n)})});
+    off:!!b.disabled,why,info:"",src:b.outerHTML/* KK93 ACT CARD: the plaque reads its rows (odds · Tốn · Được · Mất) from THIS card button through the kit row core (kitActCore → j63 kaRows), law 4 */,small:sm?sm.innerHTML:"",pic:dfPic(n)})});
   out.push({k:"g"+gi,n:(tabs[gi]||{}).n||dfCatName(acts),acts})});
  const done=S.visit&&(S.visit.talked===true||(S.visit.tk||{})[i]);
  const DIN=(T||[]).filter(a=>a&&a.door).map(a=>a.door);
+ let RB=null;const rvSrc=x=>{/* KK93: the in-person act's source = the SAME Hậu cung card button (j6 rvButtons) the Hậu cung tab draws for it */try{if(RB==null){RB=document.createElement("div");RB.innerHTML=typeof rvButtons==="function"?rvButtons(rivals[x.i],x.i):""}const bb=RB.querySelector(`button[data-a="${x.k}"]`);return bb?bb.outerHTML:""}catch(e){return""}};
  for(const x of dfInPerson(p)){try{const m=typeof DOOR==="object"&&DOOR.ofId?DOOR.ofId("a:"+x.k):null;if(m&&DIN.includes(m.r.k))continue}catch(e){}/* ACT-MERGE J2: inside its door in the pop-up (Hãm hại / Ra uy) */const a=x.a,hk=typeof harmK==="function"?harmK(rivals[x.i],x.k):BAL.time.cost.harm;const why=done?POP_DONE:can(hk)?"":dfTxt(whyTime(hk))||"hết khắc buổi này";/* r2: after the talk they stay, dimmed with the reason (j15 POP_DONE) */
   const c=(()=>{try{return (typeof kitActCat==="function"&&kitActCat(a.n))||""}catch(e){return""}})(),cn=typeof KIT_CAT!=="undefined"&&KIT_CAT[c]?KIT_CAT[c][0]:"";
   let G=out.find(g=>g.n===cn)||(!cn&&out[0]);if(!G){G={k:"x"+c,n:cn,acts:[]};out.push(G)}
-  G.acts.push({id:"a"+x.k,n:a.n,cls:x.k==="phatquy"?"C":"B",eng:dfEng(a.n),word:"",ton:[hk+" khắc",typeof fmt==="function"?dfTxt(fmt(a.c||{})):""].filter(Boolean).join(" · "),off:!!why,why,info:"",small:"",pic:dfPic(a.n)})}
+  G.acts.push({id:"a"+x.k,n:a.n,cls:x.k==="phatquy"?"C":"B",eng:dfEng(a.n),word:"",ton:[hk+" khắc",typeof fmt==="function"?dfTxt(fmt(a.c||{})):""].filter(Boolean).join(" · "),off:!!why,why,info:"",src:rvSrc(x),small:"",pic:dfPic(a.n),proof:typeof accpProof==="function"?accpProof(rivals[x.i],"a:"+x.k):null/* act-card3 (OD 29/11 ~20:31Z): an accuse act carries its proof facts (jaccp data, the act card draws them) */})}
  return out.filter(g=>g.acts.length).map(g=>Object.assign(g,{can:g.acts.filter(a=>!a.off).length,tot:g.acts.length}))}
 /* (2) run one act. res = {raw, skipped} from the on-figure game (undefined = no game played: plain odds) */
 function dfStep(res){if(!res||res.skipped||res.raw==null)return 0;return typeof sgStep==="function"?sgStep(res.raw):0}
@@ -98,10 +99,14 @@ window.dfActs=dfActs;window.dfRun=dfRun;window.dfEng=dfEng;window.dfCls=dfCls;
 const DOOR_LAB={"tốn":"tốn","thành":"thành","được":"thành","bại":"hỏng","hỏng":"hỏng","mất":"hỏng","kèm":"kèm"};
 /* the raw kit line of an old button («<odds word> · tốn: … · thành: … · hỏng: … · kèm: …»), read back from its kit rows (a card button is kit-parsed
    already; the option card reads the raw line, dilLineRaw / kitOptFinal), so the option shows the SAME rows the old button showed */
+/* EVID-TRADE law 3 + 11: the kit TỐN row prints a price with no minus («Bạc 30», «Chứng cứ 2», «Đức 12», owner OD 26/11 ~22:02Z); read back into a
+   door row line it must carry its sign again, or the door hint (kitHint) reads the price as a GAIN («Tố giác: Chứng cứ +», «Đẩy xuống hồ sen: Đức +»,
+   «Mua chứng cứ: Bạc +»). «N khắc» and a piece that already has a sign stay as they are; the TỐN row itself still prints no minus (markTxt ton). */
+function doorTonSg(p){p=String(p||"");if(/^\d+\s*khắc$/.test(p)||/[+\-−]\s?\d/.test(p))return p;return p.replace(/^([\p{L}][\p{L} ]*?)\s(\d)/u,"$1 -$2")}
 function doorLineOf(s){if(!s)return"";const seg=[];const od=s.querySelector(".kodm");const w=od?(od.getAttribute("title")||od.textContent||"").trim():"";if(w)seg.push(w);
  const rows=[...s.querySelectorAll(".kr")];if(!rows.length){const t=s.textContent.replace(/\s+/g," ").trim();if(t&&t!==w)seg.push(t);return seg.join(" · ")}
- const notes=[],lab=[];for(const r of rows){const l=((r.querySelector(".krl")||{}).textContent||"").trim().toLowerCase();const it=[...r.querySelectorAll(".krv .ef, .krv .kwhy")].map(e=>e.textContent.replace(/\s+/g," ").trim()).filter(Boolean);
-  if(!it.length)continue;const L=DOOR_LAB[l];if(!L){notes.push(...it);continue}lab.push(L==="tốn"?`tốn: ${it.join(", ")}`:`${L}: ${it.join(" · ")}`)}
+ const notes=[],lab=[];for(const r of rows){const l=((r.querySelector(".krl")||{}).textContent||"").trim().toLowerCase();const E=[...r.querySelectorAll(".krv .ef, .krv .kwhy")].map(e=>[e.textContent.replace(/\s+/g," ").trim(),e.classList.contains("g")]).filter(x=>x[0]);const it=E.map(x=>x[0]);
+  if(!it.length)continue;const L=DOOR_LAB[l];if(!L){notes.push(...it);continue}lab.push(L==="tốn"?`tốn: ${it.map(doorTonSg).join(", ")}`:`${L}: ${E.map(([x,g])=>L==="thành"&&g?`<span class="g">${x}</span>`:x).join(", ")}`)}/* act-card3 (law 3): the items of ONE row stay in that row («, », the kit list split; « · » made every item after the first a label-less piece read as Kèm), and a GAIN piece (.ef.g, the accused's punishment, jaccr 4b) keeps its gain mark */
  return seg.concat(notes,lab).join(" · ")}
 /* RV-ACT-MERGE F3 (law 11, OD:L1095): the old button's «Cần» list (data-kneed: «2 khắc (còn 4)», «Sức ≥5», «Bạc 20», a condition …) rides along:
    its khắc goes into the row's Tốn («tốn: 2 khắc, Đức -3», as every other door row says «Tốn N khắc»), its first unmet need is the greyed row's chip
