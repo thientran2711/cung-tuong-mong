@@ -171,12 +171,16 @@ function pbDlNext(){try{const B=BAL.promoR&&BAL.promoR.dl;if(!S||!B||!B.on)retur
  if(!best)return null;const m=best.A-A0;return{A:best.A,k:best.k,name:PB_DL[best.k],m,w:pbWkIn(m)}}catch(e){console.error("pbDlNext",e);return null}}
 window.pbDlNext=pbDlNext;
 (function(){if(typeof monthTick!=="function")return;const m0=monthTick;monthTick=function(){let ev=m0.apply(this,arguments)||"";try{if(S&&!S.dead)ev+=pbMonth()}catch(e){console.error("promo-build",e)}return ev}})();
-/* her kỳ notice: once per kỳ month, the festival + whether she may sit + when the next one is */
-function pbNotice(){if(!S||S.dead||S.out||rkOf(S)>=7||(typeof exSrv==="function"&&exSrv(S))||!exOn())return;pbKyUpdate();const P=pbSt(),A=pbA();
- if(S.pbV==null){S.pbV=1;if((S.turn||0)>0)log("Luật mới trong cung: thăng phẩm thường chỉ xét ở kỳ sắc phong (vài dịp lễ trong năm); đủ điều kiện mới được dự khảo hạch.")}
+/* NOTICE-SEQ #10 (audit row 10: «Xét phẩm cuối tháng» / «chưa đủ điều kiện nên không được dự» / «Thánh chỉ … đã đỗ khảo hạch» = three rules in four weeks):
+   ONE promotion rule while the kỳ system is on (exOn, BAL.promoR) — every notice / panel about it reads this sentence; the kỳ month stays open to the end */
+function pbRuleTxt(){return "thăng phẩm chỉ xét ở kỳ sắc phong: trong tháng có kỳ, đủ điều kiện lúc nào thì dự khảo hạch lúc ấy, đỗ thì có thánh chỉ tấn phong"}
+window.pbRuleTxt=pbRuleTxt;
+/* her kỳ notice: once per kỳ month, the festival + whether she may sit + when the next one is; never for a girl not yet in the palace (kmPre: at home / selection) */
+function pbNotice(){if(!S||S.dead||S.out||(typeof kmPre==="function"&&kmPre())||rkOf(S)>=7||(typeof exSrv==="function"&&exSrv(S))||!exOn())return;pbKyUpdate();const P=pbSt(),A=pbA();
+ if(S.pbV==null){S.pbV=1;if((S.turn||0)>0)log(`Luật mới trong cung: ${pbRuleTxt()}.`)}
  const k=pbKyAt(A);if(!k||P.kn===A)return;P.kn=A;const e=exS(S),nm=pbFestN(k),n=pbNextKy(A+1),nx=n?` Kỳ tới: ${n.n}, còn ${pbWkIn(n.A-A)} tuần.`:"";
  if(e.pass)return;const miss=promoReqP(S).filter(x=>!x[0]&&!/^Kỳ sắc phong|Khảo hạch/.test(x[1])).map(x=>x[1]);
- if(miss.length)log(`${nm} là kỳ sắc phong. Ngươi chưa đủ điều kiện nên không được dự (${miss[0]}${miss.length>1?`, còn ${miss.length-1} điều nữa`:""}).${nx}`);
+ if(miss.length)log(`${nm} là kỳ sắc phong. Ngươi chưa đủ điều kiện dự khảo hạch (${miss[0]}${miss.length>1?`, còn ${miss.length-1} điều nữa`:""}); đủ trước hết tháng thì vẫn được dự.${nx}`);
  else log(`<b class="g">${nm} là kỳ sắc phong</b>: Nội vụ phủ mở khảo hạch tấn phong ${exRk(e.to)} cho người đủ điều kiện.${nx}`)}
 (function(){const t0=exTick;exTick=function(){try{pbNotice()}catch(e){console.error("pbNotice",e)}return t0.apply(this,arguments)}})();
 /* Mệnh truyện › Sắc phong: one more kit chip, the next kỳ */
