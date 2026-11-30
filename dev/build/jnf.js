@@ -340,8 +340,8 @@ function ldAsk(x){try{if(x.role==="att"||x.ld||CO()||typeof window.ldMineDay!=="
    for every woman), the mode's own win BAL.steal.m[mode].win, the conception roll of that night (conceiveCh × BAL.nt.concF while the ledger runs), and
    the steal's toll on the holder (stealKem) */
 function ldX(t,mode){const M=(BAL.steal.m||{})[mode]||{},F=(BAL.nt&&BAL.nt.extraFx)||{};let c=0;try{c=conceiveCh(S)}catch(e){}
- const pw=n=>n==null||n>=100?"":` (${word(n)})`;const g=[];if(F.sung)g.push(`Sủng +${F.sung}${pw(F.sungP)}`);if(F.an)g.push(`Ân tình +${F.an}${pw(F.anP)}`);
- const w=M.win&&Object.keys(M.win).length?` · thêm ${fmt(M.win)}`:"";
+ const pw=n=>n==null||n>=100?"":` (${word(n)})`;const g=[];if(F.sung&&(typeof sgReal!=="function"||sgReal(F.sung)))g.push(`${typeof sgStat==="function"?sgStat(F.sung):`Sủng +${F.sung}`}${pw(F.sungP)}`);/* E2-LDX-W0: Sủng after the pace is 0 → no «Sủng 0» */if(F.an)g.push(`Ân tình +${F.an}${pw(F.anP)}`);
+ const W0={};for(const k in (M.win||{}))if(Math.round(M.win[k]||0))W0[k]=Math.round(M.win[k]);/* E2-LDX-W0 law 3: a 0 prize is no prize («thêm Sủng 0» never prints; same filter as j79 stealX) */const wf=Object.keys(W0).length?fmt(W0):"";const w=wf?` · thêm ${wf}`:"";
  return `Hoàng thượng sang cung ngươi đêm ấy: ${g.join(", ")||"không thêm gì"}${w}${S.preg?"":` · có thai: ${typeof chanceW==="function"?chanceW(c):word(c)}`} · kèm: ${stealKem(t,mode)}`}
 function ldMine(v){const x=X();const z=x&&x.ld;if(!z||z.me!==undefined)return;z.me=VALID(v);TL.stop();if(!z.me||z.me==="keep"){z.me=null;return}
  z.mg=1;if(typeof window.nfLdGame==="function")window.nfLdGame(z.me,()=>ldGo(z));else ldGo(z)}
