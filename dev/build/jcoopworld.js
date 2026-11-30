@@ -996,7 +996,7 @@ function onWeek(m){T("week "+m.week+" in "+CW.wkIn);if(!CW.on||!m.state)return;i
  const wasDead=S&&S.dead;const ok=fromCanon(C,{keepQ:true});if(!ok)return;
  const P=C.P[CW.seat];
  /* part G: an ending of her week end on the host (S.coopOver = the over() arguments) plays here, on HER phone: lifeSave / Sổ luân hồi on her device */
- if(!wasDead&&S.dead){S.dead=false;try{if(gG()&&Array.isArray(P.S.coopOver))over.apply(null,P.S.coopOver);else die(P.S.coopWhy||"Bị hại trong cung")}catch(e){console.error(e)}return}
+ if(S.dead&&gEnd(!wasDead))return
  if(S.coopCold){S.coopCold=0;if(!S.out)try{cold("Bị đày vào lãnh cung")}catch(e){console.error(e)}}
  if(S.coopSrvOut){const o=S.coopSrvOut;S.coopSrvOut=null;try{if(typeof chSrvEnd==="function"){chSrvEnd(o);if(S.dead)return}}catch(e){console.error(e)}}/* STEP 4 O1: dismissed as a bought servant (the other seat proved the charge) */
  /* jkc: the friend passed the tuyển tú this week and entered the palace */
@@ -1323,7 +1323,12 @@ const CAL=["year","month","tuan","turn"];CW.CAL=CAL;
 function roomDate(){const b=CW.base&&CW.base.W&&CW.base.W.S;if(!b)return null;const o={};for(const k of CAL)if(typeof b[k]==="number")o[k]=b[k];return CAL.every(k=>k in o)?o:null}
 const calN=o=>o?o.turn*3+o.tuan:NaN;CW.roomDate=roomDate;
 (function(){const f=over;over=function(){
- if(CW.on&&CW.gWk&&CW.ctx&&S&&!S.dead){S.dead=true;S.coopOver=[...arguments].map(x=>x==null?x:(typeof x==="object"?J(x):x));S.coopWhy=String(arguments[1]||arguments[0]||"");return ""}/* part G: her ending in her week end on the host: flags only, her phone plays over() (onWeek) */
+ /* ONE END RULE (seat 3, law 3 + 11; was: only inside her week end, CW.gWk): ANY ending of HER person that the host reaches in her context (CW.ctx:
+    her week end, a buổi step, a tuyển tú day «Ban hoa», an intent …) is only FLAGGED on her store (S.dead + S.coopOver = the over() arguments);
+    her phone plays over() (gEnd: her «Kiếp này» card, lifeSave / Sổ luân hồi on HER device, «Chuyển kiếp» → Luân hồi). Before, outside her
+    week end the host played her ending on HIS device (card in his queue, her Sổ luân hồi on his phone) and her phone got only S.dead: a dead seat,
+    a blank screen, no rebirth, the room stalled (coop-thin-g g4 G1 week 1, «over ctx b» Ban hoa). */
+ if(CW.on&&CW.ctx&&S&&!S.dead){S.dead=true;S.coopOver=[...arguments].map(x=>x==null?x:(typeof x==="object"?J(x):x));S.coopWhy=String(arguments[1]||arguments[0]||"");T("end flagged "+CW.ctx);return ""}
  if(CW.on&&S&&!S.dead){/* keep the world as it stands at her death; the new life is put into it */
   try{S.dead=true;CW.dying=toCanon();S.dead=false;const rd=roomDate(),dS=CW.dying&&CW.dying.W&&CW.dying.W.S;
    if(rd&&dS&&CAL.some(k=>dS[k]!==rd[k])){T("dying date "+calN(dS)+" -> room "+calN(rd));CW.calFix=(CW.calFix||0)+1;Object.assign(dS,rd)}}catch(e){console.error(e)}}return f.apply(this,arguments)}})();
@@ -1422,7 +1427,16 @@ function endMarked(P){if(!P||P.dead)return false;const life=P.life||0,ok=o=>!!(o
 CW.endMark=endMark;CW.endMarked=endMarked;
 (function(){const f=over;over=function(){const r=f.apply(this,arguments);try{endMark()}catch(e){console.error(e)}return r}})();
 /* a life ended by the room's world (fromCanon → die) or any other road that leaves S.dead: the next render writes the mark too */
-(function(){const f=render;render=function(){const r=f.apply(this,arguments);try{if(CW.on&&S&&S.dead)endMark()}catch(e){}return r}})();
+/* ONE END RULE, her phone (seat 3): an ending the host flagged on her store (S.coopOver / S.coopWhy, see the over wrapper) is played HERE once per
+   life, from whichever sync brought S.dead (the week, a part-D patch, a result's ops, a world view): S.dead is cleared and over() runs on her phone.
+   `force` (onWeek: dead in this merge but not before) keeps the old «Bị hại trong cung» fallback for a death the room carries without flags. */
+function gEnd(force){if(!CW.on||host()||CW.ctx||!S||!S.dead||CW.inLife||CW.gEnding)return false;const o=Array.isArray(S.coopOver)?S.coopOver:null,w=S.coopWhy;
+ if(!o&&!w&&!force)return false;const k=(COOP.state&&COOP.state.room||"")+"|"+(CW.life||0);if(CW.gEndK===k)return false;CW.gEndK=k;
+ S.coopOver=null;S.coopWhy=null;S.dead=false;CW.gEnding=true;T("end play "+k);
+ try{if(o)over.apply(null,o);else die(w||"Bị hại trong cung")}catch(e){console.error(e)}finally{CW.gEnding=false}
+ if(!S.dead)S.dead=true;try{showModal()}catch(e){}return true}
+CW.gEnd=gEnd;
+(function(){const f=render;render=function(){const r=f.apply(this,arguments);try{if(CW.on&&S&&S.dead&&!gEnd())endMark()}catch(e){}return r}})();
 addEventListener("pagehide",()=>{if(CW.on)snapSave(true)});document.addEventListener("visibilitychange",()=>{if(CW.on&&document.hidden)snapSave(true)});
 (function(){const f=render;render=function(){const r=f.apply(this,arguments);try{snapSoon()}catch(e){}return r}})();
 /* new build in co-op (dev/site/swreg.js, KIT §35.2): the page reloads into the new build and rejoins the room. The room only holds the
