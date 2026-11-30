@@ -35,7 +35,7 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
    if(chWit(S,t,c)<wn){const ids=allServ().filter(s=>s&&s.sid!=null&&!s.out).slice(0,wn).map(s=>"s"+s.sid);for(const id of ids)chSawAdd(t,c,id);S.ewc=S.ewc||{};chWitS(S,t)[c]=ids}
    const hv=chHave(S,t,c),xv=chTierBy(S,t,c),ex=expectX(t,c,hv);
    const prevW=T(chWinTxt("accuse",S,t,"X")||""),row=(chRows(S,t).find(r=>r[0].startsWith(chName(c)))||["",""])[1],pf=window.accpProof?accpProof(t,"a:accuse"):null;
-   const a0=snap(t);const res=T(win(()=>ACT.accuse.f(S,t))||"");const z=snap(t);const got2=fell(a0,z),w2=want(t,c,xv,st);
+   const a0=snap(t);ACCT.last="";const res=T(win(()=>ACT.accuse.f(S,t))||"")+" "+T(ACCT.last)/* rv r2-1: the explanation is its own line (ACCT.last) */;const z=snap(t);const got2=fell(a0,z),w2=want(t,c,xv,st);
    const pOk=prevW.includes(chPunTxt(t,c,null,xv))&&row.includes("Phạt: "+chPenShort(t,c,null,xv))&&(!pf||pf.x===punTierN(xv));
    const why=st==="preg"&&xv!=="nhe"?/mang long thai/.test(res):st==="twice"&&xv==="vua"?/vừa chịu phạt/.test(res):st==="r0"&&xv==="vua"?/phẩm thấp nhất/.test(res):st==="out"&&xv!=="nhe"?/đã ở lãnh cung/.test(res):true;
    const g=xv===ex&&got2===w2&&pOk&&why;grid.push([g,`${c} n=${hv} ${st}: weight ${xv} (want ${ex}) · fell ${got2} (want ${w2}) · preview ${pOk?"=":"≠"} · reason ${why?"named":"MISSING"}${g?"":` · «${res.slice(0,160)}» row «${row}»`}`]);
@@ -46,7 +46,7 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
   reset();A.rank=2;deedAdd(A,"vp",null,5,"vượt phẩm");try{CHM.clear()}catch(e){}evA(S,A,2,"vp");{const mo=chMore(S,A,"vp");const row=chRows(S,A)[0][1];ok(mo&&mo.k===per-1&&row.includes(`thêm ${mo.k} chứng cứ thì thành mức ${punTierN(mo.x)}`),`next-step hint: «${row}»`)}
   reset();A.rank=2;deedAdd(A,"vp",null,1,"vượt phẩm");evA(S,A,1,"vp");ok(!chMore(S,A,"vp"),`no hint when no more real pieces exist (law 6a: cap ${chCapC(A,"vp")})`);
   /* rule (4): a miss says Mất + Vì sao, phản tọa at the SAME weight */
-  reset();S.rank=3;A.rank=3;give(S,A,"vp",1+2*per);{const x=chTierBy(S,A,"vp");const s0=snap(S);const r=T(lose(()=>ACT.accuse.f(S,A))||"");const z=snap(S);
+  reset();S.rank=3;A.rank=3;give(S,A,"vp",1+2*per);{const x=chTierBy(S,A,"vp");const s0=snap(S);ACCT.last="";lose(()=>ACT.accuse.f(S,A));const r=T(ACCT.last);const z=snap(S);
    ok(/Mất: Đức/.test(r)&&/Vì sao: .* không tin lời tố \(khả năng /.test(r)&&fell(s0,z)===(x==="nang"?"nang":x==="vua"?"vua":"bong"),`miss: «${r.slice(0,220)}» · she fell ${fell(s0,z)} (weight ${x})`)}
   /* law 1: an NPC accuser on her — same core, her notice row «Mức tội» */
   reset();S.rank=3;B.rank=4;give(B,S,"hd",chNeed(S,"hd")+per);{const x=chTierBy(B,S,"hd");Q.length=0;win(()=>ACT.accuse.f(B,S));const q=Q.find(e=>e&&e.kit);const rows=JSON.stringify(q&&q.kit&&q.kit.sections||Q.map(e=>e.h||"").join(" "));
@@ -67,7 +67,7 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
    ok(!chLiteWhy(q,"vua").some(x=>/ghế/.test(x))&&chSeatLoss(q,"vua")===""&&chSeatLoss(q2,"vua")==="mất ghế Hoàng hậu"&&chSeatLoss(q2,"nang")==="mất ghế Hoàng hậu"&&chSeatLoss({rank:3},"nang")==="",
     `seat loss: punished today «${chLiteWhy(q,"vua").join("; ")}» + seat «${chSeatLoss(q,"vua")}» · not punished «${chSeatLoss(q2,"vua")}»`)}
   /* rv r1 F2: with a Hoàng hậu sitting, Tố giác goes to her (Trình Hoàng hậu); a miss there says Mất + Vì sao too (no phản tọa on that road) */
-  reset();{const Qn=rivals[0];Qn.queen=true;Qn.rank=6;Qn.alive=true;Qn.out=false;const A=L.find(x=>x!==Qn)||L[1];S.rank=3;A.rank=3;give(S,A,"hd",chNeed(A,"hd"));const road=chTo(S,A);const s0=snap(S);const r=T(lose(()=>ACT.accuse.f(S,A))||"");
+  reset();{const Qn=rivals[0];Qn.queen=true;Qn.rank=6;Qn.alive=true;Qn.out=false;const A=L.find(x=>x!==Qn)||L[1];S.rank=3;A.rank=3;give(S,A,"hd",chNeed(A,"hd"));const road=chTo(S,A);const s0=snap(S);ACCT.last="";lose(()=>ACT.accuse.f(S,A));const r=T(ACCT.last);
    ok(road==="trinhhh"&&/Mất: Đức -\d+, Danh -\d+, Hoàng hậu quý ngươi -\d+/.test(r)&&/Vì sao: Hoàng hậu không tin lời tố \(khả năng /.test(r)&&!/phản tọa/.test(r)&&fell(s0,snap(S))==="none",`queen-road miss: «${r.slice(0,230)}»`);Qn.queen=false}
   Math.random=r0;return out},MUT);
  let fails=0;for(const [c,m] of R){console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++}
@@ -87,6 +87,10 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
   await sleep(1500);await p.evaluate(()=>{document.querySelectorAll('#kroul,#kroulw,#kload,#kboot,#klife,.kroul,.kmov').forEach(e=>e.remove());window.__r0=Math.random;Math.random=()=>0.999});
   let clicked=false;try{await p.locator('#modal button.opt',{hasText:'Tố giác'}).first().click({timeout:5000});clicked=true}catch(e){}await sleep(1200);
   const t2=await p.evaluate(()=>{Math.random=window.__r0;return (S.logs||[]).filter(x=>/tố|bác/.test(x)).map(x=>x.replace(/<[^>]+>/g,"")).join(" ¦ ")});
+  /* rv r2-1: the act's own line keeps its TRUE suffix (no «a → b» rise on a stat that fell: Đức / Danh fell on this miss) and the result card has no stray «· mất» item */
+  const chk=await p.evaluate(()=>{const L=(S.logs||[]).map(x=>x.replace(/<[^>]+>/g,""));const act=L.find(x=>/bác chứng cứ/.test(x))||"";const rise=[...act.matchAll(/(Đức|Danh) (-?\d+) → (-?\d+)/g)].filter(m=>+m[3]>+m[2]).map(m=>m[0]);
+   const card=[...document.querySelectorAll("#modal,.kares,.kresult,[data-kares]")].map(e=>e.innerText||"").join(" ");return {act,rise,mat:/·\s*mất\b/.test(card)}});
+  const okS=chk.act&&!chk.rise.length&&!chk.mat;console.log((okS?"PASS ":"FAIL ")+`act line true suffix ${W}x${H}: «${chk.act.slice(0,200)}» rises ${JSON.stringify(chk.rise)} · card «· mất» ${chk.mat}`);if(!okS)fails++;
   try{await p.screenshot({path:`${DIR}/accuse-tier-qmiss-${W}x${H}.png`})}catch(e){}
   const okQ=clicked&&road==="trinhhh"&&/Vì sao: Hoàng hậu không tin lời tố \(khả năng /.test(t2)&&/Mất: Đức/.test(t2);
   console.log((okQ?"PASS ":"FAIL ")+`real tap queen-road miss ${W}x${H}: road ${road}, clicked ${clicked} · «${t2.slice(0,260)}»`);if(!okQ)fails++}
