@@ -1,0 +1,41 @@
+# B-KIT-FLIP report — review/kit-hand-flip
+
+PRIORITY #1 CHECK: OD L2766 (30/11 ~13:15Z ✓ bottom edge, canon overwrite) + L2943–2944 (~13:05Z flip, ~13:10Z back = info only, ~13:40Z front = odds squares bar only) + OD 24/11 ~15:15Z mẫu 1/mẫu 4 | main: jkhand kitHand (kitHandBigBuild/Fit/Place/Go/Conf), jkpick conf(), jopic §93.8 kitOddsBadge, kitOptCopy | review/*: kit-tier-rows-r3 e6b7942b = base | claims: this seat (B-KIT-FLIP 13:50Z).
+KIT CHECK: reuses kitHand (§101), kitPick conf ✓ (.kbtn.khok.kpk-gob, BAL.kpkgo), kitOdds .kodm (bar + word), §93.8 badge .kodb, kitOptCopy rows (kaRows/kcls). No new private part.
+depth 3 · START_CTX ~4 % (1M window).
+
+## Branch
+review/kit-hand-flip **9d19b885** = review/kit-tier-rows-r3 e6b7942b + LIVE origin/main 77352d20 (merge f19e8a25; only CHANGE.txt + built files conflicted, rebuilt) + 453a4452 + 9d19b885.
+
+## What (one kit part, whole family — every kitHand: frame hand, stage Bàn bài via kstgPlate, kitHand.mount hosts; every kitPick plaque)
+- FRONT = picture + short name + the odds squares bar on the picture top (word hidden); no rows on the face.
+- TAP = the card leaves its slot, grows (one scale, the hand card's own proportions) and moves to the centre WHILE turning over (rotateY, one WAAPI motion, transform only, 440 ms; back 320 ms).
+- BACK = same card shape, NO picture: whole name (tier «· nhẹ/vừa/nặng» when the option name carries it) · full odds (bar + word) · Tốn · Được/Thành · Mất/Bại · Kèm (kitOptCopy). Locked card: its why, no ✓.
+- ✓ centred ON the bottom edge (straddling) of the big card AND of every lifted kitPick plaque (plaque grows half a ✓ at its bottom so no text sits under it). 2nd tap on the big card still chooses (KK86).
+- Close / other card = turns back into the slot. Wide/horizontal info frame removed.
+- Judgement calls for MAIN: (a) the big card may now stand over the story box while it is up (owner «to ra ngay giữa màn hình»; still never over the hand row); (b) last resort when the info cannot fit even at the smallest type in the room: the card gets a little wider at the room height (law 10 «text never clipped» outranks the shape; seen only on «Nhận bạc, làm tai mắt» in kit-hand-clip).
+
+## Tests (this container; before = f19e8a25 merge, after = 9d19b885)
+| test | before | after |
+|---|---|---|
+| kit-hand | PASS | PASS (checks rewritten to the canon: flip, back no picture, card proportions, ✓ bottom-edge, front no rows) |
+| badge-hand | PASS | PASS (+ «badge = squares bar only, no word») |
+| kit-face-r3 | ALL PASS (C2T 110/110) | ALL PASS (C2T 104/106: every hand card = rows on the back) |
+| kit-plaque-face | — | ALL PASS |
+| kit-tier-rows | — | ALL PASS |
+| kit-hand-clip | — | ALL OK (6) (first run FAIL 2 → fixed by the last-resort widen) |
+| kit-pick | — | ALL PASS both (✓ check rewritten: centred on the plaque bottom edge) |
+| kit-r4 | PASS | PASS |
+| kit-hand-mount | FAIL 4 (env) | see below |
+Look-gate probe (kit-hand-flip-video.js): big card asp = hand card asp (Fold 1.352/1.352, iPad 1.467/1.467); ✓ dx 0–1 px, dy 0 px from the bottom-edge centre; back has no picture; plaque ✓ dx 1, dy −2/−3 px. Frame times in this headless software-GL container while recording video: p95 50 ms Fold / 67 ms iPad — NOT a device measure; the smoothness gate (OD 24/11 (f)) needs a real Fold + iPad measure.
+Test-tool note: kit-hand-god-video.js routes EVERY ctm.test request to the 24 MB page → the renderer is OOM-killed after the first card tap (looked like «page closed»); the new kit-hand-flip-video.js serves index.html only.
+
+## LOOK GATE (Fold 755x1000 + iPad 1180x820, real taps)
+- video: https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/fold-banbai.mp4 · https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/ipad-banbai.mp4 (deal → tap → grow+turn → back → tap outside → turns back → tap card 2 → ✓ → result)
+- video: https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/fold-plaque.mp4 · https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/ipad-plaque.mp4 (thẻ gỗ: lift → ✓ on the bottom edge → picked)
+- frame strips: https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/fold-flip-strip.png · https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/ipad-flip-strip.png
+- stills: https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hand-flip/fold-banbai-01.png / ipad-banbai-01.png (front) · *-banbai-08.png (back, sure card) · *-banbai-14.png (back, odds card «Có cơ») · *-plaque-02.png
+
+## Coordination
+- B-KIT-TALK session_01N1tNP2MvKuKS8UCc5tJiX5: API unchanged; DOM .khplate>.khfl>(.khff,.khbc); told.
+- KEEPER OK asked from B-KIT-ROWS-5 session_01N1tNP3F5LrcyG2iWZA6rvs (pending). QC asked from B-QC «QC review/kit-hand-flip 9d19b885» (pending).
