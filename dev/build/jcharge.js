@@ -281,8 +281,9 @@ function chUseTxt(k,a,t){const u=chUse(k,a,t);return u?`Chứng cứ ${balSg(-u.
 /* PUNISH-TIER: what a failed Tố giác of t costs her (the same as the act: base Danh + PHẢN TỌA of the ready charge) */
 function chFailDanh(){return BAL.eff.j8.accuseFailDanh}
 /* act-card3 (OD 29/11 ~20:31Z «false accusation → Đức/Danh loss», law 3/4): ONE cost of a failed accusation on EVERY road (Tố giác accuse, Trình Hoàng hậu trinhhh, a judge's «Bác chứng cứ»), for her and every NPC (law 1); the plaque's Mất line = chFailTxt (never «… 0») */
-function chFailAp(a){if(!a)return;ap(a,{danh:BAL.eff.j8.accuseFailDanh});const d=BAL.actDuc.accuse;if(typeof ducAdd==="function")ducAdd(a,-d,"tố giác không thành");else ap(a,{duc:-d})}
-function chFailTxt(){return `Đức ${balSg(-BAL.actDuc.accuse)}, Danh ${balSg(BAL.eff.j8.accuseFailDanh)}`}
+function chFailFx(){return{danh:BAL.eff.j8.accuseFailDanh,duc:-BAL.actDuc.accuse}}/* the ONE effect: chFailAp applies it, chFailTxt prints it (one-core-bind) */
+function chFailAp(a){if(!a)return;const F=chFailFx();ap(a,{danh:F.danh});if(typeof ducAdd==="function")ducAdd(a,F.duc,"tố giác không thành");else ap(a,{duc:F.duc})}
+function chFailTxt(){const F=chFailFx();return `Đức ${balSg(F.duc)}, Danh ${balSg(F.danh)}`}
 function chFailPun(t,a){a=a||S;const c=t?chReady(a,t):null;return c?chBackTxt(a,t,c):""}
 function chWinTxt(k,a,t,W){const u=chUse(k,a,t);return u?`${W||NM(t)} ${chPunTxt(t,u.c)}`:null}
 (function(){if(typeof AOUT!=="object")return;for(const k of ["accuse","tocao"]){const d=Object.getOwnPropertyDescriptor(AOUT,k);const base=()=>d?(d.get?d.get.call(AOUT):d.value):null;

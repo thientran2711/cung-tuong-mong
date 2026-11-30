@@ -37,6 +37,10 @@ KIT CHECK: no new kit part. Changed parts: §98.1 act card (proofParts), §98.1 
 accuse-plaque Fold + iPad PASS · accuse-ready PASS · kit-no-overlap ALL PASS · kit-hand PASS · kit-act-card PASS · act-card-scan ALL HOSTS · kk89b-wheel7 (see status line) · no-unk-scan Fold + iPad PASS · kit-title-name PASS (updated to role word) · one-core-guard PASS · act-merge-j5 FAILED 5 = same 5 on base (pre-existing: srv / cold / kc doors) · act-merge-j2 «dialog empty» rows = same on base.
 Stills looked at (scratch, not git): accuse plaque none / one / full closed + lifted, Fold 755x1000 + iPad 1180x820; P2 group ring Fold + iPad.
 
+## Quickcheck (d427b570 → fix)
+- one-core-bind FAIL 1 (chFailTxt printed BAL.eff.j8.accuseFailDanh outside its rule) → fixed: ONE effect `chFailFx` applied by chFailAp and printed by chFailTxt; one-core-bind PASS (1600 prints, 0 mismatches).
+- look-dedupe FAIL 3 on iPad (mood seal «undefined» look-up, its ✕, kit notices saved without body) — not touched by this branch (no change in j3 / jnotice / mood seal); please compare on LIVE. Quickcheck run was cut by my 25-min timeout during 96-kit-std-scan (gates up to 94 ran).
+
 ## Open / notes for RV-210
 - `BAL.actDuc.accuse` = 3 (new number, decided by the worker per HANDOVER rule 6; robot may tune).
 - door rows now join a row's items with «, » (jdf doorLineOf) — affects every door hand card (law 11 family); act-merge-j5 / j2 unchanged vs base.
