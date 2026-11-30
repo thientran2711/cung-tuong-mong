@@ -31,7 +31,8 @@ function ssOn(){try{return !!(SB().on&&S&&S.st&&S.st.f14&&S.st.f14.ss&&typeof v2
 window.ssOn=ssOn;
 function SSt(){return S.st.f14.ss}
 const srvNow=()=>{try{if(S.origin&&S.origin.k==="cnv")return !(S.srv&&S.srv.risen);return typeof isSrv==="function"&&isSrv()}catch(e){return false}};
-const home=()=>{try{return typeof f14Home==="function"&&f14Home()}catch(e){return false}};
+/* not yet living in the palace: the home road (jkc), the three selection days (jselxday S.selx2.days) or a selection card still waiting */
+const home=()=>{try{if(typeof f14Home==="function"&&f14Home())return true;if(S.selx2&&S.selx2.days)return true;return Q.some(m=>m&&/^(selx|kc2Sel)/.test(m.pid||""))}catch(e){return false}};
 const plain=h=>String(h==null?"":h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 const TIERS=["nhẹ","vừa","nặng"];
 
@@ -82,8 +83,8 @@ function ssTag(A,bid){try{const a=ARC67[A.a];const T=SSK[A.a]||(a&&a.road&&SSK[a
 window.ssTag=ssTag;
 
 /* ---------- tier mapping: the hồi's options → ONE flat Nhẹ · Vừa · Nặng set (law 2) ---------- */
-const MAG={bac:40,suc:4,sung:2,danh:2,duc:2,tamco:2,th:2,hh:2,tin:2,nt:2,sac:2,tai:2,mat:1};
-function mag(o){let s=0;for(const k in o||{}){const v=Math.abs(+o[k]||0);s+=v/(MAG[k]||3)}return s}
+/* weight of a stat delta for the tier order (BAL.arc.ss.mag: units of each stat that weigh one step; other stats BAL.arc.ss.mag._) */
+function mag(o){const M=SB().mag;let s=0;for(const k in o||{}){const v=Math.abs(+o[k]||0);s+=v/(M[k]||M._)}return s}
 function ssScore(A,o,b){const od0=typeof o.o==="number"?o.o:o.o!=null?50:100;return mag(o.c)+mag(o.w)+(o.sc||0)*2+(o.e?1:0)+(od0<100?(100-od0)/25:0)}
 /* tiers of a list of options (indices into it): sorted by weight, cut into ≤3 buckets in order; same bucket = one pool */
 function ssTiers(A,b,O){const L=O.map((o,i)=>({i,s:ssScore(A,o,b)})).sort((x,y)=>x.s-y.s||x.i-y.i);const n=L.length;if(!n)return{};
@@ -114,7 +115,8 @@ function ssOpen(A){if(!canOpen(A))return false;const b=beatDef67(A,A.nb);if(!b)r
  try{SSt().last=S.turn}catch(e){}
  /* enemy move: the chapter's chosen hồi (A.ssEm = slot index), a real live foe, and the Minh oan defence exists */
  const v=foeOf(A);if(A.ssEm!=null&&A.i>=A.ssEm&&!A.ssEmDone&&v&&PEND.vuoan&&!srvNow()){ms.em=1;ms.k="chong";ms.w=KIND.chong.w.slice();ms.vk=v.id;ms.why=whyOf(A,v);A.ssEmDone=1}
- A.due=S.turn;if(srvNow()&&!ms.em)A.due=S.turn+1;/* a maid has no «Mệnh truyện» card: her choice comes at month end (srvMonth below) */
+ A.due=S.turn;if(srvNow()&&!ms.em)A.due=S.turn+1;
+ A.dl=Math.max(A.dl|0,S.turn+(A.seq.length-A.i)*SB().gap+SB().dlPad);/* a late opening (selection days, home road) never eats the chapter's months *//* a maid has no «Mệnh truyện» card: her choice comes at month end (srvMonth below) */
  ssLog({t:S.turn,a:A.a,b:A.nb,k:ms.k,em:ms.em?1:0,o:"open"});
  try{ssWayCheck()}catch(e){}
  try{pushDil(mkP("ss1",{t:thKey67(A),a:A.a,b:A.nb}),"Việc tháng");const m=Q[Q.length-1];if(m&&m.pid==="ss1")m.talk=1}catch(e){console.error(e)}
@@ -128,7 +130,7 @@ PEND.ss1=p=>{if(!ssOn())return null;const A=th67(p.t);if(!A||A.a!==p.a||!A.ms||A
  const L=[`<p>${fill67(b.t,A,b.w)}</p>`];
  if(ms.em&&v)L.push(`<p class="past">Cớ sự: ${ms.why}. ${nameOf(v)} ra tay trước: người của Cung Chính ti đang tới lục tẩm cung.</p>`);
  L.push(`<p><b>Việc tháng này: ${fill67(b.h||"",A)}.</b> Hạn: hết tháng (còn ${wkLeft()} tuần). ${ms.em?"Đỡ được đòn này thì chương lợi thế, không đỡ được thì kẻ kia được lợi.":srvNow()?"Cuối tháng ngươi phải quyết.":"Ra tay một lần bằng thẻ «Mệnh truyện» ở mục Hành sự."}</p>`);
- L.push(`<p class="past">Đường đời thường giúp thêm cơ may: ${ms.w.map(wayT).join(" · ")}. Mỗi đường làm được trong tháng thêm cơ may cho việc này; đường đầu tiên thêm Lợi thế +${SB().waySc}.</p>`);
+ L.push(`<p class="past">Đường đời thường giúp thêm cơ may: ${ms.w.map(wayT).join("; ")}.</p><p class="past">Mỗi đường làm được trong tháng thêm cơ may cho việc này; đường đầu tiên thêm Lợi thế +${SB().waySc}.</p>`);
  return{who:ms.em&&v?pv(v):who67(b.w,A),t:L.join(""),o:[{n:"Nhận việc",fx:{},x:`được: biết việc tháng này và hạn của nó${ms.em?" · kèm: đỡ đòn Minh oan ngay sau đây":""}`,go:()=>{}}]}};
 
 /* ---------- the ways: deeds and states of her daily life ---------- */
@@ -140,8 +142,8 @@ window.ssWay=ssWay;
 function ssWayCheck(){if(!ssOn())return;const A=msOpen();if(!A)return;const ms=A.ms;
  try{if(ms.w.includes("sung")&&(S.sung||0)>=SB().sungW)ssWay("sung")}catch(e){}
  try{if(ms.w.includes("thai")&&S.preg&&!S.fake)ssWay("thai")}catch(e){}
- try{if(ms.w.includes("chung")){const v=foeOf(A);if((v&&typeof evG==="function"&&evG(S,v)>0)||(S.ev||0)>0||(S.inv||[]).some(e=>e&&(e.k==="chungcu"||e.k==="hinhnhan")))ssWay("chung")}}catch(e){}
- try{if(ms.w.includes("an")&&typeof q72Debt==="function"&&typeof q72A==="function"){const own=(typeof liveRivals==="function"?liveRivals(true):[]).some(v=>{try{const a=q72A("rv",v.id);return a&&q72Debt(a)>0}catch(e){return false}});if(own)ssWay("an")}}catch(e){}}
+ try{if(ms.w.includes("chung")){if((typeof evG==="function"&&(typeof liveRivals==="function"?liveRivals(true):[]).some(x=>evG(S,x)>0))||(S.inv||[]).some(e=>e&&(e.k==="chungcu"||e.k==="hinhnhan")))ssWay("chung")}}catch(e){}
+ try{if(ms.w.includes("an")&&typeof q72==="function"&&Object.values(q72().d||{}).some(n=>n>0))ssWay("an")}catch(e){}/* someone owes her (j72 nợ ân book) */}
 window.ssWayCheck=ssWayCheck;
 const W=(name,fn)=>{try{const o=window[name];if(typeof o==="function")window[name]=fn(o)}catch(e){console.error("jss hook",name,e)}};
 const RX={trang:/^(Điểm trang|Dưỡng nhan|Chải chuốt)/,do:/^(Dò la|Sai .*dò|Thám thính|Nghe ngóng|Cài tai mắt)/,anle:/^Thỉnh an/,hau:/^(Quét sân|Dâng trà|Theo hầu chủ|Lĩnh đồ|Việc chủ sai|Hầu việc|Hầu chủ)/,giao:/^(Thăm |Trò chuyện|Hầu chuyện|Mời trà)/,nghe:/^(Hiến nghệ|Luyện|Học )/};
@@ -153,6 +155,11 @@ W("addArt",o=>function(k,g){const r=o.apply(this,arguments);try{if(g>0)ssWay("ng
 W("addVir",o=>function(p,k,g){const r=o.apply(this,arguments);try{if(p===S&&g>0)ssWay("nghe")}catch(e){}return r});
 W("goTo",o=>function(k){const p0=S&&S.place;const r=o.apply(this,arguments);try{if(S&&S.place===k&&p0!==k&&k!=="home")ssWay("di")}catch(e){}return r});
 W("srvStaffAct",o=>function(k){const r=o.apply(this,arguments);try{if(r!=null)ssWay("giao")}catch(e){}return r});
+/* the one relation writer (j9 relAdd): her friendly deed to a person of the palace = «qua lại»; a gift's own effect (j8 giftKeepGo) = «tặng quà»;
+   a new debt owed to her (j72 q72DebtAdd) = «có người nợ ân» */
+W("relAdd",o=>function(x,y,n){const r=o.apply(this,arguments);try{if(ssOn()&&x===S&&y&&y!==S&&n>0)ssWay("giao")}catch(e){}return r});
+W("giftKeepGo",o=>function(a,rr){const r=o.apply(this,arguments);try{if(ssOn()&&a===S&&rr&&rr!==S)ssWay("qua")}catch(e){}return r});
+W("q72DebtAdd",o=>function(a,n){const r=o.apply(this,arguments);try{if(ssOn()&&n>0)ssWay("an")}catch(e){}return r});
 W("lxSit",o=>function(p){const r=o.apply(this,arguments);try{if(p===S)ssWay("trang")}catch(e){}return r});
 
 /* ---------- odds: every way done this month adds to this month's mission ---------- */
@@ -173,7 +180,7 @@ W("oOf67",o=>function(A,op,b){let x=o.apply(this,arguments);try{if(ssOn()&&A&&A.
   if(ssCostOnly(o)){const g=`Lợi thế +${SB().coSc}`;c.j67=String(c.j67||"").replace(/(thành: )/,`$1${g} · `);if(c.j67.indexOf(g)<0)c.j67+=` · được: ${g}`;c.x=String(c.x||"")+` · ${g}`;c.ssco=1}
   const g0=c.go;c.go=function(){try{A.ms.ti=t;if(c.ssco)A.sc=(A.sc||0)+SB().coSc}catch(e){}return g0.apply(this,arguments)};out.push(c)}
  if(out.length)d.o=out;
- const h=fill67(b.h||"",A);d.t=String(d.t).replace(/(<br>)/,`$1<span class="past">Việc tháng: ${h} · còn ${wkLeft()} tuần · đường đã làm: ${Object.keys(A.ms.d).map(wayT).join(", ")||"chưa"}.</span><br>`)}catch(e){console.error(e)}return d}}
+ const h=fill67(b.h||"",A);d.t=String(d.t).replace(/(<br>)/,`$1<span class="past">Việc tháng: ${h} · còn ${wkLeft()} tuần · đường đã làm: ${Object.keys(A.ms.d).map(wayT).join("; ")||"chưa"}.</span><br>`)}catch(e){console.error(e)}return d}}
 /* the «Mệnh truyện» card: an enemy move is answered by Minh oan, not by the card; the card names the month */
 W("storyActs67",o=>function(){const L=o.apply(this,arguments);try{if(!ssOn())return L;const A=S.st.M;if(A&&A.ms&&A.ms.em)return[];if(L&&L[0]&&A&&A.ms)L[0].t+=` Việc tháng · còn ${wkLeft()} tuần.`}catch(e){}return L});
 
@@ -237,13 +244,13 @@ function ssNight(){try{if(S.tonight==="me")return"";S.tonight="me";pushDil(mkP("
 window.ssFirst=ssFirst;
 const SRV=()=>srvNow(),CON=()=>!srvNow();
 const foeOan=(A,G)=>{const v=rv67(A,"v");if(v&&G&&G[0]){oanAdd(v,S,G[0]);return `${v.name} ghi hận ngươi.`}return""};
-const SSE=(w,m,l)=>({win:{k:1,tag:w[0],t:w[1]},mid:{k:0,tag:m[0],t:m[1]},lose:{k:-1,tag:l[0],t:l[1]}});
+const SSE=(w,m,l)=>({win:{tag:w[0],t:w[1]},mid:{tag:m[0],t:m[1]},lose:{tag:l[0],t:l[1]}});/* tiers k + fx: BAL.arc.fx.ss_m*.E (arcFx) */
 ARC67.ss_m1=arcFx("ss_m1",{o:"ss",t:"Buổi thỉnh an đầu tiên",w:"v",sj:"buổi thỉnh an đầu tiên",g:"Người mới vào cung, việc đầu tiên là ra mắt bề trên. Có kẻ chờ sẵn để làm khó ngươi.",
  cast(A){try{if(CON())castRv67(A,"v")}catch(e){}return true},p:[["m1c","m1s"],[],[],[]],B:{
  m1c:{h:"Buổi thỉnh an đầu tiên",l:"Thỉnh an",w:"v",if:CON,t:"Buổi thỉnh an đầu tiên ở cung Hoàng hậu. Ngươi vừa quỳ xuống, {v} đã đặt chén trà xuống thật mạnh: “Y phục của {goi} thêu chỉ vàng, e là vượt phẩm rồi.” Cả điện im phăng phắc, chờ xem ngươi đáp thế nào.",o:[
   {n:"Nhẫn nhịn tạ lỗi",wx:"Hoàng hậu thấy ngươi biết giữ lễ",e:"mid",rt:"Ngươi cúi đầu tạ lỗi. Hoàng hậu khẽ gật đầu, không nói gì thêm."},
   {n:"Khéo đáp, mượn lời Hoàng hậu",wx:"cả điện thấy ngươi biết ăn nói",lx:"lời đáp vụng, bị cười",e:["win","mid"],rt:"“Y phục này Nội vụ phủ theo lệ cấp, thần thiếp nào dám tự ý.” Hoàng hậu cười: “Phải đấy.”",rf:"Ngươi đáp lúng túng, mấy phi tần che miệng cười."},
-  {n:"Đáp trả một câu",wx:"không ai dám coi thường ngươi nữa",lx:"bị chê hỗn hào trước mặt Hoàng hậu",e:["win","lose"],go:(A,ok,G)=>foeOan(A,G),rt:"Một câu đáp của ngươi khiến {v} đỏ mặt, không nói lại được.",rf:"Hoàng hậu cau mày: “Mới vào cung đã lớn tiếng như vậy sao?”"}]},
+  {n:"Đáp trả một câu",wx:"không ai dám coi thường ngươi nữa (nhưng {v} ghi hận ngươi)",lx:"bị chê hỗn hào trước mặt Hoàng hậu; {v} ghi hận ngươi",e:["win","lose"],go:(A,ok,G)=>foeOan(A,G),rt:"Một câu đáp của ngươi khiến {v} đỏ mặt, không nói lại được.",rf:"Hoàng hậu cau mày: “Mới vào cung đã lớn tiếng như vậy sao?”"}]},
  m1s:{h:"Chén vỡ ở trà phòng",l:"Chén vỡ",w:"mis",if:SRV,t:"Sáng sớm ở trà phòng, một chén sứ ngự dụng vỡ tan. Cung nữ lớn hơn ngươi đứng sau lưng, chỉ tay về phía ngươi: “Là nó làm vỡ.” Chủ nhân {mis} sai người gọi ngươi vào hỏi.",o:[
   {n:"Nhận lỗi, xin bồi",wx:"chủ nhân thấy ngươi thật thà",e:"mid",rt:"Ngươi xin bồi tiền chén. Chủ nhân phẩy tay cho lui."},
   {n:"Nhờ Quản sự ma ma phân xử",wx:"ma ma xét ra kẻ làm vỡ",lx:"ma ma không tin ngươi",e:["win","mid"],rt:"Ma ma hỏi mấy câu, kẻ kia đỏ mặt lắp bắp.",rf:"Ma ma phạt cả hai, ngươi chịu oan một nửa."},
@@ -254,7 +261,7 @@ ARC67.ss_m2=arcFx("ss_m2",{o:"ss",t:"Một khúc đàn ở Ngự hoa viên",w:"m
  m2c:{h:"Một khúc đàn ở Ngự hoa viên",l:"Ngự hoa viên",w:"maid",if:CON,t:"{maid} hớt hải chạy vào: “Nô tỳ nghe thái giám Dưỡng Tâm điện nói, giờ Thân hôm nay Hoàng thượng dạo Ngự hoa viên.” Từ ngày nhập cung, ngài chưa từng nhìn tới ngươi.",o:[
   {n:"Cúi chào rồi lui",wx:"ngài nhớ có một người như ngươi",e:"mid",go:()=>ssFirst("noticed"),rt:"Ngài dừng bước, hỏi tên ngươi rồi đi tiếp."},
   {n:"Dâng một bài thơ",wx:"lần đầu được Hoàng thượng để ý",lx:"bài thơ vụng, ngài cười rồi đi",e:["win","mid"],go:(A,ok)=>ok?ssFirst("noticed"):"",rt:"Ngài đọc hai lần, khẽ gật đầu: “Thơ hay.”",rf:"Ngài cười, trả lại tờ thơ rồi đi."},
-  {n:"Cất tiếng hát nơi ngài đi qua",wx:"lần đầu được Hoàng thượng để ý, ngài ngoái lại hỏi tên",lx:"có kẻ tung tin ngươi cố ý quyến rũ",e:["win","lose"],go:(A,ok,G)=>ok?ssFirst("noticed"):foeOan(A,G),rt:"Tiếng hát vừa dứt, ngài đã đứng sau lưng ngươi.",rf:"Ngài không dừng bước. Hôm sau khắp cung đồn ngươi cố ý quyến rũ."}]},
+  {n:"Cất tiếng hát nơi ngài đi qua",wx:"lần đầu được Hoàng thượng để ý, ngài ngoái lại hỏi tên",lx:"có kẻ tung tin ngươi cố ý quyến rũ; {v} ghi hận ngươi",e:["win","lose"],go:(A,ok,G)=>ok?ssFirst("noticed"):foeOan(A,G),rt:"Tiếng hát vừa dứt, ngài đã đứng sau lưng ngươi.",rf:"Ngài không dừng bước. Hôm sau khắp cung đồn ngươi cố ý quyến rũ."}]},
  m2s:{h:"Ánh mắt nơi hành lang",l:"Hành lang",w:"mis",if:SRV,t:"Hoàng thượng tới cung của {mis}. Ngươi bưng khay trà đứng nơi hành lang; ngài đi ngang qua, chợt dừng lại.",o:[
   {n:"Cúi đầu bước tránh",wx:"ngài nhớ dáng ngươi",e:"mid",go:()=>ssFirst("noticed"),rt:"Ngươi lui sát vách. Ngài nhìn theo một thoáng."},
   {n:"Dâng chén trà đúng lúc",wx:"lần đầu được Hoàng thượng để ý",lx:"chủ nhân thấy ngươi lấn phận",e:["win","mid"],go:(A,ok)=>ok?ssFirst("noticed"):"",rt:"Ngài đón chén trà, hỏi: “Ngươi tên gì?”",rf:"Chủ nhân liếc ngươi một cái lạnh lẽo."},
@@ -272,11 +279,18 @@ ARC67.ss_m3=arcFx("ss_m3",{o:"ss",t:"Thẻ bài trên khay bạc",w:"eun",sj:"l�
   {n:"Hỏi thẳng chủ nhân",wx:"chủ nhân mến cái gan của ngươi, nhắc tên ngươi với Hoàng thượng",lx:"chủ nhân giận ngươi hỗn",e:["win","lose"],rt:"Chủ nhân bật cười: “Gan lắm. Ta giữ ngươi bên cạnh.”",rf:"Chủ nhân đập bàn: “Ai cho ngươi hỏi?”"}]}},
  E:SSE(["Đêm đầu tiên","Thẻ bài của ngươi đã được lật; từ nay ngài nhớ đường tới cung ngươi."],["Còn phải chờ","Đêm đầu tiên chưa tới, nhưng ngươi đã biết đường đi."],["Bị gạt ra","Ngươi bị gạt ra khỏi khay thẻ một thời gian."])});
 try{for(const id of ["ss_m1","ss_m2","ss_m3"])RTHEME67[id]="court"}catch(e){}
+/* the jtq14 tutorial quests live on as the ways of these months (thỉnh an, đi một nơi, điểm trang, học tài nghệ, quà, qua lại; cung nữ: việc hầu) */
+Object.assign(SSK,{ss_m1:{m1c:"an:anle,trang,di",m1s:"hau:hau,giao,di"},ss_m2:{m2c:"an:nghe,trang,di",m2s:"hau:trang,hau,nghe"},ss_m3:{m3c:"an:qua,giao,sung",m3s:"hau:hau,giao,qua"}});
 
 /* ---------- the frame of a new life: STORY-SPINE flag + chapters 1–3 as the story months ---------- */
 W("f14Plan",o=>function(k){const P=o.apply(this,arguments);try{if(window.SS_ON&&SB().on&&S&&S.st&&S.st.f14){S.st.f14.ss={v:1,log:[],way:{}};
   const R={"ms:nhap14":"st:ss_m1","ms:sung14":"st:ss_m2","ms:tap14":"st:ss_m3"};return P.map(x=>R[x]||x)}}catch(e){console.error(e)}return P});
 
+/* jst14 f14Norm moves chapters other modules splice in (Thanh mai trúc mã) out of Phần đầu; it knows the old tutorial ids only, so the story
+   months are shown to it under those ids for the call and put back after */
+W("f14Norm",o=>function(){let P=null;const A={"st:ss_m1":"ms:nhap14","st:ss_m2":"ms:sung14","st:ss_m3":"ms:tap14"},B={"ms:nhap14":"st:ss_m1","ms:sung14":"st:ss_m2","ms:tap14":"st:ss_m3"};
+ try{if(ssOn()&&S.st.ch){P=S.st.ch.plan;for(let i=0;i<P.length;i++)if(A[P[i]])P[i]=A[P[i]]}}catch(e){P=null}
+ try{return o.apply(this,arguments)}finally{try{if(P){const Q2=S.st.ch.plan;for(let i=0;i<Q2.length;i++)if(B[Q2[i]])Q2[i]=B[Q2[i]]}}catch(e){}}});
 /* ---------- HUD chip data «Việc tháng» (the chip itself = Foreman B's kit part, law 9) ---------- */
 function ssChip(){if(!ssOn())return null;const A=msOpen();if(!A){const B=curM();if(!B||!B.nb)return null;const b=beatDef67(B,B.nb);return b?{t:`Việc tháng: chờ tháng sau`,left:"",odds:"",next:fill67(b.h||"",B),detail:"kitGoalDetail"}:null}
  const b=beatDef67(A,A.ms.b);let w="";try{const O=opts67(A,b);const T=ssTiersO(A,b,O);const P=T["vừa"]||T["nhẹ"]||T["nặng"];const o=O[P[0]];const x=oOf67(A,o,b);w=x>=100?"":word(x)}catch(e){}
