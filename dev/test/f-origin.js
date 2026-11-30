@@ -6,7 +6,8 @@
      (a range: inside [lo,hi]; a value: equal)
    3 fits the origin, balanced (no origin stronger overall): the sum of the means of Sắc+Tài+Tâm cơ+Đức+Sức = that origin's LIVE sum (±1.5);
      best stat above the mean of all origins, weak stat below it; no origin ≥ another on EVERY stat (Sắc Tài Tâm cơ Đức Sức Danh Sủng Bạc Thái hậu)
-   4 old saves untouched: a save serialised before a change of BAL.start.o loads with the same stats (the table is read only by a NEW life)
+   4 old saves untouched (her AND the NPCs): a save serialised before a change of BAL.start.o loads with the same stats (the table is read only by a NEW life)
+   2b NPC consorts (law 1): a new consort with an origin row (agOrg) starts on it
    5 no page errors */
 const {chromium}=require('playwright');const URL0=process.argv[2]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+require('path').resolve(URL0);
 const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
@@ -38,10 +39,15 @@ const LIVE_SUM={tt:251,dtq:271,muoi:251,cn:261,nc:251,bd:271,pf:271,td:281,ch:25
     if(k==='cnv'){const w=R0.tin;if(!(S.tin>=w[0]&&S.tin<=w[1]))o.bad.push('cnv.tin='+S.tin)}
     try{Q=[];if(typeof closeModal==='function')closeModal()}catch(e){}}
    o.mean[k]={};for(const x of K)o.mean[k][x]=acc[x]/12}
+  /* 2b NPC consorts (two-way): every new consort with an origin row starts inside it (Sắc / Tài) and has Sức of her row */
+  o.npc={n:0,bad:[],orgs:{}};for(let i=0;i<6;i++){try{store.set(NL_KEY,{seed:((i+31)*2654435761)>>>0||1,at:0})}catch(e){}window.__forceOrigin='thd';try{start()}finally{window.__forceOrigin=undefined}
+   for(const v of rivals){const k=v.ag&&v.ag.o,R0=k&&T[k];if(!R0)continue;o.npc.n++;o.npc.orgs[k]=(o.npc.orgs[k]||0)+1;
+    if(!(v.sac>=R0.sac[0]&&v.sac<=R0.sac[1]&&v.tai>=R0.tai[0]&&v.tai<=R0.tai[1]))o.npc.bad.push(k+' '+v.sac+'/'+v.tai+'/'+v.suc)}
+   try{Q=[];if(typeof closeModal==='function')closeModal()}catch(e){}}
   /* 3: means of the TABLE rows */
   const m=w=>Array.isArray(w)?(w[0]+w[1])/2:w;o.row={};for(const k of ks){o.row[k]={};for(const x of K)o.row[k][x]=m(T[k][x]);o.row[k].best=T[k].best;o.row[k].weak=T[k].weak}
   /* 4 old save */
-  {window.__forceOrigin='thd';try{start()}finally{window.__forceOrigin=undefined}const snap=()=>JSON.stringify(K.map(x=>S[x]).concat([S.origin.k,S.tin||0]));const want=snap();
+  {window.__forceOrigin='thd';try{start()}finally{window.__forceOrigin=undefined}const snap=()=>JSON.stringify(K.map(x=>S[x]).concat([S.origin.k,S.tin||0]).concat(rivals.map(v=>[v.sac,v.tai,v.tamco,v.duc,v.danh,v.bac,v.suc])));const want=snap();
    const d=JSON.parse(JSON.stringify(ser()));const keep=JSON.stringify(BAL.start.o);for(const k in BAL.start.o)for(const x of ['sac','tai','tamco','duc','suc','danh','sung','bac','th'])BAL.start.o[k][x]=x==='bac'?999:7;
    deser(d);o.oldSave=snap()===want;o.oldSaveRow={want,got:snap()};BAL.start.o=JSON.parse(keep)}
   return o});
@@ -53,6 +59,7 @@ const LIVE_SUM={tt:251,dtq:271,muoi:251,cn:261,nc:251,bd:271,pf:271,td:281,ch:25
  ok(!r.srvTyped.length&&r.srvReads,'1 j42 srvInit (cnv) types no start number and reads BAL.start.o.cnv',r.srvTyped);
  /* 2 */
  ok(!r.bad.length,'2 every forced new life starts on its row (12 seeds × '+r.ks.length+' origins)',r.bad.slice(0,8));
+ ok(r.npc.n>20&&!r.npc.bad.length,'2b new NPC consorts start on their origin row (Sắc / Tài range)',{n:r.npc.n,orgs:r.npc.orgs,bad:r.npc.bad.slice(0,5)});
  /* 3 */
  const five=['sac','tai','tamco','duc','suc'],ALL=['sac','tai','tamco','duc','suc','danh','sung','bac','th'];const sums={},off=[],bw=[];
  for(const k of r.ks){const R=r.row[k];sums[k]=five.reduce((a,x)=>a+R[x],0);if(Math.abs(sums[k]-LIVE_SUM[k])>1.5)off.push(k+' '+sums[k]+' vs '+LIVE_SUM[k]);

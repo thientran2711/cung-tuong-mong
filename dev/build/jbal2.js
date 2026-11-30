@@ -717,11 +717,11 @@ BAL.steal={cost:{feign:{duc:4},road:{suc:5}},failSung:3,rel:15,ghen:25,
    (nobc, D ruling «A + drop growth/start»: start values and growth are LIVE's again; kept here: the course ladder §7 (owner: learning times) and the night-choice odds §4.)
    ONE ladder for every art and Tứ đức course, the night-choice odds. */
 BAL.start={
- npc:{study:60,focus:4}  /* study = % a month an NPC takes a lesson (j85 npcStudy, beside j8 npcMonthly), focus = weight of her best art in that pick (§7 course ladder). Start VALUES of a new life: BAL.start.o below (review/f-origin, owner OD:L1485 + 30/11 ~05:40Z / ~14:40Z); NPC consorts keep j8 rstats */,
+ npc:{study:60,focus:4,base:{tamco:10,duc:30,danh:8,bac:60}}  /* base = the old common start an NPC origin row is measured from (j8 rstats: Tâm cơ R(20) floor, Đức, Danh, Bac);  study = % a month an NPC takes a lesson (j85 npcStudy, beside j8 npcMonthly), focus = weight of her best art in that pick (§7 course ladder). Start VALUES of a new life: BAL.start.o below (review/f-origin, owner OD:L1485 + 30/11 ~05:40Z / ~14:40Z); NPC consorts keep j8 rstats */,
  /* PER-ORIGIN START STATS (review/f-origin; owner OD:L1485 16/11 ~23:08Z verbatim: «Không phải là cân bằng mỗi cái chỉ số tàu, phải cân bằng các cái chỉ số
     khác nữa, và nó phải phù hợp với đúng cái thân phận nữa»; restored by owner 30/11 ~05:40Z «chỉ số ban đầu phải hợp với thân phận chứ» and ~14:40Z
-    «mỗi một thân phận sẽ có một cái chỉ số riêng»). ONE table (law 4): j2 start (every player origin, country branches bd / pf too) and j42 (cnv) read
-    ONLY this; ORIGINS / ORIGIN_BR keep no start number (law 14). Read once, when a NEW life starts: an old save never passes here (it keeps its own S).
+    «mỗi một thân phận sẽ có một cái chỉ số riêng»). ONE table (law 4): j2 start (every player origin, country branches bd / pf too), j42 (cnv) and j8 rstats (every NEW NPC
+    consort, by her origin jagent agOrg, two-way law 1; personality / rank on top, see BAL.start.npc.base) read ONLY this; ORIGINS / ORIGIN_BR keep no start number (law 14). Read once, when a NEW life starts: an old save never passes here (it keeps its own S).
     [lo,hi] = an even roll (one R draw each, in the old order, so a seed gives the same world as before); a plain number = that value.
     sac tai tamco duc suc  = Sắc / Tài / Tâm cơ / Đức / Sức. Each origin moves the old common start (Sắc 40–94, Tài 30–79, Tâm cơ 10–29, Đức 30) to
       fit its upbringing (history check: dev/handover/reports/balance-core.md §1, f-origin.md) WITHOUT changing its total: the sum of the means of
