@@ -131,18 +131,22 @@ function lxSit(p,rec){try{if(!lxOn()||!rec)return null;lxCapRec(p,rec);const R=l
 /* ---------- ITEM-USE (a): the spend shown BEFORE (Tốn of the «Điểm trang» card) and AFTER (the named result rows) — owner OD 30/11 ~19:00Z ---------- */
 const LX_SHORT={may:"mày",son:"son",ma:"phấn má",mat:"phấn mắt"};/* the part as the owner says it («Phấn 1 lượt · Son 1 lượt»); the word on screen is «lần» (VANPHONG: «lượt» is not a palace word, j84 turns it into «hồi») */
 /* every lượt of the part in her chest: the live boxes + the stacked ones (jstack p.invS: same chest, counted, law 6c) */
+function lxBoxN(p,part){let n=lxBoxes(p,part).length;for(const st of (p&&p.invS)||[]){const r=st&&lxOf(st.k);if(r&&r.part===part&&!st.h&&st.n>0)n+=st.n|0}return n}
 function lxLeft(p,part){let n=lxBoxes(p,part).reduce((a,e)=>a+e.u,0);for(const st of (p&&p.invS)||[]){const r=st&&lxOf(st.k);if(r&&r.part===part&&!st.h&&st.n>0)n+=(st.u>=0?st.u:BAL.ration.uses[r.t])*st.n}return n}
 function lxUseRange(want){const B=BAL.ration,U=Object.values(B.use).filter(x=>x>0),b=want==="diem"?B.bold:0;return[Math.min(...U)+b,Math.max(...U)+b]}
 function lxCapW(p){const cap=BAL.ration.cap[lxCount(p)];const M=lxMiss(p);if(!M.length)return"";
  return cap==="moc"?`chưa có hộp son phấn nào: chỉ để ${toilMkW("moc")}`:`thiếu ${M.map(x=>LX_SHORT[x]).join(", ")}: dung nhan cao nhất ${toilMkW(cap)}`}
 /* before the tap: {ton:«tốn: Son 1–2 lượt (còn 5) · tốn: …», cap: the missing part's cap for the card's «kèm:» list}; want = the hair style she wore last (Kiểu cầu kỳ spends more + hair oil) */
 function lxTonLine(p,want){try{if(!lxOn()||!p)return{ton:"",cap:""};const [lo,hi]=lxUseRange(want),T=[];
- for(const part of BAL.ration.parts){const n=lxLeft(p,part);if(!n)continue;T.push(`${LX_SHORT[part][0].toUpperCase()+LX_SHORT[part].slice(1)} ${lo===hi?lo:lo+"–"+hi} lần (còn ${n} lần${n<=hi?", dùng xong là hết":""})`)}
+ /* F-RV5 nit: the card names the SAME box the result will name — the box in use (her colour of last time, else the emptiest, as lxSpend picks) + how many boxes of that part the chest holds */
+ const col=(p.toilette&&p.toilette.col)||{};
+ for(const part of BAL.ration.parts){const L=lxBoxes(p,part);if(!L.length)continue;const e=L.find(x=>x.c===col[part])||L.slice().sort((a,b)=>a.u-b.u)[0];const nb=lxBoxN(p,part);
+  T.push(`${LX_SHORT[part][0].toUpperCase()+LX_SHORT[part].slice(1)} ${lo===hi?lo:lo+"–"+hi} lần (hộp đang dùng còn ${e.u} lần${e.u<=hi?" dùng xong là hết":""}; rương có ${nb} hộp ${LX_SHORT[part]})`)}
  if(want==="diem"&&typeof alOil==="function"&&alOn()){const n=alOil(p).reduce((a,e)=>a+e.u,0);if(n)T.push(`Dầu chải tóc ${BAL.allot.oil.use} lần (còn ${n} lần)`)}
  /* kit line grammar (j63 kaParse): ONE «tốn:» part per spend (a comma list after «tốn:» keeps only «Name N» pieces in Tốn); the cap joins the card's own «kèm:» list */
  return{ton:T.map(t=>"tốn: "+t).join(" · "),cap:lxCapW(p)}}catch(e){console.error("lxTonLine",e);return{ton:"",cap:""}}}
 /* after the tap: the kit rows of the result (kitRows): Tốn = every part spent, named with what is left; an emptied box is named and leaves the chest (law 6c); Kèm = the cap */
-function lxResRows(rec){const L=rec&&rec.lx;if(!lxOn()||!L)return[];const T=(L.u||[]).map(([part,n,left,gone])=>`Hao ${n} lần ${LX_SHORT[part]}, `+(gone?`dùng hết ${gone}: hộp bỏ khỏi rương`:`hộp ${LX_SHORT[part]} còn ${left} lần`));
+function lxResRows(rec){const L=rec&&rec.lx;if(!lxOn()||!L)return[];const T=(L.u||[]).map(([part,n,left,gone])=>`Hao ${n} lần ${LX_SHORT[part]}, `+(gone?`dùng hết ${gone}: hộp bỏ khỏi rương`:`hộp ${LX_SHORT[part]} còn ${left} lần`)+`; rương còn ${lxBoxN(S,part)} hộp ${LX_SHORT[part]}`);
  if(L.oil){const [n,left,gone]=L.oil;T.push(`Hao ${n} lần dầu chải tóc, `+(gone?`dùng hết ${gone}: lọ bỏ khỏi rương`:`lọ còn ${left} lần`))}
  const R=[];if(T.length)R.push(["Tốn",T,"r"]);
  if(L.cut)R.push(["Kèm",L.cut==="moc"?`chưa có hộp son phấn nào: đành để ${toilMkW("moc")}`:`thiếu ${(L.miss||[]).map(x=>LX_SHORT[x]).join(", ")}: dung nhan chỉ tới ${toilMkW(L.cap)}, lẽ ra ${toilMkW(L.cut)}`,"r"]);

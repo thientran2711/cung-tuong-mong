@@ -18,7 +18,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(n,c,x)=>{if(!
   /* 1. BEFORE: the card's Tốn row names each part's lượt and what is left */
   const cardRows=()=>p.evaluate(()=>{deck.length=0;deck.push(toilCard());render();const el=[...document.querySelectorAll('button.ka')].find(b=>/Điểm trang/.test(b.textContent));const R={};if(el)el.querySelectorAll('.kr').forEach(r=>{R[(r.querySelector('.krl')||{}).textContent]=r.querySelector('.krv').textContent.replace(/\s+/g,' ')});return R});
   await p.evaluate(()=>{lxInitAll();lxFix(S);S.toilette=null;S.buoi=0});const r1=await cardRows();r1.ton=r1["Tốn"]||"";
-  ok(`${tag} card Tốn names son phấn lượt + left`,/Son \d(–\d)? lần \(còn \d+ lần/.test(r1.ton)&&/Mày/.test(r1.ton)&&/khắc/.test(r1.ton),r1.ton);
+  ok(`${tag} card Tốn names son phấn lượt + left`,/Son \d(–\d)? lần \(hộp đang dùng còn \d+ lần.*; rương có \d+ hộp son\)/.test(r1.ton)&&/Mày/.test(r1.ton)&&/khắc/.test(r1.ton),r1.ton);
   /* 2. a missing part: the cap is said before the tap */
   await p.evaluate(()=>{window.__keep=S.inv.slice();S.inv=S.inv.filter(e=>!(lxOf(e.k)&&lxOf(e.k).part==="son"))});const r2=await cardRows();r2.t=JSON.stringify(r2);r2.x=r2.t;await p.evaluate(()=>{S.inv=window.__keep});
   ok(`${tag} card: no son → no Son in Tốn, the cap in Kèm (red row)`,!/Son \d/.test(r2["Tốn"]||"")&&/thiếu son: dung nhan cao nhất/.test(r2["Kèm"]||""),r2);
@@ -38,6 +38,14 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(n,c,x)=>{if(!
   await p.evaluate(()=>{S.toilette=null;S.buoi=0;if(Array.isArray(deck)&&!deck.some(a=>a.toil))deck.unshift(toilCard());render()});await sleep(800);
   const vis=await p.evaluate(()=>{const c=[...document.querySelectorAll('.kcard')].find(x=>/Điểm trang/.test(x.textContent));if(c)c.scrollIntoView({block:'center'});return !!c});
   await sleep(400);await p.screenshot({path:`${OUT}/card-${tag}.png`});ok(`${tag} card on screen`,vis);
+  /* 6. law 11 hương (F-RV5): «Xông làm hương riêng» names the box in Tốn before; the pick and the month burn name «Hao 1 hộp … rương còn N hộp» after */
+  const r6=await p.evaluate(()=>{const o={};const k=Object.keys(BAL.scent.list)[0],b=scBox(k);S.sc=null;S.scOff=0;S.scT=-1;S.inv=S.inv.filter(e=>e.k!==b);S.inv.push({k:b},{k:b},{k:b});
+   const it=kinvItems().find(y=>y.g&&S.inv[y.g.i]&&S.inv[y.g.i].k===b);if(!it)return{err:"no item"};kinvOpen(it);const bt=[...document.querySelectorAll('[data-kinvact="scent"]')].pop();
+   const R={};if(bt)bt.querySelectorAll('.kr').forEach(r=>{R[(r.querySelector('.krl')||{}).textContent]=r.querySelector('.krv').textContent.replace(/\s+/g,' ')});o.card=R;
+   try{closeModal&&closeModal()}catch(e){}document.querySelectorAll('.kmov,#kpinfo').forEach(x=>x.remove());
+   o.pick=scPick(S.inv.findIndex(e=>e.k===b));o.left1=scLeft(S,k);const L0=(typeof LOG!=="undefined"&&Array.isArray(LOG))?LOG.length:-1;S.scT=-1;const ol=log;let got="";log=x=>{got+=x;return ol(x)};scMonth();log=ol;o.month=got;o.left2=scLeft(S,k);return o});
+  ok(`${tag} hương card Tốn names the box`,/1 hộp ngay rồi mỗi tháng 1 hộp \(rương có 3 hộp\)/.test((r6.card||{})["Tốn"]||""),r6.card||r6.err);
+  ok(`${tag} hương pick + month named`,/Hao 1 hộp .* rương còn 2 hộp/.test(r6.pick||"")&&/đốt 1 hộp .* rương còn 1 hộp/.test(r6.month||"")&&r6.left2===1,{pick:r6.pick,month:r6.month});
   /* 5. old save: a toilette record without the new fields renders no row and throws nothing */
   const r5=await p.evaluate(()=>{try{return JSON.stringify(lxResRows({lx:{cap:"tuyet",n:2,gone:[]}}))}catch(e){return "ERR "+e.message}});ok(`${tag} old record`,r5==="[]",r5);
   ok(`${tag} no page errors`,!errs.length,errs.slice(0,3));await ctx.close()}

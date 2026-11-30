@@ -1,38 +1,51 @@
 #!/usr/bin/env python3
-"""ITEM-USE (a) whole-family scan (law 11, owner OD 30/11 ~19:00Z): every place in dev/build/j*.js where a CONSUMABLE piece
-(son phấn, dầu chải tóc, nến, trà, than, băng, vải, thuốc, hương …) is spent by HER act, and whether the act names the spend
-before (a «tốn:» part / Tốn row on its card) and after (a result line naming the piece).
-usage: python3 dev/test/item-spend-scan.py [--fail]   (prints the table; --fail exits 1 when a player-act site is unshown)"""
+"""ITEM-USE (a) whole-family scan (law 11, owner OD 30/11 ~19:00Z; per-act form after F-RV5): for every act of HERS that spends a consumable
+piece (son phấn, dầu chải tóc, hương, trà, than, băng, vải, thuốc …) the BEFORE text (its card / button line) and the AFTER text (its result) are
+read from the SAME function / expression that spends, never anywhere in the file: before = a «tốn:» part naming the piece inside that act's
+card source; after = a «Hao …» / named line inside that act's result source.  A new spend site (e.u -= / inv.splice of a consumable / scBurn /
+takeItem) not listed below fails the scan.
+usage: python3 dev/test/item-spend-scan.py [--fail]"""
 import re,glob,sys,os
 R=os.path.join(os.path.dirname(__file__),'..','build')
-# (file, regex of the spend call, the act, family, regex that must be on the card line (before), regex that must be in the result (after))
-SITES=[
- ("jtoil.js",r"lxSit\(S,S\.toilette\)","Điểm trang (mirror / nhanh)","son phấn + dầu chải tóc",r"lxTonLine\(",r"lxResRows\("),
- ("jstip.js",r"S\.inv\.splice\(j,1\);relDo","Pha trà mời khách (khách tới chơi)","trà",r"tốn: 1 \$\{STIP_UNIT",r"Hao 1 \$\{STIP_UNIT"),
- ("jface.js",r"takeItem\(S,\"giaidoc\"\)","Uống thuốc giải trong rương","thuốc",r"tốn: 1 \$\{itm\(\"giaidoc\"\)",r"uống thuốc giải"),
- ("j8.js",r"function useItem","Tư trang › Dùng (trà, than, băng, yến, sâm, thuốc bổ, vải may áo)","trà, than, băng, thuốc, vải",r"PEND\.itarget|a===\"use\"",r"dùng \$\{it\.n\}|may áo mới bằng"),
- ("j8.js",r"function useAnti","Bị đầu độc: thuốc giải tự dùng","thuốc",None,r"may có thuốc giải trong rương"),
- ("jallot.js",r"R\.oil=\{e,n\}","Kiểu cầu kỳ: dầu chải tóc","dầu chải tóc",r"Dầu chải tóc",r"dầu chải tóc"),
+def src(f):return open(os.path.join(R,f),encoding='utf-8').read()
+def fn(f,name):
+  """the text of one top-level function (or a hand-picked slice) of file f"""
+  s=src(f);i=s.find(name)
+  if i<0:return ""
+  j=s.find("\nfunction ",i+1);return s[i:j if j>0 else len(s)]
+# act, family, (file, anchor of the CARD source), before regex, (file, anchor of the RESULT source), after regex
+ACTS=[
+ ("Điểm trang (card · mirror · nhanh)","son phấn + dầu",("jtoil.js","function toilCard"),r"lxTonLine\(",("jtoil.js","function toilFinish"),r"lxResRows\("),
+ ("  ↳ lxTonLine / lxResRows","son phấn + dầu",("jration.js","function lxTonLine"),r"tốn: ",("jration.js","function lxResRows"),r"Hao \$\{n\} lần"),
+ ("Xông làm hương riêng (Tư trang)","hương",("jinv.js","data-kinvact=\"scent\""),r"tốn: .*1 hộp",("jscent.js","function scPick"),r"Hao 1 hộp"),
+ ("Lò hương mỗi tháng (automatic)","hương",None,None,("jscent.js","function scMonth"),r"đốt 1 hộp .*rương còn"),
+ ("Pha trà mời khách (khách tới chơi)","trà",("jstip.js","if(s.fam===\"visit\""),r"tốn: 1 \$\{STIP_UNIT",("jstip.js","if(s.fam===\"visit\""),r"Hao 1 \$\{STIP_UNIT"),
+ ("Uống thuốc giải trong rương","thuốc",("jface.js","the antidote is a PRICE"),r"tốn: 1 \$\{itm\(\"giaidoc\"\)",("jface.js","Uống thuốc giải trong rương"),r"uống thuốc giải"),
+ ("Tư trang › Dùng (trà, than, băng, yến, sâm, thuốc bổ)","trà, than, băng, thuốc",None,None,("j8.js","function useItem"),r"dùng \$\{it\.n\}"),
+ ("Tư trang › May áo (vải)","vải",None,None,("j8.js","function useItem"),r"may áo mới bằng \$\{it\.n\}"),
+ ("Bị đầu độc: thuốc giải tự dùng (automatic)","thuốc",None,None,("j8.js","useAnti(t)"),r"may có thuốc giải trong rương"),
 ]
-NPC=[("jration.js",r"function lxNpcSpend","NPC month: son phấn"),("jallot.js",r"function alNpcSpend","NPC month: dầu chải tóc"),
-     ("j8.js",r"useItem\(v,ui\)","NPC: dùng đồ bổ khi yếu"),("jagacts3.js",r"cx3:use","NPC agent act: dùng đồ")]
-def read(f):return open(os.path.join(R,f),encoding='utf-8').read()
-bad=0;print("| act (her) | family | file:line | before (Tốn) | after (named) |\n|---|---|---|---|---|")
-for f,sp,act,fam,b,a in SITES:
-  s=read(f);m=re.search(sp,s)
-  if not m:print(f"| {act} | {fam} | {f}: NOT FOUND | – | – |");bad+=1;continue
-  ln=s[:m.start()].count("\n")+1;src=s+read("jration.js")
-  bo="n/a (no card: automatic)" if b is None else ("YES" if re.search(b,src) else "NO")
-  ao="YES" if re.search(a,src) else "NO";bad+=(bo=="NO")+(ao=="NO")
-  print(f"| {act} | {fam} | {f}:{ln} | {bo} | {ao} |")
-print("\nNPC spends (law 1, no screen of hers; the same rules, at their month tick / own acts):")
-for f,sp,act in NPC:
-  s=read(f);m=re.search(sp,s);print(f"- {act}: {f}:{s[:m.start()].count(chr(10))+1 if m else 'NOT FOUND'}")
-# every other spend of a lượt-box anywhere (a new site must be added above)
-other=[]
+def slice_of(f,a):
+  s=src(f);i=s.find(a)
+  if i<0:return ""
+  if a.startswith("function "):return fn(f,a)
+  return s[i:i+2500]
+bad=0;print("| act (her) | family | before (Tốn) | after (named) |\n|---|---|---|---|")
+for act,fam,cs,b,rs,a in ACTS:
+  bo="automatic / Tư trang item card (no act card)" if cs is None else ("YES" if re.search(b,slice_of(*cs)) else "NO")
+  ao="YES" if re.search(a,slice_of(*rs)) else "NO";bad+=(bo=="NO")+(ao=="NO");print(f"| {act} | {fam} | {bo} | {ao} |")
+# every spend site of a consumable must be one of the known ones (a new silent one fails)
+KNOWN={"jration.js":["lxSpend","lxNpcSpend","lxFix","lxGive"]}  # lxGive: a lend / borrow / steal MOVES lượt to another chest (named by its own card), not a spend
+KNOWN.update({"jallot.js":["alNpcSpend","lxSpend","alLight","alNenCull"],"jil.js":["ilUsedUp","ilStock"],
+       "jscent.js":["scBurn"],"jstip.js":["S.inv.splice(j,1)"],"j8.js":["takeItem","useItem"],"jface.js":["takeItem(S,\"giaidoc\")"]})
+new=[]
 for p in sorted(glob.glob(os.path.join(R,"j*.js"))):
-  if p.endswith("all.js"):continue
-  for i,l in enumerate(open(p,encoding='utf-8'),1):
-    if re.search(r"\be\.u-=|\.u-=n|ilUsedUp\(e",l):other.append(f"{os.path.basename(p)}:{i}")
-print("\nlượt-box spend sites (e.u -= / ilUsedUp):",", ".join(other))
+  b=os.path.basename(p)
+  if b=="all.js":continue
+  s=open(p,encoding='utf-8').read()
+  for m in re.finditer(r"\be\.u-=|\.u-=n\b|ilUsedUp\(e|scBurn\(|takeItem\((S|p),",s):
+    head=s[:m.start()];fm=list(re.finditer(r"function (\w+)",head));owner=fm[-1].group(1) if fm else ""
+    line=s[head.rfind("\n")+1:s.find("\n",m.start())]
+    if not (owner in KNOWN.get(b,[]) or any(k in line for k in KNOWN.get(b,[]))):new.append(f"{b}:{head.count(chr(10))+1} ({owner})")
+print("\nunlisted spend sites:",", ".join(new) or "none");bad+=len(new)
 print("UNSHOWN:",bad);sys.exit(1 if bad and "--fail" in sys.argv else 0)
