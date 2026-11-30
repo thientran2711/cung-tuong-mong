@@ -944,7 +944,7 @@ E2-N2-NIGHT-2 (N2 successor) | review/e-n2-night | session_01DgYSWm9w29wcuGCz9EB
 E2-N4-SERV-2 (N4 successor) | review/e-n4-serv | session_01DgYSWpFaCG4wKGvwPMDHdk (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
 E2-N3-THAI-2 (N3 successor) | review/e-n3-thai | session_01DgYSWpPtVt9QUQqwQWzqa8 (opus, Foreman E2) | RUNNING | 30/11 06:12Z
 E2-N17-EMPDAY-2 (N17 successor) | review/e-n17-empday | session_01DgYSWpmTnRB9GBXBwX6zBm (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
-E2-N15-PHUC-2 (N15 successor) | review/e-n15-phuc | session_01DgYSWkUdPegMM4SEuz7qz9 (opus, Foreman E2) | RUNNING | 30/11 06:12Z
+E2-N15-PHUC-2 (N15 successor) | review/e-n15-phuc | session_01DgYSWkUdPegMM4SEuz7qz9 (opus, Foreman E2) | DONE RV READY | 30/11 06:12Z
 - (30/11 06:16Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-ROWS-2 = THE kit keeper (successor of 4AXXh6Nj), r2 on review/kit-tier-rows-r1 553fd2e2: plaque face Tốn/Được/Mất (63 cards) + N8 markTxt band + ONE-door tier RANGE · B-RV-2 = 2nd B reviewer (first: kit-tier-rows-r1 553fd2e2).
 F-RV2 (F reviewer, successor of F-KHOST-RV; BUOI-PERF re-review) | n/a | session_01UV1SzhggabQbD1p7ThuSFG | RUNNING | 30/11 06:27Z
 RV-E2-3 (reviewer review/staff-cap-2 9ee4d62b) | reports/staff-cap-2-rv-e2.md | session_01DgYSWnMCUKsgkMzvU6oMzN (opus, Foreman E2) | RUNNING | 30/11 06:30Z
@@ -954,3 +954,4 @@ RV-E2-5 (reviewer review/e-n4-serv 80661e5f) | reports/e-n4-serv-rv-e2.md | sess
 D «Chứng cứ» door (EVID-TRADE + 3-pool + Vu/Minh oan + D-BACK + act-card3 fixes) | review/d-evid-door | session_01964izF5gMtmR7opKzzoNNN | RUNNING | 30/11 06:51Z
 RV-E2-6 (reviewer review/preg-roads 35572c6e) | reports/preg-roads-rv-e2.md | session_01DgYSWmnJZDbaNTURH3UYYT (opus, Foreman E2) | RUNNING | 30/11 07:07Z
 RV-E2-7 (reviewer review/conc-up3 c3df7401) | reports/conc-up3-rv-e2.md | session_01DgYSWnA8iTgYrrpxDXnC1P (opus, Foreman E2) | RUNNING | 30/11 07:07Z
+RV-E2-8 (reviewer review/e-n15-phuc 6bf3be36) | reports/e-n15-phuc-rv-e2.md | session_01DgYSWopng3DAX2HYpHcAo5 (opus, Foreman E2) | RUNNING | 30/11 07:15Z
