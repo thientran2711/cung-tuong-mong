@@ -62,3 +62,6 @@ FINDING (pre-existing, not changed): j70 «Hạ độc ngay» costs Bạc 20 (AC
 | rdc-oldsave (old = LIVE) | 1–2 FAIL (random slot) | 1–2 FAIL (random slot) |
 | kyngo-oldsave | ALL PASS (12 saves) | – |
 | act-audit dau,cao Fold 755x1000@2 | done errs=0 · blind-before 0 · plaques 0 · KOPTS reads 1305 | done errs=0 · blind-before 0 · plaques 0 · KOPTS reads 2084 (fewer reads = fewer buttons per card) |
+| quickcheck HEAD e5d8e332 (run 3, full; runs 1–2 cut by my 25-min cap) | FAIL: core gate LOOK-FAMILY 1 (iPad «Tâm trạng · Ngươi» covered by a «Tiền truyện» scene) + perf buổi 3450/1796 (median of 3; new runs 3450,1516,4743) · old save ok · other core gates PASS | – |
+| look-family-scan ×3 each (pre-existing flake check) | PASS, FAIL 1, PASS (fail = «Tiền truyện» scene over the «Tâm trạng» panel) | FAIL 1, PASS, FAIL 2 (same «Tâm trạng · Ngươi» fail) ⇒ pre-existing, not this change |
+| quickcheck.js perf --runs 7 (new/live medians) | render 276/266 · tab 596/551 · buổi 1818/1834 (buổi gate clears) · tasks>200ms 39/34 · old save ok | FAIL longTaskMaxMs 3433 vs 2071 (limit 3314): per run new 3704,1876,3639,3233,3306,3559,2084 · live 6524,2010,1588,2117,3064,2132,1846; in run 3 this gate PASSED (new 3905,1749,3286 vs live 2899,3110,…). 19 selection rerolls (random lives) ⇒ reviewer please re-run; mg67 does work only on the 19 hồi with >3 ways (cached per beat) |
