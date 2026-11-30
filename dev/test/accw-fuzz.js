@@ -13,7 +13,7 @@
    r5: the death trap skips the jcover witness murder «sai người thủ tiêu» (same exemption as accw-scan DIE_OK; a crime on her, not a sentence);
    ONLY=consort:11,servant:2 reruns single lives (the dead line then prints S.ttw). Tuẫn táng (j3) runs inside awOk after a TUANTANG-WARN card.
    usage: node dev/test/accw-fuzz.js [index.html] [buổi=300] [consort seeds=12] [servant seeds=4]   → exit 1 on FAIL or page error */
-const {chromium}=require('playwright');const path=require('path');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; LC44 restack of road-dialogue r1, law 11) */;const path=require('path');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const A=process.argv[2]||path.join(__dirname,'..','..','index.html');const URL=/^(file|https?):/.test(A)?A:'file://'+path.resolve(A);
 const NB=+(process.argv[3]||300),NS=+(process.argv[4]||12),NV=+(process.argv[5]||4);
 (async()=>{const b=await chromium.launch();let fail=0;const errs=[];

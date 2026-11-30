@@ -2435,7 +2435,7 @@ BAL.dlgs={on:true,min:3,max:8,maxCh:170,intro:600,
     scene layer per device (the faces above it stay in view); col = the narrowest option column (px) — the box lays its options in as many equal columns as fit
     (law 10: one row on Fold, two on iPad); resWait = ms after the pick the box waits for the result card (then it shows the result in the same box, tap = end);
     resMax = ms the result stays if never tapped (0 = until tapped) */
- dock:{on:true,maxH:{fold:.64,ipad:.70},col:330,resWait:450,resMax:0}};
+ dock:{on:true,maxH:{fold:.64,ipad:.70},col:330,pref:{fold:1,ipad:2},resWait:450,resMax:0}};
 /* jscent (review/scent, PARKING #10 HƯƠNG RIÊNG, owner 20/11 ~06:35Z): every number of the signature scent (law 4).
    list: the four scents (key → name, the monthly gain while she burns it; equal value, law 2: one stat each at the huongtram ratio Đức 1 ≈ Sức 5).
    pr: one box of that incense (all equal); npcStock: boxes an NPC brings from home [min,max]; keep: bạc an NPC keeps after a restock buy.
@@ -2461,7 +2461,7 @@ BAL.news={on:1,netOpen:1,sumTop:6,sumMin:5,sumOwnMin:5,recMax:300,bigBand:2,keep
  /* ONE SIEVE (owner OD 26/11 ~06:50Z (B), jnsieve nsSieve): on a result card a person row of someone else (not her act's target, not her household,
     not Thái hậu / Hoàng hậu) shows only when the span's own log names that person about HER, or the change is at least `big`; at most `rowMax`
     such rows; Kèm (ghen / oán of others) lists at most `kemMax` people who pass the same sieve, one per line; every other person change is only counted («… và N người khác») and fully recorded in the Sổ ghi. */
- card:{big:5,rowMax:3,kemMax:4,keep:3/* KIT §7.4a: at most 3 named people on a result card (owner 26/11 ~20:45Z) */},
+ card:{big:5,rowMax:3,kemMax:4,newsMax:3/* RESULT-GON (owner 29/11 19:34Z): at most 3 news lines that touch HER play on a result card */,newsMin:2/* jnsieve nsNewsW: a line weighing less is in the Sổ ghi only */,knowMax:2/* familiarity rows («X: biết tên») on one card; the rest in the Sổ ghi */,keep:3/* KIT §7.4a: at most 3 named people on a result card (owner 26/11 ~20:45Z) */},
  /* Sổ ghi kinds (the kind tabs of the Sổ ghi, nsKind): her own lines, the harem record, big harm, rumours heard */
  logTabs:[["all","Tất cả"],["me","Việc của ta"],["hc","Chuyện hậu cung"],["big","Mưu hại"]]};
 /* KIT §95 kitDialogue (owner OD 24/11 ~04:45Z/~04:50Z): typewriter speed + spotlight dimming. LAW 4: the kit reads these, it types no number of its own. */

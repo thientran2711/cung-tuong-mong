@@ -27,10 +27,12 @@ const kitDlgDock={cur:null,res:null,_seen:typeof WeakSet==="function"?new WeakSe
  on(Sc,m){if(!Sc||!Sc.L||!m)return;this.cur={Sc,m,rt0:this.rtNow()};try{kitScene.light(Sc.L,null)}catch(e){}Sc.L.classList.add("kdv-dock");this.vars(Sc);
   /* the card was drawn (hidden) while the lines played: a list that became a §101 hand / §102 stage then is drawn again as the kit LIST in the box */
   const M=document.getElementById("modal");if(M&&(M.classList.contains("kstg")||M.querySelector("#mb .opts.khand"))){try{showModal()}catch(e){console.error(e)}}this.apply();
+  /* the card\'s list is drawn again by other kit passes after the dock laid it (a redraw makes a fresh .opts): lay the new list in the box too (EV-SPEECH-2) */
+  try{if(this.mo)this.mo.disconnect();if(M&&typeof MutationObserver==="function"){this.mo=new MutationObserver(()=>{clearTimeout(this._rt);this._rt=setTimeout(()=>{try{const MM=document.getElementById("modal");if(!this.cur||!MM||!MM.classList.contains("kdvin"))return;const g=MM.querySelector("#mb .opts");if(g&&!g.classList.contains("kdv-grid"))this.relay(MM)}catch(e){}},40)});this.mo.observe(M,{childList:true,subtree:true})}}catch(e){}
   /* the game recovers by itself: the scene layer taken off the page by anything else (another scene, a rebuild) while the card is docked → the card lets go
      and stands as its own frame at once (never a box floating over the board with no scene) */
   clearInterval(this.wd);this.wd=setInterval(()=>{const c=this.cur;if(!c){clearInterval(this.wd);return}if(!c.Sc.L.isConnected||kitScene.cur!==c.Sc)this.drop()},300)},
- drop(){const M=document.getElementById("modal");this.cur=null;clearInterval(this.wd);if(M){M.classList.remove("kdvin");const d=M.querySelector(".dlg");if(d)d.classList.remove("kdv-card")}},
+ drop(){const M=document.getElementById("modal");this.cur=null;clearInterval(this.wd);try{if(this.mo)this.mo.disconnect()}catch(e){}if(M){M.classList.remove("kdvin");const d=M.querySelector(".dlg");if(d)d.classList.remove("kdv-card")}},
  /* re-applied after EVERY showModal (the base draw resets #modal's class) */
  apply(){const c=this.cur,M=document.getElementById("modal");if(!c||!M)return;
   if(!c.Sc.L.isConnected||kitScene.cur!==c.Sc)return this.drop();
@@ -41,11 +43,22 @@ const kitDlgDock={cur:null,res:null,_seen:typeof WeakSet==="function"?new WeakSe
   M.classList.add("kdvin");const d=M.querySelector(".dlg");if(d)d.classList.add("kdv-card");this.relay(M)},
  /* the box is wider than the frame the card was first laid in: the KIT's own option layout (§31.16 k3OptCols rows / grid by width, §6.2d kitOptTier one tier
     size per list, picked by what the cards say) is asked again for the box width — never a size of its own (law 10) */
- relay(M){const g=M.querySelector("#mb .opts");if(!g)return;const w=g.clientWidth;if(!w||g.__kdvW===w)return;g.__kdvW=w;
+ relay(M){const g=M.querySelector("#mb .opts");if(!g)return;const w=g.clientWidth;if(!w){setTimeout(()=>{try{if(this.cur&&g.isConnected)this.relay(M)}catch(e){}},120);return}if(g.__kdvW===w&&g.classList.contains("kdv-grid"))return;g.__kdvW=w;
   try{if(typeof k3OptCols==="function")k3OptCols()}catch(e){}try{if(typeof kitOptTier==="function"){g.__kotSig=null;kitOptTier(g)}}catch(e){}try{if(typeof kitOptPersonEq==="function")kitOptPersonEq(g)}catch(e){}
+  try{this.fit(M,g)}catch(e){console.error("kdvfit",e)}
   requestAnimationFrame(()=>{try{if(g.isConnected&&g.clientWidth!==w){g.__kdvW=0;this.relay(M)}}catch(e){}})},
+ /* EV-SPEECH-2 (RV-210 FAIL 1, law 2 + law 10): EVERY option of the card (the flat set, ≤ 3 tiers) lies inside the box, no scroll. The list takes the box WIDTH (the old
+    narrow right-column width of the card is gone) and is laid in the fewest equal columns that show all rows: start at BAL.dlgs.dock.pref (Fold 1 · iPad 2), step up to
+    floor(width / BAL.dlgs.dock.col) columns (a card never narrower than col px), each step asked again of the KIT (§6.2d kitOptTier picks the tier size for the column
+    width, §6.2d kitOptPersonEq one height); when even the widest layout still needs a scroll, the rows go compact (picture square + padding of the kit's S tier). */
+ fit(M,g){const D=this.B()||{},bs=[...g.querySelectorAll(":scope > button")].filter(b=>b.getClientRects().length||b.offsetParent!==null||!b.hidden);const n=bs.length;if(!n)return;
+  const W=g.clientWidth,max=Math.max(1,Math.min(n,3,Math.floor(W/(D.col||330)))),c0=Math.min(max,(this.ip()?(D.pref&&D.pref.ipad)||2:(D.pref&&D.pref.fold)||1));
+  const fits=()=>g.scrollHeight<=g.clientHeight+1;g.classList.add("kdv-grid");g.classList.remove("kdv-cp");let used=c0;
+  for(let c=c0;c<=max;c++){used=c;g.style.setProperty("--kdvN",c);g.classList.toggle("kdv-multi",c>1);try{g.__kotSig=null;if(typeof kitOptTier==="function")kitOptTier(g);if(typeof kitOptPersonEq==="function")kitOptPersonEq(g)}catch(e){}void g.offsetHeight;if(fits())break}
+  if(!fits()){g.classList.add("kdv-cp");void g.offsetHeight}
+  g.dataset.kdvc=used},
  /* the card left: the result (if any) in the same box, then the scene ends */
- release(){const c=this.cur;if(!c)return;this.cur=null;clearInterval(this.wd);const M=document.getElementById("modal");if(M){M.classList.remove("kdvin");const d=M.querySelector(".dlg");if(d)d.classList.remove("kdv-card")}
+ release(){const c=this.cur;if(!c)return;this.cur=null;clearInterval(this.wd);try{if(this.mo)this.mo.disconnect()}catch(e){}const M=document.getElementById("modal");if(M){M.classList.remove("kdvin");const d=M.querySelector(".dlg");if(d)d.classList.remove("kdv-card")}
   if(typeof DLGS==="object")DLGS.playing=true;/* the next card waits under the scene (jdlgs showModal gate) */if(M&&Q.length)M.hidden=true;
   const D=this.B()||{},t0=Date.now(),R={Sc:c.Sc,done:false};this.res=R;
   const look=()=>{if(R.done)return;const t=document.getElementById("rtoast"),now=this.rtNow();
@@ -87,6 +100,10 @@ ${X}>.dlg.kdv-card>#mb .kpmain,${X}>.dlg.kdv-card>#mb .spkt,${X}>.dlg.kdv-card>#
 ${X}>.dlg.kdv-card>#mb .kpmain .kft,${X}>.dlg.kdv-card>#mb .spkt p{font-size:1.02rem;line-height:1.5}
 ${X}>.dlg.kdv-card>#mb>.opts,${X}>.dlg.kdv-card>#mb .opts{flex:1 1 auto!important;min-height:0!important;max-height:none!important;height:auto!important;position:static!important;width:auto!important;margin:0!important;
  overflow-y:auto!important;overscroll-behavior:contain;align-content:start!important;padding:0 2px 2px!important}
+${X}>.dlg.kdv-card>#mb .opts.kdv-grid{display:grid!important;grid-template-columns:repeat(var(--kdvN,1),minmax(0,1fr))!important;grid-auto-rows:auto!important;width:100%!important;max-width:none!important;align-self:stretch!important;gap:8px!important}
+${X}>.dlg.kdv-card>#mb .opts.kdv-grid>button.ka{grid-column:auto!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important}
+${X}>.dlg.kdv-card>#mb .opts.kdv-cp>button.ka{min-height:0!important}
+${X}>.dlg.kdv-card>#mb .opts.kdv-cp>button.ka>.kaart{transform:scale(.8);transform-origin:left center;margin:-8px 0!important}
 ${X}>.dlg.kdv-card>#mr{flex:0 0 auto!important}
 .kscn.kdv-dock{cursor:default}
 body.kdvres #rtoast.rtoast.on{position:fixed!important;left:var(--kdvL)!important;width:var(--kdvW)!important;max-width:none!important;min-width:0!important;right:auto!important;top:auto!important;bottom:var(--kdvB)!important;

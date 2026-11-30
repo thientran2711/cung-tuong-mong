@@ -5,7 +5,7 @@
    Scan: every «thành: …» / «được: …» piece in dev/build/j*.js (static), each run through kitHintPhrase in the page; a KNOWING piece that comes out
    as a stat mark (+ / −) = BAD. Also the real thái y pulse cards (illCards) through kitHint: no «Có thai +».
    usage: node dev/test/kk78-hint-know.js [root]   MUTATE=1: the knowing guard off (LIVE 06f1c98a form) → FAIL. */
-const {chromium}=require('playwright');/* KK79: + the real «Chọn mức» tier dialog (deck card «Bắt mạch, chữa bệnh», Fold + iPad, real taps, ILL, Bạc 0 · Sức 6 → vừa + nặng/Truyền locked) — see the block at the end */const fs=require('fs'),path=require('path');
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) *//* KK79: + the real «Chọn mức» tier dialog (deck card «Bắt mạch, chữa bệnh», Fold + iPad, real taps, ILL, Bạc 0 · Sức 6 → vừa + nặng/Truyền locked) — see the block at the end */const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'../..'));const {serve,BASE}=require('./coop-serve.js');
 const KNOW=/^(rõ|biết|thấy|hiểu|dò ra|đoán ra|nhận ra|tìm ra)\s|hay chưa|hay không/i;
 const P=new Set();for(const f of fs.readdirSync(path.join(ROOT,'dev/build')).filter(f=>/^j.*\.js$/.test(f))){const s=fs.readFileSync(path.join(ROOT,'dev/build',f),'utf8');

@@ -9,7 +9,7 @@
    usage: node dev/test/dlg-clip-reach.js <page URL> [outfile.json] [--dev fold,ipad,cover] [--pend N] [--budget ms] [--raf ms]   (exit 1 on any FAIL)
    env MUTATE=1: switches the kit fix off inside the page (KIT_HAND.rafMs / holdMs = 1e9, release no-op) → the scan MUST fail (proves it detects the bug). */
 'use strict';
-const { chromium } = require('playwright'); const fs = require('fs');
+const { chromium } = require('./lib/dlgs-off').pw('off')/* side-line + road dialogue scenes off: this test checks the card (lib/dlgs-off; review road-dialogue r1, law 11) */; const fs = require('fs');
 const A = process.argv.slice(2); const flag = (k, d) => { const i = A.indexOf('--' + k); return i >= 0 ? A[i + 1] : d };
 const URL = A.find(a => /^(https?|file):/.test(a)); const OUT = A.find(a => /\.json$/.test(a)) || '/tmp/dlg-clip-reach.json';
 const DEVS = { fold: [755, 1000], ipad: [1180, 820], cover: [412, 1058] };
