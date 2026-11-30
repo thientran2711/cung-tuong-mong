@@ -979,8 +979,8 @@ RV-E2-15 (reviewer review/e2-odds-word ac2b082c) | reports/e2-odds-word-rv-e2.md
 E2-EVID-DOOR-2 (fix RV-E2-11 FAIL, Foreman D area) | review/d-evid-door | session_01DgYSWkTNjtTbhjEr5Kydyv (opus, Foreman E2) | RUNNING | 30/11 10:20Z
 F-RV3 (reviewer BUOI-PERF step 2 review/buoi-perf-2 6525d653) | n/a | session_01UV1SzipfanSkVJaQ9Vwxp9 | RUNNING | 30/11 10:35Z
 B-KIT-PERF (kit hand: K-PERF-RECALC #3/#1/#4 iPad style-recalc kit CSS, Foreman F request 10:39Z) | review/kit-perf-recalc | session_01N1tNP6Lc4Zdw7uiUoMWFHe | RUNNING | 30/11 10:45Z
-RV-D-EVSPEECH (reviewer review/ev-speech-r2 56afed28, Foreman D) | review/ev-speech-r2-rvd | session_01964izDT89RP4fWh5QdKyPA (opus, Foreman D) | RUNNING | 30/11 11:45Z
-EV-SPEECH-3 (EV-SPEECH-2 item b: iPad two-pane for long-story rd cards, kit hand jkdvch) | review/ev-speech-r3 | session_01964izDxvnHF6QxBSZiPnc7 (opus, Foreman D) | RUNNING | 30/11 11:45Z
+RV-D-EVSPEECH (reviewer review/ev-speech-r2 56afed28, Foreman D) | review/ev-speech-r2-rvd | session_01964izDT89RP4fWh5QdKyPA (opus, Foreman D) | DONE HOLD (design overwritten OD 30/11 ~12:55Z), archived | 30/11 11:45Z
+EV-SPEECH-3 (EV-SPEECH-2 item b: iPad two-pane for long-story rd cards, kit hand jkdvch) | review/ev-speech-r3 | session_01964izDxvnHF6QxBSZiPnc7 (opus, Foreman D) | DONE HOLD 426ac887 (design overwritten), archived | 30/11 11:45Z
 B-KIT-ROWS-4 (kit keeper r4: finish r3 98cc09ee badge-hand iPad clip regression + KIT READY; KEEPER OKs D jkdvch ev-speech-r2/r3, E2-N1-RIVAL-3; Kho bài card face) | review/kit-tier-rows-r3 | session_01N1tNP3KVjvYeuK9RHggtNZ | RUNNING | 30/11 11:50Z
 B-COOP-THING-3 (W8 coop thin-g re-land step 2, seat 3: g4 swap0 G1 week-1 stall guest S.dead at week 0; then RV READY) | review/coop-thin-g-relive-r1 d1eca1df | session_01N1tNP6WFVTWX9x8yhdz2iU | RUNNING | 30/11 12:02Z
 RV-E2-16 (re-reviewer review/d-notice-fix c53ecc49, Foreman D area) | reports/d-notice-fix-rv-e2-r2.md | session_01DgYSWnAxa8xsEvY2CJWpiQ (opus, Foreman E2 c1) | RUNNING | 30/11 12:36Z
