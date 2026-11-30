@@ -8,7 +8,7 @@
    usage: node dev/test/act-merge-j1-deck.test.js [url] — exit 1 on any failure */
 const path=require('path');const {chromium}=require('playwright');const ROOT=path.resolve(__dirname,'../..');
 const URL=process.argv[2]||'file://'+path.join(ROOT,'index.html');
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:755,height:1000}});const perr=[];p.on('pageerror',e=>perr.push(e.message.slice(0,160)));
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:+(process.env.VP||'755x1000').split('x')[0],height:+(process.env.VP||'755x1000').split('x')[1]}});const perr=[];p.on('pageerror',e=>perr.push(e.message.slice(0,160)));
  await p.goto(URL,{waitUntil:'load',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof DOOR==='object',null,{timeout:0});await p.waitForTimeout(2500);
  const R=await p.evaluate(async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));const F=[];let doors=0,runs=0,cards=0;const seen={};
   /* the deck jobs' real rows when they are registered (J3 hs, J5 srv/cold/kc); else sample rows with names of their own («Thử …»: no clash with a real door) */

@@ -13,7 +13,7 @@ const fs=require('fs'),path=require('path');const ROOT=path.resolve(__dirname,'.
 const URL=process.argv[2]||'file://'+path.join(ROOT,'index.html');
 const src=fs.readFileSync(path.join(ROOT,'dev/test/act-audit.js'),'utf8');const LIB=src.match(/const LIB=String\.raw`([\s\S]*?)`;\n\(async/)[1];
 const {chromium}=require('playwright');
-(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:755,height:1000},hasTouch:true,isMobile:true,reducedMotion:'reduce',serviceWorkers:'block'});
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:+(process.env.VP||'755x1000').split('x')[0],height:+(process.env.VP||'755x1000').split('x')[1]},hasTouch:true,isMobile:true,reducedMotion:'reduce',serviceWorkers:'block'});
  const p=await ctx.newPage();const perr=[];p.on('pageerror',e=>perr.push(e.message.slice(0,200)));
  await p.goto(URL,{waitUntil:'load',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function',null,{timeout:0});await p.waitForTimeout(3000);
  await p.evaluate(LIB);
@@ -25,7 +25,7 @@ const {chromium}=require('playwright');
     const ppl=curPeople();ppl.forEach((q,i)=>{const kind=q.kind+(q.ref&&q.ref.queen?"(HH)":"");let A,raw;try{A=talkOpts(q);raw=doorRaw(q)}catch(e){F.push(`${kind}: talkOpts threw ${e.message}`);return}
      K[kind]=K[kind]||{seen:0,before:0,after:0};K[kind].seen++;K[kind].before=Math.max(K[kind].before,raw.length);K[kind].after=Math.max(K[kind].after,A.length);
      /* 2 raw keys. TALK-MERGE flat sets (jtalkset, OD 24/11 ~07:58Z + owner 30/11 ~01:34Z/01:41Z: ONE matter = ONE flat set nhẹ · vừa · nặng) re-order a person's list, so the raw index only matters where a door runs its members through talk(-1-j): a person WITH a door keeps the strict key check; a person without any door (elder, npc: no member of theirs folds) must still offer exactly the same options as the raw list */
-     if(A.some(x=>x&&x.door))raw.forEach((a,j)=>{const x=A[-1-j];if(!x||x.n!==a.n)F.push(`${kind}: raw key ${-1-j} is not «${a&&a.n}»`)});
+     if(A.some(x=>x&&x.door))raw.forEach((a,j)=>{const x=A[-1-j];/* an act the stage adds AFTER the fold with its own open() (jamove «Hỏi người hầu: đó là ai?», appended to the folded list) has no raw key and needs none: it is in the list as its own button */if(!x&&a&&A.some(y=>y&&y.n===a.n&&!y.door&&typeof y.open==='function'))return;if(!x||x.n!==a.n)F.push(`${kind}: raw key ${-1-j} is not «${a&&a.n}»`)});
      else{const bare=n=>String(n==null?'':n).replace(/ · (nhẹ|vừa|nặng)$/,'');const a1=raw.map(x=>bare(x&&x.n)).sort().join('|'),a2=A.map(x=>bare(x&&x.n)).sort().join('|');if(a1!==a2)F.push(`${kind}: no door but options differ from raw: ${a2} ≠ ${a1}`)}
      /* 1 no bare member of a ≥2 door */const cnt={};raw.forEach(a=>{const d=a&&!a.k61&&DOOR.of(a.n,q.kind);if(d)cnt[d.k]=(cnt[d.k]||0)+1});
      A.forEach(a=>{const d=a&&!a.door&&!a.k61&&DOOR.of(a.n,q.kind);if(d&&cnt[d.k]>=2)F.push(`${kind}: «${a.n}» shown bare beside door ${d.n}`)});
