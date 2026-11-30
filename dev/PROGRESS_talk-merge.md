@@ -53,3 +53,61 @@ Numbers are today's BAL (law 4) — nothing typed.
 - Q5 flat set shown as 3 buttons straight on the pop-up with the tier word (recommended, 1 tap) — or one door per matter opening ≤3 (2 taps)?
 
 Code plan after OK: one table in jone.js/jdoor.js (row «gh» removed, members re-homed; emp «hau»/«pho» doors replaced by 3 flat buttons carrying their tier word), members keep their own road (doAct / talk(-1-j) / kmEmpRun: price, roll, result, co-op intent, log) — nothing rewritten, no number typed. NPC names (AGC3BTN) map to the same set. Then act-audit + real taps Fold 755x1000 + iPad 1180x820.
+
+## MAIN 210 OK (30/11 ~02:03Z): Q1 «Hầu chuyện» above her / «Trò chuyện» peers+lower · Q2 Cùng chơi/Thách đấu own matter, flat · Q3 Cầu xin set this slice · Q4 retune BAL here · Q5 3 buttons on the pop-up with the tier word
+
+## STEP 2 — code (commit 3797888d on review/talk-merge, base LIVE 98d3566b)
+| file | change |
+|---|---|
+| jdoor.js | talk row = phi tần only, + «Ghé chơi»; new row «hc» «Hầu chuyện» for Hoàng hậu (same topics); emp «hau» = Tâng bốc + Nói thật lòng only; «Cùng chơi / Thách đấu» door removed (flat); rows with `solo` stay a door with 1 member (a flat tier button) |
+| jone.js | modes: gh ONE («Giúp đỡ nàng» = Giúp đỡ nàng + Giúp chăm thú nuôi, vừa) · new tq ONE («Tặng quà», nặng, a:gift) · hc / tk ONE; fix(): Giao hảo no longer holds Ghé chơi / Mượn son phấn / Tặng quà / Kết giao |
+| jamove.js | emp: «Hiến nghệ» = Phô tài only; new row «tk» «Hầu ngài tiêu khiển» (Xin hầu cờ · Xin đánh đàn · Mời dạo ngự hoa viên · Bàn chuyện triều chính), tab Giao thiệp; gh acts = petcare only |
+| jtalkset.js (new, last module) | ONE table `TS.SETS` of flat sets per person kind; tier word on the title; set buttons side by side nhẹ→vừa→nặng; NPC reading `TS.tierOf` |
+| j15.js / jdf.js | pop-up title `TS.title(a)`; focus tiles «<việc> · <tier>» (picture + mini-game read the bare name) |
+| j2.js / j15.js / j10.js | KSP «Hỏi chuyện» (= sổ thị tẩm) merged into «Xem sổ thị tẩm», which now also gives its thiện cảm (BAL.eff.j10.meCourtAct_2); removed from the pop-up card and the court list (law 11) |
+| KIT.md | part «FLAT TIER SET TITLE» documented |
+
+BAL (law 4, Q4 «cost and gain rise by tier»), old → new:
+| key | old | new | why |
+|---|---|---|---|
+| BAL.empDay.kmSung (hầu cờ / đàn) | 2 | 6 | NẶNG (2 khắc + Sức 5) must gain more than VỪA Phô tài (1 khắc + Sức 5, Sủng 4+bậc) |
+| BAL.empDay.kmAn | 1 | 2 | same |
+| BAL.empDay.walkSung (dạo vườn) | 2 | 6 | same (+ tonight's night chance as before) |
+| BAL.ag.cx2.court.w.sung (triều chính) | 4 | 6 | same; + new cost c:{suc:−5} like the other NẶNG ways |
+| BAL.talk.secret (Chia sẻ bí mật, NHẸ) | 10 | 7 | NHẸ < VỪA Giúp đỡ nàng (+10, Bạc 20) < NẶNG Tặng quà (+12) |
+NPCs use the same functions / BAL (law 1).
+
+## STEP 3 — checks (Fold 755x1000 + iPad 1180x820)
+- dev/test/door-onetap.js on the build: **PASS**, 0 page errors; doors 10232, picks 124476, real taps 18 incl. hc / gh / tq. «dominated» (never picked, always a better way open): talk|Thử lòng, hs-thaiy|Tĩnh dưỡng.
+- role-parity.test.js: see below.
+- Focus view tiles read in the page right after opening (dfData), seeded life, Ngự hoa viên:
+  - Hoàng thượng: Giao thiệp «Hầu chuyện · nhẹ | Hiến nghệ · vừa | Hầu ngài tiêu khiển · nặng | Xin ân điển» · Hầu hạ «Dâng lễ vật» · Tranh sủng «Chặn ngự giá | Đút lót lật thẻ»
+  - phi tần: «Trò chuyện · nhẹ | Giúp đỡ nàng · vừa | Tặng quà · nặng | Mượn son phấn · nhẹ | Nhờ giúp đỡ · vừa | Cùng chơi · nhẹ | Thách đấu · vừa | Khiêu khích | Kết giao» + Mưu kế / Hại người / Trừng phạt unchanged
+  - Hoàng hậu: «Hầu chuyện · nhẹ | Xin son phấn · nhẹ | Nhờ giúp đỡ · vừa | Xin Hoàng hậu che chở · nặng | Cùng chơi · nhẹ | Thách đấu · vừa | Khiêu khích» · Lễ nghi «Thỉnh an»
+  - npc: «Hỏi chuyện · nhẹ | Hỏi lén · vừa»
+- Real-tap stills (scratch, not in git): /home/user/wt/talk-shots/ (fold-c-*.png, ipadAir-c-*.png). The tier words show on the tiles on both devices.
+
+## Findings for MAIN / reviewer (not fixed here)
+1. The kit card grid re-flows cards by size (KIT kitOptTier «2 columns S first»), so on iPad a set is not always one visual row (HH: «Hầu chuyện · nhẹ | Cùng chơi · nhẹ | Thách đấu · vừa / Kết giao | Xin son phấn …»). The list order is right; the kit lays out small cards first. Kit keeper call.
+2. «Thử lòng» (result: trust, not regard) sits in the talk NHẸ auto pool and is never the pick (door-onetap «dominated»), so on LIVE today it is unreachable too. Proposal: move it to the «Dò la» matter.
+3. HH pop-up has no «Giúp đỡ nàng» / «Tặng quà» (same as LIVE: those acts are not bound to the Hoàng hậu), so her talk set is NHẸ only.
+4. Test harness: a person put into a place the schedule does not hold (Emperor at the garden) is dropped from the stage after ~1 s, so stills of the Emperor's focus view were not stable; the in-page data at open is what is reported above. «Drawn twice» buttons (BTN-COUNT §3): not re-checked in this slice (serv / maid / elder pop-ups unchanged).
+
+## HANDOVER (if a successor is needed)
+Branch review/talk-merge = LIVE 98d3566b + 3 commits. Done: steps 1–3. Left: RV READY to RV-214 + MAIN 210. Tools (outside git): /home/user/wt/talk-tools/{probe.js,probe2.js,tap3.js} (tap3: SEED=7 KS=emp node tap3.js <worktree> <outdir> fold|ipadAir).
+
+## CANON for results (owner 30/11 ~02:35Z + ~02:40Z = dev/OWNER_DECISIONS.md L2896 on the handover branch; MAIN 210's 02:35Z «one result per tier» is VOID per MAIN 211)
+«chi tiết kết quả vẫn giữ … kết quả là do máy tự chọn theo cái nào tôi có lợi nhất lúc đó» → how this slice meets it:
+- Every merged button keeps its old members as the tier's REAL outcome variants (nothing deleted): each member runs its own road (talk(-1-j) / doAct / kmEmpRun) with its own BAL numbers and its own result card, which names the variant that happened («Hầu chuyện · nhẹ» → «Nói thật lòng: …» result).
+- Auto-pick = the existing ONE engine (jone `pick`): among the members open NOW, best odds for her, then the row's preference from real state (emp «like»: the topic he likes when known; consort «mend»: Tạ lỗi while she bears a grudge; «art»: her best art), never outside the tier (a set button holds only its own tier's members).
+- Face before the tap (jone decoration): the button shows the picked variant's name + its own Tốn / Được / Mất + odds word (RV-214 point 1). OPEN for MAIN 211: L2896 says «the tier's Tốn/Được/Mất range»; today the face shows the picked variant's line (one exact line, not a range). A range line would be an engine change for EVERY ONE door (not only talk) → propose a kit / engine seat, not this slice.
+- NPCs: same members, same functions (AGC3BTN names unchanged; NPC best-for-them pick is the existing NPC chooser).
+
+## RV-214 checklist
+| # | point | status |
+|---|---|---|
+| 1 | law 3 face: picked act + its real Tốn/Được/Mất + odds before; exact change after | ONE engine face = «<variant> · <its line>»; result card = the variant's own (names the change). Ranges come from BAL (kmEmpLine sgRange). |
+| 2 | law 2 rise by tier | retuned in BAL (table above): emp NẶNG Sủng 6–8 + Ân 2 (2 khắc + Sức 5) > VỪA 4+bậc (1 khắc + Sức 5) > NHẸ 2–3 (1 khắc); rival NHẸ max +9 (Bàn tán) / +7 (Chia sẻ) < VỪA +10 (Bạc 20) < NẶNG +12 (a piece) |
+| 3 | law 1 NPC set | NPC acts keep their names; `TS.tierOf(name, kind)` gives the same tier for an NPC's act of that name; gift / petcare map to rows tq / gh through DOOR.ofId (door-onetap F: PASS) |
+| 4 | no feature lost (old → new home) | Tâng bốc, Nói thật lòng (+ learn a like) → Hầu chuyện · nhẹ · Phô tài → Hiến nghệ · vừa · Xin hầu cờ / Xin đánh đàn / Mời dạo ngự hoa viên / Bàn chuyện triều chính → Hầu ngài tiêu khiển · nặng · Ghé chơi → Trò chuyện · nhẹ · Giúp đỡ nàng + Giúp chăm thú nuôi → Giúp đỡ nàng · vừa · Tặng quà → Tặng quà · nặng · Mượn son phấn → Cầu xin nhẹ (own button) · Kết giao → own button · Cùng chơi / Thách đấu → two flat buttons · KSP Hỏi chuyện → Xem sổ thị tẩm (+ its thiện cảm). door-onetap D: 90 members seen, 89 picked, 2 «dominated» (Thử lòng — finding 2; Tĩnh dưỡng — not this slice) |
+| 5 | real taps Fold + iPad, emp + rival + HH; kit-std-scan | taps: see STEP 3; kit-std-scan: not run yet (context) — successor / reviewer |
