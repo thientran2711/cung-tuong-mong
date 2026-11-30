@@ -59,3 +59,76 @@ Law 1 (brief item 5), NPC side checked in code:
 
 Status: table posted, waiting on the Foreman E / owner ruling for the Chặn ngự giá / Tranh sủng rows. I go on with the unblocked rows unless E says stop.
 Worktrees: /home/user/wt/n2 (review/e-n2-night @ LIVE a2e40e74, no commits yet) · /home/user/wt/n2ho (handover).
+
+---
+## RESULT (unblocked rows) — branch review/e-n2-night b160bce1 (on LIVE a2e40e74), 8 files, +~30 lines
+
+Foreman E 05:34Z: «go on with the unblocked rows; hold items 1–2 until the answer arrives» (A/B sent to MAIN 213).
+
+| change | file | what |
+|---|---|---|
+| KSP info = ONE flat set | j2.js directActs, jact2.js HSD H6, jone.js `hs-soksp` | «Xem sổ thị tẩm» and «Hỏi sở thích Hoàng thượng» are Hành sự cards. The same talkOpts(ksp) objects are sent by a servant, like the bribe. They fold into door H6 «Xem sổ Kính sự phòng»: **Nhẹ Xem sổ thị tẩm · Vừa Hỏi sở thích Hoàng thượng · Nặng Xem sổ nguyệt sự**. The Nặng tier keeps both nguyệt-sự ways (bạc / xem lén) as variants (L2897), and the favour pick takes her best usable way. |
+| KSP «Hỏi chuyện» merged | j15.js court card, j21.js | The Kính sự phòng court card loses «Hỏi chuyện», the twin of Xem sổ thị tẩm. Its outcome detail is kept on the merged act: Tổng quản +BAL.eff.j21.meTop. The card line prints it. |
+| HT company 4 → 2 | jgift.js | «Tìm gặp» on his person card opens his pop-up on arrival, the way goSee does for a consort (j21). This covers both roads, the walk (kgmgo) and «Xin yết kiến» (its roll) › «Vào». The mark is in memory only, with no save state. «Go where he is» (L2716) and the roll are unchanged. |
+| Xin ân điển ③ | jamove.js amCause | The result now names the gift: «… chuẩn lời ngươi xin: ban Bạc +60» (BAL.ag.cx2.favor.w). The result stays Bạc on purpose: it is the bạc road (NPC need, jagacts2.js:10), and giving Sủng would make it a twin of Hầu chuyện (law 2). No OD row sets its result. |
+| not done (held) | — | «Đêm nay» set with Chặn ngự giá / Tranh sủng (items 1–2): waiting on the owner's A/B. The Hành sự «Hối lộ Kính sự phòng» card stays as is. The owner kept it separate in act-merge J3, 26/11 ~07:32Z «để riêng». |
+
+### Find-ability (real taps from her room; btn-count v2 path.js harness, copied to /home/user/wt/n2-test)
+
+| act | before (v2.2, LIVE) | after Fold 755×1000 | after iPad 1180×820 |
+|---|---|---|---|
+| Hối lộ KSP | 1 | 1 ✓ | 1 ✓ |
+| Xem sổ thị tẩm | ≥6 | **2 ✓** (run 2; run 1 missed the door tap) | **2 ✓** |
+| Hỏi sở thích HT | ≥6 | **2 ✓** | **2 ✓** |
+| Xem sổ nguyệt sự | 2 | 2 (harness missed the door tap 2/2; the door IS on the panel, same tap passed for the rows above) | **2 ✓** |
+| Hầu chuyện / Hiến nghệ / Dâng lễ vật with HT | 4 to his face + act | **2 to his face** (Hậu cung › Tìm gặp › «Vào» › pop-up open, act = next tap); t2.js forced roll: pop=emp, Hầu chuyện + Hiến nghệ visible on BOTH devices | same |
+
+- path.js N4 did not finish end to end on either device. A random arrival event (Kỳ ngộ «Tổng quản Tô Kính Trung») covered the stage on Fold, and on iPad a tip dialog came up before «Tìm gặp». The same noise is in the v1/v2 counts.
+- The deterministic t2.js check closed it: roll forced, real «Vào» tap. Result: place = thu, popIdx = emp, Hầu chuyện («Có cơ» / «Vững»), Hiến nghệ shown; 0 page errors.
+- Counting rule: «Hậu cung» is the 1st tap and «Tìm gặp» the 2nd. «Vào» is the result card of the roll, and the old count left it out too.
+
+### Law 3 check of the changed acts (t3.js; old save from LIVE a2e40e74 loaded in this build)
+
+- Old save: loads with 0 page errors on both builds. No new save state is added.
+- Xem sổ thị tẩm (deck card):
+  - card says «thấy Sủng và số đêm của từng người · Tổng quản quý ngươi +1»;
+  - real effect: KSP af.me +1, Bạc 0;
+  - result dialog «Sổ thị tẩm» lists each consort's Sủng and nights.
+  - ✓
+- Hỏi sở thích HT (deck card):
+  - card says Tốn Bạc 15, «biết thêm một điều ngài thích hay không ưa»;
+  - real effect: Bạc −15, S.emp.known changed;
+  - log names the like («Hoàng thượng thích mẫu đơn»).
+  - ✓
+  - Side note (pre-existing): the same tap also logged a makeup dislike line (jdis disUnk, its own discovery). It is not from this branch.
+- Xin ân điển:
+  - w Bạc +60;
+  - cause text names «ban Bạc +60».
+  - ✓
+- KSP court card: 0 «Hỏi chuyện» buttons for ksp. ✓
+- Full `act-audit.js` was not run (>10 min per run, v1 note). The targeted snapshot above covers the 4 changed acts.
+
+### Law 1 (item 5)
+
+The NPC side exists for every night act:
+- Đút lót KSP: jtwoway TWD ksp.
+- Tranh sủng / Chặn ngự giá: jnf stealWant, at the same tick.
+- Giữ chân: BAL.steal.keep.npcP.
+- Xin ân điển: jagacts2 favor.
+
+The KSP info acts do nothing to her (information only), so no gap.
+
+### KIT CHECK
+
+- Reuses the deck card (cardH), the jdoor deck door + jone tier card (DOOR.card kit option rows), and pbtn. No new part. No CSS.
+- kit-std-scan Fold + iPad: 16 findings (X06 ×12 bare odds word on button.kbtn.kppb, X08 ×4 «Trong cung: Chương 1…» ellipsis). All are in tab:court, the person-card buttons, which this branch does not change. LIVE comparison: see the line below.
+- LIVE a2e40e74, same scan: **KIT-STD-SCAN FAIL 16 (X06 12 · X08 4), identical**. These are pre-existing, and 0 are new from this branch. Page errors: 0 on both builds.
+
+### For the reviewer
+
+- Rebuild: `bash dev/site/build_site.sh`. Built files are not committed.
+- Test scripts are in /home/user/wt/n2-test (h.js / path.js copied from btn-count-3011/v2 with paths fixed; t1 KSP door, t2 HT open, t3 old save + law 3). Shots are in /home/user/wt/n2-shots, not in git.
+- Overlap: E-N17-EMPDAY (review/e-n17-empday) owns the Emperor day data and touches none of jamove / jdoor / jgift. Both seats were told.
+- TALK-MERGE (review/talk-merge) changes jone.js too. My jone change is one table row, `hs-soksp`. A rebase conflict there is trivial.
+
+ROLLOVER: not reached (ctx ≈ 20 %). Held: items 1–2 until the owner rules A/B (OD L1479 vs L2733).
