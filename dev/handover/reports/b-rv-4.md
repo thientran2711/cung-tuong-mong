@@ -43,3 +43,6 @@ Note: kit-no-overlap must be given the ROOT index.html (dev/index.html has no ch
 Old scan + reviewer-injected lag → FAIL 2 («gone» ✕, Fold + iPad); new scan PASS, new + LD_MUTATE=lag PASS; merged on LIVE 5b9b9830 cleanly.
 
 ## 4. review/kit-plain-frame 6a207879 (B-KIT-TALK) → review/kit-plain-frame-rvb4 73340b58 — PASS (see MAIN_STATUS line)
+
+## 5. review/kit-perf-recalc-2 c97b520d → review/kit-perf-recalc-2-rvb4 8acc7b6c — PASS (MAIN_STATUS line)
+## 6. act-card3 rvb5 c92876e7 — fix confirmed, restack on e4aca93f pending (7 source conflicts)
