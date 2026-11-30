@@ -22,7 +22,8 @@ ONE door «Đòi lại chứng cứ» on a person who holds evidence about her; 
 
 ## Tests
 - dev/test/dback.js (new): Fold 755x1000 + iPad 1180x820, 26 checks each: ACTs, door P15 tiers + TIER mode + NPC tier, card door members + odds word + no %, hidden when nothing held, panel section, card chip, in-person + palace rows, each tier success/fail with real bạc / pieces / trace / maid / deed, NPC→her choice card, NPC→NPC theft, NPC mind → **ALL PASS, 0 page errors, no horizontal overflow**.
-- charge-smoke.js PASS (0 page errors) · door-loss.js 394 ways 0 bad · door-row-hint.js: 9 BAD rows = the SAME 9 on LIVE 396e7b30 (P11 Tố xa xỉ, gh Tặng quà — pre-existing, not this door).
+- charge-smoke.js PASS (0 page errors) · door-loss.js 394 ways 0 bad · door-row-hint.js: random-state robot, 4 runs: branch 9/15/6, LIVE 396e7b30 9/6/15 BAD — only P11 Tố xa xỉ / P7 Ngáng chân / gh rows, never P15 (pre-existing).
+- KIT CHECK scan `REPORT_ONLY=1 node dev/test/kit-std-scan.js` (Fold + iPad): FAIL 24 (3 rules: X06 bare ladder word in court tab, X08 ellipsis «Trong cung: Chương 1», X18 story «Thôi …» card) = the SAME 24 lines on LIVE (diff empty); 0 page errors.
 - Stills (Fold + iPad, looked at): panel top / Đòi lại rows / door choice card. Not in git (owner rule).
 
 ## Kit requests filed (dev/kit/KIT_REQUESTS.md «30/11 D-BACK»)
