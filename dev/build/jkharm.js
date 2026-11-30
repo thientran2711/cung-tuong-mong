@@ -29,6 +29,7 @@ function khStake(v){const S2=khB().stake;const ks=(v.kids||[]).filter(k=>k.alive
 function khTraitW(v){let m=1;const T=khB().trait;try{for(const tr of traitsOf(v))if(T[tr]!=null)m*=T[tr]}catch(e){}return m}
 /* every target (mother, child, weight) of schemer v */
 function khTargets(v,eld){const B=khB(),L=[];for(const t of khMoms()){if(t===v)continue;if(t!==S&&(t.alive===false||t.out))continue;try{if(typeof sameHouse==="function"&&sameHouse(v,t))continue}catch(e){}
+  try{if(typeof npcKnows==="function"&&!npcKnows(v,t))continue}catch(e){}/* j61: nobody plots against a mother she does not know yet (law 6) */
   const ks=(t===S?S.kids:t.kids).filter(k=>k.alive);if(!ks.length)continue;
   let rel=1;try{if(aff(v,t)>=netTh(v,"than"))rel*=B.friendW}catch(e){}try{rel*=1+Math.max(0,oan(v,t))/B.oanDiv}catch(e){}
   const many=1+B.perKid*(ks.length-1);
@@ -37,30 +38,34 @@ function khTargets(v,eld){const B=khB(),L=[];for(const t of khMoms()){if(t===v)c
   if(t.preg&&!t.hidden&&!t.fake&&B.act.musk>0&&ACT.musk){let ok=false;try{ok=ACT.musk.ok(v,t)}catch(e){}if(ok)L.push({t,k:null,w:B.w.unborn*rel*many})}}
  return L}
 function khPickW(L,f){let s=0;for(const x of L)s+=f(x);if(!(s>0))return null;let r=Math.random()*s;for(const x of L){r-=f(x);if(r<=0)return x}return L[L.length-1]}
-const KH={stat:{try:0,plan:0,run:0,by:{}}};
+const KH={stat:{try:0,plan:0,run:0,by:{},skip:{}}};const khSk=w=>{KH.stat.skip[w]=(KH.stat.skip[w]||0)+1};
 /* the month: each consort may set one child-harm scheme in motion (the ONE roll per consort per month: chance = rate × motive, ≤ pMax) */
 function khMonth(){if(!khOn()||!S||S.dead)return"";const B=khB();let ev="";const eld=khEldest();
- for(const v of liveRivals(true)){if(!v||v.coop||v.confined||v.plan||v.out||v.alive===false)continue;
-  const T=khTargets(v,eld);if(!T.length)continue;const M=T.reduce((a,x)=>a+x.w,0)*khStake(v)*khTraitW(v);
-  const p=Math.min(B.pMax,B.rate*M);if(!roll(p))continue;KH.stat.try++;
+ for(const v of liveRivals(true)){if(!v||v.coop||v.confined||v.out||v.alive===false)continue;if(v.plan){khSk("plan");continue}
+  if(v.__kh){if(wk()-(v.__kh.w||0)<B.hold){khSk("hold");continue}v.__kh=null}/* a scheme still on its way (a sent servant's khắc) */
+  const T=khTargets(v,eld);if(!T.length){khSk("noT");continue}const M=T.reduce((a,x)=>a+x.w,0)*khStake(v)*khTraitW(v);
+  const p=Math.min(B.pMax,B.rate*M);if(!roll(p)){khSk("roll");continue}KH.stat.try++;
   /* the scheme falls on a child some act can reach (a baby adds to the motive, no act reaches it) */
   const TA=T.map(y=>Object.assign(y,{A:y.k?khActs(v,y.t,y.k):[["musk",1]]})).filter(y=>y.A.length);
-  const x=khPickW(TA,y=>y.w);if(!x)continue;const k=x.k?khPickW(x.A,y=>y[1])[0]:"musk";
-  let ok=false;try{v.__kh={k,t:key(x.t),kn:x.k?x.k.name:""};window.__khK=x.k;ok=ACT[k].ok(v,x.t)}catch(e){ok=false}finally{window.__khK=null}
-  if(!ok){v.__kh=null;continue}
+  const x=khPickW(TA,y=>y.w);if(!x){khSk("noAct");continue}const k=x.k?khPickW(x.A,y=>y[1])[0]:"musk";
+  let ok=false;try{v.__kh={k,t:key(x.t),kn:x.k?x.k.name:"",w:wk()};window.__khK=x.k;ok=ACT[k].ok(v,x.t)}catch(e){ok=false}finally{window.__khK=null}
+  if(!ok){v.__kh=null;khSk("okF");continue}
   KH.stat.by[k]=(KH.stat.by[k]||0)+1;
   if(BIG.includes(k)){/* a big scheme is prepared first, as every NPC scheme (j40 / jagharm): the plan falls due a few buổi later; the preparation may leave a tell */
    const tc=witOf(v);const H=BAL.ag&&BAL.ag.harm;const pat=H?(tc>=H.pat[1]?2:tc>=H.pat[0]?1:0):0;v.plan={k,t:key(x.t),due:bq()+(H?H.due:1)+pat,err:0,ag:1,kh:1};KH.stat.plan++;
    try{persCount(v,k)}catch(e){}/* the tell (j40 / j43) or a j70 plot that takes the plan over (newPlot70 reads the child through tKid70 → tKid): the chosen child rides along */
-   const s0=window.__khK;window.__khK=x.k;try{mindTell(v,x.t,k)}catch(e){}finally{window.__khK=s0}
+   const s0=window.__khK,o0=window.__j70off;window.__khK=x.k;if(x.t!==S&&B.j70her)window.__j70off=1;try{mindTell(v,x.t,k)}catch(e){}finally{window.__khK=s0;window.__j70off=o0}
    try{if(v.plan&&v.plan.j70){const pl=(j70().pl||[]).find(q=>q.id===v.plan.j70);if(pl)pl.kh=1}}catch(e){}}
-  else{KH.stat.run++;let r="";try{persCount(v,k)}catch(e){}try{r=mindRun(v,x.t,k,0)||""}catch(e){}finally{v.__kh=null}if(r){const s=seenNPC(v,x.t,r);if(s)ev+=s}}
+  else{KH.stat.run++;let r="";try{persCount(v,k)}catch(e){}try{r=mindRun(v,x.t,k,0)||""}catch(e){}if(r){const s=seenNPC(v,x.t,r);if(s)ev+=s}}
   if(S.dead)break}
  return ev}
 /* the target child rides with the scheme: when the plan lands (mindRun), the acts read THAT child (tKid / kidsOf / sonsOf of its mother) */
 (function(){if(typeof mindRun!=="function")return;const r0=mindRun;mindRun=function(v,t,k,err){const P=v&&v.__kh;if(!P||P.k!==k||P.t!==key(t))return r0.apply(this,arguments);
- v.__kh=null;const kid=P.kn?((t===S?S.kids:t.kids)||[]).find(z=>z.name===P.kn&&z.alive):null;if(P.kn&&!kid)return r0.apply(this,arguments);
+ /* v.__kh stays until the act itself runs (khFire below): a deed done by a sent servant is put off to its khắc (jptime ptNpcDeed) and comes back here */
+ const kid=P.kn?((t===S?S.kids:t.kids)||[]).find(z=>z.name===P.kn&&z.alive):null;if(P.kn&&!kid){v.__kh=null;return r0.apply(this,arguments)}
  const s0=window.__khK,r1=window.__khRun;window.__khK=kid;window.__khRun=v;try{return r0.apply(this,arguments)}finally{window.__khK=s0;window.__khRun=r1}}})();
+/* the scheme is spent once the act really runs (ACT[k].f) */
+(function(){for(const n of ["kpoison","pond","kframe","ksab","musk"]){const A0=ACT[n];if(!A0||typeof A0.f!=="function")continue;const f0=A0.f;A0.f=function(a){try{if(a&&a.__kh&&a.__kh.k===n)a.__kh=null}catch(e){}return f0.apply(this,arguments)}}})();
 (function(){const t0=tKid;tKid=function(t){const K=window.__khK;if(K&&K.alive&&((t===S?S.kids:(t&&t.kids))||[]).includes(K)&&K.age>=3)return K;return t0.apply(this,arguments)}})();
 (function(){const k0=kidsOf;kidsOf=function(p){const K=window.__khK;if(K&&K.alive&&p&&(p.kids||[]).includes(K))return [K];return k0.apply(this,arguments)}})();
 (function(){const s0=sonsOf;sonsOf=function(p){const K=window.__khK;if(K&&K.alive&&K.sex==="m"&&p&&(p.kids||[]).includes(K))return [K];return s0.apply(this,arguments)}})();
