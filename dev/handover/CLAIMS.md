@@ -1007,3 +1007,4 @@ EV-CHOICE3 (event/dialogue cards ≥4 choices → one flat set ≤3, law 2 + OD 
 E2-FEST-BUDGET (R3 fest-favor + W5 event-budget finish, OWNER SPLIT E/E2) | review/e2-fest-budget | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
 E2-EV-TIER7 (law 2: event cards 4–7 buttons → ≤3, MAIN 216 12:40Z) | review/e2-ev-tier7 | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
 LE-1 (account E lander, OD ~14:30Z throughput) | review/le1-bundle-* | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
+- (30/11 14:45Z) CLAIM ids E2 c2: LE-1 = session_01DgYSWoYc6EvzGwTHLv8dcv · E2-FEST-BUDGET = session_01DgYSWmuyQhbPyUomH1FMMo · E2-EV-TIER7 = session_01DgYSWma84mkNRwuwydMu3H (rows above, RUNNING).
