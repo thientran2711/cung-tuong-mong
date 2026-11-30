@@ -66,7 +66,7 @@ function kspFixCard(go){return {n:"Hối lộ Kính sự phòng sửa sổ",t:"N
  if(fpNoRec(S))deck.unshift(kspFixCard(()=>{S.khBook=1}));
  const keep=fpRoad(S,100,S.preg,fpNoRec(S));
  deck.unshift({n:"Báo sảy thai",t:"Kêu đau bụng giữa đêm, nhờ thái y báo đứa bé không giữ được.",c:{},o:od(X.exitO+(S.tamco||0)/X.exitTam+(S.doctor?X.exitDoc:0)),w:{sung:-X.exitSung},l:{danh:-X.exitDanh},
-  x:`thoát khỏi thai giả (từ nay yên lòng) · kèm: giữ thai giả đến cùng thì bị ban chết: ${chanceW(100-keep)} · hỏng: bị nhìn thấu thì cấm túc ${punishMonths()} tháng`,dom:"Mưu kế",
+  x:`thoát khỏi thai giả (từ nay yên lòng) · kèm: giữ thai giả đến cùng thì bị ban chết: ${word(100-keep)} · hỏng: bị nhìn thấu thì cấm túc ${punishMonths()} tháng`,dom:"Mưu kế",
   go:()=>{S.preg=0;S.fake=0;S.hidden=false;S.pregWk=null;log("Ngươi báo sảy thai; cả cung tưởng ngươi mất đứa bé.")},
   fail:()=>{S.preg=0;S.fake=0;S.hidden=false;S.pregWk=null;punish("giả sảy thai, khi quân",1)}})}})();
 /* pregnancy that the book cannot cover: her roads, each with its odds and cost */
