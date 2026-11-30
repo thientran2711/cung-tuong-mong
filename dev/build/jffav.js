@@ -64,7 +64,8 @@ function odds(k,pp,t){const F=[[S,t]].concat(fieldP(pp));const r=rng7(pp.sd+TIER
 /* her own rises are paced (jstatpace spG): the face prints what the rise REALLY adds now (spSee, law 3/4: the button and the result say the
    same number); NPC rises and her losses print as they are */
 const seeV=(q,v)=>v>0&&typeof spSee==="function"?spSee(q,v):v;
-const fxT=(o,me)=>Object.entries(o).filter(([q])=>q!=="kh").map(([q,v])=>statTxt(q,me?seeV(q,v):v)).join(", ");
+/* a rise that shows 0 now (paced) is not printed: the face never promises «+0» (law 3) */
+const fxT=(o,me)=>Object.entries(o).filter(([q])=>q!=="kh").map(([q,v])=>[q,me?seeV(q,v):v]).filter(([,v])=>v).map(([q,v])=>statTxt(q,v)).join(", ");
 /* the real change of her stats across f() (result lines name what truly moved) */
 function realD(keys,f){const b={};keys.forEach(q=>b[q]=S[q]||0);f();return keys.map(q=>[q,(S[q]||0)-b[q]]).filter(([,v])=>v)}
 const dTxt=L=>L.map(([q,v])=>statTxt(q,v)).join(", ");
@@ -72,9 +73,9 @@ const dTxt=L=>L.map(([q,v])=>statTxt(q,v)).join(", ");
 function realN(p,o){const b={};for(const q in o)b[q]=p[q]||0;ap(p,o);return Object.keys(o).map(q=>[q,(p[q]||0)-b[q]]).filter(([,v])=>v)}
 const nTxt=(p,L)=>L.map(([q,v])=>statTxt(q,v,q==="th"?`Thái hậu → ${p.name}: thiện cảm`:q==="hh"?`Hoàng hậu → ${p.name}: thiện cảm`:undefined)).join(", ");
 function tonTxt(t){const c=B().cost[t];return `tốn: ${c.kh} khắc${c.suc?`, Sức -${c.suc}`:""}`}
-function winTxt(k,t){const nx=B().nextNight.includes(k);let s=nx?`thành: Hoàng thượng giữ lại nghe kinh, ${fxT(B().win[t],1)}, đêm sau thị tẩm`:`thành: đêm nay thị tẩm, ${fxT(B().win[t],1)}`;
+function winTxt(k,t){const nx=B().nextNight.includes(k);const g=fxT(B().win[t],1);let s=nx?`thành: Hoàng thượng giữ lại nghe kinh${g?`, ${g}`:""}, đêm sau thị tẩm`:`thành: đêm nay thị tẩm${g?`, ${g}`:""}`;
  if(isRam(k)&&queenP()&&queenP()!==S)s+=`, Hoàng hậu bất mãn (thiện cảm -${B().hh})`;return s}
-function loseTxt(k,t){const L=B().lose;if(t==="nhe")return `hỏng: không mất gì, được khen lễ độ (${fxT(nheV(S),1)})`;if(t==="vua")return `hỏng: đứng chót thì mất mặt (${fxT(L.vuaLast)})`;
+function loseTxt(k,t){const L=B().lose;if(t==="nhe"){const g=fxT(nheV(S),1);return `hỏng: không mất gì, được khen lễ độ${g?` (${g})`:""}`}if(t==="vua")return `hỏng: đứng chót thì mất mặt (${fxT(L.vuaLast)})`;
  const th=thF(k);return `hỏng: lộ thì ${th?`bị Thái hậu quở (${statTxt("th",L.nangTh)})`:`bị chê vượt phận (${statTxt("danh",L.nangDanh)})`} · rủi ro: ${riskT(k)}`}
 /* Thái hậu alive only (law 6): her scolding / her name in the risk line */
 function thF(k){return B().thFest.includes(k)&&!S.thDead}

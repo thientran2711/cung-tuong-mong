@@ -47,7 +47,7 @@ const HIDE='.kmov,#kroulw,#kroul,.kbd-roulette,#kdaytc,#klife,#title{display:non
     if(/đêm sau/.test(win)){if(!post.nx||post.nx.who!=="me")F.push('Vu Lan: no next-night note')}else if(!(post.ntk&&(post.ntk.who==="me"||post.ntk.who===S_ME(post)))&&!/không thể hầu/.test(post.log))F.push('win but no night mark / reason')}
   else{tally.lose++;if(d('sung')!==0)F.push(`lost but Sủng ${d('sung')}`);
     const named=[...lose.matchAll(/\(([^)]*?)\)/g)].map(m=>m[1]);const moved=['danh','th','hh'].filter(q=>d(q)!==0);
-    if(ti===0){const v=named[0]||'';const ok=moved.length===1&&new RegExp(`[+]${d(moved[0])}\\b`).test(v)||(moved.length===0&&false);if(!ok)F.push(`Nhẹ courtesy variant: face (${v}) real ${JSON.stringify(moved.map(q=>[q,d(q)]))}`)}
+    if(ti===0){const v=named[0]||'';const ok=moved.length===1&&new RegExp(`[+]${d(moved[0])}\\b`).test(v)||(moved.length===0&&!/\d/.test(v)/* paced rise shows nothing now: face promises no number, nothing moves */);if(!ok)F.push(`Nhẹ courtesy variant: face (${v}) real ${JSON.stringify(moved.map(q=>[q,d(q)]))}`)}
     else{for(const q of moved){const r=d(q);if(!lose.includes(String(r)))F.push(`loss ${q} ${r} not on the face (${lose})`)}}}
   n++;if(F.length)bad++;console.log(F.length?'FAIL':'ok  ',k,['nhe','vua','nang'][ti],'seed',sd,won?'WON':'lost',F.join('; '))}
  console.log('pageErr',perr.length,perr.slice(0,3).join(' | '));bad+=perr.length;if(!n)bad++;console.log(`cases ${n} · her wins ${tally.win} · losses ${tally.lose} · stat-pace carry ±1 on ${tally.carry||0} wins`);console.log(bad?`FAIL ${bad}`:'PASS');await b.close();process.exit(bad?1:0)})();
