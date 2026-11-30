@@ -139,3 +139,64 @@ presses «Sẵn sàng» first, MAKING must not count a G-flagged death (S.coopOv
 Then: rerun g4 ×2, rebuild root index/sw on the final head (build line), RV READY → B-RV-1 session_01N1tNP5YhJqHAUx9f2v4sK5 + «RV READY … FOR B-RV-1 / MAIN <n>» at END of MAIN_STATUS.
 Part H stays unbuilt. Setup: worktree from review/coop-thin-g-relive-r1, `cd coop/worker && npm install && npx wrangler dev --local --port 8787 --ip 127.0.0.1`, `python3 dev/build/assemble.py`; one browser test at a time.
 ROLLOVER (seat 2 ctx near START + 40 %): the COORDINATOR opens seat 3.
+
+## SEAT 3 — B-COOP-THING-3 session_01N1tNP6WFVTWX9x8yhdz2iU (opus, depth 3, START_CTX ≈ 3 %) — 30/11 ~12:05Z–
+PRIORITY #1 CHECK ('coop-thin-g|coopOver|gWk|over wrapper|selxBanHoa'): continuation of this report (seat 2 OPEN item); main 0 (no ending-in-her-context rule on LIVE) | review/* only this branch | claims B-COOP-THING-3 → reused, nothing rebuilt.
+Branch **review/coop-thin-g-relive-r1 cbf1891e** = d1eca1df + merge LIVE 1a63f5e8 (7d0d1de4) + ONE END RULE (e76813e8) + merge LIVE 016a8c7c (7ee15b5c) + selection-card order (cbf1891e).
+
+### ROOT of g4 G1 week 1 stall (GAME, not harness)
+Trace (`over ctx b gWk 0 … Ngươi về lại phủ Tể tướng`): her tuyển tú «Ban hoa» (jselx selxBanHoa → over) ran ON THE HOST in her context (CW.ctx = b, a buổi / selection step) but OUTSIDE her week end. The jcoopworld over wrapper flagged only when CW.gWk, so the real over() played on the host: her «Kiếp này» card + lifeSave / Sổ luân hồi on HIS device, and her phone got only `S.dead` through the store → blank screen, no Luân hồi, «Sẵn sàng» dead, bot lifeWait 6 min/press, room stalled. Random (ban hoa odds) → some g4 runs hit it, g4s did not.
+### FIX e76813e8 (law 3 + 11, whole family)
+- jcoopworld over wrapper: ANY ending of her person the host reaches in her context (`CW.on&&CW.ctx`) is only FLAGGED on her store (S.dead + S.coopOver + S.coopWhy). over() is the ONE ending door (77 over + 41 die call sites in 28 / 19 files; no other `S.dead=true` writer in dev/build) → the whole ending family is covered.
+- her phone: ONE `gEnd()` (render hook + onWeek) plays a flagged ending once per room|life from whichever sync brought S.dead (week, part-D patch, result ops, world view): flags cleared, over() / die() runs on HER phone (card, Sổ luân hồi on her device, «Chuyển kiếp» → part B Luân hồi). onWeek's old inline G-only branch replaced by gEnd(force) (keeps the «Bị hại trong cung» fallback for an unflagged room death).
+- new test row **G10** in coop-thin-g (default on, NOG10 skips): forced «Ban hoa» on the host in her context → host queue + his person untouched, store flagged; her phone shows «Duyên cung lỡ hẹn» → Chuyển kiếp → new life (trace `end play`).
+| before | after |
+|---|---|
+| ending in her week end: flagged (gWk) | same |
+| ending in her context elsewhere (buổi step, tuyển tú day, intent): played on HOST device, her seat dead + blank | flagged; plays on HER phone |
+| S.dead arriving by patch mid-week: never played (onWeek needed !wasDead) | gEnd plays it at the next render |
+DBG extras kept in coop-thin-g (DBG=1 only): flagged-ending trace lines, friend entry, dead-seat dump.
+
+
+### 2nd ROOT found on LIVE 016a8c7c runs (GAME, law 3): her tuyển tú day card behind world cards — cbf1891e
+g4 G6 failed 3/6 runs: her Q = [«Lễ Phật đản», «Ngự giá tuần du», «Thái hậu» (Điện tuyển, pid selxD)] with the selection scene (.kscn-focus «Hoàng thượng») up:
+the scene holds every non-scene card hidden (jdayq gate c), and her scene card came as a part-D card PUSHED to the end (gSync) → blank screen, days stuck.
+Solo puts that card at the HEAD (jselxday:348 Q.unshift). Fix: jcoopthin gSync unshifts a part-D card with pid selxD / kc2Sel (ONE ORDER with solo).
+Bots (test only): G6 plays the scene's own head card first (shared clear, one step), reads her store after; qwait-copy case 3 keeps her card when no face wait starts.
+
+### Gates
+| gate (local wrangler :8787, THINMAX 13; Fold host + iPad guest) | result on cbf1891e (unless noted) |
+|---|---|
+| coop/worker npm test | ALL OK (7ee15b5c; Worker unchanged since) |
+| coop-range-scan / identity | PASS / PASS |
+| one-core-guard | PASS (0 fails) |
+| undef-scan | only LIVE's own `BLG` (as seat 2) |
+| coop-house-unit / keymove | 52/52 / 11/12 (= LIVE) |
+| coop-thin-g g4 (swap 0, WEEKS=4, + G10) | **27/27** (e76813e8: 26/26 ×3; G6 5/5 in WEEKS=0 runs after cbf1891e) |
+| coop-thin-g g4s (swap 1) | **26/26** |
+| coop-week-wait SWAP0 | **34/34** |
+| coop-week-wait SWAP1 | run 1 22/34 (host stuck on a «Lễ Phật đản» world card shown as kit plaques: bot tapped «✓ Chọn» .kpk-gob 2300× without closing it — see OPEN) · run 2 **33/34** (C «room then steps a week» 300 s bound, the same row passed on rerun in SWAP0 and in every run on 7ee15b5c) |
+| coop-presence-reload | 34/35 (R2, seat 2's known flake) → rerun **35/35** |
+| qwait-copy | **7/7** ×3 |
+| coop-e2e COOP_B_BANHOA=1 COOP_B_ORIGIN=tt | **143/143** (2 of 5 runs 142/143: «after rejoin same world» R#n.evc/ewc.902 `{}` vs undefined = LC44's known LIVE row) |
+| quickcheck --runs 5 (self, vs LIVE 016a8c7c) | perf PASS (render 262/274 ms, tab 538/537, buổi 2054/4013, tasks>200ms 42/39) · core gate G4 95-next-dead FIX-6 FAIL 2 inside QC → next-dead alone **8/8 PASS** · rerun: perf PASS (render 285/292, tab 600/548, buổi 1983/2555) · next-dead FIX-6 FAIL 4 → **QUICKCHECK FAIL (core gate)** |
+
+### OPEN (for the reviewer / next seat)
+1. week-wait SWAP1 run 1: a «Lễ Phật đản» world card on the HOST (his own local card) drawn as kit plaques on .kfoc; the shared bot step 4c clicks the
+   ✓ «Chọn» chip (.kpk-gob) again and again, the card never resolves (kpkN 2339). Seen once in 2 runs (the Phật đản window is date-random). Not looked
+   into further (context). Check: is the chip enabled for an option she cannot pay (bạc) = a dead button (law 3), or does the bot need to lift a plaque first.
+2. coop-e2e «after rejoin same world» evc/ewc `{}` vs missing on her pid 902 — LC44 LIVE row, flaky (2/5).
+3. **BLOCKER for RV: quickcheck core gate G4 95-next-dead (dev/test/next-dead.js, SOLO) flakes on the BRANCH, not on LIVE.** Failing rows: «B stale S.mg
+   with no mini-game on screen → healed within 2000+ ms» + «then Sang buổi turns» (fold and/or ipad: mg stays true, next disabled). Tally (alone, root
+   index.html of each sha served like QC): LIVE 016a8c7c **5/5 PASS** · d1eca1df (seat 2, before seat 3) 1 FAIL / 3 · 7d0d1de4 PASS 1/1 · e76813e8 1 FAIL / 3 ·
+   7ee15b5c FAIL 1/1 · cbf1891e PASS 3/3 alone, FAIL in both QC runs. → pre-existing in the thin-g stack (not the seat-3 end / order fixes, which are
+   CW.on-only). Suspect: the branch's jdayq edits (week-wait dqHoldC at dqPull / act-hold sites, qWait in dqQHidden) delaying the jdayq stale-S.mg wake
+   (BAL.dayq.wake). Next seat: `git diff origin/main -- dev/build/jdayq.js`, run `node dev/test/next-dead.js index.html` ×5 per change.
+Part H stays unbuilt. Worker deploy at land: THINMAX 13 + presence + ranges (coop/worker/**).
+
+## ROLLOVER HANDOVER (seat 3, 30/11 ~19:30Z; ctx ≈ 38 % ≥ START 3 % + 35 %, the next fix is a fresh dig) — the COORDINATOR opens seat 4
+Branch review/coop-thin-g-relive-r1 **cbf1891e** (pushed). NOT RV READY: OPEN 3 (next-dead flake, branch-only) must be cured first, then quickcheck
+`bash dev/tools/quickcheck.sh <sha> --runs 5` (self; B-QC queue is hours), rerun coop-week-wait SWAP1 ×2 (OPEN 1 Lễ Phật plaques), then RV READY → B-RV-4
+session_01N1tNP4PjXEUK2NXEYSTqpz + FOREMAN B session_01N1tNP4xbhZ7FChxNy4RCDN. Setup as seat 2 (worktree, `cd coop/worker && npm install && npx wrangler dev --local
+--port 8787 --ip 127.0.0.1`, `bash dev/site/build_site.sh`); one browser test at a time (coop tests flake under load); a gate chain script =
+run each gate with `timeout 3600` and grep ^ok/^FAIL. Merge newest LIVE first (plain `git merge origin/main`; assemble.py conflict = LIVE list + 'jbalpr.js' after 'jbal.js').
