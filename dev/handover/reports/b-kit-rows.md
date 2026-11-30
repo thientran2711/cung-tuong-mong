@@ -104,3 +104,31 @@ Host notes: jmaidacc «Gạt đi» x uses chanceW «khả năng thấp» (law 7:
 5. Tell E2 hosts (e-n2-night): nfch needs nothing more (act:1 + o.x line → face Thành · Bại · Kèm). Tell the N7 maid successor: PEND cards with `who:pServ(s)` and x-only options get Được / Mất / Kèm + speaker face + name from the kit; fix jmaidacc chanceW → word(p).
 Scratch (not in git): worktree /home/user/wt/kr3, scratch merge /home/user/wt/kr3m (r3 + maid-accuse, local only), scripts /home/user/wt/kr3s (reg.sh, probe*.js).
 
+
+## r4 — B-KIT-ROWS-4 (kit keeper; session_01N1tNP3KVjvYeuK9RHggtNZ; depth 3; START_CTX ≈ 4 % of the 1M window (get_session reads 0; own estimate))
+PRIORITY #1 CHECK: OD 27/11 ~01:40Z/~02:15Z (thẻ lụa, 4 grades ngà/bạc/vàng/ngọc) + law 2/3/10/11 | main 1a63f5e8: jkpick KK56 sort, jfocus kitFaceOf/faceHTML, j19 kNwMk/kNwMkDom (.knw), jkstage K-SPK-FACE, jkhand | review/*: kit-tier-rows-rvb2 f8309df7 (merged), e-n15-phuc 24c45bfb (jcard CDC / cdLine, read only), ev-speech-r2/r3, kit-perf-recalc (keeper OK) | claims: FOREMAN_B_STATUS 11:50Z (this seat).
+KIT CHECK: reuses kitPick plaque face (faceHTML/kitFaceOf), kit .knw join, KK53 silk tokens, kitRows, kitNameRank faces row, kitHandLay Tốn-only face (.khton). New kit part: §98.21 kitSilkCard (requested, KIT_REQUESTS L173 (2)).
+
+Branch **review/kit-tier-rows-r3 e6b7942b** (code e5c93297) = r3 98cc09ee + review/kit-tier-rows-rvb2 f8309df7 + LIVE origin/main 1a63f5e8 (jdf merge: TALK-MERGE set order + §98.20b kitFaceOf face kept; CHANGE union; built files rebuilt; origin/main ancestor ✓) + r4.
+
+### What r4 changed
+1. OPEN REGRESSION fixed (badge-hand iPad 4/17): the Tốn-only face `.khton` keeps the LIVE height rule (grows only when its Tốn line leaves the card; the r3 «any spill» grow stood the lifted row 12 px higher). Every path that opens the enlarged card (tap kitHandLift, a host / test calling kitHandPlate) gives the row its Tốn-only face first. Kho bài
+2. Event stage + enlarged card: while a card is up the stage speaker row (K-SPK-FACE) steps aside (`.khup` on the dialog, jkstage CSS), drop brings face + name back — kit-hand-clip iPad = LIVE PASS, Fold by 15 px (LIVE by 47, pre-existing FAIL on the test's direct kitHandPlate path).
+3. Hand face (r3 full faces Tốn·Được·Mất·Kèm): ONE label column (grid, X05) + gain green / loss red on the face (X01, a .kdup copy kept dim ink). kit-std-scan X05 reads layout x on the rotated fan (screen x grew row by row with the tilt).
+4. E2-N1-RIVAL-3 #1 KK56 r2 `kitPickOrder` (KIT §98.20c): one Nhẹ · Vừa · Nặng set together nhẹ→vừa→nặng, locked tier dimmed IN PLACE; enabled-first sorts the sets.
+5. E2-N1-RIVAL-3 #2 K-FACE-WAYS (KIT §98.20d): `kitFaceOf().ways` from Ghi chú «ra một trong: …» / «(way)» → face row «Ra một trong» / «Ghi chú»; jdf both builders + jkpcard copy `ways`.
+6. B-RV-2 note a K-MK-NOWRAP: the kit `.knw` join (kNwMkDom) now runs on every option card (kitOptFinal) + kNwMk on the plaque face. (A new `.kmk` part was tried and dropped: `.kmk` is already kitMark.) Note b: kit-tier-rows.js stills wait past the first-load screen (looked at: Fold P7 + iPad P12 faces visible).
+7. §98.21 `kitSilkCard` / `kitSilkCards` (jkpick; KIT.md + kit page sample + KIT_REQUESTS r4 rows): thẻ lụa face, grade = frame tone (Phàm ngà · Lương bạc · Thượng vàng · Tuyệt ngọc), family ink seal (Công/Thủ/Thời cơ/Hộ mệnh/Ân tình), tag Một lần / Thường trực (double border), place chip, host rows + foot. Grid ≥ 300 px columns: Fold 1 col, iPad 2 (looked at both, in a real Q modal).
+8. Test `dev/test/kit-r4.js` (K1 set order · K2 .knw · K3 ways · K4 silk card), Fold + iPad 18/18 PASS.
+
+### Gates (e5c93297 vs LIVE 1a63f5e8)
+badge-hand Fold+iPad ALL PASS (r3 98cc09ee iPad FAIL 4/17) · kit-hand PASS · kit-face-r3 ALL PASS · kit-tier-rows Fold+iPad ALL PASS · kit-pick Fold+iPad ALL PASS · kit-r4 18/18 · kit-std-scan r3 16 = LIVE 16 (same X06 court-tab bare odds word + X08 «Trong cung: Chương 1…» ellipsis, pre-existing) · kit-hand-clip: LIVE FAIL 1 (fold by 47) → r4 FAIL 1 (fold by 15, iPad PASS) — pre-existing on the test's direct path, better than LIVE · quickcheck A/B: B-QC running on 322f3cc3 (~13:15Z; later commits CSS + one class toggle).
+
+### HANDOVER r5 (next kit seat; Foreman B opens it)
+1. Read B-QC's verdict line for 322f3cc3 (FOREMAN_B_STATUS); if FAIL → fix before B-RV.
+2. Host wiring (not kit): E2-N15 jcard `cdLine` / `cdHmAsk` → `kitSilkCards` (fields per KIT §98.21); E2-N1-RIVAL-3 un-skip O1/P1 in e2-n1-rival-face.js on base e6b7942b.
+3. Open (law-level, MAIN): EV-SPEECH-3 story clamp ruling (MAIN_STATUS 11:55Z); kit-perf-recalc KIT READY after its restack.
+4. Pre-existing, not this unit: kit-hand-clip Fold 15 px on the direct-plate path; kit-std-scan court tab X06/X08.
+Scratch (not in git): worktree /home/user/wt/kr4, scripts + shots /home/user/wt/kr4s (probe*.js, clipprobe.js, live.html, liveroot/).
+
+KIT READY: review/kit-tier-rows-r3 e6b7942b (code e5c93297) FOR B-RV-2 / MAIN 216.
