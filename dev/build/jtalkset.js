@@ -35,6 +35,10 @@ function decorate(p,A){if(!Array.isArray(A)||!A.length)return A;const kind=p&&p.
 TS.decorate=decorate;
 const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);if(!TS.on||(typeof DOOR==="object"&&DOOR&&DOOR.raw>0))return A;try{return decorate(p,A)}catch(e){console.error("jtalkset",e);return A}};
 window.talkOpts=talkOpts;
-/* the title of a button: «<việc> · <tier>» — the tier word in its own node, so every reader of the plain name (dfBtnTitle, kitOptPic) reads the name */
-TS.title=a=>a&&a.tsw?`${a.n}<span class="ktw"> · ${a.tsw}</span>`:(a?a.n:"");
+/* the title of a button: «<việc> · <tier>» in plain text — the SAME title form as the kit tier rows of a ONE door (jone tierRows «<way> · <tier>»);
+   RV-214 r1 item 4 (law 9): no own span / class (the r1 «ktw» part is gone); readers of the bare name strip the tier word (TS.bare) */
+TS.title=a=>a&&a.tsw?`${a.n} · ${a.tsw}`:(a?a.n:"");
+TS.bare=n=>String(n==null?"":n).replace(/ · (nhẹ|vừa|nặng)$/,"");
+/* the place of an option in the sets (focus view order, RV-214 r1 item 3): set index · tier; -1 = not in a set */
+TS.rank=(a,kind)=>{const r=TS.of(a,kind);if(!r)return -1;return SETS.findIndex(x=>x[0]===r.set)*3+ORD[r.tier]};
 })();

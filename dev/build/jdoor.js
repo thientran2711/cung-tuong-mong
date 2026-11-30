@@ -22,8 +22,8 @@ DOOR.HOST=/oán|ghen|thù|nghi|nắm|biết|đoán|khai/;/* hostility / knowledg
 DOOR.add=function(r){if(r&&r.k&&r.re&&!DOOR.T.some(x=>x.k===r.k))DOOR.T.push(r);return DOOR};
 /* the doors of the talk side (J1). n = the button; h = the line on top of the choice card; rep = the member whose picture / category the door shows */
 [{k:"talk",n:"Trò chuyện",kinds:["rival"],rep:"Hỏi han sức khỏe",h:"Chọn chuyện để nói với nàng.",
-  re:/^(Hỏi han sức khỏe|Khen tài nghệ nàng|Bàn tán về |Chia sẻ bí mật|Thử lòng|Cảnh báo nàng|Rỉ tai chuyện trong cung|Nương theo|Tạ lỗi|Nhún nhường|Nhắc lại ân xưa|Ghé chơi)/,solo:1/* TALK-MERGE (OD 30/11 ~01:41Z, law 2): the NHẸ talk of one flat set; «Ghé chơi» (same gain: nàng quý ngươi +) folds in */},
- {k:"hc",n:"Hầu chuyện",kinds:["hh"],rep:"Hỏi han sức khỏe",h:"Chọn chuyện để thưa với Hoàng hậu.",re:/^(Hỏi han sức khỏe|Khen tài nghệ nàng|Bàn tán về |Chia sẻ bí mật|Thử lòng|Cảnh báo nàng|Rỉ tai chuyện trong cung|Nương theo|Tạ lỗi|Nhún nhường|Nhắc lại ân xưa|Ghé chơi)/,solo:1/* TALK-MERGE MAIN 210 Q1: «Hầu chuyện» toward people above her (Hoàng hậu), «Trò chuyện» toward peers */},
+  re:/^(Hỏi han sức khỏe|Khen tài nghệ nàng|Bàn tán về |Chia sẻ bí mật|Cảnh báo nàng|Rỉ tai chuyện trong cung|Nương theo|Tạ lỗi|Nhún nhường|Nhắc lại ân xưa|Ghé chơi)/,solo:1/* TALK-MERGE (OD 30/11 ~01:41Z, law 2): the NHẸ talk of one flat set; «Ghé chơi» (same gain: nàng quý ngươi +) folds in; «Thử lòng» (result = trust, never the pick here) → the «Dò la» matter P5 nhẹ (MAIN 211 ruling, RV-214 r1 item 2) */},
+ {k:"hc",n:"Hầu chuyện",kinds:["hh"],rep:"Hỏi han sức khỏe",h:"Chọn chuyện để thưa với Hoàng hậu.",re:/^(Hỏi han sức khỏe|Khen tài nghệ nàng|Bàn tán về |Chia sẻ bí mật|Cảnh báo nàng|Rỉ tai chuyện trong cung|Nương theo|Tạ lỗi|Nhún nhường|Nhắc lại ân xưa|Ghé chơi)/,solo:1/* TALK-MERGE MAIN 210 Q1: «Hầu chuyện» toward people above her (Hoàng hậu), «Trò chuyện» toward peers */},
  {k:"gh",n:"Giao hảo",kinds:["rival","hh"],rep:"Tặng quà",h:"Chọn cách kết thân với nàng.",
   re:/^(Kết giao|Tặng quà|Giúp đỡ nàng|Giúp chăm thú nuôi của nàng|Nhờ giúp đỡ|Mượn son phấn|Ghé chơi)/},
  /* TALK-MERGE (MAIN 210 Q2, law 2 «no tiers inside tiers»): the «Cùng chơi / Thách đấu» door is gone — its own matter, two flat buttons «Cùng chơi · nhẹ» «Thách đấu · vừa» (jtalkset) */
@@ -199,7 +199,7 @@ DOOR.road=function(){try{if(typeof isKc==="function"&&isKc())return"kc";if(typeo
    Card mode: PEND «door» {r:<rivals index>, k} takes its members from DOOR.cardM (jdf.js: the Hậu cung card buttons, each runs its old click path);
    the pop-up {i, k} takes the talk members (doorPick, as J1) + DOOR.more (jdf.js: her in-person acts, run through doAct). Two-way: DOOR.ofKey(k)
    = the door + tier of an ACT key, for her acts and NPC deeds alike (jagharm haDoor). Rows add no number (law 4): each row shows its old button's line. */
-[{k:"P5",n:"Dò la",cat:"muu-ke",kinds:["rival","hh","card"],rep:"Dò la",h:"Chọn cách dò la nàng.",re:/^(Dò la|Nghe lén câu chuyện)$/,acts:{a:["spy","bribe","bribel","spyk"]},hide:["a:spyk"]},
+[{k:"P5",n:"Dò la",cat:"muu-ke",kinds:["rival","hh","card"],rep:"Dò la",h:"Chọn cách dò la nàng.",re:/^(Dò la|Nghe lén câu chuyện|Thử lòng)$/,acts:{a:["spy","bribe","bribel","spyk"]}/* TALK-MERGE r2: «Thử lòng» joins nhẹ (MAIN 211) */,hide:["a:spyk"]},
  {k:"P6",n:"Khiêu khích",cat:"giao-thiep",kinds:["rival","hh"],rep:"Khiêu khích",h:"Chọn lời nói thẳng trước mặt nàng.",re:/^(Khoe quà ngự ban|Khiêu khích|Trút giận|Hạ nhục)$/,acts:{},
   tiers:{"t:Khoe quà ngự ban":"nhẹ","t:Khiêu khích":"vừa","t:Trút giận":"vừa","t:Hạ nhục":"nặng"}},
  {k:"P7",n:"Hãm hại",cat:"hai-nguoi",kinds:["rival","hh","card"],rep:"Hạ độc",h:"Chọn mức và cách hãm hại nàng.",re:/^(Hạ độc|Ngáng chân|Đẩy xuống hồ sen)$/,

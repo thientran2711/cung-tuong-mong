@@ -125,3 +125,25 @@ Branch review/talk-merge = LIVE 98d3566b + 3 commits. Done: steps 1–3. Left: R
 3. ORDER on Fold focus: row 1 «Cùng chơi · nhẹ | Thách đấu · vừa | Chào hỏi · nhẹ», talk set on row 2. Lead: jdf.js dfActs builds tiles from the popCard DOM buttons per pcard group; the pcard / kit grid order (kitOptTier «S first») re-flows. Make dfActs (or the pcard group) keep TS order: sort `acts` by TS set index then tier (TS.of on the option `o`).
 4. KIT law 9: KIT.md part «FLAT TIER SET TITLE» + span class ktw need Foreman B's sign-off → send a KIT REQUEST to Foreman B (or B's OK) before re-review.
 role-parity: RV-214 is running it.
+
+## TALK-MERGE-2 (successor, session_018GAZkBqzHkcDULJR3xk2dK) — r2 fix of the RV-214 r1 FAIL list
+PRIORITY #1 CHECK ('talk-merge'): OD 1 (L2896) | ledger 0 | claims 5 | main 0 | review/* 1 (review/talk-merge 219288a3) | archive 0
+KIT CHECK: existing kit only — act-card Tốn row (kitParse «tốn:» pieces «<stat> -n», as jpoison «Kim bạc thử độc -1»), tier title in the plain form of jone tierRows «<way> · <tier>». No new part; the r1 «ktw» span + KIT.md part are removed.
+START_CTX: ~3 % of 1M (own estimate; get_session reads 0). Roll at 43 % (+40 %, OD L2901), ceiling 60 %.
+
+| # | RV-214 r1 item | fix (file) | after (in-page face, Fold 755x1000) |
+|---|---|---|---|
+| 1 | hidden cost on the ONE face (law 3; MAIN 212 ruling: list every real cost of the tier's members) | jone.js `costP/costX` + optLine wrapper: the ONE face = the picked way's own fields (as before) + each other open way's cost it does not share, «<way>: <cost>», + a chest piece «Món trong rương -1» for a way that gives a piece; written as kit «tốn:» pieces → the kit Tốn row. Read from the ways (their c, their «chọn món trong rương» line), no number typed. Whole family (law 11): every ONE door whose ways differ in cost — gh, tq, P5 (when ONE), servant sj (probe cost.js) | «Giúp đỡ nàng · vừa» Tốn 1 khắc · Bạc 20 (talk way picked) / Tốn 1 khắc · 2 khắc · Giúp đỡ nàng: Bạc 20 (pet way picked) · «Tặng quà · nặng» Tốn 1 khắc · Món trong rương 1. Focus tiles carry the same (dfActs ton) |
+| 2 | NHẸ Được = union of every way («… ++ · +++») | jone.js: a ONE door with no way open now shows the way it WOULD run (own line, locked with the why), never the union. jdoor.js + jone.js: «Thử lòng» out of talk / hc, into P5 «Dò la» nhẹ (MAIN 211) | NHẸ face = one variant: «Hỏi han sức khỏe: thiện cảm +» / «Ghé chơi: quý ++» / «Chia sẻ bí mật: quý ++» … no «+++». Band question (kit marks put 7 / 10 / 12 in one «++» band) sent to MAIN 212 |
+| 3 | Fold focus order (play set before the talk set) | jdf.js dfActs: set buttons first in TS order (set · nhẹ→vừa→nặng), others after in card order (TS.rank) | tiles «Trò chuyện · nhẹ | Giúp đỡ nàng · vừa | Tặng quà · nặng | Mượn son phấn · nhẹ | Nhờ giúp đỡ · vừa | Cùng chơi · nhẹ | Thách đấu · vừa | Khiêu khích | Kết giao» |
+| 4 | KIT law 9 (worker-written KIT.md part + class ktw) | jtalkset.js TS.title = plain «<việc> · <tier>» (the jone tierRows title form); TS.bare for readers of the bare name (dfActs eng/pic); dev/kit/KIT.md back to LIVE (part removed) | no ktw in code / KIT.md |
+
+### r2 checks
+- dev/test/door-onetap.js on the build: **PASS**, 0 page errors; doors 10253, picks 123480, real taps 17 (dola hc talk gh tq P5 P6 P8 P7 sj P10 P11 P13 P9 P14 P13r). «Thử lòng» is now picked (P5 nhẹ). «dominated» list: talk|Khen tài nghệ nàng (a rolled topic; another open way always reads a better word), hs-thaiy|Tĩnh dưỡng (not this slice) — listed for MAIN, not a FAIL.
+- Real taps (Playwright mouse on the pop-up card buttons, index.html, consort life «cao», visit at home as RV-214's method), Fold 755x1000 + iPad 1180x820, 0 page errors both:
+  «Giúp đỡ nàng ta · vừa» face Tốn 1 khắc · Bạc 20 → ran «Giúp đỡ nàng» (gh) · «Tặng quà · nặng» face Tốn 1 khắc · Món trong rương 1 → ran «Tặng quà» (tq), the gift picker opens · «Trò chuyện · nhẹ» face «Ghé chơi: nàng quý ta +» → ran «Ghé chơi» (talk). iPad HH pop-up: «Hầu chuyện · nhẹ | Cùng chơi · nhẹ | Thách đấu · vừa | Xin son phấn · nhẹ | Nhờ giúp đỡ · vừa | Xin Hoàng hậu che chở …».
+  Stills (outside git): /home/user/wt/talk-shots2/{fold,ipad}-*-{1face,2after}.png. Tools: /home/user/wt/talk-tools/{face.js,gh.js,cost.js,tap.js}.
+- In-page faces with a pet (gh.js, 8 turns): pet way picked → «Giúp đỡ nàng · vừa» Tốn 1 khắc · 2 khắc · Giúp đỡ nàng: Bạc 20; talk way picked → Tốn 1 khắc · Bạc 20. Focus tiles every turn: «Trò chuyện · nhẹ | Giúp đỡ nàng · vừa | Tặng quà · nặng | Mượn son phấn · nhẹ | Nhờ giúp đỡ · vừa | Cùng chơi · nhẹ | Thách đấu · vừa | Khiêu khích (| Kết giao)».
+- Pop-up card (not the focus view) still lays cards out by size on both devices (Cùng chơi / Thách đấu before Mượn son phấn): r1 finding 1 → Foreman B (MAIN 211 ruling 3), not this seat.
+- OPEN for MAIN 212 (sent 30/11 ~04:05Z): law 2 «Được words rise» — kit marks put NHẸ 4–9 / VỪA 10 / NẶNG 12 in one «++» band; faces now read NHẸ «+»/«++» ≤ VỪA «++» = NẶNG «++». A visible rise needs a BAL band retune (talk / gift economy) — MAIN rec asked.
+- role-parity.test.js: running (index.html), result below when done.

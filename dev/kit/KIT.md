@@ -5365,10 +5365,3 @@ ONE rule for every veil type (law 11): while anything covers the stage — scene
 - **§106.2 WRITE ONLY ON CHANGE** — `kitSetCss(el, css)` / `kitSetData(el, {k:v})`: every placement loop writes style / data-* only when the value changes. (Cause found: `el.style.cssText !== css` was ALWAYS true — the browser reads cssText back as «left: 12.3px; …» — and data-* were rewritten every pass; an equal write is still a DOM mutation, so the seal loop and the mark loop woke each other through their MutationObservers at frame rate, ≈ 24 writes / s on her iPad, with or without a veil.)
 - **§106.3 STILL BOX** — `kitStillRect(fig)`: the marks beside a swaying figure (mood seal, her mark, bubbles: `kmmBox`, `kfsBox`) are placed from the figure's RESTING layout box, never its swaying box (they stepped after the sway 0.1–4 px at random moments).
 Test: `dev/test/veil-freeze.js` (9 veil types × Fold 755x1000 + iPad 1180x820: distinct frames of the game under the veil, DOM mutations under it / 10 s, running animations under it, parts left in view stay alive, resume after close; no-veil seal writes / 10 s; still box = box without sway). LIVE be5d963e FAILS it (20 FAIL).
-
-### FLAT TIER SET TITLE «<việc> · nhẹ|vừa|nặng» (TALK-MERGE, MAIN 210, OD 30/11 ~01:41Z law 2) — `dev/build/jtalkset.js` `TS`
-- ONE matter = ONE flat set of ≤ 3 buttons, one per tier. The table `TS.SETS` (set id, person kinds, [tier, door key | name RegExp]) is the ONE place a
-  button gets its tier; `TS.tierOf(name, kind)` is the reading for NPC parity (law 1).
-- Title: the pop-up card (`popCard` j15) writes `TS.title(a)` = `<name><span class="ktw"> · <tier></span>`; the tier word inherits the title ink (no own
-  style). The focus view tiles (`dfActs` jdf) carry `«<name> · <tier>»`; picture / mini-game lookups keep reading the bare name.
-- Order: the buttons of a set stand side by side nhẹ → vừa → nặng, sets first in table order (the card grid may still re-flow by card size).
