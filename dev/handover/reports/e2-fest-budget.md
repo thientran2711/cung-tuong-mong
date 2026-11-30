@@ -24,7 +24,8 @@ START_CTX ~3 % · depth 3.
 - dev/test/ffav-tap.js (real taps Fold 755x1000 + iPad 1180x820): Đoan ngọ Nặng → won → «đêm nay ngươi thị tẩm», Trùng cửu Vừa → straight favour outcome; pageErr 0 both.
 - dev/test/ffav-audit.js (NEW, law-3 audit of the changed door — act-audit's door crawl cannot reach a festival-day card): Fold 30 + 60 cases PASS, iPad 30 cases PASS, pageErr 0.
 - Find-ability (btn-count v2 path.js): n/a — the bundle adds no door/button to a panel; the favour card comes to her on the festival day.
-- Quickcheck ×5 vs LIVE 6d7126ea (core gates, old-save load + buổi, perf A/B): see QUICKCHECK line below.
+- QUICKCHECK ×5 vs LIVE 6d7126ea on 96002abe (2704 s, run alone): **FAIL — 1 core gate**: G4 92b-look-family, iPad only, 1 of 24 panels: «Tâm trạng · Ngươi» was covered by the life-start «Tiền truyện · Cung nữ được sủng hạnh · 1/4» card (Fold 25/25 PASS, page errors 0). Everything else PASS: old save from LIVE loads and plays a buổi; perf median of 5 new/live: render 273/236 ms, tab 542/419 ms, buổi 1665/1831 ms, tasks>200ms 33/30, open 2036/2157 ms.
+  My read (NOT verified): the bundle does not touch look-up panels, jevb emoBox or the life-start story card (files: jevc, jbalsp, jffav, jbalff, assemble.py); look-dedupe-fix already named a «late life-start reward stage» G4 flake. My A/B re-run of this one gate (LIVE vs bundle ×3) was blocked by the session's permission classifier, so this is unproven — the reviewer / Foreman should re-run `dev/tools/quickcheck.d/92b-look-family.sh` on LIVE and on the bundle before PASS.
 
 ## Robot (dev/measure/ffav-robot.js, final hook, 72 days per life)
 | | Fold 755x1000 | iPad 1180x820 |
