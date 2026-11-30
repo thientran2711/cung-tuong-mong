@@ -25,7 +25,7 @@ const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: 
     const i=rivals.indexOf(v),u0=used,lg0=S.logSeq||0,s0=window.PT&&PT.stat?PT.stat.sent:0;const seen=[];let taps=0;
     try{doAct(i,k);
      while(Q.length&&taps<6){const m=Q[0];seen.push(m.pid||m.t);let j=-1;const o=m.opts||[];
-      if(m.pid==="j70start")j=o.findIndex(x=>/^Ra tay ngay/.test(x.n));else if(m.pid==="roadpick"){j=o.findIndex(x=>x.n===(road==="direct"?"Làm như thường":road));if(j>=0&&o[j].off){row.skip="road off";break}}
+      if(m.pid==="j70start")j=o.findIndex(x=>/ngay, không đợi thời cơ$/.test(x.n));else if(m.pid==="roadpick"){j=o.findIndex(x=>x.n===(road==="direct"?"Làm như thường":road));if(j>=0&&o[j].off){row.skip="road off";break}}
       else break;/* the act's own result cards: the act ran */
       if(j<0)break;taps++;chooseM(j)}}finally{window.__j70off=0}
     const bm=seen.filter(x=>x==="j70start").length,rp=seen.filter(x=>x==="roadpick").length;

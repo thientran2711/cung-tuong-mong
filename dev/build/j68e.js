@@ -29,7 +29,7 @@ EV6("sickServant","serv",{a:["sv"],pp:()=>{const a=sv6();return a==null?null:{a0
   c6("Bắt làm tiếp",{w:{suc:2},r:[[X.A,-12]],k:[R6(`Đức ${balSg(BAL.eff.j68e.ducOk)}`)],ok:()=>{apply({duc:BAL.eff.j68e.ducOk});return `${X.A.n} gượng làm, trong lòng oán.`}})]});
 EV6("maidQuarrel","serv",{a:["sv","sv"],pp:()=>{const L=(S.staff||[]).filter(s=>s.sid!=null);if(L.length<2)return null;const a=pick(L),b=pick(L.filter(x=>x!==a));return{a0:a.sid,a1:b.sid}},w:C=>1.5,
  v:["{A} và {B} cãi nhau to ở sân sau, chỉ vì một tấm khăn tay ai cũng nhận là của mình.","{B} tố {A} ăn vụng điểm tâm dâng ngươi; {A} khóc lóc kêu oan.","{A} và {B} giành nhau phần trực đêm gần lò sưởi, suýt xô xát.","Lời qua tiếng lại giữa {A} và {B} về chuyện ai được ngươi thưởng nhiều hơn đã lan ra ngoài cung."],
- o:X=>[c6(`Xử nghiêng về ${X.A.n}`,{r:[[X.A,8],[X.B,-10]]}),c6(`Xử nghiêng về ${X.B.n}`,{r:[[X.B,8],[X.A,-10]]}),
+ o:X=>[c6(`Phân xử nghiêng về ${X.A.n}`,{r:[[X.A,8],[X.B,-10]]}),c6(`Phân xử nghiêng về ${X.B.n}`,{r:[[X.B,8],[X.A,-10]]}),
   c6("Phạt cả hai, giữ phép",{w:{danh:1},r:[[X.A,-4],[X.B,-4]]}),
   c6("Hòa giải, mỗi người một phần",{c:{bac:-8},p:od(BAL.odb.j68e.odP_4+S.duc/3),r:[[X.A,4],[X.B,4]],lr:[[X.A,-3],[X.B,-3]],lt:[R6("cả hai vẫn ấm ức")]})]});
 EV6("strayCat","day",{a:[],pp:()=>({}),w:C=>C.sea==="Đông"?1.6:1,

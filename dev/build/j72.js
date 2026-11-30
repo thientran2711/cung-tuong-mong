@@ -185,7 +185,7 @@ function q72Why(x,X,st,o){if(S.dead)return"đã hết kiếp";if(Q.length)return
  if(!can(k))return (typeof whyTime==="function"&&whyTime(k))||(used+k>BAL.time.khac?"hết khắc":"Sức dưới "+(BAL.time.sucMin)+", cần nghỉ");if(c&&c.bac&&S.bac+c.bac<0)return `thiếu bạc (cần ${-c.bac})`;if(c&&c.suc&&S.suc+c.suc<5)return"Sức quá yếu";
  if(o&&o.t){try{if(!o.t(X))return q72Txt(o.tw||"không làm được",X)}catch(e){return"không làm được"}}return""}
 function q72Line(x,X,st,o){const s=o||st;const k=o?(o.k==null?1:o.k):st.k;const rolled=s.p!=null||(!o&&s.b<100);const od=rolled?q72Odds(o?o.p:st.b,s.sk,X):100;
- const cost=q72Fx(s.c).map(t=>t);cost.unshift(`${k} khắc`);if(s.cr)cost.push(q72Tok(X.A,-s.cr));if(s.crb&&X.B)cost.push(q72Tok(X.B,-s.crb))/* j72c: thiện cảm paid as the cost of an option */;
+ const cost=q72Fx(s.c).map(t=>t);cost.unshift(`${k} khắc`);if(s.cr)cost.push(q72Tok(X.A,-s.cr));if(s.crb&&X.B)cost.push(q72Tok(X.B,-s.crb))/* j72c: thiện cảm paid as the cost of an option */;if(s.cx){const t=typeof s.cx==="function"?s.cx(X):s.cx;if(t)cost.push(q72Txt(t,X))}/* j72c: a real piece she hands over */
  const w=q72Fx(s.w);if(s.r)w.push(q72Tok(X.A,s.r));if(s.rb&&X.B)w.push(q72Tok(X.B,s.rb));if(s.x)w.push(G72(q72Txt(s.x,X)));
  const nxt=o?(o.to==="ok"||(o.to==null&&x.st===X.T.s.length-1)?"xong việc":o.to==="fail"?"bỏ dở việc":"sang bước sau"):(x.st===X.T.s.length-1?"xong việc":"sang bước sau");w.push(G72(nxt));
  const l=q72Fx(s.l);if(s.lr)l.push(q72Tok(X.A,s.lr));if(s.lrb&&X.B)l.push(q72Tok(X.B,s.lrb));if(s.lx)l.push(R72(q72Txt(s.lx,X)));
