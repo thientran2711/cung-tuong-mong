@@ -121,7 +121,7 @@ if(typeof servAct==="function"){const s0=servAct;servAct=function(a,id){const s=
  F.push(f);let r;try{r=s0.apply(this,arguments)}finally{F.pop()}if(x){if((S.logSeq||0)!==s1)st("servAct");fin(x,f,q0)}return r}}
 /* Hoàng hậu's acts on a consort (Xử tội, Tịch thu, Ban thưởng, Ân xá, Khất bổng) */
 if(typeof empAct==="function"){const e0=empAct;empAct=function(i,k){const v=typeof rivals!=="undefined"?rivals[i]:null;if(!S||!isP(v))return e0.apply(this,arguments);
- const N={judge:"Xử tội",conf:"Tịch thu trang sức",reward:"Ban thưởng",pardon:"Ân xá",cutpay:"Khất bổng lộc"};
+ const N={judge:"Định tội theo chứng cứ",conf:"Tịch thu trang sức",reward:"Ban thưởng",pardon:"Ân xá",cutpay:"Khất bổng lộc"};
  const [x,f]=outer(v,"emp:"+v.id+":"+k,{n:`${N[k]||""} ${v.name}`.trim()});const q0=Q.slice(),s1=S.logSeq||0;
  F.push(f);let r;try{r=e0.apply(this,arguments)}finally{F.pop()}if(x){if((S.logSeq||0)!==s1)st("empAct");fin(x,f,q0)}return r}}
 /* pillow slander (j8 night2 «Thì thầm nói xấu» / jagemp pillowNpc): the verdict + ONE plain sentence in her Sổ ghi */
