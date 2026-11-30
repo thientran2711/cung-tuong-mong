@@ -325,7 +325,7 @@ function taintItem(p,ix,tk){const e=p.inv[ix],T=TAINT[tk];if(!e||!T||!T.on.inclu
  const e2=p.inv.find(x=>x===e);if(!e2)return"";if(T.c)ap(p,{bac:-T.c,duc:BAL.eff.j8.taintDuc});else ap(p,{duc:BAL.eff.j8.taintDuc});e2.t=tk;e2.by=key(p);p.schemes=(p.schemes||0)+1;return `${NMc(p)} lén ${T.n} vào ${iname(e2)}. `}
 /* receiving: people's tastes */
 function giftVal(it,r){const base=it.gv||Math.round(it.pr/12)+2;/* items without a tg list (jeitem home pieces) like no one (title-sys2 fix: the gift bag threw) */if(!Array.isArray(it.tg))it=Object.assign({},it,{tg:[]});const like=r==="emp"?(it.tg.includes("emp")||((it.k==="nghien"||it.k==="dancoc")&&(has("trongtai")||has("chamchinh")))):r==="th"?it.tg.includes("th"):r&&r.queen?it.tg.includes("hh"):it.tg.includes("rv");return like?base:Math.round(base/3)}
-function giftRel(it,r){return giftVal(it,r)+BAL.eff.j8.giftRelPlus}/* ONE gift regard number (law 4) */
+function giftRel(it,r){const g=giftVal(it,r)+BAL.eff.j8.giftRelPlus;/* TALK-MERGE r2 (MAIN 212, law 2): a gift between consorts = NẶNG of the talk set — at least BAL.ts.talk.rel.nang (her and every NPC, law 1); gifts to Hoàng thượng / Thái hậu unchanged */return r&&typeof r==="object"&&(r===S||(Array.isArray(rivals)&&rivals.includes(r)))&&BAL.ts&&BAL.ts.talk?Math.max(g,BAL.ts.talk.rel.nang):g}/* ONE gift regard number (law 4) */
 /* d-giftin-like (law 1 mirror of d19 jrcv): what the GIVER gains when the receiver KEEPS a gift = {r: relAdd liking, hh: the giver's hh}.
    ONE reader for giveTo (her / an NPC giving) and every NPC→her gift card (PEND.giftin / pgin): the card carries it as pp.kg and pays it only on
    her keeping answer (Nhận · Thái y finds nothing); «Trả lại quà» pays only go_2, a found taint only the evidence. Old saved cards have no kg
