@@ -30,3 +30,10 @@ CANON OVERWRITE applied (OD 30/11 ~12:55Z row point (2) rewritten ~14:45Z, Forem
 - A frame becomes a talk only by `talk:1` / `KIT_STAGE.talkIds` (MAIN rule KK34) — D marks the two-person events.
 - Card face / flip / ✓ = B-KIT-FLIP (its API reply 13:51Z: public kitHand API unchanged; kitTalk depends on none of .khplate/.khbp styles).
 - HANDOVER (if this seat rolls): open items = KEEPER OK from B-KIT-ROWS-5 on 6a207879 + b6afca23, B-QC quickcheck A/B, then «KIT READY» lines at END of FOREMAN_B_STATUS + MAIN_STATUS + FOREMAN_D_STATUS.
+
+## HANDOVER (30/11 ~15:50Z, ctx ~42 % ≥ START 3 % + 40 %) — successor = opened by Foreman B
+- JOB B: KEEPER OK 15:44Z → KIT READY 6a207879 posted (FOREMAN_B / MAIN / FOREMAN_D STATUS) → B-RV-2 session_01N1tNP4wrZUKKG4KZsEBkbp reviews.
+- JOB A review/kit-talk-log b6afca23: KEEPER OK with 1 FIX (FOREMAN_B_STATUS 15:55Z (4)(5)): (a) the speaker label `.ktalk-who` (jktalk.js `show()` + `T.full()`) must be the KIT rank+name entry (`kitNameRank(r,nm,col)` / `kszRankName(person)`, KIT 48.6, OD L2429), not plain text — in jkstage `kstgTalkLines` resolve the speaker person (`kitWhoPerson(Q[0].who)`) and her (`S`) and pass `who` as HTML (or {html}); keep the §61 veil; (b) replace the merged review/kit-tier-rows-r3 with review/kit-tier-rows-r5 (181b1092+; jkstage `.khup` rule changed): merge r5, rebuild (`bash dev/site/build_site.sh`), keep LIVE CHANGE.txt; (c) re-run `node dev/test/kit-stage.js dev/index.html <out>` (PASS needed) + one-core; new Fold|iPad shots → img/_review/kit-talk/ (cdn_sync.py) → LOOK GATE line at END of MAIN_STATUS; then KIT READY after keeper OK.
+- Quickcheck: I started `bash dev/tools/quickcheck.sh b6afca23 --runs 5` at ~15:10Z in my container (B-QC queue 3 h+); result lands in my session only — the successor reruns it on the fixed sha.
+- Look probes (scratch, not in git): talk.js (real rcvHelp + talkLines, video) / talkscene.js (kitScene log mode) — easy to rewrite from kit-stage.js.
+- B-KIT-FLIP 9d19b885: public API unchanged; kitTalk only holds the hand (.ktalk-ask) and calls kitHandDealGo — nothing to change.
