@@ -216,7 +216,7 @@ function evidenceOf(p){if(!S||!p||p===S)return null;evdSync();const L=((S.evd||{
 function pieceFold(L,f){const M=new Map();for(const e of L||[]){const k=f?f(e):e;if(M.has(k))M.get(k)[1]++;else M.set(k,[e,1])}return [...M.values()]}
 function pieceN(t,n){return n>1?`${t} (${n} món)`:t}
 /* run an evidence act from the evidence card (closes that card first) */
-function evidenceDo(id,k){const v=RV(id);if(!v||!S||S.dead)return;if(Q.length&&Q[0]&&Q[0].evd){Q.shift();showModal()}if(Q.length)return;const i=rivals.indexOf(v);
+function evidenceDo(id,k){const v=RV(id);if(!v||!S||S.dead)return;{const m=/^__ev(\d)$/.exec(String(k||""));if(m){const C=typeof EVDOOR==="object"&&EVDOOR.cur;const r=C&&C.v===v.id&&C.rows[+m[1]];if(r&&!r.off&&r.go){if(Q.length&&Q[0]&&Q[0].evd){Q.shift();showModal()}r.go()}return}}/* D-EVID-DOOR: a row of the one door «Chứng cứ» */if(Q.length&&Q[0]&&Q[0].evd){Q.shift();showModal()}if(Q.length)return;const i=rivals.indexOf(v);
  if(k==="kt"){S.ktPick=v.id;if(S.place==="tn"){render();return}goTo("tn");return}
  if(k==="judge"){empAct(i,"judge");return}doAct(i,k)}
 function evidenceHeldOnMe(){return liveRivals(true).filter(v=>(v.evm&&v.evm.me)>0).map(v=>({who:j78Ref(v),count:v.evm.me}))}
