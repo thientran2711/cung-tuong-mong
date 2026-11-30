@@ -10,7 +10,7 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
  await p.goto(URL,{waitUntil:'domcontentloaded'});for(let i=0;i<300;i++){if(await p.evaluate(()=>typeof start==='function'&&!!window.__ctmBuilt).catch(()=>false))break;await sleep(300)}
  await p.evaluate(()=>{window.__bot=1;window.__awoff=1;localStorage.clear();SLOT=4;document.getElementById('title').hidden=true;window.__nlInner=1;start();for(let i=0;i<60&&isSrv();i++)start();window.__nlInner=0;quiet=false})
  await p.evaluate(()=>{document.querySelectorAll('#kroul,#kroulw,#kload,#kboot,#klife,.kroul,.kmov').forEach(e=>e.remove());Q.length=0;try{closeModal()}catch(e){}render()});
- const R=await p.evaluate((MUT)=>{const out=[];const ok=(c,m)=>out.push([!!c,m]);const r0=Math.random;Q.length=0;
+ const R=await p.evaluate(async(MUT)=>{const out=[];const ok=(c,m)=>out.push([!!c,m]);const r0=Math.random;Q.length=0;
   if(MUT){window.chTierAt=function(t,c){return chTier(t,c)}}
   const L=liveRivals(true).filter(x=>!x.queen);
   const clean=x=>{x.wrongs=[];x.dw=0;x.schemes=0;x.dws=0;x.dkeys=[];x.ev=0;x.evc={};x.ewc={};x.evq={};x.wsee={};x.punWk=null;x.punR=null;x.confined=0;x.mercy=1;x.nheWk=[];x.punDefer=null;x.preg=0;x.fake=0;x.coldLife=0;
@@ -67,13 +67,40 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
    ok(!chLiteWhy(q,"vua").some(x=>/ghế/.test(x))&&chSeatLoss(q,"vua")===""&&chSeatLoss(q2,"vua")==="mất ghế Hoàng hậu"&&chSeatLoss(q2,"nang")==="mất ghế Hoàng hậu"&&chSeatLoss({rank:3},"nang")==="",
     `seat loss: punished today «${chLiteWhy(q,"vua").join("; ")}» + seat «${chSeatLoss(q,"vua")}» · not punished «${chSeatLoss(q2,"vua")}»`)}
   /* rv r1 F2: with a Hoàng hậu sitting, Tố giác goes to her (Trình Hoàng hậu); a miss there says Mất + Vì sao too (no phản tọa on that road) */
-  reset();{const Qn=rivals[0];Qn.queen=true;Qn.rank=6;Qn.alive=true;Qn.out=false;const A=L.find(x=>x!==Qn)||L[1];S.rank=3;A.rank=3;give(S,A,"hd",chNeed(A,"hd"));const road=chTo(S,A);const s0=snap(S);ACCT.last="";lose(()=>ACT.accuse.f(S,A));const r=T(ACCT.last);
-   ok(road==="trinhhh"&&/Mất: Đức -\d+, Danh -\d+, Hoàng hậu quý ngươi -\d+/.test(r)&&/Vì sao: Hoàng hậu không tin lời tố \(khả năng /.test(r)&&!/phản tọa/.test(r)&&fell(s0,snap(S))==="none",`queen-road miss: «${r.slice(0,230)}»`);Qn.queen=false}
+  reset();{const Qn=rivals[0];Qn.queen=true;Qn.rank=6;Qn.alive=true;Qn.out=false;const A=L.find(x=>x!==Qn)||L[1];S.rank=3;A.rank=3;give(S,A,"hd",chNeed(A,"hd"));affAdd(Qn,S,40);const road=chTo(S,A);const s0=snap(S);const h0=Math.round(aff(Qn,S));ACCT.last="";lose(()=>ACT.accuse.f(S,A));const r=T(ACCT.last);const dh=Math.round(aff(Qn,S))-h0/* measured: the item is there iff her regard really moved (it has its own floor on this road) */;
+   ok(road==="trinhhh"&&/Mất: Đức -\d+, Danh -\d+/.test(r)&&(dh?r.includes(`Hoàng hậu quý ngươi ${dh}`):!/Hoàng hậu quý/.test(r))&&/Vì sao: Hoàng hậu không tin lời tố \(khả năng /.test(r)&&!/phản tọa/.test(r)&&fell(s0,snap(S))==="none",`queen-road miss (regard ${h0} → ${h0+dh}): «${r.slice(0,230)}»`);Qn.queen=false}
   /* rv r3-1: her Hoàng hậu regard already at the floor → it does not move → «Tố hụt» names no Hoàng hậu item (never a typed −5) */
   reset();{const Qn=rivals[0];Qn.queen=true;Qn.rank=6;Qn.alive=true;Qn.out=false;const A=L.find(x=>x!==Qn)||L[1];S.rank=3;A.rank=3;give(S,A,"hd",chNeed(A,"hd"));
    const R=BAL.linkRange.rl;affAdd(Qn,S,-999);const h0=aff(Qn,S);ACCT.last="";lose(()=>ACT.accuse.f(S,A));const h1=aff(Qn,S);const r=T(ACCT.last);
-   ok(h1===h0&&/^Tố hụt — Mất: Đức -\d+, Danh -\d+, chứng cứ đã trình bị hủy\./.test(r),`regard at floor (${h0} → ${h1}): «${r.slice(0,160)}»`);
+   ok(h1===h0&&/^Tố hụt — Mất: Đức -\d+, Danh -\d+, \d+ chứng cứ đã trình bị hủy\./.test(r),`regard at floor (${h0} → ${h1}): «${r.slice(0,160)}»`);
    Qn.queen=false}
+  /* rv r4 WHOLE FAMILY (law 3/4): every road × miss — the SHOWN log line names every stat / regard / grudge that really moved with its real signed number,
+     and no stat number that did not move (the test measures on its own, then reads the line the player sees in S.logs) */
+  {const sg=d=>`${d>0?"+":"-"}${Math.abs(d)}`;
+   const ms=(a,P)=>{const me=a===S,W=me?"ngươi":a.name;const o={"Đức":Math.round(me?S.duc:a.duc),"Danh":Math.round(me?S.danh:a.danh),"Bạc":Math.round(me?S.bac:a.bac),"Sủng":Math.round((me?S.sung:a.sung)||0)};
+    if(me)o["Thái hậu quý ngươi"]=Math.round(S.th||0);for(const p of P){if(!p||p===a)continue;const nm=p===S?"ngươi":p.queen?"Hoàng hậu":NM(p);o[`${nm} quý ${W}`]=Math.round(aff(p,a));o[`${nm} oán ${W}`]=Math.round(oan(p,a))}o.rank=rkOf(a);return o};
+   const shown=async w=>{for(let i=0;i<3;i++)await Promise.resolve();return ((S.logs||[]).slice(0,8).map(T).find(x=>x.includes(w))||"").replace(/^.*?(?=Tố hụt|Uy hiếp hụt|Trình hụt|Ngươi bị phạt bổng)/,"")};
+   const chk=async(name,a,P,fn,want,more)=>{const s0=ms(a,P);ACCT.last="";lose(fn);const s1=ms(a,P);const line=await shown(want);const need=[];
+    for(const k in s0){if(k==="rank")continue;const d=s1[k]-s0[k];if(d)need.push(`${k} ${sg(d)}`)}if(s1.rank<s0.rank)need.push("bị giáng xuống");
+    const miss=need.filter(x=>!line.includes(x)),bad=[...line.matchAll(/(Đức|Danh|Bạc|Sủng) ([+-]\d+)/g)].map(m=>m[0]).filter(x=>!need.includes(x));const mo=(more||[]).filter(x=>!line.includes(x));
+    ok(line&&!miss.length&&!bad.length&&!mo.length&&!/ngươi (quý|oán) ngươi/.test(line),`family ${name}: «${line.slice(0,300)}» · moved [${need.join(", ")}]${miss.length?` · MISSING ${miss.join(", ")}`:""}${bad.length?` · NOT MOVED ${bad.join(", ")}`:""}${mo.length?` · MISSING words ${mo.join(", ")}`:""}`)};
+   const qOn=()=>{const Qn=rivals[0];Qn.queen=true;Qn.rank=6;Qn.alive=true;Qn.out=false;Qn.evc={};Qn.punWk=null;Qn.confined=0;return Qn};
+   const A2=()=>L.find(x=>x!==rivals[0]&&!x.queen)||L[1];const D0=()=>{S.danh=30;S.duc=30;S.th=60};
+   /* A Tố giác, no Hoàng hậu */ reset();D0();S.rank=4;A.rank=3;give(S,A,"vp",5);await chk("A Tố giác miss",S,[A],()=>ACT.accuse.f(S,A),"Tố hụt —",["Bị phạt: phản tọa tội","Vì sao: Hoàng thượng không tin lời tố"]);
+   /* B Trình Hoàng hậu */ reset();D0();{const Qn=qOn(),X=A2();S.rank=3;X.rank=3;give(S,X,"hd",chNeed(X,"hd"));await chk("B Trình Hoàng hậu miss",S,[X,Qn],()=>ACT.accuse.f(S,X),"Tố hụt —",["chứng cứ đã trình bị hủy","Vì sao: Hoàng hậu không tin lời tố"]);Qn.queen=false}
+   /* C she accuses the Hoàng hậu herself (r4-1): phản tọa nhẹ bổng = Bạc + Danh + Đức, all named */ reset();D0();{const Qn=qOn();S.rank=5;give(S,Qn,"vp",4);await chk("C Tố giác Hoàng hậu miss",S,[Qn],()=>ACT.accuse.f(S,Qn),"Tố hụt —",["Bạc -","Bị phạt: phản tọa tội nhẹ"]);Qn.queen=false}
+   /* C bare road (no full charge: j8 «phạm thượng» on top) */ reset();D0();{const Qn=qOn();S.rank=5;give(S,Qn,"vp",4);const cr=window.chReady;window.chReady=()=>null;try{await chk("C bare road (phạm thượng) miss",S,[Qn],()=>ACT.accuse.f(S,Qn),"Tố hụt —",["phạm thượng"])}finally{window.chReady=cr}Qn.queen=false}
+   /* D an NPC accuses her (r4-3: «<tên> mất», the regard the right way round) */ reset();D0();S.rank=4;B.rank=3;give(B,S,"vp",5);await chk("D NPC on her, no HH, miss",B,[S],()=>ACT.accuse.f(B,S),"Tố hụt —",[`${B.name} mất:`]);
+   reset();D0();{const Qn=qOn();const X=L.find(x=>x!==Qn&&x!==S)||B;S.rank=4;X.rank=3;give(X,S,"vp",5);await chk("D NPC on her, HH sits, miss",X,[S,Qn],()=>ACT.accuse.f(X,S),"Tố hụt —",[`${X.name} mất:`,"Hoàng hậu quý "+X.name]);Qn.queen=false}
+   /* E Uy hiếp (r4-5) / Tố cáo (r4-6) / Trình Thái hậu (r4-7) */ reset();D0();A.rank=3;give(S,A,"vp",3);J78.cardV=A;await chk("E Uy hiếp miss",S,[A],()=>ACT.uyhiep.f(S,A),"Uy hiếp hụt —",["Danh -"]);
+   reset();D0();A.rank=3;give(S,A,"vp",4);await chk("E Tố cáo miss",S,[A],()=>ACT.tocao.f(S,A),"Tố hụt —",["Bị phạt: phản tọa tội"]);
+   reset();D0();A.rank=3;give(S,A,"vp",4);await chk("E Trình Thái hậu miss",S,[A],()=>ACT.trinhth.f(S,A),"Trình hụt —",["Thái hậu quý ngươi -"]);
+   /* F she is the Hoàng hậu: her «Bác chứng cứ» on an NPC's case */ reset();D0();{S.queen=true;S.rank=7;const X=A,Y=B;Y.rank=3;X.rank=3;give(Y,X,"vp",5);const O=RCVJ.trinhhh.opts(Y,X,S),no=O.find(o=>o.id==="no");await chk("F her Bác chứng cứ",Y,[X,S],()=>no.go(),"Tố hụt —",[`${Y.name} mất:`]);S.queen=false;S.rank=3}
+   /* tự thú (jaccw awConfess → chConfess): the nhẹ bổng line names every item that fell (measured) */ reset();D0();S.rank=3;await chk("tự thú nhẹ (bổng)",S,[],()=>chConfess(S,"vp","tự thú",B,"vua"),"Ngươi bị phạt bổng",[]);
+   /* r4-4 preview = applied: the nhẹ bổng words carry the same BAL items the punishment takes (target Hoàng hậu, win) */
+   reset();{const Qn=qOn();S.rank=5;Qn.danh=50;Qn.duc=50;Qn.bac=300;give(S,Qn,"vp",4);const pv=chPunTxt(Qn,"vp",S);const d0=[Qn.bac,Qn.danh,Qn.duc];win(()=>ACT.accuse.f(S,Qn));const dd=[Qn.bac-d0[0],Qn.danh-d0[1],Qn.duc-d0[2]].map(Math.round);
+    ok(chTierBy(S,Qn,"vp")!=="nhe"||(pv===chBongTxt()&&dd[0]===-BAL.charge.fine&&dd[1]===BAL.charge.danh&&dd[2]===BAL.charge.duc&&pv.includes(`${BAL.charge.fine} lượng`)&&pv.includes(`${Math.abs(BAL.charge.danh)} Danh`)&&pv.includes(`${Math.abs(BAL.charge.duc)} Đức`)),
+     `nhẹ bổng preview «${pv}» = applied Bạc ${dd[0]}, Danh ${dd[1]}, Đức ${dd[2]} (weight ${chTierBy(S,Qn,"vp")})`);Qn.queen=false}}
   Math.random=r0;return out},MUT);
  let fails=0;for(const [c,m] of R){console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++}
  if(DIR){await p.evaluate(()=>{Q.length=0;closeModal();const L=liveRivals(true).filter(x=>!x.queen&&!x.out);const v=L[0];v.wrongs=[];v.evc={};v.ev=0;S.evc={};S.out=0;S.rank=3;v.rank=3;

@@ -163,7 +163,9 @@ accNeed=function(t,h){h=h||S;const c=(h&&t&&h!==t&&chChase(h,t))||"vp";return ch
 (function(){const o0=oAccuse;oAccuse=function(a,t){const c=chReady(a,t);const n=c?chHave(a,t,c):0,g=evG(a,t);return oddsCl(Math.round(o0.apply(this,arguments)+(n-g)*BAL.charge.accW))/* the charge's own pieces weigh, not the total */}})();
 /* the punishment a proven charge brings (one punishment, D1 punish-reason; NPC and player alike) */
 function chPunTxt(t,c,a,x){const C=chC(c);if(!C)return"bị phạt";x=x||(a?chTierBy(a,t,c):chTier(t,c));const m=typeof punishMonths==="function"?punishMonths():1;
- if(x==="nhe")return C.lite==="bong"?`bị phạt bổng ${BAL.charge.fine} lượng`:`bị cấm túc ${m} tháng`;return punTierTxt(t,x)}
+ if(x==="nhe")return C.lite==="bong"?chBongTxt():`bị cấm túc ${m} tháng`;return punTierTxt(t,x)}
+/* rv r4-4 (law 3/4): the nhẹ «phạt bổng» = every item chPunishX applies (bạc fine + Danh + Đức, BAL.charge), named from the same keys — preview = applied */
+function chBongTxt(){const B=BAL.charge;return `bị phạt bổng ${B.fine} lượng, trừ ${Math.abs(B.danh)} Danh, ${Math.abs(B.duc)} Đức`}
 /* PUNISH-TIER: the one penalty of a proven charge = its WEIGHT (chTier) — jpun punTier, the same for every rank (vừa = giáng + lãnh cung, nặng = ban chết) */
 function chPunish(t,c,why,by,x){return chPunishX(t,c,why,by,x||chXNow(t,c),false)}/* x (optional): a set weight — row 12 r3: the jaccw «Nhẹ · Nhận tội trước» of a held chPunish (one step lighter, its extras kept) */
 /* x = the weight; back = PHẢN TỌA on the accuser (no seizure of her things: the pieces were about the other one) */
@@ -173,10 +175,13 @@ function chPunishX(t,c,why,by,x,back){const C=chC(c);if(!C||!t)return;let W=back
  /* the proven thing is taken whatever the weight (charge-followups (a)): vượt phẩm → Nội vụ phủ store; đồ cấm → Cung Chính ti as tang vật */
  if(!back){if(c==="vp")vpSeize(t);if(c==="il")for(const e of (t.inv||[]).slice()){if(e&&IT[e.k]&&itm(e.k).il&&!((e.by&&e.by!==key(t))||e.gh)){ilSeize(t,e,"evid",{keep:1})}}}
  const pt=PUNT;PUNT={x};try{
- if(x==="nhe"&&C.lite==="bong"){ap(t,{bac:-BAL.charge.fine,danh:BAL.charge.danh});if(typeof ducAdd==="function")ducAdd(t,BAL.charge.duc,chName(c).toLowerCase());
-  log(`<span class="r">${NMc(t)} bị phạt bổng ${BAL.charge.fine} lượng vì ${punPlain(W)}.</span>`);if(t===S)punNote({kind:"phat",why:W,by:a});return}
+ if(x==="nhe"&&C.lite==="bong"){/* rv r4-4 (law 3): the line names every item that really fell (measured: bạc, Danh, Đức), never the fine alone */
+  const dl=chDelta(t,()=>{ap(t,{bac:-BAL.charge.fine,danh:BAL.charge.danh});if(typeof ducAdd==="function")ducAdd(t,BAL.charge.duc,back?"bị phản tọa":chName(c).toLowerCase());else ap(t,{duc:BAL.charge.duc})});
+  log(`<span class="r">${NMc(t)} bị phạt bổng vì ${punPlain(W)}${dl?` (${dl})`:""}.</span>`);if(t===S)punNote({kind:"phat",why:W,by:a});return}
  if(x==="nhe"){punish(t,W,1);return}
  punTier(t,x,W,a)}finally{PUNT=pt}}
+/* the MEASURED change of t's Bạc / Danh / Đức across f (rv r4 family, law 3: the words say what really fell, after floors and pacing) */
+function chDelta(t,f){const g=()=>(t===S?[S.bac,S.danh,S.duc]:[t.bac,t.danh,t.duc]).map(v=>Math.round(+v||0));const a=g();f();const b=g();return ["Bạc","Danh","Đức"].map((n,i)=>b[i]-a[i]?`${n} ${balSg(b[i]-a[i])}`:"").filter(Boolean).join(", ")}
 /* PHẢN TỌA (OD 26/11 ~19:50Z, 诬告反坐): a failed accusation of t for charge c puts that charge's weight back on accuser a — everyone, her too (law 1) */
 let CHBACK=null;
 function chBack(a,t,c,n){if(!a||!t||!c)return;const x=chXNow(t,c);const pb=CHBACK;CHBACK={a,t,c,n:n|0,x};try{chPunishX(a,c,`tố ${NM(t)} tội ${chName(c).toLowerCase()} không thành, bị phản tọa`,t,x,true)}finally{CHBACK=pb}}
@@ -185,7 +190,7 @@ function chBack(a,t,c,n){if(!a||!t||!c)return;const x=chXNow(t,c);const pb=CHBAC
 /* TỰ THÚ / LIE (BAL.charge.conf): she confesses before the verdict → one step lighter; a lie under a proven charge → one step heavier */
 function chConfess(t,c,why,by,x){if(!t||!c)return;chPunishX(t,c,`${why} (tự thú, giảm một bậc tội)`,by,punStep(x||chTierBy(by,t,c),-chB().conf.down),false)}
 function chLie(t,c,why,by,x){if(!t||!c)return;chPunishX(t,c,`${why} (chối tội mà bị vạch, tăng một bậc tội)`,by,punStep(x||chTierBy(by,t,c),chB().conf.up),false)}
-function chBackTxt(a,t,c,x){if(!a||!t||!c)return"";x=x||chTierBy(a,t,c);const C=chC(c);const w=x==="nhe"?(C.lite==="bong"?`bị phạt bổng ${BAL.charge.fine} lượng`:`bị cấm túc ${punishMonths(1)} tháng`):punTierTxt(a,x);return `phản tọa tội ${punTierN(x)}: ${a===S?"ngươi":a.name} ${w}`}
+function chBackTxt(a,t,c,x){if(!a||!t||!c)return"";x=x||chTierBy(a,t,c);const C=chC(c);const w=x==="nhe"?(C.lite==="bong"?chBongTxt():`bị cấm túc ${punishMonths(1)} tháng`):punTierTxt(a,x);return `phản tọa tội ${punTierN(x)}: ${a===S?"ngươi":a.name} ${w}`}
 /* charge-followups (b) — table A extras beside the one punishment (numbers BAL.charge.uhPay / mcFire; NPC and her alike, law 1):
    Ức hiếp quấy phá → she pays bạc to each person she harmed; Mua chuộc người hầu → the servants she bought are dismissed (asOut "expel").
    The rows go into her notice (punRows) under the punishment; an NPC's case goes to the log. */
@@ -312,10 +317,8 @@ function chLiteWhy(t,x){const L=[];if(!t||!x)return L;const me=t===S,out=me?!!S.
 /* the Hoàng hậu seat really lost by weight x on t (rv r1 F1: only when the rank really goes — never beside a cấm túc / hoãn / no-op); "" = none. Its own words, not a lightener */
 function chSeatLoss(t,x){if(!t||!(t.queen||(t===S?S.rank>=7:rkOf(t)>=7)))return"";if(x==="nang"){if(t===S?S.out:t.out)return"";return typeof punPreg==="function"&&punPreg(t)?"":"mất ghế Hoàng hậu"}
  if(x!=="vua"||chLiteWhy(t,x).length)return"";return"mất ghế Hoàng hậu"}
-/* rule (4) law 3: a failed accusation says what the accuser loses and why it failed (the odds word she saw, the judge who did not believe it) */
-function chFailWhy(a,t,c,o,x,J,k,fell,dh){const me=a===S;/* dh = the MEASURED change of the Hoàng hậu's regard on that road (rv r3-1: never a typed −5; 0 → no item) *//* k = the road (chTo): «trinhhh» = the Hoàng hậu heard it (jaudit / jrcv «Bác chứng cứ»: her regard, no phản tọa); fell = phản tọa really fell */
- const loss=k==="trinhhh"?[chFailTxt()].concat(dh?[`Hoàng hậu quý ${me?"ngươi":a.name} ${balSg(dh)}`]:[]).concat(["chứng cứ đã trình bị hủy"]):[chFailTxt(),`${t===S?"ngươi":NM(t)} thù ${balSg(BAL.eff.j8.f_6)}`,"chứng cứ của tội ấy bị hủy"];const back=c&&fell?chBackTxt(a,t,c,x):"";
- return `Mất: ${loss.join(", ")}${back?`; ${back}`:""}. Vì sao: ${J||judgeName(t)} không tin lời tố${o!=null?` (khả năng ${word(oddsCl(o)).toLowerCase()})`:""}.`}
+/* rule (4) law 3: a failed accusation says what the accuser loses and why — the words are the MEASURED before/after of the act (jacct msOf / msItems, rv r4 family), never typed here */
+
 function chWinTxt(k,a,t,W){const u=chUse(k,a,t);return u?`${W||NM(t)} ${chPunTxt(t,u.c,a)}`:null}
 (function(){if(typeof AOUT!=="object")return;for(const k of ["accuse","tocao"]){const d=Object.getOwnPropertyDescriptor(AOUT,k);const base=()=>d?(d.get?d.get.call(AOUT):d.value):null;
  try{Object.defineProperty(AOUT,k,{configurable:true,enumerable:true,get(){const b=base()||["",""];const t=typeof J78==="object"&&J78.cardV;const w=t?chWinTxt(k,S,t,j78who(t)):null;/* E-GAIN3b law 3: the target's punishment is HER gain (explicit green, kit KP12 — the kit reads «bị giáng / cấm túc» as red) + her real Danh (accuse: j8 accuseDanh; tocao: j30 f danhTocao) */const f=k==="accuse"&&t?`${chFailTxt()}, thù ${balSg(BAL.eff.j8.f_6)}, chứng cứ bị hủy${chFailPun(t)?"; "+chFailPun(t):""}`:b[1];const dn=k==="accuse"?BAL.eff.j8.accuseDanh:BAL.eff.j30.danhTocao;const w0=w||(k==="tocao"&&!(b[0])?"nàng chịu phạt theo tội ấy":"");return w0?[`<span class="g">${w0}</span>; Danh ${balSg(dn)}`,f]:[b[0],f]}})}catch(e){}}})();
