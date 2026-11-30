@@ -112,7 +112,7 @@ KIT CHECK: reuses kitPick plaque face (faceHTML/kitFaceOf), kit .knw join, KK53 
 Branch **review/kit-tier-rows-r3 e6b7942b** (code e5c93297) = r3 98cc09ee + review/kit-tier-rows-rvb2 f8309df7 + LIVE origin/main 1a63f5e8 (jdf merge: TALK-MERGE set order + §98.20b kitFaceOf face kept; CHANGE union; built files rebuilt; origin/main ancestor ✓) + r4.
 
 ### What r4 changed
-1. OPEN REGRESSION fixed (badge-hand iPad 4/17): the Tốn-only face `.khton` keeps the LIVE height rule (grows only when its Tốn line leaves the card; the r3 «any spill» grow stood the lifted row 12 px higher). Every path that opens the enlarged card (tap kitHandLift, a host / test calling kitHandPlate) gives the row its Tốn-only face first. Kho bài
+1. OPEN REGRESSION fixed (badge-hand iPad 4/17): the Tốn-only face `.khton` keeps the LIVE height rule (grows only when its Tốn line leaves the card; the r3 «any spill» grow stood the lifted row 12 px higher). Every path that opens the enlarged card (tap kitHandLift, a host / test calling kitHandPlate) gives the row its Tốn-only face first.
 2. Event stage + enlarged card: while a card is up the stage speaker row (K-SPK-FACE) steps aside (`.khup` on the dialog, jkstage CSS), drop brings face + name back — kit-hand-clip iPad = LIVE PASS, Fold by 15 px (LIVE by 47, pre-existing FAIL on the test's direct kitHandPlate path).
 3. Hand face (r3 full faces Tốn·Được·Mất·Kèm): ONE label column (grid, X05) + gain green / loss red on the face (X01, a .kdup copy kept dim ink). kit-std-scan X05 reads layout x on the rotated fan (screen x grew row by row with the tilt).
 4. E2-N1-RIVAL-3 #1 KK56 r2 `kitPickOrder` (KIT §98.20c): one Nhẹ · Vừa · Nặng set together nhẹ→vừa→nặng, locked tier dimmed IN PLACE; enabled-first sorts the sets.
