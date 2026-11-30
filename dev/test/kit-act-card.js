@@ -23,7 +23,7 @@ for(const wh of (process.env.SIZES||"755x1000,1180x820").split(",")){const [W,H]
   let m=await p.evaluate(()=>[...document.querySelectorAll('.kpk .kpk-b')].length);
   if(fr.n>1){const fr2=await p.evaluate(()=>{const R=kitRing.cur,s=R.slots[R.sel];const e=s.__g.members[0].el.getBoundingClientRect();return {x:e.left+e.width/2,y:e.top+e.height*.4}});await p.mouse.click(fr2.x,fr2.y);await p.waitForTimeout(2200)}
   const r=await p.evaluate(()=>{const R=e=>{const b=e.getBoundingClientRect();return {l:b.left,t:b.top,r:b.right,b:b.bottom,h:b.height}};
-   return [...document.querySelectorAll('.kpk .kpk-n')].map(n=>{const k=n.querySelector('.kpk-b'),sm=k.querySelector('.kfoc-t small'),cs=sm&&getComputedStyle(sm);const kb=R(k),sb=sm?R(sm):null;
+   /* LC51-B (test fix, LC51 «rows at rest: (none)» on «Nói với …»): measure the plaques of the CURRENT board only (kitPick.current().el) — the nav list below reads that board's acts; a second board still in the DOM (a re-yield) read against the other board's act list was the flaky FAIL */const P0=kitPick.current&&kitPick.current(),root=P0&&P0.el&&P0.el.isConnected?P0.el:document;return [...root.querySelectorAll('.kpk-n')].map(n=>{const k=n.querySelector('.kpk-b'),sm=k.querySelector('.kfoc-t small'),cs=sm&&getComputedStyle(sm);const kb=R(k),sb=sm?R(sm):null;
     const id=+k.dataset.id;return {n:(k.querySelector('.kfoc-t b')||{}).textContent,up:n.classList.contains('kpk-up'),box:kb,sm:sb,vis:!!sm&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0&&sb.h>4,
      line:sm?sm.textContent.replace(/\s+/g," ").trim():"",g:sm?[...sm.querySelectorAll('.ef.g')].map(e=>e.textContent.trim()):[],rr:sm?[...sm.querySelectorAll('.ef.r')].map(e=>e.textContent.trim()):[]}})});
   if(!r.length)continue;boards++;
