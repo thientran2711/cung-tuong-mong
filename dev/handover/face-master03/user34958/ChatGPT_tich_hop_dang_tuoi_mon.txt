@@ -35,24 +35,16 @@ What to do with EVERY costume prompt you write for me from now on:
      7 her elbows held softly away from her body, her arms forming soft rounded lines
      8 her head tilted very slightly against the turn of her body, a lively graceful counter-line
    - {JADE_LINE}: consorts and every woman who is not a maid → "A jade pendant hangs from her sash at the waist; the jade pendant at her waist stays fully visible, no sleeve, robe flap or cloth over it." Maids (cung nữ, ma ma) → "No jade pendant; a small embroidered fragrant sachet hangs at her sash."
-   - EXPRESSION: her LOOK GROUP comes from this list (the game's face groups; the face shows an outward LOOK, not her personality in the story). Copy that group's sentence exactly:
+   - EXPRESSION: I tell you her LOOK GROUP (the face shows an outward LOOK, not her personality in the story). Copy that group's sentence exactly:
      Tươi tắn: "Bright lively eyes, a light cheerful closed-lip smile, lips softly together, eyes fully open, never a stretched grin."
-       people: c01, c07, c13, c15, c21, m01, m03, m06, m07, m11
      Dịu dàng: "Soft warm eyes, a tender small closed-lip smile, lips softly together, eyes fully open, never a stretched grin."
-       people: c02, c08, c20, c26, c32, m02, m08, m14, m18, m19, m20, s62, s63, s64
      Đoan trang: "A calm composed gaze, a refined faint closed-lip smile, upright graceful bearing, eyes fully open, never a stretched grin."
-       people: c04, c10, c16, c22, c28, m04, m05, m10, m16, m22, m28, m29, s65
      Sắc sảo: "A sharp, clever, PIERCING look straight at the viewer, the gaze keen, alert and knowing, as if she has already seen through everything; a small confident closed-lip smile lifted at ONE corner, eyes fully open, never a stretched grin."
-       people: c05, c06, c11, c14, c19, c27, c31, m09, s07, s08, s09, s39, s40, s41, s42
      Tinh nghịch: "Sparkling merry eyes, a small playful closed-lip smile, head tilted slightly, eyes fully open, never a stretched grin."
-       people: c03, c09, c12, c18, c24, c25, c30, m12, m24, m25, m30
      Kiêu kỳ: "A HAUGHTY, superior, faintly disdainful gaze looking slightly down at the viewer as if unimpressed, the brows lifted proudly, only the faintest cool closed-lip curve at one corner, eyes fully open, never a stretched grin."
-       people: s10, s11, s12, s19, s20, s21, s22, s23, s24, s25, s51, s52, s53, s54, s55
      Lạnh lùng: "A COLD, icy, distant stare straight at the viewer, the face completely still, the lips in a calm straight closed line with at most the faintest trace of a smile, the gaze remote and emotionless like winter frost, eyes fully open, never a grin."
-       people: s13, s14, s15, s26, s27, s28, s29, s30, s31, s32, s46, s47, s48, s49, s50
      Quyến rũ: "an ALLURING, captivating look: the head tilted to one side and the chin lowered a little, a languid half-lidded gaze straight at the viewer from under long lashes (the upper lids lowered a little, the eyes still open, both irises fully visible and aligned), one brow faintly raised, a knowing sly slight smile with the full lips closed, one lip corner lifted more than the other, a confident teasing charm; never a wide-eyed innocent look, never a sweet broad smile, never a stretched grin."
-       people: s16, s17, s18, s33, s34, s35, s36, s37, s38, s43, s44, s45, s56, s57, s58, s59, s60, s61
-     A person not in the list: ask me which group. For Quyến rũ the FACE line's "eyes fully open" means open with lids lowered a little, as the group sentence says.
+     If I give no group, ask me. For Quyến rũ the FACE line's "eyes fully open" means open with lids lowered a little, as the group sentence says.
    - AGE: the age I ask for. If I say nothing, use a26. {AGE}/{AGE_YEARS} = a18/18, a26/26, a36/36, a51/51 or a65/65.
    - ITEM: age offset g = 0 (a18), 1 (a26), 2 (a36), 3 (a51), 4 (a65). Item number = ((n − 1) + (t − 1) + 3 × g) mod 10, plus 1, taken from the Part 3 table of HER age and HER rank/status. {ITEM_TEXT} = that item copied exactly. If that item breaks a rule in point 4, take the next number (wrap 10 → 1).
    Before writing the prompt, show this one line: "n=…, t=…, age=… → LOOK GROUP …, ANGLE A…, POSE …, GRACE …, ITEM no. …".
