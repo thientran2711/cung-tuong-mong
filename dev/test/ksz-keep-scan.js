@@ -2,6 +2,7 @@
    showModal path whose inner chain returns WITHOUT rebuilding #mb: (H) jrbatch renderHold flush=false (closeModal's hold), (W) jdfv face wait
    (m.__dfWait=1), plus (R) a plain re-show (control: the inner chain DOES rebuild). For each: frame classes kept? every enabled option hit by a tap
    at once (no scroll)? Prints a table and the totals; exit 1 when any (H)/(W) case leaves a stripped frame or an option off screen.
+   KSK_SHOT=<dir> writes a shot per case (pixel compare of two builds); KSK_ONLY=R runs one path.
    usage: CTM_ROOT=<built root> [SAVE=<robot dump.json>] node dev/test/ksz-keep-scan.js [sizes]   sizes e.g. 452x1158h,755x1000,1180x820 (h = host ?khost=1) */
 const {chromium}=require('playwright');const SAVE=process.env.SAVE?JSON.parse(require('fs').readFileSync(process.env.SAVE,'utf8')).ls:null;const D=require('./lib/device.js');const sleep=t=>new Promise(r=>setTimeout(r,t));
 const SIZES=(process.argv[2]||'452x1158h,755x1000,1180x820').split(',');const MAX=+process.env.KSK_MAX||60;
@@ -35,8 +36,8 @@ const SIZES=(process.argv[2]||'452x1158h,755x1000,1180x820').split(',');const MA
   const open=c=>f.evaluate(c=>{try{Q.length=0;showModal()}catch(e){}DQ.user=(DQ.user||0)+1;try{if(c.q0){const m=window.__kskQ0;Q.unshift(m);showModal()}else if(c.wc){const X=window.WC_X;const sd=X.WC[c.k].find(s=>s.id===c.wc);const w={id:900000+Math.floor(Math.random()*999),k:c.k,x:{st:2},cause:''};const cc=X.wcCast(sd,w);if(!cc)return 'nocast';w.x.wc=cc;const m=X.wcCard(w);if(!m)return 'nocard';m.__kr=1;Q.unshift(m);showModal()}else{doorOpen(curPeople()[c.i],c.k);showModal()}}finally{DQ.user--}return 'ok'},c);
   const path={R:()=>f.evaluate(()=>{showModal()}),H:()=>f.evaluate(()=>{renderHold(()=>showModal(),null,[],false)}),W:()=>f.evaluate(()=>{const m=Q[0];if(!m)return;const o=m.__dfWait;m.__dfWait=1;try{showModal()}finally{m.__dfWait=o}})};
   let n=0;for(const c of cases){if(n>=MAX)break;
-   for(const pk of ['R','H','W']){const r=await open(c);if(r!=='ok')break;await sleep(600);await f.evaluate(()=>{try{if(window.kitRing&&kitRing.cur){kitRing.close(true);showModal()}}catch(e){}});await sleep(600);const a=await st();if(!a||!a.live||!a.n){const why=!a?'no dialog':!a.live?'not a live frame ('+a.cls+')':'no option';SK[why.replace(/\(.*/,'')]=(SK[why.replace(/\(.*/,'')]||0)+1;if(process.env.KSK_V)console.log('  skip',c.wc||c.n+'/'+c.k,why);break}if(pk==='R')n++;
-    await path[pk]();await sleep(900);const z=await st();const key=`${sz} ${pk}`;T[key]=T[key]||{cases:0,stripped:0,off:0};T[key].cases++;
+   for(const pk of (process.env.KSK_ONLY||'R,H,W').split(',')){const r=await open(c);if(r!=='ok')break;await sleep(600);await f.evaluate(()=>{try{if(window.kitRing&&kitRing.cur){kitRing.close(true);showModal()}}catch(e){}});await sleep(600);const a=await st();if(!a||!a.live||!a.n){const why=!a?'no dialog':!a.live?'not a live frame ('+a.cls+')':'no option';SK[why.replace(/\(.*/,'')]=(SK[why.replace(/\(.*/,'')]||0)+1;if(process.env.KSK_V)console.log('  skip',c.wc||c.n+'/'+c.k,why);break}if(pk==='R')n++;
+    await path[pk]();await sleep(900);const z=await st();if(process.env.KSK_SHOT)await p.screenshot({path:`${process.env.KSK_SHOT}/${sz}-${pk}-${String(c.wc||(c.q0?'q0':c.i+'-'+c.k)).replace(/[^\w-]/g,'_')}.png`});const key=`${sz} ${pk}`;T[key]=T[key]||{cases:0,stripped:0,off:0};T[key].cases++;
     const strip=!z||!z.live,off=!z||z.hit<z.n;if(strip)T[key].stripped++;if(off)T[key].off++;
     if((strip||off)&&process.env.KSK_V)console.log(' ',key,c.wc||c.n+'/'+c.k,'before',a.y,a.hit+'/'+a.n,'after',z&&z.y,z&&z.top,z&&(z.hit+'/'+z.n),z&&z.cls);
     if(pk!=='R'&&(strip||off))bad++}}
