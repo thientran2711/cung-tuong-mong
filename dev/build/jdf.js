@@ -62,7 +62,7 @@ function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let 
    const oo=o?(typeof oddsOf==="function"?oddsOf(o):(o.o==null?100:o.o)):null;/* 100 = the game's own «sure» mark on an option (o:100), not a balance number */
    const n=o&&o.tsw&&typeof TS==="object"?TS.bare(n0):n0;/* TALK-MERGE (jtalkset): the title reads «<việc> · nhẹ|vừa|nặng»; eng / pic read the bare name */
    acts.push({id:"g"+dfSig(b),n:o&&o.tsw?`${n} · ${o.tsw}`:n,cls:o?dfCls(o):"C",eng:dfEng(n),word:oo!=null&&oo<100?dfWord(oo):"",ton:o?[talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].concat(Array.isArray(o.tonx)?o.tonx.map(x=>String(x).replace(/ -(\d+)/," $1"))/* TALK-MERGE r2 (law 3): the other ways' costs of a ONE door (jone costX) */:[]).filter(Boolean).join(" · "):"",
-    off:!!b.disabled,why,info:b.outerHTML,small:sm?sm.innerHTML:"",pic:dfPic(n),tsr:o&&typeof TS==="object"&&TS.rank?TS.rank(o,p.kind):-1,bi});
+    off:!!b.disabled,why,info:"",src:b.outerHTML/* KK93 ACT CARD: the plaque reads its rows (odds · Tốn · Được · Mất) from THIS card button through the kit row core (kitActCore → j63 kaRows), law 4 */,small:sm?sm.innerHTML:"",pic:dfPic(n),tsr:o&&typeof TS==="object"&&TS.rank?TS.rank(o,p.kind):-1,bi});
    /* §98.20b PLAQUE FACE (law 3; btn-count-3011 §v2 ②.a: the ring «Từng người» plaques had no card behind them): Được / Mất (+ the card's odds word) from the
       card button's own kit rows — the ONE reader kitFaceOf (jfocus) */if(typeof kitFaceOf==="function"){const F=kitFaceOf(b),A=acts[acts.length-1];A.duoc=F.duoc;A.mat=F.mat;if(!A.word&&F.word)A.word=F.word}});
   /* TALK-MERGE r2 (RV-214 r1 item 3, law 2): one flat set reads as one run — the set buttons first in jtalkset order (set · nhẹ → vừa → nặng), the
@@ -71,13 +71,14 @@ function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let 
   out.push({k:"g"+gi,n:(tabs[gi]||{}).n||dfCatName(acts),acts})});
  const done=S.visit&&(S.visit.talked===true||(S.visit.tk||{})[i]);
  const DIN=(T||[]).filter(a=>a&&a.door).map(a=>a.door);
+ let RB=null;const rvSrc=x=>{/* KK93: the in-person act's source = the SAME Hậu cung card button (j6 rvButtons) the Hậu cung tab draws for it */try{if(RB==null){RB=document.createElement("div");RB.innerHTML=typeof rvButtons==="function"?rvButtons(rivals[x.i],x.i):""}const bb=RB.querySelector(`button[data-a="${x.k}"]`);return bb?bb.outerHTML:""}catch(e){return""}};
  for(const x of dfInPerson(p)){try{const m=typeof DOOR==="object"&&DOOR.ofId?DOOR.ofId("a:"+x.k):null;if(m&&DIN.includes(m.r.k))continue}catch(e){}/* ACT-MERGE J2: inside its door in the pop-up (Hãm hại / Ra uy) */const a=x.a,hk=typeof harmK==="function"?harmK(rivals[x.i],x.k):BAL.time.cost.harm;const why=done?POP_DONE:can(hk)?"":dfTxt(whyTime(hk))||"hết khắc buổi này";/* r2: after the talk they stay, dimmed with the reason (j15 POP_DONE) */
   const c=(()=>{try{return (typeof kitActCat==="function"&&kitActCat(a.n))||""}catch(e){return""}})(),cn=typeof KIT_CAT!=="undefined"&&KIT_CAT[c]?KIT_CAT[c][0]:"";
   let G=out.find(g=>g.n===cn)||(!cn&&out[0]);if(!G){G={k:"x"+c,n:cn,acts:[]};out.push(G)}
   /* §98.20b PLAQUE FACE (law 3): an in-person act has no button on the card — its Được / Mất (+ odds word) come from its OWN card line (doorCardAll, the line
      the door shows), read by the ONE reader kitFaceOf */let F={duoc:[],mat:[],word:""};try{/* perf (quickcheck): the act's door members through DOOR.more (jamove amMore: memo per paint), never a fresh doorCardAll (rvGroups ≈ 40 ms) */const dm=typeof DOOR==="object"&&DOOR.ofId?DOOR.ofId("a:"+x.k):null;let ML=[];if(dm&&typeof DOOR.more==="function")ML=DOOR.more(p,dm.r)||[];const cm=ML.find(b=>b.id==="a:"+x.k);
    if(cm&&cm.x&&typeof kitFaceOf==="function"){const h=String(cm.x),FC=dfActs.__fc||(dfActs.__fc=new Map());F=FC.get(h);if(!F){const d=document.createElement("div");d.innerHTML=/class="(kb|kr )/.test(h)?h:(typeof kitParse==="function"?kitParse(h):h);F=kitFaceOf(d);if(FC.size>300)FC.clear();FC.set(h,F)}}}catch(e){}
-  G.acts.push({id:"a"+x.k,n:a.n,cls:x.k==="phatquy"?"C":"B",eng:dfEng(a.n),word:F.word||"",ton:[hk+" khắc",typeof fmt==="function"?dfTxt(fmt(a.c||{})):""].filter(Boolean).join(" · "),duoc:F.duoc,mat:F.mat,off:!!why,why,info:"",small:"",pic:dfPic(a.n)})}
+  G.acts.push({id:"a"+x.k,n:a.n,cls:x.k==="phatquy"?"C":"B",eng:dfEng(a.n),word:F.word||"",ton:[hk+" khắc",typeof fmt==="function"?dfTxt(fmt(a.c||{})):""].filter(Boolean).join(" · "),duoc:F.duoc,mat:F.mat,off:!!why,why,info:"",src:rvSrc(x),small:"",pic:dfPic(a.n),proof:typeof accpProof==="function"?accpProof(rivals[x.i],"a:"+x.k):null/* act-card3 (OD 29/11 ~20:31Z): an accuse act carries its proof facts (jaccp data, the act card draws them) */})}
  return out.filter(g=>g.acts.length).map(g=>Object.assign(g,{can:g.acts.filter(a=>!a.off).length,tot:g.acts.length}))}
 /* (2) run one act. res = {raw, skipped} from the on-figure game (undefined = no game played: plain odds) */
 function dfStep(res){if(!res||res.skipped||res.raw==null)return 0;return typeof sgStep==="function"?sgStep(res.raw):0}
@@ -109,8 +110,8 @@ const DOOR_LAB={"tốn":"tốn","thành":"thành","được":"thành","bại":"h
    already; the option card reads the raw line, dilLineRaw / kitOptFinal), so the option shows the SAME rows the old button showed */
 function doorLineOf(s){if(!s)return"";const seg=[];const od=s.querySelector(".kodm");const w=od?(od.getAttribute("title")||od.textContent||"").trim():"";if(w)seg.push(w);
  const rows=[...s.querySelectorAll(".kr")];if(!rows.length){const t=s.textContent.replace(/\s+/g," ").trim();if(t&&t!==w)seg.push(t);return seg.join(" · ")}
- const notes=[],lab=[];for(const r of rows){const l=((r.querySelector(".krl")||{}).textContent||"").trim().toLowerCase();const it=[...r.querySelectorAll(".krv .ef, .krv .kwhy")].map(e=>e.textContent.replace(/\s+/g," ").trim()).filter(Boolean);
-  if(!it.length)continue;const L=DOOR_LAB[l];if(!L){notes.push(...it);continue}lab.push(L==="tốn"?`tốn: ${it.join(", ")}`:`${L}: ${it.join(" · ")}`)}
+ const notes=[],lab=[];for(const r of rows){const l=((r.querySelector(".krl")||{}).textContent||"").trim().toLowerCase();const E=[...r.querySelectorAll(".krv .ef, .krv .kwhy")].map(e=>[e.textContent.replace(/\s+/g," ").trim(),e.classList.contains("g")]).filter(x=>x[0]);const it=E.map(x=>x[0]);
+  if(!it.length)continue;const L=DOOR_LAB[l];if(!L){notes.push(...it);continue}lab.push(L==="tốn"?`tốn: ${it.join(", ")}`:`${L}: ${E.map(([x,g])=>L==="thành"&&g?`<span class="g">${x}</span>`:x).join(", ")}`)}/* act-card3 (law 3): the items of ONE row stay in that row («, », the kit list split; « · » made every item after the first a label-less piece read as Kèm), and a GAIN piece (.ef.g, the accused's punishment, jaccr 4b) keeps its gain mark */
  return seg.concat(notes,lab).join(" · ")}
 /* RV-ACT-MERGE F3 (law 11, OD:L1095): the old button's «Cần» list (data-kneed: «2 khắc (còn 4)», «Sức ≥5», «Bạc 20», a condition …) rides along:
    its khắc goes into the row's Tốn («tốn: 2 khắc, Đức -3», as every other door row says «Tốn N khắc»), its first unmet need is the greyed row's chip
