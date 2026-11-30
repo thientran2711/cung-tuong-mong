@@ -917,7 +917,7 @@ PREFETCH (scrvPrefetch → Dư đồ neighbours + her palace) | review/prefetch2
 EV-DECLINE-2 («Đồ cũ trở về» non-bạc tiers) | review/ev-decline-2 | session_018GAZkCwKHvLZJzPRsQz3Zr (opus, MAIN 209) | RUNNING | 30/11 00:28Z
 D-BACK («Đòi lại chứng cứ» 3 tiers) | review/d-back | session_018GAZkCNU7HDmbTC19fybyj (opus, MAIN 209) | RUNNING | 30/11 00:28Z
 - (30/11 00:40Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-JOBS-2 (successor of 5wDtH2mC; brief briefs/b-kit-jobs-208.md, START AT JOB 2 hc-ring r3 → job 3 result-gon r9; job 1 act-card3 = KIT READY review/kit-act-card3 2d41e801 at RV-210).
-| D-ACCUSE-TIER (accuse preview + proof tier + result reasons, OD L2868) | review/d-accuse-tier | session_01964izE6KnF6ewNYjj6kduw (opus, Foreman D) | RUNNING | 30/11 00:55Z |
+| D-ACCUSE-TIER (accuse preview + proof tier + result reasons, OD L2868) | review/d-accuse-tier | session_01964izE6KnF6ewNYjj6kduw (opus, Foreman D) | SUPERSEDED by d-evid-door | 30/11 00:55Z |
 - (30/11 01:58Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-ROWS = THE kit keeper (successor of B-KIT-JOBS-2 for kit work) — ONE kit unit «tier/door row cost-gain rows» (K-HINT-BAI-GAIN + Tốn item price (EV-DECLINE-2) + door +/- signs LIVE bug + door act card Bại/Kèm/Tốn (D-BACK)), base LIVE 98d3566b, branch review/kit-tier-rows-r1 → RV-213.
 | BUOI-PERF (buổi turn perf family, MAIN 210 order) | review/buoi-perf | FOREMAN F c7 | session_01UV1SzgxJuevjYT1TJ5joQo (BUOI-PERF-2; first worker archived) (RV session_01UV1SzjeBKmbUf3UfqBXGgk) | RV READY step (1) 6ba137ce (FF LIVE 93b74df9); step (2) next | 2026-11-30T06:50Z |
 - (30/11 02:50Z) CLAIM Foreman B ROOT 4 child 1: B-HC-RING-4 = hc-ring r4 on review/hc-ring-r3 a1540bbe — Hậu cung person ring by phẩm bậc (ORDER MAIN 210 ~02:20Z, owner 02:15Z) → RV-210; kit parts only via kit keeper B-KIT-ROWS.
@@ -951,3 +951,4 @@ RV-E2-3 (reviewer review/staff-cap-2 9ee4d62b) | reports/staff-cap-2-rv-e2.md | 
 RV-E2-4 (reviewer review/e-n17-empday da412ba9) | reports/e-n17-empday-rv-e2.md | session_01DgYSWnPtgi743jwdVCXsco (opus, Foreman E2) | RUNNING | 30/11 06:38Z
 - (30/11 06:48Z) CLAIM Foreman B ROOT 4 child 1: B-KIT-TOPBAR = kit hand (keeper B-KIT-ROWS-2 signs off) — S7 owner 30/11 ~06:10Z: TOP BAR always visible, no frame/dialog/modal/scene/plaque/overlay covers it; branch review/kit-topbar-r1.
 RV-E2-5 (reviewer review/e-n4-serv 80661e5f) | reports/e-n4-serv-rv-e2.md | session_01DgYSWmimEMuB6VgwMmDiyu (opus, Foreman E2) | RUNNING | 30/11 06:44Z
+D «Chứng cứ» door (EVID-TRADE + 3-pool + Vu/Minh oan + D-BACK + act-card3 fixes) | review/d-evid-door | session_01964izF5gMtmR7opKzzoNNN | RUNNING | 30/11 06:51Z
