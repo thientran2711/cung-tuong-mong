@@ -66,7 +66,13 @@ function bcChoices(p,from){const B=BAL.banCung;const occ=bcOcc(p);const L=PALN.m
  const nLk=Math.min(lk.length,B.lockMax,Math.max(lk.length?1:0,B.opts-ok.length)),out=ok.slice(0,B.opts-nLk).concat(lk.slice(0,nLk));
  return out.map(i=>({i,locked:bcLocked(p,i),odds:bcLocked(p,i)?0:bcOdds(p,i,from)}))}
 /* THE CEREMONY (replaces j27): the decree's palace, «Nhận» (sure, Đức +), «Xin <cung>» with real odds, or locked with the reason */
-palCeremony=function(){if(!S||!S.palCer||S.dead)return;S.palCer=0;const from=S.pal;if(from==null)return;bcCard(from);log(`Được ban ${PALN[from]}.`)};
+palCeremony=function(){if(!S||!S.palCer||S.dead)return;S.palCer=0;const from=S.pal;if(from==null)return;S.bcTen=1;bcCard(from);log(`Được ban ${PALN[from]}.`)};
+/* CA-B4 (MAIN 217, chain-audit «Ban cung came back on two mornings after it was answered»; owner law 2/3, whole-group rule 3 «no card comes back
+   after it is answered»): ONE ceremony per TENURE as chủ vị. S.bcTen = 1 once her «Ban cung» card is made; it clears only when she stops being a chủ vị
+   (palHeadOK false: demoted below Tần, lãnh cung, made Hoàng hậu, dead). Any later re-housing while she stays chủ vị (a co-op seat clash moves the
+   guest's person, a palace taken back, a save fix) is a plain move with ONE log line — never a second decree card. Old saves: a chủ vị already in a
+   palace with no ceremony pending counts as held. */
+function bcTenFix(){try{if(!S)return;if(!palHeadOK(S)){S.bcTen=0;return}if(S.bcTen==null&&S.pal!=null&&!S.palCer)S.bcTen=1}catch(e){}}
 /* save-unseen-lists r4 (LAW 11 / 6c): «Ban cung» (made at the turn of the tuần) is BUILT by a registered generator from the granted palace (index);
    the grant (S.pal, S.palCer) is made before, once — written into the sổ and made again on load */
 const bcCard=rcpReg("banCung",from=>{if(!S||from==null||!PALN[from])return null;const B=BAL.banCung;
@@ -93,6 +99,7 @@ function bcNpcAsk(v){const B=BAL.banCung,from=v.pal;if(from==null)return;
  let hum=0;try{hum=nv(v,"bcHumble")}catch(e){}
  const pickC=hum?humble[0]:up[0];if(pickC)return bcAsk(v,pickC.i,from);
  v.duc=cl((v.duc||0)+B.ok.ducTake,0,100);return false}
-(function(){const f0=palFix;palFix=function(){const pre={};try{for(const v of rivals||[])pre[v.id]=v.pal}catch(e){}const r=f0.apply(this,arguments);
+(function(){const f0=palFix;palFix=function(){const pre={};try{for(const v of rivals||[])pre[v.id]=v.pal}catch(e){}bcTenFix();const pc0=S&&S.palCer;const r=f0.apply(this,arguments);
+ try{bcTenFix();if(S&&S.palCer&&!pc0&&S.bcTen&&S.pal!=null){S.palCer=0;log(`Ngươi dời sang ${PALN[S.pal]}.`)}}catch(e){console.error(e)}/* CA-B4: a re-housing in the same tenure = a move, no second «Ban cung» */
  try{const cw=!!(window.COOPW&&COOPW.on),hostOK=!cw||COOPW.seat==="a";if(hostOK&&S&&rivals)for(const v of rivals)if(!v.coop&&pre[v.id]==null&&v.pal!=null&&!v.palLone&&palHeadOK(v))bcNpcAsk(v)}catch(e){console.error(e)}
  return r}})();
