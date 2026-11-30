@@ -56,8 +56,8 @@ function kitHandLay(g,quiet){try{if(kitHandIsLong(g))return;const bs=kitHandCard
  g.style.setProperty("--khH",Math.ceil(maxY+8)+"px");
  /* K-FACE-HAND (law 3, KIT §101.10 canon overwrite: the FACE shows Tốn · Được · Mất (Thành / Bại / Kèm) — the simulated lines above set the height; measured
     on screen, a face whose rows still spill its card grows every card of the hand (one card size per hand, law 10), up to 4 more lines; then the slots move */
- try{let add=0;for(let k=0;k<4;k++){const sp=bs.some(b=>b.getClientRects().length&&b.scrollHeight>b.clientHeight+1);if(!sp)break;add++;ch=face(cw)+Math.round(add*fs*.84*1.2);g.style.setProperty("--khh",ch+"px")}
-  if(add&&Math.ceil(lift+6+rows*ch+(rows-1)*gap+8)>cap*1.15&&!g.closest(".khost")){kitHandLongTo(g);if(kitKind(typeof Q!=="undefined"?Q[0]:null)==="pick"||kitHandIsLong(g))return}/* measured: still taller than its cap → the kind's part (§101.12) */
+ try{let add=0;const spill=()=>bs.some(b=>b.getClientRects().length&&b.scrollHeight>b.clientHeight+1);for(let k=0;k<4;k++){if(!spill())break;add++;ch=face(cw)+Math.round(add*fs*.84*1.2);g.style.setProperty("--khh",ch+"px")}
+  if(add&&(spill()||Math.ceil(lift+6+rows*ch+(rows-1)*gap+8)>cap*1.15)&&!g.closest(".khost")){kitHandLongTo(g);if(kitKind(typeof Q!=="undefined"?Q[0]:null)==="pick"||kitHandIsLong(g))return}/* measured: still taller than its cap → the kind's part (§101.12) */
   if(add){maxY=0;bs.forEach((b,i)=>{const r=Math.floor(i/per),k=i%per,inRow=r<rows-1?per:n-per*(rows-1),mid=(inRow-1)/2,d=k-mid,arc=d*d*(rows===1?Math.min(2.2,10/Math.max(1,mid*mid)):.6),y=lift+6+r*(ch+gap)+arc;maxY=Math.max(maxY,y+ch);b.style.setProperty("--ky",Math.round(y)+"px")});g.style.setProperty("--khH",Math.ceil(maxY+8)+"px")}}catch(e){}
  const dl=g.closest(".dlg,.khost");if(dl){dl.classList.add("khdlg");if(!quiet&&dl.classList.contains("dlg"))try{if(typeof kszEvLaw10==="function")kszEvLaw10(dl);if(typeof kszTextFirst3==="function")kszTextFirst3(dl)}catch(e){}}
  kitHandNameFit(g);const L=g.querySelector(":scope>button.klift");if(L)kitHandPlate(L)}catch(e){console.error("kitHandLay",e)}}

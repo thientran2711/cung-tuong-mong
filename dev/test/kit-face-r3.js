@@ -14,7 +14,7 @@ const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: 
   await p.evaluate(()=>{try{localStorage.clear()}catch(e){}document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;Q.length=0;for(const e of [...document.body.querySelectorAll('*')]){const cs=getComputedStyle(e);if(cs.position==='fixed'&&/Luân hồi/.test(e.textContent||''))e.remove()}document.getElementById('modal').hidden=true});
   await p.waitForFunction(()=>!/Sửa soạn nhập cung/.test(document.body.innerText),null,{timeout:90000}).catch(()=>{});await p.waitForTimeout(2000);
   const probe=async(name)=>{await p.waitForTimeout(900);const a=await p.evaluate(()=>{const M=document.getElementById('modal');const d=M&&!M.hidden&&M.querySelector('.dlg');if(!d)return null;const m=Q[0]||{};const T=e=>(e?e.textContent:"").replace(/\s+/g," ").trim();
-    const R={pid:m.pid||'',cards:0,C1:0,C2:0,C3:0,C4:0,bad:[]};const bad=(k,s)=>{R[k]++;if(R.bad.length<12)R.bad.push(k+' '+s)};
+    const R={pid:m.pid||'',part:d.querySelector('.opts.khand')?'hand':[...document.querySelectorAll('.kpk button.kpk-b')].some(e=>e.getClientRects().length)?'pick':'list',cards:0,C1:0,C2:0,C3:0,C4:0,bad:[]};const bad=(k,s)=>{R[k]++;if(R.bad.length<12)R.bad.push(k+' '+s)};
     const real=t=>t&&!/^(không|chẳng được gì|không được mất gì|chọn rồi xem kết quả ở bước sau)$/i.test(t);
     const cards=[...d.querySelectorAll('.opts > button.ka.kopt')].filter(b=>!b.classList.contains('kbare')&&!b.classList.contains('kcard'));
     const pickF=[...document.querySelectorAll('.kpk button.kpk-b')].some(e=>e.getClientRects().length);/* a thẻ gỗ frame: the plaques ARE the face (§98.20b, kit-plaque-face.js) */
@@ -47,7 +47,7 @@ const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: 
   for(const [nm,js] of B){await p.evaluate(()=>{try{deser(JSON.parse(window.__covSnap))}catch(e){}Q.length=0});await p.evaluate(js).catch(()=>{});await probe(nm);await close()}
   }
   await ctx.close()}
- await b.close();const T={};for(const o of ALL){const t=T[o.dev]||(T[o.dev]={frames:0,cards:0,C1:0,C2:0,C3:0,C4:0});t.frames++;for(const k of ['cards','C1','C2','C3','C4'])t[k]+=o[k]}
+ await b.close();const T={};for(const o of ALL){const t=T[o.dev]||(T[o.dev]={frames:0,cards:0,C1:0,C2:0,C3:0,C4:0,hand:0,pick:0,list:0});t.frames++;t[o.part]=(t[o.part]||0)+1;for(const k of ['cards','C1','C2','C3','C4'])t[k]+=o[k]}
  for(const o of ALL)for(const x of o.bad)console.log(o.dev.padEnd(5),o.name.padEnd(26),x);
  for(const [k,t] of Object.entries(T))console.log('SUMMARY',k,JSON.stringify(t));if(OUT)fs.writeFileSync(OUT,JSON.stringify(ALL,null,1));
  const fail=Object.values(T).some(t=>t.C1||t.C2||t.C3||t.C4);console.log(fail?'FAIL':'ALL PASS');process.exit(fail&&!process.env.SCAN_ONLY?1:0)})();
