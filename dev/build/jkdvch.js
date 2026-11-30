@@ -32,7 +32,7 @@ const kitDlgDock={cur:null,res:null,_seen:typeof WeakSet==="function"?new WeakSe
   /* the game recovers by itself: the scene layer taken off the page by anything else (another scene, a rebuild) while the card is docked → the card lets go
      and stands as its own frame at once (never a box floating over the board with no scene) */
   clearInterval(this.wd);this.wd=setInterval(()=>{const c=this.cur;if(!c){clearInterval(this.wd);return}if(!c.Sc.L.isConnected||kitScene.cur!==c.Sc)this.drop()},300)},
- drop(){const M=document.getElementById("modal");this.cur=null;clearInterval(this.wd);try{if(this.mo)this.mo.disconnect()}catch(e){}if(M){M.classList.remove("kdvin");const d=M.querySelector(".dlg");if(d)d.classList.remove("kdv-card")}},
+ drop(){const M=document.getElementById("modal");this.cur=null;clearInterval(this.wd);try{if(this.mo)this.mo.disconnect()}catch(e){}if(M){M.classList.remove("kdvin","kdv-cq");const d=M.querySelector(".dlg");if(d)d.classList.remove("kdv-card")}},
  /* re-applied after EVERY showModal (the base draw resets #modal's class) */
  apply(){const c=this.cur,M=document.getElementById("modal");if(!c||!M)return;
   if(!c.Sc.L.isConnected||kitScene.cur!==c.Sc)return this.drop();
@@ -55,10 +55,22 @@ const kitDlgDock={cur:null,res:null,_seen:typeof WeakSet==="function"?new WeakSe
   const W=g.clientWidth,max=Math.max(1,Math.min(n,3,Math.floor(W/(D.col||330)))),c0=Math.min(max,(this.ip()?(D.pref&&D.pref.ipad)||2:(D.pref&&D.pref.fold)||1));
   const fits=()=>g.scrollHeight<=g.clientHeight+1;g.classList.add("kdv-grid");g.classList.remove("kdv-cp");let used=c0;
   for(let c=c0;c<=max;c++){used=c;g.style.setProperty("--kdvN",c);g.classList.toggle("kdv-multi",c>1);try{g.__kotSig=null;if(typeof kitOptTier==="function")kitOptTier(g);if(typeof kitOptPersonEq==="function")kitOptPersonEq(g)}catch(e){}void g.offsetHeight;if(fits())break}
+  /* still scrolls: 2nd step compact rows (picture square scaled), 3rd step the story line one size smaller, 4th step the box may grow to BAL.dlgs.dock.maxH2 (the faces still stay in view) */
+  const rt=document.documentElement.style,H=this.cur&&this.geo(this.cur.Sc),H2=D.maxH2&&this.cur?Math.round(this.cur.Sc.L.g.H*(this.ip()?D.maxH2.ipad:D.maxH2.fold)):0;
+  M.classList.remove("kdv-cq");rt.setProperty("--kdvH",(H?H.h:0)+"px");
   if(!fits()){g.classList.add("kdv-cp");void g.offsetHeight}
-  g.dataset.kdvc=used},
+  if(!fits()){M.classList.add("kdv-cq");void g.offsetHeight;/* the room the compact story gave is a thin margin: take the taller box with it, so a late few px change never brings the scroll back */if(H2){rt.setProperty("--kdvH",H2+"px");void g.offsetHeight}}
+  if(!fits()&&H2){rt.setProperty("--kdvH",H2+"px");void g.offsetHeight}
+  /* last resort: one more column (a card never under BAL.dlgs.dock.colMin px) */
+  const cl=Math.max(1,Math.min(n,3,Math.floor(W/(D.colMin||250))));if(!fits()&&cl>used){used=cl;g.style.setProperty("--kdvN",cl);g.classList.add("kdv-multi");try{g.__kotSig=null;if(typeof kitOptTier==="function")kitOptTier(g);if(typeof kitOptPersonEq==="function")kitOptPersonEq(g)}catch(e){}void g.offsetHeight}
+  /* still scrolls at the most compact level: take the column count whose list is shortest (a wide row shows long text in fewer lines than a narrow card) */
+  if(!fits()){let best=used,bh=g.scrollHeight;for(let c=1;c<=cl;c++){if(c===used)continue;g.style.setProperty("--kdvN",c);g.classList.toggle("kdv-multi",c>1);try{g.__kotSig=null;if(typeof kitOptTier==="function")kitOptTier(g);if(typeof kitOptPersonEq==="function")kitOptPersonEq(g)}catch(e){}void g.offsetHeight;if(g.scrollHeight<bh){bh=g.scrollHeight;best=c}}
+   g.style.setProperty("--kdvN",best);g.classList.toggle("kdv-multi",best>1);try{g.__kotSig=null;if(typeof kitOptTier==="function")kitOptTier(g);if(typeof kitOptPersonEq==="function")kitOptPersonEq(g)}catch(e){}used=best;void g.offsetHeight}
+  g.dataset.kdvc=used;
+  /* the kit's own late passes (pictures / fonts arriving, kitOptTier's ResizeObserver) can change a row height after this fit: check again twice and step on */
+  g.__kdvR=(g.__kdvR|0);if(g.__kdvR<3){g.__kdvR++;setTimeout(()=>{try{if(this.cur&&g.isConnected&&g.scrollHeight>g.clientHeight+1)this.fit(M,g)}catch(e){}},g.__kdvR*350)}},
  /* the card left: the result (if any) in the same box, then the scene ends */
- release(){const c=this.cur;if(!c)return;this.cur=null;clearInterval(this.wd);try{if(this.mo)this.mo.disconnect()}catch(e){}const M=document.getElementById("modal");if(M){M.classList.remove("kdvin");const d=M.querySelector(".dlg");if(d)d.classList.remove("kdv-card")}
+ release(){const c=this.cur;if(!c)return;this.cur=null;clearInterval(this.wd);try{if(this.mo)this.mo.disconnect()}catch(e){}const M=document.getElementById("modal");if(M){M.classList.remove("kdvin","kdv-cq");const d=M.querySelector(".dlg");if(d)d.classList.remove("kdv-card")}
   if(typeof DLGS==="object")DLGS.playing=true;/* the next card waits under the scene (jdlgs showModal gate) */if(M&&Q.length)M.hidden=true;
   const D=this.B()||{},t0=Date.now(),R={Sc:c.Sc,done:false};this.res=R;
   const look=()=>{if(R.done)return;const t=document.getElementById("rtoast"),now=this.rtNow();
@@ -104,6 +116,11 @@ ${X}>.dlg.kdv-card>#mb .opts.kdv-grid{display:grid!important;grid-template-colum
 ${X}>.dlg.kdv-card>#mb .opts.kdv-grid>button.ka{grid-column:auto!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important}
 ${X}>.dlg.kdv-card>#mb .opts.kdv-cp>button.ka{min-height:0!important}
 ${X}>.dlg.kdv-card>#mb .opts.kdv-cp>button.ka>.kaart{transform:scale(.8);transform-origin:left center;margin:-8px 0!important}
+${X}.kdv-cq>.dlg.kdv-card>#mb{gap:4px!important;padding:6px 12px 10px!important}
+${X}.kdv-cq>.dlg.kdv-card>#mb .opts.kdv-grid{gap:4px!important;padding:0 2px!important}
+${X}.kdv-cq>.dlg.kdv-card>#mb .opts.kdv-grid>button.ka{padding-top:3px!important;padding-bottom:3px!important}
+${X}.kdv-cq>.dlg.kdv-card>#mb .opts.kdv-cp>button.ka>.kaart{display:none!important}/* last resort: the card keeps its title + Tốn / Được / Mất rows + odds word, the small picture square steps out */
+${X}.kdv-cq>.dlg.kdv-card>#mb .kpmain .kft,${X}.kdv-cq>.dlg.kdv-card>#mb .spkt p{font-size:.9rem!important;line-height:1.35!important}
 ${X}>.dlg.kdv-card>#mr{flex:0 0 auto!important}
 .kscn.kdv-dock{cursor:default}
 body.kdvres #rtoast.rtoast.on{position:fixed!important;left:var(--kdvL)!important;width:var(--kdvW)!important;max-width:none!important;min-width:0!important;right:auto!important;top:auto!important;bottom:var(--kdvB)!important;
