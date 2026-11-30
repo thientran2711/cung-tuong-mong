@@ -163,7 +163,7 @@ let fail=0,pass=0;const ok=(c,m)=>{if(c)pass++;else fail++;if(!c||process.env.V)
      ok(s.tags.length===0,`${dev} ${id} line ${i+1}: no name tag over a figure (L2849) ${JSON.stringify(s.tags)}`);
      ok(s.veil,`${dev} ${id} line ${i+1}: no unmet name in a box (j61 veil)`);
      ok(i<1||s.more,`${dev} ${id} line ${i+1}: «Xem thêm» shown`);
-     if(fam1&&SHOTS&&i===o.n-1)await p.screenshot({path:path.join(OUT,`talk-${FAM}-1-mid-${dev}.png`)});
+     if(fam1&&SHOTS&&i===o.n-1){await g.waitForFunction(()=>!document.getElementById('kdaytc'),null,{timeout:12000}).catch(()=>{});await g.waitForTimeout(300)}if(fam1&&SHOTS&&i===o.n-1)await p.screenshot({path:path.join(OUT,`talk-${FAM}-1-mid-${dev}.png`)});
      if(i===o.n-1&&o.n>1){const lg=await g.evaluate(()=>{const b=document.querySelector('.kscn .ktalk-xt:not([hidden])');if(!b)return -1;b.click();const n=document.querySelectorAll('.ktalk-full .ktalk-b').length;return n});
       ok(lg===o.n,`${dev} ${id}: «Xem thêm» holds every line (${lg}/${o.n})`);if(fam1&&SHOTS)await p.screenshot({path:path.join(OUT,`talk-${FAM}-2-xemthem-${dev}.png`)});
       await g.evaluate(()=>{const x=document.querySelector('.ktalk-full [data-kitx="talklog"], .ktalk-full .kitx, .ktalk-full button');if(x)x.click()});await g.waitForTimeout(200);ok(await g.evaluate(()=>!document.querySelector('.ktalk-full')),`${dev} ${id}: the log closes with its ✕`)}
