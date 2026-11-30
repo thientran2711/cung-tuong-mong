@@ -42,8 +42,10 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
   const more=document.createElement("button");more.type="button";more.className="lnk ktalk-xt";more.textContent="Xem thêm";more.hidden=true;
   more.addEventListener("click",e=>{e.stopPropagation();T.full()});
   const boxOf=ln=>ln.side==="r"?B.r:B.l;
+  /* K-TALK-TAG: the host knows which box shows a NAME now (data-ktalk-l / data-ktalk-r) — a figure tag of the host steps aside only while its box names that person */
+  T.named=()=>{try{[["l",B.l],["r",B.r]].forEach(([k,x])=>{const w=x.querySelector(":scope>.ktalk-who");const on=!x.hidden&&w&&!w.hidden;if(on)host.setAttribute("data-ktalk-"+k,"1");else host.removeAttribute("data-ktalk-"+k)})}catch(e){}};
   const show=(ln,now)=>{const b=boxOf(ln);b.hidden=false;b.classList.toggle("ktnar",ln.side==="n");const w=b.querySelector(":scope>.ktalk-who"),tx=b.querySelector(":scope>.ktalk-tx");
-   ktalkWhoSet(w,ln);b.__ln=ln;
+   ktalkWhoSet(w,ln);b.__ln=ln;T.named();
    /* lit = the speaker's box; the other dimmed (narration: both lit) */
    B.l.classList.toggle("ktoff",ln.side==="r");B.r.classList.toggle("ktoff",ln.side!=="r"&&ln.side!=="n");
    if(!now&&!ktalkStill())b.animate([{opacity:.35},{opacity:1}],{duration:KIT_TALK.fade,easing:"ease-out"});
@@ -64,7 +66,7 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
   T.place=b=>{if(!b)return;T.box=b;const w=Math.round(b.w*KIT_TALK.bw[ip]),half=Math.max(56,Math.floor((b.h-KIT_TALK.gap)/2));
    Object.assign(B.l.style,{left:Math.round(b.x)+"px",top:Math.round(b.y)+"px",width:w+"px",maxHeight:half+"px"});
    Object.assign(B.r.style,{left:Math.round(b.x+b.w-w)+"px",bottom:Math.round((host.clientHeight||0)-(b.y+b.h))+"px",width:w+"px",maxHeight:half+"px"});T.fit();
-   [B.l,B.r].forEach(x=>{const wv=x.querySelector(":scope>.ktalk-who");if(x.__ln&&x.__ln.side!=="n"&&!wv.textContent.trim())ktalkWhoSet(wv,x.__ln)})};
+   [B.l,B.r].forEach(x=>{const wv=x.querySelector(":scope>.ktalk-who");if(x.__ln&&x.__ln.side!=="n"&&!wv.textContent.trim())ktalkWhoSet(wv,x.__ln)});T.named()};
   /* the whole scene log (owner: «xem thêm … thấy toàn bộ những cái câu»): a kit dialog box over the scene, kit ✕ */
   T.full=()=>{if(T.dead||T.fullOn||typeof kitDlgBox!=="function")return;const lg=document.createElement("div");lg.className="ktalk-log";
    lines.slice(0,T.i+1).forEach(ln=>{const b=document.createElement("div");b.className="ktalk-b ktk-"+ln.side;{const w=document.createElement("div");w.className="ktalk-who";if(ktalkWhoSet(w,ln,true))b.appendChild(w)}const tx=document.createElement("div");tx.className="ktalk-tx";tx.textContent=ln.text;b.appendChild(tx);lg.appendChild(b)});
@@ -73,7 +75,7 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
    const close=()=>{try{box.remove()}catch(e){}if(host.boxes)host.boxes=host.boxes.filter(x=>x!==box);T.fullOn=null};
    /* the kit ✕ (kitXHTML) with its own data-kitx: kitCloseSync clears every data-kitx="panel" ✕ of an event frame that has no closer, never this one */
    try{const h=box.querySelector(":scope>.kph");if(h&&typeof kitXHTML==="function"){h.insertAdjacentHTML("beforeend",kitXHTML('data-kitx="talklog"'));const x=h.lastElementChild;x.addEventListener("click",e=>{e.stopPropagation();e.preventDefault();close()})}}catch(e){}box.addEventListener("click",e=>e.stopPropagation());lg.scrollTop=lg.scrollHeight};
-  T.destroy=()=>{T.dead=true;try{T.cur&&T.cur.stop()}catch(e){}try{T.fullOn&&T.fullOn.remove()}catch(e){}el.remove();document.removeEventListener("keydown",T.key)};
+  T.destroy=()=>{T.dead=true;try{host.removeAttribute("data-ktalk-l");host.removeAttribute("data-ktalk-r")}catch(e){}try{T.cur&&T.cur.stop()}catch(e){}try{T.fullOn&&T.fullOn.remove()}catch(e){}el.remove();document.removeEventListener("keydown",T.key)};
   T.key=e=>{if(T.dead||!el.isConnected)return document.removeEventListener("keydown",T.key);if(!/^(Enter| )$/.test(e.key)||T.ended)return;const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select,button"))return;if(T.tap())e.preventDefault()};
   document.addEventListener("keydown",T.key);
   (host||document.body).appendChild(el);if(o.box)T.place(o.box);
