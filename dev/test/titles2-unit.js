@@ -85,7 +85,7 @@ const settle=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestA
   ck(Object.keys(T72I).every(k=>C[`vn_${k}_t`]&&C[`vn_${k}_a`]&&BAL.dh.T[`vn_${k}_t`].n.length===1),`F2 every T7 chain (${Object.keys(T72I).length}) has its own pair, once`);
   /* F6 (E62, E61r FAIL r2): every COMPOSED việc nhờ seed (j72c "c:<id>", J72SEEDS) has its own good + bad pair from its seed field dh, given once by q72End */
   {const L=(typeof J72SEEDS!=='undefined'&&Array.isArray(J72SEEDS))?J72SEEDS:[];const bad=L.filter(sd=>{const t='c:'+sd.id;return !T72I[t]||!C[`vn_${t}_t`]||!C[`vn_${t}_a`]||C[`vn_${t}_t`].n===C[`vn_${t}_a`].n||sd.dh.split('/')[0].trim()!==C[`vn_${t}_t`].n});
-   ck(L.length>=256&&!bad.length,`F6 every composed seed (${L.length}) has its own pair from its dh field ${bad.slice(0,5).map(s=>s.id).join(',')}`);
+   ck(L.length>=252/* 256 − the 4 taste seeds event-cull cut (owner 30/11 ~02:50Z) */&&!bad.length,`F6 every composed seed (${L.length}) has its own pair from its dh field ${bad.slice(0,5).map(s=>s.id).join(',')}`);
    const t='c:'+(L[0]&&L[0].id);S.dh={};const y1={tid:t,id:999101};q.a.push(y1);try{q72End(y1,'ok')}catch(e){F.push('q72End c: threw '+e.message)}
    const y2={tid:t,id:999102};q.a.push(y2);try{q72End(y2,'bad')}catch(e){}
    ck(S.dh[`vn_${t}_t`]&&S.dh[`vn_${t}_t`].i>=0&&S.dh[`vn_${t}_a`]&&S.dh[`vn_${t}_a`].i>=0,'F6 a composed chain: ok → its good title, bad (bại lộ) → its bad title');

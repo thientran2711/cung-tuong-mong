@@ -137,9 +137,11 @@ function k3AsRows(){if(!S||S.dead)return[];const rd=window.kitRoad&&kitRoad();
  /* consort-only facts (Lật thẻ, Có thai, Bổng lộc…): none in lãnh cung nor at home (review/small-bugs-2) */if(rd)return[];const L=[];const hv=k=>{const b=k3hc(k);return b?k3val(b):""};
  L.push(["mat","Tai mắt",S.mat|0]);
  let c="",n="";try{c=seasonConcW()}catch(e){}try{n=chanceLvl(nightCh())}catch(e){}
- if(c)L.push(["con","Có thai (năm)",c]);if(n)L.push(["dem","Lật thẻ",n]);
+ /* PREG-DUE (MAIN 209 ruling 30/11): while she is pregnant (and knows it) the cell is no conception chance but the short form «Mang thai N/T tuần» / «Giấu thai N/T tuần» (j8 pregLab / pregNT) */
+ if(S.preg&&!S.pregUnk)L.push(["con",pregLab(S),pregNT(S)]);else if(c)L.push(["con","Có thai (năm)",c]);if(n)L.push(["dem","Lật thẻ",n]);
  L.push(["an","Ân tình (đêm)",S.an|0]);const aw=hv("aw");if(aw!=="")L.push(["aw","Số lần ân thưởng",aw]);
  const bl=k3hc("bl");if(bl)L.push(["bl",k3lab(bl).replace(/\s*sau$/,"")||"Bổng lộc","sau "+k3val(bl)]);return L}
+window.k3AsRows=k3AsRows;/* the Ân sủng rows, for tests (dev/test/preg-due.js) */
 function k3AnSung(one,open){const L=k3AsRows();if(!L.length)return"";
  if(one)return `<div class="k3p kas kas1"><button type="button" class="k3r kas-one" data-kasall="1" title="Ân sủng · chạm để mở"><span class="k3l">Ân sủng</span><b>›</b></button></div>`;
  return `<div class="k3p kas${open?" kasopen":""}">`+(open?`<button type="button" class="k3h kasfold" data-kasfold="1" title="Ân sủng · chạm để thu lại"><span>Ân sủng</span><b>‹</b></button>`:`<span class="k3h">Ân sủng</span>`)+L.map(([k,l,v])=>`<button type="button" class="k3r kasr" data-kas="${k}" title="${esc(l)}: ${esc(String(v))} · chạm để xem"><span class="k3l">${esc(l)}</span><b>${esc(String(v))}</b></button>`).join("")+`</div>`}
@@ -230,7 +232,7 @@ document.addEventListener("click",e=>{const p=e.target.closest&&e.target.closest
  k3Explain(k)},true);
 /* owner 11/15 04:05Z: the "Tư chất · trạng thái" sheet is GONE — every fact lives in the top bar, the stage plaques or the court / Ân sủng
    chips. A tap on a fact opens its own explanation (the j19 status-cell card: HX text, Bổng lộc card, Ân thưởng card), never a sheet. */
-function k3Explain(k){try{if(!S||S.dead||Q.length)return;try{window.kitHxRoad&&kitHxRoad()}catch(e){}const b=k3hc(k);
+function k3Explain(k){try{if(!S||S.dead||Q.length)return;if(k==="con"&&S.preg&&!S.pregUnk)k="preg";if(k==="preg"&&typeof pregCanHide==="function"&&pregCanHide(S)){Q.unshift(pregAskCard());showModal();return}/* PREG-CARD: while pregnant the cell is the pregnancy line; hidden → «Báo hay giấu thai» (the same card as the j19 chip), else the chip text */try{window.kitHxRoad&&kitHxRoad()}catch(e){}const b=k3hc(k);
  if(b&&!b.classList.contains("keep")){b.click();return}
  const t=typeof HX==="object"&&HX[k];if(t){const hc=$$("hud-"+k),hl=hc&&hc.querySelector(".kstl");Q.unshift({t:b?k3lab(b)||T(b.textContent):hl?T(hl.textContent):k,h:`<p>${t}</p>${k==="duc"&&k3DucNeed()?`<p>${k3DucNeed()}</p>`:""}`});showModal()}}catch(e){}}
 window.k3Explain=k3Explain;

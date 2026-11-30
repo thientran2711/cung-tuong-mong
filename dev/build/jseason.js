@@ -3,8 +3,8 @@
    adopted by MAIN 172 ~05:40Z). History (law 8): Qing 宮分 cloth counted per year / by season (換季 3rd + 9th month), unused allowance commuted to
    silver (折銀), old tea goes musty; NO recorded penalty for a palace woman in last season's dress → gain only.
    Numbers: BAL.stip.cloth / keep / teaAge / ban (jstip, ONE CORE). Loads after jstip, jration, jallot, jeitem (outermost stipGoods wrapper).
-   1. CLOTH BY SEASON: jstip stipList issues the cloth line only in BAL.stip.cloth.m (one bolt, grade by rank). A garment sewn now carries the
-      season (wdSew → e.sea); worn in the same half of the year (Xuân·Hạ / Thu·Đông) it gives Sắc +BAL.stip.cloth.fit (wearBonus).
+   1. CLOTH BY SEASON: jstip stipList issues the cloth line only in BAL.stip.cloth.m (one bolt, grade by rank). The «mặc đúng mùa» Sắc bonus is CUT
+      (owner OD L2900, MAIN 213 ruling 30/11: no colour / season dress modifier anywhere); the sewn garment stays an ordinary robe (law 6c).
    2. CEILING (her and every NPC, law 1; replaces the silent NPC npcKeep trim, law 14): at the monthly issue, a line whose stock in the chest is
       already at BAL.stip.keep gets no new piece; the piece's value at the Nội vụ phủ buy-back price (econPrice: BAL.stip.resell) is paid in bạc
       instead (law 6c: the piece is never made, its value is in the purse, the frame row and the log; NPC: p.stip.qb). Skimmed months: the silver
@@ -47,18 +47,12 @@ function ssCeil(p,G,SK){let qb=0;const L=[];const have={};
   if(G&&G.stale)t+=`${t?"; ":""}${G.stale} phần trà để lâu đã mốc`}catch(e){}return t};window.stipGoodsTxt=stipGoodsTxt})();
 /* the chest shows the silver too */
 (function(){if(typeof stipShow!=="function")return;const s0=stipShow;stipShow=function(G,net){const a=[...arguments];try{if(G&&G.qb)a[1]=(net||0)+G.qb}catch(e){}return s0.apply(this,a)};window.stipShow=stipShow})();
-/* 1. the garment knows its season; worn in its half of the year → Sắc +fit */
-const SS_HALF={"Xuân":"nong","Hạ":"nong","Thu":"lanh","Đông":"lanh"};
-function ssSeaNow(){try{return SEASON[S.month-1]}catch(e){return""}}
-function ssFit(p){try{const w=wdOf(p),e=w&&w.y;return e&&e.sea&&SS_HALF[e.sea]===SS_HALF[ssSeaNow()]?BAL.stip.cloth.fit:0}catch(e){return 0}}
-(function(){if(typeof wdSew!=="function")return;const s0=wdSew;wdSew=function(p,fk){const e=s0.apply(this,arguments);try{if(e)e.sea=ssSeaNow()}catch(x){}return e};window.wdSew=wdSew})();
-(function(){if(typeof wearBonus!=="function")return;const w0=wearBonus;wearBonus=function(p){const b=w0.apply(this,arguments);try{const f=p&&ssFit(p);if(f){b.sac=(b.sac||0)+f;b.ssFit=f}}catch(e){}return b};window.wearBonus=wearBonus})();
-function ssSewTxt(k){try{const g=typeof wdFabOf==="function"?wdFabOf(k):null;const n=g&&WD_ITEMS[g]?WD_ITEMS[g].n:"y phục";const s=ssSeaNow();
-  return `thành: ${n}, áo mùa ${s.toLowerCase()} · mặc hợp mùa (${SS_HALF[s]==="nong"?"xuân, hạ":"thu, đông"}): Sắc +${BAL.stip.cloth.fit}`}catch(e){return "thành: y phục"}}
+/* 1. review/event-cull (OD L2900): no season-dress bonus; the «May áo» line names only the robe it makes (old saves: a robe's e.sea tag is ignored) */
+function ssSewTxt(k){try{const g=typeof wdFabOf==="function"?wdFabOf(k):null;const n=g&&WD_ITEMS[g]?WD_ITEMS[g].n:"y phục";return `thành: ${n}`}catch(e){return "thành: y phục"}}
 /* 4. ban cho kẻ hầu: the allotment lines only */
 function ssBanOk(k){const f=ssFam(k);return !!f&&k!=="tramoc"&&k!=="vaitho"}
 function ssBan(p,ix){const e=p.inv&&p.inv[ix];if(!e||e.h||e.w||!ssBanOk(e.k))return"";const m=p===S?S.maid:p.maid;if(!m)return"";
  p.inv.splice(ix,1);m.inv=m.inv||[];m.inv.push(Object.assign({},e,{from:"ban",giver:p.name||""}));ap(p,{maid:BAL.stip.ban.maid});
  return `${p===S?"Ngươi":p.name} ban ${itm(e.k).n} cho ${m.name}. Thiện cảm của cung nữ ${balSg(BAL.stip.ban.maid)}. `}
 (function(){if(typeof itemAct!=="function")return;const i0=itemAct;itemAct=function(a,ix){if(a==="ban"){if(S.dead||Q.length)return;const r=ssBan(S,ix);if(r){log(r);render()}return}return i0.apply(this,arguments)}})();
-window.ssBan=ssBan;window.ssFam=ssFam;window.ssFit=ssFit;
+window.ssBan=ssBan;window.ssFam=ssFam;
