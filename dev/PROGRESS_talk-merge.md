@@ -118,3 +118,10 @@ Branch review/talk-merge = LIVE 98d3566b + 3 commits. Done: steps 1–3. Left: R
 
 ## MAIN 211 rulings (30/11 ~03:16Z)
 (1) face = tier range → Foreman B kit job (not this seat) · (2) «Thử lòng» → Dò la: do it in a fix round only (else the successor) · (3) iPad kit grid reflow → Foreman B · (4) «drawn twice» → BTN-COUNT-2. Seat stopped after RV READY; on an RV-214 FAIL MAIN opens the successor from this report.
+
+## RV-214 r1 = FAIL on f9acb11f (30/11 ~03:27Z; details rv214.md §6, handover branch) → SUCCESSOR FIX LIST
+1. HIDDEN COST (law 3): the ONE face of «Giúp đỡ nàng · vừa» shows Tốn 1 khắc but not Bạc 20; «Tặng quà · nặng» does not show «1 món trong rương». Lead: jone.js doorFold decoration (`if(m.a){… d.c …}` copies the member's fields; the talk member's c.bac is there but the face line comes from x/optLine). Either make the ONE face carry the picked member's real cost (c.bac, «chọn 1 món») or get MAIN's ruling that it waits for Foreman B's K-DOOR-ACTCARD-ROWS unit.
+2. LAW 2 RISE NOT SEEN on the face: NHẸ Trò chuyện's Được merges every member («thiện cảm + · quý ++ · tin +++», door hint via doorGain over ALL members) while VỪA / NẶNG read «quý ++». Fix: the NHẸ face reads only the PICKED / pickable members (exclude dominated «Thử lòng»; MAIN 211 ruling: move «Thử lòng» to the Dò la matter = drop it from the talk/hc re in jdoor.js + add to P5 nhẹ). Then check the words rise nhẹ < vừa < nặng from real values (secret 7 / Giúp đỡ 10 / Tặng quà 12).
+3. ORDER on Fold focus: row 1 «Cùng chơi · nhẹ | Thách đấu · vừa | Chào hỏi · nhẹ», talk set on row 2. Lead: jdf.js dfActs builds tiles from the popCard DOM buttons per pcard group; the pcard / kit grid order (kitOptTier «S first») re-flows. Make dfActs (or the pcard group) keep TS order: sort `acts` by TS set index then tier (TS.of on the option `o`).
+4. KIT law 9: KIT.md part «FLAT TIER SET TITLE» + span class ktw need Foreman B's sign-off → send a KIT REQUEST to Foreman B (or B's OK) before re-review.
+role-parity: RV-214 is running it.
