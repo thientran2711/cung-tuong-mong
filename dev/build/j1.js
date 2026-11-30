@@ -100,8 +100,8 @@ function word(o){return KIT_ODDS[oddsLv(o)]}
    chết… in Được / Mất / Kèm, result cards, Sổ ghi, hints, the HUD) reads on the chance scale Rất thấp / Thấp / Vừa / Cao / Rất cao. Same numbers. */
 function chanceLvl(n){return n<=0?"Không có":n<8?"Rất thấp":n<18?"Thấp":n<35?"Vừa":n<60?"Cao":"Rất cao"}
 function chanceLo(n){return chanceLvl(n).toLowerCase()}
-function chanceW(n){return n<=0?"không thể":word(n)}/* law 7 (E2-ODDS-WORD): a thin alias of word(): the ONE 7-band ladder (BAL.odds.cut) for every side chance too; the old typed 5-band «khả năng …» is retired. chanceLvl/chanceLo stay ONLY for the HUD status cells (OD L228). */
-const CHW=/(?!)/;/* retired: no «khả năng …» phrase exists any more; kept so old call sites still read */
+function chanceW(n){return n<=0?"không có khả năng":"khả năng "+chanceLo(n)}
+const CHW=/khả năng (rất thấp|thấp|vừa|cao|rất cao)|không có khả năng/;
 function cl(v,a,b){return Math.max(a,Math.min(b,v))}
 /* ODDS CAP (owner 17/11 ~17:00Z + 17:35Z "Trần 95%, việc chắc ăn mà hỏng thì chỉ hỏng nhẹ"): nothing rolled is ever sure. ONE cap in BAL:
    BAL.odds.lo / hi (5 / 95). roll(o) = THE roll every chance in the game uses (hers and NPCs'): it never passes above hi. oddsCl(o) = an act's

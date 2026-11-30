@@ -14,7 +14,7 @@ const card=p=>p.evaluate(()=>{const m=document.querySelector('#modal');return m&
   let t=await card(p);const BAL_CAP2=await p.evaluate(()=>BAL.illCure.sucCap[2]);
   ok(chip,`${name} status chip «Lao phổi · nặng» present`);
   ok(/Bắt mạch, chữa bệnh/.test(t)&&/· nhẹ/.test(t)&&/· vừa/.test(t)&&/· nặng/.test(t),`${name} chip opens the tier card nhẹ·vừa·nặng: ${t.slice(0,260)}`);
-  ok(/Lao phổi · nặng\./.test(t)&&/không qua khỏi: (?:Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững|không thể)/.test(t)&&new RegExp('Sức tối đa chỉ '+BAL_CAP2).test(t),`${name} card shows the honest danger line in words + the Sức cap`);
+  ok(/Lao phổi · nặng\./.test(t)&&/không qua khỏi: khả năng/.test(t)&&new RegExp('Sức tối đa chỉ '+BAL_CAP2).test(t),`${name} card shows the honest danger line in words + the Sức cap`);
   ok(!/\d+ ?%/.test(t),`${name} no % on the card (law 7)`);
   ok(/Tĩnh dưỡng · nhẹ|Tự bốc thuốc · nhẹ/.test(t)&&/Sang Thái y viện xin thuốc · vừa/.test(t)&&/Truyền thái y · nặng/.test(t)&&/Cầu xin ngự y · nặng/.test(t),`${name} every tier is a CURE road (no pulse-only road while ill)`);
   await p.screenshot({path:`${OUT}/${name}-1-ill-card.png`});
@@ -121,7 +121,7 @@ const card=p=>p.evaluate(()=>{const m=document.querySelector('#modal');return m&
   const kc=await p.evaluate(async()=>{const k={name:"Thử Nhi",sex:"m",age:2,hp:90,tal:50,fond:50,alive:true};S.kids.push(k);Q.length=0;try{$("modal").hidden=true}catch(e){}
    kidIllHit(S,k,50,"sốt cao co giật");render();await new Promise(r=>setTimeout(r,900));const m=document.querySelector('#modal');const t=m&&!m.hidden?m.innerText:"";
    return{t,left:!!S.kidAlarm}}).catch(e=>({t:"",err:String(e).slice(0,160)}));
-  ok(/Thử Nhi lâm bệnh/.test(kc.t)&&/Đường chữa/.test(kc.t)&&/Cầu xin ngự y cho Thử Nhi/.test(kc.t)&&/không qua khỏi: (?:Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững|không thể)/.test(kc.t)&&!/\d+ ?%/.test(kc.t)&&!kc.left,`${name} Q3 the child card opens once, roads + odds in words, no % ${kc.t.replace(/\n+/g,' | ').slice(0,400)}`);
+  ok(/Thử Nhi lâm bệnh/.test(kc.t)&&/Đường chữa/.test(kc.t)&&/Cầu xin ngự y cho Thử Nhi/.test(kc.t)&&/không qua khỏi: khả năng/.test(kc.t)&&!/\d+ ?%/.test(kc.t)&&!kc.left,`${name} Q3 the child card opens once, roads + odds in words, no % ${kc.t.replace(/\n+/g,' | ').slice(0,400)}`);
   await p.screenshot({path:`${OUT}/${name}-3-kid-card.png`});
   await p.evaluate(()=>{Q.length=0;try{$("modal").hidden=true}catch(e){}const i=S.kids.findIndex(k=>k.name==="Thử Nhi");if(i>=0)S.kids.splice(i,1);render()});
   /* ---------- r4 (MAIN 186, Foreman F s21g): a MILD illness («Tâm bệnh · nhẹ») is never HUD-only ---------- */
@@ -129,7 +129,7 @@ const card=p=>p.evaluate(()=>{const m=document.querySelector('#modal');return m&
   const mild=await p.evaluate(async()=>{S.ill=null;delete S.illAlarm;Q.length=0;try{$("modal").hidden=true}catch(e){}render();catchIll(S,"tambenh");render();await new Promise(r=>setTimeout(r,900));
    const m=document.querySelector('#modal');const t=m&&!m.hidden?m.innerText.replace(/\s+/g," "):"";const left=!!S.illAlarm;Q.length=0;try{m.hidden=true}catch(e){}render();await new Promise(r=>setTimeout(r,300));
    const again=(()=>{const mm=document.querySelector('#modal');return !!(mm&&!mm.hidden)})();return{t,left,again}});
-  ok(/Tâm bệnh · nhẹ\./.test(mild.t)&&/Bệnh này không nguy đến tính mạng/.test(mild.t)&&/tự khỏi: (?:Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững|không thể)/.test(mild.t)&&/Tĩnh dưỡng · nhẹ/.test(mild.t)&&/xin thuốc · vừa/.test(mild.t)&&/Truyền thái y · nặng/.test(mild.t)&&/Cầu xin ngự y · nặng/.test(mild.t)&&!/\d+ ?%/.test(mild.t),`${name} r4 mild Tâm bệnh: the card opens by itself with danger words + the tier roads, no % ${mild.t.slice(0,300)}`);
+  ok(/Tâm bệnh · nhẹ\./.test(mild.t)&&/Bệnh này không nguy đến tính mạng/.test(mild.t)&&/tự khỏi: khả năng/.test(mild.t)&&/Tĩnh dưỡng · nhẹ/.test(mild.t)&&/xin thuốc · vừa/.test(mild.t)&&/Truyền thái y · nặng/.test(mild.t)&&/Cầu xin ngự y · nặng/.test(mild.t)&&!/\d+ ?%/.test(mild.t),`${name} r4 mild Tâm bệnh: the card opens by itself with danger words + the tier roads, no % ${mild.t.slice(0,300)}`);
   ok(!mild.left&&!mild.again,`${name} r4 the fall-ill card opens once (not again on the next render)`);
   /* the visible chip of a mild illness (top bar) opens the same card */
   const mtap=await p.evaluate(async()=>{const c=[...document.querySelectorAll('[data-k3="ill"],[data-hx="ill"]')].find(e=>e.offsetParent);if(!c)return"no visible chip";c.click();await new Promise(r=>setTimeout(r,500));

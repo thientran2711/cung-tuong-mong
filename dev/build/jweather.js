@@ -56,7 +56,7 @@ function wxRisk(p,o){o=o||{};const sev=wxSev();if(!sev)return{sev:0,cold:0,slip:
   if(wxHasGear(p,"slip")){s*=W.gear;why.push("có giày đế cỏ: bớt một nửa trơn trượt")}
   const h=wxHelper(p);if(h){c*=W.help;s*=W.help;why.push(`${h.name} che dù và dìu đi: bớt rủi ro`)}}
  return{sev,cold:Math.max(1,Math.round(c)),slip:Math.max(1,Math.round(s)),why,kieu}}
-function wxRiskWord(n){return chanceW(n)}
+function wxRiskWord(n){return typeof chanceW==="function"?chanceW(n):"khả năng thấp"}
 /* what happens: same for her and NPCs; returns a line ("" = nothing) */
 function wxHit(p,R){let r="";const me=p===S,nm=me?"Ngươi":`${rkName(p)} ${p.name}`;
  if(roll(R.slip)){ap(p,{suc:-BAL.wx.slipSuc});r+=`${nm} trượt chân trên đá ${wxKind()==="băng tuyết"?"đóng băng":"ướt"}, ngã đau. Sức −${BAL.wx.slipSuc}. `;

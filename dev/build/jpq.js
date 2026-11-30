@@ -123,7 +123,7 @@ function pqNpc(v){if(!pqHost()||!S||S.dead||!v||!v.alive||v.out||v.confined)retu
 (function(){if(typeof npcMonthly!=="function")return;const m0=npcMonthly;npcMonthly=function(v){const r=m0.apply(this,arguments);let x="";try{x=pqNpc(v)}catch(e){console.error("pq npc",e)}return x?(r||"")+x:r}})();
 /* her card: two more targets in jpoison's "Bỏ độc vào…" picker (kit options; closed ones say why) */
 function pqLine(who,k,X){const P=PGX[k],Q=BAL.pq;const won=k==="hacdinh"?`${PQ_N[who]} băng hà`:`${PQ_N[who]} suy dần, thọ bớt ${Q.slowCut} năm`;
- return `${word(X.o)} · tốn: ${BAL.pg.khac} khắc, ${P.n} -1, Đức -${Q.duc} · thành: ${won} · hỏng: Ngự thiện phòng tra xét ${Q.guard.alertMo} tháng · kèm: hỏng mà bị lần ra (${chanceW(X.cp)}): ban chết, nhà mẹ đẻ liên lụy · thành rồi vẫn có thể bị tra ra (${chanceW(X.inq)})`}
+ return `${word(X.o)} · tốn: ${BAL.pg.khac} khắc, ${P.n} -1, Đức -${Q.duc} · thành: ${won} · hỏng: Ngự thiện phòng tra xét ${Q.guard.alertMo} tháng · kèm: hỏng mà bị lần ra (khả năng ${chanceLo(X.cp)}): ban chết, nhà mẹ đẻ liên lụy · thành rồi vẫn có thể bị tra ra (khả năng ${chanceLo(X.inq)})`}
 (function(){const g0=PEND.pgpick;if(!g0)return;PEND.pgpick=function(p){const d=g0.apply(this,arguments);try{if(!d||!d.o)return d;const e=S.inv[p.ix];if(!e||!pgFood(e))return d;const dn=e.wk?e.wk.n:itm(e.k).n;
   d.t=String(d.t).replace("Hoàng thượng và Thái hậu luôn có người nếm thử, không thể.","Hoàng thượng và Thái hậu luôn có người nếm thử: chỉ khi có nguyên cớ mới dám, bị lần ra là tội chết, nhà mẹ đẻ liên lụy.");
   const R=[];for(const who of ["emp","th"]){if(who==="th"&&S.thDead)continue;const M=pqMotive(S,who);

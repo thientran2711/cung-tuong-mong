@@ -55,7 +55,7 @@ const HTML=process.argv[2]||'dev/index.html';const res=[];const ok=(c,m,x)=>{res
   Q.length=0;return out});
  for(const k in r6.cards){const c=r6.cards[k];ok(c&&c.length===4&&c[2].n==="Từ chối"&&/^(Mách lẻo|Tiếp rồi)/.test(c[3].n),`her «${k}» card: 4 answers, slot 3 «Từ chối» (the deadline answer), slot 4 mách`,c&&c.map(o=>o.n));
   ok(c&&c.every(o=>/được:/.test(o.x))&&[0,1,2,3].every(i=>/mất:/.test(c[i].x))&&!c.some(o=>/%/.test(o.x)),`her «${k}» card: every answer has a gain AND a cost, no %`,c&&c.map(o=>o.x));
-  ok(c&&/Sức -\d/.test(c[1].x)&&/bị nhìn thấu \((?:Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững|không thể)/.test(c[1].x),`her «${k}» card: slot 1 «qua loa» = Sức cost + the seen-through risk in words (law 2 + 3)`,c&&c[1].x)}
+  ok(c&&/Sức -\d/.test(c[1].x)&&/bị nhìn thấu \(khả năng/.test(c[1].x),`her «${k}» card: slot 1 «qua loa» = Sức cost + the seen-through risk in words (law 2 + 3)`,c&&c[1].x)}
  for(const k in r6.npc)ok(["full","half","no","sab"].every(z=>r6.npc[k][z]>0)&&!r6.npc[k]["?"],`NPC receiver of «${k}»: all 4 answers drawn (mindPick)`,r6.npc[k]);
  ok(r6.save&&r6.save.pid==="rcvAsk"&&r6.save.n===4,'old save: a pending rcvAsk card survives serQ → deserQ',r6.save);
  ok(["maid_take","maid_tell","maid_quiet"].every(z=>r6.maid[z]>0),'her own maid bribed: the maid chooses take / tell / quiet',r6.maid);
