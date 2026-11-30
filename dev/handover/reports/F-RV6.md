@@ -24,7 +24,7 @@ Ancestor = current origin/main 265b8b62 (checked after a fresh fetch). Lands ALO
 5. Tests: goal-links.js Fold + iPad PASS on fix and LIVE; kit-goal-link.js FAIL 2 = same pre-existing «Cách làm» row-count check; road-saves.js (LIVE save → fix): «full road tt mid-road» PASS, «no page errors» PASS, the two other lines FAIL identically on LIVE→LIVE (stale expectation, pre-existing).
 6. Wording (law 7 / VANPHONG): «Tới thẻ việc», «Mở <tab>», «Xem hàng», «(đã ở đây)», «Lúc này <tab> chưa có thẻ việc này: chưa tới buổi, hoặc chưa đủ điều kiện.», «…chưa làm được: cần Buổi sáng (đang buổi tối).» — VANPHONG terms (thẻ việc, buổi, chạm), no %, no odds word. Law 3: the button now says what the tap really does.
 7. Kit (law 9): logic only in the kit parts (kitCoach place(), kitGoalLink / kitHowPanel), defaults unchanged → every other caller draws the same; KIT.md now updated (ee3ed9f1).
-8. Quickcheck: build_site OK; open Fold / iPad / cover 0 page errors; old saves load (s22 week-5 dump; LIVE-built road save plays on); perf: game bytes +~3 KB source, no new art.
+8. Quickcheck: build_site OK; open Fold / iPad / cover 0 page errors; old saves load (s22 week-5 dump; LIVE-built road save plays on); perf: index.html +7.4 KB, no new art or assets.
 
 ## Notes (not blocking)
 - kitGoalFree waits on Q only; jtut has the fuller busy() (motion moment, mini game, picker panel…). Seen once: the coach appears while the passing «Buổi tối · Lễ Vu Lan» sweep is still fading over the board (Fold, 844x390; gone within ~2 s, card not covered at its centre). Suggest kitGoalFree reuse KTUT.busy() later (one wait).
