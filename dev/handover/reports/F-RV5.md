@@ -11,3 +11,8 @@ FAIL 1 (law 11, owner list names «hương»): Hương liệu is a consumable an
 Nit (no fail): card «còn 12 lần» = all boxes of the part, result «hộp son còn 5 lần» = that one box; both true, wording could say «tổng»/«hộp này».
 Not done: quickcheck.sh HEAD hung in coregates.sh >40 min (no gate output); killed. Not run on main for comparison.
 Scratch shots deleted; nothing pushed to main.
+
+## RE-CHECK r2 135c4d20 (ancestor = origin/main 265b8b62) — PASS ★ LAND READY review/f-item-use-a-rv 135c4d20
+FAIL 1 fixed: hương item card Tốn «1 hộp ngay rồi mỗi tháng 1 hộp (rương có N hộp)», pick result «Hao 1 hộp X, rương còn N hộp», monthly burn log named; nit fixed (card «hộp đang dùng còn 6 lần; rương có 2 hộp» = result «còn 4 lần; rương còn 2 hộp», 6-2=4 checked on shots). Build reproduces (only the CTM_BI build line differs). item-spend.js (incl. hương) ALL PASS Fold 755x1000@2 + iPad 1180x820@2, monthly-allotment ALL PASS, monthly-ration only «goods» (pre-existing on main). Looked at iPad card + result.
+Not re-run: quickcheck (worker's 2550 s run: gates PASS; perf day-life ceiling 84>72 report-only). Earlier hang: coregates.sh gave no gates.log output, last seen process dev/test/look-family-scan.js (≈40 min) — F-QC to run it.
+Minor (no fail): a tainted monthly burn logs the poison trouble without «rương còn N hộp»; item-spend-scan still misses jrest.js restDs (thuốc bổ: Tốn before + named after, so it is shown).
