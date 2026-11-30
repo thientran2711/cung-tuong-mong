@@ -30,8 +30,8 @@ Object.assign(BAL,{tw:{
     provoke:[1,-15,10,9],humil:[10,2],visit:[5,3],mediate:10,flaunt:2,flauntDanh:1/* E-GAIN3b law 3: Khoe quà ngự ban = the whole palace sees the throne's favour: Danh + for the doer (both sides, law 1) */,test:[3,-6,55],drop:20,coldRisk:2/* ACT-MOVE-6 F2 (MAIN 174 ruling): Lạnh nhạt with a truly fallen friend — each one who holds oán toward the fallen one lowers her oán toward the doer by this (her Nguy hiểm chung falls; both sides, law 1) */,follow:6,gossip:1,praiseO:60,warn:10,admon:5,admonCd:6,
     accFail:[8,25,20],vu:[10,5,4],ky:[3,1],conf:[20,15],reward:[20,10,3],
     /* pillow slander at night (her night2 option and an NPC's night, two-way row 24, AG2): odds = o[0] + Ân tình / o[1] + night score × o[2]
-       − o[3] when he is Đa nghi; thành: the target's Sủng −hit, liking −rel; hỏng: Đa nghi → the speaker's Sủng −dg[0], Danh −dg[1], else Sủng −fail */
-    pillow:{o:[30,2,3,10],hit:10,rel:5,dg:[6,3],fail:2}}
+       − o[3] when he is Đa nghi − the target's Sủng / o[4] (he believes less against a favourite) + the speaker's Tâm cơ / o[5] (WHISPER-TGT, owner 29/11); thành: the target's Sủng −hit, liking −rel; hỏng: Đa nghi → the speaker's Sủng −dg[0], Danh −dg[1], else Sủng −fail */
+    pillow:{o:[30,2,3,10,6,5],hit:10,rel:5,dg:[6,3],fail:2}}
 }});
 function twCost(k){return (BAL.tw&&BAL.tw[k])||{}}
 /* can doer a pay deed k? (the player's rule: bạc ≥ price; a Sức cost needs more Sức than it costs, j76) */

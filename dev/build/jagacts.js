@@ -70,7 +70,7 @@ function hhAct(a,v,k){const me=a===S;const nm=me?"Ngươi":`Hoàng hậu ${a.nam
  if(k==="reward"){if((a.bac||0)<-BAL.tw.reward.bac)return"";if(me)apply(BAL.tw.reward);else ap(a,BAL.tw.reward);relAdd(a,v,BAL.tw.g.reward[0]);spAdd(v,"hh",BAL.tw.g.reward[1]);ap(v,{danh:BAL.tw.g.reward[2]});return `${nm} ban thưởng cho ${NM(v)}`}
  if(k==="pardon"){if(!v.confined&&!v.out)return"";if(v!==S&&v.out&&!coldStayOk(v))return"";if(v===S){try{if(S.out)restore(false,`Hoàng hậu ${a.name} ân xá vì ${punAllyWhy(a,S)}`);else S.confined=0}catch(e){S.out=false;S.confined=0;forgetSafe(S)}}else{if(v.out)coldFree(v);v.confined=0}relAdd(a,v,BAL.ag.hh.pardonRel);if(me)apply({duc:BAL.ag.hh.pardonDuc});else ap(a,{duc:BAL.ag.hh.pardonDuc});return `${nm} ân xá cho ${NM(v)}`}
  return""}
-const AGHH={judge:{act:"xử tội",n:"spite"},conf:{act:"tịch thu trang sức",n:"spite"},reward:{act:"ban thưởng",n:"ally"},pardon:{act:"ân xá",n:"ally"},cutpay:{act:"khất bổng lộc",n:"spite"}};
+const AGHH={judge:{act:"định tội theo chứng cứ",n:"spite"},conf:{act:"tịch thu trang sức",n:"spite"},reward:{act:"ban thưởng",n:"ally"},pardon:{act:"ân xá",n:"ally"},cutpay:{act:"khất bổng lộc",n:"spite"}};
 /* the gate of each of her buttons (the player-as-Empress sees the same: empAct below) — ONE list read by her options and by her duty need */
 const AGHHG={judge:(q,p)=>!p.out&&chOK(q,p)&&rel(q,p)<0,conf:(q,p)=>!p.out&&(p.hh||0)<=netThK(q,"ghet","deep")&&p.inv.some(e=>(IT[e.k]||{}).kd==="Trang sức"&&!e.h),
  reward:(q,p)=>!p.out&&(p.hh||0)>=netTh(q,"than2")&&(q.bac||0)>=-BAL.tw.reward.bac,cutpay:(q,p)=>!p.out&&rel(q,p)<=netTh(q,"ghet")&&!p.cutPay,

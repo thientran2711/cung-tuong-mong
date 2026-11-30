@@ -193,7 +193,7 @@ rdDef("cn_chu",9,{t:"Vượt bậc",w:"v",sj:"lúc {v} sa cơ",cast(A){const ok=
   {n:"Đổi lời giúp lấy một lời thật",f:"hard",wx:"{v} khai chuyện chén ngọc năm xưa",lx:"{v} thấy bị ép",rt:"{v} viết: “Chén ngọc là ta làm vỡ.” Ngươi giữ tờ giấy ấy.",rf:"{v} xé đơn, không xin nữa."}]},
  x1:{h:"Phán một lỗi của {v}",w:"hh",if:A=>!!rv67(A,"v"),need:["v"],t:A=>`Cung nữ của {v} làm vỡ đồ ngự dụng. ${CN_Q()} bảo: “${CN_QY(1)} ${CNCHU_UP(A)>0?"nay đứng trên nàng":CNCHU_UP(A)===0?"nay đứng ngang nàng":"thấy tận mắt"}, việc này ${CN_QY()} phán.” Cả cung chờ xem.`,o:[
   {n:"Tha, tự đền đồ vỡ",e:["win","mid"],go:(A,_ok,G)=>{rdRel(A,"v",G[0])},rt:"{v} cúi đầu thật sâu trước ngươi, lần đầu tiên.",rf:"Ngươi tha, người ta bảo ngươi mềm yếu."},
-  {n:"Xử đúng phép, không nặng không nhẹ",e:["win","lose"],rt:"Cả cung phục: ngươi xử như xử bất kỳ ai.",rf:"Người ta nói ngươi mượn phép để trả thù."},
+  {n:"Phạt đúng phép, không nặng không nhẹ",e:["win","lose"],rt:"Cả cung phục: ngươi xử như xử bất kỳ ai.",rf:"Người ta nói ngươi mượn phép để trả thù."},
   {need:["hh"],n:"Xin Hoàng hậu tự phán",e:"mid",lx:"bỏ dịp tỏ lòng",rt:"Hoàng hậu phạt nhẹ, không nhắc tên ngươi."}]}},
  E:{win:{tag:"Ơn trên kẻ dưới",t:"Người ta nói: kẻ hầu năm xưa đứng trên chủ cũ mà không đạp lên nàng. Tiếng ngươi vượt cả phẩm của ngươi."},
   mid:{tag:"Phép là phép",t:"Việc xong theo lệ. {v} không mang ơn, cũng không thêm oán."},
