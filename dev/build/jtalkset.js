@@ -17,8 +17,8 @@ const SETS=[
  ["ai",null,[["nhẹ",/^Chào hỏi$/],["vừa",/^Hỏi người hầu: đó là ai\?$/]]],                             /* who is she: greet · ask a servant */
  ["hoi",["npc","elder"],[["nhẹ",/^Hỏi chuyện$/],["vừa",/^Hỏi lén$/],["nặng",/^Biếu$/]]],               /* open talk · covert talk (OD 24/11 ~07:58Z) · gift */
  /* E2-N1-RIVAL (area (a), law 2): the plot / punishment doors stand as flat tier buttons (jone FLAT: one door key, a.ftier = its tier) — each its own set,
-    side by side nhẹ → vừa → nặng: Làm nhục · Dò la · Hạ uy thế · Hãm hại · Hại hoàng tự · Lấy của · Trừng phạt (Quyền Hoàng hậu) */
- ...["P6","P5","P8","P7","P9","P10","P13"].map(k=>["f"+k,["rival","hh","chest"],[["nhẹ",k],["vừa",k],["nặng",k]]])
+    side by side nhẹ → vừa → nặng: Làm nhục · Hạ uy thế · Hãm hại · Hại hoàng tự · Lấy của · Trừng phạt (Quyền Hoàng hậu) */
+ ...["P6","P8","P7","P9","P10","P13"].map(k=>["f"+k,["rival","hh","chest"],[["nhẹ",k],["vừa",k],["nặng",k]]])
 ];
 const TS={on:1,SETS};window.TS=TS;
 /* the tier + set of one option (door option: its door key; plain option: its name) */
