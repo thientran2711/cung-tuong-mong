@@ -59,9 +59,11 @@ Side finding (NOT from this change, same on main): the servants really present (
 | promo-rules | 14/16 | 14/16, same 2 |
 | promo-root | 3 BAD (forget clock) | same 3 BAD |
 | elder-staff | timeout | timeout (pre-existing) |
-| role-parity.test | see RV line | see RV line |
+| role-parity.test | 1 FAIL (open gap list: staffUp / gift / accuse / hh:reward …, pre-existing) | run on the final build NOT finished when MAIN 214 ordered stop (budget); the change touches no act / role code. Reviewer: run `node dev/test/role-parity.test.js` and compare with main's 1 FAIL |
 | staff-census | — | 0 page errors |
 
 Device stills (old save Quý phi 3+2 → 3+1): Fold 755x1000 + iPad 1180x820, Nội vụ phủ notice + Hậu cung › Cung nhân household: 0 page errors, no horizontal overflow (scrollWidth = viewport), household 3 cung nữ + 1 thái giám. Shots kept outside git (/tmp/claude-0/sc2shots), not uploaded.
 
 Site root index.html not rebuilt on this branch (MAIN rebuilds at merge, as usual).
+
+HANDOVER: stopped on MAIN 214 budget order (30/11 ~06:27Z). Done: table, law-6c rehome, tests, census, stills, report, push. Open: role-parity on the final build (see table).
