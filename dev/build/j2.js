@@ -56,7 +56,7 @@ function pool(){const L=S.emp.likes,K=S.emp.known,tt=has("trongtai")?2:1;
     9 months × the month-10 swap), the first step rolls at oin (runOpt), the book is read for real (fpLast) and the later danger is a Kèm. */
  if(!S.preg&&S.tamco>=50){const o1=od(S.tamco),nr=fpNoRec(S,wk()),rd=fpRoad(S,o1,1,nr),bk=fpLast(S,wk());
   A.push({n:"Giả mang thai",t:"Mua chuộc thái y, độn bụng, chờ tháng thứ chín tráo con.",c:BAL.tw.fakePreg,o:100,inner:1,oin:o1,oi:rd,w:{sung:BAL.tw.g.preg[0],th:BAL.tw.g.preg[1]},l:{danh:BAL.tw.g.preg[2]},
-   x:`có 'thai'; tháng 9 phải tráo con · kèm: sổ Kính sự phòng ${bk.n?`ghi đêm cuối ${bk.gap} tuần trước (${nr?"không khớp":"khớp"} tháng thai)`:"chưa ghi đêm nào (không khớp tháng thai)"} · lộ hay tráo hỏng thì bị ban chết (tội khi quân): ${chanceW(100-Math.round(rd*100/Math.max(1,o1)))}`,go:()=>{S.preg=1;S.fake=1;S.hidden=false;S.pregWk=wk();S.khBook=0}})}
+   x:`có 'thai'; tháng 9 phải tráo con · kèm: sổ Kính sự phòng ${bk.n?`ghi đêm cuối ${bk.gap} tuần trước (${nr?"không khớp":"khớp"} tháng thai)`:"chưa ghi đêm nào (không khớp tháng thai)"} · lộ hay tráo hỏng thì bị ban chết (tội khi quân): ${word(100-Math.round(rd*100/Math.max(1,o1)))}`,go:()=>{S.preg=1;S.fake=1;S.hidden=false;S.pregWk=wk();S.khBook=0}})}
  return A}
 function artActs(){const A=[],r=S.arts;
  const D=BAL.deck;/* one table + one odds formula with the NPC's same act (BAL.deck, j75 deckOdds) */

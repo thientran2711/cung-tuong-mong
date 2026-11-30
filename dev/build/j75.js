@@ -94,7 +94,7 @@ const ng0=night;night=function(p){p=p||S;if(p!==S)return ng0.apply(this,argument
  if(!was&&S.preg&&!S.fake)pregHush(S);return r};
 function pregFind(){if(!S||S.dead)return;if(!S.preg){S.pregUnk=0;return}if(!S.pregUnk)return;if(wk()<(S.pregDisc||0)&&S.preg<4)return;
  S.pregUnk=0;const m=S.preg;const canHide=pregCanHide(S);
- const h=`<p>Mấy hôm nay ${S.maid?`cung nữ ${S.maid.name}`:"cung nữ"} thấy ngươi biếng ăn, hay buồn nôn, liền mời thái y.</p><p><b class="g">Thái y bắt mạch: ngươi đã có thai.</b> ${pregTxt(S,false)}.</p>${S.pregMismatch?`<p class="r">Tính ngày, thai này không khớp đêm thị tẩm nào trong sổ Kính sự phòng.</p>`:""}`;
+ const h=`<p>${S.maid?S.maid.name:"Cung nữ"} thấy ngươi biếng ăn, nôn khan, lén mời thái y.</p><p><b class="g">Thái y bắt mạch rồi quỳ xuống: “Chúc mừng ${typeof kspGoi==="function"?kspGoi():"tiểu chủ"}, là hỉ mạch.”</b> ${pregTxt(S,false)}.</p>${S.pregMismatch?`<p class="r">Tính ngày, thai này không khớp đêm thị tẩm nào trong sổ Kính sự phòng.</p>`:""}`;
  log(`<span class="g">Thái y bắt mạch: ngươi đã có thai.</span> ${pregTxt(S,false)}.`);Q.push(pregCard(h,canHide))}
 /* save r6 (LAW 11, the «.opts=» family): the finding card got its keep-secret / announce options AFTER the literal (card.opts=…), so it was a code
    card made at the week flip — the step write left it out and, S.pregUnk being cleared, a reload lost the choice for good (the census parsed only
@@ -115,7 +115,7 @@ function pregAnnRoad(act){const A=BAL.tw.g.ann;/* act: the Hành sự act card (
 function pregHideX(){const A=BAL.tw.g.ann,n=pregHideLeft(S);
  return `được: kẻ ác chưa biết để bỏ xạ hương hay tráo con · mất: lỡ phần thưởng báo tin (Sủng và Thái hậu quý ngươi), ${n} tuần nữa bụng lộ thì phi tần vẫn ghen +${ghenN(BAL.ghen.preg)} · kèm: kẻ tra sổ Kính sự phòng đoán ra: ${chanceW(BAL.cyc.npcRead)} mỗi tháng, bị thấy ở Thái y viện: ${chanceW(BAL.thy.seenPreg)}`}
 const pregCard=rcpReg("pregFind",(h,canHide)=>{const card={ev:1,showOut:true,t:"Báo hay giấu thai",who:pDoc(),h};/* ev: an EVENT choice (KIT 28.6); showOut: law 3 (OD 30/11 01:24Z) — this one matter shows its Được / Mất before the tap */
- if(canHide&&pregCanHide(S)){const n=pregHideLeft(S),a=pregAnnRoad();card.h=h+`<p class="past">Còn ${n} tuần (hết tháng thứ ${kitNumVi(pregHideM())}) thì bụng lộ, cả cung đều biết. Báo tin sớm thì được thưởng; giấu thì kẻ ác chưa biết mà nhắm vào thai.</p>`;
+ if(canHide&&pregCanHide(S)){const n=pregHideLeft(S),a=pregAnnRoad();card.h=h+`<p class="past">Còn ${n} tuần (hết tháng thứ ${kitNumVi(pregHideM())}) thì bụng lộ. Báo tin thì được thưởng; giấu thì kẻ ác chưa biết mà nhắm vào thai.</p>`;
   card.opts=[{n:"Giấu thai",fx:{},x:pregHideX(),go:()=>{S.hidden=true;log(`Ngươi giấu thai: còn ${pregHideLeft(S)} tuần bụng mới lộ, phi tần chưa ai biết.`)}},
   {n:"Báo tin cho Hoàng thượng",fx:a.fx,x:a.x,go:a.go}]}
  else card.btn="Đã hiểu";return card});
@@ -143,7 +143,7 @@ PEND.prep=()=>{const vp=vpItems(S).length>0,b=bestArt(),jb=prepJb(S)/* one formu
     shown as its own piece, and an over-rank piece is at risk on every tier (she wears it). */
  const jw=jb?` · trang sức đang đeo: được ưa +${jb}${vp?` · kèm: vượt phẩm, Hoàng thượng có thể thu đồ, Danh ${balSg(BAL.rl.j8.danhGo_2)}`:""}`:"";
  const nx1=(q,ln)=>()=>{const t=q+jb;if(ln||jb)log(`${ln||"Để mộc"}: đêm nay được ưa +${t-1}${jb?` (trang sức +${jb})`:""}.`);pushFront(mkP("night1",{q:t,vp:vp&&jb?1:0}),"Đêm thị tẩm")};
- return{who:pMe(),t:`<p>Kính sự phòng đã báo tin. Còn hai canh giờ trước khi kiệu đến. Chỉ kịp chuẩn bị một việc.</p><p class="past">Được ưa đêm nay: ${UA}.${jb?` Trang sức ngươi đang đeo thêm được ưa +${jb} ở mọi cách.`:""}</p>`,o:[
+ return{who:pMe(),t:`<p>Canh một kiệu đến. Chỉ kịp lo một việc.</p><p class="past">Được ưa đêm nay: ${UA}.${jb?` Trang sức ngươi đang đeo thêm được ưa +${jb} ở mọi cách.`:""}</p>`,o:[
  {n:"Để mộc, nghỉ ngơi",fx:{suc:BAL.eff.j75.sucFx},x:`giữ sức: Sức ${balSg(BAL.eff.j75.sucFx)}${jb?"":" · không thêm được ưa"}${jw}`,go:nx1(TP.q[0],"")},
  {n:"Điểm trang lộng lẫy",fx:{bac:-TP.bac[1]},x:`son phấn: được ưa +${TP.q[1]-1+jb}${jw}`,go:nx1(TP.q[1],"Điểm trang")},
  {n:`Tập trước ${b.n}`,fx:{suc:-TP.suc},x:`${word(oP)} · thành: được ưa +${TP.q[1]-1+jb} · hỏng: được ưa +${TP.q[0]-1+jb}${jw}`,go:()=>{const ok=roll(oP);const q=ok?TP.q[1]:TP.q[0];log(`Tập trước ${b.n}: <span class="${ok?"g":"r"}">${ok?"thành":"hỏng"}</span>, đêm nay được ưa +${q-1+jb}${jb?` (trang sức +${jb})`:""}.`);pushFront(mkP("night1",{q:q+jb,vp:vp&&jb?1:0}),"Đêm thị tẩm")}},
