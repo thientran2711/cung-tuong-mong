@@ -117,6 +117,11 @@ function kitHandBigFit(z){const bc=z.querySelector(".khbc"),fi=z.querySelector("
  const maxH=A?Math.max(H0,Math.round(A.bot-A.top)):H0,maxW=A?Math.max(W0,Math.min(Math.round(A.R-A.L),K.wMax[kitHandWide()?1:0])):W0;let ok=false;
  for(let i=0;i<F.length&&!ok;i++){z.style.setProperty("--khbfs",F[i]+"px");
   for(let w=W0;;w=Math.min(maxW,w+40)){set(w,H0);let o=over();if(o<=1){ok=true;break}if(maxH>H0){set(w,Math.min(maxH,H0+o+2));if(over()<=1){ok=true;break}}if(w>=maxW)break}}
+ /* N9 K-PLATE-GROW (B-KIT-IPAD, KIT REQUEST PREG-CARD 30/11 ~03:46Z, laws 10 + 11): still too long at the smallest type → the card grows UP over the story text (it sits under the
+    veil while a card is enlarged; the hand row below is never covered, OD 27/11 ~04:36Z) to the top of its pane, and the type steps run again from the largest — nothing is cut */
+ if(!ok&&A&&A.up<A.top-1){A.top=A.up;const mH=Math.max(H0,Math.round(A.bot-A.top));
+  for(let i=0;i<F.length&&!ok;i++){z.style.setProperty("--khbfs",F[i]+"px");for(let w=W0;;w=Math.min(maxW,w+40)){set(w,Math.min(mH,H0));let o=over();if(o<=1){ok=true;break}set(w,Math.min(mH,H0+o+2));if(over()<=1){ok=true;break}if(w>=maxW)break}}
+  if(!ok){z.style.setProperty("--khbfs",F[F.length-1]+"px");set(maxW,mH)}return}
  if(!ok){z.style.setProperty("--khbfs",F[F.length-1]+"px");set(maxW,maxH)}}
 function kitHandBigGrow(z){kitHandBigFit(z)}
 /* a late change inside the info (a portrait that loads, a font that arrives) re-fits the card */
@@ -127,9 +132,9 @@ function kitHandBigPlace(b,z,dl,top0,L,R){try{const K=KIT_HAND.big,ip=kitHandWid
  const foot=0;/* the green ✓ stands INSIDE the card (top-right corner), no block under it */
  /* OD 27/11 ~04:36Z: the enlarged card NEVER covers the hand — it opens ABOVE the row (between the story and the row); the row stays in place, all cards visible, the picked one lifted in its slot.
     Not enough room above → the smaller WIDE tier (picture left, info right), never over the row. */
- let below=false;try{const g=b.parentElement;g.style.transform="";g.style.transformOrigin="";const gr=g.getBoundingClientRect(),lf=parseFloat(getComputedStyle(g).getPropertyValue("--khlift"))||0;/* the card stays inside the VISIBLE part of the pane that scrolls (a hand in a scrolling panel: never clipped at its edge) */
+ let below=false,__khUp=Infinity;/* N9: the pane top above the story (the room the plate may still grow into) */try{const g=b.parentElement;g.style.transform="";g.style.transformOrigin="";const gr=g.getBoundingClientRect(),lf=parseFloat(getComputedStyle(g).getPropertyValue("--khlift"))||0;/* the card stays inside the VISIBLE part of the pane that scrolls (a hand in a scrolling panel: never clipped at its edge) */
   {let e=g.parentElement;while(e&&e!==document.body){const o=getComputedStyle(e).overflowY;if(/auto|scroll|hidden/.test(o)&&e.scrollHeight>=e.clientHeight&&e!==dl){const r=e.getBoundingClientRect();top=Math.max(top,Math.round(r.top+4));bot=Math.min(bot,Math.round(r.bottom-4));/* a sticky strip at the pane's top (the tab chips) is not free room */[...e.children].forEach(c=>{const cs=getComputedStyle(c);if(/sticky|fixed/.test(cs.position)){const q=c.getBoundingClientRect();if(q.height>0&&q.top<=r.top+80)top=Math.max(top,Math.round(q.bottom+4))}});break}e=e.parentElement}}
-  const bot0=bot,top0b=top;
+  const bot0=bot,top0b=top;__khUp=top0b;
   const pm0=dl.querySelector(".kpmain");if(pm0&&pm0.getClientRects().length){const pb=pm0.getBoundingClientRect().bottom+8;if(pb>top)top=pb}
   const above=Math.round(gr.top-lf-K.gapHand-top),under=Math.round(bot0-(gr.bottom+K.gapHand));
   /* a hand that stands at the very top of its pane (outside #modal: no story above it) has no room above: the card goes UNDER the row instead, still never over it */
@@ -140,7 +145,7 @@ function kitHandBigPlace(b,z,dl,top0,L,R){try{const K=KIT_HAND.big,ip=kitHandWid
  if(wide){w=Math.round(Math.min(K.ww[ip],R-L));h=Math.min(room,Math.max(K.minHw,Math.round(w*.62)))}else if(h>room){h=room;w=Math.round(h/K.asp)}
  z.classList.toggle("khwide",wide);window.__khdbg={top,bot,room,wide,below,w,h};
  const x=Math.round((L+R)/2-w/2),y=Math.round(Math.max(top,top+(bot-top-(h+foot))/2));
- z.style.width=w+"px";z.style.height=h+"px";z.style.left=(x-D.left)+"px";z.style.top=(y-D.top)+"px";z.style.bottom="auto";z.__khRect={l:x-D.left,t:y-D.top,w,h};z.__khArea={top,bot,L,R,D:{left:D.left,top:D.top}};z.classList.toggle("khgo",!b.disabled);z.style.setProperty("--kpgw",BAL.kpkgo.w+"px");kitHandBigGrow(z);kitHandBigWatch(z);
+ z.style.width=w+"px";z.style.height=h+"px";z.style.left=(x-D.left)+"px";z.style.top=(y-D.top)+"px";z.style.bottom="auto";z.__khRect={l:x-D.left,t:y-D.top,w,h};z.__khArea={top,bot,L,R,D:{left:D.left,top:D.top},up:below?top:Math.min(top,__khUp)};z.classList.toggle("khgo",!b.disabled);z.style.setProperty("--kpgw",BAL.kpkgo.w+"px");kitHandBigGrow(z);kitHandBigWatch(z);
  /* K-FACE-HAND: the full faces make the row taller, so less room stays above it; an enlarged card that still clips its info at the kit's smallest type gets
     the room back: while it is up, the row's faces show the Tốn line only (`khton`, every row is on the enlarged card), the row is laid again, the card placed again.
     Dropping the card gives the faces back (kitHandDrop). */
