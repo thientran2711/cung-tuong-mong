@@ -925,7 +925,7 @@ D-BACK («Đòi lại chứng cứ» 3 tiers) | review/d-back | session_018GAZkC
 - (30/11 03:55Z) CLAIM Foreman B ROOT 4 child 1: B-COOP-THING = decide review/coop-thin-g-land ec88b0e2 SUPERSEDED vs RE-LAND on LIVE + plan/build Part H (OD L1489) (ORDER MAIN 211 ~03:18Z).
 D-NOTICE-FIX (NOTICE-SEQ #1/#5/#6/#10) | review/d-notice-fix | session_01964izFF9sebwfHgkJss9jR | RUNNING | 30/11 03:51Z
 EV-SPEECH-2 (OD L2845/L2849) | review/ev-speech-r2 | session_01964izG2acbMrXuQdnrh77D | DONE RV READY 56afed28 (archived) | 30/11 03:51Z
-B-N7B-PARITY (law 1 role-parity open list family on LIVE; TASKS_OPEN N7b) | review/n7b-parity | session_01N1tNP3d7u4gLF2nSuN2w3V | RUNNING | 30/11 08:50Z
+B-N7B-PARITY (law 1 role-parity open list family on LIVE; TASKS_OPEN N7b) | review/n7b-parity | session_01N1tNP3d7u4gLF2nSuN2w3V | RV READY c2031efe (author archived; fixes → new seat) | 30/11 08:50Z
 F-QC (quickcheck/browser-leg runner, STANDING ORDER MAIN 213 05:18Z) | n/a (reports only) | session_01UV1Szj7LCCkvpgEoK1ejK3 | RUNNING | 30/11 05:27Z
 E-N2-NIGHT (TASKS_OPEN N2 nights: Đêm nay 1-tap, Chặn ngự giá/Tranh sủng revive, HT company + KSP info ≤2) | review/e-n2-night | session_018GAZkCDFEHkpYgoJH7hK8F (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:28Z
 E-N3-THAI (TASKS_OPEN N3 Giữ thai guard + one Cầu tự set + Thái y info) | review/e-n3-thai | session_018GAZkAVFadDx2bUaZ4E4nQ (opus, Foreman E c4) | STOPPED → FOREMAN E2 (handover FOREMAN_E_STATUS 30-11 06:00Z) | 30/11 05:28Z
@@ -1008,3 +1008,5 @@ E2-FEST-BUDGET (R3 fest-favor + W5 event-budget finish, OWNER SPLIT E/E2) | revi
 E2-EV-TIER7 (law 2: event cards 4–7 buttons → ≤3, MAIN 216 12:40Z) | review/e2-ev-tier7 | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
 LE-1 (account E lander, OD ~14:30Z throughput) | review/le1-bundle-* | (opening) Foreman E2 c2 | RUNNING | 30/11 14:50Z
 - (30/11 14:45Z) CLAIM ids E2 c2: LE-1 = session_01DgYSWoYc6EvzGwTHLv8dcv · E2-FEST-BUDGET = session_01DgYSWmuyQhbPyUomH1FMMo · E2-EV-TIER7 = session_01DgYSWma84mkNRwuwydMu3H (rows above, RUNNING).
+CLAIM LB-1 (Foreman B lander, THROUGHPUT RULING OD 30/11 ~14:30Z: bundle B RV-PASS units → restack on LIVE → quickcheck → READY TO PUSH to MAIN) | review/lb1-* | Foreman B R4c2 / opening LB1 | RUNNING | 30/11 15:20Z
+CLAIM kit-look-x (look-up panel ✕ does not close, MAIN 216 15:02Z) | review/kit-look-x | session_01N1tNP3CWJbPmuJ5zZhDiX4 (B-HC-RING-4) | RUNNING | 30/11 15:20Z
