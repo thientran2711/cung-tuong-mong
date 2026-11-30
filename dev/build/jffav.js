@@ -52,7 +52,7 @@ function loCh(p){const N=B().nang;return Math.max(N.loMin,N.lo-(p.tamco||0)*N.lo
 function part(k,p,t,vs){const b=B();if(t==="nhe")return (p.tamco||0)*b.nhe.tamco+b.nhe.add;if(t==="vua")return b.vua.k*(vs!=null?vs:SC7[vk(k,p)].f(p));return b.nang.add+(p.tamco||0)*b.nang.tamco}
 /* rivals that attend + the tier each picks (her own stats, law 1) — fixed when the card is made, so the odds shown are the real field */
 function field(k,sd){const r=rng7(sd),W=B().npcW,L=[];for(const v of liveRivals(true).filter(present7)){if(r()*100>=B().go)continue;
-  const w=[W.nhe,W.vua+SC7[vk(k,v)].f(v)*W.vuaArt,W.nang+(v.tamco||0)*W.nangTc+((v.sung||0)<30?W.nangLowSung:0)+(v.ghen||0)*W.nangGhen];
+  const w=[W.nhe,W.vua+SC7[vk(k,v)].f(v)*W.vuaArt,W.nang+(v.tamco||0)*W.nangTc+((v.sung||0)<W.lowSungAt?W.nangLowSung:0)+(v.ghen||0)*W.nangGhen];
   let x=r()*(w[0]+w[1]+w[2]),i=0;while(i<2&&x>w[i]){x-=w[i];i++}L.push([v.id,TIER[i]])}return L}
 const RVp=id=>{try{return RV(id)}catch(e){return (rivals||[]).find(v=>v&&v.id===id)||null}};
 const fieldP=pp=>(pp.R||[]).map(([id,t])=>[RVp(id),t]).filter(([v])=>v&&present7(v));

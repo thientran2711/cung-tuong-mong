@@ -16,5 +16,5 @@ BAL.ffav={on:1,
  lose:{nhe:[{danh:1},{th:1},{hh:1}],/* Nhẹ «được khen lễ độ»: the variant she needs most (owner 02:40Z: variants inside a tier) */vuaLast:{danh:-1},nangDanh:-3,nangTh:-4},
  thFest:["thanhminh","vulan","thanhtho"],   /* Nặng fail there = bị Thái hậu quở (th), elsewhere = bị chê vượt phận (danh) */
  nextNight:["vulan"],                  /* MAIN 210 Q1: Vu Lan winner is kept to hear sutras tonight, thị tẩm the NEXT night */
- npcW:{nhe:3,vua:2,vuaArt:.04,nang:1,nangTc:1/30,nangLowSung:1,nangGhen:1/50},
+ npcW:{nhe:3,vua:2,vuaArt:.04,nang:1,nangTc:1/30,nangLowSung:1,lowSungAt:30/* Sủng under this = a rival more likely to dare Nặng */,nangGhen:1/50},
  sims:400};
