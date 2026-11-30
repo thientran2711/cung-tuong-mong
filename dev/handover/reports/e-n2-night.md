@@ -132,3 +132,36 @@ The KSP info acts do nothing to her (information only), so no gap.
 - TALK-MERGE (review/talk-merge) changes jone.js too. My jone change is one table row, `hs-soksp`. A rebase conflict there is trivial.
 
 ROLLOVER: not reached (ctx ≈ 20 %). Held: items 1–2 until the owner rules A/B (OD L1479 vs L2733).
+
+---
+## HANDOVER → FOREMAN E2 (account E) — E-N2-NIGHT STOPPED (sếp 06:20Z: all E work leaves the main account)
+
+**Done:** review/e-n2-night **b160bce1**, RV READY, on LIVE a2e40e74. Contents are in RESULT above:
+- KSP info flat set in Hành sự H6, ≥6 → 2 taps;
+- KSP «Hỏi chuyện» merged into Xem sổ thị tẩm;
+- HT «Tìm gặp» / «Xin yết kiến» › «Vào» opens his pop-up, 4 → 2;
+- Xin ân điển names Bạc +60.
+It goes to E2's reviewer pool.
+
+**Rulings that arrived after b160bce1 (act on them):**
+1. **MAIN 213 = B (OD 30/11 ~06:05Z; Foreman E c4 05:41Z):** the night flow stays exactly per L1479: end of tối, lật thẻ, the 10-s choice. NO «Đêm nay» pre-pick. Do now:
+   - (a) REMOVE the dead «Chặn ngự giá» on the HT pop-up (jamove.js:91-94 amEmpOpts, the ACT-MOVE-6 placeholder).
+   - (b) Whole group, law 11: remove every other dead night-act button outside the lật-thẻ moment. Scan for: ACT.steal / ACT.road offered anywhere while `nfParked()` is false (RVGRP / BANDS lists are already spliced by jnf nfActs); j2.js:70-73 deck cards (already parked-only); jamove «Đêm nay»-like faces; any «Tranh sủng» plaque.
+   - Keep the parked (co-op thin / roomOff) live path untouched.
+2. **The 10-s choice (jnf.js:241-259) must show Tốn / Được / Mất + odds word clearly on Fold + iPad (law 3).** Each of Tranh sủng / Chặn ngự giá / Giữ chân shows:
+   - the odds word: nfOdds → kit odds chip;
+   - Được: «đêm nay Hoàng thượng sang cung ngươi»;
+   - Mất on failure: stealFail / BAL.steal.m[mode].lose via stealLose(mode);
+   - for Giữ chân: success = attackers drop BAL.steal.keep.rung rung(s), plus the keep.gain Sủng if no one takes the night.
+   Use the kit option rows (kaRows), no private part.
+3. **Xin ân điển, MAIN 213 note:** it should give favour (Ân sủng), not only Bạc (law 3, name = result). This overrides my «keep Bạc» call above.
+   - Suggested: w = {an: BAL…, bac: …} via a new BAL.ag.cx2.favor key, OR the L2897 variant pick (bạc when she is short of bạc, else Ân sủng).
+   - Check the NPC need table jagacts2.js:10 (favor = the bạc need) stays consistent (law 1).
+   - Numbers in BAL only.
+4. Cầu tự set = E-N3-THAI, not N2.
+
+**Next steps for E2's N2 seat:**
+- Start from b160bce1 (or LIVE after it lands).
+- Do 1(a)+(b), then 2, then 3.
+- Re-run: /home/user/wt/n2-test t1/t2/t3 + path.js (copies of btn-count-3011/v2 with fixed paths) + kit-std-scan (LIVE baseline FAIL 16, X06 12 · X08 4, tab:court).
+- Act-audit on the 10-s choice.
