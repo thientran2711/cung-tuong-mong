@@ -77,3 +77,19 @@ FAIL items (each: what the line says vs what really changed):
 - r4-7 Trình Thái hậu (ACT.trinhth) miss: her real Thái hậu −4 is not named (log only «Đức -2 vì trình Thái hậu»). If this road is retired from the player (j78 says it was folded), confirm with the call site; otherwise name it.
 Not items: the kit result card (#rtoast) already lists the target's real Danh/rank changes from state, so a «Tội X (mức): … bị giáng một bậc» line need not repeat the target's Danh −6.
 Successor test: put this probe into accuse-tier.js as cells (each road × win/miss: every stat that moved is named with its real signed number; no named number that did not move), on Fold + iPad; MUTATE must still bite.
+
+## RE-REVIEW r5 — 5190aabd (D-ACCUSE-TIER-2, 30/11 ~03:20Z): **RV PASS 5190aabd**
+Gate: main 98d3566b is an ancestor; the only deletion vs main is dev/test/kit-wear-row.js (allowed, MAIN 209); built index.html = assembled sources.
+Tests run by me: accuse-tier.js Fold 755x1000 ALL PASS (28 PASS, 0 FAIL, incl. the 14 sweep cells) and iPad 1180x820 ALL PASS; MUTATE=1 → 4 FAIL (bites); accuse-tier-scan 66 sites / 0 bare. Regression Fold: punish-tier, charge-trinh-punish, accuse-ready, accuse-plaque, accw.test (85/85), charge-followups: 0 FAIL.
+My sweep probe (18 cases) on 5190aabd, words vs measured before/after:
+- r4-1 ✓ C miss (she accuses the HH): Δ Đức −6, Danh −9 (floor), Bạc −20, HH regard −9 → «Mất: Đức -6, Danh -9, Bạc -20, Hoàng hậu quý ngươi -9, Hoàng hậu oán ngươi +8, 4 chứng cứ … bị hủy. Bị phạt: phản tọa tội nhẹ.» (with a full charge the j8 phạm thượng branch is replaced by the phản tọa; numbers match).
+- r4-2 ✓ A miss: «… quý ngươi -15» = measured 6 → −9; one measured oán number.
+- r4-3 ✓ NPC accuser: «Tố hụt — <tên> mất: …, ngươi quý <tên> -10, ngươi oán <tên> +9 …». Direction checked: her regard of the accuser 0 → −10.
+- r4-4 ✓ the nhẹ bổng names bạc + Danh/Đức (Tố cáo miss «Đức -3, Danh -3, Bạc -20» = Δ).
+- r4-5 ✓ Uy hiếp miss: «Uy hiếp hụt — Mất: Danh -3 … Vì sao: … (khả năng …)» = Δ 40 → 37, 5/5.
+- r4-6 ✓ Tố cáo miss: the typed «Danh -5» is gone; measured.
+- r4-7 ✓ Trình Thái hậu miss: «Trình hụt — Mất: Đức -2, Thái hậu quý ngươi -4, …» = Δ.
+- Hits unchanged and true (A/B/C/D wins, F Xử tội «Mức nặng …», Bán, Uy hiếp win).
+Laws: 1 ✓ (NPC accuser same core and words) · 2 ✓ (new text: no button/door added; nhẹ/vừa/nặng = the penalty's weight) · 3 ✓ (every miss names the measured loss + why; every hit names the penalty) · 4 ✓ (chTierAt one reader; preview = applied; no typed numbers in the miss lines) · 6a ✓ · 7 ✓ (odds words only) · 9 ✓ (kit rows/lines only, kit-std 6 = base at r1, no UI change since) · 11 ✓ (whole family swept) · 12 ✓ (Fold + iPad).
+Open notes (not this branch): the act card shows no Mất row before the tap (KK93/act-card3, RV-210); accw-scan «jaccw last» FAILs on main too; j78 Uy hiếp risk «khả năng vừa» (chanceW) on LIVE; punish-reason.js stale (same FAILs on base).
+LAND READY for LR-RULES-8 (stacks act-card3 2d41e801; if act-card3 is FAILed at RV-210 this branch re-stacks).
