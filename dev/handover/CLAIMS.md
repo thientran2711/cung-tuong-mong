@@ -907,3 +907,12 @@ F-KHOST-RV (independent BIG review of review/f-khost) | review/f-khost-rv; repor
 F-OFFLINE-QA2 | reports/f-offline-qa2.md | session_01UV1Szhs8PM9NHYA3Bw1kU7 (sonnet, Foreman F ROOT 9 c3) | DONE (1 PS = cover figure-card options below frame → F-KHOST; rest PASS) | 29/11 13:22Z
 COOP-REBIRTH-RESYNC BIG RV r3 | review/coop-rebirth-resync-rv b4d8b9c9 | session_01N1tNP3j27MqqDEea54TUHb | RUNNING | 29/11 14:03Z (r2 5ifKrSgD rolled, archived)
 B-KIT-JOBS (act-card3 → hc-ring r3 → result-gon r9; MAIN 208 order 22:30Z) | review/* | (opening) | RUNNING | 29/11 22:50Z
+LC49 (UI lander: UI5k → UI6b) | review/lc49-* | session_018GAZkBSGH2M9KfQtzfWFKD (opus, MAIN 209) | RUNNING | 30/11 00:10Z
+LR-RULES-8 (rules lander: lr11 → lr10 B3 → NOTICE-ORDER/EV-DECLINE → ILL-ROOT) | review/lr8-* | session_018GAZkDDHybbvejSKETDinc (opus, MAIN 209) | RUNNING | 30/11 00:10Z
+ILL-ROOT (owner bug 29/11 23:05Z mất ngủ not cured) | review/ill-root | session_018GAZkAnd7YsHGggBJYbYnQ (opus, MAIN 209) | RUNNING | 30/11 00:10Z
+PREG-DUE (owner 29/11 23:58Z «Mang thai N/T tuần») | review/preg-due | session_018GAZkB89MbAZ3MHbD7iZvM (opus, MAIN 209) | RUNNING | 30/11 00:10Z
+LOOK-DEDUPE (LIVE Fold: mood seal «undefined», ✕ one tap) | review/look-dedupe-fix | session_018GAZkAfZx5U4kUADm7hBkZ (opus, MAIN 209) | RUNNING | 30/11 00:10Z
+RV-212 (reviewer: ILL-ROOT, PREG-DUE, LOOK-DEDUPE) | reports | session_018GAZk9wT9nqkQP4mXV9hyc (opus, MAIN 209) | RUNNING | 30/11 00:10Z
+PREFETCH (scrvPrefetch → Dư đồ neighbours + her palace) | review/prefetch2 | session_018GAZkD7LZ6gtGRBRr3a4b8 (opus, MAIN 209) | RUNNING | 30/11 00:28Z
+EV-DECLINE-2 («Đồ cũ trở về» non-bạc tiers) | review/ev-decline-2 | session_018GAZkCwKHvLZJzPRsQz3Zr (opus, MAIN 209) | RUNNING | 30/11 00:28Z
+D-BACK («Đòi lại chứng cứ» 3 tiers) | review/d-back | session_018GAZkCNU7HDmbTC19fybyj (opus, MAIN 209) | RUNNING | 30/11 00:28Z
