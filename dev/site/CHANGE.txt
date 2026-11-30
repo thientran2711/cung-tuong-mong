@@ -1,1 +1,1 @@
-Đổi tab, đổi nơi nay hiện ngay, không còn màn trắng «Đang bày cảnh…»; sang nơi khác chỉ phủ nền màu của buổi chốc lát, tranh hiện dần khi tải xong.
+Trò cắm hoa nay chơi bằng chạm: mỗi bước có một dòng chỉ dẫn, chỗ cần chạm sáng lên, chạm đúng hay chưa đúng đều được báo ngay; tranh «Cắm hoa» nay mở đúng bàn cắm hoa.
