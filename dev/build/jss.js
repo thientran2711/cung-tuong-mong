@@ -294,6 +294,17 @@ W("f14Norm",o=>function(){let P=null;const A={"st:ss_m1":"ms:nhap14","st:ss_m2":
 /* ---------- HUD chip data «Việc tháng» (the chip itself = Foreman B's kit part, law 9) ---------- */
 function ssChip(){if(!ssOn())return null;const A=msOpen();if(!A){const B=curM();if(!B||!B.nb)return null;const b=beatDef67(B,B.nb);return b?{t:`Việc tháng: chờ tháng sau`,left:"",odds:"",next:fill67(b.h||"",B),detail:"kitGoalDetail"}:null}
  const b=beatDef67(A,A.ms.b);let w="";try{const O=opts67(A,b);const T=ssTiersO(A,b,O);const P=T["vừa"]||T["nhẹ"]||T["nặng"];const o=O[P[0]];const x=oOf67(A,o,b);w=x>=100?"":word(x)}catch(e){}
- return{t:`Việc tháng: ${fill67(b.h||"",A)}`,left:`còn ${wkLeft()} tuần`,odds:w,em:!!A.ms.em,ways:A.ms.w.map(k=>({k,t:wayT(k),done:!!A.ms.d[k]})),detail:"kitGoalDetail"}}
-window.ssChip=ssChip;window.__ssChip=()=>{const c=ssChip();return c?[c.t,c.left,c.odds].filter(Boolean).join(" · "):""};
+ const hh=fill67(b.h||"",A);return{t:`Việc tháng: ${hh.charAt(0).toUpperCase()+hh.slice(1)}`,left:`còn ${wkLeft()} tuần`,odds:w,em:!!A.ms.em,ways:A.ms.w.map(k=>({k,t:wayT(k),done:!!A.ms.d[k]})),detail:"kitGoalDetail"}}
+window.ssChip=ssChip;
+/* the chip itself = Foreman B's kit slot (KIT §32.1s2 kitHudSlotAdd, K-HUD-SLOT2 77e9d327; law 9: nothing drawn here): «Việc tháng» left of «Sắc phong»,
+   value = the month's matter + weeks left, odds word through the kit oddsChip, tap = the chapter detail (jgoal kitGoalDetail). Old saves: no slot. */
+let ssSamp=null;window.ssSamples=()=>ssSamples();
+function ssSamples(){if(ssSamp)return ssSamp;const L=[];try{const A0={a:"",act:{},f:{},sc:0,used:[],hist:[]};for(const id in ARC67){const a=ARC67[id];if(!a||!a.B||!(a.o==="rd"||a.o==="ss"||/^(tt|dtq|muoi|cn|nc|td|ch|thd|cnv)$/.test(a.o)))continue;
+  for(const bk in a.B){const h=a.B[bk]&&a.B[bk].h;if(typeof h!=="string")continue;A0.a=id;let t=h;try{t=plain(fill67(h,A0))}catch(e){}L.push(t.charAt(0).toUpperCase()+t.slice(1))}}}catch(e){}
+ const W=[...new Set(L)].sort((x,y)=>y.length-x.length).slice(0,3);ssSamp=(W.length?W:["Việc tháng"]).map(t=>["Việc tháng",`${t} · còn 3 tuần`,word(50)]);ssSamp.push(["Việc tháng","đã xong, chờ tháng sau"]);return ssSamp}
+function ssSlot(){try{const c=ssChip();if(!c)return null;const tap=()=>{try{if(typeof kitGoalDetail==="function")kitGoalDetail()}catch(e){}};
+ if(!c.left)return{l:"Việc tháng",v:"đã xong, chờ tháng sau",s:`Việc tháng: đã xong; tháng sau: ${c.next||""}`,tap};
+ const v=`${c.t.replace(/^Việc tháng: /,"")} · ${c.left}`;return{l:"Việc tháng",v,odds:c.odds||undefined,s:`${c.t} · ${c.left}${c.odds?" · "+c.odds:""}${c.em?" · kẻ thù ra tay":""}`,tap}}catch(e){return null}}
+window.ssSlot=ssSlot;
+try{if(typeof kitHudSlotAdd==="function")kitHudSlotAdd("ss",{order:-1,hook:ssSlot,samples:ssSamples})}catch(e){console.error("jss slot",e)}window.__ssChip=()=>{const c=ssChip();return c?[c.t,c.left,c.odds].filter(Boolean).join(" · "):""};
 }catch(e){console.error("jss",e)}})();

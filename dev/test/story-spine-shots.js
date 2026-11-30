@@ -22,6 +22,8 @@ const BOT=fs.readFileSync(path.join(__dirname,'..','measure','inpage6.js'),'utf8
   if(found){for(let k=0;k<4;k++){await skip();await p.waitForTimeout(400)}await p.waitForTimeout(800);await skip();await g.evaluate(()=>{showModal();render()});await shot('1-talk');await g.evaluate(()=>{try{document.querySelector('#modal .dlg').click()}catch(e){}});await shot('1b-talk-tap');
    res[dev].talk=await g.evaluate(()=>({t:Q[0].h.replace(/<[^>]+>/g,' ').slice(0,400),o:Q[0].opts.map(o=>o.n+' | '+(o.x||''))}));
    await g.evaluate(()=>{chooseM(0);while(Q.length&&Q[0].pid!=='vuoan'){if(Q[0].opts&&Q[0].opts.length)chooseM(0);else closeModal()}});
+   for(let k=0;k<4;k++){await skip();await p.waitForTimeout(300)}await g.evaluate(()=>{try{closeModal()}catch(e){}render()});await shot('1c-hud-chip');
+   res[dev].slot=await g.evaluate(()=>{const e=document.querySelector('[data-khs="ss"]');if(!e)return null;const r=e.getBoundingClientRect();return{text:e.textContent.replace(/\s+/g,' ').trim(),x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height),odds:!!e.querySelector('.kodds,[class*="odds"]')}});
    res[dev].card=await g.evaluate(()=>{try{const L=storyActs67();if(!L.length)return 'no card (enemy move?) '+(Q[0]&&Q[0].pid);L[0].go();showModal();return L[0].n+' | '+L[0].t}catch(e){return 'ERR '+e}});
    for(let k=0;k<6;k++){await skip();await p.waitForTimeout(500)}await g.evaluate(()=>{showModal();render()});await shot('2-tier-choice');
    res[dev].choice=await g.evaluate(()=>{const m=Q[0];return m?{pid:m.pid,t:m.t,o:(m.opts||[]).map(o=>o.n+' | '+(o.j67||o.x||''))}:null});
