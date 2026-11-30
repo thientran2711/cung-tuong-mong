@@ -39,5 +39,13 @@ are replaced by TWO tier doors (jone TIER mode = choice card, she picks; never a
 ## Open notes for RV / MAIN
 - Focus (in-scene) compact door card shows a short Được summary (e.g. Tiến cử «thiện cảm +»); the full Thành/Bại lines are in the row / «!» — kit unit K-DOOR-ACTCARD-ROWS (Foreman B) owns that look.
 - Witness door wording = WORD-CLEAR seat (untouched).
+## r1 (RV-215 FAIL 1c3cfe32 → fixed)
+1-3. every row face built by srFace (jsrvroad): x = gains (Được/Thành) + every certain loss as «kèm:» (Kèm/Mất, kit kcls red words), a.lx = only what a failed roll adds
+   (Thăng phẩm: Nội vụ phủ không duyệt…; Trả về: Nội vụ phủ không duyệt, she stays, Bạc+Danh still paid; Tiến cử without jagmaid: one night only), and o.hint in the
+   kitHint grammar «thành …; hỏng thì …; nhưng …» (set on the PEND «door» rows, as jcover covHint) with the numbers (Bạc, Danh, twice-fired Danh, new maid thiện cảm 45,
+   loyalty line). No commas/colons inside an item (the kit splits / relabels at them). Tiến cử: act flag dropped (the act path folded Kèm into Được) → Tốn 1 khắc (talk).
+   Real taps iPad: compact face now shows TỐN · ĐƯỢC · MẤT per row.
+4. door face on the person card (tier names as Được, Bạc/Danh hidden) = jone tier face → waits for B-KIT-ROWS (kit).
+Old save: a LIVE 98d3566b save (ser()) loads on the branch (deser), maid card shows both doors, servMonth + srNpcMonth run, 0 page errors.
 ## Log
 - 30/11 ~02:50Z table → MAIN 210; OK + (a)–(d) received; code 2e27e95f, a1a10f5b (+ report commit); RV READY sent.
