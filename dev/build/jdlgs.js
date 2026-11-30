@@ -43,8 +43,23 @@ async function dlgsPlay(d,cb){let done=false,Sc=null,wd=0,to=0;const B=BAL.dlgs,
  try{const U=typeof IMG_U==="function"?IMG_U:(x=>x);Sc=kitScene.open({bg:U(d.bg),intro:B.intro});try{Sc.L.setAttribute("data-vp-skip","")}catch(e){}const g=Sc.L.g,ip=document.documentElement.classList.contains("kv2"),K=ip?B.ipad:B.fold,fh=Math.round(g.H*K.fh);
   await Sc.fig(d.figs[0],{cx:g.w*K.lx,top:g.H-fh,fh,z:2});await Sc.fig(d.figs[1],{cx:g.w*K.rx,top:g.H-fh,fh,z:3});if(done)return;
   Sc.show();const bh=Math.round(g.H*K.boxH),bw=Math.round(g.w*K.boxW);
+  /* EV-TALK (OD 30/11 ~12:55Z, point (2) canon ~14:45Z): the kit TWO-BOX dialogue (kitTalk, keeper B) when it is on the page; else the §95 one box (LIVE).
+     The data handed over is dlgsTalk(d) (one shape for every family, law 11); the kit draws everything (law 9). */
+  const KT=dlgsTalkKit();if(KT){DLGS.cur=KT.play(Sc,Object.assign(dlgsTalk(d),{onDone:()=>{DLGS.cur=null;/* the scene stays as the backdrop of the Bàn bài cards + the result (OD 26/11 ~18:15Z) when the kit can hold it */if(typeof KT.hold==="function"&&kitScene.cur===Sc){try{KT.hold(Sc,{card:DLGS.card});DLGS.held=Sc;fin();return}catch(e){console.error(e)}}to=setTimeout(()=>{drop();fin()},W.close);if(kitScene.cur===Sc)Sc.close(fin);else{drop();fin()}}}))}else
   DLGS.cur=kitDialogue.play(Sc,{lines:d.lines,box:()=>({x:Math.round((g.w-bw)/2),y:g.H-bh,w:bw}),onDone:()=>{DLGS.cur=null;to=setTimeout(()=>{drop();fin()},W.close);if(kitScene.cur===Sc)Sc.close(fin);else{drop();fin()}}});
   DLGS.log.unshift({t:Date.now(),n:d.lines.length,who:d.names.join(" · ")});DLGS.log.length=Math.min(DLGS.log.length,20)}catch(e){console.error(e);drop();fin()}}
+/* ---------- EV-TALK ADAPTER (worker EV-TALK, FOREMAN D; OD 30/11 ~12:55Z + ~14:45Z + ~13:05Z/~13:15Z + L2849) ----------
+   ONE data shape for the kit two-box dialogue (kitTalk, built by keeper B — law 9: this file draws nothing):
+     {bg, people:[{src,name,side:"L",box:"top"},{src,name,side:"R",box:"bottom"}], lines:[{side:0|1|null,who,text,focus}], watch, log:true}
+     people[0] = the LEFT figure + the TOP speech box (the person who comes / speaks first); people[1] = the RIGHT figure + the BOTTOM box (her,
+     or the second person when two others quarrel: watch). side 0/1 = whose box the line types into (that figure + box lit, the other dimmed);
+     side null = a narration line (no one lit; the kit decides where it reads). log:true = the «Xem thêm» full log of the scene (owner ~14:45Z).
+     Name tags are DATA (people[i].name): the kit places them, never over a picture (OD L2849).
+   Every family (j68 j7 j70 j71 j72 ky wc nr rd — 9 adapters above) reaches the screen only through dlgsPlay, so this one seam wires all of them. */
+function dlgsTalk(d){return{bg:d.bg,people:[{src:d.figs[0],name:d.names[0],side:"L",box:"top"},{src:d.figs[1],name:d.names[1],side:"R",box:"bottom"}],
+ lines:d.lines.map(l=>({side:l.fig==null?null:l.fig,who:l.who||"",text:l.text,focus:!!l.focus})),watch:!!d.watch,log:true}}
+/* the kit two-box dialogue, when it is on the page and on (BAL.dlgs.talk !== false: off = the §95 one box, LIVE look) */
+function dlgsTalkKit(){try{if(BAL.dlgs&&BAL.dlgs.talk===false)return null;const K=window.kitTalk;return K&&typeof K.play==="function"?K:null}catch(e){return null}}
 /* the card waits under the scene: showModal resolves the card's scene ONCE (m.dlg, or a family resolver by the card's pid / tag), plays it, then the card */
 DLGS.R=[];/* [{test:m=>bool, fn:m=>resolved|null}] — one per family */
 function dlgsFor(m){if(m.dlg)return m.dlg;if(m.__dlgk)return null;m.__dlgk=1;for(const r of DLGS.R){try{if(r.test(m)){const d=r.fn(m);if(d){m.dlg=d;DLGS.n++;return d}return null}}catch(e){console.error(e);return null}}return null}
@@ -52,7 +67,7 @@ function dlgsFor(m){if(m.dlg)return m.dlg;if(m.__dlgk)return null;m.__dlgk=1;for
   if(DLGS.playing){/* the card stays hidden under the scene; it shows when the last line is read */if(M)M.hidden=true;return}
   /* the card's own gates run first (evGate / j95 actor gate / clash filter may drop or replace it): only a card that is really shown gets its scene */
   const r=s0.apply(this,arguments);try{const m=Q[0];if(!M||M.hidden||!m||!dlgsOn()||!S||S.dead)return r;const d=dlgsFor(m);
-   if(d&&!d.done){d.done=1;M.hidden=true;dlgsPlay(d,()=>{if(Q[0]===m){M.hidden=false;/* jnolock (outer) judged the screen while the card hid under the scene: judge it now — every visible road greyed → the ONE rule redraws it with «Lui» (law 11, r3 jdeadcard family) */if(typeof kitDomDead==="function"&&m.opts&&!m.opts.some(c=>c&&(c.__nlAdd||c.kgx))&&!(typeof kitCancelIx==="function"&&kitCancelIx(m)>=0)&&kitDomDead()){showModal();return}const f=M.querySelector(".opt:not(:disabled),#mclose");if(f)f.focus({preventScroll:true})}else if(Q.length)showModal()})}}catch(e){console.error(e)}
+   if(d&&!d.done){d.done=1;m.evTalk=1;DLGS.card=m;M.hidden=true;dlgsPlay(d,()=>{if(Q[0]===m){M.hidden=false;/* jnolock (outer) judged the screen while the card hid under the scene: judge it now — every visible road greyed → the ONE rule redraws it with «Lui» (law 11, r3 jdeadcard family) */if(typeof kitDomDead==="function"&&m.opts&&!m.opts.some(c=>c&&(c.__nlAdd||c.kgx))&&!(typeof kitCancelIx==="function"&&kitCancelIx(m)>=0)&&kitDomDead()){showModal();return}const f=M.querySelector(".opt:not(:disabled),#mclose");if(f)f.focus({preventScroll:true})}else if(Q.length)showModal()})}}catch(e){console.error(e)}
   return r};window.showModal=showModal})();
 
 /* ---------- family adapters (each resolves its OWN cast: law 6b) ---------- */
@@ -142,4 +157,4 @@ DLGS.R.push({test:m=>m.pid==="j67"&&!!m.pp&&typeof th67==="function",fn:m=>dlgsR
 /* one scene at a time (review r3): a game kit motion scene (reward chest, edict, stipend … kmPush) waits while a side-line scene plays (kmPump retries every 250 ms);
    before, a «Phẩm phục» chest could open over the dialogue. The other way round, jdayq holds the card (so its scene) while a motion scene is on screen. */
 (function(){if(typeof kmFree!=="function")return;const f0=kmFree;kmFree=function(){if(DLGS.playing)return false;return f0.apply(this,arguments)};window.kmFree=kmFree})();
-try{window.DLGS=DLGS;window.dlgsResolve=dlgsResolve;window.dlgsPlay=dlgsPlay;window.dlgsGet=dlgsGet;window.dlgsMk=dlgsMk;window.dlgsRdId=dlgsRdId;window.dlgsRd=dlgsRd;window.dlgsRdAct=dlgsRdAct}catch(e){}
+try{window.DLGS=DLGS;window.dlgsResolve=dlgsResolve;window.dlgsPlay=dlgsPlay;window.dlgsGet=dlgsGet;window.dlgsMk=dlgsMk;window.dlgsRdId=dlgsRdId;window.dlgsRd=dlgsRd;window.dlgsRdAct=dlgsRdAct;window.dlgsTalk=dlgsTalk;window.dlgsTalkKit=dlgsTalkKit}catch(e){}
