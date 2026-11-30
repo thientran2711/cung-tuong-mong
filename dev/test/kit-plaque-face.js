@@ -23,7 +23,7 @@ async function run(sz){const [W,H]=sz.split('x').map(Number);const b=await chrom
   /* the test's OWN reader of a kit card button (independent of the kit's kitFaceOf) */
   const card=b=>{const o={odds:!!b.querySelector(".kodm,.kodds .oc,.oc"),gain:[],loss:[],duoc:""};b.querySelectorAll(".kr").forEach(r=>{const l=T(r.querySelector(".krl")),v=[...r.querySelectorAll(".krv .ef")].map(e=>({t:T(e),g:/\bg\b/.test(e.className)})).filter(x=>x.t&&!/^không$/i.test(x.t));
     if(/^(Thành|Được)$/.test(l)){o.gain.push(...v.map(x=>x.t));if(l==="Được")o.duoc+=T(r.querySelector(".krv"))}if(/^(Mất|Bại|Kèm)$/.test(l))o.loss.push(...v.filter(x=>!x.g&&!/^(chỉ uổng công|không mất gì( khác)?|không mất bạc|Tốn công, không được gì)$/i.test(x.t)).map(x=>x.t))});return o};
-  const face=k=>{const sm=k.querySelector(".kfoc-t small");const o={od:!!(sm&&sm.querySelector(".kfoc-od,.kodm,.oc")),rows:{}};if(sm)sm.querySelectorAll(".kr").forEach(r=>{o.rows[T(r.querySelector(".krl"))]=T(r.querySelector(".krv"))});o.txt=T(sm);return o};
+  const face=k=>{const sm=k.querySelector(":scope > small.kfoc-kb")||k.querySelector(".kfoc-t small");const o={od:!!(sm&&sm.querySelector(".kfoc-od,.kodm,.oc")),rows:{}};if(sm)sm.querySelectorAll(".kr").forEach(r=>{o.rows[T(r.querySelector(".krl"))]=T(r.querySelector(".krv"))});o.txt=T(sm);return o};
   S.rank=Math.max(S.rank,4);S.bac=600;S.duc=60;S.danh=60;
   const pls=places().map(x=>x.k);const seenP=new Set();
   for(const pl of pls){try{Q.length=0;tab='act';window.__accStay=1;goTo(pl);render()}catch(e){continue}await sleep(250);
