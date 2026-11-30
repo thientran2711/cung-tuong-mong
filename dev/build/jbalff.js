@@ -7,7 +7,7 @@ BAL.ffav={on:1,
  base:{sung:.25,sac:.2},              /* everyone's footing at the feast: Sủng + Sắc */
  luck:30,                              /* + 0..luck each, per feast */
  nhe:{tamco:.25,add:8},                /* Nhẹ: a courtesy — Tâm cơ part + a flat part */
- vua:{k:.75},                         /* Vừa: k × the talent score (her: the mini-game score when it plays) */
+ vua:{k:.75},vuaMg:0,/* 1 = Vừa plays the talent mini-game (startContest, noCup). 0 (MAIN 210 03:39Z): its result board always ranks her «Nhất / N» = looks like a contest → off until the kit keeper has a no-placing result */                         /* Vừa: k × the talent score (her: the mini-game score when it plays) */
  nang:{add:38,tamco:.2,lo:45,loTc:.35,loMin:12},  /* Nặng: big part, but «lộ» = max(loMin, lo − Tâm cơ×loTc) % → part 0 + the named loss */
  cost:{nhe:{kh:1},vua:{kh:2,suc:4},nang:{kh:2,suc:6}},
  win:{nhe:{sung:2},vua:{sung:3},nang:{sung:4},none:{sung:2}},  /* the winner by her tier (rises with the tier, law 2), on top of the night (jctn ctnWin) */

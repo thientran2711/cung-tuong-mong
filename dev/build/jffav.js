@@ -10,7 +10,8 @@
 const B=()=>BAL.ffav;
 const on=()=>!!(typeof BAL==="object"&&BAL.ffav&&BAL.ffav.on&&typeof FEST==="object");
 const ctList=()=>(BAL.evc&&Array.isArray(BAL.evc.ctFest)&&BAL.evc.ctFest)||B().contest;
-const isFav=k=>on()&&!!FEST[k]&&!ctList().includes(k);
+/* EVENT-BUDGET's helper (jevc evcCtFestOn: true = contest festival) when present; else the same BAL list */
+const isFav=k=>on()&&!!FEST[k]&&!(typeof window.evcCtFestOn==="function"&&BAL.evc&&BAL.evc.on?window.evcCtFestOn(k):ctList().includes(k));
 const st=()=>{const s=S.ffav=S.ffav||{};s.y=s.y||{};return s};
 const isRam=k=>!!(FEST[k]&&FEST[k].t&&FEST[k].t.includes(1));
 /* the acts (expert-checked labels; v = SC7 talent of Vừa; vv = alternate talent, the better of the two for her) */
@@ -78,7 +79,7 @@ const card=rcpReg("ffav",(k,pp)=>{if(!on()||!actOf(k)||!pp)return null;const A=a
   who:pEmp(),must:1,ev:"fest",headArt:{src:`img/ev-fest-${k}-b.webp`,label:fn},evId:"fest:"+k,opts}});
 /* Vừa = the talent mini-game when it plays (the SAME entry as contests: mgRun7 → startContest; Lạp bát = the Cắm hoa game) */
 function play(k,pp,t){const c=B().cost[t];try{spend(c.kh)}catch(e){}
- if(t==="vua"&&typeof startContest==="function"){const art=vk(k,S),b=B(),hb=baseOf(S);const pre=npcDraw(k,pp);
+ if(t==="vua"&&B().vuaMg&&typeof startContest==="function"){const art=vk(k,S),b=B(),hb=baseOf(S);const pre=npcDraw(k,pp);
   /* the board shows the attending rivals on HER talent scale (their feast score minus her footing, ÷ k): the board's order = the true order */
   const rv=pre.map(x=>{const sc=Math.max(0,Math.round((x.s-hb)/b.vua.k));return{id:x.p.id,name:x.p.name,face:pv(x.p),score:sc,talent:sc,prep:0,luck:0}});
   try{startContest({art,artName:SC7[art].n,title:fName7(k),rivals:rv,noCup:1/* no contest prizes, no title: a feast, not a contest (owner 02:10Z) */,prep:0,talent:Math.round(SC7[art].f(S)),talentBy:det7(art,S),luck:J71.luck,big:false,fk:k,
