@@ -922,3 +922,4 @@ D-BACK («Đòi lại chứng cứ» 3 tiers) | review/d-back | session_018GAZkC
 | BUOI-PERF (buổi turn perf family, MAIN 210 order) | review/buoi-perf | FOREMAN F c7 | session_01UV1SzgxJuevjYT1TJ5joQo (BUOI-PERF-2; first worker archived) (RV session_01UV1SzjeBKmbUf3UfqBXGgk) | IN WORK | 2026-11-30T02:30Z |
 - (30/11 02:50Z) CLAIM Foreman B ROOT 4 child 1: B-HC-RING-4 = hc-ring r4 on review/hc-ring-r3 a1540bbe — Hậu cung person ring by phẩm bậc (ORDER MAIN 210 ~02:20Z, owner 02:15Z) → RV-210; kit parts only via kit keeper B-KIT-ROWS.
 - (30/11 03:12Z) CLAIM Foreman B ROOT 4 child 1: B-RESGON-9 = result-gon r9 f9ce2a01 perf A/B (day-life longTasks 81/79 > 72) vs base + LIVE → SSK FOR RV-211 if not r9's change.
+- (30/11 03:55Z) CLAIM Foreman B ROOT 4 child 1: B-COOP-THING = decide review/coop-thin-g-land ec88b0e2 SUPERSEDED vs RE-LAND on LIVE + plan/build Part H (OD L1489) (ORDER MAIN 211 ~03:18Z).
