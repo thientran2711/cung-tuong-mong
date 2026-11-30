@@ -77,9 +77,15 @@ const kitScene={
     L.figs.forEach((f,i)=>f.animate([{transform:"translateX(-60px)",opacity:0},{transform:"none",opacity:1}],{duration:520,delay:D+180+i*150,easing:"cubic-bezier(.2,.8,.3,1)",fill:"both"}));
     L.boxes.forEach((b,i)=>b.animate([{transform:"translateX(40px)",opacity:0},{transform:"none",opacity:1}],{duration:360,delay:D+620+i*260,easing:"ease-out",fill:"both"}));return D},
    close:cb=>kitScene.close(false,cb)};kitScene.cur=S0;return S0},
- async fig(L,src,{cx,top=0,fh,z=2}={}){if(src&&typeof src==="object"){try{src=figFor(src)}catch(e){src=""}}const im=new Image();im.className="kscn-fig";im.crossOrigin="anonymous";im.alt="";im.src=src;/* KK83: capped decode (a stalled picture never freezes the scene) */try{await (typeof kitDecodeCap==="function"?kitDecodeCap(im):im.decode())}catch(e){}
-  const nw=im.naturalWidth;/* KK83: not decoded at the cap → width follows the picture when it lands (auto), full box assumed */const fw=nw?fh*nw/Math.max(1,im.naturalHeight):0;im.ob=nw?kscnOpaque(im):{l:0,r:1,t:0,b:1};const E=KIT_SCN.edge,w=L.g.w;let x=cx-fw/2;const l=x+im.ob.l*fw,r=x+im.ob.r*fw;if(l<E)x+=E-l;else if(r>w-E)x-=r-(w-E);
-  let y=top;const tt=y+im.ob.t*fh;if(tt<E&&top<=E)y+=E-tt;im.style.cssText=`height:${fh}px;width:${fw?fw+"px":"auto"};top:${y}px;left:${x}px;z-index:${z}`;L.appendChild(im);L.figs.push(im);return im},
+ async fig(L,src,{cx,top=0,fh,z=2}={}){if(src&&typeof src==="object"){try{src=figFor(src)}catch(e){src=""}}const im=new Image();im.className="kscn-fig";im.crossOrigin="anonymous";im.alt="";im.src=src;
+  /* WHITE-VEIL-2 (KIT §97.4, owner 29/11 «màn hình trắng»): the scene NEVER waits for its figure. It stands AT ONCE on its kit ground (silhouette ratio, kitFigLate), the
+     picture fades in when decoded; on load it is re-laid with its own ratio + painted box before it shows (a figure moved meanwhile, e.g. selxMove, keeps its height + centre) */
+  const E=KIT_SCN.edge,w=L.g.w;let mine="";
+  const lay=G=>{const fw=fh*G.ar;im.ob=G.ob;let x=cx-fw/2;const l=x+G.ob.l*fw,r=x+G.ob.r*fw;if(l<E)x+=E-l;else if(r>w-E)x-=r-(w-E);
+   let y=top;const tt=y+G.ob.t*fh;if(tt<E&&top<=E)y+=E-tt;im.style.height=fh+"px";im.style.width=fw+"px";im.style.top=y+"px";im.style.left=x+"px";im.style.zIndex=z;mine=[im.style.left,im.style.top,im.style.height].join()};
+  const G0=typeof kitFigLate==="function"?kitFigLate(im,G=>{if(!im.isConnected)return;if([im.style.left,im.style.top,im.style.height].join()===mine)return lay(G);
+   const h=parseFloat(im.style.height)||fh,w0=parseFloat(im.style.width)||0,c=(parseFloat(im.style.left)||0)+w0/2,nw=h*G.ar;im.ob=G.ob;im.style.width=nw+"px";im.style.left=(c-nw/2)+"px"}):{ar:im.naturalWidth?im.naturalWidth/Math.max(1,im.naturalHeight):730/1350,ob:{l:0,r:1,t:0,b:1}};
+  lay(G0);L.appendChild(im);L.figs.push(im);return im},
  /* A1 geometry: {msgr: person|src|null, me: person|src, story:[nodes], storyTitle, choice:[nodes] (one .opts), choiceTitle, kind, seal} */
  async pair(L,o){const ip=document.documentElement.classList.contains("kv2"),K=ip?KIT_SCN.ipad:KIT_SCN.fold,w=L.g.w,H=L.g.H,gap=KIT_SCN.gap,X=Math.round(w*K.boxX),BW=Math.round(w*K.boxW);
   if(!o.msgr){const fh=Math.round(H*K.soloFh);await kitScene.fig(L,o.me,{cx:w*K.soloX,top:H-fh,fh,z:3});

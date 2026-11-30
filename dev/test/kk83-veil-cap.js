@@ -2,7 +2,7 @@
    The picture CDN HANGS (requests never answered). Checks, Fold 755x1000 + iPad 1180x820:
      T1 veil cap: 5 place changes; while veiled, game code changes the view every CHURN ms (tab render = what a timer-pushed event / motion stage does);
         the longest veil stretch (episodes < 1 s apart merged) must be <= cap + fade + 1000 ms (the old code restarted the cap on each change: veil up forever).
-     T2 scene: kitScene.open + Sc.fig(her figure) must settle within cap + 1500 ms (img.decode() of a hung picture never settles).
+     T2 scene: kitScene.open + Sc.fig(her figure) must settle within 500 ms (WHITE-VEIL-2: the figure stands at once on its kit ground) (img.decode() of a hung picture never settles).
    usage: node dev/test/kk83-veil-cap.js [root=repo root] [devices=fold,ipadAir] [churn=3000]   (ROOT = a built site: index.html at its root)
    Mutant proof: run it with root = a copy of the pre-fix site (origin/main 7bf48fc5) → T1 + T2 FAIL. Exit 1 on any FAIL. */
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
@@ -34,6 +34,6 @@ const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=
   const r2=await g.evaluate(async lim=>{try{const Sc=kitScene.open({bg:''});const t0=performance.now();const src=(typeof figFor==='function'?figFor(curPeople()[0]&&curPeople()[0].ref||curPeople()[0]):'')||(IMG_BASE+'img/kk83-hang-test.webp');
     const f=await Promise.race([Sc.fig(src+'?kk83='+Date.now(),{cx:200,top:0,fh:300}).then(()=>'done'),new Promise(r=>setTimeout(()=>r('stuck'),lim+3000))]);const ms=Math.round(performance.now()-t0);try{kitScene.close(true)}catch(e){}
     return {ms,f}}catch(e){return {err:e.message}}},lim+500);
-  const r2r={dev,test:'T2 scene figure settles',...r2,limit:lim+500,ok:r2.f==='done'&&r2.ms<=lim+500};rows.push(r2r);if(!r2r.ok)fail++;console.log(JSON.stringify(r2r));
+  const r2r={dev,test:'T2 scene figure settles',...r2,limit:500,ok:r2.f==='done'&&r2.ms<=500/* WHITE-VEIL-2 (KIT §97.4): the scene never waits for its figure (was cap + 500) */};rows.push(r2r);if(!r2r.ok)fail++;console.log(JSON.stringify(r2r));
   if(errs.length)console.log('pageerrors',dev,errs.slice(0,4));await ctx.close()}
  await b.close();console.log(fail?`FAIL: ${fail}`:'PASS: every veil / scene released at its cap with the picture CDN hung');process.exit(fail?1:0)})();
