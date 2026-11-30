@@ -413,7 +413,7 @@ function ptOrdGo(pl,kind,run,half,oq,pp,m){const had=!!(typeof accHas==="functio
 /* (b) «Việc chủ sai» (j42 srvErrPick: lấy thuốc, hái hoa, mang canh, mang kinh, mang quà): the notice when the master gives it; 3 answers */
 function ptErrKind(er){return er&&er.v!=null?"gift":"errand"}
 function ptErrGo(er,kind,half){er.acc=1;S.srv.sent={k:er.k,n:er.n,until:bid(),done:0,v:er.v||null};
- if(!ptRecvGo(er.k,kind,()=>{const r=srvErrandDone();if(r)log(r)},half)){/* the place is shut right now: the order stays on her Phận sự list */er.acc=0}}
+ if(!ptRecvGo(er.k,kind,()=>{const r=srvErrandDone();/* E2-SIMPLIFY-B law 3: the result names the errand + its công lao */if(r)log(r.replace(/^Xong việc chủ sai\./,`Xong việc chủ sai: ${er.n.replace(/^./,c=>c.toLowerCase())} · công lao ${balSg(BAL.eff.j42.srvErrandDone_2)}.`))},half)){/* the place is shut right now: the order stays on her Phận sự list */er.acc=0}}
 function ptErrCard(){if(!isSrv()||!S.srv)return null;const er=S.srv.err;if(!er||er.none||er.acc)return null;const m=srvM();if(!m)return null;const kind=ptErrKind(er),X=BAL.eff.j42.srvErrandDone_2,P=BAL.ptime;
  const nv=er.v!=null?` · ${m.name} thêm thân với người nhận quà`:"";
  return{t:`<p>${m.name} sai ngươi: ${er.n}.</p><p class="past">Việc vô hại, không có gì để mách lẻo.</p>`,who:pv(m),o:[
@@ -422,7 +422,12 @@ function ptErrCard(){if(!isSrv()||!S.srv)return null;const er=S.srv.err;if(!er||
   {n:"Từ chối",fx:{tin:-P.errRefuse},x:"không tốn khắc",go:()=>{er.none=1;log(`Ngươi thoái thác việc ${m.name} sai.`)}}]}}
 function ptErrFrame(){if(!ptOn()||!isSrv()||!S.srv||S.dead)return false;const er=S.srv.err;if(!er||er.none||er.acc||er.pop)return false;const m=srvM();if(!m)return false;er.pop=1;return !!ptOrdAdd("err",{},"Việc chủ sai",m)}
 (function(){try{if(typeof srvCards!=="function")return;const s0=srvCards;srvCards=function(){const X=s0.apply(this,arguments);try{if(ptOn()&&S.srv&&S.srv.err&&!S.srv.err.none&&!S.srv.err.acc){ptErrFrame();
-   /* the Phận sự card opens the same answer card (one path) */const c=Array.isArray(X)&&X.find(x=>x&&x.n==="Việc chủ sai");if(c){c.k=0;c.x="trả lời lệnh chủ: giúp hết lòng · giúp qua loa · từ chối";c.go=()=>{const o=ptOrdQ().find(z=>z.pid==="err")||ptOrdAdd("err",{},"Việc chủ sai",srvM());if(o)setTimeout(()=>ptOrdOpen(o),0)}}}}catch(e){ptErr("srvCards",e)}return X}}catch(e){ptErr("srvCards wire",e)}})();
+   /* E2-SIMPLIFY-B (law 2 «NO MULTI-STEP CHAINS», «no extra confirm after picking»): the Phận sự row IS her answer «Giúp hết lòng» — ONE tap = walk + the errand
+      done + its result (was: the row › the same answer card › «Giúp hết lòng»). The master's notice (status icon «Nghe lệnh») keeps all three answers
+      (qua loa / từ chối stay there, nothing cut); a walk that cannot go now keeps the order, as ptErrGo always did. */
+   const c=Array.isArray(X)&&X.find(x=>x&&x.n==="Việc chủ sai");if(c){const er=S.srv.err,kind=ptErrKind(er),m=srvM(),nv=er.v!=null&&m?` · ${m.name} thêm thân với người nhận quà`:"";c.k=0;
+    c.x=`giúp hết lòng, đi ngay: ${ptRecvRow(kind,null,`công lao +${BAL.eff.j42.srvErrandDone_2}${nv}`,"",ptRecvN(er.k,kind,0))} · có khi Hoàng thượng để ý, ma ma khen`;
+    c.go=()=>{for(const o of ptOrdQ().filter(z=>z.pid==="err"))ptOrdDrop(o);ptErrGo(er,kind,0);if(!er.acc){ptOrdAdd("err",{},"Việc chủ sai",srvM())}ptIcon()}}}}catch(e){ptErr("srvCards",e)}return X}}catch(e){ptErr("srvCards wire",e)}})();
 /* ---- 11. Sai cung nữ dò la khẩu vị (jrcp rcpAskQ maid): the same learn / loyalty rows at the due khắc ---- */
 ptReg("taste",a=>{if(!S.maid)return{ok:null};let r=null;try{r=rcpPeople().find(x=>ledgerId(x)===a.a.rid)}catch(e){}if(!r){log(`${S.maid.name} trở về: không hỏi được người ấy.`);return{ok:null}}
  if(roll(a.a.o)){const u=rcpUnknown(r);if(u.length)log(rcpLearn(r,pick(u),`${S.maid.name} dò la`));return{ok:true,t:`${S.maid.name} dò la khẩu vị trở về`}}

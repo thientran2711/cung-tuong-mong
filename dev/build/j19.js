@@ -46,6 +46,45 @@ function kitParse(str){str=String(str||"").trim();if(typeof kitNoUnk==="function
   const ml=s.match(/^\s*(?:<[^>]+>)*\s*(tốn|thành|hỏng|bại|ngay|kèm|Tốn|Thành|Hỏng|Bại|Kèm)\s*:\s*/);if(ml){cur={l:ml[1].toLowerCase().replace('bại','hỏng'),v:[s.slice(ml[0].length)]};out.push(cur);continue}
   if(cur&&cur.l!=="tốn"&&!/^(<b|<br)/.test(s)){cur.v.push(s);continue}out.push({l:"",v:[s]})}
  return (odds?oddsChip(odds):"")+out.map(o=>(o.l?`<span class="kl">${o.l}</span>`:"")+(o.l==="kèm"?kemCol(effList(o.v,"r")):effList(o.v,o.l==="thành"?"g":o.l==="hỏng"||o.l==="tốn"?"r":""))).join(" ")}
+/* KIT §28.6r TIER RANGE READER `kitLineRange(lines, o)` (owner OD 30/11 ~02:35Z/~02:40Z, OD L2896–L2897 verbatim «chi tiết kết quả vẫn giữ … kết quả là do máy tự
+   chọn»: when buttons merge, the merged ways stay as the tier's REAL outcome variants and «the face before the tap shows the tier's Tốn/Được/Mất range»; MAIN 211
+   order 30/11 ~03:17Z (1) engine-wide, every ONE door; law 3 / 4). ONE reader over the KIT LINES of the kept variants (each «odds · tốn: … · thành: … · hỏng: … ·
+   kèm: …», optLine / a member's own line) → ONE kit line of the same grammar, read by the same kit (kitParse / kaRows), nothing typed:
+     Tốn  — per stat the lowest to the highest price («Bạc 19 đến 30», «2 khắc»; a price only some variants pay stands as it is);
+     Được / Mất / Kèm — the UNION of the variants' pieces (each said once, the variant's own words and colour);
+     odds — one word when every variant has the same; else the LOWEST word in the odds place (never better than the worst way) + the note «(khả năng từ X đến Y)»
+            (the plaque reads the note back as a range, kitFaceOf). o.note = extra note text (the variants' names). A single line comes back unchanged. */
+/* a variant given as KIT ROW HTML (a member whose line is already the kit block: .kodds meter + .kb rows Tốn / Thành / Được / Bại / Mất / Kèm / Ghi chú) → the same
+   line grammar, each piece with its own colour (<span class="g|r">); a raw line comes back unchanged */
+const KLO=new Map(),KLR=new Map();/* perf (quickcheck long tasks): one read per distinct line / line set — a paint folds the same doors many times */
+function kitLineOf(h){h=String(h==null?"":h);if(!/class="(kb|kr |kr-|kodds)/.test(h)||typeof document==="undefined")return h;{const c=KLO.get(h);if(c!=null)return c}const r=kitLineOf0(h);if(KLO.size>600)KLO.clear();KLO.set(h,r);return r}
+function kitLineOf0(h){const t=document.createElement("template");t.innerHTML=h;const R=t.content;
+ const T=e=>e.textContent.replace(/\s+/g," ").trim(),out=[];const od=R.querySelector(".kodm b,.kodds b")||R.querySelector(".oc");if(od&&T(od))out.push(T(od));
+ const chips=r=>[...r.querySelectorAll(".krv .ef")].filter((e,i,A)=>!A.some(x=>x!==e&&x.contains(e))).map(e=>{const c=/\bg\b/.test(e.className)?"g":/\br\b/.test(e.className)?"r":"";const x=T(e);return c?`<span class="${c}">${x}</span>`:x}).filter(Boolean);
+ const L={ton:"tốn",thanh:"thành",duoc:"thành",bai:"hỏng",mat:"hỏng",kem:"kèm"};
+ R.querySelectorAll(".kr").forEach(r=>{const k=(r.className.match(/\bkr-(ton|thanh|duoc|bai|mat|kem|note)\b/)||[])[1];if(!k)return;const C=k==="ton"?[...r.querySelectorAll(".krv .ef")].map(T).filter(x=>x&&!/^không$/i.test(x)):chips(r);if(!C.length)return;
+  if(k==="note"){C.forEach(x=>out.push(/^\(.*\)$/.test(x.replace(/<[^>]+>/g,""))?x:`(${x})`));return}out.push(`${L[k]}: ${C.join(k==="ton"?", ":" · ")}`)});/* a chip may hold a comma («Tốn công, không được gì»): the pieces of a row are segments (kitParse continuation), the Tốn pieces stay one comma list */
+ return out.join(" · ")}
+window.kitLineOf=kitLineOf;
+function kitLineRange(L,o){o=o||{};const key=[].concat(L||[]).join("\u0001")+"\u0002"+(o.note||"")+"\u0002"+(o.sure?1:0);{const c=KLR.get(key);if(c!=null)return c}const r=kitLineRange0(L,o);if(KLR.size>400)KLR.clear();KLR.set(key,r);return r}
+function kitLineRange0(L,o){L=[].concat(L||[]).map(x=>kitLineOf(String(x==null?"":x)).trim()).filter(Boolean);if(!L.length)return"";if(L.length===1&&!o.note&&!o.sure)return L[0];
+ const P=h=>String(h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim(),OD=new RegExp("^("+KIT_ODDS_ALT+")$");const lvs=[],ton=new Map(),tonX=[],G={thành:[],hỏng:[],kèm:[],ngay:[],"":[]},seen=new Set();let rolled=0;
+ const add=(g,h)=>{const k=g+"|"+P(h);if(!P(h)||seen.has(k))return;seen.add(k);G[g].push(h)};
+ let vi=-1;for(const ln of L){vi++;let lab="",first=true,lv=KIT_ODDS.length-1;/* a sure way reads as the top word */
+  for(const s0 of kSplitTop(ln,/ · /y)){const s=s0.trim(),p=P(s);if(!p)continue;
+   if(first&&OD.test(p)){const w=kitOddsCanon(kitOddsNorm(p));const i=KIT_ODDS.indexOf(w);if(i>=0){lv=i;rolled++}first=false;continue}first=false;
+   const ml=s.match(/^\s*(?:<[^>]+>)*\s*(tốn|thành|hỏng|bại|ngay|kèm)\s*:\s*/i);let v=s;if(ml){lab=ml[1].toLowerCase().replace("bại","hỏng");v=s.slice(ml[0].length)}else if(lab==="tốn")lab="";
+   if(lab==="tốn"){for(const q0 of kSplitTop(P(v),/, /y)){const q=q0.trim();if(!q)continue;let m=q.match(/^(\d+)\s+(khắc)$/),k,n,u=0;if(m){k="khắc";n=+m[1];u=1}else{m=q.match(/^([\p{L}][\p{L} ]*?)\s+[-−]?(\d+)$/u);if(m){k=m[1];n=+m[2]}}
+     if(k==null){if(!tonX.includes(q))tonX.push(q);continue}const e=ton.get(k)||{u,n:k,v:new Map()};e.v.set(vi,(e.v.get(vi)||0)+n);ton.set(k,e)}continue}/* one variant's pieces of the same stat add up; the range is over the variants */
+   add(G[lab]?lab:"",v.trim())}
+  lvs.push(lv)}
+ const rng=(a,u)=>{const lo=Math.min(...a),hi=Math.max(...a);return lo===hi?String(lo):`${lo} đến ${hi}`};
+ /* a price only some variants pay: its range starts at 0 (the cheaper ways pay none of it) */const T=[...ton.values()].map(e=>{const a=[...e.v.values()];if(e.v.size<L.length)a.push(0);return e.u?`${rng(a)} khắc`:`${e.n} ${rng(a)}`}).concat(tonX);
+ const lo=Math.min(...lvs),hi=Math.max(...lvs),out=[];if(rolled&&!o.sure)out.push(KIT_ODDS[lo]);if(T.length)out.push("tốn: "+T.join(", "));
+ for(const g of ["thành","hỏng","kèm","ngay"])if(G[g].length)out.push(`${g}: `+G[g].join(" · "));out.push(...G[""]);
+ const nt=[];if(rolled&&lo!==hi)nt.push(`khả năng từ ${KIT_ODDS[lo]} đến ${KIT_ODDS[hi]}`);else if(rolled&&o.sure)nt.push(`khả năng ${KIT_ODDS[lo]}`);if(o.note)nt.push(o.note);if(nt.length)out.push(`(${nt.join("; ")})`);
+ return out.join(" · ")}
+window.kitLineRange=kitLineRange;
 /* KÈM side effects read red by default, but a value is coloured by its MEANING (owner 15/11 "Tại sao + mà màu đỏ"): an explicit gain ("tiến bộ Thêu thùa +1..2", "Danh +2") stays green, never red because of the row */
 function kemCol(h){return String(h).replace(/<span class="ef ([gn])">([\s\S]*?)<\/span>/g,(m,c,x)=>{const p=x.replace(/<[^>]+>/g,"");return /\+\s?\d/.test(p)&&kcls(p)==="g"?`<span class="ef g">${x}</span>`:`<span class="ef r">${x}</span>`})}
 /* the act card */
@@ -79,7 +118,7 @@ wrapR("doAct",(i,k)=>ACT[k]?ACT[k].n:"");
 wrapR("talk",oi=>{try{return talkOpts(curPeople()[popIdx])[oi].n}catch(e){return""}});
 wrapR("servAct",a=>({thuong:"Thưởng",phat:"Phạt",hoi:"Hỏi chuyện",doi:"Đổi người",che:"Che chở",mua:"Mua chuộc",doa:"Dọa tố"})[a]||"");
 wrapR("courtAct",a=>a==="thuong"?"Biếu":"Hỏi chuyện");
-wrapR("empAct",(i,k)=>({judge:"Xử tội",conf:"Tịch thu trang sức",reward:"Ban thưởng",pardon:"Ân xá"})[k]||"");
+wrapR("empAct",(i,k)=>({judge:"Định tội theo chứng cứ",conf:"Tịch thu trang sức",reward:"Ban thưởng",pardon:"Ân xá"})[k]||"");
 wrapR("recommend",()=>"Tiến cử");
 wrapR("chooseM",i=>{try{return Q[0].opts[i].n}catch(e){return""}});
 /* exact result for deck cards: runOpt knows */
@@ -97,12 +136,13 @@ const HX={get buoi(){return `Mỗi buổi có ${BAL.time.khac} khắc. Mỗi vi�
 const HXN={sac:"Sắc",tai:"Tài",tamco:"Tâm cơ",duc:"Đức",mat:"Tai mắt",th:"Thái hậu",hh:"Hoàng hậu",maid:"Thiện cảm của cung nữ",an:"Ân tình",aw:"Ân thưởng"};
 function renderHud2(){const el=$("hud2");if(!el||!S)return;const prev=window.__h2p||{};const cur={};
  const c=(k,label,val,cls,ico)=>{cls=(cls||"")+(["buoi","lot","date"].includes(k)?" keep":"");cur[k]=val;const ch=prev[k]!=null&&typeof val==="number"&&prev[k]!==val?val-prev[k]:0;return `<button class="hc ${cls||""}${ch?" flash":""}" data-hx="${k}">${ico?ic(ico,12):""}${label}${val!=null&&val!==""?` <b>${val}</b>`:""}${ch?`<i class="${ch>0?"g":"r"}">${ch>0?"+":""}${ch}</i>`:""}</button>`};
- const st=[S.preg?c("preg",S.hidden?"Giấu thai":"Mang thai",`th.${S.preg}`,"hot","thai"):"",illOf(S)?c("ill",illName(S),"","hot"):"",S.fakeIll?c("fake","Giả bệnh","","hot"):"",S.out?c("out","Lãnh cung","","hot"):"",S.block?c("block","Thẻ bài bị rút",`${S.block} tuần`,"hot"):"",S.doctor?c("doc","Thái y tâm phúc","","ok"):"",S.confined?c("conf","Cấm túc",`${S.confined} tháng`,"hot"):"",S.shield?c("shield","Hoàng hậu che chở","","ok"):"",S.preg>=6&&!S.fake?c("birth","Hiểm sinh nở",chanceLvl(Math.round(birthRisk(S))),birthRisk(S)>5?"hot":""):""];
+ const st=[S.preg?c("preg",pregLab(S),pregNT(S),"hot","thai"):"",illOf(S)?c("ill",illName(S),"","hot"):"",S.fakeIll?c("fake","Giả bệnh","","hot"):"",S.out?c("out","Lãnh cung","","hot"):"",S.block?c("block","Thẻ bài bị rút",`${S.block} tuần`,"hot"):"",S.doctor?c("doc","Thái y tâm phúc","","ok"):"",S.confined?c("conf","Cấm túc",`${S.confined} tháng`,"hot"):"",S.shield?c("shield","Hoàng hậu che chở","","ok"):"",S.preg>=6&&!S.fake?c("birth","Hiểm sinh nở",chanceLvl(Math.round(birthRisk(S))),birthRisk(S)>5?"hot":""):""];
  let colz=window.__h2c!=null?window.__h2c:true;try{const v=localStorage.getItem("hclh-h2c");if(v!=null)colz=v==="1"}catch(e){}el.classList.toggle("col",colz);el.innerHTML=`<button class="h2t" data-h2t="1" aria-label="${colz?"Mở rộng":"Thu gọn"}">${colz?"▾":"▴"}</button>`+c("date",`T${S.month}/${S.year} · ${TUAN[S.tuan]}`,"")+c("buoi",`${BUOI[S.buoi||0].replace("Buổi ","")} · còn`,`${BAL.time.khac-used} khắc`)+(S.lot?c("lot",`Quẻ ${LV[S.lot.lv]}·${S.lot.dom}`,"",LVB[S.lot.lv]<0||S.lot.dom==="Hung"&&S.lot.lv>=3?"hot":LVB[S.lot.lv]>0?"ok":""):"")+
   c("sac","Sắc",(window.sacShow?sacShow(S):S.sac),"","sac")+c("tai","Tài",S.tai,"","tai")+c("tamco","Tâm cơ",S.tamco,"","tam-co")+c("duc","Đức",S.duc,S.rank<7&&S.duc<50?"hot":"","duc")+c("mat","Tai mắt",S.mat,"","tai-mat")+c("th","Thái hậu quý ngươi",S.th,"","thai-hau")+(queenP()&&queenP()!==S?c("hh","Hoàng hậu quý ngươi",S.hh,S.hh<=netHh("ghet")?"hot":S.hh>=netHh("than")?"ok":"","hoang-hau"):"")+(S.maid?c("maid",S.maid.name.split(" ").pop(),S.maid.loyal,S.maid.loyal<BAL.loy.warn?"hot":""):"")+c("con","Có thai (năm)",seasonConcW())+c("dem","Lật thẻ",chanceLvl(nightCh()))+c("an","Ân tình",S.an||0,(S.an||0)>=50?"ok":"")+c("bl","Bổng lộc sau",`${3-S.tuan} tuần`)+c("aw","Ân thưởng",(S.awards||[]).length)+st.join("");
  if(colz){const chg=Object.keys(cur).filter(k=>typeof cur[k]==="number"&&prev[k]!=null&&prev[k]!==cur[k]).map(k=>`${(HXN[k]||k)} ${cur[k]-prev[k]>0?"+":""}${cur[k]-prev[k]}`);if(chg.length)el.insertAdjacentHTML("beforeend",`<span class="h2pulse">${chg.join(" · ")}</span>`)}window.__h2p=cur;
  el.onclick=e=>{if(e.target.closest(".h2t")||(el.classList.contains("col")&&e.target.closest(".hc.keep"))){const nv=el.classList.contains("col")?"0":"1";window.__h2c=nv==="1";try{localStorage.setItem("hclh-h2c",nv)}catch(x){}window.__h2p=cur;renderHud2();return}const b=e.target.closest(".hc");if(!b||Q.length||S.dead)return;const k=b.dataset.hx;
   if(k==="lot"&&S.lot){const can1=!S.relot&&S.bac>=BAL.lot.bac&&can(BAL.lot.k);Q.unshift({t:`Quẻ ${LV[S.lot.lv]} · ${S.lot.dom}`,h:lotHTML(S.lot)+`<p class="past">${HX.lot}</p>`+(can1?`<div class="opts"><button class="opt" id="relot2">Gieo lại<small>${kitParse("tốn: Bạc -"+(BAL.lot.bac)+", "+(BAL.lot.k)+" khắc")}</small></button></div>`:"")});showModal();const r=$("relot2");if(r)r.onclick=()=>{Q.shift();showModal();reLot(false)};return}
+  if(k==="preg"&&typeof pregCanHide==="function"&&pregCanHide(S)){/* PREG-CARD (OD 30/11 01:20Z (2)): the hidden chip opens «Báo hay giấu thai» */Q.unshift(pregAskCard());showModal();return}
   if(k==="bl"){Q.unshift({t:"Bổng lộc",h:blCard()});showModal();return}if(k==="aw"){Q.unshift({t:"Ân thưởng",h:awCard()});showModal();return}const t=HX[k]||b.textContent;Q.unshift({t:b.textContent.replace(/[+-]\d+$/,"").trim(),h:`<p>${t}</p>`});showModal()}}
 /* keep the Pixi scene the size of the stage whenever the layout changes (not only on window resize) */
 (function(){let ro=null;setInterval(()=>{try{if(PX&&PX.app&&!ro&&window.ResizeObserver){const st=$("stage");ro=new ResizeObserver(()=>{try{PX.app.resize()}catch(e){}try{if(typeof kitStagePause==="function")kitStagePause()}catch(e){}});ro.observe(st)}}catch(e){}},1000)})();
