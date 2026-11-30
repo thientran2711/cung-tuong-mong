@@ -95,6 +95,13 @@ function directActs(){const A=[],mk=(p,i,n,t)=>{const a=talkOpts(p)[i];if(a)A.pu
  /* hotfix 11/15: the deck act is the "Thỉnh an" talk option (moves S.hh), not option 0 "Hỏi han sức khỏe" whose run() a deck act never calls */
  if(qOn())mk({kind:"hh",ref:rivals[0]},Math.max(0,talkOpts({kind:"hh",ref:rivals[0]}).findIndex(a=>a.n==="Thỉnh an")),"Thỉnh an Hoàng hậu",`Sang Càn Ninh cung vấn an Hoàng hậu ${rivals[0].name}.`);A.forEach(a=>{a.lock=false;a.b=0});
  mk({kind:"ksp"},0,"Hối lộ Kính sự phòng","Đút lót Tổng quản thái giám giữ thẻ bài.");
+ /* E-N2-NIGHT (owner 30/11 ~01:41Z core ≤2 taps; btn-count-3011 v2.1 KSP row): the Kính sự phòng book + his likes, sent by a servant like the bribe
+    (jamove), as Hành sự cards folded into door H6 «Xem sổ Kính sự phòng» (jact2 HSD, jone tiers). Same option objects as at Kính sự phòng (talkOpts ksp). */
+ {const kp={kind:"ksp"},L=talkOpts(kp),ix=n=>L.findIndex(a=>a&&a.n===n);const i1=ix("Xem sổ thị tẩm"),i2=ix("Hỏi sở thích Hoàng thượng");
+  if(i1>=0){const a1=L[i1];A.push(Object.assign({},a1,{n:"Xem sổ thị tẩm",t:"Sai người sang Kính sự phòng xem sổ thị tẩm.",lock:false,b:0,
+   /* the pop-up act shows the book through run() (j21); a deck card runs go(): the same book, as the Kính sự phòng card of j21 courtAct */
+   go:()=>{const h=typeof a1.run==="function"?a1.run():(typeof favorBook==="function"?favorBook(true):"");if(h&&typeof Q!=="undefined"){Q.unshift({t:"Sổ thị tẩm",who:typeof pEunCourt==="function"?pEunCourt("ksp"):undefined,h});if(typeof showModal==="function")showModal()}}}))}
+  if(i2>=0)A.push(Object.assign({},L[i2],{n:"Hỏi sở thích Hoàng thượng",t:"Sai người hỏi Tổng quản Kính sự phòng điều Hoàng thượng thích hay không ưa.",b:0}))}
  return A}
 /* review ag-all-2 r2 A5 (OD 17/11 ~17:10Z (1), bạc only on success): an option whose bạc buys a person carries it in w (paid when it lands);
    she must still hold it to try (canPay), and the card's BẠI row says a failure costs no bạc (payWinFail: j17/j19/j25 card lines) */

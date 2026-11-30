@@ -80,7 +80,7 @@ function amCause(a){const n=txt(a&&a.n);
  if(n==="Bàn chuyện triều chính")return ok=>ok?"Ngươi bàn việc nước có kiến giải, ngài nể tài.":"Bàn chuyện triều chính, Hoàng thượng không vui: hậu cung không được bàn chính sự.";
  if(/^Phô tài/.test(n))return ok=>{let s="";try{const b=bestArt();s=b.k?`${b.n} bậc ${b.l} · ${artNm(b.l)}`:b.n}catch(e){}return ok?`Ngươi phô tài ${s}, ngài khen hay.`:`Ngươi phô tài ${s}, ngài nghe chưa vừa ý.`};
  if(/^Dâng /.test(n))return ok=>{let f="";try{f=S.emp.known.flower?S.emp.likes.flower:""}catch(e){}return f?`Dâng đúng loài hoa ngài ưa: ${f}.`:ok?"Ngài nhận cành hoa, khen ngươi có lòng.":"Ngài liếc qua cành hoa rồi để sang bên: chưa phải loài ngài ưa."};
- if(n==="Xin ân điển")return ok=>ok?`Ngài đang ${moodN()}, chuẩn lời ngươi xin.`:`Ngài đang ${moodN()}, không muốn bị làm phiền.`;
+ if(n==="Xin ân điển")return ok=>ok?`Ngài đang ${moodN()}, chuẩn lời ngươi xin: ban ${fmt(BAL.ag.cx2.favor.w)}.`/* E-N2-NIGHT law 3 ③: the result names the gift (BAL) */:`Ngài đang ${moodN()}, không muốn bị làm phiền.`;
  return null}
 function amEmpOpts(p,A){const gate=!!(A[0]&&A[0].k61);/* a stranger (j61 gate: greet first): the added moves wait behind the greeting like the rest */
  const n0=A.length;

@@ -177,7 +177,10 @@ function courtMeet(t){const B=[];try{
  return B}
 document.addEventListener("click",ev=>{const g=ev.target.closest&&ev.target.closest("[data-kgmgo],[data-kgmgive]");if(!g||g.disabled)return;ev.stopPropagation();ev.preventDefault();
  try{closeModal()}catch(e){}
- if(g.dataset.kgmgo){const k=g.dataset.kgmgo;if(typeof walkGo==="function")walkGo(k);else if(typeof goTo==="function")goTo(k);return} /* walkGo = goTo, or the spill walk (arrives next buổi) */
+ if(g.dataset.kgmgo){const k=g.dataset.kgmgo;const em=k===(S.where||{}).emp&&g.closest&&!!g.closest(".pc,.kppbtns");if(typeof walkGo==="function")walkGo(k);else if(typeof goTo==="function")goTo(k);
+  /* E-N2-NIGHT (owner 30/11 ~01:41Z core ≤2 taps; v2.2 HT row 4 → 2): «Tìm gặp» Hoàng thượng opens his pop-up on arrival, as goSee does for a consort (j21) */
+  if(em)try{if(S.place===k&&S.visit){const i=curPeople().findIndex(p=>p&&p.kind==="emp");if(i>=0){popIdx=i;popMsg="";if(typeof renderStage==="function")renderStage()}}}catch(x){console.error("kgm emp open",x)}
+  return} /* walkGo = goTo, or the spill walk (arrives next buổi) */
  const t=g.dataset.kgmgive;if(!can(BAL.time.cost.give)||Q.length)return;pushDil(mkP("giftto",{t}),t==="emp"?"Dâng quà lên Hoàng thượng":"Dâng quà lên Thái hậu");render()},true);
 (function(){const P0=typeof pcard==="function"?pcard:null;if(!P0)return;pcard=function(o){try{const gi=o&&o.groups?o.groups.findIndex(g=>g&&g[0]==="Việc hôm nay"):-1;if(gi>=0){
    const t=o.rank==="Hoàng thượng"?"emp":/^Thái hậu/.test(o.rank||"")?"th":null;if(t){const B=courtMeet(t);if(B.length){o.groups=o.groups.slice();o.groups.splice(gi,0,["Gặp "+(t==="emp"?"ngài":"Thái hậu")+" ban ngày",B])}}}}catch(e){}return P0.apply(this,arguments)}})();
