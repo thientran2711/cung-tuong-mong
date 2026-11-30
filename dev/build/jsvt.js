@@ -143,10 +143,10 @@ if(typeof PEND==="object")PEND.svtAsk=pp=>{if(!svtSrvMe()||S.dead)return null;co
  const A=svtWho(a);const who=svtIsSv(a)?`${a.name}, ${srkName(a).toLowerCase()} của ${A.name},`:`${rkName(a)} ${a.name}`;
  const L=!!pp.len/* review B2 (law 1): the covert ask — no greeting owed, so no bất kính on her master; her master's suspicion through SVT_COVERT (svTouch "len") */;
  return{t:`<p>${who} ${L?"lén tìm đến lúc vắng người, kéo ngươi ra nói chuyện riêng":"tìm đến bắt chuyện với ngươi"}, hỏi han chuyện trong cung ${m.name}.</p>`,who:svtIsSv(a)?pServ(a):pv(a),o:[
-  {n:"Trò chuyện",fx:{},x:"được: người ấy quý ngươi, biết thêm chuyện cung bên ấy để bẩm chủ",go:()=>{let r="";
+  {n:"Trò chuyện",fx:{},x:"được: người ấy quý ngươi, biết thêm chuyện cung bên ấy, bẩm chủ ngay (chủ nắm chứng cứ, Chủ tin +)",go:()=>{let r="";
     if(svtIsSv(a)){srvAf(a,SRVA.chat.af);if(!(S.srv.met||[]).includes(a.sid))(S.srv.met=S.srv.met||[]).push(a.sid);r=L?svTouch(a,S,"len",null,a)+svTouch(S,a,"chat",null,a)/* her master: covert; the asker's own master: the same chat touch as the open road */:svtPeer(a,S,"chat",true)}
     else{affAdd(a,S,SRVA.chat.af);r=L?svTouch(a,S,"len",null,a):svtEtq(a,m,S)+svTouch(a,S,"talk")}
-    S.srv.intel=(S.srv.intel||[]).concat([A.id]);log(`Ngươi trò chuyện cùng ${a.name}, nghe được chuyện trong cung ${A.name}: có tin để bẩm chủ.${r?" "+r:""}`)}},
+    {const bt=typeof srvTellNow==="function"?srvTellNow(A.id):"";log(`Ngươi trò chuyện cùng ${a.name}, nghe được chuyện trong cung ${A.name}.${bt}${r?" "+r:""}`)}/* E2-SIMPLIFY-B: bẩm at once */}},
   {n:"Cúi đầu từ chối",fx:{},x:"giữ phận",go:()=>{const r=L?"":svtEtq(a,m,S);log(`Ngươi cúi đầu thưa: phận tôi tớ cung ${m.name}, không dám nói chuyện riêng.${r?" "+r:""}`)}}]}};
 (function(){if(typeof servMonth!=="function")return;const m0=servMonth;servMonth=function(){let ev=m0.apply(this,arguments)||"";try{ev+=svtMonth()}catch(e){}return ev}})();
 Object.assign(window,{SVT,svTouch,svTalk,svtPeer,svtGreetDo,svtNpcGreet,svtNpcGreetO,svtSeen,svtHouse,svtWrap,svtRefO,svtSeenO,svtLeakO,svtEtq,svtMonth,svtNear});
