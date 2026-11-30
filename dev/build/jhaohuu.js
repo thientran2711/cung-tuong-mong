@@ -29,7 +29,7 @@ function kidsWord(e){const L=(e.kids||[]).filter(k=>k&&k.alive!==false);if(!L.le
  return [m?`${m} hoàng tử`:"",f?`${f} công chúa`:""].filter(Boolean).join(" · ")}
 function healthRows(e){const R=[];let known=true;try{known=typeof kitStatKnown0==="function"?kitStatKnown0(e,"suc"):true}catch(x){}
  R.push(["Sức khỏe",known&&e.suc!=null?String(Math.round(e.suc)):UNK,known?"":"t"]);
- if(known){let il="";try{il=typeof illName==="function"?illName(e):""}catch(x){}R.push(["Bệnh",il||"không",il?"r":"g"])}
+ if(known){let il="";try{il=typeof illName==="function"?illName(e):"";const rw=il&&typeof illRootW==="function"?illRootW(e):"";if(rw)il+=` · ${rw}`/* ILL-ROOT */}catch(x){}R.push(["Bệnh",il||"không",il?"r":"g"])}
  if(known&&e.preg&&!e.fake)R.push(["Thai","đang mang thai","g"]);return R}
 /* the live status of this buổi = the header chip's own data (anyone sees it: the chip shows it to strangers too) */
 function nowRows(e){const R=[];let o=null;try{o=typeof CW.frInfo==="function"?CW.frInfo():null}catch(x){}

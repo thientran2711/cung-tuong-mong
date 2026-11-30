@@ -17,13 +17,14 @@
    BAL.allot.on = false turns it all off (no new lines, no gates). ============ */
 Object.assign(BAL,{allot:{on:true,
  oil:{tier:[0,0,0,1,1,2,2,2],n:[1,1,1,1,1,1,1,1],uses:6,use:1,npcUse:2,price:[3,7,12],buyK:.08,shop:[0,1]},
- light:{tier:[0,0,1,1,1,2,2,2],n:[3,3,3,3,3,3,3,3],add:1,acts:["arts","book"],price:[2,4,6],buyK:.04,shop:[0,1],coldN:1},
+ light:{cut:true/* ITEM-CULL (owner OD 30/11 ~01:16Z «những món nào mà không có công dụng gì… bỏ bớt đi», MAIN 210 OK): the candle family is cut — no issue, shop, study bonus; old pieces → bạc once (alNenCull) */,tier:[0,0,1,1,1,2,2,2],n:[3,3,3,3,3,3,3,3],add:1,acts:["arts","book"],price:[2,4,6],buyK:.04,shop:[0,1],coldN:1},
  srv:{goods:[[["vaitho",1],["aldau0",1]],[["vaibong",1],["aldau0",1]],[["vaibong",1],["aldau0",1]],[["vaibong",1],["aldau0",1],["tragoi",1]],
    [["vaibong",1],["aldau1",1],["tragoi",1]],[["luahang",1],["aldau1",1],["trahop",1]]],/* by bậc (SRK.maid: thô sử … nữ quan): seasonal cloth, hair oil, tea from nhất đẳng */
    cloth:[1,4,7,10],coal:1,keep:4,lau:[["vaitho",1]]}}});
-const AL_N={dau:["Nước bào hoa","Dầu hoa quế","Dầu hoa lan ngự chế"],nen:["Nến mỡ dê","Nến sáp vàng","Nến sáp trắng"]};
+const AL_N={dau:["Nước bào hoa","Dầu hoa quế","Dầu hoa lan ngự chế"]};/* ITEM-CULL: the candle kinds (alnen0-2) are cut; their old pieces turn into bạc on load (alNenCull) */
+function alNenOn(){return !(BAL.allot.light&&BAL.allot.light.cut)}
 const AL_OILW="dầu chải tóc";/* the word for the hair-oil family on the mirror */
-const AL_ART={dau:"huongtram",nen:"thanbac"};/* stand-in pictures until Foreman C paints img/item-al<kind><t>.webp (listed in CTM_MISSING_PICS) */
+const AL_ART={dau:"huongtram"};/* stand-in pictures until Foreman C paints img/item-al<kind><t>.webp (listed in CTM_MISSING_PICS) */
 function alOn(){return !!(BAL.allot&&BAL.allot.on)}
 function alKey(kind,t){return "al"+kind+t}
 function alOf(k){const m=/^al(dau|nen)([0-2])$/.exec(String(k||""));return m?{kind:m[1],t:+m[2]}:null}
@@ -34,13 +35,13 @@ function alPrice(p,kind,t){const B=kind==="dau"?BAL.allot.oil:BAL.allot.light;co
 (function(){const O=BAL.allot.oil,L=BAL.allot.light;
  for(let t=0;t<3;t++){const kd=alKey("dau",t);if(!IT[kd]){IT[kd]={n:AL_N.dau[t],kd:"Dầu chải tóc",d:`Chải tóc vấn Kiểu cầu kỳ: mỗi lần điểm trang kiểu ấy dùng ${O.use} lần · một lọ dùng được ${O.uses} lần · tặng, bán được`,tg:["rv"],al:1};
    Object.defineProperty(IT[kd],"pr",{get(){return alPrice(typeof S!=="undefined"?S:null,"dau",t)},enumerable:true,configurable:true})}
-  const kn=alKey("nen",t);if(!IT[kn]){IT[kn]={n:AL_N.nen[t],kd:"Nến",d:`Thắp học đêm: buổi tối luyện cầm kỳ thi họa hay đọc binh thư, thêm ${L.add} điểm của việc ấy, cháy hết một cây · tặng, bán được`,tg:["rv"],al:1};
+  const kn=alKey("nen",t);if(alNenOn()&&!IT[kn]){IT[kn]={n:(AL_N.nen&&AL_N.nen[t])||"Nến",kd:"Nến",d:`Thắp học đêm: buổi tối luyện cầm kỳ thi họa hay đọc binh thư, thêm ${L.add} điểm của việc ấy, cháy hết một cây · tặng, bán được`,tg:["rv"],al:1};
    Object.defineProperty(IT[kn],"pr",{get(){return alPrice(typeof S!=="undefined"?S:null,"nen",t)},enumerable:true,configurable:true})}}
- try{if(BAL.priceTier)for(let t=0;t<3;t++){if(BAL.priceTier[alKey("dau",t)]==null)BAL.priceTier[alKey("dau",t)]=O.price[t];if(BAL.priceTier[alKey("nen",t)]==null)BAL.priceTier[alKey("nen",t)]=L.price[t]}}catch(e){}
- try{if(typeof STIP_UNIT==="object")for(let t=0;t<3;t++){STIP_UNIT[alKey("dau",t)]="lọ";STIP_UNIT[alKey("nen",t)]="cây"}}catch(e){}
- try{if(typeof SHOP_ALL==="object"){for(const t of O.shop)SHOP_ALL.push(alKey("dau",t));for(const t of L.shop)SHOP_ALL.push(alKey("nen",t))}}catch(e){}
+ try{if(BAL.priceTier)for(let t=0;t<3;t++){if(BAL.priceTier[alKey("dau",t)]==null)BAL.priceTier[alKey("dau",t)]=O.price[t];if(alNenOn()&&BAL.priceTier[alKey("nen",t)]==null)BAL.priceTier[alKey("nen",t)]=L.price[t]}}catch(e){}
+ try{if(typeof STIP_UNIT==="object")for(let t=0;t<3;t++){STIP_UNIT[alKey("dau",t)]="lọ";if(alNenOn())STIP_UNIT[alKey("nen",t)]="cây"}}catch(e){}
+ try{if(typeof SHOP_ALL==="object"){for(const t of O.shop)SHOP_ALL.push(alKey("dau",t));if(alNenOn())for(const t of L.shop)SHOP_ALL.push(alKey("nen",t))}}catch(e){}
  /* skimming (jstip): one grade worse, the lowest goes missing */
- try{if(BAL.stip&&BAL.stip.down)for(let t=0;t<3;t++){BAL.stip.down[alKey("dau",t)]=t>0?alKey("dau",t-1):null;BAL.stip.down[alKey("nen",t)]=t>0?alKey("nen",t-1):null}}catch(e){}})();
+ try{if(BAL.stip&&BAL.stip.down)for(let t=0;t<3;t++){BAL.stip.down[alKey("dau",t)]=t>0?alKey("dau",t-1):null;if(alNenOn())BAL.stip.down[alKey("nen",t)]=t>0?alKey("nen",t-1):null}}catch(e){}})();
 /* art: the stand-in picture at the right grade until painted (AL_PAINTED lists the painted keys) */
 const AL_PAINTED={};
 (function(){if(typeof itemArt!=="function")return;const a0=itemArt;itemArt=function(key,tier){const k=key&&typeof key==="object"?key.k:key;const r=alOf(k);if(!r)return a0.apply(this,arguments);
@@ -50,10 +51,11 @@ const AL_PAINTED={};
 /* ---------- pieces: a bottle carries its lượt u (filled on first sight: old saves, gifts, shop, stolen goods) ---------- */
 function alFix(p){if(!p||!p.inv)return;for(const e of p.inv){const r=e&&alOf(e.k);if(r&&r.kind==="dau"&&!(e.u>=0))e.u=BAL.allot.oil.uses}}
 function alOil(p){alFix(p);return (p&&p.inv||[]).filter(e=>{const r=e&&alOf(e.k);return r&&r.kind==="dau"&&e.u>0&&!e.h})}
-function alCandle(p){return (p&&p.inv||[]).filter(e=>{const r=e&&alOf(e.k);return r&&r.kind==="nen"&&!e.h})}
+function alCandle(p){if(!alNenOn())return[];return (p&&p.inv||[]).filter(e=>{const r=e&&alOf(e.k);return r&&r.kind==="nen"&&!e.h})}
 function alHasOil(p){return alOil(p).length>0}
 /* ---------- 1+2. the monthly lines of a consort (through jstip stipList: rank text, chest, skimming, NPCs all follow) ---------- */
 function alLines(r,out){const O=BAL.allot.oil,L=BAL.allot.light;r=Math.max(0,Math.min(7,r|0));
+ if(!alNenOn())return out?[]:[[alKey("dau",O.tier[r]),O.n[r]]];/* ITEM-CULL: no candle line */
  if(out)return [[alKey("nen",0),L.coldN]];return [[alKey("dau",O.tier[r]),O.n[r]],[alKey("nen",L.tier[r]),L.n[r]]]}
 (function(){if(typeof stipList!=="function")return;const l0=stipList;stipList=function(r,out){const L=l0.apply(this,arguments);try{if(alOn())L.push(...alLines(r,out))}catch(e){console.error("al list",e)}return L}})();
 /* the skim of the month is remembered on the person (the servants' allotment follows the mistress) */
@@ -89,8 +91,18 @@ function alLight(p,k){try{const L=BAL.allot.light;if(!alOn()||!p||!L.acts.includ
 (function(){if(typeof runOpt!=="function")return;const r0=runOpt;runOpt=function(a){const r=r0.apply(this,arguments);try{if(r===true&&a&&a.cx&&p0ok()){const R=alLight(S,a.cx);
   if(R){const G=Object.keys(R.got||{});log(G.length?`Ngươi thắp ${IT[R.e.k].n} học đến khuya: ${G.map(s=>`${NAMES[s]||s} +${R.got[s]}`).join(", ")} thêm.`:`Ngươi thắp ${IT[R.e.k].n} học đến khuya: ${Object.keys(R.fx).map(s=>NAMES[s]||s).join(", ")} thêm chút ít.`)/* the paced rise was under one point: it waits in the carry (spc) and counts with the next rise, never lost */}}}catch(e){console.error("al runOpt",e)}return r}})();
 function p0ok(){return !!(S&&!S.dead&&!(typeof isSrv==="function"&&isSrv()))}
-function alLightNote(k){const L=BAL.allot.light;if(!alOn()||!L.acts.includes(k))return"";const D=BAL.ag.cx[k];const s=Object.keys(D.w).filter(x=>x!=="maid"&&D.w[x]>0).map(x=>`${NAMES[x]||x} +${L.add}`).join(", ");
+function alLightNote(k){const L=BAL.allot.light;if(!alOn()||!alNenOn()||!L.acts.includes(k))return"";const D=BAL.ag.cx[k];const s=Object.keys(D.w).filter(x=>x!=="maid"&&D.w[x]>0).map(x=>`${NAMES[x]||x} +${L.add}`).join(", ");
  return `buổi tối có nến thì thắp học khuya: ${s} thêm · kèm: cháy một cây nến`}/* " · kèm: " = the card's red Kèm row (j19 cardH): the candle is the cost */
+/* ITEM-CULL migration (law 6c: a cut piece never silently vanishes): every candle left in a save — in any chest, the item box (jil), a lost case
+   (jlost), the Nội vụ phủ counted stock — turns ONCE into its bạc value (alPrice of the holder) for its holder; she gets one Sổ ghi line. */
+function alNenCull(){try{if(alNenOn()||!S)return;const isN=k=>{const r=alOf(k);return !!r&&r.kind==="nen"};let mine=0,n=0;
+ const pay=(p,e)=>{const r=alOf(e.k);const v=alPrice(p,"nen",r.t);if(p===S){mine+=v;n++}if(p){p.bac=(+p.bac||0)+v}try{if(typeof ilLog==="function")ilLog(e,p===S?"me":(p&&p.id)||"","nvp","đổi ra bạc")}catch(z){}};
+ const ppl=typeof ilPeople==="function"?ilPeople():[S];for(const p of ppl){if(!p)continue;for(const bag of [p.inv].concat((p.staff||[]).map(s=>s&&s.inv)))if(Array.isArray(bag))for(let i=bag.length-1;i>=0;i--){const e=bag[i];if(e&&isN(e.k)){bag.splice(i,1);pay(p,e)}}}
+ try{const I=typeof ilS==="function"?ilS():null;if(I){I.box=I.box.filter(x=>{if(!(x&&x.e&&isN(x.e.k)))return true;const o=x.own==="me"?S:(typeof ilP==="function"?ilP(x.own):null);pay(o&&o.alive!==false?o:null,x.e);return false});
+  if(I.stock)for(const s of Object.keys(I.stock))if(isN(s.split(".")[0]))delete I.stock[s]}}catch(z){}
+ for(const c of S.lost||[])if(c&&c.e&&isN(c.e.k)&&c.st!=="done"){c.st="done";c.end=typeof wk==="function"?wk():0;c.how="doibac";const o=c.own==="me"||(typeof key==="function"&&c.own===key(S))?S:null;if(o)pay(o,c.e)}
+ if(n)log(`Nội vụ phủ thu ${n} cây nến trong rương ngươi về kho đèn của cung, trả Bạc +${mine}.`)/* law 6c: the pieces go to the palace lamp store (the rooms stay lit: story candles = fixtures) */}catch(e){console.error("alNenCull",e)}}
+(function(){if(typeof normAll!=="function")return;const n0=normAll;normAll=function(){const r=n0.apply(this,arguments);alNenCull();return r};window.normAll=normAll})();
 /* ---------- 3. the servants' lệ tháng ---------- */
 function alSrvList(rk,lau){const B=BAL.allot.srv;if(lau)return B.lau.map(x=>x.slice());const L=B.goods[Math.max(0,Math.min(B.goods.length-1,rk|0))].map(x=>x.slice());
  /* seasonal clothing (四季衣裳): cloth only in the months of a new season; coarse coal in winter */
@@ -119,4 +131,4 @@ function alStaffGive(p,skim){if(!p||!Array.isArray(p.staff)||p.out)return;const 
   if(r&&r.kind==="dau"){alFix(S);const E=(S.inv||[]).filter(e=>e&&e.k===k);if(E.length){o=Object.assign({},o||{});o.note=[].concat(o.note||[],typeof kitUseNote==="function"?kitUseNote(E,{unit:"lọ"}):[`còn ${E.reduce((a,e)=>a+(e.u|0),0)} lần dùng`])}}}catch(e){}return d0.call(this,ref,o)};window.kitItemDetailRows=kitItemDetailRows})();
 /* ---------- first sight on load / new life ---------- */
 (function(){const g=window.render;if(typeof g!=="function")return;window.render=function(){try{if(S&&!S.alInit)alInitAll()}catch(e){}return g.apply(this,arguments)}})();
-window.alOf=alOf;window.alLight=alLight;window.alLightNote=alLightNote;window.alSrvMonth=alSrvMonth;window.alStaffGive=alStaffGive;window.alInitAll=alInitAll;window.alHasOil=alHasOil;window.alPrice=alPrice;
+window.alOf=alOf;window.alLight=alLight;window.alLightNote=alLightNote;window.alSrvMonth=alSrvMonth;window.alStaffGive=alStaffGive;window.alInitAll=alInitAll;window.alHasOil=alHasOil;window.alPrice=alPrice;window.alNenCull=alNenCull;
