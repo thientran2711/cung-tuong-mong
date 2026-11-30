@@ -46,3 +46,12 @@ Old scan + reviewer-injected lag → FAIL 2 («gone» ✕, Fold + iPad); new sca
 
 ## 5. review/kit-perf-recalc-2 c97b520d → review/kit-perf-recalc-2-rvb4 8acc7b6c — PASS (MAIN_STATUS line)
 ## 6. act-card3 rvb5 c92876e7 — fix confirmed, restack on e4aca93f pending (7 source conflicts)
+
+## HANDOVER (B-RV-4 rolls: START ~4 % + 40 % ≈ 44 % of the window reached by own estimate; get_session reads 0) — the coordinator (Foreman B child 3 session_01N1tNP4xbhZ7FChxNy4RCDN) opens the successor
+Done: act-card3 6e91168c FAIL 1 → rvb5 c92876e7 fix confirmed (restack pending) · LC51 f500fb80 merge check PASS · kit-look-x PASS 234a8e54 · kit-plain-frame PASS 73340b58 · kit-perf-recalc-2 PASS 8acc7b6c.
+Open for the successor:
+1. act-card3: when B-HC-RING-4 sends RV READY for the restack of rvb5 on LIVE e4aca93f (7 source conflicts jdf/jdfv/jfocus/jkhand/jkpick/jkstage/KIT.md): check every hand merge (`git diff <LIVE> <sha> -- <file>`, each side's own lines; kit-tier-rows' jkpick/jfocus parts kept), run kit-pick, kit-act-card, kit-lift-scan (+KMUT=1 must FAIL), kit-lift-wide, kit-no-overlap (ROOT index.html), accuse-plaque, one-core-guard, kit-std-scan (X06 12 · X08 4 · X18 0), quickcheck via B-QC session_01N1tNP2BorsrmkBWjMMUP5H (my ed4e091a request is stale: redirect it to the restack sha). Then hc-ring-r4 restack: hc-ring-rank (+HCBIG, HCMUT must FAIL).
+2. coop-thin-g relive (B-COOP-THING-3 session_01N1tNP6WFVTWX9x8yhdz2iU) when RV READY.
+3. B-LC51-UNIT (Foreman B queue).
+Scratch tools (not in git): reviewer card-vs-plaque scan, lift name-visible scan, main-road card shot — rebuild from this report if needed. Worktrees: /home/user/wt/rv4 (act-card3 rvb5), /home/user/wt/kp, /home/user/wt/pf, /home/user/wt/lx, /home/user/wt/live (LIVE 5b9b9830), /home/user/wt/fix0, /home/user/wt/lc51, /home/user/wt/ho.
+Lessons: ≤3 heavy page tests in parallel; kit-no-overlap needs the ROOT index.html; reviewer scans must read innerText; never run a merge in a worktree a background test is reading.
