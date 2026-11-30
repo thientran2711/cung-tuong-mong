@@ -58,10 +58,14 @@ function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let 
  const tabs=[...d.querySelectorAll(".pctabs .pct")].map(t=>({n:t.dataset.pct||t.textContent.trim()}));
  const panes=[...d.querySelectorAll(".pcg")];const src=panes.length?panes:[d];const out=[];
  src.forEach((g,gi)=>{const acts=[];[...g.querySelectorAll("button")].forEach((b,bi)=>{if(!dfIsAct(b))return;
-   const n=dfBtnTitle(b);if(!n)return;const sm=b.querySelector("small");const why=(b.querySelector(".kwhy")||{}).textContent||"";const o=b.dataset.o!=null?T[+b.dataset.o]:null;
+   const n0=dfBtnTitle(b);if(!n0)return;const sm=b.querySelector("small");const why=(b.querySelector(".kwhy")||{}).textContent||"";const o=b.dataset.o!=null?T[+b.dataset.o]:null;
    const oo=o?(typeof oddsOf==="function"?oddsOf(o):(o.o==null?100:o.o)):null;/* 100 = the game's own «sure» mark on an option (o:100), not a balance number */
-   acts.push({id:"g"+dfSig(b),n,cls:o?dfCls(o):"C",eng:dfEng(n),word:oo!=null&&oo<100?dfWord(oo):"",ton:o?[talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].filter(Boolean).join(" · "):"",
-    off:!!b.disabled,why,info:"",src:b.outerHTML/* KK93 ACT CARD: the plaque reads its rows (odds · Tốn · Được · Mất) from THIS card button through the kit row core (kitActCore → j63 kaRows), law 4 */,small:sm?sm.innerHTML:"",pic:dfPic(n)})});
+   const n=o&&o.tsw&&typeof TS==="object"?TS.bare(n0):n0;/* TALK-MERGE (jtalkset): the title reads «<việc> · nhẹ|vừa|nặng»; eng / pic read the bare name */
+   acts.push({id:"g"+dfSig(b),n:o&&o.tsw?`${n} · ${o.tsw}`:n,cls:o?dfCls(o):"C",eng:dfEng(n),word:oo!=null&&oo<100?dfWord(oo):"",ton:o?[talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].concat(Array.isArray(o.tonx)?o.tonx.map(x=>String(x).replace(/ -(\d+)/," $1"))/* TALK-MERGE r2 (law 3): the other ways' costs of a ONE door (jone costX) */:[]).filter(Boolean).join(" · "):"",
+    off:!!b.disabled,why,info:"",src:b.outerHTML/* KK93 ACT CARD: the plaque reads its rows (odds · Tốn · Được · Mất) from THIS card button through the kit row core (kitActCore → j63 kaRows), law 4 */,small:sm?sm.innerHTML:"",pic:dfPic(n),tsr:o&&typeof TS==="object"&&TS.rank?TS.rank(o,p.kind):-1,bi})});
+  /* TALK-MERGE r2 (RV-214 r1 item 3, law 2): one flat set reads as one run — the set buttons first in jtalkset order (set · nhẹ → vừa → nặng), the
+     rest after them as the card holds them (the kit card grid may lay cards out by size; the focus view keeps the set order) */
+  acts.sort((x,y)=>(x.tsr<0?1e3+x.bi:x.tsr)-(y.tsr<0?1e3+y.bi:y.tsr));acts.forEach(x=>{delete x.tsr;delete x.bi});
   out.push({k:"g"+gi,n:(tabs[gi]||{}).n||dfCatName(acts),acts})});
  const done=S.visit&&(S.visit.talked===true||(S.visit.tk||{})[i]);
  const DIN=(T||[]).filter(a=>a&&a.door).map(a=>a.door);
