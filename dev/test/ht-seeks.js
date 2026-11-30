@@ -39,8 +39,9 @@ const SHOTS=process.env.SHOTS||'';
   const q=await p.evaluate(([x,win])=>{Math.random=window.__R;const n=(S.logSeq||0)-window.__hs.q0;const lg=S.logs.slice(0,Math.max(0,n)).join(' ¦ ').replace(/<[^>]*>/g,'');
    const mine=lg.split(' ¦ ').find(l=>/Hoàng thượng (đến|cho người)/.test(l))||'';const want=mine.match(/Sủng ([+\-−]?[\d.]+)/);return{d:S.sung-window.__hs.s0,want:want?+want[1].replace('−','-'):null,lg:mine,card:/Sủng/.test(x)}},[x,win]);
   if(warm)continue;
-  if(SHOTS&&!(q.want!=null&&q.d===q.want)){await p.screenshot({path:`${SHOTS}/fail-${dev}-${i}-${win}.png`});q.lg+=' Q='+JSON.stringify(await p.evaluate(()=>({q:Q.map(x=>x&&x.t),h:document.getElementById('modal').hidden,dl:typeof DLGS!=='undefined'&&DLGS.playing})))}
-  ok(q.card&&q.want!=null&&q.d===q.want,`${dev}: tier ${i} ${win?'thành':'bại'} (real tap): result named, Sủng ${q.d} applied = ${q.want} named`,q.lg.slice(0,220)+' ‖ '+lbl.slice(0,160))}
+  if(SHOTS&&!(q.want!=null&&q.d===q.want)&&!(q.d===0&&q.want==null)){await p.screenshot({path:`${SHOTS}/fail-${dev}-${i}-${win}.png`});q.lg+=' Q='+JSON.stringify(await p.evaluate(()=>({q:Q.map(x=>x&&x.t),h:document.getElementById('modal').hidden,dl:typeof DLGS!=='undefined'&&DLGS.playing})))}
+  /* RV-E2-30 item 3: a Sủng that really lands 0 is printed nowhere (card + result); any other change is named = applied */
+  ok((q.card&&q.want!=null&&q.d===q.want)||(q.d===0&&q.want==null&&!/Sủng 0/.test(x+' '+q.lg)),`${dev}: tier ${i} ${win?'thành':'bại'} (real tap): result named, Sủng ${q.d} applied = ${q.want} named (0 = not printed)`,q.lg.slice(0,220)+' ‖ '+lbl.slice(0,160))}
  /* (4) cut-in */
  const k=await p.evaluate(()=>{const run=jeal=>{__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.sung=BAL.htSeek.minSung+1;S.arts.ky=3;S.suc=80;const v=liveRivals(true)[0];for(const x of rivals)x.ghen=0;if(jeal){v.ghen=95;v.confined=0}S.htsPl={k:'ky',at:'home',w:wk()};
   const c=htsCard();const R=Math.random;Math.random=()=>0.001;const s0=S.sung,l0=S.logSeq||0;apply(c.opts[1].fx);c.opts[1].go();Math.random=R;const lg=S.logs.slice(0,(S.logSeq||0)-l0).join(' ¦ ').replace(/<[^>]*>/g,'');Q.length=0;return{x:c.opts[1].x,d:S.sung-s0,lg,name:v.name}};
@@ -60,9 +61,30 @@ const SHOTS=process.env.SHOTS||'';
  const o=await p.evaluate(()=>{__clean();S=JSON.parse(__snap);const d=JSON.parse(JSON.stringify(ser()));delete d.S.htsN;delete d.S.htsW;delete d.S.htsPl;deser(d);S.sung=55;S.arts.thi=2;
   let card=null,err='';try{card=QRC["ap.empTea"]({})}catch(e){err=String(e)}return{ok:!!(card&&card.opts&&card.opts.length===3),err,miss:htsMiss(S)}});
  ok(o.ok&&!o.err,`${dev}: old save loads; the carried key ap.empTea rebuilds the new card`,JSON.stringify(o));
+ /* (8) RV-E2-30 item 1 (law 6c, OD 30/11 ~18:50Z): the Nhẹ spends 1 REAL tea (jhguest hgTeaUse, best grade first), named before (Tốn) and after;
+    Quân Sơn > Long Tĩnh in Ân tình (BAL.htSeek.tea); no tea → «Hầu chuyện» still works; Trà mốc never served; NPC at her palace pours her own */
+ const te=await p.evaluate(()=>{const run=keys=>{__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.sung=50;S.an=20;S.suc=80;for(const v of rivals)v.ghen=0;
+   S.inv=(S.inv||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));S.invS=(S.invS||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));for(const k of keys)S.inv.push({k,from:'test',d:S.turn});
+   S.htsPl={k:'ky',at:'home',w:wk()};const c=htsCard();const o=c.opts[0];const a0=S.an,n0=S.inv.length,l0=S.logSeq||0;apply(o.fx);o.go();
+   const lg=S.logs.slice(0,(S.logSeq||0)-l0).join(' ¦ ').replace(/<[^>]*>/g,'');return{n:o.n,x:o.x,an:S.an-a0,used:n0-S.inv.length,left:S.inv.filter(e=>e&&IT[e.k]&&IT[e.k].kd==='Trà').map(e=>e.k),lg}};
+  const lt=run(['tragoi']),qs=run(['tragoi','trahop']),no=run([]),mo=run(['tramoc']);
+  __clean();S=JSON.parse(__snap);const v=liveRivals(true)[0];v.inv=(v.inv||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));v.invS=[];v.inv.push({k:'trahop',from:'test'});v.htsPl={k:'cam',at:palaceOf(v),w:wk()};
+  const R=Math.random;Math.random=()=>0.999;const s=htsNpc(v);Math.random=R;Q.length=0;
+  return{lt,qs,no,mo,npc:{s,left:v.inv.filter(e=>e.k==='trahop').length}}});
+ ok(/^tốn: 1 gói Trà Long Tĩnh/.test(te.lt.x)&&te.lt.used===1&&/pha Trà Long Tĩnh/.test(te.lt.lg)&&/rương còn 0 món trà/.test(te.lt.lg),`${dev}: Hầu trà spends 1 real tea, Tốn before + named after`,te.lt.x.slice(0,90)+' ‖ '+te.lt.lg.slice(0,200));
+ ok(te.qs.used===1&&te.qs.left.join()==='tragoi'&&te.qs.an>te.lt.an,`${dev}: best grade first, Quân Sơn gives more Ân tình than Long Tĩnh (BAL.htSeek.tea)`,`QS +${te.qs.an} LT +${te.lt.an} left ${te.qs.left}`);
+ ok(/^Hầu chuyện/.test(te.no.n)&&!/tốn:/.test(te.no.x)&&te.no.an>0&&te.mo.used===0&&/^Hầu chuyện/.test(te.mo.n),`${dev}: no tea (or only Trà mốc) → plain «Hầu chuyện», never blocked, nothing spent`,te.no.x.slice(0,120));
+ ok(te.npc.left===0&&/pha Trà Quân Sơn/.test(te.npc.s),`${dev}: NPC at her own palace pours from her own chest (law 1)`,te.npc.s);
+ /* (9) RV-E2-30 item 4: the garden line follows the season */
+ const se=await p.evaluate(()=>{const o={};for(const m of [1,4,7,10]){__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.month=m;S.htsPl={k:'cam',at:'vuon',w:wk()};const c=htsCard();o[SEASON[m-1]]=(c.h.match(/“([^”]*)”/)||[])[1]||''}return o});
+ ok(!/hoa đang nở|hoa xuân/.test(se['Đông']||'')&&/mai/.test(se['Đông']||'')&&/hoa xuân/.test(se['Xuân']||''),`${dev}: garden line is season-true`,JSON.stringify(se).slice(0,250));
  /* shot of the card (scene off, the card itself) */
  if(SHOTS){await p.evaluate(()=>{__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.sung=60;S.arts.ky=2;const v=liveRivals(true)[0];v.ghen=90;S.htsPl={k:'ky',at:'home',w:wk()};Q.push(htsCard());showModal()});await p.waitForTimeout(800);
   await p.screenshot({path:`${SHOTS}/hts-${dev}-home.png`});await p.evaluate(()=>{__clean();S.htsPl={k:'thi',at:'thu',w:wk()};S.arts.thi=4;Q.push(htsCard());showModal()});await p.waitForTimeout(800);await p.screenshot({path:`${SHOTS}/hts-${dev}-fetch.png`});
+  /* RV-E2-30 item 1: the Nhẹ card with tea (Tốn «1 hộp Trà Quân Sơn ngân châm») and without (plain «Hầu chuyện») */
+  for(const [nm,keys] of [['tea',['trahop']],['notea',[]]]){await p.evaluate(keys=>{__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.sung=60;S.arts.ky=2;for(const v of rivals)v.ghen=0;
+   S.inv=(S.inv||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));S.invS=[];for(const k of keys)S.inv.push({k,from:'test',d:S.turn});S.htsPl={k:'ky',at:'home',w:wk()};Q.push(htsCard());showModal()},keys);
+   await p.waitForTimeout(2200);await p.locator('#modal .opts > button').first().hover({timeout:3000}).catch(()=>{});await p.waitForTimeout(600);await p.screenshot({path:`${SHOTS}/hts-${dev}-${nm}.png`})}
   await p.evaluate(()=>{__clean();BAL.dlgs.on=true;S.htsPl={k:'cam',at:'vuon',w:wk()};Q.push(htsCard());showModal()});await p.waitForTimeout(2500);await p.screenshot({path:`${SHOTS}/hts-${dev}-scene.png`})}
  ok(!errs.length,`${dev}: no page errors`,errs.join(' | '));await ctx.close()}
  await b.close();for(const t of T)console.log(t.join('  '));const f=T.filter(t=>t[0]==='FAIL').length;console.log(`ht-seeks: ${T.length-f}/${T.length} PASS`);process.exit(f?1:0)})();

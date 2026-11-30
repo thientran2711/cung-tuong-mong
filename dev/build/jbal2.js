@@ -299,7 +299,8 @@ Object.assign(BAL,{mcw:{npcCut:50,conf:{base:50,tinMid:50,tinD:2,tin:10,ev:1}}})
    hear = % she hears when he seeks a rival at a public place → her set Mặc kệ (duc) · Ghé qua chen ngang (me.o odds, me.sung / me.lose, the rival − rel). */
 BAL.htSeek={minSung:35,min:60,wS:1,wG:5,wA:6,gapCap:8,arts:["ky","cam","thi","hoa"],fetch:35,atOf:{ky:"vuon",cam:"vuon",thi:"thu",hoa:"thu"},win:3,
  lo:{suc:1,sung:2,an:2,ghen:2},mid:{suc:3,o:42,w:1.5,sung:4,danh:2,an:3,lose:2,ghen:4},hi:{suc:6,o:30,w:2,sung:7,danh:4,an:5,lose:4,ghen:7},
- cut:{g:55,p:5,w:.3,cap:40,k:.5,rel:4,me:{duc:1,suc:3,o:45,sung:2,lose:3}},hear:40};
+ cut:{g:55,p:5,w:.3,cap:40,k:.5,rel:4,me:{duc:1,suc:3,o:45,sung:2,lose:3}},hear:40,
+ tea:{tragoi:1,trahop:3}/* RV-E2-30 item 1 (OD 30/11 ~18:50Z, law 6c): the Nhẹ «Hầu trà» pours 1 real tea (jhguest hgTeaUse, best grade first): extra Ân tình by grade; no tea = plain «Hầu chuyện» (lo.an only). NPC at her own palace: the same, from her own chest */};
 /* review/emperor-visit (owner OD:L603): the Emperor comes to HER palace and stays the night (event "empnight", j7 + jvisit).
    visit: a daily roll after the tablet flip, % = base + slope × (Sủng − minSung) + anK × Ân tình, × the Emperor's nature (datinh / lanhlung),
    capped; none within gap days of the last visit, none while she is pregnant, in lãnh cung, or he is gravely ill. On top of the night

@@ -29,14 +29,16 @@ Object.assign(BAL,{stip:{
  w:{sung:30,fault:35,sup:40,eun:25,maid:20},cap:80,meekAdd:10,spiteAdd:15,
  lowSung:15,dropSung:10,faultM:2,supRank:4,safeSung:55,tipM:3,allyLoyal:75,allyTips:3,maidLoyal:35,
  cutSmall:.15,cutBig:.25,tip:[8,10,12,15,18,22,26,30],greedy:50,punishM:6,
- askBase:30,reportBase:25,remember:20}});
+ askBase:30,reportBase:25,remember:20,
+ /* E2-HOME-GUEST-2 (law 4): a tea's hosting value (thiện cảm when it is poured for a guest: jstip visit option, jhguest «Mời trà», a host pouring for her) */
+ teaHost:{tragoi:3,trahop:5,tramoc:-2}}});
 /* ---------- the items (art: dev/art/ITEM_ART.md §3, 16 icons gpt-2-6) ---------- */
 (function(){const N={
  vaibong:{n:"Vải bông",kd:"Vải vóc",d:`May áo thường: Sắc ${balSg(BAL.itFx.vaibong.dr)} trong 3 tháng · tặng, bán được`,pr:8,rk:0,dr:BAL.itFx.vaibong.dr,tg:["rv"]},
  vaitho:{n:"Vải thô (hàng kém)",kd:"Vải vóc",d:`Hàng kém Nội vụ phủ phát: may áo cho cung nữ thân tín, thiện cảm ${balSg(spSee("rel",BAL.eff.jstip.maidUse))}`,pr:2,use:{maid:BAL.eff.jstip.maidUse},tg:[]},
- tragoi:{n:"Trà Long Tĩnh",kd:"Trà",d:`Pha mời phi tần đến chơi: {host} · uống: Sức ${balSg(BAL.eff.jstip.sucUse)} · tặng được`,pr:6,use:{suc:BAL.eff.jstip.sucUse},host:3,tg:["rv","th"]},
- trahop:{n:"Trà Quân Sơn ngân châm",kd:"Trà",d:`Trà thượng hạng: mời khách {host} · uống: Sức ${balSg(BAL.eff.jstip.sucUse_2)}, Đức ${balSg(BAL.eff.jstip.ducUse)} · tặng Thái hậu, Hoàng thượng`,pr:25,use:{suc:BAL.eff.jstip.sucUse_2,duc:BAL.eff.jstip.ducUse},host:5,gv:4,tg:["rv","th","emp","hh"]},
- tramoc:{n:"Trà mốc (hàng kém)",kd:"Trà",d:`Trà cũ ẩm mốc Nội vụ phủ phát: mời khách thì bị chê ({host}) · uống: Sức ${balSg(BAL.eff.jstip.sucUse_3)}`,pr:0,use:{suc:BAL.eff.jstip.sucUse_3},host:-2,tg:[]},
+ tragoi:{n:"Trà Long Tĩnh",kd:"Trà",d:`Pha mời phi tần đến chơi: {host} · uống: Sức ${balSg(BAL.eff.jstip.sucUse)} · tặng được`,pr:6,use:{suc:BAL.eff.jstip.sucUse},host:BAL.stip.teaHost.tragoi,tg:["rv","th"]},
+ trahop:{n:"Trà Quân Sơn ngân châm",kd:"Trà",d:`Trà thượng hạng: mời khách {host} · uống: Sức ${balSg(BAL.eff.jstip.sucUse_2)}, Đức ${balSg(BAL.eff.jstip.ducUse)} · tặng Thái hậu, Hoàng thượng`,pr:25,use:{suc:BAL.eff.jstip.sucUse_2,duc:BAL.eff.jstip.ducUse},host:BAL.stip.teaHost.trahop,gv:4,tg:["rv","th","emp","hh"]},
+ tramoc:{n:"Trà mốc (hàng kém)",kd:"Trà",d:`Trà cũ ẩm mốc Nội vụ phủ phát: mời khách thì bị chê ({host}) · uống: Sức ${balSg(BAL.eff.jstip.sucUse_3)}`,pr:0,use:{suc:BAL.eff.jstip.sucUse_3},host:BAL.stip.teaHost.tramoc,tg:[]},
  thanbac:{n:"Than bạc sương",kd:"Than sưởi",d:`Đốt sưởi: mùa đông Sức ${balSg(BAL.itFx.thanbac.heat[0])}, mùa khác Sức ${balSg(BAL.itFx.thanbac.heat[1])}`,pr:6,heat:BAL.itFx.thanbac.heat,tg:["rv"]},
  thanden:{n:"Than đen (hàng kém)",kd:"Than sưởi",d:`Than khói Nội vụ phủ phát: mùa đông Sức ${balSg(BAL.itFx.thanden.heat[0])}, mùa khác Sức ${balSg(BAL.itFx.thanden.heat[1])}`,pr:1,heat:BAL.itFx.thanden.heat,tg:[]},
  banhtrai:{n:"Hộp điểm tâm",kd:"Điểm tâm",d:`Ăn: Sức ${balSg(BAL.eff.jstip.sucUse_4)} · tặng, chia kẻ hầu`,pr:5,use:{suc:BAL.eff.jstip.sucUse_4},tg:["rv"]},
