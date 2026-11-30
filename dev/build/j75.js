@@ -76,13 +76,25 @@ const nf0=nightFx;nightFx=function(s){const b={sung:S.sung,an:S.an||0,inv:S.inv.
   window.__ntDone=1}catch(e){console.error(e)}return r};
 
 /* --- conception: unknown on the night, found 3–6 weeks later --- */
+/* PREG-SEQ (owner OD 30/11 ~01:44Z «trình tự thông báo có thai lộn xộn»): ONE order for every pregnancy notice —
+   (1) conception is SILENT for everyone (pregConceive / pregHush: no line, no chip, no bloom, no tryst / book card);
+   (2) the sign + the thái y CONFIRM it (pregFind: the «Báo hay giấu thai» card and its log line) — the routine thái y never says «chưa có hỉ mạch»
+       while she is pregnant unless he lies (jthaiy, a named sign); (3) ONLY THEN the bloom (j93 kmDiff reads «found», not S.preg), the chip, the card.
+   NPCs: silent conception (j8 night, j22 trysts); public news only when she announces (jtwoway «announce», j8 npcMonthly) or the belly shows (j8
+   pregMonthP) — pregNews writes that line. */
+function pregHush(p){p=p||S;p.hidden=true;if(p===S&&S.preg&&!S.fake){S.pregUnk=1;S.pregDisc=wk()+BAL.preT.discW+R(BAL.preT.discR)}}
+function pregConceive(p,father){p.preg=1;p.pregWk=wk();if(father!=null)p.trueFather=father;pregHush(p)}
+function pregNews(v,txt){if(!v||v===S||!txt||!v.preg)return"";const t=`${txt} (${pregTxt(v,false)}).`;try{log(t)}catch(e){}return t}
+/* a loss of a pregnancy she has not been told of: the thái y names it in the same line (never «sảy thai» out of nowhere) */
+function pregLostPre(p){if(p!==S||!S.pregUnk)return"";S.pregUnk=0;return "Thái y đến bắt mạch mới biết ngươi đã có thai. "}
+window.pregLostPre=pregLostPre;window.pregHush=pregHush;window.pregConceive=pregConceive;window.pregNews=pregNews;
 const ng0=night;night=function(p){p=p||S;if(p!==S)return ng0.apply(this,arguments);const was=S.preg;
  const L0=log;log=function(h){if(/Thái y bắt mạch: ngươi đã có thai/.test(String(h)))return;return L0.apply(this,arguments)};let r;
  try{r=ng0.call(this,p)}finally{log=L0}
- if(!was&&S.preg&&!S.fake){S.pregUnk=1;S.hidden=true;S.pregDisc=wk()+3+R(4)}return r};
+ if(!was&&S.preg&&!S.fake)pregHush(S);return r};
 function pregFind(){if(!S||S.dead)return;if(!S.preg){S.pregUnk=0;return}if(!S.pregUnk)return;if(wk()<(S.pregDisc||0)&&S.preg<4)return;
  S.pregUnk=0;const m=S.preg;const canHide=pregCanHide(S);
- const h=`<p>Mấy hôm nay ${S.maid?`cung nữ ${S.maid.name}`:"cung nữ"} thấy ngươi biếng ăn, hay buồn nôn, liền mời thái y.</p><p><b class="g">Thái y bắt mạch: ngươi đã có thai.</b> ${pregTxt(S,false)}.</p>`;
+ const h=`<p>Mấy hôm nay ${S.maid?`cung nữ ${S.maid.name}`:"cung nữ"} thấy ngươi biếng ăn, hay buồn nôn, liền mời thái y.</p><p><b class="g">Thái y bắt mạch: ngươi đã có thai.</b> ${pregTxt(S,false)}.</p>${S.pregMismatch?`<p class="r">Tính ngày, thai này không khớp đêm thị tẩm nào trong sổ Kính sự phòng.</p>`:""}`;
  log(`<span class="g">Thái y bắt mạch: ngươi đã có thai.</span> ${pregTxt(S,false)}.`);Q.push(pregCard(h,canHide))}
 /* save r6 (LAW 11, the «.opts=» family): the finding card got its keep-secret / announce options AFTER the literal (card.opts=…), so it was a code
    card made at the week flip — the step write left it out and, S.pregUnk being cleared, a reload lost the choice for good (the census parsed only

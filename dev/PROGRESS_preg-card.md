@@ -2,7 +2,7 @@
 
 PRIORITY #1 CHECK ('giấu thai'): OD 3 (30/11 ~01:20Z row) | ledger 0 | claims 0 | main: j75 pregCard (Giữ kín / Báo tin), j2:86 act «Báo tin có thai» (BAL.tw.g.ann), j8 pregLab/pregNT/pregTxt/pregTermM, jcycle cyHideCards, j8 belly at month 4, j78 secret, jthaiy, BAL.ghen.preg, j19 HUD chip c("preg") → HX | review/*: review/preg-due bdf3c0fb (base) | archive 0 → reused all of it, nothing rebuilt.
 KIT CHECK: reuses the existing parts only — event card + option hand (kit lift plate, kaRows Tốn / Được / Mất / Kèm rows via kitParse «được: / mất: / kèm:» segments), act card (cardH), top-bar k3 cell (#k3tt [data-k3]) → j19 HUD chip, Ân sủng cell (k3Explain). No new part, no CSS.
-START_CTX ~4 % (estimate). Base: review/preg-due bdf3c0fb merged with LIVE origin/main 98d3566b (merge commit 6b493a6e; index.html / sw.js conflict = built files, rebuilt).
+START_CTX ~4 % (estimate). Base: review/preg-due bdf3c0fb merged with LIVE origin/main 98d3566b (merge 6b493a6e), then review/preg-due-rv3 3b6fbb38 (r3 PASS, MAIN 210 order) merged in (781648918b); index.html / sw.js = built files, rebuilt.
 
 ## Owner row (verbatim, law 15 — OD 30/11 ~01:20Z, MAIN CHÍNH 209 chat)
 «Rồi á, cái việc mà giấu thai á, bây giờ tôi đang bị confused á, là tôi không biết giấu thai là mình được gì và mất gì. Cho nên nhiều khi chọn cái option giấu thai hay là báo với kính dự phòng cái vụ nghiệt sự, chả biết là nên báo thế nào luôn.»
@@ -51,3 +51,25 @@ START_CTX ~4 % (estimate). Base: review/preg-due bdf3c0fb merged with LIVE origi
 ## Notes for MAIN 210
 - KIT 28.6 (event choices show cost only) vs law 3 (OD 30/11 01:24Z): this card sets `showOut`, as j99succ / jgift / jht do. The kit still writes numbers on event lines as «++» marks (Sủng ++, ghen ++) — kit behaviour, not changed here.
 - The lifted plate on iPad 1180x820 has a fixed height (`.khbc` overflow hidden): long Được / Mất / Kèm lists get cut. Fitted here by short text; a KIT REQUEST for the kit keeper: the plate should grow with its rows.
+
+## r2 — PREG-SEQ (owner bug OD 30/11 ~01:44Z, verbatim) + NOTICE-SEQ item #8 (MAIN 210 / MAIN 212 orders, done FIRST on this branch)
+«Thậm chí mấy cái trình tự mà thông báo là có thai cũng rất là lộn xộn. Lúc thì nó hiện ra rằng là nó hiện cái bông hoa nó báo rằng là tôi có thai, đúng không? Rồi sau đó mấy ngày sau thấy y tới thì lại ghi rằng là báo rằng là sức khỏe bình thường, chưa thấy báo có thai. Mà mấy ngày sau nó lại báo rằng là tôi là thấy buồn nôn hay cái gì đó, rồi thấy y tới, rồi lúc đó mới báo có thai. Không hiểu nổi luôn á. Nó quá là lộn xộn.»
+PRIORITY #1 CHECK ('trình tự có thai' / NOTICE-SEQ): OD 2 (L2885 bug, L2886 rule) | main: j93 kmDiff bloom on S.preg (root, notice-seq row 1), jthaiy routine/self verdicts, j22/jroute tryst lines | review/*: none | report dev/handover/reports/notice-seq.md rows 1 + 8.
+
+ONE owner of the order (j75): `pregConceive` / `pregHush` (conception SILENT for her and every NPC) → `pregFind` (sign + thái y CONFIRM = the «Báo hay giấu thai» card + its log line, + the Kính sự phòng mismatch line for a tryst) → only then the bloom, the chip, the card. NPC news: `pregNews`.
+
+| step / place | before | after |
+|---|---|---|
+| bloom «Có tin vui · Thái y bắt mạch» (j93 kmSnap) | on S.preg false→true = at conception | on «found» (S.preg && !S.pregUnk) = with the thái y confirm |
+| her night conception (j8 night) | log «Thái y bắt mạch: ngươi đã có thai…» (hidden by a j75 filter) | no line; j75 pregHush (pregDisc = BAL.preT.discW + R(discR), was typed 3 + R(4)) |
+| her tryst conception (j22, jroute) | at once «Mấy hôm sau ngươi biết mình có thai…» / «Ngươi có thai, mà sổ…»; chip at once; never a «Báo hay giấu thai» card | silent (pregConceive) → the thái y card later, with «Tính ngày, thai này không khớp đêm thị tẩm nào trong sổ Kính sự phòng.» |
+| tryst / book cards (j22 deal: phá thai, Thú tội, Hối lộ sửa sổ; j22 kspCheck; jcycle Khai lùi, cover, cyRead «đoán ra ngươi có tin vui») | ran on S.pregMismatch from the conception day | wait for the confirm (!S.pregUnk) |
+| thái y lies (bribed, jthaiy self/paid visit) | «Thái y nói chưa thấy hỉ mạch.» | «Thái y ấp úng nói chưa thấy hỉ mạch, mắt cứ lảng đi.» (the named sign); «Chưa có hỉ mạch» stays only when not pregnant |
+| loss before the confirm (j8 month risk, j8 xạ hương taint, jkh causes, jweather slip) | «Ngươi động thai, sảy mất đứa bé» out of nowhere | «Thái y đến bắt mạch mới biết ngươi đã có thai. Ngươi động thai…» (pregLostPre) |
+| NPC conception (j8 night) | tamco < 40 → announced at once, silently (+Sủng/Thái hậu typed 6/5) | always silent (hidden) |
+| NPC announcement (jtwoway «announce» / «fakePreg», every path: j8 npcMonthly + the agent tick) | no line at all (twDo result dropped) | log «X báo tin có thai (Mang thai N/T tuần).» (pregNews) |
+| NPC belly shows (j8 pregMonthP) | «X có thai đã lộ.» | «X có thai đã lộ (Mang thai N/T tuần).» |
+
+Not changed: the servant road (j42 «Mấy hôm sau ngươi biết mình có thai», its own 3-month road, no thái y) — MAIN's call. jsfx «wither» sound on a loss reads S.preg (fires on the named loss line, fine).
+
+Tests r2: `node dev/test/preg-seq.js dev/index.html` PASS ×3 (Fold + iPad): night conception silent (no line, no chip, no bloom, no act/card), tryst silent + no tryst/book card, confirm card with the mismatch line + log, bloom «Có tin vui» + chip only after, tryst card after, loss before confirm names it, NPC conception silent, NPC announcement line; source: old lines gone, jtwoway announce/fakePreg write pregNews, «Chưa có hỉ mạch» guarded. preg-card.js PASS ×3, preg-due.js PASS, kit scan FAIL 24 (3 rules) = base 24. Law 2 (flat ≤3 buttons): the card has 2.

@@ -258,11 +258,11 @@ function cyDeck(){if(!S||S.dead||S.out||(typeof isSrv==="function"&&isSrv()))ret
   deck.push({n:"Xem lén sổ nguyệt sự",t:"Sang Kính sự phòng hầu chuyện Tổng quản, liếc trộm cuốn sổ trên án.",c:{suc:-B().peekSuc},o:po,k:2,w:{},l:{danh:-B().peekDanh},x:`thấy từng người báo kỳ ngày nào · hỏng: bị Tổng quản bắt gặp (thiện cảm -${B().peekAfLoss})`,dom:"Mưu kế",go:()=>{cyBook("xem lén")},
    fail:()=>{if(S.court&&S.court.ksp){const a=S.court.ksp.af;a.me=(a.me||0)-B().peekAfLoss}log("Bị Tổng quản bắt gặp đang liếc sổ nguyệt sự.")}})}
  /* báo lùi last month: a mismatched conception already fits a real night (as "Khai lùi ngày nguyệt sự" would) */
- if(S.preg&&S.pregMismatch&&cyCover()&&(S.nightLog||[]).some(w=>S.pregWk-w>=2&&S.pregWk-w<=6)){S.pregMismatch=false;log("Nhờ ma ma đã báo lùi kỳ nguyệt sự, ngày có thai trong sổ Kính sự phòng khớp một đêm thị tẩm.")}
+ if(S.preg&&S.pregMismatch&&!S.pregUnk/* PREG-SEQ */&&cyCover()&&(S.nightLog||[]).some(w=>S.pregWk-w>=2&&S.pregWk-w<=6)){S.pregMismatch=false;log("Nhờ ma ma đã báo lùi kỳ nguyệt sự, ngày có thai trong sổ Kính sự phòng khớp một đêm thị tẩm.")}
  /* hide a hidden pregnancy: the book keeps her reports */
  for(const C of cyHideCards(S))deck.unshift(C);
  /* the non-bạc twin of j22 "Hối lộ Kính sự phòng sửa sổ": move her last reported cycle so the conception falls after a real night */
- if(S.preg&&S.pregMismatch&&!S.out&&(S.nightLog||[]).some(w=>S.pregWk-w>=2&&S.pregWk-w<=6)){const o3=od(B().backO+Math.round((S.tamco||0)/B().backTc)+Math.round(loyal/5));
+ if(S.preg&&S.pregMismatch&&!S.pregUnk/* PREG-SEQ */&&!S.out&&(S.nightLog||[]).some(w=>S.pregWk-w>=2&&S.pregWk-w<=6)){const o3=od(B().backO+Math.round((S.tamco||0)/B().backTc)+Math.round(loyal/5));
   deck.unshift({n:"Khai lùi ngày nguyệt sự",t:"Nhờ ma ma khai kỳ nguyệt sự tháng trước lùi lại, cho ngày có thai rơi đúng sau một đêm thị tẩm.",c:{duc:-B().backDuc},o:o3,w:{},l:{danh:-B().backDanh},x:"sổ khớp ngày, hết bị nghi · hỏng: Tổng quản biết chuyện của ngươi",dom:"Mưu kế",go:()=>{S.pregMismatch=false},fail:()=>{S.ksKnows=1}})}}
 
 /* ONE builder (role-parity part 2, law 1 + law 4): the two forgeries that hide a hidden pregnancy, for her deck (cyDeck) and an NPC
@@ -286,7 +286,7 @@ const mp0=monthPay;monthPay=function(){let ev=mp0.apply(this,arguments)||"";try{
     const t=`Sổ Kính sự phòng ghi tháng trước ngươi không báo nguyệt sự; cả cung tưởng có tin vui, rồi mừng hụt. Sủng của ngươi ${b} → ${S.sung}, Danh ${d} → ${S.danh}.`;log(t);ev+=t+" "}}
   const F=foes();
   /* a foe reads the book: her hidden pregnancy guessed */
-  if(cyPreg(S)&&S.hidden&&(cyLateSeen(S)>=1||c.giauM===mi-1)&&!cyHideOf(S)){const o=npcWhy("cyRead",{F:F.filter(x=>x.cyKnowMe!==S.pregWk),t:S},()=>roll(B().npcRead));/* npc-purpose G2: every foe whose grudge + informants push her tries to read (reg each; the old per-foe roll), strongest first; nobody → nothing */const v=o&&o.who;if(v){v.cyKnowMe=S.pregWk;
+  if(cyPreg(S)&&S.hidden&&!S.pregUnk/* PREG-SEQ: no «đoán ra ngươi có tin vui» before the thái y */&&(cyLateSeen(S)>=1||c.giauM===mi-1)&&!cyHideOf(S)){const o=npcWhy("cyRead",{F:F.filter(x=>x.cyKnowMe!==S.pregWk),t:S},()=>roll(B().npcRead));/* npc-purpose G2: every foe whose grudge + informants push her tries to read (reg each; the old per-foe roll), strongest first; nobody → nothing */const v=o&&o.who;if(v){v.cyKnowMe=S.pregWk;
    if(eyes(S)>=1){const t=`Tai mắt báo: ${v.name} ${o.why}, cho người tra sổ nguyệt sự ở Kính sự phòng, đã đoán ra ngươi có tin vui.`;log(t);ev+=t+" "}}}
   /* her own false line last month (báo sớm / giấu) is forgery evidence for a foe who reads the book */
   if(c.lieM===mi-1&&!c.lieEv){c.lieEv=1;cyDeed(S,"cyl:"+c.lieM,"cylie","khai man ngày nguyệt sự với Kính sự phòng");for(const o of npcWhyAll("cyLie",{F,t:S})){const v=o.who;/* npc-purpose G2: every foe with a grudge and a way in reads it (each on her own cooldown) */if(!roll(B().npcRead))continue;if(!evA(v,S,BAL.eff.jcycle.evTop))continue;

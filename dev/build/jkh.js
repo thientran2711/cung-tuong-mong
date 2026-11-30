@@ -80,7 +80,7 @@ const p0=pregMonthP;pregMonthP=function(p){if(!p||!p.preg||p.fake||(p!==S&&khGue
  else if(c===pregTermM()&&!p.khOd&&roll(P.od)){p.khOd=1;khStat("od");p.pgK=p.pgR=p.pgS=0;return me?`Đã qua ${kitNumVi(pregTermM())} tháng mười ngày mà ngươi vẫn chưa trở dạ; bà đỡ bảo cứ chờ thêm. `:""}
  /* miscarriage causes (a month that is not the birth month) */
  if(p.preg+1<=pregTermM()){const [x,why]=khPgRisk(p);p.pgK=p.pgR=p.pgS=0;if(x>0&&roll(agCap(x))){const G=BAL.pgRisk;p.preg=0;p.hidden=false;ap(p,{suc:-G.misSuc});p.misN=(p.misN||0)+1;khStat("mis_cause");khHit(p,K.mis,K.misScar,"b");p.khBook=0;
-  return ev+(me?`<span class="r">Ngươi ${why}, động thai, sảy mất đứa bé.</span> Sức -${G.misSuc}. `:`${p.name} động thai, sảy mất đứa bé. `)}}
+  return ev+(me?`${pregLostPre(p)}<span class="r">Ngươi ${why}, động thai, sảy mất đứa bé.</span> Sức -${G.misSuc}. `:`${p.name} động thai, sảy mất đứa bé. `)}}
  p.pgK=p.pgR=p.pgS=0;
  const birth=p.preg+1>pregTermM();/* PREG-CARD: the last typed term boundary (law 4, one term BAL.preT.termM) */const off=birth?khRecOff(p):0,mism=!!p.pregMismatch,od=!!p.khOd;
  const n0=(p.kids||[]).length,s0=p.stillN||0,h0=p.hardN||0,m0=p.misN||0,ch0=p.choiceN||0;

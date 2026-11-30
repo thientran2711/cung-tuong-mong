@@ -113,7 +113,7 @@ function req(road,paid){const self=road==="self";if(!paid){if(why(road))return""
  const w=wksPreg();
  if(w>=3&&!lie){F.preg=1;findPreg()}
  else if(w===2&&!lie&&roll(T().early+(tr?T().earlyTrust:0))){F.preg=1;findPreg()}
- else if(w>=2&&lie){S.pregDisc=Math.max(S.pregDisc||0,wk()+2);P.push(`<p class="past">Thái y nói chưa thấy hỉ mạch.</p>`)}
+ else if(w>=2&&lie){S.pregDisc=Math.max(S.pregDisc||0,wk()+2);P.push(`<p class="past">Thái y ấp úng nói chưa thấy hỉ mạch, mắt cứ lảng đi.</p>`)/* PREG-SEQ: never a bare «chưa có thai» after conception: the lie shows a sign */}
  else if(w===2||lateHint())P.push(`<p class="past">Mạch hơi hoạt, thái y chưa dám chắc; nên đợi ít hôm rồi bắt mạch lại.</p>`);
  else if(!S.preg)P.push(`<p class="past">Chưa có hỉ mạch.</p>`);
  if(!tr)P.push(`<p class="past">Mạch án được ghi vào sổ Thái y viện.</p>`);
