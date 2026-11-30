@@ -47,8 +47,17 @@ const scan=p=>p.evaluate(()=>{const R0=roll;const rows=[];const ways=["ty","self
   ok(/Gốc bệnh: lo âu kéo dài\./.test(t),`${name} (B) card names the root «Gốc bệnh: lo âu kéo dài»`);
   ok(new RegExp(`lo âu đến cực độ ${await p.evaluate(()=>BAL.ea.ext.wk)} tuần liền thì lại mắc`).test(t)&&/vẫn hoảng hốt: chữa khỏi rồi vẫn dễ tái phát/.test(t),`${name} (B) card says the relapse (BAL.ea.ext.wk) + her mood is still there`);
   ok(/Dứt gốc: giữ lòng bình thản/.test(t)&&/«Thức trắng đêm»/.test(t),`${name} (B) card names the roads that remove the root`);
-  ok(/Truyền thái y/.test(t)&&/chưa khỏi thì lần chữa sau dễ khỏi hơn/.test(t),`${name} (A) the «nhẹ» cure rows say what a miss gives (no false «đỡ một bậc» at nhẹ)`);
+  /* r2: every cure card's own kit line (optLine → kaBody, the full card): THÀNH = the cure, BẠI = what a miss gives; never «Tốn công», never a chanceW word for the main roll */
+  const ol=await p.evaluate(()=>illCards().filter(a=>/^(Truyền thái y|Tự bốc thuốc|Tĩnh dưỡng|Sang Thái y viện xin thuốc|Cầu xin ngự y)$/.test(a.n)).map(a=>{const d=document.createElement('div');d.innerHTML=optLine(a);const r=k=>{const e=d.querySelector('.kr-'+k+' .krv');return e?e.textContent.trim():''};return{n:a.n,thanh:r('thanh'),bai:r('bai'),all:d.textContent}}));
+  ok(ol.length>=4&&ol.every(c=>/khỏi bệnh/.test(c.thanh)&&/lần chữa sau dễ khỏi hơn/.test(c.bai)&&!/Tốn công|khả năng|đỡ một bậc/.test(c.all)),`${name} r2 law 3/7: every «nhẹ» cure card line: THÀNH khỏi bệnh · BẠI lần chữa sau dễ khỏi hơn: ${JSON.stringify(ol.map(c=>[c.n,c.thanh,c.bai]))}`);
   ok(!/\d+ ?%/.test(t),`${name} law 7: no % on the card`);
+  /* RV-212 r1: the miss gain sits in BẠI (never «Tốn công»); the main roll's word only in the corner meter (no chanceW «khả năng» in the rows) */
+  const cr=t.split('Chọn mức.')[1]||'';const cures=['Tĩnh dưỡng','Sang Thái y viện xin thuốc','Truyền thái y','Cầu xin ngự y'].filter(n=>cr.includes(n));
+  ok(cures.length>=3&&!/Tốn công/.test(cr),`${name} r1 law 3: no cure row BẠI reads «Tốn công» (${cures.length} rows)`);
+  ok(!/khả năng/.test(cr),`${name} r1 law 7: no chanceW word for the main roll in the rows`);
+  const nang=await p.evaluate(()=>{const s=S.ill;S.ill={k:"lao",st:2,known:true};const a=treatX(S);S.ill={k:"lao",st:2,known:true,mort:1};const b=treatX(S);S.ill=s;return [a,b]});
+  ok(/hỏng: bệnh đỡ một bậc: [^·]+, không đỡ thì lần chữa sau dễ khỏi hơn/.test(nang[0])&&/hỏng: thang thuốc giúp bớt đau, Sức \+\d+/.test(nang[1]),`${name} r1 BẠI text at nặng / mort: ${JSON.stringify(nang)}`);
+
   await p.waitForTimeout(2500);await p.evaluate(()=>{const v=document.getElementById('kveil');if(v)v.hidden=true});/* the picture-wait veil (jscrv): pictures are slow off the CDN here */
   await p.screenshot({path:`${OUT}/${name}-1-matngu-root.png`});
   await p.evaluate(()=>{const b=[...document.querySelectorAll('#modal *')].find(e=>e.scrollHeight>e.clientHeight+20&&/auto|scroll/.test(getComputedStyle(e).overflowY));if(b)b.scrollTop=b.scrollHeight});await p.waitForTimeout(400);
@@ -68,6 +77,9 @@ const scan=p=>p.evaluate(()=>{const R0=roll;const rows=[];const ways=["ty","self
   const npcR=await p.evaluate(()=>{const v=(rivals||[]).find(x=>x.alive&&!x.out&&!illOf(x));if(!v)return"no npc";const R0=roll;window.roll=roll=()=>true;let r;
    const M0=moodBar;try{window.moodBar=moodBar=x=>x===v?-100:M0(x);v.emo={k:"so",v:99,w:0,c:"sec"};v.eaX={k:"so",n:99,cd:-99};eaExtNpcT(v,"so");r={i:v.ill,w:illRootW(v)}}finally{window.roll=roll=R0;window.moodBar=moodBar=M0;v.ill=null}return r});
   ok(npcR&&npcR.i&&npcR.i.k==="matngu"&&npcR.i.root==="so"&&/do lo âu/.test(npcR.w),`${name} (B) NPC consort lo âu → Chứng mất ngủ through eaExtNpc carries the root: ${JSON.stringify(npcR)}`);
+  const th=await p.evaluate(()=>{const th=S.thO;if(!th)return'no thO';const s0=S.thIll;S.thIll=null;try{eaExtNpcT(th,"so")}catch(e){}const M0=moodBar,R0=roll;let r;
+   try{window.moodBar=moodBar=x=>x===th?-100:M0(x);window.roll=roll=()=>true;th.emo={k:"so",v:99,w:0,c:"sec"};th.eaX={k:"so",n:99,cd:-99};eaExtNpcT(th,"so");r=S.thIll&&{k:S.thIll.k,root:S.thIll.root}}finally{window.moodBar=moodBar=M0;window.roll=roll=R0;S.thIll=s0}return r});
+  ok(th==='no thO'||th&&th.k==="matngu"&&th.root==="so",`${name} r1 note: Thái hậu (S.thIll) keeps the root: ${JSON.stringify(th)}`);
   ok(!errs.length,`${name} no page errors ${errs.slice(0,3).join(' | ')}`);
   await p.close()}
  await b.close();console.log(fails?`${fails} FAIL`:'ALL PASS');process.exit(fails?1:0)})();

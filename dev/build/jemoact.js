@@ -185,7 +185,7 @@ const NK=()=>BAL.ea.nk,Q6=()=>BAL.ea.quo;
 const QUO_W={hot:"đập tay xuống án, quở mắng nặng lời",even:"nghiêm giọng quở trách",timid:"thở dài, khẽ trách"};
 /* illness through the one everyone-illness API (jface; Thái hậu → S.thIll), else j13 catchIll */
 /* ILL-ROOT (OD 29/11 ~23:05Z): a mood-born illness keeps its root (g = the feeling) so every card names it (jillcure illRoot) */
-function eaRoot(p,k,g){try{const i=g&&typeof illOf==="function"&&illOf(p);if(i&&i.k===k&&!i.root)i.root=g}catch(e){}}
+function eaRoot(p,k,g){try{if(!g)return;/* the Thái hậu's illness lives in S.thIll (KIT_FACEFX api) */const i=p&&S&&p===S.thO?S.thIll:typeof illOf==="function"&&illOf(p);if(i&&i.k===k&&!i.root)i.root=g}catch(e){}}
 function eaIll(p,k,g){try{let r=false;if(typeof KIT_FACEFX!=="undefined"&&KIT_FACEFX.api&&KIT_FACEFX.api.ill)r=KIT_FACEFX.api.ill(p,k,1,true);else if(typeof catchIll==="function"){catchIll(p,k);r=true}eaRoot(p,k,g);return r}catch(e){}return false}
 function eaSick(p,k,g){try{if(typeof illOf==="function"&&illOf(p))return false;if(p===S.thO&&S.thIll)return false;if(!roll(NK().sick))return false;return eaIll(p,k,g)}catch(e){return false}}
 /* a man sent home: off the map (j22 S.menW) until that tuần */

@@ -37,10 +37,12 @@ function illNightF(p){const i=illOf(p);if(p.fakeIll)return 1.2;return !i?1:ILL[i
 /* the cure odds of a road (BAL.illCure.way; ILLNESS-CURE): the physician roads (ty / cau / vien) and rest add care (thái y tâm phúc, Y thuật, an thai); self adds her own Y thuật */
 /* ILL-ROOT (OD 29/11 ~23:05Z, law 3): every road adds what the earlier misses left (i.tb, BAL.illCure.miss); at its cap a mild illness reads the top odds (the miss eases it anyway) */
 function treatRaw(p,way){const W=BAL.illCure.way,i=illOf(p),M=BAL.illCure.miss;if(i&&i.st===1&&(i.tb||0)>=M.max)return BAL.odds.hi;return lotB(p,"Sức khỏe")+(i&&i.tb||0)+(way==="self"?W.self+careY(p):(W[way]!=null?W[way]:W.rest)+careOdds(p))}
-/* what a miss still gives, in words (the card line; the same rule as treat) */
-function treatMissW(p){const i=illOf(p);if(!i)return"";if(i.mort&&BAL.mort&&BAL.mort.life)return `chưa qua cơn thì thang thuốc cũng giúp bớt đau (Sức +${BAL.mort.life.cureSuc})`;const M=BAL.illCure.miss,top=(i.tb||0)>=M.max;
- if(i.st>1)return top?"chưa khỏi thì bệnh đỡ một bậc":`chưa khỏi thì bệnh đỡ một bậc: ${chanceW(BAL.rk.treatStep)}, không đỡ thì lần chữa sau dễ khỏi hơn`;
- return top?"thuốc đã ngấm, bệnh nhẹ thế này lần này sẽ lui":"chưa khỏi thì lần chữa sau dễ khỏi hơn"}
+/* what a miss still gives, in words = the card's BẠI block (the same rule as treat); treatX = the whole THÀNH / BẠI line (KIT kaModelStr «thành: · hỏng:»).
+   law 7 (RV-212 r1): the main roll's word is the corner meter only; chanceW stays for the side chance (treatStep) */
+function treatMissW(p){const i=illOf(p);if(!i)return"";if(i.mort&&BAL.mort&&BAL.mort.life)return `thang thuốc giúp bớt đau, Sức +${BAL.mort.life.cureSuc}`;const M=BAL.illCure.miss,top=(i.tb||0)>=M.max;
+ if(i.st>1)return top?"bệnh đỡ một bậc":`bệnh đỡ một bậc: ${chanceW(BAL.rk.treatStep)}, không đỡ thì lần chữa sau dễ khỏi hơn`;
+ return top?"thuốc đã ngấm, bệnh vẫn lui":"lần chữa sau dễ khỏi hơn"}
+function treatX(p){const i=illOf(p);return i?`thành: ${i.mort?"qua cơn nguy":"khỏi bệnh"} · hỏng: ${treatMissW(p)}`:""}
 function treatO(p,way){return oddsCl(treatRaw(p,way))}
 function treat(p,way){const i=illOf(p);if(!i)return"";let o=treatRaw(p,way);
  const bribed=typeof thyBribedBy==="function"?thyBribedBy(p):mindPickBy(liveRivals(true).filter(v=>v!==p&&!v.coop/* E44j (c) T9 family: a co-op friend entry is a player seat, never the NPC briber (as jthaiy bribers rv) */&&S.court&&(S.court.ty.af[v.id]||0)>=30&&hostility(v,p)>=netTh(v,"host")),v=>hostility(v,p)*mindW(v,"bribe"),null);/* npc-mind: was FIRST */
@@ -50,14 +52,14 @@ function treat(p,way){const i=illOf(p);if(!i)return"";let o=treatRaw(p,way);
  const M=BAL.illCure.miss;if((i.tb||0)>=M.max){if(i.st>1){i.st--;return `Bệnh đỡ, còn ${STG[i.st]}. `}p.ill=null;return `Thuốc đã ngấm, ${p===S?"ngươi":NMc(p)} khỏi bệnh. `}
  if(i.st>1&&roll(BAL.rk.treatStep)){i.st--;return `Bệnh đỡ, còn ${STG[i.st]}. `}i.tb=Math.min(M.max,(i.tb||0)+M.up);return "Bệnh chưa khỏi, nhưng đã lui dần: lần chữa sau dễ khỏi hơn. "}
 function illCards(){const A=[];const i=illOf(S);
- if(i){A.push({n:"Truyền thái y",t:`Mời thái y đến chữa ${ILL[i.k].n.toLowerCase()}.`,c:{bac:-BAL.illCure.tyBac},o:100,inner:1,oi:treatO(S,"ty"),k:2,w:{},x:`khỏi bệnh: ${chanceW(treatO(S,"ty"))} · ${treatMissW(S)}`,go:()=>log(treat(S,"ty"))});
-  if(S.arts.y>=3)A.push({n:"Tự bốc thuốc",t:"Dùng y thuật của mình.",c:{suc:-5},o:100,inner:1,oi:treatO(S,"self"),k:2,w:{},x:`khỏi bệnh: ${chanceW(treatO(S,"self"))} (Y thuật bậc ${S.arts.y}) · ${treatMissW(S)}`,go:()=>log(treat(S,"self"))});
-  A.push({n:"Tĩnh dưỡng",t:"Đóng cửa nằm nghỉ cả buổi.",c:{},o:100,inner:1,oi:treatO(S,"rest"),k:4,w:{suc:15},x:`khỏi bệnh: ${chanceW(treatO(S,"rest"))} · ${treatMissW(S)}`,go:()=>log(treat(S,"rest"))});
+ if(i){A.push({n:"Truyền thái y",t:`Mời thái y đến chữa ${ILL[i.k].n.toLowerCase()}.`,c:{bac:-BAL.illCure.tyBac},o:100,inner:1,oi:treatO(S,"ty"),k:2,w:{},x:treatX(S),go:()=>log(treat(S,"ty"))});
+  if(S.arts.y>=3)A.push({n:"Tự bốc thuốc",t:"Dùng y thuật của mình.",c:{suc:-5},o:100,inner:1,oi:treatO(S,"self"),k:2,w:{},x:treatX(S),go:()=>log(treat(S,"self"))});
+  A.push({n:"Tĩnh dưỡng",t:"Đóng cửa nằm nghỉ cả buổi.",c:{},o:100,inner:1,oi:treatO(S,"rest"),k:4,w:{suc:15},x:treatX(S),go:()=>log(treat(S,"rest"))});
   /* ILLNESS-CURE (MAIN 182, law 2): the vừa road (thuốc, no bạc) and the non-bạc road of the nặng tier (cầu xin) */
   const V=BAL.illCure.vien,C=BAL.illCure.cau;const vw=S.out?"Ở lãnh cung, không ra khỏi cửa được":S.confined?"Đang bị cấm túc, không ra khỏi cung được":"";
-  A.push({n:"Sang Thái y viện xin thuốc",t:"Tự đi lấy thang thuốc theo đơn của thái y trực viện.",c:{...V.c},o:100,inner:1,oi:treatO(S,"vien"),k:V.k,w:{},dom:"Sức khỏe",lock:!!vw,...(vw?{t:vw}:{}),x:`khỏi bệnh: ${chanceW(treatO(S,"vien"))} · ${treatMissW(S)}`,go:()=>log(treat(S,"vien"))});
+  A.push({n:"Sang Thái y viện xin thuốc",t:"Tự đi lấy thang thuốc theo đơn của thái y trực viện.",c:{...V.c},o:100,inner:1,oi:treatO(S,"vien"),k:V.k,w:{},dom:"Sức khỏe",lock:!!vw,...(vw?{t:vw}:{}),x:treatX(S),go:()=>log(treat(S,"vien"))});
   const cw=S.out?"Ở lãnh cung, không dâng thư lên Hoàng thượng được":S.sung+C.c.sung<0?"Chưa đủ Sủng để cầu xin":"";
-  A.push({n:"Cầu xin ngự y",t:"Dâng thư cầu Hoàng thượng ban ngự y đến chữa bệnh.",c:{...C.c},o:100,inner:1,oi:treatO(S,"cau"),k:C.k,w:{},dom:"Sức khỏe",lock:!!cw,...(cw?{t:cw}:{}),x:`khỏi bệnh: ${chanceW(treatO(S,"cau"))} · ${treatMissW(S)}`,go:()=>log(treat(S,"cau"))})}
+  A.push({n:"Cầu xin ngự y",t:"Dâng thư cầu Hoàng thượng ban ngự y đến chữa bệnh.",c:{...C.c},o:100,inner:1,oi:treatO(S,"cau"),k:C.k,w:{},dom:"Sức khỏe",lock:!!cw,...(cw?{t:cw}:{}),x:treatX(S),go:()=>log(treat(S,"cau"))})}
  else if(!S.fakeIll)A.push({n:"Giả bệnh",t:"Cáo bệnh để Hoàng thượng thương xót, tránh việc khó.",c:BAL.tw.fakeIll,o:100,inner:1,oi:100-fakeIllRisk()/* law 7 (review/m-fix-3): the corner word = the whole road, the months of being found out included */,k:1,w:{sung:BAL.tw.g.ill},x:`${BAL.tw.g.illWk} tháng: dễ được lật thẻ hơn · kèm: thái y bắt mạch ra (Danh -${BAL.tw.g.illDanh}, cấm túc ${punishMonths()} tháng): ${chanceW(fakeIllRisk())}`,go:()=>{S.fakeIll=BAL.tw.g.illWk}});
  return A}
 

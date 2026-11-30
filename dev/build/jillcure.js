@@ -59,7 +59,7 @@ function illRoot(p){const i=illOf(p);if(!i||!ROOT_W[i.root])return"";const g=i.r
   P.push(`Còn ${fw} đến cực độ ${wk} tuần liền thì lại mắc, dù đã chữa khỏi.`);
   if(me&&X&&X.still!=null)P.push(X.still?`Lòng ngươi lúc này vẫn ${String(X.band).toLowerCase()}: chữa khỏi rồi vẫn dễ tái phát.`:`Lòng ngươi lúc này đã dịu: khỏi rồi thì không tái phát vì ${fw}.`);
   const A=(X&&X.acts||[]).slice(0,3).map(n=>`«${n}»`);
-  P.push(`Dứt gốc: giữ lòng bình thản${A.length?` — trút lòng cho nguôi ${fw} (${A.join(", ")})`:""}, hay làm việc vui cho tâm trạng lên.`)}
+  P.push(`Dứt gốc: giữ lòng bình thản${A.length?` — trút lòng cho nguôi ${fw} (${A.join(", ")})`:""}, hay làm việc vui cho tâm trạng lên${i.k==="matngu"?"; thái y có phương hương an thần thì nên nhận dùng":""}.`)}
  else if(g==="sung"){const n=BAL.illCure.root.sung;P.push(`Sủng còn dưới ${n} thì dễ mắc lại.`);if(me)P.push(S.sung<n?`Sủng ngươi lúc này ${S.sung}: chữa khỏi rồi vẫn dễ tái phát.`:`Sủng ngươi đã từ ${n} trở lên: không tái phát vì bị lạnh nhạt.`);P.push(`Dứt gốc: được Hoàng thượng để mắt lại (Sủng từ ${n} trở lên).`)}
  else if(g==="out"){P.push(`Còn ở lãnh cung thì dễ mắc lại.`);if(me&&!S.out)P.push(`Ngươi đã ra khỏi lãnh cung: không tái phát vì cảnh ấy.`)}
  else if(g==="tang"){const m=BAL.mort.griefMo;P.push(`Trong ${m} tháng sau ngày mất con, lòng đau dễ sinh bệnh lại.`);if(me&&S.mortGrief>0)P.push(`Còn ${S.mortGrief} tháng nữa nỗi đau mới nguôi.`)}
