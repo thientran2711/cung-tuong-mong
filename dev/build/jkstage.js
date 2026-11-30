@@ -215,13 +215,13 @@ function kstgLines(dl){return[...dl.querySelectorAll(".kpmain .kfacts>.kfact")].
    (m.__kstT: i = line reached, asked = the hand is out), so a re-rendered frame shows the read lines at once. Lines: m.talkLines [{who:"sp"|"me"|"nar",text}]
    (a family that knows its script) else the story lines of the frame (.kpmain .kfacts>.kfact, .kfme = hers). */
 function kstgTalkNext(dl){const K=dl.__kstK;if(K)K.tap()}
-function kstgTalkLines(dl){const nm=e=>((e&&(e.innerText||e.textContent))||"").replace(/\s+/g," ").trim();/* innerText: a tag of two lines (rank / name) reads «Quý phi Dư Kính Nghi», never «Quý phiDư…» */const m0=typeof Q!=="undefined"&&Q[0];
+function kstgTalkLines(dl){const nm=e=>((e&&(e.innerText||(e.getClientRects().length?"":e.textContent)))||"")/* a tag hidden by the talk (K-TALK-TAG) still names its person */.replace(/\s+/g," ").trim();/* innerText: a tag of two lines (rank / name) reads «Quý phi Dư Kính Nghi», never «Quý phiDư…» */const m0=typeof Q!=="undefined"&&Q[0];
  /* names read when the bubble is drawn (the speaker's tag can fill a moment later): the left figure's tag, else the card's speaker; hers = her tag or her name */
  const spN=()=>{const mb=dl.querySelector(":scope>#mb");const t=(mb&&mb.querySelector(":scope>.kstg-sp .kt3"))||[...dl.querySelectorAll(".kt3")].find(e=>!e.closest(".kstg-me,.ktalk,.opts,.khplate"));return nm(t)||(m0&&m0.who&&(m0.who.nm||m0.who.n||m0.who.name))||""};
  const meN=()=>{const mb=dl.querySelector(":scope>#mb");return nm(mb&&mb.querySelector(":scope>.kstg-me .kt3"))||(typeof S!=="undefined"&&S&&S.name)||""};
  /* keeper FIX (B-KIT-ROWS-5 15:55Z (5)): the box label is the KIT rank + name entry (48.6), built from the PERSON (kszRankName: the §61 veil holds) — the speaker = the card's
     person (kitWhoPerson of Q[0].who), hers = S; only a face that names nobody falls back to the frame tag's words (still drawn by the kit entry, jktalk ktalkWhoH) */
- const spP=()=>{let w=m0&&m0.who&&typeof m0.who==="object"?m0.who:null;try{if(w&&typeof kitWhoPerson==="function")w=kitWhoPerson(w)}catch(e){}if(w&&w!==S&&(w.kind||w.id!=null||(w.name&&!w.src)))return w;return spN()};
+ const spP=()=>{let w=m0&&m0.who&&typeof m0.who==="object"?m0.who:null;try{if(w&&typeof kitWhoPerson==="function")w=kitWhoPerson(w)}catch(e){}if(w&&w!==S&&(w.name||w.nm))return w;return spN()};
  const meP=()=>(typeof S!=="undefined"&&S)?S:meN();
  if(m0&&Array.isArray(m0.talkLines)&&m0.talkLines.length)return m0.talkLines.map(l=>({side:l.who==="me"?"r":l.who==="nar"?"n":"l",who:l.who==="me"?meP:l.who==="nar"?"":(l.n||spP),text:String(l.text||"")}));
  return kstgLines(dl).map(x=>{const t=x.querySelector(".kft");const me=x.classList.contains("kfme");return{side:me?"r":"l",who:me?meP:spP,text:nm(t||x)}})}
@@ -232,9 +232,9 @@ function kstgTalkPlace(dl,c){try{if(dl.classList.contains("kspick"))return kstgP
  const K=KIT_STAGE,{W,H,ip,T0,faceBot,midL,midR}=c,hTop=dl.__kstHandTop||H-4,side=!!(ip&&midR-midL>=K.midMin);let x,w,y;
  /* the room of the two boxes — iPad: BETWEEN the two figures from under the plaque to the hand; one page (Fold): the whole width from under the faces to the hand (boxes over the bodies, faces clear) */
  if(side){w=Math.min(K.boxMaxW[ip],midR-midL);x=Math.round(midL+(midR-midL-w)/2);y=T0+6}else{w=Math.min(K.boxMaxW[ip],W-2*K.pad);x=Math.round((W-w)/2);y=Math.round(Math.max(T0+6,faceBot+6))}
- const box={x,y,w,h:Math.max(80,hTop-8-y)};let L=dl.__kstK;if(L&&(L.dead||L.host!==dl||!L.el.isConnected))L=dl.__kstK=null;
+ const box={x,y,w,h:Math.max(80,hTop-8-y)};let L=dl.__kstK;if(L&&(L.dead||L.host!==dl||!L.el.isConnected||L.__kstT!==T)){/* a NEW card on the same frame (its own talk state): the old card's talk never carries over (its lines / names) */if(!L.dead)try{L.destroy()}catch(e){}L=dl.__kstK=null}
  if(T.asked)dl.classList.add("ktalk-ask");
- if(!L){const lines=kstgTalkLines(dl);dl.__kstK=kitTalk.open(dl,{lines,box,at:T.asked?lines.length:T.i,light:s=>{if(dl.isConnected)kstgLight(dl,s)},onLine:i=>{if(dl.isConnected)T.i=i},onEnd:()=>kstgTalkDeal(dl)})}else L.place(box)}catch(e){console.error("kstgTalkPlace",e)}}
+ if(!L){const lines=kstgTalkLines(dl);dl.__kstK=kitTalk.open(dl,{lines,box,at:T.asked?lines.length:T.i,light:s=>{if(dl.isConnected)kstgLight(dl,s)},onLine:i=>{if(dl.isConnected)T.i=i},onEnd:()=>kstgTalkDeal(dl)});dl.__kstK.__kstT=T}else L.place(box)}catch(e){console.error("kstgTalkPlace",e)}}
 function kstgTalkAsk(dl,B,A0){try{if(typeof kitPick==="undefined")return;const T=dl.__kstT,g=dl.querySelector(".opts.khand");if(!g)return;const bs=kitHandCards(g);
  const me=dl.querySelector("#mb>.kstg-me"),im=me&&me.querySelector("img");const D=dl.getBoundingClientRect();let A;
  if(A0)A=A0;else if(me){const r=me.getBoundingClientRect(),ob=kstgOb(im)||{l:.1,r:.9,t:.02,b:1};A={x:r.left-D.left+ob.l*r.width,y:r.top-D.top+ob.t*r.height,w:(ob.r-ob.l)*r.width,h:(ob.b-ob.t)*r.height}}else A={x:B.W*.62,y:B.H*.15,w:B.W*.3,h:B.H*.7};
@@ -259,7 +259,7 @@ function kstgPickPlace(dl,c){try{const T=dl.__kstT,pm=dl.querySelector(".kpmain"
 ${P}:not(.ktalk-ask) .opts.khand,${P}.kspick .opts.khand{visibility:hidden!important;pointer-events:none!important}
 ${P}:not(.ktalk-ask)>.khplate,${P}:not(.ktalk-ask)>.khconf,${P}.kspick>.khplate,${P}.kspick>.khconf{display:none!important}
 ${P}:not(.kspick) .kpmain{display:none!important}
-${P}:not(.kspick) .kstg-fig>.kt3{display:none!important}/* K-TALK-TAG (OD L2849, B-RV-5 FAIL 1): in a two-box talk the name reads ONCE, as the kit entry on its speaker's box — no figure tag over the picture (a pick-only stage keeps its tags) */
+${P}:not(.kspick)[data-ktalk-l] .kstg-sp>.kt3,${P}:not(.kspick)[data-ktalk-r] .kstg-me>.kt3{display:none!important}/* K-TALK-TAG (OD L2849, B-RV-5 FAIL 1): in a two-box talk the name reads ONCE, as the kit entry on its speaker's box — a figure's tag steps aside once ITS box shows the name (jktalk data-ktalk-l / -r): never both, never none (kit-face-r3 C4); a pick-only stage keeps its tags */
 ${P} #mb>.kstg-fig{transition:filter .26s ease}
 ${P} #mb>.kstg-fig.kscn-dim{filter:brightness(${(window.BAL&&BAL.kdlg&&BAL.kdlg.dim)||.5}) saturate(.75)!important}
 @keyframes kstg-blink{from{opacity:.35}to{opacity:1}}
