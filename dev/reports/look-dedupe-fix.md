@@ -40,3 +40,14 @@ Mutation: `LD_MUTATE=title` (kitName → undefined) → FAIL on both devices («
 - look-dedupe.js LD_MUTATE=stage → FAIL 2 (Fold + iPad seal row) = root cause proven.
 - look-family-scan.js PASS (Fold 25 panels, iPad 24, harness re-opens 0); LD_MUTATE=title FAIL 2.
 - No page errors on any run.
+
+## REVIEW r1 (RV-212, 30/11 ~01:10Z) — PASS
+PRIORITY #1 CHECK: MAIN_STATUS 29/11 ~23:25Z (G4 3 rows) | main dev/test/look-dedupe.js + quickcheck 92 | review/* none | claims none.
+KIT CHECK: reuses kitModal/kitPanel look-ups, kit ✕ (button.kit-x/#mclose), j93 kmReset, jload #modal.klifewait — no kit/game file changed (5 files: test, quickcheck hook, README, report), so kit-std-scan unchanged.
+Merged bb7714cf onto LIVE 396e7b30 (clean; only test/docs files; index.html/sw.js = LIVE's, no rebuild; 0 LIVE deletions). Ran myself on that merge (Fold 755x1000 + iPad 1180x820):
+- look-dedupe.js alone PASS (0 FAIL); 4 copies in parallel 4/4 PASS (0 FAIL each).
+- LD_MUTATE=stage → FAIL Fold + iPad «NOTHING opened (tap false, top layer at the seal: kmrew)» = root cause reproduced.
+- look-family-scan.js PASS (Fold + iPad, 24+ panels, no page errors); LD_MUTATE=title → FAIL 2 ✔.
+- Own still: a kitReward stage on Fold + iPad = full-screen visible chest «Chạm để mở» (visibility visible, opacity 1) → a real player sees it and taps it first; the old rows (title «undefined», ✕ tap false, body:false) were the harness reading an empty Q / hidden modal under that stage. No panel ever titled «undefined» (the family scan checks every title source + mutation). Not an owner-visible game bug.
+Laws: 3/4/7 not touched (no game text/number); 9 kit parts only; 11 whole family = look-family-scan over every look-up title source + every ✕ path, hooked in quickcheck 92b.
+★ LAND = this merge commit (ancestor LIVE 396e7b30).
