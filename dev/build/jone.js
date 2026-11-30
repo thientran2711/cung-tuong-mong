@@ -291,5 +291,6 @@ if(typeof haOpts0==="function"){const h0=haOpts0;haOpts0=function(v){const O=h0.
    return `<span class="kb">${row("ton","Tốn",T)}${row("note","Ghi chú",L)}</span>`}
   catch(e){console.error("word-clear face",e);return null}finally{busy--}}
  ONE.face=face;
- const f0=doorFold;doorFold=function(p,A){const out=f0.apply(this,arguments);try{if(Array.isArray(out))for(const d of out)if(d&&d.door&&!d._fp)Object.defineProperty(d,"_fp",{value:p,enumerable:false,configurable:true})}catch(e){}return out};window.doorFold=doorFold;
+ const f0=doorFold;doorFold=function(p,A){const out=f0.apply(this,arguments);try{if(Array.isArray(out))for(const d of out)if(d&&d.door&&!d._fp)Object.defineProperty(d,"_fp",{value:p,enumerable:false,configurable:true})}catch(e){}
+  if(typeof covWitName==="function")covWitName(p,out);/* «Đối phó nhân chứng <tên>» on every fold (jcover) */return out};window.doorFold=doorFold;
  if(typeof optLine==="function"){const o0=optLine;optLine=function(a){if(a&&a.door&&a._fp&&typeof a.srvFace!=="string"){const h=(typeof ONE.face==="function"?ONE.face:face)(a);if(h)return h}return o0.apply(this,arguments)}}})();

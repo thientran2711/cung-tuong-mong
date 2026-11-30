@@ -151,8 +151,11 @@ function covHint(x,id){const wn=covWho(covPerson(id))||"người ấy",V=covB(),
 (function(){const t0=talkOpts;talkOpts=function(p){DOOR.raw++;let A;try{A=t0.apply(this,arguments)}finally{DOOR.raw--}
  try{if(Array.isArray(A)&&p&&S&&!S.dead){const X=[];if(p.kind==="maid"){const o=covWipeOpt();if(o)X.push(o)}if(p.kind!=="emp"&&p.kind!=="th")X.push(...covWitOpts(p));if(X.length){const B=A.slice();X.forEach(o=>B.push(o));A=B}}}catch(e){console.error("jcover opts",e)}
  if(DOOR.raw>0)return A;let F=A;try{F=doorFold(p,A)}catch(e){console.error("jdoor fold",e);return A}
- /* WORD-CLEAR (1): her button names the witness — «Đối phó nhân chứng <tên>» (the door row keeps its bare name for art / category / tests) */
- try{if(Array.isArray(F)&&p){const nm=(typeof k61Named!=="function"||!p.ref||k61Named(p.ref))?String(p.name||"").replace(/<[^>]+>/g,"").trim():"";/* a name she has not learned stays hidden (k61 name mask, as the door card title PEND.door) */for(const d of F)if(d&&d.door==="wit"&&nm)d.n=`${DOOR.byK("wit").n} ${nm}`}}catch(e){console.error("jcover door name",e)}return F}})();
+ /* WORD-CLEAR (1): her button names the witness «Đối phó nhân chứng <tên>» — done on EVERY fold (jone.js doorFold wrapper, covWitName), since a later module
+    (jsrvroad, her own servants) folds the raw list again and a name set here was lost */
+ return F}})();
+function covWitName(p,F){try{if(!Array.isArray(F)||!p)return;const nm=(typeof k61Named!=="function"||!p.ref||k61Named(p.ref))?String(p.name||"").replace(/<[^>]+>/g,"").trim():"";/* a name she has not learned stays hidden (k61 name mask, as the door card title PEND.door) */
+ const r=DOOR.byK("wit");for(const d of F)if(d&&d.door==="wit"&&nm&&r&&d.n===r.n)d.n=`${r.n} ${nm}`}catch(e){console.error("jcover door name",e)}}
 /* RV-215 FAIL 1 (law 3): the witness door FACE is drawn by the ONE door-face builder for every KEEP / TIER door (jone.js ONE.face, WORD-CLEAR-2) —
    per-tier exact Tốn + one whole Ghi chú item per tier; no witness-only face maker here (one row maker, law 9). */
 /* the named button reads the door row's art / kit group (jdoor doorRep / kitActCat match the bare row name); WORD-CLEAR (b) renamed acts keep the

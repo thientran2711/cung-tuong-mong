@@ -136,3 +136,10 @@ nặng names Danh, no cost under Được). MUTATE=noface (old face) → 26/35 F
 The old WORD-CLEAR seat pushed a183a98c (witness-only face via jcover covWitFace «( … )» lines + dev/test/lib/witwait.js) while WORD-CLEAR-2 worked. Merged:
 witwait.js + its tmk-warn-witcard use KEPT (word-clear-wit uses WW.settle / WW.doorCard too); covWitFace REMOVED — the witness face is drawn by the one generic
 builder ONE.face (no second face maker, law 9). MAIN 212 told.
+
+### r2 on LIVE a2e40e74 (05:30Z): merged LIVE main (serv-road landed) — clean merge
+serv-road's jsrvroad re-folds her own servants' raw list, so the witness name set in jcover's talkOpts wrapper was lost on her maid → the naming moved to the shared
+fold wrapper (jone doorFold → jcover covWitName), every fold. serv-road ndo / xtri keep their own srvFace in the pop-up (the ONE.face optLine wrapper skips a srvFace row).
+Re-run on the merged build: word-clear-wit 35/35 Fold + iPad · tmk-warn-witcard 20/20 Fold + iPad · word-clear-sgres 15/15 Fold + iPad · serv-road.test 42/42 ×2 ·
+cover ALL PASS 755 + 1180 · door-onetap PASS · door-loss 0 bad (631 ways) · split-merge ALL PASS · face scan: 15 faces, hidden after = none, 0 page errors.
+Root index.html / sw.js not rebuilt on this branch (dev/build only; the lander rebuilds, as for ab3c3192).
