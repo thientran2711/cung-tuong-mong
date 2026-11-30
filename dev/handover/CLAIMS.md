@@ -1002,3 +1002,4 @@ LD-1 (FOREMAN D lander, OD 30/11 ~14:30Z throughput ruling; first unit d-notice-
 EV-TALK (dialogue-scene rebuild wiring, OD 30/11 ~12:55Z/~13:05Z/~13:15Z; on B-KIT-TALK/B-KIT-FLIP parts) | review/ev-talk | session_01964izF9Lt5e19JoQL72PAW (opus, Foreman D) | RUNNING | 30/11 14:45Z
 EV-CHOICE3 (event/dialogue cards ≥4 choices → one flat set ≤3, law 2 + OD L2897) | review/ev-choice3 | session_01964izCtrgQ4495atYqwZnY (opus, Foreman D) | RUNNING | 30/11 14:45Z
 - CLAIM LC51 session_018GAZk8rXTazEYadLxt5u6i (MAIN 216, 30/11 15:06Z): bundle L1 preg-card f2dac69c + L3 event-cull 2c51a07f + L4 d-accuse-tier d14d65c5
+| CLAIM LC51 bundle L1+L3+L4 (preg-card-rv213 f2dac69c, NOT 3b6fbb38 · event-cull 2c51a07f RV-218 · d-accuse-tier d14d65c5) restack on LIVE 6d7126ea, legs + qc ×5 | review/lc51-bundle | MAIN 216 | session_018GAZk8rXTazEYadLxt5u6i | IN PROGRESS | 30/11 14:40Z |
