@@ -39,6 +39,14 @@ iPad 1180x820: RecalcStyle 5785 ms / 6 turns, 80 % in ≥100-element recalcs (27
 | – | no-JS writers (parser, timers, animations) and unnamed callbacks | 2 / 57 | small | – | – | – | – |
 CHEAP + LOW RISK: #3 (the :has(+ .kcattabs/.kinv) rule → a class: one CSS line + two class writes, pixel-checkable) and #1 (kcov pause without restyling the whole covered subtree: biggest single saving, look unchanged). #4 next. Together #1+#3 ≈ 100–190 ms per iPad buổi traced (≈ 5–10 % of a buổi). Gain outweighs risk: both are reversible, visible to the pixel-same test, and touch no game logic.
 
+## RV FAIL 6525d653 (F-RV3 session_01UV1SzipfanSkVJaQ9Vwxp9, full: dev/handover/reports/F-RV3.md 39cec7f9) — OPEN, for BUOI-PERF-4
+The 5 seats are CORRECT (F-RV3: batch-same 0 bad of ~65k, MUTATE caught for jscrv/jksize/j59, same-page pixel swap 12 scenes pixel-equal). To fix:
+1. LAW 11 whole group: batch the remaining same-kind loops on the buổi path — jvfrz.js:21 kcovMark (per #game child: rect + elementFromPoint, then kcov-u toggle; 14 forced style / 6 turns) and j59.js:91-106 j59chips (per side: chip style write then rect reads; 113 forced style / 6 turns), or justify per seat; add the family SCAN SCRIPT + table (start: handover dev/handover/robot/F-RV3/raw-scan.py, 64 candidates; classify fixed / fixed now / other kind e.g. kitHandLay Tốn-cut fit loop) with before/after forced counts (dev/measure/buoi-force-trace.js + buoi-force-table.js).
+2. dev/test/buoi-pixel-same.js is NOT a proof (new→new control differs: different games) → replace by a same-page swap test (copy handover dev/handover/robot/F-RV3/pixel-swap.js to dev/test) covering the new seats too.
+3. dev/test/buoi-batch-same.js never reaches kitOdFitN's VERIFY branch nor the jph MARK path (MUTATE not caught) → add forced cases so a MUTATE of each is caught.
+Base: review/buoi-perf-2-rv3 cd302077 (= 6525d653 restacked on LIVE 7914b64d, rebuilt). RV READY back to F-RV3.
+BUOI-PERF-3 HANDOVER LINE (30/11 ~11:15Z): context 35 % (START 0–5 %), stopped on F ROOT 10 order «at the verdict write the handover; I archive you». Step-3 KIT REQUEST K-PERF-RECALC on review/buoi-perf-kitreq 1100dc3b (append-only, for the coordinator). Scratch /home/user/wt/bp2-out (cdn cache dir cdn/, save1.json) is in this container only.
+
 ## HANDOVER (if a successor is opened)
 Worktree /home/user/wt/bp2 (review/buoi-perf-2), scratch /home/user/wt/bp2-out (cdn cache, save1.json, traces, logs). If step 1 lands first: rebase the 3 source/tool commits onto LIVE, rebuild, rerun buoi-batch-same (--net and without) + pixel-same (with the new→new control).
 
