@@ -124,7 +124,7 @@ function kstgPlace(dl){try{if(!dl||!dl.classList.contains("kstage"))return;const
  const W=dl.clientWidth,H=dl.clientHeight;if(!W||!H)return;const mb=dl.querySelector(":scope>#mb"),g=mb&&mb.querySelector(".opts.khand");if(!g)return;
  const hd=dl.querySelector(":scope>.kph"),sl=dl.querySelector(":scope>.kseal");const T0=(hd&&hd.getClientRects().length?hd.offsetTop+hd.offsetHeight:K.pad)+6;
  if(sl){sl.style.setProperty("right",K.pad+"px","important");sl.style.setProperty("left","auto","important");sl.style.setProperty("top",K.pad+"px","important")}
- const tk=kstgTalkOn(dl,g),hH=tk?0:(g.offsetHeight||parseFloat(getComputedStyle(g).getPropertyValue("--khH"))||0),handTop=H-4-hH;
+ const tk=kstgTalkOn(dl,g),hH=tk&&dl.classList.contains("kspick")?0:(/* §95.6: a talk keeps the hand's room (its cards deal under the log) */g.offsetHeight||parseFloat(getComputedStyle(g).getPropertyValue("--khH"))||0),handTop=H-4-hH;
  const figBot=Math.min(H-4,handTop+Math.round(hH*K.feetIn));let fh=Math.max(120,Math.round((figBot-T0)*K.fig[ip])),fy=figBot-fh;
  const sp=mb.querySelector(":scope>.kstg-sp"),me=mb.querySelector(":scope>.kstg-me");let faceBot=T0,midL=K.pad,midR=W-K.pad;
  const put=(el,side)=>{if(!el)return;const im=el.querySelector("img");const nw=im&&im.naturalWidth||420,nh=im&&im.naturalHeight||1000,ob=kstgOb(im)||{l:.08,r:.92,t:.02,b:1};
@@ -175,7 +175,7 @@ function kstgPlate(b){try{const g=b.parentElement,dl=g&&g.closest(".dlg.kstage")
    the mood seal (.kemo-big) popped over the scene and every check that reads «a scene is up» (body.kscn-on) saw none. The stage now lets it go only
    when no kit scene is open. */
 function kstgScnOff(){try{if(typeof kitScene==="object"&&kitScene&&kitScene.cur)return;document.body.classList.remove("kscn-on")}catch(e){}}
-function kstgOff(dl){try{dl.classList.remove("kstage","kstalk","kspick");if(dl.__kstT){try{dl.__kstT.P&&dl.__kstT.P.destroy()}catch(e){}dl.__kstT=null}/* KK35: a talk's thẻ gỗ never outlive the stage */["--kstL","--kstT","--kstW","--kstH"].forEach(p=>dl.style.removeProperty(p));dl.querySelectorAll(":scope>.kstg-bg,:scope>.kstg-veil,:scope>#mb>.kstg-fig").forEach(e=>e.remove());
+function kstgOff(dl){try{dl.classList.remove("kstage","kstalk","kspick","ktalk-ask");if(dl.__kstK){try{dl.__kstK.destroy()}catch(e){}dl.__kstK=null}if(dl.__kstT){try{dl.__kstT.P&&dl.__kstT.P.destroy()}catch(e){}dl.__kstT=null}/* KK35: a talk's thẻ gỗ never outlive the stage */["--kstL","--kstT","--kstW","--kstH"].forEach(p=>dl.style.removeProperty(p));dl.querySelectorAll(":scope>.kstg-bg,:scope>.kstg-veil,:scope>#mb>.kstg-fig").forEach(e=>e.remove());
  const M=document.getElementById("modal");if(M)M.classList.remove("kstg");kstgScnOff()}catch(e){}}
 /* a closed / replaced dialog leaves no stage classes behind (the next frame decides again) */
 (function(){if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){try{const M=document.getElementById("modal");if(M){if(M.hidden)M.__kstFresh=1;M.classList.remove("kstg");kstgScnOff()}}catch(e){}return s0.apply(this,arguments)};window.showModal=showModal;
@@ -192,24 +192,35 @@ function kstgOff(dl){try{dl.classList.remove("kstage","kstalk","kspick");if(dl._
    The hand cards stay in the DOM (hidden) as the data + choose path; nothing else changes. */
 function kstgTalkWants(dl,g){try{const m=typeof Q!=="undefined"&&Q[0];if(m&&m.talk===0)return false;if(m&&(m.talk===1||KIT_STAGE.talkIds.includes(m.pid)))return true;
  return false/* only the events MAIN marked (KIT_STAGE.talkIds / Q item talk:1): a card frame with no odds word (certain outcomes, KIT_ODDS_SURE off) stays a hand (KK34) */}catch(e){return false}}
-function kstgTalkOn(dl,g){try{if(!dl.classList.contains("kstage"))return false;const pk=kstgPickWants(),on=pk||kstgTalkWants(dl,g);dl.classList.toggle("kstalk",on);dl.classList.toggle("kspick",pk&&on);if(!on){if(dl.__kstT){try{dl.__kstT.P&&dl.__kstT.P.destroy()}catch(e){}dl.__kstT=null}return false}
+function kstgTalkOn(dl,g){try{if(!dl.classList.contains("kstage"))return false;const pk=kstgPickWants(),on=pk||kstgTalkWants(dl,g);dl.classList.toggle("kstalk",on);dl.classList.toggle("kspick",pk&&on);if(!on||pk){if(dl.__kstK){try{dl.__kstK.destroy()}catch(e){}dl.__kstK=null}}if(!on){if(dl.__kstT){try{dl.__kstT.P&&dl.__kstT.P.destroy()}catch(e){}dl.__kstT=null}return false}
  /* the talk state lives on the Q item (a re-render of the frame makes a new .dlg: the line she reached and the open plaques stay) */
  const m=typeof Q!=="undefined"&&Q[0]||null;if(m){if(!m.__kstT)m.__kstT={i:0,asked:false,P:null};if(dl.__kstT!==m.__kstT){const o=dl.__kstT;dl.__kstT=m.__kstT;if(o&&o.P&&o!==m.__kstT)try{o.P.destroy()}catch(e){}if(dl.__kstT.P&&dl.__kstT.P.host!==dl){try{dl.__kstT.P.destroy()}catch(e){}dl.__kstT.P=null;dl.__kstT.sig=""}}}else if(!dl.__kstT)dl.__kstT={i:0,asked:false,P:null};
  if(!dl.__kstL){dl.__kstL=1;dl.addEventListener("click",e=>{try{const t=e.target;if(!dl.__kstT||!dl.classList.contains("kstalk"))return;if(t.closest(".kpk,.khconf,.kph,.kseal,button"))return;if(dl.classList.contains("kspick"))return;kstgTalkNext(dl)}catch(x){}})}
  if(pk&&dl.__kstT)dl.__kstT.asked=true;/* §102.3: the plaques hang at once (no lines to step through) */
  return true}catch(e){return false}}
 function kstgLines(dl){return[...dl.querySelectorAll(".kpmain .kfacts>.kfact")].filter(x=>(x.textContent||"").trim())}
-function kstgTalkShow(dl){const T=dl.__kstT,L=kstgLines(dl);if(!T||!L.length)return;T.i=Math.min(T.i,L.length-1);L.forEach((x,k)=>x.classList.toggle("kson",k===T.i));
- const pm=dl.querySelector(".kpmain");if(pm){const me=L[T.i].classList.contains("kfme");pm.classList.toggle("ksay-me",me);pm.classList.toggle("ksay-sp",!me);pm.classList.toggle("ksay-more",T.i<L.length-1||!T.asked)}}
-function kstgTalkNext(dl){const T=dl.__kstT,L=kstgLines(dl);if(!T||!L.length)return;if(T.i<L.length-1)T.i++;else{if(!T.asked){T.asked=true;kstgTalkPlace(dl);return}T.i=0}
- kstgTalkShow(dl);kstgTalkPlace(dl);const pm=dl.querySelector(".kpmain");if(pm&&!(typeof kitHandStill==="function"&&kitHandStill()))pm.animate([{opacity:.2,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:180,easing:"ease-out"})}
-function kstgTalkPlace(dl,c){try{if(dl.classList.contains("kspick"))return kstgPickPlace(dl,c||dl.__kstC);/* KK83: a call without c (kstgTalkNext, board back) re-uses the stage box (was: returned at once → plaques never came back) */const T=dl.__kstT;if(!T)return;const pm=dl.querySelector(".kpmain");if(!pm)return;c=c||dl.__kstC;if(!c)return;dl.__kstC=c;const K=KIT_STAGE,{W,H,ip}=c;
- kstgTalkShow(dl);pm.classList.add("ksay");pm.classList.remove("kstg-foot","kstg-top");
- /* bubble geometry: Fold = foot subtitle, iPad = between the figures beside the faces */
- let bw,bx,by;const side=!!(ip&&c.midR-c.midL>=K.midMin);pm.classList.toggle("ksay-side",side);if(side){bw=Math.min(K.sayW,c.midR-c.midL);bx=Math.round(c.midL+(c.midR-c.midL-bw)/2);pm.style.setProperty("--bw",bw+"px");pm.style.setProperty("--bh",Math.round(H*.36)+"px");pm.style.setProperty("--bx",bx+"px");by=Math.round(c.faceBot-12);pm.style.setProperty("--by",by+"px")}
- else{bw=Math.min(K.boxMaxW[ip],W-2*K.pad-8);bx=Math.round((W-bw)/2);pm.style.setProperty("--bw",bw+"px");pm.style.setProperty("--bh",Math.round(H*.24)+"px");pm.style.setProperty("--bx",bx+"px");const h=pm.offsetHeight;by=H-10-h;pm.style.setProperty("--by",by+"px")}
- const tail=pm.classList.contains("ksay-me")?(c.me?.6:.5):.22;pm.style.setProperty("--ktail",Math.round(bw*(pm.classList.contains("ksay-me")?.78:.16))+"px");
- if(T.asked)kstgTalkAsk(dl,{bx,by,bw,bh:pm.offsetHeight,ip,W,H})}catch(e){console.error("kstgTalkPlace",e)}}
+/* §95.6 kitTalk (owner OD 30/11 ~12:55Z, canon overwrite of the one-box talk bubble + thẻ gỗ answers): the lines of a two-person talk = a DIALOGUE LOG
+   (each line its own bubble under the last, the speaker on the left, her on the right, earlier lines stay, typewriter, the speaker lit); when the last
+   line is typed the frame's own hand of cards (KIT §101 «Bàn bài», the same buttons → chooseM) deals under the log. The talk state lives on the Q item
+   (m.__kstT: i = line reached, asked = the hand is out), so a re-rendered frame shows the read lines at once. Lines: m.talkLines [{who:"sp"|"me"|"nar",text}]
+   (a family that knows its script) else the story lines of the frame (.kpmain .kfacts>.kfact, .kfme = hers). */
+function kstgTalkNext(dl){const K=dl.__kstK;if(K)K.tap()}
+function kstgTalkLines(dl){const nm=e=>((e&&(e.innerText||e.textContent))||"").replace(/\s+/g," ").trim();/* innerText: a tag of two lines (rank / name) reads «Quý phi Dư Kính Nghi», never «Quý phiDư…» */const m0=typeof Q!=="undefined"&&Q[0];
+ /* names read when the bubble is drawn (the speaker's tag can fill a moment later): the left figure's tag, else the card's speaker; hers = her tag or her name */
+ const spN=()=>{const mb=dl.querySelector(":scope>#mb");const t=(mb&&mb.querySelector(":scope>.kstg-sp .kt3"))||[...dl.querySelectorAll(".kt3")].find(e=>!e.closest(".kstg-me,.ktalk,.opts,.khplate"));return nm(t)||(m0&&m0.who&&(m0.who.nm||m0.who.n||m0.who.name))||""};
+ const meN=()=>{const mb=dl.querySelector(":scope>#mb");return nm(mb&&mb.querySelector(":scope>.kstg-me .kt3"))||(typeof S!=="undefined"&&S&&S.name)||""};
+ if(m0&&Array.isArray(m0.talkLines)&&m0.talkLines.length)return m0.talkLines.map(l=>({side:l.who==="me"?"r":l.who==="nar"?"n":"l",who:l.who==="me"?meN:l.who==="nar"?"":(l.n||spN),text:String(l.text||"")}));
+ return kstgLines(dl).map(x=>{const t=x.querySelector(".kft");const me=x.classList.contains("kfme");return{side:me?"r":"l",who:me?meN:spN,text:nm(t||x)}})}
+function kstgLight(dl,s){const mb=dl.querySelector(":scope>#mb");if(!mb)return;const sp=mb.querySelector(":scope>.kstg-sp"),me=mb.querySelector(":scope>.kstg-me");
+ if(sp)sp.classList.toggle("kscn-dim",s==="r");if(me)me.classList.toggle("kscn-dim",s==="l")}
+function kstgTalkDeal(dl){try{if(!dl.isConnected)return;const T=dl.__kstT;if(T)T.asked=true;dl.classList.add("ktalk-ask");const g=dl.querySelector(".opts.khand");if(g&&!(typeof kitHandStill==="function"&&kitHandStill()))kitHandDealGo(g)}catch(e){console.error("kstgTalkDeal",e)}}
+function kstgTalkPlace(dl,c){try{if(dl.classList.contains("kspick"))return kstgPickPlace(dl,c||dl.__kstC);/* KK83: a call without c (board back) re-uses the stage box */const T=dl.__kstT;if(!T||typeof kitTalk==="undefined")return;c=c||dl.__kstC;if(!c)return;dl.__kstC=c;
+ const K=KIT_STAGE,{W,H,ip,T0,faceBot,midL,midR}=c,hTop=dl.__kstHandTop||H-4,side=!!(ip&&midR-midL>=K.midMin);let x,w,y;
+ /* iPad: the log column stands BETWEEN the two figures from under the plaque; one page (Fold): the whole width from under the faces (bubbles lie over the bodies, faces clear) */
+ if(side){w=Math.min(K.boxMaxW[ip],midR-midL);x=Math.round(midL+(midR-midL-w)/2);y=T0+6}else{w=Math.min(K.boxMaxW[ip],W-2*K.pad);x=Math.round((W-w)/2);y=Math.round(Math.max(T0+6,faceBot+6))}
+ const box={x,y,w,h:Math.max(80,hTop-8-y)};let L=dl.__kstK;if(L&&(L.dead||L.host!==dl||!L.el.isConnected))L=dl.__kstK=null;
+ if(T.asked)dl.classList.add("ktalk-ask");
+ if(!L){const lines=kstgTalkLines(dl);dl.__kstK=kitTalk.open(dl,{lines,box,at:T.asked?lines.length:T.i,light:s=>{if(dl.isConnected)kstgLight(dl,s)},onLine:i=>{if(dl.isConnected)T.i=i},onEnd:()=>kstgTalkDeal(dl)})}else L.place(box)}catch(e){console.error("kstgTalkPlace",e)}}
 function kstgTalkAsk(dl,B,A0){try{if(typeof kitPick==="undefined")return;const T=dl.__kstT,g=dl.querySelector(".opts.khand");if(!g)return;const bs=kitHandCards(g);
  const me=dl.querySelector("#mb>.kstg-me"),im=me&&me.querySelector("img");const D=dl.getBoundingClientRect();let A;
  if(A0)A=A0;else if(me){const r=me.getBoundingClientRect(),ob=kstgOb(im)||{l:.1,r:.9,t:.02,b:1};A={x:r.left-D.left+ob.l*r.width,y:r.top-D.top+ob.t*r.height,w:(ob.r-ob.l)*r.width,h:(ob.b-ob.t)*r.height}}else A={x:B.W*.62,y:B.H*.15,w:B.W*.3,h:B.H*.7};
@@ -231,16 +242,11 @@ function kstgPickPlace(dl,c){try{const T=dl.__kstT,pm=dl.querySelector(".kpmain"
  else{const bw=Math.min(K.boxMaxW[ip],W-2*K.pad-8),bx=Math.round((W-bw)/2),by=T0+4;set(bx,by,bw,Math.round(H*K.pickBand));const bb=by+Math.min(Math.round(H*K.pickBand),pm.offsetHeight)+K.pickGap;A={x:K.pad+4,y:bb,w:8,h:Math.max(140,H-bb-K.pad*2)}}
  if(T.asked)kstgTalkAsk(dl,{ip,W,H,by:H},A)}catch(e){console.error("kstgPickPlace",e)}}
 (function(){try{const st=document.createElement("style");st.id="kit-stage-talk";const P="html body #modal#modal#modal#modal#modal.kstg .dlg.kstage.kstalk";st.textContent=`
-${P} .opts.khand{visibility:hidden!important;pointer-events:none!important}
-${P}>.khplate,${P}>.khconf{display:none!important}
-${P} .kpmain.ksay{overflow-y:auto!important;padding:10px 16px 12px!important;border-radius:16px!important;background:#fffaf0f0!important;border:1px solid #b8901f88!important;box-shadow:0 3px 12px rgba(0,0,0,.22)!important;cursor:pointer;overflow:visible!important}
-${P} .kpmain.ksay>.faces{display:none!important}
-${P} .kpmain.ksay .kfacts>.kfact{display:none!important;border:0!important;margin:0!important;padding:0!important}
-${P} .kpmain.ksay .kfacts>.kfact.kson{display:block!important;font-size:1.02rem;line-height:1.45}
-${P} .kpmain.ksay::before{content:"";position:absolute;left:var(--ktail,30px);top:-11px;width:18px;height:18px;background:inherit;border-left:1px solid #b8901f88;border-top:1px solid #b8901f88;transform:rotate(45deg);border-radius:3px 0 0 0}
-${P} .kpmain.ksay.ksay-side::before{top:22px;left:-10px;border-top:0;border-bottom:1px solid #b8901f88}
-${P} .kpmain.ksay.ksay-side.ksay-me::before{left:auto;right:-10px;border-left:0;border-right:1px solid #b8901f88;border-bottom:0;border-top:1px solid #b8901f88}
-${P} .kpmain.ksay.ksay-more::after{content:"▸";position:absolute;right:10px;bottom:2px;font-size:.9rem;color:#9a6a1c;animation:kstg-blink 1.1s ease-in-out infinite alternate}
+${P}:not(.ktalk-ask) .opts.khand,${P}.kspick .opts.khand{visibility:hidden!important;pointer-events:none!important}
+${P}:not(.ktalk-ask)>.khplate,${P}:not(.ktalk-ask)>.khconf,${P}.kspick>.khplate,${P}.kspick>.khconf{display:none!important}
+${P}:not(.kspick) .kpmain{display:none!important}
+${P} #mb>.kstg-fig{transition:filter .26s ease}
+${P} #mb>.kstg-fig.kscn-dim{filter:brightness(${(window.BAL&&BAL.kdlg&&BAL.kdlg.dim)||.5}) saturate(.75)!important}
 @keyframes kstg-blink{from{opacity:.35}to{opacity:1}}
 ${P} .kpk{z-index:9}`;document.head.appendChild(st)}catch(e){}})();
 try{window.KIT_STAGE=KIT_STAGE;window.kstgOn=kstgOn;window.kstgPlace=kstgPlace;window.kstgWants=kstgWants;window.kstgPickWants=kstgPickWants}catch(e){}

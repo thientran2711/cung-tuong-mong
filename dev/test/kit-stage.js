@@ -1,7 +1,7 @@
 /* kit-stage.js — KIT §102 kitStage «sân khấu không khung» + §102.2 dialogue (KK33, owner 25/11 ~21:50Z / ~21:55Z / ~22:00Z). Fold 755x1000 + iPad 1180x820, real c2a «Tân quân lập uy · Chương 2».
    CARDS: the frame is a stage (no panel: no border / shadow on the dialog), both figures inside the layer, no face under the story box or the plate,
    on one page the story box never over the upper half of a painted figure (KIT_STAGE.bodyK), the hand inside the layer, card faces = picture + name (no odds), the figures visible after the entrance.
-   DIALOGUE (Q item talk:1): one line at a time in the bubble, a real tap on the stage = the next line, after the last line thẻ gỗ (all at once, ≤ 7, no pages) beside her,
+   DIALOGUE (Q item talk:1, KIT §95.6 overwrite OD 30/11 ~12:55Z): a LOG of bubbles (each line under the last, earlier stay), a real tap on the stage = the next line, after the last line the Bàn bài hand deals,
    real tap = lift + ✓ / ✕; ✓ chooses the frame's card (the frame leaves Q[0]).
    usage: node dev/test/kit-stage.js <index.html> [outdir]   Exit 1 on a FAIL. Shots never go in git. */
 const {chromium}=(require('./lib/bigpage'),require('playwright'));const fs=require('fs');const [,,SRC,OUT]=process.argv;const SZ=process.env.SZ?JSON.parse(process.env.SZ):[[755,1000],[1180,820]];
@@ -32,14 +32,15 @@ const {chromium}=(require('./lib/bigpage'),require('playwright'));const fs=requi
   chk('plate shown, never over a face',pf===false,'plate '+pf);
   /* ---- DIALOGUE ---- */
   chk('c2a fired (talk)',await fire(true));await p.waitForTimeout(3200);
-  const st=()=>p.evaluate(()=>{const dl=document.querySelector('#modal .dlg');const T=dl&&dl.__kstT;const on=[...document.querySelectorAll('#modal .kpmain .kfact.kson')].filter(e=>e.getClientRects().length).length;return {talk:dl&&dl.classList.contains('kstalk'),i:T&&T.i,asked:T&&T.asked,on,plaques:document.querySelectorAll('.kpk .kpk-n').length,q0:Q[0]&&Q[0].__ks}});
-  let s0=await st();chk('dialogue mode + one line shown',s0.talk&&s0.on===1,JSON.stringify(s0));await shot('talk-line1');
+  /* §95.6 (owner OD 30/11 ~12:55Z, canon overwrite): the lines = a DIALOGUE LOG (each line its own bubble under the last, earlier stay), then the §101 hand (Bàn bài) deals */
+  const st=()=>p.evaluate(()=>{const dl=document.querySelector('#modal .dlg');const T=dl&&dl.__kstT;const L=dl&&dl.querySelector(':scope>.ktalk');const g=dl&&dl.querySelector('.opts.khand');
+   return {talk:dl&&dl.classList.contains('kstalk'),i:T&&T.i,asked:T&&T.asked,bub:L?L.querySelectorAll(':scope>.ktalk-b').length:0,lines:typeof kstgTalkLines==='function'&&dl?kstgTalkLines(dl).length:0,hand:g?getComputedStyle(g).visibility:'',cards:g?g.querySelectorAll(':scope>button.kopt').length:0,plaques:document.querySelectorAll('.kpk .kpk-n').length,box:!!(dl&&[...dl.querySelectorAll('.kpmain')].some(e=>e.getClientRects().length)),q0:Q[0]&&Q[0].__ks}});
+  let s0=await st();chk('dialogue mode: log with ONE bubble, hand held, no one-box line',s0.talk&&s0.bub===1&&s0.hand==='hidden'&&!s0.box,JSON.stringify(s0));await shot('talk-line1');
   const mid=await p.evaluate(()=>{const r=document.querySelector('#modal .dlg').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.45]});
-  await tapXY(mid);let s1=await st();chk('tap = next line',s1.i===1&&s1.on===1,JSON.stringify(s1));
-  for(let k=0;k<12&&!(await st()).plaques;k++)await tapXY(mid);await p.waitForTimeout(1200);let s2=await st();await shot('talk-plaques');
-  chk('answers = thẻ gỗ after the last line, all at once (no pages)',s2.plaques>0&&s2.plaques<=7,JSON.stringify(s2));
-  const pl=await p.evaluate(()=>{const r=document.querySelector('.kpk .kpk-n .kpk-b').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});await tapXY(pl);
-  const ok=await p.evaluate(()=>{const e=document.querySelector('.kpk .khconf:not([hidden])>.khok'),x=document.querySelector('.kpk .khconf:not([hidden])>.khx');if(!e||x)return null;/* KK53: ONE «Chọn», no ✕ */const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});await shot('talk-lift');
-  chk('plaque tap = lift + ONE «Chọn»',!!ok);await tapXY(pl);await p.waitForTimeout(500);chk('lifted plaque body tap again chooses the frame card (two-tap)',(await st()).q0!=='c2a');
+  for(let k=0;k<3&&(await st()).bub<2;k++)await tapXY(mid);let s1=await st();chk('tap = next line UNDER the first (earlier stays)',s1.bub===2,JSON.stringify(s1));
+  for(let k=0;k<16&&!(await st()).asked;k++)await tapXY(mid);await p.waitForTimeout(1400);let s2=await st();await shot('talk-hand');
+  chk('after the last line: every line still on screen + the Bàn bài hand dealt (no thẻ gỗ)',s2.asked&&s2.bub===s2.lines&&s2.hand==='visible'&&s2.cards>1&&s2.plaques===0,JSON.stringify(s2));
+  const c2=await p.evaluate(()=>{const r=document.querySelectorAll('#modal .opts.khand>button.kopt')[0].getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.4]});await tapXY(c2);await p.waitForTimeout(500);
+  const pz=await p.evaluate(()=>!!document.querySelector('#modal .dlg>.khplate:not([hidden])'));await shot('talk-lift');chk('card tap = the card lifts (its details plate)',pz);
   chk('no page errors',!errs.length,errs.slice(0,3).join(' | '));await ctx.close()}
  await b.close();log(fails?`KIT-STAGE FAIL ${fails}`:'KIT-STAGE PASS');process.exit(fails?1:0)})();
