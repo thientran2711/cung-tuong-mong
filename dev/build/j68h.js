@@ -6,7 +6,7 @@ const spyOther6=s=>!!(s&&s.spyFor&&s.spyFor!=="me");
 const planOnMe6=()=>liveRivals(true).find(v=>v.plan&&v.plan.t===key(S))||null;
 /* a true fact about consort x, as one plain sentence (null if nothing notable) */
 function fact6(x){if(!x)return null;const L=[];const kn=(x.kids||[]).filter(k=>k.alive).length;
- if(x.preg>0&&!x.hidden)L.push(`${x.name} đang có mang tháng thứ ${x.preg}`);if(x.confined>0)L.push(`${x.name} đang bị cấm túc`);
+ if(x.preg>0&&!x.hidden)L.push(`${x.name} ${pregTxt(x,false).toLowerCase()}`)/* PREG-DUE short form */;if(x.confined>0)L.push(`${x.name} đang bị cấm túc`);
  if(x.sung>=60)L.push(`${x.name} đang được Hoàng thượng sủng ái hơn cả`);else if(x.sung<20)L.push(`${x.name} lâu rồi ít được lật thẻ`);
  if((x.th||0)>=netTh("th","than"))L.push(`Thái hậu rất quý ${x.name}`);else if((x.th||0)<=netTh("th","ky"))L.push(`Thái hậu không ưa ${x.name}`);
  if(kn)L.push(`${x.name} có ${kn} người con`);if((x.ghen||0)>=60)L.push(`${x.name} đang ghen tức với ngươi ra mặt`);

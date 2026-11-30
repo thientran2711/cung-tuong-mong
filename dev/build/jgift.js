@@ -196,7 +196,7 @@ document.addEventListener("click",ev=>{const g=ev.target.closest&&ev.target.clos
    mời ngài dạo ngự hoa viên: not in a storm; odds Sủng + Sắc + mood; thành: Sủng +2, a better chance of the tablet tonight (shown as a
    ladder word); hỏng: ngài từ chối khéo; consorts already in the garden see it (ghen +3).
    All need ngài rảnh (daytime, not at Cần Chính điện, not in another palace) and one such act per day per consort (S.kmEmpDay = wk()). */
-window.BAL=window.BAL||{};BAL.empDay=Object.assign({k:2/* khắc of a day with the Emperor (walk / hầu cờ-đàn), card + spend */,suc:5,walkNight:15,walkSung:2,walkGhen:3,kmSung:2,kmArt:2,kmArtDiv:2,kmAn:1}/* r2 sg-card: the walk / hầu cờ-đàn gains were typed in kmEmpAct + kmEmpLine (law 4) */,BAL.empDay||{}); /* npc-purpose: p .06 gone → BAL.ag.why.seekEmp */
+window.BAL=window.BAL||{};BAL.empDay=Object.assign({k:2/* khắc of a day with the Emperor (walk / hầu cờ-đàn), card + spend */,suc:5,walkNight:15,walkSung:6,walkGhen:3,kmSung:6,kmArt:2,kmArtDiv:2,kmAn:2}/* TALK-MERGE law 2 (MAIN 210 Q4): the Emperor NẶNG talk (2 khắc + Sức) gains more than VỪA Phô tài (1 khắc + Sức, Sủng 4+bậc): walkSung 2→6, kmSung 2→6, kmAn 1→2 *//* r2 sg-card: the walk / hầu cờ-đàn gains were typed in kmEmpAct + kmEmpLine (law 4) */,BAL.empDay||{}); /* npc-purpose: p .06 gone → BAL.ag.why.seekEmp */
 function kmEmpFree(){const k=(S.where||{}).emp;if((S.buoi||0)>=B4L)return{ok:false,why:"đã tối"};if(!k)return{ok:false,why:"không rõ ngài ở đâu"};
  if(k==="thu")return{ok:false,why:"ngài đang phê tấu ở Cần Chính điện"};if(/^r\d/.test(k)||k==="kn")return{ok:false,why:"ngài đang ở cung phi tần khác"};return{ok:true,k}}
 function kmStorm(){const f=S.wx&&S.wx.f;return f===3||f===4}  /* j12 weather flags: 3 giông tố, 4 tuyết dày */
