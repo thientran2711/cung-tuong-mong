@@ -15,8 +15,8 @@ const src=fs.readFileSync(path.join(ROOT,'dev/test/act-audit.js'),'utf8');const 
 const URL='file://'+path.resolve(process.argv[2]||path.join(ROOT,'dev/index.html'));const VPS=process.argv[3]?[process.argv[3]]:['755x1000','1180x820'];
 const sleep=t=>new Promise(r=>setTimeout(r,t));
 const RUN=async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));window.__bot=1;window.__kpcard=1;window.__awoff=1;
- const C={pop:0,plq:0,F1:0,F2:0,F3:0,F4:0,F5:0,O1:0,sets:0},BAD=[],SAMPLE=[];const bad=(k,s)=>{C[k]++;if(BAD.length<60)BAD.push(k+" "+s)};
- const T=e=>String(e&&e.textContent!=null?e.textContent:e||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();const TI=["nhẹ","vừa","nặng"];
+ const C={pop:0,plq:0,G0:0,F1:0,F2:0,F3:0,F4:0,F5:0,O1:0,sets:0},BAD=[],SAMPLE=[];const bad=(k,s)=>{C[k]++;if(BAD.length<60||k!=="O1"&&BAD.length<120)BAD.push(k+" "+s)};
+ const T=e=>String(e&&e.textContent!=null?e.textContent:e||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim().replace(/nàng ta(?!\p{L})/gu,"nàng");/* r4 nit: LIVE writes «nàng ta» on screen, the way names keep «nàng» — compared as one */const TI=["nhẹ","vừa","nặng"];
  const go=k=>{Q.splice(0);used=0;S.confined=0;popIdx=null;window.__j77etq=1;window.__accStay=1;window.__walkFree=1;try{goTo(k)}catch(e){}finally{window.__j77etq=0;window.__accStay=0;window.__walkFree=0}return S.place===k};
  const places=()=>["home","tn","kn","vuon"].concat(rivals.filter(v=>v&&v.alive&&!v.out).map(v=>palaceOf(v))).filter((x,i,a)=>x&&a.indexOf(x)===i);
  const seen=new Set();
@@ -41,7 +41,7 @@ const RUN=async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));window.__bot=
      const cards=pc2?[...pc2.querySelectorAll('.pcb:not(.rows)>button')]:[];
      plq.forEach((x,j)=>{const f=info[titles[j]];if(!f)return;C.plq++;const sm=x.querySelector(':scope > small.kfoc-kb')||x.querySelector('.kfoc-t small');const face0=T(sm);
       const cb=cards.find(b=>nmB(b)===titles[j]);const cardT=cb?T(cb).replace(titles[j],""):"";if(!cb){C.nocard=(C.nocard||0)+1;if(!C.ncs)C.ncs=`cards ${cards.length}: `+cards.slice(0,8).map(nmB).join(" | ")+" ; plq "+titles.slice(0,5).join(" | ")}const face=face0+" ‖ "+cardT;/* the plaque face + the card it stands for (its Ghi chú row holds the ways) */
-const lk=x.classList.contains('kfoc-off')||x.disabled;if(!lk&&f.pool.length>1&&!/ra một trong/.test(face0))C.P1=(C.P1||0)+1;
+const lk=x.classList.contains('kfoc-off')||x.disabled;if(!lk&&f.pool.length>1&&!/ra một trong/i.test(face0))C.P1=(C.P1||0)+1;
       const rows={};if(sm)sm.querySelectorAll('.kr').forEach(r=>{rows[T(r.querySelector('.krl'))]=T(r.querySelector('.krv'))});
       if(SAMPLE.length<14&&!SAMPLE.some(s=>s.startsWith(titles[j]+" ")))SAMPLE.push(`${titles[j]} [${sc} ${p.kind}${lk?" locked":""}] ⇒ ${face.slice(0,260)}`);
       const lab=face.match(/(^|[\s:;·(])(Nhẹ|Vừa|Nặng) [A-ZĐÂÊÔƠƯ]/u);if(lab)bad("F1",`${sc} ${p.kind} «${titles[j]}»: tier label «${lab[2]} …» on the face: ${face.slice(0,120)}`);
@@ -49,6 +49,9 @@ const lk=x.classList.contains('kfoc-off')||x.disabled;if(!lk&&f.pool.length>1&&!
       const nm=(lk?f.own:f.pool).filter(n=>face.includes(n));if(!nm.length&&lk)C.P1=(C.P1||0)+1;/* a locked plaque names its way in the note only (kit plaque drops it: P1) */else if(!nm.length)bad("F2",`${sc} ${p.kind} «${titles[j]}»: names no variant of its tier (${f.pool.join(" / ")}): ${face.slice(0,900)}`);
       if(!lk&&f.pool.length>1){if(!/ra một trong/.test(face))bad("F3",`${sc} ${p.kind} «${titles[j]}»: ${f.pool.length} pool variants, no «ra một trong»`);
        const out=f.own.filter(n=>!f.pool.includes(n)&&face.includes("ra một trong")&&face.split("ra một trong")[1].includes(n));if(out.length)bad("F3",`${sc} ${p.kind} «${titles[j]}»: lists a way the pick never runs: ${out.join(", ")}`)}
+      /* G0 (RV-E2-19 FAIL 1, law 3 + law 11): a harm / punish tier's plaque — open AND locked, one way or many — says what she GETS: the Được row holds the
+         target's loss (the tier's «thành»), never empty / «không» / «Không được gì thêm» with the target's loss filed under Mất */
+      {const dv=rows["Được"]==null?"":rows["Được"];if(!dv||/^(không|Không được gì thêm)$/i.test(dv)){C.G0=(C.G0||0)+1;C[lk?"G0l":"G0o"]=(C[lk?"G0l":"G0o"]||0)+1;bad("G0",`${sc} ${p.kind}${lk?" locked":""} «${titles[j]}»: Được empty: ${face0.slice(0,220)}`)}}
       const miss=["Tốn","Được","Mất"].filter(l=>!(l in rows));if(miss.length)bad("F4",`${sc} ${p.kind} «${titles[j]}»: face lacks ${miss.join("/")}: ${face0.slice(0,120)}`);
       if(!lk&&!(sm&&sm.querySelector('.kfoc-od,.kodm,.oc'))&&!new RegExp(KIT_ODDS.join("|")).test(face0))bad("F5",`${sc} ${p.kind} «${titles[j]}»: no odds word`)})}
     popIdx=null;try{renderStage()}catch(e){}}}}
@@ -57,7 +60,7 @@ const lk=x.classList.contains('kfoc-off')||x.disabled;if(!lk&&f.pool.length>1&&!
   const p=await ctx.newPage();const perr=[];p.on('pageerror',e=>perr.push(e.message.slice(0,200)));
   await p.goto(URL,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function',null,{timeout:0});await sleep(1500);
   await p.evaluate(LIB);const R=await p.evaluate(RUN);await b.close();const c=R.C;
-  console.log(`${sz}: pop-ups ${c.pop} flat plaques ${c.plq} sets ${c.sets} | F1 ${c.F1} F2 ${c.F2} F3 ${c.F3} F4 ${c.F4} F5 ${c.F5} | O1 ${c.O1} · plaque without its ways note P1 ${c.P1||0} (report-only: KIT REQUEST plaque note row) · plaques with no card ${c.nocard||0} ${process.env.SAMPLE?c.ncs||"":""}${process.env.ORDER?"":" (report-only: KIT REQUEST kitPick)"} | page errors ${perr.length} ${perr.slice(0,2).join(' | ')}`);
-  if(process.env.SAMPLE)R.SAMPLE.forEach(x=>console.log("  · "+x));R.BAD.slice(0,25).forEach(x=>console.log("  "+x));
-  if(c.F1+c.F2+c.F3+c.F4+c.F5+perr.length+(process.env.ORDER?c.O1:0)||!c.plq)fail=1}
+  console.log(`${sz}: pop-ups ${c.pop} flat plaques ${c.plq} sets ${c.sets} | G0 ${c.G0} (open ${c.G0o||0} · locked ${c.G0l||0}) F1 ${c.F1} F2 ${c.F2} F3 ${c.F3} F4 ${c.F4} F5 ${c.F5} | O1 ${c.O1} · plaque without its ways note P1 ${c.P1||0} (report-only: KIT REQUEST plaque note row) · plaques with no card ${c.nocard||0} ${process.env.SAMPLE?c.ncs||"":""}${process.env.ORDER?"":" (report-only: KIT REQUEST kitPick)"} | page errors ${perr.length} ${perr.slice(0,2).join(' | ')}`);
+  if(process.env.SAMPLE)R.SAMPLE.forEach(x=>console.log("  · "+x));R.BAD.sort((a,b)=>(a[0]==="O")-(b[0]==="O")).slice(0,25).forEach(x=>console.log("  "+x));
+  if(c.G0+c.F1+c.F2+c.F3+c.F4+c.F5+perr.length+(process.env.ORDER?c.O1:0)||!c.plq)fail=1}
  console.log(fail?"FAIL":"ALL PASS");process.exit(fail)})();
