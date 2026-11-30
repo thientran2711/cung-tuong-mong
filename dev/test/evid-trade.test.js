@@ -17,8 +17,8 @@ const RUN=String.raw`(()=>{const R=[];const ok=(c,m,x)=>R.push([!!c,m,x===undefi
  ok(P===BAL.eff.j78.bacBanphe&&P>0,"one evidence price (BAL.eff.j78.bacBanphe)",P);
  /* her → NPC: buy back her own proof */
  evA(v,S,2);evA(S,v,2);const i=rivals.indexOf(v);
- {const a=ACT.muachung;ok(a.ok(S,v)&&etWant(S,v)===S,"Mua: she wants her own proof back first");const v0=v.bac,s0=S.bac;used=0;AA.force=true;doAct(i,"muachung");AA.force=null;
-  ok(evG(v,S)===0&&S.bac===s0-2*P&&v.bac===v0+2*P,"Mua: 2 pieces on her bought back and burnt; she paid 2 × price, the holder got exactly that (no bạc made or lost)",[evG(v,S),s0-S.bac,v.bac-v0])}
+ {const a=ACT.muachung;ok(a.ok(S,v)&&etWant(S,v)===S,"Mua: she wants her own proof back first");const v0=v.bac,s0=S.bac;const pay0=etPay;let gotV=0;etPay=function(f,t,g){if(t===v&&f===S)gotV+=g;return pay0.apply(this,arguments)}/* D-EVID-DOOR: the holder's gain measured on the trade itself (other NPC turns in the same tap may move v's bạc) */;used=0;AA.force=true;doAct(i,"muachung");AA.force=null;etPay=pay0;
+  ok(evG(v,S)===0&&S.bac===s0-2*P&&gotV===2*P,"Mua: 2 pieces on her bought back and burnt; she paid 2 × price, the holder got exactly that (no bạc made or lost)",[evG(v,S),s0-S.bac,gotV])}
  /* her → NPC: trade — her proof on v for v's proof on z */
  evA(v,z,1);{const s=etSwap(S,v);ok(s.y===v&&s.x===z&&s.n===1,"Đổi: she gives v her OWN proof, takes v's proof on z",[key(s.y),key(s.x),s.n]);
   const a0=evG(S,v),b0=evG(v,z),c0=evG(S,z);used=0;AA.force=true;doAct(i,"doichung");AA.force=null;

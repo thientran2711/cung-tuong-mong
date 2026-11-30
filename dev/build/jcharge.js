@@ -22,6 +22,8 @@ function chKindOf(k){return BAL.charge.deed[k]||"uh"}
 function chOfDeed(k){return chPool(chKindOf(k))}
 /* «tội nhẹ» / «tội nặng (tử tội)»: the pool word, plus the weight only when it differs (OD L2934; no «tội vừa, mức vừa») */
 function chTW(c,x){const n=chName(c).toLowerCase(),w=x?punTierN(x):"";return `tội ${n}${w&&w!==n?` (${w})`:""}`}
+/* the piece words of ONE deed: its own kind's (K[k].pk), else its pool's */
+function chPK(d,c){const K=BAL.charge.K[chKindOf(d&&d.k)];return (K&&K.pk)||(chC(c)||{}).pk||[]}
 function chKindN(k){const K=BAL.charge.K[k];return K?K.n:""}
 function chName(c){const C=chC(c);return C?C.n:"tội khác"}
 /* the kinds that really sit in t's pool c (newest first), and «has a deed of kind k in pool c» (the kind's own follow-ups: xa xỉ seized, bồi bạc, người hầu bị đuổi) */
@@ -271,7 +273,7 @@ function chTrinhO(a,t,q){const B=chB().trinh,c=chReady(a,t);return B.base+aff(q,
 /* WHICH EVIDENCE in her notice: the charge and each piece behind it (jpun punEvTxt) */
 (function(){if(typeof punEvTxt!=="function")return;const p0=punEvTxt;punEvTxt=function(a,t){t=t||S;if(!a||!CHX||CHX.a!==a||CHX.t!==t)return p0.apply(this,arguments);
  const D=chDeedMap(t)[CHX.c];const DL=((D&&D.list)||[]).filter(d=>d&&d.x);const PK=(chC(CHX.c)||{}).pk||[];const L=[];/* rv: one line per piece, «deed · kind» (table A rule 4) */
- for(let i=0;i<CHX.n&&DL.length;i++)L.push(`${DL[i%DL.length].x}${PK.length?" · "+PK[i%PK.length]:""}`)
+ for(let i=0;i<CHX.n&&DL.length;i++){const d=DL[i%DL.length],P2=chPK(d,CHX.c);L.push(`${d.x}${P2.length?" · "+P2[i%P2.length]:""}`)}
  L.splice(0,L.length,...pieceFold(L).slice(0,BAL.pun.evShow).map(([x,n])=>pieceN(x,n)));/* RV-163D §1: identical pieces of one deed fold into one «… (N món)» */
  const ws=CHWS&&CHWS.h===a&&CHWS.t===t&&CHWS.c===CHX.c?CHWS:null;const WS=ws?ws.w:0;const WL=ws?chWitNames(t,CHX.c,ws.ids||[]):[];/* REAL-PROOF: each witness by name */
  return `${chTW(CHX.c,chXNow(t,CHX.c))}, ${CHX.n} món chứng${L.length?": "+L.join("; "):""}${WS?`; ${WS} nhân chứng${WL.length?": "+WL.join("; "):""}`:""}`}})();
@@ -296,7 +298,7 @@ function chRows(h,t){if(!h||!t||h===t)return[];const m=chSync(h,t),W=chWitS(h,t)
    «Nhẹ x/3 · Vừa y/4 (nhân chứng a/1) · Nặng z/5 (nhân chứng b/2)» — the needs read BAL (tier + wit + rkPlus of t), never typed */
 function chSumRow(h,t){if(!h||!t||h===t)return null;const m=chSync(h,t);return ["Tổng",chB().order.slice().reverse().map(c=>{const wn=chWitNeed(t,c);return `${chName(c)} ${m[c]||0}/${chNeed(t,c)}${wn?` (nhân chứng ${chWit(h,t,c)}/${wn})`:""}`}).join(" · ")]}
 /* the pool of one record line (S.evd ref «tc:<pool or old kind>:…»), null when it names none */
-function chRefPool(ref){const m=/^tc:([a-z]+):/.exec(String(ref||""));return m&&chC(m[1])?chPool(m[1]):null}
+function chRefPool(ref){const r=String(ref||"");const t=/^td:[^:]*:([^:]+):/.exec(r);if(t&&BAL.charge.deed[t[1]])return chOfDeed(t[1]);const m=/^tc:([a-z]+):/.exec(r);return m&&chC(m[1])?chPool(m[1]):null}
 /* a record line without a pool ref (older lines): the pool of t's real deed whose words it quotes (law 6a: every piece stands on a real deed), else null */
 function chLinePool(t,proves){try{const P=String(proves||"");for(const d of (deedsOf(t)||[]).slice().reverse())if(d&&d.x&&P.includes(d.x))return chOfDeed(d.k)}catch(e){}return null}
 /* the penalty in short words for a row / plaque («khất bổng 20 lượng», «cấm túc 1 tháng», «giáng một bậc», «giáng một bậc, đày lãnh cung») */
@@ -307,8 +309,8 @@ function chHowTxt(h,ag){const B=chB(),n=+h.mat||0;return `«Tìm chứng» là m
 /* the evidence record (j78 S.evd «proves») names a real deed OF THE CHARGE the piece was written to */
 (function(){if(typeof j78proof!=="function")return;const p0=j78proof;j78proof=function(v){try{if(CHLASTC&&CHLASTC.t===v){const D=chDeedMap(v)[CHLASTC.c];S.evd=S.evd||{};
  const PK=(chC(CHLASTC.c)||{}).pk||[];const i=Math.max(0,chHave(S,v,CHLASTC.c)-1);const kd=PK.length?` · ${PK[i%PK.length]}`:"";/* PUNISH-TIER-2 (owner 26/11 ~21:00Z): evidence is a plain count; a piece carries no weight label (the charge line shows its tier and held/needed) *//* rv: each piece names its kind (table A rule 4), never the same line twice */
- const have=new Set((S.evd[v.id]||[]).map(e=>e.ref).filter(Boolean));for(const d of (D&&D.list)||[]){const ref="td:"+(d.at==null?"o":d.at+":"+d.k+":"+(d.t||""));if(!have.has(ref))return{proves:`${j78Who(v)} ${d.x}${kd}`,ref,aim:d.t}}
- const d=D&&D.list[0];if(d)return{proves:`${j78Who(v)} ${d.x}${kd}`,ref:"tc:"+CHLASTC.c+":"+((S.evd[v.id]||[]).length),aim:d.t}}}catch(e){}return p0.apply(this,arguments)}})();
+ const have=new Set((S.evd[v.id]||[]).map(e=>e.ref).filter(Boolean));const kdOf=d=>{const P2=chPK(d,CHLASTC.c);return P2.length?` · ${P2[i%P2.length]}`:""};for(const d of (D&&D.list)||[]){const ref="td:"+(d.at==null?"o":d.at+":"+d.k+":"+(d.t||""));if(!have.has(ref))return{proves:`${j78Who(v)} ${d.x}${kdOf(d)}`,ref,aim:d.t}}
+ const d=D&&D.list[0];if(d)return{proves:`${j78Who(v)} ${d.x}${kdOf(d)}`,ref:"tc:"+CHLASTC.c+":"+((S.evd[v.id]||[]).length),aim:d.t}}}catch(e){}return p0.apply(this,arguments)}})();
 /* STEP 4 family (her notice WHO / EVIDENCE on every charge): chPunish's cấm túc («cam») and giáng roads end in the generic punish / demote,
    whose punNote had no accuser — «Ai tố» fell back to the one acting (ACTX) or to «Ai xử: Hoàng thượng», and the «Chứng cứ» row vanished
    (jtsb trình Hoàng hậu, a Tố giác by a third person). The accuser chPunish was given now reaches her notice. */
