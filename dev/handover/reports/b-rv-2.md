@@ -46,3 +46,17 @@ Merge: 17b1fddd5 already contains LIVE origin/main e4d1082a → review/maid-accu
 - Shots: dev/test/maid-accuse-shots.js fails in my container (intro scene stays up → «no card»); I looked at the author's CDN shots img/_review/maid-accuse/ (4 files) instead. CDN folder NOT wiped (the r2 author reuses it; wipe at the final verdict).
 - role-parity.test.js: timed out at 900 s in my container (not judged); quickcheck: not run (FAIL already). The r2 re-review runs both.
 Fix items → B-MAID-ACCUSE (author) + Foreman B.
+
+## REVIEW 3 — review/kit-ipad-fit-r1 dffd9389 (KIT unit iPad-fit N12/N10/N9/N11b; kit hand B-KIT-IPAD-2, keeper OK)
+
+PRIORITY #1 CHECK ('kit-ipad-fit|KPP.pMin|SET ROWS|K-BOARD-FIT|K-PLATE-GROW'): OD L2876–L2881 (law 2 one flat set) + MAIN 211 order 30/11 ~03:17Z (2) | MAIN_STATUS: no other verdict | review/*: kit-ipad-fit-r1 only (kit-tier-rows-r2 also edits jkpick.js — lander keeps both) | claims B-KIT-IPAD-2.
+KIT CHECK: reuses kitPick §98.1 post/rail/plaque, kitPP/kitPPFitTab, kg82Canvas, kitHandBigFit; no new part, no private CSS (knobs KIT_PLAQUE.setW/setMin, KPP.pMin, KG82_FIT in the kit objects). KIT.md §98.1h + K-PP-IPAD / K-PLATE-GROW / K-BOARD-FIT written in place.
+
+Merge: dffd9389 + LIVE e4d1082a (374f645e) + LIVE 1570d181 (2f2f9aaa) — only index.html / sw.js conflicted both times, rebuilt by build_site.sh. **PASS sha 2f2f9aaa95 on review/kit-ipad-fit-rvb2 (origin/main 1570d181 is its ancestor).**
+
+### Verdict: PASS 2f2f9aaa
+Tests, branch vs LIVE e4d1082a (same box): kit-set-rows ALL PASS (LIVE FAIL 23) · kit-person-panel ALL=14 HAB=1 iPad bad 0 / 38 (LIVE bad 8), Fold bad 0 = LIVE · kit-plate-grow ALL OK 6 (LIVE FAIL 1) · kit-board-ipad PASS = · kit-pick ALL PASS = · kit-plaque-post PASS = · kit-plaque-confirm PASS = · kit-std-scan REPORT_ONLY 16 (2 rules) = LIVE 16. Re-run on 2f2f9aaa (after LIVE 1570d181): set-rows / person-panel iPad (bad 0, 0 errors) / board / plate-grow / pick / plaque-post / plaque-confirm all PASS.
+Shots looked at (scratch, not in git): set rows Fold + iPad stage / focus / pop-up (B1–B6; one set = one row nhẹ→vừa→nặng, names whole, no plaque outside the host; faces stay above the rail like LIVE), iPad Cờ board (frame under the bar, board column wide, no scroll), iPad person panel (Phi tần · Thông tin fits, no scroll).
+Quickcheck (374f645e vs LIVE e4d1082a, --runs 5 interleaved): perf medians new/live render 376/360 · tab 730/668 · buổi 2569/2939 — all inside perfgate.json (render +16 < 100, tab +62 < 120) → PASS; tasks>200 66/84 (report only, lower); the tool's absolute «day life longTasks200 86 > 72» = LIVE's own median 84 (pre-existing, Foreman F perf family); G4 TEXT-HYGIENE 1 runtime «long 124>110 [tinbao] Sang buổi trưa, ngươi vẫn ở Tân Giả khố…» = a random robot-life news line, not this unit (layout code only); old save ok, open 2610 ms 0 errors.
+Laws: 2 (one flat set = one row) ✓ · 9 kit-only ✓ · 10 frame/layout/size ✓ · 11 every kitPick host + every kg82 board + every person card scanned ✓ · 12 Fold + iPad ✓ · 14 KIT.md in place ✓.
+Lander notes (from the author, kept): (1) TOP BAR ONE RULE with review/kit-topbar-r1 — whichever lands second moves j82's padding/max-height into §107; (2) jkpick.js shared with kit-tier-rows-r2 — keep both (setW/setMin + faceW in one KIT_PLAQUE).
