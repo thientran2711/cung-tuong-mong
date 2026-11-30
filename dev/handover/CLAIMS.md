@@ -1011,7 +1011,7 @@ LE-1 (account E lander, OD ~14:30Z throughput) | review/le1-bundle-* | (opening)
 CLAIM LB-1 (Foreman B lander, THROUGHPUT RULING OD 30/11 ~14:30Z: bundle B RV-PASS units → restack on LIVE → quickcheck → READY TO PUSH to MAIN) | review/lb1-* | session_01N1tNP6VmxsKFvgvw4UcDCK | RUNNING | 30/11 15:20Z
 CLAIM kit-look-x (look-up panel ✕ does not close, MAIN 216 15:02Z) | review/kit-look-x | session_01N1tNP3CWJbPmuJ5zZhDiX4 (B-HC-RING-4) | RUNNING | 30/11 15:20Z
 RV-E2-20 (reviewer review/e2-j4-test 5ebeac78c) | reports/e2-j4-test-rv-e2.md | session_01DgYSWoVc2CznSesLkaVMvk (sonnet, Foreman E2 c2) | RUNNING | 30/11 14:46Z
-RV-E2-21 (reviewer review/e2-staff-refill 450e7baf) | reports/e2-staff-refill-rv-e2.md | session_01DgYSWn1SaeMfeGDBZz3gfS (opus, Foreman E2 c2) | RUNNING | 30/11 15:06Z
+RV-E2-21 (reviewer review/e2-staff-refill 450e7baf) | reports/e2-staff-refill-rv-e2.md | session_01DgYSWn1SaeMfeGDBZz3gfS (opus, Foreman E2 c2) | DONE PASS d28fd7502 (archived) | 30/11 15:06Z
 E2-N1-RIVAL-4 (fix RV-E2-19 FAIL 1; item 2 waits kit r5) | review/e2-n1-rival | session_01DgYSWoXB2E6NirvHRKJpTD (opus, Foreman E2 c2) | RUNNING | 30/11 15:21Z
 | CLAIM LC51 bundle (L4 d-accuse-tier + R6 + UI6c) → MOVED TO FOREMAN B kit keeper (MAIN 217 15:20Z; order FOREMAN_B_STATUS 15:55Z). Start point review/lc51-bundle f500fb80 (on LIVE 6d7126ea). UI6c d2257821 ALONE on LIVE 5b9b9830 also conflicts same-line (jdf, jdfv, jfocus, jkpick, jkstage, KIT.md) → with B. LC51 released. | review/lc51-bundle f500fb80 | MAIN 217 → FOREMAN B | session_018GAZk8rXTazEYadLxt5u6i | HANDED TO B | 30/11 15:25Z |
 E2-FINISH (W4 notice-fix-w + W10 ev-decline-2 to RV READY) | review/notice-fix-w + review/ev-decline-2 | session_01DgYSWkTXfGi9j1YSTdbcQN (opus, Foreman E2 c2) | RUNNING | 30/11 15:22Z
@@ -1037,3 +1037,5 @@ RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e
 RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | session_01964izDdwGuPYcfwLjy8bBV (opus, Foreman D) | RUNNING | 30/11 17:45Z
 CLAIM F-TUT tutorial coach loop (lit card off-screen; «Đi tới» when already here) | review/f-tut | session_01UV1SzhPdR1iwqK1tZYJnpG | RUNNING | 30/11 17:55Z
 RV-E2-26 (re-reviewer review/d-evid-door 97ec6aeb, with/after lc51-b, Foreman D area) | reports/d-evid-door-rv4-e2.md | session_01DgYSWoozZCrFs9HihuLJrg (opus, Foreman E2 c3) | DONE PASS 4a3dc3f2 | 30/11 17:54Z
+E2-HOME-GUEST (MAIN 217 18:35Z, owner bug OD 30/11 ~18:30Z: announced visitor + tiếp/không tiếp + guest leaves + guest witness) | review/e2-home-guest | (opening) Foreman E2 c4 | RUNNING | 30/11 18:22Z
+E2-HT-SEEKS (MAIN 217 18:12Z, owner OD 30/11 ~18:10Z: HT comes because he misses her, shared art scene; replaces empTeaCard; on top of e-n17-empday-rv-e2 60ebad77) | review/e2-ht-seeks | (opening) Foreman E2 c4 | RUNNING | 30/11 18:22Z
