@@ -71,12 +71,12 @@ const clear=p=>(STAGE+=' > clear',p).evaluate(()=>{for(const id of ['kroul','klo
     const m=OWN70[hit.k][0];const mk=g=>{let q=null;for(const r of (M70[m].R||[]).concat([null])){j70().pl.forEach(x=>{if(x.a==='me'&&!x.end&&x.st!=='wait')x.end='test'});q=newPlot70(S,hit.v,m,r?r.id:null,'own');if(q&&!q.end)break}if(!q||q.end)return null;q.st='wait';q.pend=0;q.g=g;q.wt=J70CFG.waitMax+1;step70(q);return q};
     const d=mk(1e4);if(d){out.dropWhen=d.pend==='when';out.drop=d.pend==='owndrop'&&/đành bỏ/.test(d.res||'');out.dropRes=(d.res||'').slice(0,160);
      const dc=d.pend==='owndrop'&&mkP('j70',{id:d.id,s:'owndrop'});out.dropCard=!!(dc&&dc.kit&&dc.kit.kind==='result');d.pend=0}
-    const w=mk(5);if(w){out.waryWhen=w.pend==='when';out.waryOut=w.pend||'';out.waryRes=(w.res||'').slice(0,200);w.pend=0}}finally{npcSee70=s0}}
+    const w=mk(5);if(w){out.waryWhen=w.pend==='when';out.waryOut=w.pend||'';out.waryNamed=/sinh nghi/.test(w.res||'');out.waryRes=(w.res||'').slice(-160);w.pend=0}}finally{npcSee70=s0}}
   return out});
  ok('plot: the face names the road that will run (Bày mưu + its odds word at the deed + act-now word + wary risk); an act-now face is unchanged',pl.found&&pl.faceOk&&pl.nowOk!==false,JSON.stringify({parts:pl.faceParts,w1:pl.w1,nowOk:pl.nowOk,now:pl.nowFace,raw:(pl.raw||'').slice(0,120)}));
  ok('plot: one tap = that road (no «Bày mưu» choice card) + a named kit result card whose odds word = the face\'s',pl.found&&!pl.card&&pl.plot&&(pl.lost||pl.resultKit&&/bày mưu/.test(pl.result||'')&&pl.cardW===pl.faceW),JSON.stringify({card:pl.card,plot:pl.plot,qt:pl.qt,lost:pl.lost,faceW:pl.faceW,cardW:pl.cardW,result:pl.result,log:pl.log}));
  ok('plot: a ready plot fires itself (no «Thời cơ ra tay»)',pl.fired&&!pl.when,JSON.stringify({fired:pl.fired,when:pl.when}));
- ok('plot: a wary target is an outcome, never a card (sunk → «Bỏ mưu» result card; else it runs, the result names the guard)',pl.drop&&pl.dropCard&&!pl.dropWhen&&!pl.waryWhen&&(pl.waryOut==='ownres'||pl.waryOut==='owndrop'||/sinh nghi/.test(pl.waryRes||'')),JSON.stringify({drop:pl.dropRes,dropOk:pl.drop,card:pl.dropCard,dw:pl.dropWhen,ww:pl.waryWhen,wary:pl.waryOut,res:pl.waryRes}));
+ ok('plot: a wary target is an outcome, never a card (sunk → «Bỏ mưu» result card; else it runs, the result names the guard)',pl.drop&&pl.dropCard&&!pl.dropWhen&&!pl.waryWhen&&(pl.waryOut==='ownres'||pl.waryOut==='owndrop'||pl.waryNamed),JSON.stringify({drop:pl.dropRes,dropOk:pl.drop,card:pl.dropCard,dw:pl.dropWhen,ww:pl.waryWhen,wary:pl.waryOut,res:pl.waryRes}));
  ok('page errors 0 (Fold)',errs.length===0,errs.join(' | '));
  await p.close();
  }
