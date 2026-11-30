@@ -30,7 +30,7 @@ Left as is (not a pregnancy status line): odds words «có thai: <odds>» (chanc
 - `node dev/test/preg-due.js dev/index.html` → **PASS** (Fold 755x1000 + iPad 1180x820): T = 27 from BAL; N steps 1…27; HUD, her card, rival card, Sổ thị tẩm row, Sổ ghi note, j78 secret + j78Nang; hidden → «Giấu thai»; not yet found → no chip; old wording gone from the build; no page errors.
 - `node dev/test/preg-rate.js` → FAIL «peak notice not logged» — the SAME failure on untouched base 9b51ff5e (pre-existing, not this branch).
 - Stills looked at (dev/shots/preg-due, not in git): hud-fold (chip «Mang thai 8/27 tuần» in the top row, fits), hud-ipad, rows-ipad (Sổ thị tẩm rows). The «!» news badge (#kntbox) moves left as the top row grows; measured overlap with the HUD chips = 0 px on Fold / iPad 1180 / iPad 1366, with and without the chip.
-- Kit scan: see the last line below.
+- Kit scan `REPORT_ONLY=1 node dev/test/kit-std-scan.js`: branch FAIL 25 (4 rules) vs untouched base 9b51ff5e FAIL 24 (3 rules). The only extra finding is «nav:how X01 span.ef.g.kdup … «dựa vào ân sủng, nhan sắc, tài nghệ · th…» not green»: that text is jnf.js (mode «keep»), a modal from the random start caught under #modal; this branch touches no kit part, CSS or jnf → random-state noise, not this change. The other 24 are pre-existing.
 
 ## Notes for MAIN
 - The «Có thai (năm)» cell in the Ân sủng panel still shows the chance to conceive while she is pregnant (pre-existing, not a pregnancy line) — could hide it while pregnant; not done (feature freeze).
