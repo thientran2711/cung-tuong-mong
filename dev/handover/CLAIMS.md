@@ -1067,3 +1067,4 @@ E2-N16-BUILD (OD 30/11 ~21:15Z L2965: build ALL 19 rare card-acts; unit 1 = 12 r
 SS-TAG-A (STORY-SPINE step 7, origins 1–5) | review/ss-tag-a | session_01964izCjnVD8oM1RugtMnqA (opus, Foreman D) | RUNNING | 30/11 21:43Z
 SS-TAG-B (STORY-SPINE step 7, origins 6–9) | review/ss-tag-b | session_01964izD9fB18qoECWiyCjZW (opus, Foreman D) | RUNNING | 30/11 21:43Z
 F-RV7 (reviewer review/f-item-use-b2 5b89f27a) | reports/F-RV7.md | session_01UV1SziRTL7r4yo6b8GTYVW (opus, FOREMAN F c1) | RUNNING | 30/11 21:46Z
+E2-N23 (TASKS_OPEN N23 toilette mock: check first, finish only what is missing) | review/e2-n23-toilette | session_01DgYSWnBqegvTXXmSv5htuM (opus, Foreman E2 c4) | RUNNING | 30/11 21:48Z
