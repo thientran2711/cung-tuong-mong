@@ -197,7 +197,7 @@ function step70(p){const a=pa70(p),t=pt70(p),M=pm70(p);if(!M||!a||!t){p.end="gon
   if(t===S&&!p.kn){const al=liveRivals(true).filter(x=>x!==a&&aff(x,S)>=netTh(x,"than")&&!x.confined&&roll(Math.min(40,6+tc70(x)/5+(r70vis(p)))));if(al.length){const w=pick(al);/* an ally whose own people really saw the tell */p.kn=1;p.ally=w.id;p.kt.push(tellOf70(p,i));p.pend="warn";relAdd(S,w,BAL.eff.j70.step70)}}
   /* her first weeks: a murder plot never lands without one warning */
   if(t===S&&!p.kn&&M.band>=3&&p.pg>=p.need&&S.turn<4){p.kn=1;p.kt.push(tellOf70(p,i));p.pend="seen";p.forced=1}
-  if(p.pg>=p.need){p.st="wait";p.wt=0;if(a===S)p.pend="when"}return}
+  if(p.pg>=p.need){p.st="wait";p.wt=0;/* D-CHAIN CA-D3: her plot waits for its moment by itself (step70 wrapper below), no «Thời cơ ra tay» card */}return}
  if(p.st==="wait"){p.wt++;
   if(a===S){return}/* she chooses the moment herself */
   /* a seen warning not yet shown waits one week so she can answer it */
@@ -295,10 +295,22 @@ function j70Wants(v,k){try{const h=window.ECON_HER;if(h&&v&&h.k===k&&h.t===v.id)
 window.j70Wants=j70Wants;
 (function(){const d0=doAct;doAct=function(i,k){const v=rivals[i];
   /* her own plot: a big act can be done at once (as before) or prepared as a chain */
-  try{if(j70Wants(v,k)){Q.push(start70(v,k));showModal();render();return}}catch(e){console.error(e)}
+  /* D-CHAIN CA-D3 (law 2 «NO MULTI-STEP CHAINS» + OD L2897): her tap on a harm act no longer opens the «Bày mưu» card (Ra tay ngay · 3 routes · 3 twins ·
+     Thôi) as a 2nd step: ONE tap, the game picks for her — a prepared route when it stands a better odds word at the moment of the deed than acting now
+     (and she can pay it and has a free plot), else the act now; the log / result names what she did (route + the moment's odds word). */
+  try{if(j70Wants(v,k)&&j70Auto(v,k)){render();return}}catch(e){console.error(e)}
+  if(j70Wants(v,k)){window.__j70inst=1;try{return d0.apply(this,arguments)}finally{window.__j70inst=0}}
   const r=d0.apply(this,arguments);
   try{if(j70On()&&k==="spy"&&v){const p=j70().pl.find(p=>!p.end&&p.a===v.id&&!p.kn);if(p&&roll(50)){p.kn=1;p.dig=1;p.kt.push(tellOf70(p,p.pg));p.pend=p.t==="me"?"seen":"npc";noteAdd(v.id,`dò la ra: nàng đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}`);log(`Dò la ra: ${v.name} đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}.`)}}}catch(e){console.error(e)}
   return r}})();
+/* D-CHAIN CA-D3: the pick between «act now» and a prepared route (the «Bày mưu» card's own options, PEND.j70start: same costs, needs, odds, go) */
+function j70Auto(v,k){const A=ACT[k];if(!A||!v)return false;const d=mkP("j70start",{v:v.id,k});const O=(d&&d.o)||[];if(!O.length)return false;
+ let o0=100;try{if(A.o)o0=oddsCl(actOdds(S,v,k))}catch(e){}const l0=A.o?oddsLv(o0):99;let best=null,bo=-1;
+ if(canNew70("me",v.id)){for(const x of j70Ladder(S,v,OWN70[k])){const M=M70[x.m];if(!M)continue;const o1=oddsOf70(S,v,M.k,J70CFG.prep+6+(x.r.acc?8:0));const lv=o1==null?99:oddsLv(oddsCl(o1));
+  for(const c of O){if(c.tier!==x.i||!c.go)continue;if((c.need||[]).some(z=>z&&!z.ok))continue;const f=c.fx||{};if(f.bac&&S.bac+f.bac<0)continue;if(f.suc&&(S.suc||0)+f.suc<0)continue;
+   if(lv>bo||(lv===bo&&best&&best.c.twin&&!c.twin))(bo=lv,best={c,o1})}}}
+ if(!best||bo<=l0)return false;
+ apply(best.c.fx||{});best.c.go();try{if(best.o1!=null)log(`Mưu này chờ thời cơ mà ra tay: ${word(oddsCl(best.o1))} (ra tay ngay chỉ ${word(o0)}).`)}catch(e){}return true}
 function start70(v,k){const d=mkP("j70start",{v:v.id,k});return{t:"Bày mưu",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,kit:{kind:"choice",title:"Bày mưu",subject:v,facts:pfacts70(d.t)}}}
 PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const k=pp.k;const o0=A.o?(()=>{try{return oddsCl(actOdds(S,v,k))}catch(e){return null}})():null;const O=[];
  const now=ch70(`${A.n} ngay, không đợi thời cơ`/* WORD-CLEAR #4 */,{p:o0,wt:[G70(A.x&&!/^cần|^lộ/.test(A.x)?A.x:A.n)],lt:[R70("dễ bị lộ, nàng nắm chứng cứ")],k:A.c&&Object.keys(A.c).length?[R70(fmt(A.c))]:[]});now.go=()=>{window.__j70inst=1;try{doAct(rivals.indexOf(v),k)}finally{window.__j70inst=0}};if(o0==null)now.x=`thành: ${G70(A.x||A.n)} · kèm: ${R70("dễ bị lộ")}${A.c&&Object.keys(A.c).length?", "+R70(fmt(A.c)):""}`;/* NB-a: the act card's own line (jsgame sgLine → actLineRaw, target v): every thành / hỏng / bị phát giác number it applies */try{if(typeof sgLine==="function"&&o0!=null){now.x=sgLine(v,k,word(o0),fmt(A.c)||"không tốn bạc");/* W9: the act's own card, shown in full (KIT 6b showOut) like the act list: as a hidden-outcome hint the kit misread it (her «thêm thể diện» from the target's Danh −8, «không tốn bạc» as a gain, the sent maid's «bị đánh chết» as «mất mạng») */now.showOut=true}}catch(e){}O.push(now);
@@ -318,7 +330,10 @@ PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const 
 /* W8: the one amount of «nàng phát giác mưu đang chờ» (the step70 rule below) and the Bày mưu line that prints it (one-core-bind: one reader) */
 function seeEv70(){return BAL.eff.j70.evTop}
 (function(){const s0=step70;step70=function(p){if(p.a==="me"&&p.st==="wait"&&!p.end&&!p.pend){const t=pt70(p);if(!alive70(t)){abandon70(p,"gone");return}p.wt++;if(t!==S&&roll(npcSee70(p))){p.g+=10;if(roll(25))evA(t,S,seeEv70())}
-  if(!inQ70(p)&&(!p.hold||OPP70[p.hold].ok(p,t)||p.wt>=6)){p.hold=null;p.pend="when"}return}return s0.apply(this,arguments)}})();
+  /* D-CHAIN CA-D3: «Thời cơ ra tay» no longer asks every time — the plot fires itself at the first good moment (the same rule as every NPC plotter, law 1:
+     a non-night moment that is open now, else the night after J70CFG.waitMax weeks) and «Mưu đã xong» is the result card of that moment. The card
+     (Ra tay · Đợi · Bỏ mưu) stays ONLY when the target has grown wary (p.g>0: a real new risk, her choice to drop it), once. */
+  if(!inQ70(p)){if(p.g>0&&!p.askW){p.askW=1;p.pend="when";return}const M=pm70(p);const o=M.opp.find(k=>k!=="night"&&OPP70[k].ok(p,t));if(o||p.wt>J70CFG.waitMax){p.hold=null;exec70(p,o||"night")}}return}return s0.apply(this,arguments)}})();
 
 /* ---------- testing helpers (in page) ---------- */
 window.j70Force=function(m,rid,aId,tKey){const M=M70[m];if(!M||!S)return null;const a=aId==null?liveRivals(true).filter(v=>!v.plan)[0]:(aId==="me"?S:RV(aId));const t=tKey==null||tKey==="me"?S:RV(tKey);if(!a||!t)return null;

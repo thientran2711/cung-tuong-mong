@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
-window.CTM_BI={"s":"65684aa1+","t":"2026-11-30T16:25Z","c":"act-card3 FAIL 1 (B-RV-4): the plaque NAME rules (.kfoc-t b: ✓ room, min-height, line clamp, grid, size) also hit the odds word \u003cb> inside …","b":"c9ac7c0f62e6","h":[{"s":"d29dc2a5","t":"2026-11-30T15:14Z","c":"Sang buổi nay nhẹ tay hơn, bàn cờ không còn vẽ lại hai lần mỗi buổi; trên màn bìa máy gập, khung hỏi chọn luôn hiện đủ các lựa chọn, không …"},{"s":"f8271840","t":"2026-11-30T14:27Z","c":"Lời kể đêm nay đúng mùa đúng trời: không còn «mưa xuân» giữa mùa đông, mỗi đêm một sắc trời thật."},{"s":"f6fb083b+","t":"2026-11-30T12:36Z","c":"Đêm phi tần khác được lật thẻ, nàng nay cũng được tranh lại: một lá thẻ mười giây «Tranh sủng · Chặn ngự giá», được mất ghi rõ trước khi ch…"},{"s":"4aeddfa4","t":"2026-11-30T11:20Z","c":"Ngự hoa viên nay có bản đồ riêng từng khu: thấy ai đang ở đâu, làm gì, chạm vào khu để đến gặp họ."},{"s":"92c4e440+","t":"2026-11-30T09:52Z","c":"Nói chuyện với một người nay chỉ còn một bộ ba nút Nhẹ · Vừa · Nặng; mỗi nút ghi rõ mọi khoản phải tốn và được mất trước khi chạm; «Thử lòn…"},{"s":"8416ec48","t":"2026-11-30T09:47Z","c":"Bảng kết quả: mỗi dòng nay giữ trọn tên người và việc, chỉ lược phần lời đồn mở đầu khi chật chỗ."},{"s":"f44228ee+","t":"2026-11-30T06:02Z","c":"Các trò chơi nhỏ phải kéo (cắm hoa, đối, lễ, trị cung, khéo tay, vẽ, hoa điền…) nay chơi được bằng chạm: chạm vật rồi chạm chỗ đặt; mỗi bướ…"},{"s":"7fa03f6e","t":"2026-11-30T06:00Z","c":"Nền phòng và các nơi không còn mất khi tranh tải hụt, tranh tự về lại; bấm «Về phòng» lúc đang có cảnh diễn nay được giữ lại; thẻ kết quả: …"},{"s":"2f501f8d+","t":"2026-11-30T05:14Z","c":"Lúc ngươi đứng yên, tranh phòng và người ở những nơi gần nhất cùng tẩm cung của ngươi được bày sẵn; đi tới đó cảnh hiện ngay hơn."},{"s":"3996759d","t":"2026-11-30T05:14Z","c":"Khay lật thẻ nay ghi rõ đêm nào được lật; thẻ của ngươi không còn biến mất khi đang kỳ nguyệt sự. Dải 10 đêm dưới kết quả đánh dấu đêm đã h…"}]};
+window.CTM_BI=null;
 /* KWAIT — ONE TABLE for every loading / waiting / progress / reconnect line the player sees (owner 17/11 "tranh luân hồi đang bày các thân phận,
    mình đổi cách nói ... văn chương hơn ... hơi hướng cổ trang"; task review/loading-words). Wording per dev/kit/VANPHONG.md: short, literary,
    no %, no English, no tech words (tải, kết nối, mạng, server, build, MB, tệp, bộ nhớ đệm, trình duyệt). The long road to the server is "đường xa".
@@ -27264,7 +27264,11 @@ function evDropInfo(m){if(!m.opts&&m.h){try{log(evTxt(m).slice(0,200))}catch(e){
 /* dry=1 (D13 jspread, during a buổi change): hold / drop the optional cards exactly as at a real show, but mark nothing as shown */
 function evGate(dry){if(typeof kitQClean==="function")kitQClean();/* d-ps-heir: no null card (jnolock) */if(!S||S.dead||window.__e68off||!Q.length||E68LD)return;const sc=evS();const b=bk6(),day=wk();if(sc.day!==day){sc.day=day;sc.dn=0}
  const now=wk();let keepOpt=Q[0]&&Q[0]===EVLAST&&evOptional(Q[0]);const hasMust=Q.some(m=>!evOptional(m)&&!m.__seen);
- for(let i=0;i<Q.length;i++){const m=Q[i];if(m===EVLAST&&i===0)continue;if(!evOptional(m))continue;
+ /* D-CHAIN CA-D4 (law 3 + 6a, chain-audit 3d «hộp bánh: 6 dialogue taps, no choice»): a card ALREADY SHOWN to her (__seen: painted, its dialogue scene
+    played) is never gated again. Live: poisongift played its scene, a card arrived in front of it (reward / Kính sự phòng), and the next gate read the
+    card's OWN template mark (set when it was shown) as «same template too soon» → the card with her defence was deleted (not even held). It now keeps
+    its place and shows when it is in front again (its scene is not replayed: DLGS d.done). Test dev/test/d-chain.js «gate». */
+ for(let i=0;i<Q.length;i++){const m=Q[i];if(m===EVLAST&&i===0)continue;if(m&&m.__seen)continue;if(!evOptional(m))continue;
   const K=evKeys(m);const tl=sc.tpl[K.tpl],kl=sc.key[K.key];
   if((tl!=null&&now-tl<E68S.tpl)||(kl!=null&&now-kl<E68S.key)){Q.splice(i,1);i--;evDropInfo(m);continue}
   const ak=evActorKey(m);
@@ -34539,7 +34543,7 @@ function step70(p){const a=pa70(p),t=pt70(p),M=pm70(p);if(!M||!a||!t){p.end="gon
   if(t===S&&!p.kn){const al=liveRivals(true).filter(x=>x!==a&&aff(x,S)>=netTh(x,"than")&&!x.confined&&roll(Math.min(40,6+tc70(x)/5+(r70vis(p)))));if(al.length){const w=pick(al);/* an ally whose own people really saw the tell */p.kn=1;p.ally=w.id;p.kt.push(tellOf70(p,i));p.pend="warn";relAdd(S,w,BAL.eff.j70.step70)}}
   /* her first weeks: a murder plot never lands without one warning */
   if(t===S&&!p.kn&&M.band>=3&&p.pg>=p.need&&S.turn<4){p.kn=1;p.kt.push(tellOf70(p,i));p.pend="seen";p.forced=1}
-  if(p.pg>=p.need){p.st="wait";p.wt=0;if(a===S)p.pend="when"}return}
+  if(p.pg>=p.need){p.st="wait";p.wt=0;/* D-CHAIN CA-D3: her plot waits for its moment by itself (step70 wrapper below), no «Thời cơ ra tay» card */}return}
  if(p.st==="wait"){p.wt++;
   if(a===S){return}/* she chooses the moment herself */
   /* a seen warning not yet shown waits one week so she can answer it */
@@ -34637,10 +34641,22 @@ function j70Wants(v,k){try{const h=window.ECON_HER;if(h&&v&&h.k===k&&h.t===v.id)
 window.j70Wants=j70Wants;
 (function(){const d0=doAct;doAct=function(i,k){const v=rivals[i];
   /* her own plot: a big act can be done at once (as before) or prepared as a chain */
-  try{if(j70Wants(v,k)){Q.push(start70(v,k));showModal();render();return}}catch(e){console.error(e)}
+  /* D-CHAIN CA-D3 (law 2 «NO MULTI-STEP CHAINS» + OD L2897): her tap on a harm act no longer opens the «Bày mưu» card (Ra tay ngay · 3 routes · 3 twins ·
+     Thôi) as a 2nd step: ONE tap, the game picks for her — a prepared route when it stands a better odds word at the moment of the deed than acting now
+     (and she can pay it and has a free plot), else the act now; the log / result names what she did (route + the moment's odds word). */
+  try{if(j70Wants(v,k)&&j70Auto(v,k)){render();return}}catch(e){console.error(e)}
+  if(j70Wants(v,k)){window.__j70inst=1;try{return d0.apply(this,arguments)}finally{window.__j70inst=0}}
   const r=d0.apply(this,arguments);
   try{if(j70On()&&k==="spy"&&v){const p=j70().pl.find(p=>!p.end&&p.a===v.id&&!p.kn);if(p&&roll(50)){p.kn=1;p.dig=1;p.kt.push(tellOf70(p,p.pg));p.pend=p.t==="me"?"seen":"npc";noteAdd(v.id,`dò la ra: nàng đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}`);log(`Dò la ra: ${v.name} đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}.`)}}}catch(e){console.error(e)}
   return r}})();
+/* D-CHAIN CA-D3: the pick between «act now» and a prepared route (the «Bày mưu» card's own options, PEND.j70start: same costs, needs, odds, go) */
+function j70Auto(v,k){const A=ACT[k];if(!A||!v)return false;const d=mkP("j70start",{v:v.id,k});const O=(d&&d.o)||[];if(!O.length)return false;
+ let o0=100;try{if(A.o)o0=oddsCl(actOdds(S,v,k))}catch(e){}const l0=A.o?oddsLv(o0):99;let best=null,bo=-1;
+ if(canNew70("me",v.id)){for(const x of j70Ladder(S,v,OWN70[k])){const M=M70[x.m];if(!M)continue;const o1=oddsOf70(S,v,M.k,J70CFG.prep+6+(x.r.acc?8:0));const lv=o1==null?99:oddsLv(oddsCl(o1));
+  for(const c of O){if(c.tier!==x.i||!c.go)continue;if((c.need||[]).some(z=>z&&!z.ok))continue;const f=c.fx||{};if(f.bac&&S.bac+f.bac<0)continue;if(f.suc&&(S.suc||0)+f.suc<0)continue;
+   if(lv>bo||(lv===bo&&best&&best.c.twin&&!c.twin))(bo=lv,best={c,o1})}}}
+ if(!best||bo<=l0)return false;
+ apply(best.c.fx||{});best.c.go();try{if(best.o1!=null)log(`Mưu này chờ thời cơ mà ra tay: ${word(oddsCl(best.o1))} (ra tay ngay chỉ ${word(o0)}).`)}catch(e){}return true}
 function start70(v,k){const d=mkP("j70start",{v:v.id,k});return{t:"Bày mưu",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,kit:{kind:"choice",title:"Bày mưu",subject:v,facts:pfacts70(d.t)}}}
 PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const k=pp.k;const o0=A.o?(()=>{try{return oddsCl(actOdds(S,v,k))}catch(e){return null}})():null;const O=[];
  const now=ch70(`${A.n} ngay, không đợi thời cơ`/* WORD-CLEAR #4 */,{p:o0,wt:[G70(A.x&&!/^cần|^lộ/.test(A.x)?A.x:A.n)],lt:[R70("dễ bị lộ, nàng nắm chứng cứ")],k:A.c&&Object.keys(A.c).length?[R70(fmt(A.c))]:[]});now.go=()=>{window.__j70inst=1;try{doAct(rivals.indexOf(v),k)}finally{window.__j70inst=0}};if(o0==null)now.x=`thành: ${G70(A.x||A.n)} · kèm: ${R70("dễ bị lộ")}${A.c&&Object.keys(A.c).length?", "+R70(fmt(A.c)):""}`;/* NB-a: the act card's own line (jsgame sgLine → actLineRaw, target v): every thành / hỏng / bị phát giác number it applies */try{if(typeof sgLine==="function"&&o0!=null){now.x=sgLine(v,k,word(o0),fmt(A.c)||"không tốn bạc");/* W9: the act's own card, shown in full (KIT 6b showOut) like the act list: as a hidden-outcome hint the kit misread it (her «thêm thể diện» from the target's Danh −8, «không tốn bạc» as a gain, the sent maid's «bị đánh chết» as «mất mạng») */now.showOut=true}}catch(e){}O.push(now);
@@ -34660,7 +34676,10 @@ PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const 
 /* W8: the one amount of «nàng phát giác mưu đang chờ» (the step70 rule below) and the Bày mưu line that prints it (one-core-bind: one reader) */
 function seeEv70(){return BAL.eff.j70.evTop}
 (function(){const s0=step70;step70=function(p){if(p.a==="me"&&p.st==="wait"&&!p.end&&!p.pend){const t=pt70(p);if(!alive70(t)){abandon70(p,"gone");return}p.wt++;if(t!==S&&roll(npcSee70(p))){p.g+=10;if(roll(25))evA(t,S,seeEv70())}
-  if(!inQ70(p)&&(!p.hold||OPP70[p.hold].ok(p,t)||p.wt>=6)){p.hold=null;p.pend="when"}return}return s0.apply(this,arguments)}})();
+  /* D-CHAIN CA-D3: «Thời cơ ra tay» no longer asks every time — the plot fires itself at the first good moment (the same rule as every NPC plotter, law 1:
+     a non-night moment that is open now, else the night after J70CFG.waitMax weeks) and «Mưu đã xong» is the result card of that moment. The card
+     (Ra tay · Đợi · Bỏ mưu) stays ONLY when the target has grown wary (p.g>0: a real new risk, her choice to drop it), once. */
+  if(!inQ70(p)){if(p.g>0&&!p.askW){p.askW=1;p.pend="when";return}const M=pm70(p);const o=M.opp.find(k=>k!=="night"&&OPP70[k].ok(p,t));if(o||p.wt>J70CFG.waitMax){p.hold=null;exec70(p,o||"night")}}return}return s0.apply(this,arguments)}})();
 
 /* ---------- testing helpers (in page) ---------- */
 window.j70Force=function(m,rid,aId,tKey){const M=M70[m];if(!M||!S)return null;const a=aId==null?liveRivals(true).filter(v=>!v.plan)[0]:(aId==="me"?S:RV(aId));const t=tKey==null||tKey==="me"?S:RV(tKey);if(!a||!t)return null;
@@ -69619,8 +69638,14 @@ function mockerOf(){try{const L=(typeof liveRivals==="function"?liveRivals(false
 function morningAfter(){const M=S&&S.neMorn;if(!M||S.dead)return;if(M.d===wk())return;S.neMorn=null;const A=BAL.nightEnd.after;
  const ui=!window.__bot&&!(typeof quiet!=="undefined"&&quiet)&&typeof Q!=="undefined";
  if(M.tier==="warm"){apply({danh:A.warmDanh});if(!ui)return;
-  Q.push(neMornCard("warm",null,false));return}
+  /* D-CHAIN (chain-audit whole-group rule 1, law 2 + 3: a card with ONE option whose result is «không đổi gì» is never a screen): the warm morning
+     «Kính sự phòng ghi sổ · Tiếp tục» card → ONE notice (kit §42.2 kitNotice: top-bar «!» + chip + «Tin báo» panel, its own picture) + the log line;
+     the Danh it gives is the same (applied above). neMornCard("warm") stays for a card saved before this change. */
+  try{neMornNote(A.warmDanh)}catch(e){console.error(e);Q.push(neMornCard("warm",null,false))}return}
  if(M.tier==="cold"){apply({danh:A.coldDanh});if(!ui)return;const m=mockerOf();Q.push(neMornCard("cold",m&&m.v||null,!!(m&&m.v&&m.known)))}}
+function neMornNote(d){const line=`Kính sự phòng ghi sổ: ${S.name} hầu giá đêm qua · Danh +${d}`;
+ const text=`Sáng sớm, tổng quản Kính sự phòng đến cung ngươi, mở sổ ghi: “Đêm qua ${(meRankN()?meRankN()+" ":"")}${S.name} hầu giá, Hoàng thượng rất vừa ý.” Cung nữ các cung đã xì xào bàn tán. Danh +${d}.`;
+ log(line);if(typeof kitNotice==="function")kitNotice({id:"neMorn:"+wk(),line,text,pic:"https://ctm-img.victoria-tntt.workers.dev/img/act-tong-quan-ksp-dem-chuyen.webp"});else Q.push(neMornCard("warm",null,false))}
 /* save-unseen-lists r2 (rv r2 FIX 1/3, LAW 11): the morning card is carried as data (j3 rcpReg: tier + the mocker as an id + named); its Danh was
    applied BEFORE the card (and is in the same write), the remake only rebuilds it (no second Danh) */
 const neMornCard=rcpReg("neMorn",(tier,v,named)=>{const A=BAL.nightEnd.after;
@@ -69634,6 +69659,7 @@ return {t:"Lời ra tiếng vào",who,art:"https://ctm-img.victoria-tntt.workers
     {n:"Đáp lại",fx:{suc:A.replySuc},p:BAL.toil.replyWin,hideOut:true,hint:lv=>`đáp khéo thì Danh +, ${KIT_ODDS[oddsLv(BAL.toil.replyWin)]}, hỏng thì nàng ta: oán +`,risk:"có rủi ro",
      go:()=>{if(roll(BAL.toil.replyWin)){apply({danh:BAL.toil.replyDanh});log("Ta đáp lại khéo léo, người nghe gật gù.")}else{if(v){try{relAdd(S,v,BAL.eff.jne.go)}catch(e){}ghenUp(v,2,"bị ngươi đáp lời không nể",S)}log("Ta đáp lại, không khí càng gượng.")}}}]}});
 {const et1=endTurn;endTurn=function(){const r=et1.apply(this,arguments);try{morningAfter()}catch(e){console.error(e)}return r}}
+window.__neMorn={after:morningAfter};/* test handle (dev/test/d-chain.js «ksp»): the morning beat without a whole UI day turn */
 window.kneMorningAfter=morningAfter;
 
 /* ---------- (3) the in-night pillow-talk dialog picture follows the night's tone (owner s8: "Ảnh này là gì mà nhìn như bị ghẻ lạnh vậy") ----------
@@ -69958,9 +69984,32 @@ function tsTalkOpt(a,n,need0){if(!a)return null;const k=talkK(a),run=!!a.run,sur
 function tsTalkL(p){return typeof doorRaw==="function"?doorRaw(p):talkOpts(p)}
 function tsMendL(v){const p=v&&v.queen&&rivals[0]===v?{kind:"hh",ref:v}:{kind:"rival",ref:v};let A=[];try{A=tsTalkL(p)}catch(e){}
  return ["Tạ lỗi","Nhún nhường","Thỉnh an"].map(n=>A.find(a=>a.n===n)).filter(Boolean)}
-function tsOptMend(v){if(!v)return null;const L=tsMendL(v),G=BAL.tsGift;const can0=L.length>0||S.bac>=G.bac;
- return tsOpt({n:`Làm lành với ${tsNm(v)}`,need:can0?[]:[{t:`Bạc ${G.bac} để biếu quà (có ${S.bac})`,ok:false}],duoc:[L.map(a=>a.n).concat(["Biếu quà làm lành"]).join(", ")],kem:[`${tsOanTxt(v)} · ghen ${v.ghen||0}`],
-  later:1,go:()=>{tsOpener();/* an opener: the act it opens shows its own result */tsDil(mkP("tsmend",{v:v.id}),`Làm lành với ${tsNm(v)}`)}})}
+/* D-CHAIN CA-D1 (START_CORE law 2 «NO MULTI-STEP CHAINS», OD 30/11 ~08:05Z; OD L2897 merged buttons keep their outcome variants, the game picks the one
+   MOST USEFUL TO HER now; report dev/handover/reports/d-chain.md): «Làm lành với <người>» was an OPENER — a 2nd card (Tạ lỗi · Nhún nhường · Thỉnh an ·
+   Biếu quà làm lành) whose gift road opened a 3rd card (Lễ bạc · Tác phẩm · Đồ trong rương) and a piece picker = tiers inside tiers. Now ONE tap: the
+   variants are the same real roads (tsMendL talk options with their own odds / khắc / lock, the bạc share BAL.tsGift.bac, a piece worth that share to her
+   by tsGiftWorth); pick = the best odds word she has (a sure gift = the top word), tie → the lighter price (khắc only < a piece worth no more than the
+   bạc share < bạc). The face is the picked road (its own Tốn / Được / Mất + odds, its name first), «ra một trong: …» names the others; the road's own
+   go runs and its own result line names it (law 3). Nothing typed here (law 4). PEND.tsmend stays for a card saved before this change. */
+function tsLvOf(od){return od==null||od>=100?99:oddsLv(oddsCl(Math.round(od)))}
+function tsBest(C){let b=null;for(const c of C){if(!b){b=c;continue}const d=tsLvOf(c.od)-tsLvOf(b.od);if(d>0||(d===0&&c.load<b.load))b=c}return b}
+/* the real roads of «Làm lành» with one person: [{n, o (her option card), od, load}] — only the ones she can take now */
+function tsMendWays(v){const G=BAL.tsGift,out=[];const fg=netForgive(v,S);
+ for(const a of tsMendL(v)){if(/^(Tạ lỗi|Nhún nhường)$/.test(a.n)&&!fg)continue;if(a.lock||!canPay(a)||!can(talkK(a)))continue;
+  const o=tsTalkOpt(a);if(!o||o.tsDis)continue;const sure=!!a.run||a.o==null||a.o>=100;out.push({n:a.n,o,od:sure?100:a.o,load:0})}
+ const P=tsGiftPieces(S,v,null).filter(x=>x.w.ok),pc=P[0];
+ /* her own things stay hers while her purse can pay the share (law 6c): a piece is the road only when the bạc share is out of reach */
+ if(pc&&S.bac<G.bac&&can(G.khac)){const nm=giftName(pc.e);
+  out.push({n:`Biếu ${nm}`,od:100,load:2,o:tsOpt({n:`Biếu ${nm}`,ton:[`${G.khac} khắc`,`${nm} −1 (bán được ${pc.w.bac} bạc)`],duoc:[tsGiftEaseTxt(S,v),"thiện cảm theo món quà, nàng ưa thì thêm"],mat:[],kem:[`thay cho ${G.bac} bạc lễ`],go:()=>tsGiftPieceGo(v,pc.i)})})}
+ if(S.bac>=G.bac)out.push({n:"Lễ bạc",od:100,load:1,o:tsOpt({n:"Lễ bạc",fx:{bac:-G.bac},duoc:[tsGiftEaseTxt(S,v)],kem:[`${G.bac} bạc biếu ${v.name}`],go:()=>tsGiftBacGo([v])})});
+ return out}
+function tsOptMend(v){if(!v)return null;const W=tsMendWays(v);const n=`Làm lành với ${tsNm(v)}`;
+ if(!W.length){const G=BAL.tsGift;return tsOpt({n,need:[{t:`Bạc ${G.bac} để biếu quà (có ${S.bac}), hoặc một món đủ lễ; oán dưới ${netTh(v,"nguoi")} thì tạ lỗi được`,ok:false}],duoc:[`${v.name} bớt oán, bớt ghen`]})}
+ const b=tsBest(W);const rest=W.filter(x=>x!==b).map(x=>x.n);
+ const kem=rest.length?[`ra một trong: ${[b.n].concat(rest).join(", ")} (lần này: ${b.n})`]:[];
+ return Object.assign({},b.o,{n,x:tsXKem(b.n,b.o.x,kem[0]),tsWay:b.n,tsWays:W.map(x=>x.n),tsLater:false})}
+/* the face line: the picked road's name first, then its own line; «ra một trong» joins its «kèm:» piece (one kèm per line) */
+function tsXKem(nm,x,k){x=String(x||"").replace(/^(\s*·\s*)+/,"");if(k)x=/ · kèm: /.test(x)||/^kèm: /.test(x)?x.replace(/(^|· )kèm: /,"$1kèm: "+k+" · "):(x?x+" · ":"")+"kèm: "+k;return [nm,x].filter(Boolean).join(" · ")}
 PEND.tsmend=p=>{const v=RV(p.v);if(!v||v.alive===false||v.out)return null;const G=BAL.tsGift;
  /* Tạ lỗi / Nhún nhường are gạt đi while her oán is at or above her own forgiving line (jnet netForgive, the same check the act runs): said on the card */
  const fg=netForgive(v,S),th=netTh(v,"nguoi");
@@ -69972,8 +70021,12 @@ PEND.tsmend=p=>{const v=RV(p.v);if(!v||v.alive===false||v.out)return null;const 
 /* the patrons (Xin Hoàng hậu che chở / Xin Thái hậu đỡ lời: the same talkOpts options, odds and gates) */
 function tsHelpL(){const A=[];try{if(typeof qOn==="function"&&qOn()&&rivals[0]&&rivals[0]!==S){const h=tsTalkL({kind:"hh",ref:rivals[0]}).find(a=>a.n==="Xin Hoàng hậu che chở");if(h)A.push(h)}}catch(e){}
  try{if(!S.thDead){const t=tsTalkL({kind:"th"}).find(a=>a.n==="Xin Thái hậu đỡ lời");if(t)A.push(t)}}catch(e){}return A}
-function tsOptHelp(){if(tsSrv())return null;const L=tsHelpL();if(!L.length)return null;
- return tsOpt({n:"Nhờ bề trên che chở",need:[{t:L.filter(a=>!a.lock).length?"có người để nhờ":L.map(a=>a.t).join("; "),ok:L.some(a=>!a.lock)}],duoc:[L.map(a=>a.n).join(", ")],later:1,go:()=>{tsOpener();/* an opener: the act it opens shows its own result */tsDil(mkP("tshelp",{}),"Nhờ bề trên che chở")}})}
+/* D-CHAIN (law 2 + 11): «Nhờ bề trên che chở» opened a 2nd card (Xin Hoàng hậu che chở · Xin Thái hậu đỡ lời) → ONE tap: the road with her best odds
+   word now (tie → the first), its own option card (tsTalkOpt: odds, khắc, gates); the face names it, its own result names it. PEND.tshelp stays for a saved card. */
+function tsOptHelp(){if(tsSrv())return null;const L=tsHelpL();if(!L.length)return null;const n="Nhờ bề trên che chở";
+ const W=L.filter(a=>!a.lock&&canPay(a)&&can(talkK(a))).map(a=>({n:a.n,o:tsTalkOpt(a),od:a.run||a.o==null?100:a.o,load:0})).filter(w=>w.o&&!w.o.tsDis);
+ if(!W.length)return tsOpt({n,need:[{t:L.map(a=>a.t||a.n).join("; ")||"chưa có người để nhờ",ok:false}],duoc:[L.map(a=>a.n).join(", ")]});
+ const b=tsBest(W);const k=L.length>1?`ra một trong: ${L.map(a=>a.n).join(", ")} (lần này: ${b.n})`:"";return Object.assign({},b.o,{n,x:tsXKem(b.n,b.o.x,k),tsWay:b.n,tsLater:false})}
 PEND.tshelp=()=>{const L=tsHelpL();if(!L.length)return null;return{t:`<p>Nhờ bề trên đứng ra che chở, kẻ muốn hại ngươi phải dè chừng.</p>`,o:L.map(a=>tsTalkOpt(a)).concat([{n:"Thôi",fx:{}}])}};
 /* Phòng bị: the servants' standing orders (j70, the same dialog as the Kẻ hầu tab) */
 function tsOptDef(){if(typeof def70m!=="function"||typeof j70On!=="function"||!j70On())return null;
@@ -70031,10 +70084,17 @@ function tsGiftPiece(a,v,i){const e=a.inv[i];const w=tsGiftWorth(e,v,a);if(!w.ok
     (same item key / same work), is back in her chest — a second guard beside giveTo.out. */
  const o=giveTo.out;if(o==="back"||o==="refused"||home)return{r,nm,bac:w.bac,kept:true};if(o==="found"||o==="caught")return{r,nm,bac:w.bac,lost:true};const N=tsGiftEase(a,v);return{r,nm,bac:w.bac,N}}
 /* the act card (one card, in the panel and in the warning) */
+/* D-CHAIN (law 2 + 11, same family as «Làm lành»): «Biếu quà làm lành» opened a card of three roads (Lễ bạc · Tác phẩm · Đồ trong rương) and then a
+   piece picker. Now ONE tap: the bạc road (everyone on the list, BAL.tsGift.bac each) when she can pay it — it eases every person; else the piece worth
+   her share that she gives up most cheaply, for the person who resents her most (tsGiftPieces order: enough first, then cheapest). The face names the
+   road; PEND.tsgift / tsgiftpick stay for a saved card. */
 function tsOptGifts(D){const L=tsGiftL(D);if(!L.length)return null;const G=BAL.tsGift,c=L.length*G.bac,x=L[0];
- const nW=tsGiftPieces(S,x.v,"wk").filter(o=>o.w.ok).length,nI=tsGiftPieces(S,x.v,"it").filter(o=>o.w.ok).length;
- return tsOpt({n:"Biếu quà làm lành",need:[{t:`Bạc ${c} (có ${S.bac}), hoặc một tác phẩm hay món đồ đủ lễ`,ok:S.bac>=c||nW+nI>0}],duoc:L.map(y=>tsGiftEaseTxt(S,y.v)),
-  kem:[`trả bằng lễ bạc (${G.bac} bạc mỗi người), hoặc một tác phẩm tự tay làm hay một món trong rương cho ${x.v.name}`],later:1,go:()=>{tsOpener();/* an opener: the act it opens shows its own result */tsDil(mkP("tsgift",{L:L.map(y=>y.v.id)}),"Biếu quà làm lành")}})}
+ const n="Biếu quà làm lành",vs=L.map(y=>y.v);const P=tsGiftPieces(S,x.v,null).filter(o=>o.w.ok),pc=P[0];const ways=["Lễ bạc"].concat(pc?[`Biếu ${giftName(pc.e)}`]:[]);
+ const k=ways.length>1?`ra một trong: ${ways.join(", ")}`:"";
+ if(S.bac>=c){const o=tsOpt({n,fx:{bac:-c},duoc:L.map(y=>tsGiftEaseTxt(S,y.v)),kem:[`${L.length} người, ${G.bac} bạc mỗi người`],go:()=>tsGiftBacGo(vs)});o.x=tsXKem("Lễ bạc",o.x,k?k+" (lần này: Lễ bạc)":"");o.tsWay="Lễ bạc";return o}
+ if(pc&&can(G.khac)){const nm=giftName(pc.e);const o=tsOpt({n,ton:[`${G.khac} khắc`,`${nm} −1 (bán được ${pc.w.bac} bạc)`],duoc:[tsGiftEaseTxt(S,x.v),"thiện cảm theo món quà, nàng ưa thì thêm"],kem:[`thay cho ${G.bac} bạc lễ của ${x.v.name}`],go:()=>tsGiftPieceGo(x.v,pc.i)});
+  o.x=tsXKem(`Biếu ${nm}`,o.x,k?k+` (lần này: Biếu ${nm})`:"");o.tsWay=`Biếu ${nm}`;return o}
+ return tsOpt({n,need:[{t:`Bạc ${c} (có ${S.bac}), hoặc một tác phẩm hay món đồ đủ lễ`,ok:false}],duoc:L.map(y=>tsGiftEaseTxt(S,y.v))})}
 PEND.tsgift=p=>{const L=(p.L||[]).map(RV).filter(v=>v&&v.alive!==false&&!v.out);if(!L.length)return null;const G=BAL.tsGift,c=L.length*G.bac,v=L[0];
  const P=k=>tsGiftPieces(S,v,k).filter(o=>o.w.ok),W=P("wk"),I=P("it");const cheap=A=>A.length?Math.min(...A.map(o=>o.w.bac)):0;
  const piece=(k,n,A,what)=>tsOpt({n,need:[{t:`${what} đủ lễ với ${v.name} (có ${A.length})`,ok:A.length>0}],duoc:[tsGiftEaseTxt(S,v),"thiện cảm theo món quà, nàng ưa thì thêm"],
@@ -70077,7 +70137,9 @@ function tsDangerOmen(){const s=tsS();const D=tsDangerOf(S,true);const st=TS_DW.
 /* save-unseen-lists r4 (LAW 11 / 6c): the card is BUILT by a registered generator (j3 rcpReg) from the warned-of rival only — the step mark (s.dStep)
    is set before it — so it is written into the sổ as {rk,ra} and made again on load (before: a code card a step write left out = lost on reload) */
 const tsWarnCard=rcpReg("tsWarn",xv=>{if(!xv||!S.maid)return null;const D=tsDangerOf(S,true);return tsPanel({t:"Lời cảnh báo",who:pMaid(),h:`<p>${S.maid.name} khẽ thưa: ${kLine("ts:warn",kTP("ts:warn")||TS_WARN,{sp:{srv:"f"},ls:S,t:kToneSt(S.maid,S.maid&&S.maid.name)}).replace(/\{V\}/g,xv.name)}</p>${tsRows([["Nguy hiểm chung",`${D.n} · ${tsDWord(D.n)}`,"r"]])}`,
-  opts:[tsOptMend(xv),tsOptGuard(),tsOptGifts(D),tsOpt({n:"Ghi nhớ, cứ như thường",duoc:[`Sức +${BAL.cv.rest}`],kem:["kẻ muốn hại vẫn rình"],go:()=>apply({suc:BAL.cv.rest})})].filter(Boolean)})});
+  /* D-CHAIN CA-D1: ONE flat set NHẸ «Ghi nhớ, cứ như thường» · VỪA «Làm lành» (one tap, the game picks the road) · NẶNG «Đóng cửa giữ mình»;
+     «Biếu quà làm lành» left this card: its road for this person is a variant of «Làm lành» (the many-person gift stays in the Nguy hiểm chung panel) */
+  opts:[tsOpt({n:"Ghi nhớ, cứ như thường",duoc:[`Sức +${BAL.cv.rest}`],kem:["kẻ muốn hại vẫn rình"],go:()=>apply({suc:BAL.cv.rest})}),tsOptMend(xv),tsOptGuard()].filter(Boolean)})});
 
 /* =============== Ý 5 · NGƯỠNG XÉT PHẨM HIỆN TRƯỚC (promoReqP j8: cùng điều kiện cho mọi phi tần) =============== */
 function tsPromoRows(){const L=promoReqP(S);return L.map(([ok,t])=>[ok?"Đủ":"Thiếu",t,ok?"g":"r"])}
@@ -118521,7 +118583,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="c9ac7c0f62e6";window.CTM_BUILD=BUILD;
+const BUILD="b0c8c9412dff";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
