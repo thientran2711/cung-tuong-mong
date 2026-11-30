@@ -22,7 +22,7 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
   /* h holds n pieces of charge c on t, from a real deed of weight ≥ n (law 6a cap) */
   /* D-EVID-DOOR (OD L2934): the pool also needs its witnesses (Vừa 1 · Nặng 2 + rank plus) — real servants who were there */
   const witG=(h,t,c)=>{const wn=chWitNeed(t,c);if(chWit(h,t,c)>=wn)return;const ids=allServ().filter(s=>s&&s.sid!=null&&!s.out).slice(0,wn).map(s=>"s"+s.sid);for(const id of ids)chSawAdd(t,c,id);chWitS(h,t)[chPool(c)]=ids};
-  const give=(h,t,c,n)=>{for(let i=0;i<Math.max(n,1);i++)deedAdd(t,DK[c],null,1,"việc "+c)/* one real deed per piece: the deed weight is re-read from BAL (jtruth deedSync), so n pieces need n deeds */;try{CHM.clear()}catch(e){}witG(h,t,c)/* witnesses first: a find while witnesses are short goes to a witness (chWitGo) */;evA(h,t,n,c);try{CHM.clear()}catch(e){}return chHave(h,t,c)};
+  const give=(h,t,c,n)=>{for(let i=0;i<Math.max(n,1);i++)deedAdd(t,DK[c],null,1,"việc "+c)/* one real deed per piece: the deed weight is re-read from BAL (jtruth deedSync), so n pieces need n deeds */;try{CHM.clear()}catch(e){}witG(h,t,c)/* witnesses first: a find while witnesses are short goes to a witness (chWitGo) */;evA(h,t,n,c);try{CHM.clear()}catch(e){}return chHave(h,t,c)};window.__give=give;/* E2-EVID-DOOR-2: the real-tap part (below) sets up a Tố giác the same way (n real deeds + the pool's witnesses) */
   const per=2/* D-EVID-DOOR OD L2934: extra pieces raise odds only — the grid still adds +per / +2·per pieces and expects the SAME weight */,O=BAL.charge.tierOrd;
   const expectX=(t,c,n)=>chTier(t,c)/* OD L2934: the pool's own weight whatever the count */;
   const A=L[0],B=L[1],G=L[2];
@@ -108,7 +108,7 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
  if(DIR){await p.evaluate(()=>{Q.length=0;closeModal();const L=liveRivals(true).filter(x=>!x.queen&&!x.out);const v=L[0];v.wrongs=[];v.evc={};v.ev=0;S.evc={};S.out=0;S.rank=3;v.rank=3;
    deedAdd(v,"vp",null,5,"ăn vận vượt phẩm");deedAdd(v,"huydung",L[1],2,`hủy dung ${L[1].name}`);try{CHM.clear()}catch(e){}evA(S,v,5,"vp");evA(S,v,2,"hd");
    try{k61Know(v,"",true,2)}catch(e){}S.met=S.met||{};S.met[v.id]=wk();window.__ev=v;kitEvidencePanel(v)});await sleep(1700);
-  const t=await p.evaluate(()=>(document.querySelector("#modal")||document.body).innerText);const okT=/Phạt:/.test(t)&&/mức (nặng|vừa)|\((nặng|vừa)\)/.test(t);
+  const t=await p.evaluate(()=>(document.querySelector("#modal")||document.body).innerText);/* 3-pool panel (OD L2934): the tier word «Mức Nhẹ / Vừa / Nặng» on every record row */const okT=/Phạt:/.test(t)&&/Mức (Nặng|Vừa)|mức (nặng|vừa)|\((nặng|vừa)\)/.test(t);if(!okT)console.log("panel text:",t.replace(/\s+/g," ").slice(0,600));
   console.log((okT?"PASS ":"FAIL ")+`real tap evidence panel ${W}x${H}: «Phạt:» + weight shown`);if(!okT)fails++;
   await p.screenshot({path:`${DIR}/accuse-tier-evidence-${W}x${H}.png`});
   const sc=await p.evaluate(()=>{const M=document.getElementById("modal");if(!M)return 0;const h=[...M.querySelectorAll("h3,h4,.kpst,.kpsh")].find(e=>/Dùng chứng cứ/i.test(e.textContent||""));if(h){h.scrollIntoView({block:"start"});return 1}return 0});
@@ -116,10 +116,12 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
   await p.evaluate(()=>{const M=document.getElementById("modal");const h=M&&[...M.querySelectorAll("h3,h4,.kpst,.kpsh")][0];if(h)h.scrollIntoView({block:"start"})});await sleep(400);await p.screenshot({path:`${DIR}/accuse-tier-rows-${W}x${H}.png`})}
  if(DIR){/* rv r1 F2 real tap: the Hoàng hậu road miss — a real click on the «Tố giác» card of her evidence panel (j79 data-kevact → evidenceDo → doAct) */
   const road=await p.evaluate(()=>{Q.length=0;closeModal();const L=liveRivals(true).filter(x=>!x.out);for(const x of L)x.queen=false;const Qn=rivals[0];Qn.queen=true;Qn.rank=6;Qn.alive=true;Qn.out=false;const v=L.find(x=>x!==Qn);
-   v.rank=3;v.wrongs=[];v.evc={};v.ev=0;v.punWk=null;S.evc={};S.rank=3;S.out=0;deedAdd(v,"huydung",L[1],3,`hủy dung ${L[1].name}`);try{CHM.clear()}catch(e){}evA(S,v,chNeed(v,"hd"),"hd");
+   v.rank=3;v.wrongs=[];v.evc={};v.ev=0;v.punWk=null;S.evc={};S.rank=3;S.out=0;deedAdd(v,"huydung",L[1],1,`hủy dung ${L[1].name}`);window.__give(S,v,"hd",chNeed(v,"hd"))/* 3 pools: proof is capped to real deeds and Vừa needs its witness (RV-E2-11 #5a) */;
    S.place=whereOf(v)/* she stands with the accused: the act runs now */;try{k61Know(v,"",true,2)}catch(e){}window.__awoff=1;window.__lg0=(S.logs||[]).length;Q.length=0;kitEvidencePanel(v);return chTo(S,v)});
   await sleep(1500);await p.evaluate(()=>{document.querySelectorAll('#kroul,#kroulw,#kload,#kboot,#klife,.kroul,.kmov').forEach(e=>e.remove());window.__r0=Math.random;Math.random=()=>0.999});
-  let clicked=false;try{await p.locator('#modal button.opt',{hasText:'Tố giác'}).first().click({timeout:5000});clicked=true}catch(e){}await sleep(1200);
+  let clicked=false;try{await p.locator('#modal button.opt',{hasText:'Tố giác'}).first().click({timeout:5000});clicked=true}catch(e){}
+  /* the roll is pinned only until the act has logged (a Pixi scene drawn with Math.random pinned at 0.999 threw «r.updateLocalTransform is not a function», RV-E2-11) */
+  for(let k=0;k<24;k++){if(await p.evaluate(()=>(S.logs||[]).length>window.__lg0))break;await sleep(50)}await p.evaluate(()=>{Math.random=window.__r0});await sleep(1200);
   const t2=await p.evaluate(()=>{Math.random=window.__r0;return (S.logs||[]).filter(x=>/tố|bác/.test(x)).map(x=>x.replace(/<[^>]+>/g,"")).join(" ¦ ")});
   /* rv r2-1: the act's own line keeps its TRUE suffix (no «a → b» rise on a stat that fell: Đức / Danh fell on this miss) and the result card has no stray «· mất» item */
   const chk=await p.evaluate(()=>{const L=(S.logs||[]).map(x=>x.replace(/<[^>]+>/g,""));const act=L.find(x=>/bác chứng cứ/.test(x))||"";const rise=[...act.matchAll(/(Đức|Danh) (-?\d+) → (-?\d+)/g)].filter(m=>+m[3]>+m[2]).map(m=>m[0]);
