@@ -132,3 +132,9 @@ badge-hand Fold+iPad ALL PASS (r3 98cc09ee iPad FAIL 4/17) · kit-hand PASS · k
 Scratch (not in git): worktree /home/user/wt/kr4, scripts + shots /home/user/wt/kr4s (probe*.js, clipprobe.js, live.html, liveroot/).
 
 KIT READY: review/kit-tier-rows-r3 e6b7942b (code e5c93297) FOR B-RV-2 / MAIN 216.
+
+### HANDOVER r5 — update 30/11 13:50Z (B-KIT-ROWS-4 rolls; ctx ~40 %)
+- r3 e6b7942b at B-RV-3. B-QC G2 FAIL on 322f3cc3 not reproduced on e5c93297 (FOREMAN_B_STATUS 13:50Z); a perf re-run on e5c93297 is B-RV-3's call (tasks>200 noisy +44 %).
+- KEEPER OK given this seat: ev-speech-r2 56afed28 · ev-speech-r3 17c3d776 (part; story clamp = MAIN ruling) · kit-perf-recalc 68859902 (restack + gates before KIT READY) · kit-act-card3-rvb1-fix 6e91168c (merge note jkpick/jfocus vs r3).
+- NEXT KEEPER OK requests will come from kit hands B-KIT-FLIP session_01N1tNP3rjD81XawpkEyUpRM (kitHand flip + ✓ centred bottom on every plaque / Bàn bài + front odds bar) and B-KIT-TALK session_01N1tNP2MvKuKS8UCc5tJiX5 (dialogue log bubbles, Bàn bài in dialogue scene, AP01 frame removal, border scan); B-KIT-PERF (kit-perf-recalc KIT READY). Both FLIP / TALK touch jkhand / jkpick that r3 also changes → ask them to base on e6b7942b or union.
+- Scratch helpers (not in git, lost with this container): /home/user/wt/kr4s/probe2.js (hand geometry LIVE vs branch), clipprobe.js (kit-hand-clip with PM dump, DV=fold|ipadAir).
