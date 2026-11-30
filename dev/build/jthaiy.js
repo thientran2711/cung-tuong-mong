@@ -113,7 +113,7 @@ function req(road,paid){const self=road==="self";if(!paid){if(why(road))return""
  const w=wksPreg();
  if(w>=3&&!lie){F.preg=1;findPreg()}
  else if(w===2&&!lie&&roll(T().early+(tr?T().earlyTrust:0))){F.preg=1;findPreg()}
- else if(w>=2&&lie){S.pregDisc=Math.max(S.pregDisc||0,wk()+2);P.push(`<p class="past">Thái y nói chưa thấy hỉ mạch.</p>`)}
+ else if(w>=2&&lie){S.pregDisc=Math.max(S.pregDisc||0,wk()+2);P.push(`<p class="past">Thái y ấp úng nói chưa thấy hỉ mạch, mắt cứ lảng đi.</p>`)/* PREG-SEQ: never a bare «chưa có thai» after conception: the lie shows a sign */}
  else if(w===2||lateHint())P.push(`<p class="past">Mạch hơi hoạt, thái y chưa dám chắc; nên đợi ít hôm rồi bắt mạch lại.</p>`);
  else if(!S.preg)P.push(`<p class="past">Chưa có hỉ mạch.</p>`);
  if(!tr)P.push(`<p class="past">Mạch án được ghi vào sổ Thái y viện.</p>`);
@@ -140,7 +140,7 @@ window.thyCardLines=function(){if(!S)return[];const z=thy();const L=[];const r=z
   /* Hỏi chuyện: a physician who likes her tells her a rival's mạch án */
   if(k==="ty"&&a==="hoi"&&S&&!S.dead&&!Q.length&&can(2)&&doc()){const c=doc();const me=c.af.me||0;
    if(me>=T().askAf&&npcWhy("thyTell",{p:c,me},()=>roll(oddsCl(T().askBase+me/2)))){/* npc-purpose G2c: he tells because he likes her */const L=liveRivals(true).filter(v=>rv(v)&&((v.preg&&v.hidden)||(illOf(v)&&!illKnown(v))));const v=npwPick(L,x=>1+Math.max(0,-((c.af||{})[x.id]||0)));/* npc-purpose G2c: he tells on the one he likes least */
-    if(v){spend(2);c.af.me=me+1;let t;if(v.preg&&v.hidden){t=`${v.name} đang mang thai, còn giấu`;noteAdd(v.id,"thái y kể: nàng ta đang mang thai, còn giấu")}else{v.ill.known=true;t=`${v.name} mắc ${ILL[v.ill.k].n.toLowerCase()}`;noteAdd(v.id,`thái y kể: nàng ta mắc ${ILL[v.ill.k].n.toLowerCase()}`)}
+    if(v){spend(2);c.af.me=me+1;let t;if(v.preg&&v.hidden){t=`${v.name} ${pregTxt(v,true).toLowerCase()}`;noteAdd(v.id,`thái y kể: nàng ta ${pregTxt(v,true).toLowerCase()}`)/* PREG-DUE short form «Giấu thai N/T tuần» */}else{v.ill.known=true;t=`${v.name} mắc ${ILL[v.ill.k].n.toLowerCase()}`;noteAdd(v.id,`thái y kể: nàng ta mắc ${ILL[v.ill.k].n.toLowerCase()}`)}
      log(`${c.name} hạ giọng kể mạch án: ${t}.`);render();return}}}
   return c0.apply(this,arguments)};window.courtAct=courtAct})();
 /* the place Thái y viện: her own road from the physician there (she is already there: Sức only) */
