@@ -60,8 +60,39 @@ Source: a LIVE a2e40e74 code sweep (file:line below; the main refs were spot-che
 
 **My rec for sếp:** the 7 ★ rows (1, 3, 6, 8, 11, 12, 14). They are the rare doors with the clearest real-life «chance» feel, and none touches the rank path. #14 overlaps a phase-1 THỦ card, so sếp may drop it.
 
-## 3. Build + tests
-(being filled)
+## 3. Build + tests (WIP, stopped by Foreman E STOP ORDER 30/11 ~05:46Z)
+Branch **review/e-n15-phuc 93325180** (from LIVE main a2e40e74). This is source only: the root index.html is not rebuilt; the merger runs dev/site/build_site.sh.
+- NEW dev/build/jcard.js (appended last in the assemble.py list). What it does:
+  - `BAL.cd` holds every number; `CDC` is the catalogue of 15 cards; `CD_START` holds the 9 identity starters and `CD_NPC` the 2 NPC starters, 6 grade points each.
+  - `cdOf` builds a deck lazily, so old saves load and old lives get their starter.
+  - `cdBonus` lives inside `odA`: her CÔNG / THỜI CƠ cards add bậc, and the target's THỦ / ÂN TÌNH cards remove bậc. The same function serves the player and NPCs (law 1).
+  - The `runAct` wrapper spends the cards that changed a roll and names them in the result.
+  - HỘ MỆNH: `Có người đổi chén` hooks Hạ độc / Hạ độc dần through an `aRoll` veto, and the act goes down its own exposed road. `Miễn tử kim bài` hooks `deathSentence` and turns it into the mercy road, using the same BAL.eff.j8 keys.
+  - Other hooks: `bestow` (earn chance), `q72DebtAdd` (Ân tình cards follow the nợ ân ledger, and fade when the debt is gone), `monthTick` (season draw every 3 months).
+  - Kho bài is a kit Q modal with kitChips rows and Mang theo / Cất options.
+- j19.js: HUD chip «Bài · N trên tay» (the existing `c()` chip); one tap opens Kho bài.
+- NEW dev/test/card-deck.test.js → **ALL OK**. It covers: all starters = 6 points; first hand; every card's acts exist; Vu oan odds 11 → 37 with «Tai mắt trong cung nàng»; an NPC's Vu oan against her 42 → 16 with «Thái hậu đang thương»; the Thái hậu card dims at low S.th; Một lần gone / Thường trực back at season; đổi chén saves the NPC holder; kim bài keeps her alive; ban thưởng card; Ân tình 2 owed → 2 cards → fade; Kho bài + HUD chip; old save without S.cd loads; save/load round trip. 0 page errors.
+- dev/test/shown-odds.test.js (I touched odA): exit 0, «1/12 shown==rolled; page errors 0». NOT compared with main's own count yet.
+- NOT DONE (stopped):
+  - The 36-month real play run that counts the cards NPCs play on her. I killed it at the stop order. In a direct call, NPC «Hạ độc» on her through runAct returned "" (the econ road wrapper), so the NPC→her path in real play still has to be proven.
+  - Shots at Fold 755×1000 + iPad 1180×820 (script ready in my scratch).
+  - act-audit / find-ability re-run.
+  - The KIT / ART request lines (below, not yet written to the B / C STATUS files).
 
-## 4. KIT REQUESTs
-(being filled)
+## 4. KIT REQUESTs (to write at END of FOREMAN_B_STATUS) / ART REQUEST (FOREMAN_C_STATUS)
+- KIT REQUEST card face: the «thẻ lụa» look, a grade frame tone ngà · bạc · vàng · ngọc, a family mark, and the tag Một lần / Thường trực.
+- KIT REQUEST season-draw hand on kitHand (no flip).
+- KIT REQUEST stage-left icon slot for Kho bài. The HUD chip stands in until then.
+- KIT REQUEST Kho bài grid + 10-slot carry picker.
+- KIT REQUEST act chip «Bài: <tên> · Có cơ → Vững» on act / option faces. Today only the odds word moves.
+- ART REQUEST (Foreman C): the Kho bài icon; card grade frames if the kit face needs art.
+
+## HANDOVER
+- Done: N16 list (§2, FOR MAIN 213 line in MAIN_STATUS); before→after table (§1); deck phase 1 code + unit test, pushed review/e-n15-phuc 93325180.
+- Left, in order:
+  1. Prove the NPC→her card path in real play: run a 36-month loop counting kwside «Lá «…» của ngươi» lines. If 0, hook the econ road path in the poison f0 wrapper («if(!a||a===S||ECON_RB)»).
+  2. Compare the shown-odds count with main.
+  3. Fold + iPad shots of the chip, Kho bài and the draw card.
+  4. Write the KIT / ART request lines.
+  5. RV READY.
+- Open rulings for MAIN: the on-screen name (plan §0.1; the screen says «Bài» for now) and «Tuyệt» (applied as a road change, not a sure win).
