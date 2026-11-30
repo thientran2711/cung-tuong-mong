@@ -972,3 +972,4 @@ E2-STAFF-REFILL (RV-E2-3 follow-up: NPC household refill + pool exit) | review/e
 RV-E2-14 (reviewer review/e2-simplify-b a9b03c55) | reports/e2-simplify-b-rv-e2.md | session_01DgYSWpsBpqgFy4JCeogRoQ (opus, Foreman E2) | DONE PASS d457c91e | 30/11 08:54Z
 B-KIT-ROWS-3 (kit keeper r3: rolled dialog option face Bại/Kèm + receiver cards rcvCard/RCVJ face + staff speaker portrait + r2 fix items; after r3: KIT_REQUESTS L173 Kho bài card face) | review/kit-tier-rows-r3 | session_01N1tNP4m5ukwGqaRkJ82HfM | RUNNING | 30/11 09:43Z
 E2-NOTICE-FIX-4 (fix RV-E2-12 FAIL, helping Foreman D) | review/d-notice-fix | session_01DgYSWok2SNjjpfd41vrBSc (opus, Foreman E2) | RUNNING | 30/11 09:41Z
+E2-ODDS-WORD (RV-E2-14 F1 chanceW → word() + F2 look-alike) | review/e2-odds-word | session_01DgYSWpJT4u3pEn6Lircten (sonnet, Foreman E2) | RUNNING | 30/11 09:56Z
