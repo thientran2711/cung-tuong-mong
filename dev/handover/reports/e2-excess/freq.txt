@@ -1,0 +1,120 @@
+## F7: palace months 9 ((1, 4)..(1, 12)), weeks 26
+  layer openings / month: {'#modal': 26.8, '#rtoast': 14.3, '.kbk.art-cover': 3.8, '.kmov.kcf': 3.4, '#kg82': 2.8, '.kne.kne-beat': 2.1, '#kmrew': 1.8, '#kpop': 1.0, '.kfoc.kfoc-kv1': 0.7, '#kneov': 0.4, '.kscn.kri': 0.3, '#ktut': 0.2}
+  modal+panel card tags / month: {'VIỆC': 13.6, 'BÁO': 3.4, 'TIN': 3.0, 'LUẬT': 2.6, 'ĐIỀU': 1.9, 'MẬT': 0.9, 'KẾT': 0.8, 'LỊCH': 0.3, 'BAN': 0.2, 'ĐÊM': 0.1}
+  log/month 99.2  news/month 142.2  kitNotice/month 25.4
+  minigames total 19 per month 2.11 {'mua': 9, 'hat': 9, 'theu': 1}
+  top repeated cards (count over life):
+     21 | TIN Tin trong cung buổi này Th
+     12 | VIỆC Kính sự phòng ✕ Đêm ngày 
+     9 | VIỆC Kỳ nguyệt sự Cung nữ thân
+     8 | MẬT BÁO Kính sự phòng báo tin 
+     7 | VIỆC Kính sự phòng ✕ Đêm mồng 
+     6 | VIỆC Kính sự phòng ✕ Thái giám
+     6 | TIN Tin trong cung · tổng kết 
+     4 | VIỆC Phụ tuyến · Tân quân lập 
+     4 | BÁO Xét phẩm cuối tháng · Quý 
+     3 | LUẬT Sắc ✕ LÀ GÌ SẮC Nhan sắc.
+     3 | KẾT QUẢ Xong việc: Đi một nơi 
+     3 | ĐIỀU Tâm trạng · Ta Hiện nay: 
+     3 | VIỆC Kính sự phòng ghi sổ Thái
+     3 | VIỆC Đêm thị tẩm Hoàng thượng 
+     2 | LUẬT Tai mắt ✕ Thường tại Phươ
+     2 | ĐIỀU Chương # · Sơ nhập cung m
+     2 | VIỆC Thái hậu triệu Thái hậu m
+     2 | ĐIỀU Cách làm Thái hậu AI Ở ĐÂ
+  top news lines:
+     22 | [Khương Hoán Khê] steal Khương Hoán Khê 
+     14 | [Cao Lan Âm] steal Cao Lan Âm sai người 
+     14 | [Vu Tịnh Dung] netGhet Vu Tịnh Dung từ n
+     12 | [Tôn Thanh Từ] ky Nghe nói Tôn Thanh Từ 
+     12 | [Thẩm Tử Đàn] ky Nghe nói Thẩm Tử Đàn gặ
+     12 | [Kiều Nhã Như] ky Nghe nói Kiều Nhã Như 
+     12 | [Cao Lan Âm] ky Nghe nói Cao Lan Âm gặp 
+     12 | [Chung Ngọc Huyền] ky Nghe nói Chung Ngọ
+  top kitNotice:
+     152 | Có tin đang chờ · xong việc đa
+     41 | Đủ chứng cứ tố giác Khương Hoá
+     9 | Đủ chứng cứ tố giác Kiều Nhã N
+     3 | Tôn Thanh Từ sai người sang: C
+     2 | Quế Nhi đã đi nghe ngóng, về k
+     2 | Quế Nhi đã về: có tin báo.
+## I11: palace months 17 ((1, 4)..(2, 8)), weeks 49
+  layer openings / month: {'#modal': 25.7, '#rtoast': 12.5, '.kbk.art-cover': 3.2, '.kne.kne-beat': 2.7, '.kmov.kcf': 2.6, '#kg82': 2.1, '#kmrew': 1.3, '.kscn.kri': 0.6, '#kpop': 0.5, '.kscn.kring': 0.4, '.kfoc.kfoc-kv2': 0.4, '#ktut': 0.2}
+  modal+panel card tags / month: {'VIỆC': 12.2, 'LUẬT': 3.9, 'TIN': 3.6, 'BÁO': 3.3, 'ĐIỀU': 1.4, 'LỊCH': 0.5, 'CHỨNG': 0.4, 'KẾT': 0.2, 'MẬT': 0.2, 'ĐÊM': 0.1}
+  log/month 92.5  news/month 101.6  kitNotice/month 22.6
+  minigames total 30 per month 1.76 {'hat': 15, 'mua': 13, 'td_ngon': 1, 'td_dung': 1}
+  top repeated cards (count over life):
+     46 | TIN Tin trong cung buổi này Th
+     18 | VIỆC Kính sự phòng ✕ Đêm ngày 
+     15 | VIỆC Kỳ nguyệt sự Cung nữ thân
+     15 | TIN Tin trong cung · tổng kết 
+     12 | LUẬT Tai mắt ✕ Thường tại Mạnh
+     11 | ĐIỀU Tâm trạng · Ta Hiện nay: 
+     10 | VIỆC Kính sự phòng ✕ Đêm mồng 
+     8 | LUẬT Bạc ✕ Thường tại Mạnh Tha
+     7 | VIỆC Phụ tuyến · Tân quân lập 
+     7 | LUẬT Ân tình (đêm) ✕ Thường tạ
+     7 | LUẬT Ân thưởng ✕ Thường tại Mạ
+     5 | LUẬT Lật thẻ: Rất thấp ✕ Thườn
+     5 | BÁO Xét phẩm cuối tháng · Quý 
+     4 | LUẬT Có thai (năm): Không có ✕
+     4 | VIỆC Có người bán tin Nhập Họa
+     4 | LUẬT Bổng lộc ✕ Bổng lộc phát 
+     4 | LUẬT Có thai (năm): Rất thấp ✕
+     4 | CHỨNG CỨ Chứng cứ về Thuần quý
+  top news lines:
+     44 | [Nghiêm Hàm Hương] steal Nghiêm Hàm Hươn
+     25 | [Lư Ngọc Huyền] steal Lư Ngọc Huyền định
+     24 | [Lưu Linh Vận] steal Lưu Linh Vận định g
+     23 | [Lưu Linh Vận] ky Nghe nói Lưu Linh Vận 
+     22 | [Lương Tử Yên] ky Nghe nói Lương Tử Yên 
+     22 | [Tiết Yên La] ky Nghe nói Tiết Yên La gặ
+     21 | [Lôi Tinh Diêu] ky Nghe nói Lôi Tinh Diê
+     20 | [Chung Tịnh Nghi] ky Nghe nói Chung Tịnh
+  top kitNotice:
+     205 | Có tin đang chờ · xong việc đa
+     72 | Đủ chứng cứ tố giác Vân Uyển Đ
+     28 | Đủ chứng cứ tố giác Lư Ngọc Hu
+     12 | Lư Ngọc Huyền sai người sang: 
+     7 | Lạc Mai đã về: có tin báo.
+     7 | Hạnh Nhi đã về: có tin báo.
+## I13: palace months 15 ((1, 4)..(2, 6)), weeks 43
+  layer openings / month: {'#modal': 24.3, '#rtoast': 12.3, '.kbk.art-cover': 3.3, '#kg82': 2.8, '.kmov.kcf': 2.7, '.kne.kne-beat': 2.5, '#kmrew': 1.3, '#kpop': 0.7, '.kfoc.kfoc-kv2': 0.5, '#kneov': 0.3, '.kmov.ktrv-ov': 0.3, '.kscn.kri': 0.2}
+  modal+panel card tags / month: {'VIỆC': 11.4, 'BÁO': 3.7, 'LUẬT': 3.3, 'TIN': 3.1, 'ĐIỀU': 1.6, 'MẬT': 0.5, 'LỊCH': 0.4, 'KẾT': 0.4, 'BAN': 0.1, 'CHỨNG': 0.1}
+  log/month 92.3  news/month 112.6  kitNotice/month 18.4
+  minigames total 31 per month 2.07 {'hat': 9, 'mua': 21, 'dauho': 1}
+  top repeated cards (count over life):
+     38 | TIN Tin trong cung buổi này Th
+     22 | VIỆC Kính sự phòng ✕ Đêm ngày 
+     11 | VIỆC Kỳ nguyệt sự Cung nữ thân
+     8 | TIN Tin trong cung · tổng kết 
+     7 | VIỆC Phụ tuyến · Tân quân lập 
+     7 | VIỆC Kính sự phòng ✕ Đêm mồng 
+     7 | MẬT BÁO Kính sự phòng báo tin 
+     5 | LUẬT Bổng lộc ✕ Bổng lộc phát 
+     5 | VIỆC Nghỉ ngơi ✕ Thường tại Bà
+     4 | ĐIỀU Tâm trạng · Ta Hiện nay: 
+     4 | LUẬT Có thai (năm): Rất thấp ✕
+     4 | LUẬT Sắc ✕ LÀ GÌ SẮC Nhan sắc.
+     4 | LUẬT Bạc ✕ Thường tại Bành Mộn
+     4 | LUẬT Ân tình (đêm) ✕ Thường tạ
+     3 | VIỆC Một ánh mắt Thái y Vu Tri
+     3 | VIỆC Việc của kẻ hầu Cung nữ n
+     3 | ĐIỀU Tin chờ người sai đi ✕ Cu
+     3 | LUẬT Ân thưởng ✕ Thường tại Bà
+  top news lines:
+     33 | [Nhan Ngọc Dao] steal Nhan Ngọc Dao định
+     21 | [Chung Cẩm Sắt] ky Nghe nói Chung Cẩm Sắ
+     20 | [Nam Cung Trầm Bích] ky Nghe nói Nam Cun
+     19 | [Hạ Thanh Diên] ky Nghe nói Hạ Thanh Diê
+     19 | [Khương Hàn Tuyết] ky Nghe nói Khương Hà
+     19 | [Thẩm Hàm Yên] ky Nghe nói Thẩm Hàm Yên 
+     18 | [Thôi Chiêu Hoa] ky Nghe nói Thôi Chiêu 
+     18 | [Hách Thanh Ca] ky Nghe nói Hách Thanh C
+  top kitNotice:
+     189 | Có tin đang chờ · xong việc đa
+     45 | Đủ chứng cứ tố giác Bành Nghi 
+     5 | Yên Chi đã đi đến Nội vụ phủ đ
+     5 | Yên Chi đã về: có tin báo.
+     4 | Thôi Chiêu Hoa sai người sang:
+     3 | Nhan Ngọc Dao sai người sang: 

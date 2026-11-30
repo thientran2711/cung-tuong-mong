@@ -1,0 +1,131 @@
+{
+ "dev": "fold",
+ "stage": {
+  "vuon": {
+   "at": "vuon",
+   "people": 0,
+   "clip": [],
+   "overlap": 0
+  },
+  "thu": {
+   "at": "thu",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "dtd": {
+   "at": "dtd",
+   "people": 0,
+   "clip": [],
+   "overlap": 0
+  },
+  "tn": {
+   "at": "tn",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "r1": {
+   "at": "r1",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "r2": {
+   "at": "r2",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "r3": {
+   "at": "r3",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "r4": {
+   "at": "r4",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "r5": {
+   "at": "r5",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "tyv": {
+   "at": "tyv",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "ksp": {
+   "at": "ksp",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "lc": {
+   "at": "lc",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "cnh": {
+   "at": "cnh",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "tgk": {
+   "at": "tgk",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "ttp": {
+   "at": "ttp",
+   "people": 0,
+   "clip": [],
+   "overlap": 0
+  },
+  "acs": {
+   "at": "acs",
+   "people": 0,
+   "clip": [],
+   "overlap": 0
+  },
+  "dc": {
+   "at": "dc",
+   "people": 0,
+   "clip": [],
+   "overlap": 0
+  },
+  "nth": {
+   "at": "nth",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "pd": {
+   "at": "pd",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "nvp": {
+   "at": "nvp",
+   "people": 1,
+   "clip": [],
+   "overlap": 0
+  },
+  "dtv": {
+   "at": "dtv",
+   "people": 0,
+   "clip": [],
+   "overlap": 0
+  }
+ }
+}

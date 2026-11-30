@@ -1,0 +1,394 @@
+{
+ "dev": "fold",
+ "tabs": {
+  "Hành sự": {
+   "ok": 0,
+   "cur": "modal",
+   "top": {
+    "groups": {},
+    "sel": [],
+    "len": 3667,
+    "tap": 0
+   }
+  },
+  "Dư đồ": {
+   "ok": 1,
+   "cur": "BUTTON",
+   "top": {
+    "groups": {
+     ".": [
+      "−",
+      "+",
+      "ⓘ Ra vào",
+      "Danh sách"
+     ],
+     ".mapw.kmready": [
+      "Nội vụMua bán6 bóng",
+      "Hoàng tử sởvắng",
+      "Đông lục cungNhà ta · Ta + 17 ",
+      "Tây lục cung18 bóng",
+      "Ty sở9 bóng",
+      "Ngự hoa viên2 bóng",
+      "Đức Thọ cung!5 bóng",
+      "Trường Môn viện1 bóng",
+      "Đông cung",
+      "Phật đường1 bóng"
+     ],
+     "#krail.krail": [
+      "",
+      "",
+      "",
+      "7Cung nhân",
+      "2Chí tôn"
+     ],
+     ".k3p.kas": [
+      "Tai mắt0",
+      "Có thai (năm)Vừa",
+      "Lật thẻCao",
+      "Ân tình (đêm)0",
+      "Số lần ân thưởng0",
+      "Bổng lộcsau 3 tuần"
+     ],
+     ".k3p.k3py": [
+      "Nguy hiểm chung0"
+     ]
+    },
+    "sel": [],
+    "len": 821,
+    "tap": 26
+   }
+  },
+  "Hậu cung": {
+   "ok": 1,
+   "cur": "BUTTON",
+   "top": {
+    "groups": {
+     ".ksub": [
+      "Chí tôn",
+      "Phi tần",
+      "Nam nhân",
+      "Cung nhân"
+     ],
+     ".pgf": [
+      "Hoàng thượng",
+      "Thái hậu"
+     ],
+     ".pctabs.kppt": [
+      "Thông tin",
+      "Giao tình"
+     ],
+     ".kppbtns": [
+      "Tìm gặpCần Chính điện · Rất vữ"
+     ]
+    },
+    "sel": [
+     "Chí tôn",
+     "Hoàng thượng",
+     "Thông tin"
+    ],
+    "len": 830,
+    "tap": 11
+   }
+  },
+  "Giao tình": {
+   "ok": 1,
+   "cur": "BUTTON",
+   "top": {
+    "groups": {
+     ".ksub": [
+      "Ân oán",
+      "Phe phái"
+     ],
+     ".krelrow": [
+      "Hoàng hậuTa▾",
+      "⇄",
+      "Hoàng thượng▾"
+     ]
+    },
+    "sel": [
+     "Ân oán"
+    ],
+    "len": 102,
+    "tap": 5
+   }
+  },
+  "Hoàng tự": {
+   "ok": 1,
+   "cur": "BUTTON",
+   "top": {
+    "groups": {
+     ".ksub": [
+      "Con của ta",
+      "Kế vị",
+      "Hoàng tự trong cung",
+      "Hôn sự",
+      "Quý tộc kén rể · kén dâu"
+     ]
+    },
+    "sel": [
+     "Con của ta"
+    ],
+    "len": 326,
+    "tap": 5
+   }
+  },
+  "Tư trang": {
+   "ok": 1,
+   "cur": "BUTTON",
+   "top": {
+    "groups": {
+     ".ksub.kinvsub": [
+      "Túi đồ",
+      "Thú cưng",
+      "Thư nhà",
+      "Việc"
+     ],
+     ".pctabs.kcattabs": [
+      "Tất cả 98",
+      "Trang sức 22",
+      "Y phục 9",
+      "Vải vóc 13",
+      "Thuốc men 6",
+      "Hương liệu 7",
+      "Lễ vật 0",
+      "Thư từ 0",
+      "Tác phẩm 0",
+      "Dấu ấn 8",
+      "Tạp vật 33"
+     ]
+    },
+    "sel": [
+     "Túi đồ",
+     "Tất cả 98"
+    ],
+    "len": 2134,
+    "tap": 82
+   }
+  },
+  "Tài nghệ": {
+   "ok": 1,
+   "cur": "BUTTON",
+   "top": {
+    "groups": {
+     ".pctabs.kcattabs": [
+      "Tứ đức",
+      "Cầm kỳ thi họa",
+      "Vũ · Y · Nữ công",
+      "Tác phẩm"
+     ],
+     ".ksechr": [
+      "ⓘ luật Đức",
+      "ⓘ Bảng tài nghệ"
+     ],
+     ".kskills.ktn-grid": [
+      "Công · Nữ côngCông · Nữ côngBậ",
+      "Dung · Dung nghiDung · Dung ng",
+      "Ngôn · Lời nóiNgôn · Lời nóiBậ",
+      "Hạnh · Đức hạnhHạnh · Đức hạnh"
+     ]
+    },
+    "sel": [
+     "Tứ đức"
+    ],
+    "len": 273,
+    "tap": 10
+   }
+  },
+  "Mệnh truyện": {
+   "ok": 1,
+   "cur": "BUTTON",
+   "top": {
+    "groups": {
+     ".ksub": [
+      "Mệnh truyện",
+      "Việc nhờ",
+      "Sổ ghi"
+     ],
+     ".pctabs.kcattabs": [
+      "Chương này",
+      "Sắc phong",
+      "Đã qua 0",
+      "Triều cục",
+      "Tâm nguyện"
+     ],
+     ".kslw": [
+      "Mục lục"
+     ],
+     ".chapgo": [
+      "Đi làm: Hành sự"
+     ]
+    },
+    "sel": [
+     "Mệnh truyện",
+     "Chương này"
+    ],
+    "len": 709,
+    "tap": 13
+   }
+  },
+  "Hành sự#2": {
+   "ok": 1,
+   "cur": "BUTTON",
+   "top": {
+    "groups": {
+     ".pctabs.kcattabs": [
+      "Tất cả 15/15",
+      "Giao thiệp 2/2",
+      "Nghỉ ngơi 3/3",
+      "Học tập · Tài nghệ 2/2",
+      "Lễ nghi 3/3",
+      "Mưu kế 3/3",
+      "Y dược 1/1",
+      "Buôn bán 1/1"
+     ],
+     ".cards": [
+      "Giao thiệpGiao thiệpĐiểm trang",
+      "Nghỉ ngơiNghỉ ngơiNghỉ ngơiRất",
+      "Giao thiệpGiao thiệpTrò chuyện"
+     ]
+    },
+    "sel": [
+     "Tất cả 15/15"
+    ],
+    "len": 3735,
+    "tap": 12
+   }
+  },
+  "Dư đồ#2": {
+   "ok": 1,
+   "cur": "BUTTON",
+   "top": {
+    "groups": {
+     ".": [
+      "−",
+      "+",
+      "ⓘ Ra vào",
+      "Danh sách"
+     ],
+     ".mapw.kmready": [
+      "Nội vụMua bán6 bóng",
+      "Hoàng tử sởvắng",
+      "Đông lục cungNhà ta · Ta + 17 ",
+      "Tây lục cung18 bóng",
+      "Ty sở9 bóng",
+      "Ngự hoa viên2 bóng",
+      "Đức Thọ cung!5 bóng",
+      "Trường Môn viện1 bóng",
+      "Đông cung",
+      "Phật đường1 bóng"
+     ],
+     "#krail.krail": [
+      "",
+      "",
+      "",
+      "7Cung nhân",
+      "2Chí tôn"
+     ],
+     ".k3p.kas": [
+      "Tai mắt0",
+      "Có thai (năm)Vừa",
+      "Lật thẻCao",
+      "Ân tình (đêm)0",
+      "Số lần ân thưởng0",
+      "Bổng lộcsau 3 tuần"
+     ],
+     ".k3p.k3py": [
+      "Nguy hiểm chung0"
+     ]
+    },
+    "sel": [],
+    "len": 821,
+    "tap": 26
+   }
+  },
+  "Hậu cung#2": {
+   "ok": 1,
+   "cur": "BUTTON",
+   "top": {
+    "groups": {
+     ".ksub": [
+      "Chí tôn",
+      "Phi tần",
+      "Nam nhân",
+      "Cung nhân"
+     ],
+     ".pgf": [
+      "Hoàng thượng",
+      "Thái hậu"
+     ],
+     ".pctabs.kppt": [
+      "Thông tin",
+      "Giao tình"
+     ],
+     ".kppbtns": [
+      "Tìm gặpCần Chính điện · Rất vữ"
+     ]
+    },
+    "sel": [
+     "Chí tôn",
+     "Hoàng thượng",
+     "Thông tin"
+    ],
+    "len": 830,
+    "tap": 11
+   }
+  },
+  "Giao tình#2": {
+   "ok": 1,
+   "cur": "BUTTON",
+   "top": {
+    "groups": {
+     ".ksub": [
+      "Ân oán",
+      "Phe phái"
+     ],
+     ".krelrow": [
+      "Hoàng hậuTa▾",
+      "⇄",
+      "Hoàng thượng▾"
+     ]
+    },
+    "sel": [
+     "Ân oán"
+    ],
+    "len": 102,
+    "tap": 5
+   }
+  }
+ },
+ "main": [
+  {
+   "t": "Hành sự",
+   "k": "act"
+  },
+  {
+   "t": "Dư đồ",
+   "k": "go"
+  },
+  {
+   "t": "Hậu cung",
+   "k": "court"
+  },
+  {
+   "t": "Giao tình",
+   "k": "rel"
+  },
+  {
+   "t": "Hoàng tự",
+   "k": "kid"
+  },
+  {
+   "t": "Tư trang",
+   "k": "inv"
+  },
+  {
+   "t": "Tài nghệ",
+   "k": "art"
+  },
+  {
+   "t": "Mệnh truyện",
+   "k": "story"
+  }
+ ],
+ "errs": []
+}
