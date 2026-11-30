@@ -18,9 +18,9 @@ window.PROMO_SET=1;
 Object.assign(BAL,{promo:{
  /* THE household table (one core, review/staff-root; owner 17/11 04:48Z "phẩm thấp nhất chỉ có 1 cung nữ hoặc 1 thái giám", OD:L1155 ceiling):
     [maids incl. the personal (close) maid, eunuchs] per consort rank 0..7, for her AND every NPC consort (j10 capOf / hhHas read it; cold palace = row 0).
-    Owner final OD 30/11 ~05:50Z (canon overwrite of OD 18/11 ~02:15Z; review/staff-cap-2): Đáp ứng 1+0 · Thường tại 2+0 · Quý nhân 2+0 · Tần 2+1 ·
+    Owner final OD 30/11 ~05:50Z + ~06:25Z «Thường tại cũng là một người hầu thôi.» (canon overwrite of OD 18/11 ~02:15Z; review/staff-cap-2): Đáp ứng 1+0 · Thường tại 1+0 · Quý nhân 2+0 · Tần 2+1 ·
     Phi 2+1 · Quý phi 3+1 · Hoàng quý phi 3+2 · Hoàng hậu 4+2. Eunuchs start at Tần. */
- cap:[[1,0],[2,0],[2,0],[2,1],[2,1],[3,1],[3,2],[4,2]],
+ cap:[[1,0],[1,0],[2,0],[2,1],[2,1],[3,1],[3,2],[4,2]],
  /* gap[r] = months a consort at rank r waits since her last decree before the next (j8 promoGap; was typed r<3?3:3+(r-2)*2 = [3,3,3,5,7,9,11,13]).
     PACE-SPEED (owner OD 26/11 ~19:10Z (A): shorter at the seat-free low ranks ≤ Quý nhân; (D): the high ranks harder): */
  gap:[2,2,3,4,6,8,10,12],/* high ranks [5,7,9,11] → [4,6,8,10] (MAIN 164 ruling 26/11 ~22:25Z: the gap was the #2 stall) */

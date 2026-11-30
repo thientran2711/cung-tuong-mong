@@ -21,7 +21,7 @@ const T=[];const ok=(c,n,x)=>T.push([c?'PASS':'FAIL',n,x==null?'':String(x).slic
   told(){const L=[];for(const q of Q){if(!q)continue;const txt=((q.h||'')+' '+JSON.stringify((q.kit&&q.kit.facts)||[])).replace(/<[^>]+>/g,'');if(q.t==="Nội vụ phủ điều người")L.push({kind:q.kit?q.kit.kind:'legacy',txt})}return L}}});
  /* 1. the table */
  const t1=await p.evaluate(()=>({cap:BAL.promo.cap,th:BAL.promo.capTh,nd:BAL.promo.capNd}));
- ok(JSON.stringify(t1.cap)==='[[1,0],[2,0],[2,0],[2,1],[2,1],[3,1],[3,2],[4,2]]'&&JSON.stringify(t1.th)==='[4,2]'&&JSON.stringify(t1.nd)==='[4,3]','BAL.promo.cap = owner table OD 30/11 (Tần/Phi 2+1, QP 3+1, HQP 3+2, HH 4+2); Thái hậu 4+2; Nữ đế 4+3',JSON.stringify(t1));
+ ok(JSON.stringify(t1.cap)==='[[1,0],[1,0],[2,0],[2,1],[2,1],[3,1],[3,2],[4,2]]'&&JSON.stringify(t1.th)==='[4,2]'&&JSON.stringify(t1.nd)==='[4,3]','BAL.promo.cap = owner table OD 30/11 (TT 1+0, Tần/Phi 2+1, QP 3+1, HQP 3+2, HH 4+2); Thái hậu 4+2; Nữ đế 4+3',JSON.stringify(t1));
  const t1b=await p.evaluate(()=>{__T.fresh('muoi');const out=[];for(let r=0;r<8;r++){S.rank=r;out.push(capLaw(capOf(S)))}
   S.rank=2;render();const tab=typeof staffTabHTML==='function'?staffTabHTML().replace(/<[^>]+>/g,' '):'';return{out,tab:(tab.match(/Kẻ hầu:[^·]*·[^ ]* *[^ ]* thái giám/)||[''])[0]}});
  ok(/Quý nhân theo lệ giữ 2 cung nữ .*không có thái giám/.test(t1b.out[2])&&/Tần theo lệ giữ 2 cung nữ .*, 1 thái giám/.test(t1b.out[3])&&/Hoàng hậu theo lệ giữ 4 cung nữ .*, 2 thái giám/.test(t1b.out[7])&&!/%/.test(t1b.out.join('')),'printed law per rank reads the table (capLaw), VANPHONG (no %)',t1b.out.join(' | '));
