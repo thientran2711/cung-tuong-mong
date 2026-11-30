@@ -1033,7 +1033,7 @@ CLAIM per-origin start stats L1485 (ORDER MAIN 213 05:42Z, re-confirmed MAIN 216
 CLAIM L7 bundle-z perf (TASKS_OPEN OWNER SPLIT row F) | review/f-l7 | session_01UV1Szkm56MiNf8rCvcoiAN | RUNNING | 30/11 17:27Z
 CLAIM F-KHOST3 host-cover khideout options never dealt («Xử trí» s22r b22 + Nghỉ ngơi/Bắt mạch/Tin báo subfamily) | review/f-khost3 | session_01UV1SzkYqdRSfebv79e4Cde | RUNNING | 30/11 17:28Z
 RV-D-2 (BIG reviewer review/ev-choice3 5f95c72e) | review/ev-choice3-rvd | session_01964izGMDXfWxwDzc92shBp (opus, Foreman D) | DONE FAIL 1..4 (merge cee422ff), archived | 30/11 17:40Z
-RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e2.md | session_01DgYSWoD4rMgUhq2PvA1qv7 (opus, Foreman E2 c3) | RUNNING | 30/11 17:31Z
+RV-E2-25 (reviewer review/e2-fest-budget 96002abe) | reports/e2-fest-budget-rv-e2.md | session_01DgYSWoD4rMgUhq2PvA1qv7 (opus, Foreman E2 c3) | DONE PASS 129d98dd (archived) | 30/11 17:31Z
 RV-D-3 (BIG reviewer review/d-chain 734b2c22 delta) | review/d-chain-rvd | session_01964izDdwGuPYcfwLjy8bBV (opus, Foreman D) | DONE FAIL 1..4 (merge 370b7aaa1), archived | 30/11 17:45Z
 CLAIM F-TUT tutorial coach loop (lit card off-screen; «Đi tới» when already here) | review/f-tut | session_01UV1SzhPdR1iwqK1tZYJnpG | RUNNING | 30/11 17:55Z
 RV-E2-26 (re-reviewer review/d-evid-door 97ec6aeb, with/after lc51-b, Foreman D area) | reports/d-evid-door-rv4-e2.md | session_01DgYSWoozZCrFs9HihuLJrg (opus, Foreman E2 c3) | DONE PASS 4a3dc3f2 | 30/11 17:54Z
