@@ -31,3 +31,10 @@ Base: one commit on review/kit-talk-at ad8ae6d4 (LAND READY by B-RV-5) → lands
 | quickcheck 394dd92e --runs 5 | CORE GATES PASS (hooks 18) · old save ok · perf medians new/live render 362/366, tab 694/673, buổi 2472/2786, tasks>200 78/90 (new better) · day-life ceiling 72 crossed in 3 runs = the box (LIVE median 90 > 72 too) |
 | laws | 4: no number · 9/11: kit part, one rule for every talk scene · 10: no text over text · KIT.md §95.7 line written |
 Nit (not a FAIL): on Fold the lower half of the dimmed speech box still shows under the log's bottom edge — not text over text, reads as a layer behind.
+
+## REVIEW 3 — review/kit-hand-mount-lg 7c17fbed (keeper B-KIT-ROWS-6/7; TEST-ONLY on review/lb1-7 b55f1027)
+KIT CHECK: no kit part touched (dev/test/kit-hand-mount.js + new shared dev/test/lib/life-settled.js); index.html / sw.js / dev/build identical to lb1-7 (git diff empty) → no quickcheck needed (nothing the player runs changed; lb1-7's own qc stands).
+### VERDICT: ★ PASS — LAND READY review/kit-hand-mount-lg 7c17fbed (with / right after lb1-7)
+- The wait is a real-player wait, not a mask: it waits only while the life gate cover is up (LIFE.on / #klife, a loading cover a person cannot tap through), quiet 1.5 s, cap 60 s; on timeout the taps still run and FAIL if the cover stays → a stuck gate is still caught.
+- My runs on 7c17fbed (Fold + iPad): new test KIT-HAND-MOUNT PASS; the OLD test on the same build also PASS on my box (the lb1-7 FAIL 2 = cover timing on a loaded box, not reproduced) → the helper removes a flake only.
+- Law 11: the helper is shared (lib/) for every test that taps right after start(); look-family-scan in kit-look-x2 waits the same way inline — suggest it requires lib/life-settled.js next time (one harness wait), nit.
