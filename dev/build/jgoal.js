@@ -49,15 +49,32 @@ function kitGoalNow(){if(typeof S==="undefined"||!S||S.dead)return null;const C=
  let step="";if(C.kind==="ms"){const nx=C.steps.find(x=>!x.ok);step=nx?nx.t:"sắp xong"}else step=plain(C.next||C.g);
  return{road:C.road||road(),C,kicker:`Chương ${C.n}`,title:C.t,goal:C.g,step,next:nextSteps(C)}}
 /* ---------- "Đi làm": open the tab, ring the act card with the guide's spotlight (kitCoach, jtut) when it is on screen ---------- */
+/* F-TUT (s22 #ktut loop, law 3 + law 11): a goal «Đi tới / Đi làm» that lights a thing on the board waits until no card is left over the board
+   (Q empty: the cards still queued are shown to her first), never lights under a dialog; kitGoalFree(fn) = the ONE wait, shared with jglink (walk / shop / Dư đồ). */
+function kitGoalFree(fn,t0){try{t0=t0||Date.now();if(!S||S.dead)return;if(typeof Q!=="undefined"&&Q.length){if(Date.now()-t0<120000)setTimeout(()=>kitGoalFree(fn,t0),350);return}fn()}catch(e){console.error("goal free",e)}}
+window.kitGoalFree=kitGoalFree;
 function goWhere(x){try{if(!x||!x.tab)return;const b=document.querySelector(`#tabs [data-tab="${x.tab}"]`);
  /* tapping the tab that is already open sends a phone back to the room (jk3), so only tap another tab */
  const open=tab===x.tab&&!document.querySelector(".game.k3home")&&!!document.querySelector("#panel")&&!!document.querySelector("#panel").getClientRects().length;
  if(!open){if(b&&b.offsetParent)b.click();else{tab=x.tab;if(typeof render==="function")render()}}
  if(!x.act)return;/* the panel re-renders: the ring follows the card by a finder, not a node */
- const find=()=>[...document.querySelectorAll("#panel button.ka")].find(e=>e.offsetParent&&x.act.test(((e.querySelector(".kan")||e).textContent||"").trim()))||null;
- setTimeout(()=>{try{const c=find();if(!c)return;c.scrollIntoView({block:"center"});
-  if(typeof kitCoach==="function")setTimeout(()=>{kitCoach({title:x.t,sub:"Mệnh truyện · việc kế",html:`<p>Thẻ đang sáng là việc này. Chạm vào thẻ để làm.</p>`,target:find,pad:4,interact:true,btns:[{k:"ok",t:"Đã hiểu"}],on(){kitCoachOff()}});
-   const off=e=>{if(e.target.closest&&e.target.closest("#panel button.ka")){document.removeEventListener("click",off,true);try{kitCoachOff()}catch(x){}}};document.addEventListener("click",off,true)},300)}catch(e){}},450)}catch(e){console.error("goal go",e)}}
+ const vis=e=>!!e&&e.offsetParent!==null&&e.getClientRects().length>0;
+ const dis=e=>!!e&&(e.disabled||e.classList.contains("kdis"));
+ /* «Thỉnh an Thái hậu hoặc Hoàng hậu»: of the cards that match, the one she can do now first */
+ const find=()=>{const L=[...document.querySelectorAll("#panel button.ka")].filter(e=>vis(e)&&x.act.test(((e.querySelector(".kan")||e).textContent||"").trim()));return L.find(e=>!dis(e))||L[0]||null};
+ /* a lit card she cannot do now: its own unmet needs (data-kneed, the card's «Cần» row) */
+ const why=e=>{try{const N=JSON.parse(decodeURIComponent(e.dataset.kneed||"[]"));return N.filter(n=>!n.ok).map(n=>String(n.t||"").trim()).filter(Boolean).join(", ")}catch(x){return""}};
+ const tn=()=>{try{return (typeof road8Name==="function"&&road8Name(x.tab))||(b&&b.textContent.trim())||x.tab}catch(e){return x.tab}};
+ setTimeout(()=>kitGoalFree(()=>{try{if(tab!==x.tab)return;/* she went elsewhere meanwhile */
+  let c=find();if(!c){const all=document.querySelector("#panel .kcattabs .pct, #panel .kcattabs button");if(all&&!all.classList.contains("on")&&/^Tất cả/.test(all.textContent.trim())){all.click()}}
+  setTimeout(()=>{try{c=find();if(c)c.scrollIntoView({block:"center"});
+   if(typeof kitCoach!=="function")return;
+   /* the card is not on the board now (its hours / its need not met): say so, no ring, the ✕-free coach closes on «Đã hiểu» */
+   const miss=`<p>Lúc này ${esc(tn())} chưa có thẻ việc này: chưa tới buổi, hoặc chưa đủ điều kiện.</p>`;
+   const say=m=>{const e=find();if(m||!e)return miss;if(!dis(e))return `<p>Thẻ đang sáng là việc này. Chạm vào thẻ để làm.</p>`;const w=why(e);return `<p>Thẻ đang sáng là việc này, nhưng lúc này chưa làm được${w?`: cần ${esc(w)}`:""}.</p>`};
+   const no=c&&dis(c);
+   setTimeout(()=>{kitCoach({title:x.t,sub:"Mệnh truyện · việc kế",html:say(!c),say,target:c?find:null,pad:4,interact:!!c&&!no,btns:[{k:"ok",t:"Đã hiểu"}],on(){kitCoachOff()}});
+    if(c){const off=e=>{if(e.target.closest&&e.target.closest("#panel button.ka")){document.removeEventListener("click",off,true);try{kitCoachOff()}catch(x){}}};document.addEventListener("click",off,true)}},300)}catch(e){console.error("goal go",e)}},c?0:350)}catch(e){console.error("goal go",e)}}),450)}catch(e){console.error("goal go",e)}}
 /* ---------- chapter detail (kit panel, event frame) ---------- */
 function art(){try{return{src:typeof kitOriginWide==="function"?kitOriginWide(S.origin.k):kitOriginArt(S.origin.k),label:road()}}catch(e){return null}}
 function nextRows(N){return N.map((x,i)=>[`Việc ${i+1}`,`<b>${esc(x.t)}</b><br><span class="past">${esc(x.why)} · chạm: ${esc(x.where)}</span>`,""])}

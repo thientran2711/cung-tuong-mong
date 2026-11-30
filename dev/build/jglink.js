@@ -52,26 +52,39 @@ function questOf(t){try{const m=S&&S.st&&S.st.ms;const L=m&&typeof tq14Todo==="f
 /* ---------- (1) the link on every open goal line (kitChecks is the ONE checklist of the goal family) ----------
    r2b (MAIN 161 KIT READY §6.2l): the link + the «Cách làm» panel are the KIT part kitGoalLink / kitHowPanel (jopic); this file only gives the DATA
    (glTarget → how = {who, where, hours, cost, note, go, goK}); no private panel or link look is left here (law 9). */
+/* the player's name of a tab (road8Name is empty off the 8-button road: then the tab button's own label; never the inner key «act») */
+function tabLabel(k){try{const n=typeof road8Name==="function"&&road8Name(k);if(n)return n;const b=document.querySelector(`#tabs [data-tab="${k}"]`);if(b){const l=(b.dataset.l0||b.textContent||"").trim();if(l)return l}}catch(e){}return k}
 function glSpec(T){const W=T.who;const k=T.k;const H=k?hours(k):{h:"",why:""};const kh=k?walkK(k):0;
  const note=[];if(W&&W.does)note.push(`${W.p&&W.p.name?W.p.name+" ":""}đang ${W.does}`);if(H.why)note.push(`lúc này: ${H.why}`);
- if(T.tab&&!k){let tn=T.tab;try{tn=(typeof road8Name==="function"&&road8Name(T.tab))||T.tab}catch(e){}note.push(`chỗ bấm: ${tn}${T.card?` › thẻ ${T.card}`:""}`)}if(T.why)note.push(T.why);
+ if(T.tab&&!k){const tn=tabLabel(T.tab);note.push(`chỗ bấm: ${tn}${T.card?` › thẻ ${T.card}`:""}`)}if(T.why)note.push(T.why);
  const cost=[k&&k!==S.place?`đường đi ${kh} khắc`:"",T.cost||""].filter(Boolean).join(" · ");
  /* who: his real record (S.court.ped, named + face from day one) so the kit draws his painting; th / hh / emp: their own person objects */
  const who=W&&W.p?(W.p.kind==="peddler"?(S.court&&S.court.ped)||W.p.name:(W.p.ref||W.p)):undefined;
  /* navigation leaves the info frames she opened it from (the chapter detail under «Cách làm»), so the walk / shop / tab can open */
- const closeInfo=()=>{try{for(let i=Q.length-1;i>=0;i--)if(Q[i]&&Q[i].kit&&Q[i].kit.kind==="info")Q.splice(i,1);showModal()}catch(e){}};
- let go=null,goK=null;
- if(k&&k!==S.place){go=()=>{closeInfo();setTimeout(()=>glGo(T),60)};goK=kh}
- else if(k&&W&&W.sell)go=()=>{closeInfo();setTimeout(()=>glShop(),60)};
- else if(T.tab&&typeof kitGoalGo==="function")go=()=>{closeInfo();setTimeout(()=>kitGoalGo({tab:T.tab,act:T.act,t:T.t}),80)};
+ /* F-TUT: + the read-only card the link sat in (a «Xong việc» result card: no choice in it) is left the way her ✕ leaves it (closeModal runs its onClose);
+    the walk / shop / ring then waits for the board to be free (jgoal kitGoalFree): before, glGo / glShop returned silently and the ring lit a card under that card */
+ const closeInfo=()=>{try{for(let i=Q.length-1;i>=0;i--)if(Q[i]&&Q[i].kit&&Q[i].kit.kind==="info")Q.splice(i,1);
+   const G=window.KGL;const src=G&&G.src;if(G)G.src=null;const ro=m=>!(m.opts||[]).some(o=>!o.nav);
+   if(src&&Q[0]===src&&ro(src)&&typeof closeModal==="function")closeModal();else if(src&&Q.indexOf(src)>0&&ro(src)&&!src.onClose)Q.splice(Q.indexOf(src),1);
+   showModal()}catch(e){}};
+ const free=fn=>typeof kitGoalFree==="function"?kitGoalFree(fn):fn();
+ let go=null,goK=null,goN="",goX="";const here=!!k&&k===S.place;
+ if(k&&k!==S.place){go=()=>{closeInfo();setTimeout(()=>free(()=>glGo(T)),60)};goK=kh}
+ else if(k&&W&&W.sell){go=()=>{closeInfo();setTimeout(()=>free(()=>glShop()),60)};goN="Xem hàng";goX=`tốn: không · được: xem hàng${W.p&&W.p.name?" của "+W.p.name:""}`}
+ else if(T.tab&&typeof kitGoalGo==="function"){go=()=>{closeInfo();setTimeout(()=>kitGoalGo({tab:T.tab,act:T.act,t:T.t}),80)};
+  /* not a walk (she is already here, or the goal is a tab): the button says what the tap really does (law 3) — opens the tab, with the act card lit when there is one */
+  const tn=tabLabel(T.tab);if(T.act){goN="Tới thẻ việc";goX=`tốn: không · được: mở ${tn}, thẻ việc này sáng lên`}else{goN=`Mở ${tn}`;goX=`tốn: không · được: mở ${tn}`}}
  /* «Xem Dư đồ» (kit §6.2l how.map, ed3b8ad9): the Dư đồ tab with the place (or the zone tag holding it) ringed by the kit guide ring (jtut kitCoach) */
- const map=k&&k!==S.place?()=>{closeInfo();setTimeout(()=>glMap(T),60)}:null;
- return {who,where:k||"",hours:H.h,cost,note:note.join(". "),go,goK,map}}
+ const map=k&&k!==S.place?()=>{closeInfo();setTimeout(()=>free(()=>glMap(T)),60)}:null;
+ return {who,where:k||"",hours:H.h,cost,note:note.join(". "),go,goK,map,here,goN,goX}}
 function glMap(T){try{if(!S||S.dead)return;const b=document.querySelector('#tabs [data-tab="go"]');if(typeof tab!=="undefined"&&tab!=="go"){if(b&&b.offsetParent)b.click();else{tab="go";render()}}
  const find=()=>document.querySelector(`#panel .mspot[data-go="${T.k}"]`)||[...document.querySelectorAll("#panel .mspot.mzone")].find(z=>(" "+(z.dataset.mzk||"")+" ").includes(" "+T.k+" "))||null;
  setTimeout(()=>{const el=find();if(!el||typeof kitCoach!=="function")return;const w=T.who&&T.who.p?`<p>${esc(T.who.p.name)} ở đây: ${esc(T.who.does||"")}.</p>`:"";
   kitCoach({title:placeName(T.k),sub:"Cách làm · nơi cần đến",html:`${w}<p>Chạm vào nơi đang sáng để đi tới.</p>`,target:find,pad:4,interact:true,btns:[{k:"ok",t:"Đã hiểu"}],on(){kitCoachOff()}});
   const off=e=>{if(e.target.closest&&e.target.closest("#panel .mspot")){document.removeEventListener("click",off,true);try{kitCoachOff()}catch(x){}}};document.addEventListener("click",off,true)},420)}catch(e){console.error("glink map",e)}}
+/* F-TUT: a link whose entry is gone (a card restored from the sổ after a reload keeps its html, the registry KGL.m is memory-only):
+   rebuilt from its own words, the same way the line was linked (questOf / isGoalLine → glTarget → glSpec) */
+window.kitGoalLinkMiss=function(el){try{if(!S||S.dead)return null;const t=plain(el&&el.textContent);if(!t)return null;const q=questOf(t);if(!q&&!isGoalLine(t))return null;const T=glTarget(t,q);return T?glSpec(T):null}catch(e){return null}};
 function glWrap(html,q){const T=glTarget(html,q);if(!T||typeof kitGoalLink!=="function")return html;return kitGoalLink(html,glSpec(T))}
 window.glWrap=glWrap;window.glHow=T=>typeof kitHowPanel==="function"?kitHowPanel(glSpec(T)):null;
 if(typeof kitChecks==="function"){const c0=kitChecks;kitChecks=function(list){try{if(Array.isArray(list)&&S&&!S.dead&&S.st)list=list.map(x=>{if(!Array.isArray(x)||x[0]||!x[1]||/data-kglink=/.test(x[1]))return x;

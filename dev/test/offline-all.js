@@ -54,11 +54,11 @@ if(require.main===module)(async()=>{mkRoot();const srv=await server();const b=aw
  let s=await A(g);ok(s.st==='idle'&&s.total===0,'boot: nothing planned until Thiết lập is opened',s);
  await openOpt(g);await sleep(1500);s=await A(g);
  ok(s.left===37&&s.total>2e6,"plan: left = all files not yet cached (3 core came in at entry)",s);
- let t=await rowText(g);ok(/Chơi offline/i.test(t)&&/Tải hết để chơi offline/i.test(t)&&/Còn 37 tranh/.test(t),'row: kit row + button «Tải hết để chơi offline», still to fetch in words',t);
+ let t=await rowText(g);ok(/Chơi lúc đường xa đứt/i.test(t)&&/Thỉnh đủ tranh để chơi lúc đường xa đứt/i.test(t)&&/Còn 37 tranh/.test(t),'row: kit row + button «Thỉnh đủ tranh để chơi lúc đường xa đứt», still to fetch in words',t);
  await shot(p,'ipad-row-idle');
- await openPanel(g);{const pe=await g.evaluate(()=>KLOAD.all.panelErr);if(pe)console.log('PANELERR',pe.slice(0,400))};t=await panelText(g);ok(/Tải hết để chơi offline/i.test(t)&&/Còn phải tải/i.test(t)&&/Chỗ trống trong máy/i.test(t)&&/Nên dùng Wi-Fi/.test(t)&&/Bắt đầu tải/.test(t),'panel: size in words + free room + Wi-Fi note + Bắt đầu tải',t.slice(0,900));
+ await openPanel(g);{const pe=await g.evaluate(()=>KLOAD.all.panelErr);if(pe)console.log('PANELERR',pe.slice(0,400))};t=await panelText(g);ok(/Thỉnh đủ tranh để chơi lúc đường xa đứt/i.test(t)&&/Còn phải thỉnh/i.test(t)&&/Chỗ trống trong máy/i.test(t)&&/Nên thỉnh lúc đường xa vững/.test(t)&&/Bắt đầu thỉnh/.test(t),'panel: size in words + free room + đường-xa-vững note + Bắt đầu thỉnh',t.slice(0,900));
  ok(!/%/.test(t),'panel: no %');await shot(p,'ipad-panel-idle');
- srv.delay=150;await clickOpt(g,'Bắt đầu tải');await sleep(900);s=await A(g);ok(s.st==='run','run: started',s);
+ srv.delay=150;await clickOpt(g,'Bắt đầu thỉnh');await sleep(900);s=await A(g);ok(s.st==='run','run: started',s);
  await shot(p,'ipad-panel-run');
  s=await until(g,x=>x.files>=6,20000);ok(s.files>=6,'run: files arrive while the panel is open',s);
  /* pause */
@@ -67,14 +67,14 @@ if(require.main===module)(async()=>{mkRoot();const srv=await server();const b=aw
  /* reload while paused -> stays paused, Tải tiếp finishes */
  await p.reload({waitUntil:'commit'});await p.waitForFunction(titleUp,null,{timeout:120000,polling:250});g=D.gameFrame(p);await sleep(9000);s=await A(g);ok(s.st==='paused','reload while paused: stays paused (no restart by itself)',s.st);
  await openOpt(g);await sleep(1500);t=await rowText(g);ok(/Tạm ngưng · còn/.test(t),'reload: plan = what is left (paused, cached files skipped)',t);
- srv.delay=20;await openPanel(g);ok(await clickOpt(g,'Tải tiếp'),'resume: button «Tải tiếp»');
+ srv.delay=20;await openPanel(g);ok(await clickOpt(g,'Thỉnh tiếp'),'resume: button «Thỉnh tiếp»');
  s=await until(g,x=>x.st==='done',40000);ok(s.st==='done'&&s.left===0&&s.files===40,'run: done, all 40 counted',s);
  const keys=await cached(g);ok(keys.length===40,'run: 40 keys in ctm-assets under <path>?h=<hash>',keys.length);
  const man=srv.man.files;ok(man.every(f=>keys.includes(f[0]+'?h='+f[1])),'run: every key is the manifest key (same as sw.js)');
  ok([...srv.hits.values()].every(n=>n<=2),'run: no file fetched more than twice',Math.max(...srv.hits.values()));
- await sleep(600);t=await panelText(g);ok(/Đã tải đủ, chơi offline được/.test(t),'panel: done words',t.slice(0,200));await shot(p,'ipad-panel-done');
+ await sleep(600);t=await panelText(g);ok(/Đã thỉnh đủ, đường xa đứt vẫn chơi được/.test(t),'panel: done words',t.slice(0,200));await shot(p,'ipad-panel-done');
  await g.evaluate(()=>{const b=document.querySelector('#modal [data-oa="close"]');if(b)b.click()});await sleep(900);
- t=await rowText(g);ok(/Đã tải đủ, chơi offline được/.test(t),'row: Đã tải đủ',t);await shot(p,'ipad-row-done');
+ t=await rowText(g);ok(/Đã thỉnh đủ, đường xa đứt vẫn chơi được/.test(t),'row: Đã thỉnh đủ',t);await shot(p,'ipad-row-done');
  /* ================= 2. offline reload: pictures from lazy group answer from the cache ================= */
  await sleep(1500);await X.ctx.setOffline(true);await p.reload({waitUntil:'commit'}).catch(()=>{});
  await p.waitForFunction(()=>!!document.getElementById('krotf'),null,{timeout:60000}).catch(()=>{});await sleep(4000);g=D.gameFrame(p);
@@ -120,12 +120,12 @@ if(require.main===module)(async()=>{mkRoot();const srv=await server();const b=aw
  await g2.evaluate(()=>{const o=Cache.prototype.put;let n=0;Cache.prototype.put=function(){if(++n>12)return Promise.reject(new DOMException('full','QuotaExceededError'));return o.apply(this,arguments)};
   navigator.storage.estimate=async()=>({quota:5e6,usage:1e6})});
  await openOpt(g2);await sleep(1500);await openPanel(g2);t=await panelText(g2);ok(/chưa đủ chỗ/.test(t),'quota: panel warns the free room is not enough',t.slice(0,420));await shot(p2,'ipad-panel-lowroom');
- await clickOpt(g2,'Bắt đầu tải');s=await until(g2,x=>x.st==='quota',30000);ok(s.st==='quota'&&s.files>0&&s.files<40,'quota: QuotaExceededError stops the run, how much was saved is kept',s);
+ await clickOpt(g2,'Bắt đầu thỉnh');s=await until(g2,x=>x.st==='quota',30000);ok(s.st==='quota'&&s.files>0&&s.files<40,'quota: QuotaExceededError stops the run, how much was saved is kept',s);
  await sleep(800);t=await panelText(g2);ok(/hết chỗ cất/.test(t)&&/Đã cất/.test(t),'quota: kit notice says how much was saved',t.slice(0,300));await shot(p2,'ipad-panel-quota');
  ok(!errs2.length,'no page errors',errs2.slice(0,3));await b2.close();
  /* ================= 8. shots: Fold ================= */
  const b3=await chromium.launch();srv.delay=0;X=await open(b3,srv,'fold');await openOpt(X.g);await sleep(1500);await shot(X.p,'fold-row-idle');await openPanel(X.g);await shot(X.p,'fold-panel-idle');
- await clickOpt(X.g,'Bắt đầu tải');await sleep(400);srv.delay=300;await until(X.g,x=>x.files>=4,20000);await sleep(300);await shot(X.p,'fold-panel-run');await until(X.g,x=>x.st==='done',60000);await sleep(800);await shot(X.p,'fold-panel-done');
+ await clickOpt(X.g,'Bắt đầu thỉnh');await sleep(400);srv.delay=300;await until(X.g,x=>x.files>=4,20000);await sleep(300);await shot(X.p,'fold-panel-run');await until(X.g,x=>x.st==='done',60000);await sleep(800);await shot(X.p,'fold-panel-done');
  ok(!X.errs.length,'fold: no page errors',X.errs.slice(0,3));await b3.close();
  }catch(e){console.log('FAIL exception',e&&e.stack||e);fails++}
  srv.close();console.log(fails?'\n'+fails+' FAIL':'\nALL PASS');console.log('shots →',OUT);process.exit(fails?1:0)})();

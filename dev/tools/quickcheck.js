@@ -19,7 +19,9 @@ const T0=Date.now();const R={steps:{},fails:[]};const sl=t=>new Promise(r=>setTi
 const PG=JSON.parse(fs.readFileSync(path.join(__dirname,'perfgate.json'),'utf8'));const CPUX=CPU||PG.cpu;if(A.includes('--runs'))PG.runs=+A[A.indexOf('--runs')+1];
 const med=a=>{a=a.filter(x=>typeof x==='number').sort((x,y)=>x-y);return a.length?(a.length%2?a[(a.length-1)/2]:Math.round((a[a.length/2-1]+a[a.length/2])/2)):0};
 const KEYS=['renderMs','tabMs','buoiMs','longTasks200','longTaskMaxMs','openMs','playableMs'];
-const brief=x=>{const o={};for(const k of KEYS)o[k]=x[k];return o};
+/* BUOI-PERF (MAIN 210, RV add-on): per run also the cards closed after the buổi and the browser's Layout / RecalcStyle counts over the buổi (CDP Performance.getMetrics),
+   so a slow buổi can be told apart (a turn that leaves cards costs ~1 s per card) — reported only, not gated */
+const brief=x=>{const o={};for(const k of KEYS)o[k]=x[k];if(x.buoi){o.buoiCards=x.buoi.cards;if(x.buoi.met){o.layoutN=x.buoi.met.LayoutCount;o.recalcN=x.buoi.met.RecalcStyleCount;o.layoutMs=x.buoi.met.LayoutDuration}}return o};
 /* drop cold-start outliers (open or playable > outlierX x median of that build's runs), then the median of every metric */
 const robust=rs=>{if(!rs.length)return null;const mo=med(rs.map(x=>x.openMs)),mp=med(rs.map(x=>x.playableMs));
  let k=rs.filter(x=>x.openMs<=mo*PG.outlierX&&x.playableMs<=mp*PG.outlierX);if(!k.length)k=rs;const o={runsUsed:k.length,runsDropped:rs.length-k.length};
@@ -127,7 +129,8 @@ const errsOf=async(g,errs)=>errs.concat(await g.evaluate(()=>window.__qcErr||[])
   /* sangbuoi-held r3: perf times the SAME entry on both builds = the global (outermost, wrapped) nextBuoi — what the fixed «Sang buổi» tap runs (j6.js)
    and what auto-advance runs on both; LIVE's tap entered the bare j9 only (1/45 wrappers, the bug fixed here), so tap-vs-tap compared two code paths.
    The old-save step below still uses the REAL tap. */
-  const bu=await within(60e3,g.evaluate(BUOI,'global'),'buổi');await sl(500);
+  let cdpM=null,m0=null;const gm=async()=>{const {metrics}=await cdpM.send('Performance.getMetrics');const o={};for(const m of metrics)o[m.name]=m.value;return o};try{cdpM=await ctx.newCDPSession(p);await cdpM.send('Performance.enable');m0=await gm()}catch(e){cdpM=null}
+  const bu=await within(60e3,g.evaluate(BUOI,'global'),'buổi');if(cdpM&&m0)try{const m1=await gm();bu.met={};for(const k of ['LayoutCount','RecalcStyleCount','LayoutDuration','RecalcStyleDuration'])bu.met[k]=/Duration/.test(k)?Math.round((m1[k]-m0[k])*1000):m1[k]-m0[k]}catch(e){}await sl(500);
   const lt=await g.evaluate(()=>window.__lt.slice());
   const day=!!(PG.dayLife&&await g.evaluate(f=>{try{return !!eval(f)}catch(e){return false}},PG.dayLife.flag));   /* MAIN 130: tú nữ selection-days life → its own long-task basis (perfgate.json dayLife) */   /* long tasks counted up to here: the render() repeats below are not part of play */
   const rend=await g.evaluate(async n=>{const o=[];for(let i=0;i<n;i++){const t0=performance.now();render();o.push(Math.round(performance.now()-t0));await new Promise(r=>setTimeout(r,60))}return o},PG.renderReps);
