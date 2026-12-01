@@ -69,7 +69,7 @@ Sizes of the 6 NOT STARTED / PARKED jobs: M 4 · S 2.
 |---|---|---|
 | S3 | HOLD by sếp 30/11 05:45Z («Hiện tại cứ đợi đi» — writing too weak first); do not ask | – |
 | N21 | 4-people samples on iPad (Ngự hoa viên / Dư đồ): options A / B / C built, waiting her pick | E2 asked 30/11 06:13Z, no answer in OD yet; no seat opened by F |
-| N22 | Trùng sinh (research only): options A–E written, waiting her pick | E2 asked 30/11 06:13Z, no answer in OD yet |
+| N22 | Trùng sinh GO (sếp 01/12 21:00Z): (1) end titles+epilogue + (5) theo HT → E2; (2) gentle closures → D; (3) fast rebirth + (4) omen → F (MAIN 21:25Z; (3) reuses E2-N22-REBIRTH work, (4) F-N22-OMEN) | ordered |
 | B22 | C-PLAY-1 ★B22: worn dress colour not on the figure (figure picked by dress phẩm only; same-phẩm dresses share one robe file) | HOLD (owner: character/costume art) — MAIN 220 01/12 17:45Z; option A (per-colour robes) cancelled; do not wire a colour lookup, do not change the figure picker |
 
 ANSWERED and closed (law 17, do not ask again; not counted above):

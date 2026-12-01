@@ -1243,4 +1243,4 @@ D-S6 witness sure Đức Tốn | review/d-s6-witness | session_01964izE2RsbZd917
 RV-D-37 review d-s6-witness | review/d-s6-witness | session_01964izG9ETJLUHGqqRHmDVE | RUNNING | 01/12 21:14Z (FOREMAN D)
 - (01/12 21:24Z) CLAIM E2: RV-E2-65 (review review/e2-summons-2 51866f02) | reports/e2-summons-2-rv-e2.md | session_01DgYSWmHyieVrvWPMoq8c1B (opus, Foreman E2 root-c2) | RUNNING. E2-SUMMONS-2 session_01DgYSWnujJUmBRoaUztTLq5 DONE RV READY / ARCHIVED.
 - (01/12 21:27Z) CLAIM B: NEWLIFE-LEAK + SHOWN-ODDS-SPEND (LIVE RED unmasked by boot-life-family) | review/kit-newlife-leak | B-KIT-PK-2 session_01N1tNP6aMY8GYc6g2DdshB1 JOB 7 (opus, Foreman B c6) | RUNNING. (older robot-fixer newlife-leak rows 97/131 are stale.)
-- (01/12 21:35Z) CLAIM F: F-N22-OMEN (N22 unit (4) E late-pregnancy omen line, rates unchanged; MAIN 220 21:25Z) | review/f-n22-omen | (seat opening, FOREMAN F c3) | RUNNING | 01/12 21:35Z
+- (01/12 21:35Z) CLAIM F: F-N22-OMEN (N22 unit (4) E late-pregnancy omen line, rates unchanged; MAIN 220 21:25Z) | review/f-n22-omen | session_01UV1SziJaLWwhq6HXe4e8Kf (opus, FOREMAN F c3) | RUNNING | 01/12 21:35Z
