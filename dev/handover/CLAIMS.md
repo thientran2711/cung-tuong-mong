@@ -1112,3 +1112,5 @@ STORY-SPINE-D (fix RV-D-11 FAIL 2 on story-spine-b d7dbc492) | review/story-spin
 RV-E2-45 (reviewer W4 review/notice-fix-w 3ebc7e9f, WebKit lookbehind) | reports/notice-fix-w-rv-e2.md | session_01DgYSWoiyvc7e7YCGaqc7b5 (sonnet, Foreman E2 c5) | RUNNING | 01/12 02:59Z
 RV-E2-46 (re-reviewer r3 N16 unit 1 review/e2-n16-cards 0929310e, shown=applied engine) | reports/e2-n16-cards-rv3-e2.md | session_01DgYSWnYxPphnACUPRNkGVs (opus, Foreman E2 c5) | RUNNING | 01/12 03:30Z
 RV-E2-47 (reviewer W10 review/ev-decline-2 8ed4fc21) | reports/ev-decline-2-rv-e2.md | session_01DgYSWoKhCxdc1nHkMc3rVr (opus, Foreman E2 c5) | RUNNING | 01/12 03:33Z
+RV-D-13 (opus delta reviewer review/ev-choice3-r2 21c711f6 vs RV-D-10) | reports/ev-choice3-r2-rv13.md | session_01964izFpAyvBx4gv1cMGGqj (opus, Foreman D c4) | RUNNING | 01/12 04:15Z
+EV-POP-CLAMP (law-3 family: popped stat label = real clamped Δ; j67 ALT67 Sức −28 for −14, j1 core apply pops before clamp) | review/ev-pop-clamp (from LIVE 482f9c25) | session_01964izE6iLw7tdUW4BfF62M (opus, Foreman D c4; EV-CHOICE3-5 reused) | RUNNING | 01/12 04:15Z
