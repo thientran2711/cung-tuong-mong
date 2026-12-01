@@ -109,3 +109,15 @@ REVIEW 9 follow-up (01/12 ~05:20Z): keeper B-KIT-ROWS-11 targeted bench (LIVE 48
 ## REVIEW 11 — kit-ton-zero qc (REVIEW 1 unit PASS) → re-merged on LIVE 482f9c25 = **review/kit-ton-zero-rv7 11329e959b**
 B-QC qc on 1db3997c06 vs LIVE da09b0f4: FAIL on worst task only (4370/2549, one run), medians = LIVE; gates = LIVE families. My perf x7 on 11329e959b vs LIVE 482f9c25: QUICKCHECK PASS · render 332/316, tab 531/491, buổi 2275/2151, tasks>200 35/34, worst 2398/2269 (LIVE had a 6047 ms / recalc 434 run itself).
 ### VERDICT: ★ PASS — LAND READY review/kit-ton-zero-rv7 11329e959b (FF of LIVE 482f9c25).
+
+## REVIEW 12 — review/kit-know-who 4a9bd92f (keeper B-KIT-ROWS-11, K-KNOW-WHO jk2b KIT_HINT_KNOW; FOREMAN E2 request from RV-E2-36; on LIVE 482f9c25)
+KIT CHECK: inside the kit hint writer (KIT_HINT_KNOW, one regex); no new part.
+| check | LIVE 482f9c25 | branch |
+|---|---|---|
+| kit-know-who (20 third-person knowing pieces + real pregAnnRoad act «kèm:» / event «mất:» rows, kitHint lv 0–2) | FAIL 3 | PASS 0 · MUTATE=1 FAIL 3 |
+| my kitHint probe lv0/1/2: «kèm: kẻ ác biết ngươi có thai» | lv0 «nhưng Có thai −» | «nhưng kẻ ác biết ngươi có thai» (all levels) |
+| same probe, regression cases: «Hoàng hậu biết chuyện -2», «…, Danh -2», «Lan Nhi hay tin, thiện cảm -3», «có người dò ra nguồn quà · thành: Danh +2», «nàng biết ơn ngươi» | — | identical to LIVE (marks kept: thiện cảm −, Danh −/−−; ASCII «-2» not swallowed; «biết ơn» not taken) |
+| build reproducible | — | yes |
+| shots iPad + Fold, hand-made «Báo tin có thai» option card | — | = LIVE pixel-for-pixel on that card (Tốn 1 khắc · Thành Sủng ++ · kẻ ác biết ta có thai · Bại) |
+Note (not this unit, LIVE identical): on a HAND-MADE option «thành: Sủng +2 · kèm: kẻ ác biết ngươi có thai» the face prints the Kèm piece inside the green Thành row. Could be my harness (keeper lesson r10: hand-made options mislead) → ticket to keeper: check on a real pregAnnRoad card whether a Kèm downside ever shows green in Thành (law 3: a downside never reads as a gain).
+### VERDICT: PASS (unit) — LAND READY when B-QC's quickcheck is green.
