@@ -91,3 +91,22 @@ The default entourage (j95sEntAuto, 0 taps at her first walk) judged «free» at
 | total | **34 FAIL** | **PASS** (R1–R4 ×4 runs, R5 ×1) |
 Also on a66fa667: b-chain-keep, ca1..ca4, one-core PASS; news-runner-lines 107 ok = base; ptime.test / errand-scan / delegate-nomg / kit-gift-out crash the same on base (harness / missing fixture, not this unit).
 quickcheck on a66fa667 vs LIVE f6fbea44 (alone): FAIL — tasks > 200 ms new 64,71,76 vs live 52,45,29 (median 71/45, day ceiling 76 > 72), render 283/300, tab 595/622, buổi 2664/2275. Same draw-noise pattern as the keep unit (pool 33+33 there: no difference); this unit adds 1–2 j95sync per walk (record pass skips when nothing changed) and a cheap row read in ptRunner. Reviewer to judge with more runs.
+
+## Perf A/B for the follow-up unit (Foreman B c5 01/12): review/b-chain-rest a66fa667 vs LIVE f6fbea44, 8 + 8 interleaved, same box, alone
+Per run (all day lives S.selx2): tasks > 200 ms by phase — P = new life to first turn (playable), T = 8 tab visits, B = the buổi; fn = calls / ms of the wrapped functions in the whole window.
+| run | new P (playable) | new T | new B | new total | live P (playable) | live T | live B | live total |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 45 (39 s) | 11 | 7 | 63 | 22 (134 s) | 11 | 6 | 39 |
+| 2 | 49 (43 s) | 11 | 7 | 67 | 46 (45 s) | 11 | 8 | 65 |
+| 3 | 42 (38 s) | 17 | 8 | 67 | 35 (65 s) | 11 | 6 | 52 |
+| 4 | 50 (46 s) | 18 | 10 | 78 | 15 (55 s) | 9 | 6 | 30 |
+| 5 | 48 (40 s) | 16 | 8 | 72 | 40 (37 s) | 12 | 7 | 59 |
+| 6 | 24 (20 s) | 10 | 8 | 42 | 47 (41 s) | 11 | 6 | 64 |
+| 7 | 30 (32 s) | 13 | 7 | 50 | 40 (39 s) | 11 | 6 | 57 |
+| 8 | 43 (40 s) | 10 | 7 | 60 | 23 (20 s) | 13 | 6 | 42 |
+| median | | | | 65 | | | | 57 |
+- The unit's code never runs in the quickcheck window: goTo 0 calls, ptRunner 0, j95sEntSettle 0 (no walk, no runner there). j95sync: new 36–81 calls / 451–804 ms, live 32–277 calls / 438–1452 ms — the same work.
+- The gap is the life drawn: P tracks how long her first turn takes (the 3 selection days ≈ 40 s → P ≈ 45; a short start ≈ 20 s → P ≈ 23). Like with like (playable 37–46 s): new P 45, 49, 42, 50, 48, 43 (mean 46) vs live 46, 40, 47, 40 (mean 43); T and B equal within 1–2 except two new runs T 17/18.
+- Seeded lives: not possible as asked — the two builds consume Math.random in a different order, so a fixed seed gives different lives (tried earlier in this unit); the phase split + function counts stand in for it.
+- Pooled, every b-chain run vs LIVE in this unit (keep + rest, 44 + 44): tasks > 200 ms median 60 vs 50, mean 56.3 vs 51.5, Mann-Whitney z 1.62 (not significant; the rest-unit runs alone lean new-high, the keep-unit 8-run leaned live-high 42/62).
+Verdict: no cost found in the auto-pick family; no code change. The gate's long-task count is driven by the first-turn length; suggestion for the gate owner: compare P per second of playable, or judge T + B only.
