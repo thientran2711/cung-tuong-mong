@@ -1118,3 +1118,4 @@ RV-D-14 (opus reviewer review/ev-pop-clamp 1427cecc) | reports/ev-pop-clamp-rv14
 EV-FACE-NUM (law-3 face family: stat piece with sign but no number / ≠ applied; rd:thd_sach#7 Bại «Bạc −») | review/ev-face-num (from LIVE 482f9c25) | session_01964izCTwjokurzVBUxWjL9 (opus, Foreman D c4) | ROLLED (2c761e2a, successor needed) | 01/12 04:20Z
 RV-D-15 (opus BIG delta reviewer review/story-spine-b ff032be3 vs RV-D-11) | reports/story-spine-b-rv15.md | session_01964izFr4M4UxFdrXaWE1S1 (opus, Foreman D c4) | RUNNING | 01/12 04:30Z
 RV-E2-48 (reviewer N16 unit 2 review/e2-n16-cards-u2 373d3632, 7 cards) | reports/e2-n16-cards-u2-rv-e2.md | session_01DgYSWnUgvfXTt8zs7k4x1n (opus, Foreman E2 c5) | RUNNING | 01/12 04:19Z
+EV-FACE-NUM-2 (successor of EV-FACE-NUM CTwjokur, rolled 62 %; finish law-3 face family per reports/ev-face-num.md §HANDOVER) | review/ev-face-num (2c761e2a) | session_01964izFWNvYxyMYGxtXyouA (opus, Foreman D c4) | RUNNING | 01/12 04:40Z
