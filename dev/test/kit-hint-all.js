@@ -5,14 +5,16 @@
    (nhưng …), a failure (hỏng thì …; a deadly one at lv 0 reads «mất mạng»), a gain the failure still brings (hỏng thì vẫn …, rolled only).
    HIDDEN = such a piece whose words (at that level) are not in the hint. PASS = 0 hidden. LIVE 0a9925ca must FAIL.
    The Tâm cơ gate on WHO / names (kitHintWho at lv 2 only) is checked unchanged: at lv 0 / 1 no live person's name may enter a piece through kitHintWho.
-   usage: node dev/test/kit-hint-all.js [http url of the BUILT root index.html] [WxH]     KMUT=cut → kitHintCut back to 2 → must FAIL */
-const {chromium}=require('./lib/dlgs-off').pw('off');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const URL=process.argv[2]||'http://127.0.0.1:8765/index.html';const [W,H]=(process.argv[3]||'755x1000').split('x').map(Number);const KCUT=process.env.KMUT==="cut";
+   BOOT (job 5, B-KIT-PK): lib/boot-life.js bootLife — the life exists before the walk (bare start() raced Luân hồi: LIVE e3831aa9 read 27 options); a boot with no world FAILS.
+   usage: node dev/test/kit-hint-all.js [http url of the BUILT root index.html] [WxH]     KMUT=cut → kitHintCut back to 2 → must FAIL · KMUT=bare → the old bare start() boot → must FAIL */
+const {chromium}=require('./lib/dlgs-off').pw('off');const {bootLife}=require('./lib/boot-life');let bootBad=0;const worlds=[];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const FLOOR=50;const URL=process.argv[2]||'http://127.0.0.1:8765/index.html';const [W,H]=(process.argv[3]||'755x1000').split('x').map(Number);const KCUT=process.env.KMUT==="cut";
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:W,height:H}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());
  await p.goto(URL,{waitUntil:'domcontentloaded'});for(let i=0;i<300;i++){if(await p.evaluate(()=>typeof start==='function'&&!!window.__ctmBuilt).catch(()=>false))break;await sleep(300)}
  const BOOT=async()=>{
-  await p.evaluate(()=>{window.__bot=1;localStorage.clear();SLOT=4;document.getElementById('title').hidden=true;start();quiet=false});
+  if(process.env.KMUT==="bare"){await p.evaluate(()=>{window.__bot=1;localStorage.clear();SLOT=4;document.getElementById('title').hidden=true;start();quiet=false});const ok=await p.evaluate(()=>typeof S==="object"&&!!S);if(!ok){console.log("BOOT FAIL: S undefined (bare start, KMUT=bare)");bootBad++}return}/* KMUT=bare: the old bare start() → must FAIL */
+  const B=await bootLife(p);if(!B||!B.ok){console.log(`BOOT FAIL: ${B&&B.why}`);bootBad++;return}worlds.push(B);/* job 5: a census on no world is a FAIL, never a silent 27 */
   for(let k=0;k<12;k++){const n=await p.evaluate(()=>{const M=document.getElementById('modal');if(M.hidden||!Q.length)return 0;const B=[...M.querySelectorAll('button')].filter(b=>/Nhận thân phận|Vào cung ngay|Tiếp|Đóng|Thôi|Được/.test(b.textContent));if(B[0]){B[0].click();return 1}return 2});if(!n)break;await sleep(700)}
   if(KCUT)await p.evaluate(()=>{kitHintCut=()=>2});};
  const tot={opts:0,rows:0,pieces:0,hidden:0,who:0};const ex=[];
@@ -42,7 +44,7 @@ const URL=process.argv[2]||'http://127.0.0.1:8765/index.html';const [W,H]=(proce
      const miss=W2.filter(w=>!h.includes(w));out.hidden+=miss.length;if(miss.length&&out.ex.length<40)out.ex.push(`HIDDEN lv${lv} ${src} | ${String(o.n||"").replace(/<[^>]*>/g,"").slice(0,40)} | missing ${miss.length}/${W2.length}: ${miss.join(" / ").slice(0,140)} | hint: ${h.slice(0,160)}`);
      if(lv<2){for(const n of names)if(h.includes(n)&&!String(o.x||o.j67||"").includes(n)&&!String(o.n||"").includes(n)){out.who++;if(out.ex.length<40)out.ex.push(`WHO lv${lv} ${src} | ${n} | ${h.slice(0,120)}`)}}}}
    return out});
-  for(const k of ["opts","rows","pieces","hidden","who"])tot[k]+=R[k];ex.push(...R.ex);if(tot.opts>0&&life>=0)break}
+  for(const k of ["opts","rows","pieces","hidden","who"])tot[k]+=R[k];ex.push(...R.ex);if(tot.opts>FLOOR)break}/* job 5: a thin world (≤ FLOOR options) draws the next life instead of stopping at the first one */
  for(const e of ex.slice(0,40))console.log(e);
  console.log(`CENSUS ${W}x${H}: options ${tot.opts} · hint rows ${tot.rows} (lv 0/1/2) · real pieces ${tot.pieces} · HIDDEN ${tot.hidden} · name leaks below lv 2 ${tot.who} · page errors ${errs.length}`);
- const ok=tot.opts>50&&tot.hidden===0&&tot.who===0;console.log(ok?"ALL PASS":"FAIL");await b.close();process.exit(ok?0:1)})();
+ console.log(`WORLDS ${worlds.map(w=>`rank ${w.rank} · places ${w.places} · people ${w.people}`).join(" | ")||"none"} · boot failures ${bootBad}`);const ok=tot.opts>FLOOR&&tot.hidden===0&&tot.who===0&&!bootBad;console.log(ok?"ALL PASS":"FAIL");await b.close();process.exit(ok?0:1)})();
