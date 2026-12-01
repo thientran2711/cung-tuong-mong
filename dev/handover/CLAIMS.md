@@ -1076,7 +1076,7 @@ B-KIT-ROWS-8 (B kit keeper, HANDOVER r9; §101 flip back words) | review/kit-* |
 RV-D-6 (reviewer review/ev-talk-2 b1fa99df, delta after RV-D-4 FAIL + K-TALK-LOG-Z) | reports/ev-talk-2-rv6.md | session_01964izCFmkTp1TTcJ8nroTP (opus, Foreman D c2) | RUNNING | 30/11 22:50Z
 RV-E2-37 (reviewer review/e2-parity-fix 9281bfb7, bundle-2 law-1 side patch) | reports/e2-parity-fix-rv-e2.md | session_01DgYSWmZnUPC4iJ9Pd29vqF (opus, Foreman E2 c5) | RUNNING | 30/11 22:50Z
 D-CHAIN-3 (fix RV-D-5 FAIL 1–2 + plot tap test: one pick face=tap, Đức in Tốn, Kèm shown, locked Nhờ bề trên Được) | review/d-chain-r2 (base 5ac8c29f) | session_01964izGC2teijU4or6EyXL8 (opus, Foreman D c2) | RUNNING | 30/11 22:52Z
-RV-E2-38 (re-reviewer review/e2-ht-seeks 89a29cfc7) | reports/e2-ht-seeks-rv2-e2.md | session_01DgYSWpYviESiFkVUxYPsdP (opus, Foreman E2 c5) | RUNNING | 30/11 23:01Z
+RV-E2-38 (re-reviewer review/e2-ht-seeks 89a29cfc7) | reports/e2-ht-seeks-rv2-e2.md | session_01DgYSWpYviESiFkVUxYPsdP (opus, Foreman E2 c5) | DONE FAIL; rv base 056b3087 (archived) | 30/11 23:01Z
 RV-E2-39 (reviewer review/e-n15-phuc a7e94447, robot ≥60/arm) | reports/e-n15-phuc-rv-e2.md | session_01DgYSWnN16PoHNxJqLKw548 (opus, Foreman E2 c5) | RUNNING | 30/11 23:12Z
 EV3-APPLY (push helper: apply EV-CHOICE3-3 patches jev3 + tap2 on review/ev-choice3-r2 004800ee, merge LIVE b8f2bd02, push) | review/ev-choice3-r2 | session_01964izDp3FJ4SZMXb9HdKCy (sonnet, Foreman D c2) | RUNNING | 30/11 23:21Z
 RV-E2-40 (reviewer review/e2-preg-taps bede639e, CA-E3/E4) | reports/e2-preg-taps-rv-e2.md | session_01DgYSWntTAaBvEJR2b6yD1S (opus, Foreman E2 c5) | RUNNING | 30/11 23:24Z
@@ -1092,3 +1092,4 @@ EV-CHOICE3-4 (fix RV-D-7 FAIL 1: ev3bac>0 variants show «Bạc n» in Tốn + t
 E2-N16-FIX (fix RV-E2-41 FAIL items 1–13 on N16 unit 1, 12 cards) | review/e2-n16-cards (base e2-n16-cards-rv-e2 1540a82b) | session_01DgYSWp4hLRx6mpMw18nL8u (opus, Foreman E2 c5) | RUNNING | 01/12 00:40Z
 E2-N16-U2-2 (successor of E2-N16-BUILD: finish N16 unit 2 = 7 cards + RV-E2-41 lessons, rebase on unit-1 fix) | review/e2-n16-cards-u2 (WIP 606eee14) | session_01DgYSWmLk9nEa4ULj5e3N2C (opus, Foreman E2 c5) | RUNNING | 01/12 00:41Z
 B-CHAIN-2 (Đổi người change-mode: current companion busy/not pre-selected → can't keep pick; whole picker family) | review/b-chain-keep | session_01N1tNP3udLMSU2teN5VK9gE (opus, FOREMAN B c4) | RUNNING | 01/12 00:49Z
+E2-HT-SEEKS-3 (fix RV-E2-38 blocking: htsHearCard shown≠applied + rival two-way cut; law-11 scan) | review/e2-ht-seeks (base e2-ht-seeks-rv2-e2 056b3087) | session_01DgYSWna5cFSYxuMRJABz1t (opus, Foreman E2 c5) | RUNNING | 01/12 00:50Z
