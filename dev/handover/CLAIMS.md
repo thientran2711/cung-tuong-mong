@@ -1099,7 +1099,7 @@ B-KIT-ROWS-10 (B kit keeper, HANDOVER r11; lc51-b finish 62d8e597 → K-POP-3RD)
 RV-E2-43 (re-reviewer N16 unit 1 review/e2-n16-cards d2de1663) | reports/e2-n16-cards-rv2-e2.md | session_01DgYSWksfUwrpcp2ZsG9m5k (opus, Foreman E2 c5) | DONE FAIL; rv2 base 5fb03019 (archived) | 01/12 01:25Z
 RV-D-9 (BIG reviewer review/d-chain-r2 eea9a056, delta vs RV-D-5 FAIL) | reports/d-chain-r2-rv9.md | session_01964izFWuR93SFC1jPn4mZz (opus, Foreman D c3) | RUNNING | 01/12 01:27Z
 STORY-SPINE-C (fix RV-D-8 FAIL 5 on story-spine-b; base rv8 34f079fe, merge LIVE da09b0f4) | review/story-spine-b | session_01964izEcL4yD8jsyed4pD6q (opus, Foreman D c3) | RUNNING | 01/12 01:28Z
-E2-N16-FIX-2 (round 3: fix RV-E2-43 FAIL on N16 unit 1: law 3 shown=applied family + 1 helper + generic test, real house, giả thai evidence, NPC flight visible, BAL punish) | review/e2-n16-cards (base rv2 5fb03019) | session_01DgYSWmRjo7Erx6M8wMpzGo (opus, Foreman E2 c5) | RUNNING | 01/12 01:54Z
+E2-N16-FIX-2 (round 3: fix RV-E2-43 FAIL on N16 unit 1: law 3 shown=applied family + 1 helper + generic test, real house, giả thai evidence, NPC flight visible, BAL punish) | review/e2-n16-cards (base rv2 5fb03019) | session_01DgYSWmRjo7Erx6M8wMpzGo (opus, Foreman E2 c5) | DONE RV READY 0929310e (archived) | 01/12 01:54Z
 D-CHAIN-5 (fix RV-D-9 FAIL 1 + K-HINT-ROAD merge when ready) | review/d-chain-r2 (from eea9a056) | session_01964izGYcdQa4jHPFGaUBjD (opus, Foreman D c3) | RUNNING | 01/12 02:00Z
 RV-D-10 (reviewer review/ev-choice3-r2 872e6907, delta vs RV-D-7) | reports/ev-choice3-r2-rv10.md | session_01964izGNoHVKmBL9A534je8 (opus, Foreman D c3) | RUNNING | 01/12 02:02Z
 F-RV8 (opus reviewer review/f-khost3 9d898826 ghost/stripped-frame dialog fix, play-stopper class) | review/f-khost3-rv | session_01UV1SzirSEkAm5DUikunLwa (opus, FOREMAN F c2) | RUNNING | 01/12 02:08Z
@@ -1110,3 +1110,4 @@ RV-D-12 (BIG reviewer review/d-chain-r2 d768a312, delta vs RV-D-9) | reports/d-c
 RV-E2-44 (re-reviewer r3 review/e2-ht-seeks 05e33b4f) | reports/e2-ht-seeks-rv3-e2.md | session_01DgYSWnFLVzW95Qb7vU7YaU (opus, Foreman E2 c5) | RUNNING | 01/12 02:45Z
 STORY-SPINE-D (fix RV-D-11 FAIL 2 on story-spine-b d7dbc492) | review/story-spine-b | session_01964izCVBQ4XHRCgsqogPSa (opus, Foreman D c3) | RUNNING | 01/12 02:50Z
 RV-E2-45 (reviewer W4 review/notice-fix-w 3ebc7e9f, WebKit lookbehind) | reports/notice-fix-w-rv-e2.md | session_01DgYSWoiyvc7e7YCGaqc7b5 (sonnet, Foreman E2 c5) | RUNNING | 01/12 02:59Z
+RV-E2-46 (re-reviewer r3 N16 unit 1 review/e2-n16-cards 0929310e, shown=applied engine) | reports/e2-n16-cards-rv3-e2.md | session_01DgYSWnYxPphnACUPRNkGVs (opus, Foreman E2 c5) | RUNNING | 01/12 03:30Z
