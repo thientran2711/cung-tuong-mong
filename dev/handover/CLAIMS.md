@@ -1091,3 +1091,4 @@ LC51 lc51-b restack (takeover of B-LC51-UNIT-2) | review/lc51-b | session_01N1tN
 EV-CHOICE3-4 (fix RV-D-7 FAIL 1: ev3bac>0 variants show «Bạc n» in Tốn + tap2/scan check, merge LIVE 2f27bb49) | review/ev-choice3-r2 (from 0507fa27) | session_01964izE6iLw7tdUW4BfF62M (opus, Foreman D c2) | RUNNING | 01/12 00:37Z
 E2-N16-FIX (fix RV-E2-41 FAIL items 1–13 on N16 unit 1, 12 cards) | review/e2-n16-cards (base e2-n16-cards-rv-e2 1540a82b) | session_01DgYSWp4hLRx6mpMw18nL8u (opus, Foreman E2 c5) | RUNNING | 01/12 00:40Z
 E2-N16-U2-2 (successor of E2-N16-BUILD: finish N16 unit 2 = 7 cards + RV-E2-41 lessons, rebase on unit-1 fix) | review/e2-n16-cards-u2 (WIP 606eee14) | session_01DgYSWmLk9nEa4ULj5e3N2C (opus, Foreman E2 c5) | RUNNING | 01/12 00:41Z
+B-CHAIN-2 (Đổi người change-mode: current companion busy/not pre-selected → can't keep pick; whole picker family) | review/b-chain-keep | session_01N1tNP3udLMSU2teN5VK9gE (opus, FOREMAN B c4) | RUNNING | 01/12 00:49Z
