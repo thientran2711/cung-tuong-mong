@@ -30,6 +30,11 @@ function opDn(x,y,n){try{if(opOn()&&n>0&&x&&typeof x==="object"){const k=opKey(y
 function opDnSee(x,y,n){try{let a=n;if(opOn()&&x&&typeof x==="object"){const k=opKey(y);if(k!=null){const [w,b]=opNow();const z=x.opa&&typeof x.opa==="object"?x.opa:{};
  const e=Array.isArray(z[k])&&z[k][0]>=w?z[k]:[w,0,b,0];const f=e[2]===b?e[3]:0;a=Math.min(Math.max(0,n-f),Math.max(0,BAL.oanPace.ghet.day-e[1]))}}
  if(!(a>0))return 0;return Math.abs(+(typeof spSee==="function"?spSee("rel",-a,x):-a))}catch(e){return n}}
+/* EV-FACE-B-FIX-2 (law 4: a card prints what really lands): the PREVIEW of an oán rise n (> 0, after the holder's nết) of x toward y — the same
+   incident fold (own = 1: an own cause, opOwn, no fold) + daily cap BAL.oanPace.day as opUp / opStep, read only (no store write). */
+function opUpSee(x,y,n,own){try{if(!opOn()||!(n>0)||!x||typeof x!=="object")return n;const k=opKey(y);if(k==null)return n;const P=BAL.oanPace;const [w,b]=opNow();
+ const z=x.opz&&typeof x.opz==="object"?x.opz:{};const e=Array.isArray(z[k])&&z[k][0]>=w?z[k]:[w,0,b,0];const f=e[2]===b?e[3]:0;const s=P.band?opBand(n,P.band):n;
+ return Math.min(Math.max(0,own?s:s-f),Math.max(0,P.day-e[1]))}catch(e){return n}}
 /* OWN CAUSE (MAIN 179 ruling on TAI-MAT-KNOW × oan-pace): the bound is per CAUSE. A road that is its own cause (a spy found, a refused bribe
    told — jagknow spyLearn) runs inside opOwn: it is NOT folded into another cause of the same incident (buổi); only the daily cap holds it. */
 let OP_OWN=0;function opOwn(f){OP_OWN++;try{return f()}finally{OP_OWN--}}

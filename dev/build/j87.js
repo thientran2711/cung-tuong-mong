@@ -246,16 +246,20 @@ function wkeTokens(html,people,nodup){const out=[];const TH=S.thO||{kind:"th"};
  kpMapText(wkeNorm(html),s=>{WKE_TOK.lastIndex=0;let m;while((m=WKE_TOK.exec(s))){let [all,pre,lab,val]=m;pre=(pre||"").trim();const d=wkeDelta(val);if(!d)continue;let who=null,row="";
   const byName=n=>{const e=people.find(x=>x[0]===n||x[0].endsWith(" "+n)||n.endsWith(" "+x[0]));return e?e[1]:null};
   const pers=n=>/^(phi tần|các phi tần|mọi phi tần|kẻ khác|người khác)$/.test(n)?"grp":n==="Thái hậu"?TH:n==="Hoàng hậu"?((typeof rivals!=="undefined"&&rivals.find(v=>v.queen))||null):byName(n);
-  if(/^Sủng/.test(lab)){const o=/^Sủng của (.+)$/.exec(lab);if(o){who=byName(o[1]);if(who===S)who="me"}else{who=S.emp||null;row="sung"}}
+  /* D-PLAY-B B58 (law 3/4: the number's real owner): «Tiết Tri Ý: Sủng +1» / «Lục Liễu: Danh +2, Sức -3» — a clause led by «<Tên>:» holds THAT person's
+     numbers (jffav nTxt, realN …); LIVE read the bare «Sủng» as Hoàng thượng → ta and the bare stat as hers («Tiết Tri Ý, Hoàng thượng để tâm đến ta hơn. Sủng +1.») */
+  const lead=pre?null:(()=>{const c=s.slice(0,m.index).split(/[.;!?]/).pop();const q=kRx("(?:^|[\\s>(])("+WKE_NAME+"|Ngươi|ngươi)\\s*:\\s*(?:[^:]*?)$","u").exec(c);if(!q)return null;
+   const n=q[1];if(/^ngươi$/i.test(n))return "me";const e=pers(n);return e===S?"me":e||null})();
+  if(/^Sủng/.test(lab)){const o=/^Sủng của (.+)$/.exec(lab);if(o){who=byName(o[1]);if(who===S)who="me"}else if(lead&&lead!=="me"){who=lead}else{who=S.emp||null;row="sung"}}
   else if(/^(quý|thiện|oán|ghen)/.test(lab)){row=/^oán/.test(lab)?"oan":lab==="ghen"?"ghen":"aff";if(pre)who=pers(pre)}
-  else{if(pre)who=pers(pre);else who="me"}
+  else{if(pre)who=pers(pre);else who=lead||"me"}
   const ab=/→|->/.test(val)?val.replace(/\s|−/g,m=>m==="−"?"-":"").replace("->","→"):"";
   if(!nodup&&ab&&out.some(x=>x.ab===ab&&x.row===row&&x.lab===lab&&x.pre===pre))continue;/* the same "a → b" said twice in one unit counts once */
   out.push({who,row,d,pre,lab,ab,all:m[0],at:m.index,seg:s});}return s});return out}
 /* remove tokens that do not satisfy keep(tok) from the html, tidy the punctuation they leave */
 function wkeStrip(html,people,keep){const toks=wkeTokens(html,people,true);if(!toks.length)return html;let h=wkeNorm(html);
  h=kpMapText(h,s=>{WKE_TOK.lastIndex=0;return s.replace(WKE_TOK,(all,pre,lab,val)=>{const t=toks.find(x=>x.all===all.trim()||x.all===all);return t&&!keep(t)?"":all})});
- return h.replace(/<(span|b|i)[^>]*>\s*<\/\1>/g,"").replace(/(\s*[,;·]\s*)+(?=\.|$)/g,"").replace(/([.:;])\s*,\s*/g,"$1 ").replace(/,\s*,/g,",").replace(/\s+([.,;:])/g,"$1").replace(/\.\s*\./g,".").replace(/^\s*[,;·.]\s*/,"").replace(/(^|[.:;>]\s*)vì [^.<]*\.?/g,"$1").replace(/(\s*·\s*){2,}/g," · ").replace(/\s*·\s*(?=[,;.]|$)/g,"").replace(/(^|[.:;]\s+)·\s*/g,"$1").replace(/\s{2,}/g," ").replace(/(^|[.!?]\s+)([a-zà-ỹđ])/g,(m,a,b)=>a+b.toUpperCase()).trim()}
+ return h.replace(/<(span|b|i)[^>]*>\s*<\/\1>/g,"").replace(/(\s*[,;·]\s*)+(?=\.|$)/g,"").replace(/([.:;])\s*,\s*/g,"$1 ").replace(/,\s*,/g,",").replace(/\s+([.,;:])/g,"$1").replace(/\.\s*\./g,".").replace(/^\s*[,;·.]\s*/,"").replace(/(^|[.:;>]\s*)vì [^.<]*\.?/g,"$1").replace(/(\s*·\s*){2,}/g," · ").replace(/\s*·\s*(?=[,;.]|$)/g,"").replace(/(^|[.:;]\s+)·\s*/g,"$1").replace(/\s{2,}/g," ").replace(kRx("(^|[.;]\\s*)(?:"+WKE_NAME+"|Ngươi)\\s*:\\s*(?=[.;]|$)","gu"),"$1")/* D-PLAY-B B58: a «<Tên>:» whose numbers were all taken out leaves nothing behind */.replace(/(^|[.!?]\s+)([a-zà-ỹđ])/g,(m,a,b)=>a+b.toUpperCase()).trim()}
 function wkeTrim(h){let p;h=String(h||"");do{p=h;h=h.replace(/(?:[\s,;·:.]|→)+((?:<\/[a-z]+>)*)$/,"$1")}while(h!==p);return h.trim()}
 function wkeSign(d){return d>0?"+"+d:"-"+Math.abs(d)}
 /* the entry of one owner: the unit's cause (numbers removed) + why it moved + the owner's own numbers */

@@ -56,12 +56,18 @@ function q72Host(k,X){if(!X||!X.A)return false;if(q72Home(X.A)===k&&["th","hh","
 function q72PlOk(k,X){try{if(k==="home"||!k)return true;if(!places().some(p=>p.k===k))return false;if(q72Host(k,X))return true;if(typeof accessOf!=="function")return true;const a=accessOf(S,k);return a.ok||a.kind==="hour"||/sáng/.test(a.why||"")}catch(x){return true}}
 function q72EmpNear(){try{if(S.where&&S.where.emp&&S.where.emp===S.place&&S.place!=="home")return true;return (S.nightLog||[]).some(w=>wk()-w<=1)}catch(e){return false}}
 /* relation tokens and changes, coloured explicitly */
-function q72Tok(a,n){if(!a||!n)return"";if(a.k==="hh")return (n>0?G72:R72)(`Hoàng hậu với ngươi ${n>0?"+":""}${n}`);
+/* EV-FACE-RESCAN-2 (law 3 + law 4): q72See = the dry run of q72Rel — Hoàng hậu = apply({hh}) (mood + pace + the Empress's own affAdd chain with
+   the daily ghét cap, jstatpace hhSee), a fallen consort = relAdd → affPreview, a household row (off / rsv) = its −100..100 clamp, the rest = j68 relSee.
+   q72Tok(a,n) prints that dry run before the tap (0 ⇒ no token); q72Rel returns the same number, and the logs AFTER the tap print it with raw=1. */
+function q72See(a,n){try{if(!a||!n)return n;if(a.k==="hh")return typeof spSee==="function"?Math.round(spSee("hh",n)):n;if(a.k==="fallen")return a.o&&typeof affPreview==="function"?affPreview(a.o,S,n):n;
+ if(a.k==="off"||a.k==="rsv"){const h=a.o||{};const v=h.af&&typeof h.af==="object"?h.af[key(S)]||0:0;return cl(v+n,-100,100)-v}if(a.k==="ak"||a.k==="fam")return 0;return typeof relSee==="function"?relSee(a.k==="ksp"?Object.assign({},a,{k:"eun"}):a,n):n}catch(e){return n}}
+function q72Tok(a,n,raw){if(!a||!n)return"";if(!raw){n=q72See(a,n);if(!n)return""}if(a.k==="hh")return (n>0?G72:R72)(`Hoàng hậu với ngươi ${n>0?"+":""}${n}`);
  if(a.k==="off")return (n>0?G72:R72)(`${a.o.name} thiện cảm với ngươi ${n>0?"+":""}${n}`);
  if(a.k==="fallen")return (n>0?G72:R72)(`${a.n} ${n>0?"thân":"mất thiện cảm"} ${n>0?"+":""}${n}`);
  if(a.k==="rsv")return (n>0?G72:R72)(`Thiện cảm ${a.n} với ngươi ${n>0?"+":""}${n}`);
- if(a.k==="ak"||a.k==="fam")return"";if(a.k==="ksp")return evRelTok(Object.assign({},a,{k:"eun"}),n);return evRelTok(a,n)}
-function q72Rel(a,n){if(!a||!n)return;try{if(a.k==="hh"){apply({hh:n});return}if(a.k==="off"){const h=a.o;h.af=h.af||{};h.af[key(S)]=cl((h.af[key(S)]||0)+n,-100,100);return}
+ if(a.k==="ak"||a.k==="fam")return"";if(a.k==="ksp")return evRelTok(Object.assign({},a,{k:"eun"}),n,1);return evRelTok(a,n,1)}
+function q72Rel(a,n){if(!a||!n)return 0;const d=q72See(a,n);q72Rel0(a,n);return d}
+function q72Rel0(a,n){try{if(a.k==="hh"){apply({hh:n});return}if(a.k==="off"){const h=a.o;h.af=h.af||{};h.af[key(S)]=cl((h.af[key(S)]||0)+n,-100,100);return}
  if(a.k==="fallen"){relAdd(S,a.o,n);return}if(a.k==="rsv"){const s=a.o;s.af=s.af||{};s.af[key(S)]=cl((s.af[key(S)]||0)+n,-100,100);return}if(a.k==="ak"||a.k==="fam")return;
  if(a.k==="ksp"){evRelDo(Object.assign({},a,{k:"eun"}),n);return}evRelDo(a,n)}catch(x){}}
 /* the nợ ân ledger: >0 they owe her, <0 she owes them */
@@ -99,7 +105,7 @@ function q72Txt(t,X){if(typeof t==="function"){try{t=t(X)}catch(e){t=""}}const s
 function q72StepPl(st,X){if(st&&st.plf){try{return st.plf(X)}catch(e){return null}}if(!st||!st.pl)return null;if(st.pl==="A")return q72Home(X.A);if(st.pl==="B")return q72Home(X.B);return st.pl}
 function q72Title(X){return q72Txt(X.T.t,X)}
 /* tokens of an outcome (for offer lines and the list) */
-function q72OutTok(o,X,which){if(!o)return[];const t=q72Fx(o.fx);if(o.r)t.push(q72Tok(X.A,o.r));if(o.rb&&X.B)t.push(q72Tok(X.B,o.rb));
+function q72OutTok(o,X,which,R){if(!o)return[];const t=q72Fx(o.fx);/* R = the real changes already made (q72End, after the tap) */if(R){if(R.r)t.push(q72Tok(X.A,R.r,1));if(R.rb&&X.B)t.push(q72Tok(X.B,R.rb,1))}else{if(o.r)t.push(q72Tok(X.A,o.r));if(o.rb&&X.B)t.push(q72Tok(X.B,o.rb))}
  const d=o.d==null?(which==="ok"?1:0):o.d;if(d)t.push(q72DTok(X.A,d));if(o.x)t.push(...[].concat(q72Txt(o.x,X)).map(s=>which==="ok"?G72(s):R72(s)));
  if(o.pun)t.push(R72("bị cấm túc 1–3 tháng"));if(o.ev){const E=o.ev==="B"?X.B:X.A;if(E)t.push(R72(`${E.n} nắm Chứng cứ về ngươi ${balSg(BAL.eff.j72.evQ72End)}`))/* previews: q72End */}if(o.cc&&typeof ccLine==="function")t.push(R72(ccLine(S)));return t.filter(Boolean)}
 function q72OkDef(X){return X.T.ok||{}}
@@ -156,7 +162,7 @@ PEND.q72o=pp=>{try{const x=pp.x;const X=q72X(x);if(!X)return null;const T=X.T;co
   const accX=`${est>=95?"":word(est)+" · "}${accG.length?`được ngay: ${accG.join(", ")} · `:""}${accK.length?`kèm ngay: ${accK.join(", ")} · `:""}thành: ${ok.join(", ")||"êm chuyện"} · hỏng: ${no.join(", ")}${bad.length?` · kèm: nếu bại lộ: ${bad.join(", ")}`:""}`;
   const decL=[q72Tok(X.A,dec)].filter(Boolean).concat(owe?[R72("nợ ân vẫn còn")]:[]);const decX=`giữ sức, không mắc thêm ân tình${decL.length?` · tốn: ${decL.join(", ")}`:""}`;/* sideq-trim: the loss is the asker's real regard (q72Rel); family-by-letter and princes have none → no invented «… phật ý» */
   const o=[{n:"Nhận lời",fx:{},x:accX,go:()=>{const q=q72();if(q.a.length>=Q72CFG.max){log("Ngươi đang bận quá nhiều việc, đành khất.");return}x.t0=wk();x.dl=wk()+(T.dl||6);q.a.push(x);q.n.acc++;if(T.acc)try{T.acc(X)}catch(e){}q72Enter(x,X);log(`Ngươi nhận lời ${q72Short(X.A)}: ${q72Title(X)}. Hạn ${T.dl||6} tuần. ${T.acc?q72Txt(T.accX||"",X):""}`)}},
-   {n:"Khéo từ chối",fx:{suc:BAL.cv.rest},x:decX,go:()=>{const q=q72();q.n.dec++;q72Rel(X.A,dec);log(`Ngươi khéo khước từ ${q72Short(X.A)} (${q72Title(X)}). ${q72Tok(X.A,dec)?plain(q72Tok(X.A,dec))+".":""}`)}}];
+   {n:"Khéo từ chối",fx:{suc:BAL.cv.rest},x:decX,go:()=>{const q=q72();q.n.dec++;const dd=q72Rel(X.A,dec);const tk=q72Tok(X.A,dd,1);log(`Ngươi khéo khước từ ${q72Short(X.A)} (${q72Title(X)}). ${tk?plain(tk)+".":""}`)}}];
   return{who:X.A.f,t:h,o}}catch(e){console.error(e);return null}};
 function q72Enter(x,X){const st=X.T.s[x.st];if(st&&st.w)x.wt=wk()+st.w}
 
@@ -165,20 +171,20 @@ function q72Go(x,X,to,txt){if(txt)x.log.push(txt);if(to==="stay")return;if(to===
 function q72End(x,res,X,late){const q=q72();const i=q.a.indexOf(x);if(i>=0)q.a.splice(i,1);X=X||q72X(x);
  if(!X){q.h.unshift({tid:x.tid,res:"gone",w:wk(),t:T72I[x.tid]?T72I[x.tid].t:"",n:""});q.h.length=Math.min(q.h.length,12);return""}
  const T=X.T;const o=res==="ok"?q72OkDef(X):res==="bad"?(T.bad||q72NoDef(X)):q72NoDef(X);let ev="";
- q72Ap(o.fx);if(o.r)q72Rel(X.A,o.r);if(o.rb&&X.B)q72Rel(X.B,o.rb);const d=o.d==null?(res==="ok"?1:0):o.d;if(d)q72DebtAdd(X.A,d);
+ q72Ap(o.fx);const RR={r:o.r?q72Rel(X.A,o.r):0,rb:o.rb&&X.B?q72Rel(X.B,o.rb):0};const d=o.d==null?(res==="ok"?1:0):o.d;if(d)q72DebtAdd(X.A,d);
  if(o.fn){try{ev+=o.fn(X,x)||""}catch(e){console.error(e)}}
  if(o.pun){try{punish(S,q72Txt(o.pun,X),1)}catch(e){}}
  if(o.ev){const E=o.ev==="B"?X.B:X.A;if(E&&(E.k==="rv"||E.k==="hh"))evA(E.o,S,BAL.eff.j72.evQ72End)}
  if(o.cc&&typeof ccStep==="function"){try{ev+=ccStep(S)||""}catch(e){}}
  if(res==="ok"&&o.ch&&T72I[o.ch])q.ch.push({tid:o.ch,at:wk()+4+R(5),rk:x.rk,ri:x.ri,bk:x.bk,bi:x.bi,p:x.p});
  q.n[res]=(q.n[res]||0)+1;
- const tok=q72OutTok(o,X,res==="ok"?"ok":"no").map(plain).join(", ");
+ const tok=q72OutTok(o,X,res==="ok"?"ok":"no",RR).map(plain).join(", ");
  const head=res==="ok"?`Xong việc ${q72Short(X.A)} nhờ (${q72Title(X)})`:res==="bad"?`<span class="r">Bại lộ:</span> việc ${q72Short(X.A)} nhờ (${q72Title(X)})`:`<span class="r">${late?"Lỡ hẹn":"Không thành"}:</span> việc ${q72Short(X.A)} nhờ (${q72Title(X)})`;
  let end=q72Txt(res==="ok"?T.okT:res==="bad"?T.badT:T.noT,X);
  if(!end&&res!=="bad"){const l=q72Tone(X,res==="ok"?"askOk":"askNo",res==="ok"?"q72:ok":"q72:no");if(l)end=`${X.A.n} ${l}${/[.”]$/.test(l)?"":"."}`}
  log(`${head}. ${end?end+" ":""}${tok?tok+".":""} ${ev}`.trim());
  q.h.unshift({tid:x.tid,res,w:wk(),t:q72Title(X),n:X.A.n,pn:q72PgN(X.A),f:X.A.f,lg:x.log.slice(-4),end,tok});if(q.h.length>12)q.h.length=12;
- if(late&&!window.__bot&&!quiet)Q.push({t:"Lỡ hẹn",btn:"Đã hiểu",who:X.A.f,h:`<p>Đã quá hạn việc ${q72Short(X.A)} nhờ: <b>${q72Title(X)}</b>.</p>${end?`<p>${end}</p>`:""}<p>${q72OutTok(o,X,"no").join(" · ")||"Không mất gì."}</p>`});
+ if(late&&!window.__bot&&!quiet)Q.push({t:"Lỡ hẹn",btn:"Đã hiểu",who:X.A.f,h:`<p>Đã quá hạn việc ${q72Short(X.A)} nhờ: <b>${q72Title(X)}</b>.</p>${end?`<p>${end}</p>`:""}<p>${q72OutTok(o,X,"no",RR).join(" · ")||"Không mất gì."}</p>`});
  return ev}
 /* one step act from the list: do-step (place, khắc, odds) or a branch option */
 function q72Why(x,X,st,o){if(S.dead)return"đã hết kiếp";if(Q.length)return"đang có việc chờ";if(S.out)return"đang ở lãnh cung";
@@ -216,7 +222,7 @@ function q72CallFx(a){const k=a.k;if(k==="emp")return{fx:{sung:3,an:2},t:"Hoàng
  if(k==="off")return{fx:{danh:2},rel:10,t:`${a.o.name} nói tốt cho ngươi ở triều`};if(k==="ak")return{fx:{danh:3},t:`${a.n} khen ngươi trước phụ hoàng`};if(k==="fam")return{fx:{bac:40},t:"nhà gửi bạc vào cho ngươi"};if(k==="fallen")return{fx:{mat:1},t:`${a.n} kể ngươi nghe những chuyện cũ trong cung`};return{fx:{danh:1},t:"người ấy giúp ngươi một việc nhỏ"}}
 function q72Debtors(){const q=q72();const L=[];for(const k in q.d){if(q.d[k]<=0)continue;const [kind,...r]=k.split(":");const id=r.join(":");const a=q72A(kind==="fam"?"fam":kind,kind==="rv"||kind==="hh"||kind==="fallen"||kind==="sv"||kind==="rsv"?+id:id||undefined);if(a)L.push([a,q.d[k],k])}return L}
 function q72Call(k){const q=q72();if(Q.length||!can(BAL.btn.q72.k))return;const e=q72Debtors().find(z=>z[2]===k);if(!e)return;const [a]=e;if(!evCooldown("q72call:"+k,Q72CFG.cdCall))return;
- const b=rsnap();spend(BAL.btn.q72.k);const r=q72CallFx(a);q72Ap(r.fx);if(r.gi&&typeof goodsGive==="function")goodsGive(S,r.gi,{from:"story",who:a.n});if(r.rel)q72Rel(a,r.rel);q.d[k]--;if(!q.d[k])delete q.d[k];log(`Ngươi nhờ ${a.n} trả ân: ${r.t}. ${q72Fx(r.fx).map(plain).join(", ")}${r.rel?", "+plain(q72Tok(a,r.rel)):""}. Nợ ân của ${q72Short(a)} với ngươi -1.`);resultShow(`Nhờ ${q72Short(a)} trả ân`,b,true);render()}
+ const b=rsnap();spend(BAL.btn.q72.k);const r=q72CallFx(a);q72Ap(r.fx);if(r.gi&&typeof goodsGive==="function")goodsGive(S,r.gi,{from:"story",who:a.n});const rr=r.rel?q72Rel(a,r.rel):0;q.d[k]--;if(!q.d[k])delete q.d[k];log(`Ngươi nhờ ${a.n} trả ân: ${r.t}. ${q72Fx(r.fx).map(plain).join(", ")}${rr?", "+plain(q72Tok(a,rr,1)):""}. Nợ ân của ${q72Short(a)} với ngươi -1.`);resultShow(`Nhờ ${q72Short(a)} trả ân`,b,true);render()}
 /* she asks around at the place she stands: someone here may need help */
 function q72Ask(){const q=q72();if(Q.length||!can(BAL.btn.q72.k)||!q72On())return;if(evCooldownLeft("q72ask",Q72CFG.cdAsk)>0)return;evCooldown("q72ask",Q72CFG.cdAsk);
  const b=rsnap();spend(BAL.btn.q72.k);let x=null;if(q72CanOffer(true))x=q72Choose(q72Cands(S.place),S.place);
