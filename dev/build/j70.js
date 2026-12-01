@@ -363,6 +363,9 @@ function j70Auto(v,k){const P=j70Pick(v,k);if(!P||!P.plot)return false;const z=j
  const paid={kh:P.c.kh,bac:S.bac-s0.bac,suc:(S.suc||0)-s0.suc,duc:(S.duc||0)-s0.duc};
  const p=z.pl.slice(n0).find(q=>q&&q.a==="me");if(p&&!p.end&&p.pend!=="ownfail"){p.bg={fx:P.c.fx||{},paid,o1:P.o1,o0:P.o0,k,road:j70RoadTxt(P)};p.pend="began";if(push70(p,true)){mark70();try{if($("modal").hidden)showModal()}catch(e){}}}
  try{if(P.o1!=null)log(`Mưu này chờ thời cơ mà ra tay: ${word(oddsCl(P.o1))} (ra tay ngay chỉ ${word(P.o0)}).`)}catch(e){}return true}
+/* D-CHAIN-4 (law 3): a «kèm ngay» side effect of the ACT-NOW deed in person (jtoil: how she takes your look, applied in the member's run) is not part
+   of a prepared plot (its tap runs j70Auto, never that run) — a plot face does not show it */
+(function(){if(typeof optLine!=="function")return;const o0=optLine;optLine=function(a){J70F.plot=0;const r=o0.apply(this,arguments);try{if(J70F.plot&&a&&a.kem)return o0.call(this,Object.assign({},a,{kem:""}))}catch(e){}return r}})();
 /* D-CHAIN-4 (law 3 «face = the road that runs», real taps): her act taken through the place pop-up / the door card («Hãm hại» → Hạ độc) runs by talk(oi)
    (talk spends the talk khắc, pays the act-now price a.c, rolls the act-now odds), never doAct — so a row whose face was a PREPARED plot ran the act now
    (real tap: face «Bày mưu … · Tốn 1 khắc · Đức 2» → «Hạ độc: … phát giác … Đức −14»). The tap now runs that same frozen pick (j70Auto: its khắc c.kh, its price). */

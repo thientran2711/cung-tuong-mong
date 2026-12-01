@@ -121,7 +121,7 @@ const clear=p=>(STAGE+=' > clear',p).evaluate(()=>{for(const id of ['kroul','klo
   const refused=/^refused$|không nhận|từ chối/.test(s1.end)/* a «take» route the servant refuses: «người ấy chịu nhận mới phải trả» → no Bạc */;const tonOk=refused?(d.kh===vt.kh&&d.duc===vt.duc&&(d.bac===0||d.bac===vt.bac)&&d.suc===vt.suc):(d.kh===vt.kh&&d.bac===vt.bac&&d.suc===vt.suc&&d.duc===vt.duc);
   const rowRoad=/Bày mưu/.test(f.all);const routeOk=s1.plot&&norm(f.line).indexOf(norm('Bày mưu '+s1.route))>=0&&(!rowRoad||norm(f.all).indexOf(norm('Bày mưu '+s1.route))>=0);
   ok(`plottap ${nm}: tap → S deltas == the drawn row's visible Tốn (khắc · Bạc · Sức · Đức)`,s1.plot&&tonOk,JSON.stringify({ton:f.ton,vt,d,refused,end:s1.end,cover:f.cover}));
-  ok(`plottap ${nm}: started plot route == the face road (row line${rowRoad?' + drawn row':''}); no sent-servant piece on the plot face`,routeOk&&!/được sai|Chủ tin với|tin cậy .* \+/.test(f.line+' '+f.all),JSON.stringify({route:s1.route,line:f.line.slice(0,400),drawn:f.all.slice(0,300)}));
+  ok(`plottap ${nm}: started plot route == the face road (row line${rowRoad?' + drawn row':''}); no sent-servant / act-now «Được ngay» piece on the plot face`,routeOk&&!/được sai|Chủ tin với|tin cậy .* \+|Được ngay/.test(f.line+' '+f.all),JSON.stringify({route:s1.route,line:f.line.slice(0,400),drawn:f.all.slice(0,300)}));
   ok(`page errors 0 (plottap ${nm})`,errs.length===0,errs.join(' | '));done=true;await p.close()}
   if(!done)ok(`plottap ${nm}: reached a plot-target door row`,false,'3 attempts')}
  /* tap: real taps on both devices */
