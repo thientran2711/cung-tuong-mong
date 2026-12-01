@@ -86,10 +86,11 @@ if(typeof luxOf==="function"){const lx0=luxOf;luxOf=function(p){const x=lx0.appl
 function petSniffO(t){let b=0,P0=null;for(const P of tsbPets(t)){const T=petT(P);if(!T.sniff||!petOk(P)||(P.sn||-99)>tsbWk()-8)continue;const o=Math.round(T.sniff*(P.care>=60?1:.7));if(o>b){b=o;P0=P}}return[b,P0]}
 function petSniff(a,t){if(!t)return"";const [o,P]=petSniffO(t);if(!P||!roll(o))return"";P.sn=tsbWk();try{PETSTAT.sniff++}catch(e){}const T=petT(P);
  return `<span class="${t===S?"g":"n"}">Món ăn dâng lên cho ${NM(t)} vừa đặt xuống, ${T.n.replace(/^./,c=>c.toLowerCase())} đánh hơi rồi xù lông, nhất định không chịu lại gần; ${t===S?"ngươi":NM(t)} sinh nghi, sai đổ đi. Mưu hại qua đồ ăn không thành.</span> `}
-function petWrapAct(k,cost){try{const A0=ACT[k];if(!A0||A0.__pet)return;const f0=A0.f;A0.f=function(a,t){try{const m=petSniff(a,t);if(m){cost(a);return m}}catch(e){}return f0.apply(this,arguments)};A0.__pet=1}catch(e){}}
-petWrapAct("poison",a=>{a.schemes=(a.schemes||0)+1;ap(a,{duc:-10})});
-petWrapAct("slowpoison",a=>{a.schemes=(a.schemes||0)+1;ap(a,{bac:-40})});
-petWrapAct("kpoison",a=>{a.schemes=(a.schemes||0)+1;ap(a,{duc:-20})});
+function petWrapAct(k,cost){try{const A0=ACT[k];if(!A0||A0.__pet)return;const f0=A0.f;A0.f=function(a,t){try{const m=petSniff(a,t);if(m){cost(a,t);return m}}catch(e){}return f0.apply(this,arguments)};A0.__pet=1}catch(e){}}
+/* D-DATA-D-FIX (RV-D-36 FAIL 1, law 3/4/11): a sniffed scheme pays what its card face shows, from the one core — this wrapper is OUTSIDE jecon, so the target-priced part is paid here (actBac = econSchemePrice incl. rank/guard mul + her frozen price) */
+petWrapAct("poison",(a,t)=>{a.schemes=(a.schemes||0)+1;ap(a,{bac:-actBac("poison",a,t),duc:-BAL.actDuc.poison})/* + the thạch tín bạc (jbal2 BAL.poisonBac, priced by jecon) the face shows */});
+petWrapAct("slowpoison",(a,t)=>{a.schemes=(a.schemes||0)+1;ap(a,{bac:-actBac("slowpoison",a,t)})});
+petWrapAct("kpoison",a=>{a.schemes=(a.schemes||0)+1;ap(a,{duc:BAL.eff.j8.kpoisonCost})});
 /* guard: sneaking into her palace (plant items, musk) is harder with a watchdog (thathu/phonghoa read it through tsbGuard) */
 ["plant","musk"].forEach(k=>{try{const A0=ACT[k];if(!A0||A0.__petg)return;const o0=A0.o;A0.o=function(a,t){const o=o0.apply(this,arguments);try{const g=petGuard(t);if(g)return oddsCl(Math.round(o-g*.8))}catch(e){}return o};A0.__petg=1}catch(e){}});
 /* the wild-beast act: a hunting dog keeps beasts out */
