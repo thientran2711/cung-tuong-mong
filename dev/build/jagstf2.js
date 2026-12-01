@@ -31,7 +31,7 @@ function stf2BribeW(s,O,odds){const K=BAL.ag.stf2.bribe;const t=K.tell*(s.loyal|
  const W={take:odds,tell:ref*t/Math.max(.001,t+q),quiet:ref*q/Math.max(.001,t+q)};return O.map(x=>[x,W[x.id]*stf2Tr(s,x.tag)])}
 function stf2Bribe(a,s,o,odds,cost){if(!stf2On()||!s||s===S||s.sid==null||!o)return null;
  const O=cnvBribeOpts(s,a,o,cost);const c=mindPick(stf2BribeW(s,O,odds),s)||O[0];stf2C("bribe_"+c.id);stf2Do(s,c);
- return c.id==="take"?`${s.name} (người hầu của ${NM(o)}) nhận bạc của ${NM(a)}, thành tai mắt. `:c.id==="tell"?`${s.name} từ chối bạc của ${NM(a)} và mách chủ. `:`${s.name} từ chối bạc của ${NM(a)}. `}
+ return c.id==="take"?`${s.name} (người hầu của ${NM(o)}) nhận bạc của ${NM(a)}, thành tai mắt. `:c.id==="tell"?`${s.name} từ chối bạc của ${NM(a)} và mách chủ${typeof spyToldTxt==="function"?spyToldTxt():""}. `:`${s.name} từ chối bạc của ${NM(a)}. `}
 /* ordered to do a dishonourable deed (j29 runAct, sent servant sv of master a, target t) → "obey" | "half" (done, odds − BAL.road.hp.half) | "refuse" | "tell" (the deed is not done) */
 function stf2Ord(a,sv,t,k){if(!stf2On()||!sv||sv===S||!a)return null;const K=BAL.ag.stf2.ord,lo=(sv.loyal||0)/100;
  const O=cnvOrdOpts(sv,a,t||a,null);const W={obey:K.obey*lo,refuse:K.refuse+(typeof netIs==="function"&&netIs(sv,"loyal")?K.loyalTr:0),tell:K.tell*(1-lo)*(sv.spyFor?K.spy:1),half:(K.half||0)*(1-lo)};
