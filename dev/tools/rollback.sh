@@ -35,7 +35,7 @@ flock $LOCK git fetch -q origin main:refs/remotes/origin/main '+refs/tags/live/*
 M=$(git rev-parse origin/main)
 isanc(){ git merge-base --is-ancestor "$1" "$M" 2>/dev/null && return 0
   [ -f "$(git rev-parse --git-common-dir)/shallow" ] || return 1
-  flock $LOCK git fetch -q --deepen=500 origin main:refs/remotes/origin/main 2>/dev/null; git merge-base --is-ancestor "$1" "$M" 2>/dev/null; }
+  flock $LOCK git fetch -q --depth=100 origin main:refs/remotes/origin/main 2>/dev/null; git merge-base --is-ancestor "$1" "$M" 2>/dev/null; }
 MT=$(git rev-parse "$M^{tree}")
 BL=$(git show "$M:index.html" 2>/dev/null | sed -n 's/^window\.CTM_BI=\(.*\);$/\1/p' | python3 -c 'import json,sys;b=json.loads(sys.stdin.read() or "null") or {};print(" ".join(x["s"].rstrip("+") for x in (b.get("h") or [])))')
 KNOWN=" $(git for-each-ref --format='%(*objectname)%(objectname)' 'refs/tags/live/*' | while read x; do git rev-parse "${x:0:40}^{commit}" 2>/dev/null; done | tr '\n' ' ') $(for x in $BL; do git rev-parse -q --verify "$x^{commit}"; done | tr '\n' ' ') "
