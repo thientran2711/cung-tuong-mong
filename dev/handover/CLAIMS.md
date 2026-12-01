@@ -1178,3 +1178,5 @@ C-PLAY-1 (PLAY-TEST: one full life by real touch on LIVE 2d997dfd, Fold then iPa
 B-RV-9 (THE B reviewer; from HANDOVER at END of reports/b-rv-8.md a8a9a969) | review/* verdicts | (opening, opus, Foreman B c5) | RUNNING | 01/12 15:02Z
 RV-D-23 (review review/ev-face-rescan 2e5931c1) | reports/ev-face-rescan-rv23.md | session_01964izCRKiypWJhhnnkVWfx (opus, Foreman D c5) | RUNNING | 01/12 15:26Z
 EV-FACE-RESCAN-2 (D-data OPEN: Tai mắt mách chủ ×9, q72Tok cap dry run, j70thr Tâm cơ, act-audit cao) | review/ev-face-rescan-b | session_01964izCJZg2EXiggtprfykY (opus, Foreman D c5) | RUNNING | 01/12 15:26Z
+F-TASKS-1 (TASKS-REFRESH: rebuild dev/handover/TASKS_OPEN.md from truth, order MAIN 219 01/12 14:30Z) | reports/f-tasks-1.md | session_01UV1Szi9RB3D7LQoquEVvNZ (sonnet, FOREMAN F c3) | RUNNING | 01/12 15:30Z
+F-N13-VERIFY (N13 «Lời nhận xét» name tag over the picture, OD:L2849; verify LIVE Fold+iPad + family, order MAIN 219) | reports/f-n13-verify.md | session_01UV1SziJ5KZroPsCHkakie5 (F-QC2 sonnet, FOREMAN F c3) | RUNNING | 01/12 15:30Z
