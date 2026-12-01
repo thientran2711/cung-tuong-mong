@@ -22,11 +22,19 @@ function loadFigs(){try{Promise.all(FIGF.map(u=>fetch(u,{cache:"no-cache"}).then
 loadFigs();setInterval(loadFigs,300000);
 /* which art group a person belongs to, preferred first */
 const MANSUB={"thị vệ":["guard","thive","thi ve","vesi"],"thái y":["physician","doctor","thaiy"],"vương gia":["prince","royal","vuonggia","wang"],"nhạc sư":["musician","nhacsu","music"],"sứ thần":["envoy","suthan","ambassador"],"họa sư":["painter","hoasu"]};
-function figWho(p){if(!p)return null;if(p===S)return S;const k=p.kind;if(k==="emp")return S.emp;if(k==="th"){S.thO=S.thO||{};return S.thO}if(k==="maid"&&!p.ref)return S.maid;if(k==="ty"&&!p.ref)return S.court&&S.court.ty;if(k==="ksp"&&!p.ref)return S.court&&S.court.ksp;return p.ref||p}
+/* f-pfig (owner B8 «cung nữ ???» / grey figure beside her for weeks): the ledger descriptors j95 hands the stage for another house's maid («mm:<consort>») and for a staff servant
+   ({kind:"npc",sid}) carry NO ref, so figWho answered the bare descriptor, figRoles saw no role and figFor returned "" → a grey silhouette for ever, even for a person she KNOWS
+   (her own mistress's maid, st 3). The real person is the maid entity of that consort / the servant with that sid: look her up here, once, for every caller (figFor, j59, jfigseal, kit). */
+function figNpcEnt(p){try{if(!p||p.kind!=="npc")return null;
+ if(typeof p.lid==="string"&&p.lid.indexOf("mm:")===0&&p.lid!=="mm:me"){const v=typeof RV==="function"?RV(+p.lid.slice(3)):null;const m=v&&v.maid;return m&&m.name===p.name?m:null}
+ if(typeof p.lid==="string"&&/^c:[a-z]{2,3}$/.test(p.lid)){const e=S&&S.court&&S.court[p.lid.slice(2)];return e&&typeof e==="object"&&e.name===p.name?e:null}/* c:tq (Tổng quản) … a court officer of S.court, named; «c:tgk» / «c:ttp» are titles with no person: they stay the silhouette */
+ if(p.sid!=null&&typeof j95sv==="function")return j95sv("s"+p.sid)}catch(e){}return null}
+function figIsRivalMaid(w){try{return !!w&&(rivals||[]).some(v=>v&&v.maid===w)}catch(e){return false}}
+function figWho(p){if(!p)return null;if(p===S)return S;const k=p.kind;if(k==="npc"&&!p.ref){const e=figNpcEnt(p);if(e)return e}if(k==="emp")return S.emp;if(k==="th"){S.thO=S.thO||{};return S.thO}if(k==="maid"&&!p.ref)return S.maid;if(k==="ty"&&!p.ref)return S.court&&S.court.ty;if(k==="ksp"&&!p.ref)return S.court&&S.court.ksp;if(k==="peddler"&&!p.ref)return S.court&&S.court.ped;return p.ref||p}
 function figRoles(who){if(!who)return[];if(who===S)return["player","heroine"];if(who===S.emp)return["emperor"];if(who===S.thO)return["thaihau"];
  const C=S.court||{};if(who===C.ty)return["physician"];if(who===C.tq||who===C.ksp||who===C.ped)return["eunuch"];
  if((S.men||[]).includes(who))return who.rw==="thái y"?["man","physician"]:["man"];
- if(who===S.maid||who.role==="maid")return (who.age||BAL.ageMin)>=BAL.ageBand[1]||who.old?["mama","maid"]:["maid"];
+ if(who===S.maid||who.role==="maid"||figIsRivalMaid(who))return (who.age||BAL.ageMin)>=BAL.ageBand[1]||who.old?["mama","maid"]:["maid"];
  if(who.role==="eunuch"||who.role==="eun")return["eunuch"];
  if((rivals||[]).includes(who))return["consort"];return[]}
 function figAgeOf(who){return who===S?S.age||BAL.ageMin:who===S.thO?S.thAge||55:who.age||20}
