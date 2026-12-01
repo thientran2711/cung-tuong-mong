@@ -91,7 +91,16 @@ function kstgFig(mb,cls,src,tagHTML){const grey=!!src&&typeof KIT_GREYSRC!=="und
    kitFigLate), the picture fades in when decoded (never half-painted: its content stays off until decoded); when it loads the stage re-lays with its painted box (KST_OB);
    a picture jcdn gave up on = kstg-nofig (as before) */
 function kstgLate(dl,im){try{if(!im||(im.complete&&im.naturalWidth)||im.__kstL===im.getAttribute("src"))return;im.__kstL=im.getAttribute("src");
- if(typeof kitFigLate==="function")kitFigLate(im,()=>{try{if(dl&&dl.isConnected)kstgPlace(dl)}catch(e){}},()=>{try{im.parentNode.classList.add("kstg-nofig")}catch(e){}})}catch(e){}}
+ if(typeof kitFigLate==="function")kitFigLate(im,()=>{try{if(dl&&dl.isConnected)kstgPlace(dl)}catch(e){}},()=>{try{im.parentNode.classList.add("kstg-nofig");const mb=im.parentNode.parentNode,M=typeof Q!=="undefined"&&Q&&Q[0]||null;if(mb&&dl&&dl.isConnected&&im.parentNode.classList.contains("kstg-sp"))kstgSpkFace(mb,M,typeof kstgTalkWants==="function"&&kstgTalkWants(dl))}catch(e){}})}catch(e){}}
+/* K-SPK-FACE-2 (B-KIT-D-2 job 10, OD L2429 «whoever comes to find her is ALWAYS shown with face + name», LUẬT SỬA CẢ NHÓM: every stage frame with a speaker):
+   «a dialogue's two figures carry their own tags» holds only while the SPEAKER's figure really stands. KK36 drops a grey stand-in (§59.1 silhouette: a maid / eunuch with
+   no own art) and a picture jcdn gave up on is hidden (.kstg-nofig) — then the talk had no speaker face and no name at all (kit-face-r3 C4 Fold PEND:cmTt / cmTd,
+   household maid «Cầm Nhi»). The speaker then gets the SAME §102.7b faces row as on an event stage; re-checked when a figure picture fails late (kstgLate) */
+function kstgSpkFace(mb,m,two){const spF=mb&&mb.querySelector(":scope>.kstg-sp"),stands=!!(two&&spF&&!spF.classList.contains("kstg-nofig"));
+ try{const pm=mb.querySelector(".kpmain"),w0=m&&m.who&&typeof m.who==="object"?m.who:null;let pr=w0&&typeof kitWhoPerson==="function"?kitWhoPerson(w0):w0;if(pr&&pr.src&&!pr.kind&&!pr.name)pr=null;
+  const old=pm&&pm.querySelector(":scope>.faces.kstg-spk");if(stands||!pm||!w0||pr===S||!pr){if(old)old.remove()}else if(!old){const [r,nm]=typeof kszRankName==="function"?kszRankName(pr):["",pr.name||""];const fo=w0.src?w0:(typeof pFor==="function"?pFor(pr):w0);
+   const T=x=>String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g,"");const have=[...pm.querySelectorAll(":scope>.faces>figure figcaption")].some(c=>nm&&T(c.innerHTML).includes(T(nm)));
+   if(!have&&nm){const d=document.createElement("div");d.className="faces kstg-spk";d.innerHTML=`<figure>${pframe(Object.assign({},fo,{rw:""}))}<figcaption>${typeof kitNameRank==="function"?kitNameRank(r,nm,fo.col):`<b>${nm}</b>`}</figcaption></figure>`;pm.prepend(d)}}}catch(e){console.error("kstg spk face",e)}}
 function kstgFigs(dl,mb){try{const m=typeof Q!=="undefined"&&Q&&Q[0]||null;let who=m&&m.who&&typeof m.who==="object"?m.who:null;
  /* KK36 (vlnvp: the speaker slot showed HER): a FACE object (pEunCourt / pMaid style {src,nm}) is resolved to the real person it names (kitWhoPerson, jksize) — his own figure + tag */
  let own="";if(who&&who.src&&!who.kind){const r=typeof kitWhoPerson==="function"?kitWhoPerson(who):who;if(r&&r!==who&&!(r.src&&!r.kind)){who=r;try{const d=document.createElement("div");d.innerHTML=kszFigHtml(r);const k=d.querySelector(".kt3");own=k?k.innerHTML:""}catch(e){}}else who=null}
@@ -112,10 +121,7 @@ function kstgFigs(dl,mb){try{const m=typeof Q!=="undefined"&&Q&&Q[0]||null;let w
     OD 26/11 ~22:07Z «no figure on an event stage»): the person who speaks on an event stage (Q item .who: a consort, a household maid / eunuch …) stands in the
     INFO BOX as the kit face + rank/name tag of the faces row (the .faces part every story uses, j3) — before: no face and no name at all (figures are removed above).
     Not in a dialogue (two figures carry their own tags), not when the story already names that face, not for HER. */
- try{const pm=mb.querySelector(".kpmain"),w0=m&&m.who&&typeof m.who==="object"?m.who:null;let pr=w0&&typeof kitWhoPerson==="function"?kitWhoPerson(w0):w0;if(pr&&pr.src&&!pr.kind&&!pr.name)pr=null;
-  const old=pm&&pm.querySelector(":scope>.faces.kstg-spk");if(two||!pm||!w0||pr===S||!pr){if(old)old.remove()}else if(!old){const [r,nm]=typeof kszRankName==="function"?kszRankName(pr):["",pr.name||""];const fo=w0.src?w0:(typeof pFor==="function"?pFor(pr):w0);
-   const T=x=>String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g,"");const have=[...pm.querySelectorAll(":scope>.faces>figure figcaption")].some(c=>nm&&T(c.innerHTML).includes(T(nm)));
-   if(!have&&nm){const d=document.createElement("div");d.className="faces kstg-spk";d.innerHTML=`<figure>${pframe(Object.assign({},fo,{rw:""}))}<figcaption>${typeof kitNameRank==="function"?kitNameRank(r,nm,fo.col):`<b>${nm}</b>`}</figcaption></figure>`;pm.prepend(d)}}}catch(e){console.error("kstg spk face",e)}
+ kstgSpkFace(mb,m,two);
  }catch(e){console.error("kstgFigs",e)}}
 /* §102.3 kind "pick" (KIT §101.9 kitKind): the frame's choices are THẺ GỖ TREO on the stage, never a hand */
 function kstgPickWants(){try{return typeof kitKind==="function"&&typeof Q!=="undefined"&&kitKind(Q[0])==="pick"}catch(e){return false}}
@@ -245,6 +251,7 @@ ${P} .opts.khand{visibility:hidden!important;pointer-events:none!important}
 ${P}>.khplate,${P}>.khconf{display:none!important}
 ${P} .kpmain.ksay{overflow-y:auto!important;padding:10px 16px 12px!important;border-radius:16px!important;background:#fffaf0f0!important;border:1px solid #b8901f88!important;box-shadow:0 3px 12px rgba(0,0,0,.22)!important;cursor:pointer;overflow:visible!important}
 ${P} .kpmain.ksay>.faces{display:none!important}
+${P} .kpmain.ksay>.faces.kstg-spk{display:flex!important;float:left;margin:0 10px 2px 0!important}/* K-SPK-FACE-2: a talk whose speaker figure cannot stand (grey stand-in / failed picture) keeps the §102.7b speaker face + rank/name in the bubble */
 ${P} .kpmain.ksay .kfacts>.kfact{display:none!important;border:0!important;margin:0!important;padding:0!important}
 ${P} .kpmain.ksay .kfacts>.kfact.kson{display:block!important;font-size:1.02rem;line-height:1.45}
 ${P} .kpmain.ksay::before{content:"";position:absolute;left:var(--ktail,30px);top:-11px;width:18px;height:18px;background:inherit;border-left:1px solid #b8901f88;border-top:1px solid #b8901f88;transform:rotate(45deg);border-radius:3px 0 0 0}
