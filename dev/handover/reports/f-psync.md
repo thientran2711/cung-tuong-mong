@@ -48,3 +48,16 @@ Other header fields checked: date (S.month/tuan, from the save), rank «Tú nữ
 1. B34 neighbour: before the selection a cnv life's S.place = "home" = the PROVISIONAL mistress's palace (stage plaque «Tích Cần viện»). The selection cards cover it, so the player barely sees it; fixing where she stands before placement is game logic (srvInit order), not a header mirror — left for a foreman decision.
 2. The selection-day card says «còn N khắc» for the DAY (e.g. «Buổi trưa · còn chín khắc») while the top bar, like every palace day, counts khắc left in the BUỔI («trưa · còn 1 khắc»). Both are true; same convention as the palace day. If she wants one wording, that is a VANPHONG/kit decision.
 3. The grey silhouette roommate in Dưỡng Tú viện (shots) is F-PFIG's B8, not touched.
+
+## rv2 — answer to F-RV9 FAIL (B34 family not complete) — RV READY review/f-psync @ 05c47a1c (FF of 8adb1225)
+Fixed (j42, all read srvMShown() = null while the cnv selection is pending): (1) srvHud2 — the «Chủ: <name>» hud2 chip (also shown in the status sheet .khg); (2) srvCourtRow — the «Trong cung» row; (3) srvMapFix — the «cung chủ» map tag; (4) placeInfo("home") room name «Phòng cung nữ · <palace>» → «Phòng cung nữ».
+Re-scan of every srvM() in j42 (and the other 24 files using it): srvHud (hud-sung) already reads srvTitle(); the rest are game logic / event cards that only run after the selection (orders, scolds, bribes, staff tab, visits) — unchanged. srvStaffTabHTML (colleagues = the provisional house's staff) is a tab not reachable before the selection — left, noted.
+| Display (cnv, before the selection) | main | rv1 8adb1225 | rv2 05c47a1c |
+|---|---|---|---|
+| #me-r / srvTitle «… của <mistress>» | yes | no | no |
+| hud2 «Chủ:» chip / status sheet | yes | yes | no |
+| «Trong cung» row (srvCourtRow) | yes | yes | no |
+| map «cung chủ» tag | yes | yes | no |
+| room name «Phòng cung nữ · <palace>» | yes | yes | no |
+psync-header.js: static list +4 hooks; runtime B34 checks #hud2 innerHTML, kitCourtRows(), placeInfo("home"), header text at 755x1000 AND 1180x820. main 8 FAIL → rv2 ALL PASS. maid-ladder-6 PASS, hdr-kiep PASS.
+Still open (logic, foreman call): before the selection S.place = the provisional mistress's palace, so she stands in that room as a real person (stage figure/name) — not a header mirror.
