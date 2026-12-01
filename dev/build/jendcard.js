@@ -16,10 +16,20 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 /* ---------- (1) direction ---------- */
 /* closure heads (the h over() receives, KIT_END.names keys) whose direction is not read from a jleave kind */
 const HEAD_DIR={"Thái phi":"giu","Ma ma":"giu","Một đời an nhiên":"giu","Lãnh cung":"tu","Tuổi xuân tàn trong lãnh cung":"tu",
- "Hoàng thái hậu":"quyen","Mẫu hậu Hoàng thái hậu":"quyen","Tân đế đăng cơ":"quyen","Nhiếp chính Thái hậu":"quyen","Thái hoàng thái hậu":"quyen",
- "Nữ đế thoái vị":"roi","Bị ép trả rèm":"giu","Thái hậu bị giam lỏng":"tu","Nữ đế bị phế":"tu","Ban hoa":"roi",
- /* home-life endings (jkc / jkc2, before she entered) */
- "Ở lại quê nhà":"giu","Nữ phu tử":"giu","Công chúa ở lại cố quốc":"giu","Làm người ở nhà lý trưởng":"giu"};
+ "Tân đế đăng cơ":"quyen","Ban hoa":"roi",
+ /* j99succ — ALL 13 heads of SUCC_END (rv67 #1: no ruling empress falls to «rời cung»); a SUCC_END head missing here → quyen by succDir, never a fall-through */
+ "Hoàng thái hậu":"quyen","Mẫu hậu Hoàng thái hậu":"quyen","Thái hoàng thái hậu":"quyen","Thái hậu bị giam lỏng":"tu",
+ "Nhiếp chính Thái hậu":"quyen","Thái hậu chấp chính":"quyen","Nhị thánh lâm triều":"quyen","Bị ép trả rèm":"tu",
+ "Nữ đế":"quyen","Nữ đế thoái vị":"giu"/* Thái thượng hoàng, lives on in the palace by the lotus lake */,"Thiên cổ nhất đế":"quyen","Nữ đế bị phế":"tu","Mưu nghịch bất thành":"tu",
+ /* home-life endings (jkc / jkc2, she never entered the palace; rv67 #2) */
+ "Ở lại quê nhà":"giu","Nữ phu tử":"giu","Công chúa ở lại cố quốc":"giu","Làm người ở nhà lý trưởng":"giu",
+ "Làm thiếp nhà phú hộ":"theo","Chính thất hầu phủ":"theo","Gả xa":"theo","Làm thiếp nhà quyền quý":"theo","Vợ quan thanh liêm":"theo",
+ "Bỏ trốn":"theo"};/* the 6 home rare endings (kcR1–R6) read BAL.endc.rare via S.r97 (one table) */
+/* the opening pool of an ending whose words differ from its direction's (Từ Ninh cung under guard is not lãnh cung) */
+const HEAD_OPEN={"Thái hậu bị giam lỏng":"giam","Bị ép trả rèm":"giam"};
+const succDir=H=>{try{if(typeof SUCC_END==="object")for(const k in SUCC_END)if(SUCC_END[k]&&SUCC_END[k].h===H)return HEAD_DIR[H]||"quyen"}catch(e){}return""};
+const isHome=()=>{try{return !!(S&&S.kc&&!S.kc.inPal)}catch(e){return false}};
+window.END_HEAD_DIR=HEAD_DIR;
 const KIND_DIR={phu:"roi",que:"roi",tu:"roi",tron1:"roi",vuong:"roi",other:"roi",day:"giu",hon:"theo",thiep:"theo",tron:"theo",hoa:"theo",dan:"tu",duoi:"tu"};
 const HT_RE=/du ngoạn|theo Hoàng thượng|cùng Hoàng thượng rời|Thái thượng hoàng/i;
 function geHit(){try{const g=S&&S.ge,r=g&&g.res;if(!r||!r.ok||typeof GE_CAT!=="object"||!GE_CAT[g.b])return null;const e=GE_CAT[g.b].e[r.i];return e?{b:g.b,i:r.i,sh:r.sh,ti:r.ti,fork:e[3],e}:null}catch(e){return null}}
@@ -31,8 +41,10 @@ function endDirOf(h,t,fate,live,ep){const H=strip(h),F=strip(fate);
  if(!live)return"tu";
  if(/^Đại kết cục/.test(H)){const g=geHit();if(g)return forkDir(g.fork)}
  if(HT_RE.test(`${H} · ${F}`))return"ht";
+ /* a rare ending's own exit (j97 r97 exit): jend's over() wrapper is OUTSIDE j32 over(), so S.kesT = KIT_END.next ("rare") is already set here (rv67 #5: live, scan row «rare exit · neutral head») */
  if(S&&S.kesT==="rare"){const r=rareHit();if(r)return rareDir(r.a)}
- if(HEAD_DIR[H])return HEAD_DIR[H];
+ if(isHome()){const r=rareHit();if(r&&/^kcR\d/.test(r.a||"")&&EB().rare[r.a])return EB().rare[r.a]}
+ if(HEAD_DIR[H])return HEAD_DIR[H];{const d=succDir(H);if(d)return d}
  if(/lãnh cung/i.test(`${H} · ${F}`))return"tu";
  const k=ep&&ep.k?ep.k:(typeof lpvKindOf==="function"?lpvKindOf(h,fate,t,live):"");if(k&&KIND_DIR[k])return KIND_DIR[k];
  let ty="";try{ty=typeof kesLife==="function"?kesLife(h,fate,live):""}catch(e){}
@@ -63,6 +75,7 @@ const OPEN={
  ht:["Hoàng thượng truyền ngôi cho Thái tử, rồi cùng ngươi rời kinh thành trên một cỗ xe không cờ.","Ngươi theo người du ngoạn thiên hạ: mùa xuân ngắm hoa Giang Nam, mùa thu nghe sóng Động Đình.","Không còn chầu triều, không còn lục cung; chỉ còn hai người và những con đường chưa đi."],
  tu:["Cửa lãnh cung khép lại sau lưng ngươi; năm này qua năm khác chỉ có tiếng gió lùa qua song.","Ngươi sống những ngày còn lại trong gian phòng lạnh, áo cũ, cơm nguội, không ai đoái hoài.","Người đưa cơm thay mấy lượt; chẳng ai trong cung còn nhớ ngươi từng được sủng."],
  roi:["Ngươi rời bức tường son, bắt đầu một cuộc đời không ai ghi vào sổ cung.","Ngoài cung, ngày dài hơn và đêm yên hơn; ngươi sống như người thường."],
+ giam:["Cửa Từ Ninh cung khóa then từ bên ngoài; cấm quân thay ca canh giữ ngày đêm.","Ngươi vẫn mang danh Thái hậu, nhưng mỗi bước ra khỏi điện đều có người theo sau.","Thân tín của ngươi bị đổi đi hết; người hầu mới chỉ cúi đầu, không ai nói với ngươi một câu thật lòng."],
  theo:["Ngươi theo người ấy đi, không ngoái lại nhìn cửa cung.","Từ nay nhà ngươi là nơi có người ấy; gian phòng nhỏ mà ấm."]};
 const KIDS={y:["{k} lớn lên khôn ngoan; mỗi lần đến thỉnh an đều quỳ rất lâu trước mặt ngươi.","Con cháu ngươi {n} người, ngày mừng thọ quỳ kín cả thềm điện.","Ngươi tự tay dạy {k} đọc sách, dạy cả điều nên tránh trong cung."],
  ht:["{k} ở lại kinh thành gánh việc nước; thư nhà gửi theo mỗi trạm dịch.","Mỗi năm một lần, {k} sai người tìm cha mẹ giữa đường xa để dâng áo ấm."],
@@ -87,16 +100,38 @@ const POST={giu:["Cung cũ của ngươi được giữ nguyên; mỗi năm đ�
  theo:["Người ấy giữ trọn lời hẹn, đến cuối đời vẫn nhắc tên ngươi.","Câu chuyện của ngươi và người ấy thành khúc hát trong dân gian."],
  ht:["Thiên hạ kể mãi chuyện vị phi theo Hoàng thượng đi khắp non sông."],tu:["Ngươi đi rồi, nhưng chuyện về ngươi còn ở lại."]};
 const POST0=["Ngươi đi rồi, nhưng chuyện về ngươi còn ở lại.","Hương tàn khói lạnh, mà người đời chưa quên ngươi.","Mộ ngươi cỏ đã xanh, tên ngươi vẫn còn người nhắc."];/* the legacy line (LEG) names the title once */
+/* HOME LIFE (rv67 #2): a life that closed at home before she ever entered (jkc / jkc2; S.kc && !S.kc.inPal) and that jleave's lpvKc passage does not write —
+   no palace word (cung · lục cung · Hoàng thượng · tường son) in any of these lines */
+const OPEN_H={giu:["Ngươi ở lại quê nhà; sớm hôm bên cha mẹ, chiều ra bờ ruộng dâu.","Ngày tháng nơi quê cũ trôi chậm như nước dưới chân cầu tre.","Chuyện tuyển tú năm nào chỉ còn là câu kể bên bếp lửa mỗi tối mùa đông."],
+ theo:["Kiệu hoa đưa ngươi về nhà chồng; chuyện tuyển tú năm nào chỉ còn là câu kể cho con cháu.","Từ nay nhà ngươi là nơi có người ấy; gian phòng nhỏ mà ấm.","Ngươi theo người ấy đi, không ngoái lại nhìn ngõ nhà cũ."],
+ roi:["Ngươi rời quê nhà ra đi; đường xa dặm dài, không quay về căn nhà cũ nữa.","Ngươi đi một con đường không nữ nhân nào trong họ từng đi."],
+ quyen:["Sổ sách, thuyền buôn, người làm công đều qua tay ngươi; cả vùng phải nể mặt.","Lời ngươi nói ra, cả họ không ai dám trái; việc lớn việc nhỏ đều hỏi ý ngươi."],
+ tron:["Ngươi theo người ấy xuống phương Nam; hai người sống trong ngôi nhà nhỏ bên sông, không ai biết họ là ai.","Từ đêm ấy, ngươi không còn là tiểu thư nhà ai; chỉ là vợ của một người thường."],
+ thiep:["Ngươi về làm thiếp, ở gian phòng phía tây, sau chính thất.","Nhà ấy cũng có hậu viện, có thứ bậc; ngươi là người đến sau cùng."],
+ o:["Ngươi ở nhà lý trưởng trừ nợ; sớm gánh nước, tối xay lúa.","Nợ nhà trả dần từng mùa; ngươi quen với tiếng chủ nhà gọi từ lúc gà chưa gáy."],
+ co:["Ngươi ở lại cố quốc, giữa non nước quen thuộc từ thuở nhỏ.","Người khác đi hòa thân thay ngươi; mỗi năm ngươi thắp hương cầu bình an cho người ấy."]};
+/* a home ending's own opening (else its direction's): jleave's Trả thẻ bài lines are reused where they fit with no partner name (law 13: LPV_OPEN_KC tu / day / hoa) */
+const HOME_OPEN={"Bỏ trốn cùng người thương":"tron","Làm thiếp nhà phú hộ":"thiep","Làm thiếp nhà quyền quý":"thiep","Làm người ở nhà lý trưởng":"o","Công chúa ở lại cố quốc":"co",
+ "Xuất gia":"kc:tu","Nữ phu tử":"kc:day","Hòa thân thay công chúa":"kc:hoa"};
+const homeOpen=(H,dir)=>{const k=HOME_OPEN[H]||"";if(/^kc:/.test(k)){try{const L=LPV_OPEN_KC[k.slice(3)];if(L&&L.length)return L}catch(e){}}return OPEN_H[k]||OPEN_H[dir]||OPEN_H.giu};
+const KIDS_H={y:["{k} lớn lên khỏe mạnh; ngày tết dắt cháu về quỳ lạy ngươi.","Con cháu ngươi {n} người, ngày mừng thọ đông kín sân nhà.","Ngươi tự tay dạy {k} đọc sách, dạy cả điều nên tránh ở đời."],
+ n:["Ngươi không có con; mấy đứa cháu trong họ là người thân bên ngươi lúc tuổi già.","Không con cái, ngươi nhận nuôi một đứa trẻ mồ côi trong làng, dạy nó chữ và nghề."]};
+const LEG_H={ge:["Người trong vùng còn nhắc danh “{t2}” của ngươi nhiều năm sau."],rare:["Người trong vùng còn nhắc danh “{t2}” của ngươi nhiều năm sau.","Danh “{t2}” được chép vào gia phả, con cháu đọc mà kính phục."],
+ sung:["Người trong vùng vẫn kể chuyện ngươi thuở xuân thì, như kể một giấc mộng."],
+ none:["Gia phả chép tên ngươi một dòng; rồi cũng chẳng mấy ai còn nhớ.","Ngươi đi qua đời này lặng lẽ như một cánh hoa rơi bên giậu cúc quê nhà."]};
 const pk=L=>L[Math.floor(Math.random()*L.length)];
 const fill=(x,o)=>String(x).replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:m);
 function endEpiFor(h,t,fate,live,dir){if(!S)return null;if(S.ecEp&&S.ecEp.f===fate)return S.ecEp;
  const B=EB(),L=BAL.leave,leg=legacyOf(strip(typeof endName==="function"?endName(h,t,fate,live):h));
  const kids=(S.kids||[]).filter(x=>x&&x.alive),k0=kids[0],o={me:S.name,n:kids.length,k:k0?(k0.name||"con ngươi"):"",t2:leg.name};
  let ep=null;
- if(live){const age=S.age||20,suc=typeof S.suc==="number"?S.suc:60,R=B.yrs[dir]||B.yrs.giu;
+ if(live){const age=S.age||20,suc=typeof S.suc==="number"?S.suc:60,R=B.yrs[dir]||B.yrs.giu,H=strip(h),home=isHome();
   const y=Math.max(1,Math.round((R[0]+Math.floor(Math.random()*(R[1]-R[0]+1)))*(L.sucA+suc/L.sucD)));const a=Math.max(age+1,Math.min(L.maxAge,age+y));o.y=a-age;o.a=a;
-  const P=[pk(OPEN[dir]||OPEN.giu),pk(kids.length?(dir==="ht"?KIDS.ht:dir==="tu"?KIDS.ytu:dir==="roi"||dir==="theo"?KIDS.yout:KIDS.y):(dir==="ht"?KIDS.nht:dir==="tu"?KIDS.ntu:dir==="roi"||dir==="theo"?KIDS.nout:KIDS.n)),pk(SKIP[dir]||SKIP._),pk(LEG[leg.src]||LEG.none)];
-  ep={f:fate,k:"endc",kind:"after",ti:dirRow(dir).n,dir,age:a,yrs:o.y,kids:kids.length,txt:P.map(x=>fill(x,o)).join(" ")}}
+  const P=home?[pk(homeOpen(H,dir)),pk(kids.length?KIDS_H.y:KIDS_H.n),pk(SKIP._),pk(LEG_H[leg.src]||LEG[leg.src]||LEG_H.none)]
+   :[pk(OPEN[HEAD_OPEN[H]]||OPEN[dir]||OPEN.giu),pk(kids.length?(dir==="ht"?KIDS.ht:dir==="tu"?KIDS.ytu:dir==="roi"||dir==="theo"?KIDS.yout:KIDS.y):(dir==="ht"?KIDS.nht:dir==="tu"?KIDS.ntu:dir==="roi"||dir==="theo"?KIDS.nout:KIDS.n)),pk(SKIP[dir]||SKIP._),pk(LEG[leg.src]||LEG.none)];
+  /* the heading: the direction's name; an ALIVE «tu» ending (lãnh cung for life, giam lỏng) never says the death word «Mệnh tận» (rv67 #3) → the ending's own name */
+  const ti=dir==="tu"?(strip(typeof endName==="function"?endName(h,t,fate,live):"")||H||B.dir.tu.live):home?(dirRow(dir).nh||dirRow(dir).n):dirRow(dir).n;
+  ep={f:fate,k:"endc",kind:"after",ti,dir,age:a,yrs:o.y,kids:kids.length,home:home?1:0,txt:P.map(x=>fill(x,o)).join(" ")}}
  else{const g=geHit(),r=rareHit();if(!g&&!r)return null;const gd=g?forkDir(g.fork):rareDir(r.a);
   const P=[pk(POST0),pk(POST[gd]||POST.tu),pk(LEG[leg.src]||LEG.none)];
   ep={f:fate,k:"endc",kind:"post",ti:"Hậu thế",dir:gd,txt:P.map(x=>fill(x,o)).join(" ")}}

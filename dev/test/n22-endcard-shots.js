@@ -10,9 +10,13 @@ const pickStay=`(()=>{for(const b in GE_CAT){const i=GE_CAT[b].e.findIndex(e=>e[
 const CASES=[
  {k:'ge-quyen',dir:'quyen',btn:'Chuyển kiếp',go:`(()=>{const [b,i]=${pickGE};const e=GE_CAT[b].e[i];S.ge={b,st:['o','o','o','o'],res:{ok:1,i,sh:'t',ti:e[6],life:1}};kitEndNext('grand');over('Đại kết cục · '+e[6],'Thiên hạ quy về một mối.','Đại kết cục: '+e[6],true)})()`},
  {k:'xuat-cung',dir:'roi',btn:'Chuyển kiếp',go:`over('Xuất cung','Ngươi rời cung theo lệ.','Xuất cung',true)`},
- {k:'death-after-ge',dir:'tu',btn:'Chuyển kiếp',go:`(()=>{const [b,i]=${pickStay};const e=GE_CAT[b].e[i];S.ge={b,st:['o','o','o','o'],res:{ok:1,i,sh:'a',ti:e[7],life:1}};die('Bệnh nặng')})()`},
+ {k:'death-after-ge',dir:'tu',dead:1,btn:'Chuyển kiếp',go:`(()=>{const [b,i]=${pickStay};const e=GE_CAT[b].e[i];S.ge={b,st:['o','o','o','o'],res:{ok:1,i,sh:'a',ti:e[7],life:1}};die('Bệnh nặng')})()`},
  {k:'theo-ht',dir:'ht',btn:'Chuyển kiếp',go:`over('Cùng người du ngoạn thiên hạ','Hoàng thượng nhường ngôi cho Thái tử, cùng ngươi rời kinh.','Theo Hoàng thượng du ngoạn thiên hạ',true)`},
  {k:'thai-phi',dir:'giu',btn:'Chuyển kiếp',go:`over('Thái phi','Tiên đế băng hà; ngươi thành Thái phi, ở lại cung cũ.','Thành Thái phi',true)`},
+ /* fix round (review/e2-n22-endcard-2, rv67 #1–#3): a ruling empress (j99succ) · a home life that never entered (kc2End) · lãnh cung for life (alive heading) */
+ {k:'nhi-thanh',dir:'quyen',btn:'Chuyển kiếp',go:`(()=>{S.succ={p:'b',ch:2,y0:S.year};succEnd('b_rare')})()`},
+ {k:'home-que',dir:'giu',btn:'Chuyển kiếp',home:1,go:`(()=>{S.origin=Object.assign({},ORIGINS.find(x=>x.k==='cnv')||S.origin);S.kcPick='nha';S.kc=null;window.__bot=1;try{kc2Init('dan')}catch(e){}delete window.__bot;S.kc=S.kc||{kd:'dan',vil:'làng Hạ Trang'};S.kc.inPal=0;Q.length=0;kc2End('Ở lại quê nhà','Nàng ở lại làng. Hai năm sau nàng lấy một anh thợ mộc làng bên.')})()`},
+ {k:'lanh-cung',dir:'tu',btn:'Chuyển kiếp',go:`over('Lãnh cung','Ngươi u uất thành điên dại, sống nốt quãng đời trong lãnh cung.','Phát điên trong lãnh cung',true)`},
  {k:'geR-stay',dir:'giu',btn:'Tạ ơn',geR:1,go:`(()=>{const [b,i]=${pickStay};S.ge={b,st:['o','o','o','o'],res:{ok:1,i,sh:'t',ti:GE_CAT[b].e[i][6],life:1,fx:{}}};Q.length=0;pushDil(mkP('geR',{}),'Hồi kết nhánh');showModal()})()`}];
 const ok=[];const chk=(n,c,x)=>{ok.push([n,!!c]);if(!c)console.error('FAIL',n,x===undefined?'':JSON.stringify(x).slice(0,400))};
 (async()=>{const b=await chromium.launch();
@@ -30,12 +34,14 @@ const ok=[];const chk=(n,c,x)=>{ok.push([n,!!c]);if(!c)console.error('FAIL',n,x=
    const R=await p.evaluate(D=>{const M=document.getElementById('modal');const bg=M.querySelector(':scope>.kes-bg img');const d=M.querySelector('.dlg');
     const art=[...M.querySelectorAll('.dlg img')].map(i=>i.getAttribute('src')||'').find(s=>/ev-|ge-/.test(s))||'';const W=BAL.endc.dir[D];
     return {e:window.__e||'',cls:M.className,hid:M.hidden,plates:M.querySelectorAll('.kend-ti .kdh').length,epi:(M.querySelector('.kend-after')||{}).textContent||'',bg:bg?bg.getAttribute('src'):'',art,wantBg:W.bg,wantArt:W.art,
-     ov:document.documentElement.scrollWidth>innerWidth+1,clip:d?d.scrollHeight>d.clientHeight+2:false}},C.dir);
+     ov:document.documentElement.scrollWidth>innerWidth+1,txt:(d||M).textContent,clip:d?d.scrollHeight>d.clientHeight+2:false}},C.dir);
    const N=`${tag} ${C.k}`;chk(`${N}: opened, no error`,!R.e&&!R.hid&&/\bkes\b/.test(R.cls),R);
    if(!C.geR){chk(`${N}: 2 title plates`,R.plates===2,R.plates);chk(`${N}: epilogue`,R.epi.length>40,R.epi.slice(0,80))}
    chk(`${N}: full-screen picture = direction ${C.dir} (${R.wantBg})`,R.bg.endsWith(R.wantBg.replace(/^img\//,''))||R.bg===R.wantBg,R.bg);
    if(!C.geR)chk(`${N}: card picture = direction ${C.dir}`,!R.art||R.art.endsWith(R.wantArt.replace(/^img\//,'')),R.art);
    chk(`${N}: no horizontal overflow`,!R.ov);
+   if(!C.geR&&!C.dead)chk(`${N}: alive card never says «Mệnh tận»`,!/Mệnh tận/.test(R.txt),R.epi.slice(0,80));
+   if(C.home)chk(`${N}: home epilogue has no palace word`,!/(^|[^\p{L}])(cung|lục cung|Hoàng thượng|tường son|phi tần)([^\p{L}]|$)/u.test(R.epi.replace(/^[^.]*\.\s*/,'')),R.epi);
    if(OUT){await p.waitForTimeout(800);await p.screenshot({path:path.join(OUT,`${tag}-${C.k}.png`)})}
    console.log(N,'|',R.epi.replace(/\s+/g,' ').slice(0,260));
    const bt=p.locator('#modal button',{hasText:C.btn}).first();let tapped=false;try{await bt.click({timeout:5000});tapped=true}catch(e){}

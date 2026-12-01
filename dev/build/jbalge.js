@@ -217,10 +217,10 @@ BAL.ge={
 BAL.endc={
  dir:{giu:{art:"img/ev-le-xuan.webp",bg:"img/end-bg-grand.webp",next:"img/end-dir-giu.webp",n:"Giữ phận"},
       quyen:{art:"img/ev-tan-phong.webp",bg:"img/end-bg-throne.webp",next:"img/end-dir-quyen.webp",n:"Nắm quyền"},
-      roi:{art:"img/ev-nhap-cung.webp",bg:"img/end-bg-leave.webp",next:"img/end-dir-roi.webp",n:"Rời cung"},
+      roi:{art:"img/ev-nhap-cung.webp",bg:"img/end-bg-leave.webp",next:"img/end-dir-roi.webp",n:"Rời cung",nh:"Rời quê"/* the «Về sau» heading of a HOME life (never entered the palace; rv67 #2) */},
       theo:{art:"img/ev-hoa-than.webp",bg:"img/end-bg-rare.webp",next:"img/end-dir-theo.webp",n:"Theo người"},
       ht:{art:"img/ev-vi-hanh.webp",bg:"img/end-bg-fate.webp",next:"img/end-dir-ht.webp",n:"Theo Hoàng thượng"},
-      tu:{art:"img/ev-tang-le.webp",bg:"img/end-bg-death.webp",next:"img/end-dir-tu.webp",n:"Mệnh tận"}},
+      tu:{art:"img/ev-tang-le.webp",bg:"img/end-bg-death.webp",next:"img/end-dir-tu.webp",n:"Mệnh tận",live:"Lãnh cung"/* an ALIVE tu ending's «Về sau» heading when it has no name of its own (rv67 #3) */}},
  fork:["giu","quyen","roi","theo","ht"],/* GE_CAT e[3] → dir */
  /* the rare endings (j97 R97L arc id → dir): the 47 road rare endings + bd_/pt_ roads; a road's late rare ending «<id>_11» takes its road's dir unless listed;
     an id not listed → giu (n22-endcard-scan lists all 103) */
@@ -229,7 +229,9 @@ BAL.endc={
   ch_co:"giu",ch_benh:"quyen",ch_ho:"giu",ch_bi:"giu",thd_tho:"giu",thd_sach:"giu",thd_tro:"giu",thd_hoc:"giu",cnv_chu:"giu",cnv_ban:"giu",cnv_mat:"giu",cnv_ma:"quyen",
   s_than:"giu",s_thu:"quyen",s_hoa:"giu",s_su:"giu",s_dich:"giu",s_tinh:"giu",s_thay:"quyen",s_ban:"quyen",st_the:"quyen",st_con:"giu",st_dong:"quyen",
   bd_san:"giu",bd_soi:"giu",bd_tuyet:"giu",bd_hen:"giu",pt_hai:"giu",pt_su:"giu",pt_tang:"giu",pt_dang:"giu",
-  bd_soi_11:"quyen",ch_co_11:"quyen",cnv_ma_11:"quyen",td_ke_11:"quyen",tt_co_11:"giu",nc_vuong_11:"giu",ch_benh_11:"giu",dtq_binh_11:"giu",muoi_tuoc_11:"giu"},
+  bd_soi_11:"quyen",ch_co_11:"quyen",cnv_ma_11:"quyen",td_ke_11:"quyen",tt_co_11:"giu",nc_vuong_11:"giu",ch_benh_11:"giu",dtq_binh_11:"giu",muoi_tuoc_11:"giu",
+  /* the home road's rare endings (jkc KCRARE, before she entered): theo người unless she went her own way */
+  kcR1:"theo",kcR2:"theo",kcR3:"theo",kcR4:"roi",kcR5:"theo",kcR6:"quyen"},
  /* title plate tiers (kitTitlePlate 1..8): the cause title by direction, the legacy title by its source */
  tier:{giu:5,quyen:7,roi:5,theo:5,ht:7,tu:3,ge:8,rare:7,stat:4,none:2},
  /* legacy title rules (trùng sinh «danh hiệu»: kind · rich · schemer · talent · …): [key, stat (S[k], or "kids" = children alive), from, title, why];
