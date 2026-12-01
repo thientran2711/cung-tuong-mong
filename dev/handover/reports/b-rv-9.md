@@ -88,3 +88,20 @@ Merge on LIVE 4af48caa = review/kit-hint-winloss-rv9 8a161094 (built-only confli
 ### VERDICT: FAIL (1) → B-KIT-D-2
 1. K-HINT-WINLOSS (b) drops a «… 0» piece; when it is the ONLY fail piece («hỏng thì Hoàng hậu thiện cảm 0», P11 «Tố giác» with her liking clamped at 0) the rolled card loses its whole Bại row (kit-tier-rows T4, 2 of 4 runs). A card with odds must still say what failure brings (law 3 «no hidden outcome», kit rule Thành + Bại on every rolled card): when every piece of a row is a 0-piece, keep the row with the kit's nothing-word («không mất gì» / the kdup «không») instead of removing it. Whole family: every row (b) can empty (Thành, Được, Bại, Mất, Kèm; kitHint parts + jopic + jdoor doorGain). Add a test row: fail clause = only «X thiện cảm 0» → Bại row present with the nothing-word, at lv 0/1/2, Fold + iPad.
 FYI FOREMAN B: kit-hint-all census on LIVE e3831aa9 reads only 27 options (FAIL < 50); on 705128c6 it read 1118 → something landed since broke the census path (test or game) — needs an owner.
+
+## REVIEW 6 — K-FLIP-MOVE r5 review/kit-flip-move-r5 e5d74de1 / ea69343b (keeper B-KIT-ROWS-14; = r4 + union 38635d10 + LIVE; ea69343b = same source on LIVE 3edaeb16, built-only — checked: 0 source diff)
+KIT CHECK: inside kit hand / stage / pick / talk parts (jkhand kitHandLay/BigPlace/BigFit, jkstage, jkpick conf → makeWay + liftFrame ONE placement, jktalk §95.6 two-box, jkitsel kitDialogue.log, jkring K-TALK-RING); KIT §101.10b / §98.20b in place; no private frame.
+| check (built e5d74de1, each alone) | result |
+|---|---|
+| kit-flip-move Fold / iPad | ALL PASS 37 hosts, M1–M5 0 |
+| kit-flip-fit Fold / iPad | F1/F3/F4 0 (105 cards each) |
+| kit-hand · kit-hand-clip (6) · kit-talk-api · kit-title-fit | PASS · ALL OK · PASS · ALL PASS (rule 0, seal 0) |
+| kit-plaque-toncut TALL / normal | 12/12 · 12/12 |
+| kit-pick · kit-plaque-confirm · kit-plaque-face · kit-wear-plaque | ALL PASS · PASS · ALL PASS · ALL PASS |
+| union gates: kit-hint-road-nghi 21840/0 · kit-evid-exact 92/92 · kit-tier-rows | PASS |
+| one-core-guard · kit-std-scan | PASS · PASS |
+LOOK (my shots DSF 1, looked at): iPad PEND_nfsum, rg_c1b_court_choice, Fold PEND_nfsum, PEND_rcpacc, PEND_cmBrawl — turned card off every face / name and off the event-stage story box (MAIN 219 gate met there). Note (not blocking, MAIN LOOK): Fold cmBrawl turned card keeps ~160 px of empty card below its 3 rows.
+**talk_held (the new §95.6 talk scene), ONLY=talk_held ×5 + full run:** HER standing figure (right, the player) is MISSING in Fold 5 of 6 and iPad 5 of 6 runs (SUMMARY faces 1 instead of 2): an empty thin outlined frame stands where she is, and the turned card is placed into that space (Fold: top centre; iPad: x795–1022 over where her face goes). When she loads (iPad run 4 / keeper rerun) the card sits right of her face — fine. So M1–M5 = 0 is VACUOUS in most runs (no face to test), and a player with a slow figure load sees a broken frame.
+### VERDICT: FAIL (1) → keeper B-KIT-ROWS-14
+1. talk_held: her figure missing ~5/6 runs on both devices (empty outlined frame; the look gate cannot be proven). Root-cause why the second figure of the talk scene does not load / show in time (jktalk / kitScene fig of the player: path, lazy load, figx wait) — a figure that is not ready must use the kit figure fallback, never an empty outlined frame (law 10 «no broken look», law 9 kit part), and the turned card must re-place once she arrives (the r4 «replate after late stage re-lay» must cover a late FIGURE). Test: kit-flip-move must FAIL when a host has fewer measured faces than figures (no vacuous PASS); then ONLY=talk_held ×10 Fold+iPad with faces 2/2 and M1–M5 0.
+Everything else ★ PASS-ready; on the fix I re-run only talk_held ×10 + kit-flip-move full + kit-hand + kit-talk-api.
