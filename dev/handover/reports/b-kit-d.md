@@ -37,3 +37,6 @@ Cause: jkpick `conf` raised a lifted plaque that ran past the band by its whole 
 | kit-pick, kit-plaque-confirm, kit-plaque-face, kit-wear-plaque (LIVE gates) | PASS | PASS |
 | kit-std-scan Fold+iPad | 0 | 0 |
 Shots: img/_review/kit-d-focus/lifttop-before-fold.png (d-focus-gm-b: plaque top above the frame) · lifttop-after-fold.png / lifttop-after-ipad.png (same build + this jkpick: name, Tốn at top, rows scroll inside).
+
+## QC-3 FAIL on 47806a11 → fix
+(1) one-core-khac: the §53d kit page sample glued «${hk+1} khắc» → now prints BAL.time.cost.talk / .harm only (one-core-khac PASS 0). (2) next-dead: PASS on LIVE 2d997dfd AND on the branch (twice) → flake. Branch merged with LIVE 2d997dfd. ResizeObserver: starts from the plaque's full scrollHeight (no extra conf on the first callback); conf runs only on lift / drop / a real height change. Re-run on the merged build: kit-evid-exact 89/89, kit-tier-range-dup 272/272, kit-plaque-toncut 12/12, one-core-guard PASS.

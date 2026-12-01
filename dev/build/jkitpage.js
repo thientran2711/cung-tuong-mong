@@ -87,7 +87,7 @@ function kitPgPlaqueFace(){const W=o=>word(o),G=BAL.kitpage.demo.gift,hk=BAL.tim
    per unit · §28.6 K-EVID-EXACT a proof count stays exact on the face («Chứng cứ +N», «nàng nắm N chứng cứ về ta») · §98.20b K-PLAQUE-TONCUT a lifted one-line plaque
    whose Tốn carries a condition note wraps, never cut · §98.20b K-PLAQUE-NOTE a plot road read by kitFaceOf is the plaque's Ghi chú, never a Mất piece. Numbers from BAL (law 4) */
 function kitPgDFocus(){const W=o=>word(o),G=BAL.kitpage.demo.gift,hk=BAL.time.cost.harm,ev=BAL.ag&&BAL.ag.ev&&BAL.ag.ev.one!=null?BAL.ag.ev.one:G.th;
- const T1=`${W(45)} · tốn: 0 đến ${hk+1} khắc, Bạc 0 đến ${G.bac*3} · thành: a`,T2=`${W(70)} · tốn: Bạc 0 đến ${G.bac}, ${hk} đến ${hk+1} khắc · thành: b`;
+ const tk=BAL.time.cost.talk,T1=`${W(45)} · tốn: 0 đến ${hk} khắc, Bạc 0 đến ${G.bac*3} · thành: a`,T2=`${W(70)} · tốn: Bạc 0 đến ${G.bac}, ${tk} đến ${hk} khắc · thành: b`;
  const rng=typeof kitLineRange==="function"?kitLineRange([T1,T2],{sure:1}):T1;
  const evL=`${W(55)} · thành: chứng cứ +${ev}, Tâm cơ +${G.hh} · hỏng: cung nữ báo chủ: nàng nắm ${ev} chứng cứ`;
  const plot=`${W(45)} · tốn: ${hk} khắc · thành: nàng trúng độc · hỏng: oán ta ++ · kèm: Bày mưu bỏ thuốc: chuẩn bị ${G.th+1} tuần chờ ngày yến · ra tay ngay chỉ ${W(20)} – nàng sinh nghi thì đành bỏ mưu`;
