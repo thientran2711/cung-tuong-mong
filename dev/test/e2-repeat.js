@@ -52,6 +52,7 @@ const R=await p.evaluate(async()=>{for(const id of ['kload','kroul']){const x=do
   ok('past: scene has no «hôm trước» claim without a memory',!d1||!d1.lines.some(l=>/hôm trước/.test(l.text)),d1?d1.lines.length+' lines':'no scene (too few lines left)');
   memAdd(sv,S,'humiliate');memAdd(sv,S,'vent');const dh=dlgsMk('ky:kyc-sv-016',{W:{k:'sv',o:sv,n:sv.name,f:null}},t=>t,null);
   ok('past: hostile memory only (she humiliated the maid) → no thank-you scene',!dh||!dh.lines.some(l=>/không bỏ mặc/.test(l.text)),dh?dh.lines.length+' lines':'no scene');
+  /* RV-E2-64: the card sentence (same claim as scene line 2, kind help) is not backed by a hostile memory either */const th=KY.DEF['kyc-sv-016'].t(c);ok('past: hostile memory only → the card names no past either',!/quở trách oan/.test(th),th.replace(/<[^>]+>/g,'').slice(0,160));
   if(sv.mem)delete sv.mem['me'];
   memAdd(sv,S,'help');const t2=KY.DEF['kyc-sv-016'].t(c);ok('past: with a real memory the line stays',/quở trách oan/.test(t2));
   const d2=dlgsMk('ky:kyc-sv-016',{W:{k:'sv',o:sv,n:sv.name,f:null}},t=>t,null);dlgsResolve=dr0;ok('past: scene keeps it with a memory',d2&&d2.lines.some(l=>/hôm trước/.test(l.text)),d2?d2.lines.length+' lines':'no scene');}

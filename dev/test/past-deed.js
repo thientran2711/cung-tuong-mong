@@ -52,12 +52,13 @@ const R=await p.evaluate(()=>{for(const id of ['kload','kroul']){const x=documen
   clear();S.nights=n0;out.ev.push([id,k,res])}
  /* the kỳ ngộ card sentence */
  out.ky=[];for(const id in PAST_KY){const D=KY.DEF[id];if(!D){out.bad.push('ky missing '+id);continue}const c={W:{kind:'sv',ref:v},wn:v.name,id,F:S,X:{}};
-  clear();let h0='';try{h0=D.t(c)}catch(e){h0='ERR '+e}memAdd(v,S,'vent');let h1='';try{h1=D.t(c)}catch(e){}clear();
-  for(const f of PAST_KY[id]){const g0=String(h0).includes(f.t),g1=String(h1).includes(f.t);out.ky.push([id,f.t.slice(0,50),g0?'KEPT':'gone',g1?'kept':'GONE']);if(g0)out.bad.push('ky sentence kept without memory '+id);if(!g1)out.bad.push('ky sentence gone with memory '+id)}}
+  clear();let h0='';try{h0=D.t(c)}catch(e){h0='ERR '+e}memAdd(v,S,'vent');let hv='';try{hv=D.t(c)}catch(e){}clear();memAdd(v,S,'help');let h1='';try{h1=D.t(c)}catch(e){}clear();
+  /* RV-E2-64: the sentence is the scene line 2's claim (kind help) → a hostile memory (vent) does not back it; a good deed does */
+  for(const f of PAST_KY[id]){const g0=String(h0).includes(f.t),gv=String(hv).includes(f.t),g1=String(h1).includes(f.t);out.ky.push([id,f.t.slice(0,50),g0?'KEPT':'gone',(f.k==='know'?gv:!gv)?(gv?'kept':'gone'):(gv?'KEPT':'GONE'),g1?'kept':'GONE']);if(g0)out.bad.push('ky sentence kept without memory '+id);if(f.k!=='know'&&gv)out.bad.push('ky sentence kept on a hostile memory '+id);if(!g1)out.bad.push('ky sentence gone with memory '+id)}}
  return out});
 console.log(`candidates ${R.n.cand} · real claims (flagged) ${R.n.claim} · not claims ${R.n.nonClaim}`);
 console.log('| scene · line | text | claim kind | no memory | hostile memory only | fitting memory |\n|---|---|---|---|---|---|');
 for(const r of R.rows)console.log(`| ${r[0]} #${r[1]} | ${r[2].replace(/\|/g,'/')} | ${r[3]} | ${r[4]} | ${r[5]} | ${r[6]} |`);
 console.log('\n| premise event | kind | result |\n|---|---|---|');for(const e of R.ev)console.log(`| ${e[0]} | ${e[1]} | ${e[2]} |`);
-console.log('\n| kỳ ngộ card | sentence | no memory | with memory |\n|---|---|---|---|');for(const e of R.ky)console.log(`| ${e.join(' | ')} |`);
+console.log('\n| kỳ ngộ card | sentence | no memory | hostile memory only | with memory |\n|---|---|---|---|---|');for(const e of R.ky)console.log(`| ${e.join(' | ')} |`);
 console.log(`past-deed: ${R.bad.length?'FAIL '+R.bad.slice(0,12).join(' ; '):'PASS'} · page errors: ${errs.length?errs.join(' / '):'none'}`);await b.close();process.exit(R.bad.length||errs.length?1:0)})();

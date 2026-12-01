@@ -163,7 +163,8 @@ const PAST_EV={"j68:j68c-day-001":"know","j68:j68c-visit-005":"help","j68:j68c-s
 /* «cold»: an old friend of hers really sits in lãnh cung (court-031 «một người {goi} từng quen biết nằm trong đó») */
 function pastEvOk(k,p){if(k==="cold"){try{return (rivals||[]).some(v=>v&&v.alive!==false&&v.out&&pastOk(v,"warm"))}catch(e){return false}}return pastOk(p,k)}
 /* kỳ ngộ card text: the sentence that claims her past with the person, by id (no regex) */
-const PAST_KY={"kyc-sv-016":[{t:"Ngươi nhớ nàng từng bị người ta quở trách oan mà không dám cãi.",k:"know"}]};
+/* RV-E2-64: the card sentence is the SAME claim as the scene line 2 («{Xung} nhớ rõ nàng bị oan …», kind help) → the same gate: a hostile memory (she only scolded / humiliated the maid) no longer backs it (was know) */
+const PAST_KY={"kyc-sv-016":[{t:"Ngươi nhớ nàng từng bị người ta quở trách oan mà không dám cãi.",k:"help"}]};
 const PG={cut:0,alt:0,scene:0,drop:0,ev:0,miss:0};window.PASTG=PG;
 Object.assign(window,{pastOk,PAST_LN,PAST_EV,PAST_KY,PAST_HELP,pastEvOk});
 /* every dialogue scene (jdlgs dlgsMk = the one maker every family adapter calls) */
