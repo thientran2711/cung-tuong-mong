@@ -717,7 +717,41 @@ BAL.steal={cost:{feign:{duc:4},road:{suc:5}},failSung:3,rel:15,ghen:25,
    (nobc, D ruling «A + drop growth/start»: start values and growth are LIVE's again; kept here: the course ladder §7 (owner: learning times) and the night-choice odds §4.)
    ONE ladder for every art and Tứ đức course, the night-choice odds. */
 BAL.start={
- npc:{study:60,focus:4}  /* study = % a month an NPC takes a lesson (j85 npcStudy, beside j8 npcMonthly), focus = weight of her best art in that pick (§7 course ladder). Start VALUES are LIVE's (j2 start + ORIGINS o, j8 rstats for NPCs: review/night-final-r3-nobc, D ruling «A + drop growth/start») */
+ npc:{study:60,focus:4,base:{tamco:10,duc:30,danh:8,bac:60},lift:{td:{tai:15,tamco:15},thd:{tai:20,duc:10}},
+  /* def = the COMMON NPC start (review/f-origin-fb, law 4: j8 rstats typed these): used for a consort with no origin row (co-op guest, an origin
+     without a row, no agent) and as the personality / rank part on top of a row. [lo,hi] = one even roll (one R draw, the old order).
+     age = years over BAL.ageMin · sac / tai = Sắc / Tài · tamco = Tâm cơ roll on top of malice / mDiv · duc = Đức roll on top of max(ducMin, ducTop − malice / ducDiv)
+     · danh / bac = Danh / Bạc + rank × danhRk / bacRk · suc = Sức · th / hh = Thái hậu / Hoàng hậu → her · loyal = her maid's thiện cảm · mal0 = malice when none; j1 newRival numbers below */
+  def:{age:[0,7],sac:[40,94],tai:[30,79],tamco:[0,19],mDiv:3,mal0:40,duc:[0,14],ducTop:65,ducDiv:2,ducMin:5,danh:8,danhRk:8,bac:40,bacRk:20,suc:80,th:[-5,14],hh:[-5,14],loyal:[50,80],
+   /* j1 newRival (a new consort before rstats): mal = malice roll over her trait's base · sung = Sủng sung0 + rank × sungRk + roll · rel = thiện cảm to her (relQ for the queen) · ageHi = her age over ageMin when rank ≥ ageHiRk or queen (+ the age roll) */
+   mal:[-10,9],sung0:20,sungRk:9,sungR:[0,9],rel:[-10,9],relQ:-5,ageHi:5,ageHiRk:5}}  /* base = the old common start an NPC origin row is measured from (j8 rstats: Tâm cơ R(20) floor, Đức, Danh, Bac); lift = the player-only origin bonus LIVE gave her own td / thd start (old ORIGINS deltas) and never gave an NPC: an NPC of that origin starts that much lower, so the mean selection base of the NPC tú nữ = LIVE's and the selection cut does not move (F ruling B);  study = % a month an NPC takes a lesson (j85 npcStudy, beside j8 npcMonthly), focus = weight of her best art in that pick (§7 course ladder). Start VALUES of a new life: BAL.start.o below (review/f-origin, owner OD:L1485 + 30/11 ~05:40Z / ~14:40Z); NPC consorts keep j8 rstats */,
+ /* PER-ORIGIN START STATS (review/f-origin; owner OD:L1485 16/11 ~23:08Z verbatim: «Không phải là cân bằng mỗi cái chỉ số tàu, phải cân bằng các cái chỉ số
+    khác nữa, và nó phải phù hợp với đúng cái thân phận nữa»; restored by owner 30/11 ~05:40Z «chỉ số ban đầu phải hợp với thân phận chứ» and ~14:40Z
+    «mỗi một thân phận sẽ có một cái chỉ số riêng»). ONE table (law 4): j2 start (every player origin, country branches bd / pf too), j42 (cnv) and j8 rstats (every NEW NPC
+    consort, by her origin jagent agOrg, two-way law 1; personality / rank on top, see BAL.start.npc.base) read ONLY this; ORIGINS / ORIGIN_BR keep no start number (law 14). Read once, when a NEW life starts: an old save never passes here (it keeps its own S).
+    [lo,hi] = an even roll (one R draw each, in the old order, so a seed gives the same world as before); a plain number = that value.
+    sac tai tamco duc suc  = Sắc / Tài / Tâm cơ / Đức / Sức. Each origin moves the old common start (Sắc 40–94, Tài 30–79, Tâm cơ 10–29, Đức 30) to
+      fit its upbringing (history check: dev/handover/reports/balance-core.md §1, f-origin.md) WITHOUT changing its total: the sum of the means of
+      these five = the LIVE sum of that origin (251 · cn 261 · dtq bd pf 271 · td thd 281), so a strong stat is paid by a weak one (no origin
+      gets stronger or weaker overall), AND the nhập cung SELECTION base (BAL.selx.w: .15 Sắc + .15 Tài + .05 Đức) of each row = its LIVE value
+      (F ruling B 30/11 21:09Z: the first cut moved points into stats the selection does not count and doubled ban hoa at entry);
+      dev/test/f-origin.js checks both.
+    danh sung bac th hh thu = Danh / Sủng / Bạc / Thái hậu → her / Hoàng hậu → her (before the court mood) / thù: the approved origin values
+      (OD:L19/L43) unchanged, except cn Bạc 120 → 70 (OD:L1485: a cung nữ has low Danh / Bạc). tin (cnv only) = her mistress's trust.
+    best / weak = the ONE strong and ONE weak start stat of the origin (shown in f-origin.md; the arts keep their own 3–4 sở trường + 1–2 sở đoản:
+      BAL.orig.art / BAL.orig.doan, OD:L2018 / L2020). */
+ o:{
+  tt:  {sac:[37,76],tai:[45,75],tamco:[13,26],duc:45,suc:70, danh:33,sung:8, bac:210,th:5,  hh:-15,best:"duc",  weak:"suc"},  /* tutors, rites (lễ nghi); sheltered */
+  dtq: {sac:[70,93],tai:[25,55],tamco:[13,26],duc:30,suc:100,danh:23,sung:8, bac:140,th:0,  hh:0,  best:"suc",  weak:"tai"},  /* riding, sword-dance; letters weak */
+  muoi:{sac:[52,92],tai:[35,64],tamco:[18,31],duc:30,suc:75, danh:8, sung:8, bac:380,th:-5, hh:0,  best:"bac",  weak:"danh"}, /* richest, lowest status; money sense */
+  cn:  {sac:[70,93],tai:[25,55],tamco:[23,36],duc:30,suc:80, danh:14,sung:28,bac:70, th:5,  hh:0,  best:"tamco",weak:"tai"},  /* knows every servant, noticed for her looks */
+  nc:  {sac:[60,94],tai:[30,59],tamco:[13,26],duc:30,suc:80, danh:38,sung:8, bac:180,th:-15,hh:0,  best:"sac",  weak:"tai"},  /* court dance, foreign beauty; Hán văn weak */
+  bd:  {sac:[68,92],tai:[25,55],tamco:[10,22],duc:35,suc:100,danh:23,sung:8, bac:150,th:-20,hh:0,  best:"suc",  weak:"tai"},  /* steppe: horse, bow; Hán letters weak */
+  pf:  {sac:[60,94],tai:[30,59],tamco:[13,26],duc:30,suc:100,danh:28,sung:8, bac:170,th:-15,hh:0,  best:"sac",  weak:"tai"},  /* island court grace; Hán letters weak */
+  td:  {sac:[47,87],tai:[55,84],tamco:[38,51],duc:30,suc:70, danh:14,sung:18,bac:130,th:0,  hh:0,  thu:1,best:"tamco",weak:"suc"}, /* noble schooling, then hard years */
+  ch:  {sac:[42,82],tai:[40,69],tamco:[6,18], duc:45,suc:78, danh:28,sung:8, bac:160,th:40, hh:-5, best:"duc",  weak:"tamco"},/* raised by the Thái hậu: rites; sheltered */
+  thd: {sac:[42,82],tai:[65,94],tamco:[13,26],duc:40,suc:80, danh:8, sung:8, bac:80, th:0,  hh:5,  best:"tai",  weak:"bac"},  /* letters from her father; poor */
+  cnv: {sac:[68,92],tai:[25,55],tamco:[23,35],duc:35,suc:67, danh:2, sung:0, bac:[6,11],th:0,hh:0,  tin:[40,50],best:"tamco",weak:"tai"}} /* commoner in service: reads every master (OD:L1485 «cung nữ … high Tâm cơ», F-RV4); Sức pays (not in the selection base) */
 };
 /* ONE ladder for every art (ARTS) and every Tứ đức course (VIR): points 0–100, bậc 0–5 by floor (tier), named (nm); bậc 5 Tông sư = 100 points = a lifetime's mastery.
    gain: points per lesson point (the lesson game gives 1–3; teachers more) at each bậc — the higher, the slower (bot table in the report).
@@ -2749,7 +2783,7 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
             ≥ backTin; ngoaiRoll = odds a month. */
 BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
 /* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
-BAL.kitReach={animMs:4000};
+BAL.kitReach={animMs:4000,ghostMs:2000};/* ghostMs (F-KHOST3): how long an open dialog may show a card that is no longer the queue's first before the guard repaints the queue */
 /* E2-EXCESS (N6, OD L2893 «nhiều quá thì giảm bớt»): the «Có tin đang chờ · xong việc đang làm đã» kit notice (jdayq dqNextCue) is raised only when a held
    card is REALLY held: the hold has lasted cueMs and no act result toast (#rtoast.on) is on screen. Before, it flashed after almost every act (the result
    toast held the next card for a moment) = 11–17 a month (robot lives F7/I11/I13); the button label «Chờ tin» still changes at once. */

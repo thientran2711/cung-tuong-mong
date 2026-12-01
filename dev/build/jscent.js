@@ -25,6 +25,8 @@ try{for(const k of SC_K()){const L=BAL.scent.list[k];IT[scBox(k)]={n:"Hộp "+sc
   if(typeof TAINT==="object")(TAINT.doc=TAINT.doc||{n:"tẩm hương độc",on:[],c:BAL.scent.doc.c,hurt:"người xông hao Sức, mất ngủ"}).on.push(scBox(k))}
  LIKES.scent=SC_K().map(scName);LIKEN.scent="Hương"}catch(e){console.error("jscent items",e)}
 function scPeople(){return [S].concat(liveRivals(true)).filter(x=>x&&(x===S?!S.dead:x.alive&&!x.out))}
+/* ITEM-USE (a) law 11 (F-RV5): the boxes of a scent in the chest (live + stacked, jstack p.invS) — named before and after every burn */
+function scLeft(p,k){const b=scBox(k);let n=(p.inv||[]).filter(e=>e&&!e.h&&e.k===b).length;for(const st of p.invS||[])if(st&&!st.h&&st.k===b)n+=st.n|0;return n}
 function scHas(p){return (p.inv||[]).findIndex(e=>e&&!e.h&&e.k===scBox(p.sc))}
 /* NPC: inherited scent, drawn once per life (seeded) with boxes from home */
 function scInit(v){if(!v||v===S||v.sc!==undefined)return;const K=SC_K();v.sc=K[scHash("sc:"+v.id)%K.length];v.inv=v.inv||[];const [a,b]=BAL.scent.npcStock;const n=a+scHash("scn:"+v.id)%(b-a+1);for(let i=0;i<n;i++)v.inv.push({k:scBox(v.sc)})}
@@ -40,11 +42,12 @@ function scBurn(p){const i=scHas(p);if(i<0){p.scOff=1;return null}const e=p.inv.
 /* her pick (item panel): the box's scent becomes hers and one box burns now */
 function scPick(ix){const e=S.inv[ix],it=e&&itm(e.k);if(!it||!it.sc||e.h)return"";if(S.sc===it.sc&&!S.scOff){S.sc=null;S.scOff=0;return `Ngươi thôi xông ${scName(it.sc)}; cung ngươi không còn hương riêng.`}
  S.sc=it.sc;S.inv.splice(ix,1);S.inv.unshift(e);/* review r1: one box a month — picking again (or switching) in a month already burnt burns nothing more */if(S.scT===S.turn){S.scOff=0;return `Ngươi đổi sang ${scName(S.sc)} làm hương riêng; lò tháng này đã xông, sang tháng mới đốt hộp mới.`}const b=scBurn(S);if(!b)return "";
- return `Ngươi chọn ${scName(S.sc)} làm hương riêng, sai cung nữ xông khắp tẩm điện và y phục. ${fmt(BAL.scent.list[S.sc].g)}`+(b.t==="doc"?` <span class="r">Hương nồng gắt lạ, ngươi chóng mặt.</span> ${fmt({suc:BAL.scent.doc.suc})}`:"")}
+ return `Ngươi chọn ${scName(S.sc)} làm hương riêng, sai cung nữ xông khắp tẩm điện và y phục. ${fmt(BAL.scent.list[S.sc].g)} · Hao 1 hộp ${scName(S.sc)}, rương còn ${scLeft(S,S.sc)} hộp.`+(b.t==="doc"?` <span class="r">Hương nồng gắt lạ, ngươi chóng mặt.</span> ${fmt({suc:BAL.scent.doc.suc})}`:"")}
 /* the month: everyone burns one box (law 1); NPCs restock and the jealous may copy her scent (frames her) */
 function scMonth(){if(!S||S.dead)return;const B=BAL.scent;
  if(S.sc){const was=!S.scOff,b=scBurn(S);if(!b&&was)log(`Hộp ${scName(S.sc)} cuối cùng đã cháy hết; hương riêng của ngươi phai dần. Nhờ thái giám mua thêm để giữ hương.`);
-  else if(b&&b.t==="doc")log(`<span class="r">Đêm qua ${scName(S.sc)} trong lò nồng gắt lạ, ngươi trằn trọc mất ngủ.</span> ${fmt({suc:B.doc.suc})} · nên kiểm tra đồ.`)}
+  else if(b&&b.t!=="doc"&&!window.__bot)log(`Lò tháng này đốt 1 hộp ${scName(S.sc)}: ${fmt(B.list[S.sc].g)} · rương còn ${scLeft(S,S.sc)} hộp.`);/* ITEM-USE (a) law 11 (F-RV5): the monthly burn is named */
+  if(b&&b.t==="doc")log(`<span class="r">Đêm qua ${scName(S.sc)} trong lò nồng gắt lạ, ngươi trằn trọc mất ngủ.</span> ${fmt({suc:B.doc.suc})} · nên kiểm tra đồ.`)}
  if(typeof worldOn==="function"&&!worldOn())return;
  for(const v of liveRivals(true)){scInit(v);if(S.sc&&!S.scOff&&v.sc!==S.sc&&(+v.ghen||0)>=B.copy.ghen&&roll(B.copy.p)){v.sc=S.sc;v.scCopy=1}
   /* review r1 (law 1, NPC↔NPC): a consort who hates another consort (thiện cảm ≤ her own netTh «ghet») may copy THAT consort's scent the same way */

@@ -16,11 +16,13 @@
       best line is one step worse too (BAL.stip.down). NPC staff keep BAL.allot.srv.keep pieces (older ones are used up).
    BAL.allot.on = false turns it all off (no new lines, no gates). ============ */
 Object.assign(BAL,{allot:{on:true,
- oil:{tier:[0,0,0,1,1,2,2,2],n:[1,1,1,1,1,1,1,1],uses:6,use:1,npcUse:2,price:[3,7,12],buyK:.08,shop:[0,1]},
+ oil:{tier:[0,0,0,1,1,2,2,2],n:[1,1,1,1,1,1,1,1],uses:6,use:1,every:1/* ITEM-USE (b) (owner OD 30/11 ~21:15Z «dầu hao 1 lần mỗi lần điểm trang»): every made sitting combs with oil; Kiểu cầu kỳ spends `use` more */,price:[3,7,12],buyK:.08,shop:[0,1]},
  light:{cut:true/* ITEM-CULL (owner OD 30/11 ~01:16Z «những món nào mà không có công dụng gì… bỏ bớt đi», MAIN 210 OK): the candle family is cut — no issue, shop, study bonus; old pieces → bạc once (alNenCull) */,tier:[0,0,1,1,1,2,2,2],n:[3,3,3,3,3,3,3,3],add:1,acts:["arts","book"],price:[2,4,6],buyK:.04,shop:[0,1],coldN:1},
  srv:{goods:[[["vaitho",1],["aldau0",1]],[["vaibong",1],["aldau0",1]],[["vaibong",1],["aldau0",1]],[["vaibong",1],["aldau0",1],["tragoi",1]],
    [["vaibong",1],["aldau1",1],["tragoi",1]],[["luahang",1],["aldau1",1],["trahop",1]]],/* by bậc (SRK.maid: thô sử … nữ quan): seasonal cloth, hair oil, tea from nhất đẳng */
    cloth:[1,4,7,10],coal:1,keep:4,lau:[["vaitho",1]]}}});
+/* ITEM-USE (b) (F-RV7 7, law 4): an NPC combs with oil at each of her sittings too → her month's oil = her sittings a month (BAL.ration.npc.use) × every — derived, never typed */
+Object.defineProperty(BAL.allot.oil,"npcUse",{enumerable:true,configurable:true,get(){return ((BAL.ration&&BAL.ration.npc&&BAL.ration.npc.use)||0)*(BAL.allot.oil.every||0)}});
 const AL_N={dau:["Nước bào hoa","Dầu hoa quế","Dầu hoa lan ngự chế"]};/* ITEM-CULL: the candle kinds (alnen0-2) are cut; their old pieces turn into bạc on load (alNenCull) */
 function alNenOn(){return !(BAL.allot.light&&BAL.allot.light.cut)}
 const AL_OILW="dầu chải tóc";/* the word for the hair-oil family on the mirror */
@@ -71,7 +73,7 @@ function alInitAll(){try{if(!S||S.dead||!alOn())return;if(typeof isSrv==="functi
 /* ---------- 1. hair oil at the sitting: Kiểu cầu kỳ needs it (her, NPC faces) and spends it ---------- */
 (function(){if(typeof lxCapRec!=="function")return;const c0=lxCapRec;lxCapRec=function(p,rec){const r=c0.apply(this,arguments);try{if(alOn()&&rec&&rec.makeup&&rec.col&&rec.col.want==="diem"&&!alHasOil(p)){delete rec.col.want;rec.noOil=1}}catch(e){}return r};window.lxCapRec=lxCapRec})();
 (function(){if(typeof lxSpend!=="function")return;const s0=lxSpend;lxSpend=function(p,rec,col){const wantB=!!(col&&col.want==="diem");const R=s0.apply(this,arguments);
-  try{if(alOn()&&wantB&&rec&&rec.makeup&&p){const L=alOil(p);if(L.length){const e=L.slice().sort((a,b)=>a.u-b.u)[0];e.u-=Math.min(e.u,BAL.allot.oil.use);R.oil=e;if(e.u<=0){typeof ilUsedUp==="function"&&ilUsedUp(e,p);p.inv.splice(p.inv.indexOf(e),1);(R.gone=R.gone||[]).push(e)}}}}catch(e){console.error("al oil",e)}return R};window.lxSpend=lxSpend})();
+  try{if(alOn()&&rec&&rec.makeup&&p){const L=alOil(p);if(L.length){const e=L.slice().sort((a,b)=>a.u-b.u)[0];const n=Math.min(e.u,(BAL.allot.oil.every||0)+(wantB?BAL.allot.oil.use:0));if(n>0)e.u-=n;R.oil={e,n}/* ITEM-USE (a): the bottle + the lượt spent, named in the result (lxResRows) */;if(e.u<=0){typeof ilUsedUp==="function"&&ilUsedUp(e,p);p.inv.splice(p.inv.indexOf(e),1);(R.gone=R.gone||[]).push(e)}}}}catch(e){console.error("al oil",e)}return R};window.lxSpend=lxSpend})();
 /* her mirror: without oil the Kiểu cầu kỳ presets are not offered, the pick falls back, the note says why */
 (function(){if(typeof lxColRows!=="function")return;const r0=lxColRows;lxColRows=function(rows){const R=r0.apply(this,arguments);/* makeup-set (owner OD 25/11 ~23:20Z, LUẬT SỬA CẢ NHÓM): without hair oil the Kiểu cầu kỳ sets stay on the mirror GREYED with why (never hidden) */
  try{if(alOn()&&!alHasOil(S))return R.map(r=>{if(!(r&&/^pre-/.test(r.k)&&(r.items||[]).every(i=>{const x=TOIL_PRE.find(y=>y[0]===i.k);return x&&x[2]==="diem"})))return r;
