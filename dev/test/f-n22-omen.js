@@ -36,8 +36,10 @@ const {chromium}=require('playwright');const path=require('path');
    S.preg=8;S.bOm=0;S.midBribe="x";S.suc=30;S.age=36;const br=bOmenLine(S);if(/mua chuộc/.test(br)||!/lảng tránh/.test(br))f.push('bribe named / no sign: '+br);S.midBribe=null;
    /* upgrade: band rises → one more line, never a second at the same band */
    S.bOm=0;S.suc=90;S.age=18;S.doctor={};const u1=bOmenLine(S);S.suc=20;S.age=42;S.doctor=null;const u2=bOmenLine(S),u3=bOmenLine(S);if(!u1||!u2||u3)f.push('upgrade rule');
-   /* old save mid-pregnancy month 8, no bOm field */
-   S.preg=8;S.fake=0;S.suc=60;S.age=24;S.doctor=null;const o=JSON.parse(JSON.stringify(ser()));delete o.S.bOm;let ok=true,oldTxt="";try{deser(o);Q.length=0;oldTxt=pregMonth()||""}catch(e){ok=false;f.push('old save '+e)}if(!OM.test(oldTxt))f.push('old save no line');
-   extra={bands:B,lines,oldSave:ok}}
+   /* old save mid-pregnancy at month 7, 8 and 9 (no bOm field): loads, and the next month's text holds the line (above any birth line) */
+   let ok=true;const old={};for(const mo of [7,8,9]){deser(JSON.parse(JSON.stringify(S0)));Q.length=0;died=null;S.dead=false;S.preg=mo;S.fake=0;S.hidden=false;S.suc=60;S.age=24;S.doctor=null;S.khInd=0;S.khOd=0;
+    const o=JSON.parse(JSON.stringify(ser()));delete o.S.bOm;let t="";try{deser(o);Q.length=0;t=pregMonth()||""}catch(e){ok=false;f.push('old save m'+mo+' '+e)}
+    const i=t.search(OM),j=t.search(/lâm bồn|sinh hạ|khó sinh|trở dạ|thai chết lưu|Giữ/);old['m'+mo]=i>=0&&(j<0||i<j)?"line":"none";if(old['m'+mo]!=="line")f.push('old save m'+mo+' no line before birth: '+t.slice(0,120))}
+   extra={bands:B,lines,oldSave:ok,old}}
   die=d0;return {f,out,extra}},[N,OFF]);
  console.log(JSON.stringify(Object.assign(r,{errors:errs.slice(0,5)})));await b.close()})().catch(e=>{console.error(e);process.exit(1)});

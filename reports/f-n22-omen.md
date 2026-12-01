@@ -51,3 +51,22 @@ Numbers: BAL.mort.bOmen = {from:2, st:[12,20]} in jbal2 next to omenSt (law 4). 
 | servant pregnancy (S.srv.preg) | j42 | not a childbirth death (caught at month 3) — out of scope |
 | jleave «khó sinh» | jleave l.86 | narrative text of an off-screen later life, no sim — out of scope |
 Code: one outermost pregMonthP wrapper in jgthai.js (the pregnancy family file, assembled after jkh/jpregroads), flag p.bOm (band shown), cleared when the pregnancy ends. Old saves: no flag → line at next month.
+
+## RESULT (built 388e98d9 on origin/main 98fc3b0d)
+Code: jgthai.js tail (outermost pregMonthP wrapper + window.bOmenLine), jbal2.js BAL.mort.bOmen {from:2, st:[12,20]}. No rate key touched.
+### Scan — node dev/test/f-n22-omen.js <index.html> 2000 (seeded Math.random + frozen clocks; same seed every build → exact same lives)
+| build | who | lives | births | birth deaths | death % of births | omen ≥1 month ahead | omen same month (above the death line) | SILENT |
+|---|---|---|---|---|---|---|---|---|
+| LIVE origin/main | her | 2000 | 1064 | 147 | 13.82 | 0 | 0 | **147** |
+| LIVE origin/main | NPC | 2000 | 1024 | 135 | 13.18 | 0 | 0 | **135** |
+| branch, line off (OMEN_OFF=1) | her | 2000 | 1064 | 147 | 13.82 | 0 | 0 | 147 |
+| branch, line off | NPC | 2000 | 1024 | 135 | 13.18 | 0 | 0 | 135 |
+| branch | her | 2000 | 1064 | 147 | 13.82 | 139 | 8 | **0** |
+| branch | NPC | 2000 | 1024 | 135 | 13.18 | 122 | 13 | **0** |
+Rates (births, deaths, miscarriages 936/976) are IDENTICAL LIVE vs branch (law 3 numbers). Same-month cases = thuốc thúc sinh births (the harness gives 5 % of lives the drug at month 4; NPCs also take it via jkh npcDrug) — the birth comes before month 7, so the line opens that month's news above the birth.
+Checks in the same script: three bands give the three texts (risk 8 / 18 / 36), no '%'; bribed midwife never named, sign shown; upgrade rule (band up → one more line, same band → none); OLD SAVE at month 7, 8 and 9 without p.bOm loads (deser) and the next month's text shows the line above any birth line (m7 line · m8 line · m9 line). f = [] , page errors 0.
+### UI — node dev/test/f-n22-omen-ui.js <index.html> <outdir>: 6/6 PASS (Fold 755x1000 + iPad 1180x820 × 3 bands)
+Real flow: in the palace, her pregnancy at month 6, last tuần → endTurn() (j3 monthTick → log(ev) + month news). Bands forced by factors the week cannot change (age 20, Sức 90; b1 thái y → risk 8; b2 thái y + bribed midwife → 16; b3 no thái y + bribed midwife → 21); test-only misX=0 so the month is not lost to a miscarriage roll.
+Each band: the line is in Sổ ghi (S.logs) and in the kit news card «Tin trong cung buổi này» inside the screen, no overflow, no '%', no page error. b3 also: news closed → Sổ ghi tab (data-tab="log", same path as j63 .kalog) shows the line on screen — the existing log row, no new part. Shots (looked at, kept out of git): b1 «Bà đỡ xem thai … cửa sinh tử»; b2 sign «Bà đỡ mới đến cứ lảng tránh ánh mắt ta» + «Thái y … e không dễ. Bởi: Y thuật dưới bậc 1»; b3 dream-lamp «hung hiểm. Bởi: không có thái y tâm phúc, Y thuật dưới bậc 1» + sign. The voice layer turns «ngươi» into «ta» and splits sentences into rows, as for every news line.
+### Side note (not changed, pre-existing, outside this brief)
+The header chip / pregnancy card «Hiểm sinh nở <word>» (jgthai l.143, header) uses chanceLvl (Rất thấp/Thấp/Vừa/Cao/Rất cao), not the 7-band ladder of law 7 — for the foreman to route if wanted.
