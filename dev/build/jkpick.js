@@ -68,7 +68,12 @@ function open(o){o=o||{};if(CUR){const E=CUR;if(E.host!==o.host)backKeep(E);E.de
    7 is not a hard cap, an event that needs more keeps them, all at once, no paging; KIT_PLAQUE.max 10 = the design size, never a cut: more = the compact tier).
    The figure / cluster yields to the post (kitPick.postBox before opening), never the reverse; the kit result card yields too (yieldCard). Group tabs (really different groups) sit in
    the fixed room above the rail. */
-function postBox(host,n,hx,L){const K=KIT_PLAQUE,m=kv(),hr=(host||document.getElementById("stage")||document.body).getBoundingClientRect(),W=hr.width,H=hr.height,post=K.post;
+/* §98.1i CARD FLOOR (B-KIT-WEAR, MAIN 217 ticket, law 11 every person card × pop / panel / board): a FLOW host — the plaque block of a person card (.kpc-host, jkpcard)
+   or any host marked [data-kpkgrow] — holds its WHOLE board: never the compact tier, the host grows to the board bottom + cord.gap (build), so every plaque stays
+   inside the card floor and whatever follows the host in the card (the wear row «Đang đeo», notes) flows BELOW the board; the card scrolls if it must.
+   The stage / focus hosts keep their fixed floor (compact tier). */
+const growHost=h=>!!(h&&h.matches&&h.matches(".kpc-host,[data-kpkgrow]"));
+function postBox(host,n,hx,L){const K=KIT_PLAQUE,m=kv(),hr=(host||document.getElementById("stage")||document.body).getBoundingClientRect(),W=hr.width,gr=growHost(host),H=gr?Infinity:hr.height,post=K.post;
  if(Array.isArray(n)){L=L||layout(sets(n),cnt(n.length));n=n.length}/* §98.1h: callers may pass the acts → the set rows are measured too */
  n=Math.max(1,n||1);const c0=cnt(n),cols=L?L.cols:c0,xR=Math.round(W-K.postIn[m]-post-4),free=xR-8;
  const cwOf=c=>c>1?(f=>f>=K.minW?Math.min(K.w[m],f):Math.max(K.setMin,f))(Math.floor((free-(c-1)*K.gx)/c)):Math.max(120,Math.min(K.w[m],free));/* §98.1h: a band of 2–3 columns that cannot hold minW plaques (the iPad pop-up card, ~300 px) narrows to the room (slim plaques, ≥ setMin) instead of leaving the host */
@@ -82,9 +87,9 @@ function geo(P){const K=KIT_PLAQUE,hr=P.host.getBoundingClientRect(),A=P.o.ancho
  const gr=P.groups.find(g=>g.k===P.group)||P.groups[0],all=gr.acts||[],acts=all,n=acts.length;
  if(all.length>K.max)console.warn("kitPick: "+all.length+" plaques > "+K.max+" — all shown (compact tier); KIT REQUEST if it leaves the stage");
  const L=layout(sets(acts),cnt(n)),B=postBox(P.host,n,P.hx,L);
- return {slot:L?L.slot:null,sets:L?sets(acts).filter(b=>b.set).length:0,over:Math.max(0,B.bottom-(B.H-2)),lapped:false,comp:B.comp,A,acts,n,side:"l"/* the outer side of a plaque = away from the post (✓ / ✕, widen) */,cols:B.cols,cw:B.cw,h:B.h,gap:B.gap,rows:B.rows,
+ return {slot:L?L.slot:null,sets:L?sets(acts).filter(b=>b.set).length:0,bottom:B.bottom,over:Math.max(0,B.bottom-(B.H-2)),lapped:false,comp:B.comp,A,acts,n,side:"l"/* the outer side of a plaque = away from the post (✓ / ✕, widen) */,cols:B.cols,cw:B.cw,h:B.h,gap:B.gap,rows:B.rows,
   railY:B.railY,bandW:B.bw,x0:B.x0,post:B.post,postTop:B.top,floor:B.H-2,tabsH:P.groups.length>1?K.tabH+8:0,W:B.W,H:B.H}}
-function build(P,swap){const K=KIT_PLAQUE;const G=geo(P),el=P.el,m=P.m;P.G=G;P.up=null;el.classList.toggle("kpk-comp",!!G.comp)/* KK93: compact tier S (a big board, e.g. a 13-plaque group on iPad): no picture, the name + rows take the whole plaque */;
+function build(P,swap){const K=KIT_PLAQUE;let G=geo(P);if(growHost(P.host)){/* §98.1i the host grows (or shrinks) to its board */const want=Math.ceil(G.bottom+K.cord.gap);if(Math.abs(P.host.getBoundingClientRect().height-want)>1)P.host.style.height=want+"px";G.H=want;G.floor=want-2;G.over=0}const el=P.el,m=P.m;P.G=G;P.up=null;el.classList.toggle("kpk-comp",!!G.comp)/* KK93: compact tier S (a big board, e.g. a 13-plaque group on iPad): no picture, the name + rows take the whole plaque */;
  const old=[...el.querySelectorAll(".kpk-n,.kpk-tabs")];old.forEach(x=>x.remove());
  const side=G.side,pw=G.post;
  /* signpost + rail (built once) */
@@ -151,7 +156,7 @@ const k0=()=>KIT_PLAQUE.liftScale;
 /* the lifted plaque's place + the KK54 make-way of the plaques below it (every lifted plaque, with or without its ✓) → the LIFTED box in band px */
 function makeWay(P,n){try{const K=KIT_PLAQUE,G=P.G;
  n.style.top=n.__y+"px";const hh=n.offsetHeight||G.h,wd=n.offsetWidth||G.cw,x0=parseFloat(n.style.left)||n.__x,k=K.liftScale,kc=parseFloat(n.style.getPropertyValue("--kc"))||12;
- const tk=n.classList.contains("kpk-cf")?BAL.kpkgo.h*k/2:0/* the ✓ half under the bottom edge */,over=n.__y+K.liftDy+(hh+kc)*k-kc+tk-(G.H-4);/* (the near-floor rise is part of the ONE VERTICAL RULE below) */const y0=n.offsetTop;
+ const gh=growHost(P.host)/* §98.1i a FLOW host grows instead of a floor (upFit) */,tk=n.classList.contains("kpk-cf")?BAL.kpkgo.h*k/2:0/* the ✓ half under the bottom edge */,over=n.__y+K.liftDy+(hh+kc)*k-kc+tk-(G.H-4);/* (the near-floor rise is part of the ONE VERTICAL RULE below) */const y0=n.offsetTop;
  /* the LIFTED box (translateY liftDy + scale liftScale about its cord top), whatever moment of the lift animation this runs in */
  const oy=y0-kc,L={l:x0+wd/2-wd*k/2,t:oy+kc*k+K.liftDy,w:wd*k,h:hh*k};let res=0;
  /* B-RV-4 (law 11, KK54 MAIN 171): the plaques of its OWN row (same rest row as widen() reads) are never «above» / «below» it; the lifted box (scaled about its centre) never reaches over them either: it is nudged back into its own span */
@@ -162,7 +167,7 @@ function makeWay(P,n){try{const K=KIT_PLAQUE,G=P.G;
      stack above it (up to the rail) and below it (down to the floor); the lifted box stays at its rest place when it can, else the nearest place that fits.
      A column too short for all of them: the rows step down once (kpk-sm), then the plaques farthest from it step aside (`kpk-away`, hidden, not tappable) while
      it is up — below ones first; drop() / unmake() bring every one back. Only a face taller than the whole column (rail → floor) keeps that height and scrolls from its top. */
-  try{unmake(P);const inSpan=o=>!(o.offsetLeft+o.offsetWidth<=L.l+1||o.offsetLeft>=L.l+L.w-1),gp=K.liftGap,flo=G.H-4,rl=(G.railY||0)+((K.cord&&K.cord.rail)||0)+1,need=L.h+tk;
+  try{unmake(P);const inSpan=o=>!(o.offsetLeft+o.offsetWidth<=L.l+1||o.offsetLeft>=L.l+L.w-1),gp=K.liftGap,flo=gh?1e9/* §98.1i (keeper union B-KIT-ROWS-9): a flow host has no floor — it grows (upFit), the plaques below just stack down */:G.H-4,rl=(G.railY||0)+((K.cord&&K.cord.rail)||0)+1,need=L.h+tk;
    const col=[...P.el.querySelectorAll(".kpk-n")].filter(o=>o!==n&&!sameRow(o)&&inSpan(o)).map(o=>({o,t:o.offsetTop,h:o.offsetHeight}));
    let A=col.filter(x=>x.t+x.h/2<y0+hh/2).sort((a,b)=>a.t-b.t),B=col.filter(x=>x.t+x.h/2>=y0+hh/2).sort((a,b)=>a.t-b.t);
    const sum=X=>X.reduce((v,x)=>v+x.h+gp,0),minT=()=>rl+sum(A),maxB=()=>flo-sum(B);
@@ -179,12 +184,17 @@ function makeWay(P,n){try{const K=KIT_PLAQUE,G=P.G;
    P.moved=mv.length?mv:null}catch(e){console.error("kitPick makeWay v",e)}
  return L}catch(e){console.error("kitPick makeWay",e);return null}}
 function unmake(P){(P.moved||[]).forEach(o=>{o.classList.remove("kpk-away");if(o.__mv!=null){o.style.top=o.__mv+"px";o.__mv=null}});P.moved=null}
-function drop(P){unmake(P);const K=KIT_PLAQUE,u=P.up;if(!u)return;P.up=null;if(u.__cap){const kb=u.querySelector(".kpk-b");if(kb){kb.style.maxHeight="";kb.style.minHeight="";kb.style.overflowY="";kb.style.alignContent=""}u.style.minHeight="";u.__cap=0}u.classList.remove("kpk-up","kpk-wrap","kpk-sm","kpk-cf");if(u.__sl){u.classList.remove("kpk-slim");u.__sl=0}u.style.width=P.G.cw+"px";u.style.left=u.__x+"px";if(u.__y!=null)u.style.top=u.__y+"px";u.querySelector(".kpk-b").setAttribute("aria-pressed","false");
+function drop(P){unmake(P);const K=KIT_PLAQUE,u=P.up;try{if(P.__fro){P.__fro.disconnect();P.__fro=null}}catch(e){}if(P.__hgrow&&P.G){P.__hgrow=0;P.host.style.height=P.G.H+"px"}/* §98.1i the flow host back to its board */if(!u)return;P.up=null;if(u.__cap){const kb=u.querySelector(".kpk-b");if(kb){kb.style.maxHeight="";kb.style.minHeight="";kb.style.overflowY="";kb.style.alignContent=""}u.style.minHeight="";u.__cap=0}u.classList.remove("kpk-up","kpk-wrap","kpk-sm","kpk-cf");if(u.__sl){u.classList.remove("kpk-slim");u.__sl=0}u.style.width=P.G.cw+"px";u.style.left=u.__x+"px";if(u.__y!=null)u.style.top=u.__y+"px";u.querySelector(".kpk-b").setAttribute("aria-pressed","false");
  if(!still()&&u.animate)u.animate([{transform:`translateY(${K.liftDy}px) scale(${K.liftScale})`},{transform:"none"}],{duration:K.liftMs-40,easing:"ease-out"});else u.style.transform="";P.anims.forEach(x=>{try{if(x.effect&&x.effect.target===u)x.cancel()}catch(e){}});conf(P)}
 /* RING-DESIGN-5: a lifted plaque grows with its small line: «Vững · Tốn 1 khắc» stays on ONE line, so the plaque widens (towards the outer side, inside the stage) instead of growing a 4th text line */
 /* §98.20b a lifted FACE plaque (odds · Tốn · Được · Mất rows): it takes the kit face width (KIT_PLAQUE.faceW per mode), growing AWAY from the post over free room only
    (never over a kit part of the stage nor a person it must not cover: P.obst + o.avoid), and it stays inside the visible stage: one that would run below the
    stage / the bottom bar moves up (never above the rail). drop() puts width / left / top back. */
+/* §98.1i CARD FLOOR while a plaque is UP: a flow host never pulls the lifted plaque up past the rail; it GROWS to hold the lifted plaque and the plaques
+   that slid down for it (measured on screen, followed by a ResizeObserver while it is up: Chọn chip, late font, wrapped face rows), back to its board on drop */
+function upFit(P,n){if(!growHost(P.host))return;const K=KIT_PLAQUE,G=P.G;const grow=()=>{if(P.up!==n||!n.isConnected||!P.host.isConnected)return;const ht=P.host.getBoundingClientRect().top;
+  let b=0;P.el.querySelectorAll(".kpk-n").forEach(o=>{b=Math.max(b,o.getBoundingClientRect().bottom-ht)});const want=Math.ceil(b+K.cord.gap);if(want>Math.max(G.H,P.host.offsetHeight)){P.host.style.height=want+"px";P.__hgrow=1}};
+ grow();try{if(P.__fro)P.__fro.disconnect();if(typeof ResizeObserver==="function"){P.__fro=new ResizeObserver(grow);P.__fro.observe(n)}}catch(e){}}
 function faceFit(P,n){const G=P.G,K=KIT_PLAQUE,want=(K.faceW&&K.faceW[P.m])||G.cw;n.style.width=G.cw+"px";n.style.left=n.__x+"px";if(n.__y!=null)n.style.top=n.__y+"px";
  if(want>G.cw){let minX=Math.max(4,G.x0!=null?G.x0:4);const y0=n.__y||0,y1=y0+G.h*2.4;for(const o of (P.obst||[]).concat(P.o.avoid||[])){if(o&&o.y<y1&&o.y+o.h>y0&&o.x+o.w<=n.__x+1)minX=Math.max(minX,o.x+o.w+4)}
   /* LC51-B (KK54 MAIN 171 + B-RV-4 c5d3d42b rule, law 11 — ONE widening rule for every lifted plaque): the face plaque grows only over FREE band room — never past the band box
@@ -195,7 +205,8 @@ function faceFit(P,n){const G=P.G,K=KIT_PLAQUE,want=(K.faceW&&K.faceW[P.m])||G.c
  const r=n.getBoundingClientRect();let lim=window.innerHeight;try{const bar=document.querySelector("nav.bar,.bar");const br=bar&&bar.getClientRects().length?bar.getBoundingClientRect():null;if(br&&br.top>r.top)lim=Math.min(lim,br.top)}catch(e){}
  const st=document.getElementById("stage");if(st&&st.contains(P.host)){const sr=st.getBoundingClientRect();if(sr.height)lim=Math.min(lim,sr.bottom)}
  /* a host inside a clipped / scrolled box (a person card in #panel): the face stays above that box's bottom too */for(let e=P.host.parentElement;e&&e!==document.body;e=e.parentElement){const cs=getComputedStyle(e);if(/(hidden|auto|scroll|clip)/.test(cs.overflowY)){const er=e.getBoundingClientRect();if(er.height)lim=Math.min(lim,er.bottom);break}}
- const over=r.bottom+6-lim;if(over>0){const top=Math.max(G.railY+K.cord.rail,(n.__y||0)-over);n.style.top=Math.round(top)+"px"}}
+ const over=r.bottom+6-lim;if(over>0){const top=Math.max(G.railY+K.cord.rail,(n.__y||0)-over);n.style.top=Math.round(top)+"px"}
+ upFit(P,n)/* §98.1i */}
 function widen(P,n){const G=P.G,sm=n.querySelector(".kfoc-t small"),t=n.querySelector(".kfoc-t");if(n.querySelector(".kfoc-b.kfoc-face")){if(n.__sl){n.classList.remove("kpk-slim");n.__sl=0}n.classList.remove("kpk-wrap","kpk-sm");faceFit(P,n);return}n.classList.remove("kpk-wrap","kpk-sm");if(n.__sl){n.classList.remove("kpk-slim");n.__sl=0}n.style.width=G.cw+"px";n.style.left=n.__x+"px";if(!sm||!t)return;let need=Math.ceil(sm.scrollWidth-t.clientWidth);if(need<=0)return;
  /* KK51: the lifted plaque widens INSIDE the band box only (over its neighbour column — it is in front while up): never left of postBox().x0, never over the post;
     a small line still too long for the band steps down once, then (last resort) wraps */
@@ -205,11 +216,11 @@ function widen(P,n){const G=P.G,sm=n.querySelector(".kfoc-t small"),t=n.querySel
  if(add>0){n.style.width=(G.cw+add)+"px";n.style.left=(n.__x-addL)+"px"}{const over=()=>sm.scrollWidth>t.clientWidth+1;/* KK54: the kit odds bar + costs need room: the lifted plaque first drops its picture, then steps the line down, then wraps it */if(over()&&!n.classList.contains("kpk-slim")){n.classList.add("kpk-slim");n.__sl=1}if(over())n.classList.add("kpk-sm");if(over())n.classList.add("kpk-wrap")}}
 function lift(P,id){const K=KIT_PLAQUE,n=P.el.querySelector(`.kpk-n[data-id="${CSS.escape(String(id))}"]`);if(!n)return;
  if(P.up&&P.up!==n)drop(P);
- P.up=n;n.classList.add("kpk-up");widen(P,n);n.querySelector(".kpk-b").setAttribute("aria-pressed","true");conf(P);
+ P.up=n;n.classList.add("kpk-up");widen(P,n);n.querySelector(".kpk-b").setAttribute("aria-pressed","true");conf(P);upFit(P,n);/* §98.1i */
  if(!still()&&n.animate){const a=n.animate([{transform:"none"},{transform:`translateY(${K.liftDy}px) scale(${K.liftScale})`}],{duration:K.liftMs,easing:"cubic-bezier(.3,.8,.4,1)",fill:"forwards"});P.anims.push(a)}else n.style.transform=`translateY(${K.liftDy}px) scale(${K.liftScale})`}
 function close(P){if(!P||!P.open)return;P.open=false;document.removeEventListener("pointerdown",P.away,true);document.removeEventListener("pointerdown",P.dropAway,true);const K=KIT_PLAQUE,N=[...P.el.querySelectorAll(".kpk-n,.kpk-tabs,.kpk-rail,.kpk-post")];
  if(!still()&&N[0]&&N[0].animate){N.forEach(x=>x.animate([{opacity:1},{opacity:0}],{duration:K.closeMs,fill:"forwards"}));setTimeout(()=>destroy(P,true),K.closeMs+20)}else destroy(P,true)}
-function destroy(P,fromClose){if(!P)return;P.open=false;try{P.__nmo&&P.__nmo.disconnect()}catch(e){}document.removeEventListener("pointerdown",P.away,true);document.removeEventListener("pointerdown",P.dropAway,true);P.anims.forEach(a=>{try{a.cancel()}catch(e){}});P.anims.length=0;try{P.el.remove()}catch(e){}if(CUR===P){CUR=null;document.body.classList.remove("kpk-open");yieldCard();backAsk();if(P.o.onClose&&fromClose!==false)try{P.o.onClose()}catch(e){}}}
+function destroy(P,fromClose){if(!P)return;P.open=false;try{if(P.__fro){P.__fro.disconnect();P.__fro=null}}catch(e){}try{P.__nmo&&P.__nmo.disconnect()}catch(e){}document.removeEventListener("pointerdown",P.away,true);document.removeEventListener("pointerdown",P.dropAway,true);P.anims.forEach(a=>{try{a.cancel()}catch(e){}});P.anims.length=0;try{P.el.remove()}catch(e){}if(CUR===P){CUR=null;document.body.classList.remove("kpk-open");yieldCard();backAsk();if(P.o.onClose&&fromClose!==false)try{P.o.onClose()}catch(e){}}}
 /* §98.1b RESULT CARD YIELDS TO THE PLAQUE BOARD (owner OD 26/11 ~21:41Z (b) «khung kết quả … che»; KK47): while a board is open, the kit result card (#rtoast, resultShow + kitResultCard)
    sits in the free span LEFT of the band (bottom unchanged), narrowed to that span when needed; the board never moves for the card. Restored when the board closes. */
 function yieldCard(){try{const t=document.getElementById("rtoast");if(!t)return;const P=CUR,on=t.classList.contains("on");
