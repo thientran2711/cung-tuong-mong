@@ -744,7 +744,7 @@ BAL.start={
   td:  {sac:[47,87],tai:[55,84],tamco:[38,51],duc:30,suc:70, danh:14,sung:18,bac:130,th:0,  hh:0,  thu:1,best:"tamco",weak:"suc"}, /* noble schooling, then hard years */
   ch:  {sac:[42,82],tai:[40,69],tamco:[6,18], duc:45,suc:78, danh:28,sung:8, bac:160,th:40, hh:-5, best:"duc",  weak:"tamco"},/* raised by the Thái hậu: rites; sheltered */
   thd: {sac:[42,82],tai:[65,94],tamco:[13,26],duc:40,suc:80, danh:8, sung:8, bac:80, th:0,  hh:5,  best:"tai",  weak:"bac"},  /* letters from her father; poor */
-  cnv: {sac:[68,92],tai:[25,55],tamco:[0,12], duc:35,suc:90, danh:2, sung:0, bac:[6,11],th:0,hh:0,  tin:[40,50],best:"suc",weak:"tai"}} /* commoner, labour; naive at court */
+  cnv: {sac:[68,92],tai:[25,55],tamco:[23,35],duc:35,suc:67, danh:2, sung:0, bac:[6,11],th:0,hh:0,  tin:[40,50],best:"tamco",weak:"tai"}} /* commoner in service: reads every master (OD:L1485 «cung nữ … high Tâm cơ», F-RV4); Sức pays (not in the selection base) */
 };
 /* ONE ladder for every art (ARTS) and every Tứ đức course (VIR): points 0–100, bậc 0–5 by floor (tier), named (nm); bậc 5 Tông sư = 100 points = a lifetime's mastery.
    gain: points per lesson point (the lesson game gives 1–3; teachers more) at each bậc — the higher, the slower (bot table in the report).
