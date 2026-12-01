@@ -1142,6 +1142,7 @@ E2-HOME-GUEST-5 (fix RV-E2-49 FAIL home-guest r4: 2 visit cards via agWatch/plWi
 B-RV-8 (B reviewer, HANDOVER of B-RV-7 in reports/b-rv-7.md) | reports/b-rv-8.md | session_01N1tNP3fNqDhWu1Raxf9grt (opus, FOREMAN B c4) | RUNNING | 01/12 07:40Z
 D-FOCUS-GM (door focus plaques Được/Mất from real source) | review/d-focus-gm fd6964c8 | session_01964izFBkV5hJzdV5WhcVCa (opus, Foreman D c4) | HANDOVER at context mark (fix + scan done; real-tap harness iPad/✓ + gates open) | 01/12
 D-FOCUS-GM-2 (successor; finish focus plaque unit + «Nhờ giúp đỡ · vừa» no Được/Mất + «Giúp đỡ nàng» raw «bớt oán ta 5») | review/d-focus-gm (fd6964c8) | session_01964izGLLT1LP5s78GMKZNC (opus, Foreman D c4) | HANDOVER at context mark: law-3 items + family DONE 844776a1 (LINES FAIL 21 → PASS); harness ✓ + gates open | 01/12 7ae6d407
+<<<<<<< HEAD
 STORY-SPINE-E (MAIN 219 LOOK MOVE (b): «Việc tháng» chip state on Fold + state check; Fold layout = K-HUD-SLOT2 kit) | review/story-spine-b (ff032be3) | session_01964izDF28v6URZQcu6axDr (opus, Foreman D c4) | DONE c6695fbf (worker row below) | 01/12 07:48Z
 - (01/12 07:55Z) CLAIM E2 c7: LE-2 (E lander, successor of LE-1) = session_01DgYSWnG7t1P185aeywrGg7 (opus) | RUNNING. LE-1 session_01DgYSWoYc6EvzGwTHLv8dcv DONE/ARCHIVED.
 LE-2 (E lander, successor of LE-1) | review/le1-bundle-5b a8fe3c62 READY; bundle 2 next | session_01DgYSWnG7t1P185aeywrGg7 (opus, Foreman E2 c7) | RUNNING | 01/12 07:57Z
@@ -1158,3 +1159,11 @@ STORY-SPINE-E (Fold «Việc tháng» chip state + emtap harness + K-HUD-SLOT2-F
 - (01/12 10:42Z) CLAIM E2: E2-ROLL-PCT (roll() fraction family fix, jroute rtNpcMonth blood test 0.15 %) | review/e2-roll-pct | session_01DgYSWmCDhPmnkoNowcn1GJ (opus, Foreman E2 root) | RUNNING. RV-E2-54 session_01DgYSWmun1SxeA8YWEXv2Rp DONE PASS e699bf6b / ARCHIVED.
 B-CHAIN-3 (successor of B-CHAIN-2: hold b-chain-keep 1087ccdf + b-chain-rest a66fa667 at B-RV-8, fix any FAIL; KIT K-HUD-SLOT2-FOLD for D story-spine-b) | review/kit-hud-slot2-fold (+ b-chain-* fixes) | (opening, opus, Foreman B c5) | RUNNING | 01/12 10:47Z
 RV-D-21 (opus reviewer review/d-focus-gm-b dee63278, ONE landing unit over d-chain-r2 5c501874) | reports/d-focus-gm-b-rv21.md | session_01964izEi47eT1Xda3oiDMjs (opus, Foreman D c4) | RUNNING | 01/12 10:57Z
+=======
+STORY-SPINE-E (MAIN 219 LOOK MOVE (b): «Việc tháng» chip state on Fold + state check; Fold layout = K-HUD-SLOT2 kit) | review/story-spine-b (ff032be3) | session_01964izDF28v6URZQcu6axDr (opus, Foreman D c4) | RUNNING | 01/12 07:48Z
+- (01/12 07:55Z) CLAIM E2 c7: LE-2 (E lander, successor of LE-1) = session_01DgYSWnG7t1P185aeywrGg7 (opus) | RUNNING. LE-1 session_01DgYSWoYc6EvzGwTHLv8dcv DONE/ARCHIVED.
+LE-2 (E lander, successor of LE-1) | review/le1-bundle-5b a8fe3c62 READY; bundle 2 next | session_01DgYSWnG7t1P185aeywrGg7 (opus, Foreman E2 c7) | RUNNING | 01/12 07:57Z
+D-FOCUS-GM-3 (successor; real-tap harness Fold+iPad + gates on review/d-focus-gm) | review/d-focus-gm (7ae6d407) | session_01964izCDbXQcmkyXhrkL9NS (opus, Foreman D c4) | RUNNING | 01/12 08:13Z
+- (01/12 08:24Z) CLAIM E2 c7: RV-E2-54 (N16 unit 2 r4 review, review/e2-n16-cards-u2 10730435) = session_01DgYSWmun1SxeA8YWEXv2Rp (opus) | RUNNING. E2-N16-U2-FIX-2 session_01DgYSWky9tFBNKjX69zZ5FQ DONE/ARCHIVED.
+B-COOP-THING-6 (W8 coop thin-g relive: presence R2 host-reload flake + LIVE merge + gates) | review/coop-thin-g-relive-r1 | session_01N1tNP4uAapzXdYm6Rr5wMs (opus, FOREMAN B c4) | RUNNING | 01/12 08:31Z
+>>>>>>> f1cd776f1 (B-RV-8: REVIEW 17 interim)

@@ -108,6 +108,7 @@ Tests:
 **Law-2 fold list (family, NOT changed here — Foreman D area (a) HH+rival, OD L2936):** the non-spine `PEND.vuoan` card (jtruth `framed` wrapper for p===S outside the spine: any NPC Vu oan on her, LIVE) still deals the 5 roads «Xin tra sổ Kính sự phòng» · «Gọi <cung nữ> làm chứng» · «Mời Thái y nghiệm hình nhân» · «Trình chứng cứ về <foe>» · «Nhận tội, xin khoan hồng» with the vague hint. `ssEmSet(d,pp)` (jss.js) is the ready fold: drop the `pp.ss` guard (and the hồi lines when no mission) to fold it the same way. Also review/d-evid-door's jevdoor Minh oan (BAL.vuoan) is a second Minh oan road — whoever lands it must decide with this one (law 2: one matter = one set).
 
 Shots: scratch only (/home/user/wt/ssd-t), none in git. ~94% xong / ~82% chơi được
+<<<<<<< HEAD
 
 
 ## §STORY-SPINE-E (01/12, worker session_01964izDF28v6URZQcu6axDr for Foreman D) — Fold «Việc tháng» chip reading + emtap harness + K-HUD-SLOT2-FOLD
@@ -136,3 +137,5 @@ Other inpage6 users (stat-pace, r10e-save-size, promo-root, roster_audit, seatca
 Merge: LIVE **4bc3de03** merged (assemble = LIVE list incl. jev3 + jssdat*, jss last; built files rebuilt offline, CDN 403: assets.py skipped, CDN manifest list from LIVE sw.js); **0 file deletions** vs LIVE.
 Shots: scratch only (/home/user/wt/sse-shots), none in git; looked at Fold + iPad (1-vuoan, chip rows, enemy top-bar crops).
 Handover: none needed — all items done (layout part waits on the kit keeper, K-HUD-SLOT2-FOLD). ~94% xong / ~82% chơi được
+=======
+>>>>>>> f1cd776f1 (B-RV-8: REVIEW 17 interim)

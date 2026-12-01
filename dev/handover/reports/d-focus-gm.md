@@ -68,6 +68,7 @@ NOT run: plottap, plot-scan auto+talk+focus, one-core-guard, kit-std vs base, sh
 Worktrees: /home/user/wt/dfgm2 (review/d-focus-gm, :8911), /home/user/wt/dfgm2-base (5c501874, :8912). Offline build: `bash /home/user/wt/dfgm2-build.sh <wt>` (build_site.sh minus assets.py / CDN curl; then `git checkout sw.js`). Probes /home/user/wt/dfgm2-probe (boot.js, p1 Nhờ/Giúp lines, p3 kit placement). Scan outputs lines-base.txt / lines-new.txt there.
 Successor: (1) harness ✓: stop the day from moving under the focus — stub the day queue (DQ / dayq pushes) or freeze `endTurn`/buổi events while the focus is open, OR drive the ✓ through a deterministic seed world (fixed seed, no day cards), then FAIL-on-base / PASS, shots both devices looked 3×; iPad: find what swaps the visit to the home maid (scene rebuild of a home visit holding a stranger) — maybe give the rival a palace place «r<id>» once dfOpen works there (it failed «no cur» at r<id> in my try). (2) gates listed above (kit-std ≤ base, 0 deletions beyond base). (3) Foreman: the evidence-COUNT ruling above; K-PCARD-DOORFACE stays B's.
 ~88% xong / ~70% chơi được
+<<<<<<< HEAD
 
 ---
 # D-FOCUS-GM-3 (successor; session_01964izCDbXQcmkyXhrkL9NS) — review/d-focus-gm **efcaf827**
@@ -135,3 +136,5 @@ Worktrees: /home/user/wt/dfgm4 (branch), /home/user/wt/dfgm4-base (efcaf827). Of
 Shots /home/user/wt/dfgm4-shots (offline, images blocked; not in git) looked 3×: Fold «Hãm hại» Tốn «2 khắc · Đức 3», iPad «2 khắc · Đức 2 · Ngáng chân: Đức 4» — one khắc, marks only. Seen, NOT mine: iPad «Hãm hại» Mất carries a long plot hint («Bày mưu pha độc … ra tay ngay chỉ Khó lường … sa xuống Mong manh thì đành bỏ mưu») — a hint, not an outcome (law 3, P70 plot pick face) → foreman.
 ~91% xong / ~73% chơi được
 
+=======
+>>>>>>> f1cd776f1 (B-RV-8: REVIEW 17 interim)
