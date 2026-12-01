@@ -32,3 +32,36 @@ Rows that hold: B16 (veil reader in k61Shown, every dialog), B28 data (SELX_TEST
 ## Worker open item 1 — ma ma answers «Nô tì …» (answer for FOREMAN D / MAIN): NO owner question (law 17)
 - The 6 SELX_TESTS with asker "ma" (24 answers) are **never drawn**: jselxday selxTestPick is only called with selxRoyals() keys T / E / H (+ asker "any"); nothing asks with "ma" → dead content today.
 - Their words are the cung-nữ intake voice («Nô tì vào làm cung nữ để có đồng lương…»), already ruled by VANPHONG 2.2 L141/L143/L148 (kẻ hầu / chế độ cung nữ → «nô tỳ»). Only the spelling differs: «nô tì/Nô tì» 60 hits in 7 files (j61, j68f, j68sd, jnotice, jselxd, jselxday, jsrvsp) vs «nô tỳ» 1495 → a text-hygiene spelling family for the wording keeper, not an owner question.
+
+---
+# DELTA re-review — review/d-play-b **eb3b841d** (D-PLAY-B-FIX; = merge of LIVE 66db13f1 + fix) — VERDICT: **PASS eb3b841d**
+
+PRIORITY #1 CHECK: OD «thần nữ» 0 hits · rank hidden until sắc phong = OD 23/11 ~22:53Z · Hoàng thượng → consort only «nàng»/«ái phi» = OD 16/11 ~21:05Z (VANPHONG §2) · main 66db13f1 (branch is FF of it) · review/*: none · claims: D-PLAY-B-FIX.
+KIT CHECK: no UI part touched (text cores only).
+
+## FAIL 2 of r1 — fixed
+1. jnseq §5 now wraps the ONE core kAddr, and jvoice kSay reads window.kAddr, so every kSay / kLine / jchat line goes through the wrap. **My whole-family pair scan** (`kAddr(sp,ls,{m})` for every speaker × listener pair that holds a pre-edict tú nữ: she, 2 tú nữ, emp/th/hh, the queen object, highest + lowest post-edict consort, cung nữ, thái giám, Tổng quản, Vương gia; 3 moods = 198 rows; forbidden: pre-edict xung thần thiếp/tần thiếp/vi thần/bổn cung/nô tỳ, any RANKS word / «nương nương» (other than Hoàng hậu) / «ái phi» in {goi}/{ten} of a tú nữ, «???»): branch **0 bad** · LIVE 66db13f1 has bad rows (e.g. «tỷ|muội muội|Đáp ứng», a hidden rank in {ten}). Samples: she → Hoàng thượng «thần nữ|Hoàng thượng» · tú nữ ↔ tú nữ «muội|tỷ tỷ» / «ta|muội muội» · → Quý phi «thần nữ|nương nương» · Hoàng thượng → tú nữ «trẫm|nàng» · Quý phi → tú nữ «bổn cung|muội muội» · cung nữ → tú nữ «nô tỳ|tiểu chủ».
+2. k61RoleW (j22 MROLES) feeds both k61Desc and unnamedAddr: she → unknown Vương gia «vương gia», thái y «thái y», thị vệ «thị vệ», sứ thần «sứ thần», họa sư / nhạc sư by role; «công tử» only when there is no role.
+
+## Gates (rebuilt offline, scratch)
+| gate | branch eb3b841d | LIVE 66db13f1 |
+|---|---|---|
+| d-play-b-gate (12 cells) Fold / iPad | PASS / PASS | FAIL 11 / FAIL 11 |
+| worker MUTATE=1 Fold / iPad | FAIL 4 / FAIL 4 | — |
+| **my mutation** (source: the kAddr wrap removed + the «công tử» line put back, rebuilt) | FAIL 2 = exactly the two new cells (B27/B28 core, B52 men) | — |
+| d-play-b-touch Fold / iPad | PASS / PASS | — |
+| dlgs_validate · one-core-guard · text-hygiene | 2681 scenes 0 err · PASS · PASS | — |
+| oldsave-r1 (LIVE 66db13f1 save → branch) | 16/16 | — |
+| kit-std-scan REPORT_ONLY | PASS | PASS |
+| deletions vs main · FF of main | 0 · yes | — |
+The worker commit eb3b841d holds no index.html / sw.js; the built files on the branch come only from the main merge.
+
+## VANPHONG 2.2 edit (widened «Tú nữ →» row + new row «Người khác → tú nữ»): no contradiction, no FAIL
+- No existing row was changed (law 16), and nothing sits beside an older version (law 14).
+- «không gọi Thường tại…, không nương nương» follows OD 23/11 ~22:53Z (rank hidden until the edict).
+- «Hoàng thượng: nàng» follows OD 16/11 ~21:05Z (only nàng / ái phi; «ái phi» belongs to a consort with Sủng).
+- Consort → tú nữ «muội muội» (cold «ngươi») and servant → «tiểu chủ» repeat the existing rows L132/L133/L141 and the landed jnseq grAddr (D-NOTICE-FIX).
+- «thần nữ» has no OD line. It fills a case that had no row, using the drama usage from VANPHONG's own expert source. **FOR MAIN (record only, not an owner question):** log the two tú nữ rows in OD as the coordinator's wording record. Ask sếp only if MAIN thinks «thần nữ» to a phi tần needs her taste.
+
+## Notes (not this unit)
+- Tổng quản → her says «nô tỳ» (should be «nô tài» for a eunuch, VANPHONG L141): jvoice who() maps the S.court.tq object to a female servant. Same on LIVE (pre-existing), a who() family for E2/F.
