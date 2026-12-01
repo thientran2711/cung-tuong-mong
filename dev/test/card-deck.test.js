@@ -16,7 +16,7 @@ const fs=require('fs');const BD=path.join(__dirname,'../build');const SRC=f=>fs.
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cdOf==='function');
  const R=await p.evaluate(()=>{const out=[];const ok=(c,m)=>out.push([!!c,m]);
   let seed=7;Math.random=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-  SLOT=2;document.getElementById('title').hidden=true;start();Q.length=0;
+  SLOT=2;document.getElementById('title').hidden=true;for(const o of ["tt"].concat(ORIGINS.map(o=>o.k))){window.__forceOrigin=o;start();if(!isSrvRoad()&&!(typeof isKc==="function"&&isKc()))break}window.__forceOrigin=null/* r3: a consort life (a servant start has no deck) */;Q.length=0;
   /* LIVE odds carry a small random jitter: read each pair with the same RNG seed so only the card differs */
   const od=(a,b,k)=>{const s0=seed;const r=actOdds(a,b,k);seed=s0;return r};
   if(isSrvRoad()){ok(cdOf(S)===null,"servant road: no deck");return out}
@@ -53,7 +53,8 @@ const t1=cdTok(S,"c_tai",{n:"test"});t1.at="hand";
   /* HỘ MỆNH «Có người đổi chén» on an NPC target (item 3b/4): her shown odds = the odds the roll uses, × (100 − save); never 0 */
   Q.length=0;const w=liveRivals(false).find(x=>x!==v&&!sameHouse(S,x))||v;const wd=cdOf(w);
   {const p0=od(S,w,"poison");const h=cdTok(w,"h_chen",{n:"test"});h.at="hand";const p1=od(S,w,"poison");const want=oddsCl(Math.round(p0*(100-cdHmOdds("poison"))/100));
-   ok((p1<p0||p0<=BAL.odds.lo)&&p1>0,`her poison odds on a đổi chén holder ${p0} → ${p1} (fold × (100 − ${cdHmOdds("poison")}) / 100 ≈ ${want}, + LIVE jitter): lower, never 0 (shown == rolled: dev/test/shown-odds.test.js)`);
+   /* r3 (E2-N16-FIX-2, «rv saw 5/6 — find why»): when the folded odds land at / under the floor BAL.odds.lo the fold cannot lower them — the floor is applied BEFORE the mood points (jmood odA wrapper oddsCl(r + mbOdPts)), so a shown 7 / 8 = floor 5 + mood 2 / 3 stays 7 / 8. The old gate only excused p0 ≤ lo. */
+   ok((p1<p0||p0<=BAL.odds.lo||want<=BAL.odds.lo)&&p1>0,`her poison odds on a đổi chén holder ${p0} → ${p1} (fold × (100 − ${cdHmOdds("poison")}) / 100 ≈ ${want}, + LIVE jitter): lower, never 0 (shown == rolled: dev/test/shown-odds.test.js)`);
    ok(cdHmOdds("poison")<=BAL.odds.hi&&cdHmOdds("death")<=BAL.odds.hi,`hộ mệnh odds ${cdHmOdds("poison")} / ${cdHmOdds("death")} ≤ BAL.odds.hi ${BAL.odds.hi} (never sure)`);
    let r="";for(let i=0;i<30&&wd.kho.includes(h);i++){S.dead=0;S.mercy=1;w.alive=true;S.bac=Math.max(S.bac||0,9999);r=runAct(S,w,"poison")}
    ok(!wd.kho.includes(h),"đổi chén spent after her roll read it: "+String(r).replace(/<[^>]+>/g,"").slice(0,160));S.dead=0;S.mercy=1}
