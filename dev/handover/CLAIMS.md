@@ -1156,3 +1156,4 @@ D-FOCUS-GM-5 (follow-up: Dò la/Ly gián 2nd card drop «Thôi» + stat marks; i
 - (01/12 10:14Z) CLAIM E2: RV-E2-50 session_01DgYSWnD1MYRYg5ZuWCui8t DONE PASS e8fe26e4 / ARCHIVED.
 STORY-SPINE-E (Fold «Việc tháng» chip state + emtap harness + K-HUD-SLOT2-FOLD kit request; merge LIVE 4bc3de03) | review/story-spine-b | session_01964izDF28v6URZQcu6axDr (opus, worker for Foreman D) | DONE c6695fbf | 01/12 10:20Z
 - (01/12 10:42Z) CLAIM E2: E2-ROLL-PCT (roll() fraction family fix, jroute rtNpcMonth blood test 0.15 %) | review/e2-roll-pct | session_01DgYSWmCDhPmnkoNowcn1GJ (opus, Foreman E2 root) | RUNNING. RV-E2-54 session_01DgYSWmun1SxeA8YWEXv2Rp DONE PASS e699bf6b / ARCHIVED.
+B-CHAIN-3 (successor of B-CHAIN-2: hold b-chain-keep 1087ccdf + b-chain-rest a66fa667 at B-RV-8, fix any FAIL; KIT K-HUD-SLOT2-FOLD for D story-spine-b) | review/kit-hud-slot2-fold (+ b-chain-* fixes) | (opening, opus, Foreman B c5) | RUNNING | 01/12 10:47Z
