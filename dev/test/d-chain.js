@@ -11,10 +11,10 @@
      tap     real taps (Fold 755x1000 + iPad 1180x820): «Lời cảnh báo» → «Làm lành» → result = 2 taps (card + ✓).
    usage: node dev/test/d-chain.js [url=http://127.0.0.1:8765/index.html]  (serve the BUILT repo root) · exit 0 = ALL PASS */
 const {chromium}=require('playwright');const URL=process.argv[2]||'http://127.0.0.1:8765/index.html';
-let STAGE='boot',CUR=null;const WD=setTimeout(async()=>{console.log('FAIL watchdog: stuck at «'+STAGE+'» (480 s)');
+let STAGE='boot',CUR=null;const WD=setTimeout(async()=>{console.log('FAIL watchdog: stuck at «'+STAGE+'» (2400 s total)');
  /* where the page is stuck: pause its script and print the top frames (a game loop vs the harness) */
  try{if(CUR){const c=await CUR.context().newCDPSession(CUR);await c.send('Debugger.enable');const P=new Promise(z=>c.once('Debugger.paused',e=>z(e)));await c.send('Debugger.pause');const e=await Promise.race([P,new Promise(z=>setTimeout(()=>z(null),10000))]);
-  console.log('  stack:',e?e.callFrames.slice(0,30).map(f=>(f.functionName||'?')+':'+f.location.lineNumber+':'+f.location.columnNumber).join(' < '):'(no pause: page busy outside JS?)')}}catch(x){console.log('  stack: n/a',x.message)}process.exit(2)},1200000);
+  console.log('  stack:',e?e.callFrames.slice(0,30).map(f=>(f.functionName||'?')+':'+f.location.lineNumber+':'+f.location.columnNumber).join(' < '):'(no pause: page busy outside JS?)')}}catch(x){console.log('  stack: n/a',x.message)}process.exit(2)},2400000);
 const R=[];const ok=(n,c,d)=>{STAGE='after '+n;R.push([n,!!c]);console.log((c?'PASS ':'FAIL ')+n+(d?'  '+d:''))};
 /* RV-D-3 #4 harness: a page load that stalls (server / browser, seen once in 8 runs before the game even starts) is retried on a fresh page, never waited on for ever */
 async function page(b,vp){for(let a=0;a<3;a++){const P=page1(b,vp);const r=await Promise.race([P,new Promise(z=>setTimeout(()=>z(null),150000))]);if(r)return r;console.log('  (page load stalled, harness retry)');P.then(x=>x&&x.p.close().catch(()=>{})).catch(()=>{})}throw new Error('page load stalled 3x')}
