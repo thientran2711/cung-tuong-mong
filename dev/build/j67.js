@@ -124,6 +124,9 @@ function opts67(A,b){return (typeof b.o==="function"?b.o(A):b.o).filter(o=>{try{
 function fireBeat67(A){const b=beatDef67(A,A.nb);if(!b||!beatOk67(A,A.nb)){if(A.nb)A.used.push(A.nb);if(!pickNext67(A))end67(A,scEnd67(A));syncMain67();return""}
  const O=opts67(A,b);const pp={t:thKey67(A),a:A.a,b:A.nb,o:O.map(o=>oOf67(A,o,b))};A.cur=A.nb;S.st.bm=S.turn;
  return pushDil(mkP("j67",pp),"Mệnh truyện")}
+/* RV-D-18 F1 hand back (jnolock kitNlBack): the beat card left with no road taken («Lui» / ✕ when every road costs what she lacks, law 3)
+   clears the waiting marker and keeps the step: storyActs67 deals «Mệnh truyện» again (a servant: a67Month fires it), the chapter deadline still runs */
+(window.NL_BACK=window.NL_BACK||{}).j67=pp=>{const A=th67(pp.t);if(!A||A.done||A.a!==pp.a||A.cur!==pp.b)return;A.cur=null;A.nb=pp.b;try{syncMain67()}catch(e){}};
 function ap67(o){if(!o)return;apply(o);if(S.tin!=null)S.tin=cl(S.tin,0,100);if(S.nt!=null)S.nt=cl(S.nt,0,100)}
 function txt67(o){return Object.assign({},o||{})}
 PEND.j67=p=>{if(!v267())return null;const A=th67(p.t);if(!A||A.a!==p.a||A.cur!==p.b||A.done)return null;const a=ARC67[A.a],b=beatDef67(A,p.b);if(!b)return null;

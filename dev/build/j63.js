@@ -74,6 +74,7 @@ function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/k
  const SPL=it=>{if(it.sp||!/^(kèm|hỏng|thành|ngay)$/.test(it.l||""))return[it];const parts=[].concat(...kSplitTop(it.h,/; /y).map(q=>/(^|\s)nàng(\s|$)/.test(kaPlain(q))?[q]:kSplitTop(q,/, /y))).map(x=>x.trim()).filter(x=>kaPlain(x));return parts.length>1?parts.map(h=>Object.assign({},it,{h,sp:1})):[it]};
  for(const it of [].concat(...M.items.map(SPL))){let [h,nt]=kaSplitNote(kRangeW(it.h));if(nt)add("note",nt,"n");const p=kaPlain(h);if(!p)continue;if(KA_NOTHING.test(p))continue; /* owner 11/15: a line that says nothing is not shown */const c=kaSent(h,it.old);const neu=KNEU.test(p);const l=it.l||"";const cont=!!it.cont;
   const kb=it.b==="ngay"?"a":it.b==="hỏng"?"b":it.b==="thành"?"t":c==="r"?"b":"t";/* K-KEM-EITHER: «kèm ngay:» = either way → block a *//* a Kèm belongs to the block label written before it; none → a bad thing is BẠI */
+  if(/^0\s*khắc(\s|$)/.test(p)||l==="tốn"&&/^[\p{L}][\p{L} ]*?\s[-−]?0$/u.test(p))continue;/* K-TON-ZERO (TALK-MERGE «0 khắc», FOREMAN_B_STATUS 18:55Z; law 3): a ZERO price is no price — «tốn: 0 khắc» (j15 travel home = 0, any `${k} khắc` with k 0), «Bạc 0» never stand in Tốn; an empty Tốn reads «không» as every free act; a range «0 đến 1 khắc» (kitLineRange) stays */
   if(/[+−-]\s?0(?![\d.,])/.test(p)&&!/[+−-]\s?(0[.,]\d*[1-9]|[1-9])/.test(p)){add("note",p.replace(/\s?[+−-]\s?0(?![\d.,])/g," không đổi"),"n");continue}
   if(l==="why"){add("why",h,"r");continue}
   if(/^\(.*\)$/.test(p)){add("note",h,"n");continue}
@@ -88,7 +89,7 @@ function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/k
   if(l==="thành"){if(neu)add("note",h,"n");else if(c==="r")add(sure&&KA_STAT.test(p)?"ton":/[-−]\s?\d/.test(p)?"mat":"kem",h,"r","t");else if(c==="n"&&cont&&!/\d/.test(p)&&/(nếu|có khi|tang vật)/.test(p))add("note",h,"n");else add("duoc",h,"g","t");continue}
   if(l==="hỏng"&&!cont){const g=c==="g"&&/\+\s?\d/.test(p)&&!/-\s?\d/.test(p);add(g?"duoc":"mat",h,/^không (được )?mất gì$/i.test(p)?"n":g?"g":"r","b");continue}
   if(l==="hỏng"&&cont){if(c==="r")add("kem",h,"r","b");else add("note",h,"n");continue}
-  if(l==="kèm"){if(c==="g")add("duoc",h,"g",kb);else add("kem",h,neu?"n":"r",kb);continue}/* owner 11/15: a positive never sits on the red Kèm line */
+  if(l==="kèm"){if(c==="g"&&!(window.KIT_HINT_WHO&&KIT_HINT_WHO.test(p)&&!/\d/.test(p)))add("duoc",h,"g",kb);else add("kem",h,neu&&!(window.KIT_HINT_WHO&&KIT_HINT_WHO.test(p))?"n":"r",kb);continue}/* K-KNOW-WHO (B-RV-7 REVIEW 12, law 3): «kẻ ác biết ngươi có thai» on a Kèm line is a risk — «có thai» read it good and moved it to the green Thành row *//* owner 11/15: a positive never sits on the red Kèm line */
   /* unlabelled or after tốn */
   if(neu){add("note",h,"n");continue}
   if(c==="g"){add("duoc",h,"g","t");continue}
@@ -280,7 +281,7 @@ window.kitRelW=kitRelW;window.kaNT=kaNT;
 /* RESULT-OUTCOME: a weather line (jwxk «kwx», the day's news) or a walking line is never the act's sentence nor a cause (owner 29/11: «Trời bỗng đổ mưa rào.» stood in the bribe's result) */
 /* r3: lines logged after the buổi / tuần turned inside the span (kaTickBase sets seqEnd) are time, not the act: never its sentence nor a cause */
 function kaSkipT(b){return b&&b.seqEnd!=null?Math.max(0,(S.logSeq||0)-b.seqEnd):0}
-const KA_WXRX={test:h=>/<span class="kwx">/.test(h)||/^Đến [^.:·]{1,40}\.$/.test(plain(String(h).replace(/<span class="ld">[^<]*<\/span>/,"")).trim())};/* + the walking line «Đến <nơi>.» (j2 goTo; j65 / j68i drop it the same way) */
+const KA_WXRX={test:h=>/<span class="kwx">/.test(h)||/class="[^"]*\bkpt\b/.test(h)/* NOTICE-FIX-W row 7: a deadline line (jptime) is time passing, never the act's own sentence */||/^Đến [^.:·]{1,40}\.$/.test(plain(String(h).replace(/<span class="ld">[^<]*<\/span>/,"")).trim())};/* + the walking line «Đến <nơi>.» (j2 goTo; j65 / j68i drop it the same way) */
 function kaSentence(before){if(window.__kaSenOvr){const o=window.__kaSenOvr;window.__kaSenOvr=null;return kaTitled(o)}/* review person-dialog-restore: an act that only logs (greet) passes its own line (the oldest span line is the ambient weather line) */const n=Math.max(0,Math.min(S.logs.length,(S.logSeq||0)-before.seq));const L=S.logs.slice(kaSkipT(before),n).reverse().filter(h=>!KA_WXRX.test(String(h))).map(h=>plain((typeof kShort==="function"?kShort(h):String(h)).replace(/<span class="ld">[^<]*<\/span>/,"")));/* the result card = the SHORT form (jvoice kShort, owner 16/11 ~21:05Z) */
  const ok=L.filter(t=>t&&!/→/.test(t)&&!/(thành|hỏng|bại|kèm(?: ngay)?|tốn|được ngay)\s*:/i.test(t)&&!/\+\d+\.\.\d/.test(t)&&!/^\[/.test(t)&&!/\b(Thành|Hỏng|Bại)\.\s*·/.test(t)&&!/(^|\s)có thể\s/.test(t));
  if(!ok.length)return"";const P=ok[0].split(kRx("(?<=[.!?…])\\s+(?=[A-ZÀ-Ỹ\"“])",""));let s=P[0];if(s.length<40&&P[1])s+=" "+P[1];return kaTitled(s)}
