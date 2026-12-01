@@ -38,8 +38,8 @@ Union: the two branches touch different jk2b lines; only dev/site/CHANGE.txt las
 | kit-title-fit | 0 / 0 | 0 / 0 ALL PASS | 0 / 0 | Fold 5 (keeper's branch) |
 
 - Regression: badge-hand PASS, kit-hand-clip ALL OK 6, kit-hand PASS, kit-face-r3 ALL PASS (flaky phoenix/giu rerun PASS). Shots CDN img/_review/kit-title-fit/ (looked at).
-- Status: KEEPER OK asked (B-KIT-ROWS-13 session_01N1tNP356KXfDFsDjUhMar6) · quickcheck running → then RV READY B-RV-8 session_01N1tNP3fNqDhWu1Raxf9grt + shots for MAIN LOOK.
-- Verdicts so far: K-HINT-CUT fed3fecc ★ PASS B-RV-8 REVIEW 19 (LB-1 lands); K-TON-REL c6444161 under B-RV-8 review.
+- Status: KEEPER OK B-KIT-ROWS-13 · quickcheck runs 3 core gates PASS, perf render 366/294 tab 641/767 buổi 3515/3254 tasks 71/80, absolute day-life 76 > 72 (box) · ★ RV READY at B-RV-8 (12:20Z).
+- Verdicts: K-HINT-CUT fed3fecc ★ PASS REVIEW 19, K-TON-REL c6444161 ★ PASS REVIEW 20 (both with LB-1).
 
 ## HANDOVER (B-KIT-HINT, ctx 40 % at 11:40Z, START ≈ 3 %; roll line 43 %)
 Next seat: (1) wait KEEPER OK on review/kit-title-fit 29083900 from B-KIT-ROWS-13; (2) quickcheck: `bash dev/tools/quickcheck.sh HEAD` in a worktree of that branch (≈45 min; core gates + perf; the absolute day-life ceiling 72 fails on this loaded box for LIVE too); (3) RV READY to B-RV-8 with this section + shots img/_review/kit-title-fit/; (4) fix any B-RV-8 FAIL on c6444161 (K-TON-REL: test node dev/test/kit-ton-row.js <http url>) or 29083900.
