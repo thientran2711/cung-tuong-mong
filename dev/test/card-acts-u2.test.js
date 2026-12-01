@@ -11,7 +11,7 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   const n=(src.match(/(?<![\w.$])\d+(?![\w])/g)||[]).filter(x=>!["0","1","2","5","100"].includes(x))/* 100 = the engine's «sure» odds token (cvNpc / cvCards: o ≥ 100 = no roll) */;say(!n.length,`law 4: jcardv2.js has no typed number (${n.join(",")||"none"})`)}
  const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  p.setDefaultTimeout(240000);await p.route(/^https?:/,r=>r.abort());
- await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cvCards==='function'&&typeof cv2Ct==='function');
+ await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cvCards==='function');
  const R=await p.evaluate(()=>{const out=[];const ok=(c,m)=>out.push([!!c,m]);SLOT=2;document.getElementById('title').hidden=true;start();Q.length=0;
   const R0=Math.random;const force=w=>{Math.random=()=>w?0:0.999};const free=()=>{Math.random=R0};
   const rich=P=>{Object.assign(P,{sung:60,th:60,hh:60,bac:999,tamco:60,suc:80,danh:50});if(P===S)S.rank=Math.max(S.rank,6);else P.rank=Math.max(P.rank,6)};
