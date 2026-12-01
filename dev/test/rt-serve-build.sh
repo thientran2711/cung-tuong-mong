@@ -20,7 +20,7 @@ if [ "${1:-}" = "--b" ]; then # --b <build id> <port>: the main commit whose bui
   # STACK LAND merges rebuild the site: the walk reads index.html CONTENT (a path log skips them — BIG #9 FAIL cbeb334b).
   if [ -z "$SHA" ]; then L="$(git -C "$REPO" rev-parse -q --verify origin/main 2>/dev/null || true) $(git -C "$REPO" rev-parse -q --verify FETCH_HEAD 2>/dev/null || true)"; [ -n "${L// }" ] && SHA="$(walk "$L" 200 || true)"; fi
   if [ -z "$SHA" ]; then ( flock /home/user/wt/fetch.lock git -C "$REPO" fetch -q --depth=60 origin +refs/heads/main:refs/remotes/origin/main ) || true; SHA="$(walk "$(git -C "$REPO" rev-parse origin/main)" 200 || true)"; fi
-  if [ -z "$SHA" ]; then ( flock /home/user/wt/fetch.lock git -C "$REPO" fetch -q --deepen=300 origin +refs/heads/main:refs/remotes/origin/main ) || true; SHA="$(walk "$(git -C "$REPO" rev-parse origin/main)" 600 || true)"; fi
+  if [ -z "$SHA" ]; then ( flock /home/user/wt/fetch.lock git -C "$REPO" fetch -q --depth=60 origin +refs/heads/main:refs/remotes/origin/main ) || true; SHA="$(walk "$(git -C "$REPO" rev-parse origin/main)" 600 || true)"; fi
   [ -n "$SHA" ] && { ( flock 8; grep -q "^$BID ${BT:--} $SHA$" "$CACHE" 2>/dev/null || echo "$BID ${BT:--} $SHA" >> "$CACHE" ) 8>"$CACHE.lock"; }
   [ -n "$SHA" ] || { echo "no main commit with build $BID ${BT:+t $BT} in the last 600 commits reachable from main, all parents (older: pass the sha)" >&2; exit 2; }
   DIR_SUFFIX="$BID"
