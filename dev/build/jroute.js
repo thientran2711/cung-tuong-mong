@@ -398,7 +398,7 @@ function rtNgOanOf(x,y){return x===S?((S.ro||{})[y.id]||0):y===S?(x.oan||0):((x.
 function rtNgBack(acc,mom,oiled,pre){const B=BAL.ngh.back;if(!acc||!mom||acc===mom||(acc===S?S.dead:acc.alive===false))return"";
  const Nm=p=>p===S?"Ngươi":rtVn(p),nm=p=>p===S?"ngươi":rtVn(p);const s0=acc.sung||0,d0=acc.danh||0,o0=rtNgOanOf(mom,acc),g0=rtNgOanOf(acc,mom);
  ap(acc,{sung:B.sung,danh:B.danh});oanAdd(mom,acc,B.oan);oanAdd(acc,mom,B.oanAcc);const ds=(acc.sung||0)-s0,dd=(acc.danh||0)-d0,dO=rtNgOanOf(mom,acc)-o0,dG=rtNgOanOf(acc,mom)-g0;
- const ln=`${pre||""}${Nm(acc)} mang tội vu cáo phi tần: ${statTxt("sung",ds)} · ${statTxt("danh",dd)}${dO?` · ${Nm(mom)} oán ${nm(acc)} ${balSg(dO)}`:""}${dG?` · ${Nm(acc)} oán ${nm(mom)} ${balSg(dG)}`:""}.`;
+ const on=acc===S?"":"nàng "/* RV-E2-59: an NPC accuser's Sủng / Danh read as hers by jlogsync (a stat token after «: » / «· » = hers) → it rewrote them to fit her chain (Danh −8 shown −4); «nàng Sủng … và Danh …» = someone else's (a word before each token) */;const ln=`${pre||""}${Nm(acc)} mang tội vu cáo phi tần: ${on}${statTxt("sung",ds)}${on?" và ":" · "}${statTxt("danh",dd)}${dO?` · ${Nm(mom)} oán ${nm(acc)} ${balSg(dO)}`:""}${dG?` · ${Nm(acc)} oán ${nm(mom)} ${balSg(dG)}`:""}.`;
  if(acc===S||mom===S||eyes(S)>=BAL.ngh.seeMat)log(acc===S?`<span class="r">${ln}</span>`:ln);
  if(oiled)deathSentence(acc,"gian lận khi trích huyết nghiệm thân");else punish(acc,"vu cáo phi tần",B.pun);return ln}
 function rtNgNpcRes(v,k,acc,oil,oiled){const N=BAL.ngh,truth=!k.tf;const alum=!truth&&((v.tamco||0)>=N.alumTc||roll(BAL.route.npcAlum));const shown=alum?true:oil?false:truth;k.tfOk=1;
