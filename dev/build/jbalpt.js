@@ -3,7 +3,7 @@
    the home-phase row BAL.kcv.pf is in jkc2.js beside nc/bd), .4 premise numbers in BAL.arc.fx / BAL.arc.rare (shape of jbalarc.js), .5–.11 in
    BAL.road.fx / BAL.road.rare (shape of jbalroad.js), chapter constants in BAL.road.pt. One block per writer. */
 /* the third country branch of hòa thân: start stats o, rank r (Quý nhân, like Ba Tư), Thái hậu favour th (a ruler who writes as an equal: cool, not hostile) */
-BAL.orig.pf={r:2,o:{danh:20,suc:80,bac:110},th:-15};
+BAL.orig.pf={r:2};/* her start numbers: BAL.start.o.pf (jbal2.js, review/f-origin) */
 BAL.orig.br.nc.pf=1;
 BAL.m72.pfOk={danh:3};/* family letter fam_pf (the Phù Tang father asks for the ship of the next embassy): Danh on success */
 BAL.road.pt=BAL.road.pt||{};
