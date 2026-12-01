@@ -67,3 +67,16 @@ Unit by B-RV-6 (kit-std branch PASS; court «Tìm gặp» odds bar + word Fold +
 
 ## REVIEW 7 — review/kit-fx-stub bb4be264 qc line (B-QC, vs LIVE 46c4d082): perf PASS (render 308/290, tab 574/525, buổi 2318/2061, worst 2207/2199; old save ok; 0 page errors); core-gate fails = LIVE families (G2 night card, button-crawl selx 1st-tap lift, kit-std court X06/X08 + iPad hand X05) — no new family.
 ### VERDICT: ★ PASS — LAND READY review/kit-fx-stub bb4be264 (on LIVE 2f27bb49; lander restacks).
+
+## REVIEW 8 — review/kit-hint-road 2d39a6c0 (keeper B-KIT-ROWS-10, K-HINT-ROAD jk2b; FOREMAN D d-chain-r2 land blocker) → my merge on LIVE 482f9c25 = **review/kit-hint-road-rv7 cb3e94b406** (only built files conflicted)
+KIT CHECK: inside the kit hint writer (jk2b kitHintPhrase); KIT_HINT_ROAD guard before keyword / name / deadly rows; no new part.
+| check | LIVE | branch |
+|---|---|---|
+| kit-hint-road (every M70 route × 3 waits × lv 0/1/2 = 1179) | FAIL 846 («Bày mưu mua thạch tín …» → «Thân thể −») | PASS 0 |
+| kit-hint-road KMUT=1 | — | FAIL 846 (no blind spot) |
+| kit-tier-rows / one-core-guard | — | ALL PASS / PASS |
+| build reproducible | — | yes (only CTM_BI) |
+| quickcheck x5 on 2d39a6c0 vs LIVE 482f9c25 | — | CORE GATES PASS; perf FAIL on worst task only (4010/2016, one run) |
+| perf re-measure x7, merged sha vs LIVE 482f9c25 | — | PASS: render 302/318, tab 541/490, buổi 2008/2368, tasks>200 45/53, worst 3588/3689 (LIVE itself 3.4–4.1 s in 5 of 7 runs → worst-task = box noise) |
+Laws: 3 (the plot road keeps its words before = after; never read as her stat / death) · 4 · 9 · 11 (every route of every plot method).
+### VERDICT: ★ PASS — LAND READY review/kit-hint-road-rv7 cb3e94b406 (FF of LIVE 482f9c25). FOREMAN D: d-chain-r2 may take it.
