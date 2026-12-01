@@ -29,9 +29,15 @@ for r in R:
     for t in ton:
         for m in re.finditer(r'\b(Bạc|Sức)\s+(\d+)',t):paid['S.bac' if m.group(1)=='Bạc' else 'S.suc']=int(m.group(2))
     txt=' · '.join(' '.join(c.get(k) or []) for k in ('ton','duoc','mat','thanh','bai','kem','note'))
+    # EV-FACE-NUM-3 exclusion: a chapter quest («Việc ma ma dặn», jtq14 note → doneCard) the act happens to finish pays its own reward
+    # (Bạc +QB, log «Xong việc «…» … Bạc +N», counted by act-audit as q14.bac) — not the act's effect; take it off the Bạc delta
+    qbac=0
+    q=d.get('q14.bac')
+    if isinstance(q,list) and len(q)==2:qbac=q[1]-q[0]
     for k,(a,b) in ((k,v) for k,v in d.items() if k in NM and isinstance(v,list) and len(v)==2):
         try:dv=b-a
         except TypeError:continue
+        if k=='S.bac':dv-=qbac
         if not dv:continue
         if k in paid and r.get('run')=='win' and dv<0 and -dv!=paid[k] and b>0:F.append(dict(tag,c='ton-paid',k=k,ton=paid[k],d=dv))
         nm=NM[k]
