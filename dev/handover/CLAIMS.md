@@ -1266,3 +1266,5 @@ B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + ki
 - (01/12 23:26Z) CLAIM E2: FOREMAN E2 = session_01DgYSWoUPbT9fr2QrN1W6Fi (root-c4, depth 4) | RUNNING. FOREMAN E2 root-c3 session_01DgYSWq9a4apsz6dDYPQtUw handed over / stopped.
 - (01/12 23:26Z) CLAIM F: F-RV12 review review/e2-n22-rebirth 735e7a53 (N22 unit 3 + end-card hooks family) | reports/e2-n22-rebirth-rv.md | session_01UV1Szgi3ALBbzUyNMJkHrN (opus, FOREMAN F c4) | RUNNING
 - (01/12 ~23:50Z) E2: FOREMAN E2 root-c4 session_01DgYSWoUPbT9fr2QrN1W6Fi ACTIVE (depth 4); seats LE-3, RV-E2-66, RV-E2-67, E2-HOME-GUEST-6, E2-TUNU-ENTRY-2, E2-N22-CLOSURES report here.
+- (01/12 23:28Z) CLAIM F: F-RV13 review review/f-odds-ladder af465c24 | reports/f-odds-ladder-rv.md | session TBD (opus, FOREMAN F c4) | RUNNING
+- (01/12 23:28Z) CLAIM F: F-ODDS-TYPED (17 shown odds with typed numbers word(50)/chanceW(25)… + paired typed roll(N); j19:140 birthRisk>5; law 4 + law 3) | review/f-odds-typed | session_01UV1SziJaLWwhq6HXe4e8Kf (opus, FOREMAN F c4) | RUNNING
