@@ -1200,7 +1200,7 @@ F-RV9 (review f-psync 8adb1225, BIG) | reports/F-RV9.md | session_01UV1Szm9t32V3
 F-RV10 (review f-pfig f6686b07) | reports/F-RV10.md | session_01UV1SzhaEe5jetFXgJWRRPr (sonnet, FOREMAN F c3) | RUNNING | 01/12 17:10Z
 EV-FACE-C-FIX (RV-D-26 FAIL 3: sab Kèm row, j70 Bày mưu Đức, Giật y phục double take + ownDuc roads) | review/ev-face-rescan-c c3bbfd36 | session_01964izGSYWFCuks8GjfW1UE (opus, Foreman D c5) | DONE — SẴN SÀNG KIỂM (report ev-face-num.md §EV-FACE-C-FIX) | 01/12
 STORY-SPINE-G (RV-D-24 FAIL 1: jss night road vs E2 night-flow flat set; emtap nặng FULL) | review/story-spine-c-rv24 5f3a1989 | session_01964izEiGGCrCUQdRPuZqtc (opus, Foreman D c5) | READY FOR REVIEW | 01/12 17:31Z
-RV-D-27 (review review/d-play-a 62df2fe7) | reports/d-play-a-rv27.md | session_01964izCCfyWskzBNBLiP5ni (opus, Foreman D c5) | RUNNING | 01/12 17:18Z
+RV-D-27 (review review/d-play-a 62df2fe7) | reports/d-play-a-rv27.md | session_01964izCCfyWskzBNBLiP5ni (opus, Foreman D c5) | DONE PASS c5609371 / ARCHIVED | 01/12 17:18Z
 RV-D-28 (review review/ev-face-rescan-d b87bb1af) | reports/ev-face-rescan-d-rv28.md | session_01964izG4QzrcYq77RRapn1V (opus, Foreman D c5) | RUNNING | 01/12 17:20Z
 EV-FACE-RESCAN-5 (NPC twin route strike pays Sức, one nb70 fn, law 1; -4 handed over) | review/ev-face-rescan-e | session_01964izCwSTSEMipyJeevuJE (opus, Foreman D c5) | RUNNING | 01/12 17:21Z
 EV-FACE-B-FIX (RV-D-25 FAIL 2: oán on the tell piece + whole «refused servant tells her master» family; one chain with rv23 be480ae9) | review/ev-face-rescan-b 20feca88 | session_01964izDWRahQ4UdJTTWarmL (opus, Foreman D c5) | READY FOR REVIEW | 01/12 17:21Z
