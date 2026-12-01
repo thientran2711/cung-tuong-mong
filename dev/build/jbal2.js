@@ -2822,7 +2822,7 @@ BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:4
    a BOUGHT ngự y (badX > 1) still worsens the month (× anX × badX). */
 BAL.gthai={see:[0,8,20,32],m:{1:1,2:2,3:3}/* RV-E2-9: an object by tier, not the literal [0,1,2,3] (one-core-guard reads every [0,1,2,3] index list in the game as a copy of it) */,pond:[60,50,35,20],trip:[25,20,15,8],ev:1,anX:.5,v:{bac:30},n:{bac:50,cx:1.25/* E2-N3-THAI-3 law 2: Nặng gift ≥ the ngự y price (BAL.pgRd.care, the dearest Vừa) × cx, so Tốn Nhẹ < Vừa < Nặng at every rank */},cau:{bac:70,suc:10,oB:20,m:3,g:{kid:6}/* E2-PARITY-FIX-2 law 1: the NPC nặng deed cx3:cau weighs the «kid» need like cx2:fert (BAL.ag.cx2.fert.g.kid 4) + the prayer it adds */},g:{kid:3,safe:2}};
 /* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
-BAL.kitReach={animMs:4000};
+BAL.kitReach={animMs:4000,ghostMs:2000};/* ghostMs (F-KHOST3): how long an open dialog may show a card that is no longer the queue's first before the guard repaints the queue */
 /* CHILD HARM ROAD (CONC-UP4, owner OD 30/11 ~13:25Z; jkharm.js): NPC consorts plot against the Emperor's children with the real acts (j8 kpoison / pond /
    kframe / ksab, musk on a known pregnancy), prepared + landed through the NPC mind road (plan, tell, caught, evidence, sentence), her children included (law 1).
    w      threat of a child to a schemer: son / dau base; × eldest (eldest living son), × heir (Thái tử), × (1 + momRank × mother rank / 7), × apt when the

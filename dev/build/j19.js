@@ -29,7 +29,8 @@ function kcls(t){const s=kMk(t.replace(/<[^>]+>/g,"").trim());if(!s)return"n";if
  if(KRED.test(s))return"r";if(KGOOD.test(s))return"g";if(/-\s?\d/.test(s))return"r";return"n"}
 /* one effect token -> coloured span; fmt() spans keep their colour */
 /* R13 (MAIN 175 LOOK R12, whole family of stat marks): «Sủng +», «thiện cảm --», «Danh ++» never break between the word and its mark (a «+» alone on a line); the pair is one nowrap span, textContent unchanged */
-function kNwMk(h){return String(h).replace(/(^|>)([^<]+)/g,(m,a,t)=>a+t.replace(/([^\s<>]+) ([+−-]{1,3})(?![\w+−-])/g,'<span class="knw">$1 $2</span>'))}
+/* K-NW-PRON (keeper B-KIT-ROWS-7, E2-N1-RIVAL-5 request): a «nàng» pronoun is never cut from its neighbour word — «nàng ta −−», «nàng ghen +», «nàng ta oán ta +» (up to 3 words after «nàng»), «→ nàng +» join as one piece, so the wording pass (j84 VP, per text node) reads them whole (no «nàng ta ta») */
+function kNwMk(h){return String(h).replace(/(^|>)([^<]+)/g,(m,a,t)=>a+t.replace(/((?:[^\s<>]+ (?=[Nn]àng [+−-])|[Nn]àng (?:[^\s<>]+ ){0,2}(?=[^\s<>]+ [+−-]))?[^\s<>]+) ([+−-]{1,3})(?![\w+−-])/g,'<span class="knw">$1 $2</span>'))}
 /* the same wrap on chips that were built by DOM code (the hand card's copied rows .kdup): every .ef text leaf in root */
 function kNwMkDom(root){try{(root||document).querySelectorAll(".ef").forEach(e=>{if(e.children.length||e.querySelector(".knw"))return;const t=e.textContent;if(!/[^\s] [+−-]{1,3}(?![\w+−-])/.test(t))return;e.innerHTML=kNwMk(t.replace(/&/g,"&amp;").replace(/</g,"&lt;"))})}catch(x){console.error("kNwMkDom",x)}}
 function eff(t){return kNwMk(eff0(t))}

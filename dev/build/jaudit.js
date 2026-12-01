@@ -187,7 +187,11 @@ window.kitThey=kitThey;
   return Object.assign({},h,{k:key,c,tgt:v,run:()=>{if(c)apply(Object.fromEntries(Object.entries(c).map(([a,b])=>[a,-b])));return h.run()}})})}})();
 (function(){if(typeof optLine!=="function")return;const o0=optLine;optLine=function(a){if(!a||!a.tgt||typeof J78!=="object")return o0.apply(this,arguments);const pv=J78.cardV;J78.cardV=a.tgt;try{return o0.apply(this,arguments)}finally{J78.cardV=pv}}})();
 (function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);try{const v=p&&p.ref;if(!v||p.kind!=="rival")return A;const i=A.findIndex(a=>a&&a.n==="Khiêu khích");
- if(i>=0)A[i]=Object.assign({},A[i],{x:`${pvRel(v,-BAL.talk.provoke.rel)}, nàng ta ghen +${BAL.talk.provoke.ghen}`/* E-GAIN3b law 4: the numbers the act applies (j2 PK = BAL.talk.provoke), were typed 15 / 10 */})}catch(e){}return A}})();
+ if(i>=0){const a=A[i];A[i]=Object.assign({},a,{x:`thành: ${[typeof fmt==="function"?fmt(a.w||{}):"",`nàng ta ghen +${BAL.talk.provoke.ghen}`].filter(Boolean).join(", ")} · kèm: ${pvRel(v,-BAL.talk.provoke.rel)}`,risk:""})
+  /* E-GAIN3b law 4: the numbers the act applies (j2 PK = BAL.talk.provoke), were typed 15 / 10.
+     E2-N1-RIVAL-5 (RV-E2-24 FAIL 1, law 3): «thành» = the deed only (Danh + from w, the rival stung: nàng ta ghen ++); HER OWN cost — the rival's regard falls and
+     her grudge rises (relAdd −rel) — sits in its own «kèm:» (Kèm / Mất, red), never inside the green «thành» chip. The line carries its own labels (j25 optLine
+     passes a labelled x whole, so a later «kèm ngay» — jtoil's look reaction — stays a piece of its own); the j25 copy of the same cost under «hỏng» is dropped */}}catch(e){}return A}})();
 
 /* 15. her own Sủng on act-card outcome texts goes through sg() like the real change (j1 apply: Hoàng thượng nóng nảy ×1.3,
    lạnh lùng ×0.7 on gains) — "Sủng -8" on a static outcome text is drawn as the real −10 */
