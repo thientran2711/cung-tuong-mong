@@ -247,3 +247,18 @@ The extra runs reach the Dư đồ places (thu / dtd / dc) with a consort, where
 2. jsgame «Giao cho người làm»: Tốn must name the act's non-bạc cost (Đức).
 3. After K-HINT-WINLOSS / K-TON-REL-2 / N1 land: `EXTRA=1 FACE=1 DLGS_STEP=6 node dev/test/ev-face-num-scan.js <out> fold,ipadAir` (mat-risk is now in the default FAIL list) + act-audit cao + act-face-sum.
 4. Noted, not changed (other unit): jgift «quý ngươi» preview runs hhSet without apply's mood step (cmMul) — same family as item 2 if jgift's real path is apply.
+
+---
+# §EV-FACE-RESCAN-3 — HANDOVER ONLY (worker session_01964izCJZg2EXiggtprfykY, FOREMAN D c5; not started: rollover — this session's context is past START+40 %)
+Order (FOREMAN D 01/12 ~16:28Z): NEW branch review/ev-face-rescan-c off LIVE 705128c6 (do not touch -b, under RV-D-25). Same rules: law 11 whole family, law 4 BAL, forced gate LIVE FAIL → PASS + mutation, real taps Fold 755x1000 + iPad 1180x820 face = tap, no kit code.
+## (a) jrcv asker-side «sab» risk
+- Source: dev/build/jrcv.js:86 `rcvSabO(p,t,o)` — the receiver's 4th answer: `rcvAp(p,{danh:-BAL.rcv.help.danh})` (BAL.rcv.help.danh = 2, jbal2.js:2096) + Đức −BAL.road.hp.sab.duc on the receiver, oán +H.sab.oan; result line «<t> đem chuyện … đi kể với <rcvQn(tq)>».
+- Family = every RCVK ask where SHE is the asker p (NPC picks via rcvPick): RCVK keys at jrcv.js 110 ally, 145 call (Trò chuyện / Ghé chơi visit), 153 mediate (Hòa giải), 165 blockf, 252 invite, + help (rcvHelpOpts L32), facInvite / facJoin / facFound (j10.js:174–223, jagacts3 213), illAlly (j83:259), witBribe (jcover:177), xin đồ cấm L185, son phấn L197 … — list them with `grep -n 'RCVK\.[a-zA-Z]*=' dev/build/jrcv.js` + `grep -n 'rcvAsk(' dev/build/*.js`.
+- Evidence (act-audit cao Fold, branch -b build, scratch /home/user/wt/efr2-out/aa-cao-fold.jsonl): «Trò chuyện · nhẹ» / «Hòa giải» with Đậu Trầm Bích at thu / dtd / dc → Danh 60→58, card «Bại: chỉ uổng công · không mất gì khác» (the «sab» answer is a WIN-side event of her tap, not her Bại).
+- Suggested fix (data only, small diff — lc51-b b559d43b rewrites jrcv kit parts → conflict risk, note it): ONE helper in jrcv, e.g. `rcvSabRisk(p,t)` = «người được nhờ có thể đem chuyện đi kể: Danh -BAL.rcv.help.danh» (BAL), appended as a «kèm ngay:» piece to the ASKER's act x wherever the act routes to rcvAsk (find where the asker's act line is built — j8 A("ally") xw uses rcvWord; the Dư đồ person acts come from jdf / jact surfaces) + fix the «không mất gì khác» claim. Forced check: extend act-face-sum.py or a small test that casts each RCVK ask with rcvPick forced to «sab» and requires the face to name Danh.
+## (b) jsgame «Giao cho người làm»
+- Evidence: act-audit cao Fold «Giao cho người làm» (Vững, Tốn «không tốn bạc») lose → Đức −2 not on the face (Bại names chứng cứ / thiện cảm / oán only).
+- Source to read: dev/build/jsgame.js (L8, L259 delegate rules; sgDlg / sgSendRun), j9.js:109 ACTSEND, the act's ACT[k].c (e.g. j9 A("trip") c:{duc:-BAL.actDuc.trip}). Fix: the delegate face's Tốn prints every non-bạc ACT[k].c cost (from the getter, BAL), whole family = every scheme act offered through «Giao cho người làm».
+## Tools ready (from §EV-FACE-RESCAN-2)
+- offline build: `CTM_IMG_BASE="" bash dev/site/build_site.sh` (never commit index.html / sw.js / assets.json); act-audit: serve a hard-link copy (`cp -al`, replace index.html with a real copy) + `node dev/test/act-audit.js http://127.0.0.1:<port>/ out.jsonl 755x1000@1 cao` (Fold ~26 min, iPad ~10 min) → `python3 dev/test/act-face-sum.py out.jsonl --json x.json`.
+- real-tap scratch script: /home/user/wt/efr2-out/realtap.js (DQ.user init script, clicks `#modal button[data-m]` until the card leaves; may be gone with the container).
