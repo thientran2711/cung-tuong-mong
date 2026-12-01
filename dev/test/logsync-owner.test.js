@@ -58,6 +58,10 @@ const URL=process.argv[2];if(!URL){console.error('usage: node dev/test/logsync-o
      res.herReal=Object.fromEntries(Object.entries(nA).filter(([,v])=>v));res.a=rt.filter(t=>t.mk&&nA[t.k]).map(t=>`${t.raw} marked but her ${t.k} moved ${nA[t.k]}`);
      res.ok=!chain.length&&!res.a.length}
     out.push(res)}catch(e){out.push({n:c.n,who,err:String(e).slice(0,200)})}}}
+  /* RV-E2-63: Tuần lục (j87 wkeTokens) reads the same Sổ ghi lines: a marked number of someone else never lands on HER page (who "me") */
+  if(marker&&typeof wkeTokens==="function"){const pp=kpPeople();for(const r of out.slice()){if(r.who!=="npc"||!r.line||r.line.indexOf(LW)<0)continue;
+   const bad=wkeTokens(r.line,pp).filter(t=>(t.all.indexOf(LW)>=0||(t.seg&&t.seg[t.at-1]===LW))&&(t.who==="me"||(S.emp&&t.who===S.emp&&t.row==="sung"))).map(t=>t.all);
+   out.push({n:"Tuần lục wkeTokens · "+r.n,who:"tl",ok:!bad.length,chain:[],shown:bad.length?"her page: "+bad.join(" · "):""})}}
   return{marker,out}});
  await b.close();
  let fail=0;for(const r of R.out){const tag=r.skip?"SKIP":r.err?"ERR ":r.ok?"PASS":"FAIL";if(!r.skip&&!r.ok)fail++;
