@@ -48,15 +48,20 @@ function cvNow(p,k){p=cvR(p);if(k==="tam"){if(p!==S||window.__moodOff)return 0;t
    the stat pace spG, the clamps; mbAdd for Tâm; deedAdd + evA for chứng cứ) on the real people, then cvEnd puts every touched field back (no log,
    no pop number, no random draw, no Sủng-mark record left). Several steps inside one face add up exactly as the tap adds them. */
 const CV_PK=["sung","danh","suc","sac","tai","tamco","duc","th","hh","bac","an","ghen","mat","tin","nt","cm","mood","mk","__mkL","emo","spc","dlog","dv",
- "wrongs","dw","dws","dwo","schemes","wsee","ev","evm","evc","ewc","ewOld","evq","evd","evdV","dieK"];
+ "wrongs","dw","dws","dwo","schemes","wsee","ev","evm","evc","ewc","ewOld","evq","evd","evdV","dieK",
+ "dkeys"/* RV-E2-46: jtruth deedOnce keys — deedSync on the dry copy wrote a derived deed (e.g. a rival's hidden tư thông) and kept its once-key
+   while the deed itself was put back, so the REAL deed could never be written again (law 6a) */,"netX"/* RV-E2-46: jnet netThCross / netCross remember a crossed level in S.netX — a face that crossed it on the dry copy left it set, so the REAL
+   crossing line («Thái hậu thở dài, từ nay không gọi ngươi sang hầu chuyện nữa») was swallowed */];
 function cvSbx(){if(CV_V)return false;CV_V={n:{},sv:[],g:{logs:(S.logs||[]).slice(),seq:S.logSeq,R:Math.random,q:quiet,pi:popIdx,sg:typeof SG_LAND!=="undefined"?SG_LAND.length:0,
- mn:(()=>{try{return JSON.stringify(MOOD_N.pushes||{})}catch(e){return "{}"}})(),cl:typeof CHLASTC!=="undefined"?CHLASTC:null,cov:typeof COV==="object"&&COV.last?COV.last.length:0,em:window.__evMiss,emm:window.__evMissMe,d85:typeof DEED85!=="undefined"?DEED85:null}};
+ mn:(()=>{try{return JSON.stringify(MOOD_N.pushes||{})}catch(e){return "{}"}})(),cl:typeof CHLASTC!=="undefined"?CHLASTC:null,cov:typeof COV==="object"&&COV.last?COV.last.length:0,em:window.__evMiss,emm:window.__evMissMe,d85:typeof DEED85!=="undefined"?DEED85:null,
+ nocd:(Array.isArray(rivals)?rivals:[]).filter(v=>v&&typeof v==="object"&&!v.cd)/* RV-E2-46: a rival's deck first opened INSIDE the face (jcard cdOf, lazy) would be
+   drawn with the sandbox's fixed random and kept — cvEnd drops it; it is born for real at its next real use */}};
  Math.random=()=>0.999;quiet=true;return true}
 function cvKeep(o){if(!CV_V||!o||typeof o!=="object"||CV_V.sv.some(z=>z[0]===o))return;const m={};for(const k of CV_PK)m[k]=Object.prototype.hasOwnProperty.call(o,k)?JSON.stringify(o[k]===undefined?null:o[k]):undefined;CV_V.sv.push([o,m])}
 function cvEnd(){const V=CV_V;if(!V)return;CV_V=null;const g=V.g;Math.random=g.R;quiet=g.q;popIdx=g.pi;
  for(let i=V.sv.length-1;i>=0;i--){const [o,m]=V.sv[i];for(const k in m){if(m[k]===undefined)delete o[k];else o[k]=JSON.parse(m[k])}}
  S.logs=g.logs;S.logSeq=g.seq;try{if(typeof SG_LAND!=="undefined")SG_LAND.length=Math.min(SG_LAND.length,g.sg)}catch(e){}try{MOOD_N.pushes=JSON.parse(g.mn)}catch(e){}
- try{if(typeof CHLASTC!=="undefined")CHLASTC=g.cl}catch(e){}try{if(COV.last)COV.last.length=Math.min(COV.last.length,g.cov)}catch(e){}window.__evMiss=g.em;window.__evMissMe=g.emm;try{DEED85=g.d85}catch(e){}}
+ try{if(typeof CHLASTC!=="undefined")CHLASTC=g.cl}catch(e){}try{if(COV.last)COV.last.length=Math.min(COV.last.length,g.cov)}catch(e){}window.__evMiss=g.em;window.__evMissMe=g.emm;try{DEED85=g.d85}catch(e){}for(const v of g.nocd||[])if(v.cd)delete v.cd}
 function cvL(p){const K=cvK(p);return CV_V.n[K]=CV_V.n[K]||{}}
 /* the ONE run of a change (face sandbox and tap alike): «Tâm» = her mood bar (mbAdd; an NPC: the Vui feeling, emoSet), the rest through ap */
 function cvRun(p,o,why){const d={};const c=Object.assign({},o);const K=Object.keys(c).filter(k=>c[k]&&k!=="maid");const b={};for(const k of K)b[k]=cvNow(p,k);
@@ -239,8 +244,10 @@ function cvDemLose(p,t){const g=cvGate();const turn=p===S&&g&&cvAfMe(g)<cvB().de
    slip out (BAL.cva.dem.see + Tai mắt) → the LIVE card «Bóng người đổi áo» (jroute PEND.rtNpcEsc: Báo Cung Chính ti / Giúp nàng / Uy hiếp / Làm như
    không thấy) and the flight ends after her choice (cvEscGo; her help adds BAL.cva.dem.help as on LIVE) */
 function cvNpcFled(p){p.alive=false;dieMk(p,"fled");p.fled=1;p.rtEsc=null;try{rtStat("npc_fled")}catch(e){}return `${p.name} mất tích trong đêm; người ta nói nàng đã trốn khỏi cung qua cổng Thần Vũ.`}
-function cvNpcCaught(p){p.rtEsc=null;try{rtStat("npc_caught")}catch(e){}if(roll(BAL.route.escDeath))deathSentence(p,"trốn khỏi cung");else punCold(p,"nang","trốn khỏi cung không thành",null,true);
- return `${p.name} trốn khỏi cung không thành, bị bắt ở cổng Thần Vũ: ${p.alive===false||p.dead?"bị ban chết":p.out?"bị đày vào lãnh cung":"bị trị tội"}.`}
+function cvNpcCaught(p){p.rtEsc=null;const r0=p.rank,c0=p.confined||0;try{rtStat("npc_caught")}catch(e){}if(roll(BAL.route.escDeath))deathSentence(p,"trốn khỏi cung");else punCold(p,"nang","trốn khỏi cung không thành",null,true);
+ /* RV-E2-46 (law 3 after, law 11 = RV-E2-43 6c on the NPC side): the mercy outcome (giáng + cấm túc) is named, never a vague «bị trị tội» */
+ const m=[p.rank<r0?`bị giáng xuống ${rkName(p)}`:"",(p.confined||0)>c0?`cấm túc ${p.confined} tháng`:""].filter(Boolean).join(", ");
+ return `${p.name} trốn khỏi cung không thành, bị bắt ở cổng Thần Vũ: ${p.alive===false||p.dead?"bị ban chết":p.out?`${p.rank<r0?`bị giáng xuống ${rkName(p)} rồi `:""}bị đày vào lãnh cung`:m?`được tha chết, ${m}`:"bị trị tội"}.`}
 function cvEscSee(v){if(S.dead||S.out||!roll(cvB().dem.see+eyes(S)))return false;v.rtEsc={since:S.turn,seen:1,cv:1};try{if(typeof j95bPut==="function")j95bPut("v"+v.id,S.place,"scheme","lén trốn khỏi cung trong đêm","rtNpcEsc")}catch(e){}try{rtPush("rtNpcEsc",{v:v.id})}catch(e){v.rtEsc=null;return false}return true}
 function cvEscGo(v){if(!v||!v.alive||!v.rtEsc||!v.rtEsc.cv)return;const help=!!v.rtEsc.help;v.rtEsc=null;const ok=roll(cvOdds(v,cvB().dem.o["nặng"])+(help?cvB().dem.help:0));
  log(`<span class="r">${ok?cvNpcFled(v):cvNpcCaught(v)}</span>`)}
