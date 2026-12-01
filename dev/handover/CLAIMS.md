@@ -1108,3 +1108,4 @@ RV-D-11 (BIG reviewer review/story-spine-b d7dbc492, delta vs RV-D-8) | reports/
 E2-PREG-TAPS-2 (fix RV-E2-40: hidden Nặng = found-card Báo tin road + gtNang bạc; gt3 mirror her+NPC; kfirst → KIT REQUEST to B) | review/e2-preg-taps (base rv 0ba15d46) | session_01DgYSWoJcE39UXaAiE5HPYk (opus, Foreman E2 c5) | RUNNING | 01/12 02:31Z
 RV-D-12 (BIG reviewer review/d-chain-r2 d768a312, delta vs RV-D-9) | reports/d-chain-r2-rv12.md | session_01964izCZRe2481qNjcH8kHp (opus, Foreman D c3) | RUNNING | 01/12 02:32Z
 RV-E2-44 (re-reviewer r3 review/e2-ht-seeks 05e33b4f) | reports/e2-ht-seeks-rv3-e2.md | session_01DgYSWnFLVzW95Qb7vU7YaU (opus, Foreman E2 c5) | RUNNING | 01/12 02:45Z
+STORY-SPINE-D (fix RV-D-11 FAIL 2 on story-spine-b d7dbc492) | review/story-spine-b | session_01964izCVBQ4XHRCgsqogPSa (opus, Foreman D c3) | RUNNING | 01/12 02:50Z
