@@ -89,7 +89,7 @@ function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/k
   if(l==="thành"){if(neu)add("note",h,"n");else if(c==="r")add(sure&&KA_STAT.test(p)?"ton":/[-−]\s?\d/.test(p)?"mat":"kem",h,"r","t");else if(c==="n"&&cont&&!/\d/.test(p)&&/(nếu|có khi|tang vật)/.test(p))add("note",h,"n");else add("duoc",h,"g","t");continue}
   if(l==="hỏng"&&!cont){const g=c==="g"&&/\+\s?\d/.test(p)&&!/-\s?\d/.test(p);add(g?"duoc":"mat",h,/^không (được )?mất gì$/i.test(p)?"n":g?"g":"r","b");continue}
   if(l==="hỏng"&&cont){if(c==="r")add("kem",h,"r","b");else add("note",h,"n");continue}
-  if(l==="kèm"){if(c==="g")add("duoc",h,"g",kb);else add("kem",h,neu?"n":"r",kb);continue}/* owner 11/15: a positive never sits on the red Kèm line */
+  if(l==="kèm"){if(c==="g"&&!(window.KIT_HINT_WHO&&KIT_HINT_WHO.test(p)&&!/\d/.test(p)))add("duoc",h,"g",kb);else add("kem",h,neu&&!(window.KIT_HINT_WHO&&KIT_HINT_WHO.test(p))?"n":"r",kb);continue}/* K-KNOW-WHO (B-RV-7 REVIEW 12, law 3): «kẻ ác biết ngươi có thai» on a Kèm line is a risk — «có thai» read it good and moved it to the green Thành row *//* owner 11/15: a positive never sits on the red Kèm line */
   /* unlabelled or after tốn */
   if(neu){add("note",h,"n");continue}
   if(c==="g"){add("duoc",h,"g","t");continue}
