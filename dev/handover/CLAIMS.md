@@ -1263,3 +1263,4 @@ B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + ki
 - (01/12 22:59Z) E2: RV-E2-64 session_01DgYSWoLttHP26WwNsmfHPw DONE PASS review/e2-repeat-2-rv-e2 a521742e / ARCHIVED → LE-3 bundle 4.
 - (01/12 23:20Z) CLAIM B: UI-TOUR-HANDS review/ui-tour-hands (test-only: ui-tour-states sections for every card-hand state q72 front+back, event hand front+back, Bàn bài, + OD 22:05Z frames faction / Tư trang›Việc / Mệnh truyện›Việc nhờ / Hôn sự / Lời dặn; --only <section>) | reports/b-kit-d-3.md | session_01N1tNP3num6of4eadD8FoTL (B-KIT-D-3, opus, child of Foreman B) | RUNNING.
 - (01/12 23:25Z) E2: E2-N22-REBIRTH session_01DgYSWq8Cxn4qnXnkRfyoub DONE RV READY review/e2-n22-rebirth 735e7a53 (+ e2-n22-omen 66de0084) → FOREMAN F / ARCHIVED.
+- (01/12 23:26Z) CLAIM E2: FOREMAN E2 = session_01DgYSWoUPbT9fr2QrN1W6Fi (root-c4, depth 4) | RUNNING. FOREMAN E2 root-c3 session_01DgYSWq9a4apsz6dDYPQtUw handed over / stopped.
