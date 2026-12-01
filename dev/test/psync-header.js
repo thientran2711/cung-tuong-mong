@@ -12,12 +12,12 @@ let bad=0;const ok=(c,m,x)=>{if(!c){bad++;console.log('FAIL',m,x!==undefined?JSO
 const B=path.join(ROOT,'build');const src=f=>{try{return fs.readFileSync(path.join(B,f),'utf8')}catch(e){return''}};
 const H2='c("buoi",`${BUOI[S.buoi||0]';const st={hud2Raw:['j19.js','j42.js','jkc.js','jkc2.js'].filter(f=>src(f).includes(H2)),
  k3Raw:/const w=String\(BUOI\[S\.buoi\|\|0\]\)/.test(src('jk3.js')),meDRaw:/\$\{BUOI\[S\.buoi\|\|0\]\} · \$\{S\.wx/.test(src('j6.js')),
- srvRaw:['function srvTitle(){if(!S||!S.srv)return"";if(S.srv.lau>0)return"Cung nữ Tân Giả khố";const m=srvM()','function srvRows(){const m=srvM()','function srvRoadHTML(){const m=srvM()'].filter(x=>src('j42.js').includes(x)).length,
+ srvRaw:['function srvTitle(){if(!S||!S.srv)return"";if(S.srv.lau>0)return"Cung nữ Tân Giả khố";const m=srvM()','function srvRows(){const m=srvM()','function srvRoadHTML(){const m=srvM()','function srvHud2(){const el=$("hud2");if(!el)return;const col=el.classList.contains("col");const m=srvM()','function srvCourtRow(){const m=srvM()','function srvMapFix(){const m=srvM()','if(k==="home"&&isSrv()){const m=srvM()'].filter(x=>src('j42.js').includes(x)).length,
  lifeRaw:!/S\.lifeNo>0\)return S\.lifeNo/.test(src('jge.js'))};
 console.log('STATIC',JSON.stringify(st));
 ok(!st.hud2Raw.length,'hud2 «buổi» chip reads hudClock() in every builder (j19 / j42 / jkc / jkc2)',st.hud2Raw);
 ok(!st.k3Raw&&!st.meDRaw,'stage time chip (jk3) and HUD date line (j6) read hudClock()',st);
-ok(!st.srvRaw,'cung nữ title / rows / road read srvMShown() (no mistress before the selection)',st.srvRaw);
+ok(!st.srvRaw,'cung nữ title / rows / road / hud2 «Chủ:» chip / Trong cung row / map tag / room name read srvMShown() (no mistress before the selection)',st.srvRaw);
 ok(!st.lifeRaw,'«Kiếp thứ …» reads the number stored in the save (S.lifeNo)');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:755,height:1000},serviceWorkers:'block'});
  await ctx.route('http://localhost:8813/**',r=>{const u=new URL(r.request().url());const f=path.join(ROOT,decodeURIComponent(u.pathname));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});
@@ -35,7 +35,9 @@ ok(!st.lifeRaw,'«Kiếp thứ …» reads the number stored in the save (S.life
    if(m.opts){chooseM(0)}else closeModal();try{document.querySelectorAll('.kmov,#kprevov,#kg82,#kpod,.kpod').forEach(x=>x.remove())}catch(e){}}
   for(let i=0;i<600;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(S&&S.origin&&S.origin.k==="cnv")break}S.kcPick="cung";nlAccept();try{renderHUD()}catch(e){}await sl(30);
   const mn=()=>(liveRivals(true)||[]).filter(v=>v.name&&(document.getElementById('me-r').textContent+'|'+srvTitle()).includes(v.name)).map(v=>v.name);
-  out.b34.pre={sel:!!(S.selx&&!S.selx.done),mr:document.getElementById('me-r').textContent,title:srvTitle(),named:mn(),prov:S.srv&&RV(S.srv.mid)&&RV(S.srv.mid).name};
+  const prov=S.srv&&RV(S.srv.mid)&&RV(S.srv.mid).name;const H2=(document.getElementById('hud2')||{}).innerHTML||'';let CR='';try{CR=JSON.stringify(kitCourtRows().map(x=>x&&x.who))}catch(e){CR='err '+e.message}
+  let PL='';try{PL=JSON.stringify(placeInfo?placeInfo('home'):'')}catch(e){}const HD=(document.querySelector('#game > header.hud')||{}).innerText||'';const STG=(document.getElementById('stage')||{}).innerText||'';
+  out.b34.pre={sel:!!(S.selx&&!S.selx.done),mr:document.getElementById('me-r').textContent,title:srvTitle(),named:mn(),prov,hud2:H2.includes(prov),court:CR.includes(prov),place:PL.includes(prov)||/Phòng cung nữ ·/.test(PL),hdr:HD.includes(prov),stage:STG.includes(prov),srvCourt:!!srvCourtRow()};
   for(let n=0;n<30&&Q.length&&!(S.selx&&S.selx.done);n++){const m=Q[0];if(m.pid==="kc2Sel"){Q.shift();S.selx.done=1;S.selx.art="";kc2SelDo(10);break}if(m.opts)chooseM(0);else closeModal()}
   try{renderHUD()}catch(e){}await sl(30);out.b34.post={title:srvTitle(),real:S.srv&&RV(S.srv.mid)&&RV(S.srv.mid).name};
   const k1=geK.lifeNo();const raw=JSON.stringify(S);const L0=lifeLog();store.set('cung-luanhoi',L0.concat([{n:'a'},{n:'b'}]));const k2=geK.lifeNo();S=JSON.parse(raw);const k3=geK.lifeNo();store.set('cung-luanhoi',L0);
@@ -45,9 +47,19 @@ ok(!st.lifeRaw,'«Kiếp thứ …» reads the number stored in the save (S.life
  ok(r.b12.length>=10&&bu.length>=6,'B12: the selection days pass through several buổi',bu);
  ok(!mis.length,'B12: on every beat the top bar buổi (k3time + hud2 chip) = the scene card buổi',mis.slice(0,6));
  console.log('B34',JSON.stringify(r.b34));
- ok(r.b34.pre.sel&&!r.b34.pre.named.length,'B34: before the selection no header / title names a mistress',r.b34.pre);
+ ok(r.b34.pre.sel&&!r.b34.pre.named.length&&!r.b34.pre.hud2&&!r.b34.pre.court&&!r.b34.pre.place&&!r.b34.pre.hdr&&!r.b34.pre.srvCourt,'B34 (755x1000): before the selection no header / hud2 chip (status sheet) / Trong cung row / room name names the provisional mistress',r.b34.pre);
  ok(r.b34.post.real&&r.b34.post.title.includes(r.b34.post.real),'B34: after the selection the title names the real mistress',r.b34.post);
  console.log('B63',JSON.stringify(r.b63));
  ok(r.b63.thisDevice===r.b63.otherDevice&&r.b63.thisDevice===r.b63.reloadedCopy,'B63: the same save reads the same «Kiếp thứ …» on another device and after reload',r.b63);
+ const p2=await (await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'})).newPage();p2.setDefaultTimeout(240000);p2.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+ await p2.context().route('http://localhost:8813/**',r2=>{const u=new URL(r2.request().url());const f=path.join(ROOT,decodeURIComponent(u.pathname));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory())return r2.fulfill({status:404,body:''});
+  return r2.fulfill({status:200,contentType:f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.js')?'application/javascript':'application/octet-stream',body:fs.readFileSync(f)})});
+ await p2.goto('http://localhost:8813/index.html',{waitUntil:'domcontentloaded'});await p2.waitForFunction(()=>typeof start==='function'&&typeof selxDay==='function');
+ await p2.evaluate(()=>{SLOT=3;document.getElementById('title').hidden=true;try{store.set(NL_KEY,null)}catch(e){}start()});await p2.waitForFunction(()=>typeof S!=='undefined'&&S&&S.origin);
+ const ip=await p2.evaluate(async()=>{for(let i=0;i<600;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(S&&S.origin&&S.origin.k==="cnv")break}S.kcPick="cung";nlAccept();try{renderHUD();render()}catch(e){}await new Promise(r=>setTimeout(r,60));
+  const prov=S.srv&&RV(S.srv.mid)&&RV(S.srv.mid).name;let CR='';try{CR=JSON.stringify(kitCourtRows().map(x=>x&&x.who))}catch(e){}
+  return{sel:!!(S.selx&&!S.selx.done),prov,title:srvTitle(),hud2:((document.getElementById('hud2')||{}).innerHTML||'').includes(prov),court:CR.includes(prov),hdr:((document.querySelector('#game > header.hud')||{}).innerText||'').includes(prov)}});
+ console.log('B34 iPad',JSON.stringify(ip));
+ ok(ip.sel&&!ip.hud2&&!ip.court&&!ip.hdr&&!ip.title.includes(ip.prov),'B34 (1180x820): before the selection no header / hud2 chip / Trong cung row names the provisional mistress',ip);
  ok(!errs.length,'no page errors',errs);
  await b.close();console.log(bad?`${bad} FAIL`:'ALL PASS');process.exit(bad?1:0)})();
