@@ -13,7 +13,7 @@ This file is the real list:
 Columns: **state** is READY (PASSED, waiting to land) = LIVE-pending / RV = AT REVIEW / RUNNING = IN WORK / NOT STARTED or PARKED / WAITING SẾP. **core** = đêm / có thai / âm mưu (law 2).
 LIVE = 705128c6 (MAIN 219 pushed 01/12 15:20Z; ROLLBACK 2d997dfd). Push queue now: (1) E bundle 2 le2-bundle-2, (2) B kit-hud-slot2-fold (lb1-24 fa50ec2b).
 
-## TOTALS: 19 open jobs (was 57)
+## TOTALS: 20 open jobs (was 57)
 
 | state | jobs | of which core |
 |---|---|---|
@@ -21,7 +21,7 @@ LIVE = 705128c6 (MAIN 219 pushed 01/12 15:20Z; ROLLBACK 2d997dfd). Push queue no
 | AT REVIEW | 0 | 0 |
 | IN WORK | 1 | 0 |
 | NOT STARTED | 6 | 0 |
-| WAITING SẾP | 3 | 0 |
+| WAITING SẾP | 4 | 0 |
 | **total** | **20** | **4** |
 
 Sizes of the 6 NOT STARTED / PARKED jobs: M 4 · S 2.
@@ -70,6 +70,7 @@ Sizes of the 6 NOT STARTED / PARKED jobs: M 4 · S 2.
 | S3 | HOLD by sếp 30/11 05:45Z («Hiện tại cứ đợi đi» — writing too weak first); do not ask | – |
 | N21 | 4-people samples on iPad (Ngự hoa viên / Dư đồ): options A / B / C built, waiting her pick | E2 asked 30/11 06:13Z, no answer in OD yet; no seat opened by F |
 | N22 | Trùng sinh (research only): options A–E written, waiting her pick | E2 asked 30/11 06:13Z, no answer in OD yet |
+| B22 | C-PLAY-1 ★B22: worn dress colour not on the figure (figure picked by dress phẩm only; same-phẩm dresses share one robe file) | HOLD (owner: character/costume art) — MAIN 220 01/12 17:45Z; option A (per-colour robes) cancelled; do not wire a colour lookup, do not change the figure picker |
 
 ANSWERED and closed (law 17, do not ask again; not counted above):
 - S1: servants per rank = BAL.promo.cap (OD L1794, owner FINAL 18/11 ~02:50Z, LIVE jpromo.js:23); total people follows the table (OD L1790 «kể cả 76 người… cứ việc làm cho đúng luật»).
