@@ -33,7 +33,9 @@ const URL='file://'+path.resolve(U0||'dev/index.html');
   const bring=async(n,act)=>p.evaluate(([n,act])=>{const L=liveRivals(true).filter(v=>v!==S&&!sameHouse(S,v)&&!v.queen&&v.alive&&!v.out);const v=L[n%L.length];
    const R=S.roster;for(let i=0;i<4;i++)R.P["v"+v.id][i]=["home",act||"visit","me","sang thăm cung ngươi"];j95sync();return v.id},[n,act||null]);
   /* the REAL tap: the card for `who` (visitor id, or any when null) is brought to the front and drawn, then the rendered button whose text matches is clicked */
-  const tap=async(who,re)=>{const i=await p.evaluate(([who,src])=>{const R=new RegExp(src);if(who!=null){const qi=Q.findIndex(m=>m&&(m.__hg===who||(m.who&&Array.isArray(m.who.w)&&m.who.w[1]===who)));if(qi>0)Q.unshift(Q.splice(qi,1)[0])}
+  /* r4: a card may open behind a dialogue scene (jdlgs dlgsPlay, with pictures on): the scene is played out first, like a player watching it */
+  const tap=async(who,re)=>{let r=await tap0(who,re);for(let n=0;n<20&&r==='hidden';n++){await p.evaluate(()=>{try{if(window.DLGS&&DLGS.playing&&kitScene.cur)kitScene.cur.L.remove()}catch(e){}});await p.waitForTimeout(300);r=await tap0(who,re)}return r};
+  const tap0=async(who,re)=>{const i=await p.evaluate(([who,src])=>{const R=new RegExp(src);if(who!=null){const qi=Q.findIndex(m=>m&&(m.__hg===who||(m.who&&Array.isArray(m.who.w)&&m.who.w[1]===who)));if(qi>0)Q.unshift(Q.splice(qi,1)[0])}
     showModal();const M=document.getElementById('modal');if(M.hidden)return 'hidden';const B=[...M.querySelectorAll('.opt[data-m]')].filter(b=>b.offsetParent&&!b.disabled);const b=B.find(x=>R.test(x.innerText.replace(/\s+/g,' ')));
     return b?+b.dataset.m:'no button /'+src+'/ in: '+B.map(x=>x.innerText.replace(/\s+/g,' ').slice(0,40)).join(' | ')},[who,re.source]);
    if(typeof i!=='number')return i;await p.evaluate(i=>document.querySelector(`#modal .opt[data-m="${i}"]`).click(),i)/* the rendered button's own click (its handler, its option) */;await p.waitForTimeout(250);return 'ok'};
