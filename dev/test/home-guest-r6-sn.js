@@ -14,7 +14,7 @@ const DEVS=(DV&&DV!=='both')?[DV]:['fold','ipad'];if(SD)fs.mkdirSync(SD,{recursi
 (async()=>{const b=await chromium.launch();let bad=0;const out=[];
 /* one fresh page per scenario: the first morning of a new life is reached in one turn (later mornings wait on the night flow) */
  const boot=async(dev,errs)=>{const p=await b.newPage({viewport:dev==='ipad'?{width:1180,height:820}:{width:755,height:1000}});p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
-  await p.route(/\.(mp3|ogg|mp4|webm)$/,r=>r.abort());await p.goto('file://'+path.resolve(U0),{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
+  await p.route(process.env.IMG?/\.(mp3|ogg|mp4|webm)$/:/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort())/* IMG=1: pictures load (shots) */;await p.goto('file://'+path.resolve(U0),{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
   await p.evaluate(()=>{window.__bot=1;localStorage.clear();document.getElementById('title').hidden=true;window.__nlInner=1;for(let k=0;k<400;k++){start();if(!isSrv()&&!S.out)break}});
   for(let i=0;i<30;i++){const gone=await p.evaluate(()=>{const r=document.getElementById('kmrew');if(r)r.remove();const bt=[...document.querySelectorAll('button')].find(x=>/Vào cung ngay/.test(x.textContent||'')&&x.offsetParent);if(bt)bt.click();return !/Sửa soạn nhập cung/.test(document.body.innerText)});if(gone)break;await p.waitForTimeout(300)}
   await p.evaluate(()=>{try{BAL.df.faceWaitMs=150}catch(e){}window.__e68off=1;try{BAL.evc.on=0}catch(e){}window.__DBG=1;window.__agOff=1/* NPC planner off: the visitor's morning row is the row the case writes */;
@@ -38,13 +38,20 @@ const DEVS=(DV&&DV!=='both')?[DV]:['fold','ipad'];if(SD)fs.mkdirSync(SD,{recursi
      sec:/có khách tới thăm/i.test(M.innerText),q:Q.map(m=>m.t)}};});
   return p};
  for(const dev of DEVS){const errs=[];let p=await boot(dev,errs);
-  const tapOpt=async re=>{const B=p.locator('#modal .opt[data-m]');const n=await B.count();for(let i=0;i<n;i++){const t=await B.nth(i).innerText().catch(()=>'');if(re.test(t)&&await B.nth(i).isVisible()){await B.nth(i).click();await p.waitForTimeout(200);
+  const tapOpt=async re=>{const B=p.locator('#modal .opt[data-m]');const n=await B.count();for(let i=0;i<n;i++){const t=await B.nth(i).innerText().catch(()=>'');if(re.test(t)&&await B.nth(i).isVisible()){if(process.env.DBG){await B.nth(i).scrollIntoViewIfNeeded();const bb=await B.nth(i).boundingBox();console.log('hit',i,JSON.stringify(bb),await p.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y);const o=e&&e.closest('[data-m]');return (o?o.dataset.m+':'+o.innerText.split('\n')[0]:'none')+' / '+(e?e.tagName+'.'+e.className:'')},[bb.x+bb.width/2,bb.y+bb.height/2]))}await B.nth(i).click();await p.waitForTimeout(200);
+    if(process.env.DBG)console.log('tap',i,await p.evaluate(()=>JSON.stringify({lift:[...document.querySelectorAll('#modal .opt[data-m]')].map(x=>x.dataset.m+(x.classList.contains('klift')?'*':'')),gob:[...document.querySelectorAll('#modal .kpk-gob')].map(x=>(x.offsetParent?'v':'h')+(x.closest('[data-m]')?x.closest('[data-m]').dataset.m:'-')+':'+(x.dataset.m||x.dataset.i||''))})));
     const ok=p.locator('#modal .kpk-gob');if(await ok.count()&&await ok.first().isVisible())await ok.first().click();await p.waitForTimeout(900);return t.split('\n')[0]}}return null};
   /* a morning whose «Sáng nay» hosts the hg card (the day's first ≥2-option card may be another one: next morning, another visitor) */
   const morning=async k0=>{for(let k=k0;k<k0+12;k++){const nm=await p.evaluate(n=>__turn(n),k);let s=null;
-    for(let t=0;t<16;t++){if(await p.evaluate(()=>__step()))break;await p.waitForTimeout(700)}
+    /* her own button: a REAL tap on «Sang buổi» / «Sang ngày mới» (#next) until the day turns */
+    for(let t=0;t<12;t++){const done=await p.evaluate(()=>{for(let c=0;c<6;c++){__clr();if(!Q.length)break}window.__pre.push((S.buoi|0)+':'+used);if(wk()!==__w0){window.__hgV=null;return true}window.__bot=0/* snOn: «Sáng nay» collects */;return false});
+     if(done)break;const nx=p.locator('#next');try{await nx.click({timeout:3000})}catch(e){await p.evaluate(()=>{try{document.getElementById('next').click()}catch(x){}})}
+     await p.waitForTimeout(900);if(await p.evaluate(()=>wk()!==__w0)){await p.evaluate(()=>{window.__bot=1;window.__hgV=null});break}}
+    await p.evaluate(()=>{window.__bot=1});
     for(let w=0;w<40;w++){await p.waitForTimeout(250);s=await p.evaluate(()=>{try{if(document.getElementById('modal').hidden&&Q.length)showModal()}catch(e){}return __st()});if(s.sn)break;
      /* a scene / picture before the panel (the old day's night, dawn): tap it through like her */
+     /* the dawn picture (#dawn kne «Tiếp theo») holds «Sáng nay» until she taps through it: a real tap on its button */
+     if(!s.shown&&await p.evaluate(()=>typeof dqDawn==='function'&&dqDawn())){const d=p.locator('#dawn button:visible, #kdaytc button:visible');if(await d.count())await d.first().click({timeout:3000}).catch(()=>{});else await p.locator('#dawn').click({timeout:3000}).catch(()=>{});continue}
      if(s.shown&&!s.sn){await p.evaluate(()=>{const M=document.getElementById('modal');const c=M.querySelector('#mclose');if(c&&c.offsetParent){c.click();return}const o=M.querySelector('.opt[data-m]');if(o)o.click()});}}
     if(process.env.DBG)console.log('turn',k,nm,await p.evaluate(()=>`wk ${__w0}→${wk()} pre ${__pre.join(',')}`),JSON.stringify(s).slice(0,300));if(s&&s.sn&&s.hg!=null)return{nm,k,s};}return null};
   const res=[];const ck=(nm,ok,x)=>{if(!ok)bad++;res.push(`${ok?'ok  ':'FAIL'} ${dev} ${nm}${x?': '+x:''}`)};
@@ -60,7 +67,7 @@ const DEVS=(DV&&DV!=='both')?[DV]:['fold','ipad'];if(SD)fs.mkdirSync(SD,{recursi
    const s4=await p.evaluate(()=>{const v=RV(__hgV0);const c=AP_MK.apSorry({who:v});Q.push(c);showModal();showModal();const C=Q[0]&&Q[0].__snC;return{st:__st(),hgLive:!!(C&&!C.__hgDrop&&Q.includes(C)),ownLive:Q.includes(c)&&!c.__hgDrop}}).catch(e=>({err:e.message}));
    ck('S4 her own card does not swap the hosted hg card',s4.hgLive&&!s4.ownLive,JSON.stringify({hg:s4.hgLive,own:s4.ownLive,err:s4.err}));
    const t=await tapOpt(/^Vừa/);const s5=await p.evaluate(()=>({st:S.hg&&S.hg.st[__hgV0],log:(S.logs||[]).slice(0,4).join(' / ').replace(/<[^>]+>/g,''),q:Q.map(m=>m.t),sn:!!(Q[0]&&Q[0].__sn)}));
-   ck('S5 real tap «Vừa» + ✓ on the panel plays the hg card',s5.st==='in'&&!s5.sn&&/tiếp chuyện/.test(s5.log),`tap «${t}» · st ${s5.st} · log «${s5.log.slice(0,160)}»`)}
+   ck('S5 real tap «Vừa» + ✓ on the panel plays the hg card',s5.st==='in'&&!s5.sn&&/tiếp chuyện/.test(s5.log),`tap «${t}» · st ${s5.st} · log «${s5.log.slice(0,process.env.DBG?900:160)}»`)}
   /* S6: another morning; the hosted card withdrawn while the panel is up */
   await p.close();p=await boot(dev,errs);M=await reach(1);
   if(!M)ck('S6 morning reached',false,'not reached');

@@ -11,7 +11,7 @@ const {chromium}=require('playwright');const path=require('path');const [,,U0,DV
 const DEVS=(DV&&DV!=='both')?[DV]:['fold','ipad'];
 (async()=>{const b=await chromium.launch();let bad=0;const out=[];
  for(const dev of DEVS){const p=await b.newPage({viewport:dev==='ipad'?{width:1180,height:820}:{width:755,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
-  await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());await p.goto('file://'+path.resolve(U0),{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
+  await p.route(process.env.SHOT?/\.(mp3|ogg|mp4|webm)$/:/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());await p.goto('file://'+path.resolve(U0),{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
   await p.evaluate(()=>{window.__bot=1;localStorage.clear();document.getElementById('title').hidden=true;window.__nlInner=1;for(let k=0;k<400;k++){start();if(!isSrv()&&!S.out)break}});
   for(let i=0;i<30;i++){const gone=await p.evaluate(()=>{const r=document.getElementById('kmrew');if(r)r.remove();const bt=[...document.querySelectorAll('button')].find(x=>/Vào cung ngay/.test(x.textContent||'')&&x.offsetParent);if(bt)bt.click();return !/Sửa soạn nhập cung/.test(document.body.innerText)});if(gone)break;await p.waitForTimeout(300)}
   await p.evaluate(()=>{try{BAL.df.faceWaitMs=150}catch(e){}window.__e68off=1;try{BAL.evc.on=0}catch(e){}
@@ -41,7 +41,7 @@ const DEVS=(DV&&DV!=='both')?[DV]:['fold','ipad'];
     const v=await p.evaluate(n=>{const v=__fresh(n);__home(v);j95sync();return v.name},n);const t1=await tap(/Vừa/);
     const st=await p.evaluate(()=>S.hg&&S.hg.st[__G.v]);
     const pd=await p.evaluate(()=>{window.__agOff=0;used=1;const v=RV(__G.v);__deed(v);agWatch();showModal();return 1});
-    const shown=await drawnDeed();const t2=await tap(new RegExp(how));
+    const shown=await drawnDeed();if(process.env.SHOT&&n===0&&how==='Không tiếp'){await p.waitForTimeout(1500);await p.screenshot({path:`${process.env.SHOT}/${dev}-deed-card.png`})}/* SHOT=<dir>: the deed card she now answers (UI tour of the frame) */const t2=await tap(new RegExp(how));
     const after=await p.evaluate(()=>{used=2;try{agWatch()}catch(e){}used=3;try{agWatch()}catch(e){}return{lands:__lands,open:__G.open,drawn:__G.drawn.length,deed:HG.stat.deed}});
     const want=how==='Tiếp chuyện'?1:0;const ok=st==='in'&&shown&&!!t2&&after.lands===want&&after.open<=1;
     return{ok,x:`${v} · hg tap «${t1}» st ${st} · deed card drawn ${shown} · tap «${t2}» · deed landed ${after.lands} (want ${want}) · max open visit cards ${after.open} · cards drawn ${after.drawn}`}});
