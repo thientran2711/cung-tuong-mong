@@ -155,7 +155,11 @@ PEND.q72o=pp=>{try{const x=pp.x;const X=q72X(x);if(!X)return null;const T=X.T;co
   const pre=pp.how==="ask"?`<p class="past">Ngươi hỏi han, ${q72Short(X.A)} ngỏ lời.</p>`:pp.how==="fu"?`<p class="past">Lại là ${q72Short(X.A)}: chuyện lần trước còn tiếp.</p>`:"";
   const tr=T.tr?`<p class="past">${q72Txt(T.tr,X)}</p>`:"";
   const h=`${pre}<p>${q72Lead(X,q72Txt(T.h,X))}</p>${tr}${q72InfoRows(X)}${owe?`<p class="r">Ngươi đang nợ ${q72Short(X.A)} một ân: từ chối lần này mếch lòng gấp đôi.</p>`:""}`;
-  const accX=`${est>=95?"":word(est)+" · "}thành: ${ok.join(", ")||"êm chuyện"} · hỏng: ${no.join(", ")}${bad.length?` · kèm: nếu bại lộ: ${bad.join(", ")}`:""}`;
+  /* EV-FACE-RESCAN (law 3 «before the tap: Được / Mất clear», whole family = every T7 trade template with acc / accX: tin_doi, rsv_tin, off_bac, ak_bien, th_tram, vay_bac, maid_vay, ns_doi):
+     what «Nhận lời» gives AT ONCE (T.acc, its own text T.accX) stood only in the log after the tap — the face showed the later Thành / Bại only (tin_doi «Tai mắt: ngỏ lời 1 người» hidden).
+     Now: «được ngay: <gain>» + «kèm ngay: ngươi nợ … một ân» (the debt: a refusal later costs double) from the same T.accX (one source, no new number). */
+  const accL=T.acc?String(q72Txt(T.accX||"",X)).split(/\s*;\s*/).map(z=>z.replace(/\.\s*$/,"").trim()).filter(Boolean):[],accG=accL.filter(z=>!/^ngươi nợ\s/.test(z)),accK=accL.filter(z=>/^ngươi nợ\s/.test(z));
+  const accX=`${est>=95?"":word(est)+" · "}${accG.length?`được ngay: ${accG.join(", ")} · `:""}${accK.length?`kèm ngay: ${accK.join(", ")} · `:""}thành: ${ok.join(", ")||"êm chuyện"} · hỏng: ${no.join(", ")}${bad.length?` · kèm: nếu bại lộ: ${bad.join(", ")}`:""}`;
   const decL=[q72Tok(X.A,dec)].filter(Boolean).concat(owe?[R72("nợ ân vẫn còn")]:[]);const decX=`giữ sức, không mắc thêm ân tình${decL.length?` · tốn: ${decL.join(", ")}`:""}`;/* sideq-trim: the loss is the asker's real regard (q72Rel); family-by-letter and princes have none → no invented «… phật ý» */
   const o=[{n:"Nhận lời",fx:{},x:accX,go:()=>{const q=q72();if(q.a.length>=Q72CFG.max){log("Ngươi đang bận quá nhiều việc, đành khất.");return}x.t0=wk();x.dl=wk()+(T.dl||6);q.a.push(x);q.n.acc++;if(T.acc)try{T.acc(X)}catch(e){}q72Enter(x,X);log(`Ngươi nhận lời ${q72Short(X.A)}: ${q72Title(X)}. Hạn ${T.dl||6} tuần. ${T.acc?q72Txt(T.accX||"",X):""}`)}},
    {n:"Khéo từ chối",fx:{suc:BAL.cv.rest},x:decX,go:()=>{const q=q72();q.n.dec++;const dd=q72Rel(X.A,dec);const tk=q72Tok(X.A,dd,1);log(`Ngươi khéo khước từ ${q72Short(X.A)} (${q72Title(X)}). ${tk?plain(tk)+".":""}`)}}];
