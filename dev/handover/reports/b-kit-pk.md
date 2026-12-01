@@ -105,3 +105,11 @@ PRIORITY #1 CHECK: j1 lifeStore + j93 kmReset = the existing one reset path (reu
 life-store-scan (census, all written module-level stores 803): LIFE 25 → 52 · ALLOW 22 → 24 · OPEN 756 → 727 (OPEN = mostly static tables; the gate is newlife-leak).
 Regression on 8f1fda66: one-core-guard PASS · kit-pick ALL PASS Fold+iPad · kit-plaque-face · kit-hint-kem 382/382 · kit-tier-rows · kit-plaque-confirm · next-dead · q-softlock · balance-night · pace-all 32 · voice-pool-sim · collect-ms · kit-std-scan Fold FAIL 1 = X08 «Chương 1» (same on LIVE).
 Status: keeper 15 OK asked (kit files jk2b / j79 / j3 / jopic: one lifeStore line each) → B-QC-3 → RV READY B-RV-10.
+
+## HANDOVER seat 2 → seat 3 (01/12 ~23:45Z; ctx ~42 % of 1M, start ~5 % → roll at 45 %; Foreman B c7 opens the successor)
+State of my branches:
+ - A review/kit-plaque-kem-u3 89cd5c7f: keeper 14 OK, gates PASS; B-QC-3 qc pending → on PASS: «★ KIT READY FOR FOREMAN D — K-RANGE-NOTE-KEM + K-TON-LATER + K-PLAQUE-KEM» at END of FOREMAN_D_STATUS + RV READY B-RV-10 session_01N1tNP6x9TtBYkp3XidvtBq.
+ - B+C review/boot-life-family-2 4bb31d2d: B-QC-3 census part PASS; family part FAIL 2 on LIVE 4cece446 → being fixed in worktree /home/user/wt/bl (branch boot-life-family, NOT yet pushed): merge LIVE 4cece446 (clean) + card-acts.test / card-deck.test moved onto __lifeStart (LIVE test 463/463 + ALL OK, fixed 470/470 + ALL OK; boot-life-scan no-flag PASS) + next-dead B waits ON the buổi turn (loop ≤15 s: tap Sang when enabled, takeTrays, close result cards) instead of a fixed 2.5 s. Running: next-dead ×10 (fold/ipad), NEXT_TRAY ×2, old gate, q-softlock ×2 → /home/user/wt/bl-run/nd10.txt. NEXT: if 10/10 → commit + push as review/boot-life-family-3 → B-QC-3 qc → RV READY B-RV-10.
+ - JOB 7 review/kit-newlife-leak 8f1fda66 (on 4bb31d2d): keeper 15 OK (23:16Z). NEXT: restack on boot-life-family-3 (cherry-pick 71ba4f43 + 8f1fda66; built index/sw conflicts → theirs + assemble + build_site) as review/kit-newlife-leak-2, rerun newlife-leak (≈12 min, FAIL 0) + shown-odds pair → tell keeper 15 (same patch) + B-QC-3 → RV READY B-RV-10.
+ - JOB 8 retracted (girlChest tray; Foreman c7 told 22:50Z, no reply yet).
+Servers: python http.server 8731 (/home/user/wt/bl = LIVE + tests) and 8761 (/home/user/wt/nl = job 7 build). Scratch: /home/user/wt/bl-run.
