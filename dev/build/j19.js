@@ -82,7 +82,14 @@ function kitLineRange0(L,o){L=[].concat(L||[]).map(x=>kitLineOf(String(x==null?"
  const rng=(a,u)=>{const lo=Math.min(...a),hi=Math.max(...a);return lo===hi?String(lo):`${lo} đến ${hi}`};
  /* a price only some variants pay: its range starts at 0 (the cheaper ways pay none of it) */const T=[...ton.values()].map(e=>{const a=[...e.v.values()];if(e.v.size<L.length)a.push(0);return e.u?`${rng(a)} khắc`:`${e.n} ${rng(a)}`}).concat(tonX);
  const lo=Math.min(...lvs),hi=Math.max(...lvs),out=[];if(rolled&&!o.sure)out.push(KIT_ODDS[lo]);if(T.length)out.push("tốn: "+T.join(", "));
- for(const g of ["thành","hỏng","kèm","ngay"])if(G[g].length)out.push(`${g}: `+G[g].join(" · "));out.push(...G[""]);
+ /* F-PNUM B37 (law 3, C-PLAY-1 «Chủ tin ++, công lao +, công lao ++»): the union over the ways names each stat ONCE — the same stat with the same sign in two
+    ways is one piece «công lao +1 đến 3» (the range over the ways, read by the one choice formatter as its marks), never the stat twice */
+ const mg=A=>{const rx=/^([\p{L}][\p{L} ]*?)\s([+\-−])\s?(\d+)$/u,keyOf=a=>{const m=P(a).match(rx);return m?[m[1].toLowerCase()+"|"+(m[2]==="+"?"+":"-"),+m[3]]:null};
+   const items=A.map(h=>kSplitTop(String(h),/, /y).map(a=>a.trim()).filter(Boolean));const cnt=new Map();for(const it of items)for(const a of it){const k=keyOf(a);if(k)cnt.set(k[0],(cnt.get(k[0])||0)+1)}
+   if(![...cnt.values()].some(n=>n>1))return A;/* nothing named twice: the pieces stay exactly as they were */
+   const first=new Map();const out=items.map(it=>it.map(a=>{const k=keyOf(a);if(!k||cnt.get(k[0])<2)return a;const e=first.get(k[0]);if(!e){const o={raw:a,lo:k[1],hi:k[1],ref:null};first.set(k[0],o);return o}e.lo=Math.min(e.lo,k[1]);e.hi=Math.max(e.hi,k[1]);return null}));
+   return out.map(it=>it.filter(a=>a!==null).map(a=>typeof a==="string"?a:a.lo===a.hi?a.raw:a.raw.replace(/(\d+)(?!.*\d)/,`${a.lo} đến ${a.hi}`)).join(", ")).filter(Boolean)};
+ for(const g of ["thành","hỏng","kèm","ngay"])if(G[g].length){const M=mg(G[g]);out.push(`${g}: `+M.join(" · "))}out.push(...G[""]);
  const nt=[];if(rolled&&lo!==hi)nt.push(`khả năng từ ${KIT_ODDS[lo]} đến ${KIT_ODDS[hi]}`);else if(rolled&&o.sure)nt.push(`khả năng ${KIT_ODDS[lo]}`);if(o.note)nt.push(o.note);if(nt.length)out.push(`(${nt.join("; ")})`);
  return out.join(" · ")}
 window.kitLineRange=kitLineRange;
@@ -105,15 +112,18 @@ function pframe(f,col){return `<div class="pfwrap">${pcPort(f||{},col||(f&&f.col
 function pframeArt(src){return `<div class="pcp pfr art"${src?` style="background-image:url(${src})"`:""}></div>`}
 /* ===== RESULT FEEDBACK after every act and choice: seal THÀNH / BẠI, the real deltas, one WHY line ===== */
 const RKEYS=[["sung","Sủng"],["danh","Danh"],["suc","Sức"],["bac","Bạc"],["duc","Đức"],["th","Thái hậu quý ngươi"],["hh","Hoàng hậu quý ngươi"],["sac","Sắc"],["tai","Tài"],["tamco","Tâm cơ"],["mat","Tai mắt"],["an","Ân tình"]];
-function rsnap(){if(!S)return null;const o={};RKEYS.forEach(([k])=>o[k]=S[k]||0);o.maid=S.maid?S.maid.loyal:0;o.seq=S.logSeq||0;o.rank=S.rank;o.inv=typeof kitOwned==="function"?kitOwned():(S.inv||[]).slice()/* KIT §54.2: what she owns (bag ∪ worn) for the act card's item rows (j63, kitInvDelta) */;return o}
+/* F-PNUM (law 3 + law 4): ONE reader of a result-card stat — the value the top bar shows. Sắc = the Sắc she plays with (jfcond FC.sacNow = effSac:
+   worn pieces + face conditions), every other key = S[k]. Every snapshot (rsnap) and every card diff reads it, so a card never says a change the bar does not show. */
+function rkVal(k,p){p=p||S;if(!p)return 0;try{const F=window.KIT_FCOND;if(k==="sac"&&F&&typeof F.sacNow==="function")return F.sacNow(p)}catch(e){}return p[k]||0}
+function rsnap(){if(!S)return null;const o={};RKEYS.forEach(([k])=>o[k]=rkVal(k));o.maid=S.maid?S.maid.loyal:0;o.seq=S.logSeq||0;o.rank=S.rank;o.inv=typeof kitOwned==="function"?kitOwned():(S.inv||[]).slice()/* KIT §54.2: what she owns (bag ∪ worn) for the act card's item rows (j63, kitInvDelta) */;return o}
 const FAILRE=/(hỏng|không thành|bị phát hiện|bị lộ|lạnh nhạt|không ai tin|từ chối|không động lòng|chưa chuẩn|bỏ qua|bị đuổi|phải lui|không biết gì mới|chỉ cười|bị bắt|thất bại)/i;
-function resultShow(title,before,okHint){if(!S||!before||S.dead)return;const d=RKEYS.map(([k,n])=>[n,(S[k]||0)-before[k]]).filter(x=>x[1]);if(S.maid&&S.maid.loyal!==before.maid)d.push(["Thiện cảm của cung nữ",S.maid.loyal-before.maid]);
+function resultShow(title,before,okHint){if(!S||!before||S.dead)return;const d=RKEYS.map(([k,n])=>[n,rkVal(k)-before[k]]).filter(x=>x[1]);if(S.maid&&S.maid.loyal!==before.maid)d.push(["Thiện cảm của cung nữ",S.maid.loyal-before.maid]);
  const n=Math.max(0,Math.min(S.logs.length,(S.logSeq||0)-before.seq));const L=S.logs.slice(0,n).map(plain).reverse();const why=L.join(" ").replace(/\s+/g," ").trim();
  const ok=okHint!=null?okHint:!FAILRE.test(why);if(!d.length&&!why&&okHint==null)return;
  if(window.__bot)return;let t=$("rtoast");if(!t){t=document.createElement("div");t.id="rtoast";document.body.appendChild(t);t.onclick=()=>t.classList.remove("on")}
- t.className="rtoast "+(ok?"ok":"bad");t.innerHTML=`<b class="seal">${ok?"THÀNH":"BẠI"}</b><div class="rt"><b>${title}</b><div class="rd">${d.map(([k,v])=>{const key=(RKEYS.find(x=>x[1]===k)||[])[0];const now=key?(S[key]||0):null;return `<span class="ef ${v>0?"g":"r"}">${k} ${now!=null?`${now-v} → ${now}`:(v>0?"+":"")+v}</span>`}).join('<span class="ksep">·</span>')||'<span class="ef n">không đổi chỉ số</span>'}</div>${why?`<small>${why.length>140?why.slice(0,138)+"…":why}</small>`:""}</div>`;
+ t.className="rtoast "+(ok?"ok":"bad");t.innerHTML=`<b class="seal">${ok?"THÀNH":"BẠI"}</b><div class="rt"><b>${title}</b><div class="rd">${d.map(([k,v])=>{const key=(RKEYS.find(x=>x[1]===k)||[])[0];const now=key?rkVal(key):null;return `<span class="ef ${v>0?"g":"r"}">${k} ${now!=null?`${now-v} → ${now}`:(v>0?"+":"")+v}</span>`}).join('<span class="ksep">·</span>')||'<span class="ef n">không đổi chỉ số</span>'}</div>${why?`<small>${why.length>140?why.slice(0,138)+"…":why}</small>`:""}</div>`;
  void t.offsetWidth;t.classList.add("on");clearTimeout(window.__rtT);window.__rtT=setTimeout(()=>t.classList.remove("on"),3200)}
-function wrapR(name,titleOf,okOf){const f=window[name];if(typeof f!=="function")return;window[name]=function(){const b=rsnap(),ttl=titleOf?titleOf.apply(null,arguments):"";let r;r=f.apply(this,arguments);try{if(b&&(S.logSeq||0)!==b.seq||(b&&RKEYS.some(([k])=>(S[k]||0)!==b[k])))resultShow(ttl,b,okOf?okOf(r,arguments):null)}catch(e){}return r}}
+function wrapR(name,titleOf,okOf){const f=window[name];if(typeof f!=="function")return;window[name]=function(){const b=rsnap(),ttl=titleOf?titleOf.apply(null,arguments):"";let r;r=f.apply(this,arguments);try{if(b&&(S.logSeq||0)!==b.seq||(b&&RKEYS.some(([k])=>rkVal(k)!==b[k])))resultShow(ttl,b,okOf?okOf(r,arguments):null)}catch(e){}return r}}
 wrapR("act",i=>deck[i]?deck[i].n:"",()=>window.__lastOk==null?null:window.__lastOk==="sure"?"sure"/* review/m-fix-3: a sure / inner act seals XONG, never a THÀNH its inner roll did not earn */:!!window.__lastOk);
 wrapR("doAct",(i,k)=>ACT[k]?ACT[k].n:"");
 wrapR("talk",oi=>{try{return talkOpts(curPeople()[popIdx])[oi].n}catch(e){return""}});
