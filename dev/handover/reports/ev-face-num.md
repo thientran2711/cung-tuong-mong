@@ -35,3 +35,37 @@ NOT DONE (context rollover): full-family run (DLGS_STEP=1, ~2700 units ≈ 4 h),
 4. Doors / act surfaces: post-process act-audit jsonl (card rows ton/thanh/bai/duoc/mat/kem vs d) with the same checks.
 5. Deliver Fold 755x1000 + iPad 1180x820 shots of j7 fire / guardrumour faces, oldsave, kit-std ≤ LIVE, mutation (e.g. revert fireSung → scan lists it again).
 ctx ~62 % (rolled).
+
+---
+# EV-FACE-NUM-2 (successor, session_01964izFWNvYxyMYGxtXyouA) — review/ev-face-num e369c40c (from LIVE 482f9c25, LIVE unchanged → no merge)
+PRIORITY #1 CHECK: OD law 3 + OD L2677–2678 | main 482f9c25 (j3 chooseM / showModal bạc gate, jgrey kitOff + kitWhySuc already in kit, jnolock DOM «Lui» net) | review/ev-face-num 2c761e2a | claims EV-FACE-NUM-2 row (this session).
+KIT CHECK: reuses kitOff / kitWhySuc (jgrey), jnolock net, kaRows / markTxt (read only). No kit code edited (law 9); 2 new KIT REQUESTs filed.
+
+## Done
+1. **Foreman add-on RV-D-14 N2 (cost above what she holds)** — Bạc was already gated in the core (j3 showModal + chooseM); **Sức was not** (j67 rd:rc-nc-o14 «Tốn Sức 20» at Sức 14 took 14). Fix at source, ONE rule for every dialog option: j3 `optWeak(c)` (sure fx.suc above S.suc) → road greyed with the kit reason «thiếu 6 sức (cần 20, có 14)» (kitOff + kitWhySuc), chooseM and the co-op thin guard refuse it, it reopens when she has the Sức, an all-Sức-short card gets the jnolock «Lui» leave. Test `dev/test/suc-gate.js` PASS 7/7; MUTATION: on the build without the gate it FAILS 3 (greyed / refuse / Lui).
+   NOT gated (decision for foreman): Tai mắt / Sủng / Danh / Đức costs at the floor (e.g. rd:td_an#7 «Tốn Tai mắt 1» at Tai mắt 0 takes 0) — standings / counts, gating them would grey many decline roads; no kit «thiếu tai mắt» reason exists.
+2. **(c) triage, fixed at source**: j7 doctorblack «Diệt kẻ tống tiền» failure Danh −5 was typed (law 4) and not on the card → BAL.eff.j7.doctorDanh, Bại row «Danh −…» first (lv 0 keeps the first failure piece). jagacts3 «Cài tai mắt · nặng»: success-only price written «tốn 30 bạc» read as «Bạc +» on Thành → «Bạc −…»; failure Danh (X.l) now named on Bại.
+3. **Scan noise, documented exclusions** (ev-face-num-scan.js): (a) the test state held Sủng 0 → «Tốn Sủng 4» took 0 = 37 false ton-paid + their phantom «missing» gains → standings raised to ≥30 before the tap; (b) Hoàng hậu / Thái hậu thiện cảm moved by a row naming the person = named (amount in words = K-NAMED-REL-MARK).
+4. **Doors / act surfaces**: `dev/test/act-face-sum.py` post-processes act-audit jsonl (ton-nonum / raw-out / ton-paid / missing). Fold, scenarios cao,hh: 962 tapped runs · ton-nonum 0 · raw-out 10 · ton-paid 5 · missing 9 (before the jagacts3 fix).
+   raw-out root cause = KIT: j1 sgStat writes «Sủng +2» (SG_NB marker) and markTxt needs a plain space → **KIT REQUEST K-MARK-NBSP**; grouped `button.card.kcard` (Dâng tài nghệ ▸ Múa trong yến tiệc) never goes through kaBody → «Tốn Sức -20», «Thành Sủng +8 · Danh +6» → **KIT REQUEST K-MARK-KCARD**. Both in dev/kit/KIT_REQUESTS.md (branch) — FOR FOREMAN B keeper.
+
+## Numbers (Fold 755x1000, DLGS_STEP=6, 2c761e2a → e369c40c re-run of the 46 flagged cards)
+| check | before (full STEP 6) | after (46 flagged cards) |
+|---|---|---|
+| ton-nonum | 0 | 0 |
+| raw-out | 0 | 0 |
+| ton-paid | 41 | 4 (all «Tốn Tai mắt 1» at Tai mắt 0 — floor, see 1) |
+| missing | 71 | 18 |
+| sign | 2 | 0 |
+Remaining missing (OPEN, successor): K-HINT-CUT lv 0 (j7 guardrumour «Xin Hoàng thượng tra xét» Danh −6; «Tìm kẻ tung tin» hh −10); rd data: rd:ch_co#4 / rc-ch-o07 / rc-ch-o13 / rc-nc-o08 Thái hậu −3..−9 not on face, rd:dtq_ngua#4 Hoàng hậu −6, **rd:cnv_mat#6 «Giờ Tuất đến rừng mai» Sủng +10 (f:"meet" fx not on the face, only words «ngài thấy ngươi đến» — j67 road engine f→fx face)**, rd:tt_oan#6 Sức −3, rd:tm96a#arc Sức/Đức/Tài +2..3 (arc END fx — likely noise, check). act surfaces: «Thỉnh an Thái hậu / Hoàng hậu», «Xin rút thẻ bài» Bạc +15 hidden, «Hối lộ Kính sự phòng» / «Nhờ Thái hậu nói giúp» / «Phát bạc…» paid Tốn −15 net (same +15: source not found — a tick or a refund), «Bắt mạch» door Sức −5 with no row read. A greyed card shows «Được Danh 0» (stat-pace spSee at the rank ceiling prints 0 — a digit on Được).
+The full iPad face scan was stopped (it ran on the pre-fix build); NOT re-run.
+
+## Gates
+one-core-guard PASS (fails 0) · oldsave-r1 (main build → branch, 755x1000 / 1180x820 / 1366x1024) RESULT 16/16 · kit-std REPORT_ONLY (Fold + iPad) total 16 ≤ baseline 28 (X06 12, X08 4; X06 = court tab kbtn.kppb bare ladder words — files not touched here; LIVE run for comparison NOT done) · 0 file deletions · index.html NOT committed (offline build, empty CDN base) → rebuild on merge.
+Shots (scratch, not in git, CDN not used): Fold 755x1000 + iPad 1180x820 of the Sức-short card (greyed «Tự đi dò la», «Ngồi chờ tin» open), looked at; HUD in the shot is stale (test sets Sức after the HUD draw). j7 fire / guardrumour face shots NOT taken (the small shot script did not cast EVI cards; the fire face waits on K-HINT-CUT anyway).
+
+## HANDOVER (next)
+1. rd engine face for `f:` effect kinds (cnv_mat#6 meet Sủng +10) and the Thái hậu / Hoàng hậu losses of the rd list above — read j67 f→fx; fix at the engine so every road option shows its f stat.
+2. Find the Bạc +15 on 2-khắc acts (probe: S.bac setter stack during the act tap; scenario cao of act-audit).
+3. After K-HINT-CUT / K-MARK-NBSP / K-MARK-KCARD land: re-run `STUB_CDN=1 FACE=1 DLGS_STEP=6 node dev/test/ev-face-num-scan.js <out> fold` then ipadAir, and act-audit + act-face-sum.py.
+ctx ~55 % (finish: push + report).
