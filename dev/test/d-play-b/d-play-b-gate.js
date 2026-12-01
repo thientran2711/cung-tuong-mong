@@ -24,10 +24,10 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
  await p.route(/ctm-img|workers\.dev/,r=>r.fulfill({status:404,body:''}));
  await p.addInitScript(()=>{let a=+(new URLSearchParams(location.search).get('seed')||20261201);Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}});
  const g=await D.openHost(p,srv.url);await g.waitForFunction(()=>typeof start==='function'&&typeof showModal==='function',null,{timeout:240000});await sleep(1500);
- const fresh=async origin=>g.evaluate(o=>{window.__forceOrigin=o;document.getElementById('title').hidden=true;try{store.set(NL_KEY,null)}catch(e){}start();window.__forceOrigin=null;Q.length=0;const m=document.getElementById('modal');if(m)m.hidden=true},origin);
+ const fresh=async origin=>g.evaluate(o=>{if(!document.getElementById('dpbst')){const st=document.createElement('style');st.id='dpbst';st.textContent='#kroul,#kload,#klife,.kmov,.kmfls,#kpodov,#dawn,.krbox{display:none!important}';document.head.appendChild(st)}window.__forceOrigin=o;document.getElementById('title').hidden=true;try{store.set(NL_KEY,null)}catch(e){}start();window.__forceOrigin=null;Q.length=0;const m=document.getElementById('modal');if(m)m.hidden=true},origin);
  /* MUTATE: put each LIVE fault back at run time (the cells must then FAIL) */
  if(MUT)await g.evaluate(()=>{window.grSelf=function(){return"Vi thần"};window.knowsMaid=function(){return true};window.unnamedAddr=function(){return""};window.k61ListChip=function(){return false};
-  const d0=window.k61Desc;window.k61Desc=function(){return""};window.__dpbD0=d0});
+  window.k61NameIn=function(){return true}});
  /* B27 + B28 runtime: a selection (tú nữ days) — two girls greet each other, she greets Hoàng thượng */
  await fresh('thd');
  rows.push(await g.evaluate(MUT=>{const R={cell:'B27/B28 tú nữ greeting register (peer «muội/ta … tỷ tỷ/muội muội», to Hoàng thượng «Thần nữ»)'};try{
@@ -54,7 +54,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
  rows.push(await g.evaluate(async()=>{const R={cell:'B52 BÁO list «Vào hầu: X, Y.» of strangers: no «???» in the sentence (plate keeps it)'};try{
   const U=rivals.filter(v=>v.alive&&!v.out&&!v.queen&&!k61Named(v)).slice(0,2);if(U.length<2)return Object.assign(R,{ok:false,why:'no strangers'});
   kitModal({kind:'notice',title:'Lễ Phật đản',sections:[{h:'',html:`<p>Vào hầu: ${kitName(U[0])}, ${kitName(U[1])}.</p><p>Lễ xong, ai nấy về cung.</p>`}],btn:'Đã hiểu'});
-  await new Promise(r=>setTimeout(r,900));const P=[...document.querySelectorAll('p')].filter(e=>/^Vào hầu:/.test(e.textContent.trim()));const m=P.map(e=>e.textContent).join(' | ');R.text=m.slice(0,200);R.ok=P.length>0&&!/\?\?\?/.test(m);
+  let P=[];for(let i=0;i<20&&!P.length;i++){await new Promise(r=>setTimeout(r,300));P=[...document.querySelectorAll('p')].filter(e=>/^Vào hầu:/.test(e.textContent.trim()))}await new Promise(r=>setTimeout(r,600));R.q=Q.map(x=>x.t);const m=P.map(e=>e.textContent).join(' | ');R.text=m.slice(0,200);R.ok=P.length>0&&!/\?\?\?/.test(m);
   try{const c=document.querySelector('#modal .kbtn, #modal button');if(c)c.click()}catch(e){}}catch(e){R.ok=false;R.err=String(e)}return R}));
  /* B58: a festival line «<rival>: Sủng +1» must not land on «Hoàng thượng → ta» */
  await fresh('thd');
