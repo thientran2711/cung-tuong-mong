@@ -162,3 +162,60 @@ review/e2-n16-cards-u2-rv2-e2 = 0755d60e + merge LIVE 4bc3de03 = **f439830a** (c
 
 Not FAIL (notes): locked card rows print «Cần:» twice (title line + ✗ chip) — kit cvCards / LIVE pattern, unit-1 too; result card files the mother's thiện cảm under «Kèm · Hậu cung» while the face had it under Thành (kit result card); first-render lazy init (above).
 Shots: scratch only, deleted with this verdict.
+
+## FIX r4 (E2-N16-U2-FIX-2)
+E2-N16-U2-FIX-2 = session_01DgYSWky9tFBNKjX69zZ5FQ, depth 7, START_CTX ~3 % (get_session read 0; own estimate). Fixer of FOREMAN E2 c6. Branch **review/e2-n16-cards-u2 10730435** (reset to the RV-E2-53 base f439830a = 0755d60e + LIVE 4bc3de03; LIVE has not moved since, no merge needed). rt-serve-build.sh line 23 patched LOCALLY only (--deepen=300 → --depth=30), not committed; .git 824 MB.
+
+PRIORITY #1 CHECK: OD 30/11 ~21:15Z L2965 (build all 19, reshape-not-drop, rarity tuned after she plays) + sếp's list n16-rare-cards.md §B rows 13 («chỉ khi con nàng bị nghi … giống lá Thủ hay Hộ mệnh hơn là một việc») and 17 («Xem trộm mật chỉ lập Thái tử … chạm đường ngôi báu») | main LIVE 4bc3de03 (reused: jroute rtNgSet / rtNgDue / rtNgNpcRes / rtNgNpcAuto / PEND.rtNg / PEND.rtNgNpc / rtNgCards / rtNgEst / rtRefresh, jkh khNgNpc, jcard cdTok / cdDraw / cdSeason, jcardv cvGive / cvNpc / cvSettle / cvCards / cvDoors, j9 affAdd) | review/*: review/e2-n16-cards-u2-rv2-e2 f439830a (base) | claims: RV-E2-53 FAIL → this fixer.
+KIT CHECK: reuses the deck card (cvCards → kit card rows Cần / Tốn / Thành / Kèm / Bại, odds bar + word, kit marks «+ ++ +++»), the LIVE ceremony modal (rtOpt rows), the kit mini-game frame (rtNgScene), the result log. No new part, no CSS. kit-std-scan Fold + iPad: **FAIL 16 (2 rules) = LIVE 16** (court-tab ladder words X06 ×12 + one ellipsis X08 ×4, not card code) → nothing added.
+
+### Old → new per item (old = f439830a build, new = 10730435)
+| # | fault (RV-E2-53) | fix | proof old → new |
+|---|---|---|---|
+| 1a | #13 her side dead: door only at cvMonth, card into the Kho, hand only at a season draw → it reached her LOCKED after the test | **the door is the event**: `rtNgSet` (every setter: rtReport, rtCaughtBy, the rtMonth frame, khWorld «lệch sổ») rolls her door once (`cv2NgGet`, BAL.cva.src.doi_bat × debt) and `cvGive(…, hand)` puts the card **straight into her hand**; set inside a buổi it joins the Hành sự cards at once (rtRefresh + cvCards); set inside monthTick, the deal that follows carries it; the season draw (`cdDraw`) keeps it in hand while its test is pending; the monthly door (cvDoors) never opens it (`CV2_EV`). Test held at the next deal (LIVE at = wk()+1): she has the rest of that week | new test **card-acts-u2r5-ng.js** A1 / A2 / UI: old **FAIL** (f439830a: A1 accuser «oil false», her card «null» (never in hand), face empty; A2 card «null»; N1 the oil wins (child taken) even with the door forced; N2 no swap; UI: no «Đổi bát nước» on Hành sự Fold / iPad, LIVE twin shown; ceremony est 65 — **21 FAIL / 18 PASS**, the passes being the plain chain steps that exist in LIVE) → new **PASS ×3**: A1 in-buổi set → card in HER HAND + on Hành sự OPEN at once, still open in the last buổi, test held at the next deal (endTurn → deal), card locked after; A2 set INSIDE monthTick in a season month → the season draw keeps it in hand, the next deal carries it OPEN, held a week later. REAL taps Fold 755x1000 + iPad 1180x820: card on Hành sự OPEN (Thành «con thoát nạn …», Bại «Lời ra tiếng vào +++»), real tap → bowl swapped, card spent; weeks run (endTurn → monthTick / deal) → «Trích huyết nghiệm thân» → real tap «Bằng lòng nghiệm máu» → the accuser's oil is void → «Hai giọt máu hòa làm một» (bowl scene looked at) |
+| 1b | #13 NPC accuser never plays it (card in the Kho) | at the same `rtNgSet` event the NPC accuser rolls the SAME door and plays at once through the ONE engine (`cvNpc` → need, the card's odds, `cvSettle` → T[7] oiled bowl `N.oil` / T[8] caught → `N.saw`: her «Tố ngược … gian lận» opens — the mirror of her caught man's Lời ra tiếng vào). The old hand-placed hooks (set-time oil, rtNgDue play) are gone | A1: accuser gets it IN HAND and plays it at the event (oil true, card spent); card-acts.test.js «an NPC accuser holding it plays it at the event» PASS |
+| 1c | #13 NPC-child tests instant (rtNgNpcRes) → an NPC mother never gets it (law 1 dead) | `rtNgNpcRes` (the one copy for jkh khNgNpc + rtNgNpcAuto) opens the door for the NPC accuser (oiled bowl) and then the **NPC mother** (clean bowl: the oil is void; her alum path untouched), both through cvNpc; her own «Tâu xin nghiệm thân» (PEND.rtNgNpc) runs the mother's door + play on both roads; on «Sai người nhỏ dầu vào bát» a won swap = the truth decides (line names the swap); the oil road's face Kèm now says «mẹ đứa trẻ cũng có thể sai người đổi bát» (law 3 before) | N1 (khNgNpc inside a real monthTick, oil forced): mother gets + plays → innocent child lives, accuser bears vu cáo; control without the card → oil wins, child taken. N2 (her oil road): mother's card → blood mixes, she bears vu cáo, line names the swap; control → oil wins. card-npc-play.js ×3: forced NPC-child test — mother gets 1 · plays · child lives · test held |
+| 1d | (found while proving 1a, law 2) her card + the LIVE prep card «Sai người đổi bát nước» = two look-alike buttons with the same result (a clean bowl) | while her card is in hand for this test, the LIVE prep card steps aside (`rtNgCards` filter `ng_swap`); it returns if the card is spent without the swap | A1 + UI Fold / iPad: one bowl-swap button on Hành sự (before this the Fold shot showed both) |
+| 1e | (found, law 3) after the card's swap the ceremony face «Bằng lòng nghiệm máu» still multiplied the sleight odds («Khó lường») though no sleight is left (mg 1) | `rtNgEst`: a bowl already swapped (mg 1) counts as done | UI Fold / iPad: est 95 = top band (was Khó lường in the shot) |
+| 2 | #17 nặng gain below the vừa cards (Tâm cơ +1, thiện cảm +9) | keep NẶNG (sếp's row 17: it touches the throne road — a capital-crime act, Hiểm odds, Bại giáng / cấm túc) and raise the result in BAL: `mc.win.tamco` 3 → 20 (paced to +4/+5), `mc.rel` 12 → 30 (paced +12), `mc.tam` 8 → 20 (own son), new `mc.tamR` 8 (another's son: Tâm too). Face = the same cvSee / affPreview steps (unchanged path) | table below; u2r4 real taps Fold + iPad: face Thành «biết tên hoàng tử · Tâm cơ +++ · Tâm +++ · mẹ hoàng tử ấy thiện cảm ++», line «Tâm cơ +4, Tâm +8, một vị Thường tại thiện cảm +12»; card-acts-shown face = line = real |
+
+#### #17 gain by tier (in play, probe: Tâm cơ 45, rank 5, won roll; 6 lives each)
+| card · tier | Tốn | odds | Được (real, after pacing) | sum |
+|---|---|---|---|---|
+| Theo Thái hậu đi lễ chùa · VỪA | 2 khắc, Sức −8 | sure | Thái hậu +6, Đức +4, Danh +2, Tâm +6 | 18 |
+| Mẹ vào cung thăm (tin nhà) · VỪA | 2 khắc | sure | Tâm +7/+8, Sức +6 | 14 |
+| Về phủ tỉnh thân (tin nhà) · NẶNG | 3 khắc, Sức −8 | sure | Danh +5/+6, Tâm +6, (thế lực nhà +5), Sủng −4 | 12–17 |
+| **Dò mật chỉ · NẶNG — old** | 3 khắc | Hiểm | another's son: Tâm cơ +1, mother thiện cảm +8/+10 · own son: Tâm cơ +1, Tâm +8 | 9–11 |
+| **Dò mật chỉ · NẶNG — new** | 3 khắc | Hiểm | another's son: **Tâm cơ +4, Tâm +8, mother thiện cảm +12** · own son: **Tâm cơ +5, Tâm +20** | **24–25** |
+Bại unchanged (nặng: giáng hay cấm túc 2 tháng). Every number BAL (jbalcv.js mc.win, jbalcv2.js mc.rel / tam / tamR); sếp tunes after play (OD L2965).
+
+#### #13 rates at the default door (BAL.cva.src.doi_bat 25, forced tests, card-acts-u2r5-ng.js RATES, 120 + 120 tests)
+| run | her: gets · plays and wins | NPC accuser of her child: gets · oiled bowl (win) | NPC accuser of an NPC child: gets · oils | NPC mother: gets · swaps (win) |
+|---|---|---|---|---|
+| 1 | 31 · 22 | 25 · 9 | 32 · 22 | 36 · 25 |
+| 2 | 32 · 19 | 26 · 16 | 24 · 14 | 32 · 18 |
+| 3 | 31 · 19 | 29 · 12 | 22 · 10 | 34 · 19 |
+| old f439830a | 0 · 0 | (hand-placed only) | — | 0 · 0 |
+One door rule, one chance (25 per party per test), both sides alike (law 1).
+(10 × 36 natural lives show 0 blood tests on either side — the card only exists inside a test, as sếp's row 13 says.)
+
+### Law 11 (family): event-bound doors
+The fault was a door rolled at the month while the need is a ONE-WEEK event. Scan of all 19 card doors vs their Cần: only #13 has a need that lasts ≤ 1 week (a blood test set → held at the next deal). The other state-bound cards (✓ Thái hậu nhắc khéo / #16 kêu oan: while punished, months; #19 cải trang: lối riêng open; ✓ ân điển: door in a fest month, no fest need; ✓ nghe lén: target = a pending impeachment, need checked at the tap) keep a card that stays playable for later; none dies. No other change.
+
+### Tests (new build 10730435; dev/index.html)
+| test | result |
+|---|---|
+| NEW card-acts-u2r5-ng.js (A1 / A2 / N1 / N2 / rates + REAL taps Fold + iPad) | **41/41 PASS ×3**, 0 page errors (old build: 21 FAIL) |
+| card-acts-u2.test.js (item 5 rewritten: monthly door shut, event door → accuser plays, her card in hand + on cards, non-party nothing) | 0 FAIL / 43 PASS |
+| card-acts-shown.test.js ×3 | 515/515 PASS, 0 page errors (final build; earlier ×3 on the pre-final build 513/517/519 PASS) |
+| card-acts.test.js | 463/463 PASS (old save loads) |
+| card-acts-face.js (all 19) | 0 FAIL / 69 PASS |
+| card-deck.test.js ×3 | ALL OK ×3 |
+| card-npc-play.js ×3 (+ forced NPC-child #13 test) | exit 0 ×3 of 4 runs, 0 page errors, forced NPC-child #13 test each time: the mother gets 1 · plays · innocent child lives · test held. Run 3: her life ended at month 7 (sốt rét, a natural death) → the 36-month run was cut short and the #13 block skipped (exit 1 on «0 NPC CÔNG plays on her», no page error); run 4 re-run: months 36, exit 0, #13 PASS |
+| REAL TAPS card-acts-u2r4-taps / card-acts-u2-taps / card-acts-taps (Fold + iPad) | 0 FAIL / 0 FAIL / 0 FAIL (26 / 18 / 26 PASS) |
+| kit-std-scan Fold + iPad | **FAIL 16 (2 rules) = LIVE 16** (court-tab ladder words X06 ×12 + one ellipsis X08 ×4, not card code) → nothing added |
+| quickcheck.js --runs 5 (new vs LIVE 4bc3de03) | **PASS** 610 s · open 2125 ms 0 errors · old save (LIVE sổ 3) loads + plays a buổi · perf medians new/live: render 239/214, tab 333/345, buổi 1603/1343, tasks>200 ms 22/19 (all inside perfgate) |
+
+Shots (scratch only /home/user/wt/u2fix2-scratch, looked at; none in git / CDN): Fold + iPad Hành sự with «Đổi bát nước» open (Cần ✓ 2 khắc · Sức, Thành, Kèm, Bại; the LIVE twin gone), the ceremony modal («Bằng lòng nghiệm máu» / «Nhận tội»), the bowl scene «Hai giọt máu hòa làm một — Hoàng tử Thử Ngọc là cốt nhục hoàng gia», #17 face (Thành 4 lines) and result line. Kit rows, odds words, no %, no overflow (0 px both).
+
+Honest limits: (a) the NPC accuser now plays with the card's odds (as hers, law 1) instead of «the oil is sure»; (b) her as the ACCUSER of an NPC child keeps her LIVE road «Sai người nhỏ dầu vào bát» (the same act) — the card door on her side is her own child's test; (c) the event card sits in hand beside the season draw (hand + 1 while the test is pending); (d) rates are sếp's to tune after play.
