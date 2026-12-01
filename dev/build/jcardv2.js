@@ -12,6 +12,7 @@ function cv2Maid(p){if(p===S)return S.maid||null;try{return staffOf(p).find(s=>s
 function cv2Tell(v,txt,always){try{if(v===S||S.dead)return;if(always||hostility(v,S)>=BAL.cva.tell)log(`<span class="r">${txt}</span>`)}catch(e){}}
 /* the punishment she escapes: face words the kit reads as HER gain («ta khỏi bị …», K-FACE-RCV; no number in the face piece, it read as «Bị phạt −»), the result line with the months */
 function cv2Pun(P,line){const L=[];if(P.confined>0)L.push(line?`khỏi cấm túc (còn ${P.confined} tháng)`:"ta khỏi bị cấm túc");if(P.cutPay>0)L.push(line?`khỏi khất bổng (còn ${P.cutPay} tháng)`:"ta khỏi bị khất bổng");return L}
+function cv2Le(p){return Object.assign({},cvB().le.win,p===S?{tam:cvB().le.tam}:{})}/* «Theo Thái hậu lễ chùa»: Thái hậu thương, Đức, Danh + her Tâm (mood bar) in ONE write */
 function cv2Dad(p){if(p!==S)return `thân binh nhà ${cvNm(p)}`;try{const h=q72Dad();if(h)return `thân binh của phụ thân ${h.name}`}catch(e){}return "thân binh của phụ thân"}
 Object.assign(CV,{
  doi_bat:{n:"Đổi bát nước nghiệm máu",dom:"Mưu kế",src:p=>(p===S?!!(S.rt&&S.rt.ng&&!S.rt.ng.held):cvSt(p,"tamco")>=cvG().tamco)?cv2Court(p,"doc","doc"):null,tgt:()=>null,
@@ -24,22 +25,22 @@ Object.assign(CV,{
   T:[["nhẹ","Thử độc bằng kim bạc",p=>[["chưa đang thử",!((p===S?S:p).cvKim>S.turn)]],()=>({}),()=>100,()=>`${cvB().kim.m} tháng: hạ độc ngươi khó thành hơn ${cvB().kim.band} bậc; kẻ hạ độc có thể lộ (chứng cứ)`,()=>"",
    p=>{(p===S?S:p).cvKim=S.turn+cvB().kim.m;const g=cv2Giver(p,"kim_bac","cung nữ");return `${p===S?"Từ nay mỗi bữa":"Mỗi bữa của "+cvNm(p)} ${g} thử bằng kim bạc, ${cvB().kim.m} tháng.`},()=>""]],npc:v=>v.cvKim>S.turn?-1:0},
  le_chua:{n:"Theo Thái hậu đi lễ chùa ngoài cung",dom:"Giao thiệp",src:p=>!S.thDead&&cvSt(p,"th")>=cvG().thLe?{n:"Thái hậu"}:null,tgt:()=>null,
-  T:[["vừa","Theo Thái hậu đi lễ chùa",p=>[["không bị cấm túc",!(p===S?S:p).confined]],()=>({...cvB().le.c}),()=>100,p=>`${cvFxW(cvB().le.win)}${p===S&&typeof mbOn==="function"&&mbOn()?`, Tâm trạng +${cvB().le.tam}`:""}`,()=>"",
-   p=>{cvFx(p,cvB().le.win);let m=0;if(p===S)m=cvTam(S,cvB().le.tam,"theo Thái hậu lễ chùa");return `${p===S?"Ngươi":cvNm(p)} theo Thái hậu lễ chùa Hộ Quốc: ${cvFxW(cvB().le.win)}${p===S&&m?`, Tâm trạng ${balSg(m)}`:""}.`},()=>""]],npc:()=>0},
+  T:[["vừa","Theo Thái hậu đi lễ chùa",p=>[["không bị cấm túc",!(p===S?S:p).confined]],()=>({...cvB().le.c}),()=>100,p=>cvW(cvSee(p,cv2Le(p)),p)/* law 3: the face reads the change the write would REALLY make now (unit-1 r3 cvSee) */,()=>"",
+   p=>{const d=cvFx(p,cv2Le(p),"theo Thái hậu lễ chùa");return `${p===S?"Ngươi":cvNm(p)} theo Thái hậu lễ chùa Hộ Quốc: ${cvW(d,p)}.`/* the change that REALLY landed */},()=>""]],npc:()=>0},
  keu_oan:{n:"Kêu oan trước điện",dom:"Danh",src:p=>((p===S?S:p).confined>0||(p===S?S:p).cutPay>0)?cv2Court(p,"eun","eun"):null,tgt:()=>null,
-  T:[["vừa","Quỳ trước điện kêu oan",p=>[["đang chịu cấm túc hay khất bổng",(p===S?S:p).confined>0||(p===S?S:p).cutPay>0]],()=>({}),()=>cvB().ko.o,p=>`<span class="g">${cv2Pun(p===S?S:p).join(", ")||"ta khỏi bị phạt"}</span>`/* the j15 / jaccr «class g» convention: an escaped punishment is HER gain (the row parser read «cấm túc» as a loss → «Thành: Không được gì thêm») */,()=>"bị cho là khi quân: phạt thêm",
+  T:[["vừa","Quỳ trước điện kêu oan",p=>[["đang chịu cấm túc hay khất bổng",(p===S?S:p).confined>0||(p===S?S:p).cutPay>0]],()=>({}),()=>cvB().ko.o,p=>`<span class="g">${cv2Pun(p===S?S:p).join(", ")||"ta khỏi bị phạt"}</span>`/* the j15 / jaccr «class g» convention: an escaped punishment is HER gain (the row parser read «cấm túc» as a loss → «Thành: Không được gì thêm») */,p=>`bị cho là khi quân: ${cvPunSee(p,cvB().ko.sev)}`,
    p=>{const P=p===S?S:p,L=cv2Pun(P,1);P.confined=0;P.cutPay=0;const g=cv2Giver(p,"keu_oan","thái giám giữ cửa");
     if(p!==S)cv2Tell(p,`${cvNm(p)} quỳ trước điện kêu oan (${g} cho vào), vua cho xét lại: nàng ta được giải hình phạt.`);return `${p===S?"Ngươi":cvNm(p)} quỳ trước điện kêu oan, ${g} cho vào, vua cho xét lại: ${L.join(", ")||"được giải hình phạt"}.`},
-   p=>{punish(p,"kêu oan không thành, bị cho là khi quân",cvB().ko.sev);return ""}]],npc:v=>v.confined>0||v.cutPay>0?0:-1},
+   p=>`Kêu oan không thành, bị cho là khi quân: ${cvPun(p,"kêu oan không thành, bị cho là khi quân",cvB().ko.sev)}.`]],npc:v=>v.confined>0||v.cutPay>0?0:-1},
  mat_chi:{n:"Dò mật chỉ lập trữ",dom:"Mưu kế",src:p=>cvSt(p,"tamco")>=cvG().tamco&&rkOf(p)>=cvG().rankHi?cv2Court(p,"eun","eun"):null,tgt:()=>null,
-  T:[["nặng","Dò mật chỉ sau biển Chính Đại Quang Minh",null,()=>({}),()=>cvB().mc.o,()=>`biết tên trong mật chỉ (chỉ để biết, không đổi ngôi thứ), ${cvFxW(cvB().mc.win)}`,()=>"tội dòm ngó mật chỉ: phạt nặng",
-   p=>{cvFx(p,cvB().mc.win);const h=S.heir&&S.heir.k;return `${cv2Giver(p,"mat_chi","Tổng quản")} lén mở hòm sau biển Chính Đại Quang Minh. Mật chỉ: ${h&&h.alive?`Hoàng thượng định lập ${h.name}`:"Hoàng thượng chưa định ai"}. ${cvFxW(cvB().mc.win)}.`},p=>{punish(p,"dòm ngó mật chỉ lập trữ",cvB().mc.sev);return ""}]],npc:()=>0},
+  T:[["nặng","Dò mật chỉ sau biển Chính Đại Quang Minh",null,()=>({}),()=>cvB().mc.o,p=>`biết tên trong mật chỉ (chỉ để biết, không đổi ngôi thứ), ${cvW(cvSee(p,cvB().mc.win),p)}`,p=>`tội dòm ngó mật chỉ: ${cvPunSee(p,cvB().mc.sev)}`,
+   p=>{const d=cvFx(p,cvB().mc.win,"dò mật chỉ");const h=S.heir&&S.heir.k;return `${cv2Giver(p,"mat_chi","Tổng quản")} lén mở hòm sau biển Chính Đại Quang Minh. Mật chỉ: ${h&&h.alive?`Hoàng thượng định lập ${h.name}`:"Hoàng thượng chưa định ai"}. ${cvW(d,p)}.`},p=>`Bị bắt khi dò mật chỉ: ${cvPun(p,"dòm ngó mật chỉ lập trữ",cvB().mc.sev)}.`]],npc:()=>0},
  doi_the:{n:"Đổi thẻ ở Kính sự phòng",dom:"Sủng",src:p=>{const d=cvDebt(p,["ksp"]);if(d)return{n:d[0].n,debt:d};const n=cv2Ct("ksp");return n&&cvSt(p,"bac")>=cvG().bacThe?{n}:null},tgt:()=>null,
   T:[["vừa","Đổi thẻ bài đêm tới",p=>[["có thể thị tẩm",!(p===S?S:p).preg&&!(p===S?S:p).confined&&!(p===S?S:p).out]],()=>({...cvB().the.c}),()=>cvB().the.o,
    p=>{let a="",b="";try{const n=nightCh(p===S?S:p);a=chanceW(n);b=chanceW(Math.min(cvB().the.cap,n+cvB().the.add))}catch(e){}return `tuần này thẻ của ngươi nằm trên mâm: ${a?`lật thẻ ${a} → ${b}`:"dễ được lật thẻ hơn"} (chỉ một tuần)`},
-   p=>`${cv2Giver(p,"doi_the","thái giám Kính sự phòng")} bị Tổng quản phát giác, khai ra: phạt nhẹ`,
+   p=>`${cv2Giver(p,"doi_the","thái giám Kính sự phòng")} bị Tổng quản phát giác, khai ra: ${cvPunSee(p,cvB().the.sev)}`,
    p=>{const P=p===S?S:p;let n0=0;try{n0=nightCh(S)}catch(e){}P.cvThe=wk();if(p!==S&&n0>0)cv2Tell(p,`Kính sự phòng đặt thẻ bài của ${cvNm(p)} lên trên mâm tuần này: thẻ của ngươi khó được lật hơn.`,true);
-    return `${cv2Giver(p,"doi_the","Thái giám Kính sự phòng")} đặt thẻ bài của ${cvNm(p)} lên trên mâm tuần này.`},p=>{punish(p,"đổi thẻ bài ở Kính sự phòng",cvB().the.sev);return ""}]],npc:()=>0},
+    return `${cv2Giver(p,"doi_the","Thái giám Kính sự phòng")} đặt thẻ bài của ${cvNm(p)} lên trên mâm tuần này.`},p=>`Kính sự phòng bị phát giác: ${cvPun(p,"đổi thẻ bài ở Kính sự phòng",cvB().the.sev)}.`]],npc:()=>0},
  cai_trang:{n:"Cải trang nam nhi theo quân",dom:"Mưu kế",src:p=>(p===S?(S.origin&&S.origin.k==="dtq")||S.suc>=cvG().suc:p.clan==="Đại tướng quân"&&(p.sung||0)<cvB().ct.npcSung)?{n:cv2Dad(p)}:null,tgt:()=>null,
   T:[["nặng","Cải trang theo quân ra ải",p=>[["lối riêng đang mở",p!==S||(typeof rtRoad==="function"&&rtRoad())],["không mang thai",!(p===S?S:p).preg]],()=>({}),p=>p===S?cl(rtEscO("doan")+cvB().ct.bonus,5,RTC.maxFinal):cvB().ct.npcO,
    ()=>"trốn theo đoàn quân ra ải, đổi tên sống đời khác (kiếp này khép)",()=>"bị bắt như trốn cung: lãnh cung hay ban chết",
