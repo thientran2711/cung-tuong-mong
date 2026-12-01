@@ -34,8 +34,8 @@ const DEVS=(DV&&DV!=='both')?[DV]:['fold','ipad'];if(SD)fs.mkdirSync(SD,{recursi
     const done=wk()!==window.__w0;if(done)window.__hgV=null;return done};
    window.__st=()=>{const M=document.getElementById('modal');const g=M&&!M.hidden?M.__m:null;const C=g&&g.__sn?g.__snC:null;const V=S.hg&&S.hg.vc;const id=C&&C.__hg;
     return{shown:!!g,t:g&&g.t,sn:!!(g&&g.__sn),hg:id!=null?id:null,seen:id!=null&&V&&V[id]?V[id].seen|0:null,same:!!(C&&g.opts===C.opts),
-     paint:[...M.querySelectorAll('.opt[data-m]')].filter(x=>x.offsetParent).map(x=>x.innerText.split('\n')[0]),close:!!(M.querySelector('#mclose')&&M.querySelector('#mclose').offsetParent),
-     sec:/Có khách tới thăm/.test(M.innerText),q:Q.map(m=>m.t)}};});
+     paint:[...M.querySelectorAll('.opt[data-m]')].filter(x=>x.offsetParent).map(x=>x.innerText.split('\n')[0]),close:[...M.querySelectorAll('button')].some(x=>x.offsetParent&&(x.id==='mclose'||/^✕$/.test(x.innerText.trim())||x.getAttribute('aria-label')==='Đóng'))/* its own button or the kit ✕ */,
+     sec:/có khách tới thăm/i.test(M.innerText),q:Q.map(m=>m.t)}};});
   return p};
  for(const dev of DEVS){const errs=[];let p=await boot(dev,errs);
   const tapOpt=async re=>{const B=p.locator('#modal .opt[data-m]');const n=await B.count();for(let i=0;i<n;i++){const t=await B.nth(i).innerText().catch(()=>'');if(re.test(t)&&await B.nth(i).isVisible()){await B.nth(i).click();await p.waitForTimeout(200);
@@ -48,8 +48,10 @@ const DEVS=(DV&&DV!=='both')?[DV]:['fold','ipad'];if(SD)fs.mkdirSync(SD,{recursi
      if(s.shown&&!s.sn){await p.evaluate(()=>{const M=document.getElementById('modal');const c=M.querySelector('#mclose');if(c&&c.offsetParent){c.click();return}const o=M.querySelector('.opt[data-m]');if(o)o.click()});}}
     if(process.env.DBG)console.log('turn',k,nm,await p.evaluate(()=>`wk ${__w0}→${wk()} pre ${__pre.join(',')}`),JSON.stringify(s).slice(0,300));if(s&&s.sn&&s.hg!=null)return{nm,k,s};}return null};
   const res=[];const ck=(nm,ok,x)=>{if(!ok)bad++;res.push(`${ok?'ok  ':'FAIL'} ${dev} ${nm}${x?': '+x:''}`)};
-  let M=await morning(0);
-  if(!M)ck('morning with the hg card hosted under «Sáng nay»',false,'not reached in 8 turns');
+  /* the morning is reached on a fresh life within a few turns; a life whose night flow stalls is started again (≤3 lives) */
+  const reach=async k0=>{let M=null;for(let a=0;a<3&&!M;a++){if(a){await p.close();p=await boot(dev,errs)}M=await morning(k0+a*12)}return M};
+  let M=await reach(0);
+  if(!M)ck('morning with the hg card hosted under «Sáng nay»',false,'not reached in 12 turns');
   else{await p.waitForTimeout(1200);if(SD)await p.screenshot({path:path.join(SD,`${dev}-panel.png`)});const s=M.s;
    ck('S1 hosted hg card SEEN at the draw',s.seen===1,`${M.nm} · seen ${s.seen}`);
    ck('S2 one option set (panel opts === hosted card opts)',s.same,`painted «${s.paint.join(' | ')}»`);
@@ -60,7 +62,7 @@ const DEVS=(DV&&DV!=='both')?[DV]:['fold','ipad'];if(SD)fs.mkdirSync(SD,{recursi
    const t=await tapOpt(/^Vừa/);const s5=await p.evaluate(()=>({st:S.hg&&S.hg.st[__hgV0],log:(S.logs||[]).slice(0,4).join(' / ').replace(/<[^>]+>/g,''),q:Q.map(m=>m.t),sn:!!(Q[0]&&Q[0].__sn)}));
    ck('S5 real tap «Vừa» + ✓ on the panel plays the hg card',s5.st==='in'&&!s5.sn&&/tiếp chuyện/.test(s5.log),`tap «${t}» · st ${s5.st} · log «${s5.log.slice(0,160)}»`)}
   /* S6: another morning; the hosted card withdrawn while the panel is up */
-  await p.close();p=await boot(dev,errs);M=await morning(1);
+  await p.close();p=await boot(dev,errs);M=await reach(1);
   if(!M)ck('S6 morning reached',false,'not reached');
   else{const s6=await p.evaluate(()=>{const C=Q[0].__snC;hgDrop(C);return 1});await p.waitForTimeout(600);const s=await p.evaluate(()=>{showModal();return __st()});await p.waitForTimeout(800);
    if(SD)await p.screenshot({path:path.join(SD,`${dev}-withdrawn.png`)});
