@@ -1256,3 +1256,5 @@ B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + ki
 - (01/12 22:33Z) CLAIM F: F-REDTESTS (B-KIT-PK-2 JOB 6 RED: balance-core · perf budget · r10e WATCH; MAIN 21:40Z) | review/f-redtests | session TBD (opus, FOREMAN F c4) | RUNNING | 01/12 22:33Z
 - (01/12 22:33Z) CLAIM F: F-G4-HYG (G4 96-noise-hygiene j52.js:55 data-why + jselxd «ta ta»; D no seat) | review/f-g4-hyg | session TBD (sonnet, FOREMAN F c4) | RUNNING | 01/12 22:33Z
 - (01/12 22:33Z) F c4: seats opened — F-REDTESTS session_01UV1SzjaNNeafAEXek6JgS5 (opus) review/f-redtests; F-G4-HYG session_01UV1SzkWAAEvGfNf2S2dp2D (sonnet) review/f-g4-hyg.
+- (01/12 22:40Z) CLAIM F: F-ODDS-LADDER (chanceLvl → law-7 ladder family) | review/f-odds-ladder | session_01UV1SziJaLWwhq6HXe4e8Kf (opus, FOREMAN F c4) | RUNNING
+- (01/12 22:40Z) CLAIM F: F-RV11 review f-n22-omen 3d4da07e | session_01UV1SzjeRTKRJagEmPo8Mbc | RUNNING
