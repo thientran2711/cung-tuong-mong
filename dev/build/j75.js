@@ -128,7 +128,7 @@ const pregCard=rcpReg("pregFind",(h,canHide)=>{const card={ev:1,showOut:true,t:"
  else card.btn="Đã hiểu";return card});
 /* the hidden chip / Ân sủng cell opens the same card (owner OD 30/11 01:20Z (2): she can decide later) */
 function pregAskCard(){return pregCard(`<p>${pregTxt(S,true)}. Phi tần chưa ai biết.</p>`,true)}
-window.pregAskCard=pregAskCard;window.pregCanHide=pregCanHide;window.pregAnnRoad=pregAnnRoad;window.pregHideLeft=pregHideLeft;window.pregHideM=pregHideM;
+window.pregAskCard=pregAskCard;window.pregHideX=pregHideX;window.pregCanHide=pregCanHide;window.pregAnnRoad=pregAnnRoad;window.pregHideLeft=pregHideLeft;window.pregHideM=pregHideM;
 window.pregFind=pregFind;
 /* before it is found nobody knows: the tablet still treats her as not pregnant (no second conception: night() skips) */
 const nc0=nightCh;nightCh=function(p){p=p||S;if(p===S&&S.pregUnk&&S.preg){const k=S.preg;S.preg=0;try{return nc0.call(this,p)}finally{S.preg=k}}return nc0.apply(this,arguments)};

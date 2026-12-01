@@ -89,7 +89,7 @@ function gtNang(p){const H=BAL.ag.cx.hhShield,N=G().n,mo=G().m[3];const P=gtPat(
 /* E2-PREG-TAPS (CA-E3, law 2 ONE flat set): while SHE still hides it the Nặng of the set is «Báo tin có thai» (j75 pregAnnRoad — the same road as the found
    card and the pillow «Báo tin có thai · vừa», e2-night-flow); once announced it is «Xin che chở long thai». The old Hành sự twin (j2) is gone.
    PREG-SEQ (law 11, the same leak family): nothing of the set before the thái y has found it (S.pregUnk). */
-function gtBao(p){const a=pregAnnRoad(1);return{n:"Báo tin có thai · nặng",t:"Đang giấu thai. Báo tin thì được sủng ái, nhưng kẻ ác cũng biết.",c:{},o:100,fix:1,w:a.fx,x:a.x,dom:"Sức khỏe",gt:3,
+function gtBao(p){const a=pregAnnRoad(1);return{n:"Báo tin có thai · nặng",t:"Đang giấu thai. Báo tin thì được sủng ái, nhưng kẻ ác cũng biết.",c:{},o:100,fix:1,w:a.fx,x:a.x,xc:pregAnnRoad(0,1).x/* the chip card row: «mất:» (the event-card wording of the same road) */,dom:"Sức khỏe",gt:3,
  go:function(){a.go();const s=`Ngươi báo tin có thai: ${pregTxt(S,false)}.`;this.rs=s;return s}}}
 window.gtBao=gtBao;
 function gtActs(p){p=p||S;if(!p||!p.preg||p.fake||(p===S&&S.pregUnk))return[];const hid=p===S&&typeof pregCanHide==="function"&&pregCanHide(S);
@@ -129,6 +129,8 @@ function deckIx(n){try{return deck.findIndex(a=>a&&a.n===n&&!a.done)}catch(e){re
 function cTxt(c){const L={bac:"Bạc",suc:"Sức",hh:"Hoàng hậu quý ngươi",th:"Thái hậu quý ngươi",duc:"Đức",danh:"Danh",sung:"Sủng"};return Object.keys(c||{}).filter(k=>c[k]).map(k=>`${L[k]||k} ${c[k]>0?"+":""}${c[k]}`).join(", ")}
 function gtCard(){const L=[];L.push(`<p><b>${pregTxt(S)}</b>.</p>`);/* E2-PREG-TAPS: the hidden chip opens this card too — «Giấu thai N/T tuần» while hidden (PREG-DUE wording, the same as the chip) */
  try{if(typeof thyCardLines==="function")thyCardLines().forEach(x=>L.push(`<p class="past">${x}</p>`))}catch(e){}
+ /* RV-E2-40 (law 3 + OD 30/11 01:20Z (2) «the hidden chip … so she can decide later»): while she hides it, the card still says what hiding gains / loses (j75 pregHideX, the found card's «Giấu thai» row) — the Nặng «Báo tin» is the way out */
+ try{if(typeof pregCanHide==="function"&&pregCanHide(S)&&typeof pregHideX==="function")L.push(`<p class="past">Còn ${pregHideLeft(S)} tuần (hết tháng thứ ${kitNumVi(pregHideM())}) thì bụng lộ. Giấu tiếp — ${pregHideX().replace(/ · /g,"; ").replace(/; \d+ tuần nữa bụng lộ$/,"")}.</p>`)}catch(e){}
  const g=gtOn(S);L.push(`<p class="past">${g?`Đang ${GTN[g].toLowerCase()}: còn ${gtLeft(S)} tuần.`:"Chưa canh giữ long thai: kẻ hại thai chỉ gặp sự cảnh giác thường ngày của ngươi."}${S.anthai?" Tháng này đã an thai.":""}</p>`);
  if(S.preg>=6&&typeof birthRisk==="function")L.push(`<p class="past">Hiểm sinh nở: ${chanceLvl(Math.round(birthRisk(S)))}.</p>`);
  /* E2-N3-THAI-3 (law 2, RV-E2-9 FAIL 2): this door opens ONE level of ≤3 buttons = the Giữ thai set; bắt mạch (a different result kind) stays on
@@ -138,7 +140,9 @@ function gtCard(){const L=[];L.push(`<p><b>${pregTxt(S)}</b>.</p>`);/* E2-PREG-T
  const opts=names.map(n=>{const i=deckIx(n),a=i>=0?deck[i]:src.find(x=>x.n===n);if(!a)return null;const c=cTxt(a.c);
   const ow=a.o!=null&&a.o<100?` · ${word(oddsCl(a.o))}`:"";
   const why=()=>{const j=deckIx(n);if(j<0)return S.out?"đang ở lãnh cung":"buổi này đã làm";const b=deck[j];if(b.lock)return b.t||"chưa đủ điều kiện";if(!can(cardCost(b)))return "hết khắc buổi này";if(!canPay(b))return "không đủ";return ""};
-  return{n,fx:{},x:`${c?`tốn: ${c} · `:""}được: ${String(a.x||"").replace(/ · hỏng: /," · mất: ")}${ow}`,lk:why,go:()=>{setTimeout(()=>{const j=deckIx(n);if(j>=0)act(j)},0)}}}).filter(Boolean);
+  /* RV-E2-40 (law 3, family = every row of this card): Được = the gain numbers (a.w) + the success text; a text that starts with «kèm:» / «mất:» (gtBao = pregAnnRoad) is never read as Được */
+  const ax=String(a.xc||a.x||"").replace(/ · hỏng: /," · mất: "),lead=/^(kèm|mất):/.test(ax),gw=cTxt(a.w);
+  return{n,fx:{},x:`${c?`tốn: ${c} · `:""}được: ${[gw,lead?"":ax].filter(Boolean).join("; ")}${lead?` · ${ax}`:""}${ow}`,lk:why,go:()=>{setTimeout(()=>{const j=deckIx(n);if(j>=0)act(j)},0)}}}).filter(Boolean);
  opts.push({n:"Lui",fx:{},x:"",go:()=>{}});
  return{t:S.hidden&&!S.fake?"Long thai · đang giấu":"Long thai",who:typeof pDoc==="function"?pDoc():undefined,h:L.join(""),opts}}
 /* save r6 (LAW 11): a card with choices is made by a registered generator (j3 rcpReg) so a save while it is open makes it again on load */
