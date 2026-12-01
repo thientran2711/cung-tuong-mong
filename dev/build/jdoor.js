@@ -88,7 +88,7 @@ PEND.door=pp=>{pp.i=doorIdx(pp);const p=curPeople()[pp.i];const r=DOOR.byK(pp.k)
  const o=[];A.forEach((a,j)=>{if(!a||a.k61||a.door||DOOR.of(a.n,p.kind)!==r)return;const tc=talkK(a);const poor=!!(a.c&&a.c.bac&&S.bac+a.c.bac<0);
   const why=a.lock?doorTxt(a.t)||"chưa làm được":poor?"không đủ bạc":!can(tc)?(doorTxt(typeof whyTime==="function"?whyTime(tc):"")||"hết khắc buổi này"):"";
   let x="";try{x=optLine(a)}catch(e){}const tw=typeof r.tier==="function"?r.tier(a):"";/* KIT §7.1 (J0): a tier sits in the option TITLE «<việc> · nặng» */
-  const row={n:tw?`${a.n} · ${tw}`:a.n,x:x||"chọn rồi xem kết quả ở bước sau",ton:tc?{khac:-tc}:null,hint:doorHint(a,x),go:()=>doorPick(pp,j,a.n)};if(why)row.off={why};o.push(row)});
+  const row={n:tw?`${a.n} · ${tw}`:a.n,x:x||"chọn rồi xem kết quả ở bước sau",ton:(typeof DOOR.tonOf==="function"&&DOOR.tonOf(x))?Object.assign(tc?{khac:-tc}:{},DOOR.tonOf(x)):tc?{khac:-tc}:null/* D-CHAIN-4: + the line's own Tốn (Đức / Danh … stay on the hint face) */,hint:doorHint(a,x),go:()=>doorPick(pp,j,a.n)};if(why)row.off={why};o.push(row)});
  if(!o.length)return null;o.push({n:"Thôi"});
  const nm=(typeof k61Named!=="function"||!p.ref||k61Named(p.ref))?(p.name||""):"";
  const w=doorWho(p);let who=null;try{who=w&&typeof WHO==="function"?WHO(w):null}catch(e){}
@@ -237,11 +237,22 @@ DOOR.ofKey=function(k){const m=DOOR.ofId("a:"+k);return m?{k:m.r.k,n:m.r.n,tier:
 /* ONE act per roll group: among the members that can run now, fixed per target and buổi (no re-roll by a redraw) */
 DOOR.pickRoll=function(L,seed){const ok=L.filter(x=>!x.off);const P=ok.length?ok:L.slice(0,1);if(P.length<2)return P[0]||null;let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))|0;return P[Math.abs(h)%P.length]};
 /* the rows of a J2 door from its members [{id, n, x, off, go}]: hide / roll / tier title / order */
+/* D-CHAIN-4 (RV-D-5 #1 follow-up, law 3 + law 11): the price a door row's OWN line writes in its Tốn (the rendered kit row «Tốn: 2 khắc · Bạc 40 · Đức 2»,
+   or the raw «tốn: …» words) as the option's `ton` — the field the kit's hidden-outcome face reads (kitHideOut keeps an option's own `ton` in the Tốn row).
+   Without it the door card's hint face kept only khắc / Sức / Bạc (KIT_COSTRE) and dropped a Đức / Danh / Sủng / Tâm cơ price the tap really takes
+   (Hạ độc plot face: «Tốn: Bạc 20» while the tap took Bạc 20 + Đức 2). A price paid only on success («… khi thành») is not an up-front price. */
+DOOR.TONK={"khắc":"khac","Bạc":"bac","Sức":"suc","Đức":"duc","Danh":"danh","Sủng":"sung","Tâm cơ":"tamco"};
+DOOR.tonOf=function(x){const o={};let L=[];x=String(x||"");
+ if(/class="kr kr-ton/.test(x)){const d=document.createElement("div");d.innerHTML=x;const v=d.querySelector(".kr-ton .krv");if(v)L=[...v.querySelectorAll(".ef")].map(e=>e.textContent.replace(/\s+/g," ").trim())}
+ else{const m=x.replace(/<[^>]+>/g,"").match(/(?:^|·\s*)tốn:\s*([^·]+)/i);if(m)L=m[1].split(",").map(t=>t.trim())}
+ for(const t of L){if(/khi thành/.test(t))continue;let m=t.match(/^(\d+)\s*khắc$/);if(m){o.khac=(o.khac||0)-(+m[1]);continue}
+  m=t.match(/^(Bạc|Sức|Đức|Danh|Sủng|Tâm cơ)\s*[-−]?\s*(\d+)$/);if(m){const k=DOOR.TONK[m[1]];o[k]=(o[k]||0)-(+m[2])}}
+ return Object.keys(o).length?o:null};
 DOOR.rowsJ2=function(r,M,v){const out=[];const seen=new Set();const seed=[S.turn||0,S.buoi||0,v&&v.id,r.k].join(":");
  for(const g of r.roll||[]){const L=M.filter(m=>g.includes(m.id));if(!L.length)continue;L.forEach(m=>seen.add(m.id));const one=DOOR.pickRoll(L,seed+":"+g[0]);if(one)out.push(one)}
  for(const m of M)if(!seen.has(m.id)&&!(r.hide||[]).includes(m.id))out.push(m);
  const T=(r.tiers||{}),ti=m=>{const t=T[m.id];return t?DOOR.TIER.indexOf(t):-1};
- return out.map((m,j)=>({m,j})).sort((a,b)=>(ti(a.m)-ti(b.m))||(a.j-b.j)).map(({m})=>{const t=T[m.id];const row={n:t?`${m.n} · ${t}`:m.n,x:m.x||"chọn rồi xem kết quả ở bước sau",go:m.go};if(m.hint)row.hint=m.hint;if(m.c)Object.defineProperty(row,"__c",{value:m.c,enumerable:false});/* the way's price (tests: a stat she pays is no gain) */if(m.off)row.off={why:m.why||"chưa làm được"};return row})};
+ return out.map((m,j)=>({m,j})).sort((a,b)=>(ti(a.m)-ti(b.m))||(a.j-b.j)).map(({m})=>{const t=T[m.id];const row={n:t?`${m.n} · ${t}`:m.n,x:m.x||"chọn rồi xem kết quả ở bước sau",go:m.go};if(m.hint)row.hint=m.hint;{const tn=DOOR.tonOf(m.x);if(tn)row.ton=tn}/* D-CHAIN-4: the row's own Tốn stays on the hint face */if(m.c)Object.defineProperty(row,"__c",{value:m.c,enumerable:false});/* the way's price (tests: a stat she pays is no gain) */if(m.off)row.off={why:m.why||"chưa làm được"};return row})};
 /* E-GAIN3b-FIX (law 3, reviewer FAIL 1): the hint of a pop-up door-dialog row. FIRST the row's own line (kitHint of {n, x = optLine}: what the row
    always showed); only when that says nothing gained («chẳng được gì» / «không được mất gì» / empty: Khoe quà ngự ban, Khiêu khích, Vu oan, Dò la) the
    way's own hint (its fx / BAL numbers / a.hint), or the hint of its full data, and ONLY when it names a REAL gain (DOOR.hintGain). A need text

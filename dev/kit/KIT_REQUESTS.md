@@ -622,3 +622,15 @@ From RV-221 (act-card3 2d41e801 partial review) + EVID-TRADE open list. Kit-inte
 - KR-EVD-7 (EVID-TRADE (b)): an option card face cannot print a non-stat price («Bán cho nàng» shows «Tốn không» although she gives Chứng cứ −n): `ton:` only takes BAL stats.
 - KR-EVD-8 (EVID-TRADE (c)): the kit hint has no label for proof ABOUT HER taken back — «lấy lại 2 chứng cứ về ngươi» reads as «Chứng cứ +».
 - KR-EVD-9 (B-RV-1 family, law 3): kitParse splits ONE Thành piece at «, » and files the tail as Kèm («Thành: … bị phạt bổng 20 lượng · trừ 3 Danh | Kèm: 3 Đức»). Data-side workaround on the Hành sự «Tố giác» card (jaccr: «, » → « và »); proposal: a piece inside one gain span (`<span class="g">…</span>`) is never split.
+## 01/12 K-HINT-ROAD (D-CHAIN-4 session_01964izCJ6QA9bH8ykUPXHrb, Foreman D; branch review/d-chain-r2) — FOR FOREMAN B kit keeper (law 9: not patched here)
+- **K-HINT-ROAD (law 3 «before = after», RV-D-5 #1):** on a hidden-outcome card (door «Hãm hại» → «Hạ độc» row whose face is a PREPARED plot, j70FaceLine) the
+  kit hint at level 0 (`kitHint` → `kitHintPhrase`, jk2b.js) reads the plot's ROAD piece in Kèm («Bày mưu <route>: chuẩn bị N tuần chờ <thời cơ> …») by keyword,
+  as a stat of HERS: the row `[/thuốc|bệnh|ốm/i,()=>"Thân thể","w"]` turns «Bày mưu thêm vị lạ vào **thuốc** ngậm trị ho …» and «… chờ lúc nàng đang đau **ốm**»
+  into «**Thân thể −**», and any piece naming «bạc» («– bạc trao khi người ấy nhận») into «**Bạc −**». The drawn row then hides WHICH road will run (the
+  route words) — the full line and the tap are right (Tốn / route / result card), only the hint face loses the road.
+  Probe (kitParse + kitHint lv0, Fold): «kèm: Bày mưu pha độc vào chung sâm: chuẩn bị 2 tuần chờ ngày hội đông người» → kept as words ✔; «… thuốc ngậm trị ho …» /
+  «… chờ lúc nàng đang đau ốm» → «Thân thể −» ✗.
+  **Ask:** a plot-road piece (starts «Bày mưu ») keeps its own words at every hint level (story()), like KIT_RUNNER_DIE / «kẻ hầu khác» — e.g. a
+  `KIT_HINT_ROAD=/^Bày mưu /` guard before the keyword rows in kitHintPhrase. Data side is done (two Kèm pieces, no «, »/«; » inside; the take-route note
+  reworded to «– người ấy chịu nhận mới phải trả», which kitParse no longer files under Bại as a green «failure gain»).
+  Check: `DC_ONLY=plottap node dev/test/d-chain.js <url>` (the «drawn row» part of the route check turns strict once the drawn row shows the road).

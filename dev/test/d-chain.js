@@ -25,7 +25,7 @@ async function page1(b,vp){STAGE='page '+vp.width;const p=await b.newPage({viewp
   for(let i=0;i<3&&!S.dead;i++){Q.length=0;endTurn()}Q.length=0;S.bac=500;S.suc=80;S.rank=Math.max(S.rank,2);S.buoi=1;render()});return {p,errs}}
 const clear=p=>(STAGE+=' > clear',p).evaluate(()=>{for(const id of ['kroul','kload']){const x=document.getElementById(id);if(x)x.remove()}for(const x of document.querySelectorAll('#kpodov,[id^="kroul"],.kroul-ov,.kmov'))x.remove();try{kmReset()}catch(e){}try{KMQ.length=0}catch(e){}try{kmBusy=false}catch(e){}{const o=document.getElementById('ov');if(o)o.hidden=true}const d=document.getElementById('dawn');if(d){d.hidden=true;d.classList.remove('on','kbkdawn')}Q.length=0});
 (async()=>{const b=await chromium.launch();
- if(process.env.DC_ONLY!=='tap'){
+ if(!process.env.DC_ONLY){
  const {p,errs}=await page(b,{width:755,height:1000});await p.waitForTimeout(1500);await clear(p);
  STAGE='warn';
  /* warn */
@@ -80,8 +80,52 @@ const clear=p=>(STAGE+=' > clear',p).evaluate(()=>{for(const id of ['kroul','klo
  ok('page errors 0 (Fold)',errs.length===0,errs.join(' | '));
  await p.close();
  }
+ /* plottap (D-CHAIN-4, RV-D-5 #1 «before = after», law 3): REAL taps on the door «Hãm hại» card (Fold 755x1000 + iPad 1180x820) — the drawn «Hạ độc» row of a
+    target whose pick is a prepared plot: its VISIBLE Tốn (khắc · Bạc · Sức · Đức) = what the tap really takes (S before → after, khắc via `used`), the plot that
+    starts = the road the row's own line names (and, where the drawn row shows a «Bày mưu …» piece, that road), no sent-servant piece on a plot face.
+    FAILS on 5ac8c29f (face «Tốn: Bạc 20» / «không», the tap takes Đức too) */
+ if(!process.env.DC_ONLY||process.env.DC_ONLY==='plottap')for(const [nm,vp] of [['Fold',{width:755,height:1000}],['iPad',{width:1180,height:820}]]){let done=false;for(let att=0;att<3&&!done;att++){const {p,errs}=await page(b,vp);await p.waitForTimeout(2500);await clear(p);
+  STAGE=`plottap ${nm} drain`;for(let d=0;d<8;d++){const n=await p.evaluate(()=>{S.buoi=0;const n=Q.length;Q.length=0;const M=document.getElementById('modal');if(M&&!M.hidden){try{closeModal()}catch(e){M.hidden=true}}return n});if(!n&&d>=2)break;await p.waitForTimeout(700)}
+  await clear(p);
+  const su=await p.evaluate(()=>{S.bac=500;S.suc=80;S.duc=40;S.buoi=0;used=0;S.met=S.met||{};try{j70().pl.forEach(q=>{if(q.a==='me'&&!q.end)q.end='test'})}catch(e){}
+   const V=liveRivals(true).filter(x=>x.alive&&!x.out&&!(typeof sameHouse==='function'&&sameHouse(S,x)));let v=null;
+   for(const x of V){try{k61Know(x,'test',false,3)}catch(e){}if(typeof together==='function'&&together(S,x))continue;const P=typeof j70Pick==='function'?j70Pick(x,'poison'):null;if(P&&P.plot){v=x;break}}
+   if(!v)return{none:true};S.visit={k:S.place,people:[{kind:'rival',ref:v,name:v.name}]};popIdx=0;Q.length=0;doorOpen(curPeople()[0],'P7');const M=document.getElementById('modal');M.hidden=true;showModal();
+   return{v:v.id,name:v.name,q:Q.map(m=>m.t)}});
+  if(su.none){console.log(`  (plottap ${nm}: no plot target in this world, harness retry)`);await p.close();continue}
+  for(let k=0;k<4;k++){await p.waitForTimeout(900);/* a card that arrives over the door card (night «Kính sự phòng», morning notices) is drained; the door card is drawn again */
+   const okd=await p.evaluate(()=>{const n0=Q.length;for(let i=Q.length-1;i>=0;i--)if(Q[i]&&Q[i].t!=='Hãm hại')Q.splice(i,1);try{kmReset()}catch(e){}const M=document.getElementById('modal');if(Q.length!==n0||M.hidden||![...M.querySelectorAll('button')].some(x=>x.offsetParent&&/Hạ độc/.test(x.textContent))){M.hidden=true;showModal();return false}return true});if(okd)break}
+  STAGE=`plottap ${nm} read`;let f=null;
+  for(let k=0;k<6;k++){await p.evaluate(()=>{const n0=Q.length;for(let i=Q.length-1;i>=0;i--)if(Q[i]&&Q[i].t!=='Hãm hại')Q.splice(i,1);try{kmReset()}catch(e){}const M=document.getElementById('modal');if(Q.length!==n0||M.hidden){M.hidden=true;showModal()}
+    const b=[...document.querySelectorAll('#modal button.ka, #modal .opt')].find(x=>x.offsetParent&&/^Hạ độc/.test(((x.querySelector('.kan')||x).textContent||'').trim()));if(b)b.scrollIntoView({block:'center'})});
+   await p.waitForTimeout(900);
+   f=await p.evaluate((vid)=>{/* the world may redraw the visit (morning / place people): the door card's person is put back in it, as when she stands with her */const v=rivals.find(x=>x.id===vid);if(v&&!curPeople().some(x=>x&&x.ref===v)){S.visit={k:S.place,people:[{kind:'rival',ref:v,name:v.name}]};popIdx=0}const vis=e=>{const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&e.offsetParent!==null};
+    const b=[...document.querySelectorAll('#modal button.ka, #modal .opt')].filter(vis).find(x=>/^Hạ độc/.test(((x.querySelector('.kan')||x).textContent||'').trim()));if(!b)return null;
+    const T=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';const r=b.getBoundingClientRect();const X=r.x+r.width/2,Y=r.y+Math.min(r.height/2,40);const top=document.elementFromPoint(X,Y);
+    const o=(Q[0]&&Q[0].opts||[]).find(z=>/^Hạ độc/.test(String(z.n)));
+    return{ton:[...b.querySelectorAll('.kr-ton .krv .ef')].map(T),all:T(b).slice(0,700),line:o?String(o.x).replace(/<[^>]+>/g,' ').replace(/\s+/g,' '):'',dis:b.disabled,x:X,y:Y,cover:top&&!b.contains(top)?String(top.id||top.className).slice(0,40):'',q:Q.map(m=>m.t)}},su.v);
+   if(f&&!f.cover&&f.q.length===1)break}
+  if(!f&&process.env.DCDBG)console.log('  dbg nof',JSON.stringify(await p.evaluate(()=>({q:Q.map(m=>m.t),o:(Q[0]&&Q[0].opts||[]).map(o=>o.n),mh:document.getElementById('modal').hidden,b:[...document.querySelectorAll('#modal button')].filter(x=>x.offsetParent).map(x=>x.textContent.trim().slice(0,25)).slice(0,12)}))));
+  if(!f||f.dis||f.cover){console.log(`  (plottap ${nm}: row not drawn/enabled ${JSON.stringify(f&&{dis:f.dis,all:f.all.slice(0,200)})}, harness retry)`);await p.close();continue}
+  if(process.env.DCDBG)console.log('  dbg pre',JSON.stringify(await p.evaluate((id)=>{const v=rivals.find(x=>x.id===id);const i=rivals.indexOf(v);const P=j70Pick(v,'poison');const L=Q.splice(0,Q.length);let c;try{c=sgCan(i,'poison')}finally{Q.unshift(...L)}return{plot:P&&P.plot,sg:c,src:String(sgCan).slice(0,160)}},su.v)));
+  const s0=await p.evaluate(()=>({used,bac:S.bac,suc:S.suc||0,duc:S.duc||0,n:j70().pl.length}));
+  if(process.env.DCDBG)await p.evaluate(()=>{window.__tn=[];const n0=talkNo;talkNo=function(){window.__tn.push(String(new Error().stack).split('\n').slice(1,6).join(' < ')+' | vis='+!!S.visit+' pop='+popIdx+' Q='+Q.length+' talked='+(S.visit&&S.visit.talked)+' tk='+JSON.stringify(S.visit&&S.visit.tk));return n0.apply(this,arguments)};const t9=talk;talk=function(oi){const p=curPeople()[popIdx];const a=p&&talkOpts(p)[oi];window.__tn.push('talk '+oi+' a='+(a&&a.n)+' act='+(a&&a.act)+' k='+(a&&a.k)+' lock='+(a&&a.lock)+' door='+(a&&a.door)+' kind='+(p&&p.kind)+' pick='+JSON.stringify((()=>{try{const P=j70Pick(p.ref,a.k);return P&&{plot:P.plot,kh:P.c&&P.c.kh}}catch(e){return e.message}})())+' used='+used);const r=t9.apply(this,arguments);window.__tn.push('after used='+used+' pop='+popMsg);return r};if(typeof doorFocus==='function'){const f0=doorFocus;doorFocus=function(){const r=f0.apply(this,arguments);window.__tn.push('focus '+r);return r}}const d0=doorPick;doorPick=function(){window.__tn.push('doorPick '+JSON.stringify([...arguments])+' idx='+doorIdx(arguments[0])+' visit='+JSON.stringify(S.visit&&S.visit.people&&S.visit.people.map(x=>x.name))+' cp='+curPeople().map(x=>x.name).join(','));return d0.apply(this,arguments)}});
+  STAGE=`plottap ${nm} tap`;await p.mouse.click(f.x,f.y);
+  if(process.env.DCDBG){await p.waitForTimeout(900);console.log('  dbg after tap',JSON.stringify(await p.evaluate(()=>({q:Q.map(m=>m.t),mh:document.getElementById('modal').hidden,b:[...document.querySelectorAll('#modal button')].filter(x=>x.offsetParent).map(x=>x.className.slice(0,40)+':'+x.textContent.trim().slice(0,25)).slice(0,30),tn:window.__tn,pl:j70().pl.filter(x=>x.a==='me').length,used,log:S.logs.slice(0,3).map(x=>String(x).replace(/<[^>]+>/g,'').slice(0,120))}))))}
+  for(let k=0;k<3;k++){await p.waitForTimeout(900);const cf=await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&/^(✓|Xác nhận|Chọn)$/.test(x.textContent.trim()));if(b){const r=b.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}}return null});if(cf){await p.mouse.click(cf.x,cf.y);break}}
+  await p.waitForTimeout(1200);
+  const s1=await p.evaluate((n0)=>{const q=j70().pl.slice(n0).find(x=>x&&x.a==='me');const rt=q&&M70[q.m]?((M70[q.m].R||[]).find(r=>r.id===q.r)||{}).n||'':'';return{used,bac:S.bac,suc:S.suc||0,duc:S.duc||0,plot:!!q,end:q&&q.end||'',route:q?(q.nb?twinN(rt.toLowerCase()):rt.toLowerCase()):'',card:(Q.find(m=>m.t==='Bắt đầu bày mưu')||{}).h||''}},s0.n);
+  /* the visible Tốn → numbers (the kit prints a price without its minus) */
+  const vt={kh:0,bac:0,suc:0,duc:0};for(const t of f.ton){let m=t.match(/^(\d+)\s*khắc$/);if(m){vt.kh+=+m[1];continue}m=t.match(/^(Bạc|Sức|Đức)\s*[-−]?\s*(\d+)$/);if(m)vt[{Bạc:'bac',Sức:'suc',Đức:'duc'}[m[1]]]-=+m[2]}
+  const d={kh:s1.used-s0.used,bac:s1.bac-s0.bac,suc:s1.suc-s0.suc,duc:s1.duc-s0.duc};const norm=x=>String(x||'').replace(/[,;–-]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  const refused=/^refused$|không nhận|từ chối/.test(s1.end)/* a «take» route the servant refuses: «người ấy chịu nhận mới phải trả» → no Bạc */;const tonOk=refused?(d.kh===vt.kh&&d.duc===vt.duc&&(d.bac===0||d.bac===vt.bac)&&d.suc===vt.suc):(d.kh===vt.kh&&d.bac===vt.bac&&d.suc===vt.suc&&d.duc===vt.duc);
+  const rowRoad=/Bày mưu/.test(f.all);const routeOk=s1.plot&&norm(f.line).indexOf(norm('Bày mưu '+s1.route))>=0&&(!rowRoad||norm(f.all).indexOf(norm('Bày mưu '+s1.route))>=0);
+  ok(`plottap ${nm}: tap → S deltas == the drawn row's visible Tốn (khắc · Bạc · Sức · Đức)`,s1.plot&&tonOk,JSON.stringify({ton:f.ton,vt,d,refused,end:s1.end,cover:f.cover}));
+  ok(`plottap ${nm}: started plot route == the face road (row line${rowRoad?' + drawn row':''}); no sent-servant piece on the plot face`,routeOk&&!/được sai|Chủ tin với|tin cậy .* \+/.test(f.line+' '+f.all),JSON.stringify({route:s1.route,line:f.line.slice(0,400),drawn:f.all.slice(0,300)}));
+  ok(`page errors 0 (plottap ${nm})`,errs.length===0,errs.join(' | '));done=true;await p.close()}
+  if(!done)ok(`plottap ${nm}: reached a plot-target door row`,false,'3 attempts')}
  /* tap: real taps on both devices */
- for(const [nm,vp] of [['Fold',{width:755,height:1000}],['iPad',{width:1180,height:820}]])for(let att=0;att<2;att++){const {p,errs}=await page(b,vp);await p.waitForTimeout(2500);await clear(p);
+ if(!process.env.DC_ONLY||process.env.DC_ONLY==='tap')for(const [nm,vp] of [['Fold',{width:755,height:1000}],['iPad',{width:1180,height:820}]])for(let att=0;att<2;att++){const {p,errs}=await page(b,vp);await p.waitForTimeout(2500);await clear(p);
   /* RV-D-3 #4 harness: let the opening cards (night «Kính sự phòng» nfch, morning notices) arrive and drain first, in the morning, so nothing stacks over the warning */
   STAGE=`tap ${nm} drain`;for(let d=0;d<8;d++){const n=await p.evaluate(()=>{S.buoi=0;const n=Q.length;Q.length=0;const M=document.getElementById('modal');if(M&&!M.hidden){try{closeModal()}catch(e){M.hidden=true}}return n});if(!n&&d>=2)break;await p.waitForTimeout(700)}
   await p.evaluate(()=>{const v=liveRivals(true).filter(x=>x.alive&&!x.out)[0];v.ghen=60;oanAdd(v,S,40);Q.length=0;tsWarnCard(v);const M=document.getElementById('modal');if(M)M.hidden=true;showModal()});

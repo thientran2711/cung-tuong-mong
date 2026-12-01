@@ -341,9 +341,9 @@ function j70Ton(P){const f=Object.assign({},P.c.fx||{});if(j70PayK(P)==="take")f
    kit keeps on the card face): the road (route · weeks · moment) and the act-now word + the wary risk; a Bạc paid only on success is a red Thành
    piece → the kit's Tốn «Bạc N (khi thành)» (KA_PAY_WIN). */
 const j70Fm=f=>Object.entries(f).filter(e=>e[1]).map(([k,n])=>fmt({[k]:n})).filter(Boolean).join(", ");/* one «tốn:» row: «, » between pieces (fmt joins with « · », which ends the label) */
-function j70FaceLine(P){const AO=j70AO(P.v,P.k);const r=P.x.r;const c=j70Fm(j70Ton(P));const L=[word(oddsCl(P.o1))];if(c)L.push(`tốn: ${c}`);
+function j70FaceLine(P){const AO=j70AO(P.v,P.k);const r=P.x.r;const c=[P.c.kh?`${P.c.kh} khắc`:"",j70Fm(j70Ton(P))].filter(Boolean).join(", ");/* D-CHAIN-4: the khắc the tap spends (c.kh) leads the Tốn, like an act-now line (optLine «tốn: N khắc, …») */const L=[word(oddsCl(P.o1))];if(c)L.push(`tốn: ${c}`);
  L.push(`thành: ${AO[0]||ACT[P.k].n}`+(j70PayK(P)==="win"?`, <span class="r">Bạc -${r.bac}</span>`:""));if(AO[1])L.push(`hỏng: ${AO[1]}`);
- L.push(`kèm: Bày mưu ${j70Cl(j70RouteN(P))}: chuẩn bị ${r.need} tuần chờ ${j70Cl(j70Moment(P).split(/,\s*/)[0])}${j70PayK(P)==="take"?" – người ấy không nhận thì không mất bạc":""}; ra tay ngay chỉ ${word(P.o0)} – ${P.v.name} sinh nghi thì khó thành hơn – sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`);return L.join(" · ")}
+ L.push(`kèm: Bày mưu ${j70Cl(j70RouteN(P))}: chuẩn bị ${r.need} tuần chờ ${j70Cl(j70Moment(P).split(/,\s*/)[0])}${j70PayK(P)==="take"?" – người ấy chịu nhận mới phải trả"/* D-CHAIN-4: «… thì không mất bạc» was read by kitParse as a failure gain (green, moved to Bại) */:""}; ra tay ngay chỉ ${word(P.o0)} – ${P.v.name} sinh nghi thì khó thành hơn – sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`);return L.join(" · ")}
 const J70F={v:null,plot:0};
 (function(){if(typeof actLineRaw!=="function")return;const a0=actLineRaw;actLineRaw=function(k,w,c){J70F.plot=0;try{const v=J70F.v||(typeof J78==="object"&&J78.cardV);
   if(v&&v!==S&&OWN70[k]){const P=j70Pick(v,k);if(P&&P.plot){J70F.plot=1;return j70FaceLine(P)}}}catch(e){console.error("j70 face",e)}return a0.apply(this,arguments)}})();
@@ -363,6 +363,13 @@ function j70Auto(v,k){const P=j70Pick(v,k);if(!P||!P.plot)return false;const z=j
  const paid={kh:P.c.kh,bac:S.bac-s0.bac,suc:(S.suc||0)-s0.suc,duc:(S.duc||0)-s0.duc};
  const p=z.pl.slice(n0).find(q=>q&&q.a==="me");if(p&&!p.end&&p.pend!=="ownfail"){p.bg={fx:P.c.fx||{},paid,o1:P.o1,o0:P.o0,k,road:j70RoadTxt(P)};p.pend="began";if(push70(p,true)){mark70();try{if($("modal").hidden)showModal()}catch(e){}}}
  try{if(P.o1!=null)log(`Mưu này chờ thời cơ mà ra tay: ${word(oddsCl(P.o1))} (ra tay ngay chỉ ${word(P.o0)}).`)}catch(e){}return true}
+/* D-CHAIN-4 (law 3 «face = the road that runs», real taps): her act taken through the place pop-up / the door card («Hãm hại» → Hạ độc) runs by talk(oi)
+   (talk spends the talk khắc, pays the act-now price a.c, rolls the act-now odds), never doAct — so a row whose face was a PREPARED plot ran the act now
+   (real tap: face «Bày mưu … · Tốn 1 khắc · Đức 2» → «Hạ độc: … phát giác … Đức −14»). The tap now runs that same frozen pick (j70Auto: its khắc c.kh, its price). */
+(function(){if(typeof talk!=="function")return;const t0=talk;talk=function(oi){try{if(typeof oi==="number"&&popIdx!=null&&S&&S.visit&&!S.dead&&!Q.length&&S.visit.talked!==true&&!(S.visit.tk||{})[popIdx]){
+   const p=curPeople()[popIdx];const v=p&&p.kind==="rival"?p.ref:null;const a=v&&talkOpts(p)[oi];
+   if(a&&a.act&&!a.lock&&typeof a.k==="string"&&OWN70[a.k]&&!a.door){const P=j70Pick(v,a.k);if(P&&P.plot&&can(P.c.kh||0)){S.visit.tk=S.visit.tk||{};if(j70Auto(v,a.k)){S.visit.tk[popIdx]=1;render();return}}}}}catch(e){console.error("j70 talk",e)}
+  return t0.apply(this,arguments)}})();
 function start70(v,k){const d=mkP("j70start",{v:v.id,k});return{t:"Bày mưu",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,kit:{kind:"choice",title:"Bày mưu",subject:v,facts:pfacts70(d.t)}}}
 PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const k=pp.k;const o0=A.o?(()=>{try{return oddsCl(actOdds(S,v,k))}catch(e){return null}})():null;const O=[];
  const now=ch70(`${A.n} ngay, không đợi thời cơ`/* WORD-CLEAR #4 */,{p:o0,wt:[G70(A.x&&!/^cần|^lộ/.test(A.x)?A.x:A.n)],lt:[R70("dễ bị lộ, nàng nắm chứng cứ")],k:A.c&&Object.keys(A.c).length?[R70(fmt(A.c))]:[]});now.go=()=>{window.__j70inst=1;try{doAct(rivals.indexOf(v),k)}finally{window.__j70inst=0}};if(o0==null)now.x=`thành: ${G70(A.x||A.n)} · kèm: ${R70("dễ bị lộ")}${A.c&&Object.keys(A.c).length?", "+R70(fmt(A.c)):""}`;/* NB-a: the act card's own line (jsgame sgLine → actLineRaw, target v): every thành / hỏng / bị phát giác number it applies */try{if(typeof sgLine==="function"&&o0!=null){now.x=sgLine(v,k,word(o0),fmt(A.c)||"không tốn bạc");/* W9: the act's own card, shown in full (KIT 6b showOut) like the act list: as a hidden-outcome hint the kit misread it (her «thêm thể diện» from the target's Danh −8, «không tốn bạc» as a gain, the sent maid's «bị đánh chết» as «mất mạng») */now.showOut=true}}catch(e){}O.push(now);

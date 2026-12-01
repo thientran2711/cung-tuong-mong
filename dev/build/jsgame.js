@@ -285,7 +285,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 (function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);try{if(!p||p.kind!=="rival"||!p.ref||!Array.isArray(A))return A;const v=p.ref;
  A.forEach((a,i)=>{if(!a||a.lock||a.open)return;let q=null;
   if(a.n==="Nghe lén câu chuyện")q={j:"over"};
-  else{const m=a.act&&SG_ACTS.find(x=>x[0]===a.n);if(m&&SG.K[m[1]]&&ACT[m[1]]&&!(S.confined&&typeof CRIME!=="undefined"&&CRIME.includes(m[1])))q={j:"place",v:v.id,k:m[1]}}
+  else{const m=a.act&&SG_ACTS.find(x=>x[0]===a.n);if(m&&SG.K[m[1]]&&ACT[m[1]]&&!(S.confined&&typeof CRIME!=="undefined"&&CRIME.includes(m[1]))&&!(typeof j70Pick==="function"&&(j70Pick(v,m[1])||{}).plot))q={j:"place",v:v.id,k:m[1]}}/* D-CHAIN-4 (law 3 «face = the road that runs», as sgCan): an act whose face is a PREPARED plot (j70Pick) has no deed to play now — the tap runs the plot, never the «Thời cơ» game */
   if(q)A[i]=Object.assign({},a,{open:()=>sgAsk(Object.assign({pi:popIdx},q),q.j==="over"?"Nghe ngóng":sgTitle(q.k)),run:undefined})})}catch(e){}return A}})();
 
 /* ---------- play → result page → act ---------- */
