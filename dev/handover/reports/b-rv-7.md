@@ -80,3 +80,12 @@ KIT CHECK: inside the kit hint writer (jk2b kitHintPhrase); KIT_HINT_ROAD guard 
 | perf re-measure x7, merged sha vs LIVE 482f9c25 | — | PASS: render 302/318, tab 541/490, buổi 2008/2368, tasks>200 45/53, worst 3588/3689 (LIVE itself 3.4–4.1 s in 5 of 7 runs → worst-task = box noise) |
 Laws: 3 (the plot road keeps its words before = after; never read as her stat / death) · 4 · 9 · 11 (every route of every plot method).
 ### VERDICT: ★ PASS — LAND READY review/kit-hint-road-rv7 cb3e94b406 (FF of LIVE 482f9c25). FOREMAN D: d-chain-r2 may take it.
+
+## REVIEW 9 — kit-look-x2 38718450 perf re-check (LB-1 finding: LIVE 482f9c25 + look-x2 only → tasks>200 44/25, worst 3451/2018)
+Probe = LIVE 482f9c25 + look-x2 (jkpcard «.pc .kpc-host{position:relative;z-index:1}»; test file = LIVE side) = local 375b64f3da (not pushed). quickcheck.js perf --runs 7 vs LIVE 482f9c25, my box:
+| runs (buổi ms, worst task ms, tasks>200, recalcN, layoutN) | |
+|---|---|
+| new | (1799,2092,30,111,54) (4046,4039,65,271,123) (2086,2014,31,109,54) (2382,7033,49,242,91) (2323,2647,38,113,57) (1867,5477,53,214,81) (2064,1968,28,80,42) |
+| LIVE | (2674,2202,35,109,55) (2247,3474,49,171,88) (1960,2164,32,109,53) (2633,1922,35,110,52) (2123,2373,37,130,68) (2424,2403,37,121,57) (2336,2115,39,161,58) |
+Medians pass (render 301/320, tab 536/553, buổi 2086/2247, tasks>200 38/37) BUT 3 of 7 new runs show style recalcs 214–271 (LIVE max 171) with worst task 4.0–7.0 s; LIVE 0 of 7. With LB-1's 44/25 that is two boxes showing a heavier tail → likely a real cost when person cards are on screen (a stacking context per .pc host).
+### VERDICT: HOLD (was LAND READY by B-RV-6) — back to keeper B-KIT-ROWS-11: targeted bench (open/scroll a person card POP + PANEL N times, recalc/layout time with vs without the rule) and, if the cost is real, a cheaper rule for the same law-10 fix (e.g. only while the card is scrolled, or z-index on the sticky header .kpstick instead of a new context per host); then kit-pop-scroll + look-family + perf again.
