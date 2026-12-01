@@ -19,7 +19,7 @@ Before / after (kit-hud-slot2.js with D's real ssSamples + a «Mong manh» varia
 Other: kit-hud-slot ALL PASS Fold+iPad; one-core-guard PASS; kit-std-scan 16 (= LIVE 16); kit-page 755 ok, 1180 h-overflow 40 = same at b1e831ce (pre-existing); story-spine-chipstate PASS on a scratch merge story-spine-b c6695fbf + this branch (Fold open/enemy/done/missed all in hud-mood).
 Shots (looked at): https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hud-slot2-fold/before-fold.png · after-fold.png · after-ipad.png · after-fold-ddata.png · after-fold-line.png
 Merging into story-spine-b: assemble.py conflicts only on the module list → LIVE list + 'jnotefix.js' after 'jktop.js', then jev3 + jss files.
-Status: KEEPER OK (keeper 13, 10:42Z) · sha sent to keeper · QUICKCHECK asked of B-QC-2 → then KIT READY FOR FOREMAN D + RV READY B-RV-8.
+Status: KEEPER OK keeper 13 (10:42Z, 11:08Z on the shot) · QC PASS B-QC-3 14:08Z (tab median +24 %/+14 % advisory inside 30 %; fit returns early on the same row key) · ★ KIT READY FOR FOREMAN D + RV READY B-RV-8 14:15Z. b-chain-rest: B-RV-8 PASS 15b4e82d (REVIEW 21 r2); test-only tip e7edda90 (keep hardening + R6 notes).
 
 ## JOB 0 — B-RV-8 REVIEW 21: b-chain-rest a66fa667 FAIL 1 + 1 check → review/b-chain-rest 15b4e82d (on B-RV-8 union 8fea0487 = LIVE cda4109c)
 1. FIXED (law 4/6): jptime ptRunner fallback was «staff by thiện cảm» with no Chủ tin gate → now ptSentList = bestSent's own filter (tin ≥ BAL.tinLv.send) + score, then her ma ma, else null. ptNoSentWhy gains «người đủ tin đang nghỉ hay đi việc, người rảnh chưa đủ tin để sai đi». Family: j21 scoutBtn/inviteBtn busy line, ptHarmX, PEND.plantsv lock show ptNoSentWhy instead of ptNoRunner.
