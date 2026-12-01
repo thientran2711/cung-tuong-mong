@@ -37,7 +37,7 @@ const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'..'));
   for(const og of OR)for(const mode of ["keep","ban"]){if(mode==="ban"&&selxHoaThan(og))continue;if(!life(og))continue;S.kcPick="cung";close();
    const L={og,mode,r0:S.origin.r||0};
    /* F4 identity: header + card row + promised ranks, before the accept */
-   try{nlCard();renderHUD();}catch(e){}const hudPre=(document.getElementById('me-r')||{}).textContent||"";const card=plain(nlCardHTML());const row=(card.match(/Vào cung ([^ ]+(?: [^ ]+)?) Tuổi/)||[])[1]||"";
+   try{nlCard();renderHUD();}catch(e){}const hudPre=(document.getElementById('me-r')||{}).textContent||"";const card=plain(nlCardHTML());const row=(card.match(/Vào cung (.{0,40}?) Tuổi/)||[])[1]||"";/* E2-TUNU-ENTRY-2: a title can be 4 words («Công chúa Cao Ly») */
    let road="";try{road=plain(kcPathHTML())}catch(e){}L.hudPre=hudPre;L.row=row;
    const prom=(road.match(/Vào cung ngay[^·]*thành: ([^·]*)/)||[])[1]||"";L.prom=prom.trim();
    const ranks=RANKS.map(x=>x.n).filter(n=>new RegExp(`(phong|hay) ${n}( |;|$)`).test(prom+" "));L.ranks=ranks;

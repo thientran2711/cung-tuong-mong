@@ -46,14 +46,16 @@
  function nsTu(){try{return typeof rankStage==="function"?rankStage(S)==="tunu":false}catch(e){return false}}
  function nsPre(p){try{if(!S||!p)return false;if(p===S)return nsTu();if(p.tuNu&&nsTu())return true;const Z=S.selx2;return !!(Z&&!Z.done&&(Z.keptV||[]).includes(p))}catch(e){return false}}
  const W=(n,f)=>{const o=window[n];if(typeof o!=="function")return;window[n]=f(o)};
- W("rkName",o=>function(p){return nsPre(p)?"Tú nữ":o.apply(this,arguments)});
- W("meRankN",o=>function(){return S&&nsPre(S)?"Tú nữ":o.apply(this,arguments)});
- W("kitTitleOf",o=>function(p){return nsPre(p)?"Tú nữ":o.apply(this,arguments)});
+ /* E2-TUNU-ENTRY-2 (MAIN 220 20:35Z): HER word = jselx selxMeWord («Tú nữ», a hòa thân princess «Công chúa <nước>»); every other girl stays «Tú nữ» */
+ const TW=p=>p===S&&typeof selxMeWord==="function"?selxMeWord():"Tú nữ";
+ W("rkName",o=>function(p){return nsPre(p)?TW(p):o.apply(this,arguments)});
+ W("meRankN",o=>function(){return S&&nsPre(S)?TW(S):o.apply(this,arguments)});
+ W("kitTitleOf",o=>function(p){return nsPre(p)?TW(p):o.apply(this,arguments)});
  /* r3 law 11 (whole group): the j61 readers that print RANKS[e.rank] themselves (k61Short plate, k61Desc «một vị <rank>», k61MaskT mask title) and the face core rkOfFace */
- W("k61Short",o=>function(e){return nsPre(e)?"Tú nữ":o.apply(this,arguments)});
+ W("k61Short",o=>function(e){return nsPre(e)?TW(e):o.apply(this,arguments)});
  W("k61Desc",o=>function(e){return nsPre(e)?"một vị tú nữ":o.apply(this,arguments)});
- W("k61MaskT",o=>function(e){return nsPre(e)?"Tú nữ":o.apply(this,arguments)});
- W("rkOfFace",o=>function(kind,p){const g=o.apply(this,arguments);try{if(kind==="consort"&&nsPre(p)&&Array.isArray(g))return [g[0],"Tú nữ"]}catch(e){}return g});
+ W("k61MaskT",o=>function(e){return nsPre(e)?TW(e):o.apply(this,arguments)});
+ W("rkOfFace",o=>function(kind,p){const g=o.apply(this,arguments);try{if(kind==="consort"&&nsPre(p)&&Array.isArray(g))return [g[0],TW(p)]}catch(e){}return g});
  /* r3: the KẾT QUẢ card / kit text titler (j63 kaTitled) put RANKS[v.rank] before every rival's name in the text («Tú nữ Tần Vân Thường hành lễ» → «Tú nữ Đáp ứng
     Tần Vân Thường») — a pre-edict girl's name is left as the line wrote it */
  W("kaTitled",o=>function(s){let P=[];try{P=(typeof rivals!=="undefined"?rivals:[]).filter(v=>v&&v.name&&String(s).includes(v.name)&&nsPre(v))}catch(e){}if(!P.length)return o.apply(this,arguments);

@@ -26,16 +26,19 @@ const OG=["tt","dtq","muoi","td","ch","thd","cn","nc","cnv"];let bad=0;const fai
   const seeSel=sel=>p.evaluate(sel=>!!__kopts('any').find(b=>b.matches(sel)&&__koptSeen(b)),sel);
   const tapOpt=i=>retry(async()=>{const h=await p.evaluateHandle(i=>__kopts().find(b=>b.dataset.m==String(i))||null,i);const el=h.asElement();if(!el)return false;const f=await p.evaluateHandle(b=>__koptFace(b),el);await realTap(f.asElement());return true});
   const shot=async n=>{await p.screenshot({path:path.join(OUT,`${dn}-${n}.png`)})};
-  for(const og of OG)for(const road of ["cung","nha"]){
+  for(const og of (process.env.B11ONLY?[]:OG))for(const road of ["cung","nha"]){/* B11ONLY=1: only the Dò hỏi part */
    const ok=await p.evaluate(([og,road])=>{for(let i=0;i<900;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(S&&S.origin&&S.origin.k===og)break}if(!S||S.origin.k!==og)return 0;if(road==="nha"&&!kcOk(og))return -1;return 1},[og,road]);
    if(ok<1){if(ok===0)console.log('skip',og,'(no life)');continue}
    /* a new life opens like a player sees it: the cover «Sửa soạn nhập cung» (its «Vào cung ngay» once the pictures are slow), the «Luân hồi» roulette («Bỏ qua»),
       then the identity card — tap through each, then the road plaque */
-   const RS=`[data-kcp="${road}"]`;let up=false,calm=0;
+   const RS=`[data-kcp="${road}"]`;let up=false,calm=0,c2=0;
    for(let k=0;k<120&&!up;k++){const cov=await p.evaluate(()=>{const v=x=>x&&x.offsetParent!==null;const g=[...document.querySelectorAll('[data-klife="go"],.krskip')].find(v);if(g){g.click();return 1}return [...document.querySelectorAll('#klife,[id^="kroul"],.kroul-ov')].some(v)?1:0});
-    if(!cov&&await seeSel(RS)){if(++calm>=4){up=true;break}}else calm=0;await p.waitForTimeout(400)}
-   if(!up){await shot(`noplaque-${og}-${road}`);fail(`${dn} ${og}: no road plaque ${road} on the identity card`);continue}
-   await tapSel(RS);for(let k=0;k<60&&!(await seeSel('[data-nl="ok"]'));k++)await p.waitForTimeout(250);await p.waitForTimeout(500);
+    if(!cov&&await seeSel(RS)){if(++calm>=4){up=true;break}}else calm=0;
+    if(!cov&&!(await seeSel(RS))&&await seeSel('[data-nl="ok"]')&&++c2>=6)break;await p.waitForTimeout(400)}
+   /* an origin with no home road (cn) has no «Con đường» section: the card holds only «Nhận thân phận» — she enters at once */
+   const noRoad=!up&&!(await p.evaluate(og=>kcOk(og),og))&&await seeSel('[data-nl="ok"]');
+   if(!up&&!noRoad){await shot(`noplaque-${og}-${road}`);fail(`${dn} ${og}: no road plaque ${road} on the identity card`);continue}
+   if(!noRoad)await tapSel(RS);for(let k=0;k<60&&!(await seeSel('[data-nl="ok"]'));k++)await p.waitForTimeout(250);await p.waitForTimeout(500);
    if(!(await p.evaluate(r=>(S.kcPick||"cung")===r,road)))fail(`${dn} ${og}: the tap on road ${road} did not pick it`);
    const pre=await hdr();const card=await p.evaluate(()=>{const plain=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();const c=plain(nlCardHTML());return{row:(c.match(/Vào cung (.{0,40}?) Tuổi/)||[])[1]||'?',ti:((document.querySelector('#modal .kpidn .kti')||{}).textContent||'').trim(),home:rankStage(S)}});
    await shot(`id-${og}-${road}`);
@@ -44,27 +47,32 @@ const OG=["tt","dtq","muoi","td","ch","thd","cn","nc","cnv"];let bad=0;const fai
    console.log(dn,og,road,'|',card.ti,'|',pre,'|',card.row,'|',post);
    if(pre!==post)fail(`${dn} ${og} ${road}: header before «${pre}» ≠ after «${post}»`);
    if(road==="cung"&&og==="nc"){const t=await p.evaluate(()=>kc2L().title);if(pre!==t||post!==t)fail(`${dn} nc cung: hòa thân header «${pre}» → «${post}», ruled «${t}» until the emperor decides (MAIN 220 20:35Z)`)}
+   if(og!=="cnv"&&card.ti&&card.ti!==pre)fail(`${dn} ${og} ${road}: the card's own title «${card.ti}» ≠ header «${pre}»`);
    if(road==="nha"&&card.row!=="Chưa vào cung")fail(`${dn} ${og} ${road}: row «Vào cung ${card.row}» (she does not enter now)`)}
   /* B11: muoi «Vào cung ngay», day 1, the door «Dò hỏi ma ma» → the tier card; three regards of the ma ma: low (nặng tells most), mid, high (nhẹ tells all → nặng dimmed) */
-  for(const [lab,ma] of [["lo",-9],["mid",0],["hi",9]]){
+  for(const [lab,ma] of [["lo",-9],["mid",0],["hi",9]])for(const t of [0,1,2]){
    const r=await p.evaluate(ma=>{for(let i=0;i<900;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(S.origin.k==="muoi")break}S.kcPick="cung";window.__bot=1;nlAccept();
     for(let n=0;n<60&&Q.length;n++){const m=Q[0];if(m.pid==="selxD"&&m.opts&&m.opts.some(o=>/^Dò hỏi/.test(o.n)))break;if(m.opts)chooseM(0);else closeModal()}
     window.__bot=0;document.querySelectorAll('[id^="kroul"],.kroul,.kroul-ov,.kbd,#klife,.kmov,#kprevov,#kg82').forEach(x=>x.remove());
-    const m=Q[0];if(!m||!m.opts)return null;S.bac=200;S.selx2.ma=ma;Q[0]=Object.assign({},m);showModal();const di=m.opts.findIndex(o=>/^Dò hỏi/.test(o.n));return {di,snap:JSON.stringify(ser())}},ma);
-   if(!r){fail(`${dn} B11 ${lab}: no day-1 free card`);continue}
-   for(const t of [0,1,2]){await p.evaluate(s=>{deser(JSON.parse(s));window.__bot=0;try{render()}catch(e){}showModal()},r.snap);await p.waitForTimeout(500);await clean();
-    if(!(await tapOpt(r.di))){fail(`${dn} B11 ${lab}: door «Dò hỏi ma ma» not on show`);break}await p.waitForTimeout(900);await clean();
-    const faces=await p.evaluate(()=>{const m=Q[0];return {t:m&&m.t,o:(m&&m.opts||[]).map((o,i)=>{const bt=__kopts().find(b=>b.dataset.m==String(i));return{n:o.n,off:!!o.off||!!(bt&&__koptOff(bt)),face:bt?__koptText(bt):'',seen:bt?__koptSeen(bt):false,y:bt?Math.round(__koptFace(bt).getBoundingClientRect().top)+':'+Math.round(__koptFace(bt).getBoundingClientRect().left):''}})}});
-    if(t===0){await shot(`b11-${lab}-tiers`);console.log(dn,'B11',lab,'tiers:',JSON.stringify(faces))}
-    const f=faces.o[t];if(!f)continue;
-    const nm=faces.o.map(x=>x.face.replace(/^.*? Được /,''));
-    if(t===2&&!f.off&&(faces.o[0].face&&!faces.o[0].off&&/kể đủ/.test(faces.o[0].face)||!faces.o[1].off&&/kể đủ/.test(faces.o[1].face)))fail(`${dn} B11 ${lab}: nặng not dimmed though a cheaper tier tells all (${nm.join(' / ')})`);
-    if(f.off){await tapOpt(t).catch(()=>{});await p.waitForTimeout(700);await shot(`b11-${lab}-t${t}-dim`);
-     const why=await p.evaluate(()=>document.body.innerText.match(/(hỏi thẳng ma ma cũng kể đủ|giúp ma ma việc vặt rồi hỏi cũng kể đủ|thiếu \d+ bạc|ma ma kín miệng)[^\n]*/));console.log(dn,'B11',lab,'tier',t,'DIMMED',why&&why[0]);continue}
-    const know0=await p.evaluate(()=>{const Z=S.selx2;return JSON.stringify([Z.know||{},Z.knowT||{}])});
-    await tapOpt(t);await p.waitForTimeout(1600);
-    const res=await p.evaluate(()=>{const c=[...document.querySelectorAll('.kres,.kresc,#rcard,#rtoast,.kitres,[class*="kres"]')].filter(x=>x.offsetParent!==null).map(x=>x.innerText).join(' || ');const Z=S.selx2;return{c:c.replace(/\s+/g,' ').slice(0,400),k:JSON.stringify([Z.know||{},Z.knowT||{}])}});
-    await shot(`b11-${lab}-t${t}-res`);console.log(dn,'B11',lab,'tier',t,'RESULT',res.c);
-    if(res.k!==know0&&!/Ma ma (kể|chỉ nói|dặn)/.test(res.c))fail(`${dn} B11 ${lab} tier ${t}: she learnt something but the result card does not name it («${res.c.slice(0,120)}»)`)}}
+    const m=Q[0];if(!m||!m.opts)return null;S.bac=200;S.selx2.ma=ma;try{render()}catch(e){}showModal();return {di:m.opts.findIndex(o=>/^Dò hỏi/.test(o.n)),t:m.t}},ma);
+   if(!r||r.di<0){fail(`${dn} B11 ${lab}: no day-1 free card`);continue}
+   /* a kit motion scene (the gate «Vào Tuyển chọn» → «Vào điện») or a scene line may play before the card: watch it, tap it on like a player (selx-flow does the same) */
+   await p.waitForTimeout(900);for(let k=0;k<40;k++){if(await p.evaluate(di=>!!__kopts().find(b=>b.dataset.m==String(di)&&__koptSeen(b))&&!document.querySelector('.kmov:not(.km-out),.kscn'),r.di))break;
+    await clearCover();const mv=await p.$('.kmov:not(.km-out)');if(mv){await p.waitForTimeout(1200);const bt=await p.$('.kmov:not(.km-out) button');if(bt&&await bt.isVisible())await bt.click().catch(()=>{});else await mv.click().catch(()=>{})}
+    else{const sc=await p.$('.kscn');if(sc)await sc.click().catch(()=>{})}await p.waitForTimeout(600)}
+   if(!(await tapOpt(r.di))){await shot(`b11-${lab}-nodoor`);fail(`${dn} B11 ${lab}: door «Dò hỏi ma ma» not on show`);continue}await p.waitForTimeout(900);
+   const faces=await p.evaluate(()=>{const m=Q[0];return {t:m&&m.t,o:(m&&m.opts||[]).map((o,i)=>{const bt=__kopts().find(b=>b.dataset.m==String(i));const fc=bt&&__koptFace(bt);const rc=fc&&fc.getBoundingClientRect();return{n:o.n,off:!!o.off||!!(bt&&__koptOff(bt)),face:bt?__koptText(bt):'',seen:bt?__koptSeen(bt):false,x:rc?Math.round(rc.left):-1}})}});
+   if(t===0){await shot(`b11-${lab}-tiers`);console.log(dn,'B11',lab,'tiers:',JSON.stringify(faces));
+    const order=faces.o.slice().sort((a,b)=>a.x-b.x).map(x=>x.n.replace(/ · .*/,'').slice(0,12)+(x.off?'(mờ)':''));console.log(dn,'B11',lab,'on-screen order L→R:',order.join(' | '))}
+   const f=faces.o[t];if(!f)continue;
+   if(t===2&&!f.off&&faces.o.slice(0,2).some(x=>!x.off&&/kể đủ/.test(x.face)))fail(`${dn} B11 ${lab}: nặng not dimmed though a cheaper tier tells all`);
+   if(f.off){await tapOpt(t).catch(()=>{});await p.waitForTimeout(700);await shot(`b11-${lab}-t${t}-dim`);
+    const why=await p.evaluate(t=>{const o=Q[0]&&Q[0].opts[t];return o&&o.off?o.off.why+(o.off.when?' · '+o.off.when:''):''},t);const shown=await p.evaluate(w=>!!w&&document.body.innerText.includes(w.split(' · ')[0]),why);
+    console.log(dn,'B11',lab,'tier',t,'DIMMED',why,'| reason on screen after the tap:',shown);if(!why)fail(`${dn} B11 ${lab} tier ${t}: dimmed with no reason`);continue}
+   const know0=await p.evaluate(()=>{const Z=S.selx2;return JSON.stringify([Z.know||{},Z.knowT||{}])});
+   await tapOpt(t);await p.waitForTimeout(1800);
+   const res=await p.evaluate(()=>{const v=x=>x&&x.offsetParent!==null;const bt=document.body.innerText;const mm=bt.match(/(KẾT QUẢ|THÀNH|HỎNG)\s*Dò hỏi ma ma[\s\S]{0,500}?Tiếp/);const c=mm?mm[0]:'';const Z=S.selx2;return{c:c.replace(/\s+/g,' ').slice(0,500),k:JSON.stringify([Z.know||{},Z.knowT||{}])}});
+   await shot(`b11-${lab}-t${t}-res`);console.log(dn,'B11',lab,'tier',t,'RESULT',res.c);
+   if(res.k!==know0&&!/Ma ma (kể|chỉ nói|dặn)/.test(res.c))fail(`${dn} B11 ${lab} tier ${t}: she learnt something but the result card does not name it («${res.c.slice(0,160)}»)`)}
   console.log(dn,'errors',errs.length,errs.slice(0,3));if(errs.length)bad++;await ctx.close()}
  await b.close();console.log(bad?`FAIL ${bad}`:'PASS');process.exit(bad?1:0)})();
