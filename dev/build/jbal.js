@@ -136,15 +136,14 @@ Object.assign(BAL,{route:{
  ngWin:{sung:8,danh:5} /* the blood mixes: she is cleared */,
  ngDeath:50 /* roll: blood test lost (her or an NPC mother) = death (else cold palace) */,
  npcAlum:25 /* roll: an NPC mother (Tâm cơ under 55) puts alum in the bowl */,
- npcOil:40 /* roll: a hostile framer puts oil in an NPC mother's bowl */,
  demandWin:{danh:5,th:5} /* she demands a rival's blood test and the blood does not mix */,
  demandFail:{sung:-10,danh:-8} /* she demands a rival's blood test and the blood mixes (false accusation) */,
  frame:{bac:-50,duc:-10} /* cost: have oil dropped in the rival's bowl */,
  alum:{bac:-20,duc:-4} /* cost: slip alum into her own bowl */,
  spy:{suc:-5} /* cost: spy on the accuser's bowl */,
- frameOil:70 /* roll: a rival framing her innocent child uses oil */,
- ngAuto:{tf:2,ok:.6} /* E2-ROLL-PCT (law 1 + law 4): % a month that a foe forces the blood test on a not-yet-tested child aged 2+ (hers: jroute rtMonth frame) / 3+ (an NPC mother's:
-   rtNpcMonth) — the SAME odds both ways; tf = a lover's child, ok = an innocent one (a foe still needed: Xảo quyệt + hates the mother). Was typed: hers 2 / .6, NPC 1 / .15 */,
+ frameOil:70 /* roll: a foe forcing the blood test on an innocent child (hers or an NPC mother's: jroute rtNgFoeTry, E2-BLOOD-PARITY one rule; was npcOil 40 on the NPC side) uses oil */,
+ ngAuto:{tf:2,ok:.6} /* E2-ROLL-PCT (law 1 + law 4): % a month that a foe forces the blood test on a not-yet-tested child (age, foe and gate: BAL.ngh.foe, one rule rtNgFoeTry for her and every NPC mother —
+   E2-BLOOD-PARITY) — the SAME odds both ways; tf = a lover's child, ok = an innocent one (a foe is always needed). Was typed: hers 2 / .6, NPC 1 / .15 */,
  npcNun:.8 /* % a month: a consort out of favour (out, no child, Sủng < 10) asks to take the veil (rtNpcMonth; was typed) */,
  heatW:[15,35,60,80] /* Lời ra tiếng vào: the cut points of its words (rtHeatW: Yên ắng < [0] ≤ Có kẻ xì xào < [1] … ≥ [3] Sắp vỡ lở) (review/one-core-arcs) */,
  seen:{rel:5} /* a rival who sees her with the man but likes her (thiện cảm ≥ aff) keeps quiet; thiện cảm +rel */,
