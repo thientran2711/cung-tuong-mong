@@ -1198,3 +1198,4 @@ EV-FACE-RESCAN-4 (scheme Bạc face vs jecon real price; -3 handed over) | revie
 EV-FACE-B-FIX (RV-D-25 FAIL 2: tai mắt tell oán + Cài tai mắt/Mua chuộc family; rebase onto be480ae9) | review/ev-face-rescan-b | session_01964izDWRahQ4UdJTTWarmL (opus, Foreman D c5) | RUNNING | 01/12 16:54Z
 F-RV9 (review f-psync 8adb1225, BIG) | reports/F-RV9.md | session_01UV1Szm9t32V394pdADSLQ8 (opus, FOREMAN F c3) | RUNNING | 01/12 17:05Z
 F-RV10 (review f-pfig f6686b07) | reports/F-RV10.md | session_01UV1SzhaEe5jetFXgJWRRPr (sonnet, FOREMAN F c3) | RUNNING | 01/12 17:10Z
+EV-FACE-C-FIX (RV-D-26 FAIL 3: sab Kèm row, j70 Bày mưu Đức, Giật y phục double take + ownDuc roads) | review/ev-face-rescan-c | session_01964izGSYWFCuks8GjfW1UE (opus, Foreman D c5) | RUNNING | 01/12 17:08Z
