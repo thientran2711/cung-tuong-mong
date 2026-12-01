@@ -38,14 +38,18 @@ function selxMaMa(){try{const m=elderBy("gt");return m?staffFace(m):null}catch(e
 function selxWho(v){try{return v===S?pMe():pv(v)}catch(e){return null}}
 function selxSo(id){const L=(BAL.selx.lodge.so||[]);const x=L.find(s=>s[0]===id);return x?x[1]:id===BAL.selx.lodge.sanh[0]?BAL.selx.lodge.sanh[1]:""}
 /* ---- the day clock: Z.kh = khắc left today; the buổi is the khắc spent / BAL.time.khac ---- */
-function selxSpend(n){const Z=S.selx2;Z.kh=Math.max(0,(Z.kh==null?selxDayK():Z.kh)-Math.max(0,n|0))}
+/* F-PSYNC B12: the top bar mirrors this clock (j76 hudClock → selxClock), so it is redrawn whenever the day's khắc change and on every beat card */
+function selxHudSync(){try{if(S&&typeof renderHUD==="function"&&document.querySelector("#game > header.hud"))renderHUD()}catch(e){}}
+function selxSpend(n){const Z=S.selx2;Z.kh=Math.max(0,(Z.kh==null?selxDayK():Z.kh)-Math.max(0,n|0));selxHudSync()}
 function selxBuoi(){const Z=S.selx2;return Math.min(B4L,Math.floor((selxDayK()-(Z.kh==null?selxDayK():Z.kh))/BAL.time.khac))}
+/* F-PSYNC B12: the selection day's clock for the top bar (j76 hudClock; not selxClock below = the tuần step): its buổi = selxBuoi(); khắc left in that buổi (tối = the khắc left in the day) */
+function selxHudClock(){if(!selxDaysOn())return null;const Z=S.selx2,K=BAL.time.khac,D=selxDayK(),sp=D-(Z.kh==null?D:Z.kh),b=selxBuoi();return{b,left:Math.max(0,Math.min(K,b<B4L?K-(sp-b*K):(Z.kh==null?K:Z.kh)))}}
 function selxHead(){const Z=S.selx2;return `<p><small>${selxDayTitle(Z.days)} · ${BUOI[selxBuoi()]} · còn ${selxNumW(Z.kh)} khắc</small></p>`}
 function selxEvening(){return S.selx2.kh<=BAL.time.khac}
 /* ---- a beat = one kit modal card; the option's go pushes the next beat ---- */
 /* SELSCENE-18 (BIG rv FAIL 1) → SELSCENE-19 (law 14, one rule): the selection days are no danger — the kit's ONE «not a danger» rule (j11 kitNoDanger, KIT §93.x prefixes selx* / kc2Sel)
    keeps the red wash, the heartbeat and the tension music off every day card, saved or not; the old per-card flag selxCalm is gone. */
-function selxCard(t,h,opts,who){if(S.selx2&&S.selx2.days===2&&typeof selxBare==="function")opts=selxBare(opts);/* RV-SELX13 6: the whole ceremony day (Điện tuyển: dress, sân chờ acts + drama, hall, tests) = KIT §93.7 bare cards */const m={t,h:selxHead()+h,opts,who:who||null,pid:"selxD",pp:{}};Q.unshift(m);return m}
+function selxCard(t,h,opts,who){if(S.selx2&&S.selx2.days===2&&typeof selxBare==="function")opts=selxBare(opts);/* RV-SELX13 6: the whole ceremony day (Điện tuyển: dress, sân chờ acts + drama, hall, tests) = KIT §93.7 bare cards */const m={t,h:selxHead()+h,opts,who:who||null,pid:"selxD",pp:{}};Q.unshift(m);selxHudSync();return m}
 /* every selx option snapshots the ma ma's regard (Z.ma) before it runs, so its result card can show that change (law 3: an act whose gain is the ma ma's regard never reads «không đổi chỉ số») */
 let SELX_B=null;
 /* the option hint (kit option card rows): k khắc it costs (kit «N khắc» Tốn item, like every act card) + what it gains (law 3: every option gains something) + what may come with it */
