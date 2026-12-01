@@ -15,7 +15,10 @@ let window_RK=0;const {chromium}=require('./lib/dlgs-off').pw('off');/* checks c
     const figs=[...d.querySelectorAll('.kstg-fig')].map(f=>f.classList.contains('kstg-me')?'me':'sp');
     return {pid:m.pid||'',kind,nopt:o?[...o.children].filter(c=>c.tagName==='BUTTON').length:0,ncard:o?[...o.children].filter(c=>c.matches&&c.matches('button.ka.kopt')).length:0,part:hand?'hand':pick?'pick':nopt?'list':'none',talk,figs:figs.join('+'),stage:d.classList.contains('kstage')}});
    if(!a)return;Object.assign(a,await p.evaluate(()=>{const m=Q[0]||{};const vis=__kopts().filter(c=>__koptSeen(c));const nm=vis.map(c=>__koptName(c));const ci=typeof kitCancelIx==='function'?kitCancelIx(m):-1;
-     const DEC=/^(Thôi|Không|Bỏ qua|Để sau|Mặc kệ|Từ chối|Khéo từ chối|Cáo bệnh|Lánh|Gác lại|Im lặng|Làm ngơ|Giữ|Chưa)/;return {cards:nm,ncard:vis.length,cancel:ci>=0?(m.opts[ci]||{}).n:'',decl:nm.filter(t=>DEC.test(t)),title:m.t||''}}));
+     const DEC=/^(Thôi|Không|Bỏ qua|Để sau|Mặc kệ|Từ chối|Khéo từ chối|Cáo bệnh|Lánh|Gác lại|Im lặng|Làm ngơ|Giữ|Chưa)/;/* E2-W10-FIX (RV-E2-47, law 2 + law 3, law 11 family): same-tier duplicates (two «· vừa» cards in one frame) and a Tốn piece printed in the Được row */
+     const T={};for(const t of nm){const r=/·\s*(nhẹ|vừa|nặng)\s*$/.exec(t);if(r)T[r[1]]=(T[r[1]]||0)+1}const tierDup=Object.keys(T).filter(k=>T[k]>1).map(k=>k+'×'+T[k]);
+     const gainLoss=[];for(const c of vis){const its=[...c.querySelectorAll('.kr-ton .ef.kton-it')].map(e=>e.textContent.trim()).filter(Boolean);const du=[...c.querySelectorAll('.kr-duoc .krv,.kr-thanh .ef.g')].map(e=>e.textContent).join(' ');for(const it of its)if(du.includes(it))gainLoss.push(__koptName(c)+' → Được «'+it+'»')}
+     return {cards:nm,ncard:vis.length,cancel:ci>=0?(m.opts[ci]||{}).n:'',decl:nm.filter(t=>DEC.test(t)),title:m.t||'',tierDup,gainLoss}}));
    a.name=name;a.dev=dev;a.rank=window_RK;a.decide1=a.ncard===1&&!a.decl.length?1:0;ALL.push(a)};
   const close=()=>p.evaluate(()=>{try{if(typeof kitPick!=='undefined')kitPick.close()}catch(e){}Q.length=0;document.getElementById('modal').hidden=true});
   const ids=await p.evaluate(()=>Object.keys(PEND));await p.evaluate(()=>{window.__covSnap0=JSON.stringify(ser())});
@@ -31,4 +34,5 @@ let window_RK=0;const {chromium}=require('./lib/dlgs-off').pw('off');/* checks c
   for(const [nm,js] of B){await p.evaluate(()=>{try{deser(JSON.parse(window.__covSnap))}catch(e){}Q.length=0});await p.evaluate(js).catch(()=>{});await probe(nm);await close()}
   }
   await ctx.close()}
- await b.close();if(OUT)fs.writeFileSync(OUT,JSON.stringify(ALL,null,1));const bad=ALL.filter(o=>o.decide1);const u={};for(const o of bad){const k=o.name+' | «'+o.title+'» | card «'+o.cards[0]+'» | ✕='+(o.cancel||'none');u[k]=1}console.log('PROBED',ALL.length,'DECIDE-1 (one card, no decline card)',Object.keys(u).length);for(const k of Object.keys(u))console.log(' ',k);process.exit(0)})();
+ await b.close();if(OUT)fs.writeFileSync(OUT,JSON.stringify(ALL,null,1));const bad=ALL.filter(o=>o.decide1);const u={};for(const o of bad){const k=o.name+' | «'+o.title+'» | card «'+o.cards[0]+'» | ✕='+(o.cancel||'none');u[k]=1}console.log('PROBED',ALL.length,'DECIDE-1 (one card, no decline card)',Object.keys(u).length);for(const k of Object.keys(u))console.log(' ',k);const td={},gl={};for(const o of ALL){if(o.tierDup&&o.tierDup.length)td[o.name+' | «'+o.title+'» | '+o.tierDup.join(',')+' | '+o.cards.join(' / ')]=1;for(const g of (o.gainLoss||[]))gl[o.name+' | '+g]=1}
+ console.log('SAME-TIER DUP frames',Object.keys(td).length);for(const k of Object.keys(td))console.log(' ',k);console.log('TON-PIECE-IN-DUOC',Object.keys(gl).length);for(const k of Object.keys(gl))console.log(' ',k);process.exit(0)})();
