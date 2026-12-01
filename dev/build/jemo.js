@@ -38,7 +38,7 @@ function emoRes(p){if(!p)return null;if(p.__kp)p=p.__kp;if(p.kind&&!p.name&&type
 function emoTH(){S.thO=S.thO||{};return S.thO}
 function emoKey(p){if(!p)return"";if(p===S)return"me";if(S.emp&&p===S.emp)return"emp";if(p===S.thO)return"th";if(p.id!=null)return String(p.id);if(p.sid!=null)return"s"+p.sid;return emoRegKey(p)}
 /* r1 fix (review/kit-figure-mood): people with no id / sid (maid, ma ma, any NPC) get a registered key, so the tap on their seal resolves in emoByKey (it was a silent dead tap) */
-const EMOX=new Map(),EMOXK=new WeakMap();let EMOXN=0;function emoRegKey(p){let k=EMOXK.get(p);if(!k){k="x"+(++EMOXN);EMOXK.set(p,k)}EMOX.set(k,p);if(EMOX.size>600)EMOX.delete(EMOX.keys().next().value);return k}
+const EMOX=new Map(),EMOXK=new WeakMap();let EMOXN=0;try{if(typeof lifeStore==="function")lifeStore("EMOX emotion-card key -> person + __emoHalf / __nsnap (her half-mood memory, her night snapshot)",()=>{EMOX.clear();window.__emoHalf=null;window.__nsnap=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */function emoRegKey(p){let k=EMOXK.get(p);if(!k){k="x"+(++EMOXN);EMOXK.set(p,k)}EMOX.set(k,p);if(EMOX.size>600)EMOX.delete(EMOX.keys().next().value);return k}
 function emoByKey(k){if(k==="me")return S;if(k==="emp")return S.emp;if(k==="th")return emoTH();const v=(rivals||[]).find(x=>String(x.id)===String(k));if(v)return v;
  if(/^s\d+$/.test(k)){try{const q=allServ().find(s=>"s"+s.sid===k);if(q)return q}catch(e){}}
  const m=(S.men||[]).find(x=>String(x.id)===String(k));if(m)return m;return EMOX.get(String(k))||null}

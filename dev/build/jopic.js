@@ -609,7 +609,7 @@ try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§6.2k",title:"Dò
    open the Dư đồ with the place pulsing). how = {who: person object | name, where: place key | name, hours: text, cost: text, note: text, go: fn, goK: khắc, map: fn («Xem Dư đồ»),
    here: she already stands at `where` (row «Ở đâu» says so), goN / goX: the button's own name and result line when «go» is not a walk (F-TUT, law 3)}.
    The data comes from the caller (the goal list knows its target); the kit only draws it. One look everywhere (.kglink), registry by id (no inline code). */
-const KGL=window.KGL=window.KGL||{n:0,m:{}};
+const KGL=window.KGL=window.KGL||{n:0,m:{}};try{if(typeof lifeStore==="function")lifeStore("KGL.m link id -> how (people of that life)",()=>{KGL.m={}})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 /* F-TUT: ids carry a per-page-load stamp, so a card restored from the sổ (its html keeps the OLD ids) never hits another link's entry;
    a link whose entry is gone (registry is memory-only) is rebuilt from its own words by the caller's hook window.kitGoalLinkMiss(el) */
 KGL.s=KGL.s||Math.random().toString(36).slice(2,6);
