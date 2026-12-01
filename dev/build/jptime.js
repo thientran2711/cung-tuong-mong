@@ -115,16 +115,19 @@ function ptMine(){return ptZ().filter(a=>a.by==="me"&&!a.back)}
    jptime keeps only the READER API (PTIME.away / news / mine / orders / ordWhen / answer / waitOk / wait). It registers the kit status icon "tin"
    ONLY when MAIN's jerr (errIcon) is not in the build, ONCE at boot (never on render), so it can never overwrite MAIN's panel. The fallback panel
    is a kit info panel spec (kitPanel facts + opts, §77.1 / §9), the same shape as jerr's errPanel. */
+/* the deadline's words (law 3, RV-E2-60 item 2 sweep): what really happens = «Từ chối» with ITS cost (OD L1916), the cost in the words of its card row
+   (jsummon smLateCost, cached on the order); one source for the 信 panel, the jerr tin panel and the once-card */
+function ptLateTxt(o){let c="";try{if(o&&typeof smLateCost==="function"&&typeof smOn==="function"&&smOn()){if(o.lateC==null)o.lateC=smLateCost(o)||"";c=o.lateC}}catch(e){}return `quá hạn coi như Từ chối${c?` (${c})`:""}`}
 function ptOrdN(){return S&&Array.isArray(S.ordQ)?S.ordQ.length:0}
 /* jerr runs inside an IIFE (errIcon is private): its exported state window.ERR marks it in the build */
 function ptErrOwn(){try{return typeof errIcon==="function"||!!(window.ERR&&typeof window.ERR==="object")||(!ptIconSet&&typeof kitStatusIcon!=="undefined"&&typeof kitStatusIcon.has==="function"&&kitStatusIcon.has("tin"))}catch(e){return false}}
 function ptPanel(){const N=ptNews(),W=ptMine();const facts=[];const OQ=S&&Array.isArray(S.ordQ)?S.ordQ.slice():[];let subj=null;
- for(const o of OQ)facts.push(`${o.byNm} ${ptOrdIs(o)?"có lệnh cho ngươi":"có lời nhờ"}${o.title&&!/^Lệnh của /.test(o.title)?": "+o.title:""}, trả lời trước ${ptWhen(o.due)}; quá hạn coi như từ chối.`);
+ for(const o of OQ)facts.push(`${o.byNm} ${ptOrdIs(o)?"có lệnh cho ngươi":"có lời nhờ"}${o.title&&!/^Lệnh của /.test(o.title)?": "+o.title:""}, trả lời trước ${ptWhen(o.due)}; ${ptLateTxt(o)}.`);
  for(const a of N){const r=a.rep||{},pp=ptPerson(a.a||{});if(!subj)subj=pp;ptRepRows(r,a.nm,pp,!!pp&&pp===subj).forEach(x=>facts.push(x));a.read=1}
  for(const a of W){if(!subj)subj=ptPerson(a.a||{});facts.push(`${a.nm} đang ${a.lbl||"đi việc"} · về ${ptWhen(a.due)}.`)}
  if(!facts.length)facts.push("Không có ai đang đi việc.");
  if(!subj&&OQ.length)try{subj=typeof isSrv==="function"&&isSrv()?srvM():null}catch(e){}
- const opts=OQ.map(o=>({n:ptOrdIs(o)?"Nghe lệnh":"Xem lời nhờ",x:`kèm: trả lời trước ${ptWhen(o.due)}, quá hạn coi như từ chối`,fx:{},go:()=>{setTimeout(()=>ptOrdOpen(o),0)}}));
+ const opts=OQ.map(o=>({n:ptOrdIs(o)?"Nghe lệnh":"Xem lời nhờ",x:`kèm: trả lời trước ${ptWhen(o.due)}, ${ptLateTxt(o)}`,fx:{},go:()=>{setTimeout(()=>ptOrdOpen(o),0)}}));
  if(ptWaitOk()){const K=ptNext();opts.push({n:"Đợi tin",x:`tốn: ${Math.max(1,K-ptNow())} khắc (ngồi chờ đến ${ptWhen(K)}) · thành: biết tin khi người được sai trở về`,fx:{},go:()=>{setTimeout(()=>ptWait(),0)}})}
  const sp={title:OQ.length?"Lệnh và tin chờ":"Tin chờ người sai đi",facts,opts};
  /* the subject = the person the panel is about (away / back / the master who gave the order), never an unrelated figure */
@@ -172,11 +175,24 @@ function ptPid(s,owner){if(!s)return null;if(s.sid!=null)return"s"+s.sid;const o
 function ptPerson(a){if(!a)return null;if(a.sid!=null){for(const s of S.staff||[])if(s&&s.sid===a.sid)return s;return null}return S.maid||null}
 function ptFree(s,owner){const id=ptPid(s,owner);return !!s&&!ptBusy(id)}
 /* the person she sends for a task with no named servant (đưa lời mời, dò nơi ở, …): her runner (jhc), else the best free servant, else her maid */
-function ptRunner(){try{const b=bestSent(S);if(b&&ptFree(b))return b}catch(e){}if(S.maid&&S.maid.name&&ptFree(S.maid))return S.maid;return null}
+/* B-CHAIN-2 rest (Foreman B c4 01/12, whole group of the auto-picks; real-world law): the runner is taken only from those free in the day
+   record NOW — not on her rest turn / asleep / on the night watch, not away on her own errand or a deed (j95s j95sBusy). Was: only «not already
+   sent» (ptBusy), so ~7 % of sends took a maid whose record row said «đến lượt nghỉ của nàng». Order kept: her best messenger, her ma ma, then
+   the others of her people by thiện cảm. No record (co-op, j95 off): as before. */
+function ptRestOK(s){try{if(typeof j95on!=="function"||!j95on()||!S.roster||typeof j95kh!=="function")return true;const e=S.roster.P[ptPid(s)];const x=e&&e[j95kh()];if(!x)return true;
+ const a=x[1]||"";return !(a==="shift"||a==="sleep"||a==="nightw"||(typeof j95sBusy==="function"&&j95sBusy(x)))}catch(e){return true}}
+/* B-RV-8 REVIEW 21 (law 4/6): the fallback is the NEXT one of bestSent's own list — the same Chủ tin gate (jtin BAL.tinLv.send) and the same
+   score (thiện cảm + tin/2 + sharp) — never an untrusted servant; then her ma ma; else nobody (callers show ptNoSentWhy). */
+function ptSentList(){const t=typeof tinOf==="function"?tinOf:()=>Infinity;const L=(S.staff||[]).filter(s=>s&&!s.out&&!s.spyFor&&t(s)>=BAL.tinLv.send);
+ const sc=s=>(s.loyal||0)+(t(s)===Infinity?0:t(s))/2+(typeof nq==="function"?nq(s,"sharp",BAL.net.k.spySharp):0);return L.sort((a,b)=>sc(b)-sc(a))}
+function ptRunner(){const ok=s=>!!s&&ptFree(s)&&ptRestOK(s);try{const b=bestSent(S);if(ok(b))return b}catch(e){}
+ try{const o=ptSentList().filter(ok);if(o.length)return o[0]}catch(e){}if(S.maid&&S.maid.name&&ok(S.maid))return S.maid;return null}
 function ptNoRunner(){return"không còn ai rảnh để sai (người hầu đang đi việc)"}
 /* live-bugs-2711: the TRUE reason no servant can be sent (bestSent null): none in her household / none trusted enough to send (jtin BAL.tinLv.send) / all out on errands */
 function ptNoSentWhy(){try{const L=(S.staff||[]).filter(s=>s&&!s.spyFor);if(!L.length)return"trong cung chưa có người hầu nào để sai";
- if(typeof tinOf==="function"&&!L.some(s=>tinOf(s)>=BAL.tinLv.send))return"chưa có người hầu nào đủ tin để sai đi";}catch(e){}return ptNoRunner()}
+ if(typeof tinOf==="function"&&!L.some(s=>tinOf(s)>=BAL.tinLv.send))return"chưa có người hầu nào đủ tin để sai đi";
+ /* B-RV-8 REVIEW 21: the trusted ones are resting / out, only servants not trusted enough are free */
+ const ok=s=>ptFree(s)&&ptRestOK(s);if(typeof tinOf==="function"&&L.some(s=>!s.out&&ok(s)&&tinOf(s)<BAL.tinLv.send))return"người đủ tin đang nghỉ hay đi việc, người rảnh chưa đủ tin để sai đi";}catch(e){}return ptNoRunner()}
 /* ---- busy servants are never picked to be sent (her runner, NPC mistresses too: two-way) ---- */
 (function(){try{if(typeof bestSent!=="function")return;const b0=bestSent;bestSent=function(p){const r=b0.apply(this,arguments);try{if(!ptOn()||!r||!p)return r;if(!ptBusy(ptPid(r,p)))return r;
   const L=(p.staff||[]).filter(s=>s&&s!==r&&!s.spyFor&&!ptBusy(ptPid(s,p))&&(typeof tinOf!=="function"||tinOf(s)>=BAL.tinLv.send)/* servant-trust: the Chủ tin gate */);if(!L.length)return null;return L.sort((a,b)=>(b.loyal||0)-(a.loyal||0))[0]}catch(e){return r}}}catch(e){ptErr("bestSent",e)}})();
@@ -302,7 +318,7 @@ try{ptNpcWire()}catch(e){ptErr("npcWire",e)}
 /* ---- 6. deeds on a consort done by a SENT servant (j8 doAct: not together → "phải sai người đi", j9 actCtx / bestSent) ---- */
 function ptHarmSent(v,k){try{return ptOn()&&!!v&&v!==S&&!!ACT[k]&&k!=="plant"&&k!=="gift"&&!together(S,v)&&!ACT_NOSEND.includes(k)}catch(e){return false}}
 function harmK(v,k){return ptHarmSent(v,k)&&bestSent(S)?ptRow("harm").o:BAL.time.cost.harm}
-function ptHarmX(v,k){if(!ptHarmSent(v,k))return"";const s=bestSent(S);return s?` · ${ptWaitTxt("harm")} (sai ${s.name})`:` · ${ptNoRunner()}`}
+function ptHarmX(v,k){if(!ptHarmSent(v,k))return"";const s=bestSent(S);return s?` · ${ptWaitTxt("harm")} (sai ${s.name})`:` · ${ptNoSentWhy()}`}/* B-RV-8 R21 family: the true reason */
 function ptHarmSend(v,k,fz){if(!ptHarmSent(v,k))return false;const s=bestSent(S);if(!s)return false;
  ptSend({who:ptPid(s),nm:s.name,kind:"harm",place:palaceOf(v),tgt:"v"+v.id,a:{v:v.id,k,sid:s.sid},fz:null,lbl:`đi ${String(ACT[k].n||"làm việc").toLowerCase()} ${v.name}`});
  const a=ptZ()[ptZ().length-1];if(a)a.a.fz=fz;return true}
@@ -417,9 +433,9 @@ function ptErrGo(er,kind,half){er.acc=1;S.srv.sent={k:er.k,n:er.n,until:bid(),do
 function ptErrCard(){if(!isSrv()||!S.srv)return null;const er=S.srv.err;if(!er||er.none||er.acc)return null;const m=srvM();if(!m)return null;const kind=ptErrKind(er),X=BAL.eff.j42.srvErrandDone_2,P=BAL.ptime;
  const nv=er.v!=null?` · ${m.name} thêm thân với người nhận quà`:"";
  return{t:`<p>${m.name} sai ngươi: ${er.n}.</p><p class="past">Việc vô hại, không có gì để mách lẻo.</p>`,who:pv(m),o:[
-  {n:"Giúp hết lòng",fx:{},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,0)),go:()=>ptErrGo(er,kind,0)},
-  {n:"Giúp qua loa",fx:{tin:-P.errHalfTin},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,1)),go:()=>ptErrGo(er,kind,1)},
-  {n:"Từ chối",fx:{tin:-P.errRefuse},x:"không tốn khắc",go:()=>{er.none=1;log(`Ngươi thoái thác việc ${m.name} sai.`)}}]}}
+  {n:"Giúp hết lòng",rs:0,fx:{},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,0)),go:()=>ptErrGo(er,kind,0)},
+  {n:"Giúp qua loa",rs:1,fx:{tin:-P.errHalfTin},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,1)),go:()=>ptErrGo(er,kind,1)},
+  {n:"Từ chối",rs:2,fx:{tin:-P.errRefuse},x:"không tốn khắc",go:()=>{er.none=1;log(`Ngươi thoái thác việc ${m.name} sai.`)}}]}}
 function ptErrFrame(){if(!ptOn()||!isSrv()||!S.srv||S.dead)return false;const er=S.srv.err;if(!er||er.none||er.acc||er.pop)return false;const m=srvM();if(!m)return false;er.pop=1;return !!ptOrdAdd("err",{},"Việc chủ sai",m)}
 (function(){try{if(typeof srvCards!=="function")return;const s0=srvCards;srvCards=function(){const X=s0.apply(this,arguments);try{if(ptOn()&&S.srv&&S.srv.err&&!S.srv.err.none&&!S.srv.err.acc){ptErrFrame();
    /* E2-SIMPLIFY-B (law 2 «NO MULTI-STEP CHAINS», «no extra confirm after picking»): the Phận sự row IS her answer «Giúp hết lòng» — ONE tap = walk + the errand
@@ -531,7 +547,7 @@ ptReg("npc70",a=>{const p=(j70().pl||[]).find(x=>x&&x.id===a.a.pid);if(!p||p.st!
 /* ---- 19. Cài người hầu vào cung khác (j10 PEND.plantsv; FAIL 7 item 5: BAL.ptime.kinds.bribe made true): her servant walks over to the other
    palace (away n khắc, ledger); Nội vụ phủ places her there at the due khắc with plantServ's own odds / bạc / evidence (the same servant). ---- */
 (function(){try{const b0=PEND.plantsv;if(!b0)return;PEND.plantsv=function(pp){const d=b0.apply(this,arguments);try{if(!d||!ptOn()||PT.landing)return d;const s=bestSent(S);
-  d.o=(d.o||[]).map(o=>{if(!o||!o.kgt||typeof o.go!=="function")return o;const v=o.kgt;if(!s)return Object.assign({},o,{lock:true,x:ptNoRunner(),go:()=>{}});
+  d.o=(d.o||[]).map(o=>{if(!o||!o.kgt||typeof o.go!=="function")return o;const v=o.kgt;if(!s)return Object.assign({},o,{lock:true,x:ptNoSentWhy(),go:()=>{}});
    return Object.assign({},o,{x:ptX("bribe",`${s.name} đi · ${o.x}`),go:()=>{if(S.bac<BAL.house.plantBac){log(`Không đủ ${BAL.house.plantBac} bạc để lo lót Nội vụ phủ.`);return}
     ptSend({who:ptPid(s),nm:s.name,kind:"bribe",place:palaceOf(v),tgt:"v"+v.id,a:{v:v.id,sid:s.sid},lbl:`sang cung ${v.name} làm tai mắt`});spend(ptRow("bribe").o)}})});
   d.t=(d.t||"")+(s?`<p class="past">${s.name} đi · tốn ${ptRow("bribe").o} khắc, ${ptWaitTxt("bribe")}</p>`:"")}catch(e){ptErr("plantsv",e)}return d}}catch(e){ptErr("plantsv wire",e)}})();

@@ -2163,6 +2163,7 @@ Object.assign(BAL,{ptime:{on:1,kinds:{
  repMax:8,          /* the most unread reports of hers kept behind the «tin» icon (older ones count as read) */
  taskMin:1,         /* FAIL 4 item 2 (law 3): the least khắc «Giúp qua loa» (any receiver answer that does the deed) costs her; hết lòng is always one more (jptime ptRecvN) */
  ansK:2,            /* an order to her (maid road) waits as a notice; unanswered after ansK khắc = «Từ chối» with its cost (OD 18/11 ~21:15Z) */
+ seeK:1,            /* RV-E2-65 (FOREMAN E2 ruling, law 3 / OD L1916): an order that arrives AND reaches its deadline inside one act gets its deadline moved to now + seeK khắc, so she sees its card once before it can lapse */
  errRefuse:3,       /* «Việc chủ sai» (a harmless errand): Từ chối = Chủ tin −errRefuse (no one to tell on: 3 answers) */
  errHalfTin:1       /* «Việc chủ sai»: Giúp qua loa = the same công lao, done sloppily: Chủ tin −errHalfTin, n − 1 khắc */
 }});
