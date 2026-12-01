@@ -56,3 +56,12 @@ Every live v3 frame here (each person's doors + the save's own talk-stage card; 
 ## Open / not this unit
 - TWOTAP hand ×2, «kipgo» off-screen ×1 (s22t notes): other families, not touched.
 - The ~120 Q mutation sites are not each patched (the one guard covers them); the repaint swallowers (jrbatch/jdfv) are untouched.
+
+## HANDOVER (F-KHOST3 stops at RV READY 9d89882691; reviewer F-RV8 restacks)
+- Branch review/f-khost3; source delta = dev/build/jksize.js (kszLiveSnap3/kszLiveKeep3, kszShownMark/kszShownGhost), dev/build/jk4.js (kdrGhostNow:
+  render hook + window-capture tap guard; kdrGhost net in the 1.5 s watch), dev/build/jbal2.js (BAL.kitReach.ghostMs), dev/test/ksz-keep-scan.js,
+  KIT.md §32.8b KEEP RULE + §32.5d GHOST, KIT_REQUESTS FYI. Restack = rebase + `bash dev/site/build_site.sh` (index.html / sw.js conflicts: take LIVE, rebuild).
+- Repro tools: scan `CTM_ROOT=<root> SAVE=<flight2-s22r nohit-xu-tri-dump-full.json> node dev/test/ksz-keep-scan.js 452x1158h,755x1000,1180x820`
+  (paths R/H/W/G/T; KSK_ONLY, KSK_SHOT for pixel compare); real-touch khrv.js = handover branch dev/handover/robot/F-KHOST-RV/khrv.js (SAVE= dumps).
+- Open: quickcheck perf gate (noise suspected, not proven) → F-QC2; ghost-net count in a long life → s22 pre-land life; khost-reach (3e) 3/4 FAIL
+  pre-existing on LIVE 2f27bb49 (LB-1) → Foreman B; TWOTAP hand / kipgo off-screen = other families.
