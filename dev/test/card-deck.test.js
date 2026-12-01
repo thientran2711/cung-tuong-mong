@@ -91,6 +91,17 @@ const t1=cdTok(S,"c_tai",{n:"test"});t1.at="hand";
   render();ok(document.querySelector('[data-hx="bai"]'),"HUD chip «Bài»");
   ok(window.kitStageRail&&kitStageRail.items().some(x=>x.id==="khobai"),"stage-left rail item «Kho bài» (kit rail, art img/ui-khobai.webp)");
   ok((k3AsRows()||[]).some(r=>r[0]==="bai"),"stage Ân sủng column has the row «Bài trên tay» (find-ability on the LIVE layout)");
+  /* PERF (RV-E2-39 item 1): the hand / picked-card memo lives only inside one render part, is cleared on every deck change, and never
+     changes a number: the same act's odds read inside the memo window == outside it (shown == applied, one engine) */
+  try{ok(typeof CDM!=="undefined"&&CDM===null,"memo off outside a render part");let inPass=null;const RP0=window.cdHand0;
+   const v3=liveRivals(false).find(x=>cdOf(x)&&cdHand(x).length)||liveRivals(false)[0];
+   const ks=Object.keys(ACT).filter(k=>ACT[k]&&ACT[k].f).slice(0,40);const outR=ks.map(k=>od(S,v3,k));
+   let calls=0;const H0=cdHand0;cdHand0=function(){calls++;return H0.apply(this,arguments)};
+   const inR=(()=>{CDM=new Map();try{inPass=CDM;return ks.map(k=>od(S,v3,k))}finally{CDM=null}})();cdHand0=H0;
+   ok(JSON.stringify(inR)===JSON.stringify(outR),`odds inside the memo window == outside (${ks.length} acts × her vs ${v3&&v3.name})`);
+   ok(calls<=2,`memo: ${ks.length} odds reads fold the hands with ${calls} hand scans (≤ 2: her + the target)`);
+   const t5=cdHand(S)[0];if(t5){CDM=new Map();try{const h1=cdHand(S).length;cdSpend(S,t5,"");const h2=cdHand(S).length;ok(h2===h1-1||(!CDC[t5.id].once&&h2===h1-1),`a spend inside the window clears the memo (hand ${h1} → ${h2})`)}finally{CDM=null}}
+   let seen=0;const RS=renderStage;CDM=null;render();ok(CDM===null,"render() leaves the memo off");void RS;void seen;void RP0;void inPass}catch(e){ok(0,"memo: "+e.message)}
   /* old save: no S.cd → loads, deck made on first read */
   const sv=ser();delete sv.S.cd;for(const r of sv.R)delete r.cd;deser(JSON.parse(JSON.stringify(sv)));ok(!S.cd,"old save loads without a deck");ok(cdOf(S)&&S.cd.kho.length>0,"old save gets its starter on first read");
   const sv2=JSON.parse(JSON.stringify(ser()));deser(sv2);ok(S.cd&&S.cd.kho.length>0,"deck survives save/load");
