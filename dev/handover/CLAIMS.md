@@ -1133,3 +1133,4 @@ RV-D-18 (opus reviewer review/ev-face-num-b 88db360c, one landing unit, delta vs
 EV-FACE-NUM-4 (fix RV-D-18 soft-lock: Lui hands greyed story card back; restack LIVE 0a9925ca) | review/ev-face-num-b (88db360c) | session_01964izDfw5qoSGYhs5SoUnX (opus, Foreman D c4) | RUNNING | 01/12 06:40Z
 B-KIT-ROWS-12 (B kit keeper r13: LOOK GATE flip MOVE whole group) | review/lb1-7-union+, review/kit-flip-move | session_01N1tNP2d8cQHzEkwPNfTBRq (opus, FOREMAN B c4) | RUNNING | 01/12 06:45Z
 B-KIT-HINT (K-HINT-CUT show all pieces + K-TON-REL, keeper OK by B-KIT-ROWS-12) | review/kit-hint-all, review/kit-ton-rel | session_01N1tNP2yZweNTuavfvgcXMF (opus, FOREMAN B c4) | RUNNING | 01/12 06:45Z
+B-QC-2 (B quickcheck runner; job 0 review/qc-fetch-depth whole --deepen family) | review/qc-fetch-depth | session_01N1tNP3Akt2AHg7RWJR2h8J (sonnet, FOREMAN B c4) | RUNNING | 01/12 06:53Z
