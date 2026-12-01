@@ -35,12 +35,14 @@ econRoadWrapF();setTimeout(econRoadWrapF,0);
 /* her choice: a priced scheme from doAct opens the road card first */
 let ECON_ROADGO=0;
 PEND.roadpick=p=>{const v=RV(p.v),k=p.k,A0=ACT[k];if(!v||!A0)return null;const c=econRoadCost(k,S,v),o0=actOdds(S,v,k),R=BAL.tcroad;
- const up=oddsCl(o0+R.up),win=typeof ECON_WIN!=="undefined"&&ECON_WIN.includes(k),pr=c.pr>0&&!win?{bac:-c.pr}:{},
+ const up=oddsCl(o0+R.up),win=typeof ECON_WIN!=="undefined"&&ECON_WIN.includes(k),pr0=c.pr>0&&!win?{bac:-c.pr}:{},
+  /* EV-FACE-C-FIX-2 (RV-D-30 F1, law 3 Tốn exact): every road runs the act (doAct → runAct), so the act's SURE Đức (its own c.duc — poison / huydung / rash —, the jcover hook's cover.duc or the act's ducSure, all read by jcover actCSee(k, a.c)) is paid on all three — it joins each road's Tốn. Display only (ton = kit Tốn row, paid elsewhere) */
+  dS=(typeof actCSee==="function"?((actCSee(k,A0.c)||{}).duc||0):((A0.c&&A0.c.duc)||0)),dO=dS?{duc:dS}:{},pr=Object.assign({},pr0,dO),
   /* pay-on-success schemes (ECON_WIN: the price is paid only when it works): the price sits on «thành», not in Tốn; «hỏng» says what a failure keeps */
   wT=win&&c.pr>0?`, Bạc -${c.pr}`:""/* KIT §88: a cost under «thành:» of a roll act = THÀNH Mất (paid only when it lands), not Tốn */,wH=hire=>win?` · hỏng: ${hire?"chỉ mất tiền thuê, ":""}${ECON_WIN_FAIL}${hire?" giá mưu kế":""}`:"",go=road=>()=>econRoadGo(rivals.indexOf(v),k,road,road?up:o0,c);
  const O=[{n:"Làm như thường",fx:{},p:oddsCl(o0),ton:pr,x:`thành: giá mưu kế như cũ, không hao gì thêm${wT}${wH(0)}`,go:go("")}];
  O.push({n:"Hao tâm cơ, tự mình sắp đặt",fx:{},p:up,off:!econRoadOk(k,S,v,"tc"),ton:Object.assign({tamco:-c.tc},pr),x:`thành: tự tay sắp đặt từng bước, chắc tay hơn${wT}${wH(0)}`,go:go("tc")});/* kit Tốn row (KIT §13.16 ton field): a price paid elsewhere — Tâm cơ is paid in econRoadGo, the scheme price by the act */
- O.push({n:"Thuê người làm thay",fx:{},p:up,off:!econRoadOk(k,S,v,"hire"),ton:{bac:-(win?c.hire:c.pr+c.hire)},x:`thành: người được thuê làm thay, chắc tay hơn${wT}${wH(1)}`,go:go("hire")});
+ O.push({n:"Thuê người làm thay",fx:{},p:up,off:!econRoadOk(k,S,v,"hire"),ton:Object.assign({bac:-(win?c.hire:c.pr+c.hire)},dO),x:`thành: người được thuê làm thay, chắc tay hơn${wT}${wH(1)}`,go:go("hire")});
  O.push({n:"Thôi",fx:{}});
  /* the queued item gets act:1 (KIT §28.6 data flag, set where doAct pushes it): the scheme act's OWN picker, not an event → the open act card (Tốn · THÀNH · BẠI with numbers, §88), so a pay-on-success price shows as THÀNH «Bạc -N» */
  return{who:pv(v),t:`<p>${A0.n} — ${v.name}: tự tay làm, hao tâm cơ mà sắp đặt, hay bỏ bạc thuê người làm thay?</p>`,o:O}};
