@@ -49,7 +49,8 @@ function cvNow(p,k){p=cvR(p);if(k==="tam"){if(p!==S||window.__moodOff)return 0;t
    no pop number, no random draw, no Sủng-mark record left). Several steps inside one face add up exactly as the tap adds them. */
 const CV_PK=["sung","danh","suc","sac","tai","tamco","duc","th","hh","bac","an","ghen","mat","tin","nt","cm","mood","mk","__mkL","emo","spc","dlog","dv",
  "wrongs","dw","dws","dwo","schemes","wsee","ev","evm","evc","ewc","ewOld","evq","evd","evdV","dieK",
- "netX"/* RV-E2-46: jnet netThCross / netCross remember a crossed level in S.netX — a face that crossed it on the dry copy left it set, so the REAL
+ "dkeys"/* RV-E2-46: jtruth deedOnce keys — deedSync on the dry copy wrote a derived deed (e.g. a rival's hidden tư thông) and kept its once-key
+   while the deed itself was put back, so the REAL deed could never be written again (law 6a) */,"netX"/* RV-E2-46: jnet netThCross / netCross remember a crossed level in S.netX — a face that crossed it on the dry copy left it set, so the REAL
    crossing line («Thái hậu thở dài, từ nay không gọi ngươi sang hầu chuyện nữa») was swallowed */];
 function cvSbx(){if(CV_V)return false;CV_V={n:{},sv:[],g:{logs:(S.logs||[]).slice(),seq:S.logSeq,R:Math.random,q:quiet,pi:popIdx,sg:typeof SG_LAND!=="undefined"?SG_LAND.length:0,
  mn:(()=>{try{return JSON.stringify(MOOD_N.pushes||{})}catch(e){return "{}"}})(),cl:typeof CHLASTC!=="undefined"?CHLASTC:null,cov:typeof COV==="object"&&COV.last?COV.last.length:0,em:window.__evMiss,emm:window.__evMissMe,d85:typeof DEED85!=="undefined"?DEED85:null,

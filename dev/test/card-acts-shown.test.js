@@ -83,6 +83,10 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   {setup("th_tay",liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen));const gh=netTh("th","ghet");S.th=gh+3;S.netX=S.netX||{};S.netX["th>me"]=0;
    const A=cvCards(),nx=S.netX["th>me"];ok(nx===0,`faces leave S.netX["th>me"] as it was (0 → ${nx})`);const a=A.find(z=>z.cv==="th_tay"&&z.cvT==="nhẹ");
    if(a){const ls=S.logSeq||0;a.fail();const L=(S.logs||[]).slice(0,Math.max(1,(S.logSeq||0)-ls)).join(" ").replace(/<[^>]+>/g,"");ok(/Thái hậu (thở dài|từ nay)/.test(L),`the real Thái hậu crossing line shows after the face (th ${S.th}) «${L.slice(-90)}»`)}}
+  /* (e2b) a derived deed (jtruth deedSync → deedOnce) met on the dry copy keeps no once-key: the real deed is still written later (law 6a) */
+  {const L=liveRivals(false);for(const w of L){w.scandal=1;w.dkeys=(w.dkeys||[]).filter(k=>k!=="sc");w.wrongs=(w.wrongs||[]).filter(x=>!/tư thông/.test(JSON.stringify(x)))}
+   setup("mat_tau",L.find(x=>!sameHouse(S,x)&&!x.queen));for(const id of ids){if(id==="mat_tau")continue;const t=cdTok(S,id,{n:"thử"});t.at="hand"}for(const w of L){w.dkeys=(w.dkeys||[]).filter(k=>k!=="sc");w.wrongs=(w.wrongs||[]).filter(x=>!/tư thông/.test(JSON.stringify(x)))}cvCards();
+   const lost=L.filter(w=>(w.dkeys||[]).includes("sc")&&!(w.wrongs||[]).some(x=>/tư thông/.test(JSON.stringify(x))));ok(!lost.length,`faces keep no deed once-key without its deed (${lost.map(w=>w.name).join(", ")||"none"})`);for(const w of L)w.scandal=0}
   /* (e3) a rival's deck first opened inside a face is not kept (it would be drawn with the sandbox's fixed random) */
   {const v=liveRivals(false).find(x=>!x.queen);const keep=v.cd;delete v.cd;cvSbx();try{cdOf(v)}catch(e){}cvEnd();ok(!v.cd,"a deck born inside the face sandbox is dropped");v.cd=keep}
   /* (e4) an NPC caught at the gate (✓7 nặng): the line names what really happened — never a vague «bị trị tội» when she was spared (giáng + cấm túc) */
