@@ -51,6 +51,12 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
    const dv=cdOf(v);dv.kho=dv.kho.filter(t=>!CV[t.id]);const t=cdTok(v,id,{n:"thử"});t.at="hand";force(true);let ln="";try{ln=cvNpc(v,t)}catch(e){ok(false,`${id} npc ${e}`)}free();
    const spent=!dv.kho.includes(t)||t.at==="used";ok(spent,`${id}: NPC ${v.name} plays it (card spent)`);
    const aims=CV[id].tgt&&CV[id].tgt.length>0;if(aims&&!["an_dien"].includes(id))ok(/Lá «/.test(ln),`${id}: NPC on her names the card «${String(ln).replace(/<[^>]+>/g,"").slice(0,140)}»`)}
+  /* (4b) unit 2 hooks do what the face says */
+  if(N===19){const v=liveRivals(false).find(x=>!sameHouse(S,x))||liveRivals(false)[0];S.dead=false;
+   {const od=()=>{const X0=ACTX;ACTX=actCtx(v,S,"poison");try{return odA(v,50)}finally{ACTX=X0}};S.cvKim=0;const o0=od();S.cvKim=S.turn+6;const o1=od();S.cvKim=0;ok(o1<o0,`kim bạc: a poison act on her ${o0} → ${o1} (harder by ${BAL.cva.kim.band} bậc)`)}
+   {/* the holder whose flip chance is above 0 now (her or an NPC: the same hook, law 1) */const P=[S].concat(liveRivals(false)).find(x=>{x.cvThe=null;return nightCh(x)>0&&nightCh(x)<60});
+    if(P){const n0=nightCh(P);P.cvThe=wk();const n1=nightCh(P);P.cvThe=wk()-1;const n2=nightCh(P);P.cvThe=null;ok(n1>n0&&n2===n0,`đổi thẻ: ${P===S?"her":P.name+"'s"} flip chance ${n0} → ${n1} this week only (${n2} the week after)`)}else ok(false,"đổi thẻ: nobody with a flip chance")}
+   {const k={name:"Thử nhi 2",alive:true,age:2,sex:"m"};S.kids.push(k);rtS().ng=null;const dv=cdOf(v);const t=cdTok(v,"doi_bat",{n:"thử"});t.at="hand";rtNgSet(k,v.id,false);ok(rtS().ng&&rtS().ng.oil===true&&!dv.kho.includes(t),"đổi bát: an NPC accuser holding it has the oil in the bowl (card spent)");rtS().ng=null}}
   /* (5) Kho bài rows of a card-act; old save */
   {const t=cdTok(S,"th_tay",{n:"Thái hậu"});let h="";try{h=cdLine(t,S)}catch(e){h="ERR "+e}ok(/Việc hiếm/.test(h)&&/Hành sự/.test(h)&&/Thái hậu/.test(h),"Kho bài row: family, where it shows, giver")}
   {S.dead=false;const old=JSON.parse(JSON.stringify(ser()));delete old.cd;delete old.cvInit;let fine=true;try{deser(old);cdOf(S);monthTick()}catch(e){fine=false;out.push([false,"old save "+e])}ok(fine&&S.cd&&S.cvInit,"old save loads, deck made, birth pass once")}

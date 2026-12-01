@@ -14,7 +14,7 @@ const DEV=[["fold",755,1000],["ipad",1180,820]];
    try{localStorage.setItem(SK(3),JSON.stringify(ser()))}catch(e){}const d=loadSlot(3);deser(d);try{LIFE.go=true}catch(e){}});
   for(let k=0;k<20;k++){const up=await p.evaluate(()=>{try{LIFE.go=true}catch(e){}const e=document.getElementById('klife');return !!e&&getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().height>0});if(!up)break;await p.waitForTimeout(500)}
   await p.evaluate(()=>{Q.length=0;try{closeAll()}catch(e){}
-   const d=cdOf(S);d.kho=d.kho.filter(t=>t.at!=="hand");for(const id of ["th_tay","tin_nha"]){const t=cdTok(S,id,{n:"thử"});t.at="hand"}S.th=60;S.confined=0;S.buoi=0;S.khac=Math.max(S.khac||0,8);
+   const d=cdOf(S);d.kho=d.kho.filter(t=>t.at!=="hand");for(const id of ["th_tay","tin_nha"].concat(CV.kim_bac?["kim_bac"]:[])){const t=cdTok(S,id,{n:"thử"});t.at="hand"}S.th=60;S.confined=0;S.buoi=0;S.khac=Math.max(S.khac||0,8);
    const M=document.getElementById('modal');if(M)M.hidden=true;Q.length=0;try{tab="act";goTo("home")}catch(e){}deal();render()});
   await p.waitForTimeout(800);
   /* first-life welcome cards (the chest «Chạm để mở», its gifts …): tap them away as she would, until no dialog is on (body.kdlg-on) */
@@ -31,7 +31,7 @@ const DEV=[["fold",755,1000],["ipad",1180,820]];
    if(!did)await p.touchscreen.tap(w/2,h/2);await p.waitForTimeout(900)}
   if(process.env.DBG&&SHOT)await p.screenshot({path:path.join(SHOT,`${nm}-dbg2.png`)});
   if(process.env.DBG){const anc=await p.evaluate(()=>{const e=[...document.querySelectorAll('[data-i]')].find(x=>/nhắc khéo/.test(x.innerText));const L=[];let c=e;while(c&&L.length<12){const cs=getComputedStyle(c);L.push(`${c.tagName}.${c.className} disp=${cs.display} vis=${cs.visibility} h=${Math.round(c.getBoundingClientRect().height)}`);c=c.parentElement}return L});console.log(anc.join("\n"))}
-  const names=await p.evaluate(()=>deck.filter(a=>a.cv).map(a=>a.n));say(names.length===6&&names.every(n=>!/ · /.test(n)),`${nm}: 6 card-act cards dealt (${names.join(" | ")})`);
+  const names=await p.evaluate(()=>deck.filter(a=>a.cv).map(a=>a.n));say(names.length===(names.includes("Thử độc bằng kim bạc")?7:6)&&names.every(n=>!/ · /.test(n)),`${nm}: 6 card-act cards dealt (${names.join(" | ")})`);
   const vis=await p.evaluate(()=>[...document.querySelectorAll('#panel button[data-ddoor],#panel [data-i]')].filter(e=>e.dataset.ddoor?/^(Mượn tay Thái hậu|Tin nhà)$/.test(e.dataset.ddoor):deck[+e.dataset.i]&&deck[+e.dataset.i].cv).map(e=>({t:e.innerText.replace(/\s+/g," ").slice(0,80),r:e.getBoundingClientRect()})));
   say(vis.length>=1,`${nm}: card-act cards on Hành sự in the DOM: ${vis.length}`);
   for(const v of vis)say(v.r.left>=-1&&v.r.right<=w+1,`${nm}: «${v.t.slice(0,40)}» inside the width (${Math.round(v.r.left)}–${Math.round(v.r.right)})`);
@@ -48,5 +48,21 @@ const DEV=[["fold",755,1000],["ipad",1180,820]];
    const after=await p.evaluate(()=>({n:cdOf(S).kho.filter(t=>t.id==="th_tay").length,log:(S.logs||[]).slice(0,4).join(" ").replace(/<[^>]+>/g,"")}));
    say(after.n<before,`${nm}: real taps door → «Thái hậu nhắc khéo» spent the card (${before} → ${after.n})`);say(/Thái hậu/.test(after.log),`${nm}: result line «${after.log.slice(0,170)}»`);
    if(SHOT)await p.screenshot({path:path.join(SHOT,`${nm}-after.png`)})}
+  /* unit 2: a one-tier card-act is a plain deck card: tap «Thử độc bằng kim bạc». Random events of the life (a reveal «Chạm để mở», a talk scene,
+     a result toast) may stand over the list: clear them the way she would (next line / Tiếp / ✕ / a tap) and come back to Hành sự, then tap the card */
+  if(await p.evaluate(()=>!!CV.kim_bac)){const sel='#panel button.card';let tapped=false;
+   for(let k=0;k<30&&!tapped;k++){if(k%3===0)await p.evaluate(()=>{/* setup only (as act-audit AA.hide): drop the random cards of the life, back on Hành sự */const m=document.getElementById('modal');if(m)m.hidden=true;Q.length=0;try{closeAll()}catch(e){}try{tab="act";render()}catch(e){}});
+    const c=p.locator(sel).filter({hasText:'Thử độc bằng kim bạc'});
+    if(await c.count()){try{await c.first().scrollIntoViewIfNeeded({timeout:3000})}catch(e){}
+     const hit=await c.first().evaluate(e=>{const r=e.getBoundingClientRect();if(!r.width)return false;const h=document.elementFromPoint(r.left+r.width/2,r.top+Math.min(r.height/2,40));return !!h&&(e===h||e.contains(h))}).catch(()=>false);
+     if(hit){try{await c.first().tap({timeout:4000});tapped=true;break}catch(e){}}}
+    const kn=p.locator('.kdv-next');let did=false;if(await kn.count()&&await kn.first().isVisible()){try{await kn.first().tap({timeout:2000});did=true}catch(e){}}
+    if(!did){const ch=p.getByText('Chạm để mở');if(await ch.count()&&await ch.first().isVisible()){try{await ch.first().tap({timeout:2000});did=true}catch(e){}}}
+    if(!did){const B=p.locator('button').filter({hasText:/^(Tiếp|Đã hiểu|Nhận|✕|Lui|Đóng|Xong)/});const n=await B.count();for(let i=0;i<n&&!did;i++){const l=B.nth(i);if(await l.isVisible()){try{await l.tap({timeout:2000});did=true}catch(e){}}}}
+    if(!did){const t=p.locator('button').filter({hasText:'Hành sự'});if(await t.count()&&await t.first().isVisible())try{await t.first().tap({timeout:2000})}catch(e){}await p.touchscreen.tap(w/2,h*0.4)}
+    await p.waitForTimeout(800)}
+   say(tapped,`${nm}: plain card «Thử độc bằng kim bạc» tapped on Hành sự`);await p.waitForTimeout(1000);
+   const r=await p.evaluate(()=>({k:(S.cvKim||0)>S.turn,n:cdOf(S).kho.filter(t=>t.id==="kim_bac").length}));say(r.k&&r.n===0,`${nm}: real tap → kim bạc guard on (${r.k}), card spent (${r.n})`);
+   if(SHOT)await p.screenshot({path:path.join(SHOT,`${nm}-u2after.png`)})}
   say(!errs.length,`${nm}: page errors ${errs.length} ${errs.slice(0,2).join(" / ")}`);await ctx.close()}
  await b.close();process.exit(bad?1:0)})();
