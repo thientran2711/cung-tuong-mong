@@ -56,15 +56,17 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
     /* j15's card acts are moved onto the person's stage pop-up (jamove ACT-MOVE: the captured card → amBtnsOf → the kit hand reads its raw string) */
     let f15="";try{const q0=S.logSeq;S.logSeq=(S.logSeq||0)+1e6/* a fresh stamp: jamove's memo must re-read the card after knowDT changed */;let B;try{B=amOldBtns({kind:"serv",sid:s.sid,name:s.name}).find(b=>b.n==="Dọa tố đối thực")}finally{S.logSeq=q0}
      if(B){r3.x15=T(B.x);f15=T(typeof kitParse==="function"?kitParse(B.x).replace(/<\/(div|span|b|i)>/g," "):B.x).replace(/\s+/g," ")}}catch(e){f15="err "+e.message}
-    const d10=document.createElement("div");d10.innerHTML=staffHTML();const b10=d10.querySelector(`button[data-sv="doa"][data-sid="${s.sid}"]`);r3.f15=f15;r3.f10=b10?T(b10.innerHTML):"";
+    const d10=document.createElement("div");d10.innerHTML=staffHTML();const b10=d10.querySelector(`button[data-sv="doa"][data-sid="${s.sid}"]`);const vf=x=>{try{return typeof VP==="object"&&VP.fix?VP.fix(x):x}catch(e){return x}}/* RV-D-31: the DRAWN words (j84 VP.fix runs on the page text: «Chủ tin» → «Ta tin cậy» outside maid mode) */;r3.f15=vf(f15);r3.f10=vf(b10?T(b10.innerHTML):"");
     r3.share=typeof doaOdds==="function"?doaOdds(s):null;r3.word=r3.share!=null?word(r3.share):"";
     const O=cnvBlackOpts(s,S,m);let ob=0;const N=1500;for(let i=0;i<N;i++){if(stf2Pick(s,O,"probe").id==="obey")ob++}r3.emp=Math.round(100*ob/N);
     const tapIgn=miss=>{const pk=window.mindPick,at=agTry,f0=aff(m,S),o0=oan(m,S),l0=+s.loyal||0,kd=(m.knowDT||[]).slice(),sp=s.spyFor,out0=s.out;fresh(m);
      mindPick=(L,x)=>{const t=L.find(y=>y[0]&&y[0].id==="ignore");return t?t[0]:pk(L,x)};agTry=o=>!miss;let a="";
      try{LOG.length=0;a=T(threatServ(S,s)||"")+" "+LOG.join(" ")}finally{mindPick=pk;agTry=at}
-     const R={after:a.trim(),d:Math.round(aff(m,S)-f0),n:Math.round(oan(m,S)-o0),dl:Math.round((+s.loyal||0)-l0),kn:(m.knowDT||[]).includes(s.sid),spy:s.spyFor,tgk:!!s.out&&!out0};
+     const R={after:(x=>{try{return typeof VP==="object"&&VP.fix?VP.fix(x):x}catch(e){return x}})(a.trim()),d:Math.round(aff(m,S)-f0),n:Math.round(oan(m,S)-o0),dl:Math.round((+s.loyal||0)-l0),kn:(m.knowDT||[]).includes(s.sid),spy:s.spyFor,tgk:!!s.out&&!out0};
      m.knowDT=kd;s.loyal=l0;s.spyFor=sp;if(!out0&&s.out){s.out=out0}return R};
-    r3.kept=tapIgn(false);r3.miss=tapIgn(true)}catch(e){r3.err=String(e&&e.stack||e).slice(0,300)}out.push(r3);}}}}
+    /* RV-D-31: the Chủ tin piece = the real drop at a low Chủ tin (stfAp clamps at 0): Chủ tin 0 → no piece, 4 → −4 */
+    {const l00=s.loyal,rl=roll;try{roll=()=>false/* the Tân Giả khố roll held off: an exiled servant leaves the house and the next probe reads another road */;r3.lo=[0,4].map(v=>{s.loyal=v;const bk=doaBlack(s),f=T(doaFailX(s));const mm=f.match(/thiện cảm với .+? -(\d+)/);const R=tapIgn(true);return{v,black:bk,face:mm?-mm[1]:0,real:R.dl}})}finally{s.loyal=l00;roll=rl}}
+    r3.kept=tapIgn(false);r3.miss=tapIgn(true);}catch(e){r3.err=String(e&&e.stack||e).slice(0,300)}out.push(r3);}}}}
   M=masters();
   /* R4 «Mua chuộc» (jsgame sgJob serv line → bribeServ → stf2 «Từ chối, bẩm chủ») */
   {const m=M[0];const s=servOf(m);if(s){S.bac=Math.max(S.bac||0,999);const J=sgJob({j:"serv",sid:s.sid});
@@ -84,22 +86,29 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
   {const R7={name:"R7 oán face = real over carries",r7:1,n:0,bad:[]};for(const m of liveRivals(true).filter(v=>v.alive&&!v.out)){for(const c of [-.49,-.3,-.1,0,.1,.3,.49]){fresh(m);m.spc=m.spc||{};m.spc["oan:me"]=c;
     const f=T(typeof tellMarks==="function"?tellMarks(m):"");const mm=f.match(/oán ngươi \+(\d+)(?: đến \+(\d+))?/);const o0=oan(m,S);spyLearn(m,S);const d=Math.round(oan(m,S)-o0);R7.n++;
     if(!mm?d!==0:(d<+mm[1]||d>+(mm[2]||mm[1])))R7.bad.push(`${NM(m)} carry ${c}: face «${mm?mm[0]:"none"}» real +${d}`)}}out.push(R7)}
+  /* R8 (RV-D-31): the daily cap half of pvOan own (joanpace opUpSee) — R7 runs on a fresh day only, so a preview that ignored BAL.oanPace.day passed it
+     (reviewer mutation «opUpSee returns s» = PASS). Every living master × oán already gained today (opz «me» [day, used, buổi, 0]) × 3 carries. */
+  {const R8={name:"R8 oán face = real under the daily cap",r8:1,n:0,cut:0,bad:[]};const D=BAL.oanPace.day;for(const m of liveRivals(true).filter(v=>v.alive&&!v.out)){for(const u of [0,D/2,D-9,D-6,D-3,D-1.5,D-.5,D])for(const c of [-.3,0,.3]){fresh(m);const [w,b]=opNow();m.opz={me:[w,u,b,0]};m.spc=m.spc||{};m.spc["oan:me"]=c;
+    const f=T(typeof tellMarks==="function"?tellMarks(m):"");const mm=f.match(/oán ngươi \+(\d+)(?: đến \+(\d+))?/);const o0=oan(m,S);spyLearn(m,S);const d=Math.round(oan(m,S)-o0);R8.n++;if(mm&&+mm[1]<BAL.ag.know.tm.learn.oan)R8.cut++;
+    if(!mm?d!==0:(d<+mm[1]||d>+(mm[2]||mm[1])))R8.bad.push(`${NM(m)} used ${u} carry ${c}: face «${mm?mm[0]:"none"}» real +${d}`)}}out.push(R8)}
   return {out,stf2:stf2On()}});
  const num=(s,re)=>{const m=String(s||"").match(re);return m?+m[1]:null};
  for(const r of R.out){console.log(JSON.stringify(r).slice(0,900));
   if(r.err){ok(false,`${r.name}: ran (${r.err})`);continue}
+  if(r.r8){ok(r.n>=40&&r.cut>0&&!r.bad.length,`${r.name}: ${r.n} tells (${r.cut} below the base step), ${r.bad.length} off${r.bad.length?" — "+r.bad.slice(0,4).join(" | "):""}`);continue}
   if(r.r7){ok(r.n>=20&&!r.bad.length,`${r.name}: ${r.n} tells, ${r.bad.length} off${r.bad.length?" — "+r.bad.slice(0,4).join(" | "):""}`);continue}
+  if(r.black&&r.lo)for(const q of r.lo)ok(q.black&&q.face===q.real,`${r.name}: Chủ tin ${q.v} (black road ${q.black}) — face Chủ tin ${q.face} = real ${q.real} (RV-D-31)`);
   if(r.black){/* the default road: no tell about HER on any drawn face; «Mặc kệ» named with its real outcome; odds = the real share; tap = face */
    ok(r.own,`${r.name}: the servants' own choice is ON in a fresh game (${r.own})`);
    for(const [n,f] of [["j15 person card",r.f15],["j10 Cung nhân list",r.f10]]){ok(!!f,`${r.name}: ${n} face drawn («${(f||"").slice(-260)}»)`);
     ok(f&&!/bẩm lại với chủ/.test(f),`${r.name}: ${n} promises no tell to her master`);
-    ok(f&&/mặc kệ/.test(f)&&/Chủ tin (-\d+|[−-]+)/.test(f)&&/Tân Giả khố/.test(f),`${r.name}: ${n} names «Mặc kệ» and its real outcome (Chủ tin, Tân Giả khố)`);
+    ok(f&&/mặc kệ/.test(f)&&/thiện cảm với .+? (-\d+|[−-]+)/.test(f)&&!/Ta tin cậy|Chủ tin/.test(f)&&/Tân Giả khố/.test(f),`${r.name}: ${n} names «Mặc kệ» and its real outcome (thiện cảm với <chủ> as drawn, never «Ta tin cậy», Tân Giả khố)`);
     ok(f&&f.includes(r.word),`${r.name}: ${n} odds word «${r.word}» (share ${r.share}) on the face`)}
    ok(Math.abs(r.share-r.emp)<=6,`${r.name}: face odds = the real «Nghe lời» share (face ${r.share}, measured ${r.emp} of 1500 picks)`);
-   const fc=+((r.x15||"").match(/Chủ tin (-\d+)/)||[])[1];
+   const fc=+((r.x15||"").match(/thiện cảm với .+? (-\d+)/)||[])[1];
    ok(r.miss&&r.miss.d===0&&r.miss.n===0,`${r.name}: Mặc kệ missed — nothing told about HER (her master thiện cảm ${r.miss&&r.miss.d}, oán ${r.miss&&r.miss.n})`);
-   ok(r.miss&&r.miss.kn&&r.miss.dl===fc,`${r.name}: Mặc kệ missed — her master learns the servant's affair, servant Chủ tin ${r.miss&&r.miss.dl} = face ${fc}`);
-   ok(r.miss&&new RegExp("Chủ tin "+r.miss.dl).test(r.miss.after),`${r.name}: after-line names it («${r.miss&&r.miss.after.slice(0,200)}»)`);
+   ok(r.miss&&r.miss.kn&&r.miss.dl===fc,`${r.name}: Mặc kệ missed — her master learns the servant's affair, servant thiện cảm với her master ${r.miss&&r.miss.dl} = face ${fc}`);
+   ok(r.miss&&new RegExp("thiện cảm với .+? "+r.miss.dl).test(r.miss.after)&&!/Ta tin cậy|Chủ tin/.test(r.miss.after),`${r.name}: after-line names it («${r.miss&&r.miss.after.slice(0,200)}»)`);
    ok(r.kept&&r.kept.d===0&&r.kept.n===0&&!r.kept.kn&&r.kept.dl===0&&/không ai nói ra/.test(r.kept.after),`${r.name}: Mặc kệ kept — nobody speaks («${r.kept&&r.kept.after.slice(0,160)}»)`);continue}
   ok(/thiện cảm/.test(r.face)&&/oán/.test(r.face),`${r.name}: face names thiện cảm AND oán («${r.face.slice(-140)}»)`);
   ok(r.d<0||r.n>0,`${r.name}: the tell really happened (thiện cảm ${r.d}, oán ${r.n}, chứng cứ ${r.e})`);
