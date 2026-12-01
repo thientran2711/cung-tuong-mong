@@ -84,7 +84,7 @@ const RISE=async(o,drop)=>o.p.evaluate(drop=>{/* one maid of hers, only she can 
      only her personal maid) got a maid over the table; refused, she came home (srvHome) and the one household law (capSweep → capTrim) sent her
      away at once ("Nội vụ phủ … điều sang hầu nơi khác") — the 36/37 FAIL of step 3, not a merge drop. */
   let m=(S.staff||[]).find(x=>x&&x.role==='maid'&&!x.eid&&!x.coop&&!x.home&&!x.spyFor&&!x.lover);/* a real cung nữ of her household (Nội vụ phủ fills a free slot) */
-  if(!m){if(hhHas(S)[0]>=capOf(S)[0])return{full:{rank:S.rank,cap:capOf(S),has:hhHas(S)}};m=mkServ('maid');S.staff.push(m)}m.age=18;m.loyal=drop?20:80;const e0=mlEye;mlEye=function(p,s){return s===m};const n0=rivals.length;let ev='';
+  if(!m){/* OD L1794 table: a full household gets the same room as step B (lowest rank with cap[0]≥2, from BAL) — her rank is restored from her blob at the rejoin */if(hhHas(S)[0]>=capOf(S)[0]){const R=BAL.promo.cap.findIndex(c=>c[0]>=2);if((S.rank|0)<R)S.rank=R}if(hhHas(S)[0]>=capOf(S)[0])return{full:{rank:S.rank,cap:capOf(S),has:hhHas(S)}};m=mkServ('maid');S.staff.push(m)}m.age=18;m.loyal=drop?20:80;const e0=mlEye;mlEye=function(p,s){return s===m};const n0=rivals.length;let ev='';
   try{ev=servRanks()||''}finally{mlEye=e0}const g=rivals.find(v=>v.id>=1000&&!S.staff.includes(m));try{render()}catch(e){}
   return{legal:hhHas(S)[0]<=capOf(S)[0],sid:m.sid,maid:m.name,ghost:g?{id:g.id,name:g.name,rel:g.rel}:null,stillHers:S.staff.includes(m),ev,n:rivals.length-n0,rl:g?S.rl[g.id]:null}},!!drop);
 const view=o=>o.p.evaluate(()=>({R:rivals.filter(v=>!v.coop&&v.id<1000).map(v=>v.id+':'+v.name).sort().join(),ghosts:rivals.filter(v=>v.id>=1000).map(v=>v.id+':'+v.name),
@@ -105,8 +105,8 @@ async function weekAll(A,B,tag){const wk=(await C(A)).week;await weekBoth(A,B,1)
  {const t0=Date.now();while(Date.now()-t0<60000){await clear(A);await clear(B);if(await A.p.evaluate(()=>__co().world)&&await B.p.evaluate(()=>__co().world))break;await sleep(500)}}
  await clear(A);await clear(B);
  const bc=await B.p.evaluate(()=>({srv:!!(S.srv&&!S.srv.risen),inC:consorts().includes(S),rank:S.rank,room:roomFor('consort')}));ok(bc.inC&&bc.room,'B is a consort with a free consort seat',bc);
- /* her household must have room for the maid who rises (a rank whose table holds a cung nữ besides her personal maid: Thường tại [2,0]) */
- {const h=await B.p.evaluate(()=>{if(capOf(S)[0]-hhHas(S)[0]<1){S.rank=Math.max(S.rank|0,1);render()}return{rank:S.rank,cap:capOf(S),has:hhHas(S)}});
+ /* her household must have room for the maid who rises: the lowest rank whose BAL.promo.cap row holds a cung nữ besides her personal maid (OD L1794 table: ranks 0–1 hold [1,0] = her personal maid only; read from BAL, never typed) */
+ {const h=await B.p.evaluate(()=>{if(capOf(S)[0]-hhHas(S)[0]<1){const R=BAL.promo.cap.findIndex(c=>c[0]>=2);S.rank=Math.max(S.rank|0,R);render()}return{rank:S.rank,cap:capOf(S),has:hhHas(S)}});
   ok(h.cap[0]>=2&&h.has[0]<=h.cap[0],'B: her household table holds a cung nữ besides her personal maid, not over it',h)}
  /* 1 live path */
  const r1=await RISE(B,false);ok(r1.legal&&r1.ghost&&!r1.stillHers&&r1.n===1,'1 guest: her maid rose, stand-in shown at once, maid left her household',r1);
