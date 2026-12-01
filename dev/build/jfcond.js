@@ -69,7 +69,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;c
    the physician's own cards carry the cure of every condition she has that a physician cures — the SAME option objects as the chip's cure card
    (mkP(rashcard / pzcard / j70scar).o, law 4: one code path, one number): the physician roads of that card, named for what she buys / asks
    («Mua thuốc trị mẩn · nặng» = the bạc road, «Xin thuốc trị mẩn · nặng» = its matching Sức road, law 2); her illness keeps «Xin chữa bệnh» (P3C.treat).
-   The pulse cards («Xin bắt mạch» · «Mời thái y bắt mạch» · «Sang Thái y viện xin bắt mạch») SAY what they do to a condition: a pulse names a hidden
+   The pulse cards («Xin bắt mạch» · «Mời thái y bắt mạch» · «Xin bắt mạch») SAY what they do to a condition: a pulse names a hidden
    poison (jthaiy req → pz.dx) but cures no rash / poison / wound — the card points to the cure card by name. */
 const DOCRX=/thái y|Thái y viện|Ngọc dung/;
 const DOCN={rash:["thuốc trị mẩn","khỏi mẩn sớm"],doc:["thuốc giải độc","độc mau tan"],scar:["thuốc trị vết thương","vết thương mau lành"]};
@@ -81,7 +81,7 @@ FC.pulseNote=function(){try{if(!S)return"";const L=FC.list(S).filter(c=>DOCN[c.i
  if(S.pz&&S.pz.until>wk()&&!S.pz.dx)P.push("nhận ra ngươi trúng độc");
  const no=L.map(c=>c.id==="rash"?"mẩn":c.id==="doc"?"độc":"vết thương");if(no.length)P.push(`không chữa ${[...new Set(no)].join(", ")}: xem thẻ «${L.map(c=>"Mua/Xin "+DOCN[c.id][0]).join("», «")}»`);
  return P.join(" · ")}catch(e){return""}};
-const PULSE=/^(Xin bắt mạch|Mời thái y bắt mạch|Sang Thái y viện xin bắt mạch)$/;
+const PULSE=/^(Xin bắt mạch|Mời thái y bắt mạch)$/;
 const pulseX=a=>{if(!a||!PULSE.test(a.n||"")||a.__fcp)return a;const t=FC.pulseNote();return t?Object.assign({},a,{x:`${a.x||""} · kèm: ${t}`,__fcp:1}):a};
 if(typeof talkOpts==="function"){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);try{if(p&&p.kind==="ty"&&Array.isArray(A)&&S&&!S.out){const D=FC.docOpts();const r=A.map(pulseX);r.unshift(...D);return r}}catch(e){console.error("fc talk",e)}return A};window.talkOpts=talkOpts}
 if(typeof illCards==="function"){const i0=illCards;illCards=function(){const A=i0.apply(this,arguments);try{return Array.isArray(A)?A.map(pulseX):A}catch(e){return A}};window.illCards=illCards}
