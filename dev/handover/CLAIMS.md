@@ -1136,3 +1136,4 @@ B-QC-2 (B quickcheck runner; job 0 review/qc-fetch-depth whole --deepen family) 
 RV-E2-53 (re-reviewer N16 unit 2 review/e2-n16-cards-u2 0755d60e r3) | reports/e2-n16-cards-u2-rv-e2.md | session_01DgYSWoU9T6a2hSgbCQrUq6 (opus, Foreman E2 c6) | RUNNING | 01/12 07:10Z
 D-FOCUS-GM (law-3: ONE-door focus plaque shows «Được không · Mất không»; read Được/Mất from picked member; on LIVE too) | review/d-focus-gm (from d-chain-r2 5c501874) | session_01964izFBkV5hJzdV5WhcVCa (opus, Foreman D c4) | RUNNING | 01/12 07:16Z
 EV-FACE-NUM-4 (fix RV-D-18 soft-lock: Lui hands greyed story card back; restack LIVE 0a9925ca) | review/ev-face-num-b 6322ab56 (88db360c + F1 hand-back + LIVE 0a9925ca) | session_01964izDfw5qoSGYhs5SoUnX (opus, Foreman D c4) | SSK (ready for review) | 01/12 07:55Z
+RV-D-19 (opus delta reviewer review/ev-face-num-b 6322ab56 vs RV-D-18) | reports/ev-face-num-b-rv19.md | session_01964izCZwecbozoABAyGjTW (opus, Foreman D c4) | RUNNING | 01/12 07:25Z
