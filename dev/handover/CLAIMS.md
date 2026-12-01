@@ -1107,7 +1107,7 @@ E2-HOME-GUEST-4 (round 4: fix RV-E2-42: j95b/e68 home binds as her own card via 
 RV-D-11 (BIG reviewer review/story-spine-b d7dbc492, delta vs RV-D-8) | reports/story-spine-b-rv11.md | session_01964izBpsYEXsHrCgCsxVhb (opus, Foreman D c3) | RUNNING | 01/12 02:14Z
 E2-PREG-TAPS-2 (fix RV-E2-40: hidden Nặng = found-card Báo tin road + gtNang bạc; gt3 mirror her+NPC; kfirst → KIT REQUEST to B) | review/e2-preg-taps (base rv 0ba15d46) | session_01DgYSWoJcE39UXaAiE5HPYk (opus, Foreman E2 c5) | RUNNING | 01/12 02:31Z
 RV-D-12 (BIG reviewer review/d-chain-r2 d768a312, delta vs RV-D-9) | reports/d-chain-r2-rv12.md | session_01964izCZRe2481qNjcH8kHp (opus, Foreman D c3) | RUNNING | 01/12 02:32Z
-RV-E2-44 (re-reviewer r3 review/e2-ht-seeks 05e33b4f) | reports/e2-ht-seeks-rv3-e2.md | session_01DgYSWnFLVzW95Qb7vU7YaU (opus, Foreman E2 c5) | RUNNING | 01/12 02:45Z
+RV-E2-44 (re-reviewer r3 review/e2-ht-seeks 05e33b4f) | reports/e2-ht-seeks-rv3-e2.md | session_01DgYSWnFLVzW95Qb7vU7YaU (opus, Foreman E2 c5) | DONE PASS 8cbca7db (archived) | 01/12 02:45Z
 STORY-SPINE-D (fix RV-D-11 FAIL 2 on story-spine-b d7dbc492) | review/story-spine-b | session_01964izCVBQ4XHRCgsqogPSa (opus, Foreman D c3) | RUNNING | 01/12 02:50Z
 RV-E2-45 (reviewer W4 review/notice-fix-w 3ebc7e9f, WebKit lookbehind) | reports/notice-fix-w-rv-e2.md | session_01DgYSWoiyvc7e7YCGaqc7b5 (sonnet, Foreman E2 c5) | RUNNING | 01/12 02:59Z
 RV-E2-46 (re-reviewer r3 N16 unit 1 review/e2-n16-cards 0929310e, shown=applied engine) | reports/e2-n16-cards-rv3-e2.md | session_01DgYSWnYxPphnACUPRNkGVs (opus, Foreman E2 c5) | RUNNING | 01/12 03:30Z
