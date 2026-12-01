@@ -52,7 +52,7 @@ function capTrim(p,stay){const gone=[];try{if(!p||!Array.isArray(p.staff)||p.coo
 function srvRehome(x,from){try{if(!x||x.coop)return"";const i=x.role==="maid"?0:1,guest=!!(window.COOPW&&COOPW.on&&COOPW.seat==="b");
  if(!guest&&typeof rivals!=="undefined"){const D=rivals.filter(v=>v&&v!==from&&v!==(S&&S.thO)&&v.alive!==false&&!v.out&&!v.coop&&Array.isArray(v.staff)&&hhHas(v)[i]<capOf(v)[i]);
   if(D.length){const v=D.sort((a,b)=>(rkOf(b)||0)-(rkOf(a)||0))[0];v.staff.push(x);x.went=v.name;delete x.kept;return"h"}}
- if(S&&typeof npool==="function"){const P=npool();(P[x.role]=P[x.role]||[]).push(x);x.kept=1;x.went="";return"p"}}catch(e){console.error("srvRehome",e)}return""}
+ if(S&&typeof npool==="function"){const P=npool();(P[x.role]=P[x.role]||[]).push(x);x.kept=1;x.keptT=S.turn;x.from=from?key(from):"";x.went="";return"p"}}catch(e){console.error("srvRehome",e)}return""}
 /* where she went, as she reads it */
 function srvWent(s){return s&&s.went?`sang hầu bên ${s.went}`:"về Nội vụ phủ chờ chia việc"}
 /* the one way she is told that Nội vụ phủ took servants back (capTrim; jstaff fitCap goes through capTrim) */
