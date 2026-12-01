@@ -12,7 +12,7 @@
   for(const v of liveRivals(true)){if(!v.alive||v.out||v.confined||(v.malice||0)<WD.frameMalice)continue;
    const L=T.filter(t=>t!==v&&hostility(v,t)>=netThK(v,"host","hostHi")&&ACT.giahoa.ok(v,t));if(!L.length)continue;
    const o=npcWhy("wdFrame",{v,L},x=>!!x.tgt&&roll(WD.frameP));if(!o)continue;/* npc-purpose G2: she plants contraband on the one she hates most, from her malice (frameP = the success) */
-   const t=o.tgt;const x=wdFrame(v,t);if(x){add+=x;try{log(x)}catch(e){}}if(S.dead)break}}}catch(e){console.error(e)}
+   const t=o.tgt;const x=ACT.giahoa.f(v,t)/* E2-J92-PARITY (law 1/4): the act's own priced path — jecon pays econSchemePrice above the base, wdFrame the base — as her act (was wdFrame direct = the base only) */;if(x){add+=x;try{log(x)}catch(e){}}if(S.dead)break}}}catch(e){console.error(e)}
  return (r||"")+add}})();
 /* pacing (measured: without it an angry palace impeached her ~140 times a life). Same for every accuser and every target:
    an accuser waits WD.vpCdA tuần between impeachments and WD.frCdA between frame-ups; a target is not impeached again within
