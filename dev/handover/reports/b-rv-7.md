@@ -14,3 +14,9 @@ KIT CHECK: reuses kaRows (j63, the ONE row writer) · kitTonRow «Tốn: không�
 | quickcheck | — | asked B-QC (queued after nw-pron / court-odds / flip-back-words) |
 Laws: 3 (a zero price is no price; empty Tốn reads «không»; real prices + «0 đến 1 khắc» range kept) · 4 (filter only, no number typed) · 9 (inside the kit writer) · 11 (one writer = every option card / act card / plaque / pbtn; sweep C + pbtn probe).
 ### VERDICT: PASS (unit) — LAND READY review/kit-ton-zero-rv7 1db3997c06 when B-QC's quickcheck is green.
+Note (FOREMAN B c4 00:13Z asked): «Tốn không» on the pbtn after a zero price = the ruled wording — OD canon (OD L2608, law 14 overwrite of 06:50Z (E)): «KEEP ALL result/gain/cost rows everywhere — «Tốn: không», «Được: không» …» → no flag.
+
+## REVIEW 2 — review/kit-nw-pron 026c1a8a (keeper, K-NW-PRON; on LIVE 265b8b62) — unit tests by B-RV-6 (kit-nw-pron LIVE FAIL 213 → PASS 591; .knw overflow 0 / 97 Fold+iPad)
+KIT CHECK: reuses kNwMk (kit name-word marks); no new part.
+B-QC quickcheck vs LIVE 541d6edc: perf PASS (render 335/329, tab 587/586, buổi 2369/2229, tasks>200 59/66, worst 3054/4129 ms; open 2670 ms; old save ok; 0 page errors). Core gates FAIL = identical on LIVE alone (G2 night card; kit-std-scan X06/X08/X22 — B-QC ran LIVE 541d6edc alone: X22 «Tốn» glued pre-existing) → not this unit.
+### VERDICT: ★ PASS — LAND READY review/kit-nw-pron 026c1a8a (LB-1 restacks on LIVE 2f27bb49; MAIN 218 wants it in the LB-1 stack for E2 n1-rival).
