@@ -86,3 +86,27 @@ INFO items — family verdict:
 3. «thiện cảm 0» zero piece on dodge / vừa lines (LIVE same) — kit K-HINT-WINLOSS («a 0 piece = no piece», KIT READY b93a382a) → not this unit.
 4. Note for law 2 (pre-existing, not this unit): the slap tier is a draw inside the «nhẹ» door plaque (jdf:90 slapTierOf / slapNpcTier), so a «Làm nhục · nhẹ» tap can land vừa/nặng; the new Kèm mark now tells it honestly. Whether the door tier should bound the slap tier is a design question for the foreman, not a fault of this unit.
 Shots: scratch only (not in git, not on CDN).
+
+## D-DATA-D
+PRIORITY #1 CHECK: OD 3 hits «giá họa/giahoa» (none about the base price) | main origin/main 4af48caa j92:306 still `ap(a,{bac:-40})`; act c: already `-BAL.actBac.giahoa` (j92:356) | review/* review/d-data-cd b8ab0c2a (gate + patch, HELD), review/ev-face-rescan-c-rv32 aa1f478b (owns j92:306 Đức token); no review/d-data-d before | claims none for D-DATA-D (FOREMAN_D_STATUS 19:11Z opened this session).
+KIT CHECK: no UI touched (one data token); kit-std-scan REPORT_ONLY run below.
+**review/d-data-d dfd25a49** (on review/ev-face-rescan-c-rv32 aa1f478b = ld1-bundle-11 + -c, RV-D-32 PASS; 2 files +26/−1, 0 deletions):
+- j92.js:306 `wdFrame`: `ap(a,{bac:-40})` → `ap(a,{bac:-BAL.actBac.giahoa})` (the sed from §Unit (d), applied verbatim on -c's line; -c's `BAL.eff.j92.ducWdFrame` untouched).
+- dev/test/wdframe-bac-face.js cherry-picked from review/d-data-cd b8ab0c2a (gate file only, unchanged).
+
+Gates (offline builds, CTM_IMG_BASE=""):
+| gate | LIVE 4af48caa | branch dfd25a49 |
+|---|---|---|
+| wdframe-bac-face | **FAIL 16** (base 55: face 124 / real 109 …; base 25: face 56 / real 71 …) | **PASS** (all taps face = real) |
+| one-core-guard | — | PASS (fails 0; inline 2605 ≤ 3592) |
+| oldsave-r1 (old = LIVE build) | — | 16 / 16 |
+| kit-std-scan REPORT_ONLY Fold+iPad | PASS | PASS (= LIVE) |
+| rcv-sab-face | — | PASS |
+Mutation: the LIVE build is the mutation (typed 40 back = FAIL 16). No offline index.html / assets.json / sw.js committed.
+
+Law 1 family scan (`(ap|punPlus|ducAdd)(x,{stat:-N` over j92.js, jwd92b.js, jwdinv.js after the fix):
+| line | typed | wd frame? | face? | status |
+|---|---|---|---|---|
+| j92:306 | bac −40 | yes (giahoa) | yes (Tốn) | FIXED → BAL.actBac.giahoa |
+| j92:401 | sung −6 (punPlus, NPC loses own ngự tứ and is told on) | no (wdNtLost NPC branch) | no (news line prints no number) | NOTED, not changed: her twin path uses BAL.eff.j92.sungWdNtMonth = −10 (j92:398/408), so NPC −6 vs her −10 is a two-way (law 1) + one-core (law 4) gap; changing it changes NPC mechanics → foreman / law 16 call |
+No other hand-typed stat payment in the wd files. Outside the wd family (INFO for the one-core lane, not touched): j28:112 sung −2, j54:103/104/106/117/129, j71:95 bac −20, j8:348 sung −20, jbal2:69 bac −20, jpet:90–92.
