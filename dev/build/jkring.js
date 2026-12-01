@@ -11,9 +11,9 @@
    STEPS OUT of the group (the others dim) and her own acts drop. Only the person she talks to stands on the scene — HER figure never walks in (her figure = two-person dialogue only, §102).
    No dotted oval, no frame, no panel (OD 24/11 ~08:55Z / ~15:30Z). Motion = transform + opacity only (60 fps at CPU 4x, dev/test/kit-ring.js perf).
    API: kitRing.open({people, idx:[curPeople index], mode:"person"|"group", bg}) → R ; kitRing.close() ; kitRing.cur ; R.turnBy(d) ; R.turnTo(i) ; R.focus() ; R.back() ; R.setMode(m)
-   Wiring (prototype, review/ring-build): a place visit with ≥ KIT_RING.min people (not chests) opens the ring over the place stage; ✕ = back to the place stage. Off under robots (window.__bot). */
+   Wiring (RING-ALL, owner OD 01/12 ~20:55Z): EVERY place visit with ≥ BAL.kring.minRing (1) people of rank (not chests) opens the ring over the place stage — by the walk (goTo) or any other entry (lãnh cung, a summons, a servant-life walk: the visit watcher); ✕ = back to the place stage. Off under robots (window.__bot). */
 (function(){try{
-const KIT_RING=window.KIT_RING=window.KIT_RING||{min:5,wire:true,
+const KIT_RING=window.KIT_RING=window.KIT_RING||{wire:true,/* RING-ALL: the people count that opens a ring is BAL.kring.minRing / minWheel (law 4), not a kit knob */
  fh:{kv1:.60,kv2:.70}/* front figure height / layer height */,fhF:{kv1:.90,kv2:.95}/* focus figure height */,fx:{kv1:.30,kv2:.27}/* focus centre x / width */,
  rx:{kv1:.36,kv2:.33},ry:{kv1:.10,kv2:.11},floor:.955,tagPad:4 /* KK84: a name tag's bottom stays ≥ this many px above the ring layer bottom (tab bar) */,/* slot sizes + dim = the 3 tiers KRING_MATH.tier (BAL.kring) */
  grpFh:1/* group lead = the stage size too (owner 20:27Z); members beside her ×.9 depth */,stdR:{kv1:.747,kv2:.725}/* LIVE stage figure image px / stage px (fallback) */,grpGap:.22/* member spacing / member height (members overlap: one cluster) */,grpW:{kv1:.56,kv2:.50}/* focused group max width / layer width */,
@@ -352,11 +352,17 @@ const kitRing=window.kitRing={open,close,groupsOf,get cur(){return CUR},
  front:()=>CUR?front(CUR):-1};
 /* ---------- wiring (prototype): a crowded place visit opens the ring over the place stage ---------- */
 function wants(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||!S||S.dead||(typeof Q!=="undefined"&&Q.length))return false;if(window.NHV&&NHV.owns&&NHV.owns())return false;/* the garden area scene shows its own people (jnhv) */const V=S.visit;if(!V||V.k==="home")return false;
- return V.people.filter(ringable).length>=KIT_RING.min&&!!ringPlan(V.people)&&(typeof tab==="undefined"||tab==="act")}catch(e){return false}}
+ return V.people.filter(ringable).length>=Math.max(1,KB().minRing|0)&&!!ringPlan(V.people)&&(typeof tab==="undefined"||tab==="act")}catch(e){return false}}
 kitRing.wants=wants;kitRing.plan=ringPlan;
 /* the person held by the ring IS on the scene: the game's encounter flow (jdfv showModal) plays her event frames in the ring focus even when her stage token is folded («+N») under the ring */
 if(typeof dfHasFig==="function"){const h0=dfHasFig;dfHasFig=window.dfHasFig=function(i){try{if(CUR&&CUR.sel>=0&&CUR.who&&CUR.who.i===i&&CUR.F&&DF.F===CUR.F)return true}catch(e){}return h0.apply(this,arguments)}}
-if(typeof goTo==="function"){const g0=goTo;goTo=window.goTo=function(k){const r=g0.apply(this,arguments);try{if(k!=="home"){const V=S.visit;let n=0;const tick=()=>{if(S.visit!==V||kitRing.cur||++n>240)return;/* a walk encounter / place event (Q) first: the ring opens when its frame is done */if(wants()&&document.getElementById("modal").hidden)open({mode:KIT_RING.mode0||"person"});else setTimeout(tick,250)};setTimeout(tick,60)}}catch(e){console.error("kitRing wire",e)}return r}}
+/* ONE arrival rule (RING-ALL): a NEW visit (S.visit object) opens the ring once, when its arrival frames (Q / #modal) are done; ✕ keeps the place stage for that visit (no re-open).
+   Fed by goTo (the walk) and by every stage render (entries that do not walk: lãnh cung coldVisit, a summons, the servant life srvVisitOf, a co-op rejoin). */
+let AUTO=null;
+function arrive(){try{const V=S&&S.visit;if(!V||V.k==="home"||AUTO===V||kitRing.cur)return;AUTO=V;let n=0;const tick=()=>{if(S.visit!==V||kitRing.cur||++n>240)return;/* a walk encounter / place event (Q) first: the ring opens when its frame is done */if(wants()&&document.getElementById("modal").hidden)open({mode:KIT_RING.mode0||"person"});else setTimeout(tick,250)};setTimeout(tick,60)}catch(e){console.error("kitRing wire",e)}}
+kitRing.arrive=arrive;
+if(typeof goTo==="function"){const g0=goTo;goTo=window.goTo=function(k){const r=g0.apply(this,arguments);try{if(k!=="home")arrive()}catch(e){console.error("kitRing wire",e)}return r}}
+if(typeof renderStage==="function"){const rs0=renderStage;renderStage=window.renderStage=function(){const r=rs0.apply(this,arguments);try{if(KIT_RING.wire&&!window.__bot&&!window.__kringOff&&S&&S.visit&&S.visit!==AUTO&&S.visit.k!=="home")setTimeout(arrive,0)}catch(e){}return r}}
 
 /* ---------- §104.2 wiring A: EVERY person-picker frame (a #modal option list where every card is a person: plant a servant, probe, evidence, item target, gift receiver,
    offer, spy, hire, close maid, scold, runner …) → vòng người. The frame stays the game's own (its buttons run the pick); the ring is its face: front-tap → big figure LEFT,
@@ -396,7 +402,7 @@ kitRing.modalPeople=modalPeople;kitRing.ringable=ringable;
 /* ---------- §104.2 wiring B REMOVED (KK85, owner 29/11 ~17:50Z on Hậu cung › Phi tần «‹ tên · i/n ›»: «cái danh sách hồi xưa đâu, danh sách hồi xưa xem còn dễ hơn á»):
    every face strip pager() is the old kit LIST again (j15 .pstrip: all faces in one row, tap a face = her card); no strip → ring button. Rings stay for pickers / stage / groups. ---------- */
 /* ---------- §104.2 wiring C: the place stage — a tapped stage figure / rail person opens the ring at that person (any count; the old token pop-up card does not open) ---------- */
-function stageRing(idx){try{const P=typeof curPeople==="function"?curPeople():[];const p=P[idx];if(!p||!ringable(p))return false;const pl=ringPlan(P);if(!pl||P.filter(ringable).length<(KB().minWheel||0))return false;/* WHEEL CAP: too many people and groups → the old figure view; fewer than BAL.kring.minWheel (1–2) → her plain kit card (the old figure view) */
+function stageRing(idx){try{const P=typeof curPeople==="function"?curPeople():[];const p=P[idx];if(!p||!ringable(p))return false;const pl=ringPlan(P);if(!pl||P.filter(ringable).length<(KB().minWheel||0))return false;/* WHEEL CAP: too many people and groups → the old figure view; RING-ALL: BAL.kring.minWheel = 1 → a tap on ANY person of rank rings (owner OD 01/12 ~20:55Z) */
  open({mode:pl,people:P,at:idx}).then(R=>{if(R&&R.list.length&&pl==="person")setTimeout(()=>{if(CUR===R&&R.sel<0&&front(R)===R.list.findIndex(x=>x.i===idx))focus(R)},700)});return true}catch(e){return false}}
 kitRing.stageRing=stageRing;
 /* the stage figure tap enters jdfv's focus view (dfOpen): with the ring wired, the ring holds her instead (ONE figure view) */

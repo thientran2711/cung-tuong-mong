@@ -1,0 +1,67 @@
+# B-RING-1 — RING-ALL (review/kit-ring-all) — report
+
+PRIORITY #1 CHECK: OD L2835 / L2840 (WHEEL CAP, maxWheel {kv1:7,kv2:12}), L2894 (Hậu cung vòng nhóm by phẩm bậc), L2968 (01/12 ~20:55Z RING-ALL, N21 superseded), KK89 audit rows 10/11 (dev/handover/reports/kk89-wheel-audit.md) | main 98fc3b0d: jkring.js (ring, wiring A/C, `KIT_RING.min` 5), jkit.js KIT_SLOTS page 2 / spread 4 (`kitSlotsN`, read by j59lay only), jnhv.js (garden area scene) | review/hc-ring-r4-rvb5 dd9e1bf7 (R5: HC-RING r4 + kk-wheel7 + act-card3), review/lc51-b b559d43b (act-card3 × §98.20b OPTION A union, own gate) | claims RING-ALL = Foreman B c6 → B-RING-1.
+KIT CHECK: reuses kitRing (§104, vòng người / vòng nhóm), kitPick thẻ gỗ (§98.1), WHEEL CAP kitWheelFits / ringPlan (§104.6), the Hậu cung ring jhcring (§104.7 info pane). No new kit part.
+
+START_CTX ~3 % (depth 7, lineage limit 8).
+
+## Owner words (verbatim, OD 01/12 ~20:55Z)
+«Cái vụ mà 4 người gì đó tôi nhớ là mình đã bắt đầu đổ qua cái kiểu vòng quay, cái vòng người hoặc là vòng nhóm rồi, mà tại sao vẫn còn giữ cái kiểu 3 người, 2 người, 4 người gì là sao tôi không hiểu.»
+
+## What changed
+1. R5 restack (step 1, 03543364): the HC-RING r4 + WHEEL CAP parts of review/hc-ring-r4-rvb5 dd9e1bf7 onto LIVE 98fc3b0d by 3-way merge per file
+   (jhcring.js, jkring.js, jkring-item.js, jbal2.js, jbaldf.js, jamove.js, jagharm.js, assemble.py, tests, KIT.md §104.6 / RING FACE / WIRED). No conflict.
+   The act-card3 KK93 stack that R5 also carries (jfocus / jdf / jdfv / jkhand / jkpick / jkstage / j59 / j61 / jopic / jaccp; 14 hunks vs LIVE §98.20b) is NOT folded:
+   it is already its own unit review/lc51-b (OPTION A union, KEEPER OK, gated on flip-move); folding it here would redo that work.
+   hc-ring-rank.js PASS Fold + iPad on the restack.
+2. RING-ALL (step 2):
+   - `BAL.kring.minRing = 1` (new; was the kit knob `KIT_RING.min` 5, law 4) and `BAL.kring.minWheel = 1` (was 3, KK89 row 11) — canon overwrite per OD 01/12 ~20:55Z.
+   - ONE arrival rule `kitRing.arrive()` (jkring): a NEW visit opens the ring once its arrival frames are done, fed by goTo AND by every stage render, so entries that
+     do not walk (lãnh cung coldVisit, summons, servant life srvVisitOf, co-op rejoin) open it too. ✕ keeps the place stage for that visit.
+   - jnhv `NHV.owns()` only while she stands in the garden (LIVE bug found by the scan: a stale `S.hall` of Ngự hoa viên kept the place ring out of every later place
+     entered without a walk, e.g. lãnh cung).
+   - Harness knobs: tests that kept the place ring out with `KIT_RING.min=…` now use `BAL.kring.minRing` (dlgs-play, ev-choice3-scan/tap, ev-face-num-scan, playstop-dayq);
+     kk89b-wheel7 P5 follows the new canon (2 people → ring).
+   - KIT.md §104 WIRING + §104.6 rewritten in place.
+3. Not changed (kept by owner rulings, law 16/17): her room stage (`home`: her household; a tap on a person of rank there rings), the Ngự hoa viên area scene (jnhv, OD 24/11),
+   the old kit LISTS of KK85 (face strips, Ân oán, Phe phái, Việc nhờ — owner 29/11 ~17:50Z «danh sách hồi xưa»), event dialogue stages (two-person talk, OD 26/11 ~18:55Z).
+   KIT_SLOTS (page 2 / spread 4) stays as the layout of the place stage UNDER the ring (seen after ✕) and of her room.
+
+## Scan — `node dev/test/kit-ring-all-scan.js <url> <shots>` (before = LIVE 98fc3b0d, after = this branch)
+
+**Totals** — before: `SUMMARY ring 12 fixed 111 area (NHV, apart) 8 skip/none 55` · after: `SUMMARY ring 166 fixed 0 area (NHV, apart) 8 skip/none 12`.
+**FIXED (people of rank on the KIT_SLOTS page 2 / spread 4 stage, no ring): before 111 → after 0.** Page errors 0 / 0.
+
+Legend: RING = the kit person ring holds them (vòng người, or vòng nhóm over the cap); FIXED = fixed-slot stage; AREA = Ngự hoa viên area scene (jnhv, OD 24/11, kept, counted apart);
+NONE = people of rank there but none drawn on the stage (folded); NOONE = no person of rank came (the day plan moved them); SKIP = the place refused entry (dtd: its own enter hook, no people view).
+Harness: every case by day (S.buoi 0), the access gate j41 bypassed (`__accStay`), people placed by day-plan rows (S.roster), arrival frames drained.
+
+| screen (Fold 755x1000 + iPad 1180x820; places × 1·2·3·4 people) | before LIVE 98fc3b0d | after |
+|---|---|---|
+| place vuon | AREA 8 | AREA 8 |
+| place thu | FIXED 8 | RING 8 |
+| place dtd | SKIP 8 | SKIP 8 |
+| place tn | FIXED 8 | RING 8 |
+| place kn | FIXED 1 · RING 7 | RING 8 |
+| place r2 | FIXED 5 · RING 3 | RING 8 |
+| place r3 | FIXED 8 | RING 8 |
+| place r4 | FIXED 8 | RING 8 |
+| place r5 | FIXED 7 · NONE 1 | RING 8 |
+| place tyv | FIXED 8 | RING 8 |
+| place ksp | FIXED 8 | RING 8 |
+| place lc | FIXED 7 · NOONE 1 | RING 8 |
+| place cnh | NONE 4 · NOONE 4 | RING 8 |
+| place tgk | NONE 4 · NOONE 4 | RING 8 |
+| place ttp | FIXED 8 | RING 8 |
+| place acs | FIXED 8 | RING 8 |
+| place dc | FIXED 4 · NOONE 4 | RING 8 |
+| place nth | FIXED 4 · NONE 4 | RING 8 |
+| place pd | NONE 4 · NOONE 4 | RING 8 |
+| place nvp | FIXED 8 | NOONE 1 · RING 7 |
+| place dtv | FIXED 8 | NOONE 1 · RING 7 |
+| stage tap (2 people, after ✕) | RING 2 | RING 2 |
+| lãnh cung | FIXED 3 · NONE 3 | RING 6 |
+| Hậu cung tab court (before = the old kit face list, KK85; after = HC-RING per OD L2831) | NONE 2 | RING 2 |
+| Hậu cung tab rv | NONE 2 | RING 2 |
+| Hậu cung tab men | NONE 2 | RING 2 |
+| Hậu cung tab staff | NONE 2 | RING 2 |

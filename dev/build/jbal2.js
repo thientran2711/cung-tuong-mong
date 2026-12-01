@@ -34,7 +34,12 @@ BAL.kring={dimB:.48,dimS:.6,
     thoại màn hình dọc»; KK89 wheel audit): a ring (vòng người · vòng bảo vật) only for a FILTERED set of at most maxWheel[device] choices — kv1 (Fold / portrait) 7, kv2 (iPad
     landscape) 12; a bigger set = the old grid / list; a crowded place with more people = vòng nhóm (each group ≤ the cap). minWheel = fewest people a stage-figure tap rings
     (fewer = her plain kit card, MAIN rec on audit row 11). Read only through kitWheelMax / kitWheelFits (jkring.js). */
- maxWheel:{kv1:7,kv2:12},minWheel:3};
+ maxWheel:{kv1:7,kv2:12},
+ /* RING-ALL (owner OD 01/12 ~20:55Z «… mình đã bắt đầu đổ qua cái kiểu vòng quay, cái vòng người hoặc là vòng nhóm rồi, mà tại sao vẫn còn giữ cái kiểu 3 người, 2 người, 4 người»;
+    N21 «4 people on iPad» SUPERSEDED, CANON OVERWRITE of the KK89 row 10 «≥ 5 people» + row 11 «1–2 people → no ring»): the people of a place are seen and picked through the
+    kit person ring at ANY count — minRing = fewest people of rank at a place visit that open the ring on arrival (was KIT_RING.min 5), minWheel = fewest people a stage-figure
+    tap rings (was 3). Over maxWheel = vòng nhóm (ringPlan). */
+ minRing:1,minWheel:1};
 /* HẬU CUNG RANK LEVEL (owner OD 30/11 ~02:15Z, jhcring (6)): a phẩm bậc slot of the Phi tần ring shows at most rankShow figures of that rank (its plate = the rank word,
    its line = the real count); «Xem từng người» shows them all, ≤ maxWheel per view */
 Object.assign(BAL,{hcring:{rankShow:3}});

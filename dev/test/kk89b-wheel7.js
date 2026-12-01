@@ -63,10 +63,10 @@ const FAIL=[];const chk=(tag,n,ok,d)=>{console.log(`${tag} ${ok?'ok  ':'FAIL'} $
   else{const ok=await p.evaluate(()=>{const P=curPeople();const i=P.findIndex(x=>kitRing.ringable(x));return kitRing.stageRing(i)});await w(2500);r=await ringInfo();chk(tag,'P3 stage ring (no figure drawn: called) in a crowd > 7 → vòng nhóm',ok&&!!r&&r.mode==='group',r)}
   await shot('P3-stage');
   await p.evaluate(()=>{delete window.__agOff});/* the agent world lives again (HARNESS hold above ends with the crowd checks) */
-  /* P5 (MAIN rec on audit row 11, BAL.kring.minWheel 3): a stage tap where only 1–2 people of rank stand → no ring (her plain card / the old figure view) */
+  /* P5 (RING-ALL, owner OD 01/12 ~20:55Z, CANON OVERWRITE of the audit row 11 «1–2 people → no ring»; BAL.kring.minWheel 1): a stage tap where only 2 people of rank stand → the ring (vòng người) */
   const p5=await p.evaluate(()=>{kitRing.close(true);const V=S.visit,keep=V.people;const two=keep.filter(x=>kitRing.ringable(x)).slice(0,2);V.people=two;let ok=null;
    try{ok=kitRing.stageRing(0)}finally{V.people=keep}return{min:BAL.kring.minWheel,n:two.length,ring:ok}});
-  chk(tag,'P5 stage tap with 2 people (< minWheel 3) → no ring',p5.min===3&&p5.n===2&&p5.ring===false,p5);await w(600);
+  chk(tag,'P5 stage tap with 2 people (minWheel 1) → the ring',p5.min===1&&p5.n===2&&p5.ring===true,p5);await w(600);try{await p.evaluate(()=>kitRing.close(true))}catch(e){}
   /* P4: a person-picker frame — 9 people → its own face-card list; 4 people → the ring */
   const picker=async n=>{await reset();await p.evaluate(n=>{const L=liveRivals(true).filter(v=>v.alive);window.__kkOut=L.map(v=>[v,v.out]);L.forEach((v,j)=>{if(j>=n)v.out=true});
     try{tab='act';render();Q.length=0;spyPick()}catch(e){window.__spyErr=String(e)}},n);await w(1800);
