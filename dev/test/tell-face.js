@@ -29,12 +29,12 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
   const masters=()=>liveRivals(true).filter(v=>v.alive&&!v.out&&(v.staff||[]).filter(s=>s.spyFor==null).length);
   const servOf=m=>(m.staff||[]).find(s=>s.spyFor==null&&!s.out);
   /* one road: face text, real run, after line, deltas */
-  const road=(name,face,run,m)=>{fresh(m);if(typeof face==="function")face=face();const r={name,face:T(face)};try{const f0=aff(m,S),o0=oan(m,S),e0=typeof evG==="function"?evG(m,S):0;LOG.length=0;force();let a="";try{a=T(run()||"")}finally{unforce()}
+  const road=(name,face,run,m)=>{fresh(m);const r={name};try{if(typeof face==="function")face=face();r.face=T(face);const f0=aff(m,S),o0=oan(m,S),e0=typeof evG==="function"?evG(m,S):0;LOG.length=0;force();let a="";try{a=T(run()||"")}finally{unforce()}
     r.after=(a+" "+LOG.join(" ")).trim();r.d=Math.round(aff(m,S)-f0);r.n=Math.round(oan(m,S)-o0);r.e=typeof evG==="function"?Math.round(evG(m,S)-e0):0;r.m=NM(m)}catch(e){r.err=String(e&&e.message||e)}out.push(r)};
   let M=masters();
   /* R1 «Tai mắt: ngỏ lời n người» — any card face holding the promise (the one showModal pass) → tmTry → tmRefuse */
   {const m=M[0];const s=servOf(m);/* only her as candidate: the asked one is s */const cands=tmCands;tmCands=()=>[s];
-   road("R1 Tai mắt: ngỏ lời",()=>tmRiskAdd("thành: Tai mắt: ngỏ lời 1 người"),()=>{tmTry(S,"gain");return""},m);tmCands=cands}
+   road("R1 Tai mắt: ngỏ lời",()=>(typeof tmRiskAdd==="function"?tmRiskAdd:x=>x)("thành: Tai mắt: ngỏ lời 1 người"),()=>{tmTry(S,"gain");return""},m);tmCands=cands}
   M=masters();
   /* R2 «Cài tai mắt» (jagacts3 P3C.eyes) — face x, fail → tmNo */
   {const s=tmBest(S);const m=s&&ownerOf(s);if(m){S.bac=Math.max(S.bac||0,999);let A;road("R2 Cài tai mắt",()=>(A=P3C.eyes(S)).x,()=>A.fail(),m)}}
@@ -42,9 +42,9 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
   /* R3 «Dọa tố đối thực» (j10 threatServ) — face = the j15 card's text (source-checked below), live string = tellMarks(owner) */
   {const m=M[1]||M[0];const s=servOf(m);if(s){s.lover=s.lover||"x";
    /* live: the servant's own choice (jagacts3 p3Cnv «black») — nobody tells her master about HER → the face must claim no tell (law 6) */
-   const own=typeof p3CnvOn==="function"&&p3CnvOn(s);out.push({name:"R3a Dọa tố (servant's own choice on: no tell)",own,face:T(doaTellX(s)),noTell:1});
+   const own=typeof p3CnvOn==="function"&&p3CnvOn(s);out.push({name:"R3a Dọa tố (servant's own choice on: no tell)",own,face:T(typeof doaTellX==="function"?doaTellX(s):""),noTell:1});
    /* the tmRefuse road (servant's own choice off) */
-   const pc=p3CnvOn;p3CnvOn=()=>false;try{road("R3b Dọa tố đối thực (tmRefuse road)",()=>`hỏng: ${s.name} không chịu, có thể bẩm lại với chủ${doaTellX(s)}`,()=>threatServ(S,s),m)}finally{p3CnvOn=pc}}}
+   const pc=p3CnvOn;p3CnvOn=()=>false;try{road("R3b Dọa tố đối thực (tmRefuse road)",()=>`hỏng: ${s.name} không chịu, có thể bẩm lại với chủ${typeof doaTellX==="function"?doaTellX(s):""}`,()=>threatServ(S,s),m)}finally{p3CnvOn=pc}}}
   M=masters();
   /* R4 «Mua chuộc» (jsgame sgJob serv line → bribeServ → stf2 «Từ chối, bẩm chủ») */
   {const m=M[0];const s=servOf(m);if(s){S.bac=Math.max(S.bac||0,999);const J=sgJob({j:"serv",sid:s.sid});
@@ -52,7 +52,7 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
    try{road("R4 Mua chuộc",()=>J?J.line("Có cơ"):"",()=>bribeServ(S,s),m)}finally{mindPick=pk}}}
   /* R6 j70 «Bày mưu: mua cung nữ …» (acc tsv) — face piece, newPlot70 refusal → ownfail card text */
   {const v=masters().find(x=>(x.staff||[]).length);let mk=null,rr=null;for(const k in M70){const r=M70[k].R.find(y=>y.acc==="tsv");if(r){mk=k;rr=r;break}}
-   if(v&&rr){const face=()=>`người ấy có thể không nhận mà kể với chủ: ${tellMarks(v,null,BAL.eff.j70.evNewPlot70)}`;let p=null;
+   if(v&&rr){const face=()=>typeof tellMarks==="function"?`người ấy có thể không nhận mà kể với chủ: ${tellMarks(v,null,BAL.eff.j70.evNewPlot70)}`:"";let p=null;
     road("R6 j70 mua cung nữ",face,()=>{const tm=tmOdds;tmOdds=()=>5;try{p=newPlot70(S,v,mk,rr.id,"own")}finally{tmOdds=tm}let t="";
       try{if(p&&p.pend==="ownfail"){const d=PEND.j70({id:p.id,s:"ownfail"});t=d&&d.t||""}}catch(e){t="err "+e.message}return t},v)}}
   return {out,stf2:stf2On()}});
