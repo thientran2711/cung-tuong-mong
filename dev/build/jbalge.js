@@ -27,6 +27,10 @@ BAL.ge={
  seat:["NDE","THH","HH","TM"],  /* one per world: taken by anyone → every other ending needing it turns fail-only */
  /* summits that close the life with an epilogue under D4 "rec" (the game cannot simulate the life after) */
  exitSum:["FREE","NUN","FOLLOW","NDE","THH","NV","KING","ANNEX","TM","REUNION"],
+ /* N22 gentle closures (MAIN 220 01/12 21:15Z widen: every road ≥1 death-free GENTLE ending, report e2-n22-closures §1): a giữ phận · ân ending of a road
+    whose only gentle closure is missing (pt_su) or can be locked by a lost chapter (pt_tang / ch_benh) OFFERS the close: «Sống tiếp» (D4 rec) or
+    «Khép kiếp này tại đây» (alive closure, its own epilogue). ids = <branch>_<n>, n = 1..4 in GE_CAT order. */
+ exitEnd:["pt_su_1","pt_tang_1","ch_benh_1"],/* bd_soi / bd_hen: no giữ phận · ân ending survives their lost chapter (the lose road keeps an alive uy closure) — flagged, not filled here */
  exitFork:[2,3],       /* leave-palace (owner OD 24/11 ~06:05Z): Ngã rẽ 1 «rời cung» (2) / «theo người» (3) = she leaves the palace → the life closes (jleave «Về sau»), whatever the summit */
  title:{tier:8,carry:"prev"},   /* D5; tier 8 = the top kit plate until K-GE-2 (2-tone Thiên mệnh plate) ships */
  pt:30,                /* leaderboard points of a grand ending (Bảng Thiên mệnh) */

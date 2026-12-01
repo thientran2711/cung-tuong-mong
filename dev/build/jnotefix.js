@@ -81,5 +81,19 @@ function succLine(E){if(!E.h)return "Tiên đế không có hoàng tử nối ng
 if(typeof PEND==="object")PEND.empSeq=function(){const E=S&&S.empSeq;if(!E||S.dead)return null;let who=null;try{who=typeof pEmp==="function"?pEmp():null}catch(e){}
  if(!E.st)return{who,art:"img/ev-quoc-tang.webp"/* approved D32 art (j32 END_ART) */,t:`<p>${E.nm} băng hà, thọ ${E.age} tuổi.</p><p>Nguyên do: ${E.why||"ngài lâm bệnh nặng rồi băng hà"}.</p>`,o:[{n:"Quỳ nghe tin dữ",fx:{},x:"tiếp: lệnh quốc tang và di chiếu",go:()=>{E.st=1;pushDil(mkP("empSeq",{}),"Quốc tang")}}]};
  return{who,art:"img/ev-quoc-tang.webp",t:`<p>Chuông Cảnh Dương gióng liền chín hồi; cả nước để quốc tang. Hậu cung bỏ hết trâm hoa, mặc đồ trắng, quỳ khóc ở linh cữu tiên đế.</p><p>${succLine(E)}</p>`,
-  o:[{n:"Theo lục cung để tang",fx:{},x:"tiếp: số phận của ngươi sau ngày tiên đế băng hà",go:()=>{E.st=2;/* after this tap has closed its card (the ending repaints the dialog) */setTimeout(()=>{try{if(!S||S.dead||S.empSeq!==E)return;S.empSeq=null;emperorDies("")}catch(e){console.error("empSeq end",e)}},0)}}]}};
+  o:[{n:"Theo lục cung để tang",fx:{},x:bietOk()?`tiếp: số phận do di chiếu và tân Thái hậu định (Thái phi, theo con ra phủ, về quê hay xuất gia)${typeof ttwWarned!=="function"||ttwWarned()?" · hỏng: có thể bị ép tuẫn táng theo tiên đế":""}`:"tiếp: số phận của ngươi sau ngày tiên đế băng hà",go:()=>{E.st=2;/* after this tap has closed its card (the ending repaints the dialog) */setTimeout(()=>{try{if(!S||S.dead||S.empSeq!==E)return;S.empSeq=null;emperorDies("")}catch(e){console.error("empSeq end",e)}},0)}}]
+   .concat(bietOk()?[bietOpt(E)]:[])}};
+/* N22 (2) biệt cung at the reign change (e2-n22-closures; trungsinh.md §3 B): when her fate is not already sure (not the new Emperor's mother, not Hoàng hậu,
+   not in lãnh cung, not a maid) the Quốc tang card offers the equal road beside the fate roll (law 2: the bạc road — tuẫn táng — has an equal road):
+   «Xin dời ra biệt cung» (pregnant: «Dưỡng thai nơi biệt cung») = an alive closure, no roll (law 3: what she gives up is named before). Stay first, exit last. */
+function bietHeirMine(){try{let h=S.heir&&S.heir.k&&S.heir.k.alive?S.heir:null;if(!h&&typeof allKids==="function"){const c=allKids().filter(([k])=>k.alive&&k.sex==="m").sort((a,b)=>b[0].age-a[0].age);if(c.length)h={k:c[0][0],v:c[0][1]}}return !!(h&&!h.v)}catch(e){return false}}
+function bietOk(){try{return !!(S&&!S.dead&&!S.out&&!(typeof isSrv==="function"&&isSrv())&&S.rank<RANKS.length-1&&!bietHeirMine())}catch(e){return false}}
+function bietOpt(E){const preg=!!(S.preg&&!S.fake);const kids=(typeof mySons==="function"?mySons().length:0)+(typeof myDaus==="function"?myDaus().length:0);
+ const n=preg?"Dưỡng thai nơi biệt cung":"Xin dời ra biệt cung";
+ return {n,fx:{},x:`thành: rời hậu cung, sống trọn đời nơi biệt cung Tây uyển${preg?", sinh con ở đó":""}, không ai còn tính chuyện cũ · kèm: bỏ tước Thái phi và mọi chỗ đứng trong hậu cung mới · kết thúc kiếp này`,
+  go:()=>{E.st=2;setTimeout(()=>{try{if(!S||S.dead||S.empSeq!==E)return;S.empSeq=null;
+   const pre=`Năm ${S.year}, ${E.nm} băng hà, thọ ${E.age} tuổi. `;
+   const t=preg?`${pre}Ngươi mang long thai của tiên đế, dâng biểu xin dời ra biệt cung ở Tây uyển dưỡng thai. Tân đế chuẩn tấu. Đứa trẻ chào đời nơi biệt cung, lớn lên xa mọi tranh đoạt; ngươi sống trọn đời bên con, giữa vườn mai và tiếng chuông chùa xa.`
+    :`${pre}Ngươi dâng biểu xin dời ra biệt cung ở Tây uyển, rằm và mồng một thắp hương cho tiên đế. Tân đế chuẩn tấu.${kids?" Các con ngươi được phép ra vào thăm mẹ.":""} Hậu cung mới ai lên ai xuống không còn liên can đến ngươi; những năm còn lại trôi qua giữa vườn mai và tiếng chuông chùa xa.`;
+   over(n,t,preg?"Dưỡng thai nơi biệt cung":"Dời ra biệt cung sau quốc tang",true)}catch(e){console.error("empSeq biet",e)}},0)}}}
 })();

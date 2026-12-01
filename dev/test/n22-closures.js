@@ -1,0 +1,86 @@
+/* N22 (2) gentle closures (review/e2-n22-closures, report dev/handover/reports/e2-n22-closures.md):
+   0. GAP SCAN (static, the LIVE GE_CAT + GE_DATA + BAL.ge): every road has a gentle alive closure (giữ phận / rời cung / theo người, ân or buông, no seat)
+      that a lost chapter cannot lock — counted before (no exitEnd) and after (BAL.ge.exitEnd); bd_soi is the one flagged road.
+   1. BAN HOA: a lost tuyển tú shows ONE card «Ban hoa» with Về quê (the life closes alive) · Xin ở lại làm cung nữ (the life goes on as a maid of a real consort).
+   2. LÃNH CUNG: «Sống nốt đời nơi lãnh cung» (j14 coldActsOf) is offered after BAL.ag.par3.cold.lifeWk tuần inside, right after Xuất gia; tap = alive close; an NPC has it too (law 1).
+   3. QUỐC TANG: the second card offers «Xin dời ra biệt cung» (pregnant: «Dưỡng thai nơi biệt cung») after «Theo lục cung để tang»; not when her son takes the throne.
+   4. GRAND: a won BAL.ge.exitEnd ending offers «Sống tiếp» · «Khép kiếp này tại đây»; another stay ending keeps the one «Tạ ơn».
+   Real taps on the dialog buttons, Fold 755x1000 + iPad 1180x820; shots to OUT (never in git).
+   usage: node dev/test/n22-closures.js [outdir]   (exit 1 on FAIL) */
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),vm=require('vm');
+const ROOT=path.resolve(__dirname,'..');const OUT=path.resolve(process.argv[2]||path.join(ROOT,'..','.tmp','n22c'));fs.mkdirSync(OUT,{recursive:true});
+let fail=0;const ok=(c,m,x)=>{console.log((c?'ok   ':'FAIL ')+m+(x!==undefined?' '+JSON.stringify(x).slice(0,400):''));if(!c)fail++};
+/* 0. gap scan */
+{const B=path.join(ROOT,'build');const ctx={BAL:{},console};vm.createContext(ctx);
+ for(const f of ['jgecat.js','jbalge.js','jgedata.js','jgedata_w1.js','jgedata_w2.js','jgedata_w3.js','jgedata_bd.js','jgedata_pt.js'])vm.runInContext(fs.readFileSync(path.join(B,f),'utf8').replace(/^const (\w+)=/mg,'var $1='),ctx);
+ const C=ctx.GE_CAT,D=ctx.GE_DATA,G=ctx.BAL.ge;const DW=/chết|qua đời|tự vẫn|tuẫn táng|ban chết|xử tử/i;
+ const scan=ex=>{const R={};for(const b in C){const E=C[b].e;const g=E.map((e,i)=>{const close=e[3]>=2||G.exitSum.includes(e[5])||ex.includes(b+'_'+(i+1));return close&&e[3]!==1&&e[4]!==1&&!G.seat.includes(e[5])});
+  const any=g.some(x=>x),firm=g.some((x,i)=>x&&!(D[b].e[i].fo||[]).length);R[b]=firm?'firm':any?'lockable':'none'}return R};
+ const before=scan([]),after=scan(G.exitEnd||[]);const cnt=R=>['firm','lockable','none'].map(k=>k+' '+Object.values(R).filter(v=>v===k).length).join(' · ');
+ console.log('gap scan BEFORE: '+cnt(before)+' | none: '+Object.keys(before).filter(b=>before[b]==='none')+' | lockable: '+Object.keys(before).filter(b=>before[b]==='lockable'));
+ console.log('gap scan AFTER : '+cnt(after)+' | lockable: '+Object.keys(after).filter(b=>after[b]==='lockable'));
+ ok(Object.values(after).every(v=>v!=='none'),'AFTER: every road has a gentle alive closure');
+ ok(Object.keys(after).filter(b=>after[b]!=='firm').sort().join()==='bd_hen,bd_soi','AFTER: only bd_hen + bd_soi keep a lockable-only gentle closure (their lose road keeps an alive uy closure; flagged in the report)');
+ ok((G.exitEnd||[]).every(id=>{const [b,n]=[id.replace(/_\d$/,''),+id.slice(-1)];const e=C[b]&&C[b].e[n-1];return e&&e[3]===0&&e[4]===0&&!G.exitSum.includes(e[5])}),'BAL.ge.exitEnd = giữ phận · ân stay endings only');
+ let dead=0;for(const b in C)C[b].e.forEach((e,i)=>{if((G.exitEnd||[]).includes(b+'_'+(i+1))&&(DW.test(D[b].e[i].t)||DW.test(D[b].e[i].a)))dead++});ok(dead===0,'the exitEnd epilogues speak of no death of hers',dead)}
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css'};
+(async()=>{const b=await chromium.launch();
+ for(const [W,H,tag] of [[755,1000,'fold'],[1180,820,'ipad']]){
+  const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,hasTouch:true,serviceWorkers:'block'});
+  await ctx.route('http://localhost:8813/**',r=>{const u=new URL(r.request().url());const f=path.join(ROOT,decodeURIComponent(u.pathname));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});return r.fulfill({status:200,contentType:MIME[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)})});
+  const p=await ctx.newPage();p.setDefaultTimeout(600000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));p.on('console',m=>{if(/^DBG/.test(m.text()))console.log(m.text())});
+  await p.goto('http://localhost:8813/index.html',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof selxBanHoa==='function',null,{timeout:240000});
+  await p.evaluate(()=>{SLOT=3;document.getElementById('title').hidden=true;window.__n22Go=1;{const st=document.createElement('style');st.textContent='#kroulw,.kroul,#klife,#kload{display:none!important}';document.head.appendChild(st)}/* the synthetic start() of this test leaves the identity roulette up (a real life taps through it) */
+   window.n22Life=()=>{const b0=window.__bot;window.__bot=1;for(let g=0;g<40;g++){try{store.set(NL_KEY,null)}catch(e){}start();if(S&&S.origin&&!(window.isSrv&&isSrv())&&S.origin.k!=='cnv'&&!(typeof selxHoaThan==='function'&&selxHoaThan(S.origin.k)))break}['kroul','kroulw','dawn','kload','klife'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});Q.length=0;window.__bot=b0;try{closeModal()}catch(e){}return !!S};/* as notice-fix-w-shots: a bot start = a palace life with no new-life screens */
+   window.n22Close=()=>{try{document.querySelectorAll('.kmov,#kprevov,#kg82,#kpodov,.kscn,#kload,#klife,[id^="kroul"],.kroul-ov').forEach(x=>x.remove());const d=document.getElementById('dawn');if(d)d.hidden=true;const ov=document.getElementById('ov');if(ov)ov.hidden=true;try{if(window.DF&&DF.F&&!DF.play)DF.F=null}catch(e){}}catch(e){}}});
+  const shot=async n=>{await p.evaluate(()=>n22Close());await p.waitForTimeout(700);await p.screenshot({path:`${OUT}/${tag}-${n}.jpg`,type:'jpeg',quality:70})};
+  const tap=async name=>{await p.evaluate(()=>{n22Close();try{if(Q.length&&!S.dead)showModal()}catch(e){}});const L=p.locator('#modal .opt:visible, #modal #mclose:visible').filter({hasText:name}).first();await L.scrollIntoViewIfNeeded();await L.click();await p.waitForTimeout(500);const ck=p.locator('#modal button:visible').filter({hasText:/^\s*✓\s*$/}).first();if(await ck.count()){await ck.click();await p.waitForTimeout(600)}};
+  const opts=()=>p.evaluate(()=>{n22Close();try{if(Q.length&&!S.dead)showModal()}catch(e){}if(window.__n22dbg)console.log('DBG',JSON.stringify({hid:document.getElementById('modal').hidden,act:(()=>{const a=typeof dqActEl==='function'&&dqActEl();return a?(a.id||'')+'.'+a.className:null})(),dawn:typeof dqDawn==='function'&&dqDawn(),q0:Q[0]&&Q[0].pid,bot:window.__bot}));const m=document.getElementById('modal');return m&&!m.hidden?[...m.querySelectorAll('.opt[data-m]')].map(x=>x.innerText.replace(/\s+/g,' ').trim()).filter(Boolean):[]});
+  /* 1. BAN HOA — walk real lives through the selection until she is not kept */
+  await p.evaluate(()=>{try{store.set(NL_KEY,null)}catch(e){}start()});await p.waitForFunction(()=>typeof S!=='undefined'&&S&&S.origin,null,{timeout:60000});
+  const ban=await p.evaluate(()=>{window.__bot=1;let lives=0;
+   for(let L=0;L<30;L++){for(let g=0;g<60;g++){try{store.set(NL_KEY,null)}catch(e){}start();if(!S||!S.origin||S.origin.k==='cnv'||selxHoaThan(S.origin.k))continue;S.kcPick='cung';nlAccept();n22Close();if(S.selx2&&S.selx2.days)break}
+    if(!S||!S.selx2||!S.selx2.days)continue;lives++;
+    for(let i=0;i<500&&Q.length&&!S.dead;i++){if(S.selx2.banAsk)break;const m=Q[0];if(m.pid==='kc2Sel'){Q.shift();S.selx.done=1;S.selx.art='';selxSelDo(entSkipRaw());n22Close();continue}if(m.opts){chooseM(m.pid==='selxD'?R(m.opts.length):0);n22Close();continue}closeModal();n22Close()}
+    if(S.selx2.banAsk)return{lives,ban:1,q:Q.map(m=>m.pid||m.t).slice(0,6)}}return{lives,ban:0}});
+  ok(ban.ban===1,`${tag} a real lost tuyển tú reaches the Ban hoa card`,ban);
+  await p.evaluate(()=>{window.__bot=0;Q.sort((a,b)=>(b.pid==='selxBan')-(a.pid==='selxBan'));n22Close();showModal();render()});
+  let o=await opts();ok(o.some(x=>/Về quê/.test(x))&&o.some(x=>/Xin ở lại làm cung nữ/.test(x)),`${tag} Ban hoa card: Về quê + Xin ở lại làm cung nữ`,o);await shot('1-banhoa-card');
+  const snap=await p.evaluate(()=>JSON.stringify(ser()));
+  await tap('Về quê');let r=await p.evaluate(()=>({dead:!!S.dead,fate:S.fate,live:S.live!==undefined?S.live:null}));ok(r.dead&&/ban hoa/i.test(r.fate||''),`${tag} Về quê → the life closes (ban hoa)`,r);await shot('1-banhoa-end');
+  await p.evaluate(s=>{try{closeModal()}catch(e){}quiet=true;deser(JSON.parse(s));quiet=false;document.getElementById('title').hidden=true;Q.sort((a,b)=>(b.pid==='selxBan')-(a.pid==='selxBan'));showModal();render()},snap);
+  o=await opts();ok(o.some(x=>/Xin ở lại làm cung nữ/.test(x)),`${tag} the Ban hoa card comes back from the save`,o);
+  await tap('Xin ở lại làm cung nữ');
+  r=await p.evaluate(()=>{const m=srvM();return{dead:!!S.dead,srv:isSrv(),mis:m?m.name+' '+RANKS[m.rank].n:null,alive:m?m.alive!==false:null,q:Q.map(x=>x.t).slice(0,4),cons:Q.some(x=>x.t==='Nhập cung'),days:S.selx2.days,bac:S.bac}});
+  ok(!r.dead&&r.srv&&r.mis&&r.alive&&!r.cons,`${tag} Xin ở lại làm cung nữ → a maid of a real living consort, no consort entry card`,r);await shot('1-cungnu-card');
+  r=await p.evaluate(()=>{window.__bot=1;let n=0;for(let i=0;i<12&&!S.dead;i++){Q.length=0;try{nextBuoi()}catch(e){return{err:String(e)}}n++}window.__bot=0;Q.length=0;try{closeModal()}catch(e){}tab='act';render();return{n,dead:!!S.dead,srv:isSrv()}});
+  ok(!r.err&&r.n>=6,`${tag} the cung nữ life runs on (12 buổi)`,r);await shot('1-cungnu-act');
+  /* 2. LÃNH CUNG (j14 coldActsOf: her card list in lãnh cung AND every NPC's, law 1) */
+  r=await p.evaluate(()=>{n22Life();S.rank=3;cold('Thử phạt',null,'nang');Q.length=0;try{closeModal()}catch(e){}
+   const pick=()=>coldActsOf(S).map(a=>a.n);const a=pick();S.coldWk=punNow()-BAL.ag.par3.cold.lifeWk;const b2=pick();
+   const v=liveRivals(false).find(x=>x!==S&&!x.out);let npc=null;if(v){v.out=true;v.coldWk=punNow()-BAL.ag.par3.cold.lifeWk;const c=coldActsOf(v).find(x=>x.n==='Sống nốt đời nơi lãnh cung');const t=c?c.go():'';npc={has:!!c,t,settle:v.lcSettle,again:coldActsOf(v).some(x=>x.n==='Sống nốt đời nơi lãnh cung'),alive:v.alive!==false};v.out=false;v.lcSettle=0;v.coldLife=0}
+   return{out:S.out,a,b:b2,npc}});
+  ok(r.out&&!r.a.includes('Sống nốt đời nơi lãnh cung')&&r.b.includes('Sống nốt đời nơi lãnh cung')&&r.b.indexOf('Sống nốt đời nơi lãnh cung')===r.b.indexOf('Xuất gia')+1,`${tag} Sống nốt đời nơi lãnh cung: not before lifeWk tuần, offered after, right after Xuất gia`,r);
+  ok(r.npc&&r.npc.has&&r.npc.settle&&!r.npc.again&&r.npc.alive,`${tag} law 1: an NPC in lãnh cung has the same card; taking it settles her for life (still alive, a real person)`,r.npc);
+  await p.evaluate(()=>{n22Close();tab='act';deal();render()});
+  {const H=p.locator('button[data-tab="act"]').first();if(await H.count()){await H.click();await p.waitForTimeout(1200)}}
+  await p.evaluate(()=>{const c=[...document.querySelectorAll('#panel button.ka')].find(b=>/Sống nốt đời nơi lãnh cung/.test(b.innerText));if(c)c.scrollIntoView({block:'center'})});await shot('2-lanhcung-act');
+  r=await p.evaluate(()=>{const c=coldActsOf(S).find(a=>a.n==='Sống nốt đời nơi lãnh cung');c.go();return{dead:!!S.dead,fate:S.fate}});
+  ok(r.dead&&/lãnh cung/.test(r.fate),`${tag} the card closes the life alive in lãnh cung`,r);await shot('2-lanhcung-end');
+  /* 3. QUỐC TANG */
+  const qt=async(set,want,pickName)=>{await p.evaluate(s=>{try{closeModal()}catch(e){}n22Life();S.rank=3;S.kids=[];S.heir=null;S.preg=0;S.fake=0;eval(s);S.empSeq=null;empDieSeq('');showModal();render()},set);
+   await tap('Quỳ nghe tin dữ');const o2=await opts();ok(want.every(w=>o2.some(x=>x.includes(w)))&&(want.length>1||!o2.some(x=>/biệt cung/.test(x))),`${tag} Quốc tang [${set}] options`,o2);
+   if(pickName){await shot('3-quoctang-'+(set.includes('preg')?'preg':'card'));await tap(pickName);await p.waitForTimeout(500);const z=await p.evaluate(()=>({dead:!!S.dead,fate:S.fate}));ok(z.dead&&/biệt cung/.test(z.fate),`${tag} ${pickName} → alive close`,z);await shot('3-quoctang-end'+(set.includes('preg')?'-preg':''))}};
+  await qt('1',['Theo lục cung để tang','Xin dời ra biệt cung'],'Xin dời ra biệt cung');
+  await qt('S.preg=1',['Theo lục cung để tang','Dưỡng thai nơi biệt cung'],'Dưỡng thai nơi biệt cung');
+  await qt("S.kids=[mkKid('m',12)];S.kids[0].alive=true",['Theo lục cung để tang'],null);
+  /* 4. GRAND */
+  const ge=async(b0,i,want)=>p.evaluate(([b0,i,want])=>{try{closeModal()}catch(e){}n22Life();Q.length=0;const E=GE_CAT[b0].e[i];
+   S.ge={b:b0,st:['o','o','o','o'],pull:[0,0,0,0],lt:0,d0:S.duc,done:1,res:{ok:1,i,sh:'t',ti:E[6],n:E[0],t:S.turn,life:1}};pushDil(mkP('geR',{}),'Hồi kết nhánh');showModal();render();return want},[b0,i,want]);
+  await ge('pt_su',0);o=await opts();ok(o.some(x=>/Sống tiếp/.test(x))&&o.some(x=>/Khép kiếp này tại đây/.test(x)),`${tag} pt_su «Sứ giả hai trời»: Sống tiếp + Khép kiếp này tại đây`,o);await shot('4-grand-soft');
+  await tap('Khép kiếp này tại đây');r=await p.evaluate(()=>({dead:!!S.dead,fate:S.fate}));ok(r.dead&&/Sứ giả hai trời/.test(r.fate),`${tag} Khép kiếp này → alive close with the grand title`,r);await shot('4-grand-end');
+  await ge('pt_su',0);await tap('Sống tiếp');r=await p.evaluate(()=>!!S.dead);ok(!r,`${tag} Sống tiếp keeps the life`);
+  await ge('pt_su',1);o=await opts();ok(o.some(x=>/Tạ ơn/.test(x))&&!o.some(x=>/Khép kiếp/.test(x)),`${tag} another stay ending keeps «Tạ ơn»`,o);
+  await p.evaluate(()=>{try{closeModal()}catch(e){}});
+  ok(!errs.length,`${tag} no page errors`,errs.slice(0,4));await ctx.close()}
+ await b.close();console.log(fail?`FAIL ${fail}`:'ALL OK');process.exit(fail?1:0)})().catch(e=>{console.error(e);process.exit(2)});
