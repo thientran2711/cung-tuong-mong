@@ -1205,3 +1205,4 @@ RV-D-28 (review review/ev-face-rescan-d b87bb1af) | reports/ev-face-rescan-d-rv2
 EV-FACE-RESCAN-5 (NPC twin route strike pays Sức, one nb70 fn, law 1; -4 handed over) | review/ev-face-rescan-e | session_01964izCwSTSEMipyJeevuJE (opus, Foreman D c5) | RUNNING | 01/12 17:21Z
 EV-FACE-B-FIX (RV-D-25 FAIL 2: oán on the tell piece + whole «refused servant tells her master» family; one chain with rv23 be480ae9) | review/ev-face-rescan-b 20feca88 | session_01964izDWRahQ4UdJTTWarmL (opus, Foreman D c5) | READY FOR REVIEW | 01/12 17:21Z
 RV-D-29 (review review/d-play-b b623b255) | reports/d-play-b-rv29.md | session_01964izDRnJ2PhgCZojWqEF5 (opus, Foreman D c5) | RUNNING | 01/12 17:30Z
+- (01/12 17:33Z) CLAIM E2: RV-E2-60 (review review/e2-summons 059fc986) | reports/e2-summons-rv-e2.md | session_01DgYSWmkG1ppzPi2Z5kCrCw (opus, Foreman E2 root-c1) | RUNNING. E2-SUMMONS session_01DgYSWkTfLvtcyqFuMozaUa DONE RV READY / ARCHIVED.
