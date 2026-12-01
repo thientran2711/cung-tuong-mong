@@ -20,7 +20,7 @@ const SIZES=(process.argv[3]||'755x1000,1180x820').split(',');const BUOI=+(proce
   /* build the stage once more during the outage (the figures exist in FIGS now), then freeze every rebuild */
   await p.evaluate(()=>{try{renderStage()}catch(e){}window.__rs0=renderStage;renderStage=function(){window.__rsN=(window.__rsN||0)+1}});
   const state=()=>p.evaluate(()=>{const ppl=curPeople();const out=[];document.querySelectorAll('#tokens .tok').forEach(t=>{const P=ppl[+t.dataset.p];if(!P||P.kind==='chest'||P.kind==='kid'||P.kind==='task')return;
-    const who=P.ref||(P.kind==='emp'?S.emp:P.kind==='th'?S.thO:P.kind==='maid'?S.maid:P);let known=true;try{known=typeof kitIsKnown!=='function'||kitIsKnown(who)}catch(e){}if(!known)return;
+    const who=P.ref||(P.kind==='emp'?S.emp:P.kind==='th'?S.thO:P.kind==='maid'?S.maid:P);let known=true;/* f-pfig-test: a ledger descriptor (npc mm:/sid/c:) stands for its ENTITY (figWho); an unmet stranger's entity is unknown → her silhouette + «Người lạ ???» is right, not a bug */let w2=who;if(P.kind==='npc'&&!P.ref){try{w2=figWho(P)||who}catch(e){}}try{known=typeof kitIsKnown!=='function'||kitIsKnown(w2)}catch(e){}if(!known)return;
     let want='';try{want=figFor(P)||''}catch(e){}if(!want||/unknown-fig/.test(want))return;/* no figure art: the silhouette is right */
     const im=t.querySelector('img.figimg');const r=t.getBoundingClientRect();if(r.width<4)return;
     out.push({n:(t.querySelector('.tag')||{}).innerText?.replace(/\n/g,' ').slice(0,40),want:want.replace(/^.*\//,''),src:im?(im.getAttribute('src')||'').replace(/^.*\//,'').split('?')[0]:'NOIMG',sil:!!(im&&im.classList.contains('j59sil')),ok:!!(im&&im.complete&&im.naturalWidth>0&&!/unknown-fig/.test(im.getAttribute('src')||''))})});return out});
