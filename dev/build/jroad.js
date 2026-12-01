@@ -222,6 +222,10 @@ setTimeout(()=>{
  /* the word on the card before she picks (outermost PEND.j67) */
  try{const p0=PEND.j67;PEND.j67=function(p){const r=p0.apply(this,arguments);try{if(!r||!r.o||rdHpOff())return r;const A=th67(p.t),b=A&&beatDef67(A,p.b);if(!b)return r;
   opts67(A,b).forEach((o,i)=>{const tag=rdHpTag(A,p.b,o),ro=r.o[i];if(!tag||!ro)return;const P=rdHpWho(A,tag.hp),w=rdHpW(A,P),wd=rdHpWord(P,w),lab=rdHpLab(P);
+   /* EV-FACE-NUM-3 (law 3: no stat moves that the face does not name; OD L2678 outcome rows = marks): what the helper's answer itself can take —
+      a refusal (BAL.road.hp.noC, she keeps the hồi) and a sabotage (BAL.road.hp.sab.duc) — is named on the card as a «kèm» piece, numbers from BAL (fmt) */
+   try{const B=BAL.road.hp,K=[];if(w[2]>0)K.push(`bị từ chối thì ${fmt(B.noC)}`);if(w[3]>0)K.push(`bị phá ngầm thì ${fmt({duc:-B.sab.duc})}`);
+    if(K.length){const add=" · kèm: "+K.join(" · ");if(ro.j67)ro.j67=/ · kèm: /.test(ro.j67)?ro.j67.replace(/ · kèm: /," · kèm: "+K.join(" · ")+" · "):ro.j67+add;ro.x=/ · kèm: |^kèm: /.test(ro.x||"")?String(ro.x).replace(/kèm: /,"kèm: "+K.join(" · ")+" · "):(ro.x?ro.x+add:add.slice(3))}}catch(e){console.error(e)}
    const base=Object.assign({},ro);delete base.hint;delete base.risk;const hb=typeof kitHint==="function"?kitHint(base,null,1):{risk:"có rủi ro"};
    ro.hpw=wd;ro.hint=lv=>{let h="";try{h=kitHint(base,null,lv).hint}catch(e){}return `${lab}: ${wd}`+(h?"; "+h:"")};
    ro.risk=hb.risk==="an toàn"&&w[1]+w[3]>0?"có rủi ro":hb.risk})}catch(e){console.error(e)}return r}}catch(e){console.error(e)}
