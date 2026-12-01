@@ -52,3 +52,5 @@ Gates pending: keeper OK (asked 18:40Z) → B-QC-3 → RV.
 ## OPEN for Foreman B (not mine, flagged)
 - kit-hand-mount «no card name cut» 3 cards FAIL on LIVE 66db13f1 (pre-existing).
 - kit-face-r3 C4 Cầm Nhi speaker face flake (1/5).
+- (18:55Z) JOB 9 restacked on LIVE 4af48caa (no overlap) → **review/kit-face-tests-fix-2 f6ebaf10** (same 2 commits). Re-run: kit-faces-opts 0/36, kit-opt-kem PASS, kit-face-r3 C2 0 (C4 Cầm Nhi flake once).
+- C4 proof of pre-existence: LIVE 4af48caa kit-face-r3 ×4 = C2 phoenix FAIL 2/4, C4 «cmTt/cmTd speaker Cầm Nhi» FAIL 1/4, ALL PASS 1/4. Fix branch: C2 0 in 6/6 runs; C4 2/6 (same flake rate family, a speaker-figure caption check — not touched by jkhand). C4 stays OPEN for Foreman B (K-SPK-FACE family).
