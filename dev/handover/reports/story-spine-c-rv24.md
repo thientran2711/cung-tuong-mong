@@ -1,0 +1,42 @@
+# RV-D-24 — review of review/story-spine-c 4b762dcf (STORY-SPINE-F) for FOREMAN D
+
+PRIORITY #1 CHECK: OD laws 3/7/9/10/11/12 | main LIVE 705128c6 | review/story-spine-b c6695fbf (RV-D-15 PASS) + review/kit-hud-slot2-fold 061a24ba (B-CHAIN-3, ★ KIT READY, B-RV-8) | reports story-spine-b §E/§F, c-look-1 Gate 2 [S1], b-chain-3 JOB 1 | claims: this review only.
+KIT CHECK: reuses kitHudSlotAdd §32.1s2 (`vs` field of the hook + samples 4th field), kitHudSlotFit t0/t1/t2 (B), oddsChip, kitStatEsc, kitGoalDetail §72 rows via chapModel.risks → kitRows; checklist dev/kit/KIT_CHECKLIST.md.
+
+## VERDICT: **PASS 3bd86af6** (review/story-spine-c-rv24 = 4b762dcf + merge LIVE 705128c6; FF of LIVE)
+
+## Delta reviewed (over 582871bf = c6695fbf + LIVE 2d997dfd + kit 061a24ba): jss.js +5/-2, CHANGE.txt +1, story-spine-chipstate.js +25
+- ssSlot: enemy month → `vs:"kẻ thù ra tay"`; ssSamples enemy row gets the 4th field so the kit measures it. Data only, no CSS, no markup.
+- W("chapModel"): one «Việc tháng» row first in `risks` = escaped full matter (+ «kẻ thù ra tay») · còn N tuần + kit `oddsChip(c.odds)`, class "r" in an enemy month; drawn by kitRows (jgoal «Cần lưu ý», jchap rows67). Same data for the tap detail, inline rows and tabs.
+- Odds word = ssChip `word()` = KIT_ODDS[oddsLv] over BAL.odds.cut (law 4/7). No %, no typed number.
+- CHANGE line is cổ trang («ghi rõ «kẻ thù ra tay» cả khi hàng chật; chạm ô thấy đủ tên việc, số tuần còn lại và cơ may»).
+
+## Laws touched
+| law | result |
+|---|---|
+| 3 clear result | PASS — Fold enemy month now reads «Việc tháng kẻ thù ra tay» before the tap (C-LOOK-1 [S1] fixed); tap shows full matter + weeks + odds word |
+| 4 / 7 one core, odds words | PASS — word() over BAL.odds.cut; every odds seen ∈ 7 bands (Mong manh, Khó lường, Tùy duyên); one-core-guard PASS |
+| 9 kit first | PASS — only kit parts (hook data, oddsChip, kitRows); kit-std-scan 0 (LIVE 1) |
+| 10 / 12 layout, devices | PASS — Fold: slot t2 155 px in #hud-mood LEFT of «Sắc phong», gap 9, inside header, 3/3 runs; iPad: t0 611–667 px same row, in frame |
+| 11 whole group | PASS — every chip state (open/enemy/done/missed/none) checked STATE+LOOK+PLACE+TAP both devices |
+
+## Gates (build = 3bd86af6 offline: CDN 403 → assets.py skipped, CDN manifest list empty; CDN stubbed; build NOT committed)
+- story-spine-chipstate Fold 755x1000 + iPad 1180x820 ×3 = **PASS 3/3** (state ok, look ok 11–43 ms, PLACE ok, TAP ok: real hit on the chip, detail open, full matter, «kẻ thù ra tay» in enemy, odds in tap ∈ 7 bands, title full); 0 page errors, no h-overflow.
+- story-spine-emtap: vừa **PASS** (Fold+iPad) · nhẹ **PASS** («minh oan: hỏng» both) · nặng FULL=1 **PASS** («minh oan: thành») · nặng (no FULL) **FAIL** — see below.
+- story-spine-fix **PASS 4/4** · story-spine-ways **PASS 13**, page errors 0 · story-spine-oldsave vs LIVE 705128c6 **PASS** · one-core-guard **PASS** (fails 0, inline 2621 ≤ 3592).
+- kit-std-scan REPORT_ONLY SUBS=0 Fold+iPad: **this build 0** vs LIVE 705128c6 offline **1** (X08 fold tab:court span.krv ellipsis «Trong cung: Chương 1: Sơ nhập cung môn.», a LIVE finding the unit does not have) — not worse.
+- 0 file deletions vs LIVE.
+
+## The Nặng emtap FAIL = pre-existing TEST issue, not the delta
+Built the same merge with jss.js of 582871bf (= c6695fbf + LIVE + kit, WITHOUT F's delta): PICK=nặng (no FULL) **FAIL the same way** — the «Bị vu oan» hand holds only «… · nhẹ» and «… · vừa» (no Thái y → no Nặng member), click on a Nặng card times out, res «(none)». With FULL=1 (gives her a Thái y) it PASSES. **The test must be fixed** (test owner = FOREMAN D): PICK=nặng must imply FULL=1 (or report «no Nặng dealt» as SKIP, not FAIL). Not a FAIL of this unit.
+
+## Notes (not FAIL of this unit)
+- N1 (test, D): chipstate cs3 Fold «open» state shot still has the «Nhập cung» note («Ta … Tạ ơn») on top — the note-clear loop runs after STATE but the state shot still caught it in one run; PLACE/TAP ran on the clear screen and passed. Cosmetic for MAIN LOOK shots only.
+- N2 (kit, B, known C-LOOK-1 [S3]): the «!» notice button overlaps the TRẦN NỮ seal on Fold (cs3) and sits near top-bar text — B kit item, unchanged here.
+- N3 (open for MAIN, F already flagged): the «Việc tháng» detail row sits in «Cần lưu ý», below the first screen on Fold («Kéo xuống»).
+
+## For the lander
+- Merge onto LIVE 705128c6: only dev/site/CHANGE.txt conflicted (union, both lines kept); assemble.py clean (no module-list conflict: LIVE 2d997dfd→705128c6 does not touch it). index.html / sw.js in git = LIVE's → **lander rebuilds** (real CDN).
+- Trial merge onto review/ld1-bundle-8 23ca7ea5 (LD-1 ready to push: j72.js, KIT_REQUESTS, CHANGE, ev-face-num-scan): **no conflicts**.
+- Looked at own shots 3× (scratch only, none in git): fold/ipadAir-{open,enemy,done,missed,none}.png, *-tap.png, *-tap-row.png across runs 1–3. Pictures blank/grey = CDN stub.
+Handover: none needed. ~94% xong / ~83% chơi được
