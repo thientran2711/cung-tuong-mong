@@ -1134,3 +1134,4 @@ EV-FACE-NUM-4 (fix RV-D-18 soft-lock: Lui hands greyed story card back; restack 
 B-KIT-ROWS-12 (B kit keeper r13: LOOK GATE flip MOVE whole group) | review/lb1-7-union+, review/kit-flip-move | session_01N1tNP2d8cQHzEkwPNfTBRq (opus, FOREMAN B c4) | RUNNING | 01/12 06:45Z
 B-KIT-HINT (K-HINT-CUT show all pieces + K-TON-REL, keeper OK by B-KIT-ROWS-12) | review/kit-hint-all, review/kit-ton-rel | session_01N1tNP2yZweNTuavfvgcXMF (opus, FOREMAN B c4) | RUNNING | 01/12 06:45Z
 B-QC-2 (B quickcheck runner; job 0 review/qc-fetch-depth whole --deepen family) | review/qc-fetch-depth | session_01N1tNP3Akt2AHg7RWJR2h8J (sonnet, FOREMAN B c4) | RUNNING | 01/12 06:53Z
+RV-E2-53 (re-reviewer N16 unit 2 review/e2-n16-cards-u2 0755d60e r3) | reports/e2-n16-cards-u2-rv-e2.md | session_01DgYSWoU9T6a2hSgbCQrUq6 (opus, Foreman E2 c6) | RUNNING | 01/12 07:10Z
