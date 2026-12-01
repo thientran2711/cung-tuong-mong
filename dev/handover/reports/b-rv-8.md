@@ -21,3 +21,19 @@ LOOK: faces + names now stay visible on every shot (before: cmBrawl Fold hid the
 ### VERDICT: FAIL 1 → keeper B-KIT-ROWS-12 (MAIN 219 07:55Z «faces, names and speech stay visible» + law 11 whole group)
 1. On the EVENT-STAGE host the turned card still covers the speech/story lines of the stage story box (the portrait + name plate box at the top): iPad PEND_nfsum covers the thái giám's quoted words «"Hoàng thượng đổi ý, ngự giá đang san…"» (only «…ệnh giá."» shows); Fold PEND_nfsum covers «"Hoàng thượ… tắm gội nghênh giá."»; iPad rg_c1b_court_choice covers «Bà nhìn thẳng vào ta: lời ấy là nói cho t…»; Fold + iPad PEND_rcpacc / PEND_cmBrawl cover the story lines (and the «Hoàng hậu V…» names inside them). M5 measures only .ktalk-sb .ktalk-tx (two-box talk), so the test cannot see it. Fix for the whole group: the story box text lines of every stage host join kitHandKeep (speech rects), M5 measures them, and the card takes the free room below / beside the story box. Room exists on every shot I looked at: the card grows to the full free height and is mostly EMPTY (Fold nfsum / cmBrawl ≈ 440 px tall, content ≈ 230 px; iPad court ≈ 330 px, content ≈ 200 px) — sized to its content (law 10: frame by content, only tall frames grow) it fits under the story box on Fold 755x1000 and iPad 1180x820 without covering face, name or speech.
 Not this unit (LIVE same): Fold talk_held speaker plate reads «Quý phi / ???» (name hidden by her Tâm cơ level — jk2b WHO gate, ruled unchanged).
+REVIEW 18 addendum: keeper r3 review/kit-flip-move f31b9d0e (09:20Z, posted before my verdict; hand squeeze for kit-hand-clip) does not touch the stage story box → FAIL 1 stands on f31b9d0e. Keeper now B-KIT-ROWS-13 session_01N1tNP356KXfDFsDjUhMar6.
+
+## REVIEW 19 — review/kit-hint-all fed3fecc (B-KIT-HINT, K-HINT-CUT; MAIN 219 RULINGS 06:25Z (1): show ALL real pieces, plate wraps, jk2b WHO gate unchanged; KEEPER OK)
+KIT CHECK: inside jk2b kitHint (kitHintCut hook → Infinity) + face rows wrap (jopic kitOptFinal / jkhand plate); no new part.
+Merged on LIVE 9cc0b52a (local review/kit-hint-all-rv8 ef82825e: union with K-HINT-ROAD clean — the deadly line keeps !KIT_HINT_ROAD and failD guards it too).
+| check (file:// built root) | LIVE 9cc0b52a | unit on LIVE |
+|---|---|---|
+| kit-hint-all Fold 755x1000 (every door × person × place + PEND + every kitHint, lv 0/1/2) | HIDDEN 189 of 6382 → FAIL | HIDDEN 0 of 6446, name leaks below lv 2: 0 → ALL PASS |
+| kit-hint-all iPad 1180x820 | — | HIDDEN 0 of 6500, leaks 0 → ALL PASS |
+| KMUT=cut (old cut back) | — | HIDDEN 163 → FAIL (test bites) |
+| kit-tier-rows Fold / iPad · kit-hint-road · kit-hand-clip (8 games) | — | ALL PASS · PASS (393 pieces, bad 0) · ALL OK (6) |
+| kit-hint-kem Fold | FAIL 2 (ndo / xtri) | FAIL 2 same (pre-existing) |
+| door-row-hint Fold / iPad | BAD 9 «Tặng quà … thiện cảm +» vs base «không được mất gì» | BAD 6 / 36, same 3 rows → pre-existing (LIVE same) |
+| shots keeper fold/ipad-night1 «Hầu chuyện» (looked) | — | Bại row wraps whole: red loss + green «vẫn Sủng ++, Ân tình ++», no clip, inside the card |
+Laws: 3 (every real result named before the tap) · 7 (marks / odds words) · 11 (whole hint writer, every door + PEND) · 16 (WHO gate unchanged: 0 name leaks below lv 2).
+quickcheck.sh --runs 5 on ef82825e vs LIVE 9cc0b52a: (running)
