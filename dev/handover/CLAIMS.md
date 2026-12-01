@@ -1245,3 +1245,4 @@ RV-D-37 review d-s6-witness | review/d-s6-witness | session_01964izG9ETJLUHGqqRH
 - (01/12 21:27Z) CLAIM B: NEWLIFE-LEAK + SHOWN-ODDS-SPEND (LIVE RED unmasked by boot-life-family) | review/kit-newlife-leak | B-KIT-PK-2 session_01N1tNP6aMY8GYc6g2DdshB1 JOB 7 (opus, Foreman B c6) | RUNNING. (older robot-fixer newlife-leak rows 97/131 are stale.)
 - (01/12 21:35Z) CLAIM F: F-N22-OMEN (N22 unit (4) E late-pregnancy omen line, rates unchanged; MAIN 220 21:25Z) | review/f-n22-omen | session_01UV1SziJaLWwhq6HXe4e8Kf (opus, FOREMAN F c3) | RUNNING | 01/12 21:35Z
 - (01/12 21:47Z) E2: RV-E2-65 session_01DgYSWmHyieVrvWPMoq8c1B DONE PASS review/e2-summons-2-rv-e2 78852cbb / ARCHIVED → LE-2 bundle 4.
+- (01/12 21:44Z) CLAIM B: RING-ALL (MAIN 220 order 20:55Z; + R5 hc-ring restack dd9e1bf7) | review/kit-ring-all (from LIVE 98fc3b0d) | B-RING-1 session_01N1tNP4vAbiaLsRes2VEvCu (opus, Foreman B c6) | RUNNING.
