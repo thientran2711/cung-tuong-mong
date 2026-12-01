@@ -283,6 +283,8 @@ function kitHintSign(p,l){if(/^(không (mất|được|tốn)[^,]*gì|không đ�
 /* K-HINT-BAI-GAIN: the words of a gain a FAILED roll still brings (a miss that eases the next try, an illness that eases a stage, pain eased) */
 const KIT_FAIL_GAIN=/(dễ (khỏi|thành|trúng) hơn|lần sau dễ|đỡ một bậc|bệnh đỡ|bớt đau|lui dần)/i;
 const KIT_RUNNER_DIE=/^(kẻ được sai |người được sai )?có khi bị đánh chết/i;
+/* K-HINT-ROAD (FOREMAN D 01/12, d-chain-r2 RV-D-9 #2, law 3 «before = after»): a PLOT ROAD piece («Bày mưu <route>: chuẩn bị N tuần chờ <thời cơ>») is the road that will run — it keeps its own words at every hint level, never read by keyword as her stat («… thuốc …» / «… đau ốm» → «Thân thể −», «… bạc …» → «Bạc −») nor as her death */
+const KIT_HINT_ROAD=/^Bày mưu\s/i;window.KIT_HINT_ROAD=KIT_HINT_ROAD;
 const KIT_DEADLY=/(tru di|ban chết|mất mạng|lộ là chết|là chết|bị chết|xử tử|xử trảm|\bchết\b)/i;
 /* one effect phrase → [vague, plain, sharp] hint texts, or null when it is only a cost.
    WORDING-GAIN (owner OD 26/11 ~18:50Z (7), canon overwrite of the vague words «thêm thể diện» / «để mắt hơn» / «được tiếng hiền đức» / «có lợi cho con»):
@@ -315,6 +317,7 @@ window.KIT_HINT_NEED=/^(thiếu|chưa làm được|chưa đủ|không đủ)\s|
 const KIT_MKD=/(^|\s)[+−]{1,3}(?=$|[\s,;)])/;
 function kitHintPhrase(p,sg,nm,lv,l){const who=nm||"";
  const story=()=>{const t=p.replace(/\s*\([^()]*\d[^()]*\)/g,"").replace(/(\d+)/g,(m,d)=>kitNumVi(d)).replace(/\s*\(\s*\)/g,"").trim();return [t,t,t]};
+ if(KIT_HINT_ROAD.test(p))return story();/* K-HINT-ROAD: the plot road keeps its words (before every keyword / name / deadly row) */
  if(KIT_RUNNER_DIE.test(p))return ["kẻ được sai có khi bị đánh chết","kẻ được sai có khi bị đánh chết","kẻ được sai có khi bị đánh chết"];/* K-TIER-ROWS: the SENT servant's risk (jsend «có khi bị đánh chết: khả năng …») is not her life — lv 0 read it «mất mạng» and the face said «Bại: mất mạng» for a spilt cup of ink */
  /* B-RV-2 #1/#2 (OD L2678 marks only; law 3 / 11): a clause about the TARGET («nàng …»: the person she acts on) keeps the target's own words — her death, her lost child,
     her poisoning are the TARGET's («nàng không chết» read «mất mạng», «nàng sảy thai» read «Có thai +») — and every stat amount in it is the TARGET's MARK (kitMk), never
@@ -381,7 +384,7 @@ function kitHint(o,m,lv){if(lv==null)lv=kitHintLevel();if(!o)return{hint:""};
  const sure=[],win=[],fail=[],side=[],failG=[];let deadly=false;
  for(const it of M.items){if(it.l==="tốn")continue;/* K-TIER-ROWS (LIVE P12 «Thành: Chứng cứ +»): a piece written under «tốn:» is what she PAYS — it stands, exact, in the Tốn row (kitHideOut keeps it); read as a gain it showed a SPENT Chứng cứ as «Chứng cứ +» */
   const sg=kitHintSign(it.p,it.l);if(!sg)continue;const ph=kitHintPhrase(it.p,sg,lv===2?kitHintWho(it.p,m):"",lv,it.l);if(!ph)continue;const w=ph[lv];/* WORDING-GAIN: the marks are inside the phrase (kitMk), no «(nhiều)» / «(chút ít)» */
-  const isFail=it.l==="hỏng";if(KIT_DEADLY.test(it.p)&&!KIT_RUNNER_DIE.test(it.p)&&!kitHintNamed(it.p)&&(isFail||it.l==="kèm"||sg<0))deadly=true;
+  const isFail=it.l==="hỏng";if(KIT_DEADLY.test(it.p)&&!KIT_RUNNER_DIE.test(it.p)&&!KIT_HINT_ROAD.test(it.p)&&!kitHintNamed(it.p)&&(isFail||it.l==="kèm"||sg<0))deadly=true;
   if(it.l==="kèm"){side.push([w,sg]);continue}
   if(isFail&&!M.odds){if(sg<0)sure.push([w,sg]);continue}/* a CERTAIN option cannot fail: its "Mất:" is a sure price ("nhưng …"), never "hỏng thì …" (review pets-fix r6) */
   if(isFail){if(sg<0||M.pre)fail.push(w);else if(KIT_FAIL_GAIN.test(it.p)||/\+\s?\d|\s\+{1,3}$/.test(it.p))failG.push(w);continue}/* K-HINT-BAI-GAIN: a gain the failure still brings (its words, or a stat it raises); a need («cần … 55+») is never one *//* K-HINT-BAI-GAIN: a gain the failure still brings *//* K-DOLA-HINT: a prebuilt card names EVERY marked Bại item, a gain too */
