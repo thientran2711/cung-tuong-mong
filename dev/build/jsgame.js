@@ -249,7 +249,7 @@ function sgJob(p){if(!p||typeof S==="undefined"||!S)return null;if(!p.j)p.j="act
    run:m=>{SG.mod=m&&m.step?m:null;let r="";try{r=overhear(S.place)||""}finally{SG.mod=null}if(r)log(`Nghe lén câu chuyện: ${r}`);render()}}}
  if(p.j==="serv"){const s=servById(p.sid),G=SG.K.serv;if(!s)return null;const o=ownerOf(s),c=sgServCost(s);if(!o||o===S)return null;
   return{gk:"serv",G,t:G.t,v:{maid:s},name:s.name,art:"Mua chuộc",ask:`Mua chuộc ${s.name}, người hầu của ${NM(o)}: tự mặc cả, hay giao cho người làm?`,cost:`${c} bạc`,p0:()=>sgServOdds(s),
-   line:w=>`Mua chuộc ${s.name} · ${w} · thành: thành tai mắt của ngươi, tốn ${c} bạc · bại: không mất bạc; nàng có thể mách chủ: ${typeof bribeTellX==="function"?bribeTellX(o):""}, kẻ đi đưa lời sợ liên lụy`,/* EV-FACE-B-FIX: the master's real reaction (bribeServ → spyLearn) *//* 2f3: bạc only on success (bribeServ) */
+   line:w=>`Mua chuộc ${s.name} · ${w}${typeof covDeedT==="function"?covDeedT("sbribe"," · tốn: "):""} · thành: thành tai mắt của ngươi, tốn ${c} bạc · bại: không mất bạc; nàng có thể mách chủ: ${typeof bribeTellX==="function"?bribeTellX(o):""}, kẻ đi đưa lời sợ liên lụy`,/* EV-FACE-B-FIX: the master's real reaction (bribeServ → spyLearn) *//* 2f3: bạc only on success (bribeServ) */
    pay:Object.assign(()=>{if(S.bac<c||!can(BAL.servK))return false;spend(BAL.servK);return true},{chk:()=>S.bac>=c&&can(BAL.servK)}),run:m=>{SG.mod=m&&m.step?m:null;let r="";try{r=bribeServ(S,s)||""}finally{SG.mod=null}if(r)log(r);render()}}}
  return null}
 
