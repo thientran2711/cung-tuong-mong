@@ -124,3 +124,27 @@ Offline file page, Fold 755x1000 + iPad 1180x820: the REAL «Hối lộ người
 - S6 covWitOpts keeps its deed Đức of nhẹ / nặng (taken win or lose) in «kèm» (TMK-WARN-4 design, reviewed RV-186), not Tốn — by L2677 it is a sure cost; not moved (brief: clamp only) → FOR FOREMAN.
 - S7 flirt's witness line was drawn under the either-way Kèm on LIVE although it is written on success only; now under Thành with the Đức (law 3).
 - S8 the -c j70 dS double charge (fixed here) is live on bundle-12 / 12b only, not on LIVE e3831aa9.
+
+## RV-D-35 delta (review/ev-face-svt-r2 7bfa2b28, EV-FACE-SVT-FIX) — **FAIL 1** (+ follow-ups)
+PRIORITY #1 CHECK: OD L2677 (Tốn exact, Được / Mất marks), L2394 (Kèm rows stay) | main e3831aa9 | review/*: ld1-bundle-12b 9a6f188c (bundle-12 1ed6136f on LIVE e3831aa9), -c-rv32 aa1f478b, my e778897d | claims: FOREMAN_D_STATUS EV-FACE-SVT-FIX SSK.
+KIT CHECK: reuses kitParse rows, markTxt (kèm marks / tốn exact), kit §13.16 `ton` (display-only Tốn), covDeedX / covDeedT; no kit part added. kit-std-scan REPORT_ONLY Fold + iPad: lander 0 = LIVE 0 (PASS).
+
+### Base
+r2 sits on bundle-12 1ed6136f (LIVE 4af48caa), not on 12b / LIVE e3831aa9. I merged origin/review/ld1-bundle-12b into it (clean) → **review/ev-face-svt-r2-rv35 6ce4de78** (7483117b merge + my gate de-flake), FF of LIVE e3831aa9 and of 12b 9a6f188c. All runs below are on that tree (offline build; built files not committed).
+
+### Checklist
+- (0) **j70 «Bày mưu» double take (the -c-rv32 bug inside 12b): fixed.** deed-duc-face R5 on **12b 9a6f188c: FAIL** («the real PICK (chooseM) takes … −4 = covDeedN plot −2», drawn Tốn −2 ≠ pick −4 + strike −2); lander PASS (pick = plot −2 only, strike pays the rest; the drawn Tốn = the sum, through kit `ton`, display only). My mutation M1 (dS put back in the route card's c) → FAIL 2 (R5 ×2). Real tap: run through the real pick handler chooseM on Fold 755x1000 and iPad 1180x820 (gate); **no finger tap on the j70 card this round** (said plainly; it goes into the next delta with the F1 fix).
+- (1) F1 «Xin đồng minh», deed + Đức only when the item is handed over: «Đưa» / «Nhường lại» → deed + Đức −2; «khéo từ chối» → nothing (same rule as the maid refusal, OK by law 6a). **But see FAIL 1** for «đem chuyện đi kể».
+- (2) Tốn exact on the drawn row: j83 illAsk (R6 / R6b drawn Tốn «Đức 5») and j70 (R5) PASS. **Flirt: I withdraw that half of my old FAIL 2** — manFlirt has only `go` (success) and no fail branch, so the deed + Đức come only on a win → an outcome → Kèm marks under Thành is right (R7b).
+- (3) covDucSee = DEEDW[k] ? covDeedN(k) : 0 ✓ · witness door covWitOpts + covHint clamped (R15 at Đức 60 / 1 / 0 = real) ✓ · rcv-sab-face plant row with an item index ✓ (RESULT PASS).
+- (4) Gates on the lander: deed-duc-face **Fold 2/2 + iPad 2/2 PASS** after my de-flake (iPad run 1 before it: FAIL 2 = gate flakes: R14 counted the separate «il» possession deed the handed item writes → «deeds 2» with Đức right; R15 `/Đức/` matched a «Đức phi» name in the hint. Both fixed in 6ce4de78) · **LIVE e3831aa9 FAIL 32 · 12b FAIL 33** · mutations M1 (R5) FAIL 2, M2 (rcvIllGive writes no deed) FAIL 3 · rcv-sab-face PASS · tell-face PASS · scheme-bac-face PASS · tat-duc-face PASS · one-core PASS (fails 0, inline 2605 ≤ 3592) · oldsave-r1 (LIVE e3831aa9 build → lander) **16 / 16** · kit-std 0 = LIVE · 0 file deletions.
+
+### FAIL 1 — law 3 / 6a: «đem chuyện đi kể» now promises evidence that never lands
+The ally's «tell» answer (jrcv RCVK.illAlly rcvSabO) gives the third person evidence on the asker: `evA(q,p,BAL.ag.ev.one)` and the line says «… đi kể với Hoàng hậu (nắm 1 chứng cứ)». The evidence is capped by the asker's deeds; with no deed written on that answer, evA returns **0**. Probe (forced answer 3, 6 asks): **lander: deeds +0, evA asked 1 → got 0** (4/4 with a receiver) · **LIVE e3831aa9: deeds +1, got 1**. So the result line names a chứng cứ that does not exist (law 3 «after: names exactly what changed»; law 6a «proof must truly exist»), and the real two-way evidence of the LIVE game is gone (a regression). The ask itself IS a real wrong once someone tells it. Fix (worker / foreman choose): on the «đem chuyện đi kể» answer write a deed for the ASK (text «xin đồ cấm của <người>», not «lén mua»), so the evidence lands; its hook Đức (if any) shows as an outcome mark on that answer; gate row R14 «kể» = evidence landed > 0 and the deed text. Same function serves the NPC road (R14c, her as receiver): check it there too.
+
+### Worker notes S5 / S6 (asked: regression or follow-up)
+- S5 actCSee unclamped at Đức 0 (from -c): LIVE printed no deed Đức on ACT faces at all, so not a regression → follow-up (one-line clamp via covDeedSee; recommended in the same fixer since the clamp exists).
+- S6 witness nhẹ / nặng sure Đức in «kèm»: LIVE had the same «kèm: Đức −2» → not a regression → follow-up (by OD L2677 a sure cost belongs in Tốn exact; nhẹ and nặng write the deed on every try).
+
+### For the lander
+Next delta should start from **review/ev-face-svt-r2-rv35 6ce4de78** (already on 12b / LIVE e3831aa9). Scratch only; no shots in git.
