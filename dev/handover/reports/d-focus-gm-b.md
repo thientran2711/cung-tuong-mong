@@ -31,3 +31,31 @@ Shots (offline, images blocked; /home/user/wt/dfgm5-shots, not in git), looked 3
 - Not mine, seen: the home-maid «no cur» / day-card flake class of d-focus-gm.js (this run clean); Fold plaque «Đức −\n−» mark wraps inside the plaque (kit, nit).
 - Worktree /home/user/wt/dfgm5 (branch), base copy /home/user/wt/dfgm5-base; offline build `bash /home/user/wt/dfgm5-build.sh <wt>`; serve+run `node /home/user/wt/dfgm5-probe/srun.js <root> <test.js> [args]`; outputs /home/user/wt/dfgm5-probe/g-*.txt.
 ~91% xong / ~73% chơi được
+
+## §D-FOCUS-GM-6 (session_01964izDwag27ZSSAot3BZwS, worker for FOREMAN D) — review/d-focus-gm-b **833e1d42** (from dee63278)
+
+PRIORITY #1 CHECK: OD law 3 (Tốn exact, one khắc) + law 11 | main cda4109c (LIVE, ls-remote) | review/d-focus-gm-b dee63278 (RV-D-21 FAIL 1, reports/d-focus-gm-b-rv21.md; RV-D-20 F1 same item) | claims: D-FOCUS-GM-6 row.
+KIT CHECK: reuses kitLineRange (j19, K-TIER-RANGE), kitParse + kitFaceOf (the plaque reader), jdf dfOneFace; no kit file (j19 / jk* / j3) or CSS touched.
+
+### Fix (RV-D-21 F1)
+- `dev/build/jone.js` doorFold (was :216): the door face range takes the MEMBER lines of every open way of every open tier — a tier with ≥2 open ways no longer feeds its own pre-merged kitLineRange line back in (that line read as a 0-cost variant → «0 đến 2 khắc · Bạc 0 đến 40 · 1 đến 2 khắc · Bạc 0 đến 15»). One-way tiers unchanged. = the reviewer's proven line.
+- Family scan (law 11), every kitLineRange caller outside the kit: jone tier row (:181, raw member lines m.x) OK · jone door face (:216) FIXED · jevdoor voRange (raw optLine of each ACT, no kline) OK · jkitpage sample (raw demo lines) OK. Every `d.kline` consumer (jdf dfOneFace plaques P5/P6, maid ndo/dola/xtri, chest «Vu oan nàng», jone optLine wrapper) now reads the fixed face. Other tierRows consumers (jone tier card, jillcure, deck) show one row per tier — no merge.
+
+### New gate `dev/test/d-tier-range.js` (Fold 755x1000 + iPad 1180x820)
+FORCED, not random: for each rival she walks to (goTo), a second rival is put at her place this khắc (roster cell = the real j2 rule «≥2 rivals here» → «Nghe lén câu chuyện» opens) → the P5 nhẹ tier is multi-way; a world with no 2-tier «Dò la» is re-dealt (fresh page, ≤16 worlds), FAIL if none met. Checks every tier door face seen (P5/P6/P14 + maid dola/ndo/xtri): Tốn per stat = lowest–highest over the member lines (kit reader), each stat once. REAL TAP: the forced «Dò la» plaque on the focus view, lifted Tốn row = expected.
+
+| check | dee63278 (mutation = old line) | 833e1d42 |
+|---|---|---|
+| d-tier-range.js (new) | **FAIL 3/53** (every forced P5: «0 đến 2 khắc·Bạc 0 đến 40·1 đến 2 khắc·Bạc 0 đến 15»); earlier gate version FAIL 7/52 | **ALL PASS** ×6 runs (40–165 checks; real tap Fold «1 đến 2 khắc · Bạc 0 đến 40», iPad «… Bạc 0 đến 66») |
+| d-focus-gm.js real taps (6 rivals) ×2 serial | – | ALL PASS 186/186 · ALL PASS 183/183 (no multi-way P5 in those worlds = why the forced gate) |
+| d-focus-gm-b.js real taps | – | run 1 FAIL 1/132 (iPad «Tung tin đồn (nơi chốn)» → «Giao cho người làm» did not lift = the load-flake class RV-D-20/21 saw) · rerun alone **ALL PASS 132/132** |
+| d-focus-gm-lines.js | – | LINES PASS |
+| plot-scan SCAN_VIA=auto,talk,focus | – | SCAN PASS |
+| plottap (DC_ONLY=plottap d-chain.js) | – | D-CHAIN ALL PASS 18/18 |
+| one-core-guard | – | PASS (fails 0) |
+| kit-std REPORT_ONLY SUBS=0 Fold+iPad | 6 (2 rules) per RV-D-21 | 6 (2 rules: X06 4, X08 2) = base |
+| deleted files vs dee63278 | – | 0 (2 files, +70 −1) |
+Offline build (CTM_IMG_BASE="", CDN 403); index.html / sw.js / assets.json NOT committed — lander rebuilds.
+Shots (/home/user/wt/gm6-shots, not in git, no CDN folder), looked 3×: iPad lifted «Dò la» plaque Tốn «1 đến 2 khắc · Bạc 0 đến 66» (one khắc piece), odds «Mong manh đến …», Được / Mất marks. Fold: same row read by the tap («1 đến 2 khắc · Bạc 0 đến 40»), but the lifted plaque is taller than the stage and its top rows (name, odds, Tốn) sit above the frame even scrolled to start — kit plaque height on Fold (not this unit; same class as K-PLAQUE-TONCUT, for B).
+Cleanup: worktrees /home/user/wt/gm6 (branch), /home/user/wt/gm6-ho (docs); outputs /home/user/wt/gm6-out. Ctx ~30 %.
+~91% xong / ~73% chơi được
