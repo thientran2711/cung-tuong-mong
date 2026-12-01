@@ -39,7 +39,7 @@ const DEV=[["fold",755,1000],["ipad",1180,820]];
   if(SHOT)await p.screenshot({path:path.join(SHOT,`${nm}-hanhsu.png`)});
   /* the set is ONE kit deck door «Mượn tay Thái hậu» (law 2): tap the door → its choice card (nhẹ · vừa · nặng) → tap the nhẹ row */
   const door=p.locator('#panel button[data-ddoor="Mượn tay Thái hậu"]');say(await door.count()>0,`${nm}: the set is one door card «Mượn tay Thái hậu» on Hành sự`);
-  if(await door.count()){await door.first().scrollIntoViewIfNeeded();const before=await p.evaluate(()=>cdOf(S).kho.filter(t=>t.id==="th_tay").length);
+  if(await door.count()){try{await door.first().scrollIntoViewIfNeeded({timeout:5000})}catch(e){/* re-painted (detached): the tap loop below finds it again */}const before=await p.evaluate(()=>cdOf(S).kho.filter(t=>t.id==="th_tay").length);
    for(let k=0;k<4;k++){try{await door.first().scrollIntoViewIfNeeded({timeout:5000});await door.first().tap({timeout:8000});break}catch(e){/* a notice painted over it: close it as she would */const x=p.locator('button').filter({hasText:/^(✕|Đã hiểu|Lui|Đóng)$/});if(await x.count())try{await x.first().tap({timeout:2000})}catch(e2){}await p.waitForTimeout(800)}}await p.waitForTimeout(900);if(SHOT)await p.screenshot({path:path.join(SHOT,`${nm}-door.png`)});
    const rows=await p.evaluate(()=>{const m=document.getElementById('modal');return m&&!m.hidden?[...m.querySelectorAll('button')].map(b=>b.innerText.replace(/\s+/g," ").trim().slice(0,90)):[]});
    say(rows.some(r=>/nhắc khéo/.test(r))&&rows.some(r=>/chép kinh/.test(r)),`${nm}: door card rows: ${rows.slice(0,4).join(" | ")}`);
