@@ -223,6 +223,7 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
    const m=m1||pick(r,L.map(x=>Object.assign({},x,{off:false})),seedOf(r,who(p)));
    if(!m){d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được";continue}
    if(m1){d.lock=false;delete d.t}else{d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được"}const nm=txt(m.n);
+   d.mx=String(m.x||"");/* D-FOCUS-GM (law 3): the picked member's OWN kit line, unflattened — the focus plaque reads its Được / Mất from it (jdf dfOneFace); the card keeps its ways face */
    if(m.a){/* the option fields the kit line reads (optLine: odds · tốn · được · hỏng) = the picked member's own */for(const f of ["o","oi","inner","c","w","l","lx","act","pk","k","tgt"]/* ACT-MOVE-6 law 3: k / tgt too — an act member (placeHarms k:spy …) keeps its AOUT result line */)if(m.a[f]!=null)d[f]=m.a[f];{const lx=String(m.a.x||"");d.x=/(^|·\s*)(thành|hỏng|kèm|được|bại)\s*:/i.test(lx.replace(/<[^>]+>/g,""))?`${lx} · (${nm})`/* ACT-MOVE-6 law 3: a labelled member line stays label-first (never «tên: thành: …» nested); the topic goes to Ghi chú */:[nm,lx].filter(Boolean).join(": ")}}
    else{d.o=oddsM(m);const ln=txt(m.x).replace(/^(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững) · /,"");d.x=`${nm} · ${ln}`}
    {const F=L.filter(x=>!x.off);const X=costX(m,F.length?F:L);if(X.length)d.tonx=X}/* TALK-MERGE r2 (RV-214 r1 item 1, law 3, MAIN 212): no hidden cost on the ONE face */

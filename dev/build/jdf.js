@@ -50,6 +50,21 @@ function dfSig(b){return Object.keys(b.dataset).filter(k=>!/^k/.test(k))/* kit d
 /* the kit fan draws n / word / ton / why as TEXT (escaped): game formatters (fmt, whyTime) give HTML, so every such field is reduced to its text here */
 /* D-CHAIN-5 (RV-D-12 FAIL 1, law 3/11): the plaque Tốn the kit faceHTML prints (it escapes and splits on « · »): PLAIN pieces, no html, no minus — every feeder (plot face, in-person act, tonx) goes through this */
 function dfTon(L){return [].concat(...(L||[]).filter(Boolean).map(x=>{const t=dfTxt(x);return /:/.test(t)?t.split(/\s*·\s*/):t.split(/\s*·\s*|,\s+/)})/* a «<way>: 2 khắc, Sức 10» piece (tonx) stays whole */).map(t=>t.replace(/(^|\s)[-−]\s?(\d)/g,"$1$2").trim()).filter(Boolean).join(" · ")}
+/* D-FOCUS-GM (RV-D-17 note 1, law 3/11): a ONE door of a TIER row («Hãm hại», «Hạ uy thế», «Dò la» … — jone d.one "one": the tap runs ONE picked member) shows on the person
+   card a WAYS face (WORD-CLEAR-2: Tốn per way + Ghi chú; no Được / Mất rows), so its plaque read «Được: không · Mất: không» — a false «before». Its Được / Mất
+   (+ odds word) come from the PICKED member's own kit line (jone d.mx), its Tốn from the option's kit line (the member's fields jone copies: o, c, w, l …, + tonx;
+   optLine → kitParse without the card's ways face: _fp is not copied), both read by the ONE reader kitFaceOf — marks, never numbers */
+function dfOneFace(o){if(!o||!o.door||typeof ONE!=="object"||!ONE||typeof ONE.mode!=="function"||ONE.mode(o.door)!=="tier"/* only a TIER-row door wears the ways face (jone WORD-CLEAR-2 ONE.face); a «one» row (talk sets) already shows its member's line */||typeof optLine!=="function"||typeof kitFaceOf!=="function")return null;
+ /* the same family, a door with 2–3 tiers (the tap opens the tier card, «Dò la tin tức»): its Được / Mất = the RANGE over its open tiers — the door's own kit line
+    (jone K-TIER-RANGE kline: Được / Mất union, odds range), the face the ways face hides; its Tốn stays the host's */
+ const tier=o.one==="tier"&&typeof o.kline==="string"&&o.kline;if(o.one!=="one"&&!tier)return null;
+ try{const h=tier?o.kline:String(optLine(Object.assign({},o))||"");if(!h)return null;
+ const rd=x=>{const e=document.createElement("div");e.innerHTML=/class="(kb|kr )/.test(x)?x:(typeof kitParse==="function"?kitParse(x):x);return e};const d=rd(h);
+ /* Được / Mất (+ odds word) from the picked member's OWN line (jone d.mx, unflattened: a taste piece «chuộng giản dị» stays); Tốn from the option line (own price + the other ways' pieces) */
+ const F=kitFaceOf(!tier&&o.mx?rd(o.mx):d);
+ /* its Tốn pieces too (the member's own price + the other ways' «<way>: …» pieces, jone tonx): a Ngáng chân pick showed «2 khắc · Hạ độc: Đức 10» — its own Đức 4 hidden */
+ F.tonL=tier?[]:[...d.querySelectorAll(".kr-ton .krv .ef")].map(e=>e.textContent.replace(/\s+/g," ").trim()).filter(t=>t&&!/^không$/i.test(t));return F.duoc.length||F.mat.length?F:null}catch(e){return null}}
+window.dfOneFace=dfOneFace;
 function dfTxt(h){if(!h)return"";const d=document.createElement("div");d.innerHTML=String(h);return d.textContent.replace(/\s+/g," ").trim()}
 /* ONE rule: which button of a person card is an ACT. Not acts: group tabs (.pct), ✕ (#popx / .pcx / .kit-x), and the info chips of the card head
    — «Đã biết: N tin ›» (data-kintel), «Chứng cứ N ›» (data-kev), any .chip / .kchipb, anything inside .pcinfo (rv duodo-focus 43bc4ba2 #2) */
@@ -63,11 +78,11 @@ function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let 
    const n0=dfBtnTitle(b);if(!n0)return;const sm=b.querySelector("small");const why=(b.querySelector(".kwhy")||{}).textContent||"";const o=b.dataset.o!=null?T[+b.dataset.o]:null;
    const oo=o?(typeof oddsOf==="function"?oddsOf(o):(o.o==null?100:o.o)):null;/* 100 = the game's own «sure» mark on an option (o:100), not a balance number */
    const n=o&&o.tsw&&typeof TS==="object"?TS.bare(n0):n0;/* TALK-MERGE (jtalkset): the title reads «<việc> · nhẹ|vừa|nặng»; eng / pic read the bare name */
-   const P70=o&&typeof j70PlotOf==="function"?j70PlotOf(p,o):null;/* D-CHAIN-5 (RV-D-9 §4, law 3): a prepared-plot member — no game, its plaque Tốn = the plot face Tốn (j70TonL) */
-   acts.push({id:"g"+dfSig(b),n:o&&o.tsw?`${n} · ${o.tsw}`:n,cls:o&&!P70?dfCls(o):"C",eng:dfEng(n),word:P70&&P70.o1!=null?dfWord(oddsCl(P70.o1)):oo!=null&&oo<100?dfWord(oo):"",ton:P70?dfTon(j70TonL(P70)):o?dfTon([talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].concat(Array.isArray(o.tonx)?o.tonx/* TALK-MERGE r2 (law 3): the other ways' costs of a ONE door (jone costX); dfTon makes them plain, no minus */:[])):"",
+   const P70=o&&typeof j70PlotOf==="function"?j70PlotOf(p,o):null,F1=dfOneFace(o);/* D-CHAIN-5 (RV-D-9 §4, law 3): a prepared-plot member — no game, its plaque Tốn = the plot face Tốn (j70TonL) */
+   acts.push({id:"g"+dfSig(b),n:o&&o.tsw?`${n} · ${o.tsw}`:n,cls:o&&!P70?dfCls(o):"C",eng:dfEng(n),word:P70&&P70.o1!=null?dfWord(oddsCl(P70.o1)):oo!=null&&oo<100?dfWord(oo):"",ton:P70?dfTon(j70TonL(P70).concat(F1&&Array.isArray(o.tonx)?o.tonx:[])/* D-FOCUS-GM: a ONE door's other ways' costs on a plot pick too (MAIN 212: no hidden cost on the ONE face) */):F1&&F1.tonL.length?dfTon(F1.tonL)/* D-FOCUS-GM: a ONE door = its picked member's own Tốn line */:o?dfTon([talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].concat(Array.isArray(o.tonx)?o.tonx/* TALK-MERGE r2 (law 3): the other ways' costs of a ONE door (jone costX); dfTon makes them plain, no minus */:[])):"",
     off:!!b.disabled,why,info:"",src:b.outerHTML/* KK93 ACT CARD: the plaque reads its rows (odds · Tốn · Được · Mất) from THIS card button through the kit row core (kitActCore → j63 kaRows), law 4 */,small:sm?sm.innerHTML:"",pic:dfPic(n),tsr:o&&typeof TS==="object"&&TS.rank?TS.rank(o,p.kind):-1,bi});
    /* §98.20b PLAQUE FACE (law 3; btn-count-3011 §v2 ②.a: the ring «Từng người» plaques had no card behind them): Được / Mất (+ the card's odds word) from the
-      card button's own kit rows — the ONE reader kitFaceOf (jfocus) */if(typeof kitFaceOf==="function"){const F=kitFaceOf(b),A=acts[acts.length-1];A.duoc=F.duoc;A.mat=F.mat;if(!A.word&&F.word)A.word=F.word}});
+      card button's own kit rows — the ONE reader kitFaceOf (jfocus) */if(typeof kitFaceOf==="function"){const F=F1||kitFaceOf(b),A=acts[acts.length-1];A.duoc=F.duoc;A.mat=F.mat;if(!A.word&&F.word)A.word=F.word}});
   /* TALK-MERGE r2 (RV-214 r1 item 3, law 2): one flat set reads as one run — the set buttons first in jtalkset order (set · nhẹ → vừa → nặng), the
      rest after them as the card holds them (the kit card grid may lay cards out by size; the focus view keeps the set order) */
   acts.sort((x,y)=>(x.tsr<0?1e3+x.bi:x.tsr)-(y.tsr<0?1e3+y.bi:y.tsr));acts.forEach(x=>{delete x.tsr;delete x.bi});

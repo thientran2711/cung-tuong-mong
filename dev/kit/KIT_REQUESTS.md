@@ -634,3 +634,13 @@ From RV-221 (act-card3 2d41e801 partial review) + EVID-TRADE open list. Kit-inte
   `KIT_HINT_ROAD=/^Bày mưu /` guard before the keyword rows in kitHintPhrase. Data side is done (two Kèm pieces, no «, »/«; » inside; the take-route note
   reworded to «– người ấy chịu nhận mới phải trả», which kitParse no longer files under Bại as a green «failure gain»).
   Check: `DC_ONLY=plottap node dev/test/d-chain.js <url>` (the «drawn row» part of the route check turns strict once the drawn row shows the road).
+
+## KIT REQUEST — K-PCARD-DOORFACE (D-FOCUS-GM, Foreman D, 01/12; RV-D-17 note 1 family, law 3 / 11) — FOR FOREMAN B keeper
+- **Where:** jkpcard `actOf(b)` (person-card plaques, §98.20b) reads Được / Mất with `kitFaceOf(<card button>)`. A door button of a TIER row (jone WORD-CLEAR-2
+  `ONE.face`: Tốn per way + Ghi chú, no Được / Mất rows) — the ONE doors «Hãm hại», «Hạ uy thế», «Dò la» and the 2–3 tier doors «Dò la tin tức», «Khiêu khích» —
+  therefore lifts with «Được: không · Mất: không» on every pop-up / card plaque hung by jkpcard (shows whenever BAL.df.on is off or the pop-up card is hung).
+- **Data side (done, review/d-focus-gm):** the focus view (jdf dfActs) now reads them from the real source — window.`dfOneFace(o)` (jdf): a ONE door = the picked
+  member's own kit line (jone `d.mx`), a tier door = its K-TIER-RANGE line (`d.kline`); Tốn of a ONE door = the option line (own price + the other ways).
+- **Ask:** jkpcard `actOf` takes Được / Mất from the same source when the button is a door of the person's talk options (`b.dataset.o` → `talkOpts(p)[o]` →
+  `dfOneFace(o)`, falling back to `kitFaceOf(b)`), so the pop-up plaque = the focus plaque (one source, law 4). Check: `SCAN_VIA=focus node dev/test/d-chain-plot-scan.js <url>`
+  («door plaques Được/Mất … ≠ real outcome marks 0») + a pcard twin of the same check.
