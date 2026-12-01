@@ -151,30 +151,35 @@ const k0=()=>KIT_PLAQUE.liftScale;
 /* the lifted plaque's place + the KK54 make-way of the plaques below it (every lifted plaque, with or without its ✓) → the LIFTED box in band px */
 function makeWay(P,n){try{const K=KIT_PLAQUE,G=P.G;
  n.style.top=n.__y+"px";const hh=n.offsetHeight||G.h,wd=n.offsetWidth||G.cw,x0=parseFloat(n.style.left)||n.__x,k=K.liftScale,kc=parseFloat(n.style.getPropertyValue("--kc"))||12;
- const tk=n.classList.contains("kpk-cf")?BAL.kpkgo.h*k/2:0/* the ✓ half under the bottom edge */,over=n.__y+K.liftDy+(hh+kc)*k-kc+tk-(G.H-4);if(over>0)n.style.top=Math.round(n.__y-over)+"px";const y0=n.offsetTop;
+ const tk=n.classList.contains("kpk-cf")?BAL.kpkgo.h*k/2:0/* the ✓ half under the bottom edge */,over=n.__y+K.liftDy+(hh+kc)*k-kc+tk-(G.H-4);/* (the near-floor rise is part of the ONE VERTICAL RULE below) */const y0=n.offsetTop;
  /* the LIFTED box (translateY liftDy + scale liftScale about its cord top), whatever moment of the lift animation this runs in */
  const oy=y0-kc,L={l:x0+wd/2-wd*k/2,t:oy+kc*k+K.liftDy,w:wd*k,h:hh*k};let res=0;
  /* B-RV-4 (law 11, KK54 MAIN 171): the plaques of its OWN row (same rest row as widen() reads) are never «above» / «below» it; the lifted box (scaled about its centre) never reaches over them either: it is nudged back into its own span */
  const sameRow=o=>Math.abs((o.__y!=null?o.__y:o.offsetTop)-(n.__y!=null?n.__y:n.offsetTop))<G.h*.6;{let le=-1e9,re=1e9;P.el.querySelectorAll(".kpk-n").forEach(o=>{if(o===n||!sameRow(o))return;const ox=o.__x!=null?o.__x:o.offsetLeft,ow=o.offsetWidth;if(ox+ow<=x0+wd/2)le=Math.max(le,ox+ow);else if(ox>=x0+wd/2)re=Math.min(re,ox)});
   let dx=0;if(L.l<le+1)dx=le+1-L.l;else if(L.l+L.w>re-1)dx=re-1-(L.l+L.w);if(dx&&L.l+dx>=le+1-0.5&&L.l+L.w+dx<=re-1+0.5){n.style.left=Math.round(x0+dx)+"px";L.l+=dx}}
- /* KK54 (MAIN nit «lifted plaque bottom edge touches the next row by a few px»; law 11 = every lift): the plaques BELOW the lifted one (same column span) make way: they slide down by the excess so the lifted bottom stays K.liftGap clear above the nearest one (clamped at the stage floor); drop() puts them back */
- try{unmake(P);const bl=[];let nt=1e9,fl=0;P.el.querySelectorAll(".kpk-n").forEach(o=>{if(o===n||sameRow(o))return;const ox=o.offsetLeft,ow=o.offsetWidth,ot=o.offsetTop;if(ot<=y0+hh*.5||ox+ow<=L.l+1||ox>=L.l+L.w-1)return;bl.push(o);nt=Math.min(nt,ot);fl=Math.max(fl,ot+o.offsetHeight)});
-  const ex=Math.ceil(L.t+L.h+tk-(nt-K.liftGap)),room=Math.max(0,G.H-4-fl),dn=Math.min(ex,room);if(bl.length&&dn>0){bl.forEach(o=>{o.__mv=parseFloat(o.style.top)||o.offsetTop;o.style.top=(o.__mv+dn)+"px"});P.moved=bl}if(bl.length&&ex>dn)res=ex-dn}catch(e){}
-  /* B-RV-1 (law 11): the rows below hit the stage floor (res > 0) → the lifted plaque rises by the rest */if(res>0){n.style.top=Math.round(n.offsetTop-res)+"px";L.t-=res}
-  /* B-RV-1 (law 11): a lifted plaque near the stage floor RISES (over > 0) → the plaques ABOVE it (same column span) make way upward the same, never above the board top (tabs) */
-  if(over>0||res>0){const ab=[];let nb=-1e9,tp=1e9;P.el.querySelectorAll(".kpk-n").forEach(o=>{if(o===n||sameRow(o)||(P.moved||[]).includes(o))return;const ox=o.offsetLeft,ow=o.offsetWidth,ot=o.offsetTop;if(ot>=y0-hh*.25-res||ox+ow<=L.l+1||ox>=L.l+L.w-1)return;ab.push(o);nb=Math.max(nb,ot+o.offsetHeight);tp=Math.min(tp,ot)});
-   const tb=P.el.querySelector(":scope>.kpk-tabs"),top=tb?tb.offsetTop+tb.offsetHeight+2:2,eu=Math.ceil(nb+K.liftGap-L.t),up=Math.min(eu,Math.max(0,tp-top));
-   if(ab.length&&up>0){ab.forEach(o=>{o.__mv=parseFloat(o.style.top)||o.offsetTop;o.style.top=(o.__mv-up)+"px"});P.moved=(P.moved||[]).concat(ab)}}
-  /* B-RV-1 (law 11) LAST RESORT: the column is full (no room above / below) → the lifted plaque never covers a neighbour: its rows step down once (kpk-sm),
-     then it keeps the free height and its rows scroll inside it */
-  {const rem=()=>{let a=-1e9,b=1e9;P.el.querySelectorAll(".kpk-n").forEach(o=>{if(o===n||sameRow(o))return;const ox=o.offsetLeft,ow=o.offsetWidth;if(ox+ow<=L.l+1||ox>=L.l+L.w-1)return;const ot=o.offsetTop,oh=o.offsetHeight;
-     if(ot+oh/2<L.t+L.h/2)a=Math.max(a,ot+oh);else b=Math.min(b,ot)});return{a,b,need:Math.max(0,a+K.liftGap-L.t)+Math.max(0,L.t+L.h-(b-K.liftGap))}};
-   let q=rem();if(q.need>1&&!n.__fitSm&&!n.classList.contains("kpk-sm")){n.__fitSm=1;n.classList.add("kpk-sm");unmake(P);const L2=makeWay(P,n);n.__fitSm=0;return L2}
-   if(q.need>1){const t0=Math.max(q.a+K.liftGap,L.t);if(t0>L.t){n.style.top=Math.round(n.offsetTop+(t0-L.t))+"px";L.t=t0}const bot=Math.min(q.b-K.liftGap,G.H-6),kb=n.querySelector(".kpk-b"),free=Math.max(24,Math.floor((bot-L.t)/k));
-    if(kb){kb.style.maxHeight=free+"px";kb.style.minHeight="0";kb.style.overflowY="auto";n.style.minHeight="0";n.__cap=1}L.h=free*k}}
+  /* ONE VERTICAL RULE for every lift (KK54 rows below make way + B-RV-1 near-floor rise + last resort; LC51-B-2 B-RV-6 FAIL 1, laws 10 + 11):
+     the lifted box always holds its WHOLE face — never above the rail, never below the stage floor, never over another plaque. The plaques of its column span
+     stack above it (up to the rail) and below it (down to the floor); the lifted box stays at its rest place when it can, else the nearest place that fits.
+     A column too short for all of them: the rows step down once (kpk-sm), then the plaques farthest from it step aside (`kpk-away`, hidden, not tappable) while
+     it is up — below ones first; drop() / unmake() bring every one back. Only a face taller than the whole column (rail → floor) keeps that height and scrolls from its top. */
+  try{unmake(P);const inSpan=o=>!(o.offsetLeft+o.offsetWidth<=L.l+1||o.offsetLeft>=L.l+L.w-1),gp=K.liftGap,flo=G.H-4,rl=(G.railY||0)+((K.cord&&K.cord.rail)||0)+1,need=L.h+tk;
+   const col=[...P.el.querySelectorAll(".kpk-n")].filter(o=>o!==n&&!sameRow(o)&&inSpan(o)).map(o=>({o,t:o.offsetTop,h:o.offsetHeight}));
+   let A=col.filter(x=>x.t+x.h/2<y0+hh/2).sort((a,b)=>a.t-b.t),B=col.filter(x=>x.t+x.h/2>=y0+hh/2).sort((a,b)=>a.t-b.t);
+   const sum=X=>X.reduce((v,x)=>v+x.h+gp,0),minT=()=>rl+sum(A),maxB=()=>flo-sum(B);
+   const fits=()=>minT()+need<=maxB();
+   if(!fits()&&!n.__fitSm&&!n.classList.contains("kpk-sm")){n.__fitSm=1;n.classList.add("kpk-sm");const L2=makeWay(P,n);n.__fitSm=0;return L2}
+   const away=[];while(!fits()&&B.length)away.push(B.pop());while(!fits()&&A.length)away.push(A.shift());
+   let cap=false;if(!fits()){cap=true}
+   const t=cap?rl:Math.max(minT(),Math.min(L.t,maxB()-need));if(Math.abs(t-L.t)>.5){n.style.top=Math.round(n.offsetTop+(t-L.t))+"px";L.t=t}
+   if(cap){const kb=n.querySelector(".kpk-b"),free=Math.max(24,Math.floor((flo-tk-L.t)/k));if(kb){kb.style.maxHeight=free+"px";kb.style.minHeight="0";kb.style.overflowY="auto";kb.style.alignContent="start";n.style.minHeight="0";n.__cap=1}L.h=free*k}
+   const mv=[],keep=x=>{x.o.__mv=parseFloat(x.o.style.top)||x.t;mv.push(x.o)};
+   /* above: stacked up from the lifted top (a plaque already clear stays) */let ya=L.t-gp;for(let i=A.length-1;i>=0;i--){const x=A[i];if(x.t+x.h>ya){keep(x);x.o.style.top=Math.round(ya-x.h)+"px";ya=ya-x.h-gp}else ya=x.t-gp}
+   /* below: stacked down from the lifted bottom (✓ half included) */let yb=L.t+L.h+tk+gp;for(const x of B){if(x.t<yb){keep(x);x.o.style.top=Math.ceil(yb)+"px";yb=yb+x.h+gp}else yb=x.t+x.h+gp}
+   for(const x of away){keep(x);x.o.classList.add("kpk-away")}
+   P.moved=mv.length?mv:null}catch(e){console.error("kitPick makeWay v",e)}
  return L}catch(e){console.error("kitPick makeWay",e);return null}}
-function unmake(P){(P.moved||[]).forEach(o=>{if(o.__mv!=null){o.style.top=o.__mv+"px";o.__mv=null}});P.moved=null}
-function drop(P){unmake(P);const K=KIT_PLAQUE,u=P.up;if(!u)return;P.up=null;if(u.__cap){const kb=u.querySelector(".kpk-b");if(kb){kb.style.maxHeight="";kb.style.minHeight="";kb.style.overflowY=""}u.style.minHeight="";u.__cap=0}u.classList.remove("kpk-up","kpk-wrap","kpk-sm","kpk-cf");if(u.__sl){u.classList.remove("kpk-slim");u.__sl=0}u.style.width=P.G.cw+"px";u.style.left=u.__x+"px";if(u.__y!=null)u.style.top=u.__y+"px";u.querySelector(".kpk-b").setAttribute("aria-pressed","false");
+function unmake(P){(P.moved||[]).forEach(o=>{o.classList.remove("kpk-away");if(o.__mv!=null){o.style.top=o.__mv+"px";o.__mv=null}});P.moved=null}
+function drop(P){unmake(P);const K=KIT_PLAQUE,u=P.up;if(!u)return;P.up=null;if(u.__cap){const kb=u.querySelector(".kpk-b");if(kb){kb.style.maxHeight="";kb.style.minHeight="";kb.style.overflowY="";kb.style.alignContent=""}u.style.minHeight="";u.__cap=0}u.classList.remove("kpk-up","kpk-wrap","kpk-sm","kpk-cf");if(u.__sl){u.classList.remove("kpk-slim");u.__sl=0}u.style.width=P.G.cw+"px";u.style.left=u.__x+"px";if(u.__y!=null)u.style.top=u.__y+"px";u.querySelector(".kpk-b").setAttribute("aria-pressed","false");
  if(!still()&&u.animate)u.animate([{transform:`translateY(${K.liftDy}px) scale(${K.liftScale})`},{transform:"none"}],{duration:K.liftMs-40,easing:"ease-out"});else u.style.transform="";P.anims.forEach(x=>{try{if(x.effect&&x.effect.target===u)x.cancel()}catch(e){}});conf(P)}
 /* RING-DESIGN-5: a lifted plaque grows with its small line: «Vững · Tốn 1 khắc» stays on ONE line, so the plaque widens (towards the outer side, inside the stage) instead of growing a 4th text line */
 /* §98.20b a lifted FACE plaque (odds · Tốn · Được · Mất rows): it takes the kit face width (KIT_PLAQUE.faceW per mode), growing AWAY from the post over free room only
@@ -252,7 +257,7 @@ body.kpk-open #kshR,body.kpk-open .kshR,body.kpk-open #kpname,body.kpk-open .j59
 .kpk-rail{position:absolute;height:8px;border-radius:4px;border:1px solid var(--kpk-line);box-sizing:border-box;background:var(--kpk-img),linear-gradient(var(--kpk-w1),var(--kpk-w2) 55%,var(--kpk-w3));box-shadow:0 3px 5px rgba(0,0,0,.35);pointer-events:none}
 .kpk .kpk-tabs.pctabs{position:absolute;display:flex;flex-wrap:nowrap;justify-content:center;gap:4px;padding:0;margin:0}.kpk .kpk-tabs .pct{flex:1 1 auto;min-width:0;height:${KIT_PLAQUE.tabH}px;white-space:normal;line-height:1.05;padding:0 7px;display:flex;align-items:center;justify-content:center;text-align:center}/* ONE row on every device (RING-DESIGN-5): the label wraps INSIDE its tab, then steps down in size; a tab is never cut */.kpk .kpk-tabs.kpk-ts1 .pct{font-size:.7rem;padding:0 5px}.kpk .kpk-tabs.kpk-ts2 .pct{font-size:.62rem;padding:0 3px}.kpk .kpk-tabs.kpk-ts3 .pct{font-size:.56rem;padding:0 2px}
 .kpk-n{position:absolute;transform-origin:50% calc(-1 * var(--kc,12px));will-change:transform;contain:layout style;animation:kpk-sw var(--ss,4s) ease-in-out var(--sdl,0s) infinite alternate}
-.kpk-n.kpk-up{animation-play-state:paused;z-index:3}
+.kpk-n.kpk-up{animation-play-state:paused;z-index:3}.kpk-n.kpk-away{visibility:hidden;pointer-events:none}
 @keyframes kpk-sw{from{rotate:calc(var(--sd,1.2deg)*-1)}to{rotate:var(--sd,1.2deg)}}
 .kpk-still .kpk-n,html.kf-still .kpk-n,.kf-off .kpk-n{animation:none!important}
 @media (prefers-reduced-motion:reduce){.kpk-n{animation:none!important}}

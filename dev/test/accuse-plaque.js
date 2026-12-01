@@ -25,7 +25,12 @@ const {chromium}=require('playwright');const [,,URL,W='1180',H='820',OUT='.',TAG
   const t=p.locator('.kpk .kfoc-b.kpk-b',{hasText:'Tố giác'}).first();let lift=null;
   if(await t.count()){await t.click({force:true});await sleep(700);lift=await p.evaluate(()=>{const u=document.querySelector('.kpk-n.kpk-up .kfoc-t small');return u?u.textContent.replace(/\s+/g,' ').trim():null});
    const pop=await p.evaluate(()=>{const k=document.getElementById('kpop');return k&&!k.hidden&&k.getClientRects().length?k.textContent.replace(/\s+/g,' ').trim().slice(0,160):''});
-   await p.screenshot({path:`${OUT}/${TAG}-${W}x${H}-${tag}-lift.png`});lift={line:lift,pop}}
+   await sleep(1800);/* LC51-B-2 (B-RV-6 FAIL 1, law 10): settled lift → every text leaf of the lifted plaque inside its box and below the rail */
+   const face=await p.evaluate(()=>{const n=document.querySelector('.kpk .kpk-n.kpk-up');if(!n)return null;const k=n.querySelector('.kpk-b'),B=k.getBoundingClientRect(),rl=document.querySelector('.kpk .kpk-rail'),rb=rl?rl.getBoundingClientRect().bottom:-1e9;const abs=e=>{for(let x=e;x&&x!==k;x=x.parentElement)if(getComputedStyle(x).position==='absolute')return true;return false};const bad=[];
+    k.querySelectorAll('*').forEach(e=>{if(e.children.length||!e.textContent.trim()||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden'||abs(e))return;const r=e.getBoundingClientRect();if(r.top<B.top-1||r.bottom>B.bottom+1||r.top<rb-1)bad.push(e.textContent.trim().slice(0,24)+' '+Math.round(r.top)+'–'+Math.round(r.bottom))});
+    const cover=[...document.querySelectorAll('.kpk .kpk-n')].filter(o=>o!==n&&getComputedStyle(o).visibility!=='hidden').filter(o=>{const r=o.getBoundingClientRect();return Math.min(r.right,B.right)-Math.max(r.left,B.left)>1&&Math.min(r.bottom,B.bottom)-Math.max(r.top,B.top)>1}).map(o=>o.textContent.trim().slice(0,20));
+    return {box:Math.round(B.top)+'–'+Math.round(B.bottom),rail:Math.round(rb),bad,cover}});
+   await p.screenshot({path:`${OUT}/${TAG}-${W}x${H}-${tag}-lift.png`});lift={line:lift,pop,face}}
   /* overflow: no tag text cut on a closed plaque */
   const cut=await p.evaluate(()=>[...document.querySelectorAll('.kpk .kfoc-tag,.kpk .kac-pf')].filter(e=>e.getClientRects().length&&(e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().bottom>e.closest('.kfoc-b').getBoundingClientRect().bottom+1)).map(e=>e.textContent));
   return {open:ok,focus:fo,plaques:pl,lift,cut}};
@@ -51,6 +56,7 @@ const {chromium}=require('playwright');const [,,URL,W='1180',H='820',OUT='.',TAG
  if(tg('one')&&!/tội /.test(tg('one').n))F.push('one: no crime in name');
  if(tg('full')){const m=tg('full').tag.match(/Chứng cứ\s(\d+)\/(\d+)/);if(!m||+m[1]<+m[2])F.push('full: tag '+tg('full').tag)}
  for(const c of ['one','full']){const l=R.cases[c].board.lift;if(!l||!l.line||!/(Mất|Bại)/.test(l.line))F.push(c+': lifted line has no Mất / Bại: '+JSON.stringify(l));/* act-card3: a failed accusation costs Đức / Danh (OD 29/11 ~20:31Z), never «… 0»; facts drawn ONCE */if(l&&l.line&&!/Đức/.test(l.line))F.push(c+': failed accusation shows no Đức loss: '+l.line);if(l&&l.line&&/(Mất|Bại)[^·]*\s0(\s|,|$)/.test(l.line))F.push(c+': «Mất … 0» shown: '+l.line);const pc=(l&&l.line||'').match(/Chứng cứ \d+\/\d+/g)||[];if(pc.length>1)F.push(c+': proof count drawn twice: '+l.line)}
+ for(const c of ['none','one','full']){const fa=R.cases[c].board.lift&&R.cases[c].board.lift.face;if(fa&&(fa.bad.length||fa.cover.length))F.push(c+': lifted face not whole / covers (box '+fa.box+', rail '+fa.rail+'): '+JSON.stringify(fa.bad.slice(0,3))+' covers '+JSON.stringify(fa.cover))}
  for(const c of ['none','one','full'])if(R.cases[c].board.cut.length)F.push(c+': tag cut '+R.cases[c].board.cut);
  if(errs.length)F.push('page errors');
  R.fails=F;console.log(JSON.stringify(R,null,1));await b.close();process.exit(F.length?1:0)})();
