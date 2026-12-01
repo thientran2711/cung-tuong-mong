@@ -40,6 +40,11 @@ const TAP0=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
   const pb=[...R.L.querySelectorAll('.kpk .kpk-b')].find(x=>x.offsetParent!==null);
   if(pb){if(!pb.disabled&&!pb.classList.contains('kfoc-off')){pb.click();return'x'}try{kitRing.back();setTimeout(()=>{try{kitRing.turnBy(1)}catch(e){}},700)}catch(e){}return'x'}
   if(!R.busy&&!(R.sel>=0))try{kitRing.focus()}catch(e){}return'x'}}
+ /* 0c (B-COOP-THING-7, coop-week-wait C stall h2/r_1: Q «Quà mừng», #modal.kri-hide, the gift RING on top «Quà mừng · Tặng cho …» with ✕ and «Tặng»,
+    both seats «Chờ hảo hữu…» for good): a card drawn as the VÒNG BẢO VẬT (jkring-item kriGiftOpen, KIT kitRingItem) is ON SCREEN for a player — she gives
+    a piece or taps ✕ (onClose = the card's own ✕: the card ends). No bot knew this ring → the seat sat on it. The bot taps ✕ (focus → back, then ring → close),
+    as a player who gives nothing. Count: window.__kriN. */
+ {const R=typeof kitRingItem!=='undefined'&&kitRingItem.cur;const x=R&&R.L&&R.L.querySelector('[data-kri="x"]');if(x&&x.getClientRects().length&&getComputedStyle(R.L).visibility!=='hidden'){window.__kriN=(window.__kriN||0)+1;x.click();return'x'}}
  const rs=document.querySelector('#kroul .krskip');if(rs&&rs.offsetParent!==null){rs.click();return'x'}
  /* 1a. the roulette's picture wait (jk2b kitRoulette: ≤ 8 s cover #kroulw «Tranh luân hồi đang trải…», no button on it): a player waits — 'x' keeps
     the bot's clear() polling, so the roulette's «Bỏ qua» is tapped the moment it shows (coop-title-leave guest ☰ race, SANGBUOI r4 25/11) */

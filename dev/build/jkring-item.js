@@ -64,7 +64,7 @@ function kriIp(){return document.documentElement.classList.contains("kv2")}
 `;document.head.appendChild(st)})();
 const kitRingItem={cur:null,
  open(o){o=o||{};kitRingItem.close(true);if(typeof kitScene!=="object")return null;const ip=kriIp(),K=ip?"ipad":"fold";
-  const Sc=kitScene.open({bg:o.bg||(typeof IMG_U==="function"?IMG_U("img/ngu-hoa-vien.webp"):"")});const L=Sc.L;L.classList.add("kri");document.body.classList.add("kring-on");
+  const Sc=kitScene.open({bg:o.bg||(typeof IMG_U==="function"?IMG_U("img/ngu-hoa-vien.webp"):""),onGone:()=>{const C=kitRingItem.cur;if(!C||C.Sc!==Sc)return;KRI_DLG=null;kitRingItem.close(true)}/* KSCN-OWNER: another scene took the layer → the ring ends; its card is NOT answered (KRI_DLG cleared: onClose only drops #modal.kri-hide, the card shows with its own options) */});const L=Sc.L;L.classList.add("kri");document.body.classList.add("kring-on");
   const g=L.g,w=g.w,H=g.H;const R={o,Sc,L,ip,K,w,H,rot:0,v:0,tiles:[],items:[],st:"ring",busy:0,tab:o.tab};kitRingItem.cur=R;
   const top=document.createElement("div");top.className="kri-top";top.innerHTML=`<div class="kri-tt"><span class="kptitle">${kriE(o.title||"")}</span>${o.sub?`<small>${o.sub}</small>`:""}</div>${typeof kitXHTML==="function"?kitXHTML('data-kri="x"',"Lui"):'<button class="kit-x" data-kri="x">✕</button>'}`;L.appendChild(top);R.top=top;
   top.querySelector('[data-kri="x"]').addEventListener("click",e=>{e.stopPropagation();if(R.st==="focus"&&!o.oneStep)kriBack(R);else kitRingItem.close()});

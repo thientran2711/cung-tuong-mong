@@ -22,10 +22,10 @@ let SELX_SC=null;
 function selxModal(hide){const M=document.getElementById("modal");if(M)M.style.visibility=hide?"hidden":""}
 function selxScStop(me){if(!me||me.dead)return;me.dead=1;(me.res||[]).forEach(f=>{try{f()}catch(e){}});const A=me.after||[];me.after=[];A.forEach(f=>{try{f()}catch(e){console.error(e)}})}
 async function selxScene(bg,build,keep){if(SELX_SC)selxScStop(SELX_SC);const me={after:[],res:[]};SELX_SC=me;selxModal(true);let Sc=null;
- const S0=S;try{Sc=kitScene.open({bg:selxArt(bg),intro:0});await build(Sc,me)}catch(e){/* a co-op rebuild / the room's edict can end her days (or swap her state) while a scene still plays: that scene just stops (selxRefill puts the beat back if the days go on) */
+ const S0=S;try{Sc=kitScene.open({bg:selxArt(bg),intro:0,onGone:()=>{me.gone=1;selxScStop(me)}/* KSCN-OWNER: another scene took the layer → this one ends (its card shows) */});await build(Sc,me)}catch(e){/* a co-op rebuild / the room's edict can end her days (or swap her state) while a scene still plays: that scene just stops (selxRefill puts the beat back if the days go on) */
   let gone=false;try{gone=S!==S0||!S.selx2||!selxDaysOn()}catch(x){gone=true}if(!gone)console.error("selx scene",e)}
- if(me.dead&&SELX_SC!==me)return;await new Promise(r=>{try{Sc?Sc.close(r):r()}catch(e){r()}});
- if(SELX_SC===me)SELX_SC=null;if(!keep)selxModal(false);selxScStop(me);if(!keep)try{showModal();render()}catch(e){}}
+ if(me.dead&&SELX_SC!==me)return !me.gone;await new Promise(r=>{try{Sc?Sc.close(r):r()}catch(e){r()}});
+ if(SELX_SC===me)SELX_SC=null;if(!keep)selxModal(false);selxScStop(me);if(!keep)try{showModal();render()}catch(e){}return !me.gone/* KSCN-OWNER: false = another scene took the layer */}
 /* steps that must wait for a multi-shot scene (the podium, her ban hoa ending) */
 let SELX_RQ=null;function selxRqRun(){const A=SELX_RQ||[];SELX_RQ=null;A.forEach(f=>{try{f()}catch(e){console.error(e)}})}
 function selxPlay(Sc,me,o){return new Promise(res=>{if(me.dead)return res();let d=null;try{d=kitDialogue.play(Sc,Object.assign({},o,{onDone:()=>res()}))}catch(e){console.error(e);return res()}me.res.push(()=>{try{d&&d.stop()}catch(e){}res()})})}
@@ -108,13 +108,14 @@ async function selxScDrama(){const Z=S.selx2,C=SELX_CUR;if(!C||!C.c)return;const
 async function selxScResult(L){SELX_RQ=SELX_RQ||[];try{await selxScResult0(L)}finally{selxModal(false);try{showModal();render()}catch(e){}selxRqRun()}}
 async function selxScResult0(L){const mine=L.find(x=>x.v===S);const others=L.filter(x=>x.v!==S);const per=Math.max(1,BAL.selx.yard.perRound);
  const rounds=[];for(let i=0;i<others.length;i+=per)rounds.push(others.slice(i,i+per));
- await selxScene("call",async(Sc,me)=>{const Lr=Sc.L,g=Lr.g,fh=selxFh(g);Sc.show();
+const call=await selxScene("call",async(Sc,me)=>{const Lr=Sc.L,g=Lr.g,fh=selxFh(g);Sc.show();
   for(const rd of rounds){if(me.dead)return;const base=Lr.figs.length;for(let i=0;i<rd.length;i++)await selxFig(Sc,rd[i].v,g.w*(i+.5)/rd.length);
    const lines=rd.map((x,i)=>({fig:base+i,who:"Thái giám",focus:true,text:`${selxNmS(x.v)} — ${x.kept?"ban hương nang!":"ban hoa!"}`}));lines.push({fig:null,who:"Thái giám",text:"Lượt sau vào điện."});
    const go=i=>{const x=rd[i],f=Lr.figs[base+i];if(!x||!f)return;if(x.kept){selxMove(f,g.w*(.08+.06*i),g.H-fh*.5,fh*.5);f.classList.add("kscn-dim")}
     else{try{if(!kscnCalm())f.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(40px) scale(.9)"}],{duration:BAL.selx.sc.ms,easing:"ease-in"})}catch(e){}setTimeout(()=>{f.style.display="none"},kscnCalm()?0:BAL.selx.sc.ms)}};
    await selxPlay(Sc,me,{box:selxBoxT(g),lines,onLine:i=>{if(i>0)go(i-1)}});Lr.figs.slice(base).forEach(f=>f.style.display="none")}},true);
- if(!mine)return;/* HER turn: her own background (kept / ban hoa), her figure the star */
+if(!mine||call===false)return;/* KSCN-OWNER: the roll-call lost its layer to another scene → her own shot is not forced over it (the podium + her card follow in selxScResult) */
+ /* HER turn: her own background (kept / ban hoa), her figure the star */
  await selxScene(mine.kept?"huong":"banhoa",async(Sc,me)=>{const g=Sc.L.g;await selxFig(Sc,S,g.w*.5,{fh:Math.round(g.H*.97)});Sc.show();
   await selxPlay(Sc,me,{box:selxBoxB(g),lines:[{fig:null,who:"Thái giám",text:`${S.name||"Tú nữ"} — ${mine.kept?"lưu bài tử, ban hương nang!":"ban hoa!"}`},
    {fig:0,who:selxCap(S.name||"Ngươi"),focus:true,text:mine.kept?"Hai tay ngươi đón lấy chiếc hương nang thêu chỉ vàng. Từ hôm nay, ngươi là người của cung này.":"Một cành hoa đặt vào tay ngươi. Cửa điện sau lưng khép lại."}]})},true)}
