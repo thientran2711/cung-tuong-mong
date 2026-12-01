@@ -57,8 +57,20 @@
       the queue without an answer (st «own» deleted / «door» re-told), and an hg card born in one buổi (endTurn sets S.buoi before `used` resets,
       j95sync runs between) was drawn in the next with S.hg reset → a fresh card beside it.
   14. «Người bên cạnh» (jplrule agScene wrap / plArrFix retitle, plDup) is on the visit road; agScene's card is tagged at its birth (call, not title).
+   r6 (RV-E2-57 O1 + O3, E2-HOME-GUEST-6; FOREMAN E2 ruling «a guest's deed never lands on her without a choice»):
+  15. A DEED CARD IS NEVER WITHDRAWN WHILE ITS DEED STILL LANDS (law 3 / 6a). The card a deed visit makes (jagent agSeekCard «Có người tìm đến» /
+      «Người bên cạnh», its pend p tagged at birth: __hgDeed) is a NEW arrival of that visitor, not a copy of the visit already announced:
+      · her visit card of this buổi already ANSWERED and she was received → the deed card is her next card (re-claimed in hgReg: still one OPEN
+        card per visitor at a time — it shows only after the answered one), with its own one flat set Tiếp chuyện / Không tiếp (her defence);
+      · she was turned away / gave up at the door this buổi (st «out») → gone for the buổi (law 6b): the deed does not happen, one log line;
+      · her visit card is still OPEN → the visitor already stands at the door on it: the deed does not happen (one open card per visitor).
+      Chosen over folding the deed into the answered card's result: the deed is planned live (jagent agPlan, khắc by khắc) AFTER that card was
+      answered, so its Mất line could never have named it before the tap (law 3 «before»). Law 1: an NPC host who turned a comer away this buổi
+      turns her later deed away too (agShNpc wrap); an NPC host who received her decides each later deed on its own (agShNpc, as before).
+  16. «Sáng nay» (jsangnay) hosting a visit card: the panel reads the hosted card's options live (jsangnay snHost), the card hidden under the
+      panel counts as SEEN at the draw (her own later card can no longer swap it), and the panel is redrawn when its hosted card is withdrawn.
    Co-op: off (j95on is off in co-op). Old saves: S.hg is lazy. ============================================================================== */
-const HG={busy:0,memo:null,chip:"",cm:null,stat:{drop:0,swap:0,second:0,lost:0,ghost:0,pull:0}};
+const HG={busy:0,memo:null,chip:"",cm:null,stat:{drop:0,swap:0,second:0,lost:0,ghost:0,pull:0,deed:0,deedOff:0,npcDec:0}};
 function hgB(){return typeof BAL==="object"&&BAL.hg&&BAL.hg.on?BAL.hg:null}
 function hgOn(){try{return !!(hgB()&&typeof j95on==="function"&&j95on()&&S&&!S.dead&&!S.out&&!(typeof isSrv==="function"&&isSrv())&&S.roster&&S.roster.key===j95key())}catch(e){return false}}
 function hgZ(){const k=j95key();if(!S.hg||S.hg.key!==k)S.hg={key:k,st:{},why:{},ling:{},sv:{}};if(!S.hg.sv)S.hg.sv={};return S.hg}
@@ -107,7 +119,7 @@ function hgOwnWrap(m,v,kh){if(!m||!v)return false;if(!hgReg(v,m,"own")){hgDrop(m
  const run=(g,self,a)=>{HG.busy=1;try{return g?g.apply(self,a):undefined}finally{HG.busy=0}};const dn=m.__hgDn=m.__hgDn||{};
  if(Array.isArray(m.opts)&&m.opts.length){const must=hgMust(v);
   if(must&&m.opts.some(hgDecOpt)){const keep=m.opts.filter(o=>!hgDecOpt(o));
-   if(keep.some(hgOpen)){m.opts=keep;m.h=String(m.h||"")+`<p>Không thể từ chối: ${must}.</p>`;try{const M=$("modal");if(M&&!M.hidden&&M.__m===m)setTimeout(()=>{try{if(Q[0]===m)showModal()}catch(e){}},0)}catch(e){}}
+   if(keep.some(hgOpen)){m.opts=keep;m.h=String(m.h||"")+`<p>Không thể từ chối: ${must}.</p>`;try{if(hgShown(m))setTimeout(()=>{try{if(Q[0]===m||(Q[0]&&Q[0].__snC===m))showModal()}catch(e){}},0)}catch(e){}}
    else{const R=(hgB().must&&hgB().must.rude)||{danh:0};for(const o of m.opts)if(hgDecOpt(o)){o.fx=Object.assign({},o.fx||{},{danh:((o.fx&&o.fx.danh)||0)-R.danh});o.x=`${o.x?o.x+" · ":""}kèm: bất kính (${must}), Danh -${R.danh}`}}}
   for(const o of m.opts){const g=o.go,dec=hgDecOpt(o);o.go=function(){m.__hgAns=1;hgVcDone(v,m);const r=run(g,this,arguments);try{if(!dn[v.id]&&m.__hgKey===hgZ().key/* r5: a card carried into the next buổi does not seat her there */){dn[v.id]=1;hgOwnDone(v,dec?"out":"in",k0)}}catch(e){console.error("jhguest own",e)}return r}}}
  /* r4: closed without an answer (the kit ✕ / a card with no options): she came and was told of — received, never a second card for the same visit */
@@ -140,19 +152,37 @@ function hgHolds(){const L=[];try{if(typeof DQ==="object"&&DQ&&Array.isArray(DQ.
  try{if(typeof SP13==="object"&&Array.isArray(SP13.L))for(const x of SP13.L)L.push(x&&x.m)}catch(e){}
  try{if(typeof EVHOLD!=="undefined"&&Array.isArray(EVHOLD))for(const x of EVHOLD)L.push(x&&x.m)}catch(e){}
  try{if(typeof EVCW!=="undefined"&&Array.isArray(EVCW))for(const x of EVCW)L.push(x&&x.m)}catch(e){}return L}
-function hgAlive(m){if(!m||m.__hgDrop||m.__hgAns)return false;try{if(Q.includes(m)||hgHolds().includes(m))return true;const M=$("modal");return !!(M&&!M.hidden&&M.__m===m)}catch(e){return false}}
+/* the card on screen now: drawn itself, or hosted under the «Sáng nay» panel (jsangnay __snC) */
+function hgShown(m){try{const M=$("modal");const g=M&&!M.hidden?M.__m:null;return !!(g&&m&&(g===m||g.__snC===m))}catch(e){return false}}
+function hgAlive(m){if(!m||m.__hgDrop||m.__hgAns)return false;try{if(Q.includes(m)||hgHolds().includes(m))return true;return hgShown(m)}catch(e){return false}}
 function hgDrop(m){if(!m)return;m.__hgDrop=1;try{let i;while((i=Q.indexOf(m))>=0)Q.splice(i,1)}catch(e){}
  try{if(typeof DQ==="object"&&DQ&&Array.isArray(DQ.park)){const i=DQ.park.indexOf(m);if(i>=0)DQ.park.splice(i,1)}}catch(e){}
  try{if(typeof SP13==="object"&&Array.isArray(SP13.L)){const i=SP13.L.findIndex(x=>x&&x.m===m);if(i>=0)SP13.L.splice(i,1)}}catch(e){}
  try{if(typeof EVHOLD!=="undefined"&&Array.isArray(EVHOLD)){const i=EVHOLD.findIndex(x=>x&&x.m===m);if(i>=0)EVHOLD.splice(i,1)}}catch(e){}
  try{if(typeof EVCW!=="undefined"&&Array.isArray(EVCW)){const i=EVCW.findIndex(x=>x&&x.m===m);if(i>=0)EVCW.splice(i,1)}}catch(e){}
- HG.stat.drop++;try{const M=$("modal");if(M&&!M.hidden&&M.__m===m)setTimeout(()=>{try{showModal()}catch(e){}},0)}catch(e){}}
+ HG.stat.drop++;try{if(hgShown(m))setTimeout(()=>{try{showModal()}catch(e){}},0)}catch(e){}}
 function hgReg(v,m,k){const vc=hgVc(),cm=hgCm(),e=vc[v.id],cur=cm[v.id];
  if(!e){vc[v.id]={k,seen:0};cm[v.id]=m;m.__hgKey=hgZ().key/* claimed for THIS buổi */;return true}
  if(cur===m)return true;
  if(!cur&&!e.done&&!e.gone&&e.k===k){cm[v.id]=m;return true}/* the page was reloaded: the card came back from the save */
  if(k==="own"&&e.k==="hg"&&!e.seen&&!e.done&&!(cur&&cur.__hgAns)){if(cur)hgDrop(cur);vc[v.id]={k,seen:0};cm[v.id]=m;HG.stat.swap++;return true}
+ /* r6 (15): a deed card is a NEW arrival — shown after her answered visit card, or its deed does not happen; never withdrawn while it still lands */
+ const p=k==="own"?hgDeedOf(m,v):null;if(p){const z=hgZ();
+  if(z.st[v.id]==="out"||e.gone){hgDeedOff(p,v,true);return false}
+  if(e.done||(cur&&cur.__hgAns)){vc[v.id]={k,seen:0,deed:1};cm[v.id]=m;m.__hgKey=z.key;delete z.why[v.id]/* this arrival's own reason (hgOwnWrap reads her row) */;HG.stat.deed++;return true}
+  hgDeedOff(p,v,false);return false}
+ if(m&&m.__hgDeedLanded&&!m.__hgDeedLog){/* agShOn off: the deed landed when its card was made — withdrawn, its result is still told (law 3 «after») */m.__hgDeedLog=1;try{const t=String(m.h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();if(t)log(t)}catch(x){}}
  HG.stat.second++;return false}
+/* r6 (15): the jagent deed behind a visit card (tagged at its birth; a card rebuilt from a save: the pend still waiting for her) */
+function hgDeedOf(m,v){try{if(!m||!v)return null;const ok=p=>p&&p.vid===v.id&&p.t==="me"&&p.pl==="home"&&!p.drop&&!p.gone;
+ if(m.__hgDeed)return ok(m.__hgDeed)&&(S.ag&&S.ag.pend||[]).includes(m.__hgDeed)?m.__hgDeed:null;
+ if(m.rk!=="agSeek"&&!/^(Có người tìm đến|Người bên cạnh)/.test(String(m.t||"")))return null;const R=S.roster;
+ return ((S.ag&&S.ag.pend)||[]).find(p=>ok(p)&&p.seen&&(!R||p.key===R.key))||null}catch(e){return null}}
+/* the deed does not happen: she turned the visitor away this buổi (told), or the visitor already stands at her door on another card (nothing to tell) */
+function hgDeedOff(p,v,tell){try{const z=S.ag;const i=z&&z.pend?z.pend.indexOf(p):-1;if(i>=0)z.pend.splice(i,1)}catch(e){}p.drop=1;
+ try{if(typeof agShClear==="function"&&typeof agKh==="function")agShClear(p,agKh()+1,agK1(p))}catch(e){}/* she spent this khắc coming; the later rows of the deed are cleared (as agShDecl) */
+ try{if(typeof AG==="object"&&AG.stat)AG.stat.drop++}catch(e){}HG.stat.deedOff++;
+ if(tell)try{log(`${v.name} toan quay lại ${String(p.act||"tìm")} ngươi, nhưng buổi này nàng đã không được tiếp, đành thôi.`)}catch(e){}}
 /* THE DRAW CHOKEPOINT (runs before every modal draw: jhguest wraps showModal last = outermost). An hg card's state lives with it: born in another
    buổi (__hgKey), its visitor no longer «at the door» (answered on another card, gone, the buổi turned), or not the claimed card → withdrawn.
    Every other card that brings a consort to her palace passes hgReg (through hgOwnWrap): a second card for one visit is withdrawn. */
@@ -175,7 +205,8 @@ function hgDedupe(){if(!Array.isArray(Q))return;let k=null;try{k=j95key()}catch(
    const st=z.st[v.id];if(st==="in"&&!vc[v.id])continue/* an old save's guest */;const row=R.P["v"+v.id];if(st==null&&!vc[v.id]&&!(row&&row[kh]&&row[kh][0]==="home"))continue;
    if(!hgOwnWrap(m,v,kh))break/* a second card for one visit: withdrawn */}}}
  /* the card about to be drawn is SEEN: her own later card can no longer replace it */
- const m0=Q[0];if(m0)for(const id in cm)if(cm[id]===m0){const e=hgVc()[id];if(e)e.seen=1}}
+ const m0=Q[0];const D=m0?[m0]:[];try{if(m0&&m0.__sn&&m0.__snC)D.push(m0.__snC)/* r6 (16): the card hosted under «Sáng nay» is on screen through the panel */}catch(e){}
+ for(const d of D)for(const id in cm)if(cm[id]===d){const e=hgVc()[id];if(e)e.seen=1}}
 function hgWhyTxt(v){const w=hgZ().why[v.id]||{},P=k61Cap(grPron(v));if(w.act==="provoke")return`${P} mặt mày không vui, e là tới để gây sự.`;
  const y=String(w.why||"");if(!y||/được mời|sang thăm|đổi chỗ/.test(y))return`${P} sang thăm hỏi.`;return`${P} tới vì ${y}.`}
 /* the real thiện cảm change (her → me), through the nết engine (law 3: the result prints what really changed) */
@@ -323,7 +354,12 @@ function hgSeeTxt(k){if(!hgB()||!hgB().wit||!S||S.dead||!hgSecret(k))return"";le
  /* r5 (RV-E2-49 1): the card a deed visit makes (jagent agScene, its target her at her palace) is tagged at its BIRTH as that visitor's card —
     jplrule's agScene wrap may already have retitled it «Người bên cạnh»; the tag reads the call, not the title */
  if(typeof agScene==="function"){const a0=agScene;agScene=function(p,v){const n0=Array.isArray(Q)?Q.length:0;const r=a0.apply(this,arguments);
-   try{if(p&&v&&p.pl==="home"&&p.t==="me"&&Array.isArray(Q))for(const m of Q.slice(n0))if(m&&m.__hg==null&&!Array.isArray(m.__hgVs))m.__hgVs=[v.id]}catch(e){}return r}}
+   try{if(p&&v&&p.pl==="home"&&p.t==="me"&&Array.isArray(Q))for(const m of Q.slice(n0))if(m&&m.__hg==null&&!Array.isArray(m.__hgVs)){m.__hgVs=[v.id];m.__hgDeed=p;if(!(m.opts&&m.opts.length))m.__hgDeedLanded=1}}catch(e){}return r}}
+ /* r6 (15, law 1): an NPC host who turned a comer away this buổi turns her later deed away too — the same «gone for the buổi» as at her door */
+ if(typeof agShNpc==="function"){const n0=agShNpc;agShNpc=function(p,d){try{const R=typeof agRec==="function"?agRec():null;if(R&&p&&p.t&&p.t[0]==="v"&&p.vid!=null&&p.key===R.key&&typeof AGD==="object"){
+    const z=agZ();const M=z.hgDec&&z.hgDec.key===R.key?z.hgDec:(z.hgDec={key:R.key,m:{}});const kk=p.t+":"+p.vid;
+    if(M.m[kk]&&!hgMustOf(typeof agDoer==="function"?agDoer(p):d,p.why||"")/* the Hoàng hậu / an order is never turned away (8) */){HG.stat.npcDec++;AGD.stat.shDec=(AGD.stat.shDec||0)+1;return (typeof AGTALK==="object"&&AGTALK.has(p.k))?0:1}
+    const s0=AGD.stat.shDec||0;const r=n0.apply(this,arguments);if((AGD.stat.shDec||0)>s0)M.m[kk]=1;return r}}catch(e){console.error("jhguest npc dec",e)}return n0.apply(this,arguments)}}
  if(typeof sp13Movable==="function"){const mv0=sp13Movable;sp13Movable=function(m){try{if(m&&(m.__hg!=null||m.__hgW))return false}catch(e){}return mv0.apply(this,arguments)}}
  /* r5: the tap park never puts back a card that was answered or withdrawn meanwhile (traced: an answered hg card came back from DQ.park and was
     painted again in the next buổi) */
