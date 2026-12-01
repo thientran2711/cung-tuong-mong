@@ -22,13 +22,15 @@ const plain=h=>String(h==null?"":h).replace(/<[^>]+>/g," ").replace(/\s+/g," ").
 function on(){try{return !!(typeof S==="object"&&S&&!S.dead&&NB().on)}catch(e){return false}}
 /* the people whose death the palace tells: every consort (living list rivals) and every imperial child */
 function pool(){const L=[];try{for(const v of rivals||[])if(v&&v!==S&&!v.coop)L.push(v)}catch(e){}try{if(typeof allKids==="function")for(const [k] of allKids()||[])if(k)L.push(k)}catch(e){}return L}
+/* CO-OP ONE WORLD (RV-E2-45 fix, coop-one-world seed 3: R.dthN moved in the guest week): the told-marks of a death are PER SEAT — in a room they live in a local map, never on the shared person (a world path); alone they stay on the person (saved) */
+const CM=new WeakMap();function M(p){try{if(window.COOPW&&COOPW.on){let m=CM.get(p);if(!m){m={};CM.set(p,m)}return m}}catch(e){}return p}
 const isKid=p=>p&&p.rel==null&&!(typeof rivals!=="undefined"&&rivals.includes(p));
 function qKey(){try{const q=typeof queenP==="function"?queenP():null;return q&&q!==S&&q.id!=null?q.id:null}catch(e){return null}}
 function who(p){try{if(isKid(p))return p.name;if(p.queen||(p.id!=null&&S.dthQk===p.id))return `Hoàng hậu ${p.name}`;return `${rkName(p)} ${p.name}`}catch(e){return p.name}}
 /* the cause in words: the record jdead stamped (the same words as the site's log line), else the j8 death mark */
 const DK_W={crime:"bị xử tội chết",disgrace:"chết trong ô nhục",ill:"lâm bệnh nặng",birth:"khó sinh, băng huyết",age:"tuổi cao sức yếu",murder:"đột tử, chưa rõ nguyên do",tuan:"tuẫn táng theo tiên đế",other:"không ai rõ nguyên do"};
 function cause(p){let c="";try{const d=typeof dthOf==="function"?dthOf(p):null;if(d&&p.dth&&p.dth.c)c=d.cause}catch(e){}c=String(c||"").replace(/[,;\s]*(qua đời|mà chết|mà mất|băng hà)\s*$/,"").trim();/* «lâm trọng bệnh qua đời» → «lâm trọng bệnh» (the line already says qua đời) */return c||DK_W[p.dieK]||DK_W.other}
-function kind(p){if(p.dthK)return p.dthK;const k=p.dieK||"other";return k==="crime"||k==="disgrace"?k:isKid(p)?"kid":(p.queen||(p.id!=null&&S.dthQk===p.id))?"hau":"thuong"}
+function kind(p){if(M(p).dthK)return M(p).dthK;const k=p.dieK||"other";return k==="crime"||k==="disgrace"?k:isKid(p)?"kid":(p.queen||(p.id!=null&&S.dthQk===p.id))?"hau":"thuong"}
 /* the site that killed her already wrote her death into the Sổ? (the last BAL.dth.note.look lines) */
 const DEATH_RX=/qua đời|mà chết|băng hà|bị ban chết|xử trảm|xử tử|mất vì|không qua khỏi|tự vẫn|tuẫn táng|yểu mệnh|chết /;
 function logged(p){try{const n=NB().look||40;return (S.logs||[]).slice(0,n).some(h=>{const t=plain(h);return t.includes(p.name)&&DEATH_RX.test(t)})}catch(e){return false}}
@@ -44,13 +46,13 @@ function worldTang(p){try{const n=NB().look||40;return (S.logs||[]).slice(0,n).s
 function say(id,line,text){try{if(typeof kitNotice==="function")kitNotice({id,line,text,pic:"img/ev-tang-le.webp"})}catch(e){console.error("dthNote notice",e)}}
 const DN=window.DTHN={stat:{death:0,tang:0,quiet:0,init:0,gosKeep:0,gosDrop:0},log:[]};
 function dthNoteSweep(){if(!on())return;try{const P=pool();
- if(S.dthNi==null){S.dthNi=1;for(const p of P)if(typeof dthIs==="function"&&dthIs(p)&&!p.dthN){p.dthN=2;DN.stat.init++}S.dthQk=qKey();return}
+ if(S.dthNi==null){S.dthNi=1;for(const p of P)if(typeof dthIs==="function"&&dthIs(p)&&!M(p).dthN){M(p).dthN=2;DN.stat.init++}S.dthQk=qKey();return}
  S.dthClk=(S.dthClk||0)+1;
  for(const p of P){if(typeof dthIs!=="function"||!dthIs(p))continue;
-  if(!p.dthN){p.dthN=1;p.dthAt=S.dthClk;p.dthK=kind(p)/* kept: the queen flag / the queen key move on after the death */;try{if(!p.dth&&typeof dthStamp==="function")dthStamp(p,"","")}catch(e){}const L=deathLine(p);const had=logged(p);
+  if(!M(p).dthN){M(p).dthN=1;M(p).dthAt=S.dthClk;M(p).dthK=kind(p)/* kept: the queen flag / the queen key move on after the death */;try{if(!p.dth&&typeof dthStamp==="function")dthStamp(p,"","")}catch(e){}const L=deathLine(p);const had=logged(p);
    if(!had)log(`<span class="r">${L.text}</span>`);else DN.stat.quiet++;say("dth:"+(p.id!=null?p.id:p.name),L.chip,L.text);DN.stat.death++;DN.log.push({n:p.name,s:1,c:S.dthClk});continue}
-  if(p.dthN===1&&S.dthClk>(p.dthAt||0)){p.dthN=2;/* the Hoàng hậu / Thái tử: the world's own «Quốc tang» (jworld EVD.tang: months of mourning, real effects) IS the tang lễ step — no second, shorter one */
-   if(p.dthK==="hau"||worldTang(p)){DN.stat.tangWorld=(DN.stat.tangWorld||0)+1;continue}const t=tangLine(p);log(t);say("tang:"+(p.id!=null?p.id:p.name),`Tang lễ ${p.name}`,t);DN.stat.tang++;DN.log.push({n:p.name,s:2,c:S.dthClk})}}
+  if(M(p).dthN===1&&S.dthClk>(M(p).dthAt||0)){M(p).dthN=2;/* the Hoàng hậu / Thái tử: the world's own «Quốc tang» (jworld EVD.tang: months of mourning, real effects) IS the tang lễ step — no second, shorter one */
+   if(M(p).dthK==="hau"||worldTang(p)){DN.stat.tangWorld=(DN.stat.tangWorld||0)+1;continue}const t=tangLine(p);log(t);say("tang:"+(p.id!=null?p.id:p.name),`Tang lễ ${p.name}`,t);DN.stat.tang++;DN.log.push({n:p.name,s:2,c:S.dthClk})}}
  S.dthQk=qKey()}catch(e){console.error("dthNoteSweep",e)}}
 window.dthNoteSweep=dthNoteSweep;
 /* after every buổi (the turn's deaths are in), and before the morning gossip (so a death is told before anyone is said to grieve it) */
@@ -59,7 +61,7 @@ if(typeof mckMorning==="function"){const m0=mckMorning;mckMorning=function(){dth
 /* the gossip about a death: only once the death was told, and once per dead person (whoever is sad) */
 if(typeof mckLeak==="function"){const l0=mckLeak;mckLeak=function(){const L=l0.apply(this,arguments)||[];try{if(!on()||!Array.isArray(L))return L;S.dthGos=S.dthGos||{};const P=pool();
   return L.filter(t=>{const m=/vì (.+) qua đời\.?$/.exec(plain(t));if(!m)return true;const nm=m[1].trim();const p=P.find(x=>x.name===nm&&x.alive===false);
-   if(!p||!p.dthN||S.dthGos[nm]){DN.stat.gosDrop++;return false}S.dthGos[nm]=1;DN.stat.gosKeep++;return true})}catch(e){return L}};window.mckLeak=mckLeak}
+   if(!p||!M(p).dthN||S.dthGos[nm]){DN.stat.gosDrop++;return false}S.dthGos[nm]=1;DN.stat.gosKeep++;return true})}catch(e){return L}};window.mckLeak=mckLeak}
 
 /* ---------- 1b. a theft punishment always has its case (notice-seq row 3; j92 caseVerdict writes the finding first) ---------- */
 if(typeof punish==="function"){const p0=punish;punish=function(p,why,sev){try{const w=typeof p==="string"?p:why;if(/lấy trộm|ăn trộm/.test(String(w||""))&&!window.__caseV){DN.stat.theftNoCase=(DN.stat.theftNoCase||0)+1;console.error("punish: theft without a case (use caseVerdict)",w)}}catch(e){}return p0.apply(this,arguments)};window.punish=punish}
