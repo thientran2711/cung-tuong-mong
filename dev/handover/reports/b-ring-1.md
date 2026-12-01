@@ -67,7 +67,7 @@ Harness: every case by day (S.buoi 0), the access gate j41 bypassed (`__accStay`
 | Hậu cung tab staff | NONE 2 | RING 2 |
 
 ## Tests (this branch, served locally, Fold 755x1000 + iPad 1180x820)
-- kit-ring-all-scan.js: PASS (FIXED 0, page errors 0). Before on LIVE: FIXED 111.
+- kit-ring-all-scan.js: PASS (FIXED 0, page errors 0). Before on LIVE 98fc3b0d: FIXED 111. Re-run after the merge of LIVE 4cece446: FIXED 0 (RING 164), errors 0; hc-ring-rank PASS.
 - hc-ring-rank.js: PASS (step 1 and step 2).
 - kit-ring-wire.js: stage C PASS both devices after the WHEEL CAP fix of its check (a crowd over the device cap rings as vòng nhóm → the tap turns her GROUP to the front; the old check wanted a person focus). Fold «court» / «crew» list cases FAIL — the SAME FAIL on LIVE 98fc3b0d in the same session (harness: PLACE() leaves the Fold place page without its kgf buttons) → pre-existing harness flake, not this unit.
 - kk89b-wheel7.js: FAIL P1/P2/P3 on Fold — the SAME family fails on step 1 (R5 restack alone, 13 FAIL there): the boot crowd at Thái y viện is now 8 people on LIVE (> Fold cap 7), so the fixture's «≤ cap» premise no longer holds; P5 updated to the new canon PASSES. Fixture drift of R5's own test, flagged for the keeper; not touched further (never skip a test).
