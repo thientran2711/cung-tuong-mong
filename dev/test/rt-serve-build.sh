@@ -9,7 +9,7 @@ if [ "${1:-}" = "--b" ]; then # --b <build id> <port>: the main commit whose bui
   BID="${2:?build id}"; shift 2; BT=""; if [ "${1:-}" = "--t" ]; then BT="${2:?build time}"; shift 2; fi
   # FIXER #14 N7 (BIG #14): every --b call re-fetched main --depth=60 (≈12k objects, 1–5 min) before the walk, so a pinned life start / resume waited that long.
   # Now: (1) the build cache /home/user/wt/rt-build-cache.txt («b t sha», checked against the commit's index.html), (2) a walk of what is ALREADY fetched
-  # (origin/main + FETCH_HEAD, no network), (3) only then one fetch --depth=60 and a walk, (4) still none → one --deepen=300 (an older build of a resumed life).
+  # (origin/main + FETCH_HEAD, no network), (3) only then one fetch --depth=60 and a walk, (4) still none → one bounded --depth=60 retry (an older build of a resumed life).
   CACHE=/home/user/wt/rt-build-cache.txt
   has_b() { local f h; f="$(git -C "$REPO" show "$1:index.html" 2>/dev/null | grep -c "\"b\":\"$BID\"" || true)"; [ "${f:-0}" -gt 0 ] || return 1; [ -z "$BT" ] && return 0; h="$(git -C "$REPO" show "$1:index.html" 2>/dev/null | grep -o 'window.CTM_BI={"s":"[^"]*","t":"[^"]*"' | head -1 || true)"; [ "${h#*\"t\":\"$BT\"}" != "$h" ]; }
   walk() { local c; for c in $(git -C "$REPO" rev-list --topo-order -n "$2" $1 2>/dev/null); do if has_b "$c"; then echo "$c"; return 0; fi; done; return 1; }

@@ -74,7 +74,7 @@ function classifyFile(f,patch,oldRev,newRev){const base=path.basename(f);
  return {tier:'SMALL',why:[...kinds].join(' + ')||'ui'}}
 
 /* ---- diff ---- */
-let mb;try{mb=git('merge-base',BASE,REF).trim()}catch(e){console.error(`tier: no merge-base between ${BASE} and ${REF} (fetch ${BASE} deeper: git fetch --deepen=200 origin main)`);process.exit(1)}
+let mb;try{mb=git('merge-base',BASE,REF).trim()}catch(e){console.error(`tier: no merge-base between ${BASE} and ${REF} (fetch ${BASE} deeper: git fetch --depth=60 origin main, never --deepen/--unshallow)`);process.exit(1)}
 /* what going live changes: ref contains base (ready to fast-forward) -> base..ref; else only the branch's own side (base...ref) */
 let ff=true;try{git('merge-base','--is-ancestor',BASE,REF)}catch(e){ff=false}
 const RANGE=ff?[BASE,REF]:[`${BASE}...${REF}`];
