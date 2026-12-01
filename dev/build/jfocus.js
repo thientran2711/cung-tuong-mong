@@ -38,14 +38,18 @@ function oddsFace(w){if(!w||typeof kitOdds!=="function"||typeof kitOddsLv!=="fun
 function faceHTML(a){const ch=(x,c,i)=>`${i?'<i class="ksepd">· </i>':""}<span class="ef ${c||"n"}">${typeof kNwMk==="function"?kNwMk(esc(x)):esc(x)}</span>`;/* K-MK-NOWRAP: the kit .knw join (j19 kNwMk) keeps a mark with its word */
  const tn=(a.ton?String(a.ton).split(/\s*·\s*/):[]).filter(Boolean).map(x=>({t:x,c:typeof KA_TIME!=="undefined"&&KA_TIME.test(x)?"t":"r"}));
  const row=(k,l,L)=>`<span class="kr kr-${k}"><span class="krl">${l}</span><span class="krv">${L.length?L.map((x,i)=>ch(x.t,x.c,i)).join(" "):ch("không","n",0)}</span></span>`;
- return (a.word?`<span class="kfoc-od kfoc-odr">${oddsFace(a.word)}</span>`:"")+row("ton","Tốn",tn)+row("duoc","Được",[].concat(a.duoc||[]))+row("mat","Mất",[].concat(a.mat||[]))+(a.ways&&a.ways.length?row("note",a.ways.length>1?"Ra một trong":"Ghi chú",[{t:a.ways.join(", "),c:"n"}]):"")}/* K-FACE-WAYS */
+ return (a.word?`<span class="kfoc-od kfoc-odr">${oddsFace(a.word)}</span>`:"")+row("ton","Tốn",tn)+row("duoc","Được",[].concat(a.duoc||[]))+row("mat","Mất",[].concat(a.mat||[]))+(a.ways&&a.ways.length?row("note",a.ways.length>1?"Ra một trong":"Ghi chú",[{t:a.ways.join(", "),c:"n"}]):"")+(a.road&&a.road.length?row("note","Ghi chú",[].concat(a.road)):"")}/* K-FACE-WAYS *//* K-PLAQUE-NOTE: the plot road the act will run, one quiet Ghi chú row (kitFaceOf o.road) */
 const hasFace=a=>!!a&&(Array.isArray(a.duoc)||Array.isArray(a.mat));
 /* the ONE reader of a kit card button's rows → the plaque face fields (every host that hangs a card's act as a plaque: jkpcard, jdf → ring / focus, jkstage).
    Được = the gain rows (Thành, Được) + a green «hỏng thì vẫn …» piece; Mất = the loss rows (Mất, Bại, Kèm) + a «Mất (…)» note piece (tier cards that keep
    their tier losses in Ghi chú); the odds word = the card's kit meter (or a range written «X đến Y»). Text only, the card's own colours. */
-function kitFaceOf(b){const T=e=>e?e.textContent.replace(/\s+/g," ").trim():"";const o={word:"",ton:"",duoc:[],mat:[]};if(!b||!b.querySelector)return o;
+/* K-PLAQUE-NOTE (FOREMAN D 01/12 D-FOCUS-GM-5 (e); law 3 Mất = real outcomes only, law 4 one reader): a plot face carries its ROAD as Kèm pieces (j70FaceLine
+   «Bày mưu <route>: chuẩn bị N tuần chờ …» + «ra tay ngay chỉ <odds> – <name> sinh nghi … bỏ mưu», K-HINT-ROAD) — a hint of the road that will run, never a loss:
+   kitFaceOf keeps them OUT of Mất and gives them as o.road (the plaque's one quiet «Ghi chú» row, faceHTML), so every plaque host (jkpcard, jdf, jkstage) reads the same */
+const KIT_FACE_ROAD=KIT_HINT_ROAD;window.KIT_FACE_ROAD=KIT_FACE_ROAD;/* B-RV-9 union (law 4 one reader, law 11): the plaque reads the road with the kit's ONE road test jk2b KIT_HINT_ROAD (K-HINT-ROAD-NGHI: every half + the «<name> sinh nghi thì khó thành hơn» / «sa xuống <odds> thì đành bỏ mưu» pieces), never a second regex that missed the split pieces (they went to Mất) */
+function kitFaceOf(b){const T=e=>e?e.textContent.replace(/\s+/g," ").trim():"";const o={word:"",ton:"",duoc:[],mat:[],road:[]};if(!b||!b.querySelector)return o;
  const cl=e=>/\bg\b/.test(e.className)?"g":/\br\b/.test(e.className)?"r":"n",seen=new Set();
- const put=(L,e,c)=>{const t=T(e).replace(/^·\s*/,"");if(!t||/^không$/i.test(t))return;const k=(L===o.duoc?"d|":"m|")+t;if(seen.has(k))return;seen.add(k);L.push({t,c:c||cl(e)})};
+ const put=(L,e,c)=>{const t=T(e).replace(/^·\s*/,"");if(!t||/^không$/i.test(t))return;if(L===o.mat&&KIT_FACE_ROAD.test(t))L=o.road,c="n";const k=(L===o.duoc?"d|":"m|")+t;if(seen.has(k))return;seen.add(k);L.push({t,c:c||cl(e)})};
  const chips=r=>[...r.querySelectorAll(".krv .ef, .krv .kitem > .ef")].filter(e=>!e.closest(".kdup")||e.classList.contains("kdup")).filter((e,i,A)=>!A.some(x=>x!==e&&x.contains(e)));
  b.querySelectorAll(".kr-thanh, .kr-duoc").forEach(r=>chips(r).forEach(e=>put(o.duoc,e)));
  b.querySelectorAll(".kr-mat, .kr-bai, .kr-kem").forEach(r=>chips(r).forEach(e=>{if(cl(e)==="g"&&r.classList.contains("kr-bai"))put(o.duoc,e,"g");else if(cl(e)!=="g")put(o.mat,e,cl(e)==="n"?"n":"r")}));
