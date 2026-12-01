@@ -594,6 +594,7 @@ Total: 7 new act pictures. Until they land the scan exits 1 on exactly these 7 G
 - **Wanted (kit keeper, whole group law 11):** one rule for every row of that column: label and value never break mid-label (value drops under the label when both do not fit), OR the VANPHONG row label becomes «Có thai» (the year stays in the tap help HX.con) — VANPHONG change is MAIN's call.
 - **Host:** none to change by workers; kit part only.
 
+- (30/11 08:35Z) KIT REQUEST B-MAID-ACCUSE r2 (B-RV-2 FAIL 1+2, law 3 / 9 / 11, OD L2429): the receiver-card family — every rcvCard / PEND dialog whose options carry only `x` («được: … · mất: …» / «kèm: …») and `fx:{}` (jrcv RCVJ.trinhhh / xinhh / rougeBeg via PEND.rcvJudge, jmaidacc PEND.maidAccMe, and any other PEND with x-only options) shows only «Tốn: không» on the option card FACE (Fold 755x1000 + iPad 1180x820; CDN img/_review/maid-accuse/). Need: the kit option card face shows the Được / Mất (+ Kèm) rows parsed from x (dilLine / kitParse) and the odds word when p is set — one kit fix for the whole family. Also: the asker portrait (`who`) for a household maid/servant (pServ / relMSFace) renders no face on these dialogs — need the kit's standard-size face + name plate for a staff speaker (OD 24/11 ~22:08Z L2429). Worker stopped on these two parts; game logic done on review/maid-accuse-r1.
 ## 30/11 K-TIER-ROWS (B-KIT-ROWS, kit keeper; branch review/kit-tier-rows-r1) — ONE kit unit «tier / door row cost-gain rows», KIT READY
 - **K-HINT-BAI-GAIN (ILL-ROOT face BẠI):** KIT READY. A word-only gain a failure still brings («lần chữa sau dễ khỏi hơn», «bệnh đỡ một bậc», `KIT_FAIL_GAIN`) → kitHint «hỏng thì vẫn …» → the face's Bại row prints it GREEN (jopic kitOptFinal). The failure is said at EVERY hint level (lv 0 dropped it: no Bại row on the face). Host: nothing to change (ILL-ROOT's `treatX` line «thành: … · hỏng: …» is read as is).
 - **«Tốn: <a piece of hers>» (EV-DECLINE-2):** KIT READY. Option field `tonIt:[<inventory entry> | <name>]` → each piece by name, red, in the Tốn row (face + «!» card, hidden-outcome or not), never «Tốn: không» (KIT §13.16). Host (jil PEND.ilback swap road): add `tonIt:[sw]`. Also: any piece the line writes under «tốn:» now stays in Tốn.
@@ -608,3 +609,19 @@ Total: 7 new act pictures. Until they land the scan exits 1 on exactly these 7 G
 - **«markTxt per-set band» (TALK-MERGE-2 via MAIN 213, ~04:50Z):** KIT READY (KIT §28.6 marks line; BAL.mark.set.talk). Host (review/talk-merge jtalkset / jone doorFold talk-set face): pass the set's line through `kitMarkSet(line,"talk")` (Tốn stays exact) before it reaches the card; tune the band only in `BAL.mark.set.talk` ({lo, hi, big:{rel}}).
 - Not this unit (iPad grid one row per set, (2) of the 03:17Z order): B-KIT-IPAD-2 (review/kit-ipad-fit-r1).
 - Scan `node dev/test/kit-plaque-face.js <url> [WxH]` (A F1–F4 plaques · B F5 ring acts · C R1–R2 tier ranges · D N8; SCAN_ONLY=1 = table).
+- (30/11 ~11:30Z) BUILT by kit keeper B-KIT-ROWS-3 on review/kit-tier-rows-r3 (one kit unit, law 3 / 9 / 11, scan `dev/test/kit-face-r3.js` Fold 755x1000 + iPad 1180x820, every PEND family + KK44 builders):
+  (1) E2-N2-NIGHT-2 «rolled option card face Bại + Kèm» → K-FACE-ROLL (jopic kitOptFinal, KIT §6.2 ROWS): a rolled card's Bại / Kèm and a sure card's Kèm stand on the face (C1 LIVE 17 → 0 per device).
+      + the EVENT hand (Bàn bài) face shows Tốn · Được / Thành · Mất / Bại · Kèm → K-FACE-HAND (jkhand, KIT §101 CARD FACE; canon overwrite of «Tốn only»): C2 LIVE 167 → 0 per device; a face that cannot fit → thẻ gỗ (§101.12).
+  (2) B-MAID-ACCUSE «receiver cards Được / Mất / Kèm from x + staff speaker face + name» → K-FACE-RCV (jk2b kitHint reading rules, KIT §28.6: named other person, her regard «ta quý người ấy −», escaped harm, «chứng cứ» without a number, Sức / Bạc failure loss, every piece named; jpoison pgin hint grammar) C3 LIVE 4 → 0;
+      K-STAFF-SPK (jksize kitWhoPerson: `__kp` + every household) + K-SPK-FACE (jkstage, KIT §102 SPEAKER FACE IN THE BOX: face + rank/name tag in the story box on an event stage) C4 LIVE 2 → 0.
+  Host notes (not kit): jmaidacc «Gạt đi» x says «khả năng thấp» (chanceW) — the ladder word `word(p)` (law 7) is the host's to use; RCVJ rougeBeg never opened in the scan (needs lxMiss).
+  Status: KIT READY → B-RV-2.
+
+
+## 30/11 B-KIT-ROWS-4 (kit keeper r4, review/kit-tier-rows-r3) — FILLED
+| Date | Who | Part | Used in | Given to | Status |
+|---|---|---|---|---|---|
+| 30/11 | E2-N1-RIVAL-3 (~10:51Z, RV-E2-13 FAIL 2) | kitPick KK56 r2 `kitPickOrder`: one Nhẹ · Vừa · Nặng set stays together, locked tier dimmed in place (KIT §98.20c) | every kitPick board (talk-merge sets, E2 flat doors) | kit keeper | **DONE** |
+| 30/11 | E2-N1-RIVAL-3 (~10:51Z) | plaque face «Ra một trong: …» / «Ghi chú: (way)» row from the card's Ghi chú (`kitFaceOf().ways`, KIT §98.20d) | every plaque (jdf, jkpcard) | kit keeper | **DONE** |
+| 30/11 | B-RV-2 note a | a mark never breaks off its word / between its signs: the kit `.knw` join on every option card + plaque face (KIT §28.6 K-MK-NOWRAP) | every kit row | kit keeper | **DONE** |
+| 30/11 | E2-N15-PHUC (KIT_REQUESTS L173 (2), FOREMAN_B_STATUS 07:14Z) | `kitSilkCard` / `kitSilkCards` thẻ lụa card face: 4 grades ngà · bạc · vàng · ngọc, family seal, Một lần / Thường trực tag (KIT §98.21) | Kho bài, Rút bài đầu mùa, Hộ mệnh crisis card | kit keeper → host E2-N15 wires jcard cdLine / cdHmAsk | **BUILT** (host wiring open) |
