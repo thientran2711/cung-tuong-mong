@@ -2870,4 +2870,4 @@ BAL.dqCue={cueMs:2500};
    (FIX r2: pastFam gone — the past-deed gate is a hand-made per-line list in jrepeat PAST_LN, no word regex.)
    cd.etq = tuần a host does not ask for the greeting again after she bowed to her; etqLong = tuần the guest-greeting card (j77 accEtqCard) waits before it explains the whole lệ again to the same host; between, it opens
    with a short real line (buổi / weather / festival / her illness), never the last vMem openings again. */
-BAL.rep={cd:{cnvFrame:18,cnvScold:6,srvRew:6,etq:3},vMem:3,emoMin:20,weakSuc:40,lowTin:30,hiTin:70,hiTai:40,svCauseYr:36,etqLong:36};
+BAL.rep={cd:{cnvFrame:18,cnvScold:6,srvRew:6,etq:3},vMem:3,emoMin:20,weakSuc:40,lowTin:30,hiTin:70,hiTai:40,svCauseYr:36,etqLong:36,vMemK:{etq:15}};

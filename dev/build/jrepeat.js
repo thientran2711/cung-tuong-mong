@@ -27,7 +27,7 @@ function st(){if(!S.evRep||typeof S.evRep!=="object")S.evRep={};return S.evRep}
 function now(){try{return wk()}catch(e){return 0}}
 /* ---------- 1. cooldown + variant pool ---------- */
 function repCdOk(k){const c=(B().cd||{})[k];if(!c)return true;const r=st()[k];return !r||r.w==null||now()-r.w>=c}
-function repStamp(k,v,who){const r=st()[k]||(st()[k]={});r.w=now();if(v!=null){r.v=(r.v||[]).filter(x=>x!==v);r.v.unshift(v);if(r.v.length>B().vMem)r.v.length=B().vMem}
+function repStamp(k,v,who){const r=st()[k]||(st()[k]={});r.w=now();if(v!=null){r.v=(r.v||[]).filter(x=>x!==v);r.v.unshift(v);const vm=(B().vMemK||{})[k]||B().vMem;if(r.v.length>vm)r.v.length=vm}
  if(who!=null){r.p=r.p||{};r.p[who]=now()}}
 /* the tuần this person last did this family (null = never) */
 function repWho(k,who){const r=st()[k];return r&&r.p&&r.p[who]!=null?r.p[who]:null}
@@ -191,22 +191,29 @@ try{if(typeof KY==="object"&&KY&&KY.DEF)for(const id in PAST_KY){const D=KY.DEF[
    lệ in one of four wordings; never the last vMem ones again. The rule itself (greet, walk in, or not go) is unchanged. ---------- */
 window.etqTxt=function(h,nm,hn,sh,req){try{if(!h||h.id==null)return null;const R=st().etq||(st().etq={});const H=R.h||(R.h={});const t=H[h.id];
  if(t==null||now()-t>=B().etqLong){H[h.id]=now();return null}
- const f=festN(),b=S.buoi|0,ill=typeof illOf==="function"&&!!illOf(h);
- const a=repTake("etqA",[
+ const f=festN(),b=S.buoi|0,ill=typeof illOf==="function"&&!!illOf(h),se=sea();
+ const A=[
   {id:"base",t:()=>`${hn} đang ở ${nm}.`},
   {id:"b0",ok:()=>b===0,t:()=>`Sáng sớm, ${hn} đã ngồi ở chính điện ${nm}.`},
   {id:"b1",ok:()=>b===1,t:()=>`Giờ ngọ, ${hn} còn ở ${nm}, cung nhân đi lại khẽ khàng.`},
   {id:"b2",ok:()=>b===2,t:()=>`Bóng chiều đã xế, ${hn} vẫn ở ${nm}.`},
   {id:"b3",ok:()=>b>=3,t:()=>`Đèn ở ${nm} đã thắp; ${hn} chưa nghỉ.`},
+  {id:"xuan",ok:()=>se==="Xuân",t:()=>`Hoa trong sân ${nm} đang nở; ${hn} ở trong điện.`},
+  {id:"ha",ok:()=>se==="Hạ",t:()=>`Trời hè oi ả, rèm ${nm} buông thấp; ${hn} ở trong điện.`},
+  {id:"thu",ok:()=>se==="Thu",t:()=>`Lá thu rụng đầy sân ${nm}; ${hn} ở trong điện.`},
+  {id:"dong",ok:()=>se==="Đông",t:()=>`Gió bấc lùa qua sân ${nm}; ${hn} ngồi bên lò sưởi trong điện.`},
   {id:"wet",ok:wxBad,t:()=>`Trời ướt, ${hn} không ra ngoài, đang ở ${nm}.`},
   {id:"ill",ok:()=>ill,t:()=>`${hn} đang dưỡng bệnh ở ${nm}.`},
-  {id:"fest",ok:()=>!!f,t:()=>`Ngày ${f}, ${hn} ở ${nm} nhận lễ các cung.`}]);
- const c=repTake("etqB",[
+  {id:"fest",ok:()=>!!f,t:()=>`Ngày ${f}, ${hn} ở ${nm} nhận lễ các cung.`}];
+ const C=[
   {id:"r0",t:()=>`Khách phẩm thấp hơn ${req?"phải":"theo lệ nên"} vào chào chủ vị trước`},
   {id:"r1",t:()=>`Lệ hậu cung: người phẩm thấp đến ${nm} ${req?"phải":"nên"} bái kiến chủ vị trước`},
-  {id:"r2",t:()=>`Phẩm ngươi thấp hơn, ${req?"phải":"nên"} vào bái kiến ${sh} trước`},
-  {id:"r3",t:()=>`Lễ trên dưới không bỏ được: ${req?"phải":"nên"} chào ${sh} trước khi đi tiếp`}]);
- return a&&c?`${a.t} ${c.t}`:null}catch(e){console.error("etqTxt",e);return null}};
+  {id:"r2",t:()=>`Phẩm ngươi thấp hơn, ${req?"phải":"nên"} vào bái kiến chủ vị trước`},
+  {id:"r3",t:()=>`Lễ trên dưới không bỏ được: ${req?"phải":"nên"} chào chủ vị trước khi đi tiếp`}];/* never her short name: she may not know it (hn is the seen-rule name) */
+ /* one pool of whole openings (a real moment × a wording): the same words never again while another one fits (memory BAL.rep.vMemK.etq) */
+ const P=[];for(const x of A)for(const y of C)P.push({id:x.id+"|"+y.id,ok:()=>(!x.ok||x.ok()),t:()=>`${x.t()} ${y.t()}`});
+ const r=repTake("etq",P);
+ return r?r.t:null}catch(e){console.error("etqTxt",e);return null}};
 /* the cooldown: after she BOWED to a host (j77 accEtqGo greet), that host does not ask again for BAL.rep.cd.etq tuần (a bow is remembered);
    walking in without the bow leaves the greeting owed, so the card comes again next time (unchanged) */
 function etqBowed(h){try{const R=st().etq;const t=R&&R.bow&&R.bow[h.id];return t!=null&&now()-t<((B().cd||{}).etq||0)}catch(e){return false}}

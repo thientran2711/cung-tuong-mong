@@ -96,7 +96,9 @@ const SRV_WAYS=/^(Tĩnh dưỡng|Tự bốc thuốc|Sang Thái y viện xin thu�
 function illList(){const L=illCards();try{if(typeof isSrv==="function"&&isSrv())return L.filter(c=>c&&SRV_WAYS.test(c.n))}catch(e){}return L}
 IC.srvWays=SRV_WAYS;
 if(typeof srvCards==="function"){const s0=srvCards;srvCards=function(){const X=s0.apply(this,arguments);try{if(S&&illOf(S)&&Array.isArray(X))for(const c of illList())if(c&&!X.some(a=>a&&a.n===c.n)){c.dom="";X.push(c)}}catch(e){console.error("srv ill cards",e)}return X};window.srvCards=srvCards}
-function illDeck(){if(!S||!illOf(S)||!Array.isArray(deck)||typeof illCards!=="function")return;try{for(const c of illList())if(c&&!deck.some(a=>a&&a.n===c.n))deck.push(c)}catch(e){console.error("illDeck",e)}}
+function illDeck(){if(!S||!illOf(S)||!Array.isArray(deck)||typeof illCards!=="function")return;try{for(const c of illList()){if(!c)continue;const a=deck.find(a=>a&&a.n===c.n);
+ /* E2-REPEAT-2: a road already in the deck takes the fresh line + odds (the stage may have changed since the buổi began: nặng → nguy kịch adds the death risk) */
+ if(!a)deck.push(c);else{if(c.x!=null)a.x=c.x;if(c.oi!=null)a.oi=c.oi}}}catch(e){console.error("illDeck",e)}}
 IC.deck=illDeck;
 /* ONE illness card: the door's tier rows (ONE.tierRows: nhẹ · vừa · nặng, one way per tier by the ONE pick) over the deck cards; every row runs act(i) */
 function illOpen(){if(!S||S.dead||!illOf(S)||(typeof Q!=="undefined"&&Q.length))return false;IC.opened++;

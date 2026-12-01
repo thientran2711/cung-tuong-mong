@@ -68,7 +68,7 @@ const R=await p.evaluate(async()=>{for(const id of ['kload','kroul']){const x=do
  /* FIX r2 item 4: the fx road death roll — her and an NPC maid, the same illness at nguy kịch, the same forced roll (cure fails, death roll hits) */
  {const sr=IC.staffRoad;IC.staffRoad=null;const force=f=>{const rr=Math.random;let k=0;Math.random=()=>(k++===0?0.99:0);try{f()}finally{Math.random=rr}};
   S.ill={k:'kietly',st:3,known:true};const dl=illDanger(S);ok('ill: nguy kịch line + monthly death odds word',/Nguy kịch thì có thể không qua khỏi; mỗi tháng không qua khỏi: (khả năng|không có)/.test(dl),dl);
-  const rows=illCards().filter(c=>IC.srvWays.test(c.n));ok('ill: every cure row of hers names the death risk with odds (nguy kịch)',rows.length>0&&rows.every(c=>/mỗi tháng không qua khỏi: /.test(c.x||'')),rows.map(c=>c.n+': '+c.x).join(' / '));
+  const rows=illCards().filter(c=>IC.srvWays.test(c.n));ok('ill: every cure row of hers names the death risk with odds (nguy kịch)',rows.length>0&&rows.every(c=>/hỏng: [^·]*còn nguy kịch thì mỗi tháng không qua khỏi: /.test(c.x||'')),rows.map(c=>c.n+': '+c.x).join(' / '));
   const nm=(()=>{for(const v of liveRivals(true))for(const x of v.staff||[])if(x.role==='maid'&&x!==S.maid)return[v,x];return null})();
   if(nm){nm[1].ill={k:'kietly',st:3,known:true};const n0=nm[0].staff.length;force(()=>fxIllMonth(nm[1]));ok('ill: NPC maid at nguy kịch, forced roll → dies (removed)',nm[0].staff.length===n0-1&&!nm[0].staff.includes(nm[1]),n0+'→'+nm[0].staff.length)}else ok('ill: an NPC maid exists',false);
   const o0=window.over;let why=null;window.over=function(t,w){why=w;S.dead=true};try{force(()=>fxIllMonth(S))}finally{window.over=o0}

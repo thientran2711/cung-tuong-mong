@@ -29,9 +29,9 @@ const R=await p.evaluate(()=>{for(const id of ['kload','kroul']){const x=documen
    out.n.claim++;
    /* hostile only: she humiliated / vented on the speaker, the speaker threatened her */
    clear();S.nights=0;memAdd(v,S,'humiliate');memAdd(v,S,'vent');memAdd(S,v,'threat');const a1=say(mk(r.id,sp));
-   clear();if(f.k==='emp')S.nights=1;else memAdd(v,S,f.k==='help'?'help':f.k==='warm'?'care':'provoke');const a2=say(mk(r.id,sp));clear();S.nights=n0;
+   clear();const out0=v.out;if(f.k==='emp')S.nights=1;else if(f.k==='cold'){v.out=1;memAdd(v,S,'care')}/* an old friend really in lãnh cung */else memAdd(v,S,f.k==='help'?'help':f.k==='warm'?'care':'provoke');const a2=say(mk(r.id,sp));v.out=out0;clear();S.nights=n0;
    const want0=f.alt?'alt line':'no scene';if(a0!==want0)out.bad.push(`${r.id}#${i} no memory → ${a0} (want ${want0})`);
-   if((f.k==='help'||f.k==='warm'||f.k==='emp')&&a1!==want0)out.bad.push(`${r.id}#${i} hostile memory → ${a1} (want ${want0})`);
+   if((f.k==='help'||f.k==='warm'||f.k==='emp'||f.k==='cold')&&a1!==want0)out.bad.push(`${r.id}#${i} hostile memory → ${a1} (want ${want0})`);
    if(f.k==='know'&&a1!=='kept')out.bad.push(`${r.id}#${i} any memory (know) → ${a1}`);
    if(a2!=='kept')out.bad.push(`${r.id}#${i} fitting memory → ${a2}`);
    out.rows.push([r.id,i,t.slice(0,70),f.k,a0,a1,a2])})}

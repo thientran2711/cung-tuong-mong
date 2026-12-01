@@ -48,7 +48,7 @@ function treatMissW(p){const i=illOf(p);if(!i)return"";if(i.mort&&BAL.mort&&BAL.
  if(i.st>1)return top?"bệnh đỡ một bậc":`bệnh đỡ một bậc: ${chanceW(BAL.rk.treatStep)}, không đỡ thì lần chữa sau dễ khỏi hơn`;
  return top?"thuốc đã ngấm, bệnh vẫn lui":"lần chữa sau dễ khỏi hơn"}
 function treatX(p){const i=illOf(p);if(!i)return"";/* E2-REPEAT-2 (law 3, whole group): from nguy kịch a failed cure leaves the monthly death roll — the row says it with its odds word (jillcure illDieMo) */
- let dw="";try{const D=ILL[i.k];if(!i.mort&&D&&D.die&&i.st>=3&&typeof illDieMo==="function")dw=` · không khỏi thì mỗi tháng không qua khỏi: ${chanceW(illDieMo(p))}`}catch(e){}
+ let dw="";try{const D=ILL[i.k];if(!i.mort&&D&&D.die&&i.st>=3&&typeof illDieMo==="function")dw=`; còn nguy kịch thì mỗi tháng không qua khỏi: ${chanceW(illDieMo(p))}`/* inside the «hỏng» part: the kit row Bại prints it */}catch(e){}
  return `thành: ${i.mort?"qua cơn nguy":"khỏi bệnh"} · hỏng: ${treatMissW(p)}${dw}`}
 function treatO(p,way){return oddsCl(treatRaw(p,way))}
 function treat(p,way){const i=illOf(p);if(!i)return"";let o=treatRaw(p,way);
