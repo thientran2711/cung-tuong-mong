@@ -87,7 +87,7 @@ Branch **review/kit-spk-face 1d80206e** on LIVE 4af48caa.
 State 01/12 ~20:56Z — three branches in gates, no code open:
 1. review/kit-hint-winloss-u3 fb990245 (jobs 6–8 + ZERO-ROW): keeper OK ✔ → B-QC-3 queued → then RV READY B-RV-9 (session_01N1tNP5ZmHyApzA9Y3vaRYq) naming -u3; KIT READY FOR D line already posted for -u2 (update it to -u3 when QC passes).
 2. review/kit-face-tests-fix-2 f6ebaf10 (job 9): keeper OK ✔ → B-QC-2 (session_01N1tNP3Akt2AHg7RWJR2h8J) running → RV READY B-RV-9.
-3. review/kit-spk-face 1d80206e (job 10): keeper OK asked → B-QC-3 → RV READY B-RV-9.
+3. review/kit-spk-face 3f40775a (job 10, merged LIVE 3edaeb16): keeper OK ✔ (confirm asked for the follow-up commit) → B-QC-3 queued → RV READY B-RV-9. Job 9: B-QC-2 PASS, RV READY sent 21:07Z.
 Merge notes: job 9 + keeper's review/kit-flip-move-r5 conflict only in KIT.md (keep both); jobs 9 and 10 touch different files (jkhand / jkstage) — the lander unions them; job 10 on LIVE does not carry job 9, so kit-face-r3 plain shows job 9's C2 until both land.
 Pre-existing, flagged, not mine: kit-hand-mount name cut (3 cards), kit-stage plaque-tap flake, kit-hint-all FAIL 27 on LIVE (B-RV-9).
 Worktrees (this container): /home/user/wt/kith (-u3), /home/user/wt/kft (job 9), /home/user/wt/kft0 (job 10), /home/user/wt/kho (handover). Tests run with file:// URLs (an http server is refused here); force-push refused here → each restack went to a new branch name.
