@@ -7,7 +7,7 @@
    scenes (Đại Hy says «Quốc chủ Phù Tang»), dress = Tang-style jacket + pleated skirt. Names marked [D] in ROAD_MAP §5.4 are invented. */
 const pfArc=(id,d)=>typeof arcFx==="function"?arcFx(id,d):d;
 /* ---------- the branch (j1 ORIGIN_BR / j4 STORY / j67 QUEST67) ---------- */
-ORIGIN_BR.pf={par:"nc",k:"pf",land:"Phù Tang",n:"Công chúa Phù Tang hòa thân",r:BAL.orig.pf.r,o:BAL.orig.pf.o,hh:0,th:BAL.orig.pf.th,art:{vu:1},
+ORIGIN_BR.pf={par:"nc",k:"pf",land:"Phù Tang",n:"Công chúa Phù Tang hòa thân",r:BAL.orig.pf.r,/* start numbers: BAL.start.o.pf (review/f-origin) */art:{vu:1},
  t:"Con gái Thiên hoàng Phù Tang, theo thuyền sứ đoàn vượt bể sang làm tin cho minh ước hai nước."};
 STORY.pf={t:"Hòa thân Phù Tang",n:3,goal:"Ngươi qua bể mà đến, sau lưng là sóng, trước mặt là cung cấm. Giữ cho hai nước còn thuyền qua lại, và giữ cho mình khỏi bị quên như một kiện cống phẩm.",
  init(){S.st.m=0},hint:()=>"Theo từng chương của Mệnh truyện",month(){return""}};

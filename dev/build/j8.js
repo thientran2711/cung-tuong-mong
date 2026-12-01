@@ -25,12 +25,20 @@ function ap(p,o){if(p===S)return apply(o);for(const k in o){const v=o[k];if(!v)c
  for(const k of ["sung","danh","suc","sac","tai","tamco","duc","ghen","an"])if(p[k]!=null)p[k]=cl(p[k],0,100);if(p.suc!=null)p.suc=Math.min(p.suc,sucCap(p));p.th=cl(p.th||0,-100,100);p.hh=cl(p.hh||0,-100,100);p.bac=Math.max(0,p.bac||0)}
 function dieIf(p,why){if(p!==S&&p.alive&&p.suc<=0){p.alive=false;dieMk(p,why||"other");if(p.queen)p.queen=false;return `<span class="r">${p.name} ${why}.</span> `}return""}
 /* a rival's full stat block: the same fields the player's formulas read */
+/* the BAL.start.o row of a new NPC consort's origin (jagent agOrg); none (co-op guest, no agent, servant) → null = the old common start */
+function npcOrigRow(v){try{if(typeof agOrg!=="function"||(typeof agGuest==="function"&&agGuest()))return null;const k=agOrg(v);return (k&&BAL.start.o[k])||null}catch(e){return null}}
 function rstats(v,rank){rank=rank==null?(v.queen?7:v.rank):rank;
  const d=(k,x)=>{if(v[k]==null)v[k]=x};
- d("age",BAL.ageMin+R(8));d("sac",40+R(55));d("tai",30+R(50));d("tamco",Math.round((v.malice||40)/3)+R(20));d("duc",Math.max(5,65-Math.round((v.malice||40)/2))+R(15));
- if(typeof tmInstall==="function")tmInstall(v);/* 2f2: Tai mắt = her real placed spies, none at birth */d("danh",8+rank*8);d("bac",40+rank*20);d("suc",80);d("arts",{cam:R(3),ky:R(2),thi:R(3),hoa:R(2),vu:R(3),y:R(2)});d("artp",{cam:0,ky:0,thi:0,hoa:0,vu:0,y:0});
- if(v.maid==null)v.maid={name:nmNew("maid"),loyal:50+R(31)};/* robot10 nc-fix: lazy — d() takes its value eagerly, so every load (normAll) took and registered a fresh maid name for each consort that already had one */d("preg",0);d("hidden",false);d("fake",0);d("anthai",0);d("doctor",0);d("confined",0);d("shield",0);d("tablet",0);d("block",0);
- d("lastPromo",0);d("inv",[]);d("evm",{});d("rl",{});d("ro",{});d("oan",0);d("an",0);d("nightLog",[]);d("th",R(20)-5);d("hh",R(20)-5);d("schemes",0);d("hieu","");d("dress",null);d("asthma",R(7)===0);d("pray",0);d("fert",0);d("thu",0);
+ /* review/f-origin (owner OD:L1485 «NPCs created by the same table», law 1 two-way): a NEW consort (no Sắc yet) takes her origin's row of
+    BAL.start.o (origin = jagent agOrg: her road / house); her personality (malice) and rank still move Tâm cơ / Đức / Danh / Bạc as before,
+    the origin adds its own offset from the old common start BAL.start.npc.base. An old save's NPC (Sắc set) never passes here. */
+ const O=v.sac==null?npcOrigRow(v):null,NB=BAL.start.npc.base,ND=BAL.start.npc.def;/* ND = the common NPC start (review/f-origin-fb, law 4) */
+ d("age",BAL.ageMin+origRoll(ND.age));const LF=(O&&BAL.start.npc.lift[agOrg(v)])||{};/* the player-only origin bonus an NPC never had (F ruling B) */
+ const ml=v.malice||ND.mal0;d("sac",origRoll((O||ND).sac));d("tai",origRoll((O||ND).tai)-(LF.tai||0));d("tamco",Math.round(ml/ND.mDiv)+(O?origRoll(O.tamco)-NB.tamco-(LF.tamco||0):origRoll(ND.tamco)));d("duc",Math.max(ND.ducMin,ND.ducTop-Math.round(ml/ND.ducDiv))+origRoll(ND.duc)+(O?O.duc-NB.duc-(LF.duc||0):0));
+ if(typeof tmInstall==="function")tmInstall(v);/* 2f2: Tai mắt = her real placed spies, none at birth */d("danh",ND.danh+rank*ND.danhRk+(O?O.danh-NB.danh:0));d("bac",ND.bac+rank*ND.bacRk+(O?origRoll(O.bac)-NB.bac:0));d("suc",(O||ND).suc);d("arts",{cam:R(3),ky:R(2),thi:R(3),hoa:R(2),vu:R(3),y:R(2)});d("artp",{cam:0,ky:0,thi:0,hoa:0,vu:0,y:0});
+ if(v.maid==null)v.maid={name:nmNew("maid"),loyal:origRoll(ND.loyal)};/* robot10 nc-fix: lazy — d() takes its value eagerly, so every load (normAll) took and registered a fresh maid name for each consort that already had one */d("preg",0);d("hidden",false);d("fake",0);d("anthai",0);d("doctor",0);d("confined",0);d("shield",0);d("tablet",0);d("block",0);
+ d("lastPromo",0);d("inv",[]);d("evm",{});d("rl",{});d("ro",{});d("oan",0);d("an",0);d("nightLog",[]);d("th",origRoll(ND.th)+(O?O.th:0));d("hh",origRoll(ND.hh)+(O?O.hh:0));d("schemes",0);d("hieu","");d("dress",null);d("asthma",R(7)===0);d("pray",0);d("fert",0);d("thu",0);
+ if(O&&typeof sucCap==="function")v.suc=Math.min(v.suc,sucCap(v));/* F-RV4: a new consort never starts above her own Sức cap (jkh; Sức 100 rows dtq/bd/pf), the same clamp ap() and every load apply */
  return v}
 function normAll(){const d=(k,x)=>{if(S[k]==null)S[k]=x};
  d("inv",[]);d("evm",{});d("rl",{});d("ro",{});d("chat",{});d("an",0);d("nightLog",[]);d("hieu","");d("block",0);d("dress",null);d("asthma",false);d("shop",[]);d("seen",{});d("ghen",0);
