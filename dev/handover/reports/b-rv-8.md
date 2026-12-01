@@ -39,3 +39,15 @@ Laws: 3 (every real result named before the tap) · 7 (marks / odds words) · 11
 quickcheck.sh --runs 5 on ef82825e vs LIVE 9cc0b52a: QUICKCHECK PASS · CORE GATES PASS (18 hooks, 1736 s) · open 2900 ms · old save ok · render 310/310, tab 524/583, buổi 3831/2585, tasks>200 52/44 (buổi runs new [4239,6020,3422,2017,3147] / LIVE [2585,2961,3223,2113,2492]) → re-measured.
 quickcheck.js --runs 7 perf, same box alone: QUICKCHECK PASS · render 284/277, tab 576/549, buổi 2207/2695, tasks>200 41/43 · buổi runs new [2418,2878,2353,2207,2384,1925,2035] / LIVE [2264,7090,5861,6120,1886,2695,2139] → the x5 buổi gap was the known bimodal box noise (LIVE itself 5.8–7 s here).
 ### VERDICT: ★ PASS — LAND READY review/kit-hint-all fed3fecc (unit sha; my merge on LIVE 9cc0b52a = review/kit-hint-all-rv8 ef82825e, sources clean with K-HINT-ROAD; LIVE now 59bfd421 → LB-1 built-only restack).
+
+## REVIEW 20 — review/kit-ton-rel c6444161 (B-KIT-HINT, K-TON-REL jk2b kitHideOut; FOREMAN D 06:11Z KIT REQUEST; KEEPER OK)
+KIT CHECK: inside jk2b kitHideOut (Tốn row keep-rule) + markTxt ton; no new part.
+Rule check (law 16 / 14): OD L2678 owner verbatim 26/11 ~22:02Z «Tức là tốn gì vẫn ghi rõ, được mất thì không rõ» → the TỐN row shows EVERY price exact; kit-ton-row-2 («a relation price stays words only») was a MAIN decision that contradicted it → canon overwrite in place is correct, not a change of an owner rule. Wording «Thái hậu → ta: thiện cảm 7» = VANPHONG L54 / L74 relation form.
+Merged on LIVE 59bfd421 (local review/kit-ton-rel-rv8 0ba8cc11; only built files conflict).
+| check | LIVE 59bfd421 | unit on LIVE |
+|---|---|---|
+| kit-ton-row Fold + iPad (7 stats × fx / «tốn:» / ton × open / hidden + K-TON-REL family) | FAIL 2/14 (relation prices «Tốn: không») | PASS 14 (alone; a 4-parallel run gave FAIL 5/14 = load, every Fold case empty) |
+| kit-tier-rows Fold | — | ALL PASS |
+| opt-loss-ton (Fold + iPad) | FAIL (PEND plantsv «Được: không») | PASS (loss in Tốn 462/462 iPad, 0 «Tốn: không» with a certain loss) |
+| kit-face-r3 | iPad C2 1 (giu) | iPad C2 2 (giu + phoenix); phoenix alone rerun ALL PASS → flake; giu = LIVE |
+quickcheck.sh --runs 7 on 0ba8cc11 vs LIVE 59bfd421: (running)
