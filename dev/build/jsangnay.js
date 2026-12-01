@@ -1,4 +1,4 @@
-/* ================= jsangnay: K-SANG-NAY «SÁNG NAY» — ONE morning card (KIT §107; MAIN 217 CA-B3, chain-audit 30/11 §11) =================
+/* ================= jsangnay: K-SANG-NAY «SÁNG NAY» — ONE morning card (KIT §108; MAIN 217 CA-B3, chain-audit 30/11 §11) =================
    ★ 18 LAWS (dev/rules/START_CORE.md). Owner law 2 «NO MULTI-STEP CHAINS» (OD 30/11 ~08:05Z) + law 3 (every result names what changed):
    the new day used to be 8–18 taps / 8–14 screens EVERY morning (lonely-night + dawn pictures «Tiếp theo», the Tuần lục book opening by itself
    — cover + 11 pages, ✕ —, «Tin trong cung buổi này» ✕, «Tin trong cung · tổng kết tháng» ✕, every reward chest «Nhận», 1-option fillers
@@ -87,7 +87,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* the stage rail «Tuần lục» (KIT §77 label variant): the week book on demand, all day */
 try{if(window.kitStageRail)kitStageRail.add({id:"tuanluc",order:45,label:"Tuần lục",title:"Tuần lục · sổ ghi việc tuần trước",count:()=>{try{const W=window.__kbkWeek;return W&&W.built&&W.built.pages?Math.max(0,W.built.pages.length-1):""}catch(e){return ""}},
  when:()=>{try{return !!(S&&!S.dead&&window.__kbkWeek&&window.__kbkWeek.wk===wk()&&!document.querySelector("#dawn.on"))}catch(e){return false}},onTap:()=>{try{kbkWeekOpen()}catch(e){}}})}catch(e){}
-/* kit look (§107): rows / panel / tiles are the existing kit parts; only the fold row and the tile strip are new */
+/* kit look (§108): rows / panel / tiles are the existing kit parts; only the fold row and the tile strip are new */
 {const st=document.createElement("style");st.id="ksn-css";st.textContent=`
 .ksn-fold{border-top:1px solid var(--k-line,#d9c7a3);padding:6px 0}
 .ksn-fold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;min-height:var(--k-tap,40px);padding:4px 26px 4px 0;position:relative}
@@ -103,5 +103,5 @@ try{if(window.kitStageRail)kitStageRail.add({id:"tuanluc",order:45,label:"Tuần
 .ksn-book>.kpkb,.ksn-book>div:first-child{flex:1 1 auto}
 .ksn-book>.ksn-bk{flex:0 0 auto;white-space:nowrap}
 `;document.head.appendChild(st)}
-try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§107",title:"kitSangNay «Sáng nay» (K-SANG-NAY): one morning card",html:()=>`<p>Sample: play a day turn (Sang ngày mới) — the card opens first: night line, news folded, gifts as tiles, «Mở sổ», one button.</p>`})}catch(e){}
+try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§108",title:"kitSangNay «Sáng nay» (K-SANG-NAY): one morning card",html:()=>`<p>Sample: play a day turn (Sang ngày mới) — the card opens first: night line, news folded, gifts as tiles, «Mở sổ», one button.</p>`})}catch(e){}
 })();

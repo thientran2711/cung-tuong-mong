@@ -1,4 +1,4 @@
-/* b-chain CA-B3 (MAIN 217, chain-audit 30/11 §11): KIT §107 kitSangNay «Sáng nay» — ONE morning card. Real day turn in the page (UI mode, not a bot).
+/* b-chain CA-B3 (MAIN 217, chain-audit 30/11 §11): KIT §108 kitSangNay «Sáng nay» — ONE morning card. Real day turn in the page (UI mode, not a bot).
    S1 after «Sang ngày mới» (tối, last tuần of a month): the FIRST card is «Sáng nay» (kind news); the Tuần lục book did NOT open by itself (#dawn off)
    S2 the news cards of the turn are folded inside it (.ksn-fold rows), none waits as its own card; no 1-option «không đổi gì» filler waits as a card
    S3 the reward boxes of the turn are held into it (no km-reward scene queued); its strip shows kitItem tiles
