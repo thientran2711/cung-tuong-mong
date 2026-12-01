@@ -105,11 +105,11 @@ function lxInit(p){if(!p||!lxOn()||p.lxInit)return;p.lxInit=1;p.inv=p.inv||[];
 function lxInitAll(){try{if(!S||S.dead||!lxOn())return;if(typeof isSrv==="function"&&isSrv())return;lxInit(S);if(typeof mlGuest==="function"&&mlGuest())return;for(const v of consorts())if(v!==S&&v.alive!==false)lxInit(v)}catch(e){console.error("lxInit",e)}}
 /* ---------- 3. the sitting: cap by the parts she has, spend lượt (her: the colours she picked; NPC / bot: any box of the part) ---------- */
 function lxLvIx(k){return TOIL_LVS.indexOf(TOIL_OLDLV[k]||k)}
-function lxCapRec(p,rec){if(!lxOn()||!rec||!rec.makeup)return rec;const n=lxCount(p),cap=BAL.ration.cap[n];rec.lxCap=cap;
+function lxCapRec(p,rec){if(!lxOn()||!rec||!rec.makeup)return rec;const n=lxCount(p),cap=BAL.ration.cap[n];rec.lxCap=cap;rec.lxMiss=lxMiss(p);
  /* review fix 1: the parts she does not own are not painted (col.no, honoured by jtoil toilMkLayer / toilMkDraw / toilMakeupSvg) */const M=lxMiss(p);rec.col=rec.col||{};if(M.length)rec.col.no=M.slice().sort();else delete rec.col.no;
  /* r6 (merge with main's "Điểm trang nhanh", which skips the mirror): every painted part wears a colour she OWNS */for(const part of BAL.ration.parts){const L=lxBoxes(p,part);if(L.length&&!L.some(e=>e.c===rec.col[part]))rec.col[part]=L.slice().sort((a,b)=>b.u-a.u)[0].c}
- if(cap==="moc"){rec.makeup=false;rec.look=null;return rec}const mk=toilMk(rec);if(mk==="vung"||lxLvIx(mk)<=lxLvIx(cap))return rec;
- const T=BAL.toil.tier,top={vung:T[0]-1,vua:T[1]-1,dep:T[2]-1}[cap];if(top!=null){rec.score=Math.min(rec.score|0,top);rec.look=toilTier(rec.score)}return rec}
+ if(cap==="moc"){rec.makeup=false;rec.look=null;rec.lxCut="moc";return rec}const mk=toilMk(rec);if(mk==="vung"||lxLvIx(mk)<=lxLvIx(cap))return rec;
+ const T=BAL.toil.tier,top={vung:T[0]-1,vua:T[1]-1,dep:T[2]-1}[cap];if(top!=null){rec.score=Math.min(rec.score|0,top);rec.look=toilTier(rec.score);/* ITEM-USE (a): the cap SAYS so (the face it would have had) */rec.lxCut=mk}return rec}
 function lxSpend(p,rec,col){const B=BAL.ration,out={used:[],gone:[],taint:null};if(!lxOn()||!rec||!rec.makeup)return out;const mk=toilMk(rec);
  const u0=B.use[mk]||0;if(!u0)return out;const per=u0+(col&&col.want==="diem"?B.bold:0);
  for(const part of B.parts){const L=lxBoxes(p,part);if(!L.length)continue;const c=col&&col[part];const e=L.find(x=>x.c===c)||L.slice().sort((a,b)=>a.u-b.u)[0];
@@ -123,8 +123,35 @@ function lxAllergy(p,e,plain){const A=BAL.ration.allergy;if(typeof rashGive!=="f
  if(!plain&&by&&by!==p)try{if(p===S)oanAdd(S,by,A.rel)}catch(x){}
  if(!plain&&p!==S&&by===S)try{newsAdd(p,"lx",`${rkName(p)} ${p.name} nổi mẩn đỏ khắp mặt sau khi điểm trang`,true)}catch(x){}return t}
 /* her sitting (toilFinish / toilAuto call this right after the record is made) */
-function lxSit(p,rec){try{if(!lxOn()||!rec)return null;lxCapRec(p,rec);const R=lxSpend(p,rec,rec.col||(TOIL.st&&TOIL.st.col));rec.lx={cap:rec.lxCap,n:R.used.reduce((a,x)=>a+x.n,0),gone:R.gone.map(e=>e.k)};
+function lxSit(p,rec){try{if(!lxOn()||!rec)return null;lxCapRec(p,rec);const R=lxSpend(p,rec,rec.col||(TOIL.st&&TOIL.st.col));rec.lx={cap:rec.lxCap,n:R.used.reduce((a,x)=>a+x.n,0),gone:R.gone.map(e=>e.k),
+   /* ITEM-USE (a) (owner OD 30/11 ~19:00Z): what the sitting really spent, for the named result (lxResRows): [part, lượt, left in that box, emptied box name] + the hair oil */
+   u:R.used.map(x=>[x.part,x.n,x.e.u,x.e.u<=0?lxName(x.e):""]),miss:(rec.lxMiss||[]).slice(),cut:rec.lxCut||""};
+  if(R.oil&&R.oil.n)rec.lx.oil=[R.oil.n,R.oil.e.u,R.oil.e.u<=0?iname(R.oil.e):""];
   if(p===S&&!window.__bot&&R.gone.length)log(`Dùng hết ${R.gone.map(lxName).join(", ")}.`);return R}catch(e){console.error("lxSit",e);return null}}
+/* ---------- ITEM-USE (a): the spend shown BEFORE (Tốn of the «Điểm trang» card) and AFTER (the named result rows) — owner OD 30/11 ~19:00Z ---------- */
+const LX_SHORT={may:"mày",son:"son",ma:"phấn má",mat:"phấn mắt"};/* the part as the owner says it («Phấn 1 lượt · Son 1 lượt»); the word on screen is «lần» (VANPHONG: «lượt» is not a palace word, j84 turns it into «hồi») */
+/* every lượt of the part in her chest: the live boxes + the stacked ones (jstack p.invS: same chest, counted, law 6c) */
+function lxBoxN(p,part){let n=lxBoxes(p,part).length;for(const st of (p&&p.invS)||[]){const r=st&&lxOf(st.k);if(r&&r.part===part&&!st.h&&st.n>0)n+=st.n|0}return n}
+function lxLeft(p,part){let n=lxBoxes(p,part).reduce((a,e)=>a+e.u,0);for(const st of (p&&p.invS)||[]){const r=st&&lxOf(st.k);if(r&&r.part===part&&!st.h&&st.n>0)n+=(st.u>=0?st.u:BAL.ration.uses[r.t])*st.n}return n}
+function lxUseRange(want){const B=BAL.ration,U=Object.values(B.use).filter(x=>x>0),b=want==="diem"?B.bold:0;return[Math.min(...U)+b,Math.max(...U)+b]}
+function lxCapW(p){const cap=BAL.ration.cap[lxCount(p)];const M=lxMiss(p);if(!M.length)return"";
+ return cap==="moc"?`chưa có hộp son phấn nào: chỉ để ${toilMkW("moc")}`:`thiếu ${M.map(x=>LX_SHORT[x]).join(", ")}: dung nhan cao nhất ${toilMkW(cap)}`}
+/* before the tap: {ton:«tốn: Son 1–2 lượt (còn 5) · tốn: …», cap: the missing part's cap for the card's «kèm:» list}; want = the hair style she wore last (Kiểu cầu kỳ spends more + hair oil) */
+function lxTonLine(p,want){try{if(!lxOn()||!p)return{ton:"",cap:""};const [lo,hi]=lxUseRange(want),T=[];
+ /* F-RV5 nit: the card names the SAME box the result will name — the box in use (her colour of last time, else the emptiest, as lxSpend picks) + how many boxes of that part the chest holds */
+ const col=(p.toilette&&p.toilette.col)||{};
+ for(const part of BAL.ration.parts){const L=lxBoxes(p,part);if(!L.length)continue;const e=L.find(x=>x.c===col[part])||L.slice().sort((a,b)=>a.u-b.u)[0];const nb=lxBoxN(p,part);
+  T.push(`${LX_SHORT[part][0].toUpperCase()+LX_SHORT[part].slice(1)} ${lo===hi?lo:lo+"–"+hi} lần (hộp đang dùng còn ${e.u} lần${e.u<=hi?" dùng xong là hết":""}; rương có ${nb} hộp ${LX_SHORT[part]})`)}
+ if(typeof alOil==="function"&&alOn()){const n=alOil(p).reduce((a,e)=>a+e.u,0),o=(BAL.allot.oil.every||0)+(want==="diem"?BAL.allot.oil.use:0);if(n&&o)T.push(`Dầu chải tóc ${o} lần (rương còn ${n} lần)`)}/* ITEM-USE (b): every sitting combs with oil (BAL.allot.oil.every) */
+ /* kit line grammar (j63 kaParse): ONE «tốn:» part per spend (a comma list after «tốn:» keeps only «Name N» pieces in Tốn); the cap joins the card's own «kèm:» list */
+ return{ton:T.map(t=>"tốn: "+t).join(" · "),cap:lxCapW(p)}}catch(e){console.error("lxTonLine",e);return{ton:"",cap:""}}}
+/* after the tap: the kit rows of the result (kitRows): Tốn = every part spent, named with what is left; an emptied box is named and leaves the chest (law 6c); Kèm = the cap */
+function lxResRows(rec){const L=rec&&rec.lx;if(!lxOn()||!L)return[];const T=(L.u||[]).map(([part,n,left,gone])=>`Hao ${n} lần ${LX_SHORT[part]}, `+(gone?`dùng hết ${gone}: hộp bỏ khỏi rương`:`hộp ${LX_SHORT[part]} còn ${left} lần`)+`; rương còn ${lxBoxN(S,part)} hộp ${LX_SHORT[part]}`);
+ if(L.oil){const [n,left,gone]=L.oil;T.push(`Hao ${n} lần dầu chải tóc, `+(gone?`dùng hết ${gone}: lọ bỏ khỏi rương`:`lọ còn ${left} lần`))}
+ const R=[];if(T.length)R.push(["Tốn",T,"r"]);
+ if(L.cut)R.push(["Kèm",L.cut==="moc"?`chưa có hộp son phấn nào: đành để ${toilMkW("moc")}`:`thiếu ${(L.miss||[]).map(x=>LX_SHORT[x]).join(", ")}: dung nhan chỉ tới ${toilMkW(L.cap)}, lẽ ra ${toilMkW(L.cut)}`,"r"]);
+ else if(L.miss&&L.miss.length)R.push(["Kèm",`thiếu ${L.miss.map(x=>LX_SHORT[x]).join(", ")}: phần ấy để trơn`,"r"]);
+ return R}
 /* NPC face of the day: capped by her boxes (spent at the month tick, lxNpcMonth) */
 function lxNpcCap(v,rec){try{return lxOn()&&v&&v!==S&&!v.coop?lxCapRec(v,rec):rec}catch(e){return rec}}
 /* ---------- the mirror: only the colours she owns (kitSwatches rows filtered), what is missing, mua gấp ---------- */
@@ -211,4 +238,4 @@ function lxAskHer(v,part){try{if(typeof rcvAsk==="function")rcvAsk("rougeBorrow"
   if(r){lxFix(S);const E=(S.inv||[]).filter(e=>e&&e.k===k);if(E.length){o=Object.assign({},o||{});o.note=[].concat(o.note||[],typeof kitUseNote==="function"?kitUseNote(E,{unit:"hộp",pre:e=>`màu ${lxColName(r.part,e.c)}`}):[`còn ${E.reduce((a,e)=>a+(e.u|0),0)} lần dùng`])}}}catch(e){}return d0.call(this,ref,o)};window.kitItemDetailRows=kitItemDetailRows})();
 /* ---------- first sight on load / new life ---------- */
 (function(){for(const f of ["render"]){const g=window[f];if(typeof g!=="function")continue;window[f]=function(){try{if(S&&!S.lxInit)lxInitAll()}catch(e){}return g.apply(this,arguments)}}})();
-window.lxPrice=lxPrice;window.lxKeys=lxKeys;window.lxNpcSpend=lxNpcSpend;window.lxSit=lxSit;window.lxNpcCap=lxNpcCap;window.lxColRows=lxColRows;window.lxSetOf=lxSetOf;window.lxPeriodSet=lxPeriodSet;window.lxColPick=lxColPick;window.lxMirrorNote=lxMirrorNote;window.lxRushBtn=lxRushBtn;window.lxRush=lxRush;window.lxInitAll=lxInitAll;window.lxOf=lxOf;window.lxCount=lxCount;window.lxMiss=lxMiss;window.lxFix=lxFix;
+window.lxTonLine=lxTonLine;window.lxResRows=lxResRows;window.lxPrice=lxPrice;window.lxKeys=lxKeys;window.lxNpcSpend=lxNpcSpend;window.lxSit=lxSit;window.lxNpcCap=lxNpcCap;window.lxColRows=lxColRows;window.lxSetOf=lxSetOf;window.lxPeriodSet=lxPeriodSet;window.lxColPick=lxColPick;window.lxMirrorNote=lxMirrorNote;window.lxRushBtn=lxRushBtn;window.lxRush=lxRush;window.lxInitAll=lxInitAll;window.lxOf=lxOf;window.lxCount=lxCount;window.lxMiss=lxMiss;window.lxFix=lxFix;
