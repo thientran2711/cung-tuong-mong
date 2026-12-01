@@ -37,9 +37,9 @@ ok(!st.lifeRaw,'«Kiếp thứ …» reads the number stored in the save (S.life
   const mn=()=>(liveRivals(true)||[]).filter(v=>v.name&&(document.getElementById('me-r').textContent+'|'+srvTitle()).includes(v.name)).map(v=>v.name);
   const prov=S.srv&&RV(S.srv.mid)&&RV(S.srv.mid).name;const H2=(document.getElementById('hud2')||{}).innerHTML||'';let CR='';try{CR=JSON.stringify(kitCourtRows().map(x=>x&&x.who))}catch(e){CR='err '+e.message}
   let PL='';try{PL=JSON.stringify(placeInfo?placeInfo('home'):'')}catch(e){}const HD=(document.querySelector('#game > header.hud')||{}).innerText||'';const STG=(document.getElementById('stage')||{}).innerText||'';
-  out.b34.pre={sel:!!(S.selx&&!S.selx.done),mr:document.getElementById('me-r').textContent,title:srvTitle(),named:mn(),prov,hud2:H2.includes(prov),court:CR.includes(prov),place:PL.includes(prov)||/Phòng cung nữ ·/.test(PL),hdr:HD.includes(prov),stage:STG.includes(prov),srvCourt:!!srvCourtRow()};
+  out.b34.pre={sel:!!(S.selx&&!S.selx.done),mr:document.getElementById('me-r').textContent,title:srvTitle(),named:mn(),prov,hud2:H2.includes(prov),court:CR.includes(prov),place:PL.includes(prov)||/Phòng cung nữ ·/.test(PL),hdr:HD.includes(prov),stage:STG.includes(prov),srvCourt:!!srvCourtRow(),place0:S.place,deck:JSON.stringify((deck||[]).map(x=>x.n+' '+(x.t||''))).includes(prov)||(deck||[]).some(x=>x.n==='Theo hầu chủ'),visit:JSON.stringify((S.visit&&S.visit.people||[]).map(x=>x.name+'|'+(x.info||''))).includes(prov)};
   for(let n=0;n<30&&Q.length&&!(S.selx&&S.selx.done);n++){const m=Q[0];if(m.pid==="kc2Sel"){Q.shift();S.selx.done=1;S.selx.art="";kc2SelDo(10);break}if(m.opts)chooseM(0);else closeModal()}
-  try{renderHUD()}catch(e){}await sl(30);out.b34.post={title:srvTitle(),real:S.srv&&RV(S.srv.mid)&&RV(S.srv.mid).name};
+  try{renderHUD()}catch(e){}await sl(30);out.b34.post={title:srvTitle(),real:S.srv&&RV(S.srv.mid)&&RV(S.srv.mid).name,place:S.place,lau:S.srv&&S.srv.lau,deck:(deck||[]).length};
   const k1=geK.lifeNo();const raw=JSON.stringify(S);const L0=lifeLog();store.set('cung-luanhoi',L0.concat([{n:'a'},{n:'b'}]));const k2=geK.lifeNo();S=JSON.parse(raw);const k3=geK.lifeNo();store.set('cung-luanhoi',L0);
   out.b63={thisDevice:k1,otherDevice:k2,reloadedCopy:k3};return out});
  const mis=r.b12.filter(x=>x.scene!==x.k3||x.scene!==x.h2);const bu=[...new Set(r.b12.map(x=>x.day+':'+x.scene))];
@@ -49,6 +49,8 @@ ok(!st.lifeRaw,'«Kiếp thứ …» reads the number stored in the save (S.life
  console.log('B34',JSON.stringify(r.b34));
  ok(r.b34.pre.sel&&!r.b34.pre.named.length&&!r.b34.pre.hud2&&!r.b34.pre.court&&!r.b34.pre.place&&!r.b34.pre.hdr&&!r.b34.pre.srvCourt,'B34 (755x1000): before the selection no header / hud2 chip (status sheet) / Trong cung row / room name names the provisional mistress',r.b34.pre);
  ok(r.b34.post.real&&r.b34.post.title.includes(r.b34.post.real),'B34: after the selection the title names the real mistress',r.b34.post);
+ ok(r.b34.pre.place0==='nvp'&&!r.b34.pre.stage&&!r.b34.pre.visit&&!r.b34.pre.deck,'B34: before the selection she waits at Nội vụ phủ — not in the provisional mistress\'s palace, the mistress not on her stage / visit list / act deck',r.b34.pre);
+ ok((r.b34.post.place==='home'||r.b34.post.place==='tgk')&&r.b34.post.deck>0,'B34: the selection then puts her in her real place (home / Tân Giả khố) and deals her real deck',r.b34.post);
  console.log('B63',JSON.stringify(r.b63));
  ok(r.b63.thisDevice===r.b63.otherDevice&&r.b63.thisDevice===r.b63.reloadedCopy,'B63: the same save reads the same «Kiếp thứ …» on another device and after reload',r.b63);
  const p2=await (await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'})).newPage();p2.setDefaultTimeout(240000);p2.on('pageerror',e=>errs.push(e.message.slice(0,200)));
@@ -58,8 +60,8 @@ ok(!st.lifeRaw,'«Kiếp thứ …» reads the number stored in the save (S.life
  await p2.evaluate(()=>{SLOT=3;document.getElementById('title').hidden=true;try{store.set(NL_KEY,null)}catch(e){}start()});await p2.waitForFunction(()=>typeof S!=='undefined'&&S&&S.origin);
  const ip=await p2.evaluate(async()=>{for(let i=0;i<600;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(S&&S.origin&&S.origin.k==="cnv")break}S.kcPick="cung";nlAccept();try{renderHUD();render()}catch(e){}await new Promise(r=>setTimeout(r,60));
   const prov=S.srv&&RV(S.srv.mid)&&RV(S.srv.mid).name;let CR='';try{CR=JSON.stringify(kitCourtRows().map(x=>x&&x.who))}catch(e){}
-  return{sel:!!(S.selx&&!S.selx.done),prov,title:srvTitle(),hud2:((document.getElementById('hud2')||{}).innerHTML||'').includes(prov),court:CR.includes(prov),hdr:((document.querySelector('#game > header.hud')||{}).innerText||'').includes(prov)}});
+  return{sel:!!(S.selx&&!S.selx.done),prov,title:srvTitle(),hud2:((document.getElementById('hud2')||{}).innerHTML||'').includes(prov),court:CR.includes(prov),hdr:((document.querySelector('#game > header.hud')||{}).innerText||'').includes(prov),place:S.place,stage:((document.getElementById('stage')||{}).innerText||'').includes(prov)}});
  console.log('B34 iPad',JSON.stringify(ip));
- ok(ip.sel&&!ip.hud2&&!ip.court&&!ip.hdr&&!ip.title.includes(ip.prov),'B34 (1180x820): before the selection no header / hud2 chip / Trong cung row names the provisional mistress',ip);
+ ok(ip.sel&&!ip.hud2&&!ip.court&&!ip.hdr&&!ip.stage&&ip.place==='nvp'&&!ip.title.includes(ip.prov),'B34 (1180x820): before the selection no header / hud2 chip / Trong cung row / stage names the provisional mistress; she waits at Nội vụ phủ',ip);
  ok(!errs.length,'no page errors',errs);
  await b.close();console.log(bad?`${bad} FAIL`:'ALL PASS');process.exit(bad?1:0)})();
