@@ -254,8 +254,37 @@ W("srvMonth",o=>function(){try{if(spineOn()&&srvNow()){const A=curM();if(A&&A.ms
   go:()=>{try{nightFx(s)}catch(e){}try{A.ms.ti=tn;A.ms.night=1;A.cur=A.ms.b;res67(thKey67(A),A.ms.b,i,odd)}catch(e){console.error(e)}}})}catch(e){console.error(e)}return d}}
 
 /* ---------- the enemy move: the Minh oan defence resolves the hồi ---------- */
+/* STORY-SPINE-D (RV-D-11 item 1, law 2/3; OD L2936 one-button Minh oan): in the spine the enemy move's defence is ONE flat set Nhẹ · Vừa · Nặng,
+   never jtruth's 5 look-alike roads. Nhẹ = «Nhận tội, xin khoan hồng»; Vừa = the FREE proving roads she really holds (sổ Kính sự phòng, her cung nữ
+   witness) pooled; Nặng = the COSTLY roads she really holds (Thái y: Bạc; one chứng cứ about the framer) pooled, shown only when it proves better than
+   the Vừa member (cost and result rise together; a dearer road that proves less is not offered; none → 2 tiers, no invented cost). Each tier's member
+   is dealt ONCE per mission (pp.st, kept with the card in Q) and dealt again only when it can no longer be taken (off / Bạc spent). One tap = that
+   road's own go (the whole result). Faces print the real numbers (BAL.truth fDanh/fDuc, BAL.eff.j8 framedDanh/framedSung, BAL.eff.jtruth danhGuilty
+   and the hồi's own win / loss through ssEmDone). The NPC / non-spine PEND.vuoan card is not changed here (Foreman D law-2 fold list). */
+function ssEmHoi(A){const R={w:"",l:""};try{const b=beatDef67(A,A.ms.b);const O=opts67(A,b);const T=ssTiersO(A,b,O);const w=O[(T["nặng"]||T["vừa"]||T["nhẹ"]||[])[0]],l=O[(T["nhẹ"]||T["vừa"]||T["nặng"]||[])[0]];
+ if(w)R.w=[fmt(w.w||{}),w.sc>0?`Lợi thế +${w.sc}`:""].filter(Boolean).join(" · ");if(l)R.l=fmt(l.l||{})}catch(e){}return R}
+function ssEmFace(a,why){const T=BAL.truth,J=BAL.eff.j8,A=msOpen();const H=A?ssEmHoi(A):{w:"",l:""};const dg=Math.round(J.framedDanh*(typeof DG==="function"&&DG()?1.3:1));
+ const ch=String(why||"").replace(/^bị (vu )?/,"");
+ return{win:`${nameOf(a)} lộ là kẻ vu khống: Danh -${T.fDanh} · Đức -${T.fDuc} · bị phạt${H.w?` · Việc tháng thành: ${H.w}`:""}`,
+  lose:`ngươi mang tội ${ch}: ${fmt({danh:-dg})} · ${sgStat(-J.framedSung)} · bị phạt${H.l?` · Việc tháng hỏng: ${H.l}`:""}`,hl:H.l,heavy:`Danh -${dg}, ${sgStat(-J.framedSung)}, bị phạt`}}
+function ssEmSet(d,pp){const O=d.o;if(!O||O.length!==5)return null;const a=byKey(pp.a);if(!a)return null;
+ const ok=i=>{const c=O[i];if(!c||c.off)return false;if(c.fx&&c.fx.bac<0&&S.bac+c.fx.bac<0)return false;return true};
+ const cost=i=>{const c=O[i];return !!(c&&((c.fx&&Object.keys(c.fx).some(k=>c.fx[k]<0))||/chứng cứ/.test(String(c.j67||""))))};
+ const free=[0,1].filter(i=>ok(i)&&!cost(i)),dear=[2,3].filter(i=>ok(i)&&cost(i));
+ const st=pp.st=pp.st||{};if(st["vừa"]==null||!free.includes(st["vừa"]))st["vừa"]=free.length?pk67(free):null;
+ const pv=st["vừa"]!=null?O[st["vừa"]].p:-1;const dear2=dear.filter(i=>O[i].p>pv);if(st["nặng"]==null||!dear2.includes(st["nặng"]))st["nặng"]=dear2.length?pk67(dear2):null;
+ const F=ssEmFace(a,pp.why);const out=[];
+ const nh=Object.assign({},O[4],{n:`${O[4].n} · nhẹ`,tsw:"nhẹ",set:"ssvo",risk:"an toàn",
+  j67:`tốn: ${fmt({danh:BAL.eff.jtruth.danhGuilty})} · thành: không mang tội (khỏi ${F.heavy}) · kèm: kẻ vu oan chưa lộ${F.hl?` · Việc tháng hỏng: ${F.hl}`:""}`});
+ nh.hint=plain(nh.j67);out.push(nh);
+ for(const t of ["vừa","nặng"]){const i=st[t];if(i==null)continue;const c=O[i];const ton=(String(c.j67||"").match(/tốn:[^·]*/)||["tốn: không tốn gì"])[0].trim();
+  const x=Object.assign({},c,{n:`${c.n} · ${t}`,tsw:t,set:"ssvo",j67:`${ton} · thành: ${F.win} · hỏng: ${F.lose}`});x.hint=plain(x.j67);out.push(x)}
+ try{const A=msOpen();if(A&&A.ms){A.ms.emO=st["vừa"]!=null?O[st["vừa"]].p:null}}catch(e){}
+ return out}
 {const v0=PEND.vuoan;if(v0)PEND.vuoan=function(pp){const d=v0.apply(this,arguments);try{if(!d||!pp||!pp.ss||!spineOn())return d;
+ try{const L=ssEmSet(d,pp);if(L&&L.length)d.o=L}catch(e){console.error(e)}
  d.o=d.o.map(c=>{const g0=c.go;return Object.assign({},c,{go:function(){const c0=window.__framesMeClear||0;const r=g0?g0.apply(this,arguments):undefined;try{ssEmDone((window.__framesMeClear||0)>c0)}catch(e){console.error(e)}return r}})})}catch(e){console.error(e)}return d}}
+window.ssEmSet=ssEmSet;
 function ssEmDone(ok){const A=msOpen();if(!A||!A.ms.em)return;const b=beatDef67(A,A.ms.b);const O=opts67(A,b);if(!O.length){ssMiss(A);return}
  const T=ssTiersO(A,b,O);const P=ok?(T["nặng"]||T["vừa"]||T["nhẹ"]):(T["nhẹ"]||T["vừa"]||T["nặng"]);const i=P[0];A.ms.ti=ok?"minh oan: thành":"minh oan: hỏng";A.cur=A.ms.b;
  res67(thKey67(A),A.ms.b,i,ok?100:0)}
@@ -319,9 +348,13 @@ W("f14Norm",o=>function(){let P=null;const A={"st:ss_m1":"ms:nhap14","st:ss_m2":
  try{return o.apply(this,arguments)}finally{try{if(P){const Q2=S.st.ch.plan;for(let i=0;i<Q2.length;i++)if(B[Q2[i]])Q2[i]=B[Q2[i]]}}catch(e){}}});
 /* ---------- HUD chip data «Việc tháng» (the chip itself = Foreman B's kit part, law 9) ---------- */
 function ssChip(){if(!spineOn())return null;const A=msOpen();if(!A){const B=curM();if(!B||!B.nb)return null;const b=beatDef67(B,B.nb);return b?{t:`Việc tháng: chờ tháng sau`,left:"",odds:"",next:fill67(b.h||"",B),detail:"kitGoalDetail"}:null}
- const b=beatDef67(A,A.ms.b);let w="";try{const O=opts67(A,b);const T=ssTiersO(A,b,O);const P=T["vừa"]||T["nhẹ"]||T["nặng"];const o=O[P[0]];const x=oOf67(A,o,b);w=x>=100?"":word(x)}catch(e){}
+ const b=beatDef67(A,A.ms.b);let w="";if(A.ms.em){/* STORY-SPINE-D (RV-D-11 item 2, law 3): in an enemy month the hồi card is hidden; the odds = the Minh oan set's Vừa member, or none */const p=A.ms.emO;w=p!=null&&p<100?word(p):""}else try{const O=opts67(A,b);const T=ssTiersO(A,b,O);const P=T["vừa"]||T["nhẹ"]||T["nặng"];const o=O[P[0]];const x=oOf67(A,o,b);w=x>=100?"":word(x)}catch(e){}
  const hh=fill67(b.h||"",A);return{t:`Việc tháng: ${hh.charAt(0).toUpperCase()+hh.slice(1)}`,left:`còn ${wkLeft()} tuần`,odds:w,em:!!A.ms.em,ways:A.ms.w.map(k=>({k,t:wayT(k),done:!!A.ms.d[k]})),detail:"kitGoalDetail"}}
 window.ssChip=ssChip;
+/* STORY-SPINE-D (RV-D-11 item 2, law 3): kitGoalDetail «Kế tiếp» (hint67) in an enemy month must not send her to the hidden «Mệnh truyện» card:
+   it names the move and where the defence is (the «Bị vu oan» card) */
+W("hint67",o=>function(A){try{if(spineOn()&&A&&A===S.st.M&&A.ms&&A.ms.em&&!A.ms.x&&!A.cur){let v=null;try{v=byKey(A.ms.vk)}catch(e){}
+ return `Kẻ thù ra tay: ${v?nameOf(v).replace(/^./,c=>c.toUpperCase())+" vu oan ngươi":"có kẻ vu oan ngươi"} · Minh oan ở thẻ «Bị vu oan» · còn ${wkLeft()} tuần`}}catch(e){console.error(e)}return o.apply(this,arguments)});
 /* the chip itself = Foreman B's kit slot (KIT §32.1s2 kitHudSlotAdd, K-HUD-SLOT2 77e9d327; law 9: nothing drawn here): «Việc tháng» left of «Sắc phong»,
    value = the month's matter + weeks left, odds word through the kit oddsChip, tap = the chapter detail (jgoal kitGoalDetail). Old saves: no slot. */
 let ssSamp=null;window.ssSamples=()=>ssSamples();
@@ -330,7 +363,7 @@ function ssSamples(){if(ssSamp)return ssSamp;const L=[];try{const A0={a:"",act:{
  const W=[...new Set(L)].sort((x,y)=>y.length-x.length).slice(0,3);ssSamp=(W.length?W:["Việc tháng"]).map(t=>["Việc tháng",`${t} · còn ${TPM()} tuần`,word(50)]);ssSamp.push(["Việc tháng","đã xong, chờ tháng sau"]);return ssSamp}
 function ssSlot(){try{const c=ssChip();if(!c)return null;const tap=()=>{try{if(typeof kitGoalDetail==="function")kitGoalDetail()}catch(e){}};
  if(!c.left)return{l:"Việc tháng",v:"đã xong, chờ tháng sau",s:`Việc tháng: đã xong; tháng sau: ${c.next||""}`,tap};
- const v=`${c.t.replace(/^Việc tháng: /,"")} · ${c.left}`;return{l:"Việc tháng",v,odds:c.odds||undefined,s:`${c.t} · ${c.left}${c.odds?" · "+c.odds:""}${c.em?" · kẻ thù ra tay":""}`,tap}}catch(e){return null}}
+ const v=`${c.t.replace(/^Việc tháng: /,"")}${c.em?" · kẻ thù ra tay":""} · ${c.left}`;return{l:"Việc tháng",v,odds:c.odds||undefined,s:`${c.t} · ${c.left}${c.em?" · kẻ thù ra tay":""}${c.odds?" · "+c.odds:""}`,tap}}catch(e){return null}}
 window.ssSlot=ssSlot;
-try{if(typeof kitHudSlotAdd==="function")kitHudSlotAdd("ss",{order:-1,hook:ssSlot,samples:ssSamples})}catch(e){console.error("jss slot",e)}window.__ssChip=()=>{const c=ssChip();return c?[c.t,c.left,c.odds].filter(Boolean).join(" · "):""};
+try{if(typeof kitHudSlotAdd==="function")kitHudSlotAdd("ss",{order:-1,hook:ssSlot,samples:ssSamples})}catch(e){console.error("jss slot",e)}window.__ssChip=()=>{const c=ssChip();return c?[c.t,c.em?"kẻ thù ra tay":"",c.left,c.odds].filter(Boolean).join(" · "):""};
 }catch(e){console.error("jss",e)}})();
