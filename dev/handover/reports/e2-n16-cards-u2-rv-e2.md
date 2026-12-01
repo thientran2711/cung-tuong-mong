@@ -103,3 +103,62 @@ Kim bạc rarity (so item 2 does not make a new common card, law 11 with item 4)
 Shots (scratch only, /home/user/wt/u2fix-shots, looked at; none in git / CDN): Fold + iPad Hành sự with #17 (Thành «biết tên hoàng tử trong mật chỉ · Tâm cơ + · mẹ hoàng tử ấy thiện cảm ++», Bại «giáng hay cấm túc 2 tháng · lòng buồn tủi»), #19 (Bại 4 lines incl. giáng vị / cấm túc / lãnh cung / liên lụy), #18 open (khả năng thấp → khả năng vừa) and locked (✗ Cần: tuần này thẻ bài có thể được lật); result card after the #17 tap «Tâm cơ +1 · Hậu cung: thiện cảm +9 (1 người)». Kit rows, odds words, no %, no overflow (0 px both).
 
 Honest limits: (a) #13 rates show 0 for both sides because no blood test happened in these 10 lives — the door is the test itself (proved in u2 item 5); (b) #18 her gets 0 in 10 lives (her Sủng rarely under 30 while a KSP officer is named; a KSP nợ-ân debtor still opens it); (c) kim bạc gate 30 chosen from the threshold table — sếp tunes after play (OD L2965).
+
+## RV-E2-53 (r3 review)
+RV-E2-53 = session_01DgYSWoU9T6a2hSgbCQrUq6, depth 7, START_CTX ~6 % (get_session read 0; own estimate). Reviewer of FOREMAN E2 c6. Not the author.
+
+PRIORITY #1 CHECK: OD 30/11 ~21:15Z L2965 (build all 19, reshape-not-drop, rarity tuned after she plays) + sếp's list n16-rare-cards.md §B rows 13–19 | main LIVE 4bc3de03 (moved since 0a9925ca; reused sites read: jroute rtNgSet / rtNgDue / rtNgNpcRes / rtNgNpcAuto / PEND.rtNgNpc, jkh khWorld / khNgNpc, jcard cdSeason / cvGive, jcardv cvMonth / cvDoors / cvNpc / cvCards / cvEvA, j8 nightCh / wk, j3 endTurn / monthTick) | review/*: review/e2-n16-cards-u2 0755d60e (under review), unit 1 review/e2-n16-cards-rv3-e2 989495fb (inside the base) | claims: RV-E2-48 FAIL → E2-N16-U2-FIX → this reviewer.
+
+KIT CHECK: reuses the deck card (cvCards), kaRows Cần / Tốn / Thành / Kèm / Bại, kit odds bar + word, kit marks «+ ++», result card. No new part, no CSS in the diff. Checklist dev/kit/KIT_CHECKLIST.md. `REPORT_ONLY=1 node dev/test/kit-std-scan.js` (Fold + iPad): see Tests.
+
+### Base
+review/e2-n16-cards-u2-rv2-e2 = 0755d60e + merge LIVE 4bc3de03 = **f439830a** (conflicts: assemble.py — LIVE jev3.js and the 6 card modules both kept, jev3 after jktop; index.html / sw.js rebuilt). Pushed. No reviewer code fix (the open items are design items). rt-serve-build.sh line 23 patched LOCALLY only (--deepen=300 → --depth=30), not committed.
+
+### Tests (mine, on f439830a)
+| test | result |
+|---|---|
+| card-acts-shown.test.js | 501/501 PASS, 0 page errors |
+| card-acts-u2.test.js | 0 FAIL |
+| card-acts.test.js | 470/470 PASS (old save loads) |
+| card-acts-face.js (all 19) | 0 FAIL |
+| card-deck.test.js | ALL OK |
+| card-npc-play.js | exit 0 (36 months, 0 page errors) |
+| REAL TAPS card-acts-u2r4-taps / card-acts-u2-taps / card-acts-taps, Fold 755x1000 + iPad 1180x820 | 0 FAIL / 0 FAIL / 0 FAIL |
+| my shots (scratch /home/user/wt/rv53-out/shots, deleted with this verdict; none in git / CDN), looked at: Fold #17 + #19 faces, iPad #18 open face, iPad #18 locked, Fold result card after #17 | kit rows, odds words, no %, no overflow; #18 locked shows its Cần and «tuần này thẻ không thể được lật: lá này chưa đổi được gì» (no promise); #19 Bại 4 lines (ban chết / giáng vị / cấm túc / lãnh cung / liên lụy) |
+| rates card-acts-rates.js 10 × 36 (360 months, 0 deaths, 0 page errors) | unit-2 rows (her gets · plays (win) · NPC gets · NPC on her · on others): doi_bat 0·0·0·0·0 · kim_bac 1·1(1)·5·0·5 · le_chua 4·3(3)·0·0·0 · keu_oan 0·0·1·0·0 · mat_chi 0·0·1·0·1 · doi_the 0·0·8·0·2 · cai_trang 0·0·7·0·6 (scale: tin_nha NPC 37) |
+| my in-play probes (scratch p13.js / p2.js / p3.js / p4.js) | below per item |
+| quickcheck perf | not run: verdict is FAIL on design items (fixer's ALONE run 0755d60e vs LIVE 63dbf936 PASS stands for the code measured) |
+
+### Items 1–7 checked IN PLAY
+| # | result | evidence |
+|---|---|---|
+| 1 #14 kim bạc shown = applied | **PASS** | real NPC holder (door by her cung nữ, cvNpc play → cvKim set, card spent); her poison / slowpoison / pgift on the holder with the catch forced: line «+2» where evidence rose by the act + 2; at the cap the line reads «không có thêm chứng cứ mới» (pgift 10 → 10). Gate e5 in card-acts-shown 501/501 |
+| 2 #14 NPC door real, both ways | **PASS** | cv2Maid(npc) names the real maid for 5/6 NPCs; door needs a real foe (hostility ≥ BAL gate.kimHate) — rates NPC gets 5 / plays 5 |
+| 3 #18 no empty promise at nightCh = 0 | **PASS** | locked by «Cần: tuần này thẻ bài có thể được lật», face says nothing changes; real taps: bạc + card kept; open week: flip chance 13 → 38 (+BAL the.add 25), word «thấp → cao» = applied |
+| 4 #18 rarity, BAL only | **PASS** | NPC 8 gets / 2 plays (was 64 / 40); gate.theSung, gate.rank, src.doi_the 1 all BAL |
+| 5 #13 đổi bát same door both sides, NPC really gets + plays | **FAIL** | see item 1 of the verdict |
+| 6 #17 face = result; gain rising by tier | face = result **PASS**; gain by tier **FAIL** | see item 2 of the verdict |
+| 7 #19 Bại names mercy; NPC caught line names the outcome | **PASS** | face Bại 4 lines (Fold shot); cvNpc forced fail: «Uông Yên La cải trang trốn theo đoàn quân không thành, bị bắt ở cổng Thần Vũ: bị giáng xuống Quý nhân rồi bị đày vào lãnh cung.»; e4b PASS |
+
+### Laws
+| law | result |
+|---|---|
+| 1 two-way | FAIL (#13, verdict item 1) |
+| 2 one flat set ≤ 3, one tap | PASS (each unit-2 card one tier, one tap = whole result); tier-vs-gain FAIL for #17 (item 2) |
+| 3 Tốn/Được/Mất + odds before, exact after | PASS for #14 #18 #19; #13 card can never be tapped (item 1) |
+| 4 BAL only | PASS (u2 static scan: jcardv2.js no typed number; new keys in jbalcv2.js) |
+| 6 real people / objects | PASS (maid, KSP / Tổng quản officers, named prince in Sổ ghi) |
+| 7 wording | PASS (no %, odds words) |
+| 9 kit only | PASS (kit rows, no CSS); kit-std-scan Fold + iPad **FAIL 16 (2 rules) = LIVE 16** (court-tab ladder words + one ellipsis, not card code) → nothing added |
+| 11 family | PASS for items 1, 2, 7 (fixer's staffOf scan + e5 / e4b gates); FAIL for #13 (the in-play chain is not tested, the token is hand-placed) |
+| face sandbox no side effects | PASS for numbers: a second cvCards render changes nothing; NOTE: the FIRST render of #17 runs kvOrder() (cv2Mc), which lazily rolls the kids' talents (S.kids[i].tc / tv / tw…) and NPC kids' bt — the same lazy init j51 / Hoàng tự would do; no stat / relation / item moves. Same kind of note on unit-1 faces (S.maidSeq, cvImpPk) — not unit 2. Not FAIL. |
+
+### VERDICT: FAIL f439830a — numbered list for the fixer
+1. **#13 Đổi bát nước nghiệm máu — law 1 / law 3: the card is dead in play for her AND for NPCs.** The door is one rule now (good), but it never meets a draw + a tap:
+   (a) every rtNgSet sets `at = wk()+1` and rtNgDue holds the test at the next deal(); the door draw is cvDoors inside cvMonth (month boundary only) and cvGive puts the card in **kho**, which reaches the hand only at a season draw (cdSeason). Probe in the real order (monthTick → deal; BAL src.doi_bat forced to 100 to test the door only): **A** NPC accuser, test set in-week in tuần 2 (rtReport / rtCaughtBy): door open at cvMonth → card in **kho**, test held at the next deal, **oil false** (the NPC never played it); **A2** same in a season-start month: NPC card still in kho; HER card reached the hand **locked «Cần: con đang sắp bị nghiệm máu»** with «Trích huyết nghiệm thân» already in Q; **B / D** test set inside monthTick (khWorld «lệch sổ», rtMonth frame — the common setters): no cvMonth inside the window → no door at all; **C / C2** her child, in-week tuần 2: card in kho, test held at the next deal. u2 item 5 passes only because it puts the token straight into the hand (cdTok at "hand") and calls the hook — a path play never reaches.
+   (b) **NPC child's blood test**: every NPC-child test (her «Tâu xin nghiệm thân» PEND.rtNgNpc, khNgNpc, rtNgNpcAuto) is instant through rtNgNpcRes, and cv2NgDoor reads only S.rt.ng → an NPC mother can never get or play «Đổi bát» to save her child from an accuser's oil (her «Sai người nhỏ dầu vào bát» or a framer's) — the mirror of her own use; law 1 dead on that side.
+   Fix direction: make the door the event itself — at rtNgSet roll the door (BAL src) for her (own child) and for the accuser and put the card straight into the HAND (she can tap it in the buổi left before the test; the accuser plays it at rtNgDue); at rtNgNpcRes the NPC mother may hold / get it the same way and swap the bowl (oil void; her alum path untouched). Test the whole chain through monthTick + deal + her real tap, not a hand-placed token; give rates with a forced-test scenario.
+2. **#17 Dò mật chỉ lập trữ — law 2 «cost and result rise together by tier»**: face = result now (PASS), but the NẶNG gain is smaller than the vừa cards beside it: in play «Tâm cơ +1, một vị Quý phi thiện cảm +9» (BAL mc.win tamco 3 paced to +1, mc.rel 12 → +9/+10) for 3 khắc, Hiểm odds (28) and Bại «giáng hay cấm túc 2 tháng»; #15 lễ chùa VỪA pays Thái hậu thiện cảm +5, Đức +4, Danh +2, Tâm +6. Either raise the nặng gain clearly above the vừa cards (BAL keys) or move it to vừa with a vừa Bại / cost (RV-E2-48's own alternative); sếp tunes after play (OD L2965).
+
+Not FAIL (notes): locked card rows print «Cần:» twice (title line + ✗ chip) — kit cvCards / LIVE pattern, unit-1 too; result card files the mother's thiện cảm under «Kèm · Hậu cung» while the face had it under Thành (kit result card); first-render lazy init (above).
+Shots: scratch only, deleted with this verdict.
