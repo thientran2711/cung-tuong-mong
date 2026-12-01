@@ -87,3 +87,24 @@ Before → after (j70thr NẶNG «Ra đòn trước», rich, no proof): «Tốn 
 ### Notes (not fixed here)
 1. **KIT (Foreman B keeper), law 3:** a rival whose NAME holds a sign word (e.g. «Hứa Tĩnh Thù», «Tô Ngọc Thù») — the kit hint (jk2b kitHintSign / KIT_PH_NEG) reads «thù» as a loss, so the Thành row of «Dò la <name>» prints «chẳng được gì» (face then lacks the road name). Same x on 0507fa27 → pre-existing; tap2 «face names the road» misses only on such names. Ask: kitHintSign should mask person names (kitHintNamed) before the sign words.
 2. selxDrama iPad plaque timing = RV-D-7 note B (watch item for Foreman B).
+
+## EV-CHOICE3-5 (worker session_01964izE6iLw7tdUW4BfF62M, 01/12) — RV-D-10 FAIL #1 · head **21c711f6**
+PRIORITY #1 CHECK: law 3 (after the tap) | main LIVE 482f9c25 (order said 46c4d082; LIVE had moved, merged the current one) | review/ev-choice3-r2 872e6907 | report ev-choice3-r2-rv10.md | claims EV-CHOICE3 = Foreman D.
+KIT CHECK: no kit change; labels stay kitStatFx (jstatfx) untouched — jev3 mutes only its own covered charge.
+
+### Fix (dev/build/jev3.js)
+- `ev3Mute(n, fn)` + a jev3 wrap of `popNum`: while the act runs, its Bạc labels are swallowed up to the n jev3 covered, once; every other label of the act (thiện cảm, Tâm cơ …) flies. Used on both covers: `ev3Name` (rich road: the fx label is the one label) and `ev3Twin` cb path (Sức twin: Bạc moves 0, no Bạc label). Number = the same actBac (law 4).
+- Before (872e6907) → after, j70thr NẶNG «Dò la», real taps, __bot=0: rich Bạc Δ−31, labels −62 → −31 (one label); poor twin Bạc Δ0 labels −31 / Sức −20 → Bạc none, Sức −20.
+
+### New check «labels flown == real Δ (Bạc, Sức)», __bot=0 at the tap (every label the kit queues is recorded on KSF.q)
+- tap2 (every real tap) and scan PLAY (ev3 tier / fold buttons; outside them mismatches are logged as `label-off-ev3`).
+- On **872e6907**: tap2 j70thr FAILS Fold + iPad (rich −62/−31, poor phantom −31); scan `DLGS_ONLY=j70:thr EXTRA=1 PLAY=1` FAILS (rich −66/−33, poor −33/0). On the fix: tap2 j70thr **ALL PASS 16**, scan j70:thr **ALL PASS 9**.
+
+### Gates (offline, STUB_CDN=1 + 1×1 png; Fold 755x1000 + iPad 1180x820), after merging LIVE 482f9c25
+- tap2 one life per card, both devices: j70thr 12 · j70aft 8 · cyrep 12 · ttw 12 · rg 4 · selxTest 12 · sickServant 12 · maidQuarrel 12 · j7 12 **ALL PASS 16** each (labels == Δ on every tap); selxDrama Fold 6/6, iPad 1–2 «did not run» = RV-D-7 note B (plaque timing).
+- scan EXTRA=1 DLGS_STEP=30 PLAY=1 Fold: 91 units, >3 = 0, 220 taps all named, poor took Bạc 0, Bạc hidden 0 — **1 FAIL on the new labels check: rd:rc-nc-o14#open** (see finding A). MUT=ev3off **FAILS** (36 >3). oldsave-r1 (LIVE 482f9c25 as old) **16/16**. one-core **PASS**. kit-std **6 = LIVE 482f9c25 6**. FF of LIVE, **0 deletions**, 9 files. sw.js = LIVE (CDN 403); quickcheck step 1 not runnable here.
+
+### Findings for Foreman D (law 11 scan, NOT jev3's covered charge, NOT fixed here)
+A. **j67 ALT67 Sức road «Nhờ người quen lo liệu, không dùng bạc»** (rd:rc-nc-o14#open, poor and rich): Sức Δ −14 but labels −28. **Pre-existing on LIVE**: with MUT=ev3off (no jev3 fold) the same button flies −28 for −14 (2/2). Lives in j67 / jstory (res67 / altOf67 path), random cast so not every scan. Needs its own order (j67 owner) — the strict scan check will stay red on it until then.
+B. **core apply (j1) pops a rise BEFORE the clamp**: j7-035 «Mượn cây bút khác…» flies «Sức +5» at a full Sức bar (sucCap), Sức Δ 0. Whole-game law-3 family (every capped stat). Not an ev3 button; logged as label-off-ev3.
+C. Kit note (unchanged): names with «thù» → kit hint «chẳng được gì» (Foreman B).
