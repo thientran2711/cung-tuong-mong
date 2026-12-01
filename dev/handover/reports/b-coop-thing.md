@@ -246,3 +246,41 @@ in withSeat's finally (law 11: the whole feeling group EMO_G jcoopone:68). Compa
 (git log 016a8c7c..265b8b62 -S mkTick)? Then rerun g4 / g4s ×2, quickcheck, RV READY → B-RV-6 session_01N1tNP3AZjJUHB6kV96mPg1.
 Keeper now B-KIT-ROWS-7 session_01N1tNP56CMdfxQt6jYNShaC (no kit file touched by seat 4). Foreman B = session_01N1tNP59eyLmTgm94oBmZFs.
 Setup: worktree + `cd coop/worker && npm install && npx wrangler dev --local --port 8787 --ip 127.0.0.1`; `bash dev/site/build_site.sh`; one browser test at a time.
+
+## SEAT 5 — B-COOP-THING-5 session_01N1tNP4DBGNM4iKmN5snkeC (opus, depth 5, START_CTX ≈ 3 %) — 30/11 ~23:45Z–
+PRIORITY #1 CHECK: FOREMAN_B_STATUS + CLAIMS (B-COOP-THING seat row) | main LIVE 541d6edc → 2f27bb49 (merged) → now 482f9c25 | review/*: review/coop-thin-g-relive-r1 (this branch) | reused, nothing rebuilt.
+Branch **review/coop-thin-g-relive-r1**: 49c54448 (G3 fix) · 1ca74b4d (merge LIVE 2f27bb49) · ebbd1de8 (qwait-copy harness) · + presence harness (WIP).
+
+### OPEN G3 (seat 4) — ROOT CAUSE = the probe's own world clock, NOT a leak of her week end (49c54448)
+- `S.tuan` is a WORLD key (W_KEYS). The probe sets `S.tuan=2` on the host (so her week end is her month end), which moves the HOST's own khắc clock (mkNow 112 → 128).
+  The old G3 baseline was taken BEFORE that; any later sync of HIS person at his own clock (his repaint after her run / his mkTick, timing-dependent) ended his
+  causes due by 128 → `__mkAt 112→128, mk w:suc/w:maid/w:wx gone, mood.v −1→0, mood.log []` = the seat-4 FAIL, random.
+- Proof: trap on every `__mkAt` write of his person/staff + a mkSync wrapper inside her context: 0 writes there in 5 runs (passes); T0 = host tuan 1 / mkNow 112 → after probe tuan 2 / 128.
+  Old probe + `G3FORCE=1` (one host-context mkSync right after her run) reproduces the EXACT seat-4 diff; new probe + G3FORCE: g4 27/27, g4s 26/26 (G3 rows ok).
+- Fix (test, coop-thin-g.js): his person is synced at the probe's world time (his context) before the baseline. LAW 11 family row added: all 9 per-person syncs
+  (mkSync emoSync dhSync deedSync rcpLvSync rpSync shelfSetSync tmSync vlSync) wrapped; FAIL on any call on the host's person / maid / staff / kids while her
+  context is open → 0 hits (her own calls: mkSync 613–861, emoSync 350–432, deedSync 106–133, vlSync 14–19, rcpLvSync 13–18, tmSync 20).
+| family member | before | after |
+|---|---|---|
+| G3 host person (mk / mood / __mkAt) | FAIL 2/2 (seat 4), random | PASS g4 28/28, g4s 27/27 |
+| per-person syncs on the host's objects inside her context (9 fns) | not checked | 0 hits (new row) |
+
+### Merge LIVE 2f27bb49 (1ca74b4d)
+assemble = LIVE list (+ jmaidacc, jktop) + 'jbalpr.js' after 'jbal.js'. jtoil: LIVE toilCard Tốn line + branch toilGo; LIVE lxResRows (reads HER chest) built in
+toilFinish (her context) and passed as plain rows `v.lx` to toilFinShow (her phone) — item-spend-scan UNSHOWN 0. CHANGE.txt = LIVE. index/sw rebuilt.
+
+### Gates on 1ca74b4d/ebbd1de8 (local wrangler :8787, THINMAX 13)
+| gate | result |
+|---|---|
+| coop/worker npm test | ALL OK |
+| one-core-guard | PASS |
+| coop-thin-g g4 / g4s | **28/28 / 27/27** (earlier g4s run 26/27: G1 week 3 `inv` 34 vs 33 transient — the known seat-1 row, not G3) |
+| coop-week-wait SWAP0 / SWAP1 | 34/34 / 32/34 (A1, C) → rerun **34/34** |
+| qwait-copy | after merge 2 FAIL in 3/5 → harness fix ebbd1de8 → **5/5 7/7** (first visitor tried was BESIDE her: jplrule plArrFix «Người bên cạnh», no face wait, then gated every later visitor; + wait #klife out) |
+| coop-e2e BANHOA tt | **143/143** |
+| coop-presence-reload | pre-merge 49c54448 35/35; merged: R1/R2 «room advances one buổi» FAIL ~3 of 5 — IN PROGRESS (see below) |
+
+### IN PROGRESS — presence R1/R2 after LIVE 2f27bb49
+(a) the Tuần lục book (#dawn.kbkdawn) opens over the room after a reload; this bot never closed it (coop-e2e / week-wait do) → added the same close to CLEAR1 (uncommitted).
+(b) still R1/R2 ~2 of 3: host Q ["Có người bán tin"] (or «Kính sự phòng» / a VIỆC scene under the book), #modal hidden, #next disabled, endHold → card held never shown.
+Probe run (dev/test/prd.js, untracked) dumps dqUiC / dqRoomOwes / dqHoldC / qWait / DQ at 60 s of a stuck advance.
