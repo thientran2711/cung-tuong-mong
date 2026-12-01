@@ -73,7 +73,7 @@ const VP=DEV==='ipad'?{width:1180,height:820}:{width:755,height:1000};
      if(i%17===8){const E=['gossipTea','embroidery','proudVisit','kindVisit','slyVisit','newGirlAdvice','autumnMoon','clanFather','borrowDress','doubtVisit','lotusSeason'];try{e68Test(E[(i/17|0)%E.length])}catch(e){}}}
     return false},{i,busy:MODE==='busy'});if(dead)break;
    for(let k=0;k<(process.env.PLAYER?40:8);k++){const n=await p.evaluate(()=>Q.length);if(!n)break;await drawTap(null)}
-   await p.evaluate(()=>{const C=__C;C.loc=C.loc||{};const H={Q:()=>Q,EVHOLD:()=>EVHOLD.map(h=>h.m),EVCW:()=>EVCW.map(h=>h.m),SP13:()=>SP13.L.map(h=>h.m)};for(const n in H){let L=[];try{L=H[n]()}catch(e){}for(const m of L)if(m&&m.__hg!=null&&m.__tid)C.loc[m.__tid]=n+' at '+j95key()+'@kh'+j95kh()}});
+   await p.evaluate(()=>{const C=__C;C.loc=C.loc||{};const H={Q:()=>Q,PARK:()=>(DQ.park||[]),EVHOLD:()=>EVHOLD.map(h=>h.m),EVCW:()=>EVCW.map(h=>h.m),SP13:()=>SP13.L.map(h=>h.m)};for(const n in H){let L=[];try{L=H[n]()}catch(e){}for(const m of L)if(m&&m.__hg!=null&&m.__tid)C.loc[m.__tid]=n+' at '+j95key()+'@kh'+j95kh()}});
    const carry=await p.evaluate(()=>{const L=Q.filter(m=>m&&m.__hg!=null);for(const m of L)try{__tr(RV(m.__hg),'CARRY hg#'+m.__tid+' Q '+Q.length)}catch(e){}__C.carry=(__C.carry||0)+(Q.length?1:0);return Q.length});
    if(process.env.PLAYER&&carry){continue}
    await p.evaluate(()=>{__unann();if(used<3&&Math.random()<.7){try{if(can(1))spend(1);j95sync()}catch(e){}}else{try{nextBuoi()}catch(e){}}});
