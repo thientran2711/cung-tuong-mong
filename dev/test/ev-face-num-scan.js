@@ -184,6 +184,9 @@ let fail=0,pass=0;const ROWS=[];const ok=(c,m)=>{if(c)pass++;else fail++;if(!c||
       if(x.k==="ton"){if(!/\d/.test(v))F.push({c:"ton-nonum",id:r.id,i:t.i,p});continue}
       if(/\d/.test(v)){F.push({c:"raw-out",id:r.id,i:t.i,row:x.k,p});continue}if(use(x))for(const kk of ks)M[kk]=v.replace(/-/g,"−")}}
     const tag={id:r.id,i:t.i,n:t.n,side,lv:t.lv};
+    /* EV-FACE-RESCAN-2 mat-risk (law 3, whole family «Tai mắt: ngỏ lời n người»): each person asked may refuse and tell her master (jagknow tmRefuse → spyLearn,
+       thiện cảm −BAL.ag.know.tm.oan) — the face must carry that risk piece before the tap; the kit shows the promise as «Tai mắt +» (every Tai mắt gain runs tmTry) */
+    if((t.rows||[]).some(x=>x.k!=="ton"&&/Tai mắt(: ngỏ lời \d| \+)/.test(x.t))&&!(t.rows||[]).some(x=>x.k!=="ton"&&/bẩm lại với chủ/.test(x.t)&&/thiện cảm/.test(x.t)))F.push(Object.assign({c:"mat-risk"},tag));
     for(const k of Object.keys(t.ton||{}))if(!M[k]&&(t.d[k]||0)!==-t.ton[k])F.push(Object.assign({c:"ton-paid",k,ton:t.ton[k],d:t.d[k]||0},tag));
     /* EV-FACE-NUM-2 exclusion: Hoàng hậu / Thái hậu thiện cảm (S.hh / S.th) moved by a row that names the person («Nhan Uyển Ninh thiện cảm …», «Bề trên: thiện cảm +») is named on the face (its amount in words = KIT REQUEST K-NAMED-REL-MARK) */const relRow=(t.rows||[]).some(r=>r.k!=="ton"&&/thiện cảm|Hoàng hậu|Thái hậu/.test(r.t));
     for(const k in (t.exp||{})){const e=t.exp[k],f=M[k];if(!f&&(k==="hh"||k==="th")&&relRow)continue;if(!f)F.push(Object.assign({c:"missing",k,d:t.d[k],exp:e},tag));else if(f[0]!==e[0])F.push(Object.assign({c:"sign",k,face:f,exp:e,d:t.d[k]},tag));else if(f!==e)F.push(Object.assign({c:"band",k,face:f,exp:e,d:t.d[k]},tag))}
@@ -191,6 +194,6 @@ let fail=0,pass=0;const ROWS=[];const ok=(c,m)=>{if(c)pass++;else fail++;if(!c||
    fs.writeFileSync(path.join(OUT,`ev-face-num-${dev}.json`),JSON.stringify(F,null,0));const C={};for(const f of F)C[f.c]=(C[f.c]||0)+1;
    console.log(`${dev} FACE taps ${taps} · cards ${ROWS.filter(r=>(r.face||[]).some(t=>!t.err&&!t.skip)).length} · findings ${JSON.stringify(C)}`);
    for(const c of Object.keys(C))for(const f of F.filter(f=>f.c===c).slice(0,+process.env.FACE_SHOW||6))console.log("  "+JSON.stringify(f));
-   for(const c of (process.env.FACE_FAIL||"ton-nonum,raw-out,ton-paid,missing,sign").split(","))ok(!C[c],`${dev} face ${c}: ${C[c]||0}`)}
+   for(const c of (process.env.FACE_FAIL||"ton-nonum,raw-out,ton-paid,missing,sign,mat-risk").split(","))ok(!C[c],`${dev} face ${c}: ${C[c]||0}`)}
   ok(errs.length===0,`${dev} no page errors ${JSON.stringify(errs.slice(0,3))}`);await ctx.close()}
  await b.close();srv.close();console.log(fail?`FAILED ${fail} (pass ${pass})`:`ALL PASS ${pass}`);process.exit(fail?1:0)})();

@@ -146,7 +146,7 @@ ev("caning",()=>qOn()&&liveRivals(false).length,()=>{const X=rvWhy("hhCane");ret
  {n:"Thêm một lời buộc tội",fx:{hh:5,duc:-4},x:`${sgOf(v,BAL.eff.j7.cane.sung,`${v.name} Sủng`)/* SUNG-MARK: one printer (law 1 pace) */}, thù ${affSg(v,S,BAL.eff.j7.cane.thu)/* PVQUY-POST-3: the dry run of the same affAdd */}`,go:()=>{spAdd(v,"sung",BAL.eff.j7.cane.sung);affAdd(v,S,BAL.eff.j7.cane.thu)}}]}});
 ev("condemnedmaid",()=>true,()=>({o:od(BAL.odb.j7.odO_12+S.duc/2+(has("nhantu")?20:0))}),p=>({
  t:"Một cung nữ cung khác bị khép tội trộm, sắp bị đánh chết. Nàng gào tên ngươi khi bị lôi qua cửa.",o:[
- {n:"Quỳ xin tha",fx:{},x:`${word(p.o)} · thành: Đức ${balSg(BAL.eff.j7.ducGo)}, ${statTxt("mat",BAL.eff.j7.matGo_3)} · bại: Sủng ${balSg(BAL.eff.j7.sungGo_8)}`,go:()=>apply(roll(p.o)?{duc:BAL.eff.j7.ducGo,danh:2,mat:BAL.eff.j7.matGo_3}:{sung:BAL.eff.j7.sungGo_8})},
+ {n:"Quỳ xin tha",fx:{},x:`${word(p.o)} · thành: Đức ${balSg(BAL.eff.j7.ducGo)}, Danh ${balSg(BAL.eff.j7.danhKneel)}, ${statTxt("mat",BAL.eff.j7.matGo_3)} · bại: Sủng ${balSg(BAL.eff.j7.sungGo_8)}`,go:()=>apply(roll(p.o)?{duc:BAL.eff.j7.ducGo,danh:BAL.eff.j7.danhKneel,mat:BAL.eff.j7.matGo_3}:{sung:BAL.eff.j7.sungGo_8})},
  {n:"Lén gửi bạc cho nhà nàng",fx:{bac:-20,duc:2}},
  {n:"Không can dự",fx:{...BAL.cv.cmaidSkip,suc:BAL.cv.rest},x:"giữ sức, không dây vào án"}]}));
 ev("coldvisit",()=>rivals.some(v=>v.alive&&v.out),()=>{const X=rvWhy("coldAsk");return X?{f:X.who.id,y:X.why,o:od(BAL.odb.j7.odO_13+S.sung/3+(has("nhantu")?15:0))}:null},p=>{const f=RV(p.f);if(!f)return null;return{who:pv(f),
