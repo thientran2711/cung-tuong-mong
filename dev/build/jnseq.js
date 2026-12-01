@@ -65,6 +65,27 @@
  const nsTop=b=>{try{return !!b&&(b===S.emp||(S.thO&&b===S.thO)||(b!==S&&(rivals||[]).includes(b)&&!!b.queen))}catch(e){return false}};
  const nsAge=p=>{try{return +(p===S?S.age:p.age)||0}catch(e){return 0}};
  const nsPeer=(a,b)=>!!a&&!!b&&a!==b&&nsPre(a)&&nsPre(b);
- W("grSelf",o=>function(a,b){if(nsPre(a)){if(nsTop(b))return "Thần nữ";if(nsPeer(a,b))return nsAge(a)<=nsAge(b)?"Muội":"Ta"}return o.apply(this,arguments)});
+ /* a post-edict consort (rival or she herself) heard by a tú nữ: no consort self-word «Tần thiếp» either (D-PLAY-B-FIX, same row as the top three) */
+ const nsCons=b=>{try{return !!b&&!nsPre(b)&&((b===S&&!(typeof isSrv==="function"&&isSrv()))||(rivals||[]).includes(b))}catch(e){return false}};
+ W("grSelf",o=>function(a,b){if(nsPre(a)){if(nsTop(b)||nsCons(b))return "Thần nữ";if(nsPeer(a,b))return nsAge(a)<=nsAge(b)?"Muội":"Ta"}return o.apply(this,arguments)});
  W("grSay",o=>function(a,b){if(nsPeer(a,b))return `“${grSelf(a,b)} ra mắt ${nsAge(a)<=nsAge(b)?"tỷ tỷ":"muội muội"}.”`;return o.apply(this,arguments)});
+ /* D-PLAY-B-FIX (RV-D-29 FAIL 1, law 11): the ONE address core jvoice kAddr (every quoted line: kSay, kLine, jchat stage chatter, j67, jreign…) learns the
+    same pre-edict register — LIVE: a tú nữ said «thần thiếp» to Hoàng thượng / Thái hậu / Hoàng hậu, «tần thiếp» to a fellow tú nữ, and {goi}/{ten} printed
+    the hidden future rank («Thường tại») of a girl before her edict (OD 23/11 ~22:53Z: rank unknown until sắc phong).
+    speaker pre-edict → top three or a consort: xung «thần nữ» (goi to a consort = grAddr, the greeting core) · → a fellow tú nữ: «muội» (younger) / «ta» (elder),
+    goi «tỷ tỷ» / «muội muội» by age · → anyone else (servants, men): «ta» (never «bổn cung» from a hidden rank).
+    listener pre-edict: {ten} «Tú nữ»; her rank title in {goi} → «Tú nữ» (a servant's «‹phẩm› tiểu chủ» → «tiểu chủ»), «nương nương» → «tiểu chủ», Hoàng thượng
+    «ái phi» → «nàng»; a consort speaking to her = to one below: «muội muội» («ngươi» when cold), self «tỷ» (warm) / «bổn cung» (Tần up) / «ta». */
+ const nsTop3=x=>x==="emp"||x==="th"||x==="hh"||nsTop(x);
+ W("kAddr",o=>function(sp,ls,op){const a=o.apply(this,arguments);try{const sP=nsPre(sp),lP=nsPre(ls);if(!a||(!sP&&!lP))return a;const r=Object.assign({},a);
+  if(sP){if(nsPeer(sp,ls)){const y=nsAge(sp)<=nsAge(ls);r.xung=y?"muội":"ta";r.goi=y?"tỷ tỷ":"muội muội"}
+   else if(nsTop3(ls))r.xung="thần nữ";
+   else if(nsCons(ls)){r.xung="thần nữ";let n=true;try{n=ls===S||k61Named(ls)}catch(e){}if(typeof grAddr==="function")r.goi=grAddr(ls,n)}
+   else r.xung="ta"}
+  if(lP){r.ten="Tú nữ";
+   if(!sP){const cons=nsCons(sp)&&!sp.queen;
+    if(cons){r.goi=a.m==="cold"?"ngươi":"muội muội";const rk=(sp===S?S.rank:sp.rank)|0;r.xung=a.m==="warm"?"tỷ":rk>=BAL.voice.nuong?"bổn cung":"ta"}
+    else{let g=String(r.goi||"");if(a.ten&&g.includes(a.ten))g=g.split(a.ten).join("Tú nữ");if(g==="ái phi")g="nàng";
+     g=g.replace(/(^|[^\p{L}])(?<!Hoàng hậu )nương nương/u,"$1tiểu chủ").replace(/^Tú nữ\s+(?=tiểu chủ|chủ tử)/,"");r.goi=g}}}
+  return r}catch(e){return a}});
  window.nsPre=nsPre})();

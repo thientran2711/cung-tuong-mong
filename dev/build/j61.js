@@ -120,12 +120,16 @@ function k61Kind(e){if(!S||!e)return"";if((rivals||[]).includes(e))return"consor
  for(const c in (S.court||{}))if(S.court[c]===e)return c==="ty"?"phys":c==="tq"?"tq":"eun";
  if((S.men||[]).includes(e))return"man";if(e.isMin)return"off";if(allKids().some(([k])=>k===e))return"kid";
  if(e.role==="maid"||(rivals||[]).some(v=>v.maid===e)||e===S.maid)return(e.age||BAL.ageMin)>=BAL.ageBand[1]||e.old?"mama":"maid";if(e.role==="eunuch"||e.role==="eun")return"eun";return"other"}
+/* D-PLAY-B-FIX B52 (RV-D-29 FAIL 2, law 6b): the ROLE word she can SEE on a man of S.men (j22 MROLES: thị vệ, thái y, vương gia, nhạc sư, sứ thần, họa sư) —
+   ONE source for the stranger desc (k61Desc «một vị vương gia») and the quote address (jvoice unnamedAddr «vương gia»); "" = no role she can see */
+function k61RoleW(e){try{const r=e&&e.role;const M=r&&typeof MROLES!=="undefined"?MROLES.find(x=>x[0]===r):null;return M?M[1]:""}catch(x){return""}}
+window.k61RoleW=k61RoleW;
 function k61Desc(e){const k=k61Kind(e);
  if(k==="consort"){if(e.out)return"một vị phế phi";if(e.queen)return"Hoàng hậu";return`một vị ${RANKS[e.rank].n}`}/* owner 22:14Z: the rank title she sees — «một vị Thường tại», never «chưa quen biết» / «áo bậc» */
  if(k==="emp")return"một nam nhân áo vàng";if(k==="th")return"một quý phụ mặc phượng bào";if(k==="tq")return"một vị thái giám áo bậc Tổng quản";
  if(k==="eun")return"một vị thái giám";if(k==="phys")return"một vị thái y";if(k==="maid")return"một vị cung nữ";if(k==="mama")return"một vị ma ma";if(k==="off")return"một vị quan";
  if(k==="kid")return e.sex==="m"?"một hoàng tử":"một công chúa";
- if(k==="man"){const r=e.role;return r==="Thị vệ"?"một vị thị vệ":r==="Thái y"?"một vị thái y":r==="Vương gia"?"một vị vương gia":r==="Sứ thần"?"một vị sứ thần ngoại bang":"một nam nhân áo gấm"}
+ if(k==="man"){const w=k61RoleW(e);return w==="sứ thần"?"một vị sứ thần ngoại bang":w?`một vị ${w}`:"một nam nhân áo gấm"}
  return"một người lạ"}
 function k61Short(e){const k=k61Kind(e);if(k==="consort")return e.out?outTitleN(e):e.queen?"Hoàng hậu":RANKS[e.rank].n;if(k==="emp")return"Áo vàng";if(k==="th")return"Phượng bào";
  const d=k61Desc(e).replace(/^một (vị )?/,"");return d[0].toUpperCase()+d.slice(1)}

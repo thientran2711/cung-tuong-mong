@@ -46,9 +46,10 @@ function knowsMaid(sp){try{const s=who(sp);if(!/^(emp|th|hh|con)$/.test(s.k))ret
 /* D-PLAY-B B52 (law 6b + OD 29/11 «never ??? — unknown = role word»): a servant / eunuch / official whose NAME she does not know (j61 k61Named) is
    never called by that name in a quote — the line would print the stranger mask «Tổng quản thái giám ???, nô tỳ…» — but by the word the palace
    uses (VANPHONG 2.2): thái giám «công công», ma ma «ma ma», cung nữ «tỷ tỷ» (from a servant) / «ngươi» (from a master), thái y «thái y»,
-   quan «đại nhân», nam nhân «công tử». Only a real person of the world is checked (k61All); "" = she knows the name, keep it. */
+   quan «đại nhân», nam nhân by the role she sees (j61 k61RoleW, the k61Desc source: «vương gia», «thái y», «thị vệ», «sứ thần», «họa sư», «nhạc sư»;
+   D-PLAY-B-FIX RV-D-29 FAIL 2), «công tử» only for a man with no role. Only a real person of the world is checked (k61All); "" = she knows the name, keep it. */
 function unnamedAddr(sw,ls){try{if(!ls||typeof ls!=="object"||ls===S||typeof k61Named!=="function"||!k61All().includes(ls)||k61Named(ls))return"";const k=k61Kind(ls);
-  if(k==="tq"||k==="eun")return"công công";if(k==="mama")return"ma ma";if(k==="phys")return"thái y";if(k==="off")return"đại nhân";if(k==="man")return"công tử";
+  if(k==="tq"||k==="eun")return"công công";if(k==="mama")return"ma ma";if(k==="phys")return"thái y";if(k==="off")return"đại nhân";if(k==="man")return(typeof k61RoleW==="function"&&k61RoleW(ls))||"công tử";
   if(k==="maid")return /^(srv|eun|guard)$/.test(sw.k)?"tỷ tỷ":"ngươi";return"ngươi"}catch(e){return""}}
 function kAddr(sp,ls,o){o=o||{};const s=who(sp),l=who(ls),m=mood(s,l,sp,ls,o),T=title(l);let goi="",xung="";
   /* listener: the three above */
@@ -96,7 +97,7 @@ const TAG=/^\[([a-z,]+)\]\s*/;
 function fits(line,band){const m=TAG.exec(line);return !m||m[1].split(",").includes(band)}
 const untag=x=>String(x).replace(TAG,"");
 function older(a,b){try{return (a&&a.age||0)>=(b&&b.age||0)}catch(e){return true}}
-function kSay(sp,ls,s,o){if(s==null)return s;s=String(s);if(!/\{(?:[Gg]oi|[Xx]ung|[Tt]en)\}/.test(s))return s;const a=kAddr(sp,ls,o);
+function kSay(sp,ls,s,o){if(s==null)return s;s=String(s);if(!/\{(?:[Gg]oi|[Xx]ung|[Tt]en)\}/.test(s))return s;const a=(typeof window!=="undefined"&&window.kAddr||kAddr)(sp,ls,o);/* the exported core, so a later wrap (jnseq §5 pre-edict register) reaches every kSay line */
   return s.replace(/\{goi\}/g,a.goi).replace(/\{Goi\}/g,cap(a.goi)).replace(/\{xung\}/g,a.xung).replace(/\{Xung\}/g,cap(a.xung)).replace(/\{ten\}/g,a.ten).replace(/\{Ten\}/g,cap(a.ten))}
 /* ---- VOICE BY TÍNH TÌNH (owner 17/11 06:05Z): kTone(x) → the Tính tình nết of a person, or null (an unnamed servant).
    The Emperor / Thái hậu are mapped by BAL.voice.tone; a male-only nết by BAL.voice.tone.alias. Never draws a nết for a nameless literal. ---- */

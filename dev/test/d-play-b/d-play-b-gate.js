@@ -35,6 +35,18 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
   if(G.length<2)return Object.assign(R,{ok:false,why:'no girls '+G.length+' stage '+rankStage(S)});
   const peer=MUT?'':grSay(G[0],G[1]),me=grSay(G[0],S),up=grSay(S,S.emp);R.peer=peer;R.toMe=me;R.toEmp=up;R.stage=rankStage(S);
   R.ok=!/Vi thần|tiểu chủ|Tần thiếp/.test(peer+me)&&/^“(Muội|Ta) ra mắt (tỷ tỷ|muội muội)\.”$/.test(me)&&/^“Thần nữ /.test(up)}catch(e){R.ok=false;R.err=String(e)}return R},MUT));
+ /* D-PLAY-B-FIX (RV-D-29 FAIL 1): the ONE address core kAddr / kSay (every quote, jchat stage chatter) speaks the tú nữ register before the edict */
+ rows.push(await g.evaluate(MUT=>{const R={cell:'B27/B28 core kAddr/kSay + jchat line: tú nữ «thần nữ» to the top three, peers «muội/ta · tỷ tỷ/muội muội», no hidden rank in {goi}/{ten}'};try{
+  if(MUT){const k0=window.__kA0||(window.__kA0=window.kAddr);window.kAddr=function(){const a=k0.apply(this,arguments);return Object.assign({},a,{xung:"thần thiếp"})}}
+  const G=(S.selx2.girls||[]).filter(v=>v&&v!==S&&v.tuNu);if(G.length<2)return Object.assign(R,{ok:false,why:'girls'});const RK=RANKS.map(r=>r.n);const hasRk=x=>RK.some(n=>new RegExp('(^|[^\\p{L}])'+n+'($|[^\\p{L}])','u').test(String(x)));
+  const top=["emp","th","hh"].map(k=>kAddr(S,k).xung);R.top=top.join('/');R.say=kSay(S,"emp","{Xung} tạ ơn {goi}.");
+  const ab=kAddr(S,G[0]),ba=kAddr(G[0],S),gg=kAddr(G[0],G[1]);R.meToG=ab.xung+'·'+ab.goi+'·'+ab.ten;R.gToMe=ba.xung+'·'+ba.goi+'·'+ba.ten;R.gToG=gg.xung+'·'+gg.goi;
+  const em=kAddr("emp",S),th=kAddr("th",S),sv=kAddr({srv:"f"},S,{full:true}),sv2=kAddr({srv:"m"},G[0],{full:true});R.toMe=[em.goi,em.ten,th.goi,sv.goi,sv2.goi].join('/');
+  const L=[];(function w(x){if(typeof x==="string"){if(/\{(Xung|xung)\}/.test(x)&&/\{(goi|Goi)\}/.test(x))L.push(x)}else if(x&&typeof x==="object")for(const k in x)w(x[k])})(typeof CHAT_L!=="undefined"?CHAT_L:{});
+  const line=L[0]?kSay(G[0],G[1],L[0].replace(/^[AB]:\s*/,"")):"";R.chat=line.slice(0,160);
+  const peerOk=x=>/^(muội|ta)$/.test(x.xung)&&/^(tỷ tỷ|muội muội)$/.test(x.goi);
+  R.ok=top.every(x=>x==="thần nữ")&&R.say==="Thần nữ tạ ơn Hoàng thượng."&&peerOk(ab)&&peerOk(ba)&&peerOk(gg)&&ab.ten==="Tú nữ"&&ba.ten==="Tú nữ"
+   &&!hasRk(R.toMe)&&!/nương nương|ái phi/.test(R.toMe)&&!!line&&!/thần thiếp|tần thiếp|bổn cung/i.test(line)&&!hasRk(line.replace(/\b/g,''))}catch(e){R.ok=false;R.err=String(e)}return R},MUT));
  /* B16: an evening drama of the selection whose words call the girl «một vị tú nữ» — the plate (who) must not get her name (stage stays 1) */
  rows.push(await g.evaluate(()=>{const R={cell:'B16 a drama that calls the speaker «một vị tú nữ» does not teach her name (plate «Tú nữ ???», not her name)'};try{
   const Z=S.selx2;selxDay(1);Q.length=0;Z.home=(Z.rooms[0]||{}).so;Z.at=Z.home;Z.kh=BAL.time.khac;const G=Z.girls.filter(v=>k61St(v)<1).slice(0,3);if(G.length<2)return Object.assign(R,{ok:false,why:'girls'});
@@ -49,6 +61,12 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
  rows.push(await g.evaluate(()=>{const R={cell:'B52 her speech to a man whose name she does not know: role word («công công»), never «… ???»'};try{
   const t=S.court&&S.court.tq;if(!t)return Object.assign(R,{ok:false,why:'no tq'});delete S.known[kOf61(t)];const goi=kAddr(S,t).goi;R.goi=goi;
   const el=document.createElement('p');el.textContent=`“${k61Cap(goi)}, nô tỳ xin nộp lệ.”`;document.body.appendChild(el);R.ok=goi==='công công'&&!/\?\?\?/.test(el.textContent)}catch(e){R.ok=false;R.err=String(e)}return R}));
+ /* D-PLAY-B-FIX (RV-D-29 FAIL 2): every man of S.men she does not know is called by the ROLE she sees (k61Desc source), «công tử» only with no role */
+ rows.push(await g.evaluate(MUT=>{const R={cell:'B52 her speech to an unknown man of S.men: role word per role (vương gia, thái y, thị vệ, sứ thần, họa sư, nhạc sư), never a blanket «công tử»'};try{
+  S.men=S.men||[];const out={};let ok=true;for(const [role,w] of MROLES){let m=S.men.find(x=>x.role===role);if(!m){m={id:'m'+S.men.length,role,rw:w,name:role+' Thử '+S.men.length,age:30,alive:true,knowsMe:[]};S.men.push(m)}
+   delete S.known[kOf61(m)];const goi=MUT?"công tử":kAddr(S,m).goi;out[role]=goi+' | '+k61Desc(m);if(goi!==w||!k61Desc(m).includes(w))ok=false}
+  const n={id:'mx',role:'',rw:'',name:'Lạ Mặt',age:30,alive:true,knowsMe:[]};S.men.push(n);const g0=kAddr(S,n).goi;out.none=g0;if(g0!=="công tử")ok=false;S.men.pop();
+  R.out=out;R.ok=ok}catch(e){R.ok=false;R.err=String(e)}return R},MUT));
  /* B52 BÁO list: stranger chips as list items inside a sentence → «một vị <tước>» once the page pass runs */
  await fresh('thd');
  rows.push(await g.evaluate(async()=>{const R={cell:'B52 BÁO list «Vào hầu: X, Y.» of strangers: no «???» in the sentence (plate keeps it)'};try{

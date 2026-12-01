@@ -19,7 +19,13 @@ const ROOT=path.resolve(process.env.CTM_ROOT||process.argv[2]||path.join(__dirna
  const seen=[];const grab=async()=>seen.push(await g.evaluate(()=>(document.getElementById('modal')||document.body).innerText.replace(/\s+/g,' ').slice(0,600)));
  await sleep(900);await grab();
  for(let i=0;i<6;i++){const t=await tap(()=>[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&/Chạm để tiếp/.test(e.textContent||'')&&e.children.length<3}).pop()||null);if(!t)break;await grab()}
- const tapped=await tap(()=>{const M=document.getElementById('modal');return M&&[...M.querySelectorAll('button,.opt,.kopt,[data-i]')].find(e=>{const r=e.getBoundingClientRect();return r.width>40&&r.height>24&&/Tốn|khắc/.test(e.textContent||'')})||null});
+ /* D-PLAY-B-FIX (RV-D-29 note: iPad run missed the stance card 1 of 3): WAIT for the card — it slides in after the last bubble; tap only once its box is
+    visible AND still (two reads 250 ms apart agree), then confirm the tap took (the card left the page); up to 3 taps inside a 12 s window */
+ const STANCE=()=>{const M=document.getElementById('modal');return M&&!M.hidden&&[...M.querySelectorAll('button,.opt,.kopt,[data-i]')].find(e=>{const r=e.getBoundingClientRect();return r.width>40&&r.height>24&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(e).visibility!=='hidden'&&/Tốn|khắc/.test(e.textContent||'')})||null};
+ const box=async()=>{const h=await g.evaluateHandle(STANCE);const el=h.asElement();if(!el)return null;await el.scrollIntoViewIfNeeded().catch(()=>{});const bb=await el.boundingBox();return bb?{el,bb}:null};
+ let tapped=false;for(let i=0,taps=0;i<48&&!tapped&&taps<3;i++){const a=await box();if(!a){await sleep(250);continue}await sleep(250);const c=await box();
+  if(!c||Math.abs(c.bb.x-a.bb.x)>1||Math.abs(c.bb.y-a.bb.y)>1||Math.abs(c.bb.width-a.bb.width)>1){continue}
+  await p.touchscreen.tap(c.bb.x+c.bb.width/2,c.bb.y+c.bb.height/2);taps++;await sleep(700);tapped=!(await c.el.evaluate(e=>e.isConnected&&e.getBoundingClientRect().width>0).catch(()=>false))}
  await sleep(900);await grab();
  const leak=seen.join(' | ');const named=who.names.filter(n=>leak.includes(n));
  rows.push({cell:'B16 touch: evening drama bubbles + stance tapped',tappedStance:tapped,who:who.who,named,ok:tapped&&!named.length,sample:seen[0].slice(0,160)});
