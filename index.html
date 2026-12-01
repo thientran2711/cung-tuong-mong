@@ -34686,7 +34686,7 @@ function j70AO(v,k){const pv=J78.cardV;J78.cardV=v;try{const L=AOUT[k];return L?
 function j70Duc(){try{return typeof covDucOf==="function"?covDucOf("plot"):0}catch(e){return 0}}
 /* how the route's Bạc is paid: «now» (on the card's own cost), «take» (a servant of the target takes it: paid at once when she takes it),
    «win» (paid only once the deed lands: payW) */
-function j70PayK(P){const r=P.x.r;if(!r.bac||P.c.twin)return"";if(!payWin70(P.M,r))return"now";return r.acc==="tsv"?"take":"win"}
+function j70PayK(P){const r=P.x.r;if(!r.bac||P.c.twin)return"";if(!payWin70(P.M,r))return"now";if(r.acc==="tsv"&&!((P.v&&P.v.staff)||[]).some(s=>s&&s.spyFor!=="me"))return""/* D-CHAIN-4: no servant of hers to approach (newPlot70 tsv) → nobody takes the bạc, none is paid */;return r.acc==="tsv"?"take":"win"}
 const j70Cl=s=>String(s||"").replace(/,\s*/g," ").replace(/;\s*/g," ").trim();/* one kit piece: no «, » / «; » inside (the kit and the door split there) */
 function j70RouteN(P){const r=P.x.r;return P.c.twin?twinN(r.n.toLowerCase()):r.n.toLowerCase()}
 function j70Moment(P){return OPP70[P.M.opp[0]].n}
@@ -118949,7 +118949,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="8649e46c925d";window.CTM_BUILD=BUILD;
+const BUILD="91c1185f30d6";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};

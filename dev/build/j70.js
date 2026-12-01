@@ -327,7 +327,7 @@ function j70AO(v,k){const pv=J78.cardV;J78.cardV=v;try{const L=AOUT[k];return L?
 function j70Duc(){try{return typeof covDucOf==="function"?covDucOf("plot"):0}catch(e){return 0}}
 /* how the route's Bạc is paid: «now» (on the card's own cost), «take» (a servant of the target takes it: paid at once when she takes it),
    «win» (paid only once the deed lands: payW) */
-function j70PayK(P){const r=P.x.r;if(!r.bac||P.c.twin)return"";if(!payWin70(P.M,r))return"now";return r.acc==="tsv"?"take":"win"}
+function j70PayK(P){const r=P.x.r;if(!r.bac||P.c.twin)return"";if(!payWin70(P.M,r))return"now";if(r.acc==="tsv"&&!((P.v&&P.v.staff)||[]).some(s=>s&&s.spyFor!=="me"))return""/* D-CHAIN-4: no servant of hers to approach (newPlot70 tsv) → nobody takes the bạc, none is paid */;return r.acc==="tsv"?"take":"win"}
 const j70Cl=s=>String(s||"").replace(/,\s*/g," ").replace(/;\s*/g," ").trim();/* one kit piece: no «, » / «; » inside (the kit and the door split there) */
 function j70RouteN(P){const r=P.x.r;return P.c.twin?twinN(r.n.toLowerCase()):r.n.toLowerCase()}
 function j70Moment(P){return OPP70[P.M.opp[0]].n}
