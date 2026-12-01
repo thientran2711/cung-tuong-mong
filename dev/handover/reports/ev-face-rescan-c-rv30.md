@@ -83,3 +83,11 @@ one-core-guard **PASS** (fails 0, inline 2606 ≤ 3592). oldsave-r1 (LIVE 66db13
 Added the toil case: the plaque bins any o.kem under red Mất, gains too («nàng ta chuộng giản dị: quý ta +», jtoil toilRival) — same ask, tone per piece.
 ## Left as ordered
 OPEN (b) (sent «ngay» / «ta không được gì, cũng không mất gì» on a pending sent act) — LIVE mechanism, not this unit.
+
+## EV-FACE-C-FIX-2 addendum — merge-tree 4e9c963c × review/ev-face-rescan-e bccd3ecd (FOREMAN D FYI 18:17Z)
+`git merge-tree` 4e9c963c × bccd3ecd: **4 conflict hunks** (j70 ×3, jsgame ×1), as predicted; nothing else conflicts (jtamco / jcover / the gate merge clean). Resolved in a local merge commit (68c29b17, NOT pushed — push rights are -c only) with RV-D-28's rule `actCSee(k, actCAt(k,S,v))`:
+1. j70 «<act> ngay, không đợi thời cơ» (L330): -c's line kept, `const AC=(typeof actCSee==="function"?actCSee(k,actCAt(k,S,v)):actCAt(k,S,v))||{}` — her price against v (-e) + the sure Đức (-c); k row / x / sgLine all read AC (scripted check: the two sides differed only at those spots).
+2. j70 «Bày mưu: …» route card (L342): -e's card kept whole (incl. its «Bạc -P / Sức -s khi ra tay» strike piece and the twin), -c's `const dS=((actCSee(M.k,actCAt(M.k,S,v)))||{}).duc` line put before it and `c:Object.assign(<-e's c>, dS?{duc:dS}:{})`.
+3. j70 huydung button (L598): -e's line, `fmt(actCSee("huydung",actCAt("huydung",S,v)))`.
+4. jsgame sgJob J.cost / J.line (L243): -e's line, `fmt(actCSee(k,actCAt(k,S,v)))||"không tốn bạc"` (both).
+Gates on the merge (offline build): **rcv-sab-face RESULT PASS** (132 ok; roadpick 24 rows ok; Tát INFO known open) · **scheme-bac-face RESULT PASS** (rows 458, wrong 0, taps 96; surfaces j6 7 · j9 36 · sgpick 144 · sgJob.cost/line 72/72 · j70 route 82 · j70 ngay 45). The lander can redo the 4 hunks exactly as above.
