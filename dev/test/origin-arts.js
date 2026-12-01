@@ -25,7 +25,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
   /* 2 */
   const AK=ARTS.map(a=>a.k),VK=VIR.map(v=>v.k);o.bad=[];for(const k in T)for(const rd in T[k])for(const a in T[k][rd]){const v=T[k][rd][a];if(!(AK.includes(a)||VK.includes(a))||!(Number.isInteger(v)&&v>=1&&v<=5))o.bad.push(k+"/"+rd+"/"+a+"="+v)}
   o.oldArt=ORIGINS.filter(x=>x.art).map(x=>x.k).concat(Object.keys(ORIGIN_BR).filter(k=>ORIGIN_BR[k].art));
-  o.startSrc=/o\.art/.test(String(start));
+  o.startSrc=/o\.art/.test(String(start))||[...document.scripts].some(sc=>{const t=sc.text||'';for(const k of ['start=function','function start(']){let i=-1;while((i=t.indexOf(k,i+1))>=0)if(/o\.art/.test(t.slice(i,i+1500)))return true}return false})/* review/e2-staff-refill law 11: the wrapper chain, not only the outermost source (40 wrappers of start) */;
   /* 3 */
   const sig=R=>Object.keys(R).sort().map(a=>a+R[a]).join(",");const seen={};o.dup=[];o.nArts=[];
   for(const k of origins)for(const rd of keysOf(k)){const s=sig(T[k][rd]);if(seen[s])o.dup.push(seen[s]+"="+rd);seen[s]=rd;o.nArts.push(Object.keys(T[k][rd]).length)}

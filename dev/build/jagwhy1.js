@@ -56,7 +56,7 @@ npwReg("omen",{grp:"consort",who:()=>liveRivals(true),why(a,c){return npw1Best(a
 /* ---- G1 part 3: people who come to her door (j24 approachOne / approaches / servCauses / loans / the grudging servant). BAL.ag.why.ap ----
    apFriend  a consort who likes her (aff ≥ ap.fr, motiveOK visit): borrow when short of silver (bac < ap.poor), offer sisterhood when fond
              (aff ≥ ap.ally, no faction), bring a gift when fond (aff ≥ ap.gift), else chat · apTaunt a consort with a motive (provoke)
-   apSorry   a consort who wronged her and is not scheming (oán ≥ ap.sorry, not Xảo quyệt, not hating her) · empTea the Emperor (Sủng ≥ tea.minSung)
+   apSorry   a consort who wronged her and is not scheming (oán ≥ ap.sorry, not Xảo quyệt, not hating her) · empTea the Emperor (HT-SEEKS htsMiss ≥ BAL.htSeek.min)
    thCall    the Thái hậu when she favours her (Thái hậu ≥ netTh("th","quen")) · svAsk a loyal servant (lòng ≥ loy.mid) · maidWarn her loyal maid, about the
              most dangerous consort · manPoem a man with a pull toward her: tình ý, met her (m.seen), or a romantic nature · svDefect a maid unhappy with her mistress (lòng < loy.bad)
    repay     a debtor repays when she has the silver (bac ≥ ap.repay) · svSell a servant with a grudge sells news to the consort most set against her
@@ -67,7 +67,7 @@ const NPW1_APR={borrow:"túng bạc",ally:"muốn có chỗ dựa",gift:"quý ng
 npwReg("apFriend",{grp:"consort",who:()=>liveRivals(true).filter(v=>!v.confined),why(v){if(aff(v,S)<netTh(v,"quen")||!motiveOK(v,S,"visit").ok)return null;return {s:npwB().min+aff(v,S),t:S,r:NPW1_APR[npw1ApSub(v)]}}});
 npwReg("apTaunt",{grp:"consort",who:()=>liveRivals(true).filter(v=>!v.confined&&bandVT(v,S)>=1&&mockOK(v,S)/* rank respect */),why(v){return npw1Mot(v,S,"provoke")}});
 npwReg("apSorry",{grp:"consort",who:()=>liveRivals(true).filter(v=>!v.confined&&!hasT(v,"Xảo quyệt")),why(v){const A=npw1B("ap");const o=oan(v,S);if(o<netTh(v,"oan")||aff(v,S)<0)return null;return {s:npwB().min+o/2,t:S,r:"hối chuyện cũ"}}});
-npwReg("empTea",{grp:"emp",who:()=>{const VT=BAL.visit.tea;return S.emp&&S.sung>=VT.minSung&&!S.out&&!(window.agDOn&&agDOn())?[S.emp]:[]},why(){return {s:npwB().min+S.sung-BAL.visit.tea.minSung,t:S,r:"nhớ ngươi"}}});
+npwReg("empTea",{grp:"emp",who:()=>S.emp&&htsOk(S)&&!(window.agDOn&&agDOn())?[S.emp]:[],why(){return {s:npwB().min+htsMiss(S)-BAL.htSeek.min,t:S,r:"nhớ ngươi"}}});
 npwReg("thCall",{grp:"th",who:()=>!S.thDead&&S.th>=netTh("th","quen")?[NPW1_TH]:[],why(){return {s:npwB().min+S.th/npwB().div.thCall,t:S,r:"muốn có người hầu chuyện"}}});
 npwReg("svAsk",{grp:"srv",who:()=>(S.staff||[]).filter(s=>(s.loyal||0)>=BAL.loy.mid),why(s){return {s:npwB().min+((s.loyal||0)-BAL.loy.mid)/2,t:S,r:"nhà có việc ngặt"}}});
 npwReg("maidWarn",{grp:"srv",who:()=>S.maid&&S.maid.loyal>=BAL.loy.firm?[S.maid]:[],why(){let b=null,d=-1;for(const v of liveRivals(true)){const x=danger(v,S);if(bandCut(v,x)>=2&&x>d){d=x;b=v}}return b?{s:npwB().min+d,t:b,r:"thấy người bên ấy dò hỏi"}:null}});

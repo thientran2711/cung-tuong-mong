@@ -10,7 +10,8 @@
      C. every PALACE + EITHER key the old card offered is offered at her palace (door member / standalone act / same-name talk member)
      D. every PERSON + EITHER + personE key is offered on her pop-up where she is (when that place lets her in)
      E. a person who is NOT there is not actable face to face (her chest offers no PERSON key; no pop-up for her elsewhere)
-     F. the Emperor's pop-up = exactly the 6 moves (OD 00:54Z); the Thái hậu pop-up has «Dâng lễ vật»
+     F. the Emperor's pop-up = the 6 moves (OD 00:54Z); «Chặn ngự giá» only while ACT.road is live (jnf nfParked) — else it lives in the 10-s flip
+        choice only (OD L1479, MAIN 213 ruling B 30/11, E2-N2-NIGHT-2: no dead grey plaque); the Thái hậu pop-up has «Dâng lễ vật»
    usage: node dev/test/act-move-reach.js [index.html]      (default dev/index.html — run python3 dev/build/assemble.py first)  → exit 1 on any failure */
 const fs=require('fs'),path=require('path');const ROOT=path.resolve(__dirname,'../..');
 const {chromium}=require('playwright');
@@ -51,8 +52,9 @@ const RUN=String.raw`(()=>{window.__bot=1;const R={fail:[],n:{card:0,keys:0,pal:
     else{R.n.perSkip++;R.skip["denied@"+w]=(R.skip["denied@"+w]||0)+1}}}
   /* F: the Emperor + Thái hậu pop-ups (day only) */
   if(bu<3){S.where.emp="vuon";if(go("vuon")){let p=curPeople().find(x=>x.kind==="emp");if(!p){S.visit.people.push({kind:"emp",name:"Hoàng thượng",ini:"Đế",col:"#f0d070",info:""});p=curPeople()[curPeople().length-1]}
-    const A=talkOpts(p).filter(a=>a&&!a.k61).map(a=>T(a.n));R.n.emp++;const SIX=["Hầu chuyện","Hiến nghệ","Dâng lễ vật","Chặn ngự giá","Xin ân điển","Đút lót lật thẻ"];
-    if(A.length!==6||SIX.some(n=>!A.includes(n)))F(sc+"/"+bu+" Emperor pop-up ≠ 6 moves: "+A.join(" | "))}
+    const A=talkOpts(p).filter(a=>a&&!a.k61).map(a=>T(a.n));R.n.emp++;const road=typeof nfParked==="function"&&nfParked();const SIX=["Hầu chuyện","Hiến nghệ","Dâng lễ vật"].concat(road?["Chặn ngự giá"]:[]).concat(["Xin ân điển","Đút lót lật thẻ"]);
+    if(!road&&A.includes("Chặn ngự giá"))F(sc+"/"+bu+" Emperor pop-up shows «Chặn ngự giá» outside the parked room (dead button): "+A.join(" | "));
+    if(A.length<SIX.length-(road?1:0)||A.length>SIX.length||SIX.filter(n=>n!=="Chặn ngự giá").some(n=>!A.includes(n)))F(sc+"/"+bu+" Emperor pop-up ≠ the moves: "+A.join(" | "))}
    if(!S.thDead&&go("tn")){const p=curPeople().find(x=>x.kind==="th");if(p&&!talkOpts(p).some(a=>a&&a.n==="Dâng lễ vật"))F(sc+"/"+bu+" Thái hậu pop-up lacks Dâng lễ vật")}}}
  return R})()`;
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:755,height:1000},reducedMotion:'reduce',serviceWorkers:'block'});
