@@ -57,3 +57,29 @@ law 1: the same hook / svtEtq for her and every NPC (unchanged) ✓ · law 3: ev
 - S2 hidepreg (kq vua −4) and cylie / cyfake / cyforge deeds are written LATER (at discovery / month), not at a tap: no face to carry them; jcoopworld briberRes writes «sbribe» for her when the friend's servant answers (co-op).
 - S3 runAct's sent-servant confession side roll runs even when the act returned "" (see -c gate note).
 - S4 Dọa tố on the default road writes no «sthreat» deed (no evidence cap for it) — the master's tell / jcharge «mc» road may want it (law 6a); not changed.
+
+## RV-D-35 (reviewer for FOREMAN D) — review/ev-face-svt 86dd4501 — **FAIL 2** (+1 FOR MAIN, notes)
+PRIORITY #1 CHECK: OD L2383 / L2384 / L2394 (no-prewarn = the re-ask prompt only; Được / Mất / Kèm rows stay; L2384 text «consequences show after (e.g. bất kính)»), L2677 (Tốn exact, Được / Mất marks) | main 4af48caa: jcover deed hook (ducAdd cover.duc[tier], every deedAdd not in ownDuc), jtruth deedUndo (no Đức back), j83 illBuy (maid refusal returns before ducIllBuy, bạc refunded) | review/*: -c 4e9c963c actCSee / covDucSee + covWitOpts (witness faces), -b-rv31e 5579c62e, -e bccd3ecd, -c-rv32 aa1f478b (FOREMAN_D_STATUS) | claims: FOREMAN_D_STATUS «EV-FACE-SVT in flight».
+KIT CHECK: reuses kitParse / kaRows rows, markTxt (kèm = marks, tốn = exact), pvOan / pvQuy, balSg; no kit part added (dev/kit/KIT_CHECKLIST.md). kit-std-scan REPORT_ONLY Fold + iPad: branch PASS = LIVE PASS.
+
+### Gates (rebuilt offline, CTM_IMG_BASE="")
+- deed-duc-face: branch Fold PASS, iPad PASS · LIVE 4af48caa Fold **FAIL 15** (gate copied onto LIVE).
+- My mutations (built page): M-a jpet «Nhận» face without covDeedT → FAIL 1 (R8) · M-b covDeedSee drops `own` → FAIL 1 (R6) · M-c ILL_NO=1 removed → FAIL 1 (R12). All caught.
+- one-core-guard PASS (fails 0, inline 2607 ≤ 3592; LIVE same) · oldsave-r1 (LIVE build → branch, 3 sizes) **16 / 16** · kit-std-scan PASS ≤ LIVE · 0 page errors · 0 deletions (15 files +180 / −22).
+
+### The two mechanics changes (law 16 check) — both OK, real LIVE bugs
+- (a) deedUndo gives back the hook's Đức: the cover rule is «Đức on every deed written»; when the wrapper removes the deed because the act did not run, LIVE kept the Đức with **no deed in the ledger**. Probe on LIVE 4af48caa (fresh life): bribeServ / threatServ / plantServ returning "" → Đức −2, deeds +0; runAct(S,v,"plant") with no item, lose roll → Đức −4, deeds +0; NPC illBuy thaiy / cho / ally with 0 bạc → NPC Đức −2, deeds +0. Branch: all 0. Not a balance change: the Đức follows the deed it belongs to. OK.
+- (b) illBuy refused by the maid: LIVE refunds the bạc, says «việc không thành» and returns BEFORE the road's own ducIllBuy — yet the wrapper kept the deed «lén mua <món>» (a purchase that never happened = false evidence, law 6a) and the hook −2. Branch removes both. OK.
+
+### FAIL items
+1. **Law 11 / 3 / 6 — «Xin đồ cấm của đồng minh» (j83 illAsk «ally», j83.js:273) is a missed family member.** illBuy(S,"ally",k,v) goes through the same jtruth illbuy wrapper: deed «lén mua …» + hook **Đức −2 on every try** (probe, LIVE 8/8 and branch 8/8 taps), and the face prints no Đức. It also keeps the deed + Đức when the ally answers «khéo từ chối, không đưa đồ cấm cho ngươi» (nothing obtained) — the same case as the maid refusal you fixed with ILL_NO. Fix: put the deed Đức on that face (covDeedX / tốn), and decide the refusal the same way as (b) (or, if asking is the wrong, the deed text must not say «lén mua»); add a gate row (ally gives / refuses).
+2. **OD L2677 «tốn gì vẫn ghi rõ» — the SURE deed Đức sits in «kèm» on 4 faces, so the kit draws it as marks.** j22 «Liếc mắt đưa tình» (kèm: Đức −8 → drawn «Đức −−−»), j70 «Bày mưu» (kèm: Đức −2), j83 illAsk ×2 (kèm: Đức −5 → drawn «Đức −−»; kitParse probe). The tap takes it every time (your own jcover comment: «so it stands in the tốn row»; -c actCSee puts the same deed Đức in Tốn; your other 6 roads use tốn → drawn exact «Đức 2»). Move these to tốn (exact; illbuy = own + hook sum), and make the gate assert the DRAWN row (kitParse: Tốn), not only the raw string.
+
+### FOR MAIN (question, not a FAIL)
+- The new «kèm: <chủ> đứng ngay đó, chưa chào là bất kính: … quý ta −, … oán ta +» on «Hỏi chuyện» / j42 is a pre-tap bất kính line. Owner ~08:40Z (L2394) allows «được mất rồi kèm dòng gợi ý»; but the canon row L2384 still says «Consequences of a choice show after it (e.g. bất kính)» and L2386 «No pre-warning: effects show only after». MAIN to confirm the Kèm piece is wanted (law 3) — if not, drop svtEtqX from the faces (svtEtqN one-source stays).
+
+### Notes for the foreman / lander
+- N1 restack: `git merge origin/review/ev-face-rescan-b-rv31e` → conflicts j10 / j15 / j70 / jsgame → `git checkout --theirs` + `python3 dev/tools/ev-face-svt-restack.py 86dd4501 <files>` → RESTACK OK; pushed **review/ev-face-svt-rv35 e778897d** (= 86dd4501 + 5579c62e; diff vs 5579c62e = exactly the 15 files +180 / −22). Rebuilt: deed-duc-face Fold PASS + iPad PASS, tell-face PASS, one-core PASS. (Carries FAIL 1–2: the fix must be restacked again.)
+- N2 -c rcv-sab-face D «plant» row: confirmed — the gate calls `runAct(S,v,k)` with no item (lines 35 / 65); LIVE probe above: no-item plant on a lose roll = Đức −4 with 0 deeds (the LIVE bug this branch fixes). After both land the row must pass an item index.
+- N3 law 4 after -c lands: -c covDucSee(k) and this covDeedN(k) compute the same number → make covDucSee = DEEDW[k] ? covDeedN(k) : 0. -c covWitOpts (witness Nhẹ / Vừa / Nặng) reads covB().duc directly, unclamped (Đức 0 → face «Đức −2», real 0) → covDeedX there.
+- Real taps: on a fresh offline life the Cung nhân pager lists no other-palace servant (PG.staff 0–40: no «Mua chuộc» button), so **no finger tap to the result card** (said plainly); faces checked via the real handler functions in deed-duc-face + kitParse drawn rows (Fold 755x1000, iPad 1180x820). Shots: scratch only, deleted.
