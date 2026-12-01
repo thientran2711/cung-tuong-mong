@@ -50,7 +50,7 @@ AA.surfaces=()=>{const L=[{id:"act",tab:"act"}];
 AA.show=(sf)=>{tab=sf.tab;if(sf.pg)PG[sf.pg[0]]=sf.pg[1];if(sf.place){try{if(sf.place==="home")goTo("home");else{const w=S.where||{};goTo(sf.place)}}catch(e){}}AA.hide();render();if(sf.pop!=null){popIdx=sf.pop;render()}};
 AA.btns=(sf)=>{if(sf.pop!=null)return popBtns();if(sf.place)return[];return panelBtns()};
 /* card rows as the kit shows them */
-const rowsOf=b=>{const r={};for(const k of ["why","ton","duoc","mat","kem","note"]){const e=b.querySelector(".kr-"+k+" .krv");if(e)r[k]=[...e.querySelectorAll(".ef,.kwhy,.kitem")].map(T).filter(Boolean);if(e&&(!r[k]||!r[k].length))r[k]=[T(e)]}
+const rowsOf=b=>{const r={};for(const k of ["why","ton","duoc","thanh","bai","mat","kem","note"]){const e=b.querySelector(".kr-"+k+" .krv");if(e)r[k]=[...e.querySelectorAll(".ef,.kwhy,.kitem")].map(T).filter(Boolean);if(e&&(!r[k]||!r[k].length))r[k]=[T(e)]}
  const od=b.querySelector(".kodm");r.odds=od?(od.getAttribute("title")||T(od)).replace(/ —.*$/,""):"";r.name=T(b.querySelector(".kan"))||T(b).slice(0,60);r.dis=b.disabled||b.classList.contains("kdis");r.text=T(b).slice(0,400);r.kneed=b.dataset.kneed||"";return r};
 AA.rowsOf=rowsOf;
 const resultNow=()=>{const t=document.getElementById("rtoast");const m=document.getElementById("modal");const lr=window.kaLastResult||null;
