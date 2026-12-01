@@ -1207,3 +1207,4 @@ EV-FACE-B-FIX (RV-D-25 FAIL 2: oán on the tell piece + whole «refused servant 
 RV-D-29 (review review/d-play-b b623b255) | reports/d-play-b-rv29.md | session_01964izDRnJ2PhgCZojWqEF5 (opus, Foreman D c5) | RUNNING | 01/12 17:30Z
 - (01/12 17:33Z) CLAIM E2: RV-E2-60 (review review/e2-summons 059fc986) | reports/e2-summons-rv-e2.md | session_01DgYSWmkG1ppzPi2Z5kCrCw (opus, Foreman E2 root-c1) | RUNNING. E2-SUMMONS session_01DgYSWkTfLvtcyqFuMozaUa DONE RV READY / ARCHIVED.
 EV-FACE-B-FIX-2 (RV-D-25 r2 FAIL 2: j15 Dọa tố guard; Mua chuộc oán preview) | review/ev-face-rescan-b | session_01964izDzcjuFEkjs4wTC5uR (opus, Foreman D c5) | RUNNING | 01/12 17:35Z
+RV-D-30 (re-review review/ev-face-rescan-c c3bbfd36) | reports/ev-face-rescan-c-rv30.md | session_01964izDM5m7wtThbE8HkmaR (opus, Foreman D c5) | RUNNING | 01/12 17:35Z
