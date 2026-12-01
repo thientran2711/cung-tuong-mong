@@ -7,6 +7,7 @@
      M2 turned card rect ∩ every visible person NAME rect = 0   (faces row figcaption, two-box talk labels .ktalk-who, figure tags)
      M3 every speaker face that the frame shows BEFORE the lift is still shown while the card is up (no «steps aside»)
      M4 the turned card stays inside the screen and keeps its ✓ (an enabled card)
+     M6 every standing figure on screen (.kstg-fig img, img.kscn-fig) has its picture: no empty src, no broken image (B-RV-9 REVIEW 6; the kit silhouette at worst)
      M5 turned card rect ∩ the words of every visible two-box talk speech line AND every visible event-stage story box line = 0 (MAIN 219 LOOK 07:55Z: faces, names AND speech stay visible; r4 B-RV-8 REVIEW 18)
    usage: node dev/test/kit-flip-move.js <index.html> [out.json]   (ONLY=<pid regex>, SHOTS=<dir outside git>, DSF=2 for shots a person sees, SCAN_ONLY=1 = counts only, exit 0). Must FAIL on c19d41e5. */
 const {chromium}=require('./lib/dlgs-off').pw('off');const fs=require('fs');const [,,SRC,OUT]=process.argv;const SZ=process.env.SZ?JSON.parse(process.env.SZ):[[755,1000],[1180,820]];
@@ -41,9 +42,9 @@ const MEASURE=`(()=>{const vis=e=>{if(!e||!e.getClientRects().length)return fals
    await p.waitForFunction(()=>[...document.images].filter(i=>i.getClientRects().length).every(i=>i.complete),null,{timeout:4000}).catch(()=>{});
    const pre=await p.evaluate(MEASURE);
    await p.evaluate(()=>{const g=document.querySelector('#modal .opts.khand');const c=[...g.querySelectorAll(':scope>button.kopt')].find(x=>!x.disabled&&x.getClientRects().length);kitHandLift(c)});await p.waitForTimeout(900);
-   const a=await p.evaluate(MEASURE);const m=await p.evaluate(()=>(Q[0]&&(Q[0].pid||Q[0].t))||'');
+   const a=await p.evaluate(MEASURE);const m=await p.evaluate(()=>(Q[0]&&(Q[0].pid||Q[0].t))||'');const nofig=await p.evaluate(()=>[...document.querySelectorAll('img.kscn-fig,.kstg-fig>img')].filter(i=>{if(!i.getClientRects().length)return false;const cs=getComputedStyle(i);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return false;for(let e=i.parentElement;e&&e!==document.body;e=e.parentElement){const c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.05)return false}return !i.getAttribute('src')||(i.complete&&!i.naturalWidth)}).map(i=>(i.className||'')+' '+(i.getAttribute('src')||'(empty src)').slice(-50)));/* M6 (B-RV-9 REVIEW 6): every standing figure on screen has its picture (the kit silhouette at worst) — an empty / broken <img> draws a thin outlined frame and the keep-clear measures no head */
    const lost=pre.faces.filter(f=>f.k==='face'||f.k==='fig').filter(f=>!a.faces.some(g=>g.k===f.k&&g.w===f.w));const lostN=pre.names.filter(n=>!a.names.some(g=>g.k===n.k&&g.w===n.w));
-   const o={name,dev,pid:String(m).slice(0,40),P:a.P,nFace:a.faces.length,nName:a.names.length,M1:a.hitF.length,M2:a.hitN.length,M3:lost.length+lostN.length,M4:a.P&&a.inView&&a.tick?0:1,M5:a.hitS.length,bad:[]};a.hitS.forEach(f=>o.bad.push(`M5 card over the speech «${f.w}» ${JSON.stringify([f.l,f.t,f.r,f.b])}`));
+   const o={name,dev,pid:String(m).slice(0,40),P:a.P,nFace:a.faces.length,nName:a.names.length,M1:a.hitF.length,M2:a.hitN.length,M3:lost.length+lostN.length,M4:a.P&&a.inView&&a.tick?0:1,M5:a.hitS.length,M6:nofig.length,bad:[]};nofig.forEach(f=>o.bad.push(`M6 standing figure without its picture: ${f}`));a.hitS.forEach(f=>o.bad.push(`M5 card over the speech «${f.w}» ${JSON.stringify([f.l,f.t,f.r,f.b])}`));
    a.hitF.forEach(f=>o.bad.push(`M1 card ${JSON.stringify(a.P)} over ${f.k} ${f.w} ${JSON.stringify([f.l,f.t,f.r,f.b])}`));a.hitN.forEach(f=>o.bad.push(`M2 card over ${f.k} «${f.w}» ${JSON.stringify([f.l,f.t,f.r,f.b])}`));lost.forEach(f=>o.bad.push(`M3 face gone while the card is up: ${f.k} ${f.w}`));lostN.forEach(f=>o.bad.push(`M3 name gone while the card is up: ${f.k} «${f.w}»`));if(o.M4)o.bad.push(`M4 card ${JSON.stringify(a.P)} inView ${a.inView} tick ${a.tick}`);
    ALL.push(o);if(process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await p.screenshot({path:process.env.SHOTS+'/'+dev+'-'+name.replace(/[^\w]+/g,'_')+'.png'})}
    await p.evaluate(()=>{try{const g=document.querySelector('#modal .opts.khand');if(g)kitHandDrop(g,false)}catch(e){}})};
@@ -66,7 +67,7 @@ const MEASURE=`(()=>{const vis=e=>{if(!e||!e.getClientRects().length)return fals
    if(mid){for(let k=0;k<24;k++){const e=await p.evaluate(()=>{const L=document.querySelector('.kscn');return !!(L&&L.__ktalk&&L.__ktalk.ended)});if(e)break;await p.touchscreen.tap(mid[0],mid[1]);await p.waitForTimeout(350)}await p.touchscreen.tap(mid[0],mid[1]);await p.waitForTimeout(2600);await probe('talk-held')}
    await p.evaluate(()=>{try{while(Q.length){const n=Q.length;closeModal();if(Q.length>=n)break}}catch(e){}Q.length=0;document.getElementById('modal').hidden=true})}
   await ctx.close()}
- await b.close();const T={};for(const o of ALL){const t=T[o.dev]||(T[o.dev]={hosts:0,faces:0,names:0,M1:0,M2:0,M3:0,M4:0,M5:0});t.hosts++;t.faces+=o.nFace;t.names+=o.nName;for(const k of ['M1','M2','M3','M4','M5'])t[k]+=o[k]?1:0}
+ await b.close();const T={};for(const o of ALL){const t=T[o.dev]||(T[o.dev]={hosts:0,faces:0,names:0,M1:0,M2:0,M3:0,M4:0,M5:0,M6:0});t.hosts++;t.faces+=o.nFace;t.names+=o.nName;for(const k of ['M1','M2','M3','M4','M5','M6'])t[k]+=o[k]?1:0}
  for(const o of ALL)for(const x of o.bad)console.log(o.dev.padEnd(5),o.name.padEnd(28),x);
  for(const [k,t] of Object.entries(T))console.log('SUMMARY',k,JSON.stringify(t));if(OUT)fs.writeFileSync(OUT,JSON.stringify(ALL,null,1));
- const fail=!ALL.length||Object.values(T).some(t=>t.M1||t.M2||t.M3||t.M4||t.M5);console.log(fail?'FAIL':'ALL PASS');process.exit(fail&&!process.env.SCAN_ONLY?1:0)})();
+ const fail=!ALL.length||Object.values(T).some(t=>t.M1||t.M2||t.M3||t.M4||t.M5||t.M6);console.log(fail?'FAIL':'ALL PASS');process.exit(fail&&!process.env.SCAN_ONLY?1:0)})();

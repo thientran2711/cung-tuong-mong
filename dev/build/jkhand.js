@@ -211,6 +211,9 @@ function kitHandBigGo(b,z,back,done){try{const fl=z.querySelector(":scope>.khfl"
  z.style.transformOrigin="50% 50%";const ms=back?K.backMs:K.ms,ez="cubic-bezier(.3,.7,.3,1)";const a=z.animate(back?[{transform:"none"},{transform:from}]:[{transform:from},{transform:"none"}],{duration:ms,easing:ez,fill:back?"forwards":"none"});
  if(fl)fl.animate(back?[{transform:"rotateY(180deg)"},{transform:"rotateY(0deg)"}]:[{transform:"rotateY(0deg)"},{transform:"rotateY(180deg)"}],{duration:ms,easing:ez,fill:back?"forwards":"none"});
  if(done)a.onfinish=done}catch(e){if(done)done()}}
+/* r5 (B-RV-9 REVIEW 6): place every turned card on screen again (a late figure / face moved what it must keep clear of, §101.10b) — no new motion, same card */
+function kitHandReplate(){try{document.querySelectorAll(".dlg>.khplate:not([hidden]),.khost>.khplate:not([hidden])").forEach(z=>{const b=z.__khFor;if(b&&b.isConnected&&b.classList.contains("klift")&&typeof kitHandPlate==="function")kitHandPlate(b)})}catch(e){}}
+window.kitHandReplate=kitHandReplate;
 function kitHandPlate(b){try{const g=b.parentElement,dl=g&&g.closest(".dlg,.khost");if(!dl)return;let z=dl.querySelector(":scope>.khplate");if(!z){z=document.createElement("div");z.className="khplate khbig";z.setAttribute("role","status");dl.appendChild(z)}
  let v=dl.querySelector(":scope>.khveil");if(!v){v=document.createElement("div");v.className="khveil";dl.insertBefore(v,z)}v.hidden=false;
  const fresh=z.hidden||z.__khFor!==b;if(fresh){z.getAnimations&&z.getAnimations().forEach(a=>a.cancel());kitHandBigBuild(b,z)}z.hidden=false;

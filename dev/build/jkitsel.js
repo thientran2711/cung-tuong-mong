@@ -77,13 +77,13 @@ const kitScene={
     L.figs.forEach((f,i)=>f.animate([{transform:"translateX(-60px)",opacity:0},{transform:"none",opacity:1}],{duration:520,delay:D+180+i*150,easing:"cubic-bezier(.2,.8,.3,1)",fill:"both"}));
     L.boxes.forEach((b,i)=>b.animate([{transform:"translateX(40px)",opacity:0},{transform:"none",opacity:1}],{duration:360,delay:D+620+i*260,easing:"ease-out",fill:"both"}));return D},
    close:cb=>kitScene.close(false,cb)};kitScene.cur=S0;return S0},
- async fig(L,src,{cx,top=0,fh,z=2}={}){if(src&&typeof src==="object"){try{src=figFor(src)}catch(e){src=""}}const im=new Image();im.className="kscn-fig";im.crossOrigin="anonymous";im.alt="";im.src=src;
+ async fig(L,src,{cx,top=0,fh,z=2}={}){if(src&&typeof src==="object"){const p0=src;try{src=figFor(p0)}catch(e){src=""}if(!src){try{src=typeof kitFigOf==="function"?kitFigOf(p0)||"":""}catch(e){src=""}}/* r5 (B-RV-9 REVIEW 6, law 9): a person whose looks have no own figure (figFor "" — seen for HER in some lives) takes the kit figure fallback (kitFigOf: the kit silhouette), never an empty src (an empty <img> drew a thin outlined frame and no head was kept clear) */}const im=new Image();im.className="kscn-fig";im.crossOrigin="anonymous";im.alt="";im.src=src;
   /* WHITE-VEIL-2 (KIT §97.4, owner 29/11 «màn hình trắng»): the scene NEVER waits for its figure. It stands AT ONCE on its kit ground (silhouette ratio, kitFigLate), the
      picture fades in when decoded; on load it is re-laid with its own ratio + painted box before it shows (a figure moved meanwhile, e.g. selxMove, keeps its height + centre) */
   const E=KIT_SCN.edge,w=L.g.w;let mine="";
   const lay=G=>{const fw=fh*G.ar;im.ob=G.ob;let x=cx-fw/2;const l=x+G.ob.l*fw,r=x+G.ob.r*fw;if(l<E)x+=E-l;else if(r>w-E)x-=r-(w-E);
    let y=top;const tt=y+G.ob.t*fh;if(tt<E&&top<=E)y+=E-tt;im.style.height=fh+"px";im.style.width=fw+"px";im.style.top=y+"px";im.style.left=x+"px";im.style.zIndex=z;mine=[im.style.left,im.style.top,im.style.height].join()};
-  const G0=typeof kitFigLate==="function"?kitFigLate(im,G=>{if(!im.isConnected)return;if([im.style.left,im.style.top,im.style.height].join()===mine)return lay(G);
+  const G0=typeof kitFigLate==="function"?kitFigLate(im,G=>{if(!im.isConnected)return;/* r5 (B-RV-9 REVIEW 6, §101.10b): a figure that arrives late moves its head band — a turned card already up is placed again clear of it */setTimeout(()=>{try{if(typeof kitHandReplate==="function")kitHandReplate()}catch(e){}},0);if([im.style.left,im.style.top,im.style.height].join()===mine)return lay(G);
    const h=parseFloat(im.style.height)||fh,w0=parseFloat(im.style.width)||0,c=(parseFloat(im.style.left)||0)+w0/2,nw=h*G.ar;im.ob=G.ob;im.style.width=nw+"px";im.style.left=(c-nw/2)+"px"}):{ar:im.naturalWidth?im.naturalWidth/Math.max(1,im.naturalHeight):730/1350,ob:{l:0,r:1,t:0,b:1}};
   lay(G0);L.appendChild(im);L.figs.push(im);return im},
  /* A1 geometry: {msgr: person|src|null, me: person|src, story:[nodes], storyTitle, choice:[nodes] (one .opts), choiceTitle, kind, seal} */
