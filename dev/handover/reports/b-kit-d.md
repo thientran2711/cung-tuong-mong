@@ -44,3 +44,27 @@ Shots: img/_review/kit-d-focus/lifttop-before-fold.png (d-focus-gm-b: plaque top
 ## Perf (FOREMAN B 14:54Z ask: profile + interleaved A/B ≥7+7 vs LIVE 2d997dfd)
 - Per-call profile, 6 buổi iPad (wrapped globals): markTxt ≈ 2.2–3.3 k calls ≈ 7–14 ms on BOTH builds; kitLineRange / kitFaceOf / kitHint / kitEvN / kitPlaqueBreak 0 calls in a buổi (they run on a face / plaque paint only); liftFrame runs only on lift / drop / a real height change (ResizeObserver per lifted plaque, disconnected on drop).
 - `node dev/measure/kit-d-focus-ab7.js <LIVE> <branch>` (7+7 interleaved, same seed per pair, CPU x4): wall median LIVE 8808 ms vs branch 8518 ms; TaskDuration median LIVE 10743 ms vs branch 10669 ms → no regression (QC-3's +36 % buổi was random-life noise; dev/measure/buoi-replay-ab.js needs the built site #krotf, not runnable on a dev/ tree here).
+
+## JOBS 6–8 (FOREMAN B 15:42Z; D KIT REQUESTS K-HINT-WINLOSS, K-TON-REL-2, K-HINT-NGAY) — branch review/kit-hint-winloss on the union review/kit-d-road-union-rv9 ec454906
+PRIORITY #1 CHECK: KIT_REQUESTS on review/ev-face-rescan 2e5931c1 + review/ev-face-rescan-rv23 be480ae9 (3 OPEN rows) | main jk2b kitHint ~L398, jopic kitOptFinal hint branch, j63 kaRows tốn cont rule, jdoor doorHint | union ec454906 (my kit-d-focus + B-RV-9 road reader) | claims: none other.
+KIT CHECK: reuses kitHint / kitHintSign / kitHintPhrase / kitNamedW / kitMk (jk2b), kitOptFinal rows + kaRows block a «Được ngay» (.kr-duoc.kb-a), K-WIN-PAY «khi thành» wording, ARTS (one list), BAL.mark.cut.
+| job | fix (one reader each) |
+|---|---|
+| 6 K-HINT-WINLOSS (a) | kitHint: a loss inside «thành:» on a rolled card → «khi thành: …» clause → jopic: red «X khi thành» piece in the Thành row |
+| 6 (b) | kitHintSign: a piece that moves 0 → sign 0 (gone); jdoor doorHint fallback drops a 0 piece too |
+| 6 (c) | KIT_ART_RE from j1 ARTS (Cầm, Kỳ, Thi, Họa, Vũ, Y thuật) → T-table + mark group BAL.mark.cut.big.art 2 |
+| 6 (d) | a clause «chàng …» → kitNamedW (his words, marks), never her «Tài +» |
+| 6 extra | K-EVID-EXACT reads a named proof «chứng cứ Lý Nhu +1» (face «Chứng cứ +1») |
+| 7 K-TON-REL-2 | j63 kaRows: a liking price after a stat in the same «tốn:» stays in Tốn (was Kèm marks) |
+| 8 K-HINT-NGAY | kitHint: «được ngay:» on a rolled card → own clause → jopic «Được ngay» row (Tốn · Được ngay · Thành · Bại); sure card unchanged |
+Scan `node dev/test/kit-hint-winloss.js <url>` (AOUT + talk + door members + every road option + request samples + real card faces; Fold + iPad; F1–F6 + F2h): LIVE 2d997dfd FAIL 861/861 (every family bites = mutation check) → branch ALL PASS 783–867 (random lives).
+Regression gates LIVE → branch: door-row-hint PASS → PASS ×3 (after the jdoor 0-piece fix; before it 2/3 BAD «Danh 0»); kit-hint-road PASS → PASS; kit-hint-road-nghi FAIL 66360 → PASS (union); kit-kem-row PASS → PASS; kit-win-pay PASS → PASS; kit-tier-rows PASS → PASS (one assertion rewritten in place for K-EVID-EXACT: the holder phrase keeps its count — canon overwrite of the D ruling); kit-faces-opts FAIL 34/36 = LIVE (same), kit-opt-kem FAIL = LIVE (same), kit-face-r3 FAIL = LIVE (same) → pre-existing, not touched. kit-std-scan PASS, one-core-guard PASS, one-core-khac PASS.
+Shots: img/_review/kit-hint-winloss/hw-{before,after}-{tungtin,offbac,tonrel}-{fold,ipad}.png (looked: «thiện cảm − khi thành» red in Thành; «Được ngay Bạc ++» own row; Tốn «Danh 2 · Thái hậu → ta: thiện cảm 3», no Kèm).
+
+## HANDOVER (B-KIT-D, depth 6, START_CTX ~3 %, now ≈ 40 % — roll line 43 %)
+State 01/12 ~17:45Z:
+- review/kit-d-focus 35d453c4 / dc228e90 (jobs 1–5): keeper 13 OK jobs 1–4 (bdbffedb); job 5 K-LIFT-TOP keeper 14 OK pending; QC-3 re-run pending (G1 one-core-khac fixed, G4 next-dead flake, perf A/B 7+7 no regression). B-RV-9 folded it into review/kit-d-road-union-rv9 ec454906 (one road reader). Lands via that union.
+- review/kit-hint-winloss 112ac6ad (jobs 6–8, on ec454906): keeper 14 OK + B-QC-3 quickcheck asked 17:40Z. Next: on both OKs → send «★ KIT READY FOR FOREMAN D» (FOREMAN_D_STATUS line; FOREMAN D c5 is cross-account, no send_message) + RV READY to B-RV-9 session_01N1tNP5ZmHyApzA9Y3vaRYq with the gate list above and the perf numbers.
+- Worktrees: /home/user/wt/kith (review/kit-hint-winloss), /home/user/wt/kitd (review/kit-d-focus), /home/user/wt/kitd0 (LIVE build), /home/user/wt/kitdm (D branch scratch, dev/index-dk.html untracked), /home/user/wt/kitd-ho (handover branch). Servers: srv.py (charset utf-8) on 8731 kitd, 8732 kitd0, 8733 kitdm, 8734 kith (scripts in /home/user/wt/kitd-shots).
+- Scans owned: dev/test/kit-evid-exact.js, kit-tier-range-dup.js, kit-plaque-toncut.js (TALL=1 mode), kit-hint-winloss.js; dev/measure/kit-d-focus-ab7.js.
+- Pre-existing FAILs equal on LIVE (not mine): kit-faces-opts 34/36, kit-opt-kem (Sủng shown ≠ applied), kit-face-r3.
