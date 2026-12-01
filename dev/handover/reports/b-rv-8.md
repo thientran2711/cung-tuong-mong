@@ -50,4 +50,6 @@ Merged on LIVE 59bfd421 (local review/kit-ton-rel-rv8 0ba8cc11; only built files
 | kit-tier-rows Fold | — | ALL PASS |
 | opt-loss-ton (Fold + iPad) | FAIL (PEND plantsv «Được: không») | PASS (loss in Tốn 462/462 iPad, 0 «Tốn: không» with a certain loss) |
 | kit-face-r3 | iPad C2 1 (giu) | iPad C2 2 (giu + phoenix); phoenix alone rerun ALL PASS → flake; giu = LIVE |
-quickcheck.sh --runs 7 on 0ba8cc11 vs LIVE 59bfd421: (running)
+quickcheck.sh --runs 7 on 0ba8cc11 vs LIVE 59bfd421 (alone): QUICKCHECK PASS · CORE GATES PASS (18 hooks, 1727 s) · open 2507 ms · old save ok · render 289/261, tab 502/472, buổi 2120/2065, tasks>200 32/32.
+Laws: 3 (what she pays is clear before the tap) · OD L2678 Tốn exact · 7 (VANPHONG relation form) · 11 (c · fx · ton · «tốn:» relation family) · 4 (prints the option's own number).
+### VERDICT: ★ PASS — LAND READY review/kit-ton-rel c6444161 (my merge on LIVE 59bfd421 = review/kit-ton-rel-rv8 0ba8cc11; touches a different jk2b function from kit-hint-all → union = CHANGE.txt + built files only).
