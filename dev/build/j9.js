@@ -152,7 +152,7 @@ function topicOpts(v){const f=chatF(v),g=n=>Math.max(1,Math.round(n*f)),third=li
  const same=sameHouse(S,v);
  /* AG-ALL-2e: the four talk topics are built ONCE by P3T.<k>(speaker, listener) (jagacts3) — her talk and an NPC↔NPC talk run the same card */
  const TK=BAL.talk;A.push(P3T.health(S,v));A.push(P3T.praise(S,v));if(third&&aff(v,third)<0)A.push(P3T.gossip(S,v,third));/* E-GAIN3-LIVE law 3 + law 1: offered only when the listener dislikes the one talked of (the NPC speaker's gate, jagacts3 cx3 talkGossip); else it was cost-only («nàng quý ngươi −», may be told on) and the one-tap «Trò chuyện» door showed that loss as Được */A.push(P3T.secret(S,v));
- A.push({n:"Nhờ giúp đỡ",o:100,inner:1,x:typeof rcvWord==="function"?`${rcvWord(v,S)} · nàng có thể giúp hết lòng, làm qua loa, từ chối, hoặc đem chuyện đi mách`:"",run:()=>{chatMark(v);return helpAsk(S,v).r}});
+ A.push({n:"Nhờ giúp đỡ",o:100,inner:1,x:typeof rcvWord==="function"?rcvSabAdd(`${rcvWord(v,S)} · nàng có thể giúp hết lòng, làm qua loa, từ chối, hoặc đem chuyện đi mách`,v):""/* EV-FACE-RESCAN-3: the «mách» Danh piece */,run:()=>{chatMark(v);return helpAsk(S,v).r}});
  const foe=liveRivals(true).filter(x=>x!==v&&oan(x,v)>=netTh(x,"act"))[0];
  A.push({n:"Cảnh báo nàng",o:100,x:foe?`có kẻ đang oán nàng: nàng ${pvQuy(v,g(TK.warn.hit),"quý ngươi")}`:`không có căn cứ: nàng quý ngươi ${affSg(v,S,-TK.warn.miss)}`,run:()=>{chatMark(v);if(foe){const d=affGot(v,S,()=>affAdd(v,S,g(TK.warn.hit)));oanAdd(v,foe,TK.warn.oan);return `Ngươi nhắc ${v.name} coi chừng ${foe.name}. Nàng quý ngươi ${affTxt(d)}.`}const d=affGot(v,S,()=>affAdd(v,S,-TK.warn.miss));return `${v.name} nghi ngươi gây chia rẽ. Nàng quý ngươi ${affTxt(d)}.`}});
  if(oan(v,S)>0){A.push({n:"Tạ lỗi",o:100,c:{danh:-1},x:`thành: oán ${balSg(spSee("oan",BAL.eff.j9.run_8))}`,run:()=>{chatMark(v);if(!netForgive(v,S))return netRefused(S,v,"hạ mình tạ lỗi với")+".";const d=oanGot(v,S,()=>oanAdd(v,S,BAL.eff.j9.run_8));return `Ngươi hạ mình tạ lỗi. ${v.name} oán ${affTxt(d)}.`}});
@@ -163,7 +163,7 @@ function topicOpts(v){const f=chatF(v),g=n=>Math.max(1,Math.round(n*f)),third=li
 /* harms that need the place: food served, the lotus pond, her palace while she is away, overhearing */
 const FOOD=["kn","tn","home","dtd"];
 function placeHarms(v,k){const H=[];if(sameHouse(S,v))return H;
- const act=(key2,n,x)=>{const a=ACT[key2];if(a&&a.ok(S,v))H.push({n,o:a.o?actOdds(S,v,key2):100,act:1,x:[a.x||"",fmt(a.c)].filter(Boolean).join(" · "),run:()=>runAct(S,v,key2)})};
+ const act=(key2,n,x)=>{const a=ACT[key2];if(a&&a.ok(S,v))H.push({n,o:a.o?actOdds(S,v,key2):100,act:1,x:[a.x||"",fmt((typeof actCSee==="function"?actCSee(key2,a.c):a.c))].filter(Boolean).join(" · "),run:()=>runAct(S,v,key2)})};
  act("spy","Dò la");act("rumor","Tung tin đồn");
  if(FOOD.includes(k)||k[0]==="r"){act("poison","Bỏ độc vào trà nàng");act("musk","Bỏ xạ hương vào thuốc nàng")}
  if(k==="vuon"){H.push({n:"Đẩy nàng xuống hồ sen",o:odA(S,40+S.tamco/4),act:1,x:`Đức ${balSg(BAL.eff.j9.ducPushPond)} · lộ: bị phạt`,run:()=>pushPond(S,v)});act("pond","Đẩy con nàng xuống hồ")}

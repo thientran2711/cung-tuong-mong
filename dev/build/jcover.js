@@ -24,6 +24,12 @@ function covO(b){return chBandO(Math.max(0,Math.min(BAL.odds.cut.length,b|0)))}
 const COV={ctx:0,sync:0,k:null,last:[]};
 /* deeds whose road already takes Đức (ACT cost c.duc, or listed in cover.ownDuc after the scan) — the hook never takes it twice */
 function covOwnDuc(k){try{if(covB().ownDuc.includes(k))return true;const A2=ACT[k];return !!(A2&&A2.c&&A2.c.duc<0)}catch(e){return false}}
+/* EV-FACE-RESCAN-3 (law 3 before the tap + law 4, whole family of ACT faces): the deed hook below takes Đức cover.duc[tier] on EVERY tap of a deed act (jtruth DEEDW[k])
+   whose road has no Đức of its own — a sure cost of the tap, so it belongs in Tốn. covDucSee(k) = that Đức (the same test as the hook); actCSee(k,c) = the act's
+   cost c + that Đức, read by every ACT face printer (j6 / j15 buttons, j9 act rows, j25 optLine a.k, jsgame «Tự ra tay» / «Giao cho người làm»). Display only: a.c is untouched. */
+function covDucSee(k){try{if(typeof DEEDW==="undefined"||!DEEDW[k]||covOwnDuc(k))return 0;return covB().duc[covTier(k)]||0}catch(e){return 0}}
+function actCSee(k,c){const n=covDucSee(k);if(!n)return c;return Object.assign({},c||{},{duc:((c&&c.duc)||0)+n})}
+window.actCSee=actCSee;
 /* ---- 1 + 5: the deed hook (outside jcharge's witness hook: the witnesses are already written) ---- */
 (function(){const s0=deedSync;deedSync=function(){COV.sync++;try{return s0.apply(this,arguments)}finally{COV.sync--}}})();
 (function(){const d0=deedAdd;deedAdd=function(p,k,t){const d=d0.apply(this,arguments);try{if(!d||!p||COV.sync||deedSyncGuest(p))return d;const B=covB(),x=covTier(k);

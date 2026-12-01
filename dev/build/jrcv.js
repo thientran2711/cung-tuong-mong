@@ -86,7 +86,15 @@ function rcvNoO(p,t,o){const F=BAL.ag.cx2.help.fail,me=t===S;
 function rcvSabO(p,t,o){const H=BAL.road.hp,R=BAL.rcv.help,me=t===S,tq=rcvQ(p,t),pn=p===S?"ngươi":p.name;
  return{i:3,id:"sab",n:(o.n||rcvKw(3))+(tq?` với ${rcvQn(tq)}`:""),fx:{duc:-H.sab.duc},
   x:`được: ${tq?rcvQn(tq)+" quý "+(me?"ngươi":t.name)+" "+balSg(R.qAf):o.g} · mất: Đức ${balSg(-H.sab.duc)}, ${pvOan(p,H.sab.oan,`${pn} oán`)} · ${p===S?"ngươi":pn} mang tiếng: Danh ${balSg(-R.danh)}`,
-  go:()=>{if(!me)ap(t,{duc:-H.sab.duc});if(tq&&tq!==S)affAdd(tq,t,R.qAf);oanAdd(p,t,H.sab.oan);rcvAp(p,{danh:-R.danh});if(o.go)o.go();return{ok:0,r:typeof o.r==="function"?o.r(tq):o.r}}}}
+  go:()=>{if(!me)ap(t,{duc:-H.sab.duc});if(tq&&tq!==S)affAdd(tq,t,R.qAf);oanAdd(p,t,H.sab.oan);const d0=p===S?S.danh:0;rcvAp(p,{danh:-R.danh});const dd=p===S?S.danh-d0:0;if(o.go)o.go();let r=typeof o.r==="function"?o.r(tq):o.r;
+   /* EV-FACE-RESCAN-3 (law 3 after the tap): when SHE asked, the line names her REAL Danh change */if(dd&&r&&!/Danh/.test(r))r=String(r).replace(/[.\s]*$/,"")+`, ngươi mang tiếng: Danh ${balSg(dd)}.`;return{ok:0,r}}}}
+/* EV-FACE-RESCAN-3 (law 3 before the tap, whole RCVK family): when SHE is the asker of any RCVK ask (Nhờ giúp đỡ, Kết giao, Ghé chơi, Hòa giải, Lập phe / Mời / Xin vào phe,
+   Nhờ ơn người quen, Xin đồ cấm của đồng minh, Mượn son phấn …) the NPC receiver may pick the 4th answer (rcvSabO: «đem chuyện đi kể») → her Danh − BAL.rcv.help.danh.
+   That happens on top of the act's own Thành / Bại, so the ONE piece from BAL rides as «kèm ngay:» (either way) on her act face. who = the receiver's name when known.
+   rcvSabAdd(x, t, who) appends it to a face string once (idempotent); the co-op friend inside her accepted offer always says yes (rcvAsk) → no piece. */
+function rcvSabX(t,who){const n=typeof BAL!=="undefined"&&BAL.rcv&&BAL.rcv.help?BAL.rcv.help.danh:0;/* a getter may be read while the game loads, before BAL.rcv */if(!n||(t&&t.coop&&window.COOPW&&COOPW.inv))return"";return `${who||(t&&t!==S&&t.name)||"nàng"} có thể đem chuyện đi kể: Danh ${balSg(-n)}`}
+function rcvSabAdd(x,t,who){x=x==null?"":String(x);if(/có thể đem chuyện đi kể: Danh/.test(x))return x;const r=rcvSabX(t,who);return r?`${x?x+" · ":""}kèm ngay: <span class="r">${r}</span>`:x}
+window.rcvSabAdd=rcvSabAdd;
 /* the asks: RCVK[k] = {t card title, kind (BAL.rcv.k), line(p,x) her card text, ok(p,t,x) still possible, opts(p,t,x) the 4 answers}.
    rcvAsk(k, asker, receiver, x): an NPC receiver answers now (rcvPick); HER card comes as a queued dialog (PEND.rcvAsk, saved with the game) */
 const RCVK={};
