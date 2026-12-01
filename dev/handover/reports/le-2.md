@@ -10,3 +10,9 @@ Base 8aad9f31 + LIVE 4bc3de03 + night-flow 966d75f5 + ht-seeks 8cbca7db + LIVE f
 Static: FF, 0 del, SWGATE 0, MODGATE 524 ⊆ 530 (+jempday jgthai jhguest jhtseek jkharm jpregroads), dupfn +nsDirect = FALSE ALARM (jnsieve nsDirect(t) is inside its IIFE; global nsDirect = j8 night one, checked in browser).
 TODO after PASS: take the PASS sha (if ≠ 8aad9f31, re-merge), role-parity FULL A/B vs LIVE (sequential), night/preg legs, qc ×5, READY.
 TOOLS (scratch /home/user/wt/tools, lost on reclaim): static.sh (anc/del/MODGATE/dupfn/SWGATE/syntax). rt-serve-build.sh --deepen=300 patched locally (assume-unchanged) in b2, b5.
+
+## BUNDLE 2 — review/le2-bundle-2 873a560f5 (01/12 ~10:30Z; on LIVE 59bfd421)
+Units: e2-parity-fix-rv2-e2 e8fe26e4 (RV-E2-50 PASS; = held bundle 2 [empday 60ebad77 · night-x-twoway 7cbdb392 · n3-thai bfccc456 · j4-test 84ec3202 · staff-refill d28fd750 · test-gaps c82d6387 · conc-up4 7e8775aa · ldx-w0 60d239a8 · parity-fix] + jaudit o.tgt) · e2-night-flow-rv2-e2 966d75f5 · e2-ht-seeks-rv3-e2 8cbca7db.
+Static: FF on 59bfd421, 0 del, SWGATE 0, MODGATE 524 ⊆ 530, dupfn = LIVE (nsDirect IIFE false alarm).
+role-parity FULL A/B (sequential): LIVE 11 ok / 1 FAIL [maid:P-ONLY:harm:accuse, maid:N-ONLY:maid:frame]; bundle 11 ok / 1 FAIL [harm:accuse (LIVE row), maid:beside (world draw, RV-E2-50 note)]; riseCore ok both; trim open-list maid:P-ONLY:cx:gift.
+Legs on bundle: gthai 40/40 · preg-card PASS · preg-roads PASS · ht-seeks 58/58 · cau-parity 20/20 · staff-refill 11/11 · night-twoway PASS · night-multi PASS · night-flow PASS · emp-day 35/35 ×2 (1st run dawn-cover click timeout = known nit) · ldx-w0 12/12 on r2 (r0/r1 one «null» row each = nfld card not drawn in that seed, different row each time; never a zero-prize string). A/B vs LIVE build (same test file): night-final bundle FAIL {7,9} ⊂ LIVE {1,2,4,5,7,9}; illness-cure bundle 4 FAIL ⊂ LIVE 8 FAIL (r4 rows); preg-rate «peak notice not logged» = LIVE same.
