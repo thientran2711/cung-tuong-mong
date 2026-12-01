@@ -4,9 +4,9 @@
    Checks: the card = ONE flat set nhẹ · vừa (· nặng) in the hand, real numbers on every face; the HUD «Việc tháng» chip names «kẻ thù ra tay»
    and its odds word = the card's Vừa (or none); a REAL tap on a tier card (PICK=nhẹ|vừa|nặng) resolves the hồi («minh oan: thành|hỏng»);
    then a real tap on the chip opens kitGoalDetail whose «Kế tiếp» names the move. Shots go to OUT (never git).
-   usage: [FULL=1] [PICK=vừa] [DEVS=fold,ipadAir] node dev/test/story-spine-emtap.js <outdir> */
+   usage: [FULL=1] [PICK=vừa] [DEVS=fold,ipadAir] node dev/test/story-spine-emtap.js <outdir>   (PICK=nặng sets FULL itself) */
 const {chromium}=require('playwright');const D=require('./lib/device');const BL=require('./lib/botlook');const fs=require('fs');const path=require('path');
-const OUT=process.argv[2]||'/tmp/ss-emtap';fs.mkdirSync(OUT,{recursive:true});const ORIGIN=process.env.ORIGIN||'tt';const PICK=process.env.PICK||'vừa';const FULL=!!process.env.FULL;
+const OUT=process.argv[2]||'/tmp/ss-emtap';fs.mkdirSync(OUT,{recursive:true});const ORIGIN=process.env.ORIGIN||'tt';const PICK=process.env.PICK||'vừa';/* STORY-SPINE-G (RV-D-24): the Nặng road needs a Thái y — PICK=nặng implies FULL=1 (no Thái y → no Nặng dealt = a false FAIL) */const FULL=!!process.env.FULL||PICK==='nặng';
 const PNG=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMB/axn1W0AAAAASUVORK5CYII=','base64');
 const BOT=fs.readFileSync(path.join(__dirname,'..','measure','inpage6.js'),'utf8');
 (async()=>{const srv=await D.serveRoot();const b=await chromium.launch();const res={};let bad=0;

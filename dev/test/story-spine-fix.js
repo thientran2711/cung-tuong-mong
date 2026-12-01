@@ -5,8 +5,10 @@
                  outcomes resolve the hồi (cleared → «minh oan: thành», guilty → «minh oan: hỏng»), not «Lỡ dịp».
    2 SELECTION   a new palace life opens no «Việc tháng» before the selection result (before it begins, during the 3 days, ban hoa); it opens once
                  the selection is settled.
-   3 NIGHT       with a «xin cho gia tộc» mission open, the night «Xin ân cho gia đình» = the SAME Nặng member the «Mệnh truyện» card shows,
-                 its line shows «tốn:» when that member costs, and the cost is applied through the card pipeline (chooseM).
+   3 NIGHT       (STORY-SPINE-G, RV-D-24 FAIL 1: E2-NIGHT-FLOW's ONE flat night set Nhẹ «Tựa vai lắng nghe» · Vừa «Xin ân» · Nặng «Thì thầm bên gối»)
+                 with a «xin cho gia tộc» mission open, the night's «Xin ân · vừa» = the SAME Vừa member the «Mệnh truyện» card shows (own tier,
+                 law 2), the night still has ≤3 buttons, one per tier, its line shows «tốn:» when that member costs, and the cost is applied
+                 through the card pipeline (chooseM).
    4 ONE CORE    the chapter card prints the carry Lợi thế from BAL (no typed «Lợi thế +1» in jss.js / j67.js).
    usage: node dev/test/story-spine-fix.js [game.html=dev/index.html] [build dir=dev/build] */
 const {chromium}=require('playwright');const path=require('path');const fs=require('fs');
@@ -56,27 +58,28 @@ const HTML=path.resolve(process.argv[2]||path.join(__dirname,'..','index.html'))
    r.ok=r.ok&&(pick?!r.cleared:r.cleared)&&last.o==='done'&&/^minh oan: (thành|hỏng)$/.test(last.ti||'')&&(r.cleared?last.ti==='minh oan: thành':last.ti==='minh oan: hỏng')}
   return r},[motive,pick]))}}
  res.enemy={ok:em.every(x=>x.ok),em};
- /* 3: the night Nặng of a gia mission */
+ /* 3: the night Vừa of a gia mission (own tier slot of the one flat set) */
  const ng=[];for(const o of ['tt','td']){await fresh(o);ng.push(await p.evaluate(()=>{S.selx={done:1,tier:1,kept:true};S.selx2={v:1,done:1,days:0};Q=[];const A=S.st.M;A.ms=null;A.cur=null;A.due=0;
-  /* find a hồi of any road whose Nặng member costs: put the running chapter on it */
+  /* find a hồi of any road whose Vừa member costs: put the running chapter on it */
   let found=null;const ids=Object.keys(ARC67).filter(id=>ARC67[id]&&ARC67[id].B&&/^(tt|td)/.test(ARC67[id].o||''));
   for(const id of ids){const a=ARC67[id];for(const bk in a.B){const X={a:id,act:A.act,f:A.f||{},sc:0,used:[],hist:[],seq:A.seq,i:A.i};let O=[];try{O=opts67(X,beatDef67(X,bk)||a.B[bk])}catch(e){continue}
-   const base=O.map((o,i)=>o.alt67?-1:i).filter(i=>i>=0);const T0=ssTiers(X,a.B[bk],base.map(i=>O[i]));const P=(T0['nặng']||[]).map(x=>base[x]);if(P.length&&P.every(i=>O[i].c&&Object.keys(O[i].c).length&&!(O[i].c.bac<0))){found={id,bk};break}}if(found)break}
-  if(!found)return{ok:false,why:'no costly nặng found'};
+   const base=O.map((o,i)=>o.alt67?-1:i).filter(i=>i>=0);const T0=ssTiers(X,a.B[bk],base.map(i=>O[i]));const P=(T0['vừa']||[]).map(x=>base[x]);if(P.length&&P.every(i=>O[i].c&&Object.keys(O[i].c).length&&!(O[i].c.bac<0))){found={id,bk};break}}if(found)break}
+  if(!found)return{ok:false,why:'no costly vừa found'};
   A.a=found.id;A.nb=found.bk;A.cur=null;S.bac=999;ssOpen(A);if(!A.ms)return{ok:false,why:'no mission opened',found};A.ms.k='gia';
   const b=beatDef67(A,A.ms.b);const O=opts67(A,b);
   /* the card first (as the deal would show it), then the night */
   A.cur=A.ms.b;const pp={t:thKey67(A),a:A.a,b:A.ms.b,o:O.map(o=>oOf67(A,o,b))};const card=PEND.j67(pp);A.cur=null;
-  const cn=card&&card.o.find(c=>c.tsw==='nặng');const d=PEND.night2({s:60});const opt=d&&d.o.find(x=>/Việc tháng/.test(String(x.x||'')));
-  const r={found,card:cn&&cn.n,night:opt&&String(opt.x).slice(0,120)};if(!opt)return Object.assign(r,{ok:false,why:'night has no mission line'});
-  const i=(A.ms.sst||pp.sst||{})['nặng'];const o=O[i];const want=o?o.n:null;r.same=!!(cn&&want&&String(cn.n).startsWith(require67n(o.n,A)));
+  const cn=card&&card.o.find(c=>c.tsw==='vừa');const d=PEND.night2({s:60});const opt=d&&d.o.find(x=>/Việc tháng/.test(String(x.x||'')));
+  const tiers=(d&&d.o||[]).map(x=>x.tier);const r={found,card:cn&&cn.n,night:opt&&String(opt.x).slice(0,120),set:(d&&d.o||[]).map(x=>x.n)};if(!opt)return Object.assign(r,{ok:false,why:'night has no mission line'});
+  r.flat=d.o.length<=3&&new Set(tiers).size===tiers.length&&tiers.every(t=>['nhẹ','vừa','nặng'].includes(t));r.slot=opt.tier==='vừa'&&/^Xin ân · vừa$/.test(opt.n)&&d.o.filter(x=>/Việc tháng/.test(String(x.x||''))).length===1;
+  const i=(A.ms.sst||pp.sst||{})['vừa'];const o=O[i];const want=o?o.n:null;r.same=!!(cn&&want&&String(cn.n).startsWith(require67n(o.n,A)));
   r.ton=/tốn:/.test(opt.x);const c=o.c||{};
   /* the cost goes through the card pipeline: chooseM applies the option's fx (= the member's Tốn) with the one stat writer apply() */
   const ap0=window.apply;const got=[];window.apply=function(x){try{got.push(JSON.stringify(x))}catch(e){}return ap0.apply(this,arguments)};
   const q={t:'Đêm',h:'',opts:d.o,pid:'night2',pp:{s:60}};Q.unshift(q);const L0=(S.st.f14.ss.log||[]).length;try{chooseM(d.o.indexOf(opt))}catch(e){r.err=e.message}finally{window.apply=ap0}
   r.cost=JSON.stringify(c);r.paid=got.some(g=>{try{const x=JSON.parse(g);return Object.keys(c).every(k=>x[k]===c[k])}catch(e){return false}});
-  const L=(S.st.f14.ss.log||[]).slice(L0);r.done=L.some(x=>x.o==='done'&&x.ti==='nặng');
-  r.ok=r.same&&r.ton&&r.paid&&r.done;return r;
+  const L=(S.st.f14.ss.log||[]).slice(L0);r.done=L.some(x=>x.o==='done'&&x.ti==='vừa');
+  r.ok=r.flat&&r.slot&&r.same&&r.ton&&r.paid&&r.done;return r;
   function require67n(n,A){try{return fill67(n,A)}catch(e){return n}}}))}
  res.night={ok:ng.every(x=>x.ok),ng};
  await b.close();

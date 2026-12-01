@@ -13,7 +13,7 @@
               pregnancy, a maid's service …). The first one she does in the month adds Lợi thế (BAL.arc.ss.waySc, once a month), every one
               done adds odds to this month's mission (BAL.arc.ss.wayOdd) — never a required step, never a chain.
    4 LỠ DỊP   a mission left to month end closes as «Lỡ dịp» (BAL.arc.ss.miss, the hồi's enemy gains missFoe); the story goes on.
-   5 NIGHT    while a «xin cho gia tộc» mission is open, the night's «Xin ân cho gia đình» (j8 night2) IS that mission's Nặng (no new button).
+   5 NIGHT    while a «xin cho gia tộc» mission is open, the night's «Xin ân · vừa» (j8 night2, E2's one flat set) IS that mission's Vừa member (no new button).
    6 ENEMY    from chapter BAL.arc.ss.emFrom one hồi per chapter is the enemy's move: the chapter's real foe frames her (PEND.vuoan, the one
               Minh oan defence — E2 review/d-evid-door-rv4-e2 makes it one button; LIVE still shows its older roads) and the defence's outcome
               resolves the hồi. The reason (jrtrig rtWhy) is said in the talk.
@@ -186,7 +186,7 @@ W("oOf67",o=>function(A,op,b){let x=o.apply(this,arguments);try{if(spineOn()&&A&
 
 /* ---------- the hồi choice = ONE flat set Nhẹ · Vừa · Nặng ---------- */
 /* STORY-SPINE-C (RV-D-8 item 3): the member of each tier is dealt ONCE per mission and kept on the mission (A.ms.sst), so the «Mệnh truyện» card and
-   the night «Xin ân cho gia đình» show and play the SAME Nặng; ssMember swaps in jstory's «…, không dùng bạc» twin when she cannot pay the Bạc */
+   the night «Xin ân · vừa» show and play the SAME Vừa member; ssMember swaps in jstory's «…, không dùng bạc» twin when she cannot pay the Bạc */
 function ssDeal(A,b,O){const ms=A.ms;if(ms.sst&&ms.sstb===ms.b)return ms.sst;const base=O.map((o,i)=>o.alt67?-1:i).filter(i=>i>=0);const T=ssTiers(A,b,base.map(i=>O[i]));const alt={};
  const sil=base.filter(i=>O[i].c&&O[i].c.bac<0);
  O.forEach((o,k)=>{if(!o.alt67)return;let j=base.find(i=>typeof O[i].n==="string"&&o.n===`${O[i].n}, không dùng bạc`);if(j==null)j=sil[0];if(j!=null&&alt[j]==null)alt[j]=k});
@@ -244,13 +244,17 @@ W("deal",o=>function(){const r=o.apply(this,arguments);try{if(spineOn()){const A
 /* a maid decides at the end of the month (her life has no «Mệnh truyện» card) */
 W("srvMonth",o=>function(){try{if(spineOn()&&srvNow()){const A=curM();if(A&&A.ms&&!A.ms.em&&!A.cur&&A.nb===A.ms.b&&A.ms.t0===S.turn)fireBeat67(A)}}catch(e){console.error(e)}return o.apply(this,arguments)});
 
-/* ---------- the night: «Xin ân cho gia đình» = the open «xin cho gia tộc» mission's Nặng ---------- */
+/* ---------- the night: «Xin ân · vừa» = the open «xin cho gia tộc» mission's Vừa member ---------- */
+/* STORY-SPINE-G (RV-D-24 FAIL 1, law 2): E2-NIGHT-FLOW made the night ONE flat set Nhẹ «Tựa vai lắng nghe» · Vừa «Xin ân» · Nặng «Thì thầm bên gối»
+   («Xin ân cho gia đình» merged into «Xin ân · vừa», OD 30/11 ~13:50Z (B)). The mission rides inside its OWN tier: the hồi's Vừa member takes the
+   Vừa slot (matched by tier, never a Nặng on the «· vừa» button, never a 4th button). No Vừa member dealt (a 2-way hồi = Nhẹ · Nặng), or the Vừa
+   slot is «Báo tin có thai» (hidden pregnancy) → the night keeps E2's set; the mission stays on the «Mệnh truyện» card. */
 {const n0=PEND.night2;if(n0)PEND.night2=function(p){const d=n0.apply(this,arguments);try{if(!d||!spineOn()||p.pick)return d;const A=msOpen();if(!A||A.ms.k!=="gia"||A.cur)return d;
- const b=beatDef67(A,A.ms.b);const O=opts67(A,b);const D=ssDeal(A,b,O);const tn=D["nặng"]!=null?"nặng":D["vừa"]!=null?"vừa":null;if(!tn)return d;const i=ssMember(A,O,tn),o=O[i];if(!o)return d;
- /* she cannot pay this member's Bạc and it has no twin: the night keeps its own «Xin ân» (never a free Nặng, law 3 / law 6c) */if(o.c&&o.c.bac<0&&S.bac+o.c.bac<0)return d;const odd=oOf67(A,o,b);const cost=fmt(o.c||{});
- const ix=d.o.findIndex(x=>x&&x.n==="Xin ân cho gia đình");if(ix<0)return d;const h=fill67(b.h||"",A);const s=p.s;
+ const b=beatDef67(A,A.ms.b);const O=opts67(A,b);const D=ssDeal(A,b,O);const tn="vừa";if(D[tn]==null)return d;const i=ssMember(A,O,tn),o=O[i];if(!o)return d;
+ /* she cannot pay this member's Bạc and it has no twin: the night keeps its own «Xin ân» (never a free Vừa, law 3 / law 6c) */if(o.c&&o.c.bac<0&&S.bac+o.c.bac<0)return d;const odd=oOf67(A,o,b);const cost=fmt(o.c||{});
+ const ix=d.o.findIndex(x=>x&&x.tier===tn&&/^Xin ân · /.test(String(x.n||"")));if(ix<0)return d;const h=fill67(b.h||"",A);const s=p.s;
  const sure=odd>=100;
- d.o[ix]=Object.assign({},d.o[ix],{fx:Object.assign({},d.o[ix].fx||{},txt67(o.c)),ssn:1,x:`${sure?"":word(odd)+" · "}${cost?`tốn: ${cost} · `:""}Việc tháng «${h}» (${tn}) · thành: ${[fmt(o.w||{}),o.sc>0?`Lợi thế +${o.sc}`:"",o.wx?fill67(o.wx,A):""].filter(Boolean).join(" · ")||"việc thành"}${sure?"":` · hỏng: ${[fmt(o.l||{}),o.lx?fill67(o.lx,A):""].filter(Boolean).join(" · ")||"không mất gì thêm"}`}`,
+ d.o[ix]=Object.assign({},d.o[ix],{fx:Object.assign({},d.o[ix].fx||{},txt67(o.c)),ssn:1,x:`${sure?"":word(odd)+" · "}${cost?`tốn: ${cost} · `:""}xin cho: gia tộc · Việc tháng «${h}» (${tn}) · thành: ${[fmt(o.w||{}),o.sc>0?`Lợi thế +${o.sc}`:"",o.wx?fill67(o.wx,A):""].filter(Boolean).join(" · ")||"việc thành"}${sure?"":` · hỏng: ${[fmt(o.l||{}),o.lx?fill67(o.lx,A):""].filter(Boolean).join(" · ")||"không mất gì thêm"}`}`,
   go:()=>{try{nightFx(s)}catch(e){}try{A.ms.ti=tn;A.ms.night=1;A.cur=A.ms.b;res67(thKey67(A),A.ms.b,i,odd)}catch(e){console.error(e)}}})}catch(e){console.error(e)}return d}}
 
 /* ---------- the enemy move: the Minh oan defence resolves the hồi ---------- */
