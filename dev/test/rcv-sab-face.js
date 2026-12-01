@@ -58,7 +58,7 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
    for(const k of Object.keys(ACT).filter(k=>DEEDW[k]||covB().ownDuc.includes(k))){const a=ACT[k];let v=null;for(const x of L){S.bac=999;S.suc=90;S.k=99;S.confined=0;let ok=false;try{ok=a.ok(S,x)}catch(e){}if(ok){v=x;break}}if(!v)continue;
     const real={};for(const m of ["win","lose"]){S.duc=60;S.bac=999;S.suc=90;S.k=99;S.confined=0;window.roll=()=>m==="win";window.aRoll=()=>m==="win";try{runAct(S,v,k)}catch(e){}finally{window.roll=r0;window.aRoll=a0}real[m]=S.duc-60}
     if(real.win!==real.lose){D.push({k,n:a.n,printer:"(win-only Đức → THÀNH)",shown:dOf((AOUT[k]||[""])[0]),real:real.win});continue}
-    S.bac=999;S.suc=90;const P=[["actCSee",fmt(actCSee(k,a.c))]];
+    S.bac=999;S.suc=90;const P=[["ACT face (actCSee)",fmt(typeof actCSee==="function"?actCSee(k,a.c):a.c)/* LIVE: the plain a.c every printer used */]];
     try{const d=PEND.j70start({v:v.id,k});for(const o of (d&&d.o)||[]){const t=plain(o.n||"");if(/ngay, không|Bày mưu:/.test(t)){const xp=plain(o.x||"");const tm=xp.match(/tốn:(.*?)(?:·\s*(?:thành|hỏng|kèm|được|bại|mất)\s*:|$)/);const ton=(o.fx?plain(fmt(o.fx)):"")+" "+(tm?tm[1]:"");/* Tốn = the card's cost (fx, ch70 c) + its «tốn:» piece */P.push([`j70 «${t.slice(0,40)}»`,ton])}}}catch(e){}
     for(const [pn,t] of P)D.push({k,n:a.n,printer:pn,shown:dOf(t),real:real.win})}}
   return {A,B,C,D}});
