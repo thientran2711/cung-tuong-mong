@@ -27,7 +27,7 @@ function covOwnDuc(k){try{if(covB().ownDuc.includes(k))return true;const A2=ACT[
 /* EV-FACE-RESCAN-3 (law 3 before the tap + law 4, whole family of ACT faces): the deed hook below takes Đức cover.duc[tier] on EVERY tap of a deed act (jtruth DEEDW[k])
    whose road has no Đức of its own — a sure cost of the tap, so it belongs in Tốn. covDucSee(k) = that Đức (the same test as the hook); actCSee(k,c) = the act's
    cost c + that Đức, read by every ACT face printer (j6 / j15 buttons, j9 act rows, j25 optLine a.k, jsgame «Tự ra tay» / «Giao cho người làm»). Display only: a.c is untouched. */
-function covDucSee(k){try{if(typeof DEEDW==="undefined"||!DEEDW[k]||covOwnDuc(k))return 0;return covB().duc[covTier(k)]||0}catch(e){return 0}}
+function covDucSee(k){try{if(typeof DEEDW==="undefined"||!DEEDW[k])return 0;return covDeedN(k)}catch(e){return 0}}/* EV-FACE-SVT-FIX (RV-D-35 N3, law 4): the hook's ONE number covDeedN (below; hoisted) */
 /* EV-FACE-C-FIX (RV-D-26 F3, law 3 Tốn exact + law 4): an ownDuc road that takes a SURE Đức inside its own act (not in a.c) names it with a.ducSure()
    (a BAL getter on the act: laydo / laydol LO.act.duc, tyrob / tyrobl BAL.ty.act.duc); actCSee adds it, so every ACT printer's Tốn = the tap. */
 function covSureSee(k){try{const a=ACT[k];const n=a&&typeof a.ducSure==="function"?+a.ducSure()||0:0;return n}catch(e){return 0}}
@@ -152,9 +152,9 @@ function covWitOpts(p){const id=covWitId(p);if(!id||!covSaw(S,id).length)return[
     never sits in the green Thành row — the Đức of the deed (jcover deed hook: deedAdd runs on success AND failure for nhẹ / nặng) comes either way →
     ONE «kèm:» at the END of x (= what j25 optLine does with o.kem, the ACT-MOVE-6 either-way side effect; kept inside x because the folded door
     row carries only x; never twice — the kit drops a repeated chip and left an empty Kèm row); vừa pays its bạc (o.w, applied on success) and takes its Đức only on success → Kèm under Thành, Bại = she refuses, no bạc lost */
- return[mk("nhe",{c:{suc:-B.nhe.suc},x:`thành: ${wn} sợ hãi, câm lặng · hỏng: ${wn} không sợ, càng ghét ta · kèm: Đức ${balSg(covB().duc.nhe)}`,risk:`${wn} không sợ, càng ghét ta`,go:()=>log(covWitDo(S,id,"nhe",true)),fail:()=>log(covWitDo(S,id,"nhe",false))}),
-  mk("vua",{w:{bac:-bac},x:`thành: ${wn} nhận ${bac} lượng bạc, câm lặng · kèm: ${fmt({bac:-bac})}, Đức ${balSg(covB().duc[covTier("wbribe")])} · hỏng: ${wn} từ chối, ta không mất bạc`,risk:"từ chối thì ta không mất bạc",go:()=>log(covWitDo(S,id,"vua",true)),fail:()=>log(covWitDo(S,id,"vua",false))}),
-  mk("nang",{x:`thành: ${wn} không còn trên đời · hỏng: Danh ${balSg(covB().danh[covTier("wkill")])}, ${wn} biết kẻ chủ mưu · kèm: Đức ${balSg(covB().duc[covTier("wkill")])}`,risk:`Danh ${balSg(covB().danh[covTier("wkill")])}, ${wn} biết kẻ chủ mưu`,go:()=>log(covWitDo(S,id,"nang",true)),fail:()=>log(covWitDo(S,id,"nang",false))})]}
+ return[mk("nhe",{c:{suc:-B.nhe.suc},x:`thành: ${wn} sợ hãi, câm lặng · hỏng: ${wn} không sợ, càng ghét ta${covDeedT("wthreat"," · kèm: ")}`,risk:`${wn} không sợ, càng ghét ta`,go:()=>log(covWitDo(S,id,"nhe",true)),fail:()=>log(covWitDo(S,id,"nhe",false))}),
+  mk("vua",{w:{bac:-bac},x:`thành: ${wn} nhận ${bac} lượng bạc, câm lặng · kèm: ${fmt({bac:-bac})}${covDeedT("wbribe")} · hỏng: ${wn} từ chối, ta không mất bạc`,risk:"từ chối thì ta không mất bạc",go:()=>log(covWitDo(S,id,"vua",true)),fail:()=>log(covWitDo(S,id,"vua",false))}),
+  mk("nang",{x:`thành: ${wn} không còn trên đời · hỏng: Danh ${balSg(covB().danh[covTier("wkill")])}, ${wn} biết kẻ chủ mưu${covDeedT("wkill"," · kèm: ")}`,risk:`Danh ${balSg(covB().danh[covTier("wkill")])}, ${wn} biết kẻ chủ mưu`,go:()=>log(covWitDo(S,id,"nang",true)),fail:()=>log(covWitDo(S,id,"nang",false))})]}
 /* WORD-CLEAR (MAIN 210, owner 30/11 ~02:25Z verbatim on the handover branch: «lúc có nhân chứng, báo là xử nhân chứng, tôi bấm vào không thấy thông tin
    hành động đó là được mất gì, tôi bấm bừa vào thì mới biết là thủ tiêu người đó. Phải để tên cho rõ như là thủ tiêu nhân chứng và hiện thông tin như thế nào chứ»):
    (1) the door says the deed: «Đối phó nhân chứng <tên>» on her button (the witness's own name, jcover talkOpts wrapper below), «Đối phó nhân chứng» as the card title;
@@ -168,9 +168,9 @@ DOOR.add({k:"wit",n:"Đối phó nhân chứng",cat:"muu-ke"/* MAIN 210 30/11 ~0
    nhẹ / nặng take the deed's Đức on success AND failure (jcover deed hook on deedAdd) → Kèm after Bại; vừa pays bạc + Đức only when she accepts →
    Kèm under Thành; Bại = only what failure adds. */
 function covHint(x,id){const wn=covWho(covPerson(id))||"người ấy",V=covB(),mk=t=>typeof markTxt==="function"?markTxt(t):t;/* the kit marks of the same number (Đức −−), as the plaque rows of x */
- if(x==="nhe")return `${wn} sợ hãi, câm lặng; hỏng thì ${wn} không sợ, càng ghét ta; nhưng ${mk(`Đức ${balSg(V.duc.nhe)}`)}`;
- if(x==="vua")return `${wn} nhận ${covWitBac(S,id)} lượng bạc, câm lặng; nhưng ${mk(`Bạc ${balSg(-covWitBac(S,id))}, Đức ${balSg(V.duc[covTier("wbribe")])}`)}; hỏng thì ${wn} từ chối, ta không mất bạc`;
- return `${wn} không còn trên đời; hỏng thì ${mk(`Danh ${balSg(V.danh[covTier("wkill")])}`)}, ${wn} biết kẻ chủ mưu; nhưng ${mk(`Đức ${balSg(V.duc[covTier("wkill")])}`)}`}
+ if(x==="nhe")return `${wn} sợ hãi, câm lặng; hỏng thì ${wn} không sợ, càng ghét ta${(d=>d?`; nhưng ${mk(d)}`:"")(covDeedX("wthreat"))}`;
+ if(x==="vua")return `${wn} nhận ${covWitBac(S,id)} lượng bạc, câm lặng; nhưng ${mk(`Bạc ${balSg(-covWitBac(S,id))}${covDeedT("wbribe")}`)}; hỏng thì ${wn} từ chối, ta không mất bạc`;
+ return `${wn} không còn trên đời; hỏng thì ${mk(`Danh ${balSg(V.danh[covTier("wkill")])}`)}, ${wn} biết kẻ chủ mưu${(d=>d?`; nhưng ${mk(d)}`:"")(covDeedX("wkill"))}`}
 (function(){const P0=PEND.door;PEND.door=pp=>{const P=P0(pp);try{if(P&&pp&&pp.k==="wit"){const p=curPeople()[pp.i];const id=covWitId(p);const X={[COVN.nhe]:"nhe",[COVN.vua]:"vua",[COVN.nang]:"nang"};
  for(const o of P.o||[]){const nm=String(o.n||"").split(" · ")[0];if(X[nm])o.hint=covHint(X[nm],id)}}}catch(e){console.error("jcover door",e)}return P}})();
 /* the options join the RAW list (inside the jdoor fold, so the three fold into the one door) */

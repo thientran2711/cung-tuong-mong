@@ -39,7 +39,7 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
   const v=liveRivals(true).find(x=>x.alive&&!x.out);const r0=window.roll;
   for(const k of Object.keys(SG.K)){if(!ACT[k])continue;let okk=false;try{okk=ACT[k].ok(S,v)}catch(e){}if(!okk)continue;/* an act the target cannot take (no grown son …) does nothing */const d=PEND.sgpick({j:"act",v:v.id,k});if(!d)continue;const o=d.o.find(x=>x.n==="Giao cho người làm");if(!o)continue;
    S.duc=60;S.bac=999;S.confined=0;const f=plain(o.x);const ton=(f.match(/tốn:([^·]*(?:·\s*(?:Bạc|Đức)[^·]*)*)/)||["",""])[1];const dm=ton.match(/Đức\s*[-−](\d+)/);const shown=dm?-dm[1]:0;
-   const b0=S.duc;window.roll=()=>false;try{const J=sgJob({j:"act",v:v.id,k});fzRun(0,k,()=>sgSendRun(J,()=>runAct(S,v,k)))}catch(e){}finally{window.roll=r0}
+   const b0=S.duc;window.roll=()=>false;try{const J=sgJob({j:"act",v:v.id,k});const inv0=(S.inv||[]).slice();fzRun(0,k,()=>sgSendRun(J,()=>runAct(S,v,k,k==="plant"?(S.inv||[]).findIndex(e=>!e.h):undefined)))/* EV-FACE-SVT-FIX: plant runs with a chest item index (RV-D-35 N2) */;if(k==="plant")S.inv=inv0}catch(e){}finally{window.roll=r0}
    B.push({k,ton:ton.trim(),shown,real:S.duc-b0})}
   /* ---- (C) EV-FACE-C-FIX (RV-D-26 F1): the ROW, not only the text. Every family face drawn through the kit: the card rows (kitParse / optLine) put the piece on
      its own Kèm row (.kr-kem); the plaque (kitFaceOf, Tốn · Được · Mất only — KIT §98.20b) puts it under Mất, never Được. ---- */
@@ -60,18 +60,22 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
       if(!bt){C.push({name:`${pn} ACT ${k} → ${v.name}`,row:"absent (no button)",pl:"-"});continue}rowOf(bt.outerHTML,`${pn} ACT ${k} → ${v.name}`)}}}}
   /* ---- (D) EV-FACE-C-FIX (RV-D-26 F2 / F3): every deed act (DEEDW + cover.ownDuc) — the SURE Đức of a tap (forced win = forced lose) must be the Đức in Tốn
      of every printer: actCSee (j6 / j15 / j9 / j25 / jsgame), j70 «… ngay, không đợi thời cơ» + its twin + every «Bày mưu: …» plan card, jdf Dư đồ tile. ---- */
+  /* EV-FACE-SVT-FIX (RV-D-35 N2): «Cài đồ vào rương» (plant) runs only with the index of a non-hidden chest item (runAct 4th arg, as every real tap passes it); RA = runAct with it, her chest put back after the tap */
+  const RA=(v,k)=>{const inv0=(S.inv||[]).slice();try{return runAct(S,v,k,k==="plant"?(S.inv||[]).findIndex(e=>!e.h):undefined)}finally{if(k==="plant")S.inv=inv0}};
   const D=[],RP=[],TY=[];{const L=liveRivals(true).filter(x=>x.alive&&!x.out&&!sameHouse(S,x));const r0=window.roll,a0=window.aRoll;const dOf=t=>{const m=plain(t).match(/Đức\s*[-−](\d+)/);return m?-m[1]:0};
    for(const k of Object.keys(ACT).filter(k=>DEEDW[k]||covB().ownDuc.includes(k))){const a=ACT[k];let v=null;for(const x of L){S.bac=999;S.suc=90;S.k=99;S.confined=0;let ok=false;try{ok=a.ok(S,x)}catch(e){}if(ok){v=x;break}}if(!v)continue;
-    const real={};for(const m of ["win","lose"]){S.duc=60;S.bac=999;S.suc=90;S.k=99;S.confined=0;window.roll=()=>m==="win";window.aRoll=()=>m==="win";try{runAct(S,v,k)}catch(e){}finally{window.roll=r0;window.aRoll=a0}real[m]=S.duc-60}
+    const real={};for(const m of ["win","lose"]){S.duc=60;S.bac=999;S.suc=90;S.k=99;S.confined=0;window.roll=()=>m==="win";window.aRoll=()=>m==="win";try{RA(v,k)}catch(e){}finally{window.roll=r0;window.aRoll=a0}real[m]=S.duc-60}
     if(real.win!==real.lose){D.push({k,n:a.n,printer:"(win-only Đức → THÀNH)",shown:dOf((AOUT[k]||[""])[0]),real:real.win});continue}
     S.bac=999;S.suc=90;const P=[["ACT face (actCSee)",fmt(typeof actCSee==="function"?actCSee(k,a.c):a.c)/* LIVE: the plain a.c every printer used */]];
-    try{const d=PEND.j70start({v:v.id,k});for(const o of (d&&d.o)||[]){const t=plain(o.n||"");if(/ngay, không|Bày mưu:/.test(t)){const xp=plain(o.x||"");const tm=xp.match(/tốn:(.*?)(?:·\s*(?:thành|hỏng|kèm|được|bại|mất)\s*:|$)/);const ton=(o.fx?plain(fmt(o.fx)):"")+" "+(tm?tm[1]:"");/* Tốn = the card's cost (fx, ch70 c) + its «tốn:» piece */P.push([`j70 «${t.slice(0,40)}»`,ton])}}}catch(e){}
+    try{const d=PEND.j70start({v:v.id,k});for(const o of (d&&d.o)||[]){const t=plain(o.n||"");if(/ngay, không|Bày mưu:/.test(t)){const xp=plain(o.x||"");const tm=xp.match(/tốn:(.*?)(?:·\s*(?:thành|hỏng|kèm|được|bại|mất)\s*:|$)/);const ton=(o.fx?plain(fmt(o.fx)):"")+" "+(o.ton?plain(fmt(o.ton)):"")+" "+(tm?tm[1]:"");/* Tốn = the card's cost (fx, ch70 c) + its display-only ton + its «tốn:» piece */
+      if(/Bày mưu:/.test(t)){const pd=typeof covDeedN==="function"?covDeedN("plot"):0;let pick=null;try{const d2=d,i2=d.o.indexOf(o)/* the same card (its routes are rolled per call) */;const dd0=S.dead,cf0=S.confined;S.dead=0;S.confined=0;S.duc=60;S.bac=999;S.suc=90;S.k=99;S.khac=99;Q.length=0;Q.push({act:1,t:"x",opts:d2.o});const z=typeof j70==="function"?j70():null,pl0=z?z.pl:null;if(z)z.pl=pl0.filter(q=>q.a!=="me")/* her own plan cap (canNew70) free for this pick; put back after */;const b1=S.duc;window.roll=()=>false;try{chooseM(i2)}finally{window.roll=r0;Q.length=0;if(z)z.pl=pl0;S.dead=dd0;S.confined=cf0}pick=S.duc-b1}catch(e){}
+       D.push({k,n:a.n,printer:`j70 «${t.slice(0,40)}» PICK (plot deed only)`,shown:pd,real:pick});D.push({k,n:a.n,printer:`j70 «${t.slice(0,40)}»`,shown:dOf(ton),real:real.win+pd,raw:1})}else P.push([`j70 «${t.slice(0,40)}»`,ton])}}}catch(e){}
     /* EV-FACE-C-FIX-2 (RV-D-30 F1): the jtamco road card (PEND.roadpick) is the paying face of every PRICED deed act (a.__c0): each of its 3 roads' Tốn
        must carry the sure Đức, and each road's REAL tap (runAct with her road ECON_HER, as econRoadGo sets it; win = lose) must take exactly that */
     if(a.__c0&&PEND.roadpick){let d=null;S.bac=999;S.tamco=99;try{d=PEND.roadpick({v:v.id,k})}catch(e){}
      for(const o of ((d&&d.o)||[]).filter(o=>o.n!=="Thôi")){const road=/Hao tâm cơ/.test(o.n)?"tc":/Thuê người/.test(o.n)?"hire":"";const rr={};
       for(const m of ["win","lose"]){S.duc=60;S.bac=999;S.suc=90;S.k=99;S.tamco=99;S.confined=0;window.roll=()=>m==="win";window.aRoll=()=>m==="win";
-       try{window.ECON_HER={k,t:v.id,road,fz:null,c:econRoadCost(k,S,v)};runAct(S,v,k)}catch(e){}finally{window.ECON_HER=null;window.roll=r0;window.aRoll=a0}rr[m]=S.duc-60}
+       try{window.ECON_HER={k,t:v.id,road,fz:null,c:econRoadCost(k,S,v)};RA(v,k)}catch(e){}finally{window.ECON_HER=null;window.roll=r0;window.aRoll=a0}rr[m]=S.duc-60}
       RP.push({k,road:o.n,ton:o.ton?plain(fmt(o.ton)):"",shown:o.ton&&o.ton.duc||0,win:rr.win,lose:rr.lose})}}
     if(k==="tyrob"||k==="tyrobl")TY.push({k,win:real.win,lose:real.lose,bal:BAL.ty.act.duc});
     for(const [pn,t] of P)D.push({k,n:a.n,printer:pn,shown:dOf(t),real:real.win})}}
