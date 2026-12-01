@@ -1140,3 +1140,4 @@ RV-D-19 (opus delta reviewer review/ev-face-num-b 6322ab56 vs RV-D-18) | reports
 E2-N16-U2-FIX-2 (fix RV-E2-53 FAIL N16 unit 2: #13 door dead both sides, #17 nặng gain below vừa) | review/e2-n16-cards-u2 (from rv2 f439830a) | session_01DgYSWky9tFBNKjX69zZ5FQ (opus, Foreman E2 c6) | RUNNING | 01/12 07:24Z
 E2-HOME-GUEST-5 (fix RV-E2-49 FAIL home-guest r4: 2 visit cards via agWatch/plWith road + card outlives visit) | review/e2-home-guest (from rv4 80c673fc) | session_01DgYSWp9FRwtkdKi5u4ZajJ (opus, Foreman E2 c6) | RUNNING | 01/12 07:30Z
 B-RV-8 (B reviewer, HANDOVER of B-RV-7 in reports/b-rv-7.md) | reports/b-rv-8.md | session_01N1tNP3fNqDhWu1Raxf9grt (opus, FOREMAN B c4) | RUNNING | 01/12 07:40Z
+D-FOCUS-GM (door focus plaques Được/Mất from real source) | review/d-focus-gm fd6964c8 | session_01964izFBkV5hJzdV5WhcVCa (opus, Foreman D c4) | HANDOVER at context mark (fix + scan done; real-tap harness iPad/✓ + gates open) | 01/12
