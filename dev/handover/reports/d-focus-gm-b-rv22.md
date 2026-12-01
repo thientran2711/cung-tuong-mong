@@ -53,3 +53,12 @@ KIT CHECK: reuses kitLineRange (j19, K-TIER-RANGE), kitParse + kitFaceOf (plaque
 Test file only (`dev/test/d-tier-range.js`): FAIL 1 one line (localStorage clear before each re-deal) + FAIL 2 (expected taken at tap time, next candidate if the re-staged door is not a multi-way tier). No game code change needed; jone.js stays as is.
 
 Cleanup: worktrees /home/user/wt/rv22 (833 built), rv22b (dee6), rv22m (mutation, never pushed), rv22-ho (docs); outputs /home/user/wt/rv22-out; probes /home/user/wt/rv22-probe (tr-fix.js, take3.js, fam.js, seed.js); shots /home/user/wt/rv22-shots. Nothing pushed to any code branch.
+
+## RE-REVIEW (delta 833e1d42 → eb3531d6, test-only) — VERDICT: PASS review/d-focus-gm-b eb3531d6
+PRIORITY #1 CHECK: same as above | review/d-focus-gm-b eb3531d6 (ls-remote ✓) | claims D-FOCUS-GM-6.
+KIT CHECK: no kit / CSS / game file touched (diff = dev/test/d-tier-range.js only, +13 −7; game tree identical to 833e1d42 → the 833 build is reused).
+- Diff read: F1 = `localStorage.clear()` before each re-deal (as proposed). F2 = every multi-way P5 rival of the met world is a candidate; at tap time the rival is re-staged and its face re-checked (`__trCheck`): not multi-way now → passed over (listed), wrong face → FAIL, else the expected range is THAT face's; new hard check «a forced multi-way «Dò la» was tapped for real» FAILs when no candidate is left. `__trCheck` lives in the last world's page and `out.taps` is that world's list — consistent.
+- d-tier-range eb3531d6 on 833e1d42 code, serial pairs: **ALL PASS 88/88 · 67/67 · 89/89 · 101/101 · 74/74**; one run killed by my 25-min timeout during the iPad tap stage (renderer hang class RV-D-21 / worker saw; 55 PASS, 0 FAIL before it). Forced case met in 1–3 worlds and a real tap made every run (Fold 6/6, iPad 5/5); lifted plaque Tốn = the tap-time range each time.
+- Still bites: dee63278 **FAIL 5/86**, mutation **FAIL 5/68** (forced P5 faces «0 đến 2 khắc·Bạc 0 đến 48·1 đến 2 khắc·Bạc 0 đến 18» + the new re-staged-face check).
+- one-core-guard PASS. Deleted files 0. Every other gate result above stands (code unchanged); Note N1 (KIT_HINT_ROAD, B) stands, relayed by the foreman as a KIT REQUEST.
+- Lander: index.html / sw.js / assets.json not committed on the branch — rebuild on LIVE.
