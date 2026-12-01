@@ -254,3 +254,33 @@ Gate: dev/test/card-acts-shown.test.js runs over ALL CV ids — the 7 cards are 
 | KIT: kit-std-scan | not re-run: no UI part touched (faces are the same kit rows; only their numbers) |
 
 Notes: origin/main is now 46c4d082 (ITEM-USE on da09b0f4) — a land re-merges LIVE (assemble list: LIVE list + jbalcd, jcard, jbalcv, jcardv at the end). Lands with / after review/e-n15-phuc. Unit 2 (E2-N16-U2-2) is already on 5188ef15 (card-acts-shown 437/437 with its 7 cards in).
+
+### UNIT 2 r3 — RV READY review/e2-n16-cards-u2 373d3632 (on unit-1 r3 0929310e) — E2-N16-U2-2
+Commits after 1ce16a47: c8292409 (merge 5188ef15 = E2-N16-FIX-2 r3 engine; unit 2 on it) → bb86dd57 (#16 loss really adds months) → 6b543051 (merge 0929310e RV READY) → 373d3632 (#19 giver law 6b; test life pick). Base chain: LIVE da09b0f4 ← rv2 5fb03019 ← unit-1 r3 0929310e ← unit 2. assemble = LIVE list + jbalcd, jcard, jbalcv, jcardv, jbalcv2, jcardv2.
+
+RV-E2-43 family on the 7 cards (law 11), before → after:
+| RV-E2-43 item | unit-2 card | before | after |
+|---|---|---|---|
+| 1 shown ≠ applied | #15 Lễ chùa | face + line printed BAL le.win via cvFxW; Tâm guarded by `mbOn` (private to jmood → never shown) | face `cvW(cvSee(p,{...le.win,tam}))`, line `cvW(cvFx(...))` = the change that really landed, Tâm in the same write |
+| 1 | #17 Mật chỉ | «Tâm cơ +3» (BAL) | cvSee / cvFx real delta |
+| 1 | #13 Đổi bát loss | «Lời ra tiếng vào +20» (BAL) | the real paced rtHeat change |
+| 1 | #16 Kêu oan loss | face «phạt thêm» / cvPunSee «cấm túc 1 tháng»; j8 punish keeps the max → NOTHING landed (real tap: «vẫn đang cấm túc 2 tháng») | loss ADDS BAL.cva.ko.add months to what she bears; face «cấm túc thêm 2 tháng», line «(còn N tháng)»; finding sent to FIX-2 → cvPunSee fixed for unit 1 (0929310e) |
+| 1 | #17 / #18 losses | «phạt nặng / phạt nhẹ» | cvPunSee face + cvPun line (the named real punishment) |
+| 4 silent NPC flight | #19 NPC | (r2) win / caught both log to her | kept |
+| 5 typed punish sev | #16 #17 #18 | 1 / 2 / 0 typed | BAL.cva.ko/mc/the.sev |
+| law 6b (rates run) | #19 giver | «thân binh của phụ thân» with no name when her father has no record | father by name, else the named head of her house («thân binh của Hàn lâm học sĩ Giang Trọng Lễ»), else no door |
+
+Tests on 373d3632 (quickcheck / rates on 6b543051):
+| test | result |
+|---|---|
+| card-acts-shown.test.js (unit-1 r3 gate, ALL CV ids incl. the 7) | 433/433 PASS, 0 errors |
+| card-acts.test.js | 470/470 PASS |
+| card-acts-u2.test.js | ALL PASS, 8/8 runs stable |
+| card-acts-face.js (ALL 19) | 0 FAIL |
+| card-acts-taps.js + card-acts-u2-taps.js REAL TAPS Fold 755x1000 + iPad 1180x820 | 0 FAIL both; shots looked at (scratch): kêu oan face THÀNH «ta khỏi bị cấm túc» · BẠI «cấm túc thêm 2 tháng»; Fold after a loss cấm túc 2 → 4 tháng (shown = applied); iPad win «khỏi cấm túc (còn 2 tháng)» |
+| card-deck.test.js ×3 | ALL OK ×3 |
+| card-npc-play.js | exit 0 (her 10 / NPC 47, NPC CÔNG on her 2) |
+| quickcheck --runs 5 vs LIVE da09b0f4, ALONE | perf **PASS** (render 198/228, tab 340/346, buổi 1273/1472, tasks>200 19/18; the r2 long-task flag is gone); core gate **G4 look-family FAIL** = LIVE flake (the same «Tâm trạng · Ngươi» ✕ panel fails on LIVE 2f27bb49 and da09b0f4 itself — confirmed by me and by E2-N16-FIX-2); every other gate PASS |
+| rates card-acts-rates.js 10 lives × 36 mo | 19 rows, 0 page errors. Unit 2: doi_bat her 0 (needs a real blood test) / NPC 23; kim_bac her 8 (her cung nữ by name); le_chua 3; keu_oan 1; mat_chi 1; doi_the her 4 / **NPC 53** (bạc gate only: frequent — sếp tunes rarity, BAL.cva.src.doi_the / gate.bacThe); cai_trang her 2 / NPC 4 |
+
+Honest limits: (1) G4 look-family is red in quickcheck (LIVE flake, not the cards). (2) doi_the NPC gets are frequent (53 in 10×36): rarity is sếp's tuning per OD ~21:15Z. (3) #18 her two-way line names no size (her share is a weight against all consorts). (4) «một vị Tổng quản thái giám» in a line = the game's name-reveal.
