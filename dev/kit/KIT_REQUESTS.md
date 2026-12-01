@@ -651,7 +651,7 @@ Kit-internal (law 9): nothing in jk* / j19 changed by review/d-focus-gm-b.
   iPad 1180x820 (seen by D-FOCUS-GM-3 real taps). Law 10 «never hidden, never cut»: the Tốn row wraps (or the plaque takes the next face width) instead of an ellipsis.
   Whole family: every lifted face plaque whose Tốn carries a condition note in brackets. Check: a long-Tốn sample on the kit page + `node dev/test/d-focus-gm.js <url>` shots.
 - **K-TIER-RANGE-DUP (item c-2):** `kitLineRange` (j19, KIT §28.6r) merges tier lines whose Tốn pieces come in a DIFFERENT ORDER into two ranges side by side — P5 plaque Tốn
-  «0 đến 2 khắc · Bạc 0 đến 62 · 1 đến 2 khắc · Bạc 0 đến 23» (D-FOCUS-GM-3 shot; not reproduced in D-FOCUS-GM-4/-5 worlds). Ask: key each Tốn piece by its unit
+  «0 đến 2 khắc · Bạc 0 đến 62 · 1 đến 2 khắc · Bạc 0 đến 23» (D-FOCUS-GM-3 shot; REPRODUCED by D-FOCUS-GM-5 real taps, iPad 1180x820, «Dò la» tier door P5 of a rival: the same string). Ask: key each Tốn piece by its unit
   (khắc / Bạc / Sức / Đức …), not by its position, so one unit = ONE range. Check: a kit-page sample with two tiers «1 khắc, Bạc 23» / «Bạc 62, 2 khắc».
 - **K-EVID-EXACT (found by (b3)):** Foreman D ruling (law 6c real objects): evidence COUNTS stay exact on a choice face; stats are marks (OD L2677). The kit mark reader turns
   the game-wide «chứng cứ +N» piece (AOUT.spy j17, j7, j10, j25, j3, j67, j68f, j70, j78 … ≈ 30 lines `chứng cứ ${balSg(..)}`) into «chứng cứ +» (jk2b label map
