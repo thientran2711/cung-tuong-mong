@@ -182,6 +182,9 @@ BAL.arc.trig={on:1,fb:[2,3],fr:[2,2],st:[3,1,3,3],min:1,early:2,debtK:.5,fac:1,f
    miss = what a mission left to month end costs her (Lỡ dịp), missFoe = what the enemy of that hồi gains, missSc = Lợi thế change;
    emFrom = first chapter that holds an enemy-move hồi (one per chapter, defence = Minh oan / PEND.vuoan); letter = the item the month-4
    hồi hands her (Thư nhà, a real object in the chest); mag = units of a stat that weigh one step when the hồi's ways are put in tier order. */
+/* STORY-SPINE-C (RV-D-8 item 4, law 4): the chapter carry (j67 chStartArc67, printed on the chapter card «Mang theo» / «Hạn»): sc = Lợi thế a chapter
+   starts with after a WON chapter; dlPer / dlPad = an older life's chapter deadline = hồi count × dlPer + dlPad months after its first hồi (was typed 1 / 4 / 3). */
+BAL.arc.carry={sc:1,dlPer:4,dlPad:3};
 BAL.arc.ss={on:1,gap:1,dlPad:1,wayOdd:6,waySc:1,coSc:1,sungW:35,miss:{danh:-2},missFoe:{sung:3},missSc:-1,emFrom:4,letter:"thunha",mag:{bac:40,suc:4,sung:2,danh:2,duc:2,tamco:2,th:2,hh:2,tin:2,nt:2,sac:2,tai:2,mat:1,_:3}};
 /* chapters 1–3 of a STORY-SPINE life (jss.js ARC67.ss_m1..ss_m3, «4 tháng truyện» §2.4): c = consort, s = cung nữ still serving; Nhẹ · Vừa · Nặng */
 Object.assign(BAL.arc.fx,{

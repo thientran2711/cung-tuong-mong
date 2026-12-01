@@ -32,7 +32,13 @@ window.spineOn=spineOn;
 function SSt(){return S.st.f14.ss}
 const srvNow=()=>{try{if(S.origin&&S.origin.k==="cnv")return !(S.srv&&S.srv.risen);return typeof isSrv==="function"&&isSrv()}catch(e){return false}};
 /* not yet living in the palace: the home road (jkc), the three selection days (jselxday S.selx2.days) or a selection card still waiting */
-const home=()=>{try{if(typeof f14Home==="function"&&f14Home())return true;if(S.selx2&&S.selx2.days)return true;return Q.some(m=>m&&/^(selx|kc2Sel)/.test(m.pid||""))}catch(e){return false}};
+/* STORY-SPINE-C (RV-D-8 item 2): «before the palace» = the ONE CORE rankStage (j32): "home" (kc prelude) or "tunu" (a tú nữ whose selection is not
+   settled: the 3 days, the one-card selection before its answer, ban hoa); plus the moment before the selection has even begun (it starts when she
+   accepts the new life, jkc2 nlAccept → kc2Sel; every origin meets it, kc2SelOn) — so no «Việc tháng» opens before the selection result */
+const preSel=()=>{try{return !S.selx&&!S.kc&&!(S.turn>0)&&typeof kc2SelOn==="function"&&kc2SelOn()}catch(e){return false}};
+const home=()=>{try{if(typeof f14Home==="function"&&f14Home())return true;if(typeof rankStage==="function"){const st=rankStage(S);if(st==="home"||st==="tunu")return true}
+ if(S.selx2&&S.selx2.days)return true;if(preSel())return true;return Q.some(m=>m&&/^(selx|kc2Sel)/.test(m.pid||""))}catch(e){return false}};
+window.__ssHome=()=>home();
 const plain=h=>String(h==null?"":h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 const TIERS=["nhẹ","vừa","nặng"];
 
@@ -107,7 +113,18 @@ function foeOf(A){try{const v=rv67(A,"v")||rv67(A,"v2")||(typeof foe67==="functi
  try{const f=SSt().foe;const v=f!=null&&typeof RV==="function"?RV(f):null;if(v&&rvOk67(v))return v}catch(e){}return null}
 function nameOf(v){try{return v===S?"ngươi":(typeof npwNm==="function"?npwNm(v):v.name)}catch(e){return v&&v.name||"một phi tần"}}
 /* the reason a foe moves (jrtrig rtWhy: grudge / debt / faction / own road / a recent deed); none → the chapter's own quarrel */
-function whyOf(A,v){try{if(typeof rtWhy==="function"){const r=rtWhy(v);if(r&&r.r)return r.r}}catch(e){}return `${nameOf(v)} là kẻ đối đầu với ngươi trong «${ARC67[A.a].t}»`}
+function whyOf(A,v){try{if(typeof rtWhy==="function"){const r=rtWhy(v);if(r&&r.r)return r.r}}catch(e){}
+ try{const f=rv67(A,"v")||rv67(A,"v2");if(f!==v){/* another foe of the palace: her real motive (the j95 motive the actor gate judged) */const oa=oan(v,S),gh=v.ghen||0,af=-aff(v,S);
+  const m=Math.max(oa,gh,af);return m===oa?`${nameOf(v)} ôm oán với ngươi`:m===gh?`${nameOf(v)} ghen với ân sủng của ngươi`:`${nameOf(v)} ghét ngươi ra mặt`}}catch(e){}
+ return `${nameOf(v)} là kẻ đối đầu với ngươi trong «${ARC67[A.a].t}»`}
+/* STORY-SPINE-C (RV-D-8 item 1, law 6b real people): the enemy move needs a REAL framer — the Minh oan card is built through the j95b actor gate
+   (role «frame»: a motive of her own), which refused the chapter foe of a fresh life («động cơ yếu») so the card was null, the month had no defence and
+   closed «Lỡ dịp». The framer is the chapter's foe when SHE has the motive, else the live consort who has the strongest one; nobody → no enemy move
+   this hồi (a later hồi of the chapter may hold it). The card is made first and the move opens only when it exists. */
+function emPick(A){const C=[];const f=foeOf(A);if(f)C.push(f);
+ try{for(const v of liveRivals(false).slice().sort((x,y)=>(hostility(y,S)||0)-(hostility(x,S)||0)))if(!C.includes(v))C.push(v)}catch(e){}
+ for(const v of C){try{if(!v||v===S||v.confined||v.out||v.alive===false||(typeof rvOk67==="function"&&!rvOk67(v)))continue;if(typeof motiveOK==="function"&&!motiveOK(v,S,"frame").ok)continue;
+  const d=mkP("vuoan",{a:key(v),why:"bị vu dùng bùa ngải",ss:1});if(d)return{v,d}}catch(e){console.error(e)}}return null}
 
 /* ---------- opening a mission (month start; or the first moment a due hồi can open) ---------- */
 function canOpen(A){if(!A||A.done||A.cur||!A.nb||A.ms)return false;if(S.turn<(A.due|0))return false;if(home()||S.out)return false;
@@ -116,19 +133,19 @@ function ssOpen(A){if(!canOpen(A))return false;const b=beatDef67(A,A.nb);if(!b)r
  const tg=ssTag(A,A.nb);const ms={t0:S.turn,b:A.nb,k:tg.k,w:tg.w.slice(),d:{},sc:0,tag:tg.tag};A.ms=ms;
  try{SSt().last=S.turn}catch(e){}
  /* enemy move: the chapter's chosen hồi (A.ssEm = slot index), a real live foe, and the Minh oan defence exists */
- const v=foeOf(A);if(A.ssEm!=null&&A.i>=A.ssEm&&!A.ssEmDone&&v&&PEND.vuoan&&!srvNow()){ms.em=1;ms.k="chong";ms.w=KIND.chong.w.slice();ms.vk=v.id;ms.why=whyOf(A,v);A.ssEmDone=1}
+ let emD=null;if(A.ssEm!=null&&A.i>=A.ssEm&&!A.ssEmDone&&PEND.vuoan&&!srvNow()){const r=emPick(A);if(r){const v=r.v;emD=r.d;ms.em=1;ms.k="chong";ms.w=KIND.chong.w.slice();ms.vk=key(v);ms.why=whyOf(A,v);A.ssEmDone=1}}
  A.due=S.turn;if(srvNow()&&!ms.em)A.due=S.turn+1;
  A.dl=Math.max(A.dl|0,S.turn+(A.seq.length-A.i)*SB().gap+SB().dlPad);/* a late opening (selection days, home road) never eats the chapter's months *//* a maid has no «Mệnh truyện» card: her choice comes at month end (srvMonth below) */
  ssLog({t:S.turn,a:A.a,b:A.nb,k:ms.k,em:ms.em?1:0,o:"open"});
  try{ssWayCheck()}catch(e){}
  try{pushDil(mkP("ss1",{t:thKey67(A),a:A.a,b:A.nb}),"Việc tháng");const m=Q[Q.length-1];if(m&&m.pid==="ss1")m.talk=1}catch(e){console.error(e)}
  try{log(`<b>Việc tháng: ${fill67(b.h||"",A)}.</b> ${lab67(A)} «${ARC67[A.a].t}» · hạn hết tháng này.`)}catch(e){}
- if(ms.em){try{pushDil(mkP("vuoan",{a:ms.vk,why:"bị vu dùng bùa ngải",ss:1}),"Bị vu oan")}catch(e){console.error(e)}}
+ if(ms.em&&emD){try{pushDil(emD,"Bị vu oan")}catch(e){console.error(e)}}
  return true}
 window.ssOpen=ssOpen;
 /* the opening talk (kit dialogue §102.2; speaker = the hồi's own speaker): the matter, the deadline, the ways */
 PEND.ss1=p=>{if(!spineOn())return null;const A=th67(p.t);if(!A||A.a!==p.a||!A.ms||A.ms.b!==p.b||A.done)return null;const b=beatDef67(A,p.b);if(!b)return null;const ms=A.ms;
- const v=ms.em?RV(ms.vk):null;
+ const v=ms.em?byKey(ms.vk):null;
  const L=[`<p>${fill67(b.t,A,b.w)}</p>`];
  if(ms.em&&v)L.push(`<p class="past">Cớ sự: ${ms.why}. ${nameOf(v)} ra tay trước: người của Cung Chính ti đang tới lục tẩm cung.</p>`);
  L.push(`<p><b>Việc tháng này: ${fill67(b.h||"",A)}.</b> Hạn: hết tháng (còn ${wkLeft()} tuần). ${ms.em?"Đỡ được đòn này thì chương lợi thế, không đỡ được thì kẻ kia được lợi.":srvNow()?"Cuối tháng ngươi phải quyết.":"Ra tay một lần bằng thẻ «Mệnh truyện» ở mục Hành sự."}</p>`);
@@ -168,15 +185,20 @@ W("lxSit",o=>function(p){const r=o.apply(this,arguments);try{if(p===S)ssWay("tra
 W("oOf67",o=>function(A,op,b){let x=o.apply(this,arguments);try{if(spineOn()&&A&&A.ms&&!A.ms.x&&op&&op.o!=null){const n=Object.keys(A.ms.d).length;if(n)x=od(x+n*SB().wayOdd)}}catch(e){}return x});
 
 /* ---------- the hồi choice = ONE flat set Nhẹ · Vừa · Nặng ---------- */
+/* STORY-SPINE-C (RV-D-8 item 3): the member of each tier is dealt ONCE per mission and kept on the mission (A.ms.sst), so the «Mệnh truyện» card and
+   the night «Xin ân cho gia đình» show and play the SAME Nặng; ssMember swaps in jstory's «…, không dùng bạc» twin when she cannot pay the Bạc */
+function ssDeal(A,b,O){const ms=A.ms;if(ms.sst&&ms.sstb===ms.b)return ms.sst;const base=O.map((o,i)=>o.alt67?-1:i).filter(i=>i>=0);const T=ssTiers(A,b,base.map(i=>O[i]));const alt={};
+ const sil=base.filter(i=>O[i].c&&O[i].c.bac<0);
+ O.forEach((o,k)=>{if(!o.alt67)return;let j=base.find(i=>typeof O[i].n==="string"&&o.n===`${O[i].n}, không dùng bạc`);if(j==null)j=sil[0];if(j!=null&&alt[j]==null)alt[j]=k});
+ const R={};for(const t of TIERS){const P=(T[t]||[]).map(x=>base[x]);if(P.length)R[t]=pk67(P)}ms.sst=R;ms.ssAlt=alt;ms.sstb=ms.b;return R}
+function ssMember(A,O,t){const ms=A.ms;let i=ms.sst&&ms.sst[t];if(i==null)return null;const o=O[i];if(o&&o.c&&o.c.bac<0&&S.bac+o.c.bac<0&&ms.ssAlt&&ms.ssAlt[i]!=null)i=ms.ssAlt[i];return i}
+window.ssDeal=ssDeal;window.ssMember=ssMember;
 {const p0=PEND.j67;PEND.j67=function(p){const d=p0.apply(this,arguments);try{if(!d||!spineOn())return d;const A=th67(p.t);if(!A||A!==S.st.M||!A.ms||A.ms.b!==p.b)return d;
  const b=beatDef67(A,p.b);const O=opts67(A,b);if(d.o.length<O.length)return d;
  /* jstory adds the «…, không dùng bạc» twin of every Bạc way (alt67, law 2 «a bạc road always has a road of matching tier») and a pledge row:
     a twin is the SAME way of its Bạc original, so it sits in that tier's pool and is the member shown when she cannot pay the Bạc; the
     pledge row («nhận lời, lo liệu») is not a fourth button (the twin already covers an empty purse) */
- if(!p.sst){const base=O.map((o,i)=>o.alt67?-1:i).filter(i=>i>=0);const T=ssTiers(A,b,base.map(i=>O[i]));const alt={};
-  const sil=base.filter(i=>O[i].c&&O[i].c.bac<0);
-  O.forEach((o,k)=>{if(!o.alt67)return;let j=base.find(i=>typeof O[i].n==="string"&&o.n===`${O[i].n}, không dùng bạc`);if(j==null)j=sil[0];if(j!=null&&alt[j]==null)alt[j]=k});
-  p.sst={};for(const t of TIERS){const P=(T[t]||[]).map(x=>base[x]);if(!P.length)continue;let i=pk67(P);const o=O[i];if(o.c&&o.c.bac<0&&S.bac+o.c.bac<0&&alt[i]!=null)i=alt[i];p.sst[t]=i}}
+ if(!p.sst){ssDeal(A,b,O);p.sst={};for(const t of TIERS){const i=ssMember(A,O,t);if(i!=null)p.sst[t]=i}}
  const out=[];for(const t of TIERS){const i=p.sst[t];if(i==null||!d.o[i])continue;const c=Object.assign({},d.o[i]);const o=O[i];
   c.n=`${c.n} · ${t}`;c.tsw=t;c.set="ss67";
   const line0=String(c.j67||"").replace(/tốn:[^·]*/,"");
@@ -224,11 +246,12 @@ W("srvMonth",o=>function(){try{if(spineOn()&&srvNow()){const A=curM();if(A&&A.ms
 
 /* ---------- the night: «Xin ân cho gia đình» = the open «xin cho gia tộc» mission's Nặng ---------- */
 {const n0=PEND.night2;if(n0)PEND.night2=function(p){const d=n0.apply(this,arguments);try{if(!d||!spineOn()||p.pick)return d;const A=msOpen();if(!A||A.ms.k!=="gia"||A.cur)return d;
- const b=beatDef67(A,A.ms.b);const O=opts67(A,b);const T=ssTiersO(A,b,O);const P=T["nặng"]||T["vừa"];if(!P||!P.length)return d;const i=P[P.length-1],o=O[i];const odd=oOf67(A,o,b);
+ const b=beatDef67(A,A.ms.b);const O=opts67(A,b);const D=ssDeal(A,b,O);const tn=D["nặng"]!=null?"nặng":D["vừa"]!=null?"vừa":null;if(!tn)return d;const i=ssMember(A,O,tn),o=O[i];if(!o)return d;
+ /* she cannot pay this member's Bạc and it has no twin: the night keeps its own «Xin ân» (never a free Nặng, law 3 / law 6c) */if(o.c&&o.c.bac<0&&S.bac+o.c.bac<0)return d;const odd=oOf67(A,o,b);const cost=fmt(o.c||{});
  const ix=d.o.findIndex(x=>x&&x.n==="Xin ân cho gia đình");if(ix<0)return d;const h=fill67(b.h||"",A);const s=p.s;
  const sure=odd>=100;
- d.o[ix]=Object.assign({},d.o[ix],{x:`${sure?"":word(odd)+" · "}Việc tháng «${h}» (nặng) · thành: ${[fmt(o.w||{}),o.sc>0?`Lợi thế +${o.sc}`:"",o.wx?fill67(o.wx,A):""].filter(Boolean).join(" · ")||"việc thành"}${sure?"":` · hỏng: ${[fmt(o.l||{}),o.lx?fill67(o.lx,A):""].filter(Boolean).join(" · ")||"không mất gì thêm"}`}`,
-  go:()=>{try{nightFx(s)}catch(e){}try{A.ms.ti="nặng";A.ms.night=1;A.cur=A.ms.b;res67(thKey67(A),A.ms.b,i,odd)}catch(e){console.error(e)}}})}catch(e){console.error(e)}return d}}
+ d.o[ix]=Object.assign({},d.o[ix],{fx:Object.assign({},d.o[ix].fx||{},txt67(o.c)),ssn:1,x:`${sure?"":word(odd)+" · "}${cost?`tốn: ${cost} · `:""}Việc tháng «${h}» (${tn}) · thành: ${[fmt(o.w||{}),o.sc>0?`Lợi thế +${o.sc}`:"",o.wx?fill67(o.wx,A):""].filter(Boolean).join(" · ")||"việc thành"}${sure?"":` · hỏng: ${[fmt(o.l||{}),o.lx?fill67(o.lx,A):""].filter(Boolean).join(" · ")||"không mất gì thêm"}`}`,
+  go:()=>{try{nightFx(s)}catch(e){}try{A.ms.ti=tn;A.ms.night=1;A.cur=A.ms.b;res67(thKey67(A),A.ms.b,i,odd)}catch(e){console.error(e)}}})}catch(e){console.error(e)}return d}}
 
 /* ---------- the enemy move: the Minh oan defence resolves the hồi ---------- */
 {const v0=PEND.vuoan;if(v0)PEND.vuoan=function(pp){const d=v0.apply(this,arguments);try{if(!d||!pp||!pp.ss||!spineOn())return d;
@@ -240,7 +263,7 @@ window.ssEmDone=ssEmDone;
 
 function ssChapCard(B,E){const c=S.st.ch,ab=ARC67[B.a];const n=B.seq.length;
  try{log(`<b>Chương ${c.n}: ${ab.t}.</b> ${fill67(ab.g,B)} Mỗi tháng một Việc tháng · hạn ${B.dl-S.turn} tháng.`)}catch(e){}
- card67("info",`Chương ${c.n}: ${ab.t}`,[["Mục tiêu",fill67(ab.g,B)],["Số hồi",n>1?`${n} hồi, mỗi tháng một hồi là Việc tháng`:"một hồi, là Việc tháng của tháng này"],["Cách đi",srvNow()?"Đầu tháng có người tìm tới nói việc; cuối tháng ngươi quyết.":"Đầu tháng có người tìm tới nói việc; trong tháng ra tay một lần bằng thẻ «Mệnh truyện» ở mục Hành sự. Việc thường ngày đúng đường thì thêm cơ may."],["Hạn",`${B.dl-S.turn} tháng; tháng nào bỏ lỡ thì hồi ấy khép «Lỡ dịp»`],["Mang theo",B.sc?"Lợi thế +1 (chương trước thắng)":""],["Phần thưởng","thắng: đồ quý theo truyện; vừa: đồ thường; thua: không"]],who67(ab.w,B),Q0n67())}
+ card67("info",`Chương ${c.n}: ${ab.t}`,[["Mục tiêu",fill67(ab.g,B)],["Số hồi",n>1?`${n} hồi, mỗi tháng một hồi là Việc tháng`:"một hồi, là Việc tháng của tháng này"],["Cách đi",srvNow()?"Đầu tháng có người tìm tới nói việc; cuối tháng ngươi quyết.":"Đầu tháng có người tìm tới nói việc; trong tháng ra tay một lần bằng thẻ «Mệnh truyện» ở mục Hành sự. Việc thường ngày đúng đường thì thêm cơ may."],["Hạn",`${B.dl-S.turn} tháng; tháng nào bỏ lỡ thì hồi ấy khép «Lỡ dịp»`],["Mang theo",B.sc?`Lợi thế +${B.sc} (chương trước thắng)`:""],["Phần thưởng","thắng: đồ quý theo truyện; vừa: đồ thường; thua: không"]],who67(ab.w,B),Q0n67())}
 /* the two key firsts (owner ~18:20Z: a few, not a ladder): first noticed by Hoàng thượng, first night */
 function ssFirst(k){try{const F=SSt().first=SSt().first||{};if(F[k]!=null)return"";F[k]=S.turn;return k==="noticed"?"Lần đầu Hoàng thượng để ý đến ngươi.":"Lần đầu ngươi được thị tẩm."}catch(e){return""}}
 function ssNight(){try{if(S.tonight==="me")return"";S.tonight="me";pushDil(mkP("ksp"),"Kính sự phòng báo tin")}catch(e){console.error(e)}return ssFirst("night")}
