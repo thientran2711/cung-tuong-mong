@@ -37,3 +37,34 @@ Left, NOT a container fault (separate law-3 item for the foreman): «Nhờ giúp
 Worktrees: /home/user/wt/dfgm (review/d-focus-gm, built offline with the real IMG_BASE via the build_site part before assets.py — CDN 403; served :8901), /home/user/wt/dfgm-base (5c501874, IMG_BASE "", :8902). Probes /home/user/wt/dfgm-probe (fam.js = family scan, dm.js, p3/p6). Shots: none worth sending yet (/home/user/wt/dfgm-shots).
 Successor: (1) d-focus-gm.js — use the person index at dfOpen for every step on iPad too (re-open focus by `ref`), and for ✓ either stub the on-figure play the way plot-scan does (`DF.F={react(){},play(){return null}}`) or read the result card; then FAIL-on-base / PASS run + shots both devices, look 3×. (2) gates listed above. (3) Foreman: KIT REQUEST K-PCARD-DOORFACE → B keeper; the two law-3 items above.
 ~85% xong / ~70% chơi được
+
+---
+# D-FOCUS-GM-2 (successor; session_01964izGLLT1LP5s78GMKZNC) — review/d-focus-gm **7ae6d407** (code 844776a1)
+
+PRIORITY #1 CHECK: OD law 3 + OD L2677–2678 (Tốn exact; Được/Mất marks only via kitMk/BAL.mark.cut) + law 4 + law 11 | main 4bc3de03 (LIVE has the raw «bớt oán ta 5») | review/d-focus-gm fd6964c8 (predecessor) on review/d-chain-r2 5c501874 | claims: D-FOCUS-GM-2 row.
+KIT CHECK: reuses the kit choice formatter (jk2b markTxt/kitMk, kitHintSign «bớt oán» = gain), kitParse/optLine, kitFaceOf. No kit file (jk*) touched; no CSS; K-PCARD-DOORFACE left to B.
+
+## Part 2 — the two law-3 items + family (DONE, pushed 844776a1)
+Cause of «bớt oán ta 5»: jaudit `pvOan(t,n<0)` with no label printed an UNSIGNED number; the kit choice formatter marks only SIGNED numbers, so the exact 5 reached card + plaque (every pvRel / AOUT fall of oán: «Giúp đỡ nàng», «Tạ lỗi», «Nhún nhường», «Trò chuyện / Hầu chuyện · nhẹ», pet care).
+Fix (data side only):
+- jaudit pvOan fall → `nàng bớt oán ta −N` (signed → kit marks «nàng bớt oán ta −−»; «bớt oán» is the kit's own gain word, so it stays in Được — a plain «oán ta −−» was put in Mất, checked).
+- j9 «Nhờ giúp đỡ»: its line now carries the REAL outcomes of helpAsk (jrcv rcvHelpOpts, her side as asker), all BAL: Thành «Bạc ++ hoặc chứng cứ +» (BAL.ag.cx2.help.bac / BAL.ag.ev.one), Bại «nàng từ chối thì hai bên quý nhau −−, nàng đem đi mách thì Danh −−» (help.fail / BAL.rcv.help.danh); the receive word + «nàng có thể giúp hết lòng …» stay as Ghi chú.
+- Same family (unsigned / typed change on a choice): «Thỉnh an» Hoàng hậu «nàng bớt ghen 5» (typed in jaudit + j2 go) → BAL.talk.thinhGhen (new key, 5), signed, go reads it (law 4); j24 apSorry «nàng bớt oán N» → signed; j7 «các con khỏe thêm 10» (typed) → BAL.eff.j7.hpGo_4 signed.
+
+| check (dev/test/d-focus-gm-lines.js: every talkOpts line × 26–27 people of every kind + every ONE-door member m.x, read as the kit draws it) | 5c501874 | 844776a1 |
+|---|---|---|
+| (a) unsigned stat change in Được/Mất | 16 («bớt oán ta 5/8/15», «bớt ghen 5») | 0 |
+| (b) «Nhờ giúp đỡ» has a mark in Được AND Mất | 5 FAIL | 0 |
+| (d) oán/ghen fall sits in Mất | – | 0 |
+| total | **LINES FAIL 21** | **LINES PASS** (164 lines, 17 oán/ghen-fall pieces, page errors 0) |
+Mutations: pvOan back to unsigned → LINES FAIL 17; pvOan as plain «oán ta −N» → LINES FAIL 12 (fall lands in Mất).
+REPORT (not fixed, for the foreman — different form, wide): bare COUNTS in Được/Mất on door lines: «nàng nắm 1 / 2 chứng cứ» (Hạ uy thế, Tung tin đồn, Vu oan, Hãm hại, Ngáng chân, Chia sẻ bí mật: j17 caughtW / AOUT bribe, j63 kaCaughtTxt, j25, balAb), «biết 1 / 2 điều thật» (Dò la), «còn thiếu 3 công lao»; ~20 more sites game-wide print «nắm/thêm N chứng cứ» (j42, jlost …). Ruling needed: is an evidence COUNT an outcome that must be a mark («chứng cứ +»)? Also lines with no mark at all (Giao việc phòng bị, Dâng lễ vật, Xin bắt mạch, Xem sổ nguyệt sự, chest «Vu oan nàng») — info gains, listed by the scan's REPORT lines.
+
+## Part 1 — real-tap harness (NOT finished)
+dev/test/d-focus-gm.js (7ae6d407): every plaque now re-opens the focus on the person by ref at the same moment (buổi 0, figures stubbed), retries when a day card (Bổng lộc / Lật thẻ / Xử trí) closed it, clears Q and puts DF.p back in the visit before ✓. Last runs: Fold «ONE-door plaques read 6/6» PASS (Được/Mất = picked member, marks); iPad read 5 in one world, 1 in another (the focus opens on the HOME MAID's acts — the iPad scene swaps the visit/focus to her room). ✓ check still reads `ONE.last` null on both devices: the lifted plaque's ✓ is hit (elementFromPoint = .kpk-gob ✓) but by then the focus is gone (DF.F null, dfHere −1, a day card in Q) → dfTap drops the tap.
+NOT run: plottap, plot-scan auto+talk+focus, one-core-guard, kit-std vs base, shots (none taken worth looking at).
+
+## HANDOVER
+Worktrees: /home/user/wt/dfgm2 (review/d-focus-gm, :8911), /home/user/wt/dfgm2-base (5c501874, :8912). Offline build: `bash /home/user/wt/dfgm2-build.sh <wt>` (build_site.sh minus assets.py / CDN curl; then `git checkout sw.js`). Probes /home/user/wt/dfgm2-probe (boot.js, p1 Nhờ/Giúp lines, p3 kit placement). Scan outputs lines-base.txt / lines-new.txt there.
+Successor: (1) harness ✓: stop the day from moving under the focus — stub the day queue (DQ / dayq pushes) or freeze `endTurn`/buổi events while the focus is open, OR drive the ✓ through a deterministic seed world (fixed seed, no day cards), then FAIL-on-base / PASS, shots both devices looked 3×; iPad: find what swaps the visit to the home maid (scene rebuild of a home visit holding a stranger) — maybe give the rival a palace place «r<id>» once dfOpen works there (it failed «no cur» at r<id> in my try). (2) gates listed above (kit-std ≤ base, 0 deletions beyond base). (3) Foreman: the evidence-COUNT ruling above; K-PCARD-DOORFACE stays B's.
+~88% xong / ~70% chơi được
