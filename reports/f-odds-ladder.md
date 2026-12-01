@@ -1,5 +1,5 @@
 # F-ODDS-LADDER — side-chance cuts into BAL + law-11 scan of every chance word (FOREMAN F c4, re-scoped 01/12 22:45Z)
-depth 4 · worker session_01UV1SziJaLWwhq6HXe4e8Kf · branch review/f-odds-ladder from origin/main 4cece446
+depth 4 · worker session_01UV1SziJaLWwhq6HXe4e8Kf · branch review/f-odds-ladder, rebased on origin/main 918e1419 (first built on 4cece446; test + scans re-run after the rebase: PASS, 48 → 33)
 PRIORITY #1 CHECK: OD:L221 + L228 (owner: act ladder ONLY for the act's own odds; side chances on Rất thấp/Thấp/Vừa/Cao/Rất cao) | VANPHONG l.66–68 (same, LIVE) | main: chanceLvl j1.js:105 typed cuts 8/18/35/60; scans typed-ladder-scan.py, odds-scales-scan.js, chance-word-scan.js, odds-offladder-scan.js already exist (reused) | review/* odds-ladder-words, e2-odds-word, sub-odds, hud-chance2 … all merged history, none open on the cuts | claims: F-ODDS-LADDER (this seat).
 KIT CHECK: no UI part made or changed; kit sample page samples now read KIT_ODDS (the one ladder) instead of typed old words.
 The original order (move side chances onto the 7-band ladder) was WITHDRAWN by FOREMAN F c4: it would break OD:L221 / VANPHONG (law 16/17). No ladder word changed anywhere.
