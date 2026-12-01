@@ -303,7 +303,7 @@ try{J78VERB.vp="hặc {t} ăn mặc sai phẩm";HARMK["Hặc ăn mặc sai phẩ
 /* ---------- GIÁ HỌA: plant a valuable thing in someone's room, then cry theft (act giahoa, two-way) ---------- */
 function wdFrameItem(a){const own=(a.inv||[]).filter(e=>e&&!e.h&&!e.t&&!wdIsNt(e)&&IT[e.k]&&itm(e.k).pr>=30);if(own.length)return{take:own[0],k:own[0].k};
  const k=wdPickAt(Math.min(8,wdPOf(a)+1),"tram",1);return{take:null,k}}
-function wdFrame(a,t){ap(a,{bac:-40});a.schemes=(a.schemes||0)+1;if(typeof ducAdd==="function")ducAdd(a,BAL.eff.j92.ducWdFrame,"giá họa người khác");else ap(a,{duc:BAL.eff.j92.ducWdFrame});
+function wdFrame(a,t){ap(a,{bac:-BAL.actBac.giahoa}/* D-DATA-CD (law 4): the base of the giahoa price (jecon pays the part above it), read from BAL — was a typed −40 */);a.schemes=(a.schemes||0)+1;if(typeof ducAdd==="function")ducAdd(a,BAL.eff.j92.ducWdFrame,"giá họa người khác");else ap(a,{duc:BAL.eff.j92.ducWdFrame});
  const F=wdFrameItem(a);if(!F.k)return"";const nm=itm(F.k).n;
  if(!aRoll(oPlant(a,t),a)){/*evok: giahoa act (runAct deed)*/evA(t,a,BAL.eff.j92.evWdFrame);relAdd(a,t,BAL.eff.j92.wdFrame);return `<span class="r">Người lén mang ${nm} vào phòng ${wdNm(t)} bị bắt, khai ra ${wdNm(a)}.</span> ${wdNmC(t)} nắm ${balAb(BAL.eff.j92.evWdFrame)} chứng cứ. `}
  if(F.take){const i=a.inv.indexOf(F.take);if(i>=0)a.inv.splice(i,1)}
