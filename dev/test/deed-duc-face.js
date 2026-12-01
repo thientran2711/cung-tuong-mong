@@ -12,7 +12,8 @@
    EV-FACE-SVT-FIX (RV-D-35 FAIL 1–2 + N2 / N3): DRAWN rows (kitParse / dilLine / optLine): a SURE Đức stands in the Tốn row, exact, never as marks (OD L2677);
    R5 the real pick (chooseM) of «Bày mưu» takes only the plot deed's Đức, drawn Tốn = plot + strike; R6b the illAsk dialog option; R7b flirt = an OUTCOME
    (go runs on success only: win Δ = the mark in the Kèm under Thành, lose 0); R14 «Xin đồng minh» 4 answers (deed + Đức only when the item is handed over);
-   R14c an NPC asking her (the NPC's deed only when she hands it over); R15 the witness door (covWitOpts / covHint) clamped = the real covWitDo drop. */
+   R14c an NPC asking her (the NPC's deed only when she hands it over); R15 the witness door (covWitOpts / covHint) clamped = the real covWitDo drop;
+   D-S6: nhẹ / nặng sure deed Đức in Tốn exact on the row line, the DRAWN row and the door CARD row (kit ton), win and lose; vừa = outcome mark only. */
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'../..');const FILE=process.argv[2]||'index.html';
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(new URL(q.url,'http://x').pathname);if(p==='/')p='/'+FILE;const f=path.join(ROOT,p);if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.statusCode=404;return r.end()}fs.createReadStream(f).pipe(r)});
@@ -95,12 +96,20 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
   /* R16 (FIX-2, RV-D-35 S5): every «Hại người» ACT face's deed Đức (actCSee) is clamped at her Đức = the real take (ducAdd stops at 0): Đức 0 → no piece, Đức 1 → −1 at most */
   {const R={name:"R16 actCSee clamp",sp:6,rows:[]};try{const s0=S.duc;for(const k of Object.keys(ACT||{})){const n=(typeof covDucSee==="function"?covDucSee(k):0)+(typeof covSureSee==="function"?covSureSee(k):0);if(!(n<0))continue;const c=ACT[k].c||{},c0=c.duc||0;if(c0<0)continue;
      for(const du of [0,1,60]){S.duc=du;const f=((actCSee(k,c)||{}).duc||0)-c0;R.rows.push({k,du,f,want:Math.max(n,-du)})}}S.duc=s0}catch(e){R.err=String(e)}SP.push(R)}
-  /* R15 (RV-D-35 N3) the witness door (covWitOpts rows + covHint card): each tier's Đức = the hook's covDeedN, clamped at her Đức (0 → no piece) = the real drop of covWitDo */
-  {const W=[];for(const v of vs()){try{W.push({p:{ref:v,kind:"rival"},id:ledgerId(v)})}catch(e){}for(const sv2 of (v.staff||[]))if(sv2&&!sv2.out)W.push({p:{sid:sv2.sid,kind:"serv",name:sv2.name},id:"s"+sv2.sid})}
-   const Wok=W.filter(w=>w.id&&covPerson(w.id));if(Wok.length>=6){const ws=S.wsee;const R={name:"R15 Đối phó nhân chứng",sp:5,rows:[]};let wi=0;try{
-    for(const du of [60,1,0]){for(const [x,k] of [["nhe","wthreat"],["nang","wkill"]]){const w=Wok[wi++]/* a fresh witness each row: a silenced / dead one leaves the door */;const id=w.id;S.wsee={tt:[id]};S.duc=du;const O=covWitOpts(w.p);const o=O.find(q=>q.cov===x);const h=covHint(x,id);
-      const fm=(T(o&&o.x||"").replace(/−/g,"-").match(/Đức\s*(-\d+)/)||[])[1];const hm=/Đức\s*[−-]/.test(T(h))/* RV-D-35: a Đức piece (marks «Đức −−»), not a «Đức phi» in the witness name */;const d0=S.duc;const rr=roll;roll=()=>true;try{covWitDo(S,id,x,true)}catch(e){}finally{roll=rr}
-      R.rows.push({du,x,face:fm?+fm:0,hint:hm,real:Math.round(S.duc-d0)})}}}catch(e){R.err=String(e)}finally{S.wsee=ws}SP.push(R)}}
+  /* R15 (RV-D-35 N3) the witness door (covWitOpts rows + covHint card): each tier's Đức = the hook's covDeedN, clamped at her Đức (0 → no piece) = the real drop of covWitDo.
+     D-S6 (OD L2677, law 3 / 11): nhẹ / nặng write the deed on EVERY try → a SURE price: the row line «tốn: Đức …», the DRAWN row (optLine → kit rows) Tốn exact,
+     the door CARD row (PEND.door wrapper, kit option field ton) Tốn exact — win AND lose take it; never a Đức mark (kèm / nhưng) on those tiers.
+     vừa takes Đức only when she accepts → an outcome mark in the Kèm under Thành, never in Tốn (win Δ = covDeedSee, lose 0). */
+  {const W=[];for(const v of vs()){try{W.push({p:{ref:v,kind:"rival",name:v.name},id:ledgerId(v)})}catch(e){}for(const sv2 of (v.staff||[]))if(sv2&&!sv2.out)W.push({p:{sid:sv2.sid,kind:"serv",name:sv2.name},id:"s"+sv2.sid})}
+   const Wok=W.filter(w=>w.id&&covPerson(w.id));if(Wok.length>=12){const ws=S.wsee;const R={name:"R15 Đối phó nhân chứng",sp:5,rows:[]};let wi=0;
+    /* the door card the tap opens (PEND.door «wit», jcover wrapper) for this witness standing alone on the stage */
+    const card=(w,x)=>{const c0=curPeople;try{curPeople=window.curPeople=()=>[w.p];S.visit=S.visit||{people:[]};const P=PEND.door({i:0,k:"wit"});const o=((P&&P.o)||[]).find(q=>String(q.n||"").split(" · ")[0]===COVN[x]);return o?{ton:(o.ton&&o.ton.duc)||0,hint:String(o.hint||"")}:null}catch(e){return {err:String(e)}}finally{curPeople=window.curPeople=c0}};
+    try{for(const du of [60,1,0]){for(const [x,k] of [["nhe","wthreat"],["nang","wkill"],["vua","wbribe"]])for(const win of [true,false]){if(x==="vua"&&du===1)continue;const w=Wok[wi++%Wok.length]/* a fresh witness each row: a silenced / dead one leaves the door */;if(!w||!covPerson(w.id))continue;const id=w.id;S.wsee={tt:[id]};S.duc=du;S.bac=Math.max(S.bac||0,2000);S.suc=Math.max(S.suc||0,80);
+      const O=covWitOpts(w.p);const o=O.find(q=>q.cov===x);const h=covHint(x,id);const cd=card(w,x);
+      const xs=T(o&&o.x||"");const fm=(xs.match(/(?:^|·\s*)tốn:\s*[^·]*Đức\s*(-\d+)/)||[])[1];const xk=/(?:kèm|thành):[^·]*Đức\s*-\d/.test(xs)&&!/(?:^|·\s*)tốn:/.test(xs);
+      const hm=/Đức\s*[−-]/.test(T(h))/* a Đức piece (marks «Đức −−»), not a «Đức phi» in the witness name */;let dr="",drT=0,drM=[];try{dr=optLine(o);drT=tonDuc(dr);drM=marksDuc(dr)}catch(e){drT="ERR "+e}
+      const want=CDS(k),d0=S.duc;const rr=roll;roll=()=>win;try{covWitDo(S,id,x,win)}catch(e){}finally{roll=rr}
+      R.rows.push({du,x,win,face:fm?+fm:0,xk,hint:hm,drT,drM,card:cd&&cd.ton,cardH:cd?/Đức\s*[−-]/.test(T(cd.hint)):null,cErr:cd&&cd.err,real:Math.round(S.duc-d0),want})}}}catch(e){R.err=String(e)}finally{S.wsee=ws}SP.push(R)}}
   /* R11 clamp: Đức 1 and Đức 0 on Mua chuộc */
   for(const du of [1,0]){const s=sv();if(!s)continue;road(`R11 Đức ${du} (Mua chuộc)`,()=>{const B2=card15(s).find(b=>b.n==="Mua chuộc");return B2?B2.x:""},()=>{bribeServ(S,s)},{duc:du,dr:f=>kitParse(f)})}
   /* R12 illBuy, maid refuses: no deed, no Đức */
@@ -127,7 +136,10 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
  if(r.sp===6){ok(!r.err&&r.rows.length>=3,`${r.name}: ${r.rows.length/3} acts${r.err?" ERR "+r.err:""}`);const bad=r.rows.filter(x=>x.f!==x.want);ok(!bad.length,`${r.name}: face Đức = real take at Đức 0 / 1 / 60 · bad ${bad.length} ${bad.slice(0,4).map(x=>x.k+"@"+x.du+":"+x.f+"≠"+x.want).join(" ")}`)}
  if(r.sp===4){ok(!r.err&&r.ask===0&&r.give===1&&r.got,`${r.name}: deed at the ask ${r.ask} (0) · deed when she hands it over ${r.give} (1) · item with the NPC ${r.got} ${r.dx||""}${r.err?" ERR "+r.err:""}`)}
  if(r.sp===4){ok(!r.err&&r.tellHas&&r.tq&&r.tell===1&&/xin đồ cấm/.test(r.tellDx)&&!/lén mua/.test(r.tellDx)&&r.tellEv>0&&r.tellCap>=1,`${r.name} «đem chuyện đi kể» (FIX-2): ask deed ${r.tell} (1) «${r.tellDx}» · evidence room +${r.tellCap} (≥1) · the told one holds chứng cứ +${r.tellEv} (>0) · line «${r.tellR}»${r.err?" ERR "+r.err:""}`)}
-  if(r.sp===5){ok(!r.err&&r.rows.length===6,`${r.name}: 6 rows${r.err?" ERR "+r.err:""}`);for(const x of r.rows)ok(x.face===x.real&&x.hint===(x.real!==0),`${r.name} ${x.x} at Đức ${x.du}: row Đức ${x.face} · card piece ${x.hint} · real ${x.real}`)}
+  if(r.sp===5){ok(!r.err&&r.rows.length>=14,`${r.name}: ${r.rows.length} rows (nhẹ / nặng / vừa × Đức 60 / 1 / 0 × win / lose)${r.err?" ERR "+r.err:""}`);
+   for(const x of r.rows){const tag=`${r.name} ${x.x} at Đức ${x.du} ${x.win?"win":"lose"}`;
+    if(x.x!=="vua"){ok(x.real===x.want&&x.face===x.real&&x.drT===x.real&&!x.drM.length&&x.card===x.real&&!x.hint&&!x.cardH&&!x.cErr,`${tag}: real ${x.real} (want ${x.want}) · line tốn ${x.face} · DRAWN Tốn ${x.drT} · card Tốn ${x.card} · marks: drawn ${x.drM.join(",")||"none"} / hint ${x.hint} / card hint ${x.cardH}${x.cErr?" ERR "+x.cErr:""}`)}
+    else{ok(x.real===(x.win?x.want:0)&&x.drT===0&&x.card===0&&x.hint===(x.want!==0)&&(x.want===0||x.drM.includes("kèm")),`${tag}: real ${x.real} (want ${x.win?x.want:0}) · DRAWN Tốn ${x.drT} (0) · card Tốn ${x.card} (0) · outcome mark: drawn ${x.drM.join(",")||"none"} / hint ${x.hint}`)}}}
   if(r.sp===3){ok(!r.err&&r.ans.length===4,`${r.name}: 4 answers tapped${r.err?" ERR "+r.err:""}`);
    for(const a of r.ans.filter(a=>a.ix===3))ok(a.q&&a.deeds===1&&/xin đồ cấm/.test(a.dx)&&!/lén mua/.test(a.dx)&&a.dDuc===a.dk&&a.ev>0&&a.cap>=1,`${r.name} answer «đem chuyện đi kể» (FIX-2): the ASK deed ${a.deeds} (1) «${a.dx}» · Đức Δ ${a.dDuc} (want ${a.dk}) · evidence room +${a.cap} (≥1) · the told one holds chứng cứ +${a.ev} (>0; told one present ${a.q})`);
    for(const a of r.ans.filter(a=>a.ix!==3)){const gave=a.got>0;ok(gave?(a.deeds===1&&a.dDuc===a.dk):(a.deeds===0&&a.dDuc===0),`${r.name} answer ${["Đưa","Nhường lại","khéo từ chối","đem chuyện đi kể"][a.ix]}: item ${a.got>0?"handed over":"kept"} · deeds ${a.deeds} ${a.dx} · Đức Δ ${a.dDuc} (want ${gave?a.dk:0})`)}

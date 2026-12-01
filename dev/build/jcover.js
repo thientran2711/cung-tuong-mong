@@ -152,9 +152,9 @@ function covWitOpts(p){const id=covWitId(p);if(!id||!covSaw(S,id).length)return[
     never sits in the green Thành row — the Đức of the deed (jcover deed hook: deedAdd runs on success AND failure for nhẹ / nặng) comes either way →
     ONE «kèm:» at the END of x (= what j25 optLine does with o.kem, the ACT-MOVE-6 either-way side effect; kept inside x because the folded door
     row carries only x; never twice — the kit drops a repeated chip and left an empty Kèm row); vừa pays its bạc (o.w, applied on success) and takes its Đức only on success → Kèm under Thành, Bại = she refuses, no bạc lost */
- return[mk("nhe",{c:{suc:-B.nhe.suc},x:`thành: ${wn} sợ hãi, câm lặng · hỏng: ${wn} không sợ, càng ghét ta${covDeedT("wthreat"," · kèm: ")}`,risk:`${wn} không sợ, càng ghét ta`,go:()=>log(covWitDo(S,id,"nhe",true)),fail:()=>log(covWitDo(S,id,"nhe",false))}),
+ return[mk("nhe",{c:{suc:-B.nhe.suc},x:`${covDeedT("wthreat","tốn: ")}${covDeedX("wthreat")?" · ":""}thành: ${wn} sợ hãi, câm lặng · hỏng: ${wn} không sợ, càng ghét ta`,risk:`${wn} không sợ, càng ghét ta`,go:()=>log(covWitDo(S,id,"nhe",true)),fail:()=>log(covWitDo(S,id,"nhe",false))}),
   mk("vua",{w:{bac:-bac},x:`thành: ${wn} nhận ${bac} lượng bạc, câm lặng · kèm: ${fmt({bac:-bac})}${covDeedT("wbribe")} · hỏng: ${wn} từ chối, ta không mất bạc`,risk:"từ chối thì ta không mất bạc",go:()=>log(covWitDo(S,id,"vua",true)),fail:()=>log(covWitDo(S,id,"vua",false))}),
-  mk("nang",{x:`thành: ${wn} không còn trên đời · hỏng: Danh ${balSg(covB().danh[covTier("wkill")])}, ${wn} biết kẻ chủ mưu${covDeedT("wkill"," · kèm: ")}`,risk:`Danh ${balSg(covB().danh[covTier("wkill")])}, ${wn} biết kẻ chủ mưu`,go:()=>log(covWitDo(S,id,"nang",true)),fail:()=>log(covWitDo(S,id,"nang",false))})]}
+  mk("nang",{x:`${covDeedT("wkill","tốn: ")}${covDeedX("wkill")?" · ":""}thành: ${wn} không còn trên đời · hỏng: Danh ${balSg(covB().danh[covTier("wkill")])}, ${wn} biết kẻ chủ mưu`,risk:`Danh ${balSg(covB().danh[covTier("wkill")])}, ${wn} biết kẻ chủ mưu`,go:()=>log(covWitDo(S,id,"nang",true)),fail:()=>log(covWitDo(S,id,"nang",false))})]}
 /* WORD-CLEAR (MAIN 210, owner 30/11 ~02:25Z verbatim on the handover branch: «lúc có nhân chứng, báo là xử nhân chứng, tôi bấm vào không thấy thông tin
    hành động đó là được mất gì, tôi bấm bừa vào thì mới biết là thủ tiêu người đó. Phải để tên cho rõ như là thủ tiêu nhân chứng và hiện thông tin như thế nào chứ»):
    (1) the door says the deed: «Đối phó nhân chứng <tên>» on her button (the witness's own name, jcover talkOpts wrapper below), «Đối phó nhân chứng» as the card title;
@@ -167,12 +167,17 @@ DOOR.add({k:"wit",n:"Đối phó nhân chứng",cat:"muu-ke"/* MAIN 210 30/11 ~0
    result of each tier, no guess. TMK-WARN-5 (RV-189, law 3 / 4 / 11, no number changed): the SAME values as covWitOpts (BAL marks, never typed words):
    nhẹ / nặng take the deed's Đức on success AND failure (jcover deed hook on deedAdd) → Kèm after Bại; vừa pays bạc + Đức only when she accepts →
    Kèm under Thành; Bại = only what failure adds. */
+/* D-S6 (OD L2677 «Tốn exact for sure costs, Được / Mất marks only»; law 3 / 4 / 11, no mechanic change): nhẹ («wthreat») and nặng («wkill») write their deed
+   on EVERY try (covWitDo: deedAdd before / regardless of the roll) → the deed hook's Đức is a SURE price: Tốn, exact, clamped at her Đức (covDeedSee = the
+   real ducAdd take). The row line (covWitOpts x «tốn: Đức …»), the door card row (kit option field ton, §13.16) and the person-card door face (jone ONE.face
+   reads the row line) all carry it; it is no longer a «kèm» / «nhưng» mark. vừa («wbribe») takes Đức only when she accepts → stays a mark under Thành. */
+function covWitTon(x){return x==="nhe"?covDeedSee("wthreat"):x==="nang"?covDeedSee("wkill"):0}
 function covHint(x,id){const wn=covWho(covPerson(id))||"người ấy",V=covB(),mk=t=>typeof markTxt==="function"?markTxt(t):t;/* the kit marks of the same number (Đức −−), as the plaque rows of x */
- if(x==="nhe")return `${wn} sợ hãi, câm lặng; hỏng thì ${wn} không sợ, càng ghét ta${(d=>d?`; nhưng ${mk(d)}`:"")(covDeedX("wthreat"))}`;
+ if(x==="nhe")return `${wn} sợ hãi, câm lặng; hỏng thì ${wn} không sợ, càng ghét ta`;
  if(x==="vua")return `${wn} nhận ${covWitBac(S,id)} lượng bạc, câm lặng; nhưng ${mk(`Bạc ${balSg(-covWitBac(S,id))}${covDeedT("wbribe")}`)}; hỏng thì ${wn} từ chối, ta không mất bạc`;
- return `${wn} không còn trên đời; hỏng thì ${mk(`Danh ${balSg(V.danh[covTier("wkill")])}`)}, ${wn} biết kẻ chủ mưu${(d=>d?`; nhưng ${mk(d)}`:"")(covDeedX("wkill"))}`}
+ return `${wn} không còn trên đời; hỏng thì ${mk(`Danh ${balSg(V.danh[covTier("wkill")])}`)}, ${wn} biết kẻ chủ mưu`}
 (function(){const P0=PEND.door;PEND.door=pp=>{const P=P0(pp);try{if(P&&pp&&pp.k==="wit"){const p=curPeople()[pp.i];const id=covWitId(p);const X={[COVN.nhe]:"nhe",[COVN.vua]:"vua",[COVN.nang]:"nang"};
- for(const o of P.o||[]){const nm=String(o.n||"").split(" · ")[0];if(X[nm])o.hint=covHint(X[nm],id)}}}catch(e){console.error("jcover door",e)}return P}})();
+ for(const o of P.o||[]){const nm=String(o.n||"").split(" · ")[0];if(X[nm]){o.hint=covHint(X[nm],id);const dn=covWitTon(X[nm]);if(dn)o.ton=Object.assign({},o.ton||{},{duc:((o.ton||{}).duc||0)+dn})}}}}catch(e){console.error("jcover door",e)}return P}})();
 /* the options join the RAW list (inside the jdoor fold, so the three fold into the one door) */
 (function(){const t0=talkOpts;talkOpts=function(p){DOOR.raw++;let A;try{A=t0.apply(this,arguments)}finally{DOOR.raw--}
  try{if(Array.isArray(A)&&p&&S&&!S.dead){const X=[];if(p.kind==="maid"){const o=covWipeOpt();if(o)X.push(o)}if(p.kind!=="emp"&&p.kind!=="th")X.push(...covWitOpts(p));if(X.length){const B=A.slice();X.forEach(o=>B.push(o));A=B}}}catch(e){console.error("jcover opts",e)}
