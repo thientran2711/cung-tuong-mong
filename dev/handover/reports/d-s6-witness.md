@@ -41,3 +41,21 @@ KIT CHECK: reuses the kit option field `ton` (§13.16, display only), the row li
 ## Seen, not changed (for the foreman)
 - R14 «đem chuyện đi kể» flake in deed-duc-face (1 of 8 runs, told one +0 chứng cứ).
 - Offline person-card Mưu kế list buttons at 20x15 px on LIVE too (offline only? not checked online — no CDN here).
+
+## RV-D-37 (reviewer; diff vs de5d60e6 only)
+
+PRIORITY #1 CHECK: OD L2677 (Tốn exact for sure costs; Được / Mất marks) | main 3edaeb16 → moved to 98fc3b0d during review | review/d-s6-witness 2f1eb1b7 (base review/ev-face-svt-r3-rv35 de5d60e6, RV-D-35 PASS) | claims D-S6 SSK.
+KIT CHECK: reuses kit option field `ton` (KIT §13.16), kitParse/optLine «tốn:», markTxt for Kèm; no kit code, no custom row/chip. kit-std-scan REPORT_ONLY Fold + iPad: branch PASS = LIVE PASS.
+
+## VERDICT: **PASS** — lander **b5273d83** (review/d-s6-witness-rv37 = 2f1eb1b7 + merge LIVE 98fc3b0d, clean, 0 conflicts; FF of LIVE 98fc3b0d; built index.html/sw.js/assets.json = LIVE's, lander rebuilds)
+
+1. Sure vs outcome: covWitDo writes deedAdd «wthreat» (nhẹ) and «wkill» (nặng) BEFORE the roll, on win AND lose → Đức is sure at the pick → Tốn exact. «wbribe» (vừa) is written only after the acceptance branch → outcome → stays a Kèm mark under Thành. Correct. My mutation (nhẹ deed only `if(ok)`) in the built page: deed-duc-face FAIL 2 (nhẹ lose rows: real 0 vs Tốn −2 / −1) → the gate does bite.
+2. Law 11 family: python3 dev/tools/wit-face-scan.py + grep of every covDeedT/covDeedX in a «kèm»/«nhưng» context: the only remaining Kèm Đức marks are vừa (wbribe, outcome) and flirt j22 (deed on success only = outcome) — both correct. Other sure-deed faces (mlbeat, sbribe, mangift, tm) already use «tốn:». Witness faces = covWitOpts line, PEND.door wrapper (ton), covHint, ONE.face (reads the row line); NPC has no face. Family complete.
+3. Law 16: diff = jcover.js face strings + covWitTon + test + scan tool; covWitDo / deedAdd untouched; real take identical before / after (gate R15 `real` = covDeedSee on 16 rows; LIVE gets the same real number, only the face moved).
+4. Kit first: `ton` is the kit field; PEND.door wrapper merges Đức into it; no custom row.
+5. deed-duc-face (built offline, CDN aborted): branch Fold ×3 + iPad ×3 = 5 PASS, 1 FAIL 1 (R14). LIVE 3edaeb16 FAIL 45 (R15 14). Mutation above FAIL 2.
+   **R14 «đem chuyện đi kể» flake (1/6 here, 1/8 worker) = the GAME state, not the gate**: the gate asserts `evG(q,S)-e0>0` after rcvSabO go → `evA(q,p,one)` (jrcv:210); evA is deed-cap / room limited and the random world can leave the told one with no room (deed cap already full) so +0 although the ask deed landed (the same line printed deed 1, Đức Δ −2 = want, evidence room +1). Untouched by S6 (jrcv.js not in the diff). FOR FOREMAN D: separate item — either make evA's cap deterministic for the gate or have the gate pick a world with room; no player harm found (the deed + Đức are right).
+   Also seen: rcv-sab-face once FAIL 4 («blockf» rows: win-only Đức → THÀNH / absent button) in 7 branch runs, PASS the other 6 (LIVE FAIL 115–123 as expected) — same random-world kind, not witness code; for the foreman.
+6. rcv-sab-face (6/7 PASS, see above), tell-face PASS, scheme-bac-face PASS, tat-duc-face PASS, one-core-guard PASS, oldsave-r1 (LIVE build as old) **16 / 16**, kit-std-scan = LIVE PASS both sizes, **0 deletions**. petsniff-cost-face not present in this tree.
+7. Real taps (Playwright hasTouch, offline, doorOpen(p,"wit") for the card; every pick = touchscreen.tap on the tier row, cleared #title overlay first): **Fold 755x1000 nhẹ: card Tốn «2 khắc·Sức 10·Đức 2» → Đức 60→58 (−2)**; **iPad 1180x820 nặng: card Tốn «2 khắc·Đức 8» → Đức 60→52 (−8)**; card vừa read «Kèm Bạc −−, Đức −−» (mark, under Thành). Card Tốn = real take; 0 page errors. NOT verified by me: the worker's «Mưu kế buttons 20x15 px offline» (I opened the door card with doorOpen, not through the person tab, and the offline harness had the #title screen covering taps until hidden) — no evidence it is a LIVE bug; if the foreman wants it, a separate online check is needed.
+Shots: none stored (scratch only).
