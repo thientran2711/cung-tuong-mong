@@ -2783,7 +2783,7 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
             ≥ backTin; ngoaiRoll = odds a month. */
 BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
 /* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
-BAL.kitReach={animMs:4000};
+BAL.kitReach={animMs:4000,ghostMs:2000};/* ghostMs (F-KHOST3): how long an open dialog may show a card that is no longer the queue's first before the guard repaints the queue */
 /* E2-HOME-GUEST (owner OD 30/11 ~18:30Z + MAIN 217 ruling (1)–(4)): visitors to HER palace are announced (one card, Nhẹ · Vừa · Nặng), leave after
    (linger only with a stated reason), and anyone present at a secret act can witness it with odds (jhguest).
    decl    = thiện cảm lost when she sends word she is ill (Nhẹ), × BAL.net.n.hgDecl by the visitor's nết (a proud one takes it worse)
