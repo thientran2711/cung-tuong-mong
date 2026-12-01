@@ -110,3 +110,33 @@ Law 1 family scan (`(ap|punPlus|ducAdd)(x,{stat:-N` over j92.js, jwd92b.js, jwdi
 | j92:306 | bac −40 | yes (giahoa) | yes (Tốn) | FIXED → BAL.actBac.giahoa |
 | j92:401 | sung −6 (punPlus, NPC loses own ngự tứ and is told on) | no (wdNtLost NPC branch) | no (news line prints no number) | NOTED, not changed: her twin path uses BAL.eff.j92.sungWdNtMonth = −10 (j92:398/408), so NPC −6 vs her −10 is a two-way (law 1) + one-core (law 4) gap; changing it changes NPC mechanics → foreman / law 16 call |
 No other hand-typed stat payment in the wd files. Outside the wd family (INFO for the one-core lane, not touched): j28:112 sung −2, j54:103/104/106/117/129, j71:95 bac −20, j8:348 sung −20, jbal2:69 bac −20, jpet:90–92.
+
+## RV-D-36 (review of review/d-data-d dfd25a49, base review/ev-face-rescan-c-rv32 aa1f478b)
+PRIORITY #1 CHECK: OD «giá họa/giahoa» 3 hits, none on the base price | main origin/main e3831aa9 j92:306 still `ap(a,{bac:-40})` | review/* review/d-data-cd b8ab0c2a (gate source), review/ev-face-rescan-c-rv32 aa1f478b (base, -c Đức token kept), review/ld1-bundle-12 1ed6136f (contains aa1f478b); no other branch touches wdFrame or jpet petWrapAct cost | claims: FOREMAN_D_STATUS, RV-D-36 = this session.
+KIT CHECK: no UI touched (a data token + a test file). kit-std-scan REPORT_ONLY SUBS=0 Fold+iPad: branch 0 on all 23 rules = LIVE e3831aa9 0.
+Builds: offline (CTM_IMG_BASE="") branch dfd25a49 + LIVE e3831aa9; every http(s) aborted.
+
+**VERDICT: FAIL 1** — the unit's own line is right; one same-kind sibling (law 11 / law 3+4) was left as INFO.
+
+What PASSES (checked myself):
+| check | LIVE e3831aa9 | branch dfd25a49 |
+|---|---|---|
+| wdframe-bac-face (gate) | FAIL 16 | PASS (24 taps, her + NPC, base 40/55/25) |
+| my mutation: wdFrame pays `round(BAL.actBac.giahoa*1.1)` | — | gate FAIL 24 (caught) |
+| one-core-guard | PASS inline 2607 | PASS fails 0, inline 2605 ≤ 3592 |
+| oldsave-r1 (old = LIVE build) | — | 16 / 16 |
+| kit-std-scan REPORT_ONLY Fold+iPad | 0 ×23 rules | 0 ×23 rules (= LIVE) |
+| rcv-sab-face | — | PASS ×2 alone (one run under 4 parallel browsers gave FAIL 3 «blockf card row absent» — load flake, not giahoa; rerun alone PASS twice) |
+| diff | — | 2 files +26/−1 (the one replaced line), 0 removals |
+| merge-tree onto review/ld1-bundle-12 1ed6136f | — | clean (tree c76b74ce), base aa1f478b already in ld1-12 |
+
+Law 6/11 «face = real cost in every state» for giahoa (analysis + probes): jecon's wrapper pays `econSchemePrice − c0` (c0 = `-BAL.actBac.giahoa`, copied at load; my grep: BAL.actBac is never written at runtime), wdFrame now pays `BAL.actBac.giahoa` → total = econSchemePrice exactly; the rank / guard multiplier (econSchemeMul) and her frozen card price (jtamco ECON_PRFZ) live only in the jecon part, so they stay exact; the road's Tâm cơ / hire are paid separately by econRoadPay; the j95c motive veto refunds the jecon part and wdFrame is never reached (base unpaid) → 0 for nothing. Own probes (scratch, not committed):
+- her REAL road card (PEND.roadpick option → go() → econRoadGo → doAct → runAct; a sent servant's deed landed with ptTick): every tap whose act ran to the end matched — 7/7 (Làm như thường 82/88 incl. sent-servant landing, Hao tâm cơ 84/90, Thuê người 118/122/122 = price + hire). Taps that did not finish in the harness (doAct gate for targets beyond the first 3, deed not landed) charged 0 or only the hire — never a wrong amount. DOM-level: the handler driven is the real card option `go()` (no offline-hang plaque involved, so no Fold/iPad real-tap needed).
+- NPC (law 1) through ACT.giahoa.f with the road forced: plain 40/44/48/52 and hire 60/64/68/82 = econSchemePrice (+hire) — 6/6 PASS on branch.
+- INFO (pre-existing, not this unit): the jwd92b monthly plant calls wdFrame directly, so that NPC pays only the base 40 while her (and the NPC ACT path) pay the target-priced price; its ok() checks bạc ≥ the priced amount. Two-way gap of the price multiplier, no face involved — for the foreman's one-core / two-way queue.
+
+FAIL 1 (law 11 «fix the whole group» + law 3 face exact + law 4) — jpet.js:91, the SAME kind as j92:306 (a target-priced scheme whose pay path types its base by hand), left as INFO in §D-DATA-D:
+`petWrapAct("slowpoison",a=>{…ap(a,{bac:-40})})` — when her pet sniffs the food (petSniff), the jpet wrapper (loads after jecon: assemble index jecon 171, jpet 195 → it is the OUTER wrapper) returns before jecon's f, so only the typed 40 is paid. Probe (branch, petSniff forced, ACT.slowpoison.f(S,t)): face actBac("slowpoison",S,t) 94 / 78 / 68 / 62 / 62 → real 40 / 40 / 40 / 40 / 40 (5/5 mismatch). If BAL.actBac.slowpoison moves, even the base drifts.
+Fix: let the cost get the target (`A0.f=function(a,t){…if(m){cost(a,t);return m}…}`) and pay `ap(a,{bac:-actBac("slowpoison",a,t)})` (the face price, frozen price included); same file family, law 4 only (values equal today): jpet:90 `{duc:-10}` → `{duc:-BAL.actDuc.poison}` (probe: poison face 10 = real 10), jpet:92 `{duc:-20}` → `{duc:BAL.eff.j8.kpoisonCost}`. Extend wdframe-bac-face (or a sibling gate) with the sniffed slowpoison: her + NPC, real == actBac face, and BAL.actBac.slowpoison moved 40/55/25. Rescan with a pattern that catches any `ap(x,{stat:-<literal>})` inside an ACT f / wrapper of a priced act (my scan: wd files clean except j92:401; jpet:90–92 are the only act-pay wrappers with literals; j14:85 / j42:310 / j54 / j71 / jts:380 are not act prices — INFO, as §D-DATA-D lists).
+
+j92:401 facts (confirmed, not in this unit): NPC branch of wdNtLost pays `punPlus(p,{sung:-6},…)` typed, while her twin path (j92:398 hidden-loss caught) pays `BAL.eff.j92.sungWdNtMonth` = −10 (jbaleff:56) → law 1 + law 4 gap, a mechanics change for the foreman (law 16).
