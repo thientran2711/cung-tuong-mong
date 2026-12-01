@@ -1195,3 +1195,4 @@ D-PLAY-B (C-PLAY-1 B16 B53 know; B27 B28 B30 B48 register; B52 ???; B58; B62) | 
 EV-FACE-RESCAN-3 RESULT (jrcv asker «kể» Danh piece ×RCVK; deed Đức in Tốn of every ACT face incl. «Giao cho người làm») | review/ev-face-rescan-c dcd35b48 | session_01964izCoLYsA3b1t4K489UA (opus, Foreman D c5) | DONE (SSK; report §EV-FACE-RESCAN-3 RESULT; real taps NOT done) | 01/12 16:47Z
 RV-D-26 (review review/ev-face-rescan-c dcd35b48) | reports/ev-face-rescan-c-rv26.md | session_01964izDbi6H54NdrX1in32B (opus, Foreman D c5) | RUNNING | 01/12 16:47Z
 EV-FACE-RESCAN-4 (scheme Bạc face vs jecon real price; -3 handed over) | review/ev-face-rescan-d | session_01964izDdzFeJsSDB4QbpEuB (opus, Foreman D c5) | RUNNING | 01/12 16:48Z
+EV-FACE-B-FIX (RV-D-25 FAIL 2: tai mắt tell oán + Cài tai mắt/Mua chuộc family; rebase onto be480ae9) | review/ev-face-rescan-b | session_01964izDWRahQ4UdJTTWarmL (opus, Foreman D c5) | RUNNING | 01/12 16:54Z
