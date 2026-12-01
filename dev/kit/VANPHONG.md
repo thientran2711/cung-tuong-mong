@@ -125,6 +125,8 @@ Nguồn đối chiếu (chuyên gia, sếp OD:L1327): bản lồng tiếng / ph�
 ### 2.2 Ai gọi ai thế nào
 | Người nói → người nghe | Tự xưng | Gọi | Ghi chú |
 |---|---|---|---|
+| Tú nữ (chưa có sắc phong) → Hoàng thượng / Thái hậu / Hoàng hậu | thần nữ | Hoàng thượng · Thái hậu · Hoàng hậu nương nương | chưa là phi tần nên chưa xưng "thần thiếp"; không xưng "con" với Thái hậu (D-PLAY-B B28) |
+| Tú nữ ↔ tú nữ (cùng kỳ tuyển) | muội (nhỏ tuổi hơn) · ta (lớn tuổi hơn) | tỷ tỷ / muội muội (theo tuổi) · tên khi đã biết tên | ngang hàng: không "tiểu chủ", không "vi thần", lời chào "ra mắt" (D-PLAY-B B27) |
 | Phi tần (mọi phẩm) → Hoàng thượng | thần thiếp | Hoàng thượng | thân mật lắm mới "Hoàng thượng…" kèm làm nũng; không bao giờ "chàng" |
 | Phi tần → Thái hậu | thần thiếp | Thái hậu | lễ: "Thần thiếp thỉnh an Thái hậu, Thái hậu vạn phúc kim an" |
 | Phi tần → Hoàng hậu | thần thiếp | Hoàng hậu nương nương / nương nương | |

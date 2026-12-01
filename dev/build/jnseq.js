@@ -59,4 +59,12 @@
  W("kaTitled",o=>function(s){let P=[];try{P=(typeof rivals!=="undefined"?rivals:[]).filter(v=>v&&v.name&&String(s).includes(v.name)&&nsPre(v))}catch(e){}if(!P.length)return o.apply(this,arguments);
   let x=String(s);P.forEach((v,i)=>{x=x.split(v.name).join(`\u0001${i}\u0002`)});x=o.call(this,x);P.forEach((v,i)=>{x=String(x).split(`\u0001${i}\u0002`).join(v.name)});return x});
  W("grAddr",o=>function(b){if(nsPre(b)&&b!==(S&&S.emp))return "tiểu chủ";return o.apply(this,arguments)});
+ /* D-PLAY-B B27/B28 (VANPHONG 2.2 rows «Tú nữ»): before the edict a tú nữ is no consort, no official — to Hoàng thượng / Thái hậu / Hoàng hậu she is
+    «Thần nữ» (never «Thần thiếp» / «Vi thần»); two tú nữ of the same selection are equals: the younger «Muội», the elder «Ta», each calls the other
+    «tỷ tỷ» / «muội muội» by age, verb «ra mắt» (LIVE: a girl out of rivals fell to k61Kind "other" → «Vi thần thỉnh an tiểu chủ») */
+ const nsTop=b=>{try{return !!b&&(b===S.emp||(S.thO&&b===S.thO)||(b!==S&&(rivals||[]).includes(b)&&!!b.queen))}catch(e){return false}};
+ const nsAge=p=>{try{return +(p===S?S.age:p.age)||0}catch(e){return 0}};
+ const nsPeer=(a,b)=>!!a&&!!b&&a!==b&&nsPre(a)&&nsPre(b);
+ W("grSelf",o=>function(a,b){if(nsPre(a)){if(nsTop(b))return "Thần nữ";if(nsPeer(a,b))return nsAge(a)<=nsAge(b)?"Muội":"Ta"}return o.apply(this,arguments)});
+ W("grSay",o=>function(a,b){if(nsPeer(a,b))return `“${grSelf(a,b)} ra mắt ${nsAge(a)<=nsAge(b)?"tỷ tỷ":"muội muội"}.”`;return o.apply(this,arguments)});
  window.nsPre=nsPre})();
