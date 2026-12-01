@@ -13,3 +13,16 @@ Restack on LIVE 705128c6 = review/kit-label-net-rv9 40cd4d2b3a (built-only: inde
 | qc B-QC-2 (same source on 2d997dfd, x5) | perf PASS (tasks>200 58/64, buổi 2495/2814) · core gates PASS (G4 crawl flake: branch + LIVE alone 106/0) · old save ok · stat-fx.js not discriminating on that box (branch = LIVE outcome) |
 Laws: 3 (numbers honest: a −12 change no longer reads −24) · 11 (every top-bar stat key, both signs, + coin path kept).
 ### VERDICT: ★ PASS — LAND READY review/kit-label-net-rv9 40cd4d2b3a (FF of LIVE 705128c6).
+
+## REVIEW 2 (unit pre-review) — review/kit-hint-road-nghi 0d7d9719 (B-CHAIN-3, K-HINT-ROAD-NGHI; = 0fdf0f78 merged on LIVE 705128c6, FF ✓)
+KIT CHECK: inside the kit hint / row parts (jk2b KIT_HINT_ROAD, j63 kaRows Kèm rule); no new part, no new words (road text = j70's own).
+Source delta vs LIVE: jk2b.js (KIT_HINT_ROAD widened: «Bày mưu» | «ra tay ngay chỉ» | «<name> sinh nghi thì khó thành hơn» | «sa xuống <odds> thì đành bỏ mưu») + j63.js (a Kèm-line road piece stays in the Kèm row) + new test.
+| check (file:// build of 0d7d9719, each alone) | result |
+|---|---|
+| kit-hint-road-nghi Fold + iPad | PASS: 130 routes · 7280 lines · 21840 road pieces · bad 0 / 0 |
+| KMUT=1 (old /^Bày mưu\s/) | FAIL 65520 (e.g. «ra tay ngay chỉ Mong manh – … sinh nghi …» in kr-bai of «Giao cho người làm») — test bites |
+| kit-hint-road · kit-hint-kem (333/333) · kit-hint-all (1541 options, HIDDEN 0) · kit-tier-rows | PASS · ALL OK · ALL PASS · ALL PASS |
+| one-core-guard | PASS |
+Laws: 3 (before = after: the road reads as the road, never a green Được) · 11 (every route × odds × senior × shape × card × device).
+Not run here: D's d-focus-gm-b gate (D's branch) — FOREMAN D re-runs it on its stack.
+### UNIT VERDICT: PASS — becomes ★ LAND READY when keeper 14 OK + B-QC-3 qc PASS arrive (no re-review needed unless the sha changes code).
