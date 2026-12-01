@@ -1101,3 +1101,4 @@ RV-D-9 (BIG reviewer review/d-chain-r2 eea9a056, delta vs RV-D-5 FAIL) | reports
 STORY-SPINE-C (fix RV-D-8 FAIL 5 on story-spine-b; base rv8 34f079fe, merge LIVE da09b0f4) | review/story-spine-b | session_01964izEcL4yD8jsyed4pD6q (opus, Foreman D c3) | RUNNING | 01/12 01:28Z
 E2-N16-FIX-2 (round 3: fix RV-E2-43 FAIL on N16 unit 1: law 3 shown=applied family + 1 helper + generic test, real house, giả thai evidence, NPC flight visible, BAL punish) | review/e2-n16-cards (base rv2 5fb03019) | session_01DgYSWmRjo7Erx6M8wMpzGo (opus, Foreman E2 c5) | RUNNING | 01/12 01:54Z
 D-CHAIN-5 (fix RV-D-9 FAIL 1 + K-HINT-ROAD merge when ready) | review/d-chain-r2 (from eea9a056) | session_01964izGYcdQa4jHPFGaUBjD (opus, Foreman D c3) | RUNNING | 01/12 02:00Z
+RV-D-10 (reviewer review/ev-choice3-r2 872e6907, delta vs RV-D-7) | reports/ev-choice3-r2-rv10.md | session_01964izGNoHVKmBL9A534je8 (opus, Foreman D c3) | RUNNING | 01/12 02:02Z
