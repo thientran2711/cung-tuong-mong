@@ -136,3 +136,29 @@ Other inpage6 users (stat-pace, r10e-save-size, promo-root, roster_audit, seatca
 Merge: LIVE **4bc3de03** merged (assemble = LIVE list incl. jev3 + jssdat*, jss last; built files rebuilt offline, CDN 403: assets.py skipped, CDN manifest list from LIVE sw.js); **0 file deletions** vs LIVE.
 Shots: scratch only (/home/user/wt/sse-shots), none in git; looked at Fold + iPad (1-vuoan, chip rows, enemy top-bar crops).
 Handover: none needed — all items done (layout part waits on the kit keeper, K-HUD-SLOT2-FOLD). ~94% xong / ~82% chơi được
+
+## §STORY-SPINE-F (01/12 ~16:10Z, worker session_01964izDNmi1UNmmriPGUdEs for Foreman D) — review/story-spine-c **4b762dcf** for MAIN LOOK
+PRIORITY #1 CHECK: OD law 3 + laws 7/9/10/11/12 | main LIVE 2d997dfd | review/story-spine-b c6695fbf (RV-D-15 PASS, STORY-SPINE-E) + review/kit-hud-slot2-fold 061a24ba (B-CHAIN-3, ★ KIT READY, at B-RV-8) | claims: this row only; reused kitHudSlotAdd vs seat (B-CHAIN-3 «FOR FOREMAN D»), kitGoalDetail §72 rows, lib/botlook.
+KIT CHECK: reuses kitHudSlotAdd §32.1s2 (data hook + samples 4th field `vs`), kitHudSlotFit t0/t1/t2 (B), oddsChip, kitStatEsc, kitGoalDetail §72 rows (chapModel data); no kit code (jk*) touched; checklist dev/kit/KIT_CHECKLIST.md.
+
+**Branch** review/story-spine-c = story-spine-b c6695fbf + merge LIVE 2d997dfd (582871bf^: assemble = LIVE list incl. jsangnay/jnotefix + jev3, then jssdat/-a/-b, jss last; KIT_REQUESTS + CHANGE unions) + merge kit-hud-slot2-fold 061a24ba (582871bf, clean except built files) + F fix 4b762dcf. **index.html / sw.js in git = LIVE 2d997dfd's** (not rebuilt in git; CDN 403 here) — the lander rebuilds. Tests ran on an offline build (assets.py skipped, CDN manifest list empty, build hash 75fcf7b55575), CDN stubbed, HOST mode. 0 file deletions.
+
+**LOOK found (state vs look) → fixed in D data (law 11, whole chip family = every state):**
+1. Fold enemy month read exactly like an open month: kit t2 form = SHORT value = last «·» part = «còn 3 tuần» (B-CHAIN-3 said: give the hook `vs`). Fix jss ssSlot: enemy → `vs` «kẻ thù ra tay» (+ samples 4th field so the kit measures it). Fold now «Việc tháng **kẻ thù ra tay**», 155 px, still in the mood row LEFT of «Sắc phong» (gap 9), inside the frame. Open stays «còn 3 tuần», done/missed «đã xong».
+2. Tap detail (kitGoalDetail) showed the full chapter title but **no odds word** (the odds lived only in the hover title — no hover on a phone). Fix jss chapModel hook: row «Việc tháng» = full matter (+ «kẻ thù ra tay») · còn N tuần + kit oddsChip (7 bands). Same data feeds the inline progress rows + tabs (one source).
+Before → after (story-spine-chipstate, same build otherwise):
+| check | before (merge only) | after 4b762dcf |
+|---|---|---|
+| Fold enemy chip text | «Việc tháng còn 3 tuần» (= open) | «Việc tháng kẻ thù ra tay» |
+| Fold place (row hud-mood, left of sp, in frame) | ok (t2 143–155 px) | ok 155 px ×3 runs |
+| tap detail odds word (open/enemy) | absent (FAIL) | present, in KIT_ODDS 7 bands |
+| tap detail full matter / enemy words | ok / ok («Kế tiếp» row) | ok / ok |
+
+**Results on 4b762dcf build (Fold 755x1000 + iPad 1180x820):**
+- story-spine-chipstate ×3 = **PASS 3/3** — open / enemy / done / missed / none: STATE ok, LOOK ok (4–138 ms), new PLACE ok (row hud-mood, left of «Sắc phong», inside header; Fold t2 155 px, iPad t0 611–624 px) and TAP ok (real hit on the chip, detail opens with full matter, «kẻ thù ra tay» in enemy, odds word ∈ 7 bands, title attr full) on both devices; 0 page errors, no h-overflow. Test change: notes («Ta … Tạ ơn», «Nhập cung» .kmov) cleared before shot/tap (a fixed frame's button has no offsetParent; the top bar is locked while a frame is open = by design, jktop).
+- story-spine-emtap: **vừa PASS** (Fold+iPad), **nhẹ PASS** (Fold+iPad). **nặng (no FULL) FAIL** both devices: no Nặng card dealt in 8 deals — she has no Thái y; same FAIL on the merged build WITHOUT F's jss change (so not F); the Nặng road needs a Thái y (test FULL=1, as STORY-SPINE-E's «Nặng (Thái y)»). **nặng FULL=1**: iPad PASS «minh oan: thành»; Fold run 1 = no enemy month in 8 deals (no framer past the j95 gate this draw; chip state correctly «đã xong»), runs 2–3 PASS «minh oan: thành» (deals 1, 3).
+- story-spine-fix **PASS 4/4** · story-spine-ways **PASS 13** (page errors 0) · story-spine-oldsave vs LIVE 2d997dfd **PASS** · one-core-guard **PASS** (fails 0) · kit-std-scan REPORT_ONLY Fold+iPad: **this build 0 vs LIVE 2d997dfd 1** (LIVE: X19 iPad ringres floating notice) — not worse.
+
+**LOOK shots (looked 3× each; scratch, NOT in git — owner OD 16/11 18:50Z shots never in git, CDN 403 here):** `/tmp/claude-0/-home-user-cung-tuong-mong/3c79ef25-28db-5ffc-bf80-bd7d1e086f65/scratchpad/fin/cs{1,2,3}/` → fold-{open,enemy,done,missed,none}.png, ipadAir-{…}.png (full screen), *-tap.png (detail on open), {fold,ipadAir}-{open,enemy}-tap-row.png (the «Việc tháng» row + odds chip in the detail). Regenerate anywhere: `node dev/test/story-spine-chipstate.js <out>` on a build of 4b762dcf. Pictures look blank/grey = CDN stub, not the game.
+**Open for MAIN LOOK (not changed, kit order):** in the §72 detail the «Việc tháng» row sits in «Cần lưu ý», below the fold on Fold and iPad («Kéo xuống»); if MAIN wants it on the first screen that is a §72 section-order KIT REQUEST for B. FYI B (top bar, not this unit): one iPad shot (cs3 ipadAir-open-tap-row) shows the «!» notice button over «Buổi sáng · sương sớm».
+Handover: none needed (ctx well under the roll line). ~94% xong / ~83% chơi được
