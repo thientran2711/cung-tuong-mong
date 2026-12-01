@@ -21,3 +21,8 @@ Census: kit-hint-all walk 941 real options (Fold) → 0 unsigned zeros met → n
 | kit-hint-all census | — | ALL PASS, 941 options, HIDDEN 0 |
 Merge check: clean with kit-hint-winloss-rv10 35e4b839, kit-face-tests-fix-2 05a46f3b, kit-spk-face 3f40775a.
 Gates: keeper 14 OK asked 22:15Z → qc → RV READY B-RV-10.
+
+## 23:05Z
+- JOB A: KEEPER OK keeper 14 (22:23Z) · B-QC-2 PASS d98b2215 · RV READY sent to B-RV-10 with UI-tour (review/tour-kit-d3 f9319e64: kit-face-tests-fix-2-ui-tour.pdf 17 pp + look.pdf).
+- JOB D: KEEPER OK keeper 15 on 1607ec42 (nit, non-blocking: gate window.__kaZero hook on window.__bot at the next j63 touch) → qc B-QC-2 (Foreman c7). Full UI-tour 143 pp + look.pdf on review/tour-kit-d3. LOOK: Tố giác Bại «không mất gì» neutral, no «thiện cảm 0» Fold+iPad. Pre-existing seen: a long kèm chip cut on the small hand card face («Thái hậu thiện c…»), also LIVE.
+- JOB B: B-QC-3 queued; keeper 14 confirmed K-SPK-FACE-2 = r5 «never an empty figure slot» rule; union spk-face + r5 (jkstage kitFigLate line + KIT.md) after r5 PASS.
