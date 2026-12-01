@@ -96,26 +96,43 @@ function gtActs(p){p=p||S;if(!p||!p.preg||p.fake||(p===S&&S.pregUnk))return[];co
  return[(P3C&&P3C.anthai?P3C.anthai(p):gtNhe(p)),gtVua(p),hid?gtBao(p):gtNang(p)]}
 window.gtActs=gtActs;
 
-/* ---------- CẦU TỰ: one set while not pregnant ---------- */
-function cauActs(){if(!S||S.preg||S.out)return[];const g=BAL.tw.g,F=BAL.ag.cx2.fert,C=G().cau;const nt=typeof festToday==="function"&&(()=>{try{const f=festToday();return f&&f.k==="nguyentieu"}catch(e){return false}})();
- const A=[];
- A.push({n:"Cầu tự · nhẹ",t:"Thắp hương ở Phụng Tiên điện xin một hoàng tử.",c:BAL.tw.pray,o:od(g.prayO),w:{},l:{},dom:"Con cái",lock:S.pray>0,...(S.pray>0?{t:"đang có hiệu lực"}:{}),
-  x:`${g.pray} tháng dễ có thai hơn (nay có thai trong năm: ${seasonConcW().toLowerCase()}) · hỏng: chưa thấy linh ứng`,go:function(){S.pray=g.pray;this.rs=`Hương khói Phụng Tiên điện: ${g.pray} tháng tới dễ có thai hơn.`}});
- A.push({n:"Bài thuốc dễ thụ thai · vừa",t:"Sai người sang Thái y viện xin bài thuốc.",c:{...F.c},o:100,w:{},dom:"Con cái",lock:S.fert>0,...(S.fert>0?{t:"đang có hiệu lực"}:{}),
-  x:`${F.m} tháng dễ có thai hơn`,go:function(){S.fert=Math.max(S.fert||0,F.m);this.rs=`Thái y viện gửi bài thuốc: ${F.m} tháng tới dễ có thai hơn.`}});
- const both=S.pray>0&&S.fert>0;
- A.push({n:"Cầu con · nặng",t:nt?"Đêm Nguyên tiêu: thả đèn cầu con, rồi lên Phụng Tiên điện dâng lễ lớn.":"Dâng lễ lớn ở Phụng Tiên điện, uống bài thuốc của Thái y viện.",c:{bac:-C.bac,suc:-C.suc},o:od(g.prayO+C.oB),w:{},l:{},dom:"Con cái",lock:both,...(both?{t:"đang có hiệu lực"}:{}),
+/* ---------- CẦU TỰ: one set while not pregnant — ONE builder for her AND every NPC (law 1 + law 4) ----------
+   E2-PARITY-FIX-2 (RV-E2-37 FAIL 1–2; Foreman E2 c5 ruling «law 1 wins, NO exempt row»): every tier is built for ANY doer p (her S or an NPC) from
+   the same BAL rows, and her card IS that deed:
+   · nhẹ = the two-way deed TW pray (jtwoway): the SAME gate TW.pray.req (one lock for both sides), the SAME cost BAL.tw.pray, the SAME odds TW.pray.o,
+     the SAME effect TW.pray.run — the NPC runs it through SOC.pray → twDo;
+   · vừa = the Thái y viện medicine BAL.ag.cx2.fert (the NPC deed cx2:fert, same cost, same months, same lock fert>0);
+   · nặng = cauNang(p): BAL.gthai.cau cost, odds TW prayO + cau.oB, win → pray AND fert cau.m months, fail → fert BAL.ag.cx2.fert.m months;
+     the NPC deed cx3:cau (below) runs THIS act through p3Run (her runOpt order), so the NPC can choose the same nặng. */
+function cauNt(){try{if(typeof festToday!=="function")return false;const f=festToday();return !!(f&&f.k==="nguyentieu")}catch(e){return false}}
+function cauNhe(p){p=p||S;const g=BAL.tw.g,D=TW.pray,lk=!D.req(p);
+ return {n:"Cầu tự · nhẹ",t:"Thắp hương ở Phụng Tiên điện xin một hoàng tử.",c:twCost("pray"),o:D.o(p),w:{},l:{},dom:"Con cái",lock:lk,...(lk?{t:"đang có hiệu lực"}:{}),
+  x:`${g.pray} tháng dễ có thai hơn${p===S?` (nay có thai trong năm: ${seasonConcW().toLowerCase()})`:""} · hỏng: chưa thấy linh ứng`,
+  go:function(){const r=D.run(p,null,true);const s=p===S?`Hương khói Phụng Tiên điện: ${g.pray} tháng tới dễ có thai hơn.`:r;this.rs=s;return s}}}
+function cauVua(p){p=p||S;const F=BAL.ag.cx2.fert,lk=(p.fert||0)>0;
+ return {n:"Bài thuốc dễ thụ thai · vừa",t:"Sai người sang Thái y viện xin bài thuốc.",c:{...F.c},o:100,w:{},dom:"Con cái",lock:lk,...(lk?{t:"đang có hiệu lực"}:{}),
+  x:`${F.m} tháng dễ có thai hơn`,go:function(){p.fert=Math.max(p.fert||0,F.m);const s=p===S?`Thái y viện gửi bài thuốc: ${F.m} tháng tới dễ có thai hơn.`:`${p.name} đến Thái y viện xin bài thuốc dễ thụ thai`;this.rs=s;return s}}}
+function cauNang(p){p=p||S;const g=BAL.tw.g,F=BAL.ag.cx2.fert,C=G().cau,nt=cauNt(),both=(p.pray||0)>0&&(p.fert||0)>0;
+ const a={n:"Cầu con · nặng",t:nt?"Đêm Nguyên tiêu: thả đèn cầu con, rồi lên Phụng Tiên điện dâng lễ lớn.":"Dâng lễ lớn ở Phụng Tiên điện, uống bài thuốc của Thái y viện.",c:{bac:-C.bac,suc:-C.suc},o:odA(p,g.prayO+C.oB),w:{},l:{},dom:"Con cái",lock:both,...(both?{t:"đang có hiệu lực"}:{}),
   x:`${C.m} tháng dễ có thai hơn nhiều (lễ cầu tự cùng bài thuốc) · hỏng: chỉ còn bài thuốc, ${F.m} tháng`,
-  go:function(){S.pray=Math.max(S.pray||0,C.m);S.fert=Math.max(S.fert||0,C.m);this.rs=`Lễ cầu con xong: ${C.m} tháng tới vừa có lễ cầu tự vừa có bài thuốc, dễ có thai hơn nhiều.`},
-  fail:function(){S.fert=Math.max(S.fert||0,F.m);this.rf=`Lễ chưa linh ứng; còn bài thuốc, ${F.m} tháng dễ có thai hơn.`}});
- return A}
-window.cauActs=cauActs;
+  go:function(){p.pray=Math.max(p.pray||0,C.m);p.fert=Math.max(p.fert||0,C.m);const s=p===S?`Lễ cầu con xong: ${C.m} tháng tới vừa có lễ cầu tự vừa có bài thuốc, dễ có thai hơn nhiều.`:`${p.name} dâng lễ lớn cầu con ở Phụng Tiên điện: ${C.m} tháng tới dễ có thai hơn nhiều`;a.rs=s;try{this.rs=s}catch(e){}return s},
+  fail:function(){p.fert=Math.max(p.fert||0,F.m);const s=p===S?`Lễ chưa linh ứng; còn bài thuốc, ${F.m} tháng dễ có thai hơn.`:`${p.name} dâng lễ cầu con chưa linh ứng; còn bài thuốc, ${F.m} tháng`;a.rf=s;try{this.rf=s}catch(e){}return s}};
+ return a}
+function cauActs(p){p=p||S;if(!p||p.preg||p.out)return[];return[cauNhe(p),cauVua(p),cauNang(p)]}
+Object.assign(window,{cauActs,cauNhe,cauVua,cauNang});
+/* NPC side of the nặng (law 1): the consort provider offers cx3:cau (the same act object, p3O utility from BAL.gthai.cau.g); the runner is p3Run on cauNang(v) */
+if(typeof agReg==="function"&&typeof p3O==="function"&&typeof p3Run==="function"){
+ try{Object.assign(AGC3BTN,{cau:"Cầu con"});Object.assign(AGC3ACT,{cau:"dâng lễ lớn cầu con ở Phụng Tiên điện"})}catch(e){}
+ agReg("consort","cau",(v,N,need)=>{const O=[];try{if(!p3On()||v===S||v.out||v.confined||!v.alive||v.preg)return O;const g=G().cau.g;if(need&&g[need]==null)return O;
+  const x=p3O(v,"cau",cauNang(v),N,g,"self");if(x)O.push(x)}catch(e){agdErr("cau",e)}return O});
+ agRunReg("cx3:cau",v=>!v.preg&&!v.out?p3Run(v,cauNang(v),"cau"):"");
+}
 
 /* ---------- NPCs (law 1): the same three Giữ thai acts in the consort provider (par3 pattern: p3O / p3Run, same functions, same BAL) ---------- */
 if(typeof agReg==="function"&&typeof p3O==="function"&&typeof p3Run==="function"){
  try{Object.assign(AGC3BTN,{gt2:"Canh giữ long thai",gt3:"Xin che chở long thai"});Object.assign(AGC3ACT,{gt2:"canh giữ long thai",gt3:"xin bề trên che chở long thai"})}catch(e){}
  agReg("consort","gthai",(v,N,need)=>{const O=[];try{if(!p3On()||v===S||v.out||v.confined||!v.alive||!v.preg||v.fake)return O;const g=G().g;if(need&&g[need]==null)return O;
-  const P=x=>x&&O.push(x);if(!v.hidden){P(p3O(v,"gt2",gtVua(v),N,g,"self"));P(p3O(v,"gt3",gtNang(v),N,g,"greet"))}}catch(e){agdErr("gthai",e)}return O});
+  const P=x=>x&&O.push(x);/* E2-PARITY-FIX (law 1, Foreman E2 c4): no `!v.hidden` gate — her gtActs offers Canh giữ / Xin che chở while she hides the pregnancy, so the NPC does too */P(p3O(v,"gt2",gtVua(v),N,g,"self"));P(p3O(v,"gt3",gtNang(v),N,g,"greet"))}catch(e){agdErr("gthai",e)}return O});
  agRunReg("cx3:gt2",v=>v.preg&&!v.fake?p3Run(v,gtVua(v),"gt2"):"");
  agRunReg("cx3:gt3",v=>v.preg&&!v.fake?p3Run(v,gtNang(v),"gt3"):"");
  /* her An thai (P3C.anthai) and theirs: the nhẹ guard rides on it (the same Nhẹ result) */

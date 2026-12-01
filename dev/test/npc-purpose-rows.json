@@ -1463,7 +1463,7 @@
 "status": "LIVE-OFF",
 "group": "G3",
 "event": "surprise moves; lovers' slots; staff errand; ambusher",
-"fp": " if(j95dice(J95.SUR)){const alt=j95pw(Object"
+"fp": " if(J95.SUR&&j95dice(BAL.empSched.sur)){const alt=j95pw(Object"
 },
 {
 "f": "j95.js",
@@ -3410,7 +3410,7 @@
 "status": "DICE-ONLY",
 "group": "G3",
 "event": "intent buổi slot (random among garden hours / mid buổi)",
-"done": "const e=npwPick(E,c=>j95empW(c).vuon);s=e!=null?[e]:[]}"
+"done": "const e=npwPick(E,c=>j95seekW(v,c)[1]);s=e!=null?[e]:[]}"
 },
 {
 "f": "j95.js",

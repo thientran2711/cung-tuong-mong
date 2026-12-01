@@ -44,7 +44,7 @@ function srNgoaiSet(m,s,on){const B=srB().ngoai;const l0=s.loyal||0;if(on){s.ngo
   :`Gọi ${s.name} về hầu trong: thiện cảm ${balSg(d)}.`}
 /* ---- dismissal: the one who leaves lives on (law 6b) ---- */
 function srToPool(m,s){try{if(!s||s.dead)return;const P=npool();const role=s.role==="eunuch"?"eunuch":"maid";if(!P[role]||P[role].includes(s))return;delete s.ngoai;delete s.thcAt;s.spyFor=null;s.grudge=1;s.firedBy=m===S?"me":m&&m.id!=null?m.id:null;
- try{if(typeof oanAdd==="function")oanAdd(s,m,BAL.relMS.srvGrudge)}catch(e){}P[role].push(s)}catch(e){}}
+ try{if(typeof oanAdd==="function")oanAdd(s,m,BAL.relMS.srvGrudge)}catch(e){}s.kept=1;s.keptT=S.turn;s.from=m?key(m):"";/* review/e2-staff-refill: sent back = kept (waits BAL.house.poolWait, then another office; j29 refillPool) */P[role].push(s)}catch(e){}}
 (function(){if(typeof fireServ!=="function")return;const f0=fireServ;fireServ=function(p,s){const had=!!(p&&s&&(p.staff||[]).includes(s));const r=f0.apply(this,arguments);try{if(had&&!(p.staff||[]).includes(s))srToPool(p,s)}catch(e){}return r}})();
 (function(){if(typeof servDo!=="function")return;const d0=servDo;servDo=function(m,a,s){const had=a==="doi"&&!!(m&&s&&(m.staff||[]).includes(s));const r=d0.apply(this,arguments);try{if(had&&!(m.staff||[]).includes(s))srToPool(m,s)}catch(e){}return r}})();
 /* her personal maid back to Nội vụ phủ: the same price, approval odds and sell odds as fireServ (one core), a new maid as sendMaid gives (j8) */

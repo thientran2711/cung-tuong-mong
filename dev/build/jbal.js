@@ -69,7 +69,7 @@ Object.assign(BAL,{time:{khac:4,sucMin:5,/* khắc a deed costs, ONE source for 
  /* RESIDENCE (owner 17/11 04:20Z + 04:32Z): every chủ vị (Tần, Phi, Quý phi; the player too) takes at most side co-residents in each
     of the halls (Đông phối điện, Tây phối điện), one room each; Hoàng hậu and Hoàng quý phi live alone. harem.cap = most consorts alive at once
     (the player counted); a new game still starts with BAL.ps.harem and grows by tuyển tú and maids raised to rank (roomFor('consort')). */
- res:{side:1,halls:["dong","tay"]},harem:{cap:20}});
+ res:{side:1,halls:["dong","tay"]},harem:{cap:8/* CONC-UP4 (OD 30/11 ~13:25Z (3) «phi tần cũng cao, cũng nhiều nữa»): 20 → 8 = her + 7 consorts alive at most (the cap the start harem of 10 shrinks to by attrition; tuyển tú only fills the gap) */}});
 /* co-residents one chủ vị may take (one core: jpal palFix, j95c cap, jres resSidePart, j27 read this) */
 function resCap(){return BAL.res.side*BAL.res.halls.length}
 /* ONE CORE r2 (review/one-core-land, 16/11): rule numbers of the modules that landed after review/one-core: story roads (jroute),
@@ -467,7 +467,7 @@ Object.assign(BAL,{
    price is ONE key that its cost text («Bạc -N»), its lock (S.bac<N), its lock word («cần N bạc») and its handler (apply({bac:-N}), the NPC mirror
    included) all read. Servant acts with a key already read BAL.house (thuongBac / lookBac / upBac / swapBac); the scheme bribe reads BAL.net.n.bribeCost;
    Ban thưởng reads BAL.tw.reward; the tiểu thư dialog reads BAL.kc2.st.kc. */
-Object.assign(BAL.house,{hireBac:20,plantBac:40}); /* Nội vụ phủ: thêm cung nữ / thái giám (her and every NPC); «Cài người vào cung khác» */
+Object.assign(BAL.house,{hireBac:20,plantBac:40,poolMin:2,poolAdd:2,poolGo:50,poolWait:6,poolLog:60});/* review/e2-staff-refill: Nội vụ phủ pool = poolMin+R(poolAdd) per kind a month (was typed 2+R(2)); a candidate nobody took goes to another office at poolGo odds a month (was the typed roll(50) that dropped her unseen); one sent back (kept) waits poolWait months; S.nvpGone keeps the last poolLog who went */ /* Nội vụ phủ: thêm cung nữ / thái giám (her and every NPC); «Cài người vào cung khác» */
 Object.assign(BAL,{
  bacFee:{court:20,kidCare:10,kidGuard:20,cnvGift:5,h54Thu:15,h54Noi:10,h54Hoa:50,tdProbe:30,tdLeak:20,tdGift:40,itTest:10,htAsk:5,master:60,
    lend:30,ksp:30,midwife:40,backer:30,npcMat:15,giu:40},

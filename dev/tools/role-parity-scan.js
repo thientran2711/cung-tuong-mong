@@ -35,6 +35,9 @@ const KEYLAB={
  /* B3: buttons the wider probe now reads (item menu, every sub-tab / person page): the same act keys as the NPC side */
  "cx:gift":["Tặng"],"harm:taint":["Tẩm"],"ml:beat":["Bắt quỳ, vả miệng"],"ml:frame":["Vu tội"]};
 KEYLAB["cx:study"]=KEYLAB["cx:study"].concat(["Học với Thái hậu","Học lối mới với thầy"]);
+/* E2-PARITY-FIX-2 (law 1 scan map, RV-E2-37 FAIL 1–2): her «Cầu tự · nhẹ» card IS the two-way deed TW pray (jgthai cauNhe calls TW.pray req / o / run, the NPC
+   runs it through SOC.pray) → the pray key; «Cầu con · nặng» is NOT pray: it maps through AGC3BTN.cau to its own NPC deed cx3:cau (the same cauNang act) */
+KEYLAB["pray"]=(KEYLAB["pray"]||[]).concat(["Cầu tự"]);
 /* row11-law1 r2 (door era): ACT-MERGE / ACT-MOVE door and way labels → the same act keys the NPC side holds: «Dâng lễ vật» (jamove Emperor / Thái hậu
    door, x:giftemp = a gift from her chest = cx:gift, the NPC's cx:gift reaches emp / th) · «Mua đồ» (j83 illDoor: the shop way «Nhờ thái giám mua đồ» = cx:buy)
    · «Thêm thái giám» (j10 hire eunuch: the NPC's cx3:hire p3HireRole picks maid OR eunuch) */
@@ -415,13 +418,15 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
    const L=[];for(const v of liveRivals(true))for(const s of (v.staff||[]))if(s&&s.role==="maid"&&g0(s)==="maid")L.push([v,s]);
    for(const [v,s] of L.slice(0,16)){const l0=s.loyal;for(const lo of [l0,10]){s.loyal=lo;if(eitPilWho(v).some(c=>c.s===s))addN("maid","maid:pil","eitPilWho")}s.loyal=l0}}catch(e){E("pil",e)}
   /* PROMOTION (player): srvRise, then the same S with the maid origin removed (= a born Đáp ứng in the same world): the act sets must be equal */
-  try{S.age=Math.max(S.age||0,18);srvRise("role-parity scan");res.upMe={ok:!isSrv()&&S.rank===0,rank:S.rank};S.preg=0;S.hidden=false;playerLabels("up");
+  /* E2-PARITY-FIX (B): BOTH promotions obey the same consort cap (roomFor, BAL.harem.cap); the TEST world gives one free seat for each rise, then puts the cap back */
+  const capUp=()=>{const c0=BAL.harem.cap;BAL.harem.cap=Math.max(c0,liveRivals(true).length+2);return ()=>{BAL.harem.cap=c0}};
+  try{S.age=Math.max(S.age||0,18);{const back=capUp();try{srvRise("role-parity scan")}finally{back()}}res.upMe={ok:!isSrv()&&S.rank===0,rank:S.rank};S.preg=0;S.hidden=false;playerLabels("up");
    const sv=S.srv;delete S.srv;playerLabels("t1me");S.srv=sv}catch(e){E("upMe",e)}
   /* B4: the NPC promotion runs in the SAME world as hers (this maid-life page, right after her srvRise): the «up» column compares one world, not two */
   /* PROMOTION (NPC): an NPC maid raised by amRise, then her exact clone with the maid origin removed (= a born Đáp ứng): the act sets must be equal */
   try{const o=liveRivals(true).find(x=>!x.out&&x!==S&&(x.staff||[]).some(s=>s&&s.role==="maid"))||liveRivals(true).find(x=>!x.out&&x!==S);
    let m=(o.staff||[]).find(s=>s&&s.role==="maid");if(!m){fillStaff(o,true);m=(o.staff||[]).find(s=>s&&s.role==="maid")}
-   const before=rivals.length;amRise(m,o,"send");const n=rivals[rivals.length-1];res.upNpc={ok:rivals.length>before&&n.rank===0,grp:g0(n),rank:n.rank,fromMaidOf:n.fromMaidOf||null};
+   const before=rivals.length;{const back=capUp();try{amRise(m,o,"send")}finally{back()}}const n=rivals[rivals.length-1];res.upNpc={ok:rivals.length>before&&n.rank===0,grp:g0(n),rank:n.rank,fromMaidOf:n.fromMaidOf||null};
    n.preg=0;n.hidden=false;const b=JSON.parse(JSON.stringify(Object.assign({},n,{staff:null,maid:null})));b.id=++rid;b.staff=n.staff;b.maid=n.maid;for(const k of ["fromMaid","fromMaidOf","wasMaid"])delete b[k];if(b.ag)delete b.ag.o;rivals.push(b);
    for(const t of liveRivals(true))if(t!==n&&t!==b){try{(t.rl=t.rl||{})[b.id]=(t.rl||{})[n.id];if(t.aff)t.aff[b.id]=t.aff[n.id];/* allot-pace: oán toward an NPC lives in t.ro[id] (j9 oan; t.oan is her NUMBER toward the player) — the old copy wrote t.oan[id], a no-op, so the clone had no foes */(t.ro=t.ro||{})[b.id]=(t.ro||{})[n.id]}catch(e){}}
    try{if(S.rl)S.rl[b.id]=S.rl[n.id];if(S.ro)S.ro[b.id]=S.ro[n.id]}catch(e){}

@@ -24,7 +24,10 @@ const OLD={cap:[[1,0],[2,0],[2,0],[2,1],[3,1],[3,2],[4,2],[5,2]],capTh:[5,2],cap
    const snap=()=>{const H=[S].concat(rivals.filter(v=>v&&v.alive!==false&&!v.dead&&!v.coop));const rk={};let m=0,e=0,om=0,oe=0,nm=0,ne=0;
     for(const v of H){const h=hhHas(v);m+=h[0];e+=h[1];const o=row(v,OLD),n=row(v,NEW);om+=o[0];oe+=o[1];nm+=n[0];ne+=n[1];const k=v.out?'LC':String(rkOf(v));rk[k]=(rk[k]||0)+1}
     const th=S.thO&&!S.thDead?(S.thO.staff||[]):[];const tm=th.filter(x=>x.role==="maid").length,te=th.filter(x=>x.role==="eunuch").length;
-    return{cons:H.length,rk,th:tm+te,me:rkOf(S),old:{m:om+tm,e:oe+te},neu:{m:nm+tm,e:ne+te},live:{m:m+tm,e:e+te},pool:Object.values(S.npool||{}).flat().length}};
+    /* review/e2-staff-refill: live vs table, her and the NPC households apart (each capped at its row, cold palace row 0) + the Nội vụ phủ pool */
+    let nt=0,nl=0,ht=0,hl=0;for(const v of H){const c=capOf(v),h=hhHas(v),t=c[0]+c[1],l=Math.min(h[0],c[0])+Math.min(h[1],c[1]);if(v===S){ht+=t;hl+=l}else{nt+=t;nl+=l}}
+    const PL=Object.values(S.npool||{}).flat().filter(Boolean);
+    return{cons:H.length,rk,th:tm+te,me:rkOf(S),old:{m:om+tm,e:oe+te},neu:{m:nm+tm,e:ne+te},live:{m:m+tm,e:e+te},pool:PL.length,kept:PL.filter(x=>x.kept).length,gone:(S.nvpGone||[]).length,nt,nl,ht,hl}};
    let mo=0;for(const y of [1,5,10]){while(mo<12*y){try{for(let w=0;w<4;w++){clr();rivalsTurn()}clr();monthTick();clr();capSweep()}catch(err){snaps.err=String(err).slice(0,160);break}mo++}clr();snaps[y]=snap();snaps[y].year=S.year}
    window.die=d0;Math.random=R0;return{seed,snaps}},[s*7919+13,OLD,NEW]);
   res.push(r);console.error('seed',r.seed,JSON.stringify(r.snaps).slice(0,160))}
@@ -34,6 +37,8 @@ const OLD={cap:[[1,0],[2,0],[2,0],[2,1],[3,1],[3,2],[4,2],[5,2]],capTh:[5,2],cap
  console.log('| Năm | Phi tần (TB) | Tổng người hầu cũ → mới | (−n, −x %) | cung nữ cũ → mới | thái giám cũ → mới | đang có thật (bảng mới) |');console.log('|---|---|---|---|---|---|---|');
  for(const y of [1,5,10]){const o=av(y,s=>T(s.old)),n=av(y,s=>T(s.neu));
   console.log(`| ${y} | ${av(y,s=>s.cons).toFixed(1)} | ${o.toFixed(1)} → ${n.toFixed(1)} | −${(o-n).toFixed(1)}, −${((o-n)/o*100).toFixed(0)} % | ${av(y,s=>s.old.m).toFixed(1)} → ${av(y,s=>s.neu.m).toFixed(1)} | ${av(y,s=>s.old.e).toFixed(1)} → ${av(y,s=>s.neu.e).toFixed(1)} | ${av(y,s=>T(s.live)).toFixed(1)} |`)}
+ console.log('\nLive vs table (BAL.promo.cap as built; each household capped at its row):');console.log('| Năm | NPC có / bảng | (%) | nàng có / bảng | (%) | Nội vụ phủ pool (TB) | trong đó người bị trả về | đã chia đi nơi khác (tổng) |');console.log('|---|---|---|---|---|---|---|---|');
+ for(const y of [1,5,10]){const a=av(y,s=>s.nl),b=av(y,s=>s.nt),c=av(y,s=>s.hl),d=av(y,s=>s.ht);console.log(`| ${y} | ${a.toFixed(1)} / ${b.toFixed(1)} | ${(100*a/Math.max(1e-9,b)).toFixed(0)} % | ${c.toFixed(1)} / ${d.toFixed(1)} | ${(100*c/Math.max(1e-9,d)).toFixed(0)} % | ${av(y,s=>s.pool).toFixed(1)} | ${av(y,s=>s.kept||0).toFixed(1)} | ${av(y,s=>s.gone||0).toFixed(1)} |`)}
  console.log('\nPer-rank consorts (mean over seeds; her included; LC = lãnh cung):');
  for(const y of [1,5,10]){const acc={};for(const r of res)for(const [k,v] of Object.entries(r.snaps[y].rk))acc[k]=(acc[k]||0)+v/res.length;
   console.log(`year ${y}: `+Object.keys(acc).sort((a,b)=>(a==='LC'?99:+a)-(b==='LC'?99:+b)).map(k=>`${k==='LC'?'LC':RN[+k]} ${acc[k].toFixed(1)}`).join(' · '))}
