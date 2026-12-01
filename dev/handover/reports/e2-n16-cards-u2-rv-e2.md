@@ -219,3 +219,70 @@ The fault was a door rolled at the month while the need is a ONE-WEEK event. Sca
 Shots (scratch only /home/user/wt/u2fix2-scratch, looked at; none in git / CDN): Fold + iPad Hành sự with «Đổi bát nước» open (Cần ✓ 2 khắc · Sức, Thành, Kèm, Bại; the LIVE twin gone), the ceremony modal («Bằng lòng nghiệm máu» / «Nhận tội»), the bowl scene «Hai giọt máu hòa làm một — Hoàng tử Thử Ngọc là cốt nhục hoàng gia», #17 face (Thành 4 lines) and result line. Kit rows, odds words, no %, no overflow (0 px both).
 
 Honest limits: (a) the NPC accuser now plays with the card's odds (as hers, law 1) instead of «the oil is sure»; (b) her as the ACCUSER of an NPC child keeps her LIVE road «Sai người nhỏ dầu vào bát» (the same act) — the card door on her side is her own child's test; (c) the event card sits in hand beside the season draw (hand + 1 while the test is pending); (d) rates are sếp's to tune after play.
+
+## RV-E2-54 (r4 review)
+RV-E2-54 = session_01DgYSWmun1SxeA8YWEXv2Rp, depth 8, START_CTX ~4 % (get_session read 0; own estimate). Reviewer of FOREMAN E2 c7 session_01DgYSWmxyVPAfQgvbUmkinC. Not the author.
+
+PRIORITY #1 CHECK: OD 30/11 ~21:15Z L2965 (build all 19, reshape-not-drop, rarity tuned after she plays) + sếp's list n16-rare-cards.md §B rows 13 / 17 | main LIVE 9cc0b52a (moved since 4bc3de03: lb1-15 K-HINT-ROAD, jk2b + KIT.md only; reused sites read: jroute rtNgSet / rtNgDue / rtNgCards / rtNgEst / rtNgRun / rtNgNpcRes / rtNgNpcAuto / rtNpcMonth / PEND.rtNg / PEND.rtNgNpc, jkh khWorld / khNgNpc, jcardv cvGive / cvNpc / cvCards, j1 roll) | review/*: review/e2-n16-cards-u2 10730435 (under review), rv base review/e2-n16-cards-u2-rv2-e2 f439830a, unit 1 review/e2-n16-cards-rv3-e2 989495fb (PASS, not live) | claims: E2-N16-U2-FIX-2 (done, archived) → this reviewer.
+
+KIT CHECK: reuses the deck card (cvCards → kaRows Cần / Tốn / Thành / Kèm / Bại, kit odds bar + word, kit marks «+ ++ +++»), the LIVE ceremony modal (rtOpt rows, big face + ✓), the kit mini-game frame (rtNgScene), result log. No new part, no CSS in the diff. Checklist dev/kit/KIT_CHECKLIST.md. `REPORT_ONLY=1 node dev/test/kit-std-scan.js` Fold + iPad: branch **FAIL 16 (2 rules)** = LIVE 9cc0b52a **FAIL 16 (2 rules)** (court-tab ladder words X06 + one ellipsis X08, not card code) → nothing added.
+
+### Base
+review/e2-n16-cards-u2-rv3-e2 = 10730435 + merge LIVE 9cc0b52a (conflicts index.html / sw.js only → rebuilt) = 825282d9, + reviewer fix fb56c8d8 (#13 alum sleight, below) + test fix 28605f35 (u2r5-ng A2 flake) + merge LIVE **59bfd421** (LIVE moved during the review: LE-2 bundle 5b + LD-1 bundle-6; conflict assemble.py → LIVE's jnotefix kept + the 6 card modules after jev3; index.html / sw.js rebuilt) = **e699bf6b**, descendant of origin/main 59bfd421. rt-serve-build.sh deepen → depth=30 patched LOCALLY only, not committed.
+
+### Reviewer fix (law 3, the #13 family) — found in play
+The card's won tap set `N.mg=1` («sleight done»), and `rtNgRun` / `rtNgEst` read ONE sleight flag for the swap AND her alum. So «Đổi bát» card + her LIVE prep «Lén bỏ phèn vào bát» = the alum's trò nhỏ is never asked, and the alum face Kèm «hôm nghiệm phải ra tay lúc không ai nhìn (trò nhỏ)» is false — a free bypass on the core road (her lover's child passes the test). Fix: the card marks `N.cvSw=1` (the giver's man swapped — no SWAP sleight); `rtNgRun` / caught check / `rtNgEst` ask the sleight for `P.alum || (P.swap && !N.cvSw)`. Old saves: a pending test with mg 1 still reads as done. New gate **dev/test/card-acts-u2r6-alum.js** (lover's child, mini-game failed):
+| case | before (825282d9) | after (fb56c8d8) |
+|---|---|---|
+| alum alone | trò nhỏ asked 1× · est 47 · caught, child taken | same |
+| card + alum | trò nhỏ asked **0×** · est **95** · child **passes** | trò nhỏ asked **1×** · est **47** · caught |
+| card alone (lover's child) | no sleight · est 5 · blood does not mix | same |
+| card alone (innocent child, u2r5 UI) | est 95 «Rất vững» = real (blood mixes) | same |
+Tests updated: card-acts-u2.test.js #13 win reads `cvSw 1, mg null`; u2r5-ng UI reads the same.
+
+### Checks IN PLAY
+| # | result | evidence |
+|---|---|---|
+| 1a #13 door = the blood-test event, card straight to HER hand | **PASS** | u2r5-ng A1 / A2 / UI **41/41 ×4** after the A2 test fix (one run before it: A2 «card null» = the forced door `src 100` is capped by BAL.odds.hi 85 → 15 % of runs drew no card; A2 now forces the roll as A1 does). Real taps Fold 755x1000 + iPad 1180x820: card on Hành sự OPEN, tap → bowl swapped, card spent, weeks run (endTurn → monthTick / deal) → «Trích huyết nghiệm thân» «Rất vững» → «Hai giọt máu hòa làm một» (shots looked at) |
+| 1b NPC accuser gets + plays (cvNpc) | **PASS** | A1 (oil true, card spent); card-acts.test «an NPC accuser holding it plays it at the event» |
+| 1c **NPC MOTHER** path, in play | **PASS** | MY real-tap run (scratch mom.js, Fold + iPad, 8 tests): her «Tâu xin nghiệm thân» ceremony (PEND.rtNgNpc) → REAL tap «Sai người nhỏ dầu vào bát» + ✓ (her sleight outcome forced won; mother's door src 100 = 85 cap; the mother's play rolls for real): mother got the card **7/8**; swapped **5** → «Máu hòa … ngươi mang tội vu cáo» + «Một vị thái y (người <mẹ> nhờ) sai người đổi bát … dầu nhỏ vào bát mất tác dụng», child lives; caught **2** → «Người của một vị thái y bị bắt lúc đổi bát … bát giữ nguyên», the oil holds, child taken; 1 no door. card-npc-play.js forced #13 block (real khNgNpc inside a real monthTick) ×3: mother gets 1 · plays · child lives · test held (run 1 her life died at month 28 → block skipped, exit 1 = the known life flake; runs 2–3 exit 0). u2r5-ng N1 / N2 PASS. |
+| 1d LIVE twin «Sai người đổi bát nước» (law 2) | **PASS** | hidden only while her card is in hand AND its door is open (one swap button, Fold + iPad shots); after the card's swap `P.swap` hides it for good (LIVE `mk` skips a done prep); card spent on a FAILED swap → the twin comes back (a second try, never two at once); no card (75 % at src 25) → the twin stays: no dead road, no duplicate |
+| 1e rtNgEst counts a swapped bowl (law 3) | **PASS after the reviewer fix** | innocent child: est 95 = real 100 % mix; with her alum: est now counts the alum trò nhỏ (above) |
+| 2 #17 nặng gain + Tốn by tier | **PASS** (note) | MY probe, 3 lives, Tâm cơ 45, won roll, face = line: **Tâm cơ +5, Tâm +8, mẹ hoàng tử thiện cảm +12 (25)**. Vừa cards in the same lives: lễ chùa Đức +3/+4 · Danh +1/+2 · Tâm +6 (10–12); ban hôn Tể tướng / Đại tướng quân +15 · Đức +3/+4 · Danh +1/+2 (19–21, + an ân tình); ngự giá Sủng +1…+9; nghe lén Tâm cơ +1 + chứng cứ +2; th_tay vừa nàng Sủng −3 + cấm túc. Tốn: 3 khắc (BAL.cva.k nhẹ 1 · vừa 2 · nặng 3, the same ladder as every other nặng: cai_trang / th_tay 3 khắc), odds Hiểm 36–40 vs vừa 50–100, Bại giáng / cấm túc. Numbers BAL only (jbalcv mc.win, jbalcv2 mc.rel / tam / tamR). NOTE for sếp's tuning (OD L2965): by plain sum «Bày đại yến» (vừa, 120 bạc, Có cơ) gives Danh +1…+4, Sủng 0…+3 and four guests +4…+8 = 26–30, ≥ #17's 25 — spread over four people, each grant below #17's +12 |
+| 3 RV-E2-53 PASS items 1–4, 7 (no regression) | **PASS** | card-acts-shown **517/517** 0 errors (e5 kim bạc, e4b cải trang); card-acts-u2 **44/0**; real taps u2r4 26/0 · u2 18/0 · card-acts 26/0 (Fold + iPad; #17 / #18 / #19 faces looked at: kit rows, odds words, no %, no overflow); face 66/0; card-acts 463/463 (old save loads); deck ALL OK |
+| 4 gates | see Tests | |
+
+### Tests (mine, on the rv3 build)
+| test | result |
+|---|---|
+| card-acts-u2r6-alum.js (new) | 5/5 PASS (before the fix: card + alum FAIL) |
+| card-acts-u2r5-ng.js | 41/41 ×4 (1 earlier run A2 FAIL = test flake, fixed) |
+| card-acts-u2.test.js | 44 PASS / 0 FAIL |
+| card-acts-shown.test.js | 517/517 (28605f35), 505/505 (e699bf6b; count follows the life), 0 page errors |
+| card-acts.test.js | 463/463 (old save loads) |
+| card-acts-face.js | 0 FAIL |
+| card-deck.test.js | ALL OK |
+| card-npc-play.js ×4 | exit 0 ×2; exit 1 ×2 = «0 NPC CÔNG cards on her» in a natural 36-month life (1 run) and her life died at month 28 (1 run) — the known life flake; #13 forced NPC-child block PASS every run that reached it |
+| REAL TAPS u2r4 / u2 / card-acts / u2r5 UI, Fold 755x1000 + iPad 1180x820 | 0 FAIL; shots in scratch (looked at: #13 face Fold Tùy duyên / iPad Có cơ, ceremony «Rất vững», bowl scene, #17 face Hiểm + Thành 4 rows, mother path ceremony + big face) |
+| kit-std-scan Fold + iPad | 16 (2 rules) = LIVE 9cc0b52a 16 |
+| quickcheck.sh --runs 5 (interleaved new / LIVE 9cc0b52a) | on 28605f35 vs LIVE 9cc0b52a: full quickcheck.sh core gates red on 1 = G4 92b look-family (mood panel ✕ tap) → A/B ALONE: branch PASS, LIVE 9cc0b52a FAIL 1 (same mood ✕) = not the branch; G4 noise-hygiene noise-day is ADVISORY (branch: 0 days measured = the robot's build-pin waited 6 min for a non-main build, `pinFail: timeout 6 min`; LIVE alone: noise-day over budget too). Perf leg (quickcheck.js, interleaved 5 + 5): PASS render 234/240 · tab 369/356 · buổi 1684/1440 · tasks>200 20/21, old save ok. **Re-run on the final e699bf6b vs LIVE 59bfd421: QUICKCHECK PASS · open 2129 ms · old save ok · render 211/232 · tab 373/352 · buổi 1415/1503 · tasks>200 19/22** |
+
+### Laws
+| law | result |
+|---|---|
+| 1 two-way | PASS (her / NPC accuser / NPC mother all get the card at the same event, one door rule `cv2NgDoor`, one engine `cvNpc`) |
+| 2 one flat set, one tap; no twin | PASS (card = one vừa row, one tap; LIVE twin steps aside); #17 nặng above the vừa cards per grant (note above) |
+| 3 Tốn/Được/Mất + odds before, exact after | PASS after the reviewer fix (alum sleight); faces = lines (shown 517/517) |
+| 4 BAL only | PASS (src.doi_bat, mc.*; no typed number in the diff) |
+| 6 real people / objects | PASS (named thái y / mother / prince in lines) |
+| 7 wording | PASS (odds words, no %) |
+| 9 kit only | PASS (no CSS; kit-std 16 = LIVE) |
+| 11 family | PASS (event-bound door scan by the fixer; reviewer fix + gate for the sleight flag) |
+| 12 devices | PASS (Fold + iPad shots looked at) |
+
+Notes (not FAIL): (a) PRE-EXISTING LIVE, not this unit: jroute rtNpcMonth `roll(k.tf?1:.15)` — j1 `roll` takes a percent, so an innocent NPC child's auto blood test fires 0.15 % a month (a lover's child 1 %): in 4 lives × 10–13 months with a real foe ready, 0 tests. The NPC-mother door is therefore reached in play mostly through her own «Tâu xin nghiệm thân» and khWorld «lệch sổ» → for the foreman to file. (b) an NPC mother's man caught at the swap costs her nothing beyond the bowl (NPCs have no Lời ra tiếng vào) — same as LIVE's NPC side. (c) wording nit: «… Thử nhi Mẹ (Một vị Quý phi sai)» capital «Một» mid-sentence (cvNm name reveal). (d) her card for a test that is cancelled stays in hand, locked, back to the Kho at the season draw; it opens again at a later test (no dead card).
+Shots: scratch only (/home/user/wt/rv54-out, deleted with this verdict); none in git / CDN.
+
+Re-run on the FINAL e699bf6b (after merging LIVE 59bfd421): u2r6-alum 5/0 · u2r5-ng 41/0 · u2 44/0 · shown 505/505 · card-acts 463/463 · face 69/0 · deck ALL OK · npc-play exit 0 (#13 mother gets · plays · child lives) · real taps u2r4 26/0 · u2 18/0 · card-acts 26/0 · kit-std 16 (2 rules) = LIVE · quickcheck perf + old save PASS.
+
+### VERDICT: PASS e699bf6b (review/e2-n16-cards-u2-rv3-e2) — ★ LAND READY (descendant of origin/main 59bfd421; lands after N16 unit 1 review/e2-n16-cards-rv3-e2 989495fb / e-n15-phuc per FOREMAN E2)
