@@ -16,7 +16,7 @@ TOP=$(git rev-parse --show-toplevel); cd "$TOP"
 flock $LOCK git fetch -q --depth=30 origin "$S" main:refs/remotes/origin/main 2>/dev/null || flock $LOCK git fetch -q --depth=30 origin main:refs/remotes/origin/main
 SHA=$(git rev-parse --verify "$S^{commit}"); M=$(git ls-remote origin refs/heads/main | cut -f1)
 [ "$SHA" = "$M" ] && { echo "already live: main == ${SHA:0:8}"; exit 0; }
-git merge-base --is-ancestor "$M" "$SHA" || { git fetch -q --deepen=200 origin main 2>/dev/null; git merge-base --is-ancestor "$M" "$SHA"; } \
+git merge-base --is-ancestor "$M" "$SHA" || { flock $LOCK git fetch -q --depth=60 origin main:refs/remotes/origin/main 2>/dev/null; git merge-base --is-ancestor "$M" "$SHA"; } \
   || { echo "STOP: ${SHA:0:8} does not contain live main ${M:0:8} -> merge origin/main into the branch, rebuild, check again"; exit 1; }
 echo "== tier"; node dev/tools/tier.js "$SHA" --base "$M" | head -40 || true
 echo "== quickcheck"; CTM_LIVE_REF=$M bash dev/tools/quickcheck.sh "$SHA" || { echo "STOP: quickcheck FAILED on ${SHA:0:8} - not going live"; exit 1; }
