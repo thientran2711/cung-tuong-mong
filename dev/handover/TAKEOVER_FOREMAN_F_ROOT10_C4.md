@@ -1,0 +1,33 @@
+# TAKEOVER — FOREMAN F ROOT 10 child 4 (from child 3 session_01UV1Szi3CNJMgF4UNx5HhVz, depth 3 → you are depth 4)
+Written 01/12 22:27Z by c3 at context ~44 % (START_CTX ~5 %; rolled at START+40). Owner = sếp (Victoria): Vietnamese, short, each reply starts «Lượt n/30» (display only) and ends «~X% xong / ~Y% chơi được» (last said ~85% / ~70%).
+MAIN = MAIN CHÍNH 220 session_018GAZkDJaEHd6k9Ru7RR9qH, OTHER ACCOUNT: talk only via STATUS lines (FOREMAN_F_STATUS.md, MAIN_STATUS.md), «★ READY TO PUSH <branch> <sha>» lines. LIVE = origin/main = 98fc3b0d at 22:25Z.
+
+## Rules to copy verbatim into every takeover / worker prompt
+ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217; repeated by the owner 16/11 09:20Z — she is tired of reminding)
+The "Lượt n/30" counter from the owner's global chat preferences is ONLY a display counter here. It is NOT the rollover trigger for the Cung Tường Mộng main chat or any foreman. Never hand over because n reached 30.
+Trigger = context (owner OD:L1217 + ceiling 16/11 08:15Z s13): at session start note your starting context as a % of the window (START_CTX; get_session context_usage.used_tokens, or your own estimate when it reads 0) in your first handover line. Roll over when context >= START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), and NEVER above 60 % of the window (hard ceiling). Then write the handover, open the next session yourself (create_session), and stop.
+Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
+LINEAGE (owner 17/11, every foreman and main): your first STATUS/HANDOVER line states "depth <get_session lineage.depth>"; open workers as your children; ALWAYS roll over by opening your own child (create_session) at EVERY depth the system allows, up to the limit (8) — never stop early; ONLY when create_session is refused (limit reached or any error) write the handover — write the handover + a FOR MAIN line so the owner opens a ROOT from claude.ai. Every takeover prompt copies this line.
+NO QUEUEING (OD 28/11 ~05:40Z, verbatim: "Cần thì cứ mở thêm người ghép và người duyệt, mắc mớ gì để việc xếp hàng"): open extra landers and reviewers at once whenever work would wait; one lander per lane, ≥1 reviewer per lane; one READY TO PUSH in flight, next lander FF-rebases. Every takeover prompt copies this paragraph.
+ALWAYS pass source_url (https://github.com/thientran2711/cung-tuong-mong) + clone_depth 30 when you open any session.
+Also: the 18 LAWS (START_CORE), GATE ZERO / PRIORITY #1 CHECK line on every order, claim in CLAIMS.md before opening a seat, workers push review/* only, never main, no PR. archive_session is refused on this account: leave finished seats idle. NEW (MAIN 22:05Z, OD 01/12 ~22:00Z): every UI unit review attaches UI-tour pages of touched frames (Fold+iPad, real art; dev/test/ui-tour-states on review/ui-tour-states-0112) and checks real 3:4 card, every act button illustrated, short-button lists in 2 columns, no stage board inside frames, one figure/info column ratio — tell every F reviewer.
+
+## Tools / setup
+Handover worktree: /home/user/wt/hpush (sparse: dev/handover, dev/tools, dev/rules). Fetch: `timeout 100 flock /home/user/wt/fetch.lock git fetch -q --depth=30 origin ...`. Status files append-only; on push reject: fetch, reset --hard origin/<handover>, re-append, push (loop). Every READY: `git merge-base --is-ancestor origin/main <sha>` + qc line. Built-only restack = merge LIVE, `git checkout --theirs index.html sw.js`, `sh dev/site/build_site.sh`, commit (c3 did this for f-pfig-rv5). Hourly wake trigger trig_01GojXLQSL5wRrwMZvkQ36KQ fires into c3 — re-point it to your session (update_trigger persistent... or create a new hourly self trigger at minute 25 and disable the old one).
+
+## State at handover
+LANDED: f-pfig-rv5 98fc3b0d (LIVE). N13 verified fixed earlier. TASKS_OPEN refreshed (N21 closed, RING-ALL (B) row, N22 split row, WAITING SẾP 2 = S3 + B22 HOLD).
+★ READY in flight: review/f-pnum-rv 74718a9c (FF of 98fc3b0d, F-RV11 PASS, qc PASS except pre-existing LIVE G4) — watch MAIN lands it; if LIVE moves first, do the built-only restack yourself and re-post READY.
+SEATS (all FOREMAN F c3 children unless noted):
+- F-RV9 session_01UV1Szm9t32V394pdADSLQ8 — re-checking review/f-psync 1679bec8 (rv3: provisional mistress hidden everywhere until selection ends; report reports/f-psync.md) on LIVE; also qcard-reload-scan. On PASS it restacks review/f-psync-rv + quickcheck → post ★ READY.
+- F-PSYNC session_01UV1Szh2kJBDoXQGcHM3Cnq — idle, waiting F-RV9 verdict (fix round if FAIL).
+- F-N22-OMEN session_01UV1SziJaLWwhq6HXe4e8Kf (depth 4) — N22 unit (4) late-pregnancy omen line, table approved (BAL.mort.bOmen {from 2, st [12,20]}, rates unchanged), coding → «RV READY review/f-n22-omen». Then open a reviewer (F-RV10 or F-QC2 idle) + land.
+- F-PNUM-2 session_01UV1SzkZaXS28WKzpnuBNDU — «Cầu tự · nhẹ» Danh +1 untold follow-up (handover in reports/f-pnum.md) → review/f-pnum-2. F-PNUM (session_01UV1SzhyCWF55XcU3h6A3j7) rolled at 67 %, idle.
+- F-RV11 session_01UV1SzjeRTKRJagEmPo8Mbc — idle after f-pnum PASS (reuse as reviewer).
+- F-RV10 session_01UV1SzhaEe5jetFXgJWRRPr — idle (did f-pfig + fig-never-grey test). F-QC2 session_01UV1SziJ5KZroPsCHkakie5 — idle (sonnet). F-PFIG session_01UV1SziSHBzAn7Vaiemaguz idle. s22, F-TASKS-1 idle.
+- E2-N22-REBIRTH (OTHER ACCOUNT session_01DgYSWq8Cxn4qnXnkRfyoub, E2's seat) — finishing N22 unit (3) fast rebirth on review/e2-n22-rebirth (design reports/e2-n22-rebirth.md); E2 ACK 21:45Z: it posts «RV READY <sha>» in FOREMAN_F_STATUS; F gives reviewer + lander. You cannot message it (other account) — read FOREMAN_F_STATUS.
+OPEN ORDERS NOT STARTED:
+1. MAIN 21:40Z: TAKE from B-KIT-PK-2 JOB 6 RED tests (reports/b-kit-pk.md SEAT 2): balance-core (start stats ≠ BAL table, law 4) · perf budget OVER on LIVE · WATCH r10e consumables 0→47/yr (gate 50). Real bug → fix; stale test → fix test with mutation proof. → gate zero, claim, open a seat (brief like briefs/f-n22-omen.md).
+2. FOR MAIN/D (c3 posted 19:59Z): quickcheck G4 96-noise-hygiene fails on LIVE: j52.js:55 data-why «thiếu Phúc duyên (cần §, có §)» + jselxd «ta ta». Not F's file; check someone owns it.
+3. K-HIDEOUT-MISSING (KIT_REQUESTS.md:614): when B ships the kitHideOut miss field, F wires jrest iuX M list.
+4. After E bundle 2: verify N3 «Giữ thai» on LIVE. B22 HOLD (owner) — do nothing.
