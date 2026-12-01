@@ -69,3 +69,16 @@ function kitQClean(){try{if(typeof Q==="undefined"||!Q||!Q.length)return 0;let n
  if(n){(window.__nullCards=window.__nullCards||[]).push({n,turn:typeof S==="object"&&S?S.turn:null});console.warn("null card net:",n)}return n}catch(e){return 0}}
 (function(){if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){kitQClean();return s0.apply(this,arguments)}})();
 window.kitQClean=kitQClean;window.kitNoLock=kitNoLock;window.kitCancelIx=kitCancelIx;window.kitLockWhy=kitLockWhy;window.kitTakeable=kitTakeable;window.kitBacSub=kitBacSub;window.kitFloorOk=kitFloorOk;window.kitDomDead=kitDomDead;
+/* HAND BACK (RV-D-18 F1, LAW 11 «waiting card» family; FOREMAN D: keep the cost gate, law 3): a card whose engine WAITS on its road (it set a
+   «current step» marker before the pick and only a taken road clears it: j67 A.cur — main story, phụ tuyến, rd road chapters (jdlgs), j96 / j97 /
+   jroad / jstory wrappers of the same beat; jkc3 A.cur) must never be left by the kit «Lui» / ✕ in that state, or the chapter freezes (no re-offer,
+   no deadline). ONE rule at the ONE close path: when such a card leaves Q with no road taken (closeModal: «Lui», ✕, Esc, tap-out; the co-op host's
+   i:-1), its engine's hand-back NL_BACK[pid](pp) clears the marker and keeps the step (A.nb / progress), so the engine offers it again later
+   (storyActs67 «Mệnh truyện», a67Month) and its deadline can still close it. The family list is checked by dev/test/nl-back.js (static: every PEND
+   validator that needs a marker equal to pp has a hand-back; live: robot at 0 stats, pt_hai_10 s2, the rd cards). Behaviour only, no kit look. */
+window.NL_BACK=window.NL_BACK||{};
+function kitNlBack(m){try{if(!m||typeof m!=="object"||!m.pid||m.__nlBack)return false;const f=window.NL_BACK[m.pid];if(typeof f!=="function")return false;
+ m.__nlBack=1;f(m.pp||{},m);(window.__nlBack=window.__nlBack||[]).push({pid:m.pid,turn:typeof S==="object"&&S?S.turn:null});return true}catch(e){console.error("kitNlBack",e);return false}}
+(function(){if(typeof closeModal!=="function")return;const c0=closeModal;closeModal=function(){const m=typeof Q!=="undefined"?Q[0]:null;const r=c0.apply(this,arguments);
+ try{if(m&&!m.thin/* a co-op guest's mirror card: the host hands back on its i:-1 */&&Q.indexOf(m)<0)kitNlBack(m)}catch(e){console.error("kitNlBack close",e)}return r};window.closeModal=closeModal})();
+window.kitNlBack=kitNlBack;
