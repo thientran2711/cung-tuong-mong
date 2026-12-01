@@ -246,8 +246,11 @@ function kitOptModel(o){let raw="";try{raw=o&&o.j67?oddsLead(o,o.j67):(o&&o.w&&t
    Hand-written line grammar (not prebuilt) is untouched: there a number-less kèm («ít gặp Hoàng thượng») stays a real side effect (K-OPT-KEM). */
 const KIT_MARKED=/\d|[+−]|(^|\s)-\s?\d|(^|[\s:])(oán|ghen|ghét|mất|hận|giận|trách|phạt|cấm túc|giáng|nghi|thất sủng|có thai|mang thai|long thai)(\s|$|,)/i;
 function kitPreNotes(M){if(!M||!M.pre)return M;const keep=[];for(const it of M.items){if(KIT_MARKED.test(it.p)||KIT_DEADLY.test(it.p))keep.push(it);else M.notes.push(it.p)}M.items=keep;return M}
-/* how many phrases of one kind a hint names: 2 on hand-written lines; a prebuilt card's every marked item (its rows are already the card's own short list) */
-function kitHintCut(M){return M&&M.pre?99:2}
+/* K-HINT-CUT (MAIN 219 01/12 06:25Z; law 3 «every real result clear before the tap», OD 29/11 ~19:48Z exact amounts): a hint names EVERY real piece of each kind —
+   no «2 per kind» cut on hand-written lines, no «lv 0 = the first failure only» (that cut was a kit space workaround, b-kit-rows r3, never an owner rule).
+   The plate / face rows WRAP to more lines (jopic kitOptFinal, jkhand kitHandTonL), never cut. The Tâm cơ level still gates WHO / names (kitHintWho at lv 2) and the
+   words (vague at lv 0), never the COUNT. Kept as a hook (tests put the old cut back as a mutant). */
+function kitHintCut(M){return Infinity}
 /* B-RV-2 #1/#2: ONE test of a harm to the TARGET («nàng vấp ngã: Danh nàng −−», «nàng sảy thai», «nàng trúng độc», «nàng không chết (có thuốc giải)») — never a clause about
    her relation to ta (quý / thiện cảm / tin / oán / ghen / nắm chứng cứ: those are hers and keep their own rules) */
 function KIT_TGT_HARM(p){return /^(\S+ )?(nàng|con nàng)( ta)?\s/i.test(p)&&/(−|mất|trúng|ngã|bị|giảm|quở|phạt|quỳ|bẽ|giáng|nổi mẩn|lem|ướt|loang|in dấu|sảy|chết|độc|rơi|động thai|bệnh|ốm)/i.test(p)&&!/(quý|thiện cảm|tin|mến|oán|ghen|ghét|thù|nắm)/i.test(p)}
@@ -378,19 +381,19 @@ function kitHintWho(p,m){try{const L=(typeof liveRivals==="function"?liveRivals(
 function kitHint(o,m,lv){if(lv==null)lv=kitHintLevel();if(!o)return{hint:""};
  if(o.hint){const h=typeof o.hint==="function"?o.hint(lv):String(o.hint);return{hint:h}}
  const M=kitOptModel(o);const od=M.odds||"";const uniq=a=>[...new Set(a.filter(Boolean))];
- const sure=[],win=[],fail=[],side=[],failG=[];let deadly=false;
+ const sure=[],win=[],fail=[],failD=[],side=[],failG=[];let deadly=false;
  for(const it of M.items){if(it.l==="tốn")continue;/* K-TIER-ROWS (LIVE P12 «Thành: Chứng cứ +»): a piece written under «tốn:» is what she PAYS — it stands, exact, in the Tốn row (kitHideOut keeps it); read as a gain it showed a SPENT Chứng cứ as «Chứng cứ +» */
   const sg=kitHintSign(it.p,it.l);if(!sg)continue;const ph=kitHintPhrase(it.p,sg,lv===2?kitHintWho(it.p,m):"",lv,it.l);if(!ph)continue;const w=ph[lv];/* WORDING-GAIN: the marks are inside the phrase (kitMk), no «(nhiều)» / «(chút ít)» */
   const isFail=it.l==="hỏng";if(KIT_DEADLY.test(it.p)&&!KIT_RUNNER_DIE.test(it.p)&&!kitHintNamed(it.p)&&(isFail||it.l==="kèm"||sg<0))deadly=true;
   if(it.l==="kèm"){side.push([w,sg]);continue}
   if(isFail&&!M.odds){if(sg<0)sure.push([w,sg]);continue}/* a CERTAIN option cannot fail: its "Mất:" is a sure price ("nhưng …"), never "hỏng thì …" (review pets-fix r6) */
-  if(isFail){if(sg<0||M.pre)fail.push(w);else if(KIT_FAIL_GAIN.test(it.p)||/\+\s?\d|\s\+{1,3}$/.test(it.p))failG.push(w);continue}/* K-HINT-BAI-GAIN: a gain the failure still brings (its words, or a stat it raises); a need («cần … 55+») is never one *//* K-HINT-BAI-GAIN: a gain the failure still brings *//* K-DOLA-HINT: a prebuilt card names EVERY marked Bại item, a gain too */
+  if(isFail){if(sg<0||M.pre)fail.push(w),failD.push(KIT_DEADLY.test(it.p)&&!KIT_RUNNER_DIE.test(it.p)&&!(typeof KIT_HINT_ROAD!=="undefined"&&KIT_HINT_ROAD.test(it.p))/* K-HINT-ROAD (review/lb1-15) when present */&&!kitHintNamed(it.p));else if(KIT_FAIL_GAIN.test(it.p)||/\+\s?\d|\s\+{1,3}$/.test(it.p))failG.push(w);continue}/* K-HINT-BAI-GAIN: a gain the failure still brings (its words, or a stat it raises); a need («cần … 55+») is never one *//* K-HINT-BAI-GAIN: a gain the failure still brings *//* K-DOLA-HINT: a prebuilt card names EVERY marked Bại item, a gain too */
   (od?win:sure).push([w,sg])}
- const cut=kitHintCut(M);const good=uniq(sure.concat(win).filter(x=>x[1]>0).map(x=>x[0])).slice(0,cut),bad=uniq(sure.concat(side,M.pre?win:[]/* K-DOLA-HINT: a loss on a prebuilt card's Thành row comes WITH the deed («nhưng …») */).filter(x=>x[1]<0).map(x=>x[0])).slice(0,cut),sideGood=uniq(side.filter(x=>x[1]>0).map(x=>x[0])).slice(0,1);
+ const cut=kitHintCut(M);const good=uniq(sure.concat(win).filter(x=>x[1]>0).map(x=>x[0])).slice(0,cut),bad=uniq(sure.concat(side,M.pre?win:[]/* K-DOLA-HINT: a loss on a prebuilt card's Thành row comes WITH the deed («nhưng …») */).filter(x=>x[1]<0).map(x=>x[0])).slice(0,cut),sideGood=uniq(side.filter(x=>x[1]>0).map(x=>x[0])).slice(0,cut);
  const parts=[];parts.push(good.length?good.concat(sideGood).join(", "):sideGood.length?sideGood.join(", "):bad.length||fail.length?"chẳng được gì":"không được mất gì");
  if(od&&lv>=1)parts.push(od);/* WORDING-GAIN: the chance is the card's own odds ladder word (BAL.odds.cut), not a private 3-word map */
  if(bad.length)parts.push("nhưng "+bad.join(", "));
- const fl=uniq(fail).slice(0,cut);if(fl.length)parts.push("hỏng thì "+(lv===0?(deadly?"mất mạng":fl[0]):fl.join(", ")));/* K-TIER-ROWS (law 3, OD 30/11 ~01:24Z «before: Tốn / Được / Mất»): the failure is said at EVERY clarity level (lv 0 in its vague words); lv 0 used to drop it, so the card face had no Bại row */
+ const fl=uniq(lv===0&&failD.some(Boolean)?["mất mạng"].concat(fail.filter((x,i)=>!failD[i])):fail).slice(0,cut);if(fl.length)parts.push("hỏng thì "+fl.join(", "));/* K-HINT-CUT: lv 0 names every failure too (a deadly one in its vague words «mất mạng», the others beside it) *//* K-TIER-ROWS (law 3, OD 30/11 ~01:24Z «before: Tốn / Được / Mất»): the failure is said at EVERY clarity level (lv 0 in its vague words); lv 0 used to drop it, so the card face had no Bại row */
  const fg=uniq(failG).slice(0,cut);if(od&&fg.length)parts.push("hỏng thì vẫn "+fg.join(", "));/* K-HINT-BAI-GAIN: what a failure still brings → «hỏng thì vẫn …» → the face's Bại row in green (jopic kitOptFinal) */
  if(lv===2&&M.notes.length){const n=uniq(M.notes.filter(x=>!/^an toàn$/i.test(x)&&!/^chờ \d+ khắc/i.test(x)/* K-TIER-ROWS: a wait note is no reading of the moment (it fell into the Bại row) */&&!/^nhắm:/i.test(x)/* a prebuilt card's target line is not a reading */)).slice(0,1);if(n.length)parts.push(n[0])}
  return{hint:parts.join("; ")}}
