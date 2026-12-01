@@ -16,7 +16,7 @@ const URL=process.argv[2]||'file://'+path.resolve(__dirname,'../../index.html');
  await p.evaluate(()=>{window.T={seen:new Set(),ans:{},rep:[],bc:0};BAL.visit.cap=0;
   for(const id of ['kload','kroul']){const x=document.getElementById(id);if(x)x.remove()}try{localStorage.clear()}catch(e){}SLOT=3;window.__nlInner=1;window.__bot=1;document.getElementById('title').hidden=true;
   T.fresh=()=>{for(let i=0;i<60;i++){start();if(!isSrv()&&!(typeof isKc==="function"&&isKc())&&!(window.cycOn&&cycOn(S)))break}Q.length=0;S.rank=3;S.sung=60};
-  T.see=()=>{for(const m of Q)if(m&&m.opts&&m.opts.length&&!T.seen.has(m)){T.seen.add(m);if(m.t==="Ban cung")T.bc++;
+  T.see=()=>{for(const m of Q)if(m&&m.opts&&m.opts.length&&!T.seen.has(m)){T.seen.add(m);if(m.t==="Ban cung"){T.bc++;(T.bcl=T.bcl||[]).push({wk:wk(),rank:S.rank,ten:JSON.stringify(S.bcTen),pal:S.pal,opts:(m.opts||[]).map(o=>o.n).join("/")})}/* B-RV-8 R21 check 2: each show logged (day, rank, tenure, palace) so a 2nd show says if it is a new tenure (demote → raise = case D, legit) or a repeat */;
     const key=(m.pid||m.rk||'')+'|'+m.t+'|'+JSON.stringify(m.ra||'');if(T.ans[key]===wk())T.rep.push(key.slice(0,100)+' @wk '+wk());T.ans[key]=wk()}};
   T.drain=(max=80)=>{for(let n=0;n<max&&Q.length;n++){T.see();const m=Q[0];const o=m.opts||m.o;
     if(o&&o.length){let i=m.pid==="nfch"?o.findIndex(x=>x.n==="Thôi"):o.findIndex(x=>!x.off&&!/Cáo bệnh|Tiến cử|Thôi/.test(x.n||""));if(i<0)i=0;try{chooseM(i)}catch(e){Q.shift()}if(Q[0]===m)Q.shift()}else Q.shift()}};
@@ -28,8 +28,8 @@ const URL=process.argv[2]||'file://'+path.resolve(__dirname,'../../index.html');
  /* A */
  await p.evaluate(()=>T.fresh());let stuck=0;
  for(let d=0;d<DAYS;d++){const r=await p.evaluate(()=>S.dead||S.out?'stop':T.endDay()?'ok':'stuck');if(r==='stop')break;if(r==='stuck')stuck++;}
- const A=await p.evaluate(()=>({bc:T.bc,rep:T.rep,wk:wk(),pal:S.pal}));
- ok(A.bc===1,`A ${A.wk} days solo: «Ban cung» shown ${A.bc}× (want 1)`);
+ const A=await p.evaluate(()=>({bcl:T.bcl||[],bc:T.bc,rep:T.rep,wk:wk(),pal:S.pal}));
+ if(A.bc!==1)console.log('A Ban cung shows',JSON.stringify(A.bcl));ok(A.bc===1,`A ${A.wk} days solo: «Ban cung» shown ${A.bc}× (want 1)`);
  ok(!A.rep.length,`A family: answered choice cards back on the same day: ${A.rep.length}`+(A.rep.length?' '+A.rep.slice(0,4).join(' ; '):''));
  /* B C D E */
  const R=await p.evaluate(()=>{const o={};T.fresh();

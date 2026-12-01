@@ -39,4 +39,4 @@ Thanh thông tin trên cùng nay luôn hiện: mọi khung, thẻ, bảng mở r
 Cung nữ nay có thể tố giác phi tần khi nắm đủ chứng cứ, như khi ta làm cung nữ; khi ta là Hoàng hậu, cung nữ đến tố chủ hay trình chứng cứ với ta: thẻ ghi rõ người bị tố sẽ bị giáng xuống phẩm nào hay cấm túc mấy tháng.
 Dòng Gợi ý trên thẻ lựa chọn nay kể đủ mọi điều được, mất và mọi điều xảy ra khi hỏng, không còn bớt đi chỉ hai điều; dòng dài thì xuống hàng.
 Hàng Tốn trên thẻ lựa chọn nay ghi rõ cả cái giá về lòng người, như thiện cảm của Thái hậu hay Hoàng hậu bớt bao nhiêu, không còn ghi «Tốn: không» khi chọn vẫn mất.
-
+Tên thẻ bài nay luôn đứng trên vạch kẻ dưới tên, dòng cuối không còn chạm hay lấn qua vạch.
