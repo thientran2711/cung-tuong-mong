@@ -67,8 +67,8 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
     if(!/(bị ban chết|giáng|cấm túc|lãnh cung)/.test(ln)||!/cải trang/.test(ln))bad.push(ln);w.alive=true;w.dead=false;w.out=false;w.rank=r0;w.confined=0}
    ok(!bad.length,`item 7: NPC caught names the outcome (${n} runs) ${bad[0]||""}`)}catch(e){ok(false,`item 7: ${e}`)}
   /* #13 one tap: the giver swaps the bowl, no sleight step left; a loss raises the heat */
-  {const t=hand(S,"doi_bat");const a=cvCards().find(z=>z.cv==="doi_bat");force(true);runOpt(a);free();const N=S.rt.ng;ok(N&&N.P.swap===1&&N.mg===1,`#13 win: bowl swapped by the giver (swap ${N&&N.P.swap}, sleight done ${N&&N.mg}) — no step left for her`);ok(/đổi bát/.test(logs()),`#13 line «${logs().slice(0,120)}»`);
-   N.P={};N.mg=null;const h0=S.rt.heat||0;hand(S,"doi_bat");const a2=cvCards().find(z=>z.cv==="doi_bat");force(false);runOpt(a2);free();ok((S.rt.heat||0)>h0,`#13 loss: Lời ra tiếng vào ${h0} → ${S.rt.heat}`);ok(/bắt quả tang/.test(logs()),`#13 loss line names it`)}
+  {const t=hand(S,"doi_bat");const a=cvCards().find(z=>z.cv==="doi_bat");force(true);runOpt(a);free();const N=S.rt.ng;ok(N&&N.P.swap===1&&N.cvSw===1&&N.mg==null,`#13 win: bowl swapped by the giver (swap ${N&&N.P.swap}, card swap ${N&&N.cvSw}, sleight ${N&&N.mg}) — no SWAP step left for her`);ok(/đổi bát/.test(logs()),`#13 line «${logs().slice(0,120)}»`);
+   N.P={};N.mg=null;N.cvSw=0;const h0=S.rt.heat||0;hand(S,"doi_bat");const a2=cvCards().find(z=>z.cv==="doi_bat");force(false);runOpt(a2);free();ok((S.rt.heat||0)>h0,`#13 loss: Lời ra tiếng vào ${h0} → ${S.rt.heat}`);ok(/bắt quả tang/.test(logs()),`#13 loss line names it`)}
   /* NPC side */
   const v=liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen&&cdOf(x));rich(v);v.alive=true;v.out=false;v.confined=0;v.preg=0;
   /* #16 an enemy of hers is freed → her log */

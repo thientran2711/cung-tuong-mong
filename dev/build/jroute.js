@@ -358,15 +358,15 @@ PEND.rtNg=pp=>{const T=S&&S.rt;const k=rtNgKid();if(!T||!T.ng||!k)return null;co
  return{ti:"Trích huyết nghiệm thân",t:`<p>Trước mặt Hoàng thượng và lục cung, thái y bưng lên một bát nước trong. ${rtAccN(N.acc)} là người tâu xin. Một giọt máu của Hoàng thượng, một giọt máu của ${k.name}: hòa thì là cốt nhục, không hòa thì là tội khi quân.</p>`,
   stage:[k].concat(v?[v]:[]),headArt:{src:RT_ART.con,label:"Nghiệm thân"},o:O}};
 /* her own estimate (what she knows: her preps, what her spies saw; a rival accuser may have tampered ~1 in 3) */
-function rtNgEst(){const T=S.rt,N=T.ng,P=N.P,k=rtNgKid();if(!k)return 50;const pc=((P.alum||P.swap)&&N.mg!==1?rtMgO(rtNgN())/100:1)/* r5 (RV-E2-53 1, law 3): a bowl already swapped by her «Đổi bát» card (mg 1) needs no sleight at the test — the estimate reads what really happens */*(P.bribe?(100-BAL.route.cheat)/100:1);
+function rtNgEst(){const T=S.rt,N=T.ng,P=N.P,k=rtNgKid();if(!k)return 50;const pc=((P.alum||(P.swap&&!N.cvSw))?rtMgO(rtNgN())/100:1)/* r5 (RV-E2-53 1, law 3) + RV-E2-54: a bowl already swapped by her «Đổi bát» card (N.cvSw) needs no sleight at the test; her alum still does — the estimate reads what really happens */*(P.bribe?(100-BAL.route.cheat)/100:1);
  let pm;if(P.bribe||P.alum)pm=1;else{const oil=N.saw?1:(P.spy?0:(RV(N.acc)?BAL.route.oil/100:0));pm=P.swap?(k.tf?0:1):(k.tf?0:1-oil)}return oddsCl(Math.round(pc*pm*100))}
 function rtNgShown(fresh){const T=S.rt,N=T.ng,P=N.P,k=rtNgKid();const truth=!k.tf;if(fresh)return truth;if(P.bribe||P.alum)return true;if(N.oil&&!P.swap)return false;return truth}
 function rtAfter(){try{if(!S.dead){showModal();render()}}catch(e){}}
 function rtNgN(){const N=S.rt.ng;return 3+(RV(N.acc)?1:0)}
 function rtNgRun(fresh){const T=S.rt,N=T&&T.ng;if(!N)return;const P=N.P,k=rtNgKid();if(!k){T.ng=null;return}
- if(!fresh&&(P.alum||P.swap)&&N.mg==null){rtNgSleight(P.alum?"alum":"swap",rtNgN(),ok=>{N.mg=ok?1:0;rtStat(ok?"mg_ok":"mg_fail");rtNgRun(false);rtAfter()});return}
+ if(!fresh&&(P.alum||(P.swap&&!N.cvSw))&&N.mg==null){rtNgSleight(P.alum?"alum":"swap",rtNgN(),ok=>{N.mg=ok?1:0;rtStat(ok?"mg_ok":"mg_fail");rtNgRun(false);rtAfter()});return}
  rtStat("ng_run");
- if(!fresh){const caught=((P.alum||P.swap)&&N.mg===0)||(P.bribe&&roll(BAL.route.cheat));if(caught){rtStat("ng_cheat");log(`<span class="r">Có người tâu: bát nước của ngươi đã bị động tay.</span>`);rtNgLose(false,!k.tf,"gian lận khi nghiệm thân");return}}
+ if(!fresh){const caught=((P.alum||(P.swap&&!N.cvSw))&&N.mg===0)||(P.bribe&&roll(BAL.route.cheat));if(caught){rtStat("ng_cheat");log(`<span class="r">Có người tâu: bát nước của ngươi đã bị động tay.</span>`);rtNgLose(false,!k.tf,"gian lận khi nghiệm thân");return}}
  const ok=rtNgShown(fresh);
  rtNgScene(ok,k.name,()=>{if(ok){if(k.tf)rtEnd("tt_hoa");rtNgWin(false)}else{log(`<span class="r">Hai giọt máu tách rời trong bát nước.</span>`);if(!fresh&&!N.re){N.re=1;rtPush("rtNg2",{})}else rtNgLose(false,!k.tf)}rtAfter()})}
 PEND.rtNg2=pp=>{const T=S&&S.rt;const k=rtNgKid();if(!T||!T.ng||!k)return null;const oR=od(BAL.odb.jroute.odOR+(S.th||0)/3+(S.doctor?15:0)+(k.dateOff&&!k.tf&&k.thyRec&&typeof BAL==="object"&&BAL.preT?BAL.preT.recDefend:0));/* a real early / late birth AND the thái y mạch án holds the month the pregnancy was found (review/suc-khoe-fix F9) */

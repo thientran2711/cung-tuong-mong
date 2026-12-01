@@ -105,8 +105,8 @@ const SETUP=()=>{window.__U5={};const U=window.__U5;
     if(!did){const B=p.locator('button').filter({hasText:/^(Tiếp|Đã hiểu|Nhận|✕|Lui|Đóng|Xong)/});const n=await B.count();for(let i=0;i<n&&!did;i++){const l=B.nth(i);if(await l.isVisible()){try{await l.tap({timeout:2000});did=true}catch(e){}}}}
     if(!did)await p.touchscreen.tap(w/2,h*0.4);await p.waitForTimeout(800)}return false};
   const tapped=await TAP(/^(?!Sai người)[\s\S]*Đổi bát nước/,'face');say(tapped,`${nm}: REAL tap on «Đổi bát nước»`);await p.waitForTimeout(900);
-  const a1=await p.evaluate(()=>({swap:S.rt.ng&&S.rt.ng.P.swap,mg:S.rt.ng&&S.rt.ng.mg,card:cvHas(S,"doi_bat"),log:(S.logs||[]).slice(0,4).join(" ").replace(/<[^>]+>/g,"")}));
-  say(a1.swap===1&&a1.mg===1&&!a1.card&&/bát nước giếng sạch/.test(a1.log),`${nm}: won tap → bowl swapped by the giver (swap ${a1.swap}), card spent, line «${a1.log.slice(0,200)}»`);
+  const a1=await p.evaluate(()=>({swap:S.rt.ng&&S.rt.ng.P.swap,mg:S.rt.ng&&S.rt.ng.mg,sw:S.rt.ng&&S.rt.ng.cvSw,card:cvHas(S,"doi_bat"),log:(S.logs||[]).slice(0,4).join(" ").replace(/<[^>]+>/g,"")}));
+  say(a1.swap===1&&a1.sw===1&&a1.mg==null&&!a1.card&&/bát nước giếng sạch/.test(a1.log),`${nm}: won tap → bowl swapped by the giver (swap ${a1.swap}), card spent, line «${a1.log.slice(0,200)}»`);
   if(SHOT)await p.screenshot({path:path.join(SHOT,`${nm}-r5-after-tap.png`)});
   {const e=await p.evaluate(()=>({est:rtNgEst(),hi:BAL.odds.hi}));say(e.est>=e.hi,`${nm}: law 3 — after the card's swap the ceremony face «Bằng lòng nghiệm máu» reads the real odds (est ${e.est}, the top band ${e.hi}): no sleight is left`)}
   /* the weeks run on (endTurn → deal) until the ceremony is called; her REAL tap on «Bằng lòng nghiệm máu» */

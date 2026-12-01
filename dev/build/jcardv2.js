@@ -59,7 +59,7 @@ Object.assign(CV,{
    p=>{const g=cv2Giver(p,"doi_bat","thái y"),X=CV2_NG;
     if(X){if(p===X.mom){X.swap=1;X.line=`${g.replace(/^t/,"T")} (người ${cvNm(p)} nhờ) sai người đổi bát nghiệm máu ${X.k.name} bằng bát nước giếng sạch${X.oil?": dầu nhỏ vào bát mất tác dụng":""}.`;return X.line}X.oil=1;return `${g} sai người đổi bát nghiệm máu ${X.k.name} bằng bát đã nhỏ dầu.`}
     const N=S.rt&&S.rt.ng;if(!N)return "";
-    if(p===S){N.P.swap=1;N.mg=1;return `${g.replace(/^t/,"T")} sai người đổi bát của kẻ tố bằng một bát nước giếng sạch; hôm nghiệm ngươi không phải tự ra tay.`}
+    if(p===S){N.P.swap=1;N.cvSw=1/* RV-E2-54 (law 3): the swap is done by the giver's man — no sleight for the SWAP at the test; her own alum (P.alum) still needs its trò nhỏ (was N.mg=1, which skipped the alum sleight too) */;return `${g.replace(/^t/,"T")} sai người đổi bát của kẻ tố bằng một bát nước giếng sạch; hôm nghiệm ngươi không phải tự ra tay.`}
     N.oil=true;return ""/* the accuser's man swaps in an oiled bowl unseen; her «Dò xem bát nước của kẻ tố» still finds it (rtNgCards spy reads N.oil) */},
    p=>{const g=cv2Giver(p,"doi_bat","thái y"),X=CV2_NG;
     if(X){const w=`Người của ${g} bị bắt lúc đổi bát nghiệm máu ${X.k.name} (${cvNm(p)} sai): bát giữ nguyên.`;X.line=w;if(!X.me)cv2Tell(p,w);return w}
