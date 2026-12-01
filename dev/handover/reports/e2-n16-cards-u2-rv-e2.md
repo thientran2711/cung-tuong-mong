@@ -53,3 +53,52 @@ doi_bat 0 / 0 / **30** / 0 / 0 · kim_bac 5 / 2 (2) / **0** / 0 / 0 · le_chua 5
 Not FAIL (notes): #19 her win cvCaiWin «phụ thân bị cách chức» = S.dad − dem.dadCut (same as ✓7 cvFlee, accepted there); #18 her two-way line names no size (accepted by the author's honest limit); «một vị Tổng quản thái giám» = name reveal. Flakes reported above (taps 1/3, npc-play 1/5, next-dead QC run) — not unit-2 code.
 
 Shots: scratch only (/home/user/wt/rv48-out, deleted with this verdict); none in git, none on the CDN.
+
+## FIX r3 (E2-N16-U2-FIX)
+E2-N16-U2-FIX = session_01DgYSWnG68w5aZ7T5ojL2XG, depth 7, START_CTX ~4 %. Fixer of FOREMAN E2 c6. Branch **review/e2-n16-cards-u2 0755d60e** (FF from the reviewer base 7c75e89e; merge LIVE 63dbf936 = 1ae3501e, conflicts index.html / sw.js rebuilt, KIT_REQUESTS.md both sides kept; code 85d7de1d; tests 0755d60e).
+
+PRIORITY #1 CHECK: OD 30/11 ~21:15Z L2965 (build all 19, reshape-not-drop, rarity tuned after she plays) | main LIVE 63dbf936 (reused: jcardv cvEvA / cvEvW / cvNpcCaught / cvNpcFled / cvSee / cvSeeN, j9 affAdd / affPreview / hostility, j51 kvOrder + emperorDies pick, jroute rtNgSet / rtNgDue / rtNgKid / rtCaughtEsc, j8 nightCh, jemoact EA_H.staffOf) | review/*: review/e2-n16-cards-u2-rv-e2 7c75e89e (base), review/e2-n16-cards-rv3-e2 989495fb (unit 1, inside the base) | claims: RV-E2-48 FAIL → this fixer.
+KIT CHECK: reuses the deck card (cvCards), kaRows Cần / Tốn / Thành / Kèm / Bại, odds word, kit marks (WORDING-GAIN «+ ++»), result card. No new part, no CSS. `REPORT_ONLY=1 node dev/test/kit-std-scan.js` (Fold + iPad) = **FAIL 16 (2 rules)** = LIVE 16 (RV-E2-48 measured) → nothing added.
+
+### Old → new per item (old = 1ae3501e build = 7c75e89e code + LIVE; new = 0755d60e)
+| # | fault (RV-E2-48) | fix | proof old → new |
+|---|---|---|---|
+| 1 | #14 kim bạc line prints BAL +3, real +2/+2/+0 | catch = `cv2KimCatch` → `cvEvA` (deedCap, witnesses), line = `cvEvW` («+n» or «không có thêm chứng cứ mới»). Law 11: gate **card-acts-shown (e5)** now covers the ACT-wrapper path: poison / slowpoison / pgift × NPC→her bowl / her→NPC bowl × with room / at the cap; the kim step is measured on the world (wrapped) and never more than the whole act moved | (e5) old **18 FAIL** (e.g. pgift at cap: line +3, real +0) → new **12/12 PASS** (poison at cap +0, slowpoison +2, pgift +0 — line = real) |
+| 2 | #14 NPC door dead: cv2Maid(npc) null | `staffOf` is inside jemoact's closure — the bare call threw, the catch hid it. Now `EA_H.staffOf` (its public face). Law 11 scan: every function name called in jcardv.js + jcardv2.js checked for `typeof … === "function"` in the page → **only staffOf** was missing | u2 test item 2: old door «null» FAIL → new: door «cung nữ <name>», NPC gets it via cvDoors, plays it (guard on), her poison odds on the holder 49 → 23 — PASS; rates NPC gets **0 → 8** |
+| 3 | #18 nightCh = 0: promise, bạc −30, nothing lands | Cần «tuần này thẻ bài có thể được lật» (`cv2Night` > 0, her and NPC — cvNpc reads the same need); a face with n = 0 reads «tuần này thẻ không thể được lật: lá này chưa đổi được gì» (no promise) | u2 item 3: old not locked, bạc 999 → 969 FAIL → new locked, bạc kept, card kept; when open the flip chance really rises (15 → 40). Real taps Fold / iPad: locked with its Cần; open tap 8 → 33 / 5 → 30, bạc −30 = Tốn |
+| 4 | #18 rarity NPC 64 gets / 40 plays | door = KSP officer named + bạc ≥ gate.bacThe + **Sủng < gate.theSung 30** + rank ≥ gate.rank (both sides; her KSP nợ-ân debtor still opens it); `BAL.cva.src.doi_the` 2 → **1** | rates 10×36 NPC gets / plays: **42 / 30 (this base) → 10 / 4**; RV-E2-48 measured 64 / 40 |
+| 5 | #13 door asymmetric, NPC src 25 any month | ONE door `cv2NgDoor`: a real blood test set and not held — her: her own child tested; an NPC: she is the accuser of that test. The NPC accuser plays it when the test is held (`rtNgDue` hook): the oil is sure, card spent; her own swap (P.swap) still empties the bowl | u2 item 5: old NPC door open with no test FAIL, accuser does not play FAIL → new no test → shut both; test set → open for her + the accuser only; accuser plays at the test (oil true, card spent). Rates NPC gets **35 → 0** (no blood test in these 10 lives: the door is the event) |
+| 6 | #17 Thành = knowledge only, face ≠ result | the name is REAL = the son who would be crowned now (j51 emperorDies pick: named heir, else first đích, else first in kvOrder); Cần «trong cung đã có hoàng tử để mật chỉ ghi tên» (door shut too); Thành = Tâm cơ (mc.win) + the son's mother's **thiện cảm toward the holder** (affAdd one way, BAL.cva.mc.rel 12) or, own son, **Tâm** (mc.tam 8). Face = affPreview / cvSee of the same steps | card-acts-shown: mat_chi rival-son and own-son runs: face = line = real (e.g. rel +10 / +11, Tâm +8). u2 item 6: line names the son, thiện cảm 24 → 32. Real taps: face Thành «biết tên hoàng tử…, Tâm cơ +, mẹ hoàng tử ấy thiện cảm ++», line names the prince + numbers. Old: no son → still promised «biết tên» (u2 item 6 old ReferenceError / FAIL) |
+| 7 | #19 Bại omits mercy; NPC caught line names no outcome | Bại = ✓7 nặng words «ban chết, hay được tha chết mà giáng vị, cấm túc hoặc đày lãnh cung; nhà bị liên lụy»; NPC flees / is caught through `cvNpcFled` / `cvNpcCaught` (new optional `how` words, ✓7 unchanged) → the line names the outcome; gate **e4b** for #19 | old e4b FAIL («… bị bắt ở cổng Thần Vũ.») → new 40/40 PASS; card-acts-face Bại PASS |
+
+Kim bạc rarity (so item 2 does not make a new common card, law 11 with item 4): door also needs a real foe — someone (her too, for an NPC) bears the holder hostility ≥ `BAL.cva.gate.kimHate` 30. Rates NPC gets by threshold: none 28 · 25 → 7 · **30 → 8** · 40 / 50 → 0 (dead again). New BAL keys (jbalcv2.js): gate.theSung 30, gate.kimHate 30, mc.rel 12, mc.tam 8; jbalcv.js src.doi_the 1 (in place). No typed number in jcardv2.js (static scan PASS).
+
+### Rates (card-acts-rates.js 10 × 36; unit-2 rows: her gets | her plays (win) | NPC gets | NPC on her | NPC on others)
+| card | old base 1ae3501e (289 months, 3 deaths) | new (360 months, 0 deaths) |
+|---|---|---|
+| doi_bat | 0 · 0 · **35** · 0 · 0 | 0 · 0 · **0** · 0 · 0 |
+| kim_bac | 5 · 4 (4) · **0** · 0 · 0 | 4 · 4 (4) · **8** · 0 · 5 |
+| le_chua | 4 · 4 (4) · 1 · 0 · 1 | 7 · 6 (6) · 1 · 0 · 0 |
+| keu_oan | 0 · 0 · 0 · 0 · 0 | 0 · 0 · 2 · 0 · 0 |
+| mat_chi | 1 · 1 (1) · 6 · 0 · 4 | 3 · 2 (1) · 1 · 0 · 1 |
+| doi_the | 2 · 2 (1) · **42** · 0 · **30** | 0 · 0 · **10** · 0 · 4 |
+| cai_trang | 0 · 0 · 1 · 0 · 0 | 0 · 0 · 2 · 0 · 1 |
+(for scale: tin_nha, a birth card, NPC 29 gets both runs.) Every unit-2 card now ≤ 10 NPC gets.
+
+### Tests (new build 0755d60e; dev/index.html)
+| test | result |
+|---|---|
+| card-acts-shown.test.js | new **495/495 PASS** ×3 (493–505 cases by life) · old 463/482 (19 FAIL: e4b + e5) |
+| card-acts-u2.test.js (items 2–7 added) | new 0 FAIL · old 10 FAIL |
+| card-acts.test.js | 470/470 ×6 (tests only: #18 Sủng under gate for the door check, a flippable NPC; #17 a son; kim foe set for its door check and put back — first try left ghen 100 on every rival and pinned her mood at −100 → a tin_nha flake 2/3, fixed, 6/6 PASS) · old 5/5 |
+| card-acts-face.js (all 19) | 0 FAIL |
+| card-deck.test.js ×3 | ALL OK ×3 |
+| card-npc-play.js ×3 | exit 0 ×3, 0 page errors |
+| card-acts-taps.js / card-acts-u2-taps.js REAL TAPS | 0 FAIL / 0 FAIL |
+| NEW card-acts-u2r4-taps.js REAL TAPS Fold 755x1000 + iPad 1180x820 (#17 face + tap, #18 open tap + locked, #19 Bại) | 0 FAIL ×3 · old build: crashes (no cv2Mc) = FAIL |
+| kit-std-scan | FAIL 16 (2 rules) = LIVE |
+| quickcheck --runs 5 (alone) | see line below |
+
+Shots (scratch only, /home/user/wt/u2fix-shots, looked at; none in git / CDN): Fold + iPad Hành sự with #17 (Thành «biết tên hoàng tử trong mật chỉ · Tâm cơ + · mẹ hoàng tử ấy thiện cảm ++», Bại «giáng hay cấm túc 2 tháng · lòng buồn tủi»), #19 (Bại 4 lines incl. giáng vị / cấm túc / lãnh cung / liên lụy), #18 open (khả năng thấp → khả năng vừa) and locked (✗ Cần: tuần này thẻ bài có thể được lật); result card after the #17 tap «Tâm cơ +1 · Hậu cung: thiện cảm +9 (1 người)». Kit rows, odds words, no %, no overflow (0 px both).
+
+Honest limits: (a) #13 rates show 0 for both sides because no blood test happened in these 10 lives — the door is the test itself (proved in u2 item 5); (b) #18 her gets 0 in 10 lives (her Sủng rarely under 30 while a KSP officer is named; a KSP nợ-ân debtor still opens it); (c) kim bạc gate 30 chosen from the threshold table — sếp tunes after play (OD L2965).
