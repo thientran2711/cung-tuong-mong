@@ -505,7 +505,14 @@ html body .kmnote{top:auto!important;bottom:calc(var(--k3nb,60px) + 10px)!import
    `<i>`; used by k3CatTabs (act lists) and kitInvGrid (Tư trang bag). */
 window.kitTabRowHTML=function(list,cur,attr){return list.map(x=>`<button class="pct${x.k===cur?" on":""}" ${attr}="${x.k}" role="tab" aria-selected="${x.k===cur}">${x.label}${x.n!=null?` <i${x.tip?` title="${x.tip}"`:""}>${x.n}</i>`:""}</button>`).join("")};
 /* sticky only where the page is long (see the KIT RULE in the CSS below) */
-function kitTabStick(){try{const P=$$("panel");if(!P)return;const long=P.scrollHeight>P.clientHeight*1.5;P.querySelectorAll(".kcattabs").forEach(r=>r.classList.toggle("kstick",long))}catch(e){}}
+/* KIT §tabs K-PERF-RECALC #3: kitPreRow — the element right before a category-tab row (.kcattabs) or a bag (.kinv) in #panel carries .kpre-row
+   (its bottom margin is zeroed, the row's --k-tabgap is the one gap). Same elements the sibling :has matched; run at every #panel change
+   (MutationObserver, before the frame) and at the start of each render's layout fits (jlag2 raFlush), so measurements see the same margins. */
+function kitPreRow(){try{const P=document.getElementById("panel");if(!P)return;const want=new Set();for(const r of P.querySelectorAll(".kcattabs,.kinv")){const p=r.previousElementSibling;if(p)want.add(p)}
+ for(const e of P.querySelectorAll(".kpre-row"))if(!want.has(e))e.classList.remove("kpre-row");want.forEach(e=>{if(!e.classList.contains("kpre-row"))e.classList.add("kpre-row")})}catch(e){}}
+window.kitPreRow=kitPreRow;
+try{const P0=document.getElementById("panel");if(P0)new MutationObserver(kitPreRow).observe(P0,{childList:true,subtree:true});kitPreRow()}catch(e){}
+function kitTabStick(){try{kitPreRow();const P=$$("panel");if(!P)return;const long=P.scrollHeight>P.clientHeight*1.5;P.querySelectorAll(".kcattabs").forEach(r=>r.classList.toggle("kstick",long))}catch(e){}}
 addEventListener("resize",()=>{clearTimeout(window.__ktsT);window.__ktsT=setTimeout(kitTabStick,80)});
 /* tab-underline (C39): chip/tab rows that scroll sideways show NO scrollbar track or thumb (the grey bar / brown stub the owner saw); the overflow is hinted by a soft edge fade on the side that has more chips (.kfl / .kfr, set by kitTabFade) */
 const KIT_CHIPROWS=".pctabs,.kcattabs,.ksub,.ksubs,.kchips,.chips,.relsel,.hud2,.j59strip";
@@ -540,7 +547,7 @@ const cssC=document.createElement("style");cssC.id="k3-cattabs";cssC.textContent
 #panel .kcattabs{position:relative;z-index:6;background:var(--panel);margin:var(--k-tabgap) -8px!important;padding:4px 8px}
 #panel .kcattabs.kstick{position:sticky;top:0;box-shadow:0 3px 6px -4px #5a3a2040}
 #panel .ksub~* .kcattabs.kstick,#panel .ksub~.kcattabs.kstick{top:var(--ksubh,44px)}
-#panel *:has(+ .kcattabs),#panel *:has(+ .kinv){margin-bottom:0!important}
+#panel .kpre-row{margin-bottom:0!important}/* K-PERF-RECALC #3: was «#panel *:has(+ .kcattabs),#panel *:has(+ .kinv)» (a sibling :has re-tested on every insertion in #panel); kitPreRow marks the element right before a .kcattabs / .kinv row */
 #panel .kcattabs+*{margin-top:0!important}
 #panel .kcattabs .pct{white-space:nowrap}
 #panel .cards>button.ka[hidden]{display:none!important}
