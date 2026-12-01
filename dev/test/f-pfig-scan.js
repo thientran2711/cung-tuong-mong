@@ -1,0 +1,18 @@
+/* f-pfig-scan (LAW 11 family scan, seat F-PFIG, row B8) — node dev/test/f-pfig-scan.js <index.html> [buoi=24] [lives=3]
+   Every person the stage ledger can stand (S.roster.who ids → j95ledObj descriptor), over several lives of BOTH kinds (palace maid + consort), classified by descriptor family:
+   total · with her own figure (figFor) · KNOWN but grey (kitIsKnown true, no figure) · unmet stranger (grey by KIT §59.1 / OD 586, not a bug).
+   PASS = 0 in the «known but grey» column for every family that has an entity (mm / s / v / c:tq|ty|ksp|ped); unmet kids and the title-only c:tgk / c:ttp are listed as residual. Table printed before/after. */
+const {chromium}=(require('./lib/bigpage'),require('playwright'));const path=require('path');
+const SRC=path.resolve(process.argv[2]),BUOI=+(process.argv[3]||24),LIVES=+(process.argv[4]||3);const PROXY=process.env.HTTPS_PROXY||'';
+(async()=>{const b=await chromium.launch(PROXY?{proxy:{server:PROXY}}:{});const p=await b.newPage({viewport:{width:755,height:1000},ignoreHTTPSErrors:true,serviceWorkers:'block'});p.on('pageerror',e=>console.log('PE',e.message.slice(0,120)));
+ await p.goto('file://'+SRC,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof j95ledObj==='function',null,{timeout:240000});await p.waitForTimeout(2000);
+ const T={};const add=(m,fam,k)=>{const r=T[fam]=T[fam]||{total:0,fig:0,knownGrey:0,stranger:0,eg:''};r.total++;if(k.fig)r.fig++;else if(k.known){r.knownGrey++;if(!r.eg)r.eg=k.name}else r.stranger++};
+ for(let l=0;l<LIVES;l++){const mode=l%2===0?'srv':'con';
+  await p.evaluate(m=>{localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;for(let n=0;n<400;n++){localStorage.clear();window.__nlInner=1;try{nlNew()}catch(e){}start();window.__nlInner=0;if(m==='srv'?isSrv():!isSrv())break}Q.length=0;const md=document.getElementById('modal');if(md)md.hidden=true},mode);
+  await p.waitForFunction(()=>typeof FIGS!=='undefined'&&FIGS.length>100,null,{timeout:60000});
+  for(let i=0;i<BUOI;i++){await p.evaluate(()=>{try{window.__bot=1;used=4;nextBuoi()}catch(e){}window.__bot=0;Q.length=0;try{if(typeof DIL!=='undefined'&&Array.isArray(DIL))DIL.length=0}catch(e){}const m=document.getElementById('modal');if(m)m.hidden=true});await p.waitForTimeout(250)
+   const rows=await p.evaluate(()=>{const out=[];const W=(S.roster&&S.roster.who)||{};for(const id of Object.keys(W)){let P=null;try{P=j95ledObj(id)}catch(e){}if(!P||P.kind==='chest'||P.kind==='task')continue;let fig='',known=true;try{fig=figFor(P)||''}catch(e){}if(/unknown-fig/.test(fig))fig='';try{known=kitIsKnown(P.ref||(typeof figWho==='function'&&figWho(P))||P)}catch(e){}
+     const fam=(P.kind==='npc'?'npc:'+(String(id).replace(/[0-9]+/g,'#').slice(0,4)):P.kind+(P.sk?':'+P.sk:''));out.push({fam,fig:!!fig,known:known!==false,name:String(P.name||'').slice(0,28)})}return out});
+   rows.forEach(r=>add(mode,mode+' '+r.fam,r))}}
+ const rows=Object.entries(T).sort();console.log('family'.padEnd(22),'total  fig  knownGrey  stranger  e.g.');for(const [f,r] of rows)console.log(f.padEnd(22),String(r.total).padStart(5),String(r.fig).padStart(5),String(r.knownGrey).padStart(9),String(r.stranger).padStart(9),' ',r.eg);
+ const bad=rows.filter(([f,r])=>r.knownGrey>0&&!/npc:c:(tg|tt)/.test(f)&&!/kid/.test(f));console.log(bad.length?'FAIL knownGrey in '+bad.map(x=>x[0]).join(', '):'PASS no known-but-grey family (residual by design: unmet royal kids = face after she meets the child, OD L441/L586; «c:tgk» Quản sự Tân Giả khố / «c:ttp» Thầy dạy = a title with no person)');await b.close();process.exit(bad.length?1:0)})();
