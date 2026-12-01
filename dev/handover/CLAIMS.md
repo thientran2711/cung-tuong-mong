@@ -1142,3 +1142,4 @@ E2-HOME-GUEST-5 (fix RV-E2-49 FAIL home-guest r4: 2 visit cards via agWatch/plWi
 B-RV-8 (B reviewer, HANDOVER of B-RV-7 in reports/b-rv-7.md) | reports/b-rv-8.md | session_01N1tNP3fNqDhWu1Raxf9grt (opus, FOREMAN B c4) | RUNNING | 01/12 07:40Z
 D-FOCUS-GM (door focus plaques Được/Mất from real source) | review/d-focus-gm fd6964c8 | session_01964izFBkV5hJzdV5WhcVCa (opus, Foreman D c4) | HANDOVER at context mark (fix + scan done; real-tap harness iPad/✓ + gates open) | 01/12
 D-FOCUS-GM-2 (successor; finish focus plaque unit + «Nhờ giúp đỡ · vừa» no Được/Mất + «Giúp đỡ nàng» raw «bớt oán ta 5») | review/d-focus-gm (fd6964c8) | session_01964izGLLT1LP5s78GMKZNC (opus, Foreman D c4) | RUNNING | 01/12 07:46Z
+STORY-SPINE-E (MAIN 219 LOOK MOVE (b): «Việc tháng» chip state on Fold + state check; Fold layout = K-HUD-SLOT2 kit) | review/story-spine-b (ff032be3) | session_01964izDF28v6URZQcu6axDr (opus, Foreman D c4) | RUNNING | 01/12 07:48Z
