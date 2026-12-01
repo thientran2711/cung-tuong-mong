@@ -26,3 +26,19 @@ Source delta vs LIVE: jk2b.js (KIT_HINT_ROAD widened: «Bày mưu» | «ra tay n
 Laws: 3 (before = after: the road reads as the road, never a green Được) · 11 (every route × odds × senior × shape × card × device).
 Not run here: D's d-focus-gm-b gate (D's branch) — FOREMAN D re-runs it on its stack.
 ### UNIT VERDICT: PASS — becomes ★ LAND READY when keeper 14 OK + B-QC-3 qc PASS arrive (no re-review needed unless the sha changes code).
+
+## REVIEW 3 — UNION kit-d-focus dc228e90 (B-KIT-D: K-EVID-EXACT, K-TIER-RANGE-DUP, K-PLAQUE-NOTE, K-PLAQUE-TONCUT, K-LIFT-TOP) + kit-hint-road-nghi 0d7d9719 (B-CHAIN-3) on LIVE 705128c6
+KIT CHECK: inside kit parts kitFaceOf/faceHTML (§98.20b rows), kitHintPhrase/kitMk/markTxt, kitLineRange, jkpick liftFrame, jk2b KIT_HINT_ROAD, j63 kaRows; kit page §53d; no new part.
+Branches: review/kit-d-focus-rv9 d6b2e36605 (dc228e90 on LIVE, clean merge, rebuilt) → review/kit-d-road-union-rv9 97a95b3386 (+ road-nghi 0d7d9719 + 2 reviewer fixes).
+FOUND + FIXED (cross-unit, law 4 one reader / law 3 / law 11): kit-d-focus jfocus KIT_FACE_ROAD=/^(Bày mưu\s|ra tay ngay chỉ\s)/ was a SECOND road regex; the split road pieces «<name> sinh nghi thì khó thành hơn» / «sa xuống <odds> thì đành bỏ mưu» went to the PLAQUE Mất row (probe on d6b2e366 and on the plain union). Fix: KIT_FACE_ROAD = jk2b KIT_HINT_ROAD (B-KIT-D agreed). Probe after: Mất = «thiện cảm −−» only, 4/4 road pieces → Ghi chú.
+FOUND + FIXED (test, whole family): kit-tier-rows «holder phrase» row still wanted the old «nắm chứng cứ về ta +»; K-EVID-EXACT (Foreman D ruling) now writes «nàng nắm 1 chứng cứ về ta» → FAIL 6 → check follows the exact count → ALL PASS.
+| check (97a95b33 / ec454906 build, each alone) | result |
+|---|---|
+| kit-hint-road-nghi Fold+iPad | PASS 21840 pieces bad 0 |
+| kit-evid-exact · kit-tier-range-dup · kit-plaque-toncut 6 | ALL PASS 89/89 · 556/556 · 12/12 |
+| kit-plaque-face · kit-plaque-confirm · kit-pick · kit-wear-plaque | ALL PASS · PASS · ALL PASS · ALL PASS |
+| kit-hint-road · kit-hint-kem 760/760 · kit-hint-all (1118 options, HIDDEN 0) · kit-tier-rows | PASS · ALL OK · ALL PASS · ALL PASS (after test fix) |
+| one-core-guard · one-core-khac · kit-std-scan REPORT_ONLY | PASS · PASS 0 typed khắc · PASS |
+LOOK: Fold 755 plaques (kit-plaque-confirm, kit-pick lift) inside their frame, rows whole; road Ghi chú row checked by DOM probe (no harm-card shot in these runs).
+Laws: 3 (road never a loss/gain; proof counts exact) · 4 (one road reader) · 6c (proof = real object count) · 10 (plaque inside its frame) · 11 (family scans both devices).
+### UNIT VERDICT: PASS on review/kit-d-road-union-rv9 97a95b3386 — ★ LAND READY when B-QC-3 qc PASS on this sha (supersedes separate qc of dc228e90 / 0d7d9719) + keeper 14 OK (K-LIFT-TOP + K-HINT-ROAD-NGHI). Land as ONE unit (apart, the plaque regex stays half-blind).
