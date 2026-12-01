@@ -77,3 +77,6 @@ Harness: every case by day (S.buoi 0), the access gate j41 bypassed (`__accStay`
 1. Her room with a GUEST of rank (a visiting consort) still stands on the room's fixed slots (her room is not a place visit; a tap on the guest rings). Ring it on arrival too? (MAIN rec: yes, same rule as places; her own figure + household stay.)
 2. Ngự hoa viên area scene (jnhv) shows ≤ 3–4 groups per view (OD 24/11 design) — kept; say if it should become the vòng nhóm ring too.
 3. act-card3 (KK93) half of R5 → review/lc51-b (its own gate), not folded here.
+
+## UI-tour pages (owner order 01/12 ~22:05Z): dev/handover/reports/b-ring-1-uitour.pdf
+Touched frames, Fold left / iPad right, built from this branch with review/ui-tour-states-0112 (cap.js tabs → compose): Hành sự (her room — unchanged, see open item 1), Dư đồ, Hậu cung › Chí tôn · Phi tần · Nam nhân · Cung nhân (kit person ring per tab, vòng nhóm by phẩm bậc on Phi tần). Looked: no frame inside a frame, no stage board inside a picker frame, ring figures full body, kit name tags. The place ring screens themselves are in kit-ring-all-shots.js (place 2 / 4 people, lãnh cung).
