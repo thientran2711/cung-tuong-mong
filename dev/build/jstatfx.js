@@ -5,7 +5,7 @@
    = the cell glow only, no label; "reduce motion" = a steady glow, no movement. Colour is by MEANING: gain green, loss red, never by place.
    kitStatFx(items,{src}) items = [{k, dv, name?, from?:{x,y}|DOMRect}]  (k = stat key of the top bar: sung danh suc bac duc sac tai tamco; other
    keys / relation words have no cell: label only).  kitStatGlow(cell,dv) = the glow alone (any cell/tile, e.g. person card numbers).      */
-const KSF={q:[],busy:0,t:0,seen:{},labels:new Set(),glow:new WeakMap(),GAP:700,HOLD:1600,FLY:1100,PULSE:2600};
+const KSF={q:[],busy:0,t:0,seen:{},ap:{}/* K-LABEL-NET: recent «apply» steps per stat */,labels:new Set(),glow:new WeakMap(),GAP:700,HOLD:1600,FLY:1100,PULSE:2600};
 const KSF_CELL=()=>typeof KF_CELL==="object"?KF_CELL:{sung:"hud-sung",danh:"hud-danh",suc:"hud-suc",bac:"hud-bac",duc:"hud-duc",sac:"hud-sac",tai:"hud-tai",tamco:"hud-tamco"};
 function ksfStill(){try{return typeof kfStill==="function"?kfStill():false}catch(e){return false}}
 function ksfReduce(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
@@ -63,6 +63,10 @@ function ksfPump(){if(KSF.t)return;const it=KSF.q.shift();if(!it){KSF.busy=0;ret
 function kitStatFx(list,o){o=o||{};const src=o.src||"x",now=Date.now();if(screenOff())return;
  for(const it of list||[]){if(!it||!it.dv||!it.k)continue;const key=it.k+":"+it.dv,s=KSF.seen[key];
   if(s&&now-s.t<2200&&s.src!==src)continue;  /* the same change announced by two paths (apply + result card / coin) shows once */
+  /* K-LABEL-NET (FOREMAN D relay 01/12 ~04:20Z, EV-POP-CLAMP; law 3 + 11): one stat moved in TWO steps (Sức −20 then +8) flies its two «apply» labels; the result card's
+     NET label (src card, −12) is the same change once more → it would read −24 for a real −12. A card item whose dv = the SUM of ≥ 2 apply labels of that stat in the
+     last 2.2 s is that net, shown already */
+  const ap=(KSF.ap[it.k]=(KSF.ap[it.k]||[]).filter(a=>now-a.t<2200));if(src==="apply")ap.push({t:now,dv:it.dv});else if(src==="card"&&ap.length>=2&&ap.reduce((v,a)=>v+a.dv,0)===it.dv)continue;
   KSF.seen[key]={t:now,src};it.src=src;KSF.q.push(it)}
  if(KSF.q.length>10)KSF.q.splice(0,KSF.q.length-10);ksfPump()}
 /* tap anywhere skips what is queued and what is flying (the tap itself still goes through) */
