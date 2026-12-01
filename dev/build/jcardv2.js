@@ -5,7 +5,7 @@
    thái giám of S.court (A6), her own cung nữ, her father's house; a nợ-ân debtor first, and the card repays that debt); every rolled card shows its real
    Bại; every Thành reads as a gain in the current kit; one tap = the whole result (law 2: #13 the giver swaps the bowl himself, #19 the escape night itself,
    her side and the NPC side); an NPC card that touches her reaches her log (law 1); every number BAL.cva (jbalcv.js + jbalcv2.js). */
-function cv2Ct(k){try{const a=A6(k);return a&&a.n||null}catch(e){return null}}
+function cv2Ct(k){const c=cvCourt({doc:"ty",eun:"tq",ksp:"ksp"}[k]);return c?c.name:null}/* the unit-1 helper cvCourt (S.court real officers), law 11 */
 function cv2Giver(p,id,dflt){try{const t=cdOf(p===S?S:p).kho.find(z=>z.id===id);return (t&&t.src&&t.src.n)||dflt}catch(e){return dflt}}
 function cv2Court(p,debtK,ct){const d=cvDebt(p,[debtK]);if(d)return{n:d[0].n,debt:d};const n=cv2Ct(ct);return n?{n}:null}
 function cv2Maid(p){if(p===S)return S.maid||null;try{return staffOf(p).find(s=>s.role==="maid")||null}catch(e){return null}}
@@ -16,16 +16,16 @@ function cv2Dad(p){if(p!==S)return `thân binh nhà ${cvNm(p)}`;try{const h=q72D
 Object.assign(CV,{
  doi_bat:{n:"Đổi bát nước nghiệm máu",dom:"Mưu kế",src:p=>(p===S?!!(S.rt&&S.rt.ng&&!S.rt.ng.held):cvSt(p,"tamco")>=cvG().tamco)?cv2Court(p,"doc","doc"):null,tgt:()=>null,
   T:[["vừa","Đổi bát nước",p=>[["con đang sắp bị nghiệm máu",p!==S||!!(S.rt&&S.rt.ng&&!S.rt.ng.held&&typeof rtNgKid==="function"&&rtNgKid())]],()=>({}),()=>cvB().db.o,
-   p=>`con thoát nạn bị hại trong bát nghiệm máu: ${cv2Giver(p,"doi_bat","thái y")} sai người đổi bát của kẻ tố bằng bát nước giếng sạch · kèm: bát sạch thì máu hòa hay không là theo cha thật`,
+   p=>`con thoát nạn bị hại trong bát nghiệm máu: ${cv2Giver(p,"doi_bat","thái y")} sai người đổi bát của kẻ tố bằng bát nước giếng sạch`,
    p=>`người của ${cv2Giver(p,"doi_bat","thái y")} bị bắt quả tang: Lời ra tiếng vào +${cvB().db.heat}`,
    p=>{if(p===S&&S.rt&&S.rt.ng){S.rt.ng.P.swap=1;S.rt.ng.mg=1;return `${cv2Giver(S,"doi_bat","Thái y")} sai người đổi bát của kẻ tố bằng một bát nước giếng sạch; hôm nghiệm ngươi không phải tự ra tay.`}return ""},
-   p=>{if(p===S){rtHeat(cvB().db.heat);return `Người của ${cv2Giver(S,"doi_bat","thái y")} bị bắt quả tang lúc đổi bát: Lời ra tiếng vào +${cvB().db.heat}.`}return ""}]],npc:()=>-1/* an NPC plays it inside the test she sets (rtNgSet hook) */},
+   p=>{if(p===S){rtHeat(cvB().db.heat);return `Người của ${cv2Giver(S,"doi_bat","thái y")} bị bắt quả tang lúc đổi bát: Lời ra tiếng vào +${cvB().db.heat}.`}return ""},()=>"bát sạch thì máu hòa hay không là theo cha thật"/* T[9] Kèm (unit-1 engine r2) */]],npc:()=>-1/* an NPC plays it inside the test she sets (rtNgSet hook) */},
  kim_bac:{n:"Thử bằng kim bạc",dom:"Sức khỏe",src:p=>{const m=cv2Maid(p);return m&&rkOf(p)>=cvG().rank?{n:`cung nữ ${m.name}`}:null},tgt:()=>null,
   T:[["nhẹ","Thử độc bằng kim bạc",p=>[["chưa đang thử",!((p===S?S:p).cvKim>S.turn)]],()=>({}),()=>100,()=>`${cvB().kim.m} tháng: hạ độc ngươi khó thành hơn ${cvB().kim.band} bậc; kẻ hạ độc có thể lộ (chứng cứ)`,()=>"",
    p=>{(p===S?S:p).cvKim=S.turn+cvB().kim.m;const g=cv2Giver(p,"kim_bac","cung nữ");return `${p===S?"Từ nay mỗi bữa":"Mỗi bữa của "+cvNm(p)} ${g} thử bằng kim bạc, ${cvB().kim.m} tháng.`},()=>""]],npc:v=>v.cvKim>S.turn?-1:0},
  le_chua:{n:"Theo Thái hậu đi lễ chùa ngoài cung",dom:"Giao thiệp",src:p=>!S.thDead&&cvSt(p,"th")>=cvG().thLe?{n:"Thái hậu"}:null,tgt:()=>null,
   T:[["vừa","Theo Thái hậu đi lễ chùa",p=>[["không bị cấm túc",!(p===S?S:p).confined]],()=>({...cvB().le.c}),()=>100,p=>`${cvFxW(cvB().le.win)}${p===S&&typeof mbOn==="function"&&mbOn()?`, Tâm trạng +${cvB().le.tam}`:""}`,()=>"",
-   p=>{cvFx(p,cvB().le.win);let m=0;if(p===S)try{m=mbAdd(cvB().le.tam,"theo Thái hậu lễ chùa","cv:le")}catch(e){}return `${p===S?"Ngươi":cvNm(p)} theo Thái hậu lễ chùa Hộ Quốc: ${cvFxW(cvB().le.win)}${p===S&&m?`, Tâm trạng ${balSg(m)}`:""}.`},()=>""]],npc:()=>0},
+   p=>{cvFx(p,cvB().le.win);let m=0;if(p===S)m=cvTam(S,cvB().le.tam,"theo Thái hậu lễ chùa");return `${p===S?"Ngươi":cvNm(p)} theo Thái hậu lễ chùa Hộ Quốc: ${cvFxW(cvB().le.win)}${p===S&&m?`, Tâm trạng ${balSg(m)}`:""}.`},()=>""]],npc:()=>0},
  keu_oan:{n:"Kêu oan trước điện",dom:"Danh",src:p=>((p===S?S:p).confined>0||(p===S?S:p).cutPay>0)?cv2Court(p,"eun","eun"):null,tgt:()=>null,
   T:[["vừa","Quỳ trước điện kêu oan",p=>[["đang chịu cấm túc hay khất bổng",(p===S?S:p).confined>0||(p===S?S:p).cutPay>0]],()=>({}),()=>cvB().ko.o,p=>`<span class="g">${cv2Pun(p===S?S:p).join(", ")||"ta khỏi bị phạt"}</span>`/* the j15 / jaccr «class g» convention: an escaped punishment is HER gain (the row parser read «cấm túc» as a loss → «Thành: Không được gì thêm») */,()=>"bị cho là khi quân: phạt thêm",
    p=>{const P=p===S?S:p,L=cv2Pun(P,1);P.confined=0;P.cutPay=0;const g=cv2Giver(p,"keu_oan","thái giám giữ cửa");
@@ -45,11 +45,11 @@ Object.assign(CV,{
    ()=>"trốn theo đoàn quân ra ải, đổi tên sống đời khác (kiếp này khép)",()=>"bị bắt như trốn cung: lãnh cung hay ban chết",
    p=>{if(p!==S){p.alive=false;try{dieMk(p,"fled")}catch(e){}p.fled=1;p.rtEsc=null;try{rtStat("npc_fled")}catch(e){}cv2Tell(p,`${cvNm(p)} mất tích trong đêm; người ta nói nàng cải trang theo đoàn quân ra ải.`,true);return ""}cvCaiWin();return ""},
    p=>{if(p===S){rtCaughtEsc("doan");return ""}p.rtEsc=null;if(roll(BAL.route.escDeath))deathSentence(p,"trốn khỏi cung");else punCold(p,"nang","cải trang trốn theo quân không thành");
-    cv2Tell(p,`${cvNm(p)} cải trang trốn theo đoàn quân, bị bắt ở cổng Thần Vũ.`,true);return ""}]],npc:()=>0}
+    cv2Tell(p,`${cvNm(p)} cải trang trốn theo đoàn quân, bị bắt ở cổng Thần Vũ.`,true);return ""},p=>p===S?"nhà ngươi bị liên lụy: phụ thân bị cách chức":""/* T[9] Kèm: as ✓7 Trốn hẳn (cvFlee) */]],npc:()=>0}
 });
 Object.assign(CV_CAT,{doi_bat:"muu-ke",kim_bac:"nghi-ngoi",le_chua:"le-nghi",keu_oan:"le-nghi",mat_chi:"trieu-chinh",doi_the:"hau-ha",cai_trang:"di-lai"});
-function cvCaiWin(){try{RT_END.tc_quan=RT_END.tc_quan||["tc","Cải trang theo quân"];rtEnd("tc_quan")}catch(e){}
- over("Cải trang theo quân",`${S.name} cắt tóc, mặc áo lính, lẫn vào đoàn quân xuất chinh qua cổng Thần Vũ lúc trời chưa sáng. ${cv2Dad(S).replace(/^t/,"T")} che chở; từ ải Nhạn Môn trở đi không ai còn gọi tên cũ.`,"Cải trang theo quân",true)}
+function cvCaiWin(){try{S.dad=Math.max(0,(S.dad||0)-cvB().dem.dadCut)}catch(e){}/* the family pays, as ✓7 cvFlee */try{RT_END.tc_quan=RT_END.tc_quan||["tc","Cải trang theo quân"];rtEnd("tc_quan")}catch(e){}
+ over("Cải trang theo quân",`${S.name} cắt tóc, mặc áo lính, lẫn vào đoàn quân xuất chinh qua cổng Thần Vũ lúc trời chưa sáng. ${cv2Dad(S).replace(/^t/,"T")} che chở; từ ải Nhạn Môn trở đi không ai còn gọi tên cũ. Nhà ngươi không kịp dời đi: cha bị cách chức, cả nhà bị liên lụy.`,"Cải trang theo quân",true)}
 cvReg(["doi_bat","kim_bac","le_chua","keu_oan","mat_chi","doi_the","cai_trang"]);
 /* #13 two-way: an NPC accuser holding «Đổi bát nước nghiệm máu» has the bowl in her hand (the oil is sure) */
 if(typeof rtNgSet==="function")(function(){const o=rtNgSet;rtNgSet=function(k,acc,oil){try{const v=RV(acc);const t=v&&cdOf(v)?cvTokOf(v,"doi_bat"):null;if(t){oil=true;cdSpend(v,t,"")}}catch(e){}return o.call(this,k,acc,oil)}})();

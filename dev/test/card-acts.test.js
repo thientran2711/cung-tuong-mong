@@ -64,7 +64,7 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
    const spent=!dv.kho.includes(t)||t.at==="used";ok(spent,`${id}: NPC ${v.name} plays it (card spent)`);
    const aims=CV[id].tgt&&CV[id].tgt.length>0;if(aims&&!["an_dien"].includes(id))ok(/Lá «/.test(ln),`${id}: NPC on her names the card «${String(ln).replace(/<[^>]+>/g,"").slice(0,140)}»`)}
   /* r2 REAL EFFECTS (RV-E2-41 3–13): each fixed claim is checked in the world state, not in words */
-  {const v=liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen);const t=x=>{const T=cdTok(S,x,{n:"thử"});T.at="hand";return T};const play=(id,tier,win)=>{const a=cvCards().find(z=>z.cv===id&&z.cvT===tier);if(!a||a.lock)return null;force(win);let r;try{r=runOpt(a)}finally{free()}return a};
+  {const v=liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen&&cdOf(x));const t=x=>{const T=cdTok(S,x,{n:"thử"});T.at="hand";return T};const play=(id,tier,win)=>{const a=cvCards().find(z=>z.cv===id&&z.cvT===tier);if(!a||a.lock)return null;force(win);let r;try{r=runOpt(a)}finally{free()}return a};
    const lg=()=>(S.logs||[]).slice(0,4).join(" ").replace(/<[^>]+>/g,"");
    /* (4) ✓10 the overheard impeachment really happens */
    {setupClean();v.alive=true;v.out=false;caseOn(v);t("nghe_len");const n0=(S.cvImp||[]).length;const a=play("nghe_len","vừa",true);ok(a&&(S.cvImp||[]).length===n0+1,`nghe_len: the overheard case is scheduled (${JSON.stringify((S.cvImp||[]).slice(-1))})`);
@@ -86,8 +86,8 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
    /* (13) khắc as sếp's list */
    {setupClean();t("mat_tau");t("mach_an");const A=cvCards();for(const id of ["mat_tau","mach_an"]){const a=A.find(z=>z.cv===id);ok(a&&a.k===1,`${id}: 1 khắc (${a&&a.k})`)}}}
   /* (4b) unit 2 hooks do what the face says */
-  if(N===19){const v=liveRivals(false).find(x=>!sameHouse(S,x))||liveRivals(false)[0];S.dead=false;
-   {const od=()=>{const X0=ACTX;ACTX=actCtx(v,S,"poison");try{return odA(v,50)}finally{ACTX=X0}};S.cvKim=0;const o0=od();S.cvKim=S.turn+6;const o1=od();S.cvKim=0;ok(o1<o0,`kim bạc: a poison act on her ${o0} → ${o1} (harder by ${BAL.cva.kim.band} bậc)`)}
+  if(N===19){const v=liveRivals(false).find(x=>!sameHouse(S,x)&&x.alive&&cdOf(x))||liveRivals(false).find(x=>cdOf(x));S.dead=false;
+   {let B0=50;const od=()=>{const X0=ACTX;ACTX=actCtx(v,S,"poison");try{return odA(v,B0)}finally{ACTX=X0}};S.cvKim=0;for(B0=50;B0<=95&&od()<25;B0+=5);/* a base above the odds floor, so the −band bậc can show */const o0=od();S.cvKim=S.turn+6;const o1=od();S.cvKim=0;ok(o1<o0,`kim bạc: a poison act on her ${o0} → ${o1} (harder by ${BAL.cva.kim.band} bậc)`)}
    {/* the holder whose flip chance is above 0 now (her or an NPC: the same hook, law 1) */const P=[S].concat(liveRivals(false)).find(x=>{x.cvThe=null;return nightCh(x)>0&&nightCh(x)<60});
     if(P){const n0=nightCh(P);P.cvThe=wk();const n1=nightCh(P);P.cvThe=wk()-1;const n2=nightCh(P);P.cvThe=null;ok(n1>n0&&n2===n0,`đổi thẻ: ${P===S?"her":P.name+"'s"} flip chance ${n0} → ${n1} this week only (${n2} the week after)`)}else ok(false,"đổi thẻ: nobody with a flip chance")}
    {const k={name:"Thử nhi 2",alive:true,age:2,sex:"m"};S.kids.push(k);rtS().ng=null;const dv=cdOf(v);const t=cdTok(v,"doi_bat",{n:"thử"});t.at="hand";rtNgSet(k,v.id,false);ok(rtS().ng&&rtS().ng.oil===true&&!dv.kho.includes(t),"đổi bát: an NPC accuser holding it has the oil in the bowl (card spent)");rtS().ng=null}}
