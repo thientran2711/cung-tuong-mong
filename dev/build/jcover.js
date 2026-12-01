@@ -85,11 +85,13 @@ function covKill(a,id){const w=covPerson(id);if(!w)return"";const why=`bị th�
  if(w===S){const n=covB().wit.nang.hit;apply({suc:-n});if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave())){/* d-ps-oan: «Sắp kiệt sức» first (jsign, tuantang-warn r2 Q3), like every Sức-0 death */die(`Bị ${a.name} sai người thủ tiêu`);return""}return `Người của ${a.name} ra tay hạ sát ngươi, ngươi thoát chết trong gang tấc. Sức -${n}.`}
  if(w.rel!=null&&rivals.includes(w)){/* the jmort kill road (its IIFE keeps kill private): retire the face, the death ledger «plot», the seat */
   try{if(typeof npcRetire==="function")npcRetire(w)}catch(e){}w.alive=false;if(w.queen){w.queen=false;if(S.vacSince==null)S.vacSince=S.turn}
+  /* NOTICE-FIX-W (notice-seq row 2, law 6a): the death mark + the cause AS THE WORLD SEES IT (how she was found; the killer is never named) — was no mark, no cause, no line */
+  try{dieMk(w,"murder");if(typeof dthStamp==="function")dthStamp(w,`${COVSIGN[Math.floor(Math.random()*COVSIGN.length)]}; chưa rõ kẻ ra tay`,"")}catch(e){}
   try{S.mort=S.mort||{};(S.mort.dl=S.mort.dl||[]).push({g:"consort",a:w.age,c:"plot",y:S.year});if(S.mort.dl.length>300)S.mort.dl.shift()}catch(e){}
   return `<span class="r">${w.name} ${why}, ${w.age} tuổi.</span>`}
- if(/^mu:/.test(id)){/* a maid witness (chWitP «mu:»): she really dies, her mistress gets a new maid from Nội vụ phủ (j8 maidMk) */const o=chMaidO(id.split(":")[1]);w.dead=1;w.alive=false;/* jdead dthIs: the kit dead state */
+ if(/^mu:/.test(id)){/* a maid witness (chWitP «mu:»): she really dies, her mistress gets a new maid from Nội vụ phủ (j8 maidMk) */const o=chMaidO(id.split(":")[1]);w.dead=1;w.alive=false;try{dieMk(w,"murder")}catch(e){}/* jdead dthIs: the kit dead state */
   try{if(o&&o.maid===w){o.maid=maidMk(o);covStageSwap(o,w)}(S.mort=S.mort||{}).dl=S.mort.dl||[];S.mort.dl.push({g:"maid",a:w.age||0,c:"plot",y:S.year});if(S.mort.dl.length>300)S.mort.dl.shift()}catch(e){}return `<span class="r">${w.name} ${why}.</span>`}
- w.dead=1;w.alive=false;try{const ow=ownerOf(w);if(typeof asOut==="function"&&ow)asOut(w,"dead");covStageSwap(ow,w)}catch(e){}return `${w.name} ${why}.`}
+ w.dead=1;w.alive=false;try{dieMk(w,"murder")}catch(e){}try{const ow=ownerOf(w);if(typeof asOut==="function"&&ow)asOut(w,"dead");covStageSwap(ow,w)}catch(e){}return `${w.name} ${why}.`}
 /* one road for her and every NPC: x = nhe | vua | nang; returns the result text; pay = the bạc already handled by the caller (her option card) */
 function covWitDo(a,id,x,ok){const w=covPerson(id);if(!a||!w)return"";const wn=covWho(w),B=covB().wit;if(ok==null)ok=roll(covWitO(a,id,x));
  if(x==="nhe"){const pk=COV.ctx;COV.ctx++;try{deedAdd(a,"wthreat",w===S?S:w.rel!=null?w:null,null,`đe dọa ${wn} bịt miệng`)}finally{COV.ctx=pk}
