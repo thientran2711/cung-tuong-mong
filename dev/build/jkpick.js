@@ -112,7 +112,7 @@ function build(P,swap){const K=KIT_PLAQUE;let G=geo(P);if(growHost(P.host)){/* �
    const an=n.animate([{opacity:0,transform:`translateY(${dy}px) rotate(${s*9}deg)`},{opacity:1,transform:`translateY(5px) rotate(${-s*6}deg)`,offset:.46},{transform:`translateY(-2px) rotate(${s*3.2}deg)`,offset:.68},{transform:`translateY(0) rotate(${-s*1.4}deg)`,offset:.84},{opacity:1,transform:"none"}],{duration:K.dropMs,delay:(swap?0:60)+i*K.stagger,easing:"cubic-bezier(.3,.7,.4,1)",fill:"backwards"});
    P.anims.push(an);an.onfinish=()=>{n.classList.remove("kpk-drop");const j=P.anims.indexOf(an);if(j>=0)P.anims.splice(j,1)}}
   });
- yieldCard();fitNames(P);try{document.fonts&&document.fonts.ready.then(()=>{if(P.open&&CUR===P)fitNames(P)})}catch(e){}/* a late web font changes the name widths */
+ yieldCard();fitNames(P);/* KEEPER B-KIT-ROWS-10 (lc51-b × §98.1i union, LOOP FIX): the late-font re-fit hooks ONCE per open board — fonts.ready is already settled, so a hook added by every build (and fitNames' box-spill grow calls build again) ran as a microtask at once → fitNames → build → hook … an endless microtask loop that froze the page (kit-wear-plaque: B1 board on a panel person card, Fold) */if(!P.__fitR&&!P.__fontHook){P.__fontHook=1;try{document.fonts&&document.fonts.ready.then(()=>{if(P.open&&CUR===P)fitNames(P)})}catch(e){}}/* a late web font changes the name widths */
  /* KK35: a later name pass (half-known names «Tể tướng ???», NHV tagsFix) rewrites a plaque NAME after this fit → fit again (only when the name texts change; own rebuilds ignored) */
  try{if(!P.__nmo&&window.MutationObserver){const sig=()=>[...P.el.querySelectorAll(".kpk-n .kfoc-t>b")].map(b=>b.textContent).join("|");P.__nsig=sig();let q=0;
   P.__nmo=new MutationObserver(()=>{if(q||P.__fitR||!P.open)return;q=1;requestAnimationFrame(()=>{q=0;if(!P.open||P.__fitR)return;const s2=sig();if(s2===P.__nsig)return;P.__nsig=s2;fitNames(P);P.__nsig=sig()})});
@@ -169,7 +169,10 @@ function makeWay(P,n){try{const K=KIT_PLAQUE,G=P.G;
      it is up — below ones first; drop() / unmake() bring every one back. Only a face taller than the whole column (rail → floor) keeps that height and scrolls from its top. */
   try{unmake(P);const inSpan=o=>!(o.offsetLeft+o.offsetWidth<=L.l+1||o.offsetLeft>=L.l+L.w-1),gp=K.liftGap,flo=gh?1e9/* §98.1i (keeper union B-KIT-ROWS-9): a flow host has no floor — it grows (upFit), the plaques below just stack down */:G.H-4,rl=(G.railY||0)+((K.cord&&K.cord.rail)||0)+1,need=L.h+tk;
    const col=[...P.el.querySelectorAll(".kpk-n")].filter(o=>o!==n&&!sameRow(o)&&inSpan(o)).map(o=>({o,t:o.offsetTop,h:o.offsetHeight}));
-   let A=col.filter(x=>x.t+x.h/2<y0+hh/2).sort((a,b)=>a.t-b.t),B=col.filter(x=>x.t+x.h/2>=y0+hh/2).sort((a,b)=>a.t-b.t);
+   /* KEEPER B-KIT-ROWS-10 (law 10 + 11): the column span is stacked by ROWS, not plaque by plaque — a widened face spans two columns, and the two plaques of one rest row
+      move together as one level (plaque by plaque they towered: a flow pop card stacked its upper row past the rail and grew twice its height) */
+   const rowsOf=X=>{const R=[];for(const x of X.sort((a,b)=>a.t-b.t)){const r=R.find(g=>Math.abs(g.t-x.t)<G.h*.6);if(r){r.m.push(x);r.h=Math.max(r.h,x.t+x.h-r.t)}else R.push({t:x.t,h:x.h,m:[x]})}return R};
+   let A=rowsOf(col.filter(x=>x.t+x.h/2<y0+hh/2)),B=rowsOf(col.filter(x=>x.t+x.h/2>=y0+hh/2));
    const sum=X=>X.reduce((v,x)=>v+x.h+gp,0),minT=()=>rl+sum(A),maxB=()=>flo-sum(B);
    const fits=()=>minT()+need<=maxB();
    if(!fits()&&!n.__fitSm&&!n.classList.contains("kpk-sm")){n.__fitSm=1;n.classList.add("kpk-sm");const L2=makeWay(P,n);n.__fitSm=0;return L2}
@@ -178,9 +181,9 @@ function makeWay(P,n){try{const K=KIT_PLAQUE,G=P.G;
    const t=cap?rl:Math.max(minT(),Math.min(L.t,maxB()-need));if(Math.abs(t-L.t)>.5){n.style.top=Math.round(n.offsetTop+(t-L.t))+"px";L.t=t}
    if(cap){const kb=n.querySelector(".kpk-b"),free=Math.max(24,Math.floor((flo-tk-L.t)/k));if(kb){kb.style.maxHeight=free+"px";kb.style.minHeight="0";kb.style.overflowY="auto";kb.style.alignContent="start";n.style.minHeight="0";n.__cap=1}L.h=free*k}
    const mv=[],keep=x=>{x.o.__mv=parseFloat(x.o.style.top)||x.t;mv.push(x.o)};
-   /* above: stacked up from the lifted top (a plaque already clear stays) */let ya=L.t-gp;for(let i=A.length-1;i>=0;i--){const x=A[i];if(x.t+x.h>ya){keep(x);x.o.style.top=Math.round(ya-x.h)+"px";ya=ya-x.h-gp}else ya=x.t-gp}
-   /* below: stacked down from the lifted bottom (✓ half included) */let yb=L.t+L.h+tk+gp;for(const x of B){if(x.t<yb){keep(x);x.o.style.top=Math.ceil(yb)+"px";yb=yb+x.h+gp}else yb=x.t+x.h+gp}
-   for(const x of away){keep(x);x.o.classList.add("kpk-away")}
+   /* above: row by row up from the lifted top (a row already clear stays) */let ya=L.t-gp;for(let i=A.length-1;i>=0;i--){const g=A[i];if(g.t+g.h>ya){const d=ya-g.h-g.t;g.m.forEach(x=>{keep(x);x.o.style.top=Math.round(x.t+d)+"px"});ya=ya-g.h-gp}else ya=g.t-gp}
+   /* below: row by row down from the lifted bottom (✓ half included) */let yb=L.t+L.h+tk+gp;for(const g of B){if(g.t<yb){const d=Math.ceil(yb)-g.t;g.m.forEach(x=>{keep(x);x.o.style.top=Math.round(x.t+d)+"px"});yb=yb+g.h+gp}else yb=g.t+g.h+gp}
+   for(const g of away)g.m.forEach(x=>{keep(x);x.o.classList.add("kpk-away")})
    P.moved=mv.length?mv:null}catch(e){console.error("kitPick makeWay v",e)}
  return L}catch(e){console.error("kitPick makeWay",e);return null}}
 function unmake(P){(P.moved||[]).forEach(o=>{o.classList.remove("kpk-away");if(o.__mv!=null){o.style.top=o.__mv+"px";o.__mv=null}});P.moved=null}
