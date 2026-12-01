@@ -1221,3 +1221,4 @@ D-DATA-CD (D-data (c) Tát Tốn Đức + (d) j92 wdFrame Bạc base from BAL) |
 - (01/12 18:43Z) CLAIM E2: RV-E2-62 (review review/e2-tunu-entry 32601b74) | reports/e2-tunu-entry-rv-e2.md | session_01DgYSWp367BPKPn6DFFDAvU (opus, Foreman E2 root-c1) | RUNNING. E2-TUNU-ENTRY session_01DgYSWowFN6AVMtWD4FZQkF DONE RV READY / ARCHIVED.
 EV-FACE-BE-MERGE (merge -b-rv31 8454390e onto ld1-bundle-11 b9999702, j70 hunk) | review/ev-face-rescan-b-rv31e 5579c62e | session_01964izBmNSxPZWZtWS2L3sy (opus, Foreman D) | DONE SSK (reports/ev-face-rescan-b-rv25.md §EV-FACE-BE-MERGE) | 01/12 ~18:50Z
 F-RV11 (review f-pnum ec3215e7, BIG) | reports/F-RV11.md | session_01UV1SzjeRTKRJagEmPo8Mbc (opus, FOREMAN F c3) | RUNNING | 01/12 18:45Z
+- (01/12 19:03Z) CLAIM E2: E2-SUMMONS-2 (fix RV-E2-60 FAIL 1–5) | review/e2-summons-2 | session_01DgYSWnujJUmBRoaUztTLq5 (opus, Foreman E2 root-c1) | RUNNING. RV-E2-60 session_01DgYSWmkG1ppzPi2Z5kCrCw DONE FAIL / ARCHIVED.
