@@ -112,7 +112,7 @@ function mlMonth(){if(!mlOn())return"";let ev="";const G=mlGuest();try{for(const
    khắc = BAL.ag.stf2.hit.k (as Mua chuộc). Co-op guest: none (an NPC maid is world state, host only). */
 function mlHitBtns(s,v,t2){try{if(!mlOn()||!s||s.role!=="maid"||!v||v===S||(typeof isSrv==="function"&&isSrv()))return[];const B=mlB(),K=BAL.ag.stf2.hit.k;
  const why=mlGuest()?"việc trong thế giới chung do chủ phòng định":!can(K)?(t2||"hết khắc"):"";
- return [pbtn(`data-mlh="beat" data-sid="${s.sid}"`,"Bắt quỳ, vả miệng",`tốn: ${K} khắc · thành: ${s.name} bị đánh, ${v.name} oán ngươi · kèm: ${v.name} nắm chứng cứ: ${chanceW(B.hitEv)}`,why),
+ return [pbtn(`data-mlh="beat" data-sid="${s.sid}"`,"Bắt quỳ, vả miệng",`tốn: ${K} khắc${typeof covDucT==="function"?covDucT("mlbeat"):""} · thành: ${s.name} bị đánh, ${v.name} oán ngươi · kèm: ${v.name} nắm chứng cứ: ${chanceW(B.hitEv)}`,why),
   pbtn(`data-mlh="frame" data-sid="${s.sid}"`,"Vu tội",`${word(100-B.hitCatch)} · tốn: ${K} khắc · thành: <span class="g">${s.name} bị phạt quỳ</span>, <span class="g">lòng ${s.name} với ${v.name} -${B.frameLoy}</span>, <span class="g">${s.name} bị đuổi khỏi cung ${v.name}: ${chanceW(B.frameOut)}</span> · hỏng: bị tra ra, ngươi mất Đức, Danh; ${v.name} nắm chứng cứ`,why)]}catch(e){return[]}}
 function mlHitMe(k,sid){const s=servById(sid);const t=s&&ownerOf(s);if(!s||!t||t===S||S.dead||Q.length||mlGuest())return"";const K=BAL.ag.stf2.hit.k;if(!can(K))return"";spend(K);
  const r=mlHitDo(S,t,s,k);if(r)log(r);return r}
