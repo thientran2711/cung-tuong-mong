@@ -142,7 +142,7 @@ function lxTonLine(p,want){try{if(!lxOn()||!p)return{ton:"",cap:""};const [lo,hi
  const col=(p.toilette&&p.toilette.col)||{};
  for(const part of BAL.ration.parts){const L=lxBoxes(p,part);if(!L.length)continue;const e=L.find(x=>x.c===col[part])||L.slice().sort((a,b)=>a.u-b.u)[0];const nb=lxBoxN(p,part);
   T.push(`${LX_SHORT[part][0].toUpperCase()+LX_SHORT[part].slice(1)} ${lo===hi?lo:lo+"–"+hi} lần (hộp đang dùng còn ${e.u} lần${e.u<=hi?" dùng xong là hết":""}; rương có ${nb} hộp ${LX_SHORT[part]})`)}
- if(want==="diem"&&typeof alOil==="function"&&alOn()){const n=alOil(p).reduce((a,e)=>a+e.u,0);if(n)T.push(`Dầu chải tóc ${BAL.allot.oil.use} lần (còn ${n} lần)`)}
+ if(typeof alOil==="function"&&alOn()){const n=alOil(p).reduce((a,e)=>a+e.u,0),o=(BAL.allot.oil.every||0)+(want==="diem"?BAL.allot.oil.use:0);if(n&&o)T.push(`Dầu chải tóc ${o} lần (rương còn ${n} lần)`)}/* ITEM-USE (b): every sitting combs with oil (BAL.allot.oil.every) */
  /* kit line grammar (j63 kaParse): ONE «tốn:» part per spend (a comma list after «tốn:» keeps only «Name N» pieces in Tốn); the cap joins the card's own «kèm:» list */
  return{ton:T.map(t=>"tốn: "+t).join(" · "),cap:lxCapW(p)}}catch(e){console.error("lxTonLine",e);return{ton:"",cap:""}}}
 /* after the tap: the kit rows of the result (kitRows): Tốn = every part spent, named with what is left; an emptied box is named and leaves the chest (law 6c); Kèm = the cap */
