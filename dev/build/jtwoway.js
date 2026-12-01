@@ -105,12 +105,12 @@ function twFollowT(v){const L=liveRivals(true).concat(S&&!S.out&&!S.dead?[S]:[])
   for(const a of A){if(a.n==="Giúp đỡ nàng"){a.c=twCost("help");a.x=`nàng ${pvQuy(v,G().help,"quý ngươi")} · oán -${G().helpOan}`;a.run=()=>{chatMark(v);return twDo(S,v,"help",true)+"."}}
    else if(a.n==="Tạ lỗi"){a.c=twCost("apol");a.x=`thành: oán -${G().apol}`;a.run=()=>{chatMark(v);return twDo(S,v,"apol",true)+"."}}}
   if(sameHouse(S,v))return A;
-  const add=(k,x)=>{const D=TW[k];if(!D||(D.req&&!D.req(S,k==="mediate"?v:v)))return;const c=twCost(k);
-   A.push({n:D.n,tw:k,c:Object.keys(c).length?c:undefined,o:D.o?D.o(S,v):100,x,run:()=>{chatMark(v);return twDo(S,v,k,true)+"."}})};
+  const add=(k,x,kem)=>{const D=TW[k];if(!D||(D.req&&!D.req(S,k==="mediate"?v:v)))return;const c=twCost(k);
+   A.push({n:D.n,tw:k,c:Object.keys(c).length?c:undefined,o:D.o?D.o(S,v):100,x,kem:kem||undefined/* EV-FACE-C-FIX: either-way side effect → kit Kèm row */,run:()=>{chatMark(v);return twDo(S,v,k,true)+"."}})};
   const g=G();
   /* ACT-MOVE-6 law 3 (RV-163G F1): a deed that hurts another is HER gain — written green (explicit class beats word colour), her own loss on «kèm:» */
   add("visit",`nàng ${pvQuy(v,g.visit[0],"quý ngươi")} · Sức nàng +${g.visit[1]}`);
-  {const x=twFoeOf(S,v);if(x)add("mediate",typeof rcvSabAdd==="function"?rcvSabAdd(`nàng bớt oán ${x.name} ${g.mediate}`,v):`nàng bớt oán ${x.name} ${g.mediate}`)/* EV-FACE-RESCAN-3 (jrcv RCVK.mediate slot 3) */}
+  {const x=twFoeOf(S,v);if(x)add("mediate",`nàng bớt oán ${x.name} ${g.mediate}`,typeof rcvSabKem==="function"?rcvSabKem(v):"")/* EV-FACE-RESCAN-3 + EV-FACE-C-FIX (jrcv RCVK.mediate slot 3) — kit Kèm row (o.kem) */}
   add("humil",`thành: <span class="g">Danh nàng -${g.humil[1]}</span> · kèm: ${pvOanAny(g.humil[0],"nàng oán ngươi")}`);
   add("test",`thành: ngươi tin nàng hơn +${g.test[0]} · hỏng: ngờ vực ${g.test[1]}`);
   add("drop",`thành: <span class="g">kẻ ghét nàng bớt oán ngươi ${g.coldRisk}</span> · kèm: <span class="r">ngươi lạnh với nàng -${g.drop}</span>`);

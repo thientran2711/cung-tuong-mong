@@ -29,11 +29,11 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
     /* a foe holding oán so «Hòa giải» is offered */try{const x=L.find(y=>y!==v);if(x&&typeof oanAdd==="function")oanAdd(v,x,40)}catch(e){}
     S.danh=60;S.bac=999;S.suc=80;
     let O=[];try{O=topicOpts(v)||[]}catch(e){}
-    for(const o of O){if(!o||typeof o.run!=="function")continue;tap(`topic «${o.n}» → ${v.name}`,o.x,()=>o.run())}
-    for(const k in ACT){const a=ACT[k];let okk=false;try{okk=a.ok(S,v)}catch(e){}if(!okk)continue;let x="";try{x=[a.xw?a.xw(S,v):"",a.x||""].join(" · ")}catch(e){}
+    for(const o of O){if(!o||typeof o.run!=="function")continue;tap(`topic «${o.n}» → ${v.name}`,[o.x||"",o.kem||""].join(" · ")/* EV-FACE-C-FIX: the face = x + the kit Kèm value o.kem */,()=>o.run())}
+    for(const k in ACT){const a=ACT[k];let okk=false;try{okk=a.ok(S,v)}catch(e){}if(!okk)continue;let x="";try{x=[a.xw?a.xw(S,v):"",a.x||"",a.kem||""].join(" · ")}catch(e){}
      if(!/đem chuyện đi mách|đi kể/.test(x)&&!["ally","blockf"].includes(k))continue;/* only acts that route to an ask (keeps the harm acts untouched) */
      tap(`ACT ${k} «${a.n}» → ${v.name}`,x,()=>runAct(S,v,k))}
-    if(typeof lxBorrowCard==="function"){try{const c=lxBorrowCard(S,v);if(c&&!c.lock)tap(`«${c.n}» → ${v.name}`,c.x,()=>c.run())}catch(e){}}}
+    if(typeof lxBorrowCard==="function"){try{const c=lxBorrowCard(S,v);if(c&&!c.lock)tap(`«${c.n}» → ${v.name}`,[c.x||"",c.kem||""].join(" · "),()=>c.run())}catch(e){}}}
   }finally{rcvPick=pk0;rcvAsk=ra0;helpAsk=ha0}
   /* ---- (B) ---- */
   const v=liveRivals(true).find(x=>x.alive&&!x.out);const r0=window.roll;
@@ -41,15 +41,39 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
    S.duc=60;S.bac=999;S.confined=0;const f=plain(o.x);const ton=(f.match(/tốn:([^·]*(?:·\s*(?:Bạc|Đức)[^·]*)*)/)||["",""])[1];const dm=ton.match(/Đức\s*[-−](\d+)/);const shown=dm?-dm[1]:0;
    const b0=S.duc;window.roll=()=>false;try{const J=sgJob({j:"act",v:v.id,k});fzRun(0,k,()=>sgSendRun(J,()=>runAct(S,v,k)))}catch(e){}finally{window.roll=r0}
    B.push({k,ton:ton.trim(),shown,real:S.duc-b0})}
-  return {A,B}});
+  /* ---- (C) EV-FACE-C-FIX (RV-D-26 F1): the ROW, not only the text. Every family face drawn through the kit: the card rows (kitParse / optLine) put the piece on
+     its own Kèm row (.kr-kem); the plaque (kitFaceOf, Tốn · Được · Mất only — KIT §98.20b) puts it under Mất, never Được. ---- */
+  const C=[];const rowOf=(html,name)=>{const d=document.createElement("div");d.innerHTML=html;document.body.appendChild(d);let row="absent";
+    const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/có thể đem chuyện đi kể/.test(n.textContent)){const kr=n.parentElement.closest(".kr");row=kr?(/kr-kem/.test(kr.className)?"Kèm":(kr.querySelector(".krl")||{}).textContent||kr.className):"NO-ROW";break}}
+    let pl="";try{const F=kitFaceOf(d);pl=F.duoc.some(x=>/đem chuyện đi kể/.test(x))?"Được":F.mat.some(x=>/đem chuyện đi kể/.test(x))?"Mất":"absent"}catch(e){pl="err"}d.remove();C.push({name,row,pl})};
+  {const L=liveRivals(true).filter(v=>v.alive&&!v.out&&!(typeof sameHouse==="function"&&sameHouse(S,v)));
+   for(const v of L.slice(0,3)){try{const x=L.find(y=>y!==v);if(x)oanAdd(v,x,40)}catch(e){}let O=[];try{O=topicOpts(v)||[]}catch(e){}
+    for(const o of O)if(/Nhờ giúp đỡ|Ghé chơi|Hòa giải|Mượn son phấn/.test(o.n))rowOf(optLine(o),`topic «${o.n}» → ${v.name}`);
+    const i=rivals.indexOf(v);
+    for(const k of ["ally","blockf"]){const a=ACT[k];let okk=false;try{okk=a.ok(S,v)}catch(e){}if(!okk)continue;try{rowOf(kitParse(["tốn: 1 khắc",a.x||"",a.kem?"kèm ngay: "+a.kem:""].filter(Boolean).join(" · ")),`ACT ${k} (j6 / j15 text + a.kem) → ${v.name}`)}catch(e){}}
+    try{const G=rvGroups(v,i);const h=JSON.stringify(G);if(/đem chuyện đi kể/.test(h))rowOf(G.map(g=>[].concat(g[1]).join("")).join(""),`j15 rvGroups → ${v.name}`)}catch(e){}}}
+  /* ---- (D) EV-FACE-C-FIX (RV-D-26 F2 / F3): every deed act (DEEDW + cover.ownDuc) — the SURE Đức of a tap (forced win = forced lose) must be the Đức in Tốn
+     of every printer: actCSee (j6 / j15 / j9 / j25 / jsgame), j70 «… ngay, không đợi thời cơ» + its twin + every «Bày mưu: …» plan card, jdf Dư đồ tile. ---- */
+  const D=[];{const L=liveRivals(true).filter(x=>x.alive&&!x.out&&!sameHouse(S,x));const r0=window.roll,a0=window.aRoll;const dOf=t=>{const m=plain(t).match(/Đức\s*[-−](\d+)/);return m?-m[1]:0};
+   for(const k of Object.keys(ACT).filter(k=>DEEDW[k]||covB().ownDuc.includes(k))){const a=ACT[k];let v=null;for(const x of L){S.bac=999;S.suc=90;S.k=99;S.confined=0;let ok=false;try{ok=a.ok(S,x)}catch(e){}if(ok){v=x;break}}if(!v)continue;
+    const real={};for(const m of ["win","lose"]){S.duc=60;S.bac=999;S.suc=90;S.k=99;S.confined=0;window.roll=()=>m==="win";window.aRoll=()=>m==="win";try{runAct(S,v,k)}catch(e){}finally{window.roll=r0;window.aRoll=a0}real[m]=S.duc-60}
+    if(real.win!==real.lose){D.push({k,n:a.n,printer:"(win-only Đức → THÀNH)",shown:dOf((AOUT[k]||[""])[0]),real:real.win});continue}
+    S.bac=999;S.suc=90;const P=[["actCSee",fmt(actCSee(k,a.c))]];
+    try{const d=PEND.j70start({v:v.id,k});for(const o of (d&&d.o)||[]){const t=plain(o.n||"");if(/ngay, không|Bày mưu:/.test(t)){const xp=plain(o.x||"");const tm=xp.match(/tốn:(.*?)(?:·\s*(?:thành|hỏng|kèm|được|bại|mất)\s*:|$)/);const ton=(o.fx?plain(fmt(o.fx)):"")+" "+(tm?tm[1]:"");/* Tốn = the card's cost (fx, ch70 c) + its «tốn:» piece */P.push([`j70 «${t.slice(0,40)}»`,ton])}}}catch(e){}
+    for(const [pn,t] of P)D.push({k,n:a.n,printer:pn,shown:dOf(t),real:real.win})}}
+  return {A,B,C,D}});
  const seen=new Set(R.A.map(x=>x.k));
  for(const x of R.A){if(!x.d){ok(true,`A ${x.name} [${x.k}]: no Danh change (receiver had no «kể» answer)`);continue}
   const m=x.face.match(/Danh\s*[-−](\d+)/g)||[];const has=m.some(s=>+s.replace(/\D/g,"")===-x.d);ok(has,`A ${x.name} [${x.k}]: real Danh ${x.d} · face ${has?"names it":"MISSING"} · «${x.face.slice(0,140)}»`)}
  ok(R.A.length>=3,`A family members reached: ${R.A.length} (${[...seen].join(", ")})`);
  for(const x of R.B)ok(x.shown===x.real,`B «Giao cho người làm» ${x.k}: Tốn «${x.ton}» Đức ${x.shown} · real Đức ${x.real}`);
  ok(R.B.length>=6,`B scheme acts checked: ${R.B.length}`);
+ for(const x of R.C)ok(x.row==="Kèm"&&x.pl!=="Được",`C ${x.name}: card row «${x.row}» · plaque «${x.pl}»`);
+ ok(R.C.length>=4,`C family faces checked: ${R.C.length}`);
+ for(const x of R.D)ok(x.shown===x.real,`D ${x.k} «${x.n}» ${x.printer}: face Đức ${x.shown} · real sure Đức ${x.real}`);
+ ok(R.D.length>=20,`D deed faces checked: ${R.D.length}`);
  /* the button / card surfaces not tapped above use the same helper (source check, branch only) */
  const src=f=>{try{return fs.readFileSync(path.join(ROOT,'dev/build',f),'utf8')}catch(e){return""}};
- for(const [f,n] of [["j10.js",3],["j14.js",1],["j83.js",1],["jration.js",1],["jshelf.js",1],["jtwoway.js",1],["j9.js",1],["j8.js",1],["jecon.js",1]])ok((src(f).match(/rcvSabAdd\(/g)||[]).length>=n,`source ${f}: rcvSabAdd ×${n}`);
+ for(const [f,n] of [["j10.js",3],["j14.js",1],["j83.js",1],["jration.js",1],["jshelf.js",1],["jtwoway.js",1],["j9.js",1],["j8.js",1],["jecon.js",1]])ok((src(f).match(/rcvSab(Add|Kem)\(/g)||[]).length>=n,`source ${f}: rcvSabAdd / rcvSabKem ×${n}`);/* EV-FACE-C-FIX: option cards carry it as o.kem (rcvSabKem) */
  ok(!perr.length,`page errors ${perr.length}${perr.length?": "+perr.slice(0,3).join(" | "):""}`);
  console.log(fail?`RESULT FAIL ${fail}`:'RESULT PASS');await b.close();srv.close();process.exit(fail?1:0)})();

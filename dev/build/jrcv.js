@@ -95,6 +95,13 @@ function rcvSabO(p,t,o){const H=BAL.road.hp,R=BAL.rcv.help,me=t===S,tq=rcvQ(p,t)
 function rcvSabX(t,who){const n=typeof BAL!=="undefined"&&BAL.rcv&&BAL.rcv.help?BAL.rcv.help.danh:0;/* a getter may be read while the game loads, before BAL.rcv */if(!n||(t&&t.coop&&window.COOPW&&COOPW.inv))return"";return `${who||(t&&t!==S&&t.name)||"nàng"} có thể đem chuyện đi kể: Danh ${balSg(-n)}`}
 function rcvSabAdd(x,t,who){x=x==null?"":String(x);if(/có thể đem chuyện đi kể: Danh/.test(x))return x;const r=rcvSabX(t,who);return r?`${x?x+" · ":""}kèm ngay: <span class="r">${r}</span>`:x}
 window.rcvSabAdd=rcvSabAdd;
+/* EV-FACE-C-FIX (RV-D-26 F1, law 3 + KIT K-KEM-EITHER): an OPTION card (talk option / door member / deck card) prints its face through j25 optLine, whose
+   unlabelled x pieces become «thành:» / Ghi chú — the piece glued into x never reached the Kèm row (plaque: ĐƯỢC on Fold, MẤT on iPad). The kit's own input
+   for an either-way side effect of an option is o.kem (optLine → «kèm ngay:» → kit row Kèm, .kr-kem.kb-a). rcvSabKem(t,who) = that value; rcvSabOpt(o,t,who)
+   puts it on o.kem (keeps an existing kem). Text faces (buttons, dialog lines read by kitParse) keep rcvSabAdd. */
+function rcvSabKem(t,who){const r=rcvSabX(t,who);return r?`<span class="r">${r}</span>`:""}
+function rcvSabOpt(o,t,who){if(!o)return o;const k=rcvSabKem(t,who);if(k&&!/có thể đem chuyện đi kể: Danh/.test(String(o.kem||"")))o.kem=o.kem?`${o.kem}, ${k}`:k;return o}
+window.rcvSabKem=rcvSabKem;window.rcvSabOpt=rcvSabOpt;
 /* the asks: RCVK[k] = {t card title, kind (BAL.rcv.k), line(p,x) her card text, ok(p,t,x) still possible, opts(p,t,x) the 4 answers}.
    rcvAsk(k, asker, receiver, x): an NPC receiver answers now (rcvPick); HER card comes as a queued dialog (PEND.rcvAsk, saved with the game) */
 const RCVK={};

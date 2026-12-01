@@ -28,7 +28,10 @@ function covOwnDuc(k){try{if(covB().ownDuc.includes(k))return true;const A2=ACT[
    whose road has no Đức of its own — a sure cost of the tap, so it belongs in Tốn. covDucSee(k) = that Đức (the same test as the hook); actCSee(k,c) = the act's
    cost c + that Đức, read by every ACT face printer (j6 / j15 buttons, j9 act rows, j25 optLine a.k, jsgame «Tự ra tay» / «Giao cho người làm»). Display only: a.c is untouched. */
 function covDucSee(k){try{if(typeof DEEDW==="undefined"||!DEEDW[k]||covOwnDuc(k))return 0;return covB().duc[covTier(k)]||0}catch(e){return 0}}
-function actCSee(k,c){const n=covDucSee(k);if(!n)return c;return Object.assign({},c||{},{duc:((c&&c.duc)||0)+n})}
+/* EV-FACE-C-FIX (RV-D-26 F3, law 3 Tốn exact + law 4): an ownDuc road that takes a SURE Đức inside its own act (not in a.c) names it with a.ducSure()
+   (a BAL getter on the act: laydo / laydol LO.act.duc, tyrob / tyrobl BAL.ty.act.duc); actCSee adds it, so every ACT printer's Tốn = the tap. */
+function covSureSee(k){try{const a=ACT[k];const n=a&&typeof a.ducSure==="function"?+a.ducSure()||0:0;return n}catch(e){return 0}}
+function actCSee(k,c){const n=covDucSee(k)+covSureSee(k);if(!n)return c;return Object.assign({},c||{},{duc:((c&&c.duc)||0)+n})}
 window.actCSee=actCSee;
 /* ---- 1 + 5: the deed hook (outside jcharge's witness hook: the witnesses are already written) ---- */
 (function(){const s0=deedSync;deedSync=function(){COV.sync++;try{return s0.apply(this,arguments)}finally{COV.sync--}}})();
