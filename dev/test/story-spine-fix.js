@@ -41,7 +41,7 @@ const HTML=path.resolve(process.argv[2]||path.join(__dirname,'..','index.html'))
     (or none) and names «kẻ thù ra tay»; kitGoalDetail's «Kế tiếp» never points to the hidden «Mệnh truyện» card */
    const T=card.opts||[];const TW=['nhẹ','vừa','nặng'];r.n=T.length;r.tsw=T.map(c=>c.tsw||'-').join(',');
    r.faces=T.map(c=>{const l=String(c.j67||'').replace(/<[^>]+>/g,'');const ton=(l.match(/tốn:([^·]*)/)||[])[1]||'';const rest=l.replace(/tốn:[^·]*/,'');
-    return {n:String(c.n).slice(0,40),ton:/\d|không/.test(ton),gl:/(thành|hỏng|kèm):[^]*\d/.test(rest)}});
+    return {n:String(c.n).slice(0,40),ton:/\d|không/.test(ton),gl:/(thành|được|hỏng|kèm):/.test(rest)&&/\d/.test(l)&&(c.p==null||/hỏng:[^]*\d/.test(rest))}/* a sure road (Nhận tội) pays its loss as Tốn; a rolled road names its gain and its loss with numbers */});
    r.set=T.length<=3&&T.length>=2&&T.every((c,j)=>c.tsw===TW[j])&&r.faces.every(f=>f.ton&&f.gl);
    const vw=T.find(c=>c.tsw==='vừa');const want=vw&&vw.p!=null&&vw.p<100?word(vw.p):'';const chip=window.__ssChip?window.__ssChip():'';r.chip=chip;
    const KW=KIT_ODDS.filter(w=>chip.indexOf(w)>=0);r.chipOk=/kẻ thù ra tay/.test(chip)&&(want?KW.length===1&&KW[0]===want:KW.length===0);

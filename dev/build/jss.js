@@ -256,8 +256,8 @@ W("srvMonth",o=>function(){try{if(spineOn()&&srvNow()){const A=curM();if(A&&A.ms
 /* ---------- the enemy move: the Minh oan defence resolves the hồi ---------- */
 /* STORY-SPINE-D (RV-D-11 item 1, law 2/3; OD L2936 one-button Minh oan): in the spine the enemy move's defence is ONE flat set Nhẹ · Vừa · Nặng,
    never jtruth's 5 look-alike roads. Nhẹ = «Nhận tội, xin khoan hồng»; Vừa = the FREE proving roads she really holds (sổ Kính sự phòng, her cung nữ
-   witness) pooled; Nặng = the COSTLY roads she really holds (Thái y: Bạc; one chứng cứ about the framer) pooled, shown only when it proves better than
-   the Vừa member (cost and result rise together; a dearer road that proves less is not offered; none → 2 tiers, no invented cost). Each tier's member
+   witness) pooled; Nặng = the COSTLY roads she really holds (Thái y: Bạc; one chứng cứ about the framer) pooled, shown only when its odds word is better than
+   the Vừa member's (cost and result rise together; a dearer road that proves less is not offered; none → 2 tiers, no invented cost). Each tier's member
    is dealt ONCE per mission (pp.st, kept with the card in Q) and dealt again only when it can no longer be taken (off / Bạc spent). One tap = that
    road's own go (the whole result). Faces print the real numbers (BAL.truth fDanh/fDuc, BAL.eff.j8 framedDanh/framedSung, BAL.eff.jtruth danhGuilty
    and the hồi's own win / loss through ssEmDone). The NPC / non-spine PEND.vuoan card is not changed here (Foreman D law-2 fold list). */
@@ -265,17 +265,17 @@ function ssEmHoi(A){const R={w:"",l:""};try{const b=beatDef67(A,A.ms.b);const O=
  if(w)R.w=[fmt(w.w||{}),w.sc>0?`Lợi thế +${w.sc}`:""].filter(Boolean).join(" · ");if(l)R.l=fmt(l.l||{})}catch(e){}return R}
 function ssEmFace(a,why){const T=BAL.truth,J=BAL.eff.j8,A=msOpen();const H=A?ssEmHoi(A):{w:"",l:""};const dg=Math.round(J.framedDanh*(typeof DG==="function"&&DG()?J.framedDG:1));
  const ch=String(why||"").replace(/^bị (vu )?/,"");
- return{win:`${nameOf(a)} lộ là kẻ vu khống: Danh -${T.fDanh} · Đức -${T.fDuc} · bị phạt${H.w?` · Việc tháng thành: ${H.w}`:""}`,
-  lose:`ngươi mang tội ${ch}: ${fmt({danh:-dg})} · ${sgStat(-J.framedSung)} · bị phạt${H.l?` · Việc tháng hỏng: ${H.l}`:""}`,hl:H.l,heavy:`Danh -${dg}, ${sgStat(-J.framedSung)}, bị phạt`}}
+ return{win:`nàng ${nameOf(a)} bị lộ và bị phạt (Danh nàng -${T.fDanh} và Đức nàng -${T.fDuc})${H.w?` · Việc tháng thành: ${H.w}`:""}`,
+  lose:`ngươi mang tội ${ch}: ${fmt({danh:-dg,sung:-J.framedSung})} · bị phạt${H.l?` · Việc tháng hỏng: ${H.l}`:""}`,hl:H.l}}
 function ssEmSet(d,pp){const O=d.o;if(!O||O.length!==5)return null;const a=byKey(pp.a);if(!a)return null;
  const ok=i=>{const c=O[i];if(!c||c.off)return false;if(c.fx&&c.fx.bac<0&&S.bac+c.fx.bac<0)return false;return true};
  const cost=i=>{const c=O[i];return !!(c&&((c.fx&&Object.keys(c.fx).some(k=>c.fx[k]<0))||/chứng cứ/.test(String(c.j67||""))))};
  const free=[0,1].filter(i=>ok(i)&&!cost(i)),dear=[2,3].filter(i=>ok(i)&&cost(i));
  const st=pp.st=pp.st||{};if(st["vừa"]==null||!free.includes(st["vừa"]))st["vừa"]=free.length?pk67(free):null;
- const pv=st["vừa"]!=null?O[st["vừa"]].p:-1;const dear2=dear.filter(i=>O[i].p>pv);if(st["nặng"]==null||!dear2.includes(st["nặng"]))st["nặng"]=dear2.length?pk67(dear2):null;
+ const pv=st["vừa"]!=null?O[st["vừa"]].p:-1;const dear2=dear.filter(i=>O[i].p>pv&&(pv<0||oddsLv(O[i].p)>oddsLv(pv)));/* a dearer road must read a better odds word than the Vừa member (same word = a dominated road, law 2/3) */if(st["nặng"]==null||!dear2.includes(st["nặng"]))st["nặng"]=dear2.length?pk67(dear2):null;
  const F=ssEmFace(a,pp.why);const out=[];
  const nh=Object.assign({},O[4],{n:`${O[4].n} · nhẹ`,tsw:"nhẹ",set:"ssvo",risk:"an toàn",
-  j67:`tốn: ${fmt({danh:BAL.eff.jtruth.danhGuilty})} · thành: không mang tội (khỏi ${F.heavy}) · kèm: kẻ vu oan chưa lộ${F.hl?` · Việc tháng hỏng: ${F.hl}`:""}`});
+  j67:`tốn: ${fmt({danh:BAL.eff.jtruth.danhGuilty})} · được: khỏi bị mang tội nặng, giữ được Sủng · kèm: kẻ vu oan chưa lộ${F.hl?` · Việc tháng hỏng: ${F.hl}`:""}`});
  nh.hint=undefined;/* the face and the detail read the j67 line (a hint would print as one «Thành» row) */out.push(nh);
  for(const t of ["vừa","nặng"]){const i=st[t];if(i==null)continue;const c=O[i];const ton=(String(c.j67||"").match(/tốn:[^·]*/)||["tốn: không tốn gì"])[0].trim();
   const x=Object.assign({},c,{n:`${c.n} · ${t}`,tsw:t,set:"ssvo",j67:`${ton} · thành: ${F.win} · hỏng: ${F.lose}`});x.hint=undefined;out.push(x)}
