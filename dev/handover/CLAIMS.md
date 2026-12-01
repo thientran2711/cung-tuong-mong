@@ -1116,3 +1116,4 @@ RV-D-13 (opus delta reviewer review/ev-choice3-r2 21c711f6 vs RV-D-10) | reports
 EV-POP-CLAMP (law-3 family: popped stat label = real clamped Δ; j67 ALT67 Sức −28 for −14, j1 core apply pops before clamp) | review/ev-pop-clamp (from LIVE 482f9c25) | session_01964izE6iLw7tdUW4BfF62M (opus, Foreman D c4; EV-CHOICE3-5 reused) | RUNNING | 01/12 04:15Z
 RV-D-14 (opus reviewer review/ev-pop-clamp 1427cecc) | reports/ev-pop-clamp-rv14.md | session_01964izCc9MhdhQtWoUgNhhS (opus, Foreman D c4) | RUNNING | 01/12 04:20Z
 EV-FACE-NUM (law-3 face family: stat piece with sign but no number / ≠ applied; rd:thd_sach#7 Bại «Bạc −») | review/ev-face-num (from LIVE 482f9c25) | session_01964izCTwjokurzVBUxWjL9 (opus, Foreman D c4) | RUNNING | 01/12 04:20Z
+RV-D-15 (opus BIG delta reviewer review/story-spine-b ff032be3 vs RV-D-11) | reports/story-spine-b-rv15.md | session_01964izFr4M4UxFdrXaWE1S1 (opus, Foreman D c4) | RUNNING | 01/12 04:30Z
