@@ -42,8 +42,14 @@ async function tapText(p,re,ms=8000){const t0=Date.now();while(Date.now()-t0<ms)
   const el=h&&h.asElement();if(el){try{await el.click({noWaitAfter:true,timeout:15000});return true}catch(e){}}await sleep(250)}return false}
 const CLEAR1=()=>{const c=__co();if(typeof S!=='undefined'&&S&&S.mg){try{S.mg=null;render()}catch(e){}return'mg'}
  const ov=[...document.querySelectorAll('button')].find(x=>x.offsetParent!==null&&!x.disabled&&!x.closest('#panel,#tabs,#hud,#modal')&&x.closest('[class^=km],[class*=" km"]')&&(x.classList.contains('kmend')||/^(Nhận|Đã hiểu|Tạ ơn|Lĩnh chỉ|Tuân chỉ|Bỏ qua)$/.test(x.textContent.trim())));if(ov){ov.click();return'x'}
+ /* seat 5 (law 11, the bot family of coop-e2e / coop-week-wait clear): the Tuần lục book (j87 #dawn.kbkdawn, the week's dawn) is closed as a player does —
+    after a reload (R1 / R2) it can open on both seats over the room; this bot never closed it → no «Sẵn sàng» tap, the room never advanced (2 of 5 runs after LIVE 2f27bb49) */
+ const bk=[...document.querySelectorAll('.kbk-x,.kbk-bar button')].find(x=>x.offsetParent!==null&&(/^Lui$/.test(x.textContent.trim())||/^(Lui|Đóng)$/.test(x.getAttribute('aria-label')||'')));if(bk){bk.click();return'x'}
  const m=document.getElementById('modal');if(!m||m.hidden)return'';const all=[...m.querySelectorAll('button:not([disabled])')].filter(x=>x.offsetParent!==null&&!x.dataset.kcp);
- const b=all.find(x=>/^Nhận thân phận/.test(x.textContent.trim()))||m.querySelector('.opts button:not([disabled])')||all.pop();if(b){b.click();return'x'}return''};
+ /* seat 5 (law 11, coop-e2e's bot): an option drawn as a kit plaque / hand card (LIVE kit-tier-rows: «Kính sự phòng» on the stage, #modal holds only the ✕)
+    is chosen through lib/kopts (__koptsOn / __koptGo: lift + «Chọn»), never by the ✕ alone (the card stayed, his night held, both seats «Chờ hảo hữu…») */
+ const O=typeof __koptsOn==='function'?__koptsOn(m,':not([data-kcp])'):[];
+ const b=all.find(x=>/^Nhận thân phận/.test(x.textContent.trim()))||m.querySelector('.opts button:not([disabled])')||O[0]||all.pop();if(b){if(typeof __koptGo==='function')__koptGo(b);else b.click();return'x'}return''};
 async function clear(o){for(let i=0;i<25;i++){const s=await require('./lib/coop-clear.js').first(o,CLEAR1).catch(()=>'');if(s!=='x'&&s!=='mg')return s;await sleep(200)}}
 async function press(o){/* LAW 11 (LIVE SELSCENE-17 lifeWait): a seat still making / ending her life has no «Sẵn sàng» — wait it out like a player */await require('./lib/coop-clear.js').lifeWait(o,clear);for(let t=0;t<80;t++){await clear(o);const r=await o.p.evaluate(()=>{if(__co().bend)return'end';const b=document.getElementById('next');if(!b||b.disabled||b.offsetParent===null)return'';b.click();return'pressed'}).catch(()=>'');if(r)return r;await sleep(250)}return''}
 const co=o=>o.p.evaluate(()=>__co()).catch(e=>({err:e.message}));
