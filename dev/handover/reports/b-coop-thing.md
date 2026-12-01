@@ -297,3 +297,26 @@ OPEN (blocks RV READY): coop-presence-reload R1/R2 «room advances one buổi af
  Fail traces (host A, f=true): (a) "restore: date ahead","room 0.3 sent -1","onBuoi 0.1/0.2/0.3 … Q0","nready 0" — host at key 0:3, nf.tonight 9, Q [], holds all false, both seats «Chờ hảo hữu…»; (b) "night 0","cyTimeout 0","cyFree 0","night 0","pull…" — week 1 key 1:0 with #dawn.kbkdawn still open on A.
  Next: rerun with a dump (ROWS=R2) and find why the host night is not ready after "restore: date ahead" (suspects: reload restore vs LIVE EV-CHOICE3 ev3Fold / EV-POP-CLAMP, or the book reopening after the bot closes it in (b)); fix the family; rerun all gates + quickcheck x5; send RV READY (PRIORITY #1 CHECK first) to B-RV-8 + Foreman B. Do not reopen 95-next-dead.
 Local setup: wrangler dev --local --port 8787 --ip 127.0.0.1 from coop/worker; node dev/test/coop-presence-reload.js http://127.0.0.1:8787 (coop-serve reads dev/index.html → run dev/build/assemble.py first).
+
+## SEAT 6 (B-COOP-THING-6, session_01N1tNP4uAapzXdYm6Rr5wMs, depth 5) — 12/01/2026
+PRIORITY #1 CHECK: origin/main = 269f21d2 (fetched under flock); OWNER_DECISIONS OD L1641 ONE SHARED CLOCK; seat-5 handover above; reused jselxday selxRm.clk / dateFix r4 cohort block (no new clock invented).
+Branch review/coop-thin-g-relive-r1 @ 7a2f2800 (RV READY to B-RV-9; d1337e78 = + LIVE 66db13f1 built-only, gates running) (pushed). History: ba9008b4 → f17e8ff1 (fix) → d6231081 (LIVE 9cc0b52a) → b9a16c47 (LIVE f6fbea44) → 0e2b311f (LIVE 59bfd421) → f751016f (LIVE cda4109c) → 930e74e6 (LIVE ceb21a16) → 90ddb5c2 (LIVE 705128c6 + test dump) → aaf7cb5d (assets.json = LIVE) → 7a2f2800 (LIVE 269f21d2) → d1337e78 (LIVE 66db13f1).
+
+ROOT CAUSE (presence R2 «room advances one buổi», 2 of 3): a closed tú nữ cohort (jselxday selxRoomIn → S.selxRm.clk) moves the room clock to turn 1 while the merged week (CW.base.W.S, read by roomDate) still says turn 0. Only dateFix knew the cohort clock (r4 inline block). Three other readers used the merged date alone: CW.restore («date ahead» check), the dying-copy date check, the new life's calendar. Probe (PRE-R2 dump): both seats [1,3,1,0], roomDate turn 0 → the host's seat copy was refused on reload («restore: date ahead»), his reload rebuilt day 0 while the guest held night d:3 open → both «Chờ hảo hữu…» for ever.
+FIX (f17e8ff1, jcoopworld.js): ONE ROOM CLOCK — roomClock(s) = roomDate() lifted to a closed cohort's clk when that is ahead (absolute turn·n+tuần; turn is the monotone month counter, no month wrap). dateFix, dying copy, CW.restore, new-life calendar all read roomClock.
+FAMILY (LAW 11) — dev/test/room-clock-scan.js (static + vm unit):
+| row | before (ba9008b4) | after |
+| stray room-date readers in jcoopworld (roomDate() outside roomClock / CLKK loop over CW.base.W.S / cohort .clk read) | 4 (L287, L1098, L1333, L1712) | 0 |
+| scan checks | 6/6 FAIL (no roomClock) | 13/13 PASS |
+| coop-presence-reload R1/R2 | FAIL 2 of 3 | PASS 3/3; full 35/35 every run since (6 runs) |
+MERGES: jrcv rcvAsk = branch co-op yes road + LIVE NOTICE-FIX-W row 7 guard; j3 = branch QWAIT + LIVE OPT_WEAK; jbancung palFix = LIVE bcTenFix/palCer + hostOK `COOPW.seat==="a" && !coopGuest()` (LIVE seat guard AND branch thin-G guard); assemble = LIVE list + jbalpr.js after jbal.js (+ branch extras). assets.json kept = LIVE's (a local rebuild hashed stale local selx-* images; caught and reverted in aaf7cb5d).
+BENCH (Foreman c5 order; interleaved 7+7, CPU ×4, f751016f): (A) branch vs same build with roomClock reverted: render 307/309 ms, tab 565/532, buổi 2617/2376 — equal (roomClock only runs with CW.on); (B) branch vs LIVE cda4109c: QUICKCHECK PASS, render 309/300, buổi 2403/2344. B-QC-2's +14 % render on 0e2b311f = noise.
+QUICKCHECK ×5: B-QC-2 0e2b311f vs 59bfd421 PASS; B-QC-3 930e74e6 vs ceb21a16 PASS (render 309/308, buổi 2339/2986, tasks>200 69/46 per-run noise, no ceiling trip). 930e74e6→7a2f2800 = LIVE merges + test-only dump.
+GATES:
+| head | scan | onecore | npm | presence | g4 | g4s | SWAP0 | SWAP1 | qwait | e2e |
+| f751016f | 13/13 | PASS | OK | 35/35 | 26/27 (G3 emoSeen, not repeated) | 27/27 | warm-up stall (Đông sở) | 34/34 | 7/7 | 143/143 |
+| 930e74e6 | 13/13 | PASS | OK | 35/35 | 27/27 + timeout run | 28/28 | 34/34 ×2 | 33/34 (C week) | 7/7 | 143/143 |
+| 90ddb5c2 | — | — | — | — | — | — | 34/34 ×3 | 34/34 ×3 | — | — |
+| aaf7cb5d | 13/13 | PASS | OK | 35/35 | 27/27 | 27/27 | 34/34 | 34/34 | 7/7 | 143/143 |
+| 7a2f2800 | 13/13 | PASS | OK | 35/35 | 27/27 | 27/27 | 34/34 | 34/34 | 7/7 | 143/143 |
+OBSERVED, NOT FIXED (reviewer note): an intermittent «room does not step a week» stall in the branch's own thin-G tests (≈4 of ~25 runs: e2e host at the «Đông sở» selxD card on 0e2b311f; SWAP0 warm-up same card on f751016f; SWAP1 C week on 930e74e6; one g4 week-3 hang on 930e74e6). Not reproduced in the 6 later SWAP runs or on aaf7cb5d. Not in roomClock's path at the warm-up (the cohort is still open, roomClock = roomDate). LIVE cannot be a baseline (coop-thin-g / coop-week-wait are branch-only tests). coop-week-wait C now dumps both seats on a FAIL (check unchanged) for the next catch.
