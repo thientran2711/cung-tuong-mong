@@ -1126,3 +1126,4 @@ RV-E2-50 (re-reviewer review/e2-parity-fix 8aad9f31 r2, bundle 2 gate) | reports
 RV-E2-51 (re-reviewer review/e2-preg-taps f2b77d03 r2) | reports/e2-preg-taps-rv2-e2.md | session_01DgYSWpyiELTF3yCJxMuwbv (opus, Foreman E2 c5) | RUNNING | 01/12 05:00Z
 RV-D-16 (opus reviewer review/ev-face-num e369c40c) | reports/ev-face-num-rv16.md | session_01964izCVuZAD6U9P7s19C86 (opus, Foreman D c4) | RUNNING | 01/12 05:05Z
 EV-FACE-NUM-3 (OPEN list: meet Sủng +10, Thái hậu/Hoàng hậu losses, hidden Bạc +15 on 2-khắc acts, gate Tai mắt/Sủng/Danh costs > held) | review/ev-face-num-b (from e369c40c) | session_01964izDTS1JnRCWWWLz5Bed (opus, Foreman D c4) | RUNNING | 01/12 05:05Z
+E2-N16-U2-FIX (fix RV-E2-48 FAIL N16 unit 2, 7 items) | review/e2-n16-cards-u2 (from rv 7c75e89e) | session_01DgYSWnG68w5aZ7T5ojL2XG (opus, Foreman E2 c6) | RUNNING | 01/12 05:31Z
