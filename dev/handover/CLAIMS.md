@@ -1074,7 +1074,7 @@ F-QC2 (standing QC + reviewer review/f-gate-log fd09cfc1) | reports/F-QC2.md | s
 RV-E2-36 (re-reviewer review/e2-night-flow 66b2cbab) | reports/e2-night-flow-rv2-e2.md | session_01DgYSWkfxXsQSpWwwFyVHrh (opus, Foreman E2 c4) | RUNNING | 30/11 22:45Z
 B-KIT-ROWS-8 (B kit keeper, HANDOVER r9; §101 flip back words) | review/kit-* | session_01N1tNP5iVAQURiNqJAQsCfW (opus, FOREMAN B c4) | RUNNING | 30/11 22:46Z
 RV-D-6 (reviewer review/ev-talk-2 b1fa99df, delta after RV-D-4 FAIL + K-TALK-LOG-Z) | reports/ev-talk-2-rv6.md | session_01964izCFmkTp1TTcJ8nroTP (opus, Foreman D c2) | RUNNING | 30/11 22:50Z
-RV-E2-37 (reviewer review/e2-parity-fix 9281bfb7, bundle-2 law-1 side patch) | reports/e2-parity-fix-rv-e2.md | session_01DgYSWmZnUPC4iJ9Pd29vqF (opus, Foreman E2 c5) | RUNNING | 30/11 22:50Z
+RV-E2-37 (reviewer review/e2-parity-fix 9281bfb7, bundle-2 law-1 side patch) | reports/e2-parity-fix-rv-e2.md | session_01DgYSWmZnUPC4iJ9Pd29vqF (opus, Foreman E2 c5) | DONE FAIL (archived) | 30/11 22:50Z
 D-CHAIN-3 (fix RV-D-5 FAIL 1–2 + plot tap test: one pick face=tap, Đức in Tốn, Kèm shown, locked Nhờ bề trên Được) | review/d-chain-r2 (base 5ac8c29f) | session_01964izGC2teijU4or6EyXL8 (opus, Foreman D c2) | RUNNING | 30/11 22:52Z
 RV-E2-38 (re-reviewer review/e2-ht-seeks 89a29cfc7) | reports/e2-ht-seeks-rv2-e2.md | session_01DgYSWpYviESiFkVUxYPsdP (opus, Foreman E2 c5) | DONE FAIL; rv base 056b3087 (archived) | 30/11 23:01Z
 RV-E2-39 (reviewer review/e-n15-phuc a7e94447, robot ≥60/arm) | reports/e-n15-phuc-rv-e2.md | session_01DgYSWnN16PoHNxJqLKw548 (opus, Foreman E2 c5) | RUNNING | 30/11 23:12Z
@@ -1094,3 +1094,4 @@ E2-N16-U2-2 (successor of E2-N16-BUILD: finish N16 unit 2 = 7 cards + RV-E2-41 l
 B-CHAIN-2 (Đổi người change-mode: current companion busy/not pre-selected → can't keep pick; whole picker family) | review/b-chain-keep | session_01N1tNP3udLMSU2teN5VK9gE (opus, FOREMAN B c4) | RUNNING | 01/12 00:49Z
 E2-HT-SEEKS-3 (fix RV-E2-38 blocking: htsHearCard shown≠applied + rival two-way cut; law-11 scan) | review/e2-ht-seeks (base e2-ht-seeks-rv2-e2 056b3087) | session_01DgYSWna5cFSYxuMRJABz1t (opus, Foreman E2 c5) | RUNNING | 01/12 00:50Z
 RV-E2-42 (re-reviewer r3 review/e2-home-guest e274c883, strict runtime probes) | reports/e2-home-guest-rv3-e2.md | session_01DgYSWkmTRPpjfzMVnzaqAh (opus, Foreman E2 c5) | RUNNING | 01/12 00:55Z
+E2-PARITY-FIX-2 (fix RV-E2-37 FAIL: one Cầu con deed for her+NPC, one Cầu tự gate; + bundle-2 base rows up drop ×2 / hh Thăng phẩm / maid:beside at source) | review/e2-parity-fix (on le1-bundle-2 1086961a+) | session_01DgYSWkpvnFTcwcApscLQa6 (opus, Foreman E2 c5) | RUNNING | 01/12 01:04Z
