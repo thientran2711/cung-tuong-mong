@@ -22,7 +22,12 @@ function lifeLog(){const p=store.get("cung-luanhoi")||[];return p}
    the end card «Phẩm cao nhất», Sổ luân hồi (cung-luanhoi / cung-kiep), the Bảng xếp hạng life (jrank), the abandoned-life line (jkiep), the HUD / portrait word
    of a tú nữ (jselxsc). rankStage(s): "home" = still at home (kc / kc2 prelude, never entered) · "tunu" = a tú nữ whose selection is not settled (the 3 days,
    the one-card selection before its answer, ban hoa = sent home) · "srv" = a cung nữ who never rose · "rank" = she holds a consort rank. */
-function rankStage(s){s=s||(typeof S!=="undefined"?S:null);if(!s)return"";if(s.kc&&!s.kc.inPal)return"home";if(s.srv&&!s.srv.risen)return"srv";
+/* E2-TUNU-ENTRY B4 (law 3 shown = applied, law 11): a fresh life still on her identity card (NLP, before «Nhận thân phận») whose road is «Vào cung ngay»
+   and whose origin meets the tú nữ selection (not a cung nữ, not a hòa thân princess) IS a tú nữ — the header said RANKS[S.rank] («Đáp ứng») and the
+   card promised that rank, then she woke as «Tú nữ» and had to pass the tuyển chọn (OD 23/11 ~22:53Z: the rank is known only at the sắc phong). */
+function rankPreTunu(s){try{return !!(s&&typeof S!=="undefined"&&s===S&&typeof NLP!=="undefined"&&NLP&&!s.selx&&!s.kc&&!s.srv&&s.origin&&s.origin.k!=="cnv"
+ &&!(typeof selxHoaThan==="function"&&selxHoaThan(s.origin.k))&&(typeof kcPick!=="function"||kcPick()!=="nha"||!(typeof kcOk==="function"&&kcOk(s.origin.k))))}catch(e){return false}}
+function rankStage(s){s=s||(typeof S!=="undefined"?S:null);if(!s)return"";if(rankPreTunu(s))return"tunu";if(s.kc&&!s.kc.inPal)return"home";if(s.srv&&!s.srv.risen)return"srv";
  const X=s.selx,Z=s.selx2;if(X&&Z&&!(s.origin&&s.origin.k==="cnv")&&!Z.done&&(Z.ban||Z.days||!(X.kept===true||(X.done&&X.tier!=null))))return"tunu";return"rank"}
 function rankHeld(s){return rankStage(s)==="rank"}
 /* {r: RANKS index held (-1 = none), n: the word}; a maid shows the highest maid post she held (S.srv.rk / the board trail S.rk.sr, SRK.maid) */

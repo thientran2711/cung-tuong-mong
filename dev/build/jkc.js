@@ -92,17 +92,25 @@ function kcFreeFid(role,pref){const U=new Set(figUsed());const ch=(typeof BAL!==
 
 /* ---------- start: the identity card choice, then the home life ---------- */
 function kcPick(){return (S&&S.kcPick)||"cung"}
+/* E2-TUNU-ENTRY B4: the ranks the selection can really give her (selxRank: origin −1 / same / +1, clamped; a princess's +1 needs Sắc) in words, low → high */
+function kcSelRanks(){try{if(typeof selxRank!=="function")return[];const o={k:S.origin.k,r0:S.origin.r||0};const L=[-1,0,1].map(st=>selxRank({sac:st>0?BAL.selx.hoaThanSac:0},st,o));
+ return [...new Set(L)].sort((a,b)=>a-b).map(r=>RANKS[r].n)}catch(e){return[]}}
+function kcSelPromise(){const L=kcSelRanks();const w=L.length?L.join(" hay "):RANKS[(S.origin&&S.origin.r)||0].n;
+ if(typeof selxHoaThan==="function"&&selxHoaThan(S.origin.k))return{t:`sang Đại Hy ngay; lễ ra mắt định ngươi được phong ${w}`,k:""};
+ return{t:`vào cung ngay làm tú nữ; qua ba ngày tuyển chọn thì được phong ${w}`,k:typeof selxLossW==="function"?selxLossW():""}}
 function kcPathHTML(){const k=kcPick();const lock=!!window.__kcO;const r0=RANKS[(S.origin&&S.origin.r)||0].n;
  /* OB-KIEP (owner 25/11 ~22:40Z «đọc khó hiểu quá ... câu nào mình nói nó cũng hiểu»): every item is ONE plain sentence (no «,» inside an item: the
     kit splits a value at «;» and «,»); a loss / risk never sits under «thành» (the fallen house of a tội thần was shown as a gain); «Phúc duyên khi qua
     tuyển tú» says what it gives. The kit shows a long list one item per line (KIT §6.6). */
- const r1=(S.origin&&S.origin.r)?`được phong tối đa tới ${r0} (định ở kỳ tuyển chọn)`:`được phong ${r0}`;
+ /* E2-TUNU-ENTRY B4 (law 3 shown = applied; OD 23/11 ~22:53Z + ~23:25Z): «Vào cung ngay» = she enters as a TÚ NỮ, meets the three selection days, and only
+    the sắc phong gives her rank: origin −1 / same / +1 (cap BAL.selx.cap, jselx selxRank, ONE CORE) — or ban hoa (the life ends). Was «được phong Đáp ứng». */
+ const r1=kcSelPromise();
  const fall=!!(S.origin&&S.origin.k==="td"&&kcLore());
  const G=["hai năm ở nhà học tài nghệ để nâng Tư chất",fall?"một tỳ nữ hồi môn một lòng theo hầu":"hồi môn cùng một tỳ nữ hồi môn một lòng theo hầu",fall?"thế lực nhà cha đỡ lưng những năm còn ở nhà":"thế lực nhà cha đỡ lưng",
   "biết trước tin tức về các phi tần trong cung","qua tuyển tú có thể được phong tới Quý nhân","có thể gặp thanh mai trúc mã và mở ra những kết cục hiếm ngoài cung",
   "qua mỗi vòng tuyển tú được thêm Phúc duyên","vào cung mang theo hành trang những năm ở nhà (Danh, Tư chất, người đã biết)"];
  const B=["muộn hai năm mới vào cung (khi đã hai mươi tuổi)"].concat(fall?["nhà cha sụp đổ đúng ngày ngươi vào cung (hồi môn bị tịch thu)"]:[]);
- const O=[["cung","Vào cung ngay",`thành: vào cung ngay; ${r1}; có thêm khoảng hai năm trong cung để thăng phẩm · hỏng: không có hồi môn; không biết trước gì về các phi tần; không có cơ duyên ngoài cung`],
+ const O=[["cung","Vào cung ngay",`thành: ${r1.t}; có thêm khoảng hai năm trong cung để thăng phẩm · hỏng: không có hồi môn; không biết trước gì về các phi tần; không có cơ duyên ngoài cung${r1.k?` · kèm: ${r1.k}`:""}`],
   ["nha","Ở nhà chờ tuyển tú",`thành: ${G.join("; ")} · hỏng: ${B.join("; ")} · kèm: có thể bị trả thẻ bài (trượt tuyển tú) hay bị ép gả; kế mẫu và thứ muội có thể ngáng chân; có thể mất mạng khi còn ở nhà`]];
  return `<div class="kpsec kkcp"><h4 class="kpst">${typeof kitGloss==="function"?kitGloss("Con đường"):"Con đường"}</h4><div class="opts kcpo">`+
   O.map(([x,n,l])=>`<button type="button" class="opt${x===k?" ksel":""}" data-kcp="${x}" aria-pressed="${x===k}"${lock?" disabled":""}>${n}<small>${l}</small></button>`).join("")+`</div></div>`}

@@ -171,7 +171,7 @@ function selxMapGo(part){const Z=S.selx2;if(!Z||!selxDaysOn())return;window.__kp
 /* the free card: «Ra Dư đồ» in place of the «Sang …» rows (days 1–2) */
 (function(){if(typeof selxFree!=="function")return;const f0=selxFree;selxFree=function(){const r=f0.apply(this,arguments);try{const m=Q[0];const Z=S.selx2;
   if(m&&m.pid==="selxD"&&m.opts&&Z.days!==3&&!window.__bot){const nm=[...BAL.selx.lodge.so,BAL.selx.lodge.sanh].map(x=>`Sang ${x[1]}`);const i=m.opts.findIndex(o=>nm.includes(o.n));
-   m.opts=m.opts.filter(o=>!nm.includes(o.n));if(i>=0)m.opts.splice(i,0,selxO("Ra Dư đồ",()=>selxMapOpen(),{selxMap:1}))}}catch(e){console.error(e)}return r}})();
+   m.opts=m.opts.filter(o=>!nm.includes(o.n));if(i>=0)m.opts.splice(i,0,selxO("Ra Dư đồ",()=>selxMapOpen(),{selxMap:1,nav:1,x:`tốn: không · được: xem ai đang ở sở nào và đi sang đó (mỗi lần đi ${BAL.walk.near} khắc)`/* E2-TUNU-ENTRY B10 (law 3 + KIT §6.2m, as jopic «Xem Dư đồ»): a way out names what it opens, never «Được: chọn rồi xem kết quả ở bước sau» */}))}}catch(e){console.error(e)}return r}})();
 /* «Ra Dư đồ» is a way out of the card, not a deed: no result card, no log line (the chooseM path would show «Ra Dư đồ — không đổi gì») */
 function selxMapOpen(){/* her free card stays first in Q, marked; showModal hides it while the map is up (MAIN 121) */
  const m=Q[0];if(m&&m.pid==="selxD")m.selxMapUp=1;try{tab="go"}catch(e){}window.__kpm={slot:SELX_DTV,k:"dtv"};try{showModal();render()}catch(e){}}

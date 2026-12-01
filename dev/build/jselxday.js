@@ -110,8 +110,14 @@ function selxFree(){const Z=S.selx2;if(selxEvening())return selxEve();const H=se
  if(Z.days===1)selxAskOpts(o,()=>selxFree());
  /* PLAYSTOP-DAYQ (E-FS2 19:50Z, law 3): at full Sức the rest gives nothing — dimmed with its reason (kit Cần row), never a ticked card that does nothing */
  o.push(kitOffIf(selxO("Nghỉ một lát",()=>{const b=rsnap();selxSpend(T);S.suc=cl((S.suc||0)+BAL.selx.rest,0,sucCap(S));selxRes("Nghỉ",b,"Ngươi ngả lưng một lát, sức hồi lại.");selxFree()},{x:selxX(T,`Sức +${BAL.selx.rest}`)}),(S.suc||0)<sucCap(S),"Sức đã đầy","khi Sức hao bớt"));
- o.push(selxO("Ngồi yên chờ tới tối",()=>{Z.kh=Math.min(Z.kh,BAL.time.khac);selxFree()},{x:selxX(0,"tới ngay buổi tối, không phải chờ")}));
- selxCard(selxSo(Z.at),`<p>${H.length?`Ở ${selxSo(Z.at)} lúc này có ${selxNmL(H)}.`:`${selxSo(Z.at)} vắng người.`}</p>`,o,selxMaMa())}
+ o.push(selxO("Ngồi yên chờ tới tối",()=>{Z.kh=Math.min(Z.kh,BAL.time.khac);selxFree()},{x:selxX(Math.max(0,Z.kh-BAL.time.khac)/* E2-TUNU-ENTRY (law 3, shown = applied): the khắc it really lets pass, was «Tốn: không» */,"tới ngay buổi tối, không phải chờ")}));
+ /* E2-TUNU-ENTRY B15 (law 6b real people, law 3 shown = applied): the card names ONLY who really stands here and the kit event stage (KIT §32.2 m.stage) draws
+    them — the ma ma speaks only where she is (Tiền sảnh; she was the speaker in every sở though she never stands there), the girls of this part after her.
+    The kit stage draws at most two figures (kitStagePeople): a third and more = KIT REQUEST «event-stage crowd» (dev/kit/KIT_REQUESTS.md). */
+ const ma=Z.at===BAL.selx.lodge.sanh[0]?(()=>{try{return elderBy("gt")||null}catch(e){return null}})():null;
+ const who=[...(ma?["Giáo tập ma ma"]:[]),...(H.length?[selxNmL(H)]:[])];
+ const m=selxCard(selxSo(Z.at),`<p>${who.length?`Ở ${selxSo(Z.at)} lúc này có ${who.join(" và ")}.`:`${selxSo(Z.at)} vắng người.`}</p>`,o,ma?selxMaMa():null);
+ try{m.stage=[...(ma?[ma]:[]),...H.filter(v=>selxMet(v)),...H.filter(v=>!selxMet(v))]}catch(e){}}
 /* greeting = the existing two-way rule (jgreet greetName: a face always, a name only if her nết and birth let her give it) */
 function selxGreet(v){const Z=S.selx2;Z.met=Z.met||{};Z.met[v.id]=1;let line="";try{const G=greetName(S,v);line=G&&G.line||""}catch(e){}try{k61Know(v,"Làm quen ở "+BAL.selx.lodge.n,true,2)}catch(e){}/* she learnt the name (selxNm prints it from here on): j61 stage 2, else its prose mask turned the printed name into «<rank> ???» */
  try{kitKnow({text:`Ngươi biết mặt ${k61Named(v)?v.name:"một tú nữ"}`,key:"selx:met:"+v.id})}catch(e){}if(line)try{log(line)}catch(e){}}
@@ -209,17 +215,28 @@ function selxAskTell(k,lvl){const Z=S.selx2;const ry=selxRoyals().find(x=>x[0]==
  if(lvl>=1&&tr.length){Z.know[kk]=1;out.push(lvl>=2?`Ma ma kể: ${nm} trọng chữ ${tr.join(" và chữ ")}.`:`Ma ma chỉ nói một ý: ${nm} trọng chữ ${tr[0]}.`)}
  if(lvl>=2){Z.knowT[kk]=1;let hk="normal";try{hk=toilHostKind(tok==="th"?"th":tok===S.emp?"emp":tok)}catch(e){}const w=(typeof TOIL_HK==="object"&&TOIL_HK[hk])||"";
   out.push(w?`Ma ma dặn: ${nm} ${w}, ăn vận cho hợp.`:`Ma ma dặn: ${nm} không khắt khe y phục, chỉ cần đúng phép.`)}return out}
-function selxAskOpts(o,back){const Z=S.selx2;if(Z.days>2)return;const L=selxRoyals().filter(x=>!(Z.know||{})[x[0]]||!(Z.knowT||{})[x[0]]);if(!L.length)return;
- o.push(selxO("Dò hỏi ma ma về các vị chí tôn",()=>selxAsk(back)))}
-function selxAsk(back){const Z=S.selx2;const A=BAL.selx.ask;const L=selxRoyals().filter(x=>!(Z.know||{})[x[0]]||!(Z.knowT||{})[x[0]]);const o=[];
- for(const [k,nm] of L){o.push(selxO(`Hỏi về ${nm}`,()=>selxAskHow(k,nm,back)))}o.push(selxO("Thôi, không hỏi nữa",()=>back()));
- selxCard("Dò hỏi ma ma",`<p>Giáo tập ma ma ở trong cung đã lâu, biết rõ tính các vị chí tôn. Ngươi muốn hỏi về vị nào?</p>`,o,selxMaMa())}
-function selxAskHow(k,nm,back){const Z=S.selx2;const A=BAL.selx.ask;const T=BAL.time.cost.talk;const o=[];
- const done=(mode,lvl,txt)=>{const b=rsnap();const know=selxAskTell(k,lvl);Z.asked=(Z.asked||0)+1;selxRes("Dò hỏi ma ma",b,lvl?txt:"Ma ma lắc đầu: «Chuyện bề trên, nô tì không dám nói bừa.»",know);back()};
- if((S.bac||0)>=A.bac)o.push(selxO("Dúi bạc vào tay ma ma",()=>{S.bac=Math.max(0,(S.bac||0)-A.bac);selxSpend(T);done("bac",2,"Ma ma cất bạc vào tay áo, ghé tai nói nhỏ.")},{x:`${T} khắc · Bạc -${A.bac} · thành: ma ma kể đủ ${nm} ưa gì, trọng gì`}));
- o.push(selxO("Giúp ma ma việc vặt cho bà vui lòng rồi mới hỏi",()=>{selxSpend(A.pleaseK);Z.ma=(Z.ma||0)+A.maPlease;done("please",selxAskLvl("please",Z.ma),"Ma ma vui lòng, kể cho ngươi nghe.")},{x:selxX(A.pleaseK,"ma ma vui lòng ngươi; bà kể nhiều hay ít tùy lòng bà")}));
- o.push(selxO("Cứ hỏi thẳng",()=>{selxSpend(T);done("ask",selxAskLvl("ask",Z.ma||0),"Ma ma ngẫm một lúc rồi đáp.")},{x:selxX(T,"ma ma đáp tùy tính bà: kể đủ, nói một ý, hoặc lắc đầu")}));
- selxCard("Dò hỏi ma ma",`<p>Ngươi muốn biết ${nm} ưa gì, trọng gì.</p>`,o,selxMaMa())}
+/* E2-TUNU-ENTRY B11 (law 2 NO MULTI-STEP CHAINS, owner 30/11 ~08:05Z; ONE BUTTON MANY REAL RESULTS, OD 27/11 ~01:12Z + E-COMMON owner row 30/11 ~02:40Z):
+   «Dò hỏi ma ma» = ONE door + ONE flat set Nhẹ · Vừa · Nặng (was 3 steps: door → pick a royal → pick a way). The game picks the royal MOST USEFUL to her
+   now (selxAskPick: the one she knows least of; Thái hậu then Hoàng hậu first — their chữ trọng is what the đối đáp / hành xử tests read — then Hoàng
+   thượng); the tier bounds what the ma ma can tell; the result names the royal and what was learnt (law 3). B10 (law 3): the door names its real gain. */
+function selxAskPick(){const Z=S.selx2;const K=Z.know||{},KT=Z.knowT||{};const n=x=>(K[x[0]]?1:0)+(KT[x[0]]?1:0);const pri={T:0,H:1,E:2};
+ return selxRoyals().filter(x=>n(x)<2).sort((a,b)=>n(a)-n(b)||(pri[a[0]]-pri[b[0]]))[0]||null}
+/* does level lvl teach her something NEW about royal k (level 1 = one chữ trọng, level 2 = both + the dress taste) */
+function selxAskNew(k,lvl){const Z=S.selx2;const K=Z.know||{},KT=Z.knowT||{};return lvl>=2?!K[k]||!KT[k]:lvl>=1?!K[k]:false}
+function selxAskOpts(o,back){const Z=S.selx2;if(Z.days>2)return;const ry=selxAskPick();if(!ry)return;
+ /* the door only opens the Nhẹ · Vừa · Nặng card: KIT §6.2m nav (no «không được gì» result card of its own) that still names what the set gives (law 3) */
+ o.push(selxO("Dò hỏi ma ma về các vị chí tôn",()=>selxAsk(back),{nav:1,x:`tốn: ${BAL.time.cost.talk} khắc trở lên · được: biết ${ry[1]} ưa gì, trọng gì (ma ma kể nhiều hay ít tùy cách hỏi)`}))}
+function selxAsk(back){const Z=S.selx2;const A=BAL.selx.ask;const T=BAL.time.cost.talk;const ry=selxAskPick();if(!ry)return back();const [k,nm]=ry;
+ const done=(lvl,txt,b)=>{const know=selxAskTell(k,lvl);Z.asked=(Z.asked||0)+1;selxRes("Dò hỏi ma ma",b,lvl?txt:`Ma ma lắc đầu: «Chuyện bề trên, nô tì không dám nói bừa.» Ngươi chưa biết thêm gì về ${nm}.`,know);back()};
+ /* law 3 (clear before the tap): the level each tier gives is FIXED now (selxAskLvl: the ma ma's nết + her regard) — so each face prints the very thing
+    she will learn (no odds word: nothing is rolled); a tier that would teach her nothing new is dimmed with its reason (no cost-only option) */
+ const tell=l=>l>=2?`ma ma kể đủ ${nm} ưa gì, trọng gì`:`ma ma nói một ý: ${nm} trọng chữ gì`;
+ const lA=selxAskLvl("ask",Z.ma||0),lP=selxAskLvl("please",(Z.ma||0)+A.maPlease);const why="ma ma kín miệng, cách này không hỏi ra điều mới";
+ const o=[kitOffIf(selxO("Hỏi thẳng ma ma · nhẹ",()=>{const b=rsnap();selxSpend(T);done(selxAskLvl("ask",Z.ma||0),"Ma ma ngẫm một lúc rồi đáp.",b)},{x:selxX(T,tell(lA))}),selxAskNew(k,lA),why,"khi ma ma ưa ngươi hơn"),
+  /* vừa always gains the ma ma's regard (a real gain, it lifts every later ask / lesson): never dimmed, its face says whether she also tells */
+  selxO("Giúp ma ma việc vặt rồi hỏi · vừa",()=>{const b=rsnap();selxSpend(A.pleaseK);Z.ma=(Z.ma||0)+A.maPlease;done(selxAskLvl("please",Z.ma),"Ma ma vui lòng, kể cho ngươi nghe.",b)},{x:selxX(A.pleaseK,`ma ma vui lòng ngươi; ${selxAskNew(k,lP)?tell(lP):`bà chưa chịu kể thêm về ${nm}`}`)}),
+  kitOffIf(selxO("Dúi bạc vào tay ma ma · nặng",()=>{const b=rsnap();S.bac=Math.max(0,(S.bac||0)-A.bac);selxSpend(T);done(2,"Ma ma cất bạc vào tay áo, ghé tai nói nhỏ.",b)},{x:`${T} khắc · Bạc -${A.bac} · thành: ${tell(2)}`}),(S.bac||0)>=A.bac,`thiếu ${Math.max(0,A.bac-(S.bac||0))} bạc (cần ${A.bac}, có ${Math.max(0,S.bac||0)})`,"khi đủ bạc")];
+ selxCard("Dò hỏi ma ma",`<p>Giáo tập ma ma ở trong cung đã lâu, biết rõ tính các vị chí tôn. Điều ngươi cần biết nhất lúc này là <b>${nm}</b> ưa gì, trọng gì.</p>`,o,selxMaMa())}
 /* law 1: every tú nữ may ask the same ma ma on day 1 — a girl of standing pays, a girl of the pleasing nết wins her first, the others just ask (same levels) */
 function selxAskNpc(){const A=BAL.selx.ask;const RY=selxRoyals();if(!RY.length)return;for(const v of selxAll()){if(v.__kn)continue;v.__kn={};const k=RY[selxHash(v.id+":ask")%RY.length][0];const N=selxNet(v);
   const mode=(v.r0||0)>=A.npcBuyR0&&(+v.bac||0)>=A.bac?"bac":N.some(t=>A.npcPlease.includes(t))?"please":"ask";const ma=(v.__ma||0)+(mode==="please"?A.maPlease:0);if(mode==="please")v.__ma=ma;v.__kn[k]=selxAskLvl(mode,ma);
