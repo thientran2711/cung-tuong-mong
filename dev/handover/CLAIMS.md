@@ -1203,3 +1203,4 @@ STORY-SPINE-G (RV-D-24 FAIL 1: jss night road vs E2 night-flow flat set; emtap n
 RV-D-27 (review review/d-play-a 62df2fe7) | reports/d-play-a-rv27.md | session_01964izCCfyWskzBNBLiP5ni (opus, Foreman D c5) | RUNNING | 01/12 17:18Z
 RV-D-28 (review review/ev-face-rescan-d b87bb1af) | reports/ev-face-rescan-d-rv28.md | session_01964izG4QzrcYq77RRapn1V (opus, Foreman D c5) | RUNNING | 01/12 17:20Z
 EV-FACE-RESCAN-5 (NPC twin route strike pays Sức, one nb70 fn, law 1; -4 handed over) | review/ev-face-rescan-e | session_01964izCwSTSEMipyJeevuJE (opus, Foreman D c5) | RUNNING | 01/12 17:21Z
+EV-FACE-B-FIX (RV-D-25 FAIL 2: oán on the tell piece + whole «refused servant tells her master» family; one chain with rv23 be480ae9) | review/ev-face-rescan-b 20feca88 | session_01964izDWRahQ4UdJTTWarmL (opus, Foreman D c5) | READY FOR REVIEW | 01/12 17:21Z
