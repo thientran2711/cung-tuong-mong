@@ -53,3 +53,16 @@ Merged on LIVE 59bfd421 (local review/kit-ton-rel-rv8 0ba8cc11; only built files
 quickcheck.sh --runs 7 on 0ba8cc11 vs LIVE 59bfd421 (alone): QUICKCHECK PASS · CORE GATES PASS (18 hooks, 1727 s) · open 2507 ms · old save ok · render 289/261, tab 502/472, buổi 2120/2065, tasks>200 32/32.
 Laws: 3 (what she pays is clear before the tap) · OD L2678 Tốn exact · 7 (VANPHONG relation form) · 11 (c · fx · ton · «tốn:» relation family) · 4 (prints the option's own number).
 ### VERDICT: ★ PASS — LAND READY review/kit-ton-rel c6444161 (my merge on LIVE 59bfd421 = review/kit-ton-rel-rv8 0ba8cc11; touches a different jk2b function from kit-hint-all → union = CHANGE.txt + built files only).
+
+## REVIEW 21 — review/b-chain-keep 1087ccdfbe + review/b-chain-rest a66fa667d2 (B-CHAIN-2 → author now B-CHAIN-3 session_01N1tNP67xoEUaqZcHY2C5Db)
+PRIORITY #1: b-chain-rvb6 91d48eb3 (CA-B1..B4 + K-SANG-NAY) = ★ PASS by B-RV-6 REVIEW 5 → I review only the keep fix (63600524 j95sWithMe) and the rest unit (a66fa667 j95sEntSettle + jptime ptRunner/ptRestOK).
+Merged on LIVE cda4109c: review/b-chain-rest-rv8 8fea0487 — REAL conflict in dev/build/assemble.py (LIVE added jnotefix.js; branch adds jsangnay.js) → union = LIVE list + jsangnay.js before jktop.js (author's own rule), rebuilt. Reuse it.
+| check (file:// build of 8fea0487) | result |
+|---|---|
+| b-chain-keep · b-chain-rest · ca1 · ca2 · ca3 · one-core-guard | all PASS |
+| b-chain-ca4 | run 1 FAIL «A 30 days solo: «Ban cung» shown 2× (want 1)» (2 tests in parallel) · run 2 alone PASS |
+Keep fix (j95sWithMe): the one walking with her now counts as free + pre-selected in «Đổi người», same rule as the NPC retinue j95sPick prev → sound (law 1 two-way, law 3).
+### VERDICT rest a66fa667: FAIL 1 (+ 1 check) → B-CHAIN-3
+1. jptime ptRunner new fallback «the others of her people by thiện cảm» (`(S.staff||[]).filter(s=>!s.out&&!s.spyFor&&s.sid!=null&&ok(s)).sort(loyal)`) sends a servant WITHOUT the trust gate: bestSent (jtin.js:15) only takes staff with tinOf(s) ≥ BAL.tinLv.send (40, «the Chủ tin a servant needs before her mistress sends her on a secret errand»), and ptNoSentWhy tells her «none trusted enough to send». Now when the trusted runner is resting, an untrusted servant (Chủ tin < 40) is sent → a BAL rule silently bypassed (law 4 one core, law 6 real people: an untrusted maid runs her errands). Fix: the fallback is the NEXT eligible of bestSent's own list (same tin ≥ BAL.tinLv.send filter, same score), then the maid; when none, the existing ptNoSentWhy reason. Add a test row: trusted runner resting + only untrusted others free → no send, the «not trusted enough» reason.
+2. CHECK b-chain-ca4 «Ban cung shown 2× in 30 days» (1 of 2 runs): say whether it is a test-life draw or a real double notice (a real double = law 3 fault in K-SANG-NAY / CA-B4).
+keep 1087ccdf: unit PASS; qc on LIVE next (alone, so it can land before rest).
