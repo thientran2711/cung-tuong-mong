@@ -429,3 +429,37 @@ Recipe (rv26) rebuilt: hasTouch, serviceWorkers block, CDN stubbed (also tried 1
 - R4 / R1 roads also take «Đức −2 vì mua chuộc / dọa người hầu của …» (jsvt BẤT KÍNH covert act, only when the master was not greeted this buổi): not on the Mua chuộc / Dọa tố Tốn (law 3, Tốn exact; jsvt / jcover family → EV-FACE-C kind).
 - pvOanSet rounds each chunk before the pace (same ±1 kind, several oanAdd per case) — not touched; pvOan non-own callers still skip the incident fold / daily cap (they print the full step; «có thể» faces).
 - tmFear «kẻ đi đưa lời sợ liên lụy»: words only (seen by the previous fixer, unchanged).
+
+---
+# §EV-FACE-RESCAN-5 RESULT (worker session_01964izCwSTSEMipyJeevuJE, FOREMAN D) — review/ev-face-rescan-e bccd3ecd (stacked on -d b87bb1af; -d untouched)
+PRIORITY #1 CHECK: OD law 1 (two-way) + law 2 (bạc twin) + law 3 + law 4 + law 11 | main 269f21d2 (LIVE, unchanged) | review/*: reused j70 S.nb70 / nbLend70 / nbRun70 / nbWire70 (-d), j70c j70Tier / j70TwSuc, jstory twinSuc, jecon actBac, jtamco econRoadNpc, act-audit LIB (real taps); did NOT edit -d b87bb1af (RV-D-28) | claims: CLAIMS row.
+KIT CHECK: no kit part added or changed (jk* / j19 / j63 untouched); the only player-visible text is her existing log line «Không dùng bạc: ngươi bỏ sức thay N bạc (Sức -s).» and the kit's own result card. dev/kit/KIT_CHECKLIST.md. kit-std-scan REPORT_ONLY Fold + iPad: branch PASS = LIVE PASS (0 findings both).
+LUẬT KIT TRƯỚC: «[OD:L491] LUẬT KIT TRƯỚC (KIT-FIRST RULE, restated, priority #1): EVERY place showing info (chips, stat rows, relations, cards…) across the game must come from the standard kit. Workers must NOT write/draw their own style. No kit yet → worker stops, reports to the coordinator → build the shared kit component, record it on the kit page (KIT.md + kit sample page) → only then workers use it.» — no kit part needed; nothing drawn.
+
+## Before / after (one flow for her and NPCs, law 1 + 4; whole family, law 11)
+| item | before (-d b87bb1af / LIVE) | after (branch) |
+|---|---|---|
+| NPC «…, không dùng bạc» plot (newPlot70 p.nb) at the strike | exec70 → mindRun → ACT f paid the act's jecon Bạc; ACT ok needed a.bac ≥ price → a poor NPC's plot ended «miss» (probe: Bạc 0 → miss ×40; Bạc 999 → Bạc −22…−59, Sức 0) | exec70 → `nbSet70` marks the ACTOR (her S.nb70, an NPC a.__nb70) BEFORE okAct70; `nbOf70(a)` read by the ONE nbLend70 / nbRun70: price lent to the check + the run, taken back, paid as Sức = twinSuc(paid, rank at the strike, route tier); Bạc never moves; mark cleared in finally |
+| her twin with an EMPTY purse | okAct70 ran before her mark → «miss» (-d gate only tested a full purse) | strikes; Sức = face «Sức -s khi ra tay» |
+| route tier at the strike | -d `try{tier70(...)}` — tier70 is closure-local in j70c → ReferenceError caught → tier 0 always (Sức ≠ face tier) | `j70Tier(r).t` (j70c's exported reader) |
+| acts wired for the twin | nbWire70 wrapped OWN70 only → bribe / huydung (M70 acts with bạc routes) paid Bạc on a twin strike (hers too) | every M70 act + OWN70 |
+| NPC road during a twin strike | jtamco econRoadNpc saw the lent price → bought the «hire» road with bạc (−10…−30) | sees an empty purse while the twin act runs (NB_RUN70); the Tâm cơ road stays |
+| rank for the twin Sức | read after the act (an act that demotes changed the band) | the rank held when the act starts (= the face) |
+
+## Gate + mutation (dev/test/scheme-bac-face.js extended, same file)
+- (H) her twin, empty purse: strike, Bạc 0, Sức taken by the twin = face «Sức -s khi ra tay». (N) NPC twin plots (every M70 bạc route, NPC Bạc 0 and 999, the act's own rolls; harness holds off only the j95 motive gate and the jptime errand so the strike runs now; a fresh life when the cast thins): Bạc unchanged, no mark left, never «miss» where a full purse would strike, twin Sức ≤ twinSuc(price, rank, tier), ≥ 6 full payments.
+- **LIVE 269f21d2 FAIL 513 · -d b87bb1af FAIL 40 (NPC rows + her empty-purse «miss») · branch PASS ×4** (409 face rows, 0 wrong; ~70 NPC twin rows).
+- mutation (nbSet70 marks her only): **FAIL 33** (38 NPC rows) → restored PASS.
+- one-core-guard PASS (inline 2607 ≤ 3592, fails 0) · oldsave-r1 LIVE→branch RESULT 16/16 · kit-std-scan REPORT_ONLY Fold+iPad branch PASS = LIVE PASS · 0 page errors · 0 deletions · diff vs -d: 2 files +51/−10 (j70.js, the test). index.html / sw.js / assets.json NOT committed (offline build, CDN stubbed).
+
+## Real touch taps (hasTouch, CDN stubbed, act-audit LIB + HIDE; scratch /home/user/wt/efr5-out/realtap.js + shots, not in git / CDN; looked at every shot)
+| device | taps | result |
+|---|---|---|
+| Fold 755x1000 | Bạc 0 · «Bày mưu» card → plaque «Bày mưu: …, không dùng bạc» (Tốn Sức 16) + ✓ → «Thời cơ ra tay» card → «Hạ độc vào điểm tâm …» + ✓ | Sức 80→64 at the route; strike: result card «MẤT Sức −16 · không dùng bạc, Đức −10 · thời cơ ra tay», header Bạc 0, log «Không dùng bạc: ngươi bỏ sức thay 24 bạc (Sức -16).» (LIVE / -d: «miss», nothing happens) |
+| iPad 1180x820 | same | same: «MẤT Sức −16 · không dùng bạc», Bạc 0, log «… thay 22 bạc (Sức -16).» |
+| both | other runs | real outcomes seen: the bought maid refuses at the route («refused»), her own maid begs off at the strike (act not run → no Sức) |
+NPC strikes are not tappable (an NPC's own turn); covered by gate (N).
+
+## Seen, not changed (for the foreman)
+1. «Thời cơ ra tay» strike plaque (j70 optsWhen70) prints Tốn «không» while the tap takes the act's price (Bạc P, or Sức s on a twin) — law 3 at the tap. The exact number needs a display-only Tốn piece (option c is applied by the tap → double pay): = K-TON-LATER, being built by B-KIT-PK (review/kit-plaque-kem). Also her route plaque lifted shows Mất cut at «…về ta +» on Fold (the «Sức -s khi ra tay» piece is the first «kèm» but not visible on the lifted plaque) — same kit piece.
+2. Harness: the «Thời cơ ra tay» card pushed right after the route ✓ sometimes stays behind the old card (timing in the scratch script only, not the game).
