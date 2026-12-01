@@ -236,3 +236,15 @@ Open: B-RV-6 verdicts (look-x2, hand-mount-lg); CDN kit-talk wipe after talk lan
    (P2) KIT.md in LB-1's review/lb1-10 has TWO «## 107» (top bar §107 + kitSangNay §107 from b-chain): renumber one (law 14) on a branch off lb1-10, fix every cross-ref, sha → LB-1 session_01N1tNP6VmxsKFvgvw4UcDCK.
    (P3, Tốn/Được row family, extend kit-ton-zero 72d7beac or a follow-up on it): «Đổi người» picker «Giữ những người này» card reads «Tốn không / Được không» — empty rows should not print (reports/b-rv-6.md REVIEW 5); X22 from B-QC: iPad hand resting/enlarged span.krl «Tốn» glued to «Bạc 20·Sức 5·1 khắc» (no gap) — check on LIVE first.
    FYI: B-RV-6 LAND READY kit-look-x2 38718450 and b-chain-rvb6 91d48eb3.
+
+## B-KIT-ROWS-9 session_01N1tNP4B7Vh7ndbssZeN3WT (depth 5, START_CTX ≈ 5 %) — r10 orders, 01/12
+PRIORITY #1 CHECK: FOREMAN_B_STATUS 00:02Z + r10 | review/kit-hud-slot2 77e9d327, review/lb1-10 8defa023, review/kit-ton-zero 72d7beac reused | OD 26/11 ~17:55Z KEEP ALL rows (L2607-2608) | claims: this seat.
+- P1 DONE ★ KIT READY K-HUD-SLOT2 review/kit-hud-slot2 140e5300 (on LIVE 2f27bb49; FF via ours-merge of 77e9d327 — force push is blocked here). Group = every kitHudSlot value: kitHudSlotV trims trailing «·», odds chip after a plain gap.
+  | check | before (77e9d327) | after (140e5300) |
+  | «·» dangling before chip / at end (kit-hud-slot2 «dot», 4 wordings × Fold+iPad) | 6/8 (every odds wording; + the trailing «·» wording) | 0/8 |
+  | one-core-guard (typed «tuần» in §32.1s2 sample) | FAIL 2 | PASS |
+  | kit-hud-slot2 / kit-hud-slot | PASS / PASS | ALL PASS / ALL PASS (Fold + iPad; shots looked at) |
+- P2 DONE review/lb1-10-kit108 9289aaa9 (child of lb1-10 8defa023): kitSangNay §107 → §108 (top bar keeps §107 = LIVE); refs moved: jsangnay header/comment/KIT_SAMPLES id, KIT_REQUESTS Built line, b-chain-ca3 header; rebuilt. Sent to LB-1.
+- P3 NO CODE: (a) «Tốn không / Được không» on the «Đổi người» go card — owner canon OD 26/11 ~17:55Z (L2607-2608) KEEP ALL rows «Tốn: không», «Được: không» on every card; hiding them breaks a working owner rule (laws 16/17) → not done. B-RV-6 note 2's softer idea (the §42.2 notice go option names what it opens in Được, e.g. a kitNotice `goWhat` field filled by the data seat j95s) is a data+kit change for Foreman B to order if wanted. (b) X22 «Tốn» glued (iPad hand): kit-std-scan ONLY=hand iPad on LIVE 2f27bb49 = X22 0, on lb1-10 = X22 0 (enlarged «Theo Thái hậu» card looked: «Tốn  Bạc 20 · Sức 5 · 1 khắc» has its gap) → not reproduced; closed unless B-QC sees it again (then send the seed).
+- P4 DONE review/kit-hint-kem-title dce6c2d0 (TESTS ONLY, on LIVE 2f27bb49): kit-hint-kem = kit right (first mention of a person in a row carries her rank title .kti), test compares without .kti: LIVE FAIL 2 → 387/387 Fold, 284/284 iPad; KMUT=1 still FAIL. door-row-hint: «thiện cảm +» = real gain (Tặng quà): LIVE bad 36 (3 distinct) → 0; MUTANT=reg still bad 6.
+- Scratch: /home/user/wt/k9h (hud-slot2), k9p (lb1-10-kit108), k9L (LIVE / hint-kem-title).
