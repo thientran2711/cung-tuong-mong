@@ -13,13 +13,13 @@ This file is the real list:
 Columns: **state** is READY (PASSED, waiting to land) = LIVE-pending / RV = AT REVIEW / RUNNING = IN WORK / NOT STARTED or PARKED / WAITING SẾP. **core** = đêm / có thai / âm mưu (law 2).
 LIVE = 705128c6 (MAIN 219 pushed 01/12 15:20Z; ROLLBACK 2d997dfd). Push queue now: (1) E bundle 2 le2-bundle-2, (2) B kit-hud-slot2-fold (lb1-24 fa50ec2b).
 
-## TOTALS: 20 open jobs (was 57)
+## TOTALS: 19 open jobs (was 57)
 
 | state | jobs | of which core |
 |---|---|---|
 | LIVE-pending | 9 | 4 |
 | AT REVIEW | 0 | 0 |
-| IN WORK | 2 | 0 |
+| IN WORK | 1 | 0 |
 | NOT STARTED | 6 | 0 |
 | WAITING SẾP | 3 | 0 |
 | **total** | **20** | **4** |
@@ -51,7 +51,6 @@ Sizes of the 6 NOT STARTED / PARKED jobs: M 4 · S 2.
 | id | việc | area | seat / branch | size | core |
 |---|---|---|---|---|---|
 | W8 | Coop thin-g re-land on LIVE (step 2) | coop | RUNNING · Foreman B: B-COOP-THING-6 session_01N1tNP4uAapzXdYm6Rr5wMs, coop-thin-g-relive-r1 aaf7cb5d (LIVE merged, B-QC-3 quickcheck pending) | M | – |
-| N13 | Name tag printed over the picture in «Lời nhận xét» (OD 29/11 20:25Z), not seen on main | kit / UI | RUNNING · Foreman F: F-N13-VERIFY, F-QC2 session_01UV1SziJ5KZroPsCHkakie5 (verify on LIVE 705128c6 Fold + iPad, whole notice family; fix via kit if broken) | S | – |
 
 ## D. NOT STARTED
 
@@ -83,14 +82,14 @@ ANSWERED and closed (law 17, do not ask again; not counted above):
 
 ## 3-DAY ESTIMATE (honest, refreshed 01/12 ~15:45Z; judgement, not measured)
 
-**What is already behind us:** 37 of the old 57 rows are on main or answered (see the report f-tasks-1.md for each sha). LIVE moved 705128c6 on 01/12 14:26Z.
+**What is already behind us:** 38 of the old 57 rows are on main or answered (see the report f-tasks-1.md for each sha). LIVE moved 705128c6 on 01/12 14:26Z.
 
 **Next 72 h:**
 - READY 9: E bundle 2 (N2, N3, N17) lands first; then E bundle 3 (N15, N16); N23 only needs MAIN's upload; L4 + R6 ride lc51-b, which also gates 4 D units (N5, W9, d-chain-r2, d-focus-gm-b).
-- IN WORK 2: W8 needs the B-QC-3 quickcheck; N13 is a verify (fix only if broken).
+- IN WORK 1: W8 needs the B-QC-3 quickcheck.
 - NOT STARTED 6: R5, W9, N14 depend on lc51-b / W8 landing; N24, N25 are MAIN docs; N6 rows 4–7 need a MAIN ruling.
 - WAITING SẾP 3: N21, N22 closing depends on her pick; S3 stays on hold.
-- Expected: about 14–16 of 20 close in 3 days if lc51-b lands on day 1. Not all of them.
+- Expected: about 14–16 of 20 close in 3 days if lc51-b lands on day 1 (19 open after N13 closed). Not all of them.
 
 **Biggest risks:**
 1. lc51-b is the single gate for L4, R6, N5, W9 and two more D units (15 conflicts in 9 source files on restack). If it slips, five rows slip with it.
@@ -107,5 +106,5 @@ RULE: every job id below has exactly ONE owner account. A foreman starts ONLY id
 | FOREMAN B (kit) | R5 hc-ring (PARKED), R6 act-card/wheel7 (READY inside lc51-b), N14 coop H, W8 coop thin-g (RUNNING), KIT: Bàn bài card flip + bottom-centre ✓ + front odds bar (OD 13:05/13:10/13:15/13:40Z) = kit-flip-move-r4 c2b6dcfa (LOOK OK 15:30Z, KIT READY pending), dialogue two-box kit part (OD 14:45Z) = kit-talk-at / kit-talk-log chain (READY, gated with lc51-b), K-HUD-SLOT2-FOLD kit-hud-slot2-fold 061a24ba (READY, lb1-24 next in queue), K-HINT-ROAD-NGHI, K-HINT-WINLOSS, K-TON-REL-2 |
 | FOREMAN D (plots / evidence / dialogue scenes) | STORY-SPINE (OD 30/11 ~17:00Z: 1 main-story mission per game month woven into daily acts; ch.1–3 story not tutorial) = STORY-SPINE-F review/story-spine-c RUNNING (waits kit-hud-slot2-fold), L4 tố cáo tiers (READY, rides lc51-b), W9 + EV-SPEECH redo as two-box dialogue + Bàn bài (PARKED, EV-TALK-2), N5 «Đòi lại chứng cứ» (READY, HOLD behind lc51-b), D-CHAIN d-chain-r2 + d-focus-gm-b (PASS, HOLD behind lc51-b), EV-FACE-RESCAN (RV-D-23) + EV-FACE-RESCAN-2 (RUNNING) |
 | FOREMAN E / E2 (nights / pregnancy / servants / features) | HOME-GUEST (OD 30/11 ~18:30Z: announced visitors + tiếp/không tiếp + guest leaves + guest witness) = e2-home-guest at RV-E2-57, HT-SEEKS (OD 30/11 ~18:10Z: HT comes himself to play cờ/đàn/vẽ together, on N17) = READY in bundle 2, N2 core reach (READY, bundle 2), N3 Giữ thai (READY, bundle 2), N6 excess audit (PARKED), N15 / N16 / N17 / N23 features (READY), N21 / N22 (WAITING SẾP), NIGHT FLOW (OD 13:50Z + 14:20Z) + hidden-pregnancy nights (13:35Z) = READY in bundle 2, CONC-UP4 child harm + consort cap (13:25Z) = READY in bundle 2, E2-ROLL-PCT + E2-BLOOD-PARITY (law-1 parity; RV-E2-58) |
-| FOREMAN F (perf / balance) | TASKS-REFRESH (F-TASKS-1, this file), N13 verify (F-N13-VERIFY RUNNING), N3 verify on LIVE after E bundle 2 lands; closed: ITEM-USE, W6 buổi-perf + F-KHOST2/3, L7 bundle-z perf, per-origin start stats L1485, perf gate tools |
+| FOREMAN F (perf / balance) | TASKS-REFRESH (F-TASKS-1, this file, DONE ffb3c6bb), N3 verify on LIVE after E bundle 2 lands; closed: N13 (fixed on LIVE 705128c6, reports/f-n13-verify.md), ITEM-USE, W6 buổi-perf + F-KHOST2/3, L7 bundle-z perf, per-origin start stats L1485, perf gate tools |
 | FOREMAN C (art, no character art) | non-character art rows of od-audit-merged; any art a row above asks for (KIT REQUEST → C); C-LOOK-1 (LOOK-GATE shots), C-WEIGHT-1 (CDN image weight), C-PLAY-1 (one full-life play-test) RUNNING |
