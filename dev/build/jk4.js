@@ -37,21 +37,62 @@ window.kitStatCell=kitStatCell;window.kitStatSet=kitStatSet;window.kitStatRow=ki
 /* rv197: the width samples come from the DATA side (window.kitHudSlotSamples, from BAL: law 4, no typed number here) so the slot is as wide as the
    widest wording the data can ever give (3 digits after a quốc tang); without that hook the kit measures only what it shows now. */
 window.KIT_HUD_SLOT={get samples(){try{const f=window.kitHudSlotSamples;const s=typeof f==="function"?f():null;if(Array.isArray(s)&&s.length)return s}catch(e){}
- const d=kitHudSlotData();return d?[[d.l,d.v==null?"":d.v]]:[]},hit:44};
-function kitHudSlot(d){if(!d||d.l==null)return"";return kitStatCell(null,kitStatEsc(d.l),kitStatEsc(d.v==null?"":d.v),{tag:"button",cls:"kst-chip khslot",nobar:true,title:(d.s||(d.l+" "+(d.v||"")))+(d.tap?" · chạm để xem":"")})}
-function kitHudSlotData(){try{const f=window.kitHudSlotHook;const r=typeof f==="function"?f():null;return r&&r.l!=null?r:null}catch(e){return null}}
-/* one width per device: measure every sample once in a hidden slot inside the row (same font as the live slot) */
-function kitHudSlotWidth(row){const k=innerWidth+"x"+innerHeight,R=document.documentElement;if(R.dataset.khw===k&&R.style.getPropertyValue("--khslot-w"))return;let m=0;
- for(const [l,v] of KIT_HUD_SLOT.samples){row.insertAdjacentHTML("beforeend",kitHudSlot({l,v}));const e=row.lastElementChild;e.style.cssText="position:absolute;visibility:hidden;width:auto;flex:none";m=Math.max(m,Math.ceil(e.getBoundingClientRect().width));e.remove()}
- if(m>0){R.style.setProperty("--khslot-w",m+"px");R.dataset.khw=k}}
-function kitHudSlotMount(row){try{row=row||document.getElementById("hud-mood");if(!row)return;const d=kitHudSlotData();let el=row.querySelector(":scope>.khslot");kitHudSlotWidth(row);
- if(!d){if(el)el.remove();return}const h=kitHudSlot(d);
- if(!el||el.dataset.h!==h){if(el)el.remove();row.insertAdjacentHTML("beforeend",h);el=row.lastElementChild;el.dataset.h=h}
- el.onclick=e=>{e.stopPropagation();e.preventDefault();const g=kitHudSlotData();if(g&&typeof g.tap==="function")g.tap(e)}}catch(e){console.error("kitHudSlot",e)}}
+ const d=kitHudSlotData("sp");return d?[[d.l,d.v==null?"":d.v]]:[]},hit:44};
+/* MAIN 23:55Z nit (whole group): the value never ends in a dangling «·» — trailing separators are trimmed and the odds chip follows after a plain gap
+   (the chip is its own mark, no «·» before it) */
+function kitHudSlotV(v){return String(v==null?"":v).replace(/[\s·]+$/,"")}
+function kitHudSlot(d,id){if(!d||d.l==null)return"";const v0=kitHudSlotV(d.v),v=kitStatEsc(v0)+(d.odds&&typeof oddsChip==="function"?(v0?" ":"")+oddsChip(d.odds):"");
+ return kitStatCell(null,kitStatEsc(d.l),v,{tag:"button",cls:"kst-chip khslot",nobar:true,title:(d.s||(d.l+" "+v0+(d.odds?" · "+d.odds:"")))+(d.tap?" · chạm để xem":"")}).replace("<button ",`<button data-khs="${id||"sp"}" `)}
+/* K-HUD-SLOT2 (MAIN 218 KIT REQUEST 30/11 21:15Z «Việc tháng» chip, owner GO OD 30/11 ~21:15Z; keeper B-KIT-ROWS-7): the same fixed slot, MORE THAN ONE.
+   kitHudSlotAdd(id,{hook,samples,order}) registers a slot: hook() → {l,v,odds?,s,tap} | null; samples() → [[l,v,odds?],…] the widest wordings the DATA can
+   give (law 4: from BAL / the data, never typed in the kit); order = place in the row's right end (smaller = more to the left). «sp» = the §32.1s
+   Sắc phong slot (window.kitHudSlotHook / kitHudSlotSamples, order 0, always the LAST child). Each slot has ONE width per device (its own samples).
+   The mood bar stays the elastic part and keeps KIT_HUD_SLOT.barMin px (kit-hud-slot2 test FAILs data whose samples leave it less). */
+window.KIT_HUD_SLOTS=window.KIT_HUD_SLOTS||{};
+KIT_HUD_SLOTS.sp={order:0,hook:()=>{const f=window.kitHudSlotHook;return typeof f==="function"?f():null},samples:()=>{const f=window.kitHudSlotSamples;return typeof f==="function"?f():null}};
+function kitHudSlotAdd(id,o){if(!id||id==="sp"||!o||typeof o.hook!=="function")return;KIT_HUD_SLOTS[id]={order:+o.order||-1,hook:o.hook,samples:o.samples};delete document.documentElement.dataset.khw;
+ try{const r=document.getElementById("hud-mood");if(r)kitHudSlotMount(r)}catch(e){}}
+function kitHudSlotIds(){return Object.keys(KIT_HUD_SLOTS).sort((a,b)=>(KIT_HUD_SLOTS[a].order-KIT_HUD_SLOTS[b].order)||(a<b?-1:1))}
+function kitHudSlotData(id){try{const S0=KIT_HUD_SLOTS[id||"sp"];const r=S0?S0.hook():null;return r&&r.l!=null?r:null}catch(e){return null}}
+function kitHudSlotSamplesOf(id){try{const S0=KIT_HUD_SLOTS[id];const s=S0&&typeof S0.samples==="function"?S0.samples():null;if(Array.isArray(s)&&s.length)return s}catch(e){}
+ const d=kitHudSlotData(id);return d?[[d.l,d.v==null?"":d.v,d.odds]]:[]}
+/* one width per device and slot: measure every sample once in a hidden slot inside the row (same font as the live slot). «sp» → --khslot-w on <html>
+   (as before); any other slot → --khslot-w-<id> on <html>, read by its own element */
+function kitHudSlotWidth(row){const k=innerWidth+"x"+innerHeight,R=document.documentElement;if(R.dataset.khw===k&&R.style.getPropertyValue("--khslot-w"))return;
+ for(const id of kitHudSlotIds()){let m=0;for(const [l,v,odds] of kitHudSlotSamplesOf(id)){row.insertAdjacentHTML("beforeend",kitHudSlot({l,v,odds},id));const e=row.lastElementChild;e.style.cssText="position:absolute;visibility:hidden;width:auto;flex:none";m=Math.max(m,Math.ceil(e.getBoundingClientRect().width));e.remove()}
+  if(m>0)R.style.setProperty(id==="sp"?"--khslot-w":"--khslot-w-"+id,m+"px")}
+ if(R.style.getPropertyValue("--khslot-w"))R.dataset.khw=k}
+function kitHudSlotMount(row){try{row=row||document.getElementById("hud-mood");if(!row)return;kitHudSlotWidth(row);
+ const ln0=row.parentElement&&row.parentElement.querySelector(":scope>#hud-slots");
+ for(const id of kitHudSlotIds()){const d=kitHudSlotData(id);let el=row.querySelector(`:scope>.khslot[data-khs="${id}"]`)||(ln0&&ln0.querySelector(`:scope>.khslot[data-khs="${id}"]`));
+  if(!d){if(el)el.remove();continue}const h=kitHudSlot(d,id);
+  if(!el||el.dataset.h!==h){if(el)el.remove();row.insertAdjacentHTML("beforeend",h);el=row.lastElementChild;if(ln0)ln0.dataset.k="";el.dataset.h=h;if(id!=="sp")el.style.setProperty("--khslot-w",`var(--khslot-w-${id},auto)`)}
+  el.onclick=e=>{e.stopPropagation();e.preventDefault();const g=kitHudSlotData(id);if(g&&typeof g.tap==="function")g.tap(e)}}
+ /* keep the registry order at the row's right end (sp last); moves nodes only when the order is wrong */
+ const els=kitHudSlotIds().map(id=>row.querySelector(`:scope>.khslot[data-khs="${id}"]`)).filter(Boolean),tail=[...row.children].slice(-els.length);
+ if(els.length&&els.some((e,i)=>tail[i]!==e)){els.forEach(e=>row.appendChild(e));if(ln0)ln0.dataset.k=""}
+ kitHudSlotFit(row)}catch(e){console.error("kitHudSlot",e)}}
+/* FIT (law 10, layout picked by the text): the slots stay at the mood row's right end while the mood bar keeps ≥ KIT_HUD_SLOT.barMin; when it would not,
+   the slots other than «sp» move (left-most first) to ONE more header line under the mood row (.khrow#hud-slots, full width, left-aligned, same chip),
+   so nothing is cut and Sắc phong never moves. Fold 755 with a long «Việc tháng» = that line; iPad 1180 = the mood row. Empty line = removed. */
+function kitHudSlotFit(row){const hd=row.parentElement;if(!hd)return;let ln=hd.querySelector(":scope>#hud-slots");
+ /* same screen + same row content as the last fit → nothing to move (no DOM churn on every render) */
+ const key=innerWidth+"x"+innerHeight+"|"+(row.dataset.h||"").length+"|"+[...hd.querySelectorAll(":scope>.kstm>.khslot,:scope>#hud-slots>.khslot")].map(e=>e.dataset.khs+(e.dataset.h||"").length).sort().join(",");
+ if(row.dataset.khfit===key&&(!ln||ln.dataset.k!==""))return;row.dataset.khfit=key;
+ const back=ln?[...ln.querySelectorAll(":scope>.khslot")]:[];if(back.length){const sp=row.querySelector(':scope>.khslot[data-khs="sp"]');back.forEach(e=>row.insertBefore(e,sp||null))}
+ const bar=row.querySelector(":scope>.ksbar");const need=KIT_HUD_SLOT.barMin;let def=bar?need-bar.getBoundingClientRect().width:0;const mv=[];
+ if(def>0)for(const e of row.querySelectorAll(':scope>.khslot:not([data-khs="sp"])')){if(def<=0)break;mv.push(e);def-=e.getBoundingClientRect().width+7}
+ if(!mv.length){if(ln)ln.remove();return}
+ if(!ln){ln=document.createElement("div");ln.id="hud-slots";ln.className="khrow"}if(ln.previousElementSibling!==row)row.after(ln);mv.forEach(e=>ln.appendChild(e));ln.dataset.k="1"}
+window.kitHudSlotFit=kitHudSlotFit;
+window.KIT_HUD_SLOT.barMin=64;window.kitHudSlotAdd=kitHudSlotAdd;window.kitHudSlotIds=kitHudSlotIds;
 window.kitHudSlot=kitHudSlot;window.kitHudSlotMount=kitHudSlotMount;window.kitHudSlotWidth=kitHudSlotWidth;window.kitHudSlotData=kitHudSlotData;
 (function(){const st=document.createElement("style");st.id="kit-hudslot";st.textContent=`
 header.hud>.kstm>.khslot{position:relative;flex:0 0 var(--khslot-w,auto);width:var(--khslot-w,auto);box-sizing:border-box;justify-content:center;height:18px;min-height:0;margin:0 0 0 2px;padding:0 7px;font:inherit;font-size:.76rem;line-height:16px;cursor:pointer;overflow:visible;white-space:nowrap}
 header.hud>.kstm>.khslot::after{content:"";position:absolute;left:-4px;right:-4px;top:-6px;bottom:-20px}
+header.hud>.khrow{grid-area:auto;grid-column:1/-1;display:flex;align-items:center;gap:7px;height:20px;margin-top:2px;padding:0 4px;min-width:0}
+header.hud>.khrow>.khslot{position:relative;flex:0 0 var(--khslot-w,auto);width:var(--khslot-w,auto);box-sizing:border-box;justify-content:center;height:18px;min-height:0;margin:0;padding:0 7px;font:inherit;font-size:.76rem;line-height:16px;cursor:pointer;overflow:visible;white-space:nowrap}
+header.hud>.khrow>.khslot::after{content:"";position:absolute;left:-4px;right:-4px;top:-1px;bottom:-25px}/* only DOWN: never over the mood row above (its «Tâm trạng» tap) */
 header.hud>.kstm>.khslot:focus-visible{outline:2px solid var(--gold,#b8892e);outline-offset:1px}
 .kitpg-row .khslot{position:relative;width:var(--khslot-w,auto);box-sizing:border-box;justify-content:center;height:18px;padding:0 7px;line-height:16px;font:inherit;font-size:.76rem;cursor:pointer}`;document.head.appendChild(st)})();
 addEventListener("resize",()=>{try{const r=document.getElementById("hud-mood");delete document.documentElement.dataset.khw;if(r)kitHudSlotMount(r)}catch(e){}});
