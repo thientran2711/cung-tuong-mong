@@ -50,3 +50,15 @@ dev/build/jrepeat.js (NEW, after jillcure in assemble.py) · j42.js (cnvFrame / 
 1. NPC parity (law 1): NPC maids' frames / scolds have no card text (log lines through cnvFrameOpts / cnvScoldOpts, unchanged); their cooldowns stay npcWhy's per-actor cd.
 2. The remaining repeaters listed under the table (Kính sự phòng báo tin, Gió lạnh, guest-greeting notice) — next pass of the same rule if wanted.
 3. B36 / chanceW «khả năng …» words in the illness lines (D).
+
+## FIX r2 — E2-REPEAT-2 (session_01DgYSWmoh9LMzjXaaBAx9FP, depth 2, START_CTX ~4 %) — fixes RV-E2-61 FAIL 1–4 + foreman item 5, branch review/e2-repeat-2 (from 4cd22f4b)
+PRIORITY #1 CHECK: OD law 1 two-way, law 6 real world (memory / death), C-PLAY-1 B59/B61/B65/illness | main LIVE 4af48caa (was 66db13f1) — jmem MEM_DEEDS/memList, jface fxIllMonth death branch (NPC maids), j13 illMonthP die() (consorts), j77 accEtqCard (guest greeting), j68 evGate/showModal | review/* review/e2-repeat-rv-e2 4cd22f4b (base) | claims E2-REPEAT (author, archived), RV-E2-61 (done).
+KIT CHECK: reuses the same cards (pushDil/cnvPend, jillcure illOpen door card ONE.tierRows Tốn/Thành/Bại + odds chip, jdlgs scenes, j77 greeting card); no new frame / chip / row / CSS.
+### Plan (table before code)
+| # | before (4cd22f4b) | after |
+|---|---|---|
+| 1 | word regex PAST_RE+HER_RE cuts 46–49 lines, ~half not claims; answers left without questions | explicit per-line flags (scene id + line index + text guard + memory kind + «alt» line or «scene» drop); every other line untouched; premise events (card text itself claims the past) cast only on a person with that real past |
+| 2 | any memory (also vent / humiliate) passes a thank-you | kind per line: help (her good deed in the speaker's ledger) / warm (a kind memory either way) / know (any) / emp (she has served him a night) |
+| 3 | frame / scold / reward / openings stamped at card BUILD → dropped card eats cd, «Lần trước …» names an unseen frame | stamps ride on the card (pp.rs) and commit when the card is SHOWN (showModal) |
+| 4 | «Nguy kịch thì có thể không qua khỏi» false for a cung nữ (fx road removes only NPC staff) | fx road death branch kills her too (same roll BAL.illCure.die3 × d.die, same as NPC maids, no mercy / first-year like them); danger line + every cure row's «hỏng» print the monthly death odds word |
+| 5 | guest-greeting notice same words 3–11×/year | per-host cooldown after a bow (BAL.rep.cd.etq) + variant opening from real state; top repeats per rank table |
