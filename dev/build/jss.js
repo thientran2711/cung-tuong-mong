@@ -263,7 +263,7 @@ W("srvMonth",o=>function(){try{if(spineOn()&&srvNow()){const A=curM();if(A&&A.ms
    and the hồi's own win / loss through ssEmDone). The NPC / non-spine PEND.vuoan card is not changed here (Foreman D law-2 fold list). */
 function ssEmHoi(A){const R={w:"",l:""};try{const b=beatDef67(A,A.ms.b);const O=opts67(A,b);const T=ssTiersO(A,b,O);const w=O[(T["nặng"]||T["vừa"]||T["nhẹ"]||[])[0]],l=O[(T["nhẹ"]||T["vừa"]||T["nặng"]||[])[0]];
  if(w)R.w=[fmt(w.w||{}),w.sc>0?`Lợi thế +${w.sc}`:""].filter(Boolean).join(" · ");if(l)R.l=fmt(l.l||{})}catch(e){}return R}
-function ssEmFace(a,why){const T=BAL.truth,J=BAL.eff.j8,A=msOpen();const H=A?ssEmHoi(A):{w:"",l:""};const dg=Math.round(J.framedDanh*(typeof DG==="function"&&DG()?1.3:1));
+function ssEmFace(a,why){const T=BAL.truth,J=BAL.eff.j8,A=msOpen();const H=A?ssEmHoi(A):{w:"",l:""};const dg=Math.round(J.framedDanh*(typeof DG==="function"&&DG()?J.framedDG:1));
  const ch=String(why||"").replace(/^bị (vu )?/,"");
  return{win:`${nameOf(a)} lộ là kẻ vu khống: Danh -${T.fDanh} · Đức -${T.fDuc} · bị phạt${H.w?` · Việc tháng thành: ${H.w}`:""}`,
   lose:`ngươi mang tội ${ch}: ${fmt({danh:-dg})} · ${sgStat(-J.framedSung)} · bị phạt${H.l?` · Việc tháng hỏng: ${H.l}`:""}`,hl:H.l,heavy:`Danh -${dg}, ${sgStat(-J.framedSung)}, bị phạt`}}
@@ -276,9 +276,9 @@ function ssEmSet(d,pp){const O=d.o;if(!O||O.length!==5)return null;const a=byKey
  const F=ssEmFace(a,pp.why);const out=[];
  const nh=Object.assign({},O[4],{n:`${O[4].n} · nhẹ`,tsw:"nhẹ",set:"ssvo",risk:"an toàn",
   j67:`tốn: ${fmt({danh:BAL.eff.jtruth.danhGuilty})} · thành: không mang tội (khỏi ${F.heavy}) · kèm: kẻ vu oan chưa lộ${F.hl?` · Việc tháng hỏng: ${F.hl}`:""}`});
- nh.hint=plain(nh.j67);out.push(nh);
+ nh.hint=undefined;/* the face and the detail read the j67 line (a hint would print as one «Thành» row) */out.push(nh);
  for(const t of ["vừa","nặng"]){const i=st[t];if(i==null)continue;const c=O[i];const ton=(String(c.j67||"").match(/tốn:[^·]*/)||["tốn: không tốn gì"])[0].trim();
-  const x=Object.assign({},c,{n:`${c.n} · ${t}`,tsw:t,set:"ssvo",j67:`${ton} · thành: ${F.win} · hỏng: ${F.lose}`});x.hint=plain(x.j67);out.push(x)}
+  const x=Object.assign({},c,{n:`${c.n} · ${t}`,tsw:t,set:"ssvo",j67:`${ton} · thành: ${F.win} · hỏng: ${F.lose}`});x.hint=undefined;out.push(x)}
  try{const A=msOpen();if(A&&A.ms){A.ms.emO=st["vừa"]!=null?O[st["vừa"]].p:null}}catch(e){}
  return out}
 {const v0=PEND.vuoan;if(v0)PEND.vuoan=function(pp){const d=v0.apply(this,arguments);try{if(!d||!pp||!pp.ss||!spineOn())return d;
@@ -360,7 +360,7 @@ W("hint67",o=>function(A){try{if(spineOn()&&A&&A===S.st.M&&A.ms&&A.ms.em&&!A.ms.
 let ssSamp=null;window.ssSamples=()=>ssSamples();
 function ssSamples(){if(ssSamp)return ssSamp;const L=[];try{const A0={a:"",act:{},f:{},sc:0,used:[],hist:[]};for(const id in ARC67){const a=ARC67[id];if(!a||!a.B||!(a.o==="rd"||a.o==="ss"||/^(tt|dtq|muoi|cn|nc|td|ch|thd|cnv)$/.test(a.o)))continue;
   for(const bk in a.B){const h=a.B[bk]&&a.B[bk].h;if(typeof h!=="string")continue;A0.a=id;let t=h;try{t=plain(fill67(h,A0))}catch(e){}L.push(t.charAt(0).toUpperCase()+t.slice(1))}}}catch(e){}
- const W=[...new Set(L)].sort((x,y)=>y.length-x.length).slice(0,3);ssSamp=(W.length?W:["Việc tháng"]).map(t=>["Việc tháng",`${t} · còn ${TPM()} tuần`,word(50)]);ssSamp.push(["Việc tháng","đã xong, chờ tháng sau"]);return ssSamp}
+ const W=[...new Set(L)].sort((x,y)=>y.length-x.length).slice(0,3);ssSamp=(W.length?W:["Việc tháng"]).map(t=>["Việc tháng",`${t} · còn ${TPM()} tuần`,word(50)]);/* STORY-SPINE-D: an enemy month adds «kẻ thù ra tay» to the value (the slot width must hold it) */ssSamp.push(["Việc tháng",`${(W[0]||"Việc tháng")} · kẻ thù ra tay · còn ${TPM()} tuần`,word(50)]);ssSamp.push(["Việc tháng","đã xong, chờ tháng sau"]);return ssSamp}
 function ssSlot(){try{const c=ssChip();if(!c)return null;const tap=()=>{try{if(typeof kitGoalDetail==="function")kitGoalDetail()}catch(e){}};
  if(!c.left)return{l:"Việc tháng",v:"đã xong, chờ tháng sau",s:`Việc tháng: đã xong; tháng sau: ${c.next||""}`,tap};
  const v=`${c.t.replace(/^Việc tháng: /,"")}${c.em?" · kẻ thù ra tay":""} · ${c.left}`;return{l:"Việc tháng",v,odds:c.odds||undefined,s:`${c.t} · ${c.left}${c.em?" · kẻ thù ra tay":""}${c.odds?" · "+c.odds:""}`,tap}}catch(e){return null}}
