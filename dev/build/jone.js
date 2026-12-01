@@ -213,7 +213,11 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
     /* K-TIER-RANGE / WORD-CLEAR-2 door face (law 3; btn-count-3011 §v2 ②.c: the door's «Được» held the tier odds «nhẹ Rất vững · vừa …», not the gain): the
        door's face = the RANGE over its open tiers (kitLineRange; sure — the door itself does not roll, its tiers do): Tốn lowest–highest, Được / Mất union,
        odds «khả năng từ X đến Y» in its own place (the note, read back by the plaque); a closed tier is named in the note */
-    const OK=R.filter(x=>!x.off&&x.x),shut=R.filter(x=>x.off).map(x=>x.t);const RL=(OK.length?OK:R.slice(0,1)).map(x=>x.x);
+    const OK=R.filter(x=>!x.off&&x.x),shut=R.filter(x=>x.off).map(x=>x.t);
+    /* D-FOCUS-GM-6 (RV-D-21 F1, laws 3 + 11): a tier with >=2 open ways already holds a kitLineRange line («1 đến 2 khắc · Bạc 0 đến 15»); fed back into
+       kitLineRange it read as a 0-cost variant and the door / plaque Tốn doubled («0 đến 2 khắc · Bạc 0 đến 40 · 1 đến 2 khắc · …»). The door range is taken
+       over the MEMBER lines of every open way of every open tier (never a pre-merged range line); a one-way tier gives its own line, as before */
+    const RL=[].concat(...(OK.length?OK:R.slice(0,1)).map(x=>{const F=(x.T||[]).filter(y=>!y.off&&String(y.x||"").trim());return F.length>1?F.map(y=>String(y.x)):[x.x]}));
     if(typeof kitLineRange==="function"){d.kline=kitLineRange(RL,{sure:1,note:shut.length?`${shut.join(", ")} chưa làm được`:""});d.x=d.kline}
     else d.x=R.map(x=>`${x.t} ${x.m&&!x.off?wordOf(oddsM(x.m))||txt(x.m.n):tierOffTxt(x,0)}`).join(" · ");d.one="tier";
     if(R.every(x=>x.off)){d.lock=true;d.t=R[0].off.why}continue}
