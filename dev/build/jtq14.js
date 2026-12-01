@@ -180,8 +180,14 @@ function introCard(m){if(quiet||window.__bot||typeof kitPanel!=="function")retur
  if(!S.st.ms.q14){c.n--;S.st.ms=null;return m0.apply(this,arguments)}
  log(`<b>Chương ${c.n}: ${d.t()}.</b> ${d.g()}`);introCard(S.st.ms);syncMain67()}})();
 /* ---------- a deed is done ---------- */
-function doneCard(m,d,b){if(quiet||window.__bot||typeof kitPanel!=="function")return;const n=narr(),c=S.st.ch,ch=MS67[m.id];
+/* CA-B2 (MAIN 217 chain-audit §4/§7, owner law 2 NO MULTI-STEP CHAINS): a quest done is no modal to close any more — it is the §42.2 HUD notice
+   chip «Xong việc: <việc> · Bạc +N» (0 taps; tap = the «Tin báo» panel with the ma ma's words and what is left). The list stays in the chapter
+   tab (qChecks). kitPanel only where the notice system is missing (an old shell). */
+function doneCard(m,d,b){if(quiet||window.__bot)return;const n=narr(),c=S.st.ch,ch=MS67[m.id];
  const left=m.q14.L.filter(q=>!q.ok&&!q.x).length;
+ if(typeof kitNotice==="function"){try{kitNotice({id:`q14:${m.id}:${d.id||T(d.t)}`,kind:"result",line:`Xong việc: ${T(d.t)} · Bạc +${b}`,
+  text:`Chương ${c.n} · ${ch.t()}. ${n.name}: ${say(d.ok)} Bạc +${b}. ${left?`Còn ${left} việc ma ma dặn.`:"Đủ việc ma ma dặn. Đạt mục tiêu của chương thì chương xong, có thưởng."}`});return}catch(e){console.error("q14 notice",e)}}
+ if(typeof kitPanel!=="function")return;
  const rows=[["Lời dặn",`${esc(n.name)}: ${say(d.ok)}`],["Phần thưởng",`Bạc +${b}`,"g"]].concat(left?[]:[["Còn lại","Đủ việc ma ma dặn. Đạt mục tiêu của chương thì chương xong, có thưởng."]]);
  kitPanel({kind:"result",title:`Xong việc: ${T(d.t)}`,sub:`Chương ${c.n} · ${ch.t()}`,sections:[{h:"",rows:rows.map(r=>[r[0],r[1],r[2]||""])},{h:"Việc ma ma dặn",html:qChecks(m)}],subject:n.face||null,btn:"Đã hiểu"})}
 function note(ev,det){const m=active();if(!m)return;lapse(m);let hit=0;
