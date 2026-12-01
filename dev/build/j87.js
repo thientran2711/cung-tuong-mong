@@ -317,7 +317,7 @@ function wkBookData(){const s=S.wkSnap||wkSnap();const n=Math.max(0,Math.min(S.l
  if(s.duc!=null)D.push(["Đức",S.duc-s.duc]);if(s.mat!=null)D.push(["Tai mắt",S.mat-s.mat]);if(s.an!=null)D.push(["Ân tình",(S.an||0)-s.an]);
  /* F-PNUM B44 (law 3, C-PLAY-1 «Ta tuần qua: Sức +5» read as wrong; servant «Chủ tin» missing): «Ngươi tuần qua» names each top-bar stat the week moved as
     its real start → now («Sức 62 → 67»), every RKEYS stat (Chủ tin, Sắc, Tài …), read by the one card reader rkVal; old snapshots (no .rk) keep D */
- let D2=null;try{if(s.rk&&typeof RKEYS!=="undefined"){D2=[];for(const [k,nm] of RKEYS){if(!(k in s.rk))continue;const a=Math.round(s.rk[k]||0),b=Math.round(rkVal(k));if(a!==b)D2.push([k,nm,a,b])}}}catch(e){D2=null}
+ let D2=null;try{if(s.rk&&typeof RKEYS!=="undefined"){D2=[];for(const [k,nm] of RKEYS){if(!(k in s.rk)||k==="th"||k==="hh")continue;/* Thái hậu / Hoàng hậu → ta: their own person pages (kitRelRows), as before */const a=Math.round(s.rk[k]||0),b=Math.round(rkVal(k));if(a!==b)D2.push([k,nm,a,b])}}}catch(e){D2=null}
  const rank=S.rank!==s.rank?(S.rank>s.rank?"Được thăng ":"Bị giáng xuống ")+(S.rank>=7?"Hoàng hậu":meRankN()):"",kids=S.kids.length-(s.kids||0);
  /* KIT §52 (owner 11/15 15:30Z): every person page has the SAME relation table, fixed rows for the kind of person (kitRelRows),
     with the week's change from the snapshot; no private chips, no "Hiện nay" row of its own.
