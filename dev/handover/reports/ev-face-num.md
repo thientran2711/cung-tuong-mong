@@ -190,3 +190,60 @@ K-HINT-WINLOSS (new), K-TON-REL-2 (new). K-HINT-CUT: closed by LIVE for the guar
 1. Finish act-audit cao Fold + iPad on review/ev-face-rescan (`node dev/test/act-audit.js <url> out.jsonl 755x1000@1 cao` then `python3 dev/test/act-face-sum.py out.jsonl`), Bắt mạch door.
 2. D data OPEN: Tai mắt mách-chủ risk piece (family above), j72 q72Tok dry run, j70thr dò-la Tâm cơ.
 3. After K-HINT-WINLOSS / K-TON-REL-2 land: re-run `EXTRA=1 FACE=1 DLGS_STEP=6 node dev/test/ev-face-num-scan.js <out> fold,ipadAir`.
+
+---
+# §EV-FACE-RESCAN-2 (worker session_01964izCJZg2EXiggtprfykY, FOREMAN D c5) — review/ev-face-rescan-b f7a401f2 (off LIVE 705128c6)
+PRIORITY #1 CHECK: OD law 3 (+ OD L2677–2690: Tốn exact, Được / Mất marks) + laws 1 / 4 / 9 / 11 | main 705128c6 (LIVE) | review/ev-face-rescan 2e5931c1 (RV-D-23, not touched; reused its OPEN list + ev-face-num-scan.js) | reused: jstatpace hhSee / spSee (PVQUY-POST-2 dry run), j9 affPreview, jagknow tmRefuse / spyLearn, j17 AOUT.spy + jaudit «spy» wording, act-audit.js / act-face-sum.py | claims: this row.
+KIT CHECK: no kit part added or changed (jk*/j19/j63 untouched); the risk piece is plain option text read by the kit's own kitParse «kèm» / «kèm ngay» labels; K-HINT-WINLOSS / K-TON-REL-2 left to B. kit-std REPORT_ONLY Fold + iPad: branch 0 (all rules 0, PASS) vs LIVE 0 (PASS).
+LUẬT KIT TRƯỚC: «[OD:L491] … No kit yet → worker stops, reports to the coordinator …» — no kit part was needed; nothing drawn.
+
+## The four items — before / after (whole family each, law 11)
+| item | root cause | fix (one place for the family) | before (LIVE 705128c6) | after (branch) |
+|---|---|---|---|---|
+| (1) Tai mắt «mách chủ» — every face promising «Tai mắt: ngỏ lời n người» (j1 statTxt("mat",v>0): rd roads w:{mat}, j7 vulan / condemnedmaid, j68e gossipTea, j72 T7 trades, jffav, jdh) | every Tai mắt gain runs jagknow tmTry per person; a refusal may be told to the servant's master (tmRefuse → spyLearn: master's thiện cảm −BAL.ag.know.tm.oan, odds tm.tell) — never on the face; the after-tap log said «còn bẩm lại với chủ» with no number | jagknow `tmRiskOpts` (one showModal pass, idempotent): adds «ai không nhận có thể bẩm lại với chủ, chủ ấy thiện cảm -6» (from BAL) at the END of the block that holds the promise — «kèm:» inside thành / được, «kèm ngay:» otherwise — so no other piece is re-labelled. `tmToldTxt`: every refusal log (tmTry, tmNo, j10 Dọa tố) names the master and the REAL change («(Hoàng hậu X → ngươi: thiện cảm -6)») | scan (16 units): **mat-risk FAIL 21 Fold / 21 iPad**; missing hh −6 / −12 on bd_hen#6, td_tichbien#4, condemnedmaid | mat-risk 0 · missing 0 (both devices). Real tap Fold: «Mượn lễ dò hỏi cung nhân» face Mất «ai không nhận có thể bẩm lại với chủ, thiện cảm −» → tap Hoàng hậu −6 |
+| (2) q72Tok daily-cap dry run (j72c-social-004 «Khéo từ chối» Tốn «Hoàng hậu với ngươi 3», tap 0) — family = every relation token printed before a tap: j72 q72Tok (offers, list, Khéo từ chối, trả ân) + j68 relTok (every EV6 card's thiện cảm row) | the token printed the ASKED n; the real path is capped / scaled: Hoàng hậu = apply({hh}) → jcmood mood ×, stat pace, the Empress's affAdd chain with the daily ghét cap (joanpace opDn); Thái hậu = apply({th}) → mood ×, pace; a consort's / fallen consort's fall = relAdd → affAdd (daily cap); a man's cảm kích = af += n/2 | `q72See` / `relSee` = the dry run (hhSee / spSee / affPreview / clamp); q72Tok / relTok print it (0 ⇒ no token); q72Rel / relDo return it and every AFTER-tap line prints that real number (raw flag) — q72End, Khéo từ chối, trả ân, j72c twist. jcmood `cmMul` = ONE mood step read by apply AND by spSee / hhSee (the preview family of apply({th / hh}), e.g. j1 fmt) | new forced test **dev/test/rel-tok-dry.js** (9 kinds × 8 taps in one day): **LIVE FAIL 7** (Hoàng hậu −3 shows −3 seven times while the cap takes 0; +4 under mood; Thái hậu mood lv 3 −4 vs real −5; consort −6 / fallen −5 after the cap; man +6 vs real +3) | **rel-tok-dry PASS** (token = real change in all 72 taps). Face scan: «Khéo từ chối» shows no Hoàng hậu token on the capped day (tap 0) |
+| (3) j70thr «Ra đòn trước» → Dò la: Tâm cơ +2 hidden | j8 ACT.spy success applies Tâm cơ +BAL.eff.j8.spyTam; the j70 line listed only chứng cứ; the miss said «mất thiện cảm» with no mark | j70 thrOpts70: Thành + «Tâm cơ +spyTam» (as j17 AOUT.spy / jaudit «spy»); Bại «<tên> thiện cảm <affSg dry run of BAL.eff.j8.f>». Family scan: the other «Dò la» faces (j17 AOUT, jaudit) already name Tâm cơ | scan: missing tamco +2 (Fold + iPad) | 0. Real tap Fold / iPad: face «Thành … Chứng cứ +, Tâm cơ +» · tap Tâm cơ +2, Bạc −33 = Tốn «Bạc 33» (iPad 30 = 30) |
+| (+) j7 condemnedmaid «Quỳ xin tha» (found by the family scan) | win applied a typed `danh:2` that the face never named (law 3 + law 4) | BAL.eff.j7.danhKneel; face «thành: Đức +2, Danh +2, Tai mắt …» | missing danh +2 (Fold + iPad) | 0 |
+| (4) act-audit «cao» pass (left by EV-FACE-RESCAN) | see table below | route (below) | — | — |
+
+## Scans (offline build CTM_IMG_BASE="", pictures stubbed; index.html / sw.js / assets.json NOT committed)
+`EXTRA=1 FACE=1 DLGS_ONLY=<16 units: rd bd_hen#6 ch_co#10 ch_bi#10 pt_su#6 td_tichbien#4 bd_luuly#4 dtq_bien#6 td_ke#5 thd_tro#7, j7 vulan condemnedmaid, j68 gossipTea, j72 rsv_tin tin_doi j72c-social-004, j70 thr> node dev/test/ev-face-num-scan.js <out> fold,ipadAir`
+| build | Fold taps | Fold findings (FAIL kinds) | iPad findings (FAIL kinds) | result |
+|---|---|---|---|---|
+| LIVE 705128c6 | 59 | missing 6 | missing 4 (+6 Fold carried in the cumulative count = 10) | FAILED 2 |
+| LIVE, FACE_FAIL=mat-risk (forced gate) | 58 | **mat-risk 21**, missing 10 | **mat-risk 21** | FAILED 2 (= mutation) |
+| branch | 56 | 0 | 0 | ALL PASS 20 |
+| branch, FACE_FAIL=mat-risk | 58 | 0 | 0 | ALL PASS 10 |
+(phantom / band are info only: a Tai mắt approach that failed with no tell = «+» on the face, 0 in the tap; band = size word.)
+
+## act-audit «cao» (branch build, `node dev/test/act-audit.js <url> out.jsonl <dev> cao` + `python3 dev/test/act-face-sum.py`)
+| device | tapped runs | ton-nonum | raw-out | ton-paid | missing |
+|---|---|---|---|---|---|
+| before: EV-FACE-NUM-3 Fold (88db360c) | 452 | 0 | 6 | 0 | 1 |
+| Fold 755x1000 (branch) | 686 | 0 | 6 | 0 | 16 |
+| iPad 1180x820 (branch; first iPad cao run) | 334 | 0 | 6 | 0 | 2 (Bắt mạch door; «Cài tai mắt · nặng» Tai mắt worded) |
+The extra runs reach the Dư đồ places (thu / dtd / dc) with a consort, where the new missing come from (each traced):
+| finding | cause | route |
+|---|---|---|
+| Trò chuyện · nhẹ / Hòa giải (and every jrcv ask she makes) win → Danh −2, face «Bại: chỉ uổng công · không mất gì khác» | **jrcv receiver choice**: the NPC she asks may pick the 4th answer «sab» (rcvSabO: «… đem chuyện đi kể với Hoàng hậu») → rcvAp(asker,{danh:−BAL.rcv.help.danh}); the asker's card never names that risk (same kind as item 1: a person's reaction not on the face). Family = every RCVK ask (help, visit, mediate, blockf, xin đồ, son phấn …) | **D data, NEXT unit**: one asker-side piece from rcvSabO numbers («người được nhờ có thể đem chuyện đi kể: Danh −2») added by the RCVK wiring, + a forced check in act-audit / face scan. Not done here (context) |
+| «Giao cho người làm» (jsgame delegate) lose → Đức −2, face Tốn «không tốn bạc» | the sent act's own ACT[k].c Đức cost (j9 A(..., c:{duc})) is paid on the send; the delegate face prints only bạc | **D data, NEXT unit** (jsgame sgDlg face: print ACT[k].c non-bạc costs in Tốn) |
+| «Làm nhục · nhẹ» lose → Đức −4 | the face DOES show «nàng né được: Đức −−» but after «không mất gì khác» in the same Bại/Kèm block — the reader (and the player) read a contradiction | KIT (B): RV-D-18 N1 «kitParse Kèm after the first failure piece» — already filed; no new request |
+| Cài tai mắt · nặng win → Hoàng hậu −9, Tai mắt +1 «missing» | −9 = the Tai mắt refusal tell (item 1 family; the forced-every-roll audit also forces the tell roll); «Tai mắt +1»: the face says «X làm tai mắt cho ngươi» in words (jagacts3) — reader limit | Hoàng hậu: covered by item 1's risk piece where the face holds «Tai mắt: ngỏ lời»; jagacts3 «nặng» Bại already says «người ấy có thể mách chủ» — its Thành wording is the act-face-sum reader's limit (no data change) |
+| Bắt mạch door Sức −5 | act-audit reads no rows of that tiered door card (D-CHAIN door work) | OPEN as before (reader limit) |
+| raw-out 6 (Giả bệnh / Múa / Giả mang thai «Sủng +n») | K-MARK-NBSP / K-MARK-KCARD | B (filed) |
+
+## Gates
+- one-core-guard PASS (fails 0; inline 2620 ≤ baseline 3592) — the typed `danh:2` of j7 condemnedmaid is now BAL.
+- oldsave-r1 (LIVE 705128c6 build → branch, 755x1000 / 1180x820 / 1366x1024) RESULT 16 / 16.
+- kit-std-scan REPORT_ONLY Fold + iPad: branch 0 (all rules 0, PASS) · LIVE 0 (PASS).
+- rel-tok-dry.js: LIVE FAIL 7 → branch PASS. ev-face-num-scan mat-risk: LIVE FAIL 21 / 21 → branch PASS. 0 page errors.
+- 0 file deletions; diff vs LIVE: 12 files +94 / −25 (j10, j68, j7, j70, j72, j72c, jagknow, jbaleff, jcmood, jstatpace, ev-face-num-scan.js, new rel-tok-dry.js).
+- Real mouse taps + look (scratch /home/user/wt/efr2-out/shots, not in git / CDN; pictures blank = CDN stub): Fold 755x1000 + iPad 1180x820 — j7 vulan «Mượn lễ dò hỏi cung nhân» (face Được «Tâm cơ +, Tai mắt +», Mất «ai không nhận có thể bẩm lại với chủ, thiện cảm −»; Fold tap: Tâm cơ +1, Hoàng hậu −6; iPad tap: Tâm cơ +1, the approach failed quietly), j70 thr «Ra đòn trước» (Tốn Bạc 33 / 30 = tap; Thành «Chứng cứ +, Tâm cơ +» = tap Tâm cơ +2). Looked 3×; note: the kit drops «chủ ấy» from the second piece (reads «…với chủ, thiện cảm −»), and on iPad the Bại row «thiện cảm −» of a named consort loses her name (K-NAMED-REL-MARK, B).
+- MERGE NOTE for the lander: with review/ev-face-rescan 2e5931c1 one textual conflict in dev/test/ev-face-num-scan.js — the default FACE_FAIL list: keep both → `"ton-nonum,raw-out,ton-paid,missing,sign,acc-hidden,mat-risk"` (j72.js auto-merges).
+- NOT run: quickcheck (CDN 403), full STEP-6 scan of all 448 units (16-unit family run instead).
+
+## HANDOVER (next)
+1. jrcv asker-side «sab» risk piece (Danh −BAL.rcv.help.danh) on every RCVK ask face + forced check (table above).
+2. jsgame «Giao cho người làm»: Tốn must name the act's non-bạc cost (Đức).
+3. After K-HINT-WINLOSS / K-TON-REL-2 / N1 land: `EXTRA=1 FACE=1 DLGS_STEP=6 node dev/test/ev-face-num-scan.js <out> fold,ipadAir` (mat-risk is now in the default FAIL list) + act-audit cao + act-face-sum.
+4. Noted, not changed (other unit): jgift «quý ngươi» preview runs hhSet without apply's mood step (cmMul) — same family as item 2 if jgift's real path is apply.
