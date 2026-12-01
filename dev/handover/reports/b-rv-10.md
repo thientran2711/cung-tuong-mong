@@ -31,3 +31,17 @@ Merge on LIVE 98fc3b0d = **review/kit-hint-winloss-rv10 35e4b839** (built-only c
 LOOK (my shots, DSF 1, Fold + iPad hand + lifted plate, «Thử 0» Tố giác/Dò la hint frame): Bại «không mất gì» neutral, no «thiện cảm 0», no overflow / cut text.
 FYI (LIVE family, NOT this unit, synthetic input only): a plain Q item WITHOUT the hint path (no ev / pid / pp / hideOut / kit choice) renders the raw `x` line: a 0 piece shows as «Hoàng hậu thiện cảm 0» and a «kèm:» piece lands in the Bại row («Thái hậu thiện cảm 0·Danh −»); LIVE 98fc3b0d identical. No real game card with a literal 0 found by the unit's census — Foreman B to route if a real raw-x card can carry one.
 ### VERDICT: ★ PASS → LB-1: LAND READY review/kit-hint-winloss-rv10 35e4b839
+
+## REVIEW 3 — coop relive r2 review/coop-thin-g-relive-r2 b97c1b3e (B-COOP-THING-7, fix of B-RV-9 REVIEW 4; KEEPER OK B-KIT-ROWS-14 22:23Z for the kitScene onGone change)
+KIT CHECK: inside kit scene part (jkitsel kitScene open → onGone to the replaced owner, S0.close own layer only; 5 owners wired); no new frame / chip / row.
+Merge on LIVE 98fc3b0d = local review/coop-thin-g-relive-rv10 (built-only conflict). Local Worker wrangler dev :8787 (THINMAX 13).
+| check | result |
+|---|---|
+| coop/worker npm test | ALL OK |
+| room-clock-scan | PASS 13 |
+| scene-owner-scan | static rows all ok (5/5 owners, tell, own close, 8/8 hiders); page part timed out under load → re-run alone on r3 |
+| coop-thin-g level 13 ×10 (5 swap 0 + 5 swap 1, 3 parallel) | G1 week-step: **0 stalls in 10** · G3 write trap 0 writes · G3 host person unchanged 10/10 · **9/10 28/28; tg6 (swap 1, iPad hosts) 28/29: «no page errors» FAIL** |
+tg6 page errors (guest = Fold phone, right after G10 «Duyên cung lỡ hẹn» → Chuyển kiếp → new life «Thân phận kiếp này / Nhập cung / Mệnh truyện kiếp này»): 5 × `TypeError: Cannot read properties of undefined (reading 'n')` at rkName (j8 `RANKS[r].n`, r = rkOf(S) = S.rank undefined) ← kszRankName / kszPor3 (kitFrameLive3) and renderHUD / renderSoon.
+### VERDICT: FAIL (1) → B-COOP-THING-7 (G1 stall + G3 of REVIEW 4 = fixed in my 10 runs)
+1. Relive (G10) on her phone: the new life renders the HUD + frame portrait while her S.rank is undefined → rkName throws (5 console errors, 1 of 10 runs, swap 1). A new life must never render a person without a rank (law: no page error; real person). Root-cause the window in the co-op rebirth (her new S from the host patch / Chuyển kiếp path vs nsPre «Tú nữ» guard) and fix the family (every rkOf / RANKS[...] reader in the HUD + kit frame during the rebirth hand-off), add a G10 row «no page error in the 10 s after Chuyển kiếp», then thin-g ×10 both swaps 0 page errors. Gates still owed on r3 (not run yet, CPU given to the owner's flip-move order): coop-week-wait ×4, presence ×2, coop-e2e (incl. your 142/144 night hand-off), one-core, scene-owner-scan page part alone.
+Cross-unit: r2 conflicts textually with kit-flip-move-r5 d811a406 in dev/build/jkitsel.js (kitScene.fig vs kitScene.open — different functions, keep both) + assemble.py file list (union) — rebase r3 on LIVE after flip-move lands.
