@@ -62,3 +62,28 @@ Role-parity 25-cell FAIL = pre-existing on LIVE (RV-D-2 A/B), untouched.
 3. Push from the worker box = 403 (repo not attached; add_repo refused) → code sent by message; EV3-APPLY applied + pushed.
 
 ~92% xong / ~85% chơi được (EV-CHOICE3: every tier tapped for real on both devices; review pending)
+
+## EV-CHOICE3-4 (worker session_01964izE6iLw7tdUW4BfF62M, 01/12) — RV-D-7 FAIL #1 fixed · head **872e6907**
+PRIORITY #1 CHECK: law 3 + OD L2897 (BAL.ev3.purseCap, odds-first pick) | main da09b0f4 LIVE (brief said 2f27bb49; both merged) | review/ev-choice3-r2 0507fa27 (jev3 already had dl.ev3bac) | reports ev-choice3-r2.md + ev-choice3-r2-rv7.md | claims EV-CHOICE3 = Foreman D.
+KIT CHECK: no kit / CSS / layout change; the face is the kit's own Tốn row reading fx (kopt / kopinfo Tốn·Thành·Mất, kitPick plaques, oddsChip).
+
+### Fix (dev/build/jev3.js, law 3 + law 4 + law 11)
+- `ev3Name` (every tier / fold button passes here = whole family): a road whose own go charges Bạc (`ev3bac`, no fx.bac) gets `fx.bac = −ev3bac` on its button, so the kit's Tốn row shows «Tốn Bạc n» and the poor-lock reads it; the «kèm: Bạc -n» piece leaves x (`ev3Strip`, never twice; the twin uses it too); its go hands the fx back before the act charges its own price → she pays ONCE, exactly n (n = the same `actBac("spy",S,v)`, law 4).
+- j70thr «Dò la»: `ev3bac` is now a live getter (actBac read again at every re-pick at draw, ev3Repick).
+- Family scan: only member with `ev3bac` = j70thr «Dò la» (RV-D-7 found the same); the new checks run on every tap of tap2 + scan PLAY.
+Before → after (j70thr NẶNG «Ra đòn trước», rich, no proof): «Tốn không», tap −32 Bạc → «Có cơ · Ra đòn trước · Tốn Bạc 33 · Thành Dò la <rival>, Chứng cứ +», tap −33 Bạc (Fold); iPad «Tốn Bạc 29/30», tap −29/−30. Poor: Sức twin «Tốn Sức 20», Bạc 0 spent (unchanged).
+
+### New check «Bạc spent ⇒ Bạc on the face, same n»
+- dev/test/ev-choice3-tap2.js (every real tap, face = the button's text) and dev/test/ev-choice3-scan.js PLAY (face = the kit line dilLine + hint, NOT raw x: «kèm: Bạc -n» shows as «Bạc −−»). Scan EXTRA=1 now also builds the j70thr warning (unit `j70:thr`, real plot record, as tap2).
+- On **0507fa27**: tap2 j70thr **FAILS** (Fold −32 face[], iPad −31 face[]); scan `DLGS_ONLY=j70:thr EXTRA=1 PLAY=1` **FAILS** (−29 hidden). On the fix: both **PASS**.
+
+### Gates (offline box, STUB_CDN=1 + 1×1 png; Fold 755x1000 + iPad 1180x820)
+- tap2, one fresh life per card, both devices: j70aft 8 · j70thr 12 · cyrep 12 · ttw 12 · rg 4 (no tiered rg beat on some lives) · selxTest 12 · sickServant 12 · maidQuarrel 12 · j7 12 ALL PASS; selxDrama Fold 6/6, iPad 1–3 «did not run» (= RV-D-7 note B, kitPick plaque ✓ timing; not jev3). «Bạc spent ⇒ Bạc on face» PASS on every card. j70thr post-merge ALL PASS 14.
+- scan EXTRA=1 DLGS_STEP=30 PLAY=1 Fold, post-merge da09b0f4: **ALL PASS 8** (91 units, 83 built, >3 = 0, 220 taps all named, rich took a Sức twin 0, poor took Bạc 0, Bạc hidden 0). (Pre-merge runs had one «no card» cast on j68c-day-001: present on 0507fa27 too, 3 reps on the fix 18/18.)
+- MUT=ev3off EXTRA=1: **FAILS** as required (814 cards >3).
+- oldsave-r1 (LIVE da09b0f4 as old): **16/16**. one-core-guard **PASS**. kit-std REPORT_ONLY SUBS=0: branch **6 = LIVE da09b0f4 6** (X06×4, X08×2 tab:court).
+- Merged LIVE 2f27bb49 then da09b0f4 (assemble.py union: LIVE list + jev3; index.html rebuilt offline; sw.js = LIVE, CDN 403 → lander rebuilds). FF of LIVE, **0 deletions**, 9 files vs LIVE. quickcheck step 1 not runnable here (CDN 403).
+
+### Notes (not fixed here)
+1. **KIT (Foreman B keeper), law 3:** a rival whose NAME holds a sign word (e.g. «Hứa Tĩnh Thù», «Tô Ngọc Thù») — the kit hint (jk2b kitHintSign / KIT_PH_NEG) reads «thù» as a loss, so the Thành row of «Dò la <name>» prints «chẳng được gì» (face then lacks the road name). Same x on 0507fa27 → pre-existing; tap2 «face names the road» misses only on such names. Ask: kitHintSign should mask person names (kitHintNamed) before the sign words.
+2. selxDrama iPad plaque timing = RV-D-7 note B (watch item for Foreman B).
