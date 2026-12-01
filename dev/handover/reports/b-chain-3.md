@@ -26,3 +26,16 @@ Status: KEEPER OK keeper 13 (10:42Z, 11:08Z on the shot) · QC PASS B-QC-3 14:08
    b-chain-rest R6 (trusted ones + ma ma resting, one untrusted free): before 4/4 FAIL (untrusted sent, reason «đang đi việc») → after 4/4 PASS (nobody sent, trust reason).
 2. CHECK b-chain-ca4 A «Ban cung 2×»: 6/6 runs PASS (once at wk 1, rank 3, each run) — not reproduced; ca4 now logs every show (day, rank, tenure, palace) and prints it when A ≠ 1×.
 Tests on 15b4e82d: b-chain-rest, b-chain-keep, ca1, ca2, ca3, ca4 PASS; one-core-guard PASS. RV READY sent to B-RV-8. b-chain-keep 1087ccdf: unit PASS at B-RV-8 (its qc running there).
+
+## JOB 2 K-HINT-ROAD-NGHI (FOREMAN D c5 14:31Z, RV-D-22 N1; Foreman B c5 14:42Z) — review/kit-hint-road-nghi 0d7d9719 (0fdf0f78 + merge LIVE 705128c6)
+PRIORITY #1 CHECK: KIT_HINT_ROAD (jk2b, K-HINT-ROAD review/kit-hint-road, LIVE) + DF_HINT (D jdf, focus plaques only) exist; no one had widened the kit side; reused KIT_HINT_ROAD, no new part.
+Cause (measured on D's build): the act-now half «ra tay ngay chỉ <odds> – <name> sinh nghi …» is split off the Kèm line at «; »; j63 kaRows reads it GOOD (kaSent «g» from the odds word) → green Được in the Bại block → the lifted card's Bại row held the road (d-focus-gm-b «Mất holds no hint» red). The «Bày mưu» half stayed in Kèm.
+Fix (shared parts only): jk2b KIT_HINT_ROAD = /^(Bày mưu|ra tay ngay chỉ)\s|^\S.{0,60}\ssinh nghi thì khó thành hơn|^sa xuống \S+(\s\S+)? thì đành bỏ mưu/i (every half + the j70RoadTxt «; »/«, » pieces); j63 kaRows: a road piece on a Kèm line stays in the Kèm row. jdf/jkhand/jkstage untouched (D may point DF_HINT at window.KIT_HINT_ROAD).
+Family scan dev/test/kit-hint-road-nghi.js (130 routes × 7 odds × 2 seniors × 2 road shapes × «Tự ra tay» / «Giao cho người làm»; kaRows rows, drawn card rows, hint lv 0/1/2, every piece caught by the road test), Fold 755 + iPad 1180:
+| build | Fold bad | iPad bad |
+|---|---|---|
+| LIVE 2d997dfd | 33180 | 33180 |
+| new | 0 | 0 |
+| KMUT (old regex) | FAIL | FAIL |
+Other: kit-hint-road PASS (KMUT FAIL 846); kit-hint-kem ALL OK; kit-rows-b FAIL 4/18 = LIVE (KP13, KP15 pre-existing); kit-hint-all ALL PASS (973 options; a first run hit a 27-option world → FAIL on the >50 floor only, LIVE 1366); one-core PASS; kit-std PASS. D's gate d-focus-gm-b.js on D eb3531d6 + these two edits: 2/2 ALL PASS (138/138, 144/144).
+Status: pushed 0d7d9719; KEEPER OK asked of keeper 14 → B-QC-3 → KIT READY FOR FOREMAN D + RV READY B-RV-9.
