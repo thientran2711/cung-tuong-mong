@@ -14,7 +14,7 @@
    NEVER covers the face (it stands beside the head, the face is inside the head edge), never clipped (clamped inside the stage / dialog), never above the head (that place is the
    "this is you" marker kitMeMark of jmark).  Off switch for measuring: window.__emoOff=1 (the same as the portrait seals). ===== */
 window.KIT_FIGSEAL=window.KIT_FIGSEAL||{k:.105,min:22,max:50,dx:.194,dy:.916,pad:10};/* pad = clear gap to the stage plaque columns #kshR/#kshL *//* dx/dy = seal centre from the standing anchor, in body heights (owner 18/11 ~06:20Z: one fixed offset for everybody) */
-const KFS_REG=new Map();let KFS_ID=0;
+const KFS_REG=new Map();try{if(typeof lifeStore==="function")lifeStore("KFS_REG figure-seal id -> person",()=>KFS_REG.clear())}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */let KFS_ID=0;
 /* kitStageFig is the one maker of img.kesimg: remember WHOSE figure it is (never read from the picture) */
 (function(){if(typeof kitStageFig!=="function")return;const f0=kitStageFig;kitStageFig=function(p,o){let h=f0.apply(this,arguments);try{const q=p&&(p.__kp||p);
   if(q&&h&&!(o&&o.noSeal)&&h.indexOf('<img class="kesimg"')>=0){const id=++KFS_ID;KFS_REG.set(id,q);if(KFS_REG.size>600)KFS_REG.delete(KFS_REG.keys().next().value);h=h.replace('<img class="kesimg"',`<img class="kesimg" data-kfsp="${id}"`)}}catch(e){}return h}})();
