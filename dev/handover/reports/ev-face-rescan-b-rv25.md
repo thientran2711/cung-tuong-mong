@@ -156,3 +156,27 @@ Card Mất order: «Bạc/Sức -P khi ra tay» → «ra tay mà hỏng» → «
 | deletions | 0 vs ld1-bundle-11, 0 vs ev-face-rescan-b-rv31; diff vs bundle-11 = 22 files +297 / −48 (= -b-rv31's own change) |
 
 Ready for the delta review → LD-1 bundle-12.
+
+## RV-D-34 (merge-only delta review of EV-FACE-BE-MERGE, reviewer session_01964izFa4vd59UHwVSsupyX, for Foreman D, 01/12)
+PRIORITY #1 CHECK: OD/ledger — merge-only review, no new feature | main origin/main 4af48caa (ancestor of 5579c62e) | review/* — review/ev-face-rescan-b-rv31e 5579c62e = review/ld1-bundle-11 b9999702 (RV-D-28 PASS) + review/ev-face-rescan-b-rv31 8454390e (RV-D-31 PASS) | claims — FOREMAN_D_STATUS 18:45Z names this session for RV-D-34; no other reviewer on it.
+KIT CHECK: reuses the kit act-card face (kitHand resting + enlarged card, Tốn / Được / Mất rows); no UI part added or changed (merge only); kit-std-scan REPORT_ONLY Fold + iPad = PASS, same as LIVE 66db13f1 in the same run.
+
+**Verdict: PASS 5579c62e**
+
+| check | result |
+|---|---|
+| (1) both parents ancestors | b9999702 ✓, 8454390e ✓; origin/main 4af48caa also an ancestor → FF-able |
+| (2) merge vs each parent | `git merge-tree --write-tree b9999702 8454390e` (git's own auto-merge) vs 5579c62e: only dev/build/j70.js differs, 1 hunk = the conflict lines. So vs bundle-11 the merge = -b-rv31's own change (22 files +297/−48) + that hunk; vs -b-rv31 = bundle-11's own change + that hunk. Nothing else touched. |
+| hunk = two pure insertions | script on the `ch70("Bày mưu: …")` line: base 66db13f1 → bundle-11 = one insert at col 366 (479 chars, actBac «Bạc/Sức -P khi ra tay» IIFE at the front of k:); base → -b-rv31 = one insert at col 655 (229 chars, tsv `tellMarks` concat at the end); base + both inserts == merged line: **True** |
+| (3) card on a real build, Fold 755x1000 + iPad 1180x820 (offline build, rv26 preload-skip recipe: hasTouch, SW blocked, http aborted, #kload/#klife/.kroul removed, Q.push(start70)+showModal, touchscreen tap on the route card) | data: every tsv route card on M has both pieces, price first, tell last (Fold 26/26, iPad 22/22 non-twin with a price; the 3 without = «frame», actBac 0 = correct by -e's `P>0`); twins print Sức. Enlarged card Mất row: Fold «Bạc −, … nàng ta nắm chứng cứ về ta +, Chứng cứ −, thiện cảm −, oán +»; iPad «Bạc −−, dấu vết …, … có thể phát hiện …, Bạc −−−, Chứng cứ −, thiện cảm −−, oán ++» → -e price piece first, -b tell piece last, kit order. Same check on the parents: bundle-11 has 0 tell pieces, -b-rv31 has 0 «khi ra tay» pieces (as expected). 0 page errors. Shots looked at (scratch only, deleted). |
+| tell-face R1–R8 Fold / iPad (VP=ipad) | PASS / PASS, 0 page errors |
+| ev-face-num-scan 16 units (EXTRA=1 FACE=1, fold,ipadAir, default FACE_FAIL) | ALL PASS 22 |
+| scheme-bac-face Fold / iPad (scratch copy, viewport 1180x820, not committed) | PASS 409 rows 0 wrong 96 taps / PASS 458 rows 0 wrong 96 taps |
+| d-play-b-gate DEV=fold / DEV=ipadAir | PASS / PASS |
+| one-core-guard | PASS (fails 0, inline 2606 ≤ 3592) |
+| oldsave-r1 (LIVE 66db13f1 offline build → .tmp/old.html) | 16 / 16 |
+| kit-std-scan REPORT_ONLY Fold + iPad | PASS, 0 page errors (LIVE same: PASS; INFO «result scene not reached» iPad = scan noise, fixer saw it too) |
+| deletions | 0 vs bundle-11, 0 vs -b-rv31 |
+
+Laws touched: 3 (both Mất pieces present and real: strike price = actBac, tell = tellMarks with real numbers on data), 4 (one-core PASS), 7 (signs/words only, no %), 9 (kit card only), 12 (Fold + iPad). None broken.
+Note (not a blocker, not from this merge): on Fold the enlarged face compacts long Mất lists to signs, so some text rows (e.g. «dấu vết») can drop to sign form; same kit behaviour on both parents.
