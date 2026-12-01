@@ -5,7 +5,7 @@
    → that member's OWN kit line (m.x) read by the ONE kit reader kitFaceOf. Figures are stubbed (dfHasFig, images off = CDN off).
    usage: node dev/test/d-focus-gm.js http://127.0.0.1:<port>/index.html [rivals=4] [shots dir] · exit 0 = ALL PASS */
 const {chromium}=require('playwright');const URL=process.argv[2];const NV=+(process.argv[3]||4);const SHOT=process.argv[4]||'';
-const R=[];const TONS=[];const ok=(n,c,d)=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(d?'  '+d:''))};
+const R=[];const TONS=[];const HINT=/(^|\s|\()(Bày mưu\s|chuẩn bị \d+ tuần|ra tay ngay|thì đành bỏ|sinh nghi thì|tự chơi|khéo thì lên)/i;const ok=(n,c,d)=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(d?'  '+d:''))};
 const clear=p=>p.evaluate(()=>{for(const id of ['kroul','kload']){const x=document.getElementById(id);if(x)x.remove()}for(const x of document.querySelectorAll('#kpodov,[id^="kroul"],.kroul-ov,.kmov'))x.remove();try{kmReset()}catch(e){}try{KMQ.length=0}catch(e){}try{kmBusy=false}catch(e){}{const o=document.getElementById('ov');if(o)o.hidden=true}const d=document.getElementById('dawn');if(d){d.hidden=true;d.classList.remove('on','kbkdawn')}Q.length=0;const M=document.getElementById('modal');if(M&&!M.hidden){try{closeModal()}catch(e){M.hidden=true}}});
 /* the kit face speaks in her voice («ngươi» → «ta», «nàng» → «nàng ta»): pronouns are not compared */
 const norm=s=>String(s||'').replace(/[\u2060\u00a0]/g,'').replace(/\s+/g,' ').trim().split(' ').filter(w=>!/^(ngươi|ta|nàng)$/.test(w)).join(' ');
@@ -33,7 +33,7 @@ const norm=s=>String(s||'').replace(/[\u2060\u00a0]/g,'').replace(/\s+/g,' ').tr
    const L=await p.evaluate(vi=>{Q.length=0;try{const C=kitFocus.current();if(C&&C.open)C.close()}catch(e){}S.met=S.met||{};for(const x of rivals)S.met[x.id]=1;S.buoi=0;used=0;S.bac=500;S.suc=80;S.duc=Math.max(S.duc,40);
     const v=vi<0?null:liveRivals(true).filter(x=>x.alive&&!x.out&&!sameHouse(S,x))[vi];if(v)try{k61Know(v,'gm',false,3)}catch(e){}popIdx=null;const vid=v?v.id:'home';
     window.dfHasFig=()=>true;const W=__gmGo(vid);if(W.err)return {v:v?v.name:'home maid',vid,skip:W.err,L:[]};const ix=W.ix;const pp=curPeople()[ix];const T=talkOpts(pp)||[];const G=dfActs(ix)||[];const out=[];
-    const fx=h=>{const d=document.createElement('div');h=String(h||'');d.innerHTML=/class="(kb|kr )/.test(h)?h:kitParse(h);const F=kitFaceOf(d);return {duoc:F.duoc.map(x=>x.t),mat:F.mat.map(x=>x.t)}};
+    const fx=h=>{const d=document.createElement('div');h=String(h||'');d.innerHTML=/class="(kb|kr )/.test(h)?h:kitParse(h);const F=(typeof dfNoHint==='function'?dfNoHint:x=>x)(kitFaceOf(d))/* the plaque reader: a plot road is no loss (jdf dfNoHint, D-FOCUS-GM-5 (e)) */;return {duoc:F.duoc.map(x=>x.t),mat:F.mat.map(x=>x.t)}};
     for(const g of G)for(const a of g.acts){const oi=(a.id.slice(1).match(/(?:^|&)o=(\d+)/)||[])[1];const o=oi!=null?T[+oi]:null;if(!o||!o.door||ONE.mode(o.door)!=='tier')continue;
      if(o.one!=='one'){/* D-FOCUS-GM-3: a TIER door (2–3 tiers: «Khiêu khích» P6, the maid's «Dò la tin tức»): Được / Mất = its K-TIER-RANGE line (union of the open tiers) */if(o.kline)out.push({g:g.k,n:a.n,door:o.door,tier:1,mid:null,mn:'(tier card)',exp:fx(o.kline),off:!!a.off});continue}/* the doors that wear the ways face (WORD-CLEAR-2) and run ONE member */
      const r=DOOR.byK(o.door);const {L:M}=ONE.members(doorPP(pp,ix,r.k),r);const seed=[S.turn||0,S.buoi||0,v&&v.id,r.k,''].join(':');
@@ -57,6 +57,8 @@ const norm=s=>String(s||'').replace(/[\u2060\u00a0]/g,'').replace(/\s+/g,' ').tr
     const same=(A,B)=>A.length===B.length&&A.every((t,i)=>t===B[i]);
     /* the drawn face passes names through the focus voice / name pass («Chủ tin với X» → «tin cậy <ngôi> X»): pieces are compared by count + marks; the TEXT match is plot-scan SCAN_VIA=focus (data) */
     ok(`${dev} ${L.v} «${x.n}» (door ${x.door}, picks «${x.mn}»): lifted Được / Mất = the picked member's own pieces (count + marks), not «không»`,(ED.length+EM.length)>0&&D.length===ED.length&&Mt.length===EM.length&&D.every((t,i)=>(t.match(/[+−-]+$/)||[''])[0]===(ED[i].match(/[+−-]+$/)||[''])[0]),JSON.stringify({D,ED,Mt,EM}).slice(0,700));
+    /* D-FOCUS-GM-5 (e) (law 3): Mất holds only real outcomes — a plot HINT («Bày mưu … chuẩn bị N tuần …», «ra tay ngay chỉ …», «… thì đành bỏ mưu») stays on the card (its Kèm row), never a loss on the plaque */
+    ok(`${dev} ${L.v} «${x.n}»: Mất holds no hint (plot road / act-now word)`,!Mt.some(t=>HINT.test(t)),JSON.stringify(Mt).slice(0,300));
     ok(`${dev} ${L.v} «${x.n}»: Được / Mất are marks (no exact signed number)`,![...D,...Mt].some(t=>/(^|[\s(:])[+−-]\s?\d/.test(t)),JSON.stringify([...D,...Mt]).slice(0,300));
     if(SHOT&&!shot&&/Hãm hại/.test(x.n)){await p.screenshot({path:`${SHOT}/gm-${dev}-lift.png`});shot=1}
     /* ✓ = a real tap on the plaque's «Chọn» button: the door runs the member the face named */

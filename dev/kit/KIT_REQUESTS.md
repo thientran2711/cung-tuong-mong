@@ -644,3 +644,25 @@ From RV-221 (act-card3 2d41e801 partial review) + EVID-TRADE open list. Kit-inte
 - **Ask:** jkpcard `actOf` takes Được / Mất from the same source when the button is a door of the person's talk options (`b.dataset.o` → `talkOpts(p)[o]` →
   `dfOneFace(o)`, falling back to `kitFaceOf(b)`), so the pop-up plaque = the focus plaque (one source, law 4). Check: `SCAN_VIA=focus node dev/test/d-chain-plot-scan.js <url>`
   («door plaques Được/Mất … ≠ real outcome marks 0») + a pcard twin of the same check.
+
+## KIT REQUESTS — D-FOCUS-GM-5 (Foreman D, 01/12; D-FOCUS-GM-4 HANDOVER items (c-2), (d) + found by (b3) / (e); law 3 / 9 / 11) — FOR FOREMAN B keeper
+Kit-internal (law 9): nothing in jk* / j19 changed by review/d-focus-gm-b.
+- **K-PLAQUE-TONCUT (item d):** the lifted focus plaque «Lấy của» (jkpick §98.20b face plaque, odds · Tốn row) cuts its Tốn text («(chưa làm đư…») on Fold 755x1000 AND
+  iPad 1180x820 (seen by D-FOCUS-GM-3 real taps). Law 10 «never hidden, never cut»: the Tốn row wraps (or the plaque takes the next face width) instead of an ellipsis.
+  Whole family: every lifted face plaque whose Tốn carries a condition note in brackets. Check: a long-Tốn sample on the kit page + `node dev/test/d-focus-gm.js <url>` shots.
+- **K-TIER-RANGE-DUP (item c-2):** `kitLineRange` (j19, KIT §28.6r) merges tier lines whose Tốn pieces come in a DIFFERENT ORDER into two ranges side by side — P5 plaque Tốn
+  «0 đến 2 khắc · Bạc 0 đến 62 · 1 đến 2 khắc · Bạc 0 đến 23» (D-FOCUS-GM-3 shot; not reproduced in D-FOCUS-GM-4/-5 worlds). Ask: key each Tốn piece by its unit
+  (khắc / Bạc / Sức / Đức …), not by its position, so one unit = ONE range. Check: a kit-page sample with two tiers «1 khắc, Bạc 23» / «Bạc 62, 2 khắc».
+- **K-EVID-EXACT (found by (b3)):** Foreman D ruling (law 6c real objects): evidence COUNTS stay exact on a choice face; stats are marks (OD L2677). The kit mark reader turns
+  the game-wide «chứng cứ +N» piece (AOUT.spy j17, j7, j10, j25, j3, j67, j68f, j70, j78 … ≈ 30 lines `chứng cứ ${balSg(..)}`) into «chứng cứ +» (jk2b label map
+  `[/chứng cứ/i,…,"w"]`), and «nàng nắm 1 chứng cứ» into «nàng nắm chứng cứ về ta» (count dropped). Seen on the «Tự ra tay / Giao cho người làm» card (Dò la:
+  Thành «chứng cứ +», Mất «… nàng nắm chứng cứ về ta»), Fold + iPad. Ask: a piece naming chứng cứ keeps its count («chứng cứ +1», «nàng nắm 1 chứng cứ»), marks
+  only for stats; whole family = every choice surface. Check: `node dev/test/d-focus-gm-b.js <url>` REPORT lines show the counts.
+- **K-PLAQUE-NOTE (found by (e)):** the ONE face reader `kitFaceOf` folds a line's Kèm pieces into Mất. A plot face (j70FaceLine) carries its ROAD as Kèm pieces
+  («Bày mưu <route>: chuẩn bị N tuần chờ …» + «ra tay ngay chỉ <odds> – <name> sinh nghi … bỏ mưu»): the act card draws them in its Kèm row (K-HINT-ROAD), but every
+  plaque read by kitFaceOf showed the whole hint as a LOSS (iPad «Hãm hại» plot-pick plaque). Data side (done, review/d-focus-gm-b): jdf `dfNoHint` drops the road /
+  act-now pieces from the FOCUS plaque's Mất. Ask: (1) jkpcard `actOf` (pop-up / card plaques, same family as K-PCARD-DOORFACE) reads its face through the same filter
+  (or kitFaceOf leaves K-HINT-ROAD pieces out of Mất itself — one reader, law 4); (2) the lifted face plaque (jkpick §98.20b: odds · Tốn · Được · Mất) gets one quiet
+  Ghi chú line for such a hint, so the road that will run is named on the plaque too (D-CHAIN-5 «the drawn row names the road»). A note grammar «( … )» on the data
+  side was tried and dropped: the card-door hint reader splits it at «; » and reads «… đau ốm» as «Thân thể +» (K-HINT-ROAD only guards a piece that STARTS with
+  «Bày mưu»; plottap FAIL 4/16). Check: `node dev/test/d-focus-gm.js <url>` («Mất holds no hint») + `DC_ONLY=plottap node dev/test/d-chain.js <url>`.

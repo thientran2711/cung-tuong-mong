@@ -54,6 +54,13 @@ function dfTon(L){return [].concat(...(L||[]).filter(Boolean).map(x=>{const t=df
    card a WAYS face (WORD-CLEAR-2: Tốn per way + Ghi chú; no Được / Mất rows), so its plaque read «Được: không · Mất: không» — a false «before». Its Được / Mất
    (+ odds word) come from the PICKED member's own kit line (jone d.mx), its Tốn from the option's kit line (the member's fields jone copies: o, c, w, l …, + tonx;
    optLine → kitParse without the card's ways face: _fp is not copied), both read by the ONE reader kitFaceOf — marks, never numbers */
+/* D-FOCUS-GM-5 (e) (law 3: Mất = real outcomes only; iPad «Hãm hại» plot-pick plaque): a plot face line carries its ROAD as «kèm:» pieces (j70FaceLine: «Bày mưu
+   <route>: chuẩn bị N tuần chờ …» + «ra tay ngay chỉ <odds> – <name> sinh nghi … bỏ mưu») — the act card draws them in its own Kèm row (K-HINT-ROAD), but the ONE face
+   reader kitFaceOf folds Kèm into Mất, so the plaque's Mất held the whole hint. They are a hint, not a loss: the plaque's Mất keeps only real outcomes; the road
+   itself stays on the card (the plaque has no note row → KIT REQUEST K-PLAQUE-NOTE). */
+const DF_HINT=/^(Bày mưu\s|ra tay ngay chỉ\s)/i;
+function dfNoHint(F){try{if(F&&Array.isArray(F.mat))F.mat=F.mat.filter(x=>!DF_HINT.test(String(x&&x.t!=null?x.t:x).replace(/\s+/g," ").trim()))}catch(e){}return F}
+window.dfNoHint=dfNoHint;
 function dfOneFace(o){if(!o||!o.door||typeof ONE!=="object"||!ONE||typeof ONE.mode!=="function"||ONE.mode(o.door)!=="tier"/* only a TIER-row door wears the ways face (jone WORD-CLEAR-2 ONE.face); a «one» row (talk sets) already shows its member's line */||typeof optLine!=="function"||typeof kitFaceOf!=="function")return null;
  /* the same family, a door with 2–3 tiers (the tap opens the tier card, «Dò la tin tức»): its Được / Mất = the RANGE over its open tiers — the door's own kit line
     (jone K-TIER-RANGE kline: Được / Mất union, odds range), the face the ways face hides; its Tốn stays the host's */
@@ -61,7 +68,7 @@ function dfOneFace(o){if(!o||!o.door||typeof ONE!=="object"||!ONE||typeof ONE.mo
  try{const h=tier?o.kline:String(optLine(Object.assign({},o))||"");if(!h)return null;
  const rd=x=>{const e=document.createElement("div");e.innerHTML=/class="(kb|kr )/.test(x)?x:(typeof kitParse==="function"?kitParse(x):x);return e};const d=rd(h);
  /* Được / Mất (+ odds word) from the picked member's OWN line (jone d.mx, unflattened: a taste piece «chuộng giản dị» stays); Tốn from the option line (own price + the other ways' pieces) */
- const F=kitFaceOf(!tier&&o.mx?rd(o.mx):d);
+ const F=dfNoHint(kitFaceOf(!tier&&o.mx?rd(o.mx):d));
  /* its Tốn pieces too (the member's own price + the other ways' «<way>: …» pieces, jone tonx): a Ngáng chân pick showed «2 khắc · Hạ độc: Đức 10» — its own Đức 4 hidden */
  /* D-FOCUS-GM-3 (law 3, real tap): a TIER door's Tốn = its kline Tốn (the open tier's price, «1 khắc · Bạc 10»), not the host's bare «1 khắc» (Nâng đỡ hid its Bạc) */const tl=e=>[...e.querySelectorAll(".kr-ton .krv .ef")].map(x=>x.textContent.replace(/\s+/g," ").trim()).filter(t=>t&&!/^không$/i.test(t));F.tonL=tl(d);
  /* D-FOCUS-GM-4 (law 3, D-FOCUS-GM-3 item 3): a ONE door's Tốn = the PICKED member's own Tốn (its khắc and price = what the ✓ takes) + the other ways' «<way>: …»
@@ -85,7 +92,7 @@ function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let 
    acts.push({id:"g"+dfSig(b),n:o&&o.tsw?`${n} · ${o.tsw}`:n,cls:o&&!P70?dfCls(o):"C",eng:dfEng(n),word:P70&&P70.o1!=null?dfWord(oddsCl(P70.o1)):oo!=null&&oo<100?dfWord(oo):"",ton:P70?dfTon(j70TonL(P70).concat(F1&&Array.isArray(o.tonx)?o.tonx:[])/* D-FOCUS-GM: a ONE door's other ways' costs on a plot pick too (MAIN 212: no hidden cost on the ONE face) */):F1&&F1.tonL.length?dfTon(F1.tonL)/* D-FOCUS-GM: a ONE door = its picked member's own Tốn line */:o?dfTon([talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].concat(Array.isArray(o.tonx)?o.tonx/* TALK-MERGE r2 (law 3): the other ways' costs of a ONE door (jone costX); dfTon makes them plain, no minus */:[])):"",
     off:!!b.disabled,why,info:"",src:b.outerHTML/* KK93 ACT CARD: the plaque reads its rows (odds · Tốn · Được · Mất) from THIS card button through the kit row core (kitActCore → j63 kaRows), law 4 */,small:sm?sm.innerHTML:"",pic:dfPic(n),tsr:o&&typeof TS==="object"&&TS.rank?TS.rank(o,p.kind):-1,bi});
    /* §98.20b PLAQUE FACE (law 3; btn-count-3011 §v2 ②.a: the ring «Từng người» plaques had no card behind them): Được / Mất (+ the card's odds word) from the
-      card button's own kit rows — the ONE reader kitFaceOf (jfocus) */if(typeof kitFaceOf==="function"){const F=F1||kitFaceOf(b),A=acts[acts.length-1];A.duoc=F.duoc;A.mat=F.mat;if(!A.word&&F.word)A.word=F.word}});
+      card button's own kit rows — the ONE reader kitFaceOf (jfocus) */if(typeof kitFaceOf==="function"){const F=dfNoHint(F1||kitFaceOf(b)),A=acts[acts.length-1];A.duoc=F.duoc;A.mat=F.mat;if(!A.word&&F.word)A.word=F.word}});
   /* TALK-MERGE r2 (RV-214 r1 item 3, law 2): one flat set reads as one run — the set buttons first in jtalkset order (set · nhẹ → vừa → nặng), the
      rest after them as the card holds them (the kit card grid may lay cards out by size; the focus view keeps the set order) */
   acts.sort((x,y)=>(x.tsr<0?1e3+x.bi:x.tsr)-(y.tsr<0?1e3+y.bi:y.tsr));acts.forEach(x=>{delete x.tsr;delete x.bi});
@@ -98,7 +105,7 @@ function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let 
   let G=out.find(g=>g.n===cn)||(!cn&&out[0]);if(!G){G={k:"x"+c,n:cn,acts:[]};out.push(G)}
   /* §98.20b PLAQUE FACE (law 3): an in-person act has no button on the card — its Được / Mất (+ odds word) come from its OWN card line (doorCardAll, the line
      the door shows), read by the ONE reader kitFaceOf */let F={duoc:[],mat:[],word:""};try{/* perf (quickcheck): the act's door members through DOOR.more (jamove amMore: memo per paint), never a fresh doorCardAll (rvGroups ≈ 40 ms) */const dm=typeof DOOR==="object"&&DOOR.ofId?DOOR.ofId("a:"+x.k):null;let ML=[];if(dm&&typeof DOOR.more==="function")ML=DOOR.more(p,dm.r)||[];const cm=ML.find(b=>b.id==="a:"+x.k);
-   if(cm&&cm.x&&typeof kitFaceOf==="function"){const h=String(cm.x),FC=dfActs.__fc||(dfActs.__fc=new Map());F=FC.get(h);if(!F){const d=document.createElement("div");d.innerHTML=/class="(kb|kr )/.test(h)?h:(typeof kitParse==="function"?kitParse(h):h);F=kitFaceOf(d);if(FC.size>300)FC.clear();FC.set(h,F)}}}catch(e){}
+   if(cm&&cm.x&&typeof kitFaceOf==="function"){const h=String(cm.x),FC=dfActs.__fc||(dfActs.__fc=new Map());F=FC.get(h);if(!F){const d=document.createElement("div");d.innerHTML=/class="(kb|kr )/.test(h)?h:(typeof kitParse==="function"?kitParse(h):h);F=dfNoHint(kitFaceOf(d));if(FC.size>300)FC.clear();FC.set(h,F)}}}catch(e){}
   G.acts.push({id:"a"+x.k,n:a.n,cls:x.k==="phatquy"?"C":"B",eng:dfEng(a.n),word:F.word||"",ton:dfTon([hk+" khắc",typeof fmt==="function"?fmt(a.c||{}):""]),duoc:F.duoc,mat:F.mat,off:!!why,why,info:"",src:rvSrc(x),small:"",pic:dfPic(a.n),proof:typeof accpProof==="function"?accpProof(rivals[x.i],"a:"+x.k):null/* act-card3 (OD 29/11 ~20:31Z): an accuse act carries its proof facts (jaccp data, the act card draws them) */})}
  return out.filter(g=>g.acts.length).map(g=>Object.assign(g,{can:g.acts.filter(a=>!a.off).length,tot:g.acts.length}))}
 /* (2) run one act. res = {raw, skipped} from the on-figure game (undefined = no game played: plain odds) */

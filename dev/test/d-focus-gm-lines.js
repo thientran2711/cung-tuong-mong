@@ -11,6 +11,8 @@
    (f) GATE (D-FOCUS-GM-4 (a), law 3 «face = tap»): the talk «Vu oan» of a rival runs the vo* act of her band (jevdoor runAct VO_OLD → voTierFor) —
        its face must be THAT act: Tốn holds the act's Đức (and Bạc) exactly, Được its AOUT gain («chứng cứ»); the chest «Vu oan nàng» (opens door P16) shows
        a real Được, never «Tốn công, không được gì»;
+   (g) GATE (D-FOCUS-GM-5 (e), law 3: Mất = real outcomes) — no HINT piece in Mất (a plot road «Bày mưu … chuẩn bị N tuần …», «ra tay ngay chỉ …», «… thì đành bỏ mưu»,
+       the mini-game «tự chơi … khéo thì lên …»), read as the focus plaque reads it (kitFaceOf → jdf dfNoHint): the card keeps it in its own Kèm row;
    (c) REPORT (not gated, listed for the foreman): other bare counts («nắm 1 chứng cứ», «biết 2 điều») and lines whose Được / Mất name no mark / thing at all.
    usage: node dev/test/d-focus-gm-lines.js http://127.0.0.1:<port>/index.html · exit 0 = LINES PASS */
 const {chromium}=require('playwright');const URL=process.argv[2];
@@ -20,7 +22,7 @@ const {chromium}=require('playwright');const URL=process.argv[2];
  const out=await p.evaluate(()=>{document.getElementById('title').hidden=true;if(typeof kc2SelOn==='function')kc2SelOn=()=>false;start();if(S.srv){delete S.srv;try{deal()}catch(e){}}try{NLP=null}catch(e){}
   for(let i=0;i<3&&!S.dead;i++){Q.length=0;endTurn()}Q.length=0;S.bac=500;S.suc=80;S.rank=Math.max(S.rank,2);S.buoi=0;S.met=S.met||{};for(const x of rivals)S.met[x.id]=1;
   for(const x of liveRivals(true))try{oanAdd(x,S,20)}catch(e){}/* every rival resents her a little: the «Tạ lỗi» / «Nhún nhường» / talk lines that EASE oán are drawn (pvOan fall) */
-  const face=h=>{const d=document.createElement('div');h=String(h||'');d.innerHTML=/class="(kb|kr )/.test(h)?h:kitParse(h);const F=kitFaceOf(d);return {duoc:F.duoc.map(x=>x.t),mat:F.mat.map(x=>x.t)}};
+  const face=h=>{const d=document.createElement('div');h=String(h||'');d.innerHTML=/class="(kb|kr )/.test(h)?h:kitParse(h);const F=(typeof dfNoHint==='function'?dfNoHint:x=>x)(kitFaceOf(d))/* the focus plaque reader (jdf dfNoHint, D-FOCUS-GM-5 (e)) */;return {duoc:F.duoc.map(x=>x.t),mat:F.mat.map(x=>x.t)}};
   const UNIT=/^\s?(khắc|lượng|người|việc|món|lần|ngày|tuần|tháng|năm|tuổi|buổi|lá|thẻ|cái|vị|bạc)(?![\p{L}])/u;
   const rawNum=t=>{const re=/(\d+)/g;let m;while((m=re.exec(t))){const post=t.slice(m.index+m[0].length);if(UNIT.test(post))continue;return true}return false};
   const STAT='oán|ghen|thiện cảm|quý|Danh|Đức|Sủng|Sức|Bạc|Sắc|Tài|Tâm cơ|Tâm trạng|tin|thù|khỏe|tình ý';
@@ -32,6 +34,7 @@ const {chromium}=require('playwright');const URL=process.argv[2];
   const bad=[],rep=[],seen=new Set();let n=0,nh=0,nf=0,nvoT=0;
   const chk=(who,src,name,line,o)=>{if(!line)return;const F=face(line);const key=src+'|'+name+'|'+F.duoc.join('/')+'|'+F.mat.join('/');if(seen.has(key))return;seen.add(key);n++;
    for(const t of [...F.duoc,...F.mat])if(chgNum(t)&&rawNum(t)&&!/chứng cứ/.test(t))bad.push({k:'change-number',who,src,name,piece:t});else if(rawNum(t))rep.push({k:'count',who,src,name,piece:t});
+   for(const t of F.mat)if(/(^|\s|\()(Bày mưu\s|chuẩn bị \d+ tuần|ra tay ngay|thì đành bỏ|sinh nghi thì|tự chơi|khéo thì lên)/i.test(t))bad.push({k:'hint-in-Mất',who,src,name,piece:t});/* (g) D-FOCUS-GM-5 (e) */
    for(const t of [...F.duoc,...F.mat])if(/^cần\s/i.test(t))bad.push({k:'condition-in-result',who,src,name,piece:t});/* (e) */
    for(const t of [...F.duoc,...F.mat])if(/bớt (oán|ghen)|(oán|ghen)( ta| ngươi)?\s*[−-]/.test(t))nf++;
    for(const t of F.mat)if(/(^|\s)(bớt (oán|ghen)|(oán|ghen)( ta| ngươi)?\s*[−-]{1,3}(\s|,|$))/.test(t)&&!/(quý|thiện cảm)[^,]*[−-]/.test(t))bad.push({k:'fall-in-Mất',who,src,name,piece:t});/* (d) a FALL of her oán / ghen is her gain: it sits in Được, never Mất */
