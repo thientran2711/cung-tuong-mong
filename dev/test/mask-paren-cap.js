@@ -12,8 +12,12 @@ require('./lib/bigpage');const {chromium}=require('playwright');const fs=require
    ["line-start (",`(${N} sai người đến hỏi thăm.)`,/^\(Một vị /],
    ["after sentence (",`Bát giữ nguyên. (${N} sai người đổi bát.)`,/\. \(Một vị /],
    ["line start",`${N} sai người đến hỏi thăm.`,/^Một vị /],
-   ["mid-sentence",`Nghe nói ${N} sai người đến hỏi thăm.`,/nói một vị /]];
-  const out=[];for(const [k,s,re] of C){const a=k61Scrub(s,true,"",s,true);const el=document.createElement('p');el.textContent=s;document.body.appendChild(el);await new Promise(r=>setTimeout(r,60));const d=el.textContent;el.remove();
+   ["mid-sentence",`Nghe nói ${N} sai người đến hỏi thăm.`,/nói một vị /],
+   /* RV-E2-56: string path (log / dlgsVeil) with tags — a <br> or a tag after a sentence end keeps «(Một vị»; a dash mid-sentence stays lower */
+   ["<br> then (",`Nàng lấy trộm thư từ của ngươi.<br>(${N} hứa trả bạc.)`,/<br>\(Một vị /,1],
+   ["tag after . then (",`Bát giữ nguyên. <span class="r">(${N} sai người.)</span>`,/">\(Một vị /,1],
+   ["dash (",`Thử nhi — (${N} sai) — bị bắt.`,/— \(một vị /]];
+  const out=[];for(const [k,s,re,logOnly] of C){const a=k61Scrub(s,true,"",s,true);if(logOnly){out.push({k,log:a,dom:"(log path only)",ok:re.test(a)});continue}const el=document.createElement('p');el.textContent=s;document.body.appendChild(el);await new Promise(r=>setTimeout(r,60));const d=el.textContent;el.remove();
    out.push({k,log:a,dom:d,ok:re.test(a)&&re.test(d)})}return{out}});
  if(R.err){console.log('ERR',R.err);process.exit(2)}let bad=0;for(const x of R.out){if(!x.ok)bad++;console.log(x.ok?'PASS':'FAIL',x.k,'| log:',x.log,'| dom:',x.dom)}
  console.log(`mask-paren-cap: ${R.out.length-bad}/${R.out.length} pass, page errors ${errs.length}`);await b.close();process.exit(bad?1:0)})();
