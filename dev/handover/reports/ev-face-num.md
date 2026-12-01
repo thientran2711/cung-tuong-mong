@@ -292,3 +292,11 @@ LUẬT KIT TRƯỚC: «[OD:L491] … No kit yet → worker stops, reports to the
 1. Real taps Fold 755x1000 + iPad 1180x820 on a CDN-reachable build (list above), looked 3×.
 2. Bạc-on-face family (jecon actBac vs ACT.c) per the note above.
 3. After K-HINT-WINLOSS / K-TON-REL-2 / N1 land: `EXTRA=1 FACE=1 DLGS_STEP=6 node dev/test/ev-face-num-scan.js <out> fold,ipadAir` + act-audit cao + act-face-sum.
+
+---
+# §EV-FACE-RESCAN-4 — HANDOVER ONLY (worker session_01964izCoLYsA3b1t4K489UA, FOREMAN D c5; not started: rollover — ctx past START+40 %)
+Order (FOREMAN D 01/12 ~16:48Z): NEW branch review/ev-face-rescan-d off LIVE 269f21d2 (do not touch -c, under RV-D-26). Scheme Bạc on the face vs the real jecon price, whole family, Tốn exact = tap (law 3/4), forced gate LIVE FAIL → PASS + mutation, real taps Fold + iPad.
+- Evidence (my probe, LIVE + branch -c, rolls forced): «Giao cho người làm» Dò la Tốn «Bạc -15» while the tap took −30 / −33; bribe / block / lygian / poison / musk / catswap / slowpoison faces print ACT.c bạc (fmt(a.c)), real takes looked ×2 — VERIFY first without forcing roll (my probe overrode window.roll for every roll, which may double-pay); the test rcv-sab-face.js (B) prints Tốn «Bạc -82» for bribe on one seed and «-52» on another = the face already reads a seed-dependent price somewhere → find who.
+- Sources: jbal.js:483 note «jecon raises it by the target's rank / guards, and the lock words print that real price (actBac(k,a,t))»; grep `actBac(` in jecon.js / j6.js / j8.js; face printers = the same list as actCSee (jsgame sgJob both roads, j6 L26, j15 rvGroups, j9 L166, j25 optLine a.k) — a single `actCSee`-style display helper in jcover / jecon could swap c.bac for -actBac(k,S,v).
+- Forced gate idea: extend dev/test/rcv-sab-face.js part (B) to also compare Bạc in Tốn vs real Bạc change (roll forced only for the act's own aRoll, or wrap ap/apply to count bạc only).
+- Real taps: my /home/user/wt/efr3/.tmp/realtap.js was blocked by the «Sửa soạn nhập cung» preload card under the CDN stub; see dev/test/d-focus-gm-b.js / dev/test/lib/botlook for how they skip it.
