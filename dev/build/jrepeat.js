@@ -123,7 +123,7 @@ function pastReal(p){try{if(!p||p===S||typeof memList!=="function")return true;r
 function pastClaim(t){return PAST_RE.test(String(t||""))&&HER_RE.test(String(t||""))}
 /* card text: drop the sentences that claim a past that never happened (the HTML paragraphs are kept) */
 function pastScrub(h,p){if(pastReal(p))return h;return String(h).replace(/<p([^>]*)>([\s\S]*?)<\/p>/g,(all,a,inner)=>{if(!pastClaim(inner))return all;
- const sen=inner.split(/(?<=[.!?…])\s+/);const keep=sen.filter(x=>!pastClaim(x));PG.cut+=sen.length-keep.length;return keep.length?`<p${a}>${keep.join(" ")}</p>`:""})}
+ const sen=(inner.match(/[^.!?…]+[.!?…]*\s*/g)||[inner]).map(x=>x.trim()).filter(Boolean);/* no regex lookbehind (Safari < 16.4) */const keep=sen.filter(x=>!pastClaim(x));PG.cut+=sen.length-keep.length;return keep.length?`<p${a}>${keep.join(" ")}</p>`:""})}
 const PG={cut:0,scene:0,drop:0};window.PASTG=PG;
 Object.assign(window,{pastReal,pastClaim,pastScrub,PAST_RE});
 /* every dialogue scene (jdlgs dlgsMk = the one maker every family adapter calls): lines that claim a past with the other person are left out
