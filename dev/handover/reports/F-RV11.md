@@ -51,3 +51,13 @@ Same root, check while there: NPC Sắc now includes worn pieces (91 vs base 79)
 2. dev/test/kk87-fcond-scan.js: oracle = the one Sắc rule (her: effSac; NPC: seen-only), + an NPC hidden-poison row; branch 0 fails, LIVE row shown in the report.
 3. KIT.md KK87 line: canon-overwrite the «S.sac − conditions» wording to the one-number rule (law 14).
 4. Then re-run pnum-scan (Fold 1,2,3 + iPad 4,5), quickcheck on the restacked head. Fix on top of review/f-pnum d61fd845.
+
+## Re-check (01/12 ~21:30Z) — review/f-pnum 70404463 / 09ceae12 → **PASS**
+09ceae12 = 70404463 + merge of LIVE e3831aa9 (built only); game sources identical to my merge bd855540 (diff empty in dev/build, dev/test, dev/kit, CHANGE).
+- FAIL 1 fixed: FC.sacNow — her = effSac; another person = round(base + worn) − FC.loss (seen only). Probe hidden pz (dx=0, seen []): branch NPC Sắc 66 → 66 while her effSac-side value moves (59); LIVE 69 → 69.
+- FAIL 2 fixed: kk87-fcond-scan one-rule oracle + NPC hidden-poison row «dochid»: branch fails 0 / LIVE e3831aa9 fails 6 (her HUD misses worn +6 = B21) — scan bites LIVE.
+- KIT.md KK87 Part B overwritten in place (law 14). OK.
+- pnum-scan Fold seeds 1,2,3: branch 1 / LIVE e3831aa9 4. The branch's 1 = «Cầu tự · nhẹ» Danh +1 untold (Thanh minh festival chain) — the SAME fault is on LIVE (seed 1) and was not on 4af48caa: it came in with LIVE e3831aa9, not from this branch → FOR FOREMAN F: follow-up in the same family (not blocking). On head 74718a9c (LIVE 98fc3b0d) seed 1: 1 (same row), kk87 0.
+- quickcheck: on bd855540 (LIVE e3831aa9) «QUICKCHECK PASS · open 2452 ms · old save ok · perf (median of 3, new/live): render 249/275 ms, tab 416/514 ms, buổi 1797/2051 ms, tasks>200ms 34/30»; CORE GATES only G4 96-noise-hygiene = text-hygiene static j52.js:55 (identical on LIVE, routed to MAIN/D) + runtime «ta ta» in jselxd.js (seed text, file not touched by this branch, random robot life). On 6b24dc03 (LIVE 3edaeb16) a second run also showed G4 94-q-softlock FAIL (2) — re-run alone 2× on branch and LIVE: Q-SOFTLOCK PASS 4/4 → load flake. mk-layer-scan needs dev/art in the worktree (added; passes).
+- Laws: 3 (cards name real change, paid side shown), 4 (one reader rkVal, no own numbers), 6a (hidden stays hidden), 7/VANPHONG (words only), 9 (kit chips/rows only), 11 (pnum + kk87 scans), 16/17 (B7/B35 marks per OD L2677). d61fd845 wear «Danh +N» words removed = Foreman F logs it for the owner (law 16).
+- RESTACK review/f-pnum-rv **74718a9c** = FF of LIVE 98fc3b0d (built files rebuilt; LIVE moved twice during the review: e3831aa9 → 3edaeb16 → 98fc3b0d).
