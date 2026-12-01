@@ -11,7 +11,7 @@ for(const wh of (process.env.SIZES||"755x1000,1180x820").split(",")){const [W,H]
   document.querySelectorAll('#rtoast.on').forEach(e=>e.classList.remove('on'))});
  const visit=(k,n)=>p.evaluate(([k,n])=>{S.buoi=0;try{kitRing.close(true)}catch(e){}const L=liveRivals(true).filter(v=>v.alive&&!v.out);const R=S.roster;const kh=j95kh();
   for(const id in R.P){if(R.P[id]&&R.P[id][kh]&&R.P[id][kh][0]===k)R.P[id][kh]=['home','stay',null,'']}
-  L.slice(0,n).forEach((v,i)=>{const id='v'+v.id;R.P[id]=R.P[id]||[];R.P[id][kh]=[k,i?'visit':'stroll',i?'v'+L[0].id:null,i?'chuyện trò':'dạo bước'];S.met=S.met||{};if(S.met[v.id]==null)S.met[v.id]=0});
+  L.slice(0,n).forEach((v,i)=>{const id='v'+v.id;R.P[id]=R.P[id]||[];R.P[id][kh]=[k,'stroll',null,'dạo bước']/* each her own row: everyone placed is really there */;S.met=S.met||{};if(S.met[v.id]==null)S.met[v.id]=0});
   window.__walkFree=1;used=0;Q.length=0;S.hall=null;S.place='home';S.visit={k:'home',people:homePeople(),talked:false,tk:{}};tab='act';try{S.ent={d:j95sDay(),ids:[],at:k}}catch(e){}window.__accStay=1;goTo(k);delete window.__accStay},[k,n]);
  const settle=async()=>{for(let i=0;i<6;i++){await w(700);await clear()}await w(1200)};
  const shot=n=>p.screenshot({path:`${OUT}/${wh}-${TAG||'x'}-${n}.png`});
