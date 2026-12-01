@@ -13,6 +13,8 @@ function cv2Tell(v,txt,always){try{if(v===S||S.dead)return;if(always||hostility(
 /* the punishment she escapes: face words the kit reads as HER gain («ta khỏi bị …», K-FACE-RCV; no number in the face piece, it read as «Bị phạt −»), the result line with the months */
 function cv2Pun(P,line){const L=[];if(P.confined>0)L.push(line?`khỏi cấm túc (còn ${P.confined} tháng)`:"ta khỏi bị cấm túc");if(P.cutPay>0)L.push(line?`khỏi khất bổng (còn ${P.cutPay} tháng)`:"ta khỏi bị khất bổng");return L}
 function cv2Le(p){return Object.assign({},cvB().le.win,p===S?{tam:cvB().le.tam}:{})}/* «Theo Thái hậu lễ chùa»: Thái hậu thương, Đức, Danh + her Tâm (mood bar) in ONE write */
+/* «Kêu oan» lost: she is already punished (the door), so j8 punish(sev) often changed nothing (cấm túc = max) — the loss ADDS ko.add months to the punishment she bears (law 3: shown = applied) */
+function cv2KoW(P){return P.confined>0?`cấm túc thêm ${cvB().ko.add} tháng`:`khất bổng thêm ${cvB().ko.add} tháng`}
 function cv2Dad(p){if(p!==S)return `thân binh nhà ${cvNm(p)}`;try{const h=q72Dad();if(h)return `thân binh của phụ thân ${h.name}`}catch(e){}return "thân binh của phụ thân"}
 Object.assign(CV,{
  doi_bat:{n:"Đổi bát nước nghiệm máu",dom:"Mưu kế",src:p=>(p===S?!!(S.rt&&S.rt.ng&&!S.rt.ng.held):cvSt(p,"tamco")>=cvG().tamco)?cv2Court(p,"doc","doc"):null,tgt:()=>null,
@@ -28,10 +30,10 @@ Object.assign(CV,{
   T:[["vừa","Theo Thái hậu đi lễ chùa",p=>[["không bị cấm túc",!(p===S?S:p).confined]],()=>({...cvB().le.c}),()=>100,p=>cvW(cvSee(p,cv2Le(p)),p)/* law 3: the face reads the change the write would REALLY make now (unit-1 r3 cvSee) */,()=>"",
    p=>{const d=cvFx(p,cv2Le(p),"theo Thái hậu lễ chùa");return `${p===S?"Ngươi":cvNm(p)} theo Thái hậu lễ chùa Hộ Quốc: ${cvW(d,p)}.`/* the change that REALLY landed */},()=>""]],npc:()=>0},
  keu_oan:{n:"Kêu oan trước điện",dom:"Danh",src:p=>((p===S?S:p).confined>0||(p===S?S:p).cutPay>0)?cv2Court(p,"eun","eun"):null,tgt:()=>null,
-  T:[["vừa","Quỳ trước điện kêu oan",p=>[["đang chịu cấm túc hay khất bổng",(p===S?S:p).confined>0||(p===S?S:p).cutPay>0]],()=>({}),()=>cvB().ko.o,p=>`<span class="g">${cv2Pun(p===S?S:p).join(", ")||"ta khỏi bị phạt"}</span>`/* the j15 / jaccr «class g» convention: an escaped punishment is HER gain (the row parser read «cấm túc» as a loss → «Thành: Không được gì thêm») */,p=>`bị cho là khi quân: ${cvPunSee(p,cvB().ko.sev)}`,
+  T:[["vừa","Quỳ trước điện kêu oan",p=>[["đang chịu cấm túc hay khất bổng",(p===S?S:p).confined>0||(p===S?S:p).cutPay>0]],()=>({}),()=>cvB().ko.o,p=>`<span class="g">${cv2Pun(p===S?S:p).join(", ")||"ta khỏi bị phạt"}</span>`/* the j15 / jaccr «class g» convention: an escaped punishment is HER gain (the row parser read «cấm túc» as a loss → «Thành: Không được gì thêm») */,p=>`bị cho là khi quân: ${cv2KoW(p===S?S:p)}`,
    p=>{const P=p===S?S:p,L=cv2Pun(P,1);P.confined=0;P.cutPay=0;const g=cv2Giver(p,"keu_oan","thái giám giữ cửa");
     if(p!==S)cv2Tell(p,`${cvNm(p)} quỳ trước điện kêu oan (${g} cho vào), vua cho xét lại: nàng ta được giải hình phạt.`);return `${p===S?"Ngươi":cvNm(p)} quỳ trước điện kêu oan, ${g} cho vào, vua cho xét lại: ${L.join(", ")||"được giải hình phạt"}.`},
-   p=>`Kêu oan không thành, bị cho là khi quân: ${cvPun(p,"kêu oan không thành, bị cho là khi quân",cvB().ko.sev)}.`]],npc:v=>v.confined>0||v.cutPay>0?0:-1},
+   p=>{const P=p===S?S:p,w=cv2KoW(P);if(P.confined>0)P.confined+=cvB().ko.add;else P.cutPay=(P.cutPay||0)+cvB().ko.add;return `Kêu oan không thành, bị cho là khi quân: ${cvNm(p)} ${w} (còn ${P.confined>0?P.confined:P.cutPay} tháng).`}]],npc:v=>v.confined>0||v.cutPay>0?0:-1},
  mat_chi:{n:"Dò mật chỉ lập trữ",dom:"Mưu kế",src:p=>cvSt(p,"tamco")>=cvG().tamco&&rkOf(p)>=cvG().rankHi?cv2Court(p,"eun","eun"):null,tgt:()=>null,
   T:[["nặng","Dò mật chỉ sau biển Chính Đại Quang Minh",null,()=>({}),()=>cvB().mc.o,p=>`biết tên trong mật chỉ (chỉ để biết, không đổi ngôi thứ), ${cvW(cvSee(p,cvB().mc.win),p)}`,p=>`tội dòm ngó mật chỉ: ${cvPunSee(p,cvB().mc.sev)}`,
    p=>{const d=cvFx(p,cvB().mc.win,"dò mật chỉ");const h=S.heir&&S.heir.k;return `${cv2Giver(p,"mat_chi","Tổng quản")} lén mở hòm sau biển Chính Đại Quang Minh. Mật chỉ: ${h&&h.alive?`Hoàng thượng định lập ${h.name}`:"Hoàng thượng chưa định ai"}. ${cvW(d,p)}.`},p=>`Bị bắt khi dò mật chỉ: ${cvPun(p,"dòm ngó mật chỉ lập trữ",cvB().mc.sev)}.`]],npc:()=>0},

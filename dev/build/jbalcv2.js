@@ -8,3 +8,4 @@ Object.assign(BAL.cva.the,{cap:70/* the night chance ceiling (= j8 nightCh cl(�
 Object.assign(BAL.cva.ct,{npcSung:20/* an NPC of an Đại tướng quân house gets the door only while her Sủng is below this */,npcO:40/* an NPC's escape odds with the card */});
 BAL.cva.tell=25/* an NPC's card that touches her (frees her enemy, swaps a card over hers, flees) reaches her log when hostility(NPC, her) ≥ this, or always when it lands on her */;
 Object.assign(BAL.cva.ko,{sev:1/* «Kêu oan» failed: punish severity (j8 punish sev) */});Object.assign(BAL.cva.mc,{sev:2/* «Dò mật chỉ» caught */});Object.assign(BAL.cva.the,{sev:0/* «Đổi thẻ» caught: a light punishment */});
+Object.assign(BAL.cva.ko,{add:2/* «Kêu oan» lost: months added to the cấm túc / khất bổng she already bears */});
