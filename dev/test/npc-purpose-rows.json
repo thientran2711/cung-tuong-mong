@@ -1184,7 +1184,7 @@
 "group": "G1",
 "event": "NPC night prep; pillow/sendMaid/admonition/effort/custom",
 "fp": ";if(v.bac>=BAL.bacFee.npcMat&&roll(55)){ap(v,{bac:-BAL.bacFee.npcMat})",
-"done": "npcWhy(\"nightPrep\",{v})"
+"out": "E2-NIGHT-FLOW (owner OD 30/11 ~13:50Z (A), law 1): the prep step and the summons «Tiến cử hầu thay» are gone for her and for every NPC; no NPC choice left on this line"
 },
 {
 "f": "j75.js",
@@ -1202,7 +1202,7 @@
 "group": "G1",
 "event": "NPC night prep; pillow/sendMaid/admonition/effort/custom",
 "fp": "\"function\"&&amOn()?amSendQ(v):roll(3)){r+=sendMaid(v)}/* AG3: her own ",
-"done": "npcWhy(\"sendMaid\",{v})"
+"out": "E2-NIGHT-FLOW (owner OD 30/11 ~13:50Z (A), law 1): the prep step and the summons «Tiến cử hầu thay» are gone for her and for every NPC; no NPC choice left on this line"
 },
 {
 "f": "j75.js",

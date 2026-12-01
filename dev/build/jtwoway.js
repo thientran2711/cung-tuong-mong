@@ -31,7 +31,7 @@ Object.assign(BAL,{tw:{
     accFail:[8,25,20],vu:[10,5,4],ky:[3,1],conf:[20,15],reward:[20,10,3],
     /* pillow slander at night (her night2 option and an NPC's night, two-way row 24, AG2): odds = o[0] + Ân tình / o[1] + night score × o[2]
        − o[3] when he is Đa nghi − the target's Sủng / o[4] (he believes less against a favourite) + the speaker's Tâm cơ / o[5] (WHISPER-TGT, owner 29/11); thành: the target's Sủng −hit, liking −rel; hỏng: Đa nghi → the speaker's Sủng −dg[0], Danh −dg[1], else Sủng −fail */
-    pillow:{o:[30,2,3,10,6,5],hit:10,rel:5,dg:[6,3],fail:2}}
+    pillow:{o:[30,2,3,10,6,5],hit:10,rel:5,dg:[6,3],fail:2,relF:6,danhF:3,susp:[35,3]/* E2-NIGHT-FLOW (OD 30/11 ~13:50Z NẶNG «Thì thầm bên gối»): hỏng = bị lộ → the target resents the speaker (quý -relF), ngài chán ghét (Sủng -fail, Danh -danhF); thành may add «bị nghi»: the target Danh -susp[1] by chance susp[0] — her and every NPC (jagemp pillowDo) */}}
 }});
 function twCost(k){return (BAL.tw&&BAL.tw[k])||{}}
 /* can doer a pay deed k? (the player's rule: bạc ≥ price; a Sức cost needs more Sức than it costs, j76) */
