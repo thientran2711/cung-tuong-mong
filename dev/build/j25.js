@@ -3,7 +3,7 @@
 const HARMK={"Dò la":"spy","Tung tin đồn":"rumor","Bỏ độc vào trà nàng":"poison","Bỏ xạ hương vào thuốc nàng":"musk","Đẩy con nàng xuống hồ":"pond","Vu oan":"frame","Tố vượt phẩm":"vp","Đẩy nàng xuống hồ sen":"pushp","Ngáng chân nàng":"trip"};
 AOUT.trip=["nàng vấp ngã: Danh nàng -3 (có thai: có thể động thai)","bị thấy: nàng oán ngươi"];AOUT.pushp=["nàng rơi xuống hồ sen, Sức nàng giảm mạnh","bị lộ: bị phạt, nàng oán"];
 const RISKRE=/(lộ:|mách lại|nắm thóp|có thể (mách|nắm|bị|lật)|phật ý|bị khám|tội|ban chết|sẽ)/;
-(function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);const v=p&&p.ref;return A.map(a=>{a=Object.assign({},a);if(HARMK[a.n])a.k=HARMK[a.n];
+(function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);const v=p&&p.ref;return A.map(a=>{a=Object.assign({},a);if(HARMK[a.n])a.k=a.vk||HARMK[a.n];/* D-FOCUS-GM-4: «Vu oan» keeps the vo* key it runs */
   if(a.n==="Nhờ giúp đỡ"&&v&&aff(v,S)<netTh(v,"than")){a.lock=true;a.t=`cần nàng quý ngươi ${netTh(v,"than")} (${knows(v)?"đang "+aff(v,S):(typeof KIT_REL==="object"&&KIT_REL.unknown)||"chưa rõ"})`}
   if(a.n==="Cảnh báo nàng"&&/không có căn cứ/.test(a.x||"")){a.lock=true;a.t="chưa biết ai đang hại nàng"}
   if(a.open&&!S.inv.some(e=>!e.h)){a.lock=true;a.t="rương trống"}
@@ -18,7 +18,7 @@ function optK(a){try{if(a&&(typeof a.k==="number"||(typeof deck!=="undefined"&&A
 window.optK=optK;
 optLine=function(a){const o=oddsOf(a),capd=oddsCapped(a);const rolled=o<100&&!a.lock;const tc=optK(a);
  const kx=a.kem?" · kèm ngay: "+a.kem:"";/* ACT-MOVE-6: a side effect that comes either way (jtoil look reaction). K-KEM-EITHER (KK82, RV-199 INFO «Hỏi han sức khỏe»): labelled «kèm ngay:» so the kit rows (j63) put it above THÀNH / BẠI (gain → «Được ngay», loss → «Kèm»), never inside ONE block (the dress praise sat green inside BẠI, or only in THÀNH) */
- if(a.k&&AOUT[a.k]){return kitParse(actLineRaw(a.k,rolled?word(o):"",[`${tc} khắc`,fmt(a.c||{})].filter(Boolean).join(", "))+kx)}/* ACT-MOVE-6: kit rows like every other path (was the raw line: an empty card body where the frame does not re-parse) */
+ if(a.k&&AOUT[a.k]){return kitParse(actLineRaw(a.k,rolled?word(o):"",[`${tc} khắc`,fmt(a.c||{}),a.tonX||""].filter(Boolean).join(", "))+kx)}/* D-FOCUS-GM-4: + tonX (a price the run itself spends: shown, not charged by the talk runner) *//* ACT-MOVE-6: kit rows like every other path (was the raw line: an empty card body where the frame does not re-parse) */
  /* ACT-MOVE-6 law 3: an x that already carries its own kit labels (odds word · thành: … · hỏng: …, e.g. jration «Lấy trộm son phấn») is passed whole — never nested inside one «thành:» row */
  {const xp=String(a.x||"").replace(/<[^>]+>/g,"");if(/(^|·\s*)(thành|hỏng|kèm|được|bại)\s*:/i.test(xp)){const ow=rolled&&!xp.split(" · ").some(s=>KA_ODDS.test(s.trim()))?word(o):"";return kitParse([ow,`tốn: ${tc} khắc${a.c&&fmt(a.c)?", "+fmt(a.c):""}${a.tonX?", "+a.tonX:""}`,String(a.x)].filter(Boolean).join(" · ")+kx)}}
  const xs0=String(a.x||"").split(" · ").filter(Boolean);const wt=xs0.filter(s=>/^chờ \d+ khắc$/.test(s)),xs=xs0.filter(s=>!wt.includes(s));const gain=xs.filter(s=>!RISKRE.test(s)),risk=xs.filter(s=>RISKRE.test(s)).concat(a.risk?[a.risk]:[]);

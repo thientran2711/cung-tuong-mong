@@ -63,7 +63,10 @@ function dfOneFace(o){if(!o||!o.door||typeof ONE!=="object"||!ONE||typeof ONE.mo
  /* Được / Mất (+ odds word) from the picked member's OWN line (jone d.mx, unflattened: a taste piece «chuộng giản dị» stays); Tốn from the option line (own price + the other ways' pieces) */
  const F=kitFaceOf(!tier&&o.mx?rd(o.mx):d);
  /* its Tốn pieces too (the member's own price + the other ways' «<way>: …» pieces, jone tonx): a Ngáng chân pick showed «2 khắc · Hạ độc: Đức 10» — its own Đức 4 hidden */
- /* D-FOCUS-GM-3 (law 3, real tap): a TIER door's Tốn = its kline Tốn (the open tier's price, «1 khắc · Bạc 10»), not the host's bare «1 khắc» (Nâng đỡ hid its Bạc) */F.tonL=[...d.querySelectorAll(".kr-ton .krv .ef")].map(e=>e.textContent.replace(/\s+/g," ").trim()).filter(t=>t&&!/^không$/i.test(t));return F.duoc.length||F.mat.length?F:null}catch(e){return null}}
+ /* D-FOCUS-GM-3 (law 3, real tap): a TIER door's Tốn = its kline Tốn (the open tier's price, «1 khắc · Bạc 10»), not the host's bare «1 khắc» (Nâng đỡ hid its Bạc) */const tl=e=>[...e.querySelectorAll(".kr-ton .krv .ef")].map(x=>x.textContent.replace(/\s+/g," ").trim()).filter(t=>t&&!/^không$/i.test(t));F.tonL=tl(d);
+ /* D-FOCUS-GM-4 (law 3, D-FOCUS-GM-3 item 3): a ONE door's Tốn = the PICKED member's own Tốn (its khắc and price = what the ✓ takes) + the other ways' «<way>: …»
+    pieces of the option line (jone tonx) — never the host option's khắc beside it («1 khắc · 2 khắc» while the tap took 2) nor a price the copy lost */
+ if(!tier&&o.mx){const own=tl(rd(o.mx));if(own.length)F.tonL=own.concat(F.tonL.filter(t=>/^[^:]{2,40}:\s/.test(t)&&!own.includes(t)))}return F.duoc.length||F.mat.length?F:null}catch(e){return null}}
 window.dfOneFace=dfOneFace;
 function dfTxt(h){if(!h)return"";const d=document.createElement("div");d.innerHTML=String(h);return d.textContent.replace(/\s+/g," ").trim()}
 /* ONE rule: which button of a person card is an ACT. Not acts: group tabs (.pct), ✕ (#popx / .pcx / .kit-x), and the info chips of the card head

@@ -92,6 +92,14 @@ function voWhy(a,t,i){if(!t||a===t)return"không tự vu chính mình";if(VB().b
 /* law 1 (RV-E2-11 #1): the tier a doer may use on t = her harm band toward t (j24 bandVT: nhỏ → Nhẹ, nặng → Vừa, sát hại → Nặng), falling to a lower tier she can pay */
 function voTierFor(a,t){if(!a||!t||a===t)return -1;let b=1;try{if(typeof bandVT==="function")b=bandVT(a,t)}catch(e){}let i=Math.max(0,Math.min(VB().k.length-1,(b|0)-VB().bandOff));
  for(;i>=0;i--)if(!voWhy(a,t,i))return i;return -1}
+/* D-FOCUS-GM-4 (law 3 «face = tap», OD L2677; RV-E2-11 #1 family): the vo* act her old «Vu oan» road REALLY runs (runAct VO_OLD → this key), so its face reads it:
+   voKeyFor = the key; voFace = that tier's own line (Tốn = khắc + the act's Đức / Bạc exact, Được / Mất = AOUT of the tier, odds word); voRange = the P16 face
+   over the tiers she can open now (K-TIER-RANGE kitLineRange, like a TIER door face) */
+function voKeyFor(a,t){const i=voTierFor(a,t);return i<0?"":VB().k[i]}
+function voOpt(t,k){const A=ACT[k];return {n:"Vu oan",k,vk:k,act:1,o:A.o?actOdds(S,t,k):100,x:A.x||"",tonX:(fmt(A.c)||"").split(" · ").join(", ")}}
+function voRange(t){try{const K=VB().k.filter(k=>ACT[k]&&ACT[k].ok(S,t));if(!K.length||typeof kitLineRange!=="function")return"";const shut=VB().k.filter(k=>!K.includes(k)).map(k=>(DOOR.byK("P16")||{tiers:{}}).tiers["a:"+k]).filter(Boolean);
+ return kitLineRange(K.map(k=>optLine(voOpt(t,k))),{sure:1,note:shut.length?`${shut.join(", ")} chưa làm được`:""})}catch(e){console.error("vo range",e);return""}}
+window.voKeyFor=voKeyFor;window.voOpt=voOpt;window.voRange=voRange;
 /* one tap's REAL result (no roll): one outcome of the tier's pool, the planted deed + pieces (+ bought witnesses) — the caller rolled already */
 function voHit(a,t,i){const B=VB(),P=B.P[i];const W=voWays(a,i);const w=W[Math.floor(Math.random()*W.length)];let what="",item=null;
  if(w==="cai"){const ix=voItem(a);const e=a.inv.splice(ix,1)[0];e.pby=e.by;e.gh=key(a);e.by=key(a);e.pl=1;t.inv=t.inv||[];t.inv.push(e);item=e.k;what=`lén cài ${(itm(e.k)||{}).n||"món đồ"} của mình vào rương ${nmOf(t)}`}
