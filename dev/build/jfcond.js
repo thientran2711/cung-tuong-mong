@@ -55,7 +55,10 @@ FC.lossAll=function(p){/* RV-197c (law 4): the face conditions with the SAME d.s
    The HUD, the «gốc» chip, every result card (j19 rkVal / rsnap) and the mirror card read THIS one number, so a worn piece «mặc: Sắc +2» moves the bar
    and a «Vụng về» face's −5 shows on the card that made it. Old saves / no effSac: base − conditions as before. */
 FC.wear=function(p){try{const w=typeof wearBonus==="function"?wearBonus(p||S):null;return w?Math.round(w.sac||0):0}catch(e){return 0}};
-FC.sacNow=function(p){p=p||S;try{if(typeof effSac==="function"){const v=effSac(p);if(isFinite(v))return Math.max(0,Math.round(v))}}catch(e){}return Math.max(0,(p.sac||0)-FC.lossAll(p))};
+FC.sacNow=function(p){p=p||S;if(p===S){try{if(typeof effSac==="function"){const v=effSac(p);if(isFinite(v))return Math.max(0,Math.round(v))}}catch(e){}return Math.max(0,(p.sac||0)-FC.lossAll(p))}
+ /* another person (F-RV11 #1, law 6 / KK87): what SHE can see of her — base + what she wears − only the conditions that show (FC.loss); a hidden poison
+    (no chip) never moves the Sắc shown on that person's card, while effSac (her real Sắc in rolls) still counts it */
+ return Math.max(0,Math.round((p.sac||0)+FC.wear(p))-FC.loss(p))};
 /* the ONE Sắc text for every place that prints a person's Sắc (law 11 scan dev/test/kk87-fcond-scan.js): «59 · gốc 71» while a condition takes some off.
    For someone else only what she can SEE counts (a hidden poison never shows on their number). */
 window.sacShow=function(p){try{p=p||S;const base=Math.round(p.sac||0);const v=FC.sacNow(p);return v<base?`${v} · gốc ${base}`:v/* «gốc N» only when lower (KK87); a worn piece raises the one number */}catch(e){return p&&p.sac}};
