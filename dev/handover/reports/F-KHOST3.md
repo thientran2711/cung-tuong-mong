@@ -1,7 +1,7 @@
 # F-KHOST3 report — host-cover «no way out» dialogs (s22r «Xử trí», s22t «Bắt mạch, chữa bệnh» / «Tiết Đông chí · Chuyện bên lề hội» / «Tin chờ người sai đi»)
 PRIORITY #1 CHECK: OD 0 (khideout/kszlive/ghost) | main 265b8b62 jksize kszLiveReset3 (KIT §32.8b «reset before EVERY render»), jk4 KIT 32.5d kitDlgReach (F-KHOST/F-KHOST2) — REUSED and extended | review/* f-khost*, flight2-s22 (dumps s22r, s22t, s22m, s22n) | claims F-KHOST (archived) → F-KHOST3 (Foreman F ROOT 10 → F c1)
 KIT CHECK: reuses kpanel / #modal .dlg / live v3 frame (kitFrameLive3, jksize) / KIT 32.5d guard (jk4); no new chip/row/frame/button/CSS. KIT_REQUESTS FYI line for keeper B-KIT-ROWS-5 (F c1 ruling: pure-fix exception, no look change).
-START_CTX ~3 %. Branch review/f-khost3 (FF of LIVE 265b8b62).
+START_CTX ~3 %. Branch review/f-khost3 (FF of LIVE 2f27bb49; restacked e4aca93f → d127a760 → 265b8b62 → b8f2bd02 → 541d6edc → 2f27bb49).
 
 ## Root cause (two faults, one family)
 1. STRIPPED FRAME. jksize's outermost showModal wrapper runs `kszLiveReset3` (drops kszf/ksz3/kszlive + data-* + --kszfh/--kszcw) BEFORE the inner chain.
@@ -44,7 +44,14 @@ Every live v3 frame here (each person's doors + the save's own talk-stage card; 
   reached by touch (3/3, 4/4, 3/3, 4/4, 3/3) on LIVE AND fix — a reload repaints Q[0], so the ghost itself cannot be replayed from a save (it is a
   runtime state); it is reproduced by the scan's H/W/T paths. «option picked by real tap → life moves on» FAILs identically on LIVE and fix for the
   talk-stage hands (khrv taps once; a stage hand needs pick + confirm — my probe closes them with 2 taps); nohit-5 moves on (ok) on both.
-- quickcheck: see READY note.
+- FINAL on 2f27bb49 (sha in the READY note): scan cover 452x1158h + Fold 755x1000 + iPad 1180x820: LIVE FAIL 20 per size (H 7/7, W 7/7, T 6/6), fix PASS.
+  Pixel compare R path (live frames that DO rebuild) Fold + iPad + cover: dialog identical everywhere; differing pixels only BEHIND the dialog
+  (rail badge dot, the stage figure's idle sway). kpanel-reach direct 1180+755 PASS 46. khost-reach: 46 ok + 2 FAIL «(3e) stripped talk-stage hand 3/4»
+  at 452 + 412 — IDENTICAL on LIVE 2f27bb49 (pre-existing since LB-1 kit changes; on 265b8b62/b8f2bd02 the same test PASSED 48) → not this branch.
+- quickcheck: 265b8b62 run = FAIL perf only (longTaskMax 5307 vs live 2938; tasks>200 84 new vs 99 live; buổi 2837 vs 3078); b8f2bd02 run = FAIL perf
+  (longTaskMax 5356 > 5000, live 4674) + G3 kit-conform «tutorial: 1 intro pages» once — G3 re-run standalone 2/2 PASS on LIVE and fix alike (flaky).
+  The box swings (F-KHOST perf notes: max task 1955…6670 on LIVE alone). Two later runs were lost to container restarts → F-QC2 pre-land check.
+- Ghost-net count in a long life: ask s22 pre-land life to print KIT_GHOST_R / KIT_GHOST_TAP / KIT_GHOST / KSZ_KEEP.
 
 ## Open / not this unit
 - TWOTAP hand ×2, «kipgo» off-screen ×1 (s22t notes): other families, not touched.
