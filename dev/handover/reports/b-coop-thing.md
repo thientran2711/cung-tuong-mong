@@ -394,3 +394,20 @@ LIVE 4cece446 merge: assemble.py conflict = LIVE list (+ jbalcd jcard jbalcv jca
 State: r3 @ 67980878 pushed; full gates running from /tmp/claude-0/gates3.sh (scene, rankfill, room-clock, one-core, npm, kit-std, presence ×2, week-wait ×4, qwait, e2e, thin-g swap0×5 + swap1×5) → logs /tmp/claude-0/G3 (container-local).
 Next: if gates green (thin-g ×10 0 page errors, G10 rows ok) → RV READY to B-RV-10 session_01N1tNP6x9TtBYkp3XidvtBq + line to Foreman B c7 session_01N1tNP6w1kfPcbGWw55UAXL. Also owed for B-RV-10: scene-owner-scan page part alone, e2e (watch the one 142/144 night nf hand-off seen once on r2 at load). If flip-move r5 lands first: rebase/merge LIVE, keep both jkitsel changes.
 Local: cd coop/worker && npx wrangler dev --local --port 8787 --ip 127.0.0.1; python3 dev/build/assemble.py; bash dev/site/build_site.sh after a LIVE merge (assets.json = LIVE).
+
+### SEAT 7 — r3 gate state + ROLLOVER HANDOVER (seat 7 → seat 8) — 12/01/2026 ~23:50Z (context roll point reached)
+Branch **review/coop-thin-g-relive-r3 @ 6fa84e31** (pushed): 67257bc3 RANK-FILL · 002b3043 merge LIVE 4cece446 · 67980878 rank-fill-scan · 6fa84e31 keeper-15 conditions (net wraps once: `__rkNet`, `__orig`; KIT.md note under kitFrameLive3 PHASE 2 · LIVE). KEEPER OK: keeper 14 (kitScene onGone, 22:23Z) + keeper 15 B-KIT-ROWS-15 session_01N1tNP2NeUcq22Y56Y3gpK1 (RANK-FILL, 23:16Z, conditions met in 6fa84e31; owed: prove net no-op outside co-op = kit-std-scan Fold+iPad solo same counts as LIVE → LIVE 4cece446 = X01–X13 all 0; r3 67980878 kitstd = all 0 → paste both).
+GATES on 67980878 (/tmp/claude-0/G3, container-local):
+| gate | result |
+|---|---|
+| scene-owner-scan (alone, first) | PASS |
+| rank-fill-scan | PASS (before 48dc9188 FAIL 5) |
+| room-clock / one-core / npm / kit-std | 13 · PASS · ALL OK · all 0 |
+| e2e BANHOA tt | 143/143 |
+| presence | 35/35 (2nd running) |
+| week-wait | SWAP0 34 ×2, SWAP1 34 + 33/34 (A1 «guest presses Sẵn sàng at the last buổi» — not yet looked at) |
+| qwait | 5/7 (rows 2: copy wait) — same load flake as r2 (r2 alone rerun 7/7); rerun alone |
+| thin-g ×10 (swap0×5, swap1×5) | all 28 base rows ok ×10 (0 G1 stalls), **«G10 no page error … 10 s of her new life» ok ×10**; NEW row «G10 her person keeps a rank» **FAIL ×10** — see below |
+FINDING (new, from the rku-trace): her S.rank is a number every time (fill count 0 = the source fill never needed in 10 runs), but rkName THROWS (caught upstream, so no page error) for ANOTHER person v during the opening days after her rebirth: stack rkName ← knownList (jhc:48 `rkName(v)`) ← KNOWN ← pcfTaste ← pcfInfo ← pcard; TypeError RANKS[undefined].n ⇒ a person card (pcard) is drawn for a person with no rank who is not caught by the «Tú nữ» guards (jselxsc rkName wrapper: p.tuNu && T(); jnseq nsPre: p.tuNu && nsTu() or Z.keptV). Effect: that card's info part silently fails (law 6b real person / law 3 clear result). Same family as REVIEW 3 (rank reader on a rankless person).
+NEXT (seat 8): (1) add the person to the rku-trace throw snapshot (arguments[0]: id, name, tuNu, rank, r0, coop, which list) and catch it in 1 thin-g run; (2) fix the family at the source: every person a card can show during the opening days gets «Tú nữ» (tuNu flag on that list) or rkName/kszRankName/rkOfFace treat a rankless non-S person as «Tú nữ» only while selx days are on (nsPre extension) — no silent catch; (3) narrow the G10 row to: S.rank missing (poll) + any rkName/kszRankName throw (keep — it now proves the fix), rerun thin-g ×10 0 FAIL; (4) look at week-wait SWAP1 A1 (1 of 4) + rerun qwait alone; (5) restack on LIVE 918e1419 (Foreman B ROOT 5 order) — assemble.py = LIVE list + jbalpr.js after jbal.js; keep both jkitsel changes if kit-flip-move-r5 landed; bash dev/site/build_site.sh; assets.json = LIVE; (6) RV READY to B-RV-10 session_01N1tNP6x9TtBYkp3XidvtBq + line to Foreman B ROOT 5 session_01N1tNP6sPj2Jv9G79ieQpWh.
+Local: cd coop/worker && npm install && npx wrangler dev --local --port 8787 --ip 127.0.0.1; python3 dev/build/assemble.py; gate list = seat-7 gates table; diagnostics libs: dev/test/lib/scn-trace.js (week-wait), lib/rku-trace.js (thin-g).
