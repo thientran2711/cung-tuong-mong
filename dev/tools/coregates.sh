@@ -63,7 +63,16 @@ fi
 # G4 hooks
 for h in $(ls "$KIT/dev/tools/quickcheck.d/"*.sh 2>/dev/null | sort); do
   n=$(basename "$h" .sh)
-  QC_WT=$WT QC_URL=$U/_aa.html QC_OLD_URL=$OLDU QC_OUT=$OUT QC_KIT=$KIT timeout 600 bash "$h" > "$OUT/g4-$n.txt" 2>&1 || { tail -6 "$OUT/g4-$n.txt"; FAILS+=("G4 $n ($OUT/g4-$n.txt)"); }
+  # F-GATE-LOG (11/30): one progress line per hook (a healthy run takes ~30 min and used to print nothing until the end). The hook runs in its OWN session (setsid) under a
+  # watchdog: after 600 s the whole group gets TERM, 10 s later KILL, and the group is KILLed again when the hook returns, so a browser driver that ignores TERM cannot
+  # survive as an orphan node (RV f-gate-log: GNU `timeout -k` only KILLs the direct child, a TERM-ignoring grandchild lived on; tested with a tiny limit)
+  echo "hook $n start"; H0=$(date +%s)
+  QC_WT=$WT QC_URL=$U/_aa.html QC_OLD_URL=$OLDU QC_OUT=$OUT QC_KIT=$KIT setsid bash "$h" > "$OUT/g4-$n.txt" 2>&1 & HP=$!
+  ( sleep "${QC_HOOK_TIMEOUT:-600}"; kill -TERM -- -$HP 2>/dev/null; sleep 10; kill -KILL -- -$HP 2>/dev/null ) & WD=$!
+  wait $HP; HRC=$?
+  pkill -P $WD 2>/dev/null; kill $WD 2>/dev/null; wait $WD 2>/dev/null; kill -KILL -- -$HP 2>/dev/null
+  if [ "$HRC" != 0 ]; then tail -6 "$OUT/g4-$n.txt"; FAILS+=("G4 $n ($OUT/g4-$n.txt)"); fi
+  echo "hook $n done in $(( $(date +%s)-H0 )) s$([ "$HRC" != 0 ] && echo " · FAIL rc=$HRC")"
 done
 # G5 co-op one world (owner CO-OP FIRST): until the 50-coop-one-world.sh hook is in this kit, run the probe straight from the sha if it has one
 if ! ls "$KIT/dev/tools/quickcheck.d/"*coop-one-world*.sh >/dev/null 2>&1 && ! skip G5; then
