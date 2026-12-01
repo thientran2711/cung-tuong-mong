@@ -1097,3 +1097,4 @@ RV-E2-42 (re-reviewer r3 review/e2-home-guest e274c883, strict runtime probes) |
 E2-PARITY-FIX-2 (fix RV-E2-37 FAIL: one Cầu con deed for her+NPC, one Cầu tự gate; + bundle-2 base rows up drop ×2 / hh Thăng phẩm / maid:beside at source) | review/e2-parity-fix (on le1-bundle-2 1086961a+) | session_01DgYSWkpvnFTcwcApscLQa6 (opus, Foreman E2 c5) | RUNNING | 01/12 01:04Z
 B-KIT-ROWS-10 (B kit keeper, HANDOVER r11; lc51-b finish 62d8e597 → K-POP-3RD) | review/kit-*, review/lc51-b | session_01N1tNP5nv51bEs18LjQF1XY (opus, FOREMAN B c4) | RUNNING | 01/12 01:11Z
 RV-E2-43 (re-reviewer N16 unit 1 review/e2-n16-cards d2de1663) | reports/e2-n16-cards-rv2-e2.md | session_01DgYSWksfUwrpcp2ZsG9m5k (opus, Foreman E2 c5) | RUNNING | 01/12 01:25Z
+RV-D-9 (BIG reviewer review/d-chain-r2 eea9a056, delta vs RV-D-5 FAIL) | reports/d-chain-r2-rv9.md | session_01964izFWuR93SFC1jPn4mZz (opus, Foreman D c3) | RUNNING | 01/12 01:27Z
