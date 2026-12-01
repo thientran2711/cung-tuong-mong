@@ -62,3 +62,16 @@ Shots (CDN, before = LIVE 4cece446, after = r5): https://ctm-img.victoria-tntt.w
 ### VERDICT: FAIL (2) → keeper B-KIT-ROWS-15 (r6); talk_held scope of REVIEW 6 re-run on r6 together
 1. Việc nhờ ask (q72 offer, tour p.75 — the owner's own example) still shows its choices as long flat option rows inside the person frame; the owner's card rule covers it by name. Make it a card hand (front full picture + short name + odds squares; tap → grows to centre while flipping; back info only, same 3:4 shape). Whole family (law 11): every frame whose choices are kit option cards but is excluded from the hand today (KIT §101 «NOT a hand: … person dialogs (.kpdlg)» and the like) → scan + list + before/after; canon-overwrite that KIT line with OD 01/12 ~22:00Z (a PERSON PICKER — every card a person — stays the portrait picker). Evidence: UI-tour pages p.75 + an event + Bàn bài, Fold + iPad, before/after.
 2. FRONT «full hình» (owner: «mặt phía trước là full hình, đại diện hình minh họa … cái tên … cái thanh tỷ lệ … thôi»): the r5 front shows the picture on the top ~60 % then a name strip and an EMPTY band with a rule line under the name (Fold 135×178, iPad 98×139). The illustration fills the card face; the short name sits on it (kit name band), odds squares on top; no empty band. Whole family: every hand front (events, Việc nhờ, Bàn bài, kitHand.mount panes).
+
+## REVIEW 5 — kit-face-tests-fix-2 r2 05a46f3b (B-KIT-D-3; fix of REVIEW 1 FAIL 1; keeper 14 OK 22:23Z, keeper 15 re-ran kit-hand-settle PASS; B-QC-2 qc PASS on d98b2215; author UI tour review/tour-kit-d3 f9319e64)
+KIT CHECK: inside jkhand kitHandLay spill() — rows measured by the offsetTop chain inside the card (layout ignores transforms); .khmeas CSS removed; KIT.md K-FACE-SETTLE rewritten in place.
+Merge on LIVE 4cece446 = **review/kit-face-tests-fix-2-rv10 37682acc** (clean + rebuilt; ancestor = origin/main).
+| check (built rv10) | result |
+|---|---|
+| my re-lay transition probe ×2 (Fold + iPad) | 0 new transitions, cards stay fanned (= LIVE) — REVIEW 1 FAIL 1 fixed |
+| kit-hand-settle (new) | PASS |
+| kit-face-r3 ×3 | ALL PASS, C2 0 / 0 every run (C2T Fold 0, iPad 5–7) |
+| kit-hand · badge-hand · kit-pick · kit-faces-opts | PASS · PASS (0 bad of 17) · ALL PASS ×2 sizes · 36 / FAIL 0 |
+| cross-unit merge-tree | winloss-rv10: clean · flip-move-r5: only assemble.py (flip-move vs LIVE list, known) |
+LOOK (my shots DSF 1, Fold + iPad, 3-card hand + lifted card): fanned, faces whole, no cut text. «thiện cảm 0» on the raw-x synthetic card = LIVE raw-x family (review/kit-q-raw), not this unit.
+### VERDICT: ★ PASS → LB-1: LAND READY review/kit-face-tests-fix-2-rv10 37682acc
