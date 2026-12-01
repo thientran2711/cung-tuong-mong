@@ -24,21 +24,19 @@ function covO(b){return chBandO(Math.max(0,Math.min(BAL.odds.cut.length,b|0)))}
 const COV={ctx:0,sync:0,k:null,last:[]};
 /* deeds whose road already takes Đức (ACT cost c.duc, or listed in cover.ownDuc after the scan) — the hook never takes it twice */
 function covOwnDuc(k){try{if(covB().ownDuc.includes(k))return true;const A2=ACT[k];return !!(A2&&A2.c&&A2.c.duc<0)}catch(e){return false}}
-/* EV-FACE-SVT (law 3 / law 6 «face = real effect», law 4, law 11; RV-D-31 r3 N1): the Đức the deed hook below takes is the ONE number covDucN — the hook
-   and every choice face read it (actLine j17 «Hại người» acts, Mua chuộc / Dọa tố / Cài người hầu / Bày mưu / lén mua đồ cấm / liếc mắt / nhận quà lén / Thu
+/* EV-FACE-SVT (law 3 / law 6 «face = real effect», law 4, law 11; RV-D-31 r3 N1): the Đức the deed hook below takes is the ONE number covDeedN — the hook
+   and every choice face read it (the «Hại người» ACT printers: review/ev-face-rescan-c actCSee / covDucSee, the same tier table; here: Mua chuộc / Dọa tố / Cài người hầu / Bày mưu / lén mua đồ cấm / liếc mắt / nhận quà lén / Thu
    làm tai mắt / Bắt quỳ, vả miệng …: every road whose tap writes a deed through deedAdd). The face piece is the REAL drop: clamped at her Đức (0 → none);
    `own` = the road's own Đức taken beside the hook (j83 ducIllBuy) so the face prints the sum. The tap takes it on EVERY try (deedAdd runs before the roll),
    so it stands in the «tốn» row. Covert acts take NO bất kính (jsvt svtEtq is the OPEN talk only; see svtEtqX). */
-function covDucN(k){try{if(!k||covOwnDuc(k))return 0;return covB().duc[covTier(k)]||0}catch(e){return 0}}
-function covDucSee(k,own,p){const n=covDucN(k)+(own||0);if(!(n<0))return 0;let cur=0;try{cur=Math.max(0,+((p||S).duc)||0)}catch(e){}return Math.max(n,-cur)}
-function covDucX(k,own,p){const n=covDucSee(k,own,p);return n?`Đức ${balSg(n)}`:""}
+function covDeedN(k){try{if(!k||covOwnDuc(k))return 0;return covB().duc[covTier(k)]||0}catch(e){return 0}}
+function covDeedSee(k,own,p){const n=covDeedN(k)+(own||0);if(!(n<0))return 0;let cur=0;try{cur=Math.max(0,+((p||S).duc)||0)}catch(e){}return Math.max(n,-cur)}
+function covDeedX(k,own,p){const n=covDeedSee(k,own,p);return n?`Đức ${balSg(n)}`:""}
 /* the same piece glued into a face string: pre (default ", ") + piece, or nothing */
-function covDucT(k,pre,own){const x=covDucX(k,own);return x?(pre==null?", ":pre)+x:""}
+function covDeedT(k,pre,own){const x=covDeedX(k,own);return x?(pre==null?", ":pre)+x:""}
 /* Dọa tố đối thực (threatServ): on the default road the servant's own choice (jagacts3 threatServ wrapper, p3CnvOn + lover + master = the same test)
    answers through cnvBlackOpts and NO deed is written → no Đức; only the tmRefuse road (servant's own choice off) writes «sthreat» */
-function covThreatT(s,pre){try{if(s&&s.lover&&typeof p3CnvOn==="function"&&p3CnvOn(s)&&typeof ownerOf==="function"&&ownerOf(s))return""}catch(e){}return covDucT("sthreat",pre)}
-/* the act keys runAct writes a deed for (jtruth: BAL.charge.actW) — the face of an ACT act carries the Đức only for those */
-function covActDucX(k,p){try{return BAL.charge.actW[k]!=null?covDucX(k,0,p):""}catch(e){return""}}
+function covThreatT(s,pre){try{if(s&&s.lover&&typeof p3CnvOn==="function"&&p3CnvOn(s)&&typeof ownerOf==="function"&&ownerOf(s))return""}catch(e){}return covDeedT("sthreat",pre)}
 /* a deed undone (the act did not run: jtruth runAct / bribeServ / threatServ / plantServ / illBuy / newPlot70 wrappers) gives back the Đức its hook took */
 (function(){const u0=deedUndo;deedUndo=function(p,d){const r=u0.apply(this,arguments);try{if(p&&d&&d.dc){p.duc=(+p.duc||0)-d.dc;d.dc=0}}catch(e){}return r}})();
 /* ---- 1 + 5: the deed hook (outside jcharge's witness hook: the witnesses are already written) ---- */
@@ -46,7 +44,7 @@ function covActDucX(k,p){try{return BAL.charge.actW[k]!=null?covDucX(k,0,p):""}c
 (function(){const d0=deedAdd;deedAdd=function(p,k,t){const d=d0.apply(this,arguments);try{if(!d||!p||COV.sync||deedSyncGuest(p))return d;const B=covB(),x=covTier(k);
  d.x2=x;/* the weight the deed carried when done */
  if(COV.ctx>0&&!COV.force&&!roll(covO(B.trace.band[x]-covG(p)))){p.dw=Math.max(0,(p.dw||0)-(d.w||0));d.w=0;d.cl=1}
- {const n=covDucN(k);if(n&&typeof ducAdd==="function"){const b0=+p.duc||0;ducAdd(p,n,d.x||"việc sai trái");d.dc=(+p.duc||0)-b0/* the Đức really taken (EV-FACE-SVT: deedUndo gives it back) */}}
+ {const n=covDeedN(k);if(n&&typeof ducAdd==="function"){const b0=+p.duc||0;ducAdd(p,n,d.x||"việc sai trái");d.dc=(+p.duc||0)-b0/* the Đức really taken (EV-FACE-SVT: deedUndo gives it back) */}}
  /* her result card: her own deed, or an NPC's deed on her (OD ~00:15Z «hers or an NPC's toward her») */
  if(p===S||(t&&t===S)){let sw=[];try{sw=chHere(p).filter(x=>x!=="me")}catch(e){}COV.last.push({d,seq:S.logSeq||0,sw});if(COV.last.length>8)COV.last.shift()}}catch(e){console.error("jcover deed",e)}return d}})();
 /* chDeedMap counted a 0-weight deed as 1: a clean / wiped deed leaves no piece to find */

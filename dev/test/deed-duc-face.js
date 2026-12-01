@@ -1,7 +1,7 @@
 /* DEED-DUC-FACE (EV-FACE-SVT for FOREMAN D, RV-D-31 r3 N1 + N2; law 3 «every real result on the face before the tap», law 6 «face = real effect»,
    law 4 one source, law 11 whole family; OD L2395: the option-card Được / Mất rows stay).
-   Family = every choice whose tap writes a deed through deedAdd → the jcover deed hook takes Đức BAL.charge.cover.duc[tier] (covDucN), on EVERY try:
-   R1 every «Hại người» ACT act with a deed weight (BAL.charge.actW) and no Đức of its own (face: j17 actLine → jsgame sgLine / j15 / j25),
+   Family = every choice whose tap writes a deed through deedAdd → the jcover deed hook takes Đức BAL.charge.cover.duc[tier] (covDeedN), on EVERY try:
+   (R1 every «Hại người» ACT act = review/ev-face-rescan-c actCSee + its gate rcv-sab-face D — not repeated here),
    R2 Mua chuộc (bribeServ: j15 card, j10 list, jsgame serv card), R3 Dọa tố đối thực (threatServ: j15, j10), R4 Cài người hầu (plantServ: j10 PEND.plantsv),
    R5 Bày mưu (newPlot70: j70 PEND.j70start), R6 lén mua đồ cấm (illBuy: j83 own Đức + deed Đức), R7 Liếc mắt đưa tình (j22 flirt), R8 Nhận quà lén (jpet),
    R9 Bắt quỳ, vả miệng (jmline mlbeat), R10 the jsvt BẤT KÍNH of the OPEN talk («Hỏi chuyện», j15 + j10 + j42) — piece only when it WILL apply
@@ -31,12 +31,8 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
   const vs=()=>liveRivals(true).filter(v=>v.alive&&!v.out&&!sameHouse(S,v));
   const road=(name,face,run,o)=>{o=o||{};const r={name};try{S.duc=o.duc!=null?o.duc:60;S.bac=Math.max(S.bac||0,2000);S.suc=Math.max(S.suc||0,80);S.khac=99;
     const f=typeof face==="function"?face():face;r.face=T(f).slice(0,260);r.fd=fDuc(f);const t=tap(()=>{r.ret=run()});if(o.ranIf&&!o.ranIf(r.ret)){r.skip="act did not run ("+T(r.ret).slice(0,60)+")"}r.hook=t.hook;r.whole=t.whole;r.deeds=t.deeds;r.err=t.err}catch(e){r.err=String(e&&e.message||e)}finally{unforce()}out.push(r);return r};
-  /* R1 ACT acts with a deed and no own Đức */
-  const fam1=[];{const W=BAL.charge.actW;for(const k in ACT){if(W[k]==null||covOwnDuc(k))continue;
-    /* the face of EVERY act of the family (target or not): its tốn Đức = the hook's number at her Đức (covDucN, clamped) */
-    {const v0=vs()[0];S.duc=60;let f="";try{f=sgLine(v0,k,"Vững",fmt(ACT[k].c||{}))}catch(e){}fam1.push({k,fd:fDuc(f),want:Math.max(BAL.charge.cover.duc[covTier(k)],-60)})}
-    const v=vs().find(x=>{try{return ACT[k].ok(S,x)}catch(e){return false}});if(!v){out.push({name:"R1 "+k,skip:"no target"});continue}
-    road("R1 "+ACT[k].n+" ("+k+")",()=>sgLine(v,k,"Vững",fmt(ACT[k].c||{})),()=>runAct(S,v,k),{ranIf:x=>!!x})}}
+  /* R1 (every «Hại người» ACT act with a deed weight) = review/ev-face-rescan-c (actCSee, its gate rcv-sab-face D): not repeated here */
+  const fam1=[];
   /* R2 / R3 servant covert acts: j10 list + j15 card face */
   const sv=()=>{for(const v of vs())for(const s of (v.staff||[]))if(s&&!s.out&&s.spyFor==null)return s;return null};
   let bump=0;const card15=s=>{try{const q0=S.logSeq;S.logSeq=(S.logSeq||0)+1e6+(++bump)/* a fresh jamove memo stamp each read */;try{return amOldBtns({kind:"serv",sid:s.sid,name:s.name})}finally{S.logSeq=q0}}catch(e){return[]}};
@@ -79,14 +75,12 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;console.log((c?'ok   ':'FAIL ')+m)};
   return{out,et,fam1,duc:BAL.charge.cover.duc}});
  for(const r of R.out){if(r.skip){console.log('skip '+r.name+': '+r.skip);continue}
   /* R6: the road's own Đức (j83 ducIllBuy) is taken beside the hook on the same try → the face prints the sum = the whole change */
-  /* R1: the act may take its own Đức on success (tyrob «Đức −4» in its thành row) → the tốn Đức = the hook's; every other road = the whole S.duc change */
-  const want=/^R1 /.test(r.name)?r.hook:r.whole;ok(!r.err&&r.fd===want,`${r.name}: face Đức ${r.fd} · hook took ${r.hook} · S.duc Δ ${r.whole} · deeds ${r.deeds}${r.err?" ERR "+r.err:""} | ${r.face.slice(0,150)}`);
+  /* every road = the whole S.duc change of the tap (R6: its own ducIllBuy + the deed Đức, one sum on the face) */
+  const want=r.whole;ok(!r.err&&r.fd===want,`${r.name}: face Đức ${r.fd} · hook took ${r.hook} · S.duc Δ ${r.whole} · deeds ${r.deeds}${r.err?" ERR "+r.err:""} | ${r.face.slice(0,150)}`);
   if(r.oanSized!=null)ok(r.oanSized,`R13 ${r.name}: «Kèm … oán ta» carries its size`)}
  const ex=n=>R.out.some(r=>r.name.startsWith(n)&&!r.skip);
- for(const n of ["R1 ","R2 ","R3 ","R4 ","R5 ","R6 ","R7 ","R8 ","R9 ","R11 ","R12 "])ok(ex(n),`road ${n.trim()} ran`);
+ for(const n of ["R2 ","R3 ","R4 ","R5 ","R6 ","R7 ","R8 ","R9 ","R11 ","R12 "])ok(ex(n),`road ${n.trim()} ran`);
  {const r=R.out.find(x=>/^R12 /.test(x.name));ok(r&&r.deeds>=1,`R12 the refused order reached the deed wrapper (deeds written ${r&&r.deeds}, kept ${r&&r.hook})`)}
- {const bad=R.fam1.filter(x=>x.fd!==x.want);ok(R.fam1.length>=12&&!bad.length,`R1 face of every family act (${R.fam1.length}: ${R.fam1.map(x=>x.k).join(",")}) carries the hook's Đức · off ${bad.map(x=>x.k+" "+x.fd+"≠"+x.want).join(",")||"none"}`)}
- ok(R.out.filter(r=>/^R1 /.test(r.name)&&!r.skip).length>=6,`R1 ACT acts tapped ≥ 6 (${R.out.filter(r=>/^R1 /.test(r.name)&&!r.skip).length})`);
  for(const e of R.et){const pc=/bất kính/.test(e.f15),p10=/bất kính/.test(e.f10);const real=e.dOan!==0||e.dAff!==0;
   ok(pc===p10&&pc===(e.mode==="near")&&real===(e.mode==="near"),`R10 Hỏi chuyện [${e.mode}]: piece j15 ${pc} j10 ${p10} · real oán ${e.dOan} thiện cảm ${e.dAff} | ${e.f15.slice(0,170)}`);
   if(e.mode==="near"){const m1=e.f15.match(/quý ta\s*(-?\d+)/),m2=e.f15.match(/oán ta\s*\+?(\d+)(?:\s*đến\s*\+?(\d+))?/);

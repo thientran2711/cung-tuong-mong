@@ -53,7 +53,7 @@ function svtGreeted(a,m){try{return !!svtGz()[svtId(a)+">"+svtId(m)]}catch(e){re
 /* EV-FACE-SVT (law 3 / 6, OD L2395: the option-card Được / Mất rows STAY; only the re-ask prompt is gone): svtEtqN = the ONE bất kính size — svtEtq
    applies it, svtEtqX prints it on the OPEN act's face (j15 / j10 «Hỏi chuyện», j42 her cung-nữ «Trò chuyện» / «Biếu quà nhỏ») whenever it WILL apply
    (the master stands at the same place and was not greeted this buổi). Covert acts (Mua chuộc, Dọa tố, Cài tai mắt, Hỏi lén, j70) owe no greeting →
-   never bất kính (their Đức is the jcover deed's, covDucX). */
+   never bất kính (their Đức is the jcover deed's, covDeedX). */
 function svtEtqN(a,m,at){if(!a||!m||!svtNear(a,m,at)||svtGreeted(a,m))return null;const B=BAL.svt.greet;const d=rkOf(m)-svtRk(a),k=d>0?B.up:d<0?B.dn:1;
  return{oan:Math.round(B.oan*k),aff:Math.round(B.aff*k)}}
 function svtEtqX(s,at,a){try{if(!SVT.on()||!s)return"";a=a||S;let m=null;try{m=s===S?null:ownerOf(s)}catch(e){}if(!m||m===a||svtHouse(a)===m)return"";

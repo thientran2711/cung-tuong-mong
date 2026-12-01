@@ -271,14 +271,14 @@ function illBuy(p,r,k,from,paid){const R0=IROUTE[r],nm=p===S?"Ngươi":`${rkName
 function illAsk(r){const R0=IROUTE[r];if(S.dead||Q.length||!can(R0.k)||R0.need(S))return;const O=[];
  if(r==="ally"){for(const v of illAllies(S))for(const e of v.inv.filter(e=>WILL[e.k]&&!e.h&&!e.t).slice(0,3))O.push({n:`${itm(e.k).n} của ${rkName(v)} ${v.name}`,fx:{},
   x:`${typeof rcvWord==="function"?rcvWord(v,S):capW()} · nàng có thể đưa, nhường lại lấy bạc, từ chối hoặc đem chuyện đi mách · đưa: có ${itm(e.k).n} (${WILL[e.k].eff}), nàng nắm ${balAb(BAL.eff.j83.evIllBuy)} chứng cứ của ngươi`,go:()=>{spend(R0.k);log(illBuy(S,"ally",e.k,v))}})}
- else for(const k of R0.ks){const c=R0.cost(k);O.push({n:`${itm(k).n}: ${WILL[k].eff}`,fx:{bac:-c},x:`${word(R0.o(S))} · thành: có ${itm(k).n}, ${R0.when} · hỏng: ${R0.fail(S)} · kèm: ${typeof covDucX==="function"?covDucX("illbuy",BAL.rl.j83.ducIllBuy)/* EV-FACE-SVT: its own Đức + the jcover deed Đức (illbuy deed), one sum */:"Đức "+balSg(BAL.rl.j83.ducIllBuy)}`,go:()=>{spend(R0.k);log(illBuy(S,r,k,null,1))}})}
+ else for(const k of R0.ks){const c=R0.cost(k);O.push({n:`${itm(k).n}: ${WILL[k].eff}`,fx:{bac:-c},x:`${word(R0.o(S))} · thành: có ${itm(k).n}, ${R0.when} · hỏng: ${R0.fail(S)} · kèm: ${typeof covDeedX==="function"?covDeedX("illbuy",BAL.rl.j83.ducIllBuy)/* EV-FACE-SVT: its own Đức + the jcover deed Đức (illbuy deed), one sum */:"Đức "+balSg(BAL.rl.j83.ducIllBuy)}`,go:()=>{spend(R0.k);log(illBuy(S,r,k,null,1))}})}
  O.push({n:"Thôi",fx:{}});
  Q.push({act:1,t:R0.n,who:pMe(),h:`<p>${R0.n}. Tốn ${R0.k} khắc.</p><p class="past">${Object.keys(WILL).map(k=>`${itm(k).n}: ${WILL[k].eff}; ${WILL[k].tr}`).join("<br>")}</p>`,opts:O});showModal();render()}
 if(typeof wrapR==="function")wrapR("illAsk",r=>IROUTE[r]?IROUTE[r].n:"");
 /* ACT-MERGE J4: «Mua đồ» = ONE button; the three buying roads (nhờ cung nữ · Thái y viện · chợ đen) are ways inside its option dialog, each keeps its own odds, price, failure and Đức -3.
    «Xin đồng minh» stays its own button (a favour from a friend, answered by her, not a purchase). */
 const ILL_WAYS=()=>Object.keys(IROUTE).filter(r=>r!=="ally");
-function illWayLine(r){const R0=IROUTE[r],lo=Math.min(...R0.ks.map(R0.cost)),hi=Math.max(...R0.ks.map(R0.cost));return `${word(R0.o(S))} · tốn: ${R0.k} khắc, Bạc -${lo} đến -${hi} · thành: có độc dược, ${R0.when} · hỏng: ${R0.fail(S)} · kèm: ${typeof covDucX==="function"?covDucX("illbuy",BAL.rl.j83.ducIllBuy)/* EV-FACE-SVT: its own Đức + the jcover deed Đức (illbuy deed), one sum */:"Đức "+balSg(BAL.rl.j83.ducIllBuy)}`}
+function illWayLine(r){const R0=IROUTE[r],lo=Math.min(...R0.ks.map(R0.cost)),hi=Math.max(...R0.ks.map(R0.cost));return `${word(R0.o(S))} · tốn: ${R0.k} khắc, Bạc -${lo} đến -${hi} · thành: có độc dược, ${R0.when} · hỏng: ${R0.fail(S)} · kèm: ${typeof covDeedX==="function"?covDeedX("illbuy",BAL.rl.j83.ducIllBuy)/* EV-FACE-SVT: its own Đức + the jcover deed Đức (illbuy deed), one sum */:"Đức "+balSg(BAL.rl.j83.ducIllBuy)}`}
 const ILL_SHOP_X="thành: xem hàng, mua đồ từ ngoài cung qua thái giám Nội vụ phủ";/* the public road's line: one text for the door row and the card's Được (E-GAIN3) */
 function illDoor(){if(S.dead||Q.length)return;/* ONE DOOR ENGINE: rows only, the card is DOOR.card via j4Card (jactj4.js) */
  const O=[{n:"Nhờ thái giám mua đồ",x:ILL_SHOP_X,go:()=>invAct("shop")}];
