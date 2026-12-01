@@ -1105,7 +1105,7 @@ RV-D-10 (reviewer review/ev-choice3-r2 872e6907, delta vs RV-D-7) | reports/ev-c
 F-RV8 (opus reviewer review/f-khost3 9d898826 ghost/stripped-frame dialog fix, play-stopper class) | review/f-khost3-rv | session_01UV1SzirSEkAm5DUikunLwa (opus, FOREMAN F c2) | DONE PASS 63dbf936 | 01/12 04:24Z
 E2-HOME-GUEST-4 (round 4: fix RV-E2-42: j95b/e68 home binds as her own card via one source list; hg Vừa tea rebuilt at draw; robot counters + shots) | review/e2-home-guest (base rv3 39055f19) | session_01DgYSWkvh3yvLoBaoULm94m (opus, Foreman E2 c5) | DONE RV READY 660ef247 (archived) | 01/12 02:10Z
 RV-D-11 (BIG reviewer review/story-spine-b d7dbc492, delta vs RV-D-8) | reports/story-spine-b-rv11.md | session_01964izBpsYEXsHrCgCsxVhb (opus, Foreman D c3) | RUNNING | 01/12 02:14Z
-E2-PREG-TAPS-2 (fix RV-E2-40: hidden Nặng = found-card Báo tin road + gtNang bạc; gt3 mirror her+NPC; kfirst → KIT REQUEST to B) | review/e2-preg-taps (base rv 0ba15d46) | session_01DgYSWoJcE39UXaAiE5HPYk (opus, Foreman E2 c5) | RUNNING | 01/12 02:31Z
+E2-PREG-TAPS-2 (fix RV-E2-40: hidden Nặng = found-card Báo tin road + gtNang bạc; gt3 mirror her+NPC; kfirst → KIT REQUEST to B) | review/e2-preg-taps (base rv 0ba15d46) | session_01DgYSWoJcE39UXaAiE5HPYk (opus, Foreman E2 c5) | DONE RV READY f2b77d03 (archived) | 01/12 02:31Z
 RV-D-12 (BIG reviewer review/d-chain-r2 d768a312, delta vs RV-D-9) | reports/d-chain-r2-rv12.md | session_01964izCZRe2481qNjcH8kHp (opus, Foreman D c3) | RUNNING | 01/12 02:32Z
 RV-E2-44 (re-reviewer r3 review/e2-ht-seeks 05e33b4f) | reports/e2-ht-seeks-rv3-e2.md | session_01DgYSWnFLVzW95Qb7vU7YaU (opus, Foreman E2 c5) | DONE PASS 8cbca7db (archived) | 01/12 02:45Z
 STORY-SPINE-D (fix RV-D-11 FAIL 2 on story-spine-b d7dbc492) | review/story-spine-b | session_01964izCVBQ4XHRCgsqogPSa (opus, Foreman D c3) | RUNNING | 01/12 02:50Z
@@ -1123,3 +1123,4 @@ B-KIT-ROWS-11 (B kit keeper, HANDOVER r12; lc51-b perf A/B, iPad first-card XL d
 E2-W10-FIX (fix RV-E2-47 FAIL on W10 ev-decline-2: one «Chuộc về · vừa», swap loss under Mất, NPC buy-back same roads, perf longTask) | review/ev-decline-2 (base rv 88c093af) | session_01DgYSWmchLyNhR1b1X5zrrg (opus, Foreman E2 c5) | RUNNING | 01/12 04:43Z
 RV-E2-49 (re-reviewer r4 review/e2-home-guest 660ef247) | reports/e2-home-guest-rv4-e2.md | session_01DgYSWpg4LTUEHvDV9LqtKB (opus, Foreman E2 c5) | RUNNING | 01/12 04:52Z
 RV-E2-50 (re-reviewer review/e2-parity-fix 8aad9f31 r2, bundle 2 gate) | reports/e2-parity-fix-rv2-e2.md | session_01DgYSWnD1MYRYg5ZuWCui8t (opus, Foreman E2 c5) | RUNNING | 01/12 04:57Z
+RV-E2-51 (re-reviewer review/e2-preg-taps f2b77d03 r2) | reports/e2-preg-taps-rv2-e2.md | session_01DgYSWpyiELTF3yCJxMuwbv (opus, Foreman E2 c5) | RUNNING | 01/12 05:00Z
