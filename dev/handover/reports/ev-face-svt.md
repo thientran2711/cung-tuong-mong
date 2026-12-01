@@ -148,3 +148,31 @@ The ally's «tell» answer (jrcv RCVK.illAlly rcvSabO) gives the third person ev
 
 ### For the lander
 Next delta should start from **review/ev-face-svt-r2-rv35 6ce4de78** (already on 12b / LIVE e3831aa9). Scratch only; no shots in git.
+
+## EV-FACE-SVT-FIX-2 (worker for FOREMAN D) — review/ev-face-svt-r3 4a5d7b6f — SẴN SÀNG KIỂM
+PRIORITY #1 CHECK: OD L2677 (Tốn exact; Được / Mất marks), L2384 / L2394 (bất kính Kèm untouched, FOR MAIN) | main e3831aa9: jrcv illAlly «kể» writes the deed at the ask (jtruth wrapper, every answer) | review/*: review/ev-face-svt-r2-rv35 6ce4de78 (base = FF of LIVE e3831aa9 + ld1-bundle-12b; j70 double-Đức fix kept) | claims: FOREMAN_D_STATUS EV-FACE-SVT-FIX → this fixer.
+KIT CHECK: reuses kitParse rows, rcvSabAdd «kèm ngay» piece (one optional extra argument), markTxt marks, covDeedX (clamped); no kit part added or changed (dev/kit/KIT_CHECKLIST.md). kit-std-scan REPORT_ONLY Fold 755x1000 + iPad 1180x820: branch X01–X23 total 0 = LIVE e3831aa9 total 0 (PASS).
+
+### Base
+`git worktree add … -b review/ev-face-svt-r3 origin/review/ev-face-svt-r2-rv35` (6ce4de78). One commit on top: 4 files, +30 / −14, 0 deletions.
+
+### Fixes
+1. **FAIL 1 (law 3 / 6a) — «đem chuyện đi kể» on «Xin đồ cấm» (jrcv RCVK.illAlly rcvSabO).** That answer now writes the asker's deed **«xin đồ cấm của <holder>»** (the illbuy kind: same weight and cover tier, so the jcover hook takes its Đức) **before** evA, so the deed cap lets the told chứng cứ land. New helpers in jrcv: `rcvIllAskDeed(p,t)` (the deed) and `rcvIllAskX(p,t)` (the face piece). The same function serves her as asker, an NPC asking her (R14c) and NPC ↔ NPC (law 1). «Đưa» / «Nhường lại» (deed «lén mua …» + Đức, rcvIllGive) and «khéo từ chối» (nothing) are unchanged.
+   - Face (her j83 illAsk ally row): the either-way piece now reads «kèm ngay: <holder> có thể đem chuyện đi kể: Danh −2, Hoàng hậu nắm 1 chứng cứ của ngươi, Đức −−» (kit marks, covDeedX clamped at her Đức; `rcvSabX` / `rcvSabAdd` take an optional `ex` arg, every other RCVK caller unchanged).
+   - Result line (after the tap): names what changed — «… đi kể với Hoàng hậu (nắm 1 chứng cứ); ngươi Đức −2, ngươi mang tiếng: Danh −2.». The «(nắm N chứng cứ)» is now the REAL evA return (no piece when it lands 0).
+   - Family (law 11): every RCVK «kể» answer (rcvSabO, 12 sites) checked; **illAlly is the only one that promises chứng cứ**, the others promise Danh only (already real).
+2. **S5 (one line, jcover actCSee).** The deed Đức added to every «Hại người» ACT face is clamped at her Đức like covDeedSee (Đức 0 → no piece, Đức 1 → −1) = the real ducAdd take. Callers (j6 / j9 / j15 / j25 / j70 / jdf / jsgame / jtamco) unchanged.
+3. **S6 not changed** (witness nhẹ / nặng sure Đức in «kèm», LIVE same) → follow-up for the foreman, as RV-D-35 noted.
+
+### Gates (built offline, CTM_IMG_BASE=""; index.html / sw.js / assets.json NOT committed)
+- **deed-duc-face** (extended): R14 «kể» = ask deed 1 with text «xin đồ cấm» (not «lén mua») + Đức Δ = covDeedSee + evidence room deedCap +≥1 + the told one's chứng cứ > 0; R14 face names the «kể» chứng cứ + Đức marks; R14c (NPC asks her, she answers «kể» through PEND.rcvAsk) = the NPC's ask deed + room + chứng cứ > 0; R16 actCSee at Đức 0 / 1 / 60 = real take over every DEEDW act (17). **Branch Fold PASS + iPad PASS** (2 Fold + 2 iPad runs) · **7bfa2b28 FAIL 4** (R14 «kể» deed 0 / room 0, R14 face, R14c, R16 34 rows).
+  - Note: on the gate's busy test life the evidence alone can land on room left by earlier deeds (7bfa2b28 then shows +1 with 0 deeds), so the gate also asserts the ROOM the tap opens (deedCap +1) — that is what fails on 7bfa2b28.
+- Own mutations (rebuilt each): M1 no ask deed on «kể» → FAIL 2 (R14, R14c) · M2 actCSee clamp removed → FAIL 1 (R16, 34 rows). Both caught.
+- **rcv-sab-face** Fold PASS + iPad PASS · **tell-face** Fold + iPad PASS · **scheme-bac-face** Fold + iPad PASS · **tat-duc-face** Fold + iPad PASS · petsniff-cost-face: not on this tree (it lives on review/d-data-d) · **one-core-guard** PASS (fails 0, inline 2605 ≤ 3592) · **oldsave-r1** (LIVE e3831aa9 build → branch, 3 sizes) **16 / 16** · **kit-std-scan** 0 = LIVE 0 · page errors 0 · **0 deletions**.
+- iPad runs of rcv-sab-face / scheme-bac-face: the gate files pin 755x1000, run through a temp copy with the viewport set to 1180x820 (deleted, not committed).
+
+### Real taps — said plainly
+Finger tap (`touchscreen.tap`, hasTouch, file:// offline page, SW blocked, http aborted) of the **j70 «Bày mưu» route card**, then the ✓ «Chọn lá này»: **Fold 755x1000** «Bày mưu: nhờ bà bán hoa truyền chuyện» (drawn Tốn «Đức 4» = plot 2 + strike 2) → pick Đức 60 → 58 (−2), plot deeds +1; **iPad 1180x820** «Bày mưu: dán thơ nặc danh» (Tốn «Bạc 20 · Đức 4») → KẾT QUẢ «Bạc −20 · Đức −2», plot deeds +1. **Pick = plot −2 only** on both. The «Xin đồ cấm» «kể» answer was checked through the real handlers (illAsk + chooseM with rcvPick → answer 4; PEND.rcvAsk o[3].go for the NPC road), not by a finger tap. Shots scratch only, deleted.
+
+### Laws touched
+law 1 (one rcvSabO path for her and NPCs) ✓ · law 3 (face before: chứng cứ + Đức marks; after: real Đức + real chứng cứ named) ✓ · law 4 (covDeedN / covDeedX one source) ✓ · law 6a (the told chứng cứ exists: the ask deed is the real wrong) ✓ · law 7 (no %, marks) ✓ · law 9 (kit rows, no custom part) ✓ · law 11 (rcvSabO family scan; actCSee every printer via one function) ✓.
