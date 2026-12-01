@@ -34,7 +34,7 @@ function coldActsOf(p){const me=p===S,A=[],X=BAL.ag.par3.cold,odP=b=>odA(p,b),fr
   {n:"Xuất gia",t:"Cắt tóc đi tu, rời bỏ hồng trần.",c:{},o:100,fix:1,k:4,w:{},x:"kết thúc kiếp này, yên ổn",go:()=>me?over("Xuất gia",`${S.name} cạo tóc, vào chùa Bảo Hoa tu hành, sống nốt quãng đời thanh tịnh.`,"Xuất gia"):p3Nun(p)/* owner 24/11 ~07:25Z: her own choice to leave = done, no confirm card */});
  /* N22 (2) lãnh cung for life = an ALIVE closure that STAYS (e2-n22-closures; trungsinh.md §3 B): after BAL.ag.par3.cold.lifeWk tuần inside, no roll — the equal road of
     the bạc ones (chết rét, phát điên). Its own matter (staying), beside the door «Rời cung» (Xuất gia · trốn · phế). Law 1: an NPC with no hope settles the same way (p3Settle). */
- if(coldLifeOk(p))A.push({n:"Sống nốt đời nơi lãnh cung",t:"Không cầu phục vị, không cầu ra cung; chỉ xin những năm còn lại được yên.",c:{},o:100,fix:1,k:1,w:{},x:"kết thúc kiếp này, sống trọn đời yên ổn trong lãnh cung · kèm: từ bỏ mọi đường phục vị",
+ if(coldLifeOk(p))A.push({n:"Sống nốt đời nơi lãnh cung",t:"Không cầu phục vị, không cầu ra cung; chỉ xin những năm còn lại được yên.",c:{},o:100,fix:1,k:X.lifeK,w:{},x:"kết thúc kiếp này, sống trọn đời yên ổn trong lãnh cung · kèm: từ bỏ mọi đường phục vị",
   go:()=>me?coldLifeEnd():p3Settle(p)});
  return A}
 function coldWkIn(p){try{coldStamp(p);return p.coldWk==null?0:Math.max(0,punNow()-p.coldWk)}catch(e){return 0}}/* tuần inside (the one lãnh cung stamp, jpun coldStamp: her and every NPC) */
