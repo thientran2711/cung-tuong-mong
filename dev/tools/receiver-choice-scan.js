@@ -32,7 +32,8 @@ const KINDS={REQ:"help facJoin blockf bribel bribe bribeSrv rougeBorrow illAlly 
  /* doctor «Mời làm thái y tâm phúc» (surfaced by the UNREACHED / no-self-skip check, round 4): a paid service of an office (Thái y viện; the thái y is the court seat
     S.court.ty, not a consort with her own answer list) — the same sure deed for her (j2, o:100) and every NPC (cx2:doctor); the physician only gains (the fee,
     a patron: law 3). Same ruling as staffUp (reviewer 88de83c5f). If the reviewer wants him to answer, that needs a living thái y person (law 6b) → parking lot */
- GIFT:"doctor gift reward petcare charity staffUp teachV teachD thHelp hhShield pardon release tqGift tyGift staffChe treat petBuy",
+ /* ban «Ban cho kẻ hầu» (N7b, jseason ssBan: her chest menu and the NPC cx3:ban, one rule): her own close maid receives a piece and only gains (lòng +BAL.stip.ban.maid, law 3) */
+ GIFT:"doctor gift reward petcare charity staffUp teachV teachD thHelp hhShield pardon release tqGift tyGift staffChe treat petBuy ban",
  /* SELF: the doer's own deed (no other person is asked or given anything; when a probe still sees it touch someone it is OK, never a hidden ask) */
  SELF:"face arts book alms sutra maidR rest study buy portrait maidTalk fert dance anthai restLat sell work hire facLeave drug def_canh def_thudoc def_theodoi def_giuchung qin kidCare kidGuard cycFix cycMama illCho illThaiy",COVERT:Object.keys(RCVX).join(" ")+" tieuhuy chest laydo laydol slowpoison petsteal pgift rougeSteal",
  /* mendGift / mendGo (jmend «Hậu lễ tạ tội» / «Nhờ người đứng giữa»): like apol / humble, the wronged one's answer is her nết roll (mendO: forgive − depth), the same rule

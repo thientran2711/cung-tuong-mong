@@ -119,7 +119,7 @@ const INPAGE=()=>{
   liftSeen(x){return x.isConnected&&!x.closest('[hidden]')&&x.getClientRects().length>0},
   /* FIXER #22 F2 (BIG #21): the lift key = the plaque's data-id (.kpk-n[data-id]: the tapped .kpk-b carries «name · odds · Tốn» as aria-label, the lifted .kpk-n has none → a label compare never matched);
      hand cards keep the full label (the tapped node IS the lifted node) */
-  lkey(e,k){if(k==='plaque'){const n=e.closest('.kpk-n');const id=n&&n.getAttribute('data-id');if(id!=null&&id!=='')return 'id:'+id}return this.label(e)},
+  lkey(e,k){if(k==='plaque'){const n=e.closest('.kpk-n');const id=n&&n.getAttribute('data-id');if(id!=null&&id!=='')return 'id:'+id}if(k==='hand'){const c=e.closest('button.kopt');const m=c&&c.getAttribute('data-m');if(m!=null&&m!=='')return 'm:'+m}/* r5 (B-RV-3 FAIL 3): a hand card's key = its option index data-m — the lifted row shows the Tốn-only face (KIT §101 CARD FACE), so the visible label loses «Được …» while it is up; a different card taking the lift still has a different data-m */return this.label(e)},
   lifts(k){return(k==='hand'?[...document.querySelectorAll('#modal .opts>button.kopt.klift')]:k==='plaque'?[...document.querySelectorAll('.kpk-n.kpk-up')]:[]).filter(x=>this.liftSeen(x))},
   liftOf(k,lab){const U=this.lifts(k);const t=String(lab||'');return{n:U.length,mine:U.length===1&&!!t&&this.lkey(U[0],k)===t}},
   lifted(e,k){return this.lifts(k).length>0},
