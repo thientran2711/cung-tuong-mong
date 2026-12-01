@@ -55,10 +55,10 @@ function htsCard(){try{if(!S||S.dead||!S.emp||S.out||S.confined)return null;cons
  const l=htsLv(S,k),A=HTS_ART[k],an=artNm(l).toLowerCase(),O=BAL.art.odds[l]||0;const oV=od(H.mid.o+O*H.mid.w),oN=od(H.hi.o+O*H.hi.w);
  const win=l>=H.win,cv=htsCutter(S),cp=htsCutP(cv),ck=H.cut.k;S.htsW=wk();
  const L=htsLines(k,at,home);const cutX=n=>{if(!cv)return"";const c=Math.max(1,Math.round(n*ck)),w=sgReal(c),cg=sgReal(H.cut.me.sung,cv);
-  /* RV-E2-44 (law 1 mirror of her rumour Vừa: a cutter gains BAL.htSeek.cut.me.sung, as she does when she cuts in): named «<tên> Sủng +N» = the kit's
+  /* RV-E2-44 (law 1 mirror of her rumour Vừa: a cutter gains BAL.htSeek.cut.me.sung, as she does when she cuts in): named «<tên> có thể chen ngang thì nàng Sủng +N» = the kit's
      named-person grammar (jk2b kitHintNamed / kitNamedSign K-FACE-RCV: a rival's rise = HER loss, its own piece; sgTxt keeps «<Tên> Sủng» raw); 0 → not printed.
      A cut that leaves her 0 says so in words, never «Sủng 0» (law 3, RV-E2-30 item 3 family) */
-  return `, ${cv.name} có thể chen ngang${w||sgReal(n)?` (thì ${w?"chỉ còn "+sgStat(c):"mất trắng phần Sủng"})`:""}${cg?`, ${cv.name} Sủng ${balSg(cg)}`:""}`};
+  return `, ${cv.name} có thể chen ngang${cg?` thì nàng Sủng ${balSg(cg)}`:""}${w||sgReal(n)?` (ngươi ${w?"chỉ còn "+sgStat(c):"mất trắng phần Sủng"})`:""}`};/* ONE named piece (the kit face names 2 pieces per row: a third «<tên> Sủng +N» piece was cut off on the Fold shot) */
  const lo=H.lo,mi=H.mid,hi=H.hi;
  const fin=(tier,ok,cut,what)=>{HTS.n++;const first=!S.htsN;S.htsN=(S.htsN||0)+1;try{empMet(S,k,ok)}catch(e){}if(tier==="nang"&&ok)try{empMet(S,k,1)}catch(e){}
   if(cut){HTS.cut++;let cg=0;try{const c0=+cut.sung||0;ap(cut,{sung:H.cut.me.sung});cg=Math.round((+cut.sung||0)-c0)}catch(e){}/* RV-E2-44 law 1: the cutter's gain, measured */try{relAdd(S,cut,-H.cut.rel)}catch(e){}log(`<span class="r">${cut.name} «tình cờ» ghé ${placeName(at)}, chen ngang buổi ${A[0]} của ngươi với Hoàng thượng${cg?`; ${cut.name} Sủng ${balSg(cg)}`:""}.</span>`)}
