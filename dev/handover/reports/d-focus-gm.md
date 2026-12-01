@@ -68,3 +68,37 @@ NOT run: plottap, plot-scan auto+talk+focus, one-core-guard, kit-std vs base, sh
 Worktrees: /home/user/wt/dfgm2 (review/d-focus-gm, :8911), /home/user/wt/dfgm2-base (5c501874, :8912). Offline build: `bash /home/user/wt/dfgm2-build.sh <wt>` (build_site.sh minus assets.py / CDN curl; then `git checkout sw.js`). Probes /home/user/wt/dfgm2-probe (boot.js, p1 Nhờ/Giúp lines, p3 kit placement). Scan outputs lines-base.txt / lines-new.txt there.
 Successor: (1) harness ✓: stop the day from moving under the focus — stub the day queue (DQ / dayq pushes) or freeze `endTurn`/buổi events while the focus is open, OR drive the ✓ through a deterministic seed world (fixed seed, no day cards), then FAIL-on-base / PASS, shots both devices looked 3×; iPad: find what swaps the visit to the home maid (scene rebuild of a home visit holding a stranger) — maybe give the rival a palace place «r<id>» once dfOpen works there (it failed «no cur» at r<id> in my try). (2) gates listed above (kit-std ≤ base, 0 deletions beyond base). (3) Foreman: the evidence-COUNT ruling above; K-PCARD-DOORFACE stays B's.
 ~88% xong / ~70% chơi được
+
+---
+# D-FOCUS-GM-3 (successor; session_01964izCDbXQcmkyXhrkL9NS) — review/d-focus-gm **efcaf827**
+
+PRIORITY #1 CHECK: OD law 3 + OD L2677–2678 (Tốn exact; Được/Mất marks) + law 2/6c/11/12 | main 9cc0b52a LIVE | review/d-focus-gm 7ae6d407 (D-FOCUS-GM-2) on review/d-chain-r2 5c501874 | claims D-FOCUS-GM-3 row. Foreman ruling kept: evidence COUNTS in Mất stay exact (law 6c real objects).
+KIT CHECK: reuses kitFaceOf / kitParse / kit K-TIER-RANGE kline (jone); no kit file (jk*) touched, no CSS. K-PCARD-DOORFACE stays B's.
+
+## (1) Real-tap harness dev/test/d-focus-gm.js — DONE, ALL PASS 69/69 (Fold 755x1000 + iPad 1180x820, one run each)
+Causes found: (a) iPad «home maid»: the harness built a hand-made home visit holding a rival; the roster re-stages it (j95c render → j95stage) back to her room. Now she WALKS there (goTo, the game's move) to where the person stands when the walk lands (roster per khắc); the greeting card / entry pass are skipped as their own confirm steps. (b) At a palace crowd jkring holds her in the person RING (band over the tabs); the check uses the plain focus view (`__kringOff`) — same dfData groups. (c) ✓: with (a) the focus no longer drops; no stubs on the visit.
+Checks per plaque: ONE door → lifted Được/Mất == picked member (count + marks), marks only, ✓ runs that member, **plaque Tốn holds every amount the ✓ took** (khắc/Bạc/Sức/Đức; «<way>: …» pieces = other ways); a ✓ that puts up a 2nd card → that card's Bạc == plaque's. TIER door (P5 3-tier, P6, maid ndo/dola/xtri) → Được/Mất == kline, ✓ puts up the tier card, plaque Tốn = a tier's whole price and nothing the tiers do not take.
+Fix found by it (jdf dfOneFace, 1 line): a tier door's plaque Tốn was the host's bare «1 khắc» (maid «Nâng đỡ» hid Bạc 10–30, Danh 2) → now its kline Tốn range «1 khắc · Bạc 10 đến 30 · Danh 0 đến 2». Before: harness FAIL 2/72 → after ALL PASS 69/69.
+Shots (offline, images blocked; /home/user/wt/dfgm3-shots, not in git) looked 3×: Fold + iPad lifted «Hãm hại» plaque — Được/Mất marks ok.
+
+## (2) Gates on efcaf827
+| gate | result |
+|---|---|
+| d-focus-gm.js (real taps, both devices) | ALL PASS 69/69 |
+| plottap (DC_ONLY=plottap d-chain.js) | D-CHAIN ALL PASS 18/18 |
+| plot-scan SCAN_VIA=auto,talk,focus | SCAN PASS |
+| d-focus-gm-lines.js | **LINES FAIL 1** — «Xin Hoàng hậu giáng» member line puts a CONDITION «cần Hoàng hậu thiện cảm 45+» in Được/Mất (hh only; random world, not hit by -2's run). Not fixed (out of budget). |
+| one-core-guard | PASS (fails 0) |
+| kit-std REPORT_ONLY new vs base 5c501874 | 16 = 16 (2 rules) ≤ base |
+| deleted files vs base | 0 |
+
+## Found, NOT fixed (for the foreman)
+1. «Hạ uy thế» picks «Vu oan» (talk opt, HARMK frame): plaque says Tốn «2 khắc», Được «nàng mất Danh và Sủng −−−» (old AOUT.frame line, j25 optLine), but the tap runs jevdoor's vo* act (runAct frame → VB tier): takes **Đức 2** and plants «2 chứng cứ tội nhẹ» — law 3 (Tốn hidden + wrong Được). Family: every VO_OLD key (frame/plant/giahoa) talk line should read the vo* key of her band (voTierFor) — jevdoor/j25 owner.
+2. «Dò la» ONE member «Dò la» / «Nghe lén», «Hạ uy thế»→«Ly gián»: ✓ takes nothing and puts up a 2nd card («Tự ra tay / Giao cho người làm / Thôi») — law 2 (no multi-step) + «Thôi» card (owner 26/11 ~22:43Z); its rows print exact numbers («chứng cứ +1, thiện cảm -8»). Bạc matches the plaque.
+3. ONE-door plaque Tốn shows an extra «1 khắc» beside the member's «2 khắc» (Hãm hại → Hắt trà took 2 khắc only) — misleading piece; P5 tier plaque Tốn repeats two ranges («0 đến 2 khắc · Bạc 0 đến 62 · 1 đến 2 khắc · Bạc 0 đến 23»).
+4. «Lấy của» plaque Tốn text cut («(chưa làm đư…») on Fold and iPad — kit plaque overflow (B).
+5. LINES FAIL 1 above.
+
+## HANDOVER
+Worktrees /home/user/wt/dfgm3 (branch), /home/user/wt/dfgm3-base (5c501874). Serve: `node /home/user/wt/dfgm3-probe/srun.js <root> <test.js> [args]` (in-process server, URL = argv[2]). Offline build: build_site.sh up to index.html (no assets.py / CDN) + `python3 dev/site/buildinfo.py $PWD $B`. Gate outputs /home/user/wt/dfgm3-probe/gates/.
+~90% xong / ~72% chơi được
