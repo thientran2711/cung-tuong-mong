@@ -1380,7 +1380,7 @@ BAL.net.n.meetW={"Ân cần":1.6,"Nhiều chuyện":1.8,"Xu nịnh":1.4,"Nóng n
    marks rise NHẸ «+» < VỪA «++» < NẶNG «+++» (BAL.mark.cut, rel big 10: «+» ≤ 2.5 < «++» ≤ 15 < «+++»). nhe = the most a NHẸ talk topic adds (her talk and
    the NPC's same topics: P3T / TW deeds; their other gains stay), vua = «Giúp đỡ nàng» (Bạc 20), nang = the least a gift between consorts adds («Tặng quà», a piece). */
 BAL.ts={talk:{rel:{nhe:2,vua:10,nang:16}}};
-BAL.talk={health:4,praise:{o:60,div:5},praiseFail:2,secret:7/* TALK-MERGE law 2 (MAIN 210 Q4): a NHẸ talk topic (1 khắc) gains less than VỪA «Giúp đỡ nàng» (Bạc 20: +10) and NẶNG «Tặng quà» (a piece: +12): 10→7 */,secretBond:30,gossip:{hit:8,miss:3,oan:5,tell:50,tellOan:10},warn:{hit:10,miss:2,oan:10},provoke:{rel:15,ghen:10,danh:1}};
+BAL.talk={health:4,praise:{o:60,div:5},praiseFail:2,secret:7/* TALK-MERGE law 2 (MAIN 210 Q4): a NHẸ talk topic (1 khắc) gains less than VỪA «Giúp đỡ nàng» (Bạc 20: +10) and NẶNG «Tặng quà» (a piece: +12): 10→7 */,secretBond:30,gossip:{hit:8,miss:3,oan:5,tell:50,tellOan:10},warn:{hit:10,miss:2,oan:10},provoke:{rel:15,ghen:10,danh:1},thinhGhen:5/* D-FOCUS-GM-2 (law 4): «Thỉnh an» Hoàng hậu: her ghen falls this much (was a typed 5 in j2 + jaudit) */};
 /* AG-ALL day plan (jagday.js; design dev/handover/reports/ag-all.md §10, owner OD 17/11 ~13:40Z): at the start of each day every NPC draws her
    plan (buổi by buổi: place + deed + goal); replan: when her top need changed or something touched her (the player's deed aimed at her, her own
    deed failed, an event) she weighs new vs keep on the need × 100 scale: keep + need (she holds to her plan), new + touch when touched; no change → she keeps her plan */
