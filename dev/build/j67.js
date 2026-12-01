@@ -1737,9 +1737,9 @@ function a67init(k){S.st={step:0,done:0,tag:"",v2:3,M:null,X:[],bm:-9,nx:999,nos
  const pool=arcIds67(k).filter(id=>arcOk67(ARC67[id]));
  const plan=["ms:nhap",k==="cnv"?null:"ms:sung"].filter(Boolean).concat(pool.map(()=>"o"),["fin",k==="cnv"?"ms:len":null,"s","s","s","st:st_the","st:st_con","st:st_dong","ms:hau","ms:ke"]);
  plan.splice(0,plan.length,...plan.filter(Boolean));S.st.ch={n:0,max:plan.filter(x=>x!=="fin").length,na:pool.length,past:[],pool,k,plan,i:-1,usedS:[]};chAdvance67(null)}
-function chStartArc67(B,E){const c=S.st.ch;c.n++;B.chap=c.n;B.sc=E&&E.k>0?1:0;B.due=S.turn+(c.n<=BAL.arc.trig.st[0]?BAL.arc.trig.st[1]:BAL.arc.trig.st[2]+rI67(BAL.arc.trig.st[3]));B.dl=B.due+B.seq.length*4+3;pickNext67(B);S.st.M=B;S.st.ms=null;const ab=ARC67[B.a];
+function chStartArc67(B,E){const c=S.st.ch;c.n++;B.chap=c.n;B.sc=E&&E.k>0?BAL.arc.carry.sc:0;B.due=S.turn+(c.n<=BAL.arc.trig.st[0]?BAL.arc.trig.st[1]:BAL.arc.trig.st[2]+rI67(BAL.arc.trig.st[3]));B.dl=B.due+B.seq.length*BAL.arc.carry.dlPer+BAL.arc.carry.dlPad;pickNext67(B);S.st.M=B;S.st.ms=null;const ab=ARC67[B.a];
  log(`<b>Chương ${c.n}: ${ab.t}.</b> ${fill67(ab.g,B)} Hạn: ${B.dl-S.turn} tháng.`);
- card67("info",`Chương ${c.n}: ${ab.t}`,[["Mục tiêu",fill67(ab.g,B)],["Số hồi",`${B.seq.length} hồi, mỗi hồi một lựa chọn`],["Cách đi",isSrv67()?"Các hồi tự đến khi tới lúc.":"Mở từng hồi bằng thẻ «Mệnh truyện» ở mục Hành sự."],["Hạn",`${B.dl-S.turn} tháng; quá hạn chương tự khép ở kết cục xấu`],["Mang theo",B.sc?"Lợi thế +1 (chương trước thắng)":""],["Phần thưởng","thắng: đồ quý theo truyện; vừa: đồ thường; thua: không"]],who67(ab.w,B),Q0n67())}
+ card67("info",`Chương ${c.n}: ${ab.t}`,[["Mục tiêu",fill67(ab.g,B)],["Số hồi",`${B.seq.length} hồi, mỗi hồi một lựa chọn`],["Cách đi",isSrv67()?"Các hồi tự đến khi tới lúc.":"Mở từng hồi bằng thẻ «Mệnh truyện» ở mục Hành sự."],["Hạn",`${B.dl-S.turn} tháng; quá hạn chương tự khép ở kết cục xấu`],["Mang theo",B.sc?`Lợi thế +${B.sc} (chương trước thắng)`:""],["Phần thưởng","thắng: đồ quý theo truyện; vừa: đồ thường; thua: không"]],who67(ab.w,B),Q0n67())}
 function isSrv67(){return typeof isSrv==="function"&&isSrv()}
 function chAdvance67(E){const c=S.st.ch;S.st.M=null;
  while(++c.i<c.plan.length){const p=c.plan[c.i];
