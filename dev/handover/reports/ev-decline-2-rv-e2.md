@@ -24,3 +24,30 @@ review/ev-decline-2 8ed4fc21 + LIVE origin/main 482f9c25 → **88c093af** on rev
 - quickcheck --runs 5 on 88c093af vs LIVE 482f9c25: **FAIL** · open 2228 ms · old save ok · perf medians new/live render 225/207, tab 353/356, buổi 1389/1326 ms, tasks>200ms 18/19 · **longTaskMaxMs 2568 vs 1381 (limit 2210)** · CORE GATES FAIL G4 92b-look-family (iPad mood panel covered by a «Tiền truyện» origin dialog) · kit-std-scan total 6 (baseline 28) {X06:4, X08:2}.
   - G4 92b look-family: A/B 2×2 in parallel (equal load) on 88c093af vs LIVE 482f9c25 = branch PASS PASS, LIVE PASS PASS → flake (branch touches no look-up panel code); not a FAIL item.
 4. **Perf longTaskMax — open for the fixer (not proven noise).** Per-run longTaskMaxMs, alternating: branch 2819/1640/2691/2568/1953 vs LIVE 1381/1279/1355/1748/2691. The author's runs on this line show the same lean (e478d618 3148 vs 1609; 081d8da5 2713 vs 1403; 8ed4fc21 PASS). High runs go with high layoutN (branch 85/87/91 vs ~50; the one high LIVE run 2691 has layoutN 97) → most likely a heavier random life, not jil code. The fixer's qc must PASS perf; if longTaskMax stays red, rerun perf ×5 twice at equal load and look at which first-buổi scene the high runs share before calling it noise.
+
+---
+# r2 fix — E2-W10-FIX session_01DgYSWmchLyNhR1b1X5zrrg (depth 6, START_CTX ~3 %) → review/ev-decline-2 **aacac0f6** (fast-forward of rv base 88c093af)
+PRIORITY #1 CHECK: TASKS_OPEN OWNER SPLIT E/E2 W10 + OD law 2 (one flat set, L2897 keep both outcomes) + OD L2733 (NPC and player share the same) | main LIVE 482f9c25 | review/ev-decline-2 8ed4fc21 → rv 88c093af | `git grep npcBackP origin/main` = jil ilWeek only (bạc-only, fixed here) | claims E2-FINISH (archived), RV-E2-47 FAIL.
+KIT CHECK: reuses kit act cards (showOut j67 rows Tốn · Được · Mất · Kèm), kit Tốn piece (tonIt, KIT §13.16), oddsChip («Tùy duyên»), kit grey (kitOffBac). No new kit part, no CSS. kit-std-scan total 6 (baseline 28) {X06:4, X08:2} = same as rv 88c093af.
+
+## Fixes (dev/build/jil.js only + tests + CHANGE line 1)
+1. **Law 2** — ONE «Chuộc về · vừa». The game picks the payment (L2897, both outcomes kept): bạc when S.bac ≥ price (face: Tốn Bạc N); else her cheapest fitting piece (ilSwapPick; face: Tốn <món> via tonIt, Mất «<món> về tay người giữ ngoài cung»); neither → the bạc face greyed by the kit. Result log names the payment («Ngươi chuộc lại X: Bạc -N» / «Ngươi chuộc lại X, trả bằng Y thay bạc»). Final set: nhẹ «Nhờ thái giám dò hỏi xin về» · vừa «Chuộc về» · «Thôi, không chuộc».
+2. **Law 3** — the paid piece is under Mất (red), never in Được. Mất line kept short (one less line; the longer «…, có thể bị bán đi» pushed the iPad narration's last line under its frame edge — looked at, fixed).
+3. **Law 1 / L2733** — NPC owner buy-back (ilWeek) = the same roads, via `ilBackPay(x,p)` (shared with hers): npcWhy("ilBack") (purpose kept, bạc gate removed) → bạc if her purse holds x.pr → else a piece of hers worth ≥ value (ilSwapGive: goes ownerless to the holder at mkt, traceable, law 6c) → else nhẹ ask: Sức −BAL.il.askSuc, roll BAL.il.askP, a miss raises x.pr by askUp % (logged «người giữ đòi thêm»). No new numbers.
+
+## Law 11 — decline / buy-back family scan (before 88c093af → after aacac0f6)
+| check | 88c093af | aacac0f6 |
+|---|---|---|
+| ev-decline-scan SAME-TIER DUP frames (all 61 PEND/Q frames + 2 new ilback builders rich / poor+piece) | 2 (ilback rich + poor: vừa×2) | 0 |
+| ev-decline-scan TỐN-PIECE-IN-ĐƯỢC | 2 (ilback swap card) | 0 |
+| ev-decline-scan DECIDE-1 / KOPTS · blind-before · plaques | 5 / 122 · 2 · 2 | 5 / 122 · 2 · 2 (identical; LIVE's) |
+| ev-decline-look (Fold + iPad) | FAIL 10 (one-per-tier ×3, swap-face-ton, swap-loss-not-gain, swap-road «no swap road», npc-roads piece/askHit/askMiss) | PASS |
+| ilconf / nfsum / ctnsum / lastwalk one-per-tier | OK | OK (no bạc road; unchanged) |
+New checks: look `<case>-one-per-tier` (every case), `swap-loss-not-gain` (FAILs on old build: Mất empty, piece in Được), `npc-roads` (bạc / piece / askHit / askMiss robot lines); scan counts SAME-TIER DUP + TỐN-PIECE-IN-ĐƯỢC over the whole family.
+
+## Tests on aacac0f6
+- ev-decline-look PASS Fold 755x1000 + iPad 1180x820 · ev-decline-static rc 0 (DECIDE-1 builders 0) · thoi-cards PASS · ev-decline-scan as table.
+- Shots looked at (scratch /home/user/wt/w10-shots, not in git): Fold + iPad ilback / ilback-poor / ilback-swap: three cards, one «· vừa», Tốn «Trâm ngọc bích», Mất red, narration whole, no overflow. Pre-existing (same on 88c093af): the nhẹ card's Bại «…lên 50 bạc» sits on the iPad card's bottom edge (kit hand-face height) — not this diff.
+- **quickcheck --runs 5: perf PASS** · open 2037 ms · old save ok · render 205/205, tab 326/359, buổi 1228/1407 ms, tasks>200 17/17 · kit-std 6 (baseline 28).
+  - **Item 4 (longTaskMax)**: per run new 2592/2374/1530/1371/2483 (layoutN 81/98/59/50/78) vs LIVE 1314/2434/2645/1794/1416 (layoutN 59/87/94/55/54). LIVE has its own high runs, and on BOTH builds the high runs are exactly the high-layoutN lives (≥78 → ≥2374 ms; ≤59 → ≤1794 ms) → the random first life's scene, not jil: this diff runs only in the ilback dialog and in weekly ilWeek (not reached in the first buổi). Gate PASS.
+  - CORE GATES: only G4 95-next-dead red («FIX-6 FAIL 4») = the LIVE harness race RV-E2-47 proved (branch 5/16 = LIVE 5/16); not this branch, per foreman brief.
