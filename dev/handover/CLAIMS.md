@@ -1189,3 +1189,5 @@ RV-D-25 (review review/ev-face-rescan-b f7a401f2) | reports/ev-face-rescan-b-rv2
 EV-FACE-RESCAN-2 unit 2 (jrcv asker sab risk; jsgame Giao cho người làm Đức) | review/ev-face-rescan-c | session_01964izCoLYsA3b1t4K489UA (EV-FACE-RESCAN-3, opus, Foreman D c5; -2 handed over) | RUNNING | 01/12 16:29Z
 EV-FACE-RESCAN-3 (jrcv asker «sab» Danh risk ×RCVK + jsgame «Giao cho người làm» Đức cost) | review/ev-face-rescan-c (not created) | session_01964izCJZg2EXiggtprfykY (opus, Foreman D c5) | HANDOVER (rollover; successor needed) | 01/12 16:35Z
 B-KIT-D-2 (successor of B-KIT-D: rebase kit-hint-winloss 112ac6ad onto union 97a95b33 → keeper OK → qc → KIT READY FOR D; job 9 pre-existing LIVE FAILs kit-faces-opts/kit-opt-kem/kit-face-r3) | review/kit-hint-winloss | (opening, opus, Foreman B c5) | RUNNING | 01/12 16:37Z
+D-PLAY-A (C-PLAY-1 B5 B36 odds words; B32 end-card face; B66 rank-up line) | review/d-play-a | session_01964izFwifGj2qiXc9vRQvG (opus, Foreman D c5) | RUNNING | 01/12 16:41Z
+D-PLAY-B (C-PLAY-1 B16 B53 know; B27 B28 B30 B48 register; B52 ???; B58; B62) | review/d-play-b | session_01964izExFP1TUdGSyWKgEmP (opus, Foreman D c5) | RUNNING | 01/12 16:41Z
