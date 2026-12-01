@@ -1270,3 +1270,4 @@ B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + ki
 - (01/12 23:28Z) CLAIM F: F-ODDS-TYPED (17 shown odds with typed numbers word(50)/chanceW(25)… + paired typed roll(N); j19:140 birthRisk>5; law 4 + law 3) | review/f-odds-typed | session_01UV1SziJaLWwhq6HXe4e8Kf (opus, FOREMAN F c4) | RUNNING
 - (01/12 23:30Z) CLAIM F: F-RV14 review review/f-redtests f185d6da | reports/f-redtests-rv.md | session_01UV1SzkXiQwAdopKBzr5qQK (opus, FOREMAN F c4) | RUNNING
 - (01/12 23:30Z) CLAIM F: F-PERF-COLD (index.html 7.96 MB gz downloaded 3× on cold visit + core art 50.9 vs 43.2 MB; perf still over budget after f-redtests) | review/f-perf-cold | session_01UV1SzjaNNeafAEXek6JgS5 (opus, FOREMAN F c4) | RUNNING
+- (01/12 23:38Z) CLAIM E2: E2-N22-ENDCARD-2 (RV-E2-67 FAIL fix, 6 items) | review/e2-n22-endcard-2 | session_01DgYSWp8Q5icbm9XDWXMjjg (opus, Foreman E2 root-c4) | RUNNING. RV-E2-67 session_01DgYSWq4bfd1FzoQK5PGVDV DONE FAIL / ARCHIVED.
