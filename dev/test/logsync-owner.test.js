@@ -26,6 +26,7 @@ const URL=process.argv[2];if(!URL){console.error('usage: node dev/test/logsync-o
   const veilK=()=>{try{return Object.keys(IT).find(k=>/mạng/i.test(IT[k].n||"")&&IT[k].pr>0)||itemK()}catch(e){return itemK()}};
   const C=[
    {n:"RV-E2-59 line (rtNgBack form: «X mang tội vu cáo phi tần: Sủng · Danh»)",k:"danh",run:q=>{const a=q===S?{}:null;ap(q,{sung:-10,danh:-8});return `${q===S?"Ta":q.name} mang tội vu cáo phi tần: ${lwO(q,`${statTxt("sung",-10)} · ${statTxt("danh",-8)}`)}.`}},
+   {n:"jroute rtNgBack (real backlash line; only on builds that hold it — review/e2-backlash-parity)",k:"danh",need:()=>typeof rtNgBack==="function",run:q=>{const m=q===S?rivalsL()[1]:S;return rtNgBack(q,m,false)}},
    {n:"j9 trip (vấp ngã: Danh)",k:"danh",run:q=>{const a=q===S?rivalsL()[1]:S;return trip(a,q)}},
    {n:"jbalcore stealFail (giành đêm hỏng: Sủng)",k:"sung",run:q=>stealFail(q,null,"feign")},
    {n:"jrash rashGive (nổi mẩn: Sắc)",k:"sac",run:q=>rashGive(q,2,"ăn phải món lạ")},
@@ -37,7 +38,7 @@ const URL=process.argv[2];if(!URL){console.error('usage: node dev/test/logsync-o
   ];
   const out=[];const rnd=Math.random;
   for(const c of C){for(const who of ["npc","her"]){
-   const q=who==="her"?S:rivalsL()[0];if(!q){out.push({n:c.n,who,skip:"no rival"});continue}
+   const q=who==="her"?S:rivalsL()[0];if(!q){out.push({n:c.n,who,skip:"no rival"});continue}if(c.need&&!c.need()){out.push({n:c.n,who,skip:"not in this build"});continue}
    try{if(q!==S){q.danh=50;q.sung=50;q.sac=60;q.suc=80}q.bac=Math.max(q.bac||0,600);
     lsSync("Thử");const seq0=S.logSeq||0,start=lsSnap(),nb={};for(const k in K)nb[k]=q[k]||0;
     if(who==="npc"){log(`Thử: ${K[c.k]} -5`);apply({[c.k]:-3})}/* her own line with a WRONG stated delta on the same stat (jlogsync must correct HER token, not the NPC's) */
