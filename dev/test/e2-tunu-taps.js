@@ -66,7 +66,8 @@ const OG=["tt","dtq","muoi","td","ch","thd","cn","nc","cnv"];let bad=0;const fai
     const order=faces.o.slice().sort((a,b)=>a.x-b.x).map(x=>x.n.replace(/ · .*/,'').slice(0,12)+(x.off?'(mờ)':''));console.log(dn,'B11',lab,'on-screen order L→R:',order.join(' | '))}
    const f=faces.o[t];if(!f)continue;
    if(t===2&&!f.off&&faces.o.slice(0,2).some(x=>!x.off&&/kể đủ/.test(x.face)))fail(`${dn} B11 ${lab}: nặng not dimmed though a cheaper tier tells all`);
-   if(f.off){await tapOpt(t).catch(()=>{});await p.waitForTimeout(700);await shot(`b11-${lab}-t${t}-dim`);
+   if(f.off){/* a dimmed card is [disabled]: the player's finger still lands on it — a mouse tap at its centre (the kit shows why it is shut) */
+    const bb=await p.evaluate(t=>{const b=__kopts().find(x=>x.dataset.m==String(t));const r=b&&__koptFace(b).getBoundingClientRect();return r?{x:r.left+r.width/2,y:r.top+r.height/2}:null},t);if(bb)await p.mouse.click(bb.x,bb.y);await p.waitForTimeout(900);await shot(`b11-${lab}-t${t}-dim`);
     const why=await p.evaluate(t=>{const o=Q[0]&&Q[0].opts[t];return o&&o.off?o.off.why+(o.off.when?' · '+o.off.when:''):''},t);const shown=await p.evaluate(w=>!!w&&document.body.innerText.includes(w.split(' · ')[0]),why);
     console.log(dn,'B11',lab,'tier',t,'DIMMED',why,'| reason on screen after the tap:',shown);if(!why)fail(`${dn} B11 ${lab} tier ${t}: dimmed with no reason`);continue}
    const know0=await p.evaluate(()=>{const Z=S.selx2;return JSON.stringify([Z.know||{},Z.knowT||{}])});
