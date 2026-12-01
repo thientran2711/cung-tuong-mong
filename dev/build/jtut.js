@@ -109,6 +109,10 @@ let LAST="";
 function place(force){const R0=ROOT;if(!R0||!CUR||R0.hidden)return;const s=CUR;const vw=innerWidth,vh=innerHeight;
  const card=R0.querySelector(".ktut-card"),hole=R0.querySelector(".ktut-hole");if(!card)return;
  const r0=s.target?rectOf(s.target):null;let r=r0?clip(r0,s.pad==null?6:s.pad):null;
+ /* F-TUT (s22 #ktut loop, law 11): a target outside the screen (a card far down a long list) is brought into view ONCE in its own scroll box,
+    then measured again after the scroll / layout; before, clip() gave a 0-high hole off-screen and the tap blockers covered the whole screen */
+ if(r0&&!s.__sv){const sh=Math.min(r0.bottom,vh)-Math.max(r0.top,0);if(sh<Math.min(r0.height,40)){s.__sv=1;try{const te0=typeof s.target==="function"?s.target():typeof s.target==="string"?$q(s.target):s.target;if(te0)te0.scrollIntoView({block:"center",inline:"nearest"})}catch(e){}
+   LAST="";setTimeout(()=>{if(CUR===s)place(true)},90);return}}
  /* a target that runs under the bottom bar (a tall act card on a phone in landscape) is lit only above the bar */
  try{const te=typeof s.target==="function"?s.target():typeof s.target==="string"?$q(s.target):s.target;const tb=$q("#tabs");
   /* only the part that shows inside its scroll box (a card scrolled half under the pane's sticky tabs / the top bar) */
@@ -116,15 +120,24 @@ function place(force){const R0=ROOT;if(!R0||!CUR||R0.hidden)return;const s=CUR;c
      p.querySelectorAll(":scope > .ksub, :scope > .kcattabs, :scope .kpanebar").forEach(x=>{const xr=x.getBoundingClientRect();if(getComputedStyle(x).position==="sticky"&&xr.bottom>top&&xr.bottom<q.bottom)top=xr.bottom});
      const T2=Math.max(r.top,top-2),B2=Math.min(r.bottom,q.bottom+2);if(B2-T2>30)r=Object.assign({},r,{top:T2,bottom:B2,height:B2-T2})}p=p.parentElement}}
   if(r&&te&&tb&&vis(tb)&&!te.closest("#tabs")&&te.id!=="next"){const tt=tb.getBoundingClientRect().top-2;if(r.bottom>tt&&r.top<tt-40){r=Object.assign({},r,{bottom:tt,height:tt-r.top})}}}catch(e){}
+ /* F-TUT: nothing of the target shows (still off-screen), or a dialog lies over it: no hole at all (never a 0-high hole, never «the lit card» under a card);
+    the coach says the step's own miss words (spec.miss) when it has them; it re-checks on every tick, so the hole comes back when the target shows.
+    spec.say(miss) (optional): the caller's words read again on every tick (the board can change under the coach: a buổi turns, a card greys) */
+ let miss=!!s.target&&!r;if(r&&r.height<8){r=null;miss=true}
+ if(r){try{const te=typeof s.target==="function"?s.target():typeof s.target==="string"?$q(s.target):s.target;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+   const F="#modal,.modal,.dlg,.kmov,#ov,.kbk,.kroul";if(te&&e&&!te.contains(e)&&!e.closest("#ktut")&&e.closest(F)&&!(te.closest&&te.closest(F)&&te.closest(F)===e.closest(F))){r=null;miss=true}}catch(e){}}
+ {let h=null;if(typeof s.say==="function"){try{h=s.say(miss)}catch(e){h=null}}else if(s.miss)h=miss?s.miss:(s.html||"");
+  if(h!=null&&h!==s.__h){s.__h=h;const el=R0.querySelector(".ktut-say");if(el&&el.innerHTML!==h)el.innerHTML=h}}
  const marks=(s.marks||[]).map(m=>rectOf(m)).filter(Boolean).map(m=>clip(m,3));
  const key=[vw,vh,r?[r.left,r.top,r.width,r.height].map(Math.round).join(","):"-",marks.map(m=>[m.left,m.top,m.width].map(Math.round).join(",")).join(";"),card.offsetHeight].join("|");
  if(!force&&key===LAST)return;LAST=key;
  /* the card keeps the ONE kit frame size (OD:L963); when it fits on no side of the target, the lit hole shrinks to the part of the target that still leaves the card a free side (the target stays tappable there: a card/row is tapped anywhere on it). Only a tap step does this: a look-at step keeps its whole hole (the card then lies where it covers least) */
+ /* KIT §107: the card lives in the area BELOW the top bar (MT = that area's top edge, --ktb; M on a screen with no bar) */const MT=Math.max(8,typeof ktbTop==="function"?ktbTop():0);
  if(r&&s.interact){const cw0=card.offsetWidth,ch0=card.offsetHeight,g0=12,M0=8;
-  const fits=r.bottom+g0+ch0<=vh-M0||r.top-g0-ch0>=M0||r.right+g0+cw0<=vw-M0||r.left-g0-cw0>=M0;
+  const fits=r.bottom+g0+ch0<=vh-M0||r.top-g0-ch0>=MT||r.right+g0+cw0<=vw-M0||r.left-g0-cw0>=M0;
   if(!fits){const O=[];const mk=(l,t,rr,b)=>{if(rr-l>=56&&b-t>=56)O.push({left:l,top:t,right:rr,bottom:b,width:rr-l,height:b-t})};
    mk(r.left,r.top,r.right,Math.min(r.bottom,vh-M0-g0-ch0));/* card below */
-   mk(r.left,Math.max(r.top,M0+ch0+g0),r.right,r.bottom);/* card above */
+   mk(r.left,Math.max(r.top,MT+ch0+g0),r.right,r.bottom);/* card above */
    mk(Math.max(r.left,M0+cw0+g0),r.top,r.right,r.bottom);/* card at the left */
    mk(r.left,r.top,Math.min(r.right,vw-M0-g0-cw0),r.bottom);/* card at the right */
    O.sort((a,b)=>b.width*b.height-a.width*a.height);if(O[0])r=O[0]}}
@@ -138,18 +151,18 @@ function place(force){const R0=ROOT;if(!R0||!CUR||R0.hidden)return;const s=CUR;c
  /* card: ONE frame size per viewport (owner OD:L963), placed by POSITION only: below, above, right or left of the target where it fits whole (the step's preferred side first). When it fits on no side the card goes to the screen corner/edge that covers the LEAST of the hole (the frame is never shrunk); a step with no hole is centred */
  card.style.removeProperty("--kph");card.style.removeProperty("--kpw");
  const cw=card.offsetWidth,ch=card.offsetHeight,g=12,M=8;let L,Tp;
- if(!r){L=(vw-cw)/2;Tp=Math.max(M,(vh-ch)/2)}
+ if(!r){L=(vw-cw)/2;Tp=Math.max(MT,(vh-ch)/2)}
  else{const cx=r.left+r.width/2,cy=r.top+r.height/2;
-  const hx=Math.min(Math.max(M,cx-cw/2),vw-cw-M),hy=Math.min(Math.max(M,cy-ch/2),vh-ch-M);
-  const C=[];if(r.bottom+g+ch<=vh-M)C.push(["below",hx,r.bottom+g]);if(r.top-g-ch>=M)C.push(["above",hx,r.top-g-ch]);
+  const hx=Math.min(Math.max(M,cx-cw/2),vw-cw-M),hy=Math.min(Math.max(MT,cy-ch/2),vh-ch-M);
+  const C=[];if(r.bottom+g+ch<=vh-M)C.push(["below",hx,r.bottom+g]);if(r.top-g-ch>=MT)C.push(["above",hx,r.top-g-ch]);
   if(r.right+g+cw<=vw-M)C.push(["right",r.right+g,hy]);if(r.left-g-cw>=M)C.push(["left",r.left-g-cw,hy]);
   const want=s.side==="above"?"above":"below";
   const c=C.find(x=>x[0]===want)||C.find(x=>x[0]==="below"||x[0]==="above")||C[0];
   if(c){L=c[1];Tp=c[2]}
   else{/* no side fits the whole card: the position that covers the least of the hole */
    const ov=(l,t)=>Math.max(0,Math.min(l+cw,r.right)-Math.max(l,r.left))*Math.max(0,Math.min(t+ch,r.bottom)-Math.max(t,r.top));
-   const P=[[M,M],[vw-cw-M,M],[M,vh-ch-M],[vw-cw-M,vh-ch-M],[hx,M],[hx,vh-ch-M],[M,hy],[vw-cw-M,hy]].map(x=>[x[0],x[1],ov(x[0],x[1])]).sort((a,b)=>a[2]-b[2]);L=P[0][0];Tp=P[0][1]}}
- card.style.left=Math.round(Math.max(M,Math.min(L,vw-cw-M)))+"px";card.style.top=Math.round(Math.max(M,Math.min(Tp,vh-ch-M)))+"px"}
+   const P=[[M,MT],[vw-cw-M,MT],[M,vh-ch-M],[vw-cw-M,vh-ch-M],[hx,MT],[hx,vh-ch-M],[M,hy],[vw-cw-M,hy]].map(x=>[x[0],x[1],ov(x[0],x[1])]).sort((a,b)=>a[2]-b[2]);L=P[0][0];Tp=P[0][1]}}
+ card.style.left=Math.round(Math.max(M,Math.min(L,vw-cw-M)))+"px";card.style.top=Math.round(Math.max(MT,Math.min(Tp,vh-ch-M)))+"px"}
 addEventListener("resize",()=>{LAST="";if(CUR){place(true);clearTimeout(T.rz);T.rz=setTimeout(()=>{try{if(T.on&&STEPS[T.step]&&STEPS[T.step].prep)STEPS[T.step].prep(true)}catch(e){}LAST="";place(true)},350)}if(T.tip)tipPlace()});
 addEventListener("orientationchange",()=>{LAST="";setTimeout(()=>{if(CUR)place(true);if(T.tip)tipPlace()},250)});
 document.addEventListener("scroll",()=>{if(CUR)place(false)},true);
@@ -169,7 +182,9 @@ window.kitTip=kitTip;window.kitTipOff=tipOff;
 /* ---------- helpers for the steps ---------- */
 function tabBtn(k){return $q(`#tabs [data-tab="${k}"]`)}
 function goTab(k){const b=tabBtn(k);if(!b)return false;if(typeof tab!=="undefined"&&tab===k&&!$q(".game.k3home"))return true;b.click();return true}
-function goRoom(){try{if($q(".game.k3ph")&&!$q(".game.k3home")&&typeof k3Home==="function")k3Home()}catch(e){}}
+function goRoom(){try{if($q(".game.k3ph")&&!$q(".game.k3home")&&typeof k3Home==="function")k3Home();
+ /* F-TUT: back in the room from a tab (phone one-page view) the stage rail is not re-drawn by k3Home: draw it so «Mục tiêu chương» has its icon to light */
+ if($q(".game.k3home")&&!$q("#krail [data-rail=goal]")&&typeof kitStageRail==="object"&&kitStageRail.paint)kitStageRail.paint()}catch(e){}}
 function shown(k){const b=tabBtn(k);return !!b&&vis(b)}
 /* the group button that holds a hidden member tab (Sổ ghi is inside Mệnh truyện) */
 function groupBtn(k){const b=tabBtn(k);if(b&&vis(b))return b;try{for(const g in KG)if(KG[g].keys.includes(k)){const gb=KG[g].keys.map(tabBtn).find(x=>x&&vis(x));if(gb)return gb}}catch(e){}return null}
@@ -272,7 +287,8 @@ const STEPS=[
   prep(){goTab(grpFirst(k))},marks:[()=>groupBtn(k)],html:()=>grpHTML(k)})),
  {id:"tutrang",title:"Tư trang",when:()=>!!groupBtn("inv"),target:()=>panelBox(),pad:0,prep(){goTab("inv")},marks:[()=>groupBtn("inv")],
   html:()=>say(`<p>Tư trang là rương đồ của {x}: trâm cài, y phục, quà được ban.</p><p>Mặc hợp phẩm thì yên; vượt phẩm hay quá giản dị đều có người để ý. Đồ ngự tứ không được bán.</p>`)},
- {id:"muctieu",title:"Mục tiêu chương",when:()=>typeof kitGoalNow==="function"&&!!kitGoalNow(),target:()=>goalEl(),pad:4,prep(){goRoom();if(!goalEl())goTab("act")},marks:[()=>groupBtn("story")],
+ {id:"muctieu",title:"Mục tiêu chương",when:()=>typeof kitGoalNow==="function"&&!!kitGoalNow(),target:()=>goalEl(),pad:4,/* F-TUT: the rail is painted a frame AFTER k3Home (phone one-page view): checking goalEl() at once sent her to Hành sự, where the rail is hidden, so «Cuộn chiếu này» lit nothing on Fold */
+  prep(){goRoom();setTimeout(()=>{if(!goalEl()){goRoom();setTimeout(()=>{if(!goalEl())goTab("act")},350)}},350)},marks:[()=>groupBtn("story")],
   html:()=>say(`<p>Cuộn chiếu này là mục tiêu của chương đang đi: việc phải làm và tiến độ. {X} chạm vào để xem chi tiết chương và những việc nên làm, có lối "Đi làm" dẫn thẳng tới chỗ.</p><p>Truyện riêng của thân phận {x} nằm ở mục <b>${grpLabel("story")}</b>; Sổ ghi chép mọi việc đã qua cũng ở đó.</p>`)},
  {id:"so",title:"Ghi sổ · Nạp sổ",target:"#menu",pad:4,prep(){goRoom()},
   html:()=>say(`<p>Sổ tự ghi sau mỗi việc. Chạm ☰ để về màn đầu: chọn sổ, nạp lại kiếp đang chơi, xem Sổ luân hồi.</p><p>Chép sổ và Nạp sổ nằm trong Thiết lập; muốn nghe {m} dặn lại thì chọn <b>Xem lại lời dặn</b>.</p>`)},
