@@ -84,3 +84,24 @@ RED ONCE BOOTED PROPERLY (= red on LIVE either way; not fixed here, game code un
  9. perf: budget OVER (firstLoadMB 463 > 62, title 222 s here — container, not device). 10. newlife-leak FAIL 10 (kDlgFront / SELX_QEND / KIT_AV / AG keep old-life people; J7I, __smgSt … bigger) — by-design test, real leak class.
  WATCH: r10e-save-size used-up consumables 0 → 47 per year after a proper boot (was 0 → 7; gate 50) — near the floor.
 Status: pushed 63e21868 → B-QC-3 qc → RV READY B-RV-10 (non-kit, no keeper).
+### JOB 6 add-on (Foreman B c6, B-RV-10 1/10) → review/boot-life-family-2 4bb31d2d (test only; supersedes 63e21868 + f4335e27)
+95-next-dead / 94-q-softlock judged a visible reward tray («Mâm thưởng … · Chạm để mở», .kmov/#kmrew) as «nothing on screen». lib/roulette takeTrays (taps it open + «Nhận», real taps, until none) runs before «Sang buổi» is judged; next-dead NEXT_TRAY=1 forces the tray. Runs on LIVE 3edaeb16: next-dead PASS fold ×2 ipad ×2 · NEXT_TRAY=1 PASS fold+ipad · NEXT_TRAY=1 NEXT_NOTRAYFIX=1 (old gate) FAIL 3 · q-softlock PASS ×2. next-dead / q-softlock keep the REAL start() (their subject is the day-queue flow).
+kit-hint-all census Fold ×5 on LIVE: LIVE test 27 options FAIL 5/5 · fixed test ALL PASS 5/5.
+JOB 8 (life-start heal) RETRACTED: the «not healed on __nlInner» case was the girlChest «Rương đồ khuê các» tray a __nlInner life shows at turn ≤ 1 (jdayq rightly holds while a tray is up); with takeTrays the __nlInner path heals (fold 3/4 + 1 load flake, ipad 2/2). No game change.
+### JOB 7 → review/kit-newlife-leak 8f1fda66 (on 4bb31d2d): 71ba4f43 (7b, test only) + 8f1fda66 (7a)
+PRIORITY #1 CHECK: j1 lifeStore + j93 kmReset = the existing one reset path (reused); shown-odds tests' own roll capture reused.
+7b shown-odds-spend 5/6: the GAME is right (phonghoa shown 19 = aRoll 19). Test capture looked through ONE aRoll frame; aRoll is wrapped (wrapper + core both «aRoll») → the act's own roll was missed (noroll) or a later detail roll (roll(35) = how many things burn) was taken. Family fix in shown-odds-spend + shown-odds:
+| test | before | after |
+|---|---|---|
+| shown-odds-spend | 5/6 compared (67 noroll) FAIL | 43/43 PASS (30 noroll = acts with no success roll / not ok) |
+| shown-odds | 0/15 compared FAIL | 79/79 PASS |
+7a newlife-leak: the test itself was broken — the old life played 2 weeks, not 2 years (accept() left before the async Luân hồi card; a servant life; the loop dropped the jnf night card so endTurn held). Fixed → 100 weeks. Then every leak it found registered with lifeStore (one line after each declaration): kDlgFront, SELX_QEND, EMOX + __emoHalf/__nsnap, AG (nc/sc/na/mwc/askc/q/last/syQ: keys = ids of that life, ids restart each life → a new rival could read an old one's cache), AGD.oc/bo, KFP_MAP, KIT_PICK, KIT_AV.P, KAK (base kept monotone), KA_AIM, VO.last/lastCard, CHS/CHLAST/CHX/CHLASTC/CHSKIP, CHWS, CHM, KFS_REG, KGL.m, WHY_NIGHT, NP_REF (a stale 1 skipped the first refill of the new life), kmmLast, SN rows/rew/last, KSFX log/drop/last/card, NSV.log, NT.shown/log. Allow-listed with reasons: static (J7I, KSZ_NAT, KG82_MGBG Proxy), measure counters (__smgSt, kneLastDay, __kbkWeek, __rcvN, __stf2N, __pbN, __tcN, NFSTAT, kszRepT, KPM_LOG), size-only of THIS-life caches (CHM, EMOX, CHLAST, WHY_NIGHT, WHYL; their leaks are judged by the person-ref walk).
+| newlife-leak (fixed test, old life 100 weeks) | LIVE 3edaeb16 | 8f1fda66 |
+|---|---|---|
+| person refs of the old life in the new life (start) | 17 (CHLAST, CHLASTC, CHWS, EMOX, KFP_MAP, KIT_AV) | 0 |
+| old-life names in the new life's state (start/rebirth/load) | 60 / 60 / 60 | 0 / 0 / 0 |
+| stores bigger than a fresh life (start) | 19 | 0 |
+| total | FAIL 9 | FAIL 0 (×2) |
+life-store-scan (census, all written module-level stores 803): LIFE 25 → 52 · ALLOW 22 → 24 · OPEN 756 → 727 (OPEN = mostly static tables; the gate is newlife-leak).
+Regression on 8f1fda66: one-core-guard PASS · kit-pick ALL PASS Fold+iPad · kit-plaque-face · kit-hint-kem 382/382 · kit-tier-rows · kit-plaque-confirm · next-dead · q-softlock · balance-night · pace-all 32 · voice-pool-sim · collect-ms · kit-std-scan Fold FAIL 1 = X08 «Chương 1» (same on LIVE).
+Status: keeper 15 OK asked (kit files jk2b / j79 / j3 / jopic: one lifeStore line each) → B-QC-3 → RV READY B-RV-10.
