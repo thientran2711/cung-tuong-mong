@@ -85,7 +85,8 @@ function visitBtn(v){if(!v||!v.alive||v.out||sameHouse(S,v))return"";const k=pal
  return pbtn(`data-visit="${v.id}"`,`Đến cung nàng thăm`,`tốn: ${tc} khắc · thành: ${walkLate(k,tc)?"đến nơi buổi sau, ":""}nếu nàng ở nhà thì gặp mặt · có khi nàng đi vắng`,S.confined?"đang cấm túc":S.out?"đang ở lãnh cung":walkBlock(k,tc))}
 function visitPal(id){const v=rivals.find(x=>x.id===id);if(!v||S.dead||Q.length)return;const k=palaceOf(v),tc=travel(S.place,k);if(S.confined||S.out)return;if(!walkOk(tc)){walkGo(k);return}goTo(k);if(S.place!==k)return;
  const i=curPeople().findIndex(p=>p.ref===v&&p.kind!=="chest");
- if(i>=0){if(aff(v,S)<=netTh(v,"ghet")){S.visit.tk=S.visit.tk||{};S.visit.tk[i]=1;S.visit.msg=`${v.name} cáo bệnh không tiếp ngươi (nàng ghét ngươi).`}else{popIdx=i;popMsg=""}}
+ if(i>=0){const must=typeof hgMustOf==="function"?hgMustOf(S,""):""/* law 1 (RV-E2-34 4): she cannot turn the Hoàng hậu away, nor can a host turn HER away when she is the Hoàng hậu (jhguest) */;
+  if(aff(v,S)<=netTh(v,"ghet")&&!must){S.visit.tk=S.visit.tk||{};S.visit.tk[i]=1;S.visit.msg=`${v.name} cáo bệnh không tiếp ngươi (nàng ghét ngươi).`}else{popIdx=i;popMsg="";if(must&&aff(v,S)<=netTh(v,"ghet"))S.visit.msg=`${v.name} ghét ngươi nhưng không dám cáo bệnh (${must}): miễn cưỡng ra tiếp, mặt lạnh, không sai pha trà.`}}
  else{const now=whereOf(v);const friend=aff(v,S)>=netTh(v,"than")||(v.staff||[]).some(s=>s.spyFor==="me");if(friend){seeLoc(v,now);S.visit.msg=`Cung nữ gác cửa: “${kSay({srv:"f"},v,"{Goi}",{own:true})} sang ${placeName(now)} rồi.” <button class="btn" data-follow="${v.id}">Theo đến<small>${travel(S.place,now)} khắc</small></button>`}else S.visit.msg=`Cung nữ gác cửa: “${kSay({srv:"f"},v,"{Goi}",{own:true})} đi vắng.”`}
  renderStage()}
 document.addEventListener("click",e=>{const s=e.target.closest("[data-visit]");if(s&&!s.disabled){e.stopPropagation();visitPal(+s.dataset.visit)}},true);

@@ -2845,6 +2845,22 @@ BAL.pillow={get q(){return BAL.tier.prep.q[1]},nhe:{sung:1,get an(){return BAL.e
  vua:{sK:4,anD:2/* Ân tình ÷ anD in the Xin ân odds (the old «Xin ân cho gia đình» S.an/2) */,poor:60,trWk:4,fondLow:40,loy:10,need:{sv:3,kid:2.5,kidOk:1.5,poor:2,fam:1}},hid:{mis:8,see:15}};
 /* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
 BAL.kitReach={animMs:4000,ghostMs:2000};/* ghostMs (F-KHOST3): how long an open dialog may show a card that is no longer the queue's first before the guard repaints the queue */
+/* E2-HOME-GUEST (owner OD 30/11 ~18:30Z + MAIN 217 ruling (1)–(4)): visitors to HER palace are announced (one card, Nhẹ · Vừa · Nặng), leave after
+   (linger only with a stated reason), and anyone present at a secret act can witness it with odds (jhguest).
+   decl    = thiện cảm lost when she sends word she is ill (Nhẹ), × BAL.net.n.hgDecl by the visitor's nết (a proud one takes it worse)
+   recv    = thiện cảm of a plain «Tiếp chuyện» (no tea in her chest); with tea, «Mời trà, tiếp chuyện» gives that tea's own hosting value
+             (BAL.stip.teaHost: Long Tĩnh 3, Quân Sơn 5 — the tea's item card prints the same number; Trà mốc is never served) and spends 1 real tea
+   must    = must-visits nobody turns away (no «Cáo bệnh» / «Không tiếp» on any visit card, both ways: jhguest hgMustOf, j21 visitPal, jagday agShNpc):
+             queen = the Hoàng hậu; re = words of the visitor's reason that mean an order / edict; rude = Danh lost when the refusal is the only open
+             answer left on her own card (the day is full) and she still shuts the door (bất kính)
+   feast   = Bạc for the meal (Nặng); feastRel = thiện cảm gained; feastKh = khắc the meal takes; fact = odds the talk over the meal gives a real fact
+   lingerTc / lingerOan = a received guest stays one more khắc on her own reason when her Tâm cơ ≥ lingerTc or her oán toward her ≥ lingerOan
+   wit     = odds a person present sees / hears a secret act: base + tc × (witness Tâm cơ − doer Tâm cơ) + guest (a visitor sitting with her) ;
+             a guest who sees takes ev pieces (evA, capped by the doer's real deeds) and rum gossip (rumA); spyRel = thiện cảm lost when a guest
+             catches her sending a servant to pry (dò la is not a deed: gossip only) */
+BAL.hg={on:1,decl:4,recv:2,feast:10,feastRel:6,feastKh:1,fact:65,must:{queen:1,re:"vâng chỉ|phụng mệnh|ý chỉ|có lệnh|theo lệnh|truyền gọi",rude:{danh:3}},
+ lingerTc:60,lingerOan:30,wit:{base:50,tc:.4,guest:15},ev:1,rum:1,spyRel:5};
+BAL.net.n.hgDecl={"Kiêu ngạo":2,"Nóng nảy":1.5,"Khiêm nhường":.5,"Ân cần":.5,"_":1};
 /* CHILD HARM ROAD (CONC-UP4, owner OD 30/11 ~13:25Z; jkharm.js): NPC consorts plot against the Emperor's children with the real acts (j8 kpoison / pond /
    kframe / ksab, musk on a known pregnancy), prepared + landed through the NPC mind road (plan, tell, caught, evidence, sentence), her children included (law 1).
    w      threat of a child to a schemer: son / dau base; × eldest (eldest living son), × heir (Thái tử), × (1 + momRank × mother rank / 7), × apt when the
