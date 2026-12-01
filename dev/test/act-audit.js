@@ -20,11 +20,12 @@ let seed=1;const rng=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^se
 const R0=Math.random;Math.random=()=>rng();AA.reseed=s=>{seed=s};
 const roll0=roll;AA.force=null;roll=function(o){return AA.force==null?roll0(o):(o>0&&AA.force)};
 const T=e=>(e&&e.innerText||"").replace(/\s+/g," ").trim();
+{const l0=log;log=function(t){try{const m=String(t).replace(/<[^>]+>/g,"").match(/^Xong việc «.*Bạc \+(\d+)\.?$/);if(m)window.__q14bac=(window.__q14bac||0)+(+m[1])}catch(e){}return l0.apply(this,arguments)}}
 AA.hide=()=>{const m=document.getElementById("modal");if(m)m.hidden=true;Q.length=0;const t=document.getElementById("rtoast");if(t){t.classList.remove("on");t.innerHTML=""}};
 /* ---- state snapshot: every number a card may promise ---- */
 const SK=["sung","danh","suc","bac","duc","sac","tai","tamco","mat","an","th","hh","tin","rank","preg","confined","out","ev"];
 AA.snap=()=>{const o={};for(const k of SK)if(typeof S[k]==="number")o["S."+k]=S[k];if(S.maid)o["maid.loyal"]=S.maid.loyal;
- o["S.inv"]=(S.inv||[]).length;o["S.dead"]=S.dead?1:0;o["S.lot"]=S.lot?S.lot.lv:0;
+ o["S.inv"]=(S.inv||[]).length;o["q14.bac"]=window.__q14bac||0;/* EV-FACE-NUM-3: Bạc a chapter quest the tap finished paid (jtq14 «Xong việc … Bạc +N», its own reward; act-face-sum takes it off) */o["S.dead"]=S.dead?1:0;o["S.lot"]=S.lot?S.lot.lv:0;
  (S.staff||[]).forEach(s=>{o["staff."+s.name+".loyal"]=s.loyal;if(typeof s.tin==="number")o["staff."+s.name+".tin"]=s.tin});
  (S.kids||[]).forEach(k=>{for(const f of ["hp","tal","fond","alive"])if(k[f]!=null)o["kid."+k.name+"."+f]=+k[f]});
  for(const k in (S.arts||{}))if(typeof S.arts[k]==="number")o["art."+k]=S.arts[k];
@@ -50,7 +51,7 @@ AA.surfaces=()=>{const L=[{id:"act",tab:"act"}];
 AA.show=(sf)=>{tab=sf.tab;if(sf.pg)PG[sf.pg[0]]=sf.pg[1];if(sf.place){try{if(sf.place==="home")goTo("home");else{const w=S.where||{};goTo(sf.place)}}catch(e){}}AA.hide();render();if(sf.pop!=null){popIdx=sf.pop;render()}};
 AA.btns=(sf)=>{if(sf.pop!=null)return popBtns();if(sf.place)return[];return panelBtns()};
 /* card rows as the kit shows them */
-const rowsOf=b=>{const r={};for(const k of ["why","ton","duoc","mat","kem","note"]){const e=b.querySelector(".kr-"+k+" .krv");if(e)r[k]=[...e.querySelectorAll(".ef,.kwhy,.kitem")].map(T).filter(Boolean);if(e&&(!r[k]||!r[k].length))r[k]=[T(e)]}
+const rowsOf=b=>{const r={};for(const k of ["why","ton","duoc","thanh","bai","mat","kem","note"]){const e=b.querySelector(".kr-"+k+" .krv");if(e)r[k]=[...e.querySelectorAll(".ef,.kwhy,.kitem")].map(T).filter(Boolean);if(e&&(!r[k]||!r[k].length))r[k]=[T(e)]}
  const od=b.querySelector(".kodm");r.odds=od?(od.getAttribute("title")||T(od)).replace(/ —.*$/,""):"";r.name=T(b.querySelector(".kan"))||T(b).slice(0,60);r.dis=b.disabled||b.classList.contains("kdis");r.text=T(b).slice(0,400);r.kneed=b.dataset.kneed||"";return r};
 AA.rowsOf=rowsOf;
 const resultNow=()=>{const t=document.getElementById("rtoast");const m=document.getElementById("modal");const lr=window.kaLastResult||null;
