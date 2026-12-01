@@ -136,3 +136,14 @@ KIT CHECK: inside the kit stat-fx part (kitStatFx KSF); no new part.
 Laws: 3 (the result card's net label never doubles a change already flown: −12 reads −12, not −24) · 11 (every top-bar stat, card + apply paths).
 ### VERDICT: PASS (unit) — LAND READY when B-QC's quickcheck is green.
 REVIEW 12 r2 (01/12 ~06:55Z): keeper confirmed my ticket REAL on the real j2 «Báo tin có thai» act (kaSent read «có thai» good → Kèm moved to green Thành) → review/kit-know-who ebf7f5cb (supersedes 4a9bd92f): KIT_HINT_WHO split out of KIT_HINT_KNOW; j63 kaRows kèm: a third-person-learns piece never «g»/«n» → stays on the red Kèm row. My runs: build reproducible; kit-know-who PASS (20 pieces own words; act cards with the piece in Thành 0 of 3; «Báo tin có thai» act → «Kèm mọi phi tần ghen ++ · kẻ ác biết ngươi có thai …») · MUTATE FAIL 6 · kit-tier-rows ALL PASS · one-core PASS. Checked the 20 family pieces in dev/build: the kaRows rule touches only «kèm:» lines; the good ones («nàng biết đồ của mình ở đâu», «có khi biết món đồ ở đâu») live on «thành:» → unchanged. VERDICT: PASS (unit) ebf7f5cb — LAND READY when B-QC's qc is green.
+
+## REVIEW 15 — review/kit-rel-tok-u 3ae2e09f (keeper B-KIT-ROWS-11; ONE unit replacing kit-flip-back-words 3e0afdcc + kit-named-rel 88bb5afc; on LIVE 63dbf936)
+KIT CHECK: inside the kit hint writer (jk2b K-REL-TOK KIT_REL_ME + kitNamedW signed-amount marks; K-NAMED-REL-MARK r2 = a named stat moving 0 → piece goes); no new part. Keeper dropped its own KIT_NAMED_ST/kitNamedSign change (K-REL-TOK's stat path already signs + marks).
+| check (file:// root build) | LIVE 63dbf936 | unit |
+|---|---|---|
+| kit-named-rel Fold (flip A/B/C/D unchanged + new E: 8 named kinds × 6 forms × lv 0–2 + sign) | FAIL (A 16 · C 273 · E 48/48 · D 1) | PASS (all 0) |
+| kit-named-rel iPad | FAIL (A 16 · C 222 · E 48/48 · D 1) | PASS (all 0) |
+| kit-tier-rows / one-core-guard | — | ALL PASS / PASS |
+| merge with kit-know-who ebf7f5cb (also jk2b) | — | sources merge clean (only built files) |
+Laws: 3 (her liking going down never under «Được»; a 0 move is no result) · 7 (marks, never number words «-ba» / «+bốn mươi») · 11 (one test, both families) · priority #1 (one unit, the old two retired).
+### VERDICT: PASS (unit) — LAND READY when qc is green. RETIRED: kit-flip-back-words 3e0afdcc / review/kit-flip-back-words-rv7 and kit-named-rel 88bb5afc (do not stack them).
