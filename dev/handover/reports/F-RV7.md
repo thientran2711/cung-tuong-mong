@@ -46,3 +46,27 @@ Reviewer opus, START_CTX ~3 %. Worktree /home/user/wt/frv7 (branch review/f-item
 - Tea: 1 issued / month vs 4 short rests → most rests are «hết trà» (worker flagged; balance, not changed, law 16).
 
 Not run (FAIL decided): quickcheck, 6-size shot set, kit-std-scan. Shots were scratch only (none on CDN, none in git), deleted.
+
+---
+# RE-CHECK review/f-item-use-b3 ea50f171 → PASS df2e862d ★ LAND READY review/f-item-use-b-rv df2e862d
+
+PRIORITY #1 CHECK: OD L2963–2965 | LIVE 541d6edc (f-tut + ITEM-USE a) | review/f-item-use-b3 ea50f171 | claims F-ITEM; FOREMAN F = ROOT 10 child 2 session_01UV1Szi6QMDeHTZentnhFtN.
+KIT CHECK: reuses the existing kit option field `tonIt` (KIT_REQUESTS EV-DECLINE-2 KIT READY, jopic/jk2b K-TIER-ROWS §53) — jone tierRows / deckM / deckTap only pass it through; tier rows Tốn / Thành / Bại / Gợi ý from the kit. kit-std-scan Fold + iPad: 16 findings (X06 12, X08 4), all on tab court «Trong cung» — IDENTICAL on LIVE 541d6edc (16, same rules) → none added.
+Branch: review/f-item-use-b-rv = 541d6edc + cherry-picks 472f71bb (b) · 88c73af3 (c robot) · 7e45e24a (F-RV7 fixes) + df2e862d built (build_site.sh). FF of origin/main 541d6edc. Code files = ea50f171 exactly; jone diff vs LIVE = only the tonIt pass-through lines.
+
+## F-RV7 items
+1. FIXED — Thành = act gain + piece gains: tier nhẹ «Sức ++, tâm trạng +++» with and without tea; vừa «Sức +++, tâm trạng +++» without, «Sức +++, Sắc +, tâm trạng +++» with yến + than.
+2. FIXED — Tốn on the tier popup: nhẹ «1 khắc · Trà Long Tĩnh 1»; vừa «4 khắc · Yến sào 1 · Than bạc sương 1» (none: «4 khắc · Bạc 3»). Dead cardH injection removed.
+3. ACCEPTED AS INTERIM (KIT REQUEST K-HIDEOUT-MISSING, Foreman B): the tier popup (hidden-outcome card) drops Kèm, so «hết trà / không có băng» is not on screen in the door flow (not in the row, not behind «!»). OD L2963 (1) allows «works plainly OR says what is missing», and the plain act shows its true gain (no false promise) → not a law 3 break; the line carries the kèm for when the kit part lands.
+4. FIXED — «Nằm nghỉ trong tẩm cung, pha một chén Trà Long Tĩnh.» / no tea: «Nằm nghỉ trong tẩm cung.»
+5. FIXED (Foreman ruling: she gets the tonic gain like NPCs) — real tap, iPad/1000/1366/844/390: Sức 30 → 75 = restDsSuc 24 + yến 15 + than 6, Sắc +1; result card «Được Sức +45, Sắc +1 · Mất Than bạc sương, Yến sào» + «dùng than bạc sương. Sức +6 · rương còn 0 giỏ»; chest pieces 2 → 0.
+6. FIXED — item-spend.js reads the rendered tier rows (with pieces / none / NPC / oil): 39 PASS, 0 FAIL (Fold + iPad).
+7. FIXED — BAL.allot.oil.npcUse is a getter = BAL.ration.npc.use × every.
+
+## Runs
+- item-spend-scan.py --fail: 0 UNSHOWN, 0 unlisted.
+- quickcheck df2e862d vs live: QUICKCHECK PASS · core gates PASS (hooks 18) · open 2453 ms · old save ok (loads + plays a buổi, 0 errors) · perf median new/live: render 221/272 ms, tab 518/629, buổi 1529/2134, tasks>200ms 31/51.
+- shots (scratch only, deleted; none on CDN/git), tier popup + face + result: 755x1000, 1180x820, 1000x755, 1366x1024, 844x390 (modal scrolls, header/✕ visible), 390x844: 0 page errors, no horizontal overflow, no cut text. Fold: one tap landed on a world interrupt (Hoàng thượng ngự giá → BẠI «không được gì, cũng không mất gì»): Sức and chest unchanged — the pieces are not spent on a Bại, consistent with the Bại row (law 6c OK).
+- Economy unchanged from the first pass (robot: quy bạc her 39/111/474 → 8/18/74 at rank 0/3/7; extra income only; no rank negative/stuck). The tonic now also gives her its gain (yến Sức +15 Sắc +1, sâm Sức +25) — same as NPCs, law 1.
+
+Note for balance (report only, law 16): tea 1/month vs ~4 short rests → most «Một lát» run without tea; NPC oil sits at keep 1 (4 of 6 lần/month).
