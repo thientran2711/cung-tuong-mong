@@ -27,3 +27,13 @@ Shots (CDN): img/_review/kit-d-focus/ toncut-before-{fold,ipad}.png, toncut-afte
 - Your harness d-focus-gm.js reads the plaque through dfNoHint; it still works. Its Hãm hại plaque will now show a Ghi chú row.
 - Face plaques never cut (grid rows wrap); only the one-line «odds · Tốn» lifted plaque cut — fixed.
 - Built root index.html not rebuilt (lander rebuilds).
+
+## JOB 5 — K-LIFT-TOP (FOREMAN D 01/12 12:41Z, D-FOCUS-GM-6: Fold lifted «Dò la» plaque top above the frame)
+Cause: jkpick `conf` raised a lifted plaque that ran past the band by its whole excess, no floor (and a greyed act returned before any fit). Fix: `liftFrame` (top floor = clipping frame top; too tall → max-height + scroll inside; greyed acts, flow hosts, late growth via ResizeObserver). KIT.md §98.20b K-LIFT-TOP.
+| scan | before | after |
+|---|---|---|
+| `TALL=1 node dev/test/kit-plaque-toncut.js <url> 6` on review/d-focus-gm-b 833e1d42 (tall faces, every tab, real taps) | FAIL 10/10 (tops −796…+57 px, frame top cut 131–984 px) | 11/12 (Fold+iPad all inside the frame; 1 = d-focus-gm-b's own face sub-line 7 px over, not on LIVE jfocus) |
+| `node dev/test/kit-plaque-toncut.js <url> 6` on LIVE base | (job 4) | ALL PASS 12/12 |
+| kit-pick, kit-plaque-confirm, kit-plaque-face, kit-wear-plaque (LIVE gates) | PASS | PASS |
+| kit-std-scan Fold+iPad | 0 | 0 |
+Shots: img/_review/kit-d-focus/lifttop-before-fold.png (d-focus-gm-b: plaque top above the frame) · lifttop-after-fold.png / lifttop-after-ipad.png (same build + this jkpick: name, Tốn at top, rows scroll inside).
