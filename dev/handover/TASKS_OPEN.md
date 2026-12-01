@@ -21,7 +21,7 @@ LIVE = 705128c6 (MAIN 219 pushed 01/12 15:20Z; ROLLBACK 2d997dfd). Push queue no
 | AT REVIEW | 0 | 0 |
 | IN WORK | 1 | 0 |
 | NOT STARTED | 6 | 0 |
-| WAITING SẾP | 4 | 0 |
+| WAITING SẾP | 2 | 0 |
 | **total** | **20** | **4** |
 
 Sizes of the 6 NOT STARTED / PARKED jobs: M 4 · S 2.
@@ -90,7 +90,7 @@ ANSWERED and closed (law 17, do not ask again; not counted above):
 - READY 9: E bundle 2 (N2, N3, N17) lands first; then E bundle 3 (N15, N16); N23 only needs MAIN's upload; L4 + R6 ride lc51-b, which also gates 4 D units (N5, W9, d-chain-r2, d-focus-gm-b).
 - IN WORK 1: W8 needs the B-QC-3 quickcheck.
 - NOT STARTED 6: R5, W9, N14 depend on lc51-b / W8 landing; N24, N25 are MAIN docs; N6 rows 4–7 need a MAIN ruling.
-- WAITING SẾP 1: S3 stays on hold (N21 closed, N22 GO — 01/12).
+- WAITING SẾP 2: S3 (hold) + B22 (hold, costume art). N21 closed, N22 GO (rows kept here for trace) — 01/12.
 - Expected: about 14–16 of 20 close in 3 days if lc51-b lands on day 1 (19 open after N13 closed). Not all of them.
 
 **Biggest risks:**
