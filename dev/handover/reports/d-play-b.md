@@ -29,3 +29,45 @@ B27 state: D-NOTICE-FIX #5 (landed) removed the RANK («Thường tại tiểu c
 2. Stage tags «cung nữ ???» beside her for weeks (B52 «home») and «Tổng quản thái giám <tên>» plate: tags keep «<tước> ???» by design (OD L673/L1704, KK42); whether a colleague maid should be NAMED after weeks together is a who-knows rule (j61 S.srv.met) → E2/F.
 3. Dialog vs event variant (B48 «topic jump»): only q6srvMood fixed; other scenes whose fixed lines do not fit every «v» variant were not scanned (content, E2).
 4. «Vào hầu: Một vị Quý phi, …» — after «:» the existing lead rule capitalises «Một vị»; left as the kit's lead rule says.
+
+## §D-PLAY-B-FIX — review/d-play-b **eb3b841d** (= b623b255 + merge LIVE 66db13f1 e9d33fb6 + fix), worker session_01964izFhwwcRkd52L3XALL8 for FOREMAN D (c5 brief; reported to c6 session_01964izDuCYks8KMzQYyhp7K)
+PRIORITY #1 CHECK: RV-D-29 FAIL 2 (reports/d-play-b-rv29.md) | main 66db13f1: jvoice kAddr/kSay/unnamedAddr, jnseq §5 nsPre wraps, j61 k61Desc, j22 MROLES (the role list) | review/*: none on kAddr / k61RoleW | claims: D-PLAY-B-FIX row (this). OD «thần nữ» 0 hits (reviewer: VANPHONG own row, law 16 not touched).
+18 LAWS: 6b (who knows whom / role she sees), 7 (VANPHONG 2.2), 11 (one core = every caller), 14 (one version: the rows this unit added are rewritten in place), 16 (no owner rule changed). KIT CHECK: no UI part added/changed (words only; kitModal notice, KK42 chip reused).
+
+### Fixes (whole family, law 11)
+| RV-D-29 row | root | fix | family |
+|---|---|---|---|
+| 1 B27/B28 core | jvoice kAddr gave a pre-edict tú nữ consort words from her hidden rank; kSay called the closure copy, so no wrap could reach it | jnseq §5 wraps window.kAddr with the nsPre rules; jvoice kSay now reads window.kAddr (the exported core) | every caller: kSay, kLine, jchat fill (stage chatter), j67 my67/fill67, jnroad kv, jnroade, jreign |
+| 1 register | — | tú nữ → Hoàng thượng / Thái hậu / Hoàng hậu / a consort: «thần nữ» (consort goi = grAddr, the greeting core); tú nữ ↔ tú nữ: «muội» (younger) / «ta» (elder), goi «tỷ tỷ» / «muội muội» by age; tú nữ → servants / men: «ta» (never «bổn cung» from a hidden rank). grSelf also gives «Thần nữ» to a post-edict consort (was «Tần thiếp») | every pair with a nsPre side |
+| 1 rank leak | {goi}/{ten} printed RANKS of a girl before the edict | listener nsPre: {ten} «Tú nữ»; rank title in goi → «Tú nữ» («‹phẩm› tiểu chủ» → «tiểu chủ»), «nương nương» → «tiểu chủ», Hoàng thượng «ái phi» → «nàng»; a consort to her = to one below («muội muội» / cold «ngươi»; self «tỷ» warm / «bổn cung» Tần up / «ta») | every speaker → a tú nữ |
+| 2 B52 men | unnamedAddr «công tử» for every man | j61 k61RoleW(e) = the role word from j22 MROLES (one source); k61Desc and unnamedAddr both read it → «vương gia / thái y / thị vệ / sứ thần / họa sư / nhạc sư», «công tử» only without a role. k61Desc now also says «một vị nhạc sư / họa sư» (was «một nam nhân áo gấm») | all 6 MROLES roles + no-role |
+| note | iPad touch stance card missed 1 of 3 (RV-D-29 nit) | d-play-b-touch waits for the card: visible + box still over two reads 250 ms apart, tap, confirm it left; up to 3 taps in 12 s | — |
+
+Before / after (gate output, thd after selxDay1; td/cnv for men):
+| probe | LIVE 66db13f1 | branch eb3b841d |
+|---|---|---|
+| kAddr(S, emp/th/hh).xung | thần thiếp ×3 | thần nữ ×3 |
+| kSay(S,"emp","{Xung} tạ ơn {goi}.") | Thần thiếp tạ ơn Hoàng thượng. | Thần nữ tạ ơn Hoàng thượng. |
+| kAddr(S,G0) xung·goi·ten | ta·muội muội·Đáp ứng | muội·tỷ tỷ·Tú nữ (by age) |
+| kAddr(G0,G1) | tần thiếp·Thường tại | ta·muội muội (by age) |
+| emp / th / servant(full) → her | nàng / Đáp ứng / Đáp ứng tiểu chủ | nàng / Tú nữ / tiểu chủ |
+| jchat CHAT_L line G0→G1 | «Tần thiếp đã dọn dẹp xong, chỉ chờ Thường tại về.» | «Ta đã dọn dẹp xong, chỉ chờ muội muội về.» |
+| unknown man: Thị vệ / Thái y / Vương gia / Nhạc sư / Sứ thần / Họa sư | his NAME (LIVE) · b623b255: «công tử» ×6 | thị vệ / thái y / vương gia / nhạc sư / sứ thần / họa sư; no role → «công tử» |
+
+### Gates (built offline CTM_IMG_BASE="", scratch only; index.html / sw.js / assets.json NOT committed — lander rebuilds)
+| gate | branch eb3b841d | LIVE 66db13f1 |
+|---|---|---|
+| d-play-b-gate (12 cells + page errors) Fold / iPad | PASS / PASS | FAIL 12 / FAIL 12 (both new cells FAIL) |
+| MUTATE=1 (new: kAddr xung put back «thần thiếp»; men «công tử») Fold / iPad | FAIL 5 / FAIL 4 (both new cells FAIL on both) | — |
+| d-play-b-touch (touchscreen.tap) Fold ×3 / iPad ×3 | PASS 3/3 / PASS 3/3 | FAIL 2 / FAIL 2 |
+| dlgs_validate | 2681 scenes 0 errors | — |
+| one-core-guard | PASS (fails 0, inline 2607 ≤ 3592) | PASS |
+| text-hygiene static | PASS | PASS |
+| oldsave-r1 (LIVE build → branch) | 16/16 | — |
+| kit-std-scan REPORT_ONLY SUBS=0 Fold + iPad | PASS | PASS |
+| file deletions vs main | 0 | — |
+Files: dev/build/jnseq.js, jvoice.js, j61.js, dev/kit/VANPHONG.md (2.2 row «Tú nữ → …» widened to phi tần + new row «Người khác → tú nữ»), dev/test/d-play-b/d-play-b-gate.js, d-play-b-touch.js.
+
+### Open (no action taken)
+- Ma ma «Nô tì» answers = ruled «nô tỳ» VANPHONG 2.2 (tests never drawn) — per brief, untouched.
+- Thái hậu warm → a tú nữ keeps kAddr's «con» (only the rank was masked); if FOREMAN D wants «Tú nữ» there too it is one word in the jnseq wrap.
