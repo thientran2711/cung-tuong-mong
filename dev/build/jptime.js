@@ -382,8 +382,9 @@ function ptOrdOpen(o){ptOrdDrop(o);PT.landing=1;try{if(o.pid==="err"){const d=pt
 /* past the deadline, unanswered = «Từ chối» with its cost (the same option, its fx then its go) */
 function ptOrdTick(){if(!S||S.dead||!Array.isArray(S.ordQ)||!S.ordQ.length)return;const now=ptNow();
  for(const o of S.ordQ.slice()){if(now<o.due)continue;ptOrdDrop(o);let d=null;try{d=ptOrdCard(o)}catch(e){}const op=d&&d.o&&d.o.find(x=>x.n==="Từ chối");
-  log(`<span class="r">${ptOrdIs(o)?`Ngươi không đến nghe lệnh của ${o.byNm}`:`Ngươi để lời của ${o.byNm} quá hạn không đáp`}: coi như từ chối.</span>`);PT.stat.ordLate=(PT.stat.ordLate||0)+1;
-  if(op){PT.landing=1;try{if(op.fx&&Object.keys(op.fx).length)apply(op.fx);if(op.go)op.go()}catch(e){ptErr("ordLate",e)}finally{PT.landing=0}}}
+  log(`<span class="r kpt">${ptOrdIs(o)?`Ngươi không đến nghe lệnh của ${o.byNm}`:`Ngươi để lời của ${o.byNm} quá hạn không đáp`}: coi như từ chối.</span>`);PT.stat.ordLate=(PT.stat.ordLate||0)+1;
+  /* NOTICE-FIX-W (notice-seq row 7, law 3): the expiry line above is the ONE reason; the «Từ chối» answer runs its cost silently (PT.late: jrcv writes no «cáo bận» line) */
+  if(op){PT.landing=1;PT.late=1;try{if(op.fx&&Object.keys(op.fx).length)apply(op.fx);if(op.go)op.go()}catch(e){ptErr("ordLate",e)}finally{PT.landing=0;PT.late=0}}}
  ptIcon()}
 /* her master's order (j42 srvOrder → pushDil(mkP("cnvOrd"))): a notice, not a pop-up */
 (function(){try{const p0=pushDil;pushDil=function(d,title){try{if(ptOn()&&!PT.landing&&d&&d.pid==="cnvOrd"&&typeof isSrv==="function"&&isSrv()){ptOrdAdd("cnvOrd",d.pp,title,srvM());return""}}catch(e){ptErr("ord wire",e)}return p0.apply(this,arguments)};window.pushDil=pushDil}catch(e){ptErr("ord pushDil wire",e)}})();

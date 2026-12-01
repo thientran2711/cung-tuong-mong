@@ -162,7 +162,11 @@ function ilWeek(){if(!S||S.dead)return;const I=ilS(),B=BAL.il;let ask=false,askF
    if(live&&o===S){if(!x.shop&&roll(B.shopP)){x.shop=1;log(`Thái giám Nội vụ phủ báo: khay đồ mua ngoài cung có ${ilNm(x.e)}, giống đồ cũ của ngươi.`)}
     /* the ceiling holds (reviewer r1): due → queued even when other dialogs wait (one ransom visit a week) */if(!ask&&wk()>=x.ret&&ilWorth(x.e)){ask=true;x.ret=wk()+ilRng(B.againW);pushDil(mkP("ilback",{u:x.e.iu}),"Đồ cũ trở về")}continue}
    if(live&&o.coop){if(!askF&&wk()>=x.ret&&ilWorth(x.e)&&typeof COOPW==="object"&&COOPW.ilAsk){askF=true;x.ret=wk()+ilRng(B.againW);COOPW.ilAsk("back",x)}continue}/* E44j (b): her piece: the same ransom visit, on her seat */
-   if(live&&o!==S&&(o.bac||0)>=x.pr&&npcWhy("ilBack",{p:o,x},()=>roll(B.npcBackP))){/* npc-purpose G2c: she wants her piece back and can pay */ap(o,{bac:-x.pr});ilTake(x,o,"chuộc về");continue}
+   if(live&&o!==S&&npcWhy("ilBack",{p:o,x},()=>roll(B.npcBackP))){/* npc-purpose G2c: she wants her piece back. E2-W10-FIX (law 1 / L2733): the SAME roads as hers —
+     vừa «Chuộc về»: bạc when her purse holds the price, else a piece of hers worth as much (it goes ownerless to the holder outside, law 6c); else nhẹ: the eunuch asks
+     (BAL.il.askP; a miss raises the price by askUp %) */const pay=ilBackPay(x,o);
+    if(pay&&pay.bac){ap(o,{bac:-x.pr});ilTake(x,o,"chuộc về");continue}if(pay&&pay.it){ilSwapGive(pay.it,o);ilTake(x,o,"đổi lại");continue}
+    if((o.suc||0)<B.askSuc)continue;/* RV-E2-52 (law 1): as hers — the nhẹ ask needs Sức askSuc (her card is greyed by the kit without it) */ap(o,{suc:-B.askSuc});if(roll(B.askP)){ilTake(x,o,"xin về");continue}x.pr=Math.round(x.pr*(100+B.askUp)/100);ilLog(x.e,"mkt","mkt","người giữ đòi thêm");continue}
    {const bw=npcWhy("ilBuy",{x,o},()=>roll(B.npcBuyP));if(bw){const v=bw.who;ap(v,{bac:-x.pr});ilTake(x,v,"mua");continue}}/* npc-purpose G2c: the buyer = one who wants that piece and can pay */
    if(!live&&!x.shop&&npwPick(liveRivals(true),v=>ilWant(v,x,null))&&roll(B.shopP))x.shop=1;continue}/* npc-purpose G2c: put on the tray only when someone would buy it */
   /* the box keeps moving so it stays small (save size bounded; reviewer r1): a servant sells what she pocketed (→ market: it comes back to the owner like any sold piece);
@@ -195,10 +199,31 @@ function ilWorth(e){if(!e||!e.k)return false;if(ilBond(e))return true;let v=0;tr
    her seat with the same dialog (jcoopworld ilAsk); her choice goes back (COOPW.ilWant) and the host hands the piece to her entry (one «add») */
 const ilFx=pp=>pp&&pp.f&&pp.e&&pp.e.k?{e:pp.e,pr:pp.pr|0,at:pp.kind==="conf"?"nvp":"mkt",why:pp.kind==="conf"?"conf":"sell",own:"me",f:1}:null;
 const ilGo=(x,pp,how,pay)=>()=>{if(x.f){if(typeof COOPW==="object"&&COOPW.ilWant)COOPW.ilWant(pp,how,pay)}else ilTake(x,S,how)};
-PEND.ilback=pp=>{const x=ilFx(pp)||ilFind(pp.u);if(!x||x.at!=="mkt"||x.own!=="me")return null;const nm=ilNm(x.e),pr=x.pr;const ok=S.bac>=pr;
- const O=[];/* MAIN 211 (law 3, bạc short): «Chuộc về» always on show; the kit greys it with its reason (j3 kitOffBac → jgrey kitWhyBac) */O.push({n:"Chuộc về",showOut:true,fx:{bac:-pr},j67:`tốn: Bạc -${pr} · thành: ${nm} về lại rương`,go:()=>{ilGo(x,pp,"chuộc về",{bac:pr})();log(`Ngươi chuộc lại ${nm}: Bạc -${pr}.`)}});
- /* ILBACK-FIX (c), law 3 (OD 30/11 ~01:24Z clear result): every option here carries showOut (kit act card: Tốn / Được / Mất before the tap, not the cost-only event face); a bare «Thôi» with no fx is turned into the ✕ by kitCancelIx (KIT_CLOSE_W) and its loss never showed before the tap → a named card with its rows (same label as EV-DECLINE-2) */O.push({n:"Thôi, không chuộc",showOut:true,fx:{},j67:`được: giữ bạc trong túi · mất: ${nm} còn ở ngoài cung · kèm: ít lâu sau có thể lại có người mang đến`,go:()=>{log(`Ngươi chưa chuộc ${nm}; món đồ còn ở ngoài cung.`)}});
- /* ILBACK-FIX (b): narration beside the eunuch's portrait read «đồ cũ của ta» (j84 turns narrator «ngươi» into «ta») → his own quoted words, he names her by rank (kSay, like j8 / jveil) */return{who:pEunCourt("ped"),t:`<p>Thái giám Nội vụ phủ khom người bẩm: “${kSay({srv:"m"},S,"{Goi}")}, ${kSay({srv:"m"},S,"{xung}")} dò được <b>${nm}</b>, đồ cũ của ${kSay({srv:"m"},S,"{goi}")}, đang ở ngoài cung. Người giữ chịu đem vào nếu được chuộc Bạc ${pr}.”</p>${ok?"":`<p class="past">Trong túi còn ${S.bac} lượng bạc, thiếu ${pr-S.bac}.</p>`}`,o:O}};
+/* EV-DECLINE (owner OD 29/11 ~20:24Z «Rồi nút chọn không chuộc đâu?»): a card that asks her to decide shows the NO road as a real card, never only ✕
+   (a bare «Thôi» is the kit ✕, KIT 32.10): «Thôi, không chuộc» with its Tốn / Được / Mất; «Chuộc về» stays on show (greyed by the kit when bạc is short) */
+/* EV-DECLINE-2 (law 2 Nhẹ·Vừa·Nặng, OD 27/11 ~00:46Z; every bạc road has a matching road): nhẹ = ask the eunuch to plead (Sức, odds word,
+   a miss makes the holder ask more) · vừa = «Chuộc về» (bạc, sure) ↔ «Đem <món> đổi lại» (her cheapest durable piece worth at least as much, sure;
+   law 6c: that piece goes to the holder outside, traceable in the box, it may be sold on) · the NO road stays a card. Numbers: BAL.il.ask*. */
+/* E2-W10-FIX (RV-E2-47 item 1, law 2 + L2897): the bạc road and the piece road are ONE «Chuộc về · vừa» (same matter, same result kind); the game picks
+   the payment for her: bạc when she has it, else her cheapest fitting piece (both outcomes kept). The same roads serve NPC owners (item 3, law 1 / L2733): ilBackPay. */
+function ilSwapPick(x,p){p=p||S;const v=ilVal(x.e);if(!(v>0))return null;let best=null,bv=1e9;
+ for(const e of p.inv||[]){if(!e||typeof e!=="object"||!e.k||e===x.e||(x.e.iu&&e.iu===x.e.iu)||!ilDur(e)||e.lo||e.gh)continue;try{if(typeof dhIsItem==="function"&&dhIsItem(e))continue}catch(z){}
+  const w=ilVal(e);if(w>=v&&w<bv){best=e;bv=w}}return best}
+function ilSwapGive(e,p){p=p||S;ilOut(p,e);ilUid(e);const y=ilGone(p,e,"sell");if(y){y.own="";y.ret=1e9;y.by="đổi lại"}/* the holder's now (ownerless outside, like a resold piece): never offered back to its old owner as HER ransom piece */}
+/* the vừa payment p would make for x: {bac} when the purse holds the price, else {it} (a piece worth at least as much), else null (cannot pay) */
+function ilBackPay(x,p){p=p||S;if((p.bac||0)>=x.pr)return{bac:x.pr};const it=ilSwapPick(x,p);return it?{it}:null}
+PEND.ilback=pp=>{const x=ilFx(pp)||ilFind(pp.u);if(!x||x.at!=="mkt"||x.own!=="me")return null;const nm=ilNm(x.e),pr=x.pr,B=BAL.il;const ok=S.bac>=pr;const sw=ok?null:ilSwapPick(x),sn=sw&&ilNm(sw);
+ /* every option carries showOut (ILBACK-FIX (c), law 3: Tốn / Được / Mất before the tap); «Chuộc về» always on show, the kit greys it when bạc is short (MAIN 211, j3 kitOffBac → jgrey kitWhyBac) */
+ const O=[{n:"Nhờ thái giám dò hỏi xin về · nhẹ",showOut:true,fx:{suc:-B.askSuc},p:B.askP,j67:`tốn: Sức -${B.askSuc} · thành: người giữ nể mặt, ${nm} về lại rương · hỏng: người giữ đòi thêm, giá chuộc lên ${Math.round(pr*(100+B.askUp)/100)} bạc`,
+  go:()=>{if(roll(B.askP)){ilGo(x,pp,"xin về",null)();log(`Thái giám dò hỏi khéo, người giữ trả lại ${nm}.`)}else{const np=Math.round(pr*(100+B.askUp)/100);if(!x.f)x.pr=np;/* RV-E2-52 (law 3): the miss names the real new price */log(`Người giữ ${nm} không chịu trả không, đòi thêm bạc${x.f?"":`: giá chuộc lên ${np} bạc`}.`)}}},
+  /* ONE vừa card (law 2): the face shows the payment the game will use (law 3): Tốn Bạc N, or Tốn <món> (kit tonIt, KIT §13.16) with the piece leaving her under Mất;
+     neither → the bạc face, greyed by the kit with its reason (MAIN 211, j3 kitOffBac → jgrey kitWhyBac) */
+  (sw&&!ok)?{n:"Chuộc về · vừa",showOut:true,tonIt:[sw],fx:{},j67:`thành: ${nm} về lại rương · mất: ${sn} về tay người giữ ngoài cung`,
+   go:()=>{if(S.inv.indexOf(sw)<0)return;ilSwapGive(sw);ilGo(x,pp,"đổi lại",x.f?{iu:sw.iu}:null)();log(`Ngươi chuộc lại ${nm}, trả bằng ${sn} thay bạc.`)}}
+  :{n:"Chuộc về · vừa",showOut:true,fx:{bac:-pr},j67:`tốn: Bạc -${pr} · thành: ${nm} về lại rương`,go:()=>{ilGo(x,pp,"chuộc về",{bac:pr})();log(`Ngươi chuộc lại ${nm}: Bạc -${pr}.`)}}];
+ /* a bare «Thôi» with no fx becomes the kit ✕ (kitCancelIx) and its loss never showed → a named card with its rows */
+ O.push({n:"Thôi, không chuộc",showOut:true,fx:{},j67:`được: giữ bạc trong túi · mất: ${nm} còn ở ngoài cung · kèm: ít lâu sau có thể lại có người mang đến`,go:()=>{log(`Ngươi chưa chuộc ${nm}; món đồ còn ở ngoài cung.`)}});
+ /* ILBACK-FIX (b): the eunuch's own quoted words, he names her by rank (kSay) */return{who:pEunCourt("ped"),t:`<p>Thái giám Nội vụ phủ khom người bẩm: “${kSay({srv:"m"},S,"{Goi}")}, ${kSay({srv:"m"},S,"{xung}")} dò được <b>${nm}</b>, đồ cũ của ${kSay({srv:"m"},S,"{goi}")}, đang ở ngoài cung. Người giữ chịu đem vào nếu được chuộc Bạc ${pr}.”</p>${ok?"":`<p class="past">Trong túi còn ${S.bac} lượng bạc, thiếu ${pr-S.bac}.</p>`}`,o:O}};
 /* confiscated: after the minimum wait she may atone to ask for it back (owner 13:20Z (5): back only through atonement, minimum wait) */
 PEND.ilconf=pp=>{const x=ilFx(pp)||ilFind(pp.u);if(!x||x.at!=="nvp"||x.why!=="conf"||x.own!=="me")return null;const nm=ilNm(x.e),s=BAL.il.confSuc;
  return{who:pEunCourt("ped"),t:`<p>Đã ${BAL.il.confW} tuần từ khi <b>${nm}</b> bị tịch thu. Thái giám Nội vụ phủ ngầm báo: chép kinh sám hối dâng lên, có thể xin lại.</p>`,o:[
@@ -288,6 +313,6 @@ function ilRob(p,e,by){if(!e||!ilDur(e)||!p)return null;ilUid(e);
  return ilGone(p,e,"lost",{cause:"srv"})}
 window.ilRob=ilRob;
 /* §64 item events: the ransom / atonement dialogs show the piece in the picture frame; "Chuộc về" / "xin lại" fly it into the chest */
-setTimeout(()=>{try{IEV_PID.ilback=pp=>{const x=ilFx(pp)||ilFind(pp&&pp.u);return x?{e:x.e,acts:["back",null]}:null};IEV_PID.ilconf=pp=>{const x=ilFx(pp)||ilFind(pp&&pp.u);return x?{e:x.e,acts:["back",null]}:null}}catch(e){}},0);
+setTimeout(()=>{try{IEV_PID.ilback=(pp,m)=>{const x=ilFx(pp)||ilFind(pp&&pp.u);return x?{e:x.e,acts:((m&&m.opts)||[0,0]).map(o=>o&&/^Thôi/.test(o.n||"")?null:"back")}:null};IEV_PID.ilconf=pp=>{const x=ilFx(pp)||ilFind(pp&&pp.u);return x?{e:x.e,acts:["back",null]}:null}}catch(e){}},0);
 
 window.ilWorth=ilWorth;window.ilBond=ilBond;
