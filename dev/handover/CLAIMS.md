@@ -1063,7 +1063,7 @@ E2-N16 (TASKS_OPEN N16: list of 10–15 rare card-acts for sếp to pick, OD L27
 RV-E2-34 (re-reviewer review/e2-home-guest cd9078e0) | reports/e2-home-guest-rv2-e2.md | session_01DgYSWpQr3ymSTL8oURrd4t (opus, Foreman E2 c4) | DONE FAIL 5f375440 (archived) | 30/11 20:40Z
 E2-PARITY-FIX (side patch by E2-PREG-TAPS: bundle-2 role-parity NEW law-1 gaps — jgthai.js:111 NPC gt2/gt3 hidden-preg + maid cx2:chest + rest of LE-1 list) | review/e2-parity-fix (from le1-bundle-2 ea01b76a) | session_01DgYSWpGM4pcfs1xT8mGBrL (opus, Foreman E2 c4) | RUNNING | 30/11 20:47Z
 STORY-SPINE-B | review/story-spine-b | session_01964izEvA8MC71RHwA5CpbN (opus, Foreman D) | RUNNING | 30/11 21:25Z
-E2-N16-BUILD (OD 30/11 ~21:15Z L2965: build ALL 19 rare card-acts; unit 1 = 12 recommended, unit 2 = other 7) | review/e2-n16-cards | session_01DgYSWm7uF9ETfnjFzFgXTp (opus, Foreman E2 c4) | RUNNING | 30/11 21:26Z
+E2-N16-BUILD (OD 30/11 ~21:15Z L2965: build ALL 19 rare card-acts; unit 1 = 12 recommended, unit 2 = other 7) | review/e2-n16-cards | session_01DgYSWm7uF9ETfnjFzFgXTp (opus, Foreman E2 c4) | ROLLED 01/12 00:40Z: unit 1 874448b0 FAIL→E2-N16-FIX; unit 2 WIP review/e2-n16-cards-u2 606eee14 → E2-N16-U2-2 (archived) | 30/11 21:26Z
 SS-TAG-A (STORY-SPINE step 7, origins 1–5) | review/ss-tag-a | session_01964izCjnVD8oM1RugtMnqA (opus, Foreman D) | DONE review/ss-tag-a 5229f22e → merge into story-spine-b, archived | 30/11 21:55Z
 SS-TAG-B (STORY-SPINE step 7, origins 6–9) | review/ss-tag-b | session_01964izD9fB18qoECWiyCjZW (opus, Foreman D) | DONE review/ss-tag-b d9c6de98 → merge into story-spine-b, archived | 30/11 21:57Z
 F-RV7 (reviewer review/f-item-use-b2 5b89f27a) | reports/F-RV7.md | session_01UV1SziRTL7r4yo6b8GTYVW (opus, FOREMAN F c1) | RUNNING | 30/11 21:46Z
@@ -1090,3 +1090,4 @@ RV-D-8 (BIG reviewer review/story-spine-b ba429402, rv merge on LIVE 2f27bb49 �
 LC51 lc51-b restack (takeover of B-LC51-UNIT-2) | review/lc51-b | session_01N1tNP4B7Vh7ndbssZeN3WT (opus, B keeper B-KIT-ROWS-9, FOREMAN B c4) | RUNNING | 01/12 00:28Z
 EV-CHOICE3-4 (fix RV-D-7 FAIL 1: ev3bac>0 variants show «Bạc n» in Tốn + tap2/scan check, merge LIVE 2f27bb49) | review/ev-choice3-r2 (from 0507fa27) | session_01964izE6iLw7tdUW4BfF62M (opus, Foreman D c2) | RUNNING | 01/12 00:37Z
 E2-N16-FIX (fix RV-E2-41 FAIL items 1–13 on N16 unit 1, 12 cards) | review/e2-n16-cards (base e2-n16-cards-rv-e2 1540a82b) | session_01DgYSWp4hLRx6mpMw18nL8u (opus, Foreman E2 c5) | RUNNING | 01/12 00:40Z
+E2-N16-U2-2 (successor of E2-N16-BUILD: finish N16 unit 2 = 7 cards + RV-E2-41 lessons, rebase on unit-1 fix) | review/e2-n16-cards-u2 (WIP 606eee14) | session_01DgYSWmLk9nEa4ULj5e3N2C (opus, Foreman E2 c5) | RUNNING | 01/12 00:41Z
