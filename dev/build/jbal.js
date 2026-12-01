@@ -69,7 +69,7 @@ Object.assign(BAL,{time:{khac:4,sucMin:5,/* khắc a deed costs, ONE source for 
  /* RESIDENCE (owner 17/11 04:20Z + 04:32Z): every chủ vị (Tần, Phi, Quý phi; the player too) takes at most side co-residents in each
     of the halls (Đông phối điện, Tây phối điện), one room each; Hoàng hậu and Hoàng quý phi live alone. harem.cap = most consorts alive at once
     (the player counted); a new game still starts with BAL.ps.harem and grows by tuyển tú and maids raised to rank (roomFor('consort')). */
- res:{side:1,halls:["dong","tay"]},harem:{cap:20}});
+ res:{side:1,halls:["dong","tay"]},harem:{cap:8/* CONC-UP4 (OD 30/11 ~13:25Z (3) «phi tần cũng cao, cũng nhiều nữa»): 20 → 8 = her + 7 consorts alive at most (the cap the start harem of 10 shrinks to by attrition; tuyển tú only fills the gap) */}});
 /* co-residents one chủ vị may take (one core: jpal palFix, j95c cap, jres resSidePart, j27 read this) */
 function resCap(){return BAL.res.side*BAL.res.halls.length}
 /* ONE CORE r2 (review/one-core-land, 16/11): rule numbers of the modules that landed after review/one-core: story roads (jroute),
@@ -468,7 +468,7 @@ Object.assign(BAL,{
    price is ONE key that its cost text («Bạc -N»), its lock (S.bac<N), its lock word («cần N bạc») and its handler (apply({bac:-N}), the NPC mirror
    included) all read. Servant acts with a key already read BAL.house (thuongBac / lookBac / upBac / swapBac); the scheme bribe reads BAL.net.n.bribeCost;
    Ban thưởng reads BAL.tw.reward; the tiểu thư dialog reads BAL.kc2.st.kc. */
-Object.assign(BAL.house,{hireBac:20,plantBac:40}); /* Nội vụ phủ: thêm cung nữ / thái giám (her and every NPC); «Cài người vào cung khác» */
+Object.assign(BAL.house,{hireBac:20,plantBac:40,poolMin:2,poolAdd:2,poolGo:50,poolWait:6,poolLog:60});/* review/e2-staff-refill: Nội vụ phủ pool = poolMin+R(poolAdd) per kind a month (was typed 2+R(2)); a candidate nobody took goes to another office at poolGo odds a month (was the typed roll(50) that dropped her unseen); one sent back (kept) waits poolWait months; S.nvpGone keeps the last poolLog who went */ /* Nội vụ phủ: thêm cung nữ / thái giám (her and every NPC); «Cài người vào cung khác» */
 Object.assign(BAL,{
  bacFee:{court:20,kidCare:10,kidGuard:20,cnvGift:5,h54Thu:15,h54Noi:10,h54Hoa:50,tdProbe:30,tdLeak:20,tdGift:40,itTest:10,htAsk:5,master:60,
    lend:30,ksp:30,midwife:40,backer:30,npcMat:15,giu:40},
@@ -485,7 +485,7 @@ Object.assign(BAL,{
 });
 /* evWipe: the chứng cứ amount that clears every piece one person holds against another (evA(a,t,BAL.evWipe): a pardon, a death, a plot undone); review/one-core-dup3 */
 Object.assign(BAL,{evWipe:-99});
-Object.assign(BAL,{cut:{nightPrep:[1,2] /* night preparation q (j8 night1: Để mộc 1, Tắm 2, Tập 1+bậc) → why word sơ sài ≤[0] / chu đáo ≥[1] (jwhyn) */,rhythm:[8,13],facRel:20,tuanDays:[10,20],clanRel:25,form:[35,50,65],virCong:[2,3,5],wkQ:[25,45,65,85],
+Object.assign(BAL,{cut:{rhythm:[8,13],facRel:20,tuanDays:[10,20],clanRel:25,form:[35,50,65],virCong:[2,3,5],wkQ:[25,45,65,85],
  tho:[40,60,75],succEnd:{an:5,q:6},veil:[6,10,14],lost:[40,100,200],kidHp:[35,60],exTier:[3,5],luxRep:[2,3],
  rgTrust:[15,35,60],summon:[3,5,8],summonGain:[{sung:1,an:1},{sung:2,an:1},{sung:3,an:2},{sung:4,an:3}]/* r2 sg-card: tsSummonGain per band (below summon[0], ≥[0], ≥[1], ≥[2]) — were typed in jts */,sgStep:{up:7,down:3}}});
 /* CHOICE VALUE (owner OD:L582 + OD 18/11 ~09:20Z; START_CORE laws 2 + 3; review/choice-value-audit): no option is cost-only, none is clearly better.

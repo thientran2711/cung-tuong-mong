@@ -33,6 +33,7 @@ function j78facts(v){const F=[];const W=j78Who(v);
  try{if(v.plan&&ACT[v.plan.k]){const t=byKey(v.plan.t);const n=Math.max(1,v.plan.due-bq());if(t)F.push({k:"plan",kind:"plan",pri:100,txt:`${W} đang chuẩn bị ${j78act(v.plan.k,t)}, định ra tay trong ${n} buổi tới.`,go:()=>{if(t===S){S.onGuard=S.onGuard||{};S.onGuard[v.id]=v.plan.k;return " Ngươi đã đề phòng: lúc nàng ra tay, mưu khó thành hơn."}return ""}})}}catch(e){}
  const me=(v.evm&&v.evm.me)||0;if(me>0)F.push({k:"evme",kind:"evme",pri:90,txt:`${W} đang nắm ${me} chứng cứ về ngươi${chOK(v,S)?`, đủ để tố giác ngươi tội ${chName(chReady(v,S)).toLowerCase()}`:""}.`});
  try{const m=v.affair&&manById(v.affair);if(m)F.push({k:"affair",kind:"secret",pri:85,txt:`${W} lén lút tư thông với ${m.name}.`})}catch(e){}
+ try{const m=v.preg&&!v.fake&&v.trueFather&&manById(v.trueFather);if(m)F.push({k:"father",kind:"secret",pri:82,txt:`Cha thật của thai trong bụng ${j78who(v)} là ${m.name}, không phải Hoàng thượng.`})}catch(e){}/* PREG-ROADS «bí mật cha» (law 1: the secret she keeps, an NPC keeps too) */
  if(v.preg&&v.hidden)F.push({k:"preg",kind:"secret",pri:80,txt:`${W} giấu thai ${pregNT(v)}.`/* PREG-DUE: the short form «Giấu thai N/T tuần» (j8 pregNT) */});
  const bad=(v.inv||[]).filter(e=>e.t||(IT[e.k]&&(itm(e.k).il||itm(e.k).mat)));if(bad.length)F.push({k:"items",kind:"secret",pri:75,txt:`Trong rương ${j78who(v)} có ${bad.map(e=>iname(e)+(e.t&&TAINT[e.t]?` (${TAINT[e.t].n})`:"")).join(", ")}.`});
  S.intel=S.intel||{};const known=new Set((S.intel[v.id]||[]).map(x=>x.k));
