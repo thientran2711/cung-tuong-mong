@@ -2,4 +2,7 @@
 PRIORITY #1 CHECK: FOREMAN_B_STATUS tail + reports/b-rv-7.md HANDOVER (0673059b) read; LIVE main = 4bc3de03 (E2 bundle-4). B-RV-7 did NOT post a know-who / rel-tok-u qc verdict → REVIEW 17 finished here.
 
 ## REVIEW 17 (cont.) — probe review/b-rv8-kr-probe a23a1ce7 = LIVE 4bc3de03 + kit-know-who ebf7f5cb + kit-rel-tok-u 3ae2e09f (sources merge clean; built files rebuilt)
-quickcheck.sh --runs 7 vs LIVE 4bc3de03, my box, nothing else running: (running)
+quickcheck.sh --runs 7 vs LIVE 4bc3de03, my box, nothing else running: CORE GATES PASS (hooks 18, 1782 s; button crawl clean) · open 3224 ms · old save ok · perf medians new/LIVE: render 295/277 ms, tab 617/597, buổi 2751/2874 (better), tasks>200 62/44 · one day life 101 > 72 → script FAIL.
+tasks>200 per run: new [37,71,101,44,66,61,62] · LIVE [44,79,44,42,44,43,48]. Render/tab/buổi = level; tasks>200 higher on new.
+Cost check of the changed code (node micro-bench over 3811 real hint pieces from the build): KIT_HINT_KNOW old 0.17 ms / pass → new 0.41 ms / pass (≈0.06 µs per piece); kitNamedW's new RegExp ≈0.3 µs per piece. Thousands of pieces per buổi = a few ms → cannot make 18 extra >200 ms tasks. Earlier runs on the same code: B-QC (know-who alone) tasks>200 34/50 = better than LIVE; B-RV-7 x5 one 73 run. → treated as box noise, re-measured x7 on current LIVE.
+LIVE moved to 9cc0b52a (LB-1 lb1-15 kit-hint-road) during the run → probe restacked: review/b-rv8-kr-probe a4e47d25 = LIVE 9cc0b52a + both units (jk2b merges clean with K-HINT-ROAD; KIT_HINT_ROAD kept). quickcheck.js --runs 7 perf vs LIVE 9cc0b52a: (running)
