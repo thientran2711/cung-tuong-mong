@@ -93,7 +93,7 @@ const SHOTS=process.env.SHOTS||'';
    const hc=Q.find(q=>q&&q.t==='Tin đồn trong cung');if(!hc){rows.push({tr,sung,vs,oi,win,g,none:1,cut:typeof htsHearCut==='function'?htsHearCut(g):-1});continue}const o=hc.opts[oi];
    const s0=S.sung,v0=v.sung,d0=S.duc,a0=aff(v,S),l0=S.logSeq||0;Math.random=()=>win?0.001:0.999;apply(o.fx);o.go();Math.random=R;
    const seg=(o.x.match(win?/thành: ([^·]*)/:/hỏng: ([^·]*)/)||[])[1]||'';const lg=S.logs.slice(0,(S.logSeq||0)-l0).join(' ¦ ').replace(/<[^>]*>/g,'');
-   rows.push({tr,sung,vs,oi,win,g,x:o.x,lg,p:[num(seg,/(?:^|, )Sủng\s([+\-−]\d+)/),-num(seg,/Sủng nàng -(\d+)/),-num(seg,/thiện cảm -(\d+)/),num(seg,/Đức \+(\d+)/)],
+   rows.push({tr,sung,vs,oi,win,g,x:o.x,lg,p:[num(seg,/(?:^|, )Sủng\s([+\-−]\d+)/),-num(seg,/Sủng(?: nàng)? -(\d+) \(/),-num(seg,/thiện cảm -(\d+)/),num(seg,/Đức \+(\d+)/)],
     d:[Math.round(S.sung-s0),Math.round(v.sung-v0),Math.round(aff(v,S)-a0),Math.round(S.duc-d0)],cut:typeof htsHearCut==='function'?htsHearCut(g):-1})}
   Q.length=0;return rows});
  const hb=hr.filter(r=>!r.none&&(r.p.join()!==r.d.join()||/Sủng 0|Đức 0|thiện cảm 0/.test(r.x+' '+r.lg)));
@@ -103,11 +103,11 @@ const SHOTS=process.env.SHOTS||'';
  ok(hr.filter(r=>r.none).every(r=>r.cut===0),`${dev}: no rumour set when the rival got nothing to cut (no cost-only Vừa)`,JSON.stringify(hr.filter(r=>r.none).map(r=>r.g)));
  const km=await p.evaluate(()=>{__clean();S=JSON.parse(__snap);S.sung=40;for(const x of rivals)x.ghen=0;const v=liveRivals(true)[1];v.sung=30;v.htsPl={k:'cam',at:'vuon',w:wk()};const R=Math.random;Math.random=()=>0.001;htsNpc(v);Math.random=R;
   const hc=Q.find(q=>q&&q.t==='Tin đồn trong cung');S.htsPl={k:'ky',at:'home',w:wk()};const c=htsCard();Q.length=0;if(!hc)return{no:1};const M=kitOptModel(hc.opts[1]),Mc=[1,2].map(i=>kitOptModel(c.opts[i]));
-  const riv=M.items.find(i=>/^Sủng nàng -/.test(i.p));return{fail:M.items.filter(i=>i.l==='hỏng').map(i=>i.p),cfail:Mc.map(m=>m.items.filter(i=>i.l==='hỏng').map(i=>i.p).join('|')),riv:riv?riv.p:'',rivSign:riv?kitHintSign(riv.p,riv.l):0}});
+  const riv=M.items.find(i=>/^Sủng nàng -/.test(i.p)||(i.p.startsWith(v.name)&&/Sủng -\d/.test(i.p)));return{fail:M.items.filter(i=>i.l==='hỏng').map(i=>i.p),cfail:Mc.map(m=>m.items.filter(i=>i.l==='hỏng').map(i=>i.p).join('|')),riv:riv?riv.p:'',rivSign:riv?kitHintSign(riv.p,riv.l):0}});
  ok(km.fail&&km.fail.some(x=>/phật ý/.test(x))&&km.cfail.every(x=>/ngài/.test(x))&&km.rivSign===1,`${dev}: kit card face reads the Hỏng row of the rumour + her Vừa / Nặng, and the rival's cut as HER gain (KK56 «Sủng nàng −N»)`,JSON.stringify(km).slice(0,240));
  /* (12) RV-E2-44 law 1 mirror: a rival who cuts in on HER seek gains BAL.htSeek.cut.me.sung (as she does when she cuts in), printed «<tên> Sủng +N» = applied = named after; the kit face reads it as the RIVAL's rise (her loss, K-FACE-RCV), apart from her Sủng; the NPC cutter gains too; a cut that leaves her 0 is never «Sủng 0» */
  const cg=await p.evaluate(()=>{const R=Math.random,rows=[];for(const tr of [[],['nongnay'],['lanhlung']])for(const cs of [10,60,95,100])for(const ti of [1,2]){__clean();try{sgLandClr()}catch(e){}S=JSON.parse(__snap);BAL.dlgs.on=false;S.emp.traits=tr.slice();S.sung=50;S.suc=90;for(const x of rivals)x.ghen=0;
-   const cv=liveRivals(true)[0];cv.ghen=95;cv.sung=cs;S.htsPl={k:'ky',at:palaceOf(S),w:wk()};const c=htsCard();const o=c.opts[ti];const re=new RegExp(cv.name+' Sủng ([+\\-]\\d+)'),rc=new RegExp(cv.name+' có thể chen ngang thì nàng Sủng ([+\\-]\\d+)');const pc=+((o.x.match(rc)||[])[1]||0);
+   const cv=liveRivals(true)[0];cv.ghen=95;cv.sung=cs;S.htsPl={k:'ky',at:palaceOf(S),w:wk()};const c=htsCard();const o=c.opts[ti];const re=new RegExp('Sủng của '+cv.name+' ([+\\-]\\d+)'),rc=new RegExp(cv.name+' có thể chen ngang thì nàng Sủng ([+\\-]\\d+)');const pc=+((o.x.match(rc)||[])[1]||0);
    const M=kitOptModel(o),it=M.items.find(i=>rc.test(i.p));const c0=cv.sung,l0=S.logSeq||0;Math.random=()=>0.001;o.go();Math.random=R;const lg=S.logs.slice(0,(S.logSeq||0)-l0).join(' ¦ ').replace(/<[^>]*>/g,'');
    rows.push({cs,ti,pc,dc:Math.round(cv.sung-c0),lc:+((lg.match(re)||[])[1]||0),sign:it?kitHintSign(it.p,it.l):(pc?9:-1),own:it?it.p:'',z:/Sủng[\s\u00a0][+\-]?0\b/.test(o.x+' '+lg)})}
   __clean();try{sgLandClr()}catch(e){}S=JSON.parse(__snap);const t=liveRivals(true)[1],cv=liveRivals(true)[0];for(const x of rivals)x.ghen=0;cv.ghen=95;cv.sung=40;t.htsPl={k:'cam',at:palaceOf(t),w:wk()};const c0=cv.sung;Math.random=()=>0.001;htsNpc(t);Math.random=R;Q.length=0;
@@ -120,7 +120,7 @@ const SHOTS=process.env.SHOTS||'';
  await p.evaluate(()=>{window.__R=Math.random;Math.random=()=>0.001});
  const hbtn=p.locator('#modal .opts > button:not([disabled])').nth(1);for(let t=0;t<5;t++){const still=await p.evaluate(()=>!!(Q[0]&&Q[0].t==='Tin đồn trong cung'));if(!still)break;const cf=p.locator('#modal .khconf:visible').first();if(t>0&&await cf.count())await cf.click({timeout:4000,force:true}).catch(e=>{});else await hbtn.click({timeout:6000,force:true}).catch(e=>{});await p.waitForTimeout(1300);if(SHOTS&&t===0)await p.screenshot({path:`${SHOTS}/hts-${dev}-hear-lift.png`})}
  const ht=await p.evaluate(()=>{Math.random=window.__R;const H=window.__hv;const lg=S.logs.slice(0,(S.logSeq||0)-H.l0).join(' ¦ ').replace(/<[^>]*>/g,'');return{x:H.x,dS:Math.round(S.sung-H.s0),dV:Math.round(H.v.sung-H.v0),lg:lg.split(' ¦ ').find(l=>/chen ngang/.test(l))||lg}});
- const htS=+((ht.lg.match(/: Sủng ([+\-]\d+)/)||[])[1]||0),htV=+((ht.lg.match(/Sủng của .+? (-\d+)/)||[])[1]||0),htC=+((String(ht.x).match(/Sủng nàng -(\d+)/)||[])[1]||0);
+ const htS=+((ht.lg.match(/: Sủng ([+\-]\d+)/)||[])[1]||0),htV=+((ht.lg.match(/Sủng của .+? (-\d+)/)||[])[1]||0),htC=+((String(ht.x).match(/Sủng(?: nàng)? -(\d+) \(/)||[])[1]||0);
  ok(ht.dV<0&&htV===ht.dV&&-htC===ht.dV&&htS===ht.dS,`${dev}: real tap on «Ghé qua chen ngang · vừa»: card = result line = applied (her Sủng ${ht.dS}, rival ${ht.dV})`,`${String(ht.x).slice(0,140)} ‖ ${ht.lg.slice(0,160)}`);
  /* shot of the card (scene off, the card itself) */
  if(SHOTS){await p.evaluate(()=>{__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.sung=60;S.arts.ky=2;const v=liveRivals(true)[0];v.ghen=90;S.htsPl={k:'ky',at:'home',w:wk()};Q.push(htsCard());showModal()});await p.waitForTimeout(800);

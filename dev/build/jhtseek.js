@@ -61,7 +61,7 @@ function htsCard(){try{if(!S||S.dead||!S.emp||S.out||S.confined)return null;cons
   return `, ${cv.name} có thể chen ngang${cg?` thì nàng Sủng ${balSg(cg)}`:""}${w||sgReal(n)?` (ngươi ${w?"chỉ còn "+sgStat(c):"mất trắng phần Sủng"})`:""}`};/* ONE named piece (the kit face names 2 pieces per row: a third «<tên> Sủng +N» piece was cut off on the Fold shot) */
  const lo=H.lo,mi=H.mid,hi=H.hi;
  const fin=(tier,ok,cut,what)=>{HTS.n++;const first=!S.htsN;S.htsN=(S.htsN||0)+1;try{empMet(S,k,ok)}catch(e){}if(tier==="nang"&&ok)try{empMet(S,k,1)}catch(e){}
-  if(cut){HTS.cut++;let cg=0;try{const c0=+cut.sung||0;ap(cut,{sung:H.cut.me.sung});cg=Math.round((+cut.sung||0)-c0)}catch(e){}/* RV-E2-44 law 1: the cutter's gain, measured */try{relAdd(S,cut,-H.cut.rel)}catch(e){}log(`<span class="r">${cut.name} «tình cờ» ghé ${placeName(at)}, chen ngang buổi ${A[0]} của ngươi với Hoàng thượng${cg?`; ${cut.name} Sủng ${balSg(cg)}`:""}.</span>`)}
+  if(cut){HTS.cut++;let cg=0;try{const c0=+cut.sung||0;ap(cut,{sung:H.cut.me.sung});cg=Math.round((+cut.sung||0)-c0)}catch(e){}/* RV-E2-44 law 1: the cutter's gain, measured */try{relAdd(S,cut,-H.cut.rel)}catch(e){}log(`<span class="r">${cut.name} «tình cờ» ghé ${placeName(at)}, chen ngang buổi ${A[0]} của ngươi với Hoàng thượng${cg?`; Sủng của ${cut.name} ${balSg(cg)}`:""}.</span>`)}
   log(`Hoàng thượng ${home?"đến cung ngươi":"cho người đón ngươi đến "+placeName(at)}${tier==="nhe"?"":", cùng "+A[0]}: ${what}.`);
   try{window.dispatchEvent(new CustomEvent("ctm:htseek",{detail:{first,who:"me",art:k,tier,ok:!!ok,at}}))}catch(e){}};
  const cutRoll=()=>cv&&roll(cp)?cv:null,gk=(n,c)=>c?Math.max(1,Math.round(n*ck)):n;
@@ -107,7 +107,7 @@ function htsHearCard(t,k,at,g){const H=BAL.htSeek,C=H.cut,A=HTS_ART[k],o=od(C.me
  h:`<p>Cung nhân xì xào: Hoàng thượng đang cùng ${t.name} ${A[0]} ở ${placeName(at)}.</p>`,opts:[
  {n:"Mặc kệ · nhẹ",fx:{},x:`thành: ${htsDuP(C.me.duc)||"ngươi giữ mình, không dây vào"}`,
   go:()=>{const d0=+S.duc||0;apply({duc:C.me.duc});const d=Math.round((+S.duc||0)-d0);log(`Ngươi mặc kệ chuyện ${t.name} ${A[0]} với Hoàng thượng${d?`; ${htsGot(d,"Đức")}`:""}.`)}},
- {n:"Ghé qua chen ngang · vừa",fx:{suc:-C.me.suc},x:`${word(o)} · thành: ${htsJ([htsSgP(C.me.sung),L?`Sủng nàng -${L} (${t.name} chỉ còn +${keep})`:"",rl?`${t.name} mất hứng, thiện cảm -${rl}`:""])} · hỏng: ngài phật ý${lose?", "+lose:""}, ${t.name} oán ngươi`,
+ {n:"Ghé qua chen ngang · vừa",fx:{suc:-C.me.suc},x:`${word(o)} · thành: ${htsJ([htsSgP(C.me.sung),L?`${t.name} Sủng -${L} (chỉ còn +${keep})`:""/* RV-E2-44 law 11: the rival's cut named with the kit's named-person grammar (K-FACE-RCV: a rival's drop = HER gain, its own piece, never merged into her «Sủng +») */,rl?`${t.name} mất hứng, thiện cảm -${rl}`:""])} · hỏng: ngài phật ý${lose?", "+lose:""}, ${t.name} oán ngươi`,
   go:()=>{const s0=+S.sung||0,dS=()=>Math.round(((+S.sung||0)-s0)*10)/10;
    if(roll(o)){apply({sung:C.me.sung});let dv=0,dr=0;
     if(L&&t.alive!==false&&!t.out){const v0=+t.sung||0;ap(t,{sung:-Math.min(L,Math.round(v0))});dv=Math.round((+t.sung||0)-v0)}
