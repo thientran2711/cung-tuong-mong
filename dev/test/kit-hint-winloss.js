@@ -4,7 +4,7 @@
    → optLine), + the request samples. Per piece (kitOptModel item):
    F1 a LOSS inside «thành:» on a ROLLED card (odds, not prebuilt) stays in the hint («khi thành: …»);  F2 a piece that moves 0 never reads as a gain / loss (F2h: no hint clause names a 0 piece);
    F3 a «được ngay:» / «ngay:» gain on a rolled card stands in its own «được ngay:» clause (never in Thành);  F4 an ART piece («Cầm +1») is never dropped;
-   F5 a clause about HIM («chàng …») is never her stat («Tài +»);  F6 (faces, samples on a real card): Tốn keeps a liking price beside a stat (K-TON-REL-2),
+   F5 a clause about HIM («chàng …») is never her stat («Tài +»);  F7 a rolled card's «hỏng:» clause is always said («hỏng thì …», the Bại row), a 0-only one with the nothing-word;  F6 (faces, samples on a real card): Tốn keeps a liking price beside a stat (K-TON-REL-2),
    the «khi thành» red piece and the «Được ngay» row are drawn.
    usage: node dev/test/kit-hint-winloss.js <url>   (REPORT_ONLY=1 → exit 0)   exit 0 = ALL PASS */
 const {chromium}=require('playwright');const URL=process.argv[2];
@@ -24,6 +24,8 @@ const {chromium}=require('playwright');const URL=process.argv[2];
    /* the request samples */
    const SM=[["Tìm kẻ tung tin","Tùy duyên · thành: chứng cứ Lý Nhu +1, thiện cảm -10 · hỏng: oán ta +3"],["odds Sủng loss","Có cơ · thành: Danh +4, Sủng -3"],["zero","Có cơ · thành: thiện cảm 0, Danh +2"],["art","Vững · được ngay: Cầm +1 · thành: Danh +2"],["chàng","Có cơ · thành: chàng tài cán +6, Danh +2"],["off_bac","Có cơ · được ngay: Bạc +50 · kèm ngay: ngươi nợ ông một ân · thành: thiện cảm +8 · hỏng: Danh -2"]];
    for(const [n,x] of SM)L.push({src:'sample '+n,o:{n,j67:x}});
+   /* F7 samples (B-RV-9 REVIEW 5: P11 «Tố giác» with her liking at its floor): the failure's only piece moves 0 */
+   for(const [n,x] of [['Tố giác · 0',"Hiểm · thành: Danh +2 · hỏng: Hoàng hậu thiện cảm 0"],['Dò la · 0 + kèm',"Khó lường · tốn: 1 khắc · thành: Tai mắt +1 · hỏng: Thái hậu thiện cảm 0, Danh 0 · kèm: Sủng 0"]])L.push({src:'sample '+n,o:{n,x}});
    const out=[];const seen=new Set();
    for(const x of L){let M,h;try{M=kitOptModel(x.o);h=st(kitHint(x.o,null,2).hint)}catch(e){continue}const key=x.src.split(' · ')[0]+'|'+h+'|'+M.items.map(i=>i.l+i.p).join();if(seen.has(key))continue;seen.add(key);
     if(/(^|[;,]\s*)[\p{L}][\p{L} ]{0,30} [+−-]?0(?=\s*(;|,|$))/u.test(h))out.push({f:'F2h',src:x.src,p:'(hint names a 0 piece)',h,ok:false});
@@ -34,7 +36,9 @@ const {chromium}=require('playwright');const URL=process.argv[2];
      if(od&&!M.pre&&it.l==='thành'&&sg<0&&ph){out.push({f:'F1',src:x.src,p:pp,h,ok:h.includes('khi thành: ')&&h.includes(ph)});continue}
      if(typeof KIT_ART_RE!=='undefined'?KIT_ART_RE.test(pp):/(^|\s)(Cầm|Kỳ|Thi|Họa|Vũ)\s*[+−-]\s?\d/.test(pp)){out.push({f:'F4',src:x.src,p:pp,h,ok:!!ph&&h.includes(ph)&&(!od||it.l!=='ngay'||/được ngay: /.test(h))});continue}
      if(od&&it.l==='ngay'&&sg>0&&ph){out.push({f:'F3',src:x.src,p:pp,h,ok:/được ngay: /.test(h)&&h.slice(h.indexOf('được ngay: ')).includes(ph)});continue}
-     if(/^chàng\s/i.test(pp)){out.push({f:'F5',src:x.src,p:pp,h,ok:!/(^|[\s,;])Tài [+−]/.test(h.replace(/chàng[^,;]*/g,''))||!/tài/i.test(pp)});continue}}}
+     if(/^chàng\s/i.test(pp)){out.push({f:'F5',src:x.src,p:pp,h,ok:!/(^|[\s,;])Tài [+−]/.test(h.replace(/chàng[^,;]*/g,''))||!/tài/i.test(pp)});continue}}
+    /* F7 K-HINT-ZERO-ROW (B-RV-9 REVIEW 5 FAIL 1, law 3): a ROLLED card whose line has a «hỏng:» clause SAYS its failure at every hint level («hỏng thì …» → the Bại row), even when every piece of it moved 0 */
+    if(od&&!M.pre&&M.items.some(i=>i.l==='hỏng'))for(const lv of [0,1,2]){let hl='';try{hl=st(kitHint(x.o,null,lv).hint)}catch(e){}out.push({f:'F7',src:x.src,p:'lv'+lv+' '+M.items.filter(i=>i.l==='hỏng').map(i=>st(i.p)).join(', '),h:hl,ok:/(^|;\s*)hỏng thì /.test(hl)})}}
    const F=[];
    return {out:out.concat(F),n:L.length}});
   /* F6 on a fresh page (a clean card stack): the request samples drawn as a real hint-drawn card + the mixed Tốn rows */
