@@ -43,11 +43,18 @@ function mood(sw,lw,sp,ls,o){if(o&&o.m)return o.m;const b=V();let n=null;
 function knowsMaid(sp){try{const s=who(sp);if(!/^(emp|th|hh|con)$/.test(s.k))return true;if(typeof srvM==="function"&&sp===srvM())return true;
   if(s.k==="emp")return (S.sung||0)>0||!!(S.srv&&S.srv.fav);if(s.k==="th")return (S.th||0)>0;
   if(sp&&typeof sp==="object"&&typeof npcKnows==="function"&&(rivals||[]).includes(sp))return npcKnows(sp,S);return false}catch(e){return true}}
+/* D-PLAY-B B52 (law 6b + OD 29/11 «never ??? — unknown = role word»): a servant / eunuch / official whose NAME she does not know (j61 k61Named) is
+   never called by that name in a quote — the line would print the stranger mask «Tổng quản thái giám ???, nô tỳ…» — but by the word the palace
+   uses (VANPHONG 2.2): thái giám «công công», ma ma «ma ma», cung nữ «tỷ tỷ» (from a servant) / «ngươi» (from a master), thái y «thái y»,
+   quan «đại nhân», nam nhân «công tử». Only a real person of the world is checked (k61All); "" = she knows the name, keep it. */
+function unnamedAddr(sw,ls){try{if(!ls||typeof ls!=="object"||ls===S||typeof k61Named!=="function"||!k61All().includes(ls)||k61Named(ls))return"";const k=k61Kind(ls);
+  if(k==="tq"||k==="eun")return"công công";if(k==="mama")return"ma ma";if(k==="phys")return"thái y";if(k==="off")return"đại nhân";if(k==="man")return"công tử";
+  if(k==="maid")return /^(srv|eun|guard)$/.test(sw.k)?"tỷ tỷ":"ngươi";return"ngươi"}catch(e){return""}}
 function kAddr(sp,ls,o){o=o||{};const s=who(sp),l=who(ls),m=mood(s,l,sp,ls,o),T=title(l);let goi="",xung="";
   /* listener: the three above */
   if(l.k==="emp")goi="Hoàng thượng";else if(l.k==="th")goi=s.k==="emp"?"mẫu hậu":"Thái hậu";
   else if(l.k==="hh"&&!(s.k==="emp"||s.k==="th"))goi="Hoàng hậu nương nương";
-  else if(l.k==="srv"||l.k==="eun"||l.k==="off"||l.k==="guard")goi=o.name||(l.me&&!knowsMaid(sp)?"ngươi":l.name)||"ngươi";
+  else if(l.k==="srv"||l.k==="eun"||l.k==="off"||l.k==="guard")goi=(o.name&&o.name!==l.name?o.name:"")||(l.me&&!knowsMaid(sp)?"ngươi":unnamedAddr(s,ls))||l.name||"ngươi";
   else{/* a consort (the player, a rival, the Empress heard by Emperor / Thái hậu) */
     const H=l.k==="hh";
     /* owner 16/11 ~21:05Z (verbatim rule, OD): Hoàng thượng calls a consort ONLY "nàng" (low Sủng) or "ái phi" (Sủng >= BAL.voice.aiPhi) —

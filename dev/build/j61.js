@@ -258,7 +258,10 @@ function k61NameIn(e,txt){return k61Vars(e).some(v=>txt.includes(v))}
 function k61Look(m){return !!(m&&m.kit&&m.kit.look)}
 function k61Shown(m){try{if(!m||!S||m.__k61||!k61S()||k61Look(m))return;const E=k61ShownEnts(m);m.__k61=1;if(!E.length)return;
   const txt=String((m.t||"")+" "+(m.h||"")).replace(/<[^>]+>/g," ");let w=null;try{w=m.who?k61PortEnt(m.who)||m.who.__kp||m.who:null}catch(x){}
-  for(const e of E){const talk=!!(m.opts&&m.opts.length)&&e===w;const st=talk||k61NameIn(e,txt)?2:1;
+  for(const e of E){/* D-PLAY-B B16 (law 6b): a dialog whose own words call the speaker a stranger («một vị tú nữ», k61Desc) is no introduction — she only SEES
+    her (stage 1); LIVE named her on the plate («Tú nữ Thôi Vân Yên») while the line said «một vị tú nữ» */
+   let veil=false;try{const dsc=String(k61Desc(e)||"").toLowerCase();veil=!!dsc&&dsc.length>6&&txt.toLowerCase().includes(dsc)&&!k61NameIn(e,txt)}catch(x){}
+   const talk=!!(m.opts&&m.opts.length)&&e===w&&!veil;const st=talk||k61NameIn(e,txt)?2:1;
    const how=k61Pub(e)?"":talk?"Người ấy đến tận nơi nói chuyện với ngươi.":"Người ấy hiện ra trước mặt ngươi.";
    if(k61St(e)<st||((rivals||[]).includes(e)&&!met61(e)))k61Meet(e,how,st)}}catch(x){console.error("k61Shown",x)}}
 /* WHEN: only the dialog that is really drawn. j68 evGate (assembled before j61, so it runs INSIDE this wrapper) holds / drops optional
@@ -344,7 +347,7 @@ function k61Scrub(s,lead,prev,ann,plain,post){const rx=k61Table();if(!rx||!s)ret
   /* button-crawl-fix-7 (robot s10 «Hà cô cô ở Tổng quản thái giám ??? cung»): words that are a PLACE (a palace / hall named like an unknown person,
      «Vĩnh Thọ cung» vs a servant «… Vĩnh Thọ») are never masked — same rule as the map labels (K61SKIP), now for prose too */
   if(k61InPlace(str+(post||""),off,m.length))return m;
-  const before=(ti?"":(prev||""))+str.slice(0,off);let d=k61Mask(e,before,plain||K61SENT.test(str.slice(off+m.length)||post||""));/* owner 24/11 ~21:58Z: «???» never as the SUBJECT of a sentence — «Một vị Phi tâu xin …»; the «???» tag stays on a name tag / chip (nothing but a stat or a separator follows) */
+  const before=(ti?"":(prev||""))+str.slice(0,off);const aft=str.slice(off+m.length)||post||"";let d=k61Mask(e,before,plain||K61SENT.test(aft)||(/^\s*([,;.!?…)]|(và|cùng|với)\s|$)/.test(aft)&&/(^|[^\p{L}])\p{Ll}[\p{L}]{1,}/u.test(str.replace(rx,"").replace(/<[^>]+>/g," "))));/* D-PLAY-B B52: a list item inside a sentence («Vào hầu: X, Y …») is prose too (k61ListChip) *//* owner 24/11 ~21:58Z: «???» never as the SUBJECT of a sentence — «Một vị Phi tâu xin …»; the «???» tag stays on a name tag / chip (nothing but a stat or a separator follows) */
   /* idempotent (review/coop-main-faults): a mask that holds the name itself (a friend named "Hảo hữu" → "Hảo hữu của ta") is already
      in place when the text around the name reads the mask; masking it again grew the line forever and hung the page (the two DOM observers, this one
      and j84's, kept answering each other) */
@@ -356,9 +359,17 @@ const K61SKIP="[data-k61skip],.kpt-mount,.kslot,.mspot .mlab,.mtile>b";
 /* KK42 (MAIN 157/158 «Tổng quản thái giám ??? …» in story prose, law 11): a stranger's kit name chip (kitName below, «<tước> ???») follows the SAME rule as a raw
    name in text (k61Scrub, owner 24/11 ~21:58Z): when a lowercase word follows it, it is the subject / part of a sentence → «một vị <tước>» («Một vị …» at the
    start of a line); a bare tag (a plate, a heading, a row label, a name followed by a stat or «:») keeps «<tước> ???». One pass, on the chip once it is in the page. */
+/* D-PLAY-B B52 (OD 29/11 ~19:34Z: a result / tin báo / BÁO / night / day-end panel never shows «???» — unknown = role word; law 11): a stranger chip that is
+   an ITEM OF A LIST inside a sentence («Vào hầu: <Quý phi ???>, <Phi ???>, Tần Âu Dương …», «… cùng <Thường tại ???>.») is prose too → «một vị <tước>».
+   It is a list item when a separator or the end follows it («,» «;» «.» «và» «cùng» «với» or nothing) AND its block holds words of its own outside the
+   name chips (a plate, a heading, a row label, «<tên>:» keep «<tước> ???» as KK42 says). */
+function k61ListChip(b,after){try{if(!/^\s*([,;.!?…)]|(và|cùng|với)\s|$)/.test(after||""))return false;if(b.closest&&b.closest(".tok,.tag,.kptag,.ktag,.kpname,.kprank,.krow b:first-child,h1,h2,h3,h4,.kpst,.kpt,figcaption,.kplate"))return false;
+  const blk=b.closest&&b.closest(".kft,.kitem,.logs > div,p,li,.rt,.spkt,.krv,.knt,.kntx,.kpnote");if(!blk)return false;
+  let own="";const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3)own+=c.nodeValue+" ";else if(c.nodeType===1&&!(c.classList&&(c.classList.contains("kname")||c.classList.contains("kname2"))))walk(c)}};walk(blk);
+  return /(^|[^\p{L}])\p{Ll}[\p{L}]{1,}/u.test(own)}catch(e){return false}}
 function k61UnkChip(b){try{if(!b||b.dataset.kunkDone||!b.isConnected||(b.closest&&b.closest(K61SKIP)))return;const t=b.dataset.kunk;if(!t)return;
  let nx=b.nextSibling;while(nx&&nx.nodeType===3&&!nx.nodeValue.trim()&&nx.nextSibling)nx=nx.nextSibling;if(!nx&&b.parentNode&&!/^(DIV|P|LI|BUTTON|H\d|TD|SECTION)$/.test(b.parentNode.nodeName))nx=b.parentNode.nextSibling;
- const after=nx?(nx.nodeType===3?nx.nodeValue:nx.textContent||""):"";if(!K61SENT.test(after))return;b.dataset.kunkDone="1";
+ const after=nx?(nx.nodeType===3?nx.nodeValue:nx.textContent||""):"";if(!K61SENT.test(after)&&!k61ListChip(b,after))return;b.dataset.kunkDone="1";
  const ti=b.querySelector(".kti");const st=ti?ti.getAttribute("style")||"":"";let tt=ti&&ti.textContent.trim()||t;
  /* RV-KK41 (fold «Tổng quản một vị thái giám»): j79 kpPeopleIn takes only the LAST title word into the chip («thái giám»); the title words written right
     before the chip in the same text («Tổng quản ») join the chip's title, so the group «<tước> <chip>» is rewritten ONCE */
