@@ -54,3 +54,41 @@ Gates pending: keeper OK (asked 18:40Z) → B-QC-3 → RV.
 - kit-face-r3 C4 Cầm Nhi speaker face flake (1/5).
 - (18:55Z) JOB 9 restacked on LIVE 4af48caa (no overlap) → **review/kit-face-tests-fix-2 f6ebaf10** (same 2 commits). Re-run: kit-faces-opts 0/36, kit-opt-kem PASS, kit-face-r3 C2 0 (C4 Cầm Nhi flake once).
 - C4 proof of pre-existence: LIVE 4af48caa kit-face-r3 ×4 = C2 phoenix FAIL 2/4, C4 «cmTt/cmTd speaker Cầm Nhi» FAIL 1/4, ALL PASS 1/4. Fix branch: C2 0 in 6/6 runs; C4 2/6 (same flake rate family, a speaker-figure caption check — not touched by jkhand). C4 stays OPEN for Foreman B (K-SPK-FACE family).
+
+## JOB 1 — B-RV-9 REVIEW 5 FAIL 1 fix (K-HINT-ZERO-ROW)
+Cause: K-HINT-WINLOSS (b) drops a 0 piece; when the ONLY «hỏng:» piece moved 0 («Hoàng hậu thiện cảm 0», P11 «Tố giác», her liking at its floor) the rolled card lost its whole Bại row (law 3).
+Fix: jk2b kitHint `fail0` → «hỏng thì không mất gì» on a rolled card with no other failure / bại-gain piece; jopic kitOptFinal draws that lone clause as the kit nothing-word span (`ef n kdup`, neutral like Tốn «không»). Family: Thành/Được fall back to «không được mất gì» / «chẳng được gì» (unchanged); Được ngay exists only with a gain; Kèm is an optional row (0-only kèm = no side effect = no Kèm row, tested); jdoor doorGain empty → base hint.
+Branch **review/kit-hint-winloss-u3 fb990245** (= -u2 b93a382a + fix + merge LIVE e3831aa9, built-only conflict → LIVE's).
+
+| scan | b93a382a | fb990245 |
+|---|---|---|
+| kit-hint-winloss F7 (every rolled «hỏng:» said, lv 0/1/2 + 2 fixed 0-only samples) | FAIL 6 | 0 (F7 249 Fold / 342 iPad) |
+| kit-tier-rows (+9 rows: hint lv 0/1/2, face Bại «không mất gì» neutral, 0-only kèm) | — | ALL PASS |
+| door-row-hint · hint-road · road-nghi · kem-row · win-pay · evid-exact 83/83 · range-dup 487/487 · plaque-face · hint-kem 679/679 · std-scan · one-core · one-core-khac | PASS | PASS |
+KEEPER OK B-KIT-ROWS-14 20:41Z → B-QC-3 queued (after kit-plaque-kem-u2) → RV READY B-RV-9. Sha sent to B-KIT-PK-2.
+
+## JOB 9 — status
+review/kit-face-tests-fix-2 f6ebaf10: KEEPER OK 20:12Z; B-QC-2 qc running on review/qc-kit-face-tests-fix-2-m ad569de6 (LIVE e3831aa9 merged) → then RV READY B-RV-9.
+
+## JOB 10 — K-SPK-FACE-2 (kit-face-r3 C4 «speaker Cầm Nhi no face+name»)
+Cause: in a DIALOGUE the speaker figure is dropped when it is the grey stand-in (KK36 kstgFig removes KIT_GREYSRC: a household maid with no own art) or hidden on a failed picture (.kstg-nofig); §102.7b's speaker faces row was skipped «not in a dialogue» AND the bubble CSS hid `.kpmain.ksay>.faces` → no face, no name. Flaky = which maid / picture the life gives.
+Fix (jkstage): §102.7b block → ONE helper `kstgSpkFace(mb,m,two)` (skips only when two AND the speaker figure really stands), re-run from kstgLate's fail callback; one CSS line in kit-stage-talk (`.kpmain.ksay>.faces.kstg-spk` flex, float left). KIT.md K-SPK-FACE-2. Scan mode `SILSPK=1` in kit-face-r3 (every speaker but her = grey stand-in).
+Branch **review/kit-spk-face 1d80206e** on LIVE 4af48caa.
+
+| scan (Fold + iPad) | LIVE 4af48caa | fix |
+|---|---|---|
+| kit-face-r3 SILSPK=1 C4 | 3 + 3 (cmTt, cmTd, rcvHelp) | 0 + 0 |
+| kit-face-r3 plain C4 | 1/4 runs | 0 |
+| kit-stage | PASS / FAIL 2 «plaque tap = lift + ONE Chọn» (flake) | FAIL 2 same (flake, pre-existing) |
+| kstg-pick-recover | FAIL 0 | FAIL 0 |
+(C2 phoenix on both = job 9 family, fixed on kit-face-tests-fix-2.) Shot looked: ipad rcvHelp — face + «Hoàng hậu / Viên Cẩm Tâm» left in the bubble. KEEPER OK asked 20:55Z.
+
+## HANDOVER (B-KIT-D-2, depth 6, START_CTX ~3 %, now ≈ 37 % — roll line 43 %)
+State 01/12 ~20:56Z — three branches in gates, no code open:
+1. review/kit-hint-winloss-u3 fb990245 (jobs 6–8 + ZERO-ROW): keeper OK ✔ → B-QC-3 queued → then RV READY B-RV-9 (session_01N1tNP5ZmHyApzA9Y3vaRYq) naming -u3; KIT READY FOR D line already posted for -u2 (update it to -u3 when QC passes).
+2. review/kit-face-tests-fix-2 f6ebaf10 (job 9): keeper OK ✔ → B-QC-2 (session_01N1tNP3Akt2AHg7RWJR2h8J) running → RV READY B-RV-9.
+3. review/kit-spk-face 1d80206e (job 10): keeper OK asked → B-QC-3 → RV READY B-RV-9.
+Merge notes: job 9 + keeper's review/kit-flip-move-r5 conflict only in KIT.md (keep both); jobs 9 and 10 touch different files (jkhand / jkstage) — the lander unions them; job 10 on LIVE does not carry job 9, so kit-face-r3 plain shows job 9's C2 until both land.
+Pre-existing, flagged, not mine: kit-hand-mount name cut (3 cards), kit-stage plaque-tap flake, kit-hint-all FAIL 27 on LIVE (B-RV-9).
+Worktrees (this container): /home/user/wt/kith (-u3), /home/user/wt/kft (job 9), /home/user/wt/kft0 (job 10), /home/user/wt/kho (handover). Tests run with file:// URLs (an http server is refused here); force-push refused here → each restack went to a new branch name.
+Successor reads: this report + B-KIT-D HANDOVER; only gate follow-ups remain (relay keeper/QC/RV answers, fix any FAIL).
