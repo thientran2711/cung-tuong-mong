@@ -53,12 +53,13 @@ const [W,H]=(process.argv[3]||'755x1000').split('x').map(Number);
     const vis=r=>r&&!r.classList.contains('kofold');const txt=r=>r?[...r.querySelectorAll('.krv .ef')].map(e=>e.textContent.trim()).join("; "):"";
     /* NIT (b) RV-190 / TMK-WARN-6: the glued-label check reads the row text WITHOUT rank / name words (.kti / .kname: «Thành phi …») */const txtG=r=>r?[...r.querySelectorAll('.krv .ef')].map(e=>{const c=e.cloneNode(true);c.querySelectorAll('.kti,.kname').forEach(x=>x.remove());return c.textContent.trim()}).join("; "):"";
     const ke=b.querySelector('.kb > .kr-kem.kdup'),ba=b.querySelector('.kb > .kr-bai');
-    res.push({t:(b.querySelector('.kan,b')||b).textContent.trim().slice(0,40),parts,kem:vis(ke)?txt(ke):null,kemRed:!!(ke&&ke.querySelector('.ef.r')),bai:vis(ba)?txt(ba):"",thanh:txt(th),glue:txtG(th)+" "+(vis(ke)?txtG(ke):"")+" "+(vis(ba)?txtG(ba):"")})}
+    /* KEEPER r10 ticket 3 (B-KIT-ROWS-9): a person's FIRST mention in a row carries her rank title (kitName .kti, KIT §6 row rule «rank title + name»), the hint names her bare — the containment check reads the Kèm WITHOUT the .kti title (whole group: every door on a named person) */const txtN=r=>r?[...r.querySelectorAll('.krv .ef')].map(e=>{const c=e.cloneNode(true);c.querySelectorAll('.kti').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()}).join("; "):"";
+    res.push({t:(b.querySelector('.kan,b')||b).textContent.trim().slice(0,40),parts,kem:vis(ke)?txt(ke):null,kemN:vis(ke)?txtN(ke):null,kemRed:!!(ke&&ke.querySelector('.ef.r')),bai:vis(ba)?txt(ba):"",thanh:txt(th),glue:txtG(th)+" "+(vis(ke)?txtG(ke):"")+" "+(vis(ba)?txtG(ba):"")})}
    return res});
   if(!R){skip.push(s.src);console.log(`SKIP ${s.src}: no modal after doorOpen / pushDil (opens a scene, or needs params) — listed, not read`);continue}
   for(const c of R){cards++;if(c.kem!=null)kemRows++;
    ok(!/(Tốn|Thành|Bại|Kèm|Gợi ý)[^\s:·,;)]/.test(c.glue),`${s.src} «${c.t}»: no glued row label in Thành / Kèm / Bại (K-DOLA-HINT: a prebuilt kit card in o.x is read back by jk2b kitRowsLine, never flattened) «${(c.thanh+" | "+(c.kem||"")).slice(0,90)}»`);
-   ok(c.kem!=null&&c.kemRed&&c.parts.every(x=>c.kem.includes(x)),`${s.src} «${c.t}»: Kèm «${c.kem}» holds the «nhưng» part «${c.parts.join("; ")}»`);
+   ok(c.kem!=null&&c.kemRed&&c.parts.every(x=>c.kem.includes(x)||(c.kemN||"").includes(x.replace(/\s+/g,' '))),`${s.src} «${c.t}»: Kèm «${c.kem}» holds the «nhưng» part «${c.parts.join("; ")}»`);
    /* NIT (a) RV-190 / TMK-WARN-6 (P10 «Ép nộp của · nhẹ»: «oán» in both «nhưng» and «hỏng thì»): compare WHOLE clauses, never substrings */const CL=t=>String(t||"").split(/\s*(?:;|·)\s*/).map(x=>x.trim()).filter(Boolean);
    ok(!c.parts.some(x=>CL(c.bai).includes(x.trim())),`${s.src} «${c.t}»: Bại «${c.bai}» = only «hỏng thì …»`);
    ok(!c.parts.some(x=>CL(c.thanh).includes(x.trim())),`${s.src} «${c.t}»: Thành «${c.thanh}» holds no «nhưng» part`)}
