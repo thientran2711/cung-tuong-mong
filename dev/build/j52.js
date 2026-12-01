@@ -52,7 +52,7 @@ function nlCardHTML(){const o=S.origin,pts=pdGet(),ok=pts>=PD_COST,srv=typeof is
  ${kitRows([nlStat("Xuất thân",o.n),nlStat("Vào cung",pos),nlStat("Tuổi",S.age),nlStat("Tài",S.tai),nlStat("Sắc",S.sac),nlStat("Tâm cơ",S.tamco),nlStat("Đức",S.duc),nlStat("Danh",S.danh),nlStat("Thái hậu ưa",S.th),nlStat("Bạc",S.bac),nlStat("Hoàng thượng",`${S.emp.era}, ${S.emp.age} tuổi${S.ps?", mới đăng cơ":""}`)])}
  <p class="past">Thân phận này đã định sẵn: tải lại trang, chọn ô khác hay bấm Kiếp mới vẫn ra đúng thân phận này. Phúc duyên đang có: <b>${pts}</b>.</p>
  <div class="opts nlopts"><button class="opt" data-nl="ok">Nhận thân phận<small>tốn: không · thành: bắt đầu kiếp này</small></button>
- <button class="opt" data-nl="re" ${ok?"":"disabled"}>Đổi thân phận (−${PD_COST} Phúc duyên)${ok?`<small>tốn: Phúc duyên -${PD_COST} · thành: thân phận mới (cũng định sẵn)</small>`:`<small data-kp="1">Cần ${PD_COST} Phúc duyên, đang có ${pts}</small>`}</button></div>`}
+ <button class="opt" data-nl="re" ${ok?"":`disabled data-why="thiếu Phúc duyên (cần ${PD_COST}, có ${pts})"`}>Đổi thân phận (−${PD_COST} Phúc duyên)<small>tốn: Phúc duyên -${PD_COST} · thành: thân phận mới (cũng định sẵn)</small></button></div>`}/* D-PLAY-A (B32 family, law 3): a short Phúc duyên = the Cần row (data-why), the small = the real Tốn / Được (was «Cần … đang có …» in Ghi chú under a vague «chưa đủ điều kiện») */
 function nlCardM(){return {nl:1,t:"Thân phận kiếp này",cls:"nlcard",faces:[[pMe(),S.name]],h:nlCardHTML(),opts:[],onClose:()=>nlAccept(true)}}
 function nlCard(){Q=Q.filter(m=>!m.nl);Q.unshift(nlCardM());showModal();
  try{const d=store.get(NL_KEY);if(d&&NLP&&d.seed===NLP.seed)nlFaces(d)}catch(e){}}

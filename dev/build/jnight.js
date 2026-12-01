@@ -27,7 +27,7 @@
     night2 ← night1), so the whole chain carries the day the night was won. nightFx reads the stamp of the dialog being answered:
     a night whose day has already passed (its dialogs stayed open across a co-op week merge or a reload into a later day) still
     gives its Sủng / Ân tình, but it NEVER ends a buổi: only a night of the current day sets S.toMorning. */
- const NIGHTP={ksp:1,prep:1,night1:1,night2:1};let cur=null;
+ const NIGHTP={ksp:1,prep:1,night1:1,night2:1,nfsum:1,ctnsum:1};/* E2-NIGHT-FLOW: ksp / nfsum / ctnsum ARE the night screen now (j8 PEND.night2): nightFx runs on them */let cur=null;
  const ndOf=m=>m&&m.pp&&typeof m.pp.nd==="number"?m.pp.nd:null;
  if(typeof mkP==="function"){const m0=mkP;mkP=function(id,pp){pp=pp||{};try{if(typeof pp.nd!=="number"){const c=NIGHTP[id]?ndOf(cur):null;pp.nd=c!=null?c:day()}}catch(e){}return m0.call(this,id,pp)}}
  if(typeof chooseM==="function"){const c0=chooseM;chooseM=function(){const was=cur;try{cur=Q[0]||null}catch(e){cur=null}try{return c0.apply(this,arguments)}finally{cur=was}}}
