@@ -1250,3 +1250,6 @@ RV-D-37 review d-s6-witness | review/d-s6-witness | session_01964izG9ETJLUHGqqRH
 - (01/12 22:07Z) E2: RV-E2-63 session_01DgYSWoC45ZNFUmwWXGhG16 DONE PASS review/e2-logsync-family-rv-e2 5fb2d302 / ARCHIVED → LE-2 bundle 4.
 - (01/12 22:10Z) CLAIM F: F-PNUM-2 («Cầu tự · nhẹ» Danh +1 untold, C-PLAY-1 number family follow-up; successor of F-PNUM, rolled at 67 %) | review/f-pnum-2 | session_01UV1SzkZaXS28WKzpnuBNDU (opus, FOREMAN F c3) | RUNNING | 01/12 22:10Z
 - (01/12 22:16Z) CLAIM E2: LE-3 (E lander; bundle 4 review/le2-bundle-4) | reports/le-3.md | session_01DgYSWkuDzQsp4vybBqTean (opus, Foreman E2 root-c3) | RUNNING. LE-2 session_01DgYSWnG7t1P185aeywrGg7 rolled / ARCHIVED.
+B-ACT-ART-1 (opus; OWNER ORDER 22:05Z job 2: scan every act button for an illustration slot, art-less list → FOREMAN C, kit act-art slot everywhere) | review/kit-act-art-all | (opening) FOREMAN B c7 | RUNNING | 01/12 22:42Z
+B-ACT-2COL-1 (opus; OWNER ORDER 22:05Z jobs 3+4: two columns for short act-button lists + stage board only on place stage) | review/kit-act-2col | (opening) FOREMAN B c7 | RUNNING | 01/12 22:42Z
+B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + kit figure size for every framed dialog) | review/kit-frame-ratio | (opening) FOREMAN B c7 | RUNNING | 01/12 22:42Z
