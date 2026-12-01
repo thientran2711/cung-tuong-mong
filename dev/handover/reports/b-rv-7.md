@@ -105,3 +105,7 @@ Laws: 10 (lifted face never cut, never above the rail; rows make way) · 3 (resu
 ### VERDICT: ★ PASS — LAND READY review/lc51-b b559d43b. It carries the talk chain (lb1-7-union) → it lands after / with the talk chain's LOOK GATE (MAIN).
 REVIEW 9 follow-up (01/12 ~05:20Z): keeper B-KIT-ROWS-11 targeted bench (LIVE 482f9c25 build, iPad CPU ×4, rule ON/OFF ABBA 6+6; 6 person-card POPs + 1 PANEL, each scrolled 0→end→0, one nextBuoi; CDP medians ON/OFF): recalc count 1140/1140, recalc ms 2650/2583, layout count 618/618, layout ms 869/841, long tasks>200 15/14, worst 2068/1904 → the rule adds no recalc / layout; deltas inside OFF-round noise (2378–2897). LIVE alone shows recalcN 169–219 single runs on the keeper's box too → my 3/7 tail = noise.
 ### VERDICT (replaces HOLD): ★ PASS — LAND READY kit-look-x2 38718450 again (B-RV-6 REVIEW 4 stands; no code change).
+
+## REVIEW 11 — kit-ton-zero qc (REVIEW 1 unit PASS) → re-merged on LIVE 482f9c25 = **review/kit-ton-zero-rv7 11329e959b**
+B-QC qc on 1db3997c06 vs LIVE da09b0f4: FAIL on worst task only (4370/2549, one run), medians = LIVE; gates = LIVE families. My perf x7 on 11329e959b vs LIVE 482f9c25: QUICKCHECK PASS · render 332/316, tab 531/491, buổi 2275/2151, tasks>200 35/34, worst 2398/2269 (LIVE had a 6047 ms / recalc 434 run itself).
+### VERDICT: ★ PASS — LAND READY review/kit-ton-zero-rv7 11329e959b (FF of LIVE 482f9c25).
