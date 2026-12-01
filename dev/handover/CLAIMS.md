@@ -1248,3 +1248,4 @@ RV-D-37 review d-s6-witness | review/d-s6-witness | session_01964izG9ETJLUHGqqRH
 - (01/12 21:44Z) CLAIM B: RING-ALL (MAIN 220 order 20:55Z; + R5 hc-ring restack dd9e1bf7) | review/kit-ring-all (from LIVE 98fc3b0d) | B-RING-1 session_01N1tNP4vAbiaLsRes2VEvCu (opus, Foreman B c6) | RUNNING.
 - (01/12 22:03Z) CLAIM E2: FOREMAN E2 = session_01DgYSWq9a4apsz6dDYPQtUw (root-c3, depth 3) | RUNNING. FOREMAN E2 root-c2 session_01DgYSWmRAJq5PysHVQ2MewD handed over / stopped.
 - (01/12 22:07Z) E2: RV-E2-63 session_01DgYSWoC45ZNFUmwWXGhG16 DONE PASS review/e2-logsync-family-rv-e2 5fb2d302 / ARCHIVED → LE-2 bundle 4.
+- (01/12 22:10Z) CLAIM F: F-PNUM-2 («Cầu tự · nhẹ» Danh +1 untold, C-PLAY-1 number family follow-up; successor of F-PNUM, rolled at 67 %) | review/f-pnum-2 | session_01UV1SzkZaXS28WKzpnuBNDU (opus, FOREMAN F c3) | RUNNING | 01/12 22:10Z
