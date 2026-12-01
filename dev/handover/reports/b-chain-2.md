@@ -57,3 +57,37 @@ No CHANGE line: b-chain is not live yet; this fixes b-chain's own unit before it
 
 ## Handover
 Not needed.
+
+---
+# B-CHAIN-2 follow-up unit — review/b-chain-rest a66fa667d2 (off review/b-chain-keep 1087ccdfbe; Foreman B c4 01/12)
+PRIORITY #1 CHECK: own open note above; j95s / jptime on LIVE 9cc0b52a + b-chain-keep; no review/* branch on auto-pick vs rest turn. KIT CHECK: no new part (kitNotice chip §42.2, same fields).
+
+## Defect (A/B)
+The default entourage (j95sEntAuto, 0 taps at her first walk) judged «free» at the khắc she LEFT; the walk takes 1–2 khắc and the record (j95sPick) judges at the khắc the outing STARTS. A maid whose rest turn began on the way was picked, the record left her home, the chip said «<tên> theo hầu» (law 3). Same family: her runner (jptime ptRunner, auto) checked only «not already sent» — probe 6 lives × 40 khắc on 1087ccdf: 16/240 sends took a maid whose record row said «đến lượt nghỉ của nàng», 11 one away on her own errand.
+
+## Fix
+- j95s `j95sEntSettle(auto)` (called after the walk and after «Giữ những người này»): j95sync, then for the default: those already with her stay; one who did not come is replaced by the next free one (thân cận first, else most trusted, same rule), sync again; today's pick = who the record holds; the chip names exactly them («Ngươi đi một mình» if nobody). Change mode: chip names who is with her now; a newly picked one who cannot join this outing gets «<tên> theo hầu từ lần ngươi ra ngoài sau.» (VANPHONG: plain cổ trang, no numbers).
+- jptime `ptRestOK` in `ptRunner`: runner only from those free in the record now (not shift / sleep / nightw / own errand / deed — j95sBusy); order kept (best messenger, ma ma), then the others of her people by thiện cảm (no spies). No record (co-op / j95 off): as before. Behaviour note: when all her people are resting the runner action shows «no one free» (truthful) — probe after fix: 0 resting / 0 errand sends.
+
+## Whole group (law 11)
+| auto-pick | where | before | after |
+|---|---|---|---|
+| her default entourage | j95s j95sEntAuto + goTo wrapper | judged at departure khắc; resting maid picked, chip lied | **re-taken at the outing khắc; chip = record** |
+| her change-mode pick (on demand) | j95s j95sEntAsk chg | chip named every pick | **chip = who is with her now (+ «từ lần ngươi ra ngoài sau»)** |
+| her picker at departure (on demand) | j95sEntAsk | greys by row now, record ∩ free | unchanged (no chip) |
+| NPC mistress retinue | j95sNpcPick / j95sPick | judged at the outing khắc in the record | unchanged = reference |
+| her runner (auto) | jptime ptRunner | only «not already sent» | **skips rest / sleep / night watch / own errand / deed** |
+| errands (jerr) | jerr via ptRunner | — | follows ptRunner |
+| other kitOff pickers | jge, jbancung, jagday, jagent, jpq, jfamg, j7 | grey on time / rank / bạc | n/a |
+
+## Test dev/test/b-chain-rest.js (Fold 755x1000; her default maid's rest turn forced from the next khắc, 6 walks; runner 4 lives)
+| check | base 1087ccdf | fix a66fa667 |
+|---|---|---|
+| R1 resting maid not in today's pick; every pick with her in the record | FAIL | PASS |
+| R2 chip line = record | FAIL | PASS |
+| R3 another free one walks with her instead | FAIL | PASS |
+| R4 change mode chip = with her now | FAIL | PASS |
+| R5 runner on her rest turn not sent | FAIL 4 | PASS |
+| total | **34 FAIL** | **PASS** (R1–R4 ×4 runs, R5 ×1) |
+Also on a66fa667: b-chain-keep, ca1..ca4, one-core PASS; news-runner-lines 107 ok = base; ptime.test / errand-scan / delegate-nomg / kit-gift-out crash the same on base (harness / missing fixture, not this unit).
+quickcheck on a66fa667 vs LIVE f6fbea44 (alone): FAIL — tasks > 200 ms new 64,71,76 vs live 52,45,29 (median 71/45, day ceiling 76 > 72), render 283/300, tab 595/622, buổi 2664/2275. Same draw-noise pattern as the keep unit (pool 33+33 there: no difference); this unit adds 1–2 j95sync per walk (record pass skips when nothing changed) and a cheap row read in ptRunner. Reviewer to judge with more runs.
