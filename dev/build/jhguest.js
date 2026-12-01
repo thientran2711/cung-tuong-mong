@@ -58,7 +58,7 @@
       j95sync runs between) was drawn in the next with S.hg reset → a fresh card beside it.
   14. «Người bên cạnh» (jplrule agScene wrap / plArrFix retitle, plDup) is on the visit road; agScene's card is tagged at its birth (call, not title).
    Co-op: off (j95on is off in co-op). Old saves: S.hg is lazy. ============================================================================== */
-const HG={busy:0,memo:null,chip:"",cm:null,stat:{drop:0,swap:0,second:0,lost:0}};
+const HG={busy:0,memo:null,chip:"",cm:null,stat:{drop:0,swap:0,second:0,lost:0,ghost:0,pull:0}};
 function hgB(){return typeof BAL==="object"&&BAL.hg&&BAL.hg.on?BAL.hg:null}
 function hgOn(){try{return !!(hgB()&&typeof j95on==="function"&&j95on()&&S&&!S.dead&&!S.out&&!(typeof isSrv==="function"&&isSrv())&&S.roster&&S.roster.key===j95key())}catch(e){return false}}
 function hgZ(){const k=j95key();if(!S.hg||S.hg.key!==k)S.hg={key:k,st:{},why:{},ling:{},sv:{}};if(!S.hg.sv)S.hg.sv={};return S.hg}
@@ -109,9 +109,9 @@ function hgOwnWrap(m,v,kh){if(!m||!v)return false;if(!hgReg(v,m,"own")){hgDrop(m
   if(must&&m.opts.some(hgDecOpt)){const keep=m.opts.filter(o=>!hgDecOpt(o));
    if(keep.some(hgOpen)){m.opts=keep;m.h=String(m.h||"")+`<p>Không thể từ chối: ${must}.</p>`;try{const M=$("modal");if(M&&!M.hidden&&M.__m===m)setTimeout(()=>{try{if(Q[0]===m)showModal()}catch(e){}},0)}catch(e){}}
    else{const R=(hgB().must&&hgB().must.rude)||{danh:0};for(const o of m.opts)if(hgDecOpt(o)){o.fx=Object.assign({},o.fx||{},{danh:((o.fx&&o.fx.danh)||0)-R.danh});o.x=`${o.x?o.x+" · ":""}kèm: bất kính (${must}), Danh -${R.danh}`}}}
-  for(const o of m.opts){const g=o.go,dec=hgDecOpt(o);o.go=function(){m.__hgAns=1;hgVcDone(v);const r=run(g,this,arguments);try{if(!dn[v.id]){dn[v.id]=1;hgOwnDone(v,dec?"out":"in",k0)}}catch(e){console.error("jhguest own",e)}return r}}}
+  for(const o of m.opts){const g=o.go,dec=hgDecOpt(o);o.go=function(){m.__hgAns=1;hgVcDone(v,m);const r=run(g,this,arguments);try{if(!dn[v.id]){dn[v.id]=1;hgOwnDone(v,dec?"out":"in",k0)}}catch(e){console.error("jhguest own",e)}return r}}}
  /* r4: closed without an answer (the kit ✕ / a card with no options): she came and was told of — received, never a second card for the same visit */
- const c=m.onClose;m.onClose=function(){m.__hgAns=1;hgVcDone(v);const r=run(c,this,arguments);try{if(!dn[v.id]){dn[v.id]=1;hgOwnDone(v,"in",k0)}}catch(e){console.error("jhguest own",e)}return r};return true}
+ const c=m.onClose;m.onClose=function(){m.__hgAns=1;hgVcDone(v,m);const r=run(c,this,arguments);try{if(!dn[v.id]){dn[v.id]=1;hgOwnDone(v,"in",k0)}}catch(e){console.error("jhguest own",e)}return r};return true}
 /* her answer on her own card: gone, or received (the talk took this khắc → she takes her leave now, unless her own reason keeps her) */
 function hgOwnDone(v,how,kh){const z=hgZ();if(z.own)delete z.own[v.id];const now=j95kh();
  if(how==="out"){z.st[v.id]="out";hgLeave(v,now,"không được tiếp, quay về");try{log(`${v.name} quay về cung mình.`)}catch(e){}}
@@ -131,7 +131,10 @@ function hgCm(){const z=hgZ();if(!HG.cm||HG.cm.z!==z)HG.cm={z,m:{}};return HG.cm
    a card in the jdayq tap park (DQ.park) comes back by itself when the tap is over */
 function hgPull(m){if(!m||Q.includes(m))return false;try{if(typeof DQ==="object"&&DQ&&Array.isArray(DQ.park)&&DQ.park.includes(m))return false}catch(e){}
  for(const A of [()=>SP13.L,()=>EVHOLD,()=>EVCW]){try{const L=A();const i=L.findIndex(x=>x&&x.m===m);if(i>=0){L.splice(i,1);Q.push(m);HG.stat.pull=(HG.stat.pull||0)+1;return true}}catch(e){}}return false}
-function hgVcDone(v){try{const e=hgVc()[v.id];if(e)e.done=1}catch(e){}}
+function hgVcDone(v,m){try{const e=hgVc()[v.id];if(e)e.done=1}catch(e){}if(m)hgOut(m)}
+/* an answered card leaves every place a copy of the queue may hold (the jdayq tap park copies Q before a tap and puts back what is missing) */
+function hgOut(m){try{if(typeof DQ==="object"&&DQ&&Array.isArray(DQ.park)){let i;while((i=DQ.park.indexOf(m))>=0)DQ.park.splice(i,1)}}catch(e){}
+ for(const A of [()=>SP13.L,()=>EVHOLD,()=>EVCW]){try{const L=A();let i;while((i=L.findIndex(x=>x&&x.m===m))>=0)L.splice(i,1)}catch(e){}}}
 /* where a queued card can wait: Q, the jdayq tap park (DQ.park: Q emptied during a tap), jspread SP13.L, j68 EVHOLD, jevc EVCW, or on screen now */
 function hgHolds(){const L=[];try{if(typeof DQ==="object"&&DQ&&Array.isArray(DQ.park))L.push(...DQ.park)}catch(e){}
  try{if(typeof SP13==="object"&&Array.isArray(SP13.L))for(const x of SP13.L)L.push(x&&x.m)}catch(e){}
@@ -153,7 +156,15 @@ function hgReg(v,m,k){const vc=hgVc(),cm=hgCm(),e=vc[v.id],cur=cm[v.id];
 /* THE DRAW CHOKEPOINT (runs before every modal draw: jhguest wraps showModal last = outermost). An hg card's state lives with it: born in another
    buổi (__hgKey), its visitor no longer «at the door» (answered on another card, gone, the buổi turned), or not the claimed card → withdrawn.
    Every other card that brings a consort to her palace passes hgReg (through hgOwnWrap): a second card for one visit is withdrawn. */
-function hgDedupe(){if(HG.busy||!hgOn()||!Array.isArray(Q)||!Q.length)return;for(const m of Q)hgRoads(m)/* tag before any draw retitles it */;
+function hgDedupe(){if(!Array.isArray(Q))return;let k=null;try{k=j95key()}catch(e){}
+ /* the buổi check runs ALWAYS — while the gate is busy or off too (the turn: hgOn is false until the new buổi's record is built, and the record
+    rebuild may draw from inside the gate): a card of a gone buổi is never drawn (traced r5: hg#13 born in buổi N drawn at the turn beside the new
+    buổi's card) */
+ try{for(const m of Q.slice())if(m&&m.__hg!=null&&(k==null||m.__hgKey!==k||m.__hgAns))hgDrop(m)}catch(e){}
+ /* nor left on the screen: an answered / withdrawn / gone-buổi hg card still painted while the queue moved on (traced r5: «Nặng · Giữ lại dùng bữa»
+    spends the last khắc, the buổi turns inside the tap, the next draw is held by another layer and the answered card stayed painted in the new buổi) */
+ try{const M=$("modal"),g=M&&!M.hidden?M.__m:null;if(g&&g.__hg!=null&&g!==Q[0]&&(g.__hgAns||g.__hgDrop||g.__hgKey!==k)){M.hidden=true;HG.stat.ghost++}}catch(e){}
+ if(HG.busy||!Q.length||!hgOn())return;for(const m of Q)hgRoads(m)/* tag before any draw retitles it */;
  const z=hgZ(),key=z.key,cm=hgCm();
  for(const m of Q.slice()){if(!m||m.__hg==null)continue;const v=RV(m.__hg);
   if(!v||!v.alive||m.__hgKey!==key||z.st[v.id]!=="door"||cm[v.id]!==m){hgDrop(m);continue}
@@ -214,7 +225,7 @@ function hgCard(v){const nm=v.name;try{visitSeen(v)}catch(e){}const must=hgMust(
  const m={ev:1,__hg:v.id,__hgKey:hgZ().key,t:"Có khách tới thăm",who:pv(v),h:`<p>${arr||`${nm} tới cửa cung ngươi.`}</p><p>${hgWhyTxt(v)}</p>${must?`<p>Không thể cáo bệnh từ chối: ${must}.</p>`:""}`};
  m.opts=hgOptsM(v,m);return m}
 /* the set with its answers marked on the card (the card and its visit end together) */
-function hgOptsM(v,m){return hgOpts(v).map(o=>{const g=o.go;o.go=function(){m.__hgAns=1;hgVcDone(v);return g.apply(this,arguments)};return o})}
+function hgOptsM(v,m){return hgOpts(v).map(o=>{const g=o.go;o.go=function(){m.__hgAns=1;hgVcDone(v,m);return g.apply(this,arguments)};return o})}
 function hgResync(){if(HG.busy)return;try{j95sync()}catch(e){}try{hgChip()}catch(e){}}
 /* r5: her ONE card of this buổi was claimed (vc). Returns true when the record changed. Never makes a second card. */
 function hgClaimed(v,z,kh){const e=hgVc()[v.id],c=hgCm()[v.id],st=z.st[v.id];const r=S.roster.P["v"+v.id],here=!!(r&&r[kh]&&r[kh][0]==="home")/* the record changes only when she was in */;
@@ -314,6 +325,9 @@ function hgSeeTxt(k){if(!hgB()||!hgB().wit||!S||S.dead||!hgSecret(k))return"";le
  if(typeof agScene==="function"){const a0=agScene;agScene=function(p,v){const n0=Array.isArray(Q)?Q.length:0;const r=a0.apply(this,arguments);
    try{if(p&&v&&p.pl==="home"&&p.t==="me"&&Array.isArray(Q))for(const m of Q.slice(n0))if(m&&m.__hg==null&&!Array.isArray(m.__hgVs))m.__hgVs=[v.id]}catch(e){}return r}}
  if(typeof sp13Movable==="function"){const mv0=sp13Movable;sp13Movable=function(m){try{if(m&&(m.__hg!=null||m.__hgW))return false}catch(e){}return mv0.apply(this,arguments)}}
+ /* r5: the tap park never puts back a card that was answered or withdrawn meanwhile (traced: an answered hg card came back from DQ.park and was
+    painted again in the next buổi) */
+ if(typeof dqUnpark==="function"){const u0=dqUnpark;dqUnpark=function(){try{if(typeof DQ==="object"&&DQ&&Array.isArray(DQ.park))DQ.park=DQ.park.filter(m=>!(m&&(m.__hgAns||m.__hgDrop)))}catch(e){}return u0.apply(this,arguments)}}
  /* r5 (same reason, every hold): the jevc day cap (evcHoldable → EVCW) and the j68 optional gate (evOptional → EVHOLD / dropped) never take her
     claimed card either — held, it left her on the stage with no card up (natural robot r5: «Có người tìm đến» parked in EVCW, pulled back, held again) */
  if(typeof evcHoldable==="function"){const h0=evcHoldable;evcHoldable=function(m){try{if(m&&(m.__hg!=null||m.__hgW))return false}catch(e){}return h0.apply(this,arguments)}}

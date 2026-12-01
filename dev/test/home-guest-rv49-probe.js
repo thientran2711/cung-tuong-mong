@@ -5,7 +5,10 @@
           busy — busy palace: a new visitor every 5 steps (queen sometimes), tea added, an E95B home event every 17 steps; own double counter
    Counter (independent of hgCardOf/hgRoads): per buổi + consort, the cards that bring her: an «Có khách tới thăm» card (__hg), a card DURING whose draw
    J95B.bind got a new «home» entry for her (bind delta, any src), a portrait card of hers with a visit title; soft = any other portrait card of hers while
-   her row says home (listed, judged by hand). */
+   her row says home (listed, judged by hand).
+   r5 (E2-HOME-GUEST-5): «drawn» = PAINTED — the probe reads the hidden ATTRIBUTE of #modal, not the M.hidden property: during a buổi change jspread
+   makes M.hidden read false while nothing is painted (SP13.vo, «a JS-only view of M.hidden: no DOM change»; computed display none), so the old
+   reading counted the card already answered in the last buổi as drawn again in the new one. Pictures are off here: the jdfv face wait is shortened. */
 const {chromium}=require('playwright');const path=require('path');
 const [,,U0,MODE,DEV,SEED,STEPS]=process.argv;const URL=U0.startsWith('http')?U0:'file://'+path.resolve(U0);
 const VP=DEV==='ipad'?{width:1180,height:820}:{width:755,height:1000};
@@ -15,7 +18,7 @@ const VP=DEV==='ipad'?{width:1180,height:820}:{width:755,height:1000};
  await p.evaluate(()=>{window.__bot=1;localStorage.clear();document.getElementById('title').hidden=true;window.__nlInner=1;for(let k=0;k<400;k++){start();if(!isSrv()&&!S.out)break}});
  for(let i=0;i<30;i++){const gone=await p.evaluate(()=>{const r=document.getElementById('kmrew');if(r)r.remove();const bt=[...document.querySelectorAll('button')].find(x=>/Vào cung ngay/.test(x.textContent||'')&&x.offsetParent);if(bt)bt.click();return !/Sửa soạn nhập cung/.test(document.body.innerText)});if(gone)break;await p.waitForTimeout(300)}
  /* the counter + helpers, installed OUTERMOST on showModal (after every game wrapper) */
- await p.evaluate(()=>{const C=window.__C={draws:0,hgDraw:0,cards:{},dbl:[],soft:[],un:[],face:[],tea:[],queen:[],ownSeen:0,bindCards:0};const seenObj=new WeakSet();
+ await p.evaluate(()=>{try{BAL.df.faceWaitMs=150}catch(e){}/* r5: pictures are off in this probe — the jdfv face wait (≤ 4 s per visitor card) is shortened, nothing else */const C=window.__C={draws:0,hgDraw:0,cards:{},dbl:[],soft:[],un:[],face:[],tea:[],queen:[],ownSeen:0,bindCards:0};const seenObj=new WeakSet();
   const key=()=>{try{return j95key()}catch(e){return'?'}};
   const homeRow=v=>{try{const r=S.roster.P['v'+v.id][j95kh()];return r&&r[0]==='home'}catch(e){return false}};
   const add=(v,m,why)=>{const k=key()+'|'+v.id;const L=C.cards[k]=C.cards[k]||[];if(L.some(x=>x.m===m||(m.__tid!=null&&x.m.__tid===m.__tid)))return;L.push({m,t:String(m.t||''),why});try{window.__tr&&__tr(v,'DRAW '+why+' «'+m.t+'» pid '+m.pid+' hg#'+m.__tid+' st '+(S.hg&&S.hg.st[v.id])+' row '+String(S.roster.P['v'+v.id][j95kh()]).slice(0,40))}catch(e){}if(L.length===2&&C.dbl.length<40)C.dbl.push(k+' '+v.name+' ['+k+']: '+L.map(x=>x.t+'('+x.why+')').join(' + '))};
@@ -24,7 +27,7 @@ const VP=DEV==='ipad'?{width:1180,height:820}:{width:755,height:1000};
   let cur=null;window.__attrib=m=>{let nb=[];try{const B=J95B.bind;const i=cur?B.lastIndexOf(cur):-1;nb=B.slice(i+1);if(B.length)cur=B[B.length-1]}catch(e){}
    if(!m)return;for(const x of nb){if(x&&x.k==='home'&&/^v\d+$/.test(x.id)&&!x.past){const v=RV(+x.id.slice(1));if(v&&v!==S&&!sameHouse(S,v)){C.bindCards++;add(v,m,'bound')}}}};
   const sm=showModal;showModal=function(){const m0=Q[0];__attrib(null);const r=sm.apply(this,arguments);
-   try{__attrib(m0||Q[0]);const M=document.getElementById('modal');const m=M.__m;if(!m||M.hidden)return r;if(m!==Q[0]){C.misN=(C.misN||0)+1;if((C.mis=C.mis||[]).length<12)C.mis.push('rendered «'+m.t+'» hg '+m.__hg+' / Q[0] «'+(Q[0]&&Q[0].t)+'» hg '+(Q[0]&&Q[0].__hg))}const first=!seenObj.has(m);seenObj.add(m);if(first)C.draws++;
+   try{__attrib(m0||Q[0]);const M=document.getElementById('modal');const m=M.__m;if(!m||M.hasAttribute('hidden'))return r;if(m!==Q[0]){C.misN=(C.misN||0)+1;if((C.mis=C.mis||[]).length<12)C.mis.push('rendered «'+m.t+'» hg '+m.__hg+' / Q[0] «'+(Q[0]&&Q[0].t)+'» hg '+(Q[0]&&Q[0].__hg))}const first=!seenObj.has(m);seenObj.add(m);if(first)C.draws++;
     if(m.__hg!=null){const v=RV(m.__hg);if(first&&!m.__tid){(C.stale=C.stale||[]).push('NO-TID hg card '+(v&&v.name)+' drawn '+key()+'@kh'+j95kh()+' keys '+Object.keys(m).join(','))}
      if(first&&m.__tid&&C.mk&&C.mk[m.__tid]&&C.mk[m.__tid].split('@')[0]!==key()){(C.stale=C.stale||[]).push('hg#'+m.__tid+' '+(v&&v.name)+' made '+C.mk[m.__tid]+' drawn '+key()+'@kh'+j95kh()+' last held in '+((C.loc||{})[m.__tid]||'?')+' her row now '+String(S.roster.P['v'+m.__hg][j95kh()]).slice(0,40))}
      if(v){if(first)C.hgDraw++;add(v,m,'hg');
@@ -52,9 +55,9 @@ const VP=DEV==='ipad'?{width:1180,height:820}:{width:755,height:1000};
   window.__unann=()=>{try{if(S.place!=='home'||!hgOn())return;for(const x of homePeople()){const v=x&&x.ref;if(!v||v===S||!rivals.includes(v)||sameHouse(S,v))continue;const k=j95key()+'|'+v.id;if(!(C.cards[k]&&C.cards[k].length)){if(C.un.length<20)C.un.push(k+' '+v.name+' st '+(S.hg&&S.hg.st[v.id])+' row '+String(S.roster.P['v'+v.id][j95kh()]));C.unN=(C.unN||0)+1}}}catch(e){}};
  });
  /* one draw + one real tap on a rendered button (random, seeded); tea shown vs spent on «Mời trà» */
- const drawTap=async(pick)=>p.evaluate(async(pick)=>{const C=__C;const M=document.getElementById('modal');if(M.hidden||!window.__noRedraw)showModal();
-  for(let w=0;w<20&&M.hidden&&window.DLGS&&DLGS.playing;w++){try{if(kitScene.cur)kitScene.cur.L.remove()}catch(e){}await new Promise(r=>setTimeout(r,150));showModal()}
-  if(M.hidden){if(Q.length){try{closeModal()}catch(e){Q.shift()}}return 'hidden'}
+ const drawTap=async(pick)=>p.evaluate(async(pick)=>{const C=__C;const M=document.getElementById('modal');if(M.hasAttribute('hidden')||!window.__noRedraw)showModal();
+  for(let w=0;w<20&&M.hasAttribute('hidden')&&window.DLGS&&DLGS.playing;w++){try{if(kitScene.cur)kitScene.cur.L.remove()}catch(e){}await new Promise(r=>setTimeout(r,150));showModal()}
+  if(M.hasAttribute('hidden')){if(Q.length){try{closeModal()}catch(e){Q.shift()}}return 'hidden'}
   const m=Q[0];if(M.__m!==m){C.tapMis=(C.tapMis||0)+1;if((C.tapMisX=C.tapMisX||[]).length<8)C.tapMisX.push('rendered «'+(M.__m&&M.__m.t)+'» Q0 «'+(m&&m.t)+'»')}const B=[...M.querySelectorAll('.opt[data-m]')].filter(b=>b.offsetParent&&!b.disabled);if(!B.length){try{closeModal()}catch(e){Q.shift()}return 'none'}
   let b=null;if(pick){const R=new RegExp(pick);b=B.find(x=>R.test(x.innerText.replace(/\s+/g,' ')))}if(!b)b=B[Math.floor(Math.random()*B.length)];
   const t=b.innerText.replace(/\s+/g,' ');let tb=null;const N=__teaNames();const cnt=()=>{const o={};for(const k in N)o[k]=invCount(S,e=>e.k===k&&!e.h);return o};
@@ -93,7 +96,7 @@ const VP=DEV==='ipad'?{width:1180,height:820}:{width:755,height:1000};
    S.inv=(S.inv||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));S.invS=(S.invS||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));for(let i=0;i<qs;i++)S.inv.push({k:'trahop',from:'noivu'});for(let i=0;i<lt;i++)S.inv.push({k:'tragoi',from:'noivu'});
    const L=liveRivals(true).filter(v=>v!==S&&!sameHouse(S,v)&&!v.queen&&v.alive&&!v.out&&!v.confined);const R=S.roster,kh=j95kh();const two=L.slice(0,2);for(const v of two)for(let i=kh;i<4;i++)R.P['v'+v.id][i]=['home','visit','me','sang thăm cung ngươi'];
    j95sync();return two.map(v=>v.id)},[qs,lt]);
-  const face=async()=>p.evaluate(()=>{showModal();const M=document.getElementById('modal');return M.hidden?'hidden':[...M.querySelectorAll('.opt[data-m]')].map(b=>b.innerText.replace(/\s+/g,' ')).find(t=>/Vừa · /.test(t))});
+  const face=async()=>p.evaluate(()=>{showModal();const M=document.getElementById('modal');return M.hasAttribute('hidden')?'hidden':[...M.querySelectorAll('.opt[data-m]')].map(b=>b.innerText.replace(/\s+/g,' ')).find(t=>/Vừa · /.test(t))});
   const chest=async()=>p.evaluate(()=>({QS:invCount(S,e=>e.k==='trahop'),LT:invCount(S,e=>e.k==='tragoi')}));
   for(const [nm,qs,lt] of [['A 1QS+1LT',1,1],['B 1LT',0,1],['D 2LT',0,2]]){await setup(qs,lt);const f1=await face();const c0=await chest();await drawTap('^Vừa');const c1=await chest();const f2=await face();await drawTap('^Vừa');const c2=await chest();
    const lg=await p.evaluate(()=>(S.logs||[]).slice(0,3).map(x=>String(x).replace(/<[^>]+>/g,'').slice(0,110)));R.push({case:nm,face1:f1&&f1.slice(0,80),c0,c1,face2:f2&&f2.slice(0,80),c2,log:lg})}
