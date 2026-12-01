@@ -27,7 +27,7 @@ function kitInvEmpty(n){let h="";for(let i=0;i<n;i++)h+=kitItem({empty:true,size
 /* the ONE shared #panel observer of the bag (coop-freeze-kmrew): made once, a panel height change refits every bag on screen */
 let KINV_RO=null;function kinvPanelWatch(P){if(!P||KINV_RO||typeof ResizeObserver!=="function")return;let h0=-1;KINV_RO=new ResizeObserver(()=>{const h=P.clientHeight;if(h===h0)return;h0=h;
  if(!P.querySelector(".kinv .kinvg"))return;clearTimeout(window.__kinvPT);window.__kinvPT=setTimeout(kitInvFit,40)});KINV_RO.observe(P)}
-function kitInvFit(){document.querySelectorAll(".kinv .kinvg").forEach(g=>{try{
+function kitInvFit(){if(typeof kitPreRow==="function")kitPreRow();document.querySelectorAll(".kinv .kinvg").forEach(g=>{try{
  /* refit whenever the grid's width, its wear column or the panel's height changes (late layout, rotation, book page open).
     coop-freeze-kmrew (26/11, law 11) ONE RULE: an observer made for ONE rendered element observes only that element's own subtree; a size
     outside it (#panel) is watched by the ONE shared observer KINV_RO (made once). Before, every grid's own observer also observed the
