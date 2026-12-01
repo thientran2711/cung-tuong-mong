@@ -3,7 +3,23 @@
 PRIORITY #1 CHECK: OD laws 3/7/9/10/11/12 | main LIVE 705128c6 | review/story-spine-b c6695fbf (RV-D-15 PASS) + review/kit-hud-slot2-fold 061a24ba (B-CHAIN-3, ★ KIT READY, B-RV-8) | reports story-spine-b §E/§F, c-look-1 Gate 2 [S1], b-chain-3 JOB 1 | claims: this review only.
 KIT CHECK: reuses kitHudSlotAdd §32.1s2 (`vs` field of the hook + samples 4th field), kitHudSlotFit t0/t1/t2 (B), oddsChip, kitStatEsc, kitGoalDetail §72 rows via chapModel.risks → kitRows; checklist dev/kit/KIT_CHECKLIST.md.
 
-## VERDICT: **PASS 3bd86af6** (review/story-spine-c-rv24 = 4b762dcf + merge LIVE 705128c6; FF of LIVE)
+## VERDICT: **FAIL 1** — the delta itself PASSES (on LIVE 705128c6, 3bd86af6), but LIVE moved to **269f21d2** (LE-2 bundle 2) during the review and the unit does not land on it: story-spine-fix NIGHT FAIL (item 1). review/story-spine-c-rv24 **e85a762a** = 3bd86af6 + merge LIVE 269f21d2 (conflicts resolved, FF of LIVE) is ready for the fix.
+
+### FAIL 1 (law 2 / law 3; FOR FOREMAN D, jss night hook — pre-existing story-spine-b code, broken by LIVE's night rewrite, not by F's delta)
+LIVE 269f21d2 brought RV-E2-22/36 «e2-night-flow»: j8 PEND.night2 is now ONE flat set Nhẹ «Tựa vai lắng nghe» · Vừa «Xin ân» · Nặng «Thì thầm…»; «Xin ân cho gia đình» was merged into «Xin ân · vừa» (owner OD 30/11 ~13:50Z (B), law 2). jss.js:251 still looks for `x.n==="Xin ân cho gia đình"` → `ix<0` → returns the night unchanged, so with a «xin cho gia tộc» Việc tháng open the night no longer carries the mission (the STORY-SPINE-B «night = the mission's member» road silently disappears).
+Repro: e85a762a, offline build, `node dev/test/story-spine-fix.js` → `NIGHT FAIL … "why":"night has no mission line"` (2/2 roads tt, td); same test PASSES on 3bd86af6 (LIVE 705128c6).
+Fix (D, design call for the worker): re-seat the hook on the new set — the mission member must take the slot of its OWN tier in the flat set (law 2: never a Nặng on the «· vừa» button), e.g. «Xin ân · vừa» ⇄ the mission's Vừa member (match by `tier`, not by the old name); update the jss header/comments (lines 16, 189, 247) and story-spine-fix NIGHT to the new names. Then rerun story-spine-fix + chipstate.
+
+### Re-gates on e85a762a (= unit on LIVE 269f21d2; offline build)
+- story-spine-chipstate ×3 **PASS 3/3** (Fold + iPad, all 5 states, PLACE + TAP) · emtap vừa **PASS** · nặng FULL=1 **PASS** · story-spine-ways **PASS 13** · story-spine-oldsave vs 269f21d2 **PASS** · one-core-guard **PASS** · kit-std-scan this build **0** = LIVE 269f21d2 **0** · 0 file deletions.
+- **story-spine-fix FAIL (NIGHT)** — item 1; SELECTION / ENEMY / ONECORE parts PASS.
+
+### Conflicts for the lander (merge onto 269f21d2, done in e85a762a)
+- dev/build/assemble.py: module list → LIVE 269f21d2 list (+ jempday, jhtseek, jpregroads, jgthai, jkharm, jhguest) then 'jssdat.js', 'jssdat-a.js', 'jssdat-b.js', 'jss.js' last.
+- dev/build/jbaleff.js `j8:{…}` (one long line): disjoint keys → LIVE's line (pondDrown 75, kpHit lo 75, CONC-UP4) + ours `framedDG:1.3` after `framedDanh:12`.
+- dev/site/CHANGE.txt: auto-merged (both sides' lines). index.html / sw.js = LIVE 269f21d2's → lander rebuilds.
+
+## First pass (as briefed, LIVE 705128c6): PASS 3bd86af6 — details below
 
 ## Delta reviewed (over 582871bf = c6695fbf + LIVE 2d997dfd + kit 061a24ba): jss.js +5/-2, CHANGE.txt +1, story-spine-chipstate.js +25
 - ssSlot: enemy month → `vs:"kẻ thù ra tay"`; ssSamples enemy row gets the 4th field so the kit measures it. Data only, no CSS, no markup.
@@ -35,7 +51,7 @@ Built the same merge with jss.js of 582871bf (= c6695fbf + LIVE + kit, WITHOUT F
 - N2 (kit, B, known C-LOOK-1 [S3]): the «!» notice button overlaps the TRẦN NỮ seal on Fold (cs3) and sits near top-bar text — B kit item, unchanged here.
 - N3 (open for MAIN, F already flagged): the «Việc tháng» detail row sits in «Cần lưu ý», below the first screen on Fold («Kéo xuống»).
 
-## For the lander
+## For the lander (first pass, LIVE 705128c6 — superseded by the 269f21d2 list above)
 - Merge onto LIVE 705128c6: only dev/site/CHANGE.txt conflicted (union, both lines kept); assemble.py clean (no module-list conflict: LIVE 2d997dfd→705128c6 does not touch it). index.html / sw.js in git = LIVE's → **lander rebuilds** (real CDN).
 - Trial merge onto review/ld1-bundle-8 23ca7ea5 (LD-1 ready to push: j72.js, KIT_REQUESTS, CHANGE, ev-face-num-scan): **no conflicts**.
 - Looked at own shots 3× (scratch only, none in git): fold/ipadAir-{open,enemy,done,missed,none}.png, *-tap.png, *-tap-row.png across runs 1–3. Pictures blank/grey = CDN stub.
