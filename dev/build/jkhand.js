@@ -378,7 +378,8 @@ ${P}>.kaart.kaav{flex:none!important;width:100%!important;min-width:0!important;
 html body #modal#modal#modal#modal .opts.khand>button.kopt .kan>.kname:not(:first-child){margin-left:.28em}`;document.head.appendChild(st)})();
 (function(){const st=document.createElement("style");st.id="kit-hand-namefit";const P="html body #modal#modal#modal#modal .opts.khand";
 st.textContent=`${P}.khn1>button.kopt .kan{font-size:calc(var(--khfs) * .88)!important;letter-spacing:-.1px}
-${P}.khn2>button.kopt .kan{font-size:calc(var(--khfs) * .82)!important;-webkit-line-clamp:4!important;line-height:1.1!important}`;document.head.appendChild(st)})();
+${P}.khn2>button.kopt .kan{font-size:calc(var(--khfs) * .82)!important;-webkit-line-clamp:4!important;line-height:1.1!important}
+${P}>button.kopt .kat{padding-bottom:3px!important;margin-bottom:-3px!important}`;/* K-TITLE-RULE (MAIN 219 LOOK 01/12 07:55Z [4], law 10/11): the card name's last line stood ON the title rule (.kat border; line box 0.3–0.8 px past it on EVERY hand card, a 4-line name «Đề phòng: rượu biếu…» read as running past it) — one small gap under the name on every hand card; the −3 px margin keeps the card height as before (the enlarged card room, badge-hand iPad, depends on it) */document.head.appendChild(st)})();
 /* ===== KIT §101.13 kitHand.mount — the Bàn bài OUTSIDE #modal (KK51; request «kitHand outside #modal», KIT-STAGE-R4 → KK44, KIT_REQUESTS 26/11; 8 rows: SELSCENE kbare answers ·
    kpsc identity pair · Hành sự act deck · Khuê các decks + Việc groups · Tài nghệ cells · empty-tab act · jactj4 doors · jflip card row). OD 26/11 ~22:43Z: no 7 cap, every card at once,
    no pager (KIT_HAND.max 10 = the design size; more → all shown + a console warning; a layout for >10 only on a real KIT REQUEST).
