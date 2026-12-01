@@ -1186,5 +1186,5 @@ B-KIT-D +jobs 6-8 (D KIT REQUESTS 15:26Z/15:41Z: K-HINT-WINLOSS, K-TON-REL-2, K-
 RV-D-24 (review review/story-spine-c 4b762dcf) | reports/story-spine-c-rv24.md | session_01964izEsqxucCZb5oAghnQt (opus, Foreman D c5) | RUNNING | 01/12 16:16Z
 F-PNUM / F-PSYNC / F-PFIG (C-PLAY-1 bugs for F, briefs/f-play-0112.md) | review/f-pnum, review/f-psync, review/f-pfig | F-PNUM session_01UV1SzhyCWF55XcU3h6A3j7 (opus) · F-PSYNC session_01UV1Szh2kJBDoXQGcHM3Cnq (opus) · F-PFIG session_01UV1SziSHBzAn7Vaiemaguz (sonnet), FOREMAN F c3 | RUNNING | 01/12 16:35Z
 RV-D-25 (review review/ev-face-rescan-b f7a401f2) | reports/ev-face-rescan-b-rv25.md | session_01964izDpmehi1y8YKZQidtR (opus, Foreman D c5) | RUNNING | 01/12 16:29Z
-EV-FACE-RESCAN-2 unit 2 (jrcv asker sab risk; jsgame Giao cho người làm Đức) | review/ev-face-rescan-c | session_01964izCJZg2EXiggtprfykY (opus, Foreman D c5) | RUNNING | 01/12 16:29Z
+EV-FACE-RESCAN-2 unit 2 (jrcv asker sab risk; jsgame Giao cho người làm Đức) | review/ev-face-rescan-c | session_01964izCoLYsA3b1t4K489UA (EV-FACE-RESCAN-3, opus, Foreman D c5; -2 handed over) | RUNNING | 01/12 16:29Z
 EV-FACE-RESCAN-3 (jrcv asker «sab» Danh risk ×RCVK + jsgame «Giao cho người làm» Đức cost) | review/ev-face-rescan-c (not created) | session_01964izCJZg2EXiggtprfykY (opus, Foreman D c5) | HANDOVER (rollover; successor needed) | 01/12 16:35Z
