@@ -34,3 +34,18 @@ Ban hoa 28 % → 64 % is far beyond noise at these n. Cause (F-ORIGIN): the entr
 3. Restack on the current LIVE (265b8b62 or newer) before the next review; f-origin.js must pass on that base.
 
 Shots: worker's CDN folder img/_review/f-origin/ wiped with this verdict; own shots were scratch only (deleted).
+
+---
+# RE-REVIEW v2 (01/12 ~00:35Z) — review/f-origin 5066d404 (F ruling B)
+
+## VERDICT: PASS 3b768a0d ★ LAND READY review/f-origin-rv 3b768a0d (FF of LIVE 2f27bb49; site index.html / sw.js rebuilt)
+
+PRIORITY #1 CHECK: OD L1485 + F c1 ruling B (30/11 21:09Z) | main 2f27bb49 | review/f-origin 5066d404 | claims F-ORIGIN.
+KIT CHECK: no UI change (life card kaRows unchanged); dev/kit/KIT_CHECKLIST.md no line touched.
+
+- v2 change (b8457060): BAL.start.o rows re-cut so each origin's nhập cung selection base (.15 Sắc + .15 Tài + .05 Đức) = LIVE and the five-stat sum = LIVE; BAL.start.npc.lift (td / thd player-only bonus kept off NPCs); my Sức-cap clamp kept (22e1e98a).
+- HH gate (F-ORIGIN, 40 lives/arm, LIVE 265b8b62 vs v2): HH 30 % vs 22 % (p .61), ban hoa 50 % vs 55 % (p .82), HH among those past selection 12/20 vs 9/18 (p .74); selx-fair 160/arm kept .77/.79, cut 77/77. Within noise → gate met (not «clearly below LIVE»). Note: LIVE itself read 44 % / 30 % across the two runs — the harness is noisy; a larger run would be needed to see a gap under ~15 points.
+- Reviewer fix (law: OD L1485 verbatim «cung nữ origins: low Danh/Bạc, high Tâm cơ/maid skills»): v2 cut cnv Tâm cơ to 0–12 (below LIVE 10–29). Restored cnv tamco [23,35], Sức 90 → 67 pays (Sức is not in the selection base; Đức untouched), best "tamco" / weak "tai". Selection base and five-stat sum unchanged; cnv lives only.
+- Own checks on the merge with LIVE 2f27bb49: f-origin.js 13/13; one-core-guard PASS; ag-taimat2 16/16; 0/1650 new consorts above their Sức cap; NPC rows 100/100 (law 1); a LIVE-made save loads identical (player + NPCs); 0 page errors; shots Fold 755x1000 + iPad 1180x820 (dtq, cnv): same kit card, cổ trang wording.
+- Follow-up (not blocking, logged by F c1): j8 rstats fallback still types the old common start (one-core).
+Shots: scratch only (deleted); CDN img/_review/f-origin wiped.
