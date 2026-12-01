@@ -41,17 +41,17 @@ let fail=0;const ok=(c,m)=>{if(!c)fail++;if(!c||process.env.V)console.log((c?'ok
      add(`j70 ngay «${n.slice(0,30)}»`,v,k,o.x)}}
   }
   /* jdf dfActs: the person is on her stage */let df=0;try{for(const v of L){const P=curPeople();const i=P.indexOf(v);if(i<0)continue;poison();const G=dfActs(i)||[];for(const grp of G)for(const a of grp.acts||[]){const k=String(a.id).replace(/^a/,"");if(SCH.includes(k)){add("jdf dfActs",v,k,a.ton);df++}}}}catch(e){}
-  /* taps: «Giao cho người làm» with the game's own rolls */const T=[];for(const v of L.slice(0,4))for(const k of Object.keys(SG.K)){if(!SCH.includes(k))continue;keep();poison();let d=null;try{d=PEND.sgpick({j:"act",v:v.id,k})}catch(e){}const o=d&&d.o&&d.o.find(x=>x.n==="Giao cho người làm");if(!o)continue;const sh=bacs(o.x);
-    for(let n=0;n<3;n++){keep();const b0=S.bac;try{const J=sgJob({j:"act",v:v.id,k});fzRun(0,k,()=>sgSendRun(J,()=>runAct(S,v,k)))}catch(e){}T.push({v:v.name,k,shown:sh,took:b0-S.bac})}}
+  /* taps: «Giao cho người làm» with the game's own rolls */const T=[];for(const v of L.slice(0,4))for(const k of Object.keys(SG.K)){if(!SCH.includes(k))continue;keep();poison();let d=null;try{d=PEND.sgpick({j:"act",v:v.id,k})}catch(e){}const o=d&&d.o&&d.o.find(x=>x.n==="Giao cho người làm");if(!o)continue;
+    for(let n=0;n<3;n++){keep();/* the face read again before each tap: a tap can change her price (a guard's loyalty, law 3 «the face now») */let sh=[];try{const d2=PEND.sgpick({j:"act",v:v.id,k});sh=bacs(d2.o.find(x=>x.n==="Giao cho người làm").x)}catch(e){}const b0=S.bac;try{const J=sgJob({j:"act",v:v.id,k});fzRun(0,k,()=>sgSendRun(J,()=>runAct(S,v,k)))}catch(e){}T.push({v:v.name,k,shown:sh,took:b0-S.bac})}}
   /* taps: her «Bày mưu» routes run to the strike (exec70): the bạc taken then = «khi ra tay» on the face (0 when caught / refused first); the «không dùng bạc» twin: 0 */
   const X=[];for(const v of L.slice(0,4))for(const k of SCH){if(!(typeof OWN70==="object"&&OWN70[k]))continue;for(let oi=0;oi<8;oi++){keep();Q.length=0;poison();let d=null;try{d=PEND.j70start({v:v.id,k})}catch(e){}const o=d&&d.o&&d.o[oi];if(!o)break;const n=plain(o.n);if(!/^Bày mưu/.test(n))continue;
     const m=plain(o.x).match(/Bạc\s*[-−]\s*(\d+) khi ra tay/);const z=j70();const n0=z.pl.length;try{if(o.c)apply(o.c);o.go()}catch(e){}const p=z.pl[z.pl.length-1];if(!(z.pl.length>n0&&p&&p.a==="me"))continue;
-    keep();const b1=S.bac;try{exec70(p,"night")}catch(e){}X.push({v:v.name,k,n,twin:/không dùng bạc/.test(n),face:m?+m[1]:0,took:b1-S.bac,end:p.end});try{z.pl=z.pl.filter(q=>q!==p)}catch(e){}}}
+    keep();const now=actBac(k,S,v);/* the price when it strikes (the face printed it at the card; guards can change in the weeks between) */const b1=S.bac;try{exec70(p,"night")}catch(e){}X.push({v:v.name,k,n,twin:/không dùng bạc/.test(n),face:m?+m[1]:0,now,payW:p.paid||0,took:b1-S.bac,end:p.end});try{z.pl=z.pl.filter(q=>q!==p)}catch(e){}}}
   return {rows,T,X,df,her:rkOf(S)}});
  const surf={};for(const x of R.rows){surf[x.surf.replace(/ «.*/,"")]=(surf[x.surf.replace(/ «.*/,"")]||0)+1;ok(x.ok,`${x.surf} ${x.k} → ${x.v}: face Bạc ${x.shown.map(n=>"-"+n).join("/")} · jecon price (the tap) ${x.want}`)}
  console.log("surfaces:",JSON.stringify(surf));
  for(const x of R.T)ok(x.took===0||x.shown.includes(x.took),`tap «Giao cho người làm» ${x.k} → ${x.v}: took ${x.took} · face ${x.shown.join("/")}`);
- for(const x of R.X)ok(x.twin?x.took===0:(x.took===0||x.took===x.face),`strike «${x.n.slice(0,44)}» ${x.k} → ${x.v}: Bạc taken at the strike ${x.took} · face «khi ra tay» ${x.face}${x.twin?" (twin: must be 0)":""} · ${x.end}`);
+ for(const x of R.X)ok(x.twin?x.took===x.payW:(x.took===0||x.took===x.now+x.payW||x.took===x.payW),`strike «${x.n.slice(0,44)}» ${x.k} → ${x.v}: Bạc taken at the strike ${x.took} · face «khi ra tay» ${x.face} (price now ${x.now}) + «chỉ khi …» ${x.payW}${x.twin?" (twin: no act price)":""} · ${x.end}`);
  ok(R.X.filter(x=>x.took>0).length>=3,`route strikes that paid: ${R.X.filter(x=>x.took>0).length} of ${R.X.length}`);
  ok(Object.keys(surf).length>=4,`surfaces reached ${Object.keys(surf).length}`);ok(R.T.length>=12,`taps ${R.T.length} (took>0: ${R.T.filter(x=>x.took>0).length})`);
  ok(!perr.length,`page errors ${perr.length}${perr.length?": "+perr.slice(0,3).join(" | "):""}`);
