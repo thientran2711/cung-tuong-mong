@@ -184,3 +184,7 @@ COOP.on("error",m=>{if(m&&m.code==="thinend"){lg(["thinend",m.week]);}});
    her store travels as a patch) runs the same trim on HER person only — never a world person (no capSweep: outside CW.gWk that sweeps rivals). */
 TH.ctxOut.push(seat=>{try{if(!CW.on||seat===CW.seat||!S||S.dead||!(TH.dOn&&TH.dOn()))return;if(typeof capTrim==="function")capTrim(S)}catch(e){console.error("thin capTrim",e)}});
 }catch(e){console.error("jcoopthing",e)}})();
+/* RANK-FILL backstop (B-COOP-THING-7, B-RV-10 REVIEW 3, law 11): the screen entries that read her rank (HUD rank chip, the kit frame plate kszRankName,
+   every render) never run on a person with no rank — whatever path built S (the room rebuild fromCanon fills it at the source; this is the net) */
+(function(){const C=window.COOPW;if(!C||!C.rankSure)return;for(const f of ["render","renderHUD","kitFrameLive3"]){const f0=window[f];if(typeof f0!=="function")continue;
+ const w=function(){C.rankSure();return f0.apply(this,arguments)};window[f]=w;try{if(f==="render")render=w;else if(f==="renderHUD")renderHUD=w;else kitFrameLive3=w}catch(e){}}})();

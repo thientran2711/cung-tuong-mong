@@ -189,6 +189,11 @@ function toCanon(){try{CW.hrSync&&CW.hrSync()}catch(e){console.error(e)}try{if(h
 /* ---------- canonical → local game ---------- */
 /* CW.inFC: inside fromCanon (the guest tripwire, dev/test/coop-thin-trip.js, counts only writes outside it); CW.afterFC: test hook */
 function fromCanon(C,opt){CW.inFC=(CW.inFC||0)+1;try{return fromCanon0(C,opt)}finally{CW.inFC--;if(CW.afterFC)try{CW.afterFC()}catch(e){}if(CW.cqBack)try{CW.cqBack()}catch(e){}/* r4: carried cards back once the room is past their week */}}
+/* RANK-FILL (B-COOP-THING-7, B-RV-10 REVIEW 3, law 11): a person is never put on screen without a rank. The room rebuild (fromCanon: her rebirth
+   hand-off show() / a pull / a reload) took S.rank from the blob as it came; a blob with no rank (thin-g swap 1, her new life right after «Chuyển kiếp»)
+   put S.rank undefined under the HUD + kit frame (rkName / kszRankName / rkOfFace / RANKS[S.rank] → TypeError, 5× on her phone). Every reader reads S.rank:
+   the ONE place that builds S from the room fills it — the blob's own top-level rank (myBlob P.rank), else her origin's starting rank (j2 start: rank:o.r) */
+function RANK_FILL(Pm){let r=Pm&&typeof Pm.rank==="number"?Pm.rank:null;if(r==null)try{r=(S.origin&&typeof S.origin.r==="number")?S.origin.r:0}catch(e){r=0}CW.rankFill=(CW.rankFill|0)+1;T("rank fill "+r);return Math.max(0,Math.min(7,Math.round(r)))}
 function fromCanon0(C,opt){opt=opt||{};const mp=me(),Pm=C.P&&C.P[CW.seat];if(!Pm)return false;
  const sS=J(Pm.S);Object.assign(sS,J(C.W.S||{}));joinP(sS,Pm.S);if(sS.emp)sS.emp.known=Pm.S.empKnown||{};delete sS.empKnown;delete sS.cnews;
  const R=J(C.W.R||[]).map(r=>{r.rl=r.rl||{};r.ro=r.ro||{};r.gp=r.gp||{};r.ep=r.ep||{};
@@ -210,7 +215,7 @@ function fromCanon0(C,opt){opt=opt||{};const mp=me(),Pm=C.P&&C.P[CW.seat];if(!Pm
  try{CW.emoReplay&&CW.emoReplay(C)}catch(e){console.error("emoReplay",e)}
  /* guard enums/levels that a numeric merge could push out of range */
  const ci=(v,a,b)=>typeof v==="number"?Math.max(a,Math.min(b,Math.round(v))):v;
- if(S.emp)S.emp.mood=ci(S.emp.mood,0,3);S.rank=ci(S.rank,0,7);S.tuan=ci(S.tuan,0,2);S.month=ci(S.month,1,12);S.buoi=ci(S.buoi||0,0,LASTB());
+ if(S.emp)S.emp.mood=ci(S.emp.mood,0,3);S.rank=typeof S.rank==="number"?ci(S.rank,0,7):RANK_FILL(Pm);S.tuan=ci(S.tuan,0,2);S.month=ci(S.month,1,12);S.buoi=ci(S.buoi||0,0,LASTB());
  for(const v of rivals){v.rank=ci(v.rank,0,7);try{ap(v,{})}catch(e){}}
  if(friendSrv(fP))placeFriend(fP);CW.life=Pm.life||0;try{CW.hrApply&&CW.hrApply()}catch(e){console.error(e)}
  /* coop-pool-face: her own identity is never a face the room's world gives someone, nor the friend's (j66 pidRoomFix moves HER) */
@@ -1024,6 +1029,7 @@ function onState(m){T("state");if(!CW.on||!m.state)return;const C=m.state;
    pushModal({t:home?"Hảo hữu chọn thân phận":"Hảo hữu vào cung",h:`<p>Hảo hữu ngươi ${old?"đã đầu thai, ":"đã chọn xong thân phận, "}${home?"nay còn ở nhà cha chờ kỳ tuyển tú, chưa vào cung":"nay ở trong cung"+(friendSrv(P)?", làm cung nữ":", phong "+esc(RANKS[P.rank]?RANKS[P.rank].n:""))}. Mặt mũi, tên tuổi kiếp này ra sao, phải gặp mới biết.</p>`+(home?`<p class="past">Qua kỳ tuyển tú, nàng sẽ vào cung; khi ấy hai người mới gặp được nhau.</p>`:`<p class="past">Muốn gặp nhau: hai người cùng đến một nơi trên Dư đồ trong cùng một buổi, rồi chạm vào người kia và chọn Chào hỏi.</p>`)})}
   showModal();render()}}
 function newLife(){CW.inLife=true;CW.newLife=true;try{start()}catch(e){console.error(e)}}
+CW.rankSure=function(){try{if(CW.on&&!CW.ctx&&S&&typeof S.rank!=="number")S.rank=RANK_FILL(null)}catch(e){}};/* RANK-FILL backstop: the screen entries (jcoopthing wraps render / renderHUD / kitFrameLive3) */
 function begin(d){T("begin");CW.on=true;
  /* robot-coop-fix-4 (week-end stuck family, law 11): the night gate (nrdy/ngo/ngoW/nfr/nforce) and thin E's asks (E.mine/hr/forced) are keyed by
     week / week:buổi only — a NEW room (left one room, opened or joined another without a reload) starts at week 0 again, so the old room's
