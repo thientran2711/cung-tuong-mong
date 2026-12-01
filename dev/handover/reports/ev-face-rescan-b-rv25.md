@@ -58,3 +58,32 @@ The thiện cảm number on the face is the real one (−BAL.ag.know.tm.oan = �
 
 ## Verdict
 **FAIL 2 review/ev-face-rescan-b f7a401f2.** The relation-token dry run, j70thr, condemnedmaid and the risk-piece mechanism are right and gated (rel-tok-dry LIVE FAIL 7 → PASS; mat-risk gate bites my mutation; merged scan ALL PASS 22; one-core, oldsave 16/16). It fails on (1) the master's real oán rise missing from the face and the after-tap line, and (2) the same tell reaction unmarked on «Cài tai mắt» / «Mua chuộc». Re-review: the probe tap (oán on face + log) + the mat-risk gate with «oán» + the two extra faces; land together with be480ae9 (FACE_FAIL keep both).
+
+---
+# RV-D-25 r2 — DELTA review/ev-face-rescan-b 20feca88 (EV-FACE-B-FIX; one chain: f7a401f2 + rv23 be480ae9 merge a48a072e + e80ecd9d + 20feca88) — FAIL 2
+PRIORITY #1 CHECK: OD law 3 / 6 / 11, OD L2677–2690 | main LIVE 269f21d2 (branch merges onto it **clean**, `merge-tree`) | review/ev-face-rescan-b 20feca88 + §EV-FACE-B-FIX in reports/ev-face-num.md | claims: FOREMAN_D_STATUS (EV-FACE-B-FIX).
+KIT CHECK: no kit code (jk* / j19 / j63 untouched); the pieces are option text read by kitParse / kitHint; kit-std-scan REPORT_ONLY Fold + iPad **0 (PASS)** = LIVE 0.
+
+## r1 items
+| r1 item | now | evidence |
+|---|---|---|
+| FAIL 1 master's oán missing (face + after-line) | **FIXED** | spyLearn records the real thiện cảm + oán (SPY_LAST); tellMarks = one face piece «chủ ấy thiện cảm −6, oán ngươi +4 đến +11» (pvOan, the master's nết range). My real taps (vulan «Mượn lễ», tell forced): **Fold** face Mất «… thiện cảm −, oán +» → tap −6 / +8, −6 / +6, −6 / +8, log «(X → ngươi: thiện cảm -6, oán +8)» each time; **iPad** face «… thiện cảm −−, oán ++» → tap −6 / +6, log names both. Looked at both shots: kit card intact. |
+| FAIL 2 same tell unmarked on Cài tai mắt / Mua chuộc | **FIXED** (+ j15 / j10 Mua chuộc, j7 Thử lòng trước, j70 «Mua cung nữ», Dọa tố tmRefuse road) | tell-face.js R1–R4, R6 runtime + source check of 12 face / after sites |
+| N1 gossipTea never drawn | fixed | scan now draws 16 Fold cards (gossipTea included) |
+
+## Gates (offline build CTM_IMG_BASE="", pictures stubbed)
+- tell-face.js: branch PASS 8 of 10 runs (see FAIL 2); **LIVE 269f21d2 (committed index.html) FAIL 22**; **my mutation** (tellMarks without the oán push, mut.html) **FAIL 10** — gate bites.
+- ev-face-num-scan 16 units EXTRA=1 FACE=1 fold,ipadAir, default FACE_FAIL `…,sign,acc-hidden,mat-risk` (mat-risk now also needs «oán»): **ALL PASS 22** (Fold 63 taps / 16 cards, iPad 125 / 32).
+- one-core-guard PASS (fails 0, inline 2620 ≤ 3592) · oldsave-r1 (LIVE save → branch) **16 / 16** · kit-std 0 · 0 file deletions (vs 705128c6: 20 files +224 / −42) · 0 page errors.
+
+## FAIL items
+1. **Law 6 / law 3: the j15 «Dọa tố đối thực» face still promises a tell that never happens on the default road.** The fixer is right that, with the servants' own choice on (p3CnvOn), nobody tells the master about HER (jagacts3 threatServ → cnvBlackOpts «Nghe lời» / «Mặc kệ»), so doaTellX gives "" — and it IS on by default (my page: p3On true, stf2On true, p3CnvOn(servant) true, doaTellX ""). But j15 builds the face as `hỏng: ${s.name} không chịu, có thể bẩm lại với chủ${doaTellX(s)}`: the words «có thể bẩm lại với chủ» stay, unmarked, on every default game. j10's list does it right (the clause only when doaTellX is non-empty). Fix: the same guard in j15, and on the «black» road name what really can follow («Mặc kệ»: nàng không nói / hỏng: chủ nàng biết chuyện đối thực của nàng — the servant's loss, not hers). tell-face R3 checks this site by source only — add a runtime R3a (black road) face check.
+2. **The new forced gate is flaky: tell-face R4 «Mua chuộc» fails 2 runs of 10** (my runs: «real oán +9 inside the face's oán +8…+8», «real oán +7 inside +6…+6»; every other road PASS every run). The face number (pvOan preview of the master's +8) is 1 below the real rise on this road some of the time; on the stf2 road the tap runs cnvBribeAff, evA (chứng cứ) and affAdd(−rel) before oanAdd, so a wrapper on oanAdd (nết / feeling step) sees a different state than the preview did. The drawn face shows only marks («oán +»), so the player sees the same band, but a forced gate that fails 20 % will stop every lander. Fix: preview the oán at the state the tap reaches it (a dry run of the whole tell, as affPreviewRun / PVQUY-POST), or make R4 compare in the band the face shows (OD L2677 marks); prove 10 clean runs.
+
+## Notes
+- N1: R5 j7 «Thử lòng trước» is source-checked only (no runtime road in tell-face output).
+- N2: the worker's «LIVE FAIL 34» was on another base; on LIVE 269f21d2 it is 22 — still bites.
+- Scratch only (/home/user/wt/rv25b-out), deleted; nothing in git / CDN.
+
+## Verdict r2
+**FAIL 2 review/ev-face-rescan-b 20feca88.** r1 FAIL 1 and 2 are fixed and proven by real taps (face = tap = log on Fold + iPad) and by gates that bite LIVE and my mutation. Left: (1) j15 Dọa tố words on the default road (law 6), (2) tell-face R4 flake. Re-review = j15 face on a default game + tell-face 10× clean.
