@@ -69,3 +69,52 @@ Shots (scratch, not in git, CDN not used): Fold 755x1000 + iPad 1180x820 of the 
 2. Find the Bạc +15 on 2-khắc acts (probe: S.bac setter stack during the act tap; scenario cao of act-audit).
 3. After K-HINT-CUT / K-MARK-NBSP / K-MARK-KCARD land: re-run `STUB_CDN=1 FACE=1 DLGS_STEP=6 node dev/test/ev-face-num-scan.js <out> fold` then ipadAir, and act-audit + act-face-sum.py.
 ctx ~55 % (finish: push + report).
+
+---
+# EV-FACE-NUM-3 (successor, session_01964izDTS1JnRCWWWLz5Bed) — review/ev-face-num-b 88db360c (from e369c40c; review/ev-face-num untouched)
+PRIORITY #1 CHECK: OD law 3 + OD L2677–2678 (Tốn exact; Được/Mất marks; numbers only in result card + Sổ ghi) + law 4 | main 482f9c25 (LIVE since 63dbf936; not merged here) | review/ev-face-num e369c40c (RV-D-16) — reused j3 optWeak / kitOff / jnolock net, ev-face-num-scan.js, act-audit.js, act-face-sum.py, suc-gate.js shape | claims EV-FACE-NUM / -2 rows + this row.
+KIT CHECK: reuses kitOff (+ data-kneed reason chip), kitWhySuc, jnolock «Lui» net, kitParse / kaRows marks (read only). No kit code edited (law 9); 1 new KIT REQUEST (K-TON-REL).
+
+## OPEN list worked (whole family each)
+| item | finding (root cause) | fix | before (e369c40c) | after (branch) |
+|---|---|---|---|---|
+| (a) rd:cnv_mat#6 «Giờ Tuất đến rừng mai» Sủng +10 | NOT a face fault: a maid's «Hoàng thượng để ý» (S.nt) IS her Sủng (jagmaid ONE FACT §3.4: S.nt is a getter alias of S.sung while she is a maid); the face says «Thành Hoàng thượng để ý +++» | scan reads «Hoàng thượng để ý» as Sủng when the alias is on (whole family: every maid road with w:{nt}) | missing 1 | 0 |
+| (b) rd Thái hậu losses (ch_co#4, rc-ch-o07, rc-ch-o13, rc-nc-o08) | data is right: the option's BAL c holds th −3..−9 and dilLine prints «Tốn Thái hậu → ta: thiện cảm 7»; the KIT hide-out pass (jk2b kitHideOut, kit-ton-row-2) drops a liking price from Tốn and leaves «Tốn: không» | **KIT REQUEST K-TON-REL** (B keeper) — no data change | missing 4 | 4 (waits on kit) |
+| (b) rd:dtq_ngua#4 Hoàng hậu −12/−4 | not reproduced in 3 re-runs (PROBE_K=hh shows no S.hh write in the tap); a world event in the same tap (the face-scan forces only the first roll) | none (noise) | missing 2 | not reproduced |
+| (b′) road helper (RDHP «Nhờ …» options) | the helper's REFUSAL takes BAL.road.hp.noC (Sức −3) and SABOTAGE takes BAL.road.hp.sab.duc (Đức −3); the card showed only the willingness word | jroad PEND.j67 wrapper adds a «kèm» piece «bị từ chối thì Sức -3 · bị phá ngầm thì Đức -3» from BAL (fmt) to every tagged option (whole RDHP family, ~200 options) → face «Mất Sức −, Đức −» | rd:tt_oan#6 missing Sức −3 / Đức −3 | 0 |
+| (c) hidden Bạc +15 on 2-khắc acts (Thỉnh an Thái hậu / Hoàng hậu, Hối lộ KSP «paid 15», Phát bạc «paid 20») | stack probe: the act's walk to the place (goTo → jtq14 note «go») finishes a CHAPTER QUEST «Việc ma ma dặn» → apply({bac: BAL.st14.q.bac}) = +15, its own log «Xong việc «…» … Bạc +15» + result row «Được Bạc +15» — the quest's reward, not the act's | act-audit counts it (q14.bac, from the jtq14 log line); act-face-sum takes it off the Bạc delta | missing 2 + ton-paid 2 | 0 (act-audit cao Fold: ton-paid 0 · missing 1) |
+| (d) costs above held in Tai mắt / Sủng / Danh (FOREMAN D: gate them) — family = every stat the core clamps at 0 | j1 apply clamps sung/danh/duc/tamco/tai/sac at 0 and Tai mắt is a real list: «Tốn Danh 2» at Danh 0 took 0 | j3 optWeak now returns the first short stat of OPT_WEAK_K (suc, mat, sung, danh, duc, tamco, tai, sac; Sủng in its real sgReal size); greyed with kitOff + reason «thiếu n danh (cần n, có m)» (Sức keeps kit kitWhySuc); chooseM + co-op thin guard refuse; jnolock «Lui» on an all-short card. New test dev/test/stat-gate.js (8 stats × 6 checks) | stat-gate on e369c40c: FAIL 28 (MUTATION) | stat-gate PASS 49/49; suc-gate PASS 7/7 |
+| (e) rd:tm96a#arc (Thanh mai trúc mã arcs tm96a/b/c) Sức/Đức/Tài +2..3 with «Được: không» | j96 PEND.j67 wrapper wiped every tm96 line to «tốn: …» only (old «choices show only their cost» line — overwritten by law 3 + OD L2678) | keep the j67 line (Tốn exact + Được/Mất marks); the arc's hidden heart / tình / suspicion numbers (adj96) stay off the card; rare choice keeps its own line | missing 4 | 0 |
+| (e) j92 wdframe «Bị vu trộm đồ» (same «only their cost» family) | «Nhận lỗi, xin khoan hồng» takes Danh −5 sure, the two clearing roads take Danh −10 · Sủng −5 on failure — none on the face | lines name Thành «minh oan» / Bại «Danh −−− · Sủng −− · mang tội ăn trộm, bị phạt» / Kèm «trả lại đồ · Danh −−» from BAL.eff.j92 (fmt) | hidden | named |
+| (e) remaining | «Bắt mạch» door Sức −5: act-audit reads no rows of that tiered door card (reader limit; the door rows belong to D-CHAIN door work) — OPEN. «Cài tai mắt · nặng» Hoàng hậu −9 on success: act-audit forces EVERY roll, a world roll moved it (tmTake touches no S.hh) — not reproduced in the face probe, OPEN/noise. raw-out «Sủng +2/+3/+4» on Giả bệnh / Múa / Giả mang thai = K-MARK-NBSP / K-MARK-KCARD (B). jkc (pre-palace) kcO events still show cost + hint words (KCH) — not scanned by the DLGS families, OPEN. | — | — | — |
+
+## Full face scan (DLGS_STEP=6, branch 88db360c)
+| run | taps | ton-nonum | raw-out | ton-paid | missing | sign |
+|---|---|---|---|---|---|---|
+| before: Fold full STEP 6 on 2c761e2a (EV-FACE-NUM-2 table) | — | 0 | 0 | 41 | 71 | 2 |
+| before: Fold, e369c40c, the 46 flagged cards (EV-FACE-NUM-2) | — | 0 | 0 | 4 | 18 | 0 |
+| branch Fold full STEP 6 (307 cards) | 1207 | 0 | 0 | 7 | 16 | 0 |
+| branch iPad 1180x820 full STEP 6 (308 cards; first iPad full run) | 1207 | 0 | 0 | 6 | 20 | 0 |
+| branch, the 21 flagged cards re-run after the scan skips roads greyed by the new cost gate (the 7/6 ton-paid were all refused taps on greyed roads: «Tốn Tai mắt 1» at Tai mắt 0, «Đức 6 … Tai mắt −») — Fold | 90 | 0 | 0 | **0** | 10 | 0 |
+| same — iPad | 90 | 0 | 0 | **0** | 8 | 0 |
+
+Remaining missing (all named, none data-typed): Thái hậu thiện cảm price dropped by the kit hide-out pass ×4 cards (ch_co#4, rc-ch-o07, rc-ch-o13, rc-nc-o08) → **K-TON-REL**; j7 guardrumour Danh −6 / Hoàng hậu −10 → K-HINT-CUT (open); rd options whose Thành is «Tai mắt: ngỏ lời n người» (bd_tuc#10, muoi_hoi#4, nc_tuc#7, ch_bi#10, td_ke#5) move Hoàng hậu thiện cảm in some runs only — the approached servant may refuse and report to a mistress (jagknow tmNo «bẩm lại với chủ»), a person reaction not on the face → OPEN (needs a «người ấy có thể mách chủ» piece from the Tai mắt engine, next worker); j72 tin_doi «Nhận lời» Tai mắt +1 → OPEN.
+act-audit cao Fold (branch build before the F1 fold): 452 tapped runs · ton-nonum 0 · raw-out 6 (K-MARK-NBSP / K-MARK-KCARD) · **ton-paid 0** (was 5) · **missing 1** (was 9; left: «Bắt mạch» tier door, reader limit) — the Cài tai mắt Hoàng hậu −9 did not come back (noise of the force-every-roll audit).
+
+## Gates
+- one-core-guard PASS (fails 0) · oldsave-r1 (e369c40c build → branch, 755x1000 / 1180x820 / 1366x1024) RESULT 16/16 · kit-std REPORT_ONLY Fold + iPad: branch 16 (X06 12, X08 4) = e369c40c 16; a 2nd branch run caught one X19 (a ksfl «Hoàng hậu → ta: thiện cảm +1» stat-fly over a random ring result on iPad, untouched code) → 17, flaky · 0 file deletions · index.html NOT committed (offline build, empty CDN base) → rebuild on merge.
+- MUTATION: stat-gate.js on the e369c40c build FAILS 28 (only Sức gated there); the face scan on e369c40c for rd:cnv_mat#6 / tm96a#arc / tt_oan#6 → missing 5, branch → 0.
+- Real taps / look (scratch, not in git, CDN stubbed → card pictures blank): Fold 755x1000 + iPad 1180x820 of rd:tm96a#arc (cards now «Được Sức + / Đức + / Tài +»), rd:tt_oan#6 («Nhờ cha lo» Mất «Sức −, Đức −»), and the same card at Danh 0 («Nhờ cha lo» Tốn Danh 2 greyed). Looked 3×. (Fold shot: the day banner «Ngày 1» sat over the card row for a moment; HUD on Fold stale — the test sets the stat after the HUD draw.)
+
+## FOREMAN add-ons folded in (listed separately for the delta reviewer)
+- **RV-D-16 F1** (reports/ev-face-num-rv16.md, jagacts3.js:27): «Cài tai mắt · nặng» Bại now «Danh ${balSg(X.l.danh)}, không mất bạc; …» → face «BẠI Danh −−» (kit lv-0 keeps the first failure piece) — commit 7b903f22. Same family scanned (grep of every thành/bại/hỏng/kèm clause opening with a no-loss phrase before a real loss): j10 «Cài người vào cung …» Bại «nàng nắm n chứng cứ, không mất bạc», jsrvroad bạc road Bại «<tên> thiện cảm -n, không mất bạc»; jffav «hỏng: không mất gì, được khen lễ độ» is a gain (kept).
+- **LIVE 63dbf936** merged by reusing RV-D-16's merge review/ev-face-num-rv16 70fe0307 (KIT_REQUESTS union; my K-TON-REL row kept) — commit 88db360c; LIVE is an ancestor, 0 deletions vs e369c40c. Gates re-run on the merged build: stat-gate PASS, suc-gate PASS, one-core PASS, oldsave 16/16, kit-std 16.
+
+## KIT REQUESTS (FOR FOREMAN B keeper)
+K-TON-REL (new, dev/kit/KIT_REQUESTS.md); still open from before: K-HINT-CUT, K-NAMED-REL-MARK, K-MARK-NBSP, K-MARK-KCARD.
+
+## HANDOVER (next)
+1. After K-TON-REL / K-HINT-CUT / K-MARK-NBSP / K-MARK-KCARD land: re-run `STUB_CDN=1 FACE=1 DLGS_STEP=6 node dev/test/ev-face-num-scan.js <out> fold` then ipadAir, and act-audit cao + act-face-sum.py.
+2. OPEN: Bắt mạch door rows (act-audit reader), jkc kcO cost-only events, ev3 «>3 choices» FAIL lines in this scan come from EV-CHOICE3's bạc-twin fold (not this unit).
+3. Tools: PROBE_K=<stat> (stack of every write of that stat during a face tap), PROBE=2 (option j67 / x / fx / dilLine), SHOT=1 SHOT_SET=k=v.
+ctx ~58 % (finish: push + report)
