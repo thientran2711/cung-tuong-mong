@@ -46,7 +46,7 @@ const SETUP=()=>{window.__U5={};const U=window.__U5;
     const f2=U.face();ok(!f2||f2.lock,`A1: after the test is held the card is no longer playable (${f2?"locked «"+f2.t+"»":"not on the cards"})`)}catch(e){ok(false,"A1 "+e.stack)}
    /* ---- A2: set INSIDE monthTick, a season month (the rtMonth frame spot; the season draw runs after it) ---- */
    try{U.life();BAL.cva.src.doi_bat=100;deal();const k=U.kid(S,"Thử nhi Hai");const w=U.acc();S.tuan=2;while((S.turn+1)%BAL.cd.season!==0)S.turn++;
-    const m0=rtMonth;let fired=0;rtMonth=function(){const ev=m0.apply(this,arguments);if(!fired){fired=1;rtNgSet(k,w.id,false)}return ev};let sea=0;const d0=cdDraw;cdDraw=function(P){if(P===S)sea=1;return d0.apply(this,arguments)};
+    const m0=rtMonth;let fired=0;rtMonth=function(){const ev=m0.apply(this,arguments);if(!fired){fired=1;U.force(()=>rtNgSet(k,w.id,false))/* RV-E2-54: the door roll forced won (src 100 is capped at BAL.odds.hi 85 → 15 % of runs drew no card: test flake) */}return ev};let sea=0;const d0=cdDraw;cdDraw=function(P){if(P===S)sea=1;return d0.apply(this,arguments)};
     try{U.run(()=>!!fired,80)}finally{rtMonth=m0;cdDraw=d0}const N=S.rt.ng,t=cvTokOf(S,"doi_bat"),f=U.face();
     ok(fired&&sea&&N&&!N.held,`A2: test set inside monthTick (rtMonth) in a season month, the season draw ran (${sea}), not held yet (now wk ${wk()}, at ${N&&N.at})`);
     ok(t&&t.at==="hand"&&f&&!f.lock,`A2: the season draw kept it in HER HAND (${t&&t.at}); the deal after monthTick carries it OPEN`);
