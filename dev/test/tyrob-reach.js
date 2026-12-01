@@ -1,6 +1,6 @@
 /* tyrob-reach (dress-fix-df; MAIN 177 + RV-163F law-1 gap: with ACT-MOVE «Giật y phục» was in no BAL.df list / door → she could not reach it)
    node dev/test/tyrob-reach.js [dev/index.html] [shotdir]
-   Design (act-move OD 27/11 ~00:32–00:54Z + door-onetap ~01:12Z): «Giật y phục» = a remote «sai người» way → BAL.df.either (her pop-up AND her palace),
+   Design (act-move OD 27/11 + door-onetap ~01:12Z; REACH 29/11 overwrite): «Giật y phục» = GẦN (her pop-up where she is; «Sai cung nữ thân tín giật y phục» = QUA NGƯỜI),
    member of door P10 «Lấy của»; its tier is READ from BAL.charge (deed uh, like «Lấy đồ»; split-merge P3). P10 is a HARM tier door: the tier button runs ONE member of that tier, equal chance among its real outcomes
    (seeded per target + buổi + door). Robot, Fold 755x1000 + iPad 1180x820, real taps: at the consort's palace (her pop-up or chest) and where she is,
    tap «Lấy của · <tier>» (new seed each try) until the game picks «Giật y phục» (ONE.last), let the sent servant come back (ptime), and check the result:
@@ -15,10 +15,11 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
   await p.evaluate(()=>{for(let n=0;n<10;n++){localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;if(!(typeof isSrv==="function"&&isSrv()))break}});await p.waitForTimeout(7000);
   await p.evaluate(()=>{try{kmReset()}catch(e){}document.querySelectorAll('.kmov,#kmrew,#kroul').forEach(e=>e.parentNode&&e.parentNode.removeChild(e));Q.splice(0);try{closeModal()}catch(e){}
    window.__pin=[window.aRoll,window.caught];window.aRoll=()=>true;window.caught=()=>""});
-  const lists=await p.evaluate(()=>({either:BAL.df.either.includes("tyrob"),door:(DOOR.T.find(r=>r.k==="P10")||{acts:{a:[]}}).acts.a.includes("tyrob"),tier:(DOOR.T.find(r=>r.k==="P10")||{tiers:{}}).tiers["a:tyrob"]}));
+  const lists=await p.evaluate(()=>({either:BAL.df.person.includes("tyrob")&&reachOf("tyrob")==="gan"&&reachOf("tyrobl")==="qua",/* REACH 29/11 (owner ~20:15Z, BAL.reach): «Giật y phục» by herself = GẦN (face to face); «Sai cung nữ thân tín giật y phục» = QUA NGƯỜI */door:(DOOR.T.find(r=>r.k==="P10")||{acts:{a:[]}}).acts.a.includes("tyrob"),tier:(DOOR.T.find(r=>r.k==="P10")||{tiers:{}}).tiers["a:tyrob"]}));
   const fam=await p.evaluate(()=>(DOOR.T.find(r=>r.k==="P10")||{tiers:{}}).tiers["a:laydo"]);const TIER=lists.tier;
-  ok(lists.either&&lists.door&&!!TIER&&TIER===fam,`${tag}: «Giật y phục» bound — BAL.df.either + door P10 «Lấy của», tier read from BAL.charge (= «Lấy đồ» family: ${fam})`,Object.assign({fam},lists));
-  for(const where of ['palace']){let done=false;for(let att=0;att<3&&!done;att++){/* a real refusal (her maid kneels and refuses, someone saw) is a true outcome: try again */
+  ok(lists.either&&lists.door&&!!TIER&&TIER===fam,`${tag}: «Giật y phục» bound — BAL.reach GẦN (tyrobl QUA) + door P10 «Lấy của», tier read from BAL.charge (= «Lấy đồ» family: ${fam})`,Object.assign({fam},lists));
+  /* REACH 29/11 (owner ~20:15Z, BAL.reach): «Giật y phục» by herself is GẦN (face to face only) — the palace leg is retired (canon overwrite); the face-to-face leg below stays */
+  for(const where of []){let done=false;for(let att=0;att<3&&!done;att++){/* a real refusal (her maid kneels and refuses, someone saw) is a true outcome: try again */
    let got=null,tries=0,seen={};
    for(;tries<40&&!got;tries++){
     const st=await p.evaluate(([w,t,TIER])=>{Q.splice(0);try{document.getElementById('modal').hidden=true}catch(e){}try{const Z=ptZ();Z.splice(0)}catch(e){}
