@@ -46,3 +46,6 @@ Static scans (0 other hits): every `img/…` literal in dev/build/j*.js vs the C
 Not run: co-op room tests (coop-room-faces), the full test suite, a real iPhone. Shots live only in the worker scratchpad (never in git, OD:L203).
 
 ~100 % xong / ~100 % chơi được for B8 + N (B22 = ruling needed).
+
+## ART NEED → Foreman C (B22, routed by F c3 to MAIN 220)
+Dress figure is picked by phẩm only. Same-phẩm dresses of different colour share ONE figure file: y_hoanho «Áo lụa thêu hoa nhỏ» (hồng, P1) and y_saxanh «Váy sa xanh ngọc» (xanh, P1) both give fig-consort-<id>-t1-a<age>.webp (e.g. fig-consort-c31-t1-a18.webp in the probe); same for P2 y_maimai/y_vanthuy, P3 y_lan/y_tramnep. Need: per-colour variants of the tier figures, OR an owner ruling «figure = phẩm, colour only on the item picture». No code change made (F draws nothing).
