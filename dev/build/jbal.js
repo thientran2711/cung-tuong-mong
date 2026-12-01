@@ -19,7 +19,7 @@ const BAL={entryToastMs:5000,/* owner 18/11 ~03:4xZ: ms the place-entry line sta
  /* MARKS (owner OD 26/11 ~21:55Z + ~22:00Z, canon overwrite of «Danh +8»): ONE table for every CHOICE surface (button, plaque, card, flip back, option row, Tốn / Được / Mất cells, hint row).
     cut = the size of a change relative to its stat's scale: an amount ≤ max(1, ⌊big × lo⌋) = ONE mark, ≥ big × hi = THREE marks, between = TWO; big = the usual size of one change (group keys of KIT_HINT_MAG, jk2b);
     word = the marks of a size word in a static kit line without an amount. RULE BY ROW (owner 26/11 ~22:02Z): the TỐN row (what she pays to choose: Bạc, Sức, khắc, items) is always EXACT; ĐƯỢC / MẤT / KÈM rows are marks for every stat incl. Bạc and Sức. Exact numbers elsewhere live only in the result card + Sổ ghi. One formatter (jk2b markTxt) calls this table. */
- mark:{cut:{lo:.25,hi:1.5,big:{hon:10,hoi:40,rel:10,uu:3,sung:5,dan:4,bac:40,suc:10,cc:2},word:{nhe:1,vua:2,nang:3}},
+ mark:{cut:{lo:.25,hi:1.5,big:{hon:10,hoi:40,rel:10,uu:3,sung:5,dan:4,bac:40,suc:10,cc:2,art:2/* K-HINT-WINLOSS (c): an art step (addArt g, j72 trade +1) */},word:{nhe:1,vua:2,nang:3}},
   /* N8 K-MARK-SET: the band of a FLAT SET (kitMkCut(set), kitMarkSet(line,set)); talk = the talk set «noi» (TALK-MERGE): its shown regard rises nhẹ ≤3 · vừa ~6 · nặng ≥9
      → «+» · «++» · «+++» (lo .5 × 6 = 3, hi 1.5 × 6 = 9) */
   set:{talk:{lo:.5,hi:1.5,big:{rel:6}}}},
