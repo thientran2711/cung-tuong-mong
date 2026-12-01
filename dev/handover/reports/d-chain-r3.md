@@ -92,3 +92,42 @@ Merged LIVE 541d6edc (FF ok). LIVE then moved to 2f27bb49 (B lb1-8) and da09b0f4
 
 ## HANDOVER
 Worktree /home/user/wt/dchain4 (review/d-chain-r2, server :8790), LIVE copy /home/user/wt/dchain4base (541d6edc, :8791). Logs /home/user/wt/dchain4-out (mutA/mutB/base-*.log). Open: §5 merge (needs lc51-b on lb1-8), role-parity side-by-side, K-HINT-ROAD (B).
+
+---
+# D-CHAIN-5 — RV-D-9 FAIL 1 fix on review/d-chain-r2 (Foreman D c3; worker session_01964izGYcdQa4jHPFGaUBjD, successor of D-CHAIN-4)
+
+PRIORITY #1 CHECK: OD law 2 NO MULTI-STEP CHAINS (30/11 ~08:05Z) + L2732/L2733 + law 3/11 | main LIVE da09b0f4 (now 46c4d082) | review/d-chain-r2 eea9a056 → d768a312 | reports d-chain-r2-rv9.md (RV-D-9 FAIL 2), this file D-CHAIN-3/-4 | claims D-CHAIN-4 → D-CHAIN-5.
+KIT CHECK: reuses the kit option card (`button.ka` rows Tốn / Thành / Bại / Kèm + odds word), the kit hint face (kitHideOut reads the line's own Tốn pieces), the act «Cần» need list (kaTimeNeeds / data-kneed), the focus plaque. No new kit part, no CSS, no custom row/chip. K-HINT-ROAD NOT built (law 9).
+START_CTX ≈ 3 %.
+
+Commit **d768a312** (one commit on eea9a056). Built offline (assemble + build_site; assets.py 403 = expected). Deletions vs 541d6edc: only dev/test/kit-wear-row.js (allowed).
+
+## 1. RV-D-9 #1 — fixed (law 3 + 11)
+| # | fault | root cause | fix |
+|---|---|---|---|
+| a | Hậu cung CARD door «Hãm hại» → Hạ độc drew Tốn «2 khắc · 1 khắc · Đức 2» (tap took 1); kit row.ton summed khắc −3 | jdf `doorCardBtn` put the card button's need khắc (act-now «2 khắc») in front of a «tốn:» that already led with the plot's own `c.kh` (j70FaceLine) | doorCardBtn: a line whose «tốn:» already leads with «N khắc» keeps it, no second khắc |
+| b | the card button's «Cần» khắc / Bạc were a typed act-now need (`kaTimeNeeds(2, a.c.bac)`), ≠ what the tap takes (plot: c.kh; act now: doAct spends `harmK` = 1 when a servant is sent) — off-greying and the inserted khắc lied on every act of the card (law 11) | j63 rvGroups need wrapper | khắc = plot `c.kh` / else `harmK(v,k)`; Bạc = plot's paid-now price / else act price (no typed 2) |
+| c | «take» route: Tốn «Bạc 60» flat, condition only in Kèm (hidden on the hint face); refused → 0 paid | j70Ton added the take bạc to fx | Tốn piece now carries its condition: «Bạc -N khi người ấy nhận» (kit prints «Bạc 40 khi người ấy nhận»); Kèm note removed; DOOR.tonOf already skips a conditional piece (row.ton never counts it) |
+| d | focus view (RV-D-9 §4): doorFocus played the class-A on-figure game before a plot face's talk → j70Auto | jdoor doorFocus / jdf dfActs cls from act-now odds | `j70PlotOf(p,a)` → cls «C» (no game) in doorFocus and in the dfActs plaque; plaque Tốn = plot face Tốn (`j70TonL`), word = plot odds |
+Shared helpers (j70.js): `j70TonL(P)` (khắc · price · conditional take, ONE order for the line and the plaque), `j70PlotOf(p,a)`, `j70TakeTxt(P)`.
+
+## 2. Tests (Fold 755x1000 + iPad 1180x820)
+- **d-chain plottap** now runs BOTH door kinds (`DC_DOOR=person,card`): CARD door = the consort card door button path (mkP("door",{r,k:"P7"}) → pushDil, rows DOOR.rowsJ2 → doorCardBtn), real mouse taps. New checks: ONE khắc piece on the drawn Tốn; take route says «Bạc N khi người ấy nhận», no flat Bạc; paid Bạc = 0 or N. Harness: exact «Hạ độc» row (not «Hạ độc dần»); a tap that lands while the card slides is re-tapped (≤3, only when nothing happened). Watchdog 480 → 1200 s.
+  - **eea9a056: card door FAIL 4/8** (Tốn «2 khắc · 1 khắc · Bạc 40 · Đức 2», take flat «Bạc 40/60»). **d768a312: plottap ALL PASS 12/12**; full d-chain **ALL PASS 33/33**.
+- **d-chain-plot-scan** (10 own-plot acts × 4 targets × 4): new column «door rows» = the DRAWN card-door row (doorCardAll → rowsJ2) + in-person door row (PEND.door) per plot face: ONE khắc = c.kh, row.ton.khac = −c.kh, take route conditional; new path `SCAN_VIA=focus` (doorFocus with stubbed F/dfPlay: a plot face plays no game and starts the plot).
+  - **eea9a056: SCAN FAIL 158** (auto+talk: card «2 khắc, 1 khắc» / «2 khắc, 2 khắc» rowTon khắc −3/−4, take flat) · **focus SCAN FAIL 56** (game played 16). **d768a312: SCAN PASS 0** (auto + talk, 4 reps; focus 2 reps).
+- one-core guard / bind / khac / text / text-rule: **PASS** (5/5).
+- kit-std-scan REPORT_ONLY Fold + iPad: **16 = LIVE 16**.
+- dialog-fixed: **2 FAIL (#80 ×2) = the same 2 known on base/LIVE**.
+- quickcheck.js (old = LIVE 541d6edc index.html): **QUICKCHECK PASS · open 2547 ms · old save ok** · perf median new/live render 341/358, tab 653/606, buổi 2073/2469, tasks>200 55/47.
+
+## 3. Still OPEN
+1. **RV-D-9 #2 = K-HINT-ROAD (kit-blocked, law 9)**: drawn plot rows still read «Kèm: Thân thể −» for thuốc/bệnh/ốm routes. Not patched, no custom row. No «KIT READY K-HINT-ROAD» from B yet (FOREMAN_B_STATUS 01/12 ~02:00Z only the blocker relay). When B posts it: merge it, make plottap's drawn-row road check strict (today it checks the drawn road only when the row shows «Bày mưu»).
+2. **LIVE merge**: still gated on the 541d6edc base — LIVE da09b0f4/46c4d082 conflicts with the lc51-b kit files carried in the base (B restacking lc51-b, 62d8e597). Not resolved here (kit conflicts are B / LD-1); my delta (j63 / j70 / jdf / jdoor / 2 tests) re-applies at land. Note: j63 + jdf are also lc51-b-touched files — LD-1 should check those hunks at restack.
+3. role-parity side-by-side not run (no act added / removed).
+
+## HANDOVER
+Worktree /home/user/wt/dchain5 (d768a312, :8795), base /home/user/wt/dchain5base (eea9a056, :8796). Logs /home/user/wt/dchain5-out (base-plottap.log, base-scan.log, dchain-full.log, qc/, kitstd/). Commands: `DC_ONLY=plottap node dev/test/d-chain.js <url>`; `node dev/test/d-chain-plot-scan.js <url> 4` (SCAN_VIA=auto,talk,focus).
+
+SSK review/d-chain-r2 d768a312 (FAIL 1 fixed; FAIL 2 waits K-HINT-ROAD)
+~80% xong / ~70% chơi được
