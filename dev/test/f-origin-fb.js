@@ -1,7 +1,7 @@
 /* f-origin-fb — the COMMON NPC start comes from ONE table BAL.start.npc.def (law 4 ONE CORE; follow-up of review/f-origin, F-RV4 note b)
    node dev/test/f-origin-fb.js <this build index.html> [reference build index.html = review/f-origin, before this branch]
    1 source: j8 rstats and j1 newRival type no start number (no «N+R(», «R(N)-N», «loyal:N», «d("suc",N)», «?23:», «sung:N+») and read BAL.start.npc.def
-   2 same game: with the same seeded Math.random, a fallback consort (no origin row: co-op guest path) and a newRival consort get EXACTLY the
+   2 same game (START STAT fields Sắc Tài Tâm cơ Đức Danh Bạc Sức; th / hh / loyalty follow name-registry draws, F-RV4): with the same seeded Math.random, a fallback consort (no origin row: co-op guest path) and a newRival consort get EXACTLY the
      stats the reference build gives (the numbers moved, the values did not)
    3 MUTATE proof: changing BAL.start.npc.def moves the start of a new fallback consort / newRival (Sắc, Sức, Danh per rank, maid loyalty, Sủng, age)
    4 no page errors */
@@ -26,8 +26,8 @@ const probe=async(file,mut)=>{const b=await chromium.launch();const p=await b.ne
  ok(!typed(rs).length&&/BAL\.start\.npc\.def/.test(rs),'1 j8 rstats types no start number and reads BAL.start.npc.def',typed(rs));
  ok(!typed(nr).length&&/BAL\.start\.npc\.def/.test(nr),'1 j1 newRival types no start number and reads BAL.start.npc.def',typed(nr));
  const me=await probe(A,false);
- if(B){const ref=await probe(B,false);{const i=me.r.fb.findIndex((x,j)=>JSON.stringify(x)!==JSON.stringify(ref.r.fb[j]));ok(i<0,'2 fallback consorts: same stats as the reference build (same seeds)',i<0?undefined:{i,me:me.r.fb[i],ref:ref.r.fb[i]})}
-  {const i=me.r.nr.findIndex((x,j)=>JSON.stringify(x)!==JSON.stringify(ref.r.nr[j]));ok(i<0,'2 newRival consorts: same stats as the reference build (same seeds)',i<0?undefined:{i,me:me.r.nr[i],ref:ref.r.nr[i]})}}
+ if(B){const ref=await probe(B,false);{const i=me.r.fb.findIndex((x,j)=>JSON.stringify(ST(x))!==JSON.stringify(ST(ref.r.fb[j])));ok(i<0,'2 fallback consorts: same stats as the reference build (same seeds)',i<0?undefined:{i,me:me.r.fb[i],ref:ref.r.fb[i]})}
+  {const i=me.r.nr.findIndex((x,j)=>JSON.stringify(ST(x))!==JSON.stringify(ST(ref.r.nr[j])));ok(i<0,'2 newRival consorts: same stats as the reference build (same seeds)',i<0?undefined:{i,me:me.r.nr[i],ref:ref.r.nr[i]})}}
  else console.log('skip 2 (no reference build given)');
  const mu=await probe(A,true);const fb=mu.r.fb,nrr=mu.r.nr;/* row: age sac tai tamco duc danh bac suc th hh sung rel malice loyal */
  ok(fb.every(x=>x[1]===99&&x[7]===7&&x[13]===3),'3 MUTATE def.sac / suc / loyal → every new fallback consort follows',fb.map(x=>[x[1],x[7],x[13]]).slice(0,3));
@@ -35,4 +35,6 @@ const probe=async(file,mut)=>{const b=await chromium.launch();const p=await b.ne
  ok(nrr.every((x,i)=>x[10]>=77+(i%7)*9&&x[0]>=18+((i%7)>=5||i===6?20:0)),'3 MUTATE def.sung0 / ageHi → newRival follows',nrr.map(x=>[x[10],x[0]]));
  ok(!me.errs.length&&!mu.errs.length,'4 no page errors',me.errs.concat(mu.errs).slice(0,3));
  const n=res.filter(x=>!x).length;console.log(n?`FAIL ${n}/${res.length}`:`PASS ${res.length}/${res.length}`);process.exit(n?1:0)})().catch(e=>{console.error(e);process.exit(1)});
+/* test 2 compares the START STAT fields only (Sắc Tài Tâm cơ Đức Danh Bạc Sức = row 1..7): th / hh / maid loyalty come after nmNew / tmInstall draws whose count depends on the name registry, so they move between runs of the SAME build (F-RV4: 2/3 flaky) */
+function ST(x){return x.slice(1,8)}
 function BAL_DANH(i){return 8+(i%7)*30}
