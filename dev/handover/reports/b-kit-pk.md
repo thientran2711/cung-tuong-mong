@@ -27,3 +27,4 @@ Status: pushed c64d50b9 → KEEPER OK asked of keeper 14 → then B-QC-3 → «�
 
 ## RESTACK (01/12 ~18:55Z): review/kit-plaque-kem-u2 e8d803a9 = review/kit-hint-winloss-u2 b93a382a (union 38635d10 LAND READY + winloss, LIVE 66db13f1) + the same kit patch (c64d50b9 kept on review/kit-plaque-kem; force-push not allowed → new name). Re-run on e8d803a9: kit-plaque-kem ALL PASS Fold+iPad · kit-plaque-face ALL PASS · kit-plaque-confirm PASS · kit-hint-kem 691/691 ALL OK · kit-hint-road-nghi PASS · kit-tier-rows ALL PASS · kit-hint-winloss 125/125 · one-core PASS. KEEPER OK / qc / RV READY are for e8d803a9.
 ## JOB 4 DONE: ★ KIT READY FOR FOREMAN D — K-HINT-ROAD-NGHI posted (union 38635d10).
+Status 20:15Z: KEEPER OK keeper 14 on e8d803a9 → qc asked of B-QC-3.
