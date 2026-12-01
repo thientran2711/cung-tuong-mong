@@ -94,7 +94,10 @@ function cvPun(x,why,sev){const P=cvR(x)===S?S:cvR(x),r0=rkOf(P),c0=P.confined||
  const dm=P===S?Math.round(cvNow(S,"tam")-m0):0;if(dm&&CV_REC)CV_REC.push(["me","tam",dm,"pun"]);const T=dm?` (Tâm ${balSg(dm)})`:"";
  if(rkOf(P)<r0)return `${cvNm(P)} bị giáng xuống ${rkName(P)}${T}`;if((P.confined||0)>c0)return `${cvNm(P)} bị cấm túc ${P.confined} tháng${T}`;if((P.cutPay||0)>k0)return `${cvNm(P)} bị khất bổng ${P.cutPay} tháng${T}`;
  return (c0?`${cvNm(P)} vẫn đang cấm túc ${P.confined} tháng`:`${cvNm(P)} bị cảnh cáo`)+T}
-function cvPunSee(x,sev){const L=cvR(x)===S?", lòng buồn tủi":"";return (sev>=2?`${cvNm(x)} bị giáng hay cấm túc ${punishMonths(sev)} tháng`:sev>=1?`${cvNm(x)} bị cấm túc ${punishMonths(sev)} tháng`:`${cvNm(x)} bị khất bổng`)+L}
+function cvPunSee(x,sev){const L=cvR(x)===S?", lòng buồn tủi":"";const P=cvR(x)===S?S:cvR(x),m=punishMonths(sev),c=(P&&P.confined)||0;
+ /* j8 punish keeps the longer cấm túc (max): a doer already confined longer gets no more months — the face says so (law 3, shown = applied) */
+ const ct=sev>=1&&c>=m?`vẫn cấm túc ${c} tháng (không phạt thêm)`:`cấm túc ${m} tháng`;
+ const st=c>=m?`${cvNm(x)} ${ct}`:`${cvNm(x)} bị ${ct}`;return (sev>=2?(c>=m?`${cvNm(x)} bị giáng, hay ${ct}`:`${cvNm(x)} bị giáng hay ${ct}`):sev>=1?st:`${cvNm(x)} bị khất bổng`)+L}
 /* r2 (RV-E2-41 12, law 6b): every giver is a REAL person of the game, named — the nợ-ân person, a court officer of S.court (Tổng quản, Thái y,
    thái giám Nội vụ phủ: they live, age, have feelings, sit in «Người trong cung»), the head of a real house (trS), Hoàng thượng / Thái hậu / Hoàng hậu */
 function cvCourt(k){const c=S&&S.court&&S.court[k];return c&&c.name?c:null}
