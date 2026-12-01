@@ -56,3 +56,25 @@ Built the same merge with jss.js of 582871bf (= c6695fbf + LIVE + kit, WITHOUT F
 - Trial merge onto review/ld1-bundle-8 23ca7ea5 (LD-1 ready to push: j72.js, KIT_REQUESTS, CHANGE, ev-face-num-scan): **no conflicts**.
 - Looked at own shots 3× (scratch only, none in git): fold/ipadAir-{open,enemy,done,missed,none}.png, *-tap.png, *-tap-row.png across runs 1–3. Pictures blank/grey = CDN stub.
 Handover: none needed. ~94% xong / ~83% chơi được
+
+## RE-REVIEW (STORY-SPINE-G 5f3a1989) — VERDICT: **PASS e54785c0** (review/story-spine-c-rv24 = 5f3a1989 + merge LIVE 66db13f1 (clean) + RV test fix; FF of LIVE 66db13f1; 0 deletions; index.html/sw.js = LIVE's → lander rebuilds)
+PRIORITY #1 CHECK: OD 30/11 ~13:50Z (B) (Xin ân merge), law 2 | main LIVE 66db13f1 (lb1-25 kit-label-net: jk4/jstatfx/jkitpage) | review/story-spine-c-rv24 5f3a1989 | report §STORY-SPINE-G (story-spine-b.md).
+KIT CHECK: no kit part touched; the night set stays E2's kit hand (3 cards), the mission rides the data of «Xin ân · vừa».
+Delta: jss night2 hook seats the open «gia» mission's VỪA member on the option with tier «vừa» + «Xin ân · …» (no old-name lookup); no Vừa member or Bạc she cannot pay → E2's set unchanged; emtap PICK=nặng ⇒ FULL=1; new story-spine-nighttap.js; CHANGE line cổ trang.
+| law | result |
+|---|---|
+| 2 one flat set | PASS — night = 3 cards Nhẹ «Tựa vai lắng nghe» · Vừa «Xin ân» · Nặng «Thì thầm bên gối», one per tier; mission inside the Vừa slot, no 4th button (D ruling: in a «gia» month the Vừa slot = the mission — KEEP; law 2 kept) |
+| 3 clear result | PASS — the «Xin ân · vừa» face = the member's real Tốn (Sức 1) / Thành / Bại; tap resolves the hồi in tier vừa |
+| 4 / 7 | PASS — one-core-guard PASS; odds word via word() |
+| 9 / 11 | PASS — no new UI; kit-std-scan 0 = LIVE 66db13f1 0 |
+Gates on e54785c0 (offline build, CDN stubbed):
+- story-spine-fix **PASS 4/4** (NIGHT: Vừa member, flat ≤3 one per tier, slot «Xin ân · vừa», one mission line, tốn shown, cost paid through chooseM, hồi done «vừa»).
+- **Mutations:** (a) hook back to the old-name lookup → story-spine-fix NIGHT **FAIL** + nighttap **FAIL** (res none); (b) Nặng member seated on the «· vừa» slot → story-spine-fix NIGHT **FAIL**. The tests catch both.
+- story-spine-nighttap (real touch) Fold + iPad **PASS** after the RV test fix below: iPad ×3 PASS, Fold+iPad PASS, «done: vừa».
+- E2 night-flow / night-twoway / night-multi **PASS / PASS / PASS** on this build and on LIVE 66db13f1.
+- story-spine-chipstate ×3 **PASS 3/3** (Fold + iPad, 5 states, PLACE + TAP) on LIVE 66db13f1's new kit-hud code.
+- story-spine-emtap: vừa **PASS**; nặng (now FULL by itself) iPad PASS, Fold run 1 «no Nặng in 8 deals» (the known random draw: Nặng only when its odds beat Vừa; F saw the same), Fold reruns ×2 **PASS** («minh oan: thành», deals 3 / 1).
+- story-spine-ways **PASS 13** · oldsave vs 66db13f1 **PASS** · one-core-guard **PASS** · kit-std-scan 0 = LIVE 0 · 0 file deletions.
+**RV fix (test only, e54785c0):** story-spine-nighttap looked for the card 0.8 s after pushing the night; on iPad the night scene is still fading in («Chờ tin», dim screen) → no target, 3 of 4 iPad runs FAIL (also 1 of 3 on G's own base 5f3a1989, so not caused by LIVE 66db13f1). Now it waits ≤9 s until the «Xin ân · vừa» card can really be hit. After: iPad 3/3 PASS; the old-name mutation still FAILs.
+Note for MAIN LOOK (not FAIL): the night «Xin ân · vừa» card face shows the mission's Tốn / Thành / Bại, but its visible rows do not name «Việc tháng «…»» (the words sit in the option line / Gợi ý data). If MAIN wants the month's name on the night card face, that is a kit card-face question for B.
+Shots: scratch only, looked at (iPad night fade, iPad night hand 3 cards); deleted with this verdict. Handover: none needed.
