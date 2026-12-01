@@ -27,4 +27,4 @@ The original order (move side chances onto the 7-band ladder) was WITHDRAWN by F
 ## (c) Tests
 - node dev/test/f-odds-ladder.js <index.html> <outdir>: Fold 755x1000 + iPad 1180x820 PASS — identity on 22 007 inputs in the page; BAL.odds.side; no typed cuts in the build; HUD words (Có thai (năm), Lật thẻ, Hiểm sinh nở) read; kit page §28.6h + jopic card show KIT_ODDS words, no old word; kitPick demo / jksize fixture read KIT_ODDS; popups event · long · personopt · timed open, no old word, no overflow, 0 page errors. Shots looked at (kit page §28.6h, opic card, pick demo, event + timed popups), kept outside git.
 - dev/tools/typed-ladder-scan.py 48 → 33 (table above) · dev/test/odds-scales-scan.js OK · dev/test/chance-word-scan.js 0 hits.
-- quickcheck: see report to the foreman.
+- quickcheck 349da0c3: QUICKCHECK PASS part (open 2764 ms, old save ok, perf new/live render 264/266 ms, buổi 1519/1790 ms); CORE G4 95-next-dead FAIL «FIX-6 FAIL 4» inside the full ~35-min run; dev/test/next-dead.js re-run alone on the same served build: branch rc 0, LIVE rc 0 → load flake, not this change (no UI flow touched: j1 word function + kit sample text only).
