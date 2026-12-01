@@ -219,7 +219,6 @@ The fault was a door rolled at the month while the need is a ONE-WEEK event. Sca
 Shots (scratch only /home/user/wt/u2fix2-scratch, looked at; none in git / CDN): Fold + iPad Hành sự with «Đổi bát nước» open (Cần ✓ 2 khắc · Sức, Thành, Kèm, Bại; the LIVE twin gone), the ceremony modal («Bằng lòng nghiệm máu» / «Nhận tội»), the bowl scene «Hai giọt máu hòa làm một — Hoàng tử Thử Ngọc là cốt nhục hoàng gia», #17 face (Thành 4 lines) and result line. Kit rows, odds words, no %, no overflow (0 px both).
 
 Honest limits: (a) the NPC accuser now plays with the card's odds (as hers, law 1) instead of «the oil is sure»; (b) her as the ACCUSER of an NPC child keeps her LIVE road «Sai người nhỏ dầu vào bát» (the same act) — the card door on her side is her own child's test; (c) the event card sits in hand beside the season draw (hand + 1 while the test is pending); (d) rates are sếp's to tune after play.
-<<<<<<< HEAD
 
 ## RV-E2-54 (r4 review)
 RV-E2-54 = session_01DgYSWmun1SxeA8YWEXv2Rp, depth 8, START_CTX ~4 % (get_session read 0; own estimate). Reviewer of FOREMAN E2 c7 session_01DgYSWmxyVPAfQgvbUmkinC. Not the author.
@@ -287,5 +286,3 @@ Shots: scratch only (/home/user/wt/rv54-out, deleted with this verdict); none in
 Re-run on the FINAL e699bf6b (after merging LIVE 59bfd421): u2r6-alum 5/0 · u2r5-ng 41/0 · u2 44/0 · shown 505/505 · card-acts 463/463 · face 69/0 · deck ALL OK · npc-play exit 0 (#13 mother gets · plays · child lives) · real taps u2r4 26/0 · u2 18/0 · card-acts 26/0 · kit-std 16 (2 rules) = LIVE · quickcheck perf + old save PASS.
 
 ### VERDICT: PASS e699bf6b (review/e2-n16-cards-u2-rv3-e2) — ★ LAND READY (descendant of origin/main 59bfd421; lands after N16 unit 1 review/e2-n16-cards-rv3-e2 989495fb / e-n15-phuc per FOREMAN E2)
-=======
->>>>>>> f1cd776f1 (B-RV-8: REVIEW 17 interim)

@@ -203,3 +203,35 @@ Honest read: with 4–16 palace lives per identity, the per-identity cells are n
 **Verdict item 9:** time to Hoàng hậu +2 % and HH rate −5 % relative → **inside ±10 % of LIVE**; death rate unchanged; lãnh cung 1 → 4 shown to sếp (small counts, not significant). **No BAL.cd tuning done** (law 4: nothing to tune — jbalcd.js unchanged, the before/after table for sếp = the table above, «before» = LIVE).
 
 **Tests on the final sha a7e94447** (game code = 5cc46c02; dev/index.html + built root for perf, not committed): card-deck.test **ALL OK**; card-npc-play exit 0 (36 mo: her side 10 · NPC CÔNG on her 2 · NPC↔NPC 8 · page errors 0); one-core-guard PASS. QUICKCHECK (quickcheck.js, iPad CPU×4, vs LIVE 5b9b9830 built index.html) ×3: run 1 **PASS** (render 275/245 · tab 446/490 · buổi 1463/1601 · tasks 33/26); run 2 FAIL on the worst single task only (2959 vs live 1357 ms; render 211/231 · tab 495/490 · buổi 1476/1622 · tasks 28/26) — LIVE's own worst task was 2862 ms in run 1 and 2573 in run 3, so this gate is noise-bound; run 3 **PASS** (render 273/248 · tab 513/565 · buổi 2291/1853 · tasks 34/32). 2 of 3 PASS, medians at parity.
+
+## FIX r5 — E2-N15-PHUC-5 (fixer, opus, session_01DgYSWo9otbm3aBNTZ2eMkD, depth 8, START_CTX ~3 %) — RV-E2-39 items 1 + 2
+PRIORITY #1 CHECK: OD N15 rows L2740–L2763 | main LIVE f6fbea44 (N15 not live) | review/* review/e-n15-phuc a7e94447 → rv base review/e-n15-phuc-rv-e2-r4 2efe0717 (RV-E2-39), review/e2-n16-cards carries it | claims RV-E2-39 (FAIL, archived), no other fixer. No existing memo for cd* on main/review (git grep CDM/cdMemo = 0).
+KIT CHECK: no UI touched (perf memo + test only); kit-std-scan not re-run (no markup change).
+**Branch review/e-n15-phuc 05098b7f** = 2efe0717 + merge LIVE f6fbea44 (25db0b9c; one conflict assemble.py = main's list + jbalcd.js, jcard.js at the end; index.html/sw.js rebuilt) + the memo commit (built).
+
+### Item 1 — perf tab: memo per render pass (jcard.js)
+- `CDM` = a Map that exists ONLY while a render part runs (renderHUD / renderStage / renderPanel wrapped; nested parts share the outer pass). Inside it `cdHand` and `cdPick` are memoised per holder (+ act + side). `cdMemoOff()` clears it on EVERY deck change: cdTok (new card / starter / earn), cdSpend, cdDraw, the Ân tình fade in cdAnSync. Nothing is rolled inside a render part and the roll (runAct / cdScope / odA outside render) never reads the memo → shown == applied, one engine. No BAL change.
+- Calls opening **Phi tần** (dev page, iPad 1180x820, same seeded life): cdPick 233 (wrapper) → **75 real picks**, hand scans ~237 → **6**, cdOf 242 → **11**; other tabs 2 hand scans.
+- card-deck.test **ALL OK** + 5 new checks (memo off outside a render part; 40 acts' odds inside the window == outside; 40 reads → 2 hand scans; a spend inside the window clears the memo; render() leaves it off). 1 run in 5 showed a pre-existing flake «her poison odds on a đổi chén holder 7 → 7» (a read OUTSIDE any render pass, at the odds floor + LIVE jitter) — FOR E2: that check should allow p0 ≤ lo + jitter.
+- card-npc-play 36 mo: exit 0 · her side 12 · NPC cards 7 · lines naming her card 12 · NPC CÔNG on her 2 · NPC↔NPC 5 · page errors 0.
+- Profiling finding (CPU profile, iPad CPU×4): the cd* code is ~7 ms of odA per 16 tab clicks; an in-page A/B on ONE life (cards on vs cdOf→null, 6×) gave per-tab medians within noise (go 450/441, court 562/518, rel 281/248, kid 260/270 ms). On the fresh LIVE f6fbea44 merge BEFORE the memo, quickcheck perf already PASSED: tab **350/380** (5+5). So RV-E2-39's +110 ms came mostly from the older base 541d6edc / box state, not the deck; the memo still removes the ~240 redundant scans.
+- **Perf A/B after the memo, idle box, `node dev/tools/quickcheck.js <wt> <LIVE f6fbea44 index.html> --runs 5`, iPad CPU×4, alternating, 3×5 — ALL PASS:**
+  | run | render new/live | **tab new/live** (gate = live + max(120, 30 %)) | buổi new/live | tasks>200 | gate |
+  |---|---|---|---|---|---|
+  | ab1 | 219/251 | **388/349** (≤ 469) | 1660/1456 | 24/22 | PASS |
+  | ab2 | 229/209 | **375/384** (≤ 504) | 1360/1437 | 21/19 | PASS |
+  | ab3 | 230/241 | **403/335** (≤ 455) | 1538/1798 | 20/22 | PASS |
+  Per-run tab ms, new: 370 373 403 439 366 · 362 431 375 424 374 · 310 413 414 353 403; live: 349 383 333 430 349 · 409 452 384 376 364 · 335 349 316 362 335. Old LIVE save loads + plays a buổi on the branch every run (open ~2.1 s, 0 errors).
+
+### Item 2 — hook 96 text runtime, both builds, same seeds (fold:sens:11, ipad:sens:21), served over http
+- With the hook's default file:// URL the branch lanes ran from file:// (broken img paths) and LIVE from the rt-serve http build → not comparable; re-ran both over http.
+- **LIVE f6fbea44**: RUNTIME 2162 lines · NEW 6 incl. **long «73>70» [resrow] «Thường tại Vu Lạc Tuyết: Sủng +4 (30 → 34), thiện cảm −10 (3), oán +7 (7)»** + long tinbao/chip + «))» bracket lines (TEXT-HYGIENE FAIL 6 on LIVE).
+- **Branch 05098b7f** (25-min cap so the lanes pass the tú nữ days; the starter-deck draw shifts the RNG, both branch seeds first ended at the selection «Ban hoa»): RUNTIME 2210 lines · NEW 1 = **long «73>70» [resrow] «Thường tại Phùng Tố Nga: Sủng −6 (22 → 16), thiện cảm −3 (−5), oán +3 (3)»** (+ 3 known long tinbao).
+- → the [resrow] NPC-response line family is **pre-existing on LIVE** (same builder, same 73 chars, no card words) — not from this branch. FOR E2/MAIN: text-hygiene owner.
+- Robot note: one «two-tap hand» flag (selection day 3 «Trò chuyện với …», Đông sở) on the branch; LIVE's iPad lane shows the same TWOTAP family → known, pre-existing.
+
+### Other
+- shown-odds.test: 1/12 on the branch, **1/9 on LIVE**, 0/12 on the pre-memo merge — the same pond / rash / thathu rows fail on LIVE (the harness takes a fixed-odds roll as «rolled») → pre-existing, FOR MAIN.
+- RV-E2-8 items 1–8, 10–13 kept (card-deck ALL OK, card-npc-play OK); robot item 9 untouched; BAL untouched; Lãnh cung WATCH left for sếp.
+- dev/test/rt-serve-build.sh `--deepen=300` patched locally to `--depth=30` (NOT committed).
+- Handover-branch accident (mine): a shallow rebase put conflict markers into 13 status/report files in cc309793a; the next commit restores those 13 files to a5ee3e968 exactly (no one else's line lost) + these lines.
