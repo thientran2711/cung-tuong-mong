@@ -22,6 +22,7 @@ KIT CHECK: reuses jk2b kitHint / kitHintRow / kitHideOut / markTxt, jopic kitOpt
 - jk2b kitHideOut: every price the option names with a number (c / fx negative / ton / «tốn:») stays in Tốn exact, relation prices included; canon overwrite of kit-ton-row-2 (MAIN CHÍNH 83 «relation price words only») on MAIN 219 RULINGS 01/12 06:25Z item 3 + OD 26/11 ~22:02Z / 29/11 ~19:48Z. KIT.md same sentence place, CHANGE line. Data unchanged.
 - dev/test/kit-ton-row.js K-TON-REL family (Fold + iPad): LIVE 9/9 «Tốn: không» → 0 (PASS 14). New Tốn reads: «Thái hậu → ta: thiện cảm 7», «Hoàng hậu → ta: thiện cảm 5», «Thiện cảm của cung nữ 4», «Nàng → ta: thiện cảm 9», «hai bên quý nhau 5».
 - Regression = LIVE: kit-face-r3 ALL PASS rerun, opt-loss-ton Fold PASS / iPad plantsv 8 = LIVE (FAIL 2/2 LIVE runs), kit-hint-kem = LIVE.
-- quickcheck: running (--runs 5).
+- quickcheck --runs 5: core gates PASS, open 3229 ms, old save ok; perf medians new/LIVE render 291/366 · tab 666/585 · buổi 2853/2678 · tasks>200 60/59 (≈ LIVE, a regex filter only) — the same ABSOLUTE ceiling FAIL «day life longTasks200 83 / 94 > 72» on the loaded box.
+- Shots (looked at): CDN img/_review/kit-ton-rel/fold-3rel.png, ipad-3rel.png — a hidden card with 3 relation prices + Bạc: Tốn row wraps one piece per line, each whole, inside the card (rects checked).
 
 Union: the two branches touch different jk2b lines; only dev/site/CHANGE.txt last line + built index/sw meet (append both, rebuild).
