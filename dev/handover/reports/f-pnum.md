@@ -52,3 +52,7 @@ Folder img/_review/f-pnum/ (wipe after verdict): fold-B13-duibac.jpg / ipad-B13-
 - Grey figures in local shots = CDN art not loaded from file:// (F-PFIG family), not this branch.
 - iPad seed-4/5 phantom «Danh −1» in the «Thỉnh an Thái hậu» chain: a card says Danh −1 while the bar's net Danh is 0 (a +1 elsewhere in the chain untold, or a card from a held arrival replay). Needs a look by whoever owns arrival chains (jaudit aaDefer / jvisit).
 - Rollover: not needed (context well under START_CTX + 40 %).
+
+## Update 01/12 ~19:00Z — restack + B41 vs B43 (F c3 order 17:25Z)
+- Restacked: review/f-pnum **be319a6f** = merge of origin/main 4af48caa (contains 269f21d2) — FF of main; conflicts only in built files + CHANGE.txt (both lines kept), rebuilt. pnum-scan on be319a6f (Fold, seeds 1,2,3): **0 faults** (selx 238 · cnv 34 · phi 77 taps).
+- B41 vs ★B43 (E2-SUMMONS review/e2-summons 059fc986): ONE event, TWO sides, no double fix. The Chủ tin 50→47 after «Khéo cáo lui» is the B43 drop (an unseen order counted as refused at its deadline). E2-SUMMONS removes the CAUSE (every order pops an answer card first). F-PNUM fixes the TELLING: any time-step change (that drop included, while it still exists) now reaches the «Trong cung vừa qua» card (was lost when a second buổi step replaced the waiting note). «Khéo cáo lui» itself changes nothing (fx {}, go noop): its Tốn «không» is true. Overlapping file: jptime.js only (my one reader line vs E2's sender change) — no textual overlap expected; trial merge not run.
