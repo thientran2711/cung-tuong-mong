@@ -1014,7 +1014,7 @@ RV-E2-20 (reviewer review/e2-j4-test 5ebeac78c) | reports/e2-j4-test-rv-e2.md | 
 RV-E2-21 (reviewer review/e2-staff-refill 450e7baf) | reports/e2-staff-refill-rv-e2.md | session_01DgYSWn1SaeMfeGDBZz3gfS (opus, Foreman E2 c2) | DONE PASS d28fd7502 (archived) | 30/11 15:06Z
 E2-N1-RIVAL-4 (fix RV-E2-19 FAIL 1; item 2 waits kit r5) | review/e2-n1-rival | session_01DgYSWoXB2E6NirvHRKJpTD (opus, Foreman E2 c2) | RUNNING | 30/11 15:21Z
 | CLAIM LC51 bundle (L4 d-accuse-tier + R6 + UI6c) → MOVED TO FOREMAN B kit keeper (MAIN 217 15:20Z; order FOREMAN_B_STATUS 15:55Z). Start point review/lc51-bundle f500fb80 (on LIVE 6d7126ea). UI6c d2257821 ALONE on LIVE 5b9b9830 also conflicts same-line (jdf, jdfv, jfocus, jkpick, jkstage, KIT.md) → with B. LC51 released. | review/lc51-bundle f500fb80 | MAIN 217 → FOREMAN B | session_018GAZk8rXTazEYadLxt5u6i | HANDED TO B | 30/11 15:25Z |
-E2-FINISH (W4 notice-fix-w + W10 ev-decline-2 to RV READY) | review/notice-fix-w + review/ev-decline-2 | session_01DgYSWkTXfGi9j1YSTdbcQN (opus, Foreman E2 c2) | RUNNING | 30/11 15:22Z
+E2-FINISH (W4 notice-fix-w + W10 ev-decline-2 to RV READY) | review/notice-fix-w + review/ev-decline-2 | session_01DgYSWkTXfGi9j1YSTdbcQN (opus, Foreman E2 c2) | DONE RV READY W4 3ebc7e9f + W10 8ed4fc21 (archived) | 30/11 15:22Z
 E2-N15-PHUC-4 (RV-E2-8 item 9 robot ±10 % + BAL.cd tune) | review/e-n15-phuc | session_01DgYSWkYSagxPSyDJLGLpgo (opus, Foreman E2 c2) | RUNNING | 30/11 15:24Z
 RV-D-1 (reviewer review/voice-sieve 7321eab2, ORDER MAIN 217) | review/voice-sieve-rvd | session_01964izDub7rivN5Bxj7XzQy (sonnet, Foreman D) | DONE PASS 9465e62e, archived | 30/11 15:35Z
 D-CHAIN (CHAIN-AUDIT CA-D1 Lời cảnh báo + CA-D3 plot on rival card + CA-D4 hộp bánh → news line) | review/d-chain | session_01964izGBDH3VwPa5GQSQu5r (opus, Foreman D) | DONE SSK 734b2c22 (on d-evid-door a0eed564), archived | 30/11 15:35Z
@@ -1111,3 +1111,4 @@ RV-E2-44 (re-reviewer r3 review/e2-ht-seeks 05e33b4f) | reports/e2-ht-seeks-rv3-
 STORY-SPINE-D (fix RV-D-11 FAIL 2 on story-spine-b d7dbc492) | review/story-spine-b | session_01964izCVBQ4XHRCgsqogPSa (opus, Foreman D c3) | RUNNING | 01/12 02:50Z
 RV-E2-45 (reviewer W4 review/notice-fix-w 3ebc7e9f, WebKit lookbehind) | reports/notice-fix-w-rv-e2.md | session_01DgYSWoiyvc7e7YCGaqc7b5 (sonnet, Foreman E2 c5) | RUNNING | 01/12 02:59Z
 RV-E2-46 (re-reviewer r3 N16 unit 1 review/e2-n16-cards 0929310e, shown=applied engine) | reports/e2-n16-cards-rv3-e2.md | session_01DgYSWnYxPphnACUPRNkGVs (opus, Foreman E2 c5) | RUNNING | 01/12 03:30Z
+RV-E2-47 (reviewer W10 review/ev-decline-2 8ed4fc21) | reports/ev-decline-2-rv-e2.md | session_01DgYSWoKhCxdc1nHkMc3rVr (opus, Foreman E2 c5) | RUNNING | 01/12 03:33Z
