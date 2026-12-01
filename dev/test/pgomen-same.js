@@ -27,7 +27,7 @@ const RUN=async(p,n)=>p.evaluate(async n=>{__sbr.newLife();await __sbr.settle();
   await D.openDirect(p,srv.url.replace(/\/$/,'')+'/'+page);await p.waitForFunction(()=>typeof pregMonthP==='function'&&document.querySelector('#slots button'));await p.waitForTimeout(800);await p.evaluate(H);
   const r=await RUN(p,N);r.pe=pe;await ctx.close();return r};
  const B=await one(PAGE);console.log('branch',JSON.stringify({C:B.C,hash:B.hash,lines:B.lines,fake:B.linesFake}));
- ok(B.has&&B.lines>0&&B.lines>=B.reached&&B.lines<=N&&!B.bad.length,'the line once per pregnancy that reaches the last month, ladder word, no %',{lines:B.lines,reached:B.reached,bad:B.bad});
+ ok(B.has&&B.lines>0&&B.lines>=B.reached&&B.lines<=N&&!B.bad.length,'the line once per pregnancy that reaches month termM − at, ladder word, no %',{lines:B.lines,reached:B.reached,bad:B.bad});
  ok(B.linesFake===0,'no line on a fake pregnancy',B.linesFake);ok(!B.pe.length,'no pageerror (branch)',B.pe);
  if(LIVE){const L=await one(LIVE);console.log('live  ',JSON.stringify({C:L.C,hash:L.hash,lines:L.lines}));
   ok(L.bal===B.bal,'BAL.mort.birth identical (rates unchanged)',B.bal.slice(0,160));
