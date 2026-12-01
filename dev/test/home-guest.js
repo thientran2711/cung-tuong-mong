@@ -40,6 +40,11 @@ const URL='file://'+path.resolve(U0||'dev/index.html');
     return b?+b.dataset.m:'no button /'+src+'/ in: '+B.map(x=>x.innerText.replace(/\s+/g,' ').slice(0,40)).join(' | ')},[who,re.source]);
    if(typeof i!=='number')return i;await p.evaluate(i=>document.querySelector(`#modal .opt[data-m="${i}"]`).click(),i)/* the rendered button's own click (its handler, its option) */;await p.waitForTimeout(250);return 'ok'};
   const closeAll=async()=>p.evaluate(()=>{for(let k=0;k<12&&Q.length;k++){try{closeModal()}catch(e){Q.shift()}}});
+  /* r5 (RV-E2-49 R b): a shot shows what its line claims — the person panel left open by an earlier step is closed, and the pictures in view
+     (the card's portrait / the stage figures) are loaded before the shot */
+  const shotReady=async modal=>{await p.evaluate(()=>{try{popIdx=null;popMsg="";render()}catch(e){}});
+   for(let i=0;i<25;i++){const ok=await p.evaluate(modal=>{const sel=modal?'#modal img':'img';const L=[...document.querySelectorAll(sel)].filter(x=>x.offsetParent&&x.getBoundingClientRect().width>40&&!x.closest('#modal[hidden]'));
+     return L.length>0&&L.every(x=>x.complete&&x.naturalWidth>0)},modal);if(ok)break;await p.waitForTimeout(300)}};
   const cards=async id=>p.evaluate(id=>{showModal();return Q.filter(m=>m&&(m.__hg===id||(m.who&&Array.isArray(m.who.w)&&m.who.w[0]==='r'&&m.who.w[1]===id))).map(m=>m.t+' ('+(m.opts||[]).map(o=>o.n).join(' | ')+')')},id);
   const teaOnly=async(live,stk)=>p.evaluate(([live,stk])=>{S.inv=(S.inv||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));S.invS=(S.invS||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));
    for(let i=0;i<live;i++)S.inv.push({k:'tragoi',from:'noivu'});if(stk)S.invS.push({k:'tragoi',from:'noivu',n:stk});return invCount(S,e=>IT[e.k]&&IT[e.k].kd==='Trà')},[live,stk]);
@@ -52,7 +57,7 @@ const URL='file://'+path.resolve(U0||'dev/index.html');
   ck(s.t==='Có khách tới thăm'&&s.shown,`card shown «${s.t}» visible=${s.shown}: ${s.h.slice(0,120)}`);
   ck(s.n.length===3&&/(^|\s)Nhẹ · /.test(s.n[0])&&/(^|\s)Vừa · /.test(s.n[1])&&/(^|\s)Nặng · /.test(s.n[2]),'one set Nhẹ · Vừa · Nặng (rendered): '+s.n.map(x=>x.slice(0,30)).join(' | '));
   ck(!s.stage,'not on the stage before she answers');
-  if(SHOT)await p.screenshot({path:`${SHOT}/${dev}-1-card.png`});
+  if(SHOT){await shotReady(true);await p.screenshot({path:`${SHOT}/${dev}-1-card.png`})};
   let t=await tap(id,/^Nhẹ/);
   s=await p.evaluate(id=>{const v=RV(id);j95sync();const kh=j95kh();return{row:S.roster.P["v"+v.id][kh][0],stage:homePeople().some(x=>x.ref===v),q:Q.filter(m=>m&&m.__hg===id).length,st:S.hg.st[v.id]}},id);
   ck(t==='ok'&&s.row!=='home'&&!s.stage&&s.q===0,`Nhẹ (tap ${t}): gone (row ${s.row}, stage ${s.stage}, cards ${s.q}, st ${s.st})`);
@@ -67,7 +72,7 @@ const URL='file://'+path.resolve(U0||'dev/index.html');
   ck(/^Vừa · Mời trà, tiếp chuyện$/.test(s.n)&&/tốn: 1 gói Trà Long Tĩnh/.test(s.x),`tea before: «${s.n}» ${s.x.slice(0,60)}`);
   ck(s2.t1===s2.t0-1&&/Trà Long Tĩnh/.test(lg),`tea spent: chest ${s2.t0}→${s2.t1}, named «${lg.slice(0,90)}»`);
   ck(m&&+m[1]===s2.real,`result prints the real thiện cảm: printed ${m&&m[1]}, applied ${s2.real}`);ck(s2.chip,'chip «Đang có khách» on screen: '+s2.chipTxt);
-  if(SHOT)await p.screenshot({path:`${SHOT}/${dev}-2-guest.png`});
+  if(SHOT){await shotReady(false);await p.screenshot({path:`${SHOT}/${dev}-2-guest.png`})};
   /* 4: secret act with the guest in the room — the warning read from the RENDERED act card (her person card → door → option buttons) */
   s=await p.evaluate(id=>{const v=RV(id);BAL.hg.wit.base=300;Q.length=0;try{closeModal()}catch(e){}render();const P=curPeople();const gp=P.find(x=>x.ref===v);let txt='',door='';
    try{const D=DOOR.T.find(r=>r.acts&&r.acts.a&&r.acts.a.includes('rumor'))||DOOR.T.find(r=>r.acts&&r.acts.a&&r.acts.a.includes('spy'));door=D?D.k:'';popIdx=P.indexOf(gp);doorOpen(gp,D.k);if(document.getElementById('modal').hidden)showModal()}catch(e){txt='ERR '+e.message}
@@ -104,7 +109,7 @@ const URL='file://'+path.resolve(U0||'dev/index.html');
   /* A: 1 Quân Sơn + 1 Long Tĩnh */
   await prep();await teaSet(1,1);let idA1=await bring(4),idA2=await bring(5);
   let f1=await face(idA1);t=await tap(idA1,/Vừa/);let cA=await cnt();let f2=await face(idA2);const aA=await p.evaluate(id=>aff(RV(id),S),idA2);
-  if(SHOT)await p.screenshot({path:`${SHOT}/${dev}-4-guest2-face.png`});
+  if(SHOT){await shotReady(true);await p.screenshot({path:`${SHOT}/${dev}-4-guest2-face.png`})};
   t+='/'+(await tap(idA2,/Vừa/));let cA2=await cnt();let nmA=await p.evaluate(id=>RV(id).name,idA2);
   lg=await lastLog(new RegExp('mời '+nmA.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));m=lg.match(/Thiện cảm ([+-]?\d+)/);const rA=await p.evaluate(([id,a])=>aff(RV(id),S)-a,[idA2,aA]);
   ck(t==='ok/ok'&&/Quân Sơn/.test(f1)&&cA.h===0&&cA.g===1&&/Long Tĩnh/.test(f2)&&!/Quân Sơn/.test(f2)&&cA2.h===0&&cA2.g===0&&/Long Tĩnh/.test(lg)&&m&&+m[1]===rA,
@@ -158,7 +163,7 @@ const URL='file://'+path.resolve(U0||'dev/index.html');
      er={sv:S.hg.sv[id2],row:R.P[id2][kh][0],log:(S.logs||[]).slice(0,6).some(x=>String(x).includes('tới cung ngươi')&&String(x).includes('sang thăm bạn thân')),chip:hgPresent().join(', ').includes(s2.name)}}return{inRoom,chip,er}},[s.id,s.sid]);
    ck(t==='ok'&&s.atDoor!=='home'&&s2.inRoom==='home'&&/cùng \d+ người hầu/.test(s2.chip),`retinue: at the door ${s.atDoor} · received ${s2.inRoom} · chip «${s2.chip}»`);
    ck(!s2.er||(s2.er.row==='home'&&s2.er.log&&s2.er.chip),`errand servant announced + on the chip: ${JSON.stringify(s2.er)}`);
-   if(SHOT)await p.screenshot({path:`${SHOT}/${dev}-3-retinue-chip.png`})}else ck(true,'retinue: no visitor with free staff');
+   if(SHOT){await shotReady(false);await p.screenshot({path:`${SHOT}/${dev}-3-retinue-chip.png`})}}else ck(true,'retinue: no visitor with free staff');
   /* 11 law 1: a consort who receives HER pours from her OWN chest — she stands in the host's palace first */
   const host=async(queen)=>p.evaluate(queen=>{const v=liveRivals(true).find(x=>x!==S&&!sameHouse(S,x)&&x.alive&&!x.out&&!x.confined&&!x.queen);if(!v)return{none:1};
    if(queen){S.rank=7;v.rel=netTh(v,"ghet")-5/* she hates her (aff(v,S) = v.rel) */}else if(aff(v,S)<=netTh(v,"ghet"))v.rel=0;
@@ -180,10 +185,10 @@ const URL='file://'+path.resolve(U0||'dev/index.html');
       const bd=J95B.bind.slice(b0).filter(x=>x.k==="home"&&x.id[0]==="v").map(x=>+x.id.slice(1)).filter(id=>RV(id)&&!sameHouse(S,RV(id)));return bd.length?{id:bd[0],t:Q[0]&&Q[0].t}:{none:1}},[ev,k]);
     if(o.none)continue;await dlgWait();
     const c1=await p.evaluate(id=>Q.filter(m=>m&&(m.__hg===id||(m.who&&Array.isArray(m.who.w)&&m.who.w[0]==='r'&&m.who.w[1]===id)||(m.pid&&J95B.bind.some(x=>x.src===m.pid&&x.id==='v'+id&&x.k==='home')))).map(m=>m.t),o.id);
-    if(SHOT&&!seen)await p.screenshot({path:`${SHOT}/${dev}-5-e68-card.png`});
+    if(SHOT&&!seen){await shotReady(true);await p.screenshot({path:`${SHOT}/${dev}-5-e68-card.png`})};
     t=await tap(null,/./);await closeAll();
     s=await p.evaluate(id=>{const v=RV(id);j95sync();const kh=j95kh();return{st:S.hg.st[id],row:S.roster.P["v"+id][kh][0],stage:homePeople().some(x=>x.ref===v),chip:HG.chip.includes(v.name),hg:Q.filter(m=>m&&m.__hg===id).length,nm:v.name}},o.id);
-    if(SHOT&&!seen&&s.stage)await p.screenshot({path:`${SHOT}/${dev}-6-e68-received.png`});
+    if(SHOT&&!seen&&s.stage){await shotReady(false);await p.screenshot({path:`${SHOT}/${dev}-6-e68-received.png`})};
     seen++;const bad1=c1.length!==1||s.hg>0||!(s.st==='in'||s.st==='out');if(bad1){dbl++;ex.push(ev+':'+c1.join('+')+' st '+s.st+' hg '+s.hg)}
     ck(!bad1,`e68 ${ev} bound ${s.nm}: cards before the answer ${c1.length} «${c1.join(' + ')}», tap ${t} → st ${s.st}, row ${s.row}, on stage ${s.stage}, chip ${s.chip}, hg cards after ${s.hg}`);if(seen>=8)break}
    ck(seen>=4,`e68 home binds driven: ${seen} (≥4)`)}
