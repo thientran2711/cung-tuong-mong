@@ -56,7 +56,7 @@ A("rash","Bỏ phấn lạ",{c:{bac:-RASH.actBac,duc:RASH.actDuc},ok:(a,t)=>(a.b
  const c=caught(a,t,true,"trộn phấn lạ vào hộp phấn của "+NM(t));if(c)return c;
  if(!aRoll(oRash(a),a)){if(roll(40))evA(t,a,BAL.eff.jrash.evF);return `${NMc(a)} sai người trộn phấn lạ vào hộp phấn của ${NM(t)}, nhưng ${t===S?"ngươi":"nàng"} không dùng tới. `}
  const sev=rashPick(RASH.sevW);rashGive(t,sev,"phấn lạ",a);return `<span class="${t===S?"r":"g"}">${NMc(t)} thoa phải phấn lạ, mặt nổi mẩn (${RASH_N[sev]}): Sắc -${RASH.d[sev]} tới khi khỏi.</span> `}});
-try{Object.defineProperty(AOUT,"rash",{configurable:true,enumerable:true,get(){const cv=typeof J78==="object"&&J78.cardV||null;return[`nàng nổi mẩn mặt, Sắc giảm ${RASH.d[1]}–${RASH.d[3]} trong ${RASH.wk[1]}–${RASH.wk[3]+1} tuần`,`bị lộ: nàng nắm ${balAb(BAL.eff.j8.evCaught)} chứng cứ, ${pvRel(cv,BAL.eff.j8.caught)}`]},set(v){}})}catch(e){}
+try{Object.defineProperty(AOUT,"rash",{configurable:true,enumerable:true,get(){const cv=typeof J78==="object"&&J78.cardV||null;return[`nàng nổi mẩn mặt, Sắc giảm vài tuần`/* D-FOCUS-GM-4 (OD L2677: a choice shows no exact change; the result card names the real Sắc / tuần): the act's own words (ACT.rash.x, like «Tát») */,`bị lộ: nàng nắm ${balAb(BAL.eff.j8.evCaught)} chứng cứ, ${pvRel(cv,BAL.eff.j8.caught)}`]},set(v){}})}catch(e){}
 try{LACK.rash=t=>S.bac<RASH.actBac?`cần Bạc ${RASH.actBac}`:t&&t.rash?"mặt nàng đang nổi mẩn":""}catch(e){}
 try{ACTDOM.rash="Mưu kế";J78VERB.rash="trộn phấn lạ vào hộp phấn của {t}";HARMK["Bỏ phấn lạ"]="rash"}catch(e){}
 try{if(!BANDS[1][2].includes("rash"))BANDS[1][2].push("rash");const g=RVGRP.find(x=>x[0]==="Hại nhỏ");if(g&&!g[1].includes("rash"))g[1].push("rash")}catch(e){}
