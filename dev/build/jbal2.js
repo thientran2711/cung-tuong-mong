@@ -2750,6 +2750,22 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
 BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
 /* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
 BAL.kitReach={animMs:4000};
+/* E2-HOME-GUEST (owner OD 30/11 ~18:30Z + MAIN 217 ruling (1)–(4)): visitors to HER palace are announced (one card, Nhẹ · Vừa · Nặng), leave after
+   (linger only with a stated reason), and anyone present at a secret act can witness it with odds (jhguest).
+   decl    = thiện cảm lost when she sends word she is ill (Nhẹ), × BAL.net.n.hgDecl by the visitor's nết (a proud one takes it worse)
+   recv    = thiện cảm of a plain «Tiếp chuyện» (no tea in her chest); with tea, «Mời trà, tiếp chuyện» gives that tea's own hosting value
+             (BAL.stip.teaHost: Long Tĩnh 3, Quân Sơn 5 — the tea's item card prints the same number; Trà mốc is never served) and spends 1 real tea
+   must    = must-visits nobody turns away (no «Cáo bệnh» / «Không tiếp» on any visit card, both ways: jhguest hgMustOf, j21 visitPal, jagday agShNpc):
+             queen = the Hoàng hậu; re = words of the visitor's reason that mean an order / edict; rude = Danh lost when the refusal is the only open
+             answer left on her own card (the day is full) and she still shuts the door (bất kính)
+   feast   = Bạc for the meal (Nặng); feastRel = thiện cảm gained; feastKh = khắc the meal takes; fact = odds the talk over the meal gives a real fact
+   lingerTc / lingerOan = a received guest stays one more khắc on her own reason when her Tâm cơ ≥ lingerTc or her oán toward her ≥ lingerOan
+   wit     = odds a person present sees / hears a secret act: base + tc × (witness Tâm cơ − doer Tâm cơ) + guest (a visitor sitting with her) ;
+             a guest who sees takes ev pieces (evA, capped by the doer's real deeds) and rum gossip (rumA); spyRel = thiện cảm lost when a guest
+             catches her sending a servant to pry (dò la is not a deed: gossip only) */
+BAL.hg={on:1,decl:4,recv:2,feast:10,feastRel:6,feastKh:1,fact:65,must:{queen:1,re:"vâng chỉ|phụng mệnh|ý chỉ|có lệnh|theo lệnh|truyền gọi",rude:{danh:3}},
+ lingerTc:60,lingerOan:30,wit:{base:50,tc:.4,guest:15},ev:1,rum:1,spyRel:5};
+BAL.net.n.hgDecl={"Kiêu ngạo":2,"Nóng nảy":1.5,"Khiêm nhường":.5,"Ân cần":.5,"_":1};
 /* E2-EXCESS (N6, OD L2893 «nhiều quá thì giảm bớt»): the «Có tin đang chờ · xong việc đang làm đã» kit notice (jdayq dqNextCue) is raised only when a held
    card is REALLY held: the hold has lasted cueMs and no act result toast (#rtoast.on) is on screen. Before, it flashed after almost every act (the result
    toast held the next card for a moment) = 11–17 a month (robot lives F7/I11/I13); the button label «Chờ tin» still changes at once. */

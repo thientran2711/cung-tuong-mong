@@ -1,0 +1,165 @@
+/* E2-HOME-GUEST robot (owner OD 30/11 ~18:30Z, MAIN 217 ruling (1)–(4)): on Fold 755x1000 + iPad 1180x820
+   1 a consort the day record puts in her palace is ANNOUNCED (card «Có khách tới thăm», arrival line, Nhẹ · Vừa · Nặng) and is NOT on the stage before she answers
+   2 Nhẹ «Cáo bệnh, không tiếp» → gone (record + stage), no second card
+   3 Vừa «Mời trà, tiếp chuyện» → on the stage + chip «Đang có khách», then gone at the next khắc (or one more khắc with a stated reason on the chip)
+   4 a secret act with the guest in the room → the act line names her + odds word before; after: she holds a real piece (evA) and the log names it
+   5 she is away → the visitor goes back, no card
+   r2 (RV-E2-28 FAIL 1–5):
+   6 TEA: with tea in her chest Vừa = «Mời trà, tiếp chuyện», Tốn names the tea, the tap takes exactly 1 tea out of her chest and the result names it;
+     no tea → the same button is «Vừa · Tiếp chuyện» (no cost)
+   7 the before-tap warning is read from the RENDERED act card (doorOpen on the guest → the modal's buttons), not from a function
+   8 MUST-VISIT: the Hoàng hậu's card has no «Cáo bệnh» (Vừa · Nặng only) and says why
+   9 SERVANTS (law 11): a visitor's retinue leaves with her when she is at the door / turned away, stays (counted on the chip) when she is received;
+     another palace's servant on her own errand is announced (log line) and named on the chip
+  10 the result prints the thiện cảm really applied (aff after − before)
+  11 law 1: a consort who receives HER at her palace pours 1 tea from her OWN chest (used up, named)
+   usage: node dev/test/home-guest.js [dev/index.html] [shotDir]   exit 1 on FAIL */
+const {chromium}=require('playwright');const path=require('path');const [,,U0,SHOT]=process.argv;
+const URL='file://'+path.resolve(U0||'dev/index.html');
+(async()=>{const b=await chromium.launch();let bad=0;
+ for(const [W,H,dev] of [[755,1000,'fold'],[1180,820,'ipad']]){
+  const p=await b.newPage({viewport:{width:W,height:H}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
+  await p.evaluate(()=>{window.__bot=1;localStorage.clear();document.getElementById('title').hidden=true;window.__nlInner=1;for(let k=0;k<400;k++){start();if(!isSrv()&&!S.out)break}});
+  for(let i=0;i<30;i++){const gone=await p.evaluate(()=>{const r=document.getElementById('kmrew');if(r)r.remove();const bt=[...document.querySelectorAll('button')].find(x=>/Vào cung ngay/.test(x.textContent||'')&&x.offsetParent);if(bt)bt.click();return !/Sửa soạn nhập cung/.test(document.body.innerText)});if(gone)break;await p.waitForTimeout(300)}
+  const prep=async()=>p.evaluate(()=>{Q.length=0;S.hg=null;try{closeModal()}catch(e){}S.place="home";used=0;try{j95sync()}catch(e){}Q.length=0;try{closeModal()}catch(e){}});
+  /* bring visitor #n to her palace the way the record does (all 4 khắc, «visit») */
+  const bring=async(n,act)=>p.evaluate(([n,act])=>{const L=liveRivals(true).filter(v=>v!==S&&!sameHouse(S,v)&&!v.queen&&v.alive&&!v.out);const v=L[n%L.length];
+   const R=S.roster;for(let i=0;i<4;i++)R.P["v"+v.id][i]=["home",act||"visit","me","sang thăm cung ngươi"];j95sync();return v.id},[n,act||null]);
+  /* the REAL tap: the card for `who` (visitor id, or any when null) is brought to the front and drawn, then the rendered button whose text matches is clicked */
+  const tap=async(who,re)=>{const i=await p.evaluate(([who,src])=>{const R=new RegExp(src);if(who!=null){const qi=Q.findIndex(m=>m&&(m.__hg===who||(m.who&&Array.isArray(m.who.w)&&m.who.w[1]===who)));if(qi>0)Q.unshift(Q.splice(qi,1)[0])}
+    showModal();const M=document.getElementById('modal');if(M.hidden)return 'hidden';const B=[...M.querySelectorAll('.opt[data-m]')].filter(b=>b.offsetParent&&!b.disabled);const b=B.find(x=>R.test(x.innerText.replace(/\s+/g,' ')));
+    return b?+b.dataset.m:'no button /'+src+'/ in: '+B.map(x=>x.innerText.replace(/\s+/g,' ').slice(0,40)).join(' | ')},[who,re.source]);
+   if(typeof i!=='number')return i;await p.evaluate(i=>document.querySelector(`#modal .opt[data-m="${i}"]`).click(),i)/* the rendered button's own click (its handler, its option) */;await p.waitForTimeout(250);return 'ok'};
+  const closeAll=async()=>p.evaluate(()=>{for(let k=0;k<12&&Q.length;k++){try{closeModal()}catch(e){Q.shift()}}});
+  const cards=async id=>p.evaluate(id=>{showModal();return Q.filter(m=>m&&(m.__hg===id||(m.who&&Array.isArray(m.who.w)&&m.who.w[0]==='r'&&m.who.w[1]===id))).map(m=>m.t+' ('+(m.opts||[]).map(o=>o.n).join(' | ')+')')},id);
+  const teaOnly=async(live,stk)=>p.evaluate(([live,stk])=>{S.inv=(S.inv||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));S.invS=(S.invS||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));
+   for(let i=0;i<live;i++)S.inv.push({k:'tragoi',from:'noivu'});if(stk)S.invS.push({k:'tragoi',from:'noivu',n:stk});return invCount(S,e=>IT[e.k]&&IT[e.k].kd==='Trà')},[live,stk]);
+  const lastLog=async re=>p.evaluate(src=>{const R=new RegExp(src);return (S.logs||[]).slice(0,10).map(x=>String(x).replace(/<[^>]+>/g,'')).find(x=>R.test(x))||''},re.source);
+  await prep();
+  const r=[];const ck=(ok,msg)=>{r.push((ok?'ok  ':'FAIL')+' '+dev+' '+msg);if(!ok)bad++};
+  /* 1 + 2 */
+  let id=await bring(0);await p.waitForTimeout(300);
+  let s=await p.evaluate(id=>{const v=RV(id);const m=Q[0];const M=document.getElementById('modal');return{t:document.getElementById('mt').textContent,n:[...M.querySelectorAll('.opt[data-m]')].map(b=>b.innerText.replace(/\s+/g,' ').trim()),h:document.getElementById('mb').innerText.replace(/\s+/g,' '),shown:!!M&&!M.hidden,stage:homePeople().some(x=>x.ref===v)}},id);
+  ck(s.t==='Có khách tới thăm'&&s.shown,`card shown «${s.t}» visible=${s.shown}: ${s.h.slice(0,120)}`);
+  ck(s.n.length===3&&/(^|\s)Nhẹ · /.test(s.n[0])&&/(^|\s)Vừa · /.test(s.n[1])&&/(^|\s)Nặng · /.test(s.n[2]),'one set Nhẹ · Vừa · Nặng (rendered): '+s.n.map(x=>x.slice(0,30)).join(' | '));
+  ck(!s.stage,'not on the stage before she answers');
+  if(SHOT)await p.screenshot({path:`${SHOT}/${dev}-1-card.png`});
+  let t=await tap(id,/^Nhẹ/);
+  s=await p.evaluate(id=>{const v=RV(id);j95sync();const kh=j95kh();return{row:S.roster.P["v"+v.id][kh][0],stage:homePeople().some(x=>x.ref===v),q:Q.filter(m=>m&&m.__hg===id).length,st:S.hg.st[v.id]}},id);
+  ck(t==='ok'&&s.row!=='home'&&!s.stage&&s.q===0,`Nhẹ (tap ${t}): gone (row ${s.row}, stage ${s.stage}, cards ${s.q}, st ${s.st})`);
+  /* 3 + 6 tea + 10 printed = applied */
+  await prep();await teaOnly(1,0);id=await bring(1);await p.waitForTimeout(200);
+  s=await p.evaluate(id=>{const v=RV(id);S.bac=Math.max(S.bac,100);window.__a0=aff(v,S);window.__t0=invCount(S,e=>e.k==='tragoi');const m=Q.find(x=>x&&x.__hg===id);const o=m&&m.opts.find(o=>/^Vừa/.test(o.n));return{n:o?o.n:'',x:o?o.x:''}},id);
+  t=await tap(id,/^Vừa/);await closeAll();
+  const sV=await p.evaluate(id=>{const v=RV(id);window.__a1=aff(v,S);j95sync();render();return 1},id);await p.waitForTimeout(1200);
+  let s2=await p.evaluate(id=>{const v=RV(id);return{stage:homePeople().some(x=>x.ref===v),chip:[...document.querySelectorAll('span,div')].some(e=>e.offsetParent&&e.children.length<3&&e.textContent.includes('Đang có khách: ')&&e.textContent.includes(v.name)),chipTxt:HG.chip+' / '+v.name,t1:invCount(S,e=>e.k==='tragoi'),t0:window.__t0,real:window.__a1-window.__a0}},id);
+  let lg=await lastLog(/Ngươi pha/);let m=lg.match(/Thiện cảm ([+-]?\d+)/);
+  ck(t==='ok'&&s2.stage,`Vừa (tap ${t}): guest on the stage`);
+  ck(/^Vừa · Mời trà, tiếp chuyện$/.test(s.n)&&/tốn: 1 gói Trà Long Tĩnh/.test(s.x),`tea before: «${s.n}» ${s.x.slice(0,60)}`);
+  ck(s2.t1===s2.t0-1&&/Trà Long Tĩnh/.test(lg),`tea spent: chest ${s2.t0}→${s2.t1}, named «${lg.slice(0,90)}»`);
+  ck(m&&+m[1]===s2.real,`result prints the real thiện cảm: printed ${m&&m[1]}, applied ${s2.real}`);ck(s2.chip,'chip «Đang có khách» on screen: '+s2.chipTxt);
+  if(SHOT)await p.screenshot({path:`${SHOT}/${dev}-2-guest.png`});
+  /* 4: secret act with the guest in the room — the warning read from the RENDERED act card (her person card → door → option buttons) */
+  s=await p.evaluate(id=>{const v=RV(id);BAL.hg.wit.base=300;Q.length=0;try{closeModal()}catch(e){}render();const P=curPeople();const gp=P.find(x=>x.ref===v);let txt='',door='';
+   try{const D=DOOR.T.find(r=>r.acts&&r.acts.a&&r.acts.a.includes('rumor'))||DOOR.T.find(r=>r.acts&&r.acts.a&&r.acts.a.includes('spy'));door=D?D.k:'';popIdx=P.indexOf(gp);doorOpen(gp,D.k);if(document.getElementById('modal').hidden)showModal()}catch(e){txt='ERR '+e.message}
+   const M=document.getElementById('modal');const B=[...M.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.innerText.replace(/\s+/g,' '));txt=txt||B.find(x=>x.includes('đang ở đây có thể trông thấy'))||B.join(' | ').slice(0,200);
+   Q.length=0;try{closeModal()}catch(e){}
+   const t=liveRivals(true).find(x=>x!==S&&x!==v&&!sameHouse(S,x)&&x.alive&&!x.out);
+   const e0=evG(v,S),w0=(S.wrongs||[]).length;let n=0;for(;n<12&&(S.wrongs||[]).length===w0;n++){used=0;try{runAct(S,t,"rumor")}catch(e){}}
+   return{line:txt,door,deed:(S.wrongs||[]).length>w0,e0,e1:evG(v,S),saw:JSON.stringify(S.wsee||{}).includes("v"+v.id),nm:v.name,lg:(S.logs||[]).slice(0,30).some(x=>String(x).includes(v.name+" đang ngồi trong phòng, đã trông thấy")),miss:(S.logs||[]).slice(0,30).some(x=>String(x).includes(v.name+" ngồi ngay đó mà không hay biết gì"))}},id);
+  const wi=s.line.indexOf('đang ở đây có thể trông thấy');
+  ck(/đang ở đây có thể trông thấy \((Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững)\)/.test(s.line),`before the tap (rendered act card, door ${s.door}): `+s.line.slice(Math.max(0,wi-60),wi+45));
+  ck(s.deed&&(s.lg&&s.saw||!s.lg&&s.miss)/* odds are capped (BAL.odds.hi): seen → witness + named; missed → named «không hay biết» */,`after: deed ${s.deed}, witness ${s.saw}, named seen ${s.lg} / missed ${s.miss}, pieces ${s.e0}→${s.e1}`);
+  /* 5 (dò la heard): the printed thiện cảm = the applied one (RV-E2-34 5) */
+  s=await p.evaluate(id=>{const v=RV(id);if(!hgIsGuest(v))return{skip:1};const a0=aff(v,S);used=0;const T=liveRivals(true).filter(x=>x!==S&&x!==v&&!sameHouse(S,x)&&x.alive&&!x.out);let lg='',miss='';
+   for(const t of T){for(const k of ['spy','spyk']){used=0;try{runAct(S,t,k)}catch(e){}const L=(S.logs||[]).slice(0,8).map(x=>String(x).replace(/<[^>]+>/g,''));lg=L.find(x=>x.includes(v.name+' đang ngồi đó, nghe được'))||'';miss=L.find(x=>x.includes(v.name+' ngồi đó nhưng không nghe ra'))||'';if(lg||miss)break}if(lg||miss)break}
+   const m=lg.match(/Thiện cảm ([+-]?\d+|không đổi)/);return{lg,miss,printed:m?(m[1]==='không đổi'?0:+m[1]):null,real:aff(v,S)-a0}},id);
+  ck(s.skip||(s.lg&&s.printed===s.real)||(!s.lg&&s.miss&&s.real===0),`dò la heard prints the applied thiện cảm: ${JSON.stringify(s).slice(0,160)}`);
+  /* 3b: next khắc the received guest leaves (or stays one khắc with a stated reason) */
+  s=await p.evaluate(id=>{const v=RV(id);const out=[];for(let k=1;k<=3;k++){used=k;j95sync();const r=S.roster.P["v"+v.id][j95kh()];out.push(r[0]+":"+r[1])}return{out,ling:S.hg.ling[v.id]||''}},id);
+  const leftAt=s.out.findIndex(x=>!/^home/.test(x));ck(leftAt===0||(leftAt===1&&s.ling),`Vừa then leaves: ${s.out.join(' ')}${s.ling?' (reason: '+s.ling+')':''}`);
+  /* 5: away */
+  await prep();await p.evaluate(()=>{S.place="nhv"});id=await bring(2);
+  s=await p.evaluate(id=>{const v=RV(id);return{qt:Q.map(m=>m&&m.t).join('/'),q:Q.length,row:S.roster.P["v"+v.id][j95kh()][0],st:S.hg.st[v.id]}},id);
+  ck(s.q===0&&s.row!=='home'&&s.st==='out',`away: no card, goes back (row ${s.row}, st ${s.st}, cards ${s.q}: ${s.qt})`);
+  /* 6b: no tea → plain «Tiếp chuyện» */
+  await prep();await teaOnly(0,0);id=await bring(3);
+  s=await p.evaluate(()=>{const m=Q.find(x=>x&&x.t==='Có khách tới thăm');return m?m.opts.map(o=>o.n+' {'+JSON.stringify(o.fx)+'}'):[]});
+  ck(s.some(x=>/^Vừa · Tiếp chuyện \{\{\}\}$/.test(x)),'no tea: '+s.join(' | '));
+  /* 14: two guests, ONE tea — the second «Mời trà» finds the chest empty at the tap */
+  await prep();await teaOnly(1,0);const id1=await bring(4),id2=await bring(5);
+  s=await p.evaluate(([a,b])=>[a,b].map(id=>{const m=Q.find(x=>x&&x.__hg===id);return m?(m.opts.find(o=>/^Vừa/.test(o.n))||{}).n:'none'}),[id1,id2]);
+  t=await tap(id1,/^Vừa/);const tA=await p.evaluate(()=>invCount(S,e=>e.k==='tragoi'));
+  const a0=await p.evaluate(id=>aff(RV(id),S),id2);t+='/'+(await tap(id2,/^Vừa/));
+  s2=await p.evaluate(([id,a0])=>({tea:invCount(S,e=>e.k==='tragoi'),real:aff(RV(id),S)-a0,nm:RV(id).name}),[id2,a0]);
+  lg=await lastLog(new RegExp('mời '+s2.nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));m=lg.match(/Thiện cảm ([+-]?\d+)/);
+  ck(t==='ok/ok'&&s[0]===s[1]&&tA===0&&s2.tea===0&&!/dùng hết 1/.test(lg)&&/đã dùng hết, đành mời vào tiếp chuyện suông/.test(lg)&&m&&+m[1]===s2.real,`two guests one tea (${s.join(' / ')}): tea 1→${tA}→${s2.tea}, 2nd «${lg.slice(0,110)}» printed ${m&&m[1]} applied ${s2.real}`);
+  await closeAll();
+  /* 15: stacked chest — 2 live + 3 stacked = 5; after one tea «rương còn 4»; a tea only in the stack is brought out and poured */
+  await prep();let n0=await teaOnly(2,3);id=await bring(6);t=await tap(id,/^Vừa/);
+  s=await p.evaluate(()=>invCount(S,e=>IT[e.k]&&IT[e.k].kd==='Trà'));lg=await lastLog(/Ngươi pha/);
+  ck(t==='ok'&&n0===5&&s===4&&/rương còn 4 món trà/.test(lg),`stacked chest: ${n0}→${s}, «${lg.slice(-80)}»`);await closeAll();
+  await prep();n0=await teaOnly(0,2);id=await bring(7);s=await p.evaluate(id=>{const m=Q.find(x=>x&&x.__hg===id);return m?(m.opts.find(o=>/^Vừa/.test(o.n))||{}).n:''},id);t=await tap(id,/^Vừa/);
+  s2=await p.evaluate(()=>invCount(S,e=>IT[e.k]&&IT[e.k].kd==='Trà'));lg=await lastLog(/Ngươi pha/);
+  ck(t==='ok'&&/Mời trà/.test(s)&&n0===2&&s2===1&&/rương còn 1 món trà/.test(lg),`stack-only chest pours: «${s}» ${n0}→${s2}, «${lg.slice(-60)}»`);await closeAll();
+  /* 8: must-visit — the Hoàng hậu (hg card) */
+  await prep();s=await p.evaluate(()=>{const q=liveRivals(true).find(v=>v.queen&&v!==S&&v.alive&&!sameHouse(S,v));if(!q)return{none:1};const R=S.roster;for(let i=0;i<4;i++)R.P["v"+q.id][i]=["home","visit","me","sang thăm cung ngươi"];j95sync();
+   const m=Q.find(x=>x&&x.__hg===q.id);return{n:m?m.opts.map(o=>o.n):[],h:String(m&&m.h||'').replace(/<[^>]+>/g,' ')}});
+  ck(s.none||(s.n.length===2&&!s.n.some(x=>/Cáo bệnh/.test(x))&&/Không thể cáo bệnh/.test(s.h)),`must-visit Hoàng hậu: ${s.none?'no queen this life':s.n.join(' | ')+' — '+s.h.slice(-70)}`);
+  /* 12 + 13: ONE VISIT = ONE CARD — the visitor's own cards (real generators) at her palace */
+  const own=async(kind,n,queen)=>p.evaluate(([kind,n,queen])=>{const L=liveRivals(true).filter(v=>v!==S&&!sameHouse(S,v)&&v.alive&&!v.out&&(queen?v.queen:!v.queen));const v=L[n%Math.max(1,L.length)];if(!v)return{none:1};
+   const R=S.roster,kh=j95kh();let c=null;
+   if(kind==='agSeek'){for(let i=0;i<4;i++)R.P["v"+v.id][i]=["home","ag_talk","me",""];const pl={id:"v"+v.id,vid:v.id,k:"talk",act:"trò chuyện với",pl:"home",kh,k1:kh,t:"me",key:R.key,why:""};c=agSeekCard(pl,v);Q.push(c);j95sync()}
+   else if(kind==='apSorry'){for(let i=0;i<4;i++)R.P["v"+v.id][i]=["home","visit","me","sang thăm cung ngươi"];j95sync()/* the gate queues its card first … */;c=AP_MK.apSorry({who:v});Q.push(c)/* … then her own card comes: the hg card must go */}
+   else if(kind==='gm'){const G=L.slice(n%Math.max(1,L.length)).concat(L);let w=null;for(const x of G){c=gmCard(x);if(c){w=x;break}}if(!w)return{none:1};for(let i=0;i<4;i++)R.P["v"+w.id][i]=["home","visit","me","sang thăm cung ngươi"];
+    j95sync()/* the gate queues its card first … */;Q.push(c)/* … then AG-MEET's card for the same person: the hg card must go */;showModal();return{id:w.id,nm:w.name,q:Q.map(m=>m.t)}}
+   showModal();return{id:v.id,nm:v.name,q:Q.map(m=>m.t)}},[kind,n,!!queen]);
+  /* 12b: the daily cap (jevc) / j68 cadence may HOLD her own card for a later day: the gate then announces her once with its own card — still ONE */
+  await prep();await p.evaluate(()=>{S.evc={d:wk(),n:{visit:99,harm:99,ky:99,opt:99}}});s=await own('apSorry',11,false);
+  if(!s.none){await p.evaluate(()=>{j95sync()});const c=await cards(s.id);const inR=await p.evaluate(id=>homePeople().some(x=>x.ref===RV(id)),s.id);ck(c.length<=1&&(c.length===1||!inR),`own card held by the day cap (queue after draw ${s.q.join('/')||'—'}): ${c.length} card ${c.join(' ; ').slice(0,80)}, in the room ${inR} (held = her visit is put off, she is not in the room unannounced)`);await closeAll()}
+  await p.evaluate(()=>{window.__e68off=1;window.__evc0=BAL.evc.on;BAL.evc.on=0})/* the cadence gates are off for 12–13 (tested in 12b; the natural run 17 keeps them on) */;
+  for(const [kind,n,re] of [['agSeek',8,/^Không tiếp/],['apSorry',9,/^Lạnh lùng/],['gm',10,/./]]){await prep();const o=await own(kind,n,false);if(o.none){ck(true,kind+': no visitor');continue}
+   const c1=await cards(o.id);t=await tap(o.id,re);await p.evaluate(()=>{j95sync()});const c2=await cards(o.id);
+   s=await p.evaluate(([id,kind])=>{const v=RV(id);const kh=j95kh();return{row:S.roster.P["v"+v.id][kh][0],stage:homePeople().some(x=>x.ref===v),chip:HG.chip.includes(v.name),st:S.hg.st[v.id],ling:S.hg.ling[v.id]||''}},[o.id,kind]);
+   const okOne=c1.length===1&&c2.length===0;const okGo=kind==='agSeek'?(s.st==='out'&&s.row!=='home'&&!s.stage&&!s.chip):(s.st==='in');
+   ck(t==='ok'&&okOne&&okGo,`own card ${kind} (queue ${o.q.join('/')}): cards before ${c1.length} [${c1.join(' ; ').slice(0,120)}] after ${c2.length}; tap ${t}; st ${s.st} row ${s.row} stage ${s.stage} chip ${s.chip}`);await closeAll()}
+  await prep();s=await own('agSeek',0,true);
+  if(s.none)ck(true,'queen own card: no queen this life');else{const c=await cards(s.id);ck(c.length===1&&!/Không tiếp/.test(c[0])&&/Tiếp chuyện/.test(c[0]),`queen own card (agSeek, queue ${s.q.join('/')}): ${c.join(' ; ')}`);await closeAll()}
+  await p.evaluate(()=>{window.__e68off=0;BAL.evc.on=window.__evc0});
+  /* 9: servants — a visitor's retinue, then a servant on her own errand */
+  await prep();s=await p.evaluate(()=>{const free=x=>x&&x.sid!=null&&!(J95.px||{})['s'+x.sid];const L=liveRivals(true).filter(v=>v!==S&&!sameHouse(S,v)&&!v.queen&&v.alive&&!v.out&&(v.staff||[]).some(free));const v=L[0];if(!v)return{none:1};const sv=v.staff.find(free);const R=S.roster,sid="s"+sv.sid;
+   for(let i=0;i<4;i++){R.P["v"+v.id][i]=["home","visit","me","sang thăm cung ngươi"];R.P[sid][i]=["home","go","v"+v.id,v.name+" sang thăm, chọn người theo hầu · đang trên đường"]}j95sync();
+   return{id:v.id,sid,atDoor:R.P[sid][j95kh()][0]}});
+  if(!s.none){t=await tap(s.id,/^Vừa/);await closeAll();
+   s2=await p.evaluate(([vid,sid])=>{const R=S.roster;j95sync();render();const inRoom=R.P[sid][j95kh()][0];const chip=hgPresent().join(', ');const L=liveRivals(true).filter(v=>v!==S&&!sameHouse(S,v)&&!v.queen&&v.alive&&!v.out);
+    const w=L.find(x=>x.id!==vid&&(x.staff||[]).some(y=>y&&y.sid!=null));let er=null;if(w){const s2=w.staff.find(y=>y&&y.sid!=null),id2="s"+s2.sid;const kh=j95kh();for(let k=kh;k<4;k++)R.P[id2][k]=["home","go",null,"hết phiên, sang thăm bạn thân"];j95sync();
+     er={sv:S.hg.sv[id2],row:R.P[id2][kh][0],log:(S.logs||[]).slice(0,6).some(x=>String(x).includes('tới cung ngươi')&&String(x).includes('sang thăm bạn thân')),chip:hgPresent().join(', ').includes(s2.name)}}return{inRoom,chip,er}},[s.id,s.sid]);
+   ck(t==='ok'&&s.atDoor!=='home'&&s2.inRoom==='home'&&/cùng \d+ người hầu/.test(s2.chip),`retinue: at the door ${s.atDoor} · received ${s2.inRoom} · chip «${s2.chip}»`);
+   ck(!s2.er||(s2.er.row==='home'&&s2.er.log&&s2.er.chip),`errand servant announced + on the chip: ${JSON.stringify(s2.er)}`);
+   if(SHOT)await p.screenshot({path:`${SHOT}/${dev}-3-retinue-chip.png`})}else ck(true,'retinue: no visitor with free staff');
+  /* 11 law 1: a consort who receives HER pours from her OWN chest — she stands in the host's palace first */
+  const host=async(queen)=>p.evaluate(queen=>{const v=liveRivals(true).find(x=>x!==S&&!sameHouse(S,x)&&x.alive&&!x.out&&!x.confined&&!x.queen);if(!v)return{none:1};
+   if(queen){S.rank=7;v.rel=netTh(v,"ghet")-5/* she hates her (aff(v,S) = v.rel) */}else if(aff(v,S)<=netTh(v,"ghet"))v.rel=0;
+   v.inv=(v.inv||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));v.invS=(v.invS||[]).filter(e=>!(e&&IT[e.k]&&IT[e.k].kd==='Trà'));v.inv.push({k:'trahop',from:'noivu'});
+   const k=palaceOf(v);const R=S.roster;for(let i=0;i<4;i++)R.P["v"+v.id][i]=[k,"rest",null,"ở cung mình"];S.place=k;S.hg=null;if(S.visit){delete S.visit.tk;S.visit.msg=""}j95sync();
+   S.confined=0;used=0;Q.length=0;popIdx=null;try{visitPal(v.id)}catch(e){return{err:e.message}}const n=invCount(v,e=>e.k==='trahop');renderStage();
+   const lg=(S.logs||[]).slice(0,5).map(x=>String(x).replace(/<[^>]+>/g,'')).find(x=>x.includes('mời ngươi (trà trong rương của nàng'))||'';return{here:S.place===k,pop:popIdx,n,lg,msg:String(S.visit&&S.visit.msg||'').replace(/<[^>]+>/g,''),hate:aff(v,S)<=netTh(v,"ghet")}},queen);
+  s=await host(false);ck(s.none||(s.here&&s.pop!=null&&s.n===0&&/Trà Quân Sơn ngân châm/.test(s.lg)),`host pours her own tea: ${JSON.stringify(s).slice(0,220)}`);
+  /* 16 law 1: SHE is the Hoàng hậu, the host hates her → received coldly, never «cáo bệnh», no tea */
+  s=await host(true);ck(s.none||(s.here&&s.hate&&s.pop!=null&&s.n===1&&!/cáo bệnh không tiếp/.test(s.msg)&&/không dám cáo bệnh/.test(s.msg)),`she is Hoàng hậu at a hating host: ${JSON.stringify(s).slice(0,220)}`);
+  /* 17: natural run — 160 steps at home; at every modal draw no visitor holds two announcement cards */
+  s=await p.evaluate(async()=>{S.rank=Math.min(S.rank,3);S.hg=null;Q.length=0;try{closeModal()}catch(e){}S.place="home";const vis=m=>m&&(m.__hg!=null?m.__hg:(m.who&&Array.isArray(m.who.w)&&m.who.w[0]==='r'&&hgCardOf(m,RV(m.who.w[1]))?m.who.w[1]:null));
+   const st={draws:0,dbl:0,ex:[],hg:0,own:0,ownW:0,steps:0,un:0,unx:[]};const sm=showModal;showModal=function(){const r=sm.apply(this,arguments);try{st.draws++;const C={};for(const m of Q){const id=vis(m);if(id==null)continue;C[id]=(C[id]||0)+1}
+     for(const id in C)if(C[id]>1){st.dbl++;if(st.ex.length<4)st.ex.push(Q.filter(m=>vis(m)==id).map(m=>m.t).join('+'))}const m=Q[0];if(m&&m.__hg!=null)st.hg++;else if(vis(m)!=null){st.own++;if(m.__hgW)st.ownW++}}catch(e){}return r};
+   for(let i=0;i<160&&!S.dead;i++){st.steps++;if(S.place!=="home"&&!S.confined&&!S.out){try{goTo("home")}catch(e){}}
+    for(let k=0;k<8&&Q.length&&!S.dead;k++){showModal();const M=document.getElementById('modal');const B=[...M.querySelectorAll('.opt[data-m]')].filter(b=>b.offsetParent&&!b.disabled);if(B.length)B[Math.floor(Math.random()*B.length)].click();else{try{closeModal()}catch(e){Q.shift()}}}
+    try{const ov=document.getElementById('ov');if(ov&&!ov.hidden)ov.hidden=true}catch(e){}S.mg=null;
+    if(used<3&&Math.random()<.7){try{if(can(1))spend(1);j95sync()}catch(e){}}else{try{nextBuoi()}catch(e){}}if(Q.length)showModal();
+    /* nobody of another palace stands on her stage without a card (in the queue) or a «received» answer */
+    try{if(S.place==="home"&&hgOn()){const kh=j95kh();for(const x of homePeople()){const v=x&&x.ref;if(!v||v===S||!rivals.includes(v)||sameHouse(S,v))continue;const stx=S.hg&&S.hg.st[v.id];if(stx==="in"||Q.some(m=>m&&(m.__hg===v.id||hgCardOf(m,v))))continue;st.un++;if(st.unx.length<4)st.unx.push(v.name+':'+stx+':'+String(S.roster.P['v'+v.id][kh]))}}}catch(e){}}
+   showModal=sm;return st});
+  ck(s.dbl===0&&s.un===0,`natural ${s.steps} steps at home: draws ${s.draws}, hg cards ${s.hg}, own visit cards ${s.own} (wrapped ${s.ownW}), double ${s.dbl} ${s.ex.join(' / ')}, unannounced on her stage ${s.un} ${s.unx.join(' / ')}`);
+  if(errs.length){ck(false,'page errors '+errs.slice(0,3).join(' / '))}
+  console.log(r.join('\n'));await p.close()}
+ console.log(bad?'FAIL '+bad:'PASS');await b.close();process.exit(bad?1:0)})();
