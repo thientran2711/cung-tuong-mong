@@ -1068,7 +1068,7 @@ SS-TAG-A (STORY-SPINE step 7, origins 1–5) | review/ss-tag-a | session_01964iz
 SS-TAG-B (STORY-SPINE step 7, origins 6–9) | review/ss-tag-b | session_01964izD9fB18qoECWiyCjZW (opus, Foreman D) | DONE review/ss-tag-b d9c6de98 → merge into story-spine-b, archived | 30/11 21:57Z
 F-RV7 (reviewer review/f-item-use-b2 5b89f27a) | reports/F-RV7.md | session_01UV1SziRTL7r4yo6b8GTYVW (opus, FOREMAN F c1) | RUNNING | 30/11 21:46Z
 E2-N23 (TASKS_OPEN N23 toilette mock: check first, finish only what is missing) | review/e2-n23-toilette | session_01DgYSWnBqegvTXXmSv5htuM (opus, Foreman E2 c4) | DONE on review/mock-stage 92e8f54f; upload needs MAIN (archived) | 30/11 21:48Z
-E2-HOME-GUEST-3 (fix RV-E2-34 FAIL: one visit one card, tea at tap + stack count, must-visit both ways, applied deltas, robot dead paths) | review/e2-home-guest (base e2-home-guest-rv2-e2 5f375440) | session_01DgYSWoynfBR6ic2TYXKaoF (opus, Foreman E2 c4) | RUNNING | 30/11 21:48Z
+E2-HOME-GUEST-3 (fix RV-E2-34 FAIL: one visit one card, tea at tap + stack count, must-visit both ways, applied deltas, robot dead paths) | review/e2-home-guest (base e2-home-guest-rv2-e2 5f375440) | session_01DgYSWoynfBR6ic2TYXKaoF (opus, Foreman E2 c4) | DONE RV READY e274c883 (archived) | 30/11 21:48Z
 RV-E2-35 (re-reviewer review/e2-ev-tier7 8c08a2ff) | reports/e2-ev-tier7-rv2-e2.md | session_01DgYSWmW1mhN2YUWxrQXBdm (opus, Foreman E2 c4) | DONE PASS efa37923 (archived) | 30/11 22:07Z
 F-QC2 (standing QC + reviewer review/f-gate-log fd09cfc1) | reports/F-QC2.md | session_01UV1SziJ5KZroPsCHkakie5 (sonnet, FOREMAN F c1) | RUNNING | 30/11 22:27Z
 RV-E2-36 (re-reviewer review/e2-night-flow 66b2cbab) | reports/e2-night-flow-rv2-e2.md | session_01DgYSWkfxXsQSpWwwFyVHrh (opus, Foreman E2 c4) | RUNNING | 30/11 22:45Z
@@ -1093,3 +1093,4 @@ E2-N16-FIX (fix RV-E2-41 FAIL items 1–13 on N16 unit 1, 12 cards) | review/e2-
 E2-N16-U2-2 (successor of E2-N16-BUILD: finish N16 unit 2 = 7 cards + RV-E2-41 lessons, rebase on unit-1 fix) | review/e2-n16-cards-u2 (WIP 606eee14) | session_01DgYSWmLk9nEa4ULj5e3N2C (opus, Foreman E2 c5) | RUNNING | 01/12 00:41Z
 B-CHAIN-2 (Đổi người change-mode: current companion busy/not pre-selected → can't keep pick; whole picker family) | review/b-chain-keep | session_01N1tNP3udLMSU2teN5VK9gE (opus, FOREMAN B c4) | RUNNING | 01/12 00:49Z
 E2-HT-SEEKS-3 (fix RV-E2-38 blocking: htsHearCard shown≠applied + rival two-way cut; law-11 scan) | review/e2-ht-seeks (base e2-ht-seeks-rv2-e2 056b3087) | session_01DgYSWna5cFSYxuMRJABz1t (opus, Foreman E2 c5) | RUNNING | 01/12 00:50Z
+RV-E2-42 (re-reviewer r3 review/e2-home-guest e274c883, strict runtime probes) | reports/e2-home-guest-rv3-e2.md | session_01DgYSWkmTRPpjfzMVnzaqAh (opus, Foreman E2 c5) | RUNNING | 01/12 00:55Z
