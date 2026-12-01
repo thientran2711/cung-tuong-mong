@@ -44,6 +44,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
   const X={mediate:()=>{const f=liveRivals(true).find(v=>v!==as[0]&&v.alive);return f?key(f):null},facJoin:()=>null,blockf:()=>null};
   for(const k of Object.keys(RCVK)){const a=as[0];if(!a)break;let d=null;try{window.__j95boff=1;d=PEND.rcvAsk({k,a:key(a),x:X[k]?X[k]():null})}catch(e){o.kinds[k]={err:String(e).slice(0,80)};continue}finally{window.__j95boff=0}
    if(!d){o.kinds[k]=null;continue}const c={t:"t",h:d.t,opts:d.o,pid:"rcvAsk"};const raw=d.o.length;const f=fold(c);o.kinds[k]={raw,n:f.length,tiers:f.map(x=>x.t),names:f.map(x=>x.n),law3:f.every(x=>x.x.trim()||Object.keys(x.fx||{}).length)}}
+  /* law 11: RCVK.witBribe (jcover, her witness bribe; buildable only after she saw a deed) — its slots, folded the same way */try{const W=RCVK.witBribe.opts(as[0],S).map(x=>({n:x.n,fx:x.fx,x:x.x,rs:x.i}));const c={t:"t",h:"x",opts:W,pid:"rcvAsk"};const f=fold(c);o.wit={tiers:f.map(x=>x.t),names:f.map(x=>x.n)}}catch(e){o.wit={err:String(e).slice(0,100)}}
   {const d=PEND.rcvHelp({a:as[0].id});if(d){const c={t:"t",h:d.t,opts:d.o,pid:"rcvHelp"};const raw=d.o.length;const f=fold(c);o.kinds.rcvHelp={raw,n:f.length,tiers:f.map(x=>x.t),names:f.map(x=>x.n)}}}
   /* 3 gate */o.g={callMaid:rcvAsk("call",as[0],S),invMaster:rcvAsk("invite",m,S),q:S.ordQ.length};
   const mate=liveRivals(true).find(v=>v.alive&&!v.out&&liveRivals(true).some(w=>w!==v&&w.alive&&!w.out&&sameHouse(v,w)));
@@ -66,6 +67,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  ok(r.c1&&r.c1.opts&&r.c1.opts.filter(x=>x.n!=="Để sau").length===3&&r.c1.opts.filter(x=>x.n!=="Để sau").map(x=>x.t).join()==="0,1,2"&&/Từ chối/.test(r.c1.opts[0].n)&&/Giúp hết lòng/.test(r.c1.opts[1].n)&&/Mách lẻo/.test(r.c1.opts[2].n),'2 master\'s order: 4 answers → NHẸ Từ chối · VỪA Giúp hết lòng · NẶNG Mách lẻo',r.c1&&r.c1.opts);
  const K=Object.entries(r.kinds||{}).filter(([k,v])=>v&&!v.err);const bad=K.filter(([k,v])=>!(v.n<=3&&new Set(v.tiers).size===v.n&&v.tiers.every(t=>t===0||t===1||t===2)&&(v.law3!==false)));
  ok(K.length>=5&&!bad.length,`2 every receiver card she can get (${K.length} kinds) folds to ≤ 3, one per tier, law 3 face`,{bad,all:K.map(([k,v])=>k+":"+v.raw+"→"+v.n)});
+ ok(r.wit&&String(r.wit.tiers)==="0,1"&&/Từ chối/.test(r.wit.names[0]),'2 law 11: «Lời mua chuộc» (witBribe) folds too: NHẸ Từ chối · VỪA Nhận bạc',r.wit);
  ok(r.g&&r.g.callMaid===""&&r.g.invMaster===""&&r.g.q===0&&r.g.invOther===true,'3 no «ghé chơi cung» to a maid, no invitation from her own palace; others still invite her',r.g);
  ok(!r.g||!r.g.npcMate||(r.g.npcMate[0]===false&&r.g.npcMate[1]===false),'3 law 1: an NPC palace-mate is never invited / visited in her own palace',r.g&&r.g.npcMate);
  ok(r.gm&&r.gm.names.filter(n=>n==="Hầu chuyện").length===1&&!r.gm.names.some(n=>/^(Hỏi han sức khỏe|Khen tài nghệ nàng|Chia sẻ bí mật)/.test(n))&&r.gm.names.length<=2&&!r.gm.names.includes("Khéo cáo lui")&&r.gm.var,'4 B40 «Có người đến»: ONE fixed button «Hầu chuyện» (variant on its face), no «Khéo cáo lui»',r.gm);
