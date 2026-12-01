@@ -176,3 +176,20 @@ Finger tap (`touchscreen.tap`, hasTouch, file:// offline page, SW blocked, http 
 
 ### Laws touched
 law 1 (one rcvSabO path for her and NPCs) ✓ · law 3 (face before: chứng cứ + Đức marks; after: real Đức + real chứng cứ named) ✓ · law 4 (covDeedN / covDeedX one source) ✓ · law 6a (the told chứng cứ exists: the ask deed is the real wrong) ✓ · law 7 (no %, marks) ✓ · law 9 (kit rows, no custom part) ✓ · law 11 (rcvSabO family scan; actCSee every printer via one function) ✓.
+
+## RV-D-35 delta 2 (review/ev-face-svt-r3 4a5d7b6f, EV-FACE-SVT-FIX-2) — **PASS de5d60e6**
+PRIORITY #1 CHECK: OD L2677 (Tốn exact, Được / Mất marks), L2384 / L2394 | main **3edaeb16** (moved past e3831aa9: LB-1 lb1-28 kit-d-road-union-rv9) | review/*: ev-face-svt-r3 4a5d7b6f on my 6ce4de78, ld1-bundle-12b 9a6f188c | claims: EV-FACE-SVT-FIX-2 SSK.
+KIT CHECK: reuses kitParse rows, markTxt marks, kit §13.16 `ton`, rcvSabAdd «kèm ngay» piece, covDeedX; no kit part added. kit-std-scan REPORT_ONLY Fold + iPad: lander 0 = LIVE 3edaeb16 0 (PASS).
+
+### Lander
+LIVE moved to 3edaeb16, so I merged it into r3: one conflict, dev/build/jdf.js dfActs line = -c actCSee Tốn (12b) vs LIVE K-PLAQUE-NOTE `road:F.road` → both kept (not this worker's code); built files taken from LIVE (lander rebuilds). **review/ev-face-svt-r3-rv35 de5d60e6** = FF of LIVE 3edaeb16 (contains 12b 9a6f188c + my 6ce4de78 + r3 4a5d7b6f). All runs below on that tree, offline build.
+
+### Checklist
+- **Ally «kể»**: rcvSabO writes the asker's deed «xin đồ cấm của <holder>» (illbuy kind) BEFORE evA → the told evidence lands; the result line prints the REAL evA return and «ngươi Đức −2». Her road (R14) ✓ · NPC→her (R14c) ✓ · **NPC↔NPC** (my probe, 4 asks with answer «kể» forced): asker deed «illbuy: xin đồ cấm của …», NPC Đức −2, evA got 1, line «… đi kể với Hoàng hậu …» ✓.
+- **Face of «kể»: marks are right.** She does not pick «kể»: the holder picks among Đưa / Nhường / từ chối / kể (rcvPick), so from her side the deed Đức is an outcome of one answer, not a sure cost → kèm-ngay piece with kit marks («Đức −−», clamped), OK by OD L2677. Đưa / Nhường (deed + −2) and «khéo từ chối» (nothing) unchanged vs my OK.
+- **S5 actCSee clamp**: face = real take at Đức 0 / 1 / 60 for 17 acts (R16, bad 0); my mutation (clamp removed) → R16 FAIL (bad 34).
+- **j70 finger tap (mine)**: hasTouch, SW blocked, off-host http aborted; «Luân hồi» picker closed by a finger tap on «Bỏ qua», chapter toast waited out, start70 card via the game's own showModal; `touchscreen.tap` on the «Bày mưu:» card → enlarged card «Tốn Đức 4» (plot 2 + strike 2) → tap «Chọn». **Fold 755x1000** «tung tin qua thái giám»: Đức 60 → 58, plot deeds +1, KẾT QUẢ «MẤT Đức −2». **iPad 1180x820** «nhờ bà bán hoa truyền chuyện»: Đức 60 → 58, plot +1, KẾT QUẢ «MẤT Đức −2» (looked at the shot: result card, chip «Đức −2», no cut text). Pick = plot −2 only on both. Scratch only, deleted.
+- **Gates** (lander): deed-duc-face **Fold 2/2 + iPad 2/2 PASS** · previous **6ce4de78 FAIL 4** (R14 «kể» deed 0 / room +0, R14 face, R14c, R16) · **LIVE 3edaeb16 FAIL 35** · my mutations M1 (rcvIllAskDeed removed) FAIL 2, M2 (actCSee clamp removed) FAIL 1 · rcv-sab-face PASS · tell-face PASS · scheme-bac-face PASS · tat-duc-face PASS · LIVE's new kit gates on the merged jdf: kit-evid-exact 93/93, kit-tier-range-dup 545/545, kit-plaque-toncut 8/8, kit-tier-rows PASS, kit-hint-road-nghi PASS · one-core PASS (fails 0) · oldsave-r1 (LIVE 3edaeb16 build → lander) **16 / 16** · kit-std 0 = LIVE · 0 file deletions.
+- Follow-up still open (not a regression vs LIVE): S6 witness nhẹ / nặng sure Đức in «kèm» (OD L2677 → Tốn exact).
+
+**RV-D-35: PASS de5d60e6** (review/ev-face-svt-r3-rv35, FF of LIVE 3edaeb16; lander rebuilds the built files).
