@@ -75,12 +75,12 @@ function kitLineRange0(L,o){L=[].concat(L||[]).map(x=>kitLineOf(String(x==null?"
   for(const s0 of kSplitTop(ln,/ · /y)){const s=s0.trim(),p=P(s);if(!p)continue;
    if(first&&OD.test(p)){const w=kitOddsCanon(kitOddsNorm(p));const i=KIT_ODDS.indexOf(w);if(i>=0){lv=i;rolled++}first=false;continue}first=false;
    const ml=s.match(/^\s*(?:<[^>]+>)*\s*(tốn|thành|hỏng|bại|ngay|kèm)\s*:\s*/i);let v=s;if(ml){lab=ml[1].toLowerCase().replace("bại","hỏng");v=s.slice(ml[0].length)}else if(lab==="tốn")lab="";
-   if(lab==="tốn"){for(const q0 of kSplitTop(P(v),/, /y)){const q=q0.trim();if(!q)continue;let m=q.match(/^(\d+)\s+(khắc)$/),k,n,u=0;if(m){k="khắc";n=+m[1];u=1}else{m=q.match(/^([\p{L}][\p{L} ]*?)\s+[-−]?(\d+)$/u);if(m){k=m[1];n=+m[2]}}
-     if(k==null){if(!tonX.includes(q))tonX.push(q);continue}const e=ton.get(k)||{u,n:k,v:new Map()};e.v.set(vi,(e.v.get(vi)||0)+n);ton.set(k,e)}continue}/* one variant's pieces of the same stat add up; the range is over the variants */
+   if(lab==="tốn"){for(const q0 of kSplitTop(P(v),/, /y)){const q=q0.trim();if(!q||/^không$/i.test(q))continue;/* K-TON-ZERO: «không» is no price (a tier that takes nothing: its range starts at 0) */let m=q.match(/^(\d+)(?:\s+đến\s+(\d+))?\s+(khắc)$/),k,n,h,u=0;if(m){k="khắc";n=+m[1];h=m[2]!=null?+m[2]:n;u=1}else{m=q.match(/^([\p{L}][\p{L} ]*?)\s+[-−]?(\d+)(?:\s+đến\s+[-−]?(\d+))?$/u);if(m){k=m[1];n=+m[2];h=m[3]!=null?+m[3]:n}}
+     if(k==null){if(!tonX.includes(q))tonX.push(q);continue}const e=ton.get(k)||{u,n:k,v:new Map()};const o0=e.v.get(vi)||[0,0];e.v.set(vi,[o0[0]+Math.min(n,h),o0[1]+Math.max(n,h)]);ton.set(k,e)}continue}/* one variant's pieces of the same stat add up; the range is over the variants *//* K-TIER-RANGE-DUP (RV-D-20 F1, P5 «Dò la» tier door): a piece that is ALREADY a range («0 đến 2 khắc», «Bạc 0 đến 62» — a tier's own kline fed to the door reader) is read as its low–high, keyed by its UNIT, so one unit = ONE range (it stood beside the others as raw text) */
    add(G[lab]?lab:"",v.trim())}
   lvs.push(lv)}
  const rng=(a,u)=>{const lo=Math.min(...a),hi=Math.max(...a);return lo===hi?String(lo):`${lo} đến ${hi}`};
- /* a price only some variants pay: its range starts at 0 (the cheaper ways pay none of it) */const T=[...ton.values()].map(e=>{const a=[...e.v.values()];if(e.v.size<L.length)a.push(0);return e.u?`${rng(a)} khắc`:`${e.n} ${rng(a)}`}).concat(tonX);
+ /* a price only some variants pay: its range starts at 0 (the cheaper ways pay none of it) */const T=[...ton.values()].map(e=>{const a=[...e.v.values()].flat();if(e.v.size<L.length)a.push(0);return e.u?`${rng(a)} khắc`:`${e.n} ${rng(a)}`}).concat(tonX);
  const lo=Math.min(...lvs),hi=Math.max(...lvs),out=[];if(rolled&&!o.sure)out.push(KIT_ODDS[lo]);if(T.length)out.push("tốn: "+T.join(", "));
  /* F-PNUM B37 (law 3, C-PLAY-1 «Chủ tin ++, công lao +, công lao ++»): the union over the ways names each stat ONCE — the same stat with the same sign in two
     ways is one piece «công lao +1 đến 3» (the range over the ways, read by the one choice formatter as its marks), never the stat twice */
