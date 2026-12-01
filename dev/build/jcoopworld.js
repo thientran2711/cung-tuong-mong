@@ -284,7 +284,7 @@ function attach(C){T("attach");if(!C||!C.W)return;const mp=me();
  try{if(typeof sidN!=="undefined")sidN=Math.max(sidN,...allServ().map(s=>+s.sid||0).filter(n=>n<900),0)}catch(e){}
  try{lifeRekey()}catch(e){console.error("lifeRekey",e)}
  /* r3: the new life lives on the room's calendar = the merged week's date (CW.dying is the world at her death: a death inside her own night / month tick already moved its date on) */
- try{const B=(CW.base&&CW.base.W&&CW.base.W.S)||(C2.W&&C2.W.S);if(B)for(const k of CLKK)if(typeof B[k]==="number"&&S[k]!==B[k]){T("date life "+k+" "+S[k]+">"+B[k]);S[k]=B[k]}}catch(e){console.error(e)}}
+ try{const B=roomClock(S)||(C2.W&&C2.W.S);/* seat 6: the ONE ROOM CLOCK (roomClock: a closed tú nữ cohort's clock counts) */if(B)for(const k of CLKK)if(typeof B[k]==="number"&&S[k]!==B[k]){T("date life "+k+" "+S[k]+">"+B[k]);S[k]=B[k]}}catch(e){console.error(e)}}
 /* ONE KEY = ONE PERSON at the join (law 6b; flight-sid-rebirth + SELSCENE-18, folded into one rule at the SELSCENE-19 merge, law 11/14):
    a new life is built from a fresh seeded run (j52 nlRun: sidN = 0, a fresh S with S.kseq 0), then joins the room's world, which still holds
    the people of the old lives with their servant ids (s<sid>) and «x<n>» keys. Her new household (maid, servants, children, home family) and
@@ -1095,7 +1095,7 @@ function dateFix(why){try{if(!CW.on||!S||S.dead||CW.inLife||CW.inTurn||CW.pend||
     the clock at the draw + the days) moved the room clock past the merged week's date; that clock is the room's until the merge carries it.
     Before: dateFix put the host (who ran the days) back to the merged date while the guest's selxClkSync kept the cohort clock → two calendars,
     both nights waiting on each other (the room-e shape). */
- let B=B0;try{const R=S.selxRm,n=BAL.selx.tuan;if(R&&R.in&&Array.isArray(R.clk)){const ck=(R.clk[0]||0)*n+(R.clk[1]||0);if(ck>(B0.turn||0)*n+(B0.tuan||0))B=Object.assign({},B0,{year:S.year,month:S.month,turn:R.clk[0]||0,tuan:R.clk[1]||0})}}catch(e){}
+ const B=roomClock(S)||B0;
  for(const k of CLKK)if(S[k]!==B[k]){S[k]=B[k];ch=true}if(ch)T("date "+why+" "+was+">"+((S.turn||0)*3+(S.tuan||0)));return ch}catch(e){console.error(e);return false}}
 CW.dateFix=dateFix;
 function nightReady(){dateFix("night");if(CW.nrdy===wk()){nCheck();return}CW.nrdy=wk();T("nready "+wk());if(!host())nsay("rd");nCheck();lockNext();try{render()}catch(e){}}
@@ -1321,6 +1321,16 @@ CW.presAll=presAll;
    room week, she asked the host for a night he never opens and both seats waited for ever. The world otherwise stays as it was at her death. */
 const CAL=["year","month","tuan","turn"];CW.CAL=CAL;
 function roomDate(){const b=CW.base&&CW.base.W&&CW.base.W.S;if(!b)return null;const o={};for(const k of CAL)if(typeof b[k]==="number")o[k]=b[k];return CAL.every(k=>k in o)?o:null}
+/* seat 6 (coop-presence-reload R2 «room advances one buổi», 2 of 3 after LIVE 0a9925ca; LAW 11, the ONE ROOM CLOCK family): the room's clock =
+   the merged week's date (roomDate), lifted to a closed selection cohort's clock (S.selxRm.clk, jselxday selxRoomIn: the tú nữ days move the
+   room clock past the merged date until the week merge carries it — OD L1641 ONE SHARED CLOCK). dateFix knew the cohort; the reload restore
+   and the dying-date check read roomDate alone: both seats at turn 1 (cohort clock) vs merged turn 0 → the host's own seat copy was refused
+   as «date ahead», his reload rebuilt day 0 while the guest held day 3 → his night never opened for her day, both seats «Chờ hảo hữu…».
+   Every reader of «the room's date» now asks this one function. s = the state whose cohort counts (her save, her dying copy, S). */
+function roomClock(s){const B0=roomDate();if(!B0)return null;try{const n=BAL.selx&&BAL.selx.tuan;if(!n)return B0;
+ const R=(s&&s.selxRm)||(S&&S.selxRm)||(CW.base.W.S.selxRm);if(R&&R.in&&Array.isArray(R.clk)){const ck=(R.clk[0]||0)*n+(R.clk[1]||0);
+  if(ck>(B0.turn||0)*n+(B0.tuan||0)){const y=s&&typeof s.year==="number"?s:S;return Object.assign({},B0,{year:y.year,month:y.month,turn:R.clk[0]||0,tuan:R.clk[1]||0})}}}catch(e){}return B0}
+CW.roomClock=roomClock;
 const calN=o=>o?o.turn*3+o.tuan:NaN;CW.roomDate=roomDate;
 (function(){const f=over;over=function(){
  /* ONE END RULE (seat 3, law 3 + 11; was: only inside her week end, CW.gWk): ANY ending of HER person that the host reaches in her context (CW.ctx:
@@ -1330,7 +1340,7 @@ const calN=o=>o?o.turn*3+o.tuan:NaN;CW.roomDate=roomDate;
     a blank screen, no rebirth, the room stalled (coop-thin-g g4 G1 week 1, «over ctx b» Ban hoa). */
  if(CW.on&&CW.ctx&&S&&!S.dead){S.dead=true;S.coopOver=[...arguments].map(x=>x==null?x:(typeof x==="object"?J(x):x));S.coopWhy=String(arguments[1]||arguments[0]||"");T("end flagged "+CW.ctx);return ""}
  if(CW.on&&S&&!S.dead){/* keep the world as it stands at her death; the new life is put into it */
-  try{S.dead=true;CW.dying=toCanon();S.dead=false;const rd=roomDate(),dS=CW.dying&&CW.dying.W&&CW.dying.W.S;
+  try{S.dead=true;CW.dying=toCanon();S.dead=false;const dS=CW.dying&&CW.dying.W&&CW.dying.W.S,rd=roomClock(dS);
    if(rd&&dS&&CAL.some(k=>dS[k]!==rd[k])){T("dying date "+calN(dS)+" -> room "+calN(rd));CW.calFix=(CW.calFix||0)+1;Object.assign(dS,rd)}}catch(e){console.error(e)}}return f.apply(this,arguments)}})();
 /* never leave a queued dialog unseen (a rebuild from the room can drop the open panel): the turn would wait on it forever */
 /* a queued dialog is never left hidden (lander #3): while the Tuần lục book (or a mini game) is up it waits and LOOKS AGAIN; before, it gave up
@@ -1709,7 +1719,7 @@ CW.snap=()=>{if(!CW.on||!S||S.dead||!CW.base||CW.inLife)return null;let d;try{d=
    start, the host's own copy is the room's buổi (his snapshot wins; her buổi is adopted from the host's view, jcoopthine gView) */
 /* robot-coop-fix-6 (CAUSE 4 family: reload / resume): a snapshot whose own date is not the room's merged date (taken after her night moved
    her calendar, before the merge) is not this week's buổi: never restored (the room's week start from fromCanon stands) */
-CW.restore=o=>{if(!o||!o.d||!CW.on||o.seat!==CW.seat||o.week!==wk()||o.c.pend||o.c.sent===wk()||(()=>{const rd=CW.roomDate(),dS=o.d&&o.d.S;if(rd&&dS&&CW.CAL.some(k=>dS[k]!==rd[k])){T("restore: date ahead");return true}return false})()||(!(eW()||(o.c.thl|0)>=5)&&CW.rweek===wk()&&typeof CW.rbuoi==="number"&&CW.rbuoi<o.buoi))return false;
+CW.restore=o=>{if(!o||!o.d||!CW.on||o.seat!==CW.seat||o.week!==wk()||o.c.pend||o.c.sent===wk()||(()=>{const dS=o.d&&o.d.S,rd=CW.roomClock(dS);if(rd&&dS&&CW.CAL.some(k=>dS[k]!==rd[k])){T("restore: date ahead");return true}return false})()||(!(eW()||(o.c.thl|0)>=5)&&CW.rweek===wk()&&typeof CW.rbuoi==="number"&&CW.rbuoi<o.buoi))return false;
  quiet=true;try{if(o.d)o.d.tab="act";/* owner 16/11: rejoin opens her room (Hành sự) */deser(o.d)}finally{quiet=false}used=o.used||0;try{deal()}catch(e){}  /* the hand of acts is not in a sổ: dealt again, as the title's Tiếp tục does */
  Object.assign(CW,o.c);CW.bend=false;CW.pendBuoi=null;CW.posKey="";CW.inLife=false;
  /* her "Sẵn sàng" of this buổi survives too: the room still holds her bend (the night's ready is re-sent by nResync) */
