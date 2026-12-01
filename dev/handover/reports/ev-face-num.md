@@ -262,3 +262,33 @@ Order (FOREMAN D 01/12 ~16:28Z): NEW branch review/ev-face-rescan-c off LIVE 705
 ## Tools ready (from §EV-FACE-RESCAN-2)
 - offline build: `CTM_IMG_BASE="" bash dev/site/build_site.sh` (never commit index.html / sw.js / assets.json); act-audit: serve a hard-link copy (`cp -al`, replace index.html with a real copy) + `node dev/test/act-audit.js http://127.0.0.1:<port>/ out.jsonl 755x1000@1 cao` (Fold ~26 min, iPad ~10 min) → `python3 dev/test/act-face-sum.py out.jsonl --json x.json`.
 - real-tap scratch script: /home/user/wt/efr2-out/realtap.js (DQ.user init script, clicks `#modal button[data-m]` until the card leaves; may be gone with the container).
+
+---
+# §EV-FACE-RESCAN-3 RESULT (worker session_01964izCoLYsA3b1t4K489UA, FOREMAN D c5) — review/ev-face-rescan-c dcd35b48 (off LIVE 269f21d2)
+PRIORITY #1 CHECK: OD law 3 (+ OD L2677–2690 Tốn exact / Được–Mất marks) + laws 1 / 4 / 9 / 11 | main 269f21d2 (LIVE; was 705128c6 at the order) | review/ev-face-rescan-b f7a401f2 (RV-D-25, NOT touched; reused its tmRiskAdd «kèm ngay» shape) | reused: jrcv rcvSabO / rcvQ / balSg, jcover covOwnDuc / covTier / covB, act-audit LIB, probe pattern of rel-tok-dry.js | claims: this row.
+KIT CHECK: no kit part added or changed (jk*/j19/j63 untouched); both pieces are plain option text read by the kit's own kitParse labels («kèm ngay:», «tốn:»). kit-std-scan REPORT_ONLY Fold + iPad: branch PASS = LIVE PASS (0 page errors).
+LUẬT KIT TRƯỚC: «[OD:L491] … No kit yet → worker stops, reports to the coordinator …» — no kit part needed; nothing drawn.
+
+## Items — before / after (whole family each, law 11)
+| item | root cause | fix (one place for the family) | before (LIVE 269f21d2) | after (branch) |
+|---|---|---|---|---|
+| (a) jrcv asker «đem chuyện đi kể» | every RCVK ask she makes lets the NPC receiver pick slot 3 (rcvSabO) → her Danh −BAL.rcv.help.danh; no face named it (Bại read «không mất gì khác») | jrcv `rcvSabX / rcvSabAdd(x,t,who)`: ONE BAL piece «<tên> có thể đem chuyện đi kể: Danh -2» as «kèm ngay:» (rides either way), idempotent, none for the co-op friend inside an accepted offer. Wired on every her-asker face: j9 Nhờ giúp đỡ, j8 Kết giao (x getter), jshelf Ghé chơi, jtwoway Hòa giải, j10 Lập phe cùng / Mời / Xin vào phe, j14 Gửi thư xin vào phe, jecon Nhờ ơn người quen (x getter, «người quen»), j83 Xin đồ cấm của đồng minh, jration Mượn son phấn. After the tap: rcvSabO's line adds «ngươi mang tiếng: Danh <real change>» when she asked (help already said it). Not her asks (no piece): invite / witBribe (NPC → her), pmPlay / pmDuel (no slot 3). | rcv-sab-face (A): 15 taps (help / call / ally ×5 people; mediate reached on another seed) real Danh −2, face MISSING ×15 | face names «Danh -2» = tap −2, 15/15 |
+| (b) «Giao cho người làm» Đức | NOT ACT[k].c (handover guess): the jcover deed hook (`deedAdd` wrapper) takes Đức cover.duc[tier] on every tap of a deed act (jtruth DEEDW) whose road has no own Đức — rumor / bribe / block / lygian −2, slowpoison −8; a sure cost no act face printed (also «Tự ra tay» and the plain act buttons) | jcover `covDucSee(k)` (same test as the hook) + `actCSee(k,c)` = c + that Đức (display only, a.c untouched); read by every ACT face printer: jsgame sgJob (both roads), j6 buttons, j15 rvGroups, j9 act rows, j25 optLine a.k | rcv-sab-face (B): 5 FAIL (rumor «không tốn bạc» / bribe / block «Bạc -n» / lygian, real Đức −2; slowpoison real −8) | Tốn «… Đức -2» / «Đức -8» = tap, 8/8 |
+
+## Forced gate + mutation (law 11)
+- new **dev/test/rcv-sab-face.js** (discovery: every topicOpts row + every ACT that routes to rcvAsk / helpAsk as asker, rcvPick forced to «sab»; every SG «Giao cho người làm» with all rolls lost; + source check of the rcvSabAdd sites): **LIVE 269f21d2 RESULT FAIL 29 → branch RESULT PASS**.
+- mutation (branch, jshelf piece removed + actCSee forced 0): **RESULT FAIL 11** (Ghé chơi ×3, B ×5, source ×1 …) → restored, rebuilt.
+
+## Gates
+- one-core-guard PASS (fails 0; inline 2607 ≤ 3592). oldsave-r1 (LIVE 269f21d2 build → branch, 755x1000 / 1180x820 / 1366x1024) RESULT 16 / 16. kit-std-scan REPORT_ONLY Fold + iPad: branch PASS · LIVE PASS. 0 page errors. 0 file deletions; diff vs LIVE: 16 files +86 / −17 (15 dev/build + new test). index.html / sw.js / assets.json NOT committed (offline build, CDN stubbed).
+- **NOT done: real mouse taps Fold / iPad.** With the CDN stubbed the «Sửa soạn nhập cung» preload card stays over the screen and the kit card is under it (script /home/user/wt/efr3/.tmp/realtap.js, scratch, not in git). The face = tap proof is the in-page forced test above (same option objects, same kit text). Reviewer / lander: please tap on a CDN-reachable box (Fold + iPad: a «Giao hảo» door → «Nhờ giúp đỡ» / «Kết giao»; «Trò chuyện» → «Ghé chơi»; a scheme act → «Giao cho người làm» of «Tung tin đồn»).
+- CONFLICT NOTE: lc51-b b559d43b rewrites jrcv kit parts — my jrcv diff is one rcvSabO go() line + 7 new lines after it (no kit part); expect a small textual merge at rcvSabO only.
+
+## Seen, not changed (other units)
+- Bạc on scheme faces: the probe saw spy Tốn «Bạc -15» while the act took −30 / −33 (jecon raises actBac by rank / guards; the face prints the base c). Same law 3 kind; jecon / j6 printers — D data, NEXT unit (verify with act-audit, it may be my probe's forced rolls).
+- «Hòa giải» is reached only when the target holds an oán (twFoeOf): LIVE seed showed it MISSING; branch seeds did not reach it (source check covers it).
+
+## HANDOVER (next)
+1. Real taps Fold 755x1000 + iPad 1180x820 on a CDN-reachable build (list above), looked 3×.
+2. Bạc-on-face family (jecon actBac vs ACT.c) per the note above.
+3. After K-HINT-WINLOSS / K-TON-REL-2 / N1 land: `EXTRA=1 FACE=1 DLGS_STEP=6 node dev/test/ev-face-num-scan.js <out> fold,ipadAir` + act-audit cao + act-face-sum.
