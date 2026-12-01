@@ -39,3 +39,47 @@ Shots: scratch only (/home/user/wt/rv30-out, not in git, no CDN review folder us
 ## HANDOVER (RV-D-30 rollover — ctx near START+40 %; the EV-FACE-C-FIX-2 delta goes to a fresh reviewer)
 - Real-tap harness (rebuild from this recipe; scratch only): build LIVE + delta offline in sparse worktrees; Playwright hasTouch, serviceWorkers:'block', `ctx.route(/^https?:/,abort)`, file://; help-housemate-video setup (stage one housemate, remove #kload/#klife/.kroul). Person view: `popIdx=curPeople().findIndex(x=>x.ref===m);renderStage()`. Plaque: tap `[aria-label^="Nhờ giúp đỡ"]` → read `kitFaceOf` → tap `[aria-label="Chọn"]`. Kit hand cards: `button.opt` (text starts with the odds word) → ✓ `[aria-label^="Chọn"]` («Chọn lá này»). Scheme: `sgAsk({j:"act",v:v.id,k},sgTitle(k))` inside `DQ.user++`; «Bày mưu» = `doAct(i,k)` on a NON-housemate (sameHouse blocks j70Wants); road card = `doorFireAct(i,"laydo")`, needs S.bac ≥ price (don't push staff: Nội vụ phủ notice steals the modal). Delegation needs a trusted servant (`S.staff.push(mkServ("maid"))`, loyal 80). Sent acts: S.away → tap `button.main` «Sang buổi»/«Chờ tin» until back, then read `a.rep.d`.
 - Delta must show: (1) road card (all 3 roads) Tốn = Bạc/Tâm cơ + the sure Đức, real tap laydo «Làm như thường» Tốn «Bạc n · Đức 4» = Bạc −n, Đức −4 (Fold + iPad); family bribe/block/lygian/slowpoison/laydo; (2) gate C reads the real j6 rvButtons + j15 rvGroups for Kết giao/blockf and FAILS when the piece is absent; tyrob real Đức = BAL.ty.act.duc asserted; re-run my mutation (j15 kem print removed, tyrob/tyrobl out of ownDuc, j70 ngay AC→A.c) → all three caught; + a roadpick mutation. Re-run rcv-sab-face LIVE FAIL / delta PASS, one-core-guard, oldsave-r1 (.tmp/old.html = LIVE build), kit-std-scan ≤ LIVE, 0 deletions, merge-tree vs LIVE 66db13f1 + -b + -d (lander composes actCSee(k, actCAt(k,S,v))).
+
+---
+# EV-FACE-C-FIX-2 (worker session_01964izBj7n3KLChkQT61W1W, FOREMAN D) — review/ev-face-rescan-c **4e9c963c** (= c3bbfd36 + 1; merges clean onto LIVE 66db13f1)
+PRIORITY #1 CHECK: OD law 3 (Tốn exact) / 4 / 9 / 11 / 12; OD + CLAIMS + FOREMAN_D_STATUS grep «roadpick» → only RV-D-30 rows | main 66db13f1: jtamco PEND.roadpick unchanged since 269f21d2, no actCSee | review/ev-face-rescan-b / -d / -e: jtamco + jcover untouched (diff vs c3bbfd36 = only this unit's jcover lines) | reused: jcover actCSee (one place), the kit Tốn row input `ton` (KIT §28.6i / j17 dilTon, display only), rv26/rv30 real-tap recipe, rcv-sab-face.js (extended, same file), one-core-guard, oldsave-r1, kit-std-scan | claims: CLAIMS row EV-FACE-C-FIX-2.
+KIT CHECK: reuses the kit option card's `ton` field (kit Tốn row, KIT §28.6i) + kit result card; dev/kit/KIT_CHECKLIST.md: no line touched; no kit file in the diff. kit-std-scan REPORT_ONLY Fold + iPad: branch **KIT-STD-SCAN PASS = LIVE 66db13f1 PASS**, 0 page errors.
+LUẬT KIT TRƯỚC: «[OD:L491] LUẬT KIT TRƯỚC (KIT-FIRST RULE, restated, priority #1): EVERY place showing info (chips, stat rows, relations, cards…) across the game must come from the standard kit. Workers must NOT write/draw their own style. No kit yet → worker stops, reports to the coordinator → build the shared kit component, record it on the kit page (KIT.md + kit sample page) → only then workers use it.» — no new part needed (the road card already has the kit Tốn input `ton`).
+
+## (1) Road card Tốn — whole family (law 3 / 11)
+Fix (jtamco PEND.roadpick, one place): `dS = actCSee(k, A0.c).duc` (the act's own c.duc + the jcover hook Đức + the act's ducSure) → added to the `ton` of all three roads (display only; every road runs doAct → runAct, so the Đức is paid on each). Scan (page, every priced act `__c0`; family is wider than the RV list — poison / huydung / rash carry their OWN c.duc, which the road card never printed either):
+| act (priced) | sure Đức (win = lose) | LIVE 66db13f1 road Tốn (thường · tâm cơ · thuê) | branch 4e9c963c |
+|---|---|---|---|
+| poison | −10 | Bạc 41 · Tâm cơ 2+Bạc 41 · Bạc 61 | + Đức 10 on all 3 |
+| bribe (pay-on-success) | −2 | (empty) · Tâm cơ 4 · Bạc 40 | Đức 2 · Tâm cơ 4+Đức 2 · Bạc 40+Đức 2 |
+| block (pay-on-success) | −2 | (empty) · Tâm cơ 4 · Bạc 40 | same as bribe |
+| lygian | −2 | Bạc n, no Đức | + Đức 2 ×3 |
+| slowpoison | −8 | no Đức | + Đức 8 ×3 |
+| huydung | −8 | no Đức | + Đức 8 ×3 |
+| rash | −4 | no Đức | + Đức 4 ×3 |
+| laydo | −4 | no Đức | + Đức 4 ×3 |
+| musk −8 / catswap −10 (own c.duc) | — | not reachable in a fresh life | same code path (actCSee(k,a.c)) |
+| spy, xinhh (no deed) · giahoa (Đức win-only → THÀNH) | 0 | — | unchanged (correct) |
+
+## (2) Gate rcv-sab-face.js
+- **C** now reads the REAL printers: j6 `rvButtons(v,i)` drawn by `kitFix` (as renderStage) and j15 `rvGroups(v,i)` (pbtn → kitParse); every ok ally (j6 + j15) / blockf (j15) button must carry the piece on the Kèm row; a missing button or piece = FAIL; at least one face read per printer. (j6 gives no act buttons for a person not met yet — j61 k61Named — skipped there, correct.)
+- **D** + roadpick: for every priced deed act, each road's Tốn Đức vs that road's real tap (runAct with her road ECON_HER, as econRoadGo sets it; forced win = forced lose) — 24 rows (8 acts × 3). + «tyrob real Đức = BAL.ty.act.duc» (win and lose) and «tyrob reached».
+- Results: **LIVE 66db13f1 RESULT FAIL 101** (A 15, B 5, C 10, D 62 incl. roadpick 24 + tyrob −6 ≠ −4, source 9) → **branch RESULT PASS** (135–138 ok, 4 runs).
+- **Mutations** (built page): (a) j15 `kèm ngay: a.kem` print removed → **FAIL 3** (C j15 rvGroups «absent»); (b) tyrob/tyrobl out of cover.ownDuc → **FAIL 3** (tyrob real −6 ≠ BAL −4, tyrobl); (c) j70 «ngay» AC → A.c → **FAIL 2** (rumor / block ngay); (d) roadpick dO removed → **FAIL 24**. All four caught.
+- INFO (not this unit): **Tát** (tat, ownDuc, Đức = BAL.slap.duc[tier picked in the slap game], face «Đức ngươi giảm theo độ nặng») is reached by gate D in some seeds only → it flaked 1 of 4 runs. Printed as `INFO … KNOWN OPEN` (named, not hidden) — the «tier faces of Tát» item EV-FACE-C-FIX already handed to the next unit.
+
+## Real taps (law 12) — offline build (CTM_IMG_BASE=""), serviceWorkers block, CDN aborted, file://; #kload/#klife/.kroul removed; road card opened with `doorFireAct(i,"laydo")` (the Dư đồ tap); the «Ngày 1» day-title card closed by a real tap (it sits over the modal); then `touchscreen.tap` on the road card (one tap picks); sent act → real taps on «Sang buổi»/«Chờ tin» until the maid is back. Scratch /home/user/wt/efc2-out (rt.js, shots looked at; not in git / CDN).
+| device | road | card Tốn | tap (before → after landing) |
+|---|---|---|---|
+| Fold 755x1000 | Làm như thường | Bạc 61 · Đức 4 | Bạc −61, Đức −4 ✓ |
+| Fold | Thuê người làm thay | Bạc 91 · Đức 4 | Bạc −91, Đức −4 ✓ |
+| iPad 1180x820 | Làm như thường | Bạc 65 · Đức 4 | Bạc −65, Đức −4 ✓ |
+| iPad | Hao tâm cơ, tự mình sắp đặt | Tâm cơ 3 · Bạc 61 · Đức 4 | Tâm cơ −3, Bạc −61, Đức −4 ✓ (2 runs; a 3rd run = the LIVE veto path RV-D-30 noted: act did not run on landing, Bạc/Đức 0, Tâm cơ −3 kept — INFO, LIVE behaviour) |
+| LIVE Fold | Làm như thường | Bạc 59 (no Đức) | Bạc −59, **Đức −4** (the RV-D-30 fault) |
+
+## Other gates
+one-core-guard **PASS** (fails 0, inline 2606 ≤ 3592). oldsave-r1 (LIVE 66db13f1 build → branch, 755x1000 / 1180x820 / 1366x1024) **RESULT 16 / 16**. kit-std-scan ≤ LIVE (both PASS). **0 file deletions** (vs 269f21d2); delta c3bbfd36..4e9c963c: 3 files +30 / −7. index.html / sw.js / assets.json NOT committed. merge-tree vs LIVE 66db13f1: **CLEAN**; vs -b (1cb0b0a4) and -d (b87bb1af): the same j70 / jsgame conflicts as RV-D-30's lander note (this delta adds none — jtamco untouched there).
+## KIT_REQUESTS K-PLAQUE-KEM
+Added the toil case: the plaque bins any o.kem under red Mất, gains too («nàng ta chuộng giản dị: quý ta +», jtoil toilRival) — same ask, tone per piece.
+## Left as ordered
+OPEN (b) (sent «ngay» / «ta không được gì, cũng không mất gì» on a pending sent act) — LIVE mechanism, not this unit.
