@@ -91,7 +91,7 @@ function kstgFig(mb,cls,src,tagHTML){const grey=!!src&&typeof KIT_GREYSRC!=="und
    kitFigLate), the picture fades in when decoded (never half-painted: its content stays off until decoded); when it loads the stage re-lays with its painted box (KST_OB);
    a picture jcdn gave up on = kstg-nofig (as before) */
 function kstgLate(dl,im){try{if(!im||(im.complete&&im.naturalWidth)||im.__kstL===im.getAttribute("src"))return;im.__kstL=im.getAttribute("src");
- if(typeof kitFigLate==="function")kitFigLate(im,()=>{try{if(dl&&dl.isConnected)kstgPlace(dl)}catch(e){}},()=>{try{im.parentNode.classList.add("kstg-nofig")}catch(e){}})}catch(e){}}
+ if(typeof kitFigLate==="function")kitFigLate(im,()=>{try{if(dl&&dl.isConnected){kstgPlace(dl);kstgReplate(dl)}}catch(e){}},()=>{try{im.parentNode.classList.add("kstg-nofig")}catch(e){}})}catch(e){}}
 function kstgFigs(dl,mb){try{const m=typeof Q!=="undefined"&&Q&&Q[0]||null;let who=m&&m.who&&typeof m.who==="object"?m.who:null;
  /* KK36 (vlnvp: the speaker slot showed HER): a FACE object (pEunCourt / pMaid style {src,nm}) is resolved to the real person it names (kitWhoPerson, jksize) — his own figure + tag */
  let own="";if(who&&who.src&&!who.kind){const r=typeof kitWhoPerson==="function"?kitWhoPerson(who):who;if(r&&r!==who&&!(r.src&&!r.kind)){who=r;try{const d=document.createElement("div");d.innerHTML=kszFigHtml(r);const k=d.querySelector(".kt3");own=k?k.innerHTML:""}catch(e){}}else who=null}
@@ -130,6 +130,8 @@ function kstgOn(dl,g){try{if(!kstgWants(dl,g))return false;const M=document.getE
  const bg=dl.querySelector(":scope>.kstg-bg"),pic=kstgPic(dl);if(bg&&pic&&bg.dataset.src!==pic){bg.dataset.src=pic;const pl=kstgPlacePic();/* KK36: the place painting lies UNDER the event picture — while the event picture is still on its way the stage shows the place she is in, never the flat colour */bg.style.backgroundImage=`url("${pic}")`+(pl&&pl!==pic?`, url("${pl}")`:"")}
  kstgFigs(dl,mb);return true}catch(e){console.error("kstgOn",e);return false}}
 /* place the figures, the speech box and the hand inside the layer (px, layer-local) */
+/* r4 (B-KIT-ROWS-14, kit-hand-clip Fold probe): a late re-lay of the stage (pictures / fonts ready, a late figure) moves the story box — a card already turned is placed again in the new room (else it keeps a room measured on the old layout and clips its text, law 10) */
+function kstgReplate(dl){try{if(!dl||!dl.isConnected)return;const z=dl.querySelector(":scope>.khplate:not([hidden])"),L=(z&&z.__khFor&&z.__khFor.isConnected&&z.__khFor)||dl.querySelector(".opts.khand>button.klift");if(L)kstgPlate(L)}catch(e){}}
 function kstgPlace(dl){try{if(!dl||!dl.classList.contains("kstage"))return;const K=KIT_STAGE,ip=(()=>{try{return kitView().pages===2?1:0}catch(e){return document.documentElement.classList.contains("kv2")?1:0}})();
  const W=dl.clientWidth,H=dl.clientHeight;if(!W||!H)return;const mb=dl.querySelector(":scope>#mb"),g=mb&&mb.querySelector(".opts.khand");if(!g)return;
  const hd=dl.querySelector(":scope>.kph"),sl=dl.querySelector(":scope>.kseal");
@@ -167,8 +169,8 @@ function kstgIn(dl){try{const still=typeof kitHandStill==="function"&&kitHandSti
     picture fades in when decoded (kstgLate); never half-painted, never grey, never an empty stage while the line is slow */
  figsNow().forEach(f=>{const i=f.querySelector("img");if(i)kstgLate(dl,i)});
  const ready=new Promise(r=>typeof kitRaf2==="function"?kitRaf2(r):requestAnimationFrame(()=>requestAnimationFrame(r)));
- const pm=mb.querySelector(".kpmain");if(pm&&!still)pm.animate([{transform:"translateY(-14px)",opacity:0},{transform:"none",opacity:1}],{duration:KIT_STAGE.inMs[2],delay:380,easing:"ease-out",fill:"backwards"});
- ready.then(()=>{try{kstgPlace(dl)}catch(e){}if(still)return;const [a,b]=KIT_STAGE.inMs,E="cubic-bezier(.2,.8,.3,1)";
+ const pm=mb.querySelector(".kpmain");if(pm&&!still){const an=pm.animate([{transform:"translateY(-14px)",opacity:0},{transform:"none",opacity:1}],{duration:KIT_STAGE.inMs[2],delay:380,easing:"ease-out",fill:"backwards"});/* r4: a card turned while the story box still enters (faces / words not yet in place) is placed again once it stands */if(an&&an.finished)an.finished.then(()=>kstgReplate(dl)).catch(()=>{})}
+ ready.then(()=>{try{kstgPlace(dl);kstgReplate(dl)}catch(e){}if(still)return;const [a,b]=KIT_STAGE.inMs,E="cubic-bezier(.2,.8,.3,1)";
   const bg=dl.querySelector(":scope>.kstg-bg");if(bg)bg.animate([{transform:"scale(1.05)"},{transform:"none"}],{duration:900,easing:"ease-out"});
   const sp=mb.querySelector(":scope>.kstg-sp"),me=mb.querySelector(":scope>.kstg-me");
   if(sp)sp.animate([{transform:"translateX(-36%)"},{transform:"none"}],{duration:a,easing:E,fill:"backwards"});
