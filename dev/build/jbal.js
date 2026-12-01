@@ -19,7 +19,7 @@ const BAL={entryToastMs:5000,/* owner 18/11 ~03:4xZ: ms the place-entry line sta
  /* MARKS (owner OD 26/11 ~21:55Z + ~22:00Z, canon overwrite of «Danh +8»): ONE table for every CHOICE surface (button, plaque, card, flip back, option row, Tốn / Được / Mất cells, hint row).
     cut = the size of a change relative to its stat's scale: an amount ≤ max(1, ⌊big × lo⌋) = ONE mark, ≥ big × hi = THREE marks, between = TWO; big = the usual size of one change (group keys of KIT_HINT_MAG, jk2b);
     word = the marks of a size word in a static kit line without an amount. RULE BY ROW (owner 26/11 ~22:02Z): the TỐN row (what she pays to choose: Bạc, Sức, khắc, items) is always EXACT; ĐƯỢC / MẤT / KÈM rows are marks for every stat incl. Bạc and Sức. Exact numbers elsewhere live only in the result card + Sổ ghi. One formatter (jk2b markTxt) calls this table. */
- mark:{cut:{lo:.25,hi:1.5,big:{hon:10,hoi:40,rel:10,uu:3,sung:5,dan:4,bac:40,suc:10,cc:2},word:{nhe:1,vua:2,nang:3}},
+ mark:{cut:{lo:.25,hi:1.5,big:{hon:10,hoi:40,rel:10,uu:3,sung:5,dan:4,bac:40,suc:10,cc:2,art:2/* K-HINT-WINLOSS (c): an art step (addArt g, j72 trade +1) */},word:{nhe:1,vua:2,nang:3}},
   /* N8 K-MARK-SET: the band of a FLAT SET (kitMkCut(set), kitMarkSet(line,set)); talk = the talk set «noi» (TALK-MERGE): its shown regard rises nhẹ ≤3 · vừa ~6 · nặng ≥9
      → «+» · «++» · «+++» (lo .5 × 6 = 3, hi 1.5 × 6 = 9) */
   set:{talk:{lo:.5,hi:1.5,big:{rel:6}}}},
@@ -136,13 +136,15 @@ Object.assign(BAL,{route:{
  ngWin:{sung:8,danh:5} /* the blood mixes: she is cleared */,
  ngDeath:50 /* roll: blood test lost (her or an NPC mother) = death (else cold palace) */,
  npcAlum:25 /* roll: an NPC mother (Tâm cơ under 55) puts alum in the bowl */,
- npcOil:40 /* roll: a hostile framer puts oil in an NPC mother's bowl */,
  demandWin:{danh:5,th:5} /* she demands a rival's blood test and the blood does not mix */,
  demandFail:{sung:-10,danh:-8} /* she demands a rival's blood test and the blood mixes (false accusation) */,
  frame:{bac:-50,duc:-10} /* cost: have oil dropped in the rival's bowl */,
  alum:{bac:-20,duc:-4} /* cost: slip alum into her own bowl */,
  spy:{suc:-5} /* cost: spy on the accuser's bowl */,
- frameOil:70 /* roll: a rival framing her innocent child uses oil */,
+ frameOil:70 /* roll: a foe forcing the blood test on an innocent child (hers or an NPC mother's: jroute rtNgFoeTry, E2-BLOOD-PARITY one rule; was npcOil 40 on the NPC side) uses oil */,
+ ngAuto:{tf:2,ok:.6} /* E2-ROLL-PCT (law 1 + law 4): % a month that a foe forces the blood test on a not-yet-tested child (age, foe and gate: BAL.ngh.foe, one rule rtNgFoeTry for her and every NPC mother —
+   E2-BLOOD-PARITY) — the SAME odds both ways; tf = a lover's child, ok = an innocent one (a foe is always needed). Was typed: hers 2 / .6, NPC 1 / .15 */,
+ npcNun:.8 /* % a month: a consort out of favour (out, no child, Sủng < 10) asks to take the veil (rtNpcMonth; was typed) */,
  heatW:[15,35,60,80] /* Lời ra tiếng vào: the cut points of its words (rtHeatW: Yên ắng < [0] ≤ Có kẻ xì xào < [1] … ≥ [3] Sắp vỡ lở) (review/one-core-arcs) */,
  seen:{rel:5} /* a rival who sees her with the man but likes her (thiện cảm ≥ aff) keeps quiet; thiện cảm +rel */,
  oan:{report:40,threat:25,ngWin:30,demand:40,frame:50} /* oán the rival takes: reported to Cung Chính ti / threatened / lost the blood test / her false
