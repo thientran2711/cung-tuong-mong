@@ -38,8 +38,11 @@ window.kitStatCell=kitStatCell;window.kitStatSet=kitStatSet;window.kitStatRow=ki
    widest wording the data can ever give (3 digits after a quốc tang); without that hook the kit measures only what it shows now. */
 window.KIT_HUD_SLOT={get samples(){try{const f=window.kitHudSlotSamples;const s=typeof f==="function"?f():null;if(Array.isArray(s)&&s.length)return s}catch(e){}
  const d=kitHudSlotData("sp");return d?[[d.l,d.v==null?"":d.v]]:[]},hit:44};
-function kitHudSlot(d,id){if(!d||d.l==null)return"";const v=kitStatEsc(d.v==null?"":d.v)+(d.odds&&typeof oddsChip==="function"?(d.v!=null&&d.v!==""?" · ":"")+oddsChip(d.odds):"");
- return kitStatCell(null,kitStatEsc(d.l),v,{tag:"button",cls:"kst-chip khslot",nobar:true,title:(d.s||(d.l+" "+(d.v||"")+(d.odds?" · "+d.odds:"")))+(d.tap?" · chạm để xem":"")}).replace("<button ",`<button data-khs="${id||"sp"}" `)}
+/* MAIN 23:55Z nit (whole group): the value never ends in a dangling «·» — trailing separators are trimmed and the odds chip follows after a plain gap
+   (the chip is its own mark, no «·» before it) */
+function kitHudSlotV(v){return String(v==null?"":v).replace(/[\s·]+$/,"")}
+function kitHudSlot(d,id){if(!d||d.l==null)return"";const v0=kitHudSlotV(d.v),v=kitStatEsc(v0)+(d.odds&&typeof oddsChip==="function"?(v0?" ":"")+oddsChip(d.odds):"");
+ return kitStatCell(null,kitStatEsc(d.l),v,{tag:"button",cls:"kst-chip khslot",nobar:true,title:(d.s||(d.l+" "+v0+(d.odds?" · "+d.odds:"")))+(d.tap?" · chạm để xem":"")}).replace("<button ",`<button data-khs="${id||"sp"}" `)}
 /* K-HUD-SLOT2 (MAIN 218 KIT REQUEST 30/11 21:15Z «Việc tháng» chip, owner GO OD 30/11 ~21:15Z; keeper B-KIT-ROWS-7): the same fixed slot, MORE THAN ONE.
    kitHudSlotAdd(id,{hook,samples,order}) registers a slot: hook() → {l,v,odds?,s,tap} | null; samples() → [[l,v,odds?],…] the widest wordings the DATA can
    give (law 4: from BAL / the data, never typed in the kit); order = place in the row's right end (smaller = more to the left). «sp» = the §32.1s
