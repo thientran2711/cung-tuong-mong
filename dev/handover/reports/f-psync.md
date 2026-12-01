@@ -61,3 +61,19 @@ Re-scan of every srvM() in j42 (and the other 24 files using it): srvHud (hud-su
 | room name «Phòng cung nữ · <palace>» | yes | yes | no |
 psync-header.js: static list +4 hooks; runtime B34 checks #hud2 innerHTML, kitCourtRows(), placeInfo("home"), header text at 755x1000 AND 1180x820. main 8 FAIL → rv2 ALL PASS. maid-ladder-6 PASS, hdr-kiep PASS.
 Still open (logic, foreman call): before the selection S.place = the provisional mistress's palace, so she stands in that room as a real person (stage figure/name) — not a header mirror.
+
+## rv3 — F c3 decision «the provisional mistress shows nowhere before the selection ends» — RV READY review/f-psync @ 1679bec8 (FF of LIVE 269f21d2)
+Choice made (selection flow + old saves safe): she does NOT stay in the provisional palace — she waits at Nội vụ phủ until placed.
+- j42 srvPend(): pending = cnv && (S.selx ? !S.selx.done : new life still on the roulette (NLP) / inside nlAccept (jkc2 window.__kc2New)) — start() already runs srvInit + deal on the roulette, so the old rule (S.selx only) let the deck / room / notices name her.
+- j42 srvPendPlace() (on every render + when the selection starts): pending && S.place==="home" → S.place="nvp", S.visit=srvVisitOf("nvp"); placeOf("nvp") for a maid = «Nội vụ phủ» (a maid's places() has no nvp → it fell back to «Tẩm cung của ngươi»). Old save mid-selection: moved on its first render; old save after the selection: srvPend false, nothing changes.
+- srvVisitOf / srvColleagues / srvCards read srvMShown(): no «chủ nhân của ngươi», «cùng cung», «… đi vắng, đang ở …» notice, provisional house's Đồng liêu, «Theo hầu chủ» / mistress acts.
+- jkc2 kc2SelDo (cnv): after kc2Place → srvInit, S.visit + deal() are redone for her real house (before rv3 the deck dealt on the roulette kept the provisional mistress's cards after the selection too — same family, fixed).
+| cnv before the selection | main | rv2 | rv3 |
+|---|---|---|---|
+| place / stage plaque | provisional palace «Tẩm cung …» | same | «Nội vụ phủ» |
+| provisional mistress on stage / visit list | yes | yes | no |
+| «… đi vắng, đang ở …» notice naming her | yes | yes | no |
+| act deck «Theo hầu chủ <name>» | yes | yes | no (deck empty until placed; the selection card covers it) |
+| deck after the selection = real house | no (provisional deck kept) | no | yes |
+Tests (rv3 build): psync-header (B12 + B34 both sizes incl. place / stage / visit / deck + B63) main 9 FAIL → ALL PASS; selx-banhoa, save-boundary-reload (24/24), maid-ladder-6, hdr-kiep PASS (save-boundary-reload exit 2 on main = harness timeout). qcard-reload-scan: NOT CONCLUDED — in this container it crashes / times out on main AND branch (context closed, waitForFunction 120 s); an earlier half run lost «Sáng nay» ×3 on thd exam1 (not a cnv life; rv1 code only touches the clock read there) — please let F-RV9 run it on a quiet box.
+Shots: /home/user/wt/psync-shots/fold-B34-rv3.jpg, ipad-B34-rv3.jpg (stage «Nội vụ phủ», no mistress, empty deck).
