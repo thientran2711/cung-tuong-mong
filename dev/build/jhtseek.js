@@ -54,11 +54,10 @@ function htsDlg(L,at){try{if(typeof dlgsOn!=="function"||!dlgsOn())return null;c
 function htsCard(){try{if(!S||S.dead||!S.emp||S.out||S.confined)return null;const H=BAL.htSeek;const pl=htsPl(S);delete S.htsPl;const k=pl.k,at=pl.at,home=htsHome(S,at);
  const l=htsLv(S,k),A=HTS_ART[k],an=artNm(l).toLowerCase(),O=BAL.art.odds[l]||0;const oV=od(H.mid.o+O*H.mid.w),oN=od(H.hi.o+O*H.hi.w);
  const win=l>=H.win,cv=htsCutter(S),cp=htsCutP(cv),ck=H.cut.k;S.htsW=wk();
- const L=htsLines(k,at,home);const cutX=n=>{if(!cv)return"";const c=Math.max(1,Math.round(n*ck));const cg=sgReal(H.cut.me.sung,cv);return `, ${cv.name} có thể chen ngang${sgReal(c)||sgReal(n)||cg?` (${htsJ([sgReal(c)||sgReal(n)?`thì chỉ còn ${sgStat(c)}`:"",cg?`Sủng của nàng ta +${cg}`:""])})`:""}`};
+ const L=htsLines(k,at,home);const cutX=n=>{if(!cv)return"";const c=Math.max(1,Math.round(n*ck));return `, ${cv.name} có thể chen ngang${sgReal(c)||sgReal(n)?` (thì chỉ còn ${sgStat(c)})`:""}`};
  const lo=H.lo,mi=H.mid,hi=H.hi;
  const fin=(tier,ok,cut,what)=>{HTS.n++;const first=!S.htsN;S.htsN=(S.htsN||0)+1;try{empMet(S,k,ok)}catch(e){}if(tier==="nang"&&ok)try{empMet(S,k,1)}catch(e){}
-  if(cut){HTS.cut++;try{relAdd(S,cut,-H.cut.rel)}catch(e){}/* law 1 mirror (E2-HT-SEEKS-3): the cutter gains what SHE gains when she cuts in (BAL.htSeek.cut.me.sung), measured */const c0=+cut.sung||0;try{ap(cut,{sung:H.cut.me.sung})}catch(e){}const cg=Math.round((+cut.sung||0)-c0);
-   log(`<span class="r">${cut.name} «tình cờ» ghé ${placeName(at)}, chen ngang buổi ${A[0]} của ngươi với Hoàng thượng${cg?`; Sủng của ${cut.name} +${cg}`:""}.</span>`)}
+  if(cut){HTS.cut++;try{relAdd(S,cut,-H.cut.rel)}catch(e){}log(`<span class="r">${cut.name} «tình cờ» ghé ${placeName(at)}, chen ngang buổi ${A[0]} của ngươi với Hoàng thượng.</span>`)}
   log(`Hoàng thượng ${home?"đến cung ngươi":"cho người đón ngươi đến "+placeName(at)}${tier==="nhe"?"":", cùng "+A[0]}: ${what}.`);
   try{window.dispatchEvent(new CustomEvent("ctm:htseek",{detail:{first,who:"me",art:k,tier,ok:!!ok,at}}))}catch(e){}};
  const cutRoll=()=>cv&&roll(cp)?cv:null,gk=(n,c)=>c?Math.max(1,Math.round(n*ck)):n;
@@ -71,11 +70,11 @@ function htsCard(){try{if(!S||S.dead||!S.emp||S.out||S.confined)return null;cons
   {n:`${tk?"Hầu trà":"Hầu chuyện"}, nghe ngài kể · nhẹ`,fx:{suc:-lo.suc},x:`${tk?`tốn: ${stipNm(tk,1)} · `:""}thành: ${htsJ([htsSgP(lo.sung),htsAnP(anT(tk))])}, ngài nhớ ${tk?`chén ${tN(tk)} của ngươi`:"buổi chuyện trò"} · kèm: ${tk?"":"rương không còn trà ngon để pha, "}các phi tần ghen +${ghenN(lo.ghen)}`,
    go:()=>{const k0=typeof hgTeaUse==="function"?hgTeaUse(S):null;const r=ap1({sung:lo.sung},anT(k0));ghenAll(lo.ghen,"thấy Hoàng thượng tìm đến ngươi");
     fin("nhe",1,null,`${k0?`ngươi pha ${tN(k0)} (hao ${stipNm(k0,1)}, rương còn ${hgTeaLeft(S)} món trà)`:"ngươi không còn trà ngon, chỉ ngồi hầu chuyện"}, nghe ngài kể chuyện; ${htsJ([r.s,r.a])}`)}},
-  {n:`Cùng ngài ${A[0]} · vừa`,fx:{suc:-mi.suc},x:`${word(oV)} · tài ${A[0]} của ngươi: ${an} · thành: ${htsJ([htsSgP(mi.sung),win?htsDnP(mi.danh):htsAnP(mi.an)])}${win?" (ngài khen tài)":" (ngài cầm tay chỉ thêm)"}, ngài nhớ ${A[1]} · bại: ngài mất hứng${htsSgP(-mi.lose)?", "+htsSgP(-mi.lose):""} · kèm: các phi tần ghen +${ghenN(mi.ghen)}${cutX(mi.sung)}`,
+  {n:`Cùng ngài ${A[0]} · vừa`,fx:{suc:-mi.suc},x:`${word(oV)} · tài ${A[0]} của ngươi: ${an} · thành: ${htsJ([htsSgP(mi.sung),win?htsDnP(mi.danh):htsAnP(mi.an)])}${win?" (ngài khen tài)":" (ngài cầm tay chỉ thêm)"}, ngài nhớ ${A[1]} · hỏng: ngài mất hứng${htsSgP(-mi.lose)?", "+htsSgP(-mi.lose):""} · kèm: các phi tần ghen +${ghenN(mi.ghen)}${cutX(mi.sung)}`,
    go:()=>{const c=cutRoll();ghenAll(mi.ghen,"thấy Hoàng thượng tìm đến ngươi");if(roll(oV)){const r=ap1(win?{sung:gk(mi.sung,c),danh:mi.danh}:{sung:gk(mi.sung,c)},win?0:mi.an);const g=htsJ(win?[r.s,r.d]:[r.s,r.a]);
      fin("vua",1,c,win?`${A[1]} hay, ngài khen tài${g?"; "+g:""}`:`ngài cười, cầm tay chỉ thêm${g?"; "+g:""}`)}
     else{const r=ap1({sung:-mi.lose});fin("vua",0,c,`${A[1]} vụng, ngài mất hứng${r.s?"; "+r.s:""}`)}}},
-  {n:`${win?"Khéo thắng":"Khéo nhường"} để ngài nhớ mãi · nặng`,fx:{suc:-hi.suc},x:`${word(oN)} · tài ${A[0]} của ngươi: ${an} · thành: ${htsJ([htsSgP(hi.sung),win?htsDnP(hi.danh):htsAnP(hi.an)])}, ngài nhớ mãi ${A[1]} · bại: ngài nhận ra ngươi cố ý${htsSgP(-hi.lose)?", "+htsSgP(-hi.lose):""} · kèm: các phi tần ghen +${ghenN(hi.ghen)}${cutX(hi.sung)}`,
+  {n:`${win?"Khéo thắng":"Khéo nhường"} để ngài nhớ mãi · nặng`,fx:{suc:-hi.suc},x:`${word(oN)} · tài ${A[0]} của ngươi: ${an} · thành: ${htsJ([htsSgP(hi.sung),win?htsDnP(hi.danh):htsAnP(hi.an)])}, ngài nhớ mãi ${A[1]} · hỏng: ngài nhận ra ngươi cố ý${htsSgP(-hi.lose)?", "+htsSgP(-hi.lose):""} · kèm: các phi tần ghen +${ghenN(hi.ghen)}${cutX(hi.sung)}`,
    go:()=>{const c=cutRoll();ghenAll(hi.ghen,"thấy Hoàng thượng tìm đến ngươi");if(roll(oN)){const r=ap1(win?{sung:gk(hi.sung,c),danh:hi.danh}:{sung:gk(hi.sung,c)},win?0:hi.an);const g=htsJ(win?[r.s,r.d]:[r.s,r.a]);
      fin("nang",1,c,win?`ngươi thắng một nước thật đẹp, ngài phục tài${g?"; "+g:""}`:`ngươi nhường khéo, ngài thắng mà vui${g?"; "+g:""}`)}
     else{const r=ap1({sung:-hi.lose});fin("nang",0,c,`ngài nhận ra ngươi cố ý ${win?"phô tài":"nhường"}, không vui${r.s?"; "+r.s:""}`)}}}];
@@ -87,7 +86,7 @@ function htsNpc(t){const H=BAL.htSeek;const pl=htsPl(t);delete t.htsPl;const k=p
  const tk=htsHome(t,at)&&typeof hgTeaUse==="function"?hgTeaUse(t):null,ta=(tk&&H.tea[tk])|0;
  const s0=+t.sung||0;if(ok){const s=c?Math.max(1,Math.round(T.sung*H.cut.k)):T.sung;ap(t,{sung:s,an:T.an+ta})}else ap(t,{sung:-T.lose,an:ta});try{empMet(t,k,ok)}catch(e){}
  const g=Math.round((+t.sung||0)-s0);/* E2-HT-SEEKS-3 (RV-E2-38): the gain that REALLY landed — what her cut-in can take back */
- if(c){try{relAdd(t,c,-H.cut.rel)}catch(e){}try{ap(c,{sung:H.cut.me.sung})}catch(e){}}/* the cutter gains as she would (law 1 mirror) */
+ if(c)try{relAdd(t,c,-H.cut.rel)}catch(e){}
  /* she hears of it at a public place → ONE set (law 1: she can cut in as they can). Only when there is a real gain to cut (law 3: never a cost-only Vừa) */
  try{if(!htsHome(t,at)&&ok&&htsHearCut(g)>0&&!S.out&&!S.confined&&!S.dead&&roll(H.hear))Q.push(htsHearCard(t,k,at,g))}catch(e){console.error("jhtseek hear",e)}
  return `Hoàng thượng ${htsHome(t,at)?"ghé cung "+t.name:"cho đón "+t.name+" đến "+placeName(at)} cùng ${A[0]}${tk?`, nàng pha ${stipNm(tk,1).replace(/^1 \S+ /,"")} mời ngài`:""}${c?`, ${c.name} chen ngang`:""}`}
@@ -104,7 +103,7 @@ function htsHearCard(t,k,at,g){const H=BAL.htSeek,C=H.cut,A=HTS_ART[k],o=od(C.me
  h:`<p>Cung nhân xì xào: Hoàng thượng đang cùng ${t.name} ${A[0]} ở ${placeName(at)}.</p>`,opts:[
  {n:"Mặc kệ · nhẹ",fx:{},x:`thành: ${htsDuP(C.me.duc)||"ngươi giữ mình, không dây vào"}`,
   go:()=>{const d0=+S.duc||0;apply({duc:C.me.duc});const d=Math.round((+S.duc||0)-d0);log(`Ngươi mặc kệ chuyện ${t.name} ${A[0]} với Hoàng thượng${d?`; ${htsGot(d,"Đức")}`:""}.`)}},
- {n:"Ghé qua chen ngang · vừa",fx:{suc:-C.me.suc},x:`${word(o)} · thành: ${htsJ([htsSgP(C.me.sung),L?`Sủng của ${t.name} chỉ còn +${keep} (mất ${L})`:"",rl?`${t.name} mất hứng, thiện cảm -${rl}`:""])} · bại: ngài phật ý${lose?", "+lose:""}, ${t.name} oán ngươi`,
+ {n:"Ghé qua chen ngang · vừa",fx:{suc:-C.me.suc},x:`${word(o)} · thành: ${htsJ([htsSgP(C.me.sung),L?`Sủng nàng -${L} (${t.name} chỉ còn +${keep})`:"",rl?`${t.name} mất hứng, thiện cảm -${rl}`:""])} · hỏng: ngài phật ý${lose?", "+lose:""}, ${t.name} oán ngươi`,
   go:()=>{const s0=+S.sung||0,dS=()=>Math.round(((+S.sung||0)-s0)*10)/10;
    if(roll(o)){apply({sung:C.me.sung});let dv=0,dr=0;
     if(L&&t.alive!==false&&!t.out){const v0=+t.sung||0;ap(t,{sung:-Math.min(L,Math.round(v0))});dv=Math.round((+t.sung||0)-v0)}
