@@ -143,6 +143,9 @@ Object.assign(BAL,{route:{
  alum:{bac:-20,duc:-4} /* cost: slip alum into her own bowl */,
  spy:{suc:-5} /* cost: spy on the accuser's bowl */,
  frameOil:70 /* roll: a rival framing her innocent child uses oil */,
+ ngAuto:{tf:2,ok:.6} /* E2-ROLL-PCT (law 1 + law 4): % a month that a foe forces the blood test on a not-yet-tested child aged 2+ (hers: jroute rtMonth frame) / 3+ (an NPC mother's:
+   rtNpcMonth) — the SAME odds both ways; tf = a lover's child, ok = an innocent one (a foe still needed: Xảo quyệt + hates the mother). Was typed: hers 2 / .6, NPC 1 / .15 */,
+ npcNun:.8 /* % a month: a consort out of favour (out, no child, Sủng < 10) asks to take the veil (rtNpcMonth; was typed) */,
  heatW:[15,35,60,80] /* Lời ra tiếng vào: the cut points of its words (rtHeatW: Yên ắng < [0] ≤ Có kẻ xì xào < [1] … ≥ [3] Sắp vỡ lở) (review/one-core-arcs) */,
  seen:{rel:5} /* a rival who sees her with the man but likes her (thiện cảm ≥ aff) keeps quiet; thiện cảm +rel */,
  oan:{report:40,threat:25,ngWin:30,demand:40,frame:50} /* oán the rival takes: reported to Cung Chính ti / threatened / lost the blood test / her false

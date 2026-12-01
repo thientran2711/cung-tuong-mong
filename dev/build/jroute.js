@@ -292,8 +292,8 @@ function rtNpcMonth(){let ev="";for(const v of liveRivals(false)){if(v.queen)con
   if(!v.rtEsc&&(v.affair||v.out)&&weary&&roll(RTC.npcEsc)){v.rtEsc={since:S.turn};rtStat("npc_plan")}
   else if(v.rtEsc&&S.turn-v.rtEsc.since>=3&&roll(BAL.route.npcTry)){/* same odds as hers: base + the steps an NPC can gather (guard, route; her help = maid + papers) */const p=22+(v.rtEsc.help?11:0);if(roll(p)){v.alive=false;dieMk(v,"fled");v.fled=1;v.rtEsc=null;rtStat("npc_fled");ev+=`<span class="r">${rtVn(v)} mất tích trong đêm; người ta nói nàng đã trốn khỏi cung.</span> `}
    else{v.rtEsc=null;rtStat("npc_caught");ev+=`<span class="r">${rtVn(v)} trốn khỏi cung không thành, bị bắt ở cổng Thần Vũ.</span> `;if(roll(BAL.route.escDeath))deathSentence(v,"trốn khỏi cung");else punCold(v,"nang","trốn khỏi cung không thành",null,true)}}
-  if(v.out&&!kids&&(v.sung||0)<10&&roll(.8)){v.alive=false;dieMk(v,"nun");v.nun=1;rtStat("npc_nun");ev+=`${rtVn(v)} dâng biểu xin xuất gia, được chuẩn. `}
-  for(const k of (v.kids||[]))if(k.alive&&!k.tfOk&&(k.age||0)>=3&&roll(k.tf?1:.15)){ev+=rtNgNpcAuto(v,k);break}}
+  if(v.out&&!kids&&(v.sung||0)<10&&roll(BAL.route.npcNun)){v.alive=false;dieMk(v,"nun");v.nun=1;rtStat("npc_nun");ev+=`${rtVn(v)} dâng biểu xin xuất gia, được chuẩn. `}
+  for(const k of (v.kids||[]))if(k.alive&&!k.tfOk&&(k.age||0)>=3&&roll(k.tf?BAL.route.ngAuto.tf:BAL.route.ngAuto.ok)){ev+=rtNgNpcAuto(v,k);break}}
  return ev}
 /* she can stumble on an NPC getting ready to flee (night, same place) */
 function rtNpcMeet(){if(!rtRoad()||!rtNight()||Q.length)return;const T=rtS();for(const v of liveRivals(false)){if(!v.rtEsc||v.rtEsc.seen)continue;if(whereOf(v)===S.place&&S.place!=="home"&&roll(RTC.npcSee)){v.rtEsc.seen=1;try{if(typeof j95bPut==="function")j95bPut("v"+v.id,S.place,"scheme","lén chuẩn bị trốn khỏi cung (kế đã lập từ trước)","rtNpcEsc")}catch(e){}rtPush("rtNpcEsc",{v:v.id});return}}}
@@ -408,7 +408,7 @@ RT_END.ng_vu=["tt","Vu oan người khác qua bát nước"];
 (function(){const r0=rtNgCards;rtNgCards=function(){let A=r0.apply(this,arguments);try{if(rtS().open)A=A.concat(rtNgNpcCards())}catch(e){}return A}})();
 /* rivals may frame her innocent child (rare; two-way) */
 (function(){const m0=rtMonth;rtMonth=function(){let ev=m0.apply(this,arguments);try{const T=S.rt;if(T&&!T.ng&&!S.out){const k=rtKidsAlive().find(x=>!x.tfOk&&(x.age||0)>=2);
- const f=k&&liveRivals(true).find(v=>netRx(v,/Xảo quyệt/)&&typeof danger==="function"&&bandVT(v,S)>=2);if(k&&f&&roll(k.tf?2:.6)&&rtGate(f,"accuse").ok){rtStat("ng_frameMe");rtNgSet(k,f.id,!k.tf?roll(BAL.route.frameOil):null)}}}catch(e){}return ev}})();
+ const f=k&&liveRivals(true).find(v=>netRx(v,/Xảo quyệt/)&&typeof danger==="function"&&bandVT(v,S)>=2);if(k&&f&&roll(k.tf?BAL.route.ngAuto.tf:BAL.route.ngAuto.ok)&&rtGate(f,"accuse").ok){rtStat("ng_frameMe");rtNgSet(k,f.id,!k.tf?roll(BAL.route.frameOil):null)}}}catch(e){}return ev}})();
 /* ---------- NGHIỆM THÂN on the shared mini-game frame (j82 kg82Open / kitGameFrame / kitGameResult, KIT §13) ----------
    1) rtNgSleight(kind, n, cb(ok)): the tampering mini-game — the watchers' gaze cones sweep the hall; tap «Ra tay» while no gaze is on the
       bowl. 3 hồi, need 2. Speed and cone width from the number of watchers, her Tâm cơ and Tai mắt. «Để Tâm cơ quyết định» = one roll with
