@@ -5,6 +5,7 @@
    short  = every title fits one line in a half cell  → law 10 wants 2 columns;  long = some title does not → 1 column (long rows).
    FAIL C1  short list laid out in 1 column            FAIL C2  long list squeezed into 2 columns (a title wraps)
    FAIL C3  ONE SET = ONE SIZE broken (widths or heights differ > 2 px inside the list, KIT §6.2n)
+   FAIL C4  the pick flip-flops on a resize (keeper: RO loop guard)      FAIL W  console warning of a refused kitPick board / kitActCols error
    Dialog option lists (#modal .opts > button.kopt) are kitOptTier's (KIT §6.2h, already law 10) and are listed as «opt» only, never counted.
    usage: node dev/test/act-cols-scan.js <outdir> [fold|ipad]   (serves the built site at the repo root from disk; writes <outdir>/act-cols-<dev>.json + .md)
    env: SHOTS=1 one jpg per scene with a list (outside git). Exit 1 on any FAIL. */
@@ -32,7 +33,7 @@ const MEASURE=function(scene){const vis=e=>!!(e&&e.getClientRects().length&&getC
   out.push({scene,where,cls,opt,n:bs.length,cols,gw,cardW:Math.max(...W),pic:Math.round(pic),room,maxw,short,kac:g.dataset.kac||'',eq,titles:T.map(t=>t.t+(t.l>1?'(×'+t.l+')':'')).join(' | '),fail:f.join(',')})});
  return out};
 (async()=>{const b=await chromium.launch(process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1,ctm.local'}}:{});let nf=0;
- for(const DEV of DEVS){const [W,H]=DEV==='fold'?[755,1000]:[1180,820];const {ctx,p}=await openPage(b,W,H,{seed:20261121});const f=await gameFrame(p);await p.waitForTimeout(2500);
+ for(const DEV of DEVS){const [W,H]=DEV==='fold'?[755,1000]:[1180,820];const {ctx,p}=await openPage(b,W,H,{seed:20261121});let warn=0;p.on('console',m=>{if(/kitPick: no board|kitActCols/.test(m.text()))warn++});const f=await gameFrame(p);await p.waitForTimeout(2500);
   await f.evaluate(`(${seed.rich})(${JSON.stringify({org:'tt',rank:5})})`);await f.waitForTimeout(1500);
   const quiet=async()=>{for(let i=0;i<10;i++){await f.waitForTimeout(400);const n=await f.evaluate(SEC.h.DISMISS);const m=await f.evaluate(()=>{const L=[...document.querySelectorAll('button')].filter(b=>b.getClientRects().length&&!b.closest('#panel')&&/^(Nhận|Đóng|Tiếp|Đã hiểu|Lui|Xong)/.test(b.textContent.trim()));L.forEach(b=>b.click());return L.length});if(!n&&!m&&i>2)break}};
   await SEC.h.clean(f);await quiet();const ROWS=[];let k=0;
@@ -43,8 +44,15 @@ const MEASURE=function(scene){const vis=e=>!!(e&&e.getClientRects().length&&getC
    if(ks.length>1)await f.evaluate(kk=>{const b=document.querySelector(`#panel [data-ktsub] [data-ktsv="${kk}"]`);if(b)b.click()},ks[0][0])},null,()=>f.evaluate(SEC.h.DISMISS));
   /* the stage person pop-up (tap a figure): its act list */
   for(const i of [0,1]){await f.evaluate(i=>{tab='act';render();try{popIdx=i;renderStage()}catch(e){}},i);await take('Sân khấu › thẻ người '+(i+1));await f.evaluate(()=>{try{popIdx=-1;renderStage()}catch(e){}})}
+  /* keeper condition (2): RO loop guard — resize 1180→1100→1180 (iPad) / 755→700→755 (Fold) on Tư trang › Việc: every list re-picks at most once per resize, ends as it began (no 1↔2 flip-flop) */
+  await SEC.h.clean(f);await quiet();await f.evaluate(()=>{tab='inv';KINV_SUB='viec';render()});await f.waitForTimeout(1200);
+  const k0=await f.evaluate(()=>{window.__kacFlips=0;const mo=new MutationObserver(r=>{window.__kacFlips+=r.length});document.querySelectorAll('[data-kac]').forEach(g=>mo.observe(g,{attributes:true,attributeFilter:['data-kac']}));return [...document.querySelectorAll('[data-kac]')].map(g=>g.dataset.kac).join('')});
+  await p.setViewportSize({width:W-(DEV==='fold'?55:80),height:H});await f.waitForTimeout(1500);await p.setViewportSize({width:W,height:H});await f.waitForTimeout(1500);
+  const k1=await f.evaluate(()=>[...document.querySelectorAll('[data-kac]')].map(g=>g.dataset.kac).join(''));const flips=await f.evaluate(()=>window.__kacFlips);
+  const rz={scene:'Tư trang › Việc — resize',where:'resize',cls:`start ${k0} end ${k1} attr changes ${flips}`,opt:false,n:0,cols:0,gw:0,cardW:0,pic:0,room:0,maxw:0,short:true,kac:'',eq:true,titles:'',fail:(k0!==k1||flips>4*Math.max(1,k0.length))?'C4':''};ROWS.push(rz);
+  ROWS.push({scene:'console',where:'warn',cls:`kitPick refused / kitActCols errors ${warn}`,opt:false,n:0,cols:0,gw:0,cardW:0,pic:0,room:0,maxw:0,short:true,kac:'',eq:true,titles:'',fail:warn?'W':''});
   fs.writeFileSync(`${OUT}/act-cols-${DEV}.json`,JSON.stringify(ROWS,null,1));
   const md=['| scene | where | list | n | cols | list w | title max / half-cell room | short | kac | equal | fail |','|---|---|---|---|---|---|---|---|---|---|---|'].concat(ROWS.map(r=>`| ${r.scene} | ${r.where}${r.opt?' (opt)':''} | ${r.cls} | ${r.n} | ${r.cols} | ${r.gw} | ${r.maxw} / ${r.room} | ${r.short?'short':'long'} | ${r.kac} | ${r.eq?'=':'≠'} | ${r.fail||'ok'} |`));
   fs.writeFileSync(`${OUT}/act-cols-${DEV}.md`,md.join('\n')+'\n');const F=ROWS.filter(r=>r.fail);nf+=F.length;
-  console.log(`${DEV}: lists ${ROWS.length} (opt ${ROWS.filter(r=>r.opt).length}) · FAIL ${F.length} (C1 ${F.filter(r=>/C1/.test(r.fail)).length} · C2 ${F.filter(r=>/C2/.test(r.fail)).length} · C3 ${F.filter(r=>/C3/.test(r.fail)).length}) · errs ${JSON.stringify(p.errs.slice(0,2))}`);await ctx.close()}
+  console.log(`${DEV}: lists ${ROWS.length} (opt ${ROWS.filter(r=>r.opt).length}) · FAIL ${F.length} (C1 ${F.filter(r=>/C1/.test(r.fail)).length} · C2 ${F.filter(r=>/C2/.test(r.fail)).length} · C3 ${F.filter(r=>/C3/.test(r.fail)).length} · C4 ${F.filter(r=>/C4/.test(r.fail)).length} · W ${F.filter(r=>r.fail==='W').length}) · resize ${rz.cls} · warn ${warn} · errs ${JSON.stringify(p.errs.slice(0,2))}`);await ctx.close()}
  console.log(nf?`ACT-COLS-SCAN FAIL ${nf}`:'ACT-COLS-SCAN PASS');await b.close();process.exit(nf?1:0)})();
