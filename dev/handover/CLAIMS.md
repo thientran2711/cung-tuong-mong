@@ -1130,3 +1130,4 @@ E2-N16-U2-FIX (fix RV-E2-48 FAIL N16 unit 2, 7 items) | review/e2-n16-cards-u2 (
 RV-E2-52 (re-reviewer W10 review/ev-decline-2 aacac0f6 r2) | reports/ev-decline-2-rv-e2.md | session_01DgYSWpnbFfEvDtVM15EMc8 (opus, Foreman E2 c6) | RUNNING | 01/12 05:39Z
 RV-D-17 (opus delta reviewer review/d-chain-r2 5c501874 vs RV-D-12) | reports/d-chain-r2-rv17.md | session_01964izDZfZ2aNXxc15Vk5kT (opus, Foreman D c4) | RUNNING | 01/12 05:56Z
 RV-D-18 (opus reviewer review/ev-face-num-b 88db360c, one landing unit, delta vs RV-D-16) | reports/ev-face-num-b-rv18.md | session_01964izBtzLtwQxxK6ewJka9 (opus, Foreman D c4) | RUNNING | 01/12 06:11Z
+EV-FACE-NUM-4 (fix RV-D-18 soft-lock: Lui hands greyed story card back; restack LIVE 0a9925ca) | review/ev-face-num-b (88db360c) | session_01964izDfw5qoSGYhs5SoUnX (opus, Foreman D c4) | RUNNING | 01/12 06:40Z
