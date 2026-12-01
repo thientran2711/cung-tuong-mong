@@ -15,10 +15,14 @@ function stf2C(k){const N=window.__stf2N=window.__stf2N||{};N[k]=(N[k]||0)+1}
 function stf2Tr(s,tag){try{return qv(BAL.ag.stf2.net[tag]||{},s,1)}catch(e){return 1}}
 /* weigh a dilemma's options for an NPC staff: base + her valued outcome (asNeeds × asG, the jagstaff valuation of the act's sure / win / lose effects),
    × her nết on the option's tag; mindPick (jmind slip) */
-function stf2Pick(a,O,kind){O=(O||[]).filter(o=>o&&!o.lock);if(!O.length)return null;const K=BAL.ag.stf2;let N={};try{N=asNeeds(a)}catch(e){}
- const W=O.map(o=>{let u=asG(N,o.fx||{});if(o.o!=null){const p=Math.min(100,o.o)/100;u+=p*asG(N,o.w||{})+(1-p)*asG(N,o.l||{})}
-  return [o,Math.max(BAL.mind.pickMin,(K.base+u/BAL.ag.unit)*stf2Tr(a,o.tag))]});
+function stf2W(a,O){O=(O||[]).filter(o=>o&&!o.lock);const K=BAL.ag.stf2;let N={};try{N=asNeeds(a)}catch(e){}
+ return O.map(o=>{let u=asG(N,o.fx||{});if(o.o!=null){const p=Math.min(100,o.o)/100;u+=p*asG(N,o.w||{})+(1-p)*asG(N,o.l||{})}
+  return [o,Math.max(BAL.mind.pickMin,(K.base+u/BAL.ag.unit)*stf2Tr(a,o.tag))]})}
+function stf2Pick(a,O,kind){O=(O||[]).filter(o=>o&&!o.lock);if(!O.length)return null;
+ const W=stf2W(a,O)/* EV-FACE-B-FIX-2: the weights in ONE place, read by the pick and by its face (stf2Share) */;
  const c=mindPick(W,a)||O[0];stf2C((kind||"pick")+"_"+c.id);return c}
+/* EV-FACE-B-FIX-2 (law 3 / 4 / 7): the true chance (0..100) that stf2Pick(a,O) picks the option with id — mindShare over the same weights */
+function stf2Share(a,O,id){try{const W=stf2W(a,O);const t=W.find(w=>w[0].id===id);return t&&typeof mindShare==="function"?mindShare(W,t[0]):0}catch(e){return 0}}
 function stf2Do(a,c){if(!c)return{ok:true,r:""};stfAp(a,c.fx);let ok=true;if(c.o!=null){ok=agTry(c.o);stfAp(a,ok?c.w:agSoft(c.o)?null:c.l)}const r=c.go?c.go(ok)||"":"";return{ok,r}}
 /* framed: x = the framed staff, acc = the accuser (an NPC staff, or S on the maid road), m = their master → {id, ok, stands, r} */
 function stf2Framed(x,acc,m){if(!stf2On()||!x||x===S||!m)return null;const O=cnvFrameOpts(x,acc,m);const c=stf2Pick(x,O,"frame");const d=stf2Do(x,c);

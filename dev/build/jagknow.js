@@ -414,12 +414,21 @@ function spyToldTxt(L){L=L===undefined?SPY_LAST:L;if(!L||!L.m||L.b!==S)return"";
 function tellMarks(m,aff0,ev,who){const T=tmB();const a=Math.abs(aff0==null?T.oan:aff0);const L=[];const w=who!=null?who:(m?NM(m):"chủ ấy");
  if(ev)L.push(`${w} nắm ${balAb(ev)} chứng cứ về ngươi`);
  const fs=m&&typeof affSg==="function"?affSg(m,S,-a):balSg(-a);if(!/^[+\-−]?0$/.test(String(fs)))L.push(`${ev||!w?"":w+" "}thiện cảm ${fs}`)/* the master's daily ghét cap already used: the tell moves no thiện cảm today → no piece */;
- L.push(typeof pvOan==="function"?pvOan(m||null,T.learn.oan,"oán ngươi"):`oán ngươi ${balSg(T.learn.oan)}`);return L.join(", ")}
+ const on=typeof pvOan==="function"?pvOan(m||null,T.learn.oan,"oán ngươi",1):`oán ngươi ${balSg(T.learn.oan)}`;if(!/oán ngươi \+0$/.test(on))L.push(on)/* EV-FACE-B-FIX-2: spyLearn is its own cause (opOwn) → own = 1 (daily cap peeked); the cap used up → no oán piece, as thiện cảm */;return L.join(", ")}
 /* Mua chuộc's refusal (bribeServ): with the servants' own choice on (jagstf2 stf2Bribe → j42 cnvBribeOpts «Từ chối, bẩm chủ») the master gets
    chứng cứ BAL.ag.ev.one and thiện cảm −BAL.ag.ev.rel; off → j29's roll (chứng cứ BAL.eff.j29.evBribeServ, thiện cảm −tm.oan) */
 /* Dọa tố đối thực (j10 threatServ): only the tmRefuse road tells the master; with the servants' own choice on (jagacts3 p3Cnv «black»: Nghe lời /
    Mặc kệ) no one tells her master about HER (Mặc kệ's miss = the threatener reports the servant's affair) → no piece then (law 6: never a reaction that does not happen) */
 function doaTellX(s){try{if(!s||(typeof p3CnvOn==="function"&&p3CnvOn(s)&&s.lover))return"";const o=ownerOf(s);return o?": "+tellMarks(o):""}catch(e){return""}}
+/* EV-FACE-B-FIX-2 (RV-D-25 r2 FAIL 1, law 3 / 6 / 11): ONE Dọa tố đối thực face for every printer (j15 person card, j10 Cung nhân list), by the
+   road the tap really takes (jagacts3 threatServ wrapper): doaBlack(s) = the servant's own choice is on (p3CnvOn, the DEFAULT game) → j42 cnvBlackOpts:
+   she picks «Nghe lời» (= thành) or «Mặc kệ» by her own weights (stf2Pick; odds = stf2Share), and «Mặc kệ» rolls its odds: kept → nobody speaks,
+   missed → the threatener (ngươi) tells her master of the servant's affair: the servant's Chủ tin −BAL.ag.par3.cnv.black.caught.tin, a roll
+   caught.tgk to Tân Giả khố — NOTHING is told about HER (no «bẩm lại với chủ» there). Off → j10's own road (tmOdds + fear, refusal → tmRefuse tell). */
+function doaBlack(s){try{return !!(s&&s.lover&&typeof p3CnvOn==="function"&&p3CnvOn(s)&&typeof cnvBlackOpts==="function"&&ownerOf(s))}catch(e){return false}}
+function doaOdds(s){try{if(doaBlack(s))return stf2Share(s,cnvBlackOpts(s,S,ownerOf(s)),"obey");return tmOdds(S,s)+BAL.ag.know.tm.threat}catch(e){return 0}}
+function doaFailX(s){if(!s)return"";if(!doaBlack(s))return `${s.name} không chịu, có thể bẩm lại với chủ${doaTellX(s)}`;const X=BAL.ag.par3.cnv.black,o=ownerOf(s);
+ return `${s.name} mặc kệ lời dọa (giữ kín được: ${word(agOdd(cnvOd(X.ignore.o)))}), lộ thì ngươi mách ${NM(o)} chuyện đối thực của ${s.name}: ${s.name} Chủ tin ${balSg(-Math.min(X.caught.tin,Math.max(0,Math.round(+s.loyal||0)))||-X.caught.tin)}, bị đày xuống Tân Giả khố: ${word(cnvOd(X.caught.tgk))}`}
 function bribeTellX(m){const on=typeof stf2On==="function"&&stf2On();return tellMarks(m,on?BAL.ag.ev.rel:tmB().oan,on?BAL.ag.ev.one:BAL.eff.j29.evBribeServ)}
 /* EV-FACE-RESCAN-2 (law 3 before the tap): every choice whose face promises «Tai mắt: ngỏ lời n người» (j1 statTxt("mat",v>0) — j7, j68e, j72 trades, jffav, jdh, roads w:{mat} …)
    runs tmTry per person; a person who refuses may tell her master (tmRefuse: odds BAL.ag.know.tm.tell, thiện cảm -BAL.ag.know.tm.oan per report). ONE piece from BAL,
