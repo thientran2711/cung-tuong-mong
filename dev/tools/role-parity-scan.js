@@ -35,9 +35,9 @@ const KEYLAB={
  /* B3: buttons the wider probe now reads (item menu, every sub-tab / person page): the same act keys as the NPC side */
  "cx:gift":["Tặng"],"harm:taint":["Tẩm"],"ml:beat":["Bắt quỳ, vả miệng"],"ml:frame":["Vu tội"]};
 KEYLAB["cx:study"]=KEYLAB["cx:study"].concat(["Học với Thái hậu","Học lối mới với thầy"]);
-/* E2-PARITY-FIX (law 1 scan map, Foreman E2 c4): e-n3-thai cauActs renamed her prayer ways to tiers — «Cầu tự · nhẹ» = the NPC two-way pray
-   (TW pray «Cầu tự ở Phụng Tiên điện», v.pray), «Cầu con · nặng» = pray + fert at once (the NPC holds both: TW pray + cx2:fert) → the pray key */
-KEYLAB["pray"]=(KEYLAB["pray"]||[]).concat(["Cầu tự","Cầu con"]);
+/* E2-PARITY-FIX-2 (law 1 scan map, RV-E2-37 FAIL 1–2): her «Cầu tự · nhẹ» card IS the two-way deed TW pray (jgthai cauNhe calls TW.pray req / o / run, the NPC
+   runs it through SOC.pray) → the pray key; «Cầu con · nặng» is NOT pray: it maps through AGC3BTN.cau to its own NPC deed cx3:cau (the same cauNang act) */
+KEYLAB["pray"]=(KEYLAB["pray"]||[]).concat(["Cầu tự"]);
 /* row11-law1 r2 (door era): ACT-MERGE / ACT-MOVE door and way labels → the same act keys the NPC side holds: «Dâng lễ vật» (jamove Emperor / Thái hậu
    door, x:giftemp = a gift from her chest = cx:gift, the NPC's cx:gift reaches emp / th) · «Mua đồ» (j83 illDoor: the shop way «Nhờ thái giám mua đồ» = cx:buy)
    · «Thêm thái giám» (j10 hire eunuch: the NPC's cx3:hire p3HireRole picks maid OR eunuch) */
