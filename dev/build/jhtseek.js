@@ -54,10 +54,14 @@ function htsDlg(L,at){try{if(typeof dlgsOn!=="function"||!dlgsOn())return null;c
 function htsCard(){try{if(!S||S.dead||!S.emp||S.out||S.confined)return null;const H=BAL.htSeek;const pl=htsPl(S);delete S.htsPl;const k=pl.k,at=pl.at,home=htsHome(S,at);
  const l=htsLv(S,k),A=HTS_ART[k],an=artNm(l).toLowerCase(),O=BAL.art.odds[l]||0;const oV=od(H.mid.o+O*H.mid.w),oN=od(H.hi.o+O*H.hi.w);
  const win=l>=H.win,cv=htsCutter(S),cp=htsCutP(cv),ck=H.cut.k;S.htsW=wk();
- const L=htsLines(k,at,home);const cutX=n=>{if(!cv)return"";const c=Math.max(1,Math.round(n*ck));return `, ${cv.name} có thể chen ngang${sgReal(c)||sgReal(n)?` (thì chỉ còn ${sgStat(c)})`:""}`};
+ const L=htsLines(k,at,home);const cutX=n=>{if(!cv)return"";const c=Math.max(1,Math.round(n*ck)),w=sgReal(c),cg=sgReal(H.cut.me.sung,cv);
+  /* RV-E2-44 (law 1 mirror of her rumour Vừa: a cutter gains BAL.htSeek.cut.me.sung, as she does when she cuts in): named «<tên> Sủng +N» = the kit's
+     named-person grammar (jk2b kitHintNamed / kitNamedSign K-FACE-RCV: a rival's rise = HER loss, its own piece; sgTxt keeps «<Tên> Sủng» raw); 0 → not printed.
+     A cut that leaves her 0 says so in words, never «Sủng 0» (law 3, RV-E2-30 item 3 family) */
+  return `, ${cv.name} có thể chen ngang${w||sgReal(n)?` (thì ${w?"chỉ còn "+sgStat(c):"mất trắng phần Sủng"})`:""}${cg?`, ${cv.name} Sủng ${balSg(cg)}`:""}`};
  const lo=H.lo,mi=H.mid,hi=H.hi;
  const fin=(tier,ok,cut,what)=>{HTS.n++;const first=!S.htsN;S.htsN=(S.htsN||0)+1;try{empMet(S,k,ok)}catch(e){}if(tier==="nang"&&ok)try{empMet(S,k,1)}catch(e){}
-  if(cut){HTS.cut++;try{relAdd(S,cut,-H.cut.rel)}catch(e){}log(`<span class="r">${cut.name} «tình cờ» ghé ${placeName(at)}, chen ngang buổi ${A[0]} của ngươi với Hoàng thượng.</span>`)}
+  if(cut){HTS.cut++;let cg=0;try{const c0=+cut.sung||0;ap(cut,{sung:H.cut.me.sung});cg=Math.round((+cut.sung||0)-c0)}catch(e){}/* RV-E2-44 law 1: the cutter's gain, measured */try{relAdd(S,cut,-H.cut.rel)}catch(e){}log(`<span class="r">${cut.name} «tình cờ» ghé ${placeName(at)}, chen ngang buổi ${A[0]} của ngươi với Hoàng thượng${cg?`; ${cut.name} Sủng ${balSg(cg)}`:""}.</span>`)}
   log(`Hoàng thượng ${home?"đến cung ngươi":"cho người đón ngươi đến "+placeName(at)}${tier==="nhe"?"":", cùng "+A[0]}: ${what}.`);
   try{window.dispatchEvent(new CustomEvent("ctm:htseek",{detail:{first,who:"me",art:k,tier,ok:!!ok,at}}))}catch(e){}};
  const cutRoll=()=>cv&&roll(cp)?cv:null,gk=(n,c)=>c?Math.max(1,Math.round(n*ck)):n;
@@ -86,7 +90,7 @@ function htsNpc(t){const H=BAL.htSeek;const pl=htsPl(t);delete t.htsPl;const k=p
  const tk=htsHome(t,at)&&typeof hgTeaUse==="function"?hgTeaUse(t):null,ta=(tk&&H.tea[tk])|0;
  const s0=+t.sung||0;if(ok){const s=c?Math.max(1,Math.round(T.sung*H.cut.k)):T.sung;ap(t,{sung:s,an:T.an+ta})}else ap(t,{sung:-T.lose,an:ta});try{empMet(t,k,ok)}catch(e){}
  const g=Math.round((+t.sung||0)-s0);/* E2-HT-SEEKS-3 (RV-E2-38): the gain that REALLY landed — what her cut-in can take back */
- if(c)try{relAdd(t,c,-H.cut.rel)}catch(e){}
+ if(c){try{ap(c,{sung:H.cut.me.sung})}catch(e){}/* RV-E2-44 law 1: a cutter gains as she does when she cuts in */try{relAdd(t,c,-H.cut.rel)}catch(e){}}
  /* she hears of it at a public place → ONE set (law 1: she can cut in as they can). Only when there is a real gain to cut (law 3: never a cost-only Vừa) */
  try{if(!htsHome(t,at)&&ok&&htsHearCut(g)>0&&!S.out&&!S.confined&&!S.dead&&roll(H.hear))Q.push(htsHearCard(t,k,at,g))}catch(e){console.error("jhtseek hear",e)}
  return `Hoàng thượng ${htsHome(t,at)?"ghé cung "+t.name:"cho đón "+t.name+" đến "+placeName(at)} cùng ${A[0]}${tk?`, nàng pha ${stipNm(tk,1).replace(/^1 \S+ /,"")} mời ngài`:""}${c?`, ${c.name} chen ngang`:""}`}
