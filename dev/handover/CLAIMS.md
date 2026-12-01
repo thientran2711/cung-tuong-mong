@@ -1155,3 +1155,4 @@ RV-D-20 (opus reviewer review/d-focus-gm 2a6e063d, unit over d-chain-r2 5c501874
 D-FOCUS-GM-5 (follow-up: Dò la/Ly gián 2nd card drop «Thôi» + stat marks; iPad Hãm hại plaque Mất hint; KIT REQUESTs Lấy của cut + kitLineRange) | review/d-focus-gm-b (from 2a6e063d) | session_01964izCdk6NLUcrie5iTmJn (opus, Foreman D c4) | RUNNING | 01/12 09:55Z
 - (01/12 10:14Z) CLAIM E2: RV-E2-50 session_01DgYSWnD1MYRYg5ZuWCui8t DONE PASS e8fe26e4 / ARCHIVED.
 STORY-SPINE-E (Fold «Việc tháng» chip state + emtap harness + K-HUD-SLOT2-FOLD kit request; merge LIVE 4bc3de03) | review/story-spine-b | session_01964izDF28v6URZQcu6axDr (opus, worker for Foreman D) | DONE c6695fbf | 01/12 10:20Z
+- (01/12 10:42Z) CLAIM E2: E2-ROLL-PCT (roll() fraction family fix, jroute rtNpcMonth blood test 0.15 %) | review/e2-roll-pct | session_01DgYSWmCDhPmnkoNowcn1GJ (opus, Foreman E2 root) | RUNNING. RV-E2-54 session_01DgYSWmun1SxeA8YWEXv2Rp DONE PASS e699bf6b / ARCHIVED.
