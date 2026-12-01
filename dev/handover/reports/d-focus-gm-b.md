@@ -58,4 +58,15 @@ FORCED, not random: for each rival she walks to (goTo), a second rival is put at
 Offline build (CTM_IMG_BASE="", CDN 403); index.html / sw.js / assets.json NOT committed — lander rebuilds.
 Shots (/home/user/wt/gm6-shots, not in git, no CDN folder), looked 3×: iPad lifted «Dò la» plaque Tốn «1 đến 2 khắc · Bạc 0 đến 66» (one khắc piece), odds «Mong manh đến …», Được / Mất marks. Fold: same row read by the tap («1 đến 2 khắc · Bạc 0 đến 40»), but the lifted plaque is taller than the stage and its top rows (name, odds, Tốn) sit above the frame even scrolled to start — kit plaque height on Fold (not this unit; same class as K-PLAQUE-TONCUT, for B).
 Cleanup: worktrees /home/user/wt/gm6 (branch), /home/user/wt/gm6-ho (docs); outputs /home/user/wt/gm6-out. Ctx ~30 %.
+### §D-FOCUS-GM-6 r2 — RV-D-22 FAIL 2 (test-only) fixed — review/d-focus-gm-b **eb3531d6** (from 833e1d42)
+PRIORITY #1 CHECK: RV-D-22 report reports/d-focus-gm-b-rv22.md (handover 9263f5ee) + FOREMAN D c5 order | main ceb21a16 per foreman | claims: D-FOCUS-GM-6 row. KIT CHECK: no kit / game file touched (only dev/test/d-tier-range.js).
+- F1 (re-deal = same world from localStorage): `localStorage.clear()` before each re-deal `p.goto` (the reviewer's proven line).
+- F2 (real tap compared a re-staged ONE door with a stale range): the loop keeps a LIST of forced «Dò la» candidates; the tap stage re-stages each, re-runs the face check (`__trCheck`) and takes `exp` from that re-staged face; a candidate whose P5 is no longer a multi-way tier door is passed over; a re-staged multi-way face that is wrong FAILs; FAIL «tapped for real» only when no candidate is left.
+| run | result |
+|---|---|
+| eb3531d6 ×4 serial (each = Fold 755x1000 + iPad 1180x820) | ALL PASS 45/45 · 60/60 · 50/50 · 62/62 — forced case met in world 1–2 on 8/8 device runs, real tap on every device run (lifted Tốn e.g. «1 đến 2 khắc · Bạc 0 đến 44» / «… 0 đến 48») |
+| old RL line (dee63278 jone = mutation) ×2 | **FAIL 6/48**, **FAIL 4/45** (every forced P5 «0 đến 2 khắc·Bạc 0 đến 44·1 đến 2 khắc·Bạc 0 đến 17»; the re-staged tap check also FAILs) |
+| d-focus-gm-lines.js | LINES PASS |
+| one-core-guard | PASS |
+0 game code changed in r2 (diff: dev/test/d-tier-range.js +13 −7); index.html not committed. Ctx ~33 %.
 ~91% xong / ~73% chơi được
