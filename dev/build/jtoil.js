@@ -297,7 +297,8 @@ function toilJudgeNpc(v,host){if(!v||v===S||!toilOn(v)||toilSeen(host,v))return 
 function toilCanStart(){return toilOn(S)&&(S.buoi||0)===0&&!toilToday(S)&&!Q.length}
 function toilCard(){const occ=toilOcc().map(o=>o.n.toLowerCase()).join(", ");
  return{n:"Điểm trang",t:"Ngồi trước gương: chọn y phục theo dịp hôm nay, kẻ mày, đánh phấn, chấm son.",k:BAL.toil.khac,c:{},o:100,fix:1,w:{},b:0,toil:1,
-  x:`hôm nay ${occ}: người gặp ta xét y phục và dung nhan · kèm: phô trương dễ bị ghen, ${toilMkW("moc")} bị chê (bỏ qua: mặc như hôm qua)`,
+  x:(()=>{/* ITEM-USE (a) (owner OD 30/11 ~19:00Z): the son phấn the sitting spends + what is left (Tốn), and a missing part's cap (Kèm), BEFORE the tap */const L=typeof lxTonLine==="function"?lxTonLine(S,S.toilette&&S.toilette.col&&S.toilette.col.want):{ton:"",cap:""};
+   return `hôm nay ${occ}: người gặp ta xét y phục và dung nhan · kèm: phô trương dễ bị ghen, ${L.cap?L.cap+", ":""}${toilMkW("moc")} bị chê (bỏ qua: mặc như hôm qua)${L.ton?" · "+L.ton:""}`})(),
   go:()=>toilGo()}}
 /* the card's go (co-op thin F6b: one named opener, captured when the card runs in her context on the host: the mirror opens on HER phone) */
 function toilGo(){setTimeout(toilOpen,0)}
@@ -542,7 +543,7 @@ function toilFinish(made){const st=TOIL.st;if(!st)return;KG82.setup=1;try{if(KG8
  const mk=toilMk(S.toilette);const good=mk==="dep"||mk==="tuyet";const tOk=made&&good?true:made&&mk==="vung"?false:null;if(tOk===null)try{kitSfx("mirror")}catch(e){}/* win / lose: kg82ShowRes(html,tOk) below plays it once */
  log(`Sáng nay ta điểm trang: y phục ${TOIL_DV[st.dv]}, ${made?`dung nhan ${toilMkW(mk)}`:`để ${toilMkW("moc")}`}.`);
  /* co-op thin F6b: what the result rows read, as plain values: the host runs this end in her context, her phone draws the rows (toilFinShow) */
- toilFinShow({made,quick,qok:!!qok,score,raw,bonus,mk,good,tOk,style:st.style,dv:st.dv,P:Object.assign({},st.parts),hd:st.hd?{k:st.hd.k}:null,hoa:sk.hoa,dung:sk.dung,dem,sac:S.sac|0,mama:sk.mama?sk.mama.name:"",pre:made?toilPreName(S.toilette.col):""});
+ toilFinShow({made,quick,qok:!!qok,score,raw,bonus,mk,good,tOk,style:st.style,dv:st.dv,P:Object.assign({},st.parts),hd:st.hd?{k:st.hd.k}:null,hoa:sk.hoa,dung:sk.dung,dem,sac:S.sac|0,mama:sk.mama?sk.mama.name:"",pre:made?toilPreName(S.toilette.col):"",/* ITEM-USE (a) rows read HER chest (lxBoxN(S)): built here, in her context, drawn as plain rows on her phone */lx:made&&typeof lxResRows==="function"?(()=>{try{return lxResRows(S.toilette)}catch(e){console.error("lxResRows",e);return[]}})():[]});
  try{save()}catch(e){}}
 function toilFinShow(v){const {made,quick,qok,score,raw,bonus,mk,good,tOk}=v,dem=v.dem||0;const st={style:v.style,dv:v.dv,parts:v.P||{},hd:v.hd};const sk={hoa:v.hoa,dung:v.dung,mama:v.mama?{name:v.mama}:null};
  const rows=[["Y phục",`<span class="ef ${st.style==="fit"?"g":"r"}"><b>${TOIL_DV[st.dv]}</b></span>`]];/* the day's verdict: the ONE total (clothes + jewels + face + pet) */
@@ -551,7 +552,9 @@ function toilFinShow(v){const {made,quick,qok,score,raw,bonus,mk,good,tOk}=v,dem
   ["Phần chơi",`<span class="ef t">${Math.round(raw*(100-BAL.toil.skillShare)/100)}</span>`],[`Tay nghề (Họa bậc ${sk.hoa}, Sắc ${v.sac}${sk.mama?", "+sk.mama.name+" giúp":""})`,kitChip("cộng",bonus,"g")],...(dem?[["Phẩm vị đòi hỏi",kitChip("điểm",-dem,"r")]]:[]),["Dung nhan",`<span class="ef ${good?"g":mk==="vung"?"r":"t"}"><b>${TOIL_MK[mk]}</b></span>`])}
  else rows.push(["Dung nhan",`<span class="ef n">${TOIL_MK.moc}</span>`]);
  /* makeup-lux (OD L1639): the look's xa xỉ word + number (judged only at events, inside the ONE total, never this face alone) */
- rows.push(["Xa xỉ son phấn",toilLvChips(mk)]);/* the TOTAL is shown by MAIN's kit display (it reads luxTotal) */
+ rows.push(["Xa xỉ son phấn",toilLvChips(mk)]);
+ /* ITEM-USE (a): what the sitting spent, named (each part's lượt + what is left, an emptied box leaves the chest), and the cap when a part was missing */
+ if(made&&Array.isArray(v.lx))rows.push(...v.lx);/* the TOTAL is shown by MAIN's kit display (it reads luxTotal) */
  /* what today's look does to the people she will meet (the real numbers; the nết shows only once known) */
  const eff=[];try{for(const h of ["th",qOn()?rivals[0]:null,"emp"].filter(Boolean)){if(h==="th"&&S.thDead)continue;const r=leAttire(S,"",h);const t=r.toil;if(!t||!t.aff)continue;
   eff.push(`${toilWho(h)}: ${h==="emp"?`Sủng ${balSg(t.aff>0?BAL.eff.jtoil.empSung:-BAL.eff.jtoil.empSung)}`:`thiện cảm ${affSg(h,S,t.aff)}`} khi gặp hôm nay`)}}catch(e){}
