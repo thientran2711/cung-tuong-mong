@@ -76,3 +76,44 @@ Shots (scratch only, never git): /home/user/wt/hts2-shots/hts-{fold,ipad}-{tea,n
 Handover: none needed (finished in one session).
 
 NOTE: LIVE moved to b8f2bd02 after these runs (FOREMAN E2 c5 22:50Z); the branch is merged on 265b8b62 — the reviewer merges the newer LIVE.
+
+## r3 fix — E2-HT-SEEKS-3 (session_01DgYSWna5cFSYxuMRJABz1t), RV-E2-38 FAIL → review/e2-ht-seeks 05e33b4f
+PRIORITY #1 CHECK: OD 30/11 ~18:10Z (HT seeks her) + TASKS_OPEN OWNER SPLIT E/E2 | RV-E2-30 + RV-E2-38 reports (read in full) | main LIVE 6a0ec351 merged in rv base 056b3087 (LIVE now 2f27bb49) | review/e2-ht-seeks 89a29cfc, review/e2-ht-seeks-rv2-e2 056b3087 (base), review/e2-home-guest (jhguest.js 93–101 = the ONE tea helper, NOT touched) | claims: E2-HT-SEEKS-2 archived, RV-E2-38 FAIL.
+KIT CHECK: reuses the Q event card → dealt kit hand (§101) with kitParse Tốn / Thành / Bại rows + odds chip; no CSS / frame / chip / markup added (jhtseek.js diff is logic + log text only).
+Base: reset to review/e2-ht-seeks-rv2-e2 056b3087 (= 89a29cfc + LIVE 6a0ec351). Commits: 91a7825d (fix) + 05e33b4f (kit grammar «hỏng:», rival cut in «Sủng nàng −N», cutter-gain mirror dropped). Files: dev/build/jhtseek.js, dev/build/jbal2.js (comment only on BAL.htSeek.cut.me — no number changed), dev/test/ht-seeks.js, dev/test/sg-card-scan.js, dev/site/CHANGE.txt, index.html + sw.js rebuilt. jhguest.js untouched (byte-identical to HOME-GUEST lines 93–101, cmp below).
+
+### The fix (RV-E2-38 item 1 a/b/c)
+- (a) her rumour card prints every part through the real-change peek and drops 0 parts: her Sủng thành / bại = htsSgP (sgStat → sg() + stat pace; a fall never more than she has); result line = MEASURED changes via htsGot (0 parts dropped). «Sủng 0» can no longer print.
+- (b) two-way + real result: htsNpc measures the Sủng the rival REALLY got (g); her thành cuts it the SAME way a rival's cut-in cuts hers (kept = max(1, round(g × BAL.htSeek.cut.k)), htsHearCut) → card before: «Sủng của <tên> chỉ còn +kept (mất L)»; after: «Sủng của <tên> −L» (measured). The rumour set is only queued when L ≥ 1 (a rival with nothing to cut → no cost-only Vừa). Written in the kit's grammar «Sủng nàng −L (<tên> chỉ còn +k)» (jk2b KK56: another consort's drop = HER gain), so the card face reads it as a gain for her.
+- (c) tests: ht-seeks.js (10) rumour table (54 states: 3 traits × her Sủng 40/85 × rival Sủng 30/60/95 × Mặc kệ / Vừa thành / Vừa hỏng), kit face check, (11) one REAL tap on «Ghé qua chen ngang · vừa» (+ lift shot); sg-card-scan DF rows «htsHearCard vừa · kết quả / thẻ».
+- (d) found on the shot (law 3 «Mất before», law 11): the kit hand model (jk2b kitOptModel) reads the labels «hỏng / mất», NOT «bại» → every «· bại: …» part of the HT-SEEKS cards (her Vừa, her Nặng, the rumour) folded into the Thành row and the card face had NO Bại/Mất row (shot before: Tốn + Thành only). Fixed for the 3 HT-SEEKS cards by writing «hỏng:» (shot after: Tốn · Thành · Mất «ngài phật ý»). Same «bại:» on LIVE in j7 ×2, jagacts3, jsgame (not my files) → KIT REQUEST K-HINT-BAI (FOREMAN_B_STATUS 01/12 ~03:10Z).
+- NOT built (kit gap, KIT REQUEST K-HINT-RIVAL-SUNG): the card face has no label for ANOTHER consort's Sủng — the rival's cut shows inside her «Sủng +» (uniq merge) and a rival's Sủng GAIN would read as hers. So I did not add a «cutter gains Sủng» mirror (I tried it in 91a7825d, dropped in 05e33b4f). The two-way asked by RV-E2-38 holds: her cut-in cuts the rival's gain × cut.k exactly as a rival's cut-in cuts hers; the one remaining asymmetry (she gets BAL.htSeek.cut.me.sung for cutting in, a cutter on her seek gets none) waits for that label — FOREMAN E2 to decide.
+
+### LAW 11 scan — every printed delta in the HT-SEEKS family (jhtseek.js htsCard / htsNpc / htsHearCard + the doors j24 AP_MK.empTea, jagacts2 emp:tea, jagwhy1 npwReg empTea) vs the function that applies it
+Scan = dev/test/ht-seeks.js (10)–(12) + /home/user/wt/hts3-tools/hear2.js (36 states: Emperor trait none / nồng nàn / lạnh lùng × her Sủng 40 / 85 × rival Sủng 30 / 60 / 90 × thành / hỏng / Mặc kệ) + source read of every number in the 3 cards.
+| # | card · part | printed by → applied by | before (rv base 056b3087) | after (r3) |
+|---|---|---|---|---|
+| 1 | rumour Vừa · thành her Sủng | raw `balSg(C.me.sung)` → apply (sg + pace) | «Sủng +2», lands 0 at Sủng 85 (all traits) / lạnh lùng 40; result «Sủng 0» | htsSgP = landed (+1 / dropped); result measured, 0 dropped |
+| 2 | rumour Vừa · bại her Sủng | raw −3 → apply(sg) | «Sủng −3», nồng nàn lands −4 | htsSgP(−3) = −4 nồng nàn / −3 else = applied |
+| 3 | rumour Vừa · thành rival Sủng | — (nothing applied) | rival keeps all her gain (dV 0): cost-only, not two-way | «Sủng nàng −L (X chỉ còn +k)» = ap(t, −L), named after «Sủng của X −L» measured; set queued only when L ≥ 1 |
+| 4 | rumour Vừa · thành «X thiện cảm −4» | raw −4 → relAdd → affAdd (ghét step / daily cap / pace) | printed −4, landed −2…0 when capped | affPreview(t, S, −4) = measured aff(t,S) change; 0 → dropped |
+| 5 | rumour Vừa · bại «X oán ngươi» | word → oanAdd | after: no number | after: measured oanGot «X oán ngươi +N» |
+| 6 | rumour Mặc kệ «Đức +1» | raw in x, fx {duc} → apply (pace) | raw +1 (lands 0 near the Đức ceiling) | spSee peek; applied in go() and measured; 0 → «ngươi giữ mình, không dây vào» |
+| 7 | her card Nhẹ/Vừa/Nặng Ân tình | raw `Ân tình +n` → ap1 clamps S.an ≤ 100 | over-prints at Ân tình ≥ 98 | htsAnP = min(n, 100 − Ân tình), 0 dropped |
+| 8 | her card bại Sủng | htsSgP → apply(sg) | = applied except Sủng < lose (floor 0) | floor-0 clamp in htsSgP |
+| 9 | her card cut-in «thì chỉ còn …» | sgStat(c) → apply(gk) | PASS (r2) | unchanged |
+| 9b | her card Vừa / Nặng + rumour «bại: …» on the card FACE | kitOptModel label regex | folded into Thành: no Mất row on the face | «hỏng:» → own Mất row (kit check in test + shot) |
+| 10 | her card thành Sủng / Danh, Tốn Sức, tea, ghen | htsSgP / htsDnP / fmt / hgTeaK / ghenN → apply / spSee / hgTeaUse / ghenAll | PASS (r2) | unchanged |
+| 11 | htsNpc line, doors j24 / jagacts2 / jagwhy1 | names only, no number | — | — |
+
+### Tests (Fold 755x1000 + iPad 1180x820)
+| test | result |
+|---|---|
+| dev/test/ht-seeks.js | **56/56 PASS** on 05e33b4f (real taps; new: (10) rumour 36 states × 2 devices printed = applied, rival cut × k named after, no set without a cut; kit face reads Mất row + rival cut as her gain; (11) real tap «Ghé qua chen ngang · vừa» card = result = applied) |
+| old build → new | the same ht-seeks.js on rv base 056b3087: **48/56 — 8 FAIL** (rumour «Sủng +2» applied 1/0, rival dV 0, no Hỏng row on the face, real tap rival 0) → 05e33b4f 56/56 |
+| sg-card-scan.js | branch 05e33b4f **FAIL 33 = LIVE 6a0ec351 FAIL 33** (same rows); new DF rows «htsHearCard vừa · kết quả / thẻ» match under all 4 trait sets |
+| quickcheck --runs 5 vs LIVE 6a0ec351 | QUICKCHECK PASS · open 2087 ms · old save ok · perf median of 5 new/live: render 234/246, tab 422/448, buổi 1232/1650 ms, tasks>200 23/28. Core gates: all PASS (button-crawl 0 faults, kit-std 6 = LIVE, dead-card, q-softlock, next-dead, npc-purpose 419, coop-one-world, noise-hygiene, anchor) except **G4 92b LOOK-FAMILY FAIL 1** = iPad «Tâm trạng · Hoàng thượng» ✕ tap not registered — the flake RV-E2-30 measured on LIVE too; side by side (index.html from disk, alternating): LIVE 6a0ec351 FAIL 1 · FAIL 1, branch FAIL 2 · FAIL 1 — the ✕-tap timing row on «Tâm trạng ·» look-up panels on both builds (jhtseek has no look-up panel); not this branch. (Run 1 of quickcheck also had a button-crawl crawler crash at its 600 s budget — «page closed», 0 fault rows; run 2 PASS.) |
+| tea helper | jhguest.js lines 5–13 = review/e2-home-guest e274c883 jhguest.js 93–101 byte-identical (diff empty); jhguest.js not in the r3 diff |
+Shots (scratch only, never git): /home/user/wt/hts3-shots/hts-{fold,ipad}-{hear,hear-lift,tea,notea,home,fetch,scene}.png — looked at: hear = rumour set dealt (Mặc kệ · nhẹ «Tốn không», Ghé qua chen ngang · vừa Tùy duyên «Tốn Sức 3»), 2 cards fit both devices; hear-lift BEFORE (91a7825d) = Tốn + Thành «Sủng +» only, NO Mất row; AFTER (05e33b4f) = Tốn «Sức 3» · Thành «Sủng +» · Mất «ngài phật ý» on Fold + iPad (low Tâm cơ → the kit shows one mark per row; the rival's cut merges into «Sủng +» → KIT REQUEST K-HINT-RIVAL-SUNG). No CDN folder made.
+LAND NOTE: unchanged from RV-E2-38 (with/after N17 60ebad77; HOME-GUEST second → jhguest.js TAKE THEIRS). LIVE moved to da09b0f4 after the rv base — the reviewer merges the newer LIVE.
+Handover: none needed (finished in one session).
