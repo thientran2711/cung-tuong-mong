@@ -7,7 +7,7 @@
      M2 turned card rect ∩ every visible person NAME rect = 0   (faces row figcaption, two-box talk labels .ktalk-who, figure tags)
      M3 every speaker face that the frame shows BEFORE the lift is still shown while the card is up (no «steps aside»)
      M4 the turned card stays inside the screen and keeps its ✓ (an enabled card)
-   usage: node dev/test/kit-flip-move.js <index.html> [out.json]   (ONLY=<pid regex>, SHOTS=<dir outside git>, SCAN_ONLY=1 = counts only, exit 0). Must FAIL on c19d41e5. */
+   usage: node dev/test/kit-flip-move.js <index.html> [out.json]   (ONLY=<pid regex>, SHOTS=<dir outside git>, DSF=2 for shots a person sees, SCAN_ONLY=1 = counts only, exit 0). Must FAIL on c19d41e5. */
 const {chromium}=require('./lib/dlgs-off').pw('off');const fs=require('fs');const [,,SRC,OUT]=process.argv;const SZ=process.env.SZ?JSON.parse(process.env.SZ):[[755,1000],[1180,820]];
 /* in-page: the face / name rects of every person on the frame (independent of the kit's own keep-clear code) */
 const MEASURE=`(()=>{const vis=e=>{if(!e||!e.getClientRects().length)return false;const q=e.getBoundingClientRect();let l=q.left,tp=q.top,r=q.right,bt=q.bottom;for(let x=e;x&&x!==document.body;x=x.parentElement){const cs=getComputedStyle(x);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return false;if(x!==e&&cs.overflow!=='visible'){const c=x.getBoundingClientRect();l=Math.max(l,c.left);tp=Math.max(tp,c.top);r=Math.min(r,c.right);bt=Math.min(bt,c.bottom)}}/* clipped by a scrolling / hidden-overflow box: at least half of it must show */return (r-l)*(bt-tp)>=.5*q.width*q.height&&r>l&&bt>tp};
@@ -26,7 +26,7 @@ const MEASURE=`(()=>{const vis=e=>{if(!e||!e.getClientRects().length)return fals
  const c=M&&M.querySelector('.khconf:not([hidden])>.khok');return {P,faces,names,hitF:P?faces.filter(f=>hit(P,f)>9):[],hitN:P?names.filter(n=>hit(P,n)>9):[],
   inView:P?P.t>=0&&P.l>=0&&P.r<=innerWidth&&P.b<=innerHeight:false,tick:!!(c&&vis(c))}})()`;
 (async()=>{const px=process.env.HTTPS_PROXY;const b=await chromium.launch(px?{proxy:{server:px,bypass:'127.0.0.1,localhost'}}:{});const html=fs.readFileSync(SRC);const ALL=[];
- for(const [W,H] of SZ){const dev=W<H?'fold':'ipad';const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,hasTouch:true,isMobile:W<1100,serviceWorkers:'block',ignoreHTTPSErrors:true});await ctx.addInitScript(()=>{window.__bot=1;let s=12345;window.__rs=v=>{s=v};Math.random=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}});
+ for(const [W,H] of SZ){const dev=W<H?'fold':'ipad';const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:+(process.env.DSF||1),hasTouch:true,isMobile:W<1100,serviceWorkers:'block',ignoreHTTPSErrors:true});await ctx.addInitScript(()=>{window.__bot=1;let s=12345;window.__rs=v=>{s=v};Math.random=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}});
   await ctx.route('http://ctm.test/**',r=>/\/index\.html([?#].*)?$/.test(r.request().url())?r.fulfill({status:200,body:html,contentType:'text/html; charset=utf-8'}):r.fulfill({status:404,body:''}));
   const p=await ctx.newPage();p.on('pageerror',()=>{});await p.goto('http://ctm.test/index.html',{waitUntil:'domcontentloaded',timeout:120000});
   await p.waitForFunction(()=>typeof start==='function'&&typeof showModal==='function'&&typeof kitHandLift==='function',null,{timeout:120000});
