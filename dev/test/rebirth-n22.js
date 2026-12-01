@@ -31,6 +31,7 @@ const SBR=fs.readFileSync(__dirname+'/save-boundary-reload.js','utf8');const H=e
   ok(bb.n===1&&bb.t===49&&!bb.ms50&&bb.pen===30&&bb.pd===70,dev+' B dở dang: counted, no milestone, −30 unchanged',bb);
   /* D fast rebirth + E seen intro (a whole life from the end card: start() as «Chuyển kiếp» calls it) */
   const d=await p.evaluate(async()=>{const sl=t=>new Promise(r=>setTimeout(r,t));const k0=S.origin.k;const T=rbGet();T.oi[k0]=1;store.set('ctm-rbtally',T);
+   /* the test's own newLife() roulettes (title path, picture preload ≤8 s) are cleared first: only the one «Chuyển kiếp» may open counts */for(let i=0;i<100&&document.querySelector('#kroul,#kroulw');i++){document.querySelectorAll('#kroul,#kroulw').forEach(x=>x.remove());await sl(100)}await sl(8500);document.querySelectorAll('#kroul,#kroulw').forEach(x=>x.remove());
    window.__forceOrigin=k0;document.getElementById('title').hidden=true;closeModal();for(let i=0;i<40&&!(typeof NLP!=='undefined'&&NLP&&S&&!S.dead);i++)await sl(100);await sl(600);
    const roul=!!document.querySelector('#kroul,#kroulw');const nl=!!(typeof NLP!=='undefined'&&NLP);window.__forceOrigin=null;const same=S.origin.k===k0;
    nlAccept(false);await sl(800);const P=Q.filter(m=>m.oiP);return{roul,nl,same,k:S.origin.k,panels:P.length,last:P[0]&&P[0].t,home:!!S.kc}});
