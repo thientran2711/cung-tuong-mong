@@ -72,3 +72,19 @@ FAIL G3 the host's own person unchanged by her week end (no leak between the two
 1. G1 «week merged once» STALL, 1 of 8 thin-g runs here (author: ~4 of ~25): week 4, her phone holds «Sứ đoàn vào triều» in Q with #next disabled («Sẵn sàng»), host «Chờ hảo hữu…» forever (thq has the card [cmx525u3h9, null, …, false]). A room that never steps a week = the P89H deadlock class (law 3/11). Find the root (why the held card is neither shown nor carried on her phone at level 13 — stepQ / live-card path), fix the whole family, then thin-g ×10 swap0+swap1 with 0 stalls (or prove it is the bot with a trace + bot fix, same 10 runs).
 2. G3 «the host's own person unchanged by her week end» FAIL 2 of 8 (swap 0 both): host person emoSeen s1/s20 7→8 and where[902] "tn"→"r3" changed while her week ran on the host. Either a leak of her context into his person (law: two real people, one core) or the probe's own baseline timing (as seat 5's S.tuan case) — prove which with a write trap on his emoSeen / where inside her context (the seat-5 9-sync row does not cover emoSeen/where writes), fix the family, add the row.
 Not blocking: Worker deploy goes with the land (FOR MAIN: deploy coop/worker after the site, or before — both safe).
+
+## REVIEW 5 — kit-hint-winloss-u2 b93a382a (B-KIT-D jobs 6–8: K-HINT-WINLOSS, K-TON-REL-2, K-HINT-NGAY; on union 38635d10; keeper 14 OK 18:01Z; qc B-QC-3 PASS 19:09Z)
+KIT CHECK: inside kit hint / row parts (jk2b kitHint / kitHintSign / KIT_HINT_MAG + KIT_ART_RE from j1 ARTS, jopic kitOptFinal rows, j63 kaRows tốn continuation, jdoor doorHint, BAL.mark.cut.big.art); new row «Được ngay» = existing .kr-duoc.kb-a class; words «khi thành», «được ngay», «không thêm gì» cổ trang, no %.
+Merge on LIVE 4af48caa = review/kit-hint-winloss-rv9 8a161094 (built-only conflict).
+| check (each alone unless noted) | result |
+|---|---|
+| kit-hint-winloss Fold+iPad | ALL PASS 123/123 |
+| door-row-hint (7119 rows) · kit-kem-row · kit-win-pay | bad 0 · PASS · PASS |
+| kit-hint-road-nghi · kit-hint-road · kit-hint-kem 702/702 | PASS · PASS · ALL OK |
+| kit-evid-exact 84/84 · kit-tier-range-dup 521/521 · kit-plaque-face | ALL PASS |
+| one-core-guard · one-core-khac · kit-std-scan | PASS |
+| **kit-tier-rows** | runs: FAIL 8 · PASS · PASS · FAIL 4 → T4 «P11 «Tố giác»: hỏng «Hoàng hậu thiện cảm 0» but no Bại row» (Fold, life-dependent: her held liking 0) |
+| kit-hint-all | FAIL «options 27» (< 50 floor) — LIVE e3831aa9 gives the SAME 27/FAIL → pre-existing on LIVE (union 705128c6 base gave 1118), not this unit |
+### VERDICT: FAIL (1) → B-KIT-D-2
+1. K-HINT-WINLOSS (b) drops a «… 0» piece; when it is the ONLY fail piece («hỏng thì Hoàng hậu thiện cảm 0», P11 «Tố giác» with her liking clamped at 0) the rolled card loses its whole Bại row (kit-tier-rows T4, 2 of 4 runs). A card with odds must still say what failure brings (law 3 «no hidden outcome», kit rule Thành + Bại on every rolled card): when every piece of a row is a 0-piece, keep the row with the kit's nothing-word («không mất gì» / the kdup «không») instead of removing it. Whole family: every row (b) can empty (Thành, Được, Bại, Mất, Kèm; kitHint parts + jopic + jdoor doorGain). Add a test row: fail clause = only «X thiện cảm 0» → Bại row present with the nothing-word, at lv 0/1/2, Fold + iPad.
+FYI FOREMAN B: kit-hint-all census on LIVE e3831aa9 reads only 27 options (FAIL < 50); on 705128c6 it read 1118 → something landed since broke the census path (test or game) — needs an owner.
