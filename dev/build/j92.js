@@ -303,7 +303,7 @@ try{J78VERB.vp="hặc {t} ăn mặc sai phẩm";HARMK["Hặc ăn mặc sai phẩ
 /* ---------- GIÁ HỌA: plant a valuable thing in someone's room, then cry theft (act giahoa, two-way) ---------- */
 function wdFrameItem(a){const own=(a.inv||[]).filter(e=>e&&!e.h&&!e.t&&!wdIsNt(e)&&IT[e.k]&&itm(e.k).pr>=30);if(own.length)return{take:own[0],k:own[0].k};
  const k=wdPickAt(Math.min(8,wdPOf(a)+1),"tram",1);return{take:null,k}}
-function wdFrame(a,t){ap(a,{bac:-40});a.schemes=(a.schemes||0)+1;if(typeof ducAdd==="function")ducAdd(a,-4,"giá họa người khác");else ap(a,{duc:-4});
+function wdFrame(a,t){ap(a,{bac:-40});a.schemes=(a.schemes||0)+1;if(typeof ducAdd==="function")ducAdd(a,BAL.eff.j92.ducWdFrame,"giá họa người khác");else ap(a,{duc:BAL.eff.j92.ducWdFrame});
  const F=wdFrameItem(a);if(!F.k)return"";const nm=itm(F.k).n;
  if(!aRoll(oPlant(a,t),a)){/*evok: giahoa act (runAct deed)*/evA(t,a,BAL.eff.j92.evWdFrame);relAdd(a,t,BAL.eff.j92.wdFrame);return `<span class="r">Người lén mang ${nm} vào phòng ${wdNm(t)} bị bắt, khai ra ${wdNm(a)}.</span> ${wdNmC(t)} nắm ${balAb(BAL.eff.j92.evWdFrame)} chứng cứ. `}
  if(F.take){const i=a.inv.indexOf(F.take);if(i>=0)a.inv.splice(i,1)}
@@ -360,7 +360,7 @@ PEND.wdframe=pp=>{const a=byKey(pp.a);if(!a)return null;const nm=wdFrameNm(pp.k)
  O.push({n:"Nhận lỗi, xin khoan hồng",fx:{},j67:`tốn: không tốn gì · kèm: trả lại đồ · ${fmt({danh:BAL.eff.j92.danhGuilty_2})}`,go:()=>guilty(true)});
  return{t:lo?`<p>${wdNmC(a)} báo Cung Chính ti: <b>${nm}</b> của nàng bị thất lạc, nay thấy ở cung ngươi. Cung Chính ti khám phòng ngươi và tìm thấy món ấy.</p>`:`<p>${wdNmC(a)} tố ngươi lấy trộm <b>${nm}</b>. Cung Chính ti khám phòng ngươi và tìm thấy món ấy trong rương.</p>`,o:ev>=1?O:O.slice(1),who:pv(a)}};
 A("giahoa","Giá họa trộm đồ",{c:{bac:-BAL.actBac.giahoa},ok:(a,t)=>a.bac>=BAL.actBac.giahoa&&!(t===S&&S.wdFrame),o:(a,t)=>oPlant(a,t),x:"sai người lén đặt đồ quý vào phòng nàng rồi tố nàng ăn cắp",f:(a,t)=>wdFrame(a,t)});
-try{AOUT.giahoa=[`nàng mang tội ăn trộm: Danh ${balSg(BAL.rl.j92.danhWdFrameResolve_2)}, ${sgOf(null,BAL.eff.j92.sungWdFrameResolve)}, bị phạt`,`kẻ đặt đồ bị bắt: nàng nắm ${balAb(BAL.eff.j92.evWdFrame)} chứng cứ, thù ${balSg(BAL.eff.j92.wdFrame)} · hoặc nàng minh oan được: ngươi Danh ${balSg(BAL.rl.j92.danhWdFrameResolve)}, bị phạt`]}catch(e){}
+try{AOUT.giahoa=[`nàng mang tội ăn trộm: Danh ${balSg(BAL.rl.j92.danhWdFrameResolve_2)}, ${sgOf(null,BAL.eff.j92.sungWdFrameResolve)}, bị phạt · Đức ${balSg(BAL.eff.j92.ducWdFrame)}`/* EV-FACE-C-FIX (law 3): wdFrame takes this Đức only when the act lands (runAct rolls first) → a THÀNH mark */,`kẻ đặt đồ bị bắt: nàng nắm ${balAb(BAL.eff.j92.evWdFrame)} chứng cứ, thù ${balSg(BAL.eff.j92.wdFrame)} · hoặc nàng minh oan được: ngươi Danh ${balSg(BAL.rl.j92.danhWdFrameResolve)}, bị phạt`]}catch(e){}
 try{LACK.giahoa=t=>S.bac<actBac("giahoa",S,t)?"cần Bạc "+actBac("giahoa",S,t)+" để sai người":""}catch(e){}
 try{ACTDOM.giahoa="Mưu kế";J78VERB.giahoa="giá họa {t} tội ăn trộm";DIRTY.push("giahoa");
  const g=RVGRP.find(x=>x[0]==="Hại nặng");if(g&&!g[1].includes("giahoa"))g[1].push("giahoa");if(BANDS[2]&&!BANDS[2][2].includes("giahoa"))BANDS[2][2].push("giahoa")}catch(e){}
