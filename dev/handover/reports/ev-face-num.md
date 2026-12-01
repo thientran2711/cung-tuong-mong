@@ -148,3 +148,45 @@ KIT CHECK: no kit part added or changed; the «Lui» leave is the existing kit �
 ## HANDOVER
 Nothing open from F1. Still open from RV-D-18 notes: N1 (kitParse «Kèm» after first failure piece → KIT REQUEST B), N3 (K-NAMED-REL-MARK), N4 (K-MARK-NBSP / KCARD), N5 (Tai mắt door Bại summary, D-CHAIN), N6 (Sức cost to exactly 0 → BAL.nolock.keep.suc floor, FOREMAN D).
 ctx ~45 %
+
+# §EV-FACE-RESCAN (worker session_01964izFYySKRvKmfkKyARkU, FOREMAN D c5) — review/ev-face-rescan 2e5931c1 (FF of LIVE 705128c6)
+PRIORITY #1 CHECK: OD law 3 + law 9 + law 11, OD L2677–2690 | main 2d997dfd (K-HINT-CUT LIVE) → 705128c6 (K-TON-REL LIVE, landed while I worked → K-TON-REL items re-run there) | review/ev-face-num-b 59bfd421 (LIVE), reports ev-face-num.md OPEN lists + ev-face-num-b-rv19.md | claims: this row only. KIT CHECK: reuses kitParse labels «được ngay» / «kèm ngay» (j63, block a) and the kitHint / kitOptFinal face (jopic); no new chip / row / frame. LUẬT KIT TRƯỚC: kit faults filed as KIT REQUESTS, not drawn.
+
+## Runs (offline build CTM_IMG_BASE="", pictures stubbed — CDN 403; index.html / sw.js NOT committed)
+| run | taps | ton-nonum | raw-out | ton-paid | missing | sign |
+|---|---|---|---|---|---|---|
+| before: EV-FACE-NUM-3 branch 88db360c, Fold full STEP 6 | 1207 | 0 | 0 | 7 | 16 | 0 |
+| before: same, iPad | 1207 | 0 | 0 | 6 | 20 | 0 |
+| LIVE 2d997dfd, Fold, EXTRA=1 STEP 6 (448 units, 308 cards) | 925 | 0 | 0 | 1 | 12 | 0 |
+| LIVE 2d997dfd, iPad 1180x820, same | 925 | 0 | 0 | 1 | 12 | 0 |
+| LIVE 705128c6 (K-TON-REL), the 6 waiting cards, Fold / iPad | 22 / 22 | 0 | 0 | 0 | 3 / 3 | 0 |
+(`raw-out` 0 everywhere: j7 fire «thiện cảm +bốn mươi» is gone → K-NAMED-REL-MARK face no longer in words on this card.)
+
+## OPEN items — before / after (whole family each)
+| item | before | after (probe evidence) | verdict / owner |
+|---|---|---|---|
+| j7 guardrumour «Xin Hoàng thượng tra xét» Bại Danh −6 (K-HINT-CUT lv 0) | Bại «Sủng −» only | Bại «Sủng −−−, Danh −−−», tap Danh −6 Sủng −13 (Fold + iPad) | **CLOSED** (K-HINT-CUT LIVE) |
+| j7 fire «Lao vào cứu người» Sủng (K-HINT-CUT 2-per-kind) | Thành 2 pieces, Sủng hidden | Thành «thiện cảm +++, Danh +++, Sủng ++», tap Danh +6 Sủng +4 hh +40 | **CLOSED** |
+| j7 guardrumour «Tìm kẻ tung tin» schemer's thiện cảm −10 | face «Thành Chứng cứ +» | still «Chứng cứ +» (and «thiện cảm +» when the day's ghét cap makes the dry run 0); kitHint probe: «thành: Danh +4, Sủng -3» on an odds card → «Danh ++» only | **STILL OPEN → KIT REQUEST K-HINT-WINLOSS** (B): (a) Thành-clause loss dropped on odds cards, (b) zero piece read as «+», (c) art piece («Cầm +1») dropped, (d) «chàng tài cán +N» read as her Tài |
+| j72 tin_doi «Nhận lời» Tai mắt +1 (+ whole T7 trade family with acc: tin_doi, rsv_tin, off_bac, ak_bien, th_tram, vay_bac, maid_vay, ns_doi) | the accept's own gain (T.acc / T.accX: Tai mắt approach, Bạc +50/+60, Tài +3, Danh +2, Cầm +1) and the debt «ngươi nợ … một ân» only in the log AFTER the tap | **D data fix j72 q72o**: «Nhận lời» x = «được ngay: <T.accX gain> · kèm ngay: ngươi nợ … một ân · thành: … · hỏng: …» (same source text, no new number). Fold face: «Thành Tai mắt +, … ; Kèm ta nợ nàng ta một ân; Bại …» | **CLOSED** (branch) — forced gate below |
+| rd Thái hậu price ×4 (ch_co#4, rc-nc-o08, rc-ch-o07, rc-ch-o13) — waited K-TON-REL | «Tốn: không» / «Tốn Danh n», tap S.th −3..−9 | LIVE 705128c6: ch_co#4 «Tốn Thái hậu → ta: thiện cảm 7» = tap; rc-nc-o08 «… 9» = tap; **rc-ch-o07 «Tốn Danh 2» / rc-ch-o13 «Tốn Danh 4» still drop th −3** (both devices) | 2 **CLOSED**; 2 **STILL OPEN → KIT REQUEST K-TON-REL-2** (mixed Tốn row) |
+| rd «Tai mắt: ngỏ lời n người» → a refused servant «bẩm lại với chủ» (jagknow tmRefuse → spyLearn: master's thiện cảm −BAL.ag.know.tm.oan) | hidden | LIVE scan: bd_hen#6, ch_co#10, ch_bi#10, pt_su#6, td_tichbien#4 (Fold), bd_luuly#4, dtq_bien#6, td_ke#5, thd_tro#7 (iPad): face «Tai mắt +», tap hh −4..−12, log «nàng không nhận và còn bẩm lại với chủ» | **STILL OPEN → D data** (family = every option whose preview is j1 `statTxt("mat",v>0)`, ~15 callers: j7, j68e, j72, jffav, jdh, roads w:{mat}). Needs ONE convention for the risk piece («kèm ngay: người được ngỏ lời không nhận có thể mách chủ, chủ ấy thiện cảm −N» renders right in kitParse + kitHint — probed) placed by the formatters, not by statTxt (a « · kèm» inside a «thành:» list would re-label the pieces after it). Not done here: context. |
+| rd:dtq_ngua#4 Hoàng hậu −6 (noise) | — | not in either LIVE run | **CLOSED** (not reproduced, as EV-FACE-NUM-3) |
+| j72c-social-004 «Khéo từ chối» Tốn «Hoàng hậu với ngươi 3», tap S.hh 0 (NEW, both devices) | — | q72Tok prints the asked number; apply({hh}) goes through the daily ghét cap (joanpace opDn) → 0 that day | **NEW OPEN → D data**: q72Tok (j72 L59) should print the dry run (affPreview / affSg family) like j7 «Tìm kẻ tung tin» |
+| j70:thr «Ra đòn trước» → «Dò la …» Tâm cơ +2 hidden (NEW, both devices) | — | face «Thành Dò la <tên>, Chứng cứ +», tap Tâm cơ +2 | **NEW OPEN → D data** (j70thr dò-la line lacks the spy act's own Tâm cơ gain) |
+| «Bắt mạch» door / act-audit | — | act-audit cao Fold on the branch build was still running at report time (scratch aa/cao-fold.jsonl) | **OPEN** (successor: finish + act-face-sum.py) |
+
+## Forced gate + mutation (law 11)
+- dev/test/ev-face-num-scan.js new check **acc-hidden** (default in FACE_FAIL): a q72 card whose template has T.acc must name every T.accX piece on «Nhận lời».
+- `FACE=1 FACE_FAIL=acc-hidden DLGS_ONLY=<the 8 T7 trade ids>`: **LIVE 2d997dfd build = mutation: FAIL 8/8 Fold, 8/8 iPad**; branch (on 2d997dfd) ALL PASS Fold + iPad; rebased branch 2e5931c1 (on 705128c6) **ALL PASS 10** (Fold + iPad).
+- one-core-guard PASS (fails 0) · 0 file deletions · diff vs LIVE: j72.js +5/−1, ev-face-num-scan.js +5/−1, KIT_REQUESTS.md +2.
+- Look (scratch only): Fold 755x1000 + iPad 1180x820 tin_doi card. Fold: «Nhận lời» Thành «Tai mắt +, thiện cảm ++, … nợ ta một ân, Thái hậu: thiện cảm ++», Kèm «ta nợ nàng ta một ân», Bại «thiện cảm −−». iPad: the hand card face shows «Tốn không» only (the kit's compact hand face, both cards — not this unit; the rows open on the «!»). Pictures blank (stub).
+- NOT run: oldsave (no save-shape change), kit-std-scan (no UI part touched), quickcheck (CDN 403 offline).
+
+## KIT REQUESTS (FOR FOREMAN B keeper) — filed in dev/kit/KIT_REQUESTS.md on review/ev-face-rescan
+K-HINT-WINLOSS (new), K-TON-REL-2 (new). K-HINT-CUT: closed by LIVE for the guardrumour/fire cases.
+
+## HANDOVER (next)
+1. Finish act-audit cao Fold + iPad on review/ev-face-rescan (`node dev/test/act-audit.js <url> out.jsonl 755x1000@1 cao` then `python3 dev/test/act-face-sum.py out.jsonl`), Bắt mạch door.
+2. D data OPEN: Tai mắt mách-chủ risk piece (family above), j72 q72Tok dry run, j70thr dò-la Tâm cơ.
+3. After K-HINT-WINLOSS / K-TON-REL-2 land: re-run `EXTRA=1 FACE=1 DLGS_STEP=6 node dev/test/ev-face-num-scan.js <out> fold,ipadAir`.
