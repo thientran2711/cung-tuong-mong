@@ -17,8 +17,8 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   for(const id of ids){const C=CDC[id];ok(C&&C.fam==="viec"&&C.g==="hiem",`${id}: deck card fam Việc hiếm, grade Hiếm`);ok(C.sets.length>=1&&C.sets.length<=3,`${id}: flat set of ${C.sets.length} (≤3)`);
    const tiers=CV[id].T.map(t=>t[0]);ok(new Set(tiers).size===tiers.length&&tiers.every(t=>["nhẹ","vừa","nặng"].includes(t)),`${id}: one button per tier (${tiers.join(",")})`)}
   /* (1) doors: a state that meets every gate */
-  const rich=P=>{Object.assign(P,{sung:80,th:80,hh:80,bac:999,tamco:90,suc:90,danh:80,doctor:1});if(P===S){S.rank=Math.max(S.rank,6);S.month=+FEST.newyear.m/* ✓9 opens on a đại lễ month */}else P.rank=Math.max(P.rank,6)};
-  const v0=liveRivals(false).find(x=>!sameHouse(S,x));const caseOn=t=>{S.cvImpPk={turn:S.turn,a:CLANS.find(c=>c!==tdHouse(t===S?S:t))||CLANS[0],t:t===S?"me":t.id}};caseOn(v0);
+  const rich=P=>{Object.assign(P,{sung:80,th:80,hh:80,bac:999,tamco:90,suc:90,danh:80,doctor:1});if(P===S){S.rank=Math.max(S.rank,6);S.month=+FEST.newyear.m/* ✓9 opens on a đại lễ month */;try{const T=trS();for(const c of CLANS)if(T.H[c]&&T.H[c].dadOf!=="me"){T.H[c].af=T.H[c].af||{};T.H[c].af.me=Math.max(T.H[c].af.me||0,60)}}catch(e){}/* a real house likes her: ✓4 / ✓11 givers when her origin has no house head */}else P.rank=Math.max(P.rank,6)};
+  const v0=liveRivals(false).find(x=>!sameHouse(S,x));const caseOn=t=>{if(t!==S&&!CLANS.includes(t.clan))t.clan=CLANS[1];S.cvImpPk={turn:S.turn,a:CLANS.find(c=>c!==tdHouse(t===S?S:t))||CLANS[0],t:t===S?"me":t.id}};caseOn(v0);
   rich(S);S.confined=2;S.preg=2;S.fake=0;
   try{const k=S.kids&&S.kids[0];}catch(e){}
   for(const id of ids){let g=null;try{g=CV[id].src(S)}catch(e){g="ERR "+e}ok(g&&g.n||id==="doi_bat",`${id}: door for her → giver «${g&&g.n}»`);
@@ -64,7 +64,7 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
    const spent=!dv.kho.includes(t)||t.at==="used";ok(spent,`${id}: NPC ${v.name} plays it (card spent)`);
    const aims=CV[id].tgt&&CV[id].tgt.length>0;if(aims&&!["an_dien"].includes(id))ok(/Lá «/.test(ln),`${id}: NPC on her names the card «${String(ln).replace(/<[^>]+>/g,"").slice(0,140)}»`)}
   /* r2 REAL EFFECTS (RV-E2-41 3–13): each fixed claim is checked in the world state, not in words */
-  {const v=liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen);const t=x=>{const T=cdTok(S,x,{n:"thử"});T.at="hand";return T};const play=(id,tier,win)=>{const a=cvCards().find(z=>z.cv===id&&z.cvT===tier);if(!a||a.lock)return null;force(win);let r;try{r=runOpt(a)}finally{free()}return a};
+  {const v=liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen&&cdOf(x));const t=x=>{const T=cdTok(S,x,{n:"thử"});T.at="hand";return T};const play=(id,tier,win)=>{const a=cvCards().find(z=>z.cv===id&&z.cvT===tier);if(!a||a.lock)return null;force(win);let r;try{r=runOpt(a)}finally{free()}return a};
    const lg=()=>(S.logs||[]).slice(0,4).join(" ").replace(/<[^>]+>/g,"");
    /* (4) ✓10 the overheard impeachment really happens */
    {setupClean();v.alive=true;v.out=false;caseOn(v);t("nghe_len");const n0=(S.cvImp||[]).length;const a=play("nghe_len","vừa",true);ok(a&&(S.cvImp||[]).length===n0+1,`nghe_len: the overheard case is scheduled (${JSON.stringify((S.cvImp||[]).slice(-1))})`);
