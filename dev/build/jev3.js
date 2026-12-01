@@ -27,7 +27,7 @@ function ev3IsLater(c){if(!c)return false;const n=ev3Pl(c.n);return !!(c.pl67||c
 /* can she pay this road now (its own cost, its own lock) */
 /* the Bạc a road takes: its fx, or a price its own go charges (ev3bac: e.g. «Dò la» pays actBac inside runAct) */
 function ev3BacOf(c){const f=(c&&c.fx)||{};return Math.max(f.bac<0?-f.bac:0,(c&&c.ev3bac)||0)}
-function ev3Can(c){if(!c||c.off||!S)return false;const f=c.fx||{};if(ev3BacOf(c)>(S.bac||0))return false;if(f.suc&&(S.suc||0)+f.suc<0)return false;return true}
+function ev3Can(c){if(!c||c.off||!S)return false;const f=c.fx||{};if(ev3BacOf(c)>(S.bac||0))return false;if(f.suc&&(S.suc||0)+f.suc<0)return false;if(typeof optWeak==="function"&&optWeak(c))return false/* EV-FACE-NUM-4 (RV-D-18 restack): a variant whose sure cost is above a stat she holds (j3 cost gate, law 3) is not payable: the fold shows its payable twin */;return true}
 function ev3Od(c){const v=c&&(c.od!=null?c.od:c.p);return typeof v==="number"?v:100}
 /* the share of her own purse a road takes (Bạc road vs Sức road): lighter = better for her */
 function ev3Load(c){const f=(c&&c.fx)||{};let x=0;const b=ev3BacOf(c);if(b>0)x+=b/Math.max(1,S.bac||0);if(f.suc<0)x+=-f.suc/Math.max(1,S.suc||0);return x}

@@ -8,7 +8,7 @@
    R  robot at 0 stats over EVERY ARC67 arc (road 0 walk, like RV-D-18): each dead beat (only «Lui» live) is closed by a click on the drawn «Lui»;
       frozen = A.cur still set or no «Mệnh truyện» re-offer. Counts the rd road chapter openers (the DLGS rd cards) on their own.
    node dev/test/nl-back.js [index.html] ; MUT=1 → expects FAIL (pass it a build without the hand-back, e.g. 88db360c).
-   VP=ipad → 1180x820 ; SHOT=<dir> → shots of the pt_hai_10 card before / after Lui and of the returned «Mệnh truyện» card. */
+   VP=ipad → 1180x820 ; PONLY=1 → S + P + F only (no robot walk) ; SHOT=<dir> → shots of the pt_hai_10 card before / after Lui and of the returned «Mệnh truyện» card. */
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'../..');const FILE=process.argv[2]||'index.html';
 const VP=process.env.VP==='ipad'?{width:1180,height:820}:{width:755,height:1000};const SHOT=process.env.SHOT||'';
@@ -42,22 +42,26 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(new URL(q.url,'http
   return{pid:m&&m.pid,cur:A.cur,roads:B.length,dead:B.filter(x=>x.disabled).length,lui:!!window.__lui(),names:B.map(x=>x.innerText.split("\n")[0]+(x.disabled?" ✗":""))}});
  console.log('P before',JSON.stringify(P0));
  ok(P0.pid==="j67"&&P0.cur==="s2",'P pt_hai_10 s2 drawn (A.cur s2)');ok(P0.lui,'P every road greyed at Tâm cơ / Sủng / Danh 0 → «Lui» live');
- if(SHOT)await g.screenshot({path:path.join(SHOT,`nlb-${VP.width}-1-greyed.png`)});
+ if(SHOT){await g.evaluate(()=>{try{render();showModal()}catch(e){}});await g.waitForTimeout(2500);await g.screenshot({path:path.join(SHOT,`nlb-${VP.width}-1-greyed.png`)})}
  const lb=await g.evaluateHandle(()=>window.__lui());if(lb&&lb.asElement())await lb.asElement().click({timeout:10000});await g.waitForTimeout(300);
- if(SHOT)await g.screenshot({path:path.join(SHOT,`nlb-${VP.width}-2-after-lui.png`)});
+ if(SHOT){await g.evaluate(()=>{try{render()}catch(e){}});await g.waitForTimeout(1500);await g.screenshot({path:path.join(SHOT,`nlb-${VP.width}-2-after-lui.png`)})}
  const P1=await g.evaluate(()=>{const A=S.st.M;return{cur:A.cur,nb:A.nb,q67:Q.some(m=>m&&m.pid==="j67"),acts:storyActs67().map(x=>x.n),hint:hint67(A)}});
  console.log('P after Lui',JSON.stringify(P1));
  ok(P1.cur==null&&P1.nb==="s2"&&!P1.q67,'P «Lui» hands the beat back (A.cur null, A.nb s2, no j67 card left)');ok(P1.acts.length>0,`P «Mệnh truyện» is dealt again: ${P1.acts[0]||"none"}`);
  /* the returned card comes back as the same beat once she can pay: open it through the deck card, she picks a road */
- await g.evaluate(()=>{window.__hi();const c=storyActs67()[0];if(c)c.go()});await vis();
+ await g.evaluate(()=>{window.__hi();try{render()}catch(e){}const c=storyActs67()[0];if(c)c.go()});await vis();
  const P2=await g.evaluate(()=>{const A=S.st.M;const m=Q[0];const B=[...document.querySelectorAll('#modal .opts button[data-m]')].filter(x=>x.getClientRects().length);
   return{cur:A.cur,pid:m&&m.pid,open:B.filter(x=>!x.disabled).length}});
- if(SHOT)await g.screenshot({path:path.join(SHOT,`nlb-${VP.width}-3-returned.png`)});
+ if(SHOT){await g.waitForTimeout(2500);await g.screenshot({path:path.join(SHOT,`nlb-${VP.width}-3-returned.png`)})}
  ok(P2.pid==="j67"&&P2.cur==="s2"&&P2.open>0,`P the same beat returns and opens once she holds enough (${P2.open} roads open)`);
  const P3=await g.evaluate(()=>{const A=S.st.M;window.__z(["tamco","sung","danh"]);showModal();const l=window.__lui();if(l)l.click();A.warn=1;S.turn=A.dl;a67Month();return{done:A.done,cur:A.cur,tag:A.tag}});
  console.log('P deadline',JSON.stringify(P3));ok(P3.done!==0&&P3.cur==null,'P the chapter deadline still closes the chapter after «Lui»');
+ /* F: a folded bạc-twin button (EV-CHOICE3 ev3Fold) shows the variant she can pay when the other one is greyed by the cost gate */
+ const F=await g.evaluate(()=>{if(typeof ev3Best!=="function")return{skip:1};const keep=[S.bac,S.danh,S.suc];S.bac=500;S.suc=60;S.danh=0;
+  const a={n:"Lo lót",fx:{bac:-10,danh:-2},p:80},t={n:"Lo lót, không dùng bạc",fx:{suc:-3},p:60,twin:1};const r=ev3Best([a,t]);[S.bac,S.danh,S.suc]=keep;return{pick:r&&r.n}});
+ console.log('F fold',JSON.stringify(F));if(!F.skip)ok(F.pick==="Lo lót, không dùng bạc",'F the bạc-twin fold shows the payable variant when the bạc road is greyed by Danh 0');
  /* R: robot at 0 stats over every arc */
- const R=await g.evaluate(()=>{const K=["suc","mat","sung","danh","duc","tamco","tai","sac"],keepM=S.st.M;const out={arcs:0,beats:0,dead:0,frozen:0,rdDead:0,rdFrozen:0,ex:[],err:0};
+ const R=process.env.PONLY?null:await g.evaluate(()=>{const K=["suc","mat","sung","danh","duc","tamco","tai","sac"],keepM=S.st.M;const out={arcs:0,beats:0,dead:0,frozen:0,rdDead:0,rdFrozen:0,ex:[],err:0};
   for(const id of Object.keys(ARC67)){let A=null;try{window.__hi();A=newThread67(id,"m")}catch(e){out.err++;continue}if(!A)continue;out.arcs++;S.st.M=A;A.dl=S.turn+50;A.due=S.turn;
    try{pickNext67(A)}catch(e){out.err++;continue}
    for(let step=0;step<12&&!A.done&&A.nb;step++){Q.length=0;A.due=S.turn;window.__z(K);const i0=A.i;let bid=A.nb;
@@ -70,9 +74,9 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(new URL(q.url,'http
     Q.length=0;window.__hi();if(A.cur!==bid){A.cur=null;A.nb=bid;try{fireBeat67(A)}catch(e){out.err++;break}Q.length=0}
     if(A.cur!==bid)break;try{res67("m",bid,0,100)}catch(e){out.err++;A.cur=null;break}Q.length=0}}
   S.st.M=keepM;window.__tmOff=0;Q.length=0;try{showModal()}catch(e){}return out});
- console.log('R robot at 0 stats',JSON.stringify(R));
+ if(R){console.log('R robot at 0 stats',JSON.stringify(R));
  ok(R.dead>0,`R the zero-stat walk meets dead story beats (${R.dead} in ${R.beats} beats, ${R.arcs} arcs; rd openers ${R.rdDead})`);
- ok(R.frozen===0,`R no frozen chapter after «Lui» (frozen ${R.frozen}, rd ${R.rdFrozen}${R.ex.length?": "+R.ex.join(" "):""})`);
+ ok(R.frozen===0,`R no frozen chapter after «Lui» (frozen ${R.frozen}, rd ${R.rdFrozen}${R.ex.length?": "+R.ex.join(" "):""})`)}
  ok(!perr.length,'0 page errors '+perr.slice(0,2).join(' | '));
  await b.close();srv.close();console.log(fail?`nl-back: FAIL ${fail}`:'nl-back: PASS');
  if(process.env.MUT)process.exit(fail?0:1);process.exit(fail?1:0)})().catch(e=>{console.error(e);process.exit(2)});
