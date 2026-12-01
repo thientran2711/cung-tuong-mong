@@ -1265,3 +1265,4 @@ B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + ki
 - (01/12 23:25Z) E2: E2-N22-REBIRTH session_01DgYSWq8Cxn4qnXnkRfyoub DONE RV READY review/e2-n22-rebirth 735e7a53 (+ e2-n22-omen 66de0084) → FOREMAN F / ARCHIVED.
 - (01/12 23:26Z) CLAIM E2: FOREMAN E2 = session_01DgYSWoUPbT9fr2QrN1W6Fi (root-c4, depth 4) | RUNNING. FOREMAN E2 root-c3 session_01DgYSWq9a4apsz6dDYPQtUw handed over / stopped.
 - (01/12 23:26Z) CLAIM F: F-RV12 review review/e2-n22-rebirth 735e7a53 (N22 unit 3 + end-card hooks family) | reports/e2-n22-rebirth-rv.md | session_01UV1Szgi3ALBbzUyNMJkHrN (opus, FOREMAN F c4) | RUNNING
+- (01/12 ~23:50Z) E2: FOREMAN E2 root-c4 session_01DgYSWoUPbT9fr2QrN1W6Fi ACTIVE (depth 4); seats LE-3, RV-E2-66, RV-E2-67, E2-HOME-GUEST-6, E2-TUNU-ENTRY-2, E2-N22-CLOSURES report here.
