@@ -83,6 +83,39 @@ const SHOTS=process.env.SHOTS||'';
  /* (9) RV-E2-30 item 4: the garden line follows the season */
  const se=await p.evaluate(()=>{const o={};for(const m of [1,4,7,10]){__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.month=m;S.htsPl={k:'cam',at:'vuon',w:wk()};const c=htsCard();o[SEASON[m-1]]=(c.h.match(/“([^”]*)”/)||[])[1]||''}return o});
  ok(!/hoa đang nở|hoa xuân/.test(se['Đông']||'')&&/mai/.test(se['Đông']||'')&&/hoa xuân/.test(se['Xuân']||''),`${dev}: garden line is season-true`,JSON.stringify(se).slice(0,250));
+ /* (10) RV-E2-38 (law 3 + law 1 + law 11): her rumour set «Tin đồn trong cung» — every number printed = the number applied (her Sủng thành / bại, the rival's
+    Sủng cut, the rival's thiện cảm, Đức of «Mặc kệ»), a part that lands 0 is printed nowhere, and her thành REALLY cuts the rival's gain from his seek
+    (× BAL.htSeek.cut.k, as a rival's cut-in cuts hers): traits none / nồng nàn / lạnh lùng × her Sủng 40 / 85 × the rival's Sủng 30 / 60 */
+ const hr=await p.evaluate(()=>{const rows=[],R=Math.random;const num=(seg,re)=>{const m=seg.match(re);return m?+m[1].replace('−','-'):0};
+  for(const tr of ['none','nongnay','lanhlung'])for(const sung of [40,85])for(const vs of [30,60,95])for(const oi of [0,1])for(const win of oi?[1,0]:[1]){__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;
+   S.emp.traits=(S.emp.traits||[]).filter(t=>t!=='nongnay'&&t!=='lanhlung');if(tr!=='none')S.emp.traits.push(tr);S.sung=sung;S.duc=sung;S.suc=80;for(const x of rivals)x.ghen=0;
+   const v=liveRivals(true)[1];v.sung=vs;v.opa={};v.agw={};v.htsPl={k:'cam',at:'vuon',w:wk()};const g0=v.sung;Math.random=()=>0.001;htsNpc(v);Math.random=R;const g=Math.round(v.sung-g0);
+   const hc=Q.find(q=>q&&q.t==='Tin đồn trong cung');if(!hc){rows.push({tr,sung,vs,oi,win,g,none:1,cut:typeof htsHearCut==='function'?htsHearCut(g):-1});continue}const o=hc.opts[oi];
+   const s0=S.sung,v0=v.sung,d0=S.duc,a0=aff(v,S),l0=S.logSeq||0;Math.random=()=>win?0.001:0.999;apply(o.fx);o.go();Math.random=R;
+   const seg=(o.x.match(win?/thành: ([^·]*)/:/bại: ([^·]*)/)||[])[1]||'';const lg=S.logs.slice(0,(S.logSeq||0)-l0).join(' ¦ ').replace(/<[^>]*>/g,'');
+   rows.push({tr,sung,vs,oi,win,g,x:o.x,lg,p:[num(seg,/(?:^|, )Sủng\s([+\-−]\d+)/),-num(seg,/mất (\d+)\)/),-num(seg,/thiện cảm -(\d+)/),num(seg,/Đức \+(\d+)/)],
+    d:[Math.round(S.sung-s0),Math.round(v.sung-v0),Math.round(aff(v,S)-a0),Math.round(S.duc-d0)],cut:typeof htsHearCut==='function'?htsHearCut(g):-1})}
+  Q.length=0;return rows});
+ const hb=hr.filter(r=>!r.none&&(r.p.join()!==r.d.join()||/Sủng 0|Đức 0|thiện cảm 0/.test(r.x+' '+r.lg)));
+ ok(hr.filter(r=>!r.none).length>=24&&!hb.length,`${dev}: rumour set — printed = applied for every part (Sủng / rival Sủng / thiện cảm / Đức), 0 parts never printed (${hr.filter(r=>!r.none).length} states)`,hb.slice(0,2).map(r=>JSON.stringify({p:r.p,d:r.d,x:r.x.slice(0,140),lg:r.lg.slice(0,140)})).join(' ‖ '));
+ const hw=hr.filter(r=>!r.none&&r.oi===1&&r.win);
+ ok(hw.length&&hw.every(r=>r.d[1]===-r.cut&&r.cut>0&&r.d[1]<0&&/Sủng của .+ -\d/.test(r.lg)),`${dev}: her cut-in REALLY cuts the rival's gain × BAL.htSeek.cut.k (two-way), named after`,hw.slice(0,2).map(r=>`g=${r.g} cut=${r.cut} dV=${r.d[1]} ${r.lg.slice(0,120)}`).join(' ‖ '));
+ ok(hr.filter(r=>r.none).every(r=>r.cut===0),`${dev}: no rumour set when the rival got nothing to cut (no cost-only Vừa)`,JSON.stringify(hr.filter(r=>r.none).map(r=>r.g)));
+ /* (11) law 1 mirror: a rival who cuts in on HER seek gains what she gains when she cuts in (BAL.htSeek.cut.me.sung), shown before + named after = applied */
+ const cm=await p.evaluate(()=>{__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.sung=BAL.htSeek.minSung+1;S.arts.ky=3;S.suc=80;const v=liveRivals(true)[0];for(const x of rivals)x.ghen=0;v.ghen=95;v.confined=0;v.sung=30;
+  S.htsPl={k:'ky',at:'home',w:wk()};const c=htsCard();const R=Math.random;Math.random=()=>0.001;const v0=v.sung,l0=S.logSeq||0;apply(c.opts[1].fx);c.opts[1].go();Math.random=R;
+  const lg=S.logs.slice(0,(S.logSeq||0)-l0).join(' ¦ ').replace(/<[^>]*>/g,'');Q.length=0;return{x:c.opts[1].x,dv:Math.round(v.sung-v0),lg}});
+ const cmP=+((cm.x.match(/Sủng của nàng ta \+(\d+)/)||[])[1]||0),cmL=+((cm.lg.match(/Sủng của .+? \+(\d+)/)||[])[1]||0);
+ ok(cm.dv>0&&cmP===cm.dv&&cmL===cm.dv,`${dev}: a rival's cut-in on her seek gains the same Sủng she gains by cutting in (law 1), shown before = named after = applied`,`card +${cmP} log +${cmL} applied ${cm.dv} ‖ ${cm.lg.slice(0,140)}`);
+ /* (12) one REAL tap on the rumour Vừa (thành): the result line names the same numbers the card showed */
+ await p.evaluate(()=>{__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.sung=40;S.suc=80;for(const x of rivals)x.ghen=0;const v=liveRivals(true)[1];v.sung=30;v.opa={};v.agw={};v.htsPl={k:'cam',at:'vuon',w:wk()};
+  const R=Math.random;Math.random=()=>0.001;htsNpc(v);Math.random=R;const hc=Q.find(q=>q&&q.t==='Tin đồn trong cung');Q.length=0;if(hc)Q.push(hc);showModal();window.__hv={v,s0:S.sung,v0:v.sung,l0:S.logSeq||0,x:hc&&hc.opts[1].x}});
+ await p.waitForTimeout(1500);if(SHOTS){await p.locator('#modal .opts > button').nth(1).hover({timeout:3000}).catch(()=>{});await p.waitForTimeout(700);await p.screenshot({path:`${SHOTS}/hts-${dev}-hear.png`})}
+ await p.evaluate(()=>{window.__R=Math.random;Math.random=()=>0.001});
+ const hbtn=p.locator('#modal .opts > button:not([disabled])').nth(1);for(let t=0;t<5;t++){const still=await p.evaluate(()=>!!(Q[0]&&Q[0].t==='Tin đồn trong cung'));if(!still)break;const cf=p.locator('#modal .khconf:visible').first();if(t>0&&await cf.count())await cf.click({timeout:4000,force:true}).catch(e=>{});else await hbtn.click({timeout:6000,force:true}).catch(e=>{});await p.waitForTimeout(1300);if(SHOTS&&t===0)await p.screenshot({path:`${SHOTS}/hts-${dev}-hear-lift.png`})}
+ const ht=await p.evaluate(()=>{Math.random=window.__R;const H=window.__hv;const lg=S.logs.slice(0,(S.logSeq||0)-H.l0).join(' ¦ ').replace(/<[^>]*>/g,'');return{x:H.x,dS:Math.round(S.sung-H.s0),dV:Math.round(H.v.sung-H.v0),lg:lg.split(' ¦ ').find(l=>/chen ngang/.test(l))||lg}});
+ const htS=+((ht.lg.match(/: Sủng ([+\-]\d+)/)||[])[1]||0),htV=+((ht.lg.match(/Sủng của .+? (-\d+)/)||[])[1]||0),htC=+((String(ht.x).match(/mất (\d+)\)/)||[])[1]||0);
+ ok(ht.dV<0&&htV===ht.dV&&-htC===ht.dV&&htS===ht.dS,`${dev}: real tap on «Ghé qua chen ngang · vừa»: card = result line = applied (her Sủng ${ht.dS}, rival ${ht.dV})`,`${String(ht.x).slice(0,140)} ‖ ${ht.lg.slice(0,160)}`);
  /* shot of the card (scene off, the card itself) */
  if(SHOTS){await p.evaluate(()=>{__clean();S=JSON.parse(__snap);BAL.dlgs.on=false;S.sung=60;S.arts.ky=2;const v=liveRivals(true)[0];v.ghen=90;S.htsPl={k:'ky',at:'home',w:wk()};Q.push(htsCard());showModal()});await p.waitForTimeout(800);
   await p.screenshot({path:`${SHOTS}/hts-${dev}-home.png`});await p.evaluate(()=>{__clean();S.htsPl={k:'thi',at:'thu',w:wk()};S.arts.thi=4;Q.push(htsCard());showModal()});await p.waitForTimeout(800);await p.screenshot({path:`${SHOTS}/hts-${dev}-fetch.png`});
