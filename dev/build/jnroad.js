@@ -296,7 +296,7 @@ function nrMMonth(news){const B=nrB();let n=news||0;
   /* fix (r1 finding 6, whole group): her help hồi decides THIS chapter — wait while the player works on it; an unshown request is withdrawn */
   if(N.hs===1){const [rk,ri]=nrMK(s);if(nrHoldM(x=>nrSameA(x,rk,ri)))continue}
   const r=nrMPlay(s);if(!r)continue;const mine=r.ms===S;
-  const who=mine?`${s.name}, người hầu của ngươi`:r.ms?`${s.name}, người hầu của ${r.ms.name}`:s.name;
+  const msN=r.ms&&(typeof NM==="function"?NM(r.ms):r.ms.name);/* NOTICE-FIX-W row 12: the Thái hậu's servant (S.thO has no .name) read «người hầu của undefined» */const who=mine?`${s.name}, người hầu của ngươi`:msN?`${s.name}, người hầu của ${msN}`:s.name;
   const line=`<span class="past nochip">Tin trong cung · ${who} · «${nrTitle(N.r)}» chương ${r.n}: «${r.t}»${r.tag?` — ${r.tag}`:""}.${r.rc}</span>`;
   if(mine||n<B.newsMo){log(line);n++}}catch(e){console.error(e)}}
  return n}

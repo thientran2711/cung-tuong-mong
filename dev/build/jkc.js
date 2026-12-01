@@ -592,7 +592,11 @@ function kcDien(way){const sc=kcMyScore(way);const C=KC.cut;S.kc.tt.sc=Math.roun
    of the five and how many pass (BAL.kc2.soNeed); Điện tuyển: her score, the keep line (KC.cut[0]) and the keep chance she had (kcDienSel, the same roll) */
 function kcTrialW(){try{const K=S.kc,W=typeof selxNumW==="function"?selxNumW:String;
  if(K.soOk===0&&K.soPts){const ok=K.soPts.filter(x=>x[1]);return `<p>Sơ tuyển: ma ma xét năm điều (${K.soPts.map(x=>x[0]).join(", ")}); ngươi đạt ${W(ok.length)}${ok.length?` (${ok.map(x=>x[0]).join(", ")})`:""}, phải đạt ${W(BAL.kc2.soNeed)} mới qua.</p>`}
- const T=K.tt;if(T&&T.sc!=null)return `<p>Điện tuyển: ngươi được ${W(Math.max(0,T.sc))} phần; mốc giữ thẻ bài là ${W(KC.cut[0])} phần. Cơ giữ thẻ lúc ấy: ${oddsChip(word(T.p||0))}</p>`}catch(e){console.error("kcTrialW",e)}return""}
+ /* NOTICE-FIX-W (notice-seq row 4, law 3): «mốc» is where the keep chance is counted from, not a pass line — the card says which side she stood on
+    and the real reason: below the line where any chance starts → too few points; with a chance → the court keeps only a few, the roll went against her */
+ const T=K.tt;if(T&&T.sc!=null){const D=BAL.kc2.dienSel,c0=KC.cut[0],sc=Math.max(0,T.sc),p=T.p||0;
+  const pos=p<=0?`dưới ${W(Math.max(0,c0-D.gap))} phần thì không có cơ giữ thẻ, nên thẻ bài bị trả`:sc>=c0?`vượt mốc ${W(c0)} phần (mốc tính cơ giữ thẻ, chưa phải chắc đỗ)`:`dưới mốc ${W(c0)} phần một chút, cơ giữ thẻ còn mỏng`;
+  return `<p>Điện tuyển: ngươi được ${W(sc)} phần, ${pos}. Cơ giữ thẻ lúc ấy: ${oddsChip(word(p))}${p>0?`. Hoàng thượng chỉ giữ một số ít tú nữ; lần này duyên chưa tới, thẻ bài của ngươi bị trả`:""}.</p>`}}catch(e){console.error("kcTrialW",e)}return""}
 /* F-TIER-B5: «Xin ở vậy» = nữ phu tử only with Tài ≥ BAL.kc2.st.kc.nuPhuTu or a thầy đồ house (expert: known literary talent + scholar family) */
 function kcNptOk(){return S.tai>=BAL.kc2.st.kc.nuPhuTu||S.origin.k==="thd"}
 function kcNptW(){return `Cần Tài ${BAL.kc2.st.kc.nuPhuTu} trở lên, hoặc con nhà thầy đồ`}
