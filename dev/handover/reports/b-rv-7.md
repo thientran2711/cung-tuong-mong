@@ -55,3 +55,15 @@ KIT CHECK: inside the kit fx part (KIT §68 jfx); no new part. Whole group: ever
 | kit-fx-stub MUT=1 (old guard) | FAIL 2 (stand-ins 6, throws 6) → the test catches the fault |
 | quickcheck | asked B-QC (game code changed) |
 ### VERDICT: PASS (unit) — LAND READY when B-QC's qc is green.
+
+## REVIEW 6 — review/kit-court-odds de742fc2 (keeper, K-PP-ODDS; was on LIVE 265b8b62) → my merges onto LIVE = **review/kit-court-odds-rv7 91a1a0b810** (on LIVE 46c4d082; only index.html / sw.js conflicted → rebuilt)
+Unit by B-RV-6 (kit-std branch PASS; court «Tìm gặp» odds bar + word Fold + iPad looked). B-QC qc on de742fc2 perf +22–26 % = base effect (no perf-recalc-2) → re-measured on LIVE merges.
+| check | LIVE | branch merged |
+|---|---|---|
+| kit-std-scan full (both devices) | FAIL 16 (X06 12 court bare odds + X08 4) | PASS 0 (on 2f27bb49 merge) |
+| quickcheck --runs 7 vs LIVE 46c4d082 (my box) | — | perf PASS: render 317/296, tab 505/536, buổi 2279/2079 (one 5008 outlier run), tasks>200 35/32; old save ok; open 2488 ms |
+| core gate G4 coop-one-world | PASS ×2 seeds | qc FAIL once (seed 7 «merge differs from the host») → re-run alone 5/5 PASS (seeds 7 ×4, 3) = flake, not this unit |
+### VERDICT: ★ PASS — LAND READY review/kit-court-odds-rv7 91a1a0b810 (FF of LIVE 46c4d082).
+
+## REVIEW 7 — review/kit-fx-stub bb4be264 qc line (B-QC, vs LIVE 46c4d082): perf PASS (render 308/290, tab 574/525, buổi 2318/2061, worst 2207/2199; old save ok; 0 page errors); core-gate fails = LIVE families (G2 night card, button-crawl selx 1st-tap lift, kit-std court X06/X08 + iPad hand X05) — no new family.
+### VERDICT: ★ PASS — LAND READY review/kit-fx-stub bb4be264 (on LIVE 2f27bb49; lander restacks).
