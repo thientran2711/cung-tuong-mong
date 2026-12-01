@@ -46,6 +46,34 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(n,c,x)=>{if(!
    o.pick=scPick(S.inv.findIndex(e=>e.k===b));o.left1=scLeft(S,k);const L0=(typeof LOG!=="undefined"&&Array.isArray(LOG))?LOG.length:-1;S.scT=-1;const ol=log;let got="";log=x=>{got+=x;return ol(x)};scMonth();log=ol;o.month=got;o.left2=scLeft(S,k);return o});
   ok(`${tag} hương card Tốn names the box`,/1 hộp ngay rồi mỗi tháng 1 hộp \(rương có 3 hộp\)/.test((r6.card||{})["Tốn"]||""),r6.card||r6.err);
   ok(`${tag} hương pick + month named`,/Hao 1 hộp .* rương còn 2 hộp/.test(r6.pick||"")&&/đốt 1 hộp .* rương còn 1 hộp/.test(r6.month||"")&&r6.left2===1,{pick:r6.pick,month:r6.month});
+  /* 7. ITEM-USE (b) (owner OD 30/11 ~21:15Z): «Nghỉ ngơi một lát» brews 1 tea; «Nghỉ ngơi dưỡng sức» burns 1 coal (Đông) / ice (Hạ) beside its tonic;
+     Tốn before + named after; no piece → plain act that says what is missing; NPCs spend their own; oil every sitting */
+  const r7=await p.evaluate(()=>{const o={};const strip=k=>{S.inv=S.inv.filter(e=>e.k!==k);S.invS=(S.invS||[]).filter(x=>x.k!==k)};["tragoi","trahop","tramoc","thanbac","thanden","bangda","bangvun"].forEach(strip);
+   S.month=11;S.inv.push({k:"tragoi",from:"noivu",d:1},{k:"thanbac",from:"noivu",d:1});const L=restLat({n:"Nghỉ ngơi một lát",rest:"lat"}),R=restDs({n:"Nghỉ ngơi dưỡng sức",rest:"ds"});o.Lx=L.x;o.Rx=R.x;o.Lt=L.t;
+   let lg="";const ol=log;log=x=>{lg+=x+" | ";return ol(x)};S.suc=40;S.inv.push({k:"yensao",from:"noivu",d:1});S.sac=40;const sac0=S.sac;const R1=restDs({n:"Nghỉ ngơi dưỡng sức",rest:"ds"});L.go();R1.go();o.sacUp=S.sac-sac0;log=ol;o.lg=lg;o.tea=iuLeft(S,"tragoi");o.coal=iuLeft(S,"thanbac");
+   const L2=restLat({n:"Nghỉ ngơi một lát",rest:"lat"});o.Lt2=L2.t;S.month=5;["bangda","bangvun"].forEach(strip);const R2=restDs({n:"Nghỉ ngơi dưỡng sức",rest:"ds"});o.Lx2=L2.x;o.Rx2=R2.x;
+   const v=consorts().find(x=>x!==S&&x.alive!==false&&!x.out);v.inv=v.inv||[];v.inv=v.inv.filter(e=>!/^tra|^than|^bang/.test(e.k));v.inv.push({k:"trahop",d:1},{k:"bangda",d:1});const n0=v.inv.length;const aT=agTry;agTry=()=>true;/* the act's own odds roll is not under test */try{AGRUN["cx3:restLat"](v);AGRUN["cx:rest"](v)}finally{agTry=aT}o.npc=[n0,v.inv.length,v.inv.some(e=>e.k==="trahop"),v.inv.some(e=>e.k==="bangda")];
+   /* oil: a plain (not Kiểu cầu kỳ) sitting spends BAL.allot.oil.every */const oil=()=>alOil(S).reduce((a,e)=>a+e.u,0);if(!alHasOil(S))S.inv.push({k:"aldau0",from:"noivu"});alFix(S);const u0=oil();const rec={makeup:true,score:60,look:"vua",col:toilColFix({})};lxSit(S,rec);o.oil=[u0,oil(),BAL.allot.oil.every,(rec.lx||{}).oil];return o});
+  /* F-RV7 6: the RENDERED «Nghỉ ngơi» tier popup (what she reads before the tap), with the pieces and without */
+  const tier=async(setup)=>{await p.evaluate(setup);await sleep(500);await p.evaluate(()=>{const b=[...document.querySelectorAll('button[data-ddoor]')].find(b=>b.dataset.ddoor==="Nghỉ ngơi");if(b)b.click()});await sleep(900);
+   const rows=await p.evaluate(()=>{const o={};document.querySelectorAll('#modal button.ka').forEach(b=>{const n=(b.querySelector('.kan')||{}).textContent||"";const m=/Nghỉ ngơi (một lát|dưỡng sức)/.exec(n);if(!m)return;const R={};b.querySelectorAll('.kr').forEach(r=>{R[(r.querySelector('.krl')||{}).textContent]=(r.querySelector('.krv')||{}).textContent});o[m[1]]=R});return o});
+   await p.evaluate(()=>{try{Q.length=0;document.getElementById('modal').hidden=true;render()}catch(e){}});await sleep(300);return rows};
+  const T1=await tier(()=>{const strip=k=>{S.inv=S.inv.filter(e=>e.k!==k);S.invS=(S.invS||[]).filter(x=>x.k!==k)};["tragoi","trahop","tramoc","thanbac","thanden","bangda","bangvun","yensao","nhansam","agiao"].forEach(strip);
+   S.month=11;S.buoi=3;S.dead=false;S.inv.push({k:"tragoi",from:"noivu",d:1},{k:"thanbac",from:"noivu",d:1},{k:"yensao",from:"noivu",d:1});Q.length=0;document.getElementById("modal").hidden=true;deal();render()});
+  const L1=T1["một lát"]||{},D1=T1["dưỡng sức"]||{};
+  ok(`${tag} (b) tier nhẹ: Tốn tea, Thành keeps the rest's Sức`,/Trà Long Tĩnh/.test(L1["Tốn"]||"")&&/Sức/.test(L1["Thành"]||""),L1);
+  ok(`${tag} (b) tier vừa: Tốn tonic + coal, Thành Sức + tonic gain`,/Yến sào/.test(D1["Tốn"]||"")&&/Than bạc sương/.test(D1["Tốn"]||"")&&/Sức/.test(D1["Thành"]||"")&&/Sắc/.test(D1["Thành"]||""),D1);
+  const T2=await tier(()=>{["tragoi","thanbac","yensao"].forEach(k=>{S.inv=S.inv.filter(e=>e.k!==k);S.invS=(S.invS||[]).filter(x=>x.k!==k)});S.month=5;S.buoi=3;Q.length=0;deal();render()});
+  const L2=T2["một lát"]||{},D2=T2["dưỡng sức"]||{};
+  ok(`${tag} (b) tier, nothing in the chest: Sức kept, nothing spent`,/Sức/.test(L2["Thành"]||"")&&!/Trà/.test(L2["Tốn"]||"")&&/Sức/.test(D2["Thành"]||"")&&!/Yến|Than|Băng/.test(D2["Tốn"]||""),{L2,D2});
+  /* the missing piece: in the line the tier row carries (kitRowsLine keeps «kèm:»); ON SCREEN in the popup = KIT REQUEST K-HIDEOUT-MISSING (kitHideOut drops Kèm) */
+  const miss=await p.evaluate(()=>{S.month=5;["tragoi","trahop","bangda","bangvun"].forEach(k=>{S.inv=S.inv.filter(e=>e.k!==k);S.invS=(S.invS||[]).filter(x=>x.k!==k)});const L=restLat({n:"Nghỉ ngơi một lát",rest:"lat"}),R=restDs({n:"Nghỉ ngơi dưỡng sức",rest:"ds"});return[L.x,R.x]});
+  ok(`${tag} (b) the missing piece is said in the act's line (kèm)`,/kèm: hết trà/.test(miss[0])&&/kèm: không có băng/.test(miss[1]),miss);
+  ok(`${tag} (b) restLat sentence follows the tea`,/pha một chén Trà Long Tĩnh/.test(r7.Lt||"")&&!/trà sen/.test(r7.Lt2||""),{t:r7.Lt,t2:r7.Lt2});
+  ok(`${tag} (b) her tonic gives its own gain (law 1, same as an NPC)`,r7.sacUp>0,r7.sacUp);
+  ok(`${tag} (b) spent + named after`,r7.tea===0&&r7.coal===0&&/dùng Trà Long Tĩnh.*rương còn 0 gói/.test(r7.lg)&&/dùng Than bạc sương.*rương còn 0 giỏ/.test(r7.lg),r7.lg);
+  ok(`${tag} (b) NPC spends her own tea + ice (law 1)`,r7.npc[1]<=r7.npc[0]-2&&!r7.npc[2]&&!r7.npc[3],r7.npc);
+  ok(`${tag} (b) oil every sitting`,r7.oil[0]-r7.oil[1]===r7.oil[2]&&r7.oil[3]&&r7.oil[3][0]===r7.oil[2],r7.oil);
   /* 5. old save: a toilette record without the new fields renders no row and throws nothing */
   const r5=await p.evaluate(()=>{try{return JSON.stringify(lxResRows({lx:{cap:"tuyet",n:2,gone:[]}}))}catch(e){return "ERR "+e.message}});ok(`${tag} old record`,r5==="[]",r5);
   ok(`${tag} no page errors`,!errs.length,errs.slice(0,3));await ctx.close()}
