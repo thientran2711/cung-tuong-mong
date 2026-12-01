@@ -1085,3 +1085,4 @@ RV-D-7 (reviewer review/ev-choice3-r2 0507fa27, after RV-D-2 FAIL) | reports/ev-
 B-COOP-THING-5 (W8 coop thin-g relive: g4/g4s G3 host mkSync fix + LIVE 541d6edc merge) | review/coop-thin-g-relive-r1 | session_01N1tNP4DBGNM4iKmN5snkeC (opus, FOREMAN B c4) | RUNNING | 30/11 23:43Z
 B-RV-7 (B reviewer, HANDOVER of B-RV-6 in reports/b-rv-6.md) | reports/b-rv-7.md | session_01N1tNP3TYwCDW1cW7TSL7o6 (opus, FOREMAN B c4) | RUNNING | 01/12 00:00Z
 B-KIT-ROWS-9 (B kit keeper, HANDOVER r10; P1 hud-slot2 new sha) | review/kit-* | session_01N1tNP4B7Vh7ndbssZeN3WT (opus, FOREMAN B c4) | RUNNING | 01/12 00:01Z
+RV-E2-41 (reviewer review/e2-n16-cards UNIT 1 874448b0, 12 rare card-acts) | reports/e2-n16-cards-rv-e2.md | session_01DgYSWmHmpMk7Jm175r4S1X (opus, Foreman E2 c5) | RUNNING | 01/12 00:16Z
