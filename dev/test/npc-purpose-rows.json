@@ -70,7 +70,7 @@
 "group": "G1",
 "event": "KSP book checked; affair conception; foe learns date mismatch",
 "fp": "   if(roll(BAL.odb.j22.rbTop+eyes(S)*5)){/*evo",
-"done": "if(tw0&&npcWhy(\"taimat\",{w:tw0,v},()=>roll("
+"done": "if(tw0&&kn(S)&&npcWhy(\"taimat\",{w:tw0,v},()=>roll("
 },
 {
 "f": "jmen.js",
@@ -1184,7 +1184,7 @@
 "group": "G1",
 "event": "NPC night prep; pillow/sendMaid/admonition/effort/custom",
 "fp": ";if(v.bac>=BAL.bacFee.npcMat&&roll(55)){ap(v,{bac:-BAL.bacFee.npcMat})",
-"done": "npcWhy(\"nightPrep\",{v})"
+"out": "E2-NIGHT-FLOW (owner OD 30/11 ~13:50Z (A), law 1): the prep step and the summons «Tiến cử hầu thay» are gone for her and for every NPC; no NPC choice left on this line"
 },
 {
 "f": "j75.js",
@@ -1202,7 +1202,7 @@
 "group": "G1",
 "event": "NPC night prep; pillow/sendMaid/admonition/effort/custom",
 "fp": "\"function\"&&amOn()?amSendQ(v):roll(3)){r+=sendMaid(v)}/* AG3: her own ",
-"done": "npcWhy(\"sendMaid\",{v})"
+"out": "E2-NIGHT-FLOW (owner OD 30/11 ~13:50Z (A), law 1): the prep step and the summons «Tiến cử hầu thay» are gone for her and for every NPC; no NPC choice left on this line"
 },
 {
 "f": "j75.js",
@@ -1463,7 +1463,7 @@
 "status": "LIVE-OFF",
 "group": "G3",
 "event": "surprise moves; lovers' slots; staff errand; ambusher",
-"fp": " if(j95dice(J95.SUR)){const alt=j95pw(Object"
+"fp": " if(J95.SUR&&j95dice(BAL.empSched.sur)){const alt=j95pw(Object"
 },
 {
 "f": "j95.js",
@@ -3410,7 +3410,7 @@
 "status": "DICE-ONLY",
 "group": "G3",
 "event": "intent buổi slot (random among garden hours / mid buổi)",
-"done": "const e=npwPick(E,c=>j95empW(c).vuon);s=e!=null?[e]:[]}"
+"done": "const e=npwPick(E,c=>j95seekW(v,c)[1]);s=e!=null?[e]:[]}"
 },
 {
 "f": "j95.js",
