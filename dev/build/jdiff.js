@@ -65,7 +65,7 @@ $("modal").addEventListener("click",e=>{const b=e.target.closest&&e.target.close
 if(typeof pdAdd==="function")(function(){const a0=pdAdd;pdAdd=function(n,why,k){const m=DIFF[diffOf()].pd;if(n&&m!==1){n=Math.round(n*m);if(window.__dOv)window.__dOv.a+=n}else if(n&&window.__dOv)window.__dOv.a+=n;return a0.call(this,n,why,k)}})();
 (function(){const o0=over;over=function(h,t,fate){if(!S||S.dead)return o0.apply(this,arguments);const L0=S.pdLife||0;const m=DIFF[diffOf()].pd;window.__dOv={a:0};let r;
  try{r=o0.apply(this,arguments)}finally{const a=window.__dOv?window.__dOv.a:0;window.__dOv=null;
-  try{const end=(S.pdLife||0)-L0-a;const ex=m!==1&&end>0?Math.round(end*(m-1)):0;const M=Q.find(x=>x&&x.cls==="end");
+  try{const end=(S.pdLife||0)-L0-a;const ex=m!==1&&end>0?Math.round(end*(m-1)):0;const M=Q.find(x=>x&&(x.kend||x.cls==="end"));
    if(ex){pdSet(pdGet()+ex);S.pdLife=(S.pdLife||0)+ex;log(`<span class="pdl">+${ex} Phúc duyên: kiếp ${DIFF[diffOf()].n.toLowerCase()}.</span>`)}
    if(M&&!M.dfx){M.dfx=1;
     /* end card: a kit row "Độ khó" right under "Thân phận" (j32 kitRows) */

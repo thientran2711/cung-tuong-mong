@@ -80,13 +80,13 @@ function rkEndInner(lid){const it=rkQ().find(x=>x.lid===lid),res=rkRes(lid);let 
  /* kit section header + kit rows (KIT 9), the same as the rows above it on the end card */
  return `<h4 class="kpst">${RK_T.screen}</h4>${kitRows([[`${RK_T.unit} kiếp này`,s!=null?`<b>${s}</b>`:"",""],["Thứ hạng",line,"t"]])}${rkCoop()?"":`<button class="kbtn alt krk-eb" data-krk-open="lives" data-lid="${lid}">${RK_T.open}</button>`}<!--krk-e-->`}
 function rkEndPaint(lid){document.querySelectorAll(`.krk-end[data-lid="${lid}"]`).forEach(e=>e.innerHTML=rkEndInner(lid));
- try{const m=Q.find(x=>x&&x.cls==="end"&&x.rkLid===lid);if(m)m.h=m.h.replace(/<div class="krk-end kpsec"[\s\S]*?<!--krk-e--><\/div>/,`<div class="krk-end kpsec" data-lid="${lid}">${rkEndInner(lid)}</div>`)}catch(e){}}
+ try{const m=Q.find(x=>x&&(x.kend||x.cls==="end")&&x.rkLid===lid);if(m)m.h=m.h.replace(/<div class="krk-end kpsec"[\s\S]*?<!--krk-e--><\/div>/,`<div class="krk-end kpsec" data-lid="${lid}">${rkEndInner(lid)}</div>`)}catch(e){}}
 /* ---------- hooks into the game ---------- */
 (function(){const e0=endTurn;endTurn=function(){const r=e0.apply(this,arguments);try{rkTrack()}catch(e){}return r}})();
 if(typeof nlAccept==="function")(function(){const a0=nlAccept;nlAccept=function(){const sd=typeof NLP!=="undefined"&&NLP?NLP.seed:0;const r=a0.apply(this,arguments);
  try{if(S&&sd){S.rkSeed=sd>>>0;S.rkT0=Date.now();S.rk=null;rkTrack()}}catch(e){}return r}})();
 (function(){const o0=over;over=function(h,t,fate){const was=!S||S.dead;const r=o0.apply(this,arguments);if(was)return r;
- try{if(!S||!S.dead||(typeof NLP!=="undefined"&&NLP))return r;rkTrack();const m=Q.find(x=>x&&x.cls==="end"&&!x.rkLid)||null;
+ try{if(!S||!S.dead||(typeof NLP!=="undefined"&&NLP))return r;rkTrack();const m=Q.find(x=>x&&(x.kend||x.cls==="end")&&!x.rkLid)||null;
   const endk=(((m&&m.h||"").match(/<h3>([\s\S]*?)<\/h3>/)||[])[1]||h||"").replace(/<[^>]+>/g,"").trim();
   const sum=rkSummary(endk,S.fate||fate);const lid=rkPush(sum);RK.ends[lid]=sum;
   if(m){m.rkLid=lid;m.h+=`<div class="krk-end kpsec" data-lid="${lid}">${rkEndInner(lid)}</div>`;if(!$("modal").hidden&&Q[0]===m)showModal()}
