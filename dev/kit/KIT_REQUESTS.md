@@ -626,3 +626,17 @@ Total: 7 new act pictures. Until they land the scan exits 1 on exactly these 7 G
 | 30/11 | B-RV-2 note a | a mark never breaks off its word / between its signs: the kit `.knw` join on every option card + plaque face (KIT §28.6 K-MK-NOWRAP) | every kit row | kit keeper | **DONE** |
 | 30/11 | E2-N15-PHUC (KIT_REQUESTS L173 (2), FOREMAN_B_STATUS 07:14Z) | `kitSilkCard` / `kitSilkCards` thẻ lụa card face: 4 grades ngà · bạc · vàng · ngọc, family seal, Một lần / Thường trực tag (KIT §98.21) | Kho bài, Rút bài đầu mùa, Hộ mệnh crisis card | kit keeper → host E2-N15 wires jcard cdLine / cdHmAsk | **BUILT** (host wiring open) |
 - **FYI (no look change) — F-KHOST3, review/f-khost3 (Foreman F c1 ruling 30/11 ~18:20Z, pure-fix exception):** for keeper B-KIT-ROWS-5. (1) jksize showModal wrapper: when the inner chain returns WITHOUT rebuilding #mb, the live v3 frame of the SAME card is put back exactly (`kszLiveSnap3` / `kszLiveKeep3`, KIT §32.8b KEEP RULE); a real rebuild is unchanged. (2) KIT 32.5d guard (jk4 `kdrGhost`): an open dialog that still shows a card no longer first in the queue for `BAL.kitReach.ghostMs` is repainted through showModal (jksize `kszShownMark` / `kszShownGhost`). No new part, no CSS; pixel-equal on Fold 755x1000 + iPad 1180x820 + cover 452x1158 for frames that rebuild. Scan `node dev/test/ksz-keep-scan.js`.
+
+
+## 01/12 K-HUD-SLOT2-FOLD (STORY-SPINE-E, from MAIN 219 LOOK 01/12 07:55Z (b)) — FOR FOREMAN B (kit keeper)
+| Date | Who | Part | Used in | Given to | Status |
+|---|---|---|---|---|---|
+| 01/12 | STORY-SPINE-E (Foreman D) | `kitHudSlotFit` (jk4 §32.1s2) at Fold 755: the «Việc tháng» slot must sit LEFT of «Sắc phong» in the mood row (MAIN ruling), not on its own `#hud-slots` line, and never wider than the top-bar frame | top bar, every screen (jss `kitHudSlotAdd("ss",{order:-1,hook:ssSlot,samples:ssSamples})`) | kit keeper | **OPEN** |
+
+Measured (Fold 755x1000 HOST, review/story-spine-b 4e443bb5, real HUD after lib/botlook restore; `dev/test/story-spine-chipstate.js` prints these):
+- header.hud = x4 y6 w636 h173; mood row `#hud-mood` (.kstm) = x13 w618 h20; children: seal 18 · «Tâm trạng» 56 · band word 64 · ksbar 244 · number 33 · «Sắc phong» slot 158 (`--khslot-w`), gap 7.
+- Room left for «Việc tháng» in that row with ksbar at `KIT_HUD_SLOT.barMin` 64: 618 − (18+56+64+33+158) − 6×7 − 64 ≈ **183 px**.
+- «Việc tháng» slot width the kit measures from the D samples (`--khslot-w-ss`) = **623 px** (> the 618 px line → runs ≈5 px past the line / against the frame; MAIN saw it past the frame). Live enemy-month value «Buổi thỉnh an đầu tiên · kẻ thù ra tay · còn 3 tuần» + oddsChip «Mong manh» ≈ 560 px at .76rem.
+- The D data is right: `ssSamples()` = the 3 longest real hồi titles any main arc can put in the chip (S.st.M = any j67 arc, e.g. «Vương gia Lư Tuân Lễ muốn làm người đưa lời · kẻ thù ra tay · còn 3 tuần» + odds) + «đã xong, chờ tháng sau»; order −1 = left of «sp». So the gap (≈183 px room vs 560–623 px text) is a LAYOUT decision for the kit (law 10: frame → layout → size), e.g. a two-line slot, a short chip value with the full text in the tap detail, or the mood bar moving so «Việc tháng» + «Sắc phong» share one row — kit keeper's choice; D will feed whatever value/samples shape the kit asks for.
+- Also: the slot width must be clamped to its row (623 > 618) on every device.
+- iPad 1180x820: the slot sits in the mood row left of «Sắc phong» (MAIN LOOK OK) — keep.

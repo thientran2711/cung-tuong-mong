@@ -11,12 +11,12 @@ const BOT=fs.readFileSync(path.join(__dirname,'..','measure','inpage6.js'),'utf8
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
   let g=await D.openHost(p,srv.url);await p.waitForTimeout(3000);
   await g.evaluate(()=>{try{localStorage.clear()}catch(e){}});await p.reload();await p.waitForTimeout(3000);g=D.gameFrame?await D.gameFrame(p):g;
-  await g.evaluate(()=>{const n=document.querySelector('#slots button[data-new="1"]');if(n)n.click()});await p.waitForTimeout(1500);
+  await g.evaluate(()=>{const n=document.querySelector('#slots button[data-new="1"]');if(n)n.click()});await p.waitForTimeout(1500);const settled=await BL.settleNew(g,p);
   await g.evaluate(BL.KEEP+`window.__origO=${JSON.stringify(ORIGIN)};`+BOT);await g.evaluate(o=>{window.__origO=o;try{Q=[];start()}catch(e){}},ORIGIN);
-  const shot=async n=>{await p.waitForTimeout(1200);await p.screenshot({path:path.join(OUT,`${dev}-${n}.png`)})};
+  const shot=async n=>{/* STORY-SPINE-E: one real top-bar redraw before each shot (the bot keeps the writers off; lib/botlook.js) */await BL.hud(g);await p.waitForTimeout(1200);await p.screenshot({path:path.join(OUT,`${dev}-${n}.png`)})};
   let found=null;for(let i=0;i<4000&&!found;i++){found=await g.evaluate(()=>{try{if(typeof S==='undefined'||!S||!S.origin){const B=[...document.querySelectorAll('button')].filter(x=>x.offsetParent&&/^(Tiếp|Bỏ qua|Bắt đầu|Vào cung)/.test(x.textContent.trim()));if(B[0])B[0].click();return null}
    const m=Q[0];if(m&&m.pid==='ss1')return 'ss1';window.__bot.step('sens',1);const n=Q[0];return n&&n.pid==='ss1'?'ss1':null}catch(e){return null}});if(i%50===0)await p.waitForTimeout(50)}
-  res[dev]={found,turn:await g.evaluate(()=>S.turn)};if(found)res[dev].restore=await BL.restore(g);/* STORY-SPINE-E: the real screen writers back before any shot (lib/botlook.js) */
+  res[dev]={found,settled,turn:await g.evaluate(()=>S.turn)};
   /* the origin roll screen («Luân hồi») the bot never taps: put it away the way a player does («Bỏ qua»), then show the queue */
   const skip=()=>g.evaluate(()=>{for(let k=0;k<8;k++){const B=[...document.querySelectorAll('button')].filter(x=>x.offsetParent&&/^(Bỏ qua|Tạ ơn|Chơi luôn ở đây)$/.test(x.textContent.trim())&&!x.closest("#modal .dlg"));if(!B[0])break;B[0].click()}});
   if(found){for(let k=0;k<4;k++){await skip();await p.waitForTimeout(400)}await p.waitForTimeout(800);await skip();await g.evaluate(()=>{showModal();render()});await shot('1-talk');await g.evaluate(()=>{try{document.querySelector('#modal .dlg').click()}catch(e){}});await shot('1b-talk-tap');
