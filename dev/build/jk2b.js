@@ -290,7 +290,11 @@ function kitHintSign(p,l){if(/^(không (mất|được|tốn)[^,]*gì|không đ�
 const KIT_FAIL_GAIN=/(dễ (khỏi|thành|trúng) hơn|lần sau dễ|đỡ một bậc|bệnh đỡ|bớt đau|lui dần)/i;
 const KIT_RUNNER_DIE=/^(kẻ được sai |người được sai )?có khi bị đánh chết/i;
 /* K-HINT-ROAD (FOREMAN D 01/12, d-chain-r2 RV-D-9 #2, law 3 «before = after»): a PLOT ROAD piece («Bày mưu <route>: chuẩn bị N tuần chờ <thời cơ>») is the road that will run — it keeps its own words at every hint level, never read by keyword as her stat («… thuốc …» / «… đau ốm» → «Thân thể −», «… bạc …» → «Bạc −») nor as her death */
-const KIT_HINT_ROAD=/^Bày mưu\s/i;window.KIT_HINT_ROAD=KIT_HINT_ROAD;
+/* K-HINT-ROAD-NGHI (FOREMAN D c5 01/12 14:31Z, RV-D-22 N1; law 3 + 11): EVERY half of a plot road is the road — the «Bày mưu <route>: chuẩn bị …» half AND the
+   act-now half «ra tay ngay chỉ <odds> – <name> sinh nghi thì khó thành hơn – sa xuống <odds> thì đành bỏ mưu» (j70 face line), and the pieces the road text
+   splits into at «; » / «, » (j70RoadTxt: «<name> sinh nghi thì khó thành hơn», «sa xuống <odds> thì đành bỏ mưu»). The «ra tay ngay chỉ Có cơ …» half read GOOD
+   (its odds word) and kaRows put it in the Bại block as a green Được (lifted card «Tự ra tay / Giao cho người làm» → Mất / Bại held the road). */
+const KIT_HINT_ROAD=/^(Bày mưu|ra tay ngay chỉ)\s|^\S.{0,60}\ssinh nghi thì khó thành hơn|^sa xuống \S+(\s\S+)? thì đành bỏ mưu/i;window.KIT_HINT_ROAD=KIT_HINT_ROAD;
 const KIT_DEADLY=/(tru di|ban chết|mất mạng|lộ là chết|là chết|bị chết|xử tử|xử trảm|\bchết\b)/i;
 /* one effect phrase → [vague, plain, sharp] hint texts, or null when it is only a cost.
    WORDING-GAIN (owner OD 26/11 ~18:50Z (7), canon overwrite of the vague words «thêm thể diện» / «để mắt hơn» / «được tiếng hiền đức» / «có lợi cho con»):
