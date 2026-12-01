@@ -43,7 +43,7 @@ KEYLAB["pray"]=(KEYLAB["pray"]||[]).concat(["Cầu tự"]);
    · «Thêm thái giám» (j10 hire eunuch: the NPC's cx3:hire p3HireRole picks maid OR eunuch) */
 KEYLAB["cx:gift"]=KEYLAB["cx:gift"].concat(["Dâng lễ vật"]);KEYLAB["cx:buy"]=KEYLAB["cx:buy"].concat(["Mua đồ"]);KEYLAB["cx3:hire"]=["Thêm cung nữ","Thêm thái giám","Nội vụ phủ: thêm cung nữ","Nội vụ phủ: thêm thái giám","Thêm người hầu","Nội vụ phủ: thêm người hầu"];/* B-RV-3 (merge on LIVE 016a8c7c): E-N4-SERV made ONE «Thêm người hầu» button (j15 / j10 data-hire="any" → j29 hireCard) — the same hire road as the NPC cx3:hire */
 /* function class of a key (from the AG-ALL-2 parity table, after part 5): SAME = both sides call ONE function; NUM = same BAL row, two code paths */
-const SAMEPFX=["harm:","cx3:","hh:","ml:"];const SAMEK=new Set(["help","apol","visit","mediate","humil","test","drop","follow","gossip","flaunt","admon","warn","provoke","check","cx:buy","cx:gift","cx:ally",
+const SAMEPFX=["harm:","cx3:","hh:","ml:"];const SAMEK=new Set(["srv:promo"/* E2-PARITY-FIX-2: dbDo, one function for her and the NPC master */,"help","apol","visit","mediate","humil","test","drop","follow","gossip","flaunt","admon","warn","provoke","check","cx:buy","cx:gift","cx:ally",
  "cx2:bribeSrv","cx2:plantSrv","cx2:help","cx2:maidTalk","cx2:maidSpy","cx:study","maid:leave","maid:empTea","maid:poison","maid:follow","maid:cut","maid:listen","maid:scout","maid:watch","maid:pil"]);
 const fnClass=k=>SAMEK.has(k)||SAMEPFX.some(p=>k.startsWith(p))||/^[a-z]+$/.test(k)&&!/^effort$/.test(k)?"SAME":"NUM";
 /* documented exemptions (role, key or label, reason) — information-only buttons or a side with no state for it (ag-all-parity.md exemption lists) */
@@ -59,7 +59,10 @@ const ALIAS={"harm:ally":"cx:ally","harm:gift":"cx:gift","harm:petcare":"cx3:pet
    rules read by the RULE below (srNpcWho, amSendQ): «Điều đi việc ngoài» = srv:ngoai, «Gọi về hầu trong» = srv:back, «Tiến cử lên hầu Hoàng thượng» =
    srv:send (sendMaid / amRise «send»; was read as cx3:staffUp «Tiến cử» by prefix) */
 const SRCKEY=[[/^Ban thưởng$/,"cx3:staffThuong"],[/^Răn dạy( vì .*)?$/,"cx3:staffPhat"],[/^Trả về Nội vụ phủ$/,"cx3:staffDoi"],[/^Xin ghi công$/,"cx3:staffUp"],
- [/^Điều đi việc ngoài$/,"srv:ngoai"],[/^Gọi về hầu trong$/,"srv:back"],[/^Tiến cử lên hầu Hoàng thượng$/,"srv:send"]];const SRCSRV=/^talk:(maid|serv)$/;
+ [/^Điều đi việc ngoài$/,"srv:ngoai"],[/^Gọi về hầu trong$/,"srv:back"],[/^Tiến cử lên hầu Hoàng thượng$/,"srv:send"],
+ /* E2-PARITY-FIX-2 (law 11, same N7b family): «Thăng phẩm» (locked: the servant stands at her master's phẩm cap) / «Thăng phẩm lên <bậc>» = the vừa row of
+    jsrvroad srvRoadActs = dbDo; the NPC master walks the SAME dbDo by jaudit servRanks (npcWhy dbPromo) over the SAME dbNeed gate → srv:promo (RULE below) */
+ [/^Thăng phẩm( lên .*)?$/,"srv:promo"]];const SRCSRV=/^talk:(maid|serv)$/;
 /* N7b: a label that only LOOKS like a key by prefix — «Mua chuộc nhân chứng» is the jcover witness way (exempt row, covNpcTurn), never cx2:bribeSrv «Mua chuộc»
    a servant (maid column P-ONLY cx2:bribeSrv by prefix only) */
 const NOKEY=new Set(["Mua chuộc nhân chứng"]);
@@ -275,6 +278,10 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
    if(g0(v)==="consort"||g0(v)==="hh"){try{if(typeof srNpcWho==="function"){for(const sv of (v.staff||[]).filter(x=>x&&!x.spyFor&&!x.ngoai).slice(0,3)){const t0=sv.tin;
        for(const tn of [10,25,30,45,60]){sv.tin=tn;if(srNpcWho(v,false).includes(sv))addN(role,"srv:ngoai","srNpcWho")}if(t0===undefined)delete sv.tin;else sv.tin=t0}
       for(const sv of (v.staff||[]).filter(x=>x&&!x.spyFor&&x.ngoai)){const t0=sv.tin;for(const tn of [10,45,60,80]){sv.tin=tn;if(srNpcWho(v,true).includes(sv))addN(role,"srv:back","srNpcWho")}if(t0===undefined)delete sv.tin;else sv.tin=t0}}
+     /* E2-PARITY-FIX-2: «Thăng phẩm» = srv:promo, read by the SAME shape as her vừa row on each own servant: dbNeed(master, servant) cap reached → her row
+        is the locked «Thăng phẩm» (held, locked — as the probe counts her locked rows); merit enough → «Thăng phẩm lên <bậc>» (the jaudit NPC road dbDo);
+        merit short → «Xin ghi công» (cx3:staffUp, not this key). Pure read, no state */
+     if(typeof dbNeed==="function"&&typeof dbDo==="function")for(const sv of (v.staff||[]).filter(x=>x&&!x.out)){try{const D=dbNeed(v,sv);if(!D[0].ok||(D[2]&&D[2].ok)){addN(role,"srv:promo","dbNeed");break}}catch(e){E("srvPromo",e)}}
      if(typeof amSendQ==="function"&&v.maid){try{if(AG.nc)delete AG.nc[v.id]}catch(e){}/* her needs of THIS world (agNeedsC keeps one per week) */}if(typeof amSendQ==="function"&&v.maid)for(let i=0;i<300;i++)if(amSendQ(v)){addN(role,"srv:send","amSendQ");break}}catch(e){E("srvRoadNpc",e)}}
    for(let t=0;t<TRIES;t++){try{for(const o of agOptsG(v,Object.assign({},N0),null)||[])(addN(role,o.k,"agOptsG"),addT(role,o.k,v,o.t))}catch(e){E("agOptsG",e)}
     /* allot-pace (drift-2 method, no exempt): a social act's target (jagent AGSOC: «Lạnh nhạt», «Khiêu khích»…) is ONE hashed pick (mindPickBy keyed on
