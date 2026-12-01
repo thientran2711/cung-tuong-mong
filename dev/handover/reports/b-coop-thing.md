@@ -284,3 +284,16 @@ toilFinish (her context) and passed as plain rows `v.lx` to toilFinShow (her pho
 (a) the Tuần lục book (#dawn.kbkdawn) opens over the room after a reload; this bot never closed it (coop-e2e / week-wait do) → added the same close to CLEAR1 (uncommitted).
 (b) still R1/R2 ~2 of 3: host Q ["Có người bán tin"] (or «Kính sự phòng» / a VIỆC scene under the book), #modal hidden, #next disabled, endHold → card held never shown.
 Probe run (dev/test/prd.js, untracked) dumps dqUiC / dqRoomOwes / dqHoldC / qWait / DQ at 60 s of a stuck advance.
+
+## ROLLOVER HANDOVER (seat 5 → seat 6) — 12/01/2026
+Branch review/coop-thin-g-relive-r1 @ ba9008b4 (pushed). Reviewer now B-RV-8 session_01N1tNP3fNqDhWu1Raxf9grt (Foreman B c4). Context ceiling reached.
+DONE
+- G3 FIXED (49c54448): the probe's S.tuan=2 (W_KEY) moved the host mkNow 112→128 → a later host-ctx mkSync expired his causes. Baseline taken after the clock move + law-11 family row (no call of the 9 per-person syncs on the host set inside her ctx). G3FORCE=1 repro: old probe FAIL, new 27/27.
+- qwait harness (ebbd1de8): skip visitors already beside her; wait the new life out → 5/5 at 7/7.
+- LIVE merges: 2f27bb49 (1ca74b4d) and 0a9925ca (3dd89cce). 0a9925ca conflicts: assemble = LIVE list + jbalpr.js after jbal.js; j1 apply = ONE CORE prCl clamp + EV-POP-CLAMP real-delta pops; j3 showModal = QWAIT block + ev3Fold(m). index.html/sw.js rebuilt.
+- presence bot (ba9008b4): CLEAR1 closes the Tuần lục book (.kbk-x «Đóng»/«Lui») and picks plaque options via lib/kopts.
+GATES on 1ca74b4d/ebbd1de8: g4 27/27, g4s 27/27, SWAP0/SWAP1 34/34, qwait 5/5, e2e/npm/one-core green. NOT yet rerun on 3dd89cce/ba9008b4: g4, g4s, SWAP0/1, qwait, e2e, npm, one-core, quickcheck x5.
+OPEN (blocks RV READY): coop-presence-reload R1/R2 «room advances one buổi after» flake after the LIVE merge — pre-merge 49c54448 35/35; LIVE 0a9925ca alone (branch test copied) R1/R2 3/3 (R7/R8 fail there = branch-only coop fixes); merged 3dd89cce + bot fixes: 1/3 PASS, 2 FAIL at R2 host reload.
+ Fail traces (host A, f=true): (a) "restore: date ahead","room 0.3 sent -1","onBuoi 0.1/0.2/0.3 … Q0","nready 0" — host at key 0:3, nf.tonight 9, Q [], holds all false, both seats «Chờ hảo hữu…»; (b) "night 0","cyTimeout 0","cyFree 0","night 0","pull…" — week 1 key 1:0 with #dawn.kbkdawn still open on A.
+ Next: rerun with a dump (ROWS=R2) and find why the host night is not ready after "restore: date ahead" (suspects: reload restore vs LIVE EV-CHOICE3 ev3Fold / EV-POP-CLAMP, or the book reopening after the bot closes it in (b)); fix the family; rerun all gates + quickcheck x5; send RV READY (PRIORITY #1 CHECK first) to B-RV-8 + Foreman B. Do not reopen 95-next-dead.
+Local setup: wrangler dev --local --port 8787 --ip 127.0.0.1 from coop/worker; node dev/test/coop-presence-reload.js http://127.0.0.1:8787 (coop-serve reads dev/index.html → run dev/build/assemble.py first).
