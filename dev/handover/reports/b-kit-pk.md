@@ -28,3 +28,17 @@ Status: pushed c64d50b9 → KEEPER OK asked of keeper 14 → then B-QC-3 → «�
 ## RESTACK (01/12 ~18:55Z): review/kit-plaque-kem-u2 e8d803a9 = review/kit-hint-winloss-u2 b93a382a (union 38635d10 LAND READY + winloss, LIVE 66db13f1) + the same kit patch (c64d50b9 kept on review/kit-plaque-kem; force-push not allowed → new name). Re-run on e8d803a9: kit-plaque-kem ALL PASS Fold+iPad · kit-plaque-face ALL PASS · kit-plaque-confirm PASS · kit-hint-kem 691/691 ALL OK · kit-hint-road-nghi PASS · kit-tier-rows ALL PASS · kit-hint-winloss 125/125 · one-core PASS. KEEPER OK / qc / RV READY are for e8d803a9.
 ## JOB 4 DONE: ★ KIT READY FOR FOREMAN D — K-HINT-ROAD-NGHI posted (union 38635d10).
 Status 20:15Z: KEEPER OK keeper 14 on e8d803a9 → qc asked of B-QC-3.
+
+## JOB 5 — kit-hint-all census 27 on LIVE e3831aa9 (FOREMAN B c6 20:20Z) → review/kit-hint-all-census f4335e27 (test only, from LIVE e3831aa9)
+PRIORITY #1 CHECK: no claim (Foreman B c6); b-chain-3 had seen «a 27-option world» once and called it world-dependent; dlgs-off.js is the precedent of one shared test switch + a scan of every test.
+Bisect (same e3831aa9 test, each main build's root index.html): 705128c6 27 · 269f21d2 27 · 66db13f1 27 · c1a791c8 27 · 4af48caa 959 · e3831aa9 27 (3/3 runs). No landing broke the game: the TEST races Luân hồi. Its BOOT called bare start() → j52 nlBegin makes the life after the cover (async); the census walked with S undefined, places() / curPeople() / PEND.door threw into try/catch, only the no-param PEND cards counted (27); B-RV-9's 1118 and 4af48caa's 959 = runs where the life arrived in time. The `for(let life…)` loop also stopped at the first life (`tot.opts>0`).
+Fix (tests only): dev/test/lib/boot-life.js bootLife (one boot: __nlInner start + servant redraw + wait for S / places() / curPeople(); ok:false = loud FAIL) · kit-hint-all uses it, draws the next life while ≤ 50 options, prints WORLDS, KMUT=bare mutant · kit-hint-kem uses it (its RETRY-life loop hid the race) · dev/test/boot-life-scan.js (every test by boot style; `--census` = no census KIT test boots bare).
+| check on LIVE e3831aa9 build | before | after |
+|---|---|---|
+| kit-hint-all Fold 755 | 27 options → FAIL | 952 options, HIDDEN 0 → ALL PASS |
+| kit-hint-all iPad 1180 | 27 → FAIL | 1113, HIDDEN 0 → ALL PASS |
+| kit-hint-all KMUT=bare / KMUT=cut | — | FAIL (BOOT FAIL S undefined) / FAIL (HIDDEN 259) |
+| kit-hint-kem Fold / iPad | (retry-masked) | 386/386 · 430/430 ALL OK |
+| boot-life-scan --census (kit census tests) | BARE 1 (kit-hint-all) · WAITS 1 (kit-hint-kem) → FAIL | BARE 0 · WAITS 0 → PASS (NLINNER 9, NLLOOP 6) |
+INFO for the foreman (not kit tests, not changed): boot-life-scan without --census lists 30 non-kit tests that boot bare (balance-*, perf*, voice-trait*, road-triggers, …) — if any of them counts a world, it races the same way.
+Status: pushed f4335e27 → KEEPER OK asked of keeper 14 → B-QC-3 → RV READY B-RV-9.
