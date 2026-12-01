@@ -65,7 +65,10 @@ function kaRows(M){const R={why:[],ton:[],duoc:[],mat:[],kem:[],note:[],one:true
 function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/kef1/.test(x.slice(0,60))&&kaUnit(x)?x.replace(/^(\s*<span class="ef [^"]*)"/,'$1 kef1"'):x}
 /* kit-thanh-bai: every Được / Mất / Kèm value carries its block b: "t" THÀNH, "b" BẠI, "a" gained either way ("được ngay"); Cần / Tốn / Ghi chú carry none (Tốn = paid either way, shown once above both blocks).
     A sure act (no roll, nothing under "hỏng") has ONE block: every b collapses to "t". */
- const real=h=>{const p=kaPlain(h);return p&&!KA_NOTHING.test(p)};
+ /* K-Q-RAW-ZERO (B-RV-10 REVIEW 2 FYI, LIVE family; law 3): a piece that moves 0 WITHOUT a sign («Hoàng hậu thiện cảm 0», a liking at its floor) is a zero
+    move exactly like «Sắc +0» (KIT «a gain that rounds to 0»): never a result, never coloured by its word (it read green «thiện cảm» → a gain in the Bại row) */
+ const KA_ZERO0=/^[\p{L}][\p{L} →:]*?\s0$/u,kaZero=p=>KA_ZERO0.test(p)||/[+−-]\s?0(?![\d.,])/.test(p)&&!/[+−-]\s?(0[.,]\d*[1-9]|[1-9])/.test(p);
+ const real=h=>{const p=kaPlain(h);return p&&!KA_NOTHING.test(p)&&!kaZero(p)};let zeroBad=false;
  /* a no-roll card with a hỏng part is ONE block when it has no thành part (only a certain loss: "Cáo bệnh, không dự" Danh -1 — nothing to win, nothing to fail); with both parts it still shows both */
  const sure0=!M.odds,hasBad=M.items.some(it=>(it.l==="hỏng"||it.b==="hỏng")&&real(it.h)),hasWin=M.items.some(it=>it.l==="thành"&&real(it.h));
  const sure=sure0&&(!hasBad||!hasWin);R.one=sure;
@@ -75,7 +78,7 @@ function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/k
  for(const it of [].concat(...M.items.map(SPL))){let [h,nt]=kaSplitNote(kRangeW(it.h));if(nt)add("note",nt,"n");const p=kaPlain(h);if(!p)continue;if(KA_NOTHING.test(p))continue; /* owner 11/15: a line that says nothing is not shown */const c=kaSent(h,it.old);const neu=KNEU.test(p);const l=it.l||"";const cont=!!it.cont;
   const kb=it.b==="ngay"?"a":it.b==="hỏng"?"b":it.b==="thành"?"t":c==="r"?"b":"t";/* K-KEM-EITHER: «kèm ngay:» = either way → block a *//* a Kèm belongs to the block label written before it; none → a bad thing is BẠI */
   if(/^0\s*khắc(\s|$)/.test(p)||l==="tốn"&&/^[\p{L}][\p{L} →:]*?\s[-−]?0$/u.test(p))continue;/* K-TON-ZERO (TALK-MERGE «0 khắc», FOREMAN_B_STATUS 18:55Z; law 3): a ZERO price is no price — «tốn: 0 khắc» (j15 travel home = 0, any `${k} khắc` with k 0), «Bạc 0» never stand in Tốn; an empty Tốn reads «không» as every free act; a range «0 đến 1 khắc» (kitLineRange) stays; a relation price that moves 0 («Hoàng hậu → ta: thiện cảm 0», her liking already 0 so the clamped price is 0 — K-TON-REL keeps relation prices, B-RV-8 REVIEW 20 union) is no price either */
-  if(/[+−-]\s?0(?![\d.,])/.test(p)&&!/[+−-]\s?(0[.,]\d*[1-9]|[1-9])/.test(p)){add("note",p.replace(/\s?[+−-]\s?0(?![\d.,])/g," không đổi"),"n");continue}
+  if(kaZero(p)){add("note",p.replace(/\s?[+−-]\s?0(?![\d.,])/g," không đổi").replace(/\s0$/," không đổi"),"n");if(kb==="b"||l==="hỏng")zeroBad=true;if(KA_ZERO0.test(p))try{(window.__kaZero=window.__kaZero||[]).push(l+"|"+p)}catch(x){}/* census hook (test only, no effect) */continue}/* K-Q-RAW-ZERO: signed and unsigned zero, one rule (Ghi chú «… không đổi») */
   if(l==="why"){add("why",h,"r");continue}
   if(/^\(.*\)$/.test(p)){add("note",h,"n");continue}
   if(KA_TIME.test(p)){add("ton",p.replace(/^[●○]+\s*/,""),"t");continue}
@@ -98,6 +101,8 @@ function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/k
   add("note",h,"n")}
  /* an empty Mất row ("không mất gì") is never shown (kit owner #2): sure acts and safe failures simply have no Mất row */
  {const E=KA_NOTHING;R.mat=R.mat.filter(x=>!E.test(kaPlain(x.h).trim()));R.duoc=R.duoc.filter(x=>!E.test(kaPlain(x.h).trim()))}/* owner 11/15 08:00Z: "không được gì" is no loss either */
+ /* K-Q-RAW-ZERO (= K-HINT-ZERO-ROW of the hint path, jk2b fail0): a ROLLED card whose only failure piece moved 0 keeps its Bại row, worded «không mất gì» (neutral) — never the empty-block line */
+ if(zeroBad&&!sure&&!R.mat.some(x=>x.b==="b")&&!R.duoc.some(x=>x.b==="b")&&!R.kem.some(x=>x.b==="b"))R.mat.push({h:"không mất gì",c:"n",b:"b"});
  if(R.ton.length>1)R.ton=R.ton.filter(x=>!/^không(\s|$)/i.test(kaPlain(x.h)));
  R.why=R.why.map(x=>({h:kaWhyCut(x.h),c:"r"}));const wt=R.why.map(x=>kaPlain(x.h).toLowerCase());R.note=R.note.filter(x=>!wt.some(w=>w.includes(kaPlain(x.h).toLowerCase())));
  return R}
