@@ -1085,7 +1085,8 @@ RV-D-7 (reviewer review/ev-choice3-r2 0507fa27, after RV-D-2 FAIL) | reports/ev-
 B-COOP-THING-5 (W8 coop thin-g relive: g4/g4s G3 host mkSync fix + LIVE 541d6edc merge) | review/coop-thin-g-relive-r1 | session_01N1tNP4DBGNM4iKmN5snkeC (opus, FOREMAN B c4) | RUNNING | 30/11 23:43Z
 B-RV-7 (B reviewer, HANDOVER of B-RV-6 in reports/b-rv-6.md) | reports/b-rv-7.md | session_01N1tNP3TYwCDW1cW7TSL7o6 (opus, FOREMAN B c4) | RUNNING | 01/12 00:00Z
 B-KIT-ROWS-9 (B kit keeper, HANDOVER r10; P1 hud-slot2 new sha) | review/kit-* | session_01N1tNP4B7Vh7ndbssZeN3WT (opus, FOREMAN B c4) | RUNNING | 01/12 00:01Z
-RV-E2-41 (reviewer review/e2-n16-cards UNIT 1 874448b0, 12 rare card-acts) | reports/e2-n16-cards-rv-e2.md | session_01DgYSWmHmpMk7Jm175r4S1X (opus, Foreman E2 c5) | RUNNING | 01/12 00:16Z
+RV-E2-41 (reviewer review/e2-n16-cards UNIT 1 874448b0, 12 rare card-acts) | reports/e2-n16-cards-rv-e2.md | session_01DgYSWmHmpMk7Jm175r4S1X (opus, Foreman E2 c5) | DONE FAIL; fixer base 1540a82b (archived) | 01/12 00:16Z
 RV-D-8 (BIG reviewer review/story-spine-b ba429402, rv merge on LIVE 2f27bb49 → review/story-spine-b-rv8) | reports/story-spine-b-rv8.md | session_01964izFUfDvkNDt4qMm2tjY (opus, Foreman D c2) | RUNNING | 01/12 00:18Z
 LC51 lc51-b restack (takeover of B-LC51-UNIT-2) | review/lc51-b | session_01N1tNP4B7Vh7ndbssZeN3WT (opus, B keeper B-KIT-ROWS-9, FOREMAN B c4) | RUNNING | 01/12 00:28Z
 EV-CHOICE3-4 (fix RV-D-7 FAIL 1: ev3bac>0 variants show «Bạc n» in Tốn + tap2/scan check, merge LIVE 2f27bb49) | review/ev-choice3-r2 (from 0507fa27) | session_01964izE6iLw7tdUW4BfF62M (opus, Foreman D c2) | RUNNING | 01/12 00:37Z
+E2-N16-FIX (fix RV-E2-41 FAIL items 1–13 on N16 unit 1, 12 cards) | review/e2-n16-cards (base e2-n16-cards-rv-e2 1540a82b) | session_01DgYSWp4hLRx6mpMw18nL8u (opus, Foreman E2 c5) | RUNNING | 01/12 00:40Z
