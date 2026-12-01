@@ -1073,6 +1073,8 @@ BAL.kh={on:1,ageFrom:30,agePer:1.2,capMin:30,maxBase:40,maxPer:.6,tmpMax:40,
 BAL.preT={/* PREG-DUE (owner 29/11 ~23:58Z): termM = months of a full term (birth when the month count passes it, j8 pregMonthP); the chip reads «Mang thai N/T tuần», T = termM × tuần a month */termM:9,/* PREG-CARD (owner OD 30/11 ~01:20Z): hideM = the last month a pregnancy can stay hidden (the belly shows when the month count passes it, j8 pregMonthP; «Báo hay giấu thai» j75) */hideM:3,/* PREG-SEQ (owner OD 30/11 ~01:44Z): her conception is silent; the sign + thái y confirm come discW + R(discR) tuần later (j75 pregHush; was typed 3 + R(4)) */discW:3,discR:4,m8:1.5,m9:4,lowSuc:3,lowSucAt:30,lowKh:3,khLo:40,age:.2,ageFrom:35,die8:40,die9:15,od:8,odHard:1.5,odStill:3,odOmen:30,omenDanh:2,
  evi:2,lsW:3,accEv:3,accP:20,ageMax:3,recDefend:20,recSlack:1,recMin:2,recMax:9,
  mot:{rkGap:1},drug:{bac:40,o:60,perY:6,suc:10,sucF:25},npcDrug:60};
+/* N22 E (jpgomen): the late-pregnancy omen line comes once from month termM − at of a real, known pregnancy (2 = the 7th month, before jkh's preterm months 8–9); words only, no roll */
+BAL.pgOmen={at:2};
 BAL.pgRisk={freeKhac:6,khac:.25,rain:1,freeSuc:40,work:.05,lowSuc2:3,lowSuc2At:50,lowSucAt:30,lowSuc:8,misSuc:20,cap:4};
 /* review/suc-khoe-fix (F4, ONE CORE OD:L1267): THE BLOOD TEST (trích huyết nghiệm thân) — one block read by jroute (her child, her demand on an NPC's
    child, an NPC mother's child) AND jkh (a rival's demand after a 'lệch sổ' birth). Before this, jkh held a copy of jroute's numbers.

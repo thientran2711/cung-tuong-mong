@@ -140,7 +140,7 @@ function cTxt(c){const L={bac:"Bạc",suc:"Sức",hh:"Hoàng hậu quý ngươi"
 function gtCard(){const L=[];L.push(`<p><b>${pregTxt(S,false)}</b>.</p>`);
  try{if(typeof thyCardLines==="function")thyCardLines().forEach(x=>L.push(`<p class="past">${x}</p>`))}catch(e){}
  const g=gtOn(S);L.push(`<p class="past">${g?`Đang ${GTN[g].toLowerCase()}: còn ${gtLeft(S)} tuần.`:"Chưa canh giữ long thai: kẻ hại thai chỉ gặp sự cảnh giác thường ngày của ngươi."}${S.anthai?" Tháng này đã an thai.":""}</p>`);
- if(S.preg>=6&&typeof birthRisk==="function")L.push(`<p class="past">Hiểm sinh nở: ${chanceLvl(Math.round(birthRisk(S)))}.</p>`);
+ if(S.preg>=6&&typeof birthRisk==="function")L.push(`<p class="past">${typeof pgSmoothWord==="function"?`Mẹ tròn con vuông: ${pgSmoothWord(S)}`:`Hiểm sinh nở: ${chanceLvl(Math.round(birthRisk(S)))}`}.</p>`);/* N22 E (law 7 + 11): the jpgomen ladder word, the same as the omen line */
  /* E2-N3-THAI-3 (law 2, RV-E2-9 FAIL 2): this door opens ONE level of ≤3 buttons = the Giữ thai set; bắt mạch (a different result kind) stays on
     the Thái y door, the deck and the nausea card, unchanged — the card names where */
  L.push(`<p class="past">Bắt mạch: «Mời thái y bắt mạch» hay «Xin bắt mạch» ở Hành sự hoặc Thái y viện.</p>`);
