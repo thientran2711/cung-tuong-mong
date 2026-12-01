@@ -44,7 +44,7 @@ function ev3Twin(v,t){try{if(!v||!ev3IsBac(v)||typeof twinN!=="function"||typeof
  let o;if(sp&&typeof ch70==="function"&&!v.ev3bac&&v.go===sp.go0){const x=Object.assign({},sp.s,{c:twinC(sp.s.c||{},null,t==null?null:t)});o=ch70(twinN(nm),x)}
  else{const g0=v.go,fb=v.fx&&v.fx.bac<0?-v.fx.bac:0,cb=v.ev3bac||0;const fx=Object.assign({},v.fx||{});delete fx.bac;fx.suc=(fx.suc||0)-sc;
   o=Object.assign({},v,{n:twinN(nm),fx,ev3bac:0,x:ev3Strip(v.x),
-   go:function(){const b0=S.bac||0;if(cb)S.bac=b0+cb;let r;try{r=g0?g0.apply(this,arguments):undefined}finally{if(cb&&(S.bac||0)>=b0+cb)S.bac=(S.bac||0)-cb}return r}})}
+   go:function(){const b0=S.bac||0;if(cb)S.bac=b0+cb;let r;try{r=ev3Mute(cb,()=>g0?g0.apply(this,arguments):undefined)}finally{if(cb&&(S.bac||0)>=b0+cb)S.bac=(S.bac||0)-cb}return r}})}
  o.ev3tw=1;if(t!=null)o.tier=t;return o}catch(e){console.error("ev3Twin",e);return null}}
 function ev3Tw(L,t){if(!L.length||!L.every(ev3IsBac))return L;return L.concat(L.map(v=>ev3Twin(v,t)).filter(Boolean))}
 /* (re-pick at DRAW, RV-D-2 #2): every tier / fold button keeps its variant list + pick on itself (__ev3r, not saved, not copied); j3 showModal → ev3Fold re-runs the pick
@@ -56,10 +56,16 @@ function ev3Repick(m){if(!m||!Array.isArray(m.opts)||!m.opts.some(o=>o&&o.__ev3r
 /* LAW 3 (RV-D-7 #1): a road whose own go charges the Bạc (ev3bac, e.g. «Dò la» → runAct spy) shows that Bạc on its face like an fx.bac road: the button carries
    fx.bac = −ev3bac (the kit's Tốn row and the poor-lock read it; the SAME actBac number, law 4), the «kèm: Bạc -n» line leaves x (never shown twice), and its go
    hands the fx back before the act charges its own price, so she pays exactly once and exactly the n on the face. */
+/* LAW 3 after the tap (RV-D-10 #1): the price jev3 COVERS (the ev3Name refund of the fx, the ev3Twin Sức cover) is charged again by the act itself (runAct spy → ap → popNum):
+   that charge must not fly a second «Bạc −n» (rich: the fx label already flew) nor a phantom one (twin: Bạc moves 0). ev3Mute lets the act run and swallows ONLY
+   its Bạc labels up to the covered n, once; every other label of the act (thiện cảm, Tâm cơ …) flies as before. */
+let EV3_MUTE=0;
+function ev3Mute(n,fn){if(!(n>0))return fn();const sv=EV3_MUTE;EV3_MUTE=n;try{return fn()}finally{EV3_MUTE=sv}}
+(function(){if(typeof popNum!=="function")return;const p0=popNum;popNum=function(k,v,i){if(EV3_MUTE>0&&k==="bac"&&v<0&&-v<=EV3_MUTE){EV3_MUTE-=-v;return}return p0.apply(this,arguments)}})();
 function ev3Strip(x){return String(x||"").replace(/(<span class="r">)?Bạc -\d+(<\/span>)?(, )?/g,"").replace(/,? ?<span class="r"><\/span>/g,"").replace(/ · kèm: (?=( · |$))/g,"").replace(/ · $/,"")}
 function ev3Name(o,v,tier,vars){const g0=v.go,nm=ev3Pl(v.n);o.ev3={tier:tier==null?null:tier,pick:nm,vars:vars.map(x=>ev3Pl(x.n))};
  const cb=v.fx&&v.fx.bac<0?0:(v.ev3bac||0);if(cb>0){o.fx=Object.assign({},o.fx||{},{bac:-cb});o.x=ev3Strip(o.x);if(o.ev3bac!=null)o.ev3bac=0;o.ev3pay=cb}
- o.go=function(){if(cb>0)S.bac=(S.bac||0)+cb;/* the fx took it: the act takes its own price now */try{if(vars.length>1)log(`<span class="past">Ngươi liệu theo cách: ${nm}.</span>`)}catch(e){}return g0?g0.apply(this,arguments):undefined};return o}
+ o.go=function(){if(cb>0)S.bac=(S.bac||0)+cb;/* the fx took it: the act takes its own price now */try{if(vars.length>1)log(`<span class="past">Ngươi liệu theo cách: ${nm}.</span>`)}catch(e){}return ev3Mute(cb,()=>g0?g0.apply(this,arguments):undefined)};return o}
 /* (A) fold every bạc twin into its way's button (in place: the way's index is kept, the twins after it leave the list) */
 function ev3Fold(m){try{if(!ev3On()||!m||!Array.isArray(m.opts))return m;const rp=ev3Repick(m);if(rp&&!m.opts.some(ev3IsTwin)){m.__ev3o=m.opts;return m}if(!rp&&m.__ev3o===m.opts)return m;const O=m.opts;if(!O.some(ev3IsTwin)){let R=O;try{R=ev3Hand(m,O)}catch(e){console.error("ev3Hand",e)}if(R!==O){m.opts=R;m.__ev3n=O.length;try{Object.defineProperty(m,"__ev3src",{value:O,configurable:true,writable:true,enumerable:false})}catch(e){}}m.__ev3o=m.opts;return m}
  const base=O.map(()=>null),twinOf=O.map(()=>[]);const byName={};O.forEach((c,i)=>{if(!ev3IsTwin(c))byName[ev3Pl(c.n)]=i});
