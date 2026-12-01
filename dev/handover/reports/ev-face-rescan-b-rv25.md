@@ -87,3 +87,44 @@ KIT CHECK: no kit code (jk* / j19 / j63 untouched); the pieces are option text r
 
 ## Verdict r2
 **FAIL 2 review/ev-face-rescan-b 20feca88.** r1 FAIL 1 and 2 are fixed and proven by real taps (face = tap = log on Fold + iPad) and by gates that bite LIVE and my mutation. Left: (1) j15 Dọa tố words on the default road (law 6), (2) tell-face R4 flake. Re-review = j15 face on a default game + tell-face 10× clean.
+
+---
+# RV-D-25 r3 RV-D-31 — DELTA review/ev-face-rescan-b 1cb0b0a4 (EV-FACE-B-FIX-2) — PASS 8454390e
+PRIORITY #1 CHECK: OD law 1 / 3 / 4 / 6 / 7 / 11, OD L2383 + L2395 (no-prewarn scope = only the re-ask prompt; option-card Được / Mất rows STAY) | main LIVE 66db13f1 (1cb0b0a4 merges **clean**; not an ancestor → merged on rv31) | review/ev-face-rescan-b 1cb0b0a4, review/ld1-bundle-9 4af48caa (holds rv23 be480ae9), §EV-FACE-B-FIX-2 in reports/ev-face-num.md, r1 + r2 above | claims: CLAIMS row EV-FACE-B-FIX-2, FOREMAN_D_STATUS 18:06Z (RV-D-31 opened).
+KIT CHECK: reuses kitParse / kaRows rows (Tốn / Thành / Kèm / Bại), oddsChip (word()), the j84 VP.fix word layer, jtin bondBars wording («Thiện cảm với <chủ>»); no kit part added or changed (jk* / j19 / j63 / jkpcard untouched). dev/kit/KIT_CHECKLIST.md. kit-std-scan REPORT_ONLY Fold 755x1000 + iPad 1180x820: **branch KIT-STD-SCAN PASS = LIVE 66db13f1 PASS**.
+
+## r2 items
+| r2 item | now | evidence |
+|---|---|---|
+| FAIL 1 j15 «Dọa tố đối thực» tell words on the default road (law 6) | **FIXED** (+ my wording fix below) | ONE face jagknow doaBlack / doaOdds / doaFailX, read by both printers (j15 person card → its moved plaque, j10 Cung nhân list); `grep "bẩm lại với chủ"` = jagknow only (the tmRefuse road, p3Cnv off). Road check: doaBlack = the jagacts3 threatServ wrapper's own condition (p3CnvOn && owner && lover), cnvBlackOpts(s,S,owner) = the wrapper's call (a = her). Odds = stf2Share(«obey») over stf2W = the weights stf2Pick uses; mindShare = slip share + weight^temp (BAL.mind). R3a: face 43 vs 1500 real picks 41. j42 «Mặc kệ» missed after-line names the real change. |
+| FAIL 2 tell-face R4 flake (oán face +1) | **FIXED** | root cause confirmed in code: oanAdd = j28 persF (unrounded) → opUp (band + daily cap) → spG pace → round once (j9 c()); new pvOan = n × nết range → opUpSee (own) → spSee → round once — same order. tell-face **10 / 10 Fold + 10 / 10 iPad PASS** (1cb0b0a4 + LIVE merge) and **5 / 5 + 5 / 5** on my final 8454390e. |
+| r2 N1 R5 j7 source-only | fixed | R5 runtime in every run above. |
+
+## Found in r3 → fixed by me on review/ev-face-rescan-b-rv31 (law 3 / 6, the same new face pieces)
+1. **The new «Mặc kệ» piece named the wrong person's number.** doaFailX printed «X Chủ tin −10» and j42 «(X Chủ tin −10)». Outside maid mode j84 rewrites «Chủ tin» → **«Ta tin cậy»** — drawn face «Tiểu Đào Ta tin cậy −−−», log «(Bán Hạ Ta tin cậy -10)». On another house's servant card «Ta tin cậy 51» is **s.tin** (jtin tinOf), which the tap does NOT move; the tap moves **s.loyal** (j42 stfAp «tin» → jagstaff asAp → loyal), drawn on the card as «Thiện cảm 75» / jtin «Thiện cảm với <chủ>». Seen by DOM read of the drawn plaque source on Fold + iPad. Fix: both strings say «X thiện cảm với <chủ> −n» (jtin's word for another master's servant). Family scan: every other «Chủ tin» in dev/build is maid-player text (srvMode, not rewritten) — only these two were NPC-servant text.
+2. **Chủ tin 0 → face «−10», real 0** (`…||-X.caught.tin`). Now the piece = the real clamped drop, none at 0.
+3. **Gate gaps** (my own mutations): (A) doaOdds black road → old tmOdds: **FAIL 1** (R3a share) — bites. (B) opUpSee without the daily cap / band (`return s`): **PASS** — R7 runs on a fresh day only. Added **R8** (every master × oán used today {0, D/2, D−9, D−6, D−3, D−1.5, D−0.5, D} × 3 carries, D = BAL.oanPace.day): branch 240 tells 0 off (incl. cap used up → no oán piece = real 0); mutation B **FAIL 115 off**; LIVE FAIL. R3a now checks the DRAWN words (VP.fix) + a low-loyal probe (loyal 0 / 4, Tân Giả khố roll held so the servant stays home): **1cb0b0a4 FAIL 5** (Ta tin cậy on j15 + j10 + after-line, loyal 0 −10), 8454390e PASS.
+
+## Gates (offline build CTM_IMG_BASE="", CDN aborted; index.html / sw.js / assets.json NOT committed)
+- tell-face (R1–R8): **8454390e 5 / 5 Fold + 5 / 5 iPad PASS**; 1cb0b0a4+LIVE 10 / 10 + 10 / 10 PASS (R8 included); **LIVE 66db13f1 FAIL 29–34**; mutation A FAIL 1, B FAIL 1 (115 off), 1cb0b0a4 under the new R3a FAIL 5.
+- ev-face-num-scan 16 units (fixer's DLGS_ONLY list, EXTRA=1 FACE=1, fold,ipadAir, default FACE_FAIL): **ALL PASS 22** (Fold 50 taps / 16 cards, iPad 97 / 32).
+- one-core-guard **PASS** (fails 0, inline 2606 ≤ 3592) · oldsave-r1 (LIVE 66db13f1 save → branch, 755x1000 / 1180x820 / 1366x1024) **16 / 16** · 0 page errors · **0 file deletions** (origin/main..8454390e: 23 files +309 / −49).
+
+## Real taps (rv26 preload-skip recipe: hasTouch, serviceWorkers block, http aborted, file:// page, overlays removed, another house's servant staged alone at home, `popIdx=0`)
+- Person card opens; tabs «Giao thiệp 2/2 · Hại người 3/3 · Trừng phạt 1/1». Touch tap on «Hại người»: the tab turns on but **no plaque hangs** (`.pcg.on` height 0, only the hidden `.kpc-src`; the Giao thiệp plaques DO hang). Same as the fixer saw, LIVE the same → kit (jkpcard) side, not this unit — **a finger tap on «Dọa tố đối thực» is not possible offline; said plainly.**
+- Instead: read the DRAWN kit rows of the «Dọa tố đối thực» plaque from that source and fired its real button (element click → the real j10 / jagacts3 handler), Fold + iPad. Rows (8454390e): «Tốn 2 khắc · Thành X sợ · thành tai mắt của ta · Kèm X oán ta · Bại X mặc kệ lời dọa (giữ kín được: Khó lường) · lộ thì ta mách Hoàng hậu <chủ> chuyện đối thực của X: X thiện cảm với <chủ> −−− · bị đày xuống Tân Giả khố: Hiểm», odds chip = doaOdds word. Outcomes seen: Fold «Mặc kệ» kept (log «… mặc kệ lời dọa của ngươi; không ai nói ra»); iPad «Nghe lời» (KẾT QUẢ Được Tai mắt +1, Vì sao oán ta +16 — looked at the shot); iPad earlier run «Mặc kệ» missed: loyal −10, master knowDT, her thiện cảm / oán 0. Runtime R3a covers the same handler with forced roads. Scratch only (.tmp in my worktree), deleted; nothing in git / CDN.
+
+## Laws touched
+law 1: NPC Dọa tố (cx3:threat) runs the same threatServ / black road ✓ · law 3: face = tap on every road (now incl. the right stat) ✓ · law 4: every number BAL (cnv.black, oanPace, mind.slip/temp) ✓ · law 6: no tell promised on the default road; servant / master real ✓ · law 7: odds words via word() (7 bands BAL.odds.cut) ✓ · law 9: kit only ✓ · law 11: both printers + whole pvOan family; «Chủ tin» family scanned ✓.
+
+## Notes (not blockers)
+- N1 «Seen» jsvt Đức −2 bất kính: **not this unit's family** (this unit = the servant's own answer / her master's tell on Mua chuộc · Dọa tố · Cài tai mắt roads). It is the near-master etiquette layer jsvt svtEtq (master stands there, not greeted this buổi → master's oán + thiện cảm by BAL.svt.greet; I did not find a Đức move in jsvt — the fixer's «Đức −2» should be re-located by the unit), applied to EVERY covert act. Its jsvt comment reads OD L2383 as «no warning before», but OD L2395 narrowed that rule to the re-ask prompt only (option-card Được / Mất rows STAY) → law 3 applies → **log as a follow-up unit (EV-FACE-C kind): conditional «bất kính» piece on every covert act's face when the master is near.**
+- N2 Kèm «X oán ta» carries no size (real oán +16 seen) — pre-existing (LIVE same), kit marks question; for the same follow-up.
+- N3 «Hại người» plaques never hang offline (jkpcard, LIVE same) → FOREMAN B if the pane is meant to hang offline.
+- N4 pvOan non-own callers still skip the incident fold / daily cap; pvOanSet rounds per chunk (fixer's own «seen») — follow-up, not on these faces.
+
+## Restack (ld1-bundle-9)
+rv31 and bundle-9 4af48caa both hold rv23 **be480ae9 as the same commit** (the -b chain MERGED it at a48a072e, no cherry-pick) → if bundle-9 lands first, rv23 is NOT doubled; `merge-tree` rv31 × bundle-9 = **clean**. The lander only needs a fresh merge of rv31 onto the new LIVE (no FF then) + rebuild index.html / sw.js; no restack of the -b chain.
+
+## Verdict r3
+**PASS 8454390e** (review/ev-face-rescan-b-rv31 = 1cb0b0a4 + clean merge of LIVE 66db13f1 + my reviewer fix; LIVE 66db13f1 is its ancestor → fast-forward; lander rebuilds index.html / sw.js / assets.json). r1 + r2 items all closed; the r3 finding (wrong stat named) fixed and gated.
