@@ -50,3 +50,39 @@ Family scan (j92 / jwd92b / jwdinv hand-typed stat payments, `(ap|punPlus|ducAdd
 - 0 file deletions; `git merge-tree` vs review/ev-face-rescan-b/-c/-d/-e: clean.
 - No offline index.html committed (root index.html / assets.json / sw.js restored before commit).
 Shots: scratch only (not in git).
+
+## RV-D-33 (reviewer for FOREMAN D, 01/12) — VERDICT: PASS 474bfcfd (unit (c); unit (d) HELD by design, not judged)
+PRIORITY #1 CHECK: OD «Tốn exact, Được/Mất marks only» = OD 26/11 ~21:55Z/~22:02Z (OD L2677) | main 4af48caa: jface.js tat `c:{}` (LIVE) — the act itself, nothing else names tatDucTxt / slap.duc in a face | review/* : review/ev-face-rescan-c(-rv32 aa1f478b) touches j92:306 + jcover/jdf/j6/j15/j70, NOT jface.js; review/ld1-bundle-11 2c5f8105 does not touch jface.js | claims: D-DATA-CD only.
+KIT CHECK: reuses the act face (ACT.c → fmt → kit Tốn row; AOUT lines → kit Được/Mất/Kèm rows with BAL.mark marks; kit plaque post). No new part, no custom chip/row (dev/kit/KIT_CHECKLIST.md lines touched: none new).
+Rules read: START_CORE (18 laws), START_WORKER, START_REVIEWER, OD L2677 (Tốn exact / Được-Mất marks).
+
+**Lander takes: review/d-data-cd-rv33 474bfcfd** = b8ab0c2a + merge of LIVE 4af48caa (07af4e5a) + RV-D-33 gate fix. FF of LIVE (LIVE is ancestor), 3 files +82/−2, 0 deletions.
+
+Checks (built offline, `CTM_IMG_BASE=""`, every http(s) aborted):
+| check | LIVE 4af48caa | branch (merged on LIVE) |
+|---|---|---|
+| tat-duc-face Fold 755x1000 | FAIL 2–3 (Tát Tốn «2 khắc», no Đức) ×4 runs | PASS ×11 runs |
+| tat-duc-face iPad 1180x820 | FAIL 2 | PASS ×3 |
+| tat-duc-face on branch + -c lander rv32 aa1f478b | — | PASS Fold + iPad, Tốn «2 khắc·Đức 2» (Đức printed ONCE with -c actCSee) |
+| my mutations on branch | — | `ACT.tat.c={}` FAIL 2 · `c={duc:BAL.slap.duc[2]}` (wrong sure) FAIL 2 · tatDucTxt without Đức FAIL 1 (C) · BAL.slap.duc[1]=−3 with c from BAL → PASS (face follows BAL, law 4) |
+| real taps «Làm nhục · nhẹ» → ✓ Chọn | Fold −2,−2; iPad −7,−2; Tốn «2 khắc» (face ≠ real) | Fold −2,−2; iPad −2,−4; Tốn «2 khắc · Đức 2», Mất «… tay càng nặng Đức ta càng giảm: vừa −−, nặng −−−, nàng ta né được: thiện cảm −−, oán ta ++» |
+| locked Tát (same rank) plaque | marks only | marks only (no raw number from the new x text) |
+| one-core-guard | — | PASS (fails 0, inline 2607 ≤ 3592) |
+| oldsave-r1 (LIVE dev/index in .tmp/old.html) | — | RESULT 16 / 16 |
+| kit-std-scan REPORT_ONLY Fold+iPad | PASS, X01–X23 all 0 | PASS, X01–X23 all 0 (= LIVE) |
+| deletions | — | 0 |
+| merge-tree b8ab0c2a and 474bfcfd vs LIVE / ld1-bundle-11 2c5f8105 / ev-face-rescan-c 4e9c963c / -c-rv32 aa1f478b | — | all clean (INFO: 474bfcfd vs raw -c 4e9c963c conflicts in dev/kit/KIT_REQUESTS.md only because LIVE 4af48caa itself conflicts with raw -c there; the lander -c-rv32 is clean) |
+
+Laws: law 3/6/11 — face = real on every tier (nhẹ −2 = Tốn; vừa −4 / nặng −7 = Tốn 2 + Kèm/Mất mark −− / −−−) and on the dodge (−2 = Tốn; dodge line no longer doubles Đức) ✓. OD L2677 — Tốn exact «Đức 2», extra only as marks ✓. Law 4 — c, tatDucTxt, AOUT read BAL.slap.duc / missRel; no typed number ✓. Law 7 / VANPHONG — «tay càng nặng Đức ta càng giảm: vừa −−, nặng −−−», no %, odds word «Rất vững» ✓. Law 9 KIT-FIRST — no new part ✓. Side readers of ACT.c.duc checked: covOwnDuc (tat already in BAL cover.ownDuc → no double take), ducWarnTxt (now warns correctly), ducDeedList (Tát now listed −2, correct), cardCost/canPay (deck cards only, not ACT) — no side effect.
+Law 1/11 — my own family scan (different method from the worker's: every act in BAL.df.person ∪ inPerson ∪ LK_ACT = 25 acts, f run at tier 1..3 × Math.random low/high so win AND fail branches run, real Đức vs fmt(c)): LIVE 1 real mismatch = Tát; branch 0 real mismatches. Scan artefacts only: pond/kframe/ksab (no child staged → f returns actNone before paying; with a child they pay exactly c.duc, j8:209/214/217), tieuhuy (Đức is a GAIN +1/+2, belongs to Được not Tốn). Nothing else in the family is wrong.
+
+RV-D-33 fix on the branch (gate only): tat-duc-face gave a FALSE FAIL 1 on the branch ~1/8 runs — the shared «Làm nhục · vừa» plaque sometimes carries only talk acts (Phạt quỳ off it when fxAuth fails), and the gate pinned that plaque's «1 khắc» on Phạt quỳ. Now B/C are judged only when the plaque carries the act's own AOUT win words; Tát must still be read on its own plaque (else FAIL). After the fix: 11/11 branch runs PASS, LIVE still FAIL.
+
+Unit (d) HELD (by design, overlaps -c j92:306): `dev/test/wdframe-bac-face.js` is a standalone script, wired into NO runner (git grep: only its own file) → INFO only, not in the PASS set. INFO run on 474bfcfd: RESULT FAIL 16 (expected until the one-token patch lands; at today's BAL.actBac.giahoa=40 face = real, the fail is only under a moved BAL). Not failed for being held.
+
+INFO items — family verdict:
+1. iPad 1180 enlarged plaque cut (lower rows under the frame edge; Fold too, the Mất row runs under the bottom bar) — kit plaque layout, LIVE identical (shots compared) → NOT this unit's family (kit, Foreman B / kit keeper).
+2. j92:401 NPC `sung −6` typed, no face — law 4 one-core, a different family (j92 NPC stat payments, unit (d) / one-core lane) → NOT this unit's family (this unit = in-person act Tốn faces).
+3. «thiện cảm 0» zero piece on dodge / vừa lines (LIVE same) — kit K-HINT-WINLOSS («a 0 piece = no piece», KIT READY b93a382a) → not this unit.
+4. Note for law 2 (pre-existing, not this unit): the slap tier is a draw inside the «nhẹ» door plaque (jdf:90 slapTierOf / slapNpcTier), so a «Làm nhục · nhẹ» tap can land vừa/nặng; the new Kèm mark now tells it honestly. Whether the door tier should bound the slap tier is a design question for the foreman, not a fault of this unit.
+Shots: scratch only (not in git, not on CDN).
