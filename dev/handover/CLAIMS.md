@@ -1086,3 +1086,4 @@ B-COOP-THING-5 (W8 coop thin-g relive: g4/g4s G3 host mkSync fix + LIVE 541d6edc
 B-RV-7 (B reviewer, HANDOVER of B-RV-6 in reports/b-rv-6.md) | reports/b-rv-7.md | session_01N1tNP3TYwCDW1cW7TSL7o6 (opus, FOREMAN B c4) | RUNNING | 01/12 00:00Z
 B-KIT-ROWS-9 (B kit keeper, HANDOVER r10; P1 hud-slot2 new sha) | review/kit-* | session_01N1tNP4B7Vh7ndbssZeN3WT (opus, FOREMAN B c4) | RUNNING | 01/12 00:01Z
 RV-E2-41 (reviewer review/e2-n16-cards UNIT 1 874448b0, 12 rare card-acts) | reports/e2-n16-cards-rv-e2.md | session_01DgYSWmHmpMk7Jm175r4S1X (opus, Foreman E2 c5) | RUNNING | 01/12 00:16Z
+RV-D-8 (BIG reviewer review/story-spine-b ba429402, rv merge on LIVE 2f27bb49 → review/story-spine-b-rv8) | reports/story-spine-b-rv8.md | session_01964izFUfDvkNDt4qMm2tjY (opus, Foreman D c2) | RUNNING | 01/12 00:18Z
