@@ -1,7 +1,7 @@
 # f-origin — per-origin start stats from ONE table (report)
 
 Worker F-ORIGIN session_01UV1SzkdKWr5NWbTn2RXRyk (opened by FOREMAN F ROOT 10 session_01UV1Szh118SyD3tP764hC8K), depth 1, START_CTX ~4 % of the 1M window (get_session reads 0; estimate).
-Branch **review/f-origin** (restacked on LIVE d127a760, 30/11 ~18:05Z).
+Branch **review/f-origin** (v2 = F ruling B, restacked on LIVE 541d6edc, 01/12 ~00:10Z).
 
 PRIORITY #1 CHECK: OD L1485 (16/11 ~23:08Z verbatim) + L2018 / L2020 + OD 30/11 ~05:40Z + ~14:40Z rows | main: start numbers typed in j1 ORIGINS[].o/th/hh + j2 start() base (Sủng 8, Danh 8, Bạc 60, Sức 80, Tài 30+R(50), Sắc 40+R(55), Tâm cơ 10+R(20), Đức 30) + j42 srvInit + BAL.orig.bd.o / BAL.orig.pf.o — not ONE table (law 4); arts per identity BAL.orig.art + sở đoản BAL.orig.doan already LIVE | review/balance-core-r3 8939c663: BAL.start per-origin table + origSet (dropped from LIVE by Foreman D «A + drop growth/start», 21/11, to protect HH reach; its numbers and history check REUSED here) | claims: CLAIMS.md «CLAIM per-origin start stats L1485 | review/f-origin | session_01UV1SzkdKWr5NWbTn2RXRyk».
 
@@ -24,69 +24,77 @@ No conflict found between L1485 and L2020 / later rows: L2020 is about ARTS (3�
 
 NPC consorts (F ROOT 10 GO 17:33Z): j8 rstats gives every NEW consort her origin row (agOrg), malice / rank on top (BAL.start.npc.base). Not changed: growth (stays dropped, D 21/11), arts / tứ đức (BAL.orig.art), roulette weights (BAL.orig.ow), any UI (the life card already prints Tài / Sắc / Tâm cơ / Đức / Danh / Thái hậu ưa / Bạc from S).
 
-## 3. The table — before (LIVE 4a8c627b) → after, every stat, per origin
-Measured with `node dev/measure/forigin-starts.js <index> 40` (40 seeds per origin, forced origin; same seeds both builds). Ranges = min–max seen; a bold value changed. Hoàng hậu* = after the court mood (raw −15 tt, −5 ch, +5 thd, else 0; unchanged).
+## 3. The table (v2 = F ruling B, 54cce3c7) — before (LIVE) → after, every stat, per origin
+Before = LIVE start (Sắc 40–94, Tài 30–79, Tâm cơ 10–29, Đức 30, Sức 80, Sủng 8, Danh 8, Bạc 60 + the old ORIGINS deltas). After = the BAL.start.o row (ranges roll evenly). Bold = changed. Hoàng hậu = raw, before the court mood (unchanged).
+v1 (bd9c3a25) moved points into Sức / Tâm cơ, which the nhập cung selection does not count → ban hoa at entry 28 % → 64 % in the long robot run (§6). v2 keeps BOTH the five-stat sum AND the selection base (.15 Sắc + .15 Tài + .05 Đức) of each origin = LIVE.
 
-| origin | Sắc | Tài | Tâm cơ | Đức | Sức | Danh | Sủng | Bạc | Thái hậu | Hoàng hậu* |
+| origin | Sắc | Tài | Tâm cơ | Đức | Sức | Danh | Sủng | Bạc | Thái hậu | Hoàng hậu |
 |---|---|---|---|---|---|---|---|---|---|---|
-| tt | 40–94 → **37–77** | 31–77 → **51–79** | 10–29 → **13–25** | 30 → **45** | 80 → **65** | 33 | 8 | 210 | 5 | -10 |
-| dtq | 40–94 → **52–92** | 31–77 → **26–54** | 10–29 → **13–25** | 30 → **40** | 100 | 23 | 8 | 140 | 0 | -5 |
-| muoi | 40–94 → **52–92** | 31–77 → **31–59** | 10–29 → **18–30** | 30 | 80 | 8 | 8 | 380 | -5 | -5 |
-| cn | 40–94 → **52–92** | 31–77 → **26–54** | 10–29 → **23–35** | 30 | 90 | 14 | 22–34 → **28** | 120 → **70** | 5 | -5 |
-| nc | 40–94 → **58–94** | 31–77 → **31–59** | 10–29 → **13–25** | 30 | 80 | 38 | 8 | 180 | -15 | -5 |
-| bd | 40–94 → **52–92** | 31–77 → **26–54** | 10–29 → **13–25** | 30 → **40** | 100 | 23 | 8 | 150 | -20 | -5 |
-| pf | 40–94 → **58–94** | 31–77 → **31–59** | 10–29 → **14–26** | 30 | 100 | 28 | 8 | 170 | -15 | -5 |
-| td | 40–94 → **52–92** | 46–92 → **56–84** | 25–44 → **33–45** | 30 | 80 → **70** | 14 | 15–21 → **18** | 130 | 0 | -5 |
-| ch | 40–94 → **47–87** | 31–77 → **41–69** | 10–29 → **6–18** | 30 → **45** | 80 → **72** | 28 | 8 | 160 | 40 | -5 |
-| thd | 40–94 → **42–82** | 51–97 → **66–93** | 10–29 → **13–25** | 40 → **45** | 80 → **75** | 8 | 8 | 80 | 0 | -2–2 |
-| cnv | 40–94 → **43–82** | 31–77 → **20–50** | 10–29 → **23–35** | 30 | 80 → **95** | 2 | 0 | 6–11 | 0 | -5 |
+| tt | 40–94 → **37–76** | 30–79 → **45–75** | 10–29 → **13–26** | 30 → **45** | 80 → **70** | 33 | 8 | 210 | 5 | -15 |
+| dtq | 40–94 → **70–93** | 30–79 → **25–55** | 10–29 → **13–26** | 30 | 100 | 23 | 8 | 140 | 0 | 0 |
+| muoi | 40–94 → **52–92** | 30–79 → **35–64** | 10–29 → **18–31** | 30 | 80 → **75** | 8 | 8 | 380 | -5 | 0 |
+| cn | 40–94 → **70–93** | 30–79 → **25–55** | 10–29 → **23–36** | 30 | 90 → **80** | 14 | 28 (LIVE 22–34) | 120 → **70** | 5 | 0 |
+| nc | 40–94 → **60–94** | 30–79 → **30–59** | 10–29 → **13–26** | 30 | 80 | 38 | 8 | 180 | -15 | 0 |
+| bd | 40–94 → **68–92** | 30–79 → **25–55** | 10–29 → **10–22** | 30 → **35** | 100 | 23 | 8 | 150 | -20 | 0 |
+| pf | 40–94 → **60–94** | 30–79 → **30–59** | 10–29 → **13–26** | 30 | 100 | 28 | 8 | 170 | -15 | 0 |
+| td | 40–94 → **47–87** | 45–94 → **55–84** | 25–44 → **38–51** | 30 | 80 → **70** | 14 | 18 (LIVE 15–21) | 130 | 0 | 0 |
+| ch | 40–94 → **42–82** | 30–79 → **40–69** | 10–29 → **6–18** | 30 → **45** | 80 → **78** | 28 | 8 | 160 | 40 | -5 |
+| thd | 40–94 → **42–82** | 50–99 → **65–94** | 10–29 → **13–26** | 40 | 80 | 8 | 8 | 80 | 0 | 5 |
+| cnv | 40–94 → **68–92** | 30–79 → **25–55** | 10–29 → **0–12** | 30 → **35** | 80 → **90** | 2 | 0 | 6–11 | 0 | 0 |
 
-Table ranges in BAL (the sample above stays inside them): tt Sắc 37–77 Tài 50–80 · dtq/bd 52–92 / 25–55 · muoi 52–92 / 30–60 · cn 52–92 / 25–55 · nc/pf 58–94 / 30–60 · td 52–92 / 55–85 · ch 47–87 / 40–70 · thd 42–82 / 65–94 · cnv 42–82 / 20–50.
-Sủng cn / td: LIVE added the +20 / +10 through `apply()`, whose Sủng step is moved by the Emperor's trait (22–34); now the start value itself (28 / 18 = the LIVE mean).
+Sủng cn / td: LIVE added the +20 / +10 through `apply()`, whose Sủng step is moved by the Emperor's trait; now the start value itself (= the LIVE mean).
+NPC consorts: the row of their origin (agOrg: tt dtq ch thd td muoi), minus `BAL.start.npc.lift` (td Tài/Tâm cơ −15, thd Tài −20 Đức −10 = the player-only bonus LIVE never gave an NPC), personality (malice) and rank on top as before. Mean selection base of the NPC tú nữ = LIVE → the cut stays (§6).
 
-### Best / weak stat per origin (why — history check reused from reports/balance-core.md §1)
-| origin | best | weak | reason |
-|---|---|---|---|
-| tt Tể tướng | Đức (lễ nghi) 45, Tài 50–80 | Sức 65 | tutors and rites from childhood; a sheltered girl. Danh 33 / Bạc 210 stay high (L1485) |
-| dtq Đại tướng quân | Sức 100 | Tài 25–55 | riding, sword-dance, camp discipline (Đức 40); letters weak. Múa = Vũ in BAL.orig.art |
-| muoi buôn muối | Bạc 380 | Danh 8 | richest, lowest status (L1485 exactly); money sense (Tâm cơ 18–30) |
-| cn cung nữ được sủng hạnh | Tâm cơ 23–35 | Tài 25–55 | knows every servant, noticed for her looks; low Danh 14 / Bạc 70 (L1485) |
-| nc / pf công chúa | Sắc 58–94 | Tài 30–60 | court dance, foreign grace; Hán letters weak; their land's arts in BAL.orig.art |
-| bd công chúa Bắc Địch | Sức 100 | Tài 25–55 | steppe: horse and bow; Hán letters / rites weak |
-| td tội thần | Tâm cơ 33–45 | Sức 70 | noble schooling, then hard years of servitude |
-| ch cháu gái Thái hậu | Đức 45 (+ Thái hậu 40) | Tâm cơ 6–18 | raised beside the Thái hậu in rites; sheltered |
-| thd thầy đồ nghèo | Tài 65–94 (Thơ) | Bạc 80 | letters from her father; poor (Danh 8) |
-| cnv cung nữ tuyển | Sức 95 | Tài 20–50 | commoner, labour; Danh 2 / Bạc 6–11 |
+### Best / weak stat per origin — and whether a player SEES it at the start (L1485 intent; F asked)
+The start card «Thân phận kiếp này» shows Tài · Sắc · Tâm cơ · Đức · Danh · Thái hậu ưa · Bạc. Sức and Sủng are NOT on that card (Sức is in the HUD bars once in the palace).
+| origin | best | weak | seen on the start card? | reason |
+|---|---|---|---|---|
+| tt Tể tướng | Đức 45 (lễ nghi) | Sức 70 | best yes · weak **no** (Sức) — Danh 33 / Bạc 210 high are seen | tutors and rites; a sheltered girl |
+| dtq Đại tướng quân | Sức 100 | Tài 25–55 | best **no** (Sức) · weak yes; Sắc 70–93 reads high | riding, sword-dance; letters weak |
+| muoi buôn muối | Bạc 380 | Danh 8 | both yes | richest, lowest status (L1485 exactly) |
+| cn cung nữ được sủng hạnh | Tâm cơ 23–36 | Tài 25–55 | both yes; Danh 14 / Bạc 70 low seen | knows every servant, noticed for her looks |
+| nc / pf công chúa | Sắc 60–94 | Tài 30–59 | both yes | court dance, foreign grace; Hán letters weak |
+| bd công chúa Bắc Địch | Sức 100 | Tài 25–55 | best **no** (Sức) · weak yes | steppe: horse and bow |
+| td tội thần | Tâm cơ 38–51 | Sức 70 | best yes · weak **no** (Sức) | noble schooling, then hard years |
+| ch cháu gái Thái hậu | Đức 45 (+ Thái hậu 40) | Tâm cơ 6–18 | both yes | raised beside the Thái hậu; sheltered |
+| thd thầy đồ nghèo | Tài 65–94 (Thơ) | Bạc 80 | both yes (Danh 8 too) | letters from her father; poor |
+| cnv cung nữ tuyển | Sức 90 | Tài 25–55 (and Tâm cơ 0–12) | best **no** (Sức) · weak yes | commoner, labour; naive at court |
+INVISIBLE AT START (Sức not on the card): tt weak, td weak, dtq best, bd best, cnv best. Under B the selection base forbids paying a weak stat with Sắc / Tài / Đức unless another of them rises, so for these the visible gap is carried by Sắc vs Tài (dtq/bd/cnv: Sắc high, Tài low). If sếp wants Sức shown on the start card, that is a KIT change (start card rows) → KIT_REQUESTS, not this branch.
 
 ### Balanced totals (no origin stronger overall)
-Sum of the means of Sắc + Tài + Tâm cơ + Đức + Sức per origin = its LIVE sum: tt 251 · dtq 271 · muoi 251 · cn 261 · nc 250 · bd 271 · pf 271 · td 281 · ch 251 · thd 280.5 · cnv 251 (LIVE 251 / 271 / 251 / 261 / 251 / 271 / 271 / 281 / 251 / 281 / 251). A strong stat is paid by a weak one; Danh / Sủng / Bạc / Thái hậu / rank keep the approved origin values (OD:L19 / L43), so each origin's difficulty and the roulette weights are not re-opened. Script check: no origin is ≥ another on all nine start stats.
+Sum of the means of Sắc + Tài + Tâm cơ + Đức + Sức per origin = its LIVE sum (251 · cn 261 · dtq bd pf 271 · td thd 281), and the selection base = LIVE (19.7 · td 22.0 · thd 23.2). Script check: no origin ≥ another on all nine start stats.
 
 ## 4. Old saves
 `BAL.start.o` is read only inside `start()` (a NEW life) and srvInit (a new / re-seated maid start). A save keeps its own `S` (sac, tai, …) and never passes there. Test 4 serialises a life, rewrites every BAL.start.o row (Bạc 999, rest 7), loads the save: same stats. ORIGINS / ORIGIN_BR objects in old saves (S.origin) still carry their old o/th/hh fields — nothing reads them (grep: only j2 start read o.o / o.th / o.hh).
 
-## 5. Tests (dev/test/f-origin.js — PASS 11/11)
-1 a full row for every player origin (11) · cnv tin range · no ORIGINS / ORIGIN_BR start number (law 14) · start() / srvInit type no start number and read BAL.start.o (source check) · 2 every forced new life starts on its row (12 seeds × 11 origins) · 3 sums = LIVE sums ±1.5 · best above / weak below the all-origin mean · no origin dominates · 4 old save unchanged · 5 no page errors.
+## 5. Tests (dev/test/f-origin.js — PASS 13/13)
+1 a full row for every player origin (11) · cnv tin range · no ORIGINS / ORIGIN_BR start number (law 14) · start() / srvInit type no start number and read BAL.start.o (source check) · 2 every forced new life starts on its row (12 seeds × 11 origins) · 3 sums = LIVE sums ±1.5 · selection base = LIVE ±0.2 · best above / weak below the all-origin mean · no origin dominates · 4 old save unchanged · 5 no page errors.
 Other gates on the build (NEW vs LIVE): one-core-guard PASS / PASS · ag-taimat2 16/16 PASS / PASS · origins / origin-arts / bd-legacy-save / inv-origin crash the same way on LIVE (args or LIVE bug, not this branch); old-save gates of this branch = f-origin test 4.
 
 ## 6. Robot lives
 ### Short lives (brief: a few buổi each) — `node dev/measure/forigin-life.js <index> <out> 3 6` (3 seeds × 11 origins, sensible bot inpage5 + inty, 6 buổi, fresh page per life)
 Ran (3 seeds × 11 origins × 6 buổi, fresh page per life) on the first base; the second run on LIVE d127 was not repeated (machine load). The bot plays the same first choices on both builds (start Sủng / Danh / Bạc unchanged); stall at the first night mini-game for dtq / cn / pf / bd on BOTH builds (it 4000, harness, kit ✕ result screen). Data: start stats = §3; nothing else differs in the first buổi.
 
-### Full lives (HH reach, D's 21/11 land condition) — runb.js sens + inpage6 + instudy, HHSTOP=1, seed 21
-LIVE d127a760 vs branch 97bba5e8, same seeds (SEED=21), CAP 5000 s each (a full life takes ~8–10 min under load, so only 10 / 6 lives finished):
-| arm | lives | HH (rank 7) | passed the selection | HH among those | ban hoa at entry |
+### Full lives — HH reach + ban hoa at entry (land guard; F c1: relative to LIVE). runb.js sens + inpage6 + instudy, HHSTOP=1, seeds 21 + 22 × 20 lives per arm
+PLAINLY: LIVE itself is under 25 % HH in this harness (the inpage6 bot is cut at the nhập cung selection in about half its lives on every build), so the guard is read RELATIVE to LIVE.
+| run | arm | lives | HH (rank 7) | ban hoa at entry | HH among lives that passed |
 |---|---|---|---|---|---|
-| LIVE | 10 | 2 | 5 | 2/5 | 5 |
-| branch | 6 | 1 | 3 | 1/3 | 3 |
-LIVE lives: tt r6 7.08y Thái phi theo con ra phủ · dtq r6 5.67y Khó sinh, băng huyết mà  · muoi r0 0y Bị ban hoa, xuất cung · cn r1 0y Bị ban hoa, xuất cung · nc r4 7.42y Thái phi theo con ra phủ · td r7 5.5y HH-STOP · ch r2 0y Bị ban hoa, xuất cung · thd r0 0y Bị ban hoa, xuất cung · tt r2 0y Bị ban hoa, xuất cung · dtq r7 5.58y HH-STOP
-Branch lives: thd r6 7.25y Thái phi theo con ra phủ · dtq r1 0y Bị ban hoa, xuất cung · muoi r0 0y Bị ban hoa, xuất cung · cn r1 0y Bị ban hoa, xuất cung · nc r7 12.5y HH-STOP · td r0 4.5y Tuổi trời đã tận, trọng 
-READING: too few lives for a ±10-point verdict either way. LIVE itself reads 20 % here (below the 25 % line in this harness: the inpage6 bot is cut at the selection in half its lives on BOTH builds). Not proven ≥ 25 %, not proven below LIVE. A longer run (≥ 40 lives per arm, its own seat) is needed before tuning anything (F's guard).
-Selection only (`dev/measure/selx-fair.js 20`, real 3 days, 4 player profiles) — kept-rate LIVE → branch: skip .35 → .35 · fair .75 → .70 · good .95 → .85 · best 1.00 → 1.00; cut score p50 77 → 78 (NPC tú nữ now carry their origin rows). Within noise at n = 20; the branch is not easier.
+| v1 (bd9c3a25, stopped) | LIVE d127a760 | 18 | 8 (44 %) | 5 (28 %) | 8/13 |
+| v1 | branch v1 | 36 | 8 (22 %) | 23 (64 %) ✗ | 8/13 |
+| **v2 = B (54cce3c7)** | LIVE 265b8b62 | 40 | 12 (30 %) | 20 (50 %) | 12/20 |
+| **v2 = B** | branch v2 | 40 | 9 (22 %) | 22 (55 %) | 9/18 |
+v2 Fisher exact (two-sided): HH p 0.61 · ban hoa p 0.82 · HH among passed p 0.74 → no real gap (v1's ban hoa jump p≈0.02 is gone).
+Per origin [lives, ban hoa, HH] — LIVE: ch 5/3/2 · cn 6/2/1 · dtq 6/3/3 · muoi 6/5/0 · nc 4/0/3 · td 4/3/1 · thd 4/0/2 · tt 5/4/0; branch: ch 5/3/0 · cn 6/3/3 · dtq 6/5/1 · muoi 7/5/0 · nc 4/0/2 · td 4/3/1 · thd 4/0/1 · tt 4/3/1 (3–7 lives per origin: no per-origin verdict possible).
+
+### Selection only — `dev/measure/selx-fair.js 40` (real 3 days, 4 profiles, 160 lives per arm), LIVE 265b8b62 vs v2
+kept skip .47/.42 · fair .72/.80 · good .88/.95 · best 1.00/1.00 · overall .77/.79 · cut (4th kept) p50 77/77.
+Per origin kept LIVE → v2 (n): ch .76→.88 (25/17) · cn .85→.83 (27/30) · dtq .74→.72 (31/32) · muoi .69→.68 (29/34) · td .75→.85 (16/20) · thd .95→.88 (20/17) · tt .58→.90 (12/10).
+(v1 for comparison: cut 76.5→77.8; margin score−cut dtq 4.8→2.4, cn 5.9→1.5, muoi 6.1→2.9.)
 
 ## 7. Open / for F ROOT 10
 - j8 rstats fallback (co-op guest / an origin without a row) still uses the old typed NPC start numbers (40+R(55) …): one-core follow-up, not this branch (F-RV4 note (b)).
-- HH-reach guard: see §6 — sample too small; needs a long run before landing / tuning.
-- Start screen: the life card shows Tài / Sắc / Tâm cơ / Đức / Danh / Thái hậu ưa / Bạc (no Sức, no Sủng) — unchanged, it prints S. Shots (before / after, Fold 755x1000 + iPad 1180x820, 11 origins): 44 JPEG, before / after × Fold 755x1000 + iPad 1180x820 × 11 origins, CDN https://ctm-img.victoria-tntt.workers.dev/img/_review/f-origin/<before|after>-<fold|ipad>-<origin>.jpg (looked at: tt, cn Fold; thd iPad before + after — same card, only the numbers move; the iPad «Lúc này không còn việc để chọn» line under Con đường is LIVE's, same on before).
+- HH-reach guard: §6 — v2 within noise of LIVE (relative guard, F c1).
+- Start screen: the life card shows Tài / Sắc / Tâm cơ / Đức / Danh / Thái hậu ưa / Bạc (no Sức, no Sủng) — unchanged, it prints S. Shots (before = LIVE / after = v2 re-shot on 541d6edc 01/12, looked: dtq Fold;, Fold 755x1000 + iPad 1180x820, 11 origins): 44 JPEG, before / after × Fold 755x1000 + iPad 1180x820 × 11 origins, CDN https://ctm-img.victoria-tntt.workers.dev/img/_review/f-origin/<before|after>-<fold|ipad>-<origin>.jpg (looked at: tt, cn Fold; thd iPad before + after — same card, only the numbers move; the iPad «Lúc này không còn việc để chọn» line under Con đường is LIVE's, same on before).
 
 ## HANDOVER
-(none needed yet)
+(none needed; worker context ~30 % at finish)
