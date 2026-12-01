@@ -49,3 +49,11 @@ KIT CHECK: no UI change (life card kaRows unchanged); dev/kit/KIT_CHECKLIST.md n
 - Own checks on the merge with LIVE 2f27bb49: f-origin.js 13/13; one-core-guard PASS; ag-taimat2 16/16; 0/1650 new consorts above their Sức cap; NPC rows 100/100 (law 1); a LIVE-made save loads identical (player + NPCs); 0 page errors; shots Fold 755x1000 + iPad 1180x820 (dtq, cnv): same kit card, cổ trang wording.
 - Follow-up (not blocking, logged by F c1): j8 rstats fallback still types the old common start (one-core).
 Shots: scratch only (deleted); CDN img/_review/f-origin wiped.
+
+---
+# ADD-ON review/f-origin-fb 66313059 (01/12 ~00:50Z) — PASS; ONE land with f-origin
+
+## VERDICT: PASS 0e9f9477 ★ LAND READY review/f-origin-rv 0e9f9477 (f-origin v2 + my cnv / Sức-cap fixes + f-origin-fb, FF of LIVE 2f27bb49, site rebuilt). Supersedes 3b768a0d.
+- fb: BAL.start.npc.def holds the common NPC start; j8 rstats fallback + j1 newRival read it (law 4, my note b). Checked each mapping by hand (R(8)→[0,7], 40+R(55)→[40,94], 30+R(50)→[30,79], R(20)→[0,19], R(15)→[0,14], R(20)−5→[−5,14], 50+R(31)→[50,80], t[1]+R(20)−10→mal [−10,9], age 23 = ageMin 18 + ageHi 5): identical.
+- f-origin-fb.js 8/8 with reference = f-origin build 3b768a0d (same seeds → same NPC stats, fallback + newRival; MUTATE follows). Against LIVE as reference test 2 differs by design (agOrg RNG of f-origin) — the right reference is the branch before fb.
+- On the merge: f-origin 13/13, one-core-guard PASS, ag-taimat2 16/16, 0 page errors. Behaviour identical → HH gate result of f-origin v2 holds.
