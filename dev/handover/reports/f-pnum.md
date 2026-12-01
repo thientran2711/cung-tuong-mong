@@ -63,3 +63,15 @@ Folder img/_review/f-pnum/ (wipe after verdict): fold-B13-duibac.jpg / ipad-B13-
 - Scan dev/test/wear-danh-scan.js (every IT piece with a wear effect; data / shown lines / worn wearBonus): **before 26 pieces shown «Danh», 0 applied → after 0 shown** (boodieu, tramphuong, vongngoc(+r1–r4), vongvang, ngocboi(+r0–r7), hoataivang, giaygam, 5 gr_ chuỗi/vòng, gr_ngoc_boi_nhat_thien, gr_bo_dieu_hai_duong_xuan_thuy).
 - Regression pnum-scan on d61fd845 (Fold seeds 1-3): 0 faults (selx 237 · cnv 35 · phi 75 taps).
 - Note: Ngọc bội pieces now read «Đeo eo» (+ «còn giữ: Sủng không dưới 15 · mất là đại họa» on the ngự ban one) — their worn effect was only that unapplied Danh. If the owner wants jewellery to give Danh for real, BAL.itFx already holds the numbers: one effDanh reader would be needed (owner decision).
+
+## Update 01/12 ~21:00Z — F-RV11 FAIL d61fd845 fix list → review/f-pnum **70404463**
+1. jfcond `FC.sacNow` / `sacShow`: HER = effSac (unchanged); ANOTHER PERSON = what she can see = round(base + worn) − `FC.loss(p)` (shown conditions only). A hidden poison (pzGive dx 0 nt 0, KIT_FCOND.list(v) = []) no longer moves the NPC's card Sắc.
+2. dev/test/kk87-fcond-scan.js: oracle = the one Sắc rule (her HUD = round(effSac(S)); NPC card = base + worn − shown conditions) + a hidden-poison NPC row (shown Sắc must not move). Branch 70404463: **fails 0** (13 rows incl. «dochid npc 62 (seen 62)»). LIVE main 4af48caa: fails 6 (every «her» row: HUD 30 vs plays 36 … the worn +6 missing from the bar = B21 itself).
+3. KIT.md KK87 Part B overwritten in place (law 14): her number = effSac (base + worn − conditions − scar), another person's = base + worn − shown conditions; tap panel adds «Đồ đang mặc +N».
+4. pnum-scan, same seeds both builds:
+| run | LIVE main 4af48caa | branch 70404463 |
+|---|---|---|
+| Fold 755x1000 seeds 1,2,3 | 5 (3× Dúi bạc Bạc −40 untold; seed 3 «Phát bạc cứu giúp» Bạc −35 / Đức +3 untold) | **0** (239 + 34 + 82 taps) |
+| iPad 1180x820 seeds 4,5 | 2 (Dúi bạc ×2) + 1 no-card info | **0** (158 + 24 + 49 taps) |
+«Thỉnh an Thái hậu» phantom (Danh −1, iPad, earlier run on d61fd845's base): not reproduced on 70404463 nor on LIVE with the same seeds → it was the harness on a different base build (the live tip moved under it), not a jaudit hold fault; closed.
+- quickcheck on 70404463 (CTM_LIVE_REF origin/main): open / old save / perf PASS (render 353/328 ms, buổi 2483/2215 ms, box loaded). CORE GATES: only G4 96-noise-hygiene FAIL = text-hygiene static NEW fault `j52.js:55 data-why «thiếu Phúc duyên (cần §, có §)»` — SAME on main 4af48caa (j52 not touched by this branch) → pre-existing, for its owner; look-family PASS this run.
