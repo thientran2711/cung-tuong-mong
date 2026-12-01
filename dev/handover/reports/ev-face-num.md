@@ -300,3 +300,36 @@ Order (FOREMAN D 01/12 ~16:48Z): NEW branch review/ev-face-rescan-d off LIVE 269
 - Sources: jbal.js:483 note «jecon raises it by the target's rank / guards, and the lock words print that real price (actBac(k,a,t))»; grep `actBac(` in jecon.js / j6.js / j8.js; face printers = the same list as actCSee (jsgame sgJob both roads, j6 L26, j15 rvGroups, j9 L166, j25 optLine a.k) — a single `actCSee`-style display helper in jcover / jecon could swap c.bac for -actBac(k,S,v).
 - Forced gate idea: extend dev/test/rcv-sab-face.js part (B) to also compare Bạc in Tốn vs real Bạc change (roll forced only for the act's own aRoll, or wrap ap/apply to count bạc only).
 - Real taps: my /home/user/wt/efr3/.tmp/realtap.js was blocked by the «Sửa soạn nhập cung» preload card under the CDN stub; see dev/test/d-focus-gm-b.js / dev/test/lib/botlook for how they skip it.
+
+---
+# §EV-FACE-RESCAN-4 RESULT (worker session_01964izDdzFeJsSDB4QbpEuB, FOREMAN D c5) — review/ev-face-rescan-d b87bb1af (off LIVE 269f21d2)
+PRIORITY #1 CHECK: OD law 3 (Tốn exact = tap) + law 4 (one core) + law 11 + law 2 (bạc twin) | main 269f21d2 (LIVE, unchanged) | review/*: reused jecon actBac / econSchemePrice / ECON_AT, j70 S.nb70 + nbRun70 (the ngay twin flow), act-audit LIB + HIDE (act-merge-j1-tap.js) for real taps; did NOT touch -b f7a401f2 / -c dcd35b48 / ld1-bundle-8 | claims: CLAIMS row.
+KIT CHECK: no kit part added or changed (jk*/j19/j63 untouched); all text goes through existing option x / c6 «kèm» pieces read by the kit. kit-std-scan REPORT_ONLY Fold + iPad: branch PASS = LIVE PASS.
+LUẬT KIT TRƯỚC: «[OD:L491] LUẬT KIT TRƯỚC (KIT-FIRST RULE, restated, priority #1): EVERY place showing info (chips, stat rows, relations, cards…) across the game must come from the standard kit. Workers must NOT write/draw their own style. No kit yet → worker stops, reports to the coordinator → build the shared kit component, record it on the kit page (KIT.md + kit sample page) → only then workers use it.» — no kit part needed.
+
+## Verdict on the «doubling» (verified WITHOUT forced rolls)
+- «Giao cho người làm» does NOT double: every tap takes exactly actBac(k,S,v) (e.g. Dò la −23, Hạ độc −31). The FACE was wrong: it printed ACT[k].c.bac, whose getter reads ECON_AT = the pair of the LAST ok() call (an NPC turn / another card) or the base (Bạc 15) → under- or over-printed (LIVE seen 15 / 32 / 86 vs real 17–62). Same for «Tự ra tay» (sgJob), «<act> ngay» (j70start) and its tier.
+- The real «×2» = «Bày mưu» routes: the route's own bạc is paid at the start (or on win), then exec70 runs the act (runAct) which pays the act's jecon price AGAIN at the strike — no face named that second price (route faces read «Tốn không» / «Bạc 40»). The «…, không dùng bạc» twin route also paid the act's Bạc at the strike (law 2 twin broken).
+
+## Fix (one place, whole family)
+| item | before (LIVE 269f21d2) | after (branch) |
+|---|---|---|
+| jecon `actCAt(k,a,t)` = ACT[k].c priced for ITS pair (same econSchemePrice the tap pays) | — | new helper |
+| jsgame sgJob cost + line («Giao cho người làm», «Tự ra tay: …») | last-pair / base price | actCAt(k,S,v) = tap |
+| j70 «<act> ngay» face (both lines) + its tier ngB + huydung button | last-pair price | actCAt / actBac |
+| j70 route face | no act price | «Bạc -P khi ra tay» (first «kèm» piece; ECON_WIN acts «, chỉ khi mưu thành») — kit shows it on MẤT as «Bạc −−» (marks rule) |
+| j70 «…, không dùng bạc» route strike | act Bạc taken | exec70 sets S.nb70 → nbRun70: Sức of the route's tier instead; face «Sức -s khi ra tay» |
+| j6 rvButtons / j9 placeHarms | already right (ok(S,v) just before) | unchanged, covered by the gate |
+
+## Gate + mutation
+- new **dev/test/scheme-bac-face.js**: ECON_AT poisoned before every face; surfaces j6, j9, jsgame sgpick + sgJob, j70 ngay + routes; taps «Giao cho người làm» with the game's own rolls (taken ∈ {0, face}); her routes run to exec70 (taken = price now + its «chỉ khi …», twin: no act price). **LIVE FAIL 455 → branch PASS ×3** (409–458 face rows, 0 wrong).
+- mutation (sgJob line back to fmt(a.c) + twin nb off): **FAIL 273** → restored PASS.
+- Real touch taps (act-audit LIB harness, CDN stubbed, ✓ plays the lifted thẻ lụa; script scratch /home/user/wt/efr4-out/realtap.js): Fold 755x1000 + iPad 1180x820 — «Giao cho người làm» Dò la face Tốn Bạc 23 → taken 23 (lands with the errand, one beat later); «Hạ độc ngay» plaque Tốn Đức 10 · Bạc 30 = actBac 30; «Bày mưu: tẩm độc vào nến thơm…» lifted Mất «Bạc −−, …» → strike took 30 = actBac. Shots looked at (images blank = CDN stub). Twin route has no own button (ev3Fold folds it): covered in-page only.
+
+## Gates
+one-core-guard PASS (inline 2607 ≤ 3592) · oldsave-r1 LIVE→branch RESULT 16/16 · kit-std-scan REPORT_ONLY Fold+iPad branch PASS = LIVE PASS · 0 page errors · 0 deletions · diff vs LIVE 4 files +69/−7 (jecon, jsgame, j70, new test). index.html/sw.js/assets.json NOT committed.
+
+## Open / for the foreman
+1. Route strike price is a sure cost paid weeks later: it sits on MẤT as «Bạc −−» (kit marks), not as an exact number on Tốn (the tap itself takes nothing). If it must be exact on Tốn, it needs a kit «Tốn khi ra tay» piece → KIT REQUEST, not done here.
+2. NPC twin routes (newPlot70 p.nb for an NPC): mindRun still pays / fails on the act price at the strike (two-way law 1) — next unit.
+3. CONFLICT NOTE: EV-FACE-C-FIX (review/ev-face-rescan-c) edits j70 L322/L330 (fmt(c0) / fmt(A.c) Đức); my j70 L330 line also changes fmt(A.c) → fmt(actCAt(k,S,v)) (2 spots) — expect a small textual merge there; compose as actCSee(k, actCAt(k,S,v)).
