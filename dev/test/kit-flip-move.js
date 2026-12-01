@@ -7,15 +7,17 @@
      M2 turned card rect ∩ every visible person NAME rect = 0   (faces row figcaption, two-box talk labels .ktalk-who, figure tags)
      M3 every speaker face that the frame shows BEFORE the lift is still shown while the card is up (no «steps aside»)
      M4 the turned card stays inside the screen and keeps its ✓ (an enabled card)
+     M5 turned card rect ∩ the words of every visible two-box talk speech line = 0 (MAIN 219 LOOK 07:55Z: faces, names AND speech stay visible)
    usage: node dev/test/kit-flip-move.js <index.html> [out.json]   (ONLY=<pid regex>, SHOTS=<dir outside git>, DSF=2 for shots a person sees, SCAN_ONLY=1 = counts only, exit 0). Must FAIL on c19d41e5. */
 const {chromium}=require('./lib/dlgs-off').pw('off');const fs=require('fs');const [,,SRC,OUT]=process.argv;const SZ=process.env.SZ?JSON.parse(process.env.SZ):[[755,1000],[1180,820]];
 /* in-page: the face / name rects of every person on the frame (independent of the kit's own keep-clear code) */
 const MEASURE=`(()=>{const vis=e=>{if(!e||!e.getClientRects().length)return false;const q=e.getBoundingClientRect();let l=q.left,tp=q.top,r=q.right,bt=q.bottom;for(let x=e;x&&x!==document.body;x=x.parentElement){const cs=getComputedStyle(x);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return false;if(x!==e&&cs.overflow!=='visible'){const c=x.getBoundingClientRect();l=Math.max(l,c.left);tp=Math.max(tp,c.top);r=Math.min(r,c.right);bt=Math.min(bt,c.bottom)}}/* clipped by a scrolling / hidden-overflow box: at least half of it must show */return (r-l)*(bt-tp)>=.5*q.width*q.height&&r>l&&bt>tp};
  const R=q=>({l:Math.round(q.left),t:Math.round(q.top),r:Math.round(q.right),b:Math.round(q.bottom)});const txt=e=>{const rs=[];const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n=tw.nextNode();n;n=tw.nextNode()){if(!n.nodeValue.trim())continue;const rg=document.createRange();rg.selectNodeContents(n);for(const q of rg.getClientRects())if(q.width>1&&q.height>1)rs.push(q)}if(!rs.length)return null;return {l:Math.min(...rs.map(q=>q.left)),t:Math.min(...rs.map(q=>q.top)),r:Math.max(...rs.map(q=>q.right)),b:Math.max(...rs.map(q=>q.bottom))}};
- const faces=[],names=[];const M=document.getElementById('modal');const roots=[M,document.querySelector('.kscn')].filter(Boolean);
+ const faces=[],names=[],speech=[];const M=document.getElementById('modal');const roots=[M,document.querySelector('.kscn')].filter(Boolean);
  for(const root of roots){
   root.querySelectorAll('.faces figure').forEach(f=>{if(!vis(f))return;[...f.children].filter(c=>c.tagName!=='FIGCAPTION'&&vis(c)).forEach(c=>{const q=c.getBoundingClientRect();if(q.width>4&&q.height>4)faces.push({k:'face',w:(f.textContent||'').trim().slice(0,24),...R(q)})});const fc=f.querySelector('figcaption');if(fc&&vis(fc)){const q=txt(fc);if(q)names.push({k:'name',w:fc.textContent.trim().slice(0,24),...R(q)})}});
   root.querySelectorAll('.ktalk-sb:not([hidden])>.ktalk-who:not([hidden])').forEach(w=>{if(!vis(w))return;const q=txt(w);if(q)names.push({k:'talk',w:w.textContent.trim().slice(0,24),...R(q)})});
+  root.querySelectorAll('.ktalk-sb:not([hidden])>.ktalk-tx').forEach(w=>{if(!vis(w))return;const q=txt(w);if(q)speech.push({k:'speech',w:w.textContent.trim().slice(0,24),...R(q)})});
   root.querySelectorAll('.kt3,.kscn-tag').forEach(w=>{if(!vis(w))return;const q=txt(w);if(q)names.push({k:'tag',w:w.textContent.trim().slice(0,24),...R(q)})});
   root.querySelectorAll('.kstg-fig>img,img.kscn-fig').forEach(im=>{if(!vis(im)||!im.naturalWidth)return;const q=im.getBoundingClientRect();let ob={l:.1,r:.9,t:0,b:1};try{if(typeof kscnOpaque==='function')ob=kscnOpaque(im)||ob}catch(e){}
    /* object-fit contain: the painted picture box inside the element */const s=Math.min(q.width/im.naturalWidth,q.height/im.naturalHeight),pw=im.naturalWidth*s,ph=im.naturalHeight*s,px=q.left+(q.width-pw)/2,py=im.closest('.kstg-fig')?q.top+(q.height-ph):q.top+(q.height-ph)/2;
@@ -23,7 +25,7 @@ const MEASURE=`(()=>{const vis=e=>{if(!e||!e.getClientRects().length)return fals
    faces.push({k:'fig',w:'',l:Math.round(cx-fw/2),t:Math.round(T),r:Math.round(cx+fw/2),b:Math.round(T+fh)})})}
  const z=M&&M.querySelector('.dlg>.khplate:not([hidden]),.khost>.khplate:not([hidden])');const P=z?R(z.getBoundingClientRect()):null;
  const hit=(a,b)=>Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t));
- const c=M&&M.querySelector('.khconf:not([hidden])>.khok');return {P,faces,names,hitF:P?faces.filter(f=>hit(P,f)>9):[],hitN:P?names.filter(n=>hit(P,n)>9):[],
+ const c=M&&M.querySelector('.khconf:not([hidden])>.khok');return {P,faces,names,hitF:P?faces.filter(f=>hit(P,f)>9):[],hitN:P?names.filter(n=>hit(P,n)>9):[],hitS:P?speech.filter(n=>hit(P,n)>9):[],nS:speech.length,
   inView:P?P.t>=0&&P.l>=0&&P.r<=innerWidth&&P.b<=innerHeight:false,tick:!!(c&&vis(c))}})()`;
 (async()=>{const px=process.env.HTTPS_PROXY;const b=await chromium.launch(px?{proxy:{server:px,bypass:'127.0.0.1,localhost'}}:{});const html=fs.readFileSync(SRC);const ALL=[];
  for(const [W,H] of SZ){const dev=W<H?'fold':'ipad';const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:+(process.env.DSF||1),hasTouch:true,isMobile:W<1100,serviceWorkers:'block',ignoreHTTPSErrors:true});await ctx.addInitScript(()=>{window.__bot=1;let s=12345;window.__rs=v=>{s=v};Math.random=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}});
@@ -39,7 +41,7 @@ const MEASURE=`(()=>{const vis=e=>{if(!e||!e.getClientRects().length)return fals
    await p.evaluate(()=>{const g=document.querySelector('#modal .opts.khand');const c=[...g.querySelectorAll(':scope>button.kopt')].find(x=>!x.disabled&&x.getClientRects().length);kitHandLift(c)});await p.waitForTimeout(900);
    const a=await p.evaluate(MEASURE);const m=await p.evaluate(()=>(Q[0]&&(Q[0].pid||Q[0].t))||'');
    const lost=pre.faces.filter(f=>f.k==='face'||f.k==='fig').filter(f=>!a.faces.some(g=>g.k===f.k&&g.w===f.w));const lostN=pre.names.filter(n=>!a.names.some(g=>g.k===n.k&&g.w===n.w));
-   const o={name,dev,pid:String(m).slice(0,40),P:a.P,nFace:a.faces.length,nName:a.names.length,M1:a.hitF.length,M2:a.hitN.length,M3:lost.length+lostN.length,M4:a.P&&a.inView&&a.tick?0:1,bad:[]};
+   const o={name,dev,pid:String(m).slice(0,40),P:a.P,nFace:a.faces.length,nName:a.names.length,M1:a.hitF.length,M2:a.hitN.length,M3:lost.length+lostN.length,M4:a.P&&a.inView&&a.tick?0:1,M5:a.hitS.length,bad:[]};a.hitS.forEach(f=>o.bad.push(`M5 card over the speech «${f.w}» ${JSON.stringify([f.l,f.t,f.r,f.b])}`));
    a.hitF.forEach(f=>o.bad.push(`M1 card ${JSON.stringify(a.P)} over ${f.k} ${f.w} ${JSON.stringify([f.l,f.t,f.r,f.b])}`));a.hitN.forEach(f=>o.bad.push(`M2 card over ${f.k} «${f.w}» ${JSON.stringify([f.l,f.t,f.r,f.b])}`));lost.forEach(f=>o.bad.push(`M3 face gone while the card is up: ${f.k} ${f.w}`));lostN.forEach(f=>o.bad.push(`M3 name gone while the card is up: ${f.k} «${f.w}»`));if(o.M4)o.bad.push(`M4 card ${JSON.stringify(a.P)} inView ${a.inView} tick ${a.tick}`);
    ALL.push(o);if(process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await p.screenshot({path:process.env.SHOTS+'/'+dev+'-'+name.replace(/[^\w]+/g,'_')+'.png'})}
    await p.evaluate(()=>{try{const g=document.querySelector('#modal .opts.khand');if(g)kitHandDrop(g,false)}catch(e){}})};
@@ -62,7 +64,7 @@ const MEASURE=`(()=>{const vis=e=>{if(!e||!e.getClientRects().length)return fals
    if(mid){for(let k=0;k<24;k++){const e=await p.evaluate(()=>{const L=document.querySelector('.kscn');return !!(L&&L.__ktalk&&L.__ktalk.ended)});if(e)break;await p.touchscreen.tap(mid[0],mid[1]);await p.waitForTimeout(350)}await p.touchscreen.tap(mid[0],mid[1]);await p.waitForTimeout(2600);await probe('talk-held')}
    await p.evaluate(()=>{try{while(Q.length){const n=Q.length;closeModal();if(Q.length>=n)break}}catch(e){}Q.length=0;document.getElementById('modal').hidden=true})}
   await ctx.close()}
- await b.close();const T={};for(const o of ALL){const t=T[o.dev]||(T[o.dev]={hosts:0,faces:0,names:0,M1:0,M2:0,M3:0,M4:0});t.hosts++;t.faces+=o.nFace;t.names+=o.nName;for(const k of ['M1','M2','M3','M4'])t[k]+=o[k]?1:0}
+ await b.close();const T={};for(const o of ALL){const t=T[o.dev]||(T[o.dev]={hosts:0,faces:0,names:0,M1:0,M2:0,M3:0,M4:0,M5:0});t.hosts++;t.faces+=o.nFace;t.names+=o.nName;for(const k of ['M1','M2','M3','M4','M5'])t[k]+=o[k]?1:0}
  for(const o of ALL)for(const x of o.bad)console.log(o.dev.padEnd(5),o.name.padEnd(28),x);
  for(const [k,t] of Object.entries(T))console.log('SUMMARY',k,JSON.stringify(t));if(OUT)fs.writeFileSync(OUT,JSON.stringify(ALL,null,1));
- const fail=!ALL.length||Object.values(T).some(t=>t.M1||t.M2||t.M3||t.M4);console.log(fail?'FAIL':'ALL PASS');process.exit(fail&&!process.env.SCAN_ONLY?1:0)})();
+ const fail=!ALL.length||Object.values(T).some(t=>t.M1||t.M2||t.M3||t.M4||t.M5);console.log(fail?'FAIL':'ALL PASS');process.exit(fail&&!process.env.SCAN_ONLY?1:0)})();
