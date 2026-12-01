@@ -5,7 +5,7 @@
    and its odds word = the card's Vừa (or none); a REAL tap on a tier card (PICK=nhẹ|vừa|nặng) resolves the hồi («minh oan: thành|hỏng»);
    then a real tap on the chip opens kitGoalDetail whose «Kế tiếp» names the move. Shots go to OUT (never git).
    usage: [FULL=1] [PICK=vừa] [DEVS=fold,ipadAir] node dev/test/story-spine-emtap.js <outdir> */
-const {chromium}=require('playwright');const D=require('./lib/device');const fs=require('fs');const path=require('path');
+const {chromium}=require('playwright');const D=require('./lib/device');const BL=require('./lib/botlook');const fs=require('fs');const path=require('path');
 const OUT=process.argv[2]||'/tmp/ss-emtap';fs.mkdirSync(OUT,{recursive:true});const ORIGIN=process.env.ORIGIN||'tt';const PICK=process.env.PICK||'vừa';const FULL=!!process.env.FULL;
 const PNG=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMB/axn1W0AAAAASUVORK5CYII=','base64');
 const BOT=fs.readFileSync(path.join(__dirname,'..','measure','inpage6.js'),'utf8');
@@ -15,13 +15,14 @@ const BOT=fs.readFileSync(path.join(__dirname,'..','measure','inpage6.js'),'utf8
   let g=await D.openHost(p,srv.url);await p.waitForTimeout(3000);
   await g.evaluate(()=>{try{localStorage.clear()}catch(e){}});await p.reload();await p.waitForTimeout(3000);g=D.gameFrame?await D.gameFrame(p):g;
   await g.evaluate(()=>{const n=document.querySelector('#slots button[data-new="1"]');if(n)n.click()});await p.waitForTimeout(1500);
-  await g.evaluate(`window.__origO=${JSON.stringify(ORIGIN)};`+BOT);await g.evaluate(o=>{window.__origO=o;try{Q=[];start()}catch(e){}},ORIGIN);
+  await g.evaluate(BL.KEEP+`window.__origO=${JSON.stringify(ORIGIN)};`+BOT);await g.evaluate(o=>{window.__origO=o;try{Q=[];start()}catch(e){}},ORIGIN);
   const shot=async n=>{await p.waitForTimeout(1000);await p.screenshot({path:path.join(OUT,`${dev}-${n}.png`)})};
   let found=null;if(process.env.QUICK){/* QUICK=1: the life starts settled (selection done) instead of the bot's first months */found=await g.evaluate(o=>{try{SLOT=3;document.getElementById('title').hidden=true;window.__forceOrigin=o;window.__nlInner=1;try{start()}finally{window.__nlInner=0}
    S.selx={done:1,tier:1,kept:true};S.selx2={v:1,done:1,days:0};['kroul','dawn','kload'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});return 'quick'}catch(e){return null}},ORIGIN)}
   for(let i=0;i<4000&&!found;i++){found=await g.evaluate(()=>{try{if(typeof S==='undefined'||!S||!S.origin){const B=[...document.querySelectorAll('button')].filter(x=>x.offsetParent&&/^(Tiếp|Bỏ qua|Bắt đầu|Vào cung)/.test(x.textContent.trim()));if(B[0])B[0].click();return null}
    const m=Q[0];if(m&&m.pid==='ss1')return 'ss1';window.__bot.step('sens',1);const n=Q[0];return n&&n.pid==='ss1'?'ss1':null}catch(e){return null}});if(i%50===0)await p.waitForTimeout(50)}
   const r=res[dev]={found};if(!found){bad++;continue}
+  /* STORY-SPINE-E: the bot's no-op screen writers out, the real ones back, before anything on screen is read (lib/botlook.js) */r.restore=await BL.restore(g);
   const skip=()=>g.evaluate(()=>{for(let k=0;k<8;k++){const B=[...document.querySelectorAll('button')].filter(x=>x.offsetParent&&/^(Bỏ qua|Tạ ơn|Chơi luôn ở đây|Đóng)$/.test(x.textContent.trim())&&!x.closest("#modal .dlg"));if(!B[0])break;B[0].click()}});
   for(let k=0;k<4;k++){await skip();await p.waitForTimeout(300)}
   /* offline box: the first-entry picture download notice / roulette / dawn covers never finish without the CDN (test artefact, as in story-spine-oldsave) */
@@ -34,8 +35,11 @@ const BOT=fs.readFileSync(path.join(__dirname,'..','measure','inpage6.js'),'utf8
   await uncover();await p.waitForTimeout(800);await shot('1-vuoan');
   r.vis=await g.evaluate(()=>[...document.querySelectorAll('body *')].filter(x=>{const q=x.getBoundingClientRect();return q.width>30&&q.height>30&&/· vừa/.test(x.textContent)&&x.textContent.length<400}).map(x=>{const q=x.getBoundingClientRect();return x.tagName+'.'+String(x.className).slice(0,40)+' '+Math.round(q.x)+','+Math.round(q.y)+' '+Math.round(q.width)+'x'+Math.round(q.height)+' vis='+getComputedStyle(x).visibility+' op='+getComputedStyle(x).opacity}).slice(0,15));
   r.hud=await g.evaluate(()=>[...document.querySelectorAll('#hud-slots *')].filter(x=>/Việc tháng/.test(x.textContent)).map(x=>{const q=x.getBoundingClientRect();return x.tagName+'.'+x.className+' '+Math.round(q.width)+'x'+Math.round(q.height)}).slice(0,5));
-  r.chip=await g.evaluate(()=>{const s=[...document.querySelectorAll('#hud-slots .kst-chip')].map(x=>x.textContent.replace(/\s+/g,' ').trim()).filter(t=>/Việc tháng/.test(t));return s[0]||(window.__ssChip?window.__ssChip():'')});
-  r.chipOk=/kẻ thù ra tay/.test(r.chip)&&(r.vw?r.chip.indexOf(r.vw)>=0:true);
+  /* STATE first (game data: ssSlot = what the kit chip is given), then LOOK (the chip element shows exactly that slot, waited for and timed) */
+  r.chipState=await g.evaluate(()=>{const d=ssSlot();return d?{v:d.v,odds:d.odds||''}:null});
+  r.chip=r.chipState?`Việc tháng ${r.chipState.v}${r.chipState.odds?' · '+r.chipState.odds:''}`:'';
+  {const t0=Date.now();let L=null;for(let k=0;k<30;k++){L=await g.evaluate(()=>{const e=document.querySelector('header.hud .khslot[data-khs="ss"]');const d=ssSlot();return{ok:!!(e&&d&&e.dataset.h===kitHudSlot(d,'ss')),t:e?e.textContent.replace(/\s+/g,' ').trim():''}});if(L.ok)break;await p.waitForTimeout(100)}r.chipLook=L;r.chipLookMs=Date.now()-t0}
+  r.chipOk=!!r.chipState&&/ · kẻ thù ra tay · còn \d+ tuần$/.test(r.chipState.v)&&(r.vw?r.chipState.odds===r.vw:!r.chipState.odds)&&r.chipLook.ok;
   /* the hand: every tier card on screen */
   r.hand=await g.evaluate(()=>[...document.querySelectorAll('#modal *')].filter(x=>x.offsetParent&&x.children.length<=6&&/· (nhẹ|vừa|nặng)\b/.test(x.textContent)&&!/· (nhẹ|vừa|nặng)[^]*· (nhẹ|vừa|nặng)/.test(x.textContent)).map(x=>({tag:x.tagName,cls:x.className,t:x.textContent.replace(/\s+/g,' ').trim().slice(0,90)})).slice(0,12));
   r.ovf=await g.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1);
@@ -60,8 +64,11 @@ const BOT=fs.readFileSync(path.join(__dirname,'..','measure','inpage6.js'),'utf8
   await skip();await uncover();r.qLeft=await g.evaluate(()=>Q.map(m=>m.t));await g.evaluate(()=>{try{render()}catch(e){}});await p.waitForTimeout(600);r.hud=await g.evaluate(()=>[...document.querySelectorAll('[id*=hud] *,header *')].filter(x=>/Việc tháng/.test(x.textContent)&&x.children.length<4).map(x=>x.textContent.replace(/\s+/g,' ').trim()).slice(0,5));
   /* the chip after: real tap → kitGoalDetail */
   r.chip2=await g.evaluate(()=>window.__ssChip?window.__ssChip():'');
+  /* the month after the Minh oan: STATE = «đã xong, chờ tháng sau» (or a new month opened by the game), LOOK = the chip shows that state */
+  r.chip2State=await g.evaluate(()=>{const d=ssSlot();return d?d.v:null});{let L=null;for(let k=0;k<30;k++){L=await g.evaluate(()=>{const e=document.querySelector('header.hud .khslot[data-khs="ss"]');const d=ssSlot();return{ok:d?!!(e&&e.dataset.h===kitHudSlot(d,'ss')):!e,t:e?e.textContent.replace(/\s+/g,' ').trim():''}});if(L.ok)break;await p.waitForTimeout(100)}r.chip2Look=L}
+  r.chip2Ok=r.chip2Look.ok&&!/kẻ thù ra tay/.test(r.chip2State||'');
   r.dbg=await g.evaluate(()=>({keys:typeof KIT_HUD_SLOTS==='object'?Object.keys(KIT_HUD_SLOTS):null,ss:(()=>{try{const d=ssSlot();return d&&[d.l,d.v]}catch(e){return String(e)}})(),mood:!!document.getElementById('hud-mood'),slots:(document.getElementById('hud-slots')||{}).outerHTML&&document.getElementById('hud-slots').outerHTML.slice(0,300),kst:[...document.querySelectorAll('.kst-chip,.khslot')].map(x=>x.textContent.trim().slice(0,40))}));
   r.slot=await g.evaluate(()=>{try{kitHudSlotMount()}catch(e){}const e=document.querySelector('.khslot[data-khs="ss"]');if(!e)return null;const q=e.getBoundingClientRect();return{t:e.textContent.replace(/\s+/g,' ').trim(),x:Math.round(q.x),y:Math.round(q.y),w:Math.round(q.width),h:Math.round(q.height),row:e.parentElement.id,disp:getComputedStyle(e.parentElement).display}});
   const ch=g.locator('.khslot[data-khs="ss"]').first();try{await ch.click({timeout:4000});await p.waitForTimeout(700);r.chipTap=1;await shot('4-chip-detail');r.detail=await g.evaluate(()=>{const d=[...document.querySelectorAll('.kpanel,.kpop,#modal,.kgoal')].filter(x=>x.offsetParent).map(x=>x.textContent.replace(/\s+/g,' ').trim()).join(' | ');return d.slice(0,300)})}catch(e){r.chipErr=e.message.slice(0,100)}
-  r.errs=errs;r.ok=r.em&&r.card&&r.opts.length<=3&&r.chipOk&&r.resOk&&!r.ovf&&!errs.length;if(!r.ok)bad++;await ctx.close()}
+  r.errs=errs;r.ok=r.em&&r.card&&r.opts.length<=3&&r.chipOk&&r.chip2Ok&&r.resOk&&!r.ovf&&!errs.length;if(!r.ok)bad++;await ctx.close()}
  await b.close();srv.close();fs.writeFileSync(path.join(OUT,`res-${PICK}${FULL?"-full":""}.json`),JSON.stringify(res,null,1));for(const d in res)console.log(d,JSON.stringify(res[d]).slice(0,2500));console.log(`STORY-SPINE EMTAP ${bad?'FAIL':'PASS'} pick=${PICK} full=${FULL?1:0}`);process.exit(bad?1:0)})().catch(e=>{console.error(e);process.exit(1)});
