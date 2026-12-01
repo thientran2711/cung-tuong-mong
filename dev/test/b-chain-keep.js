@@ -15,7 +15,7 @@ const URL=process.argv[2]||'file://'+path.resolve(__dirname,'../../index.html');
  const R=await p.evaluate(()=>{const o={runs:[]};BAL.visit.cap=0;for(const id of ['kload','kroul']){const x=document.getElementById(id);if(x)x.remove()}try{localStorage.clear()}catch(e){}SLOT=3;window.__nlInner=1;document.getElementById('title').hidden=true;
   const drain=()=>{for(let n=0;n<40&&Q.length;n++){const m=Q[0];if(m.opts&&m.opts.length){const i=m.opts.findIndex(x=>!x.off);try{chooseM(i<0?0:i)}catch(e){Q.shift()}if(Q[0]===m)Q.shift()}else Q.shift()}};
   const endDay=()=>{const d=wk();S.cyb=Object.assign(S.cyb||{},{lie:wk(),rk:wk(),rv:"lui"});for(let n=0;n<12&&wk()===d;n++){window.__bot=1;drain();S.toMorning=0;used=4;S.buoi=B4L;nextBuoi()}drain();window.__bot=0};
-  for(let run=0;run<4;run++){const r={};
+  for(let run=0;run<6;run++){const r={};/* 6 lives (was 4): a life whose companion has a REAL busy row is skipped below, ≥ 2 judged */
    for(let i=0;i<60;i++){start();if(!isSrv()&&!(typeof isKc==="function"&&isKc())&&!(window.cycOn&&cycOn(S)))break}Q.length=0;quiet=false;S.rank=3;palFix();Q.length=0;S.palCer=0;
    endDay();S.buoi=0;used=0;S.place="home";Q.length=0;
    const places=Object.keys(MAPH.places).filter(k=>k!=="home"&&k!=="kn"&&k!=="dtd"&&(typeof accessOf!=="function"||(accessOf(S,k)||{ok:true}).ok));
@@ -33,7 +33,11 @@ const URL=process.argv[2]||'file://'+path.resolve(__dirname,'../../index.html');
   return o});
  const res=[];const ok=(c,m)=>res.push((c?'ok   ':'FAIL ')+m);
  console.log(JSON.stringify(R));
- const runs=R.runs.filter(r=>r.ids&&r.ids.length&&r.at===r.k);
+ /* B-RV-8 REVIEW 21 flake (1 of 6 on ceb21a16: «rows not kept»): K2/K3 judge only lives whose companions' record rows read WITH HER now
+   (follow / go — her own walk); a row with a real deed (meet, shift, sleep, errand…) is a correct grey (K4's rule) and that life is skipped + printed */
+ const withHer=r=>(r.rows||[]).length===(r.ids||[]).length&&(r.rows||[]).every(x=>x&&/^[^|]*\|(follow|go)\|/.test(x));
+ const all=R.runs.filter(r=>r.ids&&r.ids.length&&r.at===r.k);const runs=all.filter(withHer);
+ for(const r of all)if(!withHer(r))console.log(`skip ${r.k}: a companion's record row is a real busy row now ${JSON.stringify(r.rows)} (picks ${JSON.stringify(r.picks)})`);
  ok(runs.length>=2,`K1 walks with a companion: ${runs.length}/${R.runs.length}`);
  for(const r of runs){
   ok(r.chip&&r.chg,`K1 ${r.k}: chip «Đổi người» opens the change-mode picker (rows now ${JSON.stringify(r.rows)})`);
