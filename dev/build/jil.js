@@ -166,7 +166,7 @@ function ilWeek(){if(!S||S.dead)return;const I=ilS(),B=BAL.il;let ask=false,askF
      vừa «Chuộc về»: bạc when her purse holds the price, else a piece of hers worth as much (it goes ownerless to the holder outside, law 6c); else nhẹ: the eunuch asks
      (BAL.il.askP; a miss raises the price by askUp %) */const pay=ilBackPay(x,o);
     if(pay&&pay.bac){ap(o,{bac:-x.pr});ilTake(x,o,"chuộc về");continue}if(pay&&pay.it){ilSwapGive(pay.it,o);ilTake(x,o,"đổi lại");continue}
-    ap(o,{suc:-B.askSuc});if(roll(B.askP)){ilTake(x,o,"xin về");continue}x.pr=Math.round(x.pr*(100+B.askUp)/100);ilLog(x.e,"mkt","mkt","người giữ đòi thêm");continue}
+    if((o.suc||0)<B.askSuc)continue;/* RV-E2-52 (law 1): as hers — the nhẹ ask needs Sức askSuc (her card is greyed by the kit without it) */ap(o,{suc:-B.askSuc});if(roll(B.askP)){ilTake(x,o,"xin về");continue}x.pr=Math.round(x.pr*(100+B.askUp)/100);ilLog(x.e,"mkt","mkt","người giữ đòi thêm");continue}
    {const bw=npcWhy("ilBuy",{x,o},()=>roll(B.npcBuyP));if(bw){const v=bw.who;ap(v,{bac:-x.pr});ilTake(x,v,"mua");continue}}/* npc-purpose G2c: the buyer = one who wants that piece and can pay */
    if(!live&&!x.shop&&npwPick(liveRivals(true),v=>ilWant(v,x,null))&&roll(B.shopP))x.shop=1;continue}/* npc-purpose G2c: put on the tray only when someone would buy it */
   /* the box keeps moving so it stays small (save size bounded; reviewer r1): a servant sells what she pocketed (→ market: it comes back to the owner like any sold piece);
@@ -215,7 +215,7 @@ function ilBackPay(x,p){p=p||S;if((p.bac||0)>=x.pr)return{bac:x.pr};const it=ilS
 PEND.ilback=pp=>{const x=ilFx(pp)||ilFind(pp.u);if(!x||x.at!=="mkt"||x.own!=="me")return null;const nm=ilNm(x.e),pr=x.pr,B=BAL.il;const ok=S.bac>=pr;const sw=ok?null:ilSwapPick(x),sn=sw&&ilNm(sw);
  /* every option carries showOut (ILBACK-FIX (c), law 3: Tốn / Được / Mất before the tap); «Chuộc về» always on show, the kit greys it when bạc is short (MAIN 211, j3 kitOffBac → jgrey kitWhyBac) */
  const O=[{n:"Nhờ thái giám dò hỏi xin về · nhẹ",showOut:true,fx:{suc:-B.askSuc},p:B.askP,j67:`tốn: Sức -${B.askSuc} · thành: người giữ nể mặt, ${nm} về lại rương · hỏng: người giữ đòi thêm, giá chuộc lên ${Math.round(pr*(100+B.askUp)/100)} bạc`,
-  go:()=>{if(roll(B.askP)){ilGo(x,pp,"xin về",null)();log(`Thái giám dò hỏi khéo, người giữ trả lại ${nm}.`)}else{if(!x.f)x.pr=Math.round(pr*(100+B.askUp)/100);log(`Người giữ ${nm} không chịu trả không, đòi thêm bạc.`)}}},
+  go:()=>{if(roll(B.askP)){ilGo(x,pp,"xin về",null)();log(`Thái giám dò hỏi khéo, người giữ trả lại ${nm}.`)}else{const np=Math.round(pr*(100+B.askUp)/100);if(!x.f)x.pr=np;/* RV-E2-52 (law 3): the miss names the real new price */log(`Người giữ ${nm} không chịu trả không, đòi thêm bạc${x.f?"":`: giá chuộc lên ${np} bạc`}.`)}}},
   /* ONE vừa card (law 2): the face shows the payment the game will use (law 3): Tốn Bạc N, or Tốn <món> (kit tonIt, KIT §13.16) with the piece leaving her under Mất;
      neither → the bạc face, greyed by the kit with its reason (MAIN 211, j3 kitOffBac → jgrey kitWhyBac) */
   (sw&&!ok)?{n:"Chuộc về · vừa",showOut:true,tonIt:[sw],fx:{},j67:`thành: ${nm} về lại rương · mất: ${sn} về tay người giữ ngoài cung`,

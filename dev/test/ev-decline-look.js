@@ -38,9 +38,10 @@ const {chromium}=require('./lib/dlgs-off').pw('off');const fs=require('fs');cons
     const keep=I.box.slice();I.box.length=0;const strip=x=>{v.inv=(v.inv||[]).filter(e=>!ilDur(e)||ilVal(e)<ilVal(x.e))}/* no other piece of hers could pay */;
     try{/* bạc */let x=mk();v.bac=x.pr+5;ilWeek();out.bac=(v.inv||[]).includes(x.e)&&v.bac===5?'ok':'FAIL';
      /* piece */x=mk();v.bac=0;strip(x);const k2=Object.keys(IT).find(k=>{const e={k};return ilDur(e)&&ilVal(e)>=ilVal(x.e)});const g={k:k2};v.inv=v.inv||[];v.inv.push(g);ilWeek();const gy=I.box.find(y=>y.e===g);out.piece=(v.inv||[]).includes(x.e)&&v.inv.indexOf(g)<0&&gy&&gy.at==="mkt"&&gy.own===""?'ok':'FAIL';
-     /* ask, hit */x=mk();v.bac=0;strip(x);window.roll=()=>true;ilWeek();out.askHit=(v.inv||[]).includes(x.e)?'ok':'FAIL';
-     /* ask, miss: the holder asks askUp % more */x=mk();v.bac=0;strip(x);window.roll=()=>false;const p0=x.pr;ilWeek();out.askMiss=I.box.includes(x)&&x.pr===Math.round(p0*(100+BAL.il.askUp)/100)?'ok':'FAIL '+p0+'→'+x.pr}
+     /* ask, hit */x=mk();v.bac=0;v.suc=Math.max(v.suc||0,20);strip(x);window.roll=()=>true;ilWeek();out.askHit=(v.inv||[]).includes(x.e)?'ok':'FAIL';
+     /* ask, miss: the holder asks askUp % more */x=mk();v.bac=0;strip(x);window.roll=()=>false;const p0=x.pr;ilWeek();out.askMiss=I.box.includes(x)&&x.pr===Math.round(p0*(100+BAL.il.askUp)/100)?'ok':'FAIL '+p0+'→'+x.pr;
+     /* RV-E2-52 (law 1): no Sức → no ask (as her greyed nhẹ card); Sức never below 0 */x=mk();v.bac=0;strip(x);v.suc=BAL.il.askSuc-1;const p1=x.pr,s1=v.suc;window.roll=()=>true;ilWeek();out.askNoSuc=I.box.includes(x)&&x.pr===p1&&v.suc===s1?'ok':'FAIL';v.suc=Math.max(v.suc||0,20)}
     catch(e){out.err=String(e)}finally{window.npcWhy=nw0;window.roll=r0;I.box.length=0;I.box.push(...keep)}return out});
-   const ok=f.bac==='ok'&&f.piece==='ok'&&f.askHit==='ok'&&f.askMiss==='ok';console.log(dev,'npc-roads',ok?'OK':'FAIL',JSON.stringify(f));if(!ok)bad++}
+   const ok=f.bac==='ok'&&f.piece==='ok'&&f.askHit==='ok'&&f.askMiss==='ok'&&f.askNoSuc==='ok';console.log(dev,'npc-roads',ok?'OK':'FAIL',JSON.stringify(f));if(!ok)bad++}
   const real=errs.filter(e=>!/Unexpected token '<'/.test(e))/* the test route answers every ctm.test file with index.html (an optional script); not the game */;if(real.length){console.log(dev,'ERRORS',real.slice(0,5));bad++}await ctx.close()}
  await b.close();console.log(bad?'FAIL '+bad:'PASS');process.exit(bad?1:0)})();
