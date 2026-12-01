@@ -115,6 +115,8 @@ function kc3Fire(){const ar=S.kc.ar;if(!ar||S.dead||!kc3On()||Q.some(m=>m.pid===
 const KC3PIC={kc_tt:"mat-uoc",kc_dtq:"bien-ai",kc_muoi:"bac-tien",kc_thd:"tai-nghe",kc_ch:"thu-nha",kc_td:"vu-oan",kc_ke:"am-muu",kc_hon:"khach-den",tm96z:"tu-tinh"};
 function kc3Pic(q,a){try{if(q&&(q.pid==="kc3"||q.kc3a)&&KC3PIC[a]&&evArtCat("cat:"+KC3PIC[a]))q.evId="cat:"+KC3PIC[a]}catch(e){}return q}
 (function(){if(typeof deserQ!=="function")return;const d0=deserQ;deserQ=function(L){const out=d0.apply(this,arguments);try{out.forEach(q=>{if(q&&q.pid==="kc3"&&q.pp)kc3Pic(q,q.pp.a)})}catch(e){}return out}})();
+/* RV-D-18 F1 hand back (jnolock kitNlBack): a home-chapter beat left with no road taken frees its step; kc3Fire offers the hồi again */
+(window.NL_BACK=window.NL_BACK||{}).kc3=pp=>{const ar=S.kc&&S.kc.ar,A=ar&&ar.A;if(A&&A.a===pp.a&&A.cur===pp.b)A.cur=null};
 function kc3Line(o,od0,A,a){const sure=od0>=100,G=t=>t?`<span class="g">${t}</span>`:"",Rd=t=>t?`<span class="r">${t}</span>`:"";const end=o.e?(Array.isArray(o.e)?o.e:[o.e,o.e]):null;
  const eT=k=>{const E=a.E[k];return E?(E.k<0?Rd:G)("kết: "+kc3Fill(E.tag,A)):""};const gain=[fmt(o.w||{}),G(wgDrop(kc3Fill(o.wx||"",A),o.w,o.c)),o.sc>0?`Lợi thế +${o.sc}`:""].filter(Boolean).join(" · ");
  const cost=fmt(o.c||{});const lose=[fmt(o.l||{}),Rd(wgDrop(kc3Fill(o.lx||"",A),o.l,o.c)),end&&end[1]!==end[0]?eT(end[1]):""].filter(Boolean).join(" · ");

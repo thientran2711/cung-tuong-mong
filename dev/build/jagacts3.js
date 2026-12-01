@@ -24,7 +24,7 @@ const P3C={
   /* 2f3 (OD 17/11 ~17:10Z): her price is paid ONLY on success (w), a refusal costs no bạc (l keeps the other consequences + the sent servant's fear) */
   const pr=nv(s,"bribeCost");if((p.bac||0)<pr)return{n:"Cài tai mắt",t:`Không đủ ${pr} bạc để ngỏ lời với ${tmWho(s)}.`,c:{},o:0,w:{},l:{},lock:1};
   return{n:"Cài tai mắt",t:`Ngỏ lời với ${tmWho(s)}; nhận hay không là ở người ấy.`,c:{},o:tmOdds(p,s),w:{bac:-pr},l:{...X.l},
-   x:`thành: ${s.name} làm tai mắt cho ${p===S?"ngươi":p.name}, tốn ${pr} bạc · bại: không mất bạc; người ấy có thể mách chủ, kẻ đi đưa lời sợ liên lụy`,go:()=>tmTake(p,s),fail:()=>tmNo(p,s)}},
+   x:`thành: ${s.name} làm tai mắt cho ${p===S?"ngươi":p.name}, Bạc ${balSg(-pr)} · bại: Danh ${balSg(X.l.danh)}, không mất bạc; người ấy có thể mách chủ, kẻ đi đưa lời sợ liên lụy`/* EV-FACE-NUM-2 (law 3, OD L2678): the price paid on success is a Bạc piece of the Thành row (was «tốn 30 bạc» → the face read «Bạc +»), and the failure's Danh loss (X.l, applied by the roll) is named FIRST on the Bại row (RV-D-16 F1: the kit lv-0 cut keeps the first failure piece) */,go:()=>tmTake(p,s),fail:()=>tmNo(p,s)}},
  anthai:p=>{const X=BAL.ag.par3.anthai;const x="tháng này nguy cơ sảy thai giảm một nửa";
   return ((p.arts&&p.arts.y)||0)>=X.self.y?{n:"Tự bào chế thuốc an thai",t:p===S?"Ngươi tự sắc thuốc, không ai nhúng tay được.":"Tự sắc thuốc an thai.",c:{...X.self.c},o:100,w:{},x,go:()=>{p.anthai=1}}
    :{n:"An thai",t:"Nằm nghỉ, uống thuốc an thai.",c:{...X.buy.c},o:100,w:{...X.buy.w},x,go:()=>{p.anthai=1}}},
@@ -92,7 +92,7 @@ agRunReg("cx3:eyes",v=>p3Run(v,P3C.eyes(v),"eyes"));
 agRunReg("cx3:anthai",v=>v.preg&&!v.fake?p3Run(v,P3C.anthai(v),"anthai"):"");
 agRunReg("cx3:tell",(v,t)=>t&&!S.thDead&&evG(v,t)>0?p3Run(v,P3C.tell(v,t),"tell"):"");
 agRunReg("cx3:treat",v=>illOf(v)?p3Run(v,P3C.treat(v),"treat"):"");
-agRunReg("cx3:restLat",v=>{ap(v,{suc:BAL.restLatSuc});restLatEmo(v);return p3Res("restLat",`${v.name} nghỉ ngơi một lát`)});
+agRunReg("cx3:restLat",v=>{ap(v,{suc:BAL.restLatSuc});restLatEmo(v);/* ITEM-USE (b) law 1: she brews a tea of her own chest, as her card does (jrest iuSpend) */if(typeof iuSpend==="function"&&!v.coop)iuSpend(v,"lat");return p3Res("restLat",`${v.name} nghỉ ngơi một lát`)});
 agRunReg("cx3:charity",v=>{const C=BAL.charity;if(v.charM===S.turn||(v.bac||0)<C.bac)return"";charityFx(v);return p3Res("charity",`${v.name} phát bạc cứu giúp cung nhân nghèo`)});
 agRunReg("cx3:use",v=>{const i=p3UseIx(v);if(i<0)return"";return p3Res("use",String(useItem(v,i)||"").replace(/<[^>]+>/g,"").trim())});
 agRunReg("cx3:ban",v=>{const i=p3BanIx(v);if(i<0)return"";return p3Res("ban",String(ssBan(v,i)||"").trim())});
