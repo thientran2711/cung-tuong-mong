@@ -16,10 +16,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const errs=[];let p=null;/* one fresh game per case: the queue gates drop a repeat visitor card in one game */
  const fresh=async()=>{if(p)await p.close();p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message.slice(0,200)));p.setDefaultTimeout(120000);
   await p.goto(BASE,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof render==='function'&&typeof qWait==='function');await sleep(2500);
-  await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();window.__forceOrigin='thd';SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;quiet=false;Q.length=0;deal();render()});await sleep(3000)};
+  await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();window.__forceOrigin='thd';SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;quiet=false;Q.length=0;deal();render()});await sleep(3000);
+  /* seat 5 (law 11, the LIVE 6854d716 look-family root): the new life's own scene (#klife life-load, the dialog's klifewait) may still be up after
+     the 3 s; the case's card must not be put under it (its showModal is held there, no face wait starts → «noWait»). Wait it out like a player */
+  await p.waitForFunction(()=>!document.getElementById('klife')&&!document.getElementById('modal').classList.contains('klifewait'),null,{timeout:20000,polling:100}).catch(()=>{})};
  const put=(mode,ix)=>p.evaluate(([mode,ix])=>{try{kmReset()}catch(e){}document.querySelectorAll('.kmov').forEach(e=>e.remove());Q.length=0;const M=document.getElementById('modal');M.hidden=true;window.__e68off=1;
    const VV=liveRivals(true).filter(x=>!x.queen);let v=null,m=null;/* the first visitor whose face preload really starts (a card about a person the queue gates skip, or a face already cached, never waits): that wait is the case's precondition */
-   for(let j=ix;j<VV.length&&!m;j++){v=VV[j];window.kitFigOf=()=>'http://hang.local/fig-'+v.id+'-'+Date.now()+'.webp';
+   for(let j=ix;j<VV.length&&!m;j++){v=VV[j];/* seat 5: a visitor already BESIDE her (jplrule plArrFix: «Người bên cạnh», no arrival, no face wait) is shown at once and then gates every later visitor card of this game — never the case's visitor (start positions are random) */if(typeof plWith==='function'&&plWith(v))continue;window.kitFigOf=()=>'http://hang.local/fig-'+v.id+'-'+Date.now()+'.webp';
    const c={t:'Có người đến',who:pv(v),stage:[v],h:`<p>${v.name} đến thăm.</p>`,opts:[{n:'Nhịn',fx:{duc:2},x:'giữ lễ',go:()=>{}}]};
    if(mode==='old')Object.assign(c,{__fcW:1,__dfWait:1});
    Q.length=0;M.hidden=true;Q.unshift(c);window.DQ&&(DQ.user=(DQ.user||0)+1);try{showModal()}finally{window.DQ&&DQ.user--}if(M.hidden&&qWait(c,'fc')===1)m=c;else if(mode==='old'&&!M.hidden&&Q[0]===c)m=c/* seat 3: case 3 needs only HER card in the queue — shown at once (no wait) or after the wait both prove the old-save flags are ignored (was: no visitor waited → no card → FAIL noWait) */}
