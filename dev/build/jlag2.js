@@ -17,7 +17,7 @@
      (their state work stays in the step), but its layout-reading fits wait for the next animation frame (coalesced per key; none while the
      page is hidden; a render() before then flushes them at its end) */
   if(window.__rdefer>0){RA.set(k,fn);if(!raT)raT=requestAnimationFrame(()=>{raT=0;if(!(window.__rdep>0))raFlush()});return}fn()};/* a key queued again keeps its first place in the queue and runs its latest fn */
- const raFlush=()=>{for(let i=0;i<4&&RA.size;i++){const L=[...RA.values()];RA.clear();for(const f of L)try{f()}catch(e){console.error("renderAfter",e)}}};
+ const raFlush=()=>{if(typeof kitPreRow==="function")kitPreRow();if(typeof kitBodyHas==="function")kitBodyHas();/* K-PERF-RECALC #3: the tab-row margins are set before any fit measures */for(let i=0;i<4&&RA.size;i++){const L=[...RA.values()];RA.clear();for(const f of L)try{f()}catch(e){console.error("renderAfter",e)}}};
  setTimeout(()=>{try{
   if(typeof render==="function"){const r0=render;let d=0;render=function(){d++;window.__rdep=d;try{return r0.apply(this,arguments)}finally{d--;window.__rdep=d;if(!d){raFlush();window.__rendN++}}};window.render=render}
   if(typeof kaNorm1==="function"){const n0=kaNorm1;const SIG=new WeakMap();
