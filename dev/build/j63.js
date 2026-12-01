@@ -79,6 +79,7 @@ function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/k
   if(l==="why"){add("why",h,"r");continue}
   if(/^\(.*\)$/.test(p)){add("note",h,"n");continue}
   if(KA_TIME.test(p)){add("ton",p.replace(/^[●○]+\s*/,""),"t");continue}
+  if(l==="kèm"&&window.KIT_HINT_ROAD&&KIT_HINT_ROAD.test(p)){add("kem",h,neu?"n":"r",kb);continue}/* K-HINT-ROAD-NGHI (jk2b KIT_HINT_ROAD): every half of a plot road stays in its Kèm row — never a green Được / a Bại item by its odds word («ra tay ngay chỉ Có cơ …») */
   if(KA_RISK.test(p)&&!(l==="hỏng"&&!cont)){add("kem",h,"r",l==="thành"?"t":l==="kèm"?kb:"b");continue}
   if(l==="tốn"&&(!cont||/^[\p{L}][\p{L} ]{0,20}\s[-−]?\d+$/u.test(p))){if(neu)add("ton",h,"n");else if(c==="g")add("ton",h,/\d/.test(p)?"r":"n");/* KK56 (E-GAIN3b #1, law 3): a piece written under «tốn:» is ALWAYS a cost («Chứng cứ 1 (tội …)» paid, never a green «Được») */else if(/\d/.test(p))add("ton",h,"r");/* K-TIER-ROWS (LIVE: every card door P5–P14 read «Thành: Đức +, Bạc +»): a price read back from a kit Tốn row has NO minus («tốn: 2 khắc, Đức 4, Bạc 19», jdf doorLineOf) — the «tốn:» label is the sign; it went to Kèm and the hint called it a gain */else add("kem",h,"r","b");continue}
   if(l==="ngay"&&!cont){if(neu)add("note",h,"n");else if(c==="r")add("ton",h,"r");else add("duoc",h,"g","a");continue}
