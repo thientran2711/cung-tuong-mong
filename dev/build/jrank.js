@@ -27,8 +27,14 @@ async function rkReq(m,path,body){const c=typeof AbortController==="function"?ne
  try{const r=await fetch(rkUrl()+path,{method:m,headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined,signal:c?c.signal:undefined,cache:"no-store",credentials:"omit"});
   let j=null;try{j=await r.json()}catch(e){}return{st:r.status,j:j||{}}}catch(e){return{st:0,j:{}}}finally{if(t)clearTimeout(t)}}
 let RK_HELLO=0;
-async function rkHello(force){const d=rkIdGet();if(!force&&d.pn&&Date.now()-(d.hat||0)<6*3600000)return d;if(RK_HELLO)return d;RK_HELLO=1;
- try{const r=await rkReq("POST","/hello",{gid:d.gid});if(r.st===200&&r.j.me)return rkIdSet({pid:r.j.me.pid,pn:r.j.me.pn,hat:Date.now()})}finally{RK_HELLO=0}return d}
+/* f-pfig (first-load console 429 on /hello): the Worker allows BAL-free LIMITS.helloIpDay (400) hellos per address per day; a refused hello (429) or a sick Worker (5xx) used to be asked again at
+   EVERY open and every «online» event, each one another red 429 in the console and a wasted request. Now a refused answer is remembered in the id record (hbt = when, hws = how long): 429 → 6 h, 5xx → 10 min;
+   no line (st 0) is not held (nothing was sent). A forced hello (the player changing her name) ignores the hold. */
+const RK_HOLD={429:6*3600000,5:10*60000};
+function rkHeld(d){const w=d.hbt?Date.now()-d.hbt:1e12;return w>=0&&w<(d.hws||0)}
+async function rkHello(force){const d=rkIdGet();if(!force&&d.pn&&Date.now()-(d.hat||0)<6*3600000)return d;if(!force&&rkHeld(d))return d;if(RK_HELLO)return d;RK_HELLO=1;
+ try{const r=await rkReq("POST","/hello",{gid:d.gid});if(r.st===200&&r.j.me)return rkIdSet({pid:r.j.me.pid,pn:r.j.me.pn,hat:Date.now(),hbt:0,hws:0});
+  const hw=r.st===429?RK_HOLD[429]:r.st>=500?RK_HOLD[5]:0;if(hw)rkIdSet({hbt:Date.now(),hws:hw})}finally{RK_HELLO=0}return d}
 /* ---------- the life being played ---------- */
 function rkSrvNever(){return !!(S&&S.srv&&!S.srv.risen)}
 function rkTrack(){if(!S||S.dead)return;const k=S.rk=S.rk||{t:[],mr:-1,sr:-1,k:(S.kids||[]).length,a0:S.age-((S.year||1)-1)};const y=(S.year||1)-1,m=S.month||1;
@@ -211,7 +217,7 @@ async function rkRestore(){const inp=document.getElementById("krk-rin");if(!inp)
 function rkClose(){const ov=document.getElementById("krkov");if(!ov)return;try{ov.__off&&ov.__off();removeEventListener("keydown",ov.__key)}catch(e){}ov.remove()}
 async function rkSaveName(){const inp=document.getElementById("krk-in");if(!inp)return;const v=inp.value.replace(/\s+/g," ").trim();
  if(!v){rkMsgSet("Xin viết tên hiệu.");return}rkMsgSet("Đang ghi tên.");
- await rkHello();const r=await rkReq("POST","/name",{gid:rkIdGet().gid,name:v});
+ await rkHello(true);/* f-pfig: a name the player types is a player act: it ignores the hello hold */const r=await rkReq("POST","/name",{gid:rkIdGet().gid,name:v});
  if(r.st===200&&r.j.ok){rkIdSet({pid:r.j.me.pid,pn:r.j.me.pn});try{kitModalClose()}catch(x){}RK.msg="";RK.data={};rkPaint();rkLoad(RK.tab,true);return}
  rkMsgSet(r.st===0?"Mạng đứt, chưa đổi được tên.":(r.j.why||"Chưa đổi được tên."))}
 window.rkOpen=rkOpen;window.rkClose=rkClose;window.rkFlush=rkFlush;

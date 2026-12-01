@@ -1082,12 +1082,13 @@ BAL.pgRisk={freeKhac:6,khac:.25,rain:1,freeSuc:40,work:.05,lowSuc2:3,lowSuc2At:5
 /* review/suc-khoe-fix (F4, ONE CORE OD:L1267): THE BLOOD TEST (trích huyết nghiệm thân) — one block read by jroute (her child, her demand on an NPC's
    child, an NPC mother's child) AND jkh (a rival's demand after a 'lệch sổ' birth). Before this, jkh held a copy of jroute's numbers.
    alumTc / alumP: a guilty mother slips alum in (Tâm cơ ≥ alumTc, else alumP %) → the blood mixes.  oilTc / oilP: an accuser drops oil
-   (Hiểm / Tâm trait or Tâm cơ ≥ oilTc, then oilP %) → the blood never mixes.  frameAff / frameOil: an NPC who hates the mother below frameAff
-   thiện cảm frames her child (oil frameOil %).  die: % the condemned mother is put to death (else lãnh cung).  Backlash when the blood mixes,
+   (Hiểm / Tâm trait or Tâm cơ ≥ oilTc, then oilP %) → the blood never mixes.  foe (E2-BLOOD-PARITY, law 1): the foe-forced test,
+   ONE gate for her child and every NPC mother's child (jroute rtNgFoe): child age ≥ foe.age, accuser = a rival with trait foe.rx AND danger band ≥ foe.band
+   toward the mother, «accuse» motive gate; odds BAL.route.ngAuto, oil on an innocent child BAL.route.frameOil.  die: % the condemned mother is put to death (else lãnh cung).  Backlash when the blood mixes,
    the same for her and every NPC accuser: accSung / accDanh, oán accOan, punish level accPun.  needEv: chứng cứ she needs to demand the test
    on a rival's child (her card; the 'lệch sổ' road uses BAL.preT.accEv, the same bar as NPC accusers).  seeMat / oilMat: Tai mắt she needs
    to hear of an NPC test / to learn the bowl was oiled. */
-BAL.ngh={alumTc:55,oilTc:60,accOan:40,accPun:1,needEv:2,seeMat:2,oilMat:4};
+BAL.ngh={alumTc:55,oilTc:60,accOan:40,accPun:1,needEv:2,seeMat:2,oilMat:4,foe:{age:2,rx:"Xảo quyệt",band:2}};
 /* NPC AGENT LOOP (jagent, Foreman C AG1 + AG1b; owner OD:L1386 "every NPC plays the game like a player"; design dev/handover/reports/npc-agent.md §3).
    ONE CORE: every number of jagent.js. The deeds' own costs / odds / gains stay in BAL.tw (jtwoway) and j75 (npcEffortKind); here only the
    agent's WHEN and WHY: what each person needs, how much a deed is worth to her, and what she may do when she sees someone act.
