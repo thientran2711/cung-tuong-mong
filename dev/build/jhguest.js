@@ -38,6 +38,13 @@
       the refusal is taken off her own card too; only when no other open answer is left it stays, with a real cost (BAL.hg.must.rude, bất kính).
       Law 1: a host cannot cáo bệnh the Hoàng hậu either (j21 visitPal: a hating host receives her coldly, no tea; jagday agShNpc: NPC↔NPC).
    9. TEA at the TAP (no phantom tea); the chest count reads the whole chest (jstack invCount: live + stacked), a stacked tea is brought out to pour.
+   r4 (RV-E2-42 FAIL 1–2, E2-HOME-GUEST-4):
+  10. ONE VISIT = ONE CARD for EVERY road (law 11): her own card = any card that brings her into HER palace, read from ONE source list (HG_ROADS,
+      table at hgRoads): the visit-family cards (portrait + evcKind «visit») AND every card j95b seats her with (j95bPlaceCard «home»: e68 E95B
+      gossipTea / clanFather / autumnMoon / lotusSeason / kindVisit …, P95B, the lexicon on the words) — the same function j95b binds from.
+      An own card closed without an answer = received (never a 2nd card for the same visit).
+  11. SHOWN = APPLIED (law 3): the hg card's set is rebuilt before every draw (hgDedupe → hgOpts) from her chest at that moment; the Vừa tap pours
+      exactly the tea its face named (hgTeaUseK), or — gone since the draw — the honest plain «Tiếp chuyện» line.
    Co-op: off (j95on is off in co-op). Old saves: S.hg is lazy. ============================================================================== */
 const HG={busy:0,memo:null,chip:""};
 function hgB(){return typeof BAL==="object"&&BAL.hg&&BAL.hg.on?BAL.hg:null}
@@ -54,23 +61,43 @@ function hgAfter(v,kh){const z=hgZ();z.st[v.id]="in";hgPut(v,kh,kh,"visit","ng�
  if(L&&kh<3){z.ling[v.id]=L;hgPut(v,kh+1,kh+1,"stay",L);hgLeave(v,kh+2,"cáo từ về cung")}else hgLeave(v,kh+1,"tiếp chuyện xong, cáo từ");return L}
 function hgIsGuest(v){try{if(!v||!S.hg||S.hg.key!==j95key())return false;const st=S.hg.st[v.id];if(st!=="in")return false;const row=S.roster.P["v"+v.id];return !!(row&&row[j95kh()]&&row[j95kh()][0]==="home")}catch(e){return false}}
 function hgGuests(){if(!hgOn())return[];return liveRivals(true).filter(v=>v!==S&&!sameHouse(S,v)&&hgIsGuest(v))}
-/* 8. her OWN visit card in the queue: a visit-family card (jevc evcKind) with her kit portrait (pv(v).w = ["r",id]) — the hg card is never one */
-function hgCardOf(m,v){try{if(!m||m.__hg!=null||!m.who||!v)return false;if(m.__hgV!=null)return m.__hgV===v.id/* tagged on first sight: a draw may retitle the card */;const w=m.who;if(!(w===v||w.ref===v||(Array.isArray(w.w)&&w.w[0]==="r"&&w.w[1]===v.id)))return false;
- const ok=typeof evcKind==="function"?evcKind(m)==="visit":/^(Có người đến|Có người tìm đến)/.test(String(m.t||""));if(ok)m.__hgV=v.id;return ok}catch(e){return false}}
+/* 8 + r4. her OWN card in the queue = ANY card that brings her into HER palace (law 11, RV-E2-42 1). THE SOURCE LIST: every road that writes a
+   consort row "home" (target "me") in the day record, and the card that announces it. hgCardOf reads only this list (hgRoads).
+   road                          | writer (file:fn)                                   | her announcement
+   weekly visit / provoke        | j95 plan (j95it «visit» / «provoke»)                | the gate's «Có khách tới thăm» (no card of her own)
+   invited / placed at her palace| j95 placeWhere (S.where = "home": jptime invite)    | the gate's «Có khách tới thăm»
+   a turn-report line («X … ở cung ngươi») | j95b j95bPutPast (rivalsTurn / rivalsBuoi / npcMonthly) | the gate's «Có khách tới thăm» (a report line, no card)
+   approach «người tìm đến»      | j95 approachOne wrap + j24 AP_MK (__ap95)           | ROAD "visit": j24 «Có người đến» (jevc evcKind «visit», her kit portrait)
+   meeting on the stage          | jgreet gmCard (AG-MEET)                             | ROAD "visit": «Có người đến» (evcKind «visit», portrait)
+   a deed she comes to do to her | jagent / jagday ag_* rows (pl "home", t "me")       | ROAD "visit": jagent agSeekCard «Có người tìm đến» (evcKind «visit», portrait; agWatch from the gate)
+   an event that seats her here  | j95b j95bPresent → j95bPut (src = the card's pid)   | ROAD "bind": THAT card — e68 E95B rows with at "home" (gossipTea «Chuyện trong cung», clanFather «Tin triều đình»,
+                                 |   e68 table / P95B table / lexicon on the words     |   autumnMoon / lotusSeason «Thời tiết», kindVisit, proudVisit, slyVisit, borrowDress, newGirlAdvice, doubtVisit …),
+                                 |                                                     |   P95B «at» cards, and any card whose words place her at her palace (j95b lexicon) — read from j95bPlaceCard, the ONE
+                                 |                                                     |   function j95b binds from, so the card that binds her is always the card that announces her
+   Hoàng thượng / Thái hậu / servants: not consorts — HT-SEEKS cards / the «Thái hậu giá lâm» notice / hgOthers (6). */
+const HG_ROADS=[
+ {k:"visit",ids:m=>{const w=m.who;if(!w)return[];const id=Array.isArray(w.w)&&w.w[0]==="r"?w.w[1]:w.ref&&w.ref.id!=null?w.ref.id:w.id!=null&&w.rel!=null?w.id:null;if(id==null)return[];
+   const ok=typeof evcKind==="function"?evcKind(m)==="visit":/^(Có người đến|Có người tìm đến)/.test(String(m.t||""));return ok?[id]:[]}},
+ {k:"bind",ids:m=>{if(typeof j95bPlaceCard!=="function")return[];const P=j95bPlaceCard(m);return((P&&P.L)||[]).filter(x=>x&&x.k==="home"&&/^v\d+$/.test(x.id)).map(x=>+x.id.slice(1))}}];
+/* the consorts a card brings to her palace, tagged on first sight (a draw may retitle «Có người tìm đến» → «Người bên cạnh») */
+function hgRoads(m){if(!m||m.__hg!=null)return[];if(Array.isArray(m.__hgVs))return m.__hgVs;const L=[];for(const R of HG_ROADS){try{for(const id of R.ids(m))if(id!=null&&!L.includes(+id))L.push(+id)}catch(e){}}
+ m.__hgVs=L;return L}
+function hgCardOf(m,v){try{return !!(m&&v&&m.__hg==null&&hgRoads(m).includes(v.id))}catch(e){return false}}
 function hgQHas(v){try{return Q.find(m=>hgCardOf(m,v))||null}catch(e){return null}}
 /* an answer that sends her away (agShOpts r:"dec" «Không tiếp», j24 «Đuổi về», «Cáo bệnh …») */
 function hgDecOpt(o){try{return !!o&&(o.r==="dec"||/^(Không tiếp|Đuổi về|Cáo bệnh)/.test(String(o.n||"").replace(/<[^>]+>/g,"").replace(/^(Nhẹ|Vừa|Nặng) · /,"")))}catch(e){return false}}
 function hgOpen(o){try{return !!o&&!o.off&&!(typeof o.lk==="function"&&o.lk())}catch(e){return true}}
 /* the card is the announcement: wrap its answers once (a card rebuilt from data is wrapped again at the next check) */
-function hgOwnWrap(m,v,kh){if(!m||m.__hgW)return;m.__hgW=1;const z=hgZ();z.st[v.id]="own";z.own=z.own||{};if(z.own[v.id]==null)z.own[v.id]=kh;const k0=z.own[v.id];
+function hgOwnWrap(m,v,kh){if(!m||!v)return;m.__hgW=m.__hgW||{};if(m.__hgW[v.id])return;m.__hgW[v.id]=1;const z=hgZ();z.st[v.id]="own";z.own=z.own||{};if(z.own[v.id]==null)z.own[v.id]=kh;const k0=z.own[v.id];
  if(!z.why[v.id]){try{const r=S.roster.P["v"+v.id][kh];z.why[v.id]={act:r&&r[1],why:r&&r[3]}}catch(e){z.why[v.id]={}}}
- const run=(g,self,a)=>{HG.busy=1;try{return g?g.apply(self,a):undefined}finally{HG.busy=0}};
+ const run=(g,self,a)=>{HG.busy=1;try{return g?g.apply(self,a):undefined}finally{HG.busy=0}};const dn=m.__hgDn=m.__hgDn||{};
  if(Array.isArray(m.opts)&&m.opts.length){const must=hgMust(v);
   if(must&&m.opts.some(hgDecOpt)){const keep=m.opts.filter(o=>!hgDecOpt(o));
    if(keep.some(hgOpen)){m.opts=keep;m.h=String(m.h||"")+`<p>Không thể từ chối: ${must}.</p>`;try{const M=$("modal");if(M&&!M.hidden&&M.__m===m)setTimeout(()=>{try{if(Q[0]===m)showModal()}catch(e){}},0)}catch(e){}}
    else{const R=(hgB().must&&hgB().must.rude)||{danh:0};for(const o of m.opts)if(hgDecOpt(o)){o.fx=Object.assign({},o.fx||{},{danh:((o.fx&&o.fx.danh)||0)-R.danh});o.x=`${o.x?o.x+" · ":""}kèm: bất kính (${must}), Danh -${R.danh}`}}}
-  for(const o of m.opts){const g=o.go,dec=hgDecOpt(o);o.go=function(){const r=run(g,this,arguments);try{hgOwnDone(v,dec?"out":"in",k0)}catch(e){console.error("jhguest own",e)}return r}}}
- else{const c=m.onClose;m.onClose=function(){const r=run(c,this,arguments);try{hgOwnDone(v,"in",k0)}catch(e){console.error("jhguest own",e)}return r}}}
+  for(const o of m.opts){const g=o.go,dec=hgDecOpt(o);o.go=function(){const r=run(g,this,arguments);try{if(!dn[v.id]){dn[v.id]=1;hgOwnDone(v,dec?"out":"in",k0)}}catch(e){console.error("jhguest own",e)}return r}}}
+ /* r4: closed without an answer (the kit ✕ / a card with no options): she came and was told of — received, never a second card for the same visit */
+ const c=m.onClose;m.onClose=function(){const r=run(c,this,arguments);try{if(!dn[v.id]){dn[v.id]=1;hgOwnDone(v,"in",k0)}}catch(e){console.error("jhguest own",e)}return r}}
 /* her answer on her own card: gone, or received (the talk took this khắc → she takes her leave now, unless her own reason keeps her) */
 function hgOwnDone(v,how,kh){const z=hgZ();if(z.own)delete z.own[v.id];const now=j95kh();
  if(how==="out"){z.st[v.id]="out";hgLeave(v,now,"không được tiếp, quay về");try{log(`${v.name} quay về cung mình.`)}catch(e){}}
@@ -79,11 +106,14 @@ function hgOwnDone(v,how,kh){const z=hgZ();if(z.own)delete z.own[v.id];const now
  else{const L=hgAfter(v,now);try{log(L?`${v.name} nói xong chưa về ngay: ${L} thêm một khắc.`:`${v.name} ngồi lại khắc này rồi cáo từ.`)}catch(e){}}
  hgResync()}
 /* before every modal draw (any order of pushes): an hg card whose visitor has her own card is dropped; every own card of a visitor at her palace is wrapped */
-function hgDedupe(){if(HG.busy||!hgOn()||!Array.isArray(Q)||!Q.length)return;for(const m of Q)if(m&&m.__hgV==null&&m.__hg==null&&m.who&&Array.isArray(m.who.w)&&m.who.w[0]==="r")hgCardOf(m,RV(m.who.w[1]))/* tag before any draw retitles it */;
+function hgDedupe(){if(HG.busy||!hgOn()||!Array.isArray(Q)||!Q.length)return;for(const m of Q)hgRoads(m)/* tag before any draw retitles it */;
+ {const sn={};for(const m of Q.slice()){if(!m||m.__hg==null)continue;if(sn[m.__hg])Q.splice(Q.indexOf(m),1);else sn[m.__hg]=1}}
+ /* r4 (RV-E2-42 2, law 3): the hg card's face is built NOW from her chest at this moment (the tap reads the same: shown = applied) */
+ for(const m of Q){if(!m||m.__hg==null)continue;const v=RV(m.__hg);if(v&&v.alive)try{m.opts=hgOpts(v)}catch(e){console.error("jhguest face",e)}}
  if(S.place!=="home")return;const z=hgZ(),kh=j95kh(),R=S.roster;
  for(const m of Q.slice()){if(!m||m.__hg==null)continue;const v=RV(m.__hg);const o=v&&hgQHas(v);if(!o)continue;Q.splice(Q.indexOf(m),1);hgOwnWrap(o,v,kh)}
- for(const m of Q){if(!m||m.__hg!=null||m.__hgW||!m.who||!Array.isArray(m.who.w)||m.who.w[0]!=="r")continue;const v=RV(m.who.w[1]);if(!v||v===S||!v.alive||sameHouse(S,v)||!hgCardOf(m,v))continue;
-  const st=z.st[v.id];if(st==="in")continue;const row=R.P["v"+v.id];if(st==null&&!(row&&row[kh]&&row[kh][0]==="home"))continue;hgOwnWrap(m,v,kh)}}
+ for(const m of Q){if(!m||m.__hg!=null)continue;for(const id of hgRoads(m)){const v=RV(id);if(!v||v===S||!v.alive||sameHouse(S,v)||(m.__hgW&&m.__hgW[id]))continue;
+  const st=z.st[v.id];if(st==="in")continue;const row=R.P["v"+v.id];if(st==null&&!(row&&row[kh]&&row[kh][0]==="home"))continue;hgOwnWrap(m,v,kh)}}}
 function hgWhyTxt(v){const w=hgZ().why[v.id]||{},P=k61Cap(grPron(v));if(w.act==="provoke")return`${P} mặt mày không vui, e là tới để gây sự.`;
  const y=String(w.why||"");if(!y||/được mời|sang thăm|đổi chỗ/.test(y))return`${P} sang thăm hỏi.`;return`${P} tới vì ${y}.`}
 /* the real thiện cảm change (her → me), through the nết engine (law 3: the result prints what really changed) */
@@ -108,13 +138,16 @@ function hgTeaHost(v){if(!hgB()||!v||v===S||!v.alive||!S||S.dead||popIdx==null)r
 function hgIsQueen(g){try{return g===S?(S.rank|0)>=7:!!(g&&g.queen)}catch(e){return false}}
 function hgMustOf(g,why){const M=(hgB()&&hgB().must)||{};try{if(M.queen&&hgIsQueen(g))return"Hoàng hậu là chủ lục cung";if(M.re&&why&&new RegExp(M.re).test(String(why)))return"tới theo lệnh trên"}catch(e){}return""}
 function hgMust(v){let w={};try{w=hgZ().why[v.id]||{}}catch(e){}return hgMustOf(v,w.why)}
-function hgCard(v){const B=hgB(),z=hgZ(),nm=v.name;let d=B.decl;try{d=Math.max(1,Math.round(B.decl*nv(v,"hgDecl")))}catch(e){}
- const fo=B.fact,kh0=()=>j95kh();try{visitSeen(v)}catch(e){}const must=hgMust(v);const tk=hgTeaK(S),tv=tk?hgTeaVal(tk):B.recv;
+/* r4 (RV-E2-42 2, law 3): the ONE set, built from her chest NOW — at the queue AND again before every draw (hgDedupe): the Vừa face names the tea
+   the tap pours (hgTeaUseK spends exactly that tea; gone since the draw → the honest plain «Tiếp chuyện» line) */
+function hgTeaUseK(p,k){if(!k||hgTeaK(p)!==k)return null;return hgTeaUse(p)}
+function hgOpts(v){const B=hgB(),z=hgZ(),nm=v.name;let d=B.decl;try{d=Math.max(1,Math.round(B.decl*nv(v,"hgDecl")))}catch(e){}
+ const fo=B.fact,kh0=()=>j95kh();const must=hgMust(v);const tk=hgTeaK(S),tv=tk?hgTeaVal(tk):B.recv;
  const opts=[];
  if(!must)opts.push({n:"Nhẹ · Cáo bệnh, không tiếp",fx:{},x:`thành: ${nm} quay về cung mình · kèm: ${hgPv(v,-d)}`,go:()=>{z.st[v.id]="out";const r=hgRel(v,-d);hgLeave(v,kh0(),"bị cáo bệnh không tiếp, quay về");hgResync();
     log(`Ngươi sai người ra thưa là đang cáo bệnh. ${nm} không được tiếp, quay về cung mình. Thiện cảm ${hgSg(r)}.`)}});
  opts.push(tk?{n:"Vừa · Mời trà, tiếp chuyện",fx:{},x:`tốn: ${hgTeaNm(tk)} trong rương · thành: ${nm} vào ngồi uống trà, ${hgPv(v,tv)} · kèm: khách ở trong phòng, việc ngươi làm lúc ấy có thể bị trông thấy; hết khắc này thì cáo từ`,
-   go:()=>{const k=hgTeaUse(S)/* decided at the TAP (RV-E2-34 2): a tea poured for another guest is gone */;if(!k){const r=hgRel(v,B.recv);const L=hgAfter(v,kh0());hgResync();
+   go:()=>{const k=hgTeaUseK(S,tk)/* the tea the face named (rebuilt at the draw); gone since → nothing spent, the honest line */;if(!k){const r=hgRel(v,B.recv);const L=hgAfter(v,kh0());hgResync();
      log(`Ngươi định pha trà mời ${nm}, nhưng trà trong rương đã dùng hết, đành mời vào tiếp chuyện suông. Thiện cảm ${hgSg(r)}. ${L?`Nàng nói xong chưa về ngay: ${L} thêm một khắc.`:"Hết khắc này nàng sẽ cáo từ."}`);return}
     const n=hgTeaVal(k);const r=hgRel(v,n);const L=hgAfter(v,kh0());hgResync();
     log(`Ngươi pha ${hgTeaNm(k).replace(/^1 \S+ /,"")} mời ${nm} vào tiếp chuyện (dùng hết ${hgTeaNm(k)}, rương còn ${hgTeaLeft(S)} món trà). Thiện cảm ${hgSg(r)}. ${L?`Nàng nói xong chưa về ngay: ${L} thêm một khắc.`:"Hết khắc này nàng sẽ cáo từ."}`)}}
@@ -124,8 +157,14 @@ function hgCard(v){const B=hgB(),z=hgZ(),nm=v.name;let d=B.decl;try{d=Math.max(1
    go:()=>{z.st[v.id]="in";hgPut(v,kh0(),3,"visit","ở lại dùng bữa");const r=hgRel(v,B.feastRel);try{if(can(B.feastKh))spend(B.feastKh)}catch(e){}let got="";
     if(roll(fo)){try{const F=(j78facts(v)||[]).filter(f=>f&&f.txt).sort((a,b)=>(b.pri||0)-(a.pri||0));const f=F[0];if(f){try{if(f.go)f.go()}catch(e){}got=String(f.txt).replace(/<[^>]+>/g,"")}}catch(e){}}
     hgResync();log(`Ngươi giữ ${nm} lại dùng bữa. Thiện cảm ${hgSg(r)}. ${got?`Rượu vào lời ra: ${got}`:"Nàng giữ miệng kín, không moi được gì."} Nàng ở lại suốt buổi.`)}});
+ return opts}
+function hgCard(v){const nm=v.name;try{visitSeen(v)}catch(e){}const must=hgMust(v);const opts=hgOpts(v);
  let arr="";try{arr=visitArrive(v)}catch(e){}
  return{ev:1,__hg:v.id,t:"Có khách tới thăm",who:pv(v),h:`<p>${arr||`${nm} tới cửa cung ngươi.`}</p><p>${hgWhyTxt(v)}</p>${must?`<p>Không thể cáo bệnh từ chối: ${must}.</p>`:""}`,opts}}
+/* r4: her announcement waiting elsewhere (jspread SP13.L / j68 EVHOLD / jevc EVCW) is brought back, never doubled */
+function hgTakeWaiting(v){try{if(typeof SP13==="object"&&Array.isArray(SP13.L)){const i=SP13.L.findIndex(x=>x&&x.m&&x.m.__hg===v.id);if(i>=0)return SP13.L.splice(i,1)[0].m}}catch(e){}
+ try{if(typeof EVHOLD!=="undefined"&&Array.isArray(EVHOLD)){const i=EVHOLD.findIndex(x=>x&&x.m&&x.m.__hg===v.id);if(i>=0)return EVHOLD.splice(i,1)[0].m}}catch(e){}
+ try{if(typeof EVCW!=="undefined"&&Array.isArray(EVCW)){const i=EVCW.findIndex(x=>x&&x.m&&x.m.__hg===v.id);if(i>=0)return EVCW.splice(i,1)[0].m}}catch(e){}return null}
 function hgResync(){if(HG.busy)return;try{j95sync()}catch(e){}try{hgChip()}catch(e){}}
 /* the gate: returns true when it changed the record */
 function hgScan(){if(!hgOn())return false;const z=hgZ(),R=S.roster,kh=j95kh();let ch=false,card=false;
@@ -134,7 +173,7 @@ function hgScan(){if(!hgOn())return false;const z=hgZ(),R=S.roster,kh=j95kh();le
   if(st==="out"){const m=hgQHas(v);if(m){hgOwnWrap(m,v,kh);continue}hgLeave(v,kh,"đã về cung mình");ch=true;continue}
   if(st==="own"){const m=hgQHas(v);if(m){hgOwnWrap(m,v,kh);continue}delete z.st[v.id]/* her card went without an answer: the gate below tells her again */}
   /* at the door: her card is waiting (it is the one way in); a card lost from the queue is told again */
-  if(st==="door"){const m=hgQHas(v);if(m){const i=Q.findIndex(x=>x&&x.__hg===v.id);if(i>=0)Q.splice(i,1);hgOwnWrap(m,v,kh);continue}hgLeave(v,kh,"đứng chờ ngoài cửa");ch=true;if(!Q.some(m=>m&&m.__hg===v.id)){try{Q.push(hgCard(v));card=true}catch(e){z.st[v.id]="out"}}continue}
+  if(st==="door"){const m=hgQHas(v);if(m){const i=Q.findIndex(x=>x&&x.__hg===v.id);if(i>=0)Q.splice(i,1);hgOwnWrap(m,v,kh);continue}hgLeave(v,kh,"đứng chờ ngoài cửa");ch=true;if(!Q.some(m=>m&&m.__hg===v.id)){const w=hgTakeWaiting(v);try{Q.push(w||hgCard(v));card=true}catch(e){z.st[v.id]="out"}}continue}
   z.why[v.id]={act:row[kh][1],why:row[kh][3]};
   if(S.place!=="home"){z.st[v.id]="out";hgLeave(v,kh,"sang thăm, gặp lúc chủ cung đi vắng, quay về");ch=true;try{log(`${v.name} sang thăm cung ngươi, gặp lúc ngươi đi vắng, đành quay về.`)}catch(e){}continue}
   {const m=hgQHas(v);if(m){hgOwnWrap(m,v,kh);continue}}
@@ -204,6 +243,9 @@ function hgSeeTxt(k){if(!hgB()||!hgB().wit||!S||S.dead||!hgSecret(k))return"";le
  if(typeof runAct==="function"){const r0=runAct;runAct=function(a,t,k){const r=r0.apply(this,arguments);try{if(a===S&&HG_SPY.includes(k)&&hgB()&&hgB().wit){const B=hgB();
     for(const v of hgGuests()){if(v===t)continue;if(roll(hgWitO(S,"v"+v.id))){rumA(v,S,B.rum);const d=hgRel(v,-B.spyRel);log(`${v.name} đang ngồi đó, nghe được ngươi sai người đi dò la. Thiện cảm ${hgSg(d)}; chuyện này rồi sẽ lan ra.`)}
      else log(`${v.name} ngồi đó nhưng không nghe ra ngươi sai người đi dò la.`)}}}catch(e){console.error("jhguest spy",e)}return r}}
+ /* r4: the visitor stands at her door NOW (law 6b): her announcement (the hg card, or her own card once wrapped) is never moved to a later buổi by the
+    jspread cap — moved, the gate told her again and the old card came back later in the same buổi (two cards for one visit, natural robot r4) */
+ if(typeof sp13Movable==="function"){const mv0=sp13Movable;sp13Movable=function(m){try{if(m&&(m.__hg!=null||m.__hgW))return false}catch(e){}return mv0.apply(this,arguments)}}
  /* 8. one visit = one card: checked before every modal draw (jhguest loads last: this runs before every other showModal wrapper) */
  if(typeof showModal==="function"){const sm0=showModal;showModal=function(){try{hgDedupe()}catch(e){console.error("jhguest dedupe",e)}return sm0.apply(this,arguments)};window.showModal=showModal}
  /* law 1 (OD 30/11 ~18:50Z «same for NPCs»): a consort who RECEIVES her at her own palace pours from her own chest (once a buổi) */
