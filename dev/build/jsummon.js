@@ -61,7 +61,7 @@ function smLate(o){ptOrdDrop(o);smUnq(o);let d=null;try{d=o.pid==="err"?(smErrCa
    for(const o of S.ordQ.slice()){if(!S.ordQ.includes(o))continue;
     if(now>=o.due&&o.smSeen){smLate(o);continue}
     if(!o.smSeen){o.smSeen=1;/* an order that came and reached its deadline inside one act (a «Sang buổi» jump): she sees it once first — the deadline moves to the next khắc */
-     if(now>=o.due){o.due=now+1;SM.stat.moved++;try{ptOrdNote(o)}catch(e){}}
+     if(now>=o.due){o.due=now+BAL.ptime.seeK/* law 4: one BAL value */;SM.stat.moved++;try{ptOrdNote(o)}catch(e){}}
      if(smShow(o))SM.stat.shown++;else smGone(o)}}}}catch(e){console.error("jsummon tick",e)}
   return t0.apply(this,arguments)}})();
 /* the notice's own «Nghe lệnh / Xem lời nhờ» (jptime ptOrdOpen) answers it: the once-card still waiting leaves; a card that cannot be built says why */
