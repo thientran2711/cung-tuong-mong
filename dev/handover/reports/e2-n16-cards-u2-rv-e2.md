@@ -97,7 +97,8 @@ Kim bạc rarity (so item 2 does not make a new common card, law 11 with item 4)
 | card-acts-taps.js / card-acts-u2-taps.js REAL TAPS | 0 FAIL / 0 FAIL |
 | NEW card-acts-u2r4-taps.js REAL TAPS Fold 755x1000 + iPad 1180x820 (#17 face + tap, #18 open tap + locked, #19 Bại) | 0 FAIL ×3 · old build: crashes (no cv2Mc) = FAIL |
 | kit-std-scan | FAIL 16 (2 rules) = LIVE |
-| quickcheck --runs 5 (alone) | see line below |
+| quickcheck.js --runs 5 ALONE (0755d60e vs LIVE 63dbf936) | **PASS**: open 2185 ms 0 errors · old save (LIVE sổ 3) loads + plays a buổi · perf medians new/live render 198/227, tab 380/361, buổi 1533/1712, tasks>200 ms 22/23 |
+| quickcheck.sh core gates (same run, stopped at my 30-min background limit inside 96-noise-hygiene) | all hooks reached ran; only red = **92b look-family FAIL 1** = known LIVE flake (brief list); 90-button-crawl 583 s (known LIVE slowness); 95 next-dead, 94 softlock, 96 kit-std-scan done without FAIL |
 
 Shots (scratch only, /home/user/wt/u2fix-shots, looked at; none in git / CDN): Fold + iPad Hành sự with #17 (Thành «biết tên hoàng tử trong mật chỉ · Tâm cơ + · mẹ hoàng tử ấy thiện cảm ++», Bại «giáng hay cấm túc 2 tháng · lòng buồn tủi»), #19 (Bại 4 lines incl. giáng vị / cấm túc / lãnh cung / liên lụy), #18 open (khả năng thấp → khả năng vừa) and locked (✗ Cần: tuần này thẻ bài có thể được lật); result card after the #17 tap «Tâm cơ +1 · Hậu cung: thiện cảm +9 (1 người)». Kit rows, odds words, no %, no overflow (0 px both).
 
