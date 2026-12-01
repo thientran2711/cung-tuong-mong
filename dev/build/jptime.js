@@ -417,9 +417,9 @@ function ptErrGo(er,kind,half){er.acc=1;S.srv.sent={k:er.k,n:er.n,until:bid(),do
 function ptErrCard(){if(!isSrv()||!S.srv)return null;const er=S.srv.err;if(!er||er.none||er.acc)return null;const m=srvM();if(!m)return null;const kind=ptErrKind(er),X=BAL.eff.j42.srvErrandDone_2,P=BAL.ptime;
  const nv=er.v!=null?` · ${m.name} thêm thân với người nhận quà`:"";
  return{t:`<p>${m.name} sai ngươi: ${er.n}.</p><p class="past">Việc vô hại, không có gì để mách lẻo.</p>`,who:pv(m),o:[
-  {n:"Giúp hết lòng",fx:{},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,0)),go:()=>ptErrGo(er,kind,0)},
-  {n:"Giúp qua loa",fx:{tin:-P.errHalfTin},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,1)),go:()=>ptErrGo(er,kind,1)},
-  {n:"Từ chối",fx:{tin:-P.errRefuse},x:"không tốn khắc",go:()=>{er.none=1;log(`Ngươi thoái thác việc ${m.name} sai.`)}}]}}
+  {n:"Giúp hết lòng",rs:0,fx:{},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,0)),go:()=>ptErrGo(er,kind,0)},
+  {n:"Giúp qua loa",rs:1,fx:{tin:-P.errHalfTin},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,1)),go:()=>ptErrGo(er,kind,1)},
+  {n:"Từ chối",rs:2,fx:{tin:-P.errRefuse},x:"không tốn khắc",go:()=>{er.none=1;log(`Ngươi thoái thác việc ${m.name} sai.`)}}]}}
 function ptErrFrame(){if(!ptOn()||!isSrv()||!S.srv||S.dead)return false;const er=S.srv.err;if(!er||er.none||er.acc||er.pop)return false;const m=srvM();if(!m)return false;er.pop=1;return !!ptOrdAdd("err",{},"Việc chủ sai",m)}
 (function(){try{if(typeof srvCards!=="function")return;const s0=srvCards;srvCards=function(){const X=s0.apply(this,arguments);try{if(ptOn()&&S.srv&&S.srv.err&&!S.srv.err.none&&!S.srv.err.acc){ptErrFrame();
    /* E2-SIMPLIFY-B (law 2 «NO MULTI-STEP CHAINS», «no extra confirm after picking»): the Phận sự row IS her answer «Giúp hết lòng» — ONE tap = walk + the errand

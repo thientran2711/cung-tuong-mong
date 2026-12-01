@@ -91,7 +91,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  ok(!r2.srv||(r2.place[1]==="vuon"&&r2.used===r2.nF&&r2.done),"10 receiver walks there; charged = shown (walk + task, via spend); errand done",{place:r2.place,used:r2.used,shown:r2.nF});
  ok(!r2.srv||(r2.cn&&r2.cn.length===4&&r2.cn[0]==="Giúp hết lòng"&&r2.cn[1]==="Giúp qua loa"&&r2.cn[2]==="Từ chối"&&/^Mách lẻo/.test(r2.cn[3])&&/Chủ tin -5 \(hoảng sợ\)/.test(r2.cnx)&&r2.cnx.includes(`tốn: ${r2.cnN[0]} khắc`)&&r2.chx.includes(`tốn: ${r2.cnN[1]} khắc`)&&r2.cnN[1]===r2.cnN[0]-1&&r2.cnx.includes(`ngươi công lao +${r2.cnMerit}`)),"10 receiver: master's order = the SAME 4 answers (OD L1876); dò la mirrors the sender row; khắc shown = real walk + task; her công lao shown",{cn:r2.cn,cnx:r2.cnx,chx:r2.chx,cnN:r2.cnN});
  ok(!r2.srv||(r2.ordNo&&r2.hp&&r2.hp[1]===Math.max(r2.P.lo,r2.hp[0]-r2.P.half)),"10 receiver: the master's order is a notice; qua loa odds = odds − BAL.road.hp.half",{ordNo:r2.ordNo,hp:r2.hp});
- ok(!r2.srv||(r2.late&&r2.late.left===0&&r2.late.dt<0),"10 receiver: unanswered past the deadline = Từ chối with its cost",r2.late);
+ ok(!r2.srv||(r2.late&&r2.late.left===0&&r2.late.dt===0),"10 receiver: unanswered at the deadline = the answer card is queued for her (E2-SUMMONS B43: no silent «Từ chối», no cost)",r2.late);
  ok(!r2.srv||(r2.npcHalf==="half"&&JSON.stringify(r2.npcOpts)==='["obey","half","refuse","tell"]'),"10 two-way: an NPC servant picks among the same 4 (stf2Ord → half)",{h:r2.npcHalf,o:r2.npcOpts,e:r2.npcErr});
  ok(r2.srv!==false,"10 a maid-road life was started",r2.srv);
  ok(!(r2.errs||[]).length,"no jptime errors (part 2)",r2.errs);
