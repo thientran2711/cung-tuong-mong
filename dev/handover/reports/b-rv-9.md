@@ -44,3 +44,31 @@ Laws: 3 (road never a loss/gain; proof counts exact) · 4 (one road reader) · 6
 ### UNIT VERDICT: PASS on review/kit-d-road-union-rv9 97a95b3386 — ★ LAND READY when B-QC-3 qc PASS on this sha (supersedes separate qc of dc228e90 / 0d7d9719) + keeper 14 OK (K-LIFT-TOP + K-HINT-ROAD-NGHI). Land as ONE unit (apart, the plaque regex stays half-blind).
 ### REVIEW 3 — gates met: B-QC-3 qc PASS on 97a95b33 (core 18 hooks PASS, medians level) + KEEPER OK B-KIT-ROWS-14 (01/12 18:00Z). Restack on LIVE 66db13f1 = review/kit-d-road-union-rv9 38635d10f2 (built-only: index/sw conflict → rebuilt; jkitpage + KIT.md auto-merged with LIVE hud-slot2-fold; road probe re-run: Mất = «thiện cảm −−» only).
 ### VERDICT: ★ PASS — LAND READY review/kit-d-road-union-rv9 38635d10f2 (FF of LIVE 66db13f1) = kit-d-focus dc228e90 + kit-hint-road-nghi 0d7d9719 + 2 reviewer fixes, ONE unit. LANDING NOTE: real jkpick conf() conflict with kit-flip-move r4 a198ded0 — keeper 14 does the union restack of whichever lands second (rule in keeper's 18:00Z line: closed-act path makeWay + liftFrame; main path liftFrame right after the rise, BEFORE makeWay measures).
+
+## REVIEW 4 — coop relive review/coop-thin-g-relive-r1 (B-COOP-THING-6; RV READY 7a2f2800, tip b264b1b5 = d1337e78 [LIVE 66db13f1 merge, built-only] + 2 test-dump commits)
+KIT CHECK: no new UI part; coop logic + Worker. New player text: 130 strings in the added lines, every one checked present on LIVE (moved, not new); no %; one inline `style="text-align:center"` + `.past` = LIVE j10 pattern (veil card), kg82Rows / kitItem reused.
+Worker: THINMAX 9 → 13; level = min(THINMAX, both seats' caps) → deploy order safe both ways (site first = level 9 rooms as LIVE; Worker first = old clients cap 9). presence ps / who / here / buried-socket «gone»; level ≥ 13: no guest seat copy, guest `end` refused, host C = next state.
+| gate (local wrangler :8787 THINMAX 13; each alone) | 7a2f2800 | b264b1b5 |
+|---|---|---|
+| coop/worker npm test | ALL OK | — |
+| coop-thin-g 13 swap0 / swap1 | 27/27 · 27/27 | **r1 25/27 FAIL** · 28/28 · 27/27 · 27/27 · **r5 26/27 FAIL** · 27/27 |
+| coop-week-wait SWAP0 / SWAP1 | 34/34 · 34/34 | 34/34 ×2 · 34/34 ×2 |
+| coop-presence-reload | 35/35 ×3 | — |
+| qwait-copy · one-core-guard | 7/7 · PASS | — |
+| coop-e2e · BANHOA=1 | 143/143 · 142/143, 143/143, 143/143 | — |
+| LIVE 66db13f1 BANHOA=1 baseline (Worker THINMAX 9 :8788) | 141/143 (same «same world» check + #next heal) · 143/143 | — |
+BANHOA «same world after rejoin» (S.fidUsed.35/36 A undefined, B maid:m18/m37) = pre-existing LIVE family (LIVE fails the same canonical-W check 1 of 2) → not this unit; logged.
+LOOK (e2e shots Fold host + iPad guest: world, rejoined, reborn): no overflow, kit frames, no cut text.
+r1 FAIL lines (b264b1b5, swap 0):
+```
+FAIL G1 week 4: week merged once [{"thq":[["cmx525u3h9",null,"Sứ đoàn vào triều",false]],"liveK":{},"hd":{"cy":null,"gh":true,"fp":false,"rp":[],"mg":false,"hmg":false,"fr":false,"wk":7,"dl":[["patch","b",49,3],["card","b",1],["patch","b",50,1],["patch","b",51,6],["pick","cnvScold",0],["patch","b",52,11]],"df":[["b",0]],"held":false},"gl":[["go",2,2],["stand-back",3],["her-week",2,2,3,"",0],["go",3,3],["stand-back",3],["her-week",3,0,4,"",1]],"w":3,"b":0,"pend":true,"sent":2,"Q":[],"dis":true,"nt":"Chờ hảo hữu…"},{"w":3,"b":0,"pend":false,"sent":-1,"Q":["Sứ đoàn vào triều"],"dis":true,"nt":"Sẵn sàng","log":[["sent","dmx523arc-22","npc:6"],["sent","dmx523cfy-23","npc:6,npc:6,npc:6,npc:6,npc:6,npc:6"],["sent","dmx523chm-24","npc:6"],["sent","dmx523cox-25","npc:6"],["sent","dmx523t7q-42","rows:1"]],"modal":false,"q0":"t,who,h,opts,mustChoose,thin,must,__evcW,__el,__kw,__seen,__k61,__dlgk","q0p":"","gq":[["Sứ đoàn vào triều","cmx525u3h9"]],"ov":{"h":true,"d":"none","tx":"","b":["mgt:","mgh:","mgb:","mgskip:"],"hit":null},"pz":false,"gc":[],"mg":false,"km":0,"fr":false,"cy":null,"dead":false}]
+FAIL G3 the host's own person unchanged by her week end (no leak between the two) [["emoSeen",[["s1","7","8"]]]]
+```
+r5 FAIL line (b264b1b5, swap 0):
+```
+FAIL G3 the host's own person unchanged by her week end (no leak between the two) [["where",[["902","\"tn\"","\"r3\""]]],["emoSeen",[["s1","7","8"],["s20","7","8"]]]]
+```
+### VERDICT: FAIL (2) → B-COOP-THING-6 — both are the owner's co-op deadlock / two-person families this unit exists to close
+1. G1 «week merged once» STALL, 1 of 8 thin-g runs here (author: ~4 of ~25): week 4, her phone holds «Sứ đoàn vào triều» in Q with #next disabled («Sẵn sàng»), host «Chờ hảo hữu…» forever (thq has the card [cmx525u3h9, null, …, false]). A room that never steps a week = the P89H deadlock class (law 3/11). Find the root (why the held card is neither shown nor carried on her phone at level 13 — stepQ / live-card path), fix the whole family, then thin-g ×10 swap0+swap1 with 0 stalls (or prove it is the bot with a trace + bot fix, same 10 runs).
+2. G3 «the host's own person unchanged by her week end» FAIL 2 of 8 (swap 0 both): host person emoSeen s1/s20 7→8 and where[902] "tn"→"r3" changed while her week ran on the host. Either a leak of her context into his person (law: two real people, one core) or the probe's own baseline timing (as seat 5's S.tuan case) — prove which with a write trap on his emoSeen / where inside her context (the seat-5 9-sync row does not cover emoSeen/where writes), fix the family, add the row.
+Not blocking: Worker deploy goes with the land (FOR MAIN: deploy coop/worker after the site, or before — both safe).
