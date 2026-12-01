@@ -1150,3 +1150,4 @@ D-FOCUS-GM-3 (successor; real-tap harness Fold+iPad + gates on review/d-focus-gm
 B-COOP-THING-6 (W8 coop thin-g relive: presence R2 host-reload flake + LIVE merge + gates) | review/coop-thin-g-relive-r1 | session_01N1tNP4uAapzXdYm6Rr5wMs (opus, FOREMAN B c4) | RUNNING | 01/12 08:31Z
 D-FOCUS-GM-4 (successor; lines FAIL 1 «Xin Hoàng hậu giáng» condition in Được/Mất + 4 door items: Vu oan Đức 2, Dò la/Ly gián 2nd card + «Thôi», extra 1 khắc, «Lấy của» cut) | review/d-focus-gm (efcaf827) | session_01964izDdaCokqXcMqiQqqhP (opus, Foreman D c4) | RUNNING | 01/12 09:05Z
 - (01/12 09:21Z) CLAIM E2 c7: E2-N15-PHUC-5 (fix RV-E2-39 perf + hook-96, review/e-n15-phuc) = session_01DgYSWo9otbm3aBNTZ2eMkD (opus) | RUNNING. RV-E2-39 session_01DgYSWnN16PoHNxJqLKw548 DONE (FAIL)/ARCHIVED.
+- (01/12 09:32Z) CLAIM E2: FOREMAN E2 = session_01DgYSWpT1GTKx722DqbNmqB (root, depth 0) | RUNNING. FOREMAN E2 c8 session_01DgYSWpiwE68BLzyijEvjYr handed over (depth 8).
