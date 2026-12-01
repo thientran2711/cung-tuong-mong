@@ -32,3 +32,24 @@ Titles: shown as ONE kit section «Danh hiệu» = two kit rows whose label is t
 Epilogue: 3–4 sentences (open · state/heir · time-skip «N năm sau…, mất năm A tuổi» · how she is remembered by her legacy title), several lines per slot, drawn once per life and saved (S.ecEp, like S.lvEp); numbers (years, max age) in BAL.endc.
 END_ART regex pick in j32 → removed; `endArt()` keeps its name/signature (callers: j32, jnotefix comment) and returns the direction picture.
 Coordination: catalogue rows stay with E2-N22-CLOSURES; I only READ GE_CAT e[3] (and accept 4 = ht).
+
+## BUILT — review/e2-n22-endcard d7ae07d6 (built site included)
+Files: dev/build/jbalge.js (BAL.endc), dev/build/jendcard.js (new, after jend.js in assemble.py), dev/build/j32.js (END_ART regex removed → endArt by direction; «Danh hiệu» row; «Về sau»/«Hậu thế» block), tests dev/test/n22-endcard-{scan,shots,oldsave}.js.
+Changes vs plan: (1) titles = ONE kit row «Danh hiệu» (first row of «Một kiếp nhìn lại», both kit title plates in one value) instead of a separate section — the separate section made the iPad 1180x820 card scroll («Kéo xuống»); now every card fits like on main. (2) Rare endings are 103, not 47 (47 road + 8 bd_/pt_ + 48 «_11» late rare endings, all in R97L): law 11 → all 103 assigned (BAL.endc.rare; «<road>_11» → its road's dir unless listed). (3) The rare result card (kes-t-rare) and the Hồi kết nhánh result (geR) also take the direction screen picture; their own painted art stays where it exists (GE_ART / ST_RD97ART), else the direction picture.
+Death rule: a death is not a direction (MAIN rec) → tu picture always; a death after a grand / rare ending gets «Hậu thế» (3 sentences) naming that title; a plain death keeps deathChain (no epilogue).
+
+### Coverage scan (node dev/test/n22-endcard-scan.js) — BEFORE (origin/main build) → AFTER
+| family | endings | 2 titles | epilogue | 3–4 sentences | direction picture |
+|---|---|---|---|---|---|
+| grand (176: 72 close the life, 104 stay → life ends by death) | 176 | 0 → 176 | 57 → 176 | 57 → 176 | 0 → 176 |
+| rare (j97 R97L) | 103 | 0 → 103 | 1 → 103 | 1 → 103 | 0 → 103 |
+| alive closures (over() heads incl. theo HT «du ngoạn») | 29 | 0 → 29 | 15 → 29 | 15 → 29 | 0 → 29 |
+| plain deaths (epilogue not needed) | 5 | 0 → 5 | – | – | 0 → 5 |
+AFTER directions: grand quyen 14 · roi 41 · theo 16 · giu 1 · tu 104 (stay endings, she died later); closures giu 4 · quyen 5 · roi 8 · theo 6 · ht 1 · tu 5. (3–4 sentences: jleave passages can run to 5 — reused as is.)
+
+### Tests
+- n22-endcard-shots.js — REAL TAPS Fold 755x1000 + iPad 1180x820, 6 end cards each (GE exit nắm quyền · Xuất cung · death after a GE «Hậu thế» · theo Hoàng thượng · Thái phi · Hồi kết nhánh stay result): 102/102 PASS (2 plates, epilogue, card + full-screen picture = direction, no overflow, button acts, no page error). Shots in /home/user/wt/e2n22-shots/sh (not in git) — LOOKED at all 12: cards fit with no scroll on both devices, plates readable, picture per direction right (throne / gate / mourning altar / vi hành / palace court).
+- n22-endcard-oldsave.js — save of the LIVE build: dead life reloads on its end card + closes; in-play save then ends → new card (2 titles, «Về sau», giữ phận picture); no page error: PASS. (Pre-existing, same on main: a reloaded dead-life card has no onClose, so «Chuyển kiếp» closes it without a new life — not touched.)
+- ending-screens.js: 49 FAIL vs 79 FAIL on the main build, same pre-existing classes (top bar not hidden, geS null by origin); nothing new from this branch. ending-scan.js: 41 callers, untyped 0.
+- fit check (death / Xuất cung / Thái phi / Hoàng thái hậu, Fold + iPad): every card fits, as on main.
+- KIT CHECK scan (REPORT_ONLY=1 node dev/test/kit-std-scan.js dev/index.html, Fold + iPad): KIT-STD-SCAN PASS, every rule 0, page errors 0.
