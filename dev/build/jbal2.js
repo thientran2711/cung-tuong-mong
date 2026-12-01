@@ -2789,3 +2789,10 @@ BAL.kitReach={animMs:4000,ghostMs:2000};/* ghostMs (F-KHOST3): how long an open 
    card is REALLY held: the hold has lasted cueMs and no act result toast (#rtoast.on) is on screen. Before, it flashed after almost every act (the result
    toast held the next card for a moment) = 11–17 a month (robot lives F7/I11/I13); the button label «Chờ tin» still changes at once. */
 BAL.dqCue={cueMs:2500};
+/* E2-REPEAT (play-test B59 / B61, law 2 «one button, many real results», law 6): jrepeat's ONE repeat rule for recurring event cards.
+   cd = tuần a card family stays away after it fired (cnvFrame «Bị vu oan», cnvScold «… quở mắng», srvRew «Chủ thưởng»; the mistress's own
+   weekly-card cd BAL.ag.why.srvWk.cdM still applies on top); vMem = how many last variants are not reused while another fits;
+   emoMin = a mood at least this strong is a real reason (scold «đang giận vì …» / reward «đang vui vì …»); weakSuc / lowTin / hiTin / hiTai =
+   the real-state gates of the scold / reward reasons; svCauseYr = tuần the same servant does not report the same matter again;
+   pastFam = the random-cast dialogue families whose «shared past» lines need a real memory (B65; story roads nr / rd are not in it). */
+BAL.rep={cd:{cnvFrame:18,cnvScold:6,srvRew:6},vMem:3,emoMin:20,weakSuc:40,lowTin:30,hiTin:70,hiTai:40,svCauseYr:36,pastFam:["ky","j68","j72","j7","j70","wc"]};

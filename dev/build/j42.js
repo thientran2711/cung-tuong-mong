@@ -342,7 +342,7 @@ function srvLaundry(why,weeks){if(!isSrv())return;if(S.srv.lau<=0)S.srv.rk0=Math
  Q.push({t:"Tân Giả khố",cls:"end",who:pMe(),h:`<p>${why}</p><p>Ngươi bị đày xuống <b>Tân Giả khố</b> giặt đồ ${weeks} tuần. Việc nặng, cơm hẩm; Sức cạn thì nguy đến tính mạng.</p>`,btn:"Cúi đầu"});if(!quiet)deal()}
 function srvFromLaundry(){S.srv.lau=0;S.srv.rk=Math.max(1,(S.srv.rk0||1)-1);srvReassign("Hết hạn phạt ở Tân Giả khố.")}
 function srvMoodEvent(){const m=srvM();const good=(S.tin-20)/100+(nv(m,"srvGood"))-(nv(m,"srvBad"));
- const k=npwPick(["rew","angry"],x=>x==="rew"?good*100:(1-good)*100,{all:1});/* npc-purpose G2a: reward or anger by her trust and nết (both are her real mood: weighted, the old odds — rates review: near-best made reward vanish) */if(k==="rew"){const g=3+rkOf(m);apply({bac:g,tin:BAL.eff.j42.tinSrvMoodEvent});log(`${m.name} vui lòng, thưởng ngươi ${g} lạng bạc.`);Q.push({t:"Chủ thưởng",who:pv(m),h:`<p>${m.name} vui lòng, thưởng ngươi ${g} lạng bạc.</p><p class="g">Bạc +${g}</p><p class="g">Chủ tin ${balSg(BAL.eff.j42.tinSrvMoodEvent)}</p>`});return}
+ const k=npwPick(["rew","angry"],x=>x==="rew"?good*100:(1-good)*100,{all:1});/* npc-purpose G2a: reward or anger by her trust and nết (both are her real mood: weighted, the old odds — rates review: near-best made reward vanish) */if(k==="rew"){/* E2-REPEAT (law 2): «Chủ thưởng» has a cooldown (BAL.rep.cd.srvRew) and a real reason each time (jrepeat srvRewWhy) */if(typeof repCdOk==="function"&&!repCdOk("srvRew"))return;const why=typeof srvRewWhy==="function"?srvRewWhy(m):"vui lòng";const g=3+rkOf(m);apply({bac:g,tin:BAL.eff.j42.tinSrvMoodEvent});log(`${m.name} ${why}, thưởng ngươi ${g} lạng bạc.`);Q.push({t:"Chủ thưởng",who:pv(m),h:`<p>${m.name} ${why}, thưởng ngươi ${g} lạng bạc.</p><p class="g">Bạc +${g}</p><p class="g">Chủ tin ${balSg(BAL.eff.j42.tinSrvMoodEvent)}</p>`});return}
  const how=npwPick(["out","beat","scold"],x=>srvAngryW(m,x)),BL=BAL.ag.why.srv.lau;if(how==="out"){srvLaundry(`${m.name} chán ghét ngươi, sai người giải xuống Nội vụ phủ.`,BL.base+Math.min(BL.max,Math.max(0,Math.round((BAL.srvx.tinOut-S.tin)/BL.div))));return}
  if(how==="beat"){srvBeat(`${m.name} nổi giận, sai thái giám đánh ngươi`,BAL.accw.beat.n,m.id);return}
  pushDil(mkP("cnvScold",{}),`${m.name} quở mắng`)}
@@ -366,8 +366,12 @@ function srvFriendTip(w){const f=srvFriendList();if(!f.length)return;const s=w&&
  if(tk==="intel"){const bt=srvTellNow(v.id);log(`${s.name} (thân với ngươi, hầu bên cung ${v.name}) kể nhỏ với ngươi chuyện trong cung ${v.name}.${bt}${sv?" "+sv:""}`)}else{apply({bac:2});const gb=typeof goodsGive==="function"?goodsGive(S,"banhtrai",{from:"story",who:s.name}):"";log(`${s.name} chia cho ngươi ít bánh trái và 2 lạng bạc.${gb?` ${gb} vào rương.`:""}${sv?" "+sv:""}`)}}
 
 /* ---------- saveable choices ---------- */
-PEND.cnvScold=()=>{const m=srvM();if(!isSrv()||!m)return null;
- return{t:`<p>${m.name} ${hasT(m,"Kiêu ngạo")?"chê trà nguội, hắt cả chén vào người ngươi":hasT(m,"Kín đáo")?"nghi ngươi lén lút ra ngoài, gọi vào tra hỏi":"trách ngươi làm việc chậm chạp"}.</p>`,who:pv(m),o:cnvPend(S,cnvScoldOpts(S,m))}};
+/* E2-REPEAT (B61, law 2): the scold has a cooldown (BAL.rep.cd.cnvScold) and her mistress's REAL reason, never the last ones again (jrepeat srvScoldWhy);
+   the reason is kept on pp, so a saved card reloads the same (an old saved card without it: the old trait line) */
+PEND.cnvScold=pp=>{const m=srvM();if(!isSrv()||!m)return null;pp=pp||{};
+ if(pp.rt==null&&typeof srvScoldWhy==="function"){if(typeof repCdOk==="function"&&!repCdOk("cnvScold"))return null;pp.rt=srvScoldWhy(m)}
+ const why=pp.rt!=null?pp.rt:hasT(m,"Kiêu ngạo")?"chê trà nguội, hắt cả chén vào người ngươi":hasT(m,"Kín đáo")?"nghi ngươi lén lút ra ngoài, gọi vào tra hỏi":"trách ngươi làm việc chậm chạp";
+ return{t:`<p>${m.name} ${why}.</p>`,who:pv(m),o:cnvPend(S,cnvScoldOpts(S,m))}};
 /* the one row of a master's order (the card here and the receiver card in jptime read it): what, the gain, the loss */
 function ordRow(k,t){const desc={spy:`dò la cung ${t.name}, xem nàng gặp ai, nói gì`,plant:`lén giấu hình nhân bùa ngải vào tẩm cung ${t.name}`,poison:`bỏ thuốc độc vào bát canh dâng ${t.name}`}[k];
  const gain={spy:`Chủ tin ${balSg(BAL.rl.j42.ord.spy.tin)} · Bạc ${balSg(BAL.rl.j42.ord.spy.bac)} · chủ nắm ${balAb(BAL.eff.j42.evN)} chứng cứ của ${t.name}`,plant:`Chủ tin ${balSg(BAL.rl.j42.ord.plant.tin)} · Bạc ${balSg(BAL.rl.j42.ord.plant.bac)} · ${t.name} bị vu, mất Danh`,poison:`Chủ tin ${balSg(BAL.rl.j42.ord.poison.tin)} · Bạc ${balSg(BAL.rl.j42.ord.poison.bac)} · ${t.name} trúng độc · ${kpDeathWord(kpDeathP("poison",t),"nàng")}`}[k]+` · ngươi công lao +${srvOrdMerit()}`;/* her own gain (srvDoOrder srvMerit): shown = applied, law 3 */
@@ -403,8 +407,12 @@ function cnvBribeOpts(a,v,m,pay){return [
   {id:"quiet",n:"Từ chối, im lặng",tag:"work",fx:{},x:`thành: trả lại bạc, giữ hòa khí với ${v.name}, thiện cảm ${affSg(v,a,BAL.coopBribe.grudge)/* PVQUY-POST-2: the partner is the servant a (cnvBribeAff: affAdd(v,a)) */}`,go:()=>{cnvBribeAff(v,a,1);return""}}]}
 /* law 2 «Bạc lạ» (D #7 19/11): the briber's thiện cảm for the servant who refused — ONE constant BAL.coopBribe.grudge, sign by the answer (an NPC servant without an id: no regard row) */
 function cnvBribeAff(v,a,sg){try{if(v&&a&&(a===S||a.id!=null))affAdd(v,a,sg*BAL.coopBribe.grudge)}catch(e){}}
-PEND.cnvFrame=pp=>{const s=servById(pp.sid),m=srvM();if(!isSrv()||!s||!m)return null;const fr=srvFriendList().length;const item=pick(["cây trâm vàng","chiếc vòng ngọc","hộp phấn ngự ban","túi hương thêu chỉ vàng"]);
- return{t:`<p>${s.name} (${srkName(s)}) tố với ${m.name} rằng ngươi lấy trộm ${item}.</p>${fr?`<p class="past">${fr} người bạn sẽ làm chứng cho ngươi.</p>`:""}`,who:pServ(s),o:cnvPend(S,cnvFrameOpts(S,s,m))}};
+/* E2-REPEAT (B59, laws 2 + 6): a cooldown (BAL.rep.cd.cnvFrame) and a REAL claim each time (jrepeat srvFrameTxt: a real item of her mistress's
+   chest, a real friend, …, never the last ones again; the same colleague's earlier frame is named); kept on pp so a saved card reloads the same */
+PEND.cnvFrame=pp=>{const s=servById(pp.sid),m=srvM();if(!isSrv()||!s||!m)return null;const fr=srvFriendList().length;
+ let h=null;if(typeof srvFrameTxt==="function"){if(pp.ft==null&&typeof repCdOk==="function"&&!repCdOk("cnvFrame"))return null;h=srvFrameTxt(s,m,pp)}
+ if(!h)h=`<p>${s.name} (${srkName(s)}) tố với ${m.name} rằng ngươi lấy trộm đồ của chủ.</p>`;
+ return{t:`${h}${fr?`<p class="past">${fr} người bạn sẽ làm chứng cho ngươi.</p>`:""}`,who:pServ(s),o:cnvPend(S,cnvFrameOpts(S,s,m))}};
 /* a = the framed one, s = the accuser (S when the maid player framed an NPC colleague), m = their master */
 function cnvFrameOpts(a,s,m){const fr=a===S?srvFriendList().length:(typeof asFriends==="function"?asFriends(a):0);const o=odA(a,BAL.odb.j42.odO_9+(a.tamco||0)/BAL.odb.j42.frTcDiv+(a.duc||0)/BAL.odb.j42.frDucDiv+fr*8);
  return [

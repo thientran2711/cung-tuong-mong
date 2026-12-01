@@ -43,7 +43,9 @@ function illDanger(p){const i=illOf(p);if(!i)return"";const d=ILL[i.k];
  const o=illMonthOdds(p);if(!o)return"";const P=[`${illName(p)}.`];
  const cap=illSucCap(p),capW=cap<100?`Còn bệnh thì Sức tối đa chỉ ${cap}.`:"";
  /* r4: a cung nữ is left out of the monthly illness roll (j42 srvIllWorld): her illness neither heals nor worsens by itself — say so, not month odds */
- try{if(p===S&&typeof isSrv==="function"&&isSrv()){P.push(`Thân cung nữ không ai lo thuốc thang: bệnh không tự khỏi, cũng không tự nặng thêm.`);if(capW)P.push(capW);P.push(`Phải tự chạy chữa.`);return P.join(" ")}}catch(e){}
+ /* E2-REPEAT (illness note, law 6): a cung nữ IS in the fx monthly roll (jface fxIllMonth: «Ngươi: kiết lỵ trở nặng») — the line prints that road's true odds */
+ try{if(p===S&&typeof isSrv==="function"&&isSrv()){let c=0;try{c=careOdds(p)}catch(e){}const cure=cl(BAL.odb.jface.rbFxIllMonth+c-(d.slow?BAL.illCure.slow:0)),worse=i.st<3?Math.round((100-cure)*cl(BAL.odb.jface.rbFxIllMonth_2-c/2)/100):0;
+  P.push(`Thân cung nữ không ai lo thuốc thang: không chữa, mỗi tháng tự khỏi: ${chanceW(cure)}${i.st<3?` · trở ${STG[i.st+1]}: ${chanceW(worse)}`:""}.`);if(d.die&&i.st>=3)P.push(`Nguy kịch thì có thể không qua khỏi.`);if(capW)P.push(capW);P.push(`Phải tự chạy chữa.`);return P.join(" ")}}catch(e){}
  if(!o.deadly){P.push(`Bệnh này không nguy đến tính mạng, nhưng còn bệnh thì mỗi tháng hao Sức. Không chữa, mỗi tháng tự khỏi: ${chanceW(o.cure)}.`);if(capW)P.push(capW);return P.join(" ")}
  if(i.st<3)P.push(`Không chữa, mỗi tháng tự khỏi: ${chanceW(o.cure)} · trở ${STG[i.st+1]}: ${chanceW(o.worse)}.`);
  P.push(i.st>=3?`Mỗi tháng không qua khỏi: ${chanceW(o.die3)}.`:`Đến lúc nguy kịch, mỗi tháng không qua khỏi: ${chanceW(o.die3)}.`);
