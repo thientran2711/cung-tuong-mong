@@ -243,11 +243,11 @@ function cvDemLose(p,t){const g=cvGate();const turn=p===S&&g&&cvAfMe(g)<cvB().de
 /* ✓7 nặng, an NPC (law 1, sếp «Một phi khác trốn đi thì nàng có thể phát giác»): the flight and its end ALWAYS reach her log; she may SEE the rival
    slip out (BAL.cva.dem.see + Tai mắt) → the LIVE card «Bóng người đổi áo» (jroute PEND.rtNpcEsc: Báo Cung Chính ti / Giúp nàng / Uy hiếp / Làm như
    không thấy) and the flight ends after her choice (cvEscGo; her help adds BAL.cva.dem.help as on LIVE) */
-function cvNpcFled(p){p.alive=false;dieMk(p,"fled");p.fled=1;p.rtEsc=null;try{rtStat("npc_fled")}catch(e){}return `${p.name} mất tích trong đêm; người ta nói nàng đã trốn khỏi cung qua cổng Thần Vũ.`}
-function cvNpcCaught(p){p.rtEsc=null;const r0=p.rank,c0=p.confined||0;try{rtStat("npc_caught")}catch(e){}if(roll(BAL.route.escDeath))deathSentence(p,"trốn khỏi cung");else punCold(p,"nang","trốn khỏi cung không thành",null,true);
+function cvNpcFled(p,how){p.alive=false;dieMk(p,"fled");p.fled=1;p.rtEsc=null;try{rtStat("npc_fled")}catch(e){}return `${p.name} mất tích trong đêm; người ta nói nàng đã ${how||"trốn khỏi cung qua cổng Thần Vũ"}.`}/* how: r4 (RV-E2-48 7) #19 shares this path */
+function cvNpcCaught(p,how){p.rtEsc=null;const r0=p.rank,c0=p.confined||0;try{rtStat("npc_caught")}catch(e){}if(roll(BAL.route.escDeath))deathSentence(p,"trốn khỏi cung");else punCold(p,"nang",`${how||"trốn khỏi cung"} không thành`,null,true);
  /* RV-E2-46 (law 3 after, law 11 = RV-E2-43 6c on the NPC side): the mercy outcome (giáng + cấm túc) is named, never a vague «bị trị tội» */
  const m=[p.rank<r0?`bị giáng xuống ${rkName(p)}`:"",(p.confined||0)>c0?`cấm túc ${p.confined} tháng`:""].filter(Boolean).join(", ");
- return `${p.name} trốn khỏi cung không thành, bị bắt ở cổng Thần Vũ: ${p.alive===false||p.dead?"bị ban chết":p.out?`${p.rank<r0?`bị giáng xuống ${rkName(p)} rồi `:""}bị đày vào lãnh cung`:m?`được tha chết, ${m}`:"bị trị tội"}.`}
+ return `${p.name} ${how||"trốn khỏi cung"} không thành, bị bắt ở cổng Thần Vũ: ${p.alive===false||p.dead?"bị ban chết":p.out?`${p.rank<r0?`bị giáng xuống ${rkName(p)} rồi `:""}bị đày vào lãnh cung`:m?`được tha chết, ${m}`:"bị trị tội"}.`}
 function cvEscSee(v){if(S.dead||S.out||!roll(cvB().dem.see+eyes(S)))return false;v.rtEsc={since:S.turn,seen:1,cv:1};try{if(typeof j95bPut==="function")j95bPut("v"+v.id,S.place,"scheme","lén trốn khỏi cung trong đêm","rtNpcEsc")}catch(e){}try{rtPush("rtNpcEsc",{v:v.id})}catch(e){v.rtEsc=null;return false}return true}
 function cvEscGo(v){if(!v||!v.alive||!v.rtEsc||!v.rtEsc.cv)return;const help=!!v.rtEsc.help;v.rtEsc=null;const ok=roll(cvOdds(v,cvB().dem.o["nặng"])+(help?cvB().dem.help:0));
  log(`<span class="r">${ok?cvNpcFled(v):cvNpcCaught(v)}</span>`)}

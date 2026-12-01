@@ -21,7 +21,9 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   const v0=liveRivals(false).find(x=>!sameHouse(S,x));const caseOn=t=>{if(t!==S&&!CLANS.includes(t.clan))t.clan=CLANS[1];S.cvImpPk={turn:S.turn,a:CLANS.find(c=>c!==tdHouse(t===S?S:t))||CLANS[0],t:t===S?"me":t.id}};caseOn(v0);
   rich(S);S.confined=2;S.preg=2;S.fake=0;
   try{const k=S.kids&&S.kids[0];}catch(e){}
-  for(const id of ids){let g=null;try{g=CV[id].src(S)}catch(e){g="ERR "+e}ok(g&&g.n||id==="doi_bat",`${id}: door for her → giver «${g&&g.n}»`);
+  try{if(typeof cv2Mc==="function"&&!cv2Mc())S.kids.push({name:"Thử hoàng tử",alive:true,age:6,sex:"m",bt:S.turn-72})}catch(e){}/* r4: the mật chỉ needs a real son to name */
+  try{for(const f of liveRivals(false))f.ghen=Math.max(f.ghen||0,100)/* r4: «Kim bạc» opens for one who has a real foe */}catch(e){}
+  for(const id of ids){let g=null;const s0=S.sung;if(id==="doi_the"&&BAL.cva.gate.theSung)S.sung=BAL.cva.gate.theSung-1/* r4 (RV-E2-48 4): the KSP door is for one out of favour */;try{g=CV[id].src(S)}catch(e){g="ERR "+e}S.sung=s0;ok(g&&g.n||id==="doi_bat",`${id}: door for her → giver «${g&&g.n}»`);
    /* r2 (RV-E2-41 12, law 6b): the giver is a real person, named — never a bare post */
    if(g&&g.n&&!CV[id].T.length<0)0;if(g&&g.n&&["mat_tau","th_tay","ngu_gia","ktg","tin_nha","mach_an","dem_ra","trao_thuoc","an_dien","nghe_len","ban_hon","dai_yen"].includes(id))ok(!/^(người gác cổng Thần Vũ|một quan Khâm Thiên giám|học trò của thái y|một dược đồng ở Thái y viện|tiểu thái giám hầu mực|thân phận)$/.test(g.n),`${id}: giver is a named real person «${g.n}»`)}
   {const m0=S.month;S.month=(+FEST.newyear.m%12)+1;if(S.month===+FEST.vantho.m)S.month=(S.month%12)+1;ok(!CV.an_dien.src(S),`an_dien: no door outside the đại lễ months (month ${S.month})`);S.month=m0}
@@ -58,7 +60,7 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   for(const id of ids)ok(shown[id]>=1,`${id}: on Hành sự (${shown[id]} cards)`);
   /* (4) NPC holders (law 1) */
   for(const id of ids){if(CV[id].npc&&CV[id].npc(liveRivals(false)[0],S)<0&&id!=="keu_oan")continue;
-   const v=liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen)||liveRivals(false)[0];rich(v);v.alive=true;v.out=false;v.preg=0;v.confined=id==="keu_oan"?2:0;v.cutPay=0;v.sung=id==="dem_ra"?10:80;
+   const v=liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen&&(id!=="doi_the"||(Object.assign(x,{block:0,thatS:0,preg:0,confined:0}),nightCh(x)>0)))||liveRivals(false)[0];rich(v);/* r4: «Đổi thẻ» needs a flip this week (Cần) — one who can be flipped */v.alive=true;v.out=false;v.preg=0;v.confined=id==="keu_oan"?2:0;v.cutPay=0;v.sung=id==="dem_ra"?10:80;
    S.dead=false;S.out=false;S.ill={k:Object.keys(ILL)[0],m:3};if(!S.maid)S.maid=newMaid("Thử",60);v.ghen=100;try{oanAdd(v,S,60)}catch(e){}v.evm=v.evm||{};v.evm[key(S)]=3;if(id==="nghe_len")caseOn(S);
    const dv=cdOf(v);dv.kho=dv.kho.filter(t=>!CV[t.id]);const t=cdTok(v,id,{n:"thử"});t.at="hand";force(true);let ln="";try{ln=cvNpc(v,t)}catch(e){ok(false,`${id} npc ${e}`)}free();
    const spent=!dv.kho.includes(t)||t.at==="used";ok(spent,`${id}: NPC ${v.name} plays it (card spent)`);

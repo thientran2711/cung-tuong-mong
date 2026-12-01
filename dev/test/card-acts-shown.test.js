@@ -41,6 +41,7 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
    if(id==="th_tay"||id==="keu_oan")S.confined=2;if(id==="tin_nha")S.rank=Math.max(S.rank,6);if(v&&id==="nghe_len")caseOn(v);if(v&&id==="trao_thuoc"){v.preg=2;v.fake=0}
    if(v&&id==="mach_an"){v.preg=1;v.fake=1;v.pregWk=wk()}/* the giả thai case: the proof must be real (RV-E2-43 3) */
    if(id==="an_dien"){const w=liveRivals(false).find(x=>x!==v&&!x.queen);if(w){w.out=true;w.coldFrom=w.rank}}
+   if(id==="mat_chi"&&typeof cv2Mc==="function"){S.heir=null;const sw=v=>({name:"Thử hoàng tử "+(v?"B":"A"),alive:true,age:6,sex:"m",bt:S.turn-72});if(MC==="rival"){const w=liveRivals(false).find(x=>x!==v&&!x.queen);if(w){const k=sw(w);w.kids=w.kids||[];w.kids.push(k);S.heir={k,v:w}}}else if(MC==="own"||!cv2Mc()){const k=sw(null);S.kids.push(k);S.heir={k,v:null}}}
    if(id==="doi_bat"){const k={name:"Thử nhi",alive:true,age:2,sex:"m"};S.kids.push(k);rtS().ng=null;rtNgSet(k,"emp",false)}
    return t};
   const txtHas=(t,r)=>{if(/^(ev:|de:|pow:|af:|loy:|rel:)/.test(r[1]))return new RegExp("[+-]"+Math.abs(r[2])+"\\b").test(t)||(r[1].startsWith("ev:")&&new RegExp("\\+"+r[2]+"\\b").test(t));
@@ -57,7 +58,7 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
     for(const r of face)ok(txtHas(faceTxt,r),`${tag}: face text shows ${r.join(" ")} «${faceTxt.slice(0,140)}»`)}
    if(line)for(const r of (rec||[]))ok(txtHas(line,r),`${tag}: line text shows ${r.join(" ")} «${line.slice(0,160)}»`)};
   /* HER play */
-  for(const id of ids){const v0=liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen);
+  let MC=null;const herPlay=IDS=>{for(const id of IDS){const v0=liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen);
    for(const win of [true,false]){setup(id,v0);const C0=cvCards().filter(a=>a.cv===id);
     for(const a0 of C0){if(a0.lock)continue;if(!win&&a0.o>=100)continue;if(id==="dem_ra"&&a0.cvT==="nặng")continue/* the life ends / LIVE rtCaughtEsc (its own lines) — checked in card-acts.test.js */;if(id==="cai_trang")continue;
      setup(id,v0);const a=cvCards().find(z=>z.cv===id&&z.n===a0.n);if(!a||a.lock)continue;
@@ -68,6 +69,9 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
      const line=(S.logs||[]).slice(0,Math.max(1,(S.logSeq||0)-ls)).join(" ").replace(/<[^>]+>/g,"");
      const rec=typeof CV_REC!=="undefined"?CV_REC:undefined;ok(Array.isArray(rec),`${id} «${a.n}» ${win?"win":"loss"}: line records`);ok(Array.isArray(face),`${id} «${a.n}» ${win?"win":"loss"}: face records`);
      check(`${id} «${a.n}» ${win?"win":"loss"}`,M0,M1,rec,cost,whoW,face,faceTxt,line)}}}
+  };herPlay(ids);
+  /* r4 (RV-E2-48 6): #17 both real outcomes of the mật chỉ — the named son is a rival's (thiện cảm with his mother) / her own (Tâm) */
+  for(const m of ["rival","own"]){MC=m;herPlay(["mat_chi"])}MC=null;
   /* an NPC holder plays (law 1): the numbers in the line she reads are real too */
   for(const id of ids){if(id==="cai_trang")continue;const v=liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen)||liveRivals(false)[0];
    for(const win of [true,false]){setup(id,null);rich(v);v.alive=true;v.out=false;v.preg=0;v.fake=0;v.confined=id==="keu_oan"?2:0;v.cutPay=0;v.sung=id==="dem_ra"?10:60;v.kids=(v.kids||[]).filter(k=>!k.alive);
@@ -93,6 +97,26 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   {let n=0,bad=[];for(let i=0;i<40;i++){const L=liveRivals(false).filter(x=>!x.queen);const v=L[i%L.length];v.rank=Math.max(v.rank,6);const r0=v.rank,c0=v.confined||0;const ln=cvNpcCaught(v);
     if((v.rank<r0||(v.confined||0)>c0)&&!v.out&&v.alive!==false){n++;if(!/giáng|cấm túc/.test(ln))bad.push(ln)}v.alive=true;v.dead=false;v.out=false;v.rank=r0;v.confined=0}
    ok(!bad.length,`NPC caught + spared names giáng / cấm túc (${n} spared of 40) ${bad[0]||""}`)}
+  /* (e4b) r4 (RV-E2-48 7, law 11): #19 «Cải trang theo quân» NPC caught — the line she reads names the real outcome too (same ✓7 path cvNpcCaught) */
+  {let n=0,bad=[];for(let i=0;i<40;i++){const L=liveRivals(false).filter(x=>!x.queen);const v=L[i%L.length];v.rank=Math.max(v.rank,6);const r0=v.rank;const ls=S.logSeq||0;try{CV.cai_trang.T[0][8](v)}catch(e){bad.push(String(e))}
+    const ln=(S.logs||[]).slice(0,Math.max(1,(S.logSeq||0)-ls)).map(x=>String(x).replace(/<[^>]+>/g,"")).find(x=>/cải trang/.test(x))||"(no line)";n++;if(!/(bị ban chết|giáng|cấm túc|lãnh cung)/.test(ln))bad.push(ln);v.alive=true;v.dead=false;v.out=false;v.rank=r0;v.confined=0}
+   ok(!bad.length,`#19 NPC caught names giáng / cấm túc / lãnh cung / ban chết (${n} runs) ${bad[0]||""}`)}
+  /* (e5) r4 (RV-E2-48 1, law 3 + 11): the card-act lines that come out of a WRAPPED LIVE act (not the card tap) — #14 kim bạc in the poison acts
+     (BAL.cd.hm.poisonK, ACT[k].f): the number printed = the evidence that really landed (cvEvA: deedCap, witnesses), both ways (an NPC poisons her guarded
+     bowl / she poisons a guarded NPC), with room and at the cap. Measured on the world: the kim step alone (cv2KimCatch, wrapped here) and never more
+     than the whole act moved (works on a build without cv2KimCatch: old FAIL → new PASS). */
+  {const PK=BAL.cd.hm.poisonK;const wit=(h,t)=>{try{const W=h.ewc&&h.ewc[key(t)];return W?Object.values(W).reduce((a,L)=>a+(Array.isArray(L)?L.length:0),0):0}catch(e){return 0}};const E=(h,t)=>evG(h,t)+wit(h,t);
+   const K0=window.cv2KimCatch;let kim=null;if(typeof K0==="function")window.cv2KimCatch=function(t,a){const b=E(t,a);const r=K0.apply(this,arguments);kim={real:E(t,a)-b,txt:r};return r};
+   const L=liveRivals(false).filter(x=>!x.queen&&!sameHouse(S,x));let n5=0;
+   for(const k of PK)for(const her of [true,false])for(const full of [false,true]){if(!ACT[k]||typeof ACT[k].f!=="function"){ok(false,`(e5) ACT.${k} missing`);continue}
+    setup("kim_bac",null);const a=her?L[0]:S,t=her?S:L[1];if(!a||!t)continue;Object.assign(a===S?S:a,{alive:true,out:false,dead:false});if(t!==S)Object.assign(t,{alive:true,out:false,dead:false,preg:0});
+    (t===S?S:t).cvKim=S.turn+BAL.cva.kim.m;const cap=(()=>{try{return deedCap(a)}catch(e){return 0}})();if(t===S)a.ev=full?Math.max(cap,BAL.cva.kim.ev):0;else{t.evm=t.evm||{};t.evm[key(S)]=full?Math.max(cap,BAL.cva.kim.ev):0}
+    const b0=E(t,a);kim=null;const ls=S.logSeq||0;let r="";Math.random=()=>0;try{r=ACT[k].f(a,t)}catch(e){r="";ok(false,`(e5) ${k} run ${e}`)}finally{Math.random=R0}const tot=E(t,a)-b0;
+    const txt=(String(r||"")+" "+(S.logs||[]).slice(0,Math.max(0,(S.logSeq||0)-ls)).join(" ")).replace(/<[^>]+>/g,"");const m=txt.match(/Kim bạc đổi màu[^.]*?(?:chứng cứ \+(\d+)|(không có thêm chứng cứ mới))/);
+    const tag=`(e5) ${k} ${her?"NPC → her bowl":"her → NPC bowl"} ${full?"at the cap":"with room"}`;if(!m){ok(false,`${tag}: no kim bạc line «${txt.slice(0,120)}»`);continue}n5++;const shown=m[1]?+m[1]:0;
+    ok(shown<=tot,`${tag}: line +${shown} ≤ the whole act's real evidence change +${tot}`);if(typeof K0==="function")ok(kim&&kim.real===shown,`${tag}: line +${shown} = the kim step really +${kim&&kim.real}`);else ok(false,`${tag}: no engine step cv2KimCatch (line printed BAL +${BAL.cva.kim.ev})`);
+    S.dead=false;S.out=false;S.fate="";S.ill=null;S.suc=90;Q.length=0}
+   if(typeof K0==="function")window.cv2KimCatch=K0;ok(n5>=4,`(e5) kim bạc lines checked: ${n5}`)}
   ok(cases>=30,`cases run: ${cases}`);
   return out});
  let bad=0;for(const [g,m] of R){if(!g)bad++;if(!g||process.env.V)console.log((g?"PASS ":"FAIL ")+m)}

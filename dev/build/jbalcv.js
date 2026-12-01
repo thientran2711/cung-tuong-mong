@@ -10,7 +10,7 @@ BAL.cva={
  npcHate:25/* «Xin chỉ ban hôn»: an NPC marries off HER maid only when her hostility to her is at least this */,
  src:{/* chance per month once the gate is met (1/100) */
   mat_tau:2,th_tay:3,ngu_gia:2,ktg:1,tin_nha:2,mach_an:3,dem_ra:1,trao_thuoc:1,an_dien:2,nghe_len:2,ban_hon:2,dai_yen:3,
-  doi_bat:25/* only while a blood test is set */,kim_bac:2,le_chua:2,keu_oan:6/* only while punished */,mat_chi:1,doi_the:2,cai_trang:1},
+  doi_bat:25/* only while a blood test is set */,kim_bac:2,le_chua:2,keu_oan:6/* only while punished */,mat_chi:1,doi_the:1/* r4 (RV-E2-48 4): was 2 — with the door now «Sủng under gate.theSung, rank ≥ gate.rank» it sits with the other rare cards */,cai_trang:1},
  debt:4/* a giver who owes her an ân tình (nợ ân ledger): the door opens this many times likelier; the card repays one favour */,
  birth:{ktg:{tt:40,thd:40},tin_nha:{_:30}}/* identity → chance at birth (1/100); _ = every identity */,
  gate:{sung:45,th:45,hh:45,danh:40,suc:65,tamco:35,bac:60,rank:3,rankHi:5,court:30/* a court officer's «quý ngươi» (S.court[k].af.me) that opens his door for her */,yenSung:35/* «Bày đại yến»: Sủng (was a typed sung−10) */}/* the stat a door needs (her and NPCs alike) */,
