@@ -11,7 +11,7 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
  p.setDefaultTimeout(240000);await p.route(/^https?:/,r=>r.abort());
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cvCards==='function');
  const R=await p.evaluate(()=>{const out=[];const ok=(c,m)=>out.push([!!c,m]);
-  SLOT=2;document.getElementById('title').hidden=true;start();Q.length=0;
+  SLOT=2;document.getElementById('title').hidden=true;for(const o of ["tt"].concat(ORIGINS.map(o=>o.k))){window.__forceOrigin=o;start();if(!isSrvRoad()&&!(typeof isKc==="function"&&isKc()))break}window.__forceOrigin=null/* r3: a consort life — a random servant / khuê các start has no Hành sự deck (the «kho of null» crash) */;Q.length=0;
   const R0=Math.random;const force=w=>{Math.random=()=>w?0:0.999};const free=()=>{Math.random=R0};
   const ids=Object.keys(CV);const N=typeof cvCaiWin==="function"?19:12;ok(ids.length===N,`${N} card-acts (${ids.length}; unit 2 ${N===19?"in":"not yet in"})`);
   for(const id of ids){const C=CDC[id];ok(C&&C.fam==="viec"&&C.g==="hiem",`${id}: deck card fam Việc hiếm, grade Hiếm`);ok(C.sets.length>=1&&C.sets.length<=3,`${id}: flat set of ${C.sets.length} (≤3)`);
@@ -83,6 +83,28 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
     const R0=Math.random;Math.random=()=>0;let ln="";try{ln=cvSettle(v,T2,"tin_nha",0,null,false)}finally{Math.random=R0}ok(evG(S,v)>ev0&&/ngươi/.test(ln),`tin_nha: ${v.name}'s letter caught by her: chứng cứ ${ev0}→${evG(S,v)} «${ln.replace(/<[^>]+>/g,"").slice(0,120)}»`)}
    /* (6) ✓5 «Tâm» = her mood bar */
    {setupClean();t("tin_nha");const m0=(S.mood&&S.mood.v)||0;const a=play("tin_nha","nhẹ",true);ok(a&&/Tâm/.test(a.x)&&/Tâm/.test(lg()),`tin_nha nhẹ: Tâm (mood ${m0}→${S.mood&&S.mood.v}) «${lg().slice(0,120)}»`)}
+   /* r3 (RV-E2-43 4, law 1): a rival's flight (✓7 nặng played by an NPC) — she may SEE it (the LIVE card «Bóng người đổi áo»: Báo / Giúp / Uy hiếp /
+      Làm như không thấy, the flight ends after her choice) and, seen or not, the flight and its end reach her log */
+   {const seq=a=>{let i=0;Math.random=()=>a[Math.min(i++,a.length-1)]};const w=liveRivals(false).find(x=>!sameHouse(S,x)&&!x.queen&&x!==v)||v;
+    const prep=()=>{setupClean();Object.assign(w,{alive:true,out:false,sung:5,tamco:90,preg:0,rtEsc:null,fled:0});w.kids=(w.kids||[]).filter(k=>!k.alive);const dw=cdOf(w);dw.kho=dw.kho.filter(t=>!CV[t.id]);const T=cdTok(w,"dem_ra",{n:"thử"});T.at="hand";return T};
+    /* not seen, she flees */
+    {const T=prep();const ls=S.logSeq||0;seq([0.999,0,0]);let ln="";try{ln=cvNpc(w,T)}finally{free()}ok(w.alive===false&&w.fled&&/mất tích|trốn/.test(String(ln)),`dem_ra NPC not seen: ${w.name} gone (alive ${w.alive}, fled ${w.fled}), her line «${String(ln).replace(/<[^>]+>/g,"").slice(0,140)}»`);w.alive=true;w.fled=0}
+    /* not seen, caught */
+    {const T=prep();seq([0.999,0.999,0.999]);let ln="";try{ln=cvNpc(w,T)}finally{free()}ok(/không thành|bị bắt/.test(String(ln))&&(w.out||w.alive===false),`dem_ra NPC caught: her line «${String(ln).replace(/<[^>]+>/g,"").slice(0,140)}» (out ${!!w.out}, alive ${w.alive})`);w.alive=true;w.out=false}
+    /* seen: the LIVE card, then her choice ends the flight */
+    {const T=prep();Q.length=0;seq([0]);let ln="";try{ln=cvNpc(w,T)}finally{free()}const q=Q.find(z=>(z.opts||[]).some(o=>/Làm như không thấy/.test(o.n)));
+     ok(/bắt gặp/.test(String(ln))&&q&&w.rtEsc&&w.rtEsc.cv,`dem_ra NPC seen: «${String(ln).replace(/<[^>]+>/g,"").slice(0,120)}» → the LIVE card «${q&&q.t}» (${q?(q.opts||[]).map(o=>o.n).join(" / "):"none"})`);
+     if(q){const o=q.opts.find(o=>/Làm như không thấy/.test(o.n));const ls=S.logSeq||0;seq([0]);try{o.go()}finally{free()}const L=(S.logs||[]).slice(0,Math.max(1,(S.logSeq||0)-ls)).join(" ").replace(/<[^>]+>/g,"");
+      ok(!w.rtEsc&&(w.alive===false||w.out)&&/mất tích|trốn/.test(L),`dem_ra NPC seen → «Làm như không thấy»: the flight ends, her log «${L.slice(0,140)}»`)}
+     w.alive=true;w.out=false;w.fled=0;w.rtEsc=null;Q.length=0}
+    {const T=prep();Q.length=0;seq([0]);try{cvNpc(w,T)}finally{free()}const q=Q.find(z=>(z.opts||[]).some(o=>/Báo Cung Chính ti/.test(o.n)));if(q){const o=q.opts.find(o=>/Báo Cung Chính ti/.test(o.n));seq([0.999]);try{o.go()}finally{free()}
+     ok(!w.rtEsc&&(w.out||w.alive===false),`dem_ra NPC seen → «Báo Cung Chính ti»: ${w.name} caught (out ${!!w.out}, alive ${w.alive})`)}else ok(false,"dem_ra NPC seen: no card to report");w.alive=true;w.out=false;w.rtEsc=null;Q.length=0}}
+   /* r3 (RV-E2-43 2): «nhà mẹ đẻ thế lực» on ✓5 nặng only when her house is real */
+   {setupClean();t("tin_nha");S.rank=Math.max(S.rank,6);const has=!!cvHouseH(S);const a=cvCards().find(z=>z.cv==="tin_nha"&&z.cvT==="nặng");ok(a&&(has?/thế lực/.test(a.x)&&new RegExp("nhà "+tdHouse(S)).test(a.x):!/thế lực/.test(a.x)),`tin_nha nặng: house ${has?tdHouse(S):"none"} → face «${a&&a.x.slice(0,120)}»`);
+    const o0=S.origin;S.origin=Object.assign({},o0,{k:"cn"});const c0=S.clan;S.clan="";const b=cvCards().find(z=>z.cv==="tin_nha"&&z.cvT==="nặng");ok(!cvHouseH(S)?b&&!/thế lực/.test(b.x):true,`tin_nha nặng with no house: no «thế lực» promised «${b&&b.x.slice(0,100)}»`);S.origin=o0;S.clan=c0}
+   /* r3 (RV-E2-43 3, law 6a): ✓6 giả thai → a real deed, real evidence */
+   {setupClean();v.alive=true;v.out=false;v.preg=1;v.fake=1;v.pregWk=wk();v.cvFakeW=null;v.ill=null;t("mach_an");const e0=evG(S,v),d0=(v.wrongs||[]).length;const a=play("mach_an","vừa",true);
+    ok(a&&(v.wrongs||[]).length>d0&&/nắm chứng cứ \+\d/.test(lg()),`mach_an fake: a real deed on ${v.name} (${d0}→${(v.wrongs||[]).length}), evidence ${e0}→${evG(S,v)} «${lg().slice(0,140)}»`)}
    /* (13) khắc as sếp's list */
    {setupClean();t("mat_tau");t("mach_an");const A=cvCards();for(const id of ["mat_tau","mach_an"]){const a=A.find(z=>z.cv===id);ok(a&&a.k===1,`${id}: 1 khắc (${a&&a.k})`)}}}
   /* (5) Kho bài rows of a card-act; old save */

@@ -5,7 +5,7 @@ const {chromium}=require('./lib/dlgs-off').pw('off');const path=require('path');
 const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.html'));const MONTHS=+(process.argv[3]||36);
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(600000);
  await p.route(/^https?:/,r=>r.abort());await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cdOf==='function');
- const R=await p.evaluate(M=>{SLOT=2;document.getElementById('title').hidden=true;start();Q.length=0;const G=["t_ngan","t_tay","t_tho","t_con","t_bac","h_chen","h_kim"];
+ const R=await p.evaluate(M=>{SLOT=2;document.getElementById('title').hidden=true;for(const o of ["tt"].concat(ORIGINS.map(o=>o.k))){window.__forceOrigin=o;start();if(!isSrvRoad()&&!(typeof isKc==="function"&&isKc()))break}window.__forceOrigin=null/* r3: a consort life */;Q.length=0;const G=["t_ngan","t_tay","t_tho","t_con","t_bac","h_chen","h_kim"];
   const res={her:{},npc:{},lines:[],named:0,errs:[],months:0};const o=cdSpend;res.atkHer=0;res.atkNpc=0;let cur=null;const n0=nrPlay;nrPlay=function(v){const c0=cur;cur=cdNrSet(v);try{return n0.apply(this,arguments)}finally{cur=c0}};
   cdSpend=function(q,t,why){if(why==="đẩy một hồi mưu"){if(cur===S)res.atkHer++;else res.atkNpc++}const k=(CDF&&CDF.k)||why||"?";if(q===S){const key=t.id+":"+k;res.her[key]=(res.her[key]||0)+1}else res.npc[t.id]=(res.npc[t.id]||0)+1;return o.apply(this,arguments)};
   /* HỘ MỆNH on her = a crisis card (cdHmAsk): count each one and answer it the way a player keeping her life would (use the card) */
