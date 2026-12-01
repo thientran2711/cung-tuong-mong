@@ -93,3 +93,69 @@ What the SUCCESSOR must do for the 7 cards (apply every RV-E2-41 lesson, foreman
 9. Two-way lines: NPC plays that touch her must reach her log (RV-E2-41 item 10 pattern): cvNpc today logs only when x===S or ngu_gia/dai_yen; for unit 2 check #18 (an NPC's swapped card lowers her night share → tell her), #19 / #7-style NPC escape (jroute logs it), #16 (an enemy freed → tell her).
 10. Then: build_site.sh, card-acts.test (19), card-acts-taps Fold+iPad, card-deck ×3, card-npc-play, quickcheck vs LIVE (bash dev/tools/quickcheck.sh, ~35 min, run alone), rates `node dev/measure/card-acts-rates.js dev/index.html 10 36` (19 rows), report § UNIT 2, RV READY line at END of FOREMAN_E_STATUS.md + send_message to FOREMAN E2 c5.
 Tools: worktree how-to — sparse worktree under /home/user/wt, fetch --depth=30 with refspec under flock /home/user/wt/fetch.lock; the real-tap test needs the CDN (it only aborts audio/video). BAL key is **BAL.cva** (BAL.cv is LIVE's own).
+
+
+## UNIT 1 — r2 FIX of RV-E2-41 FAIL (E2-N16-FIX session_01DgYSWp4hLRx6mpMw18nL8u, depth 6, worker of FOREMAN E2 c5) — RV READY review/e2-n16-cards d2de1663 (code 55caa077 + test-stability commit d2de1663)
+
+PRIORITY #1 CHECK: OD 30/11 ~21:15Z L2965 + sếp's list dev/handover/reports/n16-rare-cards.md read in full (her words win) + RV-E2-41 FAIL report read in full | main LIVE 2f27bb49f4 (inside the base): reused, not rebuilt — j55 tdImpPick / tdImpeach / tdDadT / tdDadClear / deA (✓10), jroute rtCaughtEsc / rtEnd / rtStat / rtNpcEsc card (✓7), j8 night / nightGain / dieIf / die + the j8 «Bỏ xạ hương» miscarriage shape (✓3, ✓8), jmood mbAdd + jemo emoSet (Tâm), j72 q72DebtAdd / q72A off|sv|rv (✓9, ✓11), jpromob FEST newyear / vantho months (✓9), jagstaff asOut «tgk» (✓9), jtruth deedAdd / evA return (law 6a), S.court real officers (✓4 ✓6 ✓7 ✓8 ✓10 givers), jone `kline` (K-TIER-RANGE) for the face | review/*: none for these fixes (the K-HINT kit parts are not built on any review branch: `git ls-remote` review/*kit* + FOREMAN_B_STATUS L996) | claims: E2-N16-BUILD (unit 2, session INACTIVE — send_message refused at my start; foreman to relay) + RV-E2-41 (FAIL) rows.
+
+KIT CHECK: reuses the deck card object, the kit deck door DOOR.deck + jone TIER rows, the kit line reader (j25 optLine labelled path → kitParse rows Tốn · Thành · Kèm · Bại, jone `kline`), kitHint / doorHint for «Gợi ý», KIT_ACT_CATS data rows, log lines. No new CSS, chip, row or frame. One KIT REQUEST filed: **K-DECK-DOOR-RANGE** (dev/kit/KIT_REQUESTS.md 01/12 + END of FOREMAN_B_STATUS) — the CLOSED face of every deck tier door (also LIVE ones) shows the way names + «Bại: Tốn công, không được gì»; the rows inside the door are right.
+
+Base: review/e2-n16-cards-rv-e2 1540a82b (= 874448b0 + e-n15-phuc a7e94447 + LIVE 2f27bb49f4) → 55caa077 (one commit), pushed to review/e2-n16-cards (fast-forward of 874448b0). Files: dev/build/jcardv.js, dev/build/jbalcv.js, dev/test/card-acts.test.js, dev/test/card-acts-taps.js (a re-paint no longer crashes the tap), dev/kit/KIT_REQUESTS.md, index.html + sw.js rebuilt. Unit-2 cards not touched.
+
+### The engine fix behind items 1–2 (law 3 before)
+Root cause: the card line was «<gain> · kèm: tốn lá …»; a line that holds a «kèm:» label takes j25 optLine's LABELLED path, which never appends `lx` → every TIER DOOR ROW (they read optLine) lost its Bại («Tốn công»), and the unlabelled gain was split by sign (the rival's «nàng Sủng −5» read as a Tốn, «được tha …» as Kèm). Plain cards (j19 cardH, Bại from lx) were right. Fix: each card-act carries its own labelled kit line `kline` = optLine of «thành: … · kèm: …, tốn lá · hỏng: …» (jone already makes every face read `kline`); `x` keeps the old form for the plain card. Pieces are worded so the current kit reads them right (no private part, law 9).
+
+### Before → after, item by item
+| # | RV-E2-41 item | before (874448b0) | after (55caa077) |
+|---|---|---|---|
+| 1 | law 3: tier door rows lose Bại | ✓2 nhẹ none, vừa/nặng «Tốn công»; ✓8 ×3 none; ✓5 nhẹ none; ✓7 nhẹ·vừa none | every row of every set shows its real Bại (scan below); gate in card-acts.test.js: Bại present + not «Tốn công / chỉ uổng công» whenever odds < Rất vững |
+| 2 | rows that say the opposite | ✓2 nặng «THÀNH chẳng được gì · KÈM được tha»; ✓7 nặng «chẳng được gì»; ✓2 nhẹ only «ta Danh ++» | ✓2 nặng THÀNH «ta được Thái hậu ân xá» (result line names what ended: «hết cấm túc (còn N tháng), hết khất bổng»); ✓7 nặng THÀNH «ra khỏi cung, sống đời thường dân (kết thúc kiếp này)»; ✓2 nhẹ THÀNH «nàng Sủng −−, ta Danh ++»; ✓2 vừa THÀNH «nàng bị phạt chép kinh (cấm túc 1 tháng), nàng Sủng −−» (+ real BAL.cva.th.vua.sung) |
+| 3 | ✓7 nặng = chain | set prep.guard; she still had 6 prep steps + a night card | ONE tap = the escape night: odds BAL.cva.dem.o.nặng (30 − rank pen, «Hiểm»), win → LIVE ending «Trốn khỏi cung» (rtEnd tc_lien, cha −dadCut), loss → LIVE rtCaughtEsc (ban chết / lãnh cung / the newcomer's mercy); Kèm «nhà mẹ đẻ bị liên lụy». NPC: flees now (fled) or is caught (escDeath / punCold); she may SEE her slip out (BAL.cva.dem.see + Tai mắt) → the LIVE «Báo Cung Chính ti / Giúp nàng» card (rtNpcEsc) |
+| 4 | ✓10 fake «sắp bị xét» | named a fact that never happened | the case = the LIVE coming impeachment (j55 tdImpPick, one pick a month), lock «triều đình chưa có sớ hặc nào sắp dâng» when none; win → it is heard for real BAL.cva.nl.due months later (cvImpDue → tdImpeach, «Sớ hặc tội …»); her father corrupt → chứng cứ tham ô on the house (deA, as the LIVE probe), clean → «sổ sách sạch»; the case is HER house → «báo trước cho nhà mình»: tdDadClear (sếp's second effect) |
+| 5 | ✓11 debt not written | words only; report claimed «Tai mắt +» | the maid marries into a REAL house (trS, the one that likes her most, not hers): q72DebtAdd(off:<clan>) + that house's thiện cảm +BAL.cva.bh.af (her «mối ngoài cung»); face + line name the house. «Tai mắt +» removed from the claims |
+| 6 | «Tâm» | Sức / Tâm cơ | «Tâm» = her mood bar (jmood mbAdd; the line prints the REAL push after saturation); NPC: the Vui feeling (emoSet, BAL.cva.emoV). ✓5 nhẹ Tâm +6, vừa Tâm +8 · Sức +6, nặng Danh +8 · Tâm +6; ✓7 nhẹ Tâm +6 |
+| 7 | law 4 typed numbers | sung−10, slice(0,4), sung<20, S.turn−3 | BAL.cva.gate.yenSung, yen.guests, dem.npcSung; S.turn−3 gone (the NPC escape resolves in the tap). Static scan of jcardv.js: no typed number left but 100 (sure-odds sentinel) / tier counts |
+| 8 | ✓3 night + Mất | Sủng only; Bại «không mất gì» while ghen rose | win = Sủng +folSung AND one real night (j8 nightGain + night(): Ân tình, can conceive); Kèm on the face «việc trong cung bỏ ngỏ: kẻ ở nhà thừa cơ gần ngài, phi tần ghen» = what happens (the rival most hostile gains BAL.cva.ngu.home.sung, named in the line; ghen up) |
+| 9 | ✓8 nặng thai/life | Sức −30 only | nặng: Sức −30; pregnant → sảy thai (the j8 xạ hương shape); Sức ≤ 0 → dies (dieIf / die); target may be ill OR pregnant (an-thai medicine); nhẹ/vừa: illness longer (BAL.cva.tt.illM). Failure = a real deed (deedAdd) → evidence via evA's return (law 6a) |
+| 10 | ✓9 targets + đại lễ + NPC line | lãnh cung only, any month, NPC line silent | door only in the Tết / Vạn thọ month (FEST, BAL.cva.ad.fest); targets: her servant in Tân Giả khố (asOut «tgk» now kept in S.cvTgk, law 6c) → back to her staff + nợ ân; her father's house after an impeachment cost it (S.cvFam) → thế lực back; a phi in lãnh cung → coldFree + nợ ân. NPC: frees the one most hostile to her; the line always reaches her log («… vốn thù ngươi»). Limit: an NPC's own servants sent to Tân Giả khố are not tracked (LIVE drops them) — noted |
+| 11 | ✓5 bắt thư + source | her letter only cost Danh; source = pregnancy only | her caught letter → the rival most hostile holds chứng cứ on her (named); an NPC's caught letter → SHE may catch it (BAL.cva.nha.catch + Tai mắt) and holds the evidence (line in her log); the smuggled letter is a real deed (deedAdd). Source: có thai HAY được sủng (gate.sung). vừa / nặng are what the card grants (sure); only the leaked letter rolls |
+| 12 | givers law 6b | «người gác cổng Thần Vũ», «một quan Khâm Thiên giám», «học trò của thái y», «một dược đồng», «tiểu thái giám hầu mực», «thân phận» | real named people: ✓4 the head of her (or the holder's) house / the house that likes her / the nợ-ân official «… (môn sinh ở Khâm Thiên giám)»; ✓6 «học trò của <Thái y S.court.ty>» or the nợ-ân doctor; ✓7 «<S.court.ped> (thái giám Nội vụ phủ, quen người gác cổng Thần Vũ)» — he can turn: her «quý ngươi» with him under BAL.cva.dem.turn → he is the one who reports her on a failure; ✓8 «dược đồng dưới tay <Thái y>» / the nợ-ân doctor (named, was dropped); ✓10 «tiểu thái giám hầu mực dưới tay <Tổng quản>» / the nợ-ân eunuch (named); birth cards «<head of the house> (nhà mẹ đẻ)» |
+| 13 | minors | ✓1 ✓6 2 khắc; ✓4 report wording; ✓6 short name | 1 khắc (BAL.cva.kc); ✓6 «Xem trộm mạch án ở Thái y viện»; ✓4: the LIVE j7 omen is NOT moved onto the card (j7 untouched) — the card is a second, two-way road, the old wording in §UNIT 1 was wrong |
+
+### LAW 11 — face scan of all 12 (Fold 755x1000, rows as she sees them; tool kept in scratch, the gate is in card-acts.test.js)
+| card · tier | odds (scan life) | THÀNH | BẠI |
+|---|---|---|---|
+| ✓1 Dâng mật tấu | Có cơ | nàng bị xử theo chứng cứ ta nắm | vua cho là gièm: ta Sủng −−− |
+| ✓2 nhắc khéo · nhẹ | Có cơ/Vững | nàng Sủng −−, ta Danh ++ | Thái hậu → ta: thiện cảm −− |
+| ✓2 chép kinh · vừa | Tùy duyên/Khó lường | nàng bị phạt chép kinh (cấm túc 1 tháng), nàng Sủng −− | same |
+| ✓2 ra mặt · nặng | Khó lường | ta được Thái hậu ân xá | same |
+| ✓3 Theo hầu ngự giá | sure | Sủng ++, một đêm thị tẩm | (sure: soft) · KÈM việc trong cung bỏ ngỏ, phi tần ghen |
+| ✓4 Điềm xấu | Khó lường | nàng Sủng −−−, trai giới 1 tháng | lộ ra: mê tín hại người, Danh −−−, nàng oán |
+| ✓5 Thư lậu · nhẹ | Có cơ | biết tin nhà, Tâm +++ | thư bị bắt: mang tiếng, Danh −−, kẻ bắt được nắm chứng cứ ++ |
+| ✓5 Mẹ vào thăm · vừa / Về phủ · nặng | sure | Sức ++, Tâm +++, một món đồ / Danh +, Tâm +++, nhà mẹ đẻ thế lực +++ (KÈM vắng cung Sủng −−) | (sure) |
+| ✓6 Đọc mạch án | Khó lường | biết thật có thai / bệnh; giả thai → chứng cứ +++ | bị bắt gặp: Danh −−, nàng giận |
+| ✓7 Lẻn ra phố · nhẹ / Đưa người · vừa | Có cơ / Khó lường | ra phố, Tâm +++, một món / người thân ra cung, Đức ++, cung nữ thiện cảm +++ | bị bắt ở cổng: cấm túc 1 tháng |
+| ✓7 Trốn hẳn · nặng | Hiểm | ra khỏi cung, sống đời thường dân (kết thúc kiếp này) · KÈM nhà mẹ đẻ liên lụy | bị bắt: lãnh cung hay ban chết, nhà liên lụy |
+| ✓8 nhạt / sai / hại | Tùy duyên / Khó lường / Hiểm | nàng Sức −6 ốm thêm 2 tháng / −15 thêm 1 tháng / −30, mang thai thì sảy thai, Sức cạn thì mất mạng | dược đồng bị bắt, đơn thuốc thành chứng cứ: nàng nắm chứng cứ +/++/+++ về ta, oán |
+| ✓9 Xin tha | Tùy duyên | (target) rời lãnh cung / ra Tân Giả khố / phụ thân phục chức, nợ ta ân tình, Đức +++ | xin cho kẻ vua không ưa: Sủng −− |
+| ✓10 Nghe lén | Khó lường | biết trước sớ của nhà X nhắm vào cha nàng (1 tháng nữa), tham ô → chứng cứ ++ về nhà nàng, Tâm cơ +++ | bị bắt: can dự chính sự, Sủng −−−, cấm túc hay giáng |
+| ✓11 Gả cung nữ | sure | người nhà <house>: nợ ta ân tình, thiện cảm +++, Đức ++ · KÈM mất cung nữ <name> | (sure) |
+| ✓12 Bày đại yến | Có cơ | Danh ++, Sủng ++, 4 vị khách thiện cảm ++ | món hỏng, khách chê: Danh −− |
+Shots looked at (scratch, not in git): fold-door / ipad-door (the «Mượn tay Thái hậu» choice card: 3 rows, Bại on each, nặng locked with Được «ta được Thái hậu ân xá»), hanhsu, after — both devices.
+
+### LAW 11 list for UNIT 2 (7 cards, author E2-N16-BUILD — not edited by me)
+Every unit-2 card must pass the same gates now in card-acts.test.js (they run on all CV ids): (a) the face is the engine's `kline` — write T[5] (Thành) / T[6] (Bại) / T[9] (Kèm) in the kit-readable form: a rival's change with «nàng …» in front, her gain without KRED words (phạt, cấm túc, mất, tội, bị …) — e.g. ✓16 «Kêu oan»: «ta được ân xá», not «được giải cấm túc»; (b) Bại real on every tier under Rất vững (✓13 đổi bát, ✓15 lễ chùa, ✓16, ✓17, ✓18 need their lx); (c) no named fact that does not exist (✓17 «biết tên trong mật chỉ» only if S.heir / a real mật chỉ exists); (d) every number in BAL.cva (✓14 kim.m/band/catch, ✓18 the.add already there); (e) givers = real named people (thái y nợ ân → name; Thái hậu; S.court officers), never a bare post; (f) evidence only through a real deed (deedAdd) and lines read evA's return; (g) «Tâm» = mbAdd; (h) ✓19 nặng = one tap like ✓7 nặng (reuse cvFlee-style ending).
+
+### Tests (55caa077)
+| test | result |
+|---|---|
+| card-acts.test.js (new gates: face scan of every row, givers named, đại lễ month, real effects ✓3 ✓5 ✓8 ✓9 ✓10 ✓11, 1 khắc) | **341/341 PASS**, 0 page errors |
+| same test on the OLD build (1540a82b jcardv/jbalcv) — old FAIL → new PASS | **40 FAIL** (the 40 gates of items 1–13) → all PASS |
+| card-deck.test.js ×3 | exit 0 ×3 (ALL OK) |
+| card-npc-play.js ×3 | exit 0 ×3 |
+| card-acts-taps.js real taps Fold 755x1000 + iPad 1180x820 | PASS both: door → «Thái hậu nhắc khéo · nhẹ» → card 1→0, named line, no overflow, 0 errors |
+| quickcheck --runs 5 vs LIVE 2f27bb49f4 | run 1 FAIL only on worst long task 2685 vs limit 2632 ms (other tests were running at the same time); run 2 alone: **QUICKCHECK PASS** 647 s, open 1962 ms, old save ok, perf median new/live: render 210/221, tab 388/404, buổi 1740/1785 ms, tasks>200 23/21 |
+| card-acts.test.js ×3 after d2de1663 | 341/341 ×3 (two test flakes reported by E2-N16-U2-2 fixed in the test: a real house likes her for ✓4/✓11 givers; the ✓10 case target has a real house; r2 rival has a deck) |
+
+Notes: main has moved past 2f27bb49f4 (origin/main b8f2bd02 at 01:01Z); a land needs the usual re-merge with LIVE (assemble list: LIVE list + jbalcd, jcard, jbalcv, jcardv at the end). Lands with / after review/e-n15-phuc.
