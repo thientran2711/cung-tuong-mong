@@ -165,7 +165,7 @@ function selxStX(st,c,her){const D=BAL.selx;const nm=r=>r==="ma"?"Giáo tập ma
  for(const [key,n] of Object.entries(st.loss||{})){if(key==="time"){t+=n;continue}const x=w(key,n,false);if(x)(/quý ngươi/.test(x)?G:K).push(x)}
  if(!G.length&&t<D.drama.k)G.push("đỡ tốn khắc");return selxX(Math.max(0,t),G.join("; "),K.join("; "))}
 /* the evening: day 1 = a dorm drama among her room and the girls near; day 3 = a drama among the 4 kept; then the night */
-function selxEve(){const Z=S.selx2;const d=Z.days;const pool=d===3?selxAll():selxAll().filter(v=>selxHomeOf(v)===Z.home).concat(selxAll().filter(v=>selxHomeOf(v)!==Z.home).slice(0,BAL.selx.drama.extra));
+function selxEve(){const Z=S.selx2;const d=Z.days;if(d!==3&&Z.home)Z.at=Z.home;/* E2-TUNU-ENTRY (law 6b, same family as B15): at tối she goes back to her own sở — the dorm drama is with her roommates in that room; the card read «Tiền sảnh» (where she last stood) over «Phòng chỉ có một chiếc đèn…» */const pool=d===3?selxAll():selxAll().filter(v=>selxHomeOf(v)===Z.home).concat(selxAll().filter(v=>selxHomeOf(v)!==Z.home).slice(0,BAL.selx.drama.extra));
  selxDrama(d===3?"kept":"dorm",pool,()=>d===3&&!S.selx2.two&&R(100)<BAL.selx.drama.two?(S.selx2.two=1,selxDrama("kept",pool,()=>selxNight())):selxNight())}
 /* RV-SELX13 2 (law 2/3): the khắc left of the evening are her rest — Sức at the «Nghỉ» rate (BAL.selx.rest per talk khắc); an evening drama stance that takes
    more khắc leaves less rest, one that takes fewer leaves more (the «time» side of BAL.selx.vst and of the seeds is real) */

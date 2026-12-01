@@ -41,6 +41,8 @@ const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'..'));
      if(!seen.has(key)){seen.add(key);
       m.opts.forEach((o,i)=>{const t=(T.find(x=>x.i===i)||{}).t||"";if(!o.bare&&!o.nav&&!o.selxMap&&/bước sau|chọn rồi xem/.test(t))F.F1.push(`${og} day ${Zc.days} «${m.t}» → «${o.n}»: ${t.slice(0,90)}`);
        if(!o.bare&&/^Tốn không|Tốn\s*không/.test(t)&&/chờ tới tối/.test(o.n)&&Zc.kh>BAL.time.khac)F.F4.push(`${og} day ${Zc.days} «${o.n}»: Tốn không but ${Zc.kh-BAL.time.khac} khắc pass`)});
+      /* F3 the evening dorm drama: it plays in HER room (her roommates), so the card is titled with her own sở, never where she last stood */
+      if(Zc.days!==3&&Zc.days!==2&&selxEvening()&&!m.opts.some(o=>/^Nghỉ|^Ngồi yên/.test(o.n))&&[...BAL.selx.lodge.so,BAL.selx.lodge.sanh].some(x=>x[1]===m.t)&&m.t!==selxSo(Zc.home))F.F3.push(`${og} day ${Zc.days} evening drama «${plain(m.h).slice(0,60)}» titled «${m.t}» but her room is ${selxSo(Zc.home)}`);
       /* F3 the free card: speaker present? named = drawn? */
       if(m.opts.some(o=>/^Nghỉ|^Ngồi yên/.test(o.n))&&Zc.days!==2){const here=selxHere();const sanh=Zc.at===BAL.selx.lodge.sanh[0];const ma=(()=>{try{return elderBy("gt")}catch(e){return null}})();
        const whoMa=m.who&&ma&&/ma ma/i.test(plain(document.querySelector('#modal')?document.querySelector('#modal').innerText:""))&&!!m.who;
@@ -52,7 +54,7 @@ const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'..'));
      const nm=m.opts.map(o=>o.n);let i=-1;const Zk=Zc.kh;
      if(m.t==="Thái hậu"||m.t==="Hoàng hậu"){const tok=m.t==="Thái hậu"?"th":(liveRivals(false).find(v=>v.queen)||"th");const e=SELX_TESTS.find(x=>x.id===Zc.tests[m.t==="Thái hậu"?"doidap":"hanhxu"].id);i=Math.max(0,e.options.findIndex(x=>mode==="ban"?selxReactR(x,tok)!=="+":selxReactR(x,tok)==="+"))}
      else if(depth>0){i=m.opts.findIndex(o=>!o.off&&!/^Thôi/.test(o.n));if(i<0)i=0}
-     else{const fresh=nm.findIndex(s=>/^(Dò hỏi|Làm quen|Trò chuyện|Nghỉ)/.test(s)&&!doors[s.split(" ")[0]+Zc.days]&&!m.opts[nm.indexOf(s)].off);
+     else{const fresh=nm.findIndex(s=>/^(Dò hỏi|Làm quen|Trò chuyện|Nghỉ|Sang Tiền sảnh)/.test(s)&&!doors[s.split(" ")[0]+Zc.days]&&!m.opts[nm.indexOf(s)].off);
       if(fresh>=0){i=fresh;doors[nm[fresh].split(" ")[0]+Zc.days]=1}else{if(nm.some(s=>/^Tập thật kỹ/.test(s)))i=0;else{const c=nm.findIndex(s=>/chờ tới tối|Theo|Cất đồ|Quỳ|Ngủ|Về|Nghe/.test(s));i=c>=0?c:0}}}
      const o=m.opts[i];if(depth===0){door=o.n;kh0=Zk}
      chooseM(i);close();const n2=Q[0];
