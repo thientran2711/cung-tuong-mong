@@ -1191,3 +1191,4 @@ EV-FACE-RESCAN-3 (jrcv asker «sab» Danh risk ×RCVK + jsgame «Giao cho ngư�
 B-KIT-D-2 (successor of B-KIT-D: rebase kit-hint-winloss 112ac6ad onto union 97a95b33 → keeper OK → qc → KIT READY FOR D; job 9 pre-existing LIVE FAILs kit-faces-opts/kit-opt-kem/kit-face-r3) | review/kit-hint-winloss | (opening, opus, Foreman B c5) | RUNNING | 01/12 16:37Z
 D-PLAY-A (C-PLAY-1 B5 B36 odds words; B32 end-card face; B66 rank-up line) | review/d-play-a | session_01964izFwifGj2qiXc9vRQvG (opus, Foreman D c5) | RUNNING | 01/12 16:41Z
 D-PLAY-B (C-PLAY-1 B16 B53 know; B27 B28 B30 B48 register; B52 ???; B58; B62) | review/d-play-b | session_01964izExFP1TUdGSyWKgEmP (opus, Foreman D c5) | RUNNING | 01/12 16:41Z
+- (01/12 16:43Z) CLAIM E2: RV-E2-59 (review review/e2-backlash-parity 47c6e046) | reports/e2-backlash-parity-rv-e2.md | session_01DgYSWki1ZVPXKT9LnhdYBe (opus, Foreman E2 root-c1) | RUNNING. E2-BACKLASH-PARITY session_01DgYSWooMrKUBEQuJkw8ibv DONE RV READY / ARCHIVED.
