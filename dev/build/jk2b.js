@@ -400,9 +400,9 @@ function kitHintWho(p,m){try{const L=(typeof liveRivals==="function"?liveRivals(
 function kitHint(o,m,lv){if(lv==null)lv=kitHintLevel();if(!o)return{hint:""};
  if(o.hint){const h=typeof o.hint==="function"?o.hint(lv):String(o.hint);return{hint:h}}
  const M=kitOptModel(o);const od=M.odds||"";const uniq=a=>[...new Set(a.filter(Boolean))];
- const sure=[],win=[],fail=[],failD=[],side=[],failG=[],now=[];let deadly=false;
+ const sure=[],win=[],fail=[],failD=[],side=[],failG=[],now=[];let deadly=false,fail0=false;
  for(const it of M.items){if(it.l==="tốn")continue;/* K-TIER-ROWS (LIVE P12 «Thành: Chứng cứ +»): a piece written under «tốn:» is what she PAYS — it stands, exact, in the Tốn row (kitHideOut keeps it); read as a gain it showed a SPENT Chứng cứ as «Chứng cứ +» */
-  const sg=kitHintSign(it.p,it.l);if(!sg)continue;const ph=kitHintPhrase(it.p,sg,lv===2?kitHintWho(it.p,m):"",lv,it.l);if(!ph)continue;const w=ph[lv];/* WORDING-GAIN: the marks are inside the phrase (kitMk), no «(nhiều)» / «(chút ít)» */
+  const sg=kitHintSign(it.p,it.l);if(!sg){if(it.l==="hỏng")fail0=true;continue}/* K-HINT-ZERO-ROW (B-RV-9 REVIEW 5 FAIL 1, law 3): a 0 piece is no piece, but the clause it stood in still SAYS its row — when every piece of a «hỏng:» clause moved 0 on a rolled card, the Bại row stays with the kit nothing-word (below), never vanishes */const ph=kitHintPhrase(it.p,sg,lv===2?kitHintWho(it.p,m):"",lv,it.l);if(!ph)continue;const w=ph[lv];/* WORDING-GAIN: the marks are inside the phrase (kitMk), no «(nhiều)» / «(chút ít)» */
   const isFail=it.l==="hỏng";if(KIT_DEADLY.test(it.p)&&!KIT_RUNNER_DIE.test(it.p)&&!KIT_HINT_ROAD.test(it.p)&&!kitHintNamed(it.p)&&(isFail||it.l==="kèm"||sg<0))deadly=true;
   if(it.l==="kèm"){side.push([w,sg]);continue}
   if(isFail&&!M.odds){if(sg<0)sure.push([w,sg]);continue}/* a CERTAIN option cannot fail: its "Mất:" is a sure price ("nhưng …"), never "hỏng thì …" (review pets-fix r6) */
@@ -417,7 +417,8 @@ function kitHint(o,m,lv){if(lv==null)lv=kitHintLevel();if(!o)return{hint:""};
  if(winBad.length)parts.push("khi thành: "+winBad.join(", "));/* K-HINT-WINLOSS (a): a loss written inside «thành:» on a ROLLED card comes WITH the success — it stays on the face (jopic: a red «… khi thành» piece in the Thành row); before it reached the face only on a prebuilt card (M.pre) *//* WORDING-GAIN: the chance is the card's own odds ladder word (BAL.odds.cut), not a private 3-word map */
  if(bad.length)parts.push("nhưng "+bad.join(", "));
  const fl=uniq(lv===0&&failD.some(Boolean)?["mất mạng"].concat(fail.filter((x,i)=>!failD[i])):fail).slice(0,cut);if(fl.length)parts.push("hỏng thì "+fl.join(", "));/* K-HINT-CUT: lv 0 names every failure too (a deadly one in its vague words «mất mạng», the others beside it) *//* K-TIER-ROWS (law 3, OD 30/11 ~01:24Z «before: Tốn / Được / Mất»): the failure is said at EVERY clarity level (lv 0 in its vague words); lv 0 used to drop it, so the card face had no Bại row */
- const fg=uniq(failG).slice(0,cut);if(od&&fg.length)parts.push("hỏng thì vẫn "+fg.join(", "));/* K-HINT-BAI-GAIN: what a failure still brings → «hỏng thì vẫn …» → the face's Bại row in green (jopic kitOptFinal) */
+ const fg=uniq(failG).slice(0,cut);if(od&&fg.length)parts.push("hỏng thì vẫn "+fg.join(", "));
+ if(fail0&&M.odds&&!fl.length&&!fg.length)parts.push("hỏng thì không mất gì");/* K-HINT-ZERO-ROW: a rolled card whose only failure piece moved 0 («Hoàng hậu thiện cảm 0», her liking at its floor) still tells what failure brings: nothing (jopic Bại row, the nothing-word) *//* K-HINT-BAI-GAIN: what a failure still brings → «hỏng thì vẫn …» → the face's Bại row in green (jopic kitOptFinal) */
  if(lv===2&&M.notes.length){const n=uniq(M.notes.filter(x=>!/^an toàn$/i.test(x)&&!/^chờ \d+ khắc/i.test(x)/* K-TIER-ROWS: a wait note is no reading of the moment (it fell into the Bại row) */&&!/^nhắm:/i.test(x)/* a prebuilt card's target line is not a reading */)).slice(0,1);if(n.length)parts.push(n[0])}
  return{hint:parts.join("; ")}}
 /* the DOM fallback (a hidden-outcome button with no option object): its rows as a pseudo option */
