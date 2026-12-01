@@ -35,12 +35,15 @@ const KEYLAB={
  /* B3: buttons the wider probe now reads (item menu, every sub-tab / person page): the same act keys as the NPC side */
  "cx:gift":["Tặng"],"harm:taint":["Tẩm"],"ml:beat":["Bắt quỳ, vả miệng"],"ml:frame":["Vu tội"]};
 KEYLAB["cx:study"]=KEYLAB["cx:study"].concat(["Học với Thái hậu","Học lối mới với thầy"]);
+/* E2-PARITY-FIX-2 (law 1 scan map, RV-E2-37 FAIL 1–2): her «Cầu tự · nhẹ» card IS the two-way deed TW pray (jgthai cauNhe calls TW.pray req / o / run, the NPC
+   runs it through SOC.pray) → the pray key; «Cầu con · nặng» is NOT pray: it maps through AGC3BTN.cau to its own NPC deed cx3:cau (the same cauNang act) */
+KEYLAB["pray"]=(KEYLAB["pray"]||[]).concat(["Cầu tự"]);
 /* row11-law1 r2 (door era): ACT-MERGE / ACT-MOVE door and way labels → the same act keys the NPC side holds: «Dâng lễ vật» (jamove Emperor / Thái hậu
    door, x:giftemp = a gift from her chest = cx:gift, the NPC's cx:gift reaches emp / th) · «Mua đồ» (j83 illDoor: the shop way «Nhờ thái giám mua đồ» = cx:buy)
    · «Thêm thái giám» (j10 hire eunuch: the NPC's cx3:hire p3HireRole picks maid OR eunuch) */
 KEYLAB["cx:gift"]=KEYLAB["cx:gift"].concat(["Dâng lễ vật"]);KEYLAB["cx:buy"]=KEYLAB["cx:buy"].concat(["Mua đồ"]);KEYLAB["cx3:hire"]=["Thêm cung nữ","Thêm thái giám","Nội vụ phủ: thêm cung nữ","Nội vụ phủ: thêm thái giám","Thêm người hầu","Nội vụ phủ: thêm người hầu"];/* B-RV-3 (merge on LIVE 016a8c7c): E-N4-SERV made ONE «Thêm người hầu» button (j15 / j10 data-hire="any" → j29 hireCard) — the same hire road as the NPC cx3:hire */
 /* function class of a key (from the AG-ALL-2 parity table, after part 5): SAME = both sides call ONE function; NUM = same BAL row, two code paths */
-const SAMEPFX=["harm:","cx3:","hh:","ml:"];const SAMEK=new Set(["help","apol","visit","mediate","humil","test","drop","follow","gossip","flaunt","admon","warn","provoke","check","cx:buy","cx:gift","cx:ally",
+const SAMEPFX=["harm:","cx3:","hh:","ml:"];const SAMEK=new Set(["srv:promo"/* E2-PARITY-FIX-2: dbDo, one function for her and the NPC master */,"help","apol","visit","mediate","humil","test","drop","follow","gossip","flaunt","admon","warn","provoke","check","cx:buy","cx:gift","cx:ally",
  "cx2:bribeSrv","cx2:plantSrv","cx2:help","cx2:maidTalk","cx2:maidSpy","cx:study","maid:leave","maid:empTea","maid:poison","maid:follow","maid:cut","maid:listen","maid:scout","maid:watch","maid:pil"]);
 const fnClass=k=>SAMEK.has(k)||SAMEPFX.some(p=>k.startsWith(p))||/^[a-z]+$/.test(k)&&!/^effort$/.test(k)?"SAME":"NUM";
 /* documented exemptions (role, key or label, reason) — information-only buttons or a side with no state for it (ag-all-parity.md exemption lists) */
@@ -56,7 +59,10 @@ const ALIAS={"harm:ally":"cx:ally","harm:gift":"cx:gift","harm:petcare":"cx3:pet
    rules read by the RULE below (srNpcWho, amSendQ): «Điều đi việc ngoài» = srv:ngoai, «Gọi về hầu trong» = srv:back, «Tiến cử lên hầu Hoàng thượng» =
    srv:send (sendMaid / amRise «send»; was read as cx3:staffUp «Tiến cử» by prefix) */
 const SRCKEY=[[/^Ban thưởng$/,"cx3:staffThuong"],[/^Răn dạy( vì .*)?$/,"cx3:staffPhat"],[/^Trả về Nội vụ phủ$/,"cx3:staffDoi"],[/^Xin ghi công$/,"cx3:staffUp"],
- [/^Điều đi việc ngoài$/,"srv:ngoai"],[/^Gọi về hầu trong$/,"srv:back"],[/^Tiến cử lên hầu Hoàng thượng$/,"srv:send"]];const SRCSRV=/^talk:(maid|serv)$/;
+ [/^Điều đi việc ngoài$/,"srv:ngoai"],[/^Gọi về hầu trong$/,"srv:back"],[/^Tiến cử lên hầu Hoàng thượng$/,"srv:send"],
+ /* E2-PARITY-FIX-2 (law 11, same N7b family): «Thăng phẩm» (locked: the servant stands at her master's phẩm cap) / «Thăng phẩm lên <bậc>» = the vừa row of
+    jsrvroad srvRoadActs = dbDo; the NPC master walks the SAME dbDo by jaudit servRanks (npcWhy dbPromo) over the SAME dbNeed gate → srv:promo (RULE below) */
+ [/^Thăng phẩm( lên .*)?$/,"srv:promo"]];const SRCSRV=/^talk:(maid|serv)$/;
 /* N7b: a label that only LOOKS like a key by prefix — «Mua chuộc nhân chứng» is the jcover witness way (exempt row, covNpcTurn), never cx2:bribeSrv «Mua chuộc»
    a servant (maid column P-ONLY cx2:bribeSrv by prefix only) */
 const NOKEY=new Set(["Mua chuộc nhân chứng"]);
@@ -159,6 +165,12 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
       a new life's pool is empty until the first month, so only her (unlocked) button showed */try{const P=npool();const P0={maid:P.maid.slice(),eunuch:P.eunuch.slice()};UNDO.push(()=>{P.maid=P0.maid;P.eunuch=P0.eunuch});if(!P.maid.length||!P.eunuch.length)refillPool()}catch(e){}}],
   /* N7b: one servant of the doer's own household works OUTSIDE (jsrvroad s.ngoai) — «Gọi về hầu trong» (her card) and the NPC master's call-back
      (srNpcWho back) are judged in the same state for both doers; her close maid too (her card shows the door on the close maid), undone after */
+  /* E2-PARITY-FIX-2 (N7b family, «Thăng phẩm» = srv:promo): the doer's own servants in the two states the vừa row names — one at her master's phẩm cap
+     (her row: locked «Thăng phẩm»; the NPC: dbNeed cap reached) and one maid below the cap with merit + regard enough (her row: «Thăng phẩm lên <bậc>»;
+     the NPC: jaudit dbPromo road open) — judged in the same state for both doers, undone after */
+  ["srv-promo",a=>{try{if(typeof srkMax!=="function")return;const L=(a.staff||[]).filter(x=>x&&!x.out&&!x.spyFor);const c=L[0],m=L.find(x=>x!==c&&x.role==="maid");
+    for(const sv of [c,m])if(sv){const b={rk:sv.rk,mp:sv.mp,loyal:sv.loyal};UNDO.push(()=>{for(const k in b){if(b[k]===undefined)delete sv[k];else sv[k]=b[k]}})}
+    if(c)c.rk=srkMax(a,c);if(m){const mx=srkMax(a,m);m.rk=Math.max(1,Math.min(srk(m),mx-1));m.mp=BAL.dbMerit;m.loyal=Math.max(m.loyal||0,BAL.dbLoyal,BAL.loy.trust)}}catch(e){}}],
   ["srv-out",a=>{const L=[(a.staff||[]).find(x=>x&&!x.out&&!x.spyFor),a===S?S.maid:null].filter(Boolean);for(const sv of L){const n0=sv.ngoai;UNDO.push(()=>{if(n0===undefined)delete sv.ngoai;else sv.ngoai=n0});sv.ngoai={w:wk()}}}],
   ["rival-down",a=>{for(const t of others(a))if(t!==S){t.confined=2}}],
   /* part 2: her rouge boxes ran out (jration): both doers miss every part, so the borrow / beg / steal roads open for her and for an NPC */
@@ -272,6 +284,10 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
    if(g0(v)==="consort"||g0(v)==="hh"){try{if(typeof srNpcWho==="function"){for(const sv of (v.staff||[]).filter(x=>x&&!x.spyFor&&!x.ngoai).slice(0,3)){const t0=sv.tin;
        for(const tn of [10,25,30,45,60]){sv.tin=tn;if(srNpcWho(v,false).includes(sv))addN(role,"srv:ngoai","srNpcWho")}if(t0===undefined)delete sv.tin;else sv.tin=t0}
       for(const sv of (v.staff||[]).filter(x=>x&&!x.spyFor&&x.ngoai)){const t0=sv.tin;for(const tn of [10,45,60,80]){sv.tin=tn;if(srNpcWho(v,true).includes(sv))addN(role,"srv:back","srNpcWho")}if(t0===undefined)delete sv.tin;else sv.tin=t0}}
+     /* E2-PARITY-FIX-2: «Thăng phẩm» = srv:promo, read by the SAME shape as her vừa row on each own servant: dbNeed(master, servant) cap reached → her row
+        is the locked «Thăng phẩm» (held, locked — as the probe counts her locked rows); merit enough → «Thăng phẩm lên <bậc>» (the jaudit NPC road dbDo);
+        merit short → «Xin ghi công» (cx3:staffUp, not this key). Pure read, no state */
+     if(typeof dbNeed==="function"&&typeof dbDo==="function")for(const sv of (v.staff||[]).filter(x=>x&&!x.out)){try{const D=dbNeed(v,sv);if(!D[0].ok||(D[2]&&D[2].ok)){addN(role,"srv:promo","dbNeed");break}}catch(e){E("srvPromo",e)}}
      if(typeof amSendQ==="function"&&v.maid){try{if(AG.nc)delete AG.nc[v.id]}catch(e){}/* her needs of THIS world (agNeedsC keeps one per week) */}if(typeof amSendQ==="function"&&v.maid)for(let i=0;i<300;i++)if(amSendQ(v)){addN(role,"srv:send","amSendQ");break}}catch(e){E("srvRoadNpc",e)}}
    for(let t=0;t<TRIES;t++){try{for(const o of agOptsG(v,Object.assign({},N0),null)||[])(addN(role,o.k,"agOptsG"),addT(role,o.k,v,o.t))}catch(e){E("agOptsG",e)}
     /* allot-pace (drift-2 method, no exempt): a social act's target (jagent AGSOC: «Lạnh nhạt», «Khiêu khích»…) is ONE hashed pick (mindPickBy keyed on
@@ -415,13 +431,15 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
    const L=[];for(const v of liveRivals(true))for(const s of (v.staff||[]))if(s&&s.role==="maid"&&g0(s)==="maid")L.push([v,s]);
    for(const [v,s] of L.slice(0,16)){const l0=s.loyal;for(const lo of [l0,10]){s.loyal=lo;if(eitPilWho(v).some(c=>c.s===s))addN("maid","maid:pil","eitPilWho")}s.loyal=l0}}catch(e){E("pil",e)}
   /* PROMOTION (player): srvRise, then the same S with the maid origin removed (= a born Đáp ứng in the same world): the act sets must be equal */
-  try{S.age=Math.max(S.age||0,18);srvRise("role-parity scan");res.upMe={ok:!isSrv()&&S.rank===0,rank:S.rank};S.preg=0;S.hidden=false;playerLabels("up");
+  /* E2-PARITY-FIX (B): BOTH promotions obey the same consort cap (roomFor, BAL.harem.cap); the TEST world gives one free seat for each rise, then puts the cap back */
+  const capUp=()=>{const c0=BAL.harem.cap;BAL.harem.cap=Math.max(c0,liveRivals(true).length+2);return ()=>{BAL.harem.cap=c0}};
+  try{S.age=Math.max(S.age||0,18);{const back=capUp();try{srvRise("role-parity scan")}finally{back()}}res.upMe={ok:!isSrv()&&S.rank===0,rank:S.rank};S.preg=0;S.hidden=false;playerLabels("up");
    const sv=S.srv;delete S.srv;playerLabels("t1me");S.srv=sv}catch(e){E("upMe",e)}
   /* B4: the NPC promotion runs in the SAME world as hers (this maid-life page, right after her srvRise): the «up» column compares one world, not two */
   /* PROMOTION (NPC): an NPC maid raised by amRise, then her exact clone with the maid origin removed (= a born Đáp ứng): the act sets must be equal */
   try{const o=liveRivals(true).find(x=>!x.out&&x!==S&&(x.staff||[]).some(s=>s&&s.role==="maid"))||liveRivals(true).find(x=>!x.out&&x!==S);
    let m=(o.staff||[]).find(s=>s&&s.role==="maid");if(!m){fillStaff(o,true);m=(o.staff||[]).find(s=>s&&s.role==="maid")}
-   const before=rivals.length;amRise(m,o,"send");const n=rivals[rivals.length-1];res.upNpc={ok:rivals.length>before&&n.rank===0,grp:g0(n),rank:n.rank,fromMaidOf:n.fromMaidOf||null};
+   const before=rivals.length;{const back=capUp();try{amRise(m,o,"send")}finally{back()}}const n=rivals[rivals.length-1];res.upNpc={ok:rivals.length>before&&n.rank===0,grp:g0(n),rank:n.rank,fromMaidOf:n.fromMaidOf||null};
    n.preg=0;n.hidden=false;const b=JSON.parse(JSON.stringify(Object.assign({},n,{staff:null,maid:null})));b.id=++rid;b.staff=n.staff;b.maid=n.maid;for(const k of ["fromMaid","fromMaidOf","wasMaid"])delete b[k];if(b.ag)delete b.ag.o;rivals.push(b);
    for(const t of liveRivals(true))if(t!==n&&t!==b){try{(t.rl=t.rl||{})[b.id]=(t.rl||{})[n.id];if(t.aff)t.aff[b.id]=t.aff[n.id];/* allot-pace: oán toward an NPC lives in t.ro[id] (j9 oan; t.oan is her NUMBER toward the player) — the old copy wrote t.oan[id], a no-op, so the clone had no foes */(t.ro=t.ro||{})[b.id]=(t.ro||{})[n.id]}catch(e){}}
    try{if(S.rl)S.rl[b.id]=S.rl[n.id];if(S.ro)S.ro[b.id]=S.ro[n.id]}catch(e){}

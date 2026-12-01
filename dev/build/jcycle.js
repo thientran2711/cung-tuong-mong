@@ -51,7 +51,7 @@ if(typeof BAL==="object")BAL.cyc={
  /* FERTILE WINDOW (owner 16/11 s9, D57 review/preg-rate, option 4 = 1+3): conception per night × by where the night falls in HER TRUE cycle
     (not what she reported): peak = the tuần after her cycle tuần (≈ 10–17 days after it starts), low = the tuần before it, cyc = her cycle
     tuần itself (a tryst / stolen night). No cycle (age ≥ 50, pregnant) → × 1. The base itself was doubled in BAL.conc (jbal.js). */
- fert:{peak:1.6,low:.5,cyc:.1},
+ fert:{peak:1.2,low:.6,cyc:.1},/* conc-up3 30/11 (owner ~06:40Z): peak 1.6 → 1.2, low .5 → .6, with BAL.nt.concF 1.6 = a Sủng 60 night ≈ 60 % in the fertile tuần, ≈ 30 % in the other (the fertile tuần = × 2; the peak stays the high tuần, option 4) */
  /* CYCLE LENGTH (owner 16/11 19:05Z OD:L1397, review/cycle-roll): EACH MONTH each woman rolls one of these day counts (player, NPCs,
     co-op friend entry alike); seed = her name + the month index (S.turn: one value per year+month), so both co-op seats roll the same. */
  len:[5,6,7]};
@@ -126,8 +126,8 @@ function cyLuiO(){const loyal=(S.maid&&S.maid.loyal)||50;return oddsCl(od(B().ba
 /* a lie's fail-loss per tier (KYN-TIER law 2); an old BAL with a plain number reads the same for both tiers */
 function cyLieL(st,k){const v=((B().rep||{})[st==="sung"?"lieSung":"lieDanh"]);return typeof v==="number"?v:((v||{})[k==="giau"?"giau":"som"]||0)}
 function cyLieO(k){const G=(B().rep||{}).lieGap||{};return oddsCl(cyLuiO()-(G[k==="giau"?"giau":"som"]||0))}
-function lockCyc(id,re){const p0=PEND[id];if(!p0)return;PEND[id]=function(){const d=p0.apply(this,arguments);try{if(d&&d.o){const o=d.o.find(o=>re.test(o.n||""));if(o){const lk0=o.lk;o.lk=()=>cyTray(S)?RSN:(typeof lk0==="function"?lk0():"")}}}catch(e){}return d}}
-lockCyc("ksp",/^Tắm gội chờ giá/);lockCyc("empnight",/^Thắp đèn hầu rượu/);
+function lockCyc(id,re,all){const p0=PEND[id];if(!p0)return;PEND[id]=function(){const d=p0.apply(this,arguments);try{if(d&&d.o){for(const o of (all?d.o.filter(o=>re.test(o.n||"")):[d.o.find(o=>re.test(o.n||""))])){if(!o)continue;const lk0=o.lk;o.lk=()=>cyTray(S)?RSN:(typeof lk0==="function"?lk0():"")}}}catch(e){}return d}}
+lockCyc("ksp",/./,1);/* RV-E2-36 (dead-card gate 85, law 11 jnolock family): on the tray every pillow act is closed, so the card itself carries the kit close road «Lui» with the reason (the same road the jnolock net adds at show time, now in the data — LIVE kept «Cáo bệnh» here) */{const pk=PEND.ksp;if(pk)PEND.ksp=function(){const d=pk.apply(this,arguments);try{if(d&&d.o&&cyTray(S)&&!d.o.some(o=>o&&(o.__nlAdd||o.__cyLeave)))d.o.push({n:"Lui",fx:{},x:RSN,go:()=>{},__cyLeave:1})}catch(e){}return d}}/* E2-NIGHT-FLOW: the ksp card is the night itself — every pillow act closes with the reason */lockCyc("empnight",/^Thắp đèn hầu rượu/);
 const fl0=flip;flip=function(){const r=fl0.apply(this,arguments);try{if(!S||S.dead)return r;
   const d=S.nightWhy;if(d&&d.wk===wk()&&Array.isArray(d.rows))for(const row of d.rows){const p=row.id==="me"?S:(rivals||[]).find(v=>v.id===row.id);if(p&&cyTray(p)&&!(row.reasons||[]).some(x=>x.k==="cyc"))(row.reasons=row.reasons||[]).push({k:"cyc",t:"đang kỳ nguyệt sự",pub:p===S})}
   if(typeof isSrv==="function"&&isSrv())return r;if(typeof isKc==="function"&&isKc())return r;/* at home before the palace: no Kính sự phòng, no thẻ bài (review/ob-ngoaicung) */const c=cyb();
