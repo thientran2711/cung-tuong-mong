@@ -46,6 +46,8 @@ function endDirOf(h,t,fate,live,ep){const H=strip(h),F=strip(fate);
  if(isHome()){const r=rareHit();if(r&&/^kcR\d/.test(r.a||"")&&EB().rare[r.a])return EB().rare[r.a]}
  if(HEAD_DIR[H])return HEAD_DIR[H];{const d=succDir(H);if(d)return d}
  if(/lãnh cung/i.test(`${H} · ${F}`))return"tu";
+ /* biệt cung after the reign change (E2-N22-CLOSURES unit (2), «Dời ra biệt cung sau quốc tang» / «Dưỡng thai nơi biệt cung»): she stays, set apart → giữ phận */
+ if(/biệt cung/i.test(`${H} · ${F}`))return"giu";
  const k=ep&&ep.k?ep.k:(typeof lpvKindOf==="function"?lpvKindOf(h,fate,t,live):"");if(k&&KIND_DIR[k])return KIND_DIR[k];
  let ty="";try{ty=typeof kesLife==="function"?kesLife(h,fate,live):""}catch(e){}
  return ty==="exile"?"tu":ty==="throne"?"quyen":ty==="leave"?"roi":"giu"}

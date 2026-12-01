@@ -28,10 +28,13 @@ const EXPECT={/* palace closures */"Xuất gia":"roi","Lãnh cung":"tu","Đượ
  /* home road (jkc / jkc2) */"Bỏ trốn":"tu"/* the drowning: a death */,"Nữ phu tử":"giu","Làm thiếp nhà phú hộ":"theo","Làm người ở nhà lý trưởng":"giu","Công chúa ở lại cố quốc":"giu","Ở lại quê nhà":"giu",
  "Chính thất hầu phủ":"theo","Gả xa":"theo","Làm thiếp nhà quyền quý":"theo","Vợ quan thanh liêm":"theo","Bỏ trốn cùng người thương":"theo","Vợ Trạng nguyên":"theo","Vương phi":"theo",
  "Nữ tướng Nhạn Môn":"roi","Hòa thân thay công chúa":"theo","Nữ thương Giang Nam":"quyen",
- /* deaths named by a closure head */"Hồng nhan bạc mệnh":"tu","Tư thông bị phát giác":"tu","Ban chết":"tu"};
+ /* deaths named by a closure head */"Hồng nhan bạc mệnh":"tu","Tư thông bị phát giác":"tu","Ban chết":"tu",
+ /* E2-N22-CLOSURES (merge-time) */"Một đời nơi lãnh cung":"tu"};
 /* heads no literal caller passes today (other seats / dynamic callers) — kept as spec rows */
 const SPEC=[['Tuổi xuân tàn trong lãnh cung','Tuổi xuân qua đi trong lãnh cung',true,'tu'],['Thái phi theo con ra phủ','Thái phi theo con ra phủ',true,'roi'],
- ['Cùng người du ngoạn thiên hạ','Theo Hoàng thượng du ngoạn thiên hạ',true,'ht']];
+ ['Cùng người du ngoạn thiên hạ','Theo Hoàng thượng du ngoạn thiên hạ',true,'ht'],
+ /* E2-N22-CLOSURES unit (2) heads (review/e2-n22-closures, not on this base yet): lãnh cung for life + biệt cung at the reign change */
+ ['Một đời nơi lãnh cung','Một đời nơi lãnh cung',true,'tu'],['Biệt cung','Dời ra biệt cung sau quốc tang',true,'giu'],['Biệt cung','Dưỡng thai nơi biệt cung',true,'giu']];
 const DEATHS=[['Hồng nhan bạc mệnh','bệnh nặng','Bệnh nặng'],['Hồng nhan bạc mệnh','bị đầu độc','Trúng độc'],['Ban chết','Bị ban chết.','Ban chết'],['Tư thông bị phát giác','x','Tư thông bị phát giác'],['Hồng nhan bạc mệnh','khó sinh','Khó sinh']];
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:755,height:1000},serviceWorkers:'block'});const p=await ctx.newPage();p.setDefaultTimeout(0);
  const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
