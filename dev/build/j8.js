@@ -409,7 +409,7 @@ PEND.night1=p=>{const E=S.emp,mood=BAL.night.mood[E.mood],go=b=>()=>{let s=p.q+b
   if(p.vp&&roll(BAL.rk.vpTake)){const n=vpItems(S).map(e=>(IT[e.k]||{}).n).join(", ");vpSeize(S);apply({danh:BAL.rl.j8.danhGo_2});s-=2;ex=`Hoàng thượng nhíu mày nhìn ${n}: “Phẩm vị gì mà dám dùng thứ này?” Đồ bị thu lại. Danh ${balSg(BAL.rl.j8.danhGo_2)}.`;log(ex)}
   pushFront(mkP("night2",{s,ex}),"Đêm thị tẩm")};
  /* E2-REPEAT (law 2): the two opening lines read the real season / weather / festival / his mood, never the last ones again (jrepeat nightTxt); kept on p */
- if(p&&p.it==null)p.it=typeof nightTxt==="function"?nightTxt(E):null;
+ if(p&&p.it==null)p.it=typeof nightTxt==="function"?nightTxt(E,p):null;
  return{who:pEmp(),t:p&&p.it?p.it:`<p>Canh một, chăn gấm thêu phượng đưa ngươi vào Dưỡng Hòa điện.</p><p>Màn vàng rủ thấp. Hoàng thượng gác quyển sách${E.mood>=2?", day nhẹ thái dương":""}: “Lại đây.”</p>`,o:[
  {n:"Bàn thơ văn, cầm kỳ",fx:{},od:(has("trongtai")?3:S.tai>=60?1:0),x:nx(has("trongtai")?3:S.tai>=60?1:0,has("trongtai")?"ngài trọng tài, rất hợp":"",p),go:go(has("trongtai")?3:S.tai>=60?1:0)},
  {n:"Bàn chuyện thiên hạ",fx:{},od:(has("chamchinh")?3:-1),x:nx(has("chamchinh")?3:-1,has("chamchinh")?"ngài chăm chính sự, rất hợp":"ngài không thích phi tần bàn việc nước",p),go:go(has("chamchinh")?3:-1)},

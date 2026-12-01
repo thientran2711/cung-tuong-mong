@@ -2867,5 +2867,7 @@ BAL.dqCue={cueMs:2500};
    weekly-card cd BAL.ag.why.srvWk.cdM still applies on top); vMem = how many last variants are not reused while another fits;
    emoMin = a mood at least this strong is a real reason (scold «đang giận vì …» / reward «đang vui vì …»); weakSuc / lowTin / hiTin / hiTai =
    the real-state gates of the scold / reward reasons; svCauseYr = tuần the same servant does not report the same matter again;
-   pastFam = the random-cast dialogue families whose «shared past» lines need a real memory (B65; story roads nr / rd are not in it). */
-BAL.rep={cd:{cnvFrame:18,cnvScold:6,srvRew:6},vMem:3,emoMin:20,weakSuc:40,lowTin:30,hiTin:70,hiTai:40,svCauseYr:36,pastFam:["ky","j68","j72","j7","j70","wc"]};
+   (FIX r2: pastFam gone — the past-deed gate is a hand-made per-line list in jrepeat PAST_LN, no word regex.)
+   cd.etq = tuần a host does not ask for the greeting again after she bowed to her; etqLong = tuần the guest-greeting card (j77 accEtqCard) waits before it explains the whole lệ again to the same host; between, it opens
+   with a short real line (buổi / weather / festival / her illness), never the last vMem openings again. */
+BAL.rep={cd:{cnvFrame:18,cnvScold:6,srvRew:6,etq:3},vMem:3,emoMin:20,weakSuc:40,lowTin:30,hiTin:70,hiTai:40,svCauseYr:36,etqLong:36};
