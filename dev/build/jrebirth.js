@@ -38,7 +38,7 @@ function rbMsMark(T,pay){const B=BAL.rb.ms,got=[];const chk=(kind,have)=>B[kind]
    const got=tron?rbMsMark(T,true):[];rbSet(T);
    if(got.length){const sum=got.reduce((a,x)=>a+x[1],0);pdSet(pdGet()+sum);S.pdLife=(S.pdLife||0)+sum;
     got.forEach(([n2,pd])=>{try{log(`<span class="pdl">+${pd} Phúc duyên: mốc luân hồi «${n2}».</span>`)}catch(x){}});
-    if(m)m.h+=`<p class="pdend">Mốc luân hồi ${got.map(([n2,pd])=>`«${n2}»: <b class="g">+${pd} Phúc duyên</b>`).join(", ")} · Tổng: <b>${pdGet()}</b>.</p>`}}
+    if(m){const L=`<p class="pdend">Mốc luân hồi ${got.map(([n2,pd])=>`«${n2}»: <b class="g">+${pd} Phúc duyên</b>`).join(", ")} · Tổng: <b>${pdGet()}</b>.</p>`;/* right under the life's Phúc duyên line (j52), else at the end */const i=m.h.lastIndexOf('<p class="pdend">');const j=i<0?-1:m.h.indexOf('</p>',i);m.h=j<0?m.h+L:m.h.slice(0,j+4)+L+m.h.slice(j+4)}}}
   if(m&&Q[0]===m)showModal()}catch(e){console.error("rebirth",e)}
  return r}})();
 /* the end card's «Chuyển kiếp» = start() while the life just ended and the title is not up (the title's «Bắt đầu kiếp mới» calls start() with the title open) */
