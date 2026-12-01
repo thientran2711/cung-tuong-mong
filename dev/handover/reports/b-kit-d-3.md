@@ -1,0 +1,23 @@
+# B-KIT-D-3 report (worker, child of FOREMAN B c6; session_01N1tNP3num6of4eadD8FoTL; depth 7; START_CTX ~3 %)
+PRIORITY #1 CHECK: read b-kit-d-2.md FINAL HANDOVER + FOREMAN_B_STATUS tail + b-rv-10.md REVIEW 2; reused review/kit-face-tests-fix-2 05a46f3b + review/kit-spk-face 3f40775a; git grep main/review: no K-Q-RAW branch.
+
+## JOB A — review/kit-face-tests-fix-2 05a46f3b
+Keeper 14 OK re-asked 22:00Z (reply to this session). B-QC-2 started qc on LIVE 98fc3b0d = review/qc-kit-face-tests-fix-2-m d98b2215 (~45 min). Then RV READY → B-RV-10.
+
+## JOB B — review/kit-spk-face 3f40775a
+Keeper OK ✔. B-QC-3 queued (after winloss-u3 gates → plaque-kem-u3 → boot-life-family), merge LIVE 98fc3b0d, reply to me. Keeper asked to send the flip-move r6 «figure that cannot stand» rule when fixed (no r6 branch yet) — align then.
+
+## JOB D — K-Q-RAW-ZERO → review/kit-q-raw 1607ec42 (on LIVE 98fc3b0d)
+KIT CHECK: inside kaRows (j63) only; no new part.
+Root: kaRows' zero rule caught only SIGNED zeros («Sắc +0»); an unsigned zero («Hoàng hậu thiện cảm 0», a liking at its floor) went on as a value, kaSent read «thiện cảm» GREEN → under «kèm:» after «hỏng:» it became a green Được of block b = shown in the Bại row; under «hỏng:» a red Bại item; under «được:» a gain.
+Fix (whole zero family, every label): helper `kaZero` (signed + unsigned) → Ghi chú «… không đổi» (KIT line «a gain that rounds to 0» rewritten in place); `real()` ignores zeros (sure/rolled decision); a ROLLED card whose only failure piece moved 0 keeps Bại «không mất gì» neutral (= K-HINT-ZERO-ROW of the hint path). Tốn zeros: K-TON-ZERO unchanged. Census hook window.__kaZero.
+Census: kit-hint-all walk 941 real options (Fold) → 0 unsigned zeros met → no real card changes; HIDDEN 0.
+| scan (Fold 755x1000 + iPad 1180x820) | LIVE 98fc3b0d | fix 1607ec42 |
+|---|---|---|
+| kit-q-raw (new: unit every label × signed/unsigned + real modal) | FAIL 22 (17 unit + 5 modal) ×2 devices | ALL PASS |
+| kit-tier-rows · kit-ton-zero · kit-ton-row 18 · kit-kem-row · kit-win-pay · kit-hint-road · one-core-guard · kit-std-scan | PASS | PASS |
+| door-row-hint | bad 0 | bad 0 |
+| kit-evid-exact | 66/66 | 83/83 (life-dependent count) |
+| kit-hint-all census | — | ALL PASS, 941 options, HIDDEN 0 |
+Merge check: clean with kit-hint-winloss-rv10 35e4b839, kit-face-tests-fix-2 05a46f3b, kit-spk-face 3f40775a.
+Gates: keeper 14 OK asked 22:15Z → qc → RV READY B-RV-10.
