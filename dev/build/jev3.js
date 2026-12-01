@@ -43,7 +43,7 @@ function ev3IsBac(c){return ev3BacOf(c)>0}
 function ev3Twin(v,t){try{if(!v||!ev3IsBac(v)||typeof twinN!=="function"||typeof twinSuc!=="function")return null;const b=ev3BacOf(v),sc=twinSuc(-b,null,t==null?null:t),nm=ev3Pl(v.n),sp=v.__s;
  let o;if(sp&&typeof ch70==="function"&&!v.ev3bac&&v.go===sp.go0){const x=Object.assign({},sp.s,{c:twinC(sp.s.c||{},null,t==null?null:t)});o=ch70(twinN(nm),x)}
  else{const g0=v.go,fb=v.fx&&v.fx.bac<0?-v.fx.bac:0,cb=v.ev3bac||0;const fx=Object.assign({},v.fx||{});delete fx.bac;fx.suc=(fx.suc||0)-sc;
-  o=Object.assign({},v,{n:twinN(nm),fx,ev3bac:0,x:String(v.x||"").replace(/(kèm: )?Bạc -\d+(, )?/g,"").replace(/ · $/,""),
+  o=Object.assign({},v,{n:twinN(nm),fx,ev3bac:0,x:ev3Strip(v.x),
    go:function(){const b0=S.bac||0;if(cb)S.bac=b0+cb;let r;try{r=g0?g0.apply(this,arguments):undefined}finally{if(cb&&(S.bac||0)>=b0+cb)S.bac=(S.bac||0)-cb}return r}})}
  o.ev3tw=1;if(t!=null)o.tier=t;return o}catch(e){console.error("ev3Twin",e);return null}}
 function ev3Tw(L,t){if(!L.length||!L.every(ev3IsBac))return L;return L.concat(L.map(v=>ev3Twin(v,t)).filter(Boolean))}
@@ -53,8 +53,13 @@ function ev3Keep(o,r){try{Object.defineProperty(o,"__ev3r",{value:r,configurable
 function ev3Rebuild(r){try{return r.fold?ev3FoldOut(r.L):ev3Tier(r.name,r.tier,r.L,r.pick,true)}catch(e){console.error("ev3Rebuild",e);return null}}
 function ev3Repick(m){if(!m||!Array.isArray(m.opts)||!m.opts.some(o=>o&&o.__ev3r))return false;m.opts=m.opts.map(o=>{if(!o||!o.__ev3r)return o;const n=ev3Rebuild(o.__ev3r);return n||o});return true}
 /* the variant that ran is named in the result (OD L2897) */
+/* LAW 3 (RV-D-7 #1): a road whose own go charges the Bạc (ev3bac, e.g. «Dò la» → runAct spy) shows that Bạc on its face like an fx.bac road: the button carries
+   fx.bac = −ev3bac (the kit's Tốn row and the poor-lock read it; the SAME actBac number, law 4), the «kèm: Bạc -n» line leaves x (never shown twice), and its go
+   hands the fx back before the act charges its own price, so she pays exactly once and exactly the n on the face. */
+function ev3Strip(x){return String(x||"").replace(/(<span class="r">)?Bạc -\d+(<\/span>)?(, )?/g,"").replace(/,? ?<span class="r"><\/span>/g,"").replace(/ · kèm: (?=( · |$))/g,"").replace(/ · $/,"")}
 function ev3Name(o,v,tier,vars){const g0=v.go,nm=ev3Pl(v.n);o.ev3={tier:tier==null?null:tier,pick:nm,vars:vars.map(x=>ev3Pl(x.n))};
- o.go=function(){try{if(vars.length>1)log(`<span class="past">Ngươi liệu theo cách: ${nm}.</span>`)}catch(e){}return g0?g0.apply(this,arguments):undefined};return o}
+ const cb=v.fx&&v.fx.bac<0?0:(v.ev3bac||0);if(cb>0){o.fx=Object.assign({},o.fx||{},{bac:-cb});o.x=ev3Strip(o.x);if(o.ev3bac!=null)o.ev3bac=0;o.ev3pay=cb}
+ o.go=function(){if(cb>0)S.bac=(S.bac||0)+cb;/* the fx took it: the act takes its own price now */try{if(vars.length>1)log(`<span class="past">Ngươi liệu theo cách: ${nm}.</span>`)}catch(e){}return g0?g0.apply(this,arguments):undefined};return o}
 /* (A) fold every bạc twin into its way's button (in place: the way's index is kept, the twins after it leave the list) */
 function ev3Fold(m){try{if(!ev3On()||!m||!Array.isArray(m.opts))return m;const rp=ev3Repick(m);if(rp&&!m.opts.some(ev3IsTwin)){m.__ev3o=m.opts;return m}if(!rp&&m.__ev3o===m.opts)return m;const O=m.opts;if(!O.some(ev3IsTwin)){let R=O;try{R=ev3Hand(m,O)}catch(e){console.error("ev3Hand",e)}if(R!==O){m.opts=R;m.__ev3n=O.length;try{Object.defineProperty(m,"__ev3src",{value:O,configurable:true,writable:true,enumerable:false})}catch(e){}}m.__ev3o=m.opts;return m}
  const base=O.map(()=>null),twinOf=O.map(()=>[]);const byName={};O.forEach((c,i)=>{if(!ev3IsTwin(c))byName[ev3Pl(c.n)]=i});
@@ -97,7 +102,7 @@ function ev3Tier(name,tier,vars,pick,kept){let L=(vars||[]).filter(Boolean);if(!
 (function(){if(typeof thrOpts70!=="function")return;const o0=thrOpts70;thrOpts70=function(v){const O=o0.apply(this,arguments);try{if(!ev3On()||!Array.isArray(O)||(O.length<=BAL.ev3.max&&!O.some(ev3IsBac)))return O;
  /* (the seen card's splice, j70 «the 'seen' dialog also offers…», reads «Xin Thái hậu…» by name from here: the VỪA button keeps that name, so it still finds it) */
  const f=re=>O.find(c=>re.test(ev3Pl(c.n)));const tm=f(/^Tránh mặt/),nh=f(/^Nhờ .* để ý/),th=f(/^Xin Thái hậu che chở/),dl=f(/^Dò la/),tg=f(/^Tố giác/);
- /* «Dò la» pays its Bạc inside runAct spy (actBac, jecon): its price is a Bạc cost for the pick and for law 2 */try{if(dl&&typeof actBac==="function")dl.ev3bac=actBac("spy",S,v)}catch(e){}
+ /* «Dò la» pays its Bạc inside runAct spy (actBac, jecon): its price is a Bạc cost for the pick and for law 2 *//* a live price: read again at every re-pick (ev3Repick at draw) */try{if(dl&&typeof actBac==="function")Object.defineProperty(dl,"ev3bac",{get:()=>{try{return actBac("spy",S,v)}catch(e){return 0}},set:()=>{},enumerable:true,configurable:true})}catch(e){}
  /* NHẸ «Giữ mình»: a friend who watches for her (when she has one) · else keep away from her · VỪA «Xin Thái hậu che chở» · NẶNG «Ra đòn trước»: accuse (proof enough) else spy for proof */
  const R=[ev3Tier("Giữ mình",0,[nh,tm],L=>nh||tm),ev3Tier("Xin Thái hậu che chở",1,[th]),ev3Tier("Ra đòn trước",2,[tg,dl],L=>tg&&ev3Can(tg)?tg:dl)].filter(Boolean);return R.length?R:O}catch(e){console.error("ev3 thr70",e);return O}}})();
 /* j67 hồi: the card's ways carry the twin flag and their way's index (opts67 appends ALT67 / altOf67 after the hồi's ways; the hand ALT67 routes have their own names) */
