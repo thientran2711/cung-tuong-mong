@@ -17,8 +17,8 @@ Scan dev/test/f-pfig-scan.js, 3 lives (srv, con, srv) × 24 buổi, KNOWN-BUT-GR
 | npc c:tq (Tổng quản) | 72 | 0 |
 | peddler | 72 | 0 |
 | rival / hh / emp / th / elder / ksp / ty / man / srv:* | 0 | 0 |
-| kid (unmet royal child) | 312 | 312 — BY DESIGN (OD L441 «Unmet children: grey child silhouette», L586 face after meeting) |
-| npc c:tgk «Quản sự Tân Giả khố», c:ttp «Thầy dạy» | 124 | 124 — a TITLE with no person (no entity to hold a face): residual, see below |
+| kid (unmet royal child) | 312 | 264 (different random lives; unchanged rule) — BY DESIGN (OD L441 «Unmet children: grey child silhouette», L586 face after meeting) |
+| npc c:tgk «Quản sự Tân Giả khố», c:ttp «Thầy dạy» | 144 | 144 — a TITLE with no person (no entity to hold a face): residual, see below |
 Strangers (name «Người lạ / cung nữ ???») are grey on purpose (KIT §59.1, OD L165/L586: face + name only after she meets them) — not changed.
 Residual / questions for FOREMAN F / owner (not done, not mine to decide):
 1. Title-only placeholders (Quản sự Tân Giả khố, Thầy dạy Thượng thư phòng, Quản sự Ngự thiện phòng, Sư cô Phật đường: jplx.js) are not persons. If the owner wants a face on them, they need an entity (S.court-like) — design call.
