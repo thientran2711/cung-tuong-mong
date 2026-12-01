@@ -11,7 +11,7 @@ const [,,URL,OUT,SZ,SC]=process.argv;const [WH,DPR]=(SZ||'755x1000@1').split('@'
 const src=fs.readFileSync(__dirname+'/act-audit.js','utf8');const LIB=src.slice(src.indexOf('String.raw`')+11,src.indexOf('})();`;')+5);
 const PROBE=String.raw`
 window.DRH={};
-DRH.STAT=/^(Sủng|Danh|Đức|Bạc|Sức|Tâm cơ|Tai mắt|Chứng cứ|Sắc|Tài|Ân tình|Văn|Võ|Cầm|Kỳ|Thư|Họa|Hồi môn|Gia thanh|Thái hậu|Hoàng hậu|Hoàng thượng|Bề trên|Phi tần)\b/;
+DRH.STAT=/^(Sủng|Danh|Đức|Bạc|Sức|Tâm cơ|Tai mắt|Chứng cứ|Sắc|Tài|Ân tình|Văn|Võ|Cầm|Kỳ|Thư|Họa|Hồi môn|Gia thanh|Thái hậu|Hoàng hậu|Hoàng thượng|Bề trên|Phi tần|[Tt]hiện cảm)(?![\p{L}])/u;/* KEEPER r10 ticket 3 (B-KIT-ROWS-9): «thiện cảm +» (the one she meets / gives to likes her more, Tặng quà) is a REAL gain (law 3) — only with + marks; «thiện cảm −» stays a loss */
 /* E-GAIN3-LIVE: her regard / trust for someone, every pronoun form (own copy: the test does not trust the code under test) */
 DRH.REG=/(?:quý|tin|thương|nể|mến|kính)\s+(?:ngươi|ta|bổn cung|nàng)(?![\p{L}\d])|thiện cảm|quý nhau/u;
 DRH.CK={"Sủng":"sung","Danh":"danh","Đức":"duc","Bạc":"bac","Sức":"suc","Tâm cơ":"tamco"};

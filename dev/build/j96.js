@@ -90,9 +90,11 @@ Object.assign(TOK67,{lv:()=>{const m=man96();return m?m.name:"người xưa"},lv
 (function(){const p0=pickNext67;pickNext67=function(A){const a=ARC67[A.a];if(!a||!a.ord)return p0.apply(this,arguments);
  while(A.i<A.seq.length){const L=a.ord[A.i]||[];const id=L.find(x=>!A.used.includes(x)&&beatOk67(A,x));if(id){A.nb=id;return id}if(A.i===A.seq.length-1){A.nb=null;return null}A.seq.splice(A.i,1)}
  A.nb=null;return null}})();
-/* event choices show only their cost (owner rule); the result card shows the true numbers */
+/* event choices: law 3 (OD 18/11 ~09:20Z, OD 30/11 ~01:24Z; canon overwrite of the old «only their cost» line, OD L2677–2678): Tốn exact + Được / Mất as marks
+   from the j67 line itself (her own stats the tap moves — EV-FACE-NUM-3: «Giữ tín vật …» took Sức +2 with «Được: không»); the heart / tình / suspicion
+   numbers of the arc (adj96 h / t / sus) stay off the card; the result card shows the true numbers. A rare choice keeps its own line. */
 (function(){const p0=PEND.j67;PEND.j67=function(p){const d=p0.apply(this,arguments);try{if(d&&p&&/^tm96/.test(p.a)){const A=th67(p.t),b=beatDef67(A,p.b);const O=opts67(A,b);
- d.o.forEach((x,i)=>{const o=O[i]||{},c=fmt(o.c||{});x.j67=o.rare?[c?"tốn: "+c:"","(Cơ duyên hiếm)"].filter(Boolean).join(" · "):(c?"tốn: "+c:"tốn: không");x.x="";if(o.rare){x.r97=1;rareReg96()}})}}catch(e){console.error(e)}return d}})();
+ d.o.forEach((x,i)=>{const o=O[i]||{},c=fmt(o.c||{});if(o.rare){x.j67=[c?"tốn: "+c:"","(Cơ duyên hiếm)"].filter(Boolean).join(" · ");x.x="";x.r97=1;rareReg96()}})}}catch(e){console.error(e)}return d}})();
 /* the rare ending leaves the palace for good: the life closes after the chapter card */
 (function(){const e0=end67;end67=function(A,k,ign){const r=e0.apply(this,arguments);try{if(A&&A.tron96&&!S.dead){const m=man96();A.tron96=0;
  over("Cao chạy xa bay",`${S.name} uống thuốc giả chết, được khiêng ra khỏi cung trong cỗ quan tài nhẹ bẫng. Ba ngày sau, trên con thuyền xuôi phương Nam, ${m?m.name.split(" ").slice(-2).join(" "):"người xưa"} nắm tay ngươi. Trong cung, người ta lập bài vị cho một phi tần bạc mệnh.`,`Giả chết, rời cung cùng ${m?m.name:"người xưa"}`,true)}}catch(e){console.error(e)}return r}})();
@@ -233,7 +235,7 @@ rareReg96();
 function A96f(f){const t=T96();if(!t)return;t.f=t.f||{};t.f[f]=1}
 function A96has(f){const t=T96();return !!(t&&t.f&&t.f[f])}
 /* the option cost may be a function (thuốc giả chết is cheaper for the physician) */
-(function(){const o0=opts67;opts67=function(A,b){const L=o0.apply(this,arguments);if(!A||!/^tm96/.test(A.a))return L;return L.map(o=>typeof o.c==="function"?Object.assign({},o,{c:o.c(A)}):o)}})();
+(function(){const o0=opts67;opts67=function(A,b){const L=o0.apply(this,arguments);if(!A||!/^tm96/.test(A.a))return L;return L.map(o=>typeof o.c==="function"?Object.assign({},o,{c:o.c(A),src67:o.src67||o}):o)}})();
 /* two-way, month by month: his heart follows hers; a man in love reaches out by himself (true news, real evidence) */
 function tm96Month(){const t=T96(),m=man96();if(!t||!m||!m.alive||S.dead||t.endC)return"";let ev="";
  const M=BAL.arc.t96;

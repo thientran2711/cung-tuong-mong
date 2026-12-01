@@ -260,11 +260,14 @@ function kitTgtW(p){let t=String(p).replace(/\s*\([^()]*\d[^()]*\)/g,"");
    stat («Sức −−−» looked like her Sức) nor as her fall («bị xét tội» red under her Mất while the author wrote it under «được»). Her own relation clauses
    («X quý ngươi +3», «X oán ngươi +6», «X nắm chứng cứ …») keep their own rules. Sign: no number → the line's own label (thành = her gain, hỏng / kèm =
    her loss); a rival consort's stat drop is her gain (KK56), a rise her loss; anyone else's stat → the label. */
-const KIT_REL_ME=/(quý|thiện cảm|tin|mến|oán|ghen|ghét|thù|hận)\s+(ngươi|ta|bổn cung)\b|nắm\b|chứng cứ về (ngươi|ta)\b/i;
+/* K-REL-TOK (§101 flip back words, FOREMAN D RV-D-4 obs b, B-KIT-ROWS-8): the relation tokens about HER (j68 relTok / evRelTok: «X thiện cảm -3» = X's liking for her,
+   «X quyến luyến +2», «X cảm kích +4», «X nể ngươi +1» / «X mếch lòng -2», «Thiện cảm X -3») are HER relation lines too: signed by their own number, read by the
+   stat path (marks), never as a clause about X (that read the sign from the line label → a liking going DOWN stood under «Được», and the amount became a word «-ba») */
+const KIT_REL_ME=/(quý|thiện cảm|tin|mến|oán|ghen|ghét|thù|hận)\s+(ngươi|ta|bổn cung)\b|nắm\b|chứng cứ về (ngươi|ta)\b|(thiện cảm|quyến luyến|cảm kích|nể ngươi|mếch lòng)\s*[-−+]\s?\d/i;
 function kitHintNamed(p){try{p=String(p||"");if(KIT_REL_ME.test(p))return null;const L=[].concat(typeof rivals!=="undefined"&&Array.isArray(rivals)?rivals:[],typeof S!=="undefined"&&S?[].concat(S.men||[],S.staff||[],S.srvs||[],S.maid?[S.maid]:[]):[],...(typeof rivals!=="undefined"&&Array.isArray(rivals)?rivals.map(v=>v&&Array.isArray(v.staff)?v.staff:[]):[]));
  let best=null;for(const v of L)if(v&&v!==S&&v.name&&v.name.length>1&&p.startsWith(v.name)&&/^[\s,:]/.test(p.slice(v.name.length)+" ")&&(!best||v.name.length>best.name.length))best=v;return best}catch(e){return null}}
 const KIT_NAMED_ST="Sắc|Sức|Danh|Sủng|Tài|Đức|Bạc|Tâm cơ|Ân tình";
-function kitNamedW(p,v,sg){const out=[0,1,2].map(lv=>{let t=String(p).replace(/\s*\([^()]*\d[^()]*\)/g,"");t=t.replace(new RegExp("("+KIT_NAMED_ST+")\\s*([-−+])\\s?(\\d+)","g"),(m,st,op,a)=>`${st} ${kitMk(op==="+"?1:-1,st+" "+op+a,lv)}`);return t.replace(/(\d+)/g,(m,d)=>kitNumVi(d)).replace(/\s*\(\s*\)/g,"").trim()});return out}
+function kitNamedW(p,v,sg){if(new RegExp("("+KIT_NAMED_ST+"|thiện cảm|quyến luyến|cảm kích|nể ngươi|mếch lòng)\\s+0(?!\\d)").test(p)&&!/[1-9]/.test(p))return null;/* K-REL-TOK r2 (RV-D-13 «Nhờ <Tần> để ý giúp»: Mất «Một vị Tần thiện cảm không», law 3): a named stat / liking that moves 0 is no result — the piece goes, never «Mất: … không» */const out=[0,1,2].map(lv=>{let t=String(p).replace(/\s*\([^()]*\d[^()]*\)/g,"");t=t.replace(new RegExp("("+KIT_NAMED_ST+")\\s*([-−+])\\s?(\\d+)","g"),(m,st,op,a)=>`${st} ${kitMk(op==="+"?1:-1,st+" "+op+a,lv)}`);t=t.replace(/(^|\s)([-−+])\s?(\d+)(?![\d.,])/g,(m,sp,op,a)=>`${sp}${kitMk(op==="+"?1:-1,op+a,lv)}`)/* K-REL-TOK: ANY signed amount left in a named clause is marks too (never «-ba»: a sign before a number word reads as nothing); plain counts («3 tháng») stay words */;return t.replace(/(\d+)/g,(m,d)=>kitNumVi(d)).replace(/\s*\(\s*\)/g,"").trim()});return out}
 function kitNamedSign(p,l){const v=kitHintNamed(p);if(!v)return null;const m=String(p).match(new RegExp("("+KIT_NAMED_ST+")\\s*([-−+])\\s?\\d"));
  if(m&&typeof rivals!=="undefined"&&Array.isArray(rivals)&&rivals.includes(v))return m[2]==="+"?-1:1;return l==="thành"?1:-1}
 /* her side of a phrase: +1 good for her, -1 bad, 0 neutral (the kit colour rule kcls/kaSent + story words) */
@@ -283,6 +286,8 @@ function kitHintSign(p,l){if(/^(không (mất|được|tốn)[^,]*gì|không đ�
 /* K-HINT-BAI-GAIN: the words of a gain a FAILED roll still brings (a miss that eases the next try, an illness that eases a stage, pain eased) */
 const KIT_FAIL_GAIN=/(dễ (khỏi|thành|trúng) hơn|lần sau dễ|đỡ một bậc|bệnh đỡ|bớt đau|lui dần)/i;
 const KIT_RUNNER_DIE=/^(kẻ được sai |người được sai )?có khi bị đánh chết/i;
+/* K-HINT-ROAD (FOREMAN D 01/12, d-chain-r2 RV-D-9 #2, law 3 «before = after»): a PLOT ROAD piece («Bày mưu <route>: chuẩn bị N tuần chờ <thời cơ>») is the road that will run — it keeps its own words at every hint level, never read by keyword as her stat («… thuốc …» / «… đau ốm» → «Thân thể −», «… bạc …» → «Bạc −») nor as her death */
+const KIT_HINT_ROAD=/^Bày mưu\s/i;window.KIT_HINT_ROAD=KIT_HINT_ROAD;
 const KIT_DEADLY=/(tru di|ban chết|mất mạng|lộ là chết|là chết|bị chết|xử tử|xử trảm|\bchết\b)/i;
 /* one effect phrase → [vague, plain, sharp] hint texts, or null when it is only a cost.
    WORDING-GAIN (owner OD 26/11 ~18:50Z (7), canon overwrite of the vague words «thêm thể diện» / «để mắt hơn» / «được tiếng hiền đức» / «có lợi cho con»):
@@ -308,13 +313,15 @@ function markTxt(h,row,set){h=String(h==null?"":h);if(row==="ton")return h.repla
    the marked line is then read by the kit as any line (markTxt again leaves marks alone: no digit). Used by the flat-set faces (talk set «noi»: set "talk"). */
 function kitMarkSet(line,set){let ton=false;return kSplitTop(String(line==null?"":line),/ · /y).map(s=>{const p=s.replace(/<[^>]+>/g,"").trim();const ml=p.match(/^(tốn|thành|hỏng|bại|ngay|kèm)\s*:/i);if(ml)ton=ml[1].toLowerCase()==="tốn";else if(ton)ton=false;return ton?s:markTxt(s,"",set)}).join(" · ")}
 window.kitMarkSet=kitMarkSet;window.kitMkCut=kitMkCut;
-window.KIT_HINT_KNOW=/^(rõ|biết|thấy|hiểu|dò ra|đoán ra|nhận ra|tìm ra)\s|hay chưa|hay không/i;
+window.KIT_HINT_WHO=/^(?!(ngươi|ta|bổn cung|nàng ta)\s)[^:+−]{1,40}?\s(biết|hay tin|dò ra|đoán ra|nhận ra|tìm ra)\s(?!ơn|sợ|điều|phận|lỗi)[^:+−]*$/i;/* K-KNOW-WHO (E2 RV-E2-36 + B-RV-7 REVIEW 12, laws 3 + 11): a THIRD person who learns something («kẻ ác biết ngươi có thai», «có người dò ra nguồn quà») — no stat moves (it read «Có thai −»), and on a Kèm / Mất line it is a RISK, never a gain (j63 kaRows moved it to the green Thành row: «có thai» read good); not an attitude («biết ơn / sợ / điều»), not a labelled or marked piece, not her own knowing (ngươi / ta) */
+window.KIT_HINT_KNOW=new RegExp(/^(rõ|biết|thấy|hiểu|dò ra|đoán ra|nhận ra|tìm ra)\s|hay chưa|hay không/.source+"|"+KIT_HINT_WHO.source,"i");
 /* KK79 (RV-196 FAIL-1, laws 3 + 4): a NEED phrase («Thiếu bạc (cần 20)», «chưa làm được: …», «cần 20 bạc») is a lock, never a gain — the kit hint read
    «(cần 20)» as «Bạc +» on a locked tier row */
 window.KIT_HINT_NEED=/^(thiếu|chưa làm được|chưa đủ|không đủ)\s|\(cần\s*\d|^cần\s/i;/* B-RV-2 #3: «cần Hoàng hậu thiện cảm 55+» is a need too (any «cần …» piece) — under «hỏng:» it read as a second, smaller loss */
 const KIT_MKD=/(^|\s)[+−]{1,3}(?=$|[\s,;)])/;
 function kitHintPhrase(p,sg,nm,lv,l){const who=nm||"";
  const story=()=>{const t=p.replace(/\s*\([^()]*\d[^()]*\)/g,"").replace(/(\d+)/g,(m,d)=>kitNumVi(d)).replace(/\s*\(\s*\)/g,"").trim();return [t,t,t]};
+ if(KIT_HINT_ROAD.test(p))return story();/* K-HINT-ROAD: the plot road keeps its words (before every keyword / name / deadly row) */
  if(KIT_RUNNER_DIE.test(p))return ["kẻ được sai có khi bị đánh chết","kẻ được sai có khi bị đánh chết","kẻ được sai có khi bị đánh chết"];/* K-TIER-ROWS: the SENT servant's risk (jsend «có khi bị đánh chết: khả năng …») is not her life — lv 0 read it «mất mạng» and the face said «Bại: mất mạng» for a spilt cup of ink */
  /* B-RV-2 #1/#2 (OD L2678 marks only; law 3 / 11): a clause about the TARGET («nàng …»: the person she acts on) keeps the target's own words — her death, her lost child,
     her poisoning are the TARGET's («nàng không chết» read «mất mạng», «nàng sảy thai» read «Có thai +») — and every stat amount in it is the TARGET's MARK (kitMk), never
@@ -381,7 +388,7 @@ function kitHint(o,m,lv){if(lv==null)lv=kitHintLevel();if(!o)return{hint:""};
  const sure=[],win=[],fail=[],side=[],failG=[];let deadly=false;
  for(const it of M.items){if(it.l==="tốn")continue;/* K-TIER-ROWS (LIVE P12 «Thành: Chứng cứ +»): a piece written under «tốn:» is what she PAYS — it stands, exact, in the Tốn row (kitHideOut keeps it); read as a gain it showed a SPENT Chứng cứ as «Chứng cứ +» */
   const sg=kitHintSign(it.p,it.l);if(!sg)continue;const ph=kitHintPhrase(it.p,sg,lv===2?kitHintWho(it.p,m):"",lv,it.l);if(!ph)continue;const w=ph[lv];/* WORDING-GAIN: the marks are inside the phrase (kitMk), no «(nhiều)» / «(chút ít)» */
-  const isFail=it.l==="hỏng";if(KIT_DEADLY.test(it.p)&&!KIT_RUNNER_DIE.test(it.p)&&!kitHintNamed(it.p)&&(isFail||it.l==="kèm"||sg<0))deadly=true;
+  const isFail=it.l==="hỏng";if(KIT_DEADLY.test(it.p)&&!KIT_RUNNER_DIE.test(it.p)&&!KIT_HINT_ROAD.test(it.p)&&!kitHintNamed(it.p)&&(isFail||it.l==="kèm"||sg<0))deadly=true;
   if(it.l==="kèm"){side.push([w,sg]);continue}
   if(isFail&&!M.odds){if(sg<0)sure.push([w,sg]);continue}/* a CERTAIN option cannot fail: its "Mất:" is a sure price ("nhưng …"), never "hỏng thì …" (review pets-fix r6) */
   if(isFail){if(sg<0||M.pre)fail.push(w);else if(KIT_FAIL_GAIN.test(it.p)||/\+\s?\d|\s\+{1,3}$/.test(it.p))failG.push(w);continue}/* K-HINT-BAI-GAIN: a gain the failure still brings (its words, or a stat it raises); a need («cần … 55+») is never one *//* K-HINT-BAI-GAIN: a gain the failure still brings *//* K-DOLA-HINT: a prebuilt card names EVERY marked Bại item, a gain too */

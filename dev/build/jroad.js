@@ -165,7 +165,7 @@ const RDHP_K=["full","half","no","sab"];
 function rdHpOff(){try{return !!window.__hpoff||(typeof nrGuest==="function"&&nrGuest())}catch(e){return false}}
 /* the tag of option o of beat bid of her thread A, or null */
 function rdHpTag(A,bid,o){try{if(rdHpOff()||!A||!o||!window.RDHP||typeof bid!=="string"||bid.startsWith("G."))return null;const b=beatDef67(A,bid);
- if(!b||!Array.isArray(b.o))return null;const i=b.o.indexOf(o);return i<0?null:RDHP[A.a+":"+bid+":"+i]||null}catch(e){return null}}
+ if(!b||!Array.isArray(b.o))return null;const i=b.o.indexOf(o.src67||o);return i<0?null:RDHP[A.a+":"+bid+":"+i]||null}catch(e){return null}}
 /* the helper: who (person or role), the voice he / she speaks with (jvoice kAddr speaker), nết, liking toward her (± affCap), Tâm cơ, nợ ân key */
 function rdHpWho(A,hp){const B=BAL.road.hp,cap=B.affCap,cl=x=>Math.max(-cap,Math.min(cap,+x||0)),af=o=>o&&o.af&&typeof o.af==="object"?(o.af.me||0)/2:0;
  const P={role:hp,type:B.type[hp]||"go",p:null,sp:null,net:[],tone:null,aff:0,tc:null,known:!B.unk.includes(hp),name:"",dk:null};
@@ -217,11 +217,15 @@ function rdHpLab(P){const R={dad:"Cha",bro:"Huynh trưởng",mom:"Mẫu thân",f
  return R[P.role]||P.name||"Người được nhờ"}
 function rdHpNote(P,k){try{if(window.__hpLog)(window.__hpS=window.__hpS||[]).push({role:P.role,type:P.type,k:rdHpLk(P,k)?4:k,net:rdHpTones(P).slice(),aff:P.aff,word:P.word})}catch(e){}}
 /* refused options of the open hồi leave its option list (A.hpNo = {b: beat id, i: [raw indexes]}) */
-(function(){const o0=opts67;opts67=function(A,b){const L=o0.apply(this,arguments);try{const X=A&&A.hpNo;if(X&&b&&Array.isArray(b.o)&&beatDef67(A,X.b)===b)return L.filter(o=>!X.i.includes(b.o.indexOf(o)))}catch(e){}return L}})();
+(function(){const o0=opts67;opts67=function(A,b){const L=o0.apply(this,arguments);try{const X=A&&A.hpNo;if(X&&b&&Array.isArray(b.o)&&beatDef67(A,X.b)===b)return L.filter(o=>!X.i.includes(b.o.indexOf(o&&o.src67||o)))}catch(e){}return L}})();
 setTimeout(()=>{
  /* the word on the card before she picks (outermost PEND.j67) */
  try{const p0=PEND.j67;PEND.j67=function(p){const r=p0.apply(this,arguments);try{if(!r||!r.o||rdHpOff())return r;const A=th67(p.t),b=A&&beatDef67(A,p.b);if(!b)return r;
   opts67(A,b).forEach((o,i)=>{const tag=rdHpTag(A,p.b,o),ro=r.o[i];if(!tag||!ro)return;const P=rdHpWho(A,tag.hp),w=rdHpW(A,P),wd=rdHpWord(P,w),lab=rdHpLab(P);
+   /* EV-FACE-NUM-3 (law 3: no stat moves that the face does not name; OD L2678 outcome rows = marks): what the helper's answer itself can take —
+      a refusal (BAL.road.hp.noC, she keeps the hồi) and a sabotage (BAL.road.hp.sab.duc) — is named on the card as a «kèm» piece, numbers from BAL (fmt) */
+   try{const B=BAL.road.hp,K=[];if(w[2]>0)K.push(`bị từ chối thì ${fmt(B.noC)}`);if(w[3]>0)K.push(`bị phá ngầm thì ${fmt({duc:-B.sab.duc})}`);
+    if(K.length){const add=" · kèm: "+K.join(" · ");if(ro.j67)ro.j67=/ · kèm: /.test(ro.j67)?ro.j67.replace(/ · kèm: /," · kèm: "+K.join(" · ")+" · "):ro.j67+add;ro.x=/ · kèm: |^kèm: /.test(ro.x||"")?String(ro.x).replace(/kèm: /,"kèm: "+K.join(" · ")+" · "):(ro.x?ro.x+add:add.slice(3))}}catch(e){console.error(e)}
    const base=Object.assign({},ro);delete base.hint;delete base.risk;const hb=typeof kitHint==="function"?kitHint(base,null,1):{risk:"có rủi ro"};
    ro.hpw=wd;ro.hint=lv=>{let h="";try{h=kitHint(base,null,lv).hint}catch(e){}return `${lab}: ${wd}`+(h?"; "+h:"")};
    ro.risk=hb.risk==="an toàn"&&w[1]+w[3]>0?"có rủi ro":hb.risk})}catch(e){console.error(e)}return r}}catch(e){console.error(e)}
@@ -232,7 +236,7 @@ setTimeout(()=>{
   if(!tag)return done(r0.apply(this,arguments));
   const B=BAL.road.hp,a=ARC67[A.a];let P,w,k;try{P=rdHpWho(A,tag.hp);w=rdHpW(A,P);k=rdHpDraw(w);P.word=rdHpWord(P,w)}catch(e){console.error(e);return done(r0.apply(this,arguments))}
   rdHpNote(P,k);const line=rdHpLine(A,P,k),kw=B.kw[rdHpLk(P,k)?"lk":RDHP_K[k]],head=`<b>${lab67(A)} · ${a.t}</b>: `;
-  if(k===2){const raw=b.o.indexOf(o),X=A.hpNo&&A.hpNo.b===bid?A.hpNo:{b:bid,i:[]};const left=opts67(A,b).filter(x=>x!==o&&!X.i.includes(b.o.indexOf(x)));
+  if(k===2){const sr=x=>x&&x.src67||x,raw=b.o.indexOf(sr(o)),X=A.hpNo&&A.hpNo.b===bid?A.hpNo:{b:bid,i:[]};const left=opts67(A,b).filter(x=>sr(x)!==sr(o)&&!X.i.includes(b.o.indexOf(sr(x))));
    if(left.length){X.i.push(raw);A.hpNo=X;ap67(B.noC);log(`${head}${kw}. ${line} ${fmt(B.noC)}`);A.rq={i:A.i,t:[`${kw}: ${line}`]};A.cur=null;A.nb=bid;fireBeat67(A);return}
    /* nothing else left in this hồi (a filter hid the free option): the refusal is a plain failure of the option */
    log(`${head}${kw}. ${line}`);return done(r0.call(this,tk,bid,i,0))}
