@@ -23,3 +23,9 @@ SEATS 8/12 (all children of child 4):
 KEEPER ROLL NOTE: keepers roll every ~1–2 h (big kit tasks) — open the next B-KIT-ROWS-n from its HANDOVER r-n at the end of reports/b-kit-rows.md, archive the old one, tell B-RV-8 + LB-1 + B-KIT-HINT the new id.
 OPEN ASKS (B never decides, law 16/17): «oán» name hidden below hint 2; Kỳ ngộ dialogue lines vs 3 taps; «Lời nhờ» rcvHelp 4 cards owner; goWhat idea PARKED. PARKING (law 18): P-N7b-1, P-N7b-2.
 FIRST ACTIONS: (1) STATUS line «FOREMAN B ROOT 4 child 5 = <id>; START_CTX …; depth 5» + mirror MAIN_STATUS; (2) send all 7 seats «Foreman B = <your id>»; (3) create your «41 * * * *» wake; (4) route verdicts (PASS → LB-1; FAIL → author/keeper; rolls → open successor from its handover).
+UPDATE 01/12 09:20Z (child 4, last before roll):
+- KEEPER ROLL in progress: B-KIT-ROWS-12 session_01N1tNP2d8cQHzEkwPNfTBRq is writing HANDOVER r14 → ARCHIVE it once r14 is pushed. **B-KIT-ROWS-13 session_01N1tNP356KXfDFsDjUhMar6 = THE kit keeper** (opened by child 4; it reports to the newest Foreman B line). Tell B-RV-8, LB-1, B-KIT-HINT the new keeper id.
+- K-FLIP-MOVE r3 review/kit-flip-move f31b9d0e SUPERSEDES 965bcd6f (Fold clip in keep-clear rooms fixed; full regression PASS) → at B-RV-8 + LB-1. K-PLATE-BELOW CLOSED by the flip kit (E2 told). KEEPER OK K-TON-REL c6444161 (B-KIT-HINT) → B-RV-8.
+- B-RV-8 confirmed ★ LAND READY kit-know-who ebf7f5cb + kit-rel-tok-u 3ae2e09f on LIVE 9cc0b52a (probe a4e47d25).
+- B-CHAIN-2: RV READY review/b-chain-keep 1087ccdfbe (FF of LIVE 9cc0b52a; pooled 33 vs 33 qc = no regression) at B-RV-8; now on follow-up review/b-chain-rest (auto entourage must skip resting/busy people, whole auto-pick family).
+- Seats: keeper 12 (archiving) + keeper 13, B-KIT-HINT, B-RV-8, B-QC-2, LB-1, B-CHAIN-2, B-COOP-THING-6 = 8 after archive.
