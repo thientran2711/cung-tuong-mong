@@ -83,3 +83,15 @@ On dfc40c68: kit-ton-row PASS 18 · kit-ton-zero PASS · kit-know-who PASS · ki
 | quickcheck.sh --runs 7 alone vs LIVE cda4109c | CORE GATES PASS (18 hooks) · open 2698 ms · old save ok · render 332/304, tab 698/643, buổi 2997/2875, tasks>200 52/68 (better) · script FAIL only on the absolute day ceiling 88 / 78 > 72 (LIVE runs reach 80 / 92 in the same run) = known box noise |
 Test notes for B-CHAIN-3 (not blocking): R6 must pick an untrusted one that is FREE in the record (else the reason is rightly «đang đi việc»); R6 scout probe errors «NPC is not defined» so the scout-button reason is not checked.
 ### VERDICT: ★ PASS — LAND READY review/b-chain-rest 15b4e82d (child of b-chain-keep 1087ccdf; both on LIVE cda4109c with the assemble.py union) → LB-1.
+
+## REVIEW 22 — review/kit-title-fit 29083900 (B-KIT-HINT, K-TITLE-RULE jkhand CSS; MAIN 219 LOOK 01/12 07:55Z (a)[4]; KEEPER OK B-KIT-ROWS-13)
+KIT CHECK: inside the kit hand name-fit block (jkhand `.kat` padding 3 px / margin −3 px, every hand card); no new part. Merge on LIVE cda4109c = review/kit-title-fit-rv8 b4dd0751 (built files only).
+| check | LIVE cda4109c | unit on LIVE |
+|---|---|---|
+| kit-title-fit Fold / iPad (name on/past the title rule; sealed frames) | FAIL rule 91 / 89, longest 89 / 3 | ALL PASS rule 0 / 0, seal 0 |
+| badge-hand · kit-hand-clip (8 games) · kit-hand | — | PASS · ALL OK (6) · PASS |
+| quickcheck.sh --runs 5 alone | — | CORE GATES PASS (18 hooks) · open 2671 ms · old save ok · render 325/287, tab 606/609, buổi 2404/2360, tasks>200 54/63 · only absolute day ceiling 74 > 72 (box noise; CSS-only change) |
+| LOOK (keeper CDN shots fold/ipad-hand-long, full-res crop) | — | 3- and 4-line names keep a clear gap above the rule, descenders clear; card height unchanged |
+Not this unit (keeper's, MAIN 07:55Z [3]): Fold stage title «Phụ tuyến … Hồi 2/2» still runs under the TRẦN NỮ seal.
+Laws: 10 (text inside its frame) · 11 (every hand card) · 9 (kit part).
+### VERDICT: ★ PASS — LAND READY review/kit-title-fit 29083900 (merge review/kit-title-fit-rv8 b4dd0751 on LIVE cda4109c).
