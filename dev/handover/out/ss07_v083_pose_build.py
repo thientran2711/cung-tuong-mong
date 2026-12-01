@@ -24,9 +24,27 @@ ACT=[ # position-neutral handling (the POSE line decides where the item is)
 (r'walking staff',"ITEM ACTION: one hand rests lightly on the top of the staff, set slightly out to her side, her weight leaning gently toward it; calm, dignified and relaxed, never stiff."),
 (r'plaque',"ITEM ACTION: the carved face of the plaque turns toward the viewer, her fingers holding its edge with soft curved wrists."),
 (r'spray of|branch|chrysanthemum',"ITEM ACTION: her fingers hold the stems loosely, the blooms tilted toward the viewer, one blossom nodding with the motion; the flowers never cover her face."),
+(r'hand warmer',"ITEM ACTION: she cradles the small hand warmer in her palm, the fingers of her other hand resting on its silk cover as if warming them."),
+(r'incense ball',"ITEM ACTION: she holds the openwork incense ball up by its cord so it turns and sways, a faint curl of fragrance drifting from it."),
+(r'pipa',"ITEM ACTION: the small pipa rests against her shoulder and forearm, her fingertips lightly on the strings as if about to pluck a note."),
+(r'parasol',"ITEM ACTION: the closed parasol rests lightly against her shoulder, her fingers curled around its handle, its tassel swinging."),
+(r'peony',"ITEM ACTION: she turns the silk peony slowly by its stem between her fingers, admiring it, the bloom tilted toward the viewer."),
+(r'lotus lamp',"ITEM ACTION: she carries the small lotus lamp on her open palm, its soft glow lighting her fingers."),
+(r'comb box',"ITEM ACTION: the small comb box rests on her open fingers while her other hand lifts its lid a little."),
+(r'potted orchid',"ITEM ACTION: the small potted orchid rests on her open palm while the fingertips of her other hand lift one orchid bloom toward the viewer."),
+(r'hand bell',"ITEM ACTION: she lifts the small hand bell by its handle between her fingers, tilting it as if about to ring it softly, its tassel swinging."),
 (r'lantern',"ITEM ACTION: the small lantern hangs from its stick and sways gently with her gesture, its tassel swinging."),
 (r'flute',"ITEM ACTION: her fingers rest lightly on the flute holes as if she has just stopped playing; it never covers her face."),
 ]
+ITN=json.load(open('../items_new.json'))
+NOTFEM=r'staff|plaque|almanac|seal|hanging scroll|health balls|censer|sutra|calligraphy brush|fly-whisk|painting album|painted scroll|poetry book|go stones|ruyi|edict|sceptre|hand mirror'
+def pick(age,t):
+    row=ITN[f'{age}|t{t}']; g={'a18':0,'a26':1,'a36':2,'a51':3,'a65':4}[age]
+    k=((7-1)+(t-1)+3*g)%10
+    for j in range(10):
+        it=row[(k+j)%10]
+        if not re.search(NOTFEM,it): return it
+    raise SystemExit('no feminine item '+age+str(t))
 def action(item):
     for rx,a in ACT:
         if re.search(rx,item): return a
@@ -56,16 +74,22 @@ def block(t,age,ang,pose,item,graceN,expr,face,jew,agel,bodym):
 BM="BODY AND MOTION: Natural graceful adult body proportions, healthy slender figure with natural shoulders, waist and hips. Her legs and feet follow the pose naturally: weight resting on one leg, the other knee softly bent, feet natural under the skirt hem, never both feet splayed outward, never stiff straight legs; the lower body matches the movement of the upper body. Her hands interact naturally with the item (gently presenting, turning or touching it), lively and natural, while her head stays up facing the viewer, eyes open, never looking down."
 FINAL="FINAL POSE CHECK (most important after the costume): the figure is turned as the ANGLE says, weight on one leg with a soft S-curve, the arms asymmetric, one hand clearly using the held item as ITEM ACTION describes, the face showing the EXPRESSION. If the image would be a frontal symmetrical stance with both hands together at the waist, it is WRONG — redraw the pose, keep the costume."
 res=[]
+USED={}
 for i,p in enumerate(P):
     get=lambda pre: next((x for x in p if x.startswith(pre)),None)
     pid=get('PROMPT ID:'); m=re.search(r'A(\d\d)-SPRING-R(\d\d)',pid); age='a'+m.group(1); t=int(m.group(2))
-    n=7; k=((t-1)+(n-1))%14; ang=ANG14[k]
-    pose=re.match(r'POSE ([LMC]\d+)',get('POSE ')).group(1)
-    if pose=='L8': pose='L10'  # L8 = look-back over the shoulder; owner law E2 bans look-back -> next free code
-    if pose=='M8': pose='M9'  # M8 = reading a book; no book in the item table -> next code (recipe rule)
-    item=re.search(r'HELD ITEM: exactly one (.*?), held naturally',get('HELD ITEM:')).group(1)
+    n=7; g={'a18':0,'a26':1,'a36':2,'a51':3,'a65':4}[age]
+    k=((t-1)+(n-1)+3*g)%14; ang=ANG14[k]
+    G=('L',11,1) if t<=3 else (('M',10,4) if t<=5 else ('C',10,6))
+    SKIP={'L8','M8','M5','C1','C3','C6'}|({'L3','L4'} if age not in ('a18','a26') else set())
+    j0=((n-1)+(t-G[2])+2*g)%G[1]
+    for jj in range(G[1]):
+        pose=f"{G[0]}{(j0+jj)%G[1]+1}"
+        if pose not in SKIP and pose not in USED.setdefault(age,set()): break
+    USED[age].add(pose)
+    item=pick(age,t)
     for a,b in FIX.items(): item=item.replace(a,b)
-    gN=((t-1)+3*(n-1))%8+1
+    gN=((t-1)+3*(n-1)+g)%8+1
     expr=get('EXPRESSION'); face=get('FACE:'); jew=get('JEWELLERY:'); agel=get('AGE a')
     bm_in=None
     if expr and ' FACE:' in expr: expr,face='FACE:'.join(expr.split(' FACE:',1)[:1]),'FACE:'+expr.split(' FACE:',1)[1]
@@ -80,6 +104,8 @@ for i,p in enumerate(P):
     new+=block(t,age,ang,pose,item,gN,expr,face,jew,agel,bodym)
     rest=p[i1:]
     j=rest.index('HELD ITEM FORM AND HAND GEOMETRY:')
+    j=rest.index('HELD ITEM FORM AND HAND GEOMETRY:')
+    rest[j+1]=f'One recognizable, finely crafted, feminine Chinese palace accessory: exactly one {item}, at its true small hand-held size; no extra loose tool or second object.'
     rest.append(FINAL)
     txt='\n'.join(new+rest)
     for a,b in FIX.items():
