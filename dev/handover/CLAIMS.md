@@ -1235,3 +1235,4 @@ EV-FACE-SVT-FIX-2 | review/ev-face-svt-r3 | session_01964izCUAd8v5ZnY9gqbNyD | R
 - (01/12 20:36Z) CLAIM E2: FOREMAN E2 = session_01DgYSWmRAJq5PysHVQ2MewD (root-c2, depth 2) | RUNNING. FOREMAN E2 root-c1 session_01DgYSWnTfenCcHiR8z79tmA handed over / stopped.
 - (01/12 20:45Z) CLAIM E2: FOREMAN E2 root-c2 session_01DgYSWmRAJq5PysHVQ2MewD started (depth 2) | RUNNING.
 - (01/12 20:48Z) CLAIM E2: E2-J92-PARITY (j92:401 NPC sủng −6 vs her BAL −10 + jwd92b NPC plant pays base 40 vs her target price; whole j92 family) | review/e2-j92-parity | session_01DgYSWn3EUTvc4Xg83XhGXz (opus, Foreman E2 root-c2) | RUNNING. Does NOT touch j92:306 (D-DATA-D).
+D-S6 witness sure Đức Tốn | review/d-s6-witness | session_01964izE2RsbZd917w3cTrrw | RUNNING | 01/12 20:44Z (FOREMAN D)
