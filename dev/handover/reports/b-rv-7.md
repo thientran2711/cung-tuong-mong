@@ -89,3 +89,17 @@ Probe = LIVE 482f9c25 + look-x2 (jkpcard «.pc .kpc-host{position:relative;z-ind
 | LIVE | (2674,2202,35,109,55) (2247,3474,49,171,88) (1960,2164,32,109,53) (2633,1922,35,110,52) (2123,2373,37,130,68) (2424,2403,37,121,57) (2336,2115,39,161,58) |
 Medians pass (render 301/320, tab 536/553, buổi 2086/2247, tasks>200 38/37) BUT 3 of 7 new runs show style recalcs 214–271 (LIVE max 171) with worst task 4.0–7.0 s; LIVE 0 of 7. With LB-1's 44/25 that is two boxes showing a heavier tail → likely a real cost when person cards are on screen (a stacking context per .pc host).
 ### VERDICT: HOLD (was LAND READY by B-RV-6) — back to keeper B-KIT-ROWS-11: targeted bench (open/scroll a person card POP + PANEL N times, recalc/layout time with vs without the rule) and, if the cost is real, a cheaper rule for the same law-10 fix (e.g. only while the card is scrolled, or z-index on the sticky header .kpstick instead of a new context per host); then kit-pop-scroll + look-family + perf again.
+
+## REVIEW 10 — lc51-b re-review b559d43b (after B-RV-6 FAIL 1; keeper rounds 4–5: restack on lb1-7-union c19d41e5 + LIVE da09b0f4, kit-act-card test fix, 2 jkpick union faults: fonts.ready loop + makeWay row-by-row)
+KIT CHECK: reuses kitFocus faceHTML / kitFaceOf, kitActCore, kitHandLay / BigPlace / BigFit, makeWay + ✓, kitTalk, kitPlaqueOf, kitPickOrder; no new part.
+| check (my box, Fold 755x1000 + iPad 1180x820) | result |
+|---|---|
+| FAIL 1 (Fold «Tố giác» full charge lifted face spill) | FIXED — shot looked: name, odds «Có cơ», Tốn / Được / Mất / Chứng cứ 4/4 · Nhân chứng 1/1 all inside the lifted box, below the rail; ✓ under it; «Tố xa xỉ» moved down, not covered. iPad same case inside |
+| accuse-plaque Fold / iPad | exit 0 / exit 0 (with the new whole-face check) |
+| kit-lift-scan (whole-face check added) | PASS (176 lifts) · KMUT=1 FAIL 32 |
+| kit-no-overlap | ALL PASS |
+| kit-std-scan full ×2 | 16 = court X06/X08 (fixed by court-odds) ; 2nd run also X01 kdup grey + X14 kpsubj on the random iPad result scene — lc51-b diff vs LIVE touches neither class (LIVE families, scene reached rarely) ; X02 on B-QC = LIVE scanner lacks the §101 FLIP exemption (keeper B-KIT-ROWS-10) |
+| quickcheck B-QC x5 / x8 vs LIVE 482f9c25 | buổi 3771/1908 → re-run 2842/2301 (LIVE had 5–6 s runs too); core gates = LIVE families |
+| perf keeper B-KIT-ROWS-11, 8+8 interleaved, idle box | PASS: render 341/310, tab 498/504, buổi 2147/2346, tasks>200 31/38, worst 2244/2556; no slow mode |
+Laws: 10 (lifted face never cut, never above the rail; rows make way) · 3 (result visible before the tap) · 11 (whole lift group + scan check) · 12 (both devices, looked).
+### VERDICT: ★ PASS — LAND READY review/lc51-b b559d43b. It carries the talk chain (lb1-7-union) → it lands after / with the talk chain's LOOK GATE (MAIN).
