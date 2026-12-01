@@ -9,7 +9,7 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:755,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  p.setDefaultTimeout(240000);await p.route(/^https?:/,r=>r.abort());
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cvCards==='function');
- const R=await p.evaluate(async ONLY=>{SLOT=2;document.getElementById('title').hidden=true;start();Q.length=0;const out=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const R=await p.evaluate(async ONLY=>{SLOT=2;document.getElementById('title').hidden=true;for(let i=0;i<40;i++){start();if(cdOf(S)&&!(S.origin&&S.origin.k==='cnv')&&!(typeof isSrvRoad==='function'&&isSrvRoad()))break}/* a palace life with the deck (a servant-road life has none) */Q.length=0;const out=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const rowsOf=el=>{const o={};el.querySelectorAll('.kr').forEach(r=>{const l=((r.querySelector('.krl')||{}).textContent||"").trim();o[l]=((r.querySelector('.krv')||{}).textContent||"").replace(/\s+/g," ").trim()});return o};
   for(const id of (ONLY.length?ONLY:Object.keys(CV))){const d=cdOf(S);d.kho=d.kho.filter(t=>t.at!=="hand");const t=cdTok(S,id,{n:"thử"});t.at="hand";
    Object.assign(S,{sung:60,th:60,hh:60,bac:999,tamco:60,suc:80,danh:50,doctor:1});S.rank=Math.max(S.rank,6);S.dead=false;S.confined=0;S.cutPay=0;S.preg=0;S.khac=8;
