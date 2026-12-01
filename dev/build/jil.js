@@ -218,11 +218,11 @@ PEND.ilback=pp=>{const x=ilFx(pp)||ilFind(pp.u);if(!x||x.at!=="mkt"||x.own!=="me
   go:()=>{if(roll(B.askP)){ilGo(x,pp,"xin về",null)();log(`Thái giám dò hỏi khéo, người giữ trả lại ${nm}.`)}else{if(!x.f)x.pr=Math.round(pr*(100+B.askUp)/100);log(`Người giữ ${nm} không chịu trả không, đòi thêm bạc.`)}}},
   /* ONE vừa card (law 2): the face shows the payment the game will use (law 3): Tốn Bạc N, or Tốn <món> (kit tonIt, KIT §13.16) with the piece leaving her under Mất;
      neither → the bạc face, greyed by the kit with its reason (MAIN 211, j3 kitOffBac → jgrey kitWhyBac) */
-  (sw&&!ok)?{n:"Chuộc về · vừa",showOut:true,tonIt:[sw],fx:{},j67:`thành: ${nm} về lại rương · mất: ${sn} về tay người giữ ngoài cung, có thể bị bán đi`,
+  (sw&&!ok)?{n:"Chuộc về · vừa",showOut:true,tonIt:[sw],fx:{},j67:`thành: ${nm} về lại rương · mất: ${sn} về tay người giữ ngoài cung`,
    go:()=>{if(S.inv.indexOf(sw)<0)return;ilSwapGive(sw);ilGo(x,pp,"đổi lại",x.f?{iu:sw.iu}:null)();log(`Ngươi chuộc lại ${nm}, trả bằng ${sn} thay bạc.`)}}
   :{n:"Chuộc về · vừa",showOut:true,fx:{bac:-pr},j67:`tốn: Bạc -${pr} · thành: ${nm} về lại rương`,go:()=>{ilGo(x,pp,"chuộc về",{bac:pr})();log(`Ngươi chuộc lại ${nm}: Bạc -${pr}.`)}}];
  /* a bare «Thôi» with no fx becomes the kit ✕ (kitCancelIx) and its loss never showed → a named card with its rows */
- O.push({n:"Thôi, không chuộc",showOut:true,fx:{},j67:`được: ${sw?`giữ ${sn} trong rương`:"giữ bạc trong túi"} · mất: ${nm} còn ở ngoài cung · kèm: ít lâu sau có thể lại có người mang đến`,go:()=>{log(`Ngươi chưa chuộc ${nm}; món đồ còn ở ngoài cung.`)}});
+ O.push({n:"Thôi, không chuộc",showOut:true,fx:{},j67:`được: giữ bạc trong túi · mất: ${nm} còn ở ngoài cung · kèm: ít lâu sau có thể lại có người mang đến`,go:()=>{log(`Ngươi chưa chuộc ${nm}; món đồ còn ở ngoài cung.`)}});
  /* ILBACK-FIX (b): the eunuch's own quoted words, he names her by rank (kSay) */return{who:pEunCourt("ped"),t:`<p>Thái giám Nội vụ phủ khom người bẩm: “${kSay({srv:"m"},S,"{Goi}")}, ${kSay({srv:"m"},S,"{xung}")} dò được <b>${nm}</b>, đồ cũ của ${kSay({srv:"m"},S,"{goi}")}, đang ở ngoài cung. Người giữ chịu đem vào nếu được chuộc Bạc ${pr}.”</p>${ok?"":`<p class="past">Trong túi còn ${S.bac} lượng bạc, thiếu ${pr-S.bac}.</p>`}`,o:O}};
 /* confiscated: after the minimum wait she may atone to ask for it back (owner 13:20Z (5): back only through atonement, minimum wait) */
 PEND.ilconf=pp=>{const x=ilFx(pp)||ilFind(pp.u);if(!x||x.at!=="nvp"||x.why!=="conf"||x.own!=="me")return null;const nm=ilNm(x.e),s=BAL.il.confSuc;
