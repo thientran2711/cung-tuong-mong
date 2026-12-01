@@ -229,8 +229,14 @@ Object.assign(window,{j95here,j95whereId});
    option rows, .ksel, kitOff). Gain and loss (law 3): who walks with her sees what she sees (more eyes: news reaches her from them, jagknow), and
    knows what she does there (more mouths: they may tell it on, the gossip chain); who stays keeps the palace. Two-way: NPC mistresses pick by
    j95sNpcPick. Off in co-op (j95on false: the record is off there) and for a servant start (isSrv) / a home life (isKc). */
+/* B-CHAIN-2 (keeper finding 01/12, law 3): one walking with her NOW (today's pick, her row = following her / on her way to her) is free FOR HER —
+   the same rule as an NPC mistress's retinue (j95sPick `prev`: following her / on her way to her = in the retinue). Was: her row is
+   not "home", so the change-mode picker greyed her («theo hầu chủ ở … · không theo được hôm nay»), did not pre-select her, and «Giữ những người này»
+   was greyed «chưa chọn ai»: she could not keep her current pick. */
+function j95sWithMe(id,x){if(!x||!S.ent||S.ent.d!==j95sDay()||!(S.ent.ids||[]).includes(id))return false;const a=x[1]||"";
+ return x[2]==="me"&&(a==="follow"&&!j95sBusy(x)||a==="go")}/* on her way to her (jwalk «go», x[2] = me) = in the retinue, as j95sPick `prev` */
 function j95sMine(){const R=S.roster;if(!R||R.key!==j95key())return[];const kh=j95kh();const L=[];
- const add=(id,s,role,close)=>{const e=R.P[id];if(!e)return;const x=e[kh];L.push({id,s,name:s.name,role,close,x,free:j95sFree(x,"home")})};
+ const add=(id,s,role,close)=>{const e=R.P[id];if(!e)return;const x=e[kh];const w=j95sWithMe(id,x);L.push({id,s,name:s.name,role,close,x,withMe:w,free:w||j95sFree(x,"home")})};
  const tcI=s=>typeof thcIs==="function"?thcIs(S,s):s===S.maid;/* jtc: the close one = her chosen thân cận */
  if(S.maid&&S.maid.name)add("mm:me",S.maid,kitMaidTitle(),tcI(S.maid));
  for(const s of S.staff||[])if(s&&!s.out&&s.sid!=null)add("s"+s.sid,s,s.role==="eunuch"?"Thái giám":tcI(s)?"Cung nữ thân cận":"Cung nữ",tcI(s));
