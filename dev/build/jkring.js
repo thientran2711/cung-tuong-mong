@@ -196,7 +196,7 @@ function turnBy(R,d){return tween(R,Math.round(R.rot)+d,KRING_MATH.stepMs)}
 function turnTo(R,i){const N=R.slots.length;const d=KRING_MATH.short(i,R.rot,N);return tween(R,R.rot+d,Math.min(700,KRING_MATH.stepMs+Math.abs(d)*90))}
 /* ---------- focus: the front slot grows to a big full body, slides LEFT; plaques drop on the RIGHT ---------- */
 function anim(el,to,ms){const from=el.style.transform||"none";el.style.transform=to;if(calm())return Promise.resolve();return el.animate([{transform:from},{transform:to}],{duration:ms,easing:E}).finished.catch(()=>{})}
-async function focus(R){if(R.busy||R.sel>=0)return;R.busy=1;try{const i=front(R);R.sel=i;const s=R.slots[i],m=kv(),g=geo(R),K=KIT_RING;
+async function focus(R){if(R.busy||R.sel>=0||CUR!==R)return;/* a late focus (timer, await) on a ring already closed never opens its board */R.busy=1;try{const i=front(R);R.sel=i;const s=R.slots[i],m=kv(),g=geo(R),K=KIT_RING;
  R.slots.forEach((o,k)=>{if(k===i)return;o.animate([{opacity:1},{opacity:0}],{duration:calm()?1:260,fill:"both"})});
  [R.arL,R.arR,R.tabs].forEach(b=>b.animate([{opacity:1},{opacity:0}],{duration:calm()?1:200,fill:"both"}));
  s.__g.members.forEach(x=>{x.dim.style.opacity="0"});s.classList.remove("kring-front");
@@ -234,7 +234,7 @@ function focusGeo(R,s){const m=kv(),g=geo(R),K=KIT_RING,grp=s.__g.members.length
  if(over>0){sc=Math.max(.3,(g.w-need-lb)/Math.max(1,P.r-P.l));cx=lb+(s.__cx-P.l)*sc}
  /* a group member who steps out grows ×1.06 from her feet: the head line keeps that room */const up=grp?1.08:1;if(feet-hh*sc*up<4)sc=(feet-4)/(hh*up);return{sc,cx,feet}}
 /* every ring picker opens through here: with TWO plaque columns the left column's ✓ / ✕ sits on its outer (left) side = toward the figure → the band moves right by that room */
-function pickOpen(R,o){try{const n=o.groups?maxActs(o.groups):(o.acts||[]).length;if(R.sel>=0&&n&&plaqueNeed(kv(),R,n)>plaqueNeed(kv(),R,R.nPk)+2)reyield(R,n)}catch(e){console.error("kitRing reyield",e)}let P=kitPick.open(o);try{const G=P&&P.G,A=o.anchor;if(G&&!G.fixed&&A&&G.cols===2&&G.side==="r"){const cw=((typeof KIT_HAND!=="undefined"&&KIT_HAND.confPx)||44)*2+6+12,fr=A.x+A.w;if(G.x0-cw<fr){P.destroy();P=kitPick.open(Object.assign({},o,{anchor:Object.assign({},A,{w:A.w+(fr-(G.x0-cw))})}))}}}catch(e){console.error("kitRing pick",e)}return P}
+function pickOpen(R,o){if(CUR!==R)return null;/* RING-ALL (keeper B-KIT-ROWS-15 fix b, law 11): a board asked for by a ring that is already closed (late focus / reyield after a tab change) never opens — it was left live over the stage (body.kpk-open hid #kshR: Fold «Chí tôn / Cung nhân» buttons covered) */try{const n=o.groups?maxActs(o.groups):(o.acts||[]).length;if(R.sel>=0&&n&&plaqueNeed(kv(),R,n)>plaqueNeed(kv(),R,R.nPk)+2)reyield(R,n)}catch(e){console.error("kitRing reyield",e)}let P=kitPick.open(o);try{const G=P&&P.G,A=o.anchor;if(G&&!G.fixed&&A&&G.cols===2&&G.side==="r"){const cw=((typeof KIT_HAND!=="undefined"&&KIT_HAND.confPx)||44)*2+6+12,fr=A.x+A.w;if(G.x0-cw<fr){P.destroy();P=kitPick.open(Object.assign({},o,{anchor:Object.assign({},A,{w:A.w+(fr-(G.x0-cw))})}))}}}catch(e){console.error("kitRing pick",e)}return P}
 /* the union box of every member of the focused slot (layer px): the plaques and the bubble go to the right of the WHOLE cluster, never over a member */
 function unionBox(R){const M=R.slots[R.sel].__g.members.map(y=>boxOf(R,y));const x0=Math.min(...M.map(b=>b.x)),y0=Math.min(...M.map(b=>b.y));return{x:x0,y:y0,w:Math.max(...M.map(b=>b.x+b.w))-x0,h:Math.max(...M.map(b=>b.y+b.h))-y0}}
 /* §104.3 group PICKER mode (open({groups:[{name,line,people}], gacts(gi)→acts|groups, onGroupPick(gi,id)})): the focused group's plaques = the caller's choices for that group */
@@ -351,7 +351,7 @@ const kitRing=window.kitRing={open,close,groupsOf,get cur(){return CUR},
  turnBy:d=>CUR&&turnBy(CUR,d),turnTo:i=>CUR&&turnTo(CUR,i),focus:()=>CUR&&focus(CUR),back:()=>CUR&&back(CUR),setMode:m=>CUR&&setMode(CUR,m),pick:i=>{const P=CUR&&CUR.pk;return P},
  front:()=>CUR?front(CUR):-1};
 /* ---------- wiring (prototype): a crowded place visit opens the ring over the place stage ---------- */
-function wants(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||!S||S.dead||(typeof Q!=="undefined"&&Q.length))return false;if(window.NHV&&NHV.owns&&NHV.owns())return false;/* the garden area scene shows its own people (jnhv) */const V=S.visit;if(!V||V.k==="home")return false;
+function wants(){try{if(!KIT_RING.wire||window.__bot||window.__kringOff||!S||S.dead||(typeof Q!=="undefined"&&Q.length))return false;if(window.NHV&&NHV.owns&&NHV.owns())return false;/* the garden area scene shows its own people (jnhv) */const V=S.visit;if(!V||(V.k==="home"&&!homeGuests(V).length))return false;/* her room: only when a GUEST of rank is there (MAIN 220, 01/12 ~23:50Z) */
  return V.people.filter(ringable).length>=Math.max(1,KB().minRing|0)&&!!ringPlan(V.people)&&(typeof tab==="undefined"||tab==="act")}catch(e){return false}}
 kitRing.wants=wants;kitRing.plan=ringPlan;
 /* the person held by the ring IS on the scene: the game's encounter flow (jdfv showModal) plays her event frames in the ring focus even when her stage token is folded («+N») under the ring */
@@ -359,10 +359,15 @@ if(typeof dfHasFig==="function"){const h0=dfHasFig;dfHasFig=window.dfHasFig=func
 /* ONE arrival rule (RING-ALL): a NEW visit (S.visit object) opens the ring once, when its arrival frames (Q / #modal) are done; ✕ keeps the place stage for that visit (no re-open).
    Fed by goTo (the walk) and by every stage render (entries that do not walk: lãnh cung coldVisit, a summons, the servant life srvVisitOf, a co-op rejoin). */
 let AUTO=null;
-function arrive(){try{const V=S&&S.visit;if(!V||V.k==="home"||AUTO===V||kitRing.cur)return;AUTO=V;let n=0;const tick=()=>{if(S.visit!==V||kitRing.cur||++n>240)return;/* a walk encounter / place event (Q) first: the ring opens when its frame is done */if(wants()&&document.getElementById("modal").hidden)open({mode:KIT_RING.mode0||"person"});else setTimeout(tick,250)};setTimeout(tick,60)}catch(e){console.error("kitRing wire",e)}}
+/* HER ROOM WITH A GUEST (MAIN 220 answer 01/12 ~23:50Z on the B-RING-1 law-16 question «her room with a guest → ring»): the people of rank in her room who are not
+   her household (her children stand there every day) = guests; a guest arriving (or her coming home to one) opens the ring once per guest set; her own room stage stays under it */
+function homeGuests(V){try{return (V&&V.people||[]).filter(p=>ringable(p)&&p.kind!=="kid")}catch(e){return[]}}
+function arriveKey(V){if(V.k!=="home")return V;const g=homeGuests(V);if(!g.length)return null;return "home:"+g.map(p=>p.ref&&p.ref.id!=null?p.ref.id:p.name).sort().join(",")}
+let AUTOK=null;
+function arrive(){try{const V=S&&S.visit;if(!V||kitRing.cur)return;const key=arriveKey(V);if(key==null||(AUTO===V&&AUTOK===key))return;AUTO=V;AUTOK=key;let n=0;const tick=()=>{if(S.visit!==V||kitRing.cur||++n>240)return;/* a walk encounter / place event (Q) first: the ring opens when its frame is done */if(wants()&&document.getElementById("modal").hidden)open({mode:KIT_RING.mode0||"person"});else setTimeout(tick,250)};setTimeout(tick,60)}catch(e){console.error("kitRing wire",e)}}
 kitRing.arrive=arrive;
-if(typeof goTo==="function"){const g0=goTo;goTo=window.goTo=function(k){const r=g0.apply(this,arguments);try{if(k!=="home")arrive()}catch(e){console.error("kitRing wire",e)}return r}}
-if(typeof renderStage==="function"){const rs0=renderStage;renderStage=window.renderStage=function(){const r=rs0.apply(this,arguments);try{if(KIT_RING.wire&&!window.__bot&&!window.__kringOff&&S&&S.visit&&S.visit!==AUTO&&S.visit.k!=="home")setTimeout(arrive,0)}catch(e){}return r}}
+if(typeof goTo==="function"){const g0=goTo;goTo=window.goTo=function(k){const r=g0.apply(this,arguments);try{arrive()}catch(e){console.error("kitRing wire",e)}return r}}
+if(typeof renderStage==="function"){const rs0=renderStage;renderStage=window.renderStage=function(){const r=rs0.apply(this,arguments);try{if(KIT_RING.wire&&!window.__bot&&!window.__kringOff&&!window.__kringArriveOff&&S&&S.visit&&(S.visit!==AUTO||(S.visit.k==="home"&&arriveKey(S.visit)!==AUTOK)))setTimeout(arrive,0)}catch(e){}return r}}
 
 /* ---------- §104.2 wiring A: EVERY person-picker frame (a #modal option list where every card is a person: plant a servant, probe, evidence, item target, gift receiver,
    offer, spy, hire, close maid, scold, runner …) → vòng người. The frame stays the game's own (its buttons run the pick); the ring is its face: front-tap → big figure LEFT,

@@ -30,6 +30,14 @@ const FAIL=[];const chk=(tag,n,ok,d)=>{console.log(`${tag} ${ok?'ok  ':'FAIL'} $
   const cap=await p.evaluate(()=>({kv:document.documentElement.classList.contains('kv2')?'kv2':'kv1',max:kitWheelMax(),T:BAL.kring.maxWheel,min:BAL.kring.minWheel}));
   const want=cap.kv==='kv2'?12:7;
   chk(tag,`BAL.kring.maxWheel = {kv1:7, kv2:12} → this device ${cap.kv} cap ${want}`,cap.T&&cap.T.kv1===7&&cap.T.kv2===12&&cap.max===want&&await p.evaluate(m=>kitWheelFits(m)&&!kitWheelFits(m+1)&&!kitWheelFits(0),want),cap);
+  /* FIXTURE (keeper B-KIT-ROWS-15 01/12 ~23:16Z): P1 needs a crowd ≤ the device cap. The boot place now holds more people of rank than the Fold cap on LIVE (8 > 7 at Thái y viện),
+     so the people of rank over the cap leave by their day-plan rows (S.roster → home) and she walks in again (the game's own goTo); the premise is ASSERTED, a broken premise = FAIL */
+  const pre=await p.evaluate(want=>{try{kitRing.close(true)}catch(e){}const k=S.place,kh=j95kh(),RP=(S.roster=S.roster||{}).P=S.roster.P||{};
+   const rk=S.visit.people.filter(x=>kitRing.ringable(x));rk.slice(Math.max(0,want-2)).forEach(x=>{const v=x.ref;if(v&&v.id!=null&&RP['v'+v.id]&&RP['v'+v.id][kh])RP['v'+v.id][kh]=['home','stay',null,'']});
+   window.__walkFree=1;used=0;Q.length=0;S.place='home';S.visit={k:'home',people:homePeople(),talked:false,tk:{}};window.__accStay=1;goTo(k);delete window.__accStay;Q.length=0;
+   const m=document.getElementById('modal');if(m)m.hidden=true;return {place:k,before:rk.length,after:S.visit.people.filter(x=>kitRing.ringable(x)).length}},want);
+  await p.waitForFunction(()=>kitRing.cur&&kitRing.cur.slots.length,null,{timeout:20000}).catch(()=>{});await w(900);
+  chk(tag,`P1 premise: crowd of people of rank ≤ cap ${want} at the boot place`,pre.after>=2&&pre.after<=want,pre);
   let r=await ringInfo();chk(tag,'P1 crowd ≤ cap → vòng người',!!r&&r.mode==='person'&&r.n<=want&&r.tabsShown,r);await shot('P1-person');
   /* a crowd bigger than the iPad cap: a palace intake of 10 new consorts (the game's own newRival + drawFace, as j27 does), all in the garden, in threes */
   /* HARNESS (HC-RING r3, 30/11): the NPC day world keeps living — a queued agent job (jagent agLater «sync» → agSyncNow → j95sync → j95stage) re-reads the
@@ -39,10 +47,10 @@ const FAIL=[];const chk=(tag,n,ok,d)=>{console.log(`${tag} ${ok?'ok  ':'FAIL'} $
    for(let i=0;i<10;i++){const v=newRival(0);try{Object.assign(v,drawFace())}catch(e){}rivals.push(v)}try{palFix()}catch(e){}
    const place=()=>{const V=S.visit;const have=new Set(V.people.map(x=>x.ref).filter(Boolean));
    const kh=j95kh(),RP=(S.roster=S.roster||{}).P=S.roster.P||{};/* their day-plan rows put them in the garden too (the place re-reads its people from S.roster), two by two */let lead=null;
-   liveRivals(true).filter(v=>v.alive&&!v.out&&!have.has(v)&&v!==S).slice(0,12).forEach((v,j)=>{const l=j%3;RP['v'+v.id]=RP['v'+v.id]||[];RP['v'+v.id][kh]=['vuon',l?'visit':'stroll',l&&lead?'v'+lead.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)lead=v;
+   liveRivals(true).filter(v=>v.alive&&!v.out&&!have.has(v)&&v!==S).slice(0,12).forEach((v,j)=>{const l=j%3;RP['v'+v.id]=RP['v'+v.id]||[];RP['v'+v.id][kh]=[S.place/* the boot place (was 'vuon' when the boot stood in the garden; NHV-FIX moved it) */,l?'visit':'stroll',l&&lead?'v'+lead.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)lead=v;
     V.people.push(rp(v));S.met=S.met||{};S.met[v.id]=S.met[v.id]||0});
    /* everyone of rank here stands in groups of four (lead + three by her), so the groups fit the Fold cap too (> 7 groups = no ring, by the rule) */
-   const all=V.people.filter(x=>kitRing.ringable(x)&&x.ref&&x.ref.id!=null);let ld=null;all.forEach((x,j)=>{const id='v'+x.ref.id;RP[id]=RP[id]||[];const l=j%4;RP[id][kh]=['vuon',l?'visit':'stroll',l&&ld?'v'+ld.ref.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)ld=x})};
+   const all=V.people.filter(x=>kitRing.ringable(x)&&x.ref&&x.ref.id!=null);let ld=null;all.forEach((x,j)=>{const id='v'+x.ref.id;RP[id]=RP[id]||[];const l=j%4;RP[id][kh]=[S.place,l?'visit':'stroll',l&&ld?'v'+ld.ref.id:null,l?'chuyện trò bên cầu':'ngắm hoa bên hồ'];if(!l)ld=x})};
    place();flush();place();return S.visit.people.filter(x=>kitRing.ringable(x)).length});
   await w(600);
   const plan=await p.evaluate(()=>kitRing.plan(S.visit.people));
