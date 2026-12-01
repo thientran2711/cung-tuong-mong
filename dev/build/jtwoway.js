@@ -31,7 +31,7 @@ Object.assign(BAL,{tw:{
     accFail:[8,25,20],vu:[10,5,4],ky:[3,1],conf:[20,15],reward:[20,10,3],
     /* pillow slander at night (her night2 option and an NPC's night, two-way row 24, AG2): odds = o[0] + Ân tình / o[1] + night score × o[2]
        − o[3] when he is Đa nghi − the target's Sủng / o[4] (he believes less against a favourite) + the speaker's Tâm cơ / o[5] (WHISPER-TGT, owner 29/11); thành: the target's Sủng −hit, liking −rel; hỏng: Đa nghi → the speaker's Sủng −dg[0], Danh −dg[1], else Sủng −fail */
-    pillow:{o:[30,2,3,10,6,5],hit:10,rel:5,dg:[6,3],fail:2}}
+    pillow:{o:[30,2,3,10,6,5],hit:10,rel:5,dg:[6,3],fail:2,relF:6,danhF:3,susp:[35,3]/* E2-NIGHT-FLOW (OD 30/11 ~13:50Z NẶNG «Thì thầm bên gối»): hỏng = bị lộ → the target resents the speaker (quý -relF), ngài chán ghét (Sủng -fail, Danh -danhF); thành may add «bị nghi»: the target Danh -susp[1] by chance susp[0] — her and every NPC (jagemp pillowDo) */}}
 }});
 function twCost(k){return (BAL.tw&&BAL.tw[k])||{}}
 /* can doer a pay deed k? (the player's rule: bạc ≥ price; a Sức cost needs more Sức than it costs, j76) */
@@ -51,7 +51,10 @@ TWD("help",{n:"Giúp đỡ nàng",req:(a,t)=>!!t,run:(a,t)=>{relAdd(a,t,G().help
 TWD("apol",{n:"Tạ lỗi",req:(a,t)=>!!t&&oan(t,a)>0&&(a===S||netForgive(t,a))/* jmend: an NPC never pays for a refused apology (her row is locked instead) */,run:(a,t)=>{if(!netForgive(t,a))return netRefused(a,t,"hạ mình tạ lỗi với");oanAdd(t,a,-G().apol);return `${twNm(a)} hạ mình tạ lỗi với ${NM(t)}`}});
 TWD("thTH",{n:"Thỉnh an, chép kinh",req:()=>!S.thDead,o:a=>odA(a,G().thTHo),run:(a,t,ok)=>{const g=G().thTH;if(ok)twAp(a,{th:g[0],danh:g[1],duc:g[2]});else twAp(a,{th:g[3]});return `${twNm(a)} sớm hôm hầu hạ Thái hậu${ok?"":", Thái hậu không vui"}`}});
 TWD("thHH",{n:"Thỉnh an",req:(a,q)=>!!q&&q!==a,o:a=>odA(a,G().thHHo),run:(a,q,ok)=>{const g=G().thHH;if(ok){twAp(a,{hh:g[0],danh:g[1],duc:g[2]});if(q!==S)q.ghen=cl((q.ghen||0)-g[4],0,100)}else twAp(a,{hh:g[3]});return `${twNm(a)} sang thỉnh an Hoàng hậu`}});
-TWD("pray",{n:"Cầu tự ở Phụng Tiên điện",req:a=>!(a.fert>0||a.pray>0),o:a=>odA(a,G().prayO),run:(a,t,ok)=>{if(ok)a.pray=G().pray;return `${twNm(a)} lên Phụng Tiên điện thắp hương cầu tự`}});
+/* E2-PARITY-FIX-2 (law 1, RV-E2-37 item 2): ONE gate for her «Cầu tự · nhẹ» (jgthai cauNhe calls this req/o/run) and every NPC (SOC.pray → twDo):
+   locked only while a prayer still holds. The old extra «fert>0» lock was NPC-only and order-bound (pray → medicine was allowed, medicine → pray
+   refused); the prayer and the Thái y medicine are two boons that add up in conceiveRaw (BAL.conceive pray + fert) and her nặng grants both at once. */
+TWD("pray",{n:"Cầu tự ở Phụng Tiên điện",req:a=>!(a.pray>0),o:a=>odA(a,G().prayO),run:(a,t,ok)=>{if(ok)a.pray=G().pray;return `${twNm(a)} lên Phụng Tiên điện thắp hương cầu tự`}});
 TWD("ksp",{n:"Đút lót lật thẻ",req:a=>!(a.tablet>0),run:a=>{a.tablet=G().ksp;return `${twNm(a)} đút lót Kính sự phòng để được lật thẻ`}});
 TWD("fakeIll",{n:"Giả bệnh",req:a=>!a.fakeIll&&!illOf(a),run:a=>{a.fakeIll=G().illWk;twAp(a,{sung:G().ill});return `${twNm(a)} cáo bệnh, Hoàng thượng thương xót`}});
 TWD("fakePreg",{n:"Giả mang thai",req:a=>!a.preg&&(a.tamco||0)>=50,o:a=>odA(a,a.tamco||0),run:(a,t,ok)=>{const g=G().preg;if(!ok){twAp(a,{danh:g[2]});return `Thái y không chịu tiếp tay cho ${NM(a)} giả mang thai`}

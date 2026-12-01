@@ -168,7 +168,7 @@ TH.onDo("cyb",m=>{m=m||{};if(typeof m.w!=="number"||!S)return {n:0};const c=plai
    on her phone jnight then ends her day through her ready (COOPW.nightEnd → CW.eNext). Once per week. */
 CW.herNight=()=>{if(!on()||!host()||CW.ctx)return;const w=COOP.state.week||0;if(E.nk===w)return;E.nk=w;E.stat.night++;lg(["her-night",w]);
  D.later(other(),()=>{if(!S||S.dead||S.out)return;const had=S.tonight==="me";S.tonight="me";try{if(typeof ntTake==="function")ntTake(S)}catch(e){}
-  if(!had)try{pushDil(mkP("ksp"),"Kính sự phòng báo tin")}catch(e){console.error("thin E ksp",e)}})};
+  if(!had)try{pushDil(mkP("ksp"),"Đêm thị tẩm")}catch(e){console.error("thin E ksp",e)}})};
 COOP.on("week",()=>{if(on()&&host())setTimeout(()=>{try{if(CW.tnHer())CW.herNight()}catch(e){console.error(e)}},0)});
 /* E-fix 'cyAsk on host' (Foreman B 18/11): her Kỳ nguyệt sự card. Her flip (jcycle cyAsk) ran only on her phone inside her week-end world
    frame, so the card and its flags were dropped (coop-cyc). At level 5+ the HOST asks it in her context b (jcycle cyAsk → pushDil cyrep →

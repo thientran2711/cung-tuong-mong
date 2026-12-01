@@ -24,7 +24,8 @@ const staticPass=()=>{const fs=require('fs'),path=require('path');const D=path.j
    ['jlost.js','${wdNmC(h)} mang tội lấy trộm: Danh ${LO.thief.danh}, Sủng ${LO.thief.sung}','NPC branch (h !== S)'],['j75.js','mỗi +2: Sủng +1','a ratio rule (Ân tình steps), not a change'],
    ['jgift.js','thành: Sủng +2 đến +4, Ân tình +1, then','comment'],
    ['j54.js','`Sủng mẹ +${g.sung}`','the mother is an NPC (x.p !== S): ap raw'],['j67.js','return `${v.name}: Sủng -${n}.`','NPC (v.sung -= n)'],['j92.js','AOUT.giahoa=["nàng mang tội','NPC act-outcome text (nàng …)'],
-   ['jface.js','a===S?"Sủng ngươi":`Sủng ${NM(a)}`','the label of sgOf(a, …) — the number is drawn by sgOf'],['j30.js','ốm 3 tháng (Sủng -4 mỗi tháng','the target (nàng) falls ill: NPC monthly rule']];
+   ['jface.js','a===S?"Sủng ngươi":`Sủng ${NM(a)}`','the label of sgOf(a, …) — the number is drawn by sgOf'],['j30.js','ốm 3 tháng (Sủng -4 mỗi tháng','the target (nàng) falls ill: NPC monthly rule'],
+   ['jhtseek.js','Sủng ${r.s}','HT-SEEKS result line: r.s = the MEASURED change (ap1: S.sung after − before)']];
   for(const f of fs.readdirSync(D).filter(f=>/^j.*\.js$/.test(f)&&f!=='jaudit.js'&&!/^jbal/.test(f))){const src=fs.readFileSync(path.join(D,f),'utf8').replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' '));
    src.split('\n').forEach((l,i)=>{const re=/Sủng(?: ngươi| ta| mẹ)? (?:[+\-−]\d|[+\-−]?\$\{)/g;let m;while((m=re.exec(l))){const pre=l.slice(Math.max(0,m.index-240),m.index),sn=l.slice(Math.max(0,m.index-60),m.index+40);let k;
     const v=VER.find(([vf,vs])=>vf===f&&(!vs||l.includes(vs)&&sn.includes(vs.slice(0,8))||l.slice(Math.max(0,m.index-80),m.index+80).includes(vs)));
@@ -102,7 +103,16 @@ if(process.argv.includes('--static-only')){const ST=staticPass();const L4=law4Pa
   /* r2 DIRECT pass: result functions that are not a dialog option (their own log / result card) × traits: printed == measured */
   /* kmEmpAct: open its day / time / weather gate (a fresh game has none of it) so the act itself runs, thành and hỏng */
   const KMO=f=>{const w=kmEmpWhy;kmEmpWhy=()=>'';S.suc=100;try{return f()}finally{kmEmpWhy=w}};
-  const direct=[];const DF=[['empTeaCard',()=>{const r=empTeaCard();return r&&r.h}],['nightFx',()=>{nightFx(2)}],['kmEmpAct ky',()=>KMO(()=>{S.arts.ky=4;const r=kmEmpAct(S,'ky');return r&&r.txt})],['kmEmpAct ky hỏng',()=>KMO(()=>{S.arts.ky=4;Math.random=()=>.99999;const r=kmEmpAct(S,'ky');return r&&r.txt})],
+  const direct=[];/* HT-SEEKS (RV-E2-30 item 2): each tier REALLY played (thành, no cut-in): «kết quả» = her Sổ ghi line vs the applied Sủng; «thẻ» = the card's
+     «thành:» number as written (sgStat / sgTxt; the card draws its hint marks from it) vs the applied Sủng (its own log lines are taken back so only the card is read) */
+  const HTSO=(i,cardOnly)=>()=>{for(const v of rivals)v.ghen=0;S.arts.ky=4;S.suc=100;S.htsPl={k:'ky',at:'home',w:wk()};const c=htsCard();const o=c&&c.opts[i];if(!o)return '';
+   /* the card draws hint marks (+ / ++, KIT) from the peeked number; the number itself = the «thành:» part of x as written (sgStat / sgTxt) */
+   const R=cardOnly?sgTxt((String(o.x).match(/thành: ([^·]*)/)||[])[1]||''):null;const l0=S.logSeq||0;apply(o.fx||{});o.go();if(!cardOnly)return '';const n=(S.logSeq||0)-l0;S.logs.splice(0,n);S.logSeq=l0;return R};
+  /* E2-HT-SEEKS-3 (RV-E2-38): her rumour set «Tin đồn trong cung» (htsHearCard, a Q card, not a PEND builder) — its Vừa played (thành): «kết quả» = her
+     Sổ ghi line vs the applied Sủng; «thẻ» = the card's «thành:» part as written vs the applied Sủng (the rival's «Sủng của <tên>» is not hers: herS skips it) */
+  const HTSH=cardOnly=>()=>{for(const v of rivals)v.ghen=0;S.suc=100;const v=liveRivals(true)[1];if(!v)return '';v.sung=30;const c=htsHearCard(v,'cam','vuon',4);const o=c&&c.opts[1];if(!o)return '';
+   const R=cardOnly?sgTxt((String(o.x).match(/thành: ([^·]*)/)||[])[1]||''):null;const l0=S.logSeq||0;apply(o.fx||{});o.go();if(!cardOnly)return '';const n=(S.logSeq||0)-l0;S.logs.splice(0,n);S.logSeq=l0;return R};
+  const DF=[['htsHearCard vừa · kết quả',HTSH()],['htsHearCard vừa · thẻ',HTSH(1)],['htsCard nhẹ · kết quả',HTSO(0)],['htsCard vừa · kết quả',HTSO(1)],['htsCard nặng · kết quả',HTSO(2)],['htsCard nhẹ · thẻ',HTSO(0,1)],['htsCard vừa · thẻ',HTSO(1,1)],['htsCard nặng · thẻ',HTSO(2,1)],['nightFx',()=>{nightFx(2)}],['kmEmpAct ky',()=>KMO(()=>{S.arts.ky=4;const r=kmEmpAct(S,'ky');return r&&r.txt})],['kmEmpAct ky hỏng',()=>KMO(()=>{S.arts.ky=4;Math.random=()=>.99999;const r=kmEmpAct(S,'ky');return r&&r.txt})],
    ['kmEmpAct walk',()=>KMO(()=>{const r=kmEmpAct(S,'walk');return r&&r.txt})],['visAfter',()=>{const r=visAfter();return Array.isArray(r)?r.join(' '):r}],['festival',()=>festival('Hội',"tai","Tài")],['festival (she wins)',()=>{const t0=S.tai,a0=Object.assign({},S.arts);S.tai=999;for(const k in S.arts)S.arts[k]=9;window.__j71off=1;/* the base j8 contest (j71 needs her signed up) */try{return festival('Hội',"tai","Tài")}finally{window.__j71off=0;S.tai=t0;Object.assign(S.arts,a0)}}]];
   for(const [nm,f] of DF){if(typeof window[nm.split(' ')[0]]!=='function'){direct.push({ok:true,t:`${nm}: not in this build`});continue}const per=[];let bad=0;
    for(const tr of T){fresh();S.emp.traits=tr.slice();S.sung=50;Math.random=()=>0;const l0=S.logSeq||0,q0=Q.length;let ret='';try{ret=f()||''}catch(e){ret='err '+e.message}Math.random=rnd;

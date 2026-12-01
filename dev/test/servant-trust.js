@@ -95,8 +95,11 @@ const GAME=process.argv[2]||path.join(__dirname,'..','index.html');
   S.svtG=null;mine.svtK=null;force(1,0,0,1);const om2=oan(S,v);r=svTalk(v,mine);ok(oan(S,v)===om2&&!/bất kính/.test(r)&&svtGreeted(v,S),'d-followups-1: an NPC mistress who greets her first (greetName) → no bất kính, like her own greeting');
   window.knAt=knAt0;
   // (7) whole family wired
-  ok(/svTouch/.test(String(bribeServ))&&/svTouch/.test(String(threatServ))&&/svTouch/.test(String(tmTake)),'bribeServ / threatServ / tmTake reach svTouch');
-  ok(/svTouch/.test(String(servMonth))||/svtMonth/.test(String(servMonth)),'servMonth wrapped (NPC talks, returns)');
+  /* review/e2-staff-refill (law 11, MAIN 215 11:26Z): a wrapper is checked IN THE CHAIN, not only in the outermost function's source —
+     a later wrapper (jagstaff / jcmaid / jmline / jsrvroad / j29 refill…) hides the inner ones from String(fn) (the old check failed on LIVE). */
+  const wired=(fn,re)=>{if(re.test(String(window[fn])))return true;for(const sc of document.scripts){const t=sc.text||'';for(const k of [fn+'=function','function '+fn+'(']){let i=-1;while((i=t.indexOf(k,i+1))>=0)if(re.test(t.slice(i,i+1500)))return true}}return false};
+  ok(wired('bribeServ',/svTouch/)&&wired('threatServ',/svTouch/)&&wired('tmTake',/svTouch/),'bribeServ / threatServ / tmTake reach svTouch');
+  ok(wired('servMonth',/svtMonth|svTouch/),'servMonth wrapped (NPC talks, returns): the jsvt wrapper is in the servMonth chain');
   // wrapper: a bribe that lands → effect once
   const s3=u.staff[1]||su;s3.spyFor=null;s3.svtK=null;const c0=SVT.stat.touch.bribe||0;const f0=svtWrap(function(a,s){s.spyFor=key(a);return 'x'},'bribe');force(0,0,1);f0(v,s3);ok((SVT.stat.touch.bribe||0)===c0+1,'a bribe that lands calls svTouch once');
   const f1=svtWrap(function(a,s){return 'refused'},'bribe');s3.spyFor=null;s3.svtK=null;f1(v,s3);ok((SVT.stat.touch.bribe||0)===c0+1,'a refused bribe changes nothing');
