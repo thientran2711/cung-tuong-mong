@@ -140,3 +140,44 @@ FAIL 1 (law 11 «fix the whole group» + law 3 face exact + law 4) — jpet.js:9
 Fix: let the cost get the target (`A0.f=function(a,t){…if(m){cost(a,t);return m}…}`) and pay `ap(a,{bac:-actBac("slowpoison",a,t)})` (the face price, frozen price included); same file family, law 4 only (values equal today): jpet:90 `{duc:-10}` → `{duc:-BAL.actDuc.poison}` (probe: poison face 10 = real 10), jpet:92 `{duc:-20}` → `{duc:BAL.eff.j8.kpoisonCost}`. Extend wdframe-bac-face (or a sibling gate) with the sniffed slowpoison: her + NPC, real == actBac face, and BAL.actBac.slowpoison moved 40/55/25. Rescan with a pattern that catches any `ap(x,{stat:-<literal>})` inside an ACT f / wrapper of a priced act (my scan: wd files clean except j92:401; jpet:90–92 are the only act-pay wrappers with literals; j14:85 / j42:310 / j54 / j71 / jts:380 are not act prices — INFO, as §D-DATA-D lists).
 
 j92:401 facts (confirmed, not in this unit): NPC branch of wdNtLost pays `punPlus(p,{sung:-6},…)` typed, while her twin path (j92:398 hidden-loss caught) pays `BAL.eff.j92.sungWdNtMonth` = −10 (jbaleff:56) → law 1 + law 4 gap, a mechanics change for the foreman (law 16).
+
+## D-DATA-D-FIX (RV-D-36 FAIL 1 — jpet sniffed-scheme pay path; worker session_01964izDnun1tMBb3tziGgcs)
+PRIORITY #1 CHECK: OD — no hit on «petWrapAct / đánh hơi» pay | main origin/main e3831aa9 jpet.js:90–92 typed `{duc:-10}` / `{bac:-40}` / `{duc:-20}` (same as base) | review/* review/d-data-d dfd25a49 (this unit's base), no other branch touches petWrapAct / jpet:89–92 | claims: none before this row (CLAIMS row added now); FOREMAN_D_STATUS 19:45Z opened this seat.
+KIT CHECK: no UI touched (a pay line + a test + a scan). kit-std-scan REPORT_ONLY SUBS=0 Fold+iPad: branch 0 on all 23 rules = LIVE e3831aa9 0 (diff of the per-rule table: identical).
+
+**review/d-data-d bd7300aa** (on dfd25a49; 3 files +86/−4 — the 4 replaced jpet lines, no file / function removed):
+- jpet.js:89 `petWrapAct`: the cost gets the target — `if(m){cost(a,t);return m}`.
+- jpet.js:91 «Hạ độc dần»: `ap(a,{bac:-40})` → `ap(a,{bac:-actBac("slowpoison",a,t)})` (= jecon econSchemePrice: base × rank/guard mul; her frozen price lives in the same price).
+- jpet.js:90 «Hạ độc» — **a second gap of the same kind found by the scan**: poison carries a bạc price too (jbal2:121 thạch tín `c.bac=-BAL.poisonBac`, which jecon then prices by target); the sniff path paid **0 bạc** (face 40/31/26 …). Now `ap(a,{bac:-actBac("poison",a,t),duc:-BAL.actDuc.poison})`.
+- jpet.js:92 «Hạ độc con nàng»: `{duc:-20}` → `{duc:BAL.eff.j8.kpoisonCost}` (law 4; values equal today).
+
+Law 11 family scan — `python3 dev/measure/act-wrap-cost-scan.py` (every ACT f-wrapper in dev/build, function / arrow form, its load order vs jecon, typed `ap|punPlus|ducAdd(x,{stat:-N})` in the wrapper line + 3 lines, + any `*Wrap*("k",…)` helper caller). Before → after:
+| wrapper | order | short-circuits f0? | typed pay before | after |
+|---|---|---|---|---|
+| jpet:90 poison (petWrapAct) | outer | yes (sniff) | Đức −10 typed, bạc 0 (face has thạch tín bạc) | bạc actBac + Đức BAL.actDuc.poison |
+| jpet:91 slowpoison | outer | yes | bạc −40 typed | bạc actBac (face) |
+| jpet:92 kpoison | outer | yes | Đức −20 typed | BAL.eff.j8.kpoisonCost |
+| jaccw:98 accuse deferral, jcharge:224/235/295, jdress:100, jwd92b:23/25 (cooldown → "") | outer / inner | yes | none (accuse/xx/vp/frame pay nothing on the skip; accuse pays via econPayWin) | — |
+| jwhy:45 spy (replaces f) | outer | — | none (already `actBac("spy",a,t)`) | — |
+| jaudit:269/273, jshelf:309, jpres:136, jslap:131, jdh:164, jkharm:68, jworld2:311, j11, j51, j53, j70, j78, j85, jface (pass-through) | — | no | none | — |
+Scan after the fix: TYPED-IN-WRAPPER 0 for the jpet helpers (the scan counts the jpet:89 window as the 3 helper lines below it — same 3 lines).
+
+NEW gate `dev/test/petsniff-cost-face.js` (sibling of wdframe-bac-face; petSniff forced, offline build, http(s) aborted):
+(A) ACT.f taps, her (S → 5 rivals) + NPC (rival → her + 2 rivals), BAL moved 3 ways per act as a boot would (BAL.actBac.slowpoison 40/55/25; BAL.actDuc.poison 10/14/6 + BAL.poisonBac 20/30/10, jecon __c0 and jbal2's load copy of c.duc follow; BAL.eff.j8.kpoisonCost −20/−28/−12): real bạc == actBac(k,a,t), real Đức == −c.duc; an NPC's hire / Tâm cơ road (jtamco econRoadPay) is measured and set apart (10 rows paid a road: 10/20, act part still = face).
+(B) runAct taps by her, face = the card printer `actCSee(k, actCAt(k,a,t))` (incl. the jtruth/jcover deed-hook Đức 8 on slowpoison, paid at runAct level outside the wrapper): real bạc + Đức == face. Taps whose act never reached f in the harness are listed as INFO and need ≥2 run per act.
+| gate | LIVE e3831aa9 | branch bd7300aa |
+|---|---|---|
+| petsniff-cost-face (84 taps) | **FAIL 72** (slowpoison 28/28, poison 28/28, kpoison 16/28 at moved BAL) | **PASS** ×3 runs |
+| mutation: jpet slowpoison pays `BAL.actBac.slowpoison` (base only), in the built page | — | **FAIL 24** (slowpoison 24/27) |
+| wdframe-bac-face | (FAIL 16 per §RV-D-36) | PASS |
+| one-core-guard | — | PASS fails 0, inline 2602 ≤ 3592 |
+| oldsave-r1 (old = LIVE build in .tmp/old.html) | — | 16 ok / 0 FAIL |
+| kit-std-scan REPORT_ONLY SUBS=0 Fold+iPad | 0 ×23 | 0 ×23 (= LIVE) |
+| rcv-sab-face (run alone) | — | PASS, page errors 0 |
+Real card (DOM, Fold 755×1000 + iPad 1180×820, preload-skip recipe of ev-face-rescan-c-rv26 §HANDOVER): `sgAsk({j:"act",v,k:"slowpoison"})` plaque «Việc khó xử» shows «Tự ra tay: Thời cơ — Tốn Bạc 82 · Đức 8» (Fold, Hoàng hậu target) / «Bạc 94 · Đức 8» (iPad) = actCSee(actCAt) = what gate (B) proves the sniffed tap takes. The ✓ on «Thời cơ» defers the deed (no pay lands in the harness), so the pay itself is proven at runAct (B). Shots scratch only.
+Not committed: offline index.html / assets.json / sw.js (restored before commit).
+
+INFO (pre-existing, not changed; foreman queue):
+- poison with Hạc đỉnh hồng in the chest: jbal2:123 skips the 20 thạch tín bạc, but the face (jecon c.bac getter) still shows the full price → the un-sniffed tap pays face − BAL.poisonBac. The sniffed tap now pays the face. A face rule for «has Hạc đỉnh hồng» is a design call (items-never-free rule, ITEMS_EARNED #15).
+- jbal2:121 `P.c=Object.assign({},P.c,…)` flattens poison's `get duc()` to the load value (a runtime BAL change no longer reaches the face; a boot does). Law 4 note only.
+- Left as ordered (FOR MAIN): jwd92b NPC monthly plant (base only), j92:401 NPC sung −6.
