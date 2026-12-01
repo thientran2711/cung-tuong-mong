@@ -178,8 +178,9 @@ function sgRuleObj(o,k){const dsc=o&&Object.getOwnPropertyDescriptor(o,k);if(!ds
    lwOf(p,s) marks every stat token in s when p is not her; lwOther(s) always. (Was a word guess in jlogsync: «Phi X mang tội …: Danh -8»
    was read as hers and rewritten to «Danh -4» to fit her own chain, RV-E2-59.) */
 const LW="\u2063";
-const LW_RX=/(?<![\p{L}\d\u2063])(Sủng|Danh|Sắc|Tài|Tâm cơ|Đức|Bạc|Sức|Ân tình|Tai mắt)(?=:?[\s\u00a0]*(?:<[^>]*>[\s\u00a0]*)*(?:[+\-−]?\d|đã đầy|chạm đáy))/gu;
-function lwOther(s){return s==null?s:String(s).replace(LW_RX,LW+"$1")}
+/* no lookbehind (Safari < 16.4, webkit-syntax hook): the char before the stat word is captured and kept */
+const LW_RX=/(^|[^\p{L}\d\u2063])(Sủng|Danh|Sắc|Tài|Tâm cơ|Đức|Bạc|Sức|Ân tình|Tai mắt)(?=:?[\s\u00a0]*(?:<[^>]*>[\s\u00a0]*)*(?:[+\-−]?\d|đã đầy|chạm đáy))/gu;
+function lwOther(s){return s==null?s:String(s).replace(LW_RX,(m,a,l)=>a+LW+l)}
 /* lwOf(p,s) for someone else also prints p's REAL change (law 3): ap(p,…) records what it really applied per stat (jlogsync LWR: the stat pace
    of that person); a token «Danh +3» whose +3 was paced to +1 for p prints «Danh +1» (0: «Danh không đổi»). Her own numbers: jlogsync. */
 const LW_K={"Sủng":"sung","Danh":"danh","Sắc":"sac","Tài":"tai","Tâm cơ":"tamco","Đức":"duc","Bạc":"bac","Sức":"suc","Ân tình":"an","Tai mắt":"mat"};
