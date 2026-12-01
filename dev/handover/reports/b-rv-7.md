@@ -20,3 +20,17 @@ Note (FOREMAN B c4 00:13Z asked): «Tốn không» on the pbtn after a zero pric
 KIT CHECK: reuses kNwMk (kit name-word marks); no new part.
 B-QC quickcheck vs LIVE 541d6edc: perf PASS (render 335/329, tab 587/586, buổi 2369/2229, tasks>200 59/66, worst 3054/4129 ms; open 2670 ms; old save ok; 0 page errors). Core gates FAIL = identical on LIVE alone (G2 night card; kit-std-scan X06/X08/X22 — B-QC ran LIVE 541d6edc alone: X22 «Tốn» glued pre-existing) → not this unit.
 ### VERDICT: ★ PASS — LAND READY review/kit-nw-pron 026c1a8a (LB-1 restacks on LIVE 2f27bb49; MAIN 218 wants it in the LB-1 stack for E2 n1-rival).
+
+## REVIEW 3 — review/kit-hud-slot2 140e5300 (keeper B-KIT-ROWS-9, K-HUD-SLOT2 r2; FF of LIVE 2f27bb49)
+KIT CHECK: reuses kitStatCell kst-chip · oddsChip · KIT_HUD_SLOT samples; new registry kitHudSlotAdd = KIT §32.1s2 (keeper part).
+Fixes checked: (a) MAIN 23:55Z nit — kitHudSlotV trims trailing «·» of EVERY kitHudSlot value (whole group), odds chip after a plain gap; (b) FOREMAN D one-core — §32.1s2 sample reads wordings from the slot samples() / KIT_HUD_SLOT.samples (no typed «tuần»).
+| check (Fold 755x1000 + iPad 1180x820) | result |
+|---|---|
+| build reproducible (build_site.sh) | yes — only window.CTM_BI line differs |
+| kit-hud-slot2 | ALL PASS (dot false all cases; Fold = #hud-slots line, iPad = mood row; bar ≥ barMin 64; hit 44) |
+| kit-hud-slot (Sắc phong slot) | ALL PASS |
+| one-core-guard | PASS (fails 0) |
+| shots looked (fold-viec0, ipadAir-viec3) | «Việc tháng Xin ân cho phụ thân · 2 tuần [odds bar] Có cơ» — no dangling «·», readable, own line under mood (Fold) / in mood row (iPad) |
+| quickcheck --runs 5 (my box) vs LIVE 2f27bb49 | QUICKCHECK PASS · CORE GATES PASS (hooks 18) · old save ok · render 304/300, tab 546/572, buổi 2132/2488, tasks>200 38/37 |
+Laws: 4 (no typed number/word; one-core PASS) · 7 (odds in words via oddsChip) · 9 (kit slot registry) · 11 (every slot value trimmed) · 12 (both devices). LOOK GATE = MAIN-approved (OD 30/11 ~21:15Z).
+### VERDICT: ★ PASS — LAND READY review/kit-hud-slot2 140e5300 (FF of LIVE 2f27bb49). FOREMAN D's story-spine-b re-merges it.
