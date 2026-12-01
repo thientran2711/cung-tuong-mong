@@ -51,7 +51,7 @@ async function press(o){/* LAW 11 (LIVE SELSCENE-17 lifeWait): a seat still maki
 const longClock=o=>o.p.evaluate(()=>{try{Object.assign(BAL.coopTm,{buoiMs:3600000,nightMs:3600000,pauseCapMs:3600000});COOPW.tm&&COOPW.tm.reset&&COOPW.tm.reset()}catch(e){}});
 /* both seats at buổi b of one live week, nothing queued */
 async function toBuoi(A,B,b,tag){const LAST=await A.p.evaluate(()=>typeof LASTB==='function'?LASTB():(typeof B4L==='number'?B4L:3)).catch(()=>3);
- ok(await play(A,B,async()=>await alive(A)&&await alive(B)&&(await D(A)).b===0&&(await D(B)).b===0,240000),tag+': both live at a buổi sáng');
+ {const okL=await play(A,B,async()=>await alive(A)&&await alive(B)&&(await D(A)).b===0&&(await D(B)).b===0,240000);ok(okL,tag+': both live at a buổi sáng',okL?undefined:[await D(A).catch(e=>String(e)),await D(B).catch(e=>String(e))])}/* seat 6: dump on a FAIL (check unchanged) */
  await longClock(A);await longClock(B);b=Math.min(b,LAST);
  for(let i=0;i<14;i++){const a=await D(A),c=await D(B);if(a.b>=b&&c.b>=b)break;
   if(a.b===c.b&&!a.bend)await press(A);if(a.b===c.b&&!c.bend)await press(B);
