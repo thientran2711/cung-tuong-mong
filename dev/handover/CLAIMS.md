@@ -1098,3 +1098,4 @@ E2-PARITY-FIX-2 (fix RV-E2-37 FAIL: one Cầu con deed for her+NPC, one Cầu t�
 B-KIT-ROWS-10 (B kit keeper, HANDOVER r11; lc51-b finish 62d8e597 → K-POP-3RD) | review/kit-*, review/lc51-b | session_01N1tNP5nv51bEs18LjQF1XY (opus, FOREMAN B c4) | RUNNING | 01/12 01:11Z
 RV-E2-43 (re-reviewer N16 unit 1 review/e2-n16-cards d2de1663) | reports/e2-n16-cards-rv2-e2.md | session_01DgYSWksfUwrpcp2ZsG9m5k (opus, Foreman E2 c5) | RUNNING | 01/12 01:25Z
 RV-D-9 (BIG reviewer review/d-chain-r2 eea9a056, delta vs RV-D-5 FAIL) | reports/d-chain-r2-rv9.md | session_01964izFWuR93SFC1jPn4mZz (opus, Foreman D c3) | RUNNING | 01/12 01:27Z
+STORY-SPINE-C (fix RV-D-8 FAIL 5 on story-spine-b; base rv8 34f079fe, merge LIVE da09b0f4) | review/story-spine-b | session_01964izEcL4yD8jsyed4pD6q (opus, Foreman D c3) | RUNNING | 01/12 01:28Z
