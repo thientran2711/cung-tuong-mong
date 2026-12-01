@@ -21,4 +21,8 @@ Shots (looked at): https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-hud
 Merging into story-spine-b: assemble.py conflicts only on the module list → LIVE list + 'jnotefix.js' after 'jktop.js', then jev3 + jss files.
 Status: KEEPER OK (keeper 13, 10:42Z) · sha sent to keeper · QUICKCHECK asked of B-QC-2 → then KIT READY FOR FOREMAN D + RV READY B-RV-8.
 
-## JOB 0 — b-chain-keep 1087ccdf + b-chain-rest a66fa667 at B-RV-8: no verdict received yet.
+## JOB 0 — B-RV-8 REVIEW 21: b-chain-rest a66fa667 FAIL 1 + 1 check → review/b-chain-rest 15b4e82d (on B-RV-8 union 8fea0487 = LIVE cda4109c)
+1. FIXED (law 4/6): jptime ptRunner fallback was «staff by thiện cảm» with no Chủ tin gate → now ptSentList = bestSent's own filter (tin ≥ BAL.tinLv.send) + score, then her ma ma, else null. ptNoSentWhy gains «người đủ tin đang nghỉ hay đi việc, người rảnh chưa đủ tin để sai đi». Family: j21 scoutBtn/inviteBtn busy line, ptHarmX, PEND.plantsv lock show ptNoSentWhy instead of ptNoRunner.
+   b-chain-rest R6 (trusted ones + ma ma resting, one untrusted free): before 4/4 FAIL (untrusted sent, reason «đang đi việc») → after 4/4 PASS (nobody sent, trust reason).
+2. CHECK b-chain-ca4 A «Ban cung 2×»: 6/6 runs PASS (once at wk 1, rank 3, each run) — not reproduced; ca4 now logs every show (day, rank, tenure, palace) and prints it when A ≠ 1×.
+Tests on 15b4e82d: b-chain-rest, b-chain-keep, ca1, ca2, ca3, ca4 PASS; one-core-guard PASS. RV READY sent to B-RV-8. b-chain-keep 1087ccdf: unit PASS at B-RV-8 (its qc running there).
