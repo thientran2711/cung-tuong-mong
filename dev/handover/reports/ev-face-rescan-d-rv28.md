@@ -25,3 +25,27 @@ Before -d her twin and the NPC twin both paid Bạc at the strike (both wrong, b
 j70.js L330 (PEND.j70start «<act> ngay» line) is also edited by review/ev-face-rescan-c (EV-FACE-C-FIX: fmt(c0) / fmt(A.c) Đức). Expect a textual conflict; compose as `actCSee(k, actCAt(k,S,v))` in both spots of the ngay line (face + `now.x`), and keep -d's `sgLine(..., fmt(actCAt(k,S,v))…)`.
 
 Probe scripts (scratch, not in git): /home/user/wt/rv28-out/twin.js, twin2.js, twin3.js (`BAC=0|9999 node twin.js [index.html]`, run from a branch build at /home/user/wt/rv28).
+
+---
+# RV-D-28 r2 — the -d+-e CHAIN as one unit: review/ev-face-rescan-e bccd3ecd (= -d b87bb1af + EV-FACE-RESCAN-5) — VERDICT: **PASS bccd3ecd**
+PRIORITY #1 CHECK: r1 FAIL 2 (above) | OD laws 1/2/3/4/9/11/12 | LIVE main 66db13f1 | review/ev-face-rescan-c c3bbfd36 (RV-D-30, same lines) | claims: EV-FACE-RESCAN-5 (FOREMAN D c6 session_01964izDuCYks8KMzQYyhp7K).
+KIT CHECK: reuses option x / ch70 «kèm» pieces read by kitHand (Tốn / Mất); no kit part added. dev/kit/KIT_CHECKLIST.md. kit-std-scan REPORT_ONLY Fold + iPad: KIT-STD-SCAN PASS, 0 page errors.
+
+## r1 FAIL items — re-checked
+| item | r1 (-d b87bb1af) | chain bccd3ecd |
+|---|---|---|
+| (1) twin strike Sức tier | always tier 0 (tier70 out of scope) — face 20/15 vs taken 10 | nbSet70 reads `window.j70Tier(r).t`; my probe (twin4.js): Sức paid = face at every tier seen (0:10 · 1:15 · 2:20), face≠taken **0** (bạc 0 and 9999) |
+| (2) twin «miss» with an empty purse | 20/20 miss at S.bac=0 | mark set BEFORE okAct70 (exec70 → nbSet70 → exec70in, cleared in finally): S.bac=0 → 12 strike, Bạc never moves; the 8 misses are musk/catswap only, the SAME 8 with bạc 9999 (no pregnancy — not bạc) |
+| law 1 NPC twin | NPC twin paid / missed on Bạc | one flow by actor (nbOf70: S.nb70 / a.__nb70), Sức via twinSuc(paid, its rank, route tier); NPC errand (jptime npc70) lands through exec70 again (PT.landing) → nbSet70 runs at the landing too (read jptime L524–530) |
+
+## Gates (mine)
+- scheme-bac-face.js: **LIVE 66db13f1 FAIL 518** → chain **PASS ×2** (458 rows, 0 wrong, 96 taps, new H + N sections).
+- My mutation (nbSet70 tier forced to 0): **FAIL 2** (caught by the «paid Sức = face» count). Nit (not a FAIL): the per-row H/N checks accept `paid ≤ twinSuc`, so an under-charge is only caught by the aggregate rows — tighten to `paid===tw` when the act paid its full price.
+- one-core-guard PASS · oldsave-r1 (LIVE 66db13f1 dev build → chain; 755x1000 / 1180x820 / 1366x1024) **RESULT 16 / 16** · kit-std-scan PASS · 0 page errors · 0 deletions · diff vs LIVE base 4 files +117/−14.
+- Real touch taps (hasTouch, kit card in #modal via start70; CDN stubbed): «Hạ độc ngay» drawn plaque Fold «Tốn Đức 10 · Bạc 30» = actBac 30; iPad «Bạc 32» = actBac 32. The twin «Bày mưu … không dùng bạc» has no own button on the drawn card (folded, as the worker said) → in-page only; strikes fire weeks later (not tappable).
+
+## Merge
+- `git merge-tree` chain onto LIVE 66db13f1: **clean**.
+- With -c c3bbfd36: 4 conflict hunks (j70 «ngay» line, j70 route card, j70 huydung button, jsgame sgJob). Resolution (law 4, one face = one price): everywhere `actCSee(k, actCAt(k,S,v))` (ngay `AC`, huydung `actCSee("huydung",actCAt("huydung",S,v))`, jsgame cost + line); route card: keep -c's Đức `dS` read as `actCSee(M.k, actCAt(M.k,S,v)).duc` in `c:Object.assign(…)` AND -d/-e's `k:` strike piece («Bạc/Sức -P khi ra tay») ahead of «ra tay mà hỏng». Re-run scheme-bac-face + -c's gate after the merge.
+
+Open (not this unit): «Thời cơ ra tay» Tốn «không» → K-TON-LATER (kit B).
