@@ -165,6 +165,12 @@ function inPage(arg){const {phase,TRIES}=arg;const RANKS_P=arg.ranks||[0,1,2,3,4
       a new life's pool is empty until the first month, so only her (unlocked) button showed */try{const P=npool();const P0={maid:P.maid.slice(),eunuch:P.eunuch.slice()};UNDO.push(()=>{P.maid=P0.maid;P.eunuch=P0.eunuch});if(!P.maid.length||!P.eunuch.length)refillPool()}catch(e){}}],
   /* N7b: one servant of the doer's own household works OUTSIDE (jsrvroad s.ngoai) — «Gọi về hầu trong» (her card) and the NPC master's call-back
      (srNpcWho back) are judged in the same state for both doers; her close maid too (her card shows the door on the close maid), undone after */
+  /* E2-PARITY-FIX-2 (N7b family, «Thăng phẩm» = srv:promo): the doer's own servants in the two states the vừa row names — one at her master's phẩm cap
+     (her row: locked «Thăng phẩm»; the NPC: dbNeed cap reached) and one maid below the cap with merit + regard enough (her row: «Thăng phẩm lên <bậc>»;
+     the NPC: jaudit dbPromo road open) — judged in the same state for both doers, undone after */
+  ["srv-promo",a=>{try{if(typeof srkMax!=="function")return;const L=(a.staff||[]).filter(x=>x&&!x.out&&!x.spyFor);const c=L[0],m=L.find(x=>x!==c&&x.role==="maid");
+    for(const sv of [c,m])if(sv){const b={rk:sv.rk,mp:sv.mp,loyal:sv.loyal};UNDO.push(()=>{for(const k in b){if(b[k]===undefined)delete sv[k];else sv[k]=b[k]}})}
+    if(c)c.rk=srkMax(a,c);if(m){const mx=srkMax(a,m);m.rk=Math.max(1,Math.min(srk(m),mx-1));m.mp=BAL.dbMerit;m.loyal=Math.max(m.loyal||0,BAL.dbLoyal,BAL.loy.trust)}}catch(e){}}],
   ["srv-out",a=>{const L=[(a.staff||[]).find(x=>x&&!x.out&&!x.spyFor),a===S?S.maid:null].filter(Boolean);for(const sv of L){const n0=sv.ngoai;UNDO.push(()=>{if(n0===undefined)delete sv.ngoai;else sv.ngoai=n0});sv.ngoai={w:wk()}}}],
   ["rival-down",a=>{for(const t of others(a))if(t!==S){t.confined=2}}],
   /* part 2: her rouge boxes ran out (jration): both doers miss every part, so the borrow / beg / steal roads open for her and for an NPC */
