@@ -12,7 +12,7 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
  const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  p.setDefaultTimeout(240000);await p.route(/^https?:/,r=>r.abort());
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cvCards==='function');
- const R=await p.evaluate(()=>{const out=[];const ok=(c,m)=>out.push([!!c,m]);SLOT=2;document.getElementById('title').hidden=true;for(let i=0;i<40;i++){start();if(cdOf(S)&&!(S.origin&&S.origin.k==='cnv')&&!(typeof isSrvRoad==='function'&&isSrvRoad()))break}/* a palace life with the deck (a servant-road life has none) */Q.length=0;
+ const R=await p.evaluate(()=>{const out=[];const ok=(c,m)=>out.push([!!c,m]);SLOT=2;document.getElementById('title').hidden=true;window.__nlInner=1;for(let i=0;i<40;i++){if(i)try{store.set(NL_KEY,null)}catch(e){}start();if(cdOf(S)&&!(S.origin&&S.origin.k==='cnv')&&!(typeof isSrvRoad==='function'&&isSrvRoad()))break}window.__nlInner=0;/* a palace life with the deck (a servant-road life has none) */Q.length=0;
   const R0=Math.random;const force=w=>{Math.random=()=>w?0:0.999};const free=()=>{Math.random=R0};
   const rich=P=>{Object.assign(P,{sung:60,th:60,hh:60,bac:999,tamco:60,suc:80,danh:50});if(P===S)S.rank=Math.max(S.rank,6);else P.rank=Math.max(P.rank,6)};
   const hand=(P,id)=>{const d=cdOf(P);if(!d)throw new Error(`no deck for ${P===S?"her":P.name} at ${id}: dead ${P.dead} srv ${typeof isSrvRoad==="function"&&isSrvRoad()} rank ${rkOf(P)} origin ${JSON.stringify(S.origin&&S.origin.k)}`);d.kho=d.kho.filter(t=>!CV[t.id]);const t=cdTok(P,id,{n:"thử"});t.at="hand";return t};
@@ -20,9 +20,9 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   rich(S);if(!S.maid)S.maid=newMaid("Thử",60);
   /* law 6b: every unit-2 door names a real person */
   const kid={name:"Thử nhi",alive:true,age:2,sex:"m"};S.kids.push(kid);rtS().ng=null;rtNgSet(kid,"emp",false);S.confined=2;S.origin=S.origin||{};
-  const real={doi_bat:()=>[S.court.ty.name],kim_bac:()=>[S.maid.name],le_chua:()=>["Thái hậu"],keu_oan:()=>[S.court.tq.name],mat_chi:()=>[S.court.tq.name],doi_the:()=>[S.court.ksp.name],cai_trang:()=>{const h=q72Dad();return h?[h.name]:["phụ thân"]}};
+  const real={doi_bat:()=>[S.court.ty.name],kim_bac:()=>[S.maid.name],le_chua:()=>["Thái hậu"],keu_oan:()=>[S.court.tq.name],mat_chi:()=>[S.court.tq.name],doi_the:()=>[S.court.ksp.name],cai_trang:()=>{const h=q72Dad();if(h)return [h.name];let H=null;try{H=tdHeadOf(S)}catch(e){}return H&&H.name?[H.name]:["(no named father / house head: the door must stay shut)"]}};
   S.tamco=90;S.suc=90;S.rank=6;
-  for(const id in real){let g=null;try{g=CV[id].src(S)}catch(e){}const want=real[id]();ok(g&&want.some(w=>g.n.includes(w))||g&&g.debt,`${id}: giver is a real person «${g&&g.n}» (${want.join("/")})`)}
+  for(const id in real){let g=null;try{g=CV[id].src(S)}catch(e){}const want=real[id]();ok(g&&want.some(w=>g.n.includes(w))||g&&g.debt||!g&&/door must stay shut/.test(want[0]),`${id}: giver is a real person «${g&&g.n}» (${want.join("/")})`)}
   S.confined=0;
   /* #13 one tap: the giver swaps the bowl, no sleight step left; a loss raises the heat */
   {const t=hand(S,"doi_bat");const a=cvCards().find(z=>z.cv==="doi_bat");force(true);runOpt(a);free();const N=S.rt.ng;ok(N&&N.P.swap===1&&N.mg===1,`#13 win: bowl swapped by the giver (swap ${N&&N.P.swap}, sleight done ${N&&N.mg}) — no step left for her`);ok(/đổi bát/.test(logs()),`#13 line «${logs().slice(0,120)}»`);
