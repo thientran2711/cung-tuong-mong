@@ -98,7 +98,7 @@ try{if(typeof KG==="object"&&KG.mt&&!KG.mt.keys.includes("q72"))KG.mt.keys.splic
    - birthMin: thái y, Y thuật, an thai and a loyal maid lower the childbirth risk, but never below BAL.birthMin % (measured: the careful bot got down to 1.5%).
    - seeMaxP: spotting a poisoned bowl or medicine (the "ps" check of caught(): physician, Y thuật, eyes) is capped at BAL.seeMaxP %. Guards lower the odds, never to near-zero.
    - poisonX: a poison that lands takes poisonX x the Sức it took before (for her and for an NPC alike). */
-Object.assign(BAL,{birthMin:8,seeMaxP:70,poisonX:1});
+Object.assign(BAL,{birthHot:5/* F-ODDS-TYPED: «Hiểm sinh nở» status chip turns red above this birthRisk (j19, was typed 5) */,birthMin:8,seeMaxP:70,poisonX:1});
 /* v12 (worker 2, measured n=30): an empty Hoàng hậu seat goes to an outsider girl 60% of the time: BAL.outQ (jbal, one value since review/one-core) */
 (function(){const b0=birthRisk;birthRisk=function(p){const r=b0.apply(this,arguments);return Math.max(r,BAL.birthMin||0)}})();
 (function(){const o0=oSee;oSee=function(t,p){const r=o0.apply(this,arguments);return p&&BAL.seeMaxP?Math.min(r,BAL.seeMaxP):r}})();
@@ -1713,28 +1713,28 @@ Object.assign(BAL,{odb:{
  j13:{rbIllMonthP:30,rbIllMonthP_2:35},
  j14:{odO:10,odO_2:15,odO_3:35,odO_4:10,odO_5:15,odO_6:70},
  j2:{odO:35,odO_2:55,odO_3:42,odO_4:50,odO_5:80,odO_6:75,odO_7:40,odO_8:85,odO_9:92,odO_10:50,odO_11:70,odGoTo:40,odO_12:55,odO_13:45,odO_14:30,odO_15:35,odO_16:40,odO_17:45,odO_18:40,odO_19:70,odO_20:45,odO_21:45,odO_22:50,odO_23:40},
- j20:{odO:65},
+ j20:{odO:65,payCut:20/* F-ODDS-TYPED: Hoàng hậu khất bổng roll (j20 payCuts) = the chance shown in the pay rule (j20, jecon); was typed 20 in both */},
  j21:{odO:50,odO_2:40},
  j22:{odO:55,odO_2:60,odO_3:55,odO_4:70},
  j24:{odO:35,rbKnown:15},
  j25:{odKidActs:70},
  j28:{rbSeen:25},
- j3:{odO:30},
- j31:{odX:40,odX_2:35,odX_3:40,odX_4:35,odX_5:40,odX_6:35,odX_7:30},
- j34:{rbI:40},
- j4:{odO:25,odO_2:40,odO_3:65,odO_4:45,odO_5:50,odO_6:35,odMonth:30,odO_7:55,odO_8:70,odO_9:40,odO_10:45,odO_11:40,odO1:30,odO2:60,odO_12:35,odO_13:45},
+ j3:{odO:30,letterUp:50/* F-ODDS-TYPED: «Trình lên Hoàng thượng» the love letter (j3): shown word + roll, was typed 50 */},
+ j31:{betShot:50,congee:60/* F-ODDS-TYPED: «Đặt cược tay thiện xạ» / «Dâng cháo lên Hoàng thượng» (j31): shown word + roll, were typed 50 / 60 */,odX:40,odX_2:35,odX_3:40,odX_4:35,odX_5:40,odX_6:35,odX_7:30},
+ j34:{rbI:40,backer:55,sab:{base:40,tc:4,cap:90,maid:10}/* F-ODDS-TYPED: «Vận động người đỡ đầu» her + NPC (j34, was typed 55 ×3); sabotage odds = base + Tâm cơ/tc − maid (her loyal maid guards her), cap (was typed 40/4/90/10 in sabotage() and in the shown word) */},
+ j4:{border:55/* F-ODDS-TYPED: April border news, the father wins (j4 dtq month + its hint), was typed 55 in both */,odO:25,odO_2:40,odO_3:65,odO_4:45,odO_5:50,odO_6:35,odMonth:30,odO_7:55,odO_8:70,odO_9:40,odO_10:45,odO_11:40,odO1:30,odO2:60,odO_12:35,odO_13:45},
  j40:{rbMindBelief:30},
  j42:{frTcDiv:2,frDucDiv:5,odSrvTalk:45,odSrvTalk_2:40,odSrvTalk_3:30,odSrvTalk_4:30,odSrvTalk_5:55,odSrvTalk_6:55,odSrvTalk_7:40,odSrvErrandDone:30,odO:70,odO_2:20,odO_3:50,odO_4:60,odO_5:55,odO_6:75,odO_7:70,rbSrvMonth:1.2,rbSrvMonth_2:2,odO_8:40,odO_9:30,odO_10:40,odO_11:30,odOf:30,odTop:55,odTop_2:60,odTop_3:45,odTop_4:45,rbTop:1.5,rbTop_2:2,rlSrvBuy:1.5,rlSrvMonth:60,rlSrvDoOrder:50,rlSrvDoOrder_2:30,rlSrvSeen:50,rlSrvAffairCaught:35,rlSrvAffairCaught_2:50,rlSrvAffairCaught_3:40,rlTop:40,rlSrvBlack:12,rlSrvPrince:6,rlMaidLoveMonth:25,rlMaidLoveMonth_2:4,rlT:30,rlMaidLoveMonth_3:35,rlMaidLoveMonth_4:3,rlTop_2:30},
  j43:{rbTop:30},
  j54:{odO:30,odO2:55,odO_2:40},
- j55:{rbCorrupt:25,rbDadT:25,odO:15},
+ j55:{rbCorrupt:25,rbDadT:25,odO:15,probeSeen:25/* F-ODDS-TYPED: «Dò la nhà ngoại» — she finds out (tdProbe roll + the «kèm» shown on both cards, was typed 25 ×3) */},
  j61:{odO:45},
  j68e:{odP:40,odP_2:55,odP_3:35,odP_4:45,odP_5:46,odP_6:30,odP_7:35,odP_8:25,odP_9:35,odP_10:40,odP_11:30,odP_12:30,odP_13:45,odP_14:35,odP_15:40,odP_16:35,odP_17:35,odP_18:40,odP_19:30,odP_20:40,odP_21:35,odP_22:30,odP_23:45,odP_24:25,odP_25:40,odP_26:25,odP_27:30,odP_28:55,odP_29:70,odP_30:30},
  j68f:{odP:35,odP_2:40,odP_3:35,odP_4:40,odP_5:30,odP_6:40,odP_7:35,odP_8:40,odP_9:35,odP_10:35,odP_11:40,odP_12:30,odP_13:40,odP_14:45,odP_15:50,odP_16:45,odP_17:50,odP_18:35,odP_19:40,odP_20:40},
  j68g:{odP:30,odP_2:40,odP_3:40,odP_4:55,odP_5:40,odP_6:35,odP_7:40,odP_8:50,odP_9:55,odP_10:35,odP_11:30},
  j68h:{odP:40,odP_2:50,odP_3:35,odP_4:40,odP_5:40},
- j7:{odO:35,odX:50,odO_2:40,odO_3:40,odX_2:45,odO_4:50,odO_5:40,odO_6:40,odO_7:30,odO_8:40,odO_9:35,odO_10:35,odO_11:35,odO_12:35,odO_13:30,odO_14:30,odO_15:45,odO_16:40},
- j71:{evPer:12,evDanhD:5,evThD:3/* tomuu «Trình chứng cứ»: + evPer × the mưu hại pieces (was typed ev*12 on the total) */,odP:35,odP2:30,odP_2:30,odP_3:30,odP_4:40,odP_5:55,odP_6:40,odP_7:70,odP_8:25,odP_9:20,odP_10:20,odP_11:50,odP_12:30,odP_13:30,odP_14:40,odP_15:25,odP_16:30},
+ j7:{betBoat:50/* F-ODDS-TYPED: «Đặt cược thuyền rồng» shown word + roll, was typed 50 */,odO:35,odX:50,odO_2:40,odO_3:40,odX_2:45,odO_4:50,odO_5:40,odO_6:40,odO_7:30,odO_8:40,odO_9:35,odO_10:35,odO_11:35,odO_12:35,odO_13:30,odO_14:30,odO_15:45,odO_16:40},
+ j71:{dice:50/* F-ODDS-TYPED: the ván bạc with a consort (j71 «Chơi ván»): shown word + roll, was typed 50 */,evPer:12,evDanhD:5,evThD:3/* tomuu «Trình chứng cứ»: + evPer × the mưu hại pieces (was typed ev*12 on the total) */,odP:35,odP2:30,odP_2:30,odP_3:30,odP_4:40,odP_5:55,odP_6:40,odP_7:70,odP_8:25,odP_9:20,odP_10:20,odP_11:50,odP_12:30,odP_13:30,odP_14:40,odP_15:25,odP_16:30},
 
  j75:{odOP:40,rbFit:35,rbTop:10},
  j77:{odAccLeadO:35},
