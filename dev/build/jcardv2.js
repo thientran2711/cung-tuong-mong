@@ -16,8 +16,21 @@ function cv2Le(p){return Object.assign({},cvB().le.win,p===S?{tam:cvB().le.tam}:
 /* «Kêu oan» lost: she is already punished (the door), so j8 punish(sev) often changed nothing (cấm túc = max) — the loss ADDS ko.add months to the punishment she bears (law 3: shown = applied) */
 function cv2KoW(P){return P.confined>0?`cấm túc thêm ${cvB().ko.add} tháng`:`khất bổng thêm ${cvB().ko.add} tháng`}
 function cv2Dad(p){if(p!==S)return `thân binh nhà ${cvNm(p)}`;try{const h=q72Dad();if(h)return `thân binh của phụ thân ${h.name}`}catch(e){}let H=null;try{H=tdHeadOf(S)}catch(e){}return H&&H.name&&String(H.name).trim()?`thân binh của ${TDOFF[H.c]||H.c} ${H.name}`:null}/* law 6b: a named father, else the named head of her house; none = no door (never a nameless giver) */
-/* r4 (RV-E2-48 5, law 1): ONE door for «Đổi bát» both sides = a real blood test set and not yet held — her: her own child is tested; an NPC: she is the accuser */
-function cv2NgDoor(p){const N=S.rt&&S.rt.ng;if(!N||N.held)return false;if(p===S)return typeof rtNgKid==="function"&&!!rtNgKid();return p&&p.id!=null&&String(N.acc)===String(p.id)}
+/* r5 (RV-E2-53 1, law 1 + 3): «Đổi bát» — THE DOOR IS THE BLOOD-TEST EVENT. When a test is set (jroute rtNgSet: her child) or held (rtNgNpcRes /
+   PEND.rtNgNpc: an NPC's child), each party who can use the card rolls its door ONCE (BAL.cva.src.doi_bat, × debt) and the card goes STRAIGHT INTO THE
+   HAND (cvGive hand): the MOTHER swaps the bowl for clean well water (her: a Hành sự card she taps in the buổi left before the test; an NPC mother:
+   played at once through the ONE engine cvNpc), an NPC ACCUSER swaps in an oiled bowl (the NPC side of her LIVE road «Sai người nhỏ dầu vào bát»).
+   ONE door rule both sides = cv2NgDoor; the monthly door (cvDoors) never opens it (CV2_EV). */
+let CV2_NG=null/* an NPC child's test while it is held: {mom, acc, k, oil, swap} */,CV2_EV=0/* 1 only inside the event roll */;
+function cv2NgDoor(p){if(CV2_NG)return !!p&&(p===CV2_NG.mom||(!!CV2_NG.acc&&p===CV2_NG.acc));const N=S.rt&&S.rt.ng;if(!N||N.held)return false;if(p===S)return typeof rtNgKid==="function"&&!!rtNgKid();return !!p&&p.id!=null&&String(N.acc)===String(p.id)}
+/* the event door: the card of one who can use it now — already in hand, kept in the Kho (comes to hand), or newly given straight to the hand */
+function cv2NgGet(p){if(!p||(p!==S&&(p.alive===false||p.out))||!cdOf(p)||!cv2NgDoor(p))return null;let t=cvTokOf(p,"doi_bat");if(t)return t;
+ t=cdOf(p).kho.find(z=>z.id==="doi_bat");if(t){t.at="hand";return t}
+ let g=null;CV2_EV=1;try{g=CV.doi_bat.src(p)}catch(e){g=null}finally{CV2_EV=0}if(!g||!roll(BAL.cva.src.doi_bat*(g.debt?BAL.cva.debt:1)))return null;return cvGive(p,"doi_bat",g,true)}
+/* an NPC party plays it at once: the ONE engine (cvNpc: need, odds, cvSettle → T[7] / T[8]); the line reaches her log when it names her */
+function cv2NgNpc(v){if(!v||v===S)return "";const t=cv2NgGet(v);if(!t)return "";try{return cvNpc(v,t)||""}catch(e){console.error(e);return ""}}
+/* PEND.rtNgNpc (she demands the test on an NPC's child): the mother's door + play; "" or the line when the mother swapped the bowl */
+function cv2NgMom(v,k,oil){const X={mom:v,acc:null,me:1/* she is the accuser (her LIVE oil road) */,k,oil:!!oil,swap:0,line:""};const X0=CV2_NG;CV2_NG=X;try{cv2NgNpc(v)}finally{CV2_NG=X0}return {swap:!!X.swap,line:X.line||""}}
 /* r4 (RV-E2-48 2 + rarity): «Kim bạc» is for one who has a real reason to fear poison — someone in the palace (her included, for an NPC) bears her a
    hostility (j9 hostility) of at least BAL.cva.gate.kimHate; one rule both sides */
 function cv2Foe(p){const P=cvR(p);try{return (P===S?[]:[S]).concat(liveRivals(true)).some(x=>x&&x!==P&&x.alive!==false&&!x.out&&hostility(x,P)>=cvG().kimHate)}catch(e){return false}}
@@ -27,23 +40,31 @@ function cv2Night(p){try{return nightCh(p===S?S:cvR(p))||0}catch(e){return 0}}
 function cv2KimCatch(t,a){const o=cvEvA(t,a,BAL.cva.kim.ev);return `Kim bạc đổi màu trong bát của ${cvNm(t)}: ${cvEvW(o,t,a)}. `}
 /* r4 (RV-E2-48 6, law 3 + 6): the name in the mật chỉ is REAL = the son who would be crowned if Hoàng thượng died now (the same pick as j51 emperorDies:
    the named heir, else the first «đích» son, else the first in kvOrder); the knowledge pays: that son's mother warms to the holder (thiện cảm, j9 affAdd
-   one way), or, when the son is the holder's own, Tâm (her heart is eased); plus Tâm cơ (BAL.cva.mc.win). Face (cvSee peeks) = the tap. */
+   one way); Tâm (BAL.cva.mc.tamR; mc.tam when the son is the holder's own: her heart is eased); plus Tâm cơ (BAL.cva.mc.win). Face (cvSee peeks) = the tap.
+   r5 (RV-E2-53 2, law 2): a NẶNG result — in play Tâm cơ +4/+5 · Tâm +8 · the mother's thiện cảm +12 (own son: Tâm cơ +5 · Tâm +20), above the vừa cards (lễ chùa 4 gains, 18). */
 function cv2Mc(){try{if(S.heir&&S.heir.k&&S.heir.k.alive)return {k:S.heir.k,v:S.heir.v||null};if(typeof kvOrder!=="function")return null;const o=kvOrder().slice().sort((a,b)=>S.ps?b.w-a.w:a.k.bt-b.k.bt);const x=o.find(z=>z.dich)||o[0];return x?{k:x.k,v:x.v||null}:null}catch(e){return null}}
 function cv2McMom(p){const m=cv2Mc();if(!m)return null;const v=m.v&&m.v!==S?m.v:S;return v===cvR(p)?null:v}/* null = the son is the holder's own */
 function cv2McSee(p){const m=cv2Mc();if(!m)return "biết tên hoàng tử trong mật chỉ";const v=cv2McMom(p),P=cvR(p);
  const r=v?`${v===S?"ngươi":"mẹ hoàng tử ấy"} thiện cảm ${balSg(cvSeeN(v,"rel:"+cvK(P),0,affPreview(v,P,cvB().mc.rel)/* the same affAdd step the tap runs, dry (j9) */,-1e9,1e9))}`:"";
- return ["biết tên hoàng tử trong mật chỉ",cvW(cvSee(p,Object.assign({},cvB().mc.win,v?{}:{tam:cvB().mc.tam})),p),r].filter(Boolean).join(", ")}
+ return ["biết tên hoàng tử trong mật chỉ",cvW(cvSee(p,Object.assign({},cvB().mc.win,{tam:v?cvB().mc.tamR:cvB().mc.tam})/* r5 (RV-E2-53 2): Tâm both ways (own son more) */),p),r].filter(Boolean).join(", ")}
 function cv2McWin(p){const m=cv2Mc(),P=cvR(p);if(!m)return `${cv2Giver(p,"mat_chi","Tổng quản")} lén mở hòm sau biển Chính Đại Quang Minh: hòm trống.`;const v=cv2McMom(p);
- const d=cvFx(p,Object.assign({},cvB().mc.win,v?{}:{tam:cvB().mc.tam}),"dò mật chỉ");const n=v?cvDlt(v,"rel:"+cvK(P),()=>aff(v,P),()=>affAdd(v,P,cvB().mc.rel))/* ONE way, the one printed: the son's mother warms to the holder who stands with her son (j9 affAdd; the face = affPreview of this same step) */:0;
+ const d=cvFx(p,Object.assign({},cvB().mc.win,{tam:v?cvB().mc.tamR:cvB().mc.tam})/* r5 (RV-E2-53 2): Tâm both ways (own son more) */,"dò mật chỉ");const n=v?cvDlt(v,"rel:"+cvK(P),()=>aff(v,P),()=>affAdd(v,P,cvB().mc.rel))/* ONE way, the one printed: the son's mother warms to the holder who stands with her son (j9 affAdd; the face = affPreview of this same step) */:0;
  const who=v?(v===S?"con của ngươi":`con của ${v.name}`):(P===S?"con của ngươi":`con của ${P.name}`);
  return `${cv2Giver(p,"mat_chi","Tổng quản")} lén mở hòm sau biển Chính Đại Quang Minh. Mật chỉ ghi tên ${m.k.name} (${who}). ${[cvW(d,p),v?`${v===S?"ngươi":v.name} thiện cảm ${balSg(n)} với ${cvNm(P)}`:""].filter(Boolean).join(", ")||"Biết rồi thì giữ trong lòng"}.`}
 Object.assign(CV,{
- doi_bat:{n:"Đổi bát nước nghiệm máu",dom:"Mưu kế",src:p=>cv2NgDoor(p)?cv2Court(p,"doc","doc"):null,tgt:()=>null,
+ doi_bat:{n:"Đổi bát nước nghiệm máu",dom:"Mưu kế",src:p=>CV2_EV&&cv2NgDoor(p)?cv2Court(p,"doc","doc"):null/* r5: only the event roll (cv2NgGet) opens it */,tgt:()=>null,
   T:[["vừa","Đổi bát nước",p=>[[p===S?"con đang sắp bị nghiệm máu":"đang tâu xin nghiệm máu con của người khác",cv2NgDoor(p)]],()=>({}),()=>cvB().db.o,
    p=>`con thoát nạn bị hại trong bát nghiệm máu: ${cv2Giver(p,"doi_bat","thái y")} sai người đổi bát của kẻ tố bằng bát nước giếng sạch`,
    p=>`người của ${cv2Giver(p,"doi_bat","thái y")} bị bắt quả tang: Lời ra tiếng vào +${cvB().db.heat}`,
-   p=>{if(p===S&&S.rt&&S.rt.ng){S.rt.ng.P.swap=1;S.rt.ng.mg=1;return `${cv2Giver(S,"doi_bat","Thái y")} sai người đổi bát của kẻ tố bằng một bát nước giếng sạch; hôm nghiệm ngươi không phải tự ra tay.`}return ""},
-   p=>{if(p===S){const h0=rtS().heat||0,h1=rtHeat(cvB().db.heat);return `Người của ${cv2Giver(S,"doi_bat","thái y")} bị bắt quả tang lúc đổi bát: Lời ra tiếng vào ${balSg(h1-h0)}.`/* law 3: the real change (rtHeat paces by rtDf().h) */}return ""},()=>"bát sạch thì máu hòa hay không là theo cha thật"/* T[9] Kèm (unit-1 engine r2) */]],npc:()=>-1/* an NPC plays it inside the test she sets (rtNgSet hook) */},
+   p=>{const g=cv2Giver(p,"doi_bat","thái y"),X=CV2_NG;
+    if(X){if(p===X.mom){X.swap=1;X.line=`${g.replace(/^t/,"T")} (người ${cvNm(p)} nhờ) sai người đổi bát nghiệm máu ${X.k.name} bằng bát nước giếng sạch${X.oil?": dầu nhỏ vào bát mất tác dụng":""}.`;return X.line}X.oil=1;return `${g} sai người đổi bát nghiệm máu ${X.k.name} bằng bát đã nhỏ dầu.`}
+    const N=S.rt&&S.rt.ng;if(!N)return "";
+    if(p===S){N.P.swap=1;N.mg=1;return `${g.replace(/^t/,"T")} sai người đổi bát của kẻ tố bằng một bát nước giếng sạch; hôm nghiệm ngươi không phải tự ra tay.`}
+    N.oil=true;return ""/* the accuser's man swaps in an oiled bowl unseen; her «Dò xem bát nước của kẻ tố» still finds it (rtNgCards spy reads N.oil) */},
+   p=>{const g=cv2Giver(p,"doi_bat","thái y"),X=CV2_NG;
+    if(X){const w=`Người của ${g} bị bắt lúc đổi bát nghiệm máu ${X.k.name} (${cvNm(p)} sai): bát giữ nguyên.`;X.line=w;if(!X.me)cv2Tell(p,w);return w}
+    if(p===S){const h0=rtS().heat||0,h1=rtHeat(cvB().db.heat);return `Người của ${g} bị bắt quả tang lúc đổi bát: Lời ra tiếng vào ${balSg(h1-h0)}.`/* law 3: the real change (rtHeat paces by rtDf().h) */}
+    const N=S.rt&&S.rt.ng;if(N){N.saw=1;return `Người của ${g} bị bắt quả tang lúc đổi bát nghiệm máu: ${cvNm(p)} gian lận, ngươi có thể tố ngược trước điện.`/* the mirror of her caught man: the accuser's tampering is now proof (PEND.rtNg «Tố ngược … gian lận» reads N.saw) */}return ""},()=>"bát sạch thì máu hòa hay không là theo cha thật"/* T[9] Kèm (unit-1 engine r2) */]],npc:v=>cv2NgDoor(v)?0:-1/* r5: an NPC plays it at the test event (cv2NgNpc) */},
  kim_bac:{n:"Thử bằng kim bạc",dom:"Sức khỏe",src:p=>{const m=cv2Maid(p);return m&&rkOf(p)>=cvG().rank&&cv2Foe(p)?{n:`cung nữ ${m.name}`}:null},tgt:()=>null,
   T:[["nhẹ","Thử độc bằng kim bạc",p=>[["chưa đang thử",!((p===S?S:p).cvKim>S.turn)]],()=>({}),()=>100,()=>`${cvB().kim.m} tháng: hạ độc ngươi khó thành hơn ${cvB().kim.band} bậc; kẻ hạ độc có thể lộ (chứng cứ)`,()=>"",
    p=>{(p===S?S:p).cvKim=S.turn+cvB().kim.m;const g=cv2Giver(p,"kim_bac","cung nữ");return `${p===S?"Từ nay mỗi bữa":"Mỗi bữa của "+cvNm(p)} ${g} thử bằng kim bạc, ${cvB().kim.m} tháng.`},()=>""]],npc:v=>v.cvKim>S.turn?-1:0},
@@ -74,10 +95,22 @@ Object.assign(CV_CAT,{doi_bat:"muu-ke",kim_bac:"nghi-ngoi",le_chua:"le-nghi",keu
 function cvCaiWin(){try{S.dad=Math.max(0,(S.dad||0)-cvB().dem.dadCut)}catch(e){}/* the family pays, as ✓7 cvFlee */try{RT_END.tc_quan=RT_END.tc_quan||["tc","Cải trang theo quân"];rtEnd("tc_quan")}catch(e){}
  over("Cải trang theo quân",`${S.name} cắt tóc, mặc áo lính, lẫn vào đoàn quân xuất chinh qua cổng Thần Vũ lúc trời chưa sáng. ${(cv2Dad(S)||"thân binh").replace(/^t/,"T")} che chở; từ ải Nhạn Môn trở đi không ai còn gọi tên cũ. Nhà ngươi không kịp dời đi: cha bị cách chức, cả nhà bị liên lụy.`,"Cải trang theo quân",true)}
 cvReg(["doi_bat","kim_bac","le_chua","keu_oan","mat_chi","doi_the","cai_trang"]);
-/* #13 two-way: an NPC accuser holding «Đổi bát nước nghiệm máu» has the bowl in her hand (the oil is sure) */
-if(typeof rtNgSet==="function")(function(){const o=rtNgSet;rtNgSet=function(k,acc,oil){try{const v=RV(acc);const t=v&&cdOf(v)?cvTokOf(v,"doi_bat"):null;if(t){oil=true;cdSpend(v,t,"")}}catch(e){}return o.call(this,k,acc,oil)}})();
-/* r4 (RV-E2-48 5): an NPC gets «Đổi bát» only as the accuser of a set test → she plays it when the test is held (rtNgDue): the oil is sure; her own swap (P.swap) still empties it */
-if(typeof rtNgDue==="function")(function(){const o=rtNgDue;rtNgDue=function(){try{const N=S.rt&&S.rt.ng;if(N&&!N.held&&wk()>=N.at){const v=RV(N.acc);const t=v&&v!==S&&cdOf(v)?cvTokOf(v,"doi_bat"):null;if(t){N.oil=true;cdSpend(v,t,"")}}}catch(e){}return o.apply(this,arguments)}})();
+/* r5 (RV-E2-53 1): #13 at the event. Her child's test is set (every setter: rtReport, rtCaughtBy, the rtMonth frame, khWorld «lệch sổ», …) → the NPC accuser
+   rolls the door and plays at once (an oiled bowl), then her door: the card lands in her hand and, set inside a buổi, joins the Hành sự cards now
+   (the test is held at the next deal, rtNgDue; set inside monthTick, the deal that follows carries it) */
+if(typeof rtNgSet==="function")(function(){const o=rtNgSet;rtNgSet=function(k,acc,oil){const N0=S.rt&&S.rt.ng;const r=o.apply(this,arguments);
+ try{const N=S.rt&&S.rt.ng;if(N&&N!==N0&&!N.held){const v=RV(N.acc);const ev=v&&v!==S?cv2NgNpc(v):"";const t=cv2NgGet(S);
+  if(t){try{rtRefresh()}catch(e){}if(Array.isArray(deck)&&!deck.some(a=>a&&a.cv==="doi_bat"))deck.push(...cvCards().filter(a=>a.cv==="doi_bat"))}if(ev)log(ev)}}catch(e){console.error(e)}return r}})();
+/* law 2 (look-alike buttons with the same result merge): while her «Đổi bát» card is in hand for this test, it IS the bowl-swap road — the LIVE prep card
+   «Sai người đổi bát nước» (same result: a clean bowl) steps aside; it comes back if the card is spent without the swap (another hand may try) */
+if(typeof rtNgCards==="function")(function(){const o=rtNgCards;rtNgCards=function(){const A=o.apply(this,arguments);try{if(cvTokOf(S,"doi_bat")&&cv2NgDoor(S))return A.filter(a=>!(a&&(a.rtId||a.id)==="ng_swap"))}catch(e){}return A}})();
+/* the season draw (jcard cdDraw) sends every hand card back to the Kho: a card held for a test not yet held stays in that hand */
+if(typeof cdDraw==="function")(function(){const o=cdDraw;cdDraw=function(p){const r=o.apply(this,arguments);try{const d=cdOf(p);const t=d&&d.kho.find(z=>z.id==="doi_bat");if(t&&cv2NgDoor(p))t.at="hand"}catch(e){}return r}})();
+/* an NPC's child's test (jkh khNgNpc, jroute rtNgNpcAuto — one copy rtNgNpcRes): the NPC accuser's door + play (oiled bowl), then the mother's (clean bowl:
+   the oil is void; her alum path untouched) */
+if(typeof rtNgNpcRes==="function")(function(){const o=rtNgNpcRes;rtNgNpcRes=function(v,k,acc,oil){const X={mom:v,acc:acc&&acc!==S&&acc.id!=null?acc:null,k,oil:!!oil,swap:0};let ev="";
+ const X0=CV2_NG;CV2_NG=X;try{if(X.acc)ev+=cv2NgNpc(X.acc);ev+=cv2NgNpc(v)}catch(e){console.error(e)}finally{CV2_NG=X0}
+ const r=o.call(this,v,k,acc,X.swap?false:X.oil);try{if(r)r.cv={swap:X.swap,oil:X.oil};if(ev)log(ev);else if(X.swap&&X.oil&&!S.dead&&eyes(S)>=BAL.ngh.oilMat)log(`Tai mắt báo: ${v.name} sai người đổi bát nghiệm máu ${k.name} bằng bát nước giếng sạch, dầu nhỏ vào mất tác dụng.`)}catch(e){}return r}})();
 /* #14 kim bạc: a poison act on a holder is harder by BAL.cva.kim.band bậc (the ONE odds path odA), and the poisoner may be caught (real evidence, law 6a) */
 (function(){const o=odA;odA=function(a,b){try{const X=cdCtx(a);if(X&&X.t&&X.t!==a&&(X.t.cvKim||0)>S.turn&&BAL.cd.hm.poisonK.includes(X.k))b-=BAL.cva.kim.band*cdStep()}catch(e){}return o(a,b)}})();
 for(const k of BAL.cd.hm.poisonK)if(ACT[k]&&typeof ACT[k].f==="function")(function(k){const f=ACT[k].f;const g=function(a,t){const r=f.apply(this,arguments);try{if(t&&a&&t!==a&&(t.cvKim||0)>S.turn&&roll(BAL.cva.kim.catch)){const ln=cv2KimCatch(t,a);if(t===S||a===S)return (typeof r==="string"?r:"")+ln}}catch(e){}return r};g.__cvKim=1;

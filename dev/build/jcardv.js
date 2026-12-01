@@ -332,8 +332,8 @@ function cvCards(){const A=[];try{if(!S||S.dead||S.out||isSrvRoad()||(typeof isK
 (function(){const d0=deal;deal=function(){const r=d0.apply(this,arguments);try{if(Array.isArray(deck)&&!deck.some(a=>a&&a.cv))deck.push(...cvCards())}catch(e){console.error(e)}return r}})();
 /* ---------------- the real doors (law 6): a card comes from its giver; one card of a kind at a time ---------------- */
 function cvHas(p,id){const d=cdOf(p);return !!d&&d.kho.some(t=>t.id===id)}
-function cvGive(p,id,g){const t=cdTok(p,id,{n:g.n,why:"việc hiếm"});if(g.debt)try{q72DebtAdd(g.debt[0],-1)}catch(e){}
- if(p===S){const C=CV[id];log(`<span class="g">${g.n} trao cho ngươi một lá bài hiếm: «${C.n}»</span> (Việc hiếm · ${C.keep?"Thường trực":"Một lần"}${g.debt?" · trả một ân tình":""}). ${t.c?"Đã xếp vào bài mang theo.":"Đang ở Kho bài."}`)}return t}
+function cvGive(p,id,g,hand){const t=cdTok(p,id,{n:g.n,why:"việc hiếm"});if(hand)t.at="hand"/* r5 (RV-E2-53 1): a card whose door is an event goes straight to the hand of the one who can use it (jcardv2 «Đổi bát») */;if(g.debt)try{q72DebtAdd(g.debt[0],-1)}catch(e){}
+ if(p===S){const C=CV[id];log(`<span class="g">${g.n} trao cho ngươi một lá bài hiếm: «${C.n}»</span> (Việc hiếm · ${C.keep?"Thường trực":"Một lần"}${g.debt?" · trả một ân tình":""}). ${hand?"Đã ở trên tay, mục Hành sự.":t.c?"Đã xếp vào bài mang theo.":"Đang ở Kho bài."}`)}return t}
 function cvBirth(p){if(p.cvInit)return;p.cvInit=1;const k=p===S?(S.origin&&S.origin.k):cdNpcKey(p);for(const id in BAL.cva.birth){const B=BAL.cva.birth[id];const ch=B[k]!=null?B[k]:B._;if(ch&&!cvHas(p,id)&&roll(ch))cvGive(p,id,{n:cvHeadN(p)?`${cvHeadN(p)} (nhà mẹ đẻ)`:"nhà mẹ đẻ",birth:1})}}
 function cvDoors(p){if(!cdOf(p))return;cvBirth(p);for(const id in CV){if(cvHas(p,id))continue;let g=null;try{g=CV[id].src(p)}catch(e){g=null}if(!g)continue;
  const ch=BAL.cva.src[id]*(g.debt?BAL.cva.debt:1);if(roll(ch)){cvGive(p,id,g);break/* at most one new card-act a month per holder */}}}

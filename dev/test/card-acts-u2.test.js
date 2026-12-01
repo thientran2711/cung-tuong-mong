@@ -23,7 +23,7 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   const real={doi_bat:()=>[S.court.ty.name],kim_bac:()=>[S.maid.name],le_chua:()=>["Thái hậu"],keu_oan:()=>[S.court.tq.name],mat_chi:()=>[S.court.tq.name],doi_the:()=>[S.court.ksp.name],cai_trang:()=>{const h=q72Dad();if(h)return [h.name];let H=null;try{H=tdHeadOf(S)}catch(e){}return H&&H.name?[H.name]:["(no named father / house head: the door must stay shut)"]}};
   S.tamco=90;S.suc=90;S.rank=6;S.sung=Math.min(S.sung,BAL.cva.gate.theSung-1)/* r4: the KSP door is for one out of favour */;try{if(typeof cv2Mc!=="function"||!cv2Mc()){const s2={name:"Thử hoàng tử",alive:true,age:6,sex:"m",bt:S.turn-72};S.kids.push(s2)}}catch(e){}/* r4: the mật chỉ door needs a real son */
   try{const f=liveRivals(false).find(x=>!x.queen);if(f)f.ghen=100/* r4: «Kim bạc» opens for one who has a real foe (hostility ≥ gate.kimHate) */}catch(e){}
-  for(const id in real){let g=null;try{g=CV[id].src(S)}catch(e){}const want=real[id]();ok(g&&want.some(w=>g.n.includes(w))||g&&g.debt||!g&&/door must stay shut/.test(want[0]),`${id}: giver is a real person «${g&&g.n}» (${want.join("/")})`)}
+  for(const id in real){let g=null;try{CV2_EV=id==="doi_bat"?1:0/* r5: «Đổi bát» opens only in its event roll (cv2NgGet) */;g=CV[id].src(S)}catch(e){}finally{CV2_EV=0}const want=real[id]();ok(g&&want.some(w=>g.n.includes(w))||g&&g.debt||!g&&/door must stay shut/.test(want[0]),`${id}: giver is a real person «${g&&g.n}» (${want.join("/")})`)}
   S.confined=0;S.sung=60;
   /* ===== r4 (E2-N16-U2-FIX, RV-E2-48 items 1–7) ===== */
   try{/* item 2 (#14, law 1): an NPC of rank ≥ gate with a maid in her real staff gets the door, holds the card, plays it, and the guard is real */
@@ -41,11 +41,19 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   try{/* item 4 (#18 rarity): the door = KSP officer + bạc + Sủng under gate.theSung + rank ≥ gate.rank, both sides */
    const w=liveRivals(false).find(x=>!x.queen&&cdOf(x));const s0=w.sung,b0=w.bac,r0=w.rank;Object.assign(w,{sung:BAL.cva.gate.theSung,bac:999,rank:6});const shut=!CV.doi_the.src(w);w.sung=BAL.cva.gate.theSung-1;const open=!!CV.doi_the.src(w);
    Object.assign(w,{sung:s0,bac:b0,rank:r0});ok(shut&&open,`item 4: NPC door shut at Sủng ${BAL.cva.gate.theSung}, open below (src ${BAL.cva.src.doi_the}/100)`)}catch(e){ok(false,`item 4: ${e}`)}
-  try{/* item 5 (#13, law 1): ONE door both sides = a real blood test (her: her child tested; an NPC: she is the accuser) */
-   const w=liveRivals(false).find(x=>!x.queen&&cdOf(x));const N0=rtS().ng;rtS().ng=null;const noTest=[!CV.doi_bat.src(S),!CV.doi_bat.src(w)];
-   const k2={name:"Thử nhi B",alive:true,age:2,sex:"m"};S.kids.push(k2);rtNgSet(k2,w.id,false);const inTest=[!!CV.doi_bat.src(S),!!CV.doi_bat.src(w)];const other=liveRivals(false).find(x=>x!==w&&!x.queen);const notAcc=!CV.doi_bat.src(other);
-   ok(noTest.every(Boolean)&&inTest.every(Boolean)&&notAcc,`item 5: no test → shut both (${noTest}); her child tested by ${w.name} → open both (${inTest}); a non-accuser shut (${notAcc})`);
-   const t=hand(w,"doi_bat");const N=rtS().ng;N.oil=false;N.at=wk();rtNgDue();ok(N.oil===true&&!cvTokOf(w,"doi_bat"),`item 5: the accuser plays it at the test (oil ${N.oil}, card spent ${!cvTokOf(w,"doi_bat")})`);rtS().ng=N0;Q.length=0;k2.alive=false}catch(e){ok(false,`item 5: ${e}`)}
+  try{/* item 5 (#13, law 1) r5 (RV-E2-53 1): the door IS the test event — the monthly door never opens it; at rtNgSet the NPC accuser gets it in HAND and
+      plays it at once (oiled bowl, card spent), her card lands in HER HAND (not the Kho) and on the Hành sự cards now; a non-party gets nothing.
+      The whole chain through monthTick + deal + her real tap: card-acts-u2r5-ng.js */
+   const w=liveRivals(false).find(x=>!x.queen&&cdOf(x));const N0=rtS().ng;rtS().ng=null;for(const P of [S,w]){const d=cdOf(P);d.kho=d.kho.filter(t=>t.id!=="doi_bat")}
+   const s0=BAL.cva.src.doi_bat;BAL.cva.src.doi_bat=100/* the door only */;const k2={name:"Thử nhi B",alive:true,age:2,sex:"m"};S.kids.push(k2);
+   {const r0=Math.random;Math.random=()=>0;try{cvDoors(S);cvDoors(w)}finally{Math.random=r0}}const noM=!cvHas(S,"doi_bat")&&!cvHas(w,"doi_bat");
+   const other=liveRivals(false).find(x=>x!==w&&!x.queen&&cdOf(x));if(other){const d=cdOf(other);d.kho=d.kho.filter(t=>t.id!=="doi_bat")}
+   const r0=Math.random;Math.random=()=>0/* the roll wins */;try{deck=[];rtNgSet(k2,w.id,false)}finally{Math.random=r0}const N=rtS().ng;
+   ok(noM,`item 5: no test → the monthly door (cvDoors) opens nothing, both sides (${noM})`);
+   ok(N&&N.oil===true&&!cvHas(w,"doi_bat"),`item 5: test set → the accuser ${w.name} gets it in hand and plays it at once (oil ${N&&N.oil}, card spent ${!cvHas(w,"doi_bat")})`);
+   const t=cvTokOf(S,"doi_bat");ok(!!t&&deck.some(a=>a&&a.cv==="doi_bat"&&!a.lock),`item 5: her card is in HER HAND (${t&&t.at}) and on the Hành sự cards, open`);
+   ok(!other||!cvHas(other,"doi_bat"),`item 5: a non-party (${other&&other.name}) gets nothing`);
+   BAL.cva.src.doi_bat=s0;rtS().ng=N0;Q.length=0;k2.alive=false;cdOf(S).kho=cdOf(S).kho.filter(t=>t.id!=="doi_bat")}catch(e){ok(false,`item 5: ${e}`)}
   try{/* item 6 (#17): a real name + a real gain; no son → locked */
    const m=cv2Mc();ok(!!m,`item 6: the mật chỉ names a real son (${m&&m.k.name})`);const t=hand(S,"mat_chi");const a=cvCards().find(z=>z.cv==="mat_chi");
    const v=cv2McMom(S);const f0=v?aff(v,S):0;const face=String(a.x||"").replace(/<[^>]+>/g,"");force(true);runOpt(a);free();const L=logs();

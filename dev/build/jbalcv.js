@@ -33,7 +33,7 @@ BAL.cva={
  kim:{m:6/* months the guard lasts */,band:2/* bậc off a poison act on the holder */,catch:50/* a poisoner is caught (1/100) */,ev:3},
  le:{c:{suc:-8},win:{th:6,duc:4,danh:2}},
  ko:{o:50},
- mc:{o:40,win:{tamco:3}},
+ mc:{o:40,win:{tamco:20}/* r5 (RV-E2-53 2, law 2): a NẶNG gain — paced by the stat (cvRun) to about +6 at Tâm cơ 45; was 3 (+1, under the vừa cards) */},
  the:{o:65,add:25/* flip chance added that one week */,c:{bac:-30}},
  ct:{bonus:20/* added to the escape odds of «lẫn đoàn» */}
 };
