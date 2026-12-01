@@ -40,4 +40,38 @@ review/e2-n16-cards = LIVE 265b8b62 + merge of review/e-n15-phuc 711f529f (Phúc
 
 Robot: dev/test/card-acts.test.js (each card: obtainable by its real source, playable by her, played by an NPC on her; Kho bài row; old save) + dev/measure/card-acts-rates.js (10 lives × N years: gets / plays / rates table). Tests Fold 755x1000 + iPad 1180x820 real taps, old saves, quickcheck vs LIVE.
 
-(Build notes, results and the rates table follow below as the units land.)
+
+## UNIT 1 — ✓1–✓12: RV READY 874448b0 (review/e2-n16-cards)
+Commits: d1523256 (merge review/e-n15-phuc 711f529f onto LIVE 265b8b62; assemble = LIVE list + jbalcd.js, jcard.js) → 874448b0 (unit 1). Built (index.html, sw.js).
+Files: dev/build/jbalcv.js (BAL.cva — NOTE the key is **BAL.cva**: BAL.cv already exists on LIVE, jbal.js:494, the coregate caught the clash), dev/build/jcardv.js (the engine + 12 cards), dev/test/card-acts.test.js, dev/test/card-acts-taps.js, dev/measure/card-acts-rates.js.
+
+How it looks to her: a card-act in her hand = on **Hành sự** (1 tap from home): a 2–3-tier set is ONE kit deck door card (DOOR.deck road «hs» + jone TIER, exactly like «Nghỉ ngơi» / «Tai mắt»): tap → the kit choice card with ≤3 rows «<việc> · nhẹ|vừa|nặng», each with odds word, TỐN, THÀNH, KÈM (the card), BẠI, CẦN (lock reason); a 1-tier card-act is a plain deck card. Every set sits in ONE kit category (KIT_ACT_CATS data rows, so the words in a name never split a set). Rival named «nàng» on the face (the kit reads «nàng …» as the rival's change), named by name in the result line and in the card text.
+
+Tests (all on 874448b0 build):
+- dev/test/card-acts.test.js: **262/262 PASS**, 0 page errors (12 cards: deck card Việc hiếm/Hiếm; ≤3, one per tier; door for her → named giver; cvDoors gives through the season deck; door fold; every face Tốn/odds/Thành/Hỏng; every tier played win AND loss → card spent + named result line; every card played by an NPC holder, on her where it aims at a person, line names the card; Kho bài row; old save (no S.cd, no cvInit) loads).
+- dev/test/card-acts-taps.js — **REAL TAPS Fold 755x1000 + iPad 1180x820: PASS both** (life as quickcheck NEWLIFE, then taps: welcome chest / notice ✕ → «Hành sự» tab → door «Mượn tay Thái hậu» → row «Thái hậu nhắc khéo · nhẹ» → card spent 1→0, result line «Thái hậu nhắc khéo <tên> trước mặt lục cung: Sủng -5 … Lá bài «Mượn tay Thái hậu» đã dùng»; cards inside the width, no horizontal overflow, 0 page errors). Shots looked at (scratch, not committed): Hành sự list, the door choice card (3 rows, nặng locked with «Cần: đang chịu cấm túc hay khất bổng»), after.
+- Regressions: dev/test/card-deck.test.js **ALL OK ×3** (one earlier run had 1 FAIL «her poison odds on a đổi chén holder 8 → 8 … + LIVE jitter» — not reproduced in 3 reruns, the test itself names LIVE jitter; and «season: new hand» FAILED once → FIXED: card-act doors now open BEFORE the month's season draw, so a new card is in the carried deck for that draw); dev/test/card-npc-play.js PASS (20 months, her 5 / NPC 32 cards, 0 errors).
+- **QUICKCHECK PASS** 874448b0 vs live 265b8b62 (core gates PASS, old save ok, perf median new/live: render 240/261 ms, tab 522/512, buổi 1753/1580, tasks>200 34/34).
+
+Rates (dev/measure/card-acts-rates.js, 10 lives × 36 months on the real NPC tick; her side = an ACTIVE PROXY: an idle robot lets every stat decay to 0, so each month her stats are set back to a playing consort's middle values, odd lives rank 5 / even rank 3, 3 rivals kept envious; she plays one card-act a month when one is on Hành sự):
+
+| card | her gets | from | her plays (win) | NPC gets | NPC plays on her | NPC plays on others |
+|---|---|---|---|---|---|---|
+| ✓1 mat_tau | 5 | Hoàng thượng 5 | 4 (1) | 6 | 0 | 5 |
+| ✓2 th_tay | 4 | Thái hậu 4 | 4 (1) | 0 | 0 | 0 |
+| ✓3 ngu_gia | 4 | Hoàng thượng 4 | 3 (3) | 11 | 0 | 9 |
+| ✓4 ktg | 3 | một quan Khâm Thiên giám 3 | 6 (5) | 21 | 12 | 64 |
+| ✓5 tin_nha | 3 | thân phận 3 | 17 (13) | 29 | 0 | 92 |
+| ✓6 mach_an | 11 | học trò của thái y 11 | 9 (4) | 19 | 3 | 11 |
+| ✓7 dem_ra | 4 | người gác cổng Thần Vũ 4 | 3 (1) | 8 | 0 | 6 |
+| ✓8 trao_thuoc | 1 | một dược đồng 1 | 1 (0) | 6 | 1 | 4 |
+| ✓9 an_dien | 4 | Hoàng thượng 4 | 0 (0) | 6 | 0 | 0 |
+| ✓10 nghe_len | 9 | tiểu thái giám hầu mực 9 | 9 (7) | 11 | 1 | 5 |
+| ✓11 ban_hon | 7 | Hoàng hậu 6, Thái hậu 1 | 7 (7) | 1 | 0 | 1 |
+| ✓12 dai_yen | 8 | Hoàng thượng 8 | 7 (5) | 13 | 0 | 11 |
+
+Honest limits of the rates run: «NPC plays on her» counts only cards that aim at a person; it is low for ✓1/✓2/✓8 because in the robot NPCs rarely hold evidence on her (✓1), rarely reach Thái hậu favour 45 (✓2: NPC th stays ~0–25), or she is rarely ill (✓8). Every one of them IS played on her in card-acts.test.js (forced state). ✓9 needs someone in lãnh cung (rare in 3 robot years). Rarity = BAL.cva.src / gate (sếp tunes after playing, OD ~21:15Z).
+
+Reshapes inside unit 1 (law fits, nothing dropped): ✓3 the card gives the sure seat as its own trip (Sủng + BAL.world.away.folSung, rivals ghen) — it does not join a running world «away» event; ✓4 usable any season (the official «finds» the sign when asked); ✓11 for her the maid really leaves (newMaid by Nội vụ phủ, S.cvWed keeps the name, law 6c); NPC two-way = a rival marries off HER maid.
+
+KIT: one KIT REQUEST filed (KIT_REQUESTS.md + FOREMAN_B_STATUS 30/11 ~23:20Z): **K-HINT-PARDON-GAIN + K-HINT-RIVAL-SUC** — kitHint reads «được tha / được giải cấm túc» as «chẳng được gì; nhưng …» (rows «Thái hậu ra mặt · nặng», «Quỳ trước điện kêu oan») and «nàng Sức −N» as her «Sức +» (worked around: «nàng mất Sức N»). Also seen (kit, not filed separately): a row shows only the first Được piece («Thái hậu nhắc khéo · nhẹ» THÀNH «ta Danh ++» without «Đối thủ: Sủng −−»).
