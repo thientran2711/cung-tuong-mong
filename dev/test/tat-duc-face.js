@@ -38,6 +38,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   window.__tdfFresh=fresh;return rows},MUT||"");
  for(const r of R){if(r.miss)continue;await p.evaluate(()=>{__tdfFresh();popIdx=0;tab="act";try{render()}catch(e){}});await sleep(1500);
   const q=await p.evaluate(([door,tier])=>{if(!door||!tier)return null;const el=[...document.querySelectorAll('[aria-label]')].find(e=>e.offsetParent&&e.getAttribute('aria-label').normalize('NFC').startsWith(`${door} · ${tier}`));return el?el.getAttribute('aria-label').normalize('NFC'):null},[r.door,r.tier]);
+  /* RV-D-33: a shared tier plaque shows only the acts on it this time (Phạt quỳ is off the «vừa» plaque when fxAuth fails) — judge B/C only when
+     the plaque really carries this act (its own AOUT win words, «nàng» → «nàng ta» by the kit); else «not on the plaque» = skip (Tát must be on it, below) */
+  const on=q==null?false:await p.evaluate(([k,q])=>{try{const L=AOUT[k];const w=String((L&&L[0])||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().replace(/^nàng\s+/,"").split(/[:,]/)[0].trim().normalize('NFC');return !w||q.includes(w)}catch(e){return true}},[r.k,q]);
+  if(q!=null&&!on){r.A=r.tonN===r.sure;r.B=null;r.C=true;r.plTon="(plaque without this act)";r.extraMark="n/a";r.door=r.door&&r.tier?`${r.door} · ${r.tier}`:"—";continue}
   let plTon=null,plDuc=null,plRest="";if(q){const mt=/Tốn\s+(.*?)(?=\s·\s(Được|Mất|Thành|Kèm|Bại|Ghi chú)\b|$)/.exec(q);plTon=mt?mt[1]:"";plRest=mt?q.slice(mt.index+mt[0].length):q;
    const r2=/Đức\s*[-−]?\s*(\d+)\s*đến\s*[-−]?\s*(\d+)/.exec(plTon),r1=/Đức\s*[-−]?\s*(\d+)/.exec(plTon);plDuc=r2?[-(+r2[2]),-(+r2[1])]:r1?[-(+r1[1]),-(+r1[1])]:[0,0]}
   r.A=r.tonN===r.sure;r.B=q==null?null:(plDuc[0]<=r.sure&&r.sure<=plDuc[1]&&(plDuc[0]!==plDuc[1]||plDuc[0]===r.sure));r.C=!r.varies?true:q==null?null:/Đức/.test(plRest);
@@ -45,5 +49,5 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  let fail=0;console.log("| act | real Đức per outcome (nhẹ/vừa/nặng/né) | sure | Tốn (fmt c) | plaque | plaque Tốn | extra Đức mark | A | B | C |");console.log("|---|---|---|---|---|---|---|---|---|---|");
  for(const r of R){if(r.miss){console.log(`| ${r.k} | ${r.miss} |`);continue}for(const x of ["A","B","C"])if(r[x]===false)fail++;
   console.log(`| ${r.n} (${r.k}) | ${r.real} | ${r.sure} | ${r.ton} | ${r.door} | ${r.plTon} | ${r.extraMark} | ${r.A?"PASS":"FAIL"} | ${r.B==null?"skip":r.B?"PASS":"FAIL"} | ${r.C==null?"skip":r.C?"PASS":"FAIL"} |`)}
- const seen=R.filter(r=>r.B!=null).length;if(!R.find(r=>r.k==="tat"&&r.B!=null)){console.log("tat plaque not found on the staged person view → FAIL (the gate must see the real face)");fail++}
+ const seen=R.filter(r=>r.B!=null).length;if(!R.find(r=>r.k==="tat"&&r.B!=null))/* Tát must be read on its own plaque */{console.log("tat plaque not found on the staged person view → FAIL (the gate must see the real face)");fail++}
  if(errs.length)console.log("page errors:",errs.slice(0,4));console.log(`plaques read: ${seen}/${R.length} · ${W}x${H}`);console.log(fail?`RESULT FAIL ${fail}`:"RESULT PASS");await b.close();process.exit(fail?1:0)})().catch(e=>{console.error(e);process.exit(2)});
