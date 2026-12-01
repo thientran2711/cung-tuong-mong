@@ -52,3 +52,12 @@ Every face number is printed from the same T.accX that the tap's log prints (one
 
 ## Verdict
 **FAIL 1 review/ev-face-rescan 2e5931c1.** The code and data are right (8/8 taps = face numbers, gate bites LIVE and my mutation, one-core, oldsave, kit-std ≤ LIVE). It fails on item 1 only, which needs one KIT_REQUESTS line plus the report status fix. After that, re-review is a doc check; no re-run of the gates is needed.
+
+## RV-D-23 r2 — reviewer fix + Lesson 5 ruling (FOREMAN D c5 order 15:40Z) — PASS review/ev-face-rescan-rv23 be480ae9
+- Reviewer fix (doc only, no code): **K-HINT-NGAY** filed in dev/kit/KIT_REQUESTS.md on review/ev-face-rescan-rv23 **be480ae9** (one commit on 2e5931c1, FF of LIVE 705128c6, 0 deletions; vs LIVE j72 +5/−1, scan +5/−1, KIT_REQUESTS +3). reports/ev-face-num.md (handover): j72 row CLOSED → «DATA DONE, face label waits K-HINT-NGAY»; «before» corrected (the card body T.tr already printed the at-once gain on LIVE; the CHOICE face lacked it).
+- **Lesson 5 (never land worse than LIVE waiting on kit): NOT worse → PASS.**
+  - LIVE choice face: the gain was absent and the debt was absent. She read the option as giving only the later Thành pieces, and «Nhận lời» looked free of any bond.
+  - Branch choice face: every piece the tap gives is now named with its mark. The debt (a real loss: a later refusal costs double) is newly visible in the Kèm row, correctly labelled. Only the gain's condition label is off (in Thành, not either-way).
+  - The card body directly above the choices still says «Nhận lời: ngay …» (the exact number, unchanged from LIVE), so the «at once» fact is on screen at the same moment. Nothing that was right on LIVE became wrong; the face moved from hiding a gain and a loss to naming both.
+  - A D-side fallback (keep the gain out of the hint) would hide a real gain again (law 3) for no gain in accuracy, so none is ordered.
+- **Verdict r2: PASS review/ev-face-rescan-rv23 be480ae9** (FF of LIVE 705128c6). Lander: quickcheck (offline 403 here). K-HINT-NGAY / K-HINT-WINLOSS / K-TON-REL-2 → keeper B; N1–N5 stand as notes.
