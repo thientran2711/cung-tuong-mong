@@ -586,7 +586,10 @@ function kaTimeNeeds(c,bacCost){const L=[];const left=BAL.time.khac-used;L.push(
   h=h.replace(/^<button /,`<button${kaNeedAttr(L)} `)}catch(e){}return h}})();
 (function(){if(typeof rvGroups!=="function")return;const g0=rvGroups;rvGroups=function(v){const G=g0.apply(this,arguments);try{for(const g of G)g[1]=g[1].map(h=>{const m=String(h).match(/data-a="(\w+)"/);const a=m&&ACT[m[1]];if(!a)return h;const k=m[1];
   const L=[];if(!v.alive)L.push({t:"nàng còn sống",ok:false});if(v.out)L.push({t:"nàng không ở lãnh cung",ok:false});
-  L.push(...kaTimeNeeds(2,a.c&&a.c.bac<0?-a.c.bac:0));
+  /* D-CHAIN-5 (RV-D-9 #1, law 3/11): the «Cần» khắc / Bạc = what THIS tap takes — a prepared plot (j70PlotOf: its khắc c.kh, its paid-now price),
+     else the act now (doAct spends harmK: 1 when a servant is sent, else BAL.time.cost.harm) — never a typed 2 */
+  {const P=typeof j70PlotOf==="function"?j70PlotOf({kind:"rival",ref:v},{act:1,k}):null;const f=P&&P.c.fx||{};
+   L.push(...kaTimeNeeds(P?(P.c.kh||0):typeof harmK==="function"?harmK(v,k):BAL.time.cost.harm,P?(f.bac<0?-f.bac:0):a.c&&a.c.bac<0?-a.c.bac:0))}
   if(typeof CRIME!=="undefined"&&CRIME.includes(k))L.push({t:"không bị cấm túc",ok:!S.confined});
   let ok=false;try{ok=!!a.ok(S,v)}catch(e){}const x=String(a.x||"").split(/\s·\s/)[0];const ev=/chứng cứ/.test(x)?` (có ${evG(S,v)})`:"";
   if(ok){if(/^cần /i.test(x))L.push({t:x.replace(/^cần /i,"")+ev,ok:true})}

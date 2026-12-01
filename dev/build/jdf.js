@@ -61,7 +61,8 @@ function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let 
    const n0=dfBtnTitle(b);if(!n0)return;const sm=b.querySelector("small");const why=(b.querySelector(".kwhy")||{}).textContent||"";const o=b.dataset.o!=null?T[+b.dataset.o]:null;
    const oo=o?(typeof oddsOf==="function"?oddsOf(o):(o.o==null?100:o.o)):null;/* 100 = the game's own «sure» mark on an option (o:100), not a balance number */
    const n=o&&o.tsw&&typeof TS==="object"?TS.bare(n0):n0;/* TALK-MERGE (jtalkset): the title reads «<việc> · nhẹ|vừa|nặng»; eng / pic read the bare name */
-   acts.push({id:"g"+dfSig(b),n:o&&o.tsw?`${n} · ${o.tsw}`:n,cls:o?dfCls(o):"C",eng:dfEng(n),word:oo!=null&&oo<100?dfWord(oo):"",ton:o?[talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].concat(Array.isArray(o.tonx)?o.tonx.map(x=>String(x).replace(/ -(\d+)/," $1"))/* TALK-MERGE r2 (law 3): the other ways' costs of a ONE door (jone costX) */:[]).filter(Boolean).join(" · "):"",
+   const P70=o&&typeof j70PlotOf==="function"?j70PlotOf(p,o):null;/* D-CHAIN-5 (RV-D-9 §4, law 3): a prepared-plot member — no game, its plaque Tốn = the plot face Tốn (j70TonL) */
+   acts.push({id:"g"+dfSig(b),n:o&&o.tsw?`${n} · ${o.tsw}`:n,cls:o&&!P70?dfCls(o):"C",eng:dfEng(n),word:P70&&P70.o1!=null?dfWord(oddsCl(P70.o1)):oo!=null&&oo<100?dfWord(oo):"",ton:P70?j70TonL(P70).map(x=>String(x).replace(/ -(\d+)/," $1")).join(" · "):o?[talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].concat(Array.isArray(o.tonx)?o.tonx.map(x=>String(x).replace(/ -(\d+)/," $1"))/* TALK-MERGE r2 (law 3): the other ways' costs of a ONE door (jone costX) */:[]).filter(Boolean).join(" · "):"",
     off:!!b.disabled,why,info:"",src:b.outerHTML/* KK93 ACT CARD: the plaque reads its rows (odds · Tốn · Được · Mất) from THIS card button through the kit row core (kitActCore → j63 kaRows), law 4 */,small:sm?sm.innerHTML:"",pic:dfPic(n),tsr:o&&typeof TS==="object"&&TS.rank?TS.rank(o,p.kind):-1,bi});
    /* §98.20b PLAQUE FACE (law 3; btn-count-3011 §v2 ②.a: the ring «Từng người» plaques had no card behind them): Được / Mất (+ the card's odds word) from the
       card button's own kit rows — the ONE reader kitFaceOf (jfocus) */if(typeof kitFaceOf==="function"){const F=kitFaceOf(b),A=acts[acts.length-1];A.duoc=F.duoc;A.mat=F.mat;if(!A.word&&F.word)A.word=F.word}});
@@ -122,8 +123,11 @@ function doorLineOf(s){if(!s)return"";const seg=[];const od=s.querySelector(".ko
    (kitOffNeed shape: the dialog shows needs only when one is unmet). Numbers are the button's own (law 4). */
 function doorNeeds(b){try{const k=b.getAttribute("data-kneed");return k?JSON.parse(decodeURIComponent(k)):[]}catch(e){return[]}}
 function doorCardBtn(h){const d=document.createElement("div");d.innerHTML=String(h||"");const b=d.querySelector("button");if(!b)return null;
- const N=doorNeeds(b);const kh=(N.map(x=>String(x&&x.t||"").match(/^(\d+)\s*khắc/)).find(Boolean)||[])[1];const un=N.find(x=>x&&!x.ok);
+ const N=doorNeeds(b);let kh=(N.map(x=>String(x&&x.t||"").match(/^(\d+)\s*khắc/)).find(Boolean)||[])[1];const un=N.find(x=>x&&!x.ok);
  const w=b.querySelector(".kwhy");const why=(un&&un.t)||(w?w.textContent.trim():"");if(w)w.remove();const s=b.querySelector("small");let x=doorLineOf(s);if(s)s.remove();
+ /* D-CHAIN-5 (RV-D-9 #1, law 3): a line whose «tốn:» already leads with its OWN khắc (a prepared-plot face, j70FaceLine: the khắc the tap spends) keeps it —
+    the button's need khắc is not added as a second price («2 khắc · 1 khắc» while the tap took 1) */
+ if(kh&&/(^|\s·\s)tốn: \d+ khắc/.test(x.replace(/<[^>]+>/g,"")))kh=null;
  if(kh){const kt=`${kh} khắc`;x=/(^|\s·\s)tốn: /.test(x)?x.replace(/(^|\s·\s)tốn: /,`$1tốn: ${kt}, `):(x?(()=>{const P=x.split(" · ");const i=P.length&&/^(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững)$/.test(P[0])?1:0;P.splice(i,0,`tốn: ${kt}`);return P.join(" · ")})():`tốn: ${kt}`)}
  return {n:b.innerHTML.trim(),x,why,need:N,off:b.disabled||!!un||!!(w&&why)}}
 /* the member id of a card button: a:<k> (data-a) · e:<k> (data-e Quyền Hoàng hậu) */

@@ -31065,7 +31065,10 @@ function kaTimeNeeds(c,bacCost){const L=[];const left=BAL.time.khac-used;L.push(
   h=h.replace(/^<button /,`<button${kaNeedAttr(L)} `)}catch(e){}return h}})();
 (function(){if(typeof rvGroups!=="function")return;const g0=rvGroups;rvGroups=function(v){const G=g0.apply(this,arguments);try{for(const g of G)g[1]=g[1].map(h=>{const m=String(h).match(/data-a="(\w+)"/);const a=m&&ACT[m[1]];if(!a)return h;const k=m[1];
   const L=[];if(!v.alive)L.push({t:"nàng còn sống",ok:false});if(v.out)L.push({t:"nàng không ở lãnh cung",ok:false});
-  L.push(...kaTimeNeeds(2,a.c&&a.c.bac<0?-a.c.bac:0));
+  /* D-CHAIN-5 (RV-D-9 #1, law 3/11): the «Cần» khắc / Bạc = what THIS tap takes — a prepared plot (j70PlotOf: its khắc c.kh, its paid-now price),
+     else the act now (doAct spends harmK: 1 when a servant is sent, else BAL.time.cost.harm) — never a typed 2 */
+  {const P=typeof j70PlotOf==="function"?j70PlotOf({kind:"rival",ref:v},{act:1,k}):null;const f=P&&P.c.fx||{};
+   L.push(...kaTimeNeeds(P?(P.c.kh||0):typeof harmK==="function"?harmK(v,k):BAL.time.cost.harm,P?(f.bac<0?-f.bac:0):a.c&&a.c.bac<0?-a.c.bac:0))}
   if(typeof CRIME!=="undefined"&&CRIME.includes(k))L.push({t:"không bị cấm túc",ok:!S.confined});
   let ok=false;try{ok=!!a.ok(S,v)}catch(e){}const x=String(a.x||"").split(/\s·\s/)[0];const ev=/chứng cứ/.test(x)?` (có ${evG(S,v)})`:"";
   if(ok){if(/^cần /i.test(x))L.push({t:x.replace(/^cần /i,"")+ev,ok:true})}
@@ -34695,14 +34698,22 @@ function j70RoadTxt(P){const r=P.x.r,v=P.v,pk=j70PayK(P);
  return `Bày mưu ${j70RouteN(P)}: chuẩn bị ${r.need} tuần, chờ ${j70Moment(P)}`+(pk==="win"?`; Bạc -${r.bac} trả khi mưu thành`:"")+
   `; ra tay ngay chỉ ${word(P.o0)}; ${v.name} sinh nghi thì khó thành hơn, sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`}
 /* the Tốn of the plot face: the route's own price (card fx, or the Bạc a servant takes at once) + the harm Đức; the khắc is the act's own need row */
-function j70Ton(P){const f=Object.assign({},P.c.fx||{});if(j70PayK(P)==="take")f.bac=(f.bac||0)-P.x.r.bac;const d=j70Duc();if(d)f.duc=(f.duc||0)+d;return f}
+function j70Ton(P){const f=Object.assign({},P.c.fx||{});const d=j70Duc();if(d)f.duc=(f.duc||0)+d;return f}
+/* D-CHAIN-5 (RV-D-9 #1, law 3): a «take» route's Bạc is paid only when the servant takes it (newPlot70 tsv; refused → nothing paid) — the Tốn piece says so
+   itself («Bạc -N khi người ấy nhận»), never a flat Bạc with its condition in Kèm (the hint face drops Kèm) */
+function j70TakeTxt(P){return j70PayK(P)==="take"?`Bạc -${P.x.r.bac} khi người ấy nhận`:""}
+/* the plot face Tốn pieces in ONE order for every reader (the act line, the focus plaque): khắc the tap spends · the paid price · the conditional take */
+function j70TonL(P){return [P.c.kh?`${P.c.kh} khắc`:"",j70Fm(j70Ton(P)),j70TakeTxt(P)].filter(Boolean)}
+/* the plot pick of an in-person / door member (talkOpts / doorRaw option a of person p), or null — the door, focus view and plaques read it */
+function j70PlotOf(p,a){try{const v=p&&p.kind==="rival"?p.ref:p&&p.ref;if(!v||v===S||!a||!a.act||a.lock||typeof a.k!=="string"||!OWN70[a.k])return null;const P=j70Pick(v,a.k);return P&&P.plot?P:null}catch(e){return null}}
+window.j70PlotOf=j70PlotOf;window.j70TonL=j70TonL;
 /* the face line of the act when the game will prepare a plot (kit labels: odds word · tốn · thành · hỏng · kèm). Kèm = TWO pieces (the pieces the
    kit keeps on the card face): the road (route · weeks · moment) and the act-now word + the wary risk; a Bạc paid only on success is a red Thành
    piece → the kit's Tốn «Bạc N (khi thành)» (KA_PAY_WIN). */
 const j70Fm=f=>Object.entries(f).filter(e=>e[1]).map(([k,n])=>fmt({[k]:n})).filter(Boolean).join(", ");/* one «tốn:» row: «, » between pieces (fmt joins with « · », which ends the label) */
-function j70FaceLine(P){const AO=j70AO(P.v,P.k);const r=P.x.r;const c=[P.c.kh?`${P.c.kh} khắc`:"",j70Fm(j70Ton(P))].filter(Boolean).join(", ");/* D-CHAIN-4: the khắc the tap spends (c.kh) leads the Tốn, like an act-now line (optLine «tốn: N khắc, …») */const L=[word(oddsCl(P.o1))];if(c)L.push(`tốn: ${c}`);
+function j70FaceLine(P){const AO=j70AO(P.v,P.k);const r=P.x.r;const c=j70TonL(P).join(", ");/* D-CHAIN-4: the khắc the tap spends (c.kh) leads the Tốn, like an act-now line (optLine «tốn: N khắc, …») */const L=[word(oddsCl(P.o1))];if(c)L.push(`tốn: ${c}`);
  L.push(`thành: ${AO[0]||ACT[P.k].n}`+(j70PayK(P)==="win"?`, <span class="r">Bạc -${r.bac}</span>`:""));if(AO[1])L.push(`hỏng: ${AO[1]}`);
- L.push(`kèm: Bày mưu ${j70Cl(j70RouteN(P))}: chuẩn bị ${r.need} tuần chờ ${j70Cl(j70Moment(P).split(/,\s*/)[0])}${j70PayK(P)==="take"?" – người ấy chịu nhận mới phải trả"/* D-CHAIN-4: «… thì không mất bạc» was read by kitParse as a failure gain (green, moved to Bại) */:""}; ra tay ngay chỉ ${word(P.o0)} – ${P.v.name} sinh nghi thì khó thành hơn – sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`);return L.join(" · ")}
+ L.push(`kèm: Bày mưu ${j70Cl(j70RouteN(P))}: chuẩn bị ${r.need} tuần chờ ${j70Cl(j70Moment(P).split(/,\s*/)[0])}; ra tay ngay chỉ ${word(P.o0)} – ${P.v.name} sinh nghi thì khó thành hơn – sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`);return L.join(" · ")}
 const J70F={v:null,plot:0};
 (function(){if(typeof actLineRaw!=="function")return;const a0=actLineRaw;actLineRaw=function(k,w,c){J70F.plot=0;try{const v=J70F.v||(typeof J78==="object"&&J78.cardV);
   if(v&&v!==S&&OWN70[k]){const P=j70Pick(v,k);if(P&&P.plot){J70F.plot=1;return j70FaceLine(P)}}}catch(e){console.error("j70 face",e)}return a0.apply(this,arguments)}})();
@@ -108636,7 +108647,8 @@ function dfActs(i){const p=curPeople()[i],d=dfCard(i);if(!p||!d)return null;let 
    const n0=dfBtnTitle(b);if(!n0)return;const sm=b.querySelector("small");const why=(b.querySelector(".kwhy")||{}).textContent||"";const o=b.dataset.o!=null?T[+b.dataset.o]:null;
    const oo=o?(typeof oddsOf==="function"?oddsOf(o):(o.o==null?100:o.o)):null;/* 100 = the game's own «sure» mark on an option (o:100), not a balance number */
    const n=o&&o.tsw&&typeof TS==="object"?TS.bare(n0):n0;/* TALK-MERGE (jtalkset): the title reads «<việc> · nhẹ|vừa|nặng»; eng / pic read the bare name */
-   acts.push({id:"g"+dfSig(b),n:o&&o.tsw?`${n} · ${o.tsw}`:n,cls:o?dfCls(o):"C",eng:dfEng(n),word:oo!=null&&oo<100?dfWord(oo):"",ton:o?[talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].concat(Array.isArray(o.tonx)?o.tonx.map(x=>String(x).replace(/ -(\d+)/," $1"))/* TALK-MERGE r2 (law 3): the other ways' costs of a ONE door (jone costX) */:[]).filter(Boolean).join(" · "):"",
+   const P70=o&&typeof j70PlotOf==="function"?j70PlotOf(p,o):null;/* D-CHAIN-5 (RV-D-9 §4, law 3): a prepared-plot member — no game, its plaque Tốn = the plot face Tốn (j70TonL) */
+   acts.push({id:"g"+dfSig(b),n:o&&o.tsw?`${n} · ${o.tsw}`:n,cls:o&&!P70?dfCls(o):"C",eng:dfEng(n),word:P70&&P70.o1!=null?dfWord(oddsCl(P70.o1)):oo!=null&&oo<100?dfWord(oo):"",ton:P70?j70TonL(P70).map(x=>String(x).replace(/ -(\d+)/," $1")).join(" · "):o?[talkK(o)+" khắc",o.c&&o.c.bac?(-o.c.bac)+" bạc":""].concat(Array.isArray(o.tonx)?o.tonx.map(x=>String(x).replace(/ -(\d+)/," $1"))/* TALK-MERGE r2 (law 3): the other ways' costs of a ONE door (jone costX) */:[]).filter(Boolean).join(" · "):"",
     off:!!b.disabled,why,info:"",src:b.outerHTML/* KK93 ACT CARD: the plaque reads its rows (odds · Tốn · Được · Mất) from THIS card button through the kit row core (kitActCore → j63 kaRows), law 4 */,small:sm?sm.innerHTML:"",pic:dfPic(n),tsr:o&&typeof TS==="object"&&TS.rank?TS.rank(o,p.kind):-1,bi});
    /* §98.20b PLAQUE FACE (law 3; btn-count-3011 §v2 ②.a: the ring «Từng người» plaques had no card behind them): Được / Mất (+ the card's odds word) from the
       card button's own kit rows — the ONE reader kitFaceOf (jfocus) */if(typeof kitFaceOf==="function"){const F=kitFaceOf(b),A=acts[acts.length-1];A.duoc=F.duoc;A.mat=F.mat;if(!A.word&&F.word)A.word=F.word}});
@@ -108697,8 +108709,11 @@ function doorLineOf(s){if(!s)return"";const seg=[];const od=s.querySelector(".ko
    (kitOffNeed shape: the dialog shows needs only when one is unmet). Numbers are the button's own (law 4). */
 function doorNeeds(b){try{const k=b.getAttribute("data-kneed");return k?JSON.parse(decodeURIComponent(k)):[]}catch(e){return[]}}
 function doorCardBtn(h){const d=document.createElement("div");d.innerHTML=String(h||"");const b=d.querySelector("button");if(!b)return null;
- const N=doorNeeds(b);const kh=(N.map(x=>String(x&&x.t||"").match(/^(\d+)\s*khắc/)).find(Boolean)||[])[1];const un=N.find(x=>x&&!x.ok);
+ const N=doorNeeds(b);let kh=(N.map(x=>String(x&&x.t||"").match(/^(\d+)\s*khắc/)).find(Boolean)||[])[1];const un=N.find(x=>x&&!x.ok);
  const w=b.querySelector(".kwhy");const why=(un&&un.t)||(w?w.textContent.trim():"");if(w)w.remove();const s=b.querySelector("small");let x=doorLineOf(s);if(s)s.remove();
+ /* D-CHAIN-5 (RV-D-9 #1, law 3): a line whose «tốn:» already leads with its OWN khắc (a prepared-plot face, j70FaceLine: the khắc the tap spends) keeps it —
+    the button's need khắc is not added as a second price («2 khắc · 1 khắc» while the tap took 1) */
+ if(kh&&/(^|\s·\s)tốn: \d+ khắc/.test(x.replace(/<[^>]+>/g,"")))kh=null;
  if(kh){const kt=`${kh} khắc`;x=/(^|\s·\s)tốn: /.test(x)?x.replace(/(^|\s·\s)tốn: /,`$1tốn: ${kt}, `):(x?(()=>{const P=x.split(" · ");const i=P.length&&/^(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững)$/.test(P[0])?1:0;P.splice(i,0,`tốn: ${kt}`);return P.join(" · ")})():`tốn: ${kt}`)}
  return {n:b.innerHTML.trim(),x,why,need:N,off:b.disabled||!!un||!!(w&&why)}}
 /* the member id of a card button: a:<k> (data-a) · e:<k> (data-e Quyền Hoàng hậu) */
@@ -108838,7 +108853,7 @@ function doorPick(pp,j,n){const i=typeof pp==="object"?doorIdx(pp):pp;if(i<0)ret
  const keep=Q.length?Q.splice(0):[];try{talk(oi)}finally{if(keep.length){Q.push(...keep);try{render()}catch(e){}}}}
 window.doorPick=doorPick;
 function doorFocus(i,j){const F=DF.F;if(!F||DF.play||typeof dfGame!=="function"||typeof dfPlay!=="function")return false;const p=curPeople()[i];if(!p)return false;
- let a=null;try{a=doorRaw(p)[j]}catch(e){}if(!a)return false;const cls=typeof dfCls==="function"?dfCls(a):"C";const eng=typeof dfEng==="function"?dfEng(a.n):"words";
+ let a=null;try{a=doorRaw(p)[j]}catch(e){}if(!a)return false;let cls=typeof dfCls==="function"?dfCls(a):"C";/* D-CHAIN-5 (RV-D-9 §4, law 3/11): a member whose face is a PREPARED plot has no deed to play now (as jsgame sgCan / the place game) — no on-figure game; talk runs the plot (j70 talk wrapper) */if(cls==="A"&&typeof j70PlotOf==="function"&&j70PlotOf(p,a))cls="C";const eng=typeof dfEng==="function"?dfEng(a.n):"words";
  const nm=doorTxt(a.n);const fake={n:nm,cls,eng};
  const run=res=>{const k=typeof dfHere==="function"?dfHere():i;if(k<0)return;popIdx=k;DF.step=typeof dfStep==="function"?dfStep(res):0;try{talk(-1-j)}finally{DF.step=0}try{dfAfter(fake,res)}catch(e){}};
  if(cls!=="A"){run();return true}/* sure / delegated / own-flow acts: no game, as on their old button */
@@ -118949,7 +118964,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="91c1185f30d6";window.CTM_BUILD=BUILD;
+const BUILD="530cfe090e3e";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};

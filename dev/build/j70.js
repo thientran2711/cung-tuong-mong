@@ -336,14 +336,22 @@ function j70RoadTxt(P){const r=P.x.r,v=P.v,pk=j70PayK(P);
  return `Bày mưu ${j70RouteN(P)}: chuẩn bị ${r.need} tuần, chờ ${j70Moment(P)}`+(pk==="win"?`; Bạc -${r.bac} trả khi mưu thành`:"")+
   `; ra tay ngay chỉ ${word(P.o0)}; ${v.name} sinh nghi thì khó thành hơn, sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`}
 /* the Tốn of the plot face: the route's own price (card fx, or the Bạc a servant takes at once) + the harm Đức; the khắc is the act's own need row */
-function j70Ton(P){const f=Object.assign({},P.c.fx||{});if(j70PayK(P)==="take")f.bac=(f.bac||0)-P.x.r.bac;const d=j70Duc();if(d)f.duc=(f.duc||0)+d;return f}
+function j70Ton(P){const f=Object.assign({},P.c.fx||{});const d=j70Duc();if(d)f.duc=(f.duc||0)+d;return f}
+/* D-CHAIN-5 (RV-D-9 #1, law 3): a «take» route's Bạc is paid only when the servant takes it (newPlot70 tsv; refused → nothing paid) — the Tốn piece says so
+   itself («Bạc -N khi người ấy nhận»), never a flat Bạc with its condition in Kèm (the hint face drops Kèm) */
+function j70TakeTxt(P){return j70PayK(P)==="take"?`Bạc -${P.x.r.bac} khi người ấy nhận`:""}
+/* the plot face Tốn pieces in ONE order for every reader (the act line, the focus plaque): khắc the tap spends · the paid price · the conditional take */
+function j70TonL(P){return [P.c.kh?`${P.c.kh} khắc`:"",j70Fm(j70Ton(P)),j70TakeTxt(P)].filter(Boolean)}
+/* the plot pick of an in-person / door member (talkOpts / doorRaw option a of person p), or null — the door, focus view and plaques read it */
+function j70PlotOf(p,a){try{const v=p&&p.kind==="rival"?p.ref:p&&p.ref;if(!v||v===S||!a||!a.act||a.lock||typeof a.k!=="string"||!OWN70[a.k])return null;const P=j70Pick(v,a.k);return P&&P.plot?P:null}catch(e){return null}}
+window.j70PlotOf=j70PlotOf;window.j70TonL=j70TonL;
 /* the face line of the act when the game will prepare a plot (kit labels: odds word · tốn · thành · hỏng · kèm). Kèm = TWO pieces (the pieces the
    kit keeps on the card face): the road (route · weeks · moment) and the act-now word + the wary risk; a Bạc paid only on success is a red Thành
    piece → the kit's Tốn «Bạc N (khi thành)» (KA_PAY_WIN). */
 const j70Fm=f=>Object.entries(f).filter(e=>e[1]).map(([k,n])=>fmt({[k]:n})).filter(Boolean).join(", ");/* one «tốn:» row: «, » between pieces (fmt joins with « · », which ends the label) */
-function j70FaceLine(P){const AO=j70AO(P.v,P.k);const r=P.x.r;const c=[P.c.kh?`${P.c.kh} khắc`:"",j70Fm(j70Ton(P))].filter(Boolean).join(", ");/* D-CHAIN-4: the khắc the tap spends (c.kh) leads the Tốn, like an act-now line (optLine «tốn: N khắc, …») */const L=[word(oddsCl(P.o1))];if(c)L.push(`tốn: ${c}`);
+function j70FaceLine(P){const AO=j70AO(P.v,P.k);const r=P.x.r;const c=j70TonL(P).join(", ");/* D-CHAIN-4: the khắc the tap spends (c.kh) leads the Tốn, like an act-now line (optLine «tốn: N khắc, …») */const L=[word(oddsCl(P.o1))];if(c)L.push(`tốn: ${c}`);
  L.push(`thành: ${AO[0]||ACT[P.k].n}`+(j70PayK(P)==="win"?`, <span class="r">Bạc -${r.bac}</span>`:""));if(AO[1])L.push(`hỏng: ${AO[1]}`);
- L.push(`kèm: Bày mưu ${j70Cl(j70RouteN(P))}: chuẩn bị ${r.need} tuần chờ ${j70Cl(j70Moment(P).split(/,\s*/)[0])}${j70PayK(P)==="take"?" – người ấy chịu nhận mới phải trả"/* D-CHAIN-4: «… thì không mất bạc» was read by kitParse as a failure gain (green, moved to Bại) */:""}; ra tay ngay chỉ ${word(P.o0)} – ${P.v.name} sinh nghi thì khó thành hơn – sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`);return L.join(" · ")}
+ L.push(`kèm: Bày mưu ${j70Cl(j70RouteN(P))}: chuẩn bị ${r.need} tuần chờ ${j70Cl(j70Moment(P).split(/,\s*/)[0])}; ra tay ngay chỉ ${word(P.o0)} – ${P.v.name} sinh nghi thì khó thành hơn – sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`);return L.join(" · ")}
 const J70F={v:null,plot:0};
 (function(){if(typeof actLineRaw!=="function")return;const a0=actLineRaw;actLineRaw=function(k,w,c){J70F.plot=0;try{const v=J70F.v||(typeof J78==="object"&&J78.cardV);
   if(v&&v!==S&&OWN70[k]){const P=j70Pick(v,k);if(P&&P.plot){J70F.plot=1;return j70FaceLine(P)}}}catch(e){console.error("j70 face",e)}return a0.apply(this,arguments)}})();

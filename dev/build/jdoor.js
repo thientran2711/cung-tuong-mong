@@ -101,7 +101,7 @@ function doorPick(pp,j,n){const i=typeof pp==="object"?doorIdx(pp):pp;if(i<0)ret
  const keep=Q.length?Q.splice(0):[];try{talk(oi)}finally{if(keep.length){Q.push(...keep);try{render()}catch(e){}}}}
 window.doorPick=doorPick;
 function doorFocus(i,j){const F=DF.F;if(!F||DF.play||typeof dfGame!=="function"||typeof dfPlay!=="function")return false;const p=curPeople()[i];if(!p)return false;
- let a=null;try{a=doorRaw(p)[j]}catch(e){}if(!a)return false;const cls=typeof dfCls==="function"?dfCls(a):"C";const eng=typeof dfEng==="function"?dfEng(a.n):"words";
+ let a=null;try{a=doorRaw(p)[j]}catch(e){}if(!a)return false;let cls=typeof dfCls==="function"?dfCls(a):"C";/* D-CHAIN-5 (RV-D-9 §4, law 3/11): a member whose face is a PREPARED plot has no deed to play now (as jsgame sgCan / the place game) — no on-figure game; talk runs the plot (j70 talk wrapper) */if(cls==="A"&&typeof j70PlotOf==="function"&&j70PlotOf(p,a))cls="C";const eng=typeof dfEng==="function"?dfEng(a.n):"words";
  const nm=doorTxt(a.n);const fake={n:nm,cls,eng};
  const run=res=>{const k=typeof dfHere==="function"?dfHere():i;if(k<0)return;popIdx=k;DF.step=typeof dfStep==="function"?dfStep(res):0;try{talk(-1-j)}finally{DF.step=0}try{dfAfter(fake,res)}catch(e){}};
  if(cls!=="A"){run();return true}/* sure / delegated / own-flow acts: no game, as on their old button */
