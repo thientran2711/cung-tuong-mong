@@ -92,8 +92,8 @@ function rcvSabO(p,t,o){const H=BAL.road.hp,R=BAL.rcv.help,me=t===S,tq=rcvQ(p,t)
    Nhờ ơn người quen, Xin đồ cấm của đồng minh, Mượn son phấn …) the NPC receiver may pick the 4th answer (rcvSabO: «đem chuyện đi kể») → her Danh − BAL.rcv.help.danh.
    That happens on top of the act's own Thành / Bại, so the ONE piece from BAL rides as «kèm ngay:» (either way) on her act face. who = the receiver's name when known.
    rcvSabAdd(x, t, who) appends it to a face string once (idempotent); the co-op friend inside her accepted offer always says yes (rcvAsk) → no piece. */
-function rcvSabX(t,who){const n=typeof BAL!=="undefined"&&BAL.rcv&&BAL.rcv.help?BAL.rcv.help.danh:0;/* a getter may be read while the game loads, before BAL.rcv */if(!n||(t&&t.coop&&window.COOPW&&COOPW.inv))return"";return `${who||(t&&t!==S&&t.name)||"nàng"} có thể đem chuyện đi kể: Danh ${balSg(-n)}`}
-function rcvSabAdd(x,t,who){x=x==null?"":String(x);if(/có thể đem chuyện đi kể: Danh/.test(x))return x;const r=rcvSabX(t,who);return r?`${x?x+" · ":""}kèm ngay: <span class="r">${r}</span>`:x}
+function rcvSabX(t,who,ex){const n=typeof BAL!=="undefined"&&BAL.rcv&&BAL.rcv.help?BAL.rcv.help.danh:0;/* a getter may be read while the game loads, before BAL.rcv */if(!n||(t&&t.coop&&window.COOPW&&COOPW.inv))return"";return `${who||(t&&t!==S&&t.name)||"nàng"} có thể đem chuyện đi kể: Danh ${balSg(-n)}${ex?", "+ex:""}`}/* EV-FACE-SVT-FIX-2: ex = a road's own extra result of that answer (illAlly: the ask deed's chứng cứ + Đức) */
+function rcvSabAdd(x,t,who,ex){x=x==null?"":String(x);if(/có thể đem chuyện đi kể: Danh/.test(x))return x;const r=rcvSabX(t,who,ex);return r?`${x?x+" · ":""}kèm ngay: <span class="r">${r}</span>`:x}
 window.rcvSabAdd=rcvSabAdd;
 /* EV-FACE-C-FIX (RV-D-26 F1, law 3 + KIT K-KEM-EITHER): an OPTION card (talk option / door member / deck card) prints its face through j25 optLine, whose
    unlabelled x pieces become «thành:» / Ghi chú — the piece glued into x never reached the Kèm row (plaque: ĐƯỢC on Fold, MẤT on iPad). The kit's own input
@@ -189,15 +189,21 @@ RCVK.blockf={t:"Lời nhờ trả ơn",act:"nhờ trả ơn",kind:"help",ok:(p,v
    · no = keeps it, out of đồ cấm · mách = keeps it, the Hoàng hậu holds BAL.ag.ev.one chứng cứ of the asker. She as the holder gets the card (PEND.rcvAsk). */
 const rcvIllE=(t,k)=>(t&&t.inv||[]).find(e=>e.k===k&&!e.h&&!e.t);
 function rcvIllGive(p,t,k){const e=rcvIllE(t,k);if(!e)return false;t.inv.splice(t.inv.indexOf(e),1);invAdd(p,{k,from:key(t)});if(typeof deedAdd==="function"&&typeof deedW==="function")deedAdd(p,"illbuy",null,deedW("illbuy"),`lén mua ${itm(k).n}`)/* EV-FACE-SVT-FIX (RV-D-35 F1): the illbuy deed of the asker, written when the item is handed over (its Đức via the jcover hook) */;/*evok: the asker has just been handed a forbidden item (illBuy deed written just before)*/evA(t,p,BAL.eff.j83.evIllBuy);return true}
+/* EV-FACE-SVT-FIX-2 (RV-D-35 delta FAIL 1, law 3 / 6a): «đem chuyện đi kể» — the holder tells the asker's ASK; the ask is then a real wrong: the asker gets a
+   deed «xin đồ cấm của <holder>» (the illbuy kind: same weight / cover tier, so the jcover hook takes its Đức), written BEFORE the evidence so evA's deed cap lets
+   the told chứng cứ land (LIVE wrote the deed at the ask for every answer). Same for her and every NPC (law 1). rcvIllAskX(p,t) = that answer's result piece
+   on the asker's face (chứng cứ of the one told + the deed Đức, clamped, kit marks). */
+function rcvIllAskDeed(p,t){if(typeof deedAdd!=="function"||typeof deedW!=="function")return null;return deedAdd(p,"illbuy",null,deedW("illbuy"),`xin đồ cấm của ${t===S?(S.name||"nàng"):t.name}`)}
+function rcvIllAskX(p,t){const q=rcvQ(p,t),one=BAL.ag.ev.one,d=typeof covDeedX==="function"?covDeedX("illbuy",0,p):"";return[q?`${rcvQn(q)} nắm ${balAb(one)} chứng cứ của ${p===S?"ngươi":p.name}`:"",d?(typeof markTxt==="function"?markTxt(d):d):""].filter(Boolean).join(", ")}
 RCVK.illAlly={t:"Xin đồ cấm",act:"xin một món đồ cấm của",kind:"help",ok:(p,t,k)=>!!rcvIllE(t,k),
  line:(p,k)=>`<p>${p.name} sai người lén sang: “Nương nương nhà ta cần ${itm(k).n}, xin người nhường lại.”</p><p class="past">${itm(k).n}: ${(WILL[k]||{}).eff||"đồ cấm"}. Ai đưa đồ cấm cũng nắm chứng cứ của người xin.</p>`,
  opts:(p,t,k)=>{const me=t===S,pn=p===S?"ngươi":p.name,nm=itm(k).n,ev=BAL.eff.j83.evIllBuy,pr=Math.max(0,Math.min(Math.round((itm(k).pr||0)*BAL.rcv.help.half),(p===S?S.bac:p.bac)||0)),one=BAL.ag.ev.one;/* the bạc the asker can really pay (her card dropped the NPC lock: it promised bạc the asker did not have; reviewer #3) */
-  const half=rcvYesO(p,t,1,{n:"Nhường lại, lấy chút bạc",g:`${pr?`bạc +${pr}, `:""}nắm ${balAb(ev)} chứng cứ của ${pn}`,c:`mất ${nm}`,go:()=>{if(!rcvIllGive(p,t,k))return"";const n=Math.max(0,Math.min(pr,(p===S?S.bac:p.bac)||0));rcvAp(p,{bac:-n});rcvAp(t,{bac:n});return `${me?"Ngươi":t.name} nhường ${nm} lại cho ${NM(p)}, lấy ${n} lượng`}});
+  let dA=0,evG1=0;/* EV-FACE-SVT-FIX-2: the real Đức / chứng cứ of the «kể» answer, named in its result line (law 3) */const half=rcvYesO(p,t,1,{n:"Nhường lại, lấy chút bạc",g:`${pr?`bạc +${pr}, `:""}nắm ${balAb(ev)} chứng cứ của ${pn}`,c:`mất ${nm}`,go:()=>{if(!rcvIllGive(p,t,k))return"";const n=Math.max(0,Math.min(pr,(p===S?S.bac:p.bac)||0));rcvAp(p,{bac:-n});rcvAp(t,{bac:n});return `${me?"Ngươi":t.name} nhường ${nm} lại cho ${NM(p)}, lấy ${n} lượng`}});
   return[
   rcvYesO(p,t,0,{n:`Đưa ${nm} cho nàng`,g:`nắm ${balAb(ev)} chứng cứ của ${pn}`,c:`mất ${nm}`,go:()=>rcvIllGive(p,t,k)?`${me?"Ngươi":t.name} đưa ${nm} cho ${NM(p)}, nắm ${balAb(ev)} chứng cứ`:""}),
   half,
   rcvNoO(p,t,{g:`giữ ${nm}, không dính vào đồ cấm`,r:`${me?"Ngươi":t.name} khéo từ chối, không đưa đồ cấm cho ${NM(p)}`}),
-  rcvSabO(p,t,{g:`giữ ${nm}`,go:()=>{const q=rcvQ(p,t);/*evok: the asker has just asked for a forbidden item*/if(q)evA(q,p,one)},r:tq=>`${me?"Ngươi":t.name} giữ ${nm}, đem chuyện ${NM(p)} xin đồ cấm đi kể${tq?" với "+rcvQn(tq)+` (nắm ${balAb(one)} chứng cứ)`:""}`})]}};
+  rcvSabO(p,t,{g:`giữ ${nm}`,go:()=>{const u0=+p.duc||0;rcvIllAskDeed(p,t)/* EV-FACE-SVT-FIX-2: the ask deed first, so the told chứng cứ lands (deed cap) */;dA=Math.round((+p.duc||0)-u0);const q=rcvQ(p,t);/*evok: the asker's ask deed written just before*/if(q)evG1=evA(q,p,one)},r:tq=>`${me?"Ngươi":t.name} giữ ${nm}, đem chuyện ${NM(p)} xin đồ cấm đi kể${tq&&evG1?" với "+rcvQn(tq)+` (nắm ${balAb(evG1)} chứng cứ)`:tq?" với "+rcvQn(tq):""}${p===S&&dA?`; ngươi Đức ${balSg(dA)}`:""}`})]}};
 /* Mượn son phấn (jration lxBorrowCard: her talk card + NPC cx4:rougeBorrow; review FAIL 6 #1 / #4): the LENDER answers (x = the part she lacks).
    yes = half the box (lxGive "half", as before) · qua loa = a little, the box's lượt × help.half × help.half · no = keeps it · mách = keeps it, tells
    that the asker has run out. She as the lender gets the card (PEND.rcvAsk, saveable, the ONE notice path) — was a private 2-answer Q.push (lxAskHer). */
@@ -272,4 +278,4 @@ RCVK.invite={t:"Lời mời sang chơi",act:"mời sang cung chơi",kind:"help",
   rcvNoO(p,t,{g:`giữ buổi cho mình, Danh ${balSg(BAL.rcv.prop.danh)}`,fx:{danh:BAL.rcv.prop.danh},r:`${me?"Ngươi":t.name} cáo bận, không sang cung ${NM(p)}`}),
   rcvSabO(p,t,{g:"nghe được chuyện của chủ nhà",r:tq=>`${me?"Ngươi":t.name} nhận lời rồi đem chuyện cung ${NM(p)} đi kể${tq?" với "+rcvQn(tq):""}`,go:()=>{rcvInvAt(p,t);t.__invC=1}})]}};
 function rcvInviteGo(h,g){if(!g||g===S)return false;delete g.__invC;const r=rcvAsk("invite",h,g);if(r)try{log(r.trim())}catch(e){}const c=!!g.__invC;delete g.__invC;return c}
-Object.assign(window,{rcvNote,rcvOpen,rcvDrop,rcvFoe,rcvIllGive,rcvP,rcvW,rcvWord,rcvPick,rcvHelpOpts,helpAsk,rcvGiftIn,RCVK,rcvCard,rcvAsk,rcvYesO,rcvNoO,rcvSabO,rcvVisit,rcvMaidBribe,rcvKw,rcvSeen,rcvSeenX,RCVJ,rcvJudge,rcvOddsPick,rcvInviteGo,rcvInvAt});
+Object.assign(window,{rcvIllAskDeed,rcvIllAskX,rcvNote,rcvOpen,rcvDrop,rcvFoe,rcvIllGive,rcvP,rcvW,rcvWord,rcvPick,rcvHelpOpts,helpAsk,rcvGiftIn,RCVK,rcvCard,rcvAsk,rcvYesO,rcvNoO,rcvSabO,rcvVisit,rcvMaidBribe,rcvKw,rcvSeen,rcvSeenX,RCVJ,rcvJudge,rcvOddsPick,rcvInviteGo,rcvInvAt});

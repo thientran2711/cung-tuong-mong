@@ -31,7 +31,7 @@ function covDucSee(k){try{if(typeof DEEDW==="undefined"||!DEEDW[k])return 0;retu
 /* EV-FACE-C-FIX (RV-D-26 F3, law 3 Tốn exact + law 4): an ownDuc road that takes a SURE Đức inside its own act (not in a.c) names it with a.ducSure()
    (a BAL getter on the act: laydo / laydol LO.act.duc, tyrob / tyrobl BAL.ty.act.duc); actCSee adds it, so every ACT printer's Tốn = the tap. */
 function covSureSee(k){try{const a=ACT[k];const n=a&&typeof a.ducSure==="function"?+a.ducSure()||0:0;return n}catch(e){return 0}}
-function actCSee(k,c){const n=covDucSee(k)+covSureSee(k);if(!n)return c;return Object.assign({},c||{},{duc:((c&&c.duc)||0)+n})}
+function actCSee(k,c){let n=covDucSee(k)+covSureSee(k);if(!n)return c;const c0=(c&&c.duc)||0;if(n<0){let cur=0;try{cur=Math.max(0,+S.duc||0)}catch(e){}n=Math.max(n,-Math.max(0,cur+Math.min(0,c0)))}/* EV-FACE-SVT-FIX-2 (RV-D-35 S5, law 3 / 6): clamped at her Đức like covDeedSee — the real take (ducAdd) stops at 0 (Đức 0 → no piece) */if(!n)return c;return Object.assign({},c||{},{duc:c0+n})}
 window.actCSee=actCSee;
 /* EV-FACE-SVT (law 3 / law 6 «face = real effect», law 4, law 11; RV-D-31 r3 N1): the Đức the deed hook below takes is the ONE number covDeedN — the hook
    and every choice face read it (the «Hại người» ACT printers: review/ev-face-rescan-c actCSee / covDucSee, the same tier table; here: Mua chuộc / Dọa tố / Cài người hầu / Bày mưu / lén mua đồ cấm / liếc mắt / nhận quà lén / Thu
