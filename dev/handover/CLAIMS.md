@@ -1106,3 +1106,4 @@ F-RV8 (opus reviewer review/f-khost3 9d898826 ghost/stripped-frame dialog fix, p
 E2-HOME-GUEST-4 (round 4: fix RV-E2-42: j95b/e68 home binds as her own card via one source list; hg Vừa tea rebuilt at draw; robot counters + shots) | review/e2-home-guest (base rv3 39055f19) | session_01DgYSWkvh3yvLoBaoULm94m (opus, Foreman E2 c5) | RUNNING | 01/12 02:10Z
 RV-D-11 (BIG reviewer review/story-spine-b d7dbc492, delta vs RV-D-8) | reports/story-spine-b-rv11.md | session_01964izBpsYEXsHrCgCsxVhb (opus, Foreman D c3) | RUNNING | 01/12 02:14Z
 E2-PREG-TAPS-2 (fix RV-E2-40: hidden Nặng = found-card Báo tin road + gtNang bạc; gt3 mirror her+NPC; kfirst → KIT REQUEST to B) | review/e2-preg-taps (base rv 0ba15d46) | session_01DgYSWoJcE39UXaAiE5HPYk (opus, Foreman E2 c5) | RUNNING | 01/12 02:31Z
+RV-D-12 (BIG reviewer review/d-chain-r2 d768a312, delta vs RV-D-9) | reports/d-chain-r2-rv12.md | session_01964izCZRe2481qNjcH8kHp (opus, Foreman D c3) | RUNNING | 01/12 02:32Z
