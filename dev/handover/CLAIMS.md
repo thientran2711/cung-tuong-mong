@@ -1079,7 +1079,7 @@ D-CHAIN-3 (fix RV-D-5 FAIL 1–2 + plot tap test: one pick face=tap, Đức in T
 RV-E2-38 (re-reviewer review/e2-ht-seeks 89a29cfc7) | reports/e2-ht-seeks-rv2-e2.md | session_01DgYSWpYviESiFkVUxYPsdP (opus, Foreman E2 c5) | DONE FAIL; rv base 056b3087 (archived) | 30/11 23:01Z
 RV-E2-39 (reviewer review/e-n15-phuc a7e94447, robot ≥60/arm) | reports/e-n15-phuc-rv-e2.md | session_01DgYSWnN16PoHNxJqLKw548 (opus, Foreman E2 c5) | RUNNING | 30/11 23:12Z
 EV3-APPLY (push helper: apply EV-CHOICE3-3 patches jev3 + tap2 on review/ev-choice3-r2 004800ee, merge LIVE b8f2bd02, push) | review/ev-choice3-r2 | session_01964izDp3FJ4SZMXb9HdKCy (sonnet, Foreman D c2) | RUNNING | 30/11 23:21Z
-RV-E2-40 (reviewer review/e2-preg-taps bede639e, CA-E3/E4) | reports/e2-preg-taps-rv-e2.md | session_01DgYSWntTAaBvEJR2b6yD1S (opus, Foreman E2 c5) | RUNNING | 30/11 23:24Z
+RV-E2-40 (reviewer review/e2-preg-taps bede639e, CA-E3/E4) | reports/e2-preg-taps-rv-e2.md | session_01DgYSWntTAaBvEJR2b6yD1S (opus, Foreman E2 c5) | DONE FAIL; rv base 0ba15d46 (archived) | 30/11 23:24Z
 D-CHAIN-4 (successor D-CHAIN-3: door hint Tốn khắc/Đức, K-HINT-ROAD kit request, d-chain real-tap case, LIVE merge + gates) | review/d-chain-r2 (from 85fe305a) | session_01964izCJ6QA9bH8ykUPXHrb (opus, Foreman D c2) | RUNNING | 30/11 23:25Z
 RV-D-7 (reviewer review/ev-choice3-r2 0507fa27, after RV-D-2 FAIL) | reports/ev-choice3-r2-rv7.md | session_01964izFVED5uEnnGdobGcx2 (opus, Foreman D c2) | RUNNING | 30/11 23:31Z
 B-COOP-THING-5 (W8 coop thin-g relive: g4/g4s G3 host mkSync fix + LIVE 541d6edc merge) | review/coop-thin-g-relive-r1 | session_01N1tNP4DBGNM4iKmN5snkeC (opus, FOREMAN B c4) | RUNNING | 30/11 23:43Z
@@ -1105,3 +1105,4 @@ RV-D-10 (reviewer review/ev-choice3-r2 872e6907, delta vs RV-D-7) | reports/ev-c
 F-RV8 (opus reviewer review/f-khost3 9d898826 ghost/stripped-frame dialog fix, play-stopper class) | review/f-khost3-rv | session_01UV1SzirSEkAm5DUikunLwa (opus, FOREMAN F c2) | RUNNING | 01/12 02:08Z
 E2-HOME-GUEST-4 (round 4: fix RV-E2-42: j95b/e68 home binds as her own card via one source list; hg Vừa tea rebuilt at draw; robot counters + shots) | review/e2-home-guest (base rv3 39055f19) | session_01DgYSWkvh3yvLoBaoULm94m (opus, Foreman E2 c5) | RUNNING | 01/12 02:10Z
 RV-D-11 (BIG reviewer review/story-spine-b d7dbc492, delta vs RV-D-8) | reports/story-spine-b-rv11.md | session_01964izBpsYEXsHrCgCsxVhb (opus, Foreman D c3) | RUNNING | 01/12 02:14Z
+E2-PREG-TAPS-2 (fix RV-E2-40: hidden Nặng = found-card Báo tin road + gtNang bạc; gt3 mirror her+NPC; kfirst → KIT REQUEST to B) | review/e2-preg-taps (base rv 0ba15d46) | session_01DgYSWoJcE39UXaAiE5HPYk (opus, Foreman E2 c5) | RUNNING | 01/12 02:31Z
