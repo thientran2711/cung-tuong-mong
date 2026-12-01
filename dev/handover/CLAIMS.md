@@ -1130,9 +1130,9 @@ E2-N16-U2-FIX (fix RV-E2-48 FAIL N16 unit 2, 7 items) | review/e2-n16-cards-u2 (
 RV-E2-52 (re-reviewer W10 review/ev-decline-2 aacac0f6 r2) | reports/ev-decline-2-rv-e2.md | session_01DgYSWpnbFfEvDtVM15EMc8 (opus, Foreman E2 c6) | RUNNING | 01/12 05:39Z
 RV-D-17 (opus delta reviewer review/d-chain-r2 5c501874 vs RV-D-12) | reports/d-chain-r2-rv17.md | session_01964izDZfZ2aNXxc15Vk5kT (opus, Foreman D c4) | RUNNING | 01/12 05:56Z
 RV-D-18 (opus reviewer review/ev-face-num-b 88db360c, one landing unit, delta vs RV-D-16) | reports/ev-face-num-b-rv18.md | session_01964izBtzLtwQxxK6ewJka9 (opus, Foreman D c4) | RUNNING | 01/12 06:11Z
-EV-FACE-NUM-4 (fix RV-D-18 soft-lock: Lui hands greyed story card back; restack LIVE 0a9925ca) | review/ev-face-num-b (88db360c) | session_01964izDfw5qoSGYhs5SoUnX (opus, Foreman D c4) | RUNNING | 01/12 06:40Z
 B-KIT-ROWS-12 (B kit keeper r13: LOOK GATE flip MOVE whole group) | review/lb1-7-union+, review/kit-flip-move | session_01N1tNP2d8cQHzEkwPNfTBRq (opus, FOREMAN B c4) | RUNNING | 01/12 06:45Z
 B-KIT-HINT (K-HINT-CUT show all pieces + K-TON-REL, keeper OK by B-KIT-ROWS-12) | review/kit-hint-all, review/kit-ton-rel | session_01N1tNP2yZweNTuavfvgcXMF (opus, FOREMAN B c4) | RUNNING | 01/12 06:45Z
 B-QC-2 (B quickcheck runner; job 0 review/qc-fetch-depth whole --deepen family) | review/qc-fetch-depth | session_01N1tNP3Akt2AHg7RWJR2h8J (sonnet, FOREMAN B c4) | RUNNING | 01/12 06:53Z
 RV-E2-53 (re-reviewer N16 unit 2 review/e2-n16-cards-u2 0755d60e r3) | reports/e2-n16-cards-u2-rv-e2.md | session_01DgYSWoU9T6a2hSgbCQrUq6 (opus, Foreman E2 c6) | RUNNING | 01/12 07:10Z
 D-FOCUS-GM (law-3: ONE-door focus plaque shows «Được không · Mất không»; read Được/Mất from picked member; on LIVE too) | review/d-focus-gm (from d-chain-r2 5c501874) | session_01964izFBkV5hJzdV5WhcVCa (opus, Foreman D c4) | RUNNING | 01/12 07:16Z
+EV-FACE-NUM-4 (fix RV-D-18 soft-lock: Lui hands greyed story card back; restack LIVE 0a9925ca) | review/ev-face-num-b 6322ab56 (88db360c + F1 hand-back + LIVE 0a9925ca) | session_01964izDfw5qoSGYhs5SoUnX (opus, Foreman D c4) | SSK (ready for review) | 01/12 07:55Z

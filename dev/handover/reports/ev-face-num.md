@@ -118,3 +118,33 @@ K-TON-REL (new, dev/kit/KIT_REQUESTS.md); still open from before: K-HINT-CUT, K-
 2. OPEN: Bắt mạch door rows (act-audit reader), jkc kcO cost-only events, ev3 «>3 choices» FAIL lines in this scan come from EV-CHOICE3's bạc-twin fold (not this unit).
 3. Tools: PROBE_K=<stat> (stack of every write of that stat during a face tap), PROBE=2 (option j67 / x / fx / dilLine), SHOT=1 SHOT_SET=k=v.
 ctx ~58 % (finish: push + report)
+
+# EV-FACE-NUM-4 (fixer, session_01964izDfw5qoSGYhs5SoUnX) — review/ev-face-num-b 6322ab56 (88db360c + RV-D-18 F1 fix + LIVE 0a9925ca merged)
+PRIORITY #1 CHECK: OD law 3 + law 6 + law 11 | main 0a9925ca (LIVE, D bundle-5b) | review/ev-face-num-b 88db360c (RV-D-18 FAIL 1, reports/ev-face-num-b-rv18.md) | reused: jnolock «Lui» net (kitCancelIx / closeModal path), j3 optWeak gate, stat-gate.js / suc-gate.js shape, ilback-tap.js life setup, RV-D-18's ARC67 road-0 walk | claims EV-FACE-NUM-3 archived, this row.
+KIT CHECK: no kit part added or changed; the «Lui» leave is the existing kit ✕ (KIT_CLOSE_W) + kitNotice «Lúc này không còn việc để chọn — Đóng thẻ này; khi đủ điều kiện, việc sẽ mở lại» (now true for story steps). kit-std REPORT_ONLY Fold + iPad: branch 16 (X06 12, X08 4) = LIVE 0a9925ca 16 (same rules).
+
+## F1 fix (FOREMAN D decision: keep the gate, «Lui» hands a waiting card back)
+- ONE rule at the ONE close path (dev/build/jnolock.js): `kitNlBack(m)` — when a card leaves Q with no road taken (closeModal: «Lui», ✕, Esc, tap-out; and the co-op host's `i:-1`, jcoopthin pick), its engine's hand-back `NL_BACK[pid](pp)` runs. A co-op guest's mirror card (m.thin) is skipped (the host hands back).
+- j67 (`NL_BACK.j67`): clears `A.cur`, keeps `A.nb` = that beat (step / hist / Lợi thế unchanged). Covers the whole family that shares A.cur: main story, phụ tuyến (S.st.X), rd road chapters incl. the DLGS rd cards, j96 / j97 rare / jroad RDHP / jstory pledge wrappers. Then storyActs67 deals «Mệnh truyện» again (a servant: a67Month fires it), and the chapter deadline (a67Month, `!A.cur`) can close the chapter as before.
+- jkc3 (`NL_BACK.kc3`, home chapters): frees A.cur (kc3Fire already re-picked; now explicit).
+- Family scan (static, part S of the test): every PEND validator that refuses a card unless a marker equals a pp field = **j67, kc3** → both have a hand-back. Other card families (j68 / j7c / vase / tuyen / doors / dialogs) keep no waiting marker: «Lui» skips that one scene and the game moves on (RV-D-18 N2, unchanged; a door re-opens from Hành sự).
+- Restack: merged LIVE 0a9925ca; the j3.js conflict resolved keeping both (optWeak helpers + LIVE's showModal head with `ev3Fold(m)`). **Fold check** (RV-D-18 handover 2): `ev3Can` (jev3) did not know the new cost gate, so a folded bạc-twin button could show a variant greyed by Danh while its twin was payable → `ev3Can` now treats `optWeak(c)` as not payable; the fold shows the payable twin (test part F).
+
+## Test dev/test/nl-back.js (new) — before / after
+| check | 88db360c (MUT=1) | branch 6322ab56 (LIVE merged) |
+|---|---|---|
+| S static: waiting families with a hand-back | (source of branch) | j67 + kc3, missing 0 |
+| P pt_hai_10 s2 at Tâm cơ / Sủng / Danh 0, real mouse tap on «Lui» | A.cur s2 stays, no «Mệnh truyện», deadline never closes — **FAIL 4** | A.cur null, A.nb s2, «Mệnh truyện: Không có nhật ký» dealt again, the beat returns with 3 roads open once she holds enough, deadline closes the chapter «(bỏ dở)» — PASS |
+| R robot, all 8 gated stats 0, every ARC67 arc (road-0 walk), each dead beat closed by a click on the drawn «Lui» | 1371 dead / 3239 beats, **frozen 1371** (rd openers 223 frozen) | 1376 dead / 3263 beats (740 arcs), **frozen 0** (rd 224 / 0) |
+| F bạc-twin fold, bạc road greyed by Danh 0 | — | shows «…, không dùng bạc» |
+(Dead counts are higher than RV-D-18's 492 because Sức is zeroed too; the walk is random per run. R err 3 = exceptions inside 3 road-0 option side effects of the walk, not in the close path; 0 page errors.)
+
+## Gates (offline build, CTM_IMG_BASE="", CDN 403 → pictures stubbed)
+- stat-gate PASS 49/49 · suc-gate PASS · one-core-guard PASS · oldsave-r1 (LIVE 0a9925ca → branch, 755x1000 / 1180x820 / 1366x1024) RESULT 16/16 · kit-std 16 = LIVE 16 · 0 file deletions vs LIVE and vs 88db360c · 0 page errors.
+- Real taps + look 3×, Fold 755x1000 and iPad 1180x820 (scratch /home/user/wt/efn4-shots, not in git / CDN): (1) pt_hai_10 «Kiểm cống · Hồi 2» three roads greyed (Tốn Tâm cơ 1 / Sủng 2 / Danh 3), only ✕ + «Lúc này không còn việc để chọn»; (2) after ✕ the board is free (Hành sự list); (3) the same hồi back with its three roads open after the stats return. Card pictures blank (CDN stub).
+- index.html / sw.js / assets.json NOT committed (offline build) → rebuild on landing. quickcheck not run (needs the CDN index, same as RV-D-18).
+- Flake note: in one of 4 runs the first `vis()` wait did not get the card on screen on the 88db360c build (life-start overlay timing); re-run passed the draw.
+
+## HANDOVER
+Nothing open from F1. Still open from RV-D-18 notes: N1 (kitParse «Kèm» after first failure piece → KIT REQUEST B), N3 (K-NAMED-REL-MARK), N4 (K-MARK-NBSP / KCARD), N5 (Tai mắt door Bại summary, D-CHAIN), N6 (Sức cost to exactly 0 → BAL.nolock.keep.suc floor, FOREMAN D).
+ctx ~45 %
