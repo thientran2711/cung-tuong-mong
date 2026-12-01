@@ -135,7 +135,7 @@ let fail=0,pass=0;const ROWS=[];const ok=(c,m)=>{if(c)pass++;else fail++;if(!c||
       mark sign / band = the real Δ (kitMk, BAL.mark.cut), no stat moved that the face does not name. */
    if(process.env.FACE&&o.n){o.face=[];for(let i=0;i<o.n;i++)for(const want of [1,0]){let c2;try{c2=await cast()}catch(e){c2={err:"page error"}}if(c2.err){o.face.push({i,want,err:c2.err});continue}
      const r=await g.evaluate(([i,want])=>{if(!Q[0]&&window.__ev3m)Q.unshift(window.__ev3m);const m=Q[0];if(!m||!Array.isArray(m.opts))return{err:"no card"};
-      S.bac=Math.max(S.bac||0,5000);try{S.suc=Math.round(sucCap(S)*0.6)}catch(e){S.suc=60}try{showModal()}catch(e){}
+      S.bac=Math.max(S.bac||0,5000);try{S.suc=Math.round(sucCap(S)*0.6)}catch(e){S.suc=60}/* EV-FACE-NUM-2: standings off the floor (a new game holds Sủng 0: a «Tốn Sủng 4» there takes 0 and read as ton-paid + a phantom «missing» gain) */for(const k of ["sung","danh","duc"])S[k]=Math.max(+S[k]||0,30);try{showModal()}catch(e){}
       /* the button the modal maps to option i (j6: data-m = the option index; the kit may draw them in another order) */const bi=[...document.querySelectorAll('#modal button[data-m]')].find(b=>+b.dataset.m===i&&b.offsetParent);if(!bi)return{err:"no button data-m="+i};
       const rows=[...bi.querySelectorAll('.kr')].map(r=>{const k=(r.className.match(/\bkr-([a-z0-9]+)/)||[])[1]||"";const l=r.querySelector('.krl');const t=r.textContent.replace(/\s+/g," ").trim();const lt=l?l.textContent.trim():"";return{k,t:lt&&t.startsWith(lt)?t.slice(lt.length).trim():t}}).filter(r=>r.k!=="hint");
       const rolled=rows.some(r=>r.k==="thanh"||r.k==="bai");if(!rolled&&!want)return{skip:1};
@@ -183,7 +183,8 @@ let fail=0,pass=0;const ROWS=[];const ok=(c,m)=>{if(c)pass++;else fail++;if(!c||
       if(/\d/.test(v)){F.push({c:"raw-out",id:r.id,i:t.i,row:x.k,p});continue}if(use(x))for(const kk of ks)M[kk]=v.replace(/-/g,"−")}}
     const tag={id:r.id,i:t.i,n:t.n,side,lv:t.lv};
     for(const k of Object.keys(t.ton||{}))if(!M[k]&&(t.d[k]||0)!==-t.ton[k])F.push(Object.assign({c:"ton-paid",k,ton:t.ton[k],d:t.d[k]||0},tag));
-    for(const k in (t.exp||{})){const e=t.exp[k],f=M[k];if(!f)F.push(Object.assign({c:"missing",k,d:t.d[k],exp:e},tag));else if(f[0]!==e[0])F.push(Object.assign({c:"sign",k,face:f,exp:e,d:t.d[k]},tag));else if(f!==e)F.push(Object.assign({c:"band",k,face:f,exp:e,d:t.d[k]},tag))}
+    /* EV-FACE-NUM-2 exclusion: Hoàng hậu / Thái hậu thiện cảm (S.hh / S.th) moved by a row that names the person («Nhan Uyển Ninh thiện cảm …», «Bề trên: thiện cảm +») is named on the face (its amount in words = KIT REQUEST K-NAMED-REL-MARK) */const relRow=(t.rows||[]).some(r=>r.k!=="ton"&&/thiện cảm|Hoàng hậu|Thái hậu/.test(r.t));
+    for(const k in (t.exp||{})){const e=t.exp[k],f=M[k];if(!f&&(k==="hh"||k==="th")&&relRow)continue;if(!f)F.push(Object.assign({c:"missing",k,d:t.d[k],exp:e},tag));else if(f[0]!==e[0])F.push(Object.assign({c:"sign",k,face:f,exp:e,d:t.d[k]},tag));else if(f!==e)F.push(Object.assign({c:"band",k,face:f,exp:e,d:t.d[k]},tag))}
     for(const k in M)if(!(t.exp||{})[k]&&!((k==="th"||k==="hh")&&((t.exp||{}).th||(t.exp||{}).hh)))F.push(Object.assign({c:"phantom",k,face:M[k],at:(t.at||{})[k]},tag))}
    fs.writeFileSync(path.join(OUT,`ev-face-num-${dev}.json`),JSON.stringify(F,null,0));const C={};for(const f of F)C[f.c]=(C[f.c]||0)+1;
    console.log(`${dev} FACE taps ${taps} · cards ${ROWS.filter(r=>(r.face||[]).some(t=>!t.err&&!t.skip)).length} · findings ${JSON.stringify(C)}`);

@@ -97,7 +97,7 @@ ev("maidhostage",()=>liveRivals(false).length,()=>{const X=rvWhy("meHarm");retur
 ev("doctorblack",()=>S.doctor,()=>({o:od(BAL.odb.j7.odO_9+S.tamco/3+eyes(S)*4)}),p=>({who:pDoc(),
  t:"Thái y tâm phúc của ngươi lén báo: có kẻ biết ông từng kê nhầm thuốc cho tiên phi, đòi 50 lượng mỗi tháng.",o:[
  {n:"Trả bạc thay ông",fx:{bac:-50}},
- {n:"Diệt kẻ tống tiền",fx:{duc:-6},x:`${word(p.o)} · thành: bịt được miệng kẻ tống tiền · hỏng: bị phạt`,go:()=>{S.schemes++;if(!roll(p.o)){apply({danh:-5});punish("giết người diệt khẩu",2)}}},
+ {n:"Diệt kẻ tống tiền",fx:{duc:-6},x:`${word(p.o)} · thành: bịt được miệng kẻ tống tiền · hỏng: Danh ${balSg(BAL.eff.j7.doctorDanh)}, bị phạt`,go:()=>{S.schemes++;if(!roll(p.o)){apply({danh:BAL.eff.j7.doctorDanh});punish("giết người diệt khẩu",2)}}},
  {n:"Để ông tự lo",fx:{},x:"mất thái y tâm phúc",go:()=>{S.doctor=0}}]}));
 /* omens */
 ev("comet",()=>S.year>=2,()=>{const X=rvWhy("omen");if(!X||!X.tgt)return null;const me=X.tgt===S;return{me,v:me?null:X.tgt.id,a:X.who.id,y:X.why}},p=>{const v=p.me?null:RV(p.v);if(!p.me&&!v)return null;

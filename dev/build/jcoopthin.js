@@ -473,7 +473,7 @@ function gSync(V){if(host()||!TH.dOn()||!V||!V.o||!S)return;
 COOP.on("thinview",gSync);TH.gSync=gSync;
 COOP.on("room",()=>SENT.clear());
 /* her tap on a card: never applied here; the host runs it */
-if(typeof chooseM==="function"){const f=chooseM;chooseM=function(i){const m=Q[0];if(m&&m.thin&&!host()){const c=m.opts&&m.opts[i];if(!c||c.off||c.fx&&c.fx.bac&&S.bac+c.fx.bac<0)return;
+if(typeof chooseM==="function"){const f=chooseM;chooseM=function(i){const m=Q[0];if(m&&m.thin&&!host()){const c=m.opts&&m.opts[i];if(!c||c.off||c.fx&&c.fx.bac&&S.bac+c.fx.bac<0||typeof optWeak==="function"&&optWeak(c))return;
   if(typeof window.kpGate==="function"&&window.kpGate(i))return;/* her "Kiếp này chưa trọn" warning is asked on her phone; the host never asks it */
   Q.shift();SENT.set(m.thin,Date.now());TH.doSend("pick",{card:m.thin,i});showModal();render();return}return f.apply(this,arguments)}}
 if(typeof closeModal==="function"){const f=closeModal;closeModal=function(){const m=Q[0];if(m&&m.thin&&!host()){Q.shift();SENT.set(m.thin,Date.now());TH.doSend("pick",{card:m.thin,i:-1});showModal();render();return}return f.apply(this,arguments)}}

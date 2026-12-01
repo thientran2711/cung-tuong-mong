@@ -24,7 +24,7 @@ const P3C={
   /* 2f3 (OD 17/11 ~17:10Z): her price is paid ONLY on success (w), a refusal costs no bạc (l keeps the other consequences + the sent servant's fear) */
   const pr=nv(s,"bribeCost");if((p.bac||0)<pr)return{n:"Cài tai mắt",t:`Không đủ ${pr} bạc để ngỏ lời với ${tmWho(s)}.`,c:{},o:0,w:{},l:{},lock:1};
   return{n:"Cài tai mắt",t:`Ngỏ lời với ${tmWho(s)}; nhận hay không là ở người ấy.`,c:{},o:tmOdds(p,s),w:{bac:-pr},l:{...X.l},
-   x:`thành: ${s.name} làm tai mắt cho ${p===S?"ngươi":p.name}, tốn ${pr} bạc · bại: không mất bạc; người ấy có thể mách chủ, kẻ đi đưa lời sợ liên lụy`,go:()=>tmTake(p,s),fail:()=>tmNo(p,s)}},
+   x:`thành: ${s.name} làm tai mắt cho ${p===S?"ngươi":p.name}, Bạc ${balSg(-pr)} · bại: không mất bạc, Danh ${balSg(X.l.danh)}; người ấy có thể mách chủ, kẻ đi đưa lời sợ liên lụy`/* EV-FACE-NUM-2 (law 3, OD L2678): the price paid on success is a Bạc piece of the Thành row (was «tốn 30 bạc» → the face read «Bạc +»), and the failure's Danh loss (X.l, applied by the roll) is named on the Bại row */,go:()=>tmTake(p,s),fail:()=>tmNo(p,s)}},
  anthai:p=>{const X=BAL.ag.par3.anthai;const x="tháng này nguy cơ sảy thai giảm một nửa";
   return ((p.arts&&p.arts.y)||0)>=X.self.y?{n:"Tự bào chế thuốc an thai",t:p===S?"Ngươi tự sắc thuốc, không ai nhúng tay được.":"Tự sắc thuốc an thai.",c:{...X.self.c},o:100,w:{},x,go:()=>{p.anthai=1}}
    :{n:"An thai",t:"Nằm nghỉ, uống thuốc an thai.",c:{...X.buy.c},o:100,w:{...X.buy.w},x,go:()=>{p.anthai=1}}},
