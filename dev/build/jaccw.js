@@ -68,7 +68,7 @@ function awSettleGo(a,t,c,paid){const pr=awSettle(a,t,c),o=awSettleO(a,t);if(!pa
 function awShieldGo(a,t,c,P,paid){const B=W().shield;if(!P||(!paid&&awBac(t)<B.bac))return null;if(paid)ap(P.to,{bac:B.bac});else awPay(t,B.bac,P.to);const o=awShieldO(a,t,P);
  if(!roll(o))return `${P.n} nhận lễ của ${awNm(t)} nhưng không ra mặt; vụ tố vẫn tới.`;
  const n=awAll(a,t);awDel(a,t);if(n)evA(a,t,-n);ap(a,{danh:-B.foeDanh});try{oanAdd(a,t,B.oan)}catch(e){}
- return `${P.n} gác vụ tố của ${NM(a)} lại; mọi chứng cứ ${NM(a)} nắm về ${awNm(t)} bị đốt, ${NM(a)} Danh ${balSg(-B.foeDanh)}.`}
+ return lwOf(a,`${P.n} gác vụ tố của ${NM(a)} lại; mọi chứng cứ ${NM(a)} nắm về ${awNm(t)} bị đốt, ${NM(a)} Danh ${balSg(-B.foeDanh)}.`)}
 /* an NPC's answer: the same list, weighted (BAL.accw.npcW) — «cho» = wait for the verdict; «xep» toward HER = an offer she takes or refuses */
 function awNpcPick(a,t,c){const N=W().npcW,P=awPat(a,t),O=[["cho",N.cho]];if(c&&punStep(awX("",t,c),-BAL.charge.conf.down)!==awX("",t,c))O.push(["tu",N.tu]);
  if(c&&awBac(t)>=awSettle(a,t,c))O.push(["xep",N.xep]);if(P&&awBac(t)>=W().shield.bac)O.push(["che",N.che]);
@@ -196,7 +196,7 @@ function awCoreCard(id){const R=(S.accw||{})[id];if(!S||!R||R.k!=="core"||S.dead
    delete S.accw[id];ap(al,{bac:pr});const k=c?awN(al,S,c):0;if(k)evA(al,S,-k,c);log(`${al.name} nhận ${pr} lượng bạc, rút lời tố${k?`, trả lại ${k} chứng cứ`:""}; việc bỏ.`)}});
  if(P&&S.bac>=Sh.bac)O.push({n:`Nặng · Cầu ${P.n} che chở`,fx:{bac:-Sh.bac},p:awShieldO(al,S,P),ton:{bac:-Sh.bac},j67:`tốn: Bạc ${balSg(-Sh.bac)} (lễ dâng ${P.n}) · thành: việc bị gác${al?`, mọi chứng cứ ${al.name} nắm về ngươi bị đốt, Danh nàng ${balSg(-Sh.foeDanh)}`:""} · hỏng: vẫn bị xét`,
   go:()=>{if(!(S.accw||{})[id]){awPay(S,-Sh.bac);return}ap(P.to,{bac:Sh.bac});if(!roll(awShieldO(al,S,P))){log(`${P.n} nhận lễ của ngươi nhưng không ra mặt; việc vẫn tới ngày xét.`);return}
-   delete S.accw[id];let k=0;if(al){k=awAll(al,S);if(k)evA(al,S,-k);ap(al,{danh:-Sh.foeDanh});try{oanAdd(al,S,Sh.oan)}catch(e){}}log(`${P.n} gác việc ấy lại${al?`; mọi chứng cứ ${al.name} nắm về ngươi bị đốt, ${al.name} Danh ${balSg(-Sh.foeDanh)}`:""}.`)}});
+   delete S.accw[id];let k=0;if(al){k=awAll(al,S);if(k)evA(al,S,-k);ap(al,{danh:-Sh.foeDanh});try{oanAdd(al,S,Sh.oan)}catch(e){}}log(`${P.n} gác việc ấy lại${al?lwOf(al,`; mọi chứng cứ ${al.name} nắm về ngươi bị đốt, ${al.name} Danh ${balSg(-Sh.foeDanh)}`):""}.`)}});
  /* rv FAIL 4: a held core with no way out gets one plain acknowledge option (the standard dialog's «Cúi đầu …» kind, as j42 cnvName), never the empty fallback */
  const way=O.length>0;
  if(!O.length)O.push({n:srv?"Cúi đầu chờ ngày ấy":"Cúi đầu chờ ngày xét",fx:{},j67:"được: biết trước ngày ấy, kịp thu xếp việc riêng",go:()=>{}});

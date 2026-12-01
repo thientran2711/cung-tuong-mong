@@ -71,7 +71,7 @@ function realD(keys,f){const b={};keys.forEach(q=>b[q]=S[q]||0);f();return keys.
 const dTxt=L=>L.map(([q,v])=>statTxt(q,v)).join(", ");
 /* an NPC's real change (ap paces her rises like the player's: law 3, the line prints what truly moved) named for HER (NAMES.th / hh read «→ ta»: law 6) */
 function realN(p,o){const b={};for(const q in o)b[q]=p[q]||0;ap(p,o);return Object.keys(o).map(q=>[q,(p[q]||0)-b[q]]).filter(([,v])=>v)}
-const nTxt=(p,L)=>L.map(([q,v])=>statTxt(q,v,q==="th"?`Thái hậu → ${p.name}: thiện cảm`:q==="hh"?`Hoàng hậu → ${p.name}: thiện cảm`:undefined)).join(", ");
+const nTxt=(p,L)=>L.map(([q,v])=>lwOf(p,statTxt(q,v,q==="th"?`Thái hậu → ${p.name}: thiện cảm`:q==="hh"?`Hoàng hậu → ${p.name}: thiện cảm`:undefined))).join(", ");/* E2-LOGSYNC-FAMILY: an NPC's numbers carry the owner marker */
 function tonTxt(t){const c=B().cost[t];return `tốn: ${c.kh} khắc${c.suc?`, Sức -${c.suc}`:""}`}
 function winTxt(k,t){const nx=B().nextNight.includes(k);const g=fxT(B().win[t],1);let s=nx?`thành: Hoàng thượng giữ lại nghe kinh${g?`, ${g}`:""}, đêm sau thị tẩm`:`thành: đêm nay thị tẩm${g?`, ${g}`:""}`;
  if(isRam(k)&&queenP()&&queenP()!==S)s+=`, Hoàng hậu bất mãn (thiện cảm -${B().hh})`;return s}
