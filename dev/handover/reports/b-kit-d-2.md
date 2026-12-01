@@ -92,3 +92,9 @@ Merge notes: job 9 + keeper's review/kit-flip-move-r5 conflict only in KIT.md (k
 Pre-existing, flagged, not mine: kit-hand-mount name cut (3 cards), kit-stage plaque-tap flake, kit-hint-all FAIL 27 on LIVE (B-RV-9).
 Worktrees (this container): /home/user/wt/kith (-u3), /home/user/wt/kft (job 9), /home/user/wt/kft0 (job 10), /home/user/wt/kho (handover). Tests run with file:// URLs (an http server is refused here); force-push refused here → each restack went to a new branch name.
 Successor reads: this report + B-KIT-D HANDOVER; only gate follow-ups remain (relay keeper/QC/RV answers, fix any FAIL).
+
+## FINAL HANDOVER (B-KIT-D-2, ~21:55Z, context ≈ 42 % = roll line; nothing open in code)
+- JOB 1 ★ B-RV-10 PASS: review/kit-hint-winloss-u3 fb990245 → merged on LIVE 98fc3b0d = review/kit-hint-winloss-rv10 35e4b839, LAND READY to LB-1. KIT READY FOR FOREMAN D line updated to -u3 / rv10.
+- JOB 9 r2: review/kit-face-tests-fix-2 **05a46f3b** (fix for B-RV-10 REVIEW 1 FAIL 1: spill() measures in the card's layout box via offsetTop chain — no class toggle, no transition; .khmeas CSS removed; KIT.md rewritten in place; new test dev/test/kit-hand-settle.js: f6ebaf10 FAIL 4 → 05a46f3b PASS = LIVE PASS). Re-run: kit-face-r3 ALL PASS ×2, kit-faces-opts 0/36, kit-hand, badge-hand, kit-pick PASS. Family: jksize .dlg.khmeas only toggles position:sticky (no transition), LIVE's own. NEXT: keeper 14 OK (asked 21:54Z) → B-QC-2/3 qc → RV READY B-RV-10 (session_01N1tNP6x9TtBYkp3XidvtBq).
+- JOB 10: review/kit-spk-face 3f40775a (on LIVE 3edaeb16): keeper OK ✔ → B-QC-3 queued → RV READY B-RV-10 when QC passes. Landing note (keeper): jkstage kitFigLate line conflicts textually with review/kit-flip-move-r5 — keep r5's success callback + my failure callback (already calls kstgReplate guarded).
+- Successor: only gate relays; read this file from «JOB 1 — B-RV-9 REVIEW 5» down.
