@@ -233,7 +233,7 @@ rareReg96();
 function A96f(f){const t=T96();if(!t)return;t.f=t.f||{};t.f[f]=1}
 function A96has(f){const t=T96();return !!(t&&t.f&&t.f[f])}
 /* the option cost may be a function (thuốc giả chết is cheaper for the physician) */
-(function(){const o0=opts67;opts67=function(A,b){const L=o0.apply(this,arguments);if(!A||!/^tm96/.test(A.a))return L;return L.map(o=>typeof o.c==="function"?Object.assign({},o,{c:o.c(A)}):o)}})();
+(function(){const o0=opts67;opts67=function(A,b){const L=o0.apply(this,arguments);if(!A||!/^tm96/.test(A.a))return L;return L.map(o=>typeof o.c==="function"?Object.assign({},o,{c:o.c(A),src67:o.src67||o}):o)}})();
 /* two-way, month by month: his heart follows hers; a man in love reaches out by himself (true news, real evidence) */
 function tm96Month(){const t=T96(),m=man96();if(!t||!m||!m.alive||S.dead||t.endC)return"";let ev="";
  const M=BAL.arc.t96;

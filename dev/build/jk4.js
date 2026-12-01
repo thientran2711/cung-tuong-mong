@@ -465,7 +465,19 @@ window.kitDlgReach=kitDlgReach;window.kitDlgReachOk=kitDlgReachOk;
 /* installed last (after the jksize live-frame wrapper, setTimeout 5): the outermost showModal pass — clean start, then check once laid out */
 setTimeout(()=>{if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){try{const d=document.querySelector("#modal .dlg");if(d){d.__kdr=null;d.__kdmv=0;if(d.classList.contains("kdreach")||d.classList.contains("kdreach2"))d.classList.remove("kdreach","kdreach2")}}catch(e){}
  const r=s0.apply(this,arguments);try{requestAnimationFrame(()=>requestAnimationFrame(kitDlgReach));kdrLater(450)}catch(e){}return r};window.showModal=showModal;
- setInterval(()=>{try{const M=document.getElementById("modal");if(M&&!M.hidden&&!KDR_T)kitDlgReach()}catch(e){}},1500)},40);
+ setInterval(()=>{try{const M=document.getElementById("modal");if(M&&!M.hidden&&kdrGhost(M))return;if(M&&!M.hidden&&!KDR_T)kitDlgReach()}catch(e){}},1500)},40);
+/* F-KHOST3 GHOST: an open dialog that shows a card no longer first in the queue (jksize kszShownGhost: same painted body, Q[0] changed / empty) for
+   BAL.kitReach.ghostMs is repainted through the full showModal chain: the queue's real first card (or nothing). Its gates still hold / hide it as before. */
+/* F-KHOST3 GHOST ROOT (Foreman F c1): the queue is changed in ~120 places (Q.shift / splice / unshift / Q=[…] / Q.filter), many without a showModal after,
+   and a showModal can be swallowed by an inner hold that does not hide #modal — so the card on screen and Q[0] could disagree. ONE place makes them agree AT ONCE:
+   (a) after every render() (the end of every game action / tick) a ghost is repainted through showModal; (b) a tap on a ghost dialog never reaches the
+   option handlers (they act on Q[0], another card): it is swallowed and the queue is repainted. The 1.5 s watch below stays only as the safety net. */
+let KDG_IN=0;function kdrGhostNow(src){if(KDG_IN)return false;try{if(typeof kszShownGhost!=="function"||!kszShownGhost())return false;KDG_IN=1;const k="KIT_GHOST_"+src;window[k]=(window[k]||0)+1;showModal();return true}catch(e){return false}finally{KDG_IN=0}}
+setTimeout(()=>{try{if(typeof render==="function"){const r0=render;render=function(){const r=r0.apply(this,arguments);try{kdrGhostNow("R")}catch(e){}return r};window.render=render}}catch(e){}
+ addEventListener("click",e=>{try{const M=document.getElementById("modal");if(!M||M.hidden||!e.target||!e.target.closest||!e.target.closest("#modal"))return;if(typeof kszShownGhost!=="function"||!kszShownGhost())return;
+  e.stopImmediatePropagation();e.preventDefault();kdrGhostNow("TAP")}catch(x){}},true)},40);
+function kdrGhost(M){try{if(typeof kszShownGhost!=="function"||!kszShownGhost()){M.__kgT=0;return false}const nw=performance.now();if(!M.__kgT){M.__kgT=nw;return false}if(nw-M.__kgT<kitReachBal("ghostMs",2000))return false;
+ M.__kgT=0;window.KIT_GHOST=(window.KIT_GHOST||0)+1;try{console.warn("kitDlgReach: open dialog showed a card no longer first in the queue, repainted (net)")}catch(e){}showModal();return true}catch(e){return false}}
 (function(){const st=document.createElement("style");st.id="kit-dlg-reach";st.textContent=`
 html body #modal#modal#modal#modal#modal .dlg.kpanel.kdreach.kdreach{display:flex!important;flex-direction:column!important;overflow:hidden!important;max-height:calc(100% - 16px)!important;height:auto!important;min-height:0!important;top:auto!important;bottom:auto!important;transform:none!important;translate:none!important;margin-top:auto!important;margin-bottom:auto!important;align-self:center!important}
 html body #modal#modal#modal#modal#modal .dlg.kpanel.kdreach.kdreach .kdrflow,html body #modal#modal#modal#modal#modal .dlg.kpanel.kdreach2.kdreach2 .kdrflow{position:static!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;translate:none!important}
