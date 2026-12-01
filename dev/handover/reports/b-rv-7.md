@@ -121,3 +121,17 @@ KIT CHECK: inside the kit hint writer (KIT_HINT_KNOW, one regex); no new part.
 | shots iPad + Fold, hand-made «Báo tin có thai» option card | — | = LIVE pixel-for-pixel on that card (Tốn 1 khắc · Thành Sủng ++ · kẻ ác biết ta có thai · Bại) |
 Note (not this unit, LIVE identical): on a HAND-MADE option «thành: Sủng +2 · kèm: kẻ ác biết ngươi có thai» the face prints the Kèm piece inside the green Thành row. Could be my harness (keeper lesson r10: hand-made options mislead) → ticket to keeper: check on a real pregAnnRoad card whether a Kèm downside ever shows green in Thành (law 3: a downside never reads as a gain).
 ### VERDICT: PASS (unit) — LAND READY when B-QC's quickcheck is green.
+
+## REVIEW 13 — review/kit-named-rel 88bb5afc (keeper B-KIT-ROWS-11, K-NAMED-REL-MARK jk2b; FOREMAN D RV-D-13)
+### VERDICT: FAIL 1 (law 11 / priority rule #1 — collision, not the logic) → keeper
+1. It collides with KIT READY review/kit-flip-back-words 3e0afdcc (K-REL-TOK, same keeper line): SAME test file name dev/test/kit-named-rel.js holding a different test, and both rewrite the same kitNamedW line / KIT_NAMED_ST area of jk2b for the same family (amounts in named / relation clauses → marks; the sign of her liking). Make ONE unit on LIVE: both jk2b fixes unioned, one test file covering both (flip A/B/C/D + 8 kinds × 6 forms × lv 0–2 + sign), then one KIT READY sha; flip-back-words-rv7 is retired by it.
+
+## REVIEW 14 — review/kit-label-net fa96c91b (keeper B-KIT-ROWS-11, K-LABEL-NET jstatfx; FOREMAN D EV-POP-CLAMP; on LIVE 482f9c25)
+KIT CHECK: inside the kit stat-fx part (kitStatFx KSF); no new part.
+| check | result |
+|---|---|
+| build reproducible | yes |
+| kit-label-net (7 top-bar stats × 3 step pairs + keep cases) | PASS 51 · MUTATE=1 FAIL 21 of 51 |
+| stat-fx.js (file:// — it wants http; serving was not allowed on my box) | LIVE FAIL 4 devices / branch FAIL 3 → no regression, harness-limited; qc will cover |
+Laws: 3 (the result card's net label never doubles a change already flown: −12 reads −12, not −24) · 11 (every top-bar stat, card + apply paths).
+### VERDICT: PASS (unit) — LAND READY when B-QC's quickcheck is green.
