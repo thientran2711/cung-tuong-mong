@@ -175,13 +175,13 @@ function sgRuleObj(o,k){const dsc=o&&Object.getOwnPropertyDescriptor(o,k);if(!ds
 function sgOf(p,v,lbl){return p===S?sgStat(v,lbl):statTxt("sung",p?sgReal(v,p):v,lbl)}/* SUNG-MARK: someone else's rise = the pace ap runs on her (law 1) */
 function sgRange(a,b,lbl){const x=sgReal(a),y=sgReal(b),sv=z=>`${z>0?"+":z<0?"-":""}${Math.abs(z)}`;if(x===y)return sgStat(a,lbl);return `${lbl||NAMES.sung}${x!==a||y!==b?SG_NB:" "}${sv(x)} đến ${sv(y)}`}
 function fmt(o){return Object.entries(o||{}).filter(([k,v])=>NAMES[k]&&v).map(([k,v])=>{/* stat-pace: a rise shows what it REALLY adds now (jstatpace spSee) */const pv=typeof spSee==="function"&&SP_K[k]&&(v>0||SP_SIGN[k]);if(pv&&k!=="sung")v=spSee(k,v);let t=k==="sung"?sgStat(v):statTxt(k,v);/* SUNG-MARK: sgStat = sg + the stat pace (one printer) */if(k==="sung")v=sgReal(v);return `<span class="${kGood(k,v)?"g":"r"}">${t}</span>`}).join(" · ")}
-function apply(o){const pops=[];
-  for(const k in o){let v=o[k];if(!v)continue;
+function apply(o){const pops=[];/* LAW 3 after the tap (EV-POP-CLAMP): the label that flies is the REAL change after every clamp below (0..100, sucCap, Bạc ≥ 0), read from the value before */const b0={};const at=k=>k==="maid"?(S.maid?S.maid.loyal:0):(S[k]||0);
+  for(const k in o){let v=o[k];if(!v)continue;if(!(k in b0))b0[k]=at(k);
     if(k==="maid"){S.maid.loyal=cl(S.maid.loyal+v,0,100);pops.push([k,v]);continue}
     if(k==="sung")v=sg(v);if(typeof spG==="function"&&SP_K[k]){v=spG(k,S,S[k],v,spRk(S));if(!v)continue}/* stat-pace: the one rise rule (jstatpace) */S[k]=(S[k]||0)+v;if(NAMES[k])pops.push([k,v])}
   for(const k of ["sung","danh","suc","sac","tai","tamco","duc"])S[k]=cl(S[k],0,100);S.suc=Math.min(S.suc,sucCap(S));
   S.th=cl(S.th,-100,100);S.hh=cl(S.hh,-100,100);S.bac=Math.max(0,S.bac);/* 2f2: mat = the real list (jagknow tmInstall), no clamp */
-  if(!quiet)pops.forEach(([k,v],i)=>popNum(k,v,i))}
+  if(!quiet)pops.map(([k])=>[k,at(k)-b0[k]]).filter(([k,d])=>d).forEach(([k,d],i)=>popNum(k,d,i))}
 /* fix-kframe-heir (LAW 11, robot10 «Danh 101»): a direct write to a person's 0..100 stat outside apply / ap goes through the SAME clamp they use
    (0..100, Sức also under sucCap; Thân / Hận −100..100); returns the value really set. dev/test/scan-stat-clamp.py lists every write. */
 function statSet(p,k,v){if(["sung","danh","suc","sac","tai","tamco","duc","ghen","an"].includes(k))v=cl(v,0,100);else if(k==="th"||k==="hh")v=cl(v,-100,100);p[k]=v;if(k==="suc"&&typeof sucCap==="function")p.suc=Math.min(p.suc,sucCap(p));return p[k]}
