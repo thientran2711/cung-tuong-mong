@@ -178,6 +178,9 @@ const ECON_WIN=["bribe","block","xinhh","thathu"];const ECON_WIN_FAIL="không m�
 function econPayWin(a,k,t,base){const pr=(typeof econSchemePrice==="function"?econSchemePrice(k,a,t):0)||base||0;if(pr>0)ap(a,{bac:-Math.min(pr,Math.max(0,a.bac||0))});if(a)a.__won=1;return pr}
 /* actBac: the bạc an act really charges actor a against target t (a scheme priced by target: econSchemePrice; else its BAL.actBac cost) — the lock words print it (review/one-core-jkc-2) */
 function actBac(k,a,t){const A0=ACT[k];if(!A0)return 0;if(A0.__c0)return econSchemePrice(k,a,t);return A0.c&&A0.c.bac<0?-A0.c.bac:0}
+/* actCAt: the Tốn object of act k for actor a against target t — ACT[k].c read with ITS pair priced (the same econSchemePrice the tap pays; law 3 + 4).
+   ACT[k].c.bac alone reads ECON_AT = the pair of the LAST ok() call (an NPC turn, another card): every face that prints an act's Tốn reads this (EV-FACE-RESCAN-4) */
+function actCAt(k,a,t){const A0=ACT[k];if(!A0||!A0.c)return {};const sv=ECON_AT;ECON_AT=[a,t];try{return Object.assign({},A0.c)}finally{ECON_AT=sv}}
 function econSchemePrice(k,a,t){const A0=ACT[k];const base=A0&&A0.__c0&&A0.__c0.bac<0?-A0.__c0.bac:0;return Math.round(base*econSchemeMul(a,t))}
 (function(){for(const k in ACT){const A0=ACT[k];if(!A0||!A0.c||!(A0.c.bac<0)||ECON_FREE.includes(k))continue;const c0=Object.assign({},A0.c);A0.__c0=c0;
   const c={};for(const x in c0)if(x!=="bac")c[x]=c0[x];Object.defineProperty(c,"bac",{enumerable:true,get(){const [a,t]=ECON_AT;return a&&t?-econSchemePrice(k,a,t):c0.bac}});A0.c=c;
@@ -212,4 +215,4 @@ try{for(const [k,g] of [["spyk","Hại nhỏ"],["bribel","Hại nặng"],["block
  J78VERB.spyk="tự dò la {t}";J78VERB.bribel="sai cung nữ lấy lòng người của {t}";J78VERB.blockf="nhờ người rút thẻ bài của {t}"}catch(e){}
 /* watched more at high rank */
 (function(){const c0=caught;caught=function(a,t,ps,desc){const r=c0.apply(this,arguments);try{if(r&&a&&rkOf(a)>=BAL.watchRank){const n=rkOf(a)-BAL.watchRank+1;ap(a,{danh:-n});return r+`Phẩm cao, nhiều mắt nhìn: Danh -${n}. `}}catch(e){}return r}})();
-window.econSchemePrice=econSchemePrice;window.econSchemeMul=econSchemeMul;
+window.econSchemePrice=econSchemePrice;window.actCAt=actCAt;window.econSchemeMul=econSchemeMul;
