@@ -109,9 +109,9 @@ function hgOwnWrap(m,v,kh){if(!m||!v)return false;if(!hgReg(v,m,"own")){hgDrop(m
   if(must&&m.opts.some(hgDecOpt)){const keep=m.opts.filter(o=>!hgDecOpt(o));
    if(keep.some(hgOpen)){m.opts=keep;m.h=String(m.h||"")+`<p>Không thể từ chối: ${must}.</p>`;try{const M=$("modal");if(M&&!M.hidden&&M.__m===m)setTimeout(()=>{try{if(Q[0]===m)showModal()}catch(e){}},0)}catch(e){}}
    else{const R=(hgB().must&&hgB().must.rude)||{danh:0};for(const o of m.opts)if(hgDecOpt(o)){o.fx=Object.assign({},o.fx||{},{danh:((o.fx&&o.fx.danh)||0)-R.danh});o.x=`${o.x?o.x+" · ":""}kèm: bất kính (${must}), Danh -${R.danh}`}}}
-  for(const o of m.opts){const g=o.go,dec=hgDecOpt(o);o.go=function(){m.__hgAns=1;hgVcDone(v,m);const r=run(g,this,arguments);try{if(!dn[v.id]){dn[v.id]=1;hgOwnDone(v,dec?"out":"in",k0)}}catch(e){console.error("jhguest own",e)}return r}}}
+  for(const o of m.opts){const g=o.go,dec=hgDecOpt(o);o.go=function(){m.__hgAns=1;hgVcDone(v,m);const r=run(g,this,arguments);try{if(!dn[v.id]&&m.__hgKey===hgZ().key/* r5: a card carried into the next buổi does not seat her there */){dn[v.id]=1;hgOwnDone(v,dec?"out":"in",k0)}}catch(e){console.error("jhguest own",e)}return r}}}
  /* r4: closed without an answer (the kit ✕ / a card with no options): she came and was told of — received, never a second card for the same visit */
- const c=m.onClose;m.onClose=function(){m.__hgAns=1;hgVcDone(v,m);const r=run(c,this,arguments);try{if(!dn[v.id]){dn[v.id]=1;hgOwnDone(v,"in",k0)}}catch(e){console.error("jhguest own",e)}return r};return true}
+ const c=m.onClose;m.onClose=function(){m.__hgAns=1;hgVcDone(v,m);const r=run(c,this,arguments);try{if(!dn[v.id]&&m.__hgKey===hgZ().key){dn[v.id]=1;hgOwnDone(v,"in",k0)}}catch(e){console.error("jhguest own",e)}return r};return true}
 /* her answer on her own card: gone, or received (the talk took this khắc → she takes her leave now, unless her own reason keeps her) */
 function hgOwnDone(v,how,kh){const z=hgZ();if(z.own)delete z.own[v.id];const now=j95kh();
  if(how==="out"){z.st[v.id]="out";hgLeave(v,now,"không được tiếp, quay về");try{log(`${v.name} quay về cung mình.`)}catch(e){}}
@@ -148,7 +148,7 @@ function hgDrop(m){if(!m)return;m.__hgDrop=1;try{let i;while((i=Q.indexOf(m))>=0
  try{if(typeof EVCW!=="undefined"&&Array.isArray(EVCW)){const i=EVCW.findIndex(x=>x&&x.m===m);if(i>=0)EVCW.splice(i,1)}}catch(e){}
  HG.stat.drop++;try{const M=$("modal");if(M&&!M.hidden&&M.__m===m)setTimeout(()=>{try{showModal()}catch(e){}},0)}catch(e){}}
 function hgReg(v,m,k){const vc=hgVc(),cm=hgCm(),e=vc[v.id],cur=cm[v.id];
- if(!e){vc[v.id]={k,seen:0};cm[v.id]=m;if(m.__hgKey==null)m.__hgKey=hgZ().key;return true}
+ if(!e){vc[v.id]={k,seen:0};cm[v.id]=m;m.__hgKey=hgZ().key/* claimed for THIS buổi */;return true}
  if(cur===m)return true;
  if(!cur&&!e.done&&!e.gone&&e.k===k){cm[v.id]=m;return true}/* the page was reloaded: the card came back from the save */
  if(k==="own"&&e.k==="hg"&&!e.seen&&!e.done&&!(cur&&cur.__hgAns)){if(cur)hgDrop(cur);vc[v.id]={k,seen:0};cm[v.id]=m;HG.stat.swap++;return true}

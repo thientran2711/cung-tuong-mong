@@ -44,7 +44,7 @@ const DEVS=(DV&&DV!=='both')?[DV]:['fold','ipad'];
     j95sync();showModal();await __tap();j95sync();showModal();await __tap();return{v:v.name,n:__n(),l:__list(),x:'st '+(S.hg&&S.hg.st[v.id])}},n);
    await run('C2 hg card of buổi N drawn in buổi N+1 before she comes again',async n=>{const v=__fresh(n);__home(v);j95sync();if(!Q.some(m=>m&&m.__hg===v.id))return{v:v.name,n:-1,l:'no hg card made'};
     const b0=S.buoi||0;S.buoi=(b0+1)%4;used=0;try{placeWhere()}catch(e){}const R=S.roster;R.P['v'+v.id][0]=[palaceOf(v),'rest',null,'ở cung mình'];for(let q=1;q<4;q++)R.P['v'+v.id][q]=['home','visit','me','sang thăm cung ngươi'];
-    j95sync();showModal();await __tap();used=1;j95sync();showModal();await __tap();j95sync();showModal();await __tap();return{v:v.name,n:__n(),l:__list()}},n);
+    j95sync();showModal();await __tap();used=1;j95sync();for(let k=0;k<8&&Q.length;k++){showModal();await __tap();j95sync()}return{v:v.name,n:__n(),l:__list()}},n);
    await run('C hg card carried into the next buổi',async n=>{const v=__fresh(n);__home(v);j95sync();const hg=Q.find(m=>m&&m.__hg===v.id);
     if(!hg)return{v:v.name,n:-1,l:'no hg card made'};const b0=S.buoi||0;S.buoi=(b0+1)%4;used=0;try{placeWhere()}catch(e){}try{j95sync()}catch(e){}__home(v);j95sync();
     showModal();await __tap();j95sync();showModal();await __tap();j95sync();showModal();return{v:v.name,n:__n(),l:__list()}},n);
