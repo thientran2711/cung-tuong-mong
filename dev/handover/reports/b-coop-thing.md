@@ -334,3 +334,51 @@ OPEN 1 (B-RV-9 REVIEW 4 FAIL item 1, Foreman: invisible-but-blocking layer = GAM
 OPEN 2 (REVIEW 4 item 2): G3 «host's own person unchanged by her week end» FAIL 2/8 on B-RV-9 box: emoSeen s1/s20 7→8 and where[902] "tn"→"r3". Seat-6 reading: emoSeen[k]=wk() is written by emoSee() on every render (jemo 153) and rtSkipBook (jroute 229); the probe's S.tuan=2 bumps wk 7→8, baseline taken before any render ⇒ likely baseline timing, BUT prove it: write trap on his S.emoSeen / where inside her context (COOPW.ctx) in coop-thin-g G3 probe, add the row, fix the family.
 Then: merge LIVE e3831aa9 (built-only so far: assemble = LIVE list + jbalpr after jbal; assets.json = LIVE's — never commit a locally rebuilt assets.json), rerun all gates (/tmp/claude-0/sp/gates.sh pattern: scan, one-core-guard, worker npm, presence, coop-thin-g WEEKS=4 13 0/1, coop-week-wait ±COOP_SWAP, qwait-copy, coop-e2e COOP_B_BANHOA=1 COOP_B_ORIGIN=tt), RV READY to B-RV-9 with the 10-run table. Do not reopen 95-next-dead. BANHOA S.fidUsed split is on LIVE too (not ours).
 Local: cd coop/worker && npx wrangler dev --local --port 8787 --ip 127.0.0.1; python3 dev/build/assemble.py before tests (coop-serve reads dev/index.html).
+
+## SEAT 7 (B-COOP-THING-7, session_01N1tNP31n8gpiijsCJtRArv, depth 7, START_CTX ~2 %) — 12/01/2026
+PRIORITY #1 CHECK: seat-6 handover + B-RV-9 REVIEW 4 (5716cce6) | origin/main LIVE e3831aa9 | reused review/coop-thin-g-relive-r1 48dc9188 → **review/coop-thin-g-relive-r2 @ b97c1b3e** (pushed) | claims: B-COOP-THING seat row. KIT CHECK: reuses kitScene (KIT §93) — behaviour fix inside the kit part, no new frame/chip/row; kit-std-scan Fold+iPad X01–X12 = 0.
+Commits: dee17cca (KSCN-OWNER fix + scan + bot 0c + diagnostics + G3 trap) · 9d2c9c63 (merge LIVE e3831aa9; index.html/sw.js rebuilt; assets.json = LIVE, no source conflict) · b97c1b3e (G3 probe baseline).
+
+### ITEM 1 — thin-G week-step stall: ROOT CAUSE + FAMILY FIX (KSCN-OWNER)
+Hunt: 3–7 parallel coop-week-wait / coop-thin-g with a scene-owner trace (dev/test/lib/scn-trace.js, diagnostics only: who opened/closed each kitScene layer + SELX_SC + every .kmend and what covers it).
+ROOT: ONE kit scene layer (jkitsel kitScene). kitScene.open() closes the open scene to take its place but NEVER told that scene's owner; and a scene's own Sc.close() closed WHATEVER scene was open (kitScene.close acts on kitScene.cur). So when a card's side-line dialogue scene (jdlgs, opened from showModal / reshowQ), the gift ring (kriGiftOpen) or any other scene took the layer:
+ - jselxsc (selection days): its build waited for ever on a dialogue of a removed layer → SELX_SC stuck, #modal kept inline visibility:hidden → the «Dưỡng Tú viện» / «Điện tuyển» card held the room step, invisible (seat-6 shape a; my catch s0_d host Q «Điện tuyển», #modal vis hidden);
+ - jsrvsp (servant rise): same (SRVSP.on stuck, #modal inline hidden);
+ - jkring (vòng người): CUR + body.kring-on kept → its #modal.kring-held card invisible for good;
+ - jkring-item (vòng bảo vật): cur kept, #modal.kri-hide kept;
+ - jdlgs: ended only by its F4 polling watchdog; and the selection scene's Sc.close() closed the dialogue scene that replaced it.
+FIX (kit, law 9 + 11): kitScene.open tells the replaced owner (o.onGone, next tick); S0.close closes ITS layer only (kscn-on kept if another scene / a kstg stage is up). All 5 owners pass onGone: jselxsc → selxScStop (+ selxScene returns false when gone, so the result roll-call does not force her own shot over the other scene; the podium + card follow), jsrvsp → ends both waits (SRVSP.gw), jkring → close(true), jkring-item → close(true) WITHOUT answering the card (KRI_DLG cleared: onClose only drops kri-hide), jdlgs → stop + fin at once (watchdog kept as backstop).
+FAMILY SCAN dev/test/scene-owner-scan.js (static + page, Fold): owners with onGone, kit tell + own-close, hider inventory (8 rules that hide the whole #modal, each with its release), U1–U7 replace tests.
+| row | before (48dc9188) | after (b97c1b3e) |
+|---|---|---|
+| kitScene owners passing onGone | 0/5 | 5/5 |
+| kit tells the replaced owner / close() own layer only | FAIL / FAIL | PASS / PASS |
+| U1 owner told on replace · U2 replaced close() leaves the new scene | FAIL · FAIL (closed the new scene) | PASS · PASS |
+| U3 selection scene replaced → ends, #modal not hidden | FAIL (SELX_SC for ever, visibility hidden) | PASS |
+| U4 vòng bảo vật replaced → cur null, kring-on + kri-hide off | FAIL | PASS |
+| U5 vòng người replaced → cur null, kring-on off | FAIL | PASS |
+| U6 side-line scene replaced → ends at once, card follows | FAIL (still playing) | PASS |
+| U7 servant scene replaced → SRVSP.on 0, #modal visible | FAIL | PASS |
+| hider inventory (selx inline, srvsp inline, kri-hide, kring-held, DLGS, kbh-fgain, kbh-inkov, klifewait) | 3/8 released | 8/8 |
+| total | FAIL 10 | SCENE-OWNER PASS |
+Other shapes caught, PLAYER-VISIBLE (bot gaps, not game faults): (i) gift ring «Quà mừng · Tặng cho …» ON SCREEN (kri ring z57 over #modal.kri-hide, ✕ and «Tặng» visible, top element the ring tile) — no bot knew kitRingItem → lib/coop-clear step 0c taps its ✕ (as a player who gives nothing; ✕ = the card's own ✕). (ii) #dawn new-day «Tiếp theo» over a dialogue scene (bot already handles; under 7× load only). Seat-6 shape c («Sứ đoàn vào triều» held in thq) not reproduced in 10 thin-g runs here.
+
+### ITEM 2 — G3 host person emoSeen / where: PROBE, not a leak (proved)
+Write trap in coop-thin-g G3 (setter + Proxy on the host's S.emoSeen and S.where: key, old, new, COOPW.ctx, stack) + row «no write while her context is open». 7 runs: **0 writes with her context open**. The only writer: render → emoSee (jemo: S.emoSeen[k]=wk() on every render of HIS screen) with COOPW.ctx undefined — his own repaint after her run (withSeat close → D.afterRun / rpAsk). The probe's S.tuan=2 (W_KEY) moves wk 7→8 when he stood at tuan 1 → his repaint re-stamps 7→8 = REVIEW 4 «emoSeen s1/s20 7→8» (random = whichever tuan he stood at). G3REPAINT=1 forces that repaint: trap sees it, ctx undefined. where[902] = HIS view of where SHE stands (jcoopworld keepFriendPos / friendPl, her relayed place) — it follows her walk, not his person.
+FIX (test, coop-thin-g): baseline after his own emoSee at the probe's world time (as seat 5 did for mkSync); where['902'] (her pid) left out of «his person»; every other key checked; compare key-order-free (my trap re-adds its keys — one false FAIL came from that, fixed). Rows: G3 per-person sync 0 hits · G3 write trap 0 · G3 host person unchanged · G3 device storage.
+
+### GATES on b97c1b3e (= 9d2c9c63 + test-only G3), local wrangler :8787, 3 parallel
+| gate | result |
+|---|---|
+| scene-owner-scan (new) | PASS (before FAIL 10) |
+| room-clock-scan | 13/13 |
+| one-core-guard | PASS |
+| coop/worker npm test | ALL OK |
+| kit-std-scan REPORT_ONLY (Fold 755x1000 + iPad 1180x820) | X01–X12 all 0 |
+| coop-thin-g WEEKS=4 13 swap0 ×5 + swap1 ×5 | **10/10 at 28/28, 0 stalls** |
+| coop-week-wait SWAP0 ×2 / SWAP1 ×2 | 34/34 ×4 |
+| coop-presence-reload ×2 | 35/35 ×2 |
+| qwait-copy | 7/7 |
+| coop-e2e COOP_B_BANHOA=1 COOP_B_ORIGIN=tt ×4 | 143/143 ×3; 1 run 142/144 (first run, 3 jobs parallel): «buổi 2:3 advanced for both» + its follow-on «week 3 fold advanced» — host night 2:3 nf done/fin, guest sent week 2, both «Chờ hảo hữu…»; screen dump: modal null, scene null, no overlay (NOT the hidden-layer family; night-fight hand-off). Baseline 48dc9188 1 run 143/143. Not reproduced in 3 reruns. |
+NOTE: coop-e2e BANHOA canonical-W split = LIVE family (per brief), not touched. Fold + iPad = every coop test runs Fold host + iPad guest (swap1 = iPad hosts).
+OPEN for reviewer: the one e2e night stall above (1/4 at load) — dump kept at /tmp (session), shape recorded here.
