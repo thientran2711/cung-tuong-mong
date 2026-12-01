@@ -27,8 +27,8 @@
 window.SS_ON=window.SS_ON!==false;
 const SB=()=>BAL.arc.ss;
 window.SSK=window.SSK||{};
-function ssOn(){try{return !!(SB().on&&S&&S.st&&S.st.f14&&S.st.f14.ss&&typeof v267==="function"&&v267()&&!S.dead)}catch(e){return false}}
-window.ssOn=ssOn;
+function spineOn(){try{return !!(SB().on&&S&&S.st&&S.st.f14&&S.st.f14.ss&&typeof v267==="function"&&v267()&&!S.dead)}catch(e){return false}}
+window.spineOn=spineOn;
 function SSt(){return S.st.f14.ss}
 const srvNow=()=>{try{if(S.origin&&S.origin.k==="cnv")return !(S.srv&&S.srv.risen);return typeof isSrv==="function"&&isSrv()}catch(e){return false}};
 /* not yet living in the palace: the home road (jkc), the three selection days (jselxday S.selx2.days) or a selection card still waiting */
@@ -127,7 +127,7 @@ function ssOpen(A){if(!canOpen(A))return false;const b=beatDef67(A,A.nb);if(!b)r
  return true}
 window.ssOpen=ssOpen;
 /* the opening talk (kit dialogue §102.2; speaker = the hồi's own speaker): the matter, the deadline, the ways */
-PEND.ss1=p=>{if(!ssOn())return null;const A=th67(p.t);if(!A||A.a!==p.a||!A.ms||A.ms.b!==p.b||A.done)return null;const b=beatDef67(A,p.b);if(!b)return null;const ms=A.ms;
+PEND.ss1=p=>{if(!spineOn())return null;const A=th67(p.t);if(!A||A.a!==p.a||!A.ms||A.ms.b!==p.b||A.done)return null;const b=beatDef67(A,p.b);if(!b)return null;const ms=A.ms;
  const v=ms.em?RV(ms.vk):null;
  const L=[`<p>${fill67(b.t,A,b.w)}</p>`];
  if(ms.em&&v)L.push(`<p class="past">Cớ sự: ${ms.why}. ${nameOf(v)} ra tay trước: người của Cung Chính ti đang tới lục tẩm cung.</p>`);
@@ -136,12 +136,12 @@ PEND.ss1=p=>{if(!ssOn())return null;const A=th67(p.t);if(!A||A.a!==p.a||!A.ms||A
  return{who:ms.em&&v?pv(v):who67(b.w,A),t:L.join(""),o:[{n:"Nhận việc",fx:{},x:`được: biết việc tháng này và hạn của nó${ms.em?" · kèm: đỡ đòn Minh oan ngay sau đây":""}`,go:()=>{}}]}};
 
 /* ---------- the ways: deeds and states of her daily life ---------- */
-function ssWay(k,why){if(!ssOn())return;const A=msOpen();if(!A)return;const ms=A.ms;if(!ms.w.includes(k)||ms.d[k])return;ms.d[k]=1;
+function ssWay(k,why){if(!spineOn())return;const A=msOpen();if(!A)return;const ms=A.ms;if(!ms.w.includes(k)||ms.d[k])return;ms.d[k]=1;
  let sc=0;if(!ms.sc){ms.sc=1;sc=SB().waySc;A.sc=(A.sc||0)+sc}
  try{const C=SSt().way=SSt().way||{};C[k]=(C[k]||0)+1}catch(e){}
  try{log(`<span class="g">Việc tháng «${fill67(beatDef67(A,ms.b).h||"",A)}»: ${wayT(k)} — thêm cơ may${sc?`, Lợi thế +${sc}`:""}.</span>`)}catch(e){}}
 window.ssWay=ssWay;
-function ssWayCheck(){if(!ssOn())return;const A=msOpen();if(!A)return;const ms=A.ms;
+function ssWayCheck(){if(!spineOn())return;const A=msOpen();if(!A)return;const ms=A.ms;
  try{if(ms.w.includes("sung")&&(S.sung||0)>=SB().sungW)ssWay("sung")}catch(e){}
  try{if(ms.w.includes("thai")&&S.preg&&!S.fake)ssWay("thai")}catch(e){}
  try{if(ms.w.includes("chung")){if((typeof evG==="function"&&(typeof liveRivals==="function"?liveRivals(true):[]).some(x=>evG(S,x)>0))||(S.inv||[]).some(e=>e&&(e.k==="chungcu"||e.k==="hinhnhan")))ssWay("chung")}}catch(e){}
@@ -149,8 +149,8 @@ function ssWayCheck(){if(!ssOn())return;const A=msOpen();if(!A)return;const ms=A
 window.ssWayCheck=ssWayCheck;
 const W=(name,fn)=>{try{const o=window[name];if(typeof o==="function")window[name]=fn(o)}catch(e){console.error("jss hook",name,e)}};
 const RX={trang:/^(Điểm trang|Dưỡng nhan|Chải chuốt)/,do:/^(Dò la|Sai .*dò|Thám thính|Nghe ngóng|Cài tai mắt)/,anle:/^Thỉnh an/,hau:/^(Quét sân|Dâng trà|Theo hầu chủ|Lĩnh đồ|Việc chủ sai|Hầu việc|Hầu chủ)/,giao:/^(Thăm |Trò chuyện|Hầu chuyện|Mời trà)/,nghe:/^(Hiến nghệ|Luyện|Học )/};
-W("runOpt",o=>function(a){const r=o.apply(this,arguments);try{if(r!=null&&a&&ssOn()){const n=String(a.n||"");for(const k in RX)if(RX[k].test(n))ssWay(k);ssWayCheck()}}catch(e){}return r});
-W("runAct",o=>function(a,t,k){const r=o.apply(this,arguments);try{if(ssOn()&&a===S&&t&&t!==S&&r&&!/không ai tin|bị bắt|bị lộ|phát giác|chặn kịp|từ chối|không thành/.test(String(r))){
+W("runOpt",o=>function(a){const r=o.apply(this,arguments);try{if(r!=null&&a&&spineOn()){const n=String(a.n||"");for(const k in RX)if(RX[k].test(n))ssWay(k);ssWayCheck()}}catch(e){}return r});
+W("runAct",o=>function(a,t,k){const r=o.apply(this,arguments);try{if(spineOn()&&a===S&&t&&t!==S&&r&&!/không ai tin|bị bắt|bị lộ|phát giác|chặn kịp|từ chối|không thành/.test(String(r))){
   if(k==="gift")ssWay("qua");else if(k==="spy")ssWay("do");else if(typeof H95!=="undefined"&&H95.has(k))ssWay("muu");else ssWay("giao");ssWayCheck()}}catch(e){}return r});
 W("nightFx",o=>function(){const r=o.apply(this,arguments);try{ssWay("dem");ssWayCheck()}catch(e){}return r});
 W("addArt",o=>function(k,g){const r=o.apply(this,arguments);try{if(g>0)ssWay("nghe")}catch(e){}return r});
@@ -159,16 +159,16 @@ W("goTo",o=>function(k){const p0=S&&S.place;const r=o.apply(this,arguments);try{
 W("srvStaffAct",o=>function(k){const r=o.apply(this,arguments);try{if(r!=null)ssWay("giao")}catch(e){}return r});
 /* the one relation writer (j9 relAdd): her friendly deed to a person of the palace = «qua lại»; a gift's own effect (j8 giftKeepGo) = «tặng quà»;
    a new debt owed to her (j72 q72DebtAdd) = «có người nợ ân» */
-W("relAdd",o=>function(x,y,n){const r=o.apply(this,arguments);try{if(ssOn()&&x===S&&y&&y!==S&&n>0)ssWay("giao")}catch(e){}return r});
-W("giftKeepGo",o=>function(a,rr){const r=o.apply(this,arguments);try{if(ssOn()&&a===S&&rr&&rr!==S)ssWay("qua")}catch(e){}return r});
-W("q72DebtAdd",o=>function(a,n){const r=o.apply(this,arguments);try{if(ssOn()&&n>0)ssWay("an")}catch(e){}return r});
+W("relAdd",o=>function(x,y,n){const r=o.apply(this,arguments);try{if(spineOn()&&x===S&&y&&y!==S&&n>0)ssWay("giao")}catch(e){}return r});
+W("giftKeepGo",o=>function(a,rr){const r=o.apply(this,arguments);try{if(spineOn()&&a===S&&rr&&rr!==S)ssWay("qua")}catch(e){}return r});
+W("q72DebtAdd",o=>function(a,n){const r=o.apply(this,arguments);try{if(spineOn()&&n>0)ssWay("an")}catch(e){}return r});
 W("lxSit",o=>function(p){const r=o.apply(this,arguments);try{if(p===S)ssWay("trang")}catch(e){}return r});
 
 /* ---------- odds: every way done this month adds to this month's mission ---------- */
-W("oOf67",o=>function(A,op,b){let x=o.apply(this,arguments);try{if(ssOn()&&A&&A.ms&&!A.ms.x&&op&&op.o!=null){const n=Object.keys(A.ms.d).length;if(n)x=od(x+n*SB().wayOdd)}}catch(e){}return x});
+W("oOf67",o=>function(A,op,b){let x=o.apply(this,arguments);try{if(spineOn()&&A&&A.ms&&!A.ms.x&&op&&op.o!=null){const n=Object.keys(A.ms.d).length;if(n)x=od(x+n*SB().wayOdd)}}catch(e){}return x});
 
 /* ---------- the hồi choice = ONE flat set Nhẹ · Vừa · Nặng ---------- */
-{const p0=PEND.j67;PEND.j67=function(p){const d=p0.apply(this,arguments);try{if(!d||!ssOn())return d;const A=th67(p.t);if(!A||A!==S.st.M||!A.ms||A.ms.b!==p.b)return d;
+{const p0=PEND.j67;PEND.j67=function(p){const d=p0.apply(this,arguments);try{if(!d||!spineOn())return d;const A=th67(p.t);if(!A||A!==S.st.M||!A.ms||A.ms.b!==p.b)return d;
  const b=beatDef67(A,p.b);const O=opts67(A,b);if(d.o.length<O.length)return d;
  /* jstory adds the «…, không dùng bạc» twin of every Bạc way (alt67, law 2 «a bạc road always has a road of matching tier») and a pledge row:
     a twin is the SAME way of its Bạc original, so it sits in that tier's pool and is the member shown when she cannot pay the Bạc; the
@@ -185,17 +185,17 @@ W("oOf67",o=>function(A,op,b){let x=o.apply(this,arguments);try{if(ssOn()&&A&&A.
  if(out.length)d.o=out;
  const h=fill67(b.h||"",A);d.t=String(d.t).replace(/(<br>)/,`$1<span class="past">Việc tháng: ${h} · còn ${wkLeft()} tuần · đường đã làm: ${Object.keys(A.ms.d).map(wayT).join("; ")||"chưa"}.</span><br>`)}catch(e){console.error(e)}return d}}
 /* the «Mệnh truyện» card: an enemy move is answered by Minh oan, not by the card; the card names the month */
-W("storyActs67",o=>function(){const L=o.apply(this,arguments);try{if(!ssOn())return L;const A=S.st.M;if(A&&A.ms&&A.ms.em)return[];if(L&&L[0]&&A&&A.ms)L[0].t+=` Việc tháng · còn ${wkLeft()} tuần.`}catch(e){}return L});
+W("storyActs67",o=>function(){const L=o.apply(this,arguments);try{if(!spineOn())return L;const A=S.st.M;if(A&&A.ms&&A.ms.em)return[];if(L&&L[0]&&A&&A.ms)L[0].t+=` Việc tháng · còn ${wkLeft()} tuần.`}catch(e){}return L});
 
 /* ---------- after a hồi: the next falls due next month; chapter deadline ---------- */
 function nextDue(){try{const l=SSt().last;return Math.max(S.turn,(l==null?S.turn-1:l)+SB().gap)}catch(e){return S.turn+1}}
-W("res67",o=>function(tk,bid){const A=th67(tk);const ms=A&&A.ms;const live=!!(A&&A.cur===bid);const r=o.apply(this,arguments);try{if(ssOn()&&A&&ms&&live&&ms.b===bid){A.ms=null;
+W("res67",o=>function(tk,bid){const A=th67(tk);const ms=A&&A.ms;const live=!!(A&&A.cur===bid);const r=o.apply(this,arguments);try{if(spineOn()&&A&&ms&&live&&ms.b===bid){A.ms=null;
   ssLog({t:S.turn,a:A.a,b:ms.b,k:ms.k,ti:ms.ti||"",ways:Object.keys(ms.d),o:"done"});
-  const M=S.st.M;if(M&&!M.done&&!M.ms){if(M===A)M.due=nextDue();if(S.turn>=M.due)setTimeout(()=>{try{if(ssOn()&&S.st.M===M)ssOpen(M)}catch(e){}},0)}}}catch(e){console.error(e)}return r});
+  const M=S.st.M;if(M&&!M.done&&!M.ms){if(M===A)M.due=nextDue();if(S.turn>=M.due)setTimeout(()=>{try{if(spineOn()&&S.st.M===M)ssOpen(M)}catch(e){}},0)}}}catch(e){console.error(e)}return r});
 /* the chapter-open card and line of j67 print the old timing: in a STORY-SPINE life they are said again here with the monthly timing (law 3) */
 let noCard=0;W("card67",o=>function(){if(noCard)return;return o.apply(this,arguments)});
 W("log",o=>function(t){if(noCard&&typeof t==="string"&&/^<b>Chương \d+: /.test(t))return;return o.apply(this,arguments)});
-W("chStartArc67",o=>function(B,E){const on=ssOn();if(on)noCard=1;let r;try{r=o.apply(this,arguments)}finally{noCard=0}try{if(on&&B){if(ARC67[B.a]&&ARC67[B.a].o==="ss")B.seq=["s"];B.due=nextDue();B.dl=B.due+(B.seq.length*SB().gap)+SB().dlPad;
+W("chStartArc67",o=>function(B,E){const on=spineOn();if(on)noCard=1;let r;try{r=o.apply(this,arguments)}finally{noCard=0}try{if(on&&B){if(ARC67[B.a]&&ARC67[B.a].o==="ss")B.seq=["s"];B.due=nextDue();B.dl=B.due+(B.seq.length*SB().gap)+SB().dlPad;
   if(B.a==="ss_m1"){const id=B.act&&B.act.v;if(id!=null){SSt().foe=id;const K=S.st.f14.act=S.st.f14.act||{};if(K.v==null)K.v=id}}
   ssChapCard(B,E);
   const c=S.st.ch;if(c&&c.n>=SB().emFrom){const ix=B.seq.findIndex((x,j)=>j>0&&x==="c");B.ssEm=ix>0?ix:B.seq.findIndex((x,j)=>j>0&&x==="t");if(B.ssEm<0)B.ssEm=null}
@@ -211,19 +211,19 @@ function ssMiss(A){const ms=A.ms;const b=beatDef67(A,ms.b);A.ms=null;const B=SB(
  try{log(`<b class="r">${lab67(A)} · Lỡ dịp «${fill67(b&&b.h||"",A)}».</b> Hết tháng mà ngươi chưa ra tay. ${fmt(B.miss)}${B.missSc?` · Lợi thế ${B.missSc}`:""}.${t}`)}catch(e){}
  A.force=null;A.due=S.turn;if(!pickNext67(A))end67(A,scEnd67(A));syncMain67()}
 window.ssMiss=ssMiss;
-function ssTick(){if(!ssOn())return;const A=curM();if(!A)return;
+function ssTick(){if(!spineOn())return;const A=curM();if(!A)return;
  if(A.ms&&!A.ms.x&&A.ms.t0<S.turn&&!A.cur){ssMiss(A)}
  const B=curM();if(B)ssOpen(B)}
 window.ssTick=ssTick;
-W("a67Month",o=>function(){try{if(ssOn()){const A=curM();if(A&&A.ms&&A.ms.t0<S.turn&&!A.cur)ssMiss(A)}}catch(e){console.error(e)}
- const r=o.apply(this,arguments);try{if(ssOn()){const A=curM();if(A)ssOpen(A)}}catch(e){console.error(e)}return r});
+W("a67Month",o=>function(){try{if(spineOn()){const A=curM();if(A&&A.ms&&A.ms.t0<S.turn&&!A.cur)ssMiss(A)}}catch(e){console.error(e)}
+ const r=o.apply(this,arguments);try{if(spineOn()){const A=curM();if(A)ssOpen(A)}}catch(e){console.error(e)}return r});
 /* a hồi due outside a month start (life start, a chapter that opens mid-month) opens the next time the deck is dealt */
-W("deal",o=>function(){const r=o.apply(this,arguments);try{if(ssOn()){const A=curM();if(A&&!A.ms)ssOpen(A);ssWayCheck()}}catch(e){console.error(e)}return r});
+W("deal",o=>function(){const r=o.apply(this,arguments);try{if(spineOn()){const A=curM();if(A&&!A.ms)ssOpen(A);ssWayCheck()}}catch(e){console.error(e)}return r});
 /* a maid decides at the end of the month (her life has no «Mệnh truyện» card) */
-W("srvMonth",o=>function(){try{if(ssOn()&&srvNow()){const A=curM();if(A&&A.ms&&!A.ms.em&&!A.cur&&A.nb===A.ms.b&&A.ms.t0===S.turn)fireBeat67(A)}}catch(e){console.error(e)}return o.apply(this,arguments)});
+W("srvMonth",o=>function(){try{if(spineOn()&&srvNow()){const A=curM();if(A&&A.ms&&!A.ms.em&&!A.cur&&A.nb===A.ms.b&&A.ms.t0===S.turn)fireBeat67(A)}}catch(e){console.error(e)}return o.apply(this,arguments)});
 
 /* ---------- the night: «Xin ân cho gia đình» = the open «xin cho gia tộc» mission's Nặng ---------- */
-{const n0=PEND.night2;if(n0)PEND.night2=function(p){const d=n0.apply(this,arguments);try{if(!d||!ssOn()||p.pick)return d;const A=msOpen();if(!A||A.ms.k!=="gia"||A.cur)return d;
+{const n0=PEND.night2;if(n0)PEND.night2=function(p){const d=n0.apply(this,arguments);try{if(!d||!spineOn()||p.pick)return d;const A=msOpen();if(!A||A.ms.k!=="gia"||A.cur)return d;
  const b=beatDef67(A,A.ms.b);const O=opts67(A,b);const T=ssTiersO(A,b,O);const P=T["nặng"]||T["vừa"];if(!P||!P.length)return d;const i=P[P.length-1],o=O[i];const odd=oOf67(A,o,b);
  const ix=d.o.findIndex(x=>x&&x.n==="Xin ân cho gia đình");if(ix<0)return d;const h=fill67(b.h||"",A);const s=p.s;
  const sure=odd>=100;
@@ -231,7 +231,7 @@ W("srvMonth",o=>function(){try{if(ssOn()&&srvNow()){const A=curM();if(A&&A.ms&&!
   go:()=>{try{nightFx(s)}catch(e){}try{A.ms.ti="nặng";A.ms.night=1;A.cur=A.ms.b;res67(thKey67(A),A.ms.b,i,odd)}catch(e){console.error(e)}}})}catch(e){console.error(e)}return d}}
 
 /* ---------- the enemy move: the Minh oan defence resolves the hồi ---------- */
-{const v0=PEND.vuoan;if(v0)PEND.vuoan=function(pp){const d=v0.apply(this,arguments);try{if(!d||!pp||!pp.ss||!ssOn())return d;
+{const v0=PEND.vuoan;if(v0)PEND.vuoan=function(pp){const d=v0.apply(this,arguments);try{if(!d||!pp||!pp.ss||!spineOn())return d;
  d.o=d.o.map(c=>{const g0=c.go;return Object.assign({},c,{go:function(){const c0=window.__framesMeClear||0;const r=g0?g0.apply(this,arguments):undefined;try{ssEmDone((window.__framesMeClear||0)>c0)}catch(e){console.error(e)}return r}})})}catch(e){console.error(e)}return d}}
 function ssEmDone(ok){const A=msOpen();if(!A||!A.ms.em)return;const b=beatDef67(A,A.ms.b);const O=opts67(A,b);if(!O.length){ssMiss(A);return}
  const T=ssTiersO(A,b,O);const P=ok?(T["nặng"]||T["vừa"]||T["nhẹ"]):(T["nhẹ"]||T["vừa"]||T["nặng"]);const i=P[0];A.ms.ti=ok?"minh oan: thành":"minh oan: hỏng";A.cur=A.ms.b;
@@ -292,10 +292,10 @@ W("f14Plan",o=>function(k){const P=o.apply(this,arguments);try{if(window.SS_ON&&
 /* jst14 f14Norm moves chapters other modules splice in (Thanh mai trúc mã) out of Phần đầu; it knows the old tutorial ids only, so the story
    months are shown to it under those ids for the call and put back after */
 W("f14Norm",o=>function(){let P=null;const A={"st:ss_m1":"ms:nhap14","st:ss_m2":"ms:sung14","st:ss_m3":"ms:tap14"},B={"ms:nhap14":"st:ss_m1","ms:sung14":"st:ss_m2","ms:tap14":"st:ss_m3"};
- try{if(ssOn()&&S.st.ch){P=S.st.ch.plan;for(let i=0;i<P.length;i++)if(A[P[i]])P[i]=A[P[i]]}}catch(e){P=null}
+ try{if(spineOn()&&S.st.ch){P=S.st.ch.plan;for(let i=0;i<P.length;i++)if(A[P[i]])P[i]=A[P[i]]}}catch(e){P=null}
  try{return o.apply(this,arguments)}finally{try{if(P){const Q2=S.st.ch.plan;for(let i=0;i<Q2.length;i++)if(B[Q2[i]])Q2[i]=B[Q2[i]]}}catch(e){}}});
 /* ---------- HUD chip data «Việc tháng» (the chip itself = Foreman B's kit part, law 9) ---------- */
-function ssChip(){if(!ssOn())return null;const A=msOpen();if(!A){const B=curM();if(!B||!B.nb)return null;const b=beatDef67(B,B.nb);return b?{t:`Việc tháng: chờ tháng sau`,left:"",odds:"",next:fill67(b.h||"",B),detail:"kitGoalDetail"}:null}
+function ssChip(){if(!spineOn())return null;const A=msOpen();if(!A){const B=curM();if(!B||!B.nb)return null;const b=beatDef67(B,B.nb);return b?{t:`Việc tháng: chờ tháng sau`,left:"",odds:"",next:fill67(b.h||"",B),detail:"kitGoalDetail"}:null}
  const b=beatDef67(A,A.ms.b);let w="";try{const O=opts67(A,b);const T=ssTiersO(A,b,O);const P=T["vừa"]||T["nhẹ"]||T["nặng"];const o=O[P[0]];const x=oOf67(A,o,b);w=x>=100?"":word(x)}catch(e){}
  const hh=fill67(b.h||"",A);return{t:`Việc tháng: ${hh.charAt(0).toUpperCase()+hh.slice(1)}`,left:`còn ${wkLeft()} tuần`,odds:w,em:!!A.ms.em,ways:A.ms.w.map(k=>({k,t:wayT(k),done:!!A.ms.d[k]})),detail:"kitGoalDetail"}}
 window.ssChip=ssChip;
