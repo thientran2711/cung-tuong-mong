@@ -181,3 +181,27 @@ INFO (pre-existing, not changed; foreman queue):
 - poison with Hạc đỉnh hồng in the chest: jbal2:123 skips the 20 thạch tín bạc, but the face (jecon c.bac getter) still shows the full price → the un-sniffed tap pays face − BAL.poisonBac. The sniffed tap now pays the face. A face rule for «has Hạc đỉnh hồng» is a design call (items-never-free rule, ITEMS_EARNED #15).
 - jbal2:121 `P.c=Object.assign({},P.c,…)` flattens poison's `get duc()` to the load value (a runtime BAL change no longer reaches the face; a boot does). Law 4 note only.
 - Left as ordered (FOR MAIN): jwd92b NPC monthly plant (base only), j92:401 NPC sung −6.
+
+## RV-D-36 delta (review of review/d-data-d bd7300aa = D-DATA-D-FIX on dfd25a49)
+PRIORITY #1 CHECK: OD no hit on petWrapAct / sniffed pay | main origin/main e3831aa9 jpet:90–92 typed (act-wrap-cost-scan on LIVE: TYPED-IN-WRAPPER 4) | review/* review/d-data-d only; review/ld1-bundle-12b 9a6f188c holds aa1f478b + d-data-cd (wdframe-bac-face.js already there) | claims D-DATA-D-FIX DONE (FOREMAN_D_STATUS c7).
+KIT CHECK: no UI touched. kit-std-scan REPORT_ONLY SUBS=0 Fold+iPad: branch 0 ×23 rules = LIVE.
+
+**VERDICT: PASS — lander sha review/d-data-d-rv36 46f2d6ba** (= review/ld1-bundle-12b 9a6f188c + merge of review/d-data-d bd7300aa, clean, FF from 12b; source only: 4 files +87/−5 (the 5 replaced lines j92:306 + jpet:89–92), 0 files / functions removed; LD-1 rebuilds index.html/sw.js + CHANGE line as usual).
+
+| check | LIVE e3831aa9 | branch bd7300aa | merged 46f2d6ba (built offline) |
+|---|---|---|---|
+| petsniff-cost-face | FAIL 70 | PASS | PASS |
+| my mutation A: sniffed poison Đức typed `-10` | — | FAIL 16 | — |
+| my mutation B: sniffed kpoison Đức typed `-20` | — | FAIL 16 | — |
+| act-wrap-cost-scan.py (rerun) | TYPED-IN-WRAPPER 4 (jpet:89–92) | 0 | — |
+| my famscan (literal stat pays, j92/jwd*/jpet) | — | only j92:401 (known, FOR MAIN) | — |
+| wdframe-bac-face | FAIL 16 | PASS | PASS |
+| one-core-guard | inline 2607 | PASS, inline 2602 ≤ 3592 | PASS |
+| oldsave-r1 (old = LIVE build) | — | 16 / 16 | — |
+| kit-std-scan REPORT_ONLY | 0 ×23 | 0 ×23 | — |
+| rcv-sab-face (alone) | — | PASS | — |
+| merge-tree onto ld1-bundle-12b 9a6f188c | — | clean | — |
+
+Law 11 vs law 16 (scope widening): sniffed «Hạ độc» now pays bạc `actBac("poison",a,t)` (was 0) — this is law 11/3, NOT a mechanic change: the card face already shows that bạc (jbal2 thạch tín price, priced by jecon), and the un-sniffed tap already pays it. My probe on the branch, same targets: un-sniffed poison bạc 42/36/33/31 = face, sniffed 45/39/36/31 = face (Đức 10 both) — sniffed and un-sniffed now pay the same face. «Hạ độc con nàng» → BAL.eff.j8.kpoisonCost and poison Đức → BAL.actDuc.poison are law 4 only (same values today).
+Own probes: sniffed slowpoison face 88/68/62/56/56 = real (was 94/78/68/62 → 40 at dfd25a49). Card = tap, Fold 755×1000 + iPad 1180×820: the real card builder `mkP("sgpick",{j:"act",v,k})` (the «Tự ra tay: Thời cơ» option text, which prints fmt(actCSee(actCAt))) vs the sniffed ACT.f bạc: slowpoison 82/70 + 76/56, poison 41/35 + 38/28 — 8/8 card = actCSee = real. The painted plaque was not tapped (day-1 overlays cover it in the offline harness; the ✓ defers the deed — the worker's DOM shots «Tốn Bạc 82 · Đức 8» / «94 · Đức 8» stand); the option object is the one the plaque renders.
+INFO (worker's, agreed, not this unit): poison with Hạc đỉnh hồng — un-sniffed pays face − BAL.poisonBac while the face shows the full price (now the sniffed tap pays the face); jbal2:121 flattens poison's Đức getter. FOR MAIN (unchanged): jwd92b monthly plant pays base only; j92:401 NPC sung −6 vs her −10.
