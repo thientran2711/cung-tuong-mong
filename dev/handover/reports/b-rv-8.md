@@ -68,3 +68,18 @@ Keep fix (j95sWithMe): the one walking with her now counts as free + pre-selecte
 keep 1087ccdf: unit PASS; qc on LIVE next (alone, so it can land before rest).
 keep qc: merge on LIVE cda4109c = review/b-chain-keep-rv8 ceb21a16 (same assemble union). quickcheck.sh --runs 7 alone: QUICKCHECK PASS · CORE GATES PASS (18 hooks) · open 2551 ms · old save ok · render 273/296, tab 562/571, buổi 2347/2691, tasks>200 47/46 (new [31,36,37,62,49,47,58] / LIVE [26,50,39,79,41,69,39]). b-chain-keep on ceb21a16: 5 PASS / 1 FAIL 3 of 6 runs (failing rows of that run not kept) → flake noted to B-CHAIN-3.
 ### VERDICT keep: ★ PASS — LAND READY review/b-chain-keep 1087ccdfbe (= b-chain-rvb6 + keep fix); land from my merge review/b-chain-keep-rv8 ceb21a16 (FF of LIVE cda4109c; assemble.py union is a REAL source merge, not built-only: LIVE jnotefix.js + jsangnay.js before jktop.js).
+
+## REVIEW 20 r2 — UNION for LB-1: review/kit-ton-rel-u dfc40c681e (FF of LIVE cda4109c) — kit-ton-rel c6444161 on LIVE with lb1-17 (ton-zero / know-who) landed
+Conflicts resolved: dev/test/kit-ton-row.js (LIVE KTR-BOOT boot + K-TON-ZERO z0 rows kept; the kit-ton-row-2 «words only» block replaced by the K-TON-REL REL family), KIT §13.16 (ton-rel paragraph + K-TON-ZERO paragraph), CHANGE.txt both lines.
+FOUND + FIXED (law 3 / 11, cross-unit): with K-TON-REL a relation price clamped by her held liking (LIVE EV-FACE-NUM / pop-clamp) read «Hoàng hậu → ta: thiện cảm 0» in Tốn (iPad, life-dependent) — K-TON-ZERO dropped only letter-only «<Stat> 0». j63 kaRows zero rule now also takes «→ :» pieces; new kit-ton-row check: before FAIL 2/18 → after PASS 18.
+On dfc40c68: kit-ton-row PASS 18 · kit-ton-zero PASS · kit-know-who PASS · kit-tier-rows ALL PASS · one-core PASS. quickcheck on this exact sha → B-QC-2 via LB-1.
+
+## REVIEW 21 r2 — review/b-chain-rest 15b4e82d (B-CHAIN-3; FF of a66fa667, on my union 8fea0487 = LIVE cda4109c)
+#1 FIXED: ptRunner fallback = ptSentList (bestSent's own Chủ tin gate BAL.tinLv.send + same score), then ma ma, else null; ptNoSentWhy adds «người đủ tin đang nghỉ hay đi việc, người rảnh chưa đủ tin để sai đi»; whole family (j21 scout / invite, ptHarmX, plantsv lock) shows ptNoSentWhy. #2: ca4 not reproduced (6/6 author, 1/1 mine), diag log added.
+| check (built 15b4e82d) | result |
+|---|---|
+| b-chain-rest | 3 PASS / 1 FAIL of 4 runs: the FAIL = R6 reason «không còn ai rảnh để sai (người hầu đang đi việc)» — the test's «untrusted» pick (first staff ≠ b) was itself busy in the day record that life, so that reason was TRUE; nobody untrusted sent in any run (the law check) |
+| b-chain-keep · b-chain-ca4 | PASS · PASS |
+| quickcheck.sh --runs 7 alone vs LIVE cda4109c | CORE GATES PASS (18 hooks) · open 2698 ms · old save ok · render 332/304, tab 698/643, buổi 2997/2875, tasks>200 52/68 (better) · script FAIL only on the absolute day ceiling 88 / 78 > 72 (LIVE runs reach 80 / 92 in the same run) = known box noise |
+Test notes for B-CHAIN-3 (not blocking): R6 must pick an untrusted one that is FREE in the record (else the reason is rightly «đang đi việc»); R6 scout probe errors «NPC is not defined» so the scout-button reason is not checked.
+### VERDICT: ★ PASS — LAND READY review/b-chain-rest 15b4e82d (child of b-chain-keep 1087ccdf; both on LIVE cda4109c with the assemble.py union) → LB-1.
