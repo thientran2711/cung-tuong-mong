@@ -1104,3 +1104,4 @@ D-CHAIN-5 (fix RV-D-9 FAIL 1 + K-HINT-ROAD merge when ready) | review/d-chain-r2
 RV-D-10 (reviewer review/ev-choice3-r2 872e6907, delta vs RV-D-7) | reports/ev-choice3-r2-rv10.md | session_01964izGNoHVKmBL9A534je8 (opus, Foreman D c3) | RUNNING | 01/12 02:02Z
 F-RV8 (opus reviewer review/f-khost3 9d898826 ghost/stripped-frame dialog fix, play-stopper class) | review/f-khost3-rv | session_01UV1SzirSEkAm5DUikunLwa (opus, FOREMAN F c2) | RUNNING | 01/12 02:08Z
 E2-HOME-GUEST-4 (round 4: fix RV-E2-42: j95b/e68 home binds as her own card via one source list; hg Vừa tea rebuilt at draw; robot counters + shots) | review/e2-home-guest (base rv3 39055f19) | session_01DgYSWkvh3yvLoBaoULm94m (opus, Foreman E2 c5) | RUNNING | 01/12 02:10Z
+RV-D-11 (BIG reviewer review/story-spine-b d7dbc492, delta vs RV-D-8) | reports/story-spine-b-rv11.md | session_01964izBpsYEXsHrCgCsxVhb (opus, Foreman D c3) | RUNNING | 01/12 02:14Z
