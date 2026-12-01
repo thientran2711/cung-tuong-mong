@@ -10,8 +10,10 @@
    (1) every change of Sắc, Tài, Tâm cơ, Đức, Danh, Sủng, Bạc, Sức (+ Ân tình, Tai mắt, Thái hậu / Hoàng hậu → ta) has a line with its reason;
    (2) the "X → Y" / "+n" chain of each stat replays to the header value; (3) same-moment changes in the order applied.
    How:
-   - lsReplay(texts,start): reads her stat tokens ("Sủng 33 → 40", "Sủng +7", "Danh -3 (chạm đáy)", "Tài đã đầy 100"); a token right
-     after a word ("nàng Sủng -10", "Hàn Như Ý Danh +2", "ít nhất Sủng +3") is someone else's or a promise, not hers.
+   - lsReplay(texts,start): reads her stat tokens ("Sủng 33 → 40", "Sủng +7", "Danh -3 (chạm đáy)", "Tài đã đầy 100"). OWNER MARKER
+     (E2-LOGSYNC-FAMILY, law 3 + 11): a token carrying LW (U+2063, j1 lwOf / lwOther / sgOf) right before its stat word is someone else's
+     (NPC, servant, Hoàng thượng, child) or a promise — never read, never rewritten. No word guess any more (it read «Phi X mang tội …:
+     Danh -8» as hers and rewrote it to «Danh -4», RV-E2-59): the line builder says whose number it prints.
    - lsFix(lines,start): a stated delta that is not the real one (clamp at 0/100, trait ×1.3/×0.7) is rewritten to the real one
      ("Danh 3 → 0 (chạm đáy)", "Sủng +9"); what no line explains is returned as "Sủng 40 → 37" parts.
    - act summaries (runOpt j2) and choice lines (logChoice j3) list only the part of the change their own lines do not already say,
@@ -34,16 +36,18 @@ const RXB=/=\s*([+\-−])(\d+)\s*bạc/gu;
 const plain=h=>String(h==null?"":h).replace(/^<span class="ld">[^<]*<\/span>/,"").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ");
 const val=k=>S?(S[k]||0):0;
 function lsSnap(){const o={};for(const [k] of LK)o[k]=val(k);return o}
-/* tokens of her stats in reading order; skips someone else's ("nàng Sủng -10") and promises ("ít nhất Sủng +3") */
-function lsToks(t){const out=[];for(const [k] of LK){const re=RX[k];re.lastIndex=0;let m;while((m=re.exec(t))){const pre=t.slice(Math.max(0,m.index-2),m.index);if(/\p{L}\s$/u.test(pre)&&!/(?:^|\s)(?:ta|ngươi)\s$/u.test(t.slice(Math.max(0,m.index-7),m.index)))continue;
+/* tokens of her stats in reading order; a token marked LW by its line builder (someone else's, a promise) is skipped */
+const LWC="\u2063";
+function lsToks(t){const out=[];for(const [k] of LK){const re=RX[k];re.lastIndex=0;let m;while((m=re.exec(t))){if(t[m.index-1]===LWC)continue;
   out.push({k,i:m.index,raw:m[0],a:m[1]!=null?+m[1]:null,b:m[2]!=null?+m[2]:null,d:m[3]!=null?(m[3]==="+"?1:-1)*+m[4]:null,s:m[6]!=null?+m[6]:m[5]!=null?+m[5]:null})}}
  RXB.lastIndex=0;{let m;while((m=RXB.exec(t)))out.push({k:"bac",i:m.index,raw:m[0],a:null,b:null,d:(m[1]==="+"?1:-1)*+m[2],s:null,tot:1})}
  return out.sort((x,y)=>x.i-y.i)}
 function lsReplay(texts,start){const v=Object.assign({},start),last={},all={};texts.forEach((t,li)=>{for(const o of lsToks(plain(t))){o.li=li;o.before=v[o.k];(all[o.k]=all[o.k]||[]).push(o);
   if(o.a!=null)v[o.k]=o.b;else if(o.d!=null)v[o.k]=o.s!=null?o.s:o.before+o.d;else if(o.s!=null)v[o.k]=o.s;last[o.k]=o}});return{v,last,all}}
 /* replace the last occurrence of a token in a line's html (tags inside the token, as in "Sủng <b>-4</b>", are kept after it) */
-function repl(L,raw,rep){const h=String(L.get());let j=h.lastIndexOf(raw),len=raw.length;
- if(j<0){const re=new RegExp(raw.split(/\s+/).map(esc).join("(?:\\s|<[^>]*>)+"),"g");let m;while((m=re.exec(h))){j=m.index;len=m[0].length}}
+/* only an UNMARKED occurrence (hers): the same text about someone else (LW before it) is never touched */
+function repl(L,raw,rep){const h=String(L.get());let j=-1,len=raw.length;for(let x=h.lastIndexOf(raw);x>=0;x=x?h.lastIndexOf(raw,x-1):-1)if(h[x-1]!==LWC){j=x;break}
+ if(j<0){const re=new RegExp(raw.split(/\s+/).map(esc).join("(?:\\s|<[^>]*>)+"),"g");let m;while((m=re.exec(h))){if(h[m.index-1]!==LWC){j=m.index;len=m[0].length}}}
  if(j<0)return false;const tags=(h.slice(j,j+len).match(/<[^>]*>/g)||[]).join("");L.set(h.slice(0,j)+rep+tags+h.slice(j+len));return true}
 /* lines: [{get:()=>html,set:h=>…}] oldest first. Rewrites a wrong stated delta to the real one; returns what is still unexplained. */
 function lsFix(lines,start,force){const R=lsReplay(lines.map(l=>l.get()),start);const parts=[];
@@ -83,7 +87,7 @@ function tickFlush(label,n){if(!TICK.size||!S)return false;const g=[];for(const 
 function reset(){LG=S?{s:S,v:lsSnap(),seq:S.logSeq||0}:null;ATT={};pm0=typeof popMsg==="string"?(typeof kShort==="function"?kShort(popMsg):popMsg):""}
 /* a change no reason was given for: the pop card's own sentence of this action, if it wrote one */
 function popWhy(){try{const p=typeof popMsg==="string"?(typeof kShort==="function"?kShort(popMsg):popMsg):"";if(!p||p===pm0)return"";const t=plain(p).replace(/\s+/g," ").trim().split(kRx("(?<=[.!?])\\s",""))[0].replace(/[.!?]+$/,"");return t.length>2&&t.length<=90?t:""}catch(e){return""}}
-function lsSync(label,why){try{if(!S||!Array.isArray(S.logs))return;if(!LG||LG.s!==S){reset();return}if(fold)return;
+function lsSync(label,why){try{if(!depth)LWR.clear();if(!S||!Array.isArray(S.logs))return;if(!LG||LG.s!==S){reset();return}if(fold)return;
   const w=Object.assign({},ATT);if(why)for(const k in why)if(why[k])(w[k]=w[k]||[]).push(why[k]);
   if(quiet){TICK=new Map();reset();return}/* a death's last act still gets its line (its cost) */
   /* keys a known code path moved this window (tick deltas, tagged functions): a net-zero mismatch on them is real, not someone else's token */
@@ -104,6 +108,13 @@ const DEF={sung:["Hoàng thượng phật ý","Hoàng thượng để mắt"],an
  tai:["tài học mai một","học thêm được"],tamco:["mưu trí cùn đi","hiểu thêm lòng người"]};
 const defWhy=p=>(DEF[p.k]||["",""])[p.b>p.a?1:0];
 window.lsSync=lsSync;window.lsSnap=lsSnap;window.lsReplay=lsReplay;
+/* ---- someone else's REAL numbers (E2-LOGSYNC-FAMILY, law 3): ap(p,…) on a person who is not her records, per stat, the change it
+   really made (the stat pace of that person, jstatpace spG); j1 lwOf(p,s) prints that number instead of the asked one («Danh +3» asked,
+   +1 applied → «Danh +1»). Kept for the current action only (cleared at each lsSync window). ---- */
+const LWR=new Map();
+if(typeof ap==="function"){const a0=ap;ap=function(p,o){if(!p||p===S||!o||typeof o!=="object")return a0.apply(this,arguments);const b={};for(const [k] of LK)if(k in o)b[k]=+p[k]||0;
+  const r=a0.apply(this,arguments);try{if(LWR.size>400)LWR.clear();let M=LWR.get(p);if(!M)LWR.set(p,M={});for(const k in b){const v=+o[k];if(!v)continue;(M[k]=M[k]||[]).push({v,w:(+p[k]||0)-b[k]})}}catch(e){}return r};window.ap=ap}
+window.lwReal=function(p,k,v){const L=LWR.get(p);const A=L&&L[k];if(!A)return v;for(let i=A.length-1;i>=0;i--)if(A[i].v===v)return A[i].w;return v};
 /* a reason for the changes a piece of code makes (time ticks): kept until the next lsSync */
 /* now=true: the change is kept as a delta under its reason and written with the other ticks of this turn change in ONE line
    ("Sang tuần mới: ân sủng nhạt dần, Sủng -1 · nghỉ ngơi qua tuần, Sức +4"); deltas commute, so the chain stays right whatever the news
