@@ -1,0 +1,5 @@
+# flight2-s22u (s22 #3, 1/12) — F-KHOST3 9d898826 (review/f-khost3), HOST cover 452x1158 ?khost=1, harness p2 2e01affc + counter sampler (cp=25), seed 2026112711, cautious
+## b305 (y3, 04:00Z): PS 0, stuck 0, dead 0, NO-WAY-OUT = 0 in 305 buổi (baseline e4aca93f: 5 in 602 ≈ 0.83/100 → expected ≈ 2.5 in 305; P(0 | Poisson 2.5) ≈ 8 %).
+Bug rows: TWOTAP hand «Tra xét» ✓ ×1 (known), 1 harness warning (area tap blocked by the wardrobe «Xem món khác» button, followed by one harness reload at ~b190 — wardrobe/«Mặc» screen, not a no-way-out).
+Counters (window globals of the game frame, cumulative since the last page reload; harness reloads reset them): b25 R23 TAP1 net0 keep112 · b50 44/4/0/112 · b75 65/5/0/114 · b100 82/9/0/114 · b125 101/11/0/114 · b150 125/12/0/116 · b175 145/14/net1/118 · [reload] b200 6/0/0/0 · b225 28/4/0/0 · b250 45/6/0/2 · b275 64/7/net1/33 · b300 83/10/net1/61.
+KIT_GHOST (net) stays 0 or 1 → no runaway unmatched ghost repaints; KSZ_KEEP climbed 2→33→61 between b250 and b300 (was ≈ +6 per 100 buổi before) — not a fault by itself but worth a look by F-RV8.
