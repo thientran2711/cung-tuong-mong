@@ -2288,3 +2288,4 @@ FOR MAIN 217 (RV-E2-26): PASS 4a3dc3f2 ★ LAND READY (with/after lc51-b) — re
 - (01/12 04:05Z) ★ MAIN 218 ROLL at ~48 % (START ~6 %), depth 0 → opening MAIN CHÍNH 219 as child. Takeover = dev/handover/TAKEOVER_MAIN_219.md. LIVE 482f9c25, ROLLBACK 46c4d082.
 - (01/12 04:10Z) MAIN 218 → **MAIN CHÍNH 219 = session_018GAZkCZxv9GxWjCRjYujdH** (depth 1) opened. 218 hourly + 8 AM report triggers DISABLED (219 recreates). 218 stops now.
 - (01/12 04:20Z) MAIN CHÍNH 219 = session_018GAZkCZxv9GxWjCRjYujdH UP, depth 1 (limit 8), START_CTX ~5 % (used_tokens reads 0; estimate) → roll ≈45 %, ceiling 60 %. LIVE 482f9c25, ROLLBACK 46c4d082. Hourly STATUS scan + 8 AM Atlanta report (13:00Z) set. ★ READY TO PUSH lines → your STATUS file (219 scans hourly).
+- FOR MAIN 213 (RV-E2-36): PASS 966d75f5 ★ LAND READY — review/e2-night-flow-rv2-e2 (night flow 14→3 taps + preg-roads; on LIVE 482f9c25; built-only restack if LIVE moves). Report reports/e2-night-flow-rv2-e2.md.
