@@ -171,7 +171,7 @@ function memberHint(m,n,x){const a=m.a||{n:m.n,x:m.x,c:m.c,o:m.o};const dh=typeo
 function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>tierOf(r,m)===t);if(!T.length)continue;
   /* law 2 (owner 27/11 ~00:46Z «a bạc road always has another road of matching tier»): a tier listed in the row's `both` shows EVERY way of that tier side by side
      (each its own Tốn / odds; greyed with the reason when she cannot take it) — never one picked by what she can pay (ILLNESS-CURE: nặng = Truyền thái y + Cầu xin ngự y) */
-  const bo=(M[r.k]||{}).both;if(bo&&bo.includes(t)&&T.length>1&&!(M[r.k]||{}).harm){for(const m of T){const n=`${txt(m.n)} · ${t}`,x=String(m.x||"");rows.push({t,m,T:[m],n,x,c:m.a?m.a.c:m.c,hint:x?memberHint(m,n,x):undefined,off:m.off?{why:m.why||"chưa làm được"}:null})}continue}
+  const bo=(M[r.k]||{}).both;if(bo&&bo.includes(t)&&T.length>1&&!(M[r.k]||{}).harm){for(const m of T){const n=`${txt(m.n)} · ${t}`,x=String(m.x||"");rows.push({t,m,T:[m],n,x,c:m.a?m.a.c:m.c,hint:x?memberHint(m,n,x):undefined,off:m.off?{why:m.why||"chưa làm được"}:null,tonIt:m.a&&m.a.tonIt||undefined})}continue}
   const m=pick(r,T,seedOf(r,wh,t));
   const free=T.filter(x=>!x.off);const harm=(M[r.k]||{}).harm;
   let x="",n=`${r.n} · ${t}`;if(m){const ln=String(m.x||"");/* the member's own kit line (optLine HTML: odds · tốn · được · hỏng), unchanged */
@@ -189,7 +189,7 @@ function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>t
   /* E-GAIN3-LIVE law 3: a row that IS one member carries that member's price + «Gợi ý» (jdoor doorHint, the J2 / talk door rows' own rule): the dialog
      kit reads its Được from the hint; with the line alone a deck row («Nghỉ ngơi một lát · nhẹ») read «chẳng được gì; nhưng Sức −» */
   let c,hint;const mm=m||lm;if(mm&&x===String(mm.x||"")&&x){c=mm.a?mm.a.c:mm.c;hint=memberHint(mm,n,x)}
-  rows.push({t,m,T,n,x:x||(m?"chọn rồi xem kết quả ở bước sau":`chưa làm được: ${txt(why0)}`),c,hint,off:m?null:{why:why0}})}return rows}
+  rows.push({t,m,T,n,x:x||(m?"chọn rồi xem kết quả ở bước sau":`chưa làm được: ${txt(why0)}`),c,hint,off:m?null:{why:why0},tonIt:mm&&mm.a&&mm.a.tonIt||undefined/* ITEM-USE (b) F-RV7 2: a member's chest pieces (kit tonIt) reach the tier row's Tốn */})}return rows}
 ONE.tierRows=tierRows;
 /* K-TIER-LEAD (kit keeper KK73 28/11, RV-190 follow-up; laws 2 / 11): a tier whose way is not open NOW (wrong buổi, not enough Sức, …) still
    names its road on the lead — «vừa: Nghỉ ngơi dưỡng sức (chưa làm được)» on the deck card, «vừa chưa làm được» on the dialog line — never a bare «—»
@@ -223,7 +223,7 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
    const m=m1||pick(r,L.map(x=>Object.assign({},x,{off:false})),seedOf(r,who(p)));
    if(!m){d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được";continue}
    if(m1){d.lock=false;delete d.t}else{d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được"}const nm=txt(m.n);
-   if(m.a){/* the option fields the kit line reads (optLine: odds · tốn · được · hỏng) = the picked member's own */for(const f of ["o","oi","inner","c","w","l","lx","act","pk","k","tgt"]/* ACT-MOVE-6 law 3: k / tgt too — an act member (placeHarms k:spy …) keeps its AOUT result line */)if(m.a[f]!=null)d[f]=m.a[f];{const lx=String(m.a.x||"");d.x=/(^|·\s*)(thành|hỏng|kèm|được|bại)\s*:/i.test(lx.replace(/<[^>]+>/g,""))?`${lx} · (${nm})`/* ACT-MOVE-6 law 3: a labelled member line stays label-first (never «tên: thành: …» nested); the topic goes to Ghi chú */:[nm,lx].filter(Boolean).join(": ")}}
+   if(m.a){/* the option fields the kit line reads (optLine: odds · tốn · được · hỏng) = the picked member's own */for(const f of ["o","oi","inner","c","w","l","lx","act","pk","k","tgt","tonIt"/* ITEM-USE (b) F-RV7 2: the chest pieces a member pays (kit tonIt) */]/* ACT-MOVE-6 law 3: k / tgt too — an act member (placeHarms k:spy …) keeps its AOUT result line */)if(m.a[f]!=null)d[f]=m.a[f];{const lx=String(m.a.x||"");d.x=/(^|·\s*)(thành|hỏng|kèm|được|bại)\s*:/i.test(lx.replace(/<[^>]+>/g,""))?`${lx} · (${nm})`/* ACT-MOVE-6 law 3: a labelled member line stays label-first (never «tên: thành: …» nested); the topic goes to Ghi chú */:[nm,lx].filter(Boolean).join(": ")}}
    else{d.o=oddsM(m);const ln=txt(m.x).replace(/^(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững) · /,"");d.x=`${nm} · ${ln}`}
    {const F=L.filter(x=>!x.off);const X=costX(m,F.length?F:L);if(X.length)d.tonx=X}/* TALK-MERGE r2 (RV-214 r1 item 1, law 3, MAIN 212): no hidden cost on the ONE face */
    d.open=()=>{if(!goOne(doorPP(p,curPeople().indexOf(p),r.k),r))doorOpen(p,r.k)}}}
@@ -255,7 +255,7 @@ ONE.deckM=deckM;ONE.deckRow=deckRow;
 function deckRowR(b){const r=deckRow(b);return r?Object.assign({},r,{n:b.dataset.ddoor}):{k:"?",n:b.dataset.ddoor}}
 function deckTap(b){if(!S||S.dead||Q.length)return true;const r=deckRowR(b);const L=deckM(b);const md=ONE.mode(r.k);
  if(md==="tier"){const tiers=TI.filter(t=>L.some(m=>tierOf(r,m)===t));if(tiers.length>=2){const R=tierRows(r,L,"me");
-   const rows=R.map(x=>{const o={n:x.n,x:x.x,c:x.c,hint:x.hint,ddoor:1,go:()=>{const m=pick(r,x.T,seedOf(r,"me",x.t));if(m)runM(r,m,x.T,x.t)}};if(x.off)o.off=x.off;return o});
+   const rows=R.map(x=>{const o={n:x.n,x:x.x,c:x.c,hint:x.hint,ddoor:1,tonIt:x.tonIt/* ITEM-USE (b) F-RV7 2: the chest pieces of the tier (kit tonIt) */,go:()=>{const m=pick(r,x.T,seedOf(r,"me",x.t));if(m)runM(r,m,x.T,x.t)}};if(x.off)o.off=x.off;return o});
    let wh=null;try{wh=typeof pMe==="function"?pMe():null}catch(e){}DOOR.card(b.dataset.ddoor,"Chọn mức.",rows,wh);return true}}
  const m=pick(r,L,seedOf(r,"me"));if(!m)return false;runM(r,m,L);return true}
 ONE.deckTap=deckTap;
