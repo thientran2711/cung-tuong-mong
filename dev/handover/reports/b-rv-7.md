@@ -147,3 +147,8 @@ KIT CHECK: inside the kit hint writer (jk2b K-REL-TOK KIT_REL_ME + kitNamedW sig
 | merge with kit-know-who ebf7f5cb (also jk2b) | — | sources merge clean (only built files) |
 Laws: 3 (her liking going down never under «Được»; a 0 move is no result) · 7 (marks, never number words «-ba» / «+bốn mươi») · 11 (one test, both families) · priority #1 (one unit, the old two retired).
 ### VERDICT: PASS (unit) — LAND READY when qc is green. RETIRED: kit-flip-back-words 3e0afdcc / review/kit-flip-back-words-rv7 and kit-named-rel 88bb5afc (do not stack them).
+
+## REVIEW 16 — review/qc-fetch-depth bd2017016c (B-QC-2; tools/test only, on LIVE 0a9925ca): every --deepen in dev/test + dev/tools → bounded --depth under the fetch lock (disk law: sparse, --depth, flock)
+Checked: rt-serve-build.sh --deepen=300 → --depth=60 · golive.sh --deepen=200 → flock $LOCK (defined L14) + --depth=60 explicit refspec · rollback.sh --deepen=500 → --depth=100 (LOCK defined L32) · tier.js message. No game code; no build change.
+Note (not blocking): rollback to a build more than 100 commits behind main now needs a manual fetch of that sha — say so in the rollback usage line when next touched.
+### VERDICT: ★ PASS — LAND READY review/qc-fetch-depth bd2017016c (tools only; no quickcheck needed).
