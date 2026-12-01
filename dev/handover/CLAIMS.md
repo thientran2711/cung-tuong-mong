@@ -1176,7 +1176,7 @@ C-LOOK-1 (LOOK-GATE: real-art shots Fold 755x1000 + iPad 1180x820 for ev-talk-2 
 C-WEIGHT-1 (ART-WEIGHT: re-compress every over-budget CDN image, selx-*.webp first, whole family scan, before/after table + side-by-side look) | reports/c-weight-1.md | session_01PEhRbuAsA7yGZGo2zWunXK (sonnet, Foreman C ROOT5) | RUNNING | 01/12 14:55Z
 C-PLAY-1 (PLAY-TEST: one full life by real touch on LIVE 2d997dfd, Fold then iPad, every owner-visible bug routed B/D/E2/F) | reports/c-playtest-0112.md | session_01PEhRbtuaPSFU1DuXqWAgvK (opus, Foreman C ROOT5) | RUNNING | 01/12 14:55Z
 B-RV-9 (THE B reviewer; from HANDOVER at END of reports/b-rv-8.md a8a9a969) | review/* verdicts | (opening, opus, Foreman B c5) | RUNNING | 01/12 15:02Z
-RV-D-23 (review review/ev-face-rescan 2e5931c1) | reports/ev-face-rescan-rv23.md | session_01964izCRKiypWJhhnnkVWfx (opus, Foreman D c5) | RUNNING | 01/12 15:26Z
+RV-D-23 (review review/ev-face-rescan 2e5931c1) | reports/ev-face-rescan-rv23.md | session_01964izCRKiypWJhhnnkVWfx (opus, Foreman D c5) | DONE PASS be480ae9 / ARCHIVED | 01/12 15:26Z
 EV-FACE-RESCAN-2 (D-data OPEN: Tai mắt mách chủ ×9, q72Tok cap dry run, j70thr Tâm cơ, act-audit cao) | review/ev-face-rescan-b | session_01964izCJZg2EXiggtprfykY (opus, Foreman D c5) | RUNNING | 01/12 15:26Z
 F-TASKS-1 (TASKS-REFRESH: rebuild dev/handover/TASKS_OPEN.md from truth, order MAIN 219 01/12 14:30Z) | reports/f-tasks-1.md | session_01UV1Szi9RB3D7LQoquEVvNZ (sonnet, FOREMAN F c3) | RUNNING | 01/12 15:30Z
 F-N13-VERIFY (N13 «Lời nhận xét» name tag over the picture, OD:L2849; verify LIVE Fold+iPad + family, order MAIN 219) | reports/f-n13-verify.md | session_01UV1SziJ5KZroPsCHkakie5 (F-QC2 sonnet, FOREMAN F c3) | DONE (FIXED on LIVE 705128c6, 0d2ef58c) | 01/12 15:45Z
