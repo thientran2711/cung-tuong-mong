@@ -311,7 +311,7 @@ function markTxt(h,row,set){h=String(h==null?"":h);if(row==="ton")return h.repla
  if(!/[+\-−]\s?\d/.test(h))return h;
  return h.replace(MARK_NUM,(m,sg,a,b,off,str)=>{const pre=str.slice(Math.max(0,off-40),off),post=str.slice(off+m.length);
   const lab=pre.replace(/<[^>]*>/g,"").match(/([\p{L}][\p{L}\s]*?)\s*$/u);if(!lab||!/\s$/.test(pre.replace(/<[^>]*>$/,"").slice(-2)+" ")&&!/\s$/.test(pre))return m;
-  const L=lab[1].trim();if(!L||/^\(|\($/.test(pre.trim().slice(-1))||MARK_UNIT.test(post.replace(/^<[^>]*>/,"")))return m;
+  const L=lab[1].trim();if(!L||/^\(|\($/.test(pre.trim().slice(-1))||MARK_UNIT.test(post.replace(/^<[^>]*>/,"")))return m;if(/chứng cứ$/i.test(L))return m;/* K-EVID-EXACT (FOREMAN D ruling 01/12, law 6c real objects; OD L2677 marks for STATS only): a proof COUNT is a real object count — «chứng cứ +1» stays exact on every choice face */
   const n=Math.max(+a,b==null?0:+b);return kitMk(sg==="+"?1:-1,L.split(/\s+/).slice(-4).join(" ")+" "+sg+n,1,set)})}
 /* N8: a whole KIT LINE («odds · tốn: … · thành: … · hỏng: … · kèm: …») marked by its SET's band — the Tốn part keeps its exact numbers (as the Tốn row);
    the marked line is then read by the kit as any line (markTxt again leaves marks alone: no digit). Used by the flat-set faces (talk set «noi»: set "talk"). */

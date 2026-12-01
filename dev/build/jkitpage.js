@@ -11,7 +11,7 @@ function kitSamplePage(){try{let pg=document.getElementById("kitpage");if(!pg){p
   KIT_SAMPLES.map(x=>{let h="";try{h=x.html()}catch(e){h=(typeof S==="undefined"||!S)?`<em class="kitpg-nog">Mẫu này đọc dữ liệu của ván đang chơi: mở trang mẫu (#kit) sau khi đã vào game.</em>`:`<em class="r">lỗi: ${String(e.message||e).slice(0,80)}</em>`}
    return `<section class="kitpg-s" data-kit="${x.id}"><h4 class="kpst">${x.id} · ${x.title}</h4>${x.where?`<p class="kitpg-w">${x.where}</p>`:""}<div class="kitpg-b">${h}</div></section>`}).join("");
  pg.hidden=false;pg.querySelector(".kitpg-x").onclick=()=>{pg.hidden=true;if(location.hash==="#kit")history.replaceState(null,"",location.pathname+location.search)};
- try{if(typeof kitFix==="function")kitFix(pg);if(typeof kaNorm==="function")kaNorm(pg.querySelector(".kitpg-ev")||pg);if(typeof kitActCompactOn==="function")kitActCompactOn(pg)}catch(e){}return pg}catch(e){console.error("kitSamplePage",e)}}
+ try{if(typeof kitPlaqueBreak==="function")pg.querySelectorAll(".kpk-n.kpk-up.kpk-wrap").forEach(kitPlaqueBreak)/* K-PLAQUE-TONCUT sample: the lift's own last-resort break */;if(typeof kitFix==="function")kitFix(pg);if(typeof kaNorm==="function")kaNorm(pg.querySelector(".kitpg-ev")||pg);if(typeof kitActCompactOn==="function")kitActCompactOn(pg)}catch(e){}return pg}catch(e){console.error("kitSamplePage",e)}}
 window.kitSamplePage=kitSamplePage;
 addEventListener("hashchange",()=>{if(location.hash==="#kit")kitSamplePage()});
 if(location.hash==="#kit")setTimeout(kitSamplePage,1200);
@@ -83,6 +83,20 @@ function kitPgPlaqueFace(){const W=o=>word(o),G=BAL.kitpage.demo.gift,hk=BAL.tim
  const C=typeof kitMkCut==="function"?kitMkCut("talk"):null;/* the band's own three sizes (lo × big · big · hi × big) — the sample prints the kit rule, no typed size */
  const T=C?[Math.floor(C.big.rel*C.lo),C.big.rel,Math.ceil(C.big.rel*C.hi)].map(v=>kitMarkSet(`tốn: ${BAL.time.cost.talk} khắc · thành: thiện cảm +${v}`,"talk")):[];
  return `${pl}<div class="opts kitpg-ev"><button class="opt" data-m="0" data-kitsample="pf1">Hãm hại · nhẹ<small>${x}</small></button>${["Nhẹ · Hầu chuyện","Vừa · Phô tài","Nặng · Dâng lễ vật"].map((n,i)=>`<button class="opt" data-m="${i+1}" data-kitsample="pf${i+2}">${n}<small>${T[i]}</small></button>`).join("")}</div>`}
+/* B-KIT-D (FOREMAN D KIT REQUESTS 01/12 10:57Z): §28.6r K-TIER-RANGE-DUP a door range over tier lines that are ALREADY ranges, in a different piece order → one range
+   per unit · §28.6 K-EVID-EXACT a proof count stays exact on the face («Chứng cứ +N», «nàng nắm N chứng cứ về ta») · §98.20b K-PLAQUE-TONCUT a lifted one-line plaque
+   whose Tốn carries a condition note wraps, never cut · §98.20b K-PLAQUE-NOTE a plot road read by kitFaceOf is the plaque's Ghi chú, never a Mất piece. Numbers from BAL (law 4) */
+function kitPgDFocus(){const W=o=>word(o),G=BAL.kitpage.demo.gift,hk=BAL.time.cost.harm,ev=BAL.ag&&BAL.ag.ev&&BAL.ag.ev.one!=null?BAL.ag.ev.one:G.th;
+ const T1=`${W(45)} · tốn: 0 đến ${hk+1} khắc, Bạc 0 đến ${G.bac*3} · thành: a`,T2=`${W(70)} · tốn: Bạc 0 đến ${G.bac}, ${hk} đến ${hk+1} khắc · thành: b`;
+ const rng=typeof kitLineRange==="function"?kitLineRange([T1,T2],{sure:1}):T1;
+ const evL=`${W(55)} · thành: chứng cứ +${ev}, Tâm cơ +${G.hh} · hỏng: cung nữ báo chủ: nàng nắm ${ev} chứng cứ`;
+ const plot=`${W(45)} · tốn: ${hk} khắc · thành: nàng trúng độc · hỏng: oán ta ++ · kèm: Bày mưu bỏ thuốc: chuẩn bị ${G.th+1} tuần chờ ngày yến · ra tay ngay chỉ ${W(20)} – nàng sinh nghi thì đành bỏ mưu`;
+ let F={duoc:[],mat:[],road:[],word:""};try{const d=document.createElement("div");d.innerHTML=kitParse(plot);F=kitFaceOf(d)}catch(e){}
+ const lk=`Lấy của · nặng: Bạc ${G.bac*2} (chưa làm được: cần Tâm cơ ${G.bac+10})`;
+ const box=(a,face)=>typeof kitFocus==="object"&&kitFocus.btn?`<div class="kpk kpk-kv1 kpk-still" style="position:relative;width:auto;height:auto;z-index:auto;pointer-events:auto;margin:0 0 10px"><div class="kpk-n kpk-up${face?"":" kpk-wrap"}" style="position:relative;left:auto;top:auto;width:${(KIT_PLAQUE.faceW||{}).kv1||250}px;max-width:100%;box-sizing:border-box;height:auto;contain:none;--kph:${KIT_PLAQUE.h.kv1}px;--kpp:${KIT_PLAQUE.pic.kv1}px">${kitFocus.btn(a,0).replace('class="kfoc-b','class="kfoc-b kpk-b')}</div></div>`:"";
+ return `<div class="opts kitpg-ev"><button class="opt" data-m="0" data-kitsample="dr1">Dò la (cửa hai bậc)<small>${rng}</small></button><button class="opt" data-m="1" data-kitsample="de1">Dò la · chứng cứ<small>${typeof dilLine==="function"?dilLine({x:evL}):evL}</small></button></div>`
+  +box({id:"tc",n:"Lấy của",word:W(45),ton:`${hk} khắc · Bạc 0 đến ${G.bac*3} · ${lk}`},0)
+  +box({id:"pn",n:"Hãm hại · nặng",word:F.word||W(45),ton:`${hk} khắc`,duoc:F.duoc,mat:F.mat,road:F.road},1)}
 /* K-TIER-ROWS r3 (review/kit-tier-rows-r3): §6.2 K-FACE-ROLL a ROLLED card shows Thành · Bại · Kèm on its face (never behind «!»); §28.6 K-FACE-RCV a receiver card
    read from its own line («được: … · mất: … · kèm: …»): a named other person keeps the name, HER regard «ta quý người ấy −»; §102.7b K-SPK-FACE the speaker's face + name
    in the story box (faces row part). Every number from BAL (law 4); people = the live cast */
@@ -106,6 +120,7 @@ KIT_SAMPLES.push(
  {id:"§53",title:"Event option in cost mode: odds meter + Tốn + kitHintRow (no Tốn when free; certain = Nắm chắc)",html:kitPgEvOpts},
  {id:"§53c",title:"K-TIER-ROWS r3 · rolled card face Thành · Bại · Kèm (K-FACE-ROLL) · receiver card from its line, named people keep their names (K-FACE-RCV) · speaker face + name in the story box (K-SPK-FACE)",html:kitPgFaceR3},
  {id:"§53b",title:"K-TIER-ROWS r2 · plaque face (odds · Tốn · Được · Mất) · tier face = range over its kept ways · talk set marks + / ++ / +++ (BAL.mark.set)",html:kitPgPlaqueFace},
+ {id:"§53d",title:"B-KIT-D · door range over tier ranges = one range per unit (K-TIER-RANGE-DUP) · proof counts exact «Chứng cứ +N» (K-EVID-EXACT) · lifted plaque Tốn with a condition note wraps (K-PLAQUE-TONCUT) · plot road = plaque Ghi chú, never Mất (K-PLAQUE-NOTE)",html:kitPgDFocus},
  {id:"§53",title:"K-TIER-ROWS · door / tier row faces: a «tốn:» price stays in Tốn (never a gain) · «nàng nắm chứng cứ về ta +» · Bại at every hint level · a failure's gain in green · Tốn item (tonIt)",html:kitPgTierRows},
  {id:"§104",title:"kitRing «vòng người · vòng nhóm»: the ring of a place (front bright, others dim; spin / ‹ › / tap a side slot; tap the front = big figure LEFT + thẻ gỗ RIGHT; groups = one slot per real group, «Đứng nghe» / «Nói với …»; opens a live ring)",html:()=>`<button class="kbtn" data-kitsample="ring" onclick="kitRing.open({people:liveRivals(true).filter(v=>v.alive&&!v.out).slice(0,6).map(rp),mode:'person'})">Vòng người</button> <button class="kbtn" data-kitsample="ringg" onclick="kitRing.open({people:liveRivals(true).filter(v=>v.alive&&!v.out).slice(0,6).map(rp),mode:'group'})">Vòng nhóm</button> <button class="kbtn" data-kitsample="ringinfo" onclick="kitPgRingInfo(1)">Vòng người · khung trái</button>`},
  {id:"§102",title:"kitStage «sân khấu không khung»: ONE figure (the speaker; her figure only on a two-person dialogue), story box, the hand at the foot; §102.2 dialogue = lines one by one, then thẻ gỗ (opens a live frame)",html:()=>`<button class="kbtn" data-kitsample="stage" onclick="kitPgHand(4)">Sân khấu · bàn bài</button> <button class="kbtn" data-kitsample="stagetalk" onclick="kitPgHand(4,1)">Sân khấu · đối thoại</button>`},
