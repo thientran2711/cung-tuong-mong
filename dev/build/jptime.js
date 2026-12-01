@@ -172,7 +172,14 @@ function ptPid(s,owner){if(!s)return null;if(s.sid!=null)return"s"+s.sid;const o
 function ptPerson(a){if(!a)return null;if(a.sid!=null){for(const s of S.staff||[])if(s&&s.sid===a.sid)return s;return null}return S.maid||null}
 function ptFree(s,owner){const id=ptPid(s,owner);return !!s&&!ptBusy(id)}
 /* the person she sends for a task with no named servant (đưa lời mời, dò nơi ở, …): her runner (jhc), else the best free servant, else her maid */
-function ptRunner(){try{const b=bestSent(S);if(b&&ptFree(b))return b}catch(e){}if(S.maid&&S.maid.name&&ptFree(S.maid))return S.maid;return null}
+/* B-CHAIN-2 rest (Foreman B c4 01/12, whole group of the auto-picks; real-world law): the runner is taken only from those free in the day
+   record NOW — not on her rest turn / asleep / on the night watch, not away on her own errand or a deed (j95s j95sBusy). Was: only «not already
+   sent» (ptBusy), so ~7 % of sends took a maid whose record row said «đến lượt nghỉ của nàng». Order kept: her best messenger, her ma ma, then
+   the others of her people by thiện cảm. No record (co-op, j95 off): as before. */
+function ptRestOK(s){try{if(typeof j95on!=="function"||!j95on()||!S.roster||typeof j95kh!=="function")return true;const e=S.roster.P[ptPid(s)];const x=e&&e[j95kh()];if(!x)return true;
+ const a=x[1]||"";return !(a==="shift"||a==="sleep"||a==="nightw"||(typeof j95sBusy==="function"&&j95sBusy(x)))}catch(e){return true}}
+function ptRunner(){const ok=s=>!!s&&ptFree(s)&&ptRestOK(s);try{const b=bestSent(S);if(ok(b))return b}catch(e){}if(S.maid&&S.maid.name&&ok(S.maid))return S.maid;
+ try{const o=(S.staff||[]).filter(s=>s&&!s.out&&!s.spyFor&&s.sid!=null&&ok(s)).sort((a,b)=>(b.loyal||0)-(a.loyal||0));if(o.length)return o[0]}catch(e){}return null}
 function ptNoRunner(){return"không còn ai rảnh để sai (người hầu đang đi việc)"}
 /* live-bugs-2711: the TRUE reason no servant can be sent (bestSent null): none in her household / none trusted enough to send (jtin BAL.tinLv.send) / all out on errands */
 function ptNoSentWhy(){try{const L=(S.staff||[]).filter(s=>s&&!s.spyFor);if(!L.length)return"trong cung chưa có người hầu nào để sai";

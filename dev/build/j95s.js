@@ -141,7 +141,7 @@ function j95sNpcPick(R,o,oid,H,k,free){const B=BAL.slv.ent;const r=j95rng(j95has
  return{ids:mem.map(q=>q.id),why:w}}
 /* the player's pick of today, or (no picker today: a summons, an event moved her) the NPC rule for her too, said so in the reason */
 function j95sPickOf(R,o,oid,H,k,free){const d=j95sDay();
- if(o===S){const E=S.ent;if(E&&E.d===d)return{ids:(E.ids||[]).slice(),why:E.ids&&E.ids.length?`ngươi chọn ${E.ids.length} người theo hầu hôm nay`:"ngươi đi một mình hôm nay",me:1};
+ if(o===S){const E=S.ent;if(E&&E.d===d)return{ids:(E.ids||[]).slice(),why:E.ids&&E.ids.length?(E.auto?"thân cận theo hầu như thường lệ":`ngươi chọn ${E.ids.length} người theo hầu hôm nay`):"ngươi đi một mình hôm nay",me:1};
   const P=j95sNpcPick(R,o,oid,H,k,free);P.why="ngươi đi gấp, không kịp chọn: "+P.why.replace(/^.*?ngươi chọn/,"theo lệ chọn");return P}
  /* stored once she really takes someone; nobody free at this outing → she walks alone now and picks at her next outing */
  const N=j95sEntN();if(N.P[oid])return N.P[oid];const P=j95sNpcPick(R,o,oid,H,k,free);if(P.ids.length)N.P[oid]=P;return P}
@@ -229,19 +229,25 @@ Object.assign(window,{j95here,j95whereId});
    option rows, .ksel, kitOff). Gain and loss (law 3): who walks with her sees what she sees (more eyes: news reaches her from them, jagknow), and
    knows what she does there (more mouths: they may tell it on, the gossip chain); who stays keeps the palace. Two-way: NPC mistresses pick by
    j95sNpcPick. Off in co-op (j95on false: the record is off there) and for a servant start (isSrv) / a home life (isKc). */
+/* B-CHAIN-2 (keeper finding 01/12, law 3): one walking with her NOW (today's pick, her row = following her / on her way to her) is free FOR HER —
+   the same rule as an NPC mistress's retinue (j95sPick `prev`: following her / on her way to her = in the retinue). Was: her row is
+   not "home", so the change-mode picker greyed her («theo hầu chủ ở … · không theo được hôm nay»), did not pre-select her, and «Giữ những người này»
+   was greyed «chưa chọn ai»: she could not keep her current pick. */
+function j95sWithMe(id,x){if(!x||!S.ent||S.ent.d!==j95sDay()||!(S.ent.ids||[]).includes(id))return false;const a=x[1]||"";
+ return x[2]==="me"&&(a==="follow"&&!j95sBusy(x)||a==="go")}/* on her way to her (jwalk «go», x[2] = me) = in the retinue, as j95sPick `prev` */
 function j95sMine(){const R=S.roster;if(!R||R.key!==j95key())return[];const kh=j95kh();const L=[];
- const add=(id,s,role,close)=>{const e=R.P[id];if(!e)return;const x=e[kh];L.push({id,s,name:s.name,role,close,x,free:j95sFree(x,"home")})};
+ const add=(id,s,role,close)=>{const e=R.P[id];if(!e)return;const x=e[kh];const w=j95sWithMe(id,x);L.push({id,s,name:s.name,role,close,x,withMe:w,free:w||j95sFree(x,"home")})};
  const tcI=s=>typeof thcIs==="function"?thcIs(S,s):s===S.maid;/* jtc: the close one = her chosen thân cận */
  if(S.maid&&S.maid.name)add("mm:me",S.maid,kitMaidTitle(),tcI(S.maid));
  for(const s of S.staff||[])if(s&&!s.out&&s.sid!=null)add("s"+s.sid,s,s.role==="eunuch"?"Thái giám":tcI(s)?"Cung nữ thân cận":"Cung nữ",tcI(s));
  return L}
 const J95S_ENT_T=["Hôm nay ra khỏi cung, ngươi dẫn ai theo? Chọn bao nhiêu người cũng được, trong những người đang ở cung và rảnh. Đã đi rồi thì hôm nay không gọi thêm người được nữa.","Người theo hầu thấy những gì ngươi thấy, có thêm tai mắt cho ngươi; nhưng họ cũng biết việc ngươi làm và có thể kể lại với người khác. Người ở lại trông cung."];
-function j95sEntAsk(k){const L=j95sMine();if(!L.some(p=>p.free))return false;/* nobody free: no card, she goes alone; the card comes at her next departure */
- const opts=L.map(p=>{const c={n:p.name,fx:{},kgp:p.s,entId:p.id,sel:p.free&&p.close,x:`${p.free?"thành: theo hầu, thấy giùm ngươi những gì xảy ra · ":""}(${p.role.toLowerCase()}, thiện cảm ${Math.round(p.s.loyal||0)}${p.free?", đang ở cung và rảnh":""})`};/* E-GAIN3-LIVE law 3: a free person's row names what taking her gives (J95S_ENT_T[1]); the price «họ biết việc ngươi làm» stays on «Lên đường» *//* not free: her reason is the Cần row (kitOff), never repeated here *//* a person's status = neutral info: the kit Ghi chú row (a whole "(…)" value), the same for every person row (review FAIL 3) */
+function j95sEntAsk(k,chg){const L=j95sMine();if(!L.some(p=>p.free)){if(chg)try{kitNotice({id:"entpick",line:"Không ai rảnh theo hầu lúc này"})}catch(e){}return false}/* nobody free: no card, she goes alone; the card comes at her next departure */
+ const opts=L.map(p=>{const c={n:p.name,fx:{},kgp:p.s,entId:p.id,sel:p.free&&(chg&&S.ent&&S.ent.d===j95sDay()?(S.ent.ids||[]).includes(p.id):p.close),x:`${p.free?"thành: theo hầu, thấy giùm ngươi những gì xảy ra · ":""}(${p.role.toLowerCase()}, thiện cảm ${Math.round(p.s.loyal||0)}${p.free?", đang ở cung và rảnh":""})`};/* E-GAIN3-LIVE law 3: a free person's row names what taking her gives (J95S_ENT_T[1]); the price «họ biết việc ngươi làm» stays on «Lên đường» *//* not free: her reason is the Cần row (kitOff), never repeated here *//* a person's status = neutral info: the kit Ghi chú row (a whole "(…)" value), the same for every person row (review FAIL 3) */
   if(!p.free)kitOff(c,j95sNotFree(p.x),"không theo được hôm nay");return c});
- const go=ids=>{S.ent={d:j95sDay(),ids,at:k};let ok=false;try{goTo(k);ok=S.place!=="home"||Q.length>0}catch(e){j95sErr("ent",e)}if(!ok)delete S.ent;/* she did not leave (a gate, no khắc): the card comes again */};
- const goOpt={n:"Lên đường",fx:{},entGo:1,x:"",go:()=>go(opts.filter(c=>c.entId&&c.sel&&!c.off).map(c=>c.entId))};
- opts.push(goOpt,{n:"Đi một mình",fx:{},x:"thành: việc ngươi làm bên ngoài được giữ kín, mọi người ở lại trông cung · mất: không ai thấy giùm ngươi",go:()=>go([])},{n:"Thôi",fx:{},x:""});
+ const go=ids=>{if(chg){S.ent={d:j95sDay(),ids,at:k};try{j95sEntSettle(0)}catch(e){j95sErr("entSettle",e)}return}/* CA-B1 change mode: today's pick only, no walk */S.ent={d:j95sDay(),ids,at:k};let ok=false;try{goTo(k);ok=S.place!=="home"||Q.length>0}catch(e){j95sErr("ent",e)}if(!ok)delete S.ent;/* she did not leave (a gate, no khắc): the card comes again */};
+ const goOpt={n:chg?"Giữ những người này":"Lên đường",fx:{},entGo:1,x:"",go:()=>go(opts.filter(c=>c.entId&&c.sel&&!c.off).map(c=>c.entId))};
+ opts.push(goOpt,{n:"Đi một mình",fx:{},x:"thành: việc ngươi làm bên ngoài được giữ kín, mọi người ở lại trông cung · mất: không ai thấy giùm ngươi",go:()=>go([])},{n:"Thôi",fx:{},x:chg?"giữ như cũ":""});
  j95sEntX(opts);
  /* no `who`: a list of her people, nobody speaks — a person pop-up always carries the event banner (KIT 50 / OD:L448), and law 10 allows a big
     picture only when the content fits without scrolling (review FAIL 4); the people are the option rows themselves */
@@ -263,5 +269,30 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 function j95sEntNeed(k){try{if(!j95sOn()||!j95on()||!S||S.dead||S.out||S.confined||Q.length)return false;if(!k||k==="home"||S.place!=="home"||k===S.place)return false;
   if(window.__accSilent||window.__accStay||window.__j95sEntOff)return false;if(typeof isSrv==="function"&&isSrv())return false;if(typeof isKc==="function"&&isKc())return false;
   if(S.ent&&S.ent.d===j95sDay())return false;if(typeof accessOf==="function"){const a=accessOf(S,k);if(a&&!a.ok)return false}return true}catch(e){return false}}
-(function(){const g0=goTo;goTo=function(k){if(j95sEntNeed(k)&&j95sEntAsk(k))return;return g0.apply(this,arguments)}})();
+/* CA-B1 (MAIN 217 chain-audit, owner law 2 «NO MULTI-STEP CHAINS» OD 30/11 ~08:05Z): the walk no longer stops on «Chọn người theo hầu» (+2 taps on
+   EVERY walk, the most repeated chain of the game). Her first departure of the day takes the DEFAULT at once, 0 taps: her thân cận (jtc thcIs) when
+   she is free, else the most trusted free one of her people, else she walks alone (said on the chip). She changes it only ON DEMAND: the §42.2 notice chip «<tên> theo hầu · Đổi người» (chipGo) and
+   its «Tin báo» row open the SAME picker card (j95sEntAsk, change mode: «Giữ những người này» sets today's pick, no walk). Feature kept (law 2):
+   any number of people, greyed reasons, gain and loss lines; the picker never comes uninvited. */
+function j95sEntAuto(k){const L=j95sMine(),F=L.filter(p=>p.free);let P=F.filter(p=>p.close);
+ if(!P.length&&F.length)P=[F.slice().sort((a,b)=>(b.s.loyal||0)-(a.s.loyal||0))[0]];/* her thân cận is busy: the most trusted free one (thiện cảm), one person */
+ S.ent={d:j95sDay(),ids:P.map(p=>p.id),at:k,auto:1};return P}
+/* B-CHAIN-2 rest (Foreman B c4 01/12; law 3 «the chip says what the record holds», real-world law): the walk takes 1–2 khắc and the record
+   (j95sPick) judges who comes at the khắc the outing STARTS. The default was judged at the khắc she LEFT, so a maid whose rest turn
+   («đang nghỉ theo lượt») began on the way was picked, the record rightly left her home, and the chip still said «<tên> theo hầu».
+   Now, once she is out: the record is brought up to date (j95sync), the default is taken AGAIN at this khắc (those already with her stay, as
+   j95sPick `prev`; one resting / called away is replaced by the next free one, same rule: thân cận first, else the most trusted), and today's pick
+   + the chip = who the record holds with her. Change mode: the chip names who is with her now; a newly picked one who cannot join this outing
+   (nobody is added once out) is told as joining from her next outing. */
+function j95sEntSettle(auto){if(!S||!S.ent||S.ent.d!==j95sDay())return;try{j95sync()}catch(e){j95sErr("entSync",e)}
+ if(auto&&S.place!=="home"){const L=j95sMine();const ids=S.ent.ids||[];if(L.filter(p=>p.withMe).length<ids.length){const F=L.filter(p=>p.free);let P=F.filter(p=>p.close);
+   if(!P.length&&F.length)P=[F.slice().sort((a,b)=>(b.withMe-a.withMe)||(b.s.loyal||0)-(a.s.loyal||0))[0]];S.ent.ids=P.map(p=>p.id);try{j95sync()}catch(e){j95sErr("entSync",e)}}}
+ const L=j95sMine(),ids=S.ent.ids||[];const W=L.filter(p=>p.withMe),later=S.place==="home"?[]:L.filter(p=>ids.includes(p.id)&&!p.withMe&&p.free);
+ if(auto)S.ent.ids=W.map(p=>p.id);/* the default = who really came */
+ j95sEntTell(S.place==="home"?L.filter(p=>ids.includes(p.id)):W,later)}
+function j95sEntTell(P,later){try{if(typeof kitNotice!=="function")return;const nm=P.map(p=>p.name).join(", ");const lt=(later||[]).map(p=>p.name).join(", ");
+ kitNotice({id:"entpick",line:nm?`${nm} theo hầu`:"Ngươi đi một mình",text:(nm?`${nm} theo hầu ngươi hôm nay, thấy giùm ngươi những gì xảy ra; người theo hầu cũng biết việc ngươi làm, có thể kể lại với người khác.`:"Lúc này không ai theo hầu, ngươi đi một mình.")+(lt?` ${lt} theo hầu từ lần ngươi ra ngoài sau.`:""),
+  kind:"ent",chipGo:1,goLabel:"Đổi người",go:()=>{if(!Q.length)j95sEntAsk(S.ent&&S.ent.at||S.place,1)}})}catch(e){j95sErr("entTell",e)}}
+(function(){const g0=goTo;goTo=function(k){if(!j95sEntNeed(k))return g0.apply(this,arguments);const P=j95sEntAuto(k);const r=g0.apply(this,arguments);
+ if(S.place==="home"&&!Q.length)delete S.ent;/* she did not leave (a gate, no khắc): the default is taken again at her next departure */else{try{j95sEntSettle(1)}catch(e){j95sErr("entSettle",e);j95sEntTell(P)}}return r}})();
 Object.assign(window,{j95sMine,j95sEntAsk});
