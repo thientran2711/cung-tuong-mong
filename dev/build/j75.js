@@ -124,7 +124,9 @@ const pregCard=rcpReg("pregFind",(h,canHide)=>{const card={ev:1,showOut:true,t:"
   card.opts=[{n:"Giấu thai",fx:{},x:pregHideX(),go:()=>{S.hidden=true;S.pgHW=1;log(`Ngươi giấu thai: còn ${pregHideLeft(S)} tuần bụng mới lộ, phi tần chưa ai biết.`)}},
   {n:"Báo tin cho Hoàng thượng",fx:a.fx,x:a.x,go:a.go}];
   /* PREG-ROADS law 2: one flat set Nhẹ Giấu · Vừa Báo tin · Nặng Báo tin + «Ngự y chăm thai» (Tốn bạc; jpregroads) */
-  if(typeof pgCareCost==="function"&&S.court&&S.court.ty){const cc=pgCareCost(S),a2=pregAnnRoad(0,1);card.opts.push({n:"Báo tin, xin ngự y chăm thai",fx:Object.assign({},a.fx,{bac:-cc}),x:`được: ${pgCareG()} · ${a2.x} · kèm: ${pgCareR()}`,go:()=>{a.go();/* E2-N3-THAI-3: the same act as the Giữ thai Vừa «ngự y chăm thai» variant (jgthai gtNgy) */if(typeof gtNgy==="function")log(gtNgy(S));else pgCareStart(S)}})}}
+  /* E2-PREG-TAPS-2 (RV-E2-40 FAIL 1, Foreman E2 c5 ruling (1)): this road IS the hidden Thai set's Nặng — ONE builder jgthai gtBao (the same Tốn: the gtNang
+     bạc rule, the same result: pregAnnRoad + gtNgy), never a copy here */
+  const b=typeof gtBao==="function"?gtBao(S):null;if(b&&b.ngy)card.opts.push({n:"Báo tin, xin ngự y chăm thai",fx:Object.assign({},b.w,b.c),x:`được: ${pgCareG()} · ${pregAnnRoad(0,1).x} · kèm: ${pgCareR()}`,go:()=>{b.go()}})}
  else card.btn="Đã hiểu";return card});
 /* the hidden chip / Ân sủng cell opens the same card (owner OD 30/11 01:20Z (2): she can decide later) */
 function pregAskCard(){return pregCard(`<p>${pregTxt(S,true)}. Phi tần chưa ai biết.</p>`,true)}

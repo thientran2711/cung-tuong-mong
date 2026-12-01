@@ -50,9 +50,9 @@ async function pick(p,name){/* the lifted card's confirm: tap the same card agai
   if(!chip)console.error(tag+' top bar now: '+await p.evaluate(()=>{const e=document.getElementById('k3tt');return (e?e.innerText.replace(/\s+/g,' '):'no #k3tt')+' :: '+JSON.stringify({preg:S.preg,hid:S.hidden,unk:S.pregUnk,out:S.out,dead:S.dead,road:window.kitRoad&&kitRoad(),place:S.place,buoi:S.buoi,hud2:!!document.querySelector('#hud2 .hc[data-hx="preg"]')})}));if(!chip)F('no top-bar chip');else{const tx=T(await chip.textContent());if(tx!=='Giấu thai4/27 tuần'&&tx!=='Giấu thai 4/27 tuần')F('chip text '+tx);
    await chip.tap();await p.waitForTimeout(800);r=await p.evaluate(()=>({t:Q[0]&&Q[0].t,n:(Q[0]&&Q[0].opts||[]).map(o=>o.n)}));
    /* E2-PREG-TAPS (CA-E3): the hidden chip opens the ONE Thai set — Nhẹ An thai · Vừa Canh giữ · Nặng Báo tin có thai (+ Lui) */
-   if(r.t!=='Long thai · đang giấu'||JSON.stringify(r.n.slice(0,3))!=='["An thai · nhẹ","Canh giữ long thai · vừa","Báo tin có thai · nặng"]')F('chip tap → '+JSON.stringify(r));
+   if(r.t!=='Long thai · đang giấu'||JSON.stringify(r.n.slice(0,3))!=='["An thai · nhẹ","Canh giữ long thai · vừa","Báo tin, xin ngự y chăm thai · nặng"]')F('chip tap → '+JSON.stringify(r));
    const s0=await p.evaluate(()=>({sung:S.sung,th:S.th,ann:BAL.tw.g.ann}));
-   await lift(p,'Báo tin có thai · nặng');await pick(p,'Báo tin có thai · nặng');for(let i=0;i<8&&await p.evaluate(()=>S.hidden);i++){await p.waitForTimeout(500);const c=await p.$('#modal .khconf:not([hidden]), #modal .klift .kcheck, #modal [data-khok]');if(c)await c.tap().catch(()=>{})}
+   await lift(p,'Báo tin, xin ngự y chăm thai · nặng');await pick(p,'Báo tin, xin ngự y chăm thai · nặng');for(let i=0;i<8&&await p.evaluate(()=>S.hidden);i++){await p.waitForTimeout(500);const c=await p.$('#modal .khconf:not([hidden]), #modal .klift .kcheck, #modal [data-khok]');if(c)await c.tap().catch(()=>{})}
    r=await p.evaluate(()=>({q:Q.length&&Q[0].t,hid:S.hidden,sung:S.sung,th:S.th,lg:S.logs.slice(0,8).join(' | ').replace(/<[^>]*>/g,'')}));
    if(/^Long thai/.test(r.q||''))F('Báo: card did not close');if(r.hid)F('Báo: still hidden');
    if(r.sung<=s0.sung)F(`Báo: Sủng ${s0.sung} → ${r.sung}`);if(r.th<s0.th)F(`Báo: Thái hậu ${s0.th} → ${r.th}`);
@@ -77,7 +77,7 @@ async function pick(p,name){/* the lifted card's confirm: tap the same card agai
   await p.close()}
  /* source checks (the built all.js): the j2 act reads the same road; no typed pregnancy numbers left on these cards */
  {const js=fs.readFileSync(path.join(path.dirname(IDX),'build/all.js'),'utf8');
-  if(!/function gtBao\(p\)\{const a=pregAnnRoad\(1\)/.test(js))fails.push('the Thai set Nặng «Báo tin» (jgthai gtBao) does not use pregAnnRoad');if(/X\.push\(\{n:"Báo tin có thai"/.test(js))fails.push('E2-PREG-TAPS: the j2 Hành sự twin «Báo tin có thai» is back');
+  if(!/function gtBao\(p\)\{[^\n]*const a=mine\?pregAnnRoad\(1\)/.test(js))fails.push('the Thai set Nặng «Báo tin» (jgthai gtBao) does not use pregAnnRoad');if(/X\.push\(\{n:"Báo tin có thai"/.test(js))fails.push('E2-PREG-TAPS: the j2 Hành sự twin «Báo tin có thai» is back');
   for(const re of [/fx:\{sung:6,th:5\}/,/ap\(p,\{sung:6,th:5\}\)/,/p\.preg===4&&p\.hidden/,/w:\{bac:-80\},l:\{danh:-5\}/,/c:\{bac:-30\},o:od\(BAL\.odb\.j22\.odO_4/,/\(a\.bac\|\|0\)>=30&&cyKnows/,/S\.preg&&S\.hidden&&S\.preg<=3/])if(re.test(js))fails.push('typed number left: '+re);
   for(const w of ['x:`hết cái thai lệch sổ Kính sự phòng (thôi bị tra sổ), mất đứa bé','x:"giữ được mạng (vào lãnh cung), hắn bị xử trảm','x:"sổ khớp ngày, hết bị nghi'])if(!js.includes(w))fails.push('j22 family line missing: '+w)}
  await b.close();

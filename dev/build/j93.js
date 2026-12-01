@@ -27,7 +27,7 @@ function kmEsc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;"
 /* ---------- queue: one big moment at a time, after blocking screens ---------- */
 const KMQ=[];let kmBusy=false;
 function kmFree(job){const d=document.getElementById("dawn");if(!(job&&job.kend)&&kitEndUp())return false;/* END CARD HOLD (MAIN 179, law 11 with RANK SCREEN FIRST): while an end card is up (the life end, or a living ending card such as «Đại kết cục» drawn .kes), no kit scene opens over it — it waits; a dead life drops them (kmLifeOver) */
- if(d&&!d.hidden&&d.classList.contains("on")&&!(job&&job.kfirst))return false;/* E2-PREG-TAPS: the birth (kfirst) opens the morning, before the dawn book */
+ if(d&&!d.hidden&&d.classList.contains("on"))return false;/* E2-PREG-TAPS-2 (RV-E2-40 FAIL 3, law 9): no scene over the dawn — opening the birth ABOVE #dawn needs a new kit layer (KIT REQUEST K-KM-FIRST to Foreman B); the birth (kfirst) plays first right after it */
  if(document.getElementById("kpodov")||document.querySelector('[id^="kroul"],.kroul-ov'))return false;if(document.getElementById("kmrew"))return false;return true}
 function kmPush(fn){if(kmLifeOver()&&!(fn&&fn.kend))return;KMQ.push(fn);if(fn&&(fn.kend||fn.krank))kmPump();else{clearTimeout(kmPump.t);kmPump.t=setTimeout(kmPump,0)}}
 /* RANK SCREEN FIRST (MAIN 179 rule, DLG-DEAD-BTN-2, Foreman F s2h FLIGHT2-S2H on LIVE 772bee4f: the «Bổng lộc tháng chín» chest sat over the board while
@@ -78,7 +78,7 @@ function kmReset(){kmGen++;KMQ.length=0;kmBusy=false;clearTimeout(kmPump.t);
  try{document.querySelectorAll(".kmov,#kmrew,.kmfly,.kmalarm").forEach(e=>e.remove())}catch(e){}}
 function kmPump(){if(kmLifeOver())for(let i=KMQ.length-1;i>=0;i--)if(!(KMQ[i]&&KMQ[i].kend))KMQ.splice(i,1);if(kmBusy||!KMQ.length)return;
  let qi=KMQ.findIndex(f=>f&&(f.kend||f.krank));/* RANK SCREEN FIRST: the ending's entrance / a rank scene goes ahead of every queued reward or notice */
- /* E2-PREG-TAPS (CA-E3): BIRTH FIRST — the birth bloom (kfirst) goes ahead of the dawn book and the month rewards / notices; a rank scene still goes before it */
+ /* E2-PREG-TAPS (CA-E3): BIRTH FIRST — the birth bloom (kfirst) goes ahead of the month rewards / notices, right after the dawn scene (kmFree; E2-PREG-TAPS-2); a rank scene still goes before it */
  const qf=qi<0?KMQ.findIndex(f=>f&&f.kfirst):-1;
  if(!kmFree(KMQ[qi>=0?qi:qf>=0?qf:0])||(qi<0&&qf<0&&kmRankWait())){/* the birth is the cause of its own promotion: it plays first, the rank screen right after (a queued rank SCENE still goes first) */clearTimeout(kmPump.t);kmPump.t=setTimeout(kmPump,250);return}
  if(qi<0)qi=KMQ.findIndex(f=>f&&(f.kend||f.krank));if(qi<0)qi=KMQ.findIndex(f=>f&&f.kfirst);if(qi<0)qi=0;/* kmRankWait may have drawn a pending rank change (kmDiff) into the queue */
@@ -255,7 +255,7 @@ function kitCalendar(el,o){if(!el)return null;o=o||{};const d=document.createEle
 /* ================= 6 CÓ THAI / SINH CON / CHẾT ================= */
 function kitBloom(o){o=o||{};const pet=Array.from({length:12},(_,i)=>`<img class="kmpet" src="${KM_DIR}mo-petal-peach.webp" alt="" style="--a:${i*30}deg;--d:${(.55+(i%4)*.08)*BAL.pace}s;--v:${110+(i*29)%80}px;width:${Math.round(15*(typeof kfUnit==="function"?kfUnit():1))}px">`).join("");
  const html=`<div class="kmbloom"><div class="kmglow"></div><img class="kmpeony" src="${KM_DIR}mo-peony.webp" alt="" draggable="false">${pet}<div class="kmbcap"><b>${kmEsc(o.title||"")}</b>${o.sub?`<small>${kmEsc(o.sub)}</small>`:""}</div></div>`;
- const job=done=>kmStage("km-bloom"+(o.first?" km-first":""),html,{dur:1800,hold:1600,onEnd:done});if(o.first)job.kfirst=1;kmPush(job)}/* km-first: the birth opens the morning ABOVE the dawn scene (z 9300 > .dawn.kne-day 9200) */
+ const job=done=>kmStage("km-bloom",html,{dur:1800,hold:1600,onEnd:done});if(o.first)job.kfirst=1;kmPush(job)}/* kfirst (queue ORDER only, the plain kit bloom): the birth goes ahead of the month rewards / the news, after the dawn (E2-PREG-TAPS-2, law 9) */
 function kitInk(o){o=o||{};const html=`<div class="kmink"><img class="kmblot b1" src="${KM_DIR}mo-ink.webp" alt="" draggable="false"><img class="kmblot b2" src="${KM_DIR}mo-ink.webp" alt="" draggable="false"><div class="kmicap"><b>${kmEsc(o.title||"Hồng nhan bạc mệnh")}</b><small>Mở Sổ luân hồi</small></div></div>`;
  /* death jumps the queue: nothing else matters now */
  KMQ.length=0;const job=done=>kmStage("km-inkov",html,{dur:2000,hold:900,onEnd:done});job.kend=1;kmPush(job)}
@@ -368,8 +368,8 @@ function kmStep(kind,o){o=o||{};try{if(!kmOn())return false;if(kind==="up")kitEd
  if(KMS===S&&KMSNAP){const b=kmSnap();for(const k of ["srv","rank","out","preg","kids"])KMSNAP[k]=b[k]}return true}catch(e){console.error(e);return false}}
 function kmSnap(){return{srv:typeof isSrv==="function"&&isSrv(),rank:kmPre()?null:S.rank,out:!!S.out,preg:!!(S.preg&&!S.pregUnk),kids:(S.kids||[]).length,inv:(S.inv||[]).slice(),dead:!!S.dead}}
 /* E2-PREG-TAPS (CA-E3 «birth FIRST in the morning»): the birth bloom is queued AT the birth (j75 pregMonth wrapper → kmBirth), not at the next
-   drawn render (kmDiff waits while the dawn covers the screen, so the bloom came after the book and the news); kfirst = ahead of the dawn and
-   the month rewards. kmDiff still blooms a birth made by any other code path (the snapshot is moved on here, so never twice). */
+   drawn render (kmDiff waits while the dawn covers the screen, so the bloom came after the book and the news); kfirst = right after the dawn scene,
+   ahead of «Tin trong cung» and the month rewards (E2-PREG-TAPS-2: «above the dawn» needs a kit layer, KIT REQUEST K-KM-FIRST — not built here). kmDiff still blooms a birth made by any other code path (the snapshot is moved on here, so never twice). */
 function kmBirthBloom(){const k=S.kids[S.kids.length-1];kitBloom({first:1,title:k&&k.sex==="m"?"Hạ sinh hoàng tử":"Hạ sinh công chúa",sub:k&&k.name?`${k.name} chào đời, mẹ tròn con vuông.`:"Mẹ tròn con vuông."})}
 function kmBirth(quiet){try{if(!S||S.dead||!kmOnAny())return;if(KMS===S&&KMSNAP){if(((S.kids||[]).length)<=KMSNAP.kids)return;KMSNAP.kids=(S.kids||[]).length}if(!quiet)kmBirthBloom()}catch(e){console.error(e)}}/* quiet: the «Sáng nay» card shows the birth (K-SANG-NAY row) — only the snapshot moves */
 function kmOnAny(){return typeof S!=="undefined"&&!!S}
@@ -424,7 +424,7 @@ window.kitReward=kitReward;window.kitFlyItem=kitFlyItem;window.kitAlarm=kitAlarm
 @keyframes kmIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes kmUp{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1}}
 /* stage overlay */
-.kmov.km-first{z-index:9300;background:#0e0b1cf2}.kmov{position:fixed;inset:0;z-index:9100;display:flex;align-items:center;justify-content:center;background:var(--km-dim);animation:kmFade .25s ease both;
+.kmov{position:fixed;inset:0;z-index:9100;display:flex;align-items:center;justify-content:center;background:var(--km-dim);animation:kmFade .25s ease both;
  padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;cursor:pointer;overflow:hidden}
 .kmov.km-out{animation:kmFadeOut .24s ease forwards}
 .kmst{position:relative;width:100%;max-width:760px;max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}

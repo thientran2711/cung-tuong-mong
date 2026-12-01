@@ -80,19 +80,32 @@ function gtNang(p){const H=BAL.ag.cx.hhShield,N=G().n,mo=G().m[3];const P=gtPat(
  const why=lk?`đang được che chở (còn ${gtLeft(p)} tuần)`:!P?`cần Hoàng hậu ${netHh("than")} hoặc Thái hậu ${netTh("th","than")}`:"";
  /* E2-N3-THAI-3 (law 2, Foreman E2 BAL call): Tốn rises with the tier at EVERY rank — the Nặng gift is at least the ngự y price (pgCareCost, the dearest Vừa)
     × BAL.gthai.n.cx (> 1), never under BAL.gthai.n.bac */
- let nb=N.bac;try{if(typeof pgCareCost==="function")nb=Math.max(nb,Math.ceil(pgCareCost(p)*N.cx))}catch(e){}
+ const nb=gtNangBac(p);
  const a={n:"Xin che chở long thai · nặng",t:P?`Dâng lễ, quỳ xin ${P.n} che chở long thai.`:"Xin Hoàng hậu hay Thái hậu che chở long thai.",c:{bac:-nb},o:P?odA(p,P.o):0,w:gain,l:loss,dom:"Sức khỏe",gt:3,lock:!!why,...(why?{t:why}:{}),
   x:`${P?P.n:"bề trên"} che chở: kẻ hại thai khó qua mắt nhất (canh giữ nặng, ${mo} tháng), ${H.sh} tháng phi tần khó hại ${nmP(p)}; tháng này an thai · hỏng: ${P?P.n:"bề trên"} không nhận lời`,
   go:function(){p.anthai=1;gtSet(p,3);p.shield=Math.max(p.shield||0,H.sh);const s=`${P?P.n:"Bề trên"} nhận lời che chở long thai của ${nmP(p)}: canh giữ bậc nặng ${gtLeft(p)} tuần, ${H.sh} tháng phi tần khó hại.`;a.rs=s;try{this.rs=s}catch(e){}if(me(p))log(s);return s},
   fail:function(){const s=`${P?P.n:"Bề trên"} không nhận lời che chở; ${who==="Ngươi"?"ngươi":p.name} mất lễ dâng.`;a.rf=s;try{this.rf=s}catch(e){}if(me(p))log(s);return s}};
  return a}
-/* E2-PREG-TAPS (CA-E3, law 2 ONE flat set): while SHE still hides it the Nặng of the set is «Báo tin có thai» (j75 pregAnnRoad — the same road as the found
-   card and the pillow «Báo tin có thai · vừa», e2-night-flow); once announced it is «Xin che chở long thai». The old Hành sự twin (j2) is gone.
-   PREG-SEQ (law 11, the same leak family): nothing of the set before the thái y has found it (S.pregUnk). */
-function gtBao(p){const a=pregAnnRoad(1);return{n:"Báo tin có thai · nặng",t:"Đang giấu thai. Báo tin thì được sủng ái, nhưng kẻ ác cũng biết.",c:{},o:100,fix:1,w:a.fx,x:a.x,xc:pregAnnRoad(0,1).x/* the chip card row: «mất:» (the event-card wording of the same road) */,dom:"Sức khỏe",gt:3,
- go:function(){a.go();const s=`Ngươi báo tin có thai: ${pregTxt(S,false)}.`;this.rs=s;return s}}}
-window.gtBao=gtBao;
-function gtActs(p){p=p||S;if(!p||!p.preg||p.fake||(p===S&&S.pregUnk))return[];const hid=p===S&&typeof pregCanHide==="function"&&pregCanHide(S);
+/* E2-PREG-TAPS (CA-E3, law 2 ONE flat set) + E2-PREG-TAPS-2 (RV-E2-40 FAIL 1–2, Foreman E2 c5 rulings (1)(2)): while the pregnancy is still HIDDEN the Nặng
+   of the set is the found card's 3rd road «Báo tin, xin ngự y chăm thai» — ONE builder (gtBao) for her set, the j75 found card and every NPC (cx3:gt3 while
+   she hides it: the MIRROR, law 1); «Xin che chở long thai» only once announced, for both (asking a patron reveals it anyway). Tốn = the gtNang bạc rule
+   (gtNangBac: ≥ the ngự y price × BAL.gthai.n.cx, never under BAL.gthai.n.bac) so Tốn Nhẹ < Vừa < Nặng (law 2). The announce = j75 pregAnnRoad for her
+   (the same road as the pillow «Báo tin có thai · vừa») and the two-way deed TW.announce for an NPC (same BAL.tw.g.ann gains, ghen, palace news); the
+   care = gtNgy (the Vừa «ngự y chăm thai» result). No thái y can care (old-save edge) → the plain announce road (reviewer fallback).
+   PREG-SEQ (law 11, the same leak family): nothing of the set before the thái y has found it (S.pregUnk). The old Hành sự twin (j2) is gone. */
+function gtNangBac(p){const N=G().n;let nb=N.bac;try{if(typeof pgCareCost==="function")nb=Math.max(nb,Math.ceil(pgCareCost(p)*N.cx))}catch(e){}return nb}
+function gtBaoNgy(p){if(typeof pgCanCare!=="function")return false;const h=p.hidden;p.hidden=false;try{return pgCanCare(p)}catch(e){return false}finally{p.hidden=h}}/* the care once it is announced */
+function gtBao(p){p=p||S;const mine=me(p),ngy=gtBaoNgy(p),A=BAL.tw.g.ann;const a=mine?pregAnnRoad(1):null;
+ const ann=()=>{if(mine){a.go();return ""}return TW.announce.run(p)||""};/* her gains: the card's w (j3 logChoice prints «Sủng a → b»); an NPC's: TW.announce applies BAL.tw.g.ann itself */
+ const w=mine?a.fx:{};
+ if(!ngy)return{n:"Báo tin có thai · nặng",t:"Đang giấu thai. Báo tin thì được sủng ái, nhưng kẻ ác cũng biết.",c:{},o:100,fix:1,w,ngy:0,x:mine?a.x:"",xc:mine?pregAnnRoad(0,1).x:"",dom:"Sức khỏe",gt:3,
+  go:function(){const r=ann();const s=mine?`Ngươi báo tin có thai: ${pregTxt(S,false)}.`:r;this.rs=s;return s}};
+ const nb=gtNangBac(p),ax=k=>mine?pregAnnRoad(k,1).x:`${k?"kèm":"mất"}: mọi phi tần ghen +${A[2]}`;
+ return{n:"Báo tin, xin ngự y chăm thai · nặng",t:`Báo tin có thai, xin ${pgDocN()} chăm thai đến ngày sinh.`,c:{bac:-nb},o:100,fix:1,w,ngy:1,
+  x:`${pgCareG()} · ${ax(1)}; ${pgCareR()}`,xc:`${pgCareG()} · ${ax(0)}; ${pgCareR()}`/* the chip card row: «mất:» (the event-card wording of the same road) */,dom:"Sức khỏe",gt:3,
+  go:function(){const r=ann();const s=gtNgy(p);const t=mine?s:`${r}; ${s}`;if(mine)log(s);this.rs=t;return t}}}
+window.gtBao=gtBao;window.gtNangBac=gtNangBac;
+function gtActs(p){p=p||S;if(!p||!p.preg||p.fake||(p===S&&S.pregUnk))return[];const hid=typeof pregCanHide==="function"&&pregCanHide(p);
  return[(P3C&&P3C.anthai?P3C.anthai(p):gtNhe(p)),gtVua(p),hid?gtBao(p):gtNang(p)]}
 window.gtActs=gtActs;
 
@@ -130,11 +143,13 @@ if(typeof agReg==="function"&&typeof p3O==="function"&&typeof p3Run==="function"
 
 /* ---------- NPCs (law 1): the same three Giữ thai acts in the consort provider (par3 pattern: p3O / p3Run, same functions, same BAL) ---------- */
 if(typeof agReg==="function"&&typeof p3O==="function"&&typeof p3Run==="function"){
- try{Object.assign(AGC3BTN,{gt2:"Canh giữ long thai",gt3:"Xin che chở long thai"});Object.assign(AGC3ACT,{gt2:"canh giữ long thai",gt3:"xin bề trên che chở long thai"})}catch(e){}
+ try{Object.assign(AGC3BTN,{gt2:"Canh giữ long thai",gt3:"Xin che chở long thai"});Object.assign(AGC3ACT,{gt2:"canh giữ long thai",gt3:"xin bề trên che chở long thai"/* while hidden the deed is gtBao: its go() writes «… báo tin có thai; … nhận chăm thai» */})}catch(e){}
  agReg("consort","gthai",(v,N,need)=>{const O=[];try{if(!p3On()||v===S||v.out||v.confined||!v.alive||!v.preg||v.fake)return O;const g=G().g;if(need&&g[need]==null)return O;
-  const P=x=>x&&O.push(x);/* E2-PARITY-FIX (law 1, Foreman E2 c4): no `!v.hidden` gate — her gtActs offers Canh giữ / Xin che chở while she hides the pregnancy, so the NPC does too */P(p3O(v,"gt2",gtVua(v),N,g,"self"));P(p3O(v,"gt3",gtNang(v),N,g,"greet"))}catch(e){agdErr("gthai",e)}return O});
+  const P=x=>x&&O.push(x);/* E2-PARITY-FIX (law 1): no `!v.hidden` gate — the NPC holds HER set. E2-PREG-TAPS-2 (Foreman E2 c5 ruling (2) MIRROR): while hidden her Nặng is
+     «Báo tin, xin ngự y chăm thai» (gtBao), so a hidden NPC's gt3 is that same deed; «Xin che chở» only once announced — gtActs(v)[2] picks it for both */
+  P(p3O(v,"gt2",gtVua(v),N,g,"self"));P(p3O(v,"gt3",gtActs(v)[2],N,g,"greet"))}catch(e){agdErr("gthai",e)}return O});
  agRunReg("cx3:gt2",v=>v.preg&&!v.fake?p3Run(v,gtVua(v),"gt2"):"");
- agRunReg("cx3:gt3",v=>v.preg&&!v.fake?p3Run(v,gtNang(v),"gt3"):"");
+ agRunReg("cx3:gt3",v=>v.preg&&!v.fake?p3Run(v,gtActs(v)[2],"gt3"):"");/* hidden → the announce + ngự y deed (gtBao), announced → Xin che chở (gtNang) */
  /* her An thai (P3C.anthai) and theirs: the nhẹ guard rides on it (the same Nhẹ result) */
  /* E2-N3-THAI-2 (law 1, ag-par3 «An thai card = P3C.anthai(S)»): ONE Nhẹ builder for her and every NPC — P3C.anthai IS gtNhe (chest item / own medicine /
     bought, + the nhẹ guard); her deck, the Thái y pop-up and the NPC deed cx3:anthai all call it */
