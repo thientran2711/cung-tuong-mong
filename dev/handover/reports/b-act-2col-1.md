@@ -12,7 +12,7 @@ KIT CHECK: reuses kitOptNarrow + kitOptCut (jopic §6.2h), ONE SET = ONE SIZE gr
 - 01/12 ~23:45Z: 4bf01596 scans updated for the keeper conditions; all AFTER = 0.
 
 ## JOB A — TWO COLUMNS (kit module dev/build/jkactcol.js, KIT §6.2n-2)
-Cause: one-column act-list rules on LIVE — jk4 §43  (Tư trang › Việc), jk4 §6.3  1 col, KK56  1 col. Fix: ONE picker kitActCols for every act-card list outside dialog options; 2 columns when every card reads well in a half cell (one-line title, kitOptNarrow / kitOptCut reused from jopic §6.2h, half cell ≥ 250 px), else the old 1-column stack (data-kac="1" leaves LIVE CSS). One list = one size kept (grid-auto-rows:1fr). Dialog options keep kitOptTier. A list of ONE card stays full width (Tư trang › Việc has several .rbtn groups; «Soát đồ» stands alone).
+Cause: one-column act-list rules on LIVE — jk4 §43 `.kpanec .rbtn{display:flex;flex-direction:column}` (Tư trang › Việc), jk4 §6.3 `.pc>.pcr .pcb/.rbtn` 1 col, KK56 `.pcb/.cards` 1 col. Fix: ONE picker kitActCols for every act-card list outside dialog options; 2 columns when every card reads well in a half cell (one-line title, kitOptNarrow / kitOptCut reused from jopic §6.2h, half cell ≥ 250 px), else the old 1-column stack (data-kac="1" leaves LIVE CSS). One list = one size kept (grid-auto-rows:1fr). Dialog options keep kitOptTier. A list of ONE card stays full width (Tư trang › Việc has several .rbtn groups; «Soát đồ» stands alone).
 Scan dev/test/act-cols-scan.js (FAIL C1 short list in 1 col · C2 long list squeezed · C3 one set one size · C4 resize flip-flop · W console):
 | run | Fold | iPad |
 |---|---|---|
