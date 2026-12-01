@@ -46,7 +46,7 @@ const hasFace=a=>!!a&&(Array.isArray(a.duoc)||Array.isArray(a.mat));
 /* K-PLAQUE-NOTE (FOREMAN D 01/12 D-FOCUS-GM-5 (e); law 3 Mất = real outcomes only, law 4 one reader): a plot face carries its ROAD as Kèm pieces (j70FaceLine
    «Bày mưu <route>: chuẩn bị N tuần chờ …» + «ra tay ngay chỉ <odds> – <name> sinh nghi … bỏ mưu», K-HINT-ROAD) — a hint of the road that will run, never a loss:
    kitFaceOf keeps them OUT of Mất and gives them as o.road (the plaque's one quiet «Ghi chú» row, faceHTML), so every plaque host (jkpcard, jdf, jkstage) reads the same */
-const KIT_FACE_ROAD=/^(Bày mưu\s|ra tay ngay chỉ\s)/i;window.KIT_FACE_ROAD=KIT_FACE_ROAD;
+const KIT_FACE_ROAD=KIT_HINT_ROAD;window.KIT_FACE_ROAD=KIT_FACE_ROAD;/* B-RV-9 union (law 4 one reader, law 11): the plaque reads the road with the kit's ONE road test jk2b KIT_HINT_ROAD (K-HINT-ROAD-NGHI: every half + the «<name> sinh nghi thì khó thành hơn» / «sa xuống <odds> thì đành bỏ mưu» pieces), never a second regex that missed the split pieces (they went to Mất) */
 function kitFaceOf(b){const T=e=>e?e.textContent.replace(/\s+/g," ").trim():"";const o={word:"",ton:"",duoc:[],mat:[],road:[]};if(!b||!b.querySelector)return o;
  const cl=e=>/\bg\b/.test(e.className)?"g":/\br\b/.test(e.className)?"r":"n",seen=new Set();
  const put=(L,e,c)=>{const t=T(e).replace(/^·\s*/,"");if(!t||/^không$/i.test(t))return;if(L===o.mat&&KIT_FACE_ROAD.test(t))L=o.road,c="n";const k=(L===o.duoc?"d|":"m|")+t;if(seen.has(k))return;seen.add(k);L.push({t,c:c||cl(e)})};
