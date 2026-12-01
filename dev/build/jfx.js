@@ -99,13 +99,13 @@ function kfUnit(){const t=Date.now();if(kfUnit.c&&t-kfUnit.t<1500)return kfUnit.
 const KFK_U=/^(petal-|osmanthus$|leaf$|snow$|ash$|paper$)/;
 /* the layers that live INSIDE the painted stage rectangle (Pixi mask): weather, season, light shafts */
 /* falling celebration petals: born at the TOP of the painted stage and clipped to it (never over the top bar / stat numbers / chips); no stage on screen = whole screen as before */
-function kfFall(tex,v,sc){const sr=KFX.sr||kfStageRect(),W=sr?sr.w:innerWidth,x=(sr?sr.x:0)+RS(0,W),y=(sr?sr.y:0)+RS(-70,-8),o=kfSp(tex,x,y,v,null,sc);if(o&&o.v&&sr&&KFX.wroot){o.v.clip=1;KFX.wroot.addChild(o)}return o}
+function kfFall(tex,v,sc){const sr=KFX.sr||kfStageRect(),W=sr?sr.w:innerWidth,x=(sr?sr.x:0)+RS(0,W),y=(sr?sr.y:0)+RS(-70,-8),o=kfSp(tex,x,y,v,null,sc);if(o&&o.v&&o.v.max&&sr&&KFX.wroot){o.v.clip=1;KFX.wroot.addChild(o)}return o}/* K-FX-STUB (pre-existing ticket «accuse-tier pixi page error»): kfSp gives a plain stand-in {v:{}} while the texture loads; only a REAL sprite (v.max, the same guard as every other addChild of a kfSp result) joins the weather layer — the stand-in in the Pixi tree threw «r.updateLocalTransform is not a function» on every frame */
 /* rectangles of the info chips drawn ON the stage (side cards .k3c/.k3p, rail buttons, place name); refreshed every 0.5 s (ui-fixes-1; was 1.5 s), cheap box test per particle: the margin is the sprite's HALF SIZE, so a petal whose centre is outside the chip but whose edge touches it is hidden too (the pill was half-covered by a petal edge) */
 const KF_INFO="#stage .k3c,#stage .k3p,#stage .krailb,#stage #sc-t,#stage .mlab,.mapw .mlab";
 function kfOverInfo(x,y,hw,hh){hw=Math.max(4,hw||0);hh=Math.max(4,hh||hw);const t=performance.now();if(!kfOverInfo.r||t-kfOverInfo.t>500){kfOverInfo.t=t;try{kfOverInfo.r=[...document.querySelectorAll(KF_INFO)].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4)}catch(e){kfOverInfo.r=[]}}
  for(const r of kfOverInfo.r)if(x>r.left-hw&&x<r.right+hw&&y>r.top-hh&&y<r.bottom+hh)return true;return false}
 const kfClipLay=l=>l==="wx"||l==="se"||l==="se2";
-function kfSp(tex,x,y,v,tint,sc,blend){const k=KF_ALIAS[tex]||tex;const s=kfkSp(k,x,y,v,tint,sc,blend);if(s)return s;if(!KFK.loaded.has(k))kfkLoad([k]).catch(()=>{});return{v:{},scale:{set(){},x:1},rotation:0}}
+function kfSp(tex,x,y,v,tint,sc,blend){const k=KF_ALIAS[tex]||tex;const s=kfkSp(k,x,y,v,tint,sc,blend);if(s)return s;if(!KFK.loaded.has(k))kfkLoad([k]).catch(()=>{});return{v:{},stub:1,scale:{set(){},x:1},rotation:0}}
 /* THE ONE SWAP LINE for the real-look weather pictures (owner 16/11 snow + fireflies redo): snow = soft round flakes, firefly = glowing point. Now the painted soft "orb"; when
    Foreman C's snow-real-* / fly-real-* land on the CDN, add them to KFK_SP (jfxkit.js) and change ONLY these two names. */
 const KF_SPR={snow:"orb",fly:"orb"};
@@ -133,7 +133,7 @@ const KF_SPAWN={
  incense(p){const n=kfBudget(6);for(let i=0;i<n;i++)kfSp("incense",RS(.25,.75)*innerWidth,innerHeight*RS(.65,.9),{vx:RS(-.15,.15),vy:RS(-.9,-.5),life:RS(160,220),grow:.002,fade:"inout",a0:.6,sway:.3},0xe8e2d8,RS(1.4,2.2)).rotation=0},
  lotus(p){if(typeof kfkPersons==="function"){/* KIT §68.7 */const P=kfkPersons({x:p.x-130,y:p.y-130,w:260,h:260});if(P.length){kitFxRim(P,{tone:"lotuslight",a:.8,dur:2200});return}}kfSp("lotuslight",p.x,p.y,{life:120,grow:.004,fade:"inout",a0:.9},null,1.1).rotation=0;const n=kfBudget(10);for(let i=0;i<n;i++){const a=RS(0,Math.PI*2),sp=RS(1.5,4);kfSp("petal-lotus",p.x,p.y,{vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1,g:.05,drag:.97,life:RS(90,130),spin:RS(-.06,.06),sway:.5},null,RS(.8,1.2))}},
  peach(p){kfWxSync();const n=kfBudget(10);for(let i=0;i<n;i++)kfFall("petal-peach",{vx:RS(-.4,.2),vy:RS(.8,1.4),life:RS(200,270),spin:RS(-.04,.04),sway:.8,fade:"inout"},RS(.5,.8))},
- letter(p){const s=kfSp("letter",p.x,p.y+40,{vy:-.5,drag:.97,life:110,fade:"inout",a0:1},null,1.6);s.rotation=RS(-.12,.12);s.texture=KFK.tex.letter[0]}
+ letter(p){const s=kfSp("letter",p.x,p.y+40,{vy:-.5,drag:.97,life:110,fade:"inout",a0:1},null,1.6);if(s.stub)return;/* K-FX-STUB: the stand-in (texture still loading) has no letter frames */s.rotation=RS(-.12,.12);s.texture=KFK.tex.letter[0]}
 };
 /* painted kinds each spawner needs (loaded before it runs); other modules adding KF_SPAWN kinds add their row here */
 const KF_PET=()=>{const s=KF_SEASON();return s[0]===KF_SPR.snow&&s.length>1?["petal-plum"]:s[0]==="leaf"?["petal-peach","osmanthus"]:s[0]==="orb"?["petal-lotus"]:s};
