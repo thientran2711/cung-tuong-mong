@@ -51,3 +51,36 @@ OPEN for the successor, in this order:
  C. JOB 6 (Foreman B c6 20:28Z, NOT STARTED): move the 30 non-kit tests that boot bare onto dev/test/lib/boot-life.js bootLife (new commit on top of f4335e27 or review/boot-life-family); `node dev/test/boot-life-scan.js` whole repo BARE 30 → 0 (the --census flag limits to kit-*; drop the kit- filter or add a --all gate); each moved test still PASS on LIVE (and FAILs under its KMUT where it has one); a test that turns RED once booted properly = a real hidden bug → list it to Foreman B, do NOT fix the game. Non-kit tests go straight to B-QC-3 + B-RV-9 (no keeper). The 30: balance-core balance-night bd-legacy-save cdn-play cdn-timing collect-ms fig-fill fig-headtop flight-mem fxkit lazy-offline newgame-ui newlife-leak night-steal-bot or20-j68q pace-all perf-fx perf r10e-save-size road-triggers roadhp-scan shown-odds-spend.test trong-check tut-replay voice-pool-sim voice-trait-b voice-trait-c voice-trait weather-perf wx-khac2 (check each: some may run game code in node / a vm, or test the new-life flow itself — newgame-ui, newlife-leak, tut-replay — where bare start() IS the subject; mark those as by-design in the scan instead of moving them).
 Notes: serve a build with `python3 -m http.server <port> --bind 127.0.0.1` from the worktree root; tests need the ROOT index.html URL (dev/index.html for kit-hint-road*). bootLife API: `const {bootLife}=require('./lib/boot-life'); const B=await bootLife(page,{srv:false}); if(!B.ok) FAIL`. Worktrees: /home/user/wt/pk (plaque-kem), /home/user/wt/pk-live (kit-hint-all-census), /home/user/wt/pkbase (base c047f075), /home/user/wt/pk-ho (handover); scratch /home/user/wt/pk-shots.
 Status 20:30Z: JOB 5 KEEPER OK keeper 14 (20:28Z) on f4335e27 → qc asked of B-QC-3 (verdict also to Foreman B c6). Item B of the HANDOVER is now: wait qc → RV READY B-RV-9.
+
+## SEAT 2 (B-KIT-PK-2, depth 7, START_CTX ~5 % of 1M)
+### A — review/kit-plaque-kem-u3 89cd5c7f (restack, supersedes e8d803a9)
+= B-KIT-D-2 review/kit-hint-winloss-u3 fb990245 + e8d803a9's single kit commit (source auto-merged incl. jk2b; built index.html/sw.js → theirs + assemble + build_site). Gates Fold 755 + iPad 1180: kit-plaque-kem ALL PASS ×2 · kit-plaque-face ALL PASS ×2 · kit-hint-kem 407/407 · 470/470 · kit-tier-rows ALL PASS ×2 · kit-plaque-confirm PASS · kit-hint-road-nghi PASS · kit-hint-winloss 888/888 · one-core-guard PASS. KEEPER OK keeper 14 (20:59Z). B-QC-3 queued (after winloss-u3).
+### C — JOB 6 boot-life family → review/boot-life-family 63e21868 (test only; = f4335e27 + merge LIVE 3edaeb16 + 1 commit)
+PRIORITY #1 CHECK: lib/boot-life.js bootLife (job 5) + lib/dlgs-off pw (the drop-in wrapper pattern) reused; no claim on the 32 tests.
+Cause (measured in j52): bare start() = nlBegin → sync only when nlFigsReady(), else up to 2.5 s async; it also seeds Math.random from the stored next-life record (a re-roll loop without nlNew re-makes the SAME life) and opens the NLP card. A test that reads S right after it races.
+Fix: lib/boot-life.js `pw(base)` (drop-in like dlgs-off pw: every context/page gets LIFE_START init script) + `installLife` + in-page `__lifeStart()` (start() under window.__nlInner). 27 tests: chromium from `require('./lib/boot-life').pw(<their old source>)`, every code `start()` → `__lifeStart()`. 5 tests marked in header: by-design (newgame-ui, newlife-leak, tut-replay, cdn-timing — the new-life flow / its timing IS the subject) and waits (collect-ms waits NLP && S.name). boot-life-scan: no flag = EVERY test, BYDESIGN class + markers; `__lifeStart(` = NLINNER.
+| gate | before (LIVE tests) | after 63e21868 |
+|---|---|---|
+| boot-life-scan (all tests, counting/playing) | BARE 32 → FAIL | BARE 0 · BYDESIGN 4 · WAITS +1 → PASS |
+| boot-life-scan --census | PASS | PASS (unchanged) |
+Per test, LIVE 3edaeb16 build, Fold 755 (before = run with 4 in parallel; one chrome OOM-killed in it):
+| test | before | after |
+|---|---|---|
+| bd-legacy-save | crash (rc1, OOM run) | PASS |
+| fxkit | timeout 900 s | PASS |
+| wx-khac2 | FAIL 1 | ALL OK |
+| or20-j68q | 12/18 | 14/18 (still RED) |
+| balance-night · collect-ms · fig-headtop · cdn-timing · newgame-ui · lazy-offline · night-steal-bot · night-tray-scan · pace-all 32 · perf-fx · trong-check · voice-pool-sim · voice-trait · weather-perf · flight-mem (40 buổi cut by time) · fig-fill · r10e-save-size | rc 0 | rc 0 |
+| cdn-play | not run (OOM) | rc 0 |
+| balance-core · act-dedupe-bot · road-triggers 4/31 · roadhp-scan 611 · shown-odds-spend 5/6 · voice-trait-b · voice-trait-c · perf (budget OVER) | RED | RED (same) |
+| newlife-leak · tut-replay (by-design, unchanged) | RED | RED |
+RED ONCE BOOTED PROPERLY (= red on LIVE either way; not fixed here, game code untouched) — for Foreman B:
+ 1. balance-core: every origin's start Sắc/Tài/Tâm cơ/Đức ≠ «LIVE start (base + origin o)» (e.g. tt 50/66/23/45) — stale test table or start values drifted.
+ 2. or20-j68q: lãnh cung / servant / Hoàng hậu j68 families fire ~0 cards in 6 months; law 6a «chứng cứ clears her name» FAIL.
+ 3. road-triggers: OR16 no hồi opens on a real reason (0), r2 fix 2 «no chapter / next hồi / cast».
+ 4. roadhp-scan: 611 UNTAGGED «Nhờ» options (bd_san… composed roads newer than RDHP).
+ 5. act-dedupe-bot: hap {} (no hạp event in 2 lives × 4 weeks) → FAIL 1.
+ 6. shown-odds-spend: 5/6 shown==rolled. 7. voice-trait-b: ma ma staff line not from her tone pool. 8. voice-trait-c: «real offer has no tone lead: NO QUEST».
+ 9. perf: budget OVER (firstLoadMB 463 > 62, title 222 s here — container, not device). 10. newlife-leak FAIL 10 (kDlgFront / SELX_QEND / KIT_AV / AG keep old-life people; J7I, __smgSt … bigger) — by-design test, real leak class.
+ WATCH: r10e-save-size used-up consumables 0 → 47 per year after a proper boot (was 0 → 7; gate 50) — near the floor.
+Status: pushed 63e21868 → B-QC-3 qc → RV READY B-RV-10 (non-kit, no keeper).

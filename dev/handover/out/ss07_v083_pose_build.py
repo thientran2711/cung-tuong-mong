@@ -1,0 +1,89 @@
+import json,re
+P=json.load(open('paras.json'))
+exec(open('../ang.py').read())  # ANG14
+POSES={}
+for l in open('../poses.md'):
+    m=re.match(r'^\| ([LMC]\d+) \| (.+?) \| (.+?) \|',l)
+    if m: POSES[m.group(1)]=(m.group(2).strip(),m.group(3).strip())
+GRACE=["her head tilted very slightly to one side, a soft graceful line from her neck to her shoulder","her chin lifted just a little, her neck long and elegant","her head inclined gently toward the hand that holds the item, her face still toward the viewer","her shoulders soft and relaxed, one shoulder a touch lower than the other","a gentle S-curve through her body, her hips softly shifted to one side","her fingers softly and gracefully curved around the item, wrists relaxed","her elbows held softly away from her body, her arms forming soft rounded lines","her head tilted very slightly against the turn of her body, a lively graceful counter-line"]
+FIX={'fni ely':'finely','fliigree':'filigree','kingfsiher':'kingfisher'}
+ACT=[ # position-neutral handling (the POSE line decides where the item is)
+(r'round fan',"ITEM ACTION: her fingers curl around the fan handle with the wrist softly bent, the painted face of the fan tilted toward the viewer, the tassel swinging free; the fan never covers any part of her face."),
+(r'folding fan',"ITEM ACTION: the folding fan is half open, her fingertips spread along its ribs so the painted leaf faces the viewer, the tassel hanging loose; the fan never covers any part of her face."),
+(r'hair ornament|hair comb',"ITEM ACTION: she turns the ornament delicately in her fingertips, its shining details catching the light, as if about to set it into her hair; it never covers her face."),
+(r'flower basket',"ITEM ACTION: the basket handle hooks over her bent wrist while her free fingers straighten one fresh blossom, a few petals spilling over the rim."),
+(r'sachet|drawstring pouch|pendant',"ITEM ACTION: she holds it up by its cord between her fingertips so it dangles and turns in the air, the tassel swinging."),
+(r'embroidery hoop',"ITEM ACTION: the half-finished flower on the hoop faces the viewer while her other hand draws a threaded needle away from it, the silk thread making a fine line in the air."),
+(r'painted scroll',"ITEM ACTION: the scroll is partly unrolled, a section of the painting showing, her fingers holding its roller with soft curved wrists."),
+(r'incense box|jewel casket|powder box',"ITEM ACTION: the small lidded box rests on her open fingers while her other hand lifts its lid a little, as if showing what is inside."),
+(r'handkerchief',"ITEM ACTION: the folded handkerchief drapes over her fingers, one corner lifting and floating lightly."),
+(r'calligraphy brush',"ITEM ACTION: she holds the brush poised upright between her fingers as if about to write, her wide sleeve gathered back from that wrist."),
+(r'fly-whisk',"ITEM ACTION: her fingers hold the whisk handle loosely, its soft horsehair falling in a graceful curve over her other forearm."),
+(r'hand censer',"ITEM ACTION: she carries the hand censer by its handle, a thin curl of incense smoke rising beside her."),
+(r'embroidered ball|tú cầu',"ITEM ACTION: the embroidered ball rests lightly on her fingers as if about to be tossed, its tassels swinging."),
+(r'walking staff',"ITEM ACTION: one hand rests lightly on the top of the staff, set slightly out to her side, her weight leaning gently toward it; calm, dignified and relaxed, never stiff."),
+(r'plaque',"ITEM ACTION: the carved face of the plaque turns toward the viewer, her fingers holding its edge with soft curved wrists."),
+(r'spray of|branch|chrysanthemum',"ITEM ACTION: her fingers hold the stems loosely, the blooms tilted toward the viewer, one blossom nodding with the motion; the flowers never cover her face."),
+(r'lantern',"ITEM ACTION: the small lantern hangs from its stick and sways gently with her gesture, its tassel swinging."),
+(r'flute',"ITEM ACTION: her fingers rest lightly on the flute holes as if she has just stopped playing; it never covers her face."),
+]
+def action(item):
+    for rx,a in ACT:
+        if re.search(rx,item): return a
+    return "ITEM ACTION: her hand truly grips the item and uses it naturally (presenting, turning or touching it) at chest or shoulder height."
+def group(t): return 'SINH ĐỘNG' if t<=3 else ('VỪA' if t<=5 else 'ĐIỀM TĨNH')
+BEAR={'SINH ĐỘNG':"Rank 1–3 movement: light, lively and airy; the gesture is caught mid-motion, sleeves and ribbons drifting with it.",
+'VỪA':"Rank 4–5 movement: elegant and flowing; one clear graceful gesture, sleeves sliding softly with it.",
+'ĐIỀM TĨNH':"Rank 6–8 movement: composed and dignified, smaller and slower gestures — but calm is NEVER stiff: the body turn, the S-curve, the soft knee and the two different arm heights stay clearly visible."}
+AGEB={'a18':"","a26":"","a36":" At 36 the gestures are a little more measured.","a51":" At 51 the gestures are slower and more measured, the bearing mature and gracious, still with the soft turn and curve.","a65":" At 65 the gestures are slow, gentle and gracious, the bearing serene, still with a soft turn of the body — never rigid."}
+PRIORITY="POSE PRIORITY (read first): this figure must look ALIVE and GRACEFUL, like a painted court beauty caught in a moment — not a costume catalogue plate. The body is turned by the ANGLE below, the weight rests on one leg, the figure has a soft S-curve, the two arms are at DIFFERENT heights doing DIFFERENT things, and one hand is visibly using the held item. NEVER: a stiff symmetrical frontal stance, both arms hanging down, hands clasped or folded together in front of the body, hands hidden inside the sleeves at the waist."
+def block(t,age,ang,pose,item,graceN,expr,face,jew,agel,bodym):
+    ptxt,_=POSES[pose]; ptxt=ptxt.replace('{prop}','the '+item)
+    ptxt=ptxt[0].upper()+ptxt[1:]
+    g=group(t)
+    frontal=' Even when the angle is frontal, the hips and shoulders counter-tilt softly and the arms stay asymmetric, so the figure is never flat or stiff.' if 'FULLY FRONTAL' in ang else ''
+    out=["FIXED SLOTS:",
+    f"ANGLE: {ang}; her head turns together with her shoulders and body, never back-turned, never in profile.{frontal}",
+    agel,
+    f"POSE {pose} (rank pose group {g}): {ptxt}. Face fully visible, head turning with the body; no hand or item in front of the waist/belly; no prop except the held item named here; shoes share one perspective and ground plane.",
+    f"HELD ITEM: exactly one {item}, held naturally in the hand named by the pose, at its true small hand-held size, the hand really gripping it.",
+    action(item),
+    f"GRACE (pose variety, every rank its own): {GRACE[graceN-1]}.",
+    "STANCE: a graceful S-curve runs through the whole figure: weight on one leg, the other knee softly bent under the skirt, the hip of the standing leg softly settled, the shoulders gently counter-tilted, the head slightly inclined. Unless the pose names both hands on the item, the two arms do different things at different heights; the free hand stays soft and alive (touching a sleeve edge, hair ornament or the scarf), never hanging straight and never hidden. Sleeves, phi bạch scarf ends, hair pendants and the robe hem respond to the gesture with soft motion. "+BEAR[g]+AGEB[age],
+    expr, face, bodym, jew,
+    "BEARING AND FACE (replaces any other pose or facial-acting wording): the face acts ONLY as EXPRESSION and FACE say; eyes meet the viewer while the head follows the body angle; lips fully closed in one fine seam, no teeth. Her personality shows in the gaze and the small smile, never by making the body rigid."]
+    return [x for x in out if x]
+BM="BODY AND MOTION: Natural graceful adult body proportions, healthy slender figure with natural shoulders, waist and hips. Her legs and feet follow the pose naturally: weight resting on one leg, the other knee softly bent, feet natural under the skirt hem, never both feet splayed outward, never stiff straight legs; the lower body matches the movement of the upper body. Her hands interact naturally with the item (gently presenting, turning or touching it), lively and natural, while her head stays up facing the viewer, eyes open, never looking down."
+FINAL="FINAL POSE CHECK (most important after the costume): the figure is turned as the ANGLE says, weight on one leg with a soft S-curve, the arms asymmetric, one hand clearly using the held item as ITEM ACTION describes, the face showing the EXPRESSION. If the image would be a frontal symmetrical stance with both hands together at the waist, it is WRONG — redraw the pose, keep the costume."
+res=[]
+for i,p in enumerate(P):
+    get=lambda pre: next((x for x in p if x.startswith(pre)),None)
+    pid=get('PROMPT ID:'); m=re.search(r'A(\d\d)-SPRING-R(\d\d)',pid); age='a'+m.group(1); t=int(m.group(2))
+    n=7; k=((t-1)+(n-1))%14; ang=ANG14[k]
+    pose=re.match(r'POSE ([LMC]\d+)',get('POSE ')).group(1)
+    if pose=='L8': pose='L10'  # L8 = look-back over the shoulder; owner law E2 bans look-back -> next free code
+    if pose=='M8': pose='M9'  # M8 = reading a book; no book in the item table -> next code (recipe rule)
+    item=re.search(r'HELD ITEM: exactly one (.*?), held naturally',get('HELD ITEM:')).group(1)
+    for a,b in FIX.items(): item=item.replace(a,b)
+    gN=((t-1)+3*(n-1))%8+1
+    expr=get('EXPRESSION'); face=get('FACE:'); jew=get('JEWELLERY:'); agel=get('AGE a')
+    bm_in=None
+    if expr and ' FACE:' in expr: expr,face='FACE:'.join(expr.split(' FACE:',1)[:1]),'FACE:'+expr.split(' FACE:',1)[1]
+    if face and ' BODY AND MOTION:' in face: face,bm_in=face.split(' BODY AND MOTION:',1); bm_in='BODY AND MOTION:'+bm_in
+    bodym=get('BODY AND MOTION:') or bm_in or BM
+    # assemble
+    i0=p.index('FIXED SLOTS:'); i1=p.index('PAINTED STYLE AND MATERIALS:')
+    new=p[:i0]
+    # priority after FRESH GENERATION
+    fg=new.index(get('FRESH GENERATION:'))
+    new=new[:fg+1]+[PRIORITY]+new[fg+1:]
+    new+=block(t,age,ang,pose,item,gN,expr,face,jew,agel,bodym)
+    rest=p[i1:]
+    j=rest.index('HELD ITEM FORM AND HAND GEOMETRY:')
+    rest.append(FINAL)
+    txt='\n'.join(new+rest)
+    for a,b in FIX.items():
+        if a in txt and a not in ''.join(p[:0]): txt=txt  # wardrobe typos stay verbatim
+    res.append(dict(pid=pid.split(': ')[1],age=age,t=t,pose=pose,angle=f"A{k+1}",grace=gN,item=item,text=txt,orig='\n'.join(p)))
+json.dump(res,open('new.json','w'),ensure_ascii=False)
+for r in res: print(r['pid'],r['angle'],r['pose'],len(r['orig']),len(r['text']))
