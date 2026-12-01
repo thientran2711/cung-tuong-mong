@@ -102,7 +102,10 @@ function word(o){return KIT_ODDS[oddsLv(o)]}
 /* TWO scales, never mixed (owner 11/14, coordinator 11/15): word() above = the 7-step ladder, ONLY for the act's own success/failure (the one
    word in the card corner / beside an option). Every side chance of something that comes along (có thai, được ban thưởng, lật thẻ, bị lộ,
    chết… in Được / Mất / Kèm, result cards, Sổ ghi, hints, the HUD) reads on the chance scale Rất thấp / Thấp / Vừa / Cao / Rất cao. Same numbers. */
-function chanceLvl(n){return n<=0?"Không có":n<8?"Rất thấp":n<18?"Thấp":n<35?"Vừa":n<60?"Cao":"Rất cao"}
+/* F-ODDS-LADDER (law 4, one core): the side-chance band cuts live in BAL.odds.side (were typed 8/18/35/60 here); the words stay (OD:L221,
+   VANPHONG). «!(n<c)» keeps the old reading for every input (NaN/undefined → Rất cao, as before). */
+const CHANCE_W=["Rất thấp","Thấp","Vừa","Cao","Rất cao"];
+function chanceLvl(n){if(n<=0)return "Không có";let i=0;for(const c of BAL.odds.side)if(!(n<c))i++;return CHANCE_W[i]}
 function chanceLo(n){return chanceLvl(n).toLowerCase()}
 function chanceW(n){return n<=0?"không có khả năng":"khả năng "+chanceLo(n)}
 const CHW=/khả năng (rất thấp|thấp|vừa|cao|rất cao)|không có khả năng/;
