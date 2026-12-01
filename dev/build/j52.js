@@ -47,7 +47,7 @@ function nlBegin(){const go=()=>{const d=nlGet();NLP={seed:d.seed};nlRun(d);if(d
 start=function(){if(window.__nlInner)return _start52.apply(this,arguments);return nlBegin()};
 function nlStat(l,v){return [l,v,"t"]}/* KIT §51: a kit table row */
 function nlCardHTML(){const o=S.origin,pts=pdGet(),ok=pts>=PD_COST,srv=typeof isSrv==="function"&&isSrv();
- const pos=srv?"Cung nữ":o.k==="cnv"?"Cung nữ":(typeof rankStage==="function"&&rankStage(S)==="tunu")?((typeof BAL!=="undefined"&&BAL.rank&&BAL.rank.preN&&BAL.rank.preN.tunu)||"Tú nữ")/* E2-TUNU-ENTRY B4: she enters as a tú nữ; the rank comes at the sắc phong */:meRankN();
+ const home=typeof rankStage==="function"&&rankStage(S)==="home";const pos=home?((typeof BAL!=="undefined"&&BAL.rank&&BAL.rank.preN&&BAL.rank.preN.home)||"Chưa vào cung")/* E2-TUNU-ENTRY-2 FAIL 1: the home road does not enter now (a cung nữ start too) */:srv?"Cung nữ":o.k==="cnv"?"Cung nữ":(typeof rankStage==="function"&&rankStage(S)==="tunu")?(typeof selxMeWord==="function"?selxMeWord():"Tú nữ")/* E2-TUNU-ENTRY B4: she enters as a tú nữ; the rank comes at the sắc phong */:meRankN();
  return `<p><b>${S.name}</b>, ${S.age} tuổi, ${o.n}. ${o.t}</p>
  ${kitRows([nlStat("Xuất thân",o.n),nlStat("Vào cung",pos),nlStat("Tuổi",S.age),nlStat("Tài",S.tai),nlStat("Sắc",S.sac),nlStat("Tâm cơ",S.tamco),nlStat("Đức",S.duc),nlStat("Danh",S.danh),nlStat("Thái hậu ưa",S.th),nlStat("Bạc",S.bac),nlStat("Hoàng thượng",`${S.emp.era}, ${S.emp.age} tuổi${S.ps?", mới đăng cơ":""}`)])}
  <p class="past">Thân phận này đã định sẵn: tải lại trang, chọn ô khác hay bấm Kiếp mới vẫn ra đúng thân phận này. Phúc duyên đang có: <b>${pts}</b>.</p>

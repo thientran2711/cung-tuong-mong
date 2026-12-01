@@ -4,7 +4,8 @@
    F2 chain       — a door that opens a choice card which itself opens another choice card before anything happens (no khắc spent, no result) = depth ≥ 2;
    F3 absent      — a free card that names a person who is not on this part of the lodging (the ma ma speaking in a sở she is not in), or names more people
                     than its kit stage draws (m.stage / KIT §32.2 cap 2 → «crowd» rows = the KIT REQUEST, counted apart);
-   F4 promise     — the identity card: header word before «Nhận thân phận» ≠ the word after; the «Vào cung ngay» card's promised ranks ∌ the rank the
+   F4 promise     — the identity card (every origin × both roads «Vào cung ngay» / «Ở nhà…», hòa thân included): header word before «Nhận thân phận» ≠ the word after;
+                    the «Vào cung» row ≠ the truth (home road: «Chưa vào cung»); the «Vào cung ngay» card's promised ranks ∌ the rank the
                     edict gives (or ban hoa not told); Tốn «không» on an option that spends khắc.
    usage: node dev/test/e2-tunu-entry-scan.js [dev dir]   (run python3 dev/build/assemble.py first; serves <dev>/index.html)
    prints one line per fault + a total row «F1 F2 F3 F4 crowd»; exit 1 when F1..F4 > 0. */
@@ -22,6 +23,17 @@ const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'..'));
   const optTxt=()=>{try{showModal()}catch(e){}return [...document.querySelectorAll('#modal button[data-m]')].map(b=>({i:+b.dataset.m,t:b.innerText.replace(/\s+/g,' ').trim()}))};
   const OR=[...new Set(["muoi","tt","nc"].filter(k=>ORIGINS.some(o=>o.k===k)).concat(ORIGINS.map(o=>o.k).filter(k=>k!=="cnv"&&!selxHoaThan(k)&&(ORIGINS.find(o=>o.k===k).r||0)>=1).slice(0,1)))];
   const lives=[];
+  /* E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 1 + 2): the identity card of EVERY origin × BOTH roads (law 11): header before «Nhận thân phận» = header after (render + renderHUD,
+     the two HUD writers), the «Vào cung» row = the truth (home road: BAL.rank.preN.home, she does not enter now; «Vào cung ngay»: = the header after, a cung nữ «Cung nữ …») */
+  const hud=()=>{try{render();renderHUD()}catch(e){}return ((document.getElementById('me-r')||{}).textContent||"").trim()};
+  for(const og of ["tt","dtq","muoi","td","ch","thd","cn","nc","cnv"])for(const road of ["cung","nha"]){if(road==="nha"&&!kcOk(og))continue;if(!life(og))continue;S.kcPick=road;close();
+   try{nlCard()}catch(e){}const pre=hud();const card=plain(nlCardHTML());const row=(card.match(/Vào cung (.{0,40}?) Tuổi/)||[])[1]||"";nlAccept();close();const post=hud();
+   const homeW=(BAL.rank&&BAL.rank.preN&&BAL.rank.preN.home)||"Chưa vào cung";lives.push({og,road,id:1,pre,row,post});
+   if(pre!==post)F.F4.push(`${og} · ${road}: header before «Nhận thân phận» «${pre}» ≠ after «${post}»`);
+   if(road==="nha"&&row!==homeW)F.F4.push(`${og} · ${road}: identity row «Vào cung ${row}» but she stays at home`);
+   if(road==="cung"&&og!=="cnv"&&row!==post)F.F4.push(`${og} · ${road}: identity row «Vào cung ${row}» ≠ header after «${post}»`);
+   /* MAIN 220 RULING 01/12 20:35Z: a hòa thân princess before the emperor decides = her origin title «Công chúa <nước>», never «Tần» / «Tú nữ» */
+   if(road==="cung"&&selxHoaThan(og)&&(pre!==kc2L().title||post!==kc2L().title))F.F4.push(`${og} · cung: hòa thân header «${pre}» → «${post}», ruled «${kc2L().title}» until the emperor decides`)}
   for(const og of OR)for(const mode of ["keep","ban"]){if(mode==="ban"&&selxHoaThan(og))continue;if(!life(og))continue;S.kcPick="cung";close();
    const L={og,mode,r0:S.origin.r||0};
    /* F4 identity: header + card row + promised ranks, before the accept */
@@ -31,11 +43,14 @@ const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'..'));
    const ranks=RANKS.map(x=>x.n).filter(n=>new RegExp(`(phong|hay) ${n}( |;|$)`).test(prom+" "));L.ranks=ranks;
    if(!selxHoaThan(og)&&!/ban hoa/.test(road))F.F4.push(`${og}: «Vào cung ngay» never tells the ban hoa risk`);
    nlAccept();close();const Z=S.selx2;const hudPost=(()=>{try{renderHUD()}catch(e){}return (document.getElementById('me-r')||{}).textContent||""})();L.hudPost=hudPost;
-   if(!selxHoaThan(og)&&hudPre.trim()!==hudPost.trim())F.F4.push(`${og}: header before «Nhận thân phận» «${hudPre}» ≠ after «${hudPost}»`);
-   if(!selxHoaThan(og)&&row!==hudPost.trim()&&!(row==="Tú nữ"&&/Tú nữ/.test(hudPost)))F.F4.push(`${og}: identity row «Vào cung ${row}» ≠ header after «${hudPost}»`);
+   if(hudPre.trim()!==hudPost.trim())F.F4.push(`${og}: header before «Nhận thân phận» «${hudPre}» ≠ after «${hudPost}»`);
+   if(row!==hudPost.trim()&&!(row==="Tú nữ"&&/Tú nữ/.test(hudPost)))F.F4.push(`${og}: identity row «Vào cung ${row}» ≠ header after «${hudPost}»`);
    if(mode==="ban"){S.sac=0;S.duc=0;S.tai=0}else{S.sac=S.duc=S.tai=100}
    const seen=new Set();let lastFree=null,depth=0,door="",kh0=null;const doors={};
+   const htSeen=new Set();
    for(let n=0;n<500&&Q.length&&!S.dead;n++){const m=Q[0];const Zc=S.selx2;
+    /* MAIN 220 RULING: during her audience (rank not decided: rankStage "tunu") the hòa thân header reads her origin title, every card */
+    if(selxHoaThan(og)&&rankStage(S)==="tunu"){let h="";try{renderHUD()}catch(e){}h=((document.getElementById('me-r')||{}).textContent||"").trim();if(h!==kc2L().title&&!htSeen.has(h)){htSeen.add(h);F.F4.push(`${og} audience «${m.t}»: header «${h}», ruled «${kc2L().title}»`)}}
     if(m.pid==="kc2Sel"){Q.shift();S.selx.done=1;S.selx.art="";selxSelDo(mode==="ban"?0:10);close();continue}
     if(m.pid==="selxD"&&m.opts){const T=optTxt();const key=m.t+"|"+m.opts.map(o=>o.n).join("/");
      if(!seen.has(key)){seen.add(key);

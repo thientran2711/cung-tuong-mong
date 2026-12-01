@@ -60,7 +60,9 @@ function selxRes(title,b,txt,know){try{if(txt)log(txt)}catch(e){}try{(know||[]).
  const dm=SELX_B&&S.selx2?(S.selx2.ma||0)-SELX_B.ma:0;SELX_B=null;
  /* the ma ma's regard is not a stat: when it moved, the kit §93.8 card with given rows shows it in words beside the stat rows (no digits, law 7) */
  if(dm&&!window.__bot&&typeof kitResultCard==="function"&&typeof kaResultRows==="function"){try{const [G,B,K]=kaResultRows(b,title);const who='<span class="ef t">Giáo tập ma ma:</span> ';
-   (dm>0?G:B).push(who+(dm>0?'<span class="ef g">để ý tới ngươi hơn</span>':'<span class="ef r">không vừa ý ngươi</span>'));let sen="";try{sen=kaSentence(b)}catch(e){}
+   (dm>0?G:B).push(who+(dm>0?'<span class="ef g">để ý tới ngươi hơn</span>':'<span class="ef r">không vừa ý ngươi</span>'));
+   /* E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 4, law 3 after): this card replaced the plain result card, so what she learnt (the nhẹ / nặng card lists it) was only in the HUD chip → every line here too */
+   (know||[]).forEach(k=>G.push(`<span class="ef g">${k}</span>`));let sen="";try{sen=kaSentence(b)}catch(e){}
    kitResultCard({title,ok:null,sen,kem:K,rows:[{k:"duoc",label:"Được",items:G},{k:"mat",label:"Mất",items:B}]});selxResHold();return}catch(e){}}
  try{resultShow(title,b,true)}catch(e){}selxResHold()}
 /* ONE card per selx deed: the option wrapper (j19 wrapR «chooseM») would show a second, generic card titled by the option (it reads only stats, so the ma ma's regard read «không đổi chỉ số»
@@ -207,6 +209,9 @@ function selxImpRun(){const Z=S.selx2;if(Z.impDone)return null;Z.impDone=1;const
  Z.fav=Z.fav||{};me.L.forEach(x=>{Z.fav[x.k]=(Z.fav[x.k]||0)+x.aff;if(x.k==="H"){const q=(selxRoyals().find(y=>y[0]==="H")||[])[2];if(q&&typeof q==="object")try{relAdd(S,q,x.aff)}catch(e){}}});
  for(const v of selxAll()){const r=selxImpAll(v);v.__impMk=r.mk;v.__fav=v.__fav||{};r.L.forEach(x=>{v.__fav[x.k]=(v.__fav[x.k]||0)+x.aff})}return me}
 /* ---- «DÒ HỎI MA MA» (OD ~09:25Z / ~09:40Z): three roads of equal value (law 2) — pay bạc (sure), win her favour (answer grows with her regard), just ask (free, by her nết) ---- */
+/* E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 3, law 2 «cost and result rise together»): the vừa way = help her, THEN ask — she tells at least what a plain ask would
+   (at her new regard), and more when the regard alone opens her mouth; was the regard level only, so vừa (3 khắc) could teach LESS than nhẹ (1 khắc) */
+function selxAskLvlV(ma){return Math.max(selxAskLvl("ask",ma),selxAskLvl("please",ma))}
 function selxAskLvl(mode,ma){const A=BAL.selx.ask;if(mode==="bac")return 2;let m=null;try{m=elderBy("gt")}catch(e){}const N=m?selxNet(m):[];
  let l=mode==="please"?(ma>=A.maHi?2:ma>=0?1:0):(N.some(t=>A.net.full.includes(t))?2:N.some(t=>A.net.one.includes(t))?1:N.some(t=>A.net.no.includes(t))?0:1)-(N.some(t=>A.lure.includes(t))?1:0);
  if(mode==="ask"){if(ma>=A.maHi)l++;else if(ma<=A.maLo)l--}return Math.max(0,Math.min(2,l))}
@@ -231,11 +236,13 @@ function selxAsk(back){const Z=S.selx2;const A=BAL.selx.ask;const T=BAL.time.cos
  /* law 3 (clear before the tap): the level each tier gives is FIXED now (selxAskLvl: the ma ma's nết + her regard) — so each face prints the very thing
     she will learn (no odds word: nothing is rolled); a tier that would teach her nothing new is dimmed with its reason (no cost-only option) */
  const tell=l=>l>=2?`ma ma kể đủ ${nm} ưa gì, trọng gì`:l>=1?`ma ma nói một ý: ${nm} trọng chữ gì`:`ma ma lắc đầu, không kể gì về ${nm}`;
- const lA=selxAskLvl("ask",Z.ma||0),lP=selxAskLvl("please",(Z.ma||0)+A.maPlease);const why="ma ma kín miệng, cách này không hỏi ra điều mới";
+ const lA=selxAskLvl("ask",Z.ma||0),lP=selxAskLvlV((Z.ma||0)+A.maPlease);const why="ma ma kín miệng, cách này không hỏi ra điều mới";
+ /* RV-E2-62 FAIL 3 (law 2 + law 3 no cost-only step): a lower tier that already makes her tell ALL (level 2) leaves nặng nothing more for its 40 bạc → dimmed with its reason */
+ const lowFull=lA>=2?"hỏi thẳng ma ma cũng kể đủ":lP>=2?"giúp ma ma việc vặt rồi hỏi cũng kể đủ":"";
  const o=[kitOffIf(selxO("Hỏi thẳng ma ma · nhẹ",()=>{const b=rsnap();selxSpend(T);done(selxAskLvl("ask",Z.ma||0),"Ma ma ngẫm một lúc rồi đáp.",b)},{set:"selxAsk",ftier:0,x:selxX(T,selxAskNew(k,lA)?tell(lA):lA>=1?`ma ma chỉ nói lại điều ngươi đã biết về ${nm}`:tell(0))}),selxAskNew(k,lA),why,"khi ma ma ưa ngươi hơn"),
   /* vừa always gains the ma ma's regard (a real gain, it lifts every later ask / lesson): never dimmed, its face says whether she also tells */
-  selxO("Giúp ma ma việc vặt rồi hỏi · vừa",()=>{const b=rsnap();selxSpend(A.pleaseK);Z.ma=(Z.ma||0)+A.maPlease;done(selxAskLvl("please",Z.ma),"Ma ma vui lòng, kể cho ngươi nghe.",b)},{set:"selxAsk",ftier:1,x:selxX(A.pleaseK,`ma ma vui lòng ngươi; ${selxAskNew(k,lP)?tell(lP):`bà chưa chịu kể thêm về ${nm}`}`)}),
-  kitOffIf(selxO("Dúi bạc vào tay ma ma · nặng",()=>{const b=rsnap();S.bac=Math.max(0,(S.bac||0)-A.bac);selxSpend(T);done(2,"Ma ma cất bạc vào tay áo, ghé tai nói nhỏ.",b)},{set:"selxAsk",ftier:2,x:`${T} khắc · Bạc -${A.bac} · thành: ${tell(2)}`}),(S.bac||0)>=A.bac,`thiếu ${Math.max(0,A.bac-(S.bac||0))} bạc (cần ${A.bac}, có ${Math.max(0,S.bac||0)})`,"khi đủ bạc")];
+  selxO("Giúp ma ma việc vặt rồi hỏi · vừa",()=>{const b=rsnap();selxSpend(A.pleaseK);Z.ma=(Z.ma||0)+A.maPlease;done(selxAskLvlV(Z.ma),"Ma ma vui lòng, kể cho ngươi nghe.",b)},{set:"selxAsk",ftier:1,x:selxX(A.pleaseK,`ma ma vui lòng ngươi; ${selxAskNew(k,lP)?tell(lP):`bà chưa chịu kể thêm về ${nm}`}`)}),
+  kitOffIf(selxO("Dúi bạc vào tay ma ma · nặng",()=>{const b=rsnap();S.bac=Math.max(0,(S.bac||0)-A.bac);selxSpend(T);done(2,"Ma ma cất bạc vào tay áo, ghé tai nói nhỏ.",b)},{set:"selxAsk",ftier:2,x:`${T} khắc · Bạc -${A.bac} · thành: ${tell(2)}`}),(S.bac||0)>=A.bac&&!lowFull,lowFull?`${lowFull}, không cần tốn ${A.bac} bạc`:`thiếu ${Math.max(0,A.bac-(S.bac||0))} bạc (cần ${A.bac}, có ${Math.max(0,S.bac||0)})`,lowFull?"khi ma ma không chịu kể đủ":"khi đủ bạc")];
  selxCard("Dò hỏi ma ma",`<p>Giáo tập ma ma ở trong cung đã lâu, biết rõ tính các vị chí tôn. Điều ngươi cần biết nhất lúc này là <b>${nm}</b> ưa gì, trọng gì.</p>`,o,selxMaMa())}
 /* law 1: every tú nữ may ask the same ma ma on day 1 — a girl of standing pays, a girl of the pleasing nết wins her first, the others just ask (same levels) */
 function selxAskNpc(){const A=BAL.selx.ask;const RY=selxRoyals();if(!RY.length)return;for(const v of selxAll()){if(v.__kn)continue;v.__kn={};const k=RY[selxHash(v.id+":ask")%RY.length][0];const N=selxNet(v);
@@ -339,7 +346,7 @@ function selxQEndOut(){const h=SELX_QEND;SELX_QEND=null;if(h&&h.k===selxQK())Q.p
 /* the mirror on Day 2: the day's ONE occasion is the hall (jtoil reads toilOcc for the dress verdict); when the mirror closes the day goes on */
 (function(){if(typeof toilOcc!=="function")return;const o0=toilOcc;toilOcc=function(){try{if(selxDaysOn()&&S.selx2.days===2)return[{k:"tuyen",n:"Điện tuyển",F:BAL.selx.imp.F}]}catch(e){}return o0.apply(this,arguments)};window.toilOcc=toilOcc})();
 (function(){if(typeof kg82Close!=="function")return;const c0=kg82Close;kg82Close=function(){const r=c0.apply(this,arguments);try{const Z=S&&S.selx2;if(Z&&Z.tw&&!(TOIL&&TOIL.st)){Z.tw=0;setTimeout(()=>{selxD2Go();try{showModal();render()}catch(e){}},0)}}catch(e){console.error(e)}return r};window.kg82Close=kg82Close})();
-try{Object.assign(window,{selxImpOf,selxImpRun,selxAskLvl,selxAsk,selxPhanCung,selxCarry,kitDayName,selxDayTitle,selxDay,selxDaysOn,selxContestRun,selxEdict,selxDrama,selxLessonMark,selxReactR,selxWhere})}catch(e){}
+try{Object.assign(window,{selxAskLvlV,selxImpOf,selxImpRun,selxAskLvl,selxAsk,selxPhanCung,selxCarry,kitDayName,selxDayTitle,selxDay,selxDaysOn,selxContestRun,selxEdict,selxDrama,selxLessonMark,selxReactR,selxWhere})}catch(e){}
 /* ---- SELSCENE-8 (RV-SELX FAIL 1/4): RESUME. A day card is a closure chain; a saved game, a co-op rebuild (jcoopworld fromCanon keepQ → j3 serQ / deserQ)
    or the host's copy of the guest's cards (jcoopthinb qSer) carries a card only as {pid, pp} and re-makes it with mkP. PEND.selxD re-makes the beat she
    stands at from the day state in S.selx2 (the phase; a drama or a menu in the middle of a phase starts again at that phase's card). It makes the card

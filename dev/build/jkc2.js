@@ -93,12 +93,15 @@ function kc2Words(){try{const W=(S&&S.kc&&S.kc.kd)?KC2W[S.kc.kd]:(typeof NLP!=="
 
 /* ---------- title words: at home she is a Thôn nữ / a Công chúa, never a palace rank, never "Tiểu thư" ---------- */
 (function(){const t0=kcTitle;kcTitle=function(){const d=kc2D();if(d==="dan")return S.kc&&S.kc.vil?`Thôn nữ ${S.kc.vil}`:"Thôn nữ";/* KC-TITLE-DUP (G4 text-hygiene «Thôn nữ họ Đoan Mộc Đoan Mộc Lạc Y»): the title sits beside her full name, so never «họ <surname>» */if(d==="nc")return kc2L().title;return t0.apply(this,arguments)}})();
-(function(){const p0=pMe;pMe=function(){const f=p0.apply(this,arguments);try{if(isKc())f.rw=meRankN()}catch(e){}return f}})();
-(function(){const r0=rkOfFace;rkOfFace=function(kind,o){if(o===S&&kc2On())return["c0",meRankN()];if(o===S&&isKc()){const g=r0.apply(this,arguments);return Array.isArray(g)?[g[0],meRankN()]:g}return r0.apply(this,arguments)}})();
-(function(){const r0=rkName;rkName=function(p){if(p===S&&isKc())return meRankN();return r0.apply(this,arguments)}})();
+(function(){const p0=pMe;pMe=function(){const f=p0.apply(this,arguments);try{if(isKc())f.rw=meRankN();else if(kcPreHome())f.rw=kcMeWord()}catch(e){}return f}})();
+(function(){const r0=rkOfFace;rkOfFace=function(kind,o){if(o===S&&kc2On())return["c0",meRankN()];if(o===S&&kcPreHome()&&kc2D())return["c0",kcMeWord()];if(o===S&&isKc()){const g=r0.apply(this,arguments);return Array.isArray(g)?[g[0],meRankN()]:g}return r0.apply(this,arguments)}})();
+(function(){const r0=rkName;rkName=function(p){if(p===S&&isKc())return meRankN();if(p===S&&kcPreHome())return kcMeWord();return r0.apply(this,arguments)}})();
 /* KIT name caption (kitName, KIT §48) of her own figure: at home (every home road, the tiểu thư ones too) the title is her home word, never the palace rank RANKS[S.rank] */
-(function(){if(typeof kitName!=="function")return;const n0=kitName;kitName=function(p,o){try{if(p===S&&o&&o.named&&!o.noTitle&&isKc()){const t=rkName(S);return `<b class="kname kmy" style="--rc:${kitPersonCol(S)}"><span class="kti" style="--rt:${kitRtOf(t)}">${t}</span> ${S.name}</b>`}}catch(e){}return n0.apply(this,arguments)}})();
+(function(){if(typeof kitName!=="function")return;const n0=kitName;kitName=function(p,o){try{if(p===S&&o&&o.named&&!o.noTitle&&(isKc()||kcPreHome())){const t=rkName(S);return `<b class="kname kmy" style="--rc:${kitPersonCol(S)}"><span class="kti" style="--rt:${kitRtOf(t)}">${t}</span> ${S.name}</b>`}}catch(e){}return n0.apply(this,arguments)}})();
 
+/* E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 1): on the identity card with «Ở quê chờ lệnh tuyển» picked, a cung nữ start still holds her palace service until the accept
+   (j42 srvHud wrote «Cung nữ tam đẳng của …» into the header) → the header prints the home word, as renderHUD does after the accept (icon + rkName) */
+(function(){if(typeof renderHUD!=="function")return;const h0=renderHUD;renderHUD=function(){const r=h0.apply(this,arguments);try{if(kcPreHome()){const m=$("me-r"),w=rkName(S);if(m&&m.textContent.trim()!==w)m.innerHTML=ic(RIMG[S.rank],14)+w}}catch(e){}return r};window.renderHUD=renderHUD})();
 /* ---------- the identity card: "Con đường" with the words of this origin ---------- */
 (function(){const p0=kcPathHTML;kcPathHTML=function(){const d=kc2D();if(!d)return p0.apply(this,arguments);const k=kcPick();const lock=!!window.__kcO;const r0=RANKS[(S.origin&&S.origin.r)||0].n;const L=d==="nc"?kc2L():null;
  /* OB-KIEP: one plain sentence per item (no «,» inside an item), conditional losses under «kèm» (KIT §6.6) */

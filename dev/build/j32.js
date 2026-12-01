@@ -25,16 +25,22 @@ function lifeLog(){const p=store.get("cung-luanhoi")||[];return p}
 /* E2-TUNU-ENTRY B4 (law 3 shown = applied, law 11): a fresh life still on her identity card (NLP, before «Nhận thân phận») whose road is «Vào cung ngay»
    and whose origin meets the tú nữ selection (not a cung nữ, not a hòa thân princess) IS a tú nữ — the header said RANKS[S.rank] («Đáp ứng») and the
    card promised that rank, then she woke as «Tú nữ» and had to pass the tuyển chọn (OD 23/11 ~22:53Z: the rank is known only at the sắc phong). */
+/* E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 2): a hòa thân princess on «Vào cung ngay» counts too — her header read «Tần» on the card, then «Tú nữ» after the accept
+   (the LIVE word of a princess during her audience; no OD line names another, open item for MAIN) → before = after. */
 function rankPreTunu(s){try{return !!(s&&typeof S!=="undefined"&&s===S&&typeof NLP!=="undefined"&&NLP&&!s.selx&&!s.kc&&!s.srv&&s.origin&&s.origin.k!=="cnv"
- &&!(typeof selxHoaThan==="function"&&selxHoaThan(s.origin.k))&&(typeof kcPick!=="function"||kcPick()!=="nha"||!(typeof kcOk==="function"&&kcOk(s.origin.k))))}catch(e){return false}}
-function rankStage(s){s=s||(typeof S!=="undefined"?S:null);if(!s)return"";if(rankPreTunu(s))return"tunu";if(s.kc&&!s.kc.inPal)return"home";if(s.srv&&!s.srv.risen)return"srv";
+ &&(typeof kcPick!=="function"||kcPick()!=="nha"||!(typeof kcOk==="function"&&kcOk(s.origin.k))))}catch(e){return false}}
+/* E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 1, law 3 + law 11 — the other road of the same card): a fresh life on her identity card whose road is «Ở nhà chờ tuyển tú /
+   Ở quê chờ lệnh tuyển / Ở cố quốc chờ hòa ước» (jkc kcCardHome: the card title is already «Tiểu thư …» / «Thôn nữ» / «Công chúa …») IS at home — the header
+   and the «Vào cung» row still printed RANKS[S.rank] («Quý nhân», «Tần») or her palace service («Cung nữ tam đẳng của …»), then the home word after the accept. */
+function rankPreHome(s){try{return !!(s&&typeof S!=="undefined"&&s===S&&typeof NLP!=="undefined"&&NLP&&!s.kc&&!s.selx&&typeof kcCardHome==="function"&&kcCardHome({nl:1}))}catch(e){return false}}
+function rankStage(s){s=s||(typeof S!=="undefined"?S:null);if(!s)return"";if(rankPreTunu(s))return"tunu";if(rankPreHome(s))return"home";if(s.kc&&!s.kc.inPal)return"home";if(s.srv&&!s.srv.risen)return"srv";
  const X=s.selx,Z=s.selx2;if(X&&Z&&!(s.origin&&s.origin.k==="cnv")&&!Z.done&&(Z.ban||Z.days||!(X.kept===true||(X.done&&X.tier!=null))))return"tunu";return"rank"}
 function rankHeld(s){return rankStage(s)==="rank"}
 /* {r: RANKS index held (-1 = none), n: the word}; a maid shows the highest maid post she held (S.srv.rk / the board trail S.rk.sr, SRK.maid) */
 function lifeTopRank(s){s=s||S;const st=rankStage(s);if(st==="home"||st==="tunu"){const W=(typeof BAL!=="undefined"&&BAL.rank&&BAL.rank.preN)||{home:"Chưa vào cung",tunu:"Tú nữ"};return{r:-1,n:W[st],st}}/* words: BAL.rank.preN (rank/worker/src/score.js, the board reads the same) */
  if(st==="srv"){const v=s.srv;const b=Math.max(v.rk|0,s.rk&&s.rk.sr!=null?s.rk.sr|0:-1);const n=v.mama?"Ma ma":b>(v.rk|0)&&SRK.maid[b]?SRK.maid[b]:v.lau>0?"Cung nữ Tân Giả khố":SRK.maid[v.rk|0]||"Cung nữ";return{r:-1,n,st}}
  const r=Math.max(0,Math.min(7,Math.max(s.rank|0,s.maxRank|0,s.queen?7:0)));return{r,n:RANKS[r].n,st}}
-try{window.rankStage=rankStage;window.rankHeld=rankHeld;window.lifeTopRank=lifeTopRank}catch(e){}
+try{window.rankPreHome=rankPreHome;window.rankStage=rankStage;window.rankHeld=rankHeld;window.lifeTopRank=lifeTopRank}catch(e){}
 function lifeSave(fate){const p=lifeLog();const kids=S.kids.filter(k=>k.alive).length;p.unshift({n:S.name,o:S.origin.n,r:lifeTopRank(S).n,age:S.age,y:S.year,kids,fc:S.fc||"",f:fate,nm:S.kend||"",foes:liveRivals(true).filter(v=>oan(v,S)>=netTh(v,"thu")).map(v=>v.name).slice(0,3)});store.set("cung-luanhoi",p.slice(0,40))}
 /* over(h,t,fate[,alive]): the end card. "Mệnh tận" only when she died; a living ending (thoái vị, xuất cung, xuất gia…) says "Kết cục".
    Callers may pass alive=true/false; otherwise it is read from the fate wording (kit owner #2, group fix for every ending). */

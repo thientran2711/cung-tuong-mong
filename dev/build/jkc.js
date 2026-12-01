@@ -74,6 +74,10 @@ function kcFix(){if(!S||!S.kc)return;S.kgt=cl(Math.round(S.kgt||0),0,100);S.kap=
 function kcAf(m,n){if(m){m.af+=n;if(n<0)spAdd(m,"oan",Math.round(-n/2))}}
 function kcMonthsLeft(){return (KC.ty-S.year)*12+(KC.tm-S.month)}
 function kcTitle(){return `Tiểu thư ${KCDAD[S.origin.k][1]}`}
+/* E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 1): the identity card with the home road picked (j32 rankPreHome, before «Nhận thân phận») speaks the home words already —
+   the same wrappers as at home (header, rkName, rkOfFace, pMe, kitName) so the word before the accept = the word after. kcMeWord = jroad8 ROAD8_LAB «me». */
+function kcPreHome(){try{return !!(S&&!S.kc&&typeof rankPreHome==="function"&&rankPreHome(S))}catch(e){return false}}
+function kcMeWord(){try{const d=typeof kc2D==="function"?kc2D():"";return (typeof placeW==="function"&&placeW("me",d==="dan"?"kc:dan":d?"kc:nc":"kc"))||"Tiểu thư"}catch(e){return"Tiểu thư"}}
 function kcEndTag(){return `${kcTitle()} · ngoài cung`}/* KC-TITLE-DUP: the end line names the title once (was «Tiểu thư ngoài cung · Tiểu thư …») */
 /* KC LORE: at home she is a Tiểu thư in every dialog and card (pMe() said "Đáp ứng", the palace rank she does not hold yet) */
 (function(){const p0=pMe;pMe=function(){const f=p0.apply(this,arguments);try{if(isKc()&&kcLore())f.rw="Tiểu thư"}catch(e){}return f}})();
@@ -123,7 +127,7 @@ function kcCardHome(m){try{return !!(m&&m.nl&&S&&S.origin&&!S.srv&&!(typeof isSr
  try{if(home){const ti=$("mb")&&$("mb").querySelector(".kpidn .kti");if(ti)ti.textContent=kcTitle()}}catch(e){}
  try{if(!(m&&m.nl)||!S||typeof NLP==="undefined"||!NLP||!kcOk(S.origin.k))return;const mb=$("mb");if(!mb||mb.querySelector(".kkcp"))return;
  const w=document.createElement("div");w.innerHTML=kcPathHTML();const sec=w.firstElementChild;/* r3 (kit-fit, reviewer: name + age line lost on the identity card): j86 wraps the card body in .kpscroll with ONLY Nhận / Đổi pinned below it; the road cards belong in that scroll area (they sat between the two as a 300 px block and left it 106 px) */const sc=mb.querySelector(":scope > .kpscroll");const at=(sc||mb).querySelector(":scope > .kpick")||(sc?null:mb.querySelector(":scope > .kpopts"));if(at)at.parentNode.insertBefore(sec,at);else (sc||mb).appendChild(sec)}catch(e){console.error("jkc card",e)}}})();
-$("modal").addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-kcp]");if(!b)return;e.preventDefault();e.stopPropagation();if(b.disabled||!S||typeof NLP==="undefined"||!NLP)return;S.kcPick=b.dataset.kcp;try{nlCard()}catch(x){console.error(x)}},true);
+$("modal").addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-kcp]");if(!b)return;e.preventDefault();e.stopPropagation();if(b.disabled||!S||typeof NLP==="undefined"||!NLP)return;S.kcPick=b.dataset.kcp;/* E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 1): the header follows the road at once (it kept «Tú nữ» while the card turned «Tiểu thư …») */try{render()}catch(x){console.error(x)}try{nlCard()}catch(x){console.error(x)}},true);
 (function(){const a0=nlAccept;nlAccept=function(){const was=typeof NLP!=="undefined"&&NLP;const W=window.COOPW;
  /* co-op: jcoopworld sends her new life right after the accept; hold it until the home life is built, then send that one */
  const hold=!!(W&&W.on&&was);if(hold)W.holdMe=true;let r;
@@ -201,8 +205,8 @@ function kcVisit(k){const ppl=[];for(const m of kcHere(k)){if(/^ban/.test(m.r)&&
 (function(){const g0=figFor;figFor=function(p,kind){try{if(p&&p.kind==="kc"&&S&&S.kc&&!p.man){const m=kcF(p.fid);if(m&&m.r!=="ty")return kcPor(m,kind==="por"?"por":"fig")}}catch(e){}return g0.apply(this,arguments)}})();
 (function(){const c0=consorts;consorts=function(){const L=c0.apply(this,arguments);return isKc()?L.filter(p=>p!==S):L}})();
 (function(){const r0=rivalsBuoi;rivalsBuoi=function(){if(isKc())return kcW(()=>r0.apply(this,arguments))||"";return r0.apply(this,arguments)}})();
-(function(){const r0=rkOfFace;rkOfFace=function(kind,o){if(o===S&&isKc())return["c0","Tiểu thư"];return r0.apply(this,arguments)}})();
-(function(){const r0=rkName;rkName=function(p){if(p===S&&isKc())return"Tiểu thư";return r0.apply(this,arguments)}})();
+(function(){const r0=rkOfFace;rkOfFace=function(kind,o){if(o===S&&(isKc()||kcPreHome()))return["c0","Tiểu thư"];return r0.apply(this,arguments)}})();
+(function(){const r0=rkName;rkName=function(p){if(p===S&&(isKc()||kcPreHome()))return"Tiểu thư";return r0.apply(this,arguments)}})();
 /* stage person tap: the person's acts are her cards (Gia tộc); the stage only names who is there */
 (function(){const t0=talkOpts;talkOpts=function(p){if(p&&p.kind==="kc")return isKc()?kcTalk(p):[];return t0.apply(this,arguments)}})();
 function kcTalk(p){const A=[];const m=kcF(p.fid);const all=deck.map((a,i)=>[a,i]).filter(([a])=>a.who===(m?m.id:"ftm"));
@@ -641,7 +645,7 @@ const KCTABS={act:"Khuê phòng",go:"Dư đồ",rv:"Gia tộc",staff:"Giao du",a
 const KCG={act:"khue",rv:"fam",staff:"soc",art:"art",kid:"mail"};
 (function(){const r0=render;render=function(){/* unknown keys at home: jroad8 */const r=r0.apply(this,arguments);
  try{if(typeof tabsFitR==="function")tabsFitR();if(isKc()){kcHud();document.querySelectorAll("#tokens > p.empty").forEach(e=>e.remove());/* the scene line already says "Không gặp ai" */
-}kcChipPaint()}catch(e){console.error(e)}return r}})();
+}else if(kcPreHome()){const r=$("me-r");if(r)r.textContent=kcTitle()}kcChipPaint()}catch(e){console.error(e)}return r}})();
 function kcHud(){const r=$("me-r");if(r)r.textContent=kcTitle();const e=$("hud-sung");if(e){const sm=e.querySelector("small");if(sm){if(sm.dataset.ko0==null)sm.dataset.ko0=sm.innerHTML;sm.innerHTML=sm.dataset.ko0.replace(/Sủng|Chủ tin/,"Gia thanh")}const sp=e.querySelector("span");if(sp)sp.textContent=S.kgt;const u=e.querySelector("u");if(u)u.style.width=S.kgt+"%";e.title=HX.kgt}}
 (function(){const r0=renderHud2;renderHud2=function(){const r=r0.apply(this,arguments);try{if(isKc())kcHud2()}catch(e){console.error(e)}return r}})();
 /* #hud2 = the state cells the k3 top bar reads (rule glosses on tap): her home numbers instead of the palace ones */
