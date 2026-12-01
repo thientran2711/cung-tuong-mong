@@ -34,15 +34,10 @@ function lifeSave(fate){const p=lifeLog();const kids=S.kids.filter(k=>k.alive).l
 /* over(h,t,fate[,alive]): the end card. "Mệnh tận" only when she died; a living ending (thoái vị, xuất cung, xuất gia…) says "Kết cục".
    Callers may pass alive=true/false; otherwise it is read from the fate wording (kit owner #2, group fix for every ending). */
 function overAlive(fate,a){if(a===true||a===false)return a;return /thoái vị|xuất cung|ra khỏi cung|xuất gia|về quê|ẩn cư|an hưởng|còn sống|trốn khỏi cung|tự do|nhường ngôi/i.test(String(fate||""))&&!/chết|qua đời|tự vẫn|băng hà|ban chết|xử tử/i.test(String(fate||""))}
-/* owner 16/11 (Q12, D32): every ending card shows the fitting ALREADY-APPROVED event picture (no new art); ev-quoc-tang ONLY when the Emperor's death is what ends the life.
-   First match wins; h = card title, fate = the record line. Crowning endings (Hoàng thái hậu / Mẫu hậu) = the edict, not the mourning. */
-const END_ART=[[/^(Hoàng thái hậu|Mẫu hậu|Mẫu nghi)/,"tan-phong"],[/^Thái phi|tuẫn táng|Tiên đế băng|Hoàng thượng băng hà|Quốc tang|băng hà/,"quoc-tang"],
- [/độc/,"dau-doc"],[/hỏa hoạn|cháy|lửa/,"hoa-hoan"],[/ban chết|tư thông|đánh đòn|xử trảm|thắt cổ|bạch lăng/,"hinh-phat"],
- [/^Phế|đuổi|lãnh cung|Lãnh cung|điên dại|Tuổi xuân/,"lanh-cung"],[/^(Xuất giá|Được ban hôn|Thành thân|Vào vương phủ|Được Vương gia)/,"hoa-than"],[/xuất gia|Xuất gia/,"te-le"],
- [/^Cao chạy/,"nhap-cung"],[/^(Xuất cung|Ma ma|Một đời an nhiên)/,"le-xuan"]];
-function endArt(h,t,fate,live){const s=String(h||""),f=String(fate||""),x=String(t||"");let k="";
- for(const [re,id] of END_ART){if(re.test(s)||re.test(f)||(id==="quoc-tang"&&re.test(x))){k=id;break}}
- if(!k)k=live?"le-xuan":"tang-le";return `img/ev-${k}.webp`}
+/* END PICTURE BY DIRECTION (owner 01/12 ~21:20Z, OD; N22 unit (1) A, review/e2-n22-endcard): ONE picture per ending direction (BAL.endc.dir: giữ phận · nắm quyền ·
+   rời cung · theo người · theo Hoàng thượng · tu = death / fail), replacing the old per-ending regex list (END_ART). The direction is read by jendcard endDirOf.
+   endArt(h,t,fate,live[,dir]) keeps its name and arguments (callers: over() below). */
+function endArt(h,t,fate,live,dir){try{const B=BAL.endc;const d=dir||(typeof endDirOf==="function"?endDirOf(h,t,fate,live):(live?"giu":"tu"));return (B.dir[d]||B.dir[live?"giu":"tu"]).art}catch(e){return live?"img/ev-le-xuan.webp":"img/ev-tang-le.webp"}}
 window.endArt=endArt;
 function over(h,t,fate,alive){if(S.dead)return"";const live=overAlive(fate,alive);S.dead=true;S.fate=fate;
  /* the poetic name of this ending (jend KIT_END.names, one table): the card title, the ink caption, the Sổ luân hồi line */
@@ -52,11 +47,14 @@ function over(h,t,fate,alive){if(S.dead)return"";const live=overAlive(fate,alive
  const TR=lifeTopRank(S);/* ONE CORE: the rank she really held */
  /* LEAVE-THE-PALACE = ENDING (owner OD 24/11 ~06:05Z, jleave.js): a life that leaves the palace gets its «Về sau» — his nết × her state × how she left */
  let ep=null;try{ep=typeof lpvEpiFor==="function"?lpvEpiFor(h,t,fate,live):null}catch(e){console.error("lv",e)}
+ /* N22 A (jendcard): the direction of this ending (picture), its two titles, and the «Về sau» / «Hậu thế» passage of an ending jleave does not write */
+ let dir=live?"giu":"tu",ec=null,TT=[];try{if(typeof endDirOf==="function"){dir=endDirOf(h,t,fate,live,ep);S.endDir=dir;TT=endTitles(h,t,fate,live,nm,dir);if(!ep)ec=endEpiFor(h,t,fate,live,dir)}}catch(e){console.error("endc",e)}
+ const ttR=TT.length&&typeof endTitlesRow==="function"?endTitlesRow(TT):null;
  /* a life that ended at home before she ever entered (jkc tiểu thư road): no «Sống trong cung / Phẩm cao nhất / Con cái» rows — she had none of them */
  const pre=!!(S.kc&&!S.kc.inPal);
- const epH=ep?`<div class="kpsec kend-after"><p><b>Về sau · ${ep.ti}.</b> ${ep.txt}</p></div>`:"";/* rows go into «Kiếp này» below (iPad 1180x820: the card must fit with no clip) */
- Q=[{t:nm||"Kiếp này",kend:1,endH:h,cls:"end",art:endArt(h,t,fate,live),who:pMe(),h:`${String(h||"").replace(/<[^>]+>/g,"").trim()!==nm?`<h3>${h}</h3>`:""}<p>${t}</p>${epH}${chR.length?`<div class="kpsec kend-why">${kitRows(chR)}</div>`:""}
-  <div class="kpsec kend-life"><h4 class="kpst">Một kiếp nhìn lại</h4>${kitRows((pre?[["Thân phận",`${S.name} · ${S.origin.n}`,"t"]]:[["Thân phận",`${S.name} · ${S.origin.n}`,"t"],["Năm tháng",`${S.year} năm · ${S.age} tuổi`,"t"],["Phẩm cao nhất",TR.n,"t"],["Con cái",TR.st!=="rank"&&!ms&&!md?"không":`${ms} hoàng tử, ${md} công chúa`,"t"]]).concat([[live?"Kết cục":"Mệnh tận",fate,"t"]]).concat(ep?lpvRows(ep):[]))}</div>
+ const ex=ep||ec;const epH=ex?`<div class="kpsec kend-after"><p><b>${ex.kind==="post"?ex.ti:`Về sau · ${ex.ti}`}.</b> ${ex.txt}</p></div>`:"";/* rows go into «Kiếp này» below (iPad 1180x820: the card must fit with no clip) */
+ Q=[{t:nm||"Kiếp này",kend:1,endH:h,cls:"end",art:endArt(h,t,fate,live,dir),who:pMe(),h:`${String(h||"").replace(/<[^>]+>/g,"").trim()!==nm?`<h3>${h}</h3>`:""}<p>${t}</p>${epH}${chR.length?`<div class="kpsec kend-why">${kitRows(chR)}</div>`:""}
+  <div class="kpsec kend-life"><h4 class="kpst">Một kiếp nhìn lại</h4>${kitRows((ttR?[ttR]:[]).concat(pre?[["Thân phận",`${S.name} · ${S.origin.n}`,"t"]]:[["Thân phận",`${S.name} · ${S.origin.n}`,"t"],["Năm tháng",`${S.year} năm · ${S.age} tuổi`,"t"],["Phẩm cao nhất",TR.n,"t"],["Con cái",TR.st!=="rank"&&!ms&&!md?"không":`${ms} hoàng tử, ${md} công chúa`,"t"]]).concat([[live?"Kết cục":"Mệnh tận",fate,"t"]]).concat(ep?lpvRows(ep):ec&&typeof endEpiRows==="function"?endEpiRows(ec):[]))}</div>
   <p class="past kend-close">${NC?`${NC[live?"live":"dead"]} ${NC.tail}`:""}</p>`,btn:"Chuyển kiếp",onClose:start}];
  showModal();render();return""}
 /* the highest rank this life reached — only while she HOLDS a rank (not the origin ceiling at home / during the selection, not a maid's 0) */
