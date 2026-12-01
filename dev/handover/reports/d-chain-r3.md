@@ -131,3 +131,21 @@ Worktree /home/user/wt/dchain5 (d768a312, :8795), base /home/user/wt/dchain5base
 
 SSK review/d-chain-r2 d768a312 (FAIL 1 fixed; FAIL 2 waits K-HINT-ROAD)
 ~80% xong / ~70% chơi được
+
+## D-CHAIN-5 part 2 — K-HINT-ROAD merged (RV-D-9 #2) + RV-D-12 FAIL 1 (focus plaque Tốn)
+Branch review/d-chain-r2: d768a312 → **11b4cda2** (K-HINT-ROAD + strict plottap) → **5c501874** (RV-D-12 FAIL 1).
+KIT CHECK: reuses kit hint (jk2b kitHintPhrase + B's KIT_HINT_ROAD guard, KIT.md line), kit focus plaque (jfocus faceHTML, untouched), kit option card. No new part, no CSS.
+
+1. **K-HINT-ROAD (RV-D-9 #2)**: `cherry-pick -x 2d39a6c0` (B keeper commit: jk2b guard, KIT.md, dev/test/kit-hint-road.js) — kit hunks only; its base is LIVE, so `kitHintNamed` / the `it.l` arg (LIVE-only, not in this 541d6edc base) were left out; index.html / sw.js rebuilt offline. **cb3e94b4 (B-RV-7 land candidate) = 2d39a6c0 + merge LIVE 482f9c25**: its jk2b / kit-hint-road.js are byte-identical to 2d39a6c0; a trial `git merge cb3e94b4` gives 13 conflicts (assemble.py, jdf, jfocus, jk2b, jkhand, jkpcard, jkpick, jrcv, KIT.md, KIT_REQUESTS.md, CHANGE.txt, role-parity-exempt.json, index.html) = the lc51-b kit conflicts → NOT merged (brief: do not resolve lc51-b kit conflicts). The K-HINT-ROAD content on the branch equals cb3e94b4's; LD-1 unions cb3e94b4 at the lc51-b restack.
+   - plottap drawn-row road check now STRICT (drawn row must show «Bày mưu <route that runs>»; no «Thân thể −» / «Kèm Bạc −»). **d768a312: FAIL 6/17 → 11b4cda2: PASS 16/16**. kit-hint-road.js: PASS (1179 checks, bad 0).
+2. **RV-D-12 FAIL 1 (law 3/11)**: the focus plaque Tốn (jdf dfActs → kit faceHTML, which escapes html and splits on « · ») got raw html from the plot face (j70TonL fmt «<span class="r">Đức -2</span>», minus kept), and the in-person act path kept fmt's minus. Fix: ONE feeder `dfTon()` (jdf) for every plaque Tốn (plot face, in-person act, TALK-MERGE tonx): tags stripped, minus dropped, «, » pieces split (a «<way>: …» tonx piece stays whole). Kit untouched.
+   - plot-scan `SCAN_VIA=focus` now reads every dfActs plaque of the person + its faceHTML: **11b4cda2 SCAN FAIL 16** (Hãm hại plaque «2 khắc · <span class="r">Bạc 20</span>, <span class="r">Đức -2</span>») = the mutation; **5c501874 SCAN PASS** (384 plaques, bad 0).
+3. Gates on 5c501874 (Fold 755x1000 + iPad 1180x820): plottap strict (card + in-person, real taps) **ALL PASS 17/17**; d-chain tap **4/4**; full d-chain on 11b4cda2: every check PASS (32/32), then the run stalled at a page load of the last «tap» case (box memory, harness watchdog — the case passes alone, above); plot-scan auto + talk + focus 4 reps **SCAN PASS**; one-core 5/5 PASS; kit-std REPORT_ONLY **16 = LIVE 16**; deletions vs 541d6edc: only dev/test/kit-wear-row.js. The d-chain watchdog is a whole-run timer: 1200 → 2400 s.
+
+## HANDOVER (D-CHAIN-5 at roll mark, ctx ≈ 45 %)
+- Done: RV-D-9 FAIL 1 + FAIL 2, RV-D-12 FAIL 1 (as written in Foreman D c4's order; the RV-D-12 report file was not on the handover branch when I fixed it — if it lists more items, they are open).
+- Open: (a) union of cb3e94b4 = a LIVE merge → blocked by lc51-b kit conflicts (B b559d43b / LD-1); (b) quickcheck not re-run after 11b4cda2/5c501874 (last PASS on d768a312; the delta is the jk2b guard + jdf plaque text only); (c) role-parity side-by-side not run.
+- Worktrees: /home/user/wt/dchain5 (review/d-chain-r2 5c501874, server :8795), /home/user/wt/dchain5base (11b4cda2), /home/user/wt/d5ho (handover). Logs /home/user/wt/dchain5-out (pt4 / tap4 / scan4 / kitstd4 / old-strict / dchain-full3).
+
+SSK review/d-chain-r2 5c501874
+~85% xong / ~70% chơi được
