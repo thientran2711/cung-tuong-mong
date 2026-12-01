@@ -34,3 +34,24 @@ Fixes checked: (a) MAIN 23:55Z nit — kitHudSlotV trims trailing «·» of EVER
 | quickcheck --runs 5 (my box) vs LIVE 2f27bb49 | QUICKCHECK PASS · CORE GATES PASS (hooks 18) · old save ok · render 304/300, tab 546/572, buổi 2132/2488, tasks>200 38/37 |
 Laws: 4 (no typed number/word; one-core PASS) · 7 (odds in words via oddsChip) · 9 (kit slot registry) · 11 (every slot value trimmed) · 12 (both devices). LOOK GATE = MAIN-approved (OD 30/11 ~21:15Z).
 ### VERDICT: ★ PASS — LAND READY review/kit-hud-slot2 140e5300 (FF of LIVE 2f27bb49). FOREMAN D's story-spine-b re-merges it.
+
+## REVIEW 4 — review/kit-hint-kem-title dce6c2d0 (keeper B-KIT-ROWS-9; TESTS ONLY on LIVE 2f27bb49: kit-hint-kem + door-row-hint)
+KIT CHECK: no game code; the tests now read the KIT row rule «rank title + name» (kitName .kti) and law 3 «thiện cảm +» as a real gain.
+| check (new test files run against LIVE da09b0f4 build) | old test | new test |
+|---|---|---|
+| kit-hint-kem Fold | FAIL 4/726 (all = Kèm keeps the first-mention rank title «Cung nữ thân tín tam đẳng X», hint names her bare) | ALL OK 316/316 |
+| kit-hint-kem iPad | — | ALL OK 391/391 |
+| door-row-hint | BAD Tặng quà «thiện cảm +/++» ×9 (base «không được mất gì») | bad 0 / 7167 rows |
+| door-row-hint MUTANT=reg (new test) | — | still BAD (catches «nàng quý ta −−» as gain) → no blind spot |
+| kit-hint-kem KMUT=1 | — | keeper: still FAIL 348/381 |
+Laws: 3 (a «thiện cảm +» gift is a real gain; only + marks, − stays a loss) · 9 (KIT row rule kept, test follows the kit, no code change) · 11 (every door on a named person).
+### VERDICT: ★ PASS — LAND READY review/kit-hint-kem-title dce6c2d0 (tests only; no quickcheck needed — build unchanged).
+
+## REVIEW 5 — review/kit-fx-stub bb4be264 (keeper B-KIT-ROWS-9, K-FX-STUB jfx; on LIVE 2f27bb49)
+KIT CHECK: inside the kit fx part (KIT §68 jfx); no new part. Whole group: every addChild of a kfSp result in jfx already guards v.max (weather sparks, layer roots); kfFall was the one without → now same guard; letter() skips the stand-in (stub flag).
+| check | result |
+|---|---|
+| kit-fx-stub (26 spawners × textures off/on, Fold + iPad) | ALL PASS (stand-ins in Pixi tree 0, throws 0, page errors 0) |
+| kit-fx-stub MUT=1 (old guard) | FAIL 2 (stand-ins 6, throws 6) → the test catches the fault |
+| quickcheck | asked B-QC (game code changed) |
+### VERDICT: PASS (unit) — LAND READY when B-QC's qc is green.
