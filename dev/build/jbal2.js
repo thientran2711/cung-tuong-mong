@@ -140,7 +140,7 @@ Object.assign(BAL,{srvSpyHit:25});
 Object.assign(BAL,{pace:1.75});
 function kitPace(ms){try{return typeof kfStill==="function"&&kfStill()?ms:Math.round(ms*(BAL.pace||1))}catch(e){return ms}}
 try{document.documentElement.style.setProperty("--pace",String(BAL.pace))}catch(e){}
-Object.assign(BAL,{dth:{thoAge:60},reveal:{shake:Math.round(420*BAL.pace),pause:Math.round(700*BAL.pace),rise:Math.round(550*BAL.pace),hold:Math.round(1300*BAL.pace),shelf:Math.round(380*BAL.pace),list:Math.round(350*BAL.pace),total:8000,minScale:.3,fast:.12,page:12,gainMin:900,fall:Math.round(1300*BAL.pace),coins:Math.round(900*BAL.pace)}});
+Object.assign(BAL,{dth:{thoAge:60,note:{on:1,emp:1,look:40,tang:{thuong:3,kid:7}}/* NOTICE-FIX-W: jnotefix death notice + tang lễ step (on), the Emperor sequence (emp), Sổ lines read back for an existing death line (look), mourning days per kind (tang, words via selxNumW) */},reveal:{shake:Math.round(420*BAL.pace),pause:Math.round(700*BAL.pace),rise:Math.round(550*BAL.pace),hold:Math.round(1300*BAL.pace),shelf:Math.round(380*BAL.pace),list:Math.round(350*BAL.pace),total:8000,minScale:.3,fast:.12,page:12,gainMin:900,fall:Math.round(1300*BAL.pace),coins:Math.round(900*BAL.pace)}});
 /* TRUE EVIDENCE (jtruth, owner 15/11): a spy who finds no wrong learns her habits instead: +spyKnowB on the next scheme against her for
    spyKnowW weeks. Frame defence (the framed one clears herself): clearBase + Tai mắt × clearMat, + ksB with a Kính sự phòng night in the
    last ksW weeks, + wB a loyal (≥60) maid as witness, + tyB Thái y (own doctor or Y thuật ≥3), + evB per evidence (max 2) on the framer;
@@ -565,7 +565,8 @@ Object.assign(BAL,{promoR:{ky:{p:{newyear:85,doanngo:20,vantho:75,thanhtho:55,do
    ownerless pieces outside beyond mktCap are bought back by Nội vụ phủ and handed out to a consort as allotment. */
 Object.assign(BAL,{il:{shopP:12,retW:[6,12],ransomPct:120,againW:[4,8],confW:8,confSuc:8,npcConfP:30,fixW:[2,4],resaleP:15,
  npcBackP:20,npcBuyP:8,empEv:2,logCap:600,srvW:12,cctW:48,heldCap:30,mktCap:60,
- backMin:20/* ITEM-CULL (owner OD 30/11 ~01:16Z): a piece under this bạc value (ilVal) and not a bond piece never raises a ransom / thất lạc frame (jil ilWorth) */}});
+ backMin:20/* ITEM-CULL (owner OD 30/11 ~01:16Z): a piece under this bạc value (ilVal) and not a bond piece never raises a ransom / thất lạc frame (jil ilWorth) */,
+ askSuc:4/* EV-DECLINE-2 nhẹ road «Nhờ thái giám dò hỏi xin về»: Sức paid */,askP:45/* its odds (Tùy duyên) */,askUp:25/* a miss: the holder asks this % more */}});
 /* NPC ROADS (Foreman D, review/npc-roads; ROAD_MAP §0 'NPC roads', reports/npc-roads.md) — ONE CORE: every number of jnroad.js */
 Object.assign(BAL,{nroad:{
  /* months from her arrival (or the game start) to her chapter .4; months between two chapters [min, max] */
@@ -717,7 +718,41 @@ BAL.steal={cost:{feign:{duc:4},road:{suc:5}},failSung:3,rel:15,ghen:25,
    (nobc, D ruling «A + drop growth/start»: start values and growth are LIVE's again; kept here: the course ladder §7 (owner: learning times) and the night-choice odds §4.)
    ONE ladder for every art and Tứ đức course, the night-choice odds. */
 BAL.start={
- npc:{study:60,focus:4}  /* study = % a month an NPC takes a lesson (j85 npcStudy, beside j8 npcMonthly), focus = weight of her best art in that pick (§7 course ladder). Start VALUES are LIVE's (j2 start + ORIGINS o, j8 rstats for NPCs: review/night-final-r3-nobc, D ruling «A + drop growth/start») */
+ npc:{study:60,focus:4,base:{tamco:10,duc:30,danh:8,bac:60},lift:{td:{tai:15,tamco:15},thd:{tai:20,duc:10}},
+  /* def = the COMMON NPC start (review/f-origin-fb, law 4: j8 rstats typed these): used for a consort with no origin row (co-op guest, an origin
+     without a row, no agent) and as the personality / rank part on top of a row. [lo,hi] = one even roll (one R draw, the old order).
+     age = years over BAL.ageMin · sac / tai = Sắc / Tài · tamco = Tâm cơ roll on top of malice / mDiv · duc = Đức roll on top of max(ducMin, ducTop − malice / ducDiv)
+     · danh / bac = Danh / Bạc + rank × danhRk / bacRk · suc = Sức · th / hh = Thái hậu / Hoàng hậu → her · loyal = her maid's thiện cảm · mal0 = malice when none; j1 newRival numbers below */
+  def:{age:[0,7],sac:[40,94],tai:[30,79],tamco:[0,19],mDiv:3,mal0:40,duc:[0,14],ducTop:65,ducDiv:2,ducMin:5,danh:8,danhRk:8,bac:40,bacRk:20,suc:80,th:[-5,14],hh:[-5,14],loyal:[50,80],
+   /* j1 newRival (a new consort before rstats): mal = malice roll over her trait's base · sung = Sủng sung0 + rank × sungRk + roll · rel = thiện cảm to her (relQ for the queen) · ageHi = her age over ageMin when rank ≥ ageHiRk or queen (+ the age roll) */
+   mal:[-10,9],sung0:20,sungRk:9,sungR:[0,9],rel:[-10,9],relQ:-5,ageHi:5,ageHiRk:5}}  /* base = the old common start an NPC origin row is measured from (j8 rstats: Tâm cơ R(20) floor, Đức, Danh, Bac); lift = the player-only origin bonus LIVE gave her own td / thd start (old ORIGINS deltas) and never gave an NPC: an NPC of that origin starts that much lower, so the mean selection base of the NPC tú nữ = LIVE's and the selection cut does not move (F ruling B);  study = % a month an NPC takes a lesson (j85 npcStudy, beside j8 npcMonthly), focus = weight of her best art in that pick (§7 course ladder). Start VALUES of a new life: BAL.start.o below (review/f-origin, owner OD:L1485 + 30/11 ~05:40Z / ~14:40Z); NPC consorts keep j8 rstats */,
+ /* PER-ORIGIN START STATS (review/f-origin; owner OD:L1485 16/11 ~23:08Z verbatim: «Không phải là cân bằng mỗi cái chỉ số tàu, phải cân bằng các cái chỉ số
+    khác nữa, và nó phải phù hợp với đúng cái thân phận nữa»; restored by owner 30/11 ~05:40Z «chỉ số ban đầu phải hợp với thân phận chứ» and ~14:40Z
+    «mỗi một thân phận sẽ có một cái chỉ số riêng»). ONE table (law 4): j2 start (every player origin, country branches bd / pf too), j42 (cnv) and j8 rstats (every NEW NPC
+    consort, by her origin jagent agOrg, two-way law 1; personality / rank on top, see BAL.start.npc.base) read ONLY this; ORIGINS / ORIGIN_BR keep no start number (law 14). Read once, when a NEW life starts: an old save never passes here (it keeps its own S).
+    [lo,hi] = an even roll (one R draw each, in the old order, so a seed gives the same world as before); a plain number = that value.
+    sac tai tamco duc suc  = Sắc / Tài / Tâm cơ / Đức / Sức. Each origin moves the old common start (Sắc 40–94, Tài 30–79, Tâm cơ 10–29, Đức 30) to
+      fit its upbringing (history check: dev/handover/reports/balance-core.md §1, f-origin.md) WITHOUT changing its total: the sum of the means of
+      these five = the LIVE sum of that origin (251 · cn 261 · dtq bd pf 271 · td thd 281), so a strong stat is paid by a weak one (no origin
+      gets stronger or weaker overall), AND the nhập cung SELECTION base (BAL.selx.w: .15 Sắc + .15 Tài + .05 Đức) of each row = its LIVE value
+      (F ruling B 30/11 21:09Z: the first cut moved points into stats the selection does not count and doubled ban hoa at entry);
+      dev/test/f-origin.js checks both.
+    danh sung bac th hh thu = Danh / Sủng / Bạc / Thái hậu → her / Hoàng hậu → her (before the court mood) / thù: the approved origin values
+      (OD:L19/L43) unchanged, except cn Bạc 120 → 70 (OD:L1485: a cung nữ has low Danh / Bạc). tin (cnv only) = her mistress's trust.
+    best / weak = the ONE strong and ONE weak start stat of the origin (shown in f-origin.md; the arts keep their own 3–4 sở trường + 1–2 sở đoản:
+      BAL.orig.art / BAL.orig.doan, OD:L2018 / L2020). */
+ o:{
+  tt:  {sac:[37,76],tai:[45,75],tamco:[13,26],duc:45,suc:70, danh:33,sung:8, bac:210,th:5,  hh:-15,best:"duc",  weak:"suc"},  /* tutors, rites (lễ nghi); sheltered */
+  dtq: {sac:[70,93],tai:[25,55],tamco:[13,26],duc:30,suc:100,danh:23,sung:8, bac:140,th:0,  hh:0,  best:"suc",  weak:"tai"},  /* riding, sword-dance; letters weak */
+  muoi:{sac:[52,92],tai:[35,64],tamco:[18,31],duc:30,suc:75, danh:8, sung:8, bac:380,th:-5, hh:0,  best:"bac",  weak:"danh"}, /* richest, lowest status; money sense */
+  cn:  {sac:[70,93],tai:[25,55],tamco:[23,36],duc:30,suc:80, danh:14,sung:28,bac:70, th:5,  hh:0,  best:"tamco",weak:"tai"},  /* knows every servant, noticed for her looks */
+  nc:  {sac:[60,94],tai:[30,59],tamco:[13,26],duc:30,suc:80, danh:38,sung:8, bac:180,th:-15,hh:0,  best:"sac",  weak:"tai"},  /* court dance, foreign beauty; Hán văn weak */
+  bd:  {sac:[68,92],tai:[25,55],tamco:[10,22],duc:35,suc:100,danh:23,sung:8, bac:150,th:-20,hh:0,  best:"suc",  weak:"tai"},  /* steppe: horse, bow; Hán letters weak */
+  pf:  {sac:[60,94],tai:[30,59],tamco:[13,26],duc:30,suc:100,danh:28,sung:8, bac:170,th:-15,hh:0,  best:"sac",  weak:"tai"},  /* island court grace; Hán letters weak */
+  td:  {sac:[47,87],tai:[55,84],tamco:[38,51],duc:30,suc:70, danh:14,sung:18,bac:130,th:0,  hh:0,  thu:1,best:"tamco",weak:"suc"}, /* noble schooling, then hard years */
+  ch:  {sac:[42,82],tai:[40,69],tamco:[6,18], duc:45,suc:78, danh:28,sung:8, bac:160,th:40, hh:-5, best:"duc",  weak:"tamco"},/* raised by the Thái hậu: rites; sheltered */
+  thd: {sac:[42,82],tai:[65,94],tamco:[13,26],duc:40,suc:80, danh:8, sung:8, bac:80, th:0,  hh:5,  best:"tai",  weak:"bac"},  /* letters from her father; poor */
+  cnv: {sac:[68,92],tai:[25,55],tamco:[23,35],duc:35,suc:67, danh:2, sung:0, bac:[6,11],th:0,hh:0,  tin:[40,50],best:"tamco",weak:"tai"}} /* commoner in service: reads every master (OD:L1485 «cung nữ … high Tâm cơ», F-RV4); Sức pays (not in the selection base) */
 };
 /* ONE ladder for every art (ARTS) and every Tứ đức course (VIR): points 0–100, bậc 0–5 by floor (tier), named (nm); bậc 5 Tông sư = 100 points = a lifetime's mastery.
    gain: points per lesson point (the lesson game gives 1–3; teachers more) at each bậc — the higher, the slower (bot table in the report).
@@ -1712,6 +1747,8 @@ BAL.ag.par3={on:1,
  treat:{c:{"bac":-30},g:{"rest":4}},
  staff:{thuong:{below:55},phat:{below:30},doi:{below:15},/* bạc / Danh: BAL.house.thuongBac / BAL.eff.j10.danhServAct (merge r2) */hoi:{af:20,dt:30},g:{"safe":2},gHoi:{"spite":2,"safe":1}},
  use:{sucBelow:60,g:{"rest":2}},sell:{bacBelow:40,g:{"bac":2}},
+ /* N7b: «Ban cho kẻ hầu» (jseason ssBan) — an NPC gives a surplus allotment piece to her close maid while that maid's lòng is under below */
+ ban:{below:70,g:{"safe":1,"ally":1}},
  cutRisk:30,cold:{sonAge:8,beg:{bac:20,anD:2,sungD:4},out:{bac:10,dad:50,affD:3,facD:10,dadD:5},ev:{mat:6,tcD:5},poem:{an:30,anD:2,thi:8},son:{fondD:2},/* odds bases: BAL.odb.j14.odO…odO_6, evidence need: BAL.coldEvNeed (ONE CORE, merge r2) */
   sutra:{c:{"suc":-3},w:{"duc":3}},veg:{w:{"suc":6}},embro:{c:{"suc":-5},w:{"bac":10}},nunSuc:10,nunO:10,oanFree:20,
   /* cold-faction: a faction letter from lãnh cung (j14 coldActsOf, her card = an NPC's): road A the food eunuch (Bạc bac, odds base euO), road B her own kept maid (no bạc, odds base maidO + the maid's loyalty / loyD; caught → that maid loyalty − maidLoy). Law 2 (review): maid odds 30+70/2=65 at BAL.loy.trust … 80 at loyalty 100 = never above the eunuch's 80, so the free road pays in odds + the maid's risk, the eunuch road in bạc */
@@ -2709,7 +2746,7 @@ BAL.charge.wit={need:{nhe:0,vua:0,nang:1,tu:2},keep:8/* REAL-PROOF (owner 27/11 
 BAL.charge.cover={duc:{nhe:-2,vua:-4,nang:-8,tu:-12},danh:{nhe:-3,vua:-6,nang:-10,tu:-15},trace:{band:{nhe:3,vua:4,nang:5,tu:6}},
  wipe:{bac:{nhe:10,vua:20,nang:40,tu:60},suc:{nhe:5,vua:10,nang:20,tu:30}/* the matching road (law 2 / OD:L582): no Bạc → she does it herself, Sức by the same weight */,band:3,win:6},
  wit:{nhe:{suc:10,band:2,aff:6},vua:{bac:{nhe:15,vua:30,nang:50,tu:80},band:3,aff:4},nang:{band:5,hit:30,ev:1/* a failed attempt: the witness holds this many pieces of «mưu hại» */}},
- names:2,ownDuc:["caught","story","ls","mlframe","mlhframe","mlpoison","giahoa","laydo","laydol","tat"]/* roads that already take Đức themselves (jmline mlCaught) or are not her choice (story = the past, ls = a birth off the register, caught = the record of an act already paid); giahoa / laydo / laydol / tat take Đức inside their own act (cover-scan before/after) */,npc:{wipe:40,wit:25,ducHi:60,ducLo:30,cap:3}};
+ names:2,ownDuc:["caught","story","ls","mlframe","mlhframe","mlpoison","giahoa","laydo","laydol","tat"]/* roads that already take Đức themselves (jmline mlCaught) or are not her choice (story = the past, ls = a birth off the register, caught = the record of an act already paid); giahoa / laydo / laydol / tat take Đức inside their own act (cover-scan before/after) */,npc:{wipe:40,wit:12,ducHi:60,ducLo:20,cap:3}/* E2-FINISH (30/11, covbot probe 2 y × seeds 3–7): wit 25 → 12, ducLo 30 → 20 — witness killings by NPCs were the #1 cause of consort death (≈6 killings, ≈1.7 consorts per 2 y; one probe life 8 consorts); now ≈1.3 killings, ≈0.7 consorts per 2 y; a truly wicked NPC (Đức < 20) still kills */};
 BAL.charge.rep={n:3,win:36};
 BAL.charge.conf={down:1,up:1};
 for(const c in BAL.charge.C)Object.defineProperty(BAL.charge.C[c],"need",{configurable:true,enumerable:true,get(){return BAL.charge.tier[this.tier].need}});
@@ -2747,7 +2784,7 @@ BAL.gift.fam={k:1,fee:5,cd:1,wait:1,keep:12,tcMid:40,tcK:.3,orig:["tt","dtq","mu
             ≥ backTin; ngoaiRoll = odds a month. */
 BAL.srvRoad={tc:{bac:30},ngoai:{loy:8,back:4,leakK:.5,sell:15,reach:50},newLoy:45,why:{keep:3,weeks:12},npc:{ngoaiTin:35,backTin:50,ngoaiRoll:30}};
 /* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
-BAL.kitReach={animMs:4000};
+BAL.kitReach={animMs:4000,ghostMs:2000};/* ghostMs (F-KHOST3): how long an open dialog may show a card that is no longer the queue's first before the guard repaints the queue */
 /* E2-EXCESS (N6, OD L2893 «nhiều quá thì giảm bớt»): the «Có tin đang chờ · xong việc đang làm đã» kit notice (jdayq dqNextCue) is raised only when a held
    card is REALLY held: the hold has lasted cueMs and no act result toast (#rtoast.on) is on screen. Before, it flashed after almost every act (the result
    toast held the next card for a moment) = 11–17 a month (robot lives F7/I11/I13); the button label «Chờ tin» still changes at once. */

@@ -4,12 +4,13 @@ function allyBond(L){const v=pick(L||[]);if(v){relAdd(S,v,BAL.allyRel);v.ghen=0;
 function start(){
   try{if(typeof kmReset==="function")kmReset()}catch(e){}/* a new life starts with no scene / overlay / queued job of the last one (j93 kmReset) */
   const o=(window.__forceOrigin&&originByKey(window.__forceOrigin))||(o0=>originByKey(originBrPick(o0.k,Math.random()))||o0)(pick(ORIGINS));/* hòa thân: country branch (j1) */quiet=true;Q=[];popIdx=null;popMsg="";
-  S={year:1,month:3,tuan:0,age:BAL.ageMin+R(3),rank:o.r,sung:8,danh:8,bac:60,suc:80,th:o.th,hh:o.hh,tai:30+R(50),sac:40+R(55),tamco:10+R(20),duc:30,thu:0,
+  const B0=origStartRow(o.k);/* ONE table BAL.start.o (owner OD:L1485, review/f-origin): every start number of her origin */
+  S={year:1,month:3,tuan:0,age:BAL.ageMin+R(3),rank:o.r,sung:B0.sung,danh:B0.danh,bac:origRoll(B0.bac),suc:B0.suc,th:B0.th,hh:B0.hh,tai:origRoll(B0.tai),sac:origRoll(B0.sac),tamco:origRoll(B0.tamco),duc:B0.duc,thu:B0.thu||0,
      schemes:0,moreRivals:0,maid:newMaid(nmNew("maid"),50+R(31)),origin:o,name:"",
      preg:0,hidden:false,fake:0,fert:0,anthai:0,doctor:0,pray:0,kids:[],heir:null,lastPromo:0,turn:0,dead:false,
      arts:{cam:0,ky:0,thi:0,hoa:0,vu:0,y:0},artp:{cam:0,ky:0,thi:0,hoa:0,vu:0,y:0},master:0,confined:0,shield:0,tablet:0,
      place:"home",visit:null,tonight:null,inv:[],an:0,nightLog:[],evm:{},rl:{},hieu:"",block:0,dress:null,asthma:false,shop:[],seen:{},emp:mkEmp(),st:{step:0,done:0,tag:""},recorded:false,nights:0,thDead:false,logs:[],caseEv:0,avenged:false,lad6:1/* maid-ladder-6: born on the six-rung maid ladder */};
-  if(typeof tmInstall==="function")tmInstall(S);rivals=[];S.name=freshName();apply(o.o);S.ally=o.ally?1:0;
+  if(typeof tmInstall==="function")tmInstall(S);rivals=[];S.name=freshName();S.ally=o.ally?1:0;
   for(const [r,q] of BAL.ps.harem)rivals.push(newRival(r,q));
   /* palace-start: a young harem (the Emperor's household from before the throne + the first draft), 3–5 small children (psSeedKids), court still weak (S.reign: hook for the Emperor's side story, D5) */
   rivals.forEach(v=>{v.age=BAL.ps.consAge[0]+R(BAL.ps.consAge[1]+1)+(v.queen||v.rank>=4?BAL.ps.consAge[2]:0)});psSeedKids();S.ps=1;S.reign={y0:S.year,power:BAL.ps.power0,ch:0,side:null};/* D5 hook: Emperor side story chapters (ch) and her side road: side = "emp" | "th" | "quyen" */spreadTraits();
@@ -124,14 +125,15 @@ function runOpt(a){if(!canPay(a))return null;window.__oddsSoft="";const capd=odd
    for numbers: «+3», «++», «−−−»), another person's change («nàng …», «người ấy …»: the «Người ấy» row tells it), an odds word (the 7-band ladder
    or «khả năng …»: a piece «X: Có cơ → …» keeps only «X»), a label («thành:», «được:») is stripped, a piece repeated is shown once */
 const KA_ODDSW=/(^|[\s,.;:(])(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Rất vững|Vững|khả năng|chắc chắn)(?=$|[\s,.;:)])/i;
-function kaPromiseW(t){const seen=new Set();return plain(String(t||"")).split(/\s·\s|;\s*/).map(x=>{x=x.trim();for(let i=0;i<3;i++)x=x.replace(/^(thành|được|tốt)\s*:\s*/i,"");x=x.replace(/\s*\(([^)]*)\)?/g,(m,i)=>KA_ODDSW.test(" "+i)?"":m);/* «(nay khả năng thấp)» */const c=x.indexOf(":");if(c>0&&KA_ODDSW.test(x.slice(c)))x=x.slice(0,c);return x.trim().replace(/[.\s]+$/,"")})
+function kaPromiseW(t,dc){const seen=new Set();return plain(String(t||"")).split(/\s·\s|;\s*/).map(x=>{x=x.trim();for(let i=0;i<3;i++)x=x.replace(/^(thành|được|tốt)\s*:\s*/i,"");x=x.replace(/\s*\(([^)]*)\)?/g,(m,i)=>KA_ODDSW.test(" "+i)?"":m);/* «(nay khả năng thấp)» */const c=x.indexOf(":");if(c>0&&KA_ODDSW.test(x.slice(c)))x=dc?""/* NOTICE-FIX-W row 11: an inner-roll card (no roll of its own) — «X: <odds>» is a chance, not a promise */:x.slice(0,c);return x.trim().replace(/[.\s]+$/,"")})
  .filter(x=>{if(!x||x.length<4)return false;if(/^(chờ|tốn)(\s|:)/i.test(x)||/(^|\s)khắc(\s|$|[,.;])/i.test(x))return false;if(/có khi|có thể|nếu\s|hay không|chọn một|may ra|tùy/i.test(x))return false;
   if(/[+−-]\s*\d|[+−]{2,}|-{2,}|(^|\s)[+−-](?=[\s,.;)]|$)/.test(x))return false;if(KA_ODDSW.test(x))return false;if(/(^|\s)(nàng|người ấy|hắn)(\s|$)/i.test(x))return false;
   if(/\s(được|đúng|là|của)$/i.test(x))return false;/* a clause cut from a longer line, ending on a dangling word («mỗi món ghi đúng điều được») */
   const k=x.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).join(" · ")}
 /* the state under go / fail, logs left out (a log line is told by the sentence) */
 function kaStateKey(){try{return JSON.stringify(S,(k,v)=>k==="logs"||k==="logSeq"?undefined:v)}catch(e){return null}}
-function kaOptNote(a,ok,rolled,did){try{const x=String(a&&a.x||"").split(/ · kèm: /)[0],H=x.split(/ · hỏng: /),win=did?kaPromiseW(H[0]):"",lose=did?kaPromiseW(H[1]):"";
+function kaOptNote(a,ok,rolled,did){try{const x=String(a&&a.x||"").split(/ · kèm: /)[0],H=x.split(/ · hỏng: /),dc=!!(a&&a.inner&&!rolled);let win=did?kaPromiseW(H[0],dc):"",lose=did?kaPromiseW(H[1],dc):"";
+ if(a&&(a.ow||a.ol)){win=a.ow||"";lose=a.ol||"";ok=!!a.ow;a.ow=a.ol=""}/* NOTICE-FIX-W row 11: the card's go told the real outcome (j13 treatGo) */
  window.__kaOpt={seq:S.logSeq||0,n:a.n,ok:!!ok,rolled:!!rolled,win,lose,sen:plain(String((ok?a.rs:a.rf)||"")).trim()}}catch(e){window.__kaOpt=null}}
 function cardCost(a){return a.k||(a.c&&a.c.suc<=-20?4:a.c&&(a.c.suc||a.c.bac||a.c.duc)?2:1)}
 /* K-GROUP-COST (RV-188 note a, laws 2/4): a door group card (jdoor DOOR.deck fold) carries its members' cost span: k = the cheapest usable way, kHi = the dearest way it lists;

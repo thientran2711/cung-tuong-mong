@@ -91,7 +91,7 @@ function rcvSabO(p,t,o){const H=BAL.road.hp,R=BAL.rcv.help,me=t===S,tq=rcvQ(p,t)
    rcvAsk(k, asker, receiver, x): an NPC receiver answers now (rcvPick); HER card comes as a queued dialog (PEND.rcvAsk, saved with the game) */
 const RCVK={};
 function rcvAsk(k,p,t,x){const D=RCVK[k];if(!D||!p||!t||p===t)return"";if(D.ok&&!D.ok(p,t,x))return"";
- if(t===S){rcvCard("rcvAsk",{k,a:key(p),x:x||null},D.t,p);return `${p.name} sai người sang ${D.act} ngươi. `}
+ if(t===S){if(k==="call"&&(S.out||(S.srv&&S.srv.lau>0)))return""/* NOTICE-FIX-W row 7: nobody «ghé chơi cung ngươi» while she is in lãnh cung / Tân Giả khố */;rcvCard("rcvAsk",{k,a:key(p),x:x||null},D.t,p);return `${p.name} sai người sang ${D.act} ngươi. `}
  /* the co-op friend is a PLAYER (law 1): inside her accepted offer (jcoopworld invHer: he already tapped «Nhận» on his own card, COOPW.inv) his
     answer is that «Nhận» = the first (yes) option, never a roll for him (coop-ptime-reds: coop-thin-d «Kết giao» came back as «mách lẻo») */
  const O=D.opts(p,t,x);const c=t.coop&&window.COOPW&&COOPW.inv?O[0]:rcvPick(t,p,O,D.kind||"help");if(!c)return"";const r=c.go();const s=r&&typeof r==="object"?r.r:r;return rcvLine(t,p,c,s)}
@@ -99,7 +99,7 @@ function rcvAsk(k,p,t,x){const D=RCVK[k];if(!D||!p||!t||p===t)return"";if(D.ok&&
    .replace(/([^.!?])$/,"$1. ") saw the trailing space of «… phe Khổng gia. » and wrote «. .») */
 function rcvLine(t,p,c,s){s=String(s||"").trim();if(!s)s=`${t===S?"Ngươi":t.name} đáp lời ${NM(p)}: ${String(c&&c.n||"đã nhận lời").toLowerCase()}`;return s.replace(/[.!?]*$/,m=>m||".")+" "}
 PEND.rcvAsk=pp=>{const D=RCVK[pp.k],p=byKey(pp.a);if(!D||!p||p===S||!p.alive||(p.out&&!D.cold)/* cold-faction: a letter from lãnh cung still waits */||(D.ok&&!D.ok(p,S,pp.x)))return null;
- return{who:pv(p),t:D.line(p,pp.x),o:D.opts(p,S,pp.x).map(o=>({n:o.n,fx:o.fx,x:o.x,risk:o.risk,need:o.need,tsDis:o.tsDis,go:()=>{const r=o.go();const s=r&&typeof r==="object"?r.r:r;log(rcvLine(S,p,o,s))}}))}};
+ return{who:pv(p),t:D.line(p,pp.x),o:D.opts(p,S,pp.x).map(o=>({n:o.n,fx:o.fx,x:o.x,risk:o.risk,need:o.need,tsDis:o.tsDis,go:()=>{const r=o.go();const s=r&&typeof r==="object"?r.r:r;if(!(typeof PT!=="undefined"&&PT&&PT.late))log(rcvLine(S,p,o,s))/* NOTICE-FIX-W row 7: an answer the deadline gave (jptime ptOrdTick) has its one line there */}}))}};
 const rcvSg=(p,me,a,b)=>p===S?a:me?b:null;
 /* Kết giao (j8 ACT.ally, NPC cx:ally): the asker sends BAL.actBac.ally bạc as the gift (paid when sent); yes / mách keep it, «từ chối» sends it back */
 /* law 2 (equal value, review FAIL 6 #6): to kết giao is to take the asker's side — the asker's worst foe (rcvFoe: the most hostile living consort toward
@@ -214,17 +214,18 @@ function rcvMaidBribe(a,t,odds,pay){const m=t&&t.maid;if(!m||typeof cnvBribeOpts
    the odds the asker's card shows (ACT[k].o, the shown-odds one path — no mindPick slip on a shown number). Numbers: BAL.rcv.judge + the acts' own keys. ---- */
 const RCVJ={};
 function rcvJudge(k,a,t,o0){const D=RCVJ[k],q=typeof queenP==="function"?queenP():null;if(!D||!q||q===a||q===t)return"";
- if(q===S){rcvCard("rcvJudge",{k,a:key(a),t:key(t)},D.t,a);return D.say(a,t)}
+ if(q===S){rcvCard("rcvJudge",{k,a:a&&a.sid!=null?"s"+a.sid:key(a)/* B-MAID-ACCUSE: an NPC maid asker (jmaidacc) is keyed by her sid */,t:key(t)},D.t,a);return D.say(a,t)}
  const c=rcvOddsPick(q,D.opts(a,t,q),o0!=null?o0:ACT[k].o(a,t),k);/* jaudit X.f / T.f pass the odds they read (odA, the card's number) */return c.go()||""}
 /* the NPC receiver's pick between the yes / no answers of a request whose asker's card shows ODDS (judge requests, Mượn son phấn): yes at those
    shown odds o (the shown-odds one path; o0 = the odds read before the act spent anything — trinhhh hands over its chứng cứ first), the SAME option list as her card */
 function rcvOddsPick(q,O,o,k){const c=roll(o)?O[0]:O[1];(window.__rcvN=window.__rcvN||{})["judge_"+k+"_"+c.id]=((window.__rcvN||{})["judge_"+k+"_"+c.id]||0)+1;return c}
-PEND.rcvJudge=pp=>{const D=RCVJ[pp.k],a=byKey(pp.a),t=byKey(pp.t);if(!D||!a||!t||a===S||t===S||!a.alive||a.out||t.out||t.alive===false||queenP()!==S||(D.ok&&!D.ok(a,t)))return null;
- return{who:pv(a),t:D.line(a,t),o:D.opts(a,t,S).map(o=>({n:o.n,fx:o.fx,x:o.x,risk:o.risk,go:()=>{const r=o.go();if(r)log(r)}}))}};
+PEND.rcvJudge=pp=>{const sv=/^s\d+$/.test(String(pp.a||"")),D=RCVJ[pp.k],a=sv?servById(+String(pp.a).slice(1)):byKey(pp.a),t=byKey(pp.t);if(!D||!a||!t||a===S||t===S||(sv?a.out:(!a.alive||a.out))||t.out||t.alive===false||queenP()!==S||(D.ok&&!D.ok(a,t)))return null;
+ return{who:sv?pServ(a):pv(a),t:D.line(a,t),o:D.opts(a,t,S).map(o=>({n:o.n,fx:o.fx,x:o.x,risk:o.risk,go:()=>{const r=o.go();if(r)log(r)}}))}};
+/* B-MAID-ACCUSE-2 (law 3 / 11): every RCVJ yes / no x line names the real result (punResTxt: xinhh demote → "giang", trinhhh punish 1 → "cam") */
 RCVJ.xinhh={t:"Lời xin giáng",say:(a,t)=>`${NMc(a)} sai người dâng lễ, xin ngươi tâu giáng ${NM(t)}. `,
  line:(a,t)=>`<p>${a.name} sai người dâng ${rcvXinPr(a,t)} lượng bạc làm lễ: “Xin nương nương tâu với Hoàng thượng giáng ${t.name} một phẩm.”</p>`,
  opts:(a,t,q)=>{const me=q===S,J=BAL.rcv.judge,P=BAL.rcv.prop,pr=rcvXinPr(a,t),qn=me?"Ngươi":"Hoàng hậu";return[
-  {id:"yes",n:"Nhận lễ, tâu xin giáng",fx:{bac:pr,duc:-J.duc},x:`được: lễ ${pr} lượng · mất: Đức ${balSg(-J.duc)}, ${t.name} oán ${me?"ngươi":"Hoàng hậu"} ${balSg(J.oan)}`,
+  {id:"yes",n:"Nhận lễ, tâu xin giáng",fx:{bac:pr,duc:-J.duc},x:`được: lễ ${pr} lượng${punResTxt(t,"giang")?`, ${t.name} ${punResTxt(t,"giang")}`:""} · mất: Đức ${balSg(-J.duc)}, ${t.name} oán ${me?"ngươi":"Hoàng hậu"} ${balSg(J.oan)}`,
    go:()=>{if(!me)ap(q,{bac:pr,duc:-J.duc});econPayWin(a,"xinhh",t,BAL.actBac.xinhh);oanAdd(t,q,J.oan);return `${qn} nghe lời ${NM(a)}, tâu xin giáng ${NM(t)}. `+demote(t,"bị Hoàng hậu tâu giáng")}},
   {id:"no",n:"Gạt đi, trả lễ",fx:{danh:P.danh},x:`được: tiếng công minh, Danh ${balSg(P.danh)} · mất: ${me?"ngươi":"Hoàng hậu"} quý ${a.name} ${balSg(BAL.eff.jaudit.f)}`,
    go:()=>{if(!me)ap(q,{danh:P.danh});affAdd(q,a,BAL.eff.jaudit.f);return `${qn} gạt lời ${NM(a)} đi, lễ vật trả lại. `}}]}};
@@ -241,9 +242,9 @@ function rcvXinPr(a,t){return (typeof econSchemePrice==="function"?econSchemePri
 RCVJ.trinhhh={t:"Trình chứng cứ",say:(a,t)=>`${NMc(a)} trình chứng cứ về ${NM(t)} lên ngươi. `,
  line:(a,t)=>`<p>${a.name} dâng lên chứng cứ về ${t.name}: “Xin nương nương xét tội cho công bằng.”</p>`,
  opts:(a,t,q)=>{const me=q===S,J=BAL.rcv.judge,P=BAL.rcv.prop,af=BAL.rcv.help.af[1],qn=me?"Ngươi":"Hoàng hậu";return[
-  {id:"yes",n:"Xét tội theo chứng cứ",fx:{danh:P.danh},x:`được: tiếng công minh, Danh ${balSg(P.danh)} · mất: ${t.name} oán ${me?"ngươi":"Hoàng hậu"} ${balSg(J.oan)}`,
+  {id:"yes",n:"Xét tội theo chứng cứ",fx:{danh:P.danh},x:`được: ${t.name} ${punResTxt(t,"cam")}; tiếng công minh, Danh ${balSg(P.danh)} · mất: ${t.name} oán ${me?"ngươi":"Hoàng hậu"} ${balSg(J.oan)}`,/* B-MAID-ACCUSE-2: the real result (punish(t,…,1) → punResTxt "cam") */
    go:()=>{if(!me)ap(q,{danh:P.danh});oanAdd(t,q,J.oan);punish(t,"bị Hoàng hậu xét tội theo chứng cứ",1);affAdd(t,a,BAL.eff.jaudit.f_2);return `${j78Who(a)} trình chứng cứ lên ${me?"ngươi":"Hoàng hậu"}: ${j78who(t)} bị xét tội. `}},
-  {id:"no",n:"Bác chứng cứ",fx:{},x:`được: ${t.name} quý ${me?"ngươi":"Hoàng hậu"} ${balSg(af)} · mất: ${me?"ngươi":"Hoàng hậu"} quý ${a.name} ${balSg(BAL.eff.jaudit.f_3)}`,
+  {id:"no",n:"Bác chứng cứ",fx:{},x:`được: ${t.name} không bị xét tội, ${t.name} quý ${me?"ngươi":"Hoàng hậu"} ${balSg(af)} · mất: ${me?"ngươi":"Hoàng hậu"} quý ${a.name} ${balSg(BAL.eff.jaudit.f_3)}`,
    go:()=>{affAdd(t,q,af);affAdd(q,a,BAL.eff.jaudit.f_3);return `${qn} bác chứng cứ ${j78who(a)} trình về ${j78who(t)}. `}}]}};
 /* ---- Mời đến cung ta (j21 her invite, AG cx3:invite2 the NPC host; landing p3InvLand / the parallel-time runner): the guest answers with the 4 answers.
    x = nothing; yes / qua loa = the guest is at the host's palace this buổi (rcvInvAt). rcvInviteGo(h,g) = an NPC guest's answer → true if she comes ---- */
