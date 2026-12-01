@@ -102,3 +102,36 @@ Shots (offline, images blocked; /home/user/wt/dfgm3-shots, not in git) looked 3�
 ## HANDOVER
 Worktrees /home/user/wt/dfgm3 (branch), /home/user/wt/dfgm3-base (5c501874). Serve: `node /home/user/wt/dfgm3-probe/srun.js <root> <test.js> [args]` (in-process server, URL = argv[2]). Offline build: build_site.sh up to index.html (no assets.py / CDN) + `python3 dev/site/buildinfo.py $PWD $B`. Gate outputs /home/user/wt/dfgm3-probe/gates/.
 ~90% xong / ~72% chơi được
+
+---
+# D-FOCUS-GM-4 (successor; session_01964izDdaCokqXcMqiQqqhP) — review/d-focus-gm **2a6e063d**
+
+PRIORITY #1 CHECK: OD law 2 + law 3 + OD L2677–2678 (Tốn exact; Được/Mất marks; conditions are not results) + law 4 + law 11 | main f6fbea44 LIVE (ls-remote) | review/d-focus-gm efcaf827 (D-FOCUS-GM-3) on review/d-chain-r2 5c501874 | claims D-FOCUS-GM-4 row. D ruling kept: evidence COUNTS stay exact (law 6c).
+KIT CHECK: reuses the j63 rvGroups «Cần» row (data-kneed from ACT[k].x), kitParse / kitFaceOf, kit K-TIER-RANGE `kitLineRange` (+ jone `kline` read by optLine), jdf dfOneFace. No kit file (jk* / j19) touched, no CSS.
+
+## Done (code e9305cd1 + 2a6e063d)
+**(1) «Xin Hoàng hậu giáng» condition in Được — whole family (LINES FAIL 1).** Cause: j15 `rvGroups` appends `ACT[k].x` whole to the act card line when the act has no AOUT; its leading «cần Hoàng hậu thiện cảm 45+» became a Thành / Được piece (card, door member, plaque). Fix: j15 `rvXRes` keeps only result pieces; the condition stays where it belongs — the card's Cần row (j63 wrapper already reads it from ACT[k].x; checked: data-kneed holds it / LACK). The scan now reads EVERY rival act card (doorCardAll, open or locked, ~360–450 lines) → same family found and fixed: «Kết giao» «nàng bớt ghen 10» (unsigned, jaudit ally → signed, kit marks it), «Bỏ phấn lạ» «Sắc giảm 5–16 trong 1–4 tuần» on a choice (jrash AOUT → «Sắc giảm vài tuần», the act's own words like «Tát»; exact numbers stay in the result).
+**(a) «Vu oan» face ≠ tap.** Cause: the talk «Vu oan» (j9 placeHarms, k frame) drew the OLD frame line (Tốn «2 khắc», Được «nàng mất Danh và Sủng −−−», «Danh ++») while the tap runs the vo* act of her band (jevdoor runAct VO_OLD → voTierFor): Đức 2/4/6 (+ Bạc 30/60) and «nắm thêm 2 chứng cứ (mức …)». Fix: jevdoor `voKeyFor` / `voOpt` / `voRange`; j9 the option IS the vo* act (key, odds, run); j25 keeps that key (AOUT outcomes) and shows `tonX` (the act's Đức/Bạc, exact, in Tốn; not charged by the talk runner — runAct spends it once). Family: the chest «Vu oan nàng» (opens door P16) showed «Tốn công, không được gì» → its face = the P16 tier range (kline, kitLineRange over the open tiers). NPC / old callers already go through runAct VO_OLD (unchanged).
+**(c) extra «1 khắc» on a ONE-door plaque.** Cause: dfOneFace took Tốn from the copied OPTION line (host khắc + fields jone copies) — it could show the host's khắc beside the member's and lose a price the copy lacks (the new tonX). Fix (jdf): Tốn = the PICKED member's own Tốn (o.mx) + the other ways' «<way>: …» pieces. Tier doors untouched.
+
+| check | base efcaf827 | 2a6e063d |
+|---|---|---|
+| d-focus-gm-lines.js (+ gate (e) condition-in-result on every act card, (f) «Vu oan» face = tap, chest real Được) | **LINES FAIL 26** (Vu oan Tốn lacks Đức ×7, Được ≠ tap ×7, chest empty ×8, «cần …» ×2, bớt ghen 10, Sắc 5–16) | **LINES PASS** ×6 runs (bad 0, page errors 0) |
+| mutation: rvXRes → identity | – | LINES FAIL 2 (condition-in-result) |
+| mutation: tonX dropped from j25 | – | LINES FAIL 9 (Vu oan Tốn lacks Đức) |
+| d-focus-gm.js real taps Fold 755x1000 + iPad 1180x820 (+ new: plaque own khắc = khắc the ✓ took; tier Tốn read as a range) | – | 76/77 PASS — new checks all PASS (e.g. «Hãm hại → Hắt trà» plaque own «2 khắc», took 2: the -3 «1 khắc · 2 khắc» case; tier ranges ndo / P5 PASS); 1 FAIL = iPad «Khiêu khích» plaque did not lift on the real tap (tap/timing, no face read; same flake class as -2/-3). Earlier run (before the range fix): 63/67, fails = the «Bạc 0 đến 74» false read + iPad home-maid focus «no cur» / day card «Kính sự phòng» under the ✓ |
+| plottap (DC_ONLY=plottap d-chain.js) | – | D-CHAIN ALL PASS 16/16 |
+| plot-scan SCAN_VIA=auto,talk,focus | – | SCAN PASS |
+| one-core-guard | – | PASS (fails 0) |
+| kit-std REPORT_ONLY SUBS=0 Fold+iPad (same scanner) | 6 (2 rules) | 6 (2 rules), per-rule identical |
+| deleted files vs 5c501874 / efcaf827 | – | 0 / 0 |
+Harness note: the tier-door check read the K-TIER-RANGE «Bạc 0 đến 74» (the Nặng tier of P5 takes no bạc) as a flat «Bạc 0» → false FAIL in some worlds; now read as a range (every tier's amount inside, both ends real, no price the tiers do not take).
+
+## NOT done → successor (HANDOVER)
+- **(b)** «Dò la» / «Ly gián» ✓ puts up a 2nd card «Tự ra tay: <game> / Giao cho người làm / Thôi» (jsgame PEND.sgpick, SG_ACTS + data-a act cards + place talk acts). Two parts: (b1) the «Thôi» option — owner 26/11 ~22:43Z: remove (✕ closes); kit kitCancelIx (j3) already treats a no-fx «Thôi» as the cancel — check whether the kit still DRAWS it as a card on this stage (the -3 shot says yes) and drop it at the source (`{n:"Thôi",fx:{},showOut:true}` in sgpick) + the same family (36 files hold `{n:"Thôi"…}`; dev/test/thoi-live-scan.js / thoi-scan.py exist — KIT-STAGE-R5 owned the game-wide scan: check its branch first, PRIORITY #1). (b2) the 2nd card itself = a mini-game vs delegate choice (owner OD 25/11 ~04:12Z DELEGATE-NOMG keeps the «Tự ra tay» game) — law 2 «one tap gives the whole result» vs that feature needs a FOREMAN ruling before code (e.g. the ONE door member runs «Giao cho người làm» at once and «Tự ra tay» becomes its own member/tier, or the card stays as the mini-game entry). Also its rows print exact numbers («chứng cứ +1, thiện cảm -8») — law OD L2677 marks.
+- **(c-2)** P5 tier plaque Tốn repeating two ranges («0 đến 2 khắc · Bạc 0 đến 62 · 1 đến 2 khắc · Bạc 0 đến 23») — not reproduced in my worlds (P5 showed «2 khắc · Bạc 0 đến 74»); it comes from kit kitLineRange (j19) merging tier lines whose Tốn pieces differ in order → if seen again: KIT REQUEST for B (never edit j19/jk*).
+- **(d)** «Lấy của» plaque Tốn text cut («(chưa làm đư…») — kit plaque overflow → KIT REQUEST for B (not filed by me; check dev/kit/KIT_REQUESTS.md first).
+Worktrees: /home/user/wt/dfgm4 (branch), /home/user/wt/dfgm4-base (efcaf827). Offline build `bash /home/user/wt/dfgm4-build.sh <wt>` (CTM_IMG_BASE=""); serve+run `node /home/user/wt/dfgm4-probe/srun.js <root> <test.js> [args]`; probe `CODE='…' node …/srun.js . /home/user/wt/dfgm4-probe/p1.js`. index.html is NOT committed (offline IMG_BASE); landers rebuild.
+Shots /home/user/wt/dfgm4-shots (offline, images blocked; not in git) looked 3×: Fold «Hãm hại» Tốn «2 khắc · Đức 3», iPad «2 khắc · Đức 2 · Ngáng chân: Đức 4» — one khắc, marks only. Seen, NOT mine: iPad «Hãm hại» Mất carries a long plot hint («Bày mưu pha độc … ra tay ngay chỉ Khó lường … sa xuống Mong manh thì đành bỏ mưu») — a hint, not an outcome (law 3, P70 plot pick face) → foreman.
+~91% xong / ~73% chơi được
+
