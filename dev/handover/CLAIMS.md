@@ -1253,3 +1253,5 @@ RV-D-37 review d-s6-witness | review/d-s6-witness | session_01964izG9ETJLUHGqqRH
 B-ACT-ART-1 (opus; OWNER ORDER 22:05Z job 2: scan every act button for an illustration slot, art-less list → FOREMAN C, kit act-art slot everywhere) | review/kit-act-art-all | (opening) FOREMAN B c7 | RUNNING | 01/12 22:42Z
 B-ACT-2COL-1 (opus; OWNER ORDER 22:05Z jobs 3+4: two columns for short act-button lists + stage board only on place stage) | review/kit-act-2col | (opening) FOREMAN B c7 | RUNNING | 01/12 22:42Z
 B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + kit figure size for every framed dialog) | review/kit-frame-ratio | (opening) FOREMAN B c7 | RUNNING | 01/12 22:42Z
+- (01/12 22:33Z) CLAIM F: F-REDTESTS (B-KIT-PK-2 JOB 6 RED: balance-core · perf budget · r10e WATCH; MAIN 21:40Z) | review/f-redtests | session TBD (opus, FOREMAN F c4) | RUNNING | 01/12 22:33Z
+- (01/12 22:33Z) CLAIM F: F-G4-HYG (G4 96-noise-hygiene j52.js:55 data-why + jselxd «ta ta»; D no seat) | review/f-g4-hyg | session TBD (sonnet, FOREMAN F c4) | RUNNING | 01/12 22:33Z
