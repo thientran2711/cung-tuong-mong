@@ -104,3 +104,50 @@ Files: dev/build/jhguest.js, dev/build/j21.js (visitPal), dev/build/jagday.js (a
 - KIT: no new part; the own cards are the existing kit cards (j24 / jgreet / jagent).
 
 RV READY review/e2-home-guest e274c883.
+
+## r4 fix — E2-HOME-GUEST-4 (session_01DgYSWkvh3yvLoBaoULm94m, depth 6, Foreman E2 c5) on base review/e2-home-guest-rv3-e2 39055f19 + LIVE 46c4d082
+PRIORITY #1 CHECK: OD HOME-GUEST row (TASKS_OPEN OWNER SPLIT E/E2) + RV-E2-28 / RV-E2-34 / RV-E2-42 FAIL reports (read in full) | main LIVE 46c4d082 (≥ da09b0f4): j95b j95bPresent → j95bPut (src = pid) + j95bPlaceCard (e68 E95B «at» table / P95B / lexicon), jevc evcKind, jspread sp13Plan/sp13Movable (moves cards to a later buổi), jdlgs dlgsPlay (scene before a card) | review/*: e2-home-guest rv3 39055f19 (base), e2-ht-seeks (shared tea block — told E2-HT-SEEKS-3 session_01DgYSWna5cFSYxuMRJABz1t: bytes unchanged, moved to lines 122–130) | claims: E2-HOME-GUEST-3 (done), RV-E2-42 FAIL, this seat.
+KIT CHECK: reuses the Q event card (kit act cards + Tốn plaque + odds chip), the visitors' own kit cards (j24 / jgreet / jagent / e68), kitNotice chip. No new CSS / frame / chip / kit part.
+
+### BEFORE → AFTER «r4 fix»
+| # | RV-E2-42 item | BEFORE (rv3 39055f19 + LIVE = ad7fc8df) | AFTER (r4) |
+|---|---|---|---|
+| 1 | one visit = one card (law 11): e68 events j95b binds into her palace | `hgCardOf` knew only evcKind «visit» + portrait → gossipTea «Chuyện trong cung», clanFather «Tin triều đình», autumnMoon / lotusSeason «Thời tiết» bound her home with pid e68* ("opt") → the gate held her at the door and queued «Có khách tới thăm» beside the event (probe: **16 / 16 doubles**, Fold + iPad; robot r4 on the old build: **9 e68 FAIL lines**) | ONE SOURCE LIST `HG_ROADS` (table below, in the code header of hgRoads): road "visit" = visit-family cards with her portrait; road "bind" = every card j95b seats her with, read from **`j95bPlaceCard`** — the one function j95b binds from (e68 E95B table, P95B table, lexicon on the words) — so the card that binds her is always the card that announces her. `hgCardOf` reads only `hgRoads(m)` (tagged on first sight). The event card is wrapped like every own card: answer = received (st in, on the stage, chip), refusal = gone, must-visit has no free refusal. Probe: **13 / 13 one card**, received, on stage + chip, 0 hg cards; robot step 18: 10 (Fold) / 9 (iPad) e68 binds, each ONE card |
+| 1b | same family, found by the r4 robot | an own card closed without an answer → «card went without an answer: tell again» → hg card = 2nd card | closed unanswered = received (one card per visit) |
+| 1c | same family, found by the r4 natural counter (3 doubles on Fold, 1 on iPad on the first r4 build; 3 on the old build) | jspread (sp13Plan) MOVED the «Có khách tới thăm» card to a later buổi; the gate re-told her with a new card; the moved card came back in the same buổi → two hg cards for one visit | her announcement (hg card, or her wrapped own card) is never movable (`sp13Movable` wrap: she stands at the door NOW, law 6b); a waiting hg card of hers is brought back instead of made anew (`hgTakeWaiting`: SP13.L / EVHOLD / EVCW); two hg cards for one visitor in Q → the first is kept |
+| 2 | law 3 shown = applied: the hg Vừa face built at queue time | 2 guests: card 2 «Tốn 1 hộp Trà Quân Sơn» → spent Long Tĩnh; «Tốn 1 gói Trà Long Tĩnh» → spent nothing (robot r4 on the old build: **two guests A + B FAIL**) | the whole set is rebuilt from her chest before EVERY draw (`hgDedupe` → `hgOpts(v)`, the same builder the queue uses); the Vừa tap pours exactly the tea its face named (`hgTeaUseK(S,tk)`), else the honest plain line. Robot: card 2 RENDERED face A «Tốn 1 gói Trà Long Tĩnh» → LT spent (QS 0 LT 0), printed = applied; B «Vừa · Tiếp chuyện · Tốn không» → nothing spent. Stress: **269 Vừa taps, 0 shown≠applied** |
+| R a | robot natural run vacuous | own cards 0 (old build: «own cards 0 (wrapped 0)»), double counter only saw hgCardOf hits | 200 steps with the cadence gates ON; every 12 steps a NEW visitor's own card is forced (e68 home bind / j24 apSorry / jagent agSeek); requires ≥4 own cards (got 14 Fold / 17 iPad); doubles counted over every card of one person in one buổi: hg card + her portrait visit cards + every card **J95B.bind** says seated her (src = pid) — read from the record, not from hgCardOf; non-visit portrait cards are listed, not counted |
+| R b | SHOT pictures blank (images aborted) | `p.route(... r.abort())` on every run | with a SHOT dir the pictures load (CDN); without, skipped for speed. Looked: see SHOTS |
+
+### SOURCE LIST — every road that brings a consort into HER palace (law 11; HG_ROADS in jhguest.js)
+| road | writer (file : fn) | her one announcement |
+|---|---|---|
+| weekly visit / provoke | j95 plan (j95.js:205/207 intent «visit» / «provoke») | the gate's «Có khách tới thăm» |
+| invited / placed at her palace | j95 placeWhere (j95.js:529, S.where = "home" ← jptime invite) | the gate's «Có khách tới thăm» |
+| a turn-report line «X … ở cung ngươi» | j95b j95bPutPast (rivalsTurn / rivalsBuoi / npcMonthly) | the gate's «Có khách tới thăm» (a report line, no card) |
+| approach «người tìm đến» | j95 approachOne wrap (j95.js:557) + j24 AP_MK (`__ap95`) | road "visit": «Có người đến» (evcKind visit + portrait) |
+| meeting on the stage | jgreet gmCard (AG-MEET) | road "visit": «Có người đến» |
+| a deed she comes to do to her | jagent:224/232 + jagday:210/278/323/542 ag_* rows (pl home, t me) | road "visit": jagent agSeekCard «Có người tìm đến» (agWatch from the gate) |
+| an event that seats her here | j95b j95bPresent → j95bPut (j95b.js:147, src = pid) from **j95bPlaceCard** (e68 E95B «at» home: gossipTea, clanFather, autumnMoon, lotusSeason, kindVisit, proudVisit, slyVisit, borrowDress, newGirlAdvice, doubtVisit …; P95B «at»; lexicon on any card's words) | road "bind": THAT card (r4) |
+| not consorts | Hoàng thượng (HT-SEEKS cards) · Thái hậu (notice «Thái hậu giá lâm») · servants / retinue (hgOthers) | unchanged |
+
+### TESTS (Fold 755x1000 + iPad 1180x820)
+- **home-guest.js r4 (81 ok): PASS** on the r4 build, both devices. Same robot on the old build (ad7fc8df = rv3 + LIVE): **FAIL 12 on Fold** (two guests A + B, 9 × e68 «Chuyện trong cung / Tin triều đình + Có khách tới thăm», natural «own cards 0 … double 3») — iPad half not reached (my 29-min cap). Old FAIL → new PASS.
+- **P1 e68 probe** (fresh lives, real rendered taps, gossipTea / clanFather / autumnMoon / lotusSeason): old **16/16 double**, new **13/13 one card** (received, on stage + chip), 0 page errors.
+- **STRESS 4 × 320 steps** (Fold seeds 101/202/303 + iPad 404; busy palace: a new visitor every 5 steps, tea added, e68 home events every 17): **0 doubles, 0 shown≠applied (269 Vừa taps), 0 free must-visit refusals, 0 unannounced, 0 page errors**; 690 hg cards, 20 own cards drawn — STRESS PASS.
+- Regression on the r4 build: charge-smoke PASS (0 errors) · punish-wit ALL PASS · cover ALL PASS.
+- **button-crawl --fast (http, root index.html)**: r4 build **PASS ×2** (0 sure faults). Inside quickcheck the G4 hook failed once (timeout 600 s killed it; its run.log: 1 dead button «Cất đồ, ra Tiền sảnh» on the Dưỡng Tú viện selection screen — before palace life, jhguest is off there — + a crawler crash); it did not reproduce in 2 runs alone. LIVE side by side: my LIVE copy (root index.html only, no asset files in the sparse tree) stuck on «Lần đầu nhập cung» — a harness gap, not a LIVE result; the reviewer's own LIVE A/B stands.
+- **QUICKCHECK 69d7fc70 vs LIVE 46c4d082 (--runs 5)**: perf + old save **PASS** — open 2296 ms 0 errors · old save from LIVE loads («Liễu Như Ý») + plays a buổi, 0 errors · median of 5 new/live: render 208/236 ms, tab 351/392 ms, buổi 1427/1636 ms, tasks>200 ms 18/20. CORE GATES: one-core-guard · rules-one-source · kit-conform PASS; hooks 92b LOOK-FAMILY and 95 next-dead FIX-6 **PASS this run**; only G4 90-button-crawl FAIL (above: killed at 600 s, not reproduced alone).
+- home-guest.js r4 **with pictures** (SHOT run): **PASS 80 ok** both devices (natural: own cards 10 / 9, double 0, unannounced 0).
+
+### SHOTS (scratch /home/user/wt/hg4-shots, not committed; looked)
+- Fold + iPad «Có khách tới thăm» for the 2nd guest after the 1st took the Quân Sơn: three kit act cards, Vừa plaque «Tốn 1 gói trà Long Tĩnh trong rương», odds chip «Có cơ» on Nặng, nothing cut.
+- Fold received guest: top chip «Đang có khách: Phi Lâm Ngọc Thù (cùng 2 người hầu)» readable without swiping.
+- Fold + iPad e68 «Chuyện trong cung»: ONE kit card with the visitor's figure, no «Có khách tới thăm» beside it.
+
+### NOTES
+- Files: dev/build/jhguest.js (HG_ROADS / hgRoads / hgCardOf, hgDedupe set rebuild + hg-card dedupe, hgOpts / hgTeaUseK, own-card onClose, sp13Movable wrap, hgTakeWaiting), dev/test/home-guest.js (r4 steps 14 / 17 / 18, tap through dialogue scenes, pictures in SHOT mode), built index.html / sw.js. No BAL change, no new kit part.
+- Tea helper block (old lines 93–101): bytes unchanged, now lines 122–130; E2-HT-SEEKS-3 told. hgTeaUseK lives outside the block.
+- RV-E2-42 note N (Nhẹ face «thiện cảm −−» vs the joanpace day cap) is the whole-game preview family → Foreman E2 / KIT, not touched.
+
+RV READY review/e2-home-guest 660ef247.
