@@ -290,7 +290,11 @@ function kitHintSign(p,l){if(/^(không (mất|được|tốn)[^,]*gì|không đ�
 const KIT_FAIL_GAIN=/(dễ (khỏi|thành|trúng) hơn|lần sau dễ|đỡ một bậc|bệnh đỡ|bớt đau|lui dần)/i;
 const KIT_RUNNER_DIE=/^(kẻ được sai |người được sai )?có khi bị đánh chết/i;
 /* K-HINT-ROAD (FOREMAN D 01/12, d-chain-r2 RV-D-9 #2, law 3 «before = after»): a PLOT ROAD piece («Bày mưu <route>: chuẩn bị N tuần chờ <thời cơ>») is the road that will run — it keeps its own words at every hint level, never read by keyword as her stat («… thuốc …» / «… đau ốm» → «Thân thể −», «… bạc …» → «Bạc −») nor as her death */
-const KIT_HINT_ROAD=/^Bày mưu\s/i;window.KIT_HINT_ROAD=KIT_HINT_ROAD;
+/* K-HINT-ROAD-NGHI (FOREMAN D c5 01/12 14:31Z, RV-D-22 N1; law 3 + 11): EVERY half of a plot road is the road — the «Bày mưu <route>: chuẩn bị …» half AND the
+   act-now half «ra tay ngay chỉ <odds> – <name> sinh nghi thì khó thành hơn – sa xuống <odds> thì đành bỏ mưu» (j70 face line), and the pieces the road text
+   splits into at «; » / «, » (j70RoadTxt: «<name> sinh nghi thì khó thành hơn», «sa xuống <odds> thì đành bỏ mưu»). The «ra tay ngay chỉ Có cơ …» half read GOOD
+   (its odds word) and kaRows put it in the Bại block as a green Được (lifted card «Tự ra tay / Giao cho người làm» → Mất / Bại held the road). */
+const KIT_HINT_ROAD=/^(Bày mưu|ra tay ngay chỉ)\s|^\S.{0,60}\ssinh nghi thì khó thành hơn|^sa xuống \S+(\s\S+)? thì đành bỏ mưu/i;window.KIT_HINT_ROAD=KIT_HINT_ROAD;
 const KIT_DEADLY=/(tru di|ban chết|mất mạng|lộ là chết|là chết|bị chết|xử tử|xử trảm|\bchết\b)/i;
 /* one effect phrase → [vague, plain, sharp] hint texts, or null when it is only a cost.
    WORDING-GAIN (owner OD 26/11 ~18:50Z (7), canon overwrite of the vague words «thêm thể diện» / «để mắt hơn» / «được tiếng hiền đức» / «có lợi cho con»):
@@ -301,6 +305,10 @@ const KIT_HINT_MAG=[[/Áp lực hôn sự|Lời đồn|Gia thanh|thế lực nh�
 /* N8 K-MARK-SET (KIT REQUEST «markTxt per-set band», TALK-MERGE-2 via MAIN 213, 30/11 ~04:50Z; laws 2 / 3 / 4, OD L2677 marks only): a choice of a FLAT SET may take
    its mark band from BAL by set — BAL.mark.set[<set>] = {lo, hi, big:{<group>: n}} over BAL.mark.cut (a key it does not name keeps the global one), so the set's
    NHẸ · VỪA · NẶNG read «+» · «++» · «+++» as their real sizes rise together (law 2). `set` = the set key; none = the global band (every other choice). */
+/* K-EVID-EXACT: the proof count a piece names («chứng cứ +2», «nắm 1 chứng cứ», «một chứng cứ») → {n, s (its own sign or "")}; none → null */
+const KIT_EV_W={một:"1",hai:"2",ba:"3"};
+function kitEvN(p){p=String(p);let m=p.match(/chứng cứ\s*([+−-])\s?(\d+)/i);if(m)return{n:m[2],s:m[1]==="+"?"+":"−"};m=p.match(/(?:^|[\s(:,])(\d+|một|hai|ba)\s+chứng cứ/i);if(m)return{n:KIT_EV_W[m[1].toLowerCase()]||m[1],s:""};return null}
+window.kitEvN=kitEvN;
 function kitMkCut(set){const C=BAL.mark.cut,X=set&&BAL.mark.set&&BAL.mark.set[set];if(!X)return C;return {lo:X.lo!=null?X.lo:C.lo,hi:X.hi!=null?X.hi:C.hi,big:Object.assign({},C.big,X.big||{})}}
 function kitMk(sgn,p,lv,set){const n=(String(p).match(/[+−-]\s?(\d+)/)||[])[1];let m=1;if(!n){const k=String(p).match(/(?:^|\s)([+]{1,3}|[−-]{1,3})\s*$/);if(k)m=k[1].length}/* K-DOLA-HINT: «oán ta ++» (already marks, spSee) keeps its two marks, never shrinks to one */if(n&&lv>=1){const v=+n;const g=(KIT_HINT_MAG.find(r=>r[0].test(p))||[0,"cc"])[1];const C=kitMkCut(set);const big=C.big[g];m=v>=big*C.hi?3:v<=Math.max(1,Math.floor(big*C.lo))?1:2}return (sgn>0?"+":"−").repeat(m)}
 /* THE ONE CHOICE FORMATTER (owner OD 26/11 ~21:55Z, law 4 + 11): every CHOICE surface says a stat change as marks «Danh ++» / «Sủng −» (table BAL.mark.cut, kitMk); the TỐN row (row==='ton') and counts with a unit (khắc, người…) keep their exact number; the result card + Sổ ghi never call it. Idempotent (marks hold no digit). Text in, text out (HTML spans pass through). */
@@ -310,7 +318,7 @@ function markTxt(h,row,set){h=String(h==null?"":h);if(row==="ton")return h.repla
  if(!/[+\-−]\s?\d/.test(h))return h;
  return h.replace(MARK_NUM,(m,sg,a,b,off,str)=>{const pre=str.slice(Math.max(0,off-40),off),post=str.slice(off+m.length);
   const lab=pre.replace(/<[^>]*>/g,"").match(/([\p{L}][\p{L}\s]*?)\s*$/u);if(!lab||!/\s$/.test(pre.replace(/<[^>]*>$/,"").slice(-2)+" ")&&!/\s$/.test(pre))return m;
-  const L=lab[1].trim();if(!L||/^\(|\($/.test(pre.trim().slice(-1))||MARK_UNIT.test(post.replace(/^<[^>]*>/,"")))return m;
+  const L=lab[1].trim();if(!L||/^\(|\($/.test(pre.trim().slice(-1))||MARK_UNIT.test(post.replace(/^<[^>]*>/,"")))return m;if(/chứng cứ$/i.test(L))return m;/* K-EVID-EXACT (FOREMAN D ruling 01/12, law 6c real objects; OD L2677 marks for STATS only): a proof COUNT is a real object count — «chứng cứ +1» stays exact on every choice face */
   const n=Math.max(+a,b==null?0:+b);return kitMk(sg==="+"?1:-1,L.split(/\s+/).slice(-4).join(" ")+" "+sg+n,1,set)})}
 /* N8: a whole KIT LINE («odds · tốn: … · thành: … · hỏng: … · kèm: …») marked by its SET's band — the Tốn part keeps its exact numbers (as the Tốn row);
    the marked line is then read by the kit as any line (markTxt again leaves marks alone: no digit). Used by the flat-set faces (talk set «noi»: set "talk"). */
@@ -340,9 +348,9 @@ function kitHintPhrase(p,sg,nm,lv,l){const who=nm||"";
  if(KIT_TGT_HARM(p))return kitTgtW(p);/* K-TIER-ROWS (door rows): a harm to the TARGET («nàng quỳ phạt: Sức −−», «nàng in dấu tay trên má, Sắc giảm …») keeps its own words — read as a stat label it showed HER «Sức +++» / «Sắc +» *//* "kẻ hầu khác giữ kỷ cương (lòng +1)": the others, in the story's words */
  const T=[/* [re, label(who), flags]: "w" may match a phrase without a number; "i" = the stat moves AGAINST her side (hostility, pressure, a rival's rise: her gain is the stat falling) */
   [/nắm (thêm )?(\d+ |một |hai |ba )?chứng cứ về (?!ta\b|ngươi\b)/i,()=>"","sw"],/* K-TIER-ROWS: a THIRD person gains proof on someone else («Phi tần X nắm 2 chứng cứ về một vị Quý phi») — its own words, never her «Chứng cứ +» */
-  [/(^|[\s(:,])(nàng|hắn)( ta)? (có thể )?nắm (thêm )?(\d+ |một |hai |ba )?chứng cứ/i,(w,l,p)=>{const m=String(p).match(/^(.*?(?::|—)\s*)[^:—]*?(nàng|hắn)( ta)? (có thể )?nắm/);return (m?m[1]:"")+"nàng nắm chứng cứ về ta"},"wi"],/* the clause before it («không ai tin:», «bị người của nàng phát giác: khả năng thấp —») stays: the failure and the side risk are two different events *//* K-TIER-ROWS (LIVE: «nàng nắm 1 chứng cứ» read «Chứng cứ −» = as if SHE lost proof): the TARGET holds proof on her — a loss, said as such («nàng nắm chứng cứ về ta +») */
+  [/(^|[\s(:,])(nàng|hắn)( ta)? (có thể )?nắm (thêm )?(\d+ |một |hai |ba )?chứng cứ/i,(w,l,p)=>{const m=String(p).match(/^(.*?(?::|—)\s*)[^:—]*?(nàng|hắn)( ta)? (có thể )?nắm/);const N=kitEvN(p);return (m?m[1]:"")+(N?`nàng nắm ${N.n} chứng cứ về ta`:"nàng nắm chứng cứ về ta")},"wie"],/* the clause before it («không ai tin:», «bị người của nàng phát giác: khả năng thấp —») stays: the failure and the side risk are two different events *//* K-TIER-ROWS (LIVE: «nàng nắm 1 chứng cứ» read «Chứng cứ −» = as if SHE lost proof): the TARGET holds proof on her — a loss, said as such («nàng nắm chứng cứ về ta +») */
   [/^(nàng|hắn)( ta)?\s.*chứng cứ/i,()=>"","sw"],/* K-TIER-ROWS: the target DOES something with proof («nàng trả chứng cứ», «nàng đốt chứng cứ») — its own words, never «Chứng cứ +» */
-  [/(^|\s)(nắm|được|thêm|lấy|giữ|có)( thêm)?( \d+| một| hai| ba)? chứng cứ/i,w=>w?`Chứng cứ về ${w}`:"Chứng cứ","w"],[/chứng cứ/i,w=>w?`Chứng cứ về ${w}`:"Chứng cứ"],/* K-FACE-RCV: «chứng cứ rành rành» (a description) is no Chứng cứ + — only a number or a getting verb is */
+  [/(^|\s)(nắm|được|thêm|lấy|giữ|có)( thêm)?( \d+| một| hai| ba)? chứng cứ/i,w=>w?`Chứng cứ về ${w}`:"Chứng cứ","we"],[/chứng cứ/i,w=>w?`Chứng cứ về ${w}`:"Chứng cứ","e"],/* K-FACE-RCV: «chứng cứ rành rành» (a description) is no Chứng cứ + — only a number or a getting verb is */
   [/long thai|có thai|mang thai|\bthai\b/i,()=>"Có thai","w"],
   [/Thái hậu/i,(w,l)=>l>=1?"Thái hậu: thiện cảm":"Bề trên: thiện cảm"],
   [/Hoàng hậu/i,(w,l)=>l>=1?"Hoàng hậu: thiện cảm":"Bề trên: thiện cảm"],
@@ -377,7 +385,8 @@ function kitHintPhrase(p,sg,nm,lv,l){const who=nm||"";
   [/thuốc|bệnh|ốm/i,()=>"Thân thể","w"]];
  const num=/\d/.test(p)||/^(nàng|hắn|con nàng)\s/.test(p);
  for(const [re,lab,fl] of T)if(re.test(p)&&(num||/w/.test(fl||""))){/* the sign printed is the stat's OWN: hostility «oán +» is bad for her, «oán −» is her gain */
-   const sgn=/i/.test(fl||"")?-sg:sg;const L=l=>/n/.test(fl||"")?lab(l>=2?who:"",l,p):`${lab(l>=2?who:"",l,p)} ${kitMk(sgn,p,l)}`;
+   const sgn=/i/.test(fl||"")?-sg:sg;const EV=/e/.test(fl||"")?kitEvN(p):null;/* K-EVID-EXACT (Foreman D ruling 01/12, law 6c real objects; OD L2677 marks for STATS only): a proof COUNT stays exact — «chứng cứ +1» → «Chứng cứ +1», «nàng nắm 1 chứng cứ» → «nàng nắm 1 chứng cứ về ta»; no count → the marks as before */
+   const L=l=>{const b=lab(l>=2?who:"",l,p);if(EV)return /chứng cứ về ta$/.test(b)?b:`${b} ${EV.s||(sgn>0?"+":"−")}${EV.n}`;return /n/.test(fl||"")?b:`${b} ${kitMk(sgn,p,l)}`};
    if(/s/.test(fl||""))return story();if(!num){const s=story();return [L(0),s[1],s[2]]}/* a story phrase keeps its own words */
    return [L(0),L(1),L(2)]}
  if(/[+−-]\s?\d/.test(p))return null;/* an unknown stat line: never guessed */return story()}
