@@ -126,7 +126,8 @@ function kitHandBigFit(z){const bc=z.querySelector(".khbc"),fi=z.querySelector("
     Largest type of the kit scale first: the picture gives way (down to its floor), then the CARD GROWS (taller inside the room above the hand, then wider up to K.wMax) centred in its room, only then the next smaller type. */
  if(cur&&cur.h0==null){cur.h0=cur.h;cur.w0=cur.w}const H0=cur?cur.h0:0,W0=cur?cur.w0:0;
  const set=(w,h)=>{if(!cur||!A)return;z.style.width=w+"px";z.style.height=h+"px";const x=Math.round(Math.max(A.L,Math.min((A.cx!=null?A.cx:(A.L+A.R)/2)-w/2,A.R-w))),y=Math.round(Math.max(A.top,Math.min(A.top+(A.bot-A.top-h)/2,A.bot-h)));z.style.left=(x-A.D.left)+"px";z.style.top=(y-A.D.top)+"px";cur.w=w;cur.h=h;cur.l=x-A.D.left;cur.t=y-A.D.top};
- const over=()=>Math.max(bc.scrollHeight-bc.clientHeight,fi.scrollHeight-Math.max(fi.clientHeight,1),bc.scrollWidth-bc.clientWidth);
+ /* MAIN 219 07:55Z (a)[1] (iPad): the BACK odds row (.khbo: squares + ladder word) counts too — a row wider than the card is «not whole» (the card grows / the type steps down, law 10) */const oOut=()=>{const ob=bc.querySelector(":scope>.khbo");if(!ob)return 0;const C=bc.getBoundingClientRect();let m=Math.max(0,ob.scrollWidth-ob.clientWidth);ob.querySelectorAll("*").forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)m=Math.max(m,r.right-C.right,C.left-r.left)});return Math.ceil(m)};
+ const over=()=>Math.max(bc.scrollHeight-bc.clientHeight,fi.scrollHeight-Math.max(fi.clientHeight,1),bc.scrollWidth-bc.clientWidth,oOut());
  const maxH=A?Math.max(H0,Math.round(A.bot-A.top)):H0,maxW=A?Math.max(W0,Math.min(Math.round(A.R-A.L),K.wMax[kitHandWide()?1:0])):W0;let ok=false;
  /* FLIP (OD 30/11 ~13:05Z «kích thước của nó vẫn là kích thước của cái lá bài, chẳng qua là nó scale to ra thôi»): the card grows in BOTH sides at its own proportions (z.__khAsp = the hand card's h / w), never wider only */
  const asp=z.__khAsp||K.asp,cap=Math.min(maxW,Math.floor(maxH/asp));
@@ -354,8 +355,9 @@ html body #modal#modal#modal#modal .opts.khand>button.kopt>.kaart>.kodb,#modal .
 #modal .dlg>.khplate .khfp{position:relative;flex:none;width:100%;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#efe2c4;--kas:200px}
 #modal .dlg>.khplate .khfp>img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
 #modal .dlg>.khplate .khfn{flex:1 1 auto;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:1.25em;line-height:1.2;color:#5a2a12}
-#modal .dlg>.khplate .khbo{flex:none;display:flex;justify-content:center}
-#modal .dlg>.khplate .khbo>.kodm{display:flex;align-items:center;gap:.45em;margin:0;font-size:1em;pointer-events:none}
+#modal .dlg>.khplate .khbo{flex:none;display:flex;justify-content:center;min-width:0;max-width:100%}/* MAIN 219 07:55Z (a)[1]: the odds row never runs past the card — it wraps (word under the squares) */
+#modal .dlg>.khplate .khbo>.kodm{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.2em .45em;min-width:0;max-width:100%;margin:0;font-size:1em;pointer-events:none}
+#modal .dlg>.khplate .khbo>.kodm.kodm.kodm{flex-wrap:wrap!important}/* beats the kit-odfit nowrap!important (j79 .kodm.kodm) on the turned card only */
 #modal .dlg>.khplate .khbo>.kodm .kseg i{width:.8em;height:.8em}
 #modal .dlg>.khplate .khbo>.kodm>b{white-space:nowrap;font-size:1.05em;color:var(--oc,#5a2a12)}
 html body #modal#modal#modal#modal .opts.khand>button.kopt.kosub{display:none!important}
