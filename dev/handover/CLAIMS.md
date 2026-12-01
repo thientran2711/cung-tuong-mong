@@ -1164,7 +1164,7 @@ D-FOCUS-GM-6 (fix RV-D-21 F1: jone.js:216 multi-way tier passes member lines as 
 - (01/12 12:00Z) CLAIM E2: RV-E2-56 (review review/e2-roll-pct 714608a6) | reports/e2-roll-pct-rv-e2.md | session_01DgYSWpfoDWQRzAEiQUR4hn (opus, Foreman E2 root) | RUNNING. E2-ROLL-PCT session_01DgYSWmCDhPmnkoNowcn1GJ DONE RV READY / ARCHIVED. FOREMAN E2 root-c1 = session_01DgYSWnTfenCcHiR8z79tmA | RUNNING.
 - (01/12 12:08Z) CLAIM E2: FOREMAN E2 = session_01DgYSWnTfenCcHiR8z79tmA (root-c1, depth 1) | RUNNING. FOREMAN E2 root session_01DgYSWpT1GTKx722DqbNmqB handed over / stopped.
 - (01/12 12:35Z) CLAIM E2: RV-E2-55 session_01DgYSWkbJELvCRAo2V4Fan2 DONE PASS 7032a3d1 / ARCHIVED.
-RV-D-22 (opus delta reviewer review/d-focus-gm-b 833e1d42 vs RV-D-21) | reports/d-focus-gm-b-rv22.md | session_01964izG2Y8r1vC9FEXgxQQA (opus, Foreman D c4) | RUNNING | 01/12 12:37Z
+RV-D-22 (opus delta reviewer review/d-focus-gm-b 833e1d42 vs RV-D-21) | reports/d-focus-gm-b-rv22.md | session_01964izG2Y8r1vC9FEXgxQQA (opus, Foreman D c4) | DONE PASS eb3531d6 / ARCHIVED | 01/12 12:37Z
 - (01/12 12:38Z) CLAIM E2: RV-E2-57 (re-review review/e2-home-guest 6cd685db r5) | reports/e2-home-guest-rv5-e2.md | session_01DgYSWnGYft6NtPbF2kTZpt (opus, Foreman E2 root-c1) | RUNNING. E2-HOME-GUEST-5 session_01DgYSWp9FRwtkdKi5u4ZajJ DONE RV READY / ARCHIVED.
 - (01/12 13:00Z) CLAIM E2: E2-BLOOD-PARITY (law-1 blood-test gate parity her vs NPC) | review/e2-blood-parity | session_01DgYSWmYycbEAX6gWJRjAJt (opus, Foreman E2 root-c1) | RUNNING. RV-E2-56 session_01DgYSWpfoDWQRzAEiQUR4hn DONE PASS f2ad8513 / ARCHIVED.
 B-QC-3 (second quickcheck runner; takes kit-d-focus bdbffedb + kit-hud-slot2-fold 061a24ba off B-QC-2's queue) | no branch (qc lines only) | (opening, sonnet, Foreman B c5) | RUNNING | 01/12 13:02Z
