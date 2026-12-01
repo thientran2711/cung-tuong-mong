@@ -162,3 +162,26 @@ Before → after (story-spine-chipstate, same build otherwise):
 **LOOK shots (looked 3× each; scratch, NOT in git — owner OD 16/11 18:50Z shots never in git, CDN 403 here):** `/tmp/claude-0/-home-user-cung-tuong-mong/3c79ef25-28db-5ffc-bf80-bd7d1e086f65/scratchpad/fin/cs{1,2,3}/` → fold-{open,enemy,done,missed,none}.png, ipadAir-{…}.png (full screen), *-tap.png (detail on open), {fold,ipadAir}-{open,enemy}-tap-row.png (the «Việc tháng» row + odds chip in the detail). Regenerate anywhere: `node dev/test/story-spine-chipstate.js <out>` on a build of 4b762dcf. Pictures look blank/grey = CDN stub, not the game.
 **Open for MAIN LOOK (not changed, kit order):** in the §72 detail the «Việc tháng» row sits in «Cần lưu ý», below the fold on Fold and iPad («Kéo xuống»); if MAIN wants it on the first screen that is a §72 section-order KIT REQUEST for B. FYI B (top bar, not this unit): one iPad shot (cs3 ipadAir-open-tap-row) shows the «!» notice button over «Buổi sáng · sương sớm».
 Handover: none needed (ctx well under the roll line). ~94% xong / ~83% chơi được
+
+## §STORY-SPINE-G (01/12 ~17:30Z, worker session_01964izEiGGCrCUQdRPuZqtc for Foreman D) — RV-D-24 FAIL 1 fixed → review/story-spine-c-rv24 **5f3a1989**
+PRIORITY #1 CHECK: OD 30/11 ~13:50Z (B) («Xin ân cho gia đình» merged into «Xin ân · vừa»), law 2 | main LIVE 269f21d2 j8.js PEND.night2 (E2-NIGHT-FLOW, RV-E2-36 PASS, reports/e2-night-flow.md + e2-night-flow-rv2-e2.md, FOREMAN_E_STATUS 04:30Z/16:35Z) | review/story-spine-c-rv24 e85a762a (RV-D-24 merge) | claims: this row only.
+KIT CHECK: no kit code touched; the night set = E2's kit option cards (kat/kan title, Tốn/Thành/Bại face, oddsChip); checklist dev/kit/KIT_CHECKLIST.md.
+LUẬT KIT TRƯỚC: «[OD:L491] LUẬT KIT TRƯỚC (KIT-FIRST RULE, restated, priority #1): EVERY place showing info (chips, stat rows, relations, cards…) across the game must come from the standard kit. Workers must NOT write/draw their own style. No kit yet → worker stops, reports to the coordinator → build the shared kit component, record it on the kit page (KIT.md + kit sample page) → only then workers use it.»
+
+**Fix (jss.js night2 hook, law 2):** E2's night is ONE flat set Nhẹ «Tựa vai lắng nghe» · Vừa «Xin ân» · Nặng «Thì thầm bên gối». The hook now finds the slot by `tier==="vừa"` + name «Xin ân · …» (not the gone «Xin ân cho gia đình») and seats the open «xin cho gia tộc» mission's **Vừa** member (ssDeal/ssMember, same member as the «Mệnh truyện» card) in it — own tier, no 4th button, never a Nặng on «· vừa». E2's name, tier, other two cards untouched. Hồi with no Vừa member (2-way = Nhẹ · Nặng) or the hidden-pregnancy «Báo tin có thai · vừa» slot → E2's set unchanged (mission stays on the card). Unpayable Bạc member without twin → E2's «Xin ân» kept (as before). Face x gains «xin cho: gia tộc». Header/comments (5 NIGHT, ssDeal note) updated. **Design call for D:** in a «gia» month the Vừa slot is the family mission even when n2Ask would ask for a servant/son (the mission month = the family's need); say if you want it only when n2Ask picks family.
+**Tests:** story-spine-fix NIGHT → Vừa member, + flat (≤3, one per tier) + slot («Xin ân · vừa», one mission line); story-spine-emtap PICK=nặng ⇒ FULL=1; NEW dev/test/story-spine-nighttap.js (real `locator.tap()` touch, Fold 755x1000 + iPad 1180x820).
+**Gates on the merged build (5f3a1989 source; offline build CTM_IMG_BASE="" — CDN not used, not committed):**
+| gate | result |
+|---|---|
+| story-spine-fix | **PASS 4/4** (NIGHT PASS 2/2 tt,td: set [Tựa vai lắng nghe · nhẹ, Xin ân · vừa, Thì thầm bên gối · nặng], same member as card, tốn paid via chooseM, done ti vừa) |
+| story-spine-chipstate ×3 | **PASS 3/3** |
+| story-spine-emtap nhẹ / vừa / nặng | **PASS / PASS / PASS** (nặng full=1 auto) |
+| story-spine-ways | PASS 13, page errors 0 |
+| story-spine-oldsave vs 269f21d2 | PASS |
+| one-core-guard | PASS (fails 0, inline 2607 ≤ 3592) |
+| kit-std-scan REPORT_ONLY SUBS=0 Fold+iPad | this build **0** = LIVE 269f21d2 **0** |
+| E2 night-flow / night-twoway / night-multi | **PASS / PASS / PASS** (exit 0) |
+| story-spine-nighttap (real touch) | **PASS** Fold + iPad: 3 cards one per tier, «Xin ân · vừa» face Tốn Sức 1 / Thành / Bại = mission member, tap → hồi done «vừa», chip «đã xong», no h-overflow, 0 page errors |
+| deletions vs LIVE | 0 |
+Shots looked at (scratch, not git): /home/user/wt/ssg-out/nt1/{fold,ipadAir}-{1-night,3-result}.png. Note for B/E2 (not this unit): the kit card face drops the «Việc tháng «…»» words (shows Tốn/Thành/Bại + Gợi ý only) — same as every «x» field.
+Handover: none needed. ~94% xong / ~83% chơi được
