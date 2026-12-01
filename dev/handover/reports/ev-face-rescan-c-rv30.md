@@ -91,3 +91,60 @@ OPEN (b) (sent «ngay» / «ta không được gì, cũng không mất gì» on 
 3. j70 huydung button (L598): -e's line, `fmt(actCSee("huydung",actCAt("huydung",S,v)))`.
 4. jsgame sgJob J.cost / J.line (L243): -e's line, `fmt(actCSee(k,actCAt(k,S,v)))||"không tốn bạc"` (both).
 Gates on the merge (offline build): **rcv-sab-face RESULT PASS** (132 ok; roadpick 24 rows ok; Tát INFO known open) · **scheme-bac-face RESULT PASS** (rows 458, wrong 0, taps 96; surfaces j6 7 · j9 36 · sgpick 144 · sgJob.cost/line 72/72 · j70 route 82 · j70 ngay 45). The lander can redo the 4 hunks exactly as above.
+
+---
+# RV-D-32 — delta review of review/ev-face-rescan-c **4e9c963c** (EV-FACE-C-FIX-2) vs RV-D-30 FAIL 2 — FOREMAN D
+PRIORITY #1 CHECK: OD law 3 / 4 / 9 / 11 / 12 (roadpick Tốn exact; no OD ruling on the road card or the tyrob amount — RV-D-30 L16 note stands) | main = LIVE **4af48caa** (bundle-9; was 66db13f1 at the order); jtamco PEND.roadpick unchanged on LIVE, no actCSee | review/*: ld1-bundle-11 b9999702 (-d+-e bccd3ecd + d-play-b), ev-face-rescan-b-rv31e 5579c62e, ev-face-rescan-e bccd3ecd; review/d-data-cd NOT pushed yet (D-DATA-CD session in flight) | reused: RV-D-30 HANDOVER recipe, rv26 preload-skip (CTM_IMG_BASE="" build, CDN aborted, serviceWorkers block), dev/test/rcv-sab-face.js, scheme-bac-face.js, one-core-guard, oldsave-r1, kit-std-scan | claims: FOREMAN_D_STATUS RV-D-32 row (18:32Z).
+KIT CHECK: reuses the kit option card `ton` field (kit Tốn row, KIT §28.6i / §13.16), kit result card, kit hand card ✓ «Chọn lá này», j70 ch70 cards; no kit file in the delta; dev/kit/KIT_CHECKLIST.md: no line touched. `REPORT_ONLY=1 kit-std-scan` Fold 755x1000 + iPad 1180x820: LIVE 4af48caa **PASS** (0 findings, 0 page errors) = branch 4e9c963c **PASS** = merge aa1f478b **PASS**.
+
+## VERDICT: **PASS 4e9c963c** — lander takes **review/ev-face-rescan-c-rv32 aa1f478b** (= ld1-bundle-11 b9999702 + 4e9c963c, 4 hunks resolved; FF of LIVE 4af48caa, 0 deletions)
+
+## (1) Road card Tốn incl. Đức — whole family by script (law 1 / 11)
+Script (page, offline build) over EVERY `ACT[k].__c0` (the only acts doAct sends to PEND.roadpick, jtamco L81): actCSee Đức vs the real tap (ECON_HER road, forced win / lose) vs the road `ton.duc` of all 3 roads.
+| act (__c0) | actCSee Đức | real win / lose | road Tốn Đức (thường · tâm cơ · thuê) branch | LIVE |
+|---|---|---|---|---|
+| poison | −10 | −10 / −10 | −10 ×3 | 0 ×3 |
+| bribe · block · lygian | −2 | −2 / −2 | −2 ×3 | 0 ×3 |
+| slowpoison · huydung | −8 | −8 / −8 | −8 ×3 | 0 ×3 |
+| rash · laydo | −4 | −4 / −4 | −4 ×3 | 0 ×3 |
+| musk −8 · catswap −10 | = c.duc | not reachable in a fresh life | same code line | — |
+| spy · xinhh | 0 | 0 | 0 (correct) | 0 |
+| giahoa | 0 | −4 / 0 (win-only → THÀNH mark) | 0 (correct: not sure) | 0 |
+13 priced acts = the fixer's 8 + musk/catswap (same path) + 3 with no sure Đức → **list complete**.
+**Real taps** (offline builds, hasTouch, `ctx.route(/^https?:/,abort)`, file://, #kload/#klife/.kroul removed; road card opened by the Dư đồ tap `doorFireAct(i,k)`; the «Ngày 1» day-title card #kdaytc that sits over the modal closed by a real tap; j70 «… ngay» / sgpick «Tự ra tay» → ✓ by real taps; sent acts → «Sang buổi» taps until landing):
+| build · device | act · road | card Tốn | tap |
+|---|---|---|---|
+| merge Fold | laydo · Làm như thường | Bạc 60 · Đức 4 | Bạc −60, Đức −4 ✓ (+3 sent-act landings: −61/−4, −61/−4, −56/−4) |
+| merge Fold | laydo · Thuê người | Bạc 93 · Đức 4 | −93 / −4 ✓ |
+| merge Fold | laydo · Hao tâm cơ | Tâm cơ 3 · Bạc 66 · Đức 4 | −3 / −66 / −4 ✓ |
+| merge Fold | rash · Làm như thường | Bạc 33 · Đức 4 | −33 / −4 ✓ |
+| merge Fold | huydung (j70 «Hủy dung ngay» Tốn «Đức 8 · Bạc 61» → ✓) · Thuê người | Bạc 91 · Đức 8 | −91 / −8 ✓ |
+| merge iPad | laydo · thường / thuê / tâm cơ | Bạc 63·Đức 4 / Bạc 96·Đức 4 / Tâm cơ 3·Bạc 66·Đức 4 | −63/−4, −96/−4, −3/−66/−4 ✓ |
+| merge iPad | rash · thường; huydung · thuê | Bạc 31·Đức 4; Bạc 90·Đức 8 | −31/−4; −90/−8 ✓ |
+| branch Fold + iPad | laydo thuê; huydung thuê | Bạc 96·Đức 4; Bạc 93/96·Đức 8 | exact ✓ |
+| LIVE 4af48caa Fold | laydo · thường | Bạc 63 / 66 (no Đức) | Bạc −63/−66, **Đức −4** (the RV-D-30 fault, reproduced) |
+Shots looked at: road card Fold + iPad (3 roads, Tốn row Bạc · Đức, odds words). bribe/lygian/poison «Tự ra tay» start the 3-round mini-game (not driven by taps here); their sgpick cards print «Bạc n · Đức 2/10» (seen) and their road rows are covered by gate D roadpick.
+INFO (not this unit, LIVE behaviour): some sent laydo / tâm-cơ runs come back with the act vetoed on landing (Tâm cơ −3 kept, Bạc/Đức 0) — RV-D-30's veto note; the card then over-states, as for Bạc. INFO: bribe/block sgpick «Tự ra tay» prints Bạc in Tốn while the road card «Làm như thường» puts the pay-on-success Bạc on THÀNH — LIVE wording split, D-data next unit.
+
+## (2) Gate rcv-sab-face — on branch, merge AND LIVE
+- LIVE 4af48caa (gate copied in, untracked): **RESULT FAIL 103** (A 15, B 5, C 10, D incl. roadpick 24, tyrob −6 ≠ BAL −4 ×2, …). Branch 4e9c963c **RESULT PASS** (134 ok, page errors 0). Merge aa1f478b **RESULT PASS** (138 ok).
+- C reads the real printers: j6 `rvButtons` through `kitFix`, j15 `rvGroups` (pbtn); missing button / piece = FAIL «absent»; «C real printer … read» asserts ≥1 face per printer. Checked in source: no self-built text left (old L53 gone).
+- Mutations on the BUILT merge page (6; all caught): (a) j15 «kèm ngay: a.kem» print removed → **FAIL 3** (C j15 absent); (b) tyrob/tyrobl out of cover.ownDuc → **FAIL 2** (tyrob real −6 ≠ BAL −4, tyrobl); (c) j70 «ngay» AC → `actCAt(k,S,v)` (the -e side alone) → **FAIL 2** (rumor / block ngay); (d) roadpick `dO={}` → **FAIL 24**; **mine** (e) only the «Hao tâm cơ» road drops the Đức (`pr`→`pr0`) → **FAIL 8** (one per act, that road only); **mine** (f) merge plan card `dS` not assigned → **FAIL 25** (j70 «Bày mưu: …» rows).
+- Gate weakness (INFO, not blocking): roadpick «shown» reads `o.ton.duc` (the data the kit renders), not the drawn card; the real taps above close that gap for this unit.
+- **Tát «INFO … KNOWN OPEN»:** the skip is keyed `x.k==="tat"` only (cannot hide another act). Forced reach (60-start seed search): LIVE 4af48caa = branch = merge — tat face prints no Đức number («Đức ngươi giảm theo độ nặng»), real −2 (slap tier; one merge run −2/0 by tier), `tat` already in LIVE ownDuc, the unit touches no tat/slap line (diff grep). → no regression hidden. The INFO line should be turned into a real check by D-DATA-CD (review/d-data-cd, not pushed yet) when it lands the tier faces.
+
+## Other gates
+one-core-guard **PASS** both (fails 0; inline 2606 ≤ 3592). oldsave-r1 (LIVE 4af48caa build → .tmp/old.html) branch **16/16**, merge **16/16**. scheme-bac-face on merge **RESULT PASS** (rows 409, wrong 0, taps 96). kit-std-scan PASS = LIVE (above). **0 deletions**: branch vs merge-base 269f21d2 (25 files +171/−37), merge vs bundle-11 (0 D). Law 7: no %; odds words; law 4: Đức from actCSee/BAL (cover.duc, ducSure, own c.duc); law 9: only the kit `ton` input.
+
+## Merge for the lander — review/ev-face-rescan-c-rv32 **aa1f478b** (pushed)
+`git merge` 4e9c963c onto ld1-bundle-11 b9999702 → 4 code hunks + 1 doc hunk, resolved by RV-D-28's rule:
+1. j70 «<act> ngay, không đợi thời cơ»: -c line with `const AC=(typeof actCSee==="function"?actCSee(k,actCAt(k,S,v)):actCAt(k,S,v))||{}` (scripted diff: the two sides differed only at the AC spots).
+2. j70 «Bày mưu: …» route card: -e card kept whole (incl. «Bạc -P / Sức -s khi ra tay» strike piece) + -c line `const dS=…actCSee(M.k,actCAt(M.k,S,v))….duc` before it, `c:Object.assign(<-e c>, dS?{duc:dS}:{})`.
+3. j70 huydung button: `fmt(actCSee("huydung",actCAt("huydung",S,v)))`.
+4. jsgame sgJob J.cost / J.line: `fmt(actCSee(k,actCAt(k,S,v)))||"không tốn bạc"` (both).
+5. dev/kit/KIT_REQUESTS.md: keep both sections (K-RANGE-NOTE-KEM then K-PLAQUE-KEM).
+Committed built files (index.html / sw.js / assets.json) = bundle-11's → **lander rebuilds**; all gates above ran on the offline rebuild of exactly this source. aa1f478b is a descendant of LIVE 4af48caa (FF).
+**If -b-rv31e 5579c62e lands first / together:** merge-tree aa1f478b × 5579c62e = **1 hunk, j70 «Bày mưu» route card** — keep aa1f478b's `dS` line + `Object.assign(…, dS?{duc:dS}:{})` AND append -b's `.concat(r.acc==="tsv"&&typeof tellMarks==="function"?[R70(\`người ấy có thể không nhận mà kể với chủ: …\`)]:[])` tell piece at the end of `k`. Re-run rcv-sab-face + scheme-bac-face after.
+INFO for a later unit (law 3 consistency, not a fault of this merge): on the route card the deed Đức sits in Tốn while the act's Bạc sits in Kèm «khi ra tay» — both are paid at the strike; RV-D-28 ordered this composition; the foreman may want one place. Cosmetic: the j70 «ngay» Tốn prints «Đức 8 · Bạc 61» (key order) while the road card prints «Bạc · Đức».
+
+Scratch only: /home/user/wt/rv32-out (rt.js, fam.js, tat.js, mut.py, shots; not in git, no CDN review folder used).
