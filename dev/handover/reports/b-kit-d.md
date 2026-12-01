@@ -40,3 +40,7 @@ Shots: img/_review/kit-d-focus/lifttop-before-fold.png (d-focus-gm-b: plaque top
 
 ## QC-3 FAIL on 47806a11 → fix
 (1) one-core-khac: the §53d kit page sample glued «${hk+1} khắc» → now prints BAL.time.cost.talk / .harm only (one-core-khac PASS 0). (2) next-dead: PASS on LIVE 2d997dfd AND on the branch (twice) → flake. Branch merged with LIVE 2d997dfd. ResizeObserver: starts from the plaque's full scrollHeight (no extra conf on the first callback); conf runs only on lift / drop / a real height change. Re-run on the merged build: kit-evid-exact 89/89, kit-tier-range-dup 272/272, kit-plaque-toncut 12/12, one-core-guard PASS.
+
+## Perf (FOREMAN B 14:54Z ask: profile + interleaved A/B ≥7+7 vs LIVE 2d997dfd)
+- Per-call profile, 6 buổi iPad (wrapped globals): markTxt ≈ 2.2–3.3 k calls ≈ 7–14 ms on BOTH builds; kitLineRange / kitFaceOf / kitHint / kitEvN / kitPlaqueBreak 0 calls in a buổi (they run on a face / plaque paint only); liftFrame runs only on lift / drop / a real height change (ResizeObserver per lifted plaque, disconnected on drop).
+- `node dev/measure/kit-d-focus-ab7.js <LIVE> <branch>` (7+7 interleaved, same seed per pair, CPU x4): wall median LIVE 8808 ms vs branch 8518 ms; TaskDuration median LIVE 10743 ms vs branch 10669 ms → no regression (QC-3's +36 % buổi was random-life noise; dev/measure/buoi-replay-ab.js needs the built site #krotf, not runnable on a dev/ tree here).
