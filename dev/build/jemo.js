@@ -184,7 +184,7 @@ function emoBadge(p){let m=window.kitEmotion(p);if(!m)return"";const sk=emoSealK
  const E=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  /* owner 11/15: no visible label; TAP the seal = the kit popover (kpPop, j79) with the mood word + one-line cause; any other tap closes it */
  /* FEELINGS-18 + kit-figure-mood: the seal = faceKeyFor "vẻ mặt" (active act > strongest feeling; intent never). art = its painting on the CDN (feelArt chain), onerror walks feelFb; name/alt/data-kemo = f.name (same word as the card) */
- const set=f&&f.set!=null?f.set:emoArtSet(p,sk),bset=emoArtSet(p);const art=(f&&f.art)||sk;let fb="";try{if(typeof feelFb==="function")fb=feelFb(art)||""}catch(e){}
+ const set=f&&f.set!=null?f.set:emoArtSet(p,sk),bset=emoArtSet(p);const art=(f&&f.art)||(typeof feelArt==="function"?feelArt(sk,set):sk);/* f-pfig (404 on emo-hanghai.webp): no faceKeyFor answer → the raw mood key was asked for even where its still is not on the CDN (11 of 21 moods have no base-set still); feelArt walks to the nearest painted one, like jevb.js already does */let fb="";try{if(typeof feelFb==="function")fb=feelFb(art)||""}catch(e){}
  const oe=fb?`if(!this.dataset.fb){this.dataset.fb=1;this.src='img/kit/emo-${bset}${fb}.webp'}else this.remove()`:"this.remove()";
  return `<img class="kemo kemo-${sk}" data-kemop="${E(emoKey(emoRes(p)))}" src="img/kit/emo-${set}${art}.webp" alt="${E(t)}" data-kemo="${E(m.known?m.name:"Chưa rõ")}" data-kemow="${E(m.known&&m.k!=="binh"?m.why:"")}" data-kemoc="${m.causeKnown===false?"0":"1"}" role="button" tabindex="0" onerror="${oe}">`}
 /* tap on any seal (hers or an NPC's, any frame size): kit popover; capture phase so the tap never also opens the card/portrait under it */
