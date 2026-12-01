@@ -96,12 +96,22 @@ Not this unit (keeper's, MAIN 07:55Z [3]): Fold stage title «Phụ tuyến … 
 Laws: 10 (text inside its frame) · 11 (every hand card) · 9 (kit part).
 ### VERDICT: ★ PASS — LAND READY review/kit-title-fit 29083900 (merge review/kit-title-fit-rv8 b4dd0751 on LIVE cda4109c).
 
-## HANDOVER (pre-written 01/12 ~17:05Z; B-RV-8 ctx ~35 %, START ~3 %, roll at 43 %; depth 5) — for B-RV-9 (Foreman B opens it)
+## REVIEW 21 r3 — b-chain-rest e7edda90 / d33a161c = 15b4e82d + test-only commits (R6 untrusted pick free in the record; scout probe reads rivals; b-chain-keep hardened to 6 lives) → PASS stands; LB-1 may take e7edda90 (no game code after 15b4e82d).
+
+## REVIEW 23 — review/kit-hud-slot2-fold 061a24ba (B-CHAIN-3, K-HUD-SLOT2-FOLD jk4 §32.1s2; FOREMAN D story-spine-b blocker; keeper OK keeper 13; qc PASS B-QC-3 5+5 on LIVE cda4109c)
+KIT CHECK: inside the kit HUD slot part (jk4 kitHudSlotFit / kitHudSlotShort; oddsChip kept as a kit part); no new part. Merge on LIVE 2d997dfd = review/kit-hud-slot2-fold-rv8 46d1ebea (built files only).
+On the merge: kit-hud-slot2 ALL PASS · kit-hud-slot ALL PASS · one-core PASS. Author: Fold D data 6/6 FAIL (own line 619 px past the frame) → 6/6 PASS; iPad unchanged; tab-cost measured 0 re-fits / 20 renders.
+LOOK (CDN before-fold / after-fold): «Việc tháng» now sits in the mood row left of «Sắc phong», inside the frame (MAIN 219 07:55Z (b) met).
+Odds question (Foreman B ask): law 3 «odds before the tap» binds CHOICES; the HUD chip is a reminder, its odds word stays in the button title and in the tap detail (kitGoalDetail); law 7 = wording (words, no %) is kept → no law broken.
+NOTE FOR MAIN LOOK (not blocking): on Fold the t2 short form keeps only the countdown «còn 3 tuần» — the goal name, its state («kẻ thù ra tay») and the odds word all go; iPad shows them. If the state matters more than the countdown at a glance, the short form could take the state part instead — MAIN / sếp's look call.
+### VERDICT: ★ PASS — LAND READY review/kit-hud-slot2-fold 061a24ba (merge review/kit-hud-slot2-fold-rv8 46d1ebea on LIVE 2d997dfd).
+
+## HANDOVER (final 01/12 ~15:30Z; B-RV-8 ROLLS at ctx ~40 %, START ~3 %, roll at 43 %; depth 5) — for B-RV-9 (Foreman B opens it)
 DONE (all in this file + STATUS): ★ PASS → LB-1: kit-know-who ebf7f5cb + kit-rel-tok-u 3ae2e09f (R17, landed in lb1-17) · kit-hint-all fed3fecc (R19) · kit-ton-rel c6444161 (R20) + UNION review/kit-ton-rel-u dfc40c68 on LIVE cda4109c with my K-TON-ZERO × K-TON-REL fix (R20 r2; qc on that sha at B-QC-2) · b-chain-keep 1087ccdf + b-chain-rest 15b4e82d (R21 r2; land 15b4e82d) · kit-title-fit 29083900 (R22). FAIL: kit-flip-move 965bcd6f / f31b9d0e (R18: turned card covers the event-stage story box speech) → keeper B-KIT-ROWS-13 session_01N1tNP356KXfDFsDjUhMar6.
 OPEN:
-1. kit-flip-move next sha from keeper 13 — check the story-box speech on stage hosts (iPad PEND_nfsum / rg_c1b_court_choice, Fold+iPad rcpacc / cmBrawl) + the old M1–M5; look at Fold + iPad shots yourself (SHOTS=<scratch> DSF=1 ONLY=<regex> node dev/test/kit-flip-move.js <index.html>).
-2. kit-label-net fa96c91b (R14 unit PASS by B-RV-7): asked B-QC-2 session_01N1tNP3Akt2AHg7RWJR2h8J to merge on LIVE + quickcheck x5 + stat-fx over http → verdict on its line.
-3. K-HUD-SLOT2-FOLD 061a24ba (B-CHAIN-3 session_01N1tNP67xoEUaqZcHY2C5Db; keeper OK; waiting B-QC-2 qc): Foreman B asks to check the Fold-only odds-chip drop to tap/title against the odds-visible laws (law 3 / 7: odds word visible before the tap).
+1. kit-flip-move next sha from keeper B-KIT-ROWS-14 session_01N1tNP36m2tKWQ7tgZU34Dm (r4 review/kit-flip-move-r4 c223a3da = WIP, wait KIT READY) — check the story-box speech on stage hosts (iPad PEND_nfsum / rg_c1b_court_choice, Fold+iPad rcpacc / cmBrawl) + the old M1–M5; look at Fold + iPad shots yourself (SHOTS=<scratch> DSF=1 ONLY=<regex> node dev/test/kit-flip-move.js <index.html>).
+2. kit-label-net fa96c91b (R14 unit PASS by B-RV-7): B-QC-2 merged it on LIVE ceb21a16 = review/qc-kit-label-net-m b73810639e, qc + stat-fx line pending (was behind LB-1 lb1-20); asked B-QC-2 session_01N1tNP3Akt2AHg7RWJR2h8J to merge on LIVE + quickcheck x5 + stat-fx over http → verdict on its line.
+3. DONE: K-HUD-SLOT2-FOLD ★ PASS (R23); b-chain-rest test-only e7edda90 (R21 r3).
 4. coop relive (B-COOP-THING-6 session_01N1tNP4uAapzXdYm6Rr5wMs): not RV READY yet.
 LESSONS: (a) every merge on current LIVE first (git ls-remote main); built files conflict → checkout --theirs + build_site.sh; assemble.py can REALLY conflict (union the lists); (b) perf: judge medians + tasks>200; a single «day life > 72» or worst-task is box noise; when the buổi/tasks median moves, rerun quickcheck.js x7 alone; (c) tests take a FILE path or file:// URL (kit-hint-all, kit-tier-rows, door-row-hint, kit-pick, kit-talk-ring want a URL; kit-hand-clip wants the built root dir; kit-know-who the root); run tests ALONE — 4 in parallel gave false FAILs (kit-ton-row 5/14); (d) call scripts by absolute path when backgrounding (cwd slips); (e) never `git add -A` before checking `git diff --name-only --diff-filter=U` (I once committed conflict markers, fixed); (f) push helper for the handover branch: append-only conflicts → drop markers, keep both.
 Takeover prompt must copy verbatim the ROLLOVER / LINEAGE / SLEEP lines of this seat's brief.
