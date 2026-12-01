@@ -1201,3 +1201,4 @@ F-RV10 (review f-pfig f6686b07) | reports/F-RV10.md | session_01UV1SzhaEe5jetFXg
 EV-FACE-C-FIX (RV-D-26 FAIL 3: sab Kèm row, j70 Bày mưu Đức, Giật y phục double take + ownDuc roads) | review/ev-face-rescan-c | session_01964izGSYWFCuks8GjfW1UE (opus, Foreman D c5) | RUNNING | 01/12 17:08Z
 STORY-SPINE-G (RV-D-24 FAIL 1: jss night road vs E2 night-flow flat set; emtap nặng FULL) | review/story-spine-c-rv24 | session_01964izEiGGCrCUQdRPuZqtc (opus, Foreman D c5) | RUNNING | 01/12 17:09Z
 RV-D-27 (review review/d-play-a 62df2fe7) | reports/d-play-a-rv27.md | session_01964izCCfyWskzBNBLiP5ni (opus, Foreman D c5) | RUNNING | 01/12 17:18Z
+RV-D-28 (review review/ev-face-rescan-d b87bb1af) | reports/ev-face-rescan-d-rv28.md | session_01964izG4QzrcYq77RRapn1V (opus, Foreman D c5) | RUNNING | 01/12 17:20Z
