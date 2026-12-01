@@ -128,3 +128,31 @@ rv31 and bundle-9 4af48caa both hold rv23 **be480ae9 as the same commit** (the -
 
 ## Verdict r3
 **PASS 8454390e** (review/ev-face-rescan-b-rv31 = 1cb0b0a4 + clean merge of LIVE 66db13f1 + my reviewer fix; LIVE 66db13f1 is its ancestor → fast-forward; lander rebuilds index.html / sw.js / assets.json). r1 + r2 items all closed; the r3 finding (wrong stat named) fixed and gated.
+
+## EV-FACE-BE-MERGE (worker session_01964izBmNSxPZWZtWS2L3sy, for Foreman D, 01/12)
+PRIORITY #1 CHECK: OD/ledger — merge-only task, no new feature | main 66db13f1 = merge base of both sides | review/* — review/ev-face-rescan-b-rv31 8454390e (RV-D-31 PASS), review/ld1-bundle-11 b9999702 (-d+-e bccd3ecd, RV-D-28 PASS, + d-play-b) | claims — FOREMAN_D_STATUS 18:31Z names this session; no other worker on it.
+KIT CHECK: no UI part added or changed (merge only); kit-std-scan Fold + iPad PASS = LIVE.
+
+**Branch review/ev-face-rescan-b-rv31e 5579c62e** = review/ld1-bundle-11 b9999702 + merge of review/ev-face-rescan-b-rv31 8454390e. One commit (the merge). Both parents are ancestors → bundle-12 can fast-forward to it.
+
+### The one conflict: dev/build/j70.js, PEND.j70start own-plot route `card()` — the `ch70("Bày mưu: …")` line, its `k:` (Mất) list
+Both sides are pure insertions into the same base line, at different points (checked by script: base + insert A + insert B = merged line, nothing else changed).
+- BASE (66db13f1): `k:(AO[1]?[R70(\`ra tay mà hỏng: ${AO[1]}\`)]:[]).concat([R70(\`dấu vết: …\`),R70(\`${v.name} có thể phát hiện: …\`)]).concat(pw?[R70(\`Bạc -${r.bac} chỉ khi …\`)]:[])});`
+- OURS (-d/-e via bundle-11): inserts at the FRONT of `k:` the strike price piece — `k:(()=>{/* EV-FACE-RESCAN-4 … */const P=actBac(M.k,S,v);return P>0?[R70(nb?\`Sức -${twinSuc(P,null,x.i)} khi ra tay…\`:\`Bạc -${P} khi ra tay…\`)]:[]})().concat(AO[1]?…`
+- THEIRS (-b-rv31): appends at the END of `k:` the tsv refusal tell — `….concat(pw?[…]:[]).concat(r.acc==="tsv"&&typeof tellMarks==="function"?[R70(\`người ấy có thể không nhận mà kể với chủ: ${tellMarks(v,null,BAL.eff.j70.evNewPlot70)}\`)]:[])/* EV-FACE-B-FIX … */});`
+- AFTER (merged): `k:(()=>{/* EV-FACE-RESCAN-4 … */const P=actBac(M.k,S,v);return P>0?[R70(nb?\`Sức -… khi ra tay…\`:\`Bạc -${P} khi ra tay…\`)]:[]})().concat(AO[1]?[R70(\`ra tay mà hỏng: …\`)]:[]).concat([R70(\`dấu vết: …\`),R70(\`… có thể phát hiện: …\`)]).concat(pw?[R70(\`Bạc -${r.bac} chỉ khi …\`)]:[]).concat(r.acc==="tsv"&&typeof tellMarks==="function"?[R70(\`người ấy có thể không nhận mà kể với chủ: ${tellMarks(v,null,BAL.eff.j70.evNewPlot70)}\`)]:[])/* EV-FACE-B-FIX … */});`
+Card Mất order: «Bạc/Sức -P khi ra tay» → «ra tay mà hỏng» → «dấu vết» → «có thể phát hiện» → «Bạc -n chỉ khi …» → (tsv road) «người ấy có thể không nhận mà kể với chủ: …». The `c:` (Tốn) part was identical on both sides. -e's NPC twin strike code (nbSet70 before okAct70, nbOf70, twinSuc, Bạc never moves) is outside the hunk and untouched: token counts in j70 nbSet70 4 / nbOf70 8 / twinSuc 8 / okAct70 6 = bundle-11; tellMarks 2 = -b-rv31.
+
+### Gates on 5579c62e (offline build CTM_IMG_BASE="", index.html / sw.js / assets.json NOT committed)
+| gate | result |
+|---|---|
+| tell-face (R1–R8) Fold 755x1000 / iPad 1180x820 (VP=ipad) | PASS / PASS, 0 page errors |
+| ev-face-num-scan, RV-D-31's 16 units, EXTRA=1 FACE=1, fold,ipadAir, default FACE_FAIL | ALL PASS 22 |
+| scheme-bac-face Fold / iPad (scratch copy with 1180x820 viewport, not committed) | PASS 409 rows 0 wrong 96 taps / PASS 409 rows 0 wrong 96 taps |
+| d-play-b-gate DEV=fold / DEV=ipadAir | PASS / PASS |
+| one-core-guard | PASS (fails 0, inline 2606 ≤ 3592) |
+| oldsave-r1 (LIVE 66db13f1 offline build → .tmp/old.html → merge) | 16 / 16 |
+| kit-std-scan REPORT_ONLY Fold + iPad | PASS, 0 page errors (LIVE 66db13f1 same run: PASS; the INFO «result scene not reached» hits one device on each build, scan noise) |
+| deletions | 0 vs ld1-bundle-11, 0 vs ev-face-rescan-b-rv31; diff vs bundle-11 = 22 files +297 / −48 (= -b-rv31's own change) |
+
+Ready for the delta review → LD-1 bundle-12.
