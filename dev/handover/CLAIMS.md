@@ -1230,3 +1230,4 @@ EV-FACE-SVT-FIX (RV-D-35 FAIL 2: j83 illAsk ally deed on hand-over, sure deed Đ
 - (01/12 20:10Z) CLAIM E2: RV-E2-63 (review review/e2-logsync-family a8b3c815) | reports/e2-logsync-family-rv-e2.md | session_01DgYSWoC45ZNFUmwWXGhG16 (opus, Foreman E2 root-c1) | RUNNING. E2-LOGSYNC-FAMILY session_01DgYSWotsFG74yAX77Pz5sS DONE RV READY / ARCHIVED.
 - (01/12 20:12Z) CLAIM E2: RV-E2-64 (re-review review/e2-repeat-2 a17a937f) | reports/e2-repeat-2-rv-e2.md | session_01DgYSWoLttHP26WwNsmfHPw (opus, Foreman E2 root-c1) | RUNNING. E2-REPEAT-2 session_01DgYSWmoh9LMzjXaaBAx9FP DONE RV READY / ARCHIVED.
 EV-FACE-SVT-FIX-2 | review/ev-face-svt-r3 | session_01964izCUAd8v5ZnY9gqbNyD | RUNNING | 01/12 20:12Z (FOREMAN D)
+- (01/12 20:22Z) CLAIM B: K-HINT-ALL-CENSUS (kit-hint-all census 27 < 50 on LIVE e3831aa9) | review/kit-hint-all-census | B-KIT-PK session_01N1tNP5B5HqTVAQevatvEtd JOB 5 (opus, Foreman B c6) | RUNNING.
