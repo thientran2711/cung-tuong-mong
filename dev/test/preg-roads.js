@@ -25,10 +25,12 @@ async function pick(p,name){const b=await p.$(`#modal button.opt:has-text("${nam
    await p.evaluate(SETUP);ok=await p.waitForSelector('#k3tt [data-k3="preg"]',{state:'attached',timeout:6000}).then(()=>p.evaluate(()=>!isSrv()&&!!(S.court&&S.court.ty))).catch(()=>false)}
   if(!ok){F('setup: no consort start in 8 loads');await p.close();continue}await p.waitForTimeout(400);
   /* (1) the card: one flat set of 3 */
-  let r=await p.evaluate(()=>{Q.length=0;S.pregUnk=1;S.pregDisc=0;pregFind();showModal();return {t:Q[0]&&Q[0].t,n:(Q[0]&&Q[0].opts||[]).map(o=>o.n),cost:pgCareCost(S),thy:BAL.thy.cost[Math.max(0,Math.min(7,rkOf(S)))],m:BAL.pgRd.care.costM}});
+  let r=await p.evaluate(()=>{Q.length=0;S.pregUnk=1;S.pregDisc=0;pregFind();showModal();return {t:Q[0]&&Q[0].t,n:(Q[0]&&Q[0].opts||[]).map(o=>o.n),cost:pgCareCost(S),nang:typeof gtNangBac==='function'?gtNangBac(S):null,N:BAL.gthai.n,thy:BAL.thy.cost[Math.max(0,Math.min(7,rkOf(S)))],m:BAL.pgRd.care.costM}});
   await p.waitForTimeout(800);
   if(r.t!=='Có tin vui · báo hay giấu thai')F('card title '+r.t);if(JSON.stringify(r.n)!=='["Giấu thai","Báo tin cho Hoàng thượng","Báo tin, xin ngự y chăm thai"]')F('roads '+JSON.stringify(r.n));
-  if(r.cost!==Math.round(r.thy*r.m))F(`care cost ${r.cost} ≠ ${r.thy}×${r.m}`);const cost=r.cost;
+  if(r.cost!==Math.round(r.thy*r.m))F(`care cost ${r.cost} ≠ ${r.thy}×${r.m}`);
+  /* E2-PREG-TAPS-2 (RV-E2-40 FAIL 1, Foreman E2 c5 ruling (1)): the Nặng road = the hidden Thai set's Nặng (jgthai gtBao): Tốn = the gtNang bạc rule, above the ngự y price */
+  if(r.nang!==Math.max(r.N.bac,Math.ceil(r.cost*r.N.cx))||!(r.nang>r.cost))F(`Nặng Tốn ${r.nang} ≠ max(${r.N.bac}, ⌈${r.cost}×${r.N.cx}⌉)`);const cost=r.nang;
   await lift(p,'Giấu thai');let R=await rowsOf(p,'Giấu thai');
   if(!/kẻ ác chưa biết/.test(R['Được']||''))F('Giấu Được: '+JSON.stringify(R).slice(0,300));
   if(!/lỡ phần thưởng báo tin/.test(T(R['Mất']))||!/khi quân giấu thai \(bị /.test(T(R['Mất'])+T(R['Kèm'])))F('Giấu Mất/Kèm (want «khi quân giấu thai (bị …)»): '+JSON.stringify(R).slice(0,400));

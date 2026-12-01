@@ -102,7 +102,7 @@ function gtBao(p){p=p||S;const mine=me(p),ngy=gtBaoNgy(p),A=BAL.tw.g.ann;const a
   go:function(){const r=ann();const s=mine?`Ngươi báo tin có thai: ${pregTxt(S,false)}.`:r;this.rs=s;return s}};
  const nb=gtNangBac(p),ax=k=>mine?pregAnnRoad(k,1).x:`${k?"kèm":"mất"}: mọi phi tần ghen +${A[2]}`;
  return{n:"Báo tin, xin ngự y chăm thai · nặng",t:`Báo tin có thai, xin ${pgDocN()} chăm thai đến ngày sinh.`,c:{bac:-nb},o:100,fix:1,w,ngy:1,
-  x:`${pgCareG()} · ${ax(1)}; ${pgCareR()}`,xc:`${pgCareG()} · ${ax(0)}; ${pgCareR()}`/* the chip card row: «mất:» (the event-card wording of the same road) */,dom:"Sức khỏe",gt:3,
+  x:`${pgCareG()} · ${ax(1)}; ${pgCareR()}`,xc:`${pgCareG()} · ${ax(0)}`/* the chip card row: «mất:» (the event-card wording of the same road); the bought-physician side («kèm: ông bị mua chuộc…») stays on the act card + the found card — on iPad 1180x820 the hidden card's lifted plate has ~5 rows (kit below-the-hand room, KIT REQUEST K-PLATE-BELOW) */,dom:"Sức khỏe",gt:3,
   go:function(){const r=ann();const s=gtNgy(p);const t=mine?s:`${r}; ${s}`;if(mine)log(s);this.rs=t;return t}}}
 window.gtBao=gtBao;window.gtNangBac=gtNangBac;
 function gtActs(p){p=p||S;if(!p||!p.preg||p.fake||(p===S&&S.pregUnk))return[];const hid=typeof pregCanHide==="function"&&pregCanHide(p);
@@ -162,7 +162,7 @@ function cTxt(c){const L={bac:"Bạc",suc:"Sức",hh:"Hoàng hậu quý ngươi"
 function gtCard(){const L=[];L.push(`<p><b>${pregTxt(S)}</b>.</p>`);/* E2-PREG-TAPS: the hidden chip opens this card too — «Giấu thai N/T tuần» while hidden (PREG-DUE wording, the same as the chip) */
  try{if(typeof thyCardLines==="function")thyCardLines().forEach(x=>L.push(`<p class="past">${x}</p>`))}catch(e){}
  /* RV-E2-40 (law 3 + OD 30/11 01:20Z (2) «the hidden chip … so she can decide later»): while she hides it, the card still says what hiding gains / loses (j75 pregHideX, the found card's «Giấu thai» row) — the Nặng «Báo tin» is the way out */
- try{if(typeof pregCanHide==="function"&&pregCanHide(S)&&typeof pregHideX==="function")L.push(`<p class="past">Còn ${pregHideLeft(S)} tuần (hết tháng thứ ${kitNumVi(pregHideM())}) thì bụng lộ. Giấu tiếp — ${pregHideX().replace(/ · /g,"; ").replace(/; \d+ tuần nữa bụng lộ$/,"")}.</p>`)}catch(e){}
+ try{if(typeof pregCanHide==="function"&&pregCanHide(S)&&typeof pregHideX==="function")L.push(`<p class="past">Còn ${pregHideLeft(S)} tuần (hết tháng thứ ${kitNumVi(pregHideM())}) thì bụng lộ. Giấu tiếp — được: kẻ ác chưa biết${S.trueFather?", giữ kín cha đứa bé":""}; mất: thưởng báo tin, ngự y chăm thai; lộ ra thì mắc tội khi quân (${(()=>{try{return chPunTxt(S,"kq")}catch(e){return "bị phạt"}})()}).</p>`)}catch(e){}/* E2-PREG-TAPS-2 (law 10, iPad 1180x820): the found-out odds («kèm: …», in full on the found card's «Giấu thai» row) stay off this line — 3 lines pushed the hand to the bottom and the lifted Nặng plate had 115 px (cut 45 px); the same sides as j75 pregHideX, short */
  const g=gtOn(S);L.push(`<p class="past">${g?`Đang ${GTN[g].toLowerCase()}: còn ${gtLeft(S)} tuần.`:"Chưa canh giữ long thai: kẻ hại thai chỉ gặp sự cảnh giác thường ngày của ngươi."}${S.anthai?" Tháng này đã an thai.":""}</p>`);
  if(S.preg>=6&&typeof birthRisk==="function")L.push(`<p class="past">Hiểm sinh nở: ${chanceLvl(Math.round(birthRisk(S)))}.</p>`);
  /* E2-N3-THAI-3 (law 2, RV-E2-9 FAIL 2): this door opens ONE level of ≤3 buttons = the Giữ thai set; bắt mạch (a different result kind) stays on
