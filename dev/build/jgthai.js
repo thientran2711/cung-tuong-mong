@@ -154,3 +154,25 @@ function gtCard(){const L=[];L.push(`<p><b>${pregTxt(S,false)}</b>.</p>`);
 /* save r6 (LAW 11): a card with choices is made by a registered generator (j3 rcpReg) so a save while it is open makes it again on load */
 window.gtCard=typeof rcpReg==="function"?rcpReg("gtLong",gtCard):gtCard;
 })();
+/* ================= F-N22-OMEN (OD 01/12 ~21:00Z, trungsinh §3 row E): a childbirth death is never silent =================
+   Every birth can kill (birthRisk ≥ BAL.birthMin), so every late pregnancy gets ONE news line before the birth, graded by birthRisk on
+   BAL.mort.bOmen.st (law 4); if the band rises later (a bribed midwife, Sức falls) ONE upgrade line. Late = the month count reaches
+   termM − BAL.mort.bOmen.from. A birth that comes before that (thuốc thúc sinh) gets the line at the top of its month text. Same rule for her
+   and every consort whose pregnancy shows (law 1); a co-op friend entry gets hers on her own client. Rates untouched (reads birthRisk only).
+   No %, no odds word (law 7); the bribed midwife is never named (law 6a), only a sign. p.bOm = band already shown (old saves: none → line). */
+(function(){if(typeof pregMonthP!=="function"||typeof birthRisk!=="function")return;
+const O=()=>BAL.mort&&BAL.mort.bOmen;
+function bBand(p){const st=O().st,r=birthRisk(p);return r<st[0]?1:r<st[1]?2:3}
+function bLine(p){if(!O()||!p||!p.preg||p.fake||p.alive===false)return "";const me=p===S;if(!me&&(p.hidden||p.coop))return "";
+ const b=bBand(p);if((p.bOm||0)>=b)return "";p.bOm=b;
+ if(!me)return b===1?`${p.name} sắp đến ngày lâm bồn, Thái y viện đã cắt người canh. `:b===2?`Nghe nói ${p.name} thai nặng, thái y lo lần vượt cạn này không dễ. `:`<span class="r">${p.name} thai hung hiểm; Thái y viện ngày đêm canh ngoài điện.</span> `;
+ const w=(S.birthWhy||[]).filter(x=>!/bà đỡ/.test(x)),sign=S.midBribe?" Bà đỡ mới đến cứ lảng tránh ánh mắt ngươi.":"";
+ if(b===1)return `Bà đỡ xem thai, dặn: vượt cạn là cửa sinh tử, tháng cuối chớ coi thường.${sign} `;
+ const why=w.length?` Bởi: ${w.join(", ")}.`:"";
+ return b===2?`<span class="r">Thái y bắt mạch, nhíu mày: lần vượt cạn này e không dễ.${why}${sign}</span> `:`<span class="r">Đêm qua ngươi mộng thấy ngọn đèn trước điện tắt phụt; thái y bắt mạch xong lặng thinh hồi lâu: lần sinh này hung hiểm.${why}${sign}</span> `}
+window.bOmenLine=bLine;
+const m0=pregMonthP;pregMonthP=function(p){let pre="";
+ try{if(O()&&p&&p.preg&&!p.fake&&!p.bOm&&(p.khInd||p.preg>=pregTermM()-O().from))pre=bLine(p)}catch(e){console.error("bOmen",e)}
+ const r=m0.apply(this,arguments);let post="";
+ try{if(O()&&p){if(!p.preg||p.preg<pregTermM()-O().from)p.bOm=0;else if(!(p===S&&S.dead))post=bLine(p)}}catch(e){console.error("bOmen",e)}
+ return pre+(r||"")+post};window.pregMonthP=pregMonthP})();
