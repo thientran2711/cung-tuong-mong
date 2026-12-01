@@ -61,3 +61,50 @@ perf + old save **PASS**: open 2385 ms · old save from LIVE loads + plays a bu�
 ## FOR THE FIXER (base review/e2-home-guest-rv4-e2 80c673fc; merge LIVE 4bc3de03 first)
 Fix 1 (jplrule «Người bên cạnh» road on HG_ROADS + source table; tag before the retitle) and 2 (an hg card never outlives its visit: keyed, re-adopted in every gate path, dropped when her row is elsewhere; find who removes it unanswered). Re-run: agrepro (6/6 → one card), home-guest.js (counter counts «Người bên cạnh»), a ≥4×320 busy + natural run with an independent counter (my probes are on the rv4 branch: dev/test/home-guest-rv49-probe.js «nat|busy|e68|tea2» and dev/test/home-guest-rv49-agrepro.js), charge-smoke, punish-wit, cover, quickcheck --runs 5.
 Shots (scratch only, deleted with the verdict): fold/ipad-1…6 from home-guest.js SHOT run.
+
+## r5 fix (E2-HOME-GUEST-5)
+E2-HOME-GUEST-5 = session_01DgYSWp9FRwtkdKi5u4ZajJ, depth 7, START_CTX ~4 %. Fixer r5 for RV-E2-49 FAIL 1–2 (FOREMAN E2 c6 → c7/c8 → standby root session_01DgYSWpT1GTKx722DqbNmqB).
+
+PRIORITY #1 CHECK: OD HOME-GUEST rows (TASKS_OPEN OWNER SPLIT E/E2) + reports e2-home-guest*.md r1–r4 (this family failed r3 + r4) | main LIVE 4bc3de03 → cda4109c (jagent agWatch/agScene, jplrule plWith/plArrFix, j95b j95bPlaceCard, jdayq DQ.park, jspread SP13.vo, jevc EVCW, j68 EVHOLD) | review/* e2-home-guest 660ef247 (r4), e2-home-guest-rv4-e2 80c673fc (base), e2-ht-seeks-rv3-e2 8cbca7db (tea block, untouched) | claims RV-E2-49 FAIL → this seat.
+KIT CHECK: reuses the Q event card (kit act cards + Tốn plaque + odds chip), the visitors' own kit cards, the kit notice box (kitNotice / kitNoticeOpen). No new CSS / frame / chip / button (diff: jhguest.js logic + tests only). One new player line (VANPHONG, cổ trang, no %): «X đứng chờ ngoài cửa hồi lâu không thấy truyền vào, đành quay về cung mình.»
+
+Branch **review/e2-home-guest 6cd685db** = rv4 base 80c673fc + LIVE 4bc3de03 (merge 8b50d15b) + fix commits + LIVE cda4109c (merge 6cd685db; conflicts = assemble list / built files only; site rebuilt). FF-able from LIVE cda4109c.
+
+### Root cause of (2) — traced (stack-tagged MAKE + trace per buổi|visitor, probe on r4 merged with LIVE)
+1. **The gate re-announced a visit whose card had left the queue unanswered.** r4 hgScan: st «own» + her card no longer in Q → `delete z.st` → «the gate below tells her again»; st «door» + no hg card in Q → «a card lost from the queue is told again». Trace (r4, busy Fold 202): `4-3|9 kh2 WRAP own «Có người đến» e68kindVisit · DRAW (retitled «Người bên cạnh») · [no OWNDONE] · kh2 MAKE hg#16 stk hgScan<j95sync<chooseM` → 2 cards. Deterministic repro = gate test case **B2** (her own card up while her row says home, taken out of Q unanswered by another road): **r4 2 cards ×6, r5 1**.
+2. **Cards held / copied outside Q**: jevc day cap (evcHoldable → EVCW) and j68 (evOptional → EVHOLD) took her claimed card; jdayq's tap park (DQ.park = Q.slice(); Q.length = 0 — not splice/shift, why the reviewer's hooks saw nothing) puts back what is «missing» on unpark. Meanwhile the gate saw no card in Q.
+3. **Cards outliving their buổi**: endTurn sets S.buoi before `used` resets and j95sync runs in between (trace `MAKE hg#14 key 4-0 used 2 …<endTurn`), S.hg resets on the new key while the card stays → drawn with st undefined, beside a fresh card. An own card answered after the turn seated her in the next buổi (the «unannounced» family).
+4. **Counter artifact (not a card)**: jspread makes `#modal.hidden` READ false during a buổi change (SP13.vo, «a JS-only view … nothing painted»; computed display none). The RV-E2-49 probe read `M.hidden`, so the card answered at the end of buổi N counted as «drawn» again in N+1 (my dbg: `hidden false · attr hidden true · css display none`). Probe + robot now read the hidden ATTRIBUTE (painted only).
+
+### Fix — ONE CHOKEPOINT (FOREMAN E2 direction: stop patching road lists)
+- `hgReg(v,m,k)` (jhguest) is the only door a visit card passes, keyed **visitor + buổi** (S.hg.vc saved with the buổi state + HG.cm runtime card object): at the hg card's BIRTH (the gate is the only place it is born) and at every draw (hgDedupe runs before EVERY showModal, outermost) and gate check (hgOwnWrap) for every other road's card (j24, jgreet, jagent/jplrule «Người bên cạnh», j95b binds, any future road reaching the visit/bind marks). First card claims the buổi; a later card for the same visitor is **withdrawn** (hgDrop: Q, DQ.park, SP13.L, EVHOLD, EVCW, screen) — except her own card replacing an hg card she has not seen yet.
+- **Visit state lives with the card**: hg card carries its buổi (`__hgKey`, checked ALWAYS — also while the gate is busy/off at the turn); answered/withdrawn/old-buổi hg card never drawn nor left painted; the gate never tells a visit twice — claimed card gone unanswered = visit over (own card seen → received; hg card → she gives up at the door, one log line); answered card leaves every hold (hgOut) and the tap park never puts it back (dqUnpark wrap); a claimed card held elsewhere is pulled back (hgPull); no hold takes a claimed card (sp13Movable / evcHoldable / evOptional); an own card is claimed for THIS buổi and answered after the turn does not seat her in the next.
+- Item (1): «Người bên cạnh» / plDup on the visit road + source-table row (law 11); jagent agScene's card tagged at its BIRTH (wrap reads the call, not the title).
+- Kept r4 PASS parts: tea face = spent (tea block lines untouched), e68 binds one card, RV-E2-34 1–6 (robot), queen free refusal 0, button-crawl (below).
+
+### PROOF (old r4 = 8b50d15b build = r4 + LIVE 4bc3de03, same box, same probes)
+| check | r4 | r5 |
+|---|---|---|
+| (1) agrepro (reviewer) Fold / iPad | 6/6 · 6/6 two cards | **6/6 · 6/6 one card** («Người bên cạnh») |
+| gate test home-guest-r5-gate.js (A agent road, B, B2, C, C2, D tap park, E; ×3 × Fold+iPad) | **FAIL 12** (A ×6, B2 ×6) | **PASS** (one flaky run under 4-way CPU load, re-run PASS) |
+| (2) busy 320-step runs, independent counter (painted cards), r5 final build: Fold 101 / 303 / 202 player-faithful, iPad 101 / 404 | – | **0 / 0 / 0 · 0 / 0 doubles** (+ 7 busy runs on build 62e486a5: 0 doubles each) |
+| (2) same probe, r4 (same box, same day): busy Fold 101 / 303, iPad 404 / 101 | **0 / 0 / 1 / 1 doubles** (hg + «Tin triều đình» bound, same buổi) | (above) |
+| natural 320-step runs r5: Fold 101 / iPad 202 | – | **0 / 0 doubles**, 0 page errors |
+| queen free refusal (all runs) | 0 | **0** |
+| tea shown = spent (all r5 runs) | – | **0 mismatches** over ~250 «Mời trà» taps (1 hit was another card «Mời trà bánh trước khi kiểm», not this unit) |
+| «unannounced» (portrait on her stage, no card counted this buổi) | 2–7 per busy run | 0–8 per run — same family on both builds (guests seated across the buổi turn), r5 last fix (own card claimed for its buổi) brings the final runs to 0–3; robot natural 0 |
+Honest note: the RV-E2-49 r4 numbers (4/5/3 doubles) were partly the counter artifact (root cause 4); with the painted-only counter r4 still shows real doubles (iPad 404, 101) and the deterministic ones (gate test A, B2).
+
+Robot home-guest.js (r5 final build): **PASS 81 ok** both devices (natural 200 steps: double 0, unannounced 0; counter counts «Người bên cạnh», painted cards only). 0 page errors.
+Shots (scratch /home/user/wt/hg5-shots, looked at, not committed): fold/ipad-1 hg card (three kit act cards, Nhẹ/Vừa/Nặng, odds chip); -3 retinue: notice box open «Đang có khách trong phòng: Quý phi … (cùng 1 người hầu), một vị cung nữ …»; -6 e68 received: notice box names the bound guest; -5 e68 card with portrait. R (b) fixed: person panel closed, pictures waited for, the guest line shown (kit notice box opened).
+Note (not this unit, same on r4): j24 «Có người đến» (apSorry) is not consumed by ONE real tap (zz-tap probe: r4 and r5 identical) — the robot counts it many times on Fold; visible more now because visit cards are no longer parked by the jevc day cap.
+
+### QUICKCHECK (6cd685db vs LIVE cda4109c, --runs 3, alone)
+perf + old save **PASS**: open 1930 ms · old save from LIVE loads + plays a buổi · median of 3 new/live: render 231/237 ms, tab 355/348 ms, buổi 1323/1603 ms, tasks>200 ms 21/23.
+CORE GATES: (a) hook 90-button-crawl killed at its 600 s hook budget (rc 143) — re-run ALONE, branch and LIVE side by side at the same time: **branch PASS 107 · FAIL 0 (dead 0) · 559 s · LIVE PASS 105 · FAIL 0 · 561 s** (gate PASS both) — a time-budget flake under gate load; (b) hook 92b-look-family FAIL 1 = known LIVE flake (FOREMAN list), jhguest touches no look code. All other hooks passed.
+
+### Files
+dev/build/jhguest.js (r5 §12–14 header + chokepoint), dev/test/home-guest-r5-gate.js (new), dev/test/home-guest.js (counter + shots), dev/test/home-guest-rv49-probe.js (painted-only counter, face wait shortened with pictures off). rt-serve-build.sh: LIVE cda4109c already bounded the fetch (no local patch left).
+
+### RV READY
+review/e2-home-guest **6cd685db** (FF from LIVE cda4109c). Reviewer probes: dev/test/home-guest-r5-gate.js (FAIL on r4 = 8b50d15b build, PASS here), home-guest-rv49-agrepro.js, home-guest-rv49-probe.js «busy|nat» (counts painted cards), home-guest.js robot (SHOT dir for shots).
