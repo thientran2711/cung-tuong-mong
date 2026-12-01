@@ -526,7 +526,7 @@
 "status": "DICE-ONLY",
 "group": "G1",
 "event": "debtor repays; servant cause event; wronged servant sells info",
-"done": "3)s.cause=null;}{const X=npcWhy(\"svCause\");const s=X&&X.who;if(s){const L=qv("
+"done": "3)s.cause=null;}{const X=npcWhy(\"svCause\");const s=X&&X.who;if(s){const L0=qv("
 },
 {
 "f": "j24.js",
