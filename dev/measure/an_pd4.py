@@ -1,8 +1,8 @@
 # E2-N15-PHUC-4 (RV-E2-8 item 9): LIVE vs branch from run_par + inpage6pd.js (stop at Hoàng hậu, cap __capY years).
-# usage: python3 dev/measure/an_pd4.py live.json branch.json [...]  (pairs: first = reference)
+# usage: python3 dev/measure/an_pd4.py live.json[+live2.json] branch.json[+br2.json]  (first = reference; '+' pools runs of one arm)
 import json,sys,collections,statistics as st,math
 def load(fn):
-    L=[x for x in json.load(open(fn)) if 'fate' in x]
+    L=[x for f in fn.split('+') for x in json.load(open(f)) if 'fate' in x]
     bad=[x for x in L if x['fate']=='TIMEOUT' or x['fate'].startswith('CRASH')]
     sel=[x for x in L if 'ban hoa' in x['fate'].lower() and x.get('wk',99)<12]
     P=[x for x in L if x not in bad and x not in sel]
