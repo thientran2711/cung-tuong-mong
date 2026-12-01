@@ -495,7 +495,7 @@ TH.onDo("pick",a=>{a=a||{};D.hold(S);const L=S.thq,i=L.findIndex(c=>c&&c.id===a.
  if(!m){D.log.push(["pick-stale",c.pid]);const g=D.GONE[c.pid];if(g)D.after(()=>g(c.pp||{}));setTimeout(()=>{try{if(CW.cyFree)CW.cyFree()}catch(e){console.error(e)}},0);return {stale:1}}
  Q.unshift(m);const k=+a.i;const nw=window.__kpNoWarn;window.__kpNoWarn=true;/* asked on her phone already (kpGate) */
  /* F2 r2: her pick is her tap: run as solo (TH.tapRun: quiet off, her follow-up cards / numbers reach HER phone) */
- let ui=null;try{if(m.opts){if(k>=0&&m.opts[k])ui=TH.tapRun(()=>chooseM(k)).ui;if(Q[0]===m){Q.shift();if(k>=0){L.splice(i,0,c);return {refused:1}}}}
+ let ui=null;try{if(m.opts){if(k>=0&&m.opts[k])ui=TH.tapRun(()=>chooseM(k)).ui;if(Q[0]===m){Q.shift();if(k>=0){L.splice(i,0,c);return {refused:1}}/* RV-D-18 F1: her ✕ / «Lui» on a waiting card hands it back (jnolock kitNlBack) */if(typeof kitNlBack==="function")kitNlBack(m)}}
  else closeModal()}finally{window.__kpNoWarn=nw}
  D.log.push(["pick",c.pid||c.t,k]);/* coop-thin-g-f1: her pick may be the answer a held draw waits on (cyHold) */setTimeout(()=>{try{if(CW.cyFree)CW.cyFree()}catch(e){console.error(e)}},0);const o={ok:1,i:k};if(ui)o.ui=ui;return o});
 /* guest: the screen effects of her pick (captured on the host) play once, when its answer lands (dr = that pick's id) */
@@ -535,7 +535,7 @@ COOP.on("room",()=>SENT.clear());
    a second pick of a card already applied is «pick-stale» on the host (dropped there). No number, no word, no UI. */
 TH.gBelt=0;setInterval(()=>{try{if(host()||!CW.on||!TH.view||!TH.view.o||!TH.dOn())return;TH.gBelt++;gSync(TH.view)}catch(e){console.error("thin gSync belt",e)}},5000);
 /* her tap on a card: never applied here; the host runs it */
-if(typeof chooseM==="function"){const f=chooseM;chooseM=function(i){const m=Q[0];if(m&&m.thin&&!host()){const c=m.opts&&m.opts[i];if(!c||c.off||c.fx&&c.fx.bac&&S.bac+c.fx.bac<0)return;
+if(typeof chooseM==="function"){const f=chooseM;chooseM=function(i){const m=Q[0];if(m&&m.thin&&!host()){const c=m.opts&&m.opts[i];if(!c||c.off||c.fx&&c.fx.bac&&S.bac+c.fx.bac<0||typeof optWeak==="function"&&optWeak(c))return;
   if(typeof window.kpGate==="function"&&window.kpGate(i))return;/* her "Kiếp này chưa trọn" warning is asked on her phone; the host never asks it */
   Q.shift();SENT.set(m.thin,Date.now());TH.doSend("pick",{card:m.thin,i});showModal();render();return}return f.apply(this,arguments)}}
 if(typeof closeModal==="function"){const f=closeModal;closeModal=function(){const m=Q[0];if(m&&m.thin&&!host()){Q.shift();SENT.set(m.thin,Date.now());TH.doSend("pick",{card:m.thin,i:-1});showModal();render();return}return f.apply(this,arguments)}}
