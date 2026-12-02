@@ -71,7 +71,7 @@ if(typeof pdAdd==="function")(function(){const a0=pdAdd;pdAdd=function(n,why,k){
     /* end card: a kit row "Độ khó" right under "Thân phận" (j32 kitRows) */
     const row=kitRows([["Độ khó",diffName(),"t"]]).replace(/^<span class="kb kpkb">/,"").replace(/<\/span>$/,"");
     M.h=M.h.replace(/(<span class="kr"><span class="krl">Thân phận<\/span><span class="krv"><span class="ef [a-z]+">[^<]*<\/span><\/span><\/span>)/,`$1${row}`);
-    if(ex)M.h=M.h.replace(/(<p class="pdend">Kiếp này được <b class="g">)\+\d+( Phúc duyên<\/b> \(kết cục [^)]*)\)( · Tổng: <b>)\d+(<\/b>)/,(_,p1,p2,p3,p4)=>`${p1}+${S.pdLife}${p2}; kiếp ${diffName().toLowerCase()}: +${ex})${p3}${pdGet()}${p4}`);
+    if(ex&&M.pdP&&typeof pdEndPaint==="function"){M.pdP.push([`kiếp ${diffName().toLowerCase()}`,ex]);pdEndPaint(M)}else if(ex)M.h=M.h.replace(/(<p class="pdend">Kiếp này được <b class="g">)\+\d+( Phúc duyên<\/b> \(kết cục [^)]*)\)( · Tổng: <b>)\d+(<\/b>)/,(_,p1,p2,p3,p4)=>`${p1}+${S.pdLife}${p2}; kiếp ${diffName().toLowerCase()}: +${ex})${p3}${pdGet()}${p4}`);
     if(Q[0]===M)showModal()}}catch(e){console.error(e)}}
  return r}})();
 /* her own card in the game (showSelf / any pcard of hers): chip "Kiếp này: Khó" */

@@ -39,6 +39,15 @@ function overAlive(fate,a){if(a===true||a===false)return a;return /thoái vị|x
    endArt(h,t,fate,live[,dir]) keeps its name and arguments (callers: over() below). */
 function endArt(h,t,fate,live,dir){try{const B=BAL.endc;const d=dir||(typeof endDirOf==="function"?endDirOf(h,t,fate,live):(live?"giu":"tu"));return (B.dir[d]||B.dir[live?"giu":"tu"]).art}catch(e){return live?"img/ev-le-xuan.webp":"img/ev-tang-le.webp"}}
 window.endArt=endArt;
+/* law 10 (E2-N22-ENDCARD-3, F-RV12 FAIL 1–2): every line the later modules add to the life end card — Phúc duyên (j52 / j69 / jdiff / jkiep), Mốc luân hồi
+   (jrebirth), Truy phong (jpromob), Bảng vàng (jrank) — is a KIT ROW at the end of «Một kiếp nhìn lại» (kitRows, law 9), never a paragraph or a section of its
+   own, so the card fits Fold 755x1000 + iPad 1180x820 with no «Kéo xuống». ONE slot (END_XR), ONE writer: endRowsSet(card, key, rows) keeps each module's rows
+   under its key and repaints the slot in the fixed order of END_XK. */
+const END_XR="<!--kend-xr--><!--/kend-xr-->",END_XK=["pd","ms","tp","rk"];
+function endRowsSet(m,k,rows){try{if(!m||!m.h)return false;if(m.h.indexOf("<!--kend-xr-->")<0)return false;m.xr=m.xr||{};m.xr[k]=rows||[];
+ const all=[];END_XK.forEach(x=>(m.xr[x]||[]).forEach(r=>all.push(r)));const inner=all.length?kitRows(all).replace(/^<span class="kb kpkb">/,"").replace(/<\/span>$/,""):"";
+ m.h=m.h.replace(/<!--kend-xr-->[\s\S]*?<!--\/kend-xr-->/,()=>"<!--kend-xr-->"+inner+"<!--/kend-xr-->");return true}catch(e){console.error("endRowsSet",e);return false}}
+window.endRowsSet=endRowsSet;
 function over(h,t,fate,alive){if(S.dead)return"";const live=overAlive(fate,alive);S.dead=true;S.fate=fate;
  /* the poetic name of this ending (jend KIT_END.names, one table): the card title, the ink caption, the Sổ luân hồi line */
  const nm=typeof endName==="function"?endName(h,t,fate,live):String(h||"");S.kend=nm;const NC=(window.KIT_END&&KIT_END.names&&KIT_END.names.close)||null;record(fate);lifeSave(fate);const ms=mySons().length,md=myDaus().length;const ch=deathChain(fate);
@@ -54,7 +63,7 @@ function over(h,t,fate,alive){if(S.dead)return"";const live=overAlive(fate,alive
  const pre=!!(S.kc&&!S.kc.inPal);
  const ex=ep||ec;const epH=ex?`<div class="kpsec kend-after"><p><b>${ex.kind==="post"?ex.ti:`Về sau · ${ex.ti}`}.</b> ${ex.txt}</p></div>`:"";/* rows go into «Kiếp này» below (iPad 1180x820: the card must fit with no clip) */
  Q=[{t:nm||"Kiếp này",kend:1,endH:h,cls:"end",art:endArt(h,t,fate,live,dir),who:pMe(),h:`${String(h||"").replace(/<[^>]+>/g,"").trim()!==nm?`<h3>${h}</h3>`:""}<p>${t}</p>${epH}${chR.length?`<div class="kpsec kend-why">${kitRows(chR)}</div>`:""}
-  <div class="kpsec kend-life"><h4 class="kpst">Một kiếp nhìn lại</h4>${kitRows((ttR?[ttR]:[]).concat(pre?[["Thân phận",`${S.name} · ${S.origin.n}`,"t"]]:[["Thân phận",`${S.name} · ${S.origin.n}`,"t"],["Năm tháng",`${S.year} năm · ${S.age} tuổi`,"t"],["Phẩm cao nhất",TR.n,"t"],["Con cái",TR.st!=="rank"&&!ms&&!md?"không":`${ms} hoàng tử, ${md} công chúa`,"t"]]).concat([[live?"Kết cục":"Mệnh tận",fate,"t"]]).concat(ep?lpvRows(ep):ec&&typeof endEpiRows==="function"?endEpiRows(ec):[]))}</div>
+  <div class="kpsec kend-life"><h4 class="kpst">Một kiếp nhìn lại</h4>${kitRows((ttR?[ttR]:[]).concat(pre?[["Thân phận",`${S.name} · ${S.origin.n}`,"t"]]:[["Thân phận",`${S.name} · ${S.origin.n}`,"t"],["Năm tháng",`${S.year} năm · ${S.age} tuổi`,"t"],["Phẩm cao nhất",TR.n,"t"],["Con cái",TR.st!=="rank"&&!ms&&!md?"không":`${ms} hoàng tử, ${md} công chúa`,"t"]]).concat([[live?"Kết cục":"Mệnh tận",fate,"t"]]).concat(ep?lpvRows(ep):[])/* E2-N22-ENDCARD-3 (law 10, Fold fit): no «Về sau» summary row under an endc passage — its years / age / children are the passage's own words, printed just above */).replace(/<\/span>$/,END_XR+"</span>")}</div>
   <p class="past kend-close">${NC?`${NC[live?"live":"dead"]} ${NC.tail}`:""}</p>`,btn:"Chuyển kiếp",onClose:start}];
  showModal();render();return""}
 /* the highest rank this life reached — only while she HOLDS a rank (not the origin ceiling at home / during the selection, not a maid's 0) */

@@ -25,7 +25,8 @@ function kpPenalty(base){const now=pdGet();const lost=Math.max(0,now-base);const
 (function(){const o0=over;over=function(h,t,fate){if(!S||S.dead)return o0.apply(this,arguments);const tron=kpCheck();const why=tron?"":kpWhy();const base=pdGet()-(S.pdLife||0);
  const r=o0.apply(this,arguments);
  try{if(!tron){const P=kpPenalty(base);S.kpDo=1;window.__kpDo=(window.__kpDo||0)+1;const line=`<p class="pdend r"><b>Kiếp dở dang:</b> ${why}. Không nhận Phúc duyên của kiếp này${P.lost?` (${P.lost})`:""}, trừ thêm ${P.pen} · Tổng: <b>${P.after}</b>. Kiếp sau không được đổi thân phận.</p>`;
-  const m=Q.find(x=>x&&(x.kend||x.cls==="end"));if(m){m.h=m.h.replace(/<p class="pdend">[\s\S]*?<\/p>/,"")+line;if(Q[0]===m)showModal()}
+  const m=Q.find(x=>x&&(x.kend||x.cls==="end"));if(m){m.pdDo={why,lost:P.lost,pen:P.pen};/* law 10: one kit row «Kiếp dở dang» in place of the Phúc duyên row (j52 pdEndPaint) */
+   if(!(m.pdP&&typeof pdEndPaint==="function"&&pdEndPaint(m)))m.h=m.h.replace(/<p class="pdend">[\s\S]*?<\/p>/,"")+line;if(Q[0]===m)showModal()}
   kpLifeNote(`Kiếp dở dang: ${why}`);log(`<span class="r">Kiếp dở dang: ${why}.</span>`)}}catch(e){console.error(e)}
  return r}})();
 /* abandoning a living, unfinished life from the title screen (Kiếp mới over a live slot) */

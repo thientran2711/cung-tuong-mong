@@ -85,8 +85,19 @@ function rkEndInner(lid){const it=rkQ().find(x=>x.lid===lid),res=rkRes(lid);let 
   :`Đang ghi lên ${RK_T.screen}.`;
  /* kit section header + kit rows (KIT 9), the same as the rows above it on the end card */
  return `<h4 class="kpst">${RK_T.screen}</h4>${kitRows([[`${RK_T.unit} kiếp này`,s!=null?`<b>${s}</b>`:"",""],["Thứ hạng",line,"t"]])}${rkCoop()?"":`<button class="kbtn alt krk-eb" data-krk-open="lives" data-lid="${lid}">${RK_T.open}</button>`}<!--krk-e-->`}
-function rkEndPaint(lid){document.querySelectorAll(`.krk-end[data-lid="${lid}"]`).forEach(e=>e.innerHTML=rkEndInner(lid));
- try{const m=Q.find(x=>x&&(x.kend||x.cls==="end")&&x.rkLid===lid);if(m)m.h=m.h.replace(/<div class="krk-end kpsec"[\s\S]*?<!--krk-e--><\/div>/,`<div class="krk-end kpsec" data-lid="${lid}">${rkEndInner(lid)}</div>`)}catch(e){}}
+/* law 10 (E2-N22-ENDCARD-3, F-RV12 FAIL 1): on the life end card «Bảng vàng» is ONE kit row of «Một kiếp nhìn lại» (j32 endRowsSet) — score · place ·
+   the «Xem Bảng vàng» button — never a section of its own; the row's value is the .krk-end span the send / answer repaints. Old cards keep the section. */
+function rkEndVal(lid){const it=rkQ().find(x=>x.lid===lid),res=rkRes(lid);let sc=null;try{const L=it?it.life:(RK.ends[lid]||null);if(L)sc=CTM_RANK.score(L).score}catch(e){}
+ const s=res&&res.score!=null?res.score:sc;
+ const line=res&&res.rank?`Kiếp này đứng hạng <b>${res.rank}</b> trên ${res.of} kiếp.`
+  :res&&res.refused?`${RK_T.screen} không nhận kiếp này.`
+  :navigator.onLine===false?`Mạng đứt: kiếp này đã ghi lại, có mạng sẽ gửi lên ${RK_T.screen}.`
+  :`Đang ghi lên ${RK_T.screen}.`;
+ return `${s!=null?`${RK_T.unit} <b>${s}</b> · `:""}${line.replace(/^Kiếp này đứng/,"đứng")}${rkCoop()?"":` <button class="kbtn alt krk-eb" data-krk-open="lives" data-lid="${lid}">${RK_T.open}</button>`}<!--krk-e-->`}
+function rkEndRow(lid){return [RK_T.screen,`<span class="krk-end" data-lid="${lid}">${rkEndVal(lid)}</span>`,"t"]}
+function rkEndPaint(lid){document.querySelectorAll(`.krk-end[data-lid="${lid}"]`).forEach(e=>e.innerHTML=e.tagName==="SPAN"?rkEndVal(lid):rkEndInner(lid));
+ try{const m=Q.find(x=>x&&(x.kend||x.cls==="end")&&x.rkLid===lid);if(m){if(m.xr&&m.xr.rk&&typeof endRowsSet==="function")endRowsSet(m,"rk",[rkEndRow(lid)]);
+  else m.h=m.h.replace(/<div class="krk-end kpsec"[\s\S]*?<!--krk-e--><\/div>/,`<div class="krk-end kpsec" data-lid="${lid}">${rkEndInner(lid)}</div>`)}}catch(e){}}
 /* ---------- hooks into the game ---------- */
 (function(){const e0=endTurn;endTurn=function(){const r=e0.apply(this,arguments);try{rkTrack()}catch(e){}return r}})();
 if(typeof nlAccept==="function")(function(){const a0=nlAccept;nlAccept=function(){const sd=typeof NLP!=="undefined"&&NLP?NLP.seed:0;const r=a0.apply(this,arguments);
@@ -95,7 +106,7 @@ if(typeof nlAccept==="function")(function(){const a0=nlAccept;nlAccept=function(
  try{if(!S||!S.dead||(typeof NLP!=="undefined"&&NLP))return r;rkTrack();const m=Q.find(x=>x&&(x.kend||x.cls==="end")&&!x.rkLid)||null;
   const endk=(((m&&m.h||"").match(/<h3>([\s\S]*?)<\/h3>/)||[])[1]||h||"").replace(/<[^>]+>/g,"").trim();
   const sum=rkSummary(endk,S.fate||fate);const lid=rkPush(sum);RK.ends[lid]=sum;
-  if(m){m.rkLid=lid;m.h+=`<div class="krk-end kpsec" data-lid="${lid}">${rkEndInner(lid)}</div>`;if(!$("modal").hidden&&Q[0]===m)showModal()}
+  if(m){m.rkLid=lid;if(!(typeof endRowsSet==="function"&&endRowsSet(m,"rk",[rkEndRow(lid)])))m.h+=`<div class="krk-end kpsec" data-lid="${lid}">${rkEndInner(lid)}</div>`;if(!$("modal").hidden&&Q[0]===m)showModal()}
   setTimeout(rkFlush,300)}catch(e){console.error(e)}return r}})();
 /* other players' characters are not people of this life: the stranger mask of j61 ("<tước> ???") never touches the board or its end-card line */
 if(typeof k61Node==="function")(function(){const n0=k61Node;k61Node=function(n){try{const el=n&&(n.nodeType===1?n:n.parentNode);if(el&&el.closest&&el.closest("#krkov,.krk-end"))return}catch(e){}return n0.apply(this,arguments)}})();
