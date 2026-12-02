@@ -709,3 +709,12 @@ KIT CHECK: reuses kitTalk §95.6, kitScene §93, §102 stage; K-PIC-LADDER will 
   Looked: before iPad ask 1 = «Hoàng thượng» small full figure left over the lotus-pond picture (= the owner's r10 crossed-out figure); after = no figure.
 - (02/12 ~16:25Z) LIVE moved to b59d1b4b → r11 merged = 33c494ea (assemble.py conflict: LIVE list + jktalk after jkstage). Gate chain restarted on it.
 - KEEPER OK B-UNION-1 review/lb1-43-union 5d3e5524 (hcArm tick only from hcOpen, self-clears; hcWatch from hcAfter) — conditions: hcring-frame-close Fold+iPad PASS on the pushed heads, std-scan = LIVE, quickcheck PASS. KEEPER OK K-END-REVEAL 4e524083 (fb map removed → BAL.endc chain, law 4) — keeper 23's conditions.
+- (02/12 ~17:50Z) r11 gates on 33c494ea (LIVE b59d1b4b merged):
+  | gate | r11 33c494ea | LIVE b59d1b4b |
+  | kit-scene-nofig full (PEND + builders + 8 q72 asks, seed.rich) | Fold 70 hosts / 37 stage-pic F 0 · iPad 71 / 38 F 0 ALL PASS | (before 7a1f3efc: q72 F 4 / 8) |
+  | kit-talk-two (4 hosts) | ALL PASS Fold + iPad | (before 7a1f3efc FAIL) |
+  | kit-std-scan Fold+iPad (REPORT_ONLY) | total 0 PASS | FAIL 4 (X21 3 + 1) |
+  | quickcheck INTERLEAVED 7+7 (CPU ×4) median new/live | render 311/287 · tab 563/556 · buổi 3057/2609 · tasks>200 63/57 · max task 3710/4535 | per-run new render 285–350 live 162–313; buổi new 1942–4682 live 2191–5244; tasks new 45–101 live 37–81 |
+  | perf day ceiling 72 | FAIL 2/7 (101, 73) | LIVE fails the same ceiling in the same run (81) → box noise; medians within the per-run spread |
+  | coregates G1–G5 | G4 90-button-crawl PASS (0 sure faults; proven, was unproven/timeout); only red = 50-coop-one-world seed 3 «merge differs from the host» (S.court.tq) | A/B seed 3 ×2: r11 PASS 2/2 · LIVE (pk6 tree = b59d1b4b build) FAIL 1/2 → pre-existing flake on LIVE, not r11 |
+  Videos (looked: last frames of all 8 + iPad talk mid-frame): https://ctm-img.victoria-tntt.workers.dev/img/_review/kit-flip-move-r11/r11-{talk,scene,dlgs,event}.mp4. Note for RV: on Fold the dealt hand lies over her half-body's chest (face clear; OD:L2289 (3) choices may lie over a figure); the iPad Việc nhờ event asker here = a letter (no figure in the world drawn), the q72 figure family is proven by kit-scene-nofig rows.
