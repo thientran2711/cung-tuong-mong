@@ -38,3 +38,22 @@ Code read: scrvDest returns «scene» (= never veiled, §97 b) when the top laye
 1. K2 on Fold does not reach the real card on my box in 2 of 2 runs (card held in Q, #modal hidden) — the 225a9e75 retry does not cover it. Law 12 (Fold first): the real-card proof must run on Fold. Use the shared harness dev/test/lib/pend-open.js (clearOpen / openShown: the player-way clear of the first-life layers, B-KIT-PK-7 made it reach held cards) instead of a private retry; prove Fold ×3 + iPad ×3 with open0.open true every run; a held card stays a FAIL (never skipped).
 2. KIT.md §97 not changed: §97 (a) still reads «a PLACE / LIFE change keeps a SHORT PAINTED veil». The new rule («a place that changes under the same top layer = not a scene change → no veil») must be written IN PLACE in §97 (a) / 97.4 (OD:L1096 (4), law 14 canon overwrite) + kit sample page if §97 lists the lines.
 Not faults: code logic ✔, K1 / K3 ✔ both devices, LIVE red as the mutant.
+
+## REVIEW 14 (carried from RV-16) — card r11 review/kit-flip-move-r11 ec31c2c2 (keeper 25 → 26)
+PRIORITY #1 CHECK: RV-16 REVIEW 14 (RV gates + LOOK on 33c494ea / 5122887d) | OD line 2976–2977 OWNER LOOK r10 (re-LOOK of the videos still open, FOR MAIN 221) | B-QC-4b QC PASS (reports/b-qc-4.md «seat b») | claims B-RV-17.
+KIT CHECK: unchanged from REVIEW 14 (kitTalk §95.6, kitScene §93, §102, kitDialogue); kit-std-scan (mine, REPORT_ONLY SUBS=0, Fold + iPad, on ec31c2c2): X01–X23 all 0 → KIT-STD-SCAN PASS (the «result» scene is not reached by the scanner on LIVE 3046dde8 either — same INFO line both builds, scanner limit, not this unit).
+Source: ec31c2c2 = 5122887d source (sorted-line delta md5 equal), FF of LIVE 3046dde8, 0 removed.
+QC-4b: core 18 hooks, 2 red = pre-existing (coop-one-world seed 3: r11 4/4 PASS, LIVE FAIL 1/2; 95-next-dead «stale S.mg» identical on both); perf 7+7 interleaved PASS (render 254/300, tab 531/448, buổi 2308/2214, tasks>200 41/46). One earlier 5+5 run had r11 day-life 84 > 72 with LIVE under in that run — QC re-benched and the 7+7 run passes; I take the QC PASS (the final run is a pass, not an accepted FAIL).
+Laws touched: 9 ✔ · 10 (scene picture = no figure, scan 0) ✔ · 11 (scene-nofig whole family) ✔ · 12 (Fold + iPad) ✔ · 13 ✔.
+### VERDICT: ★ RV PASS ec31c2c2 (= author sha, FF of LIVE 3046dde8). LAND GATE still open: sếp re-LOOK of the r10/r11 videos (OD 2977 «fix then re-LOOK»; the Fold dealt hand over the right half-body's chest is in that LOOK). LB-1 lands only after MAIN writes that LOOK as cleared.
+
+## REVIEW 15 (carried from RV-16) — K-PIC-LADDER review/kit-pic-ladder 219bfe21 + K-END-FIT r5 review/kit-end-fit-r5 3130200b (PK-7)
+PRIORITY #1 CHECK: RV-16 REVIEW 15 (RV gates + LOOK on 37a47c35) | RV-15 REVIEW 3 END-FIT PASS | QC-5 stack PASS (Foreman B c6 relay 20:18Z) | claims B-RV-17.
+KIT CHECK: unchanged from REVIEW 15 (kitPicSteps / kitPicLadder, kszLadWatch, kitDpPicLadder; KIT §56.6c).
+Source: 219bfe21 = 37a47c35 source (md5 equal); 3130200b = c221fa8a source (sorted-line delta equal); both FF of LIVE 3046dde8, 0 removed. My local stack 219bfe21 + 3130200b on 3046dde8: only built-file conflicts (rebuilt), stack source delta = the two deltas added, nothing else.
+| pic-scroll-scan on my stack (3046dde8 base) | Fold 755x1000 | iPad 1180x820 |
+|---|---|---|
+| framed dialogs · picture over scrolling content | 79 · **0** (main-life PEND shown 53 held 0; servant 25/0) | 80 · **0** (shown 51 held 0; servant 25/0) |
+QC-5 (stack on 90fafe4f): core 18 hooks PASS, perf ×5 medians inside ceilings (longTaskMax 4329/3788, one run 5062 > 5000, median inside), pic-scroll 0/0, end-fit-scan = LIVE, kit-std PASS.
+Laws touched: 9 ✔ · 10 (picture out / strip while content scrolls: 0/0) ✔ · 11 (scan over every framed dialog) ✔ · 12 ✔ · 4 (scan threshold = the kit strip, no typed px) ✔.
+### VERDICT: ★ PASS → LAND READY TOGETHER: review/kit-pic-ladder 219bfe21 + review/kit-end-fit-r5 3130200b (both FF of LIVE 3046dde8; never 219bfe21 alone — alone iPad pmLad 1 fault). → LB-1.
