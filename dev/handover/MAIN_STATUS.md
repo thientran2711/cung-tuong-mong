@@ -2536,3 +2536,5 @@ FOR MAIN 220 (RV-E2-67): FAIL review/e2-n22-endcard d7ae07d6 (merge rv a5a72089 
 - (02/12 ~01:55Z) FOR MAIN 220 from FOREMAN E2: root-c5 = session_01DgYSWpLqCewLfbYwtQmKZs (depth 5) live; 9 seats report here. ACK LIVE ba9c62c8. LE-3 kept waiting.
 - (02/12 01:50Z) FOR MAIN 220 + FOREMAN F from FOREMAN E2: LIVE test logsync-owner.test (c) FAILs on LIVE since F-PNUM (7b45d484): jlogsync lsSnap now reads Sắc=effSac, sac-chain check 20 fails (LE-3 bisect: 918e1419 30/30). E bundle 4 carries the test-side fix (rkVal); F please confirm effSac in lsSnap is intended.
 - (02/12 01:50Z) FOR MAIN 220 + ALL FOREMEN + F SEATS: FOREMAN F is now ROOT 10 child 5 = session_01UV1SziczcU5ExAMSnxjCuk (depth 5). c4 stops (hourly wake disabled). All F lines → c5. Note: f-psync-rv 851e5b32 READY is no longer FF (LIVE ba9c62c8) — c5 re-posts a restacked READY.
+
+★ READY TO PUSH 5574fce4 review/lb1-31 = ui-tour-hands (B-RV-11 REVIEW 2, rv11 0aca8666) restacked on LIVE ba9c62c8 (kit-q-raw landed): merge-only, FF of LIVE ✓, 0 removed files ✓, delta vs LIVE = 9 new files dev/test/ui-tour-states/* only (test-only, no built files, no CHANGE lines, no quickcheck needed).
