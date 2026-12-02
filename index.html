@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
-window.CTM_BI={"s":"6c72039e+","t":"2026-12-02T12:45Z","c":"Merge kit-lost-tap-reaim (K-LOST-TAP-REAIM) on LIVE e070cba6; rebuild","b":"5b837d9a3c80","h":[{"s":"e070cba6+","t":"2026-12-02T12:36Z","c":"Land B test-only td-dung-ring + pic-scroll-scan on LIVE d2afcb94"},{"s":"2eb20fe0+","t":"2026-12-02T08:21Z","c":"D-PLAY-B-FIX2: jnseq §5 lookbehind via kRx (G4 30 webkit)"},{"s":"0f13127a+","t":"2026-12-02T06:42Z","c":"F bundle-1 on LIVE 1dfa1331: psync-2 + redtests + n22-omen + odds-ladder (built files rebuilt)"},{"s":"84d825e2","t":"2026-12-02T06:42Z","c":"F-PSYNC-2 r3: merge LIVE 48a27e70 (rebuilt)"},{"s":"fd976f8a+","t":"2026-12-02T04:48Z","c":"Khách tới thăm cung ngươi nay mỗi người chỉ một thẻ «Có khách tới thăm» trong một buổi, không còn hiện hai thẻ cho cùng một lần thăm; khách…"},{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"}]};
+window.CTM_BI={"s":"aabd79c8+","t":"2026-12-02T13:59Z","c":"K-END-REVEAL: KIT.md 91.8","b":"6a355c94c4a9","h":[{"s":"e070cba6+","t":"2026-12-02T12:36Z","c":"Land B test-only td-dung-ring + pic-scroll-scan on LIVE d2afcb94"},{"s":"2eb20fe0+","t":"2026-12-02T08:21Z","c":"D-PLAY-B-FIX2: jnseq §5 lookbehind via kRx (G4 30 webkit)"},{"s":"0f13127a+","t":"2026-12-02T06:42Z","c":"F bundle-1 on LIVE 1dfa1331: psync-2 + redtests + n22-omen + odds-ladder (built files rebuilt)"},{"s":"84d825e2","t":"2026-12-02T06:42Z","c":"F-PSYNC-2 r3: merge LIVE 48a27e70 (rebuilt)"},{"s":"fd976f8a+","t":"2026-12-02T04:48Z","c":"Khách tới thăm cung ngươi nay mỗi người chỉ một thẻ «Có khách tới thăm» trong một buổi, không còn hiện hai thẻ cho cùng một lần thăm; khách…"},{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"}]};
 /* KWAIT — ONE TABLE for every loading / waiting / progress / reconnect line the player sees (owner 17/11 "tranh luân hồi đang bày các thân phận,
    mình đổi cách nói ... văn chương hơn ... hơi hướng cổ trang"; task review/loading-words). Wording per dev/kit/VANPHONG.md: short, literary,
    no %, no English, no tech words (tải, kết nối, mạng, server, build, MB, tệp, bộ nhớ đệm, trình duyệt). The long road to the server is "đường xa".
@@ -111202,7 +111202,7 @@ const KE=window.KIT_END||(window.KIT_END={});
 KE.rev={
  /* LIVE placeholders by direction (the same pairing as BAL.endc.dir[*].bg on review/e2-n22-endcard-3): replaced by BAL.endc as soon as it is on LIVE */
  fb:{giu:"grand",quyen:"throne",roi:"leave",theo:"rare",ht:"fate",tu:"death",mat:"death"},
- mourn:{tu:1,mat:1},
+ mourn:["tu","mat"],
  cue:{fest:"rite",mourn:"death"},
  end:"Một kiếp nhìn lại",
  fx:{x:50,y:34},
@@ -111216,7 +111216,7 @@ function kitEndRevealPics(d,pic){const r=revRow(d)||{},L=[];const add=s=>{if(s&&
  add(pic);add(r.next);add(r.bg);if(KE.rev.fb[d]&&typeof KE.bg==="function")add(KE.bg(KE.rev.fb[d]));
  const known=L.filter(s=>revHave(s)!==false);return known.length?known:L}
 window.kitEndRevealPics=kitEndRevealPics;
-function kitEndRevealTone(d){return KE.rev.mourn[d]?"mourn":"fest"}
+function kitEndRevealTone(d){return KE.rev.mourn.includes(d)?"mourn":"fest"}
 window.kitEndRevealTone=kitEndRevealTone;
 function kitEndReveal(o){o=o||{};const d=String(o.dir||"");const done=()=>{try{o.onDone&&o.onDone()}catch(e){console.error(e)}};
  KE.rev.log.push(d);if(KE.rev.log.length>20)KE.rev.log.shift();
@@ -123167,7 +123167,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="5b837d9a3c80";window.CTM_BUILD=BUILD;
+const BUILD="6a355c94c4a9";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};

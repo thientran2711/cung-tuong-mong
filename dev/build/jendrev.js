@@ -25,7 +25,7 @@ const KE=window.KIT_END||(window.KIT_END={});
 KE.rev={
  /* LIVE placeholders by direction (the same pairing as BAL.endc.dir[*].bg on review/e2-n22-endcard-3): replaced by BAL.endc as soon as it is on LIVE */
  fb:{giu:"grand",quyen:"throne",roi:"leave",theo:"rare",ht:"fate",tu:"death",mat:"death"},
- mourn:{tu:1,mat:1},
+ mourn:["tu","mat"],
  cue:{fest:"rite",mourn:"death"},
  end:"Một kiếp nhìn lại",
  fx:{x:50,y:34},
@@ -39,7 +39,7 @@ function kitEndRevealPics(d,pic){const r=revRow(d)||{},L=[];const add=s=>{if(s&&
  add(pic);add(r.next);add(r.bg);if(KE.rev.fb[d]&&typeof KE.bg==="function")add(KE.bg(KE.rev.fb[d]));
  const known=L.filter(s=>revHave(s)!==false);return known.length?known:L}
 window.kitEndRevealPics=kitEndRevealPics;
-function kitEndRevealTone(d){return KE.rev.mourn[d]?"mourn":"fest"}
+function kitEndRevealTone(d){return KE.rev.mourn.includes(d)?"mourn":"fest"}
 window.kitEndRevealTone=kitEndRevealTone;
 function kitEndReveal(o){o=o||{};const d=String(o.dir||"");const done=()=>{try{o.onDone&&o.onDone()}catch(e){console.error(e)}};
  KE.rev.log.push(d);if(KE.rev.log.length>20)KE.rev.log.shift();
