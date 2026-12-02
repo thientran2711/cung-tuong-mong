@@ -1217,6 +1217,18 @@ function kitActCompactOn(root){try{const R0=root||document;
    const key=typeof kitActKey==="function"?kitActKey(nm):"";const has=!!key||(typeof kitPhActReady==="function"&&kitPhActReady());/* KIT §59: no own picture → the placeholder (jph) */b.classList.toggle("kanoart",!has);if(has&&!b.classList.contains("kart")&&typeof kpActArt==="function"){delete b.dataset.kart;kpActArt(b)}}catch(e){}});
  R0.querySelectorAll(".pc>.pcr button.ka.kart .klead, .kpanec button.ka.kart .klead").forEach(e=>{if(!e.title)e.title=e.textContent.trim()})}catch(e){}}
 window.kitActCompactOn=kitActCompactOn;
+/* ACT-ART (owner OD 01/12 ~22:00Z «Bất kỳ một cái nút hành động nào đều phải có cái hình minh họa chứ. Coi lại toàn bộ game.», B-ACT-ART-1, law 9/11):
+   EVERY act button list in a tab view (a `.rbtn` / `.pcb` holding kit act cards `button.ka`: Giao tình › Phe phái Mời / Rời phe / Bán đứng / Ly gián,
+   Thư nhà, Thú cưng, every builder's priced button row) is an act area of the kit = `.kpanec` (KIT §43 / §6.3 compact act card: picture square LEFT,
+   title + odds, Tốn / Được, the info box under). Its own picture from ACTS.json (kitActKey; `data-kactn` names the act when the title carries a name),
+   else the §59 placeholder (recorded by kitPhNote for the art list). Dialog panels too (#modal / .kmbox: a kit panel's own act row, e.g. the pet-care panel Cho ăn / Tắm / Chơi). Not touched: the Hành sự deck (.cards), dialog OPTIONS (.opts / .kpscopts: §6.2 kpOptArt),
+   person cards (.pc > .pcr, already this rule), segment switches (.tdseg), nav rows. One place: runs before kitActCompactOn on every pass. */
+function kitActAreaOn(root){try{const R0=root||document;const L=[];if(R0.matches&&R0.matches(".rbtn,.pcb"))L.push(R0);R0.querySelectorAll(".rbtn,.pcb").forEach(x=>L.push(x));
+ for(const x of L){if(x.classList.contains("kpanec")||x.classList.contains("tdseg"))continue;if(!x.closest("#panel,#modal,.kmbox"))continue;if(x.closest(".kpanec,.pc>.pcr,.cards,.opts,.kpscopts"))continue;
+  if(![...x.children].some(c=>c.matches&&c.matches("button.ka")))continue;x.classList.add("kpanec","kpanec-auto")}}catch(e){}}
+window.kitActAreaOn=kitActAreaOn;
+try{KIT_ACT_CATS.unshift(["muu-ke",/bán đứng/i])}catch(e){}/* ACT-ART: «Bán đứng» (sell out a faction) is a scheme, not trade (the «bán» of Buôn bán coloured its card brown) */
+(function(){const c0=kitActCompactOn;kitActCompactOn=function(root){kitActAreaOn(root||document.getElementById("panel")||document);return c0.apply(this,arguments)};window.kitActCompactOn=kitActCompactOn})();
 /* owner 11/15 14:30Z + 15:45Z ("no group images"): EVERY act card (Hành sự deck, person cards, Ân oán, panes) shows its OWN act picture only.
    No own picture (ACTS.json key via kitActKey) → no picture at all: no act-cat-* category picture, no brocade category tile; the card is
    marked .kanoart and its text takes the full width. (kitActArt keeps returning cat / label for the category edge colour.) */
