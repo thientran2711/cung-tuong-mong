@@ -178,7 +178,7 @@ function kstgIn(dl){try{const still=typeof kitHandStill==="function"&&kitHandSti
   if(me)me.animate([{transform:"translateX(30%)"},{transform:"none"}],{duration:b,delay:160,easing:E,fill:"backwards"})})}catch(e){}}
 /* the ENLARGED card on the stage (KIT §101.10 no flip, one part with the hand): in the centre under the faces band; the story box ends above it */
 function kstgPlate(b){try{const g=b.parentElement,dl=g&&g.closest(".dlg.kstage");if(!dl)return;const z=dl.querySelector(":scope>.khplate");if(!z||z.hidden)return;
- const D=dl.getBoundingClientRect();const top0=D.top+(dl.__kstFace||0)+4;if(typeof kitHandBigPlace==="function")kitHandBigPlace(b,z,dl,top0,D.left+8,D.right-8);
+ const D=dl.getBoundingClientRect();const top0=typeof kitHandTop0==="function"?kitHandTop0(dl):D.top+(dl.__kstFace||0)+4;/* r8 keeper 19: the same top edge as kitHandPlate (faces kept by kitHandKeep) */if(typeof kitHandBigPlace==="function")kitHandBigPlace(b,z,dl,top0,D.left+8,D.right-8);
 
  /* the story box beside the faces (iPad) never runs under the enlarged card: it ends above its top and shows its LAST lines (MAIN 147 look; KK34) */
  const pm=dl.querySelector(".kpmain:not(.kstg-foot):not(.ksay)");/* r4 (B-KIT-ROWS-14): a card that stands BESIDE the box (a free side column, §101.10b) takes nothing from it — the box is trimmed only when the card is under it in width (or the law-10 last resort put it there) */const sideOK=pm&&dl.__kstBox&&z.__khRect&&!z.__khFallSay&&(z.__khRect.l+z.__khRect.w<=dl.__kstBox.bx+1||z.__khRect.l>=dl.__kstBox.bx+dl.__kstBox.bw-1);if(sideOK)pm.style.removeProperty("--bhL");
