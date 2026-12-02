@@ -5,3 +5,6 @@ KIT CHECK: reuses kitActCompactOn + kpActArt (KIT §6.3 compact act card, pictur
 
 ## Milestones
 - 22:55Z faction root cause: Giao tình › Phe phái buttons are `.rbtn > button.ka` (j10 facHTML), outside the two kit act areas (.pc>.pcr, .kpanec) → no art slot. Pictures ALREADY on the CDN: act-nhan-loi-vao-phe-h (Mời), act-roi-phe-h (Rời phe), act-ban-dung-h (Bán đứng), act-ly-gian-h (Ly gián), act-gia-nhap-phe (Xin vào phe) — no new art needed for the faction family.
+- 23:20Z KIT REQUEST K-ACT-ART-KPPB (person-card footer Tìm gặp / Ghé cung, no art slot) → keeper ACCEPTED (picture slot on .kppb; keeper 16 holds it).
+- 23:58Z ART REQUEST → FOREMAN_C_STATUS (6 rows).
+- 00:15Z restacked on LIVE 918e1419 = 8f447b4f; ui-tour-states from review/ui-tour-hands 74f365d1.
