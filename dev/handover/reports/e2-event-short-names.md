@@ -210,3 +210,39 @@ HONEST NOTE: the 4-word cap still forces terse names. In this 30-pair sample I j
 - [jrd_bd] Thưa: em trai thần thiếp → «Thưa là em trai»
 - [jrd_nc] Nhận lời khuyên sứ đoàn → «Nghe lời sứ đoàn»
 - [j67] Biếu chưởng sự để nàng được nhẹ việc → «Biếu chưởng sự»
+## § SAMPLE 2b (seat E2-SN-FIX-B, branch review/e2-event-short-names-2b bea394ea, from a6649e23, shard files only)
+PRIORITY #1 CHECK: brief E2-SN-FIX-COMMON + RV-E2-73 lists | claims RV-E2-73 FAIL, seat SN-FIX-B | main none.
+SCOPE: jrd_cnv jrd_td jrd_dtq jrd_thd jrd_cn jrd_muoi jrd_pt jrd_pt2 (2342 lines). Every line was re-read against its full line; ~330 names rewritten (dangling verbs, bare «Hậu», dropped who/cost, reversed/over-applied «Làm ngơ» / «Xin Thái hậu giúp», garbled cuts, 5-word names). Scan on the whole tree: MISSING 0 BAD 0; cross-shard same-line conflicts 0; no «Hậu» alone in my shards.
+RULE NOTE: the scan cap is 4 WHITESPACE words, so «ma ma», «Thái hậu», «Hoàng hậu», «Nội vụ phủ» cost 2-3 words each; some persons were shortened to «bà» / «vua» / «sứ». ALIGN (lead, not my shard): jreign #1 «Nhờ nói giúp lời» = same act as jrd_muoi «Hoàng hậu nói giúp» → make them equal.
+HONEST: of 30 random pairs (seed 20261202) I judge 0 definitely bad, ~3 weak (terse); 5 further weak ones from the draw were tightened after sampling (listed below as the final form).
+
+- jrd_pt2: Xin luật mới cho giặc ra hàng được sống → **Xin luật cho hàng**
+- jrd_cn: Từ chối, nói sẽ trình sổ → **Khước từ trình sổ**
+- jrd_pt2: Gặp riêng Thị bạc sứ, buộc y nghe lời ngươi từ nay → **Gặp riêng Thị bạc**
+- jrd_pt2: Xin thêm quân cho thứ sử → **Xin thêm quân**
+- jrd_muoi: Giữ trang sổ, chưa động → **Giữ trang sổ**
+- jrd_cnv: Chia việc cho các cung nữ khác → **Chia việc cung nữ**
+- jrd_cnv: Nhắc {mis} Xuân Đào đã chịu những gì → **Nhắc nỗi khổ nàng**
+- jrd_cnv: Nhắn {mis} một lời trước khi đi → **Nhắn lời trước đi**
+- jrd_td: Dâng lời khai, xin ân điển cho mẹ con {foe} → **Dâng khai xin ân**
+- jrd_muoi: Góp gạo, xin đề tên Hoàng thượng → **Góp gạo đề vua**
+- jrd_pt2: Giữ người chèo xuồng lại làm tin → **Giữ người làm tin**
+- jrd_dtq: Viết thư can họ giữ ải → **Viết thư can ải**
+- jrd_cnv: Đáp ngay, giữ bình tĩnh → **Bình tĩnh đáp ngay**
+- jrd_thd: Đọc một câu kinh điển cho trang trọng → **Đọc câu kinh điển**
+- jrd_pt: Trình đủ chứng, xin tra người cắt niêm → **Trình đủ chứng**
+- jrd_muoi: Xin đề tên chung cả ba → **Đề tên chung**
+- jrd_td: Nhờ Ngự sử dâng thay → **Ngự sử dâng thay**
+- jrd_dtq: Để Hoàng thượng thấy lòng quân → **Để vua thấy lòng**
+- jrd_thd: Nhờ một Ngự sử xin cho chủ sự ấy hồi tị → **Ngự sử hồi tị**
+- jrd_dtq: Biếu lễ giám quân trước → **Biếu lễ giám quân**
+- jrd_dtq: Báo Tổng quản canh cửa → **Báo Tổng quản gác**
+- jrd_cn: Gật đầu, để nàng nói hết → **Gật đầu để nói**
+- jrd_dtq: Hứa với huynh sẽ lo → **Hứa lo cho huynh**
+- jrd_thd: Xin Hoàng thượng ban chữ cho trường làng → **Xin vua ban chữ**
+- jrd_cnv: Đưa bạc cho thái giám, trước kỳ lật thẻ → **Đưa bạc thái giám**
+- jrd_muoi: Viết thư: nhà ta không cần tước để sống ngay → **Nhà không cần tước**
+- jrd_pt2: Xin Từ bộ cho người xuống xét → **Xin Từ bộ xét**
+- jrd_thd: Hỏi Nội vụ phủ ai cử nàng → **Hỏi ai cử nàng**
+- jrd_dtq: Giả yếu đuối để nàng sơ ý → **Giả yếu đuối**
+- jrd_muoi: Nhờ huynh trưởng nộp sổ nghĩa quyên → **Huynh nộp sổ quyên**
