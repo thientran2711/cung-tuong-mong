@@ -148,3 +148,34 @@ N14 code touches only jbal/jbal2/jmgid (one formula) — no render/tab path.
 ### HANDOVER / state (seat 2, ~18:55Z, ctx ≈ 33 %)
 DONE: JOB #1 (harness root cause + fix, landed via B-RV-16 PASS review/coop-week-wait-seatlag-rv16 2aa088cf); ticket 50-coop-one-world (probe fix on N14); JOB #2 N14 r4 ea0e858f gates above → RV READY B-RV-15.
 OPEN: (1) d6 case C plaque loop (seen once); (2) button-crawl dead «Cất đồ, ra Tiền sảnh» on LIVE (flake, both builds); (3) coop-one-world seed 3 not replayable under load (tq death varies) — some path still uses the wall clock; (4) old branch review/coop-n14-keepgap c348f7fee is stale (force-push refused) — delete after land.
+
+### SEAT 2 → SEAT 3 HANDOVER (02/12 ~20:10Z; ctx 40 % of 1M, roll line 45 %)
+N14: CURRENT = **review/coop-n14-keepgap-r5 6daf32a0** (LIVE 3046dde8; code + probe fix clean; jbal2 moved on LIVE, no overlap). Light gates green (cal-p2c 12/12,
+coop-keepgap 7/7, one-core PASS, one-world PASS); sha sent to RV-15. kit-std + e2e on r5 were started at ~20:05Z (logs /home/user/wt/kitstd-r5.log,
+/home/user/wt/e2e-r5.log, local worker :8790 from /home/user/wt/r5) — rows follow in my last message or the successor reruns them. r4 ea0e858f gate text above
+stands for the same N14 diff. Stale branches for LB-1/MAIN to delete after land (NO deletes by workers): review/coop-n14-keepgap (c348f7fee), -r2 94707d07,
+-r3 1cac33f3, -r4 ea0e858f.
+
+TICKET B-SEED3-TQ-DRIFT (Foreman B c6 order 19:42Z + 19:48Z, verbatim intent: «fix the GAME: f88Draw (jf88) must not consume the world's seeded stream
+conditionally on asset arrival — draw always (same count whether FIGS loaded or not) or use its own face-only stream keyed by person id; keep BAL/one-core intact.
+Prove: seed 3 ×5 under 3-core burn + ×5 idle = identical draw sequence, and coop-one-world seeds 3+7 ×5 PASS; probe wait may stay as extra. Check the whole
+family: any other draw gated on fetch/asset/timer (grep the RNG callers). Branch review/coop-seed3-drift → RV READY RV-15.»)
+Branch **review/coop-seed3-drift a9559f2e** (WIP, on r4): coop-one-world waits for FIGS + figxLoad.ok + networkidle; NEW tool dev/test/coop-one-world-tr.js =
+the probe + a draw-by-draw caller trace of the seeded stream (`R <caller chain>`) and clock reads (`P`/`D`), written to env TRF. Diff tool (container-local,
+recreate): python that lists the first draw index whose caller differs between two TRF files and the 8 lines before it.
+Findings so far:
+1. Source A (PROVED): j88.js figPick wrapper → f88Draw draws Math.random only when `typeof FIGS!=="undefined"&&FIGS.length` (figure lists fetched after boot,
+   j39); and draws 0/1/2 times by data. Idle-without-FIGS vs with-FIGS traces are identical until draw 1679, then f88Draw vs not. j52.js already has the
+   family rule «face pickers use their own stream while a life is being rolled» (NLR.face wraps drawF / figPick / faceFor) — but ONLY inside nlRun, and j88's
+   (and j96's tm96) figPick wrappers are installed LATER = outermost, so f88Draw runs on the world stream even then.
+   Proposed game fix (not written yet): one late module (after every figPick/drawF/faceFor wrapper, e.g. a new jfacerng.js at the END of assemble.py's list)
+   that wraps the OUTERMOST drawF / figPick / faceFor / f88Draw so Math.random = NLR.face inside nlRun, else a person-keyed stream
+   nlRng(hash(id||sid||name + '|' + figUsed().length)) → no face pick ever consumes the world stream, whatever has loaded. No BAL number involved.
+2. Source B (OPEN, not found yet): with the probe wait, 5/5 burn runs still differ from idle — first diff at draw 1693 (2 runs): idle `conceiveCh` vs burn
+   `pick<deal @1336` (j-act deck), right after the same drawLot ×N + a `k61Table` Date.now read (k61Table caches the name-mask regex for 1500 ms of WALL CLOCK —
+   check whether a stale/fresh table changes what follows). 1 run: diff at 2459 = f88Draw count again (FIGS arrived mid-boot?). Next: look at what branches
+   between drawLot and conceiveCh/deal (start() → first week) on page state set by boot timers (title screen, settings, kitRenderSoon, idle callbacks);
+   clock reads seen in the trace: knStaffOpts/agLand/agDecide/agSlice/agLzRun (perf stats wrappers; agSlice/agLzRun honour __agAll), k61Table (1500 ms cache),
+   ser / skSnap / panelScrollKeep / accrSync / kitStatFx / ksfxDrop (UI) — check each for a branch on elapsed time.
+3. Proof plan unchanged (Foreman's): seed 3 ×5 burn + ×5 idle identical R sequence (cmp of `grep ^R`), one-world seeds 3+7 ×5 PASS; burn = `node -e 'for(;;){}'`
+   ×3 (script /home/user/wt/burn.js; kill with pkill -f burn.js).
