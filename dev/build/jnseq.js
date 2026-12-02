@@ -86,6 +86,6 @@
    if(!sP){const cons=nsCons(sp)&&!sp.queen;
     if(cons){r.goi=a.m==="cold"?"ngươi":"muội muội";const rk=(sp===S?S.rank:sp.rank)|0;r.xung=a.m==="warm"?"tỷ":rk>=BAL.voice.nuong?"bổn cung":"ta"}
     else{let g=String(r.goi||"");if(a.ten&&g.includes(a.ten))g=g.split(a.ten).join("Tú nữ");if(g==="ái phi")g="nàng";
-     g=g.replace(/(^|[^\p{L}])(?<!Hoàng hậu )nương nương/u,"$1tiểu chủ").replace(/^Tú nữ\s+(?=tiểu chủ|chủ tử)/,"");r.goi=g}}}
+     g=g.replace(kRx("(^|[^\\p{L}])(?<!Hoàng hậu )nương nương","u"),"$1tiểu chủ").replace(/^Tú nữ\s+(?=tiểu chủ|chủ tử)/,"");r.goi=g}}}
   return r}catch(e){return a}});
  window.nsPre=nsPre})();
