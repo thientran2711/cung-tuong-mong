@@ -24,8 +24,18 @@ err+= [f"dup ending name {n}" for n,c in names.items() if c>1]
 err+= [f"dup title {n}" for n,c in tit.items() if c>1]
 err+= [f"dup shape {s}" for s,c in shapes.items() if c>1]
 err+= [f"orphan variant {k}" for k in OTHER if k not in names]
+# N22 (5) «theo Hoàng thượng» group: every road has ONE, title <= 4 words, unique, never a grand title; a journey sentence of its own
+for rid,_,_ in R:
+    if rid not in HT: err.append(f"{rid}: no theo-Hoàng-thượng ending (HT)")
+for k,(t,x) in HT.items():
+    if k not in {r[0] for r in R}: err.append(f"HT {k}: not a road")
+    if len(t.split())>4: err.append(f"HT {k}: title >4 chữ {t}")
+    if t in tit: err.append(f"HT {k}: title clashes with a grand title {t}")
+    if len(x.strip())<40: err.append(f"HT {k}: journey sentence too short")
+_ht=[t for t,_ in HT.values()]
+err+= [f"HT dup title {t}" for t in set(_ht) if _ht.count(t)>1]
 nb=len(R); ng=sum(len(L) for _,_,L in R)
-print("branches",nb,"grand",ng,"variant titles",len(tit),"fail outcomes",ng,"ky ngo",nb*2,"normal",0)
+print("branches",nb,"grand",ng,"theo-HT",len(HT),"variant titles",len(tit),"fail outcomes",ng,"ky ngo",nb*2,"normal",0)
 print("ERRORS",err or 0)
 print("groups",sorted(grp.items())); print("natural shading",dict(var)); print("crossroads",sorted(dirs.items()))
 print("seat summits", {k:summ[k] for k in ["NDE","THH","HH","TM","NV","QP"]})
