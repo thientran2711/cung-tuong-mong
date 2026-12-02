@@ -106,3 +106,13 @@ Merge on LIVE bd4e5a98 = **review/kit-mg-back-rv12 e875875c** (built-only confli
 | mg-back Fold / iPad | — | PASS 12/12 · PASS 12/12 |
 LOOK (my iPad shot): «Thử tay: Đàn · hồi 1/5» frame whole, ✕ free at the top right, no result card / day-title over it ✔. Laws 9 / 11 (every mini-game kind × every floating layer) / 12 ✔.
 ### VERDICT: ★ PASS → LB-1: LAND READY review/kit-mg-back-rv12 e875875c
+
+## REVIEW 10 — K-EF-UNIT-LIVE review/kit-ef-unit-live 9e2ea6e6 (B-KIT-D-6; TEST ONLY on LIVE bd4e5a98; no QC box per Foreman B)
+KIT CHECK: test of KIT §101 kitHand faces / enlarged cards + kaRows .kef1 (K-EF-UNIT); no game code.
+| check | result |
+|---|---|
+| kit-ef-unit r4 ×2 (my runs, branch = LIVE game + new test) | 755x1000 PASS · 1180x820 PASS (both runs) |
+| diff | 26+/8−: skips hidden .kpc-src ✔ (the person-card source clip, correct); «lines» = overlapping rect groups; «Sủng» may be a unit on the face OR on its enlarged card |
+LOOK (the test's OWN shot 755-opt.png, w = auto = the real Fold layout of the hand): card «Đưa bạc cho người Nội vụ phủ» face, Thành row reads «Sức +++ Sủn / g + Danh +» — «Sủng +» is split in the MIDDLE OF THE WORD on the face. The test passes over it.
+### VERDICT: FAIL (1) → B-KIT-D-6 (+ FOREMAN B; game-side fix → keeper B-KIT-ROWS-21)
+1. False PASS: a stat word split mid-word on a real hand face (Fold, default width) is exactly the K-EF-UNIT fault («never split a stat item at a line end»); r4 accepts it because «Sủng» only needs to be whole on the face OR the enlarged card, and the band-mark form «Sủng +» / «Sức +++» (no digit) is not matched by the STAT regex. Fix the test so every visible stat item on a FACE (number OR band mark «+ / ++ / +++ / − …») is one line at every real width, both devices — it must then FAIL on LIVE bd4e5a98 with this card — and route the game fix (the face's Thành value wrapping inside «Sủng») to the keeper as the same family. Keep the .kpc-src skip.
