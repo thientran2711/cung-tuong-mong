@@ -1,12 +1,12 @@
 /* VOICE BY TÍNH TÌNH — W-C (quests, j72): the asker's lead-in + her reaction at the end of a quest take HER tone.
    usage: node dev/test/voice-trait-c.js   (serves dev/index.html; run python3 dev/build/assemble.py first) */
-const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const http=require('http');const fs=require('fs');const path=require('path');
+const {chromium}=require('./lib/boot-life').pw(require('./lib/dlgs-off').pw('off'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const http=require('http');const fs=require('fs');const path=require('path');
 const ROOT=path.join(__dirname,'..');
 function serve(){return new Promise(r=>{const s=http.createServer((q,a)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){a.writeHead(404);a.end();return}a.setHeader('Content-Type',/\.html$/.test(f)?'text/html; charset=utf-8':/\.js$/.test(f)?'text/javascript':'application/octet-stream');a.end(d)})});s.listen(0,'127.0.0.1',()=>r(s))})}
 (async()=>{const srv=await serve();const url=`http://127.0.0.1:${srv.address().port}/index.html`;
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>{window.__bot={pre:1}});await p.goto(url);await p.waitForFunction(()=>typeof start==='function',null,{timeout:60000});await p.waitForTimeout(800);
- const R=await p.evaluate(()=>{try{localStorage.clear()}catch(e){}document.getElementById('title').hidden=true;start();
+ const R=await p.evaluate(()=>{try{localStorage.clear()}catch(e){}document.getElementById('title').hidden=true;__lifeStart();
   const fail=[],out=[];const T=(n,g,w)=>{out.push(n+" = "+g);if(w!=null&&g!==w)fail.push(`${n}: got ${g} want ${w}`)};
   const TONES=["Ân cần","Lạnh lùng","Nóng nảy","Điềm tĩnh","Nhiều chuyện","Kín đáo","Kiêu ngạo","Khiêm nhường"];
   const P=TONE_POOL;for(const k of ["askLead","askOk","askNo"]){if(!P[k]){fail.push("missing pool "+k);continue}}

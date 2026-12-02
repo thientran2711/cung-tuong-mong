@@ -2,7 +2,7 @@
    person pop-up options, Nội vụ phủ shop) and answers every dialog. Counts DEAD ENDS (khắc left, no usable card, no talk, no walk),
    shared-door double use (one act done twice in one day through its two doors), happenings fired per kind, page errors.
    usage: node dev/test/act-dedupe-bot.js <url> [lives=4] [weeks=8]  → JSON summary + "FAIL n" */
-const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const [,,URL,NL,NW]=process.argv;const LIVES=+NL||4,WEEKS=+NW||8;
+const {chromium}=require('./lib/boot-life').pw(require('./lib/dlgs-off').pw('tap'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const [,,URL,NL,NW]=process.argv;const LIVES=+NL||4,WEEKS=+NW||8;
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1000,height:755},serviceWorkers:'block'});
  await ctx.addInitScript(()=>{window.__bot={pre:1}});
  const p=await ctx.newPage();p.setDefaultTimeout(0);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
@@ -10,7 +10,7 @@ const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line di
  const out=[];
  for(let life=0;life<LIVES;life++){
   await p.evaluate(()=>{try{localStorage.clear()}catch(e){}const kl=document.getElementById('kload');if(kl)kl.remove();document.getElementById('title').hidden=true;SLOT=3;
-   for(let i=0;i<60;i++){try{nlNew()}catch(e){}start();if(!(typeof isSrv==='function'&&isSrv())&&!S.out)break}document.querySelectorAll('.kroul').forEach(e=>e.remove());
+   for(let i=0;i<60;i++){try{nlNew()}catch(e){}__lifeStart();if(!(typeof isSrv==='function'&&isSrv())&&!S.out)break}document.querySelectorAll('.kroul').forEach(e=>e.remove());
    window.save=()=>{};/* fast like dev/measure/inpage4.js: no drawing, dialogs still go through Q; the map HTML is still built once per buổi */
    popNum=()=>{};curtain=()=>{};fx=()=>{};renderHUD=()=>{};renderStage=()=>{};renderPanel=()=>{};render=function(){if(!S)return;if(Q.length&&document.getElementById('modal').hidden)showModal()};window.__B={dead:[],dbl:[],hap:{},acts:0,walks:0,talks:0,shop:0,steps:0,buoi:0,cards:{}};
    const q=s=>document.querySelector(s);
