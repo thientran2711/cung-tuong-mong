@@ -33,7 +33,7 @@ const SRC0=k=>k==='td_cong'?`(TDS.busy=false,tdPlay("cong","self"))`:k==='hoa'?`
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:VW,height:VH}});await require('./lib/veil').guard(p);const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>{window.__ct=null;/* owner OD 21/11 ~00:50Z «guiding words stay» (canon overwrite of «no text in play»): the stitch board (Công) keeps its ONE kit guiding line (kg82Guide) + the «Mẫu» tag; any other word still fails */const GUIDE=/^(Mẫu|Chạm cuộn chỉ cùng sắc dải sáng|Chạm khung ngay!|Chạm khung khi kim chúc xuống)$/;const okT=t=>/^[^\p{L}]*$/u.test(t)||GUIDE.test(t);
   for(const f of['fillText','strokeText']){const o=CanvasRenderingContext2D.prototype[f];CanvasRenderingContext2D.prototype[f]=function(t){if(window.__ct&&!okT(String(t).trim()))window.__ct.add(String(t).trim());return o.apply(this,arguments)}}});
- await p.goto(URL,{waitUntil:'domcontentloaded'});await SA.install(p);await SA.noLoad(p);await p.waitForTimeout(2500);
+ await p.goto(URL,{waitUntil:'domcontentloaded'});await SA.install(p);await SA.liftCovers(p);await p.waitForTimeout(2500);
  const kinds0=await p.evaluate(()=>Object.keys(KG82_CRAFT).map(k=>[k,KG82_CRAFT[k].e,crOn(k),KG82_KIND[k].e]));
  const want=(opt('kinds')||'').split(',').filter(Boolean);
  for(const [k,e,on,cur] of kinds0)if(!on)console.log(`not built: ${k} (craft engine ${e} not registered; still on ${cur})`);
