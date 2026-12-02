@@ -1317,3 +1317,4 @@ W8 coop thin-g re-land + N14 coop part H (MAIN SPLIT 01:55Z) | review/coop-thin-
 - (02/12 03:38Z) CLAIM E2: RV-E2-69 session_01DgYSWmKVkAF4bKGjzy7LXA DONE (PASS 5e0e04ac) / ARCHIVED.
 - (02/12 03:41Z) CLAIM E2: E2-SN-INTERMED-2 (strict «keep who is asked», RV-E2-77 FAIL fix) | review/e2-event-short-names-3 from fa3eda5d | session_01DgYSWocRnkrMmjXUFbMbmP (sonnet, Foreman E2 root-c6) | RUNNING. RV-E2-77 session_01DgYSWoh8optCgNnxcmaRF2 DONE (FAIL)/ARCHIVED.
 - (02/12 ~04:00Z) CLAIM B: K-END-FIT (E2 request: XL figure frames whose info column scrolls) | review/kit-end-fit | B-KIT-PK-3 session_01N1tNP6PVw1pKpFAWDY7sRP (keeper 18 OK) | RUNNING
+- (02/12 04:28Z) CLAIM E2: RV-E2-74 session_01DgYSWqCCoiMBzb94Xvo3MD DONE (PASS d15564cd) / ARCHIVED.
