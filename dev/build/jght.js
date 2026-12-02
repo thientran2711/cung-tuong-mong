@@ -35,14 +35,14 @@ function htMe(){return htPick()==="me"}
 function vNm(v){try{return `${rkName(v)} ${v.name}`}catch(e){return v.name}}
 /* the news + log line (law 3 named result; law 6: the NPC leaves as a real person, dieMk «left», never a death) */
 function htNews(h){try{Q.push({t:"Tin trong cung",kind:"news",h:`<p class="past">${typeof when==="function"?when():""}</p><p>${h}</p>`})}catch(e){}try{log(h)}catch(e){}}
-function htAct(quiet){const R=htEnd();if(!R)return;const k=htPick(),fitMe=(R.htFit||[]).includes("me")&&!(R.htNo||[]).includes("me");
+function htGoAct(quiet){const R=htEnd();if(!R)return;const k=htPick(),fitMe=(R.htFit||[]).includes("me")&&!(R.htNo||[]).includes("me");
  if(k==="me"||k==null)return;
  if(k==="alone"){const h=`Thái thượng hoàng không ở lại kinh thành, cũng không đưa ai theo: ngài một mình rời cung, đi du ngoạn thiên hạ.${fitMe?" Ngươi đứng trong hàng tiễn đưa; ngài không ngoảnh lại.":""}`;return quiet?log(h):htNews(h)}
  const v=byK(k);if(!v)return;v.alive=false;v.htLeft=1;try{dieMk(v,"left")}catch(e){}
  const mom=htMom()===v;const h=`Thái thượng hoàng không ở lại kinh thành. Ngài nắm tay ${vNm(v)}${mom?", mẹ của tân đế,":""} rời cung, cùng nàng du ngoạn thiên hạ.${fitMe?` Ngài chọn ${v.name}, không chọn ngươi.`:(R.htNo||[]).includes("me")?" Ngươi đã xin ở lại, ngài đưa nàng đi thay.":""}`;
  return quiet?log(h):htNews(h)}
 /* she refuses (stays / biệt cung): he picks again among the others, or alone by the same roll (law 1: the same rule for every woman) */
-function htRefuse(){const R=htEnd();if(!R||R.htP!=="me")return;R.htNo=(R.htNo||[]).concat("me");R.htP=undefined;htAct(true)}
+function htRefuse(){const R=htEnd();if(!R||R.htP!=="me")return;R.htNo=(R.htNo||[]).concat("me");R.htP=undefined;htGoAct(true)}
 function htOpt(){const ti=htTitle();return {n:"Cùng người du ngoạn thiên hạ",fx:{},x:`thành: rời cung cùng Thái thượng hoàng, đi khắp thiên hạ đến cuối đời (${ti}) · kèm: ${typeof bietHeirMine==="function"&&bietHeirMine()?"bỏ ngôi Hoàng thái hậu và mọi việc triều chính":"bỏ tước Thái phi và mọi chỗ đứng trong hậu cung mới"} · kết thúc kiếp này`/* RV-E2-80: Mất names what she really gives up (Thái phi when her son is not the heir) */,
  go:()=>{setTimeout(()=>{try{if(!S||S.dead||!S.reAsk||!htEnd())return;htClose()}catch(e){console.error("ht close",e)}},0)}}}
 function htClose(){const R=htEnd();S.reAsk=null;if(R)R.done=1;const b=htRoad(),ti=htTitle(),line=b&&GE_HT[b]?GE_HT[b][1]:"";
@@ -51,6 +51,6 @@ function htClose(){const R=htEnd();S.reAsk=null;if(R)R.done=1;const b=htRoad(),t
  try{const g=store.get("ctm-ght")||{};const gk=b||"_";g[gk]=(g[gk]||0)+1;store.set("ctm-ght",g)}catch(e){}
  return over(`Theo Hoàng thượng · ${ti}`,t,`Cùng Thái thượng hoàng du ngoạn: ${ti}`,true)}
 /* hook: at the reign end, before the reign-end card / flow (jnotefix empDieSeq): he decides once; an NPC / alone pick is told now */
-(function(){const e0=window.empDieSeq;if(typeof e0!=="function")return;window.empDieSeq=function(ev){try{const R=htEnd();if(R&&!R.ht){R.ht=1;htAct(false)}}catch(e){console.error("htAct",e)}return e0.apply(this,arguments)}})();
-window.htOk=htOk;window.htMe=htMe;window.htPick=htPick;window.htOpt=htOpt;window.htClose=htClose;window.htRefuse=htRefuse;window.htAct=htAct;window.htTitle=htTitle;window.HT_ART=HT_ART;
+(function(){const e0=window.empDieSeq;if(typeof e0!=="function")return;window.empDieSeq=function(ev){try{const R=htEnd();if(R&&!R.ht){R.ht=1;htGoAct(false)}}catch(e){console.error("htGoAct",e)}return e0.apply(this,arguments)}})();
+window.htOk=htOk;window.htMe=htMe;window.htPick=htPick;window.htOpt=htOpt;window.htClose=htClose;window.htRefuse=htRefuse;window.htGoAct=htGoAct;window.htTitle=htTitle;window.HT_ART=HT_ART;
 })();

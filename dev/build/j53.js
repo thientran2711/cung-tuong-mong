@@ -143,7 +143,7 @@ function ktReveal(k,why){if(k.dilK||!k.dil)return"";k.dilK=1;const D=ktD(k);retu
 function ktRun(e,ch){const E=KTE[e];if(!E||!S)return;S.kt53t=S.turn;const L=ktList(E).filter(([k])=>k.hp>=35);const res=[];
  const npcPrep={},npcSkip={};
  for(const [k,v] of L){if(!v)continue;if(npcPrep[v.id]==null)npcPrep[v.id]=ktLive(v)&&(v.bac||0)>=KT.prepC&&roll(ktPT(v)[2]*100)?(ap(v,{bac:-KT.prepC}),1):0;
-  if(ktPEx(ktEdge(k,E,npcPrep[v.id]))<20&&ktPPoor(ktEdge(k,E,npcPrep[v.id]))>40&&!hasT(v,"Kiêu ngạo")&&roll(30))npcSkip[k.name]=1}
+  if(ktPEx(ktEdge(k,E,npcPrep[v.id]))<20&&ktPPoor(ktEdge(k,E,npcPrep[v.id]))>40&&!hasT(v,"Kiêu ngạo")&&roll(BAL.odb.j53.rlKtRun))npcSkip[k.name]=1}
  for(const [k,v] of L){const prep=v?npcPrep[v.id]:ch===1;const skip=v?npcSkip[k.name]:ch===2;
   if(skip){res.push({k,v,r:"skip",s:-99});continue}const d=ktEdge(k,E,prep);let s=d+R(41)-20;
   /* ODDS CAP: the noise draw keeps its result inside the one cap (capRes) */const ex=capRes(s>=KT.exc,ktPEx(d)),po=!ex&&capRes(s<=KT.poor,ktPPoor(d));if(ex)s=Math.max(s,KT.exc);else if(po)s=Math.min(s,KT.poor);else s=cl(s,KT.poor+1,KT.exc-1);res.push({k,v,s,r:ex?"ex":po?"poor":"ok"})}
@@ -201,7 +201,7 @@ function ktBtns(k){if(!k.alive)return[];ktSync(k);const B=[],t2=whyTime(2),t1=wh
  return B}
 function ktAct(a,name,t){const k=S&&S.kids.find(x=>x.name===name&&x.alive);if(!k||S.dead||Q.length)return;ktSync(k);const b=rsnap();let title="Việc học của con",ok="sure";
  if(a==="tv"||a==="td"){if(!can(BAL.kidTeach.k)||k.age<BAL.kidTeach.age||S.suc<BAL.kidTeach.suc||k[a==="tv"?"mtv":"mtd"]===ktSea())return;spend(BAL.kidTeach.k);apply({suc:-BAL.kidTeach.suc});const g=ktTeach(k,S,a);title=a==="tv"?"Dạy chữ":"Dạy lễ nghi";
-  log(`Tự tay ${a==="tv"?"dạy":"dạy lễ nghi cho"} ${k.name}${a==="tv"?" học chữ":""}: ${a==="tv"?"Văn":"Đức"} con +${ktG(g)}. ${roll(25)?(()=>{const r=ktReveal(k,"Dạy con, ngươi thấy");if(r)try{kitKnow({key:"kid:"+k.name,text:r.replace(/<[^>]+>/g,"")})}catch(e){}return r})():""}`)}
+  log(`Tự tay ${a==="tv"?"dạy":"dạy lễ nghi cho"} ${k.name}${a==="tv"?" học chữ":""}: ${a==="tv"?"Văn":"Đức"} con +${ktG(g)}. ${roll(BAL.odb.j53.rlKtAct)?(()=>{const r=ktReveal(k,"Dạy con, ngươi thấy");if(r)try{kitKnow({key:"kid:"+k.name,text:r.replace(/<[^>]+>/g,"")})}catch(e){}return r})():""}`)}
  else if(a==="tut"){t=+t;if(k.age<6||!can(BAL.btn.kidTut.k)||(t&&S.bac<KT.fee[t]*2)||(k.tut===t&&(t<3||!k.fav)))return;if(t)spend(BAL.btn.kidTut.k);k.tut=t;k.fav=0;title=t?`Mời ${TUT[t]}`:"Cho con học chung";
   log(t?`Mời ${TUTD[t]} dạy ${k.name}: học phí Bạc ${KT.fee[t]} mỗi tháng, trả cùng bổng lộc.`:`${k.name} về học lớp chung của Thượng thư phòng, không tốn học phí.`)}
  else if(a==="fav"){if(k.age<6||!can(BAL.btn.kidFav.k)||S.out||(k.tut===3&&k.fav))return;const fo=od(KT.favO+S.sung/2);/* the odds on the card, read before the spend and the Sủng cost (shown-odds r2-rv) */spend(BAL.btn.kidFav.k);apply({sung:BAL.eff.j53.sungFav});title="Xin Hoàng thượng cử Đại học sĩ";

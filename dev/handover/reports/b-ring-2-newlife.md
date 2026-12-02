@@ -1,0 +1,21 @@
+# B-RING-2 job 2 — ONE shared new-life pass (test-only), review/test-newlife-pass
+(Foreman B 02/12 07:24Z; report kept in its own file so it does not collide with reports/b-ring-1.md on review/kit-ring-all, which is under review.)
+PRIORITY #1 CHECK: B-FRAME-1 11ac69b5 (tut-replay post-pass on review/kit-frame-ratio-2) | LIVE 1dfa1331 dev/test/lib/roulette.js passNewLifePopups | claims none.
+KIT CHECK: test-only, no UI.
+
+## Finding
+REAL callers of lib/roulette passNewLifePopups on LIVE = 2 (tut-replay.js, ton-exact-scan.js); dlgs-guard-scan.js only names it in a regex (not 4).
+
+## Change
+- dev/test/lib/roulette.js passNewLifePopups = THE ONE shared new-life pass: taps #modal primary (o.pri, + «Vào cung», «Nhận») or ✕, KIT 81 .kmend, side-line dialogue scenes, and NEW the opening's stage talk / choice hand / result card outside #modal (.kscn / .khand / .kmov buttons). Then (o.opening 'end', default) ends the 3 playable tú-nữ days the B-FRAME-1 / ui-tour way (S.selx2 days off + done, o.buoi=3 buổi passed, queue emptied, #modal hidden, scene layers removed, render). o.opening 'play' keeps the opening. Returns {taps, opening:'none'|'ended'|'kept', idle}.
+- dev/test/tut-replay.js: uses the shared pass (its own B-FRAME-1 post-step folded into the helper).
+
+## A/B on LIVE 1dfa1331 (old = LIVE dev/test, new = this branch; Fold 755x1000 + iPad 1180x820)
+| test | old Fold | old iPad | new Fold | new iPad |
+|---|---|---|---|---|
+| tut-replay N=5 (reaches the replay checks?) | 0/5 «no replay button» (NO) | 0/5 (NO) | 5/5 PASS (YES) | 5/5 PASS (YES) |
+| ton-exact-scan N=8 (cards checked) | 819 cards, PAY 0 FREE 0 (YES) | 823 (YES) | 818, PAY 0 FREE 0 (YES) | 1184 (YES) |
+ton-exact reaches its checks either way (it plays endTurn × N after the pass); with the new pass the opening days are ended first, so its cards are the life's own, not the selection's.
+
+## Family (law 11) — NOT in this job: 105 test files carry their OWN new-life pass copy («Nhận thân phận» lists), to be moved onto the shared helper by a separate seat after B-RV-12 passes this helper (Foreman B 07:25Z). Not measured one by one (too costly here); most likely to miss their checks: those that start a NEW life and then expect an idle kiếp (tutorial.js, flip-newlife.js, firstcard/replay.js, ftut/tour.js, life-preload.js, save-death-rebirth.js, robot-rt.js, button-crawl.js, modal-open-buoi.js, sangbuoi-held.js, playstop-dayq.js, dayq-noturn.js); coop-* boot through the lobby and need their own check.
+Files: button-crawl.js cn-force.js coop-ask-srvprobe.js coop-b1.js coop-b2b5.js coop-ban-cung.js coop-bot-x.js coop-bot.js coop-chat.js coop-cold-faction.js coop-contest-thitam.js coop-cyc.js coop-cyhold.js coop-dbg-hostdeath.js coop-dbg.js coop-e2e-tr.js coop-e2e.js coop-emo-seat.js coop-ending-screens.js coop-errand.js coop-gift-reload.js coop-giftkind-scan.js coop-guest-maid.js coop-guest-men.js coop-guest-names.js coop-hang-e.js coop-haohuu.js coop-hauthay.js coop-lag.js coop-ledger.js coop-looks-act.js coop-looks.js coop-lost-scan-traced.js coop-lost-scan.js coop-night.js coop-one-world-play.js coop-p2.js coop-pets.js coop-play.js coop-pool-face.js coop-r2.js coop-rebirth-end.js coop-rejoin-stats.js coop-rev2.js coop-room-faces.js coop-sleep.js coop-steal.js coop-thin-b-r1.js coop-thin-b.js coop-timer-lag.js coop-timer.js coop-toil-look.js coop-ton-row.js d19-gift.js dayq-noturn.js emoseal-nonplay-scan.js fig-retry.js firstcard/replay.js flip-newlife.js ftut/tour.js home-chapters/coop-seats.js ht-seeks.js idcard-bar-overlap.js kc-lore/route-td.js kc-roads/accept-scan.js kc-roads/coop-together.js kc-roads/direct.js kc-roads/route.js kit-hint-all.js kit-hint-kem.js lib/firstrun-probe.js lib/playperf.js lib/witwait.js life-preload.js look-dedupe.js m-fix-1.js modal-open-buoi.js ob-ngoaicung/chest-tap.js ob-ngoaicung/intro-video.js ob-oan-enc.js ob-oan.js oldroom-r1.js or20-j68q-coop.js outside/coop-home.js outside/coop-kcco-ui.js outside/coop-kcco.js outside/route.js playstop-dayq.js robot-rt.js sangbuoi-held.js save-death-rebirth.js save-fail-warn.js save-unseen-lists.js scene-end-scan.js self-word/coop-seats.js show-why-coop.js story-voice/coop-seats.js temper-perception.js tmk-warn-witcard.js tutorial.js word-clear-face-scan.js word-clear-hidecost.js word-clear-sgres.js word-clear-wit.js 
