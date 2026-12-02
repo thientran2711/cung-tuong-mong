@@ -107,10 +107,18 @@ function kvMark(){var r=document.documentElement,p=kvPages();r.classList.toggle(
   lock();d.addEventListener("fullscreenchange",lock);f.addEventListener("load",function(){try{f.contentWindow.focus()}catch(e){}if(window.__kbootHostDrop)window.__kbootHostDrop()})}
  /* F-PERF-COLD: on a FIRST visit no service worker controls this page yet, so the canvas iframe used to download the ~8 MB index.html a
     second time. The host registers the one worker first (sw.js, same call as swreg.js) and mounts the frame once it controls the page: the
-    worker answers the frame from this page's own HTTP-cached copy (sw hostCopy). Already controlled (every later visit) = at once; no worker
-    support, a refused registration or a slow install (SWWAIT ms) = the old way, straight from the network. */
+    worker answers the frame from this page's own HTTP-cached copy (sw hostCopy).
+    F-PERF-COLD-2: the wait follows the worker's real progress, never a fixed timer: a first install stores ONLY index.html before it takes
+    control (the rest of the shell fills behind, sw.tpl.js fillPre), so control comes ~as soon as the page is parsed. The frame mounts at once when
+    there is nothing to wait for: already controlled, no worker support, not http(s), a worker that already exists but does not control this
+    page (hard reload, updates: swreg.js does those), a refused registration, an install that FAILED (state "redundant", e.g. a file the shell
+    lists cannot be fetched) or a worker that activated without claiming. An install still running (a stalled line) is waited for at most as
+    long as this page's own download took (= what the frame's own download would cost instead), 1 s at least, SWWAIT at most. */
  var SWWAIT=8000;
+ function swCap(){try{var n=performance.getEntriesByType("navigation")[0],t=n?n.responseEnd-n.requestStart:0;return Math.min(SWWAIT,Math.max(1000,t||0))}catch(e){return SWWAIT}}
  function swFirst(cb){var done=false,fin=function(){if(!done){done=true;cb()}},S=navigator.serviceWorker;
-  try{if(!S||S.controller||!/^https:$|^http:$/.test(location.protocol))return fin();S.addEventListener("controllerchange",fin);
-   S.register("sw.js",{updateViaCache:"none"}).catch(fin);setTimeout(fin,SWWAIT)}catch(e){fin()}}
+  try{if(!S||S.controller||!/^https:$|^http:$/.test(location.protocol))return fin();S.addEventListener("controllerchange",fin);setTimeout(fin,swCap());
+   var watch=function(w){if(!w)return fin();var st=function(){if(w.state==="redundant"||w.state==="activated")fin()};w.addEventListener("statechange",st);st()};
+   S.getRegistration().then(function(r){if(r&&r.active)return fin();
+    return S.register("sw.js",{updateViaCache:"none"}).then(function(r){watch(r.installing||r.waiting)})}).catch(fin)}catch(e){fin()}}
  d.addEventListener("DOMContentLoaded",function(){var x=d.getElementById("krotx");if(x)x.remove();swFirst(go)})})();

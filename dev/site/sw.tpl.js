@@ -36,8 +36,19 @@ async function hostCopy(mode){try{for(const c of await self.clients.matchAll({ty
   const r=await fetch(new Request(v.href,{cache:mode,credentials:'same-origin'})).catch(()=>null);
   if(r&&r.ok&&/text\/html/.test(r.headers.get('content-type')||''))return r}}catch(x){}return null}
 let HOSTI=0;  /* when this worker's install stored the shell index.html (a first visit's frame takes that copy, below) */
-self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(SHELL);const h=await hostCopy('no-cache');if(h)await c.put('index.html',h);
- await c.addAll(PRE.filter(u=>!(h&&u==='index.html')).map(u=>new Request(u,{cache:'reload'})));HOSTI=Date.now();await self.skipWaiting()})())});
+/* F-PERF-COLD-2: a FIRST install (no worker before this one) stores only index.html before it takes control: the host page (rot.js swFirst)
+   waits for that control to mount the game frame, and the rest of the shell (assets.json, audio + picture-CDN JSON, ~10 MB) used to make that
+   wait 1–1.6 s longer even on a fast line — and an install that failed on one of those files (CDN unreachable) left the host waiting the full cap.
+   fillPre() fetches the rest right after activation, kept alive by the page's own fetches (e.waitUntil), and once per worker start fills
+   whatever is still missing (a worker stopped half way). A file the game asks for while it is being filled waits for that one download (FILL),
+   never a second one. An UPDATE install (a worker already active) still fills the whole shell before it takes over (offline stays whole). */
+let FIRSTI=0,FILLP=null,filled=false;const FILL=new Map();
+function fillPre(){if(FILLP)return FILLP;filled=true;FILLP=caches.open(SHELL).then(c=>Promise.all(PRE.filter(u=>u!=='index.html').map(async u=>{const k=new URL(u,location.href).href;
+  if(FILL.has(k))return FILL.get(k);if(await c.match(k))return;const f=fetch(new Request(k,{cache:'reload'})).then(r=>r.ok?c.put(k,r):null).catch(()=>{}).then(()=>{FILL.delete(k)});FILL.set(k,f);return f})))
+  .catch(()=>{}).then(()=>{FILLP=null});return FILLP}
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(SHELL);const first=!self.registration.active;const h=await hostCopy('no-cache');if(h)await c.put('index.html',h);
+ if(first){if(!h)await c.add(new Request('index.html',{cache:'reload'}));FIRSTI=1}
+ else await c.addAll(PRE.filter(u=>!(h&&u==='index.html')).map(u=>new Request(u,{cache:'reload'})));HOSTI=Date.now();await self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
  const ks=await caches.keys();const olds=ks.filter(k=>k.startsWith('ctm-shell-')&&k!==SHELL);
  /* entry-blank-r3: before the old shells go, note which picture keys this build replaced (old manifest vs new): the ONLY keys pruning
@@ -50,6 +61,8 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
  /* old shells go; legacy 'ctm-<timestamp>' caches stay until jload.js has moved their matching files into ASSETS */
  await Promise.all(olds.map(k=>caches.delete(k)));
  MAN=null;await self.clients.claim()})());
+ /* not inside waitUntil: the page's fetches wait while this worker is still activating */
+ if(FIRSTI){FIRSTI=0;setTimeout(fillPre,0)}
  setTimeout(prune,PRUNE_WAIT)});
 /* entry-blank-r3 (owner 18/11 ~18:25Z "khi vào game nó cứ màn hình trống"): pruning used to walk EVERY key of ASSETS (cache.keys()) — on
    activation AND on the first fetch of every worker start (Android stops idle workers, so: every time she opened the game), and again on every
@@ -118,7 +131,9 @@ async function doc(e,q,u,c){
    try{return give(await Promise.race([net,slow]))}catch(err){return give((await old)||Response.error())}}
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;const u=new URL(q.url);const cdn=!!IMG&&q.url.startsWith(IMG);if(!cdn&&u.origin!==location.origin)return;
  const p=relPath(u);if(p===null)return;
- if(!pruned&&!pruneT&&p!==''&&p!=='index.html'&&q.mode!=='navigate'){pruneT=1;setTimeout(prune,PRUNE_WAIT)}  /* a PRUNE list left by a stopped worker: once per worker start, later */
+ if(!pruned&&!pruneT&&p!==''&&p!=='index.html'&&q.mode!=='navigate'){pruneT=1;setTimeout(prune,PRUNE_WAIT)}
+ /* F-PERF-COLD-2: the shell fill (first install, or what a stopped worker left missing) lives as long as the page keeps fetching */
+ if(q.mode!=='navigate'){if(!filled)fillPre();if(FILLP)e.waitUntil(FILLP)}  /* a PRUNE list left by a stopped worker: once per worker start, later */
  if(q.headers.get('x-ctm-load')||u.searchParams.has('ctmload'))return;  /* jload.js fills the cache itself */
  /* the design-canvas iframe (rot.js, ?krot=1) is the same ~5 MB index.html the host page was just served: answer it with that very response
     (one download instead of two, always the same build as its host); only within 30 s and once, else the normal network-first path below.
@@ -135,7 +150,7 @@ self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;c
      EVERY open — on a slow line (or when the browser's own HTTP cache was emptied: no 304) they took the line before any picture of the first screen.
      They are precached in this build's shell at install, so the shell copy answers at once and the network copy refreshes it in the background,
      20 s later (one open behind at most). Same-origin JSON (assets.json, audio) stays network first. */
-  if(cdn){e.respondWith(caches.open(SHELL).then(c=>c.match(jk)).then(hit=>{if(!hit)return net().catch(()=>anyCopy(jk));
+  if(cdn){e.respondWith(caches.open(SHELL).then(c=>FILL.has(jk)?FILL.get(jk).then(()=>c.match(jk)):c.match(jk)).then(hit=>{if(!hit)return net().catch(()=>anyCopy(jk));
     e.waitUntil(new Promise(ok=>setTimeout(ok,20000)).then(()=>net()).catch(()=>{}));return hit}));return}
   e.respondWith(net().catch(()=>anyCopy(jk)));return}
  e.respondWith((async()=>{const m=await man(),h=m.get(p);
