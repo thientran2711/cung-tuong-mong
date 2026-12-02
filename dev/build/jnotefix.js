@@ -119,7 +119,7 @@ if(typeof PEND==="object")PEND.reAsk=function(){const A=S&&S.reAsk,R=S&&S.re&&S.
  const hk=R.hk?(typeof reTx==="function"?reTx(`Di chiếu truyền ngôi cho ${R.hk}.`):`Ngôi báu truyền cho ${R.hk}.`):"";
  return {who,art:typeof htMe==="function"&&htMe()&&window.HT_ART?HT_ART:"img/ev-quoc-tang.webp",t:`<p>${reEndPre()}</p>${hk?`<p>${hk}</p>`:""}<p>Hậu cung của tiên triều chờ chiếu định phận.</p>`,
   o:[{n:"Theo lục cung chờ chiếu",fx:{},x:bietHeirMine()?"tiếp: con ngươi lên ngôi, ngươi thành Hoàng thái hậu":empFateX(1),go:()=>{try{if(typeof htRefuse==="function")htRefuse()}catch(e){console.error("htRefuse",e)}goOn()}/* E2-N22-THEO-HT-2: she stays → he picks again among the others (or leaves alone) */}]
-   .concat(bietOk()?[bietOpt({},{own:()=>!!S.reAsk&&!!(S.re&&S.re.end)&&!S.re.end.done,done:()=>{S.reAsk=null;try{S.re.end.done=1}catch(e){}},pre:reEndPre,fate:"Dời ra biệt cung khi đổi triều",place:"Bắc uyển",live:S.re&&S.re.end&&S.re.end.k==="abd"?"Thái thượng hoàng":"cựu hoàng"/* RV-E2-68: deposed / overthrown, he is alive too — no incense «cho tiên đế» */})]:[])
+   .concat(bietOk()?[bietOpt({},{own:()=>!!S.reAsk&&!!(S.re&&S.re.end)&&!S.re.end.done,done:()=>{try{if(typeof htRefuse==="function")htRefuse()}catch(e){console.error("htRefuse",e)}/* RV-E2-80: biệt cung is a refusal too → he picks again */S.reAsk=null;try{S.re.end.done=1}catch(e){}},pre:reEndPre,fate:"Dời ra biệt cung khi đổi triều",place:"Bắc uyển",live:S.re&&S.re.end&&S.re.end.k==="abd"?"Thái thượng hoàng":"cựu hoàng"/* RV-E2-68: deposed / overthrown, he is alive too — no incense «cho tiên đế» */})]:[])
    .concat(typeof htMe==="function"&&htMe()?[htOpt()]:[])/* N22 (5) jght: «Cùng người du ngoạn thiên hạ» when HE picks her at an abdication end */}};
-window.reEndPre=reEndPre;window.bietHeirMine=bietHeirMine;
+window.reEndPre=reEndPre;window.bietHeirMine=bietHeirMine;window.empHeir=empHeir;
 })();

@@ -14,7 +14,7 @@ const HB=()=>BAL.ge&&BAL.ge.ht;
 const HT_ART="img/act-duong-xa.webp",HT_N="Cùng người du ngoạn";
 function htEnd(){const R=S&&S.re&&S.re.end;return R&&!R.done&&R.k==="abd"?R:null}
 /* the new Emperor's mother: S when it is her (j51 kvOrder: v null = hers), an NPC, or undefined */
-function htMom(){try{const h=S.heir&&S.heir.k&&S.heir.k.alive?S.heir:null;if(!h)return undefined;return h.v&&h.v!==S?h.v:S}catch(e){return undefined}}
+function htMom(){try{const h=typeof empHeir==="function"?empHeir():(S.heir&&S.heir.k&&S.heir.k.alive?S.heir:null);if(!h)return undefined;return h.v&&h.v!==S?h.v:S}catch(e){return undefined}}/* RV-E2-80: the ONE heir pick (jnotefix empHeir, S.heir then kvOrder đích first), never a second copy */
 function htRoad(){try{const b=(S.ge&&S.ge.b)||(S.st&&S.st.f14&&S.st.f14.rd);if(b&&GE_HT[b])return b;const o=S.origin&&S.origin.k;return Object.keys(GE_HT).find(x=>x.split("_")[0]===o)||null}catch(e){return null}}
 function htTitle(){const b=htRoad();return b&&GE_HT[b]?GE_HT[b][0]:HT_N}
 /* the Emperor's own gate: old or ill (the same for every woman) */
@@ -43,7 +43,7 @@ function htAct(quiet){const R=htEnd();if(!R)return;const k=htPick(),fitMe=(R.htF
  return quiet?log(h):htNews(h)}
 /* she refuses (stays / biệt cung): he picks again among the others, or alone by the same roll (law 1: the same rule for every woman) */
 function htRefuse(){const R=htEnd();if(!R||R.htP!=="me")return;R.htNo=(R.htNo||[]).concat("me");R.htP=undefined;htAct(true)}
-function htOpt(){const ti=htTitle();return {n:"Cùng người du ngoạn thiên hạ",fx:{},x:`thành: rời cung cùng Thái thượng hoàng, đi khắp thiên hạ đến cuối đời (${ti}) · kèm: bỏ ngôi Hoàng thái hậu và mọi việc triều chính · kết thúc kiếp này`,
+function htOpt(){const ti=htTitle();return {n:"Cùng người du ngoạn thiên hạ",fx:{},x:`thành: rời cung cùng Thái thượng hoàng, đi khắp thiên hạ đến cuối đời (${ti}) · kèm: ${typeof bietHeirMine==="function"&&bietHeirMine()?"bỏ ngôi Hoàng thái hậu và mọi việc triều chính":"bỏ tước Thái phi và mọi chỗ đứng trong hậu cung mới"} · kết thúc kiếp này`/* RV-E2-80: Mất names what she really gives up (Thái phi when her son is not the heir) */,
  go:()=>{setTimeout(()=>{try{if(!S||S.dead||!S.reAsk||!htEnd())return;htClose()}catch(e){console.error("ht close",e)}},0)}}}
 function htClose(){const R=htEnd();S.reAsk=null;if(R)R.done=1;const b=htRoad(),ti=htTitle(),line=b&&GE_HT[b]?GE_HT[b][1]:"";
  const pre=typeof reEndPre==="function"?reEndPre():"";
