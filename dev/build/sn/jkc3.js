@@ -16,5 +16,5 @@ SNADD({
 "Thề giữ lòng với nhà":"Thề giữ lòng",
 "Trâm bạc của mẫu thân":"Trâm bạc mẫu thân",
 "Trả thư, không dính vào":"Trả thư",
-"Đọc trước rồi mới chuyển":"Đọc trước khi chuyển"
+"Đọc trước rồi mới chuyển":"Chuyển sau khi đọc"
 });
