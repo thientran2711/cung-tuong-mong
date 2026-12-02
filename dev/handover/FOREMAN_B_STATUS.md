@@ -1447,3 +1447,4 @@ FOR MAIN 195: road-dialogue ready for the BIG rv — every main-road chapter wit
 - (02/12 ~03:40Z) B-RV-11 REVIEW 6: ui-tour-hands-2 02df34ef (test-only) = ★ PASS → LAND READY review/ui-tour-hands-2-rv11 02df34ef (FF of LIVE b11f392e).
 
 ★ READY TO PUSH 02df34ef review/ui-tour-hands-2-rv11 = ui-tour-hands-2 (B-RV-11 REVIEW 6): FF of LIVE b11f392e ✓, 0 removed files ✓, test-only (dev/test/ui-tour-states/sections.js, 2 lines), no built files, no CHANGE lines, no quickcheck needed. Push as-is.
+- (02/12 ~03:10Z) B-ACT-2COL-1: ★ RV READY review/kit-act-2col 7248ee63 (LIVE b11f392e) → B-RV-11. Keeper 15 OK (A+B) + keeper 17 OK (C Nợ ân overflow), QC B-QC-2 PASS (64dccffb on ba9c62c8), restack test-only. act-cols + board-leak scans FAIL 0 Fold/iPad on 7248ee63. Tour PDF CDN img/_review/kit-act-2col/. ctx ~19 %.

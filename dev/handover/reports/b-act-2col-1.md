@@ -83,3 +83,5 @@ Commits on LIVE 7b45d484: A e6081bd5 kitActCols · B e35a3c20 stage board leak �
 - Scans on 0bf2044f: act-cols PASS Fold 7 / iPad 9 lists; stage-board-leak PASS 51 views each, W 0.
 - UI tour (review/ui-tour-hands sections own-inv-viec + own-q72, Fold + iPad, LIVE 918e1419 vs branch): CDN img/_review/kit-act-2col/tour-act2col-before-after.pdf (16 pp). Nợ ân: cmp-noan-ipad.jpg, cmp-noanline.png.
 - Next: QC B-QC-2 full x5 on 64dccffb (~02:45Z) → RV READY → B-RV-11 session_01N1tNP5p9Evyvqrm1WWy26Q.
+
+- 02/12 ~03:10Z: restacked on LIVE b11f392e → 7248ee63 (test-helper conflict only, took LIVE). QC B-QC-2 PASS. Scans on 7248ee63: act-cols Fold 7 / iPad 12 FAIL 0; board-leak Fold 51 / iPad 52 FAIL 0. ★ RV READY → B-RV-11.
