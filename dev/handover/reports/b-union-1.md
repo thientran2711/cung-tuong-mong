@@ -102,3 +102,21 @@ tasks = longTasks200 per run (all runs are day lives), max = longTaskMaxMs; ceil
 | (B) minus act-art | 88,63,95 | 51,40,66 | 3861,3921,4359 | 4957,5319,5468 | 606/606 | FAIL day 88,95; buổi 8100 |
 | (B) minus frame-ratio | 60,88,73 | 49,74,58 | 6906,6019,8917 | 6938,5317,4566 | 600/530 | FAIL day 88,73; max 6906 |
 Reading so far: act-art and frame-ratio are NOT the cost (removing either leaves new ≈ (B)). LIVE also breaks the longTaskMax 5000 ceiling in 4 of 4 runs (5006–6938) → longTaskMax is box noise, not a union fault. The day-life count is the real gap: (B) median ~70–89 vs LIVE ~59.
+
+### Perf bisect step 3 (same method: quickcheck.js perf, 3 new + 3 LIVE 3046dde8 interleaved, alone; tasks = day-life longTasks200 per run, ceiling 72)
+| build (union (B) 8275e429 minus …) | new tasks | live tasks (same run) | new max ms | verdict |
+|---|---|---|---|---|
+| ring-all (whole unit incl. jhcring) | 76,104,84 | 51,65,66 | 5458,6455,3794 | FAIL day |
+| jhcring only | 70,100,62 | 48,51,58 | 4274,5290,6358 | FAIL day 100 |
+| LIVE vs LIVE (noise control) | 36,49,49 | 46,56,56 | 10734,4752,4375 | PASS |
+| raw-id + spk-face + K-EF-TAG + newlife-leak-2 + KIT-MG-BACK | 51,41,43 | 53,57,65 | 3658,3731,3902 | PASS |
+| every unit (≈ LIVE + jhcring) | 53,53,60 | 54,70,55 | 3751,3982,3954 | PASS |
+| newlife-leak-2 only | 98,72,72 | 74,46,59 | 4940,6474,5369 | FAIL day 98; tab 693/500 |
+| raw-id + spk-face + K-EF-TAG + KIT-MG-BACK | 52,52,44 | 63,42,55 | 5066,5128,3302 | day OK; max 5066 (LIVE 5928 same run) |
+| KIT-MG-BACK only | 65,61,45 | 52,64,48 | 4904,4290,4757 | PASS |
+| spk-face only | 60,67,49 | 47,59,38 | 7321,4252,4258 | PASS (max 7321 one run; LIVE 7036 same run) |
+CULPRIT (two units, each about half; removing EITHER brings (B) to PASS; together ≈ +20 day-life long tasks):
+1. KIT-MG-BACK (KIT 32.10b) dev/build/jk4.js:1196 — CSS `body:has(#ov:not([hidden])) #kdaytc{…}`: a `:has()` on body re-matches on every DOM change in the page (style invalidation over the whole tree); + jk4.js:1186 kitDialogOpen() `ov.getClientRects()` (a layout read in a function called from MutationObserver syncs, jk4.js:1059/1133).
+2. K-SPK-FACE-2 dev/build/jkstage.js:99-139 kstgSpkFace() — caps() (jkstage.js:114) calls getComputedStyle(f).display per faces row on every stage paint (forced style recalc; with the body:has rule above each recalc is the full-page match → the two multiply).
+Hint for the authors (not done here, worker order = report): replace the body:has rule by a class toggled where #ov opens/closes (kitOvSync already watches #ov), and in caps() test the class/hidden state instead of getComputedStyle.
+NOT the cost: act-art, frame-ratio, ring-all, jhcring guard, newlife-leak-2, raw-id/K-EF-TAG (not tested alone; inside the PASS groups). longTaskMax 5000 fails on LIVE too in most runs (box noise).
