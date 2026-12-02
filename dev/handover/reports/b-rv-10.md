@@ -91,3 +91,17 @@ Merge on LIVE 918e1419 = local review/kit-flip-move-rv10 3a98f436 (assemble.py l
 Not judged (env): q72 card pictures read «Đang thỉnh tranh…» in the UI-tour lib (act-*.webp come from the CDN, blocked there); the small person face in the q72 story box is empty for the same reason; person figure small at the left = B-FRAME-1 (frame layout).
 ### VERDICT: FAIL (1) → keeper B-KIT-ROWS-16 (r7); everything else ★ PASS-ready
 1. Law 3 «Tốn / Được / Mất + odds before the tap»: a rolled Việc nhờ card («Nhận lời», Có cơ / Vững) loses its Bại row in ~1/3 of lives on the new hand path (4/12 backs; hand .kb has no kr-bai), so the player is not told what failure costs. Root-cause where the «hỏng» piece is lost after kitHint (long Thành clause + item piece? face compaction copied to the back?), fix the family (every hand built through the new hidden-open pass + every back copy), add a row to kit-hand-hidden (or kit-tier-rows): every rolled card's BACK has Thành + Bại (or Bại «không mất gì»), q72 real offers × 6 seeds Fold + iPad. On r7 I re-run that row + kit-flip-move + kit-flip-fit + kit-hand-hidden only.
+
+## REVIEW 7 — kit-q-raw 39bc6b45 (B-KIT-D-3 job D = my REVIEW 2 FYI, LIVE raw-x Q family; keeper 15 OK; B-QC-2 qc PASS on f6163f0e)
+KIT CHECK: inside j63 kaRows only (kaZero signed + unsigned zero → Ghi chú «… không đổi»; rolled card whose only failure moved 0 → Bại «không mất gì» neutral); no new part, no CSS.
+| check | result |
+|---|---|
+| kit-q-raw Fold + iPad (on 39bc6b45 built + on my LIVE 7b45d484 merge) | ALL PASS ×2 (unit, modal, pageerror 0) |
+| kit-tier-rows ×3 · kit-hint-winloss ×2 | ALL PASS · ALL PASS 979/979 + 803/803 |
+| kit-ton-zero 37/0 · kit-ton-row 18 · door-row-hint 7233 rows bad 0 · kit-kem-row · kit-hint-road 1179/0 · one-core-guard | PASS |
+| kit-hint-all census | ALL PASS, options 968, HIDDEN 0 |
+| kit-std-scan | X08 1 (fold tab:court «Dạo này» row without its «!») — SAME on LIVE 918e1419 built locally (the committed LIVE build has the «!» and passes) → local-build artefact, not this unit |
+| my raw-x dump (the REVIEW 2 FYI cards) Fold + iPad | «Bại không mất gì» + «Ghi chú Hoàng hậu thiện cảm không đổi»; kèm 0 no longer in Bại (= fixed) |
+LOOK (Fold lifted card): Mất «không mất gì» neutral, Ghi chú row, no «thiện cảm 0», no cut text.
+LIVE moved to 7b45d484 (F-PNUM also edits j63, auto-merged clean): merge = **review/kit-q-raw-rv10 ba9c62c8** (rebuilt; kit-q-raw / tier-rows / winloss re-run PASS on it).
+### VERDICT: ★ PASS → LB-1: LAND READY review/kit-q-raw-rv10 ba9c62c8
