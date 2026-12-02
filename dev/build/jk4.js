@@ -1193,12 +1193,13 @@ window.kitDialogOpen=kitDialogOpen;
   /* 32.10b (KIT-MG-BACK, law 11): the day-title card #kdaytc (z 12000, takes the tap) stands over the day-change book / reward layer by design, but
      NEVER over a mini-game frame (#ov: every kg82 kind + the j5 lesson panel) — while #ov is open it is parked the same way (not drawn, no tap; its
      own timer still ends it). CSS :has() = no frame gap: the frame's ✕ «Quay lại» is reachable from the first frame on. */
-  "body:has(#ov:not([hidden])) #kdaytc{visibility:hidden!important;pointer-events:none!important;transition:none!important}";document.head.appendChild(css);
+  "body.kov-on #kdaytc{visibility:hidden!important;pointer-events:none!important;transition:none!important}";/* K-UNION-PERF (B-UNION-2 bisect: union day-life +~20 long tasks): was body:has(#ov:not([hidden])) — a page-wide :has() re-matched on every style recalc; now ONE body class kov-on, set in the MutationObserver callback itself (before paint = still no frame gap), from the #ov hidden attribute only (no layout read) */document.head.appendChild(css);
  const sync=()=>{pend=0;const d=kitDialogOpen();if(d===on)return;on=d;document.body.classList.toggle("kdlg-on",d);const t=document.getElementById("rtoast");
   if(d){if(typeof kitCatchOff==="function")kitCatchOff();return}
   if(t&&t.classList.contains("on")&&!t.hidden){clearTimeout(window.__rtT);window.__rtT=setTimeout(()=>t.classList.remove("on"),7000);
    if(typeof kitCatchOn==="function")kitCatchOn(t,()=>{t.classList.remove("on");clearTimeout(window.__rtT)})}};
- const kick=()=>{if(!pend)pend=requestAnimationFrame(sync)};
+ const ovSync=()=>{const ov=document.getElementById("ov"),v=!!ov&&!ov.hidden;if(document.body.classList.contains("kov-on")!==v)document.body.classList.toggle("kov-on",v)};
+ const kick=()=>{ovSync();if(!pend)pend=requestAnimationFrame(sync)};
  const go=()=>{new MutationObserver(kick).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden","class"]});kick()};
  if(document.body)go();else document.addEventListener("DOMContentLoaded",go)})();
 /* the result card's own catcher never turns on under an open dialog */
