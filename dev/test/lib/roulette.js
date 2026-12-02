@@ -85,4 +85,8 @@ async function passNewLifePopups(page,opt){
     await page.waitForTimeout(700);
   }
 }
-module.exports={passNewLifePopups,dismissRoulette,autoDismissRoulette,closeResult,clearMoments};
+/* takeTrays: a reward tray on screen («Mâm thưởng … · Chạm để mở») is ALIVE, not stuck: tap it open + «Nhận» (clearMoments) until none is left
+   (a closed game may post its own tray a moment later) → how many rounds it took (0 = none was up). Gates that judge «nothing on screen / Sang buổi
+   greyed» call it first (next-dead, q-softlock; B-KIT-PK-2 job 6 family, B-RV-10 1/10) */
+async function takeTrays(page){let n=0;for(let i=0;i<6;i++){if(!(await page.locator('.kmov:not(.km-out)').count()))break;n++;await clearMoments(page);await page.waitForTimeout(800)}return n}
+module.exports={passNewLifePopups,dismissRoulette,autoDismissRoulette,closeResult,clearMoments,takeTrays};

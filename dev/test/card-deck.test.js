@@ -1,7 +1,7 @@
 /* CARD DECK phase 1 (N15, review/e-n15-phuc; jcard.js): starter deck, season draw, card bậc on her act (shown == rolled path odA),
    THỦ on an NPC act against her, spend rules (Một lần gone / Thường trực back), HỘ MỆNH poison + death sentence, NPC deck (law 1),
    Ân tình from the nợ ân ledger, old save (no S.cd) loads. usage: node dev/test/card-deck.test.js [dev/index.html] (exit 1 on a fail) */
-const {chromium}=require('./lib/dlgs-off').pw('off');const path=require('path');
+const {chromium}=require('./lib/boot-life').pw(require('./lib/dlgs-off').pw('off'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;const path=require('path');
 const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.html'));
 /* STATIC SCAN (law 11, RV-E2-8 items 2 + 3): every site that rolls an act outside runAct must run inside the card spend scope, and every
    poison road must reach a HỘ MỆNH hook. Fails on a NEW «ACTX=actCtx(» site that is not in this table. */
@@ -16,7 +16,7 @@ const fs=require('fs');const BD=path.join(__dirname,'../build');const SRC=f=>fs.
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cdOf==='function');
  const R=await p.evaluate(()=>{const out=[];const ok=(c,m)=>out.push([!!c,m]);
   let seed=7;Math.random=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-  SLOT=2;document.getElementById('title').hidden=true;for(const o of ["tt"].concat(ORIGINS.map(o=>o.k))){window.__forceOrigin=o;start();if(!isSrvRoad()&&!(typeof isKc==="function"&&isKc()))break}window.__forceOrigin=null/* r3: a consort life (a servant start has no deck) */;Q.length=0;
+  SLOT=2;document.getElementById('title').hidden=true;for(const o of ["tt"].concat(ORIGINS.map(o=>o.k))){window.__forceOrigin=o;__lifeStart();if(!isSrvRoad()&&!(typeof isKc==="function"&&isKc()))break}window.__forceOrigin=null/* r3: a consort life (a servant start has no deck) */;Q.length=0;
   /* LIVE odds carry a small random jitter: read each pair with the same RNG seed so only the card differs */
   const od=(a,b,k)=>{const s0=seed;const r=actOdds(a,b,k);seed=s0;return r};
   if(isSrvRoad()){ok(cdOf(S)===null,"servant road: no deck");return out}
