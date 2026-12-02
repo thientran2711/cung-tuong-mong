@@ -52,3 +52,9 @@ Takeover prompt must copy: ROLLOVER = CONTEXT line, LINEAGE line, 3 rollover lin
 ## seat b (B-QC-4b session_01N1tNP33oRzMguFBN7njvm3, depth 5, START_CTX ~0 %, 1M window; roll at ~40 %, ceiling 60 %)
 PRIORITY #1 CHECK: reports/b-qc-4.md HANDOVER + FOREMAN_B_STATUS | LIVE c9f2eca8 | review/kit-flip-move-r11 3d65e30c exists, no «QC READY» yet | claims B-QC-4.
 STATE: rules read (START_CORE 18 laws, START_WORKER, b-qc-4 handover). Waiting for «QC READY» in queue order: r11 -> end-fit r4 bddef65f -> KPPB r5 27b02792.
+## seat b: K-END-FIT r4 review/kit-end-fit-2 d5192fed (= eb66975f + LIVE b59d1b4b, FF of b59d1b4b; LIVE has since moved to 90fafe4f; built-only diff = CTM_BI) -> VERDICT QC PASS
+- quickcheck.sh: CORE GATES PASS (18 hooks, one-core-guard, rules-one-source, kit-conform; gates kept /home/user/wt/qc-keep/d5192fed-gates/), open 2679 ms, old save ok. Perf median-3 flagged only the day-life ceiling (81 > 72); perf 5+5 interleaved iPad CPU x4 (new/LIVE b59d1b4b) = QUICKCHECK PASS: render 307/289, tab 461/476, buoi 2341/2678, tasks>200 44/51; per-run tasks new [68,68,44,41,38], worst new <= 5443.
+- end-fit-scan (REPORT_ONLY): Fold 62 frames scroll 0 shrunk 0; iPad 17 frames scroll 0 shrunk 0 on 2 of 3 runs; 1 iPad run showed scroll 1 (frame not captured). LIVE iPad control: scroll 1 (SRV:night2 choice, kpmain 130/127) shrunk 3. Fold LIVE control on the earlier sha eb66975f/c9f2eca8: shrunk 3, iPad scroll 2 shrunk 4.
+- n22-endcard-fit Fold 48/48 PASS, iPad 48/48 PASS.
+- Earlier sha eb66975f (LIVE c9f2eca8) also checked: core gates PASS; perf run A tasks 79/48 (day ceiling failed new 91/81/79/84/93, LIVE 83), run B tasks 67/68 (both columns over ceiling) -> box noise; end-fit-scan Fold 18 + iPad 17 frames scroll 0 shrunk 0 (LIVE shrunk 3/4).
+- frame-ratio-scan Fold (eb66975f): 18 frames FAIL 0; iPad not finished (job stopped when sha changed; not re-run on d5192fed).
