@@ -7,7 +7,7 @@
    3) law 1 / 6a: q6visitCold needs a consort SHE sent to lãnh cung; q6hhAccused needs a real wrong (a biased ruling / skimmed accounts)
       and the ruling «Xử cho A thắng» really writes that proof; law 5: the same roll is lower at a higher rung.
    usage: node dev/test/or20-j68q.js <url> [months]   (exit 1 on any FAIL) */
-const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const [,,URL,MON]=process.argv;const MONTHS=+MON||26;
+const {chromium}=require('./lib/boot-life').pw(require('./lib/dlgs-off').pw('off'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const [,,URL,MON]=process.argv;const MONTHS=+MON||26;
 (async()=>{const b=await chromium.launch();const errs=[];const ok=[];const chk=(n,c,x)=>{ok.push([n,!!c]);console.log((c?'PASS ':'FAIL ')+n+(c?'':' '+JSON.stringify(x).slice(0,900)))};
  const ctx=await b.newContext({viewport:{width:755,height:1000},serviceWorkers:'block'});
  await ctx.addInitScript(()=>{let s=2011;Math.random=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}});
@@ -15,7 +15,7 @@ const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: 
  await p.goto(URL,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof e68Make==='function'&&typeof q6life==='function',null,{timeout:0});await p.waitForTimeout(1200);
  await p.evaluate(()=>{try{localStorage.clear()}catch(e){}const t=document.getElementById('title');if(t)t.hidden=true;
   const m0=e68Make;e68Make=function(s){const d=m0.apply(this,arguments);if(d&&window.__F)window.__F.push([s.id,q6life(),S.rank]);return d};
-  window.__setup=(kind)=>{quiet=true;window.__forceOrigin=kind==='srv'?'cnv':'tt';start();quiet=false;Q.length=0;
+  window.__setup=(kind)=>{quiet=true;window.__forceOrigin=kind==='srv'?'cnv':'tt';__lifeStart();quiet=false;Q.length=0;
    if(kind==='cold'){S.rank=5;(S.staff||[]).forEach(x=>x.loyal=Math.max(x.loyal||0,BAL.loy.trust+10));cold("Bị vu thông dâm");S.coldRank=5;const v=liveRivals(false)[0];if(v)S.framedBy=v.id;const w=liveRivals(false)[1];if(w){w.out=true}}
    if(kind==='hh'){for(const v of rivals)v.queen=false;S.rank=BAL.voice.hq}
    if(kind==='pal'){S.rank=1}};

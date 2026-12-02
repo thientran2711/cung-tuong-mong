@@ -10,7 +10,7 @@
    --save-data: navigator.connection.saveData=true (no background set: the strictest path, like cellular / Data-saver).
    usage: node dev/test/lazy-offline.js [--devices fold,iphone14] [--lives 2] [--weeks 2] [--root <built dir>] [--save-data] [--offline] [--ios-app]
    exit 1 when step 1 has a broken picture that is not also missing on the CDN (404), or step 2(a) has a file not served offline. */
-const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const fs=require('fs'),path=require('path');const D=require('./lib/device');
+const {chromium}=require('./lib/boot-life').pw(require('./lib/dlgs-off').pw('off'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const fs=require('fs'),path=require('path');const D=require('./lib/device');
 const A=process.argv.slice(2);const opt=(k,d)=>{const i=A.indexOf('--'+k);return i<0?d:(A[i+1]===undefined||A[i+1].startsWith('--')?true:A[i+1])};
 const DEVS=String(opt('devices','fold,iphone14')).split(','),LIVES=+opt('lives',2),WEEKS=+opt('weeks',2);
 const ROOT=path.resolve(opt('root',path.join(__dirname,'../..')));const SAVE=A.includes('--save-data'),OFF=A.includes('--offline');const IOSAPP=A.includes('--ios-app');/* iPad/iPhone opened as the Home-Screen app (how she plays): no Safari «chọn nơi chơi» notice */
@@ -22,7 +22,7 @@ const titleUp=()=>{const f=document.getElementById('krotf'),w=f&&f.contentWindow
 /* the bot (same moves as dev/measure/firsthour.js); returns visited places */
 async function play(game,weeks,fresh){return game.evaluate(async([weeks,fresh])=>{const out={buoi:0,tuan:0,places:[],bad:[]};const sl=t=>new Promise(r=>setTimeout(r,t));
  const scan=()=>{for(const i of document.images)if(i.complete&&i.currentSrc&&i.naturalWidth===0&&!out.bad.includes(i.currentSrc))out.bad.push(i.currentSrc)};
- try{if(fresh){SLOT=3;document.getElementById('title').hidden=true;for(let i=0;i<20;i++){try{nlNew()}catch(e){}start();if(S.origin.k!=='cnv')break}Q.length=0;render()}
+ try{if(fresh){SLOT=3;document.getElementById('title').hidden=true;for(let i=0;i<20;i++){try{nlNew()}catch(e){}__lifeStart();if(S.origin.k!=='cnv')break}Q.length=0;render()}
   const e0=endTurn;endTurn=function(){out.tuan++;return e0.apply(this,arguments)};
   const drain=async()=>{for(let j=0;j<12&&Q.length&&!S.dead;j++){const m=Q[0];try{if(m.opts&&m.opts.length){chooseM((L=>L.length?L[Math.floor(Math.random()*L.length)]:0)(m.opts.map((c,i)=>c.off?-1:i).filter(i=>i>=0)))}else closeModal()}catch(e){Q.shift();try{showModal()}catch(e){}}await sl(100);scan()}
    for(const x of [...document.querySelectorAll('#ov,#modal')].filter(x=>!x.hidden)){const bt=[...x.querySelectorAll('button')].find(b=>b.offsetParent&&!b.disabled);if(bt){bt.click();await sl(100)}}};
