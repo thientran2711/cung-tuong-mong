@@ -1333,3 +1333,4 @@ KIT-MG-BACK + kaEfTag | review/kit-mg-back | session_01N1tNP5rxtkgsDik5Sjo8m8 (B
 RE-CLAIM | KIT-MG-BACK + kaEfTag | review/kit-mg-back | session_01N1tNP2R17mfq91XxVmqBd5 (B-KIT-D-5, successor of session_01N1tNP5rxtkgsDik5Sjo8m8) | RUNNING | 2026-12-02T07:10Z
 RE-CLAIM | B kit keeper (card r9, KPPB, K-LOST-TAP, K-FIG-FLIP) | review/kit-flip-move-r8 | session_01N1tNP2qsLfs9f9dudVFtp6 (B-KIT-ROWS-20, successor of session_01N1tNP4R6Nz84zdXTcupSTS) | RUNNING | 2026-12-02T07:22Z
 - (02/12 07:29Z) CLAIM E2: RV-E2-78 session_01DgYSWoVb22WFu5jStMQkTC DONE (PASS d688836d) / ARCHIVED.
+F-PERF-COLD-2 | review/f-perf-cold-r2 | session_01UV1SziB7sD8GVVmVUToNcr | RUNNING | 02/12 07:58Z (FOREMAN F c6)
