@@ -186,3 +186,16 @@ B-FRAME-1's review/kit-frame-ratio-2 37e62471 already reads a % cap against its 
 | n22-endcard-fit Fold | 48/48 | 48/48 |
 | iPad XL cards body | 118 (×0.30) | 393+ (class; probe on my interim build 42/42 ×1.00) |
 LOOK: Fold death max + nhi-thanh max, class-only vs fill side by side: fill = figure fills the column (56.17, no short figure floating), class-only left empty space under her → fill kept (B-FRAME-1's rule).
+### K-END-FIT result (02/12 ~08:40Z, others' gates)
+★ KEEPER OK B-KIT-ROWS-19 on review/kit-end-fit-2 5408d1b6 (condition (c) met) · B-QC-2 QC PASS (on LIVE 0f13127a, 18 hooks, perf ≈ LIVE, end-fit-scan 0/0) → RV READY B-RV-12 (Foreman B c2). Gates on 5408d1b6 (mine): n22-endcard-fit Fold 48/48 + iPad 48/48; iPad A/B ×5 flaky prefix LIVE+E2 FAIL 5/5 (2-4 cards each, different cards = random life text) vs branch PASS 5/5; end-fit-scan LIVE shrunk 7 → 0 (scroll 0 both); kit-std-scan PASS = LIVE; timed-choice-fit = LIVE (FAIL 2 on 390x844 both); fullbody-frames-scan FAIL 33 → 29 (rest pre-existing). Picture out: Fold 25/42, iPad 6/42. Shots CDN img/_review/kit-end-fit/pk4-death-max-before-after.webp + pk4-lanh-cung-max-before-after.webp. Lands AFTER frame-ratio-2. After RV PASS: «FOR FOREMAN E2: K-END-FIT KIT READY <sha>» in FOREMAN_B_STATUS.
+### JOB 2 KIT-MG-BACK → handed to B-KIT-D-5 (Foreman B c2 08:00Z ruling)
+Roots found (LIVE fd1d6205, test harness): mg-back check 1 = the first-run download screen #kload (z9600, fresh localStorage) and then the day title card #kdaytc (z12000) over the game ✕ on the first callers; check 6 = S.__mkAt (jmoodknow re-stamp after jfeel clears it, mkNow unchanged); mghelp-back Fold FAIL 1 = S.hall (jnhv memo per kpmStamp, made on read); jtd «refs 1/0» = a visitor leaving (all S→rival refs at boot sit in S.visit). My test-only fix review/kit-mg-back-pk4 e102b558 (lib/s-ambient.js one ambient list + liftCovers + static scan LIVE FAIL 4 → PASS; mg-back REFS skip ambient; check-1 text names the screen; mg-back Fold 12/12 + iPad 12/12 on LIVE build). D-5 folded it as ONE list into review/kit-mg-back 1e730c39 (with its own 32.10b game fix).
+### JOB 3 K-PDLG-PIC (B-RV-11 FYI «Lời dặn iPad big picture while text scrolls», law 10) → review/kit-pdlg-pic f67d6dba (LIVE 0f13127a)
+PRIORITY #1 CHECK: only the RV-11 FYI; review/*tut* none; only jtut builds .kpdlg.
+KIT CHECK: reuses kitPersonDlg / kitPersonDlgFit (§32.2b), .kdpban slot, 56.32b text-first ladder.
+Fix: jpdlg kitPersonDlgPic at the end of kitPersonDlgFit, every .kpdlg: text .kpdt scrolls with the picture → .kpdpicmin (--kpdpmin 84 px, the floor of its own clamp) → still → .kpdnopic (out); re-measured each fit. KIT §32.2d. New scan dev/test/ui-tour-states/pdlg-pic-scan.js.
+| pdlg-pic-scan (tour «tut», every coach card) | LIVE 0f13127a | f67d6dba |
+|---|---|---|
+| Fold picture over cut text | 3/14 | 0/14 |
+| iPad | 4/8 | 0/8 |
+Regression: kit-std-scan PASS · tutorial.js «tour did not start» Fold = LIVE 0f13127a (harness, webdriver) · one card longer than the dialog keeps scrolling with the picture out. LOOK CDN img/_review/kit-pdlg-pic/pk4-muctieu-fold-ipad-before-after.webp. Keeper 20 OK asked.
