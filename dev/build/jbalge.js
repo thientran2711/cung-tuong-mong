@@ -31,6 +31,10 @@ BAL.ge={
     whose only gentle closure is missing (pt_su) or can be locked by a lost chapter (pt_tang / ch_benh) OFFERS the close: «Sống tiếp» (D4 rec) or
     «Khép kiếp này tại đây» (alive closure, its own epilogue). ids = <branch>_<n>, n = 1..4 in GE_CAT order. */
  exitEnd:["pt_su_1","pt_tang_1","ch_benh_1"],/* bd_soi / bd_hen: no giữ phận · ân ending survives their lost chapter (the lose road keeps an alive uy closure) — flagged, not filled here */
+ /* N22 (5) «theo Hoàng thượng» (jght.js; owner 01/12 ~21:05Z, MAIN 220 21:15Z): at an ABDICATION end (jreignend k «abd») the Emperor may leave the palace
+    with the mother of the new Emperor when she is rank ≥ rank (Quý phi), Sủng ≥ sung, ≥ yrs years at court, and he is old (≥ BAL.re.abd.age) or ill.
+    Her: one more road on the reign-end card. An NPC (law 1): the same rule; he takes her when she fits and the player does not hold more Sủng. */
+ ht:{on:true,rank:5,sung:60,yrs:3},
  exitFork:[2,3],       /* leave-palace (owner OD 24/11 ~06:05Z): Ngã rẽ 1 «rời cung» (2) / «theo người» (3) = she leaves the palace → the life closes (jleave «Về sau»), whatever the summit */
  title:{tier:8,carry:"prev"},   /* D5; tier 8 = the top kit plate until K-GE-2 (2-tone Thiên mệnh plate) ships */
  pt:30,                /* leaderboard points of a grand ending (Bảng Thiên mệnh) */
