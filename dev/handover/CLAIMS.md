@@ -1330,3 +1330,4 @@ RE-CLAIM | act-art-all | review/kit-act-art-all | session_01N1tNP5z4Hsr3mWbs7gPy
 F-QC3 qc f-n22-omen-rv2 | review/f-n22-omen-rv2 | session_01UV1SzhF2jvehxFHTxLhM8A | RUNNING | 02/12 06:40Z (FOREMAN F c6)
 - (02/12 06:56Z) CLAIM E2: RV-E2-79 (review/e2-n22-closures-2 7818ab66) session_01DgYSWoBrBLVdQhAMPbxD9t + RV-E2-80 (review/e2-n22-theo-ht-2 c1e7b34a) session_01DgYSWpcJrxSqQuXykSwGYv (opus, Foreman E2 root-c6) | RUNNING. E2-N22-CLOSURES-2 session_01DgYSWofrusY6SSGwycGt14 DONE/ARCHIVED.
 KIT-MG-BACK + kaEfTag | review/kit-mg-back | session_01N1tNP5rxtkgsDik5Sjo8m8 (B-KIT-D-4) | RUNNING | 2026-12-02T07:05Z
+RE-CLAIM | KIT-MG-BACK + kaEfTag | review/kit-mg-back | session_01N1tNP2R17mfq91XxVmqBd5 (B-KIT-D-5, successor of session_01N1tNP5rxtkgsDik5Sjo8m8) | RUNNING | 2026-12-02T07:10Z
