@@ -113,3 +113,22 @@ Gate check (probe vp4/vp6, Fold 755x1000 one-page view + iPad 1180x820; placed c
 | unplaced cnv (both sizes) | hidden always | — |
 FAIL (law 3, F c5's own condition «FAIL it if it … does nothing»): on the Dư đồ tab k3Home() does not bring the room page back (map tab keeps the panel), so the no-way plaque there is a dead button. Fix: show the no-way plaque only where k3Home really changes the screen — exclude the map tab (same as the consort-at-home rule), or make k3Home leave the map tab; add Fold «placed-away + Dư đồ tab → plaque hidden or tap shows the stage» to psync-header.
 UI-tour (touched frame = top bar plaque) deferred to the PASS round. Context of this seat ≈ 36 % (rollover 44 %).
+
+## RE-REVIEW r3 12/02 — review/f-psync-2 e15d8968 — PASS → review/f-psync-2-rv 38b95ec6 (FF of LIVE fd1d6205)
+Order F c6. Merge of e15d8968 onto LIVE fd1d6205 (built-only conflict index.html/sw.js, rebuilt); diff vs LIVE = jk3, jplrule, CHANGE.txt, psync-header.js (+ built files) — the F-PSYNC core is already on LIVE.
+psync-header.js on the merge: ALL PASS, 25 ok (incl. Fold placed-away + Dư đồ).
+Whole group (law 11), probe vp7: every tab of #tabs (act, go, court, rv, men, staff, rel, fac, kid, kvo, kin, hon, qt, inv, art, story, q72, log) × lives, Fold 755x1000 + iPad 1180x820, rule «plaque shown ⇒ tap visibly changes the screen» and «no-way label has no khắc cost»: **0 violations**.
+| Life | Fold | iPad |
+|---|---|---|
+| placed cung nữ away (nvp, no way home) | room page: hidden · Dư đồ: hidden · every other tab: shown «Về phòng» → tap brings the place page back | hidden everywhere |
+| lãnh cung (S.out) | hidden everywhere | hidden everywhere |
+| kc home road (iPad run was a real kc life, isKc) | — (Fold run did not land in kc: not counted) | hidden everywhere, homeNoWay true |
+| consort away (vuon) | probe shows hidden everywhere — IDENTICAL on LIVE fd1d6205 (same probe on a LIVE worktree) → probe-state artifact, not this unit | same |
+| unplaced cung nữ | hidden always (psync-header) | same |
+Other readers of homeWay (jstagehere chip / stay notice, Dư đồ home spot) drop out on null (checked in round 1, unchanged).
+UI-tour (cap.js tabs, real art): Fold 53 / iPad 56 shots, 0 page errors; consort header plaque unchanged from LIVE (Fold small room mark on tab pages, iPad «Về phòng · <palace>» plaque). Shots outside git.
+Laws 3 / 9 / 11 OK (one gate homeNoWay; kit parts only). No quickcheck re-run by me (worker: stage2 PASS); the unit is 2 small JS lines + test.
+**VERDICT: PASS — review/f-psync-2-rv 38b95ec6, FF of LIVE fd1d6205.**
+
+## HANDOVER (F-RV9 seat closes; context ≈ 40 %, rollover line 44 %)
+Done: F-PSYNC reviewed to PASS (landed on LIVE); F-PSYNC-2 r3 PASS above. Nothing open on this seat. Notes for a successor: (1) qcard-reload-scan is slow, not broken — run `index.html fold,ipadAir 1 36` with a ≥ 60 min timeout; (2) quickcheck on this box fails only on LIVE items (j52 text-hygiene, perf ceilings) — compare with LIVE before blaming a branch; (3) probes that loop start() leave the Luân hồi roulette layer on top: set NLP=null and remove .kroul before screenshots / clicks. Scratch probes (not in git): b34*, rv3probe, vp2–vp7 in the seat's scratchpad.
