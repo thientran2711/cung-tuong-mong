@@ -761,3 +761,16 @@ KIT CHECK: reuses the v3 fit pass (kszPicStep3 / kszEvLaw10 / kszEvStrip3 / kszT
   | veil-keep-top K3 control (no dialog, cold walk) | veil 1138 / 1253 ms (painted) | 1106 / 1119 ms (painted) — place veil kept |
   Running: white-veil3, white-veil2, kk83-veil-cap, screen-veil, veil-keep-top ×2, kit-std-scan, quickcheck 7+7.
 - TICKET 2 (khplate on the Thân phận card, NEWLIFE-4) queued; first read: the road buttons = jkc.js:119 / jkc2.js:114 `.opts.kcpo > button[data-kcp]`; their click handler jkc.js:130 (capture on #modal) sets S.kcPick then nlCard() → rebuilds the card (likely the scroll-to-top). Repro after the veil gates (one browser at a time).
+- (02/12 ~20:45Z) LIVE → 3046dde8: restacked (built-only conflicts, rebuilt, no source conflict) r11 = review/kit-flip-move-r11 ec31c2c2, K-PIC-LADDER = review/kit-pic-ladder 219bfe21, VEIL = review/kit-veil-keep 7aba78e5 (pushed). Told QC-4b, RV-16 (QC-5 via Foreman B).
+- VEIL-KEEP-TOP review/kit-veil-keep 7aba78e5 — gates (KIT CHECK: reuses kitScreenVeilUntil / scrvDest / the late guard §97.3; no new part):
+  | gate | LIVE | kit-veil-keep |
+  | press-keep ×5 interleaved on 3046dde8: «row text covered: DIV#kveil.kscrv» | 4/5 runs (iPad ×4, Fold earlier on 90fafe4f 2/5) | 0/5 |
+  | veil-keep-top (K1 dialog + place change · K2 real kc2Sel + srvPendPlace · K3 control walk) on 3046dde8 | K1 Fold 1101 / iPad 1110 ms FAIL · K2 Fold 1121 ms FAIL · K3 veils | ALL PASS (K1/K2 0 ms, K3 still veils 1106/1119 ms painted) |
+  | white-veil3 (place/life veil short + painted, tab no veil) | PASS | PASS ×2 |
+  | white-veil2 | PASS ×3 | PASS 2/3 (run 1 T4 iPad stillHidden 2 = ring release flake; reruns PASS ×2, nothing in T4 touches a place change) |
+  | kk83-veil-cap | — | PASS |
+  | screen-veil.js (older half-painted rule, pre WHITE-VEIL-3) | FAIL 41 steps | FAIL 42 steps (same steps: tabs / cold places by design since WHITE-VEIL-3 = obsolete rule, not this change) |
+  | kit-std-scan Fold+iPad | PASS | PASS (on 90fafe4f and 3046dde8 bases) |
+  | quickcheck 7+7 CPU×4 (on 90fafe4f base) | — | PASS: render 302/271, tab 436/449, buổi 2429/3935, tasks>200 39/38 |
+  press-keep is STILL red on BOTH builds for two OTHER pre-existing families (not the veil) → FOR FOREMAN B: (1) «row text covered: DIV#modal.modal kstg klifewait» (Fold, branch 1/5, LIVE 1/5): the life-wait cover state on #modal; (2) «idle dialog writes nothing for 2 s»: 81–86 writes on a .dlg.kpsc.khup.kpanel.kpcompact (data-ksz / data-pres / data-focus re-written in a loop = a kit fit-pass self-trigger; LIVE runs 3/5, branch 3/5 smaller counts 1–8 mostly kscrv-hide late-guard data-kld) → next kit ticket.
+- QC READY → B-QC-4b, RV READY → B-RV-17 (session_01N1tNP5xz3uvmoLYeC6KFin); Foreman E2 told.
