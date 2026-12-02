@@ -22,6 +22,7 @@ let fail=0;const ok=(c,m,x)=>{console.log((c?'ok   ':'FAIL ')+m+(x!==undefined?'
  ok(Object.values(after).every(v=>v!=='none'),'AFTER: every road has a gentle alive closure');
  ok(Object.keys(after).filter(b=>after[b]!=='firm').sort().join()==='bd_hen,bd_soi','AFTER: only bd_hen + bd_soi keep a lockable-only gentle closure (their lose road keeps an alive uy closure; flagged in the report)');
  ok((G.exitEnd||[]).every(id=>{const [b,n]=[id.replace(/_\d$/,''),+id.slice(-1)];const e=C[b]&&C[b].e[n-1];return e&&e[3]===0&&e[4]===0&&!G.exitSum.includes(e[5])}),'BAL.ge.exitEnd = giữ phận · ân stay endings only');
+ ok(ctx.GE_HT&&Object.keys(C).every(b=>ctx.GE_HT[b]&&ctx.GE_HT[b][0]),'theo Hoàng thượng: every road has its ending (GE_HT '+(ctx.GE_HT?Object.keys(ctx.GE_HT).length:0)+' / '+Object.keys(C).length+')');
  let dead=0;for(const b in C)C[b].e.forEach((e,i)=>{if((G.exitEnd||[]).includes(b+'_'+(i+1))&&(DW.test(D[b].e[i].t)||DW.test(D[b].e[i].a)))dead++});ok(dead===0,'the exitEnd epilogues speak of no death of hers',dead)}
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css'};
 (async()=>{const b=await chromium.launch();
@@ -35,7 +36,8 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'
    window.n22Close=()=>{try{document.querySelectorAll('.kmov,#kprevov,#kg82,#kpodov,.kscn,#kload,#klife,[id^="kroul"],.kroul-ov').forEach(x=>x.remove());const d=document.getElementById('dawn');if(d)d.hidden=true;const ov=document.getElementById('ov');if(ov)ov.hidden=true;try{if(window.DF&&DF.F&&!DF.play)DF.F=null}catch(e){}}catch(e){}}});
   const shot=async n=>{await p.evaluate(()=>n22Close());await p.waitForTimeout(700);await p.screenshot({path:`${OUT}/${tag}-${n}.jpg`,type:'jpeg',quality:70})};
   const tap=async name=>{await p.evaluate(()=>{n22Close();try{if(Q.length&&!S.dead)showModal()}catch(e){}});const L=p.locator('#modal .opt:visible, #modal #mclose:visible').filter({hasText:name}).first();await L.scrollIntoViewIfNeeded();await L.click();await p.waitForTimeout(500);const ck=p.locator('#modal button:visible').filter({hasText:/^\s*✓\s*$/}).first();if(await ck.count()){await ck.click();await p.waitForTimeout(600)}};
-  const opts=()=>p.evaluate(()=>{n22Close();try{if(Q.length&&!S.dead)showModal()}catch(e){}if(window.__n22dbg)console.log('DBG',JSON.stringify({hid:document.getElementById('modal').hidden,act:(()=>{const a=typeof dqActEl==='function'&&dqActEl();return a?(a.id||'')+'.'+a.className:null})(),dawn:typeof dqDawn==='function'&&dqDawn(),q0:Q[0]&&Q[0].pid,bot:window.__bot}));const m=document.getElementById('modal');return m&&!m.hidden?[...m.querySelectorAll('.opt[data-m]')].map(x=>x.innerText.replace(/\s+/g,' ').trim()).filter(Boolean):[]});
+  const opts1=()=>p.evaluate(()=>{n22Close();try{if(Q.length&&!S.dead)showModal()}catch(e){}if(window.__n22dbg)console.log('DBG',JSON.stringify({hid:document.getElementById('modal').hidden,act:(()=>{const a=typeof dqActEl==='function'&&dqActEl();return a?(a.id||'')+'.'+a.className:null})(),dawn:typeof dqDawn==='function'&&dqDawn(),q0:Q[0]&&Q[0].pid,bot:window.__bot}));const m=document.getElementById('modal');return m&&!m.hidden?[...m.querySelectorAll('.opt[data-m]')].map(x=>x.innerText.replace(/\s+/g,' ').trim()).filter(Boolean):[]});
+  const opts=async()=>{let r=[];for(let k=0;k<5;k++){r=await opts1();if(r.length)return r;await p.waitForTimeout(900)}return r};/* an end screen of the step before may still be closing: look again (bounded) */
   /* 1. BAN HOA — walk real lives through the selection until she is not kept */
   await p.evaluate(()=>{try{store.set(NL_KEY,null)}catch(e){}start()});await p.waitForFunction(()=>typeof S!=='undefined'&&S&&S.origin,null,{timeout:60000});
   const ban=await p.evaluate(()=>{window.__bot=1;let lives=0;
@@ -84,6 +86,21 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'
   await p.evaluate(()=>{S.reAsk=null;Q.length=0;try{showModal()}catch(e){}});/* the coup card was only looked at: leave nothing queued for the next step */
   r=await p.evaluate(()=>{try{closeModal()}catch(e){}n22Life();S.rank=3;S.kids=[mkKid('m',14)];S.kids[0].alive=true;S.heir={k:S.kids[0],v:null};S.reAsk=null;S.re={a:0,F:{},seen:{},her:0,end:{k:'abd',c:'',hk:S.kids[0].name,age:58,y:3,t:S.turn}};return{r:empDieSeq(''),ask:!!S.reAsk}});
   ok(r.r===false&&!r.ask,`${tag} reign end with HER son on the throne: no card, the flow runs as before`,r);
+  /* 5. THEO HOÀNG THƯỢNG (review/e2-n22-theo-ht, jght): at an abdication end, HER son on the throne, she fits BAL.ge.ht → «Cùng người du ngoạn thiên hạ» */
+  if(await p.evaluate(()=>typeof htOk==='function')){
+   const htSet=async(sung,npc)=>p.evaluate(([sung,npc])=>{try{closeModal()}catch(e){}n22Life();S.rank=5;S.sung=sung;S.year=6;S.emp.age=62;S.preg=0;S.reAsk=null;const k=mkKid('m',16);k.alive=true;
+    let v=null;if(npc){v=liveRivals(false).find(x=>x!==S&&!x.out);v.rank=5;v.sung=80;S.kids=[];S.heir={k,v}}else{S.kids=[k];S.heir={k,v:null}}
+    S.re={a:100,F:{},seen:{},her:0,end:{k:'abd',c:'',hk:k.name,age:62,y:5,t:S.turn}};const q0=Q.length;const r=empDieSeq('');showModal();render();
+    return{r,ask:!!S.reAsk,npc:v?{alive:v.alive!==false,left:!!v.htLeft,news:Q.some(m=>m.kind==='news'&&/du ngoạn/.test(m.h||''))}:null}},[sung,npc]);
+   let z=await htSet(70,false);o=await opts();
+   ok(z.r&&o.some(x=>/Theo lục cung chờ chiếu/.test(x))&&o.some(x=>/Cùng người du ngoạn thiên hạ/.test(x))&&!o.some(x=>/biệt cung/.test(x)),`${tag} abdication, her son, she fits: Theo lục cung chờ chiếu + Cùng người du ngoạn thiên hạ`,o.map(x=>x.slice(0,70)));await shot('5-ht-card');
+   await tap('Cùng người du ngoạn thiên hạ');await p.waitForTimeout(500);
+   z=await p.evaluate(()=>{const b=(S.ge&&S.ge.b)||(S.st&&S.st.f14&&S.st.f14.rd);return{dead:!!S.dead,fate:S.fate,want:GE_HT[b]?GE_HT[b][0]:Object.values(GE_HT).map(x=>x[0])}});
+   ok(z.dead&&/Cùng Thái thượng hoàng du ngoạn/.test(z.fate)&&(Array.isArray(z.want)?z.want.some(t=>z.fate.includes(t)):z.fate.includes(z.want)),`${tag} → alive close with the road's «theo Hoàng thượng» title`,z);await shot('5-ht-end');
+   z=await htSet(20,false);ok(z.r===false&&!z.ask,`${tag} abdication, her son, Sủng too low: no card, the flow runs as before`,z);
+   z=await htSet(10,true);ok(z.npc&&!z.npc.alive&&z.npc.left&&z.npc.news,`${tag} law 1: the NPC mother of the new Emperor fits → he leaves with HER (news, she leaves as a real person)`,z);
+   o=await opts();ok(!o.some(x=>/du ngoạn/.test(x)),`${tag} … and the player's own card has no «du ngoạn» road`,o.map(x=>x.slice(0,50)));
+   await p.evaluate(()=>{S.reAsk=null;Q.length=0;try{showModal()}catch(e){}});}
   /* 4. GRAND */
   const ge=async(b0,i,want)=>p.evaluate(([b0,i,want])=>{try{closeModal()}catch(e){}n22Life();Q.length=0;const E=GE_CAT[b0].e[i];
    S.ge={b:b0,st:['o','o','o','o'],pull:[0,0,0,0],lt:0,d0:S.duc,done:1,res:{ok:1,i,sh:'t',ti:E[6],n:E[0],t:S.turn,life:1}};pushDil(mkP('geR',{}),'Hồi kết nhánh');showModal();render();return want},[b0,i,want]);
