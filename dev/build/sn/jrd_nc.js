@@ -158,7 +158,7 @@ SNADD({
 "Mặc lễ phục Đại Hy, giấu khăn của mẹ trong tay áo":"Giấu khăn mẹ",
 "Mặc lễ phục, giữ dáng":"Lễ phục chỉnh tề",
 "Mặc áo cố hương, lạy theo lễ Đại Hy":"Mặc áo cố hương",
-"Mặc áo thêu hạc cả buổi lễ":"Mặc áo hạc dự lễ",
+"Mặc áo thêu hạc cả buổi lễ":"Mặc áo thêu hạc",
 "Mời ma ma chỉ dạy lễ phục Đại Hy":"Học lễ ma ma",
 "Mời ngài xem chữ ngươi đang chép":"Mời ngài xem chữ",
 "Mời người hiểu thuốc trong sứ quán cố hương":"Mời người hiểu thuốc",

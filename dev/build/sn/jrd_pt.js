@@ -136,7 +136,7 @@ SNADD({
 "Thưa: {land} sẽ buồn, nhưng sẽ còn gửi sứ":"Thưa còn gửi sứ",
 "Thưa: ông sẽ lạy, vì thần thiếp đã dạy":"Thưa ông sẽ lạy",
 "Thưa: ông sẽ quỳ theo lệ {land}, xin ngài rộng lượng":"Thưa quỳ theo lệ",
-"Thưa: Đại Hy lỗ lụa, được lòng":"Thưa Đại Hy lỗ lụa",
+"Thưa: Đại Hy lỗ lụa, được lòng":"Thưa lỗ lụa",
 "Thưa: đao này để thờ, không để chém":"Thưa đao để thờ",
 "Thưa: để đại sứ quyết":"Thưa để sứ quyết",
 "Thưa: ở {land} từng có nữ chúa":"Thưa nữ chúa",
