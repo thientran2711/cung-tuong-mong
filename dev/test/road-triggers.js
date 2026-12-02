@@ -5,14 +5,14 @@
    2) OR18 the Emperor's road (jnroade.js): after the reign struggle ends (or with no reign), S.emp.nr is one of the 3 new templates,
       its chapters play off-screen, move Biên cương / Kho lúa / the princes, never name an heir; history avoids last life's template.
    usage: NODE_PATH=$(npm root -g) node dev/test/road-triggers.js <url> */
-const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const [,,URL]=process.argv;
+const {chromium}=require('./lib/boot-life').pw(require('./lib/dlgs-off').pw('off'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const [,,URL]=process.argv;
 (async()=>{const b=await chromium.launch();const errs=[];const ok=[];const chk=(n,c,x)=>{ok.push([n,!!c]);console.log((c?'PASS ':'FAIL ')+n+(c?'':' '+JSON.stringify(x).slice(0,700)))};
  const ctx=await b.newContext({viewport:{width:755,height:1000},serviceWorkers:'block'});
  await ctx.addInitScript(()=>{let s=777;Math.random=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}});
  const p=await ctx.newPage();p.setDefaultTimeout(0);p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  await p.goto(URL,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function',null,{timeout:0});await p.waitForTimeout(1200);
  await p.evaluate(()=>{try{localStorage.clear()}catch(e){}const t=document.getElementById('title');if(t)t.hidden=true;
-  window.__life=(k,months,on)=>{BAL.arc.trig.on=on?1:0;quiet=true;try{localStorage.removeItem('ctm-arcs')}catch(e){}window.__forceOrigin=k;start();quiet=false;Q.length=0;
+  window.__life=(k,months,on)=>{BAL.arc.trig.on=on?1:0;quiet=true;try{localStorage.removeItem('ctm-arcs')}catch(e){}window.__forceOrigin=k;__lifeStart();quiet=false;Q.length=0;
    const H=[],T=[];let last=null,err=null,cards=0,txt=0;
    for(let mon=0;mon<months;mon++){if(S.dead||S.out){S.dead=false;S.out=0;S.suc=60}if((S.age||0)>40)S.age=40;
     const A=S.st.M;try{
@@ -34,7 +34,7 @@ const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: 
  chk('lives ran without script errors',R.concat(R0).every(r=>!r.err),R.concat(R0).map(r=>r.err));
  chk('OR16: some hồi open on a real reason',rs.length>=5,rs.length);
  /* each reason kind on a real cast person, state set by hand (a fresh 36-month life mostly shows grudges: they are the strongest) */
- const K=await p.evaluate(()=>{quiet=true;window.__forceOrigin='tt';start();quiet=false;Q.length=0;const v=liveRivals(false)[0];const out={};
+ const K=await p.evaluate(()=>{quiet=true;window.__forceOrigin='tt';__lifeStart();quiet=false;Q.length=0;const v=liveRivals(false)[0];const out={};
   const ks=()=>rtWhyAll(v).map(r=>r.k);out.base=ks();
   try{q72DebtAdd(q72A('rv',v.id),-2)}catch(e){out.e1=e.message}out.debt=ks().includes('debt');
   v.nr=v.nr||{};v.nr.x=0;v.nr.c='me';out.goal=ks().includes('goal');
@@ -82,7 +82,7 @@ const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: 
  chk('OR16 off: no reasons, gaps only from the timer',off.every(h=>!h.why)&&off.filter(h=>h.gap!=null).every(h=>h.gap>=offR[0]-1),off.filter(h=>h.why||h.gap!=null&&h.gap<offR[0]-1).slice(0,4));
  chk('OR16: a reason never opens a hồi in the same month as the last one',rs.every(h=>h.gap==null||h.gap>=1),rs.filter(h=>h.gap===0));
  /* ---- OR18 the Emperor's road ---- */
- const e=await p.evaluate(()=>{BAL.arc.trig.on=1;const out={};quiet=true;window.__forceOrigin='muoi';start();quiet=false;Q.length=0;
+ const e=await p.evaluate(()=>{BAL.arc.trig.on=1;const out={};quiet=true;window.__forceOrigin='muoi';__lifeStart();quiet=false;Q.length=0;
   out.tpl=Object.keys(NRM).filter(id=>NRM[id].k==='emp');out.on0=typeof nrEmpOn==='function'?nrEmpOn():null;
   if(S.trieu&&S.trieu.rg)S.trieu.rg.out=S.trieu.rg.out||'emp';out.on1=nrEmpOn();
   const T=trS();const b0=T.bien,k0=T.kho;const lines=[];const l0=log;log=function(x){lines.push(String(x));return l0.apply(this,arguments)};
@@ -104,7 +104,7 @@ const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: 
  const E3=await p.evaluate(()=>{const out={ids:{},pick:{},offer:[]};for(const r of ['em_bien','em_cai','em_ke'])for(let n=5;n<=10;n++){const L=nrAskL(r,n);out.ids[r+'_'+n]=L.map(a=>a.k).join('+')}
   for(const r of ['em_bien','em_cai','em_ke']){const ks=new Set();for(let i=0;i<30;i++){const K=nrAskPick({r,n:7},nrCh(r,7),'emp',r==='em_cai');ks.add(K.av>=0?K.hk:'stock:'+K.hk)}out.pick[r]=[...ks]}
   /* the real offer: the Emperor's road at its help chapter → a j72 nr_* quest with HIS ask (p.av ≥ 0), text in trẫm voice */
-  quiet=true;window.__forceOrigin='muoi';start();quiet=false;Q.length=0;if(S.trieu&&S.trieu.rg)S.trieu.rg.out=S.trieu.rg.out||'emp';S.sung=100;try{S.st.ch.n=Math.max(S.st.ch.n,BAL.st14.parts[1][0])}catch(x){}/* past her learning chapters (nrLearn) */
+  quiet=true;window.__forceOrigin='muoi';__lifeStart();quiet=false;Q.length=0;if(S.trieu&&S.trieu.rg)S.trieu.rg.out=S.trieu.rg.out||'emp';S.sung=100;try{S.st.ch.n=Math.max(S.st.ch.n,BAL.st14.parts[1][0])}catch(x){}/* past her learning chapters (nrLearn) */
   for(const r of ['em_bien','em_cai','em_ke']){try{const q=q72();q.ch=q.ch.filter(c=>!/^nr_/.test(c.tid));q.a=q.a.filter(c=>!/^nr_/.test(c.tid));S.emp.nr=nrNew('emp',r);const N=S.emp.nr;N.n=N.h||6;N.hs=0;N.t=S.turn;
     const e=nrMenL().find(x=>x.g==='emp');const ok=e&&nrMenAsk(e)&&nrMenOffer(e);const c=q.ch[q.ch.length-1];const X=c&&q72X(c);
     let txt='';try{const T=X&&X.T;const st=T&&T.s&&T.s[0];txt=X?[typeof T.h==='function'?T.h(X):T.h,st&&(typeof st.n==='function'?st.n(X):st.n),...(st&&st.ch||[]).slice(0,2).map(o=>typeof o.n==='function'?o.n(X):o.n)].join(' | '):''}catch(x){txt='ERR '+x.message}
