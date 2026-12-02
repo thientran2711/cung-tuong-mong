@@ -1,12 +1,12 @@
 /* VOICE BY TÍNH TÌNH, part W-B unit test (toil reactions / gestures / slips, wd remarks, staff talk, cycle, ts warn, habit).
    usage: node dev/test/voice-trait-b.js   (needs dev/index.html built by dev/build/assemble.py) */
-const {chromium}=require('playwright');const http=require('http');const fs=require('fs');const path=require('path');
+const {chromium}=require('./lib/boot-life').pw(require('playwright'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;const http=require('http');const fs=require('fs');const path=require('path');
 const ROOT=path.join(__dirname,'..');
 function serve(){return new Promise(r=>{const s=http.createServer((q,a)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){a.writeHead(404);a.end();return}a.setHeader('Content-Type',/\.html$/.test(f)?'text/html; charset=utf-8':/\.js$/.test(f)?'text/javascript; charset=utf-8':'application/octet-stream');a.end(d)})});s.listen(0,'127.0.0.1',()=>r(s))})}
 (async()=>{const srv=await serve();const url=`http://127.0.0.1:${srv.address().port}/index.html`;
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>{window.__bot={pre:1}});await p.goto(url);await p.waitForFunction(()=>typeof start==='function',null,{timeout:60000});await p.waitForTimeout(800);
- const R=await p.evaluate(()=>{try{localStorage.clear()}catch(e){}document.getElementById('title').hidden=true;start();
+ const R=await p.evaluate(()=>{try{localStorage.clear()}catch(e){}document.getElementById('title').hidden=true;__lifeStart();
   const fail=[],out=[],TONES=["Ân cần","Lạnh lùng","Nóng nảy","Điềm tĩnh","Nhiều chuyện","Kín đáo","Kiêu ngạo","Khiêm nhường"];
   const KEYS=[];for(const k of["th-scold","hh-scold"])for(const s of["moc","diem","plain","showy"])KEYS.push(`toil:${k}:${s}`);KEYS.push("toil:th-scold:vung","toil:th-praise:plain","toil:th-praise:neat","toil:hh-praise:plain","toil:hh-praise:neat",
    "toil:emp-like:fair","toil:emp-like:any","toil:emp-dislike:moc","toil:emp-dislike:diem","toil:emp-dislike:plain","toil:emp-dislike:showy","toil:rival-jealous:showy","toil:rival-jealous:any","toil:rival-tease:any","toil:rival-praise:any","toil:crowd-jealous:showy","toil:crowd-jealous:any");

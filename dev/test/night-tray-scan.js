@@ -7,7 +7,7 @@
    C  her card turned ⇒ her card is on the tray (the owner's case: tray and notice never disagree)
    D  the notice / caption name the played night ("đêm ngày 21" / "đêm mồng 5"), never a bare «đêm nay» / «tối nay»
    usage: node dev/test/night-tray-scan.js <url> [lives=6] [days=18]   (exit 0 = all pass; prints a per-check count table) */
-const {chromium}=require('playwright');const [,,URL,NL,ND]=process.argv;const LIVES=+NL||6,DAYS=+ND||18;
+const {chromium}=require('./lib/boot-life').pw(require('playwright'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;const [,,URL,NL,ND]=process.argv;const LIVES=+NL||6,DAYS=+ND||18;
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:755,height:1000},reducedMotion:'reduce',serviceWorkers:'block'});
  await ctx.addInitScript(()=>{let a=20261129;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}});
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));p.setDefaultTimeout(0);
@@ -16,7 +16,7 @@ const {chromium}=require('playwright');const [,,URL,NL,ND]=process.argv;const LI
   const C={days:0,ldOff:0,noWhy:0,dead:0,flipsAll:0,flips:0,herCyc:0,A:0,B1:0,B2:0,B3:0,C:0,D:0,herPick:0,herPickInCycTuan:0,npcCycOff:0,npcCycOn:0};const bad=[];const ent=w=>w==="me"?S:rivals.find(v=>v.id===w);
   const strip=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
   const drain=()=>{for(let n=0;n<80&&Q.length;n++){const m=Q[0];const o=m.opts||m.o;if(o&&o.length){let i=m.pid==="nfch"?o.findIndex(x=>x.n==="Thôi"):m.pid==="cyrep"?0:o.findIndex(x=>!/Cáo bệnh|Tiến cử|Thôi/.test(x.n||""));if(i<0)i=0;try{chooseM(i)}catch(e){Q.shift()}if(Q[0]===m)Q.shift()}else Q.shift();S.mg=0}};
-  for(let life=0;life<LIVES;life++){for(let i=0;i<60;i++){start();if(!isSrv()&&!(typeof isKc==="function"&&isKc()))break}Q.length=0;S.age=20;S.preg=0;S.pregUnk=0;
+  for(let life=0;life<LIVES;life++){for(let i=0;i<60;i++){__lifeStart();if(!isSrv()&&!(typeof isKc==="function"&&isKc()))break}Q.length=0;S.age=20;S.preg=0;S.pregUnk=0;
    /* she is the Emperor's favourite (as on the owner's iPad: her card often turned), so her cycle tuần is tested every month */
    const nc=nightCh;nightCh=function(q){q=q||S;const c=nc.apply(this,arguments);return q===S?(c>0?c*(life%2?50:8):0):c};
    const seen={};const chk=()=>{try{if(!S.nightWhy||seen[S.nightWhy.wk]||S.nightWhy.wk!==wk())return;seen[wk()]=1;C.flipsAll++;const d=S.nightWhy,L=ldNow();if(!ldOn())C.ldOff++;if(!d||d.wk!==wk()){C.noWhy++;return}if(!L||!(L.p>=0))return;const pe=L.days[L.p];if(!pe)return;
