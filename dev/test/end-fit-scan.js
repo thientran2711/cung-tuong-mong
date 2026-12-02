@@ -12,7 +12,7 @@
    Verdict per case: CONFORMS · MIXED (template frame, but hand-made blocks inside: .kpraw with non-kit classes, inline grid/flex/absolute
    layouts, a second picture) · CUSTOM (not a kit panel at all). Exit 1 when any case is MIXED / CUSTOM, or a float sits over the tabs.
    usage: node dev/test/kit-conform.js <url> <out.json> [WxH,...] [maxPend]   (default 755x1000; maxPend 0 = all) */
-const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const fs=require('fs');const [,,URL,OUT,SIZES,MAXP]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
+const EF=[];const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const fs=require('fs');const [,,URL,OUT,SIZES,MAXP]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
 /* kit block classes allowed inside .kpmain (KIT §9 / §51 / §46 / §49 / §52 / §58 / §70 / §72) */
 const KIT_BLOCK=/^(kfacts|kfact|kb|kpkb|kpsec|kpst|kpnote|ktiers|kchips|kchip|kpfaces|faces|kpl|kmlist|krel3|krelt|kreltab|kitrows|kidet|kchecks|kchk|kpidn|kpidt|kstgrid|kpick|kmc|kmc-[a-z]+|kinv[a-z]*|kshg|kshop|kgift[a-z]*|kip[a-z]*|kev[a-z]*|kintel|kevid|kthreat|kwhy|kodm|ktile[s]?|kexam[a-z]*|kpromo[a-z]*|kflip[a-z]*|ksub|kpkf|kbullets|kpicks|kslot[a-z]*|ksl[a-z]*|kpets?|kpet[a-z]*)$/;
 const VPS=(SIZES||'755x1000').split(',');
@@ -29,7 +29,7 @@ const VPS=(SIZES||'755x1000').split(',');
   for(let i=0;i<15;i++){await p.waitForFunction(()=>typeof S!=='undefined'&&!!S&&!!S.name,null,{timeout:30000});const srv=await p.evaluate(()=>{const s=isSrv();if(s)try{nlNew()}catch(e){}start();return s});if(!srv)break}
   await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true;try{S.inv.push({k:"tramngoc",from:"me"})}catch(e){}tab='act';render()});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));/* render is synchronous; 2 frames instead of 1.2 s */
   const res={};
-  const EF=[];const efCheck=async(name)=>{await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await p.waitForTimeout(450);
+  const efCheck=async(name)=>{await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await p.waitForTimeout(450);
    const r=await p.evaluate(()=>{const M=document.getElementById('modal');const d=M&&!M.hidden&&M.querySelector('.dlg.kszlive');if(!d||!d.querySelector('.kszfig,.k3left .kszf,.kszf .kszfig'))return null;const R=d.querySelector('.k3right');if(!R)return null;
     const sc=[R,...R.children].filter(e=>e&&!e.classList.contains('opts')&&!e.classList.contains('k3ev')&&e.getClientRects().length&&e.scrollHeight>e.clientHeight+2&&(e===R||/auto|scroll/.test(getComputedStyle(e).overflowY))).map(e=>(e===R?'k3right':e.className.split(' ')[0])+':'+e.scrollHeight+'/'+e.clientHeight);
     const mb=document.getElementById('mb');if(mb&&mb.scrollHeight>mb.clientHeight+2)sc.push('mb:'+mb.scrollHeight+'/'+mb.clientHeight);const ev=d.querySelector('.k3right>.k3ev');
