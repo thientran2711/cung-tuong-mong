@@ -74,6 +74,16 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'
   await qt('1',['Theo lục cung để tang','Xin dời ra biệt cung'],'Xin dời ra biệt cung');
   await qt('S.preg=1',['Theo lục cung để tang','Dưỡng thai nơi biệt cung'],'Dưỡng thai nơi biệt cung');
   await qt("S.kids=[mkKid('m',12)];S.kids[0].alive=true",['Theo lục cung để tang'],null);
+  /* 3b. the OTHER reign ends (jreignend nhường ngôi · phế · lật đổ — the usual end now): the same equal road, one card before the unchanged flow */
+  const re=async(k,pick)=>{await p.evaluate(k=>{try{closeModal()}catch(e){}n22Life();S.rank=3;S.kids=[];S.heir=null;S.preg=0;S.fake=0;S.reAsk=null;S.re={a:0,F:{},seen:{},her:0,end:{k,c:"Tể tướng",hk:"Hoàng tử Thử",age:58,y:3,t:S.turn}};const r=empDieSeq('');window.__reR=r;showModal();render()},k);
+   const o3=await opts();const ttl=await p.evaluate(()=>{const m=document.getElementById('mt');return m?m.textContent:''});
+   ok(o3.some(x=>/Theo lục cung chờ chiếu/.test(x))&&o3.some(x=>/Xin dời ra biệt cung/.test(x))&&!/băng hà/.test(ttl),`${tag} reign end «${k}»: card «${ttl}» Theo lục cung chờ chiếu + Xin dời ra biệt cung`,o3.map(x=>x.slice(0,60)));
+   if(pick){await shot('3b-reign-'+k);await tap(pick);await p.waitForTimeout(500);const z=await p.evaluate(()=>({dead:!!S.dead,fate:S.fate,done:!!(S.re&&S.re.end&&S.re.end.done)}));
+    ok(z.dead&&(pick==='Xin dời ra biệt cung'?/biệt cung/.test(z.fate)&&z.done:true),`${tag} reign end «${k}» → ${pick}`,z);if(pick==='Xin dời ra biệt cung')await shot('3b-reign-end-'+k)}};
+  await re('abd','Xin dời ra biệt cung');await re('phe','Theo lục cung chờ chiếu');await re('coup',null);
+  await p.evaluate(()=>{S.reAsk=null;Q.length=0;try{showModal()}catch(e){}});/* the coup card was only looked at: leave nothing queued for the next step */
+  r=await p.evaluate(()=>{try{closeModal()}catch(e){}n22Life();S.rank=3;S.kids=[mkKid('m',14)];S.kids[0].alive=true;S.heir={k:S.kids[0],v:null};S.reAsk=null;S.re={a:0,F:{},seen:{},her:0,end:{k:'abd',c:'',hk:S.kids[0].name,age:58,y:3,t:S.turn}};return{r:empDieSeq(''),ask:!!S.reAsk}});
+  ok(r.r===false&&!r.ask,`${tag} reign end with HER son on the throne: no card, the flow runs as before`,r);
   /* 4. GRAND */
   const ge=async(b0,i,want)=>p.evaluate(([b0,i,want])=>{try{closeModal()}catch(e){}n22Life();Q.length=0;const E=GE_CAT[b0].e[i];
    S.ge={b:b0,st:['o','o','o','o'],pull:[0,0,0,0],lt:0,d0:S.duc,done:1,res:{ok:1,i,sh:'t',ti:E[6],n:E[0],t:S.turn,life:1}};pushDil(mkP('geR',{}),'Hồi kết nhánh');showModal();render();return want},[b0,i,want]);

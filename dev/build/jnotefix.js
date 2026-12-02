@@ -70,7 +70,7 @@ function empHeir(){let h=null;try{h=S.heir&&S.heir.k&&S.heir.k.alive?{k:S.heir.k
  if(!h&&typeof kvOrder==="function"){const o=kvOrder().slice().sort((a,b)=>a.k.bt-b.k.bt);const x=o.find(z=>z.dich)||o[0];if(x)h={k:x.k,v:x.v}}
  if(!h&&typeof allKids==="function"){const c=allKids().filter(([k])=>k.alive&&k.sex==="m").sort((a,b)=>b[0].age-a[0].age);if(c.length)h={k:c[0][0],v:c[0][1]}}}catch(e){}return h}
 function empDieSeq(ev){try{if(!NB().emp||typeof S!=="object"||!S||S.dead||(window.COOPW&&COOPW.on)||(S.succ&&S.succ.on)||S.empSeq)return false;
- const R=S.re&&S.re.end;if(R&&!R.done)return false;/* nhường ngôi / bị phế / bị lật đổ (jreignend): he does not die — its own words */
+ const R=S.re&&S.re.end;if(R&&!R.done)return reEndAsk(ev);/* nhường ngôi / bị phế / bị lật đổ (jreignend): he does not die — its own words; N22: her equal road (reEndAsk) */
  if(typeof PEND!=="object"||!PEND.empSeq)return false;
  if(ev)log(ev);const h=empHeir();
  S.empSeq={st:0,nm:typeof empName==="function"?empName():"Hoàng thượng",age:S.emp&&S.emp.age,why:(S.mort&&S.mort.empWhy)||"",h:h?h.k.name:"",hv:h?(h.v&&h.v!==S?h.v.name:"me"):""};
@@ -88,12 +88,23 @@ if(typeof PEND==="object")PEND.empSeq=function(){const E=S&&S.empSeq;if(!E||S.de
    «Xin dời ra biệt cung» (pregnant: «Dưỡng thai nơi biệt cung») = an alive closure, no roll (law 3: what she gives up is named before). Stay first, exit last. */
 function bietHeirMine(){try{let h=S.heir&&S.heir.k&&S.heir.k.alive?S.heir:null;if(!h&&typeof allKids==="function"){const c=allKids().filter(([k])=>k.alive&&k.sex==="m").sort((a,b)=>b[0].age-a[0].age);if(c.length)h={k:c[0][0],v:c[0][1]}}return !!(h&&!h.v)}catch(e){return false}}
 function bietOk(){try{return !!(S&&!S.dead&&!S.out&&!(typeof isSrv==="function"&&isSrv())&&S.rank<RANKS.length-1&&!bietHeirMine())}catch(e){return false}}
-function bietOpt(E){const preg=!!(S.preg&&!S.fake);const kids=(typeof mySons==="function"?mySons().length:0)+(typeof myDaus==="function"?myDaus().length:0);
- const n=preg?"Dưỡng thai nơi biệt cung":"Xin dời ra biệt cung";
- return {n,fx:{},x:`thành: rời hậu cung, sống trọn đời nơi biệt cung Tây uyển${preg?", sinh con ở đó":""}, không ai còn tính chuyện cũ · kèm: bỏ tước Thái phi và mọi chỗ đứng trong hậu cung mới · kết thúc kiếp này`,
-  go:()=>{E.st=2;setTimeout(()=>{try{if(!S||S.dead||S.empSeq!==E)return;S.empSeq=null;
-   const pre=`Năm ${S.year}, ${E.nm} băng hà, thọ ${E.age} tuổi. `;
-   const t=preg?`${pre}Ngươi mang long thai của tiên đế, dâng biểu xin dời ra biệt cung ở Tây uyển dưỡng thai. Tân đế chuẩn tấu. Đứa trẻ chào đời nơi biệt cung, lớn lên xa mọi tranh đoạt; ngươi sống trọn đời bên con, giữa vườn mai và tiếng chuông chùa xa.`
-    :`${pre}Ngươi dâng biểu xin dời ra biệt cung ở Tây uyển, rằm và mồng một thắp hương cho tiên đế. Tân đế chuẩn tấu.${kids?" Các con ngươi được phép ra vào thăm mẹ.":""} Hậu cung mới ai lên ai xuống không còn liên can đến ngươi; những năm còn lại trôi qua giữa vườn mai và tiếng chuông chùa xa.`;
-   over(n,t,preg?"Dưỡng thai nơi biệt cung":"Dời ra biệt cung sau quốc tang",true)}catch(e){console.error("empSeq biet",e)}},0)}}}
+function bietOpt(E,P){P=P||{};const preg=!!(S.preg&&!S.fake);const kids=(typeof mySons==="function"?mySons().length:0)+(typeof myDaus==="function"?myDaus().length:0);
+ const n=preg?"Dưỡng thai nơi biệt cung":"Xin dời ra biệt cung";const pl=P.place||"Tây uyển";
+ return {n,fx:{},x:`thành: rời hậu cung, sống trọn đời nơi biệt cung ${pl}${preg?", sinh con ở đó":""}, không ai còn tính chuyện cũ · kèm: bỏ tước Thái phi và mọi chỗ đứng trong hậu cung mới · kết thúc kiếp này`,
+  go:()=>{E.st=2;setTimeout(()=>{try{if(!S||S.dead||(P.own?!P.own():S.empSeq!==E))return;if(P.done)P.done();else S.empSeq=null;
+   const pre=P.pre?P.pre():`Năm ${S.year}, ${E.nm} băng hà, thọ ${E.age} tuổi. `;
+   const t=preg?`${pre}Ngươi đang mang long thai, dâng biểu xin dời ra biệt cung ở ${pl} dưỡng thai. Tân đế chuẩn tấu. Đứa trẻ chào đời nơi biệt cung, lớn lên xa mọi tranh đoạt; ngươi sống trọn đời bên con, giữa vườn mai và tiếng chuông chùa xa.`
+    :`${pre}Ngươi dâng biểu xin dời ra biệt cung ở ${pl}, ${P.live?"sớm hôm kinh kệ, cầu an cho Thái thượng hoàng":"rằm và mồng một thắp hương cho tiên đế"}. Tân đế chuẩn tấu.${kids?" Các con ngươi được phép ra vào thăm mẹ.":""} Hậu cung mới ai lên ai xuống không còn liên can đến ngươi; những năm còn lại trôi qua giữa vườn mai và tiếng chuông chùa xa.`;
+   over(n,t,preg?"Dưỡng thai nơi biệt cung":(P.fate||"Dời ra biệt cung sau quốc tang"),true)}catch(e){console.error("empSeq biet",e)}},0)}}}
+/* the same equal road at the OTHER reign ends (jreignend: nhường ngôi · bị phế · bị lật đổ — today's usual end; law 11, whole group): ONE card before the
+   unchanged emperorDies flow, only when her fate is not already sure (bietOk); else the flow runs as before. Saved as S.reAsk (PEND «reAsk»). */
+function reEndAsk(ev){try{if(!bietOk()||typeof PEND!=="object"||!PEND.reAsk)return false;if(ev)log(ev);S.reAsk={t:S.turn};pushDil(mkP("reAsk",{}),reEndTi());try{showModal()}catch(e){}return true}catch(e){console.error("reEndAsk",e);return false}}
+function reEndTi(){return typeof reTx==="function"?reTx("Tiên đế băng hà"):"Hết một triều"}
+function reEndPre(){const R=S.re&&S.re.end||{};const nm=typeof empName==="function"?empName():"Hoàng thượng";const t=`Năm ${S.year}, ${nm} băng hà, thọ ${R.age!=null?R.age:(S.emp&&S.emp.age)} tuổi. `;return typeof reTx==="function"?reTx(t):t}
+if(typeof PEND==="object")PEND.reAsk=function(){const A=S&&S.reAsk,R=S&&S.re&&S.re.end;if(!A||!R||R.done||S.dead)return null;let who=null;try{who=typeof pEmp==="function"?pEmp():null}catch(e){}
+ const goOn=()=>{S.reAsk=null;setTimeout(()=>{try{if(!S||S.dead)return;emperorDies("")}catch(e){console.error("reAsk end",e)}},0)};
+ const hk=R.hk?(typeof reTx==="function"?reTx(`Di chiếu truyền ngôi cho ${R.hk}.`):`Ngôi báu truyền cho ${R.hk}.`):"";
+ return {who,art:"img/ev-quoc-tang.webp",t:`<p>${reEndPre()}</p>${hk?`<p>${hk}</p>`:""}<p>Hậu cung của tiên triều chờ chiếu định phận.</p>`,
+  o:[{n:"Theo lục cung chờ chiếu",fx:{},x:"tiếp: số phận do chiếu mới và tân Thái hậu định (Thái phi, theo con ra phủ, về quê hay xuất gia)",go:goOn},
+     bietOpt({},{own:()=>!!S.reAsk&&!!(S.re&&S.re.end)&&!S.re.end.done,done:()=>{S.reAsk=null;try{S.re.end.done=1}catch(e){}},pre:reEndPre,fate:"Dời ra biệt cung khi đổi triều",place:"Bắc uyển",live:!!(S.re&&S.re.end&&S.re.end.k==="abd")})]}};
 })();
