@@ -35,3 +35,39 @@ dev/site/rot.js (swFirst) · dev/site/sw.tpl.js (hostCopy at install, HOSTI fram
 dev/test/perf.js (--persistent, ask tap, stuck first turn non-fatal, stage trace) · dev/test/perf-cold.js (new) · dev/site/CHANGE.txt (player line) · built index.html / sw.js / assets.json.
 OVERLAP: assets.py ALWAYS line also edited by review/f-redtests-rv (`emo-anim/[a-z]+-act-`); this branch's `emo-anim/` is a superset — whichever lands second takes `emo-anim/`.
 Not run: emoanim-lazy (lives on f-redtests-rv). Pre-existing: random first life can hit «Duyên cung lỡ hẹn» (perf bot picks option 0).
+
+## F-PERF-COLD-2 (02/12, session_01UV1SziB7sD8GVVmVUToNcr, worker of FOREMAN F c6) — qc FAIL F-QC3 fixed
+PRIORITY #1 CHECK: reports/f-perf-cold.md + f-perf-cold-rv.md | review/f-perf-cold-rv3 3b21635e (continued, law 13) | FOREMAN_F_STATUS F-QC3 line | claims F-PERF-COLD-2 = this seat.
+RV READY **review/f-perf-cold-r2 a6a87f81** = 3b21635e + 1 commit, FF of LIVE 0f13127a. START_CTX ~5 %.
+
+### Cause (measured, rot.js stage trace in the host page: DCL → register → worker states → controllerchange → frame mounted → title)
+| path | 3b21635e (rv3) | cause |
+|---|---|---|
+| quickcheck server (CDN aborted), Fold | install REDUNDANT at +0.2 s, frame mounted at **9.2 s**, open 11.2 s | the install precached the picture-CDN JSONs; one fetch fails → install fails → no controllerchange → swFirst waited the full fixed 8 s cap |
+| CDN reachable, Fold / iPad | frame mounted 1.0–1.2 s after DCL (LIVE: +3 ms), open +1–1.6 s | the FIRST install blocked control on the whole shell: assets.json (2.3 MB) + audio + ~10 MB CDN JSON |
+| install stalled (sw.js install never ends) | 8 s fixed stall | fixed timer cap |
+| buổi 8320 / day-life 101 (F-QC3) | — | not reproduced after the fix: 3-run qc buổi 4397 vs 5050, 5-run qc 2317 vs 3052; day-life tasks>200 spread by life (new 30–79, LIVE 37–69) |
+
+### Fix (root, both files; nothing else of the unit changed)
+- dev/site/sw.tpl.js: a FIRST install (no active worker) stores only index.html (hostCopy, else a fetch) and takes control; `fillPre()` fills the rest of PRE right after activation (not in activate waitUntil: fetches wait while activating), kept alive by the page's fetches (e.waitUntil), deduped with the game's own CDN-JSON requests (FILL map: one download), re-run once per worker start for anything still missing. UPDATE installs unchanged (full shell before take-over, offline stays whole).
+- dev/site/rot.js swFirst: mounts at once when nothing is coming — install REDUNDANT, worker `activated`, a registration that is already active but does not control the page (hard reload; swreg.js handles updates), no installing/waiting worker, refused registration, no SW, not http(s). A still-running install is capped at the host page's OWN download time (navigation responseEnd−requestStart; 1 s min, 8 s max) = what the frame's own download would cost instead. No fixed multi-second stall on any path.
+
+### Before / after (probe: built root, Fold 755x1000 + iPad 1180x820, frame mount ms after DCL · open ms)
+| path | LIVE 0f13127a | rv3 3b21635e | r2 a6a87f81 |
+|---|---|---|---|
+| qc server, CDN aborted, Fold | +3 · 2426 | +8013 · 11192 | **+177 · 2750** (2504 rerun) |
+| qc server, CDN aborted, iPad | — | — | +182 · 2642 |
+| qc server, CDN on, Fold | +3 · 2425 | +1026 · 4066 | **+158 · 2635** |
+| Pages server (ETag/gzip), Fold | +2 · 3517 | +1225 · 4861 | **+152 · 3500** |
+| Pages server, iPad | +2 · 3102 | +1102 · 4528 | **+219 · 3638** (+185 · 3871) |
+| sw.js install throws | — | +8000 | **+3** (redundant → mount) |
+| sw.js install hangs, qc / Pages | — | +8000 | +1000 / +1264 (cap = host download time) |
+After the first visit the shell holds 34 keys (PRE 33) within 12 s: background fill complete.
+
+### Runs
+- **quickcheck --cpu 4 vs LIVE 0f13127a**: CORE GATES PASS (hooks 18) · open **2551 ms** (F-QC3 11117) · old save ok · perf median of 3 new/live: render 338/314, tab 533/561, buổi **4397/5050**, tasks>200 72/66 · FAIL only: one day life tasks>200 79 > day ceiling 72 (other two 49, 64; LIVE 64/66/69).
+  Re-run of the browser part (quickcheck.js, same build, --runs 5): **QUICKCHECK PASS** · open 2621 · old save ok · render 314/350, tab 575/549, buổi **2317/3052**, tasks>200 48/54, day lives [37,70,51,30,48] (LIVE 54,56,60,52,37). ⇒ the 79 is life-to-life noise (that run had a buổi card, layoutN 276), not this change.
+- **perf-cold.js ALL PASS 18/18** (Fold + iPad × persistent / incognito / no-SW): html downloads persistent 1, incognito 2; worker controls host + frame; offline reload + old save ok.
+- **emoanim-lazy.js ALL PASS**.
+- perf.js --persistent --cpu 4 Fold + iPad: title up +49 s / +48 s (rv3 worker 46.9 / 47.3, RV 48.5) then the harness crashed at the warm visit (`browserContext.close`, same crash F-RV14 hit on iPad; harness, not the page) — no full table.
+Files: dev/site/rot.js, dev/site/sw.tpl.js, built index.html + sw.js (assets.json unchanged).
