@@ -9,3 +9,13 @@ PRIORITY #1 CHECK: reports/b-kit-d-3.md FINAL HANDOVER + b-rv-11.md REVIEW 1/2 |
 - Restacked on LIVE b11f392e = review/kit-spk-face-r2 (pushed after scans). Scans running (one at a time): FAILSPK r1 ×3, r2 ×3, LIVE ×1, SILSPK r2, kit-stage r2, kit-face-r3 normal r2.
 
 ## (B) ui-tour-hands-2 — restacked on LIVE b11f392e = 02df34ef (delta = sections.js 2 lines). Keeper 17 glance asked 02:40Z.
+
+## 02/12 ~03:25Z — (A) r2b PUSHED review/kit-spk-face-r2 6a775622 (on LIVE b11f392e)
+| scan (Fold + iPad) | LIVE b11f392e | r1 | r2b |
+|---|---|---|---|
+| kit-face-r3 FAILSPK=1 C4 (deterministic) | 12 / 12 | 12 / 12 ×3 | 0 / 0 ×3 |
+| SILSPK=1 | — | — | ALL PASS |
+| kit-face-r3 normal | — | — | ALL PASS |
+| kit-stage | — | — | PASS, page errors 0 |
+The 12 = ch1 ch2 trungcuu ksp night2 giu prep nfsum ctnsum rg-c1b (normal-play event stages: Thái hậu / Hoàng thượng speak, no face/name on LIVE) + thbirthday adStroll (dialogue, speaker figure failed). LOOK: iPad ksp, Fold c1b + thbirthday face + title ✔. Keeper 18 OK asked → B-QC-3 → B-RV-11.
+(B) ★ B-RV-11 REVIEW 6 PASS ui-tour-hands-2 02df34ef → LB-1.
