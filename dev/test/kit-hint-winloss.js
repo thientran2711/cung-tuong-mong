@@ -7,13 +7,13 @@
    F5 a clause about HIM («chàng …») is never her stat («Tài +»);  F7 a rolled card's «hỏng:» clause is always said («hỏng thì …», the Bại row), a 0-only one with the nothing-word;  F6 (faces, samples on a real card): Tốn keeps a liking price beside a stat (K-TON-REL-2),
    the «khi thành» red piece and the «Được ngay» row are drawn.
    usage: node dev/test/kit-hint-winloss.js <url>   (REPORT_ONLY=1 → exit 0)   exit 0 = ALL PASS */
-const {chromium}=require('playwright');const URL=process.argv[2];
+const {chromium}=require('./lib/boot-life').pw(require('playwright'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;const URL=process.argv[2];
 (async()=>{const b=await chromium.launch();let bad=0,tot=0;const TAB=[];
  for(const [dev,vp] of [['Fold',{width:755,height:1000}],['iPad',{width:1180,height:820}]]){
   const p=await b.newPage({viewport:vp});const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
   await p.route(/\.(webp|png|jpg|jpeg|mp3|ogg|m4a|mp4|webm)(\?|$)/,r=>r.abort());await p.route(/workers\.dev/,r=>r.abort());
   await p.goto(URL+'?khost=0');await p.waitForFunction(()=>typeof start==='function',null,{timeout:120000});await p.waitForTimeout(1500);
-  const RR=await p.evaluate(()=>{document.getElementById('title').hidden=true;if(typeof kc2SelOn==='function')kc2SelOn=()=>false;start();for(let i=0;i<3&&!S.dead;i++){Q.length=0;endTurn()}Q.length=0;S.bac=500;S.suc=80;S.rank=Math.max(S.rank,2);render();
+  const RR=await p.evaluate(()=>{document.getElementById('title').hidden=true;if(typeof kc2SelOn==='function')kc2SelOn=()=>false;__lifeStart();for(let i=0;i<3&&!S.dead;i++){Q.length=0;endTurn()}Q.length=0;S.bac=500;S.suc=80;S.rank=Math.max(S.rank,2);render();
    const st=h=>String(h==null?'':h).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();const L=[];
    try{for(const k of Object.keys(AOUT)){const a=AOUT[k];L.push({src:'AOUT.'+k,o:{j67:`Có cơ · thành: ${st(a[0])} · hỏng: ${st(a[1])}`}})}}catch(e){}
    S.met=S.met||{};for(const v of liveRivals(true))S.met[v.id]=1;
@@ -44,7 +44,7 @@ const {chromium}=require('playwright');const URL=process.argv[2];
   /* F6 on a fresh page (a clean card stack): the request samples drawn as a real hint-drawn card + the mixed Tốn rows */
   const p2=await b.newPage({viewport:vp});p2.on('pageerror',e=>errs.push(e.message.slice(0,200)));await p2.route(/\.(webp|png|jpg|jpeg|mp3|ogg|m4a|mp4|webm)(\?|$)/,r=>r.abort());await p2.route(/workers\.dev/,r=>r.abort());
   await p2.goto(URL+'?khost=0');await p2.waitForFunction(()=>typeof start==='function',null,{timeout:120000});await p2.waitForTimeout(1200);
-  const F6=await p2.evaluate(()=>{document.getElementById('title').hidden=true;if(typeof kc2SelOn==='function')kc2SelOn=()=>false;start();Q.length=0;render();const st=h=>String(h==null?'':h).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const F6=await p2.evaluate(()=>{document.getElementById('title').hidden=true;if(typeof kc2SelOn==='function')kc2SelOn=()=>false;__lifeStart();Q.length=0;render();const st=h=>String(h==null?'':h).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
    const SM=[["Tìm kẻ tung tin","Tùy duyên · thành: chứng cứ Lý Nhu +1, thiện cảm -10 · hỏng: oán ta +3"],["odds Sủng loss","Có cơ · thành: Danh +4, Sủng -3"],["zero","Có cơ · thành: thiện cảm 0, Danh +2"],["art","Vững · được ngay: Cầm +1 · thành: Danh +2"],["chàng","Có cơ · thành: chàng tài cán +6, Danh +2"],["off_bac","Có cơ · được ngay: Bạc +50 · kèm ngay: ngươi nợ ông một ân · thành: thiện cảm +8 · hỏng: Danh -2"]];
    /* F6: real card faces of the samples (hint-drawn) + the mixed Tốn rows (K-TON-REL-2) */
    const F=[];try{const X=SM.map(([n,x])=>({n,x}));Q.length=0;Q.unshift({t:'Thử',txt:'probe',hideOut:true,opts:X});render();
