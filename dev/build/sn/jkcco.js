@@ -2,6 +2,6 @@
 SNADD({
 "Bỏ bạc thuê người dập tin":"Thuê người dập tin",
 "Xin ban nàng về ở cung mình":"Xin ban về cung",
-"Xin thôi, tránh tiếng kết bè":"Xin thôi tránh tiếng",
+"Xin thôi, tránh tiếng kết bè":"Xin thôi kết bè",
 "Đọc thư, cất vào rương":"Đọc rồi cất"
 });
