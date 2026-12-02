@@ -34,3 +34,4 @@ LOOK Fold + iPad: LIVE «rv:1 / rv:2 / sv:1» → «Hoàng hậu Viên Cẩm Tâ
 → B-QC-3 asked (after spk-face-r2) → B-RV-11.
 - 05:40Z (A) r2c: keeper 18 nit fixed in place (caps() counts a visible .kpsubj>figcaption = r8 rule) + merge LIVE fd1d6205 = review/kit-spk-face-r2 aea0447a; FAILSPK C4 0/0, kit-face-r3 normal PASS, kit-stage PASS. Keeper 19 glance asked; B-QC-3 told to use aea0447a.
 - 05:30Z ★ KEEPER OK keeper 19 on aea0447a. LAND NOTE: r8 afd1e52c also edits jkstage (kstgPlate + its own .kpsubj dedupe line) — second to land keeps ONE .kpsubj rule in kstgSpkFace (keep this one, the fuller). B-QC-3 on aea0447a in progress.
+- 05:50Z (A) B-QC-3 QUICKCHECK PASS aea0447a (G4 1 = LIVE j52:55) → RV READY B-RV-11. (C) raw-id-name 1efd0a4e at B-QC-3 (after act-art).
