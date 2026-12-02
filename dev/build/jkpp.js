@@ -168,6 +168,7 @@ ${P}>.pcl>.kplscr{display:none!important}
 ${P}>.pcr>.kppbtns{display:flex;gap:8px;margin:4px 0 0;padding-top:5px;border-top:1px solid var(--line,#d8c3a0)}
 ${P}>.pcr>.kppbtns>.kbtn{flex:1 1 0;min-width:0;margin:0;min-height:42px;padding:4px 8px 4px 5px;white-space:normal;text-align:center;line-height:1.2;display:flex;flex-direction:row;align-items:center;gap:7px}
 ${P}>.pcr>.kppbtns>.kbtn>.kabody{flex:1 1 auto;min-width:0;display:block}
+${P}>.pcr>.kppbtns>.kbtn>.kabody,${P}>.pcr>.kppbtns>.kbtn>.kabody *{white-space:normal!important;overflow-wrap:break-word}/* K-ACT-ART-KPPB (act-art-scan iPad OVF 4: «Tìm gặp» 158 px button, the sub-line 119 px in a 94 px body beside the KPP.artPx picture): the sub-line wraps between its units, never runs out of the button */
 ${P}>.pcr>.kppbtns>.kbtn>.kabody>small{display:block;font-size:.74em;font-weight:400;opacity:.9;margin-top:1px;line-height:1.25}
 ${P}>.pcr>.kppbtns>.kbtn>.kaart{position:relative!important;flex:0 0 ${KPP.artPx}px!important;width:${KPP.artPx}px!important;height:${KPP.artPx}px!important;margin:0!important;border-radius:5px!important;overflow:hidden!important;box-shadow:0 0 0 2px var(--kcc0,#b08a4a)!important;background:#efe4cc!important}
 ${P}>.pcr>.kppbtns>.kbtn>.kaart>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;margin:0}
