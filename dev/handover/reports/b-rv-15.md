@@ -52,3 +52,10 @@ KIT CHECK: test-only, no UI. Laws: 3/6 by proxy (a test must never pass over a s
 Code read (tutorial.js:39–40): when a card sits in Q with #modal hidden and no .kmov/.kmend for > 4 s (the tour paused behind it, nothing paints it), the test prints {ghostQ:…} and calls showModal() itself — and does NOT count a fail (exit stays 0). For the player that state is a stuck screen (candidate softlock, author's own words). A run that hits it reads «clean» → false PASS.
 ### VERDICT: FAIL (1) → B-NEWLIFE-4 (+ Foreman B c6, same ruling 19:55Z)
 1. ghostQ must count as a FAIL (fails++ → exit 1, payload kept), never be painted over by the test. Re-cut: tutorial.js with ghostQ = FAIL; proof rows on the re-cut: tutorial Fold + iPad ×2 each (any ghostQ row is reported as FAIL, linked to the bisect ticket), tut-replay ×5 Fold + iPad with 9cdc0b29, ton-exact N=8 both (lib/roulette users). My runs on b320e3c5 (+9cdc0b29) still going — I post them with the re-cut review.
+REVIEW 4 runs (b320e3c5 + 9cdc0b29, on LIVE 3046dde8 build, file://, one at a time) — for the re-cut / bisect:
+| check | result |
+|---|---|
+| tutorial Fold ×2 | run 1 clean; **run 2 ghostQ {q:[«Lời mời cùng chơi»], #modal hidden, tour on}** then FAIL 3 («try step: the tour did not go on after the act» q «Lời mời cùng chơi», «tour card missing thu step 4», «tour end») → even with the self-paint the run fails: the ghost is real and blocks the tour |
+| tutorial iPad ×2 | clean ×2 |
+| tut-replay Fold ×5 / iPad ×5 (lib/roulette users) | 5/5 / 5/5, errs [] ✔ |
+| ton-exact N=8 Fold / iPad (branch + LIVE) | errs [] all four (PAY/FREE lines not captured by my log tail — re-run on the re-cut) |
