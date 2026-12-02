@@ -16,7 +16,7 @@ require('./lib/bigpage');const {chromium}=require('playwright');const fs=require
  const page=await ctx.newPage();const errs=[];page.on('pageerror',e=>errs.push(e.message.slice(0,160)));
  await page.goto('http://ts.local/index.html',{waitUntil:'domcontentloaded',timeout:180000});await page.waitForFunction(()=>typeof start==='function'&&typeof monthTick==='function',null,{timeout:180000});await page.waitForTimeout(1500);
  const out=await page.evaluate(()=>{try{localStorage.clear()}catch(e){}SLOT=3;try{store.set(NL_KEY,null)}catch(e){}start();try{Q.length=0}catch(e){}window.__bot=1;
-  const L=liveRivals(false);const M=L[0],F=L[1];if(!M||!F)return{err:"need 2 rivals"};
+  if(typeof cv2NgGet==="function")cv2NgGet=()=>null;/* LE-3: no NPC card plays (N16 jcardv2 accuser oiled bowl / Đổi bát are random roads of their own; this test reads the backlash rule) */const L=liveRivals(false);const M=L[0],F=L[1];if(!M||!F)return{err:"need 2 rivals"};
   const keep={apply,ap,punish,deathSentence,oanAdd,rtNgScene,rtAfter,rtNgOil,roll};const logs=[];const lg0=log;
   let C=null;/* the case being recorded: {acc, mom} */
   apply=function(o){if(C&&C.acc===S&&o&&(o.sung<0||o.danh<0)){C.sung+=o.sung||0;C.danh+=o.danh||0}return keep.apply.apply(this,arguments)};
