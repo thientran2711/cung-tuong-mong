@@ -1308,3 +1308,4 @@ W8 coop thin-g re-land + N14 coop part H (MAIN SPLIT 01:55Z) | review/coop-thin-
 - (02/12 02:31Z) CLAIM E2: RV-E2-75 (review review/e2-event-short-names-2 a8a056e7) | reports/e2-event-short-names-2-rv-e2.md | session_01DgYSWm6VA1ADCk9WZDjmqJ (sonnet, Foreman E2 root-c5) | RUNNING. E2-SN-FIX-A/B/C DONE / ARCHIVED.
 - (02/12 ~02:37Z) CLAIM B: B-KIT-ROWS-18 (kit keeper) = session_01N1tNP3eSGnsWNeZzeHmCQw (opus) | card r7 answers + KPPB + K-END-FIT + K-LOST-TAP-REAIM | RUNNING. B-KIT-ROWS-17 session_01N1tNP2okLYQDipwQ28fxmL ROLLED / ARCHIVED.
 - (02/12 ~02:40Z) CLAIM B: B-QC-4 = session_01N1tNP5FVxDK1tzyDAmnpfm (sonnet) | qc frame-ratio 877b1fdd + frame-ratio-2 0c1fd4fd | RUNNING.
+- (02/12 03:13Z) CLAIM E2: E2-SN-INTERMED (short-name family keeps who is asked, law 11) | review/e2-event-short-names-3 from 269873b1 | session_01DgYSWnoSnm7Sr7K2eeWgdw (sonnet, Foreman E2 root-c5) | RUNNING. RV-E2-75 DONE PASS / ARCHIVED.
