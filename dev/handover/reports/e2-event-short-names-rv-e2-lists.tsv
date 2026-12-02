@@ -1,0 +1,568 @@
+# e2-event-short-names — RV-E2-73 lists (machine-made; fixer reviews each row)
+
+## A. COVERAGE HOLE — option lines the scan regex `{n:"` skips (n: is not the first key) — 232 lines, no short name; shard = source file
+j78.js	Định tội theo chứng cứ
+j97.js	Xin cha giao sổ môn sinh vào tay ngươi
+j97.js	Dâng kèm nét chữ thật của kẻ làm sổ giả
+j97.js	Mời cha và huynh cùng vào cung, ngồi chung một mâm
+j97.js	Đến Càn Ninh cung một mình, nói chuyện như tỷ muội
+j97.js	Xin ra Phụng Tiên điện quỳ tụng kinh suốt ba đêm trận
+j97.js	Dẫn kẻ khắc ấn giả vào ngay giữa phiên xử
+j97.js	Xin ngài cho cha và vua cùng giữ một nửa binh phù
+j97.js	Gửi cho huynh chiếc trâm của mẹ làm tín vật bỏ trốn
+j97.js	Xin Thái hậu cho nhà ngươi đứng ra lập thương hội cho triều đình
+j97.js	Dâng sổ tay của quản sự gian kèm danh sách thuyền đêm
+j97.js	Xin được đội nón lá ra lều cháo cùng dân một ngày
+j97.js	Trả sổ nợ cho {v}, rồi xin cùng nàng kết nghĩa
+j97.js	Tự tay pha cho {v} chén trà năm xưa nàng thích
+j97.js	Xin Hoàng thượng cho {n1} theo hộ giá chuyến săn mùa thu
+j97.js	Xin Thái hậu cho Tố Nga vào Thượng cung cục
+j97.js	Đeo miếng ngọc ra mắt Thái hậu
+j97.js	Viết một bức thư cho cả hai vua, đóng hai ấn
+j97.js	Dâng tấm bản đồ chợ biên tự tay ngươi vẽ
+j97.js	Múa cho Thái hậu xem trong áo thêu hạc của mẹ
+j97.js	Mở phong thư thứ ba, thư của các trưởng lão Cao Ly
+j97.js	Tự tay viết bản sớ lật án, không nhờ ai chấp bút
+j97.js	Xin Hoàng thượng một đêm, nghe hết từ đầu
+j97.js	Xin Hoàng thượng cho gặp chàng lính trẻ ấy một lần
+j97.js	Đưa {foe} đến bàn thờ cha mẹ ngươi
+j97.js	Quỳ thưa với cô mẫu: con không muốn làm quân cờ, con muốn làm con
+j97.js	Dâng chén thuốc đã cho lương y thử trước mặt cả cung
+j97.js	Nắm tay {v}, cùng quỳ trước Thái hậu
+j97.js	Đưa lão cung nữ đến gặp Thái hậu lúc không có ai
+j97.js	Xin đề bài thơ ấy lên vách Hàn lâm viện
+j97.js	Dâng kèm lời bình của chính ngươi ở từng chương
+j97.js	Xin Hoàng thượng mở một kỳ ân khoa, tự ngài ra đề
+j97.js	Dẫn bọn trẻ ra Ngự hoa viên, học bằng những gì chúng thấy
+j97.js	Quỳ xin chủ nhân để nô tỳ gánh cùng
+j97.js	Đưa chiếc khăn có thêu tên Thu Cúc ra trước chưởng sự
+j97.js	Hát lại khúc hát nơi hậu viện, chỉ cho một người nghe
+j97.js	Xin ma ma cho học nốt bài cuối: cách giữ chìa khóa kho
+j97.js	Hỏi hắn câu cuối: mẹ ta có hát ru bài gì
+j97.js	Đặt cả hai bức thư cạnh một bản sớ cũ của Trung cung
+j97.js	Quay lại gian trong của Tây cung lấy cuộn tranh
+j97.js	Tặng sứ thần một bài thơ và nhờ ông dịch
+j97.js	Tự chủng đậu cho mình trước để mọi người tin
+j97.js	Viết cho {man} một bài thơ tiễn, nhờ Hoàng thượng chuyển
+j97.js	Ngồi bên giường ông, đọc lại cho ông nghe cuốn sổ
+j97.js	Hẹn {v} uống rượu thề dưới gốc hải đường
+j97.js	Mở tiệc ở cung ngươi, mời mọi người từng chịu ơn ngươi
+j97.js	Để con tự dâng Hoàng thượng bài văn nó viết
+j97.js	Đêm ấy không xin gì, chỉ ngồi nghe ngài nói về giang sơn
+jact2.js	Xem sổ Kính sự phòng
+jdoor.js	Xem sổ Kính sự phòng
+jeitem.js	Trả về Nội vụ phủ
+jemoact.js	Mắng cung nữ cung khác
+jemoact.js	Gửi thư nhà kể khổ
+jemoact.js	Tụng kinh cho lòng lắng lại
+jemoact.js	Trang điểm lộng lẫy chờ ngự giá
+jemoact.js	Kể xấu tình địch với cung nữ
+jemoact.js	Ngâm thơ ngắm hoa đến khuya
+jemoact.js	Thêu túi thơm dâng Hoàng thượng
+jemoact.js	Mất ngủ, thức phê tấu chương
+jemoact.js	Mất ngủ, tụng kinh cầu an
+jemoact.js	Cãi nhau với cung nhân khác
+jemoact.js	Cãi nhau với đồng liêu
+jemoact.js	Ấm ức cáo bệnh về nhà
+jemoact.js	Lo âu cáo bệnh về nhà
+jemoact.js	Mở tiệc đãi bằng hữu
+jemoact.js	Lơ là việc các cung
+jemoact.js	Nói xấu người được sủng
+jemoact.js	Vui vẻ nâng đỡ người quen
+jemoact.js	Cáo bệnh không lên triều
+jemoact.js	Cáo bệnh không lên triều
+jemoact.js	Đóng cửa phủ, cáo bệnh
+jemoact.js	Dâng sớ hặc phe đối đầu
+jemoact.js	Mở tiệc mời đồng liêu
+jemoact.js	Khóc quấy, ném đồ chơi
+jemoact.js	Gặp ác mộng, sốt nhẹ
+jemoact.js	Nô đùa làm Hoàng thượng cười
+jkc.js	Viết nhật ký giấu kín
+jkc.js	Chải chuốt, thử y phục
+jkc.js	Hầu cha ở thư phòng
+jkc.js	Xin cha dâng sớ tiến cử
+jkc.js	Nghe chuyện ở trà lâu
+jkc.js	Lựa sách ở thư phường
+jkc.js	Giả bệnh tránh xem mặt
+jkc.js	Gửi thư cho người ấy
+jkc.js	Học lễ nghi cung đình
+jkc.js	Mua tin của thái giám ra cung
+jkc.js	Gửi quà vào cung cho ${gv.name}
+jkc.js	Xin tổ mẫu mời danh sư
+jkc.js	Tự học lễ nghi theo sách
+jkc.js	Nhờ huynh trưởng dò tin trong cung
+jkc.js	Gửi bức thêu tự tay làm cho ${gv.name}
+jkc.js	Nhờ tổ mẫu khuyên cha dâng sớ
+jkc.js	Sai tỳ nữ ngáng chân thứ muội
+jkc.js	Sai tỳ nữ nghe ngóng viện ${di.t.toLowerCase()}
+jkc.js	Đi xem chợ, không mua
+jkc.js	Nghe lỏm ngoài hiên trà lâu
+jkc.js	Đứng đọc ở thư phường
+jkc.js	Mang bánh nhà làm thăm ${f.name}
+jkc.js	Nhịn ăn tránh xem mặt
+jkc.js	Tự tay đưa thư cho người ấy
+jkc.js	Gửi thư theo người đi chợ
+jkc2.js	Soi bóng nước, chải tóc
+jkc2.js	Hái lá thuốc cho mẹ
+jkc2.js	Góp bạc cưới vợ cho huynh trưởng
+jkc2.js	Dệt thêm vải làm sính lễ cho huynh
+jkc2.js	Trả bớt nợ nhà lý trưởng
+jkc2.js	Làm không công cho nhà lý trưởng
+jkc2.js	Thêu khăn biếu bà lý trưởng
+jkc2.js	Giặt áo cùng Xuân Đào
+jkc2.js	Dạy Xuân Đào đường kim
+jkc2.js	Học lễ nghi với bà Tư
+jkc2.js	Gánh nước, quét nhà cho bà Tư
+jkc2.js	Nghe bà Tư kể chuyện trong cung
+jkc2.js	Học chữ với sư cụ
+jkc2.js	Lễ chùa cầu bình an
+jkc2.js	Bán vải ở chợ huyện
+jkc2.js	Hỏi tin người đi phu về
+jkc2.js	Tiếp sứ thần Đại Hy
+jkc2.js	Học lễ nghi Đại Hy với ma ma sứ đoàn
+jkc2.js	Tự học lễ nghi Đại Hy theo sách
+jkc2.js	Gửi lễ vật cho sứ thần
+jkc2.js	Đánh cờ với sứ thần
+jkc2.js	Đợi sứ thần Đại Hy
+jkc2.js	Ra chợ nghe dân nói
+jkc3.js	Nghe nhũ mẫu kể chuyện xưa
+jkc3.js	Nhờ nhũ mẫu dò la viện ${kc3Low(di.t)}
+jkc3.js	Gối đầu lên lòng nhũ mẫu
+jkc3.js	Nhờ ${ba.name} nói khéo với nhà trai
+jkcco.js	Nhờ cha dâng sớ tiến cử nhà ${f}
+jmen.js	Hỏi thái giám tin ngoại triều
+jpromsv.js	Tăng tiền thưởng, giữ lại
+jpromsv.js	Giáng một bậc, giữ kỷ cương
+jrcv.js	Nhận lễ, tâu xin giáng
+jrd_bd.js	Ngẩng lên bắn đôi nhạn đang bay qua ngự giá
+jrd_bd.js	Nhảy sang lưng ngự mã, cầm cương thay ngài
+jrd_bd.js	Xin Hoàng thượng cho thần thiếp tự mang thuốc sang kim điện
+jrd_bd.js	Viết tên chín vị đại quý tộc, xin họ chọn trước mặt hai sứ
+jrd_bd2.js	Khoác khăn gấm của {mh}, xin tự dẫn xe lương ra ải
+jrd_bd2.js	Xin dựng một tấm bia ở Ngọc Môn quan, khắc khúc ca Nô Nhụ bằng hai thứ chữ
+jrd_bd2.js	Xin Hoàng thượng làm chứng: lời thề xưa xin đổi thành lời chúc
+jrd_bd2.js	Xin Hoàng thượng chứng cho lời thề xưa: chàng giữ biên ải, thần thiếp giữ Đại Hy
+jrd_ch.js	Quỳ xin cô mẫu đốt sổ ân oán trước khi trao ấn
+jrd_ch.js	Mời Thái hậu ngồi nghe, để lương y nghiệm chén thuốc của nhà buôn ngay giữa điện
+jrd_ch.js	Nắm tay {v} quỳ trước Thái hậu, xin lập một phe chung
+jrd_ch.js	Xin cô mẫu cùng ngươi đến thắp hương cho phi tần họ Lâm
+jrd_cn.js	Bẩm Hoàng hậu cấm đồn
+jrd_cn.js	Rót, nhưng mời Hoàng hậu trước
+jrd_cn.js	Đẩy ấm về chỗ cũ
+jrd_cn.js	Gửi nàng sang cung Hoàng hậu
+jrd_cn.js	Báo trước cho Hoàng hậu
+jrd_cn.js	Xin Hoàng hậu xếp lại theo phẩm
+jrd_cn.js	Chúc ngắn, mộc mạc mà thật
+jrd_cn.js	Quỳ tạ lỗi, xin đổi chén
+jrd_cn.js	Xin Hoàng thượng khoan bàn phẩm
+jrd_cn.js	Tâu Hoàng hậu {v} kháng lễ
+jrd_cn.js	Xin Hoàng hậu xét lại bổng lộc
+jrd_cn.js	Xin Hoàng hậu tự phán
+jrd_cn.js	Xin Hoàng hậu đừng làm lớn
+jrd_cn.js	Xin Hoàng hậu cho nói lời cuối
+jrd_cn.js	Xin để {v} đứng cạnh mình
+jrd_cn.js	Xin Hoàng hậu xử theo phép
+jrd_cn.js	Thưa: thần thiếp không muốn gì
+jrd_cn.js	Mời {v} cùng nói chuyện năm xưa trước Hoàng hậu
+jrd_cn.js	Đưa nàng lên Hoàng hậu hỏi
+jrd_cn.js	Gửi lễ đến cô cô của Hoàng hậu
+jrd_cn.js	Nhận chuyện cũ, xin Hoàng hậu xét
+jrd_cn.js	Nhờ Hoàng hậu cho hỏi đúng phép
+jrd_cn.js	Xin Hoàng thượng để {n1} chuộc lỗi bằng cả đời canh cửa
+jrd_cn.js	Báo Hoàng hậu có kẻ mượn danh
+jrd_cn.js	Kể hết, cả chuyện mượn danh
+jrd_cn.js	Thưa nàng không nói gì
+jrd_cn.js	Hỏi lại Hoàng hậu về cái giếng
+jrd_cn.js	Định nói với Hoàng hậu
+jrd_cn.js	Đem đôi hài và sổ lên Hoàng hậu
+jrd_cn.js	Đến sớm, gặp riêng Hoàng hậu
+jrd_cn.js	Đưa mảnh giấy cho Hoàng hậu xem
+jrd_cn.js	Xin Hoàng hậu xử nhẹ cho êm
+jrd_cn.js	Để Tố Nga kể chuyện cái giếng trước Thái hậu
+jrd_cn.js	Thưa: xin Hoàng hậu thêm thời gian
+jrd_cn.js	Hứa giữ hậu cung yên
+jrd_cn.js	Mời lão Ngự sử đồng khoa của cha đến dự lễ tế
+jrd_cnv.js	Xin Hoàng thượng cho gọi người mẹ ở Tây cung đến
+jrd_cnv.js	Đưa Thu Cúc đến trước Nội vụ phủ tự thú
+jrd_cnv.js	Xin {mis} cùng đứng dưới mái hiên
+jrd_cnv.js	Mời Lưu ma ma và Phùng cô cô cùng ngồi một bàn
+jrd_dtq.js	Dâng tên gián điệp giặc ẩn trong cung
+jrd_dtq.js	Đưa lời khai người trả bạc lên Hoàng thượng
+jrd_dtq.js	Xin ngài trao binh phù cho huynh trưởng
+jrd_dtq.js	Xin ngài xem tấm bản đồ huynh vẽ từ trí nhớ
+jrd_muoi.js	Xin cho nhà dâng muối vào Ngự thiện phòng
+jrd_muoi.js	Tự tay dâng sổ Diêm vận ty, xin cải lệ muối
+jrd_muoi.js	Xin Hoàng thượng cho khắc tên dân góp sức lên bia
+jrd_muoi.js	Tự dâng sổ cho Hoàng hậu
+jrd_muoi.js	Lên Càn Ninh cung trình bày
+jrd_muoi.js	Đi cùng {v}, đứng ra làm chứng
+jrd_muoi.js	Dâng giấy biên nhận năm ấy lên Hoàng thượng
+jrd_nc.js	Xin Hoàng thượng cho viết thư khuyên cha thu mật lệnh, đóng cả ấn Đại Hy
+jrd_nc.js	Xin Hoàng thượng cùng đóng ấn vào lá thư ngươi viết cho cha
+jrd_nc.js	Xin cho cả hậu cung cùng đón Tết cố hương một lần
+jrd_nc.js	Xin Hoàng thượng dùng rượu thề cất ở cung mình
+jrd_pt.js	Công chúa Phù Tang hòa thân
+jrd_pt.js	Xin Hoàng thượng cho đốt lửa hiệu dọc bờ Minh Châu suốt ba đêm
+jrd_pt.js	Thả trăm ngọn đèn giấy trên biển, mỗi ngọn một tên
+jrd_pt.js	Xin bút mực, viết ngay một câu đáp giữa điện
+jrd_pt.js	Đọc bài thơ trăng của Trọng Lữ giữa bến
+jrd_pt2.js	Thắp đèn trước tượng, nguyện ăn chay ba năm thay cho chuyến đi của thầy
+jrd_pt2.js	Xin theo xa giá ra tận bến, tự tay dắt thầy lên thuyền
+jrd_pt2.js	Gửi Ô Cửu một vò rượu {land} kèm một lời hẹn: trả bạc thì có bến
+jrd_pt2.js	Xin dựng ở cửa bến Minh Châu một ngọn đèn biển, ba nước cùng giữ
+jrd_td.js	Xin Hoàng thượng phục tước cho nhà ngươi
+jrd_td.js	Giữ sổ tội, để {n1} không dám động đến nhà ngươi
+jrd_td.js	Xin Hoàng thượng đọc lại án cũ của cha, nhân công trận của em
+jrd_td.js	Xin Hoàng thượng nghe {foe} khai chống lại chính cha nàng
+jrd_thd.js	Xin Hoàng thượng cho ngươi tự tay biên tập Ngự tuyển
+jrd_thd.js	Xin Hoàng thượng lấy sách cha làm phép trị đê
+jrd_thd.js	Xin Hoàng thượng cho {n1} vào Ngự sử đài
+jrd_thd.js	Xin Hoàng thượng cho {n1} giữ lễ thầy trò với thần thiếp trọn đời
+jrd_tt.js	Xin Hoàng thượng cho cha truyền sổ môn sinh vào tay ngài
+jrd_tt.js	Xin Hoàng thượng ban cho phủ một tấm biển
+jrd_tt.js	Mời huynh cùng quỳ dâng sổ phủ lên Hoàng thượng
+jrd_tt.js	Xin Hoàng hậu cùng dâng sớ xóa mật ước trước Hoàng thượng
+jroute.js	Để ý một nam nhân
+jroute.js	Nghĩ cách trốn khỏi cung
+jroute.js	Thôi ý định trốn đi
+jroute.js	Dâng biểu xin xuất gia
+jroute.js	Xin về quê phụng dưỡng cha mẹ
+jroute.js	Xin phế làm thứ dân
+jroute.js	Xin rút thẻ bài, đóng cửa tĩnh dưỡng
+jroute.js	Để Tâm cơ quyết định
+jscent.js	Mua chuộc cung nữ coi lò hương
+jtsb.js	Chuyển đồ quý sang chỗ khác
+jtsb.js	Dặn giữ đèn nến cẩn thận
+jtsb.js	Cất đồ quý sang chỗ khác
+jttw.js	Cáo bệnh, lánh xa ân sủng
+## B. CLASS LISTS inside the 6103 authored names
+#DANGLING-END (name ends on a transitive verb/particle with its object dropped)
+j2	Thêu khăn bán ra ngoài	Thêu khăn bán lấy
+j67	Bảo ông tự dâng lên	Bảo ông tự dâng
+j67	Ghi nhớ, rồi sửa sai đi khi gửi	Sửa tin khi gửi
+j67	Giữ kỹ, không cho ai biết	Giữ kín không nói
+j67	Khuyên ma ma tự nhận	Khuyên ma ma nhận
+j67	Làm đúng như cô mẫu dặn	Làm đúng lời dặn
+j67	Lặng im, không kể công	Lặng im không kể
+j67	Xin cho con học ở Thượng thư phòng cùng Thái tử	Xin con học cùng
+j67	Đánh cờ theo cách của mình: gom chứng cứ rồi mới dâng	Gom chứng rồi dâng
+j7	Cắt bổng lộc cung nhân để dâng	Cắt bổng lộc dâng
+j7	Để con tiếp tục kết giao	Để con kết giao
+j77	Nhờ thái giám dẫn vào	Nhờ thái giám dẫn
+j83	Nhờ thái giám mua đồ	Nhờ thái giám mua
+j96	Dừng lại hỏi một câu xã giao	Dừng hỏi xã giao
+j96	Không trả lời, chỉ nắm tay chàng	Nắm tay không nói
+jend14	Nhờ Thái hậu chỉ bảo	Thái hậu chỉ bảo
+jend14	Thưa: lấy phép mà giữ	Thưa lấy phép giữ
+jend14	Thưa: lấy đức mà giữ	Thưa lấy đức giữ
+jend14	Thưa: thần thiếp không dám nhận	Thưa không dám nhận
+jorigins	Giữ thư lại, chưa tâu	Giữ thư chưa tâu
+jrcv	Tiếp rồi đem chuyện đi kể	Tiếp rồi đem kể
+jrd_bd	Lặng im, không hỏi thêm	Lặng im chẳng hỏi
+jrd_bd	Sai Bạc Đồ xuống xem rồi về kể	Sai xem về kể
+jrd_bd	Xin Đô hộ giữ ải, chỉ đánh nếu vương thúc vượt ải	Cầu Đô hộ giữ
+jrd_bd2	Bảo lão tướng: luật Đại Hy không nhận lạc đà thay đầu	Bảo luật không nhận
+jrd_bd2	Gửi trả quan trấn thủ, khuyên ông tâu thẳng	Trả lệnh khuyên tâu
+jrd_bd2	Xin ghi sổ cho ai muốn ở lại	Ghi sổ người ở
+jrd_bd2	Đòi thư lại trả bạc cho người chạy nạn	Bắt thư lại hoàn
+jrd_ch	Báo Thái hậu, để bà tự đòi	Báo bà tự lấy
+jrd_ch	Cho người lẻn vào lấy	Cho người lẻn lấy
+jrd_ch	Hỏi ai đã kể với cô mẫu	Hỏi ai đã kể
+jrd_ch	Hỏi {maid} đã kể với ai	Hỏi cung nữ kể
+jrd_ch	Nhờ ma ma Đức Thọ cung khuyên nàng	Nhờ ma ma khuyên
+jrd_ch	Tìm cách để cô mẫu chịu nghe	Tìm cách khuyên
+jrd_ch	Để hộp đến Càn Ninh cung, rồi xin Hoàng hậu trả	Xin Hoàng hậu hoàn
+jrd_ch	Đứng cạnh {v}, chờ bà gọi cả hai	Chờ bà gọi
+jrd_cn	Bảo nàng ta đi, tự nói với {v}	Bảo nàng tự nói
+jrd_cn	Gật đầu, để nàng nói hết	Gật đầu để nói
+jrd_cn	Không ép, chờ nàng tự nói	Chờ nàng tự nói
+jrd_cn	Nắm tay nàng, hứa không bỏ	Nắm tay hứa giữ
+jrd_cn	Tin nàng ta, mời cùng tìm sự thật	Mời nàng cùng tìm
+jrd_cn	Xin Hoàng thượng thôi hỏi	Xin vua thôi hỏi
+jrd_cn	Xin xét đến cùng, gọi tên kẻ tham	Xin xét đến cùng
+jrd_cn	Đưa thợ kim hoàn ra đối	Gọi thợ kim hoàn
+jrd_cn	Để nàng tự nói bằng lời mình	Để nàng tự nói
+jrd_cn	Để nàng vào, cho người canh	Cho vào canh giữ
+jrd_cnv	Báo {mis} rằng ông đã nói	Báo rằng ông nói
+jrd_cnv	Cho người ra Hoàng lăng tìm	Ra Hoàng lăng tìm
+jrd_cnv	Ghi lại lời nàng nói	Ghi lời nàng nói
+jrd_cnv	Gửi bánh, hỏi thăm Xuân Đào	Gửi bánh thăm hỏi
+jrd_cnv	Hỏi nàng ai dạy nói	Hỏi ai dạy nói
+jrd_cnv	Hỏi nàng muốn nói đến đâu	Hỏi nàng muốn nói
+jrd_cnv	Khuyên ma ma nói với Phùng cô cô	Khuyên ma ma nói
+jrd_cnv	Lặng lẽ nhận, không nói gì	Lặng lẽ nhận
+jrd_cnv	Mời ma ma ra nói với người của {v}	Mời ma ma nói
+jrd_cnv	Mời ma ma đứng ra nói	Mời ma ma nói
+jrd_cnv	Nhận hộp, hứa giữ người trong ấy	Nhận hộp hứa giữ
+jrd_cnv	Nhận lời, làm như nàng dặn	Nhận lời nàng dặn
+jrd_cnv	Nhận việc, không hỏi điều kiện	Nhận việc không hỏi
+jrd_cnv	Nhờ người dò ai giữ lại	Nhờ dò ai giữ
+jrd_cnv	Quỳ xin Thái hậu cho tra đến cùng	Quỳ xin tra cùng
+jrd_cnv	Quỳ xuống nghe, không hỏi	Quỳ nghe không hỏi
+jrd_cnv	Sai người thân tín đem đi, dặn không mở	Sai thân tín đem
+jrd_cnv	Thề chưa nói với ai	Thề chưa nói
+jrd_cnv	Tìm a hoàn ấy hỏi	Tìm a hoàn hỏi
+jrd_cnv	Xin Hoàng hậu cho ở lại	Xin Hậu cho ở
+jrd_cnv	Xin ma ma tự giữ đến khi khỏe	Xin ma ma giữ
+jrd_cnv	Xin ma ma đứng ra giao	Xin ma ma giao
+jrd_cnv	Để Xuân Đào tự nói	Để Xuân Đào nói
+jrd_cnv	Để hai thầy trò cũ nói chuyện	Để thầy trò nói
+jrd_cnv	Để ma ma báo lên Tổng quản	Để ma ma báo
+jrd_dtq	Chờ người khác tìm ra	Chờ người khác tìm
+jrd_dtq	Giữ lời, chờ ngài hỏi	Giữ lời chờ hỏi
+jrd_dtq	Hỏi khéo thầy ấy giờ ở đâu	Hỏi nơi thầy ở
+jrd_dtq	Kể hết những gì đã tìm được	Kể hết đã tìm
+jrd_dtq	Nhờ Thái hậu giữ tráp đến ngày xử	Nhờ Thái hậu giữ
+jrd_dtq	Nhờ huynh trưởng báo Đại Lý tự đi tìm	Nhờ huynh đi tìm
+jrd_dtq	Nhờ {eun} mang thư khuyên ông trao thẳng cho vua	Nhờ mang thư khuyên
+jrd_dtq	Thưa: gọi là “trao trả” thay vì “chuộc”	Đổi cách gọi
+jrd_dtq	Viết thư khuyên phó tướng giao	Khuyên phó tướng giao
+jrd_dtq	Xin Thái hậu mời ngài sang dùng trà	Xin Thái hậu mời
+jrd_dtq	Xin cha tự ra nhận rồi dâng	Xin cha tự dâng
+jrd_dtq	Xin ngài cho người của ngài đi nhận	Xin cử người nhận
+jrd_dtq	Để Ngự sử dâng chứng cứ lên quan xử	Để Ngự sử dâng
+jrd_dtq	Để Đại Lý tự tự tìm	Để Đại Lý tìm
+jrd_muoi	Hỏi nàng về giấy biên nhận năm ấy	Hỏi giấy biên nhận
+jrd_muoi	Nhận lời, lấy diêm dẫn	Nhận lời lấy dẫn
+jrd_muoi	Trả sổ cho {v} tự giữ	Trả sổ tự giữ
+jrd_muoi	Tâu: thần thiếp không dám	Không dám tâu
+jrd_muoi	Đến Đức Thọ cung cùng lúc	Đến Đức Thọ cùng
+jrd_muoi	Để nó đổi chủ, chờ xem ai nhận	Chờ xem ai nhận
+jrd_nc	Giữ kín, không báo lão {kha}	Giữ kín không báo
+jrd_nc	Gửi bạc qua lão {kha} mua lộ dẫn	Bạc mua lộ dẫn
+jrd_nc	Thưa: thần thiếp chỉ nói khi ngài hỏi	Thưa nói khi hỏi
+jrd_nc	Xin Hoàng thượng cho thái y theo sứ đoàn	Thái y đi cùng
+jrd_nc	Xin Thái hậu chỉ dạy nên mặc gì	Xin Thái hậu dặn
+jrd_pt	Bước ra khỏi rèm, quỳ lạy cùng đại sứ	Ra rèm quỳ cùng
+jrd_pt	Nghe lão kể, ghi lại từng lời	Nghe lão kể
+jrd_pt	Ra cửa, mời đại sứ vào cùng mình	Mời sứ vào cùng
+jrd_pt	Tin lão, xin thứ sử trả lại tay nải	Xin thứ sử hoàn
+jrd_pt	Xin Hoàng thượng cho một quan Đại Hy đi cùng	Xin quan đi cùng
+jrd_pt	Xin một tay lái Tân La dẫn đường	Xin tay lái dẫn
+jrd_pt	Xin thứ sử ghi tên người đã mở rương	Ghi tên người mở
+jrd_pt	Đề nghị: không gọi gì, chỉ ghi ‘gửi {land}’	Đề nghị không gọi
+jrd_pt2	Giữ thư, không đem ra	Giữ thư không đem
+jrd_pt2	Mời Kim Hựu Thành vào cung, hỏi y muốn gì	Mời y vào hỏi
+jrd_pt2	Thưa: che những người giữ lời	Thưa che người giữ
+jrd_pt2	Thưa: thợ rèn là người của {pv}, không thể cho	Thưa không thể giao
+jrd_pt2	Để Binh bộ giữ, chờ chỉ	Để Binh bộ giữ
+jrd_pt2	Để thứ sử hỏi cung theo phép	Để thứ sử hỏi
+jrd_td	Cho người vào lãnh cung hỏi	Vào lãnh cung hỏi
+jrd_td	Cho phu nhân ghé vào nói thay ông	Mời phu nhân nói
+jrd_td	Giao cho Ngự sử giữ	Giao Ngự sử giữ
+jrd_td	Gom lời người thế giao	Gom lời thế giao
+jrd_td	Gom lời người thế giao đã đổi tên ngươi	Gom lời thế giao
+jrd_td	Im lặng, để lão quan bộ Lễ tâu	Để Lễ quan tâu
+jrd_td	Lo cho người quê đứng ra nhận	Nhờ người quê nhận
+jrd_td	Nhờ Ngự sử dâng thay	Nhờ Ngự sử dâng
+jrd_td	Nhờ lái buôn đưa em đổi doanh	Nhờ lái buôn đưa
+jrd_td	Nhờ lão Ngự sử môn sinh cũ của cha nói thay	Nhờ Ngự sử nói
+jrd_td	Nhờ lão quan bộ Lễ dâng sớ trước	Nhờ Lễ quan dâng
+jrd_td	Nhờ người đủ cao xin giữ sổ	Nhờ người cao giữ
+jrd_td	Nhờ phó tướng giữ em bên mình	Nhờ phó tướng giữ
+jrd_td	Nhờ phó tướng đưa em về hậu doanh	Nhờ phó tướng đưa
+jrd_td	Nhờ trạm dịch quân đưa thư	Nhờ trạm dịch đưa
+jrd_td	Sai {maid} ra cửa cung nghe ngục tốt thuật lại	Nghe ngục tốt kể
+jrd_td	Xin Thái hậu dâng thay	Xin Thái hậu dâng
+jrd_td	Xin xử đến cùng, không tha ai	Xin xử đến cùng
+jrd_td	Để Ngự sử dâng sớ trước hắn	Để Ngự sử dâng
+jrd_td	Để Nội vụ phủ giải thích	Để Nội vụ nói
+jrd_td	Để lão quản gia kể hết	Để quản gia kể
+jrd_td	Để quan Hình bộ hỏi cho	Để Hình bộ hỏi
+jrd_td	Đỡ bà dậy, nghe bà nói	Đỡ bà nghe nói
+jrd_thd	Chuẩn bị lời nói duy nhất	Chuẩn bị lời nói
+jrd_thd	Cúi đầu, không dặn gì	Cúi đầu không dặn
+jrd_thd	Cất thư, không nói với ai	Cất thư không nói
+jrd_thd	Dạy bọn trẻ tự đặt câu hỏi	Dạy trẻ tự hỏi
+jrd_thd	Khuyên ông lão đừng nói nữa	Khuyên ông thôi nói
+jrd_thd	Từ chối, xét đến cùng	Khước từ xét cùng
+jrd_thd	Xin Thái hậu cho viết xong rồi thưa	Viết xong rồi thưa
+jrd_thd	Xin lão tự dâng lên Đại Lý tự	Xin lão tự dâng
+jrd_thd	Để bản dâng tự nói	Bản dâng tự nói
+jrd_thd	Để lão thư lại tự dâng	Để lão tự dâng
+jrd_thd	Để {n1} tự nói với mẹ	Để nó tự nói
+jrd_tt	Nhận, xin Hoàng hậu chỉ bảo	Xin Hậu chỉ bảo
+jrd_tt	Quỳ xin Hoàng thượng đừng hỏi	Quỳ xin đừng hỏi
+jrd_tt	Thần thiếp không nên nói	Thưa không dám nói
+jreign	Nhờ người ngoài cung tìm	Nhờ người ngoài tìm
+jreign	Nhờ người nhà đi tìm	Nhờ người nhà tìm
+jreign	Thưa rằng không tiện hỏi	Thưa không tiện hỏi
+jreign	Đóng cửa, không dám mở	Đóng cửa không mở
+jreign	Đợi ngày mệnh phụ vào cung, nhờ mang ra	Nhờ mệnh phụ mang
+#HAU (bare «Hậu» for Hoàng hậu)
+j67	Giữ mật ước, đòi Hoàng hậu che chở ngươi	Đòi Hậu che chở
+j67	Gặp Hoàng hậu nói chuyện	Gặp Hậu nói chuyện
+j67	Ngầm bắt tay Hoàng hậu	Ngầm bắt tay Hậu
+j67	Tự đến xin Hoàng hậu nương tay	Xin Hậu nương tay
+j67	Xin Hoàng hậu đứng ra che chở	Nhờ Hậu che chở
+jrd_bd2	Mời Hoàng hậu xem hộp trầm của ngươi	Mời Hậu xem hộp
+jrd_cnv	Báo Hoàng hậu {v} dòm ngó người các cung	Báo Hậu dòm ngó
+jrd_cnv	Xin Hoàng hậu cho ở lại	Xin Hậu cho ở
+jrd_cnv	Để Hoàng hậu tự xét	Để Hậu tự xét
+jrd_dtq	Nhờ Hoàng hậu chuyển lời	Nhờ Hậu chuyển lời
+jrd_dtq	Nhờ Hoàng hậu gác lời ấy	Nhờ Hậu gác lời
+jrd_dtq	Thẳng thắn xin Thái hậu	Thẳng thắn cầu Hậu
+jrd_dtq	Trình Hoàng hậu, xin bà làm chứng	Trình Hậu làm chứng
+jrd_pt2	Dâng lời khai lên Hoàng hậu	Dâng lời khai Hậu
+jrd_pt2	Mời Hoàng hậu xem đao và thư của {pv}	Mời Hậu xem đao
+jrd_tt	Chờ Hoàng hậu tự cho xem	Chờ Hậu cho xem
+jrd_tt	Giữ ước, cứu Hoàng hậu	Giữ ước cứu Hậu
+jrd_tt	Gặp Hoàng hậu nói thẳng	Gặp Hậu nói thẳng
+jrd_tt	Lo trọn, để Hoàng hậu nổi bật	Nhường Hậu nổi bật
+jrd_tt	Nhận, xin Hoàng hậu chỉ bảo	Xin Hậu chỉ bảo
+jrd_tt	Nói rõ trước Hoàng hậu	Nói rõ trước Hậu
+jrd_tt	Xin Hoàng hậu bỏ qua cho cả hai	Xin Hậu bỏ qua
+jrd_tt	Xin Hoàng hậu giữ ước	Xin Hậu giữ ước
+jrd_tt	Xin Hoàng hậu tra rõ	Xin Hậu tra rõ
+jrd_tt	Xin Hoàng hậu tự đề cử ngươi	Xin Hậu đề cử
+## C. THE 150 SAMPLE PAIRS (seed 20260202; shard TAB full → short)
+1	jreign	Nhờ Hoàng hậu nói giúp một lời → Nhờ nói giúp lời
+2	jrd_muoi	Xin Thái hậu che chở → Xin được bảo hộ
+3	j2	Luyện cầm kỳ thi họa → Luyện cầm kỳ họa
+4	jrd_ch	Thưa với vua lời của chính mình → Thưa lời của mình
+5	jrd_ch	Xin được đọc cả hai bản trình → Xin đọc hai bản
+6	jrd_bd2	Xin Hoàng thượng sai cấm quân bắt quản sự → Xin sai cấm quân
+7	jrd_muoi	Nhận lời, lấy diêm dẫn → Nhận lời lấy dẫn
+8	jrd_tt	Xin cha bản mật ước → Xin cha mật ước
+9	jkc3a	Khuyên cha ở lại kinh thành → Ở lại kinh thành
+10	jrd_td	Đem quà trình Hoàng thượng → Đem quà trình vua
+11	jrd_nc	Viết biểu tự trình bày, dâng riêng lên Hoàng thượng → Viết biểu dâng riêng
+12	jrd_muoi	Xin Hoàng hậu nói với Hoàng thượng một lời → Nhờ tâu giúp vua
+13	jrd_bd2	Đòi thư lại trả bạc cho người chạy nạn → Bắt thư lại hoàn
+14	jrd_ch	Giữ thế, chờ người khác đi trước → Giữ thế chờ trước
+15	jrd_dtq	Xin ngài giao cho {eun} mang → Giao người mang đi
+16	jrd_ch	Đến yến, nhắc chuyện cô mẫu → Dự yến nhắc chuyện
+17	jrd_dtq	Báo Hoàng hậu: thái giám xuất cung quá nhiều → Báo Hoàng hậu
+18	jrd_muoi	Không nói, để ngài tự xét → Không nói để xét
+19	jstip	Sai ${m.name} đòi lại phần bị cắt xén → Đòi lại phần cắt
+20	jrd_bd2	Sai người mua chuộc lính giữ cửa nhỏ → Mua chuộc lính gác
+21	jrd_nc	Bảo lão {kha} đốt rương ngay trong đêm → Bảo lão đốt rương
+22	jrd_cnv	Ở lại canh đến sáng → Thức canh đến sáng
+23	j67	Mời thái y chứng minh không phải do học → Mời thái y chứng
+24	jkc3b	Bảo gia nhân trông lầm người → Bảo gia nhân
+25	jrd_pt	Nhận đó là ngọc hồi môn của mình → Nhận ngọc hồi môn
+26	jrd_thd	Khuyên cha nhận, giữ hắn gần → Khuyên cha giữ hắn
+27	j95b	Hoàng thượng phiền muộn, tìm người thân → Vua tìm người thân
+28	jrd_td	Hỏi lại nàng về {n1} → Hỏi lại nàng
+29	j67	Gửi lễ cho cha trước → Gửi lễ cha trước
+30	jkc3a	Cư xử như mọi ngày → Cư xử như thường
+31	jrd_ch	Xin Hoàng thượng hỏi Thái hậu → Hỏi ý Thái hậu
+32	jrd_pt	Xin Hồng Lư tự gửi bản sao lệnh về → Xin bản sao lệnh
+33	jrd_cn	Gom bạc dần, chưa trả → Gom bạc dần
+34	jrd_nc	Im lặng chờ ngài nói → Im lặng chờ ngài
+35	jrd_td	Rỉ cho nàng một tin sai → Rỉ tin giả
+36	jrd_td	Gửi than và áo ấm đến → Gửi than áo ấm
+37	jreign	Chép kinh cầu an biên ải → Chép kinh cầu an
+38	jrd_cn	Gửi {v} một lời bóng gió → Gửi lời bóng gió
+39	jrd_dtq	Để cha giữ sớ, làm sức ép → Để cha giữ sớ
+40	jrd_ch	Sang Dưỡng Tâm điện, nửa đêm về → Sang Dưỡng Tâm điện
+41	jrd_dtq	Xin cha nhận một phần lỗi → Xin cha nhận lỗi
+42	j67	Làm đúng như cô mẫu dặn → Làm đúng lời dặn
+43	jrd_muoi	Xin Hoàng thượng đọc cả sổ đê → Xin vua đọc đê
+44	jrd_dtq	Đáp: con là phi tần của vua → Đáp phi tần vua
+45	jrd_cnv	Báo tin vui vào ngục → Báo tin vào ngục
+46	j67	Đáp lễ, tỏ ra thân thiết → Đáp lễ thân thiết
+47	j67	Biển ngự bút «Trung hiếu lưỡng toàn» → Biển ngự bút
+48	j67	Giải thích ý nghĩa con hạc → Giải nghĩa con hạc
+49	jrd_cn	Hỏi người em trai ấy → Hỏi người em trai
+50	jrd_bd2	Giữ thư, không tâu, chờ xem ai thắng → Giữ thư chờ xem
+51	jrd_tt	Tạ ơn, nói công là của Hoàng hậu → Tạ ơn Hoàng hậu
+52	jrd_nc	Xin mở xe trước mặt Lễ bộ → Xin mở xe khám
+53	jrd_bd	Nhận lời, để nhà {v} lo quân lương → Để lo quân lương
+54	jrd_dtq	Chép kinh dâng Thái hậu → Dâng kinh Thái hậu
+55	jrd_nc	Xin tự cấm túc chờ tra xét → Xin tự cấm túc
+56	jrd_bd	Cho người canh người của Nê Niết Sư → Canh người sứ
+57	j96	Lẻn ra sau giả sơn, nói với chàng một lời → Gặp chàng giả sơn
+58	j96	Giả vờ không hiểu nàng nói gì → Giả vờ không hiểu
+59	jrd_cnv	Gật đầu cho {v} yên, không làm gì → Gật đầu làm ngơ
+60	jkc3a	✦ Cải trang nam nhi, theo quân ra Nhạn Môn → Cải trang theo quân
+61	jrd_muoi	Tâu: thần thiếp không rõ việc nhà → Không rõ việc nhà
+62	jrd_bd2	Ra cửa Tây tiễn chàng, công khai → Tiễn chàng công khai
+63	jrd_dtq	Nhờ Hoàng hậu chuyển lời → Nhờ Hậu chuyển lời
+64	jrd_bd2	Xin cho người vào, đao để lại ngoài ải → Xin cho vào
+65	j67	Đứng dậy đáp sắc sảo → Đáp sắc sảo
+66	jrd_cnv	Nhắc {mis} Xuân Đào đã chịu những gì → Nhắc nỗi khổ nàng
+67	jrd_bd	Tâu: Nê Niết Sư là con trưởng của {pv}, xin ban ấn cho em → Xin ban ấn em
+68	jrd_thd	Cho người hỏi chuyện vợ hắn → Hỏi chuyện vợ hắn
+69	jrd_nc	Cho người đi dập lời đồn → Dập lời đồn
+70	jrd_thd	Để mặc, chỉ xin ghi tên cha dạy chữ → Xin ghi tên cha
+71	jrd_tt	Tra sổ ra vào cổng kinh thành → Tra sổ cổng kinh
+72	jrd_nc	Gửi bản thảo cho {pa} xem → Gửi bản thảo xem
+73	jrd_dtq	Xin thưởng quân sĩ, cha dâng binh phù → Xin thưởng quân sĩ
+74	jrd_nc	Xin xếp hai nước ngồi đối diện → Xếp ngồi đối diện
+75	jrd_ch	Cho {maid} làm thân với cung nữ ấy → Sai người làm thân
+76	jrd_bd2	Giữ khúc ca không lời → Giữ khúc không lời
+77	jrd_cnv	Tìm cách vào gặp nàng → Tìm cách vào gặp
+78	jrd_tt	Xin chiếu nói rõ cha bị oan → Xin chiếu rõ oan
+79	jrd_dtq	Thêu một tấm bản đồ ải bắc → Thêu bản đồ ải
+80	jrd_pt	Mời {v} đứng cạnh mình tiễn sứ → Mời đứng cạnh tiễn
+81	jrd_pt2	Bỏ bạc lo gia hạn độ điệp → Gia hạn độ điệp
+82	jrd_ch	Dâng ấn cho Trung cung → Dâng ấn Trung cung
+83	jrd_ch	Để mọi lời nghi dồn về {v} → Dồn nghi sang người
+84	jrd_muoi	Để yên, lo việc muối quan cho tốt → Lo việc muối quan
+85	jrd_pt2	Mời Từ bộ đến niêm phong tháp ngay → Mời niêm phong tháp
+86	jrd_pt	Xin Hoàng thượng tự xét → Xin vua tự xét
+87	j99succ	Xin tân đế ân xá phi tần tiên đế → Ân xá phi tần
+88	jrd_cnv	Xin vào thỉnh an cùng lúc, đối mặt → Xin vào đối mặt
+89	jrd_ch	Xin hai bên cùng viết phương, ngươi chọn từng vị → Cùng viết phương
+90	jrd_bd2	Bảo lão tướng: đổi cả bạc giữ lửa, ta trả giá cao → Bảo đổi bạc lửa
+91	j76	Trò chuyện với cung nữ → Trò chuyện cung nữ
+92	jrd_nc	Xin Hoàng thượng cho rước tượng sang chùa → Rước tượng sang chùa
+93	jrd_cnv	Báo Nội vụ phủ xử theo phép → Báo Nội vụ phủ
+94	jrd_pt2	Im lặng, xin Hoàng thượng xét → Làm ngơ
+95	jrd_pt2	Giao thầy cho chùa tự lo → Giao chùa tự lo
+96	jrd_ch	Trả về cho họ Lâm → Trả về họ Lâm
+97	jrd_pt	Xin gọi Nham Lão làm chứng → Gọi lão làm chứng
+98	jrd_dtq	Xin ngài đưa cả hài cốt anh {v} vào hòa ước → Xin đưa hài cốt
+99	jrd_ch	Bù bạc từ cung mình → Bù bạc cung mình
+100	jrd_bd2	Cho ngục tốt mở cửa, đưa chàng ra cửa Tây → Mở cửa đưa chàng
+101	j67	Thưa khéo: con còn non, sợ hỏng việc → Thưa khéo con non
+102	jrd_cnv	Lo bạc đút lót người coi Tân Giả khố → Lo bạc đút lót
+103	jrd_cnv	Làm như không biết, nói chuyện vặt → Làm như không biết
+104	jrd_cnv	Hỏi vì sao phải giấu → Hỏi vì sao giấu
+105	jrd_tt	Để huynh đứng một mình, tự giữ phần mình → Để huynh đứng riêng
+106	jrd_td	Thưa: thần thiếp không dám bàn việc triều → Thưa không dám bàn
+107	jrd_nc	Xin Nội vụ phủ đổi chỗ → Xin đổi chỗ
+108	jrd_bd	Thưa: việc của Thượng tứ viện, thần thiếp không dám bàn → Không dám bàn
+109	j67	Tìm lại người đưa bạc → Tìm người đưa bạc
+110	jrd_dtq	Đóng cửa cung, không dính vào → Đóng cửa tránh việc
+111	j67	Bán trang sức góp quân lương → Bán trang sức
+112	jrd_cn	Đưa ra lời của lão thái giám → Đưa lời lão giám
+113	jrd_bd2	Đến Thận hình ty nhận nàng là người của ngươi → Nhận nàng người mình
+114	jrd_dtq	Viết thư hỏi cha tướng giữ thành là ai → Hỏi ai giữ thành
+115	jrd_cnv	Xin nghỉ ốm tránh mặt → Xin nghỉ ốm
+116	j67	Trình hộp quà lên Thái hậu → Trình hộp quà
+117	jrd_thd	Khuyên {n1} yên phận làm quan → Khuyên yên phận quan
+118	jrd_dtq	Bảo họ đi ngay, không chờ → Bảo họ đi ngay
+119	jrd_nc	Xin một phong hiệu cho mình → Xin một phong hiệu
+120	jrd_pt2	Cho thủy quân đánh úp ban đêm → Đánh úp ban đêm
+121	jrd_bd	Mời Đạt Lỗ vào cung uống rượu → Mời uống rượu
+122	jcardv2	Theo Thái hậu đi lễ chùa ngoài cung → Theo hầu lễ chùa
+123	jrd_cnv	Nhận sổ lệ mới, lén đối chiếu → Nhận lệ đối chiếu
+124	j67	Ép hắn khai không công → Ép hắn khai
+125	j67	Đổi im lặng lấy việc thả thuyền → Mua sự im lặng
+126	jrd_bd	Xin ngài cùng đi một chuyến ra ải → Xin cùng ra ải
+127	jrd_nc	Xin Hoàng thượng giao Lễ bộ xét → Giao Lễ bộ xét
+128	jrd_cnv	Kể lại một chuyện cũ của {mis} → Kể chuyện cũ
+129	jrd_pt2	Mời {v} cùng nghe Tịnh Viên giảng kinh → Mời cùng nghe giảng
+130	jrd_tt	Xin Hoàng hậu tra rõ → Xin Hậu tra rõ
+131	jrd_bd	Báo Tổng quản Thượng tứ viện tra xét → Báo Tổng quản xét
+132	j67	Lần theo người giả ấn → Truy kẻ giả ấn
+133	jrd_ch	Giữ ba thang thuốc lại → Giữ ba thang thuốc
+134	j67	Thưa: con muốn tự đứng được để báo đáp cô mẫu → Thưa muốn tự đứng
+135	jrd_dtq	Giả nhận lời để lấy bản gốc → Giả nhận lấy bản
+136	j95b	Nội vụ phủ chia lụa → Nội vụ chia lụa
+137	jend14	Tiến cử một phi tần hiền → Tiến cử phi hiền
+138	jworld2	Mở kho cung mình cho kiểm → Mở kho cho kiểm
+139	jend14	Mời thái y giỏi nhất → Mời thái y giỏi
+140	jrd_pt	Khen bản thảo, không đổi gì → Khen bản thảo
+141	jrd_bd	Đáp: ngai vàng cần một người mạnh → Cần người mạnh
+142	jcardv2	Đổi thẻ ở Kính sự phòng → Đổi thẻ Kính sự
+143	jrd_td	Đổi đường thư, bỏ qua hắn → Đổi đường thư
+144	jrd_muoi	Dạy nàng cách kiếm bạc → Dạy cách kiếm bạc
+145	j67	Thưa: nô tỳ chỉ làm phận sự, công là của chủ → Thưa công của chủ
+146	jrd_muoi	Nhường ngài, ở lại trong cung → Ở lại trong cung
+147	jrd_tt	Mời lại huynh một chén → Mời huynh một chén
+148	jrd_muoi	Để huynh đi thi khoa cử → Cho huynh đi thi
+149	jrd_thd	Nghe cha, chỉ dâng sách → Nghe cha dâng sách
+150	jrd_ch	Bắt biểu ca tự đến nhận lỗi → Bắt tự nhận lỗi
