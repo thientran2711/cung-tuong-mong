@@ -90,3 +90,17 @@ KIT CHECK: one new kit part jkactcol.js kitActCols (KIT §6.2n-2, canon overwrit
 LOOK (author's UI tour before = LIVE / after, Fold + iPad, real art; I looked at cmp-p30 fold/ipad, cmp-q72-ipad, cmp-noan-ipad): Tư trang › Việc «Mua đồ / Xin đồng minh» 2 columns, one size, titles one line, no cut text ✔; iPad Việc nhờ panel = act cards, the stage board no longer leaks into #panel ✔; Nợ ân «Nhờ … trả ân» text now inside the card («… La Lệ Hoa 1» glued) ✔. FYI (not this unit): Nợ ân act cards have an EMPTY picture frame before and after → kit-act-art-all family (owner 01/12 «mọi nút hành động phải có hình minh họa»).
 Laws: 9 (kit part, KIT.md + sample) ✔ · 10 (long rows or 2 columns picked by text, one set one size) ✔ · 11 (every act list family, scans both devices) ✔ · 3 (unit / number stay readable) ✔.
 ### VERDICT: ★ PASS → LB-1: LAND READY review/kit-act-2col 7248ee63 (FF of LIVE b11f392e). Land order note (author): whichever of act-2col / kit-act-art-all lands second restacks and re-runs the other's scan.
+
+## REVIEW 8 — newlife-leak family + shown-odds chest review/kit-newlife-leak-2 f31bf72d (B-KIT-PK-3 jobs 7a + 7b; KEEPER OK keeper 18; B-QC-3 QUICKCHECK PASS on b05983ba)
+KIT CHECK: no new part / CSS; per-life resets inside existing kit stores (jopic logs, j19 KLO/KLR, jk2b kfxGone, jfigseal kfsGc) + game stores (jcardv, jrcp, jdayq, jdlgs …); j85 virtue-odds wrapper skips `open` options (card == roll, law 4).
+Merge on LIVE 48a27e70 = **review/kit-newlife-leak-rv11 6bb9ff08** (built-only conflict → rebuilt; ancestor = origin/main).
+| check (built rv11) | result |
+|---|---|
+| newlife-leak ×3 | FAIL 0 ×3 (1999 names each) |
+| talk-virtue-open-scan | PASS (23 targets, 8 open options with odds, moved by virtue 0) |
+| shown-odds ×2 · shown-odds-spend | 75/75 + 78/78 shown == rolled · 44/44 |
+| chest-virtue-shot Fold / iPad | card 38 «Khó lường» = pick 38 · card 27 «Hiểm» = pick 27, errs [] (turned card not caught by the probe — numbers are the evidence, as author says) |
+| kit-hint-winloss · kit-q-raw (jk2b / j63 / jopic touched) | ALL PASS 672/672 · ALL PASS |
+| one-core-guard · life-store-scan | PASS · LIFE 62 / ALLOW 30 / OPEN 725 (census) |
+OD rule 6: no frame look changed; the only visible change is the chest card's odds word in virtue lives (now = its pick screen). FYI (LIVE, not this unit): the chest pane tags the rival figure «Hoàng hậu / Rương của Hoàng hậu Phùng Hải Lan» and shows a «Rương» text placeholder frame.
+### VERDICT: ★ PASS → LB-1: LAND READY review/kit-newlife-leak-rv11 6bb9ff08
