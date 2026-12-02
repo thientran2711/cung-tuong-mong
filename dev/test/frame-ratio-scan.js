@@ -35,13 +35,13 @@ const MEASURE=()=>{const vis=e=>!!(e&&e.getClientRects().length&&getComputedStyl
     if(v){const top=typeof kitFigTop==='function'?kitFigTop(v):v.t;const ht=v.ht!=null?v.ht:top;body=fig.z.height*Math.max(.05,v.b-ht);core=fig.z.width*((v.cr!=null?v.cr:v.r)-(v.cl!=null?v.cl:v.l));paint=fig.z.width*(v.r-v.l)}
     else{body=fig.z.height*.85;core=fig.z.width*.5;paint=fig.z.width*.7}}
    const info=[...d.querySelectorAll(INFO)].filter(e=>vis(e)&&!c.contains(e)&&!e.closest(COL))[0];const iw=info?Math.round(info.getBoundingClientRect().width):Math.round(r.width-q.width);
-   const need=body*R+2*EDGE;const flags=[];
+   const need=body*R+2*EDGE;const flags=[];/* the mini-game frame's left plate (.kgfig, KIT §82 KG82_MGBG) is a PICTURE (figure painted on its subject scene, the stage rule §33), not a figure column: reported as PLATE, never flagged */if(c.classList.contains('kgfig'))return {colW:Math.round(q.width),colH:Math.round(q.height),colPct:+(q.width/r.width).toFixed(3),body:Math.round(body),core:Math.round(core),paint:Math.round(paint),need:Math.round(need),colPerBody:body?+(q.width/body).toFixed(3):null,infoW:iw,src,cls:String(c.className).slice(0,40),flags:[],plate:1};
    if(!fig||fig.z.height<.3*q.height)flags.push('EMPTY');
    if(fig&&body>0&&q.width>body*R*1.25+2*EDGE)flags.push('WIDE');
    if(fig&&body>0&&body<MH*.9)flags.push('TINY');
    return {colW:Math.round(q.width),colH:Math.round(q.height),colPct:+(q.width/r.width).toFixed(3),body:Math.round(body),core:Math.round(core),paint:Math.round(paint),need:Math.round(need),
     colPerBody:body?+(q.width/body).toFixed(3):null,infoW:iw,src,cls:String(c.className).slice(0,40),flags}});
-  const mb=d.querySelector('#mb');const dbg={ksz:d.dataset.ksz,lay:d.dataset.lay,nar:d.dataset.narrow,shrink:d.__kszShrink,mh:getComputedStyle(d).maxHeight,mbk:mb?[...mb.children].map(c=>String(c.className).slice(0,24)+':'+c.offsetHeight):[]};
+  const mb=d.querySelector('#mb');const sc=e=>e&&e.scrollHeight>e.clientHeight+1&&/(auto|scroll)/.test(getComputedStyle(e).overflowY);const optScroll=[...d.querySelectorAll('.opts')].some(o=>vis(o)&&sc(o))||sc(d)||sc(mb)||[...d.querySelectorAll('.k3right,.kpdr,.kpscroll')].some(e=>vis(e)&&sc(e));const dbg={optScroll,ksz:d.dataset.ksz,lay:d.dataset.lay,nar:d.dataset.narrow,shrink:d.__kszShrink,mh:getComputedStyle(d).maxHeight,mbk:mb?[...mb.children].map(c=>String(c.className).slice(0,24)+':'+c.offsetHeight):[]};
   return {dbg,frame:String(d.className).slice(0,70),title,w:Math.round(r.width),h:Math.round(r.height),cols:rows}})};
 
 /* extra stops: one frame of every family the tour may not reach (v3 news / choice with and without a person, long choice, the coach person dialog
@@ -75,10 +75,10 @@ const ROWS=[];let N=0;
  await b.close();
  fs.writeFileSync(`${DIR}/frames${only?'-'+only.join('_'):''}.json`,JSON.stringify(ROWS,null,0));
  /* table: one line per distinct frame (stop title, first figure column) */
- const seen=new Set();let fails=0,withCol=0;const L=['| # | stop | frame W | col W (%) | body | col/body | info W | flags |','|---|---|---|---|---|---|---|---|'];
+ const seen=new Set();let fails=0,withCol=0,plates=0;const L=['| # | stop | frame W | col W (%) | body | col/body | info W | flags |','|---|---|---|---|---|---|---|---|'];
  for(const x of ROWS){const k=x.sec+'|'+x.stop.replace(/\d+/g,'#').slice(0,50)+'|'+x.title.replace(/\d+/g,'#');if(seen.has(k))continue;seen.add(k);
-  if(!x.cols.length)continue;withCol++;const c=x.cols[0];if(c.flags.length)fails++;
+  if(!x.cols.length)continue;const c=x.cols[0];if(c.plate){plates++;continue}withCol++;if(c.flags.length)fails++;
   L.push(`| ${x.id} | ${(x.stop||'').slice(0,48)} | ${x.w} | ${c.colW} (${Math.round(c.colPct*100)} %) | ${c.body} | ${c.colPerBody??'-'} | ${c.infoW} | ${c.flags.join(' ')||'ok'} |`)}
  fs.writeFileSync(`${DIR}/table.md`,L.join('\n')+'\n');console.log(L.join('\n'));
- console.log(`frame-ratio-scan ${DEV}: ${withCol} distinct frames with a figure column, FAIL ${fails}`);
+ console.log(`frame-ratio-scan ${DEV}: ${withCol} distinct frames with a figure column, FAIL ${fails} (mini-game picture plates, not columns: ${plates})`);
  process.exit(fails&&!process.env.REPORT_ONLY?1:0)})();
