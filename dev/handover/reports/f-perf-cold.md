@@ -114,3 +114,11 @@ RV READY **review/f-perf-cold-r3 ec378264** = r2 + bead64a9 (fix) + ec378264 (me
 | offline after visit 1, shell = index.html only (before the first 591 KB lands) | still phase "check" (degraded, not broken: title, 0 broken pictures) — window now only the assets.json download; accepted |
 | perf-cold.js Fold | ALL PASS (persistent, incognito, no-SW) |
 Code-read note (rare · minor): the rest of the shell waits behind the assets.json fill (gate); a fetch that hangs without failing would hold the CDN JSON readers too — same exposure as before for assets.json itself; no timeout added, not blocking.
+
+## F-PERF-COLD-2 r4 (02/12) — no reader waits forever on a hung fill (F-RV14 code note)
+PRIORITY #1 CHECK: F-RV14 PASS r3 ec378264 + its code note (this file) | review/f-perf-cold-r3 continued | LIVE bd4e5a98 | claims F-PERF-COLD-2.
+RV READY **review/f-perf-cold-r4 845c4077** = r3 + 1 commit, FF of LIVE bd4e5a98.
+- sw.tpl.js, whole family of «wait for a pending fill»: every fillPre fetch goes through `grab()` = read to the end under an AbortController stall watchdog: aborted after FILL_STALL 8 s WITHOUT A NEW BYTE (a slow but moving line keeps going, so no double download on 4 Mbit). Every reader (`filling()`: same-origin JSON branch, CDN JSON branch, man()) also waits at most FILL_CAP 20 s whatever happens, then takes net(). The rest of PRE waits behind assets.json only until that fill ends (done, failed or aborted ≤ 8 s idle). A dropped fill is retried on the next worker start (fillPre once per start). Constants live in sw.tpl.js (a worker cannot read BAL).
+- Not changed: install's hostCopy (the page side is already capped by rot.js swFirst = host download time, 1–8 s).
+- perf-cold.js new case per device: the FIRST assets.json request (it is the worker's fill: firstFromWorker true) never answers → Fold title up 29.3 s, iPad 27.5 s (< 60 s), 0 page errors, worker controls host + frame, shell holds index.html.
+- perf-cold.js ALL PASS 20/20 · emoanim-lazy ALL PASS.
