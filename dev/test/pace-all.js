@@ -1,12 +1,12 @@
 // review/pace-all unit test (owner OD 26/11 ~08:00Z / ~08:05Z / ~08:25Z): ONE PACE TABLE fixes + OÁN / GHEN COOL-DOWN.
 // usage: node dev/test/pace-all.js [index.html]   → prints one line per check, last line ALL PASS n / FAIL n
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('./lib/boot-life').pw(require('playwright'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;const path=require('path');
 const PAGE=process.argv[2]||'index.html';
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.route(/\.(webp|png|jpg|jpeg|mp3|ogg|mp4|webm)(\?.*)?$/,r=>r.abort());
  await p.goto('file://'+path.resolve(PAGE));await p.waitForTimeout(2500);
  const R=await p.evaluate(()=>{const out=[];const ok=(n,c,x)=>out.push([n,!!c,x===undefined?'':JSON.stringify(x)]);
-  document.getElementById('title').hidden=true;for(let i=0;i<60;i++){start();if(!(typeof isSrv==='function'&&isSrv())&&S.ps)break}Q.length=0;
+  document.getElementById('title').hidden=true;for(let i=0;i<60;i++){__lifeStart();if(!(typeof isSrv==='function'&&isSrv())&&S.ps)break}Q.length=0;
   /* ---- PART A: the course ladder (Tài nghệ / Tứ đức) — REAL PACE = sếp's «Q5 A» (OD:L353, 26/11 ~04:32Z): BAL.art.gain [2,1.5,1.1,.9,.8], untouched by this branch
      (review B2: the earlier 1·1.25… change is reverted); the per-bậc display «Tiến bộ n/need» (owner 08:05Z) reads crsNeedP / crsProg of that same pace ---- */
   const need=[0,1,2,3,4].map(crsNeedP);ok('A1 real pace = Q5 A: BAL.art.gain [2,1.5,1.1,.9,.8] → phần per bậc 5·10·19·28·38 (tier width ÷ gain)',JSON.stringify(BAL.art.gain)==='[2,1.5,1.1,0.9,0.8]'&&JSON.stringify(need)==='[5,10,19,28,38]',[BAL.art.gain,need]);

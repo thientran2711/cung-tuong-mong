@@ -19,6 +19,7 @@ function staticScan(dir){const out=[];for(const f of fs.readdirSync(dir)){if(!/^
  const st=staticScan(path.resolve(path.dirname(path.resolve(FILE)),'build'));
  const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,hasTouch:W<1100,isMobile:W<1100,serviceWorkers:'block',reducedMotion:'reduce'});
  const ALL={};const errs=[];for(const seed of (SEEDS||'1,2,3').split(',').map(Number)){const p=await ctx.newPage();p.setDefaultTimeout(600000);p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
+ if(process.env.PNUM_KY)await p.addInitScript(()=>{window.__PNUM_KY=1});if(process.env.PNUM_LOOKS)await p.addInitScript(()=>{window.__PNUM_LOOKS=1});
  await p.addInitScript(sd=>{let a=sd>>>0;Math.random=function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}},seed*7919);
  await p.goto('file://'+path.resolve(FILE),{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof runOpt==='function'&&typeof nextBuoi==='function');await p.waitForTimeout(2500);
  const R=await p.evaluate(async()=>{const kl=document.getElementById('kload');if(kl)kl.remove();SLOT=3;document.getElementById('title').hidden=true;window.__selxNoSc=1;
@@ -33,7 +34,10 @@ function staticScan(dir){const out=[];for(const f of fs.readdirSync(dir)){if(!/^
   /* every card the tap made (the act card + a «Trong cung vừa qua» time card when a turn passed inside it) — summed */
   let CARDS=[];{let _k=null;Object.defineProperty(window,"kaLastResult",{configurable:true,get(){return _k},set(v){_k=v;try{if(v&&v.rows)CARDS.push(v.rows)}catch(e){}}})}/* every j63 card, also one an arrival hold (jaudit aaDefer) replays later through the inner resultShow */
   /* a kit notice of the same tap (jtq14 «Xong việc: … · Bạc +15», KIT §42.2) tells its numbers too: its pieces count as told */
-  const NID=new Set();let NOTES=[];if(typeof kitNotice==="function"){const n0=kitNotice;window.kitNotice=kitNotice=function(o){try{const id=o&&o.id;if(o&&(o.kind==="result"||/^pt:back/.test(String(id||"")))&&!(id&&NID.has(id)))for(const h of (id&&NID.add(id),[o&&o.line,o&&o.text]))if(h){/* result notices only (a warning «… Danh −8 nếu …» is not a told change), once per id */const t=T(String(h).replace(/<\/span>/g,"</span> "));for(const [k,n] of RKEYS){const re=new RegExp("(?:^|[\\s:·,(])("+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*[+−-]\\s?\\d+)","gu");for(const m of t.matchAll(re))NOTES.push(m[1].replace(/\s+(?=[+−-])/," ").replace(/([+−-])\s+/,"$1"))}}}catch(e){}/* the tin card text (jptime «Được · mất: <chips>») */return n0.apply(this,arguments)}}
+  const NID=new Set();let NOTES=[];const noteTold=h=>{const t=T(String(h).replace(/<\/span>/g,"</span> "));for(const [k,n] of RKEYS){const re=new RegExp("(?:^|[\\s:·,(;])("+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*[+−-]\\s?\\d+)","gu");for(const m of t.matchAll(re))NOTES.push(m[1].replace(/\s+(?=[+−-])/," ").replace(/([+−-])\s+/,"$1"))}};
+  /* a no-choice Kỳ ngộ (jky fireMe, CA-B2: «a no-choice kỳ ngộ stays one read card, its result is on it») tells its result on the read card itself:
+     its «past» line («… Danh +2.», the real rise from jky runOpt) counts as told, like a result notice */
+  const readTold=m=>{try{if(m&&m.ky&&!(m.opts&&m.opts.length)){const x=String(m.h||"").match(/<p class="past">([\s\S]*?)<\/p>/);if(x)noteTold(x[1])}}catch(e){}};if(typeof kitNotice==="function"){const n0=kitNotice;window.kitNotice=kitNotice=function(o){try{const id=o&&o.id;if(o&&(o.kind==="result"||/^pt:back/.test(String(id||"")))&&!(id&&NID.has(id)))for(const h of (id&&NID.add(id),[o&&o.line,o&&o.text]))if(h){/* result notices only (a warning «… Danh −8 nếu …» is not a told change), once per id */noteTold(h)}}catch(e){}/* the tin card text (jptime «Được · mất: <chips>») */return n0.apply(this,arguments)}}
   const cardItems=()=>{try{if(window.__aaNote&&typeof aaNoteFlush==="function"){const M=document.getElementById("modal");if(M)M.hidden=true;Q.length=0;aaNoteFlush()}}catch(e){}
    const L=CARDS.slice();if(KRC)L.push(KRC.rows);const N=NOTES.slice();CARDS=[];NOTES=[];if(!L.length&&!N.length)return null;return [].concat(...L.map(rows=>[].concat(...rows.filter(r=>r.k==="duoc"||r.k==="mat").map(r=>r.items.map(T)))),N)};
   /* «<Name> ±N» (kaN / kaNT «+5 (67)», ring «Sắc -1») → {k, n} */
@@ -47,7 +51,7 @@ function staticScan(dir){const out=[];for(const f of fs.readdirSync(dir)){if(!/^
   let LS=0;const logMark=()=>{LS=S.logSeq||0};const logJudge=(src,n,b0,a0)=>{const out=[];const L=S.logs.slice(0,Math.max(0,Math.min(S.logs.length,(S.logSeq||0)-LS))).map(T);
    for(const [k,nm] of RKEYS){if(k==="th"||k==="hh"||!(k in b0))continue;const re=new RegExp("(?:^|[,.;:—(]\\s*|\\s)"+nm.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s(\\d+)\\s?→\\s?(\\d+)","gu");let said=0,any=false;
     for(const x of L)for(const m of x.matchAll(re)){said+=(+m[2])-(+m[1]);any=true}const d=Math.round(a0[k]-b0[k]);if(any&&said&&!d)out.push({src,n,f:"logWrong",k,said,real:d})}return out};
-  const res={};
+  const res={};const KYALL=!!window.__PNUM_KY;if(window.__PNUM_LOOKS)try{const L=BAL.looks;Object.assign(L.env,{canh:100,khoi:100,bun:100});for(const k in L.wx)for(const r of L.wx[k])r[1]=[0,100,100,100]}catch(e){}/* PNUM_LOOKS=1: every looks roll hits (kitchen smoke, garden branches, weather) — covers the act → looks → Sắc path */if(KYALL)try{Object.assign(BAL.kyngo,{p0:100,pMax:100,cd:[0,0,0,0]})}catch(e){}/* PNUM_KY=1: every arrival rolls a Kỳ ngộ (covers the act → place → arrival encounter path, e.g. «Cầu tự · nhẹ» → Đức Thọ cung → a no-choice Kỳ ngộ) */
   /* ---- 1. tú nữ selection: every selx option met over the three days, each tapped on a fresh copy (real chooseM), and the options of the dialog it
      opens (two levels: Dò hỏi ma ma → who → how «Dúi bạc …»). The save does not keep the selection's plain dialogs, so the queue is put back by hand and
      a deeper option is reached by replaying the path (the steps before the measured tap run silently) ---- */
@@ -62,11 +66,11 @@ function staticScan(dir){const out=[];for(const f of fs.readdirSync(dir)){if(!/^
    res.selx={taps,F}}
   /* ---- 2. the deck (+ direct acts) of a cung nữ and of a phi tần: act(i) on a fresh copy ---- */
   for(const og of ["cnv",null]){if(og)life(og);else{for(let i=0;i<200;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(S&&!isSrv()&&!(S.selx2&&!S.selx2.done))break}try{nlAccept()}catch(e){}}
-   drain();const base=ser();const F=[];let taps=0;const fresh=()=>{deser(base);Q.length=0;S.bac=Math.max(S.bac,600);S.suc=Math.max(S.suc,80);S.dead=false;S.buoi=0;used=0};
+   drain();const base=ser();const F=[];let taps=0;const fresh=()=>{deser(base);Q.length=0;S.bac=Math.max(S.bac,600);S.suc=Math.max(S.suc,80);S.dead=false;S.buoi=0;used=0;if(KYALL&&S.ky&&typeof S.ky==="object")Object.assign(S.ky,{m:0,cd:-1,last:-1,seen:{}})};
    fresh();let L=[];try{deal();L=(deck||[]).map(a=>a.n)}catch(e){}
    for(const n of L){fresh();try{deal()}catch(e){}const i=(deck||[]).findIndex(a=>a.n===n);if(i<0)continue;const a=deck[i];if(a.lock||a.done)continue;
     window.kaLastResult=null;KRC=null;CARDS=[];NOTES=[];NID.clear();window.__aaNote=null;logMark();const b0=snapBar();try{act(i)}catch(e){}/* the act's own dialog is part of it */
-    let g=0;while(Q.length&&g++<10){try{const m=Q[0];if(m.opts&&m.opts.length)chooseM(0);else closeModal();if(Q[0]===m)Q.shift()}catch(e){Q.shift()}await W()}/* its own dialog's choice makes its own card (summed) */
+    let g=0;while(Q.length&&g++<10){try{const m=Q[0];if(m.opts&&m.opts.length)chooseM(0);else{readTold(m);closeModal()}if(Q[0]===m)Q.shift()}catch(e){Q.shift()}await W()}/* its own dialog's choice makes its own card (summed) */
     const a0=snapBar();taps++;F.push(...judge((og||"phi")+":deck",n,b0,a0,cardItems()),...logJudge((og||"phi")+":deck",n,b0,a0));await W()}
    res[og||"phi"]={taps,F}}
   res.taps=TAPS;return res});
