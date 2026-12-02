@@ -5,13 +5,13 @@
    (4) an NPC holder plays it (law 1 two-way), on her where the card aims at a person, and the line names the card,
    (5) Kho bài rows render for a card-act; old save (no S.cd, no cvInit) loads and gets birth cards once.
    usage: node dev/test/card-acts.test.js [dev/index.html]   (exit 1 on a fail) */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('./lib/boot-life').pw(require('playwright'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;const path=require('path');
 const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.html'));
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  p.setDefaultTimeout(240000);await p.route(/^https?:/,r=>r.abort());
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof cvCards==='function');
  const R=await p.evaluate(()=>{const out=[];const ok=(c,m)=>out.push([!!c,m]);
-  SLOT=2;document.getElementById('title').hidden=true;for(const o of ["tt"].concat(ORIGINS.map(o=>o.k))){window.__forceOrigin=o;start();if(!isSrvRoad()&&!(typeof isKc==="function"&&isKc()))break}window.__forceOrigin=null/* r3: a consort life — a random servant / khuê các start has no Hành sự deck (the «kho of null» crash) */;Q.length=0;
+  SLOT=2;document.getElementById('title').hidden=true;for(const o of ["tt"].concat(ORIGINS.map(o=>o.k))){window.__forceOrigin=o;__lifeStart();if(!isSrvRoad()&&!(typeof isKc==="function"&&isKc()))break}window.__forceOrigin=null/* r3: a consort life — a random servant / khuê các start has no Hành sự deck (the «kho of null» crash) */;Q.length=0;
   const R0=Math.random;const force=w=>{Math.random=()=>w?0:0.999};const free=()=>{Math.random=R0};
   const ids=Object.keys(CV);const N=typeof cvCaiWin==="function"?19:12;ok(ids.length===N,`${N} card-acts (${ids.length}; unit 2 ${N===19?"in":"not yet in"})`);
   for(const id of ids){const C=CDC[id];ok(C&&C.fam==="viec"&&C.g==="hiem",`${id}: deck card fam Việc hiếm, grade Hiếm`);ok(C.sets.length>=1&&C.sets.length<=3,`${id}: flat set of ${C.sets.length} (≤3)`);
