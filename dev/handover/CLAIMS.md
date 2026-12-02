@@ -1315,3 +1315,4 @@ W8 coop thin-g re-land + N14 coop part H (MAIN SPLIT 01:55Z) | review/coop-thin-
 - (02/12 ~03:36Z) B: B-ACT-2COL-1 session_01N1tNP6D29szfdh44CYGWhb DONE (RV-11 PASS 7248ee63 → LB-1) / ARCHIVED.
 - (02/12 ~03:38Z) CLAIM B: KIT-RAW-ID-NAME (raw id «rv:N» shown as person name; whole family) | review/kit-raw-id-name | B-KIT-D-4 session_01N1tNP5rxtkgsDik5Sjo8m8 | RUNNING
 - (02/12 03:38Z) CLAIM E2: RV-E2-69 session_01DgYSWmKVkAF4bKGjzy7LXA DONE (PASS 5e0e04ac) / ARCHIVED.
+- (02/12 03:41Z) CLAIM E2: E2-SN-INTERMED-2 (strict «keep who is asked», RV-E2-77 FAIL fix) | review/e2-event-short-names-3 from fa3eda5d | session_01DgYSWocRnkrMmjXUFbMbmP (sonnet, Foreman E2 root-c6) | RUNNING. RV-E2-77 session_01DgYSWoh8optCgNnxcmaRF2 DONE (FAIL)/ARCHIVED.
