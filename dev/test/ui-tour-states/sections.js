@@ -147,8 +147,9 @@ const OWNV=async(c,group,title,tabk,subK)=>{const {f,shot}=c;await rich(c);await
  await f.waitForTimeout(600);await H.view(f,shot,group,title);if(process.env.UTDBG)console.log('OWNV after',await f.evaluate(()=>tab))};
 const GO='H. Khung theo lệnh 01/12 22:05Z';
 module.exports.list.push(
- {k:'hand-q72',run:async c=>{const {f}=c;await rich(c);
-  await f.evaluate(()=>{const q=q72();q.a.length=0;q.mo={};const PL=["cung","vuon","tyv","dtd","ksp","tcv","ccd","nvp"];let x=null;for(const pl of PL){try{x=q72Choose(q72Cands(pl),pl)}catch(e){}if(x)break}if(x){q72Offer(x,"ask");showModal()}});
+ {k:'hand-q72',run:async c=>{const {f}=c;let ok=false;
+  for(let k=0;k<6&&!ok;k++){/* keeper 17 nit: a seeded life with no asker → a new world (like kit-q72-back.js) */await rich(c);
+   ok=await f.evaluate(()=>{const q=q72();q.a.length=0;q.mo={};const PL=["cung","vuon","tyv","dtd","ksp","tcv","ccd","nvp"];let x=null;for(const pl of PL){try{x=q72Choose(q72Cands(pl),pl)}catch(e){}if(x)break}if(x){q72Offer(x,"ask");showModal()}return !!x})}console.log('hand-q72 asker',ok);
   await handShots(c,'Việc nhờ — có người ngỏ lời nhờ')}},
  {k:'hand-event',run:async c=>{const {f}=c;await rich(c);
   let ok=false;for(let k=0;k<6&&!ok;k++){if(k)await rich(c);/* mkP can refuse the chapter in a random life (kit-hand.js does the same): a new seeded world */
