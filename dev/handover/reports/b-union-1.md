@@ -120,3 +120,10 @@ CULPRIT (two units, each about half; removing EITHER brings (B) to PASS; togethe
 2. K-SPK-FACE-2 dev/build/jkstage.js:99-139 kstgSpkFace() — caps() (jkstage.js:114) calls getComputedStyle(f).display per faces row on every stage paint (forced style recalc; with the body:has rule above each recalc is the full-page match → the two multiply).
 Hint for the authors (not done here, worker order = report): replace the body:has rule by a class toggled where #ov opens/closes (kitOvSync already watches #ov), and in caps() test the class/hidden state instead of getComputedStyle.
 NOT the cost: act-art, frame-ratio, ring-all, jhcring guard, newlife-leak-2, raw-id/K-EF-TAG (not tested alone; inside the PASS groups). longTaskMax 5000 fails on LIVE too in most runs (box noise).
+
+### (B) open gates on 8275e429 (LIVE 3046dde8)
+| gate | (B) | LIVE 3046dde8 | result |
+|---|---|---|---|
+| kit-std-scan Fold+iPad (REPORT_ONLY) | X01–X23 all 0, page errors 0 | X01–X23 all 0, page errors 0 | PASS (count = LIVE). Coverage note: Fold «result» scene not reached on (B) (reached on LIVE); iPad result not reached on both |
+| act-art-scan iPad run 1 | 139 buttons / 46 views, no crash: REAL 37 · EMPTY 35 · PH 33 · NONE 34 · OVF 0; Phe phái «Mời …» REAL, «Rời phe» PH (waits CDN ACTS.json) | (B's script copied to a LIVE tree, removed after) 137 buttons / 46 views: REAL 55 · PH 24 · NONE 58 · OVF 0; Phe phái all NONE | the old seed crash («reading 'origin'», act-art-scan.js:34) does NOT reproduce on 3046dde8 (2/2 runs rc 0) |
+| act-art-scan iPad run 2 | 81 buttons / 20 views (walk: «no sub-tabs for court/rel/kid» — the Hậu cung / Hoàng tự tabs are ring views on (B), so ui-tour walk finds no sub-tab row; Phe phái, pets, Việc nhờ not reached this run) | – | TEST FLAKE (walk coverage differs run to run); EMPTY 35 in run 1 = CDN pictures not loaded within the 8 s wait (run 2: EMPTY 5). Not a game fault. OPEN for the act-art author only if RV wants a stable count: walk should treat ring views as views |
