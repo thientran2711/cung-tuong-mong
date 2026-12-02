@@ -106,3 +106,35 @@ Names that equal the first words of the line: 275 of 1522 (most are short acts t
 - Đến Càn Ninh cung chúc mừng → «Đến cung chúc mừng»
 - Tự mở cửa cho khám xét → «Mở cửa cho khám»
 - Gửi quà tiễn công chúa → «Gửi quà tiễn»
+
+## § SAMPLE P4 (E2-SN-P4, review/e2-event-short-names-p4 c48fc191; 30 random pairs, scan P4 MISSING 0 BAD 0)
+- kẻ hầu trung thành báo chủ → «Kẻ hầu báo chủ»
+- phế phi ở lãnh cung → «Phế phi lãnh cung»
+- Dặn nàng quên chuyện này → «Dặn nàng quên chuyện»
+- Gửi trả tín vật, xin chàng quên ta → «Trả vật xin quên»
+- Ép cành hoa vào sách, giữ lại → «Ép hoa vào sách»
+- Thản nhiên rót rượu như với mọi quan → «Thản nhiên rót rượu»
+- Chối, nói tang vật là đồ giả → «Chối tang vật giả»
+- Xin tân đế ân xá phi tần tiên đế → «Ân xá phi tần»
+- Tự tay phê tấu chương → «Tự phê tấu chương»
+- ✦ Cùng Hoàng đế ngự triều → «Cùng vua ngự triều»
+- Lần theo món điểm tâm → «Lần theo điểm tâm»
+- Từ chối, gửi chút bạc → «Khước từ gửi bạc»
+- Xin tự cấm túc cho yên lòng người → «Xin tự cấm túc»
+- “Thần thiếp thương người đang hỏi thần thiếp.” → «Thương người hỏi mình»
+- Đốt hết, chỉ xin Tố Nga được yên → «Đốt hết xin yên»
+- Cho {v} thấy một việc vô hại → «Cho thấy vô hại»
+- Còn, và cũng là người Đại Hy → «Còn là Đại Hy»
+- Nâng chén mời {v} uống cùng → «Nâng chén mời uống»
+- Tặng mẫu thêu cho mọi người → «Tặng mẫu thêu»
+- Mời ma ma chỉ dạy lễ phục Đại Hy → «Học lễ ma ma»
+- Mời người hiểu thuốc trong sứ quán cố hương → «Mời người hiểu thuốc»
+- Dâng bản vẽ đường núi cho người cầm quân → «Dâng bản vẽ đường»
+- Nhờ {n1} lặng lẽ xin đổi đề → «Nhờ xin đổi đề»
+- Xin Chưởng viện cho cả hai hồi tị → «Xin hồi tị»
+- Nhờ {n1} xin công văn gọi sổ → «Nhờ xin công văn»
+- Thưa: thần thiếp chỉ xin giữ chữ → «Chỉ xin giữ chữ»
+- Đọc trọn, chép một bản dự phòng → «Chép bản dự phòng»
+- Thưa: cha nhận nếu được giữ sách → «Cha nhận giữ sách»
+- Xin Hoàng thượng đừng liên lụy {v} → «Xin đừng liên lụy»
+- Giấu {n1} ngay trong đêm → «Giấu ngay trong đêm»
