@@ -21,7 +21,7 @@ SNADD({
 "Mua chuộc Khâm Thiên giám":"Mua chuộc Khâm Thiên",
 "Mượn lễ dò hỏi cung nhân":"Dò hỏi cung nhân",
 "Mời sư làm lễ trừ tà":"Mời sư trừ tà",
-"Mời thái y, vẫn dự yến":"Vẫn dự yến",
+"Mời thái y, vẫn dự yến":"Mời thái y đến",
 "Ngầm tra kẻ phóng hỏa":"Ngầm tra phóng hỏa",
 "Nhờ Thái hậu đứng ra":"Nhờ Thái hậu giúp",
 "Nói đỡ cho viên quan":"Nói đỡ cho quan",

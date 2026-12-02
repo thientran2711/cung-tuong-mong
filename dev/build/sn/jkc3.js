@@ -9,7 +9,7 @@ SNADD({
 "Kết thân với tiểu thư nhà ấy":"Kết thân tiểu thư",
 "Lặng lẽ ngồi cuối tiệc":"Ngồi cuối tiệc",
 "Nghe nhũ mẫu kể chuyện xưa":"Nghe nhũ mẫu kể",
-"Nhờ ${ba.name} nói khéo với nhà trai":"Nói khéo nhà trai",
+"Nhờ ${ba.name} nói khéo với nhà trai":"Nhờ người nói khéo",
 "Nhờ nhũ mẫu dò la viện ${kc3Low(di.t)}":"Nhũ mẫu dò viện",
 "Thưa cha, con không muốn làm quân cờ":"Không làm quân cờ",
 "Thưa: con đứng bên lẽ phải":"Thưa đứng lẽ phải",

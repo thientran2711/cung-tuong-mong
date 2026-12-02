@@ -17,7 +17,7 @@ SNADD({
 "Nhờ huynh trưởng dò tin trong cung":"Nhờ huynh dò tin",
 "Nhờ tổ mẫu khuyên cha dâng sớ":"Tổ mẫu khuyên cha",
 "Sai tỳ nữ nghe ngóng viện ${di.t.toLowerCase()}":"Sai dò tin viện",
-"Sai tỳ nữ ngáng chân thứ muội":"Ngáng chân thứ muội",
+"Sai tỳ nữ ngáng chân thứ muội":"Sai tì ngáng chân",
 "Tự học lễ nghi theo sách":"Tự học theo sách",
 "Tự tay đưa thư cho người ấy":"Tự tay đưa thư",
 "Viết nhật ký giấu kín":"Viết nhật ký kín",

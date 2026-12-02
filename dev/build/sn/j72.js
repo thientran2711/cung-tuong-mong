@@ -24,7 +24,7 @@ SNADD({
 "Ngươi đứng ra canh cửa":"Ngươi canh cửa",
 "Nhắc khéo hậu quả nếu Hoàng hậu trách phạt":"Nhắc hậu quả",
 "Nói giúp vài lời cho {A}":"Nói giúp vài lời",
-"Sai người mặc cả, chuộc rẻ hơn":"Mặc cả chuộc rẻ",
+"Sai người mặc cả, chuộc rẻ hơn":"Sai người mặc cả",
 "Thêu bằng chỉ thường, lấy khéo tay bù":"Thêu chỉ thường",
 "Thêu cho nàng đôi gối uyên ương":"Thêu gối uyên ương",
 "Thư nhà (do ${S.maid.name} mang vào)":"Thư nhà mang vào",

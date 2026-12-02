@@ -35,7 +35,7 @@ SNADD({
 "Xin Thái hậu cho nhà ngươi đứng ra lập thương hội cho triều đình":"Xin lập thương hội",
 "Xin cha giao sổ môn sinh vào tay ngươi":"Xin cha giao sổ",
 "Xin ma ma cho học nốt bài cuối: cách giữ chìa khóa kho":"Xin học bài cuối",
-"Xin ngài cho cha và vua cùng giữ một nửa binh phù":"Chia nửa binh phù",
+"Xin ngài cho cha và vua cùng giữ một nửa binh phù":"Xin vua chia phù",
 "Xin ra Phụng Tiên điện quỳ tụng kinh suốt ba đêm trận":"Tụng kinh ba đêm",
 "Xin được đội nón lá ra lều cháo cùng dân một ngày":"Phát cháo cùng dân",
 "Xin đề bài thơ ấy lên vách Hàn lâm viện":"Xin đề thơ vách",

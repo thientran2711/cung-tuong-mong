@@ -13,7 +13,7 @@ SNADD({
 "Tâu xin cho người của cha":"Tâu xin người cha",
 "Tìm chứng cứ cha trung thành":"Tìm chứng cha trung",
 "Từ chối, tự gây thế lực":"Tự gây thế lực",
-"Xin cho hắn ra biên ải":"Cho ra biên ải",
+"Xin cho hắn ra biên ải":"Xin hắn ra biên",
 "Xin khắc in sách của cha":"Xin khắc in sách",
 "Xin phong tước cho cha":"Xin phong cho cha",
 "Ứng tác ngay trước mặt Hoàng thượng":"Ứng tác trước vua"
