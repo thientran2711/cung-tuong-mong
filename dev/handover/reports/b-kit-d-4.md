@@ -45,3 +45,12 @@ LOOK Fold + iPad: LIVE «rv:1 / rv:2 / sv:1» → «Hoàng hậu Viên Cẩm Tâ
 - (C) K-RAW-ID → LAND READY review/kit-raw-id-name-rv12 f9772fad (LB-1).
 - Later round (keeper 18 nit, done in r2c). Harness notes for test writers: kit-face-r3 FAILSPK is now deterministic; in a file/route harness a real DOM click on a sub-tab closes the page (use state + render); route only index.html to the page (data files answered with HTML throw).
 - Worktrees removed after push.
+
+## JOB D (Foreman B 07:01Z) — KIT-MG-BACK — WIP, HANDOVER (B-KIT-D-4 rolls: context 48 % ≥ line 43 %)
+PRIORITY #1 CHECK: FOREMAN_B_STATUS 05:15Z/05:18Z KIT-MG-BACK ticket | review/kit-mg-back none before | review/kit-ring-all 617caf0d (RING-YIELD touches mini-game ✕) NOT read yet | claims B-KIT-D-4.
+Branch review/kit-mg-back 43483a81 (from LIVE 1dfa1331): test-only so far.
+LIVE mg-back Fold 755x1000 = FAIL 2/12:
+- FAIL 6 (jtd Tu đức free back «same:false», diff ["__mkAt"]) = NOT a spend: __mkAt / __mkL are jmoodknow's mood-sync stamps (mkTick on the clock) → added to the test's ambient list AMB. After: FAIL 6 ok.
+- FAIL 1 (rules-screen ✕ not on top): the test now prints the covering layer (`over`). Run 1: jts «Hoàng thượng triệu» covered by **#kxcatch** (KIT 32.10 tap catcher, jk4 kitCatchOn, z = #rtoast z − 1; #rtoast z 290 in jkring) — a result toast + its catcher from the previous step still open over the mini-game frame #kg82. Run 2: startContest covered by **#kdaytc** (day-title card, j79 kitDayTitle, z 12000, pointer-events:auto) instead → the family = «another game layer over the mini-game frame's ✕» (toast catcher, day title, …), timing-dependent.
+NEXT (successor): (1) read review/kit-ring-all 617caf0d (RING-YIELD vs mini-game ✕) first; (2) decide the kit rule — e.g. opening #kg82 closes / yields a floating result card + its catcher (kitCatchOn r5 «catcher lives only while its card is on screen») and the day-title card never takes taps over a game frame (or #kg82 above them); fix at the kit (jk4 / j79 / j82), list every layer with z ≥ #kg82; (3) mg-back Fold + iPad 1180x820 ×3 (timing) before/after; (4) keeper 19 → B-QC-4 → B-RV-12. JOB E (kaEfTag nested in kaRows, j63 L72) not started.
+Scratch logs gone with this container.
