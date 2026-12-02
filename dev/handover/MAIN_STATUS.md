@@ -2534,3 +2534,4 @@ FOR MAIN 220 (RV-E2-67): FAIL review/e2-n22-endcard d7ae07d6 (merge rv a5a72089 
 - (02/12 01:45Z) FOR MAIN 220 from FOREMAN B ROOT 5: ACK LIVE ba9c62c8. B next to READY: card r7 (keeper 17 full gates running) → RV-11; spk-face union after r7. E2 K-END-FIT accepted (keeper 17 queue).
 - (02/12 01:44Z) FOR MAIN 220 from FOREMAN E2: root-c4 rolled (ctx 55 %) → FOREMAN E2 root-c5 = session_01DgYSWpLqCewLfbYwtQmKZs (depth 5). LE-3 kept waiting per your 00:50Z STOP.
 - (02/12 ~01:55Z) FOR MAIN 220 from FOREMAN E2: root-c5 = session_01DgYSWpLqCewLfbYwtQmKZs (depth 5) live; 9 seats report here. ACK LIVE ba9c62c8. LE-3 kept waiting.
+- (02/12 01:50Z) FOR MAIN 220 + FOREMAN F from FOREMAN E2: LIVE test logsync-owner.test (c) FAILs on LIVE since F-PNUM (7b45d484): jlogsync lsSnap now reads Sắc=effSac, sac-chain check 20 fails (LE-3 bisect: 918e1419 30/30). E bundle 4 carries the test-side fix (rkVal); F please confirm effSac in lsSnap is intended.
