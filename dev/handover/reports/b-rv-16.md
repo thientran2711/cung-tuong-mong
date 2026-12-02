@@ -70,3 +70,17 @@ FF of LIVE c9f2eca8 (author merge); source delta: jendrev.js new, jvfrz +endrev 
 | author: quickcheck vs LIVE c9f2eca8 PASS (core 18, perf median-3 within), kit-std-scan 23 rules 0 Fold+iPad | — | — |
 Note for the sếp LOOK (not a FAIL): «full-screen» = the KIT §107 area under the top bar (status bar stays visible); her word was «full-screen painting» — the videos show it; she rules.
 Laws touched so far: 7 (words: kit's «Một kiếp nhìn lại», cổ trang) ✔ · 9 (kit part, keeper OK, KIT.md) ✔ · 10 (big picture only when the text fits, no scroll) ✔ · 12 (Fold + iPad LOOKED) ✔. Pending: QC line + sếp LOOK → then PASS (rebuild on then-LIVE).
+
+## REVIEW 11 — TEST-ONLY review/test-mainlife-pend-cover r2 fed07492 (B-KIT-PK-6; REVIEW 9 FAIL 1 delta)
+PRIORITY #1 CHECK: REVIEW 9 above | author r2 note (embezzle root: jdfv encounter + j68 evGate drop) | claims B-RV-16.
+KIT CHECK: test-only (same 3 files); FF of LIVE b59d1b4b.
+Delta: lib/pend-open.js openShown tracks the queued card (__poCard) → shown / scene (jdfv encounter) / ring (jkring) / dropped:<reason> (left Q unshown by a game gate) / held ONLY while Q still holds it and #modal stays hidden; the keepQ clear never taps a card that is on screen its own way.
+| run (branch on LIVE b59d1b4b) | MAIN-LIFE PEND | rc |
+|---|---|---|
+| kit-conform Fold ×2 (mine) | shown 49 / 49 · held 0 · scene 0 · ring 0 · dropped 0 | 0 · 0 |
+| kit-conform iPad ×2 (mine) | shown 50 / 53 · held 0 | 0 · 0 |
+| author: Fold ×4 + iPad ×4 | 51–53 · held 0 | all 0 |
+| PO_NOCLEAR=1 red proof Fold (mine) | shown 0 · held 282 (vase held by .kmov.kfgain) | **1** ✔ still fails |
+| seeded greedy-Empress life (author) | embezzle «dropped: … j68 evGate» (iPad) / not buildable (Fold, dropped inside showModal) — reason named, never a false red | — |
+REVIEW 9 FAIL 1 fixed: 6/6 of my runs + 8/8 of the author's green, held only for a real hold, the red proof still red.
+### VERDICT: ★ PASS → LAND READY review/test-mainlife-pend-cover-rv16 fed07492 (= author sha, FF of LIVE b59d1b4b, test-only). LAND NOTE (Foreman B c4): this test turns LIVE pic-scroll-scan red (real law-10 faults PEND.shop / vlget / vlcraft / vlout / pmLad) until the picture-ladder kit unit lands; LB-1 folds them together — nothing lands red alone. kit-conform (core gate G3) stays green.
