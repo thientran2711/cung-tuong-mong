@@ -13,7 +13,16 @@ const KA_ODDS=new RegExp("^("+KIT_ODDS_ALT+")$");
 /* "chờ N khắc" (parallel time, jptime: the khắc the person sent is away) sits in the Tốn row beside the order khắc */
 const KA_TIME=/^(?:[●○]+\s*)?(?:chờ\s+)?\d+(?:\s*[-–]\s*\d+)?\s*(khắc|việc)$/i;
 /* BAC-TON: the stats she PAYS (TỐN = exact amount, OD 26/11 ~22:02Z); KA_PAY_WIN = the VANPHONG tag of a price paid only when the deed works */
-const KA_PAY=/^(Bạc|Sức|Hồi môn)\s*[-−]\s?\d/,KA_PAY_WIN=" (khi\u00a0thành)";/* nbsp: the short pair never splits (OD 23/11 ~20:30Z line-break law) */
+const KA_PAY=/^(Bạc|Sức|Hồi môn)\s*[-−]\s?\d/,KA_PAY_WIN=" (khi\u00a0thành)";
+/* K-TON-LATER (FOREMAN D 01/12 17:21Z, EV-FACE-RESCAN-4; law 3 «Tốn exact», law 4 one reader): a price she pays LATER, written beside the other pieces of a line —
+   «Bạc -P khi ra tay» (j70 «Bày mưu»: exec70 pays the act's jecon price at the strike), «Sức -s khi ra tay» (its «không dùng bạc» twin), «Bạc -P chỉ khi mưu thành /
+   người ấy nhận» (pw) — is a PRICE: it stands in TỐN with its exact number and its own «khi …» words, never as a Kèm mark («Bạc −− khi ra tay»).
+   kaJoinCond: a «, chỉ khi …» clause split off at «, » goes back onto the piece before it (one price = one piece). */
+const KA_PAY_LATER=/^(Bạc|Sức|Hồi môn)\s*[-−]\s?\d+\s+(khi ra tay|chỉ khi [^,;()]+)(,\s*chỉ khi [^,;()]+)?$/;/* the WHOLE piece is the price (a list that only starts with one is not) */
+function kaJoinCond(A){const o=[];for(const x of A){if(o.length&&/^chỉ khi\s/.test(kaPlain(x))&&KA_PAY_LATER.test(kaPlain(o[o.length-1]))&&!/<[^>]*$/.test(o[o.length-1])){o[o.length-1]=o[o.length-1].replace(/(<\/(?:span|b)>\s*)?$/,(m,t)=>", "+kaPlain(x)+(t||""));continue}o.push(x)}return o}
+/* kaPayOut(q): a «, » list kept whole because it speaks of «nàng» (KP21(2)) still gives up its later-price pieces — each its own piece, the rest stays one */
+function kaPayOut(q){const P=kaJoinCond(kSplitTop(q,/, /y).map(x=>x.trim()).filter(x=>kaPlain(x)));if(P.length<2||!P.some(x=>KA_PAY_LATER.test(kaPlain(x))))return[q];const pay=P.filter(x=>KA_PAY_LATER.test(kaPlain(x))),rest=P.filter(x=>!KA_PAY_LATER.test(kaPlain(x)));return pay.concat(rest.length?[rest.join(", ")]:[])}
+window.KA_PAY_LATER=KA_PAY_LATER;window.kaJoinCond=kaJoinCond;window.kaPayOut=kaPayOut;/* nbsp: the short pair never splits (OD 23/11 ~20:30Z line-break law) */
 const KA_STAT=/^(Bạc|Hồi môn|Sức|Sủng|Danh|Đức|Sắc|Tài|Tâm cơ|Tai mắt|Ân tình|Thai)\s*-\s?\d/;
 const kaPlain=h=>String(h||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 /* sentiment of one value for her: g gain, r loss, n neutral word */
@@ -52,7 +61,7 @@ function kaModelStr(str){str=String(str||"").replace(/(nàng |hắn )?thù -(\d+
   if(ml){lab=ml[1].toLowerCase();eith=false;if(lab==="kèm ngay"){lab="kèm";eith=true}/* K-KEM-EITHER (KK82): «kèm ngay:» = the side effect that comes EITHER WAY (j25 optLine ACT-MOVE-6) → block a, never one block */if(lab==="thắng"||lab==="được")lab="thành";if(lab==="mất"||lab==="bại")lab="hỏng";if(lab==="thành"||lab==="hỏng")bl=lab;if(lab==="được ngay")lab="ngay";cont=false;s=s.slice(ml[0].length);
    const open=(ml[0].match(/<(span|b)[^>]*>/g)||[]).length;if(open&&/^\s*</.test(ml[0])){const tg=ml[0].match(/<(span|b)( class="(g|r)")?[^>]*>/);s=(tg?tg[0]:"")+s}}
   else{const m2=plain.match(/^tốn (\d+ khắc)$/);if(m2){M.items.push({h:m2[1],old:"n",l:"tốn",cont:false,b:""});continue}}
-  for(let v of [].concat(...kSplitTop(s,/; /y).map(q=>/(^|\s)nàng(\s|$)/.test(kaPlain(q))?[q]:kSplitTop(q,/, /y)))){const vp=kaPlain(v);if(!vp)continue;const om=v.match(/^\s*<(?:span|b) class="(g|r)"/);M.items.push({h:/^\s*<(span|b) class="[gr]">[^<]*<\/\1>\s*$/.test(v)?vp:v.trim(),old:om?om[1]:"n",l:lab,cont,b:lab==="kèm"?(eith?"ngay":bl):lab==="thành"||lab==="hỏng"?lab:""})}}
+  for(let v of kaJoinCond([].concat(...kSplitTop(s,/; /y).map(q=>/(^|\s)nàng(\s|$)/.test(kaPlain(q))?kaPayOut(q)/* K-TON-LATER */:kSplitTop(q,/, /y))))){const vp=kaPlain(v);if(!vp)continue;const om=v.match(/^\s*<(?:span|b) class="(g|r)"/);M.items.push({h:/^\s*<(span|b) class="[gr]">[^<]*<\/\1>\s*$/.test(v)?vp:v.trim(),old:om?om[1]:"n",l:lab,cont,b:lab==="kèm"?(eith?"ngay":bl):lab==="thành"||lab==="hỏng"?lab:""})}}
  /* ODDS CAP: a Nắm chắc act that names no failure (a formerly-sure act, kitCapLine / capW hints) fails softly — say so (one form, kitSoftW) */
  if(M.odds&&M.odds===capW()&&!M.items.some(i=>i.l==="hỏng"))M.items.push({h:kitSoftWb(M.items.some(i=>i.l==="tốn"&&/Bạc\s*[-−]/.test(kaPlain(i.h)))),old:"r",l:"hỏng",cont:false,b:"hỏng"});
  return M}
@@ -65,19 +74,23 @@ function kaRows(M){const R={why:[],ton:[],duoc:[],mat:[],kem:[],note:[],one:true
 function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/kef1/.test(x.slice(0,60))&&kaUnit(x)?x.replace(/^(\s*<span class="ef [^"]*)"/,'$1 kef1"'):x}
 /* kit-thanh-bai: every Được / Mất / Kèm value carries its block b: "t" THÀNH, "b" BẠI, "a" gained either way ("được ngay"); Cần / Tốn / Ghi chú carry none (Tốn = paid either way, shown once above both blocks).
     A sure act (no roll, nothing under "hỏng") has ONE block: every b collapses to "t". */
- const real=h=>{const p=kaPlain(h);return p&&!KA_NOTHING.test(p)};
+ /* K-Q-RAW-ZERO (B-RV-10 REVIEW 2 FYI, LIVE family; law 3): a piece that moves 0 WITHOUT a sign («Hoàng hậu thiện cảm 0», a liking at its floor) is a zero
+    move exactly like «Sắc +0» (KIT «a gain that rounds to 0»): never a result, never coloured by its word (it read green «thiện cảm» → a gain in the Bại row) */
+ const KA_ZERO0=/^[\p{L}][\p{L} →:]*?\s0$/u,kaZero=p=>KA_ZERO0.test(p)||/[+−-]\s?0(?![\d.,])/.test(p)&&!/[+−-]\s?(0[.,]\d*[1-9]|[1-9])/.test(p);
+ const real=h=>{const p=kaPlain(h);return p&&!KA_NOTHING.test(p)&&!kaZero(p)};let zeroBad=false;
  /* a no-roll card with a hỏng part is ONE block when it has no thành part (only a certain loss: "Cáo bệnh, không dự" Danh -1 — nothing to win, nothing to fail); with both parts it still shows both */
  const sure0=!M.odds,hasBad=M.items.some(it=>(it.l==="hỏng"||it.b==="hỏng")&&real(it.h)),hasWin=M.items.some(it=>it.l==="thành"&&real(it.h));
  const sure=sure0&&(!hasBad||!hasWin);R.one=sure;
  const add=(r,h,c,b)=>{b=(r==="why"||r==="ton"||r==="note")?"":sure||!b?"t":b;if(!R[r].some(x=>kaPlain(x.h)===kaPlain(h)&&x.b===b))R[r].push({h,c,b})};
  /* kit-rows-b KP21(2): a labelled value «a, Chủ tin với X +3» is split at the top-level «;» / «, » (not inside a clause about «nàng»), each piece routed alone — a pure gain inside a Kèm goes to Được, and a long list is one short line per value */
- const SPL=it=>{if(it.sp||!/^(kèm|hỏng|thành|ngay)$/.test(it.l||""))return[it];const parts=[].concat(...kSplitTop(it.h,/; /y).map(q=>/(^|\s)nàng(\s|$)/.test(kaPlain(q))?[q]:kSplitTop(q,/, /y))).map(x=>x.trim()).filter(x=>kaPlain(x));return parts.length>1?parts.map(h=>Object.assign({},it,{h,sp:1})):[it]};
+ const SPL=it=>{if(it.sp||!/^(kèm|hỏng|thành|ngay)$/.test(it.l||""))return[it];const parts=[].concat(...kSplitTop(it.h,/; /y).map(q=>/(^|\s)nàng(\s|$)/.test(kaPlain(q))?kaPayOut(q)/* K-TON-LATER */:kSplitTop(q,/, /y))).map(x=>x.trim()).filter(x=>kaPlain(x));{const j=kaJoinCond(parts);parts.length=0;parts.push(...j)}/* K-TON-LATER */return parts.length>1?parts.map(h=>Object.assign({},it,{h,sp:1})):[it]};
  for(const it of [].concat(...M.items.map(SPL))){let [h,nt]=kaSplitNote(kRangeW(it.h));if(nt)add("note",nt,"n");const p=kaPlain(h);if(!p)continue;if(KA_NOTHING.test(p))continue; /* owner 11/15: a line that says nothing is not shown */const c=kaSent(h,it.old);const neu=KNEU.test(p);const l=it.l||"";const cont=!!it.cont;
   const kb=it.b==="ngay"?"a":it.b==="hỏng"?"b":it.b==="thành"?"t":c==="r"?"b":"t";/* K-KEM-EITHER: «kèm ngay:» = either way → block a *//* a Kèm belongs to the block label written before it; none → a bad thing is BẠI */
   if(/^0\s*khắc(\s|$)/.test(p)||l==="tốn"&&/^[\p{L}][\p{L} →:]*?\s[-−]?0$/u.test(p))continue;/* K-TON-ZERO (TALK-MERGE «0 khắc», FOREMAN_B_STATUS 18:55Z; law 3): a ZERO price is no price — «tốn: 0 khắc» (j15 travel home = 0, any `${k} khắc` with k 0), «Bạc 0» never stand in Tốn; an empty Tốn reads «không» as every free act; a range «0 đến 1 khắc» (kitLineRange) stays; a relation price that moves 0 («Hoàng hậu → ta: thiện cảm 0», her liking already 0 so the clamped price is 0 — K-TON-REL keeps relation prices, B-RV-8 REVIEW 20 union) is no price either */
-  if(/[+−-]\s?0(?![\d.,])/.test(p)&&!/[+−-]\s?(0[.,]\d*[1-9]|[1-9])/.test(p)){add("note",p.replace(/\s?[+−-]\s?0(?![\d.,])/g," không đổi"),"n");continue}
+  if(kaZero(p)){add("note",p.replace(/\s?[+−-]\s?0(?![\d.,])/g," không đổi").replace(/\s0$/," không đổi"),"n");if(kb==="b"||l==="hỏng")zeroBad=true;if(window.__bot&&KA_ZERO0.test(p))try{(window.__kaZero=window.__kaZero||[]).push(l+"|"+p)}catch(x){}/* census hook: test / bot runs only (keeper 15 nit), never grows in a real life */continue}/* K-Q-RAW-ZERO: signed and unsigned zero, one rule (Ghi chú «… không đổi») */
   if(l==="why"){add("why",h,"r");continue}
   if(/^\(.*\)$/.test(p)){add("note",h,"n");continue}
+  if(l!=="tốn"&&l!=="why"&&KA_PAY_LATER.test(p)){add("ton",h,"r");continue}/* K-TON-LATER: a later price = Tốn, exact (markTxt «ton» drops the minus: «Bạc 25 khi ra tay») */
   if(KA_TIME.test(p)){add("ton",p.replace(/^[●○]+\s*/,""),"t");continue}
   if(l==="kèm"&&window.KIT_HINT_ROAD&&KIT_HINT_ROAD.test(p)){add("kem",h,neu?"n":"r",kb);continue}/* K-HINT-ROAD-NGHI (jk2b KIT_HINT_ROAD): every half of a plot road stays in its Kèm row — never a green Được / a Bại item by its odds word («ra tay ngay chỉ Có cơ …») */
   if(KA_RISK.test(p)&&!(l==="hỏng"&&!cont)){add("kem",h,"r",l==="thành"?"t":l==="kèm"?kb:"b");continue}
@@ -98,6 +111,8 @@ function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/k
   add("note",h,"n")}
  /* an empty Mất row ("không mất gì") is never shown (kit owner #2): sure acts and safe failures simply have no Mất row */
  {const E=KA_NOTHING;R.mat=R.mat.filter(x=>!E.test(kaPlain(x.h).trim()));R.duoc=R.duoc.filter(x=>!E.test(kaPlain(x.h).trim()))}/* owner 11/15 08:00Z: "không được gì" is no loss either */
+ /* K-Q-RAW-ZERO (= K-HINT-ZERO-ROW of the hint path, jk2b fail0): a ROLLED card whose only failure piece moved 0 keeps its Bại row, worded «không mất gì» (neutral) — never the empty-block line */
+ if(zeroBad&&!sure&&!R.mat.some(x=>x.b==="b")&&!R.duoc.some(x=>x.b==="b")&&!R.kem.some(x=>x.b==="b"))R.mat.push({h:"không mất gì",c:"n",b:"b"});
  if(R.ton.length>1)R.ton=R.ton.filter(x=>!/^không(\s|$)/i.test(kaPlain(x.h)));
  R.why=R.why.map(x=>({h:kaWhyCut(x.h),c:"r"}));const wt=R.why.map(x=>kaPlain(x.h).toLowerCase());R.note=R.note.filter(x=>!wt.some(w=>w.includes(kaPlain(x.h).toLowerCase())));
  return R}
@@ -121,11 +136,19 @@ function kaListFix(v){try{if(!v)return;const k=((v.parentElement&&[...v.parentEl
  const L=[...v.children].filter(e=>!e.classList.contains("ksep")).map(e=>({h:e.textContent}));const c=kaListCls(k,L);/* touch the class only when it changes: a no-op class write still wakes every MutationObserver on the dialog */
  const a=/klist/.test(c),a2=/klist2/.test(c);if(v.classList.contains("klist")!==a)v.classList.toggle("klist",a);if(v.classList.contains("klist2")!==a2)v.classList.toggle("klist2",a2)}catch(e){}}
 window.kaListFix=kaListFix;
-function kaRowH(k,lab,L,b){return `<span class="kr kr-${k}${b?" kb-"+b:""}"><span class="krl">${lab}</span><span class="krv${kaListCls(k,L)}">${L.map(x=>k==="why"?`<span class="kwhy${x.c==="g"?" kok":""}">${x.c==="g"?"✓":"✗"} ${String(x.h).replace(/^[✓✗]\s*/,"")}</span>`:`<span class="ef ${x.c}${kaUnit(x.h)?" kef1":""}">${x.h}</span>`).join('<span class="ksep">·</span>')}</span></span>`}
+/* K-EF-UNIT tail (keeper 17 condition 02/12): a NON-unit item that ends in a number («nợ ân của Hoàng hậu La Lệ Hoa 1») keeps its sign + number glued to the word before it
+   (a no-break space), so the number never stands alone at the start of a line; the rest of the sentence wraps between words as usual. */
+function kaTailNb(h){return String(h).replace(/[ \t]+([+\-−]?\d+(?:[.,]\d+)?)((?:<\/[a-z]+>)*\s*)$/i,"\u00a0$1$2")}
+function kaRowH(k,lab,L,b){return `<span class="kr kr-${k}${b?" kb-"+b:""}"><span class="krl">${lab}</span><span class="krv${kaListCls(k,L)}">${L.map(x=>k==="why"?`<span class="kwhy${x.c==="g"?" kok":""}">${x.c==="g"?"✓":"✗"} ${String(x.h).replace(/^[✓✗]\s*/,"")}</span>`:`<span class="ef ${x.c}${kaUnit(x.h)?" kef1":""}">${kaUnit(x.h)?x.h:kaTailNb(x.h)}</span>`).join('<span class="ksep">·</span>')}</span></span>`}
 /* K-EF-UNIT (KIT_REQUESTS 21/11 econ-tamco RE-CHECK #2): a STAT item («Bạc -94», «Tâm cơ -3», «Sủng +2», «2 khắc») is ONE unbreakable unit on every option/act card row — it never splits «Bạc» / «-94» at a line end; items still wrap as wholes. Long word items keep wrapping. */
 /* r3 perf (LAND CHAIN 2 QC): one result per item text, cached — the same items are re-rendered every render()/buổi (5.8k calls ≈ 86 ms at CPU x4 before) */
 function kaUnit(h){const C=kaUnit.c||(kaUnit.c=new Map()),k=String(h);let v=C.get(k);if(v===undefined){if(C.size>3000)C.clear();v=kaUnit0(k);C.set(k,v)}return v}
-function kaUnit0(h){const t=kaPlain(h).trim();return t.length<=28&&(/^[\p{L}][\p{L}\s]{0,22}(?:\s*[+\-−]\s?|\s)\d+(?:\s*khắc)?$/u.test(t)||/^[\p{L}][\p{L}\s]{0,22}\s[+−]{1,3}$/u.test(t)/* MARKS: «Sủng ++» is one unit too */||/^\d+\s*khắc$/u.test(t)||/^[\p{L}][\p{L}\s]{0,22}\s\d+\s*→\s*\d+(\s*\([+\-−]\d+\))?$/u.test(t))}
+/* K-EF-UNIT label rule (B-ACT-2COL-1, Foreman B ROOT 5 02/12 ~00:48Z, LIVE fault «Nhờ <người> trả ân» card overflow on iPad, law 11): a STAT unit's label is a stat name of at most
+   KA_UNIT_WORDS words («Bạc», «Tâm cơ», «Ân tình», «Thiện cảm»); a sentence that ends in a number («nợ ân của Lương Thục Ý -1») is NOT a unit — it wraps between words
+   (the name link later grows it to «Hoàng hậu Lương Thục Ý» and the nowrap unit ran out of the card). */
+const KA_UNIT_WORDS=3;
+function kaUnitLab(t){const m=/^([\p{L}][\p{L}\s]*?)\s*(?:[+\-−]|\d|$)/u.exec(t);return !m||m[1].trim().split(/\s+/).length<=KA_UNIT_WORDS}
+function kaUnit0(h){const t=kaPlain(h).trim();return t.length<=28&&kaUnitLab(t)&&(/^[\p{L}][\p{L}\s]{0,22}(?:\s*[+\-−]\s?|\s)\d+(?:\s*khắc)?$/u.test(t)||/^[\p{L}][\p{L}\s]{0,22}\s[+−]{1,3}$/u.test(t)/* MARKS: «Sủng ++» is one unit too */||/^\d+\s*khắc$/u.test(t)||/^[\p{L}][\p{L}\s]{0,22}\s\d+\s*→\s*\d+(\s*\([+\-−]\d+\))?$/u.test(t))}
 /* kit-thanh-bai: [Cần][Tốn] once, then THÀNH block (Được/Mất/Kèm), then BẠI block; a sure act (R.one) has the THÀNH block only; an empty BẠI says so in one dim line */
 function kaBody(R,dis){kaNoteDedup(R);if(typeof markTxt==="function")for(const k of["ton","duoc","mat","kem","note"])R[k]=R[k].map(x=>Object.assign({},x,{h:markTxt(x.h,k)}));/* MARKS: every choice card row says a stat change in marks (jk2b markTxt, BAL.mark) */const one=R.one!==false;let h="";
  for(const [k,lab] of [["why","Cần"],["ton","Tốn"]])if(R[k].length)h+=kaRowH(k,lab,R[k]);
