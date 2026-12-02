@@ -31,3 +31,56 @@ Out of my lane, seen while testing (not changed): (a) identity card road plaques
 
 ## Files
 dev/build/j32.js (rankPreTunu), j52.js (identity row), jkc.js (kcSelRanks / kcSelPromise, road words), jkc2.js (princess road words), jselxday.js (selxAskPick / selxAskNew / selxAskOpts / selxAsk = one door + one tier set; selxFree speaker + m.stage + «Ngồi yên» Tốn), jselxsc.js («Ra Dư đồ» nav + gain), dev/test/e2-tunu-entry-scan.js, dev/test/e2-tunu-oldsave.js; index.html / sw.js rebuilt (dev/site/build_site.sh).
+
+## FIX r2 — E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 1–5 + MAIN 220 hòa thân ruling)
+
+Seat: E2-TUNU-ENTRY-2 (opus fixer) session_01DgYSWkhGQn9CWwXuDKnmnV · depth 2 · START_CTX ≈3 % · parent FOREMAN E2 (opened by root-c1 session_01DgYSWnTfenCcHiR8z79tmA; root-c2 session_01DgYSWmRAJq5PysHVQ2MewD took over).
+Branch `review/e2-tunu-entry-2` = rv e6721540 + LIVE e3831aa9 + my fix + LIVE **98fc3b0d** (LIVE moved while I worked; merged it, built files rebuilt). Head: see the RV READY line.
+
+PRIORITY #1 CHECK: OD «Vào cung ngay» / «tú nữ» / «hòa thân» / «Tiểu thư» (23/11 ~22:53Z rank known only at the sắc phong, ~23:25Z / ~23:28Z ±1, OD L104 Tiểu thư ngoài cung) + MAIN 220 RULING 01/12 20:35Z (FOREMAN_E_STATUS l.1371: hòa thân header = origin title «Công chúa <nước>» until the emperor decides — the forwarded message never reached this session, I read it in the status file) | main 98fc3b0d: j32 rankStage, jkc kcCardHome / kcTitle, jkc2 kcTitle / KC2LAND, jselxsc + jnseq «Tú nữ» wrappers, jroad8 ROAD8_LAB «me», jselxday selxAsk, jgrey kitOffIf | review/*: review/e2-tunu-entry-rv-e2 e6721540 (my base) | claims: E2-TUNU-ENTRY (author, archived), RV-E2-62 (done).
+KIT CHECK: reuses kitRows identity row, kitOffIf dimmed tier + reason, KIT §93.8 result card rows (selxRes kitResultCard), kitHand fan, the existing kc / jselxsc / jnseq name wrappers, BAL.rank.preN (ONE CORE word). No new frame / chip / CSS.
+
+### TABLE — before (rv e6721540) → after (this branch), identity card, every origin × both roads (probe: render + renderHUD; real taps confirm below)
+| origin · road | card title | header before | row «Vào cung» | header after |
+|---|---|---|---|---|
+| tt · nhà | Tiểu thư phủ Tể tướng | Quý nhân → **Tiểu thư phủ Tể tướng** | Quý nhân → **Chưa vào cung** | Tiểu thư phủ Tể tướng |
+| dtq · nhà | Tiểu thư phủ Tướng quân | Thường tại → **Tiểu thư …** | Thường tại → **Chưa vào cung** | Tiểu thư … |
+| muoi · nhà | Tiểu thư Diêm thương phủ | Đáp ứng → **Tiểu thư …** | Đáp ứng → **Chưa vào cung** | Tiểu thư … |
+| td · nhà | Tiểu thư phủ Thị lang | Đáp ứng → **Tiểu thư …** | Đáp ứng → **Chưa vào cung** | Tiểu thư … |
+| ch · nhà | Tiểu thư phủ Quốc cữu | Quý nhân → **Tiểu thư …** | Quý nhân → **Chưa vào cung** | Tiểu thư … |
+| thd · nhà | Tiểu thư nhà thầy đồ | Đáp ứng → **Tiểu thư …** | Đáp ứng → **Chưa vào cung** | Tiểu thư … |
+| nc · cố quốc | Công chúa Cao Ly | Tần → **Công chúa Cao Ly** | Tần → **Chưa vào cung** | Công chúa Cao Ly |
+| cnv · quê | Thôn nữ → **Thôn nữ <làng>** | Cung nữ tam đẳng của <chủ> → **Thôn nữ <làng>** | Cung nữ → **Chưa vào cung** | Thôn nữ <làng> (village now drawn once on the card, kept by kc2Init) |
+| nc · Vào cung ngay | Tần → **Công chúa Cao Ly** | Tần → **Công chúa Cao Ly** | Tần → **Công chúa Cao Ly** | Tú nữ → **Công chúa Cao Ly** (MAIN 220 ruling; after the emperor decides: the given rank) |
+| 6 tú nữ origins + cn · Vào cung ngay | Tú nữ | Tú nữ | Tú nữ | Tú nữ (unchanged, holds) |
+| cnv · Vào cung ngay | Cung nữ | Cung nữ tam đẳng của <chủ> | Cung nữ | same (unchanged) |
+Also found by real taps (same family): switching the road on the card did NOT repaint the header (it kept «Tú nữ» while the card turned «Tiểu thư …») → the jkc road tap now calls render(). The jnseq «Tú nữ» wrappers (rkName / meRankN / kitTitleOf / k61* / rkOfFace) printed «Tú nữ» on the princess's own card title → all go through ONE word `selxMeWord` (jselx). Other tú nữ girls stay «Tú nữ».
+
+### B11 tiers (FAIL 3 + 4) — before → after, real taps muoi day 1, ma ma regard lo / mid / hi
+| case | before | after |
+|---|---|---|
+| nhẹ already «kể đủ» (mid, hi) | nặng open: same «kể đủ» for +40 bạc | nặng **dimmed in place**, reason «hỏi thẳng ma ma cũng kể đủ, không cần tốn 40 bạc · khi ma ma không chịu kể đủ» (shown on tap) |
+| vừa vs nhẹ (lo, mid) | vừa (3 khắc) could teach LESS than nhẹ (1 khắc): its level read the regard only («bà chưa chịu kể thêm» while nhẹ «kể đủ») | vừa = help, THEN ask: level = max(ask, regard) at her new regard (`selxAskLvlV`) → vừa ≥ nhẹ + regard; nặng dimmed too when vừa already tells all |
+| nhẹ tells only old news (lo) | dimmed «ma ma kín miệng…» (kept) | same; nặng open and tells all (lo: vừa «một ý», nặng «kể đủ» — cost and result rise) |
+| vừa result card | «Giáo tập ma ma: để ý tới ta hơn» only | + every learnt line: «Ma ma kể: Thái hậu trọng chữ Lễ và chữ Trung.» «Ma ma dặn: Thái hậu trọng lễ, ăn vận cho hợp.» (or «Ma ma chỉ nói một ý: …») |
+Why dim (not change the outcomes): every real result stays reachable (nhẹ/vừa still tell all; nặng still tells all whenever the cheaper ways do not), nothing is removed; only a dearer step that adds nothing is shut, with its reason (law 2 + law 3). vừa's rise is the other half: it was the one tier whose result could fall while its cost rose.
+
+### FAIL 5 — filed: **K-FAN-DIM-PLACE** in dev/kit/KIT_REQUESTS.md (this branch) + line at END of FOREMAN_B_STATUS.md. Repro (real taps, both devices): lo row on-screen order «vừa · nặng · nhẹ(mờ)».
+
+### OPEN for MAIN
+- MAIN 220 ruled the hòa thân header (applied + VANPHONG §1 row «Thân phận trước khi định phẩm»). Not ruled: the header of the HOME road after the accept differs by writer — render() prints the full title «Tiểu thư phủ Tể tướng», renderHUD alone the short «Tiểu thư» (pre-existing on LIVE, both before and after the accept the same now).
+- B15 stays OPEN on K-PLACE-CARD-STAGE (scan crowd 4).
+
+### Tests (build of this branch)
+- `node dev/test/e2-tunu-entry-scan.js dev` (now also: 9 origins × both roads identity, hòa thân header on the card and on every audience card): **F1=0 F2=0 F3=0 F4=0**, crowd 4 (K-PLACE-CARD-STAGE), 0 page errors.
+- `node dev/test/e2-tunu-taps.js dev <shots>` (NEW, real taps: cover → roulette → road card → ✓ → «Nhận thân phận» → day 1; B11 door → tiers → result): Fold 755x1000: 17/17 origin·road rows header before = after, home row «Chưa vào cung», card title = header; B11 lo/mid/hi PASS; 0 errors. iPad 1180x820: 16/17 rows PASS on the first run, 1 driver tap flake (dtq road tap not registered) → re-run `OG=dtq,muoi` PASS (header before = after, row «Chưa vào cung»); B11 lo/mid/hi PASS; 0 errors. Looked at the shots (card, day 1, tier card, results, dimmed card) on both devices.
+- `node dev/test/e2-tunu-oldsave.js <LIVE 98fc3b0d dev> dev`: **PASS** (old chain save + day-1 save open, play to day 2, ONE N·V·N card, 0 errors).
+- Core gates INTERLEAVED A/B on one box (A = LIVE 98fc3b0d, B = this branch; one run at a time): **90 button-crawl** A PASS 707 s / B PASS 595 s · **92b look-family** A FAIL 1 («Chứng cứ về Hoàng hậu» iPad) / B FAIL 2 («Tâm trạng · Ngươi» ✕ Fold + iPad), then two more A·B·A·B pairs: ALL four FAIL 2 on the same «Tâm trạng · Ngươi» rows → same on LIVE (flake family, files untouched) · **95 next-dead** A FIX-6 FAIL 4 / B FIX-6 FAIL 4, the same four «B stale S.mg» rows.
+- quickcheck (dev/tools/quickcheck.sh, HEAD 80437853, box quiet): run part **PASS** (open 2396 ms, old LIVE save loads + plays a buổi, perf new/live render 207/215 ms, tab 384/346, buổi 1285/1260, tasks>200ms 18/20). Core gates: G1 one-core-guard FAILED on my literal `2` in the dim rule → fixed (55b638da: the full level read from `selxAskLvl("bac")`), guard re-run **PASS**; G4 90 hit the hook's 600 s cap (LIVE needs 707 s in the A/B, PASS both when let run); 92b / 95 = the A/B rows above; 96 TEXT-HYGIENE = the known LIVE row j52.js:55 data-why (MAIN 220 20:35Z, owner D), nothing new.
+- **96 NOISE-DAY — FOR FOREMAN (not r2's, came with the base unit):** robot lives measure 0 full palace days on the base rv e6721540 (both lives still inside the 3 selection days at the 7-min cap) and on this branch (both lives end «Ban hoa» at the selection verdict, the gate robot does not reroll a ban hoa like quickcheck does); LIVE 98fc3b0d measures 4 days. Same FAIL row base vs r2; the reviewer of RV-E2-62 saw it on e6721540 too. Needs a call: the gate robot rerolls ban hoa / passes the selection, or the unit's selection length is looked at.
+- Shots: scratch only (/home/user/wt/tunu2-scratch/taps*, not in git, no CDN key in this session). Looked at: Fold + iPad identity card per origin × road and its day 1 (header chip = card title), the B11 tier card (three in a row, dimmed tier grey in place on mid/hi; on lo the fan moves the dimmed nhẹ to the end = K-FAN-DIM-PLACE), vừa result card with the learnt lines + regard, nặng result with Bạc −40, the dimmed nặng.
+
+### Files
+dev/build/j32.js (rankPreHome, rankPreTunu keeps hòa thân), j52.js (row), jkc.js (kcPreHome / kcMeWord, header on road switch, wrappers), jkc2.js (wrappers, renderHUD for a cung nữ start, village drawn once), jselx.js (selxMeWord), jselxsc.js + jnseq.js (HER word through selxMeWord), jselxday.js (selxAskLvlV, nặng dim, vừa result names what she learnt), dev/kit/VANPHONG.md (§1 row), dev/kit/KIT_REQUESTS.md (K-FAN-DIM-PLACE), dev/test/e2-tunu-entry-scan.js, dev/test/e2-tunu-taps.js (new). index.html / sw.js rebuilt.
+
+**RV READY review/e2-tunu-entry-2 0af5f809** (pushed, ls-remote ✓).
