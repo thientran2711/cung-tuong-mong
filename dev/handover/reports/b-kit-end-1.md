@@ -18,7 +18,8 @@ Branch: review/kit-end-reveal (on LIVE 6c72039e). Commits a731b036 (part + test)
 ## Gates
 - dev/test/kit-end-reveal.js Fold 755x1000 + iPad 1180x820 × quyen/roi/tu: ALL PASS (end card hidden under it, painting loaded + covers the area, title whole/no clip + line inside + above the button, tap skips, button real-tap → onDone + card visible, tap anywhere on final frame, reduced motion, 0 page errors). LIVE 6c72039e: FAIL (non-vacuous).
 - Looked at all 6 final frames (Fold + iPad × 3) + card after: title one line, readable, no cut.
-- quickcheck 53e9590c + kit-std-scan: see STATUS line (run in progress at write time; first run on a731b036 failed G1 «inline rule number mat:1» → fixed in 53e9590c).
+- quickcheck 8ffaf56d vs LIVE c9f2eca8 PASS (median of 3 runs: render 293/282, tab 511/468, buổi 5034/5690, tasks>200 44/42; old save ok; core gates PASS; first run on a731b036 failed G1 «inline rule number mat:1» → fixed 53e9590c). kit-std-scan Fold+iPad: 23 rules all 0, PASS.
+- KEEPER OK keeper 23 (aabd79c8). RV READY 8ffaf56d → B-RV-16; QC → B-QC-5. Videos on CDN img/_review/kit-end-reveal/ (FOR MAIN 221 in MAIN_STATUS).
 
 ## Next
 KEEPER OK from keeper 23 (B-KIT-ROWS-23) → videos to CDN img/_review/kit-end-reveal/ → FOR MAIN 221 line → RV READY to B-RV-16 + QC B-QC-2 → after sếp LOOK OK: «FOR FOREMAN E2: K-END-REVEAL KIT READY <sha>».
