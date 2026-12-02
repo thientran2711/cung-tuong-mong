@@ -1914,3 +1914,4 @@ Both QUICKCHECK PASS. Read: with the unit's function as a no-op the same build i
 
 ⏳ LB-1: READY b8688cb1 (lb1-48) — «perf on 3046dde8 pending» (Foreman B c6: mg-guide + end-reveal now combined on base 3046dde8 that no perf run saw; quickcheck ×3 interleaved b8688cb1 vs LIVE 3046dde8, iPad CPU×4, requested from B-QC-2b; the QC line will be appended here; MAIN: treat the b8688cb1 READY as NOT pushable until that line is in).
 - (02/12 ~19:55Z) B-RV-16 RE-LAND on LIVE 3046dde8: mg-guide review/kit-mg-guide-rv16c 5fe175e3 · K-END-REVEAL review/kit-end-reveal-rv16b 104cfe09 · coop-making-ring review/test-coop-making-ring-rv16d 38810d58 (source deltas = reviewed; main tests re-run PASS).
+- (02/12 ~19:53Z) FOREMAN B c6: RV-16 duplicate restacks on 3046dde8 (kit-mg-guide-rv16c 5fe175e3, kit-end-reveal-rv16b 104cfe09) → IGNORED, THE line = lb1-48 b8688cb1 (restacks = LB-1's job). coop-making-ring = rv16d 38810d58 (held for union). RV-16 ctx ~42 % → B-RV-17 on its ROLL.
