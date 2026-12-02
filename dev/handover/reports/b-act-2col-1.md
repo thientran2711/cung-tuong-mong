@@ -74,3 +74,12 @@ Scan dev/test/stage-board-leak-scan.js (L1 board in a frame · L2 stage pop-up l
 
 ## kit-std-scan (REPORT_ONLY, Fold + iPad): LIVE PASS (all X 0) = branch PASS (all X 0).
 ## Shots (outside git): /home/user/wt/act2col-shots (tour-live / tour-after cap.js tabs+detail; cmp-p30-fold/ipad, cmp-p43-fold) — CDN review folder below.
+
+## Update 02/12 ~01:40Z — branch now review/kit-act-2col 64dccffb (on LIVE 7b45d484)
+Commits on LIVE 7b45d484: A e6081bd5 kitActCols · B e35a3c20 stage board leak · 8023927c scans (keeper conditions C4/W) · 027cb49a ui-tour-states helpers = review/ui-tour-hands 74f365d1 (no land conflict) · 348dfd81 QC G1 fix (kit sample types no cost, law 4) · rebuilt · C defae2df K-EF-UNIT label rule · C2 64dccffb K-EF-UNIT tail.
+- QC B-QC-2 FAIL 1 on 1a215bc1 = G1 one-core (kit sample typed «Tốn 2 khắc») → fixed 348dfd81; one-core-khac + one-core-guard PASS.
+- JOB C (Foreman B ROOT 5 00:48Z, LIVE fault): Mệnh truyện › Việc nhờ › Nợ ân «Nhờ <người> trả ân» card text ran out of the card on iPad. ROOT j63 kaUnit0 tagged «nợ ân của <tên> -1» a nowrap stat unit; the name link grew it past the card. FIX kaUnitLab (unit label ≤ 3 words) + kaTailNb (trailing number glued, no-break space). ★ KEEPER OK B-KIT-ROWS-17 (defae2df + 64dccffb).
+  act-cols-scan C5 (every act card, text inside) + long nowrap units: LIVE 7b45d484 Fold C5 0 / iPad C5 1, long units 1 / 8 → branch 0/0, 0/3. kit-ef-unit.js: same FAIL set on LIVE and branch (pre-existing «Tâm cơ +», flaky «Sủng +2», pop-maid hidden rects).
+- Scans on 0bf2044f: act-cols PASS Fold 7 / iPad 9 lists; stage-board-leak PASS 51 views each, W 0.
+- UI tour (review/ui-tour-hands sections own-inv-viec + own-q72, Fold + iPad, LIVE 918e1419 vs branch): CDN img/_review/kit-act-2col/tour-act2col-before-after.pdf (16 pp). Nợ ân: cmp-noan-ipad.jpg, cmp-noanline.png.
+- Next: QC B-QC-2 full x5 on 64dccffb (~02:45Z) → RV READY → B-RV-11 session_01N1tNP5p9Evyvqrm1WWy26Q.
