@@ -15,7 +15,7 @@
    object-fit:cover with the focus kept high so the sky / roof line stays), slow fade-in + slight zoom, then the gold title + the epilogue line on the bottom shade,
    then ONE kit button (§81 kitSceneEnd). A tap during the entrance skips to the final frame; on the final frame a tap anywhere or the button closes it.
    Picture chain (first that exists on the CDN index KIT_CDNHAVE; a load error steps to the next): (1) BAL.endc.dir[dir].next (C's END-DIR-ART single file)
-   (2) BAL.endc.dir[dir].bg (3) KIT_END.rev.fb[dir] → img/end-bg-<type>.webp (LIVE §91 backgrounds; used while BAL.endc is not on LIVE) (4) the tone gradient.
+   (2) BAL.endc.dir[dir].bg (the LIVE §91 img/end-bg-<type>.webp of that direction) (3) BAL.endc.dir[dir].art (4) the tone gradient. ONE table: BAL.endc.dir (law 4).
    The end card under it waits: the scene is a kend job (jumps the END CARD HOLD queue) and body.kbh-endrev hides #modal.end / #modal.kes while it plays
    (same rule as the death ink, KIT_BODYHAS in jvfrz). Sound: one soft cue (KIT_END.rev.cue by tone, kitSfx) — the ending music itself is §96 (end-grand / end).
    Reduced motion / «Hiệu ứng: Gọn» (kmReduced) = the final frame at once, no zoom. Bots / quiet / no screen (kmOn false) = onDone at once.
@@ -23,8 +23,6 @@
 (function(){
 const KE=window.KIT_END||(window.KIT_END={});
 KE.rev={
- /* LIVE placeholders by direction (the same pairing as BAL.endc.dir[*].bg on review/e2-n22-endcard-3): replaced by BAL.endc as soon as it is on LIVE */
- fb:{giu:"grand",quyen:"throne",roi:"leave",theo:"rare",ht:"fate",tu:"death",mat:"death"},
  mourn:["tu","mat"],
  cue:{fest:"rite",mourn:"death"},
  end:"Một kiếp nhìn lại",
@@ -36,7 +34,7 @@ function revRow(d){try{const B=typeof BAL!=="undefined"&&BAL.endc&&BAL.endc.dir;
 function revHave(s){try{if(typeof KIT_CDNHAVE!=="undefined"&&KIT_CDNHAVE)return KIT_CDNHAVE.has(rel(s))}catch(e){}return null}
 /* the picture candidates of a direction, best first (dup-free, only files the CDN index has when the index is known) */
 function kitEndRevealPics(d,pic){const r=revRow(d)||{},L=[];const add=s=>{if(s&&!L.includes(s))L.push(s)};
- add(pic);add(r.next);add(r.bg);if(KE.rev.fb[d]&&typeof KE.bg==="function")add(KE.bg(KE.rev.fb[d]));
+ add(pic);add(r.next);add(r.bg);add(r.art);
  const known=L.filter(s=>revHave(s)!==false);return known.length?known:L}
 window.kitEndRevealPics=kitEndRevealPics;
 function kitEndRevealTone(d){return KE.rev.mourn.includes(d)?"mourn":"fest"}
@@ -98,5 +96,5 @@ window.kervSample=function(d){const M={quyen:["Đại kết cục · Nữ đế 
   ht:["Đại kết cục · Rồng phượng sum vầy","Theo Hoàng thượng đến cuối đời, tình quân thần hóa tình phu thê."]};
  const k=M[d]?d:"quyen";return kitEndReveal({dir:k,title:M[k][0],line:M[k][1],force:1,onDone:()=>{try{if(typeof kesSample==="function")kesSample(k==="tu"?"death":"grand")}catch(e){}}})};
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§91.8",title:"kitEndReveal · màn tranh kết cục (trước thẻ Một kiếp nhìn lại)",where:"sau khi chọn Hồi kết: tranh lớn theo hướng kết, tên kết cục chữ vàng, một dòng hậu truyện, chạm → thẻ tổng kết",
- html:()=>`<div class="kpnote">Hướng: ${Object.keys(KE.rev.fb).join(" · ")} · <button type="button" class="kbtn" onclick="kervSample('quyen')">Nắm quyền</button> <button type="button" class="kbtn" onclick="kervSample('roi')">Rời cung</button> <button type="button" class="kbtn" onclick="kervSample('tu')">Mệnh tận</button></div>`})}catch(e){}
+ html:()=>`<div class="kpnote">Hướng: ${(()=>{try{return Object.keys(BAL.endc.dir).join(" · ")}catch(e){return""}})()} · <button type="button" class="kbtn" onclick="kervSample('quyen')">Nắm quyền</button> <button type="button" class="kbtn" onclick="kervSample('roi')">Rời cung</button> <button type="button" class="kbtn" onclick="kervSample('tu')">Mệnh tận</button></div>`})}catch(e){}
 })();
