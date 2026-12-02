@@ -39,14 +39,18 @@ const ODDS=/Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vữ
      cost (2 khắc, Sức 10 · Bạc <n> khi thành), Ghi chú one whole item per tier «… : được …; mất …; hỏng thì …»; no Được row holding a cost */
   const F=await p.evaluate(()=>{const b=[...document.querySelectorAll('#popw button, .pcpop button')].find(x=>x.getClientRects().length&&/^Đối phó nhân chứng/.test(x.innerText.trim()));if(!b)return null;
    const R={};b.querySelectorAll('.kr').forEach(r=>{const l=((r.querySelector('.krl')||{}).textContent||"").trim();R[l]=[...(r.querySelector('.krv')||r).children].filter(e=>!e.classList.contains('ksep')).map(e=>e.textContent.replace(/\s+/g," ").trim())});
-   return {R,bac:covWitBac(S,covWitId(curPeople()[window.__W])),suc:covB().wit.nhe.suc,k:talkK(talkOpts(curPeople()[window.__W]).find(d=>d&&d.door==="wit").m[0])}});
+   /* D-WCW (MAIN 221 19:55Z): the SURE Đức of nhẹ (wthreat) / nặng (wkill) is paid before the roll → read from the game's own BAL reader (covDeedSee, law 4) */
+   return {R,bac:covWitBac(S,covWitId(curPeople()[window.__W])),suc:covB().wit.nhe.suc,dN:Math.abs(covDeedSee("wthreat")),dK:Math.abs(covDeedSee("wkill")),k:talkK(talkOpts(curPeople()[window.__W]).find(d=>d&&d.door==="wit").m[0])}});
   ok(F,"face of the witness door read from the pop-up");
   if(F){const T=F.R["Tốn"]||[],N=F.R["Ghi chú"]||[];
-   ok(T.some(x=>x===`Nhẹ Đe dọa bịt miệng: ${F.k} khắc, Sức ${F.suc}`),`face Tốn nhẹ exact «${T[0]||""}»`);
+   ok(F.dN>0&&T.some(x=>x===`Nhẹ Đe dọa bịt miệng: ${F.k} khắc, Sức ${F.suc}, Đức ${F.dN}`),`face Tốn nhẹ exact, sure Đức ${F.dN} in Tốn «${T[0]||""}»`);
    ok(T.some(x=>x===`Vừa Mua chuộc nhân chứng: ${F.k} khắc, Bạc ${F.bac} khi thành`),`face Tốn vừa exact «${T[1]||""}»`);
-   ok(T.some(x=>x===`Nặng Thủ tiêu nhân chứng: ${F.k} khắc`),`face Tốn nặng exact «${T[2]||""}»`);
+   ok(F.dK>0&&T.some(x=>x===`Nặng Thủ tiêu nhân chứng: ${F.k} khắc, Đức ${F.dK}`),`face Tốn nặng exact, sure Đức ${F.dK} in Tốn «${T[2]||""}»`);
    for(const [t,n] of [["Nhẹ","Đe dọa bịt miệng"],["Vừa","Mua chuộc nhân chứng"],["Nặng","Thủ tiêu nhân chứng"]]){const it=N.find(x=>x.startsWith(`${t} ${n}`))||"";
-    ok(/: được .+; mất .*Đức .+; hỏng thì .+/.test(it)&&/\((Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững)\)/.test(it),`face Ghi chú ${t}: one whole item with odds, được, mất, hỏng thì «${it.slice(0,140)}»`)}
+    /* D-WCW (MAIN 221): vừa (wbribe) = an OUTCOME loss → Ghi chú «mất … Đức»; nhẹ / nặng = a SURE loss → in Tốn only, never repeated as «mất … Đức» here */
+    const odd=/\((Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững)\)/.test(it);
+    if(t==="Vừa")ok(/: được .+; mất .*Đức .+; hỏng thì .+/.test(it)&&odd,`face Ghi chú ${t}: one whole item with odds, được, mất (Đức), hỏng thì «${it.slice(0,140)}»`);
+    else ok(/: được .+; hỏng thì .+/.test(it)&&!/mất[^;]*Đức/.test(it)&&odd,`face Ghi chú ${t}: one whole item with odds, được, hỏng thì; the sure Đức not repeated as «mất» «${it.slice(0,140)}»`)}
    ok(N.some(x=>/^Nặng Thủ tiêu nhân chứng.*hỏng thì Danh/.test(x)),"face: nặng failure names its Danh loss");
    ok(!F.R["Được"]||!F.R["Được"].some(x=>/bạc|Bạc|−|Sức/.test(x)),`no cost listed under Được (${(F.R["Được"]||[]).join(" | ")})`)}
 
