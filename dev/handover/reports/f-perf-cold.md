@@ -122,3 +122,18 @@ RV READY **review/f-perf-cold-r4 845c4077** = r3 + 1 commit, FF of LIVE bd4e5a98
 - Not changed: install's hostCopy (the page side is already capped by rot.js swFirst = host download time, 1–8 s).
 - perf-cold.js new case per device: the FIRST assets.json request (it is the worker's fill: firstFromWorker true) never answers → Fold title up 29.3 s, iPad 27.5 s (< 60 s), 0 page errors, worker controls host + frame, shell holds index.html.
 - perf-cold.js ALL PASS 20/20 · emoanim-lazy ALL PASS.
+
+## F-RV14 re-check of r4 845c4077 (grab() stall watchdog FILL_STALL 8 s, reader cap FILL_CAP 20 s) — **PASS** + 2 advisories
+Scratch harness (not committed): a real HTTP front server (no Playwright route) controls the FIRST assets.json response; Fold persistent. Served raw (2.28 MB, no gzip) so the trickle cases are slower than a real gzip 591 KB body.
+| case (first assets.json response) | title | page errors | assets.json requests | shell keeps assets.json |
+|---|---|---|---|---|
+| hdr: connection accepted, no headers ever | 26.9 s | 0 | 3 (1 held + 2 full) | no (refilled next worker start) |
+| mid: headers + 100 KB, then nothing | 30.3 s | 0 | 3 (1 held + 2 full) | no |
+| trickle 60 KB/s, 1 s steps (full in 38 s, never idle 8 s) | 38.7 s | 0 | 3 — fill NOT aborted (full in 38.1 s) but the reader took its own full copy at 20 s | yes |
+| trickle 20 KB/s (114 s) | 40.0 s | 0 | 3 — reader's own copy at 20 s | not yet at +60 s |
+| perf.js Fold 4 Mbit persistent no-warm | 131.1 s, playable 10.1 s | — | firstLoad **62.78 MB** (= r3; no second copy) | — |
+(a) PASS: a real hang (no headers, or a stall mid-body) ends: AbortController fires at 8 s without a byte, readers go to the network, title up, 0 errors.
+(b) PASS at 4 Mbit: firstLoad 62.78 MB, a moving line is never aborted. Below roughly 0.12 Mbit for assets.json (fill > 20 s) the reader's FILL_CAP makes a second full copy (rare, +591 KB, no break).
+(c) Law 4: FILL_STALL / FILL_CAP are named constants in sw.tpl.js, SWWAIT in rot.js (loader timings, not game numbers) — OK. 20 s should NOT be lower: the hang is already ended by FILL_STALL (8 s); FILL_CAP only matters for a slow but moving fill, and a lower cap only adds second downloads. It is a different job from swFirst's host-page cap (≤ 8 s, waits for worker control, not for a file).
+ADVISORY 1 (rare · minor): make the reader wait as long as the fill is still moving (FILL_STALL already bounds a dead fill) instead of a flat 20 s, or raise FILL_CAP to ~60 s — removes the slow-line second copy.
+ADVISORY 2 (rare · minor · self-heals): after a dropped assets.json fill the shell has no manifest until the next worker start (offline in that gap = the 'check' degraded state seen in r2). Optional: fillPre retries a dropped assets.json once after the title.
