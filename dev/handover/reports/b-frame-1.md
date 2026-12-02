@@ -32,3 +32,4 @@ If RV FAILs: fix on the same branches (unit 2 sits on unit 1: rebase unit 2 with
 Restack: built-only conflicts (index.html, sw.js) → take origin/main's, continue, rebuild once per unit.
 Overlaps: r7 flip-move (keeper; second to land re-runs kit-flip-move), K-END-FIT (B-KIT-PK-4; no shared hunks; second to land re-runs frame-ratio-scan). KIT-MG-BACK moved to B-KIT-PK-4.
 Scratch (not in git): /home/user/wt/frame (work wt), /home/user/wt/frame-live (LIVE wt for before runs), /home/user/wt/frame-shots (shots/PDFs).
+- 07:30Z (02/12) B-RV-11 REVIEW 10 PASS → LAND READY ff402f6d (LB-1). Follow-up test-only: tut-replay harness review/kit-frame-ratio-2 11ac69b5 (opening days ended + ui-tour close; A/B LIVE+branch Fold/iPad 5/5, old 0/5) → B-RV-12 + LB-1. Open ticket candidate: lib/roulette passNewLifePopups same blind spot (4 tests). DONE.
