@@ -130,7 +130,7 @@ KIT_FACEFX.add({id:"doc",z:12,ready:true,                  /* owner approved (pi
 /* weekly: wears off; Thái y medicine / Y thuật / NPC care heal faster; she may NOTICE it on someone she sees — a clue for the evidence system */
 function pzWeek(p){const z=p&&p.pz;if(!z)return;if(z.until<=wk()){p.pz=null;fxLog(p,p===S?"Môi ngươi đã hồng trở lại, độc tan hết.":`${fxName(p)} đã khỏe lại, sắc môi hồng như cũ.`);return}
  if(p!==S&&(roll(FXF.docNpcHeal)||((p.arts&&p.arts.y)||0)>=yCareT()))z.until--;
- if(p!==S&&!z.nt&&fxObservant()&&fxSeen(p)&&(fxTogether(p)||roll(40))){z.nt=1;let t=`Ngươi để ý môi ${fxName(p)} tím tái, sắc mặt xám, giống người trúng độc.`;
+ if(p!==S&&!z.nt&&fxObservant()&&fxSeen(p)&&(fxTogether(p)||roll(BAL.odb.jface.rlPzWeek))){z.nt=1;let t=`Ngươi để ý môi ${fxName(p)} tím tái, sắc mặt xám, giống người trúng độc.`;
   const by=z.by&&typeof byKey==="function"?byKey(z.by):null;if(by&&by!==S&&roll(FXF.docNotice+(S.doctor?20:0))){evA(S,by,BAL.eff.jface.evPzWeek);t+=` Ngươi lần theo thang thuốc, ra dấu vết người của ${by.name}: Chứng cứ về ${by.name} ${balSg(BAL.eff.jface.evPzWeek)}.`}try{log(t)}catch(e){}}}
 PEND.pzcard=pp=>{const z=S&&S.pz;if(!z||z.until<=wk())return null;const o=[];const y=(S.arts&&S.arts.y)||0;
  o.push(ch70("Mời thái y bắt mạch, giải độc · nặng",{c:{bac:-FXF.docMed},wt:[G70("rõ là độc gì, mau tan")],ok:()=>{z.dx=1;z.until=Math.max(wk()+1,z.until-BAL.fcond.pzW);let t="Thái y bắt mạch, nói ngươi trúng độc, kê thang giải độc.";
@@ -216,7 +216,7 @@ function faceExpr(){}
  try{if(how==="phat"&&s&&(S.staff||[]).includes(s)){if(c&&c.fault)penGive(s,"quy",c.txt,S);else{slapGive(s,S,"bị phạt oan");penGive(s,"quy","bị phạt oan",S)}}}catch(e){}return r}})();
 /* smallpox in a cung (j13 epidemic): the servants of the house catch it too, for a few tuần */
 (function(){if(typeof catchIll!=="function")return;const c0=catchIll;catchIll=function(p,k){const r=c0.apply(this,arguments);
- try{if(k==="daumua"&&p&&p.ill&&p.ill.k==="daumua"&&Array.isArray(p.staff))for(const s of p.staff)if(!s.ill&&roll(35))s.ill={k:"daumua",st:1,known:true,until:wk()+3}}catch(e){}return r}})();
+ try{if(k==="daumua"&&p&&p.ill&&p.ill.k==="daumua"&&Array.isArray(p.staff))for(const s of p.staff)if(!s.ill&&roll(BAL.odb.jface.rlTop))s.ill={k:"daumua",st:1,known:true,until:wk()+3}}catch(e){}return r}})();
 /* ---------- causes for EVERYONE: illness, servants harming each other, NPC schemes on servants (owner 16/11) ---------- */
 /* the state API other branches call (review/mortality: Hoàng thượng's / Thái hậu's illness and poison go through here) */
 /* ---------- 4b. HỦY DUNG (scar layer KIT_SCAR / scar-fit): same one-rule system (owner 16/11) ----------
@@ -238,8 +238,8 @@ KIT_FACEFX.api={
 /* monthly illness for everyone who is not a consort (consorts keep j13 illMonthP; Hoàng thượng / Thái hậu keep illMonth): the SAME odds, seasons, care, worsening and death */
 function fxIllMonth(p){if(!p||!KIT_FACEFX.live(p))return;const kd=KIT_FACEFX.kind(p);if(kd==="emp"||kd==="thaihau"||kd==="consort"||kd==="player"||kd==="cold")return;const i=illOf(p);const nm=fxName(p);
  if(!i){const sea=SEASON[S.month-1];const weak=kd==="kid"?(p.hp||100)<50:false;const base=1.5+(weak?4:0)+(S.storms||0)*1.5;const L=Object.entries(ILL).filter(([k,d])=>d.sea&&d.sea.includes(sea));
-  if(roll(base+(L.length?3:0))){const k=L.length&&roll(70)?pick(L)[0]:pick(["lao","matngu","phonghan"]);if(k==="longthe"||k==="docman"||k==="hausan"||k==="daumua")return;p.ill={k,st:1,known:fxSeen(p)};if(fxSeen(p))log(`${nm} mắc ${ILL[k].n.toLowerCase()}.`)}
-  else{const o=KIT_FACEFX.owner(p),mates=KIT_FACEFX.everyone().filter(x=>x!==p&&KIT_FACEFX.owner(x)===o);const near=mates.find(x=>illOf(x)&&ILL[x.ill.k].cont);if(near&&roll(8)){p.ill={k:near.ill.k,st:1,known:fxSeen(p)};if(fxSeen(p))log(`${nm} nhiễm ${ILL[near.ill.k].n.toLowerCase()}.`)}}return}
+  if(roll(base+(L.length?3:0))){const k=L.length&&roll(BAL.odb.jface.rlK)?pick(L)[0]:pick(["lao","matngu","phonghan"]);if(k==="longthe"||k==="docman"||k==="hausan"||k==="daumua")return;p.ill={k,st:1,known:fxSeen(p)};if(fxSeen(p))log(`${nm} mắc ${ILL[k].n.toLowerCase()}.`)}
+  else{const o=KIT_FACEFX.owner(p),mates=KIT_FACEFX.everyone().filter(x=>x!==p&&KIT_FACEFX.owner(x)===o);const near=mates.find(x=>illOf(x)&&ILL[x.ill.k].cont);if(near&&roll(BAL.odb.jface.rlFxIllMonth)){p.ill={k:near.ill.k,st:1,known:fxSeen(p)};if(fxSeen(p))log(`${nm} nhiễm ${ILL[near.ill.k].n.toLowerCase()}.`)}}return}
  if(window.IC&&IC.staffRoad){IC.staffRoad(p,kd,i);if(!illOf(p))return}/* ILLNESS-CURE r5 (law 1): the same NPC cure road as consorts (jillcure) */
  const d=ILL[i.k];if(kd==="kid"&&typeof p.hp==="number")p.hp-=5*i.st;const c=careOdds(p);
  if(roll(BAL.odb.jface.rbFxIllMonth+c-(d.slow?BAL.illCure.slow:0))){p.ill=null;if(fxSeen(p))log(`${nm} đã khỏi ${d.n.toLowerCase()}.`);return}
@@ -258,7 +258,7 @@ function fxPenW(v,t,k){const B=BAL.ag.why.fxSrv;if(k==="go")return t?Math.max(0,
 function fxServMonth(){const all=fxServants();for(const s of all){if(!KIT_FACEFX.live(s))continue;const o=KIT_FACEFX.owner(s);const mates=all.filter(x=>x!==s&&KIT_FACEFX.owner(x)===o&&KIT_FACEFX.live(x));if(!mates.length)continue;
   const w=npcWhy("fxSrvHarm",{p:s,mates},o=>!!o.tgt&&roll(BAL.ag.why.fxSrv.p));if(!w)continue;fxHarm(s,w.tgt,w.why)}/* npc-purpose G2c: a servant with a grudge strikes the mate she is jealous of */
  for(const v of liveRivals(true)){let hot=0;try{hot=typeof hostility==="function"?hostility(v,S):0}catch(e){}
-  const mw=npcWhy("fxRivSrv",{p:v},()=>roll(BAL.ag.why.fxSrv.rivP));if(mw){const t=mw.tgt;/* npc-purpose G2c: her grudge against the player picks the servant most loyal to her */if(t&&KIT_FACEFX.live(t)){fxHarm(v,t,"");if(roll(40)){try{evA(S,v,BAL.eff.jface.evFxServMonth);if(fxSeen(t))log(`Ngươi lần ra dấu vết: người của ${v.name} ra tay với ${fxName(t)}: Chứng cứ về ${v.name} ${balSg(BAL.eff.jface.evFxServMonth)}.`)}catch(e){}}}}
+  const mw=npcWhy("fxRivSrv",{p:v},()=>roll(BAL.ag.why.fxSrv.rivP));if(mw){const t=mw.tgt;/* npc-purpose G2c: her grudge against the player picks the servant most loyal to her */if(t&&KIT_FACEFX.live(t)){fxHarm(v,t,"");if(roll(BAL.odb.jface.rlFxServMonth)){try{evA(S,v,BAL.eff.jface.evFxServMonth);if(fxSeen(t))log(`Ngươi lần ra dấu vết: người của ${v.name} ra tay với ${fxName(t)}: Chứng cứ về ${v.name} ${balSg(BAL.eff.jface.evFxServMonth)}.`)}catch(e){}}}}
   const m2=npcWhy("fxRivSrv2",{p:v},o=>!!o.tgt&&roll(BAL.odb.jface.rbFxServMonth+(hostility(v,o.tgt)>=netTh(v,"host")?BAL.ag.why.fxSrv.hostAdd:0)));const v2=m2&&m2.tgt;if(v2){const t=npwPick(v2.staff||[],x=>KIT_FACEFX.live(x)?1+Math.max(0,x.loyal||0):0);if(t)fxHarm(v,t,m2.why)}}}/* npc-purpose G2c: only at a consort she bears a grudge against */
 (function(){if(typeof monthTick!=="function")return;const m0=monthTick;monthTick=function(){const r=m0.apply(this,arguments);try{if(S&&!S.dead)fxServMonth()}catch(e){console.error(e)}return r}})();
 /* a mark still on the cheek (vừa / nặng) may be seen and reported: one witness keeps evidence against whoever slapped, once per mark */

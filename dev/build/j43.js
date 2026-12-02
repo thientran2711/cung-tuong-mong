@@ -17,7 +17,7 @@ function m43odds(v,t,k){try{const a=ACT[k];return a&&a.o?a.o(v,t):null}catch(e){
   const nx=rkOf(v)+1;const want=rkOf(t)===nx&&SEATCAP[nx]!=null&&!seatFree(nx);
   if(want){const b=bandVT(v,t);const allow=BANDS.slice(1,b+1).flatMap(x=>x[2]);const L=PUSHK.filter(k=>{if(!allow.includes(k)||!ACT[k])return false;try{return ACT[k].ok(v,t)}catch(e){return false}});
    if(L.length){const W=O.reduce((a,b)=>a+b[1],0);const pw=L.map(k=>Math.max(.05,persW(v,PUSHW[k])));const ps=pw.reduce((a,b)=>a+b,0);const tot=W>0?W*.45/.55:1;L.forEach((k,i)=>O.push([k,tot*pw[i]/ps]))}}
-  if(witOf(v)>=60&&O.length){let drop=0;const keep=O.filter(x=>{const o=m43odds(v,t,x[0]);if(o!=null&&o<45&&roll(60)){drop++;return false}return true});
+  if(witOf(v)>=60&&O.length){let drop=0;const keep=O.filter(x=>{const o=m43odds(v,t,x[0]);if(o!=null&&o<45&&roll(BAL.odb.j43.rlKeep)){drop++;return false}return true});
    if(drop){mindLog(v,"_wait");if(!keep.length){const sp=O.find(x=>x[0]==="spy");return sp?[sp]:[]}}O=keep}/* the clever wait out poor odds and dig for evidence meanwhile */
  }catch(e){}return O}})();
 /* the push-down roads read Tâm cơ through odT: a blunder lowers them too */
@@ -30,7 +30,7 @@ mindBelief=function(t,v,k){if(!t||t===S||!t.alive||t.out||!v)return;const kv=key
  const spy=((v===S?S.staff:v.staff)||[]).some(s=>s&&s.spyFor===key(t));if(spy)p+=30;p=oddsCl(p);mindLog(t,"_belief");
  const n=m43sev(k);if(roll(p)){oanAdd(t,v,n);belOf(t,v).r+=n;return}
  const L=others(t).filter(x=>x!==v&&(x===S||x.alive&&!x.out));
- if(!L.length||roll(30)){mindLog(t,"_dark");return}/* kept in the dark: she knows a blow fell, not whose */
+ if(!L.length||roll(BAL.odb.j43.rlTop)){mindLog(t,"_dark");return}/* kept in the dark: she knows a blow fell, not whose */
  const w=L.map(x=>[x,1+oan(t,x)+Math.max(0,-aff(t,x))+15*((t.evm&&t.evm[key(x)])||0)]);let r=Math.random()*w.reduce((a,b)=>a+b[1],0),i=0;while(r>w[i][1]&&i<w.length-1){r-=w[i][1];i++}
  const s=w[i][0];oanAdd(t,s,n);belOf(t,s).w+=n;mindLog(t,"_wrongBelief");t.blamed=t.blamed||{};t.blamed[key(s)]=(t.blamed[key(s)]||0)+1;
  if(s===S&&roll(BAL.odb.j43.rbTop+eyes(S)*8))noteAdd(t.id,`Nghe nói ${t.name} ngờ ngươi đứng sau chuyện ${ACT[k]?ACT[k].n.toLowerCase():"vừa rồi"}, dù không phải ngươi`)};
@@ -48,7 +48,7 @@ function m43bad(p){if(p&&typeof p==="object"&&p!==S)p.badWk=bq()}
 (function(){const p0=punish;punish=function(p){m43bad(p);return p0.apply(this,arguments)}})();
 (function(){const d0=demote;demote=function(p){m43bad(p);return d0.apply(this,arguments)}})();
 (function(){const f0=fall;fall=function(p){m43bad(p);return f0.apply(this,arguments)}})();
-(function(){const r0=rashOf;rashOf=function(v){const r=r0.apply(this,arguments);if(r)return r;if(v&&v.badWk!=null&&bq()-v.badWk<=9&&roll(25)){mindLog(v,"_badWeek");return 1}return 0}})();
+(function(){const r0=rashOf;rashOf=function(v){const r=r0.apply(this,arguments);if(r)return r;if(v&&v.badWk!=null&&bq()-v.badWk<=9&&roll(BAL.odb.j43.rlTop_2)){mindLog(v,"_badWeek");return 1}return 0}})();
 /* tells: the same chance as before, now carried by a named servant of hers; a servant who spies for the schemer keeps it back */
 function m43reporter(){const L=[];const seen=new Set();for(const s of [S.maid].concat(S.staff||[])){if(!s||seen.has(s))continue;seen.add(s);L.push(s)}if(!L.length)return null;
  /* NPC-PURPOSE G3: the one whose nết makes her the eyes of the house and who is closest to her mistress carries it (near-best) */return npwPick(L,s=>(nv(s,"agentW"))*(s.loyal>=BAL.loy.close?1.5:1))||L[0]}

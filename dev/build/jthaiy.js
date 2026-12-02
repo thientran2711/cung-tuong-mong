@@ -75,7 +75,7 @@ function routine(){if(off())return;const z=thy();if(z.last===S.turn)return;z.las
  if(illOf(S))F.ill=1;
  const hid=tainted(S).length+plotsOnHer().length;
  if(hid&&!lie&&roll(T().routineHint+(tr?T().routineTrust:0)))P.push(`<p class="r">Thái y nhíu mày: mạch có chỗ lạ, nên mời bắt mạch kỹ hơn.</p>`);
- const w=wksPreg();if(w>=3&&!(lie&&roll(50))){F.preg=1;findPreg()}
+ const w=wksPreg();if(w>=3&&!(lie&&roll(BAL.odb.jthaiy.rlRoutine))){F.preg=1;findPreg()}
  else if(w===2||lateHint())P.push(`<p class="past">Thái y dặn ăn uống điều độ; tháng sau nếu kỳ kinh vẫn chậm thì mời bắt mạch lại.</p>`);
  if(!tr)P.push(`<p class="past">Mạch án được ghi vào sổ Thái y viện.</p>`);
  rec("routine",vd);
