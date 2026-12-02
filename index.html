@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
-window.CTM_BI={"s":"5384e33d","t":"2026-12-02T05:48Z","c":"coop-thin-g-relive-r3 seat 8 r5: RANK-READ (Foreman B law 11) — ONE rank-row lookup rkRow / rank word rkWordN / person rank word rkWordP (j…","b":"6b8178b0ec9d","h":[{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"},{"s":"2d89118c+","t":"2026-12-01T20:50Z","c":"Trích huyết nghiệm thân nay một lẽ cho ngươi và phi tần khác: kẻ thù của mẹ nào cũng có thể đòi nghiệm máu đứa con ấy, ai tố mà máu hòa thì…"},{"s":"52cec8a9+","t":"2026-12-01T19:58Z","c":"f-pfig restack 4: known people never grey, mood seal never asks a missing still, /hello 429 held, favicon (f6686b07 on LIVE; built rebuilt)"},{"s":"e263f52e+","t":"2026-12-01T18:47Z","c":"B-RV-9: kit-tier-rows holder-phrase check follows K-EVID-EXACT exact count (test only)"}]};
+window.CTM_BI={"s":"d0ec292f","t":"2026-12-02T05:51Z","c":"coop-thin-g-relive-r3 seat 8 r5: RANK-READ entry guards (rkHas: exDirectUp, promoFullSeat, exGraceUp, bcAsk) + rank-reader-scan over every …","b":"f336c29a733d","h":[{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"},{"s":"2d89118c+","t":"2026-12-01T20:50Z","c":"Trích huyết nghiệm thân nay một lẽ cho ngươi và phi tần khác: kẻ thù của mẹ nào cũng có thể đòi nghiệm máu đứa con ấy, ai tố mà máu hòa thì…"},{"s":"52cec8a9+","t":"2026-12-01T19:58Z","c":"f-pfig restack 4: known people never grey, mood seal never asks a missing still, /hello 429 held, favicon (f6686b07 on LIVE; built rebuilt)"},{"s":"e263f52e+","t":"2026-12-01T18:47Z","c":"B-RV-9: kit-tier-rows holder-phrase check follows K-EVID-EXACT exact count (test only)"}]};
 /* KWAIT — ONE TABLE for every loading / waiting / progress / reconnect line the player sees (owner 17/11 "tranh luân hồi đang bày các thân phận,
    mình đổi cách nói ... văn chương hơn ... hơi hướng cổ trang"; task review/loading-words). Wording per dev/kit/VANPHONG.md: short, literary,
    no %, no English, no tech words (tải, kết nối, mạng, server, build, MB, tệp, bộ nhớ đệm, trình duyệt). The long road to the server is "đường xa".
@@ -2669,6 +2669,7 @@ function mockOK(a,t){try{if(!a||!t||a===t)return true;const r=x=>x===S?S.rank:(x
    rkRow(r) = RANKS[r] for a real index, else null (never RANKS[undefined] / RANKS[NaN]); rkWordP(p) = «Hoàng hậu» / the rank word / for a person
    with no consort rank her post word (kitTitle, KIT 48.2) — every reader that names a person's rank or reads a rank row goes through these. */
 function rkRow(r){return typeof r==="number"&&r>=0&&RANKS[Math.min(7,r|0)]?RANKS[Math.min(7,r|0)]:null}
+function rkHas(p){if(!p)return false;const r=rkOf(p);return r>=7||!!rkRow(r)}/* a consort rank (her, a rival, the Empress) */
 function rkWordN(r){return r>=7?"Hoàng hậu":(rkRow(r)||{n:""}).n}
 let rkNameIn=0;
 function rkWordP(p){if(!p)return"";const r=rkOf(p);if(r>=7||rkRow(r))return rkWordN(r);if(rkNameIn)return"";rkNameIn=1;try{return typeof kitTitle==="function"?kitTitle(p)||"":""}catch(e){return""}finally{rkNameIn=0}}
@@ -39107,7 +39108,7 @@ function bcOcc(p){const o={};for(const q of [S].concat(rivals||[]))if(q!==p&&q.p
 function bcGrantIx(p,occ){try{const L=PALN.map((_,i)=>i).filter(i=>occ[i]==null&&!bcLocked(p,i)).sort((a,b)=>bcDanh(a)-bcDanh(b)||bcNear(a)-bcNear(b));
  if(!L.length)return -1;return L[Math.min(L.length-1,Math.floor(cl(p.sung||0,0,99)*L.length/100))]}catch(e){return -1}}
 /* the outcome of an ask (same for player and NPC): returns true when granted */
-function bcAsk(p,i,from){const B=BAL.banCung,me=p===S,st=bcDanh(i)-(from!=null?bcDanh(from):0),up=Math.max(0,st);const top=bcWanters(p,i)[0]||null;
+function bcAsk(p,i,from){if(!rkHas(p))return false;/* RANK-READ: only a consort asks for a palace */const B=BAL.banCung,me=p===S,st=bcDanh(i)-(from!=null?bcDanh(from):0),up=Math.max(0,st);const top=bcWanters(p,i)[0]||null;
  const who=me?"Ngươi":`${RANKS[rkOf(p)].n} ${p.name}`;
  if(roll(bcOdds(p,i,from))){p.pal=i;const g=bcGain(i,from);
   if(me)apply(g);else for(const k in g)p[k]=cl((p[k]||0)+g[k],0,100);
@@ -61484,7 +61485,7 @@ function exRow(p){const e=exS(p),to=e.to,rk=exRk(to);if(e.pass)return[true,`Đã
 /* owner 16/11 06:20Z (review/promo-skip): a reward that ends a LONG road (a son's birth, the Hoàng thượng side winning the reign road)
    is a decree on the spot, no exam: one helper for every such road. Never past Hoàng quý phi (the Hoàng hậu seat keeps its own rules),
    never from lãnh cung. o.fx: jealousy + the promote feedback (the son's birth does its own). */
-function exDirectUp(p,why,o){o=o||{};const me=p===S;if(!p||rkOf(p)>=6||p.out)return"";if(me)S.rank++;else p.rank++;p.lastPromo=S.turn;if(p.ex)p.ex={to:rkOf(p)+1};
+function exDirectUp(p,why,o){o=o||{};const me=p===S;if(!p||!rkHas(p)||rkOf(p)>=6||p.out)return"";/* RANK-READ: no rank = not raised */if(me)S.rank++;else p.rank++;p.lastPromo=S.turn;if(p.ex)p.ex={to:rkOf(p)+1};
  if(me){exDrop();if(o.fx){try{ghenAll(BAL.psk.ghen,"ngươi được tấn phong")}catch(e){}try{feedback("promote",{t:"Tấn phong"})}catch(e){}}}
  return me?`<b class="g">Thánh chỉ: ${why}, tấn phong ${S.name} làm ${meRankN()}</b> (không qua khảo hạch). `:`${p.name} được tấn phong ${RANKS[p.rank].n} (${why}). `}
 function exSonUp(p){return exDirectUp(p,"mừng hoàng tử")}
@@ -61520,7 +61521,7 @@ function promoCost(p,src){const B=BAL.psk,me=p===S;let t="";try{
 /* full seat (owner 07:20Z, replaces «Ân chỉ chờ phong»): a LARGE one-off compensation instead of the rank — big silver, rare gifts (Hoàng
    thượng's bestow), an honorific name character (phong hiệu, no rank change; silver instead if she already has one), an office / favour for her
    family (house power). Loss: the other consorts' jealousy. Her rank stays; the next one goes through the normal exam. Numbers BAL.psk.seat. */
-function promoFullSeat(p,src,o){const B=BAL.psk.seat,me=p===S,to=rkOf(p)+1,rk=RANKS[to].n;const parts=[];
+function promoFullSeat(p,src,o){if(!rkHas(p)||rkOf(p)>=7)return"";/* RANK-READ: no rank = no seat to take */const B=BAL.psk.seat,me=p===S,to=rkOf(p)+1,rk=RANKS[to].n;const parts=[];
  let bac=Math.round(B.bacM*(BAL.pay[Math.min(7,to)]||100));let hieu="";if(!p.hieu&&typeof dhHieuGrant==="function")hieu=dhHieuGrant(p,"seat",{quiet:1});/* the ONE grant (jdh2): book + seal, Danh +BAL.dh.hieu.danhG; none if her hiệu is confiscated */
  if(!hieu)bac+=B.hieuBac;ap(p,{bac,danh:B.danh});parts.push(`Bạc +${bac}`);if(hieu)parts.push(`phong hiệu «${hieu}»`);
  for(let i=0;i<B.gifts;i++)try{bestow(p,"promo")}catch(e){}if(B.gifts)parts.push(`${B.gifts} món ngự ban`);
@@ -61544,7 +61545,7 @@ function promoMonth(){let ev="";try{const B=BAL.psk;
 (function(){if(typeof rivalsMonth!=="function")return;const r0=rivalsMonth;rivalsMonth=function(){const a=promoMonth();return a+(r0.apply(this,arguments)||"")}})();
 function exGrace(p,sex){const e=exS(p);e.grace=e.to;e.gw=sex==="f"?"f":"m";e.cd=0;e.lapse=0;const me=p===S;const why=exGw(e);
  return me?`${why[0].toUpperCase()+why.slice(1)}: Hoàng thượng ân cho ngươi dự khảo hạch tấn phong ${exRk(e.to)} ngay, không cần đủ điều kiện. `:`${p.name} được ân dự khảo hạch tấn phong ${exRk(e.to)} (${why}). `}
-function exGraceUp(p){if(!p||!(rkOf(p)>=0))return;/* RANK-READ: a rankless person is not raised */const me=p===S;const why=exGw(p.ex);if(me)S.rank++;else p.rank++;p.lastPromo=S.turn;if(me){try{ghenAll(BAL.psk.ghen,"ngươi được tấn phong")}catch(e){}try{feedback("promote",{t:"Tấn phong"})}catch(e){}}
+function exGraceUp(p){if(!rkHas(p))return;/* RANK-READ: a rankless person is not raised */const me=p===S;const why=exGw(p.ex);if(me)S.rank++;else p.rank++;p.lastPromo=S.turn;if(me){try{ghenAll(BAL.psk.ghen,"ngươi được tấn phong")}catch(e){}try{feedback("promote",{t:"Tấn phong"})}catch(e){}}
  const t=me?`<b class="g">Thánh chỉ: tấn phong ${S.name} làm ${meRankN()}.</b> Lý do: ân điển ${why}, đã đỗ khảo hạch. `:`${p.name} được tấn phong ${RANKS[p.rank].n}. Lý do: ân điển ${why}, đã đỗ khảo hạch. `;
  if(!me)try{newsAdd(p,"promo",t,true)}catch(e){}return t}
 
@@ -122201,7 +122202,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="6b8178b0ec9d";window.CTM_BUILD=BUILD;
+const BUILD="f336c29a733d";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
